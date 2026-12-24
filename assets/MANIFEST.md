@@ -291,3 +291,7 @@
 | `battle/tower-scales.webp` | 衡塔對證・演出試稿 | 1600x900 WebP | 286858 | `f9ca04f6a1a0e954f9cb8dc2f94324efac84cb452ee92381c3afc56dd0c4fa5f` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
 | `battle/masters/glenn-stand.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 110996 | `5ea902ea6dca5409b93387b5c818bd489ea7bc2e030166d7561647821aad9a27` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
 | `battle/masters/glenn-yield.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 108926 | `169087d0e4b8063e085e5f2d110df611e638e51e9a90e290528a71a62569ee80` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
+| `portraits/tilly-neutral.webp` | 蒂莉（平常） | 731×1024 WebP，透明背景 | 160920 | `064379fca958cb0db564bae88fa35c8dc72981d5c0f0e22b289a843d82828e97` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，深棕長短辮、寬大圍裙，抱著五只疊起的木碗 |
+| `portraits/ruben-neutral.webp` | 魯本（平常） | 903×1024 WebP，透明背景 | 182098 | `f86162545256fd6cbdee3f3188be8fd281d1d32403cc20cba2336984f5faa31f` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，寬鼻、花白大鬍子，破手套捧著砌牆石 |
+| `portraits/nisha-neutral.webp` | 妮莎（平常） | 743×1024 WebP，透明背景 | 150900 | `4f1016567fc4151a7a6cb34b8f741be5c7ed7c31c9f0b63e2f99e5a039827eb4` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，紅毛線綁辮、袖口沾羊毛，雙手捧著一團紅毛線 |
+| `portraits/ike-neutral.webp` | 艾克（平常） | 847×1024 WebP，透明背景 | 150788 | `57eaa6aca80ea50c94f6142889d6f6eb69d59709de0c546006f71c2a8c063d55` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，寬鼻、褐外套，壓低帽子，手持半張舊紙條 |
