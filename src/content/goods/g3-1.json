@@ -159,6 +159,7 @@
     {
       "plan": "g3-1-19",
       "id": "mill-fish-head",
+      "art": "items/item-mill-fish-head.webp",
       "name": "魚頭木牌",
       "kind": "keepsake",
       "price": null,
@@ -168,6 +169,7 @@
     {
       "plan": "g3-1-20",
       "id": "seventh-rung-wedge",
+      "art": "items/item-seventh-rung-wedge.webp",
       "name": "梯子下的木片",
       "kind": "keepsake",
       "price": null,
@@ -177,6 +179,7 @@
     {
       "plan": "g3-1-21",
       "id": "finns-wind-pouch",
+      "art": "items/item-finns-wind-pouch.webp",
       "name": "芬恩的空布袋",
       "kind": "keepsake",
       "price": null,
@@ -186,6 +189,7 @@
     {
       "plan": "g3-1-22",
       "id": "guest-quilt-square",
+      "art": "items/item-guest-quilt-square.webp",
       "name": "藍格子布角",
       "kind": "keepsake",
       "price": null,
@@ -195,6 +199,7 @@
     {
       "plan": "g3-1-23",
       "id": "mill-fish-tail",
+      "art": "items/item-mill-fish-tail.webp",
       "name": "魚尾木牌",
       "kind": "keepsake",
       "price": null,
@@ -204,6 +209,7 @@
     {
       "plan": "g3-1-24",
       "id": "open-house-knocker",
+      "art": "items/item-open-house-knocker.webp",
       "name": "卸下的門環",
       "kind": "keepsake",
       "price": null,
@@ -213,6 +219,7 @@
     {
       "plan": "g3-1-25",
       "id": "calf-stone-shoe",
+      "art": "items/item-calf-stone-shoe.webp",
       "name": "小石牛的鞋",
       "kind": "keepsake",
       "price": null,
@@ -222,6 +229,7 @@
     {
       "plan": "g3-1-26",
       "id": "sill-tapping-spoon",
+      "art": "items/item-sill-tapping-spoon.webp",
       "name": "窗邊的木匙",
       "kind": "keepsake",
       "price": null,

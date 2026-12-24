@@ -239,3 +239,11 @@
 | `items/item-wheat-swallow.webp` | 麥稈燕子 | 256×256 WebP，透明背景 | 11312 | `3b621b1a056355252d20d5af255639ec8aca777e9d7e66282f01d04ed55988e3` | ImageGen、ImageMagick，石磨鎮物品圖示，麥稈編成的燕子與掛繩 |
 | `items/item-mill-window-box.webp` | 磨坊花槽 | 256×256 WebP，透明背景 | 19066 | `f409eb639462c887847168377123c90cbe71e2e7bb452a61b0c07e0e0ed8a2b9` | ImageGen、ImageMagick，石磨鎮物品圖示，舊水槽裡開滿藍色矢車菊 |
 | `items/item-harvest-rocker.webp` | 麥穗搖椅 | 256×256 WebP，透明背景 | 14458 | `ed11fd427e773ad4ec5761dd0a4fde39ec96e0a1e3ca3ba6be3d07e63374b41f` | ImageGen、ImageMagick，石磨鎮物品圖示，刻有麥穗的椅背為幼龍尾巴留了空隙 |
+| `items/item-mill-fish-head.webp` | 魚頭木牌 | 256×256 WebP，透明背景 | 12686 | `3951057bebd8d4a8c486ab1c3450ccbd7930b5101f13de0cb5ed654d6589c210` | ImageGen、ImageMagick，石磨鎮物品圖示，對開木牌的左半，魚嘴穿了麻繩 |
+| `items/item-seventh-rung-wedge.webp` | 梯子下的木片 | 256×256 WebP，透明背景 | 7778 | `348515983556e4790d9ae84e93c09ad96b6a4de14d74c310cb62df8894f01a78` | ImageGen、ImageMagick，石磨鎮物品圖示，前薄後厚的三角木楔 |
+| `items/item-finns-wind-pouch.webp` | 芬恩的空布袋 | 256×256 WebP，透明背景 | 16004 | `42b1eaeff6ccdda8b9ccf0fe71fefaa19affc99deb2e2e6b9473e80e4a71a587` | ImageGen、ImageMagick，石磨鎮物品圖示，袋底沾著鹽粒的束口布袋 |
+| `items/item-guest-quilt-square.webp` | 藍格子布角 | 256×256 WebP，透明背景 | 22882 | `b782977afb337e62bfdf709106af43a2a7909bc9b49aadbf165fdaaae216e14c` | ImageGen、ImageMagick，石磨鎮物品圖示，藍白格子布與鬚邊 |
+| `items/item-mill-fish-tail.webp` | 魚尾木牌 | 256×256 WebP，透明背景 | 13538 | `fec50712c5fec7a7e78026acad2868b4bb7011129177fb9712040d29831b005b` | ImageGen、ImageMagick，石磨鎮物品圖示，對開木牌的右半，魚尾塗了紅漆 |
+| `items/item-open-house-knocker.webp` | 卸下的門環 | 256×256 WebP，透明背景 | 9942 | `7d59fd72c8ce5c780f92f988dfcb8721a7faff74bb6ae97672a5d96fb8954ec9` | ImageGen、ImageMagick，石磨鎮物品圖示，座上留著兩枚彎釘的舊鐵門環 |
+| `items/item-calf-stone-shoe.webp` | 小石牛的鞋 | 256×256 WebP，透明背景 | 17386 | `3aaf61800e17a292a171e6c9e104ec5293ea1bf5e8486f933e3150391a25f6de` | ImageGen、ImageMagick，石磨鎮物品圖示，石片上刻有牛蹄形凹槽 |
+| `items/item-sill-tapping-spoon.webp` | 窗邊的木匙 | 256×256 WebP，透明背景 | 6062 | `94ebcd8a779e85632cdc19ee4dc1e83e3485c2e1d9ebc1a12017931a6ab9f83a` | ImageGen、ImageMagick，石磨鎮物品圖示，木柄邊緣磨出小溝的湯匙 |
