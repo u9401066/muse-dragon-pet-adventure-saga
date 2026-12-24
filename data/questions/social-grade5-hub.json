@@ -1,0 +1,2210 @@
+{
+  "subject": "social",
+  "grade": 5,
+  "questions": [
+    {
+      "id": "social-g5-hub-001",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "臺灣位於哪一個大洋的西側？",
+      "choices": [
+        "大西洋",
+        "印度洋",
+        "太平洋",
+        "北極海"
+      ],
+      "answer": 2,
+      "explanation": "臺灣的東邊面對廣大的太平洋，所以臺灣在太平洋的西側。西邊隔著臺灣海峽，和亞洲大陸相望。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-001（臺灣的位置與先民足跡）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-002",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "臺灣和菲律賓之間，隔著哪一個海峽？",
+      "choices": [
+        "臺灣海峽",
+        "巴士海峽",
+        "白令海峽",
+        "麻六甲海峽"
+      ],
+      "answer": 1,
+      "explanation": "巴士海峽在臺灣南方，隔著它就是菲律賓。臺灣海峽在臺灣西邊，隔開的是臺灣和中國大陸。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-002（臺灣的位置與先民足跡）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-003",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "臺灣最高的山峰是哪一座？",
+      "choices": [
+        "玉山",
+        "雪山",
+        "合歡山",
+        "阿里山"
+      ],
+      "answer": 0,
+      "explanation": "玉山主峰海拔約 3,952 公尺，是臺灣最高峰。雪山約 3,886 公尺，排名第二，所以最容易和玉山弄混。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-003（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-004",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "臺灣最長的河川是哪一條？",
+      "choices": [
+        "高屏溪",
+        "淡水河",
+        "曾文溪",
+        "濁水溪"
+      ],
+      "answer": 3,
+      "explanation": "濁水溪全長約 187 公里，是臺灣最長的河川。高屏溪則是流域面積最大，「最長」和「流域最大」要分清楚。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-004（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-005",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "臺灣流域面積最大的河川是哪一條？",
+      "choices": [
+        "高屏溪",
+        "濁水溪",
+        "淡水河",
+        "大甲溪"
+      ],
+      "answer": 0,
+      "explanation": "高屏溪的流域面積約 3,257 平方公里，是全臺最大。濁水溪是最長的河川，但流域面積比高屏溪略小一些。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-005（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-006",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "臺灣面積最大的平原是哪一個？",
+      "choices": [
+        "屏東平原",
+        "嘉南平原",
+        "宜蘭平原",
+        "臺中盆地"
+      ],
+      "answer": 1,
+      "explanation": "嘉南平原從雲林、嘉義延伸到臺南一帶，是臺灣面積最大的平原，也是重要的稻米產地。屏東平原面積較小。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-006（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-007",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "臺北市主要位於哪一種地形上？",
+      "choices": [
+        "盆地",
+        "平原",
+        "台地",
+        "縱谷"
+      ],
+      "answer": 0,
+      "explanation": "臺北市主要位於臺北盆地，四周有山地、丘陵和台地圍繞，中間較低平，所以夏天熱氣不容易散出去。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-007（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-008",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "桃園有許多埤塘，主要分布在哪一種地形上？",
+      "choices": [
+        "台地",
+        "高山",
+        "縱谷",
+        "盆地"
+      ],
+      "answer": 0,
+      "explanation": "桃園台地的地勢比河面高，河川又短，取水不容易，早期居民便挖埤塘儲存雨水，用來灌溉農田。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-008（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1",
+        "Ab-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-hub-009",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "臺灣五大山脈中，位置最東邊、靠近太平洋的是哪一條？",
+      "choices": [
+        "中央山脈",
+        "阿里山山脈",
+        "雪山山脈",
+        "海岸山脈"
+      ],
+      "answer": 3,
+      "explanation": "海岸山脈位在花東縱谷東側，緊鄰太平洋，是最東邊的山脈。中央山脈雖然也偏東，但還在花東縱谷的西側。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-009（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-010",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "臺灣冬季盛行哪一個方向的季風？",
+      "choices": [
+        "西南季風",
+        "西北季風",
+        "東南季風",
+        "東北季風"
+      ],
+      "answer": 3,
+      "explanation": "冬季時，風從亞洲大陸的高氣壓吹向海洋，到臺灣時大多是東北風，所以稱為東北季風。夏季盛行的則是西南季風。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-010（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-011",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "臺東卑南遺址出土了大量什麼文物？",
+      "choices": [
+        "煉鐵遺址",
+        "大型貝塚",
+        "粗繩紋陶",
+        "石板棺"
+      ],
+      "answer": 3,
+      "explanation": "卑南遺址出土大量石板棺，裡面還有玉器等陪葬品，是新石器時代的重要遺址。煉鐵則是十三行文化的特色。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-011（臺灣的位置與先民足跡）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-012",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "臺灣原住民族中，以「八部合音」聞名的是哪一族？",
+      "choices": [
+        "布農族",
+        "排灣族",
+        "達悟族",
+        "阿美族"
+      ],
+      "answer": 0,
+      "explanation": "布農族在祈求小米豐收時，族人圍成圓圈合唱，歌聲一層層疊出豐富的和音，常被稱為「八部合音」。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-012（臺灣的位置與先民足跡）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-013",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "以拼板舟和飛魚季聞名的達悟族，主要居住在哪裡？",
+      "choices": [
+        "綠島",
+        "蘭嶼",
+        "澎湖",
+        "金門"
+      ],
+      "answer": 1,
+      "explanation": "達悟族（也稱雅美族）世代居住在蘭嶼，生活和海洋、飛魚關係密切。綠島雖然也在臺東外海，但不是達悟族的傳統居住地。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-013（臺灣的位置與先民足跡）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-014",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "1624 年荷蘭人來到臺灣，以哪裡作為主要據點？",
+      "choices": [
+        "臺南安平一帶",
+        "基隆和平島",
+        "淡水",
+        "宜蘭"
+      ],
+      "answer": 0,
+      "explanation": "荷蘭人在大員，也就是今天的臺南安平一帶建立熱蘭遮城。基隆和平島和淡水則是後來西班牙人建立據點的地方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-014（大航海時代的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-015",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "西班牙人曾在臺灣哪一個地區建立據點？",
+      "choices": [
+        "南部的臺南、安平",
+        "中部的鹿港、彰化",
+        "東部的花蓮、臺東",
+        "北部的基隆、淡水"
+      ],
+      "answer": 3,
+      "explanation": "西班牙人從菲律賓北上，1626 年占領雞籠（今基隆），後來又到淡水築城。當時南部的安平一帶由荷蘭人占據。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-015（大航海時代的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-016",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "鄭成功在哪一年驅逐荷蘭人？",
+      "choices": [
+        "1662 年",
+        "1624 年",
+        "1683 年",
+        "1895 年"
+      ],
+      "answer": 0,
+      "explanation": "鄭成功在 1661 年率軍登陸臺灣，圍攻熱蘭遮城約九個月，荷蘭人在 1662 年投降離開。1624 年是荷蘭人來到大員的時間。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-016（大航海時代的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-017",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "鄭氏時期由陳永華主持興建、被稱為「全臺首學」的是什麼？",
+      "choices": [
+        "臺北孔廟",
+        "臺南孔廟",
+        "鹿港龍山寺",
+        "赤崁樓"
+      ],
+      "answer": 1,
+      "explanation": "1665 年陳永華建議設立孔廟和學校，培養讀書人。臺南孔廟是臺灣最早的孔廟，所以被稱為「全臺首學」。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-017（大航海時代的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1",
+        "Cb-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-018",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "清代「一府二鹿三艋舺」中的「鹿」，是指今天哪裡？",
+      "choices": [
+        "臺東鹿野",
+        "彰化鹿港",
+        "南投鹿谷",
+        "屏東鹿寮"
+      ],
+      "answer": 1,
+      "explanation": "鹿港的港口和中國大陸泉州往來便利，商業興盛。「一府」是臺南，「三艋舺」是今天的臺北萬華。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-018（清帝國時期臺灣的發展與改變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-019",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "1895 年，清朝依據哪一項條約將臺灣割讓給日本？",
+      "choices": [
+        "南京條約",
+        "北京條約",
+        "馬關條約",
+        "天津條約"
+      ],
+      "answer": 2,
+      "explanation": "清朝在甲午戰爭中戰敗，1895 年和日本簽訂馬關條約，把臺灣和澎湖割讓給日本。開放臺灣港口通商則和天津條約有關。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-019（日治時期的社會變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-020",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "日治時期，八田與一主持興建了哪一項水利工程？",
+      "choices": [
+        "石門水庫",
+        "曾文水庫",
+        "翡翠水庫",
+        "嘉南大圳"
+      ],
+      "answer": 3,
+      "explanation": "八田與一規劃興建烏山頭水庫和嘉南大圳，1930 年完工，灌溉嘉南平原。石門、曾文和翡翠水庫都是戰後才興建的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-020（日治時期的社會變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-021",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "臺灣的地形以哪兩種為主，約占全島三分之二？",
+      "choices": [
+        "盆地和台地",
+        "平原和盆地",
+        "山地和丘陵",
+        "台地和平原"
+      ],
+      "answer": 2,
+      "explanation": "臺灣山多平地少，山地和丘陵約占全島三分之二，平原只占一小部分，因此人口大多集中在平坦的地區。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-021（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-022",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "哪一條線通過嘉義和花蓮，以南屬於熱帶？",
+      "choices": [
+        "本初子午線",
+        "赤道",
+        "南回歸線",
+        "北回歸線"
+      ],
+      "answer": 3,
+      "explanation": "北回歸線大約在北緯 23.5 度，通過嘉義和花蓮等地。南回歸線在南半球，赤道也在臺灣更南邊的地方，都沒有通過臺灣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-022（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-023",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "哪一個史前文化的人已經懂得煉鐵？",
+      "choices": [
+        "長濱文化",
+        "十三行文化",
+        "卑南文化",
+        "大坌坑文化"
+      ],
+      "answer": 1,
+      "explanation": "新北市八里的十三行遺址發現了煉鐵爐和鐵渣，證明當時的人會煉鐵。其他三個都是沒有煉鐵技術的石器時代文化。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-023（臺灣的位置與先民足跡）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-024",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "考古學家主要依據什麼來推測史前人類的生活？",
+      "choices": [
+        "荷蘭人留下的文字紀錄",
+        "清代官員寫的地方志",
+        "現代人寫的歷史小說",
+        "遺址出土的器物和遺跡"
+      ],
+      "answer": 3,
+      "explanation": "史前時代還沒有文字紀錄，只能從遺址裡的陶器、石器、骨頭和房屋遺跡來推測。文字資料記錄的是比較晚的時代。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-024（臺灣的位置與先民足跡）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-025",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "下列哪一個違反的是法律，而不只是禮貌？",
+      "choices": [
+        "騎機車不戴安全帽",
+        "排隊時大聲聊天",
+        "吃飯發出聲音",
+        "見到老師不打招呼"
+      ],
+      "answer": 0,
+      "explanation": "騎機車戴安全帽是《道路交通管理處罰條例》的規定，沒戴會被罰款。其他三項是禮貌問題，不會因此受到法律處罰。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-025（社會規範與法律）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-026",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "關於道德與法律，下列哪一個說法正確？",
+      "choices": [
+        "只要不違法就一定合乎道德",
+        "違反道德不一定會受到法律處罰",
+        "違反道德一定會受到法律處罰",
+        "法律和道德的內容完全相同"
+      ],
+      "answer": 1,
+      "explanation": "道德靠良心和大家的看法來約束，法律才有明確的處罰。像插隊雖然不對，通常不會因此受罰，可見兩者的範圍不同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-026（社會規範與法律）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-027",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "社會為什麼需要法律？最主要的原因是什麼？",
+      "choices": [
+        "保障權利、維持社會秩序",
+        "讓警察能處罰做錯的人",
+        "規定每個人該有的禮貌",
+        "讓政府方便管理人民"
+      ],
+      "answer": 0,
+      "explanation": "法律清楚訂出大家共同遵守的規則，發生衝突時也有處理的依據，人民的權利才有保障。處罰只是方法，不是主要目的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-027（社會規範與法律）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-028",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "荷蘭人在臺灣大量收購鹿皮，主要是為了轉賣到哪裡？",
+      "choices": [
+        "日本",
+        "印度",
+        "英國",
+        "美洲"
+      ],
+      "answer": 0,
+      "explanation": "當時日本武士的盔甲、皮件需要大量鹿皮，荷蘭人便收購臺灣的鹿皮賣到日本。過度捕獵也讓臺灣的鹿大量減少。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-028（大航海時代的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-029",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "1662 年荷蘭人投降後，臺灣進入哪一個統治時期？",
+      "choices": [
+        "鄭氏時期",
+        "日治時期",
+        "西班牙時期",
+        "清帝國時期"
+      ],
+      "answer": 0,
+      "explanation": "1662 年荷蘭人向鄭成功投降，臺灣進入鄭氏時期。清帝國要到 1683 年鄭氏投降後，才開始統治臺灣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-029（大航海時代的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-030",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "荷蘭人統治臺灣時，從中國大陸東南沿海招募漢人來臺，主要是為了什麼？",
+      "choices": [
+        "開墾土地、種植作物",
+        "擔任傳教士、傳布宗教",
+        "開採礦產、運回歐洲",
+        "建造城堡、對抗日本"
+      ],
+      "answer": 0,
+      "explanation": "荷蘭人想生產稻米和蔗糖來賣錢，需要很多有農耕經驗的人力，於是招募漢人渡海來臺開墾。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-030（大航海時代的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1",
+        "Cc-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-031",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "荷蘭、鄭氏、清帝國統治臺灣的先後順序，哪一個正確？",
+      "choices": [
+        "荷蘭→鄭氏→清帝國",
+        "清帝國→鄭氏→荷蘭",
+        "荷蘭→清帝國→鄭氏",
+        "鄭氏→荷蘭→清帝國"
+      ],
+      "answer": 0,
+      "explanation": "荷蘭人 1624 年占據大員，1662 年被鄭成功趕走；鄭氏在 1683 年向清帝國投降，臺灣隨後納入清帝國版圖。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-031（清帝國時期臺灣的發展與改變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-032",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "清帝國時期「一府二鹿三艋舺」中的「府」，是指今天的哪裡？",
+      "choices": [
+        "臺南",
+        "臺中",
+        "臺北",
+        "高雄"
+      ],
+      "answer": 0,
+      "explanation": "「府」指臺灣府城，就是今天的臺南，當時是臺灣的政治和商業中心。臺北的艋舺（今萬華）比較晚發展，排在第三。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-032（清帝國時期臺灣的發展與改變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-033",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "清帝國時期移民來臺灣，為什麼常常要蓋廟宇？",
+      "choices": [
+        "作為防禦外敵的城堡",
+        "祈求平安，凝聚同鄉居民",
+        "作為讀書考科舉的學堂",
+        "作為官府派駐的辦公處"
+      ],
+      "answer": 1,
+      "explanation": "渡海和開墾都充滿危險，移民把家鄉的神明帶來臺灣，祈求平安。同鄉的人也常在廟裡聚會、商量事情。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-033（唐山到臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-1",
+        "Cc-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-034",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "清帝國初期對人民渡海來臺的態度是什麼？",
+      "choices": [
+        "完全不限制",
+        "有許多限制",
+        "鼓勵全家一起來",
+        "派船免費載人民來臺"
+      ],
+      "answer": 1,
+      "explanation": "清帝國擔心臺灣成為反抗勢力的據點，規定來臺要申請許可，也限制攜帶家眷，因此許多人冒險偷渡。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-034（唐山到臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-035",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "開港通商後，臺灣出口的重要商品「不包括」哪一項？",
+      "choices": [
+        "樟腦",
+        "茶",
+        "糖",
+        "石油"
+      ],
+      "answer": 3,
+      "explanation": "茶、糖和樟腦是開港後最重要的三大出口商品，賣到世界各地。石油當時並不是臺灣的主要出口品。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-035（開港通商後的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-036",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "在淡水行醫並設立學校的加拿大傳教士是誰？",
+      "choices": [
+        "八田與一",
+        "馬偕",
+        "沈葆楨",
+        "劉銘傳"
+      ],
+      "answer": 1,
+      "explanation": "馬偕 1872 年來到淡水，一邊傳教一邊替人看病、拔牙，並設立牛津學堂和女學堂。劉銘傳和沈葆楨則是清帝國的官員。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-036（開港通商後的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-037",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "1885 年臺灣建省，首任巡撫是誰？",
+      "choices": [
+        "沈葆楨",
+        "馬偕",
+        "劉銘傳",
+        "鄭成功"
+      ],
+      "answer": 2,
+      "explanation": "清法戰爭後，清帝國更重視臺灣的防務，1885 年宣布建省，由劉銘傳擔任首任巡撫。沈葆楨來臺是在 1874 年牡丹社事件之後。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-037（清帝國時期臺灣的發展與改變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-038",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "開港通商後，下列哪一項是由西方人傳入臺灣的新事物？",
+      "choices": [
+        "媽祖信仰",
+        "漢學書院",
+        "水稻耕作",
+        "西式醫院"
+      ],
+      "answer": 3,
+      "explanation": "開港後，西方傳教士來臺傳教，也設立醫院，帶來西方醫學。媽祖信仰、書院和水稻耕作在開港以前就已經有了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-038（開港通商後的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1",
+        "Af-II-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-039",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "臺灣文化協會成立於哪一個時期，推動文化啟蒙？",
+      "choices": [
+        "荷蘭時期",
+        "鄭氏時期",
+        "日治時期",
+        "清帝國時期"
+      ],
+      "answer": 2,
+      "explanation": "1921 年，蔣渭水、林獻堂等人成立臺灣文化協會，透過演講、讀報和電影推廣新知識，當時正是日治時期。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-039（日治時期的社會變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cd-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-040",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "日治時期日本在臺灣興建鐵路、水利，主要目的是什麼？",
+      "choices": [
+        "配合日本殖民經濟需要",
+        "準備將來讓臺灣自治",
+        "吸引外國商人來臺投資",
+        "提升臺灣人的生活水準"
+      ],
+      "answer": 0,
+      "explanation": "鐵路能運送米、糖和木材，水利能增加農產量，這些物資有很多輸往日本。臺灣人的生活也有改善，但那不是主要目的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-040（日治時期的社會變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-hub-041",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "下列哪一個是「需要」，而不是「想要」？",
+      "choices": [
+        "限量公仔",
+        "上學穿的鞋子",
+        "名牌包包",
+        "最新款遊戲機"
+      ],
+      "answer": 1,
+      "explanation": "「需要」是生活中不能缺少的東西，上學走路要穿鞋子保護雙腳。公仔、名牌包和新遊戲機，沒有也能正常生活。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-041（我們的經濟活動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-042",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "網路購物一般享有幾天的猶豫期，可以在期限內退貨？",
+      "choices": [
+        "3 天",
+        "7 天",
+        "14 天",
+        "30 天"
+      ],
+      "answer": 1,
+      "explanation": "網購看不到實品，所以《消費者保護法》讓消費者收到商品後 7 天內可以退貨。生鮮食品、客製化商品等可能是例外。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-042（我們的經濟活動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-043",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "下列哪一個是儲蓄的主要好處？",
+      "choices": [
+        "讓錢放著就快速變多",
+        "應付急需，完成未來目標",
+        "現在能買更多想要的東西",
+        "不用再記帳管理收支"
+      ],
+      "answer": 1,
+      "explanation": "平時存錢，生病或東西壞掉時才有錢可用，也能慢慢完成想做的事。利息會讓錢增加，但通常增加得很慢。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-043（我們的經濟活動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-044",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "下列哪一種是再生能源？",
+      "choices": [
+        "煤",
+        "天然氣",
+        "石油",
+        "太陽能"
+      ],
+      "answer": 3,
+      "explanation": "太陽能來自陽光，不會因為使用而減少，所以是再生能源。煤、石油和天然氣要經過很久才能形成，用完就很難補充。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-044（經濟與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-046",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "臺灣的河川大多短而急，主要原因是什麼？",
+      "choices": [
+        "全年的雨量都很少",
+        "山地離海近，地勢落差大",
+        "平原占全島大部分",
+        "河川大多在東部"
+      ],
+      "answer": 1,
+      "explanation": "臺灣的高山靠近島的中央，離海不遠，河水從高處很快就流進海裡，所以河川又短又急。臺灣的雨量其實不少。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-046（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-047",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "甲、臺灣建省；乙、鄭成功驅逐荷蘭人；丙、馬關條約割讓臺灣。依時間先後排列，哪一個正確？",
+      "choices": [
+        "甲→乙→丙",
+        "乙→丙→甲",
+        "乙→甲→丙",
+        "丙→乙→甲"
+      ],
+      "answer": 2,
+      "explanation": "鄭成功 1662 年驅逐荷蘭人，臺灣 1885 年建省，1895 年簽訂馬關條約。臺灣先建省，十年後才被割讓給日本。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-047（清帝國時期臺灣的發展與改變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-048",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "甲城市：7 月均溫 29℃、雨量 400 毫米，1 月均溫 18℃、雨量 20 毫米。乙城市：7 月均溫 29℃、雨量 250 毫米，1 月均溫 15℃、雨量 300 毫米。下列哪一個描述正確？",
+      "choices": [
+        "甲城市夏雨冬乾，乙城市冬季多雨",
+        "甲城市冬季比乙城市多雨",
+        "乙城市夏季的雨量比甲城市還多",
+        "兩個城市冬季都乾燥少雨"
+      ],
+      "answer": 0,
+      "explanation": "甲城市 7 月雨量 400 毫米、1 月只有 20 毫米，所以夏雨冬乾；乙城市 1 月有 300 毫米，冬季多雨。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-048（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-049",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "臺灣北部的基隆冬季多雨，南部的高雄冬季乾燥。造成這種差異最主要的原因是什麼？",
+      "choices": [
+        "基隆位在東北季風的迎風面",
+        "高雄離赤道比基隆遠",
+        "基隆的平均海拔比高雄高很多",
+        "高雄冬天吹西南季風"
+      ],
+      "answer": 0,
+      "explanation": "冬天的東北季風帶著海上的水氣，先在基隆一帶遇到山地，形成降雨。高雄位在背風面，水氣少了，所以比較乾燥。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-049（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-050",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "花東縱谷位在中央山脈和海岸山脈之間，谷底有河流沖積的平地。下列哪一種產業最適合在縱谷平地發展？",
+      "choices": [
+        "大型港口運輸",
+        "遠洋漁業",
+        "種植稻米等農業",
+        "鋼鐵重工業"
+      ],
+      "answer": 2,
+      "explanation": "縱谷平地有河流帶來的泥沙，水源也充足，適合種稻，池上米就很有名。這裡被山脈隔開而不靠海，不適合發展港口。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-050（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-hub-051",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "臺灣年雨量豐沛，卻常常發生缺水。下列哪一個是主要原因？",
+      "choices": [
+        "雨水大多滲入地下，地面留不住",
+        "雨量多集中在冬季，夏季很乾燥",
+        "臺灣的河川很長，水流得很慢",
+        "雨多集中夏季，河川短急入海快"
+      ],
+      "answer": 3,
+      "explanation": "臺灣的雨多半集中在夏季的梅雨和颱風，河川又短又急，雨水很快流進大海，不容易留下來使用，所以冬春常常缺水。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-051（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-hub-052",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "颱風帶來豪雨時，山區最容易發生哪一種災害？聚落應該避免建在哪裡？",
+      "choices": [
+        "海嘯；避開海邊的沙灘",
+        "土石流；避開溪谷出口和陡坡下",
+        "地層下陷；避開河口的沖積平原",
+        "寒害；避開背風的山谷"
+      ],
+      "answer": 1,
+      "explanation": "豪雨會讓山坡的土石鬆動，沿著溪谷往下沖，溪谷出口和陡坡下特別危險。海嘯主要由海底地震引起，和豪雨無關。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-052（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-hub-053",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "雲林、屏東沿海有些地區長期大量抽取地下水養殖魚蝦，造成了什麼問題？",
+      "choices": [
+        "海岸沙灘面積變大",
+        "河川上游發生土石流",
+        "沿海空氣汙染變嚴重",
+        "地層下陷，容易淹水"
+      ],
+      "answer": 3,
+      "explanation": "地下水被抽走後，地層會被壓縮而下沉，地面變低，下大雨或漲潮時就容易淹水，而且下陷後很難恢復原狀。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-053（土地的利用與變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Ca-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-054",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "考古學家在某遺址發現了陶器、磨製石器和稻米的遺跡，但沒有發現金屬器。這個遺址的人最可能過著什麼樣的生活？",
+      "choices": [
+        "已懂得農耕，還不會用金屬",
+        "只靠打獵採集，不會種植作物",
+        "已經會煉鐵，製作鐵器",
+        "已經使用文字記錄生活"
+      ],
+      "answer": 0,
+      "explanation": "稻米的遺跡表示當時的人已經會種植作物，沒有金屬器則表示可能還不會使用金屬，比較像新石器時代的生活。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-054（臺灣的位置與先民足跡）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-055",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "達悟族人依照飛魚季節安排捕魚和生活，還有許多禁忌來保護飛魚。這反映了什麼？",
+      "choices": [
+        "飛魚季是政府規定的節日",
+        "禁忌是為了吸引觀光客",
+        "文化特色和環境密切相關",
+        "達悟族以農耕為主要生計"
+      ],
+      "answer": 2,
+      "explanation": "達悟族住在蘭嶼，飛魚是重要的食物。族人依季節捕魚並遵守禁忌，讓魚群能繼續繁衍，可見文化和環境關係密切。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-055（臺灣的位置與先民足跡）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-056",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "17 世紀荷蘭人和西班牙人都想占領臺灣，主要是看中臺灣的什麼條件？",
+      "choices": [
+        "可以種植歐洲需要的小麥",
+        "島上人口眾多，可以徵兵",
+        "位在東亞海上貿易航線上",
+        "島上盛產石油和煤礦"
+      ],
+      "answer": 2,
+      "explanation": "臺灣位在日本、中國和東南亞之間，方便船隻停靠和轉運貨物，所以成為荷蘭和西班牙爭取的貿易據點。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-056（大航海時代的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1",
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-057",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "荷蘭人在大員經營轉口貿易：從中國買進生絲、瓷器，轉賣到日本和歐洲；又在臺灣收購鹿皮，賣到日本。下列哪一個說法正確？",
+      "choices": [
+        "臺灣的鹿皮主要賣到歐洲",
+        "荷蘭人只和臺灣島內的人做生意",
+        "臺灣是荷蘭東亞貿易的轉運站",
+        "瓷器是當時臺灣出產的商品"
+      ],
+      "answer": 2,
+      "explanation": "貨物先運到大員，再轉賣到其他地方，臺灣就像轉運站。瓷器來自中國，鹿皮則主要賣到日本，不是歐洲。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-057（大航海時代的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-058",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "鄭氏時期推行「屯田」，讓軍隊在駐紮的地方開墾耕種。這項政策主要是為了什麼？",
+      "choices": [
+        "把土地分給原住民耕種",
+        "讓部隊糧食能自給自足",
+        "發展茶葉出口的貿易",
+        "訓練士兵學習航海技術"
+      ],
+      "answer": 1,
+      "explanation": "鄭氏帶來大批軍隊，糧食不夠吃，就讓士兵平時在駐地耕種，自己生產食物。今天的左營、新營等地名就和當時的軍隊有關。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-058（大航海時代的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-059",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "清帝國時期，漢人移民和平埔族人通婚、交易，許多平埔族人逐漸改穿漢服、說漢語。這和官府推行教化、漢人人口占優勢都有關係。這是什麼現象？",
+      "choices": [
+        "平埔族移居山區的遷徙",
+        "清帝國實施的開山撫番",
+        "原住民族的正名運動",
+        "平埔族人逐漸漢化"
+      ],
+      "answer": 3,
+      "explanation": "平埔族人在通婚、交易和官府教化的影響下，逐漸改用漢人的語言和服飾，稱為漢化。許多部落也因此失去了自己的語言，近年才努力找回來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-059（唐山到臺灣），題目已修訂；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cc-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-060",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "清帝國時期，移民在彰化修築八堡圳，在臺北修築瑠公圳。這些水圳最主要的作用是什麼？",
+      "choices": [
+        "供應工廠發電用水",
+        "當作運送軍隊的運河",
+        "防止外國軍艦入侵",
+        "引水灌溉，增加稻米生產"
+      ],
+      "answer": 3,
+      "explanation": "水圳能把河水引到田裡，讓更多旱田變成可以種稻的水田，稻米產量也跟著增加，彰化和臺北因此吸引更多移民開墾。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-060（清帝國時期臺灣的發展與改變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-061",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "開港通商後，北部的茶葉大量出口，大稻埕一帶出現許多茶行和洋行。這最能說明什麼？",
+      "choices": [
+        "茶葉主要種植在大稻埕",
+        "臺灣的經濟重心移往南部",
+        "洋行負責種植和採收茶葉",
+        "對外貿易帶動地方經濟發展"
+      ],
+      "answer": 3,
+      "explanation": "茶葉外銷的生意讓大稻埕聚集了許多茶行、洋行和工作機會，地方因此繁榮。茶主要種在附近的丘陵，再運到大稻埕加工。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-061（開港通商後的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-062",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "開港通商後，臺灣的經濟重心逐漸由南部移到北部。最主要的原因是什麼？",
+      "choices": [
+        "南部的港口全部被清廷下令關閉",
+        "茶和樟腦多產在北部，出口興盛",
+        "府城被外國軍隊長期占領",
+        "北部的平原比南部大得多"
+      ],
+      "answer": 1,
+      "explanation": "茶和樟腦多產在北部和中北部的丘陵、山區，外國人需求又大，從淡水出口很方便，財富和人口便漸漸往北集中。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-062（開港通商後的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-063",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "劉銘傳在臺灣興建鐵路、設立電報局和新式學堂。這些建設共同的目的最可能是什麼？",
+      "choices": [
+        "恢復鄭氏時期的屯田",
+        "鼓勵漢人移民到東部",
+        "推動現代化，加強防務",
+        "增加原住民族保留地"
+      ],
+      "answer": 2,
+      "explanation": "清法戰爭讓清帝國看到臺灣防務的重要。鐵路能快速運送軍隊和物資，電報能傳遞消息，學堂則培養新式人才。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-063（清帝國時期臺灣的發展與改變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-064",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "日治時期設立公學校，教臺灣兒童日語和日本的禮儀。對日本政府來說，這項政策最主要的目的是什麼？",
+      "choices": [
+        "提高臺灣的農業產量",
+        "培養配合統治的人民",
+        "培養臺灣的高級官員",
+        "讓臺灣人能參政議政"
+      ],
+      "answer": 1,
+      "explanation": "日本政府希望臺灣兒童學會日語、接受日本的規矩，將來比較容易統治。學校也帶來新知識，但升學機會並不平等。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-064（日治時期的社會變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-hub-065",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "日治時期推動自來水、下水道和預防注射，傳染病明顯減少。這說明了什麼？",
+      "choices": [
+        "衛生建設改善了人民健康",
+        "疫苗由臺灣人自行研發",
+        "人口因此大量減少",
+        "傳染病主要是日本人帶來的"
+      ],
+      "answer": 0,
+      "explanation": "乾淨的水、排水設施和預防注射，能減少鼠疫、霍亂等疾病傳播，人民更健康，人口也因此增加，而不是減少。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-065（日治時期的社會變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1",
+        "Ae-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-066",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "日治時期，林獻堂等人發起「臺灣議會設置請願運動」，向日本政府請願。他們主要想爭取什麼？",
+      "choices": [
+        "提高甘蔗的收購價格",
+        "讓臺灣回到清帝國統治",
+        "讓所有的日本人都離開臺灣",
+        "讓臺灣人能參與議定法律"
+      ],
+      "answer": 3,
+      "explanation": "當時臺灣總督能發布等同法律的命令，臺灣人沒有參與的機會。請願者希望設立議會，由臺灣民選的議員參與議定法律。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-066（日治時期的社會變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cd-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-067",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "政府以法律規定騎機車一定要戴安全帽。這項規定最主要的功能是什麼？",
+      "choices": [
+        "改善都市的空氣品質",
+        "減少騎機車的人數",
+        "保障人民的生命安全",
+        "促進安全帽的銷售"
+      ],
+      "answer": 2,
+      "explanation": "騎機車發生事故時，頭部受傷最危險，安全帽能減輕傷害。政府立法規定，是為了保護騎士和乘客的生命安全。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-067（社會規範與法律）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-068",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "小明把 1000 元存入年利率 2% 的一年期定期存款。到期時，本金加上利息一共有多少元？",
+      "choices": [
+        "1020 元",
+        "1002 元",
+        "1200 元",
+        "2000 元"
+      ],
+      "answer": 0,
+      "explanation": "年利率 2% 表示存一年可得到本金的 2%，利息是 1000 × 0.02 = 20 元，加上本金共 1020 元。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-068（我們的經濟活動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-069",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "下列四種理財方式中，哪一種的風險最低？",
+      "choices": [
+        "把錢存進銀行定期存款",
+        "投資朋友新開的餐廳",
+        "購買熱門的虛擬貨幣",
+        "購買上市公司的股票"
+      ],
+      "answer": 0,
+      "explanation": "銀行定存的利息固定，又有存款保險保障，風險最低。股票、虛擬貨幣和餐廳投資都可能讓本金變少，甚至賠光。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-069（我們的經濟活動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-070",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "保障消費者權益需要消費者、業者和政府一起努力。下列哪一項是「業者」應該做的？",
+      "choices": [
+        "訂定並執行消保法令",
+        "購物時記得向店家索取發票",
+        "誠實標示成分和有效日期",
+        "比較價格後再決定購買"
+      ],
+      "answer": 2,
+      "explanation": "業者製造或販賣商品，最清楚成分和期限，有責任誠實標示。索取發票、比較價格是消費者的事，訂定法令是政府的事。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-070（我們的經濟活動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-071",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "某地要興建大型燃煤發電廠，可以提供穩定的電力，卻引起附近居民反對。居民最可能擔心什麼？",
+      "choices": [
+        "核廢料難以處理",
+        "颱風季發電量不穩",
+        "水庫淤積蓄水減少",
+        "空氣汙染影響健康"
+      ],
+      "answer": 3,
+      "explanation": "燃燒煤會排放懸浮微粒和其他廢氣，可能影響附近居民的健康。核廢料則是核能發電的問題，和燃煤電廠無關。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-071（臺灣電力的發展）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-072",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "小美想用存了一年的零用錢，買一支很貴的新手機。下列哪一個想法，最符合「做選擇前先評估可能的風險」？",
+      "choices": [
+        "同學都在用，不買會被笑",
+        "現在買有贈品，越快越划算",
+        "手機壞了或弄丟，有沒有錢修",
+        "最新款功能最多，很值得買"
+      ],
+      "answer": 2,
+      "explanation": "評估風險就是先想「萬一出問題怎麼辦」，例如手機壞了有沒有錢修。只想到贈品和新功能，就沒有考慮可能的損失。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-072（我們的經濟活動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-073",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "臺灣的人口大多集中在西部，東部人口比較少。下列哪一個是最主要的原因？",
+      "choices": [
+        "平原廣、開發早、交通便利",
+        "東部雨量少，水源不夠用",
+        "東部離海遠，對外交通不便",
+        "西部氣候涼爽，適合居住"
+      ],
+      "answer": 0,
+      "explanation": "西部平原寬廣，適合耕種和建設，開發得早，交通也方便，所以吸引較多人居住。東部多山，平地較少，但其實離海很近。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-073（各地的發展與特色）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1",
+        "Ab-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-074",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "甲、劉銘傳擔任首任臺灣巡撫；乙、淡水等港口開港通商；丙、荷蘭人在大員建城；丁、清帝國將臺灣納入版圖。依時間先後排列，哪一個正確？",
+      "choices": [
+        "丁→丙→乙→甲",
+        "丙→乙→丁→甲",
+        "丙→丁→乙→甲",
+        "丙→丁→甲→乙"
+      ],
+      "answer": 2,
+      "explanation": "荷蘭人 1624 年起在大員建城，清帝國 1684 年將臺灣納入版圖，1860 年代開港，1885 年劉銘傳擔任首任臺灣巡撫。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-074（清帝國時期臺灣的發展與改變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-075",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "以下兩段是依史料情境改寫的內容。資料一（清代官員的紀錄）：「生番不服教化，常常出草。」資料二（原住民的口述）：「漢人一直越過界線，開墾我們的獵場。」（「生番」是當時官方帶有歧視的稱呼，現在不再使用。）兩份資料的說法不同，最可能的原因是什麼？",
+      "choices": [
+        "官員的紀錄比口述更加可信",
+        "原住民的口述比官方紀錄可信",
+        "立場不同，看事情的角度不同",
+        "兩份資料記錄的時間相差很遠"
+      ],
+      "answer": 2,
+      "explanation": "官員從統治者的角度記錄，原住民從土地被占用的角度說明。「生番」是當時帶有歧視的稱呼，讀史料時要想想是誰在說話。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-075（唐山到臺灣），題目已修訂；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ba-III-1",
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-076",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "某份統計（數字經過簡化）顯示臺灣出口值的比例：1870 年茶 20%、糖 60%、樟腦 20%；1890 年茶 55%、糖 35%、樟腦 10%。下列推論何者最合理？",
+      "choices": [
+        "南部的人口一定大量減少",
+        "糖的出口值一定比 1870 年少",
+        "茶的比例大增，北部經濟地位提高",
+        "1890 年已經不再出口樟腦"
+      ],
+      "answer": 2,
+      "explanation": "茶的比例從 20% 升到 55%，茶多產在北部，北部的經濟地位因此提高。糖的比例變小，不代表出口值一定減少，因為總額可能變大。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-076（開港通商後的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-077",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "嘉南大圳的水量不夠同時灌溉全部農田，因此實施「三年輪作」：把土地分成三區，輪流種水稻、甘蔗和雜糧。這種做法最主要是為了什麼？",
+      "choices": [
+        "讓甘蔗全部賣到歐洲",
+        "讓每區每年都能種水稻",
+        "讓有限的水公平分給各區",
+        "減少日本的稻米需求"
+      ],
+      "answer": 2,
+      "explanation": "水量不夠讓全部農田同時種稻，所以三區輪流種需水較多的水稻，有限的水才能照順序分配。每區並不是每年都能種水稻。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-077（日治時期的社會變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Ab-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-hub-078",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "某市規定公園內禁止餵食野鴿。有人說：「餵鴿子是我的自由，政府管太多。」下列哪一個回應最合理？",
+      "choices": [
+        "餵食是個人自由，政府不該管",
+        "法律規定的事情，一定全都是正確的",
+        "公園屬於政府，人民不能使用",
+        "自由不能妨害公共衛生與他人權益"
+      ],
+      "answer": 3,
+      "explanation": "大量餵食會讓鴿子聚集，糞便弄髒環境，也可能傳播疾病。個人的自由很重要，但不能影響其他人的健康和使用公園的權利。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-078（社會規範與法律）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-III-4",
+        "Ac-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-079",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "飲料店規定：每買一杯得 1 點，集滿 10 點換一杯（兌換的那杯不給點）。一杯 50 元，小明買了 20 杯。他可以換到幾杯，平均每杯大約多少元？",
+      "choices": [
+        "換 2 杯，平均每杯 50 元",
+        "換 1 杯，平均每杯約 48 元",
+        "換 2 杯，平均每杯約 45 元",
+        "換 2 杯，平均每杯 40 元"
+      ],
+      "answer": 2,
+      "explanation": "買 20 杯得到 20 點，可以換 2 杯。總共花 1000 元、喝到 22 杯，1000 ÷ 22 約 45 元，別忘了把換來的 2 杯算進去。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-079（我們的經濟活動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-III-1",
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-080",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "日治時期興建縱貫鐵路、基隆港和高雄港。下列哪一個說法最能完整評價這些建設？",
+      "choices": [
+        "主要為了方便臺灣人出國旅遊",
+        "運輸便利，但主要為日本取資源",
+        "主要為了發展臺灣的觀光產業",
+        "對臺灣有利，與日本利益無關"
+      ],
+      "answer": 1,
+      "explanation": "鐵路和港口讓運輸更方便，也方便把米、糖等物資運往日本。評價歷史建設時，要同時看帶來的好處和興建的目的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-080（日治時期的社會變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-hub-081",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "某段海岸：1950 年是沙灘和魚塭，2000 年變成工業區，2025 年部分舊廠房改建成濕地公園。這段土地利用的變化，最能反映什麼？",
+      "choices": [
+        "海岸線不斷地向海延伸",
+        "工業區的數量越來越多",
+        "魚塭的收入一直在增加",
+        "對環境的重視隨時代改變"
+      ],
+      "answer": 3,
+      "explanation": "早期為了發展經濟，把海岸改成工業區；後來人們更重視生態，又把部分廠房改成濕地公園，可見想法會隨時代改變。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-081（土地的利用與變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ca-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-082",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "排灣族的石板屋用當地的板岩搭建，冬暖夏涼；達悟族的傳統主屋半埋在地下，可以抵擋強風。兩者的共同點是什麼？",
+      "choices": [
+        "都是為了防禦外敵入侵",
+        "都要配合飛魚季節搭建",
+        "都使用竹子和茅草搭建",
+        "就地取材，配合當地環境"
+      ],
+      "answer": 3,
+      "explanation": "排灣族用山區容易取得的板岩，達悟族把主屋蓋在地面下躲避強風，都是配合當地環境。材料並不都是竹子和茅草。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-082（臺灣的位置與先民足跡）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-1",
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-083",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "想研究清帝國時期臺南府城居民的生活，下列哪一種資料最能直接提供當時的紀錄？",
+      "choices": [
+        "現在拍攝的古裝連續劇",
+        "今日府城古蹟的導覽手冊",
+        "現代人寫的府城歷史小說",
+        "當時的地方志和土地契約"
+      ],
+      "answer": 3,
+      "explanation": "地方志和土地契約是當時留下來的資料，最接近那個時代的生活。小說、戲劇和導覽手冊是後來的人整理或創作的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-083（清帝國時期臺灣的發展與改變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-084",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "有些部落傳統祭典時會上山狩獵，但山上有野生動物保育規定。後來法律規定，原住民可以依傳統文化的需要申請狩獵。這個例子說明了什麼？",
+      "choices": [
+        "為了保護文化，暫停所有保育規定",
+        "法律會考量習俗，兼顧保育與文化",
+        "只有祭典期間才需要遵守保育法",
+        "原住民狩獵不必向政府提出申請"
+      ],
+      "answer": 1,
+      "explanation": "狩獵是許多原住民族重要的文化。《野生動物保育法》讓族人依規定申請或報備後可以狩獵，同時限制種類和方式，兼顧保育。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-084（社會規範與法律）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-III-2",
+        "Bc-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-085",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "同一塊土地的三份資料：甲、清乾隆年間的契約，寫著向平埔族某社租地開墾；乙、1904 年的地圖，標示大片甘蔗田和糖廠；丙、1990 年代糖廠關閉，改成觀光園區。這塊土地用途的變化，依序反映了哪些時期的特色？",
+      "choices": [
+        "荷蘭招漢人開墾→清代糖業發展→日治觀光興起",
+        "清代漢人開墾→日治糖業發展→戰後產業轉型",
+        "鄭氏屯田開墾→日治糖業發展→清代產業轉型",
+        "清代糖業發展→日治漢人開墾→戰後產業轉型"
+      ],
+      "answer": 1,
+      "explanation": "乾隆是清代，契約記錄漢人租地開墾；1904 年是日治時期，糖業興盛；1990 年代在戰後，糖廠轉型為觀光園區。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-085（土地的利用與變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ca-III-2",
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-086",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "甲地：1 月均溫 19℃、7 月 29℃，雨量多集中在 5 到 9 月，冬季很乾燥；乙地：1 月均溫 16℃、7 月 29℃，10 月到隔年 2 月雨量最多。綜合臺灣的季風和地形，甲、乙最可能依序是哪兩個城市？",
+      "choices": [
+        "高雄、基隆",
+        "臺東、臺中",
+        "基隆、高雄",
+        "臺北、臺南"
+      ],
+      "answer": 0,
+      "explanation": "甲地冬季乾燥、1 月較溫暖，像南部的高雄；乙地冬季多雨，是東北季風迎風面的特色，像基隆。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-086（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-087",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "嘉南大圳完工後：灌溉面積大增；實施三年輪作；農民要繳交水租；稻米和甘蔗產量增加，大量輸往日本。下列哪一個評價最能兼顧這些事實？",
+      "choices": [
+        "只讓日本得利，臺灣農業沒有改變",
+        "增加產量，也服務日本、加重農民負擔",
+        "主要照顧臺灣農民，與日本利益無關",
+        "實施輪作以後，農作物產量反而減少"
+      ],
+      "answer": 1,
+      "explanation": "灌溉改善使米和甘蔗增產，但許多農產品輸往日本，農民也要負擔水租。只說好處或只說壞處，都不夠完整。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-087（日治時期的社會變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Ab-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-hub-088",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "甲、清帝國戰敗，開放淡水、安平等港口通商；乙、北部的茶葉、樟腦大量外銷；丙、大稻埕茶行、洋行林立；丁、臺灣的經濟重心逐漸北移。最合理的因果順序是哪一個？",
+      "choices": [
+        "甲→丁→乙→丙",
+        "丙→乙→甲→丁",
+        "甲→乙→丙→丁",
+        "乙→甲→丙→丁"
+      ],
+      "answer": 2,
+      "explanation": "港口開放後，茶葉和樟腦才能大量外銷；生意興盛，大稻埕出現許多茶行和洋行，經濟重心也跟著逐漸北移。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-088（開港通商後的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-089",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "研究 1895 年日軍來臺時的抗日戰爭，找到四份資料：甲、日軍隨軍記者的報導；乙、臺灣民主國官員事後寫的回憶錄；丙、2020 年出版的歷史繪本；丁、當時英國商人寫給家人的信。下列哪一個說法最合理？",
+      "choices": [
+        "甲是日方寫的，所以內容不能採用",
+        "甲乙丁都是當時人留下的，但立場不同",
+        "丙是最新出版的，所以最正確",
+        "丁是外國商人寫的，最中立可靠"
+      ],
+      "answer": 1,
+      "explanation": "記者、官員和商人都經歷過那個時代，但各有立場，要互相比對。外國人也有自己的看法，不一定就完全中立。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-089（日治時期的社會變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1",
+        "Ba-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-090",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "某山區聚落位在溪流出口；上游近年大量開墾；過去 10 年發生 3 次土石流。居民甲說：「祖先住了上百年，不想搬。」居民乙說：「先做好上游水土保持，再評估要不要遷村。」居民丙說：「明天就全部遷走。」若要兼顧安全和居民意願，下列哪一個做法最合理？",
+      "choices": [
+        "尊重甲的意見，維持現狀不必處理",
+        "只要做水土保持，豪雨時不必撤離",
+        "依丙的意見，立刻強制全部遷走",
+        "豪雨時先撤離，同時整治上游再協商"
+      ],
+      "answer": 3,
+      "explanation": "豪雨時先撤離能保住生命，整治上游能降低災害，再和居民商量要不要遷村。只做水土保持，不能保證馬上就安全。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-090（臺灣的自然環境與生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-091",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "資料一：清代的土地契約顯示，許多平埔族人把土地租給或賣給漢人；資料二：19 世紀上半，部分平埔族人集體遷往埔里盆地。綜合兩份資料，最合理的推論是什麼？",
+      "choices": [
+        "漢人和平埔族之間沒有任何往來",
+        "漢人開墾增加，平埔族土地流失而遷徙",
+        "埔里盆地是清帝國指定的漢人保留區",
+        "平埔族人喜歡山區，所以主動賣地"
+      ],
+      "answer": 1,
+      "explanation": "平埔族人把土地租出或賣出後，能使用的土地越來越少，加上漢人不斷移入，生活困難，部分族人便遷往埔里尋找新家園。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-091（唐山到臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cc-III-2",
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-092",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "小華有 10,000 元，兩年後要全部用來繳畢業旅行的費用。下列哪一種做法最合適？",
+      "choices": [
+        "放在家裡，想用就拿出來",
+        "借給同學，對方口頭說會還",
+        "全部買股票，可能多賺一些",
+        "存二年期定存，不會虧損本金"
+      ],
+      "answer": 3,
+      "explanation": "這筆錢兩年後一定要用，最重要的是不能虧損。定存到期剛好可以拿回本金和利息；股票可能賺，也可能剛好在要用時賠錢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-092（我們的經濟活動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-III-1",
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-093",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "四個情況：甲、上課遲到被老師提醒；乙、騎機車闖紅燈被開罰單；丙、在廟裡穿短褲被長輩唸；丁、偷竊被法院判刑。下列哪一個說法正確？",
+      "choices": [
+        "甲、乙違反法律，丁違反道德",
+        "丙違反法律，甲、乙違反習俗",
+        "乙、丁違反法律，丙違反習俗",
+        "只有丁違反法律，乙違反道德"
+      ],
+      "answer": 2,
+      "explanation": "闖紅燈違反交通法規，偷竊違反刑法，都是違法。在廟裡穿短褲被唸是習俗和禮節問題，上課遲到則是違反校規。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-093（社會規範與法律）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-III-2",
+        "Ac-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hub-094",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "北回歸線大約在北緯 23.5 度，以南屬於熱帶。甲地北緯 25.0 度、乙地北緯 24.1 度、丙地北緯 23.0 度、丁地北緯 23.8 度。哪一地位在熱帶？",
+      "choices": [
+        "甲地",
+        "乙地",
+        "丙地",
+        "丁地"
+      ],
+      "answer": 2,
+      "explanation": "北回歸線以南的緯度數字比 23.5 小，只有丙地的 23.0 度符合。丁地 23.8 度雖然很接近，但仍在北回歸線以北。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-094（臺灣的位置與先民足跡）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-095",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "小美在網路上買了一件衣服，收到後發現尺寸不合，第 5 天想退貨，商家說：「特價品不能退。」依照消費者保護法，下列哪一個說法正確？",
+      "choices": [
+        "特價品依法不能退貨",
+        "要商品有瑕疵才能退",
+        "在 7 天內仍可以退貨",
+        "超過 3 天就不能退貨"
+      ],
+      "answer": 2,
+      "explanation": "《消費者保護法》規定，網購收到商品後 7 天內可以退貨，不必說明理由。特價不在法定的例外裡，商家不能因此拒絕。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-095（我們的經濟活動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-096",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "甲族住在高山，傳統以狩獵和山田燒墾為生；乙族住在海島上，以捕飛魚聞名；丙族多住在花東縱谷和海岸平原，以農耕、捕魚為生，豐年祭很重要。甲、乙、丙最可能依序是哪三族？",
+      "choices": [
+        "布農族、阿美族、達悟族",
+        "阿美族、達悟族、布農族",
+        "布農族、達悟族、阿美族",
+        "達悟族、布農族、阿美族"
+      ],
+      "answer": 2,
+      "explanation": "布農族傳統上住在高山，擅長狩獵；達悟族住在蘭嶼，以捕飛魚聞名；阿美族多住在花東，豐年祭是重要的祭典。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-096（臺灣的位置與先民足跡）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-097",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "史料寫著：「這一年，清帝國在臺灣設立一府三縣，隸屬福建省。」這件事最可能發生在哪兩件事之間？",
+      "choices": [
+        "荷蘭人來臺之前、鄭氏來臺之後",
+        "鄭氏降清之後、開港通商之前",
+        "開港通商之後、臺灣建省之前",
+        "馬關條約之後、臺灣光復之前"
+      ],
+      "answer": 1,
+      "explanation": "鄭氏在 1683 年投降，清帝國第二年設立臺灣府和三個縣，隸屬福建省。開港通商是在 1860 年代，所以介於這兩件事之間。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-097（清帝國時期臺灣的發展與改變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-098",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "某沿海鄉鎮每年的地層下陷量：2015 年 8 公分、2017 年 6 公分、2019 年 4 公分、2021 年 3 公分。2016 年起，當地推動養殖改用海水、減少抽地下水。下列哪一個說法最合理？",
+      "choices": [
+        "下陷變慢，但地層仍在下陷",
+        "減抽地下水沒有效果",
+        "2021 年起不再下陷了",
+        "地層已經開始慢慢回升"
+      ],
+      "answer": 0,
+      "explanation": "每年下陷量從 8 公分減少到 3 公分，表示速度變慢，減抽地下水可能有效。但 2021 年仍下陷 3 公分，並沒有停止或回升。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-098（土地的利用與變遷）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Ca-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-099",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "17 世紀時，荷蘭人占據大員（今臺南），西班牙人占據雞籠（今基隆），雙方都和中國、日本做生意。1642 年荷蘭人出兵把西班牙人趕出臺灣，最主要的目的是什麼？",
+      "choices": [
+        "幫助明鄭攻打清帝國",
+        "取得北部的甘蔗田",
+        "保護原住民不受侵擾",
+        "獨占臺灣的轉口貿易"
+      ],
+      "answer": 3,
+      "explanation": "西班牙人在北部的據點，會和荷蘭人競爭對中國和日本的貿易。荷蘭人把對手趕走，就能獨自掌握臺灣的貿易據點。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-099（大航海時代的臺灣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1",
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hub-100",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "小明每月零用錢 1,000 元：飲料零食 400 元、文具 150 元、儲蓄 200 元、娛樂 250 元。他想每月多存 200 元，又不影響上學需要。下列哪一個調整最合理？",
+      "choices": [
+        "飲料零食減少 200 元",
+        "文具費減少 150 元",
+        "娛樂費增加 200 元",
+        "儲蓄改為 0 元"
+      ],
+      "answer": 0,
+      "explanation": "飲料零食屬於「想要」，從 400 元減為 200 元，就能每月多存 200 元。文具是上學需要的，不適合優先刪減。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so5-100（我們的經濟活動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-III-1",
+        "Da-III-1"
+      ]
+    }
+  ]
+}

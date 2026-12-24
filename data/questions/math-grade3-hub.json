@@ -1,0 +1,1664 @@
+{
+  "subject": "math",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "math-g3-hub-001",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "3 個千和 5 個十合起來是多少？",
+      "choices": [
+        "30050",
+        "350",
+        "3050",
+        "3500"
+      ],
+      "answer": 2,
+      "explanation": "3 個千是 3000，5 個十是 50，3000 + 50 = 3050。百位沒有數字要補 0，寫成 3500 就變成 5 個百了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-001（10000以內的數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-1"
+      ]
+    },
+    {
+      "id": "math-g3-hub-002",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "4083 的「8」在哪一位？",
+      "choices": [
+        "十位",
+        "百位",
+        "千位",
+        "個位"
+      ],
+      "answer": 0,
+      "explanation": "從右邊數起，依序是個位 3、十位 8、百位 0、千位 4，所以 8 在十位，表示 8 個十，也就是 80。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-002（10000以內的數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-1"
+      ]
+    },
+    {
+      "id": "math-g3-hub-003",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "457 + 386 = ？",
+      "choices": [
+        "833",
+        "743",
+        "843",
+        "733"
+      ],
+      "answer": 2,
+      "explanation": "個位 7 + 6 = 13，進 1；十位 5 + 8 + 1 = 14，再進 1；百位 4 + 3 + 1 = 8，所以 457 + 386 = 843。忘記進位就會算成 733。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-003（四位數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-hub-004",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "702 − 268 = ？",
+      "choices": [
+        "970",
+        "434",
+        "444",
+        "534"
+      ],
+      "answer": 1,
+      "explanation": "702 的十位是 0，要從百位借 1，再借給個位。702 − 268 = 434，用 434 + 268 = 702 檢查，正確。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-004（四位數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-hub-005",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "238 × 3 = ？",
+      "choices": [
+        "714",
+        "694",
+        "734",
+        "614"
+      ],
+      "answer": 0,
+      "explanation": "200 × 3 = 600，30 × 3 = 90，8 × 3 = 24，合起來 600 + 90 + 24 = 714。別忘了個位 24 要向十位進 2。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-005（乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-3"
+      ]
+    },
+    {
+      "id": "math-g3-hub-006",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "56 ÷ 7 = ？",
+      "choices": [
+        "8",
+        "7",
+        "9",
+        "49"
+      ],
+      "answer": 0,
+      "explanation": "想乘法：7 乘以多少是 56？因為 7 × 8 = 56，所以 56 ÷ 7 = 8。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-006（除法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-4"
+      ]
+    },
+    {
+      "id": "math-g3-hub-007",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "29 顆彈珠平分給 4 人，每人最多幾顆？剩幾顆？",
+      "choices": [
+        "每人6顆，剩5顆",
+        "每人8顆，剩3顆",
+        "每人7顆，剩1顆",
+        "每人7顆，剩2顆"
+      ],
+      "answer": 2,
+      "explanation": "4 × 7 = 28，29 − 28 = 1，所以每人 7 顆，剩 1 顆。如果每人 6 顆會剩 5 顆，還夠每人再分 1 顆，就不是最多了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-007（除法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-4"
+      ]
+    },
+    {
+      "id": "math-g3-hub-008",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "一條緞帶平分成 5 段，3 段是全長的幾分之幾？",
+      "choices": [
+        "1/5",
+        "3/8",
+        "5/3",
+        "3/5"
+      ],
+      "answer": 3,
+      "explanation": "平分成 5 段，每段是全長的 1/5，3 段就是 3 個 1/5，也就是 3/5。平分的份數 5 要當分母，不是當分子。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-008（分數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-9"
+      ]
+    },
+    {
+      "id": "math-g3-hub-009",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "1/6 和 1/4 比較，哪一個比較大？",
+      "choices": [
+        "1/6 比較大",
+        "1/4 比較大",
+        "一樣大",
+        "無法比較"
+      ],
+      "answer": 1,
+      "explanation": "同樣大的東西，平分成 4 份的每一份，比平分成 6 份的每一份大，所以 1/4 比較大。分母大表示分得多，每份反而小。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-009（分數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-9"
+      ]
+    },
+    {
+      "id": "math-g3-hub-010",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "2/7 + 3/7 = ？",
+      "choices": [
+        "5/7",
+        "5/14",
+        "6/7",
+        "1/7"
+      ],
+      "answer": 0,
+      "explanation": "2 個 1/7 加 3 個 1/7，是 5 個 1/7，所以 2/7 + 3/7 = 5/7。每一份的大小沒變，分母不可以相加變成 14。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-010（分數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-9"
+      ]
+    },
+    {
+      "id": "math-g3-hub-011",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "1 公升等於幾毫升？",
+      "choices": [
+        "100毫升",
+        "10000毫升",
+        "10毫升",
+        "1000毫升"
+      ],
+      "answer": 3,
+      "explanation": "1 公升 = 1000 毫升。想一想，兩瓶 500 毫升的水合起來，剛好就是 1 公升。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-011（公升和毫升）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-15"
+      ]
+    },
+    {
+      "id": "math-g3-hub-012",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "一瓶水 600 毫升，喝掉 250 毫升，還剩幾毫升？",
+      "choices": [
+        "340毫升",
+        "850毫升",
+        "350毫升",
+        "450毫升"
+      ],
+      "answer": 2,
+      "explanation": "喝掉要用減法：600 − 250 = 350，還剩 350 毫升。如果用加的會變成 850 毫升，比原來還多，不合理。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-012（公升和毫升）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-15"
+      ]
+    },
+    {
+      "id": "math-g3-hub-013",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "3 公斤 200 公克等於幾公克？",
+      "choices": [
+        "32000公克",
+        "3020公克",
+        "3200公克",
+        "320公克"
+      ],
+      "answer": 2,
+      "explanation": "1 公斤是 1000 公克，3 公斤是 3000 公克，3000 + 200 = 3200，所以是 3200 公克。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-013（公斤和公克）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-16"
+      ]
+    },
+    {
+      "id": "math-g3-hub-014",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "長方形長 8 公分、寬 5 公分，周長是幾公分？",
+      "choices": [
+        "13公分",
+        "21公分",
+        "40公分",
+        "26公分"
+      ],
+      "answer": 3,
+      "explanation": "長方形有 2 條長和 2 條寬。8 + 5 = 13，13 × 2 = 26，周長是 26 公分。只算 8 + 5 的話，只有走了半圈。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-014（角、正方形和長方形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-2-4",
+        "S-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-hub-015",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "正方形的周長是 36 公分，一邊長幾公分？",
+      "choices": [
+        "6公分",
+        "12公分",
+        "9公分",
+        "18公分"
+      ],
+      "answer": 2,
+      "explanation": "正方形的 4 條邊一樣長，周長是 4 條邊的總長，所以一邊長是 36 ÷ 4 = 9 公分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-015（角、正方形和長方形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-2-4",
+        "S-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-hub-016",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "3 分 20 秒等於幾秒？",
+      "choices": [
+        "200秒",
+        "180秒",
+        "50秒",
+        "320秒"
+      ],
+      "answer": 0,
+      "explanation": "1 分是 60 秒，3 分是 60 × 3 = 180 秒，再加 20 秒，180 + 20 = 200 秒。1 分不是 100 秒，所以不會是 320 秒。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-016（時間）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-17"
+      ]
+    },
+    {
+      "id": "math-g3-hub-017",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "每箱有 24 瓶果汁，6 箱一共有幾瓶？",
+      "choices": [
+        "30瓶",
+        "144瓶",
+        "124瓶",
+        "134瓶"
+      ],
+      "answer": 1,
+      "explanation": "每箱 24 瓶，有 6 箱，用乘法：24 × 6 = 144，一共 144 瓶。可以拆成 20 × 6 = 120 和 4 × 6 = 24，再相加。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-017（乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-3"
+      ]
+    },
+    {
+      "id": "math-g3-hub-018",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "一個圓的半徑是 4 公分，直徑是幾公分？",
+      "choices": [
+        "4公分",
+        "8公分",
+        "2公分",
+        "16公分"
+      ],
+      "answer": 1,
+      "explanation": "直徑通過圓心，長度是 2 條半徑，所以 4 × 2 = 8 公分。如果用 4 ÷ 2，就把直徑和半徑弄反了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-018（圓）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3-3"
+      ]
+    },
+    {
+      "id": "math-g3-hub-019",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "帶 100 元買 3 枝 25 元的筆，可以找回幾元？",
+      "choices": [
+        "25元",
+        "35元",
+        "50元",
+        "75元"
+      ],
+      "answer": 0,
+      "explanation": "先算 3 枝筆的價錢：25 × 3 = 75 元，再算找回的錢：100 − 75 = 25 元。75 元是花掉的錢，不是找回的錢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-019（兩步驟應用問題）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-2-8",
+        "N-3-3"
+      ]
+    },
+    {
+      "id": "math-g3-hub-020",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "7 公分 8 毫米等於幾毫米？",
+      "choices": [
+        "78毫米",
+        "87毫米",
+        "15毫米",
+        "708毫米"
+      ],
+      "answer": 0,
+      "explanation": "1 公分是 10 毫米，7 公分是 70 毫米，70 + 8 = 78，所以是 78 毫米。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-020（毫米）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-12"
+      ]
+    },
+    {
+      "id": "math-g3-hub-021",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "5000 + 600 + 7 = ？",
+      "choices": [
+        "5670",
+        "567",
+        "5607",
+        "50607"
+      ],
+      "answer": 2,
+      "explanation": "5 個千、6 個百、7 個一，十位沒有數要補 0，所以 5000 + 600 + 7 = 5607。5670 是把 7 放錯到十位了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-021（10000以內的數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-1"
+      ]
+    },
+    {
+      "id": "math-g3-hub-022",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "比 6000 少 1 的數是多少？",
+      "choices": [
+        "5900",
+        "5000",
+        "6001",
+        "5999"
+      ],
+      "answer": 3,
+      "explanation": "6000 − 1 = 5999。也可以倒過來檢查：5999 + 1 = 6000。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-022（10000以內的數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-1"
+      ]
+    },
+    {
+      "id": "math-g3-hub-023",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "下面哪一個四位數最大？",
+      "choices": [
+        "7980",
+        "7809",
+        "7089",
+        "7908"
+      ],
+      "answer": 0,
+      "explanation": "千位都是 7，先比百位，9 比 8 和 0 大，剩下 7980 和 7908。再比十位，8 比 0 大，所以 7980 最大。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-023（10000以內的數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-1"
+      ]
+    },
+    {
+      "id": "math-g3-hub-024",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "1000 − 365 = ？",
+      "choices": [
+        "745",
+        "735",
+        "635",
+        "1365"
+      ],
+      "answer": 2,
+      "explanation": "1000 − 300 = 700，700 − 65 = 635，所以 1000 − 365 = 635。連續退位容易出錯，可以用 635 + 365 = 1000 檢查。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-024（四位數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-hub-025",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "468 × 3 = ？",
+      "choices": [
+        "1284",
+        "1394",
+        "1204",
+        "1404"
+      ],
+      "answer": 3,
+      "explanation": "400 × 3 = 1200，60 × 3 = 180，8 × 3 = 24，1200 + 180 + 24 = 1404。進位的數要記得加上去。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-025（乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-3"
+      ]
+    },
+    {
+      "id": "math-g3-hub-026",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "125 × 8 = ？",
+      "choices": [
+        "1600",
+        "816",
+        "1000",
+        "960"
+      ],
+      "answer": 2,
+      "explanation": "100 × 8 = 800，25 × 8 = 200，800 + 200 = 1000，所以 125 × 8 = 1000。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-026（乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-3"
+      ]
+    },
+    {
+      "id": "math-g3-hub-027",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "84 ÷ 4 = ？",
+      "choices": [
+        "24",
+        "20",
+        "21",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "80 ÷ 4 = 20，4 ÷ 4 = 1，20 + 1 = 21。個位的 4 也要除，只算到 20 就漏掉了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-027（除法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-5"
+      ]
+    },
+    {
+      "id": "math-g3-hub-028",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "96 ÷ 6 = ？",
+      "choices": [
+        "15",
+        "16",
+        "17",
+        "90"
+      ],
+      "answer": 1,
+      "explanation": "先分 9 個十，每份 1 個十，剩 3 個十；3 個十和 6 合成 36，36 ÷ 6 = 6，所以 96 ÷ 6 = 16。檢查：16 × 6 = 96。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-028（除法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-5"
+      ]
+    },
+    {
+      "id": "math-g3-hub-029",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "50 人要搭船，每艘船最多坐 6 人，至少要幾艘船？",
+      "choices": [
+        "8艘",
+        "9艘",
+        "7艘",
+        "10艘"
+      ],
+      "answer": 1,
+      "explanation": "50 ÷ 6 = 8 餘 2，8 艘船只能坐 48 人，剩下的 2 人也要搭船，所以要再加 1 艘：8 + 1 = 9 艘。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-029（除法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-4"
+      ]
+    },
+    {
+      "id": "math-g3-hub-030",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "3 個 1/8 是多少？",
+      "choices": [
+        "1/24",
+        "8/3",
+        "3/8",
+        "4/8"
+      ],
+      "answer": 2,
+      "explanation": "1/8 是平分成 8 份中的 1 份，3 個 1/8 就是其中的 3 份，也就是 3/8。分母 8 不變，不是把 8 乘以 3。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-030（分數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-9"
+      ]
+    },
+    {
+      "id": "math-g3-hub-031",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "1 − 2/5 = ？",
+      "choices": [
+        "1/5",
+        "3/5",
+        "3/10",
+        "2/5"
+      ],
+      "answer": 1,
+      "explanation": "1 就是 5 個 1/5，也就是 5/5。5/5 − 2/5 = 3/5，拿走 2 個 1/5，還剩 3 個 1/5。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-031（分數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-9"
+      ]
+    },
+    {
+      "id": "math-g3-hub-032",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "一盒蛋糕平分成 6 塊，吃了 2 塊，剩下全盒的幾分之幾？",
+      "choices": [
+        "2/6",
+        "4/6",
+        "2/4",
+        "6/4"
+      ],
+      "answer": 1,
+      "explanation": "一盒是 6 塊，吃掉 2 塊後剩 6 − 2 = 4 塊，是全盒的 4/6。2/6 是吃掉的部分，題目問的是剩下的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-032（分數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-9"
+      ]
+    },
+    {
+      "id": "math-g3-hub-033",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "0.7 是幾個 0.1？",
+      "choices": [
+        "70個",
+        "1個",
+        "10個",
+        "7個"
+      ],
+      "answer": 3,
+      "explanation": "把 1 平分成 10 份，每份是 0.1；0.7 是其中的 7 份，所以是 7 個 0.1。10 個 0.1 就變成 1 了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-033（一位小數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-10"
+      ]
+    },
+    {
+      "id": "math-g3-hub-034",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "2.6 + 1.5 = ？",
+      "choices": [
+        "4.1",
+        "3.11",
+        "3.1",
+        "41"
+      ],
+      "answer": 0,
+      "explanation": "小數點對齊再加：0.6 + 0.5 = 1.1，2 + 1 = 3，3 + 1.1 = 4.1。十分位滿 10 要進位到個位，不能寫成 3.11。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-034（一位小數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-10"
+      ]
+    },
+    {
+      "id": "math-g3-hub-035",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "3 毫米是幾公分？",
+      "choices": [
+        "3公分",
+        "0.3公分",
+        "0.03公分",
+        "30公分"
+      ],
+      "answer": 1,
+      "explanation": "1 公分平分成 10 份，每份是 1 毫米，也就是 0.1 公分。3 毫米是 3 個 0.1 公分，就是 0.3 公分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-035（毫米）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-10",
+        "N-3-12"
+      ]
+    },
+    {
+      "id": "math-g3-hub-036",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "2 公升 50 毫升等於幾毫升？",
+      "choices": [
+        "2050毫升",
+        "2500毫升",
+        "250毫升",
+        "20050毫升"
+      ],
+      "answer": 0,
+      "explanation": "2 公升是 2000 毫升，2000 + 50 = 2050，所以是 2050 毫升。50 是 5 個十，不能放到百位變成 2500。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-036（公升和毫升）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-15"
+      ]
+    },
+    {
+      "id": "math-g3-hub-037",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "一袋米 5 公斤，吃掉 1 公斤 400 公克，還剩多少？",
+      "choices": [
+        "4公斤600公克",
+        "4公斤400公克",
+        "3公斤400公克",
+        "3公斤600公克"
+      ],
+      "answer": 3,
+      "explanation": "5 公斤可以換成 4 公斤 1000 公克。4 − 1 = 3，1000 − 400 = 600，還剩 3 公斤 600 公克。借了 1 公斤，公斤數要記得少 1。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-037（公斤和公克）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-16"
+      ]
+    },
+    {
+      "id": "math-g3-hub-038",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "三角形三邊各長 7、9、12 公分，周長是幾公分？",
+      "choices": [
+        "27公分",
+        "28公分",
+        "16公分",
+        "21公分"
+      ],
+      "answer": 1,
+      "explanation": "周長是三條邊的總長：7 + 9 + 12 = 28 公分。只加其中兩條邊的話，就沒有繞完一圈。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-038（角、正方形和長方形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-2-4"
+      ]
+    },
+    {
+      "id": "math-g3-hub-039",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "在同一個圓裡，所有的半徑長度怎樣？",
+      "choices": [
+        "方向不同就不一樣長",
+        "都是直徑的 2 倍",
+        "只有對齊的才一樣長",
+        "都一樣長"
+      ],
+      "answer": 3,
+      "explanation": "半徑是從圓心到圓周上的線段。同一個圓裡，圓周上每一點離圓心都一樣遠，所以不管哪個方向，半徑都一樣長。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-039（圓）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3-3"
+      ]
+    },
+    {
+      "id": "math-g3-hub-040",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "從 8 點 40 分到 9 點 15 分，經過幾分鐘？",
+      "choices": [
+        "25分鐘",
+        "75分鐘",
+        "45分鐘",
+        "35分鐘"
+      ],
+      "answer": 3,
+      "explanation": "8 點 40 分到 9 點是 20 分鐘，9 點到 9 點 15 分是 15 分鐘，20 + 15 = 35，經過 35 分鐘。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-040（時間）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-17"
+      ]
+    },
+    {
+      "id": "math-g3-hub-041",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "每盒巧克力裝 4 排、每排 6 顆。5 盒巧克力一共有幾顆？",
+      "choices": [
+        "120顆",
+        "30顆",
+        "24顆",
+        "15顆"
+      ],
+      "answer": 0,
+      "explanation": "先算 1 盒有幾顆：6 × 4 = 24 顆，再算 5 盒：24 × 5 = 120 顆。24 顆只是一盒的數量。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-041（兩步驟應用問題）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-7"
+      ]
+    },
+    {
+      "id": "math-g3-hub-042",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "小美用 1 平方公分的小正方形排出長方形，排了 3 排、每排 5 個，再多排 1 排同樣的，面積變成多少？",
+      "choices": [
+        "16平方公分",
+        "18平方公分",
+        "15平方公分",
+        "20平方公分"
+      ],
+      "answer": 3,
+      "explanation": "原來有 3 排，再多 1 排是 4 排。每排 5 個，5 × 4 = 20 個，每個是 1 平方公分，所以面積是 20 平方公分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-042（面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-14"
+      ]
+    },
+    {
+      "id": "math-g3-hub-043",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "24 顆糖的 3/8 是幾顆？",
+      "choices": [
+        "9顆",
+        "21顆",
+        "11顆",
+        "3顆"
+      ],
+      "answer": 0,
+      "explanation": "把 24 顆平分成 8 份，每份 24 ÷ 8 = 3 顆，3/8 是其中的 3 份，3 × 3 = 9 顆。3 顆只是 1/8 而已。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-043（分數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-9"
+      ]
+    },
+    {
+      "id": "math-g3-hub-044",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "電影從 2 點 50 分開始，演了 1 小時 25 分，幾點幾分結束？",
+      "choices": [
+        "3點15分",
+        "4點25分",
+        "4點15分",
+        "5點15分"
+      ],
+      "answer": 2,
+      "explanation": "2 點 50 分過 1 小時是 3 點 50 分，再過 10 分是 4 點，還有 25 − 10 = 15 分，所以是 4 點 15 分結束。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-044（時間）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-17"
+      ]
+    },
+    {
+      "id": "math-g3-hub-045",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "一條數線從 0 到 100 平均分成 10 格。從 0 往右數第 6 格的刻度是多少？",
+      "choices": [
+        "50",
+        "6",
+        "600",
+        "60"
+      ],
+      "answer": 3,
+      "explanation": "10 格合起來是 100，每格就是 10。從 0 往右數 6 格，10 × 6 = 60，所以刻度是 60。6 是格數，不是刻度。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-045（毫米與數線）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-11"
+      ]
+    },
+    {
+      "id": "math-g3-hub-046",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "一條數線上，相鄰兩個刻度都相差 50。從刻度 300 往右數 4 格，是多少？",
+      "choices": [
+        "304",
+        "500",
+        "340",
+        "350"
+      ],
+      "answer": 1,
+      "explanation": "每格是 50，往右 4 格共 50 × 4 = 200，300 + 200 = 500。每往右 1 格要加 50，不是加 1 或加 10。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-046（毫米與數線）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-11"
+      ]
+    },
+    {
+      "id": "math-g3-hub-047",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "一臺玩具車 398 元，老師要買 6 臺當獎品。用估算的方法，大約要準備多少元？",
+      "choices": [
+        "約24000元",
+        "約1800元",
+        "約240元",
+        "約2400元"
+      ],
+      "answer": 3,
+      "explanation": "398 很接近 400，把它看成 400 來估算：400 × 6 = 2400，大約要準備 2400 元。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-047（乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-8"
+      ]
+    },
+    {
+      "id": "math-g3-hub-048",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "小美有 35 張貼紙，姊姊又給她 13 張。小美把全部的貼紙平分給 6 個好朋友，每人分到幾張？",
+      "choices": [
+        "48張",
+        "8張",
+        "9張",
+        "5張"
+      ],
+      "answer": 1,
+      "explanation": "先算全部有幾張：35 + 13 = 48 張，再平分給 6 人：48 ÷ 6 = 8，每人分到 8 張。48 張是還沒分的總數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-048（兩步驟應用問題）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-7"
+      ]
+    },
+    {
+      "id": "math-g3-hub-049",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "一盒餅乾有 60 片，吃掉 12 片後，剩下的每 8 片裝成一袋。可以裝成幾袋？",
+      "choices": [
+        "9袋",
+        "7袋",
+        "6袋",
+        "48袋"
+      ],
+      "answer": 2,
+      "explanation": "先算剩下幾片：60 − 12 = 48 片，再算可以裝幾袋：48 ÷ 8 = 6，可以裝成 6 袋。48 是餅乾的片數，不是袋數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-049（兩步驟應用問題）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-7"
+      ]
+    },
+    {
+      "id": "math-g3-hub-050",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "453 ÷ 3 = ？",
+      "choices": [
+        "151",
+        "115",
+        "141",
+        "150"
+      ],
+      "answer": 0,
+      "explanation": "400 分成 3 份，每份 1 個百，剩 1 個百；和 50 合成 15 個十，每份 5 個十；3 ÷ 3 = 1，所以 453 ÷ 3 = 151。檢查：151 × 3 = 453。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-050（除法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-5"
+      ]
+    },
+    {
+      "id": "math-g3-hub-051",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "一條 125 公分長的緞帶，每 6 公分剪成一段，最多可以剪成幾段？還剩幾公分？",
+      "choices": [
+        "2段，剩5公分",
+        "19段，剩11公分",
+        "20段，剩5公分",
+        "21段，剩1公分"
+      ],
+      "answer": 2,
+      "explanation": "125 ÷ 6 = 20 餘 5，最多剪 20 段，剩 5 公分。如果說 19 段剩 11 公分，11 比 6 大，還能再剪 1 段。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-051（除法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-5"
+      ]
+    },
+    {
+      "id": "math-g3-hub-052",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "一題除法的除數是 6、商是 27、餘數是 4。被除數是多少？",
+      "choices": [
+        "162",
+        "158",
+        "37",
+        "166"
+      ],
+      "answer": 3,
+      "explanation": "被除數是除數乘以商，再加餘數：27 × 6 = 162，162 + 4 = 166。只算到 162 就漏掉餘數了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-052（乘與除）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "R-3-1"
+      ]
+    },
+    {
+      "id": "math-g3-hub-053",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "一個數除以 7，商是 12，而且餘數是可能出現的最大餘數。這個數是多少？",
+      "choices": [
+        "84",
+        "91",
+        "96",
+        "90"
+      ],
+      "answer": 3,
+      "explanation": "餘數要比除數 7 小，所以最大的餘數是 6。12 × 7 = 84，84 + 6 = 90。餘數不可能是 7，所以不會是 91。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-053（乘除的應用）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-6",
+        "R-3-1"
+      ]
+    },
+    {
+      "id": "math-g3-hub-054",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "1.9 再加上 0.1 是多少？",
+      "choices": [
+        "2",
+        "1.91",
+        "2.9",
+        "1.10"
+      ],
+      "answer": 0,
+      "explanation": "1.9 是 19 個 0.1，再加 1 個 0.1 是 20 個 0.1，也就是 2。十分位滿 10 要進位，不會變成 1.10。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-054（小數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-10"
+      ]
+    },
+    {
+      "id": "math-g3-hub-055",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "哥哥跳遠跳了 2.4 公尺，弟弟比哥哥少跳 0.7 公尺。兩人一共跳了幾公尺？",
+      "choices": [
+        "4.1公尺",
+        "1.7公尺",
+        "3.1公尺",
+        "5.5公尺"
+      ],
+      "answer": 0,
+      "explanation": "先算弟弟跳的長度：2.4 − 0.7 = 1.7 公尺，再把兩人加起來：2.4 + 1.7 = 4.1 公尺。1.7 公尺只是弟弟一個人跳的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-055（小數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-10"
+      ]
+    },
+    {
+      "id": "math-g3-hub-056",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "下面哪一個時刻，時鐘的長針和短針正好形成一個直角？",
+      "choices": [
+        "6點整",
+        "12點整",
+        "9點整",
+        "2點整"
+      ],
+      "answer": 2,
+      "explanation": "9 點整時，短針指 9，長針指 12，中間隔 3 大格，剛好是鐘面的四分之一圈，形成直角。6 點整時，兩針排成一直線。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-056（角）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-13",
+        "S-3-1"
+      ]
+    },
+    {
+      "id": "math-g3-hub-057",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "一張長方形的紙，在一個角的附近斜斜地剪一刀：從一條邊上的一點，剪到相鄰另一條邊上的一點（都不經過紙的頂點），剪掉一個小三角形。剩下的那一大塊紙有幾個角？",
+      "choices": [
+        "6個",
+        "3個",
+        "5個",
+        "4個"
+      ],
+      "answer": 2,
+      "explanation": "原來有 4 個角，剪掉 1 個角剩 3 個，剪開的那條邊兩端又多出 2 個新的角，3 + 2 = 5 個。可以拿一張紙剪剪看。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-057（角）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3-1",
+        "S-3-4"
+      ]
+    },
+    {
+      "id": "math-g3-hub-058",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "下面哪一個特徵，是正方形一定有、但長方形「不一定」有的？",
+      "choices": [
+        "4個角都是直角",
+        "對邊一樣長",
+        "4條邊都一樣長",
+        "有4個頂點"
+      ],
+      "answer": 2,
+      "explanation": "正方形和長方形都有 4 個直角、4 個頂點，對邊也都一樣長。只有「4 條邊都一樣長」是正方形一定有，長方形不一定有的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-058（角、正方形和長方形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-hub-059",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "在一個長 10 公分、寬 6 公分的長方形裡，畫一個最大的圓。這個圓的半徑是幾公分？",
+      "choices": [
+        "3公分",
+        "5公分",
+        "6公分",
+        "10公分"
+      ],
+      "answer": 0,
+      "explanation": "圓不能超出長方形，直徑最長只能和較短的邊一樣，是 6 公分。半徑是直徑的一半，6 ÷ 2 = 3 公分。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-059（圓）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3-3"
+      ]
+    },
+    {
+      "id": "math-g3-hub-060",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "4 個一樣大的圓排成一排，相鄰的圓都碰在一起，剛好放進一個長 48 公分的長方形盒子裡（圓都碰到盒子的邊）。盒子的寬是幾公分？",
+      "choices": [
+        "6公分",
+        "12公分",
+        "24公分",
+        "4公分"
+      ],
+      "answer": 1,
+      "explanation": "4 個圓的直徑合起來是 48 公分，每個圓的直徑是 48 ÷ 4 = 12 公分。盒子的寬剛好是一個圓的直徑，所以是 12 公分。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-060（圓）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3-3"
+      ]
+    },
+    {
+      "id": "math-g3-hub-061",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "甲長方形用 1 平方公分的方格排成 5 排、每排 4 格；乙正方形每邊排 4 格。甲的面積比乙大幾平方公分？",
+      "choices": [
+        "1平方公分",
+        "4平方公分",
+        "20平方公分",
+        "36平方公分"
+      ],
+      "answer": 1,
+      "explanation": "甲有 4 × 5 = 20 格，乙有 4 × 4 = 16 格，20 − 16 = 4 格，每格 1 平方公分，所以甲比乙大 4 平方公分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-061（面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-14"
+      ]
+    },
+    {
+      "id": "math-g3-hub-062",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "把 12 個 1 平方公分的方格全部用完，排成一個長方形（正方形也算）。長和寬一共有幾種不同的排法？（長 4、寬 3 和長 3、寬 4 算同一種）",
+      "choices": [
+        "6種",
+        "2種",
+        "4種",
+        "3種"
+      ],
+      "answer": 3,
+      "explanation": "找出相乘是 12 的兩個數：12 × 1 = 12、6 × 2 = 12、4 × 3 = 12，共 3 種。長寬對調算同一種，所以不是 6 種。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-062（面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-14"
+      ]
+    },
+    {
+      "id": "math-g3-hub-063",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "下面哪一樣東西的容量，最適合用「公升」來表示？",
+      "choices": [
+        "一瓶眼藥水",
+        "浴缸裝的水",
+        "一湯匙的水",
+        "一小瓶養樂多"
+      ],
+      "answer": 1,
+      "explanation": "1 公升是 1000 毫升，適合表示比較多的水量，像浴缸裝的水。眼藥水、一湯匙水和小瓶養樂多都很少，用毫升比較適合。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-063（公升和毫升）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-15"
+      ]
+    },
+    {
+      "id": "math-g3-hub-064",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "一瓶 1 公升的果汁，倒出 3 杯，每杯 250 毫升。瓶子裡還剩幾毫升？",
+      "choices": [
+        "250毫升",
+        "997毫升",
+        "750毫升",
+        "850毫升"
+      ],
+      "answer": 0,
+      "explanation": "1 公升是 1000 毫升，倒出 250 × 3 = 750 毫升，還剩 1000 − 750 = 250 毫升。750 毫升是倒出來的量。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-064（公升和毫升）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-15",
+        "N-3-3"
+      ]
+    },
+    {
+      "id": "math-g3-hub-065",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "一顆西瓜重 3 公斤 600 公克，一顆鳳梨重 1 公斤 800 公克。西瓜比鳳梨重多少？",
+      "choices": [
+        "2公斤200公克",
+        "5公斤400公克",
+        "2公斤800公克",
+        "1公斤800公克"
+      ],
+      "answer": 3,
+      "explanation": "600 公克不夠減 800 公克，把 3 公斤 600 公克換成 2 公斤 1600 公克。2 − 1 = 1，1600 − 800 = 800，重 1 公斤 800 公克。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-065（公斤和公克）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-16"
+      ]
+    },
+    {
+      "id": "math-g3-hub-066",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "跑步比賽，小明跑了 1 分 15 秒，小華比小明慢 20 秒。小華跑了幾秒？",
+      "choices": [
+        "55秒",
+        "135秒",
+        "95秒",
+        "115秒"
+      ],
+      "answer": 2,
+      "explanation": "1 分 15 秒是 60 + 15 = 75 秒。小華比較慢，花的時間比較多，75 + 20 = 95 秒。用減法得到 55 秒，就變成比較快了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-066（時間）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-17"
+      ]
+    },
+    {
+      "id": "math-g3-hub-067",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "三年級「早餐吃什麼」調查：男生吃麵包 8 人、吃飯糰 6 人；女生吃麵包 9 人、吃飯糰 5 人。吃麵包的比吃飯糰的多幾人？",
+      "choices": [
+        "17人",
+        "6人",
+        "11人",
+        "3人"
+      ],
+      "answer": 1,
+      "explanation": "吃麵包有 8 + 9 = 17 人，吃飯糰有 6 + 5 = 11 人，17 − 11 = 6，多 6 人。17 人和 11 人都只是中間的答案。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-067（統計表）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-3-1"
+      ]
+    },
+    {
+      "id": "math-g3-hub-068",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "數字依照規律排列：3、5、9、15、23、□。□ 是多少？",
+      "choices": [
+        "31",
+        "30",
+        "35",
+        "33"
+      ],
+      "answer": 3,
+      "explanation": "看相鄰兩數差多少：依序多 2、多 4、多 6、多 8，每次多加 2，所以下一次要多 10，23 + 10 = 33。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-068（尋找規律）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "R-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-hub-069",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "用火柴棒排一排相連的三角形：1 個三角形用 3 根，2 個用 5 根，3 個用 7 根……照這樣排，10 個三角形要用幾根？",
+      "choices": [
+        "30根",
+        "21根",
+        "19根",
+        "20根"
+      ],
+      "answer": 1,
+      "explanation": "第 1 個三角形用 3 根，後面每多 1 個只要再加 2 根。還要多 9 個，2 × 9 = 18，3 + 18 = 21 根。相連的邊共用，所以不是 30 根。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-069（尋找規律）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "R-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-hub-070",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "一盒彈珠，每次拿 4 顆剛好拿完，每次拿 5 顆也剛好拿完。這盒彈珠在 30 顆到 50 顆之間，一共有幾顆？",
+      "choices": [
+        "40顆",
+        "36顆",
+        "45顆",
+        "32顆"
+      ],
+      "answer": 0,
+      "explanation": "每次拿 5 顆能拿完，30 到 50 之間有 30、35、40、45、50。其中只有 40 也能每次拿 4 顆拿完，40 ÷ 4 = 10，所以是 40 顆。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-070（除法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-4"
+      ]
+    },
+    {
+      "id": "math-g3-hub-071",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "一個二位數乘以 4，積是三位數，而且積的百位數字是 1。這個二位數最大是多少？",
+      "choices": [
+        "50",
+        "45",
+        "25",
+        "49"
+      ],
+      "answer": 3,
+      "explanation": "積的百位是 1，表示積比 200 小。50 × 4 = 200，太大了；49 × 4 = 196，剛好可以，所以最大是 49。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-071（乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-3"
+      ]
+    },
+    {
+      "id": "math-g3-hub-072",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "一條繩子，哥哥用了全長的 3/8，弟弟用了全長的 2/8，剩下的部分長 6 公分。整條繩子長幾公分？",
+      "choices": [
+        "48公分",
+        "16公分",
+        "11公分",
+        "24公分"
+      ],
+      "answer": 1,
+      "explanation": "兩人共用了 3/8 + 2/8 = 5/8，剩下 1 − 5/8 = 3/8。3 份長 6 公分，1 份是 6 ÷ 3 = 2 公分，全長有 8 份，2 × 8 = 16 公分。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-072（分數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-9"
+      ]
+    },
+    {
+      "id": "math-g3-hub-073",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "用 8 個一樣大的小正方體，堆成一個 2 層、每層 2 排、每排 2 個的大正方體，把大正方體的外面全部塗上紅色再拆開。每個小正方體有幾個面是紅色的？",
+      "choices": [
+        "6個面",
+        "1個面",
+        "3個面",
+        "2個面"
+      ],
+      "answer": 2,
+      "explanation": "每個小正方體都在大正方體的角落，有 3 個面露在外面被塗到顏色，另外 3 個面和別的小正方體貼在一起，沒有塗到。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-073（立體形體的操作）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3-4"
+      ]
+    },
+    {
+      "id": "math-g3-hub-074",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "一枝鉛筆長 14 公分 5 毫米，用掉 28 毫米後，還剩幾毫米？",
+      "choices": [
+        "117毫米",
+        "123毫米",
+        "127毫米",
+        "173毫米"
+      ],
+      "answer": 0,
+      "explanation": "1 公分是 10 毫米，14 公分 5 毫米是 140 + 5 = 145 毫米。145 − 28 = 117，還剩 117 毫米。先換成同樣的單位再減。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-074（毫米）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-12"
+      ]
+    },
+    {
+      "id": "math-g3-hub-075",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "學校有 3452 本書，借出 1385 本後，又買進 690 本。學校現在有幾本書？",
+      "choices": [
+        "2067本",
+        "2757本",
+        "1377本",
+        "5527本"
+      ],
+      "answer": 1,
+      "explanation": "借出要減：3452 − 1385 = 2067 本，買進要加：2067 + 690 = 2757 本。2067 本還沒加上新買的書。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-075（四位數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3-2"
+      ]
+    }
+  ]
+}

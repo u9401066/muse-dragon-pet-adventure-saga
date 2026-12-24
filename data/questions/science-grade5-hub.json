@@ -1,0 +1,2392 @@
+{
+  "subject": "science",
+  "grade": 5,
+  "questions": [
+    {
+      "id": "science-g5-hub-001",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "一天之中，太陽在天空的位置大約什麼時候最高？",
+      "choices": [
+        "清晨時分",
+        "傍晚時分",
+        "中午前後",
+        "半夜時分"
+      ],
+      "answer": 2,
+      "explanation": "地球自轉讓太陽看起來東升西落，中午前後太陽升到一天中的最高點，這時的影子也最短。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-001（太陽與光（太陽位置））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g5-hub-002",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "北斗七星是哪一個星座的一部分？",
+      "choices": [
+        "大熊座",
+        "獵戶座",
+        "天蠍座",
+        "小熊座"
+      ],
+      "answer": 0,
+      "explanation": "北斗七星是大熊座背部到尾巴的七顆亮星。小熊座裡有名的是北極星，兩個星座名字相近，不要弄混。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-002（星空（星座））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    },
+    {
+      "id": "science-g5-hub-003",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "夏季夜空中，有一顆紅色亮星心宿二的星座是？",
+      "choices": [
+        "大熊座",
+        "獵戶座",
+        "天蠍座",
+        "仙后座"
+      ],
+      "answer": 2,
+      "explanation": "心宿二是天蠍座中心的紅色亮星，就在蠍子的心臟位置。獵戶座也有一顆偏紅的參宿四，但獵戶座是冬季的代表星座。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-003（星空（夏季星座））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    },
+    {
+      "id": "science-g5-hub-004",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "夜晚的星星看起來由東向西移動，主要原因是什麼？",
+      "choices": [
+        "地球自轉",
+        "星星繞著地球轉",
+        "月亮的引力",
+        "雲在移動"
+      ],
+      "answer": 0,
+      "explanation": "地球由西向東自轉，我們跟著地球轉，就看到星星由東向西移動，太陽東升西落也是同樣的道理。星星並沒有繞著地球跑。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-004（星空（星星的移動））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-14",
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g5-hub-005",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "落地生根常用哪一個部位繁殖出新植株？",
+      "choices": [
+        "花瓣",
+        "雄蕊",
+        "葉",
+        "根毛"
+      ],
+      "answer": 2,
+      "explanation": "落地生根的葉緣缺刻處能長出小芽和根，掉到土裡就成為新植株，這叫做營養繁殖，不需要經過開花和種子。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-005（植物（繁殖方式））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hub-006",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "花粉傳到雌蕊柱頭上的過程叫做什麼？",
+      "choices": [
+        "發芽",
+        "授粉",
+        "蒸散",
+        "落葉"
+      ],
+      "answer": 1,
+      "explanation": "花粉由風或昆蟲等帶到雌蕊的柱頭上，叫做授粉。授粉後還要經過受精，才會結出果實和種子。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-006（植物（授粉））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hub-007",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "蒲公英的果實帶著白色冠毛，主要靠什麼傳播？",
+      "choices": [
+        "風",
+        "被動物吃下",
+        "水",
+        "果實自己彈開"
+      ],
+      "answer": 0,
+      "explanation": "白色冠毛像小降落傘，能增加空氣的托力，讓又輕又小的果實隨風飄到遠方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-007（植物（果實與種子的傳播））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hub-008",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "鬼針草的果實有倒鉤刺，主要靠什麼傳播？",
+      "choices": [
+        "附著在動物身上",
+        "隨水漂到遠處",
+        "果實成熟後彈開",
+        "隨風飄到遠處"
+      ],
+      "answer": 0,
+      "explanation": "果實上的倒鉤刺能勾住動物的毛或人的衣服，被帶到別的地方才掉落。靠風傳播的果實通常又輕又有毛或薄翅。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-008（植物（果實與種子的傳播））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hub-009",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "把食鹽放入水中攪拌後就看不見了，這是什麼現象？",
+      "choices": [
+        "蒸發",
+        "凝固",
+        "燃燒",
+        "溶解"
+      ],
+      "answer": 3,
+      "explanation": "食鹽分散成非常小的顆粒，均勻混在水中，所以看不見，這就是溶解。鹽並沒有消失，把水蒸發後鹽又會出現，就是證據。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-009（水溶液（溶解））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-3"
+      ]
+    },
+    {
+      "id": "science-g5-hub-010",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "紫色高麗菜汁加入白醋後，顏色會變成什麼？",
+      "choices": [
+        "紅色",
+        "藍色",
+        "黃色",
+        "綠色"
+      ],
+      "answer": 0,
+      "explanation": "白醋是酸性的，紫色高麗菜汁遇到酸性會偏紅色。變成藍綠或黃綠色，則是遇到鹼性水溶液的結果。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-010（水溶液（酸鹼指示劑））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-4",
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hub-011",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "把酚酞指示劑滴入石灰水中，會呈現什麼顏色？",
+      "choices": [
+        "藍色",
+        "無色",
+        "紅色",
+        "黃色"
+      ],
+      "answer": 2,
+      "explanation": "石灰水是鹼性的，酚酞遇到鹼性會變成紅色，遇到酸性或中性則是無色。如果沒有變色，只能說它不是鹼性，不能確定是酸性。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-011（水溶液（酸鹼指示劑））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hub-012",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "下列哪一種水溶液是酸性的？",
+      "choices": [
+        "檸檬汁",
+        "肥皂水",
+        "小蘇打水",
+        "石灰水"
+      ],
+      "answer": 0,
+      "explanation": "檸檬汁含有檸檬酸，是酸性的，能讓藍色石蕊試紙變紅。肥皂水、小蘇打水和石灰水都是鹼性的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-012（水溶液（酸鹼性））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hub-013",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "下列哪一種動物是胎生的？",
+      "choices": [
+        "企鵝",
+        "烏龜",
+        "青蛙",
+        "海豚"
+      ],
+      "answer": 3,
+      "explanation": "海豚是哺乳類，胎兒在母體內長大後才出生，還會喝母乳。烏龜、青蛙和企鵝都是卵生。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-013（動物（繁殖方式））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-014",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "青蛙屬於哪一類動物？",
+      "choices": [
+        "爬蟲類",
+        "哺乳類",
+        "魚類",
+        "兩生類"
+      ],
+      "answer": 3,
+      "explanation": "青蛙小時候是蝌蚪，在水中用鰓呼吸；長大後用肺和濕潤的皮膚呼吸，也能上陸地，所以屬於兩生類。爬蟲類的皮膚則有鱗片。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-014（動物（分類））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-015",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "把三張中間各打一個小孔的卡紙立在桌上，想讓手電筒的光穿過三個小孔照到牆上，三個小孔應該怎麼排？",
+      "choices": [
+        "三個孔排成一個三角形",
+        "越後面的孔放得越高",
+        "三個孔排在同一直線上",
+        "三個孔排成弧形曲線"
+      ],
+      "answer": 2,
+      "explanation": "光在空氣中沿直線前進，三個孔要在同一直線上，光才能一路穿過去。只要有一個孔偏掉，光就會被卡紙擋住。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-015（太陽與光（光的直進））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-016",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "筷子斜插入水杯中，在水面處看起來像折斷，這是光的什麼現象？",
+      "choices": [
+        "反射",
+        "折射",
+        "被水吸收",
+        "直線前進"
+      ],
+      "answer": 1,
+      "explanation": "光從水中進入空氣時，行進方向會偏折，水裡的筷子看起來就移了位置，好像在水面折斷。這叫做折射，筷子其實沒有斷。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-016（太陽與光（光的折射））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-017",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "我們能從平面鏡中看到自己，是因為光的什麼現象？",
+      "choices": [
+        "折射",
+        "被鏡子吸收",
+        "反射",
+        "鏡子自己發光"
+      ],
+      "answer": 2,
+      "explanation": "光從我們身上照到鏡子，再被光滑的鏡面反射進眼睛，所以能看到自己。鏡子不會發光，在全黑的房間裡就照不出東西。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-017（太陽與光（光的反射））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-018",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "燃燒必須同時具備哪三個條件？",
+      "choices": [
+        "可燃物、氧氣、達到燃點",
+        "水、氧氣、達到燃點",
+        "可燃物、氧氣、水",
+        "可燃物、二氧化碳、達到燃點"
+      ],
+      "answer": 0,
+      "explanation": "燃燒要有可燃物、助燃的氧氣，溫度還要達到燃點，三個條件缺一不可。滅火就是想辦法拿掉其中一個。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-018（燃燒與生鏽（燃燒三要素））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hub-019",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "哪一種氣體會使澄清石灰水變混濁？",
+      "choices": [
+        "一氧化碳",
+        "二氧化碳",
+        "氧氣",
+        "氮氣"
+      ],
+      "answer": 1,
+      "explanation": "二氧化碳和石灰水作用，會產生不溶於水的白色碳酸鈣，看起來就變混濁。這個方法常用來檢驗二氧化碳。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-019（燃燒與生鏽（二氧化碳性質））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hub-020",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "炒菜時油鍋起火，正確的滅火方法是什麼？",
+      "choices": [
+        "把鍋子端去水槽沖",
+        "立刻用水潑熄火焰",
+        "撒一大把麵粉蓋火",
+        "關火並蓋上鍋蓋"
+      ],
+      "answer": 3,
+      "explanation": "關火能停止加熱，蓋上鍋蓋能隔絕氧氣，火就會熄滅。潑水最危險，水碰到熱油會瞬間變成水蒸氣，把著火的油噴得到處都是。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-020（燃燒與生鏽（滅火））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hub-021",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "一天之中，竿子的影子大約在什麼時候最短？",
+      "choices": [
+        "傍晚",
+        "下午三點",
+        "早上",
+        "中午"
+      ],
+      "answer": 3,
+      "explanation": "太陽的位置越高，影子就越短。正午前後太陽在一天中的最高處，所以影子最短；早上和傍晚太陽低，影子就拉得很長。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-021（太陽與光（影子長短））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-6",
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g5-hub-022",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "早上太陽在東方天空，竿子的影子會朝向哪個方向？",
+      "choices": [
+        "南方",
+        "西方",
+        "北方",
+        "東方"
+      ],
+      "answer": 1,
+      "explanation": "光沿直線前進，被竿子擋住的地方才會出現影子，所以影子總在太陽的相反方向。太陽在東方，影子就朝西方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-022（太陽與光（影子方向））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-6",
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g5-hub-023",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "比較夏天和冬天正午的太陽高度角，下列哪一個正確？",
+      "choices": [
+        "夏天正午比冬天正午大",
+        "夏天和冬天正午一樣大",
+        "冬天正午太陽高度角是 90 度",
+        "冬天正午比夏天正午大"
+      ],
+      "answer": 0,
+      "explanation": "夏天正午太陽升得比較高，高度角大，陽光照得比較直，地面也比較熱。冬天正午太陽偏低，高度角小，影子就比較長。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-023（太陽與光（太陽高度角））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g5-hub-024",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "白光通過三稜鏡分成多種顏色的光，這種現象叫什麼？",
+      "choices": [
+        "色散",
+        "吸收",
+        "直進",
+        "反射"
+      ],
+      "answer": 0,
+      "explanation": "白光其實由許多色光混合而成，不同色光通過三稜鏡時偏折的程度不同，就分散成一道彩色光帶，這叫色散。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-024（太陽與光（色散））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hub-025",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "植物利用陽光、水和什麼製造養分？同時放出什麼？",
+      "choices": [
+        "二氧化碳，氧氣",
+        "土壤，氧氣",
+        "氧氣，二氧化碳",
+        "氮氣，氧氣"
+      ],
+      "answer": 0,
+      "explanation": "植物行光合作用時，利用光把水和二氧化碳變成養分，並放出氧氣。吸收氧氣、放出二氧化碳的是呼吸作用，兩者剛好相反。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-025（植物（光合作用））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-hub-026",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "植物體內的水分主要從葉子的哪裡散失到空氣中？",
+      "choices": [
+        "根毛",
+        "氣孔",
+        "葉柄",
+        "葉脈"
+      ],
+      "answer": 1,
+      "explanation": "葉子表面有許多叫做氣孔的小開口，水分會變成水蒸氣從這裡散出去，這就是蒸散作用。葉脈負責運送水分，不是出口。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-026（植物（蒸散作用））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hub-027",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "椰子的果實主要靠什麼傳播？",
+      "choices": [
+        "風",
+        "果實彈裂",
+        "附著在動物身上",
+        "水"
+      ],
+      "answer": 3,
+      "explanation": "椰子的果皮有厚厚的纖維，裡面含有空氣，能浮在水面上，隨著海水漂到別的海岸發芽。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-027（植物（果實與種子的傳播））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hub-028",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "花的哪一個部分會發育成果實？",
+      "choices": [
+        "花萼",
+        "花瓣",
+        "子房",
+        "柱頭"
+      ],
+      "answer": 2,
+      "explanation": "授粉後，雌蕊底部的子房會長成果實，子房裡的胚珠則長成種子。柱頭只是接收花粉的地方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-028（植物（花的構造））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hub-029",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "馬鈴薯可以用哪一個部位繁殖？",
+      "choices": [
+        "塊莖",
+        "花瓣",
+        "根毛",
+        "葉子"
+      ],
+      "answer": 0,
+      "explanation": "馬鈴薯是儲存養分的塊莖，表面的芽眼能長出新芽，所以切下帶芽眼的塊莖就能種出新植株。它長在土裡，但不是根。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-029（植物（繁殖方式））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hub-030",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "100 公克的水加入 10 公克的糖，完全溶解後總重量是多少？",
+      "choices": [
+        "100 公克",
+        "120 公克",
+        "90 公克",
+        "110 公克"
+      ],
+      "answer": 3,
+      "explanation": "糖溶解後雖然看不見，但還是在水裡，重量不會消失，所以總重量是100加10，等於110公克。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-030（水溶液（溶解前後重量））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-4"
+      ]
+    },
+    {
+      "id": "science-g5-hub-031",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "酸性水溶液會讓藍色石蕊試紙變成什麼顏色？",
+      "choices": [
+        "綠色",
+        "藍色（不變）",
+        "黃色",
+        "紅色"
+      ],
+      "answer": 3,
+      "explanation": "酸性水溶液會讓藍色石蕊試紙變紅。如果藍色試紙沒有變色，液體可能是中性或鹼性。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-031（水溶液（石蕊試紙））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hub-032",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "鹼性水溶液會讓紅色石蕊試紙變成什麼顏色？",
+      "choices": [
+        "綠色",
+        "紅色（不變）",
+        "藍色",
+        "黃色"
+      ],
+      "answer": 2,
+      "explanation": "鹼性水溶液會讓紅色石蕊試紙變藍。如果紅色試紙沒有變色，還不能說它是酸性，因為中性也不會變色。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-032（水溶液（石蕊試紙））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hub-033",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "下列哪一種水溶液可以導電？",
+      "choices": [
+        "純水",
+        "酒精水溶液",
+        "糖水",
+        "食鹽水"
+      ],
+      "answer": 3,
+      "explanation": "食鹽溶在水裡會變成帶電的小粒子，能幫忙傳導電流。糖和酒精溶解後不會產生這種帶電粒子，所以幾乎不導電。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-033（水溶液（導電性））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hub-034",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "要從食鹽水中取回食鹽，可以怎麼做？",
+      "choices": [
+        "加更多水攪拌",
+        "用濾紙過濾",
+        "放進冰箱冷藏",
+        "加熱讓水蒸發"
+      ],
+      "answer": 3,
+      "explanation": "加熱讓水蒸發後，食鹽不會跟著變成氣體，就會留下來。過濾行不通，因為溶解的鹽非常小，會跟著水一起通過濾紙。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-034（水溶液（分離溶質））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hub-035",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "測量力的大小可以使用什麼工具？",
+      "choices": [
+        "量筒",
+        "彈簧秤",
+        "碼錶",
+        "溫度計"
+      ],
+      "answer": 1,
+      "explanation": "彈簧受力越大伸得越長，彈簧秤就是利用這個道理量出力的大小。量筒量體積，碼錶量時間，溫度計量溫度。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-035（力與運動（測量力））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-5",
+        "INc-III-1"
+      ]
+    },
+    {
+      "id": "science-g5-hub-036",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "在彈性限度內，彈簧掛的物體越重，伸長量會怎樣？",
+      "choices": [
+        "先變多再變少",
+        "不變",
+        "越多",
+        "越少"
+      ],
+      "answer": 2,
+      "explanation": "在彈性限度內，彈簧受到的拉力越大，伸長量就越多，而且會按照固定的比例增加。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-036（力與運動（彈簧伸長量））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hub-037",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "下列哪一個是減少摩擦力的做法？",
+      "choices": [
+        "齒輪加潤滑油",
+        "在冰上撒沙",
+        "鞋底刻紋路",
+        "輪胎加裝防滑鏈"
+      ],
+      "answer": 0,
+      "explanation": "潤滑油能減少齒輪之間的直接接觸，摩擦力就變小。撒沙、刻紋路和加防滑鏈都是為了增加摩擦力，避免打滑。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-037（力與運動（摩擦力））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hub-038",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "小明 20 秒跑了 100 公尺，平均每秒跑幾公尺？",
+      "choices": [
+        "20 公尺",
+        "5 公尺",
+        "0.2 公尺",
+        "50 公尺"
+      ],
+      "answer": 1,
+      "explanation": "平均每秒跑的距離要用距離除以時間，100÷20等於5公尺。如果除反了變成0.2，算出的是跑1公尺要花幾秒。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-038（力與運動（運動快慢））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-039",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "兩條一樣的斜坡，一條鋪毛巾、一條鋪玻璃，小車從同高度滑下，哪條滑得較遠？為什麼？",
+      "choices": [
+        "玻璃，摩擦力較大",
+        "玻璃，表面光滑、摩擦力較小",
+        "一樣遠，因為斜坡一樣高",
+        "毛巾，表面粗糙、摩擦力較大"
+      ],
+      "answer": 1,
+      "explanation": "斜坡和高度都一樣，只有表面材料不同。玻璃光滑、摩擦力小，對小車的阻礙少，所以滑得比較遠。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-039（力與運動（摩擦力））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hub-040",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "北極星在天空中的位置有什麼特色？",
+      "choices": [
+        "在北方，位置幾乎不變",
+        "在北方，每天東升西落",
+        "在南方，位置幾乎不變",
+        "只在冬季夜晚看得到"
+      ],
+      "answer": 0,
+      "explanation": "北極星幾乎就在地球自轉軸向北延伸的方向，所以地球自轉時，它看起來幾乎不動。其他星星則看起來繞著它轉。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-040（星空（北極星））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    },
+    {
+      "id": "science-g5-hub-041",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "北斗七星斗口的兩顆星連線，向斗口方向延長約幾倍可以找到北極星？",
+      "choices": [
+        "5 倍",
+        "2 倍",
+        "10 倍",
+        "3 倍"
+      ],
+      "answer": 0,
+      "explanation": "把斗口外側兩顆星的連線往斗口方向延長，大約是這兩顆星距離的5倍處，就能找到北極星。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-041（星空（找北極星））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    },
+    {
+      "id": "science-g5-hub-042",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "下列哪一個自己會發光？",
+      "choices": [
+        "地球",
+        "金星",
+        "月亮",
+        "太陽"
+      ],
+      "answer": 3,
+      "explanation": "太陽是恆星，會自己發出光和熱。月亮和金星雖然看起來很亮，其實都是反射太陽光。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-042（星空（發光天體））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-15"
+      ]
+    },
+    {
+      "id": "science-g5-hub-043",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "夏季大三角由織女星、牛郎星和哪一顆星組成？",
+      "choices": [
+        "天狼星",
+        "北極星",
+        "天津四",
+        "心宿二"
+      ],
+      "answer": 2,
+      "explanation": "夏季大三角是織女星、牛郎星和天鵝座的天津四。心宿二雖然也在夏夜出現，但它是天蠍座的星星。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-043（星空（夏季大三角））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    },
+    {
+      "id": "science-g5-hub-044",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "鐵釘放在哪裡最容易生鏽？",
+      "choices": [
+        "一半泡水、一半露在空氣中",
+        "裝滿煮沸過的水並封油",
+        "放有乾燥劑的密封罐中",
+        "乾燥的空氣中"
+      ],
+      "answer": 0,
+      "explanation": "鐵要同時接觸水和氧氣才容易生鏽，水面附近兩樣都充足。煮沸過又封油的水幾乎沒有氧氣，乾燥的地方則缺少水分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-044（燃燒與生鏽（生鏽條件））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hub-045",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "滅火時用沙土覆蓋，是隔絕了燃燒三要素中的哪一個？",
+      "choices": [
+        "可燃物",
+        "二氧化碳",
+        "達到燃點",
+        "助燃物"
+      ],
+      "answer": 3,
+      "explanation": "沙土蓋住燃燒的東西，空氣中的氧氣進不去，沒有助燃物，火就會熄滅。沙土並沒有把可燃物拿走。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-045（燃燒與生鏽（滅火原理））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hub-046",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "魚用什麼呼吸？用什麼幫助游泳？",
+      "choices": [
+        "鰓，鱗片",
+        "鰭，鰓",
+        "肺，鰭",
+        "鰓，鰭"
+      ],
+      "answer": 3,
+      "explanation": "魚用鰓吸收溶在水中的氧氣，用鰭划水、轉彎和保持平衡。鱗片的功用主要是保護身體。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-046（動物（構造與功能））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-047",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "枯葉蝶停在樹枝上像一片枯葉，這是哪一種保護方式？",
+      "choices": [
+        "群體生活",
+        "斷尾求生",
+        "擬態",
+        "警戒色"
+      ],
+      "answer": 2,
+      "explanation": "枯葉蝶的翅膀不只顏色像，連形狀和紋路都像枯葉，這種模仿其他東西的方法叫擬態。警戒色剛好相反，是用鮮豔的顏色讓敵人注意到。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-047（動物（保護方式））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-11"
+      ]
+    },
+    {
+      "id": "science-g5-hub-048",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "下列哪一組動物「都是」哺乳類？",
+      "choices": [
+        "企鵝、海豚",
+        "鯨魚、蝙蝠",
+        "海馬、無尾熊",
+        "鱷魚、海獅"
+      ],
+      "answer": 1,
+      "explanation": "鯨魚和蝙蝠都是胎生、會餵母乳，屬於哺乳類。分類不能只看住在哪裡或會不會飛，企鵝是鳥類，海馬是魚類，鱷魚是爬蟲類。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-048（動物（分類））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-049",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "用草、蛇、蚱蜢、青蛙排成食物鏈，哪一個正確？",
+      "choices": [
+        "蛇→青蛙→蚱蜢→草",
+        "草→蚱蜢→青蛙→蛇",
+        "草→蛇→青蛙→蚱蜢",
+        "草→青蛙→蚱蜢→蛇"
+      ],
+      "answer": 1,
+      "explanation": "食物鏈的箭頭從被吃的指向吃它的，也就是能量傳遞的方向。蚱蜢吃草、青蛙吃蚱蜢、蛇吃青蛙。箭頭畫反是最常見的錯誤。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-049（生物與環境（食物鏈））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-10"
+      ]
+    },
+    {
+      "id": "science-g5-hub-050",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "聲音是由物體的什麼產生的？",
+      "choices": [
+        "振動",
+        "燃燒",
+        "發光",
+        "膨脹"
+      ],
+      "answer": 0,
+      "explanation": "物體振動時會帶動周圍的空氣跟著振動，傳到耳朵就聽到聲音。說話時摸摸喉嚨，也能感覺到聲帶的振動。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-050（聲音（聲音的產生））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-5"
+      ]
+    },
+    {
+      "id": "science-g5-hub-051",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "弦樂器的弦越短、越細、越緊，發出的聲音會怎樣？",
+      "choices": [
+        "音越低",
+        "越小聲",
+        "音越高",
+        "越大聲"
+      ],
+      "answer": 2,
+      "explanation": "弦越短、越細、越緊，振動得越快，音就越高。聲音大小則是看撥弦的力氣，跟音的高低是兩回事。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-051（聲音（音的高低））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-052",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "我們能分辨小提琴和鋼琴的聲音，是因為什麼不同？",
+      "choices": [
+        "聲音傳播的速度",
+        "音色",
+        "音量",
+        "節奏"
+      ],
+      "answer": 1,
+      "explanation": "不同樂器的材料和構造不同，就算發出一樣高、一樣大聲的音，聽起來的特色也不同，這種特色叫做音色。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-052（聲音（音色））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-053",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "下列哪一種做法，是從聲音的「傳播途徑」來減少噪音？",
+      "choices": [
+        "工廠換用低噪音機器",
+        "在馬路邊種一排樹",
+        "規定晚上不能施工",
+        "工人戴上防噪耳罩"
+      ],
+      "answer": 1,
+      "explanation": "樹木位在噪音來源和我們之間，能在聲音傳來的路上擋掉一部分。換機器和規定施工時間是從聲音來源著手，戴耳罩則是保護聽的人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-053（聲音（噪音防治））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-054",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "熱沿著物體由高溫處傳到低溫處，這種傳播方式叫什麼？",
+      "choices": [
+        "對流",
+        "蒸發",
+        "輻射",
+        "傳導"
+      ],
+      "answer": 3,
+      "explanation": "熱沿著物體從高溫處傳到低溫處叫傳導，像湯匙放進熱湯，柄也會變熱。對流靠液體或氣體流動，輻射不需要透過物質。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-054（熱（熱的傳導））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-055",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "冷氣機裝在高處，是利用哪一種熱的傳播方式？",
+      "choices": [
+        "蒸發",
+        "對流",
+        "輻射",
+        "傳導"
+      ],
+      "answer": 1,
+      "explanation": "冷空氣比較重會往下沉，熱空氣會往上升，冷氣機裝高處就能讓整個房間的空氣循環變涼，這是對流。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-055（熱（熱的對流））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-056",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "太陽的熱能是透過哪一種方式傳到地球？",
+      "choices": [
+        "傳導",
+        "蒸發",
+        "對流",
+        "輻射"
+      ],
+      "answer": 3,
+      "explanation": "太陽和地球之間的太空幾乎是真空，沒有物質可以傳導或對流，太陽的熱是以輻射的方式直接傳過來的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-056（熱（熱的輻射））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-057",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "沒有受到擾動的地層，通常哪一層最老？",
+      "choices": [
+        "最下面的地層",
+        "中間的地層",
+        "每一層一樣老",
+        "最上面的地層"
+      ],
+      "answer": 0,
+      "explanation": "泥沙是一層一層往上堆積的，先堆積的在下面，後來的蓋在上面，所以沒有翻動過的地層，越下面年代越老。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-057（大地變動（地層））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-058",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "在某座高山的岩層裡，找到了海中貝類和珊瑚的化石。下列哪一個解釋最合理？",
+      "choices": [
+        "古人吃完貝殼丟在山上",
+        "以前是海底，後來被抬升",
+        "海浪曾把貝殼打上山頂",
+        "海水曾漲高淹過整座山"
+      ],
+      "answer": 1,
+      "explanation": "貝類和珊瑚生活在海裡，牠們的化石出現在高山，表示那裡的岩層以前在海底形成，後來被地殼變動抬升。化石包在岩石裡，不是後來才被丟上去的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-058（大地變動（化石與地殼變動）），題目已修訂；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-059",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "地震發生時正在教室上課，應該先怎麼做？",
+      "choices": [
+        "蹲在課桌旁邊的空隙",
+        "立刻跑出教室到操場",
+        "站到門框下面躲避",
+        "躲到桌下並抓穩桌腳"
+      ],
+      "answer": 3,
+      "explanation": "地震時最容易被掉落的東西砸傷，要先趴下、躲到桌下保護頭頸，並抓穩桌腳，等搖晃停止再疏散。搖晃時往外跑容易跌倒或被砸到。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-059（大地變動（地震避難））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INf-II-6",
+        "INf-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hub-060",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "甲、乙、丙三杯無色水溶液，滴入酚酞後只有甲變紅；用藍色石蕊試紙測試，只有乙使它變紅。丙最可能是哪一種？",
+      "choices": [
+        "石灰水",
+        "糖水",
+        "檸檬汁",
+        "肥皂水"
+      ],
+      "answer": 1,
+      "explanation": "甲讓酚酞變紅，是鹼性；乙讓藍色石蕊試紙變紅，是酸性；丙兩種反應都沒有，所以是中性，糖水最符合。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-060（水溶液（酸鹼指示劑））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hub-061",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "一條彈簧不掛物體時長10公分，掛20公克時長12公分。在彈性限度內，掛50公克時彈簧全長是多少？",
+      "choices": [
+        "5公分",
+        "15公分",
+        "30公分",
+        "17公分"
+      ],
+      "answer": 1,
+      "explanation": "掛20公克伸長2公分，掛50公克就伸長5公分。題目問的是全長，要加上原本的10公分，所以是15公分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-061（力與運動（彈簧伸長量））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hub-062",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "在臺灣，冬至前後的正午，竿子的影子朝向哪裡？和夏至前後的正午比，影子比較長還是短？",
+      "choices": [
+        "朝南，比較長",
+        "朝北，比較短",
+        "朝北，比較長",
+        "朝南，比較短"
+      ],
+      "answer": 2,
+      "explanation": "在臺灣，冬至正午太陽在偏南的天空，影子就朝北。這時太陽高度比夏至低很多，所以影子也比較長。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-062（太陽與光（太陽高度角））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-13",
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-063",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "臺南某年的日出時間大約是：一月6:40、四月5:35、七月5:10、十月5:50。根據這些資料，下列哪一個說法正確？",
+      "choices": [
+        "四月的日出最晚",
+        "一年中日出時間都相同",
+        "冬季日出比夏季早",
+        "夏季日出比冬季早"
+      ],
+      "answer": 3,
+      "explanation": "七月的日出是5:10，一月是6:40，數字越小表示天越早亮，所以夏季比冬季早。日出最晚的是一月，不是四月。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-063（太陽與光（日出時間））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g5-hub-064",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "在碗底放一枚硬幣，眼睛退到剛好看不到硬幣的位置不動，再慢慢往碗裡倒水，結果又看到硬幣了。最主要的原因是什麼？",
+      "choices": [
+        "水把硬幣浮了起來",
+        "光從水中進入空氣時偏折",
+        "硬幣在水中變大了",
+        "水面像鏡子反射了硬幣"
+      ],
+      "answer": 1,
+      "explanation": "硬幣反射的光從水中進入空氣時會偏折，原本被碗邊擋住的光就能進到眼睛裡。硬幣的位置和大小其實都沒有改變。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-064（太陽與光（光的折射））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-065",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "用放大鏡把陽光聚成一個小亮點，照在黑紙上，一會兒紙就冒煙了。這說明什麼？",
+      "choices": [
+        "陽光經過放大鏡變成火",
+        "放大鏡本身會發出熱來",
+        "黑紙一碰到光就會燃燒",
+        "放大鏡能把光和熱聚集起來"
+      ],
+      "answer": 3,
+      "explanation": "放大鏡會讓通過的陽光偏折，集中到一個小點，那裡的溫度就快速升高。放大鏡自己不會發熱，也不可以用它對著太陽看。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-065（太陽與光（放大鏡聚光））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-066",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "想證明「植物製造養分需要光」，下列哪一種設計最恰當？",
+      "choices": [
+        "一盆照光又澆水，另一盆放暗處也不澆水",
+        "兩盆相同植物，一盆照光一盆放暗處，其他相同",
+        "兩盆都照光，其中一盆多施一些肥料",
+        "兩盆都放暗處，其中一盆每天都澆水"
+      ],
+      "answer": 1,
+      "explanation": "想研究光的影響，兩盆就只能有光照不同，植物、水和土壤都要相同。如果連澆水也不同，就分不出是光還是水造成的差別。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-066（植物（光合作用需要光））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-hub-067",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "下列果實或種子的構造與傳播方式，哪一個配對「錯誤」？",
+      "choices": [
+        "蒲公英有白色冠毛—靠風",
+        "鬼針草有倒鉤刺—靠動物",
+        "椰子有厚纖維外殼—靠風",
+        "鳳仙花果實會彈裂—靠自己"
+      ],
+      "answer": 2,
+      "explanation": "椰子的厚纖維外殼能讓果實浮在水上，所以是靠水傳播。它又大又重，風吹不動；靠風傳播的通常很輕，還有冠毛或薄翅。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-067（植物（果實與種子的傳播））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hub-068",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "豬籠草的葉子特化成捕蟲籠，可以捕捉昆蟲。這最可能幫助它在什麼樣的環境生活？",
+      "choices": [
+        "非常乾燥的沙漠",
+        "非常寒冷的高山",
+        "土壤養分不足的地方",
+        "長期淹水的深湖"
+      ],
+      "answer": 2,
+      "explanation": "豬籠草常長在缺少氮等養分的土壤，捕捉並分解昆蟲就能補充不足的養分。它的葉子還是會行光合作用。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-068（植物（特化的構造））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hub-069",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "用石蕊試紙檢驗四種液體：甲使藍色試紙變紅、乙使紅色試紙變藍、丙使兩種試紙都不變色、丁使藍色試紙變紅。下列哪一組判斷最合理？",
+      "choices": [
+        "甲醋、乙肥皂水、丙檸檬汁、丁糖水",
+        "甲肥皂水、乙醋、丙糖水、丁檸檬汁",
+        "甲醋、乙糖水、丙肥皂水、丁檸檬汁",
+        "甲醋、乙肥皂水、丙糖水、丁檸檬汁"
+      ],
+      "answer": 3,
+      "explanation": "藍色試紙變紅是酸性，所以甲、丁是醋和檸檬汁；紅色試紙變藍是鹼性，所以乙是肥皂水；兩種都不變是中性，所以丙是糖水。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-069（水溶液（石蕊試紙））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hub-070",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "把80公克食鹽倒進200公克的水中，充分攪拌後，杯底還有一些鹽沒有溶解。水和食鹽的總重量是多少？",
+      "choices": [
+        "200公克",
+        "120公克",
+        "272公克",
+        "280公克"
+      ],
+      "answer": 3,
+      "explanation": "不管鹽溶解了沒有，都還在杯子裡，所以總重量是 200 加 80，等於 280 公克。沉在杯底的鹽也要一起算進去。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-070（水溶液（溶解前後重量）），題目已修訂；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-4"
+      ]
+    },
+    {
+      "id": "science-g5-hub-071",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "實驗室裡有兩杯外觀相同的糖水和鹽水，要分辨它們，下列哪一種方法「不」適合？",
+      "choices": [
+        "直接用舌頭嘗味道",
+        "加熱看殘留物的樣子",
+        "測試能不能導電",
+        "蒸發後觀察結晶形狀"
+      ],
+      "answer": 0,
+      "explanation": "實驗室的液體可能有毒或被汙染，再怎麼像食物都不能嘗。可以測導電性，鹽水會導電而糖水不會，也可以觀察蒸發後留下的物質。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-071（水溶液（分辨水溶液））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hub-072",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "用大小不同的兩個透明杯子，同時罩住兩根一樣的點燃蠟燭。哪一根蠟燭會燃燒得比較久？為什麼？",
+      "choices": [
+        "小杯的，杯內的熱比較集中",
+        "大杯的，杯內氧氣比較多",
+        "大杯的，杯內二氧化碳比較多",
+        "一樣久，兩根蠟燭一樣長"
+      ],
+      "answer": 1,
+      "explanation": "兩根蠟燭相同，只有杯子大小不同。大杯子裡空氣較多，能供應燃燒的氧氣也較多，所以燒得比較久。二氧化碳並不會幫助燃燒。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-072（燃燒與生鏽（燃燒需要氧））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hub-073",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "森林火災時，消防人員常先砍出一條沒有樹木的「防火線」，這是移除了燃燒三要素中的哪一個？",
+      "choices": [
+        "燃點",
+        "助燃物",
+        "可燃物",
+        "氧氣"
+      ],
+      "answer": 2,
+      "explanation": "樹木就是森林火災的可燃物，先清出一條空地，火燒到那裡沒有東西可燒，就不容易繼續蔓延。空氣中的氧氣並沒有被移走。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-073（燃燒與生鏽（滅火原理））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hub-074",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "做蘿蔔乾時，把蘿蔔切片、抹鹽後曬乾，可以保存很久。最主要的原因是什麼？",
+      "choices": [
+        "鹽讓蘿蔔變得更有營養",
+        "水分減少，微生物不易生長",
+        "太陽讓蘿蔔變得更甜",
+        "溫度降低讓蘿蔔不會壞"
+      ],
+      "answer": 1,
+      "explanation": "微生物需要水分才能生長，曬乾和抹鹽都會讓蘿蔔的水分變少，微生物不容易繁殖，就能放得久。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-074（防止生鏽與保存食物（曬乾保存））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hub-075",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "甲、乙、丙三人賽跑：甲10秒跑50公尺、乙15秒跑60公尺、丙10秒跑40公尺。誰跑得最快？",
+      "choices": [
+        "甲",
+        "丙",
+        "乙",
+        "三人一樣快"
+      ],
+      "answer": 0,
+      "explanation": "時間和距離都不同，要比每秒跑多遠。甲每秒5公尺，乙每秒4公尺，丙每秒4公尺，所以甲最快。乙跑得最遠，但花的時間也最多。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-075（力與運動（比較快慢））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-076",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "下列哪一個現象，是從物體「運動狀態改變」看出它受到力的作用？",
+      "choices": [
+        "彈簧被拉長了一些",
+        "黏土被捏成扁扁的",
+        "海綿被壓出凹痕",
+        "滾動的球被擋住而停下"
+      ],
+      "answer": 3,
+      "explanation": "運動狀態改變是指快慢或方向改變，球從滾動變成停下就是。彈簧變長、黏土變扁和海綿凹下去，都是形狀改變。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-076（力與運動（力的作用））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hub-077",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "用彈簧秤水平拉著同一個木塊，分別在砂紙、木板、玻璃上慢慢等速拉動。哪一種表面上，彈簧秤的讀數最大？",
+      "choices": [
+        "木板",
+        "玻璃",
+        "砂紙",
+        "三種一樣"
+      ],
+      "answer": 2,
+      "explanation": "等速拉動時，彈簧秤的讀數就等於摩擦力。砂紙表面最粗糙，摩擦力最大，所以需要的拉力也最大。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-077（力與運動（摩擦力））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hub-078",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "獵戶座在冬季的夜晚很容易看到，夏季晚上卻看不到，最主要的原因是什麼？",
+      "choices": [
+        "地球公轉，夏夜面對的星空不同",
+        "夏季雲比較多，把獵戶座擋住了",
+        "地球自轉，獵戶座只在冬天升起",
+        "夏天獵戶座離地球太遠看不清"
+      ],
+      "answer": 0,
+      "explanation": "地球繞太陽公轉，不同季節的夜晚會面向不同方向的星空。夏天時獵戶座和太陽在差不多的方向，白天才在天上，被陽光蓋過就看不見。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-078（星空（季節星座））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    },
+    {
+      "id": "science-g5-hub-079",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "金星常在清晨或傍晚出現在天空，非常明亮。金星看起來會發亮，主要是因為什麼？",
+      "choices": [
+        "反射太陽的光",
+        "它是一顆恆星",
+        "自己燃燒發光",
+        "反射地球的燈光"
+      ],
+      "answer": 0,
+      "explanation": "金星是行星，自己不會發光，我們看到的是它反射的太陽光。它的雲層很容易反光，離地球又近，所以特別明亮。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-079（星空（金星））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-15"
+      ]
+    },
+    {
+      "id": "science-g5-hub-080",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "海豚的身體呈流線型，前肢變成鰭狀，這些構造最主要的好處是什麼？",
+      "choices": [
+        "在水中游泳的阻力較小",
+        "讓身體能保持溫暖",
+        "方便在水中用鰓呼吸",
+        "在陸地上爬行比較快"
+      ],
+      "answer": 0,
+      "explanation": "流線型的身體能讓水順順流過，減少阻力，鰭狀的前肢則能控制方向。海豚是哺乳類，用肺呼吸，不是用鰓。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-080（動物（構造與運動））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-081",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "一隻螞蟻找到食物後，其他螞蟻會沿著同一條路線排隊前往。牠們主要是靠什麼傳遞訊息？",
+      "choices": [
+        "留在路上的氣味",
+        "發出的聲音",
+        "身體的顏色",
+        "翅膀的振動"
+      ],
+      "answer": 0,
+      "explanation": "螞蟻會在走過的路上留下有氣味的化學物質，其他螞蟻用觸角聞到後就跟著走。如果把路線擦掉，牠們會暫時找不到路。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-081（動物（訊息傳遞））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-11"
+      ]
+    },
+    {
+      "id": "science-g5-hub-082",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "某種動物：體表有羽毛、體溫恆定、卵生，而且不會飛。牠最可能是哪一種？",
+      "choices": [
+        "企鵝",
+        "蝙蝠",
+        "鴨嘴獸",
+        "海龜"
+      ],
+      "answer": 0,
+      "explanation": "有羽毛就能確定是鳥類，而企鵝是不會飛的鳥，翅膀變成像鰭一樣用來游泳。鴨嘴獸雖然也是卵生，但身上是毛，屬於哺乳類。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-082（動物（分類））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-083",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "冬天蓋上棉被會覺得溫暖，下列哪一個解釋最正確？",
+      "choices": [
+        "棉被本身會產生熱量",
+        "棉被把外面的熱吸進來",
+        "棉被減少身體熱量散失",
+        "棉被讓身體流汗發熱"
+      ],
+      "answer": 2,
+      "explanation": "棉被裡有許多不易傳熱的空氣，能減少身體的熱散到外面。棉被自己不會發熱，用棉被包住冰塊，冰塊反而融化得比較慢。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-083（熱的作用與傳播（棉被保暖））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-084",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "把一顆壓扁但沒有破洞的乒乓球放進熱水中，球會慢慢鼓起來。最主要的原因是什麼？",
+      "choices": [
+        "熱水滲進球裡撐開",
+        "球內的空氣受熱膨脹",
+        "球被熱水泡得變大",
+        "熱水把球往上推"
+      ],
+      "answer": 1,
+      "explanation": "球裡的空氣受熱後體積膨脹，把凹下去的地方往外推回來。球沒有破洞，水進不去；如果有破洞，熱空氣會跑掉，就鼓不起來了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-084（熱的作用與傳播（熱脹冷縮））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-4"
+      ]
+    },
+    {
+      "id": "science-g5-hub-085",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "臺灣東北角海岸常見的海蝕洞、海蝕平臺，主要是由什麼作用形成的？",
+      "choices": [
+        "河流的堆積作用",
+        "海浪的侵蝕作用",
+        "風的搬運作用",
+        "火山的噴發作用"
+      ],
+      "answer": 1,
+      "explanation": "海浪長期拍打岩石，把比較軟的部分慢慢磨掉，就形成海蝕洞和海蝕平臺。河流或海浪的堆積作用，形成的是沙洲和沙灘。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-085（大地的奧祕（海岸地形））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-hub-086",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "甲、乙、丙三個保溫杯裝入同量的90°C熱水，30分鐘後測得：甲82°C、乙70°C、丙76°C。保溫效果由好到差的順序是哪一個？",
+      "choices": [
+        "乙、丙、甲",
+        "甲、乙、丙",
+        "甲、丙、乙",
+        "丙、甲、乙"
+      ],
+      "answer": 2,
+      "explanation": "三杯一開始的溫度和水量都相同，30分鐘後越熱的，保溫效果越好。82°C大於76°C大於70°C，所以順序是甲、丙、乙。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-086（熱的作用與傳播（保溫杯比較））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-087",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "用塑膠袋套住甲盆植物的枝葉並綁緊；乙盆植物摘掉全部葉子後同樣套袋，兩盆的盆土都用塑膠布包住，一起放在陽光下。幾小時後，甲袋內壁有很多水珠，乙袋很少。這說明什麼？",
+      "choices": [
+        "植物的水分主要從莖散失",
+        "水珠是從盆土中蒸發的",
+        "陽光把塑膠袋曬出水珠",
+        "植物的水分主要從葉子散失"
+      ],
+      "answer": 3,
+      "explanation": "兩盆最大的差別是有沒有葉子，有葉子的那袋水珠多很多，表示水分主要從葉子散失。盆土已經包住，所以水珠不是從土裡來的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-087（植物（蒸散作用））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hub-088",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "下列哪一種防止生鏽的方法，原理和其他三種「不同」？",
+      "choices": [
+        "在密封罐裡放乾燥劑",
+        "在腳踏車鏈條上抹油",
+        "在鐵器表面鍍一層鋅",
+        "在鐵門上刷一層油漆"
+      ],
+      "answer": 0,
+      "explanation": "抹油、鍍鋅和刷油漆，都是在鐵的表面加一層保護，把水和空氣隔開。乾燥劑沒有蓋住鐵，而是吸走空氣中的水分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-088（防止生鏽與保存食物（防鏽方法））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hub-089",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "晚上8點看見北斗七星在北方天空。持續觀察到半夜，北斗七星的位置會怎樣變化？",
+      "choices": [
+        "位置一直固定不變",
+        "繞著北極星順時針轉動",
+        "繞著北極星逆時針轉動",
+        "直直往東方移動"
+      ],
+      "answer": 2,
+      "explanation": "地球由西向東自轉，我們面向北方時，會看到星星繞著北極星逆時針轉。幾乎不動的是北極星，不是北斗七星。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-089（星空（北斗七星的移動））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    },
+    {
+      "id": "science-g5-hub-090",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "四個相同的玻璃瓶裝了不同高度的水。用筷子敲瓶身時，水最多的瓶子音最低；如果改成對著瓶口吹氣，水最多的瓶子發出的音會怎樣？",
+      "choices": [
+        "最低，因為水最多最重",
+        "最低，因為空氣柱最短",
+        "最高，因為瓶子最重",
+        "最高，因為空氣柱最短"
+      ],
+      "answer": 3,
+      "explanation": "敲瓶身時，主要是瓶子和水在振動，水越多振動越慢，音越低。吹瓶口時換成空氣柱在振動，水最多的空氣柱最短，所以音最高。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-090（聲音與樂器（瓶子的音高））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-091",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "一處沒有翻轉過的地層，由下到上依序是甲、乙、丙三層。丙層發現恐龍化石，甲層發現三葉蟲化石。下列哪一個推論最合理？",
+      "choices": [
+        "恐龍生存的年代比三葉蟲早",
+        "兩種生物生存在同一年代",
+        "無法比較兩種生物的年代",
+        "三葉蟲生存的年代比恐龍早"
+      ],
+      "answer": 3,
+      "explanation": "沒有翻轉過的地層越下面越老。三葉蟲化石在最下面的甲層，恐龍化石在最上面的丙層，所以三葉蟲生存的年代比較早。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-091（大地的奧祕（地層與化石））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-092",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "一條彈簧的紀錄：不掛物體8公分、掛10公克10公分、掛20公克12公分、掛30公克14公分、掛40公克18公分。哪一次的紀錄最可能已超過彈性限度？",
+      "choices": [
+        "掛30公克",
+        "掛20公克",
+        "掛40公克",
+        "掛10公克"
+      ],
+      "answer": 2,
+      "explanation": "前面每多掛10公克就多伸長2公分，從30到40公克卻多了4公分，規律被打破，表示彈簧可能已被拉過頭，放開後不一定能恢復原長。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-092（力與運動（彈性限度））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hub-093",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "小車從斜坡上滑下，每隔1秒記錄它離出發點的距離：1秒5公分、2秒20公分、3秒45公分。下列哪一個說法正確？",
+      "choices": [
+        "小車速度不變",
+        "小車越滑越快",
+        "小車越滑越慢",
+        "小車先快後慢"
+      ],
+      "answer": 1,
+      "explanation": "每一秒走的距離分別是5、15、25公分，同樣是1秒卻走得越來越遠，所以小車越來越快。要比較的是每秒增加多少，不是總距離。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-093（力與運動（速度的變化））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-094",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "紫色高麗菜汁遇到檸檬汁變紅、遇到小蘇打水變藍綠。小英在加了高麗菜汁的小蘇打水中，一滴一滴慢慢加入檸檬汁，顏色最可能怎樣變化？",
+      "choices": [
+        "由藍綠漸漸變紫，最後變紅",
+        "由紅漸漸變紫，最後變藍綠",
+        "一直保持藍綠色不改變",
+        "一加入就馬上變成無色"
+      ],
+      "answer": 0,
+      "explanation": "小蘇打水是鹼性，慢慢加入酸性的檸檬汁會互相中和，顏色由藍綠變成接近中性的紫。檸檬汁再加多一點變成酸性，就轉為紅色。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-094（水溶液（酸鹼中和））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hub-095",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "把同樣大小的木片和紙片，放在鐵板上離中心一樣遠的地方，用酒精燈在鐵板中心下方加熱，紙片先燒起來。這最能說明什麼？",
+      "choices": [
+        "紙片比木片更重",
+        "木片不是可燃物",
+        "鐵板只把熱傳給紙片",
+        "紙片的燃點比木片低"
+      ],
+      "answer": 3,
+      "explanation": "兩種材料大小相同，離火源也一樣遠，受熱的情形相近。紙片先燒起來，表示它在比較低的溫度就能燃燒，也就是燃點較低。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-095（燃燒與生鏽（燃點））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hub-096",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "把同樣的水草放進裝水的試管，檯燈放在不同距離照射，記錄每分鐘冒出的氣泡數：10公分30個、20公分18個、40公分6個。下列推論何者最合理？",
+      "choices": [
+        "距離越遠，水草的呼吸越快",
+        "光越強，水草的光合作用越旺盛",
+        "檯燈的熱讓試管裡的水沸騰",
+        "冒出的氣泡都是水蒸氣"
+      ],
+      "answer": 1,
+      "explanation": "水草行光合作用會放出氧氣，形成氣泡。檯燈越近光越強，每分鐘的氣泡就越多，所以可用氣泡數比較光合作用的快慢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-096（植物（光合作用的速率））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-hub-097",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "研究者把同一窩小鴨分成兩組：一組孵出後最先看到的是母鴨，另一組最先看到的是研究者。後來第二組小鴨總是跟著研究者走。這個結果最能說明什麼？",
+      "choices": [
+        "小鴨天生就只認得自己的母鴨",
+        "小鴨會跟隨破殼後首見的移動對象",
+        "小鴨喜歡跟著體型比較大的動物",
+        "小鴨只會跟著發出聲音的人走"
+      ],
+      "answer": 1,
+      "explanation": "兩組小鴨來自同一窩，只有最先看到的對象不同，結果就跟著不同的對象走。這種行為叫做印痕，不是天生就認得母鴨。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-097（動物（動物的行為））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-11"
+      ]
+    },
+    {
+      "id": "science-g5-hub-098",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "用彈簧秤測量一個物體的重量，其實是在測量什麼？",
+      "choices": [
+        "彈簧本身的重量大小",
+        "物體表面的摩擦力大小",
+        "地球對物體的引力大小",
+        "物體所占的空間大小"
+      ],
+      "answer": 2,
+      "explanation": "物體的重量就是地球吸引它的力，這個力把彈簧拉長，彈簧秤就能顯示大小。物體所占的空間大小是體積，和重量不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-098（力與運動（物體的重量））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hub-099",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "一本書靜靜地放在水平桌面上不動，下列哪一個說法正確？",
+      "choices": [
+        "書沒有受到任何力，所以不會動",
+        "書只受到重力，沒有其他的力",
+        "書受到重力和桌面支撐力，兩力平衡",
+        "桌子對書沒有力，只有書壓著桌子"
+      ],
+      "answer": 2,
+      "explanation": "地球的引力把書往下拉，桌面同時往上撐住書，兩個力大小相同、方向相反，互相抵消，書就靜止。不動並不代表沒有受力。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-099（力與運動（力的平衡））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-13"
+      ]
+    },
+    {
+      "id": "science-g5-hub-100",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "四根相同的鐵釘：甲放在加了乾燥劑的密封瓶中；乙完全浸在煮沸過、表面再加一層油的水中；丙一半浸在水中、一半露在空氣中；丁放在瓶內有空氣的濕棉花上。一週後丙、丁明顯生鏽，甲、乙幾乎沒有。由這個實驗最能得到哪一個結論？",
+      "choices": [
+        "鐵要同時接觸水和空氣才容易生鏽",
+        "鐵泡在越多的水中，生鏽得越快",
+        "鐵只要接觸到水，就容易生鏽",
+        "鐵只要接觸到空氣，就容易生鏽"
+      ],
+      "answer": 0,
+      "explanation": "甲缺水，乙缺空氣，兩根都幾乎沒有生鏽；丙和丁同時有水和空氣，才明顯生鏽。乙全泡在水裡卻沒鏽，可見只有水還不夠。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-100（燃燒與生鏽（生鏽的條件））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hub-101",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "小明要用一個長紙盒和兩面平面鏡做潛望鏡，從紙盒下方的開口看到上方的景物。兩面鏡子應該怎麼擺放？",
+      "choices": [
+        "上面的鏡子平放，下面的直立",
+        "兩面鏡子都直立，面對面擺放",
+        "兩面鏡子互相平行，都斜放45度",
+        "兩面鏡子互相垂直，都斜放45度"
+      ],
+      "answer": 2,
+      "explanation": "光從上方進來，碰到斜放45度的鏡子就轉彎往下，到下面的鏡子再轉一次彎，水平射進眼睛。兩面鏡子要互相平行，才能轉回原來的方向。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-101（太陽與光（做潛望鏡））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-102",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "老師示範了兩次實驗：甲在開口的杯子裡把少量的醋倒進小蘇打粉，反應前總重200公克，反應後199公克；乙用同樣的材料在大型密封容器裡進行，反應前後都是210公克。下列解釋何者最合理？",
+      "choices": [
+        "醋和小蘇打反應後，物質真的變輕了一公克",
+        "甲的杯子在反應時，有一公克的水蒸發了",
+        "乙的容器太重，所以量不出重量的改變",
+        "甲產生的氣體跑進空氣中，物質總重其實沒變"
+      ],
+      "answer": 3,
+      "explanation": "醋和小蘇打反應會產生二氧化碳，開口杯裡的氣體跑掉了，秤起來就變輕；密封時氣體跑不出去，前後重量一樣。產生氣體的實驗不可以自己用密封瓶做，瓶子可能會爆開。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-102（水溶液（反應前後的重量）），題目已修訂；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-4"
+      ]
+    },
+    {
+      "id": "science-g5-hub-103",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "在長方形水族箱的左下角放一包會慢慢溶出紅色的色素，只從左下角的底部加熱。紅色的水最可能怎樣移動？",
+      "choices": [
+        "先沿著箱底往右流，到右側後再往上升",
+        "一直停在左下角，只在附近慢慢散開",
+        "先往上升，到水面後往右流，再從右側往下沉",
+        "先往右上方斜斜升起，再停在水面不動"
+      ],
+      "answer": 2,
+      "explanation": "左下角的水受熱後變輕往上升，到水面後往右流，途中慢慢變涼，再從右側沉下去，最後沿著底部流回來，這就是對流。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-103（熱的作用與傳播（水的對流））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hub-104",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "某種物質在100毫升的水中最多能溶解的量：20°C時30公克、40°C時45公克、60°C時60公克。小明在60°C、100毫升的水中溶解了50公克，再讓它慢慢冷卻到20°C，最可能看到什麼？",
+      "choices": [
+        "冷卻後仍然全部溶解，看不見",
+        "杯底出現大約20公克的固體",
+        "杯底出現大約50公克的固體",
+        "杯底出現大約10公克的固體"
+      ],
+      "answer": 1,
+      "explanation": "冷卻到20°C時，水中最多只能溶解30公克，原本溶了50公克，多出來的20公克就會變成固體沉到杯底。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-104（水溶液（冷卻後析出））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-2",
+        "INa-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hub-106",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "三盒相同的豆苗：甲盒只在右側開一個透光的洞；乙盒完全不透光；丙盒四周都透光。一週後，甲盒的莖向右彎曲，乙盒的又黃又細長，丙盒的直立而翠綠。比較甲盒和丙盒，最能得到哪一個結論？",
+      "choices": [
+        "植物需要光才能製造出養分",
+        "豆苗的莖都會往右邊彎曲生長",
+        "光從一側照射，莖會向光彎曲生長",
+        "沒有光時，莖會長得又黃又細長"
+      ],
+      "answer": 2,
+      "explanation": "甲盒的光只從右側來，丙盒四周都有光，兩盒只有光的方向不同，結果只有甲盒彎曲。可見莖是向著光彎，不是固定往右邊長。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-106（植物（向光性實驗））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-11",
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hub-107",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "在臺南用一根100公分的竹竿，測量正午時的影子長度：1月約97公分、4月約23公分、6月幾乎沒有影子、9月約36公分。下列推論何者最合理？",
+      "choices": [
+        "1月正午太陽最高，所以影子最長",
+        "6月正午太陽最高，所以影子最短",
+        "4月和9月正午的太陽高度完全一樣",
+        "影子長短和太陽的高度沒有關係"
+      ],
+      "answer": 1,
+      "explanation": "太陽越高影子越短，6月幾乎沒有影子，表示太陽差不多在頭頂正上方。1月影子最長，正好說明那時正午的太陽最低。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-107（太陽與光（正午影長與季節））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-13",
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-108",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "小英把長度不同的鋁管吊起來，用同一根小棒輕敲，發現20公分的音最高，30公分次之，40公分再低，50公分最低。如果再做一根35公分的鋁管，敲出的音最可能怎樣？",
+      "choices": [
+        "比50公分的鋁管還要低",
+        "和30公分的鋁管完全一樣",
+        "比20公分的鋁管還要高",
+        "介於30和40公分的鋁管之間"
+      ],
+      "answer": 3,
+      "explanation": "從紀錄可以看出，鋁管越長，振動越慢，音就越低。35公分在30和40公分之間，所以音的高低也會在這兩根之間。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-108（聲音（鋁管的音高））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-hub-109",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "某天晚上8點，小英看到獵戶座剛從東方地平線升起。星星每天升起的時間大約比前一天提早4分鐘。大約一個月（30天）後，獵戶座大約在幾點從東方升起？",
+      "choices": [
+        "大約晚上10點",
+        "大約晚上8點",
+        "大約晚上6點",
+        "大約晚上7點56分"
+      ],
+      "answer": 2,
+      "explanation": "每天提早4分鐘，30天共提早120分鐘，也就是2小時，所以從晚上8點提早到6點。只提早4分鐘的7點56分，是隔一天的時間。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c sc5-109（星空（星星升起的時間））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    }
+  ]
+}

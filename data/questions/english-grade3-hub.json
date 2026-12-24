@@ -1,0 +1,1798 @@
+{
+  "subject": "english",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "english-g3-hub-001",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪個字有短母音 a 的音（像 bag）？",
+      "choices": [
+        "cat",
+        "cake",
+        "kite",
+        "bee"
+      ],
+      "answer": 0,
+      "explanation": "cat（貓）的 a 和 bag 一樣，嘴巴張大、唸得短短的。cake（蛋糕）也有 a，但字尾有 e，a 要唸成字母 A 的名稱音。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-001（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-002",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪個字的母音和 pig 一樣？",
+      "choices": [
+        "six",
+        "cake",
+        "bike",
+        "home"
+      ],
+      "answer": 0,
+      "explanation": "six（六）和 pig 中間都是短母音 i。bike（腳踏車）雖然也有 i，但字尾有 e，i 唸成長音，和 pig 不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-002（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-003",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪個字的母音和 hot 一樣？",
+      "choices": [
+        "cute",
+        "nose",
+        "top",
+        "bed"
+      ],
+      "answer": 2,
+      "explanation": "top（頂端）和 hot 中間都是短母音 o。nose（鼻子）也有 o，但字尾有 e，o 要唸成字母 O 的名稱音。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-003（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-004",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪個字的母音和 bed 一樣？",
+      "choices": [
+        "ten",
+        "bee",
+        "cup",
+        "kite"
+      ],
+      "answer": 0,
+      "explanation": "ten（十）和 bed 中間都是短母音 e。bee（蜜蜂）有兩個 e，合起來唸成長長的字母 E 的音，不一樣喔。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-004（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-005",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪個字的母音和 bus 一樣？",
+      "choices": [
+        "cube",
+        "home",
+        "sun",
+        "bag"
+      ],
+      "answer": 2,
+      "explanation": "sun（太陽）和 bus 中間都是短母音 u。cube（方塊）也有 u，但字尾有 e，u 要唸成字母 U 的名稱音。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-005（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-006",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「15」的英文是？",
+      "choices": [
+        "five",
+        "fifty",
+        "fifteen",
+        "fourteen"
+      ],
+      "answer": 2,
+      "explanation": "11 到 19 裡，13 到 19 的字尾都是 teen，15 是 fifteen。fifty 的字尾是 ty，意思是 50，很容易看錯。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-006（數字11-20）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-007",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "twelve 是數字幾？",
+      "choices": [
+        "12",
+        "20",
+        "11",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "twelve 是 12，拼法比較特別，要單獨記。它和 two（2）、twenty（20）都是 tw 開頭，看字尾就能分清楚。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-007（數字11-20）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-008",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "ten 加 nine 等於？",
+      "choices": [
+        "nineteen",
+        "eighteen",
+        "nine",
+        "ninety"
+      ],
+      "answer": 0,
+      "explanation": "ten 是 10，nine 是 9，10 加 9 等於 19，英文是 nineteen。ninety 的字尾是 ty，意思是 90，不要混在一起。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-008（數字11-20）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-009",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: What's this?  B: ___ an apple.",
+      "choices": [
+        "It",
+        "It's",
+        "They're",
+        "This"
+      ],
+      "answer": 1,
+      "explanation": "「它是一顆蘋果」要說 It's an apple. It's 是 It is 的縮寫；只寫 It 就少了 is（是），句子不完整。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-009（What's this? It's…）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-010",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "選出正確的句子（這是一顆蛋）：",
+      "choices": [
+        "It's an egg.",
+        "It a egg.",
+        "It's a egg.",
+        "Its an egg."
+      ],
+      "answer": 0,
+      "explanation": "egg（蛋）的開頭是母音，前面要用 an；It's 是 It is 的縮寫，那一撇不能省略，寫成 Its 意思就變成「它的」。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-010（冠詞 a/an）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-011",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: How old are you?  B: ___",
+      "choices": [
+        "I'm nine.",
+        "I'm Ann.",
+        "I'm fine.",
+        "It's nine."
+      ],
+      "answer": 0,
+      "explanation": "How old are you? 是問「你幾歲？」，要回答年齡：I'm nine.（我九歲。）I'm fine. 是「我很好」，只差一個字母，別看錯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-011（How old are you?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-012",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: What color is it?  B: ___",
+      "choices": [
+        "It's a pen.",
+        "Yes, it is.",
+        "I like it.",
+        "It's purple."
+      ],
+      "answer": 3,
+      "explanation": "What color is it? 是問「它是什麼顏色？」，purple（紫色）才是顏色。It's a pen. 說的是「它是一支筆」，沒有回答到顏色。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-012（What color is it?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-013",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "grape 的中文是？",
+      "choices": [
+        "芭樂",
+        "葡萄",
+        "草莓",
+        "西瓜"
+      ],
+      "answer": 1,
+      "explanation": "grape 是葡萄。芭樂是 guava，草莓是 strawberry，西瓜是 watermelon。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-013（水果）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-014",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「西瓜」的英文是？",
+      "choices": [
+        "papaya",
+        "pineapple",
+        "strawberry",
+        "watermelon"
+      ],
+      "answer": 3,
+      "explanation": "西瓜水分很多，英文 watermelon 裡就藏著 water（水）。papaya 是木瓜，pineapple 是鳳梨，strawberry 是草莓。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-014（水果）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-015",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "We see with our ___.（我們用什麼看？）",
+      "choices": [
+        "ears",
+        "hands",
+        "legs",
+        "eyes"
+      ],
+      "answer": 3,
+      "explanation": "see 是「看」，我們用 eyes（眼睛）看東西。ears（耳朵）是用來聽的，聽的英文是 hear。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-015（身體部位）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-016",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「手」的英文是？",
+      "choices": [
+        "head",
+        "foot",
+        "hand",
+        "leg"
+      ],
+      "answer": 2,
+      "explanation": "hand 是手。head（頭）也是 h 開頭、d 結尾，長得很像，要看清楚中間的字母。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-016（身體部位）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-017",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "I have two ___.（我有兩個耳朵）",
+      "choices": [
+        "ear",
+        "ears",
+        "eyes",
+        "noses"
+      ],
+      "answer": 1,
+      "explanation": "耳朵是 ear，有兩個時字尾要加 s，變成 ears。eyes 是眼睛，和 ears 長得有點像，要看清楚。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-017（名詞複數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-018",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Is it a cat?  B: ___ It's a dog.",
+      "choices": [
+        "Yes, it is.",
+        "No, it isn't.",
+        "No, it is.",
+        "Yes, it isn't."
+      ],
+      "answer": 1,
+      "explanation": "後面說 It's a dog.（牠是狗），表示不是貓，所以用 No, it isn't. 否定。No 後面要接 isn't，不能說 No, it is.",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-018（Is it…? 簡答）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-019",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "選出正確的句子（我有三本書）：",
+      "choices": [
+        "I have a books.",
+        "I have three book.",
+        "I has three books.",
+        "I have three books."
+      ],
+      "answer": 3,
+      "explanation": "主詞是 I，要用 have；three（三）本書超過一本，book 要加 s 變成 books，兩個地方都要對才行。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-019（名詞複數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-020",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "Touch your ___.（摸你的鼻子）",
+      "choices": [
+        "mouth",
+        "face",
+        "nose",
+        "ear"
+      ],
+      "answer": 2,
+      "explanation": "nose 是鼻子，Touch your nose. 就是「摸你的鼻子」。mouth 是嘴巴，face 是臉，ear 是耳朵。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-020（身體部位）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-021",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪個字的母音和 map 一樣？",
+      "choices": [
+        "hot",
+        "bed",
+        "hat",
+        "cup"
+      ],
+      "answer": 2,
+      "explanation": "hat（帽子）和 map（地圖）中間都是短母音 a。cup（杯子）中間是短母音 u，嘴巴張得比較小，兩個音不一樣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-021（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-022",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪個字的母音和 sit 一樣？",
+      "choices": [
+        "fun",
+        "five",
+        "feet",
+        "fish"
+      ],
+      "answer": 3,
+      "explanation": "fish（魚）和 sit 中間都是短母音 i。five 也有 i，但字尾有 e，唸長音；feet 的 ee 也是長音。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-022（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-023",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪個字的母音和 box 一樣？",
+      "choices": [
+        "bike",
+        "cup",
+        "fox",
+        "net"
+      ],
+      "answer": 2,
+      "explanation": "fox（狐狸）和 box（箱子）都有短母音 o，字尾也都是 x，兩個字還押韻。cup（杯子）中間是短母音 u。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-023（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-024",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪個字的母音和 cup 一樣？",
+      "choices": [
+        "desk",
+        "cake",
+        "dog",
+        "duck"
+      ],
+      "answer": 3,
+      "explanation": "duck（鴨子）和 cup（杯子）中間都是短母音 u。dog（狗）和 duck 都是 d 開頭，但 dog 中間是 o，音不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-024（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-025",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪個字的母音和 leg 一樣？",
+      "choices": [
+        "dog",
+        "dig",
+        "duck",
+        "desk"
+      ],
+      "answer": 3,
+      "explanation": "desk（書桌）和 leg（腿）都有短母音 e。dig 是短母音 i，和短母音 e 聽起來很像，唸的時候嘴巴要再張開一點。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-025（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-026",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「13」的英文是？",
+      "choices": [
+        "twelve",
+        "thirty",
+        "three",
+        "thirteen"
+      ],
+      "answer": 3,
+      "explanation": "13 是 thirteen，字尾是 teen。thirty 的字尾是 ty，意思是 30；three 則是 3。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-026（數字11-20）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-027",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "eighteen 是數字幾？",
+      "choices": [
+        "8",
+        "80",
+        "18",
+        "81"
+      ],
+      "answer": 2,
+      "explanation": "eighteen 是 eight（8）加上 teen 的字尾，表示 18。80 是 eighty，字尾是 ty，兩個字的尾巴要分清楚。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-027（數字11-20）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-028",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "twenty 減 five 等於？",
+      "choices": [
+        "fourteen",
+        "fifty",
+        "twenty-five",
+        "fifteen"
+      ],
+      "answer": 3,
+      "explanation": "twenty 是 20，five 是 5，20 減 5 等於 15，英文是 fifteen。twenty-five 是 25，那是用加的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-028（數字11-20）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-029",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「11」的英文是？",
+      "choices": [
+        "twelve",
+        "seven",
+        "eleven",
+        "seventeen"
+      ],
+      "answer": 2,
+      "explanation": "11 是 eleven，拼法很特別，字尾沒有 teen。seven 是 7，seventeen 是 17，都藏著 even，容易看錯。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-029（數字11-20）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-030",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「香蕉」的英文是？",
+      "choices": [
+        "apple",
+        "banana",
+        "orange",
+        "lemon"
+      ],
+      "answer": 1,
+      "explanation": "banana 是香蕉，拼字時有三個 a。apple 是蘋果，orange 是柳橙，lemon 是檸檬。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-030（水果）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-031",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "lemon 的中文是？",
+      "choices": [
+        "柳橙",
+        "檸檬",
+        "葡萄",
+        "蘋果"
+      ],
+      "answer": 1,
+      "explanation": "lemon 是檸檬，中文「檸檬」的發音就和 lemon 很像。柳橙是 orange，葡萄是 grape，蘋果是 apple。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-031（水果）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-032",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: What's this?  B: It's ___ orange.",
+      "choices": [
+        "a",
+        "is",
+        "two",
+        "an"
+      ],
+      "answer": 3,
+      "explanation": "orange（柳橙）的開頭是母音 o，前面要用 an，不能用 a。It's 已經包含 is 了，不用再寫一個 is。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-032（冠詞 a/an）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-033",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Is it a ruler?  B: ___, it is.（是的）",
+      "choices": [
+        "No",
+        "Yes",
+        "Not",
+        "Is"
+      ],
+      "answer": 1,
+      "explanation": "後面的 it is 表示「它是」，所以前面要用 Yes 回答。如果用 No，後面就要改成 it isn't。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-033（Is it…? 簡答）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-034",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Is it a pencil?  B: No, it isn't. ___（是一支筆）",
+      "choices": [
+        "It's a pen.",
+        "It's an pen.",
+        "It a pen.",
+        "Is it a pen."
+      ],
+      "answer": 0,
+      "explanation": "「它是一支筆」是 It's a pen. pen 的開頭是子音 p，用 a 不用 an。Is it a pen 是問句的順序，不能拿來回答。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-034（Is it…? 簡答、It's…）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-035",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "Clap your ___.（拍拍手）",
+      "choices": [
+        "feet",
+        "hands",
+        "ears",
+        "eyes"
+      ],
+      "answer": 1,
+      "explanation": "clap 是「拍手」，拍的當然是 hands（手）。feet 是腳，用腳踩地要說 stomp your feet。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-035（身體部位）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-036",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "mouth 的中文是？",
+      "choices": [
+        "眼睛",
+        "嘴巴",
+        "鼻子",
+        "耳朵"
+      ],
+      "answer": 1,
+      "explanation": "mouth 是嘴巴。鼻子是 nose，眼睛是 eyes，耳朵是 ears。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-036（身體部位）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-037",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "I have ten ___.（我有十根手指）",
+      "choices": [
+        "finger",
+        "hand",
+        "eyes",
+        "fingers"
+      ],
+      "answer": 3,
+      "explanation": "手指是 finger，ten（十）根手指超過一根，字尾要加 s 變成 fingers。hand 是整隻手，不是手指。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-037（名詞複數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-038",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「機器人」的英文是？",
+      "choices": [
+        "doll",
+        "kite",
+        "robot",
+        "yo-yo"
+      ],
+      "answer": 2,
+      "explanation": "robot 是機器人。doll 是洋娃娃，kite 是風箏，yo-yo 是溜溜球。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-038（玩具）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-039",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "下列何者「不是」水果？",
+      "choices": [
+        "apple",
+        "banana",
+        "lemon",
+        "bear"
+      ],
+      "answer": 3,
+      "explanation": "bear 是熊，屬於動物。它和水果 pear（西洋梨）只差第一個字母，看的時候要小心。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-039（水果）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-040",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: How many apples?  B: ___（十二個）",
+      "choices": [
+        "Twenty apples.",
+        "Twelve apples.",
+        "Two apples.",
+        "Eleven apples."
+      ],
+      "answer": 1,
+      "explanation": "十二是 twelve，所以是 Twelve apples. Twenty 是二十，和 twelve 都是 tw 開頭，最容易看錯。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-040（How many…? 數字）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-041",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "選出正確的句子（我有一顆蛋和兩顆蘋果）：",
+      "choices": [
+        "I have an eggs and two apples.",
+        "I have a egg and two apples.",
+        "I have an egg and two apple.",
+        "I have an egg and two apples."
+      ],
+      "answer": 3,
+      "explanation": "一顆蛋：egg 開頭是母音，用 an，後面不加 s。兩顆蘋果：超過一顆，apple 要加 s。兩邊都對才算正確。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-041（冠詞 a/an、名詞複數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-042",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: How many legs do two dogs have?  B: ___",
+      "choices": [
+        "Eight.",
+        "Four.",
+        "Twelve.",
+        "Two."
+      ],
+      "answer": 0,
+      "explanation": "一隻狗有四條腿，two dogs（兩隻狗）就是 4 加 4，等於 eight（八）。只算一隻才會變成 four（四）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-042（How many…? 數字）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-043",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "下列哪一組字的母音都一樣？",
+      "choices": [
+        "cat, cup, map",
+        "pig, pen, pin",
+        "cat, bag, map",
+        "dog, dig, dot"
+      ],
+      "answer": 2,
+      "explanation": "cat、bag、map 中間都是短母音 a。cat, cup, map 裡的 cup 是短母音 u；dog, dig, dot 裡的 dig 是短母音 i。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-043（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-044",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "I have two eyes, one nose and ten ___.（腳趾）",
+      "choices": [
+        "toe",
+        "toes",
+        "feet",
+        "foot"
+      ],
+      "answer": 1,
+      "explanation": "腳趾是 toe，有十根就要加 s，變成 toes。feet 是「腳」的複數，我們只有兩隻腳，不會有十隻。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-044（身體部位、名詞複數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-045",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "一個字的開頭是 p 的音，中間是短母音 i，結尾是 g 的音。這個字是？",
+      "choices": [
+        "pig",
+        "peg",
+        "big",
+        "pin"
+      ],
+      "answer": 0,
+      "explanation": "p、短母音 i、g 三個音合起來就是 pig（豬）。peg 中間是短母音 e；big 的開頭是 b，不是 p。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-045（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-hub-046",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "一個字的開頭是 b 的音，中間是短母音 e，結尾是 d 的音。這個字是？",
+      "choices": [
+        "bad",
+        "red",
+        "bid",
+        "bed"
+      ],
+      "answer": 3,
+      "explanation": "b、短母音 e、d 三個音合起來就是 bed（床）。bad 中間是短母音 a，bid 中間是短母音 i，都只差中間的音。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-046（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-hub-047",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "下列哪一個字的母音，和其他三個「不」一樣？",
+      "choices": [
+        "pen",
+        "fan",
+        "cap",
+        "bag"
+      ],
+      "answer": 0,
+      "explanation": "pen（筆）中間是短母音 e。fan（電風扇）、cap（帽子）、bag（袋子）中間都是短母音 a。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-047（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-048",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "Amy 有 eleven 本書，Ben 比 Amy 多 four 本。Ben 有幾本書？",
+      "choices": [
+        "seven",
+        "fourteen",
+        "fifty",
+        "fifteen"
+      ],
+      "answer": 3,
+      "explanation": "eleven 是 11，four 是 4，11 加 4 等於 15，英文是 fifteen。fifty 是 50；seven（7）則是把加算成了減。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-048（數字11-20）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-049",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "Ben is ten. 他的姊姊比他大三歲。His sister is ___.",
+      "choices": [
+        "thirteen",
+        "thirty",
+        "seven",
+        "three"
+      ],
+      "answer": 0,
+      "explanation": "Ben 是 ten（10）歲，姊姊大三歲，就是 13 歲，英文是 thirteen。thirty 是 30，字尾不一樣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-049（數字11-20）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-050",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: What's this?  B: ___（一把雨傘）",
+      "choices": [
+        "It's a umbrella.",
+        "It an umbrella.",
+        "It's umbrella.",
+        "It's an umbrella."
+      ],
+      "answer": 3,
+      "explanation": "umbrella（雨傘）的開頭是母音 u，前面要用 an；一把雨傘不能少掉 an，也不能少掉 It's 裡的 is。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-050（What's this? It's…）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-051",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: How many cats?  B: ___（十五隻）",
+      "choices": [
+        "Fifty cats.",
+        "Fifteen cat.",
+        "Fifteen cats.",
+        "Five cats."
+      ],
+      "answer": 2,
+      "explanation": "十五是 fifteen，十五隻超過一隻，cat 要加 s，所以是 Fifteen cats. Fifty 是五十，不要看錯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-051（How many…? 數字）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-052",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Who is he?  B: ___（他是我的爺爺）",
+      "choices": [
+        "She's my grandmother.",
+        "He's my grandfather.",
+        "It's my grandfather.",
+        "He's my father."
+      ],
+      "answer": 1,
+      "explanation": "grandfather 是爺爺，問的是 he（他），回答也要用 He's。father 是爸爸，前面少了 grand，意思就不同了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-052（家人 Who is he/she?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-053",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "Blue and yellow make ___.（藍色和黃色的顏料混在一起）",
+      "choices": [
+        "orange",
+        "purple",
+        "green",
+        "brown"
+      ],
+      "answer": 2,
+      "explanation": "blue（藍色）和 yellow（黃色）的顏料混在一起會變成 green（綠色）。purple（紫色）要用紅色加藍色才調得出來。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-053（顏色）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-054",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "猜一猜：I'm yellow. I'm long. I'm a fruit. What am I?",
+      "choices": [
+        "a lemon",
+        "an apple",
+        "a banana",
+        "a grape"
+      ],
+      "answer": 2,
+      "explanation": "yellow 是黃色，long 是長長的，fruit 是水果，三個都符合的是 banana（香蕉）。lemon（檸檬）也是黃色，但不是長長的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-054（水果）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-055",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A monkey has two feet. How many feet do two monkeys have?",
+      "choices": [
+        "Two.",
+        "Four.",
+        "Eight.",
+        "Six."
+      ],
+      "answer": 1,
+      "explanation": "一隻猴子有 two feet（兩隻腳），two monkeys（兩隻猴子）就是 2 加 2，等於 four（四）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-055（身體部位、名詞複數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-056",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "老師說：Please be quiet and listen. 你應該怎麼做？",
+      "choices": [
+        "大聲和同學聊",
+        "安靜仔細聽講",
+        "站起來唱歌曲",
+        "舉手回答問題"
+      ],
+      "answer": 1,
+      "explanation": "quiet 是「安靜的」，listen 是「聽」，Please be quiet and listen. 就是請大家安靜聽講，不是要舉手回答。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-056（教室用語）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-057",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "孩子們穿上怪物裝，到鄰居家門口說 Trick or treat! 這是哪一個節日？",
+      "choices": [
+        "Easter",
+        "Christmas",
+        "Halloween",
+        "Moon Festival"
+      ],
+      "answer": 2,
+      "explanation": "Halloween 是萬聖節，孩子們會扮裝，到鄰居家說 Trick or treat!（不給糖就搗蛋）。Easter 是復活節，活動是找彩蛋。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-057（節慶）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "C-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-hub-058",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "一家人一起吃年夜飯，小孩拿到紅包。這是哪一個節日？",
+      "choices": [
+        "Christmas",
+        "Mother's Day",
+        "Halloween",
+        "Chinese New Year"
+      ],
+      "answer": 3,
+      "explanation": "年夜飯和紅包都是農曆新年的習俗，英文是 Chinese New Year。Christmas 是聖誕節，習俗是交換禮物。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-058（節慶）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "C-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-hub-059",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Do you like bananas?  B: ___ I only like apples.",
+      "choices": [
+        "Yes, I do.",
+        "No, I'm not.",
+        "Yes, I am.",
+        "No, I don't."
+      ],
+      "answer": 3,
+      "explanation": "後面說 I only like apples.（我只喜歡蘋果），表示不喜歡香蕉。問句用 Do 開頭，回答就用 don't，不能用 I'm not.",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-059（Do you like…? 簡答）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-060",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Amy 說：I like dogs. I don't like cats. 下列何者正確？",
+      "choices": [
+        "Amy 喜歡貓",
+        "Amy 不喜歡狗",
+        "Amy 喜歡狗",
+        "Amy 狗貓都愛"
+      ],
+      "answer": 2,
+      "explanation": "I like dogs. 是「我喜歡狗」，I don't like cats. 是「我不喜歡貓」。看到 don't 就知道是不喜歡，所以 Amy 不喜歡的是貓。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-060（喜好 I like…）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-061",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "選出正確的句子（這是我的書包）：",
+      "choices": [
+        "This my bag.",
+        "This is my bag.",
+        "This is I bag.",
+        "This are my bag."
+      ],
+      "answer": 1,
+      "explanation": "This is 是「這是」，my 是「我的」，合起來是 This is my bag. I 是「我」，不能放在 bag 前面表示「我的」。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-061（This is my…）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-062",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "Ben 說：I have a robot and two balls. Ben 一共有幾個玩具？",
+      "choices": [
+        "three",
+        "two",
+        "four",
+        "one"
+      ],
+      "answer": 0,
+      "explanation": "a robot 是一個機器人，two balls 是兩顆球，1 加 2 等於 3，也就是 three。不要只看到 two 就回答。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-062（玩具）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-063",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "Tom、Sam、Ken、Lily 照名字的第一個字母，依字母順序排，第三個是誰？",
+      "choices": [
+        "Sam",
+        "Lily",
+        "Ken",
+        "Tom"
+      ],
+      "answer": 0,
+      "explanation": "四個名字的開頭是 T、S、K、L，照字母順序排是 K、L、S、T，所以是 Ken、Lily、Sam、Tom，第三個是 Sam。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-063（字母順序）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-064",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "下列哪一句的大小寫完全正確？",
+      "choices": [
+        "my name is Ann.",
+        "My name is Ann.",
+        "My Name is ann.",
+        "My name is ann."
+      ],
+      "answer": 1,
+      "explanation": "句子的第一個字母要大寫，所以是 My；人名的第一個字母也要大寫，所以是 Ann。中間的 name 不用大寫。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-064（字母大小寫）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-hub-065",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "下列哪一個英文數字的拼字是正確的？",
+      "choices": [
+        "twoteen",
+        "fiveteen",
+        "fourteen",
+        "threeteen"
+      ],
+      "answer": 2,
+      "explanation": "14 是 four 加 teen，拼成 fourteen。12、13、15 都有特別的拼法：twelve、thirteen、fifteen，不能直接加 teen。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-065（數字11-20）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-066",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "找規律：twenty, eighteen, sixteen, ___",
+      "choices": [
+        "fourteen",
+        "fifteen",
+        "forty",
+        "twelve"
+      ],
+      "answer": 0,
+      "explanation": "20、18、16，每次都少 2，下一個是 14，英文是 fourteen。forty 是 40，字尾不同；fifteen 是 15，只少了 1。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-066（數字11-20）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-067",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Amy: I like red.  Ben: I like blue.  Cathy: I like red, too.  Who likes blue?",
+      "choices": [
+        "Ben",
+        "Cathy",
+        "Amy",
+        "Amy and Cathy"
+      ],
+      "answer": 0,
+      "explanation": "Who likes blue? 是問誰喜歡藍色。Ben 說 I like blue. 所以是他。Amy 和 Cathy 喜歡的都是 red（紅色）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-067（喜好 I like…）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-068",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "找押韻的規律：bed → red，sun → ___",
+      "choices": [
+        "run",
+        "cup",
+        "sad",
+        "sit"
+      ],
+      "answer": 0,
+      "explanation": "bed 和 red 的字尾都是 ed，唸起來押韻；sun 的字尾是 un，和 run 押韻。cup 中間也是短母音 u，但字尾的音不同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-068（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-hub-069",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "一支 pen 八元，一把 ruler 六元。Ben 買了一支 pen 和兩把 ruler，要付幾元？",
+      "choices": [
+        "twenty",
+        "fourteen",
+        "sixteen",
+        "twelve"
+      ],
+      "answer": 0,
+      "explanation": "一支 pen 是 8 元，兩把 ruler 是 6 加 6 等於 12 元，合起來 20 元，英文是 twenty。fourteen（14）是只算了一把 ruler。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-069（數字11-20）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-070",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "下列哪一組三個字，每一個字都只比前一個字改了一個字母？",
+      "choices": [
+        "cat, dog, dot",
+        "pen, pig, pin",
+        "cat, cap, map",
+        "bus, bag, bat"
+      ],
+      "answer": 2,
+      "explanation": "cat 把 t 換成 p 變成 cap，cap 再把 c 換成 m 變成 map，每次只換一個字母。pen 變成 pig 則一次換了兩個字母。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-070（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-hub-071",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Is it a fruit?  B: Yes, it is.  A: Is it red?  B: No, it isn't. It's yellow. 它最可能是什麼？",
+      "choices": [
+        "an apple",
+        "a strawberry",
+        "a pencil",
+        "a banana"
+      ],
+      "answer": 3,
+      "explanation": "它是 fruit（水果）、不是紅色，而是 yellow（黃色），最可能是 banana（香蕉）。pencil 可以是黃色，但它不是水果。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-071（Is it…? 簡答）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-072",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Amy 十二歲，她的弟弟比她小三歲，她的姊姊比她大四歲。用英文說，姊姊幾歲？",
+      "choices": [
+        "sixteen",
+        "fifteen",
+        "eight",
+        "nine"
+      ],
+      "answer": 0,
+      "explanation": "姊姊比 Amy 大四歲，12 加 4 等於 16，英文是 sixteen。nine（9）是弟弟的年齡，要看清楚問的是誰。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-072（How old are you?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-073",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "找規律：A, C, F, J, ___（每次多跳過一個字母）",
+      "choices": [
+        "O",
+        "N",
+        "P",
+        "K"
+      ],
+      "answer": 0,
+      "explanation": "A 到 C 跳過 1 個字母，C 到 F 跳過 2 個，F 到 J 跳過 3 個，接下來要跳過 K、L、M、N 這 4 個，就到了 O。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-073（字母順序）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-074",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "下列哪一個字，只要把母音換成 o，就會變成一種動物？",
+      "choices": [
+        "dig",
+        "pig",
+        "cat",
+        "bed"
+      ],
+      "answer": 0,
+      "explanation": "dig（挖）的 i 換成 o，就變成 dog（狗）。pig 本來是動物，但換成 o 變成 pog，就不是動物了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-074（短母音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-hub-075",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: How are you today?  B: ___",
+      "choices": [
+        "I'm nine, thank you.",
+        "I'm fine, thank you.",
+        "I'm Ben, thank you.",
+        "It's fine, thank you."
+      ],
+      "answer": 1,
+      "explanation": "How are you today? 是問「你今天好嗎？」，回答 I'm fine, thank you.（我很好，謝謝）。I'm nine 是說九歲，別看錯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-075（問候語）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "C-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-076",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "下列哪一個字有兩個音節？",
+      "choices": [
+        "fish",
+        "frog",
+        "tiger",
+        "duck"
+      ],
+      "answer": 2,
+      "explanation": "tiger（老虎）唸成 ti-ger，可以拍兩下手，有兩個音節。fish、frog、duck 都只能拍一下，只有一個音節。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-076（音節）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-hub-077",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "下列哪一個英文數字，把字尾的 teen 去掉之後，剩下的部分「不是」一個英文數字？",
+      "choices": [
+        "seventeen",
+        "fifteen",
+        "sixteen",
+        "fourteen"
+      ],
+      "answer": 1,
+      "explanation": "fifteen 去掉 teen 剩下 fif，不是英文數字，因為 five 變成了 fif。其他的會剩下 seven、six、four，都是數字。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-077（數字11-20）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-080",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "玩具店價目表：robot — fifteen dollars；ball — six dollars；doll — twelve dollars。Ben has twenty dollars. 他想買兩樣不同的玩具，而且錢要夠付。他可以買哪兩樣？",
+      "choices": [
+        "a robot and a doll",
+        "a ball and a doll",
+        "a robot and a ball",
+        "two balls"
+      ],
+      "answer": 1,
+      "explanation": "ball 6 元加 doll 12 元是 18 元，twenty（20）元夠付。robot 加 ball 要 21 元，差一點就不夠；兩顆球則不是兩樣不同的玩具。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-080（玩具與價錢）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hub-081",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "Ben 說：My father has one sister. My mother has two brothers. They don't have other brothers or sisters. 只算爸爸、媽媽的兄弟姊妹，Ben 有幾位 aunts 和 uncles？",
+      "choices": [
+        "three uncles",
+        "one aunt and two uncles",
+        "two aunts and one uncle",
+        "three aunts"
+      ],
+      "answer": 1,
+      "explanation": "爸爸的 sister（姊妹）是 aunt（姑姑），有一位；媽媽的 brothers（兄弟）是 uncles（舅舅），有兩位。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-081（家人），題目已修訂；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-082",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "桌上有四樣東西：a red apple、a red pen、a blue pen、a blue book。 A: Is it red?  B: No, it isn't.  A: Is it a pen?  B: No, it isn't. B 心裡想的是哪一樣東西？",
+      "choices": [
+        "a blue pen",
+        "a red pen",
+        "a red apple",
+        "a blue book"
+      ],
+      "answer": 3,
+      "explanation": "不是 red（紅色），就剩藍色的筆和藍色的書；又不是 pen（筆），所以是 a blue book（一本藍色的書）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-082（Is it…? 簡答）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hub-083",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "猜一猜：我是一種動物，英文有三個字母。我的第一個字母在 pen 裡，但不在 ten 裡；我的最後一個字母在 bag 裡，但不在 bat 裡。我是誰？",
+      "choices": [
+        "cat",
+        "dog",
+        "pig",
+        "bug"
+      ],
+      "answer": 2,
+      "explanation": "pen 有而 ten 沒有的字母是 p，bag 有而 bat 沒有的字母是 g，p 開頭、g 結尾的動物就是 pig（豬）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en3-083（字母拼字）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2",
+        "Ab-II-4"
+      ]
+    }
+  ]
+}

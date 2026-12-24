@@ -21,7 +21,7 @@
 | 幼龍城堡漫遊（七房查詢、找到獎勵） | 已建 | M2 原型 |
 | 冒險地圖（搖桿探索、五學科區、明雷遇敵、雙人答題戰鬥、商店任務存檔、訪客貢獻面板） | 已建可玩，訪客存檔仍在瀏覽器端 | M3、M7、M8 原型 |
 | Python pet daemon 原型 | 運行中，待 TS 移植 | M1 規格來源（SPEC §8） |
-| 文件與資料 | GAME-DESIGN/SPEC/WORLD/ARCHITECTURE/AGENTS/REFERENCES、學科資料庫骨架、3/5 年級數學國語英文各 15 題，另匯入 3 年級數學 124 題（共 214 題） | 全部里程碑的規格基礎 |
+| 文件與資料 | GAME-DESIGN/SPEC/WORLD/ARCHITECTURE/AGENTS/REFERENCES、學科資料庫骨架、3/5 年級數學國語英文各 15 題，另匯入 3 年級數學 124 題與 3/5 年級五科 893 題（共 1107 題） | 全部里程碑的規格基礎 |
 | GitHub repo `u9401066/muse-dragon-pet-adventure-saga` | PR #1 已合併；`main` 由 Claude 維護（AGENTS.md） | 開發主線起點 |
 
 **佈局含意**：M1–M8 不是從零開始，而是「把 space 原型收斂成 repo

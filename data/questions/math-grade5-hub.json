@@ -1,0 +1,3049 @@
+{
+  "subject": "math",
+  "grade": 5,
+  "questions": [
+    {
+      "id": "math-g5-hub-001",
+      "unitId": "math-5-factor",
+      "type": "choice",
+      "prompt": "下面哪一個數是 36 的因數？",
+      "choices": [
+        "8",
+        "12",
+        "72",
+        "15"
+      ],
+      "answer": 1,
+      "explanation": "36 ÷ 12 = 3，可以整除，所以 12 是 36 的因數。72 是 36 的 2 倍，是倍數，不是因數。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-001（因數與公因數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-002",
+      "unitId": "math-5-factor",
+      "type": "choice",
+      "prompt": "18 和 24 的最大公因數是多少？",
+      "choices": [
+        "6",
+        "72",
+        "12",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "18 的因數有 1、2、3、6、9、18，24 的因數有 1、2、3、4、6、8、12、24，共同的因數中最大的是 6。72 是它們的最小公倍數。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-002（因數與公因數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-003",
+      "unitId": "math-5-factor",
+      "type": "choice",
+      "prompt": "6 和 8 的最小公倍數是多少？",
+      "choices": [
+        "24",
+        "14",
+        "2",
+        "48"
+      ],
+      "answer": 0,
+      "explanation": "8 的倍數有 8、16、24……，其中第一個也是 6 的倍數的是 24，所以最小公倍數是 24。48 也是公倍數，但不是最小的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-003（因數與公因數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-004",
+      "unitId": "math-5-factor",
+      "type": "choice",
+      "prompt": "下面哪一個數是 3 的倍數？",
+      "choices": [
+        "49",
+        "52",
+        "53",
+        "51"
+      ],
+      "answer": 3,
+      "explanation": "各位數字的和是 3 的倍數，這個數就是 3 的倍數。5 + 1 = 6，6 是 3 的倍數，所以是 51；檢查：51 ÷ 3 = 17。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-004（因數與公因數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-005",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "24/36 約成最簡分數是多少？",
+      "choices": [
+        "4/6",
+        "2/3",
+        "3/4",
+        "12/18"
+      ],
+      "answer": 1,
+      "explanation": "24 和 36 的最大公因數是 12，分子、分母同除以 12，得到 2/3。4/6 和 12/18 雖然也相等，但還可以再約分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-005（擴分、約分與通分）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-006",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "1/4 + 2/3 = ？",
+      "choices": [
+        "8/12",
+        "11/12",
+        "3/7",
+        "9/12"
+      ],
+      "answer": 1,
+      "explanation": "4 和 3 的最小公倍數是 12，通分後 3/12 + 8/12 = 11/12。分母不同時不能直接把分子、分母各自相加，寫成 3/7 是錯的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-006（異分母分數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-007",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "2又1/2 − 3/4 = ？",
+      "choices": [
+        "1又1/4",
+        "2又1/4",
+        "1又1/2",
+        "1又3/4"
+      ],
+      "answer": 3,
+      "explanation": "把 2又1/2 換成 2又2/4，2/4 不夠減 3/4，再換成 1又6/4。1又6/4 − 3/4 = 1又3/4。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-007（異分母分數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-008",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "3/8 × 4 = ？",
+      "choices": [
+        "3/32",
+        "1又1/2",
+        "7/8",
+        "12/32"
+      ],
+      "answer": 1,
+      "explanation": "整數和分子相乘，分母不變：3/8 × 4 = 12/8 = 3/2，也就是 1又1/2。如果把 4 乘到分母，會錯算成 3/32。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-008（分數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-009",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "3/4 × 2/9 = ？",
+      "choices": [
+        "27/8",
+        "6/13",
+        "1/6",
+        "5/13"
+      ],
+      "answer": 2,
+      "explanation": "分子乘分子、分母乘分母：3/4 × 2/9 = 6/36 = 1/6。乘法不用先通分，最後記得約分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-009（分數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-010",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "12 的 2/3 是多少？",
+      "choices": [
+        "4",
+        "18",
+        "8",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "12 的 2/3 就是 12 × 2/3 = 24/3 = 8。也可以把 12 平分成 3 份，每份 4，取 2 份是 8；4 只是其中 1 份。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-010（分數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-011",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "2.4 × 0.3 = ？",
+      "choices": [
+        "0.072",
+        "0.72",
+        "7.2",
+        "2.7"
+      ],
+      "answer": 1,
+      "explanation": "先算 24 × 3 = 72。2.4 和 0.3 都是一位小數，積是兩位小數，所以 2.4 × 0.3 = 0.72。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-011（小數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-8"
+      ]
+    },
+    {
+      "id": "math-g5-hub-012",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "1.25 × 8 = ？",
+      "choices": [
+        "10",
+        "1",
+        "100",
+        "9.25"
+      ],
+      "answer": 0,
+      "explanation": "125 × 8 = 1000，1.25 是兩位小數，所以積是 10.00，也就是 10。估一估，1 × 8 = 8，答案應該比 8 大一點。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-012（小數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-8"
+      ]
+    },
+    {
+      "id": "math-g5-hub-013",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "三角形底 10 公分、高 6 公分，面積是多少？",
+      "choices": [
+        "32平方公分",
+        "16平方公分",
+        "60平方公分",
+        "30平方公分"
+      ],
+      "answer": 3,
+      "explanation": "三角形面積是底 × 高 ÷ 2：10 × 6 ÷ 2 = 30 平方公分。忘了除以 2 會得到 60，那是同底等高的平行四邊形面積。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-013（面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-014",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "梯形上底 4 公分、下底 8 公分、高 5 公分，面積是多少？",
+      "choices": [
+        "60平方公分",
+        "17平方公分",
+        "160平方公分",
+        "30平方公分"
+      ],
+      "answer": 3,
+      "explanation": "梯形面積是（上底 + 下底）× 高 ÷ 2：(4 + 8) × 5 ÷ 2 = 30 平方公分。忘了除以 2 就會變成 60。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-014（面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-015",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "平行四邊形底 9 公分、高 4 公分，面積是多少？",
+      "choices": [
+        "13平方公分",
+        "18平方公分",
+        "26平方公分",
+        "36平方公分"
+      ],
+      "answer": 3,
+      "explanation": "平行四邊形可以剪拼成長方形，面積是底 × 高：9 × 4 = 36 平方公分。這裡不用除以 2，除以 2 是三角形的算法。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-015（面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-016",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "長方體長 5 公分、寬 4 公分、高 3 公分，體積是多少？",
+      "choices": [
+        "60平方公分",
+        "94立方公分",
+        "60立方公分",
+        "12立方公分"
+      ],
+      "answer": 2,
+      "explanation": "長方體體積是長 × 寬 × 高：5 × 4 × 3 = 60 立方公分。體積的單位是立方公分，平方公分是面積的單位。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-016（體積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-017",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "正方體一邊長 3 公尺，體積是幾立方公尺？",
+      "choices": [
+        "54立方公尺",
+        "27立方公尺",
+        "12立方公尺",
+        "9立方公尺"
+      ],
+      "answer": 1,
+      "explanation": "正方體體積是邊長 × 邊長 × 邊長：3 × 3 × 3 = 27 立方公尺。3 × 3 = 9 只是一個面的面積。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-017（體積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-018",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "1 立方公尺等於幾立方公分？",
+      "choices": [
+        "100立方公分",
+        "1000立方公分",
+        "1000000立方公分",
+        "10000立方公分"
+      ],
+      "answer": 2,
+      "explanation": "1 公尺是 100 公分，1 立方公尺就是 100 × 100 × 100 = 1000000 立方公分。長、寬、高都要換，不能只乘一次 100。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-018（體積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-14"
+      ]
+    },
+    {
+      "id": "math-g5-hub-019",
+      "unitId": "math-5-units",
+      "type": "choice",
+      "prompt": "2 小時 40 分 + 1 小時 35 分 = ？",
+      "choices": [
+        "3小時15分",
+        "4小時15分",
+        "5小時15分",
+        "4小時5分"
+      ],
+      "answer": 1,
+      "explanation": "2 + 1 = 3 小時，40 + 35 = 75 分，75 分是 1 小時 15 分，合起來是 4 小時 15 分。分滿 60 要進 1 小時。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-019（時間的乘除）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-4-13"
+      ]
+    },
+    {
+      "id": "math-g5-hub-020",
+      "unitId": "math-5-units",
+      "type": "choice",
+      "prompt": "1.5 小時等於幾分鐘？",
+      "choices": [
+        "90分鐘",
+        "105分鐘",
+        "65分鐘",
+        "150分鐘"
+      ],
+      "answer": 0,
+      "explanation": "1 小時是 60 分鐘，60 × 1.5 = 90 分鐘。0.5 小時是半小時，也就是 30 分鐘，不是 50 分鐘。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-020（時間的乘除）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-16"
+      ]
+    },
+    {
+      "id": "math-g5-hub-021",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "0.375 的「7」在哪一位？表示多少？",
+      "choices": [
+        "十分位，0.7",
+        "千分位，0.007",
+        "百分位，0.07",
+        "百分位，7"
+      ],
+      "answer": 2,
+      "explanation": "小數點後依序是十分位 3、百分位 7、千分位 5。7 在百分位，表示 7 個 0.01，也就是 0.07。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-021（多位小數與加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-022",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "下列哪一個數最大？",
+      "choices": [
+        "0.4",
+        "0.399",
+        "0.405",
+        "0.45"
+      ],
+      "answer": 3,
+      "explanation": "都補成三位小數來比：0.400、0.399、0.405、0.450，最大的是 0.450，也就是 0.45。小數的位數多，不代表數就比較大。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-022（多位小數與加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-023",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "3.06＋2.785＝？",
+      "choices": [
+        "5.865",
+        "5.845",
+        "6.845",
+        "5.745"
+      ],
+      "answer": 1,
+      "explanation": "小數點對齊，3.06 看成 3.060：3.060 + 2.785 = 5.845。6 要和 8 對齊，都在百分位。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-023（多位小數與加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-024",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "10－4.372＝？",
+      "choices": [
+        "6.372",
+        "5.628",
+        "5.738",
+        "6.628"
+      ],
+      "answer": 1,
+      "explanation": "把 10 看成 10.000 再減：10.000 − 4.372 = 5.628。用加法檢查：5.628 + 4.372 = 10。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-024（多位小數與加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-025",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "2.3 是幾個 0.001？",
+      "choices": [
+        "23000 個",
+        "230 個",
+        "2300 個",
+        "23 個"
+      ],
+      "answer": 2,
+      "explanation": "1 是 1000 個 0.001，所以 2 是 2000 個，0.3 是 300 個，2000 + 300 = 2300，共 2300 個。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-025（多位小數與加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-026",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "一瓶果汁 1.25 公升，喝掉 0.375 公升，還剩多少公升？",
+      "choices": [
+        "0.975 公升",
+        "0.885 公升",
+        "0.875 公升",
+        "1.625 公升"
+      ],
+      "answer": 2,
+      "explanation": "把 1.25 看成 1.250，1.250 − 0.375 = 0.875，還剩 0.875 公升。計算時小數點要對齊，並注意退位。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-026（多位小數與加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-027",
+      "unitId": "math-5-factor",
+      "type": "choice",
+      "prompt": "24 的因數一共有幾個？",
+      "choices": [
+        "4個",
+        "7個",
+        "6個",
+        "8個"
+      ],
+      "answer": 3,
+      "explanation": "兩個兩個找：1 和 24、2 和 12、3 和 8、4 和 6，所以有 1、2、3、4、6、8、12、24，共 8 個。別漏掉 1 和 24 自己。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-027（因數與公因數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-028",
+      "unitId": "math-5-factor",
+      "type": "choice",
+      "prompt": "12 和 18 的最大公因數和最小公倍數，依序是多少？",
+      "choices": [
+        "6，36",
+        "6，216",
+        "2，72",
+        "3，36"
+      ],
+      "answer": 0,
+      "explanation": "12 = 2 × 6，18 = 3 × 6，最大公因數是 6；最小公倍數是 6 × 2 × 3 = 36。12 × 18 = 216 是公倍數，但不是最小的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-028（因數與公因數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-029",
+      "unitId": "math-5-factor",
+      "type": "choice",
+      "prompt": "兩條彩帶長 24 公分和 36 公分，要剪成一樣長且盡量長、不能有剩，每段幾公分？",
+      "choices": [
+        "4 公分",
+        "72 公分",
+        "12 公分",
+        "6 公分"
+      ],
+      "answer": 2,
+      "explanation": "每段要能整除 24 和 36，又要盡量長，就是找最大公因數。24 和 36 的最大公因數是 12，所以每段 12 公分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-029（倍數與公倍數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-030",
+      "unitId": "math-5-factor",
+      "type": "choice",
+      "prompt": "A 公車每 8 分鐘一班，B 公車每 12 分鐘一班，7:00 同時發車，下一次同時發車是幾點幾分？",
+      "choices": [
+        "8:36",
+        "7:20",
+        "7:24",
+        "7:48"
+      ],
+      "answer": 2,
+      "explanation": "同時發車的間隔是 8 和 12 的公倍數，最小公倍數是 24，所以 24 分鐘後，也就是 7:24。48 是再下一次才會同時發車。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-030（倍數與公倍數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-031",
+      "unitId": "math-5-factor",
+      "type": "choice",
+      "prompt": "關於因數，下列哪一個說法正確？",
+      "choices": [
+        "9 是 3 的因數",
+        "一個數的因數有無限多個",
+        "2 是所有整數的因數",
+        "1 是所有整數的因數"
+      ],
+      "answer": 3,
+      "explanation": "任何整數除以 1 都能整除，所以 1 是所有整數的因數。9 是 3 的倍數，不是因數；像 12 的因數只有 6 個，並不是無限多個。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-031（因數與公因數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-032",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "2/3＝（ ）/12，括號裡應填多少？",
+      "choices": [
+        "8",
+        "6",
+        "9",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "分母 3 變成 12 是乘以 4，分子也要乘以 4：2 × 4 = 8，所以 2/3 = 8/12。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-032（擴分、約分與通分）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-033",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "18/24 約成最簡分數是多少？",
+      "choices": [
+        "3/4",
+        "6/8",
+        "2/3",
+        "9/12"
+      ],
+      "answer": 0,
+      "explanation": "18 和 24 的最大公因數是 6，18 ÷ 6 = 3，24 ÷ 6 = 4，所以是 3/4。6/8 和 9/12 還可以再約分，不是最簡分數。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-033（擴分、約分與通分）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-034",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "下列哪一個分數大小的比較是正確的？",
+      "choices": [
+        "3/5＞2/3",
+        "2/3＞3/4",
+        "5/6＞7/9",
+        "5/6＜7/9"
+      ],
+      "answer": 2,
+      "explanation": "通分成分母 18：5/6 = 15/18，7/9 = 14/18，15/18 比較大，所以 5/6＞7/9。另外 3/5 比 2/3 小，2/3 也比 3/4 小。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-034（擴分、約分與通分）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-035",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "下列哪一組分數都和 1/2 相等？",
+      "choices": [
+        "2/4、3/5、4/8",
+        "2/3、3/6、4/8",
+        "1/4、2/6、3/8",
+        "2/4、3/6、5/10"
+      ],
+      "answer": 3,
+      "explanation": "分母剛好是分子的 2 倍，就和 1/2 相等。2/4、3/6、5/10 都符合；3/5、2/3、1/4 都不等於 1/2。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-035（擴分、約分與通分）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-036",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "下列哪一個是最簡分數？",
+      "choices": [
+        "4/10",
+        "6/8",
+        "9/12",
+        "5/8"
+      ],
+      "answer": 3,
+      "explanation": "5 和 8 的公因數只有 1，不能再約分，所以 5/8 是最簡分數。4/10、6/8 可以同除以 2，9/12 可以同除以 3。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-036（擴分、約分與通分）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-037",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "1/2＋1/3＝？",
+      "choices": [
+        "2/6",
+        "2/5",
+        "1/6",
+        "5/6"
+      ],
+      "answer": 3,
+      "explanation": "先通分成分母 6：1/2 = 3/6，1/3 = 2/6，3/6 + 2/6 = 5/6。直接把分子、分母各自相加變成 2/5，會比 1/2 還小，不合理。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-037（異分母分數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-038",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "3/4－1/6＝？",
+      "choices": [
+        "2/3",
+        "1/2",
+        "5/12",
+        "7/12"
+      ],
+      "answer": 3,
+      "explanation": "4 和 6 的最小公倍數是 12，3/4 = 9/12，1/6 = 2/12，9/12 − 2/12 = 7/12。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-038（異分母分數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-039",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "2又1/3－1又3/4＝？",
+      "choices": [
+        "1又7/12",
+        "5/12",
+        "1又5/12",
+        "7/12"
+      ],
+      "answer": 3,
+      "explanation": "通分成 2又4/12 和 1又9/12。4/12 不夠減 9/12，把 2又4/12 換成 1又16/12，1又16/12 − 1又9/12 = 7/12。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-039（異分母分數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-040",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "哥哥喝了 2/5 公升牛奶，妹妹喝了 1/4 公升，兩人共喝了多少公升？",
+      "choices": [
+        "11/20 公升",
+        "3/9 公升",
+        "13/20 公升",
+        "1/10 公升"
+      ],
+      "answer": 2,
+      "explanation": "5 和 4 的最小公倍數是 20，2/5 = 8/20，1/4 = 5/20，8/20 + 5/20 = 13/20，共喝了 13/20 公升。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-040（異分母分數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-041",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "一條緞帶 7/8 公尺，用掉 1/2 公尺，還剩多少公尺？",
+      "choices": [
+        "3/8 公尺",
+        "3/4 公尺",
+        "5/8 公尺",
+        "1/4 公尺"
+      ],
+      "answer": 0,
+      "explanation": "1/2 = 4/8，7/8 − 4/8 = 3/8，還剩 3/8 公尺。要先換成相同的分母，才能相減。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-041（異分母分數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-042",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "12×3/4＝？",
+      "choices": [
+        "36",
+        "16",
+        "3",
+        "9"
+      ],
+      "answer": 3,
+      "explanation": "12 × 3/4 = 36/4 = 9。也可以先把 12 平分成 4 份，每份 3，取 3 份就是 9。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-042（分數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-043",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "2/3×3/5＝？",
+      "choices": [
+        "5/8",
+        "10/9",
+        "2/5",
+        "6/8"
+      ],
+      "answer": 2,
+      "explanation": "分子乘分子、分母乘分母：2/3 × 3/5 = 6/15 = 2/5。也可以先把分子、分母的 3 約掉再乘。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-043（分數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-044",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "3/4÷3＝？",
+      "choices": [
+        "1/4",
+        "9/4",
+        "1/12",
+        "3/4"
+      ],
+      "answer": 0,
+      "explanation": "3/4 是 3 個 1/4，平分成 3 份，每份是 1 個 1/4，所以 3/4 ÷ 3 = 1/4。答案 9/4 是把除法算成乘法了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-044（分數的計算）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-7"
+      ]
+    },
+    {
+      "id": "math-g5-hub-045",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "一條繩子長 5/6 公尺，用了全長的 2/5，用了多少公尺？",
+      "choices": [
+        "2/3 公尺",
+        "1/3 公尺",
+        "13/30 公尺",
+        "25/12 公尺"
+      ],
+      "answer": 1,
+      "explanation": "全長的 2/5 用乘法算：5/6 × 2/5 = 10/30 = 1/3，用了 1/3 公尺。題目的 2/5 是全長的幾分之幾，不是 2/5 公尺。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-045（分數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-046",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "一個大於 0 的數乘以一個小於 1 的分數，積會怎樣？",
+      "choices": [
+        "一定是整數",
+        "比原來的數大",
+        "比原來的數小",
+        "和原來的數一樣"
+      ],
+      "answer": 2,
+      "explanation": "乘以小於 1 的分數，是只取原來的一部分，積會變小。例如 12 × 3/4 = 9，9 比 12 小。乘法不一定會越乘越大。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-046（分數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-047",
+      "unitId": "math-5-operations",
+      "type": "choice",
+      "prompt": "36＋24÷6×2＝？",
+      "choices": [
+        "20",
+        "46",
+        "38",
+        "44"
+      ],
+      "answer": 3,
+      "explanation": "先乘除後加減，乘除由左往右算：24 ÷ 6 = 4，4 × 2 = 8，36 + 8 = 44。先算 6 × 2 會得到錯誤的 38。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-047（整數四則運算）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "R-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-048",
+      "unitId": "math-5-operations",
+      "type": "choice",
+      "prompt": "(48－12)÷4＋5＝？",
+      "choices": [
+        "9",
+        "4",
+        "50",
+        "14"
+      ],
+      "answer": 3,
+      "explanation": "先算括號：48 − 12 = 36，再算除法：36 ÷ 4 = 9，最後 9 + 5 = 14。如果先算 4 + 5 再去除，就會錯算成 4。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-048（整數四則運算）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "R-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-049",
+      "unitId": "math-5-operations",
+      "type": "choice",
+      "prompt": "用簡便方法計算 25×38＋25×62，結果是多少？",
+      "choices": [
+        "2400",
+        "2500",
+        "1500",
+        "25000"
+      ],
+      "answer": 1,
+      "explanation": "兩個乘法都有 25，用分配律合起來：25 × (38 + 62) = 25 × 100 = 2500。先湊成 100，計算就變簡單了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-049（整數四則運算）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "R-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-050",
+      "unitId": "math-5-operations",
+      "type": "choice",
+      "prompt": "買 3 枝 15 元的筆和 2 本 40 元的筆記本，付 200 元，應找回多少元？",
+      "choices": [
+        "125 元",
+        "75 元",
+        "145 元",
+        "85 元"
+      ],
+      "answer": 1,
+      "explanation": "筆是 15 × 3 = 45 元，筆記本是 40 × 2 = 80 元，共 45 + 80 = 125 元，找回 200 − 125 = 75 元。125 元是花掉的錢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-050（整數四則運算）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "R-5-1",
+        "N-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-051",
+      "unitId": "math-5-operations",
+      "type": "choice",
+      "prompt": "小美五次小考 80、90、85、95、70 分，平均幾分？",
+      "choices": [
+        "85 分",
+        "80 分",
+        "84 分",
+        "83 分"
+      ],
+      "answer": 2,
+      "explanation": "先求總分：80 + 90 + 85 + 95 + 70 = 420，再除以 5 次：420 ÷ 5 = 84，平均 84 分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-051（整數四則運算）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "R-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-052",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "2.4×3＝？",
+      "choices": [
+        "6.12",
+        "7.2",
+        "0.72",
+        "72"
+      ],
+      "answer": 1,
+      "explanation": "24 × 3 = 72，2.4 是一位小數，積也是一位小數，所以 2.4 × 3 = 7.2。2 × 3 = 6，答案應該比 6 大一些。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-052（小數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-8"
+      ]
+    },
+    {
+      "id": "math-g5-hub-053",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "0.6×0.7＝？",
+      "choices": [
+        "0.42",
+        "1.3",
+        "0.042",
+        "4.2"
+      ],
+      "answer": 0,
+      "explanation": "6 × 7 = 42，兩個都是一位小數，積是兩位小數，所以 0.6 × 0.7 = 0.42。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-053（小數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-8"
+      ]
+    },
+    {
+      "id": "math-g5-hub-054",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "1.25×0.8＝？",
+      "choices": [
+        "1",
+        "1.05",
+        "10",
+        "0.1"
+      ],
+      "answer": 0,
+      "explanation": "125 × 8 = 1000，1.25 是兩位小數，0.8 是一位小數，積是三位小數 1.000，去掉末尾的 0 就是 1。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-054（小數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-8"
+      ]
+    },
+    {
+      "id": "math-g5-hub-055",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "一公尺鐵絲重 0.35 公斤，2.4 公尺重多少公斤？",
+      "choices": [
+        "0.084 公斤",
+        "8.4 公斤",
+        "2.75 公斤",
+        "0.84 公斤"
+      ],
+      "answer": 3,
+      "explanation": "每公尺 0.35 公斤，2.4 公尺重 0.35 × 2.4 = 0.84 公斤。35 × 24 = 840，積有三位小數是 0.840，也就是 0.84。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-055（小數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-8"
+      ]
+    },
+    {
+      "id": "math-g5-hub-056",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "用直式計算 4.6×0.25，積的末尾 0 先不去掉，積有幾位小數？",
+      "choices": [
+        "1 位",
+        "4 位",
+        "2 位",
+        "3 位"
+      ],
+      "answer": 3,
+      "explanation": "4.6 是一位小數，0.25 是兩位小數，1 + 2 = 3，所以積有 3 位小數。46 × 25 = 1150，寫成 1.150，去掉末尾的 0 才是 1.15。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-056（小數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-8"
+      ]
+    },
+    {
+      "id": "math-g5-hub-057",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "7.2÷6＝？",
+      "choices": [
+        "1.02",
+        "1.2",
+        "0.12",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "7 ÷ 6 = 1 餘 1，剩下的 1 和 0.2 合成 12 個 0.1，平分成 6 份，每份 2 個 0.1，所以 7.2 ÷ 6 = 1.2。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-057（整數、小數除以整數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-9"
+      ]
+    },
+    {
+      "id": "math-g5-hub-058",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "3÷8＝？",
+      "choices": [
+        "0.385",
+        "3.75",
+        "0.0375",
+        "0.375"
+      ],
+      "answer": 3,
+      "explanation": "3 比 8 小，個位商 0，再把 3 看成 3.000 繼續除，3 ÷ 8 = 0.375。檢查：0.375 × 8 = 3。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-058（整數、小數除以整數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-9"
+      ]
+    },
+    {
+      "id": "math-g5-hub-059",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "5.4÷12＝？",
+      "choices": [
+        "4.5",
+        "0.54",
+        "0.45",
+        "0.045"
+      ],
+      "answer": 2,
+      "explanation": "5.4 看成 540 個 0.01，540 ÷ 12 = 45，是 45 個 0.01，也就是 0.45。檢查：0.45 × 12 = 5.4。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-059（整數、小數除以整數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-9"
+      ]
+    },
+    {
+      "id": "math-g5-hub-060",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "2 公升果汁平分給 5 人，每人幾公升？",
+      "choices": [
+        "4 公升",
+        "2.5 公升",
+        "0.4 公升",
+        "0.25 公升"
+      ],
+      "answer": 2,
+      "explanation": "果汁是 2 公升，要平分給 5 人：2 ÷ 5 = 0.4 公升。如果算成 5 ÷ 2 = 2.5，每人分到的比全部還多，不合理。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-060（整數、小數除以整數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-9"
+      ]
+    },
+    {
+      "id": "math-g5-hub-061",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "10÷3 的商，四捨五入到百分位是多少？",
+      "choices": [
+        "3.333",
+        "3.3",
+        "3.34",
+        "3.33"
+      ],
+      "answer": 3,
+      "explanation": "10 ÷ 3 的商是 3.333……，取到百分位要看千分位的 3，比 5 小所以捨去，得到 3.33。3.3 只取到十分位。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-061（整數、小數除以整數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-11"
+      ]
+    },
+    {
+      "id": "math-g5-hub-062",
+      "unitId": "math-5-rate",
+      "type": "choice",
+      "prompt": "全班 25 人，戴眼鏡的有 10 人，戴眼鏡的比率和百分率依序是？",
+      "choices": [
+        "2.5，250%",
+        "0.4，40%",
+        "0.4，4%",
+        "0.25，25%"
+      ],
+      "answer": 1,
+      "explanation": "比率是部分量 ÷ 全部量：10 ÷ 25 = 0.4，換成百分率是 40%。0.4 是 40/100，不是 4%。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-062（比率與百分率）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-10"
+      ]
+    },
+    {
+      "id": "math-g5-hub-063",
+      "unitId": "math-5-rate",
+      "type": "choice",
+      "prompt": "0.35＝（ ）%；3/5＝（ ）%；125%＝（ ）（寫成小數）。依序應填哪一組？",
+      "choices": [
+        "35，35，1.25",
+        "35，60，1.25",
+        "3.5，60，125",
+        "35，60，12.5"
+      ],
+      "answer": 1,
+      "explanation": "0.35 = 35/100，是 35%；3/5 = 60/100，是 60%；125% = 125/100 = 1.25。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-063（比率與百分率）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-10"
+      ]
+    },
+    {
+      "id": "math-g5-hub-064",
+      "unitId": "math-5-rate",
+      "type": "choice",
+      "prompt": "一件衣服原價 800 元，打八折後賣多少元？",
+      "choices": [
+        "640 元",
+        "160 元",
+        "720 元",
+        "600 元"
+      ],
+      "answer": 0,
+      "explanation": "打八折是付原價的 80%：800 × 0.8 = 640 元。160 元是便宜的錢，不是賣的價錢。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-064（比率與百分率）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-10"
+      ]
+    },
+    {
+      "id": "math-g5-hub-065",
+      "unitId": "math-5-rate",
+      "type": "choice",
+      "prompt": "40 題答對 34 題，答對率是幾 %？",
+      "choices": [
+        "80%",
+        "85%",
+        "34%",
+        "75%"
+      ],
+      "answer": 1,
+      "explanation": "答對率是答對題數 ÷ 全部題數：34 ÷ 40 = 0.85，也就是 85%。34 是題數，全部有 40 題，不是 100 題，不能直接寫 34%。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-065（比率與百分率）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-10"
+      ]
+    },
+    {
+      "id": "math-g5-hub-066",
+      "unitId": "math-5-units",
+      "type": "choice",
+      "prompt": "3.5 公噸＝幾公斤？",
+      "choices": [
+        "3050 公斤",
+        "350 公斤",
+        "3500 公斤",
+        "35000 公斤"
+      ],
+      "answer": 2,
+      "explanation": "1 公噸是 1000 公斤，1000 × 3.5 = 3500，所以 3.5 公噸是 3500 公斤。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-066（生活中的大單位）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-13"
+      ]
+    },
+    {
+      "id": "math-g5-hub-067",
+      "unitId": "math-5-units",
+      "type": "choice",
+      "prompt": "2 公頃＝幾平方公尺？",
+      "choices": [
+        "200 平方公尺",
+        "20000 平方公尺",
+        "200000 平方公尺",
+        "2000 平方公尺"
+      ],
+      "answer": 1,
+      "explanation": "1 公頃是 10000 平方公尺，相當於邊長 100 公尺的正方形。10000 × 2 = 20000，所以是 20000 平方公尺。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-067（生活中的大單位）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-12"
+      ]
+    },
+    {
+      "id": "math-g5-hub-068",
+      "unitId": "math-5-units",
+      "type": "choice",
+      "prompt": "一塊農地長 200 公尺、寬 150 公尺，面積是幾公頃？",
+      "choices": [
+        "3 公頃",
+        "300 公頃",
+        "30 公頃",
+        "0.3 公頃"
+      ],
+      "answer": 0,
+      "explanation": "面積是 200 × 150 = 30000 平方公尺，1 公頃是 10000 平方公尺，30000 ÷ 10000 = 3，所以是 3 公頃。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-068（生活中的大單位）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-12"
+      ]
+    },
+    {
+      "id": "math-g5-hub-069",
+      "unitId": "math-5-units",
+      "type": "choice",
+      "prompt": "卡車最多載 2 公噸，已裝 1250 公斤，還能裝多少公斤？",
+      "choices": [
+        "250 公斤",
+        "750 公斤",
+        "850 公斤",
+        "1750 公斤"
+      ],
+      "answer": 1,
+      "explanation": "2 公噸是 2000 公斤，2000 − 1250 = 750，還能裝 750 公斤。要先換成相同的單位再計算。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-069（生活中的大單位）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-13"
+      ]
+    },
+    {
+      "id": "math-g5-hub-070",
+      "unitId": "math-5-units",
+      "type": "choice",
+      "prompt": "1 平方公里＝幾公頃？",
+      "choices": [
+        "10000 公頃",
+        "1000 公頃",
+        "100 公頃",
+        "10 公頃"
+      ],
+      "answer": 2,
+      "explanation": "1 平方公里是 1000 × 1000 = 1000000 平方公尺，1 公頃是 10000 平方公尺，1000000 ÷ 10000 = 100，所以是 100 公頃。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-070（生活中的大單位）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-12"
+      ]
+    },
+    {
+      "id": "math-g5-hub-071",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "邊長 6 公分的正方體，體積是多少？",
+      "choices": [
+        "36 立方公分",
+        "72 立方公分",
+        "18 立方公分",
+        "216 立方公分"
+      ],
+      "answer": 3,
+      "explanation": "正方體體積是邊長 × 邊長 × 邊長：6 × 6 × 6 = 216 立方公分。36 只是 6 × 6，是一個面的面積。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-071（體積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-072",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "一個形體由 4×3×2 公分和 2×3×5 公分兩個長方體組成，總體積是多少？",
+      "choices": [
+        "720 立方公分",
+        "64 立方公分",
+        "44 立方公分",
+        "54 立方公分"
+      ],
+      "answer": 3,
+      "explanation": "分別算兩個長方體的體積再相加：4 × 3 × 2 = 24，2 × 3 × 5 = 30，24 + 30 = 54 立方公分。兩塊的體積是相加，不是相乘。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-072（體積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-073",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "2 立方公尺＝幾立方公分？",
+      "choices": [
+        "20000 立方公分",
+        "200000 立方公分",
+        "2000000 立方公分",
+        "2000 立方公分"
+      ],
+      "answer": 2,
+      "explanation": "1 立方公尺是 100 × 100 × 100 = 1000000 立方公分，1000000 × 2 = 2000000，所以是 2000000 立方公分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-073（體積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-14"
+      ]
+    },
+    {
+      "id": "math-g5-hub-074",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "水箱內部長 20 公分、寬 10 公分、高 15 公分，容積是幾公升？",
+      "choices": [
+        "0.3 公升",
+        "3 公升",
+        "300 公升",
+        "30 公升"
+      ],
+      "answer": 1,
+      "explanation": "容積是 20 × 10 × 15 = 3000 立方公分。1000 立方公分是 1 公升，3000 ÷ 1000 = 3，所以是 3 公升。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-074（容積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-15"
+      ]
+    },
+    {
+      "id": "math-g5-hub-075",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "長方體水箱內部底面長 20 公分、寬 15 公分，放入一塊石頭，石頭完全沉入水中且水沒有溢出，水位從 8 公分升到 10 公分，石頭體積是多少？",
+      "choices": [
+        "3000 立方公分",
+        "2400 立方公分",
+        "300 立方公分",
+        "600 立方公分"
+      ],
+      "answer": 3,
+      "explanation": "水位上升 10 − 8 = 2 公分，上升那部分水的體積就是石頭的體積：20 × 15 × 2 = 600 立方公分。不能直接用水深 10 公分去乘。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-075（體積），題目已修訂；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-15",
+        "S-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-076",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "750 毫升＝幾立方公分？",
+      "choices": [
+        "0.75 立方公分",
+        "7500 立方公分",
+        "750 立方公分",
+        "75 立方公分"
+      ],
+      "answer": 2,
+      "explanation": "1 毫升和 1 立方公分一樣大，所以 750 毫升就是 750 立方公分，數字不用改變。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-076（容積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-15"
+      ]
+    },
+    {
+      "id": "math-g5-hub-077",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "一個有厚度的長方體容器，從外面量長、寬、高算出它的體積。它的容積和這個體積比較起來會怎樣？",
+      "choices": [
+        "容積比體積大",
+        "容積是體積的 2 倍",
+        "容積比體積小",
+        "容積和體積一樣大"
+      ],
+      "answer": 2,
+      "explanation": "容積只算容器裡面能裝東西的空間，體積是從外面量，還包含容器本身的厚度，所以有厚度的容器，容積比體積小。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-077（容積），題目已修訂；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-15"
+      ]
+    },
+    {
+      "id": "math-g5-hub-078",
+      "unitId": "math-5-units",
+      "type": "choice",
+      "prompt": "2 小時 25 分×3＝？",
+      "choices": [
+        "7 小時 25 分",
+        "6 小時 15 分",
+        "6 小時 45 分",
+        "7 小時 15 分"
+      ],
+      "answer": 3,
+      "explanation": "2 × 3 = 6 小時，25 × 3 = 75 分，75 分是 1 小時 15 分，合起來是 7 小時 15 分。1 小時是 60 分，不是 100 分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-078（時間的乘除）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-16"
+      ]
+    },
+    {
+      "id": "math-g5-hub-079",
+      "unitId": "math-5-units",
+      "type": "choice",
+      "prompt": "5 小時 20 分÷4＝？",
+      "choices": [
+        "1 小時 20 分",
+        "1 小時 50 分",
+        "1 小時 5 分",
+        "1 小時 25 分"
+      ],
+      "answer": 0,
+      "explanation": "5 小時 ÷ 4 是 1 小時，剩下 1 小時換成 60 分，和 20 分合成 80 分，80 ÷ 4 = 20 分，所以是 1 小時 20 分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-079（時間的乘除）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-16"
+      ]
+    },
+    {
+      "id": "math-g5-hub-080",
+      "unitId": "math-5-units",
+      "type": "choice",
+      "prompt": "每天練琴 45 分鐘，7 天共練幾小時幾分？",
+      "choices": [
+        "5 小時 15 分",
+        "5 小時 25 分",
+        "4 小時 45 分",
+        "3 小時 15 分"
+      ],
+      "answer": 0,
+      "explanation": "7 天共 45 × 7 = 315 分鐘。1 小時是 60 分鐘，315 ÷ 60 = 5 餘 15，所以是 5 小時 15 分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-080（時間的乘除）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-16"
+      ]
+    },
+    {
+      "id": "math-g5-hub-081",
+      "unitId": "math-5-units",
+      "type": "choice",
+      "prompt": "3 日 8 小時÷4＝？",
+      "choices": [
+        "1 日 2 小時",
+        "20 小時",
+        "22 小時",
+        "18 小時"
+      ],
+      "answer": 1,
+      "explanation": "3 日是 24 × 3 = 72 小時，72 + 8 = 80 小時，80 ÷ 4 = 20 小時。1 日是 24 小時，換算時別當成 10 或 12。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-081（時間的乘除）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-16"
+      ]
+    },
+    {
+      "id": "math-g5-hub-082",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "三角形的兩個角是 50° 和 65°，第三個角是幾度？",
+      "choices": [
+        "55°",
+        "115°",
+        "65°",
+        "75°"
+      ],
+      "answer": 2,
+      "explanation": "三角形三個內角的和是 180°，180 − 50 − 65 = 65，第三個角是 65°。115° 是前兩個角的和，還要用 180° 去減。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-082（多邊形與扇形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-083",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "五邊形的內角和是幾度？",
+      "choices": [
+        "360°",
+        "540°",
+        "600°",
+        "720°"
+      ],
+      "answer": 1,
+      "explanation": "從一個頂點畫對角線，五邊形可以分成 3 個三角形，每個三角形的內角和是 180°，180 × 3 = 540，所以是 540°。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-083（多邊形與扇形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-084",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "四邊形的內角和是幾度？",
+      "choices": [
+        "540°",
+        "720°",
+        "180°",
+        "360°"
+      ],
+      "answer": 3,
+      "explanation": "畫一條對角線，四邊形可以分成 2 個三角形，180 × 2 = 360，所以內角和是 360°。長方形有 4 個直角，90 × 4 = 360，也符合。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-084（多邊形與扇形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-085",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "下列哪一組線段可以圍成三角形？",
+      "choices": [
+        "4 公分、5 公分、6 公分",
+        "2 公分、3 公分、5 公分",
+        "3 公分、4 公分、8 公分",
+        "1 公分、2 公分、4 公分"
+      ],
+      "answer": 0,
+      "explanation": "三角形任意兩邊的和要大於第三邊。4 + 5 = 9，比 6 大，可以圍成。2 + 3 = 5，剛好和第三邊一樣長，會變成一直線，圍不起來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-085（多邊形與扇形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-086",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "正多邊形有什麼特徵？",
+      "choices": [
+        "邊和角都相等",
+        "有一組對邊平行",
+        "只有邊都相等",
+        "只有角都相等"
+      ],
+      "answer": 0,
+      "explanation": "正多邊形的每一條邊都一樣長，每一個角也都一樣大，兩個條件都要有。像菱形四邊相等，但角不一定相等，就不一定是正方形。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-086（多邊形與扇形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-087",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "圓心角 90° 的扇形是幾分之幾圓？",
+      "choices": [
+        "1/4 圓",
+        "3/4 圓",
+        "1/3 圓",
+        "1/2 圓"
+      ],
+      "answer": 0,
+      "explanation": "一整個圓的圓心角是 360°，90 ÷ 360 = 1/4，所以是 1/4 圓。也就是把圓平分成 4 份中的 1 份。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-087（多邊形與扇形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-088",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "1/3 圓的圓心角是幾度？",
+      "choices": [
+        "90°",
+        "120°",
+        "180°",
+        "60°"
+      ],
+      "answer": 1,
+      "explanation": "整個圓是 360°，平分成 3 份，每份 360 ÷ 3 = 120，所以 1/3 圓的圓心角是 120°。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-088（多邊形與扇形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-089",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "扇形是由什麼圍成的？",
+      "choices": [
+        "兩條半徑和兩段圓弧",
+        "兩條直徑和一段圓弧",
+        "一條半徑和一段圓弧",
+        "兩條半徑和一段圓弧"
+      ],
+      "answer": 3,
+      "explanation": "扇形像一片披薩，兩邊是從圓心畫出的兩條半徑，外側是一段圓弧，合起來圍成扇形。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-089（多邊形與扇形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-090",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "2 點 30 分時，時針和分針所成較小的角是幾度？",
+      "choices": [
+        "90°",
+        "105°",
+        "75°",
+        "120°"
+      ],
+      "answer": 1,
+      "explanation": "鐘面每大格 30°。2 點 30 分，分針指 6，時針在 2 和 3 的正中間，兩針相隔 3.5 大格，30 × 3.5 = 105，所以是 105°。時針不會停在 2 上。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-090（多邊形與扇形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-4-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-091",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "正方形、長方形、正三角形的對稱軸，依序各有幾條？",
+      "choices": [
+        "4，4，3",
+        "4，2，1",
+        "4，2，3",
+        "2，2，3"
+      ],
+      "answer": 2,
+      "explanation": "正方形有 4 條，長方形有 2 條，正三角形有 3 條。長方形沿對角線對摺時，兩邊不會完全重疊，所以對角線不是它的對稱軸。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-091（線對稱圖形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-092",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "下列哪一種四邊形「不一定」是線對稱圖形？",
+      "choices": [
+        "菱形",
+        "長方形",
+        "平行四邊形",
+        "等腰梯形"
+      ],
+      "answer": 2,
+      "explanation": "一般的平行四邊形怎麼對摺都不能完全重疊，所以不一定是線對稱圖形。菱形、長方形和等腰梯形都找得到對稱軸。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-092（線對稱圖形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-093",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "線對稱圖形中，對稱點的連線和對稱軸是什麼關係？",
+      "choices": [
+        "完全重合",
+        "互相垂直",
+        "互相平行",
+        "沒有關係"
+      ],
+      "answer": 1,
+      "explanation": "沿對稱軸對摺，對稱點會重疊在一起，所以對稱點的連線和對稱軸互相垂直，而且會被對稱軸平分成一樣長的兩段。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-093（線對稱圖形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-094",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "圓有幾條對稱軸？",
+      "choices": [
+        "1 條",
+        "4 條",
+        "2 條",
+        "無限多條"
+      ],
+      "answer": 3,
+      "explanation": "圓沿著任何一條通過圓心的直線對摺，兩邊都會完全重疊。通過圓心的直線有無限多條，所以對稱軸也有無限多條。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-094（線對稱圖形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-095",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "平行四邊形底 8 公分、高 5 公分，面積是多少？",
+      "choices": [
+        "26 平方公分",
+        "40 平方公分",
+        "80 平方公分",
+        "20 平方公分"
+      ],
+      "answer": 1,
+      "explanation": "平行四邊形面積是底 × 高：8 × 5 = 40 平方公分。20 是多除以 2 的結果，那是三角形的算法。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-095（面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-096",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "梯形上底 4 公分、下底 10 公分、高 5 公分，面積是多少？",
+      "choices": [
+        "50 平方公分",
+        "70 平方公分",
+        "35 平方公分",
+        "200 平方公分"
+      ],
+      "answer": 2,
+      "explanation": "梯形面積是（上底 + 下底）× 高 ÷ 2：(4 + 10) × 5 ÷ 2 = 35 平方公分。忘了除以 2 會得到 70。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-096（面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-097",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "三角形的高不變，底變成 2 倍，面積會怎樣？",
+      "choices": [
+        "變成 2 倍",
+        "不變",
+        "變成 4 倍",
+        "變成一半"
+      ],
+      "answer": 0,
+      "explanation": "三角形面積是底 × 高 ÷ 2，高不變、底變成 2 倍，面積也變成 2 倍。例如底 4、高 3 的面積是 6，底改成 8，面積就是 12。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-097（面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-098",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "長 5 公分、寬 4 公分、高 3 公分的長方體，表面積是多少？",
+      "choices": [
+        "104 平方公分",
+        "47 平方公分",
+        "60 平方公分",
+        "94 平方公分"
+      ],
+      "answer": 3,
+      "explanation": "長方體有 3 組相同的面：(5 × 4 + 5 × 3 + 4 × 3) × 2 = 47 × 2 = 94 平方公分。47 只算了一半，60 則是體積的數字。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-098（表面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-099",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "邊長 4 公分的正方體，表面積是多少？",
+      "choices": [
+        "64 平方公分",
+        "80 平方公分",
+        "16 平方公分",
+        "96 平方公分"
+      ],
+      "answer": 3,
+      "explanation": "正方體有 6 個一樣大的正方形面，每個面 4 × 4 = 16 平方公分，16 × 6 = 96 平方公分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-099（表面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-100",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "做一個無蓋紙盒，長 10 公分、寬 8 公分、高 5 公分，至少要多少平方公分的紙？",
+      "choices": [
+        "400 平方公分",
+        "260 平方公分",
+        "340 平方公分",
+        "180 平方公分"
+      ],
+      "answer": 1,
+      "explanation": "無蓋只算底面和 4 個側面。底面 10 × 8 = 80，側面 (10 × 5 + 8 × 5) × 2 = 180，80 + 180 = 260 平方公分。340 是有蓋子的情形。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-100（表面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-101",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "三角柱的面、邊、頂點，依序各有幾個？",
+      "choices": [
+        "5，9，6",
+        "6，12，8",
+        "5，6，9",
+        "6，9，5"
+      ],
+      "answer": 0,
+      "explanation": "三角柱有 2 個底面和 3 個側面，共 5 個面；邊有 3 × 3 = 9 條；頂點有 3 × 2 = 6 個，所以是 5，9，6。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-101（柱體、錐體和球）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-7"
+      ]
+    },
+    {
+      "id": "math-g5-hub-102",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "四角錐的面、邊、頂點，依序各有幾個？",
+      "choices": [
+        "6，12，8",
+        "5，8，6",
+        "4，8，5",
+        "5，8，5"
+      ],
+      "answer": 3,
+      "explanation": "四角錐有 1 個底面和 4 個側面，共 5 個面；底面 4 條邊加側面 4 條邊，共 8 條；底面 4 個頂點加上尖尖的頂點，共 5 個。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-102（柱體、錐體和球）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-7"
+      ]
+    },
+    {
+      "id": "math-g5-hub-103",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "角錐的側面是什麼形狀？",
+      "choices": [
+        "三角形",
+        "長方形",
+        "圓形",
+        "梯形"
+      ],
+      "answer": 0,
+      "explanation": "角錐的側面都從底面的一條邊往上，在同一個頂點會合，所以是三角形。側面是長方形的是直立的角柱。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-103（柱體、錐體和球）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-7"
+      ]
+    },
+    {
+      "id": "math-g5-hub-104",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "關於圓柱，下列哪一個說法正確？",
+      "choices": [
+        "兩個底面是一樣大的圓",
+        "兩個底面一大一小",
+        "有兩個頂點",
+        "側面是三角形"
+      ],
+      "answer": 0,
+      "explanation": "圓柱上下兩個底面是一樣大的圓，側面是曲面，展開後可以是長方形。圓柱沒有頂點，側面也不是三角形。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-104（柱體、錐體和球）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-7"
+      ]
+    },
+    {
+      "id": "math-g5-hub-105",
+      "unitId": "math-5-rate",
+      "type": "choice",
+      "prompt": "下列哪一種資料最適合畫成折線圖？",
+      "choices": [
+        "一年中每個月的氣溫",
+        "全班喜歡的水果",
+        "各班的人數",
+        "學生最喜歡的運動"
+      ],
+      "answer": 0,
+      "explanation": "折線圖適合表示同一件事隨時間的變化，例如每個月的氣溫。喜歡的水果、運動和各班人數是不同類別的比較，適合用長條圖。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-105（折線圖）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-106",
+      "unitId": "math-5-rate",
+      "type": "choice",
+      "prompt": "某地氣溫紀錄：1月16°C、3月20°C、5月26°C、7月30°C、9月28°C、11月21°C。相鄰兩次紀錄之間，哪一段的氣溫變化（上升或下降）最大？",
+      "choices": [
+        "9月到11月",
+        "5月到7月",
+        "3月到5月",
+        "1月到3月"
+      ],
+      "answer": 0,
+      "explanation": "算出每段的變化：1到3月 20 − 16 = 4，3到5月 26 − 20 = 6，5到7月 30 − 26 = 4，9到11月 28 − 21 = 7。7 最大，下降也算變化。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-106（折線圖）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-5-1",
+        "D-4-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-107",
+      "unitId": "math-5-rate",
+      "type": "choice",
+      "prompt": "某地氣溫：1月16°C、3月20°C、5月26°C、7月30°C。3月到5月上升了幾度？",
+      "choices": [
+        "6°C",
+        "10°C",
+        "4°C",
+        "46°C"
+      ],
+      "answer": 0,
+      "explanation": "3 月是 20°C，5 月是 26°C，26 − 20 = 6，所以上升了 6°C。46 是把兩個溫度相加，不是上升的度數。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-107（折線圖）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-4-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-108",
+      "unitId": "math-5-factor",
+      "type": "choice",
+      "prompt": "一個數除以 4 餘 3，除以 6 也餘 3，而且比 50 大。這個數最小是多少？",
+      "choices": [
+        "51",
+        "48",
+        "57",
+        "63"
+      ],
+      "answer": 0,
+      "explanation": "把這個數減 3，就能同時被 4 和 6 整除，也就是 12 的倍數。12 × 4 = 48，48 + 3 = 51，比 50 大，而且是最小的。48 沒有加回餘數 3。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-108（倍數與公倍數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-109",
+      "unitId": "math-5-factor",
+      "type": "choice",
+      "prompt": "1 到 100 的整數中，是 6 的倍數、但「不」是 4 的倍數的有幾個？",
+      "choices": [
+        "16個",
+        "12個",
+        "10個",
+        "8個"
+      ],
+      "answer": 3,
+      "explanation": "1 到 100 中，6 的倍數有 16 個。同時是 6 和 4 的倍數，就是 12 的倍數，有 8 個。16 − 8 = 8，所以有 8 個。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-109（倍數與公倍數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-110",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "一個分數約成最簡分數後是 3/5，原來分數的分母比分子大 14。原來的分數是多少？",
+      "choices": [
+        "28/42",
+        "9/15",
+        "35/49",
+        "21/35"
+      ],
+      "answer": 3,
+      "explanation": "3/5 的分母比分子大 2，原來的分數大 14，14 ÷ 2 = 7，所以分子、分母都要乘以 7：3 × 7 = 21，5 × 7 = 35，是 21/35。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-110（擴分、約分與通分）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-111",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "1/2 + 1/6 + 1/12 + 1/20 = ？（想一想：1/6 = 1/2 − 1/3）",
+      "choices": [
+        "4/40",
+        "4/5",
+        "3/4",
+        "5/6"
+      ],
+      "answer": 1,
+      "explanation": "1/2 = 1 − 1/2，1/6 = 1/2 − 1/3，1/12 = 1/3 − 1/4，1/20 = 1/4 − 1/5。全部加起來，中間都抵消，剩 1 − 1/5 = 4/5。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-111（異分母分數的加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-112",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "一條繩子，第一次剪去全長的 1/3，第二次剪去剩下的 1/4，最後還剩 12 公尺。這條繩子原來長幾公尺？",
+      "choices": [
+        "36公尺",
+        "48公尺",
+        "24公尺",
+        "16公尺"
+      ],
+      "answer": 2,
+      "explanation": "第一次剪完剩全長的 2/3，第二次剪去剩下的 1/4，還留 3/4：2/3 × 3/4 = 1/2。一半是 12 公尺，全長是 12 × 2 = 24 公尺。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-112（分數的計算）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-113",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "0.25 × 0.4 × 25 × 4 = ？",
+      "choices": [
+        "1",
+        "10",
+        "0.1",
+        "100"
+      ],
+      "answer": 1,
+      "explanation": "換個順序比較好算：0.25 × 4 = 1，0.4 × 25 = 10，1 × 10 = 10。乘法可以交換順序，先找出能湊成整數的數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-113（小數的乘法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-8",
+        "R-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-114",
+      "unitId": "math-5-rate",
+      "type": "choice",
+      "prompt": "一件外套先打八折，再從打折後的價格便宜 100 元，最後賣 700 元。這件外套原價是幾元？",
+      "choices": [
+        "1000元",
+        "960元",
+        "800元",
+        "875元"
+      ],
+      "answer": 0,
+      "explanation": "倒過來想：還沒便宜 100 元時是 700 + 100 = 800 元，這是原價的 8/10。原價的 1/10 是 800 ÷ 8 = 100 元，原價是 100 × 10 = 1000 元。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-114（比率與百分率）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-10"
+      ]
+    },
+    {
+      "id": "math-g5-hub-115",
+      "unitId": "math-5-rate",
+      "type": "choice",
+      "prompt": "某校五年級有 160 人，其中 45% 是男生；男生中又有 25% 參加球隊。參加球隊的男生有幾人？",
+      "choices": [
+        "40人",
+        "72人",
+        "54人",
+        "18人"
+      ],
+      "answer": 3,
+      "explanation": "先算男生：160 × 0.45 = 72 人，再算其中參加球隊的：72 × 0.25 = 18 人。25% 是男生的 25%，不是全部 160 人的 25%。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-115（比率與百分率）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-10"
+      ]
+    },
+    {
+      "id": "math-g5-hub-116",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "三角形中，甲角是乙角的 2 倍，丙角比乙角大 20 度。乙角是幾度？",
+      "choices": [
+        "50度",
+        "40度",
+        "80度",
+        "60度"
+      ],
+      "answer": 1,
+      "explanation": "把乙角當成 1 份，甲角是 2 份，丙角是 1 份多 20 度，共 4 份多 20 度，等於 180 度。180 − 20 = 160，160 ÷ 4 = 40，乙角是 40 度。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-116（多邊形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-1",
+        "R-5-3"
+      ]
+    },
+    {
+      "id": "math-g5-hub-117",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "三角形有兩邊長 4 公分和 9 公分，第三邊也是整數公分。第三邊的長度一共有幾種可能？",
+      "choices": [
+        "7種",
+        "8種",
+        "9種",
+        "5種"
+      ],
+      "answer": 0,
+      "explanation": "第三邊要比 9 + 4 = 13 小，也要比 9 − 4 = 5 大，所以可以是 6、7、8、9、10、11、12 公分，共 7 種。5 和 13 都圍不成三角形。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-117（多邊形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-118",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "一個梯形的上底 6 公分、下底 10 公分，面積是 48 平方公分。這個梯形的高是幾公分？",
+      "choices": [
+        "3公分",
+        "6公分",
+        "8公分",
+        "12公分"
+      ],
+      "answer": 1,
+      "explanation": "（上底 + 下底）× 高 ÷ 2 是面積，倒推回去：48 × 2 = 96，6 + 10 = 16，96 ÷ 16 = 6，高是 6 公分。忘了先乘以 2 會算成 3 公分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-118（面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-119",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "一個正方形的兩條對角線都長 10 公分，這個正方形的面積是多少？",
+      "choices": [
+        "50平方公分",
+        "100平方公分",
+        "25平方公分",
+        "40平方公分"
+      ],
+      "answer": 0,
+      "explanation": "沿一條對角線切成 2 個三角形，每個底 10 公分、高 5 公分，面積是 10 × 5 ÷ 2 = 25，25 × 2 = 50 平方公分。10 公分是對角線，不是邊長。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-119（面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-120",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "長方形長 12 公分、寬 8 公分。在一條長邊上任選一點，和對面那條長邊的兩個端點連成一個三角形。這個三角形的面積是多少？",
+      "choices": [
+        "96平方公分",
+        "24平方公分",
+        "48平方公分",
+        "32平方公分"
+      ],
+      "answer": 2,
+      "explanation": "不管點選在哪裡，三角形的底都是 12 公分、高都是 8 公分，面積是 12 × 8 ÷ 2 = 48 平方公分，剛好是長方形的一半。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-120（面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-121",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "把長 6 公分、寬 4 公分、高 3 公分的長方體切一刀，分成兩個長方體。兩塊的表面積加起來，比原來最多增加多少平方公分？",
+      "choices": [
+        "48平方公分",
+        "36平方公分",
+        "72平方公分",
+        "24平方公分"
+      ],
+      "answer": 0,
+      "explanation": "切一刀會多出 2 個一樣的切面，要增加最多，切面就要和最大的面一樣大：6 × 4 = 24，24 × 2 = 48 平方公分。別忘了切面有兩個。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-121（表面積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-122",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "長方體水箱內部長 40 公分、寬 25 公分，水深 12 公分。放進一個邊長 10 公分的正方體鐵塊，鐵塊完全沉入水中，水沒有溢出。水面上升幾公分？",
+      "choices": [
+        "0.4公分",
+        "10公分",
+        "1公分",
+        "2.5公分"
+      ],
+      "answer": 2,
+      "explanation": "鐵塊體積是 10 × 10 × 10 = 1000 立方公分，水箱底面積是 40 × 25 = 1000 平方公分，水面上升 1000 ÷ 1000 = 1 公分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-122（容積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-15",
+        "S-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-123",
+      "unitId": "math-5-shape",
+      "type": "choice",
+      "prompt": "英文大寫字母 A、B、H、N、S、X 中，是線對稱圖形的有幾個？",
+      "choices": [
+        "3個",
+        "4個",
+        "5個",
+        "2個"
+      ],
+      "answer": 1,
+      "explanation": "A 可以左右對摺，B 可以上下對摺，H 和 X 左右、上下都可以，共 4 個。N 和 S 要轉半圈才會重疊，對摺並不會重疊，不是線對稱圖形。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-123（線對稱圖形）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-4"
+      ]
+    },
+    {
+      "id": "math-g5-hub-124",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "一個角柱有 18 條邊，這個角柱有幾個面？",
+      "choices": [
+        "6個",
+        "12個",
+        "8個",
+        "9個"
+      ],
+      "answer": 2,
+      "explanation": "角柱的邊數是底面邊數的 3 倍，18 ÷ 3 = 6，所以是六角柱。它有 6 個側面和 2 個底面，6 + 2 = 8 個面。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-124（柱體、錐體和球）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-7"
+      ]
+    },
+    {
+      "id": "math-g5-hub-125",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "長方體中，和其中一個面互相垂直的面有幾個？",
+      "choices": [
+        "1個",
+        "2個",
+        "4個",
+        "5個"
+      ],
+      "answer": 2,
+      "explanation": "長方體有 6 個面，扣掉這個面自己，還有和它平行的對面，剩下的 4 個面都和它相鄰，而且互相垂直。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-125（正方體和長方體）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-6"
+      ]
+    },
+    {
+      "id": "math-g5-hub-126",
+      "unitId": "math-5-units",
+      "type": "choice",
+      "prompt": "一部影片長 1 小時 45 分，小華從星期一開始，每天看 15 分鐘。小華會在星期幾看完？",
+      "choices": [
+        "星期一",
+        "星期日",
+        "星期六",
+        "星期五"
+      ],
+      "answer": 1,
+      "explanation": "1 小時 45 分是 60 + 45 = 105 分鐘，105 ÷ 15 = 7，要看 7 天。星期一算第 1 天，第 7 天就是星期日。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-126（時間的乘除）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-16"
+      ]
+    },
+    {
+      "id": "math-g5-hub-127",
+      "unitId": "math-5-operations",
+      "type": "choice",
+      "prompt": "小明前 4 次數學小考的平均是 85 分。他希望 5 次的平均達到 87 分，第 5 次至少要考幾分？",
+      "choices": [
+        "89分",
+        "87分",
+        "90分",
+        "95分"
+      ],
+      "answer": 3,
+      "explanation": "5 次平均 87 分，總分要有 87 × 5 = 435 分；前 4 次共 85 × 4 = 340 分，435 − 340 = 95，第 5 次至少要考 95 分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-127（整數四則運算）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "R-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-128",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "一個二位小數，用四捨五入法取概數到十分位是 4.5。這個二位小數最大是多少？",
+      "choices": [
+        "4.55",
+        "4.49",
+        "4.54",
+        "4.59"
+      ],
+      "answer": 2,
+      "explanation": "取到十分位要看百分位，百分位是 4 以下才會捨去。4.54 會變成 4.5，4.55 就會進位成 4.6，所以最大是 4.54。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-128（多位小數與加減）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-11"
+      ]
+    },
+    {
+      "id": "math-g5-hub-129",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "1 ÷ 7 一直除下去，商的小數部分會依「142857」不斷重複。小數點後第 20 位的數字是多少？",
+      "choices": [
+        "1",
+        "4",
+        "2",
+        "7"
+      ],
+      "answer": 1,
+      "explanation": "每 6 位重複一次，20 ÷ 6 = 3 餘 2，表示重複 3 次後再數 2 位。142857 的第 2 個數字是 4，所以第 20 位是 4。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-129（整數、小數除以整數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-9"
+      ]
+    },
+    {
+      "id": "math-g5-hub-130",
+      "unitId": "math-5-operations",
+      "type": "choice",
+      "prompt": "用分配律想一想：125 × 88 = ？",
+      "choices": [
+        "10000",
+        "1100",
+        "11000",
+        "12000"
+      ],
+      "answer": 2,
+      "explanation": "把 88 拆成 80 + 8：125 × 80 = 10000，125 × 8 = 1000，10000 + 1000 = 11000。只算到 10000 就漏掉後面的 8 了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-130（整數四則計算）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "R-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-131",
+      "unitId": "math-5-units",
+      "type": "choice",
+      "prompt": "一塊長方形農地長 400 公尺、寬 250 公尺，其中 3/5 種稻子。種稻子的面積是幾公頃？",
+      "choices": [
+        "6公頃",
+        "10公頃",
+        "60公頃",
+        "0.6公頃"
+      ],
+      "answer": 0,
+      "explanation": "農地面積是 400 × 250 = 100000 平方公尺，也就是 10 公頃。種稻子的是 10 × 3/5 = 6 公頃，10 公頃是整塊農地的面積。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-131（生活中的大單位）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-12",
+        "N-5-5"
+      ]
+    },
+    {
+      "id": "math-g5-hub-132",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "5 公升的果汁平分給 8 個人，每人分到幾公升？",
+      "choices": [
+        "8/5 公升",
+        "5/8 公升",
+        "1/8 公升",
+        "3/8 公升"
+      ],
+      "answer": 1,
+      "explanation": "5 公升平分給 8 人，每人是 5 ÷ 8 = 5/8 公升。被除數當分子、除數當分母；8/5 公升比 1 公升多，8 個人會不夠分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-132（分數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-6"
+      ]
+    },
+    {
+      "id": "math-g5-hub-133",
+      "unitId": "math-5-operations",
+      "type": "choice",
+      "prompt": "學校買了 12 箱礦泉水，每箱 24 瓶，平均分給 6 個班後，每班再把分到的水平均分給 4 組。每組分到幾瓶？",
+      "choices": [
+        "72瓶",
+        "48瓶",
+        "12瓶",
+        "8瓶"
+      ],
+      "answer": 2,
+      "explanation": "全部有 24 × 12 = 288 瓶，每班分到 288 ÷ 6 = 48 瓶，每組分到 48 ÷ 4 = 12 瓶。48 瓶是一個班的，還要再分給 4 組。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-133（整數四則運算）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-2"
+      ]
+    },
+    {
+      "id": "math-g5-hub-135",
+      "unitId": "math-5-operations",
+      "type": "choice",
+      "prompt": "503 班一週回收寶特瓶的紀錄：星期一 12 個、星期二 18 個、星期三 9 個、星期四 15 個、星期五 21 個。如果下週想讓「平均每天回收的個數」比這週多 3 個，下週五天一共要回收幾個？",
+      "choices": [
+        "90個",
+        "105個",
+        "18個",
+        "78個"
+      ],
+      "answer": 0,
+      "explanation": "這週共 12 + 18 + 9 + 15 + 21 = 75 個，平均每天 75 ÷ 5 = 15 個。下週平均要 15 + 3 = 18 個，五天共 18 × 5 = 90 個。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-135（整數四則運算）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "R-5-1"
+      ]
+    },
+    {
+      "id": "math-g5-hub-136",
+      "unitId": "math-5-rate",
+      "type": "choice",
+      "prompt": "同一款球鞋，甲店原價 800 元，打七五折；乙店原價 750 元，結帳滿 500 元折 100 元。小美只買一雙，哪一家比較便宜？便宜多少元？",
+      "choices": [
+        "甲店便宜50元",
+        "乙店便宜75元",
+        "甲店便宜150元",
+        "乙店便宜50元"
+      ],
+      "answer": 0,
+      "explanation": "甲店打七五折：800 × 0.75 = 600 元；乙店滿 500 元折 100 元：750 − 100 = 650 元。650 − 600 = 50，所以甲店便宜 50 元。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-136（比率與百分率）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-10"
+      ]
+    },
+    {
+      "id": "math-g5-hub-137",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "一個長方體水箱，內部長 60 公分、寬 40 公分、高 50 公分，裡面的水深 20 公分。再倒入 36 公升的水，水沒有溢出，水深變成幾公分？",
+      "choices": [
+        "15公分",
+        "32公分",
+        "35公分",
+        "21.5公分"
+      ],
+      "answer": 2,
+      "explanation": "36 公升是 36000 立方公分，底面積是 60 × 40 = 2400 平方公分，水面上升 36000 ÷ 2400 = 15 公分，20 + 15 = 35 公分。15 只是上升的高度。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-137（容積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-15"
+      ]
+    },
+    {
+      "id": "math-g5-hub-138",
+      "unitId": "math-5-units",
+      "type": "choice",
+      "prompt": "一塊長方形農地長 120 公尺、寬 75 公尺。政府依面積補助，每 1 公畝補助 300 元。這塊農地一共可以得到多少元補助？",
+      "choices": [
+        "27000元",
+        "2700000元",
+        "2700元",
+        "270000元"
+      ],
+      "answer": 0,
+      "explanation": "面積是 120 × 75 = 9000 平方公尺。1 公畝是 100 平方公尺，9000 ÷ 100 = 90 公畝，補助 300 × 90 = 27000 元。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-138（生活中的大單位）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-5-12"
+      ]
+    },
+    {
+      "id": "math-g5-hub-139",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "一個長方體的長、寬、高都是整數公分。它的正面面積是 12 平方公分，側面面積是 15 平方公分，上面面積是 20 平方公分。這個長方體的體積是多少立方公分？",
+      "choices": [
+        "3600",
+        "47",
+        "60",
+        "94"
+      ],
+      "answer": 2,
+      "explanation": "找三個整數，兩兩相乘是 12、15、20。12 = 4 × 3，15 = 5 × 3，20 = 5 × 4，所以三邊是 5、4、3 公分，體積是 5 × 4 × 3 = 60 立方公分。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-139（體積）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5-5"
+      ]
+    }
+  ]
+}

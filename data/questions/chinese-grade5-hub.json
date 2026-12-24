@@ -1,0 +1,1548 @@
+{
+  "subject": "chinese",
+  "grade": 5,
+  "questions": [
+    {
+      "id": "chinese-g5-hub-001",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「藺相如帶著和氏璧出使秦國，發現秦王沒有誠意用城池交換，就想辦法把璧完整的送回趙國。」這個故事後來成為哪一個成語？",
+      "choices": [
+        "完璧歸趙",
+        "負荊請罪",
+        "破釜沉舟",
+        "臥薪嘗膽"
+      ],
+      "answer": 0,
+      "explanation": "「璧」是美玉，藺相如把和氏璧完整送回趙國，所以叫「完璧歸趙」。「負荊請罪」也和他有關，但說的是廉頗向他認錯。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-001（成語典故）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5",
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-002",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「三顧茅廬」這個成語，現在多用來比喻什麼？",
+      "choices": [
+        "甘心住在草屋裡",
+        "多次拜訪老朋友",
+        "誠心邀請賢能的人",
+        "做事前要考慮三次"
+      ],
+      "answer": 2,
+      "explanation": "劉備三次到茅草屋拜訪諸葛亮，請他出來幫忙，後來就用來比喻誠心邀請賢能的人。重點在誠意，不只是拜訪很多次。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-002（成語典故）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-003",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「臥薪嘗膽」比喻什麼？",
+      "choices": [
+        "生活十分貧窮",
+        "刻苦自我磨練，發憤圖強",
+        "喜歡睡覺和吃東西",
+        "做事三分鐘熱度"
+      ],
+      "answer": 1,
+      "explanation": "越王句踐睡在柴草上、嘗苦膽，提醒自己不忘戰敗的恥辱，最後打敗吳國，所以比喻刻苦自勵、發憤圖強。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-003（成語典故）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-004",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「塞翁失馬」比喻什麼？",
+      "choices": [
+        "一時吃虧，未必是壞事",
+        "做事粗心，常常丟東西",
+        "失去的東西再也回不來",
+        "失敗了就不要再嘗試"
+      ],
+      "answer": 0,
+      "explanation": "老翁的馬跑掉了，後來卻帶回一匹好馬，可見一時的損失也可能帶來好處。這個成語不是在說人粗心弄丟東西。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-004（成語典故）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-005",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「這次比賽，他事前做了充分的準備，上臺時（　），表現得非常出色。」括號裡填哪個成語最適合？",
+      "choices": [
+        "半信半疑",
+        "手足無措",
+        "心不在焉",
+        "胸有成竹"
+      ],
+      "answer": 3,
+      "explanation": "「胸有成竹」是說做事前心裡已經有把握，符合「充分的準備」和「表現出色」。「手足無措」是慌得不知怎麼辦，意思相反。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-005（成語運用）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-6"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-006",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "下面哪一句用了「排比」的寫法？",
+      "choices": [
+        "你知道春天在哪裡嗎？春天就在花園裡。",
+        "微風輕輕的撫摸我的臉。",
+        "他跑得像風一樣快。",
+        "春天的花是紅的，夏天的樹是綠的，秋天的葉是黃的。"
+      ],
+      "answer": 3,
+      "explanation": "「春天的花是……，夏天的樹是……，秋天的葉是……」連用三個結構相似的句子，就是排比。一問一答的那句是設問。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-006（修辭：排比）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-007",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "下面哪一句用了「設問」的寫法？",
+      "choices": [
+        "星星在夜空中對我眨著眼睛。",
+        "什麼是快樂？是和家人在一起。",
+        "書本就像是我最好的朋友。",
+        "他高興得跳起來碰到天花板。"
+      ],
+      "answer": 1,
+      "explanation": "先問「什麼是快樂？」，再自己回答「是和家人在一起」，這種自問自答就是設問。「星星眨眼睛」則是擬人。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-007（修辭：設問）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-008",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「小溪唱著歌，快樂的向前奔跑。」用了哪一種修辭？",
+      "choices": [
+        "引用",
+        "排比",
+        "設問",
+        "轉化"
+      ],
+      "answer": 3,
+      "explanation": "小溪不會唱歌，也不會奔跑，作者把它當成人來寫，這是轉化中的擬人。設問要有提問，排比要有三個以上相似的句子。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-008（修辭：轉化（擬人））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-009",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「教室裡安靜得連一根針掉在地上都聽得見。」這句話主要想強調什麼？",
+      "choices": [
+        "有人弄掉了東西",
+        "地上掉了一根針",
+        "同學的聽力很好",
+        "教室裡非常安靜"
+      ],
+      "answer": 3,
+      "explanation": "針掉在地上的聲音非常小，連這都聽得見，是用誇張的說法強調教室很安靜，並不是真的有針掉下來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-009（修辭：誇飾）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-010",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "下面哪一個詞語「沒有」錯別字？",
+      "choices": [
+        "迫不急待",
+        "再接再厲",
+        "一股作氣",
+        "完壁歸趙"
+      ],
+      "answer": 1,
+      "explanation": "「再接再厲」的「厲」是磨利的意思，不能寫成「勵」。其他三個應寫成「迫不及待、一鼓作氣、完璧歸趙」。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-010（錯別字辨正）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-011",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "下面哪一個詞語「有」錯別字？",
+      "choices": [
+        "談笑風聲",
+        "金榜題名",
+        "爭先恐後",
+        "名列前茅"
+      ],
+      "answer": 0,
+      "explanation": "正確寫法是「談笑風生」，形容談話有說有笑、很有趣味。因為在說話就寫成「聲」，是常見的錯誤。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-011（錯別字辨正）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-012",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「我們要（　）守秩序，排隊上車。」括號裡應填哪個字？",
+      "choices": [
+        "尊",
+        "撙",
+        "遵",
+        "蹲"
+      ],
+      "answer": 2,
+      "explanation": "「遵守」是照著規定去做，「遵」有「辶」，含有依循的意思。「尊」用在「尊敬、尊重」，是敬重的意思。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-012（形近字、同音字辨別）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-2"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-013",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「（　）遇到困難，我們（　）不能放棄。」應填哪一組關聯詞？",
+      "choices": [
+        "即使……也",
+        "與其……不如",
+        "因為……所以",
+        "不但……而且"
+      ],
+      "answer": 0,
+      "explanation": "「即使……也」表示就算有這種情況，結果也不改變，符合遇到困難仍不放棄。「因為……所以」會變成困難是不放棄的原因，不合理。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-013（關聯詞（複句））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-014",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「（　）在家看電視，（　）出去運動。」應填哪一組關聯詞？",
+      "choices": [
+        "與其……不如",
+        "因為……所以",
+        "雖然……但是",
+        "只要……就"
+      ],
+      "answer": 0,
+      "explanation": "「與其……不如」是比較兩種做法後選擇後面那個，表示出去運動比較好。「只要……就」表示有條件就有結果，意思不通。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-014（關聯詞（複句））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-015",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「我最喜歡的季節——秋天，天氣十分涼爽。」句中的「——」表示什麼？",
+      "choices": [
+        "話還沒說完",
+        "解釋說明前面的詞語",
+        "提出疑問",
+        "隔開並列的詞語"
+      ],
+      "answer": 1,
+      "explanation": "破折號後面的「秋天」說明了「最喜歡的季節」是哪一個，所以是解釋說明。話沒說完，要用刪節號。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-015（標點符號：破折號、刪節號）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-016",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「媽媽買了蘋果、香蕉、葡萄……好多水果。」句中的「……」表示什麼？",
+      "choices": [
+        "解釋說明前面的詞語",
+        "引用別人說的話",
+        "說話的人很生氣",
+        "還有省略沒列出來的東西"
+      ],
+      "answer": 3,
+      "explanation": "媽媽買的不只這三種水果，後面用刪節號表示還有沒列出來的。用來解釋說明的是破折號，不是刪節號。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-016（標點符號：破折號、刪節號）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-017",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「『救——命——啊——』遠處傳來微弱的叫聲。」句中的破折號表示什麼？",
+      "choices": [
+        "話題轉換",
+        "解釋說明",
+        "聲音拉長",
+        "省略內容"
+      ],
+      "answer": 2,
+      "explanation": "「救——命——啊——」每個字後面都有破折號，表示喊聲拖得很長。破折號也能解釋說明，但這裡沒有要解釋的詞語。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-017（標點符號：破折號、刪節號）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-018",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "一（　）鏡子，括號裡要填哪個量詞？",
+      "choices": [
+        "頭",
+        "面",
+        "艘",
+        "匹"
+      ],
+      "answer": 1,
+      "explanation": "鏡子有平平的表面，量詞用「面」，像旗子、牆壁也用「面」。「頭」用在牛，「艘」用在船，「匹」用在馬。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-018（量詞）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-9"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-019",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「小明在操場上踢足球。」句中的「踢」是什麼詞？",
+      "choices": [
+        "形容詞",
+        "名詞",
+        "動詞",
+        "量詞"
+      ],
+      "answer": 2,
+      "explanation": "「踢」是用腳做出的動作，所以是動詞。句中的「小明、操場、足球」才是名詞。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-019（詞性：動詞、形容詞）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-8"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-020",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「美麗的花朵」中的「美麗」是什麼詞？",
+      "choices": [
+        "動詞",
+        "形容詞",
+        "代名詞",
+        "名詞"
+      ],
+      "answer": 1,
+      "explanation": "「美麗」說明花朵的樣子，是形容詞；被它形容的「花朵」才是名詞。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-020（詞性：動詞、形容詞）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-8"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-021",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「時間是一條長河，帶走了我們的童年。」這句譬喻屬於哪一種？",
+      "choices": [
+        "略喻",
+        "明喻",
+        "隱喻",
+        "借喻"
+      ],
+      "answer": 2,
+      "explanation": "句中用「是」把時間和長河連起來，這是隱喻。明喻用的是「像、好像」；略喻省略喻詞；借喻只說出喻體。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-021（修辭：譬喻的種類）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-022",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「春風溫柔的撫摸著大地，喚醒了沉睡的花草。」這句話主要描寫什麼景象？",
+      "choices": [
+        "春天萬物甦醒",
+        "有人輕撫土地",
+        "花草夜裡睡覺",
+        "風把花草吹倒"
+      ],
+      "answer": 0,
+      "explanation": "春風「喚醒」沉睡的花草，是用擬人的寫法說春天到了，植物開始生長。句中沒有真的人在撫摸土地。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-022（修辭：轉化（擬人））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-023",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "下面哪一句是用誇大事實的方式，來強調感受十分強烈？",
+      "choices": [
+        "花兒在微風中輕輕的點著頭。",
+        "她的歌聲像黃鶯一樣的好聽。",
+        "這碗湯燙得可以把舌頭煮熟。",
+        "天很藍，雲很白，風很涼爽。"
+      ],
+      "answer": 2,
+      "explanation": "湯再燙也不會真的把舌頭煮熟，這是用誇大的說法強調很燙。「像黃鶯一樣」是譬喻，「點著頭」是擬人。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-023（修辭：誇飾）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-024",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「烤地瓜的香氣飄滿了整條巷子，咬一口，甜甜的、熱熱的。」這句話「沒有」寫到哪一種感覺？",
+      "choices": [
+        "觸覺",
+        "聽覺",
+        "味覺",
+        "嗅覺"
+      ],
+      "answer": 1,
+      "explanation": "「香氣」是嗅覺，「甜甜的」是味覺，「熱熱的」是觸覺，句中沒有寫到任何聲音，所以少了聽覺。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-024（修辭：摹寫）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-025",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「難道我們不應該保護地球嗎？」用了什麼修辭？",
+      "choices": [
+        "誇飾",
+        "設問",
+        "擬人",
+        "譬喻"
+      ],
+      "answer": 1,
+      "explanation": "這句用問的方式表達「我們應該保護地球」，答案就藏在問題的反面，屬於設問中的反問（激問）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-025（修辭：設問）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-026",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "下面哪一句的標點符號使用正確？",
+      "choices": [
+        "老師說，「明天要帶畫具。」",
+        "老師說：「明天要帶畫具。」",
+        "老師說：「明天要帶畫具」。",
+        "老師說：『明天要帶畫具。』"
+      ],
+      "answer": 1,
+      "explanation": "引出別人的話，要先用冒號，再用單引號「」，句號放在引號裡面。雙引號『』是引號裡還要再用引號時才用。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-026（標點符號的使用）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-027",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「他喜歡的水果有蘋果、香蕉（ ）芒果等等。」括號裡應填哪一個標點？",
+      "choices": [
+        "分號（；）",
+        "頓號（、）",
+        "冒號（：）",
+        "句號（。）"
+      ],
+      "answer": 1,
+      "explanation": "蘋果、香蕉、芒果是並列的詞語，中間用頓號隔開。分號用來隔開並列的句子，放在水果名稱之間並不合適。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-027（標點符號的使用）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-028",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "下面哪一句的引號用法正確？",
+      "choices": [
+        "老師說：「小明說：「我做完了。」」",
+        "老師說：『小明說：「我做完了。」』",
+        "老師說：「小明說：『我做完了。』」",
+        "老師說：『小明說：『我做完了。』』"
+      ],
+      "answer": 2,
+      "explanation": "臺灣的用法是外層先用單引號「」，裡面再引用別人的話時用雙引號『』。先『』後「」，順序就反了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-028（標點符號的使用）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-029",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「重量」和「重複」的「重」，讀音依序是？",
+      "choices": [
+        "ㄓㄨㄥˋ，ㄔㄨㄥˊ",
+        "ㄔㄨㄥˊ，ㄓㄨㄥˋ",
+        "ㄓㄨㄥˋ，ㄓㄨㄥˋ",
+        "ㄔㄨㄥˊ，ㄔㄨㄥˊ"
+      ],
+      "answer": 0,
+      "explanation": "「重量」指物體有多重，念ㄓㄨㄥˋ；「重複」是再來一次，念ㄔㄨㄥˊ，和「重新」的「重」讀音相同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-029（多音字）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-030",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「長短」和「長大」的「長」，讀音依序是？",
+      "choices": [
+        "ㄓㄤˇ，ㄓㄤˇ",
+        "ㄔㄤˊ，ㄔㄤˊ",
+        "ㄓㄤˇ，ㄔㄤˊ",
+        "ㄔㄤˊ，ㄓㄤˇ"
+      ],
+      "answer": 3,
+      "explanation": "「長短」說的是距離或長度，念ㄔㄤˊ；「長大」是發育、成長，念ㄓㄤˇ。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-030（多音字）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-031",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「故事裡的壞巨人終於投降了，飛行員也駕著飛機平安降落。」句中兩個「降」字的讀音，依序是哪一組？",
+      "choices": [
+        "ㄐㄧㄤˋ、ㄐㄧㄤˋ",
+        "ㄐㄧㄤˋ、ㄒㄧㄤˊ",
+        "ㄒㄧㄤˊ、ㄒㄧㄤˊ",
+        "ㄒㄧㄤˊ、ㄐㄧㄤˋ"
+      ],
+      "answer": 3,
+      "explanation": "「投降」是向對方屈服，念ㄒㄧㄤˊ；「降落」是從高處落下，念ㄐㄧㄤˋ。看意思是屈服還是下落，就能分辨。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-031（多音字）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-032",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「快樂」和「音樂」的「樂」，讀音依序是？",
+      "choices": [
+        "ㄩㄝˋ，ㄩㄝˋ",
+        "ㄌㄜˋ，ㄌㄜˋ",
+        "ㄌㄜˋ，ㄩㄝˋ",
+        "ㄩㄝˋ，ㄌㄜˋ"
+      ],
+      "answer": 2,
+      "explanation": "「快樂」表示高興，念ㄌㄜˋ；「音樂」指有旋律、節奏的聲音藝術，念ㄩㄝˋ。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-032（多音字）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-033",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「哥哥做事總是按步就班，從不急躁，所以很少出錯。」這句話中有一個錯字，應該怎麼改？",
+      "choices": [
+        "「躁」應改成「燥」",
+        "「步」應改成「部」",
+        "「錯」應改成「措」",
+        "「就」應改成「舊」"
+      ],
+      "answer": 1,
+      "explanation": "「按部就班」的「部、班」是指門類、次序，意思是照著次序做事。它不是一步一步走，所以不寫「步」。「急躁」的「躁」沒有錯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-033（錯別字辨正）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-034",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「他第一次上臺演講，緊張得（　），連話都說不清楚。」括號裡應填哪個成語？",
+      "choices": [
+        "胸有成竹",
+        "從容不迫",
+        "口若懸河",
+        "手足無措"
+      ],
+      "answer": 3,
+      "explanation": "「手足無措」是慌得手腳不知道該放哪裡，符合緊張到話都說不清楚。「從容不迫」和「口若懸河」的意思剛好相反。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-034（成語運用）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-6"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-035",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「比賽前大家（ ），最後終於贏得冠軍。」括號裡應填哪個成語？",
+      "choices": [
+        "一盤散沙",
+        "同心協力",
+        "袖手旁觀",
+        "各自為政"
+      ],
+      "answer": 1,
+      "explanation": "能贏得冠軍，是因為大家團結合作，也就是「同心協力」。「一盤散沙」和「各自為政」都是不團結，和結果不合。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-035（成語運用）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-6"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-036",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「這部電影的劇情錯綜複雜，看得我一目了然。」「一目了然」改成哪個詞較恰當？",
+      "choices": [
+        "一清二楚",
+        "心曠神怡",
+        "眼花撩亂",
+        "一目十行"
+      ],
+      "answer": 2,
+      "explanation": "劇情「錯綜複雜」會讓人看得頭昏，所以用「眼花撩亂」。「一清二楚」和「一目了然」意思相近，換了還是矛盾。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-036（成語運用）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-6"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-037",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「（　）你已經答應了，（　）要說到做到。」應填哪一組關聯詞？",
+      "choices": [
+        "即使……也",
+        "與其……不如",
+        "既然……就",
+        "不但……而且"
+      ],
+      "answer": 2,
+      "explanation": "「既然……就」表示前面已經是事實，後面應該照著做，符合答應了就要做到。「即使」說的是假設，和「已經答應」不合。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-037（關聯詞（複句））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-038",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「（　）晴天還是雨天，郵差叔叔（　）準時把信送到。」應填哪一組關聯詞？",
+      "choices": [
+        "因為……所以",
+        "無論……都",
+        "只要……就",
+        "不但……而且"
+      ],
+      "answer": 1,
+      "explanation": "「無論……都」表示不管哪一種情況，結果都一樣，晴天、雨天信都會準時送到。後面有「還是」，常和「無論」搭配。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-038（關聯詞（複句））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-039",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「與其抱怨天氣太熱，不如動手把教室整理得更通風。」這句話的意思是什麼？",
+      "choices": [
+        "動手改善比抱怨好",
+        "天氣熱就應該抱怨",
+        "教室很難變得通風",
+        "抱怨和動手一樣好"
+      ],
+      "answer": 0,
+      "explanation": "「與其……不如」是放棄前面、選擇後面，所以說話的人認為動手整理比抱怨好，並不是兩件事一樣好。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-039（關聯詞（複句））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-040",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "下面哪一句的關聯詞用得「錯誤」？",
+      "choices": [
+        "即使下大雨，比賽也會照常舉行。",
+        "只要天氣不好，所以活動取消了。",
+        "無論多忙，他都會陪孩子吃晚餐。",
+        "既然你答應了，就要說到做到。"
+      ],
+      "answer": 1,
+      "explanation": "「只要」要和「就」搭配，表示原因則要用「因為……所以」，這句可改成「因為天氣不好，所以活動取消了。」",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-040（關聯詞（複句））；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-041",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "閱讀：「阿哲每天午餐後，都把同學吃剩的果皮收集起來，帶回家做堆肥。起初，有人捏著鼻子說他在『撿垃圾』。一學期後，阿哲用堆肥種出的小番茄分給全班吃，好幾位同學開始主動把果皮交給他，學校也在走廊邊設了堆肥桶。」起初有人捏著鼻子說他在「撿垃圾」，最能看出這些同學當時的想法是什麼？",
+      "choices": [
+        "覺得收果皮又髒又無用",
+        "稱讚阿哲非常愛護環境",
+        "想要和阿哲一起收果皮",
+        "以為阿哲是被老師處罰"
+      ],
+      "answer": 0,
+      "explanation": "「捏著鼻子」表示嫌髒，把做堆肥說成「撿垃圾」，則是覺得果皮沒有用。文中沒有提到阿哲被處罰。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-041（閱讀理解：推論與主旨）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-042",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "閱讀：「阿哲每天午餐後，都把同學吃剩的果皮收集起來，帶回家做堆肥。起初，有人捏著鼻子說他在『撿垃圾』。一學期後，阿哲用堆肥種出的小番茄分給全班吃，好幾位同學開始主動把果皮交給他，學校也在走廊邊設了堆肥桶。」作者想透過這件事表達什麼？",
+      "choices": [
+        "果皮做成堆肥，能種出好吃的番茄",
+        "做事以前先徵求同意，才不會被嘲笑",
+        "學校應該在每層樓都設置堆肥桶",
+        "用行動做出成果，能改變別人的看法"
+      ],
+      "answer": 3,
+      "explanation": "阿哲沒有和人爭辯，而是用堆肥種出小番茄，後來同學主動交果皮，看法改變了。種出番茄只是經過，不是主旨。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-042（閱讀理解：推論與主旨）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-043",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "介紹「如何做紙飛機」的文章，最可能是哪一種文體？",
+      "choices": [
+        "記敘文",
+        "抒情文",
+        "說明文",
+        "議論文"
+      ],
+      "answer": 2,
+      "explanation": "教人怎麼做紙飛機，要清楚說明材料和步驟，屬於說明文。記敘文寫的是事情的經過，議論文則要提出主張。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-043（文體辨識：說明文、議論文）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-044",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "「學生應不應該帶手機到學校」最適合寫成哪一種文體？",
+      "choices": [
+        "抒情文",
+        "記敘文",
+        "議論文",
+        "說明文"
+      ],
+      "answer": 2,
+      "explanation": "「應不應該」需要表明自己贊成或反對，再用理由說服別人，這就是議論文。說明文只介紹事物，不必提出立場。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-044（文體辨識：說明文、議論文）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bd-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-045",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "下面哪一句中的「著」要念ㄓㄠˊ？",
+      "choices": [
+        "他一躺下就睡著了。",
+        "這本著作很有名。",
+        "她穿著紅色外套。",
+        "他看著窗外發呆。"
+      ],
+      "answer": 0,
+      "explanation": "「睡著」表示已經進入睡眠，念ㄓㄠˊ。「著作」念ㄓㄨˋ；「穿著外套」和「看著窗外」都念輕聲˙ㄓㄜ。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-045（多音字）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-046",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「這次校外教學，我們參觀了科學館。館內的展品五花八門，有恐龍化石、機器人和天文望眼鏡，讓人目不暇及。」這段話裡有兩個錯字，是哪兩個？",
+      "choices": [
+        "「眼」和「及」",
+        "「花」和「眼」",
+        "「化」和「及」",
+        "「暇」和「館」"
+      ],
+      "answer": 0,
+      "explanation": "看遠方星星的儀器叫「望遠鏡」；「目不暇給」是東西太多，眼睛來不及看，「給」念ㄐㄧˇ，所以容易誤寫成「及」。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-046（錯別字辨正）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-047",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「貝」部的字常常和錢財有關，例如「財」。下面哪一個字也是貝部，而且意思和錢財有關？",
+      "choices": [
+        "狽",
+        "員",
+        "則",
+        "貨"
+      ],
+      "answer": 3,
+      "explanation": "古代曾用貝殼當錢，「貨」是可以買賣的東西，部首是貝。「員、則、狽」雖然也有「貝」，部首卻是口、刀、犬。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-047（部首的表義功能）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-049",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "「本品為兒童用防曬乳。使用方法：外出前十五分鐘，均勻塗抹在臉部及手臂。注意事項：請勿塗抹在眼睛周圍；若皮膚出現紅腫，請立即停止使用。」根據說明，下面哪一個做法正確？",
+      "choices": [
+        "擦在眼睛周圍來防曬",
+        "回到家後才開始塗抹",
+        "皮膚紅腫時要再多擦些",
+        "出門前十五分鐘先擦好"
+      ],
+      "answer": 3,
+      "explanation": "說明書寫「外出前十五分鐘」塗抹，所以要出門前先擦。眼睛周圍不能擦，皮膚紅腫時要停用，不是多擦一些。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-049（應用文：說明書）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Be-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-050",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "「主旨：五年三班校外教學通知。各位家長好：本班將於十一月二十日（星期五）前往科學館參觀，請學生當天上午七點四十分到校集合，並自備午餐和水壺。導師　林老師」下面哪一項「不是」這封電子郵件提到的事情？",
+      "choices": [
+        "集合的時間",
+        "出發的日期",
+        "要帶的物品",
+        "繳交的費用"
+      ],
+      "answer": 3,
+      "explanation": "信中寫了日期、集合時間，也提醒要帶午餐和水壺，但完全沒有說到要交多少錢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-050（應用文：通知與電子郵件）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Be-III-2"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-051",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "「①臺灣的夜市小吃種類豐富。②北部有基隆廟口的鼎邊趖，③中部有彰化的肉圓，④南部有臺南的擔仔麵。⑤難怪外國遊客都愛逛臺灣的夜市。」這段文字的結構是哪一種？",
+      "choices": [
+        "依照時間先後來排列",
+        "分說→總說",
+        "總說→分說→總說",
+        "總說→分說"
+      ],
+      "answer": 2,
+      "explanation": "①先總說小吃種類豐富，②③④分別舉北、中、南的例子，⑤用「難怪」總結。漏看最後一句，就會誤以為只有總說和分說。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-051（說明文：結構）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-052",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "「海豚和鯊魚都生活在海裡，但海豚用肺呼吸，要浮上水面換氣；鯊魚用鰓呼吸，可以一直待在水中。」這段文字主要用了哪一種寫法？",
+      "choices": [
+        "說明事情經過",
+        "列舉多種例子",
+        "提出問題並解決",
+        "比較兩者的異同"
+      ],
+      "answer": 3,
+      "explanation": "文中先說海豚和鯊魚都生活在海裡，這是相同處；再說一個用肺、一個用鰓呼吸，這是不同處，所以是比較異同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-052（說明文：寫作手法）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-2"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-053",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "「橫看成嶺側成峰，遠近高低各不同。不識廬山真面目，只緣身在此山中。」詩中說「不識廬山真面目」，原因是什麼？",
+      "choices": [
+        "因為山上霧氣太濃",
+        "因為作者沒去過廬山",
+        "因為人就在山裡面",
+        "因為山的高度變了"
+      ],
+      "answer": 2,
+      "explanation": "「只緣身在此山中」的「緣」是因為，意思是人就在山裡，只看得到一部分，看不清全貌。詩中沒有提到霧氣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-053（古典詩文）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-054",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "「高第設計的建築很少用直線，屋頂像起伏的波浪，柱子像樹幹一樣向上分叉。」由這段文字可知，高第的建築有什麼特色？",
+      "choices": [
+        "外形都是方方正正",
+        "常模仿自然的形狀",
+        "喜歡用筆直的線條",
+        "只用一種顏色裝飾"
+      ],
+      "answer": 1,
+      "explanation": "屋頂像波浪、柱子像樹幹，都是從自然界得來的形狀。文中說「很少用直線」，所以不會是方正筆直的樣子。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-054（閱讀理解：建築文化）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ca-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-055",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "有人主張：「小學生應該每天運動三十分鐘。」下面哪一項最能「支持」這個主張？",
+      "choices": [
+        "有些同學運動後會覺得很累",
+        "很多同學喜歡在下課時聊天",
+        "研究發現運動能提升專注力",
+        "運動用品店最近正在打折"
+      ],
+      "answer": 2,
+      "explanation": "要支持主張，就要說出運動的好處，「提升專注力」又有研究作根據。運動後覺得累，反而可能變成反對的理由。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-055（議論：論據）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bd-III-1",
+        "Bd-III-2"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-056",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "四位同學談學校午餐，下面哪一句是可以查證的「事實」？",
+      "choices": [
+        "本週午餐有兩天供應魚肉",
+        "今天的午餐實在太難吃了",
+        "午餐應該多供應一些甜點",
+        "學校午餐是全臺灣最棒的"
+      ],
+      "answer": 0,
+      "explanation": "供應幾天魚肉，查菜單就能知道對不對，所以是事實。「難吃、應該、最棒」都是個人的感受或看法，屬於意見。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-056（議論：事實與意見）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bd-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-057",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "「有個商人在市集裡賣傘，晴天時沒人買，他就坐在攤子後面打瞌睡。旁邊賣扇子的老人說：『年輕人，晴天賣傘，當然沒人要。』商人想了想，隔天在攤子上掛了一塊牌子：『遮陽傘，擋太陽也擋雨。』沒想到，路過的婦人紛紛停下來買。到了雨天，他又把牌子換成：『雨天必備，晴天也能遮陽。』」這個故事最主要的啟示是什麼？",
+      "choices": [
+        "做生意全要靠好運氣",
+        "賣扇子比賣傘更賺錢",
+        "換個角度想就有出路",
+        "要聽從老人家的話"
+      ],
+      "answer": 2,
+      "explanation": "同樣是傘，商人換個角度，把它當成遮陽的工具來賣，晴天也有了生意。這是靠動腦筋，不是靠運氣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-057（閱讀理解：寓意）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-058",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "「媽媽看著弟弟滿是泥巴的衣服，嘆了一口氣說：『你真是個愛乾淨的孩子啊！』」媽媽說這句話，真正的意思是什麼？",
+      "choices": [
+        "要弟弟去買一件新衣服",
+        "稱讚弟弟很愛乾淨",
+        "覺得泥巴很好玩",
+        "責怪弟弟把衣服弄髒"
+      ],
+      "answer": 3,
+      "explanation": "弟弟的衣服滿是泥巴，媽媽又嘆了一口氣，可見她說的是反話，表面稱讚，其實在責怪弟弟把衣服弄髒。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-058（文句表達的情感與意義）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-059",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "文章說：「近五年來，學校圖書館的借書人次逐年增加。」下面哪一組資料（依年份由早到晚排列，單位：人次）可以支持這句話？",
+      "choices": [
+        "3900、3900、3900、3900、3900",
+        "3200、3500、3900、4100、4600",
+        "3200、4600、3500、4100、3900",
+        "4600、4100、3900、3500、3200"
+      ],
+      "answer": 1,
+      "explanation": "「逐年增加」是每一年都比前一年多，3200、3500、3900、4100、4600 正是這樣。只比頭尾不夠，中間也不能下降。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-059（說明文：數據與圖表）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-3"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-060",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "「①我走進病房時，奶奶正對著窗外微笑。②那是三年前的冬天，她第一次教我包水餃。③她的手很巧，一下子就包好一盤。④現在，換我包水餃給她吃了。」哪一句開始把時間拉回到過去？",
+      "choices": [
+        "第①句",
+        "第④句",
+        "第③句",
+        "第②句"
+      ],
+      "answer": 3,
+      "explanation": "第②句的「那是三年前的冬天」把時間拉回過去。第③句雖然也在回憶，但回憶是從第②句開始的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-060（記敘文：順敘與倒敘）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ba-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-061",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "「老屋前的那棵榕樹，被颱風吹斷了枝幹，卻在斷口旁冒出了新芽。爺爺說：『人也要像這棵樹一樣。』」爺爺想勉勵大家什麼？",
+      "choices": [
+        "樹枝要常常修剪整齊",
+        "颱風天不要隨便出門去",
+        "遇到挫折仍要努力成長",
+        "老房子應該要拆掉"
+      ],
+      "answer": 2,
+      "explanation": "榕樹的枝幹斷了，還能在斷口旁長出新芽，就像人遇到挫折後重新努力。爺爺說的是做人的態度，不是修剪樹枝。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-061（閱讀理解：對物的感悟）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bb-III-3"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-062",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「他對這件事的看法很（　），一針見血，讓大家都很佩服。」括號裡填哪個詞語最恰當？",
+      "choices": [
+        "精緻",
+        "精闢",
+        "精美",
+        "精密"
+      ],
+      "answer": 1,
+      "explanation": "「精闢」形容見解深刻透徹，和「一針見血」相合。「精緻、精美」多形容物品，「精密」多形容儀器或計算。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-062（詞語的辨析與運用）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-6"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-063",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "小芸要上臺報告「減塑生活」，下面哪一種開場最能吸引聽眾？",
+      "choices": [
+        "先說明自己這次準備得不夠好",
+        "先唸出報告的題目和總共有幾頁",
+        "先把所有的資料快速唸過一遍",
+        "先問大家今天用了幾個塑膠袋"
+      ],
+      "answer": 3,
+      "explanation": "問大家用了幾個塑膠袋，能讓聽眾想到自己的生活，馬上參與進來。只唸題目和頁數，比較難引起興趣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-063（應用文：口頭報告）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Be-III-3"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-065",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "學校討論「要不要延長午休時間」。甲同學留言：「我覺得應該延長，因為我每次午休都睡不夠。」乙同學留言：「我也贊成延長。醫學研究建議，國小學生每天應該睡九到十二小時；我們班調查，有六成同學平日晚上睡不到八小時。」下面哪一個評論最恰當？",
+      "choices": [
+        "乙沒有說出自己的感受，說服力較弱",
+        "甲說的是自己的親身感受，所以比乙更可信",
+        "甲、乙的主張不同，不可能同時成立",
+        "乙用研究和調查當理由，比甲更有說服力"
+      ],
+      "answer": 3,
+      "explanation": "乙提出醫學研究和班上的調查，有客觀的資料；甲只說自己的情形，不能代表大家。兩人都贊成延長，主張相同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-065（議論：評估論據）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bd-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-066",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "文章寫道：「近年來騎自行車上學的學生越來越多，主要是因為學校周邊增設了自行車道。」文章附上某校騎自行車上學的人數：109 年 40 人、110 年 45 人、111 年 80 人、112 年 85 人、113 年 90 人；自行車道在 111 年初完工。下面哪一個說法，是這份資料「無法」支持的？",
+      "choices": [
+        "113 年人數是 109 年的兩倍多",
+        "學生是因為有了車道才改騎車",
+        "111 年比 110 年多了 35 人",
+        "車道完工後，人數仍持續增加"
+      ],
+      "answer": 1,
+      "explanation": "人數在車道完工後增加，只表示兩件事時間接近，資料中沒有問學生改騎車的原因。其他說法都能用數字算出來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-066（說明文：數據與圖表）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-3"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-067",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "閱讀短文：「①剛搬到鄉下時，我很討厭這裡：附近沒有便利商店，晚上只聽得到吵人的蟲叫聲。②更糟的是，鄰居家的大黃狗每天都對著我狂吠。③有一天，我在田邊迷了路，是大黃狗一路跟著我，把我帶回了家。④現在，我最喜歡在傍晚和大黃狗坐在田埂上，聽那些曾經讓我睡不著的蟲鳴。」作者用了「先抑後揚」的寫法，也就是先寫不好的一面，再寫好的一面。哪幾段是「抑」的部分？",
+      "choices": [
+        "第①、②段",
+        "第①段",
+        "第①、③段",
+        "第③、④段"
+      ],
+      "answer": 0,
+      "explanation": "「抑」是先寫不好的一面，①②都在寫作者討厭鄉下的原因。③大黃狗帶他回家，是轉變的開始，已經走向「揚」。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-067（閱讀理解：篇章結構），題目已修訂；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-068",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "閱讀短文：「①剛搬到鄉下時，我很討厭這裡：附近沒有便利商店，晚上只聽得到吵人的蟲叫聲。②更糟的是，鄰居家的大黃狗每天都對著我狂吠。③有一天，我在田邊迷了路，是大黃狗一路跟著我，把我帶回了家。④現在，我最喜歡在傍晚和大黃狗坐在田埂上，聽那些曾經讓我睡不著的蟲鳴。」第④段特別寫到「那些曾經讓我睡不著的蟲鳴」，最主要的作用是什麼？",
+      "choices": [
+        "呼應第①段，顯出心境轉變",
+        "表示蟲鳴到現在仍然吵人",
+        "說明鄉下的晚上蟲子非常多",
+        "介紹大黃狗喜歡聽蟲叫聲"
+      ],
+      "answer": 0,
+      "explanation": "第①段嫌蟲叫聲吵，第④段卻最喜歡聽蟲鳴，聲音沒有變，變的是作者的心情，這樣前後呼應就顯出了轉變。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-068（閱讀理解：篇章結構）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-1"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-069",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "甲詩：「床前明月光，疑是地上霜。舉頭望明月，低頭思故鄉。」乙詩：「獨在異鄉為異客，每逢佳節倍思親。」兩首詩都寫出思念家鄉親人的心情。引起詩人思念的事物，分別是什麼？",
+      "choices": [
+        "甲是月光，乙是節日",
+        "甲、乙都是月光",
+        "甲是霜雪，乙是客人",
+        "甲是節日，乙是月光"
+      ],
+      "answer": 0,
+      "explanation": "甲詩從「明月光」想到故鄉，乙詩說「每逢佳節倍思親」，是過節時更想念親人。「霜」只是用來比月光，不是真的有霜。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-069（古典詩文：比較）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-4"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-070",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "有人說：「玩電動一定會讓成績退步。」小芳反駁：「班上成績最好的小傑，每週也會玩兩小時電動，他說重點是先把該做的事做完。」如果要讓小芳的反駁更有說服力，最好再補充哪一項資料？",
+      "choices": [
+        "更多玩電動、成績也好的調查",
+        "小傑每天讀書時間的紀錄",
+        "說這句話的那個人有何缺點",
+        "各種電動遊戲的種類和價格介紹"
+      ],
+      "answer": 0,
+      "explanation": "小芳只舉了小傑一個例子，可能是特例。有更多玩電動、成績也好的調查，才更能說明成績不一定會退步。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-070（議論：論證方式）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bd-III-2"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-071",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "「阿凱把那雙跑鞋放在門口，鞋頭已經磨出了一個小洞。媽媽說要買雙新的，他搖搖頭：『這雙陪我跑完第一次全程，比賽前換鞋，腳會不習慣。』媽媽沒再說話。那天晚上，她坐在燈下，一針一針把鞋頭的洞補好。」從媽媽「沒再說話」到「一針一針補好」，最能看出媽媽的什麼？",
+      "choices": [
+        "尊重阿凱的想法，默默支持他",
+        "想要省下買一雙新鞋的錢",
+        "對阿凱不肯買新鞋感到很生氣",
+        "擔心阿凱比賽會跑輸別人"
+      ],
+      "answer": 0,
+      "explanation": "媽媽聽了阿凱的理由就不再勸他，還替他補好舊鞋，表示她尊重並支持阿凱。她原本就想買新鞋，可見不是為了省錢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-071（少年小說：推論人物）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-3"
+      ]
+    },
+    {
+      "id": "chinese-g5-hub-072",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "「①為什麼下雨後，常常能看到蚯蚓爬到地面上？②過去很多人認為，蚯蚓是怕被雨水淹死才爬出來。③但是科學家發現，蚯蚓用皮膚呼吸，泡在水裡也能活上一段時間。④有一種說法認為，雨天地面濕潤，蚯蚓可以趁機移動到別的地方，不怕身體變乾。⑤可見，這個常見的現象，答案可能和我們以前想的不一樣。」這段文字的結構，最接近下面哪一種？",
+      "choices": [
+        "提出問題→舊說法→反證→新解釋→總結",
+        "提出問題→舉例→比較→說明步驟→總結",
+        "提出主張→舉例→反面論證→重申主張",
+        "描述現象→原因→結果→提出建議→總結"
+      ],
+      "answer": 0,
+      "explanation": "①提問，②說過去的看法，③用科學家的發現反駁，④提出新的說法，⑤總結。文中沒有說明步驟，也沒有提出建議。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c zh5-072（說明文本的結構）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-4"
+      ]
+    }
+  ]
+}

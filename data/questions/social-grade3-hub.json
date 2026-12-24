@@ -1,0 +1,1706 @@
+{
+  "subject": "social",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "social-g3-hub-002",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小安家的大門朝向西方。一到夏天，屋內總是下午特別熱、早上比較涼。最可能的原因是什麼？",
+      "choices": [
+        "下午太陽偏西，陽光直射進門",
+        "早上太陽偏西，陽光被屋頂擋住",
+        "傍晚太陽升到最高，照得最久",
+        "西邊吹來海風，把熱氣帶進屋"
+      ],
+      "answer": 0,
+      "explanation": "太陽早上在東邊、下午偏向西邊，朝西的大門下午會被陽光直射，屋裡就變熱。太陽最高的時候是中午，不是傍晚。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-002（我們居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-003",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "社區地圖上，市場、銀行和許多商店都集中在火車站附近。最主要的原因是什麼？",
+      "choices": [
+        "車站附近土地最便宜，好開店",
+        "車站附近地勢最高，不會淹水",
+        "車站附近人來人往，交通方便",
+        "車站附近離學校近，方便接送"
+      ],
+      "answer": 2,
+      "explanation": "火車站每天有很多人進出，交通又方便，商店開在附近比較容易有客人。車站旁的土地因為熱鬧，通常反而比較貴。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-003（我們居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-004",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "臺灣夏天常下大雷雨。下列哪一種街道或房屋的設計，最能看出居民是為了配合多雨的天氣？",
+      "choices": [
+        "騎樓讓行人下雨時也能走",
+        "屋頂做成平的方便曬穀",
+        "門窗開得又多又大好通風",
+        "牆壁用石板疊起來擋強風"
+      ],
+      "answer": 0,
+      "explanation": "騎樓上面有屋頂遮著，下雨時走路不容易淋溼。門窗多是為了通風，石板牆是為了擋風，都不是針對下雨。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-004（我們居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-005",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "班會時，負責主持會議的人稱為什麼？",
+      "choices": [
+        "記錄",
+        "主席",
+        "衛生股長",
+        "學藝股長"
+      ],
+      "answer": 1,
+      "explanation": "主席負責主持會議，請大家輪流發言並進行表決。記錄則是把會議內容寫下來的人，兩個工作不一樣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-005（校園規範和班級自治）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-006",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "班會表決時，通常依照什麼原則決定？",
+      "choices": [
+        "由主席一人決定",
+        "少數服從多數",
+        "全班意見相同才算",
+        "由老師直接決定"
+      ],
+      "answer": 1,
+      "explanation": "每個人的意見不一定相同，所以用投票看哪個意見比較多人贊成。少數人的想法也要好好聽，這樣才公平。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-006（校園規範和班級自治）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-007",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "訂定班級公約時，最適合的方式是什麼？",
+      "choices": [
+        "由班長一個人決定",
+        "由成績最好的同學訂",
+        "照抄去年的班級公約",
+        "全班討論後表決通過"
+      ],
+      "answer": 3,
+      "explanation": "公約是全班都要遵守的約定，大家一起討論、表決，才會符合班上的需要，也更願意遵守。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-007（校園規範和班級自治）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-008",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "選舉班級幹部時，應該依照什麼來投票？",
+      "choices": [
+        "誰的成績最好",
+        "誰和我最要好",
+        "誰答應請大家吃東西",
+        "候選人的能力和熱忱"
+      ],
+      "answer": 3,
+      "explanation": "幹部要為全班做事，所以要看他有沒有能力、願不願意認真服務。成績好或和你很要好，不代表適合這份工作。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-008（校園規範和班級自治）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-009",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "小華是班上的衛生股長，也是家裡的哥哥。下列哪一個做法，是他扮演「哥哥」角色時該做的？",
+      "choices": [
+        "檢查教室打掃情形",
+        "陪弟弟整理書包",
+        "提醒同學倒垃圾",
+        "登記同學的作業"
+      ],
+      "answer": 1,
+      "explanation": "「哥哥」是家裡的角色，陪弟弟整理書包就是哥哥會做的事。檢查打掃、提醒倒垃圾則是在學校當衛生股長的工作。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-009（我的校園和家庭生活）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-010",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "家人對週末要去哪裡玩意見不同時，較好的做法是什麼？",
+      "choices": [
+        "由年紀最小的人決定",
+        "說出想法，一起討論",
+        "誰最大聲就聽誰的",
+        "乾脆都不要出去玩"
+      ],
+      "answer": 1,
+      "explanation": "每個人都把想法和理由說出來，再一起商量，比較容易找到大家都能接受的地方，也不會有人覺得被忽略。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-010（我的家庭）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ba-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-011",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "小華放學時發現有陌生人一路跟著他，還想搶他的錢包。小華逃到安全的地方後，最適合向哪一個機構求助報案？",
+      "choices": [
+        "衛生所",
+        "消防隊",
+        "派出所",
+        "區公所"
+      ],
+      "answer": 2,
+      "explanation": "派出所有警察，負責處理搶劫、跟蹤等危險的事，也可以打 110 報案。消防隊主要負責滅火和救護。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-011（生活中的互動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-012",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "政府在各區設立衛生所，提供兒童免費打預防針。這項服務最能保障兒童的哪一種權利？",
+      "choices": [
+        "生存權",
+        "學習權",
+        "身體自主權",
+        "表意權"
+      ],
+      "answer": 0,
+      "explanation": "預防針能幫助兒童抵抗疾病，健康平安地長大，這是在保障生存權。學習權說的則是上學、受教育的權利。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-012（生活中的互動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-013",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "陳先生白天在市場賣菜，回家是兩個孩子的爸爸，也是里民選出的里長。下列哪一件事，是他以「里長」的身分該做的？",
+      "choices": [
+        "幫孩子檢查作業和聯絡簿",
+        "替全市訂定新的交通法規",
+        "批貨、整理攤位上的蔬菜",
+        "向區公所反映里民的需要"
+      ],
+      "answer": 3,
+      "explanation": "里長要替里民服務，把大家的需要告訴區公所。檢查作業是爸爸的角色，整理蔬菜是菜販的角色。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-013（生活中的互動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-014",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "社區居民一起到海邊撿拾垃圾，這個活動最主要的目的是什麼？",
+      "choices": [
+        "保護海邊的生態環境",
+        "找出亂丟垃圾的人",
+        "增加社區的觀光收入",
+        "讓居民練習分類回收"
+      ],
+      "answer": 0,
+      "explanation": "海邊的垃圾會弄髒環境，也可能被魚、海龜和海鳥吃下去。把垃圾撿起來，能保護住在海邊和海裡的生物。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-014（打造幸福的家園）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-015",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "社區在中秋節舉辦晚會，大家一起烤肉、吃月餅、賞月。阿嬤說：「我小時候過中秋節只有吃月餅、賞月，沒有人烤肉。」從阿嬤的話，最能知道什麼？",
+      "choices": [
+        "節慶習俗會隨時代加入新活動",
+        "賞月是近幾年才有的新活動",
+        "烤肉是最早流傳的中秋習俗",
+        "阿嬤小時候的中秋節更熱鬧"
+      ],
+      "answer": 0,
+      "explanation": "阿嬤小時候的中秋節沒有人烤肉，現在卻很常見，可見過節的方式會慢慢改變。賞月和吃月餅則是以前就有的習俗。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-015（生活中的互動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-018",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "下列哪一項是良好的生活作息？",
+      "choices": [
+        "假日睡到中午再吃早餐",
+        "功課寫到半夜才睡覺",
+        "早睡早起，定時吃三餐",
+        "睡前玩手機到睡著"
+      ],
+      "answer": 2,
+      "explanation": "睡得夠、三餐定時，身體才有精神學習和長高。睡前玩手機會讓眼睛疲勞，也比較難睡得好。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-018（健康成長的快樂童年）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-019",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "居住地方的山、河流和海邊，屬於哪一種環境？",
+      "choices": [
+        "人為設施",
+        "交通工具",
+        "自然環境",
+        "公共機構"
+      ],
+      "answer": 2,
+      "explanation": "山、河流和海邊是大自然本來就有的，所以屬於自然環境。道路、橋梁和房屋是人蓋的，才是人為設施。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-019（我們居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-020",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "下列哪一個屬於人為（人文）環境？",
+      "choices": [
+        "海洋",
+        "河流",
+        "高山",
+        "廟宇"
+      ],
+      "answer": 3,
+      "explanation": "廟宇是人們蓋來拜拜和聚會的建築，所以是人為環境。海洋、河流和高山都是大自然形成的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-020（我們居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-021",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "山區的居民常把陡坡開闢成一層一層的梯田來種作物。這樣做最主要是為了什麼？",
+      "choices": [
+        "方便大型機器開上山坡耕種",
+        "讓陽光從四面八方照到作物",
+        "斜坡變平地，留住水和土",
+        "讓雨水更快地流到山下"
+      ],
+      "answer": 2,
+      "explanation": "山坡很斜，水和泥土容易被沖走。開成一層層的平地後，水和土比較留得住，作物才長得好。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-021（我們居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-022",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "海邊的居民常在住家和田地外圍種一排排的木麻黃。這樣做最主要的用途是什麼？",
+      "choices": [
+        "擋住漲潮時淹上來的海水",
+        "結出果實給居民當食物",
+        "標示每一戶土地的界線",
+        "擋住強勁的海風和飛沙"
+      ],
+      "answer": 3,
+      "explanation": "海邊的風很大，又會吹起沙子和鹽分。木麻黃耐風、耐鹽，種成一排就像一道牆，能保護房屋和田地。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-022（我們居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-023",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "住在河邊的居民，常會在河岸築起高高的堤防。堤防最主要的作用是什麼？",
+      "choices": [
+        "河水暴漲時，擋住水淹進村子",
+        "方便居民在河邊停車和釣魚",
+        "讓河流的水流得更快、更直",
+        "把河水攔下來，儲存起來給人用"
+      ],
+      "answer": 0,
+      "explanation": "下大雨時河水會暴漲，高高的堤防能擋住河水，不讓水淹進村子。把水攔下來存起來的是水庫，不是堤防。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-023（我們居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-024",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "爸爸在家是爸爸，在公司是員工，這說明了什麼？",
+      "choices": [
+        "只有大人才有角色",
+        "一個人只能有一種角色",
+        "一個人可以同時有好幾種角色",
+        "角色一輩子都不會改變"
+      ],
+      "answer": 2,
+      "explanation": "同一個人在不同地方、面對不同的人，就有不同的角色。像你在家是孩子，在學校是學生，也同時有好幾種角色。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-024（我的家庭）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-025",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "家裡的家事，比較好的分工方式是什麼？",
+      "choices": [
+        "全部交給媽媽來做",
+        "家人依能力一起分擔",
+        "誰有空就誰去做",
+        "只讓大人做，小孩讀書"
+      ],
+      "answer": 1,
+      "explanation": "家是大家一起住的地方，每個人做自己做得到的家事最公平。只說「誰有空誰做」，常常會變成固定的人在忙。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-025（我的家庭）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-026",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "「小家庭」通常由哪些成員組成？",
+      "choices": [
+        "許多親戚全部住在一起",
+        "只有祖父母兩個人",
+        "祖父母、父母和孫子女",
+        "父母和未婚的子女"
+      ],
+      "answer": 3,
+      "explanation": "父母和未婚的子女住在一起，就是小家庭。如果祖父母也一起住，有三代人，就叫三代同堂的家庭。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-026（我的家庭）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-027",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "班級幹部選出來以後，其他同學應該怎麼做？",
+      "choices": [
+        "認為班務只有幹部要負責",
+        "要求幹部替自己做事",
+        "有意見時就不理會幹部",
+        "配合並協助幹部推動班務"
+      ],
+      "answer": 3,
+      "explanation": "幹部是幫大家服務的人，班上的事還是需要全班一起完成。有不同意見時，可以好好說出來，和幹部一起討論。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-027（校園規範和班級自治）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-028",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "班會中的「臨時動議」是指什麼？",
+      "choices": [
+        "老師在會議最後的講評",
+        "議程上沒有事先列入的提案",
+        "上次會議還沒討論完的提案",
+        "開會前交給主席的提案"
+      ],
+      "answer": 1,
+      "explanation": "「臨時」表示不是事先排好的。議程上的提案討論完後，同學臨時想到的事，就可以在這時候提出來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-028（校園規範和班級自治）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-029",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "班會時，負責把開會內容寫下來的人稱為什麼？",
+      "choices": [
+        "主席",
+        "風紀股長",
+        "司儀",
+        "記錄"
+      ],
+      "answer": 3,
+      "explanation": "記錄負責寫下大家討論的內容和決定，以後才查得到。司儀是照著順序宣布會議流程的人，不用寫下內容。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-029（校園規範和班級自治）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-030",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "臺灣各族群的命名方式不同。泰雅族傳統的名字，例如「瓦旦．達道」，後面的「達道」通常是什麼？",
+      "choices": [
+        "部落的名稱",
+        "出生的地方",
+        "家族的姓氏",
+        "父親的名字"
+      ],
+      "answer": 3,
+      "explanation": "泰雅族傳統上會在自己的名字後面接上爸爸或媽媽的名字，常見的是接爸爸的名字，所以「達道」不是姓氏。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-030（我的家庭）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-031",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "阿公在山坡上種茶，常到這個機構參加栽培技術講習，也在這裡存錢、借錢。這個機構最可能是？",
+      "choices": [
+        "漁會",
+        "郵局",
+        "農會",
+        "合作社"
+      ],
+      "answer": 2,
+      "explanation": "農會會教農民栽培技術，也提供存錢和借錢的服務。漁會服務的是捕魚、養魚的人；郵局可以存錢，但不教種茶。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-031（生活中的互動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-032",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "社區的廟宇除了是信仰中心，還常有什麼功能？",
+      "choices": [
+        "販售汽車和機車",
+        "寄送信件和包裹",
+        "替居民看病拿藥",
+        "居民聚會、舉辦活動"
+      ],
+      "answer": 3,
+      "explanation": "廟前的廣場很寬闊，附近居民常在那裡聊天、看戲或辦活動，所以廟宇也是社區裡大家聚在一起的地方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-032（生活中的互動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-033",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "社區附近新開了一條道路，最可能帶來什麼改變？",
+      "choices": [
+        "居民出門交通更方便",
+        "社區居民全部搬走",
+        "公園變得更多更大",
+        "附近的商店都會關門"
+      ],
+      "answer": 0,
+      "explanation": "多了一條路，出門上班、上學或買東西就更方便。也因為交通方便，附近的商店反而可能變多。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-033（生活與工作的轉變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ca-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-034",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "住在海邊的居民，較常從事哪一種工作？",
+      "choices": [
+        "上山砍伐林木",
+        "種植高山蔬菜",
+        "捕魚或水產養殖",
+        "採收高山茶葉"
+      ],
+      "answer": 2,
+      "explanation": "住在海邊，離大海近，很適合捕魚，也適合養殖魚、蝦和牡蠣。種茶、種高山蔬菜則是山區常見的工作。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-034（多元的生活空間）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bb-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-035",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "山坡地過度開發，下大雨時容易發生什麼災害？",
+      "choices": [
+        "地層下陷",
+        "土石流",
+        "海水倒灌",
+        "寒害"
+      ],
+      "answer": 1,
+      "explanation": "樹木被砍掉後，樹根抓不住泥土，大雨一沖，土石就會和水一起流下來。地層下陷則常和抽太多地下水有關。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-035（我居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-036",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "颱風來臨前，家裡應該做什麼準備？",
+      "choices": [
+        "打開門窗讓強風流通",
+        "把花盆移到陽臺欄杆邊",
+        "準備手電筒和飲用水",
+        "趁風雨前到海邊看浪"
+      ],
+      "answer": 2,
+      "explanation": "颱風可能造成停電和停水，先準備手電筒和飲用水比較安心。花盆要搬進屋裡，放在欄杆邊容易被吹落砸到人。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-036（我居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-037",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "家附近開始淹水時，應該往哪裡避難？",
+      "choices": [
+        "河邊",
+        "低窪的地方",
+        "地下室",
+        "地勢較高的地方"
+      ],
+      "answer": 3,
+      "explanation": "水會往低的地方流，所以要往地勢高的地方或樓上避難。地下室進水很快，門又可能打不開，非常危險。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-037（我居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-038",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "臺南沿海有很多虱目魚塭，虱目魚很怕冷。寒流來襲前，養殖戶最常做的準備是什麼？",
+      "choices": [
+        "加深池水或搭棚保溫",
+        "打開水車讓水變涼",
+        "多餵飼料讓魚游快",
+        "把池水抽乾讓魚休息"
+      ],
+      "answer": 0,
+      "explanation": "水比較深時，底層的水溫下降得慢；搭棚可以擋住冷風。這樣虱目魚比較不會凍傷，養殖戶的損失也能減少。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-038（健康成長的快樂童年）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-041",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "里民想找地點蓋老人活動中心，希望不怕淹水，長輩也能搭公車方便到達。四塊空地的情形：甲地地勢低、旁邊有公車站；乙地地勢高、旁邊有公車站；丙地地勢高、離公車站很遠；丁地地勢低、離公車站很遠。哪一塊最適合？",
+      "choices": [
+        "甲地",
+        "丙地",
+        "乙地",
+        "丁地"
+      ],
+      "answer": 2,
+      "explanation": "要不怕淹水，就要選地勢高的地方；要方便到達，就要靠近公車站。乙地兩個條件都有，丙地雖然高，但離公車站太遠。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-041（我們居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-042",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "某鄉村以前大多是稻田，後來蓋了工廠和住宅，人口變多。下列哪一個最可能是隨之出現的改變？",
+      "choices": [
+        "學校和商店增加",
+        "稻米產量增加",
+        "交通變得不方便",
+        "河川水質變得更乾淨"
+      ],
+      "answer": 0,
+      "explanation": "搬來的人變多，上學和買東西的需要也會變多，所以學校和商店增加。稻田變少了，稻米產量不太可能增加。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-042（生活與工作的轉變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ca-II-1",
+        "Ca-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-043",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "班會進行時，排在「臨時動議」前一項的，通常是哪一項？",
+      "choices": [
+        "宣布散會",
+        "老師講評",
+        "提案討論",
+        "宣布開會"
+      ],
+      "answer": 2,
+      "explanation": "開會通常先討論事先排好的提案，再問大家有沒有臨時動議。老師講評和宣布散會，都排在臨時動議後面。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-043（校園規範和班級自治）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-044",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "同款鉛筆一支賣12元，一盒10支賣100元。小明需要10支，怎麼買比較省錢？",
+      "choices": [
+        "買一盒，省2元",
+        "一支一支買，省20元",
+        "買一盒，省20元",
+        "兩種買法花的錢一樣"
+      ],
+      "answer": 2,
+      "explanation": "一支一支買要 12 × 10 = 120 元，買一盒只要 100 元，120 − 100 = 20，所以買一盒可以省 20 元。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-044（消費與選擇）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-045",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小美想買一枝筆。甲文具店一枝 25 元；乙文具店買兩枝算 45 元。小美只需要一枝，下列哪一個想法最合理？",
+      "choices": [
+        "乙店賣得多，一定比較好",
+        "在甲店買一枝，夠用就好",
+        "在乙店買兩枝，比較划算",
+        "哪一家貴就買哪一家"
+      ],
+      "answer": 1,
+      "explanation": "只需要一枝時，在甲店花 25 元就夠了。乙店平均一枝雖然比較便宜，卻要付 45 元，還多了一枝用不到的筆。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-045（消費與選擇）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-046",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小華有 100 元零用錢，想買 60 元的故事書和 55 元的模型。下列哪一個做法最合理？",
+      "choices": [
+        "拿家裡的錢，把不夠的補上",
+        "向同學借錢，兩樣都買",
+        "先買一樣，另一樣存錢再買",
+        "兩樣都買，晚餐不吃了"
+      ],
+      "answer": 2,
+      "explanation": "兩樣一共要 115 元，超過 100 元。先買比較想要的一樣，另一樣等存夠錢再買，就不用借錢，也不會餓肚子。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-046（儲蓄與消費）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-1",
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-047",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "麵包店裡，師傅負責做麵包，店員負責結帳，外送員負責送到客人家。這最能說明什麼？",
+      "choices": [
+        "每個人都要會做所有工作",
+        "店員的工作比師傅重要",
+        "分工合作讓工作更有效率",
+        "外送員不算麵包店的人"
+      ],
+      "answer": 2,
+      "explanation": "每個人專心做自己負責的工作，做起來又快又熟練。師傅、店員和外送員互相配合，客人才能順利吃到麵包。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-047（生活中的各行各業）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-048",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "以前農夫用牛犁田，現在大多改用耕耘機。這種改變最主要帶來什麼影響？",
+      "choices": [
+        "農夫需要養更多頭牛",
+        "耕田變快，需要的人力變少",
+        "稻田從此不必再灌溉",
+        "每一塊農田的面積都變大了"
+      ],
+      "answer": 1,
+      "explanation": "耕耘機力氣大、速度快，一個人就能耕好大片田地。機器改變的是耕田的方法，稻子還是需要灌溉。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-048（生活與工作的轉變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-049",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "「水井」「大埤」「溪口」這類地名，大多和當地的什麼有關？",
+      "choices": [
+        "當地出產的礦物",
+        "水源或河流等環境",
+        "外國人蓋的建築",
+        "早期的軍隊駐紮"
+      ],
+      "answer": 1,
+      "explanation": "「埤」是儲水的池塘，「溪口」是溪流的出口，「水井」是取水的地方。這些地名都和水有關，看得出當地的環境。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-049（家鄉的地名與故事）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-050",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "班上討論校外教學的地點，小明想去科學館，小美想去動物園。下列哪一個想法最正確？",
+      "choices": [
+        "意見不同就代表有人想錯了",
+        "想法不同很正常，可說理由再表決",
+        "聲音比較大的人意見比較對",
+        "意見不同時，就都不要去校外教學"
+      ],
+      "answer": 1,
+      "explanation": "每個人喜歡的東西本來就不一樣，沒有誰對誰錯。說出理由、聽聽別人的想法再表決，就能做出決定。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-050（班級與我）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ba-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-051",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "班上有一位坐輪椅的同學。下列哪一個做法最能表現尊重？",
+      "choices": [
+        "先問他要不要幫忙，再協助",
+        "不管他想不想，全都幫他做",
+        "分組時避免和他同一組",
+        "一直盯著他的輪椅看"
+      ],
+      "answer": 0,
+      "explanation": "他可能自己做得到，也可能需要幫忙，先問一聲才知道。不問就全都幫他做，雖然是好意，卻沒有尊重他的想法。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-051（與人共好）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-052",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "小華的日記被同學偷看，還被念給全班聽。這件事侵犯了小華的哪一種權利？",
+      "choices": [
+        "生存權",
+        "學習權",
+        "財產權",
+        "隱私權"
+      ],
+      "answer": 3,
+      "explanation": "日記寫的是自己的心事，沒有經過同意就不能偷看或說出去，這是隱私權。財產權保護的則是自己擁有的東西。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-052（健康成長的快樂童年）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-053",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "小美的同學說，常常被家裡的大人關在門外、不給飯吃。小美最適合怎麼做？",
+      "choices": [
+        "在班上大聲說出這件事",
+        "告訴老師或輔導老師",
+        "叫同學自己忍耐一下",
+        "叫同學乾脆離家出走"
+      ],
+      "answer": 1,
+      "explanation": "這可能是兒童受到虐待，需要大人盡快幫忙。告訴老師或輔導老師，也可以打 113 保護專線；到處說會讓同學更難過。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-053（健康成長的快樂童年）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-054",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "小安家有爸爸和小安；小美家有外公、媽媽和小美；小華家有爸爸、媽媽、兩個哥哥和小華。關於這三個家庭，下列哪一個說法正確？",
+      "choices": [
+        "小華家人最多，最幸福",
+        "小美家沒有爸爸，不完整",
+        "小安家只有兩人，不算家庭",
+        "組成不同，都是一個家"
+      ],
+      "answer": 3,
+      "explanation": "每個家的人數和成員都不一樣，只要互相照顧，就是一個家。人多不代表比較幸福，人少也不代表不完整。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-054（我的家庭）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-055",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "住在離島蘭嶼的居民，要到臺灣本島的大醫院看病，最常需要搭乘哪一種交通工具？",
+      "choices": [
+        "船或飛機",
+        "高速鐵路",
+        "捷運列車",
+        "臺鐵火車"
+      ],
+      "answer": 0,
+      "explanation": "蘭嶼是海上的島嶼，和臺灣本島之間隔著海，要搭船或飛機才能往返。高鐵、捷運和火車都沒有通到蘭嶼。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-055（多元的生活空間）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bb-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-056",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "阿嬤到便利商店繳水費，店員收款後把錢轉給自來水公司，自來水公司再派人維修水管、供應乾淨的水。這個過程最能說明什麼？",
+      "choices": [
+        "繳水費只能到自來水公司辦理",
+        "便利商店負責製造乾淨的自來水",
+        "各行業分工合作，滿足生活需要",
+        "店員收了錢就不必再交給別人"
+      ],
+      "answer": 2,
+      "explanation": "便利商店幫忙收錢，自來水公司負責供水和維修，大家各做一部分，阿嬤就能方便地用水，這就是分工合作。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-056（生活中的互動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-057",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小華週末只有兩小時空閒，可以去練球，也可以去看電影，但只能選一個。下列哪一個說法正確？",
+      "choices": [
+        "時間不夠，乾脆什麼都別做",
+        "兩件事都能完整做完",
+        "選了一個，就要放棄另一個",
+        "讓別人決定就不用選"
+      ],
+      "answer": 2,
+      "explanation": "時間有限，選了練球就不能看電影，選了看電影就不能練球。所以要先想想，哪一件對自己比較重要。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-057（消費與選擇）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-058",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小明把零用錢分成「儲蓄」「消費」「分享」三個存錢筒。「分享」筒裡的錢，最適合用來做什麼？",
+      "choices": [
+        "買自己想要的玩具",
+        "捐給需要幫助的人",
+        "存起來買腳踏車",
+        "買每天要吃的早餐"
+      ],
+      "answer": 1,
+      "explanation": "「分享」就是把自己的東西分給別人，所以適合捐給需要幫助的人。存起來買腳踏車，應該用「儲蓄」筒裡的錢。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-058（儲蓄與消費）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-059",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "社區有位阿伯每天清晨在公園放很大聲的音樂跳舞，吵醒了附近的住戶。下列哪一個做法最好？",
+      "choices": [
+        "雙方溝通，約定音量和時間",
+        "住戶也放音樂吵回去",
+        "直接報警把阿伯抓走",
+        "住戶只好忍耐，不要說出來"
+      ],
+      "answer": 0,
+      "explanation": "公園是大家共用的，阿伯可以運動，住戶也需要休息。先好好溝通、約定音量和時間，兩邊都能得到照顧。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-059（生活中的互動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ba-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-060",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "某地為了發展觀光，在山坡上蓋了許多民宿和道路。下列哪一個是可能帶來的環境問題？",
+      "choices": [
+        "空氣乾燥，容易起火",
+        "海水倒灌，沿岸淹水",
+        "地層下陷，房屋傾斜",
+        "水土流失，容易坍方"
+      ],
+      "answer": 3,
+      "explanation": "蓋民宿和道路會砍掉山坡上的樹木，泥土少了樹根抓住，下大雨時就容易坍方。海水倒灌則發生在海邊。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-060（我居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-061",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "社區裡有一座清代留下的石橋，旁邊的石碑記載當年居民出錢出力蓋橋。這座石橋最能讓我們了解什麼？",
+      "choices": [
+        "清代官府出錢修建石橋",
+        "以前這裡的河比現在寬",
+        "石橋是當地最早的建築",
+        "以前居民合作改善交通"
+      ],
+      "answer": 3,
+      "explanation": "石碑寫著居民出錢又出力，可見以前的人會一起合作，讓過河更方便。出錢蓋橋的是居民，不是官府。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-061（地名的由來與地方的故事）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-062",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "班上調查 30 位同學最想增加的班級活動：說故事 12 人、桌遊 9 人、種菜 6 人、摺紙 3 人。老師說這學期先辦最多人選的，下學期再辦第二多的。下學期會辦哪一項？",
+      "choices": [
+        "桌遊",
+        "種菜",
+        "說故事",
+        "摺紙"
+      ],
+      "answer": 0,
+      "explanation": "把人數從多到少排：說故事 12 人、桌遊 9 人、種菜 6 人、摺紙 3 人。這學期辦說故事，下學期就輪到桌遊。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-062（打造更美好的班級）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-063",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "某鎮冬天常吹東北季風（風從東北方吹來）。鎮上有一座會排放煙味的工廠，位在鎮中心的東北邊。鎮上要選地蓋幼兒園，下列四個地點中，冬天最容易聞到工廠煙味的是哪一個？",
+      "choices": [
+        "工廠的東北邊",
+        "鎮中心的西南邊",
+        "鎮中心的北邊",
+        "鎮中心的東南邊"
+      ],
+      "answer": 1,
+      "explanation": "風從東北方吹來，會把煙味往西南方吹。工廠在鎮中心的東北邊，煙味會先吹過鎮中心，再到鎮中心的西南邊。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-063（我們居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-064",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "同一款筆記本，甲店一本 30 元，買 3 本送 1 本；乙店一本 25 元。小美需要 4 本，到哪一家買比較省？省多少元？",
+      "choices": [
+        "甲店，省 10 元",
+        "乙店，省 10 元",
+        "甲店，省 30 元",
+        "兩家價錢一樣"
+      ],
+      "answer": 0,
+      "explanation": "甲店買 3 本送 1 本，付 90 元就有 4 本；乙店買 4 本要 100 元。100 − 90 = 10，所以甲店省 10 元。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-064（消費與選擇）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-065",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小華有 300 元，列出想買的東西：運動鞋已破洞要換（250 元）、新出的卡牌（120 元）、喜歡的漫畫（80 元）。下列哪一個選擇最合理？",
+      "choices": [
+        "只買漫畫，其他的錢全存起來",
+        "先買卡牌和漫畫，鞋子再說",
+        "三樣都買，不夠向朋友借錢",
+        "先買運動鞋，剩下的錢存起來"
+      ],
+      "answer": 3,
+      "explanation": "鞋子破洞會影響走路和安全，是最需要的東西，所以先買。買完還剩 50 元，可以存起來，以後再買想要的東西。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-065（儲蓄與消費）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-1",
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-066",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "班級公約規定：「出席人數一半以上贊成，提案才通過。」班會出席 26 人，表決「下課開放借球」：贊成 15 人、反對 8 人、棄權 3 人。結果如何？",
+      "choices": [
+        "通過，贊成超過出席的一半",
+        "不通過，因為有人反對",
+        "不通過，棄權的人要算成反對",
+        "要重新投到全班都同意"
+      ],
+      "answer": 0,
+      "explanation": "出席 26 人的一半是 13 人，贊成的有 15 人，已經超過一半，所以通過。棄權是不表示意見，不能算成反對。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-066（校園規範和班級自治）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-067",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "小美是今天的值日生，放學要留下來關窗戶，可是媽媽已在校門口等她去上才藝課。下列哪一個做法最好？",
+      "choices": [
+        "直接離開，工作明天再補",
+        "請媽媽稍等，做完工作再走",
+        "請同學代做，但不告訴老師",
+        "跟媽媽說今天不去上課了"
+      ],
+      "answer": 1,
+      "explanation": "值日生的工作是自己的責任，請媽媽稍等一下，兩件事都能完成。如果請同學代做，也應該先讓老師知道。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-067（班級與我）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-068",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "阿公年輕時在村裡的碾米廠工作。後來村裡的年輕人搬到都市，稻田越來越少，碾米廠也關門了。碾米廠關門，最主要的原因是什麼？",
+      "choices": [
+        "政府規定不能開碾米廠",
+        "年輕人比較喜歡吃麵食",
+        "阿公年紀大了，不想再工作",
+        "稻田變少，要碾的米變少了"
+      ],
+      "answer": 3,
+      "explanation": "碾米廠要有稻穀才有工作。稻田越來越少，送來碾的稻穀也變少，生意做不下去就關門了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-068（生活與工作的轉變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cc-II-1",
+        "Ca-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-069",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "班級網路留言板讓同學發表意見。小明在上面取笑同學的外表，還說：「這是我的言論自由。」下列哪一個看法最正確？",
+      "choices": [
+        "表達意見也要尊重，不能傷人",
+        "言論自由就是想說什麼都可以",
+        "只要不寫真名就沒關係",
+        "留言板是老師的，與他無關"
+      ],
+      "answer": 0,
+      "explanation": "每個人都可以說出想法，但取笑別人的外表會讓人受傷。在網路上不寫真名，也一樣要為自己說的話負責。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-069（與人共好）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-070",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "某條河邊的工廠變多以後，村民發現河裡的魚變少了，靠抓魚賺錢的收入也減少。下列哪一個推論最合理？",
+      "choices": [
+        "河水變多，所以魚變少",
+        "工廠廢水可能汙染了河川",
+        "村民抓魚的技術變差了",
+        "魚自己游到大海去旅行了"
+      ],
+      "answer": 1,
+      "explanation": "工廠變多以後魚就變少，很可能是廢水流進河裡，讓魚活不下去。想確定原因，還可以請人檢查河水的品質。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-070（我居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-071",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "甲村靠海，風大、土地含鹽分高；乙村在山坡上，早晚溫差大、常有雲霧。下列哪一種安排，最符合兩村的自然環境？",
+      "choices": [
+        "甲村養殖虱目魚，乙村種茶",
+        "甲村種高山蔬菜，乙村養蚵",
+        "甲村種茶，乙村養殖虱目魚",
+        "甲村種水稻，乙村曬鹽"
+      ],
+      "answer": 0,
+      "explanation": "甲村的土地含鹽分高，不容易種作物，適合養殖虱目魚；乙村常有雲霧，早晚溫差大，適合茶樹生長。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-071（我們居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-072",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "甲地有很多田地和三合院，乙地有很多高樓和百貨公司。小明說：「甲地的人一定都是農夫。」這個說法哪裡不對？",
+      "choices": [
+        "有田地不代表人人務農",
+        "甲地其實沒有任何田地",
+        "乙地的人才是農夫",
+        "三合院裡不能住人"
+      ],
+      "answer": 0,
+      "explanation": "住在田地多的地方，也可能是老師、店員或司機。只看到田地和三合院，不能就說每個人都是農夫。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-072（多元的生活空間）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bb-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-073",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "討論運動會班服顏色。甲說：「紅色看起來有精神。」乙說：「上次運動會已經穿過紅色了。」丙說：「藍色最好看。」哪一個理由是根據「事實」說的？",
+      "choices": [
+        "丙的理由",
+        "乙的理由",
+        "甲的理由",
+        "甲和丙的理由"
+      ],
+      "answer": 1,
+      "explanation": "「上次運動會穿過紅色」可以用照片查出是不是真的，所以是事實。「有精神」和「最好看」是個人的感覺，每個人想的不一樣。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-073（校園規範和班級自治）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ba-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-074",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "某社區三年前和今年的調查：便利商店 2 家→5 家；托兒所 3 所→1 所；長青活動中心 1 處→3 處；國小學生 600 人→420 人。下列哪一個推論最合理？",
+      "choices": [
+        "學生變少，因為學校變遠",
+        "兒童變少，老年人口增加",
+        "托兒所變少，家長都不上班",
+        "商店變多，人口快速增加"
+      ],
+      "answer": 1,
+      "explanation": "托兒所和國小學生都變少，可見兒童變少；長青活動中心變多，可見老年人口增加。商店變多，不代表人口一定變多。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-074（生活與工作的轉變）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ca-II-1",
+        "Ca-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-075",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小華週六下午有 3 小時、零用錢 200 元。可以選：甲、看電影（2 小時，150 元）；乙、和家人爬山（3 小時，免費）；丙、參加桌遊社（1 小時，50 元）；丁、去游泳（2 小時半，100 元）。他想做兩件事，下列哪一組做得到？",
+      "choices": [
+        "乙和丙",
+        "甲和丁",
+        "甲和丙",
+        "丙和丁"
+      ],
+      "answer": 2,
+      "explanation": "看電影和桌遊社一共 2 + 1 = 3 小時，150 + 50 = 200 元，剛剛好。桌遊社加游泳要 3 小時半，時間不夠。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-075（消費與選擇）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-076",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "班級公約：「出席人數超過全班一半才能開會；提案要出席人數超過一半贊成才通過。」全班 30 人，今天 14 人去比賽請假。表決教室布置主題：海洋 9 票、太空 5 票、棄權 2 人。下列哪一個說法正確？",
+      "choices": [
+        "不能開會，出席人數不足",
+        "能開會，但要重新投票",
+        "能開會，但海洋票數不足",
+        "能開會，海洋主題通過"
+      ],
+      "answer": 3,
+      "explanation": "全班 30 人，出席 16 人，超過一半，可以開會。16 人的一半是 8 人，海洋有 9 票，超過一半，所以通過。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-076（校園規範和班級自治）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-077",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "甲、山坡上的大樹被砍掉，改種根很淺的作物；乙、下大雨時，泥沙被沖進河裡；丙、河床慢慢變高，河水容易溢出來；丁、下游的農田常常淹水。這四件事最合理的因果順序是哪一個？",
+      "choices": [
+        "甲→丙→乙→丁",
+        "丁→丙→乙→甲",
+        "甲→乙→丙→丁",
+        "乙→甲→丙→丁"
+      ],
+      "answer": 2,
+      "explanation": "大樹被砍掉後，泥土抓不牢，大雨把泥沙沖進河裡，河床越積越高，河水容易溢出來，下游的農田就淹水了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-077（我居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-078",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小美想知道社區「竹圍」這個地名的由來，找到三份資料：甲、阿公說以前村子四周種滿刺竹防盜；乙、區公所網站寫著清代居民種竹子圍住聚落；丙、網路上有人留言說，這裡以前出產很多竹筍。下列哪一個判斷最合理？",
+      "choices": [
+        "丙是網路資料，最新所以最可信",
+        "三份說法不一，地名無從得知",
+        "阿公年紀最大，說的最準確",
+        "甲乙說法相同，較可能是種竹圍村"
+      ],
+      "answer": 3,
+      "explanation": "阿公和區公所網站都說村子四周種了竹子，兩份資料可以互相證明。網路留言不知道是誰寫的，比較難確定對不對。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-078（地名的由來與地方的故事）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-II-1",
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-079",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "社區地圖說明：一條河從東邊的山流向西邊的海；學校在河的北岸；工廠在學校東邊的河段旁；自來水廠的取水口在學校西邊的河段。如果工廠把廢水排進河裡，最可能影響哪裡的水？",
+      "choices": [
+        "工廠東邊山上的水源",
+        "學校西邊的自來水取水口",
+        "比工廠更上游的田地",
+        "河流最上游的山泉"
+      ],
+      "answer": 1,
+      "explanation": "河水從東邊流向西邊，工廠的廢水會跟著往西流，所以影響西邊的取水口。上游的水還沒流過工廠，不會受到影響。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-079（我居住的地方）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-080",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "菜販每天清早到果菜市場批貨，中午把菜賣給餐廳老闆，晚上餐廳把菜煮好賣給客人。如果果菜市場因為颱風休市三天，最先受到影響的是誰？",
+      "choices": [
+        "農夫的菜長不出來",
+        "客人吃不到任何東西",
+        "餐廳老闆不能營業",
+        "菜販批不到新鮮的菜"
+      ],
+      "answer": 3,
+      "explanation": "菜販每天都要到果菜市場批貨，市場一休市，菜販就馬上沒有菜可以賣。餐廳和客人要晚一點才會受到影響。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-080（生活中的各行各業）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hub-081",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小美想買一本 360 元的故事書。她每週有 100 元零用錢，每週固定花 40 元買早餐，其餘全部存起來。她最少要存幾週才能買到？",
+      "choices": [
+        "6 週",
+        "4 週",
+        "3 週",
+        "9 週"
+      ],
+      "answer": 0,
+      "explanation": "每週可以存 100 − 40 = 60 元，360 ÷ 60 = 6，所以要存 6 週。別忘了先扣掉買早餐的錢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-081（儲蓄與消費）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hub-082",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "小安家有爸爸、媽媽和小安；小美家有奶奶、爸爸、媽媽、叔叔、小美和堂弟；小華家有媽媽和小華。下列哪一個說法正確？",
+      "choices": [
+        "三個家庭的組成方式相同",
+        "小安家是成員最多的家庭",
+        "小美家是三代同堂的家庭",
+        "小華家人少，不算一個家庭"
+      ],
+      "answer": 2,
+      "explanation": "小美家有奶奶、爸爸媽媽和叔叔、小美和堂弟，一共三代人，所以是三代同堂。人數最多的也是小美家。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c so3-082（我的家庭）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-2"
+      ]
+    }
+  ]
+}

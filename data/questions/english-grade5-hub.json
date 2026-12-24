@@ -1,0 +1,1996 @@
+{
+  "subject": "english",
+  "grade": 5,
+  "questions": [
+    {
+      "id": "english-g5-hub-001",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "The first month of the year is ___.",
+      "choices": [
+        "June",
+        "July",
+        "February",
+        "January"
+      ],
+      "answer": 3,
+      "explanation": "first month 是「第一個月」，一年的第一個月是 January（一月）。February 是二月；June 和 July 是六月和七月。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-001（月份）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-002",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "「十二月」的英文是？",
+      "choices": [
+        "November",
+        "October",
+        "December",
+        "September"
+      ],
+      "answer": 2,
+      "explanation": "December 是十二月，聖誕節就在這個月。September（九月）、October（十月）、November（十一月）字尾也是 ber，要看開頭分辨。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-002（月份）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-003",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "「八月」的英文是？",
+      "choices": [
+        "August",
+        "October",
+        "April",
+        "March"
+      ],
+      "answer": 0,
+      "explanation": "August 是八月。April（四月）也是 A 開頭，容易弄混；October 是十月，March 是三月。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-003（月份）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-004",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "「第三」的英文是？",
+      "choices": [
+        "thirteenth",
+        "three",
+        "thirty",
+        "third"
+      ],
+      "answer": 3,
+      "explanation": "「第三」是 third，拼法很特別，不是在 three 後面直接加 th。thirteenth 是「第十三」，thirty 是「三十」。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-004（序數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-005",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "My birthday is on May ___.（5日）",
+      "choices": [
+        "fifth",
+        "five",
+        "fiveth",
+        "fifteen"
+      ],
+      "answer": 0,
+      "explanation": "日期要用序數，5 日是 fifth。five 變成序數時要把 ve 改成 f 再加 th，所以沒有 fiveth 這種拼法。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-005（日期與序數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-006",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "在醫院幫病人看病的人是？",
+      "choices": [
+        "doctor",
+        "cook",
+        "farmer",
+        "driver"
+      ],
+      "answer": 0,
+      "explanation": "doctor 是醫生，在醫院幫病人看病。cook 是廚師，farmer 是農夫，driver 是司機。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-006（職業）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-007",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: What does your mother do?  B: ___",
+      "choices": [
+        "She's fine.",
+        "She's forty.",
+        "She's a nurse.",
+        "She likes nurses."
+      ],
+      "answer": 2,
+      "explanation": "What does your mother do? 是問媽媽的職業，nurse（護理師）才是職業。She's fine. 是說她很好，回答的是近況。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-007（職業 What does…do?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-008",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "「郵局」的英文是？",
+      "choices": [
+        "police station",
+        "post office",
+        "bookstore",
+        "hospital"
+      ],
+      "answer": 1,
+      "explanation": "郵局是 post office，post 有「郵件」的意思。police station 是警察局，bookstore 是書店，hospital 是醫院。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-008（地點）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-009",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "想買書，要去哪裡？",
+      "choices": [
+        "zoo",
+        "bookstore",
+        "hospital",
+        "park"
+      ],
+      "answer": 1,
+      "explanation": "bookstore 由 book（書）和 store（商店）組成，就是書店。zoo 是動物園，hospital 是醫院，park 是公園。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-009（地點）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-010",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Look! The boy ___ basketball.",
+      "choices": [
+        "plays",
+        "play",
+        "is playing",
+        "are playing"
+      ],
+      "answer": 2,
+      "explanation": "Look!（你看！）表示動作正在發生，要用現在進行式。The boy 是一個人，用 is，所以是 is playing；are 要配兩個以上的人。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-010（現在進行式）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-011",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: What are you doing?  B: ___",
+      "choices": [
+        "I'm reading a book.",
+        "I read a book.",
+        "I'm read a book.",
+        "I reading a book."
+      ],
+      "answer": 0,
+      "explanation": "問句問「你正在做什麼？」，要用 I'm 加上動詞 ing 回答。I reading a book. 少了 am，I read a book. 則不是現在進行式。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-011（現在進行式）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-012",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "They ___ singing now.",
+      "choices": [
+        "is",
+        "am",
+        "are",
+        "was"
+      ],
+      "answer": 2,
+      "explanation": "now（現在）表示正在進行，They（他們）要配 are，合起來是 are singing。is 配他、她、它，am 只配 I。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-012（現在進行式）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-013",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "There ___ two cats on the bed.",
+      "choices": [
+        "is",
+        "am",
+        "has",
+        "are"
+      ],
+      "answer": 3,
+      "explanation": "「有兩隻貓」是 two cats，超過一隻，要用 There are。只有一隻時才用 There is；表示某處有東西，不用 has。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-013（There is/are）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-014",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "選出正確的句子（我家附近有一座公園）：",
+      "choices": [
+        "There is a park near my home.",
+        "There are a park near my home.",
+        "There is two parks near my home.",
+        "There are park near my home."
+      ],
+      "answer": 0,
+      "explanation": "a park 是「一座公園」，單數要用 There is。There are 後面要接複數，例如 There are two parks。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-014（There is/are）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-015",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "___ are my shoes.（這些）",
+      "choices": [
+        "That",
+        "This",
+        "These",
+        "It"
+      ],
+      "answer": 2,
+      "explanation": "「這些」是 These，後面的 are 和 shoes 也都是複數。This 是「這個」，只能配單數和 is。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-015（指示代名詞 these/those）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-016",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "Look at ___ bird in the tree.（那隻）",
+      "choices": [
+        "those",
+        "that",
+        "this",
+        "these"
+      ],
+      "answer": 1,
+      "explanation": "「那隻」鳥在樹上，離得比較遠，而且只有一隻，用 that。those 是「那些」，後面要接複數的 birds。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-016（指示代名詞 this/that）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-017",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Is that your cap?  B: ___",
+      "choices": [
+        "Yes, it is.",
+        "No, it is.",
+        "Yes, they are.",
+        "Yes, I am."
+      ],
+      "answer": 0,
+      "explanation": "問 Is that…? 時，回答用 it 代替那頂帽子，說 Yes, it is. No 後面要接 it isn't，所以 No, it is. 前後矛盾。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-017（Is that…? 簡答）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-018",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪個字的母音和 bike 一樣（i_e）？",
+      "choices": [
+        "fish",
+        "five",
+        "sit",
+        "big"
+      ],
+      "answer": 1,
+      "explanation": "five（五）和 bike 都是 i_e 的拼法，字尾的 e 不發音，i 唸成字母 I 的名稱音。fish、sit、big 都是短母音 i。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-018（長母音 i_e）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-hub-019",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪個字的 ow 和 cow 的音一樣？",
+      "choices": [
+        "snow",
+        "slow",
+        "how",
+        "yellow"
+      ],
+      "answer": 2,
+      "explanation": "how 和 cow 的 ow 都唸成像「ㄠ」的音。snow、slow、yellow 的 ow 則唸成字母 O 的名稱音。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-019（字母組合 ow）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-hub-020",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪個字的母音和 tree 一樣？",
+      "choices": [
+        "ship",
+        "bed",
+        "sheep",
+        "bag"
+      ],
+      "answer": 2,
+      "explanation": "sheep（綿羊）和 tree 都有 ee，唸成長長的字母 E 的音。ship（船）是短母音 i，唸得比較短，最容易和 sheep 弄混。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-020（長母音 ee）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-hub-021",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: Does she like tea?  B: ___（是的）",
+      "choices": [
+        "Yes, she is.",
+        "Yes, she does.",
+        "Yes, she do.",
+        "No, she doesn't."
+      ],
+      "answer": 1,
+      "explanation": "問句用 Does 開頭，回答就用 does：Yes, she does. 主詞是 she，不能用 do；用 is 回答的是 Is she…? 的問句。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-021（Does she like…? 簡答）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-022",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "___ he like cola?",
+      "choices": [
+        "Are",
+        "Do",
+        "Is",
+        "Does"
+      ],
+      "answer": 3,
+      "explanation": "主詞是 he，後面有動詞 like，問句要用 Does 開頭。Do 是配 I、you、we、they；Is 不能和原形動詞 like 一起用。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-022（第三人稱單數 Does…?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-023",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "「He like milk.」的正確寫法是？",
+      "choices": [
+        "He is like milk.",
+        "He liking milk.",
+        "He like milks.",
+        "He likes milk."
+      ],
+      "answer": 3,
+      "explanation": "主詞是 He（他），動詞 like 要加 s 變成 likes。milk（牛奶）不可數，不用加 s；like 前面也不能再加 is。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-023（第三人稱單數動詞）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-024",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "How many ___ (orange) do you need?",
+      "choices": [
+        "orange",
+        "an orange",
+        "oranges",
+        "orangees"
+      ],
+      "answer": 2,
+      "explanation": "How many（多少個）後面要接複數名詞，orange 直接加 s 就是 oranges。字尾已經有 e，不必再多加一個 e。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-024（How many…? 名詞複數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-025",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "A: How many books do you have?  B: ___（三本）",
+      "choices": [
+        "I have three book.",
+        "I am three books.",
+        "I have three books.",
+        "I has three books."
+      ],
+      "answer": 2,
+      "explanation": "「我有三本書」主詞 I 配 have，三本書是複數，book 要加 s。has 是配 he、she、it 用的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-025（How many…? 名詞複數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-026",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "Sunday 的下一天是？",
+      "choices": [
+        "Saturday",
+        "Friday",
+        "Tuesday",
+        "Monday"
+      ],
+      "answer": 3,
+      "explanation": "Sunday 是星期日，隔天是星期一 Monday。Saturday 是星期六，是星期日的前一天，不要把方向弄反。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-026（星期）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-027",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: What time do you go to bed?  B: ___（九點半）",
+      "choices": [
+        "I go to bed at nine thirty.",
+        "I go to bed at ten thirty.",
+        "I go to bed on nine thirty.",
+        "I go to bed at nine thirteen."
+      ],
+      "answer": 0,
+      "explanation": "九點半是 nine thirty，幾點幾分前面用 at，不用 on。thirteen 是 13，nine thirteen 變成九點十三分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-027（作息時間 What time do you…?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-028",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "「晴朗的」天氣，英文是？",
+      "choices": [
+        "sunny",
+        "rainy",
+        "windy",
+        "cloudy"
+      ],
+      "answer": 0,
+      "explanation": "sun 是太陽，sunny 就是「晴朗的」。rainy 是下雨的，windy 是風大的，cloudy 是多雲的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-028（天氣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-029",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "A: How's the weather today?  B: ___（下雨）",
+      "choices": [
+        "It's sunny.",
+        "It's snowy.",
+        "It's windy.",
+        "It's rainy."
+      ],
+      "answer": 3,
+      "explanation": "rain 是雨，rainy 就是「下雨的」。sunny 是晴朗的，snowy 是下雪的，windy 是風大的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-029（天氣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-030",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "「自然科」的英文是？",
+      "choices": [
+        "math",
+        "social studies",
+        "music",
+        "science"
+      ],
+      "answer": 3,
+      "explanation": "science 是自然科，也有「科學」的意思。math 是數學，social studies 是社會，music 是音樂。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-030（科目）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-031",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: What's his favorite subject?  B: ___（音樂）",
+      "choices": [
+        "His favorite subject is math.",
+        "Her favorite subject is music.",
+        "His favorite subject is music.",
+        "He favorite subject is music."
+      ],
+      "answer": 2,
+      "explanation": "音樂是 music，「他的」是 his，所以用 His favorite subject。Her 是「她的」；He 是「他」，不能放在名詞前表示「他的」。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-031（科目 favorite subject）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-032",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "I'm going ___ the bookstore.",
+      "choices": [
+        "at",
+        "to",
+        "on",
+        "in"
+      ],
+      "answer": 1,
+      "explanation": "「要去某個地方」是 going to 加上地點，I'm going to the bookstore. 就是「我要去書店」。at 是表示已經在那個地點。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-032（Where are you going?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-033",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Where are you going?  B: ___（圖書館）",
+      "choices": [
+        "I'm going to the bookstore.",
+        "I'm going to the park.",
+        "I'm going to the library.",
+        "I'm going at the library."
+      ],
+      "answer": 2,
+      "explanation": "圖書館是 library，要去某地用 going to，不用 going at。bookstore 是書店，賣書的地方，和圖書館不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-033（Where are you going?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-034",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "We can go there ___ foot.",
+      "choices": [
+        "in",
+        "on",
+        "at",
+        "by"
+      ],
+      "answer": 1,
+      "explanation": "「走路去」的固定說法是 on foot。搭公車、騎腳踏車才用 by，例如 by bus、by bike，走路是例外，要特別記住。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-034（交通方式）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-035",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "I go to school ___ bus.",
+      "choices": [
+        "in",
+        "with",
+        "at",
+        "by"
+      ],
+      "answer": 3,
+      "explanation": "搭乘交通工具用 by，後面直接接工具名稱，by bus 就是「搭公車」。走路比較特別，要說 on foot。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-035（交通方式）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-036",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "How much ___ the shoes?",
+      "choices": [
+        "is",
+        "are",
+        "does",
+        "do"
+      ],
+      "answer": 1,
+      "explanation": "shoes（鞋子）是複數，要用 are：How much are the shoes? 問單數的東西才用 is，例如 How much is the cap?",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-036（購物 How much is/are…?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-037",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "350 的英文是？",
+      "choices": [
+        "thirty-five",
+        "three hundred and fifty",
+        "three thousand and fifty",
+        "three hundred and fifteen"
+      ],
+      "answer": 1,
+      "explanation": "300 是 three hundred，50 是 fifty，合起來是 three hundred and fifty。fifteen 是 15，thousand 是「千」，都要看清楚。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-037（數字百位）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-038",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "This is ___ (Amy) bag.",
+      "choices": [
+        "Amy's",
+        "Amys'",
+        "Amys",
+        "Amy"
+      ],
+      "answer": 0,
+      "explanation": "表示「某人的」，在名字後面加 's，Amy's bag 就是「Amy 的包包」。Amys 少了那一撇，就不是「Amy 的」了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-038（所有格 's）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-039",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Whose shoes ___ they?",
+      "choices": [
+        "is",
+        "does",
+        "are",
+        "do"
+      ],
+      "answer": 2,
+      "explanation": "shoes 和 they 都是複數，要用 are：Whose shoes are they?（它們是誰的鞋子？）is 只配單數，例如 Whose cap is it?",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-039（Whose…?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-040",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "She is ___ (sleep).",
+      "choices": [
+        "sleepping",
+        "sleeps",
+        "sleep",
+        "sleeping"
+      ],
+      "answer": 3,
+      "explanation": "is 後面接動詞 ing，表示正在睡覺。sleep 有兩個 e，直接加 ing 就好，不用重複字尾的 p。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-040（現在進行式）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-041",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: What's wrong?  B: ___（牙痛）",
+      "choices": [
+        "I have a stomachache.",
+        "I have a headache.",
+        "I have a toothache.",
+        "I am a toothache."
+      ],
+      "answer": 2,
+      "explanation": "tooth 是牙齒，toothache 就是牙痛，生病不舒服用 have 來說。stomachache 是肚子痛，headache 是頭痛；I am 是「我是」，不能這樣用。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-041（身體不適 What's wrong?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-042",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "cake、rain、play 中的 a，都發什麼音？",
+      "choices": [
+        "和 car 的 ar 一樣",
+        "長母音 /e/（和字母 A 的名稱同音）",
+        "短母音 /æ/（和 cat 的 a 一樣）",
+        "和 ball 的 a 一樣"
+      ],
+      "answer": 1,
+      "explanation": "a_e、ai、ay 這三種拼法，都唸成字母 A 的名稱音。cat 的 a 才是短母音，後面沒有 e、i 或 y 來幫忙。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-042（長母音 a）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-hub-043",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "sheep、chair、ship 中，哪兩個字的開頭發音相同？",
+      "choices": [
+        "三個字都相同",
+        "sheep 和 chair",
+        "sheep 和 ship",
+        "chair 和 ship"
+      ],
+      "answer": 2,
+      "explanation": "sheep（綿羊）和 ship（船）開頭都是 sh，像輕聲說「噓」的音。chair（椅子）開頭是 ch，和 sh 不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-043（子音組合 sh/ch）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-hub-044",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Look! The children ___ in the pool.",
+      "choices": [
+        "is swimming",
+        "are swiming",
+        "are swimming",
+        "were swimming"
+      ],
+      "answer": 2,
+      "explanation": "children（孩子們）是複數，用 are；swim 加 ing 時要重複字尾的 m，寫成 swimming。Look! 表示現在正在發生，不用 were。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-044（現在進行式）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-045",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "Christmas is on December ___.（25日）",
+      "choices": [
+        "twenty-fifth",
+        "twenty-five",
+        "twentieth-fifth",
+        "twenty-fiveth"
+      ],
+      "answer": 0,
+      "explanation": "日期要用序數，25 日只把個位數 five 改成 fifth，前面的 twenty 不變，寫成 twenty-fifth。twenty-five 只是數字 25。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-045（日期與序數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "C-III-2",
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-046",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: How much are the socks?  B: ___（120元）",
+      "choices": [
+        "They're one hundred and twenty dollars.",
+        "It's one hundred and twenty dollars.",
+        "They're one hundred and twenty-two dollars.",
+        "They're one hundred and twenty dollar."
+      ],
+      "answer": 0,
+      "explanation": "socks（襪子）是複數，用 They're 回答；120 元超過一元，dollar 要加 s。It's 是用來回答單數的東西。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-046（購物 How much is/are…?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-047",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Amy has a fever. She can't go to school today. 根據短文，Amy 今天最可能在哪裡？",
+      "choices": [
+        "at school",
+        "at home",
+        "at the bookstore",
+        "at the park"
+      ],
+      "answer": 1,
+      "explanation": "fever 是發燒，文中又說 She can't go to school today.（她今天不能上學），所以最可能在家裡休息，也就是 at home。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-047（身體不適 What's wrong?、閱讀理解）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-048",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Amy 的課表：Monday — math, PE；Tuesday — English, music；Wednesday — science, PE。Which sentence is true?",
+      "choices": [
+        "Amy has PE on Tuesday.",
+        "Amy has science on Monday.",
+        "Amy has math on Wednesday.",
+        "Amy has music on Tuesday."
+      ],
+      "answer": 3,
+      "explanation": "課表上星期二是 English 和 music，所以星期二有音樂課。PE 在星期一和星期三，science 在星期三，math 在星期一。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-048（科目 favorite subject）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-049",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: How can we get to the night market?  B: ___",
+      "choices": [
+        "We can go on bike.",
+        "We can by bike go.",
+        "We go by a bike.",
+        "We can go by bike."
+      ],
+      "answer": 3,
+      "explanation": "說交通方式時，by 後面直接接工具，by bike 就是「騎腳踏車」，中間不加 a，而且要放在 go 的後面。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-049（交通方式）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-050",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Where are you going?  B: I'm going to the ___. I want to buy some bread.",
+      "choices": [
+        "hospital",
+        "bakery",
+        "post office",
+        "library"
+      ],
+      "answer": 1,
+      "explanation": "B 說 I want to buy some bread.（我想買一些麵包），所以要去 bakery（麵包店）。post office 是郵局，library 是圖書館。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-050（Where are you going?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-051",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: What's wrong?  B: I have a cold. 下列哪一個最可能是 B 的情況？",
+      "choices": [
+        "牙齒痛得厲害",
+        "腳踝扭傷了",
+        "肚子餓得難受",
+        "流鼻水又咳嗽"
+      ],
+      "answer": 3,
+      "explanation": "have a cold 是「感冒」，不是覺得冷，感冒常會流鼻水和咳嗽。牙痛是 have a toothache。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-051（身體不適 What's wrong?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-052",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Is this your pencil?  B: Yes, it's ___.",
+      "choices": [
+        "mine",
+        "yours",
+        "my",
+        "me"
+      ],
+      "answer": 0,
+      "explanation": "mine 是「我的東西」，等於 my pencil，後面不用再接名詞。my 後面一定要接名詞，例如 my pencil，不能單獨使用。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-052（Whose…?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-053",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "價目表：T-shirt 250 dollars；cap 180 dollars。A: How much is the cap?  B: ___",
+      "choices": [
+        "It's one hundred and eighty dollars.",
+        "It's one hundred and eighteen dollars.",
+        "They're one hundred and eighty dollars.",
+        "It's two hundred and fifty dollars."
+      ],
+      "answer": 0,
+      "explanation": "價目表上 cap（帽子）是 180 元，eighty 是 80，eighteen 是 18。只問一頂帽子，所以用 It's，不用 They're。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-053（購物 How much is/are…?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-054",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: Is your brother sleeping?  B: No, he isn't. He's ___ in the kitchen.",
+      "choices": [
+        "cooking",
+        "cook",
+        "sleeping",
+        "cooks"
+      ],
+      "answer": 0,
+      "explanation": "He's 是 He is，後面要接動詞 ing 表示正在做的事，在 kitchen（廚房）最合理的是 cooking。B 已經說他沒在睡覺，不能再填 sleeping。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-054（現在進行式）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-055",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "On this day, people plant trees and pick up trash. They want to keep our planet clean. What day is it?",
+      "choices": [
+        "Mother's Day",
+        "Teacher's Day",
+        "Earth Day",
+        "Moon Festival"
+      ],
+      "answer": 2,
+      "explanation": "文中說種樹、撿垃圾，還要 keep our planet clean（讓我們的星球保持乾淨），這是 Earth Day（世界地球日）的活動。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-055（節慶）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "C-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-056",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "We eat rice dumplings on this holiday. It comes in early summer. What holiday is it?",
+      "choices": [
+        "Moon Festival",
+        "Dragon Boat Festival",
+        "Lantern Festival",
+        "Chinese New Year"
+      ],
+      "answer": 1,
+      "explanation": "rice dumplings 是粽子，又在 early summer（初夏），所以是 Dragon Boat Festival（端午節）。Moon Festival 是中秋節，在秋天。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-056（節慶）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "C-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-057",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "There are three pens and a ruler on the desk. How many things are there on the desk?",
+      "choices": [
+        "Three.",
+        "Five.",
+        "One.",
+        "Four."
+      ],
+      "answer": 3,
+      "explanation": "three pens 是三支筆，a ruler 是一把尺，3 加 1 等於 4，所以是 Four。別漏算了那把尺。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-057（There is/are）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-058",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "Today is May thirty-first. Tomorrow is ___.",
+      "choices": [
+        "June first",
+        "June thirty-first",
+        "May thirty-second",
+        "May first"
+      ],
+      "answer": 0,
+      "explanation": "thirty-first 是 31 日，五月只有 31 天，隔天就是六月一日 June first，沒有 May thirty-second（五月三十二日）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-058（日期與序數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-059",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "圖書館門口的牌子寫著：OPEN 9:00 a.m.–5:00 p.m., CLOSED on Mondays. 下列哪一個時間可以進圖書館？",
+      "choices": [
+        "星期一上午十點",
+        "星期三晚上六點",
+        "星期二上午十點",
+        "星期五上午八點"
+      ],
+      "answer": 2,
+      "explanation": "牌子寫開放時間是早上九點到下午五點，CLOSED on Mondays 是星期一休館。星期二上午十點開著；晚上六點已關門，上午八點還沒開。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-059（校園標示）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-060",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "下列哪一個字的重音在第二個音節？",
+      "choices": [
+        "apple",
+        "banana",
+        "tiger",
+        "pencil"
+      ],
+      "answer": 1,
+      "explanation": "banana 唸成 ba-NA-na，第二個音節唸得最重。apple、tiger、pencil 的重音都在開頭的音節。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-060（重音）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-061",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "下列哪一句的標點符號用法正確？",
+      "choices": [
+        "Where are you going.",
+        "Where, are you going?",
+        "Where are you, going?",
+        "Where are you going?"
+      ],
+      "answer": 3,
+      "explanation": "Where（哪裡）開頭的是問句，句尾要用問號，中間不用逗號把句子切開。句號是用在敘述句的結尾。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-061（標點符號）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-hub-062",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "告示：School Sports Day — Day: Saturday; Time: 8:00 a.m.–12:00 p.m.; Place: the playground; Bring: water and a cap. 根據告示，下列何者「不」正確？",
+      "choices": [
+        "It is on Sunday.",
+        "Bring a cap.",
+        "It starts at eight.",
+        "It's on the playground."
+      ],
+      "answer": 0,
+      "explanation": "告示寫 Day: Saturday，運動會在星期六，不是 Sunday（星期日）。帶帽子、八點開始、在操場，告示上都有寫。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-062（校園標示）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-063",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Amy: I'm going to the park.  Ben: I'm going to the library.  Cathy: Me too.  Dan: I'm going to the park with Amy. 誰要去圖書館？",
+      "choices": [
+        "Ben and Cathy",
+        "Amy and Dan",
+        "Amy and Cathy",
+        "Ben and Dan"
+      ],
+      "answer": 0,
+      "explanation": "Ben 說要去 library（圖書館），Cathy 接著說 Me too.（我也是），所以她也去圖書館。Amy 和 Dan 要去的是公園。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-063（Where are you going?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-064",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Tom ___ dogs, but he ___ like cats.",
+      "choices": [
+        "like, don't",
+        "likes, doesn't",
+        "likes, don't",
+        "like, doesn't"
+      ],
+      "answer": 1,
+      "explanation": "Tom 是一個人，like 要加 s 變成 likes；否定用 doesn't，後面的 like 就維持原形。don't 是配 I、you、we、they。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-064（Does he like…?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-065",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "Ben: My birthday is one day after Christmas. When is Ben's birthday?",
+      "choices": [
+        "December 26th",
+        "December 24th",
+        "December 25th",
+        "January 1st"
+      ],
+      "answer": 0,
+      "explanation": "Christmas（聖誕節）是十二月二十五日，one day after 是「後一天」，所以是十二月二十六日。before 才是「之前」。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-065（日期與序數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "C-III-2",
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-066",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "breakfast : morning = dinner : ___",
+      "choices": [
+        "afternoon",
+        "evening",
+        "lunch",
+        "noon"
+      ],
+      "answer": 1,
+      "explanation": "breakfast（早餐）在 morning（早上）吃，dinner（晚餐）在 evening（晚上）吃。lunch 是午餐，不是時間。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-066（字詞類比）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-hub-067",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "doctor : hospital = teacher : ___",
+      "choices": [
+        "student",
+        "book",
+        "bookstore",
+        "school"
+      ],
+      "answer": 3,
+      "explanation": "doctor（醫生）在 hospital（醫院）工作，teacher（老師）在 school（學校）工作。這裡比的是人和工作地點，不是和 student（學生）的關係。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-067（字詞類比）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-hub-068",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Ben's bus leaves at seven fifty. He gets to school at eight fifteen. How long is the bus ride?",
+      "choices": [
+        "twenty-five minutes",
+        "thirty-five minutes",
+        "fifteen minutes",
+        "sixty-five minutes"
+      ],
+      "answer": 0,
+      "explanation": "公車 7:50 開，8:15 到。7:50 到 8:00 是 10 分鐘，再加 15 分鐘，一共是 twenty-five minutes（25 分鐘）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-068（作息時間 What time do you…?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-069",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: How much are the socks?  B: They're ninety dollars a pair.  A: I want two pairs. A 付了兩百元，可以找回多少元？",
+      "choices": [
+        "one hundred and ten dollars",
+        "twenty dollars",
+        "ninety dollars",
+        "one hundred and eighty dollars"
+      ],
+      "answer": 1,
+      "explanation": "a pair 是「一雙」，每雙 90 元，two pairs（兩雙）是 180 元，付 200 元要找回 20 元。110 元是只買一雙時找的錢。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-069（購物 How much is/are…?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-070",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "下列哪一組的兩個字，母音發音相同、拼法卻不同？",
+      "choices": [
+        "ship, sheep",
+        "rain, cake",
+        "cat, cake",
+        "bed, bee"
+      ],
+      "answer": 1,
+      "explanation": "rain 用 ai、cake 用 a_e，拼法不同，但都唸成字母 A 的名稱音。cat 和 cake 都有 a，發音卻不一樣，剛好相反。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-070（長母音 a）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1",
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-hub-071",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "把句子排成合理的順序：① He puts on his shoes. ② Ben wakes up. ③ He walks out of the door. ④ He gets out of bed.",
+      "choices": [
+        "④②①③",
+        "②①④③",
+        "②④③①",
+        "②④①③"
+      ],
+      "answer": 3,
+      "explanation": "先 wakes up（醒來），再 gets out of bed（下床），然後 puts on his shoes（穿鞋），最後走出門。人要先醒來才能下床。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-071（故事排序）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-072",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "Mom: Take your umbrella.  Ben: But it's sunny now.  Mom: The weather report says \"rainy in the afternoon.\" 媽媽為什麼要 Ben 帶傘？",
+      "choices": [
+        "現在正在下雨",
+        "下午可能會下雨",
+        "太陽很大要遮陽",
+        "傘要借給同學"
+      ],
+      "answer": 1,
+      "explanation": "媽媽說氣象報告是 rainy in the afternoon（下午有雨），所以要帶傘。Ben 說 it's sunny now，表示現在是晴天，還沒下雨。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-072（天氣）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-073",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "Amy 除了 Sunday 以外，每天都練鋼琴。Amy 兩個星期一共練幾天？",
+      "choices": [
+        "fourteen",
+        "six",
+        "twelve",
+        "thirteen"
+      ],
+      "answer": 2,
+      "explanation": "一星期有七天，扣掉 Sunday 剩六天，兩個星期就是 6 乘以 2，等於 12，也就是 twelve。six 只算了一個星期。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-073（星期）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-074",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "老師說：Please hand in your homework. 你要做什麼？",
+      "choices": [
+        "把作業帶回家",
+        "把作業拿出來寫",
+        "把作業交給老師",
+        "把作業借給同學"
+      ],
+      "answer": 2,
+      "explanation": "hand in 是「繳交」，homework 是「作業」，所以是把作業交給老師。hand 單獨看是「手」，合成 hand in 意思就不同了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-074（教室用語）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-075",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Can I borrow your eraser?  B: ___ Here you are.",
+      "choices": [
+        "Sure.",
+        "Thank you.",
+        "You're welcome.",
+        "Sorry."
+      ],
+      "answer": 0,
+      "explanation": "Can I borrow…? 是問能不能借，後面說 Here you are.（給你），表示願意借，所以先說 Sure.（當然）。Sorry. 是要拒絕時說的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-075（生活用語）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-076",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Hi, I'm Lily. I'm eleven. I like science. My favorite sport is baseball. 根據這段自我介紹，下列何者正確？",
+      "choices": [
+        "Lily 今年十二歲",
+        "Lily 喜歡自然科",
+        "Lily 最愛打籃球",
+        "Lily 最喜歡數學"
+      ],
+      "answer": 1,
+      "explanation": "文中說 I like science，science 就是自然科。她 eleven 是十一歲，最喜歡的運動是 baseball（棒球），不是籃球。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-076（自我介紹）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-1",
+        "Ae-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-hub-077",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "在臺灣，鄰居見面時常問：「吃飽了嗎？」(Have you eaten?) 這句話最主要的用意是什麼？",
+      "choices": [
+        "邀請對方一起吃飯",
+        "詢問對方吃了什麼",
+        "想知道對方餓不餓",
+        "打招呼並表示關心"
+      ],
+      "answer": 3,
+      "explanation": "這句話是臺灣人見面時的問候，和英文的 How are you? 很像，重點是表示關心，不是真的要知道你吃了什麼。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-077（招呼方式）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "C-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-078",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Wolf: Little pig, little pig, let me come in!  Pig: No, no! You can't come in! 這段短劇最可能出自哪一個故事？",
+      "choices": [
+        "Little Red Riding Hood",
+        "The Ugly Duckling",
+        "The Lion and the Mouse",
+        "The Three Little Pigs"
+      ],
+      "answer": 3,
+      "explanation": "大野狼要小豬開門讓牠進去，是 The Three Little Pigs（三隻小豬）的情節。Little Red Riding Hood（小紅帽）也有狼，但沒有小豬。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-078（故事與短劇）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-079",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "下列哪一個英文字裡，藏著一個表示數字的英文字？",
+      "choices": [
+        "money",
+        "Monday",
+        "mother",
+        "monkey"
+      ],
+      "answer": 0,
+      "explanation": "money（錢）去掉開頭的 m 和結尾的 y，中間就是 one（一）。monkey 裡 n 的後面是 k，拼不出 one。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-079（數字與字詞）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hub-080",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Bus timetable (to Sunny School): 7:10, 7:25, 7:40, 7:55. The ride takes twenty minutes. School starts at 8:10. Ben gets to the bus stop at 7:30. Which sentence is true?",
+      "choices": [
+        "Ben will be late on the 7:40 bus.",
+        "Ben can take the 7:25 bus.",
+        "Ben should take the 7:40 bus.",
+        "Ben can take the 7:55 bus and be on time."
+      ],
+      "answer": 2,
+      "explanation": "Ben 7:30 到站，搭 7:40 的車，二十分鐘後 8:00 到校，趕得上 8:10 上課。7:25 的車已經開走，搭 7:55 的車 8:15 才到，會遲到。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-080（交通方式、時刻表）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-081",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Mom: Where is everyone?  Amy: Dad is cooking in the kitchen. Ben is in the living room.  Mom: Is he watching TV?  Amy: No, he isn't. He's doing his homework. Grandma is reading in her room, and I'm helping Dad. Who is in the kitchen?",
+      "choices": [
+        "Dad and Amy",
+        "Amy and Grandma",
+        "Only Dad",
+        "Dad and Ben"
+      ],
+      "answer": 0,
+      "explanation": "Dad is cooking in the kitchen. 表示爸爸在廚房，Amy 又說 I'm helping Dad（我正在幫爸爸），所以她也在。Ben 在客廳寫作業。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-081（現在進行式）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-082",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "Amy's birthday is on the last day of April. Ben's birthday is one week after Amy's. When is Ben's birthday?",
+      "choices": [
+        "May sixth",
+        "May eighth",
+        "April twenty-third",
+        "May seventh"
+      ],
+      "answer": 3,
+      "explanation": "四月的最後一天是 April 30，one week after 是「一週後」，加 7 天就是五月七日 May seventh。四月只有 30 天，不要多算一天。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-082（日期與序數）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-083",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Juice — thirty dollars a bottle. Today only: Buy two, get one free! Amy wants six bottles of juice. How much does she need to pay?",
+      "choices": [
+        "one hundred and fifty dollars",
+        "ninety dollars",
+        "one hundred and eighty dollars",
+        "one hundred and twenty dollars"
+      ],
+      "answer": 3,
+      "explanation": "Buy two, get one free 是買二送一，每 3 瓶只付 2 瓶的錢。6 瓶付 4 瓶，30 乘以 4 是 120 元；180 元是忘了算優惠。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-083（購物 How much is/are…?）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-084",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Sunny Swimming Pool — Open: Tuesday to Sunday, 9:00 a.m.–9:00 p.m. Tickets: Adults 100 dollars; Children (6–12) 50 dollars; Children under 6: free. Mr. Lin goes with his two children, Amy (eleven) and Ben (five), on Saturday. How much do they pay in all?",
+      "choices": [
+        "150 dollars",
+        "200 dollars",
+        "100 dollars",
+        "250 dollars"
+      ],
+      "answer": 0,
+      "explanation": "Mr. Lin 是大人，100 元；Amy 十一歲，買兒童票 50 元；Ben 五歲，未滿六歲免費（free），一共是 150 元。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-084（告示閱讀）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-085",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Amy, Ben and Cathy are going to three different places: the library, the bakery and the hospital. Amy wants to buy some bread. Ben wants to borrow some books. Where is Cathy going?",
+      "choices": [
+        "to the library",
+        "to the park",
+        "to the bakery",
+        "to the hospital"
+      ],
+      "answer": 3,
+      "explanation": "Amy 要買麵包，去 bakery（麵包店）；Ben 要借書，去 library（圖書館）。三個人去的地方都不同，剩下的 hospital（醫院）就是 Cathy 要去的地方。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-085（Where are you going?），題目已修訂；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-086",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Amy's class schedule: Monday — Chinese, math, English; Tuesday — science, PE, art; Wednesday — English, music, math; Thursday — math, PE, social studies; Friday — art, English, science. Amy says, \"I have PE today, and I have art tomorrow.\" What day is it today?",
+      "choices": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Monday"
+      ],
+      "answer": 2,
+      "explanation": "有 PE（體育）的是星期二和星期四。星期二的隔天沒有 art（美術），星期四的隔天星期五有 art，所以今天是 Thursday（星期四）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-086（科目 favorite subject）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hub-087",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "下列哪一個字，把第一個字母去掉後，剩下的字唸起來和原來的字一模一樣？",
+      "choices": [
+        "horse",
+        "hour",
+        "house",
+        "happy"
+      ],
+      "answer": 1,
+      "explanation": "hour（小時）的 h 不發音，去掉後變成 our（我們的），兩個字唸起來一樣。horse、house、happy 的 h 都要發音。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-087（不發音字母）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-hub-088",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Ben: I go to school by bus. The ride takes thirty-five minutes. I leave home at seven ten. What time does Ben get to school?",
+      "choices": [
+        "At seven thirty-five.",
+        "At six thirty-five.",
+        "At seven forty-five.",
+        "At seven fifty-five."
+      ],
+      "answer": 2,
+      "explanation": "leave home at seven ten 是 7:10 出門，車程 35 分鐘，10 加 35 等於 45，所以 7:45 到校。7:35 是漏加了那 10 分鐘。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-088（交通方式）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hub-089",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "It's Sunday afternoon. Ken is at the park with his friends. He has a ball, a bat and a glove. What is he probably doing?",
+      "choices": [
+        "He's flying a kite.",
+        "He's playing baseball.",
+        "He's swimming in a pool.",
+        "He's playing basketball."
+      ],
+      "answer": 1,
+      "explanation": "Ken 有 ball（球）、bat（球棒）和 glove（手套），這些是打棒球的用具。打籃球只需要球，用不到球棒和手套。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c en5-089（休閒活動）；解析為本專案補寫",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    }
+  ]
+}
