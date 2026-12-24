@@ -190,7 +190,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
 
   const rival = (f: Fight) => (f.curse ? curseFoe(f.curse) : foeById(f.foe));
   const fight = (f: Fight) => {
-    ready(() => needPacks([bankOf(rival(f).level), ...(f.curse ? [bankOf(3), bankOf(5)] : [])]), () => void world!.battle({ foe: rival(f), scene: zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: save!.dragon.stage, vigor: vigor(save!.progress.subjects[KIND_SUBJECT[rival(f).kind]].mastery) })
+    ready(() => needPacks([bankOf(rival(f).level), ...(f.curse ? [bankOf(3), bankOf(5)] : [])]), () => void world!.battle({ foe: rival(f), scene: zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: save!.dragon.stage, look: save!.dragon.look, vigor: vigor(save!.progress.subjects[KIND_SUBJECT[rival(f).kind]].mastery) })
       .then(() => setOverlay({ kind: 'battle', fight: f })));
   };
   const endFight = (f: Fight, won: boolean) => {

@@ -370,8 +370,8 @@ export class ZoneScene extends Phaser.Scene {
 
   /** 手邊最近、可以互動的東西；站在門口時門優先 */
   private closest(x: number, y: number): Near | null {
-    let best: Near | null = null, bestD = 54;
-    for (const g of this.gates) if (atGate(g, x, y)) { best = g; bestD = g.to === 'kingdom' ? 0 : Math.hypot(x - g.x, y - g.y) - 20; }
+    let best: Near | null = null, bestD = 54, goal: Near | null = null, goalD = 60, atDoor = false;
+    for (const g of this.gates) if (atGate(g, x, y)) { atDoor = true; best = g; bestD = g.to === 'kingdom' ? 0 : Math.hypot(x - g.x, y - g.y) - 20; }
     for (const o of this.map.objects) {
       if (o.kind === 'foe' && this.d.calmed.includes(o.id)) continue;
       const a = this.actors.find((e) => e.o === o), [w, h] = o.size ?? [1, 1];
@@ -380,9 +380,10 @@ export class ZoneScene extends Phaser.Scene {
       let d = Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
       if (o.kind === 'building') d += 14;
       if (o.kind === 'npc') d -= 18; // 人站在桌邊時，先和人說話
-      if (this.targets.has(o.id)) d -= 24;
+      // 目標在手邊就先給目標，不會被旁邊的桌椅搶走
+      if (this.targets.has(o.id) && d < goalD) { goal = o; goalD = d; }
       if (d < bestD) { best = o; bestD = d; }
     }
-    return best;
+    return atDoor ? best : goal ?? best;
   }
 }

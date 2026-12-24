@@ -2,7 +2,7 @@
 import Phaser from 'phaser';
 import { BattleScene, type BattleInit } from './BattleScene.ts';
 import { dataUri, FIGURES, FOE_ART, loadImage } from './figures.ts';
-import { ACTOR_ART, FOES, SCENES } from '../battle-art.ts';
+import { ACTOR_ART, FOES, SCENES, lookTextures } from '../battle-art.ts';
 import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
 import { partySheets, SHEETS, zoneSheets } from './props.ts';
 import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
@@ -64,6 +64,7 @@ export class World {
     // 大圖到開戰時才載入，不拖慢開場
     const id = data.foe.id, want: [string, string | undefined][] = [
       [`scene-${data.scene}`, SCENES[data.scene]],
+      ...lookTextures(data.stage, data.look),
       ...Object.entries(ACTOR_ART).flatMap(([who, a]) => Object.entries(a.poses).map(([pose, url]): [string, string] => [`actor-${who}-${pose}`, url])),
       ...Object.entries(FOES[id] ?? {}).map(([pose, url]): [string, string] => [`art-${id}-${pose}`, url]),
     ];

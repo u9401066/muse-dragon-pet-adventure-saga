@@ -36,6 +36,21 @@ import inBed from '../../../assets/map/in-bed.webp';
 import inTable from '../../../assets/map/in-table.webp';
 import inLadder from '../../../assets/map/in-ladder.webp';
 import inSacks from '../../../assets/map/in-sacks.webp';
+import propCrate from '../../../assets/map/prop-crate.webp';
+import propBin from '../../../assets/map/prop-bin.webp';
+import propStoneWall from '../../../assets/map/prop-stone-wall.webp';
+import propDeadTree from '../../../assets/map/prop-dead-tree.webp';
+import propBoatHull from '../../../assets/map/prop-boat-hull.webp';
+import propNet from '../../../assets/map/prop-net.webp';
+import propFishrack from '../../../assets/map/prop-fishrack.webp';
+import propAnchor from '../../../assets/map/prop-anchor.webp';
+import inShelfJars from '../../../assets/map/in-shelf-jars.webp';
+import inTableBread from '../../../assets/map/in-table-bread.webp';
+import inCandles from '../../../assets/map/in-candles.webp';
+import inTally from '../../../assets/map/in-tally.webp';
+import inSpindle from '../../../assets/map/in-spindle.webp';
+import inBrushes from '../../../assets/map/in-brushes.webp';
+import inMeasureBox from '../../../assets/map/in-measure-box.webp';
 import player from '../../../assets/map/player.webp';
 import playerSide from '../../../assets/map/player-side.webp';
 import playerBack from '../../../assets/map/player-back.webp';
@@ -81,6 +96,7 @@ export const SHEETS: Partial<Record<string, Sheet>> = {
   barrel: { url: propBarrel }, well: { url: propWell }, sign: { url: propSignpost }, fence: { url: propFence }, chest: { url: propChest }, 'chest-open': { url: propChestOpen },
   lamp: { url: propLamp }, 'lamp-lit': { url: propLampLit, fire: [0, 64, 110] },
   hearth: { url: inHearth, fire: [0, 30, 190] }, bookshelf: { url: inBookshelf }, desk: { url: inDesk }, bed: { url: inBed }, table: { url: inTable }, ladder: { url: inLadder }, sacks: { url: inSacks },
+  crate: { url: propCrate }, bin: { url: propBin }, 'stone-wall': { url: propStoneWall }, 'dead-tree': { url: propDeadTree }, 'boat-hull': { url: propBoatHull }, net: { url: propNet }, fishrack: { url: propFishrack }, anchor: { url: propAnchor }, shelf: { url: inShelfJars }, 'table-bread': { url: inTableBread, fire: [-30, 53, 90] }, candles: { url: inCandles, fire: [0, 64, 130] }, tally: { url: inTally }, spindle: { url: inSpindle }, brushes: { url: inBrushes }, 'measure-box': { url: inMeasureBox },
   'player': person(player),
   'player-side': person(playerSide),
   'player-back': person(playerBack),
