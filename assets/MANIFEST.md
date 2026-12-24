@@ -282,3 +282,5 @@
 | `items/item-open-house-knocker.webp` | 卸下的門環 | 256×256 WebP，透明背景 | 9942 | `7d59fd72c8ce5c780f92f988dfcb8721a7faff74bb6ae97672a5d96fb8954ec9` | ImageGen、ImageMagick，石磨鎮物品圖示，座上留著兩枚彎釘的舊鐵門環 |
 | `items/item-calf-stone-shoe.webp` | 小石牛的鞋 | 256×256 WebP，透明背景 | 17386 | `3aaf61800e17a292a171e6c9e104ec5293ea1bf5e8486f933e3150391a25f6de` | ImageGen、ImageMagick，石磨鎮物品圖示，石片上刻有牛蹄形凹槽 |
 | `items/item-sill-tapping-spoon.webp` | 窗邊的木匙 | 256×256 WebP，透明背景 | 6062 | `94ebcd8a779e85632cdc19ee4dc1e83e3485c2e1d9ebc1a12017931a6ab9f83a` | ImageGen、ImageMagick，石磨鎮物品圖示，木柄邊緣磨出小溝的湯匙 |
+| `scenes/ch-g3-harbor-bowl--k01.webp` | 章回轉折・解開繩結與發現帳本 | 1080x720 WebP | 210836 | `63afdefef0eb074092e1f87234b4ca83b984e7c86c3f7a527cbe8905e605134a` | ImageGen 依核可的章回風格繪製，ImageMagick 轉檔 |
+| `scenes/ch-g5-silent-granary--n01.webp` | 章回轉折・解開繩結與發現帳本 | 1080x720 WebP | 214222 | `43dfff873bf20440e22cf16b9ef2f6051050c4a1bbf8909b51c2d9e5bc54fe87` | ImageGen 依核可的章回風格繪製，ImageMagick 轉檔 |
