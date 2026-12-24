@@ -325,3 +325,6 @@
 | `ref/npc-ada.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 107170 | `78844d755bf66f69e73ef9a0405b114ef885313e495ac8fc02f6a1b16664d6d2` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
 | `ref/npc-kober.webp` | 無聲穀窖與三燈港・人物設定 | 1600x1000 WebP | 109134 | `e6dbb3f4488884ff98190f916fbae9d7b9213b76f6e39d87894060285d2d5cb3` | ImageGen 依人物清單繪製、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
 | `ref/npc-finn.webp` | 無聲穀窖與三燈港・人物設定 | 1600x1000 WebP | 128778 | `4c7e09ca579d527ee7212738df3e3475ef417c2310093941db21466105fe6a11` | ImageGen 依人物清單繪製、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `foes/lost-courier-horse-blank.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 135496 | `4013655fb72fe6033bd3a6479d30b4eb8795a355d5bf29e30b982c159c3d873d` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
+| `foes/lost-courier-horse-charge.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 148446 | `1bbcc282e0e11ff00fb790b67f727dd42f52205035f3672063ea4de1808814ff` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
+| `foes/lost-courier-horse-restored.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 141336 | `063c10c85784f21b1618b55355238783dabc3748ab1c91d6d28d4903ab85a562` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
