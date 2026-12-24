@@ -301,3 +301,9 @@
 | `items/item-mistbell-patina.webp` | 霧鐘的銅綠 | 256×256 WebP，透明背景 | 15656 | `337cde69ff8e216b1af370d537aec5b26fee63fd41c777c5bc1a073cbdd01fdc` | ImageGen、ImageMagick，三燈港物品圖示，一片曲面銅綠，帶有鐘口葉紋 |
 | `items/item-treant-bud-scales.webp` | 老樹人的芽衣 | 256×256 WebP，透明背景 | 9276 | `b386250ef7810ad1f4d916efe0dcb3f5d035640fcbb9c5ba0ee80640b4595272` | ImageGen、ImageMagick，三燈港物品圖示，褐色薄殼裡還帶了初春的嫩綠 |
 | `items/item-pitch-shaving.webp` | 船棚松脂 | 256×256 WebP，透明背景 | 11970 | `f5c6bf266c238e6e6b3e4e8e5654bd579b6708bb2025437d9137e18fd65429ad` | ImageGen、ImageMagick，三燈港物品圖示，琥珀色松脂裡黏著一點木屑 |
+| `items/item-kelp-twists.webp` | 海菜脆捲 | 256×256 WebP，透明背景 | 12026 | `7ad314aaf867c5a383a213e30464d7e53c1db7cb87b27c0f40c74568f17973b0` | ImageGen、ImageMagick，三燈港物品圖示，木盤上的中空海菜脆捲 |
+| `items/item-harbor-fish-soup.webp` | 白蘿蔔魚湯 | 256×256 WebP，透明背景 | 11734 | `a0731bd207ae023632170f1ae728716450a8fc8f1aad9accaad1e0bd30fc132a` | ImageGen、ImageMagick，三燈港物品圖示，木碗裡盛著白蘿蔔片與銀皮魚肉 |
+| `items/item-sailor-pear.webp` | 熱蜜烤梨 | 256×256 WebP，透明背景 | 12546 | `df5fc32551c205e0f79146312af385e789b44cffeeddb9a81f54e1b87ebee631` | ImageGen、ImageMagick，三燈港物品圖示，烤梨填入碎胡桃，蜂蜜流到藍釉盤裡 |
+| `items/item-tide-shell-rosette.webp` | 貝殼小花 | 256×256 WebP，透明背景 | 16146 | `84f870f6d8fec5267113adf3aac07abefe39259ee2427ef1da927499700aabd4` | ImageGen、ImageMagick，三燈港物品圖示，五片貝殼圍著麻繩結 |
+| `items/item-quay-net-hammock.webp` | 補花吊床 | 256×256 WebP，透明背景 | 23148 | `02df9ce38f0b6e78d805eea89fb2d59e3cda884a4a2e4b0cb367e2c74ff431a3` | ImageGen、ImageMagick，三燈港物品圖示，漁網上織補的七朵彩花 |
+| `items/item-three-light-beacon.webp` | 三燈港夜燈 | 256×256 WebP，透明背景 | 15152 | `119e2735d3e41a44f3e09aebbd27e7a62b56485eac3f81cb1b77c87541c3f5dc` | ImageGen、ImageMagick，三燈港物品圖示，木雕碼頭邊三盞黃玻璃燈 |

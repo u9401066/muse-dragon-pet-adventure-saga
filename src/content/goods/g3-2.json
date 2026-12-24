@@ -122,6 +122,7 @@
     {
       "plan": "g3-2-13",
       "id": "kelp-twists",
+      "art": "items/item-kelp-twists.webp",
       "name": "海菜脆捲",
       "kind": "food",
       "price": 8,
@@ -131,6 +132,7 @@
     {
       "plan": "g3-2-14",
       "id": "harbor-fish-soup",
+      "art": "items/item-harbor-fish-soup.webp",
       "name": "白蘿蔔魚湯",
       "kind": "food",
       "price": 14,
@@ -140,6 +142,7 @@
     {
       "plan": "g3-2-15",
       "id": "sailor-pear",
+      "art": "items/item-sailor-pear.webp",
       "name": "熱蜜烤梨",
       "kind": "food",
       "price": 22,
@@ -149,6 +152,7 @@
     {
       "plan": "g3-2-16",
       "id": "tide-shell-rosette",
+      "art": "items/item-tide-shell-rosette.webp",
       "name": "貝殼小花",
       "kind": "decor",
       "price": 60,
@@ -157,6 +161,7 @@
     {
       "plan": "g3-2-17",
       "id": "quay-net-hammock",
+      "art": "items/item-quay-net-hammock.webp",
       "name": "補花吊床",
       "kind": "decor",
       "price": 120,
@@ -165,6 +170,7 @@
     {
       "plan": "g3-2-18",
       "id": "three-light-beacon",
+      "art": "items/item-three-light-beacon.webp",
       "name": "三燈港夜燈",
       "kind": "decor",
       "price": 220,
