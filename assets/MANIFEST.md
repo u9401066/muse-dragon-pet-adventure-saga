@@ -409,3 +409,27 @@
 | `items/item-worn-thimble.webp` | 穿了洞的頂針 | 256x256 WebP | 15446 | `c0176f8cf1608e9e51ad61737caec1ab1d0c59d3cc50d4a3bb5aa4c5405fcf2c` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
 | `scenes/ch-g3-harbor-bowl--g01.webp` | C8 第五只碗・漢克的燈 | 1080x720 WebP | 213502 | `ecd30841c54f1d01a16561942ee219a02bf4d57aa62e059401ed7642280df148` | ImageGen，手抄本墨線淡彩、羊皮紙暈邊、霧藍與琥珀光，漢克提燈看半白霧鐘，回家掛燈照亮旅店門把 |
 | `scenes/ch-g3-harbor-bowl--x01.webp` | C8 第五只碗・漢克的燈 | 1080x720 WebP | 192770 | `d8f8cc4a141a7ac0f66a49f20031b670954410e4f9a4ef7d39c50b0b582cdf54` | ImageGen，手抄本墨線淡彩、羊皮紙暈邊、霧藍與琥珀光，漢克提燈看半白霧鐘，回家掛燈照亮旅店門把 |
+| `maps/stamps/mountain-1.webp` | C12 大地圖・山脊 | 880x1040 WebP | 81790 | `51a05e4f758b44a227d44b29e7625ce19aaee0755904fa346a44c2570c636506` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
+| `maps/stamps/mountain-2.webp` | C12 大地圖・山脊 | 880x1040 WebP | 85798 | `e0f8bfc6e011ae6c0ed56c136e0c9624be196bb7a690248d1b84065ae2fe1f11` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
+| `maps/stamps/mountain-3.webp` | C12 大地圖・山脊 | 720x832 WebP | 63600 | `aefb9af2601b674d7ad12ee2e9a161112a98e923f7c870ccaf477ec32890a43a` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
+| `maps/stamps/mountain-4.webp` | C12 大地圖・山脊 | 720x832 WebP | 59028 | `5d4c7b94eb90094bd7d60c1cbbaeb3b9372f5f889fff1c0882d0cd0f43d848ec` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
+| `maps/stamps/mountain-5.webp` | C12 大地圖・山脊 | 512x560 WebP | 23118 | `373734845bb45ead12ecf2132a7d6235a7b4dcb24f75e16919197b77afc819ca` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
+| `maps/stamps/mountain-6.webp` | C12 大地圖・山脊 | 512x560 WebP | 28744 | `fe3a937e98829700ef8026fb22b1b8db1fe23ea82ba3c8e5828c9bc7c130ba75` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
+| `maps/stamps/three-lamps-harbor.webp` | C12 中古王國地標 | 768x576 WebP | 58514 | `50d62eefaac51a89cd8a63d14abd1ff2515ff9fe8951b1058b07247f0cc297ad` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/crossroads-inn.webp` | C12 中古王國地標 | 720x480 WebP | 66170 | `5b308005c70c35d20a0fec02f6ea371c17e9159a2475259ed40fbac95b1313e5` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/thunder-cliff.webp` | C12 中古王國地標 | 640x576 WebP | 57484 | `11bc08417118a4094f25c35c7fe85784528ea8c88d3dafe3cad95c86ea2ddb32` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/sealed-library.webp` | C12 中古王國地標 | 720x576 WebP | 77222 | `3fb28d84a35de0fc7382be474e285ff825be307e2ee9f7a33b12d8622e101c21` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/silent-granary.webp` | C12 中古王國地標 | 640x480 WebP | 54486 | `cdbd551add236b892ad8f9d5c94b15dc986bc5ea9ebca78eea4c5e4fbba08224` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/chime-watch.webp` | C12 中古王國地標 | 576x608 WebP | 44496 | `260389f92836a95dfdf081745017ebe1623511a202cd9f79ba2bb2bf19b5a3ba` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/seven-wells.webp` | C12 中古王國地標 | 640x480 WebP | 47456 | `1a81fdd85c0646379d9c97a702e4865564527ab07b75741cde9fc0c0bb8baefd` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/parchment-mill.webp` | C12 中古王國地標 | 640x480 WebP | 55850 | `abc7ea7ea03dd9e146e810754a06b4972144c4b2a406a02e901d37ef5468c5ea` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/cloud-pasture.webp` | C12 中古王國地標 | 640x528 WebP | 51206 | `400659bb1423add0108c093bad7b897d664e30c5501cf54708359c1b8b2efcf1` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/east-post.webp` | C12 中古王國地標 | 576x608 WebP | 45406 | `85a7913474ef1925c99bb14e839560764e423a882635a50844748092d9fd5b7b` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/old-ferry.webp` | C12 中古王國地標 | 672x480 WebP | 53462 | `1720fa55aa98faa9af7cf6c799999554b5cef049fafbe98948491d023c324dbc` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/east-bridge.webp` | C12 中古王國地標 | 800x384 WebP | 44438 | `ede753bd72963474dfed06dd4bd3370b37f4566936994d1b143c81be87692800` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/evening-bell.webp` | C12 中古王國地標 | 704x640 WebP | 71278 | `cefa0f6acbdee1b86c5ab491bafc2639da4b9064432dd5ee7f3265460354734f` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/turnback-reef.webp` | C12 中古王國地標 | 880x576 WebP | 70252 | `b86271441c92827af3004c0da274e9f17629828b2f86cc3448d59cc0bdc438c7` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/practice.webp` | C12 中古王國地標 | 512x384 WebP | 32474 | `d0f7d1155bc8954e060ddf8d4e6a6501c801f5b873738d53dffe17650ad0bf58` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/glass-lake.webp` | C12 中古王國地標 | 640x416 WebP | 55518 | `770178f48be4b024e9ebf0b2913ba75e71d1f4e50f9b39b5d43134d3f1a3f485` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/knights.webp` | C12 中古王國地標 | 640x416 WebP | 48514 | `a4c3d0e8ee221620294357f404e3daae1b3793c94bddada0724f6b77dcd9c5a2` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `maps/stamps/lantern-street.webp` | C12 中古王國地標 | 640x416 WebP | 56788 | `666daaf46e5fde1d516dc2384d1f665a53626fd416afaed146b9f88118a9b14f` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
