@@ -6,7 +6,7 @@
 
 | 檔案 | 用途 | 尺寸 / 格式 | 位元組 | SHA-256 | 來源與授權 |
 |---|---|---|---|---|---|
-| `items/item-star-berry.webp` | 星莓果：幼龍食物，餵食按鈕與背包圖示 | 512×512 WebP，透明背景 | 72374 | `3949a6fed33cfc83aff9e8939d0442ce16d9082d1ce16c94d11d443f2949f56c` | 本專案以 SVG 自繪；原始檔 `items/src/item-star-berry.svg`（供修改，不載入遊戲） |
+| `items/item-star-berry.webp` | 星莓 | 512×512 WebP，透明背景 | 39382 | `deccf20b155b0eda029cea1b022345ebe5cef4cc28de1b3a78cc486cd6ae37ae` | ImageGen、ImageMagick，中古歐洲寫實靜物，星莓，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
 | `maps/kingdom.webp` | 洛恩王國全圖 | 1800×2520 WebP | 373734 | `7b44986d9a150f8382c9a4ead25097d05b9adc664d489f388906f1f104cb469b` | 本專案以程式繪製（`scripts/maps/draw-kingdom.ts`）；字型霞鶩文楷 TC（OFL） |
 | `maps/kingdom/00.webp` | 可行走全圖第 1 列第 1 欄 | 1200×1680 WebP | 46722 | `0683a2c1cead0da6ad273a317bf66dd51a1c5862268ec36519c4a8a28b770a15` | 同上 |
 | `maps/kingdom/01.webp` | 可行走全圖第 1 列第 2 欄 | 1200×1680 WebP | 100762 | `562d05751510c695b7234b3882e52722300c3a1dbb485701da6e68cf3361d438` | 同上 |
@@ -50,21 +50,21 @@
 | `battle/actors/dragon-idle.webp` | 幼龍待機 | 1200×1024 WebP，透明背景 | 65428 | `d3302aca5699482b1186c99102e8083981a37f28751fce03df038d69c70ced7e` | ImageGen、ImageMagick，參照等身待機圖，幼龍待機、向右、晨光自左上，腳底中心 (480, 992) |
 | `battle/actors/sylvie-idle.webp` | 希爾薇拔劍待機 | 1200×1024 WebP，透明背景 | 143306 | `7968e46c604b75be653298de55cb29d24edd848942fa75b77b4725420ecf93d9` | Codex 產圖，腳底中心 (480, 992) |
 | `battle/actors/juvenile-idle.webp` | 少年龍待機 | 1200×1024 WebP，透明背景 | 93112 | `ff833c0b3e69913968f1abe24f620ca013f9f96995f394c07b9449f92d87ffae` | ImageGen、ImageMagick，參照等身待機圖，少年龍待機、向右、晨光自左上，腳底中心 (480, 992) |
-| `items/item-mill-loaf.webp` | 石磨麥包 | 512×512 WebP，透明背景 | 36048 | `9ac4697e2680662bc0942310fc5e7a8148df5d9211e996d06c0beb97f71b07dd` | ImageGen、ImageMagick，以星莓為參考，石磨麥包單件圖示、深色細輪廓、左上高光、金色細節 |
-| `items/item-ridge-pear.webp` | 山泉梨 | 512×512 WebP，透明背景 | 28470 | `a3c39c107fb9f99157fb474420ca50faeb72915c95ea361b2e6482fd44cf8964` | ImageGen、ImageMagick，以星莓為參考，山泉梨單件圖示、深色細輪廓、左上高光、金色細節 |
-| `items/item-harbor-fish.webp` | 鹽烤銀魚 | 512×512 WebP，透明背景 | 28782 | `d130e4d2a434fa7f983bbdb0789ed9a78fbdb3b4560258d872f0227eea58c885` | ImageGen、ImageMagick，以星莓為參考，鹽烤銀魚單件圖示、深色細輪廓、左上高光、金色細節 |
-| `items/item-grove-honey.webp` | 林間巢蜜 | 512×512 WebP，透明背景 | 38736 | `f1ab7cafb9a6b59b6e4dba2532a808ff86bb2147d5b50a16e784c231b9783276` | ImageGen、ImageMagick，以星莓為參考，林間巢蜜單件圖示、深色細輪廓、左上高光、金色細節 |
-| `items/item-star-tart.webp` | 星莓小塔 | 512×512 WebP，透明背景 | 34680 | `e97e4b7ab9ac7429f0c53b01322114822e47b6d25410d505fc47b9c07fbb8fd4` | ImageGen、ImageMagick，以星莓為參考，星莓小塔單件圖示、深色細輪廓、左上高光、金色細節 |
-| `items/item-wheat-nest.webp` | 麥稈軟窩 | 512×512 WebP，透明背景 | 55684 | `f7f68a2e194863d533fb90bf97e1e0708218667a546cfb415bb7cda6d801371b` | ImageGen、ImageMagick，麥稈編成圓窩，鋪羊毛氈，縫上紅布補丁，左上高光 |
-| `items/item-mill-wheel.webp` | 掌心水車 | 512×512 WebP，透明背景 | 40906 | `b942357e247d714396eab319291317287f87882b445b08a3b1355487eb25cc4b` | ImageGen、ImageMagick，以星莓為參考，掌心水車單件圖示、深色細輪廓、左上高光、金色細節 |
-| `items/item-tower-lamp.webp` | 長明提燈 | 512×512 WebP，透明背景 | 31408 | `e3d01f49a829602b3264620a2ffe78cb673c07a08d28ce8b32bf004806d838e1` | ImageGen、ImageMagick，以星莓為參考，長明提燈單件圖示、深色細輪廓、左上高光、金色細節 |
-| `items/item-ridge-pine.webp` | 銀脊小松 | 512×512 WebP，透明背景 | 28856 | `37522675278bd604ab72f1adf3bc75728b55e464561720dc3ce19b9959563b60` | ImageGen、ImageMagick，以星莓為參考，銀脊小松單件圖示、深色細輪廓、左上高光、金色細節 |
-| `items/item-wind-chime.webp` | 哨塔風鈴 | 512×512 WebP，透明背景 | 27602 | `a2305ff3e5184f71a7bc122872ef10221058638507794122aca4aec855cdc0d5` | ImageGen、ImageMagick，鍛鐵圓環、五根長短不同的銅管、一片藍玻璃，左上高光 |
-| `items/item-red-sail.webp` | 歸港紅帆 | 512×512 WebP，透明背景 | 39608 | `c772b47f1057c98329daeabb16730307b088577ceddf28fa4acb3a87038ee8fa` | ImageGen、ImageMagick，以星莓為參考，歸港紅帆單件圖示、深色細輪廓、左上高光、金色細節 |
-| `items/item-blue-quill.webp` | 藍羽墨筆 | 512×512 WebP，透明背景 | 29448 | `c56cc6fe07e6a4baa6c0f8e8a303207b8de0eb2be992546515861981b402882b` | ImageGen、ImageMagick，以星莓為參考，藍羽墨筆單件圖示、深色細輪廓、左上高光、金色細節 |
-| `items/item-old-compass.webp` | 舊黃銅羅盤 | 512×512 WebP，透明背景 | 36110 | `c9489731b0ca4a75c2c527f0d0017dd41b48e2c0fea9a78997a2850d6d74445f` | ImageGen、ImageMagick，以星莓為參考，舊黃銅羅盤單件圖示、深色細輪廓、左上高光、金色細節 |
-| `items/item-road-map.webp` | 驛路手圖 | 512×512 WebP，透明背景 | 31892 | `7122e15ac09eaff78ae1e861e52ccc7ec33bc2fdaad4f4d31cf2f3846d88f2a1` | ImageGen、ImageMagick，以星莓為參考，驛路手圖單件圖示、深色細輪廓、左上高光、金色細節 |
-| `items/item-lookout-glass.webp` | 望海鏡 | 512×512 WebP，透明背景 | 28328 | `653871d247966b19833c478d32059a4dddd39b5852ed940e8defca600df2df18` | ImageGen、ImageMagick，以星莓為參考，望海鏡單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-mill-loaf.webp` | 石磨麥穗麵包 | 512×512 WebP，透明背景 | 57394 | `0f3e21420537db8bfa0fb36f86c05ed6d5dfc09ee29d09cf026be4497f0aa1f1` | ImageGen、ImageMagick，中古歐洲寫實靜物，石磨麥穗麵包，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-ridge-pear.webp` | 山泉梨 | 512×512 WebP，透明背景 | 29956 | `965555e105fbda3df4e80a366a1725369abbe8eab7b6167325f28d24aac92bfa` | ImageGen、ImageMagick，中古歐洲寫實靜物，山泉梨，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-harbor-fish.webp` | 鹽烤銀魚 | 512×512 WebP，透明背景 | 23446 | `35a7111b8e342510be008e28253a83f47c16cbd3cfc60ff6be27727217e554de` | ImageGen、ImageMagick，中古歐洲寫實靜物，鹽烤銀魚，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-grove-honey.webp` | 林間巢蜜 | 512×512 WebP，透明背景 | 30094 | `3309179419658ab5cfc05c35f086feb6a1efc7d5676d8e6eddebfbfc000c795d` | ImageGen、ImageMagick，中古歐洲寫實靜物，林間巢蜜，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-star-tart.webp` | 星莓蜜餡餅 | 512×512 WebP，透明背景 | 44512 | `079e18748c3c07bc270f54f1f5c0edd96486d1911819398725fbd1d965eaa43e` | ImageGen、ImageMagick，中古歐洲寫實靜物，星莓蜜餡餅，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-wheat-nest.webp` | 麥稈軟窩 | 512×512 WebP，透明背景 | 39638 | `47313c6b6f063a7d9eb8dba3a6e743b0ca4a588b601de157eec2718df94647f7` | ImageGen、ImageMagick，中古歐洲寫實靜物，麥稈軟窩，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-mill-wheel.webp` | 掌心水車 | 512×512 WebP，透明背景 | 46644 | `68eab98dfb0586254bd958f0793f756f4f7e697ef34460850d718e06c332e71e` | ImageGen、ImageMagick，中古歐洲寫實靜物，掌心水車，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-tower-lamp.webp` | 長明提燈 | 512×512 WebP，透明背景 | 22130 | `dbaa0d66b91ec2013ae0b4f66d515bc275f54a9617e1d32f2204975cf41cb079` | ImageGen、ImageMagick，中古歐洲寫實靜物，長明提燈，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-ridge-pine.webp` | 銀脊小松 | 512×512 WebP，透明背景 | 52598 | `7a5bb639a2f178025d077d4e2fe2108b9055e1e295f17a4fdc80aa62a26d0760` | ImageGen、ImageMagick，中古歐洲寫實靜物，銀脊小松，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-wind-chime.webp` | 哨塔風鈴 | 512×512 WebP，透明背景 | 23060 | `734521ee9af27ee92a2ea3709d7483fd1bda51686de851c1c170d6845be295b1` | ImageGen、ImageMagick，中古歐洲寫實靜物，哨塔風鈴，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-red-sail.webp` | 歸港紅帆 | 512×512 WebP，透明背景 | 31636 | `0ac8df196713b2d4c2a51e1c1035dbacfa9f5721093f3375b1c53fbf6cc4d474` | ImageGen、ImageMagick，中古歐洲寫實靜物，歸港紅帆，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-blue-quill.webp` | 藍羽鵝毛筆 | 512×512 WebP，透明背景 | 19672 | `00776bae7381678799b2d6c1a040227cdbb2625647c9edb0c4d66fb14d7e5b2c` | ImageGen、ImageMagick，中古歐洲寫實靜物，藍羽鵝毛筆，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-old-compass.webp` | 舊黃銅羅盤 | 512×512 WebP，透明背景 | 34482 | `623f6c501fec3b3a24645a24faad579d4fc49c15cd946459a86f6b5d4491f8ab` | ImageGen、ImageMagick，中古歐洲寫實靜物，舊黃銅羅盤，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-road-map.webp` | 羊皮旅路圖 | 512×512 WebP，透明背景 | 27756 | `376eb2a01131a0a05b4237b4ec51ad49d7b9fa86b639b4521eb3c477249ad5e7` | ImageGen、ImageMagick，中古歐洲寫實靜物，羊皮旅路圖，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-lookout-glass.webp` | 望海銅鏡筒 | 512×512 WebP，透明背景 | 15348 | `01d5d96be40b82bf5fe0340531359f45aab2bd59b646cbd0f826b7d68c2203c7` | ImageGen、ImageMagick，中古歐洲寫實靜物，望海銅鏡筒，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
 | `battle/actors/sylvie-windup.webp` | 希爾薇舉劍 | 1200×1024 WebP，透明背景 | 92298 | `39a167af6e8052c3ac6a6f7458f95af07e4dbdec9c72d32d9fc41ac8fc677223` | ImageGen、ImageMagick，參照等身待機圖，希爾薇舉劍、向右、晨光自左上，腳底中心 (480, 992) |
 | `battle/actors/sylvie-attack.webp` | 希爾薇跨步揮劍 | 1200×1024 WebP，透明背景 | 89510 | `547c2ae493b6b10a565c8fb481455c4a4237e2a5d2ecc8e48a4b5d9cbe70804e` | ImageGen、ImageMagick，參照等身待機圖，希爾薇跨步揮劍、向右、晨光自左上，腳底中心 (480, 992) |
 | `battle/actors/sylvie-guard.webp` | 希爾薇橫劍格擋 | 1200×1024 WebP，透明背景 | 90360 | `a7ea9f638faaec57e55facff852e97987493dde97e418581c041ac9d45b9afb1` | ImageGen、ImageMagick，參照等身待機圖，希爾薇橫劍格擋、向右、晨光自左上，腳底中心 (480, 992) |
@@ -84,18 +84,18 @@
 | `foes/paper-kite-charge.webp` | 紙鳶高舉雙翼 | 1024×1002 WebP，透明背景 | 113926 | `fd6a08398548faa09e9129c1be86c2ec03f40ca21d1028d8d2f3d39fdb7e08eb` | ImageGen、ImageMagick，參照失銘原圖、左向、清晨柔光、紙鳶高舉雙翼 |
 | `foes/gate-lion-restored.webp` | 門獅石雕復原 | 1024×932 WebP，透明背景 | 153376 | `354d663209e4d7710078070d7c2e02240ad94630d4547fb846a04f4f5c83f21f` | ImageGen、ImageMagick，參照失銘原圖、左向、清晨柔光、門獅石雕復原 |
 | `foes/paper-kite-restored.webp` | 紙鳶金線復原 | 1024×1002 WebP，透明背景 | 144712 | `9544da04ffc6715967b0a5a18f6787e71a93c042a862f00f24efd462e7cec357` | ImageGen、ImageMagick，參照失銘原圖、左向、清晨柔光、紙鳶金線復原 |
-| `items/item-mill-blade.webp` | 石磨鎮長劍 | 512×512 WebP，透明背景 | 16244 | `4706cd765a029f6828c92b6d39b41cdf07a394f33ac6d05d85652fa2c53da7d5` | ImageGen、ImageMagick，歐洲中古奇幻道具，石磨鎮長劍單件圖示，深墨描線、左上高光與舊金細節 |
-| `items/item-ridge-sword.webp` | 銀脊長劍 | 512×512 WebP，透明背景 | 21028 | `d9f77a33f1f6bae62083e8a214f51d30b20a47a05ad542aab6ac93b70098c3d8` | ImageGen、ImageMagick，歐洲中古奇幻道具，銀脊長劍單件圖示，深墨描線、左上高光與舊金細節 |
-| `items/item-door-shield.webp` | 倉門盾 | 512×512 WebP，透明背景 | 26124 | `ed269f3066bb1d01c8d31ce03882079c2143a8335f4b86af5989a5606c106c72` | ImageGen、ImageMagick，歐洲中古奇幻道具，倉門盾單件圖示，深墨描線、左上高光與舊金細節 |
-| `items/item-weir-shield.webp` | 水閘圓盾 | 512×512 WebP，透明背景 | 34314 | `ca8c2a0ec46a744597e93007b15f2ea84cfca0803ae86adb33c534777da8e13a` | ImageGen、ImageMagick，歐洲中古奇幻道具，水閘圓盾單件圖示，深墨描線、左上高光與舊金細節 |
-| `items/item-wheat-knot.webp` | 麥稈結 | 512×512 WebP，透明背景 | 52934 | `f52821b27d4be258e02adb7a4a9d1e6d1bb70502bb3b1beb1de250ffaaac3005` | ImageGen、ImageMagick，歐洲中古奇幻道具，麥稈結單件圖示，深墨描線、左上高光與舊金細節 |
-| `items/item-wool-cape.webp` | 羊毛小披風 | 512×512 WebP，透明背景 | 28348 | `feb40d6580e30116fbe832476f7f5502153b4f7b7dc260acd23c95dbfe63d048` | ImageGen、ImageMagick，歐洲中古奇幻道具，羊毛小披風單件圖示，深墨描線、左上高光與舊金細節 |
-| `items/item-guard-scarf.webp` | 看守人的圍巾 | 512×512 WebP，透明背景 | 36600 | `04b0c1493843c35e6ce43f6d8f913b5c0d6a5da4477973b7eff69a308feb035d` | ImageGen、ImageMagick，歐洲中古奇幻道具，看守人的圍巾單件圖示，深墨描線、左上高光與舊金細節 |
-| `items/item-sheep-bell.webp` | 羊鈴 | 512×512 WebP，透明背景 | 20046 | `e6f81ff066c9f6efba5f0b23a8218425280f46d4ac7ef446ffc4bd55e993ec3f` | ImageGen、ImageMagick，歐洲中古奇幻道具，羊鈴單件圖示，深墨描線、左上高光與舊金細節 |
-| `items/item-ship-bell.webp` | 小船鐘 | 512×512 WebP，透明背景 | 19928 | `7b5a75aea50e918fc82e7cb80894f51257ccae7cfa0149e9416d5e6aa4c8e7c1` | ImageGen、ImageMagick，歐洲中古奇幻道具，小船鐘單件圖示，深墨描線、左上高光與舊金細節 |
-| `items/item-proof-slip.webp` | 校對籤 | 512×512 WebP，透明背景 | 29972 | `1cd59da72aec3a49dc55c95de75b8575574b691733d1c7f75911959d7047c812` | ImageGen、ImageMagick，歐洲中古奇幻道具，校對籤單件圖示，深墨描線、左上高光與舊金細節 |
-| `items/item-soup-jar.webp` | 熱湯罐 | 512×512 WebP，透明背景 | 30366 | `e068a5fa55ca324699d49dcabc8767ee6e4d9abce17a9822d7fe4868d8867f51` | ImageGen、ImageMagick，歐洲中古奇幻道具，熱湯罐單件圖示，深墨描線、左上高光與舊金細節 |
-| `items/item-homing-stone.webp` | 歸途石 | 512×512 WebP，透明背景 | 23938 | `b69b1aa1d71eb3d07a7d4cb8b1ba150423210abba3d25cc22aaf3a0667ce961e` | ImageGen、ImageMagick，歐洲中古奇幻道具，歸途石單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-mill-blade.webp` | 石磨鎮長劍 | 512×512 WebP，透明背景 | 12060 | `329564c2a4aa3fd4c676fa3bb91a982c65f70797a87a018e87e737c3e164a7ba` | ImageGen、ImageMagick，中古歐洲寫實靜物，石磨鎮長劍，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-ridge-sword.webp` | 銀脊長劍 | 512×512 WebP，透明背景 | 11826 | `10e4db162f75a620284cf862c6cddc06b856b10d5d121d18c3181a9ea756034e` | ImageGen、ImageMagick，中古歐洲寫實靜物，銀脊長劍，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-door-shield.webp` | 倉門木盾 | 512×512 WebP，透明背景 | 31604 | `dc3b2a6b6b7bdcd4b9fbeb34bfb9ca23b35bc18d0e965dd080c2be54e71a5aec` | ImageGen、ImageMagick，中古歐洲寫實靜物，倉門木盾，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-weir-shield.webp` | 水閘圓盾 | 512×512 WebP，透明背景 | 38562 | `b2af3d9b23372f4c1dd81bd6c64eb08fd3e4b54074d2b95ed8ec6f8da6f3227c` | ImageGen、ImageMagick，中古歐洲寫實靜物，水閘圓盾，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-wheat-knot.webp` | 麥稈結 | 512×512 WebP，透明背景 | 33950 | `2a2b23e26fd9e880f1b23d7a1506e531c316b0e9e032e2acbb85a3889172de21` | ImageGen、ImageMagick，中古歐洲寫實靜物，麥稈結，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-wool-cape.webp` | 雲羊毛披風 | 512×512 WebP，透明背景 | 32728 | `6656d535e8091c2b9b16d3b9a8891af90f6f776b904a81bc2f4c226f8cc1ff8a` | ImageGen、ImageMagick，中古歐洲寫實靜物，雲羊毛披風，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-guard-scarf.webp` | 看守人的圍巾 | 512×512 WebP，透明背景 | 54256 | `1de2382de5e53004235f5d130f9c2f26287b180a20a0664d2b8487e857de0222` | ImageGen、ImageMagick，中古歐洲寫實靜物，看守人的圍巾，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-sheep-bell.webp` | 領頭羊鈴 | 512×512 WebP，透明背景 | 18598 | `a07232db81e8918f8bfeba730b0f13354d0b4bc2f27bf30f6111074e320c8174` | ImageGen、ImageMagick，中古歐洲寫實靜物，領頭羊鈴，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-ship-bell.webp` | 小船鐘 | 512×512 WebP，透明背景 | 17816 | `e07a5d21571c8e8ea7689870f2bee65c8562d63f5e2a73f971ba2d46a0d91653` | ImageGen、ImageMagick，中古歐洲寫實靜物，小船鐘，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-proof-slip.webp` | 抄寫士木籤 | 512×512 WebP，透明背景 | 26640 | `d47d835962833c69da58574eb5e0dcf0c480a80ad4f830229679f5885f7a9a22` | ImageGen、ImageMagick，中古歐洲寫實靜物，抄寫士木籤，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-soup-jar.webp` | 旅店熱湯罐 | 512×512 WebP，透明背景 | 32462 | `69e73f3bb7126708f166f99405f3435ddb01d7495eb0a4e920e2bd1785083fa4` | ImageGen、ImageMagick，中古歐洲寫實靜物，旅店熱湯罐，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-homing-stone.webp` | 歸途符石 | 512×512 WebP，透明背景 | 33892 | `3c37962b1750e7e042da1966c7286c4ccda5e79c8a348bab6cfa1340dad6f0bb` | ImageGen、ImageMagick，中古歐洲寫實靜物，歸途符石，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
 | `foes/parchment-wyvern-blank.webp` | 羊皮飛龍失名 | 1024×875 WebP，透明背景 | 85838 | `1916ee86939a97202663cb380264f6f37095ccacf14d50835f1fba64490a6405` | ImageGen、ImageMagick，歐洲中古失名者，羊皮飛龍失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/parchment-wyvern-charge.webp` | 羊皮飛龍蓄力 | 1024×875 WebP，透明背景 | 84450 | `9648c14501345b068128ecde7e70764c4baf186148381fb723df314fd61d7f71` | ImageGen、ImageMagick，歐洲中古失名者，羊皮飛龍蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/parchment-wyvern-restored.webp` | 羊皮飛龍復名 | 1024×875 WebP，透明背景 | 89196 | `ae3d2518fa421e0be442cbae59ad4ce627bff1f78bd266025923477c7e7ec598` | ImageGen、ImageMagick，歐洲中古失名者，羊皮飛龍復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
@@ -112,3 +112,14 @@
 | `foes/loose-page-charge.webp` | 帳頁蓄力 | 1024×840 WebP，透明背景 | 80800 | `33417ff5c5837d7900c4cbf5ed383e2ef9726966f8040798fa3a01afbd0af6af` | ImageGen、ImageMagick，歐洲中古失名者，帳頁蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/loose-page-restored.webp` | 帳頁復名 | 1024×840 WebP，透明背景 | 69130 | `a49e8f21bc05ed5ebaab50b1f870a7cf448696d0caa6856292967be57e3c5859` | ImageGen、ImageMagick，歐洲中古失名者，帳頁復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `battle/silent-granary.webp` | 無聲穀窖戰鬥背景 | 1600×900 WebP | 252430 | `ffb45d50d6b4aac6f91fe8baf895b094c8a58dbafbca5fd7ebf8210d121f759e` | ImageGen、ImageMagick，山腹石窖空了十六年，只有穀格一角留有幾粒麥子，兩座燭台、天秤、窗光與空石地 |
+| `items/item-court-carrots.webp` | 學徒庭甜胡蘿蔔 | 512×512 WebP，透明背景 | 38654 | `80dceeecb0cd9c439518e579806485f5ffd7e38be526712172cc2fcad8d5df6c` | ImageGen、ImageMagick，中古歐洲寫實靜物，學徒庭甜胡蘿蔔，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-oven-onion.webp` | 爐烤起司洋蔥 | 512×512 WebP，透明背景 | 39918 | `faf21d3a56f3bcb916e5fafc1010804497c85641ee73c5123f3d6ea7f924b5ee` | ImageGen、ImageMagick，中古歐洲寫實靜物，爐烤起司洋蔥，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-plum-braid.webp` | 李子辮子酥 | 512×512 WebP，透明背景 | 31806 | `a09f127801507e7de4dfbc1b96a849de7d89815a1c9d50b03c593b054d7736dc` | ImageGen、ImageMagick，中古歐洲寫實靜物，李子辮子酥，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-candle-swan.webp` | 白蠟天鵝 | 512×512 WebP，透明背景 | 26094 | `0c4696e0379da78d3fe6937d78c476154039c3d07444837ee7cd0b365a2e43fd` | ImageGen、ImageMagick，中古歐洲寫實靜物，白蠟天鵝，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-oak-lectern.webp` | 橡木讀書架 | 512×512 WebP，透明背景 | 29606 | `fe8925e07eda4e03e6bf6e5326a398d588dd709341752dd699b840c3ef922f4d` | ImageGen、ImageMagick，中古歐洲寫實靜物，橡木讀書架，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-gate-wax.webp` | 城門火漆印 | 512×512 WebP，透明背景 | 25730 | `f2fa509d4bd8375b4f23e1943d9701bef444a51b66a075d67b5575ac0c9ba186` | ImageGen、ImageMagick，中古歐洲寫實靜物，城門火漆印，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-breakwater-blade.webp` | 防波堤長劍 | 512×512 WebP，透明背景 | 13348 | `900d525089433c2678330540649183d3eba6a304c100117dc45cf4b35adf3cd6` | ImageGen、ImageMagick，中古歐洲寫實靜物，防波堤長劍，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-lobster-shield.webp` | 龍蝦盾 | 512×512 WebP，透明背景 | 31176 | `96e76df0d6a13c7044a42ce0121bdcae1cf152250a81164326307743e66b487e` | ImageGen、ImageMagick，中古歐洲寫實靜物，龍蝦盾，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-tide-hourglass.webp` | 潮汐沙漏 | 512×512 WebP，透明背景 | 22234 | `9ff524a617f2b7f7420f7c584eec4e35920cffbc10508e72ab1a04c7a2143384` | ImageGen、ImageMagick，中古歐洲寫實靜物，潮汐沙漏，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-sail-cape.webp` | 風帆披風 | 512×512 WebP，透明背景 | 33030 | `34f9c2045d37881a61a7d505bfa86e6fa3180a0cf6fd17f24c4860af83877f44` | ImageGen、ImageMagick，中古歐洲寫實靜物，風帆披風，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-conch-bell.webp` | 海螺鈴 | 512×512 WebP，透明背景 | 25044 | `90b2125bda49ccd7f5cf0e4d48d88280b57b3873d7042851cc32789fdc7f636e` | ImageGen、ImageMagick，中古歐洲寫實靜物，海螺鈴，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
