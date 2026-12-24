@@ -38,6 +38,7 @@ import portrait7 from '../../assets/portraits/sylvie-sad.webp';
 import portrait8 from '../../assets/portraits/sylvie-surprised.webp';
 import portrait9 from '../../assets/portraits/thomas-moved.webp';
 import portrait10 from '../../assets/portraits/thomas-neutral.webp';
+import scene0 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
 export const ITEM: Readonly<Record<string, string>> = {
   'blue-quill': item0,
   'door-shield': item1,
@@ -82,4 +83,5 @@ export const PORTRAIT: Readonly<Record<string, string>> = {
   'thomas-neutral': portrait10,
 };
 export const SCENE: Readonly<Record<string, string>> = {
+  'ch-g5-silent-granary--t01': scene0,
 };

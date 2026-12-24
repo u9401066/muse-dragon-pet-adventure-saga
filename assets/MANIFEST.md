@@ -112,3 +112,4 @@
 | `foes/loose-page-charge.webp` | 帳頁蓄力 | 1024×840 WebP，透明背景 | 80800 | `33417ff5c5837d7900c4cbf5ed383e2ef9726966f8040798fa3a01afbd0af6af` | ImageGen、ImageMagick，歐洲中古失名者，帳頁蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/loose-page-restored.webp` | 帳頁復名 | 1024×840 WebP，透明背景 | 69130 | `a49e8f21bc05ed5ebaab50b1f870a7cf448696d0caa6856292967be57e3c5859` | ImageGen、ImageMagick，歐洲中古失名者，帳頁復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `battle/silent-granary.webp` | 無聲穀窖戰鬥背景 | 1600×900 WebP | 252430 | `ffb45d50d6b4aac6f91fe8baf895b094c8a58dbafbca5fd7ebf8210d121f759e` | ImageGen、ImageMagick，山腹石窖空了十六年，只有穀格一角留有幾粒麥子，兩座燭台、天秤、窗光與空石地 |
+| `scenes/ch-g5-silent-granary--t01.webp` | 第四十一頁・第一章〈車輪唱歌的路〉 | 1080×720 WebP，不透明 | 196268 | `3b8a267016660d1adb305b58a5d37988ea81023262b97e42bf871b492158364a` | ImageGen、ImageMagick，參照補頁人與幼龍的地圖背影，午夜從石屋門口仰望雪線，山壁外有紅火、內有黃燈，深藍水彩與墨線淡入羊皮紙 |
