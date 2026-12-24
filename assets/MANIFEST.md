@@ -378,3 +378,6 @@
 | `items/item-yellow-oar-pennant.webp` | 槳上的黃旗 | 256×256 WebP，透明背景 | 8770 | `39ceab3454b48e862c624e28c57ef9b98f714df44ceb423a363bb80ad9da69eb` | ImageGen、ImageMagick，三燈港物品圖示，小木槳綁著有鹽漬的黃旗，花邊與袖套相同 |
 | `items/item-pocket-sheep.webp` | 船上的木羊 | 256×256 WebP，透明背景 | 12124 | `c07374e88a7b83ebc1114bca4379847e91694b2a7b35f92b3a791cc589820893` | ImageGen、ImageMagick，三燈港物品圖示，白木小羊，蹄下沾著炭灰 |
 | `items/item-split-homecoming-shell.webp` | 對半的貝殼 | 256×256 WebP，透明背景 | 12510 | `297bc947c50e0bf54c87de93e8947734a19ec9794bd741ec2c599f751003bba5` | ImageGen、ImageMagick，三燈港物品圖示，兩片碎殼上的淡紅紋路可以合在一起 |
+| `foes/chained-tome-blank.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 112452 | `b67bd4bef60c7d1be9ba8f8fc97f482cee63980ca555317469bbcf87307242e6` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
+| `foes/chained-tome-charge.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 119330 | `7f02ffc2bb9d5dccac5dd8de3e43d5b2804c934353d2277a9c1562801b5461c8` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
+| `foes/chained-tome-restored.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 125914 | `f0aebfe00fe5dddc34e534c0b5af9d988b35851b176dde9ba8e3bc9a674717a3` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
