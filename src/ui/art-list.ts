@@ -130,6 +130,14 @@ import scene8 from '../../assets/scenes/ch-g5-silent-granary--t02.webp';
 import scene9 from '../../assets/scenes/ch-g5-silent-granary--t03.webp';
 import scene10 from '../../assets/scenes/ch-g5-silent-granary--t04a.webp';
 import scene11 from '../../assets/scenes/ch-g5-silent-granary--t04b.webp';
+import npc0 from '../../assets/map/npc-bart.webp';
+import npc1 from '../../assets/map/npc-bram.webp';
+import npc2 from '../../assets/map/npc-clerk.webp';
+import npc3 from '../../assets/map/npc-finn.webp';
+import npc4 from '../../assets/map/npc-glenn.webp';
+import npc5 from '../../assets/map/npc-mira.webp';
+import npc6 from '../../assets/map/npc-rose.webp';
+import npc7 from '../../assets/map/npc-thomas.webp';
 import look0 from '../../assets/battle/looks/branch-breath.webp';
 import look1 from '../../assets/battle/looks/branch-hurt.webp';
 import look2 from '../../assets/battle/looks/branch-idle.webp';
@@ -283,6 +291,16 @@ export const SCENE: Readonly<Record<string, string>> = {
   'ch-g5-silent-granary--t03': scene9,
   'ch-g5-silent-granary--t04a': scene10,
   'ch-g5-silent-granary--t04b': scene11,
+};
+export const NPC: Readonly<Record<string, string>> = {
+  'bart': npc0,
+  'bram': npc1,
+  'clerk': npc2,
+  'finn': npc3,
+  'glenn': npc4,
+  'mira': npc5,
+  'rose': npc6,
+  'thomas': npc7,
 };
 export const LOOK: Readonly<Record<string, string>> = {
   'branch-breath': look0,

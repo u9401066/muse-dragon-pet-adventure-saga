@@ -1,6 +1,7 @@
 /** 地區地圖與室內：小鎮、礦場、森林、推門走進的房間。內容全由 src/content/maps/<地區>.json 決定 */
 import Phaser from 'phaser';
 import type { Foe, Zone, ZoneObject } from '../../content/schema.ts';
+import { foes } from '../content.ts';
 import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
 import { isTooHard } from '../../engine/foe.ts';
 import { atGate, doorstep, gatesOf, groundAt, isBlocked, roomZone, step, TILE, type Gate } from '../../engine/map.ts';
@@ -8,7 +9,7 @@ import { Air, drawAir, frameAir, type Lights } from './air.ts';
 import { drawGround, drawRoom } from './ground.ts';
 import { INK } from './ink.ts';
 import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
-import { Props, spriteOf } from './props.ts';
+import { bodyOf, Props, spriteOf } from './props.ts';
 import { Blank, face, Party, stature } from './walker.ts';
 
 export interface ZoneInit {
@@ -158,10 +159,13 @@ export class ZoneScene extends Phaser.Scene {
   private cast(o: ZoneObject, x: number, y: number): void {
     const foot = { x, y: y - TILE / 2 }, stops = [foot, ...(o.path ?? []).map(([c, r]) => ({ x: (c + 0.5) * TILE, y: (r + 0.5) * TILE }))];
     if (o.kind === 'npc') {
-      const img = this.add.image(x, y - 4, o.sprite).setOrigin(0.5, 0.95).setDepth(y - 4);
-      img.setScale(stature(img, o.sprite, 64)); this.tinted.push(img);
+      const body = bodyOf(o), img = this.add.image(x, y - 4, body).setOrigin(0.5, 0.95).setDepth(y - 4);
+      img.setScale(stature(img, body, 64)); this.tinted.push(img);
       if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-      this.actors.push({ o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) });
+      const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) }, was = /^(.+)-(blank|restored)$/.exec(o.sprite);
+      // 以失名者模樣站在地圖上的角色（信使馬、酒杯小妖）用戰鬥的正式圖
+      const foe = was && foes.find((f) => f.id === was[1]); if (foe) this.dressFoe(actor, foe, was[2] as 'blank' | 'restored', true);
+      this.actors.push(actor);
       return;
     }
     const foe = this.d.foes.find((f) => f.id === o.foe)!, calm = this.d.calmed.includes(o.id);
@@ -264,10 +268,10 @@ export class ZoneScene extends Phaser.Scene {
   }
 
   /** 墨線圖先頂著，正式圖縮好就換上；名牌跟著身高移動 */
-  private dressFoe(a: Actor, foe: Foe, pose: 'blank' | 'restored'): void {
+  private dressFoe(a: Actor, foe: Foe, pose: 'blank' | 'restored', always = false): void {
     const { img } = a;
     void foeOnMap(this.textures, foe.id, pose).then((key) => {
-      if (!key || !img.active || this.d.calmed.includes(a.o.id) !== (pose === 'restored')) return;
+      if (!key || !img.active || (!always && this.d.calmed.includes(a.o.id) !== (pose === 'restored'))) return;
       img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(foe.height));
       a.rise = foe.height * PER_METER + 8;
       a.tag?.setY(img.y - a.rise);
@@ -292,14 +296,14 @@ export class ZoneScene extends Phaser.Scene {
   /** 鎮民：玩家靠近就停下來轉身，走遠了再繼續走 */
   private stroll(a: Actor, dt: number, time: number): void {
     const { img } = a, dx = this.party.x - img.x, dy = this.party.y - (img.y - 20);
-    if (Math.hypot(dx, dy) < 70) { face(img, a.o.sprite, dx, Math.abs(dy)); if (a.o.path) img.setRotation(0); return; }
+    if (Math.hypot(dx, dy) < 70) { face(img, bodyOf(a.o), dx, Math.abs(dy)); if (a.o.path) img.setRotation(0); return; }
     if (!a.o.path || this.targets.has(a.o.id)) return;
     if (a.rest > 0) { a.rest -= dt; return; }
     const to = a.stops[a.leg]!, cx = img.x, cy = img.y - 20, ex = to.x - cx, ey = to.y - cy, d = Math.hypot(ex, ey);
-    if (d < 3) { a.leg = (a.leg + 1) % a.stops.length; a.rest = 1800 + ((a.leg * 977 + time) % 2600); img.setRotation(0); face(img, a.o.sprite, 0, 1); return; }
+    if (d < 3) { a.leg = (a.leg + 1) % a.stops.length; a.rest = 1800 + ((a.leg * 977 + time) % 2600); img.setRotation(0); face(img, bodyOf(a.o), 0, 1); return; }
     const v = Math.min(d, dt * 0.036), q = step(this.map, cx, cy, (ex / d) * v, (ey / d) * v);
     if (Math.hypot(q.x - cx, q.y - cy) < v * 0.2) { a.leg = (a.leg + 1) % a.stops.length; return; }
-    face(img, a.o.sprite, ex, ey);
+    face(img, bodyOf(a.o), ex, ey);
     img.setPosition(q.x, q.y + 20).setDepth(q.y + 20).setRotation(this.d.still ? 0 : Math.sin(time / 130) * 0.04);
   }
   /** 失名者：在原地附近徘徊 */

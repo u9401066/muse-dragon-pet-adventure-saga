@@ -65,7 +65,11 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | `prop-bin.webp`、`prop-stone-wall.webp`、`prop-dead-tree.webp` | 穀窖的大糧倉（圓木桶形，約 4.5 公尺寬）、乾砌石牆一段（3 公尺寬）、枯樹 |
 | `prop-boat-hull.webp`、`prop-net.webp`、`prop-fishrack.webp`、`prop-anchor.webp` | 港口：架在木墩上的小船、晾著的漁網、曬魚架、舊船錨 |
 | `in-shelf-jars.webp`、`in-table-bread.webp`、`in-candles.webp`、`in-tally.webp`、`in-spindle.webp`、`in-brushes.webp`、`in-measure-box.webp` | 室內：陶罐架、擺了麵包和蠟燭的矮桌、三叉燭臺、刻滿記號的石板（**不可有可讀的字**）、紡錘、一罐刷子、量糧的方斗 |
-| `npc-<代號>.webp` | 三燈港、雷痕崖的鎮民，等 C10 設定圖通過後畫；另交湯瑪、蘿絲、小布的 `-side`、`-back` |
+| `npc-<代號>.webp` | 三燈港、雷痕崖的鎮民，等 C10 設定圖通過後畫；另交湯瑪、蘿絲、小布的 `-side`、`-back`（**改看 C14 的逐人清單**） |
+
+## C14 地圖上的人物立牌
+
+逐人清單、規格與順序在 [`map-figures.md`](map-figures.md)。先交 `npc-martha`、`npc-tilly` 各三面當樣圖。取代 C3 補件表最後一列。
 
 ## C5 重畫兩件
 

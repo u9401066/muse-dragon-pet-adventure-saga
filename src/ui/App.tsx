@@ -15,6 +15,7 @@ import { Book, type Backend } from '../save/book.ts';
 import { parseSave } from '../save/schema.ts';
 import { defaultSave, type DragonStage, type Grade, type TimeMode } from '../save/types.ts';
 import { Arrive } from './Arrive.tsx';
+import { PEOPLE } from './art.ts';
 import { sound } from './audio.ts';
 import { Bag } from './Bag.tsx';
 import { BattlePanel } from './BattlePanel.tsx';
@@ -33,6 +34,7 @@ import { Title, type Slot } from './Title.tsx';
 import { voice } from './voice.ts';
 import { World } from './world/index.ts';
 import { boots, hold, on, type Near, type PlaceMark, type Travel } from './world/link.ts';
+import { bodyOf } from './world/props.ts';
 import type { Pin } from './world/ZoneScene.ts';
 
 /** object：鎮上的對手；next：劇情戰勝利後的節點；script：正在走的主線或支線 */
@@ -154,7 +156,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     const slow = setTimeout(() => setWait({ retry: null }), 180);
     void job().then(() => { clearTimeout(slow); setWait(null); then(); }, (e: unknown) => { clearTimeout(slow); console.error('內容下載失敗', e); setWait({ retry: () => { setWait({ retry: null }); ready(job, then); } }); });
   };
-  const spritesOf = (z: Zone) => [...objectsOf(z), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => o.sprite);
+  const spritesOf = (z: Zone) => [...objectsOf(z), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o));
   const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); };
   const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
   const open = (slot: number, data: Extract<Slot, { save: unknown }>['save'], begin = false) => {
@@ -285,7 +287,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           }} /></Speech.Provider>}
       {o?.kind === 'dictation' && save && <Dictation script={scriptOf(o.script)} grade={grade} seen={save.progress.seen} onAnswer={(id, text) => cheer(act({ type: 'dictate', id, text }).gains)} onDone={() => { voice.stop(); setOverlay(null); }} />}
       {o?.kind === 'settings' && save && <Settings save={save} act={act} onClose={() => setOverlay(null)} />}
-      {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} art={o.o.kind === 'npc' ? o.o.sprite : undefined} text={words(o.o)[o.line]!}
+      {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} art={o.o.kind === 'npc' ? o.o.sprite : undefined} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? o.o.sprite : undefined} text={words(o.o)[o.line]!}
         onNext={() => setOverlay(o.line + 1 < words(o.o).length ? { ...o, line: o.line + 1 } : o.o.shop ? { kind: 'shop', id: o.o.shop } : null)} />}
       {o?.kind === 'ask' && foe && (
         <section className="sheet low">

@@ -63,15 +63,9 @@ import dragonBack from '../../../assets/map/dragon-back.webp';
 import juvenile from '../../../assets/map/juvenile.webp';
 import juvenileSide from '../../../assets/map/juvenile-side.webp';
 import juvenileBack from '../../../assets/map/juvenile-back.webp';
-import npcThomas from '../../../assets/map/npc-thomas.webp';
-import npcRose from '../../../assets/map/npc-rose.webp';
-import npcBram from '../../../assets/map/npc-bram.webp';
-import npcBart from '../../../assets/map/npc-bart.webp';
-import npcGlenn from '../../../assets/map/npc-glenn.webp';
-import npcMira from '../../../assets/map/npc-mira.webp';
-import npcFinn from '../../../assets/map/npc-finn.webp';
-import npcClerk from '../../../assets/map/npc-clerk.webp';
 import type { ZoneObject } from '../../content/schema.ts';
+import { PEOPLE } from '../art.ts';
+import { NPC } from '../art-list.ts';
 import { drawMaterial, type Material, type Tile, type Tiles } from './ground.ts';
 import { INDOORS } from './indoors.ts';
 import { drawBin, drawGranary, drawHouse, drawMill, drawProp, drawRock, drawTree, OUTDOORS, PROPS } from './town.ts';
@@ -109,14 +103,8 @@ export const SHEETS: Partial<Record<string, Sheet>> = {
   'juvenile': person(juvenile),
   'juvenile-side': person(juvenileSide),
   'juvenile-back': person(juvenileBack),
-  'thomas': person(npcThomas),
-  'rose': person(npcRose),
-  'boy': person(npcBram),
-  'bart': person(npcBart),
-  'glenn': person(npcGlenn),
-  'mira': person(npcMira),
-  'finn': person(npcFinn),
-  'clerk': person(npcClerk),
+  // 鎮民：圖放進 assets/map/npc-<代號>.webp 就會自動登記（bun run content）
+  ...Object.fromEntries(Object.entries(NPC).map(([k, url]) => [`npc-${k}`, person(url)])),
 };
 
 interface Drawn extends Spots { make: () => HTMLCanvasElement }
@@ -150,6 +138,8 @@ export function zoneSheets(sprites: readonly string[]): string[] {
 }
 
 export const DRAWN_NAMES: readonly string[] = [...new Set([...Object.keys(DRAWN), ...Object.keys(SHEETS)])];
+/** 鎮民的立牌：依名字找正式圖，還沒有圖的先用劇本指定的墨線小人 */
+export const bodyOf = (o: ZoneObject): string => { const own = `npc-${o.sprite === 'boy' ? 'bram' : PEOPLE[o.name] ?? o.sprite}`; return o.kind === 'npc' && SHEETS[own] ? own : o.sprite; };
 /** 有燈火的房子才點窗、才有炊煙；同一種立牌依 id 換樣子 */
 export const spriteOf = (o: ZoneObject): string =>
   (o.sprite === 'house' ? `house-${(o.id.charCodeAt(o.id.length - 1) % 2) + 1}${o.door ? '-lit' : ''}` : o.sprite);
