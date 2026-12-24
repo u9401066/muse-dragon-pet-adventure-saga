@@ -110,7 +110,7 @@ export const drawGranary = (words: string) => canvas(328, 290, 2, (ink) => {
   door(ink, 188, B, 56, 64, 2);
   // 白灰底上的墨字
   ink.poly([[46, 212], [44, 164], [284, 164], [282, 212]], '#f5ebcd', 2.2, 1, 1.4); for (let i = 0; i < 10; i++) ink.blot(ink.rnd(56, 272), ink.rnd(170, 208), ink.rnd(8, 18), '#b79a62', 0.16);
-  const g = ink.g; g.font = "700 42px 'WenKai Game','LXGW WenKai TC','BiauKai','DFKai-SB',serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1f140a';
+  const g = ink.g; g.font = "700 42px 'Kai Game','BiauKai','DFKai-SB',serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1f140a';
   g.fillText(words, 164, 189); g.globalAlpha = 0.35; g.fillText(words, 165.5, 190.5); g.globalAlpha = 1; for (const x of [84, 171, 239]) ink.line([[x, 206], [x + 1, 211]], 1.4, '#1f140a', 0.5, 0.4);
   roof(ink, [[2, 162], [52, 42], [276, 42], [326, 162]], RED_ROOF); ink.line([[50, 42], [278, 42]], 7, '#7f3c28', 1, 0.6); ink.line([[50, 39], [278, 39]], 1.6, '#e0a17c', 0.7, 0.4);
   // 閣樓吊口：吊臂、繩子與麥袋

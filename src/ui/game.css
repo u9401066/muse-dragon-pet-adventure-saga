@@ -1,6 +1,6 @@
-@font-face { font-family: 'WenKai Game'; src: url('./fonts/wenkai-game.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Kai Game'; src: url('./fonts/kai-game.woff2') format('woff2'); font-display: swap; }
 :root { --ink: #3a2817; --soft: #6b5234; --paper: #f5ead0; --deep: #ecdcb4; --red: #8f2d1b; --green: #55652c; --line: 2px solid var(--ink);
-  --kai: 'WenKai Game', 'BiauKai', 'DFKai-SB', serif; --sans: system-ui, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; color-scheme: light; }
+  --kai: 'Kai Game', 'BiauKai', 'DFKai-SB', serif; --sans: system-ui, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; color-scheme: light; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #2a1d12; overflow: hidden; overscroll-behavior: none; }
 .phone { position: relative; width: 100%; max-width: 480px; height: 100dvh; margin: 0 auto; overflow: hidden; background: var(--deep); color: var(--ink); font: 17px/1.7 var(--sans); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
