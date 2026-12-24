@@ -366,6 +366,7 @@ export class ZoneScene extends Phaser.Scene {
       const r = o.size ? l + w * TILE : l, b = o.size ? t + h * TILE : t;
       let d = Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
       if (o.kind === 'building') d += 14;
+      if (o.kind === 'npc') d -= 18; // 人站在桌邊時，先和人說話
       if (this.targets.has(o.id)) d -= 24;
       if (d < bestD) { best = o; bestD = d; }
     }
