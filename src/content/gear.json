@@ -1,0 +1,164 @@
+{
+  "items": [
+    {
+      "id": "mill-blade",
+      "name": "石磨鎮長劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": 120,
+      "text": "用水磨磨了三天。磨刀的師傅說，急著開鋒的劍容易捲。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.08
+      }
+    },
+    {
+      "id": "ridge-sword",
+      "name": "銀脊長劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": 320,
+      "text": "礦工在七井底挖到的銀鐵。劍身有一道像山稜的紋路。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.15
+      }
+    },
+    {
+      "id": "door-shield",
+      "name": "倉門盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": 90,
+      "text": "拿舊倉門改的盾，背面還留著一排數麥袋的刻痕。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.1
+      }
+    },
+    {
+      "id": "weir-shield",
+      "name": "水閘圓盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": 280,
+      "text": "水閘換下來的鐵板，泡了二十年也沒鏽。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.2
+      }
+    },
+    {
+      "id": "wheat-knot",
+      "name": "麥稈結",
+      "kind": "gear",
+      "slot": "charm",
+      "price": null,
+      "text": "石磨鎮的孩子編的。收成那天，家家戶戶都掛在門上。",
+      "perk": {
+        "kind": "stars",
+        "amount": 1
+      }
+    },
+    {
+      "id": "blue-quill",
+      "name": "藍羽墨筆",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 150,
+      "text": "長明城的書記把羽毛尖削成兩半，墨水就能順著中間的細縫流下來。",
+      "art": "items/item-blue-quill.webp",
+      "perk": {
+        "kind": "hint",
+        "amount": 1
+      }
+    },
+    {
+      "id": "old-compass",
+      "name": "舊黃銅羅盤",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 80,
+      "text": "芬恩的羅盤背面有一圈小刻痕。每平安回港一次，他就添上一道。",
+      "art": "items/item-old-compass.webp",
+      "perk": {
+        "kind": "time",
+        "amount": 0.1
+      }
+    },
+    {
+      "id": "road-map",
+      "name": "驛路手圖",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 50,
+      "text": "岔路驛的旅人輪流在圖上添路。紅帶子打結的地方，就是上回停下來的地方。",
+      "art": "items/item-road-map.webp",
+      "perk": {
+        "kind": "pace",
+        "amount": 0.15
+      }
+    },
+    {
+      "id": "lookout-glass",
+      "name": "望海鏡",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 120,
+      "text": "三燈港的孩子用它數遠方的帆。看到紅帆時，就跑去叫人開飯。",
+      "art": "items/item-lookout-glass.webp",
+      "perk": {
+        "kind": "sight",
+        "amount": 0.2
+      }
+    },
+    {
+      "id": "wool-cape",
+      "name": "羊毛小披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": 110,
+      "text": "雲上牧場的羊毛。幼龍穿上以後，一整天不肯脫。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.08
+      }
+    },
+    {
+      "id": "guard-scarf",
+      "name": "看守人的圍巾",
+      "kind": "gear",
+      "slot": "cape",
+      "price": null,
+      "text": "寇爾留在倉門後的圍巾，補過四次，每次線的顏色都不一樣。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.15
+      }
+    },
+    {
+      "id": "sheep-bell",
+      "name": "羊鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 160,
+      "text": "領頭羊戴過的鈴。鈴聲一響，草叢裡的星莓好像比較好找。",
+      "perk": {
+        "kind": "berry",
+        "amount": 1
+      }
+    },
+    {
+      "id": "ship-bell",
+      "name": "小船鐘",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 260,
+      "text": "從擱淺的漁船拆下來的。海民說，它只在有人回家時才響得好聽。",
+      "perk": {
+        "kind": "stars",
+        "amount": 1
+      }
+    }
+  ]
+}

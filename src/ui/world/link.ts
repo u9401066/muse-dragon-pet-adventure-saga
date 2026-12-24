@@ -15,6 +15,8 @@ export interface LinkEvents {
 export const stick = { x: 0, y: 0 };
 /** 對話或面板開啟時為 true，世界暫停接受移動 */
 export const hold = { on: false };
+/** 裝備對走路的加成，例如 0.15 為快 15% */
+export const boots = { pace: 0, sight: 0 };
 
 const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { near: new Set(), place: new Set(), travel: new Set(), fps: new Set() };
 

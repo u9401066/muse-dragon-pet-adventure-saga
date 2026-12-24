@@ -1,6 +1,7 @@
 /** 校銘（戰鬥）回合規則：純函式，畫面只負責演出。設計見 docs/battle.md，傷害公式見 battle.ts */
 import type { Foe, Question } from '../content/schema.ts';
 import type { DragonStage } from '../save/types.ts';
+import { NO_PERKS, type Perks } from './gear.ts';
 import { adjustDifficulty, breathDamage, comboDamage, slashDamage, type Difficulty } from './battle.ts';
 
 export const PLAYER_HP = 100;
@@ -12,8 +13,8 @@ export type Intent = 'attack' | 'charge' | 'heavy';
 type Rules = Pick<Foe, 'power' | 'period'>;
 
 /** 養成帶進戰鬥的實力；mastery 為這場對應學科的熟練度 */
-export interface Team { stage: DragonStage; mastery: number; hunger: number; sylvieLevel: number }
-export const NEW_TEAM: Team = { stage: 'hatchling', mastery: 0, hunger: 100, sylvieLevel: 1 };
+export interface Team { stage: DragonStage; mastery: number; hunger: number; sylvieLevel: number; /** 裝備加成（gear.ts） */ perks: Perks }
+export const NEW_TEAM: Team = { stage: 'hatchling', mastery: 0, hunger: 100, sylvieLevel: 1, perks: NO_PERKS };
 
 export interface Duel {
   team: Team;
@@ -33,7 +34,7 @@ export interface Duel {
 }
 
 export const newDuel = (foeHp: number, team: Team = NEW_TEAM): Duel => ({
-  team, foeHp, hp: PLAYER_HP, turn: 0, acted: false, shield: false, stars: 0, streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
+  team, foeHp, hp: PLAYER_HP, turn: 0, acted: false, shield: false, stars: Math.min(MAX_STARS, team.perks.stars), streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
 });
 
 /** 對手預告：普通攻擊……蓄力、大招，依 period 循環 */
@@ -47,7 +48,7 @@ function foeActs(d: Duel, foe: Rules): { next: Duel; taken: number; blocked: boo
   const intent = intentOf(d.turn, foe.period);
   if (intent === 'charge' || d.acted) return { next: d, taken: 0, blocked: false };
   if (d.shield) return { next: { ...d, shield: false, acted: true }, taken: 0, blocked: true };
-  const taken = Math.min(d.hp, intent === 'heavy' ? Math.ceil(foe.power * 1.5) : foe.power);
+  const taken = Math.min(d.hp, Math.ceil((intent === 'heavy' ? Math.ceil(foe.power * 1.5) : foe.power) * (1 - d.team.perks.guard)));
   return { next: { ...d, hp: d.hp - taken, acted: true }, taken, blocked: false };
 }
 
@@ -61,7 +62,7 @@ export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>,
   let mid: Duel;
   if (right) {
     const streak = d.streak + 1;
-    dealt = Math.min(d.foeHp, slashDamage({ difficulty: q.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak, speedBonus: speed }));
+    dealt = Math.min(d.foeHp, Math.round(slashDamage({ difficulty: q.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak, speedBonus: speed }) * (1 + d.team.perks.slash)));
     mid = {
       ...d, answered, correct: d.correct + 1, streak, wrongStreak: 0, foeHp: d.foeHp - dealt,
       stars: Math.min(MAX_STARS, d.stars + (streak >= 3 ? 2 : 1)),
@@ -87,11 +88,15 @@ export function cast(d: Duel, skill: Skill): { next: Duel; dealt: number } {
   if (!canUse(d, skill)) return { next: d, dealt: 0 };
   const paid = { ...d, stars: d.stars - COST[skill] };
   if (skill === 'guard') return { next: { ...paid, shield: true }, dealt: 0 };
-  const fire = breathDamage(d.team);
+  const fire = Math.round(breathDamage(d.team) * (1 + d.team.perks.breath));
   const power = skill === 'breath' ? fire : comboDamage(slashDamage({ difficulty: d.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak }), fire);
   const dealt = Math.min(d.foeHp, power);
   return { next: { ...paid, foeHp: d.foeHp - dealt }, dealt };
 }
+
+/** 喝下熱湯：恢復體力，不佔回合 */
+export const HEAL = 40;
+export const heal = (d: Duel): Duel => ({ ...d, hp: Math.min(PLAYER_HP, d.hp + HEAL) });
 
 /** 銘文就是血條：每三字留一字，其餘依命中比例由左至右補回，全部補完才算校正 */
 export function inscriptionOf(text: string, foeHp: number, max: number): { char: string; known: boolean }[] {

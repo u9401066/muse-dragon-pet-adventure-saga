@@ -112,12 +112,38 @@ export const drawMill = () => canvas(216, 200, 2, (ink) => {
   for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4; ink.line([[176, 158], [176 + Math.cos(a) * 37, 158 + Math.sin(a) * 37]], 3); }
 }, 9);
 
-export const drawProp = (kind: 'sign' | 'stone' | 'lamp' | 'lamp-lit') => canvas(56, 84, 2, (ink) => {
+/** 空倉格：木板隔間，裡面只剩陰影 */
+export const drawBin = () => canvas(156, 118, 2, (ink) => {
+  ink.poly([[6, 114], [6, 36], [150, 36], [150, 114]], '#a8854f', 2.4);
+  ink.poly([[16, 104], [16, 46], [140, 46], [140, 104]], '#4a3824', 1.6); ink.poly([[16, 104], [34, 88], [124, 88], [140, 104]], '#7a6240', 1.2);
+  for (const x of [47, 78, 109]) ink.line([[x, 46], [x, 88]], 1, '#8a6d44', 0.6);
+  ink.poly([[2, 40], [14, 22], [142, 22], [154, 40]], '#c09a5e', 2.2); for (let x = 24; x < 140; x += 22) ink.line([[x, 24], [x - 3, 39]], 1, INK, 0.5);
+  ink.poly([[58, 70], [58, 54], [98, 54], [98, 70]], '#f3e8c8', 1.4); ink.line([[64, 60], [92, 60]], 1.2, INK, 0.7); ink.line([[64, 65], [84, 65]], 1.2, INK, 0.7);
+}, 13);
+
+export type Prop = 'sign' | 'stone' | 'lamp' | 'lamp-lit' | 'chest' | 'chest-open' | 'desk' | 'ledger' | 'straw';
+export const PROPS: readonly string[] = ['sign', 'stone', 'chest', 'desk', 'ledger', 'straw'];
+export const drawProp = (kind: Prop) => canvas(56, 84, 2, (ink) => {
   if (kind === 'sign') {
     ink.poly([[25, 82], [25, 24], [31, 24], [31, 82]], WASH.wood, 2);
     ink.poly([[8, 42], [2, 33], [8, 24], [50, 24], [50, 42]], '#d9bb83', 2); ink.line([[14, 31], [42, 31]], 1.2, INK, 0.7); ink.line([[14, 36], [34, 36]], 1.2, INK, 0.7);
   } else if (kind === 'stone') {
     ink.poly([[8, 80], [10, 62], [26, 54], [44, 60], [50, 80]], WASH.stone, 2.2); ink.poly([[30, 56], [44, 60], [50, 80], [34, 80]], INK, 0, 0.18); ink.line([[14, 70], [28, 66], [40, 72]], 1.1, INK, 0.6);
+  } else if (kind === 'chest' || kind === 'chest-open') {
+    ink.poly([[6, 80], [6, 56], [50, 56], [50, 80]], WASH.wood, 2.2);
+    if (kind === 'chest') { ink.poly([[4, 58], [8, 44], [48, 44], [52, 58]], '#a5763f', 2.2); ink.poly([[24, 54], [24, 64], [33, 64], [33, 54]], '#e2b84f', 1.6); }
+    else { ink.poly([[6, 56], [8, 34], [48, 34], [50, 56]], '#6b4a2a', 2.2); ink.poly([[8, 60], [12, 54], [44, 54], [48, 60]], '#2e2015', 1.4); }
+    for (const x of [14, 42]) ink.line([[x, 58], [x, 80]], 1.6, INK, 0.7);
+  } else if (kind === 'desk') {
+    ink.poly([[2, 60], [8, 48], [48, 48], [54, 60]], '#a5763f', 2.2); ink.line([[7, 60], [7, 82]], 3.4); ink.line([[49, 60], [49, 82]], 3.4); ink.poly([[4, 60], [52, 60], [52, 66], [4, 66]], '#8a5f35', 1.6);
+    ink.poly([[16, 54], [18, 43], [40, 43], [42, 54]], '#f3e8c8', 1.8); ink.line([[29, 43], [29, 54]], 1.4); ink.line([[21, 47], [27, 47]], 1, INK, 0.7); ink.line([[31, 47], [38, 47]], 1, INK, 0.7);
+  } else if (kind === 'ledger') {
+    ink.poly([[25, 82], [25, 30], [31, 30], [31, 82]], WASH.wood, 2); ink.line([[28, 34], [28, 42]], 1.6);
+    ink.poly([[12, 66], [12, 42], [44, 42], [44, 66]], '#8f6a48', 2.2); ink.poly([[16, 63], [16, 45], [41, 45], [41, 63]], '#efe2bd', 1.4); for (const y of [50, 55, 60]) ink.line([[20, y], [37, y]], 1, INK, 0.7);
+  } else if (kind === 'straw') {
+    ink.line([[48, 6], [48, 82]], 2.8, '#6b4a2a'); ink.poly([[44, 14], [48, 2], [52, 14]], '#dfe3ea', 1.6);
+    ink.poly([[20, 82], [22, 62], [36, 62], [38, 82]], '#dcc27a', 1.8); ink.poly([[14, 66], [18, 38], [40, 38], [44, 66]], '#8d95a5', 2.2); ink.line([[29, 40], [29, 66]], 1.2);
+    ink.poly([[19, 36], [19, 22], [39, 22], [39, 36]], '#e6cf8a', 2); ink.poly([[12, 23], [18, 12], [40, 12], [46, 23]], '#5a4a38', 2); ink.line([[24, 29], [27, 29]], 1.8); ink.line([[32, 29], [35, 29]], 1.8);
   } else {
     if (kind === 'lamp-lit') ink.blot(28, 24, 28, '#f0b040', 0.6);
     ink.poly([[24, 82], [26, 38], [30, 38], [32, 82]], '#6b5a44', 2);

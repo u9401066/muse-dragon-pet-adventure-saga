@@ -25,4 +25,5 @@ export const FOES: Record<string, { blank: string; charge?: string; restored?: s
   'paper-kite': { blank: kiteBlank },
   'gate-lion': { blank: lionBlank },
 };
-export const SCENES: Record<string, string> = { millstone: millstoneDawn };
+/** 沒有專屬背景的地區先用石磨鎮 */
+export const SCENES: Record<string, string> = { millstone: millstoneDawn, 'silent-granary': millstoneDawn };

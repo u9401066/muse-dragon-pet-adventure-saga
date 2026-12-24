@@ -73,3 +73,9 @@
 5. 還沒有音效。
 
 **交件前：** `bun run typecheck`、`bun test ./tests/duel.smoke.ts ./tests/save.smoke.ts`，再用 `bun run demo` 產生 `dist/demo.html` 實際打完石牛、紙鳶、門獅各一場。
+
+## 裝備與用品的接點（2026-12-25）
+
+- `Team.perks`（`src/engine/gear.ts` 的 `Perks`）：`slash`、`breath` 乘在傷害上，`guard` 減傷，`stars` 為開戰星星，`time` 延長限時，`hint` 為每場免費提示次數。沒有裝備時是 `NO_PERKS`。
+- `heal(duel)`：喝熱湯恢復 40 點，不佔回合。`BattlePanel` 的 `tools`、`onUse` 由外層提供，用掉才扣。
+- 改戰鬥時請保留這些欄位。

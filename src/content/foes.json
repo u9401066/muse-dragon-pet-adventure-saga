@@ -59,6 +59,66 @@
         "heavy": "飛撲"
       },
       "friend": "門獅"
+    },
+    {
+      "id": "straw-guard",
+      "name": "不肯下崗的稻草衛士",
+      "kind": "wild",
+      "level": 5,
+      "hp": 150,
+      "power": 16,
+      "intro": "舊制服裡塞滿了稻草。它握緊長矛，好像還有人要保護。",
+      "restored": "稻草衛士放下長矛。胸前的木牌上，字一個一個回來了。",
+      "height": 1.8,
+      "lift": 0,
+      "inscription": "此倉日夜有人看守",
+      "period": 3,
+      "moves": {
+        "attack": "長矛直刺",
+        "charge": "立正站好",
+        "heavy": "全力突刺"
+      },
+      "friend": "稻草衛士"
+    },
+    {
+      "id": "grain-measure",
+      "name": "量不準的石斗",
+      "kind": "stone",
+      "level": 5,
+      "hp": 130,
+      "power": 15,
+      "intro": "它一會兒說這是一斗，一會兒說這是兩斗，自己也急得團團轉。",
+      "restored": "石斗穩穩落地。一斗就是一斗，它不再改口了。",
+      "height": 1.2,
+      "lift": 0,
+      "inscription": "平口一斗不多不少",
+      "period": 4,
+      "moves": {
+        "attack": "石角撞擊",
+        "charge": "越轉越快",
+        "heavy": "從高處砸下"
+      },
+      "friend": "石斗"
+    },
+    {
+      "id": "loose-page",
+      "name": "找不到書的帳頁",
+      "kind": "paper",
+      "level": 5,
+      "hp": 110,
+      "power": 13,
+      "intro": "一疊帳頁在空中打轉，每一張都想回到原來的位置。",
+      "restored": "帳頁依序疊好，邊緣對得整整齊齊。",
+      "height": 1.3,
+      "lift": 0.4,
+      "inscription": "第四十頁接下頁",
+      "period": 3,
+      "moves": {
+        "attack": "紙緣劃過",
+        "charge": "捲成一束",
+        "heavy": "漫天飛散"
+      },
+      "friend": "帳頁"
     }
   ]
 }

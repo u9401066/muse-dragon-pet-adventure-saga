@@ -32,6 +32,11 @@ export const FIGURES: Record<string, string> = {
     <path d="M10 24q2-15 17-14 14 1 13 15-1 12-13 12-9 0-12-5-6-2-5-8z" fill="#f6f7fa"/><path d="M24 11l3-10 5 11zM34 14l8-7-1 12z" fill="#d8bd76"/>
     <ellipse cx="22" cy="23" rx="3.200" ry="4" fill="#3b6fb0" stroke-width="1.400"/><circle cx="21" cy="21.500" r="1.200" fill="#fff" stroke="none"/><path d="M12 30q5 3 9 1" fill="none" stroke-width="1.300"/>
     <path d="M30 56v4M42 56v4" stroke-width="5"/>`),
+  glenn: person({ hair: '#b9b4aa', hairPath: 'M18 26q-3-18 13-18t12 18q-2-9-7-11-7 3-13 0-4 4-5 11z', skin: '#e8c7a2', coat: '#3f4a5e', under: '#d8d2c2', legs: '#2f3542', extra: '<path d="M15 42q15 8 30 0l2 5q-17 8-34 0z" fill="#8d95a5"/><path d="M36 60v8M36 68l3 2M36 65l3 1" stroke="#b78b32" stroke-width="2"/><path d="M24 24h5M32 24h5" stroke-width="1.200"/>' }),
+  bart: person({ hair: '#d9d5ca', hairPath: 'M19 20q-2-12 11-12t12 12q-12-6-23 0z', skin: '#e0b48c', coat: '#a06a45', under: '#f4ead2', legs: '#5a4736', extra: '<path d="M22 32q8 5 17 0-2 7-8.500 7T22 32z" fill="#e6e2d6"/><path d="M20 46h22l3 24q-14 4-28 0z" fill="#f4ead2"/><path d="M50 50v18" stroke="#8a5f35" stroke-width="2.600"/><ellipse cx="50" cy="72" rx="4" ry="5" fill="#8a5f35"/>' }),
+  finn: person({ hair: '#c98f45', hairPath: short, skin: '#d9a57c', coat: '#3f7180', under: '#f0e3c0', legs: '#4c3a2c', back: '<path d="M8 38h20v32H8z" fill="#a87c4a"/><path d="M8 48h20M14 38v32" stroke-width="1.200"/>', extra: '<path d="M17 18q13-10 27 0l-2-6q-11-9-23 0z" fill="#8f2d1b"/><path d="M22 40q8 5 17 0l2 5q-10 5-21 0z" fill="#e2b84f"/>' }),
+  clerk: person({ hair: '#4a3628', hairPath: 'M18 26q-3-18 13-18t12 18l-2 4q-3-6-3-12-8 3-15-1-1 8-3 13z', coat: '#6d7a55', under: '#f4ead2', legs: '#564635', extra: '<path d="M20 48h22l2 22q-13 3-26 0z" fill="#d9bb83"/>' }),
+  mira: person({ hair: '#3b2a20', hairPath: 'M18 26q-3-18 13-18t12 18l4 12q-7 0-7-12-9 3-15-1 0 12-9 13z', coat: '#b8674a', under: '#f0e3c0', legs: '#6a4a38', extra: '<path d="M17 19q13-7 27 0" stroke="#e2b84f" stroke-width="3" fill="none"/>' }),
   boat: svg(72, 64, '<path d="M10 40h52l-9 15H19z" fill="#a87c4a"/><path d="M36 40V6" stroke-width="3"/><path d="M39 8q18 12 0 28z" fill="#f3e8c8"/><path d="M33 12Q20 24 33 36z" fill="#e6d3a2"/><path d="M4 58q8-5 16 0t16 0 16 0 16 0" fill="none"/>'),
 };
 
@@ -55,10 +60,29 @@ const lion = svg(120, 124, `<ellipse cx="60" cy="117" rx="42" ry="6" fill="${INK
   <path d="M34 116v-26h14v26zM66 116v-26h14v26z" fill="#b9b099"/><path d="M22 34q0-28 34-28t36 28q2 32-36 32T22 34z" fill="#c4bba2"/>
   <g fill="#b0a68c"><circle cx="26" cy="22" r="8"/><circle cx="22" cy="40" r="8"/><circle cx="32" cy="56" r="8"/><circle cx="86" cy="22" r="8"/><circle cx="91" cy="40" r="8"/><circle cx="82" cy="56" r="8"/><circle cx="44" cy="10" r="7"/><circle cx="68" cy="10" r="7"/></g>
   <ellipse cx="56" cy="38" rx="24" ry="22" fill="#d2c9b0"/><path d="M40 28l12 5M72 28l-12 5" stroke-width="3"/><circle cx="47" cy="36" r="3" fill="#fdf8e8"/><circle cx="65" cy="36" r="3" fill="#fdf8e8"/><path d="M52 42h8l-4 5zM44 52q12 7 24 0" fill="none"/>`);
+const guard = (restored: boolean) => svg(120, 124, `<ellipse cx="60" cy="118" rx="34" ry="5" fill="${INK}" opacity=".18" stroke="none"/>
+  <path d="M96 10v106" stroke="#7a5a35" stroke-width="5"/><path d="M96 2l7 16H89z" fill="#dfe3ea"/>
+  <path d="M44 84l-4 32h14l5-26 6 26h14l-5-32z" fill="#dcc27a"/><path d="M42 100l-6 16M50 98v18M70 98l2 18" stroke-width="1.200"/>
+  <path d="M36 48q24-8 48 0l6 42q-30 8-60 0z" fill="${restored ? '#4c5f80' : '#8d95a5'}" ${restored ? '' : 'stroke-dasharray="5 4"'}/><path d="M60 46v46M44 62h8M44 72h8" stroke-width="1.400"/>
+  <path d="M36 50Q18 62 22 84l8 2 10-20zM84 50q16 4 14 20l-10 2-8-12z" fill="${restored ? '#4c5f80' : '#8d95a5'}"/><path d="M20 84l-5 8M25 86l-2 9M30 86l1 8" stroke="#b8923f"/>
+  <path d="M40 26q0-18 20-18t20 18-20 20-20-20z" fill="#e6cf8a"/><path d="M34 18h52l-8-12H42z" fill="#5a4a38"/><path d="M46 38l-6 8M54 42l-3 7M68 42l4 7" stroke="#b8923f"/>
+  ${restored ? '<path d="M48 28h7M65 28h7" stroke-width="2.600"/>' : '<circle cx="52" cy="28" r="3.500" fill="#fdf8e8"/><circle cx="68" cy="28" r="3.500" fill="#fdf8e8"/>'}
+  <path d="M46 74h28v12H46z" fill="#f3e9cd"/><path d="M50 80h${restored ? 20 : 8}" stroke-width="2"/>`);
+const measure = (restored: boolean) => svg(120, 100, `<ellipse cx="60" cy="94" rx="42" ry="5" fill="${INK}" opacity=".18" stroke="none"/>
+  <path d="M16 26h88L92 90H28z" fill="#b8ab8e"/><path d="M8 14h104v14H8z" fill="#cfc4a8"/>${shade('M80 28h22L92 90H74z', 0.24)}
+  <path d="M28 44h14M30 58h10M31 72h12" stroke-width="2"/><path d="M${restored ? '34 8q26-8 52 0' : '24 10q20-14 40-2t34-6'}" fill="none" stroke="#dcc27a" stroke-width="6"/>
+  ${restored ? '<path d="M50 48h9M69 48h9" stroke-width="2.800"/>' : '<circle cx="54" cy="48" r="5" fill="#fdf8e8"/><circle cx="74" cy="48" r="5" fill="#fdf8e8"/><circle cx="55" cy="46" r="1.500" fill="#3a2817"/><circle cx="72" cy="50" r="1.500" fill="#3a2817"/><path d="M96 30l-8 14 8 8-7 12" stroke-width="1.600"/>'}<path d="M58 ${restored ? '60q6 4 12 0' : '64q6-5 12 0'}" fill="none"/>`);
+const page = (restored: boolean) => svg(120, 104, restored
+  ? `<ellipse cx="60" cy="96" rx="36" ry="5" fill="${INK}" opacity=".18" stroke="none"/><path d="M26 84V34l60-8v50z" fill="#efe2bd"/><path d="M26 84l60-8 6 6-60 9z" fill="#d9c69a"/><g stroke-width="1.300"><path d="M36 46l40-5M36 56l40-5M36 66l28-4"/></g>`
+  : `<path d="M34 40l44-12 10 40-44 12z" fill="#efe2bd"/><path d="M14 18l28-6 4 26-26 6z" fill="#f3e9cd"/><path d="M80 8l28 10-10 28-26-12z" fill="#f3e9cd"/><path d="M16 70l24 4-6 24-22-8z" fill="#fbf6e6" stroke-dasharray="4 4"/><path d="M84 74l26-6 2 24-24 6z" fill="#fbf6e6" stroke-dasharray="4 4"/>
+  <g stroke-width="1.300" opacity=".8"><path d="M44 46l30-8M46 54l30-8M50 70l18-5M20 24l18-4M22 32l14-3M84 18l16 6M80 28l14 5"/></g><circle cx="56" cy="58" r="3.500" fill="#fdf8e8"/><circle cx="70" cy="54" r="3.500" fill="#fdf8e8"/>`);
 export const FOE_ART: Record<string, { blank: string; restored: string }> = {
   'stone-ox': { blank: ox(false), restored: ox(true) },
   'paper-kite': { blank: kite(false), restored: kite(true) },
   'gate-lion': { blank: lion, restored: lion },
+  'straw-guard': { blank: guard(false), restored: guard(true) },
+  'grain-measure': { blank: measure(false), restored: measure(true) },
+  'loose-page': { blank: page(false), restored: page(true) },
 };
 
 export const dataUri = (s: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}`;

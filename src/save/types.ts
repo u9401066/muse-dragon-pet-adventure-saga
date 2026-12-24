@@ -72,6 +72,10 @@ export type Grade = 2 | 3 | 4 | 5 | 6 | 7;
 /** 作答時間：標準、加長、不限時（家長可調） */
 export type TimeMode = 'standard' | 'relaxed' | 'off';
 
+/** 裝備欄位：希爾薇三格、幼龍兩格 */
+export type Slot = 'weapon' | 'shield' | 'charm' | 'cape' | 'bell';
+export const SLOTS: readonly Slot[] = ['weapon', 'shield', 'charm', 'cape', 'bell'];
+
 /** 一章的進度：第幾段、停在哪個節點、讀到哪個結局 */
 export interface StoryProgress {
   beat: number;
@@ -80,7 +84,7 @@ export interface StoryProgress {
 }
 
 export interface SaveData {
-  version: 2;
+  version: 3;
   player: { name: string; grade: Grade; coins: number; /** 離開時的位置；座標單位依地圖而定 */ mapPos: { zone: string; at: [number, number] } | null };
   dragon: {
     name: string;
@@ -117,12 +121,18 @@ export interface SaveData {
     surveyed: string[];
     /** 大地圖走過的地方，用來擦開白蝕 */
     walked: [number, number][];
+    /** 已打開的箱子：地區/物件 */
+    opened: string[];
   };
+  /** 所有物品共用一個背包，裝備穿上後仍留在這裡 */
   inventory: { item: string; count: number }[];
+  equipment: Record<Slot, string | null>;
+  /** 擺在龍巢的擺設，最多三件 */
+  nest: string[];
   visitorLog: { nickname: string; action: string; at: string }[];
   workXpLog: { date: string; source: string; xp: number }[];
   /** 每日封頂計數（Asia/Taipei 日期界） */
-  daily: { date: string; careXp: number; careBond: number; workXp: number; found: number; practiced: string[] };
+  daily: { date: string; careXp: number; careBond: number; workXp: number; found: number; practiced: string[]; /** 今天和芬恩議價的結果 */ haggled: 'won' | 'lost' | null };
   settings: {
     sound: boolean;
     reducedMotion: boolean;
@@ -148,7 +158,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
   ) as unknown as Record<Subject, SubjectProgress>;
   const now = at.toISOString();
   return {
-    version: 2,
+    version: 3,
     player: { name: playerName, grade, coins: 50, mapPos: null },
     dragon: {
       name: '小傢伙',
@@ -178,11 +188,14 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
       restored: [],
       surveyed: [],
       walked: [],
+      opened: [],
     },
     inventory: [{ item: 'star-berry', count: 3 }],
+    equipment: { weapon: null, shield: null, charm: null, cape: null, bell: null },
+    nest: [],
     visitorLog: [],
     workXpLog: [],
-    daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [] },
+    daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null },
     settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard' },
     sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [] },
   };

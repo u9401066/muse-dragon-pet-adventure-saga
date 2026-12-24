@@ -4,7 +4,7 @@ import mapImage from '../../assets/maps/kingdom.webp';
 import { levelOf, STAGE_NAME } from '../engine/growth.ts';
 import type { Backend } from '../save/book.ts';
 import type { Grade, SaveData, TimeMode } from '../save/types.ts';
-import { story, zone } from './content.ts';
+import { zones } from './content.ts';
 
 /** broken：讀不懂的存檔，原檔保留 */
 export type Slot = { save: SaveData } | { broken: true } | null;
@@ -54,13 +54,13 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onRem
                 </> : <>
                   <button type="button" className="go" disabled={!ready} onClick={() => onOpen(i)}>
                     <b>{'零一二三四五六七'[s.save.player.grade]}年級　{STAGE_NAME[s.save.dragon.stage]} {levelOf(s.save.dragon.xp)} 級</b>
-                    <span>{s.save.player.mapPos?.zone === zone.id ? zone.name : '洛恩王國'}　{day(s.save.sync.updatedAt)}</span></button>
+                    <span>{zones.find((z) => z.id === s.save.player.mapPos?.zone)?.name ?? '洛恩王國'}　{day(s.save.sync.updatedAt)}</span></button>
                   <button type="button" className="quiet" aria-label={`刪除第 ${i + 1} 本`} onClick={() => setDrop(i)}>刪除</button>
                 </>}
               </div>))}
             {empty >= 0 && <button type="button" className="quiet" onClick={() => setFresh(true)}>翻開新的一本</button>}
           </>}
-        <p className="soft">試玩版：第一章〈{story.title}〉{slots && !error && <><br />{KEPT[where]}</>}</p>
+        <p className="soft">試玩版：石磨鎮（三年級）、無聲倉（五年級）{slots && !error && <><br />{KEPT[where]}</>}</p>
       </div>
     </section>
   );

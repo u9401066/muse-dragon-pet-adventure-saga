@@ -1,4 +1,4 @@
-# 試玩版（石磨鎮〈牆上的數字〉）
+# 試玩版
 
 從大地圖走到石磨鎮，讀一封信，與石牛校銘，讓墨線長回來。約 15 分鐘。
 
@@ -11,11 +11,22 @@ bun run demo      # 產生 dist/demo.html，單一檔案，用手機或電腦瀏
 
 ## 裝進 Muse space
 
-1. 安裝套件：`bun add phaser zod`（Phaser 4.3.0，MIT）。若不能新增套件，請回報，改用單檔方式。
-2. 依原路徑複製 `src/ui/`、`src/content/`、`src/engine/`、`src/save/`、`data/questions/`、`assets/`（不含 `assets/ref/`）。相對路徑不要改。
-3. 掛上元件：`import { App } from './ui/App.tsx'; import './ui/game.css'; import './ui/battle.css';`，放在一個獨立頁面，先不要取代龍巢首頁。
-4. 圖片與字型以 `import` 引用，由建置工具打包，不外連 GitHub。
-5. 存檔預設存在瀏覽器。要存進 space 的資料庫，見 `docs/muse-tasks.md` 的 M-2。
+space 內建的套件版本和遊戲不同（Phaser 的 eventemitter3、Zod 4、`.ts` 匯入），所以**不複製原始碼，只裝打包好的兩個檔案**，所有相依都包在裡面：
+
+```bash
+bun install && bun run demo   # 產生 dist/demo.html（畫面）與 dist/server.js（結算）
+```
+
+1. 畫面：把 `dist/demo.html` 放成 space 的靜態檔，用同源的 iframe 顯示，寬高填滿。
+2. 只試玩：到這裡就好，進度存在瀏覽器。
+3. 接資料庫（M-2）：伺服器從 `dist/server.js` 匯入 `makeActions`、`roamJob`、`workJob` 等；網頁在 iframe 載入前設定存檔位置：
+
+```tsx
+const backend = { where: 'cloud', read: readSave, send: sendSave, remove: removeSave, write: async () => { throw new Error('請用 send'); } };
+<iframe ref={(el) => { if (el && !el.src) { (el as any).gameBackend = backend; el.src = '/demo.html'; } }} />
+```
+
+4. 每次更新 `main` 後重新打包並換掉兩個檔案即可。先前複製進 space 的原始碼可以不用。
 
 請用真的手機回報：
 
@@ -27,6 +38,7 @@ bun run demo      # 產生 dist/demo.html，單一檔案，用手機或電腦瀏
 ## 目前的範圍
 
 - 有：大地圖走動與測繪題、石磨鎮、4 題閱讀、等身限時戰鬥（預告、星星技能、銘文血條）、「太難」對手、正誤錄、三本存檔、餵龍與升級、進化成少年龍、和復原的夥伴練習。
-- 還沒有：聲音、商店、其他城鎮、青年龍以上的分支。
+- 有：商店、裝備、行囊、箱子，五年級的第二個地點。
+- 還沒有：聲音、其他城鎮、青年龍以上的分支。
 - 地圖上的小人與房子是程式畫的暫用圖，等 `docs/art-tasks.md` 的「下一批」交件後替換（登記在 `src/ui/art.ts`）。
 - 新增劇本後要重跑 `scripts/fonts/subset.py`，否則新的字會變成系統字型。

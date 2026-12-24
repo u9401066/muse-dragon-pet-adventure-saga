@@ -38,7 +38,7 @@
 <App backend={{ where: 'cloud', read: readSave, send: sendSave, remove: removeSave, write: async () => { throw new Error('請用 send'); } }} />
 ```
 
-`content` 從 `src/ui/content.ts` 匯入，只含 JSON，伺服器可以用。若打包有困難請回報。
+**裝法（2026-12-25 更新）**：Muse 回報套件版本衝突後，改為只裝打包好的 `dist/demo.html` 與 `dist/server.js`，做法見 `docs/playtest.md`。`src/host/` 已合併，由 `src/host/server.ts` 匯出。
 
 ### M-3 搬移龍巢現有的龍
 先備份龍巢資料，再用 `adoptPet(save, 舊資料)` 建立主人的第一本存檔。會保留名字、飽食、精力、心情、親密與互動次數；**等級從新規則重新累積**，因為舊的經驗算法不同。執行前先把搬移前後的數值列給主人看，主人同意後才切換；舊資料保留，不要刪除。

@@ -1,7 +1,7 @@
 /** Smoke：題庫 JSON 可載入並通過 Zod schema（只驗範例檔，增量原則） */
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { gradeSchema, itemFileSchema, publishedQuestions, questionFileSchema, storyChapterSchema } from '../src/content/schema.ts';
+import { gradeSchema, haggleFileSchema, itemFileSchema, publishedQuestions, questionFileSchema, shopFileSchema, storyChapterSchema } from '../src/content/schema.ts';
 
 describe('smoke：題庫載入', () => {
   test('三年級數學題庫通過 schema 且有 published 題', () => {
@@ -71,8 +71,15 @@ describe('smoke：題庫整體', () => {
 });
 
 describe('smoke：商品', () => {
-  test('格式正確，每件商品的圖都在', () => {
-    const { items } = itemFileSchema.parse(JSON.parse(readFileSync('src/content/items.json', 'utf-8')));
-    expect(items.filter((i) => !existsSync(`assets/${i.art}`)).map((i) => i.id)).toEqual([]);
+  const load = (f: string): unknown => JSON.parse(readFileSync(`src/content/${f}.json`, 'utf-8'));
+  test('格式正確；登記的圖都在；商店、箱子、結局提到的物品都存在', () => {
+    const items = [...itemFileSchema.parse(load('items')).items, ...itemFileSchema.parse(load('gear')).items], ids = items.map((i) => i.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    const price = new Map(items.map((i) => [i.id, i.price]));
+    for (const s of shopFileSchema.parse(load('shops')).shops) for (const id of s.stock) expect([id, typeof price.get(id)]).toEqual([id, 'number']);
+    for (const f of readdirSync('src/content/maps')) for (const o of (load(`maps/${f.slice(0, -5)}`) as { objects?: { loot?: { items?: string[] } }[] }).objects ?? []) for (const id of o.loot?.items ?? []) expect(ids).toContain(id);
+    for (const f of readdirSync('src/content/story')) for (const n of Object.values(storyChapterSchema.parse(load(`story/${f.slice(0, -5)}`)).nodes)) if (n.type === 'ending') for (const r of n.rewards ?? []) if (r.kind === 'item') expect(ids).toContain(r.id);
+    haggleFileSchema.parse(load('haggles'));
+    expect(items.filter((i) => i.art && !existsSync(`assets/${i.art}`)).map((i) => i.id)).toEqual([]);
   });
 });

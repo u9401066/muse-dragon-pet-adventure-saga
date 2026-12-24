@@ -1,8 +1,8 @@
 /** 劇情：旁白、對話、殘卷與閱讀題、選擇。逐節點走完一段劇本 */
 import { useEffect, useState } from 'react';
-import type { StoryNode } from '../content/schema.ts';
+import type { StoryChapter, StoryNode } from '../content/schema.ts';
 import { portraitOf } from './art.ts';
-import { nameOf, story } from './content.ts';
+import { nameOf } from './content.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { dataUri, FIGURES } from './world/figures.ts';
 
@@ -60,17 +60,18 @@ function Reading({ node, onDone, onAnswer }: { node: Passage; onDone: () => void
       }} />
       {done && <p className="why">{q.explanation}</p>}
       <div className="row">
-        <button type="button" className="quiet" onClick={() => setLetter(true)}>回頭看信</button>
+        <button type="button" className="quiet" onClick={() => setLetter(true)}>回頭再讀</button>
         {done && <button type="button" className="go" onClick={() => {
           if (index + 1 >= node.questions.length) return onDone();
           setIndex(index + 1); setPicked([]);
-        }}>{index + 1 < node.questions.length ? '下一題' : '收好這封信'}</button>}
+        }}>{index + 1 < node.questions.length ? '下一題' : '讀完了'}</button>}
       </div>
     </section>
   );
 }
 
-export function StoryPanel({ at, until, onAt, onAnswer, onBattle, onFlag, onStop, onEnding }: {
+export function StoryPanel({ story, place, at, until, onAt, onAnswer, onBattle, onFlag, onStop, onEnding }: {
+  story: StoryChapter; /** 結局按鈕上的地名 */ place: string;
   at: string; until?: string | undefined;
   /** 走到新的節點，供存檔記住位置 */
   onAt: (id: string) => void; onAnswer: (id: string, choice: number) => void;
@@ -94,7 +95,7 @@ export function StoryPanel({ at, until, onAt, onAnswer, onBattle, onFlag, onStop
     );
     case 'ending': return (
       <section className="sheet low ending"><p className="count">寫回了這一頁</p><h2>{node.title}</h2>
-        <button type="button" className="go" onClick={() => onEnding(node.endingId)}>看看石磨鎮</button></section>
+        <button type="button" className="go" onClick={() => onEnding(node.endingId)}>看看{place}</button></section>
     );
     default: return null;
   }

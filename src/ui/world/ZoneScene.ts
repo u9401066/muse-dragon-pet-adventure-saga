@@ -4,11 +4,11 @@ import type { Foe, Zone, ZoneObject } from '../../content/schema.ts';
 import { isTooHard } from '../../engine/foe.ts';
 import { isBlocked, step, TILE, tileAt } from '../../engine/map.ts';
 import { INK } from './ink.ts';
-import { emit, hold, stick } from './link.ts';
-import { drawGranary, drawGround, drawHouse, drawMill, drawProp, drawRock, drawTree } from './town.ts';
+import { boots, emit, hold, stick } from './link.ts';
+import { drawBin, drawGranary, drawGround, drawHouse, drawMill, drawProp, drawRock, drawTree, PROPS, type Prop } from './town.ts';
 import { Blank, Party } from './walker.ts';
 
-export interface ZoneInit { zone: Zone; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; at: [number, number] | null; big: number; dpr: number; still: boolean }
+export interface ZoneInit { zone: Zone; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; at: [number, number] | null; big: number; dpr: number; still: boolean }
 interface Actor { o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; tag?: Phaser.GameObjects.Text }
 
 export class ZoneScene extends Phaser.Scene {
@@ -16,6 +16,7 @@ export class ZoneScene extends Phaser.Scene {
   party!: Party;
   private blank!: Blank;
   private actors: Actor[] = [];
+  private chests = new Map<string, Phaser.GameObjects.Image>();
   private near: ZoneObject | null = null;
   private mark!: Phaser.GameObjects.Text;
   private target: string | null = null;
@@ -30,7 +31,7 @@ export class ZoneScene extends Phaser.Scene {
   }
 
   create(data: ZoneInit): void {
-    this.d = data; this.actors = []; this.near = null;
+    this.d = data; this.actors = []; this.chests.clear(); this.near = null;
     const { zone, dpr } = data, cols = zone.rows[0]!.length, rows = zone.rows.length, W = cols * TILE, H = rows * TILE;
     this.cameras.main.setBackgroundColor('#cdb583').setZoom(dpr).setBounds(0, 0, W, H);
     this.add.image(0, 0, this.art(`${zone.id}-ground`, () => drawGround(zone, 2))).setOrigin(0).setScale(0.5).setDepth(-10);
@@ -57,7 +58,7 @@ export class ZoneScene extends Phaser.Scene {
   private place(o: ZoneObject): void {
     const [w, h] = o.size ?? [1, 1], x = (o.at[0] + w / 2) * TILE, y = (o.at[1] + h) * TILE;
     const building = {
-      granary: () => drawGranary('一百二十日'), mill: drawMill, house: () => drawHouse(4),
+      granary: () => drawGranary('一百二十日'), mill: drawMill, house: () => drawHouse(4), bin: drawBin,
     }[o.sprite];
     if (building) {
       this.add.image(x, y, this.art(o.sprite, building)).setOrigin(0.5, 1).setScale(0.5).setDepth(y - 8);
@@ -75,8 +76,10 @@ export class ZoneScene extends Phaser.Scene {
       this.actors.push(actor);
       return;
     }
-    const key = o.sprite === 'sign' || o.sprite === 'stone' ? this.art(o.sprite, () => drawProp(o.sprite as 'sign' | 'stone')) : o.sprite;
+    const prop = o.kind === 'chest' && this.d.opened.includes(o.id) ? 'chest-open' : o.sprite;
+    const key = PROPS.includes(o.sprite) ? this.art(prop, () => drawProp(prop as Prop)) : o.sprite;
     const img = this.add.image(x, y - 4, key).setOrigin(0.5, 0.95).setScale(o.kind === 'npc' ? 64 / 368 : 0.5).setDepth(y - 4);
+    if (o.kind === 'chest') this.chests.set(o.id, img);
     if (o.kind === 'npc' && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   }
 
@@ -107,6 +110,11 @@ export class ZoneScene extends Phaser.Scene {
     this.point(null);
   }
 
+  openChest(id: string): void {
+    this.d.opened.push(id);
+    this.chests.get(id)?.setTexture(this.art('chest-open', () => drawProp('chest-open')));
+  }
+
   calm(id: string): void {
     const a = this.actors.find((e) => e.o.id === id);
     if (!a) return;
@@ -117,10 +125,10 @@ export class ZoneScene extends Phaser.Scene {
   }
 
   override update(time: number, delta: number): void {
-    const dt = Math.min(delta, 50), zone = this.d.zone, v = hold.on ? 0 : (136 * dt) / 1000;
+    const dt = Math.min(delta, 50), zone = this.d.zone, v = hold.on ? 0 : (136 * (1 + boots.pace) * dt) / 1000;
     const p = step(zone, this.party.x, this.party.y, stick.x * v, stick.y * v);
     this.party.moveTo(p.x, p.y, dt);
-    this.blank.wipe(p.x, p.y, 190);
+    this.blank.wipe(p.x, p.y, 190 * (1 + boots.sight));
     for (const a of this.actors) {
       if (this.d.calmed.includes(a.o.id) || hold.on) continue;
       const cx = a.img.x, cy = a.img.y - TILE / 2, dx = a.goal.x - cx, dy = a.goal.y - cy, d = Math.hypot(dx, dy);

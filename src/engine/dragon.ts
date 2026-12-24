@@ -122,8 +122,9 @@ export const INTERACTIONS = {
   pet: { mood: 4, bond: 1 },
 } as const satisfies Record<string, Partial<Record<NeedKey, number>>>;
 
-export function applyInteraction(needs: DragonNeeds, kind: keyof typeof INTERACTIONS): DragonNeeds {
+/** extra 覆寫部分數值，例如不同食物的飽食與心情 */
+export function applyInteraction(needs: DragonNeeds, kind: keyof typeof INTERACTIONS, extra: Partial<Record<NeedKey, number>> = {}): DragonNeeds {
   const next = { ...needs };
-  for (const [k, v] of Object.entries(INTERACTIONS[kind])) next[k as NeedKey] += v ?? 0;
+  for (const [k, v] of Object.entries({ ...INTERACTIONS[kind], ...extra })) next[k as NeedKey] += v ?? 0;
   return clampNeeds(next);
 }

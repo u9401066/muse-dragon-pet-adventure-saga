@@ -74,6 +74,7 @@ const effectSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('flag'), flag: z.string().min(1) }),
   z.object({ kind: z.literal('coins'), amount: z.number().int().nonnegative() }),
   z.object({ kind: z.literal('decoration'), id: z.string().min(1) }),
+  z.object({ kind: z.literal('item'), id: z.string().min(1) }),
 ]);
 
 /** 閱讀題（WORLD §6.3）：四層次，答案必須能從殘卷文本找到根據 */
@@ -297,13 +298,21 @@ export const zoneSchema = z
     objects: z.array(
       z.object({
         id: z.string().min(1),
-        kind: z.enum(['building', 'npc', 'clue', 'foe']),
+        kind: z.enum(['building', 'npc', 'clue', 'foe', 'chest']),
         sprite: z.string().min(1),
         name: z.string().min(1),
         at: pointSchema,
         size: pointSchema.optional(),
         talk: z.array(z.string().min(1)).optional(),
+        /** 故事解開之後改說這些話 */
+        later: z.array(z.string().min(1)).optional(),
+        /** 只在故事解開之前或之後出現 */
+        when: z.enum(['before', 'after']).optional(),
         foe: z.string().optional(),
+        /** 和他說完話可以打開的商店（src/content/shops.json） */
+        shop: z.string().optional(),
+        /** 箱子裡的東西，只能拿一次 */
+        loot: z.object({ coins: z.number().int().positive().optional(), items: z.array(z.string()).optional() }).optional(),
       }),
     ),
     /** 主線節拍：在哪個物件觸發哪一段劇本 */
@@ -322,20 +331,52 @@ export type ZoneObject = Zone['objects'][number];
 
 // ── 商品（docs/shop.md）────────────────────────────────
 
-export const itemSchema = z.object({
+const itemBase = {
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string().min(1).max(8),
-  /** food 餵龍、decor 龍巢擺設（不影響強弱）、tool 旅途用品 */
-  kind: z.enum(['food', 'decor', 'tool']),
   /** null 為非賣品，只能從旅途取得 */
   price: z.number().int().positive().nullable(),
-  /** 商店裡看到的一兩句話，寫來歷，不寫廣告 */
+  /** 看到物品時的一兩句話，寫來歷，不寫廣告 */
   text: z.string().min(1).max(60),
-  /** assets/ 底下的圖檔路徑 */
-  art: z.string().regex(/^items\/item-[a-z0-9-]+\.webp$/),
-  /** 食物效果 */
-  effect: z.object({ hunger: z.number().int().min(0).max(100), mood: z.number().int().min(0).max(30) }).optional(),
-}).refine((i) => (i.kind === 'food') === (i.effect !== undefined), '只有食物要寫效果，而且一定要寫');
+  /** assets/ 底下的圖檔路徑；還沒有圖就不寫，畫面會用墨線圖示代替 */
+  art: z.string().regex(/^items\/item-[a-z0-9-]+\.webp$/).optional(),
+};
+/** 裝備能力，一件只有一種。數值為小幅加成，不取代答題（docs/items.md） */
+export const perkSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.enum(['slash', 'breath', 'guard', 'time', 'pace', 'sight']), amount: z.number().min(0.01).max(0.2) }),
+  z.object({ kind: z.enum(['stars', 'hint', 'berry']), amount: z.number().int().min(1).max(2) }),
+]);
+export type Perk = z.infer<typeof perkSchema>;
+
+export const itemSchema = z.discriminatedUnion('kind', [
+  /** 餵龍 */
+  z.object({ ...itemBase, kind: z.literal('food'), effect: z.object({ hunger: z.number().int().min(0).max(100), mood: z.number().int().min(0).max(30) }) }),
+  /** 龍巢擺設，不影響強弱 */
+  z.object({ ...itemBase, kind: z.literal('decor') }),
+  /** 用掉就沒有的旅途用品：hint 劃掉一個錯誤選項、heal 戰鬥中恢復體力、home 回到長明城 */
+  z.object({ ...itemBase, kind: z.literal('tool'), use: z.enum(['hint', 'heal', 'home']) }),
+  /** 裝備：weapon、shield、charm 給希爾薇，cape、bell 給幼龍 */
+  z.object({ ...itemBase, kind: z.literal('gear'), slot: z.enum(['weapon', 'shield', 'charm', 'cape', 'bell']), perk: perkSchema }),
+]);
 export const itemFileSchema = z.object({ items: z.array(itemSchema).min(1) })
-  .refine((f) => new Set(f.items.map((i) => i.id)).size === f.items.length, '商品 id 不可重複');
+  .refine((f) => new Set(f.items.map((i) => i.id)).size === f.items.length, '物品 id 不可重複');
 export type Item = z.infer<typeof itemSchema>;
+export type Gear = Extract<Item, { kind: 'gear' }>;
+
+export const shopFileSchema = z.object({
+  shops: z.array(z.object({
+    id: z.string().min(1), name: z.string().min(1), keeper: z.string().min(1), greeting: z.string().min(1), thanks: z.string().min(1),
+    /** 賣海語的攤子可以議價 */
+    haggle: z.boolean(), stock: z.array(z.string()).min(1),
+  })).min(1),
+});
+export type Shop = z.infer<typeof shopFileSchema>['shops'][number];
+
+/** 議價：聽懂芬恩的海語，當天打九折 */
+export const haggleFileSchema = z.object({
+  haggles: z.array(z.object({
+    id: z.string().min(1), band: z.enum(['low', 'high']), says: z.string().min(1), prompt: z.string().min(1),
+    choices: z.array(z.string().min(1)).length(3), answer: z.number().int().min(0).max(2), explanation: z.string().min(1),
+  }).refine((q) => new Set(q.choices).size === 3, '選項不可重複')).min(1),
+});
+export type Haggle = z.infer<typeof haggleFileSchema>['haggles'][number];
