@@ -227,3 +227,9 @@
 | `foes/lost-courier-horse-blank.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 135496 | `4013655fb72fe6033bd3a6479d30b4eb8795a355d5bf29e30b982c159c3d873d` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
 | `foes/lost-courier-horse-charge.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 148446 | `1bbcc282e0e11ff00fb790b67f727dd42f52205035f3672063ea4de1808814ff` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
 | `foes/lost-courier-horse-restored.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 141336 | `063c10c85784f21b1618b55355238783dabc3748ab1c91d6d28d4903ab85a562` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
+| `foes/tankard-imp-blank.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 640x1024 WebP | 77220 | `5fbb019582abd9f7d0e80d0a117ee4d72a41a419a1fb23c75cee15ee50d2004f` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/tankard-imp-charge.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 640x1024 WebP | 104602 | `8c3a83686a12fc4d563376af6f93457df42cbf76685d8afd99cd06428f4c98c7` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/tankard-imp-restored.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 640x1024 WebP | 79324 | `ccf3bab05f804832bb7329520a84714eb83a2444629f5c4e383c1faf346dcf92` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/bookworm-blank.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 800x1024 WebP | 79992 | `0973597002e9c4558f99ed6c44ccc54c86b8a4331234c5c08dda4fb2eb6c7fdc` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/bookworm-charge.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 800x1024 WebP | 82076 | `f8c5b687b2003bc98d85ca13d3efa4605deee2211f3b6dd40cb973fbf4021a49` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/bookworm-restored.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 800x1024 WebP | 86532 | `2fa019aa4e8b46697597c9060ca75f867092750a3431d31f57ee9027f31eeb4d` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
