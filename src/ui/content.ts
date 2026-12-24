@@ -16,6 +16,7 @@ import setJson from '../content/sets.json';
 import shopJson from '../content/shops.json';
 import type { Difficulty } from '../engine/battle.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
+import { mathBatch, mathById } from '../engine/mathgen.ts';
 import { objectsOf } from '../engine/map.ts';
 import type { Content } from '../save/actions.ts';
 import type { Subject } from '../save/types.ts';
@@ -57,11 +58,14 @@ const { haggles } = haggleFileSchema.parse(haggleJson);
 
 const banks = bankFiles.map((f) => questionFileSchema.parse(f)).map((b) => ({ ...b, questions: b.questions.filter((q) => q.status === 'published') }));
 /** 對手種類決定學科，程度決定年級（WORLD §7.2.1） */
-export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>): Question[] => {
+export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>, wrong: readonly string[] = []): Question[] => {
   const all = banks.filter((b) => b.subject === KIND_SUBJECT[foe.kind] && b.grade === foe.level).flatMap((b) => b.questions);
   // 先出沒答對過的；剩太少時才混入舊題
   const fresh = all.filter((q) => !seen[q.id]);
-  return fresh.length >= 30 ? fresh : all;
+  if (KIND_SUBJECT[foe.kind] !== 'math') return fresh.length >= 30 ? fresh : all;
+  // 數學另外現出新題；答錯過的現出題要放回來，錯題才劃得掉
+  const made = mathBatch(foe.level, 1, Math.random), again = wrong.flatMap((id) => { const q = id.startsWith(`math-g${foe.level}-`) ? mathById(id) : undefined; return q ? [q] : []; });
+  return [...(fresh.length + made.length >= 30 ? fresh : all), ...made, ...again];
 };
 
 /** 解咒戰的對手：借用墨漬鬼影的身形，名字與句子來自物品 */
@@ -74,9 +78,9 @@ export const curseFoe = (item: string): Foe => {
 const REALLY_HARD = /-(hard|hub|cc\d+)-/;
 /** 解咒只出自己程度裡最難的題，五科輪流，不讓題數多的科目佔滿 */
 export const hardQuestions = (grade: number, seen: Readonly<Record<string, number>>): Question[] => {
-  const level = grade >= 5 ? 5 : 3, all = banks.filter((b) => b.grade === level).flatMap((b) => b.questions).filter((q) => q.difficulty === 3 && q.type === 'choice' && REALLY_HARD.test(q.id));
+  const level = grade >= 5 ? 5 : 3, all = [...banks.filter((b) => b.grade === level).flatMap((b) => b.questions).filter((q) => q.difficulty === 3 && q.type === 'choice' && REALLY_HARD.test(q.id)), ...mathBatch(level, 1, Math.random, [3])];
   const fresh = all.filter((q) => !seen[q.id]), from = fresh.length >= 12 ? fresh : all, bySubject = new Map<string, Question[]>();
-  for (const q of from) { const s = index.get(q.id)!.subject; bySubject.set(s, [...(bySubject.get(s) ?? []), q]); }
+  for (const q of from) { const s = lookup(q.id)!.subject; bySubject.set(s, [...(bySubject.get(s) ?? []), q]); }
   return [...bySubject.values()].flatMap((list) => list.map((q) => [Math.random(), q] as const).sort((a, b) => a[0] - b[0]).slice(0, 8).map(([, q]) => q));
 };
 
@@ -105,7 +109,9 @@ for (const s of scripts) for (const h of heardIn(scriptOf('questId' in s ? s.que
   index.set(h.id, { subject: 'english', difficulty: 1, answer: -1, word: h.word, prompt: `聽寫：${gap(h.en, h.word)}`, right: h.word, explanation: h.zh });
 /** 所有閱讀題，供學習紀錄統計四個層次 */
 export const readingLevels: readonly [string, ReadingLevel][] = [...index].flatMap(([id, e]) => (e.level ? [[id, e.level] as [string, ReadingLevel]] : []));
-export const lookup = (id: string): Entry | undefined => index.get(id);
+/** 現出的數學題不在索引裡，由題號還原 */
+const madeEntry = (id: string): Entry | undefined => { const q = mathById(id); return q?.choices && typeof q.answer === 'number' ? { subject: 'math', difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation } : undefined; };
+export const lookup = (id: string): Entry | undefined => index.get(id) ?? madeEntry(id);
 
 /** 結算時查詢的內容（src/save/actions.ts） */
 export const content: Content = {

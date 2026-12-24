@@ -14,15 +14,15 @@ import type { World } from './world/index.ts';
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ foe, grade, time, world, team, tools, seen, friend, hard, onEnd, onAnswer, onWin, onUse }: {
-  foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>;
+export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong, friend, hard, onEnd, onAnswer, onWin, onUse }: {
+  foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[];
   /** 已經復名、只是來練習的夥伴 */
   friend: boolean; /** 解咒戰只出這些最難的題 */ hard?: Question[] | undefined; onEnd: (won: boolean) => void; onAnswer: (q: Question, choice: number) => Gains; onWin: () => Gains;
   /** 行囊裡可用的提示用品與熱湯；onUse 用掉一個，成功才回傳 true */
   tools: { hint: number; heal: number }; onUse: (kind: 'hint' | 'heal') => boolean;
 }) {
   const pool = useRef<Question[] | null>(null);
-  pool.current ??= hard ?? questionsFor(foe, seen);
+  pool.current ??= hard ?? questionsFor(foe, seen, wrong);
   const known = useRef(friend).current; // 勝利後 friend 會變，本場以開戰時為準
   const used = useRef(new Set<string>());
   const next = (d: Duel) => { const q = draw(pool.current!, used.current, d.difficulty, Math.random); used.current.add(q.id); return q; };

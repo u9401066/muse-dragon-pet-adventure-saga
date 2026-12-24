@@ -279,7 +279,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         </section>
       )}
       {o?.kind === 'battle' && world && save && <BattlePanel foe={rival(o.fight)} hard={o.fight.curse ? hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
-        team={teamFor(o.fight.foe)} seen={save.progress.seen} friend={!o.fight.curse && save.progress.restored.includes(o.fight.foe)}
+        team={teamFor(o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} friend={!o.fight.curse && save.progress.restored.includes(o.fight.foe)}
         onAnswer={(q: Question, choice) => act({ type: 'answer', id: q.id, choice }).gains}
         onWin={() => { const { gains } = act(o.fight.curse ? { type: 'lift', item: o.fight.curse } : { type: 'win', foe: o.fight.foe }); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next); return gains; }}
         onEnd={(won) => endFight(o.fight, won)}

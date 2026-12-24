@@ -141,7 +141,8 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
         day.correct++;
         // 同一題第二次答對減半，第三次起四分之一
         gains.xp = Math.max(1, Math.floor(REWARD.answer[q.difficulty] / [1, 2, 4][Math.min(times, 2)]!));
-        progress.seen[action.id] = times + 1;
+        // 現出的數學題每次都不同，記下來只會讓存檔一直變大
+        if (!action.id.includes('-gen-')) progress.seen[action.id] = times + 1;
         if (times === 0) { if (action.type === 'dictate') gains.berries = 1; else gains.coins = REWARD.answerCoins; }
         if (missed >= 0) progress.wrongBook.splice(missed, 1);
       } else if (missed < 0) progress.wrongBook.push(action.id);
