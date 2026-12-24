@@ -59,6 +59,8 @@
 
 ## 重畫全圖
 
+圖章（山、樹、城堡、地標）由 Codex 交到 `assets/maps/stamps/`，有檔案就自動換上，清單見 [`map-art-list.md`](map-art-list.md)。
+
 1. 改 `src/content/maps/kingdom.json` 的地點，或 `scripts/maps/draw-kingdom.ts` 的地形。
 2. `bun run scripts/maps/draw-kingdom.ts dist/kingdom.svg`
 3. 用瀏覽器開啟 SVG（需安裝[霞鶩文楷 TC](https://github.com/lxgw/LxgwWenKaiTC)，OFL 授權），以 2 倍截圖、縮成 1800×2520 後存成 WebP（品質 78，≤500KB）。
