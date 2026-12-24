@@ -318,11 +318,60 @@ export class BattleScene extends Phaser.Scene {
     this.ward = g;
     if (!this.d.still) this.tweens.add({ targets: g, scale: { from: 0.5, to: 1 }, alpha: { from: 0, to: 1 }, duration: 260, ease: 'Back.out' });
   }
+  /** 三燈港與雷痕崖。大招和原本的 140ms 命中點同步，擋下時停在護盾上。 */
+  private heavyEffect(blocked: boolean): void {
+    if (this.d.still) return;
+    const id = this.d.foe.id, x = this.w * (blocked ? .42 : .255), y = this.mid(this.sylvie);
+    const m = this.m, start = this.foe.x - .2 * m;
+    if (id === 'net-crab') {
+      const net = this.add.graphics({ x: start, y: this.mid(this.foe) }).setDepth(6);
+      const r = (blocked ? .43 : .74) * m;
+      for (const [width, color] of [[3, 0x522a14], [1.35, 0xffda92]] as const) {
+        net.lineStyle(width, color, .95).strokeCircle(0, 0, r);
+        for (let i = -4; i <= 4; i++) {
+          const a = i * r / 5, d = Math.sqrt(r * r - a * a);
+          net.lineBetween(-d, a, d, a).lineBetween(a, -d, a, d);
+        }
+      }
+      for (let i = 0; i < 8; i++) {
+        const a = i * Math.PI / 4;
+        net.fillStyle(i ? 0xe6b267 : 0xb53b23).fillCircle(r * Math.cos(a), r * Math.sin(a), m * .058);
+      }
+      net.setScale(.12);
+      this.tweens.add({ targets: net, x: blocked ? x + r : x, y, angle: 135, scale: 1, duration: 140, ease: 'Sine.out' });
+      this.tweens.add({ targets: net, alpha: 0, delay: 170, duration: 160, onComplete: () => net.destroy() });
+    } else if (id === 'half-thunderbird') {
+      // 從鳥翼引出折線，不讓木樁跟著飛或讓整個畫面閃白。
+      const arc = this.add.graphics().setDepth(6);
+      const source = this.mid(this.foe) - .25 * m, d = start - x;
+      for (const [width, color, alpha] of [[10, 0x86bbfb, .32], [4, 0xb7edff, .95], [1.8, 0xffffff, 1]] as const) {
+        arc.lineStyle(width, color, alpha).beginPath().moveTo(start, source)
+          .lineTo(x + d * .50, y + m * .03).lineTo(x + d * .56, y - .18 * m)
+          .lineTo(x + d * .22, y + .1 * m).lineTo(x + d * .26, y - .1 * m).lineTo(x, y).strokePath();
+      }
+      arc.setAlpha(0);
+      this.tweens.add({ targets: arc, alpha: 1, delay: 60, duration: 80, hold: 70, yoyo: true, onComplete: () => arc.destroy() });
+    } else if (id === 'cairn-hound') {
+      const texture = this.mote('earth');
+      for (let i = 0; i < 7; i++) {
+        const stone = this.add.image(start, this.mid(this.foe), texture).setDepth(6).setScale(m * (i % 2 ? .002 : .0013));
+        const travel = { t: 0 };
+        this.tweens.add({ targets: travel, t: 1, duration: 290, delay: i * 6, onUpdate: () => {
+          const t = travel.t * 2, fall = Math.max(0, t - 1);
+          const end = x + m * (blocked ? .07 : .10 * (i - 3));
+          stone.setPosition(start + (end - start) * Math.min(t, 1) + fall * m * .3,
+            y + m * (fall * fall * .9 - Math.sin(Math.min(1, t) * Math.PI) * (.25 + i * .065) + (i - 3) * .09));
+          stone.setRotation(i + t * 3).setAlpha(1 - fall);
+        }, onComplete: () => stone.destroy() });
+      }
+    }
+  }
   /** 對手行動。與出劍同回合時稍後才動，讓孩子看清先後 */
   strike(damage: number, blocked: boolean, heavy: boolean, delay = 0): void {
     this.time.delayedCall(delay, () => {
       this.stance('attack');
-      this.dash(this.foe, -this.w * (heavy ? 0.285 : 0.21));
+      if (heavy) this.heavyEffect(blocked);
+      if (this.d.foe.id !== 'half-thunderbird') this.dash(this.foe, -this.w * (heavy ? 0.285 : 0.21));
       this.time.delayedCall(this.d.still ? 0 : 140, () => {
         if (!this.d.still) this.cameras.main.shake(heavy ? 240 : 130, heavy ? 0.012 : 0.005);
         if (blocked) {

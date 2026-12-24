@@ -39,7 +39,7 @@
 | `battle/millstone-dawn.webp` | 石磨鎮戰鬥背景 | 1600x900 WebP | 380784 | `b272062a436f3378428812b54b2b4267a6c03129278c3fb312b105e6db88783d` | ImageGen、ImageMagick，晨光下的水磨、麥田、糧倉與空曠石板廣場 |
 | `battle/open-road.webp` | 野外大道戰鬥背景 | 1600×900 WebP | 345428 | `c4078a23e6a6f229b839b76a7123698a269c17061820e8b2e488917d6d73a951` | ImageGen、ImageMagick，秋日遠山、零星樹叢與石里程碑，土路上的兩道車轍貫穿前景 |
 | `battle/whisperwood.webp` | 低語林戰鬥背景 | 1600×900 WebP | 325520 | `cc390e0d86eb4c53b6fe03d302dbf8d1be550ade4eca9df1f113d80e152e13e9` | ImageGen、ImageMagick，巨木間斜射的陽光落在林地，苔石旁的樹皮像空白的羊皮紙 |
-| `battle/crossroads-inn.webp` | 岔路旅店戰鬥背景 | 1600×900 WebP | 318130 | `07d1ed76739af02bc8f928582188c14778540eb09f45d9290b36cecf0fb02c93` | ImageGen、ImageMagick，秋夜十字路口的五支木路標，旅店窗光照著停靠的馬車 |
+| `battle/crossroads-inn.webp` | 岔路旅店・初春雨夜 | 1600x900 WebP | 333268 | `35685e45b7438c122e6e19d4a3d4823dc53c6a4e5c834253ba60f4565dc5e7c6` | ImageGen 依原稿修改、ImageMagick 轉檔，雨痕、初春新芽、五片路牌，移除秋色 |
 | `battle/sealed-library.webp` | 封印書庫戰鬥背景 | 1600×900 WebP | 308266 | `d35ed4b91302ae1dfccb22c447a1194f2259c7a9584a065ff7c87878ab47cfa3` | ImageGen、ImageMagick，月光照亮三層書架間的浮塵，鎖鏈閱讀桌與螺旋石階分列兩側 |
 | `battle/goose-relay.webp` | 雁歸驛戰鬥背景 | 1600×900 WebP | 323694 | `c0ef3ad3083e56e4da39bd5946e45538b51ff72ae5e434ff5753655a571170e7` | ImageGen、ImageMagick，黃昏風沙中的東方驛站，殘簷下的題詩白牆與碑亭，石階半埋在沙裡 |
 | `portraits/sylvie-gentle.webp` | 希爾薇對話表情 | 821x1024 WebP | 144862 | `5d31b4f71a235f89d1a790f56b1636fc4b435b8e5d00d4053263757ebda4a2bd` | ImageGen、ImageMagick，以平靜版為基準，銀髮騎士溫柔、堅定、驚訝、哀傷 |
@@ -160,6 +160,9 @@
 | `foes/ink-wraith-blank.webp` | 墨漬鬼影失名 | 1024×945 WebP，透明背景 | 132006 | `cb60ad44cae3847ea21519dd5814d739c63af86cc619fbcd0c14ab6c120454af` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，白羽筆別在兜帽，墨影從羊皮紙伸出手，左上光、手繪墨線 |
 | `foes/ink-wraith-charge.webp` | 墨漬鬼影蓄力 | 1024×945 WebP，透明背景 | 123490 | `66a32ee0c480c88a243216be5b3f2fda81a3b7382606bb82d2d6902c5807307b` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，衣袖化成墨潮，捲起羽筆，左上光、手繪墨線 |
 | `foes/ink-wraith-restored.webp` | 墨漬鬼影復名 | 1024×945 WebP，透明背景 | 131250 | `713499cf942118c003cdbbbb32360c17849f18ca7ad4d0954448307dd42e1a00` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，還原成羊皮紙手抄本單頁，金箔小鳥和藤蔓取代文字，左上光、手繪墨線 |
+| `portraits/hank-neutral.webp` | 漢克（平常） | 870×1024 WebP，透明背景 | 129846 | `a5c1f23a0f40f4c7e18cbb4a7db625ab67022c124c74c0da79b40c282524319e` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十五歲掌鐘人，短灰鬍、厚呢帽與深綠油布外衣，手提防風燈，平常 |
+| `portraits/hank-sad.webp` | 漢克（難過） | 870×1024 WebP，透明背景 | 130008 | `cd7446c899ca4cdb0028e393fde03b5bcba2a2b57dc26f3b9ca764735e207072` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十五歲掌鐘人，短灰鬍、厚呢帽與深綠油布外衣，手提防風燈，難過 |
+| `portraits/hank-surprised.webp` | 漢克（吃驚） | 870×1024 WebP，透明背景 | 132574 | `0ce30f5a034a864a6748905265c0050d38889ac6de3ed222650ccc8aee5a469a` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十五歲掌鐘人，短灰鬍、厚呢帽與深綠油布外衣，手提防風燈，吃驚 |
 | `portraits/glenn-neutral.webp` | 葛蘭（平常） | 893×1024 WebP，透明背景 | 122404 | `ce5e20021732a0ce23f6c7ed5a6099c7606eec9815ac5b445219cf92354f7b7d` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十餘歲的司庫，寬肩、灰鬢、深藍羊毛斗篷、舊鑰匙，雙手捧木碗熱湯，平常 |
 | `portraits/glenn-weary.webp` | 葛蘭（疲倦） | 893×1024 WebP，透明背景 | 123674 | `67dcb6847b156488d06ccd2af311c16fd44e56826bf9d4b0614baa3a1a087aeb` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十餘歲的司庫，寬肩、灰鬢、深藍羊毛斗篷、舊鑰匙，雙手捧木碗熱湯，疲倦 |
 | `portraits/glenn-exposed.webp` | 葛蘭（被問倒） | 893×1024 WebP，透明背景 | 122944 | `03fadc1db93cc2631192101ad9b79bfaaea5f0c06d3bb07a0355bfda3044fc94` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十餘歲的司庫，寬肩、灰鬢、深藍羊毛斗篷、舊鑰匙，雙手捧木碗熱湯，被問倒 |
@@ -191,6 +194,12 @@
 | `map/npc-bart.webp` | 巴特地圖立牌 | 512×768 WebP，透明背景 | 10062 | `74b42a20a07c1855bd48ddadac1151c15b974812a48c9417dcb26ee8047ffd62` | ImageGen、ImageMagick，中古歐洲奇幻，白鬍老廚子，磚紅捲袖、補丁圍裙與大木勺，正面站姿，依立繪配色，左上光，無地面陰影 |
 | `map/npc-mira.webp` | 米菈地圖立牌 | 512×768 WebP，透明背景 | 7360 | `ba6a3ee37f679d3993a7e4f53d0b5d4e094d83a7bfcf5f2a56b8c73b6c72d753` | ImageGen、ImageMagick，中古歐洲奇幻，十歲短髮女孩，磚紅斗篷、深藍上衣與黃銅礦燈，正面站姿，依立繪配色，左上光，無地面陰影 |
 | `map/npc-bram.webp` | 小布地圖立牌 | 512×768 WebP，透明背景 | 7670 | `141a0550e9b331cceb0801ec305c9cb60e12f278d009f6d7a35fdccd85684675` | ImageGen、ImageMagick，中古歐洲奇幻，石磨鎮八歲男孩，過大軟帽、缺一顆門牙、補丁短斗篷與皮靴，依小布立繪，左上光，無地面陰影 |
+| `ref/npc-martha.webp` | 三燈港人物設定稿：瑪莎 | 1600×1000 WebP | 144428 | `581ee577866f472012abf73e8520234f95eeffdb71ef28e9be30891ba0144296` | ImageGen、ImageMagick、SVG，五十歲旅店主人，深棕灰髮盤髻，海風吹紅單頰，深藍裙與白圍裙，木碗湯匙托盤，身高 1.62 公尺，對照希爾薇 1.60 公尺剪影 |
+| `ref/npc-hank.webp` | 三燈港人物設定稿：漢克 | 1600×1000 WebP | 167436 | `9f8ba56b2882070f224e58be31364114addb30ff77100dfd2f46683a5db1971c` | ImageGen、ImageMagick、SVG，五十五歲掌鐘人，灰短鬍、厚呢帽與深綠油布外衣，防風提燈與鐘繩，身高 1.74 公尺，對照希爾薇 1.60 公尺剪影 |
+| `ref/npc-anno.webp` | 三燈港人物設定稿：安諾 | 1600×1000 WebP | 138310 | `3922702754bb39225908e3377c7e376472fe6df106aa4e7f066687f6bc0781a9` | ImageGen、ImageMagick、SVG，二十二歲船匠學徒，濃眉、深棕髮夾著刨花，棕色背心，刻刀入鞘，身高 1.77 公尺，對照希爾薇 1.60 公尺剪影 |
+| `ref/npc-tilly.webp` | 三燈港人物設定稿：蒂莉 | 1600×1000 WebP | 164256 | `4c36182d6397177ae58353179e30f388ea8b47dd491af9772cf395ad12d0d5ef` | ImageGen、ImageMagick、SVG，九歲女孩，深棕辮子一長一短，過大的圍裙、條紋襪與疊起的木碗，身高 1.30 公尺，對照希爾薇 1.60 公尺剪影 |
+| `ref/npc-shipwright.webp` | 三燈港人物設定稿：歐文 | 1600×1000 WebP | 169920 | `90c8fd5a97462f54e559e2882786820ad641af7cff27afcb13e67cbb7277fbec` | ImageGen、ImageMagick、SVG，七十歲老船匠，禿頂、長白鬍夾著刨花，多口袋帆布圍裙與摸亮的鐵釘，身高 1.65 公尺，對照希爾薇 1.60 公尺剪影 |
+| `ref/npc-cora.webp` | 三燈港人物設定稿：珂拉 | 1600×1000 WebP | 158524 | `ae2f4444fbe51ae00f167c93e19398d345667b5e40823c0f08baa19285d5633a` | ImageGen、ImageMagick、SVG，回憶中十五歲的少女，唱歌時張著嘴，深棕雙辮、旅行斗篷與布包，身高 1.56 公尺，對照希爾薇 1.60 公尺剪影 |
 | `map/npc-finn.webp` | 芬恩地圖立牌 | 512×768 WebP，透明背景 | 13082 | `6c066bc3438e123b61a1047aae1fece97f52b1e67639df81b37fec57d4ab2129` | ImageGen、ImageMagick，中古歐洲奇幻，海民商人，頭巾、金耳環與比肩膀寬的木背架，正面站姿，依立繪配色，左上光，無地面陰影 |
 | `map/npc-clerk.webp` | 燭匠地圖立牌 | 512×768 WebP，透明背景 | 9742 | `297d877567f019a314ccf1415b409200725d12d843ed1bcc0fbad0b78ea7cf75` | ImageGen、ImageMagick，中古歐洲奇幻，燭火商鋪店主，苔綠衣、沾蠟的圍裙、腰掛蠟燭與銅燭台，正面站姿，依立繪配色，左上光，無地面陰影 |
 | `map/house-b.webp` | 石磨鎮民宅乙 | 576×640 WebP，透明背景 | 83022 | `ebb725f04cbe6d62ab2aa105776c269817aeac3351e781df0abbfd6533a504cc` | ImageGen、ImageMagick，中古歐洲奇幻，藍灰石板屋頂、苔綠窗板與紫花，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
@@ -291,3 +300,46 @@
 | `battle/tower-scales.webp` | 衡塔對證・演出試稿 | 1600x900 WebP | 286858 | `f9ca04f6a1a0e954f9cb8dc2f94324efac84cb452ee92381c3afc56dd0c4fa5f` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
 | `battle/masters/glenn-stand.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 110996 | `5ea902ea6dca5409b93387b5c818bd489ea7bc2e030166d7561647821aad9a27` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
 | `battle/masters/glenn-yield.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 108926 | `169087d0e4b8063e085e5f2d110df611e638e51e9a90e290528a71a62569ee80` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
+| `scenes/ch-g3-millstone-wall--n10.webp` | 石牛復名・山林與藍鵲 | 1080x720 WebP | 217488 | `890677d8a9219391ed9a4c035a10f30d4ec42a3898804a7231d08bffb2686acc` | ImageGen 原創、ImageMagick 轉檔，參照石牛設定，生態查證見 ART-DIRECTION.md |
+| `ref/npc-ruben.webp` | 雷痕崖人物設定圖 · 魯本 | 1600×1000 WebP，羊皮紙色底 | 168328 | `cfea12f34a964714be556651a9da21c63633993549d8084ef0a729ca14e09e22` | ImageGen、ImageMagick 與專案共用設定圖版面，60 歲，1.72 公尺，寬鼻與花白鬍鬚，灰外套、牽手石和破洞手套，以希爾薇 1.60 公尺剪影對照 |
+| `ref/npc-ike.webp` | 雷痕崖人物設定圖 · 艾克 | 1600×1000 WebP，羊皮紙色底 | 161236 | `b1c1fbc634f2d0b13cf36f16e1f4491afd260c57854e6e5a8680da3688ed2370` | ImageGen、ImageMagick 與專案共用設定圖版面，55 歲，1.70 公尺，寬鼻、刮淨鬍鬚，褐外套、低帽簷與留有茶印的半張紙條，以希爾薇 1.60 公尺剪影對照 |
+| `ref/npc-cairn-man.webp` | 雷痕崖人物設定圖 · 阿石（洛伊） | 1600×1000 WebP，羊皮紙色底 | 152820 | `f55b523baaa2dd1e0f51caa05491699730c78d4444a22b8db6e37632452b2e7d` | ImageGen、ImageMagick 與專案共用設定圖版面，35 歲，1.73 公尺，栗色長髮、薄灰衫、扁石與三結羊毛鞋墊，以希爾薇 1.60 公尺剪影對照 |
+| `ref/npc-salt-peddler.webp` | 雷痕崖人物設定圖 · 鹽販 | 1600×1000 WebP，羊皮紙色底 | 161882 | `733f630b4754abcb649b7afcf7ae6dae8b9e310ddfc36a1685bbfac09d097fd4` | ImageGen、ImageMagick 與專案共用設定圖版面，50 歲，1.70 公尺，紅臉、兩撮鬍子、寬邊帽、鹽漬外套、蠟布推車與驢子，以希爾薇 1.60 公尺剪影對照 |
+| `ref/npc-boy.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 116764 | `7d40b944d164bb98cbd92319f5d444dc5e1069db10f0182bbaed43f6441e28a4` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
+| `ref/npc-thomas.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 124032 | `2c40aed4a4c9251ea54953b490e85ca9305ece2847c1bf5a9990b1eb35ea81d3` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
+| `ref/npc-mira.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 113718 | `69bb67b22288da193a37a0bcc88bad1a7eb11b19823474b9c401d4a2688bfa5c` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
+| `ref/npc-rose.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 133610 | `53c055f6aa9ae61871e93f81b357f0ee52b70f873c23e028eef96ea5f3dbbdec` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
+| `scenes/ch-g5-silent-granary--c01.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 198080 | `7d855a411492027ea34299510151adbf9824522dfcb3c193c697ab87bb87a9f6` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
+| `scenes/ch-g5-silent-granary--t02.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 191808 | `9af74624a4e2ce693c80775a8d778cdc6e1ac0e1460950d7054f496c465d9130` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
+| `scenes/ch-g5-silent-granary--p02.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 199970 | `1bc42b8c5cbb132fbef0cd94b4b6bc0fc21e8021136ce5b753ff355556fa2408` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
+| `scenes/ch-g5-silent-granary--t04a.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 213986 | `22e5d7e73f70a3e5b93e658033eaf7c67c9cd65ed96d361fe38e558176564bcb` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
+| `scenes/ch-g5-silent-granary--t04b.webp` | 第四十一頁・並肩守火 | 1080x720 WebP | 207268 | `cf7d4da6dbe222a15949a35b4d8098329aa1ca18a7a74ff749683f54272e895d` | ImageGen 依巴特、葛蘭與希爾薇設定繪製，確認門內空倉、ImageMagick 轉檔 |
+| `ref/npc-shepherd.webp` | 葛妲人物設定圖 | 1600×1000 WebP | 160348 | `59c59a46372d9c201d35dd3d4b1bc0bc77e9738c6c70b28142da17725fca85a7` | ImageGen、ImageMagick、SVG，1.60 公尺，歪帽、三結收邊與十六道刻痕的彎頭牧杖，附希爾薇等比例剪影與色票 |
+| `ref/npc-nisha.webp` | 妮莎人物設定圖 | 1600×1000 WebP | 157220 | `c4cead506eead186579f8859dd3295a213f0c0886f26cd85650697f0fd7c8401` | ImageGen、ImageMagick、SVG，1.35 公尺，承襲祖母的瞇眼笑，羊毛背心與綁髮的紅毛線，附希爾薇等比例剪影與色票 |
+| `ref/npc-cian.webp` | 席恩人物設定圖 | 1600×1000 WebP | 130368 | `d4f7ab091b878f1d1a26ced534b9fc1cbec01772aaf3e314c9613cbd9f20c467` | ImageGen、ImageMagick、SVG，1.79 公尺，亞麻色束髮、沾泥深藍長袍、厚簿子與舊紙條，附希爾薇等比例剪影與色票 |
+| `ref/npc-cian-boy.webp` | 少年席恩人物設定圖 | 1600×1000 WebP | 134798 | `3ba821d8efc96acbb18dd47297aeee52fbb12b538137f41f90bc04d0e6b54d31` | ImageGen、ImageMagick、SVG，1.58 公尺，十四歲短髮，袖口捲三摺，攜銅鈴舌布袋與結霜手套，附希爾薇等比例剪影與色票 |
+| `ref/npc-elaine.webp` | 伊蓮人物設定圖 | 1600×1000 WebP | 161570 | `3d27b679b1d26112a4b28143f8db8c4ad2194987f9554599c50d38ee0824487a` | ImageGen、ImageMagick、SVG，1.72 公尺，深色亂髮、褪色星圖刺繡長袍與黃銅星盤，附希爾薇等比例剪影與色票 |
+| `ref/npc-clerk.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 111978 | `9a09fce9927d09b2660a5dbfc9b06f4f437d4f158d2d17891bc73a0336370b2d` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `ref/npc-torben.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 116636 | `22ee71474c6199856402a96b464104102ff5d310b92dc8b1a1236ba1ce19224c` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `ref/npc-dugan.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 117768 | `c7ffd5d419c99921483d76e0bbeebafac62a68ae875aa21dbedbc4f19f63548f` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `ref/npc-ada.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 107170 | `78844d755bf66f69e73ef9a0405b114ef885313e495ac8fc02f6a1b16664d6d2` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `ref/npc-kober.webp` | 無聲穀窖與三燈港・人物設定 | 1600x1000 WebP | 109134 | `e6dbb3f4488884ff98190f916fbae9d7b9213b76f6e39d87894060285d2d5cb3` | ImageGen 依人物清單繪製、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `ref/npc-finn.webp` | 無聲穀窖與三燈港・人物設定 | 1600x1000 WebP | 128778 | `4c7e09ca579d527ee7212738df3e3475ef417c2310093941db21466105fe6a11` | ImageGen 依人物清單繪製、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `foes/lost-courier-horse-blank.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 135496 | `4013655fb72fe6033bd3a6479d30b4eb8795a355d5bf29e30b982c159c3d873d` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
+| `foes/lost-courier-horse-charge.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 148446 | `1bbcc282e0e11ff00fb790b67f727dd42f52205035f3672063ea4de1808814ff` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
+| `foes/lost-courier-horse-restored.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 141336 | `063c10c85784f21b1618b55355238783dabc3748ab1c91d6d28d4903ab85a562` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
+| `items/item-quay-rope-boots.webp` | 繩底短靴 | 256×256 WebP，透明背景 | 13324 | `38194efb6828f445a854aafa769822bb4ea10411fe090216bc9a16beecae1754` | ImageGen、ImageMagick，三燈港物品圖示，繩編鞋底的碼頭短靴 |
+| `items/item-oar-leather-vest.webp` | 划槳皮甲 | 256×256 WebP，透明背景 | 11286 | `26a55d021522304515cd81dbae8cc1ce2c38f2bddecfb23560ddffd473f26ed9` | ImageGen、ImageMagick，三燈港物品圖示，皮甲兩側留有弧形缺口，方便划槳 |
+| `items/item-net-menders-mitts.webp` | 補網手套 | 256×256 WebP，透明背景 | 13252 | `779f32849f90d425b6092583d3289093c233e67a5177d1bd57fe4b9439348a7e` | ImageGen、ImageMagick，三燈港物品圖示，掌心和拇指補皮，兩根食指露出指尖 |
+| `items/item-wayfarer-quilted-coat.webp` | 旅人厚布甲 | 256×256 WebP，透明背景 | 14186 | `6a74521b72de46f2e8544b14173c9c045f2ce0e6f27fc90037a9f5165b02e2b3` | ImageGen、ImageMagick，三燈港物品圖示，夾著羊毛的麻布護甲，左胸口有小口袋 |
+| `items/item-mill-watch-brooch.webp` | 守夜銅扣 | 512×512 WebP，透明背景 | 43096 | `7c04afd096ad9c5ff7c0fdc3e8b7a7fd231cca7428f973387bb0b7172c5e0673` | ImageGen、ImageMagick，三燈港物品圖示，麥穗紋給人摸得發亮的舊銅扣 |
+| `items/item-first-flight-crest.webp` | 小帆額帶 | 256×256 WebP，透明背景 | 7120 | `f1b01200c91d2fbae862d6476010940688db3643098710629f74447e631c0ada` | ImageGen、ImageMagick，三燈港物品圖示，額帶上縫著迎風揚起的三角小白帆 |
+| `items/item-stamping-boots.webp` | 愛跺腳的靴子 | 256×256 WebP，透明背景 | 12188 | `58aa9ff48a34cabcbe141711285790b1b7237da9b697af72b0c3f19dd65b94db` | ImageGen、ImageMagick，三燈港物品圖示，兩隻自己跳起舞的紅靴，鞋跟有鐵片和微捲的墨線 |
+| `items/item-mistbell-patina.webp` | 霧鐘的銅綠 | 256×256 WebP，透明背景 | 15656 | `337cde69ff8e216b1af370d537aec5b26fee63fd41c777c5bc1a073cbdd01fdc` | ImageGen、ImageMagick，三燈港物品圖示，一片曲面銅綠，帶有鐘口葉紋 |
+| `items/item-treant-bud-scales.webp` | 老樹人的芽衣 | 256×256 WebP，透明背景 | 9276 | `b386250ef7810ad1f4d916efe0dcb3f5d035640fcbb9c5ba0ee80640b4595272` | ImageGen、ImageMagick，三燈港物品圖示，褐色薄殼裡還帶了初春的嫩綠 |
+| `items/item-pitch-shaving.webp` | 船棚松脂 | 256×256 WebP，透明背景 | 11970 | `f5c6bf266c238e6e6b3e4e8e5654bd579b6708bb2025437d9137e18fd65429ad` | ImageGen、ImageMagick，三燈港物品圖示，琥珀色松脂裡黏著一點木屑 |
+| `scenes/ch-g5-silent-granary--t03.webp` | 第四十一頁・稻草站過的夜 | 1080x720 WebP | 196852 | `6d3d15da8405706e5c18d3945e58faf2ca61d680b58a7d67a82ef2fed70fb57a` | ImageGen 依寇爾設定、復名稻草騎士和空倉插圖繪製，ImageMagick 轉檔 |
+| `portraits/tilly-neutral.webp` | 蒂莉（平常） | 731×1024 WebP，透明背景 | 160920 | `064379fca958cb0db564bae88fa35c8dc72981d5c0f0e22b289a843d82828e97` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，深棕長短辮、寬大圍裙，抱著五只疊起的木碗 |
+| `portraits/ruben-neutral.webp` | 魯本（平常） | 903×1024 WebP，透明背景 | 182098 | `f86162545256fd6cbdee3f3188be8fd281d1d32403cc20cba2336984f5faa31f` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，寬鼻、花白大鬍子，破手套捧著砌牆石 |
+| `portraits/nisha-neutral.webp` | 妮莎（平常） | 743×1024 WebP，透明背景 | 150900 | `4f1016567fc4151a7a6cb34b8f741be5c7ed7c31c9f0b63e2f99e5a039827eb4` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，紅毛線綁辮、袖口沾羊毛，雙手捧著一團紅毛線 |
+| `portraits/ike-neutral.webp` | 艾克（平常） | 847×1024 WebP，透明背景 | 150788 | `57eaa6aca80ea50c94f6142889d6f6eb69d59709de0c546006f71c2a8c063d55` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，寬鼻、褐外套，壓低帽子，手持半張舊紙條 |
