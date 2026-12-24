@@ -119,6 +119,9 @@ import scene11 from '../../assets/scenes/ch-g5-silent-granary--t04b.webp';
 import look0 from '../../assets/battle/looks/flame-breath.webp';
 import look1 from '../../assets/battle/looks/flame-hurt.webp';
 import look2 from '../../assets/battle/looks/flame-idle.webp';
+import look3 from '../../assets/battle/looks/frost-breath.webp';
+import look4 from '../../assets/battle/looks/frost-hurt.webp';
+import look5 from '../../assets/battle/looks/frost-idle.webp';
 export const ITEM: Readonly<Record<string, string>> = {
   'blue-quill': item0,
   'calf-stone-shoe': item1,
@@ -248,4 +251,7 @@ export const LOOK: Readonly<Record<string, string>> = {
   'flame-breath': look0,
   'flame-hurt': look1,
   'flame-idle': look2,
+  'frost-breath': look3,
+  'frost-hurt': look4,
+  'frost-idle': look5,
 };

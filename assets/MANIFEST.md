@@ -349,3 +349,6 @@
 | `foes/bookworm-blank.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 800x1024 WebP | 79992 | `0973597002e9c4558f99ed6c44ccc54c86b8a4331234c5c08dda4fb2eb6c7fdc` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
 | `foes/bookworm-charge.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 800x1024 WebP | 82076 | `f8c5b687b2003bc98d85ca13d3efa4605deee2211f3b6dd40cb973fbf4021a49` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
 | `foes/bookworm-restored.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 800x1024 WebP | 86532 | `2fa019aa4e8b46697597c9060ca75f867092750a3431d31f57ee9027f31eeb4d` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `battle/looks/frost-idle.webp` | 霜晶少年龍待機 | 1200×1024 WebP，透明背景 | 178438 | `a6b6f76af2f4ca837889a3b88fd2b047ca5c49890f4863f6140f372f94d2029c` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，冰藍晶角與霜紋翼膜，緋紅披巾，腳底中心 (480, 992) |
+| `battle/looks/frost-breath.webp` | 霜晶少年龍吐息 | 1200×1024 WebP，透明背景 | 174816 | `03b1b62f51092a66de2cdeec6b6182f2fd2c3753bee8875139036db0511c7630` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，冰藍晶角與霜紋翼膜，緋紅披巾，腳底中心 (480, 992) |
+| `battle/looks/frost-hurt.webp` | 霜晶少年龍受擊 | 1200×1024 WebP，透明背景 | 129912 | `f5fae378d12d6af896bad494aacca1fe7dd74d38cc28109798fa62eed5b2dc0c` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，冰藍晶角與霜紋翼膜，緋紅披巾，腳底中心 (480, 992) |
