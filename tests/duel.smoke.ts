@@ -197,19 +197,25 @@ describe('喚名戰的預告和實際結算一致', () => {
     }
   });
 });
+
 test('外觀只影響少年龍，讀圖不全或切回銀白時三種動作一起還原', () => {
-  const poses = lookTextures('juvenile', 'flame');
-  expect(poses.length).toBe(3);
-  expect(lookTextures('hatchling', 'flame')).toEqual([]);
   expect(lookTextures('juvenile', 'unknown')).toEqual([]);
   expect(juvenileArt('juvenile', 'silver', () => true)).toBe('actor-juvenile');
-  expect(juvenileArt('juvenile', 'flame', k => !k.endsWith('-hurt'))).toBe('actor-juvenile');
-  expect(juvenileArt('juvenile', 'flame', () => true)).toBe('actor-juvenile-flame');
-  const bell = wardrobe.find(g => g.slot === 'bell')!;
-  for (const [key, url] of poses) {
-    expect(url).toEndWith('/' + key.slice('actor-juvenile-'.length) + '.webp');
-    const base = mountOf(key.replace('-flame-', '-'), bell);
-    expect(base).toBeDefined();
-    expect(mountOf(key, bell)).toEqual(base);
+  const gear = wardrobe.filter(item => item.slot === 'bell' || item.slot === 'cape');
+  expect(gear.length).toBeGreaterThan(0);
+  for (const look of ['flame', 'frost', 'rock', 'cloud', 'branch']) {
+    const poses = lookTextures('juvenile', look);
+    expect(poses.length).toBe(3);
+    expect(lookTextures('hatchling', look)).toEqual([]);
+    expect(juvenileArt('juvenile', look, () => true)).toBe('actor-juvenile-' + look);
+    for (const [key, url] of poses) {
+      expect(juvenileArt('juvenile', look, k => k !== key)).toBe('actor-juvenile');
+      expect(url).toEndWith('/' + key.slice('actor-juvenile-'.length) + '.webp');
+      for (const item of gear) {
+        const base = mountOf(key.replace('-' + look + '-', '-'), item);
+        expect(base).toBeDefined();
+        expect(mountOf(key, item)).toEqual(base);
+      }
+    }
   }
 });
