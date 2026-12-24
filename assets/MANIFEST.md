@@ -192,3 +192,10 @@
 | `map/in-ladder.webp` | 閣樓木梯 | 168×440 WebP，透明背景 | 24600 | `ea4dc086b5cc29d48d585657116d3da9f8ae56f320e26e6f07c79c8e6310d069` | ImageGen、ImageMagick，中古奇幻室內立牌，麻繩綁住兩端的九級木梯，踏板間鏤空，正面略俯視、左上光、無地面陰影 |
 | `map/in-sacks.webp` | 麥袋與空麻袋 | 324×236 WebP，透明背景 | 28124 | `a228d493b46ca8338ab0c7cd99944108da29ee0b23cc32e96e84568fb40068af` | ImageGen、ImageMagick，中古奇幻室內立牌，兩個草繩結與折好的空麻袋，布上織著雙紅條，正面略俯視、左上光、無地面陰影 |
 | `map/in-door.webp` | 石拱木門 | 232×328 WebP，透明背景 | 29040 | `a00a487568f8ed60f829fbaae6733f496a51b8d8d171b1af7c702f99b85f1ced` | ImageGen、ImageMagick，中古奇幻室內立牌，圓拱石框、直木板、兩道鍛鐵鉸鏈與圓門環，正面略俯視、左上光、無地面陰影 |
+| `map/prop-bin.webp` | 穀窖的空倉格 | 576×516 WebP，透明背景 | 73748 | `ff78fa575f12c5c7247e935f6e6674768cce3803fab96723327e459da9a0a2b5` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，圓木空倉與石檻，正中有鐵環活板 |
+| `map/prop-stone-wall.webp` | 兩兄弟的石牆 | 384×152 WebP，透明背景 | 20306 | `7204e0f14536c52e86ba4d27159dc49b54f451ef27c3df952f5c500d9ff8908a` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，交錯乾砌的石塊，頂端用扁石壓平 |
+| `map/prop-dead-tree.webp` | 雷劈過的枯樹 | 344×392 WebP，透明背景 | 26852 | `da0fa87701eedd1f9d857aa30fc2cb9f04574002b2398dee9eb1dca3213df810` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，灰白枯枝、斷木和貫穿樹皮的焦痕 |
+| `map/prop-boat-hull.webp` | 架在岸上的小船 | 480×420 WebP，透明背景 | 35152 | `45b82e7e5a81db233b522e8a8f3dbca08359b368b25b6236c9f632e6fc5ff176` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，木墩托起船底，船舷漆成海藍色，短桅桿還沒掛上帆 |
+| `map/prop-net.webp` | 港口的漁網 | 344×308 WebP，透明背景 | 35348 | `4fb9a827a7b059314cf72f7d2ec84ce4c34b92efcf2234678bb986dcfce1e084` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，紅藍線補過的漁網，三顆浮子與小木牌 |
+| `map/prop-fishrack.webp` | 曬魚架 | 360×284 WebP，透明背景 | 24416 | `4c3379bcae2583366d221e5737a2e24a54152ade137d2cb50aa9d07e20fafb58` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，一排銀魚中間留出少了一條魚的空位 |
+| `map/prop-anchor.webp` | 舊船錨 | 188×232 WebP，透明背景 | 9200 | `e0724979420ff2dcebabb305157340dd148de5c10af080d497843c2779d99184` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，斑駁鐵錨、橫木和勾住錨尖的一截海草 |
