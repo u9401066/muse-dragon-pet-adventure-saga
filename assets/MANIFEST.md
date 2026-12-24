@@ -184,3 +184,11 @@
 | `map/prop-lamp-lit.webp` | 街燈點亮 | 112×336 WebP，透明背景 | 26990 | `14732c14f45bfaf8b09038a732ad2effd4be3463d3809913affa616c9cb3b49d` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，石座、木柱、尖頂銅燈，玻璃內的燭光 |
 | `map/prop-chest.webp` | 木寶箱 | 208×216 WebP，透明背景 | 45120 | `d0bd5c2c840da36abb9fade94a480746ffa0612c16c165cd61eaadcdf9f3a883` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，胡桃木箱、弧形箱蓋、鐵箍與黃銅鎖孔 |
 | `map/prop-chest-open.webp` | 木寶箱開啟 | 208×216 WebP，透明背景 | 52120 | `0f242afde33f01bbd143dc26cf6d1a97f377e55aa06633fbe18a1a701b41e01f` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，胡桃木箱、弧形箱蓋向上掀起、內裡空蕩、鐵箍與黃銅鎖孔 |
+| `map/in-hearth.webp` | 石砌壁爐 | 356×440 WebP，透明背景 | 53288 | `793fc5cae249fe2317bca53dc1d6e14f92eeb02c5ea9d4951ca916e5421ae36c` | ImageGen、ImageMagick，中古奇幻室內立牌，明火、懸在爐心的黑鐵燉鍋與銅壺，正面略俯視、左上光、無地面陰影 |
+| `map/in-bookshelf.webp` | 橡木書架 | 188×344 WebP，透明背景 | 23770 | `24c53a8dfd2106fc800d29302781bd6e35f545830e1d61b469590694ed69029b` | ImageGen、ImageMagick，中古奇幻室內立牌，四層精裝書、紅繩卷軸與百合木雕，正面略俯視、左上光、無地面陰影 |
+| `map/in-desk.webp` | 書桌 | 192×188 WebP，透明背景 | 12250 | `bb47dfdd39ce017187d1ba3ebf1e67d9f4e118f29ee9a22078a54d5aaae82019` | ImageGen、ImageMagick，中古奇幻室內立牌，攤開的帳冊、紅書籤、墨水壺、鵝毛筆與兩截殘燭，正面略俯視、左上光、無地面陰影 |
+| `map/in-bed.webp` | 拼布床鋪 | 160×304 WebP，透明背景 | 18108 | `f5c1e9a5bd6bf5d52b808bf2423e1d7f960e24fee0174a387c29582b1f29b37a` | ImageGen、ImageMagick，中古奇幻室內立牌，奶白枕頭與紅金藍綠舊布被，長向朝下，正面略俯視、左上光、無地面陰影 |
+| `map/in-table.webp` | 矮桌和凳子 | 364×232 WebP，透明背景 | 30258 | `ec70f0a66fbaa54f6628f5991719faefa267dd2bc5e822341ff5c1cc5d26f4d9` | ImageGen、ImageMagick，中古奇幻室內立牌，長桌下收著矮凳，燭淚從桌角垂到桌腳，正面略俯視、左上光、無地面陰影 |
+| `map/in-ladder.webp` | 閣樓木梯 | 168×440 WebP，透明背景 | 24600 | `ea4dc086b5cc29d48d585657116d3da9f8ae56f320e26e6f07c79c8e6310d069` | ImageGen、ImageMagick，中古奇幻室內立牌，麻繩綁住兩端的九級木梯，踏板間鏤空，正面略俯視、左上光、無地面陰影 |
+| `map/in-sacks.webp` | 麥袋與空麻袋 | 324×236 WebP，透明背景 | 28124 | `a228d493b46ca8338ab0c7cd99944108da29ee0b23cc32e96e84568fb40068af` | ImageGen、ImageMagick，中古奇幻室內立牌，兩個草繩結與折好的空麻袋，布上織著雙紅條，正面略俯視、左上光、無地面陰影 |
+| `map/in-door.webp` | 石拱木門 | 232×328 WebP，透明背景 | 29040 | `a00a487568f8ed60f829fbaae6733f496a51b8d8d171b1af7c702f99b85f1ced` | ImageGen、ImageMagick，中古奇幻室內立牌，圓拱石框、直木板、兩道鍛鐵鉸鏈與圓門環，正面略俯視、左上光、無地面陰影 |
