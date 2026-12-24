@@ -14,7 +14,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; cursor: poin
 .row { display: flex; gap: 10px; } .row > * { flex: 1; }
 
 .title { position: absolute; inset: 0; display: flex; align-items: flex-end; background-size: cover; background-position: 50% 30%; background-color: var(--deep); z-index: 5; }
-.title > div { width: 100%; padding: 20px 24px calc(22px + env(safe-area-inset-bottom)); display: grid; gap: 12px; } .title h1 { font-size: 38px; letter-spacing: .06em; } .title .go { font-size: 19px; }
+.title > div { width: 100%; background: linear-gradient(#ecdcb400, #ecdcb4 56px); padding: 60px 24px calc(22px + env(safe-area-inset-bottom)); display: grid; gap: 12px; } .title h1 { font-size: 38px; letter-spacing: .06em; } .title .go { font-size: 19px; }
 fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 6px; } legend { font-size: 14px; color: var(--soft); padding: 0 0 2px; }
 fieldset label { flex: 1; text-align: center; border: 1.5px solid var(--ink); border-radius: 6px; padding: 8px 2px; min-height: 46px; background: var(--paper); } fieldset input { position: absolute; opacity: 0; } fieldset label:has(:checked) { background: var(--ink); color: #fbf4dc; } fieldset label:has(:focus-visible) { outline: 3px solid #2f6a8c; outline-offset: 2px; }
 
