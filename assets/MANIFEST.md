@@ -27,8 +27,8 @@
 | `portraits/sylvie-neutral.webp` | 希爾薇・平靜 | 780x1024 WebP | 287498 | `b9b19b48ec0914d45ee6703e90765e5e1253389fcbc4c97cc64071aefcdaa5f1` | ImageGen、ImageMagick，以 sylvie-ref.jpg 為參考，銀髮藍眼、銀甲緋紅披風、正面半身、透明背景 |
 | `foes/gate-lion-blank.webp` | 石磨鎮戰鬥對手 | 1024x932 WebP | 197070 | `616b440e4bdea674008ff842fa24c5d9f3ef996ffeada7b708f0a239e35e7a01` | ImageGen、ImageMagick，石牛失銘與復原、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
 | `foes/paper-kite-blank.webp` | 石磨鎮戰鬥對手 | 1024x1002 WebP | 170064 | `dae826f462c46653b29728bd8788859ab3777a7d9e71c8db2b4c0d7b3d520357` | ImageGen、ImageMagick，石牛失銘與復原、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
-| `foes/stone-ox-blank.webp` | 石磨鎮戰鬥對手 | 1024x856 WebP | 165084 | `13f8d1bc48a26befbccb193c150658b5e0c2459b0578e25a9a74c6fd9b9d0ca7` | ImageGen、ImageMagick，石牛失銘與復原、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
-| `foes/stone-ox-restored.webp` | 石磨鎮戰鬥對手 | 1024x847 WebP | 129580 | `bad4ce3166947612967f3589ace73c9c5593fea28cd130b7deb097244fae4b8e` | ImageGen、ImageMagick，石牛失銘與復原、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
+| `foes/stone-ox-blank.webp` | 石牛失名 | 1024×850 WebP，透明背景 | 75816 | `b1ff1fc44c12f74fd71a79a63390995552e788caa05e86dcc9005971240db643` | ImageGen、ImageMagick，歐洲中古失名者，石牛失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/stone-ox-restored.webp` | 石牛復名 | 1024×850 WebP，透明背景 | 79558 | `bda7564e79ec56325c1ba6940d972530534da13fc380afeb548a9f353b5c8177` | ImageGen、ImageMagick，歐洲中古失名者，石牛復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `battle/millstone-dawn.webp` | 石磨鎮戰鬥背景 | 1600x900 WebP | 380784 | `b272062a436f3378428812b54b2b4267a6c03129278c3fb312b105e6db88783d` | ImageGen、ImageMagick，晨光下的水磨、麥田、糧倉與空曠石板廣場 |
 | `portraits/sylvie-gentle.webp` | 希爾薇對話表情 | 821x1024 WebP | 144862 | `5d31b4f71a235f89d1a790f56b1636fc4b435b8e5d00d4053263757ebda4a2bd` | ImageGen、ImageMagick，以平靜版為基準，銀髮騎士溫柔、堅定、驚訝、哀傷 |
 | `portraits/sylvie-determined.webp` | 希爾薇對話表情 | 819x1024 WebP | 144032 | `9062be28df74220751a885492659453f92778b755288f7dcf37c8a7aba390511` | ImageGen、ImageMagick，以平靜版為基準，銀髮騎士溫柔、堅定、驚訝、哀傷 |
@@ -40,9 +40,9 @@
 | `portraits/dragon-sad.webp` | 幼龍對話表情 | 805x1024 WebP | 121144 | `c63caaf801bd331ce831ebb21e181781c8d086f322e9d7cb7707e3cd3ce5dc5d` | ImageGen、ImageMagick，參考 dragon-evolution-ref.jpg，銀白幼龍、緋紅披風，平靜、興奮、哀傷、飢餓 |
 | `portraits/thomas-moved.webp` | 湯瑪對話表情 | 1024x946 WebP | 159326 | `0edf0a7b640d94ae317ae7fefde9720e152fe65bff5bf8d73dd072af85af748e` | ImageGen、ImageMagick，白髮守倉人穿舊圍裙手持墨桶，平靜與感動 |
 | `portraits/thomas-neutral.webp` | 湯瑪對話表情 | 1024x941 WebP | 151194 | `8a4feb61090c5e0feb500ad49a0a61411cdbe2f19d60132d1236bf1b21960087` | ImageGen、ImageMagick，白髮守倉人穿舊圍裙手持墨桶，平靜與感動 |
-| `battle/actors/dragon-idle.webp` | 幼龍等身站姿（暫用） | 1200×1024 WebP，透明背景 | 81724 | `0001aba40a7e901ecd50ab0664d9c1c70d6a83d3f32eda2f87260cf1a0115b36` | 由 `ref/sylvie-dragon-scale.webp` 裁切去背，等 Codex A 組交件後替換 |
+| `battle/actors/dragon-idle.webp` | 幼龍待機 | 1200×1024 WebP，透明背景 | 65428 | `d3302aca5699482b1186c99102e8083981a37f28751fce03df038d69c70ced7e` | ImageGen、ImageMagick，參照等身待機圖，幼龍待機、向右、晨光自左上，腳底中心 (480, 992) |
 | `battle/actors/sylvie-idle.webp` | 希爾薇拔劍待機 | 1200×1024 WebP，透明背景 | 143306 | `7968e46c604b75be653298de55cb29d24edd848942fa75b77b4725420ecf93d9` | Codex 產圖，腳底中心 (480, 992) |
-| `battle/actors/juvenile-idle.webp` | 少年龍等身站姿（暫用） | 1200×1024 WebP，透明背景 | 110998 | `246c750e34993924e1ef71b3f45a37fcb46f30106fa7646d5460afc82d9c61c1` | 由 `ref/sylvie-dragon-scale.webp` 裁切去背；1 公尺＝560 px，腳底中心 (480, 992) |
+| `battle/actors/juvenile-idle.webp` | 少年龍待機 | 1200×1024 WebP，透明背景 | 93112 | `ff833c0b3e69913968f1abe24f620ca013f9f96995f394c07b9449f92d87ffae` | ImageGen、ImageMagick，參照等身待機圖，少年龍待機、向右、晨光自左上，腳底中心 (480, 992) |
 | `items/item-mill-loaf.webp` | 石磨麥包 | 512×512 WebP，透明背景 | 36048 | `9ac4697e2680662bc0942310fc5e7a8148df5d9211e996d06c0beb97f71b07dd` | ImageGen、ImageMagick，以星莓為參考，石磨麥包單件圖示、深色細輪廓、左上高光、金色細節 |
 | `items/item-ridge-pear.webp` | 山泉梨 | 512×512 WebP，透明背景 | 28470 | `a3c39c107fb9f99157fb474420ca50faeb72915c95ea361b2e6482fd44cf8964` | ImageGen、ImageMagick，以星莓為參考，山泉梨單件圖示、深色細輪廓、左上高光、金色細節 |
 | `items/item-harbor-fish.webp` | 鹽烤銀魚 | 512×512 WebP，透明背景 | 28782 | `d130e4d2a434fa7f983bbdb0789ed9a78fbdb3b4560258d872f0227eea58c885` | ImageGen、ImageMagick，以星莓為參考，鹽烤銀魚單件圖示、深色細輪廓、左上高光、金色細節 |
@@ -58,3 +58,49 @@
 | `items/item-old-compass.webp` | 舊黃銅羅盤 | 512×512 WebP，透明背景 | 36110 | `c9489731b0ca4a75c2c527f0d0017dd41b48e2c0fea9a78997a2850d6d74445f` | ImageGen、ImageMagick，以星莓為參考，舊黃銅羅盤單件圖示、深色細輪廓、左上高光、金色細節 |
 | `items/item-road-map.webp` | 驛路手圖 | 512×512 WebP，透明背景 | 31892 | `7122e15ac09eaff78ae1e861e52ccc7ec33bc2fdaad4f4d31cf2f3846d88f2a1` | ImageGen、ImageMagick，以星莓為參考，驛路手圖單件圖示、深色細輪廓、左上高光、金色細節 |
 | `items/item-lookout-glass.webp` | 望海鏡 | 512×512 WebP，透明背景 | 28328 | `653871d247966b19833c478d32059a4dddd39b5852ed940e8defca600df2df18` | ImageGen、ImageMagick，以星莓為參考，望海鏡單件圖示、深色細輪廓、左上高光、金色細節 |
+| `battle/actors/sylvie-windup.webp` | 希爾薇舉劍 | 1200×1024 WebP，透明背景 | 92298 | `39a167af6e8052c3ac6a6f7458f95af07e4dbdec9c72d32d9fc41ac8fc677223` | ImageGen、ImageMagick，參照等身待機圖，希爾薇舉劍、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/actors/sylvie-attack.webp` | 希爾薇跨步揮劍 | 1200×1024 WebP，透明背景 | 89510 | `547c2ae493b6b10a565c8fb481455c4a4237e2a5d2ecc8e48a4b5d9cbe70804e` | ImageGen、ImageMagick，參照等身待機圖，希爾薇跨步揮劍、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/actors/sylvie-guard.webp` | 希爾薇橫劍格擋 | 1200×1024 WebP，透明背景 | 90360 | `a7ea9f638faaec57e55facff852e97987493dde97e418581c041ac9d45b9afb1` | ImageGen、ImageMagick，參照等身待機圖，希爾薇橫劍格擋、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/actors/sylvie-hurt.webp` | 希爾薇踉蹌 | 1200×1024 WebP，透明背景 | 84258 | `e2e5f72d8345ab281ecdd30bcaf6e881fd1d96d46407eab024429163b26c752e` | ImageGen、ImageMagick，參照等身待機圖，希爾薇踉蹌、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/actors/dragon-breath.webp` | 幼龍吐息 | 1200×1024 WebP，透明背景 | 74686 | `72acb8308272db5eb0c2bc1caf5d3f46d5a85fe902db82ea781ae26f2f327a7d` | ImageGen、ImageMagick，參照等身待機圖，幼龍吐息、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/actors/dragon-hurt.webp` | 幼龍受擊 | 1200×1024 WebP，透明背景 | 53966 | `e95b5136a12018b90a61e04448a665f6d2dc5712238915b8bf9754c51a7f4f92` | ImageGen、ImageMagick，參照等身待機圖，幼龍受擊、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/actors/juvenile-breath.webp` | 少年龍吐息 | 1200×1024 WebP，透明背景 | 92586 | `4261a95f3093b9f531738dbed26160b7087ef27bc94ca3b74b6114d9964d69a5` | ImageGen、ImageMagick，參照等身待機圖，少年龍吐息、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/actors/juvenile-hurt.webp` | 少年龍受擊 | 1200×1024 WebP，透明背景 | 68818 | `1241b3417eaa96f335e8ed91cddb821841f491b2daf196a7fc889f14d0f48a19` | ImageGen、ImageMagick，參照等身待機圖，少年龍受擊、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/gear/frost-blade.webp` | 霜紋劍刃 | 426×70 WebP，透明背景 | 8888 | `2b948f0082f6f262db69e94eed70c40ef61caa31147c0be13a00bb402ce5ad84` | ImageGen、ImageMagick，左上晨光、王國金邊、霜紋劍刃獨立穿戴圖層 |
+| `battle/gear/lion-shield.webp` | 獅徽盾 | 205×274 WebP，透明背景 | 20770 | `ad506ec3e26d18f7ad48454daf86cbc03e735a8270f2d2e7c9dba91ce5796f77` | ImageGen、ImageMagick，左上晨光、王國金邊、獅徽盾獨立穿戴圖層 |
+| `battle/gear/jade-pin.webp` | 翠玉胸針 | 261×274 WebP，透明背景 | 21168 | `17cec78fa8b2d0289470488e1544865165800b067b1ac709816fe26d551bdb64` | ImageGen、ImageMagick，左上晨光、王國金邊、翠玉胸針獨立穿戴圖層 |
+| `battle/gear/tidal-scarf.webp` | 潮紋圍巾 | 274×181 WebP，透明背景 | 13382 | `c05fd3813b2daef6126af300717158c28848329bbbb8c124c38606a795967bdf` | ImageGen、ImageMagick，左上晨光、王國金邊、潮紋圍巾獨立穿戴圖層 |
+| `battle/gear/dawn-bell.webp` | 晨光鈴 | 274×236 WebP，透明背景 | 24194 | `9e46ac6c313415168f74e972e6c18abfa3a919f53ad6dd0c7dc8a7d59d8357c3` | ImageGen、ImageMagick，左上晨光、王國金邊、晨光鈴獨立穿戴圖層 |
+| `battle/gear/star-cape.webp` | 星夜披風 | 274×219 WebP，透明背景 | 19958 | `25670418a4a5643755a4577ca82f7613ed81c03f992bc2c2e3257dfcd6f767fe` | ImageGen、ImageMagick，左上晨光、王國金邊、星夜披風獨立穿戴圖層 |
+| `foes/stone-ox-charge.webp` | 石牛蓄力 | 1024×850 WebP，透明背景 | 75560 | `ee86e8f38bbd850e9902b10aafde98737616c6e7b30fa15cb1718b1cf5d60fb2` | ImageGen、ImageMagick，歐洲中古失名者，石牛蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/gate-lion-charge.webp` | 門獅俯身蓄力 | 1024×932 WebP，透明背景 | 130750 | `a3b896f65ed8837db560da890fd454972654f7022f3d1421edf0f6ade5bd3ffd` | ImageGen、ImageMagick，參照失銘原圖、左向、清晨柔光、門獅俯身蓄力 |
+| `foes/paper-kite-charge.webp` | 紙鳶高舉雙翼 | 1024×1002 WebP，透明背景 | 113926 | `fd6a08398548faa09e9129c1be86c2ec03f40ca21d1028d8d2f3d39fdb7e08eb` | ImageGen、ImageMagick，參照失銘原圖、左向、清晨柔光、紙鳶高舉雙翼 |
+| `foes/gate-lion-restored.webp` | 門獅石雕復原 | 1024×932 WebP，透明背景 | 153376 | `354d663209e4d7710078070d7c2e02240ad94630d4547fb846a04f4f5c83f21f` | ImageGen、ImageMagick，參照失銘原圖、左向、清晨柔光、門獅石雕復原 |
+| `foes/paper-kite-restored.webp` | 紙鳶金線復原 | 1024×1002 WebP，透明背景 | 144712 | `9544da04ffc6715967b0a5a18f6787e71a93c042a862f00f24efd462e7cec357` | ImageGen、ImageMagick，參照失銘原圖、左向、清晨柔光、紙鳶金線復原 |
+| `items/item-mill-blade.webp` | 石磨鎮長劍 | 512×512 WebP，透明背景 | 16244 | `4706cd765a029f6828c92b6d39b41cdf07a394f33ac6d05d85652fa2c53da7d5` | ImageGen、ImageMagick，歐洲中古奇幻道具，石磨鎮長劍單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-ridge-sword.webp` | 銀脊長劍 | 512×512 WebP，透明背景 | 21028 | `d9f77a33f1f6bae62083e8a214f51d30b20a47a05ad542aab6ac93b70098c3d8` | ImageGen、ImageMagick，歐洲中古奇幻道具，銀脊長劍單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-door-shield.webp` | 倉門盾 | 512×512 WebP，透明背景 | 26124 | `ed269f3066bb1d01c8d31ce03882079c2143a8335f4b86af5989a5606c106c72` | ImageGen、ImageMagick，歐洲中古奇幻道具，倉門盾單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-weir-shield.webp` | 水閘圓盾 | 512×512 WebP，透明背景 | 34314 | `ca8c2a0ec46a744597e93007b15f2ea84cfca0803ae86adb33c534777da8e13a` | ImageGen、ImageMagick，歐洲中古奇幻道具，水閘圓盾單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-wheat-knot.webp` | 麥稈結 | 512×512 WebP，透明背景 | 52934 | `f52821b27d4be258e02adb7a4a9d1e6d1bb70502bb3b1beb1de250ffaaac3005` | ImageGen、ImageMagick，歐洲中古奇幻道具，麥稈結單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-wool-cape.webp` | 羊毛小披風 | 512×512 WebP，透明背景 | 28348 | `feb40d6580e30116fbe832476f7f5502153b4f7b7dc260acd23c95dbfe63d048` | ImageGen、ImageMagick，歐洲中古奇幻道具，羊毛小披風單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-guard-scarf.webp` | 看守人的圍巾 | 512×512 WebP，透明背景 | 36600 | `04b0c1493843c35e6ce43f6d8f913b5c0d6a5da4477973b7eff69a308feb035d` | ImageGen、ImageMagick，歐洲中古奇幻道具，看守人的圍巾單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-sheep-bell.webp` | 羊鈴 | 512×512 WebP，透明背景 | 20046 | `e6f81ff066c9f6efba5f0b23a8218425280f46d4ac7ef446ffc4bd55e993ec3f` | ImageGen、ImageMagick，歐洲中古奇幻道具，羊鈴單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-ship-bell.webp` | 小船鐘 | 512×512 WebP，透明背景 | 19928 | `7b5a75aea50e918fc82e7cb80894f51257ccae7cfa0149e9416d5e6aa4c8e7c1` | ImageGen、ImageMagick，歐洲中古奇幻道具，小船鐘單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-proof-slip.webp` | 校對籤 | 512×512 WebP，透明背景 | 29972 | `1cd59da72aec3a49dc55c95de75b8575574b691733d1c7f75911959d7047c812` | ImageGen、ImageMagick，歐洲中古奇幻道具，校對籤單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-soup-jar.webp` | 熱湯罐 | 512×512 WebP，透明背景 | 30366 | `e068a5fa55ca324699d49dcabc8767ee6e4d9abce17a9822d7fe4868d8867f51` | ImageGen、ImageMagick，歐洲中古奇幻道具，熱湯罐單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-homing-stone.webp` | 歸途石 | 512×512 WebP，透明背景 | 23938 | `b69b1aa1d71eb3d07a7d4cb8b1ba150423210abba3d25cc22aaf3a0667ce961e` | ImageGen、ImageMagick，歐洲中古奇幻道具，歸途石單件圖示，深墨描線、左上高光與舊金細節 |
+| `foes/parchment-wyvern-blank.webp` | 羊皮飛龍失名 | 1024×875 WebP，透明背景 | 85838 | `1916ee86939a97202663cb380264f6f37095ccacf14d50835f1fba64490a6405` | ImageGen、ImageMagick，歐洲中古失名者，羊皮飛龍失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/parchment-wyvern-charge.webp` | 羊皮飛龍蓄力 | 1024×875 WebP，透明背景 | 84450 | `9648c14501345b068128ecde7e70764c4baf186148381fb723df314fd61d7f71` | ImageGen、ImageMagick，歐洲中古失名者，羊皮飛龍蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/parchment-wyvern-restored.webp` | 羊皮飛龍復名 | 1024×875 WebP，透明背景 | 89196 | `ae3d2518fa421e0be442cbae59ad4ce627bff1f78bd266025923477c7e7ec598` | ImageGen、ImageMagick，歐洲中古失名者，羊皮飛龍復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/gate-gargoyle-blank.webp` | 石像鬼失名 | 896×1024 WebP，透明背景 | 73060 | `2fd070f8678574abd38cad760158872a3570761f1e85f705027a2189d916aced` | ImageGen、ImageMagick，歐洲中古失名者，石像鬼失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/gate-gargoyle-charge.webp` | 石像鬼蓄力 | 896×1024 WebP，透明背景 | 97972 | `ebb8eb7aa449f4ce2502c0b15b8f6221b5392fa2c934ad7d72489cfb46ad3b23` | ImageGen、ImageMagick，歐洲中古失名者，石像鬼蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/gate-gargoyle-restored.webp` | 石像鬼復名 | 896×1024 WebP，透明背景 | 71404 | `f2f5f0340f0cbbcc0fd6cba9b36261944cd5cd7866a0a6f996b6a0876ff7c899` | ImageGen、ImageMagick，歐洲中古失名者，石像鬼復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/straw-guard-blank.webp` | 稻草衛士失名 | 1024×800 WebP，透明背景 | 66264 | `355c7c834af3340b9e945d8178093ff4f54e45010321dda5d80a851cbaa832a9` | ImageGen、ImageMagick，歐洲中古失名者，稻草衛士失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/straw-guard-charge.webp` | 稻草衛士蓄力 | 1024×800 WebP，透明背景 | 68530 | `a445322df033d912f8bc911c45bd580001adff94aafefc6e29cb8c12caea7da5` | ImageGen、ImageMagick，歐洲中古失名者，稻草衛士蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/straw-guard-restored.webp` | 稻草衛士復名 | 1024×800 WebP，透明背景 | 55740 | `171becda30ed273080c72e7cdad878f47cdfee6ed244fbae5e4810dac53c5d08` | ImageGen、ImageMagick，歐洲中古失名者，稻草衛士復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/grain-measure-blank.webp` | 石斗失名 | 1024×912 WebP，透明背景 | 109298 | `c6f1f9852543ead5f8ead0af0fddd4bfaeff2e72f735836967342f587176de3f` | ImageGen、ImageMagick，歐洲中古失名者，石斗失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/grain-measure-charge.webp` | 石斗蓄力 | 1024×912 WebP，透明背景 | 107590 | `1c0dd82584d8ebc1dd80a007f4a67b0f2b671c3c8a35f6169ae8adc9ffe86641` | ImageGen、ImageMagick，歐洲中古失名者，石斗蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/grain-measure-restored.webp` | 石斗復名 | 1024×912 WebP，透明背景 | 111242 | `fb749e678ec68bbfd13bd658b1767911231ee981b9e5070d0e87a4656ad3db8e` | ImageGen、ImageMagick，歐洲中古失名者，石斗復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/loose-page-blank.webp` | 帳頁失名 | 1024×840 WebP，透明背景 | 93836 | `911e5097870282c26e69037ba43c9f161ee37f2fd90683535c137e8918cd0c71` | ImageGen、ImageMagick，歐洲中古失名者，帳頁失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/loose-page-charge.webp` | 帳頁蓄力 | 1024×840 WebP，透明背景 | 80800 | `33417ff5c5837d7900c4cbf5ed383e2ef9726966f8040798fa3a01afbd0af6af` | ImageGen、ImageMagick，歐洲中古失名者，帳頁蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/loose-page-restored.webp` | 帳頁復名 | 1024×840 WebP，透明背景 | 69130 | `a49e8f21bc05ed5ebaab50b1f870a7cf448696d0caa6856292967be57e3c5859` | ImageGen、ImageMagick，歐洲中古失名者，帳頁復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |

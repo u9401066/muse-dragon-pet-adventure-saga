@@ -109,7 +109,7 @@
       "name": "聽風鈴",
       "kind": "decor",
       "price": 180,
-      "text": "風鈴測站的人用藍玻璃做鈴。幼龍一搖尾巴，龍巢裡就有了風聲。",
+      "text": "風鈴哨塔的人用藍玻璃做鈴。幼龍一搖尾巴，龍巢裡就有了風聲。",
       "art": "items/item-wind-chime.webp"
     },
     {
@@ -125,8 +125,9 @@
       "name": "校對籤",
       "kind": "tool",
       "price": 15,
-      "text": "夾在書裡的細竹籤。把不對的那一行輕輕劃掉。",
-      "use": "hint"
+      "text": "夾在書裡的細木籤。把不對的那一行輕輕劃掉。",
+      "use": "hint",
+      "art": "items/item-proof-slip.webp"
     },
     {
       "id": "soup-jar",
@@ -134,7 +135,8 @@
       "kind": "tool",
       "price": 12,
       "text": "粗陶罐，外面裹著舊毛巾。走半天路，打開還是燙的。",
-      "use": "heal"
+      "use": "heal",
+      "art": "items/item-soup-jar.webp"
     },
     {
       "id": "homing-stone",
@@ -142,7 +144,8 @@
       "kind": "tool",
       "price": 20,
       "text": "長明塔台階磨下來的小石子。握緊它，就會想起回家的路。",
-      "use": "home"
+      "use": "home",
+      "art": "items/item-homing-stone.webp"
     }
   ]
 }
