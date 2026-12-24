@@ -138,3 +138,8 @@
 | `map/smithy.webp` | 鐵匠鋪 | 576×698 WebP，透明背景 | 72248 | `4a679efa2b555dfc1c38fa98eae1045e2187dcf9b0cbff0e5043a78da8d43a62` | ImageGen、ImageMagick，中古歐洲奇幻，灰瓦石煙囪、馬蹄鐵、鐵砧與爐火，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
 | `map/mill.webp` | 水磨坊 | 768×648 WebP，透明背景 | 114722 | `82090953798405199330cd91cadcda5db05b5c918c79b8ca4d76134a599e45cd` | ImageGen、ImageMagick，中古歐洲奇幻，紅瓦木桁架磨坊、圓磨盤、吊索與大型木水車，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
 | `map/granary.webp` | 石磨鎮糧倉 | 1152×544 WebP，透明背景 | 125136 | `652858c11ddc5bfa86b02e1287735994dace8fda5bfba2af42b428a145a05110` | ImageGen、ImageMagick，中古歐洲奇幻，陶瓦屋頂、鐵門釘與空白石灰牆，牆面預留文字位置，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
+| `map/ground-dirt.webp` | 泥路材質 | 512×512 WebP | 182030 | `7185adde542ded5aa53c1167600002919df955b48869e1681dac0602eb9b5bfb` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，淡赭色乾土、細沙與稀疏碎石，雙軸最小色差接縫與餘弦混合，四邊逐像素對齊，無損 WebP |
+| `map/ground-snow.webp` | 雪地材質 | 512×512 WebP | 103138 | `050b89f898477be22edce346a4f1e5627ef41c349ff94aa3f03b3154be7b7e40` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，細緻雪紋與冰藍陰影，雙軸最小色差接縫與餘弦混合，四邊逐像素對齊，無損 WebP |
+| `map/ground-cobble.webp` | 卵石路材質 | 512×512 WebP | 189012 | `3769afd134af8b4550bf8c79e1a80b47dcf3002f5f77cc337d81cc17f10f1ce8` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，橢圓石子鋪路，灰褐泥縫，雙軸最小色差接縫與餘弦混合，四邊逐像素對齊，無損 WebP |
+| `map/ground-stone.webp` | 石板地材質 | 512×512 WebP | 168286 | `a992287aeda057c1eff8fe66682da5c91a6f77d698bebea24a9df11f5a64141b` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，灰米色石板、錯開接縫，磨舊的邊角，四邊逐像素對齊，無損 WebP |
+| `map/ground-plank.webp` | 木地板材質 | 512×512 WebP | 161928 | `b14f59b6293b36fec3565274ad4f750f649b71c889cb749d3afee14438d29e28` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，橫鋪橡木地板，暖棕木紋與樹節，雙軸最小色差接縫與餘弦混合，四邊逐像素對齊，無損 WebP |
