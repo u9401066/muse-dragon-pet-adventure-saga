@@ -22,6 +22,8 @@
 | 等不到主人的空盔甲 | 舊物 | 5 | 主人未歸此誓不解 | 每 5 回合 | 待安置 |
 | 不成字的墨漬鬼影 | 羊皮紙 | 5 | 我是一字並非污痕 | 每 3 回合 | 無聲穀窖地窖 |
 | 只剩一半的雷鳥 | 山野 | 5 | 先閃後鳴告人歸家 | 每 4 回合 | 雷痕崖（劇情戰） |
+| 吃字的書蠹 | 羊皮紙 | 5 | 字字嚼過不傷紙頁 | 每 4 回合 | 封印書庫（劇情戰） |
+| 不肯被讀的鎖鏈書 | 羊皮紙 | 5 | 願借所有愛書之人 | 每 3 回合 | 封印書庫（支線〈被退回的詩〉） |
 
 ## 石牛魔像 `stone-ox`
 
@@ -178,3 +180,27 @@
 | 電羽橫掃 | 無聲聚光 | 白光落崖 |
 
 外觀：a storm-blue thunderbird perched on a charred tree stump, wings spread like a heraldic eagle, the left wing bright with a jagged bolt of light, the right wing only broken ink outlines, golden hooked beak open in a silent cry; restored with a dark blue right wing and faint rings of sound at its tips, 2.1 m tall
+
+## 書蠹 `bookworm`
+
+羊皮紙・程度 5・1.6 公尺
+
+牠從不咬紙，只舔走書上的灰塵，所以書庫的人一向讓牠住在最高那一層。白蝕來了以後，字一年比一年淡，連灰塵也沒有味道。牠餓壞了，才開始吃字。吃進去的字不會消化，只會在肚子裡發亮。被牠吃過的地方會留下一格空白，剛好一個字寬。牠怕潮，怕冷，怕有人忽然把書抽走。復名以後，字一個一個飛回家，牠的身子軟得像一條書籤帶子，最喜歡睡在書背裡。
+
+| 攻擊 | 蓄力 | 大招 |
+|---|---|---|
+| 皮脊頂撞 | 吞下一行 | 吐字成雨 |
+
+外觀：a giant but gentle bookworm wearing cracked leather book bindings like armor plates, brass corner fittings, soft glowing specks inside a translucent belly, tail fading into broken ink outlines, 1.6 m tall; restored as a soft ribbon-like worm dozing on a closed book
+
+## 鎖鏈書 `chained-tome`
+
+羊皮紙・程度 5・1.1 公尺
+
+牠是一本《學徒詩冊》，每個學徒都有一頁。從前誰都可以借牠，牠也喜歡被人翻得沙沙響。有一年，一個十一歲的孩子把自己那一頁撕走了，因為詩已經被改得不像他的。牠不懂是為什麼，只記得痛，就給自己上了鎖。牠怕有人拉牠的紙角。復名以後，鎖還掛在書背上，但是不扣。缺掉的那一頁，邊上還留著半行名字。
+
+| 攻擊 | 蓄力 | 大招 |
+|---|---|---|
+| 書頁拍擊 | 鎖鏈繃直 | 闔頁一咬 |
+
+外觀：a thick medieval chained library book standing on its covers, iron clasps like teeth, dragging broken chain, vellum pages fanned out, no readable text, 1.1 m tall; restored lying open on a reading stand, the lock hanging loose from its spine, a red ribbon between the pages

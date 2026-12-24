@@ -7,7 +7,7 @@
 
 | 種類 | 現在可以畫 | 等後面章節 | 合計 |
 |---|---|---|---|
-| 人物設定圖 | **27** | 11 | 38 |
+| 人物設定圖 | **27** | 16 | 43 |
 
 立繪的張數與表情見下方每人的「立繪」欄；開畫先後見 [`portrait-list.md`](portrait-list.md)。五到七年級以後才出場的人，等劇本再補。
 
@@ -385,7 +385,7 @@
 - 出場插圖：`ch-g5-cliff-line--t04`
 - 外觀：`astronomer in midnight blue robes with faded constellation embroidery, brass astrolabe at her belt, wind-tangled dark hair, polite smile that does not reach her eyes`
 
-## 5. 第三批：岔路旅店、封印書庫（等劇本，可先畫設定圖）（4 人）
+## 5. 第三批：岔路旅店、封印書庫（封印書庫劇本已完成草稿，可先畫設定圖）（9 人）
 
 ### 哈洛 `innkeeper`
 
@@ -421,6 +421,7 @@
 - 姿態與脾氣：怕錯，所以什麼都抄兩遍
 - 關係：老師賽勒斯
 - 立繪：neutral、surprised
+- 出場插圖：`ch-g5-missing-word--t02`、`ch-g5-missing-word--d02`、`ch-g5-missing-word--t04`、`ch-g5-missing-word--t05`、`ch-g5-missing-word--t06a`、`ch-g5-missing-word--t06b`
 - 外觀：`a thirteen-year-old scribe apprentice, straight black hair with a quill tucked behind her ear, ink on her nose, dark green robe, holding half a copied page`
 
 ### 賽勒斯 `cyrus`
@@ -433,7 +434,72 @@
 - 姿態與脾氣：有禮、精確，先稱讚你再糾正你
 - 關係：諾拉的老師
 - 立繪：neutral、weary、exposed
+- 出場插圖：`ch-g5-missing-word--t05`、`ch-g5-missing-word--t06a`
 - 外觀：`elderly royal scribe in layered dark scholar robes with silver trim, long white hair tied back, ink-stained fingertips, courteous and precise`
+
+### 貝絲 `bess`
+
+封印書庫的門房，也管廚房。五十歲，女，1.62 公尺。
+
+- 臉與髮：栗色頭髮包在布巾裡，臉圓，眼睛很利
+- 衣著：捲起袖子的灰藍長裙，白圍裙，腰間一大串鑰匙
+- 隨身物：一條乾毛巾
+- 姿態與脾氣：規矩多，話直，心軟
+- 關係：替寇爾翻了一天地圖
+- 立繪：neutral
+- 外觀：`a sturdy library doorkeeper of fifty, chestnut hair under a linen kerchief, rolled sleeves, grey-blue dress and white apron, ring of iron keys, a dry towel over her arm`
+
+### 墨婆婆（汀娜） `granny-ink`
+
+老抄寫士。六十八歲，女，1.52 公尺。
+
+- 臉與髮：銀白短髮，眼睛瞇瞇的
+- 衣著：暗紫長袍，灰披肩，袖口磨亮
+- 隨身物：一支筆，用細線綁在小指上
+- 姿態與脾氣：慢，常說到一半停下來想
+- 關係：灰渡人，自己不知道（祕密）；奧提斯的老鄰居
+- 立繪：neutral、sad
+- 出場插圖：`q5-endless-list--m01`、`q5-endless-list--b08`、`q5-endless-list--b10`
+- 外觀：`an elderly scribe woman of sixty-eight, short silver hair, dim violet robe with a grey shawl, a quill tied by a thin string to her little finger`
+
+### 奧提斯 `otis`
+
+裝訂匠。五十五歲，男，1.74 公尺。
+
+- 臉與髮：深棕短髮，兩鬢灰白，手指有皮革染的顏色
+- 衣著：皮圍裙，口袋插著骨刀與粗針
+- 隨身物：一只空籃子
+- 姿態與脾氣：省紙，講理，證據拿出來就認
+- 關係：墨婆婆
+- 立繪：neutral、surprised
+- 出場插圖：`q5-endless-list--b10`
+- 外觀：`a bookbinder of fifty-five, short dark hair greying at the temples, leather apron with a bone folder and thick needles, dye-stained fingers, a wicker basket`
+
+### 蓓卡 `becca`
+
+書庫最小的學徒。十一歲，女，1.40 公尺。
+
+- 臉與髮：深棕頭髮編成一條鬆鬆的辮子
+- 衣著：太長的學徒袍，袖子捲兩摺
+- 隨身物：十根手指都染成紫色
+- 姿態與脾氣：對著菜和石頭說話，倔，心軟
+- 關係：老師柏恩；叫諾拉姐姐
+- 立繪：neutral、surprised
+- 出場插圖：`q5-returned-poem--h01`、`q5-returned-poem--w03`、`q5-returned-poem--g02`
+- 外觀：`an eleven-year-old scribe apprentice, loose dark brown braid, oversized green robe with rolled sleeves, all ten fingertips stained purple`
+
+### 柏恩 `bern`
+
+教寫作的老師。四十五歲，男，1.77 公尺。
+
+- 臉與髮：深棕短髮，眉頭常皺著
+- 衣著：灰藍長袍，領子扣得很緊
+- 隨身物：貼身口袋裡一張撕過邊的舊紙
+- 姿態與脾氣：認真，以為改得多就是用心
+- 關係：蓓卡的老師；十一歲時也被人改過詩
+- 立繪：neutral、sad
+- 出場插圖：`q5-returned-poem--w03`、`q5-returned-poem--g02`
+- 外觀：`a writing teacher of forty-five, short dark brown hair, furrowed brow, buttoned grey-blue scholar robe, a small folded old paper with one torn edge in his hand`
 
 ## 6. 第四批：哨塔、礁岸、東橋與長明城（7 人）
 

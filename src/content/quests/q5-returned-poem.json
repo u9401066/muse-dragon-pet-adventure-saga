@@ -1,0 +1,386 @@
+{
+  "questId": "q5-returned-poem",
+  "title": "被退回的詩",
+  "grade": 5,
+  "thread": "daily",
+  "status": "draft",
+  "zone": "sealed-library",
+  "giver": "蓓卡",
+  "note": "紫色的詩，退回來變成紅色的。蓓卡把它塞進一本詩冊，那本書就不肯張嘴了。",
+  "cast": {
+    "girl": "蓓卡",
+    "copyist": "柏恩"
+  },
+  "beats": [
+    {
+      "object": "becca",
+      "at": "k01",
+      "until": "h01",
+      "objective": "菜圃邊，有個小學徒在跟紫甘藍說話"
+    },
+    {
+      "object": "tome-shut",
+      "at": "h01",
+      "until": "w01",
+      "objective": "大廳的閱覽架上，有一本書把自己鎖了起來"
+    },
+    {
+      "object": "bern",
+      "at": "w01",
+      "objective": "把紙拿去給抄寫室的柏恩老師看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "tome-shut",
+      "kind": "clue",
+      "sprite": "page",
+      "name": "鎖起來的詩冊",
+      "at": [
+        2,
+        5
+      ],
+      "room": "library-hall",
+      "when": "before",
+      "talk": [
+        "鐵鍊捆了三圈，書頁微微發抖。架子上刻著一行小字：「學徒詩冊，歡迎借閱。」"
+      ]
+    },
+    {
+      "id": "tome-open",
+      "kind": "clue",
+      "sprite": "ledger",
+      "name": "攤開的學徒詩冊",
+      "at": [
+        2,
+        5
+      ],
+      "room": "library-hall",
+      "when": "after",
+      "talk": [
+        "鎖扣鬆鬆地掛在書背上。一條紅絲帶夾在〈借燈〉那一頁。",
+        "借書條已經排到第七個人了。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "becca",
+      "talk": [
+        "我現在寫兩種：給自己看的，還有給老師看的。後來發現，是同一種。",
+        "昨天寄了一份給隔壁的老爹。他回信只有一句：「我就知道妳怕。」"
+      ]
+    },
+    {
+      "object": "bern",
+      "talk": [
+        "動筆以前，我先把整首讀完。以前我每晚只讀自己要改的那幾行。",
+        "醋？拿去廚房了。現在我把想說的話寫在紙邊，讓她自己決定。"
+      ]
+    },
+    {
+      "object": "cabbage-patch",
+      "talk": [
+        "紫甘藍少了兩顆。旁邊立著一塊小木牌：「寫詩用。請留幾顆煮湯。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "k01": {
+      "type": "narration",
+      "text": "菜圃邊蹲著一個小學徒，十根手指都是紫的。她正對著一顆紫甘藍說話，說得很認真，好像它欠她一個解釋。",
+      "en": "A young girl was sitting by the garden. Her fingers were purple, and she was talking to a cabbage.",
+      "listen": "purple",
+      "next": "k02"
+    },
+    "k02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我買不起黑墨，就用它的汁寫了一首詩，八行。",
+      "en": "Black ink costs too much, so I wrote my poem with cabbage juice.",
+      "listen": "poem",
+      "next": "k03"
+    },
+    "k03": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "柏恩老師還給我的時候，八行全是紅的。我的詩，一個字也沒有剩。",
+      "en": "When my teacher gave it back, all the lines were red. My poem was gone.",
+      "next": "k04"
+    },
+    "k04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "他把整首都改掉了？",
+      "en": "Did he change the whole poem?",
+      "next": "k05"
+    },
+    "k05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "他說他只改了一點點。我就把它塞進閱覽架上那本詩冊，不想再看到它。",
+      "en": "He says he changed only a little. I hid it inside the old poem book.",
+      "next": "k06"
+    },
+    "k06": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "可是半夜我又後悔了，想拿回來。那本書……牠不肯張嘴。",
+      "en": "At night I wanted it back, but the book kept its mouth shut.",
+      "listen": "mouth",
+      "next": "h01"
+    },
+    "h01": {
+      "type": "narration",
+      "text": "《學徒詩冊》用鐵鍊把自己捆了三圈，兩排鎖扣咬得緊緊的，像牙齒。一角紅紅的紙露在外面。蓓卡伸手去拉，書就往後退一步，吼了一聲。",
+      "en": "The poem book had tied itself up with chains. A red corner of paper was in its teeth.",
+      "listen": "chains",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠說：從前誰都可以借牠。有個孩子撕走一頁，牠痛到現在。",
+      "en": "It says everyone could borrow it once. Then a child tore out a page, and it still hurts.",
+      "listen": "borrow",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "所以牠以為，我也是來撕的……",
+      "en": "So it thinks that I came to tear a page, too.",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "不要拉。先念牠的名字，讓牠知道我們不是來拿走什麼的。",
+      "en": "Do not pull. Read its name first, so it will know that we are friends.",
+      "next": "h05"
+    },
+    "h05": {
+      "type": "battle",
+      "foe": "chained-tome",
+      "next": "h06"
+    },
+    "h06": {
+      "type": "narration",
+      "text": "「願借所有愛書之人。」念完最後一個字，鎖扣自己彈開了。詩冊慢慢攤平，正好攤在缺頁的地方。撕剩的窄邊上，留著半行孩子的字：「柏恩，十一歲」。",
+      "en": "The locks opened. On the torn edge, you could read a name: \"Bern, eleven years old.\"",
+      "listen": "torn",
+      "next": "h07"
+    },
+    "h07": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "surprised",
+      "text": "柏恩……老師？",
+      "en": "Bern? Is that my teacher?",
+      "next": "w01"
+    },
+    "w01": {
+      "type": "narration",
+      "text": "柏恩老師坐在窗邊改學徒的文章，手邊有一小碟醋。你們把紅紅的紙放在他面前。他看看紙，又看看你們背後那本攤開的書，筆就停住了。",
+      "en": "The teacher was at the window with a small dish of vinegar. He saw the open book and stopped writing.",
+      "next": "w02"
+    },
+    "w02": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "我用醋把字擦淡，再寫上順一點的句子。每晚只改兩三行而已。",
+      "en": "I used vinegar to clean the old words. I changed only two or three lines each night.",
+      "listen": "vinegar",
+      "next": "w03"
+    },
+    "w03": {
+      "type": "narration",
+      "text": "幼龍把鼻子湊到紙的另一面，聞了聞。「這邊沒有酸酸的味道。」牠說。蓓卡寫字很用力，菜汁早就滲到紙背去了。她把紙翻過來，拿銅盤一照。",
+      "en": "The dragon smelled the back of the page. It was not sour there. Becca turned the page over.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "一張紙的兩面",
+      "text": "【正面】黑墨寫的，底下的紙一片一片都是紅的。\n\n別燈\n\n鄰翁借我一盞燈，\n囑我林前要歸還。\n行到林前天已晚，\n燈歸舊主路猶暗。\n翁言且去莫遲疑，\n明月為妳照前山。\n此去頻頻回首望，\n點點珠淚濕衣衫。\n\n紙邊的小字：\n第一晚，順了頭兩行。\n第二晚，順了中間三行。\n第三晚，順了最後三行。加上月亮和眼淚，才感人。\n\n【背面】淡淡的紫色，字是反的，照著銅盤才讀得出來。\n\n借燈\n\n隔壁的老爹借我一盞燈，\n叫我走到林子口再還他。\n我走到林子口，\n燈還他，路還黑。\n他說，妳走，我在這裡亮著。\n那天沒有月亮。\n我一直走，沒有回頭。\n一回頭，他就知道我怕了。\n\n【背面最底下，還有三行小小的字】\n\n老爹是賣炭的。那天他送完最後一家，本來可以回去睡覺。我離開家到書庫來，天還沒亮。他把燈舉得好高，我走了很久，地上都還有一點點光。這件事我沒有跟別人說過，所以寫成詩。\n\n【廚房門上的紙條，貝絲寫的】\n\n「紫甘藍切絲，紫的。倒醋下去，變紅，好看又好吃。要是有誰的紙也變紅了，別怪我的甘藍，先聞聞看有沒有醋味。」",
+      "glossary": [
+        {
+          "word": "鄰翁",
+          "meaning": "隔壁的老爺爺"
+        },
+        {
+          "word": "囑",
+          "meaning": "叮嚀"
+        },
+        {
+          "word": "猶",
+          "meaning": "還是、仍然"
+        },
+        {
+          "word": "頻頻",
+          "meaning": "一次又一次"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-returned-poem-p01-1",
+          "level": "retrieve",
+          "prompt": "三個晚上，柏恩老師一共改了幾行？",
+          "choices": [
+            "兩行",
+            "三行",
+            "五行",
+            "八行"
+          ],
+          "answer": 3,
+          "explanation": "紙邊寫著：第一晚兩行，第二晚三行，第三晚三行，2＋3＋3＝8，剛好是整首詩。他每晚真的只改了兩三行，蓓卡的詩也真的一行都沒有剩，兩個人說的都是實話。"
+        },
+        {
+          "id": "q5-returned-poem-p01-2",
+          "level": "infer",
+          "prompt": "紙的正面變紅了，背面為什麼還是紫的？",
+          "choices": [
+            "背面寫字用的是另外一種菜汁",
+            "醋只擦在正面，沒有滲到背面",
+            "背面照了銅盤，顏色就變回來",
+            "背面沒有曬到太陽，才沒有褪色"
+          ],
+          "answer": 1,
+          "explanation": "貝絲的紙條說，紫甘藍「倒醋下去，變紅」。老師用醋擦的是正面，幼龍又聞到背面沒有酸味，表示醋沒有滲過去，所以背面還是原來的紫色。"
+        },
+        {
+          "id": "q5-returned-poem-p01-3",
+          "level": "interpret",
+          "prompt": "「燈還他，路還黑。」這一句最可能是什麼意思？",
+          "choices": [
+            "把燈交還給他，前面的路仍然是黑的",
+            "燈還是他的，路也還是他的，都很黑",
+            "他還了我的燈，我也把路還給他",
+            "燈還給他以後，路才忽然變黑的"
+          ],
+          "answer": 0,
+          "explanation": "前一句說「叫我走到林子口再還他」，所以第一個「還」是交還。第二個「還」是仍然：路本來就黑，燈交出去了，路仍舊是黑的。同一個字念法不同，意思也不同。"
+        },
+        {
+          "id": "q5-returned-poem-p01-4",
+          "level": "evaluate",
+          "prompt": "蓓卡說：「紅的那首比較好聽，可是那不是我。」哪一組證據最能支持她的後半句？",
+          "choices": [
+            "紅的每行都是七個字，紫的有長有短",
+            "紅的題目叫「別燈」，紫的叫「借燈」",
+            "紅的有月亮和回頭，紫的說都沒有",
+            "紅的用黑墨寫的，紫的用菜汁寫的"
+          ],
+          "answer": 2,
+          "explanation": "紫的寫「那天沒有月亮」「我一直走，沒有回頭」，紅的卻寫月亮照山、頻頻回首，還流了眼淚。這幾句連發生過的事都改掉了。每行幾個字、用什麼墨，只是寫法和材料不同。"
+        }
+      ],
+      "next": "w04"
+    },
+    "w04": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "……沒有月亮。那妳怎麼看得見路？",
+      "en": "There was no moon? Then how did you see the road?",
+      "next": "w05"
+    },
+    "w05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "看不見。可是背後有他的燈，我的影子在前面，我就跟著影子走。",
+      "en": "I could not see it. His lamp was behind me, so I followed my own shadow.",
+      "listen": "shadow",
+      "next": "w06"
+    },
+    "w06": {
+      "type": "narration",
+      "text": "柏恩老師把筆放下。過了一會兒，他從衣服最裡面的口袋，拿出一張摺得很小的舊紙，邊上是撕過的。「我十一歲那年，」他說，「老師也替我改得很好。」",
+      "en": "The teacher took a small old page from his pocket. \"When I was eleven, my teacher made my poem better, too,\" he said.",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "詩冊攤在架上等著。缺掉一頁的地方，剛好放得下一張紙。蓓卡問你，她的詩該怎麼辦？",
+      "options": [
+        {
+          "text": "把這張紙縫進詩冊。紅的紫的，翻過來都看得到。",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "poem-both-sides"
+            }
+          ]
+        },
+        {
+          "text": "先不要縫。拿一張新的紙，請她自己寫第三次。",
+          "next": "g01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "poem-third-copy"
+            }
+          ]
+        }
+      ]
+    },
+    "f01": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "兩面都給人看？……好。可是紫的那面要朝上。",
+      "en": "Both sides? All right, but the purple side must be on top.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "narration",
+      "text": "柏恩老師親手縫的，針腳很密。縫完，他把自己那張舊紙也夾了進去，沒有黏，也沒有縫，隨時拿得走。第二天早上，那張紙還在。旁邊多了一張借書條，寫的是蓓卡的名字。",
+      "en": "The teacher sewed her page into the book. Then he left his own old page there. The next day, Becca borrowed it.",
+      "next": "x01"
+    },
+    "g01": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那我要用他的一個字。「點點」。燈在很遠的地方，就是一點一點的。",
+      "en": "Then I will use one of his words. A lamp looks like a small dot from far away.",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "text": "她寫了一整個下午，改掉四個地方，都是自己改的。柏恩老師坐在旁邊，兩隻手壓在膝蓋底下，一個字也沒有碰。最後一行是新的：「點點燈火，沒有叫我。」",
+      "en": "She changed four things by herself. Her teacher sat on his hands, and he did not touch the page.",
+      "next": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "both-sides",
+      "title": "翻得過來的一頁",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        },
+        {
+          "kind": "item",
+          "id": "star-tart"
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "third-copy",
+      "title": "第三次寫的詩",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        },
+        {
+          "kind": "item",
+          "id": "star-tart"
+        }
+      ]
+    }
+  }
+}

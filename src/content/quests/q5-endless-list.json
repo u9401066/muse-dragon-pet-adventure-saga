@@ -1,0 +1,372 @@
+{
+  "questId": "q5-endless-list",
+  "title": "抄不完的名單",
+  "grade": 5,
+  "thread": "greywater",
+  "status": "draft",
+  "zone": "sealed-library",
+  "giver": "墨婆婆",
+  "note": "她每晚在夢裡抄一百二十一個名字，醒來只剩半個字。紙片傍晚就要拿去墊書背了。",
+  "needs": [
+    "done:ch-g5-missing-word"
+  ],
+  "cast": {
+    "elder": "墨婆婆",
+    "man": "奧提斯"
+  },
+  "beats": [
+    {
+      "object": "granny-ink",
+      "at": "m01",
+      "until": "r01",
+      "objective": "抄寫室角落的老抄寫士，把筆綁在手指上睡覺"
+    },
+    {
+      "object": "name-slips",
+      "at": "r01",
+      "until": "b01",
+      "objective": "看看晾紙架上那四疊只剩一半的字"
+    },
+    {
+      "object": "otis",
+      "at": "b01",
+      "objective": "趕在紙片變成書背以前，去裝訂坊找奧提斯"
+    }
+  ],
+  "adds": [
+    {
+      "id": "name-slips",
+      "kind": "clue",
+      "sprite": "tally",
+      "name": "晾紙架上的紙片",
+      "at": [
+        7,
+        2
+      ],
+      "room": "scriptorium",
+      "when": "before",
+      "talk": [
+        "四疊紙片，每一張上面都只有半個字。風一吹，它們就輕輕地碰來碰去。"
+      ]
+    },
+    {
+      "id": "name-list",
+      "kind": "clue",
+      "sprite": "tally",
+      "name": "照街道排好的名冊",
+      "at": [
+        7,
+        2
+      ],
+      "room": "scriptorium",
+      "when": "after",
+      "talk": [
+        "四疊紙片釘成四排，一條街一排。每一張的右半邊都還空著，留著等人來填。",
+        "架子的另一頭，單獨夾著一張寫完整的：「汀娜」。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "granny-ink",
+      "talk": [
+        "小指上的線，我拆掉了。昨晚睡到太陽曬到腳才醒。",
+        "汀娜。你叫叫看。……好久沒有人這樣叫我了。",
+        "那一百二十一個，我還是每天替他們擦擦灰。哪一天想起右半邊，我就補上去。"
+      ]
+    },
+    {
+      "object": "otis",
+      "talk": [
+        "書背我改用舊布來墊，一樣結實。",
+        "我給她裝了一本空白的簿子，一百二十二頁。她說要從最後一頁寫起。"
+      ]
+    },
+    {
+      "object": "script-candle",
+      "talk": [
+        "燭台上的蠟燭只燒掉一點點。昨天晚上，沒有人熬夜。"
+      ]
+    }
+  ],
+  "remembers": {
+    "name": "汀娜",
+    "note": "在一座靠河的小鎮寫名冊，每年一月提著燈，一家一家去敲門。她家在第一條街，門總是開著。"
+  },
+  "nodes": {
+    "m01": {
+      "type": "narration",
+      "text": "抄寫室最角落坐著一位老抄寫士。她的小指綁著一截線，線的另一頭綁在筆上。她說，這樣睡著了，筆也不會走丟。",
+      "en": "An old writer sat in the corner. She had tied a string from her finger to her pen.",
+      "listen": "string",
+      "next": "m02"
+    },
+    "m02": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "我每天晚上在夢裡抄名字，一百二十一個。早上醒來，一個也認不得。",
+      "en": "Every night I write names in my dream. When I wake up, I cannot read any of them.",
+      "listen": "dream",
+      "next": "m03"
+    },
+    "m03": {
+      "type": "narration",
+      "text": "她拿起一張紙片給你看。左邊有三點水，右邊是空的。又拿一張，左邊是個「木」，右邊也是空的。每一個字，都只回來了一半。",
+      "en": "She showed you two small papers. Each word was only half there, and the other half was empty.",
+      "listen": "half",
+      "next": "m04"
+    },
+    "m04": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "裝訂坊的奧提斯說那是亂畫的，今天要收去墊書背。",
+      "en": "Otis makes books. He says these are nothing, and he will take them today.",
+      "next": "m05"
+    },
+    "m05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "妳捨得嗎？",
+      "en": "Do you want him to take them?",
+      "next": "m06"
+    },
+    "m06": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "我說不出要留的理由。……風又把它們吹亂了，連先後都分不清。",
+      "en": "I cannot say why I should keep them. The wind has mixed them up, too.",
+      "listen": "wind",
+      "next": "r01"
+    },
+    "r01": {
+      "type": "narration",
+      "text": "晾紙架上堆著四疊紙片，旁邊壓著她的晨記。每天早上，她一睜開眼睛，就把還記得的事先寫下來，免得洗好臉就忘了。",
+      "en": "There were four piles of paper and a morning notebook. She wrote in it as soon as she woke up.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "墨婆婆的晨記",
+      "text": "我睡前點一枝新蠟燭，十指高。每開始寫一疊，就在第一張的角落記下蠟燭還剩多高。這是老習慣，不知道是跟誰學的。\n\n【前天】\n\n三點水的一疊，四十七張。角落寫：十指。\n木字邊的一疊，三十八張。角落寫：六指。\n火字邊的一疊，二十一張。角落寫：三指。\n剩下的一疊，各種各樣，十五張。角落寫：一指多。\n一共一百二十一張。\n\n【昨天】\n\n三點水四十七，木字邊三十八，火字邊二十一，剩下的十五。蠟燭的記號也一樣。\n\n【夢裡的事，趁還記得】\n\n我提著燈，挨家挨戶地走。不是有人叫我去，是我自己要去，天冷也去。\n\n有一條街，家家門口晾著網，石板總是濕的。出來開門的人，袖子都捲得高高的。\n\n有一條巷子，滿地木屑，走路沒有聲音。鋸子一停下來，就會有人請我喝熱湯。\n\n有一個地方，牆是熱的，我把手貼在牆上，貼到不凍了才走。\n\n有一段坡，風很大，住得散，走好久才有一家。\n\n每一家的人都報名字給我聽，我就寫。同一條街的人，名字長得像一家人。\n\n一百二十一個都寫完了，我又聽見水聲。我站在一扇門前面。門開著，桌上有一只碗，還冒著煙。我知道那一家該寫誰，可是筆動不了。\n\n每天都是在這裡醒的。\n\n【今天早上，補一件】\n\n奧提斯說，我是白天看多了借書簿，晚上才會亂畫。也許他說得對。我把那本借書簿借來翻了一遍，裡頭有賣藥的、有學徒、有走路來的旅人，住得東一個，西一個，沒有誰跟誰住在同一條街。\n\n我把紙片重新鋪好，用手指一張一張摸過去。右半邊明明是空的，摸起來卻不平，像有人用力寫過，墨還沒乾，就被誰擦掉了。",
+      "glossary": [
+        {
+          "word": "挨家挨戶",
+          "meaning": "一家接著一家"
+        },
+        {
+          "word": "木屑",
+          "meaning": "鋸木頭掉下來的碎末"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-endless-list-p01-1",
+          "level": "retrieve",
+          "prompt": "墨婆婆怎麼知道每一疊是什麼時候開始寫的？",
+          "choices": [
+            "她在紙的背面寫下夢裡走過的街名",
+            "她在第一張角落記下蠟燭剩多高",
+            "她照著三點水、木、火的順序背起來",
+            "她每寫完一疊，就聽見一次水聲"
+          ],
+          "answer": 1,
+          "explanation": "晨記第一段說：「每開始寫一疊，就在第一張的角落記下蠟燭還剩多高。」蠟燭越燒越短，所以剩得越高，就是越早寫的。水聲只在全部寫完以後才聽見一次。"
+        },
+        {
+          "id": "q5-endless-list-p01-2",
+          "level": "infer",
+          "prompt": "「牆是熱的，我把手貼在牆上」，那裡住的人最可能做什麼工作？",
+          "choices": [
+            "在河邊補網、捕魚",
+            "鋸木頭、做桌椅",
+            "養羊，剪羊毛",
+            "用窯火燒碗盤"
+          ],
+          "answer": 3,
+          "explanation": "牆會一直熱著，附近一定有很大的火，而且有一疊名字全是火字邊的，和這裡正好相配。網子和木屑分別在另外兩條街。"
+        },
+        {
+          "id": "q5-endless-list-p01-3",
+          "level": "interpret",
+          "prompt": "「同一條街的人，名字長得像一家人。」這句話是什麼意思？",
+          "choices": [
+            "住在同一條街的人，都是親戚",
+            "住在同一條街的人，長得都很像",
+            "同一條街的名字，有一樣的偏旁",
+            "同一條街的名字，都一樣好聽"
+          ],
+          "answer": 2,
+          "explanation": "她抄下來的名字，一疊全是三點水，一疊全是木字邊，一疊全是火字邊。長得像的是「字」，不是人的臉。文中也沒有說他們是親戚。"
+        },
+        {
+          "id": "q5-endless-list-p01-4",
+          "level": "evaluate",
+          "prompt": "有人說：「她只是在亂畫。」晨記裡哪一件事最能說明不是？",
+          "choices": [
+            "兩個晚上，每一疊的張數都一模一樣",
+            "她每天早上一睜開眼睛，就寫晨記",
+            "夢裡的天氣很冷，她還是提著燈出門",
+            "桌上有一只碗，碗裡的東西還冒著煙"
+          ],
+          "answer": 0,
+          "explanation": "亂畫的東西，很難兩個晚上都剛好四十七、三十八、二十一、十五。張數一樣，表示她抄的是一份固定的名單。別的幾件事都說不出紙片是不是亂畫的。"
+        }
+      ],
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "照蠟燭的高度，把墨婆婆夢裡走過的路排好。",
+      "items": [
+        "家家門口晾著網的那條街",
+        "滿地木屑的巷子",
+        "牆壁熱熱的地方",
+        "風很大、房子很散的坡",
+        "又聽見水聲，站在一扇開著的門前"
+      ],
+      "explanation": "蠟燭從十指燒到六指、三指、一指多，所以先寫三點水，再寫木字邊、火字邊，最後是各種各樣的那一疊。寫完以後「又聽見水聲」，表示她最後走回了第一條街。",
+      "next": "r02"
+    },
+    "r02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "最後又是水聲。那扇門，在第一條街上。",
+      "en": "She heard water again at the end. The open door was on the first street.",
+      "listen": "again",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "奧提斯提著空籃子站在裝訂坊門口。他不是不講理的人，只是紙很貴，而他有四十本書正等著補背。你們把紙片照順序攤開，請他再說一次。",
+      "en": "Otis stood there with an empty basket. Paper was expensive, and forty books were waiting for him.",
+      "listen": "expensive",
+      "next": "v01"
+    },
+    "v01": {
+      "type": "testify",
+      "speaker": "man",
+      "prompt": "奧提斯說了四句話。哪一句和你們讀到的對不上？請拿出證據。",
+      "claims": [
+        {
+          "text": "她每天晚上都寫，沒有一天偷懶。這一點我佩服她。"
+        },
+        {
+          "text": "可是她每晚寫的都不一樣，想到什麼就畫什麼。",
+          "evidence": "nights",
+          "reply": "……四十七、三十八、二十一、十五。兩晚都是？我數紙數了一輩子，亂畫是畫不出這種數目的。"
+        },
+        {
+          "text": "這種紙又厚又韌，拿來墊書背正好。"
+        },
+        {
+          "text": "就算是名字，也只是來借書的人。她天天看借書簿嘛。",
+          "evidence": "borrow",
+          "reply": "二十六個人……湊不出一百二十一個。那麼，這些是誰？"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "nights",
+          "title": "晨記：前天和昨天",
+          "quote": "三點水四十七，木字邊三十八，火字邊二十一，剩下的十五。蠟燭的記號也一樣。"
+        },
+        {
+          "id": "borrow",
+          "title": "門口的借書簿",
+          "quote": "去年一整年，來借書的人一共二十六位。"
+        },
+        {
+          "id": "candle",
+          "title": "紙片角落的記號",
+          "quote": "十指，六指，三指，一指多。"
+        },
+        {
+          "id": "bowl",
+          "title": "晨記：最後一扇門",
+          "quote": "門開著，桌上有一只碗，還冒著煙。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "奧提斯把籃子翻過來，倒扣在地上，坐了下去。他把四疊紙片輪流拿起來，用拇指撥著邊，像在聽它們的聲音。",
+      "en": "Otis sat down on his basket. He picked up the four piles, one after another.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "man",
+      "text": "一條街一疊……我裝訂過這種東西。這叫名冊。",
+      "en": "One pile for each street. I have made books like this. It is a town list.",
+      "listen": "town",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "名冊。對了，每年一月，我提著燈一家一家去敲門。",
+      "en": "A town list. Yes. Every January I took my lamp and knocked on every door.",
+      "listen": "knocked",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "……第一條街的轉角，是不是有一棵柳樹？",
+      "en": "Was there a willow tree at the corner of the first street?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "墨婆婆抬起頭：「妳怎麼知道？」希爾薇張開嘴，又闔上。「不知道。」她說，「我只是覺得，那裡要彎一下腰才走得過去。」",
+      "en": "\"How did you know?\" the old woman asked. Sylvie did not know. She just felt that it was there.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那扇開著的門，是誰的家？",
+      "en": "Whose home was behind the open door?",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "老人想了很久。小指上的線輕輕動了一下。她拿起一張新的紙片，寫下三點水。這一次，筆沒有停。「汀娜。」她念出來，聲音很輕，像怕吵醒誰。",
+      "en": "She took a new paper and began to write. This time the pen did not stop. It was her own name, Tina.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "sad",
+      "text": "那是我家。我寫了那麼多人，就是忘了寫自己。",
+      "en": "It was my home. I wrote down everyone else, but I forgot myself.",
+      "listen": "forgot",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "她沒有把這一張疊到三點水那一疊上，而是放在桌子的另一頭，離得遠遠的。你問她為什麼。她看了很久，說不上來。",
+      "en": "She did not put her name on the first pile. She put it far away, but she could not say why.",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "hundred-and-twenty-two",
+      "title": "多出來的一張",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        },
+        {
+          "kind": "item",
+          "id": "proof-slip"
+        }
+      ]
+    }
+  }
+}

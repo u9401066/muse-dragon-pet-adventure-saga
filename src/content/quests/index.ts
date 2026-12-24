@@ -4,8 +4,10 @@ import q3SeaOnWhichSide from './q3-sea-on-which-side.json';
 import q3ThreeLines from './q3-three-lines.json';
 import q3UnsoldBoat from './q3-unsold-boat.json';
 import q5BrothersWall from './q5-brothers-wall.json';
+import q5EndlessList from './q5-endless-list.json';
 import q5KoleWentEast from './q5-kole-went-east.json';
 import q5MirasLamp from './q5-miras-lamp.json';
+import q5ReturnedPoem from './q5-returned-poem.json';
 import q5SteadyShepherd from './q5-steady-shepherd.json';
 export const files: readonly unknown[] = [
   q3MillScale,
@@ -13,7 +15,9 @@ export const files: readonly unknown[] = [
   q3ThreeLines,
   q3UnsoldBoat,
   q5BrothersWall,
+  q5EndlessList,
   q5KoleWentEast,
   q5MirasLamp,
+  q5ReturnedPoem,
   q5SteadyShepherd,
 ];

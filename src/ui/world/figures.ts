@@ -41,6 +41,9 @@ const LOOKS: Record<string, Look> = {
   ike: { hair: '#7a5a3a', hairPath: short, skin: '#d9ae84', coat: '#6d7a55', under: '#e6d9b6', legs: '#564635', extra: '<path d="M22 32q8 4 17 0-1 7-8.500 7Q23 39 22 32z" fill="#8a6a48"/><path d="M12 64l3 9 9-1 2-8z" fill="#a9a08d"/>' },
   nisha: { hair: '#2f241d', hairPath: 'M18 26q-3-18 13-18t12 18l4 14q-6-1-8-19-9 4-15 0-1 14-9 18z', skin: '#dcae86', coat: '#a5574a', under: '#f4ead2', legs: '#5a4238', extra: '<circle cx="46" cy="66" r="6" fill="#b23a2e"/><path d="M41 64q5 3 10 0M42 69q5-1 8-6M46 72q6 6 0 12" fill="none" stroke="#7a241c" stroke-width="1.200"/>' },
   'cairn-man': { hair: '#5a5148', hairPath: 'M18 28q-3-20 13-20t12 20l1 5q-5-1-6-10-8 2-14-1-1 7-6 10z', coat: '#8a8577', under: '#cfc4aa', legs: '#4f4a42', extra: '<path d="M22 32q8 4 17 0-1 9-8.500 10Q23 41 22 32z" fill="#6f665b"/><path d="M19 42l23 22" stroke="#4a2f1a" stroke-width="3"/><path d="M22 66q8-5 17 0l-2 7H24z" fill="#b1a78f"/>' },
+  // 封印書庫；其他人用通用小人
+  apprentice: { hair: '#1f1b1d', hairPath: 'M18 26q-3-18 13-18t12 18l3 16q-6-2-7-22-9 3-15-1 0 16-9 21z', coat: '#2f5a44', under: '#f0e3c0', legs: '#3e3a38', extra: '<path d="M41 23L54 6q3 6-2 11l-9 8z" fill="#f3f0e6" stroke-width="1.400"/><circle cx="31" cy="29" r="1.700" fill="#2f4674" stroke="none"/><path d="M35 53l11-3 4 14-7 1-1-4-4 1z" fill="#efe2bd" stroke-width="1.400"/><path d="M39 55l6-2M40 59l6-2" stroke-width="1"/>' },
+  cyrus: { hair: '#f1efe8', hairPath: 'M18 24q-2-16 13-16t13 16l3 20q-5-1-6-16-1-5-3-9-8 3-14 0-3 5-3 10-1 13-6 15z', skin: '#e8c7a2', coat: '#2f3144', under: '#e6e2d6', legs: '#26283a', extra: '<path d="M17 44q14 8 28 0l1 5q-15 8-30 0z" fill="#b9bfca"/><path d="M27 52l-2 34M36 52l2 34" stroke="#b9bfca" stroke-width="1.800"/><path d="M45 62l9-17q3 7-2 12l-5 7z" fill="#f3f0e6" stroke-width="1.400"/>' },
   mira: { hair: '#3b2a20', hairPath: 'M18 26q-3-18 13-18t12 18l4 12q-7 0-7-12-9 3-15-1 0 12-9 13z', coat: '#b8674a', under: '#f0e3c0', legs: '#6a4a38', extra: '<path d="M17 19q13-7 27 0" stroke="#e2b84f" stroke-width="3" fill="none"/>' },
 };
 export const FIGURES: Record<string, string> = {
@@ -221,6 +224,24 @@ const wraith = (restored: boolean) => svg(140, 148, restored ? `${ground(70, 142
   <path d="M54 74l10-2M50 84h8M52 92l12-3M56 102l8 1M60 78v8" stroke="#cbbf9e" stroke-width="1.800" opacity=".75"/><path d="M84 76l8 3M86 88l10-1M84 98l6 3" stroke-width="1.400" opacity=".6"/>
   <g fill="#2b2733"><path d="M18 88q-4 7 0 9 4-2 0-9zM12 100q-2 5 0 6 3-1 0-6zM30 80q-3 6 0 8 3-2 0-8z"/><circle cx="24" cy="118" r="2.500"/><circle cx="112" cy="112" r="2"/></g>
   <path d="M94 4Q82 10 76 24l2 2Q92 20 98 8z" fill="#f3f0e6" stroke-width="1.500"/><path d="M96 6L76 27" stroke-width="1.200"/>`);
+/** 書蠹：披著裂開的書皮，肚裡浮著光點，尾段只剩墨線；復名後像一條書籤帶子，趴在闔起來的書上 */
+const worm = (restored: boolean) => svg(156, 140, restored ? `${ground(78, 134, 62)}
+  <path d="M22 108l100-6 14 6v18l-14 5-100 2q-9-12 0-25z" fill="#6b3a2a"/><path d="M26 112l106-4v15l-106 5q-5-8 0-16z" fill="#efe2bd"/><path d="M30 117l100-4M30 122l100-4" stroke-width="1" opacity=".6"/><path d="M22 108l100-6 14 6-108 5z" fill="#8c4a36"/>
+  <path d="M130 106q12 8 6 24l-7-5-6 6q4-14-3-22z" fill="#a8332a"/>
+  <path d="M46 104q-22-4-18-24 5-19 27-17 14 2 20 13 10 14 28 8 14-5 22 5 8 12-4 18-12 5-28 4z" fill="#ead9b0"/>${shade('M46 104q-8-8 2-14 20 10 40 6 24-4 36 4-6 8-22 7z')}
+  <path d="M58 70q-7 14 2 26M75 78q-6 12 0 24M92 86q-4 8 0 18M108 85q-3 9 1 17" fill="none" stroke-width="1.300" opacity=".6"/>
+  <path d="M34 80q5 4 10 0" fill="none" stroke-width="2"/><path d="M30 90q5 4 10 1" fill="none" stroke-width="1.400"/><path d="M42 64q-2-11-10-13M52 63q2-10 10-12" fill="none" stroke-width="1.600"/><circle cx="31" cy="50" r="2.400" fill="#d9a441"/><circle cx="63" cy="50" r="2.400" fill="#d9a441"/>
+  <circle cx="88" cy="94" r="3" fill="#ffe08a" stroke-width="1"/>`
+  : `${ground(74, 134, 56)}
+  <path d="M112 118q26 4 32-16 4-18-12-24-6-3-10 2 8 6 6 14-4 10-18 8z" fill="#f7efd8" fill-opacity=".5" stroke-dasharray="5 4"/><path d="M126 116l-3-13M138 104l-11-7M139 88l-12 3" stroke-width="1.200" stroke-dasharray="3 3"/>
+  <path d="M46 62q-14 22 2 44 14 20 42 21 28 1 32-14 0-12-22-13-20 0-26-15-4-12 4-24z" fill="#ecd9a6"/>
+  <path d="M52 78q-4 18 8 30 14 13 36 12" fill="none" stroke="#fbe7a4" stroke-width="11" opacity=".75"/>
+  <g fill="#ffd95e" stroke-width="1"><circle cx="54" cy="84" r="3.200"/><circle cx="62" cy="96" r="2.600"/><circle cx="58" cy="106" r="3"/><circle cx="74" cy="108" r="3.400"/><circle cx="84" cy="118" r="2.600"/><circle cx="98" cy="112" r="3"/><circle cx="70" cy="118" r="2"/></g>
+  <path d="M44 66q-18 6-19 22l16 5q0-14 12-20zM40 95q-14 4-13 15l17 6 6-14zM48 117q-8 8-2 16l19 1 2-13zM72 124l-2 10 22 1 2-9z" fill="#7a4230"/><path d="M30 86l9 3M32 108l10 4M50 129l12 1M74 131l14 1" stroke="#c9a24a" stroke-width="1.800"/><path d="M36 74l5 8-3 5M37 98l4 6" fill="none" stroke-width="1.200"/>
+  <path d="M34 42q-2-24 24-27 27-2 32 20 3 21-17 28-34 6-39-21z" fill="#ead9b0"/>${shade('M78 20q14 6 12 21-4 18-20 22 14-18 8-43z')}
+  <path d="M34 36q0-20 24-22 18-1 27 10l-11 5q-22-8-40 7z" fill="#7a4230"/><path d="M40 28q16-10 36-3" fill="none" stroke="#c9a24a" stroke-width="1.800"/><path d="M80 18l8-3 3 10-7 1z" fill="#d9a441"/>
+  <circle cx="49" cy="43" r="4.600" fill="#fff8de"/><circle cx="68" cy="42" r="4.600" fill="#fff8de"/><circle cx="48" cy="43.500" r="2" fill="${INK}"/><circle cx="67" cy="42.500" r="2" fill="${INK}"/><path d="M50 55q9 6 18-1l-4 6-9 1z" fill="#4a2f1a" stroke-width="1.400"/>
+  <path d="M46 15Q42 4 32 4M64 13q4-10 14-10" fill="none" stroke-width="1.700"/><circle cx="31" cy="4.500" r="2.400" fill="#d9a441"/><circle cx="79" cy="4" r="2.400" fill="#d9a441"/>`);
 export const FOE_ART: Record<string, { blank: string; restored: string }> = {
   'stone-ox': { blank: ox(false), restored: ox(true) },
   'parchment-wyvern': { blank: wyvern(false), restored: wyvern(true) },
@@ -235,6 +256,9 @@ export const FOE_ART: Record<string, { blank: string; restored: string }> = {
   'hollow-armor': { blank: armor(false), restored: armor(true) },
   'ink-wraith': { blank: wraith(false), restored: wraith(true) },
   'half-thunderbird': { blank: thunderbird(false), restored: thunderbird(true) },
+  bookworm: { blank: worm(false), restored: worm(true) },
+  // 還沒有專屬的圖，先借魔導書頁的
+  'chained-tome': { blank: page(false), restored: page(true) },
 };
 
 export const dataUri = (s: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}`;

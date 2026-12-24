@@ -259,6 +259,46 @@
         "heavy": "白光落崖"
       },
       "friend": "雷鳥"
+    },
+    {
+      "id": "bookworm",
+      "name": "吃字的書蠹",
+      "kind": "paper",
+      "level": 5,
+      "hp": 170,
+      "power": 19,
+      "intro": "牠從不咬紙，只舔走灰塵。字變淡以後牠餓壞了，才開始吃字，吃進去的每個字都在肚子裡發亮。",
+      "restored": "滿肚子的字飛回自己的家。書蠹打了一個小小的嗝，身子軟得像書籤帶子，趴在闔起來的書上打盹。",
+      "height": 1.6,
+      "lift": 0,
+      "inscription": "字字嚼過不傷紙頁",
+      "period": 4,
+      "moves": {
+        "attack": "皮脊頂撞",
+        "charge": "吞下一行",
+        "heavy": "吐字成雨"
+      },
+      "friend": "書蠹"
+    },
+    {
+      "id": "chained-tome",
+      "name": "不肯被讀的鎖鏈書",
+      "kind": "paper",
+      "level": 5,
+      "hp": 150,
+      "power": 19,
+      "intro": "從前誰都可以借牠。有一次被人撕走一頁，牠就給自己上了鎖，一碰就咬。",
+      "restored": "鎖扣鬆開，掛在書背上。鎖鏈書攤平在閱覽架，一條紅絲帶夾在中間，等人來讀。",
+      "height": 1.1,
+      "lift": 0,
+      "inscription": "願借所有愛書之人",
+      "period": 3,
+      "moves": {
+        "attack": "書頁拍擊",
+        "charge": "鎖鏈繃直",
+        "heavy": "闔頁一咬"
+      },
+      "friend": "鎖鏈書"
     }
   ]
 }
