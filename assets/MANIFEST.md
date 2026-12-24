@@ -130,3 +130,43 @@
 | `foes/ink-wraith-blank.webp` | 墨漬鬼影失名 | 1024×945 WebP，透明背景 | 132006 | `cb60ad44cae3847ea21519dd5814d739c63af86cc619fbcd0c14ab6c120454af` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，白羽筆別在兜帽，墨影從羊皮紙伸出手，左上光、手繪墨線 |
 | `foes/ink-wraith-charge.webp` | 墨漬鬼影蓄力 | 1024×945 WebP，透明背景 | 153638 | `5be3ea318e70daba933e13007baafd79c038bb0882b15867f1576c4dbe71cc27` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，衣袖化成墨潮，捲起羽筆，左上光、手繪墨線 |
 | `foes/ink-wraith-restored.webp` | 墨漬鬼影復名 | 1024×945 WebP，透明背景 | 131250 | `713499cf942118c003cdbbbb32360c17849f18ca7ad4d0954448307dd42e1a00` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，還原成羊皮紙手抄本單頁，金箔小鳥和藤蔓取代文字，左上光、手繪墨線 |
+| `map/player.webp` | 補頁人正面 | 512×768 WebP，透明背景 | 7156 | `9b9f1496cf3ff8c8ad9b6206ad0287c74190abf221872f406a5b766b16fc47fc` | ImageGen、ImageMagick，中古奇幻地圖立牌，黃褐兜帽遮臉，皮革行囊，懷抱旅人手札，正面，光從左上來，無地面影子 |
+| `map/player-side.webp` | 補頁人右側面 | 512×768 WebP，透明背景 | 7410 | `8b3b3b436f74437eabce4ccd78047cf49b1e499096150fcde6f679989a3a220a` | ImageGen、ImageMagick，中古奇幻地圖立牌，黃褐兜帽遮臉，皮革行囊，懷抱旅人手札，右側面，光從左上來，無地面影子 |
+| `map/player-back.webp` | 補頁人背面 | 512×768 WebP，透明背景 | 6802 | `5cea50fc35bab0155ad53c09bde9b7bce3e3c7db2db8f0c06f359010466f91ca` | ImageGen、ImageMagick，中古奇幻地圖立牌，黃褐兜帽遮臉，皮革行囊，懷抱旅人手札，背面，光從左上來，無地面影子 |
+| `map/sylvie.webp` | 希爾薇正面 | 512×768 WebP，透明背景 | 10642 | `075839077716ca85c84a7ec19c462109a0497b1b4eae432525db8ceac95f94e5` | ImageGen、ImageMagick，中古奇幻地圖立牌，十八歲銀甲騎士，銀髮、舊紅緞帶與緋紅披風，雙手留給換裝，正面，光從左上來，無地面影子 |
+| `map/sylvie-side.webp` | 希爾薇右側面 | 512×768 WebP，透明背景 | 10732 | `479c4abd1478c4c4cd597c1605ef5b7557b68f3f66ea5326682c9dbf5ef77185` | ImageGen、ImageMagick，中古奇幻地圖立牌，十八歲銀甲騎士，銀髮、舊紅緞帶與緋紅披風，雙手留給換裝，右側面，光從左上來，無地面影子 |
+| `map/sylvie-back.webp` | 希爾薇背面 | 512×768 WebP，透明背景 | 9694 | `199408e61a986e34bb78eba4f7e054c6723e890541ce75768d62b0b185ebef3e` | ImageGen、ImageMagick，中古奇幻地圖立牌，十八歲銀甲騎士，銀髮、舊紅緞帶與緋紅披風，雙手留給換裝，背面，光從左上來，無地面影子 |
+| `map/dragon.webp` | 幼龍正面 | 512×768 WebP，透明背景 | 4662 | `e9cab4e50dfdb0dbee8933c40903880a2225e314df14cb36bf9836e7cc43e01e` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白鱗片、金角、緋紅小披風，正面，光從左上來，無地面影子 |
+| `map/dragon-side.webp` | 幼龍右側面 | 512×768 WebP，透明背景 | 5860 | `1e443856786d74c69487ad638374f9abd5247a2c8e6f8b06b1a674e76ad39bc2` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白鱗片、金角、緋紅小披風，右側面，光從左上來，無地面影子 |
+| `map/dragon-back.webp` | 幼龍背面 | 512×768 WebP，透明背景 | 4480 | `b8f3d220c7b2f2faf2bbb1ac04e4bf2543bab4d55ca72e75b6f200d895bb68ff` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白鱗片、金角、緋紅小披風，背面，光從左上來，無地面影子 |
+| `map/juvenile.webp` | 少年龍正面 | 512×768 WebP，透明背景 | 12298 | `65c398ba024ef739f1e0a537ea60ba2a68e963c055fbe1f9e622449916c902f8` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白長頸、收攏雙翼、緋紅領巾，正面，光從左上來，無地面影子 |
+| `map/juvenile-side.webp` | 少年龍右側面 | 512×768 WebP，透明背景 | 19498 | `a32f4cbd7862cdbda61cede191b30e99ba4cc3dce6f4839f4bf818efe605c01f` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白長頸、收攏雙翼、緋紅領巾，右側面，光從左上來，無地面影子 |
+| `map/juvenile-back.webp` | 少年龍背面 | 512×768 WebP，透明背景 | 11652 | `1b899be5b582989165615afb6fdb77fe6968a01c8679957fb145a6aa2868dffe` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白長頸、收攏雙翼、緋紅領巾，背面，光從左上來，無地面影子 |
+| `map/npc-thomas.webp` | 湯瑪地圖立牌 | 512×768 WebP，透明背景 | 8980 | `568a11e99bc018cf59658fbf130f3a36a3f4951869c6ecfb1469a1ccb7cf9e0b` | ImageGen、ImageMagick，中古歐洲奇幻，七十歲守倉人，白鬍子，舊皮圍裙，捧著墨桶，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/npc-rose.webp` | 蘿絲地圖立牌 | 512×768 WebP，透明背景 | 9128 | `f37c325a8c4927a0f8d03da133c6f3b6e25a0fee13961b748c088a61063b6372` | ImageGen、ImageMagick，中古歐洲奇幻，栗紅辮子、白頭巾、綠長裙、沾滿麵粉的圍裙和麥穗，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/npc-glenn.webp` | 葛蘭地圖立牌 | 512×768 WebP，透明背景 | 10318 | `be5281299647e2f4847ae07068c72308e4c89aba3b7ebe665b726e1815b6d7f1` | ImageGen、ImageMagick，中古歐洲奇幻，寬肩司庫，深藍斗篷、金扣、鑰匙串與湯碗，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/npc-bart.webp` | 巴特地圖立牌 | 512×768 WebP，透明背景 | 10062 | `74b42a20a07c1855bd48ddadac1151c15b974812a48c9417dcb26ee8047ffd62` | ImageGen、ImageMagick，中古歐洲奇幻，白鬍老廚子，磚紅捲袖、補丁圍裙與大木勺，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/npc-mira.webp` | 米菈地圖立牌 | 512×768 WebP，透明背景 | 7360 | `ba6a3ee37f679d3993a7e4f53d0b5d4e094d83a7bfcf5f2a56b8c73b6c72d753` | ImageGen、ImageMagick，中古歐洲奇幻，十歲短髮女孩，磚紅斗篷、深藍上衣與黃銅礦燈，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/npc-bram.webp` | 小布地圖立牌 | 512×768 WebP，透明背景 | 7670 | `141a0550e9b331cceb0801ec305c9cb60e12f278d009f6d7a35fdccd85684675` | ImageGen、ImageMagick，中古歐洲奇幻，石磨鎮八歲男孩，過大軟帽、缺一顆門牙、補丁短斗篷與皮靴，依小布立繪，左上光，無地面陰影 |
+| `map/npc-finn.webp` | 芬恩地圖立牌 | 512×768 WebP，透明背景 | 13082 | `6c066bc3438e123b61a1047aae1fece97f52b1e67639df81b37fec57d4ab2129` | ImageGen、ImageMagick，中古歐洲奇幻，海民商人，頭巾、金耳環與比肩膀寬的木背架，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/npc-clerk.webp` | 燭匠地圖立牌 | 512×768 WebP，透明背景 | 9742 | `297d877567f019a314ccf1415b409200725d12d843ed1bcc0fbad0b78ea7cf75` | ImageGen、ImageMagick，中古歐洲奇幻，燭火商鋪店主，苔綠衣、沾蠟的圍裙、腰掛蠟燭與銅燭台，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/house-b.webp` | 石磨鎮民宅乙 | 576×640 WebP，透明背景 | 83022 | `ebb725f04cbe6d62ab2aa105776c269817aeac3351e781df0abbfd6533a504cc` | ImageGen、ImageMagick，中古歐洲奇幻，藍灰石板屋頂、苔綠窗板與紫花，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
+| `map/house-c.webp` | 石磨鎮民宅丙 | 576×640 WebP，透明背景 | 83978 | `0235ad82c3acd07cef5075f9d44d63e0743b5953a59564b9965683ff04a6aafb` | ImageGen、ImageMagick，中古歐洲奇幻，金黃茅草屋頂、紅窗板與閣樓，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
+| `map/inn.webp` | 岔路旅店 | 576×696 WebP，透明背景 | 84252 | `55f6d616cafa41b887b1d9d5c16b05aebec05e521e99483b2d50d2f7b1e75762` | ImageGen、ImageMagick，中古歐洲奇幻，雙層紅瓦旅店，木杯招牌與暖窗，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
+| `map/smithy.webp` | 鐵匠鋪 | 576×698 WebP，透明背景 | 72248 | `4a679efa2b555dfc1c38fa98eae1045e2187dcf9b0cbff0e5043a78da8d43a62` | ImageGen、ImageMagick，中古歐洲奇幻，灰瓦石煙囪、馬蹄鐵、鐵砧與爐火，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
+| `map/mill.webp` | 水磨坊 | 768×648 WebP，透明背景 | 114722 | `82090953798405199330cd91cadcda5db05b5c918c79b8ca4d76134a599e45cd` | ImageGen、ImageMagick，中古歐洲奇幻，紅瓦木桁架磨坊、圓磨盤、吊索與大型木水車，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
+| `map/granary.webp` | 石磨鎮糧倉 | 1152×544 WebP，透明背景 | 125136 | `652858c11ddc5bfa86b02e1287735994dace8fda5bfba2af42b428a145a05110` | ImageGen、ImageMagick，中古歐洲奇幻，陶瓦屋頂、鐵門釘與空白石灰牆，牆面預留文字位置，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
+| `map/ground-dirt.webp` | 泥路材質 | 512×512 WebP | 182030 | `7185adde542ded5aa53c1167600002919df955b48869e1681dac0602eb9b5bfb` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，淡赭色乾土、細沙與稀疏碎石，雙軸最小色差接縫與餘弦混合，四邊逐像素對齊，無損 WebP |
+| `map/ground-snow.webp` | 雪地材質 | 512×512 WebP | 103138 | `050b89f898477be22edce346a4f1e5627ef41c349ff94aa3f03b3154be7b7e40` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，細緻雪紋與冰藍陰影，雙軸最小色差接縫與餘弦混合，四邊逐像素對齊，無損 WebP |
+| `map/ground-cobble.webp` | 卵石路材質 | 512×512 WebP | 189012 | `3769afd134af8b4550bf8c79e1a80b47dcf3002f5f77cc337d81cc17f10f1ce8` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，橢圓石子鋪路，灰褐泥縫，雙軸最小色差接縫與餘弦混合，四邊逐像素對齊，無損 WebP |
+| `map/ground-stone.webp` | 石板地材質 | 512×512 WebP | 168286 | `a992287aeda057c1eff8fe66682da5c91a6f77d698bebea24a9df11f5a64141b` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，灰米色石板、錯開接縫，磨舊的邊角，四邊逐像素對齊，無損 WebP |
+| `map/ground-plank.webp` | 木地板材質 | 512×512 WebP | 161928 | `b14f59b6293b36fec3565274ad4f750f649b71c889cb749d3afee14438d29e28` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，橫鋪橡木地板，暖棕木紋與樹節，雙軸最小色差接縫與餘弦混合，四邊逐像素對齊，無損 WebP |
+| `map/tree-oak-1.webp` | 夏綠橡樹甲 | 388×548 WebP，透明背景 | 36654 | `ad75c1ca0a6ad969f16ff97e8c83dbf2f02cb2de4c260210ca5703093afa55ee` | ImageGen、ImageMagick，中古歐洲奇幻，挺立老橡樹與層疊嫩綠樹冠，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `map/tree-oak-2.webp` | 夏綠橡樹乙 | 524×460 WebP，透明背景 | 40076 | `e7f4be355929e3a77ef0f5d169220447c73e21282764ef0e7d950618432db7a5` | ImageGen、ImageMagick，中古歐洲奇幻，古橡樹雙幹向外分岔，明亮寬冠，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `map/tree-oak-3.webp` | 夏綠橡樹丙 | 652×432 WebP，透明背景 | 33602 | `67fb915939021cd6c683ceb89579092eb5055387853a5ecefa11d8498129d454` | ImageGen、ImageMagick，中古歐洲奇幻，迎風曲幹橡樹，深綠樹冠向右舒展，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `map/tree-pine.webp` | 松樹 | 408×568 WebP，透明背景 | 29666 | `bfe6ad2809dc1f6ef169cdfc1157693b3442d7e1ed782fd9ec04e91284b6d61b` | ImageGen、ImageMagick，中古歐洲奇幻，森林綠松樹，錐形樹冠與層疊枝葉，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `map/tree-birch.webp` | 白樺 | 380×556 WebP，透明背景 | 42900 | `739e23fa5e85492d5f40f357dcee040260a63799e0747b6fc8083b9283213c1c` | ImageGen、ImageMagick，中古歐洲奇幻，白色斑紋樹幹，嫩綠樹葉下垂，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `map/bush.webp` | 灌木 | 208×172 WebP，透明背景 | 9874 | `b6d7995bf269b7c7c5c9c79f8f4890e377983325ac981d3d4e9c331900ce4dc8` | ImageGen、ImageMagick，中古歐洲奇幻，夏綠野薔薇灌木與紅色果實，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `map/rock-a.webp` | 岩石甲 | 276×208 WebP，透明背景 | 9884 | `c1c8bf429eb42a956e7e7acab4cabdf1c52d520069aa3bf26e1aa1860356b426` | ImageGen、ImageMagick，中古歐洲奇幻，粗圓岩石，邊緣覆苔，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `map/rock-b.webp` | 岩石乙 | 280×232 WebP，透明背景 | 9676 | `91496e6aab09cfa5e2d0b76975e12bbb4a3629ede8ea594cf3ee18ce3efbba41` | ImageGen、ImageMagick，中古歐洲奇幻，稜角岩塊與一線白色石英，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `map/cliff.webp` | 山壁 | 316×268 WebP，透明背景 | 15584 | `3253ee3287011b7f7a98d10e3e7e9f11fbdda73c0bef8e758e55264267e647b6` | ImageGen、ImageMagick，中古歐洲奇幻，直立陡峭灰色岩層，崖頂草皮，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
