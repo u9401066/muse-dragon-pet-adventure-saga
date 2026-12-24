@@ -341,3 +341,7 @@
 | `items/item-yellow-oar-pennant.webp` | 槳上的黃旗 | 256×256 WebP，透明背景 | 8770 | `39ceab3454b48e862c624e28c57ef9b98f714df44ceb423a363bb80ad9da69eb` | ImageGen、ImageMagick，三燈港物品圖示，小木槳綁著有鹽漬的黃旗，花邊與袖套相同 |
 | `items/item-pocket-sheep.webp` | 船上的木羊 | 256×256 WebP，透明背景 | 12124 | `c07374e88a7b83ebc1114bca4379847e91694b2a7b35f92b3a791cc589820893` | ImageGen、ImageMagick，三燈港物品圖示，白木小羊，蹄下沾著炭灰 |
 | `items/item-split-homecoming-shell.webp` | 對半的貝殼 | 256×256 WebP，透明背景 | 12510 | `297bc947c50e0bf54c87de93e8947734a19ec9794bd741ec2c599f751003bba5` | ImageGen、ImageMagick，三燈港物品圖示，兩片碎殼上的淡紅紋路可以合在一起 |
+| `maps/stamps/castle.webp` | 長明城圖章 | 1520×1320 WebP，透明背景 | 119292 | `41bdfd400088433e37acf8b6b8c4a0439a264713019925ed92340a74bc1caef1` | ImageGen、ImageMagick，中古手繪地圖，山丘上的五座紅頂塔，中央長明塔最高，塔頂燃著金色火光，褐墨淡彩、底部中央定位 |
+| `maps/stamps/millstone.webp` | 石磨鎮圖章 | 640×480 WebP，透明背景 | 47806 | `9a38c72088df2b5fde2d7e33ac93f39afa3ec5fb95a34ba5db4c048f53200bc3` | ImageGen、ImageMagick，中古手繪地圖，水車磨坊與紅瓦圓頂糧倉，褐墨淡彩、底部中央定位 |
+| `maps/stamps/mountain-1.webp` | 銀脊山脈高峰圖章 | 880×1040 WebP，透明背景 | 94590 | `39b98a67235fd2176eb83bc8ef8906ddf2ba5f2851074ae502e306b6f0ba8ef7` | ImageGen、ImageMagick，中古手繪地圖，主脊尖峭，背風面積雪，右坡以排線畫出暗面，褐墨淡彩、底部中央定位 |
+| `maps/stamps/oak-1.webp` | 闊葉樹叢圖章 | 240×272 WebP，透明背景 | 8796 | `2bd822d324e80eb5d503dcc2bfdf79245f45756e1272d97f68e5ccd7c4468f00` | ImageGen、ImageMagick，中古手繪地圖，闊葉樹冠連成一叢，右側排線、樹幹底部收線，褐墨淡彩、底部中央定位 |
