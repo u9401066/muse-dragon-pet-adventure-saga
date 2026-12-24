@@ -5,14 +5,15 @@
 
 ## 開始前
 
-1. 請先只做 **P0 第 1 項**的一張圖，確認風格與透明背景正確，再做其餘項目。
-2. 風格參考：希爾薇 `assets/ref/sylvie-ref.jpg`、幼龍 `assets/ref/dragon-evolution-ref.jpg`。
+1. 每次開工先 `git fetch` 並讀最新的本檔（`main`），從「現在要做」由上往下做，做完一組就推一次。
+2. 風格參考：已驗收的 `assets/portraits/`、`assets/foes/`，以及身高基準 `assets/ref/sylvie-dragon-scale.webp`。
    `assets/ref/fog-generals-ref.jpg`、`kingdom-map-ref.jpg` 已停用，不要參考。
 3. 先做角色立繪、失銘者與章節插圖。地圖（`assets/maps/`）已有程式繪製的可用版本，要精修請見文末「地圖精修」。
 
 ## 交件規格
 
-- 分支 `agent/codex/art-<批次>`，推上後由 Claude 檢查與合併。
+- 分支 `agent/codex/art-<批次>`（繼續用 `agent/codex/art-millstone` 也可以），推上後由 Claude 檢查與合併。
+- commit 的作者名稱與信箱請用匿名設定（例如 GitHub 的 noreply 信箱），不要出現真實機構或個人資訊。
 - 立繪：WebP、**真正的透明背景**（不是畫出來的棋盤格）、長邊 1024px、≤300KB。插圖：WebP、1080×1440、≤500KB。
 - 以**原始二進位** commit，不可存成 base64 文字。`file <檔名>` 應顯示 `RIFF ... Web/P image`。
 - 在 `assets/MANIFEST.md` 登記尺寸、位元組、SHA-256、使用工具與 prompt。
@@ -27,19 +28,77 @@
 
 | 狀態 | 項目 |
 |---|---|
-| ✅ 已驗收並用在遊戲裡 | 希爾薇 5 表情、幼龍 4 表情、湯瑪 2 表情、石牛失銘／復原、門獅與紙鳶失銘、石磨鎮戰鬥背景 |
-| **下一批（請先做）** | 見下方「下一批」 |
+| ✅ 已驗收 | 希爾薇 5 表情、幼龍 4 表情、湯瑪 2 表情、石牛失銘／復原、門獅與紙鳶失銘、石磨鎮戰鬥背景、希爾薇與龍六階段身高設定稿 |
+| 🔨 **現在要做** | A 組 → B 組 → C 組 |
 
-### 下一批：讓石磨鎮風格一致
+## 現在要做
+
+### 等身戰鬥的共同規格（A、B 組適用）
+
+戰鬥改成**全身等比例、左右對戰**：希爾薇與幼龍在左、面向右；對手在右、面向左。
+畫面約 390 × 380，題目在下方。版面與規則見 `docs/battle.md`。
+
+```
+┌────────────────────────┐
+│ 隊伍 HP      石磨鎮□磨之牛 │
+│                        │
+│   希爾薇          石牛   │   ← 都看得到腳，站在同一條地面線
+│  1.70 m         1.60 m  │
+│      幼龍 0.70 m        │
+└────────────────────────┘
+```
+
+- **同一角色的所有動作用同一張畫布大小、同一個比例、同一個腳底位置**，換圖時才不會跳動或忽大忽小：
+  | 對象 | 畫布 | 比例 | 腳底中心 |
+  |---|---|---|---|
+  | 希爾薇 | 1200 × 1024 | 1 公尺＝500 px（站立高 850 px） | (480, 992) |
+  | 幼龍 | 1200 × 1024 | 1 公尺＝1000 px（站立高 700 px） | (480, 992) |
+  | 對手 | 沿用該對手 `-blank.webp` 的畫布 | 與 `-blank` 相同 | 與 `-blank` 相同 |
+- 全身入鏡，頭、腳、劍尖、翅膀、尾巴都不可被裁切。3/4 側面，看得到臉。
+- WebP 真透明背景，每張 ≤250KB。**不要畫地面影子、殘影、刀光、火焰**，特效由程式加上。
+- 主光從左上方來，配合 `battle/millstone-dawn.webp` 的晨光。
+- 服裝、髮飾、臉以 `portraits/sylvie-neutral.webp` 為準；幼龍以 `portraits/dragon-neutral.webp` 為準。
+- 受傷的動作是踉蹌或皺眉，不畫血與傷口。
+
+### A 組：等身戰鬥主角（最優先，請先交第 1 張確認）
+
+| # | 檔名（`assets/`） | 動作 |
+|---|---|---|
+| 1 | `battle/actors/sylvie-idle.webp` | 面向右，拔劍備戰，重心微低，劍尖斜指地面，披風自然垂下 |
+| 2 | `battle/actors/sylvie-attack.webp` | 面向右，跨步揮出一劍，披風揚起 |
+| 3 | `battle/actors/sylvie-guard.webp` | 面向右，橫劍格擋，另一手護住身後 |
+| 4 | `battle/actors/sylvie-hurt.webp` | 面向右，被震退半步，仍握著劍 |
+| 5 | `battle/actors/dragon-idle.webp` | 面向右，四腳站立，翅膀半收，抬頭專注 |
+| 6 | `battle/actors/dragon-breath.webp` | 面向右，前傾張口、翅膀張開（火焰由程式畫） |
+| 7 | `battle/actors/dragon-hurt.webp` | 面向右，縮起脖子、耳朵後貼 |
+
+希爾薇 prompt（接在共同 prompt 後）：
+
+> full body from head to boots, three-quarter side view facing right, silver-haired knight in engraved silver armor over navy dress, crimson cloak with gold embroidery, red ribbon and gold flower ornament, longsword drawn, feet planted on an invisible ground line, no shadow, no motion effects
+
+### B 組：對手的動作
+
+| 檔名 | 內容 |
+|---|---|
+| `foes/stone-ox-charge.webp` | 石牛蓄力：低頭、前蹄刨地。其餘與 `stone-ox-blank` 相同 |
+| `foes/paper-kite-charge.webp` | 紙鳶蓄力：雙翼高舉，準備俯衝 |
+| `foes/gate-lion-charge.webp` | 門獅蓄力：前身壓低，準備撲擊 |
+| `foes/paper-kite-restored.webp` | 紙鳶完整版：同姿勢，紙面與花紋補齊 |
+| `foes/gate-lion-restored.webp` | 門獅完整版：同姿勢，石雕補齊，神情安靜 |
+
+身高（程式依此縮放）：石牛 1.6 公尺、門獅 1.9 公尺、紙鳶翼展 1.6 公尺。
+
+### C 組：地圖上的小人與房子
 
 | 檔名 | 內容 | 規格 |
 |---|---|---|
-| `foes/gate-lion-restored.webp`、`foes/paper-kite-restored.webp` | 與失銘版**同姿勢、同大小**的完整版本 | 立繪規格 |
-| `map/player.webp` | 小地圖上的補頁人：約十歲、性別不明顯的孩子，黃褐外套、背包、抱著一本書 | 全身 3/4 正面，512×768 透明；縮到 64px 高仍看得清楚 |
-| `map/dragon.webp`、`map/thomas.webp`、`map/rose.webp`、`map/boy.webp` | 同一組的幼龍、湯瑪、蘿絲（三十多歲的磨坊女兒）、小布（八歲男孩） | 同上，五張人物比例與光源一致 |
+| `map/player.webp` | 補頁人：約十歲、性別不明顯的孩子，黃褐外套、背包、抱著一本書 | 全身 3/4 正面，512×768 透明；縮到 64px 高仍看得清楚 |
+| `map/dragon.webp`、`map/thomas.webp`、`map/rose.webp`、`map/boy.webp` | 幼龍、湯瑪、蘿絲（三十多歲的磨坊女兒）、小布（八歲男孩） | 同上，五張比例與光源一致 |
 | `portraits/rose-neutral.webp`、`portraits/boy-neutral.webp` | 蘿絲、小布的對話立繪 | 立繪規格 |
 | `map/granary.webp`、`map/mill.webp`、`map/house.webp` | 糧倉、停轉的磨坊、民宅；正面略俯視，糧倉牆面留白（文字由程式寫上） | 透明，寬 1200／864／640px |
 | `scenes/ch-g3-millstone-cover.webp` | P0 第 6 項插圖 | 插圖規格 |
+
+之後的龍成長階段（少年龍以上）與其他城鎮，等前三組驗收後再開。
 
 ## P0：〈牆上的數字〉（三年級上學期）
 

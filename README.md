@@ -44,6 +44,7 @@
 - [docs/playtest.md](docs/playtest.md) — 試玩版：怎麼執行、怎麼裝進 space
 - [docs/world-map.md](docs/world-map.md) — 大地圖設計與王國全圖
 - [docs/chapters.md](docs/chapters.md) — 章節規劃（每年級四章，含劇情祕密）
+- [docs/battle.md](docs/battle.md) — 校銘戰設計
 - [docs/art-tasks.md](docs/art-tasks.md) — 給 Codex 的美術任務單
 - [WORLD.md](WORLD.md) — 世界觀、年表、五位塔主、NPC、文本準則
 - [GAME-DESIGN.md](GAME-DESIGN.md) — 遊戲企劃、雙成長線、完整 RPG 要素
