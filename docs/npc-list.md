@@ -386,7 +386,7 @@
 - 出場插圖：`ch-g5-cliff-line--t04`
 - 外觀：`astronomer in midnight blue robes with faded constellation embroidery, brass astrolabe at her belt, wind-tangled dark hair, polite smile that does not reach her eyes`
 
-## 5. 第三批：岔路旅店、封印書庫（封印書庫劇本已定稿，可以開畫）（9 人）
+## 5. 第三批：岔路旅店、封印書庫（劇本都已定稿，可以開畫）（10 人）
 
 ### 哈洛 `innkeeper`
 
@@ -411,6 +411,78 @@
 - 關係：信使馬的騎士
 - 立繪：neutral
 - 外觀：`a retired courier of seventy-five, cropped white hair, wind-cracked face, faded courier mantle, a single leather mail satchel`
+
+### 佩拉 `pella`
+
+岔路旅店的廚娘，和哈洛沒有親戚關係。四十八歲，女，1.62 公尺。
+
+- 臉與髮：紅褐色頭髮包在頭巾裡，臉頰常沾著麵粉
+- 衣著：芥末黃洋裝、大口袋白圍裙
+- 隨身物：半滿的湯勺；右手背有一道舊燙傷
+- 姿態與脾氣：說話很大聲，罵完人會多給半勺湯；記得每位客人愛吃什麼
+- 關係：和哈洛共事二十年；羅文喜歡她
+- 立繪：neutral、smile、surprised
+- 外觀：`a hearty inn cook of forty-eight, auburn hair wrapped in a kerchief, flour on her cheek, mustard yellow dress, big-pocketed white apron, holding a soup ladle, an old burn scar on the back of her right hand`
+
+### 潔米 `jamie`
+
+馬廄的女孩。十二歲，1.48 公尺。
+
+- 臉與髮：短辮子裡插著稻草，鼻子上有雀斑
+- 衣著：捲起袖子的褐色短衣、長褲、過大的靴子
+- 隨身物：一根量東西的長桿
+- 姿態與脾氣：先看地上再看人，總是第一個發現線索；想當信使
+- 關係：老信使把她當孫女
+- 立繪：neutral、smile
+- 外觀：`a twelve-year-old stable girl, short braids with straw stuck in them, freckles, brown tunic with rolled sleeves, trousers, oversized boots, holding a long measuring stick`
+
+### 多恩 `dorn`
+
+趕車的人。三十五歲，男，1.80 公尺。
+
+- 臉與髮：深棕短髮，粗眉毛，下巴有道凹痕
+- 衣著：頭巾、深藍外衣、寬皮帶
+- 隨身物：一截盤起來的韁繩
+- 姿態與脾氣：站得很開；被冤枉時嗓門會破音，消氣很快
+- 關係：旅店常客，睡四號房
+- 立繪：neutral、smile
+- 外觀：`a tall carter of thirty-five, dark brown short hair under a headscarf, thick eyebrows, cleft chin, dark blue coat, wide leather belt, coiled reins over his shoulder`
+
+### 羅文 `rowan`
+
+釘馬蹄鐵的人，在岔路口長大。四十五歲，男，1.83 公尺。
+
+- 臉與髮：紅褐短髮，耳朵很容易紅
+- 衣著：灰色粗布衣、深褐皮圍裙
+- 隨身物：一把小鐵鎚；手指染著黑
+- 姿態與脾氣：個子大、聲音小，和馬說話比和人說話順
+- 關係：暗自喜歡佩拉
+- 立繪：neutral、sad、surprised、smile
+- 外觀：`a big shy farrier of forty-five, short rusty hair, ears turning red, grey work shirt, dark leather apron, small hammer, soot-stained fingers`
+
+### 班諾 `benno`
+
+木匠，十六年來總是坐在朝東窗邊的老客人。六十八歲，男，1.68 公尺。**含劇情祕密：灰渡人，名字在支線最後才說出來。**
+
+- 臉與髮：灰白鬍子修得很短，眼神總看著遠處
+- 衣著：洗到發白的靛藍工作服，手肘有整齊的補丁
+- 隨身物：磨亮的木工具箱，腰間一把刻刀
+- 姿態與脾氣：坐下以前先把椅子往右轉一點點
+- 關係：岔路口六支木牌是他刻的；家裡有人在朝西的窗邊等他
+- 立繪：neutral、gentle、surprised
+- 外觀：`a quiet old carpenter of sixty-eight, short trimmed grey-white beard, faraway eyes, faded indigo work clothes with neat elbow patches, a worn wooden toolbox, a carving knife at his belt`
+
+### 瑪琳 `marin`
+
+補網的人。三十歲，女，1.65 公尺。
+
+- 臉與髮：淺褐長髮綁成一束
+- 衣著：灰綠斗篷、褐色長裙
+- 隨身物：斜背一捲網線與木梭
+- 姿態與脾氣：走錯路也不生氣，只覺得好笑
+- 關係：姊姊住在三燈港
+- 立繪：neutral
+- 外觀：`a net mender of thirty, light brown hair tied back, grey-green cloak, brown skirt, a coil of net twine and a wooden netting needle across her shoulder`
 
 ### 諾拉 `apprentice`
 

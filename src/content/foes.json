@@ -339,6 +339,46 @@
         "heavy": "闔頁一咬"
       },
       "friend": "鎖鏈書"
+    },
+    {
+      "id": "lost-courier-horse",
+      "name": "忘記路的信使馬",
+      "kind": "relic",
+      "level": 3,
+      "hp": 115,
+      "power": 12,
+      "intro": "牠駝過三十年的信，閉著眼也會走。現在每個岔路都停下來，回頭等騎士說話。",
+      "restored": "路標停住了，信袋扣得好好的。馬低下頭，讓你摸摸牠的鼻子，鼻子又軟又暖。",
+      "height": 1.8,
+      "lift": 0,
+      "inscription": "認得每條回家的路",
+      "period": 4,
+      "moves": {
+        "attack": "前蹄踢擊",
+        "charge": "原地打轉",
+        "heavy": "旋牌衝撞"
+      },
+      "friend": "信使馬"
+    },
+    {
+      "id": "tankard-imp",
+      "name": "數不清帳的酒杯小妖",
+      "kind": "relic",
+      "level": 3,
+      "hp": 100,
+      "power": 13,
+      "intro": "三隻錫杯疊成的小人，誰欠幾杯熱蘋果汁，都刻在杯底。刻痕不見了，牠只好從頭數，數到打烊也數不完。",
+      "restored": "三隻杯子擦得亮晶晶，疊得筆直。牠兩手插腰，把每位客人的帳一口氣背完，一杯也沒有錯。",
+      "height": 0.8,
+      "lift": 0,
+      "inscription": "誰喝幾杯都記在心",
+      "period": 3,
+      "moves": {
+        "attack": "杯口撞擊",
+        "charge": "搖搖晃晃",
+        "heavy": "三杯齊倒"
+      },
+      "friend": "酒杯小妖"
     }
   ]
 }
