@@ -5,10 +5,10 @@ import { BREATH, breathOf } from '../../engine/breath.ts';
 import type { Intent } from '../../engine/duel.ts';
 import type { DragonStage } from '../../save/types.ts';
 import { loadImage } from './figures.ts';
-import { ACTOR_ART, HEIGHT, dragonActor, mountOf, type Worn } from '../battle-art.ts';
+import { ACTOR_ART, HEIGHT, dragonActor, juvenileArt, mountOf, type Worn } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
 
-export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; /** 龍息旺度 0–5 */ vigor: number }
+export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; look?: string; /** 龍息旺度 0–5 */ vigor: number }
 
 type Hero = keyof typeof HEIGHT;
 interface Actor { img: Phaser.GameObjects.Image; x: number; y: number; scale: number; tall: number; art: string }
@@ -115,7 +115,9 @@ export class BattleScene extends Phaser.Scene {
 
   /** 主角圖檔的畫布與腳底位置固定（docs/art-tasks.md），換動作不會跳動 */
   private hero(who: Hero, x: number, y: number): Actor {
-    const spec = ACTOR_ART[who]!, art = `actor-${who}`, drawn = this.textures.exists(`${art}-idle`);
+    const spec = ACTOR_ART[who]!;
+    const art = who === 'juvenile' ? juvenileArt(this.d.stage, this.d.look, key => this.textures.exists(key)) : 'actor-' + who;
+    const drawn = this.textures.exists(`${art}-idle`);
     const img = this.add.image(x, y, drawn ? `${art}-idle` : who === 'sylvie' ? who : 'dragon');
     if (drawn) img.setOrigin(spec.foot[0] / img.width, spec.foot[1] / img.height);
     else img.setOrigin(0.5, 0.94).setFlipX(who !== 'sylvie');

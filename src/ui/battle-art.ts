@@ -60,7 +60,7 @@ import type { Perks } from '../engine/gear.ts';
 import { itemFileSchema, type Gear } from '../content/schema.ts';
 import gearFile from '../content/gear.json';
 import { type DragonStage, type SaveData, type Slot } from '../save/types.ts';
-import { BACKDROP } from './art-list.ts';
+import { BACKDROP, LOOK } from './art-list.ts';
 import dragonIdle from '../../assets/battle/actors/dragon-idle.webp';
 import juvenileIdle from '../../assets/battle/actors/juvenile-idle.webp';
 import sylvieIdle from '../../assets/battle/actors/sylvie-idle.webp';
@@ -75,6 +75,23 @@ export const ACTOR_ART: Record<string, { perMeter: number; foot: readonly [numbe
 
 /** 目前有圖的龍階段；青年龍以上先沿用少年龍 */
 export const dragonActor = (stage: DragonStage): 'dragon' | 'juvenile' => (stage === 'egg' || stage === 'hatchling' ? 'dragon' : 'juvenile');
+
+/** 三個姿勢共用一個外觀。載入不全時整套退回銀白，避免換動作時忽然變色。 */
+export function lookTextures(stage: DragonStage, look?: string): [string, string][] {
+  if (!look || look === 'silver' || dragonActor(stage) !== 'juvenile') return [];
+  const entries: [string, string][] = [];
+  for (const pose of ['idle', 'breath', 'hurt']) {
+    const url = LOOK[look + '-' + pose];
+    if (!url) return [];
+    entries.push(['actor-juvenile-' + look + '-' + pose, url]);
+  }
+  return entries;
+}
+
+export function juvenileArt(stage: DragonStage, look: string | undefined, loaded: (key: string) => boolean): string {
+  const entries = lookTextures(stage, look);
+  return entries.length && entries.every(([key]) => loaded(key)) ? 'actor-juvenile-' + look : 'actor-juvenile';
+}
 
 /** 對手姿勢：blank 失名、charge 蓄力、restored 復原 */
 export const FOES: Record<string, { blank: string; charge: string; restored: string }> = {
@@ -161,7 +178,7 @@ const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
 };
 export function mountOf(texture: string, item: Worn): Mount | undefined {
   const slot = item.id === 'guard-scarf' ? 'scarf' : item.slot;
-  const mount = mounts[texture.replace(/^actor-/, '')]?.[slot];
+  const mount = mounts[texture.replace(/^actor-/, '').replace(/^juvenile-[a-z]+-/, 'juvenile-')]?.[slot];
   if (!mount || slot !== 'weapon') return mount;
   // 商品圖上劍身朝右上方，旋轉後讓劍鍔到劍尖對準底圖。
   const [gx, gy, tx, ty] = item.id === 'mill-blade' ? [151, 363, 470, 32] : [145, 361, 476, 32];

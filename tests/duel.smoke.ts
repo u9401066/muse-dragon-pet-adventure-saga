@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
 import { answer, canUse, cast, clueOf, opening, draw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
-import { ACTOR_ART, HEIGHT, FOES, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
+import { ACTOR_ART, HEIGHT, FOES, lookTextures, juvenileArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS } from '../src/engine/gear.ts';
 import { FOE_ART } from '../src/ui/world/figures.ts';
 
@@ -196,4 +196,20 @@ describe('喚名戰的預告和實際結算一致', () => {
       expect(timeout({ ...d, shield:true }, f).taken).toBe(0);
     }
   });
+});
+test('外觀只影響少年龍，讀圖不全或切回銀白時三種動作一起還原', () => {
+  const poses = lookTextures('juvenile', 'flame');
+  expect(poses.length).toBe(3);
+  expect(lookTextures('hatchling', 'flame')).toEqual([]);
+  expect(lookTextures('juvenile', 'unknown')).toEqual([]);
+  expect(juvenileArt('juvenile', 'silver', () => true)).toBe('actor-juvenile');
+  expect(juvenileArt('juvenile', 'flame', k => !k.endsWith('-hurt'))).toBe('actor-juvenile');
+  expect(juvenileArt('juvenile', 'flame', () => true)).toBe('actor-juvenile-flame');
+  const bell = wardrobe.find(g => g.slot === 'bell')!;
+  for (const [key, url] of poses) {
+    expect(url).toEndWith('/' + key.slice('actor-juvenile-'.length) + '.webp');
+    const base = mountOf(key.replace('-flame-', '-'), bell);
+    expect(base).toBeDefined();
+    expect(mountOf(key, bell)).toEqual(base);
+  }
 });
