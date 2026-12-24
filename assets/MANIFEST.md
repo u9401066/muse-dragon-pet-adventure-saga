@@ -359,3 +359,9 @@
 | `battle/looks/rock-idle.webp` | 磐岩少年龍待機 | 1200×1024 WebP，透明背景 | 174808 | `e88d914b0ff03608a78d6e67166ad0c02e29a4e80cfcf8aca39b75a837e4651d` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，盤曲羊角與岩金鎧鱗，緋紅披巾，腳底中心 (480, 992) |
 | `battle/looks/rock-breath.webp` | 磐岩少年龍吐息 | 1200×1024 WebP，透明背景 | 177536 | `9de5df6e9fa3e591a90c1b287901b603b3a93872d68884e78ba91089945907ac` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，盤曲羊角與岩金鎧鱗，緋紅披巾，腳底中心 (480, 992) |
 | `battle/looks/rock-hurt.webp` | 磐岩少年龍受擊 | 1200×1024 WebP，透明背景 | 125498 | `29a9c939999efa157b68542438d2e75dd88d4c322e609bfb35a620e6063d3b4e` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，盤曲羊角與岩金鎧鱗，緋紅披巾，腳底中心 (480, 992) |
+| `foes/tankard-imp-blank.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 640x1024 WebP | 77220 | `5fbb019582abd9f7d0e80d0a117ee4d72a41a419a1fb23c75cee15ee50d2004f` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/tankard-imp-charge.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 640x1024 WebP | 104602 | `8c3a83686a12fc4d563376af6f93457df42cbf76685d8afd99cd06428f4c98c7` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/tankard-imp-restored.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 640x1024 WebP | 79324 | `ccf3bab05f804832bb7329520a84714eb83a2444629f5c4e383c1faf346dcf92` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/bookworm-blank.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 800x1024 WebP | 79992 | `0973597002e9c4558f99ed6c44ccc54c86b8a4331234c5c08dda4fb2eb6c7fdc` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/bookworm-charge.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 800x1024 WebP | 82076 | `f8c5b687b2003bc98d85ca13d3efa4605deee2211f3b6dd40cb973fbf4021a49` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/bookworm-restored.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 800x1024 WebP | 86532 | `2fa019aa4e8b46697597c9060ca75f867092750a3431d31f57ee9027f31eeb4d` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
