@@ -118,8 +118,8 @@ function knight(x: number, y: number, tx: number, ty: number, cx: number, cy: nu
 }
 function neck(x: number, y: number, angle: number) {
   return {
-    cape: { x, y, width: 344, angle, originX: .80, originY: .22 },
-    scarf: { x: x - 16, y: y - 24, width: 292, angle, originX: .69, originY: .35 },
+    cape: { x, y, width: 344, angle, originX: .746, originY: .173 },
+    scarf: { x: x - 16, y: y - 24, width: 292, angle, originX: .64, originY: .32 },
     bell: { x: x + 21, y: y + 25, width: 155, angle: 0, originX: .5, originY: .12 },
   };
 }
@@ -141,6 +141,10 @@ export function mountOf(texture: string, item: Worn): Mount | undefined {
   const mount = mounts[texture.replace(/^actor-/, '')]?.[slot];
   if (!mount || slot !== 'weapon') return mount;
   // 商品圖上劍身朝右上方，旋轉後讓劍鍔到劍尖對準底圖。
-  const mill = item.id === 'mill-blade';
-  return { ...mount, originX: mill ? .36 : .345, originY: .67, angle: mount.angle + .835, width: mount.width * 1.28 };
+  const [gx, gy, tx, ty] = item.id === 'mill-blade' ? [151, 363, 470, 32] : [145, 361, 476, 32];
+  const dx = tx - gx, dy = ty - gy;
+  return {
+    ...mount, originX: gx / 512, originY: gy / 512,
+    angle: mount.angle - Math.atan2(dy, dx), width: mount.width * 512 / Math.hypot(dx, dy),
+  };
 }
