@@ -333,28 +333,6 @@
       ]
     },
     {
-      "id": "math-g5-hub-016",
-      "unitId": "math-5-volume",
-      "type": "choice",
-      "prompt": "長方體長 5 公分、寬 4 公分、高 3 公分，體積是多少？",
-      "choices": [
-        "60平方公分",
-        "94立方公分",
-        "60立方公分",
-        "12立方公分"
-      ],
-      "answer": 2,
-      "explanation": "長方體體積是長 × 寬 × 高：5 × 4 × 3 = 60 立方公分。體積的單位是立方公分，平方公分是面積的單位。",
-      "difficulty": 1,
-      "status": "published",
-      "author": "classroom-hub",
-      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma5-016（體積）；解析為本專案補寫",
-      "zhuyin": false,
-      "curriculumCodes": [
-        "S-5-5"
-      ]
-    },
-    {
       "id": "math-g5-hub-017",
       "unitId": "math-5-volume",
       "type": "choice",

@@ -223,28 +223,6 @@
       ]
     },
     {
-      "id": "math-g3-hub-011",
-      "unitId": "math-3-measure",
-      "type": "choice",
-      "prompt": "1 公升等於幾毫升？",
-      "choices": [
-        "100毫升",
-        "10000毫升",
-        "10毫升",
-        "1000毫升"
-      ],
-      "answer": 3,
-      "explanation": "1 公升 = 1000 毫升。想一想，兩瓶 500 毫升的水合起來，剛好就是 1 公升。",
-      "difficulty": 1,
-      "status": "published",
-      "author": "classroom-hub",
-      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-011（公升和毫升）；解析為本專案補寫",
-      "zhuyin": false,
-      "curriculumCodes": [
-        "N-3-15"
-      ]
-    },
-    {
       "id": "math-g3-hub-012",
       "unitId": "math-3-measure",
       "type": "choice",
