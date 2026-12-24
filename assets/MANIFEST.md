@@ -112,3 +112,15 @@
 | `foes/loose-page-charge.webp` | 帳頁蓄力 | 1024×840 WebP，透明背景 | 80800 | `33417ff5c5837d7900c4cbf5ed383e2ef9726966f8040798fa3a01afbd0af6af` | ImageGen、ImageMagick，歐洲中古失名者，帳頁蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/loose-page-restored.webp` | 帳頁復名 | 1024×840 WebP，透明背景 | 69130 | `a49e8f21bc05ed5ebaab50b1f870a7cf448696d0caa6856292967be57e3c5859` | ImageGen、ImageMagick，歐洲中古失名者，帳頁復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `battle/silent-granary.webp` | 無聲穀窖戰鬥背景 | 1600×900 WebP | 252430 | `ffb45d50d6b4aac6f91fe8baf895b094c8a58dbafbca5fd7ebf8210d121f759e` | ImageGen、ImageMagick，山腹石窖空了十六年，只有穀格一角留有幾粒麥子，兩座燭台、天秤、窗光與空石地 |
+| `map/player.webp` | 補頁人正面 | 512×768 WebP，透明背景 | 7156 | `9b9f1496cf3ff8c8ad9b6206ad0287c74190abf221872f406a5b766b16fc47fc` | ImageGen、ImageMagick，中古奇幻地圖立牌，黃褐兜帽遮臉，皮革行囊，懷抱旅人手札，正面，光從左上來，無地面影子 |
+| `map/player-side.webp` | 補頁人右側面 | 512×768 WebP，透明背景 | 7410 | `8b3b3b436f74437eabce4ccd78047cf49b1e499096150fcde6f679989a3a220a` | ImageGen、ImageMagick，中古奇幻地圖立牌，黃褐兜帽遮臉，皮革行囊，懷抱旅人手札，右側面，光從左上來，無地面影子 |
+| `map/player-back.webp` | 補頁人背面 | 512×768 WebP，透明背景 | 6802 | `5cea50fc35bab0155ad53c09bde9b7bce3e3c7db2db8f0c06f359010466f91ca` | ImageGen、ImageMagick，中古奇幻地圖立牌，黃褐兜帽遮臉，皮革行囊，懷抱旅人手札，背面，光從左上來，無地面影子 |
+| `map/sylvie.webp` | 希爾薇正面 | 512×768 WebP，透明背景 | 10642 | `075839077716ca85c84a7ec19c462109a0497b1b4eae432525db8ceac95f94e5` | ImageGen、ImageMagick，中古奇幻地圖立牌，十八歲銀甲騎士，銀髮、舊紅緞帶與緋紅披風，雙手留給換裝，正面，光從左上來，無地面影子 |
+| `map/sylvie-side.webp` | 希爾薇右側面 | 512×768 WebP，透明背景 | 10732 | `479c4abd1478c4c4cd597c1605ef5b7557b68f3f66ea5326682c9dbf5ef77185` | ImageGen、ImageMagick，中古奇幻地圖立牌，十八歲銀甲騎士，銀髮、舊紅緞帶與緋紅披風，雙手留給換裝，右側面，光從左上來，無地面影子 |
+| `map/sylvie-back.webp` | 希爾薇背面 | 512×768 WebP，透明背景 | 9694 | `199408e61a986e34bb78eba4f7e054c6723e890541ce75768d62b0b185ebef3e` | ImageGen、ImageMagick，中古奇幻地圖立牌，十八歲銀甲騎士，銀髮、舊紅緞帶與緋紅披風，雙手留給換裝，背面，光從左上來，無地面影子 |
+| `map/dragon.webp` | 幼龍正面 | 512×768 WebP，透明背景 | 4662 | `e9cab4e50dfdb0dbee8933c40903880a2225e314df14cb36bf9836e7cc43e01e` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白鱗片、金角、緋紅小披風，正面，光從左上來，無地面影子 |
+| `map/dragon-side.webp` | 幼龍右側面 | 512×768 WebP，透明背景 | 5860 | `1e443856786d74c69487ad638374f9abd5247a2c8e6f8b06b1a674e76ad39bc2` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白鱗片、金角、緋紅小披風，右側面，光從左上來，無地面影子 |
+| `map/dragon-back.webp` | 幼龍背面 | 512×768 WebP，透明背景 | 4480 | `b8f3d220c7b2f2faf2bbb1ac04e4bf2543bab4d55ca72e75b6f200d895bb68ff` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白鱗片、金角、緋紅小披風，背面，光從左上來，無地面影子 |
+| `map/juvenile.webp` | 少年龍正面 | 512×768 WebP，透明背景 | 12298 | `65c398ba024ef739f1e0a537ea60ba2a68e963c055fbe1f9e622449916c902f8` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白長頸、收攏雙翼、緋紅領巾，正面，光從左上來，無地面影子 |
+| `map/juvenile-side.webp` | 少年龍右側面 | 512×768 WebP，透明背景 | 19498 | `a32f4cbd7862cdbda61cede191b30e99ba4cc3dce6f4839f4bf818efe605c01f` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白長頸、收攏雙翼、緋紅領巾，右側面，光從左上來，無地面影子 |
+| `map/juvenile-back.webp` | 少年龍背面 | 512×768 WebP，透明背景 | 11652 | `1b899be5b582989165615afb6fdb77fe6968a01c8679957fb145a6aa2868dffe` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白長頸、收攏雙翼、緋紅領巾，背面，光從左上來，無地面影子 |
