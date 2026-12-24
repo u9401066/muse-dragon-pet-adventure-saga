@@ -196,3 +196,7 @@
 | `ref/npc-thomas.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 124032 | `2c40aed4a4c9251ea54953b490e85ca9305ece2847c1bf5a9990b1eb35ea81d3` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
 | `ref/npc-mira.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 113718 | `69bb67b22288da193a37a0bcc88bad1a7eb11b19823474b9c401d4a2688bfa5c` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
 | `ref/npc-rose.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 133610 | `53c055f6aa9ae61871e93f81b357f0ee52b70f873c23e028eef96ea5f3dbbdec` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
+| `ref/npc-clerk.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 111978 | `9a09fce9927d09b2660a5dbfc9b06f4f437d4f158d2d17891bc73a0336370b2d` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `ref/npc-torben.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 116636 | `22ee71474c6199856402a96b464104102ff5d310b92dc8b1a1236ba1ce19224c` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `ref/npc-dugan.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 117768 | `c7ffd5d419c99921483d76e0bbeebafac62a68ae875aa21dbedbc4f19f63548f` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `ref/npc-ada.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 107170 | `78844d755bf66f69e73ef9a0405b114ef885313e495ac8fc02f6a1b16664d6d2` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
