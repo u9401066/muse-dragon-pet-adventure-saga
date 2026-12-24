@@ -478,3 +478,25 @@
 | `map/npc-shipwright.webp` | 三燈港地圖立牌，歐文，正面站姿 | 512x768 WebP | 11444 | `e2d4d73051984d16848e8e4a26623e114a32ea573f81070ca235b599b27be8af` | ImageGen、ImageMagick，依 npc-shipwright 設定稿，中古寫實，禿頂白鬍、帆布工具圍裙，舉起一根鐵釘，正面站姿，墨線輪廓、透明底、無投影 |
 | `map/npc-shipwright-side.webp` | 三燈港地圖立牌，歐文，向右走 | 512x768 WebP | 10956 | `828899a37ee8c0144d474d2b80d5ddb0ada60a7e42298302bc83e3a8eb716ef0` | ImageGen、ImageMagick，依 npc-shipwright 設定稿，中古寫實，禿頂白鬍、帆布工具圍裙，舉起一根鐵釘，向右走，墨線輪廓、透明底、無投影 |
 | `map/npc-shipwright-back.webp` | 三燈港地圖立牌，歐文，背面站姿 | 512x768 WebP | 9768 | `21a5e80310830128328bf727d6de2e2d3624b66ebed5ad7907a491d1e12e7e38` | ImageGen、ImageMagick，依 npc-shipwright 設定稿，中古寫實，禿頂白鬍、帆布工具圍裙，舉起一根鐵釘，背面站姿，墨線輪廓、透明底、無投影 |
+| `maps/stamps/scale-tower.webp` | 衡塔圖章 | 448×672 WebP，透明背景 | 59574 | `1665675920d15c16cd039db3577451da8b499b2003f64f82fc47e871f56500ef` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，城垛上方立著金色大天平 |
+| `maps/stamps/book-tower.webp` | 書塔圖章 | 448×672 WebP，透明背景 | 37042 | `9388ad577d469b125cc9d113553ce379a33a312084d48a6e50d752a9d7d4ed9f` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，狹長紅頂塔，拱窗內滿是藏書 |
+| `maps/stamps/star-tower.webp` | 星塔圖章 | 448×672 WebP，透明背景 | 68244 | `b83eac0dbb3fdf4e64514a5c44eb9532407d86f32d16514cec847b0d06b09727` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，觀星臺上的銅星盤，中央一顆金星 |
+| `maps/stamps/road-tower.webp` | 路塔圖章 | 448×672 WebP，透明背景 | 53512 | `5dbbddc3c853b6b7a5fc04116152be8ba031ed3c82c2c45ae28dced38fd6af83` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，各地不同顏色的里程石嵌在塔身上 |
+| `maps/stamps/tide-tower.webp` | 潮塔圖章 | 448×672 WebP，透明背景 | 44972 | `1132a16d86f7ea183460eafe28ac1910fc88738d012a9f345168d217395f6741` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，燈塔立在海蝕岩上，塔腳有兩道潮線 |
+| `maps/stamps/hill-1.webp` | 草丘圖章 | 448×240 WebP，透明背景 | 18990 | `aac07a547b77ecf96568fed39ee68663324c686c09934bbdab675d902161bac9` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，緩坡上兩撮短草，山腳淡出 |
+| `maps/stamps/hill-2.webp` | 山徑圖章 | 448×240 WebP，透明背景 | 19140 | `ead397031f11f95efb1f6ec9d7456e5714e71425266fe4afe40e42b373374a78` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，一條小徑蜿蜒翻過丘頂，山腳淡出 |
+| `maps/stamps/hill-3.webp` | 石堆丘圖章 | 448×240 WebP，透明背景 | 23474 | `f0858ebd61374831b14618f209a359400e0fe747e9667f911130d659358208c5` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，緩丘上疊著四塊圓石，山腳淡出 |
+| `maps/stamps/oak-2.webp` | 老橡圖章 | 240×272 WebP，透明背景 | 12284 | `5ddb7bfdaaedabcd563cc22e7e31fcfdf446b49b8d6a10c3ad2d94321162227b` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，老橡樹幹扭轉向東，樹冠向東傾 |
+| `maps/stamps/oak-3.webp` | 雙橡圖章 | 240×272 WebP，透明背景 | 13554 | `21fe02249724b2130836b18569e0b03dc484367dcf38fcaa515fcf2c0fe9d30f` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，兩棵高低相靠的闊葉樹 |
+| `maps/stamps/pine-1.webp` | 高松圖章 | 192×288 WebP，透明背景 | 8134 | `557523b1839f128ab94fc4123a6740bb58beb26eeb68e7f0c9cf9406657519ee` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，深綠樹冠分三層的高松 |
+| `maps/stamps/pine-2.webp` | 雙松圖章 | 192×288 WebP，透明背景 | 10054 | `9f7206cb9c53e1551040c559f2770b5ca1faa8c8e01c2db7e3513336771e47aa` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，一高一矮兩棵相依的松樹 |
+| `maps/stamps/ruin-1.webp` | 斷柱圖章 | 320×288 WebP，透明背景 | 22342 | `d4228b9f65d90a4b15191c544df938d188a28b022b2a06daec668342b7ad44bc` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，石柱僅餘半截門楣 |
+| `maps/stamps/ruin-2.webp` | 屋基圖章 | 320×288 WebP，透明背景 | 16816 | `f203512425c72b1a36c8ce6f8ba70197307ead168bb735a48edc456cdafdb577` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，舊屋牆角的石縫長出枯草 |
+| `maps/stamps/grass-1.webp` | 枯草圖章 | 256×160 WebP，透明背景 | 11448 | `c53381b2bcf8e4dbc95149d6b338a3d91af297c5ed1a55727f2e3aca7b1159da` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，三叢枯黃野草 |
+| `maps/stamps/grass-2.webp` | 里程石圖章 | 256×160 WebP，透明背景 | 11002 | `6f561839c0bb35e5af1f6528efd18e2446d332a80ae9097c5c6a1b02d8c50077` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，枯草間一塊風化的里程石 |
+| `maps/stamps/ship-1.webp` | 雙桅商船圖章 | 672×704 WebP，透明背景 | 96072 | `36e1f21093fccca6509d2742c1286de8a3b10f5fb6e1c9104991906544422faa` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，紅旗向西飄，商船滿帆東行 |
+| `maps/stamps/ship-2.webp` | 西行漁船圖章 | 672×704 WebP，透明背景 | 70090 | `a9196d1cd603a7d01e558da48e1fd6714b43cafbb73175dac53fc9594be58f12` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，單桅三角帆，船尾拖網 |
+| `maps/stamps/serpent.webp` | 瞌睡海蛇圖章 | 1520×592 WebP，透明背景 | 118266 | `7ce693fdb6754c007533643e6914e3c3f5a869766198274b90d9d981e2312f5c` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，長角海蛇閉目打盹，三處拱背露出水面 |
+| `maps/stamps/cloud-1.webp` | 吹風雲圖章 | 1040×448 WebP，透明背景 | 82348 | `8b5f48f1c4f5ce0952b8a44cd5835ea221c976a93c33886200c723c0427d108d` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，鼓起腮幫的雲朝右吹出三道風 |
+| `maps/stamps/compass.webp` | 羅盤花圖章 | 1520×1520 WebP，透明背景 | 99120 | `25cae721dea45bbe026ddb37107ad3b2e4e6aa876e7f071514329f909d6ec7a2` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，舊金中心的十六方位羅盤，北向上方留字距 |
+| `maps/stamps/title.webp` | 標題捲軸圖章 | 4480×960 WebP，透明背景 | 97396 | `2316af0c8ae0c7b96df7331c0aa2a6a7a6afa8ec2125ae9e2a8a260ff545b751` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，兩端向內捲起，中央留白給王國名稱與年代 |
