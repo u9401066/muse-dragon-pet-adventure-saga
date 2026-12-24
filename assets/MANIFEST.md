@@ -345,7 +345,6 @@
 | `portraits/ike-neutral.webp` | 艾克（平常） | 847×1024 WebP，透明背景 | 150788 | `57eaa6aca80ea50c94f6142889d6f6eb69d59709de0c546006f71c2a8c063d55` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，寬鼻、褐外套，壓低帽子，手持半張舊紙條 |
 | `maps/stamps/castle.webp` | 長明城圖章 | 1520×1320 WebP，透明背景 | 119292 | `41bdfd400088433e37acf8b6b8c4a0439a264713019925ed92340a74bc1caef1` | ImageGen、ImageMagick，中古手繪地圖，山丘上的五座紅頂塔，中央長明塔最高，塔頂燃著金色火光，褐墨淡彩、底部中央定位 |
 | `maps/stamps/millstone.webp` | 石磨鎮圖章 | 640×480 WebP，透明背景 | 47806 | `9a38c72088df2b5fde2d7e33ac93f39afa3ec5fb95a34ba5db4c048f53200bc3` | ImageGen、ImageMagick，中古手繪地圖，水車磨坊與紅瓦圓頂糧倉，褐墨淡彩、底部中央定位 |
-| `maps/stamps/mountain-1.webp` | 銀脊山脈高峰圖章 | 880×1040 WebP，透明背景 | 94590 | `39b98a67235fd2176eb83bc8ef8906ddf2ba5f2851074ae502e306b6f0ba8ef7` | ImageGen、ImageMagick，中古手繪地圖，主脊尖峭，背風面積雪，右坡以排線畫出暗面，褐墨淡彩、底部中央定位 |
 | `maps/stamps/oak-1.webp` | 闊葉樹叢圖章 | 240×272 WebP，透明背景 | 8796 | `2bd822d324e80eb5d503dcc2bfdf79245f45756e1272d97f68e5ccd7c4468f00` | ImageGen、ImageMagick，中古手繪地圖，闊葉樹冠連成一叢，右側排線、樹幹底部收線，褐墨淡彩、底部中央定位 |
 | `battle/looks/frost-idle.webp` | 霜晶少年龍待機 | 1200×1024 WebP，透明背景 | 178438 | `a6b6f76af2f4ca837889a3b88fd2b047ca5c49890f4863f6140f372f94d2029c` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，冰藍晶角與霜紋翼膜，緋紅披巾，腳底中心 (480, 992) |
 | `battle/looks/frost-breath.webp` | 霜晶少年龍吐息 | 1200×1024 WebP，透明背景 | 174816 | `03b1b62f51092a66de2cdeec6b6182f2fd2c3753bee8875139036db0511c7630` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，冰藍晶角與霜紋翼膜，緋紅披巾，腳底中心 (480, 992) |
