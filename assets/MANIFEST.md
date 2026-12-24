@@ -40,9 +40,9 @@
 | `portraits/dragon-sad.webp` | 幼龍對話表情 | 805x1024 WebP | 121144 | `c63caaf801bd331ce831ebb21e181781c8d086f322e9d7cb7707e3cd3ce5dc5d` | ImageGen、ImageMagick，參考 dragon-evolution-ref.jpg，銀白幼龍、緋紅披風，平靜、興奮、哀傷、飢餓 |
 | `portraits/thomas-moved.webp` | 湯瑪對話表情 | 1024x946 WebP | 159326 | `0edf0a7b640d94ae317ae7fefde9720e152fe65bff5bf8d73dd072af85af748e` | ImageGen、ImageMagick，白髮守倉人穿舊圍裙手持墨桶，平靜與感動 |
 | `portraits/thomas-neutral.webp` | 湯瑪對話表情 | 1024x941 WebP | 151194 | `8a4feb61090c5e0feb500ad49a0a61411cdbe2f19d60132d1236bf1b21960087` | ImageGen、ImageMagick，白髮守倉人穿舊圍裙手持墨桶，平靜與感動 |
-| `battle/actors/dragon-idle.webp` | 幼龍等身站姿（暫用） | 1200×1024 WebP，透明背景 | 81724 | `0001aba40a7e901ecd50ab0664d9c1c70d6a83d3f32eda2f87260cf1a0115b36` | 由 `ref/sylvie-dragon-scale.webp` 裁切去背，等 Codex A 組交件後替換 |
+| `battle/actors/dragon-idle.webp` | 幼龍待機 | 1200×1024 WebP，透明背景 | 65428 | `d3302aca5699482b1186c99102e8083981a37f28751fce03df038d69c70ced7e` | ImageGen、ImageMagick，參照等身待機圖，幼龍待機、向右、晨光自左上，腳底中心 (480, 992) |
 | `battle/actors/sylvie-idle.webp` | 希爾薇拔劍待機 | 1200×1024 WebP，透明背景 | 143306 | `7968e46c604b75be653298de55cb29d24edd848942fa75b77b4725420ecf93d9` | Codex 產圖，腳底中心 (480, 992) |
-| `battle/actors/juvenile-idle.webp` | 少年龍等身站姿（暫用） | 1200×1024 WebP，透明背景 | 110998 | `246c750e34993924e1ef71b3f45a37fcb46f30106fa7646d5460afc82d9c61c1` | 由 `ref/sylvie-dragon-scale.webp` 裁切去背；1 公尺＝560 px，腳底中心 (480, 992) |
+| `battle/actors/juvenile-idle.webp` | 少年龍待機 | 1200×1024 WebP，透明背景 | 93112 | `ff833c0b3e69913968f1abe24f620ca013f9f96995f394c07b9449f92d87ffae` | ImageGen、ImageMagick，參照等身待機圖，少年龍待機、向右、晨光自左上，腳底中心 (480, 992) |
 | `items/item-mill-loaf.webp` | 石磨麥包 | 512×512 WebP，透明背景 | 36048 | `9ac4697e2680662bc0942310fc5e7a8148df5d9211e996d06c0beb97f71b07dd` | ImageGen、ImageMagick，以星莓為參考，石磨麥包單件圖示、深色細輪廓、左上高光、金色細節 |
 | `items/item-ridge-pear.webp` | 山泉梨 | 512×512 WebP，透明背景 | 28470 | `a3c39c107fb9f99157fb474420ca50faeb72915c95ea361b2e6482fd44cf8964` | ImageGen、ImageMagick，以星莓為參考，山泉梨單件圖示、深色細輪廓、左上高光、金色細節 |
 | `items/item-harbor-fish.webp` | 鹽烤銀魚 | 512×512 WebP，透明背景 | 28782 | `d130e4d2a434fa7f983bbdb0789ed9a78fbdb3b4560258d872f0227eea58c885` | ImageGen、ImageMagick，以星莓為參考，鹽烤銀魚單件圖示、深色細輪廓、左上高光、金色細節 |
@@ -58,3 +58,17 @@
 | `items/item-old-compass.webp` | 舊黃銅羅盤 | 512×512 WebP，透明背景 | 36110 | `c9489731b0ca4a75c2c527f0d0017dd41b48e2c0fea9a78997a2850d6d74445f` | ImageGen、ImageMagick，以星莓為參考，舊黃銅羅盤單件圖示、深色細輪廓、左上高光、金色細節 |
 | `items/item-road-map.webp` | 驛路手圖 | 512×512 WebP，透明背景 | 31892 | `7122e15ac09eaff78ae1e861e52ccc7ec33bc2fdaad4f4d31cf2f3846d88f2a1` | ImageGen、ImageMagick，以星莓為參考，驛路手圖單件圖示、深色細輪廓、左上高光、金色細節 |
 | `items/item-lookout-glass.webp` | 望海鏡 | 512×512 WebP，透明背景 | 28328 | `653871d247966b19833c478d32059a4dddd39b5852ed940e8defca600df2df18` | ImageGen、ImageMagick，以星莓為參考，望海鏡單件圖示、深色細輪廓、左上高光、金色細節 |
+| `battle/actors/sylvie-windup.webp` | 希爾薇舉劍 | 1200×1024 WebP，透明背景 | 92298 | `39a167af6e8052c3ac6a6f7458f95af07e4dbdec9c72d32d9fc41ac8fc677223` | ImageGen、ImageMagick，參照等身待機圖，希爾薇舉劍、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/actors/sylvie-attack.webp` | 希爾薇跨步揮劍 | 1200×1024 WebP，透明背景 | 89510 | `547c2ae493b6b10a565c8fb481455c4a4237e2a5d2ecc8e48a4b5d9cbe70804e` | ImageGen、ImageMagick，參照等身待機圖，希爾薇跨步揮劍、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/actors/sylvie-guard.webp` | 希爾薇橫劍格擋 | 1200×1024 WebP，透明背景 | 90360 | `a7ea9f638faaec57e55facff852e97987493dde97e418581c041ac9d45b9afb1` | ImageGen、ImageMagick，參照等身待機圖，希爾薇橫劍格擋、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/actors/sylvie-hurt.webp` | 希爾薇踉蹌 | 1200×1024 WebP，透明背景 | 84258 | `e2e5f72d8345ab281ecdd30bcaf6e881fd1d96d46407eab024429163b26c752e` | ImageGen、ImageMagick，參照等身待機圖，希爾薇踉蹌、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/actors/dragon-breath.webp` | 幼龍吐息 | 1200×1024 WebP，透明背景 | 74686 | `72acb8308272db5eb0c2bc1caf5d3f46d5a85fe902db82ea781ae26f2f327a7d` | ImageGen、ImageMagick，參照等身待機圖，幼龍吐息、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/actors/dragon-hurt.webp` | 幼龍受擊 | 1200×1024 WebP，透明背景 | 53966 | `e95b5136a12018b90a61e04448a665f6d2dc5712238915b8bf9754c51a7f4f92` | ImageGen、ImageMagick，參照等身待機圖，幼龍受擊、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/actors/juvenile-breath.webp` | 少年龍吐息 | 1200×1024 WebP，透明背景 | 92586 | `4261a95f3093b9f531738dbed26160b7087ef27bc94ca3b74b6114d9964d69a5` | ImageGen、ImageMagick，參照等身待機圖，少年龍吐息、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/actors/juvenile-hurt.webp` | 少年龍受擊 | 1200×1024 WebP，透明背景 | 68818 | `1241b3417eaa96f335e8ed91cddb821841f491b2daf196a7fc889f14d0f48a19` | ImageGen、ImageMagick，參照等身待機圖，少年龍受擊、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/gear/frost-blade.webp` | 霜紋劍刃 | 426×70 WebP，透明背景 | 8888 | `2b948f0082f6f262db69e94eed70c40ef61caa31147c0be13a00bb402ce5ad84` | ImageGen、ImageMagick，左上晨光、王國金邊、霜紋劍刃獨立穿戴圖層 |
+| `battle/gear/lion-shield.webp` | 獅徽盾 | 205×274 WebP，透明背景 | 20770 | `ad506ec3e26d18f7ad48454daf86cbc03e735a8270f2d2e7c9dba91ce5796f77` | ImageGen、ImageMagick，左上晨光、王國金邊、獅徽盾獨立穿戴圖層 |
+| `battle/gear/jade-pin.webp` | 翠玉胸針 | 261×274 WebP，透明背景 | 21168 | `17cec78fa8b2d0289470488e1544865165800b067b1ac709816fe26d551bdb64` | ImageGen、ImageMagick，左上晨光、王國金邊、翠玉胸針獨立穿戴圖層 |
+| `battle/gear/tidal-scarf.webp` | 潮紋圍巾 | 274×181 WebP，透明背景 | 13382 | `c05fd3813b2daef6126af300717158c28848329bbbb8c124c38606a795967bdf` | ImageGen、ImageMagick，左上晨光、王國金邊、潮紋圍巾獨立穿戴圖層 |
+| `battle/gear/dawn-bell.webp` | 晨光鈴 | 274×236 WebP，透明背景 | 24194 | `9e46ac6c313415168f74e972e6c18abfa3a919f53ad6dd0c7dc8a7d59d8357c3` | ImageGen、ImageMagick，左上晨光、王國金邊、晨光鈴獨立穿戴圖層 |
+| `battle/gear/star-cape.webp` | 星夜披風 | 274×219 WebP，透明背景 | 19958 | `25670418a4a5643755a4577ca82f7613ed81c03f992bc2c2e3257dfcd6f767fe` | ImageGen、ImageMagick，左上晨光、王國金邊、星夜披風獨立穿戴圖層 |
