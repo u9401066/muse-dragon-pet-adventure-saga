@@ -394,3 +394,9 @@
 | `maps/stamps/ruin-2.webp` | 屋基圖章 | 320×288 WebP，透明背景 | 16816 | `f203512425c72b1a36c8ce6f8ba70197307ead168bb735a48edc456cdafdb577` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，舊屋牆角的石縫長出枯草 |
 | `maps/stamps/grass-1.webp` | 枯草圖章 | 256×160 WebP，透明背景 | 11448 | `c53381b2bcf8e4dbc95149d6b338a3d91af297c5ed1a55727f2e3aca7b1159da` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，三叢枯黃野草 |
 | `maps/stamps/grass-2.webp` | 里程石圖章 | 256×160 WebP，透明背景 | 11002 | `6f561839c0bb35e5af1f6528efd18e2446d332a80ae9097c5c6a1b02d8c50077` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，枯草間一塊風化的里程石 |
+| `maps/stamps/ship-1.webp` | 雙桅商船圖章 | 672×704 WebP，透明背景 | 96072 | `36e1f21093fccca6509d2742c1286de8a3b10f5fb6e1c9104991906544422faa` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，紅旗向西飄，商船滿帆東行 |
+| `maps/stamps/ship-2.webp` | 西行漁船圖章 | 672×704 WebP，透明背景 | 70090 | `a9196d1cd603a7d01e558da48e1fd6714b43cafbb73175dac53fc9594be58f12` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，單桅三角帆，船尾拖網 |
+| `maps/stamps/serpent.webp` | 瞌睡海蛇圖章 | 1520×592 WebP，透明背景 | 118266 | `7ce693fdb6754c007533643e6914e3c3f5a869766198274b90d9d981e2312f5c` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，長角海蛇閉目打盹，三處拱背露出水面 |
+| `maps/stamps/cloud-1.webp` | 吹風雲圖章 | 1040×448 WebP，透明背景 | 82348 | `8b5f48f1c4f5ce0952b8a44cd5835ea221c976a93c33886200c723c0427d108d` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，鼓起腮幫的雲朝右吹出三道風 |
+| `maps/stamps/compass.webp` | 羅盤花圖章 | 1520×1520 WebP，透明背景 | 99120 | `25cae721dea45bbe026ddb37107ad3b2e4e6aa876e7f071514329f909d6ec7a2` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，舊金中心的十六方位羅盤，北向上方留字距 |
+| `maps/stamps/title.webp` | 標題捲軸圖章 | 4480×960 WebP，透明背景 | 97396 | `2316af0c8ae0c7b96df7331c0aa2a6a7a6afa8ec2125ae9e2a8a260ff545b751` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，兩端向內捲起，中央留白給王國名稱與年代 |
