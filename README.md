@@ -2,9 +2,9 @@
 
 幼龍養成 × 台灣國小至國一學科 RPG 開放探索。
 
-星火王國被「遺忘之霧」籠罩，知識燈塔熄滅。騎士希爾薇孵出的幼龍以「知識火花」為食——照顧牠、陪牠在城堡與大陸探索、答題戰鬥驅散霧怪，龍息將重新點亮王國。困住燈塔的五大霧將，原是五位犯了錯、卻選擇遺忘的守燈人；他們要的不是被打倒，而是有人幫他們想起來。
+在大陸維瑞亞，被正確記下的事物才能長久存在。十六年前，有人從史書裡裁去一頁，世界從那一頁開始變成空白。你翻開一本空白的書，跌進這個世界，成了唯一還讀得見那些字的人；騎士希爾薇與剛孵化的幼龍陪你同行，走遍洛恩王國，查出那個冬天究竟發生了什麼。遊戲是純 2D 的限時回合制 RPG：任務、文本與探險是重心，戰鬥以題庫作答，內容對應台灣國小三年級到國一。
 
-![星火王國地圖](assets/ref/kingdom-map-ref.jpg)
+![洛恩王國地圖](assets/maps/kingdom.webp)
 
 ## 雙成長線（核心設計）
 
@@ -41,14 +41,17 @@
 
 ## 文件索引
 
-- [WORLD.md](WORLD.md) — 世界觀、五大霧將、NPC、文本準則、年級區域進程
+- [docs/world-map.md](docs/world-map.md) — 大地圖設計與王國全圖
+- [docs/chapters.md](docs/chapters.md) — 章節規劃（每年級四章，含劇情祕密）
+- [docs/art-tasks.md](docs/art-tasks.md) — 給 Codex 的美術任務單
+- [WORLD.md](WORLD.md) — 世界觀、年表、五位塔主、NPC、文本準則
 - [GAME-DESIGN.md](GAME-DESIGN.md) — 遊戲企劃、雙成長線、完整 RPG 要素
 - [SPEC.md](SPEC.md) — 功能規格、數值公式、資料模型、action 介面、里程碑驗收
 - [ARCHITECTURE.md](ARCHITECTURE.md) — TS 全棧架構、遊戲 DB schema、內容管線、備份與 dev 存檔
 - [ROADMAP.md](ROADMAP.md) — 里程碑 M1–M11 佈局與實作順序
 - [AGENTS.md](AGENTS.md) — 多 agent 協作規範與 Muse 執行環境限制（**coding agent 必讀**）
 - [REFERENCES.md](REFERENCES.md) / [data/SOURCES.md](data/SOURCES.md) — 教材與資料集來源（授權標記）
-- [data/curriculum.json](data/curriculum.json) / [data/question-schema.json](data/question-schema.json) — 課綱學科資料庫骨架與題庫 schema；`data/questions/` 為 3/5 年級數學/國語/英文題庫（共 1105 題：自編 90、匯入 1015，涵蓋國英數社自；授權見 [data/licenses](data/licenses)）、`data/examples/` 範例題
+- [data/curriculum.json](data/curriculum.json) / [data/question-schema.json](data/question-schema.json) — 課綱學科資料庫骨架與題庫 schema；`data/questions/` 為 3/5 年級數學/國語/英文題庫（共 1631 題：自編 90、匯入 1541，涵蓋 3 年級到國一的國英數社自；授權見 [data/licenses](data/licenses)）、`data/examples/` 範例題
 - `assets/ref/` — 美術參考圖（王國地圖樣板、希爾薇、幼龍龍巢、騎士團出征，見上）
 
 ## 開發原則

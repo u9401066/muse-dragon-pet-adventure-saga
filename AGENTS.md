@@ -68,6 +68,8 @@
 
 ## 多 Agent 分工與衝突避免
 
+- **角色分工（2026-12-24 主人指示）**：Claude 主力程式與文字並維護 `main`；Codex 主力產圖
+  （任務單 `docs/art-tasks.md`，交到 `agent/codex/*` 分支）；Muse 把 `main` 裝進 space 並回報實機結果。
 - **一任務一 branch**：branch 命名 `agent/<工具名>/<任務簡述>`，
   例如 `agent/claude/question-bank-math-g3`、`agent/codex/map-engine`。
 - 開工前先看 open PR 與 issue，避免兩個人做同一件事；認領就留言。
@@ -236,7 +238,8 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
 ### 給 Codex 等外部 agent 的準則
 
 1. 只用上述技術棧（React 19 + TS + Tailwind 4 + server
-   actions + SQLite/Drizzle + Bun），不引入其他框架或 runtime。
+   actions + SQLite/Drizzle + Bun），另加 Phaser 4（2026-12-24 主人核准，
+   只用於地圖走動與戰鬥演出）；不再引入其他框架或 runtime。
 2. 不用原生模組（native addon）與需要編譯的套件；
    選套件先確認純 JS/TS、Bun 可跑。
 3. 不用外部 CDN 的執行期依賴（字型、圖庫、JS 函式庫

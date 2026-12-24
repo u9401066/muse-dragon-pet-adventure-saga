@@ -253,13 +253,14 @@ GitHub repo（`u9401066/muse-dragon-pet-adventure-saga`）是
 
 - **模組**：`src/battle/`——`BattleScreen`（全屏覆蓋、HUD、題目區）、
   `stage/`（場景背景、站位佈局、視差與光塵粒子）、
-  `actors/`（希爾薇/幼龍/霧怪的動畫狀態機：idle/attack/block/hurt/
+  `actors/`（希爾薇/幼龍/失銘者的動畫狀態機：idle/attack/block/hurt/
   breath/combo/victory）、`effects/`（Canvas 粒子：龍息、連攜、火花）。
   戰鬥邏輯在 `src/engine/`（答題判定、傷害、火花能量、盾冷卻），
   演出只訂閱事件（`onAnswerCorrect`、`onBreath`…），可跳過不影響結算。
 - **動畫作法**：AI 生成立繪/關鍵幀（webp）+ CSS transform 搖曳與
   Canvas 粒子為主；Boss 登場/進化才用短影片 loop（webm ≤1.5MB）。
-  不用逐格手繪、不引入大型遊戲引擎，維持 React + Tailwind 棧。
+  不用逐格手繪。介面與文本用 React + Tailwind；地圖走動與戰鬥演出用 Phaser 4
+  （2026-12-24 主人核准），規則一律放 `src/engine/`，不寫進 Phaser 場景。
 - **資產管線**：固定風格 prompt（角色錨點見
   `~/workspace/sylvie-art-style-prompt.md`，只換動作/場景句）→ AI 生成
   → 一致性檢視（希爾薇銀甲緋紅披風、幼龍配色不漂移）→ 去背裁切

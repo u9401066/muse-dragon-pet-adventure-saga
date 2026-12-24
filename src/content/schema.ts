@@ -197,3 +197,45 @@ export const storyChapterSchema = z
   });
 
 export type StoryChapter = z.infer<typeof storyChapterSchema>;
+
+// ── 王國全圖（docs/world-map.md）────────────────────────────
+
+const pointSchema = z.tuple([z.number(), z.number()]);
+const placeSchema = z.object({ id: z.string().min(1), name: z.string().min(1), at: pointSchema });
+const stopSchema = z.object({ grade: gradeSchema, name: z.string().min(1), at: pointSchema });
+
+export const kingdomSchema = z
+  .object({
+    size: pointSchema,
+    title: z.string().min(1),
+    year: z.number().int(),
+    center: placeSchema,
+    practice: placeSchema.extend({ grade: gradeSchema }),
+    finale: placeSchema.extend({ grade: gradeSchema, hidden: z.literal(true) }),
+    regions: z.array(
+      z.object({
+        id: z.string().min(1),
+        name: z.string().min(1),
+        /** 該塔守護的學問，只供家長報告與編劇參考；抽題依對手種類（WORLD §7.2.1） */
+        subject: subjectSchema,
+        tower: z.string().min(1),
+        master: z.string().min(1),
+        stops: z.array(stopSchema).min(1),
+      }),
+    ),
+    villages: z.array(placeSchema),
+  })
+  .superRefine((k, ctx) => {
+    const places = [k.center, k.practice, k.finale, ...k.villages, ...k.regions.flatMap((r) => r.stops)];
+    for (const p of places) {
+      if (p.at[0] < 0 || p.at[1] < 0 || p.at[0] > k.size[0] || p.at[1] > k.size[1]) {
+        ctx.addIssue({ code: 'custom', message: `${p.name} 的座標超出地圖` });
+      }
+    }
+    const names = places.map((p) => p.name);
+    for (const n of new Set(names.filter((x, i) => names.indexOf(x) !== i))) {
+      ctx.addIssue({ code: 'custom', message: `地名重複：${n}` });
+    }
+  });
+
+export type Kingdom = z.infer<typeof kingdomSchema>;

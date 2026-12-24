@@ -1,0 +1,187 @@
+{
+  "size": [1200, 1680],
+  "title": "洛恩王國全圖",
+  "year": 428,
+  "center": {
+    "id": "castle",
+    "name": "長明城",
+    "at": [600, 800]
+  },
+  "practice": {
+    "id": "practice",
+    "name": "學徒庭",
+    "grade": 2,
+    "at": [700, 905]
+  },
+  "finale": {
+    "id": "greyford",
+    "name": "灰渡",
+    "grade": 7,
+    "at": [1000, 1010],
+    "hidden": true
+  },
+  "regions": [
+    {
+      "id": "silver-ridge",
+      "name": "銀脊山脈",
+      "subject": "math",
+      "tower": "衡塔",
+      "master": "葛蘭",
+      "stops": [
+        {
+          "grade": 3,
+          "name": "石磨鎮",
+          "at": [575, 632]
+        },
+        {
+          "grade": 4,
+          "name": "七井礦場",
+          "at": [450, 520]
+        },
+        {
+          "grade": 5,
+          "name": "無聲倉",
+          "at": [655, 440]
+        },
+        {
+          "grade": 6,
+          "name": "衡塔",
+          "at": [560, 300]
+        }
+      ]
+    },
+    {
+      "id": "whisperwood",
+      "name": "低語林",
+      "subject": "chinese",
+      "tower": "書塔",
+      "master": "賽勒斯",
+      "stops": [
+        {
+          "grade": 3,
+          "name": "岔路驛",
+          "at": [440, 775]
+        },
+        {
+          "grade": 4,
+          "name": "抄紙坊",
+          "at": [335, 690]
+        },
+        {
+          "grade": 5,
+          "name": "封存書庫",
+          "at": [235, 800]
+        },
+        {
+          "grade": 6,
+          "name": "書塔",
+          "at": [140, 905]
+        }
+      ]
+    },
+    {
+      "id": "windcut",
+      "name": "風切高原",
+      "subject": "science",
+      "tower": "星塔",
+      "master": "伊蓮",
+      "stops": [
+        {
+          "grade": 3,
+          "name": "風鈴測站",
+          "at": [765, 690]
+        },
+        {
+          "grade": 4,
+          "name": "雲上牧場",
+          "at": [880, 600]
+        },
+        {
+          "grade": 5,
+          "name": "雷痕崖",
+          "at": [1015, 590]
+        },
+        {
+          "grade": 6,
+          "name": "星塔",
+          "at": [1005, 425]
+        }
+      ]
+    },
+    {
+      "id": "old-riverbed",
+      "name": "舊河原",
+      "subject": "social",
+      "tower": "路塔",
+      "master": "羅德",
+      "stops": [
+        {
+          "grade": 3,
+          "name": "東驛",
+          "at": [800, 838]
+        },
+        {
+          "grade": 4,
+          "name": "改流口",
+          "at": [868, 950]
+        },
+        {
+          "grade": 5,
+          "name": "東橋遺址",
+          "at": [880, 1078]
+        },
+        {
+          "grade": 6,
+          "name": "路塔",
+          "at": [985, 1245]
+        }
+      ]
+    },
+    {
+      "id": "three-lamps",
+      "name": "三燈灣",
+      "subject": "english",
+      "tower": "潮塔",
+      "master": "瑪芮",
+      "stops": [
+        {
+          "grade": 3,
+          "name": "三燈港",
+          "at": [590, 1105]
+        },
+        {
+          "grade": 4,
+          "name": "晚鐘號燈船",
+          "at": [610, 1262]
+        },
+        {
+          "grade": 5,
+          "name": "回頭礁",
+          "at": [490, 1385]
+        },
+        {
+          "grade": 6,
+          "name": "潮塔",
+          "at": [645, 1510]
+        }
+      ]
+    }
+  ],
+  "villages": [
+    {
+      "id": "glass-lake",
+      "name": "琉璃村",
+      "at": [330, 1075]
+    },
+    {
+      "id": "knights",
+      "name": "騎士修練場",
+      "at": [770, 1100]
+    },
+    {
+      "id": "lantern-street",
+      "name": "燈下街",
+      "at": [500, 925]
+    }
+  ]
+}
