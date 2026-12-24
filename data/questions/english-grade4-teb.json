@@ -1,0 +1,546 @@
+{
+  "subject": "english",
+  "grade": 4,
+  "questions": [
+    {
+      "id": "english-g4-teb-001",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "英語單字 father 的中文意思是什麼？",
+      "choices": [
+        "媽媽",
+        "哥哥",
+        "姊姊",
+        "爸爸"
+      ],
+      "answer": 3,
+      "explanation": "father 的意思是「爸爸」，也可以說 dad。媽媽是 mother（mom），哥哥或弟弟是 brother，姊姊或妹妹是 sister，都是家庭成員的單字。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_001（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-002",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "英語單字 apple 指的是哪一種食物？",
+      "choices": [
+        "香蕉",
+        "蘋果",
+        "蛋糕",
+        "麵包"
+      ],
+      "answer": 1,
+      "explanation": "apple 的意思是「蘋果」，例如：I like apples.（我喜歡蘋果。）香蕉是 banana，蛋糕是 cake，麵包是 bread，都是常見的食物單字。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_002（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-003",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "What's this? 這個問句的中文意思是什麼？",
+      "choices": [
+        "這是什麼？",
+        "你好嗎？",
+        "你幾歲？",
+        "這是誰？"
+      ],
+      "answer": 0,
+      "explanation": "What's this? 的意思是「這是什麼？」，用來詢問眼前的東西。你好嗎是 How are you?，你幾歲是 How old are you?，問句的開頭字不同，意思就不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_003（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-004",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "英語單字 Sunday 指的是星期幾？",
+      "choices": [
+        "星期一",
+        "星期六",
+        "星期日",
+        "星期三"
+      ],
+      "answer": 2,
+      "explanation": "Sunday 的意思是「星期日」。星期一是 Monday，星期六是 Saturday，星期三是 Wednesday，一個星期七天的單字都要記熟。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_004（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-005",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "天氣單字 sunny 是形容什麼樣的天氣？",
+      "choices": [
+        "下雨的",
+        "晴朗的",
+        "下雪的",
+        "多雲的"
+      ],
+      "answer": 1,
+      "explanation": "sunny 的意思是「晴朗的」，例如：It's sunny today.（今天是晴天。）下雨的是 rainy，下雪的是 snowy，多雲的是 cloudy。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_005（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-006",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "英語單字 mother 的中文意思是什麼？",
+      "choices": [
+        "妹妹",
+        "弟弟",
+        "爺爺",
+        "媽媽"
+      ],
+      "answer": 3,
+      "explanation": "mother 的意思是「媽媽」，也可以說 mom。妹妹是 sister，弟弟是 brother，爺爺是 grandfather，介紹家人時會用到這些單字。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_006（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-007",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "I like milk. 這句話的中文意思是什麼？",
+      "choices": [
+        "我討厭牛奶。",
+        "我有牛奶。",
+        "我喜歡牛奶。",
+        "我要買牛奶。"
+      ],
+      "answer": 2,
+      "explanation": "I like milk. 的意思是「我喜歡牛奶」。I like... 是表達喜歡某樣東西的句型，把 milk 換成其他食物單字，就能說出自己喜歡吃什麼。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_007（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-008",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "有人問你：Do you like fish? 如果你喜歡，應該怎麼回答？",
+      "choices": [
+        "Yes, I do.",
+        "No, I don't like it not.",
+        "Yes, I doesn't.",
+        "I am fish."
+      ],
+      "answer": 0,
+      "explanation": "Do you like fish?（你喜歡魚嗎？）喜歡的話要回答 Yes, I do.（是的，我喜歡。）不喜歡則回答 No, I don't.，其他選項的說法都是錯誤的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_008（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-009",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "A: What's this?  B: ___ a banana. 空格應填入哪一個字？",
+      "choices": [
+        "It",
+        "It's",
+        "Is",
+        "Are"
+      ],
+      "answer": 1,
+      "explanation": "回答 What's this? 時要說 It's a banana.（它是一根香蕉。）It's 是 It is 的縮寫，只用 It 少了動詞 is，句子就不完整了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_009（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-010",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "It's rainy today. 今天出門應該帶下列哪一樣東西？",
+      "choices": [
+        "kite",
+        "fan",
+        "umbrella",
+        "ball"
+      ],
+      "answer": 2,
+      "explanation": "It's rainy today. 的意思是「今天下雨」，所以要帶 umbrella（雨傘）。kite 是風箏、fan 是扇子、ball 是球，都不是雨天需要的東西。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_010（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-011",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "英語單字 brother 的中文意思是什麼？",
+      "choices": [
+        "爸爸",
+        "叔叔",
+        "爺爺",
+        "哥哥或弟弟"
+      ],
+      "answer": 3,
+      "explanation": "brother 的意思是「哥哥或弟弟」，英語中兄弟用同一個字。爸爸是 father，爺爺是 grandfather，uncle 則是叔叔、伯伯或舅舅。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_011（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-012",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "「星期五」的英語單字是下列哪一個？",
+      "choices": [
+        "Friday",
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ],
+      "answer": 0,
+      "explanation": "星期五是 Friday。Sunday 是星期日，Tuesday 是星期二，Thursday 是星期四；Thursday 和 Friday 容易搞混，要特別記清楚。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_012（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-013",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "有人問你：Do you like tea? 如果你不喜歡，應該怎麼回答？",
+      "choices": [
+        "Yes, I do.",
+        "No, I do.",
+        "No, I don't.",
+        "Yes, I don't."
+      ],
+      "answer": 2,
+      "explanation": "Do you like tea?（你喜歡茶嗎？）不喜歡時要回答 No, I don't.（不，我不喜歡。）Yes 要配 I do，No 要配 I don't，前後要一致才正確。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_013（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-014",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "英語單字 hamburger 指的是哪一種食物？",
+      "choices": [
+        "熱狗",
+        "三明治",
+        "薯條",
+        "漢堡"
+      ],
+      "answer": 3,
+      "explanation": "hamburger 的意思是「漢堡」，例如：I like hamburgers.（我喜歡漢堡。）熱狗是 hot dog，三明治是 sandwich，薯條是 French fries。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_014（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-015",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "下列哪一句的英語語序是正確的？",
+      "choices": [
+        "Do you like apples?",
+        "You do like apples?",
+        "Like you do apples?",
+        "Do like you apples?"
+      ],
+      "answer": 0,
+      "explanation": "正確的問句是 Do you like apples?（你喜歡蘋果嗎？）疑問句要把 Do 放在句子的最前面，接著是 you like apples，其他選項的語序都不對。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_015（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-016",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "Monday（星期一）的下一天是星期幾？",
+      "choices": [
+        "Sunday",
+        "Tuesday",
+        "Friday",
+        "Wednesday"
+      ],
+      "answer": 1,
+      "explanation": "Monday（星期一）的下一天是 Tuesday（星期二）。一週的順序是 Sunday、Monday、Tuesday、Wednesday、Thursday、Friday、Saturday，要照順序記起來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_016（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-017",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "It's cloudy. 這句話描述的天氣是什麼樣子？",
+      "choices": [
+        "晴朗無雲",
+        "颳大風",
+        "正在下雨",
+        "天空多雲"
+      ],
+      "answer": 3,
+      "explanation": "It's cloudy. 的意思是「天空多雲」，cloud 是雲，加上 y 變成形容詞 cloudy（多雲的）。晴朗是 sunny，颳風是 windy，下雨是 rainy。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_017（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-018",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "A: What's this?  B: ___  下列哪一個回答最合適？",
+      "choices": [
+        "It's an egg.",
+        "I'm fine, thank you.",
+        "I'm nine years old.",
+        "Yes, it is."
+      ],
+      "answer": 0,
+      "explanation": "What's this?（這是什麼？）要用 It's... 來回答，例如 It's an egg.（它是一顆蛋。）I'm fine 是回答 How are you?，I'm nine 是回答年齡，答非所問就不對了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_018（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-019",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "英語單字 grandmother 的中文意思是什麼？",
+      "choices": [
+        "爺爺或外公",
+        "奶奶或外婆",
+        "阿姨",
+        "叔叔"
+      ],
+      "answer": 1,
+      "explanation": "grandmother 的意思是「奶奶或外婆」，也就是爸爸或媽媽的媽媽。爺爺或外公是 grandfather，阿姨是 aunt，叔叔是 uncle。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_019（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-020",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "I like ___. 想說「我喜歡吃麵」，空格應填入哪一個食物單字？",
+      "choices": [
+        "desk",
+        "book",
+        "noodles",
+        "chair"
+      ],
+      "answer": 2,
+      "explanation": "noodles 的意思是「麵條」，I like noodles. 就是「我喜歡吃麵」。desk 是書桌、book 是書、chair 是椅子，都不是食物，不適合接在 I like 後面表達喜歡的食物。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_020（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-021",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "英語單字 sister 的中文意思是什麼？",
+      "choices": [
+        "爸爸",
+        "姊姊或妹妹",
+        "叔叔",
+        "爺爺"
+      ],
+      "answer": 1,
+      "explanation": "sister 的意思是「姊姊或妹妹」，英語中姊妹用同一個字。爸爸是 father，叔叔是 uncle，爺爺是 grandfather，都是不同的家庭成員單字。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_021（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-022",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "天氣單字 windy 是形容什麼樣的天氣？",
+      "choices": [
+        "晴朗的",
+        "下雨的",
+        "颳風的",
+        "下雪的"
+      ],
+      "answer": 2,
+      "explanation": "windy 的意思是「颳風的」，wind 是風，加上 y 就變成形容詞 windy。晴朗的是 sunny，下雨的是 rainy，下雪的是 snowy，字尾都是 y 但字根不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_022（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-023",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "英語單字 Saturday 指的是星期幾？",
+      "choices": [
+        "星期二",
+        "星期三",
+        "星期日",
+        "星期六"
+      ],
+      "answer": 3,
+      "explanation": "Saturday 的意思是「星期六」。星期二是 Tuesday，星期三是 Wednesday，星期日是 Sunday；Saturday 和 Sunday 都是週末，開頭都是 S，要看清楚後面的字母。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_023（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-024",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "英語單字 grandfather 的中文意思是什麼？",
+      "choices": [
+        "爺爺或外公",
+        "奶奶或外婆",
+        "阿姨",
+        "哥哥或弟弟"
+      ],
+      "answer": 0,
+      "explanation": "grandfather 的意思是「爺爺或外公」，也就是爸爸或媽媽的爸爸。奶奶或外婆是 grandmother，不要看錯後面的 father 和 mother。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_024（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-025",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "英語單字 juice 指的是哪一種飲料？",
+      "choices": [
+        "米飯",
+        "果汁",
+        "魚",
+        "蛋"
+      ],
+      "answer": 1,
+      "explanation": "juice 的意思是「果汁」，例如：I like juice.（我喜歡果汁。）米飯是 rice，魚是 fish，蛋是 egg，都是食物而不是飲料。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_025（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-026",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "有人跟你說 How are you? 下列哪一個回答最合適？",
+      "choices": [
+        "It's a dog.",
+        "Yes, I do.",
+        "I'm ten years old.",
+        "I'm fine, thank you."
+      ],
+      "answer": 3,
+      "explanation": "How are you?（你好嗎？）是問候別人，要回答 I'm fine, thank you.（我很好，謝謝。）It's a dog 是回答 What's this?，I'm ten years old 是回答年齡，都答非所問。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_026（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-027",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "A: Do you like dogs?  B: Yes, I ___. 空格應填入哪一個字？",
+      "choices": [
+        "am",
+        "don't",
+        "do",
+        "is"
+      ],
+      "answer": 2,
+      "explanation": "回答 Do you like...? 時，喜歡要說 Yes, I do.，所以空格填 do。回答 Yes 要配 do，若填 don't 就變成不喜歡了，前後意思會矛盾。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_027（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-028",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "今天是 Wednesday（星期三），那麼昨天是星期幾？",
+      "choices": [
+        "Tuesday",
+        "Thursday",
+        "Monday",
+        "Sunday"
+      ],
+      "answer": 0,
+      "explanation": "Wednesday（星期三）的前一天是 Tuesday（星期二）。要注意題目問的是「昨天」，也就是前一天；Thursday（星期四）是明天，方向剛好相反，容易選錯。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_028（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-029",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "It's sunny and hot today. 下列哪一件事最適合在這種天氣做？",
+      "choices": [
+        "穿厚外套堆雪人",
+        "去游泳玩水",
+        "撐傘躲避大雨",
+        "待在家裡發抖取暖"
+      ],
+      "answer": 1,
+      "explanation": "It's sunny and hot today. 的意思是「今天又晴又熱」，這種天氣最適合去游泳玩水。堆雪人是下雪冷天做的事，撐傘是下雨天，發抖取暖是冷天，都和又晴又熱不符。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_029（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g4-teb-030",
+      "unitId": "english-4-mixed",
+      "type": "choice",
+      "prompt": "It's ___ egg. 想表達「這是一顆蛋」，空格應填入哪一個字？",
+      "choices": [
+        "an",
+        "a",
+        "the",
+        "this"
+      ],
+      "answer": 0,
+      "explanation": "egg 的開頭發母音，前面要用 an，所以是 It's an egg.（這是一顆蛋。）a 則用在開頭發子音的字前面，例如 a banana。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_4_030（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    }
+  ]
+}

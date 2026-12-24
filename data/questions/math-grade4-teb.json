@@ -1,0 +1,587 @@
+{
+  "subject": "math",
+  "grade": 4,
+  "questions": [
+    {
+      "id": "math-g4-teb-001",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "「三萬五千零七十」寫成數字是多少？",
+      "choices": [
+        "3570",
+        "35700",
+        "35070",
+        "350070"
+      ],
+      "answer": 2,
+      "explanation": "三萬是 30000，五千是 5000，七十是 70，合起來是 35070，百位沒有數要補 0。常見錯誤是漏寫 0 變成 3570，或 0 補錯位置變成 35700。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_001（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-002",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "20＋5×3＝？",
+      "choices": [
+        "35",
+        "75",
+        "28",
+        "23"
+      ],
+      "answer": 0,
+      "explanation": "四則運算要先乘除後加減：先算 5×3＝15，再算 20＋15＝35。常見錯誤是由左到右先算 20＋5＝25 再乘 3 得到 75。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_002（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-003",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "一個直角是幾度？",
+      "choices": [
+        "45 度",
+        "90 度",
+        "180 度",
+        "100 度"
+      ],
+      "answer": 1,
+      "explanation": "直角是 90 度，像課本的角或牆角。常見錯誤是和平角 180 度搞混，或誤記成 100 度。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_003（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-004",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "一個正方形的邊長是 6 公分，它的面積是多少平方公分？",
+      "choices": [
+        "24 平方公分",
+        "12 平方公分",
+        "66 平方公分",
+        "36 平方公分"
+      ],
+      "answer": 3,
+      "explanation": "正方形面積＝邊長×邊長＝6×6＝36 平方公分。常見錯誤是算成周長 6×4＝24，或只算 6×2＝12。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_004（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-005",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "下列哪一個小數最大？",
+      "choices": [
+        "0.5",
+        "0.8",
+        "0.3",
+        "0.6"
+      ],
+      "answer": 1,
+      "explanation": "這些小數整數部分都是 0，比較十分位：8 最大，所以 0.8 最大。常見錯誤是沒有逐位比較，隨意挑選。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_005（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-006",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "3487 用四捨五入法取到百位，約是多少？",
+      "choices": [
+        "3500",
+        "3400",
+        "3000",
+        "3480"
+      ],
+      "answer": 0,
+      "explanation": "取到百位要看十位，十位是 8，滿 5 要進位，所以 3487 約是 3500。常見錯誤是直接捨去變成 3400，或看錯位數取到十位得到 3490。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_006（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-007",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "一個長方形長 7 公分、寬 4 公分，它的面積是多少平方公分？",
+      "choices": [
+        "22 平方公分",
+        "11 平方公分",
+        "28 平方公分",
+        "74 平方公分"
+      ],
+      "answer": 2,
+      "explanation": "長方形面積＝長×寬＝7×4＝28 平方公分。常見錯誤是算成周長（7＋4）×2＝22，或只算 7＋4＝11。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_007（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-008",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "下列四個數，哪一個最大？",
+      "choices": [
+        "98765",
+        "99999",
+        "100234",
+        "102345"
+      ],
+      "answer": 3,
+      "explanation": "先比位數：100234 和 102345 是六位數，比另外兩個五位數大；再從高位比起，千位 2 比 0 大，所以 102345 最大。常見錯誤是看到 99999 都是 9 就以為最大。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_008（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-009",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "（36－12）÷4＝？",
+      "choices": [
+        "6",
+        "33",
+        "9",
+        "24"
+      ],
+      "answer": 0,
+      "explanation": "先算括號內：36－12＝24，再除以 4 得到 24÷4＝6。常見錯誤是先算 12÷4＝3 再用 36－3＝33，忽略了括號要先算。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_009（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-010",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "時鐘 3 點整時，時針和分針所夾的角是幾度？",
+      "choices": [
+        "60 度",
+        "30 度",
+        "90 度",
+        "180 度"
+      ],
+      "answer": 2,
+      "explanation": "鐘面一圈 360 度，分成 12 大格，每格 30 度；3 點整時兩針相隔 3 格，30×3＝90 度，是一個直角。常見錯誤是以為一格 10 度算成 30 度，或誤記兩針相隔的格數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_010（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-011",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "52381 用四捨五入法取到千位，約是多少？",
+      "choices": [
+        "53000",
+        "52000",
+        "52400",
+        "50000"
+      ],
+      "answer": 1,
+      "explanation": "取到千位要看百位，百位是 3，不滿 5 要捨去，所以約是 52000。常見錯誤是直接進位成 53000，或看錯位數取到萬位得到 50000。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_011（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-012",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "2.5＋1.7＝？",
+      "choices": [
+        "3.2",
+        "4.1",
+        "3.12",
+        "4.2"
+      ],
+      "answer": 3,
+      "explanation": "小數點對齊相加：十分位 5＋7＝12，寫 2 進 1；個位 2＋1＋1＝4，所以答案是 4.2。常見錯誤是忘記進位得到 3.2，或把 12 直接寫下去變成 3.12。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_012（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-013",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "一個長方形的面積是 96 平方公分，長是 12 公分，寬是幾公分？",
+      "choices": [
+        "8 公分",
+        "84 公分",
+        "108 公分",
+        "1152 公分"
+      ],
+      "answer": 0,
+      "explanation": "面積＝長×寬，所以寬＝96÷12＝8 公分，驗算 12×8＝96。常見錯誤是用減法 96－12＝84，或又把兩數相乘。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_013（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-014",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "一枝原子筆 25 元，小威買了 3 枝原子筆和 1 本 45 元的筆記本，共要付多少元？",
+      "choices": [
+        "115 元",
+        "70 元",
+        "120 元",
+        "210 元"
+      ],
+      "answer": 2,
+      "explanation": "原子筆共 25×3＝75 元，加上筆記本 45 元，75＋45＝120 元。常見錯誤是只買 1 枝筆算成 25＋45＝70，或乘法進位錯誤得到 115。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_014（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-015",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "某鎮人口有 48632 人，用四捨五入法取到萬位，約是多少人？",
+      "choices": [
+        "48000 人",
+        "49000 人",
+        "40000 人",
+        "50000 人"
+      ],
+      "answer": 3,
+      "explanation": "取到萬位要看千位，千位是 8，滿 5 要進位，48632 約是 50000 人。常見錯誤是取到千位得到 49000，或直接捨去變成 40000。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_015（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-016",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "100－10×8＝？",
+      "choices": [
+        "144",
+        "20",
+        "720",
+        "90"
+      ],
+      "answer": 1,
+      "explanation": "先算乘法：10×8＝80，再算 100－80＝20。常見錯誤是由左往右算，先算 100－10＝90，再乘以 8 得到 720。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_016，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-017",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "一個角是 145 度，它比平角小幾度？",
+      "choices": [
+        "35 度",
+        "45 度",
+        "215 度",
+        "325 度"
+      ],
+      "answer": 0,
+      "explanation": "平角是 180 度，180－145＝35，所以比平角小 35 度。常見錯誤是把平角當成 360 度算出 215 度，或退位算錯得到 45 度。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_017（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-018",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "一張長 9 公分、寬 6 公分的長方形色紙，剪掉一個邊長 2 公分的正方形，剩下的面積是多少平方公分？",
+      "choices": [
+        "54 平方公分",
+        "58 平方公分",
+        "46 平方公分",
+        "50 平方公分"
+      ],
+      "answer": 3,
+      "explanation": "長方形面積 9×6＝54 平方公分，正方形面積 2×2＝4 平方公分，剩下 54－4＝50 平方公分。常見錯誤是忘記剪掉答 54，或把正方形面積誤算成 2×4＝8 得到 46。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_018（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-019",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "5－1.8＝？",
+      "choices": [
+        "4.8",
+        "4.2",
+        "3.2",
+        "3.8"
+      ],
+      "answer": 2,
+      "explanation": "把 5 看成 5.0，小數點對齊：5.0－1.8＝3.2。常見錯誤是忘記退位算成 4.2，或只算 5－1＝4，再把 0.8 照抄下來寫成 4.8。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_019（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-020",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "125×8＝？",
+      "choices": [
+        "960",
+        "1000",
+        "1024",
+        "880"
+      ],
+      "answer": 1,
+      "explanation": "用直式計算：5×8＝40，寫 0 進 4；2×8＋4＝20，寫 0 進 2；1×8＋2＝10，所以答案是 1000。常見錯誤是漏加進位的 4，得到 960。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_020（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-021",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "一條緞帶平分成 8 段，妹妹用了其中 3 段，姊姊用了其中 2 段，兩人一共用了這條緞帶的幾分之幾？",
+      "choices": [
+        "八分之一",
+        "十六分之五",
+        "八分之六",
+        "八分之五"
+      ],
+      "answer": 3,
+      "explanation": "整條緞帶分成 8 段，妹妹 3 段、姊姊 2 段，同分母相加時分子 3＋2＝5、分母不變，所以共用了八分之五。常見錯誤是把分母也相加寫成十六分之五，或看成相減得到八分之一。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_021（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-022",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "把假分數「四分之十一」化成帶分數，是多少？",
+      "choices": [
+        "二又四分之三",
+        "二又四分之一",
+        "三又四分之三",
+        "一又四分之三"
+      ],
+      "answer": 0,
+      "explanation": "11 除以 4 商 2 餘 3，商當整數部分、餘數當新的分子、分母不變，所以是二又四分之三。常見錯誤是把餘數看成 1 得到二又四分之一，或商算錯寫成三又四分之三。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_022（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-023",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "一箱汽水有 24 瓶，一共有 36 箱，總共有多少瓶汽水？",
+      "choices": [
+        "60 瓶",
+        "720 瓶",
+        "846 瓶",
+        "864 瓶"
+      ],
+      "answer": 3,
+      "explanation": "每箱 24 瓶、共 36 箱，要用乘法 24×36＝864 瓶。常見錯誤是誤用加法算成 24＋36＝60，或只算 24×30＝720 而漏掉 24×6 的一段。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_023（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-024",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "有 100 顆糖果，每個袋子裝 7 顆，最多可以裝滿幾袋？還剩下幾顆？",
+      "choices": [
+        "15 袋，剩 2 顆",
+        "14 袋，剩 2 顆",
+        "14 袋，剩 3 顆",
+        "13 袋，剩 9 顆"
+      ],
+      "answer": 1,
+      "explanation": "100÷7 商 14 餘 2，因為 7×14＝98、100－98＝2，所以裝滿 14 袋、剩下 2 顆。常見錯誤是商多算 1 寫成 15 袋，但 15 袋要 105 顆，糖果不夠。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_024（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-025",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "一場電影從下午 2 時 40 分開始，播放了 1 小時 35 分鐘，結束時是下午幾時幾分？",
+      "choices": [
+        "下午 4 時 15 分",
+        "下午 3 時 15 分",
+        "下午 4 時 25 分",
+        "下午 3 時 75 分"
+      ],
+      "answer": 0,
+      "explanation": "先加分鐘：40＋35＝75 分，滿 60 分進 1 小時，剩 15 分；再算時：2＋1＋1＝4，所以是下午 4 時 15 分。常見錯誤是忘記加上進位的 1 小時，得到 3 時 15 分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_025（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-026",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "一個正方形花圃的邊長是 15 公尺，沿著花圃邊緣走一圈，一共走了多少公尺？",
+      "choices": [
+        "30 公尺",
+        "45 公尺",
+        "60 公尺",
+        "225 公尺"
+      ],
+      "answer": 2,
+      "explanation": "走一圈就是正方形的周長，四邊相等：15×4＝60 公尺。常見錯誤是只算兩邊 15×2＝30，或誤把邊長相乘當成面積 15×15＝225。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_026（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-027",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "8＋7×5＝？",
+      "choices": [
+        "63",
+        "75",
+        "43",
+        "40"
+      ],
+      "answer": 2,
+      "explanation": "先算乘法 7×5＝35，再算 8＋35＝43。常見錯誤是先加後乘，把 8＋7＝15 再乘 5，得到 75。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_027，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g4-teb-028",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "下面長條圖是四年一班同學最喜歡水果的人數統計。喜歡蘋果的人數比喜歡香蕉的人數多幾人？",
+      "choices": [
+        "3 人",
+        "2 人",
+        "5 人",
+        "13 人"
+      ],
+      "answer": 0,
+      "explanation": "從長條圖讀出蘋果 8 人、香蕉 5 人，相差 8－5＝3 人。常見錯誤是把兩數相加算成 13 人，或看錯長條高度少數一格得到 2 人。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_028（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 260 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"130\" stroke=\"currentColor\"/><line x1=\"40\" y1=\"130\" x2=\"245\" y2=\"130\" stroke=\"currentColor\"/><text x=\"34\" y=\"110\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"34\" y=\"86\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"34\" y=\"62\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">6</text><text x=\"34\" y=\"38\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">8</text><rect x=\"55\" y=\"34\" width=\"26\" height=\"96\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><rect x=\"100\" y=\"70\" width=\"26\" height=\"60\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><rect x=\"145\" y=\"58\" width=\"26\" height=\"72\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><rect x=\"190\" y=\"94\" width=\"26\" height=\"36\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><text x=\"68\" y=\"145\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">蘋果</text><text x=\"113\" y=\"145\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">香蕉</text><text x=\"158\" y=\"145\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">西瓜</text><text x=\"203\" y=\"145\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">芒果</text></svg>"
+    },
+    {
+      "id": "math-g4-teb-029",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "下面數線上，箭頭所指的位置是多少？",
+      "choices": [
+        "3.5",
+        "3.6",
+        "3.06",
+        "0.6"
+      ],
+      "answer": 1,
+      "explanation": "3 到 4 之間平分成 10 小格，每格代表 0.1，箭頭指在第 6 格，所以是 3.6。常見錯誤是數錯格數寫成 3.5，或忽略整數部分只寫成 0.6。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_029（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 260 90\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20\" y1=\"55\" x2=\"240\" y2=\"55\" stroke=\"currentColor\"/><line x1=\"20\" y1=\"48\" x2=\"20\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"42\" y1=\"50\" x2=\"42\" y2=\"60\" stroke=\"currentColor\"/><line x1=\"64\" y1=\"50\" x2=\"64\" y2=\"60\" stroke=\"currentColor\"/><line x1=\"86\" y1=\"50\" x2=\"86\" y2=\"60\" stroke=\"currentColor\"/><line x1=\"108\" y1=\"50\" x2=\"108\" y2=\"60\" stroke=\"currentColor\"/><line x1=\"130\" y1=\"50\" x2=\"130\" y2=\"60\" stroke=\"currentColor\"/><line x1=\"152\" y1=\"50\" x2=\"152\" y2=\"60\" stroke=\"currentColor\"/><line x1=\"174\" y1=\"50\" x2=\"174\" y2=\"60\" stroke=\"currentColor\"/><line x1=\"196\" y1=\"50\" x2=\"196\" y2=\"60\" stroke=\"currentColor\"/><line x1=\"218\" y1=\"50\" x2=\"218\" y2=\"60\" stroke=\"currentColor\"/><line x1=\"240\" y1=\"48\" x2=\"240\" y2=\"62\" stroke=\"currentColor\"/><text x=\"20\" y=\"78\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"240\" y=\"78\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><line x1=\"152\" y1=\"22\" x2=\"152\" y2=\"44\" stroke=\"currentColor\"/><polygon points=\"152,52 146,40 158,40\" fill=\"currentColor\" stroke=\"none\"/></svg>"
+    },
+    {
+      "id": "math-g4-teb-030",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "如下圖，A、O、C 三點在同一直線上，已知角 AOB 是 125 度，角 BOC 是幾度？",
+      "choices": [
+        "65 度",
+        "45 度",
+        "235 度",
+        "55 度"
+      ],
+      "answer": 3,
+      "explanation": "A、O、C 在同一直線上，角 AOB 與角 BOC 合起來是平角 180 度，所以角 BOC 是 180－125＝55 度。常見錯誤是把平角當成 360 度算出 235 度，或退位算錯得到 45 度。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_030，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 240 130\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"30\" y1=\"95\" x2=\"210\" y2=\"95\" stroke=\"currentColor\"/><line x1=\"120\" y1=\"95\" x2=\"160\" y2=\"38\" stroke=\"currentColor\"/><text x=\"20\" y=\"99\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"212\" y=\"99\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"162\" y=\"34\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"114\" y=\"111\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">O</text><text x=\"74\" y=\"66\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">125°</text></svg>"
+    },
+    {
+      "id": "math-g4-teb-031",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "下圖是一個 L 形的圖形，每一小格代表 1 平方公分，這個 L 形的面積是多少平方公分？",
+      "choices": [
+        "20 平方公分",
+        "16 平方公分",
+        "18 平方公分",
+        "14 平方公分"
+      ],
+      "answer": 1,
+      "explanation": "可把 L 形補成完整大長方形 5×4＝20 平方公分，再減去右上角缺口 2×2＝4 平方公分，20－4＝16 平方公分。常見錯誤是忘了扣掉缺口直接算成 20，或缺口面積算錯。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_031（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 180 130\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"30\" y1=\"20\" x2=\"30\" y2=\"108\" stroke=\"currentColor\" stroke-opacity=\"0.35\"/><line x1=\"52\" y1=\"20\" x2=\"52\" y2=\"108\" stroke=\"currentColor\" stroke-opacity=\"0.35\"/><line x1=\"74\" y1=\"20\" x2=\"74\" y2=\"108\" stroke=\"currentColor\" stroke-opacity=\"0.35\"/><line x1=\"96\" y1=\"20\" x2=\"96\" y2=\"108\" stroke=\"currentColor\" stroke-opacity=\"0.35\"/><line x1=\"118\" y1=\"20\" x2=\"118\" y2=\"108\" stroke=\"currentColor\" stroke-opacity=\"0.35\"/><line x1=\"140\" y1=\"20\" x2=\"140\" y2=\"108\" stroke=\"currentColor\" stroke-opacity=\"0.35\"/><line x1=\"30\" y1=\"20\" x2=\"140\" y2=\"20\" stroke=\"currentColor\" stroke-opacity=\"0.35\"/><line x1=\"30\" y1=\"42\" x2=\"140\" y2=\"42\" stroke=\"currentColor\" stroke-opacity=\"0.35\"/><line x1=\"30\" y1=\"64\" x2=\"140\" y2=\"64\" stroke=\"currentColor\" stroke-opacity=\"0.35\"/><line x1=\"30\" y1=\"86\" x2=\"140\" y2=\"86\" stroke=\"currentColor\" stroke-opacity=\"0.35\"/><line x1=\"30\" y1=\"108\" x2=\"140\" y2=\"108\" stroke=\"currentColor\" stroke-opacity=\"0.35\"/><polygon points=\"30,108 140,108 140,64 96,64 96,20 30,20\" fill=\"#22c55e\" fill-opacity=\"0.2\" stroke=\"currentColor\"/></svg>"
+    },
+    {
+      "id": "math-g4-teb-032",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "下面折線圖記錄某一天上午 6 時到 10 時的氣溫。氣溫上升最多的是哪一個時段？",
+      "choices": [
+        "6 時到 7 時",
+        "7 時到 8 時",
+        "8 時到 9 時",
+        "9 時到 10 時"
+      ],
+      "answer": 2,
+      "explanation": "從折線圖讀出各時刻氣溫為 18、20、21、25、26 度，各段上升 2、1、4、1 度，其中 8 時到 9 時上升 4 度最多。常見錯誤是只看氣溫最高的時刻，或誤把折線最高點當成上升最多的時段。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_4_032（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 260 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40\" y1=\"30\" x2=\"40\" y2=\"130\" stroke=\"currentColor\"/><line x1=\"40\" y1=\"130\" x2=\"245\" y2=\"130\" stroke=\"currentColor\"/><text x=\"34\" y=\"110\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">20</text><text x=\"34\" y=\"80\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">25</text><polyline points=\"50,118 95,106 140,100 185,76 230,70\" fill=\"none\" stroke=\"#ef4444\"/><circle cx=\"50\" cy=\"118\" r=\"3\" fill=\"#ef4444\" stroke=\"none\"/><circle cx=\"95\" cy=\"106\" r=\"3\" fill=\"#ef4444\" stroke=\"none\"/><circle cx=\"140\" cy=\"100\" r=\"3\" fill=\"#ef4444\" stroke=\"none\"/><circle cx=\"185\" cy=\"76\" r=\"3\" fill=\"#ef4444\" stroke=\"none\"/><circle cx=\"230\" cy=\"70\" r=\"3\" fill=\"#ef4444\" stroke=\"none\"/><text x=\"50\" y=\"145\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6時</text><text x=\"95\" y=\"145\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">7時</text><text x=\"140\" y=\"145\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8時</text><text x=\"185\" y=\"145\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">9時</text><text x=\"230\" y=\"145\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">10時</text></svg>"
+    }
+  ]
+}

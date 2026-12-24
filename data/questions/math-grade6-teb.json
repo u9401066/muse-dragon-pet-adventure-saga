@@ -1,0 +1,587 @@
+{
+  "subject": "math",
+  "grade": 6,
+  "questions": [
+    {
+      "id": "math-g6-teb-001",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "3 分之 2 × 4 分之 3＝？",
+      "choices": [
+        "7 分之 5",
+        "2 分之 1",
+        "9 分之 8",
+        "12 分之 11"
+      ],
+      "answer": 1,
+      "explanation": "分數相乘是分子乘分子、分母乘分母：2×3＝6、3×4＝12，得 12 分之 6，約分後是 2 分之 1。常見錯誤是把乘法當加法通分計算，或交叉相乘算錯。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_001（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-002",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "50 的 20% 是多少？",
+      "choices": [
+        "10",
+        "25",
+        "100",
+        "1000"
+      ],
+      "answer": 0,
+      "explanation": "20%＝0.2，50×0.2＝10。常見錯誤是忘記把百分率換成小數，直接算 50×20＝1000。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_002（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-003",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "3：5 的比值是多少？",
+      "choices": [
+        "3 分之 5",
+        "15",
+        "5 分之 3",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "比值是前項除以後項：3÷5＝5 分之 3。常見錯誤是把後項除以前項得到 3 分之 5，或把兩項相乘得到 15。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_003（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-004",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "一個圓的半徑是 5 公分，圓周長是多少公分？（圓周率用 3.14）",
+      "choices": [
+        "15.7 公分",
+        "31.4 公分",
+        "78.5 公分",
+        "62.8 公分"
+      ],
+      "answer": 1,
+      "explanation": "圓周長＝直徑×圓周率＝5×2×3.14＝10×3.14＝31.4 公分。常見錯誤是忘記把半徑乘 2 得到 15.7，或算成圓面積 5×5×3.14＝78.5。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_004（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-005",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "4.8÷0.6＝？",
+      "choices": [
+        "8",
+        "0.8",
+        "80",
+        "4.2"
+      ],
+      "answer": 0,
+      "explanation": "被除數和除數同乘 10，變成 48÷6＝8。常見錯誤是小數點位置移錯得到 0.8 或 80，或算成減法 4.8－0.6＝4.2。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_005（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-006",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "一輛遊覽車 2 小時行駛 120 公里，它的時速是多少公里？",
+      "choices": [
+        "240 公里",
+        "118 公里",
+        "122 公里",
+        "60 公里"
+      ],
+      "answer": 3,
+      "explanation": "速率＝距離÷時間＝120÷2＝60，時速 60 公里。常見錯誤是把距離和時間相乘得到 240，或用加減法計算。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_006（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-007",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "2 分之 1 ÷ 4 分之 1＝？",
+      "choices": [
+        "8 分之 1",
+        "2 分之 1",
+        "2",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "除以一個分數等於乘它的倒數：2 分之 1 × 1 分之 4＝2 分之 4＝2。常見錯誤是直接把分數相乘得到 8 分之 1，或把倒數用錯邊。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_007（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-008",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "一個圓的半徑是 10 公分，圓面積是多少平方公分？（圓周率用 3.14）",
+      "choices": [
+        "62.8 平方公分",
+        "31.4 平方公分",
+        "3140 平方公分",
+        "314 平方公分"
+      ],
+      "answer": 3,
+      "explanation": "圓面積＝半徑×半徑×圓周率＝10×10×3.14＝314 平方公分。常見錯誤是算成圓周長 10×2×3.14＝62.8，或小數點位置移錯得到 3140。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_008（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-009",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "一件外套原價 200 元，打 8 折後賣多少元？",
+      "choices": [
+        "160 元",
+        "180 元",
+        "40 元",
+        "192 元"
+      ],
+      "answer": 0,
+      "explanation": "打 8 折是原價的 80%，200×0.8＝160 元。常見錯誤是以為打 8 折是減 20 元變成 180 元，或把 0.8 當成 0.08。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_009（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-010",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "調製糖水時，糖和水的重量比是 2：3。若用了 8 公克的糖，要加多少公克的水？",
+      "choices": [
+        "10 公克",
+        "12 公克",
+        "6 公克",
+        "24 公克"
+      ],
+      "answer": 1,
+      "explanation": "糖從 2 變成 8 是乘以 4，水也要乘以 4：3×4＝12 公克。常見錯誤是用加法 8＋2＝10，或比例放大倍數算錯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_010（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-011",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "爸爸騎機車以時速 45 公里行駛 3 小時，共行駛多少公里？",
+      "choices": [
+        "15 公里",
+        "48 公里",
+        "135 公里",
+        "90 公里"
+      ],
+      "answer": 2,
+      "explanation": "距離＝速率×時間＝45×3＝135 公里。常見錯誤是用除法 45÷3＝15，或用加法 45＋3＝48。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_011（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-012",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "0.5＋4 分之 1＝？",
+      "choices": [
+        "0.9",
+        "0.54",
+        "0.25",
+        "0.75"
+      ],
+      "answer": 3,
+      "explanation": "先把 4 分之 1 化成小數 0.25，再相加：0.5＋0.25＝0.75。常見錯誤是把 4 分之 1 誤當 0.4 算成 0.9，或位數沒對齊得到 0.54。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_012（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-013",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "全班有 30 人，其中男生 18 人，男生人數占全班人數的比值是多少？",
+      "choices": [
+        "5 分之 3",
+        "3 分之 5",
+        "5 分之 2",
+        "2 分之 1"
+      ],
+      "answer": 0,
+      "explanation": "男生比全班是 18：30，比值＝18÷30＝30 分之 18，約分後是 5 分之 3。常見錯誤是把比值上下顛倒成 3 分之 5，或誤用女生人數 12 人計算得到 5 分之 2。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_013（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-014",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "數學小考共 25 題，小婷答對 22 題，她的答對率是多少？",
+      "choices": [
+        "80%",
+        "88%",
+        "22%",
+        "12%"
+      ],
+      "answer": 1,
+      "explanation": "答對率＝22÷25＝0.88＝88%。常見錯誤是直接把答對題數當成 22%，或算成答錯率 12%。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_014（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-015",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "一個圓的圓周長是 62.8 公分，它的半徑是多少公分？（圓周率用 3.14）",
+      "choices": [
+        "20 公分",
+        "5 公分",
+        "10 公分",
+        "31.4 公分"
+      ],
+      "answer": 2,
+      "explanation": "先求直徑：62.8÷3.14＝20 公分，半徑＝20÷2＝10 公分。常見錯誤是把直徑 20 公分直接當成半徑，或忘記除以圓周率。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_015（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-016",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "一輛汽車的秒速是 15 公尺，換算成分速是多少？",
+      "choices": [
+        "900 公尺",
+        "150 公尺",
+        "15 公尺",
+        "250 公尺"
+      ],
+      "answer": 0,
+      "explanation": "1 分鐘有 60 秒，分速＝15×60＝900 公尺。常見錯誤是只乘 10 得到 150 公尺，或誤用除法 15÷60。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_016，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-017",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "4 分之 3 ÷ 2 分之 1 × 3 分之 2＝？",
+      "choices": [
+        "4 分之 1",
+        "8 分之 3",
+        "2",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "除以 2 分之 1 等於乘以 2：4 分之 3 × 2＝2 分之 3；再乘 3 分之 2：2 分之 3 × 3 分之 2＝1。常見錯誤是把除法直接當成乘法，得到 4 分之 1。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_017（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-018",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "一雙球鞋原價 500 元，週年慶先打 9 折，再折抵 50 元，最後要付多少元？",
+      "choices": [
+        "405 元",
+        "400 元",
+        "450 元",
+        "350 元"
+      ],
+      "answer": 1,
+      "explanation": "先打 9 折：500×0.9＝450 元，再折抵 50 元：450－50＝400 元。常見錯誤是先減 50 再打 9 折算成（500－50）×0.9＝405 元，計算順序要照題目敘述。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_018（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-019",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "一個半圓的直徑是 8 公分，這個半圓的面積是多少平方公分？（圓周率用 3.14）",
+      "choices": [
+        "50.24 平方公分",
+        "12.56 平方公分",
+        "25.12 平方公分",
+        "100.48 平方公分"
+      ],
+      "answer": 2,
+      "explanation": "半徑＝8÷2＝4 公分，整圓面積＝4×4×3.14＝50.24 平方公分，半圓面積＝50.24÷2＝25.12 平方公分。常見錯誤是忘記除以 2 答成 50.24，或把直徑 8 直接當半徑計算。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_019（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-020",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "哥哥和弟弟按 3：2 的比例分 600 元的紅包，哥哥可以分到多少元？",
+      "choices": [
+        "240 元",
+        "300 元",
+        "120 元",
+        "360 元"
+      ],
+      "answer": 3,
+      "explanation": "全部分成 3＋2＝5 份，每份 600÷5＝120 元，哥哥拿 3 份：120×3＝360 元。常見錯誤是算成弟弟的 240 元，或直接把 600 平分成 300 元。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_020（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-021",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "下面長條圖是某飲料店週一到週五賣出果汁的杯數，這五天平均每天賣出幾杯？",
+      "choices": [
+        "40 杯",
+        "45 杯",
+        "50 杯",
+        "200 杯"
+      ],
+      "answer": 0,
+      "explanation": "五天總共賣出 40＋30＋50＋20＋60＝200 杯，平均＝200÷5＝40 杯。常見錯誤是把五天的總數 200 杯直接當成答案，忘記除以天數。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_021，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 260 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"30\" y1=\"150\" x2=\"240\" y2=\"150\" stroke=\"currentColor\"/><line x1=\"30\" y1=\"20\" x2=\"30\" y2=\"150\" stroke=\"currentColor\"/><rect x=\"45\" y=\"70\" width=\"24\" height=\"80\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><rect x=\"85\" y=\"90\" width=\"24\" height=\"60\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><rect x=\"125\" y=\"50\" width=\"24\" height=\"100\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><rect x=\"165\" y=\"110\" width=\"24\" height=\"40\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><rect x=\"205\" y=\"30\" width=\"24\" height=\"120\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><text x=\"57\" y=\"66\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">40</text><text x=\"97\" y=\"86\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">30</text><text x=\"137\" y=\"46\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">50</text><text x=\"177\" y=\"106\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">20</text><text x=\"217\" y=\"26\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">60</text><text x=\"57\" y=\"164\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">一</text><text x=\"97\" y=\"164\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">二</text><text x=\"137\" y=\"164\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">三</text><text x=\"177\" y=\"164\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">四</text><text x=\"217\" y=\"164\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">五</text></svg>"
+    },
+    {
+      "id": "math-g6-teb-022",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "六年一班有 40 位同學，最喜歡水果的調查結果如圓餅圖。喜歡芒果的同學有幾人？",
+      "choices": [
+        "8 人",
+        "10 人",
+        "25 人",
+        "15 人"
+      ],
+      "answer": 1,
+      "explanation": "芒果占全班的 25%，40×25%＝40×0.25＝10 人。常見錯誤是把百分率 25 直接當成人數 25 人，或忘記換算小數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_022（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 250 180\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M70,90 L70,35 A55,55 0 0 1 122.3,107 Z\" fill=\"#ef4444\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><path d=\"M70,90 L122.3,107 A55,55 0 0 1 53,142.3 Z\" fill=\"#f59e0b\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><path d=\"M70,90 L53,142.3 A55,55 0 0 1 15,90 Z\" fill=\"#a855f7\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><path d=\"M70,90 L15,90 A55,55 0 0 1 70,35 Z\" fill=\"#22c55e\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><rect x=\"150\" y=\"42\" width=\"12\" height=\"12\" fill=\"#ef4444\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><text x=\"168\" y=\"52\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">西瓜 30%</text><rect x=\"150\" y=\"67\" width=\"12\" height=\"12\" fill=\"#f59e0b\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><text x=\"168\" y=\"77\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">芒果 25%</text><rect x=\"150\" y=\"92\" width=\"12\" height=\"12\" fill=\"#a855f7\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><text x=\"168\" y=\"102\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">葡萄 20%</text><rect x=\"150\" y=\"117\" width=\"12\" height=\"12\" fill=\"#22c55e\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><text x=\"168\" y=\"127\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">香蕉 25%</text></svg>"
+    },
+    {
+      "id": "math-g6-teb-023",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "如圖是一個扇形，半徑 6 公分，圓心角 90 度。這個扇形的面積是多少平方公分？（圓周率用 3.14）",
+      "choices": [
+        "28.26 平方公分",
+        "113.04 平方公分",
+        "9.42 平方公分",
+        "56.52 平方公分"
+      ],
+      "answer": 0,
+      "explanation": "圓心角 90 度是整圓的 4 分之 1，扇形面積＝6×6×3.14÷4＝113.04÷4＝28.26 平方公分。常見錯誤是忘記除以 4 而算成整圓 113.04，或算成弧長 9.42。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_023（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 200 170\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M40,130 L130,130 A90,90 0 0 0 40,40 Z\" fill=\"#3b82f6\" fill-opacity=\"0.2\" stroke=\"currentColor\"/><rect x=\"40\" y=\"118\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"currentColor\"/><text x=\"85\" y=\"146\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">6 公分</text><text x=\"74\" y=\"108\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">90°</text></svg>"
+    },
+    {
+      "id": "math-g6-teb-024",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "如圖是一塊 L 形空地（單位：公尺），它的面積是多少平方公尺？",
+      "choices": [
+        "48 平方公尺",
+        "24 平方公尺",
+        "33 平方公尺",
+        "30 平方公尺"
+      ],
+      "answer": 2,
+      "explanation": "先算外圍大長方形 8×6＝48 平方公尺，再減去右上角缺口 5×3＝15 平方公尺，48－15＝33 平方公尺。常見錯誤是忘了扣掉缺口答 48，或只算下方的 8×3＝24。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_024（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 200 180\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"30,150 174,150 174,96 84,96 84,42 30,42\" fill=\"#22c55e\" fill-opacity=\"0.2\" stroke=\"currentColor\"/><text x=\"102\" y=\"167\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">8</text><text x=\"20\" y=\"99\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">6</text><text x=\"57\" y=\"37\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">3</text><text x=\"162\" y=\"127\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"end\">3</text></svg>"
+    },
+    {
+      "id": "math-g6-teb-025",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "如圖是一個圓柱形水桶，底面半徑 5 公分，高 10 公分。它的體積是多少立方公分？（圓周率用 3.14）",
+      "choices": [
+        "157 立方公分",
+        "1570 立方公分",
+        "250 立方公分",
+        "785 立方公分"
+      ],
+      "answer": 3,
+      "explanation": "圓柱體積＝底面積×高＝（5×5×3.14）×10＝78.5×10＝785 立方公分。常見錯誤是忘記乘圓周率算成 5×5×10＝250，或誤用側面積公式。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_025（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"25\" y=\"45\" width=\"90\" height=\"120\" fill=\"#3b82f6\" fill-opacity=\"0.15\" stroke=\"none\"/><path d=\"M25,165 A45,15 0 0 1 115,165\" fill=\"none\" stroke=\"currentColor\" stroke-dasharray=\"4 3\"/><line x1=\"25\" y1=\"45\" x2=\"25\" y2=\"165\" stroke=\"currentColor\"/><line x1=\"115\" y1=\"45\" x2=\"115\" y2=\"165\" stroke=\"currentColor\"/><path d=\"M25,165 A45,15 0 0 0 115,165\" fill=\"none\" stroke=\"currentColor\"/><ellipse cx=\"70\" cy=\"45\" rx=\"45\" ry=\"15\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><line x1=\"70\" y1=\"45\" x2=\"115\" y2=\"45\" stroke=\"currentColor\"/><text x=\"92\" y=\"39\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">5 公分</text><line x1=\"132\" y1=\"45\" x2=\"132\" y2=\"165\" stroke=\"currentColor\"/><line x1=\"128\" y1=\"50\" x2=\"132\" y2=\"45\" stroke=\"currentColor\"/><line x1=\"136\" y1=\"50\" x2=\"132\" y2=\"45\" stroke=\"currentColor\"/><line x1=\"128\" y1=\"160\" x2=\"132\" y2=\"165\" stroke=\"currentColor\"/><line x1=\"136\" y1=\"160\" x2=\"132\" y2=\"165\" stroke=\"currentColor\"/><text x=\"138\" y=\"110\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">10 公分</text></svg>"
+    },
+    {
+      "id": "math-g6-teb-026",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "一條緞帶長 6 公尺，做勞作用掉了全長的 3 分之 2，用掉了幾公尺？",
+      "choices": [
+        "2 公尺",
+        "3 公尺",
+        "4 公尺",
+        "9 公尺"
+      ],
+      "answer": 2,
+      "explanation": "用掉的長度＝6×3 分之 2＝3 分之 12＝4 公尺。常見錯誤是算成剩下的 2 公尺，或把 6 除以 3 分之 2 得到 9 公尺。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_026（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-027",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "蘋果 1 公斤賣 45 元，媽媽買了 2.5 公斤，要付多少元？",
+      "choices": [
+        "90 元",
+        "112.5 元",
+        "135 元",
+        "1125 元"
+      ],
+      "answer": 1,
+      "explanation": "總價＝單價×重量＝45×2.5＝112.5 元。常見錯誤是只買整數公斤算成 45×2＝90，或小數點位置擺錯得到 1125。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_027（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-028",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "3 支原子筆賣 24 元，照這個價錢買 5 支要多少元？",
+      "choices": [
+        "32 元",
+        "40 元",
+        "120 元",
+        "8 元"
+      ],
+      "answer": 1,
+      "explanation": "先求 1 支的價錢＝24÷3＝8 元，5 支＝8×5＝40 元。常見錯誤是把 24 元直接乘 5 得到 120 元，或把單價 8 元當成答案。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_028（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-029",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "小明把 5000 元存入銀行，年利率 2%，存滿一年後可以領回的本利和是多少元？",
+      "choices": [
+        "5100 元",
+        "5200 元",
+        "5002 元",
+        "6000 元"
+      ],
+      "answer": 0,
+      "explanation": "一年利息＝5000×2%＝5000×0.02＝100 元，本利和＝本金＋利息＝5000＋100＝5100 元。常見錯誤是把 2% 直接當成 2 元，得到 5002 元。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_029（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-030",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "一張地圖上 1 公分代表實際 5 公里。地圖上甲、乙兩地相距 4 公分，實際相距多少公里？",
+      "choices": [
+        "9 公里",
+        "1.25 公里",
+        "20 公里",
+        "25 公里"
+      ],
+      "answer": 2,
+      "explanation": "實際距離＝圖上距離×比例尺代表的距離＝4×5＝20 公里。常見錯誤是把 4 和 5 相加得到 9，或用除法 5÷4 得到 1.25。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_030（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-031",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "甲、乙兩地相距 210 公里。一輛車從甲地開到乙地，去程時速 70 公里，回程時速 105 公里，這趟來回的平均時速是多少公里？",
+      "choices": [
+        "87.5 公里",
+        "85 公里",
+        "88 公里",
+        "84 公里"
+      ],
+      "answer": 3,
+      "explanation": "去程 210÷70＝3 小時，回程 210÷105＝2 小時，來回共 420 公里、5 小時，平均時速＝420÷5＝84 公里。常見錯誤是把兩個時速相加除以 2，得到 87.5 公里。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_031（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g6-teb-032",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "一個數的 5 分之 3 是 18，這個數是多少？",
+      "choices": [
+        "10.8",
+        "15",
+        "54",
+        "30"
+      ],
+      "answer": 3,
+      "explanation": "設這個數為□，□×5 分之 3＝18，所以□＝18÷5 分之 3＝18×3 分之 5＝30。常見錯誤是反過來算成 18×5 分之 3＝10.8，或把 18 乘 3 得到 54。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_math_6_032（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    }
+  ]
+}

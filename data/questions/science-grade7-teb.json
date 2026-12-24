@@ -1,0 +1,587 @@
+{
+  "subject": "science",
+  "grade": 7,
+  "questions": [
+    {
+      "id": "science-g7-teb-001",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "下列何者是植物細胞有、而動物細胞沒有的構造？",
+      "choices": [
+        "粒線體",
+        "細胞壁",
+        "細胞核",
+        "細胞膜"
+      ],
+      "answer": 1,
+      "explanation": "植物細胞外層具有由纖維素構成的細胞壁，可支撐並保護細胞；動物細胞只有細胞膜而無細胞壁。常見錯誤是把動植物都有的細胞膜誤認為植物專有。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_001（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-002",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "細胞中儲存遺傳物質 DNA、負責調控細胞活動的構造是？",
+      "choices": [
+        "細胞核",
+        "液泡",
+        "核糖體",
+        "細胞質"
+      ],
+      "answer": 0,
+      "explanation": "細胞核內含染色體（DNA），是控制細胞生長與遺傳的中心。常見錯誤是把負責製造蛋白質的核糖體誤認為遺傳中心。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_002（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-003",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "植物細胞中進行光合作用的胞器是？",
+      "choices": [
+        "粒線體",
+        "液泡",
+        "葉綠體",
+        "細胞核"
+      ],
+      "answer": 2,
+      "explanation": "葉綠體含葉綠素，能吸收光能將二氧化碳與水轉換成養分。常見錯誤是把進行呼吸作用、產生能量的粒線體誤認為光合場所。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_003（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-004",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "人體對澱粉的消化最早從哪個器官開始？",
+      "choices": [
+        "胃",
+        "小腸",
+        "大腸",
+        "口腔"
+      ],
+      "answer": 3,
+      "explanation": "口腔中的唾液含澱粉酶，可將澱粉初步分解為麥芽糖。常見錯誤是以為消化都從胃開始，但胃液主要分解蛋白質而非澱粉。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_004（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-005",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "酵素（酶）的主要組成成分是？",
+      "choices": [
+        "脂質",
+        "蛋白質",
+        "醣類",
+        "維生素"
+      ],
+      "answer": 1,
+      "explanation": "酵素是具催化功能的蛋白質，能加速體內化學反應。常見錯誤是把提供能量的醣類誤認為酵素成分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_005（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-006",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "血液中紅血球的主要功能是？",
+      "choices": [
+        "運送氧氣",
+        "凝血",
+        "抵抗病菌",
+        "運送養分"
+      ],
+      "answer": 0,
+      "explanation": "紅血球含血紅素，能與氧結合並運送到全身。常見錯誤是把負責抵抗病菌的白血球或參與凝血的血小板功能誤加在紅血球上。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_006（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-007",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "人體進行氣體交換的主要場所是？",
+      "choices": [
+        "氣管",
+        "支氣管",
+        "肺泡",
+        "鼻腔"
+      ],
+      "answer": 2,
+      "explanation": "肺泡壁極薄且外圍布滿微血管，是氧氣與二氧化碳交換的地方。常見錯誤是把只作為通道的氣管誤認為交換場所。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_007（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-008",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "構成神經系統、負責傳遞訊息的基本單位是？",
+      "choices": [
+        "神經膠細胞",
+        "突觸",
+        "反射弧",
+        "神經元"
+      ],
+      "answer": 3,
+      "explanation": "神經元（神經細胞）能接收與傳導神經衝動，是神經系統的基本功能單位。常見錯誤是把神經元之間的連接處「突觸」誤當成基本單位。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_008（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-009",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "能分泌胰島素以調節血糖的器官是？",
+      "choices": [
+        "肝臟",
+        "胰臟",
+        "腎臟",
+        "甲狀腺"
+      ],
+      "answer": 1,
+      "explanation": "胰臟中的胰島（蘭氏小島）分泌胰島素，可降低血糖。常見錯誤是把儲存肝醣的肝臟誤認為胰島素的來源。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_009（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-010",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "孟德爾進行遺傳實驗時所使用的實驗材料是？",
+      "choices": [
+        "豌豆",
+        "玉米",
+        "水稻",
+        "番茄"
+      ],
+      "answer": 0,
+      "explanation": "孟德爾以豌豆為材料，因其性狀明顯、易於人工授粉，歸納出遺傳法則。常見錯誤是把後世常用的其他作物誤記為孟德爾的材料。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_010（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-011",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "基因型為 Tt 的高莖豌豆自交，後代高莖與矮莖的比例約為？",
+      "choices": [
+        "1：1",
+        "2：1",
+        "3：1",
+        "1：3"
+      ],
+      "answer": 2,
+      "explanation": "Tt 自交，子代基因型比為 TT：Tt：tt＝1：2：1，其中 TT 和 Tt 都表現高莖，只有 tt 是矮莖，所以高莖與矮莖的比例約為 3：1。常見錯誤是把基因型比 1：2：1 直接當成表現型比。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_011，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-012",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "血液循環中，負責把血液自心臟運送出去的血管是？",
+      "choices": [
+        "靜脈",
+        "微血管",
+        "淋巴管",
+        "動脈"
+      ],
+      "answer": 3,
+      "explanation": "動脈把血液由心臟送往全身，管壁厚而有彈性；靜脈則把血液送回心臟。常見錯誤是把送回心臟的靜脈方向弄反。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_012（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-013",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "能幫助脂肪乳化以利消化的膽汁，是由哪個器官製造的？",
+      "choices": [
+        "膽囊",
+        "肝臟",
+        "胰臟",
+        "胃"
+      ],
+      "answer": 1,
+      "explanation": "膽汁由肝臟製造，暫存於膽囊，可乳化脂肪以利酵素分解。常見錯誤是把僅負責儲存膽汁的膽囊誤認為製造器官。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_013（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-014",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "當手不小心碰到燙物立即縮回，這類反射動作的神經中樞通常位於？",
+      "choices": [
+        "脊髓",
+        "大腦",
+        "小腦",
+        "延腦"
+      ],
+      "answer": 0,
+      "explanation": "縮手反射屬於脊髓反射，由脊髓直接下達命令，不必先經過大腦判斷，所以反應很迅速，能減少燙傷。常見錯誤是把負責思考與感覺的大腦當成縮手反射的中樞。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_014（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-015",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "在生態系中，能利用光合作用自行製造養分的生物稱為？",
+      "choices": [
+        "消費者",
+        "分解者",
+        "生產者",
+        "寄生者"
+      ],
+      "answer": 2,
+      "explanation": "綠色植物等能自行製造養分，屬於生產者，是能量進入生態系的起點。常見錯誤是把需攝食他物的消費者，或分解遺體的分解者誤認為生產者。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_015（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-016",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "父母的基因型皆為 Aa（A 對 a 為顯性），則子代表現隱性性狀（aa）的機率為何？",
+      "choices": [
+        "0",
+        "1/2",
+        "3/4",
+        "1/4"
+      ],
+      "answer": 3,
+      "explanation": "Aa 與 Aa 交配，子代基因型比為 AA：Aa：aa＝1：2：1，其中 aa 占 1/4，所以表現隱性性狀的機率是 1/4。常見錯誤是把顯性性狀的機率 3/4 誤當成隱性的機率。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_016，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-017",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "生物分類的階層由大到小排列，「界」之下緊接的一階是？",
+      "choices": [
+        "門",
+        "綱",
+        "目",
+        "科"
+      ],
+      "answer": 0,
+      "explanation": "分類階層由大到小為界、門、綱、目、科、屬、種，故界之下為門。常見錯誤是把順序記反或跳階選到綱、目。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_017（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-018",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "以「天擇（自然選擇）」解釋生物演化的科學家是？",
+      "choices": [
+        "孟德爾",
+        "達爾文",
+        "林奈",
+        "虎克"
+      ],
+      "answer": 1,
+      "explanation": "達爾文在《物種起源》中提出天擇說，說明適者生存、環境篩選有利性狀。常見錯誤是把提出遺傳法則的孟德爾，或建立分類系統的林奈誤認為演化學說的提出者。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_018（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-019",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "在食物鏈中，能量流動的方向與特性為何？",
+      "choices": [
+        "由消費者流向生產者",
+        "在生物間雙向來回流動",
+        "由生產者流向消費者且逐級遞減",
+        "在各營養階層間循環而不減少"
+      ],
+      "answer": 2,
+      "explanation": "能量由生產者經各級消費者單向流動，且每經一階多以熱能散失，故逐級遞減。常見錯誤是把可循環的物質（如碳、氮）與不可循環、單向遞減的能量流動混淆。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_019（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-020",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "人體吸氣時，橫膈膜的變化為何？",
+      "choices": [
+        "舒張並上升",
+        "維持不動",
+        "收縮並上升",
+        "收縮並下降"
+      ],
+      "answer": 3,
+      "explanation": "吸氣時橫膈膜收縮而下降，使胸腔容積變大、肺內壓下降，外界空氣被吸入。常見錯誤是把吐氣時橫膈膜舒張上升的情形套用到吸氣。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_020（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-021",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "下圖為複式顯微鏡的構造示意圖，圖中「甲」所指的鏡頭位於旋轉盤下方、最接近載物台上的觀察物，此構造為？",
+      "choices": [
+        "目鏡",
+        "載物台",
+        "物鏡",
+        "反光鏡"
+      ],
+      "answer": 2,
+      "explanation": "圖中「甲」位於旋轉盤下方、最接近載物台上觀察物的鏡頭，是物鏡，其倍率會直接影響觀察到的放大倍率。常見錯誤是把位於鏡筒頂端、供眼睛觀看的目鏡誤認為甲。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_021（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 200 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"70\" y=\"20\" width=\"24\" height=\"26\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"72\" y=\"46\" width=\"20\" height=\"50\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"82\" cy=\"104\" r=\"12\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"76\" y=\"114\" width=\"12\" height=\"22\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"48\" y=\"140\" width=\"72\" height=\"10\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M118 48 Q140 130 118 205\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M55 210 Q100 200 145 210 L152 236 L48 236 Z\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"82\" y1=\"150\" x2=\"82\" y2=\"192\" stroke=\"currentColor\"/><ellipse cx=\"82\" cy=\"198\" rx=\"15\" ry=\"7\" fill=\"none\" stroke=\"currentColor\"/><line x1=\"88\" y1=\"125\" x2=\"150\" y2=\"125\" stroke=\"currentColor\"/><text x=\"156\" y=\"131\" font-size=\"18\" fill=\"currentColor\" stroke=\"none\">甲</text></svg>"
+    },
+    {
+      "id": "science-g7-teb-022",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "使用顯微鏡觀察時，若目鏡為 10 倍、物鏡為 4 倍，則此時的總放大倍率為？",
+      "choices": [
+        "14 倍",
+        "4 倍",
+        "400 倍",
+        "40 倍"
+      ],
+      "answer": 3,
+      "explanation": "顯微鏡的總放大倍率＝目鏡倍率×物鏡倍率，所以 10×4＝40 倍。常見錯誤是把兩者相加得到 14 倍，或只看物鏡就回答 4 倍。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_022（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-023",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "關於「擴散作用」的敘述，下列何者正確？",
+      "choices": [
+        "物質由低濃度往高濃度移動，且需消耗能量",
+        "物質由高濃度往低濃度移動，且不需消耗能量",
+        "只有水分子才能進行的移動現象",
+        "物質分子完全靜止不動的平衡狀態"
+      ],
+      "answer": 1,
+      "explanation": "擴散是物質由濃度高處往濃度低處移動的現象，不需消耗細胞的能量；水分子通過選擇性通透的膜（如細胞膜）的擴散，則特別稱為滲透作用。常見錯誤是和需要消耗能量的主動運輸混淆。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_023（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-024",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "下圖為某綠色植物在固定溫度下，光合作用速率與光照強度的關係圖。由圖判斷，光照強度增加到約多少（單位：千勒克斯）以後，光合作用速率不再明顯增加？",
+      "choices": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "由圖可知，光合作用速率隨光照增強而上升，但光照強度到達約 4 之後曲線趨於水平，速率不再明顯增加，表示已達飽和，受到其他因素限制。常見錯誤是以為光照越強，速率就會一直增加。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_024（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40\" y1=\"150\" x2=\"228\" y2=\"150\" stroke=\"currentColor\"/><line x1=\"40\" y1=\"150\" x2=\"40\" y2=\"22\" stroke=\"currentColor\"/><line x1=\"85\" y1=\"150\" x2=\"85\" y2=\"146\" stroke=\"currentColor\"/><line x1=\"130\" y1=\"150\" x2=\"130\" y2=\"146\" stroke=\"currentColor\"/><line x1=\"175\" y1=\"150\" x2=\"175\" y2=\"146\" stroke=\"currentColor\"/><line x1=\"220\" y1=\"150\" x2=\"220\" y2=\"146\" stroke=\"currentColor\"/><text x=\"37\" y=\"164\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">0</text><text x=\"82\" y=\"164\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"127\" y=\"164\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"172\" y=\"164\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">6</text><text x=\"217\" y=\"164\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">8</text><polyline points=\"40,148 62,122 85,94 107,66 130,46 175,43 220,42\" fill=\"none\" stroke=\"#22c55e\"/><text x=\"118\" y=\"177\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">光照強度</text><text x=\"44\" y=\"18\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">光合作用速率</text></svg>"
+    },
+    {
+      "id": "science-g7-teb-025",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "關於植物體內運輸構造與功能的敘述，下列何者正確？",
+      "choices": [
+        "木質部主要負責由上往下運送有機養分",
+        "韌皮部主要運送根部所吸收的水分",
+        "木質部運送水分與無機鹽，方向由根往莖葉",
+        "韌皮部僅分布於根部，莖內並沒有"
+      ],
+      "answer": 2,
+      "explanation": "木質部（導管）負責把根部吸收的水分與無機鹽由根往莖葉運送；韌皮部（篩管）則運送葉片光合作用製造的有機養分。常見錯誤是把兩者所運送的物質或運送方向弄反。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_025（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-026",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "下圖為某草原上甲、乙、丙、丁四種動物的個體數調查長條圖。由圖判斷，乙的個體數約為丁的幾倍？",
+      "choices": [
+        "2 倍",
+        "4 倍",
+        "1.5 倍",
+        "3 倍"
+      ],
+      "answer": 3,
+      "explanation": "由長條圖讀出乙約為 90、丁約為 30，兩者相除得 90÷30＝3，故乙約為丁的 3 倍。常見錯誤是只看柱高差（90−30＝60）就作答，混淆了「相差」與「倍數」的意義。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_026（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40\" y1=\"150\" x2=\"225\" y2=\"150\" stroke=\"currentColor\"/><line x1=\"40\" y1=\"150\" x2=\"40\" y2=\"30\" stroke=\"currentColor\"/><line x1=\"37\" y1=\"114\" x2=\"40\" y2=\"114\" stroke=\"currentColor\"/><line x1=\"37\" y1=\"78\" x2=\"40\" y2=\"78\" stroke=\"currentColor\"/><line x1=\"37\" y1=\"42\" x2=\"40\" y2=\"42\" stroke=\"currentColor\"/><text x=\"24\" y=\"154\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">0</text><text x=\"16\" y=\"118\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">30</text><text x=\"16\" y=\"82\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">60</text><text x=\"16\" y=\"46\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">90</text><rect x=\"55\" y=\"78\" width=\"26\" height=\"72\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><rect x=\"100\" y=\"42\" width=\"26\" height=\"108\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><rect x=\"145\" y=\"96\" width=\"26\" height=\"54\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><rect x=\"190\" y=\"114\" width=\"26\" height=\"36\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><text x=\"63\" y=\"165\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">甲</text><text x=\"108\" y=\"165\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">乙</text><text x=\"153\" y=\"165\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">丙</text><text x=\"198\" y=\"165\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">丁</text></svg>"
+    },
+    {
+      "id": "science-g7-teb-027",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "植物體內的水分，主要以水蒸氣的形式經由葉片的哪個構造散失到大氣中（即蒸散作用）？",
+      "choices": [
+        "氣孔",
+        "葉綠體",
+        "篩管",
+        "導管"
+      ],
+      "answer": 0,
+      "explanation": "水分在葉肉細胞蒸發後，主要經由葉表皮上的氣孔散失到大氣，此過程稱為蒸散作用。常見錯誤是把運輸水分的導管或運輸養分的篩管誤認為水分散失的出口。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_027（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-028",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "下圖為某班 40 位學生血型分布的圓餅圖。由圖判斷，全班 O 型的學生共有幾人？",
+      "choices": [
+        "10 人",
+        "20 人",
+        "15 人",
+        "25 人"
+      ],
+      "answer": 1,
+      "explanation": "由圓餅圖可知 O 型佔全班的一半（50%），全班 40 人，故 O 型人數＝40×50%＝20 人。常見錯誤是只看比例卻忘了乘以總人數，或把 25% 的 A 型人數（10 人）誤填為答案。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_028（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 260 180\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M95,95 L163,95 A68,68 0 0 1 27,95 Z\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><path d=\"M95,95 L27,95 A68,68 0 0 1 95,27 Z\" fill=\"#ef4444\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><path d=\"M95,95 L95,27 A68,68 0 0 1 150,55 Z\" fill=\"#22c55e\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><path d=\"M95,95 L150,55 A68,68 0 0 1 163,95 Z\" fill=\"#f59e0b\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"90\" y=\"128\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">O</text><text x=\"66\" y=\"74\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"104\" y=\"66\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">B</text><rect x=\"186\" y=\"52\" width=\"12\" height=\"12\" fill=\"#3b82f6\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><text x=\"202\" y=\"62\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">O 50%</text><rect x=\"186\" y=\"77\" width=\"12\" height=\"12\" fill=\"#ef4444\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><text x=\"202\" y=\"87\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">A 25%</text><rect x=\"186\" y=\"102\" width=\"12\" height=\"12\" fill=\"#22c55e\" fill-opacity=\"0.25\" stroke=\"currentColor\"/><text x=\"202\" y=\"112\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">B 15%</text><rect x=\"186\" y=\"127\" width=\"12\" height=\"12\" fill=\"#f59e0b\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"202\" y=\"137\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">AB 10%</text></svg>"
+    },
+    {
+      "id": "science-g7-teb-029",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "下圖為某草原生態系的食物網（箭頭代表能量流動的方向）。若青蛙的數量因疾病而大量減少，短期內圖中蝗蟲的數量最可能如何變化？",
+      "choices": [
+        "增加，因為被捕食的壓力減少",
+        "減少，因為食物來源變少",
+        "不變，因為與青蛙無關",
+        "減少，因為天敵大量增多"
+      ],
+      "answer": 0,
+      "explanation": "由圖可知青蛙以蝗蟲為食，是蝗蟲在此食物網中的主要天敵；當青蛙大量減少，蝗蟲被捕食的壓力降低，短期內數量會增加。常見錯誤是誤以為食物網中一種生物減少與其他生物無關，忽略了捕食關係的連動影響。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_029（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\" stroke=\"none\"/></marker></defs><line x1=\"45\" y1=\"140\" x2=\"45\" y2=\"104\" stroke=\"currentColor\" marker-end=\"url(#ah)\"/><line x1=\"56\" y1=\"144\" x2=\"104\" y2=\"63\" stroke=\"currentColor\" marker-end=\"url(#ah)\"/><line x1=\"58\" y1=\"98\" x2=\"99\" y2=\"114\" stroke=\"currentColor\" marker-end=\"url(#ah)\"/><line x1=\"133\" y1=\"120\" x2=\"164\" y2=\"120\" stroke=\"currentColor\" marker-end=\"url(#ah)\"/><line x1=\"130\" y1=\"52\" x2=\"185\" y2=\"50\" stroke=\"currentColor\" marker-end=\"url(#ah)\"/><line x1=\"185\" y1=\"112\" x2=\"200\" y2=\"60\" stroke=\"currentColor\" marker-end=\"url(#ah)\"/><text x=\"33\" y=\"163\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">草</text><text x=\"20\" y=\"99\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">蝗蟲</text><text x=\"103\" y=\"124\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">青蛙</text><text x=\"103\" y=\"52\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">兔</text><text x=\"168\" y=\"124\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">蛇</text><text x=\"192\" y=\"46\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">鷹</text></svg>"
+    },
+    {
+      "id": "science-g7-teb-030",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "人類的體細胞含有 46 條染色體，經減數分裂所形成的精子或卵子，其染色體數目為？",
+      "choices": [
+        "23 條",
+        "46 條",
+        "92 條",
+        "22 條"
+      ],
+      "answer": 0,
+      "explanation": "生殖細胞經減數分裂後染色體數目減半，故人類精子或卵子各含 23 條，受精後恢復成 46 條。常見錯誤是誤以為生殖細胞與體細胞染色體數相同（46 條），或誤算成加倍的 92 條。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_030（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-031",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "依林奈所提出的二名法，每一種生物的學名是由哪兩部分組合而成？",
+      "choices": [
+        "界名與門名",
+        "綱名與目名",
+        "科名與屬名",
+        "屬名與種小名"
+      ],
+      "answer": 3,
+      "explanation": "林奈的二名法規定學名由「屬名＋種小名」兩部分組成，且屬名字首須大寫。常見錯誤是把分類階層中的界、門、綱、科等名稱誤認為學名的組成部分。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_031（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "science-g7-teb-032",
+      "unitId": "science-7-mixed",
+      "type": "choice",
+      "prompt": "在同一地區、同一種生物所組成的群體稱為「族群」；那麼在同一環境中，所有不同族群共同組成的整體稱為？",
+      "choices": [
+        "個體",
+        "群集",
+        "生態系",
+        "生物圈"
+      ],
+      "answer": 1,
+      "explanation": "同一地區同種生物構成族群，而在同一環境中所有不同族群共同組成的整體稱為群集（群落）。常見錯誤是把還要再加上非生物環境後才構成的「生態系」誤當成群集。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_biology_7_032（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    }
+  ]
+}

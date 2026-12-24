@@ -1,0 +1,546 @@
+{
+  "subject": "chinese",
+  "grade": 6,
+  "questions": [
+    {
+      "id": "chinese-g6-teb-001",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "成語「參差不齊」的「參差」，注音是下列哪一個？",
+      "choices": [
+        "ㄕㄣ ㄔㄚ",
+        "ㄘㄢ ㄔㄞ",
+        "ㄘㄣ ㄘ",
+        "ㄕㄣ ㄘ"
+      ],
+      "answer": 2,
+      "explanation": "「參差不齊」形容高低長短不一致，「參差」要讀作ㄘㄣ ㄘ。「參」「差」都是多音字，很多人誤讀成ㄘㄢ ㄔㄚ，這是常考的破音字題目。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_001（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-002",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "「床前明月光，疑是地上霜。」這首詩的作者是誰？",
+      "choices": [
+        "李白",
+        "杜甫",
+        "王維",
+        "白居易"
+      ],
+      "answer": 0,
+      "explanation": "這兩句出自唐代詩人李白的〈靜夜思〉，描寫遊子夜裡看見月光而思念故鄉。李白是唐代著名詩人，被後人稱為「詩仙」，杜甫則被稱為「詩聖」，兩人不要混淆。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_002（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-003",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "成語「臥薪嘗膽」的主角是下列哪一位歷史人物？",
+      "choices": [
+        "劉備",
+        "項羽",
+        "孔子",
+        "句踐"
+      ],
+      "answer": 3,
+      "explanation": "「臥薪嘗膽」是說越王句踐戰敗後，睡在柴薪上、品嘗苦膽，提醒自己不忘恥辱，最後終於復國，比喻刻苦自勵、發憤圖強。作答時要把成語和它的歷史故事、人物連結起來記憶。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_003（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-004",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "「再接再ㄌㄧˋ」的正確寫法是下列哪一個？",
+      "choices": [
+        "再接再勵",
+        "再接再厲",
+        "再接再礪",
+        "再接再力"
+      ],
+      "answer": 1,
+      "explanation": "正確寫法是「再接再厲」，「厲」是磨利的意思，原指公雞相鬥前再磨利嘴喙，比喻繼續努力。很多人誤寫成「再接再勵」，這是字形題的常見陷阱。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_004（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-005",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "一篇文章的「主旨」指的是什麼？",
+      "choices": [
+        "文章的中心思想",
+        "文章的總字數",
+        "文章使用的標點",
+        "文章分成幾段"
+      ],
+      "answer": 0,
+      "explanation": "主旨是作者想透過文章傳達的中心思想，是全文最重要的觀念。找主旨時要綜觀全文，特別留意開頭與結尾的關鍵句，而不是只看其中一段的細節。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_005（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-006",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "古詩中的「絕句」，每一首共有幾句？",
+      "choices": [
+        "兩句",
+        "六句",
+        "四句",
+        "八句"
+      ],
+      "answer": 2,
+      "explanation": "絕句每首四句，依每句字數分為五言絕句和七言絕句，例如〈靜夜思〉就是五言絕句。每首八句的稱為律詩，兩種詩體的句數不同，要分清楚。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_006（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-007",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "成語「守口如瓶」用來形容什麼樣的人？",
+      "choices": [
+        "酒量很好的人",
+        "嘴巴長得小巧的人",
+        "話很多停不下來的人",
+        "說話謹慎、能保守祕密的人"
+      ],
+      "answer": 3,
+      "explanation": "「守口如瓶」是說嘴巴像塞緊的瓶口一樣，形容說話謹慎、能保守祕密。這個成語是比喻用法，不能照字面解釋成嘴巴小或會喝酒。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_007（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-008",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "成語「一暴十寒」的「暴」，注音是下列哪一個？",
+      "choices": [
+        "ㄅㄠˋ",
+        "ㄆㄨˋ",
+        "ㄅㄛˊ",
+        "ㄆㄠˋ"
+      ],
+      "answer": 1,
+      "explanation": "「一暴十寒」的「暴」通「曝」，是曝曬的意思，要讀作ㄆㄨˋ，整句比喻做事沒有恆心，勤奮少、懈怠多。「暴」在「暴風雨」中才讀ㄅㄠˋ，是常見的破音字考點。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_008（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-009",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "文章開頭引用名言佳句，主要的作用是什麼？",
+      "choices": [
+        "引起讀者興趣並帶出主題",
+        "增加文章的字數",
+        "炫耀作者的學問",
+        "讓文章看起來比較長"
+      ],
+      "answer": 0,
+      "explanation": "開頭引用名言可以吸引讀者注意，並自然帶出文章的主題，是常見的寫作手法，稱為「引用法」。引用要和主題相關才有效果，單純堆砌名言反而會離題。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_009（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-010",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "下列哪一個句子的成語使用正確？",
+      "choices": [
+        "他罄竹難書的善行令人敬佩。",
+        "這場比賽一面倒，真是勢均力敵。",
+        "兩隊實力相當，比賽勢均力敵，十分精彩。",
+        "他樂不思蜀地趕回故鄉探親。"
+      ],
+      "answer": 2,
+      "explanation": "「勢均力敵」形容雙方實力相當，和「一面倒」正好矛盾，用在實力相當的比賽才恰當。「罄竹難書」形容罪狀多得寫不完，不能形容善行；「樂不思蜀」是快樂得不想回去，和「趕回故鄉」不合。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_010（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-011",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "「春眠不覺曉，處處聞啼鳥。」的下兩句是什麼？",
+      "choices": [
+        "舉頭望明月，低頭思故鄉。",
+        "白日依山盡，黃河入海流。",
+        "誰知盤中飧，粒粒皆辛苦。",
+        "夜來風雨聲，花落知多少。"
+      ],
+      "answer": 3,
+      "explanation": "這首詩是唐代孟浩然的〈春曉〉，全詩為「春眠不覺曉，處處聞啼鳥。夜來風雨聲，花落知多少。」其他選項分別出自〈靜夜思〉、〈登鸛雀樓〉和〈憫農詩〉，背誦古詩時要整首記熟，不要張冠李戴。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_011（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-012",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "下列哪一個詞語的用字完全正確？",
+      "choices": [
+        "川流不息",
+        "穿流不息",
+        "一股作氣",
+        "迫不急待"
+      ],
+      "answer": 0,
+      "explanation": "「川流不息」的「川」指河流，形容人車像河水一樣連續不斷，用字正確。「一鼓作氣」的「鼓」是擊鼓，「迫不及待」的「及」是來得及，這兩個常被誤寫成「股」和「急」，要特別留意。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_012（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-013",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "小威在網路上看到「吃某種食物就能治百病」的訊息，他最應該採取什麼做法？",
+      "choices": [
+        "馬上分享給所有親友",
+        "先查證訊息的來源和可信度",
+        "立刻照著訊息去做",
+        "從此不再相信任何資訊"
+      ],
+      "answer": 1,
+      "explanation": "面對來路不明的網路訊息，應該先查證來源是否可靠、有沒有科學根據，這是重要的媒體識讀素養。未經查證就轉傳可能散播錯誤訊息，完全不信任何資訊也太極端，都不是好做法。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_013（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-014",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "「他花了很多時間，終於說服大家接受這個計畫。」句中「說服」的「說」，注音是下列哪一個？",
+      "choices": [
+        "ㄕㄨㄛ",
+        "ㄩㄝˋ",
+        "ㄕㄨㄟˋ",
+        "ㄕㄨㄛˋ"
+      ],
+      "answer": 2,
+      "explanation": "「說服」的「說」讀作ㄕㄨㄟˋ，是用話語勸使別人聽從的意思，如「遊說」也讀此音。一般說話的「說」才讀ㄕㄨㄛ，這是國小高年級常考的破音字。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_014（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-015",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "成語「篳路藍縷」的意思是什麼？",
+      "choices": [
+        "道路年久失修很破爛",
+        "衣服穿得破破爛爛",
+        "藍色的道路很少見",
+        "形容創業的過程非常艱辛"
+      ],
+      "answer": 3,
+      "explanation": "「篳路藍縷」原指駕著柴車、穿著破衣去開闢山林，形容創業的艱苦，常用在描述先人開墾或事業草創的階段。這個成語不能照字面解釋成道路或衣服的樣子，要記住它的比喻義。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_015（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-016",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "古詩中的「律詩」，每一首共有幾句？",
+      "choices": [
+        "四句",
+        "八句",
+        "十句",
+        "十二句"
+      ],
+      "answer": 1,
+      "explanation": "律詩每首八句，兩句為一聯，共四聯，中間兩聯講究對仗。絕句則是四句，兩種詩體常一起出現在考題中，記住「絕四律八」就不會弄錯。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_016（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-017",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "下列哪一個選項的讀音完全正確？",
+      "choices": [
+        "「破綻」的「綻」讀作ㄓㄢˋ",
+        "「憧憬」的「憧」讀作ㄊㄨㄥˊ",
+        "「莘莘學子」的「莘」讀作ㄒㄧㄣ",
+        "「造詣」的「詣」讀作ㄓˇ"
+      ],
+      "answer": 0,
+      "explanation": "「破綻」的「綻」讀作ㄓㄢˋ，指衣縫裂開，比喻說話做事的漏洞，讀音正確。「憧」應讀ㄔㄨㄥ、「莘」應讀ㄕㄣ、「詣」應讀ㄧˋ，這三個都是容易受字形影響而誤讀的字。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_017（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-018",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "記敘文寫作中的「倒敘法」是指什麼？",
+      "choices": [
+        "完全按照時間順序來寫",
+        "只寫故事的結局",
+        "一邊敘述一邊發表評論",
+        "先寫結果或後來的事，再回頭敘述經過"
+      ],
+      "answer": 3,
+      "explanation": "倒敘法是先寫出事情的結果或最精彩的片段，再回頭交代事情的經過，可以製造懸念、吸引讀者。按時間先後寫的是「順敘法」，兩種手法的差別在敘述的起點不同。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_018（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-019",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "「石虎是台灣珍貴的野生動物，因為棲地不斷被開發，數量急速減少。近年來許多團體推動友善農作，希望讓農民的生計與石虎的生存能夠共存。」這段文章的主旨是什麼？",
+      "choices": [
+        "石虎長得很像家貓",
+        "保育石虎需要在人類生活與自然之間找到共存的方法",
+        "農民都不喜歡石虎",
+        "台灣的石虎數量非常多"
+      ],
+      "answer": 1,
+      "explanation": "文章先說明石虎因棲地開發而減少，再提出友善農作讓農民與石虎「共存」的做法，主旨是保育需要兼顧人類生活與自然。「數量非常多」與文意相反，其他選項文中都沒有提到，不能選。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_019（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-020",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "「誰知盤中飧，粒粒皆辛苦。」這兩句詩提醒我們什麼？",
+      "choices": [
+        "吃飯要吃得又多又快",
+        "農夫很辛苦，但不需要我們幫忙",
+        "要珍惜食物，感謝農人的辛勞",
+        "吃完飯要把盤子洗乾淨"
+      ],
+      "answer": 2,
+      "explanation": "這兩句出自〈憫農詩〉，意思是碗中的每一粒飯，都是農人辛苦耕種得來的，提醒我們珍惜食物、感謝農人。讀詩句要體會它背後的道理，不能只照字面理解成吃飯或洗盤子的事。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_020（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-021",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "「春天邁著輕快的腳步走來了。」這個句子使用了下列哪一種修辭法？",
+      "choices": [
+        "擬人",
+        "誇飾",
+        "設問",
+        "映襯"
+      ],
+      "answer": 0,
+      "explanation": "句子把「春天」當作人一樣，會「邁著腳步走來」，這是把事物人格化的擬人法。誇飾是刻意誇大，設問是明知故問，映襯是正反並舉，三者都和本句不符。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_021（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-022",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "下列詞語中的量詞使用，哪一個是正確的？",
+      "choices": [
+        "一「條」書",
+        "一「首」歌曲",
+        "一「棵」老師",
+        "一「間」鉛筆"
+      ],
+      "answer": 1,
+      "explanation": "歌曲的量詞是「首」，所以「一首歌曲」正確。書的量詞應是「本」、老師應用「位」、鉛筆應用「枝」，其餘三個都搭配了錯誤的量詞。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_022（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-023",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "「想」這個字的部首是下列哪一個？",
+      "choices": [
+        "木",
+        "目",
+        "心",
+        "相"
+      ],
+      "answer": 2,
+      "explanation": "「想」和心裡的念頭、思念有關，部首是下方的「心」。上半的「相」只是表示讀音的聲符，並不是部首，查字典時要找對部首才查得到這個字。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_023（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-024",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "「慷慨」的相反詞是下列哪一個？",
+      "choices": [
+        "大方",
+        "熱情",
+        "勇敢",
+        "吝嗇"
+      ],
+      "answer": 3,
+      "explanation": "「慷慨」指待人大方、不吝惜錢財，相反詞是形容小氣的「吝嗇」。「大方」是慷慨的相似詞，「熱情」和「勇敢」則與是否小氣無關，都不是相反詞。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_024（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-025",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "下列句子中，哪一句的標點符號使用完全正確？",
+      "choices": [
+        "媽媽問我：「你今天在學校過得好嗎？」",
+        "媽媽問我：「你今天在學校過得好嗎。」",
+        "媽媽問我，你今天在學校過得好嗎？",
+        "「媽媽問我，你今天在學校過得好嗎？」"
+      ],
+      "answer": 0,
+      "explanation": "直接引用別人說的話，要用冒號帶出，再用引號框住；說的話是疑問句，句末就要用問號。少了冒號和引號、問句誤用句號，或把「媽媽問我」也放進引號裡，都不正確。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_025（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-026",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "「日」「月」「山」「水」這些字，都是依照物體的形狀描繪出來的，屬於六書中的哪一種造字方法？",
+      "choices": [
+        "形聲",
+        "象形",
+        "會意",
+        "指事"
+      ],
+      "answer": 1,
+      "explanation": "「日、月、山、水」都是描摹實物外形造出來的字，屬於六書中的「象形」。指事是用抽象符號表示意義，會意是合併兩個以上的字表達新意，形聲則是形符加上聲符。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_026（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-027",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "形容一個人做事有始有終、堅持到底，可以用下列哪一個成語？",
+      "choices": [
+        "虎頭蛇尾",
+        "半途而廢",
+        "貫徹始終",
+        "見異思遷"
+      ],
+      "answer": 2,
+      "explanation": "「貫徹始終」指從開頭到結束都堅持完成，正好形容做事有始有終。「虎頭蛇尾」和「半途而廢」都是中途鬆懈或放棄，「見異思遷」是意志不堅，三者意思正好相反。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_027（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-028",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "「欲窮千里目，更上一層樓。」這兩句詩主要告訴我們什麼道理？",
+      "choices": [
+        "登樓看風景其實很危險",
+        "樓層越高就會越涼快",
+        "看得越遠就越容易迷路",
+        "想要開闊眼界、追求更高的目標，就要不斷努力提升自己"
+      ],
+      "answer": 3,
+      "explanation": "這兩句出自王之渙〈登鸛雀樓〉，字面是想看得更遠就要再登高一層，引申為想擁有更寬廣的眼界、達到更高的目標，就必須不斷精進自己。其他選項只停留在字面，沒有掌握詩句的比喻義。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_028（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-029",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "下列「　」中的「為」字，讀音和其他三個不同的是哪一個？",
+      "choices": [
+        "「為」民服務",
+        "「為」國爭光",
+        "「為」了理想",
+        "行「為」端正"
+      ],
+      "answer": 3,
+      "explanation": "「行為」的「為」是作為、行動的意思，讀作ㄨㄟˊ；其餘「為民服務、為國爭光、為了理想」的「為」都是「替、因為」的意思，讀作ㄨㄟˋ。判斷破音字要依它在句中的意思，不能只看字形。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_029（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g6-teb-030",
+      "unitId": "chinese-6-mixed",
+      "type": "choice",
+      "prompt": "「問渠那得清如許？為有源頭活水來。」上句先發問，下句立刻自己回答，這種修辭法叫做什麼？",
+      "choices": [
+        "設問",
+        "排比",
+        "對偶",
+        "誇飾"
+      ],
+      "answer": 0,
+      "explanation": "先提出問題，接著自己說出答案，這種一問一答的手法叫做「設問」，能引起讀者的注意與思考。排比是連用結構相同的句子，對偶是字數相等、詞性相對的兩句，誇飾則是誇大形容，都與本題不符。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_6_030，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    }
+  ]
+}

@@ -1,0 +1,587 @@
+{
+  "subject": "math",
+  "grade": 7,
+  "questions": [
+    {
+      "id": "math-g7-teb-001",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "計算 (−3)+(−5) 的值為何？",
+      "choices": [
+        "−8",
+        "−2",
+        "8",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "同號相加時，取相同的符號並將絕對值相加，3+5=8，兩數皆為負，故結果為 −8。常見錯誤是把兩個負數相加當成減法而得到 −2。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_001，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-002",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "|−7| 的值為何？",
+      "choices": [
+        "−7",
+        "0",
+        "7",
+        "14"
+      ],
+      "answer": 2,
+      "explanation": "絕對值表示數線上該數到原點的距離，距離不會是負的，故 |−7|=7。常見錯誤是誤以為絕對值會保留負號而寫成 −7。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_002，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-003",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "計算 (−2)×(−6) 的值為何？",
+      "choices": [
+        "−12",
+        "12",
+        "8",
+        "−8"
+      ],
+      "answer": 1,
+      "explanation": "兩負數相乘，負負得正，2×6=12，故結果為 12。常見錯誤是把乘法誤算成加法而得到 −8，或忘記負負得正而寫成 −12。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_003，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-004",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "計算 (−4)+9 的值為何？",
+      "choices": [
+        "−5",
+        "13",
+        "−13",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "異號相加時，取絕對值較大者的符號，並將較大絕對值減去較小絕對值，9−4=5，9 為正，故結果為 5。常見錯誤是把兩絕對值相加成 13。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_004，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-005",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "計算 3²×3³ 的值為何？",
+      "choices": [
+        "243",
+        "729",
+        "81",
+        "216"
+      ],
+      "answer": 0,
+      "explanation": "同底數相乘，指數相加，3²×3³=3⁵=243。常見錯誤是把指數相乘得到 3⁶=729。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_005，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-006",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "解方程式 x+5=12，x 的值為何？",
+      "choices": [
+        "17",
+        "7",
+        "−7",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "移項時將 +5 移到等號右邊變成 −5，x=12−5=7。常見錯誤是把 5 加到右邊得到 17。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_006，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-007",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "比例式 2:3=x:12，x 的值為何？",
+      "choices": [
+        "18",
+        "6",
+        "8",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "由比例式外項乘積等於內項乘積，3x=2×12=24，故 x=8。常見錯誤是把對應關係弄反，算成 3×12÷2=18。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_007，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-008",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "計算 (−2)³ 的值為何？",
+      "choices": [
+        "8",
+        "6",
+        "−6",
+        "−8"
+      ],
+      "answer": 3,
+      "explanation": "(−2)³=(−2)×(−2)×(−2)=4×(−2)=−8，負數的奇數次方仍為負數。常見錯誤是把 −2 乘以指數 3 算成 −6，或忽略負號得到 8。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_008，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-009",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "計算 2/3 + 1/6 的值為何？",
+      "choices": [
+        "5/6",
+        "3/9",
+        "1/2",
+        "3/6"
+      ],
+      "answer": 0,
+      "explanation": "先通分，2/3=4/6，故 4/6 + 1/6 = 5/6。常見錯誤是分子、分母各自相加得到 3/9。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_009，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-010",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "解方程式 2x−3=11，x 的值為何？",
+      "choices": [
+        "4",
+        "7",
+        "14",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "先將 −3 移項得 2x=11+3=14，再兩邊同除以 2 得 x=7。常見錯誤是忘記除以 2 而直接寫 x=14。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_010，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-011",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "解方程式 3(x−2)=9，x 的值為何？",
+      "choices": [
+        "9",
+        "3",
+        "5",
+        "11"
+      ],
+      "answer": 2,
+      "explanation": "兩邊同除以 3 得 x−2=3，再移項得 x=5。常見錯誤是只把 9 除以 3，卻忘了處理括號內的 −2，得到 x=3。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_011，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-012",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "計算 2⁴÷2² 的值為何？",
+      "choices": [
+        "2",
+        "8",
+        "16",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "同底數相除，指數相減，2⁴÷2²=2²=4。常見錯誤是算出指數 2 就當成答案，或只算 2⁴=16，忘了除以 2²。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_012，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-013",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "在直角坐標平面上，點 A(−3, 2) 位於第幾象限？",
+      "choices": [
+        "第一象限",
+        "第二象限",
+        "第三象限",
+        "第四象限"
+      ],
+      "answer": 1,
+      "explanation": "x 坐標為負、y 坐標為正的點落在第二象限（左上方）。常見錯誤是看到負的 x 坐標就誤判為第三象限。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_013，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-014",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "解聯立方程式「x+y=5，x−y=1」，x 的值為何？",
+      "choices": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "兩式相加消去 y，得 2x=6，故 x=3，再代回得 y=2。常見錯誤是把求出的 y 值 2 當成 x 的答案。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_014，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-015",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "某數的 3 倍再加上 7 等於 25，則這個數為何？",
+      "choices": [
+        "9",
+        "4",
+        "6",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "設此數為 x，列式 3x+7=25，移項得 3x=18，故 x=6。常見錯誤是先把 25 除以 3 再處理 7，導致順序錯誤。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_015，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-016",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "買 3 支筆和 2 本簿共 130 元，買 2 支筆和 3 本簿共 120 元，則一支筆多少元？",
+      "choices": [
+        "20",
+        "25",
+        "35",
+        "30"
+      ],
+      "answer": 3,
+      "explanation": "設筆 p 元、簿 b 元，3p+2b=130、2p+3b=120。前式乘 3、後式乘 2，相減得 5p=150，故 p=30。常見錯誤是把簿子的單價 20 元當成筆的價錢。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_016，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-017",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "方程式 |x−3|=5 的兩解之和為何？",
+      "choices": [
+        "6",
+        "2",
+        "−2",
+        "10"
+      ],
+      "answer": 0,
+      "explanation": "由絕對值定義，x−3=5 得 x=8，或 x−3=−5 得 x=−2，兩解之和為 8+(−2)=6。常見錯誤是只取一個解 x=8 而漏掉負的情形。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_017，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-018",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "某地圖比例尺為 1:50000，圖上量得兩地相距 4 公分，則實際距離為多少公尺？",
+      "choices": [
+        "200 公尺",
+        "2000 公尺",
+        "20000 公尺",
+        "2 公尺"
+      ],
+      "answer": 1,
+      "explanation": "實際距離為 4×50000=200000 公分，1 公尺=100 公分，200000÷100=2000 公尺。常見錯誤是公分換算成公尺時少除或多除了 10，得到 20000 或 200 公尺。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_018，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-019",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "計算 (2⁵×2³)/2⁴ 的值為何？",
+      "choices": [
+        "8",
+        "32",
+        "16",
+        "64"
+      ],
+      "answer": 2,
+      "explanation": "分子同底數相乘，2⁵×2³=2⁸，再除以 2⁴ 得 2⁴=16。常見錯誤是指數相減時算錯，例如誤寫成 2⁵=32 或 2³=8。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_019，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-020",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "在坐標平面上，點 P(2, −3) 與點 Q(2, 4) 之間的距離為何？",
+      "choices": [
+        "1",
+        "5",
+        "3",
+        "7"
+      ],
+      "answer": 3,
+      "explanation": "兩點的 x 坐標相同，連線為鉛直線段，距離為 y 坐標差的絕對值 |4−(−3)|=7。常見錯誤是忽略負號，算成 4−3=1。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_020，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-021",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "如圖，坐標平面上點 P 的坐標為何？",
+      "choices": [
+        "(−2, 3)",
+        "(3, −2)",
+        "(2, 3)",
+        "(−3, 2)"
+      ],
+      "answer": 0,
+      "explanation": "先看 x 坐標再看 y 坐標。P 在 y 軸左方 2 單位、x 軸上方 3 單位，故坐標為 (−2, 3)。常見錯誤是把順序寫反成 (3, −2)，或漏掉負號。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_021，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"currentColor\" stroke-opacity=\"0.18\" stroke-width=\"1\"><line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"180\"/><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"180\"/><line x1=\"80\" y1=\"20\" x2=\"80\" y2=\"180\"/><line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"180\"/><line x1=\"140\" y1=\"20\" x2=\"140\" y2=\"180\"/><line x1=\"160\" y1=\"20\" x2=\"160\" y2=\"180\"/><line x1=\"20\" y1=\"40\" x2=\"180\" y2=\"40\"/><line x1=\"20\" y1=\"60\" x2=\"180\" y2=\"60\"/><line x1=\"20\" y1=\"80\" x2=\"180\" y2=\"80\"/><line x1=\"20\" y1=\"120\" x2=\"180\" y2=\"120\"/><line x1=\"20\" y1=\"140\" x2=\"180\" y2=\"140\"/><line x1=\"20\" y1=\"160\" x2=\"180\" y2=\"160\"/></g><g stroke=\"currentColor\" stroke-width=\"1.5\"><line x1=\"18\" y1=\"100\" x2=\"184\" y2=\"100\"/><line x1=\"100\" y1=\"182\" x2=\"100\" y2=\"16\"/></g><g fill=\"currentColor\" stroke=\"none\" font-size=\"12\"><text x=\"185\" y=\"104\">x</text><text x=\"104\" y=\"24\">y</text><text x=\"103\" y=\"114\">O</text><text x=\"52\" y=\"115\">-2</text><text x=\"86\" y=\"45\">3</text></g><circle cx=\"60\" cy=\"40\" r=\"4\" fill=\"#3b82f6\"/><text x=\"66\" y=\"37\" fill=\"currentColor\" stroke=\"none\" font-size=\"13\">P</text></svg>"
+    },
+    {
+      "id": "math-g7-teb-022",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "如圖，數線上 A、B 兩點的位置如圖所示，則線段 AB 的中點所表示的數為何？",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "由圖讀出 A 為 −3、B 為 5，中點為兩數的平均，(−3+5)/2=1。常見錯誤是算出兩點距離 5−(−3)=8 後，取一半 4 誤當成中點。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_022，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 250 130\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"><line x1=\"10\" y1=\"65\" x2=\"240\" y2=\"65\"/><polyline points=\"18,60 10,65 18,70\"/><polyline points=\"232,60 240,65 232,70\"/></g><g stroke=\"currentColor\" stroke-width=\"1\"><line x1=\"15\" y1=\"61\" x2=\"15\" y2=\"69\"/><line x1=\"33\" y1=\"61\" x2=\"33\" y2=\"69\"/><line x1=\"51\" y1=\"61\" x2=\"51\" y2=\"69\"/><line x1=\"69\" y1=\"61\" x2=\"69\" y2=\"69\"/><line x1=\"87\" y1=\"61\" x2=\"87\" y2=\"69\"/><line x1=\"105\" y1=\"61\" x2=\"105\" y2=\"69\"/><line x1=\"123\" y1=\"61\" x2=\"123\" y2=\"69\"/><line x1=\"141\" y1=\"61\" x2=\"141\" y2=\"69\"/><line x1=\"159\" y1=\"61\" x2=\"159\" y2=\"69\"/><line x1=\"177\" y1=\"61\" x2=\"177\" y2=\"69\"/><line x1=\"195\" y1=\"61\" x2=\"195\" y2=\"69\"/><line x1=\"213\" y1=\"61\" x2=\"213\" y2=\"69\"/><line x1=\"231\" y1=\"61\" x2=\"231\" y2=\"69\"/></g><g fill=\"currentColor\" stroke=\"none\" font-size=\"12\"><text x=\"9\" y=\"86\">-6</text><text x=\"27\" y=\"86\">-5</text><text x=\"45\" y=\"86\">-4</text><text x=\"63\" y=\"86\">-3</text><text x=\"81\" y=\"86\">-2</text><text x=\"99\" y=\"86\">-1</text><text x=\"120\" y=\"86\">0</text><text x=\"138\" y=\"86\">1</text><text x=\"156\" y=\"86\">2</text><text x=\"174\" y=\"86\">3</text><text x=\"192\" y=\"86\">4</text><text x=\"210\" y=\"86\">5</text><text x=\"228\" y=\"86\">6</text></g><circle cx=\"69\" cy=\"65\" r=\"4.5\" fill=\"#3b82f6\"/><circle cx=\"213\" cy=\"65\" r=\"4.5\" fill=\"#ef4444\"/><g fill=\"currentColor\" stroke=\"none\" font-size=\"13\"><text x=\"64\" y=\"50\">A</text><text x=\"208\" y=\"50\">B</text></g></svg>"
+    },
+    {
+      "id": "math-g7-teb-023",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "如圖為某班學生最喜歡運動項目的長條圖，則喜歡籃球的人數比喜歡羽球的人數多幾人？",
+      "choices": [
+        "8",
+        "6",
+        "5",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "由長條圖讀出籃球有 12 人、羽球有 8 人，兩者相差 12−8=4 人。常見錯誤是把羽球的人數 8 直接當成差，或看成其他項目的長條。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_023，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"currentColor\" stroke-opacity=\"0.15\" stroke-width=\"1\"><line x1=\"40\" y1=\"130\" x2=\"225\" y2=\"130\"/><line x1=\"40\" y1=\"110\" x2=\"225\" y2=\"110\"/><line x1=\"40\" y1=\"90\" x2=\"225\" y2=\"90\"/><line x1=\"40\" y1=\"70\" x2=\"225\" y2=\"70\"/><line x1=\"40\" y1=\"50\" x2=\"225\" y2=\"50\"/><line x1=\"40\" y1=\"30\" x2=\"225\" y2=\"30\"/></g><g stroke=\"currentColor\" stroke-width=\"1.5\"><line x1=\"40\" y1=\"18\" x2=\"40\" y2=\"150\"/><line x1=\"40\" y1=\"150\" x2=\"225\" y2=\"150\"/></g><g fill=\"currentColor\" stroke=\"none\" font-size=\"11\" text-anchor=\"end\"><text x=\"35\" y=\"154\">0</text><text x=\"35\" y=\"134\">2</text><text x=\"35\" y=\"114\">4</text><text x=\"35\" y=\"94\">6</text><text x=\"35\" y=\"74\">8</text><text x=\"35\" y=\"54\">10</text><text x=\"35\" y=\"34\">12</text></g><rect x=\"52\" y=\"30\" width=\"30\" height=\"120\" fill=\"#3b82f6\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><rect x=\"97\" y=\"70\" width=\"30\" height=\"80\" fill=\"#ef4444\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><rect x=\"142\" y=\"90\" width=\"30\" height=\"60\" fill=\"#22c55e\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><rect x=\"187\" y=\"110\" width=\"30\" height=\"40\" fill=\"#f59e0b\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><g fill=\"currentColor\" stroke=\"none\" font-size=\"12\" text-anchor=\"middle\"><text x=\"67\" y=\"26\">12</text><text x=\"112\" y=\"66\">8</text><text x=\"157\" y=\"86\">6</text><text x=\"202\" y=\"106\">4</text><text x=\"67\" y=\"165\">籃球</text><text x=\"112\" y=\"165\">羽球</text><text x=\"157\" y=\"165\">桌球</text><text x=\"202\" y=\"165\">游泳</text></g><text x=\"30\" y=\"15\" fill=\"currentColor\" stroke=\"none\" font-size=\"11\">(人)</text></svg>"
+    },
+    {
+      "id": "math-g7-teb-024",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "如圖為某班 40 位學生上學交通方式的圓餅圖，其中「步行」所對應扇形的圓心角為 90°，則步行上學的人數為多少人？",
+      "choices": [
+        "10",
+        "12",
+        "15",
+        "9"
+      ],
+      "answer": 0,
+      "explanation": "圓心角占整圓的比例等於人數占全班的比例，步行人數為 40×(90/360)=40×(1/4)=10 人。常見錯誤是把圓心角的度數 90 直接當成人數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_024，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 260 180\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M90,90 L90,20 A70,70 0 0 1 160,90 Z\" fill=\"#3b82f6\" fill-opacity=\"0.3\"/><path d=\"M90,90 L160,90 A70,70 0 0 1 55,151 Z\" fill=\"#ef4444\" fill-opacity=\"0.2\"/><path d=\"M90,90 L55,151 A70,70 0 0 1 36,45 Z\" fill=\"#22c55e\" fill-opacity=\"0.2\"/><path d=\"M90,90 L36,45 A70,70 0 0 1 90,20 Z\" fill=\"#f59e0b\" fill-opacity=\"0.2\"/></g><g fill=\"currentColor\" stroke=\"none\" font-size=\"13\"><text x=\"104\" y=\"58\">步行</text><text x=\"106\" y=\"74\">90°</text></g><g stroke=\"currentColor\"><rect x=\"180\" y=\"48\" width=\"14\" height=\"14\" fill=\"#3b82f6\" fill-opacity=\"0.3\"/><rect x=\"180\" y=\"73\" width=\"14\" height=\"14\" fill=\"#ef4444\" fill-opacity=\"0.2\"/><rect x=\"180\" y=\"98\" width=\"14\" height=\"14\" fill=\"#22c55e\" fill-opacity=\"0.2\"/><rect x=\"180\" y=\"123\" width=\"14\" height=\"14\" fill=\"#f59e0b\" fill-opacity=\"0.2\"/></g><g fill=\"currentColor\" stroke=\"none\" font-size=\"12\"><text x=\"200\" y=\"59\">步行</text><text x=\"200\" y=\"84\">騎車</text><text x=\"200\" y=\"109\">公車</text><text x=\"200\" y=\"134\">其他</text></g></svg>"
+    },
+    {
+      "id": "math-g7-teb-025",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "如圖，直線 L 通過原點且經過點 (2, 6)，且 y 與 x 成正比。若此直線也通過點 (a, 15)，則 a 的值為何？",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "直線過原點與 (2, 6)，比例常數為 6/2=3，關係式為 y=3x。當 y=15 時，3a=15，故 a=5。常見錯誤是把 15 直接除以 6，沒有先求出比例常數。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_025，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 220 200\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"><line x1=\"30\" y1=\"170\" x2=\"205\" y2=\"170\"/><line x1=\"30\" y1=\"170\" x2=\"30\" y2=\"15\"/><polyline points=\"200,166 205,170 200,174\"/><polyline points=\"26,20 30,15 34,20\"/></g><line x1=\"30\" y1=\"170\" x2=\"133\" y2=\"15\" stroke=\"#3b82f6\" stroke-width=\"2\"/><g stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 3\"><line x1=\"70\" y1=\"170\" x2=\"70\" y2=\"110\"/><line x1=\"30\" y1=\"110\" x2=\"70\" y2=\"110\"/></g><circle cx=\"70\" cy=\"110\" r=\"4\" fill=\"#3b82f6\"/><g fill=\"currentColor\" stroke=\"none\" font-size=\"12\"><text x=\"75\" y=\"108\">(2, 6)</text><text x=\"66\" y=\"184\">2</text><text x=\"16\" y=\"114\">6</text><text x=\"20\" y=\"184\">O</text><text x=\"208\" y=\"174\">x</text><text x=\"24\" y=\"14\">y</text><text x=\"120\" y=\"30\">L</text></g></svg>"
+    },
+    {
+      "id": "math-g7-teb-026",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "一件外套定價 1200 元，商店以定價的七五折出售，則售價為多少元？",
+      "choices": [
+        "1050",
+        "960",
+        "900",
+        "300"
+      ],
+      "answer": 2,
+      "explanation": "七五折表示以定價的 0.75 倍計價，售價為 1200×0.75=900 元。常見錯誤是把七五折誤解為折掉 75%，算成 1200×0.25=300 元。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_026，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-027",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "將 56000 用科學記號表示，下列何者正確？",
+      "choices": [
+        "5.6×10³",
+        "56×10³",
+        "0.56×10⁵",
+        "5.6×10⁴"
+      ],
+      "answer": 3,
+      "explanation": "科學記號須寫成 a×10ⁿ 且 1≤a<10，故 56000=5.6×10⁴。常見錯誤是取 a=56 或 a=0.56，或指數少算一位寫成 10³。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_027，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-028",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "甲每 6 天到圖書館一次，乙每 8 天到圖書館一次。若兩人在 7 月 1 日同一天一起到圖書館，則下一次兩人同一天到圖書館是在幾天後？",
+      "choices": [
+        "14",
+        "24",
+        "48",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "所求為 6 與 8 的最小公倍數。6=2×3、8=2³，最小公倍數為 2³×3=24，故為 24 天後。常見錯誤是把兩數直接相乘得到 48。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_028，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-029",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "解方程式 x/2 + x/3 = 10，x 的值為何？",
+      "choices": [
+        "6",
+        "5",
+        "12",
+        "15"
+      ],
+      "answer": 2,
+      "explanation": "兩邊同乘以 2 與 3 的最小公倍數 6，得 3x+2x=60，即 5x=60，故 x=12。常見錯誤是把兩個分母直接相加，或右邊的 10 忘了乘以 6。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_029，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-030",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "設 x 為整數，若 2x−1<7，則 x 的最大值為何？",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "移項得 2x<8，兩邊同除以 2 得 x<4，滿足條件的最大整數為 3。常見錯誤是答成 4，但 x=4 時 2x−1=7，並沒有小於 7。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_030，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-031",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "某工程由 6 名工人施工需 10 天完工。若在相同工作量下改由 15 名工人施工（每人效率相同），則需幾天完工？",
+      "choices": [
+        "25",
+        "4",
+        "6",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "工作量固定時，人數與天數成反比，總工作量為 6×10=60。改由 15 人施工時，天數為 60÷15=4 天。常見錯誤是誤用正比，算成 10×(15/6)=25 天。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_031，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "math-g7-teb-032",
+      "unitId": "math-7-mixed",
+      "type": "choice",
+      "prompt": "正整數 72 共有幾個正因數？",
+      "choices": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": 3,
+      "explanation": "質因數分解 72=2³×3²，正因數的個數為各指數加 1 後相乘，(3+1)×(2+1)=12 個。常見錯誤是逐一列舉時漏數，或把指數直接相乘 3×2=6。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_math_7_032，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    }
+  ]
+}

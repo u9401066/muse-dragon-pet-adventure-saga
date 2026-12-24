@@ -1,0 +1,546 @@
+{
+  "subject": "english",
+  "grade": 7,
+  "questions": [
+    {
+      "id": "english-g7-teb-001",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "My brother ______ a junior high school student.",
+      "choices": [
+        "is",
+        "am",
+        "are",
+        "be"
+      ],
+      "answer": 0,
+      "explanation": "主詞 My brother（我的哥哥）是第三人稱單數，be 動詞要用 is。am 只搭配 I，are 搭配 you 或複數主詞，be 是原形不能直接當現在式動詞。全句意思是：我的哥哥是一名國中生。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_001（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-002",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "This is Mary. ______ is my classmate.",
+      "choices": [
+        "He",
+        "It",
+        "She",
+        "Her"
+      ],
+      "answer": 2,
+      "explanation": "Mary 是女生，代名詞要用主格 She 當第二句的主詞。He 指男生，It 指事物或動物，Her 是受格或所有格，不能當主詞。全句意思是：這位是瑪麗，她是我的同班同學。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_002（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-003",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "There is ______ egg on the table.",
+      "choices": [
+        "a",
+        "an",
+        "two",
+        "some"
+      ],
+      "answer": 1,
+      "explanation": "egg（蛋）以母音開頭，前面的不定冠詞要用 an，不能用 a。There is 後面接單數名詞，所以 two（兩個）和 some（一些）也不合文法。全句意思是：桌上有一顆蛋。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_003（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-004",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "There ______ many books in the school library.",
+      "choices": [
+        "is",
+        "be",
+        "am",
+        "are"
+      ],
+      "answer": 3,
+      "explanation": "many books（許多書）是複數名詞，「有……」的句型要用 There are。There is 只能接單數或不可數名詞，be 是原形，am 只搭配 I。全句意思是：學校圖書館裡有許多書。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_004（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-005",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "I ______ go to school by bus.",
+      "choices": [
+        "am usually",
+        "usually am",
+        "usually",
+        "use to"
+      ],
+      "answer": 2,
+      "explanation": "頻率副詞 usually（通常）放在一般動詞 go 的前面，直接說 I usually go。句中的動詞是一般動詞 go，不需要 be 動詞，所以含 am 的選項都是錯的；use to 並不是正確的頻率副詞用法。全句意思是：我通常搭公車上學。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_005（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-006",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "We use our ______ to see things.",
+      "choices": [
+        "eyes",
+        "ears",
+        "noses",
+        "mouths"
+      ],
+      "answer": 0,
+      "explanation": "see 是「看」的意思，所以要用 eyes（眼睛）。ears 是耳朵（聽）、noses 是鼻子（聞）、mouths 是嘴巴（吃、說），功能都不符。全句意思是：我們用眼睛看東西。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_006（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-007",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "A: How are you today? B: ______",
+      "choices": [
+        "I'm twelve years old.",
+        "I'm a student.",
+        "It's Monday.",
+        "I'm fine, thank you."
+      ],
+      "answer": 3,
+      "explanation": "How are you? 是問候對方「你好嗎？」，回答應該說明自己的狀況，如 I'm fine, thank you.（我很好，謝謝。）。其他選項分別回答年齡（How old are you?）、身分（What do you do?）和星期（What day is it?），皆答非所問。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_007（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-008",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "My sister ______ English for one hour every day.",
+      "choices": [
+        "study",
+        "studies",
+        "studying",
+        "is study"
+      ],
+      "answer": 1,
+      "explanation": "every day（每天）表示現在的習慣，動詞用現在簡單式；主詞 My sister 是第三人稱單數，study 要去 y 加 ies 變成 studies。studying 是現在分詞不能單獨當動詞，is study 則是 be 動詞與原形動詞的錯誤組合。全句意思是：我姊姊每天讀一小時英文。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_008（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-009",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "Ken doesn't ______ up early on Sundays.",
+      "choices": [
+        "gets",
+        "got",
+        "get",
+        "getting"
+      ],
+      "answer": 2,
+      "explanation": "否定句中助動詞 doesn't 已經表示第三人稱單數，後面的動詞必須用原形 get。gets 多了 s，got 是過去式，getting 是現在分詞，都不能接在 doesn't 後面。全句意思是：肯恩星期天不會早起。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_009（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-010",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "This bike is not mine. It is ______.",
+      "choices": [
+        "her",
+        "he",
+        "him",
+        "hers"
+      ],
+      "answer": 3,
+      "explanation": "空格要填「她的（東西）」，須用所有格代名詞 hers，等於 her bike。her 是所有格必須接名詞，he 是主格，him 是受格，單獨放在句尾都不正確。全句意思是：這輛腳踏車不是我的，它是她的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_010（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-011",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "______ your father cook dinner every day?",
+      "choices": [
+        "Does",
+        "Do",
+        "Is",
+        "Are"
+      ],
+      "answer": 0,
+      "explanation": "句中的 cook 是一般動詞，疑問句要用助動詞；主詞 your father 是第三人稱單數，所以用 Does。Do 用於 I、you 和複數主詞，Is 和 Are 是 be 動詞，不能和一般動詞 cook 直接連用。全句意思是：你爸爸每天煮晚餐嗎？",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_011（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-012",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "______ there any milk in the fridge?",
+      "choices": [
+        "Are",
+        "Is",
+        "Do",
+        "Have"
+      ],
+      "answer": 1,
+      "explanation": "milk（牛奶）是不可數名詞，視為單數，所以疑問句用 Is there...?。Are 用於複數名詞，Do 和 Have 不能用在 there 的存在句型中。全句意思是：冰箱裡有牛奶嗎？",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_012（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-013",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "Lisa is thirsty. She wants something to ______.",
+      "choices": [
+        "eat",
+        "read",
+        "play",
+        "drink"
+      ],
+      "answer": 3,
+      "explanation": "thirsty 是「口渴的」，口渴需要喝的東西，所以用 drink（喝）。eat（吃）對應 hungry（飢餓的），read（讀）和 play（玩）都與口渴無關。全句意思是：麗莎口渴了，她想要喝點東西。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_013（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-014",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "Mr. Wang is never late for work. He ______ comes to the office on time.",
+      "choices": [
+        "always",
+        "never",
+        "seldom",
+        "sometimes"
+      ],
+      "answer": 0,
+      "explanation": "前句說王先生上班從不遲到，語意上他「總是」準時到辦公室，所以用 always（總是）。never（從不）與前句矛盾，seldom（很少）和 sometimes（有時）程度都不夠。全句意思是：王先生上班從不遲到，他總是準時到辦公室。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_014（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-015",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "A: What does your mother do? B: ______",
+      "choices": [
+        "She is cooking now.",
+        "She likes music very much.",
+        "She is a nurse.",
+        "She is at home."
+      ],
+      "answer": 2,
+      "explanation": "What does your mother do? 是詢問職業，意思是「你媽媽是做什麼工作的？」，所以要回答職業：She is a nurse.（她是護理師。）。回答正在做的事、喜好或地點，都沒有回應職業的問題，是常見的陷阱。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_015（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-016",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "下列哪一個句子文法完全正確？",
+      "choices": [
+        "He don't like dogs.",
+        "My parents are teachers.",
+        "She have two brothers.",
+        "There are a cat under the chair."
+      ],
+      "answer": 1,
+      "explanation": "My parents are teachers.（我的父母是老師。）主詞複數搭配 are，完全正確。He don't 應改為 He doesn't；She have 應改為 She has；There are 後面不能接單數的 a cat，應改為 There is a cat。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_016（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-017",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "閱讀短文並回答問題：Amy gets up at six every morning. She has breakfast with her family and then goes to school by bike. After school, she plays basketball with her friends in the park. — How does Amy go to school?",
+      "choices": [
+        "By bike.",
+        "By bus.",
+        "On foot.",
+        "By car."
+      ],
+      "answer": 0,
+      "explanation": "短文說 Amy goes to school by bike，也就是騎腳踏車上學，所以答案是 By bike.。On foot 是走路，文中也沒有提到公車或汽車。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_017（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-018",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "閱讀短文並回答問題：It is Sunday. The park is full of people. Some are jogging, and some are flying kites. Ben is sitting under a big tree and reading a comic book. — Which is true?",
+      "choices": [
+        "Ben is jogging in the park.",
+        "The park is empty.",
+        "It is Monday today.",
+        "Ben is reading under a tree."
+      ],
+      "answer": 3,
+      "explanation": "短文說班坐在大樹下看漫畫書，所以 Ben is reading under a tree. 正確。文中還說今天是星期日、公園裡到處是人；慢跑的是別人，不是班。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_018（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-019",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "A: ______ is your English class? B: It's at ten o'clock in the morning.",
+      "choices": [
+        "Where",
+        "When",
+        "Who",
+        "Why"
+      ],
+      "answer": 1,
+      "explanation": "回答是 at ten o'clock（十點鐘），是「時間」，所以問句要用疑問詞 When（何時）。Where 問地點、Who 問人、Why 問原因，都無法對應時間的回答。全句意思是：你的英文課是什麼時候？——早上十點。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_019（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-020",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "In a shop. A: ______ B: Yes, please. I'm looking for a cap for my son.",
+      "choices": [
+        "How do you do?",
+        "What's wrong with you?",
+        "May I help you?",
+        "How's the weather today?"
+      ],
+      "answer": 2,
+      "explanation": "顧客回答「好的，麻煩你，我想幫兒子找一頂帽子」，可知店員問的是 May I help you?（需要幫忙嗎？）其他三句分別是初次見面的問候、關心對方怎麼了、詢問天氣。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_020（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-021",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "______ are my new shoes. Do you like them?",
+      "choices": [
+        "This",
+        "That",
+        "These",
+        "It"
+      ],
+      "answer": 2,
+      "explanation": "主詞 shoes（鞋子，一雙有兩隻）是複數，指「這些」要用 These 當主詞，搭配複數 be 動詞 are。This 和 That 只能指單數，It 也是單數，都不能搭配複數名詞。全句意思是：這些是我的新鞋，你喜歡嗎？",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_021（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-022",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "A: Can you swim? B: Yes, I ______.",
+      "choices": [
+        "can",
+        "do",
+        "am",
+        "swim"
+      ],
+      "answer": 0,
+      "explanation": "用 Can you...? 提問時，肯定簡答要重複助動詞說 Yes, I can.。do 用於一般動詞（如 Do you...?）的簡答，am 是 be 動詞，直接回答 swim 也不符合簡答格式。全句意思是：你會游泳嗎？——是的，我會。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_022（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-023",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "Peggy's birthday is ______ July.",
+      "choices": [
+        "at",
+        "on",
+        "for",
+        "in"
+      ],
+      "answer": 3,
+      "explanation": "月份前面的介系詞要用 in，例如 in July（在七月）。at 用於鐘點（at seven），on 用於特定日期或星期（on Monday），for 表持續多久，都不能直接接月份。全句意思是：佩姬的生日在七月。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_023（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-024",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "How many ______ are there in your classroom?",
+      "choices": [
+        "a student",
+        "students",
+        "student",
+        "some student"
+      ],
+      "answer": 1,
+      "explanation": "How many（多少）用來問可數名詞的數量，後面必須接複數名詞 students。a student 是單數，student 少了複數字尾 s，some student 也不合文法。全句意思是：你的教室裡有多少學生？",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_024（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-025",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "Be quiet! The baby ______ in the bedroom now.",
+      "choices": [
+        "sleep",
+        "sleeps",
+        "is sleeping",
+        "slept"
+      ],
+      "answer": 2,
+      "explanation": "now（現在）和 Be quiet!（安靜）都提示動作此刻正在進行，要用現在進行式 be + Ving，主詞單數用 is sleeping。sleep 和 sleeps 是現在簡單式表習慣，slept 是過去式，都不符合「正在」的語意。全句意思是：安靜！寶寶現在正在臥室睡覺。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_025（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-026",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "______ umbrella is this? It's Nancy's.",
+      "choices": [
+        "Whose",
+        "Who",
+        "Who's",
+        "Which"
+      ],
+      "answer": 0,
+      "explanation": "由回答 It's Nancy's.（是南西的）可知問句在問「這是誰的雨傘」，要用疑問詞 Whose（誰的）。Who 問「誰」指人，Who's 等於 who is，Which 問「哪一個」，都無法對應所有權的回答。全句意思是：這是誰的雨傘？——是南西的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_026（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-027",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "Tom likes math, ______ his sister doesn't like it at all.",
+      "choices": [
+        "and",
+        "or",
+        "so",
+        "but"
+      ],
+      "answer": 3,
+      "explanation": "前句說湯姆喜歡數學，後句說他妹妹一點也不喜歡，兩者語意相反，要用轉折連接詞 but（但是）。and 表並列、or 表選擇、so 表因果結果，都無法連接相反的句意。全句意思是：湯姆喜歡數學，但他妹妹一點也不喜歡。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_027（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-028",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "閱讀短文並回答問題：Today is Kevin's birthday. His mother makes a big cake for him. In the evening, his friends come to his house and bring him many presents. They sing, play games, and eat the cake together. — Why do Kevin's friends come to his house?",
+      "choices": [
+        "Because they want to sleep.",
+        "Because it is his birthday.",
+        "Because they are hungry.",
+        "Because they go to school."
+      ],
+      "answer": 1,
+      "explanation": "短文說今天是凱文的生日，晚上朋友們帶著許多禮物到他家，可知他們是為了慶生而來，答案是「因為今天是他的生日」。短文大意：今天是凱文生日，媽媽做了大蛋糕，朋友們晚上帶禮物到他家，一起唱歌、玩遊戲、吃蛋糕。其他選項在文中都沒有提到，屬於憑空猜測。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_028（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-029",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "A: How much are these two comic books? B: ______",
+      "choices": [
+        "Yes, I like them.",
+        "They are on the desk.",
+        "They are one hundred dollars.",
+        "I have two books."
+      ],
+      "answer": 2,
+      "explanation": "How much 是問「多少錢」的價錢，主詞 these two comic books 為複數用 are，回答要說明價格：They are one hundred dollars.（一百元。）。回答喜好、位置或數量都沒有回應價錢，是常見的陷阱。全句意思是：這兩本漫畫書多少錢？——一百元。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_029（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g7-teb-030",
+      "unitId": "english-7-mixed",
+      "type": "choice",
+      "prompt": "A: How often do you play basketball after school? B: ______",
+      "choices": [
+        "Twice a week.",
+        "In the gym.",
+        "With my classmates.",
+        "Because I love it."
+      ],
+      "answer": 0,
+      "explanation": "How often 問「多久一次」，要回答頻率，所以選 Twice a week.（一週兩次。）其他三句分別回答地點、和誰一起、原因，都答非所問。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_english_7_030（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+{
+  "subject": "chinese",
+  "grade": 7,
+  "questions": [
+    {
+      "id": "chinese-g7-teb-001",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "下列詞語的用字，何者完全正確？",
+      "choices": [
+        "一愁莫展",
+        "一股作氣",
+        "迫不及待",
+        "不徑而走"
+      ],
+      "answer": 2,
+      "explanation": "「迫不及待」形容急切得不能再等待，用字正確。「一籌莫展」的「籌」指計策，「一鼓作氣」的「鼓」指擊鼓，「不脛而走」的「脛」指小腿，比喻消息迅速流傳，寫的時候要配合字義。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_001，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-002",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "下列「強」字的讀音，何者與「強迫」的「強」相同？",
+      "choices": [
+        "身體「強」壯",
+        "勉「強」答應",
+        "個性倔「強」",
+        "國力「強」盛"
+      ],
+      "answer": 1,
+      "explanation": "「強迫」的「強」讀作ㄑㄧㄤˇ，意思是硬要、迫使，「勉強」的「強」讀音相同。「強壯」與「強盛」的「強」讀ㄑㄧㄤˊ，表示健壯、盛大；「倔強」的「強」讀ㄐㄧㄤˋ，表示固執。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_002，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-003",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "「他跑得很快」一句中，「很」字的詞性是什麼？",
+      "choices": [
+        "名詞",
+        "動詞",
+        "形容詞",
+        "副詞"
+      ],
+      "answer": 3,
+      "explanation": "「很」用來修飾後面的「快」，表示程度，是程度副詞。副詞常用來修飾動詞或形容詞；句中的「快」是形容詞，「跑」才是動詞。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_003（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-004",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "「他做事一向______，絕不拖泥帶水。」缺空處填入哪個成語最恰當？",
+      "choices": [
+        "雷厲風行",
+        "優柔寡斷",
+        "畏首畏尾",
+        "舉棋不定"
+      ],
+      "answer": 0,
+      "explanation": "「雷厲風行」形容做事像打雷一樣猛烈、像颳風一樣迅速，與後句「絕不拖泥帶水」語意相合。「優柔寡斷」、「畏首畏尾」、「舉棋不定」都是形容猶豫、遲疑不決，與句意相反。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_004（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-005",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "「小華問我明天要不要一起去圖書館」這句話的句末，應使用哪個標點符號最恰當？",
+      "choices": [
+        "問號",
+        "句號",
+        "驚嘆號",
+        "分號"
+      ],
+      "answer": 1,
+      "explanation": "這句話是「轉述」小華的提問，屬於間接引述的敘述句，並非直接發問，所以句末用句號。若寫成小華直接說的話，例如：小華問我：「明天要不要一起去圖書館？」才需要用問號。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_005（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-006",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "下列量詞的使用，何者最恰當？",
+      "choices": [
+        "一「匹」牛",
+        "一「頭」駿馬",
+        "一「座」高山",
+        "一「條」大樓"
+      ],
+      "answer": 2,
+      "explanation": "「座」用於山、橋、建築物等固定不動的大型事物，「一座高山」使用正確。牛應用「頭」、馬應用「匹」、大樓應用「棟」或「座」，選項中的搭配都不恰當。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_006（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-007",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "關於「新詩」（現代詩）的敘述，下列何者正確？",
+      "choices": [
+        "每首限定四句",
+        "每句必須對仗",
+        "必須嚴格押韻",
+        "形式自由，不受字數與格律限制"
+      ],
+      "answer": 3,
+      "explanation": "新詩又稱現代詩、白話詩，興起於五四運動前後，主張以白話寫作，句數、字數、押韻都沒有硬性規定。限定句數、講究對仗與平仄押韻，是絕句、律詩等近體詩的特色。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_007（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-008",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "國語的詞可分為實詞與虛詞，下列何者屬於「虛詞」？",
+      "choices": [
+        "因為",
+        "學校",
+        "奔跑",
+        "聰明"
+      ],
+      "answer": 0,
+      "explanation": "「因為」是連接詞，沒有具體的實質意義，只表示句子間的因果關係，屬於虛詞。「學校」是名詞、「奔跑」是動詞、「聰明」是形容詞，都有實際的意義，屬於實詞。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_008（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-009",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "下列句子中的成語，何者使用最恰當？",
+      "choices": [
+        "他上課遲到被老師提醒，真是可歌可泣。",
+        "地震過後，市區滿目瘡痍，令人心疼。",
+        "弟弟這次段考退步了十名，全家人彈冠相慶。",
+        "他每次都考最後一名，同學無不對他刮目相看。"
+      ],
+      "answer": 1,
+      "explanation": "「滿目瘡痍」形容眼前盡是殘破景象，用來描寫震災後的市區很貼切。「可歌可泣」形容事蹟悲壯感人；「彈冠相慶」指為將得到好處而互相慶賀；「刮目相看」指因對方進步而另眼看待，都與句意不合。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_009（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-010",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "下列「樂」字的讀音，何者與「快樂」的「樂」相同？",
+      "choices": [
+        "音「樂」課",
+        "「樂」器行",
+        "「樂」不可支",
+        "「樂」譜"
+      ],
+      "answer": 2,
+      "explanation": "「快樂」的「樂」讀作ㄌㄜˋ，表示喜悅，「樂不可支」形容快樂到了極點，讀音相同。「音樂」、「樂器」、「樂譜」的「樂」都與音律有關，讀作ㄩㄝˋ。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_010（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-011",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "閱讀下文，推論作者最想表達的意思：「爺爺的老收音機早就發不出聲音了，他卻始終把它擺在床頭，每天用布輕輕擦拭，像照顧一位老朋友。」",
+      "choices": [
+        "爺爺捨不得花錢買新收音機",
+        "這臺收音機其實還能正常播放",
+        "爺爺打算把收音機修好後變賣",
+        "收音機承載著爺爺珍視的回憶與情感"
+      ],
+      "answer": 3,
+      "explanation": "文中說收音機「早就發不出聲音」，可見它已失去實用價值，爺爺卻仍每天擦拭、「像照顧一位老朋友」，可推知他珍惜的是收音機所承載的情感與回憶。文中沒有提到金錢、變賣等訊息，也明言收音機不能發聲，其餘選項皆不符文意。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_011（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-012",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "下列句子的標點符號，何者使用完全正確？",
+      "choices": [
+        "書包裡有課本、鉛筆、橡皮擦和水壺。",
+        "書包裡有課本，鉛筆，橡皮擦和水壺。",
+        "今天天氣真好？",
+        "你吃過午餐了嗎。"
+      ],
+      "answer": 0,
+      "explanation": "並列的詞語之間用頓號「、」隔開，最後一項前面可用「和」連接。用逗號隔開課本、鉛筆等並列詞語並不恰當；「今天天氣真好」不是問句，不用問號；「你吃過午餐了嗎」是問句，句末要用問號。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_012（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-013",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "王安石詩句「春風又綠江南岸」中，「綠」字在句中作什麼詞使用？",
+      "choices": [
+        "名詞",
+        "動詞",
+        "形容詞",
+        "嘆詞"
+      ],
+      "answer": 1,
+      "explanation": "「綠」原本是形容詞，但在這句詩中的意思是「使……變綠」，帶有動作性，作動詞使用，這種詞性活用的現象在修辭上稱為轉品。全句意思是：春風又吹綠了江南的岸邊。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_013（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-014",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "「面對突如其來的狀況，他依然______，冷靜地處理每一個細節。」缺空處填入哪個成語最恰當？",
+      "choices": [
+        "面不改色",
+        "手忙腳亂",
+        "驚慌失措",
+        "坐立難安"
+      ],
+      "answer": 0,
+      "explanation": "「面不改色」形容遇到事情時神色自若、鎮定沉著，與後文「冷靜地處理」語意一致。「手忙腳亂」、「驚慌失措」、「坐立難安」都是形容慌張、不安的樣子，與句意矛盾。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_014（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-015",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "閱讀下文，選出最符合本文主旨的選項：「巷口的麵攤開了三十年，老闆娘記得每位熟客的口味：誰不吃蔥、誰要多辣、誰的麵要煮軟一點。有人勸她漲價，也有人勸她展店，她總是笑著搖頭：『把眼前的每一碗麵煮好，就夠了。』」",
+      "choices": [
+        "經商應該積極擴大規模，才能成功",
+        "老闆娘個性固執，不懂得變通",
+        "專注做好本分、用心對待他人，是一種動人的堅持",
+        "巷口麵攤的生意競爭十分激烈"
+      ],
+      "answer": 2,
+      "explanation": "文中透過老闆娘記得熟客口味、婉拒漲價與展店的描寫，凸顯她「把眼前每一碗麵煮好」的用心與堅持，主旨在肯定專注本分、真誠待人的態度。文章並未批評她固執，也沒有談到競爭或主張擴大經營，其餘選項皆偏離文意。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_015（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-016",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "新詩詩句：「路燈彎下腰，把我的影子輕輕送回家。」這兩行主要使用了哪一種修辭技巧？",
+      "choices": [
+        "設問",
+        "排比",
+        "類疊",
+        "擬人"
+      ],
+      "answer": 3,
+      "explanation": "詩句讓路燈「彎下腰」、「送」影子回家，賦予它人的動作與情意，屬於擬人法。句中「輕輕」雖然是疊字，卻只是形容動作，並不是這兩行最主要的技巧；詩中也沒有提問或連用相似的句型。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_016（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-017",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "下列「的、得」的使用，何者完全正確？",
+      "choices": [
+        "他高興得手舞足蹈",
+        "他跑的速度非常快，快的像一陣風",
+        "公園裡開滿了美麗得花",
+        "聽到這個消息，他難過的說不出話來"
+      ],
+      "answer": 0,
+      "explanation": "「得」用在動詞或形容詞後面，補充說明程度或結果，如「高興得手舞足蹈」。同理，「快得像一陣風」和「難過」後面補充說明結果時也用「得」；「的」則連接修飾語和名詞，如「美麗的花」。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_017，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-018",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "下列成語，何者與「勤奮努力」的意思「無關」？",
+      "choices": [
+        "聞雞起舞",
+        "守株待兔",
+        "懸梁刺股",
+        "韋編三絕"
+      ],
+      "answer": 1,
+      "explanation": "「守株待兔」比喻死守舊方法、妄想不勞而獲，與勤奮無關。「聞雞起舞」說祖逖聽到雞鳴就起床練劍，「懸梁刺股」說孫敬、蘇秦苦讀，「韋編三絕」說孔子勤讀《易經》，都表示勤奮努力。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_018，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-019",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "下列四個句子，重新排列後何者順序最通順？（甲）於是我也拿起掃帚，加入他們的行列（乙）清晨的公園裡，落葉鋪滿了步道（丙）幾位志工正彎著腰，一下一下地清掃（丁）看著他們的背影，我心裡湧起一股暖意",
+      "choices": [
+        "乙丁丙甲",
+        "丙乙甲丁",
+        "甲乙丙丁",
+        "乙丙丁甲"
+      ],
+      "answer": 3,
+      "explanation": "排列時應先寫場景，再寫所見人物，接著寫內心感受，最後寫行動：乙句點出清晨公園落葉滿地的場景，丙句描寫志工清掃的畫面，丁句寫「看著他們的背影」而心生暖意，甲句以「於是」承接感動之後的行動。因此正確順序是乙丙丁甲。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_019（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-020",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "下列句子，何者「沒有」語病？",
+      "choices": [
+        "他的興趣是喜歡打籃球和游泳。",
+        "為了避免不再發生同樣的意外，大家都要小心。",
+        "經過這次比賽，他學會了勇敢面對挫折。",
+        "我們從小就要養成節約用水。"
+      ],
+      "answer": 2,
+      "explanation": "「學會了勇敢面對挫折」語意完整，沒有語病。「興趣是」與「喜歡」語意重複；「避免」與「不再」連用，反而變成希望意外再發生；「養成」後面缺少「的習慣」，句意不完整。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_020（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-021",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "關於書信中的稱謂用語，下列敘述何者正確？",
+      "choices": [
+        "「令尊」是謙稱自己的父親",
+        "「小女」是尊稱對方的女兒",
+        "「家兄」是對他人謙稱自己的哥哥",
+        "「令堂」是謙稱自己的母親"
+      ],
+      "answer": 2,
+      "explanation": "「家」用來對人謙稱自己的長輩或兄姊，所以「家兄」是自己的哥哥。「令」是敬稱對方的親屬，「令尊」、「令堂」是對方的父親、母親；「小」是謙辭，「小女」是自己的女兒。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_021（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-022",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "「聞」這個字，查字典時應該歸在哪一個部首？",
+      "choices": [
+        "門",
+        "耳",
+        "目",
+        "口"
+      ],
+      "answer": 1,
+      "explanation": "「聞」的本義是「聽見」，與耳朵有關，部首是「耳」，而不是外框的「門」。這類字若只看外形把它歸到「門」部，往往在字典裡查不到，要特別留意字義與部首之間的關係。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_022（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-023",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "「雪中送炭」的意思，與下列哪一個成語最相反？",
+      "choices": [
+        "畫龍點睛",
+        "濟困解危",
+        "亡羊補牢",
+        "落井下石"
+      ],
+      "answer": 3,
+      "explanation": "「雪中送炭」是在別人危急時給予幫助，「落井下石」是趁人危難時加以陷害，一助一害，最為相反。「畫龍點睛」是在關鍵處加上一筆，使內容更生動；「濟困解危」與雪中送炭相近；「亡羊補牢」是事後補救。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_023，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-024",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "「休」字由「人」靠著「木（樹）」，表示人在樹下休息。依造字方法，它屬於六書中的哪一種？",
+      "choices": [
+        "象形",
+        "指事",
+        "會意",
+        "形聲"
+      ],
+      "answer": 2,
+      "explanation": "「休」合併「人」與「木」兩個字的意義，會合出「人靠樹休息」的新意思，屬於「會意」。象形是描摹事物的外形，指事是用抽象符號表示意義，形聲則由表意的形符加上表音的聲符組成，都與「休」的造字方式不同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_024（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-025",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "下列句子，何者使用了「誇飾」的修辭手法？",
+      "choices": [
+        "他餓得能吞下一整頭牛。",
+        "窗外的雨，一滴一滴打在玻璃上。",
+        "老師的叮嚀，我一句一句記在心裡。",
+        "弟弟把玩具一件一件收進盒子裡。"
+      ],
+      "answer": 0,
+      "explanation": "「餓得能吞下一整頭牛」把飢餓的程度作了誇大不實的鋪張，用以加強語氣，屬於誇飾（誇張）。其餘三句只是平實地敘述事實，或使用「一滴一滴」「一句一句」這類類疊，並沒有作誇大的描寫，因此都不是誇飾。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_025（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-026",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "下列題辭，最適合用來祝賀他人「新居落成」的是哪一個？",
+      "choices": [
+        "宜室宜家",
+        "杏林春暖",
+        "業精於勤",
+        "美輪美奐"
+      ],
+      "answer": 3,
+      "explanation": "「美輪美奐」形容房屋高大華美，常用來祝賀新居落成或大樓啟用。「宜室宜家」用於祝賀女子出嫁、婚姻美滿，「杏林春暖」用來稱頌醫生，「業精於勤」用於勉勵人勤奮學習，都不適合。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_026（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-027",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "「這篇報導誇大不實，刻意______讀者的情緒，引起不必要的恐慌。」缺空處填入哪個詞語最恰當？",
+      "choices": [
+        "抒發",
+        "煽動",
+        "撫慰",
+        "陶冶"
+      ],
+      "answer": 1,
+      "explanation": "「煽動」指用言語鼓動、挑起他人的情緒，帶有貶義，與前文「誇大不實、刻意」及後文「引起恐慌」的負面語境相合。「抒發」是表達情感、「撫慰」是安慰、「陶冶」是薰陶涵養，都帶正面或中性色彩，與句意不符。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_027（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-028",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "「他的心，是一座上了鎖的城堡。」這句話使用了哪一種譬喻（比喻）？",
+      "choices": [
+        "暗喻（隱喻）",
+        "明喻",
+        "借喻",
+        "誇飾"
+      ],
+      "answer": 0,
+      "explanation": "譬喻中，用「是、成為」等詞連接本體與喻體的，稱為暗喻（隱喻）。句中用「是」把「心」比作「上了鎖的城堡」，正是暗喻。明喻會用「像、如」等喻詞；借喻只出現喻體；誇飾則不屬於譬喻。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_028（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-029",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "閱讀下文，選出作者最想表達的意思：「有些人總把『我沒時間』掛在嘴邊，卻能記得每一齣連續劇的播出時刻。時間對每個人其實都是公平的，差別只在於你把它放在哪裡。」",
+      "choices": [
+        "現代人的休閒生活過於單調乏味",
+        "看連續劇會白白浪費寶貴的時間",
+        "每個人所擁有的時間其實並不相等",
+        "「沒時間」往往不是真的沒有，而在於如何取捨安排"
+      ],
+      "answer": 3,
+      "explanation": "作者以「口口聲聲沒時間，卻記得連續劇時刻」的對比，帶出「時間對每個人都公平」，說明所謂沒時間常常是取捨與安排的問題，並非真的沒有。文中並未批評休閒單調或連續劇本身，也明白說時間對每個人公平，故其餘選項皆不合文意。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_029（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g7-teb-030",
+      "unitId": "chinese-7-mixed",
+      "type": "choice",
+      "prompt": "下列文句，完全「沒有」錯別字的是哪一項？",
+      "choices": [
+        "他臨危不亂，從容不迫地化解了這場危機。",
+        "面對排山倒海而來的困難，他決定放手一博。",
+        "這位老師學識淵博，深受學生的愛帶。",
+        "聽到他退出比賽，大家都感到十分婉惜。"
+      ],
+      "answer": 0,
+      "explanation": "「臨危不亂」、「從容不迫」用字都正確。「放手一博」應作「放手一搏」，「搏」是拚搏；「愛帶」應作「愛戴」，「戴」是擁護、敬愛；「婉惜」應作「惋惜」，指可惜、遺憾。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 junior_chinese_7_030，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    }
+  ]
+}

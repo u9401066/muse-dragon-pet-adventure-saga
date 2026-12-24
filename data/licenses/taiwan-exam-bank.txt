@@ -1,0 +1,9 @@
+來源：https://github.com/sancola1219-collab/taiwan-exam-bank（commit 3568bd4）
+用於：data/questions/*-teb.json（共 526 題，四年級、六年級、國一）
+
+授權狀態：原 repo 未標示授權。README 自述「題目由教師原創編寫」，出題規範禁止抄襲試題與課文。
+專案主人於 2026-12-24 同意使用。若原作者或權利人有異議，刪除上述檔案即可完整下架。
+
+本專案的修改：全部題目獨立作答核對；數學式由 LaTeX 改為純文字；修訂部分題幹、選項與解析
+（sourceNote 標「題目已修訂」）。未收錄 2 題：elem_science_6_023（附圖與題幹不符）、
+elem_social_4_018（數字近期變動，與課本可能不一致）。

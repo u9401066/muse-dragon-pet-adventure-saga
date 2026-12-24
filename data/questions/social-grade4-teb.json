@@ -1,0 +1,569 @@
+{
+  "subject": "social",
+  "grade": 4,
+  "questions": [
+    {
+      "id": "social-g4-teb-001",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "台灣的端午節有哪些常見的傳統習俗？",
+      "choices": [
+        "划龍舟、吃粽子",
+        "賞月、吃月餅",
+        "吃湯圓、圍爐",
+        "提燈籠、猜燈謎"
+      ],
+      "answer": 0,
+      "explanation": "端午節在農曆五月五日，划龍舟和吃粽子是最具代表性的習俗，許多地方還會掛菖蒲、艾草。賞月吃月餅是中秋節，提燈籠猜燈謎是元宵節，每個節慶都有不同的由來和活動。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_001（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-002",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "每年夏天舉辦「豐年祭」，以歌舞感謝豐收聞名的是哪一個原住民族？",
+      "choices": [
+        "達悟族",
+        "阿美族",
+        "賽夏族",
+        "布農族"
+      ],
+      "answer": 1,
+      "explanation": "阿美族主要分布在花蓮、台東一帶，每年夏季舉行豐年祭，族人穿上傳統服飾唱歌跳舞，感謝祖先與慶祝豐收。賽夏族有矮靈祭、布農族有射耳祭，各族的祭典文化都各具特色。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_002（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-003",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "四周都被海水環繞的陸地，這種地形稱為什麼？",
+      "choices": [
+        "盆地",
+        "高原",
+        "島嶼",
+        "丘陵"
+      ],
+      "answer": 2,
+      "explanation": "四面環海的陸地稱為島嶼，台灣本島就是一座島嶼，周圍還有澎湖、綠島、蘭嶼等小島。盆地是四周高、中間低的地形，丘陵則是起伏較和緩的低矮山地，各種地形的特徵不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_003（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-004",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "農曆八月十五的中秋節，最具代表性的活動是什麼？",
+      "choices": [
+        "划龍舟比賽",
+        "掃墓祭祖",
+        "舞龍舞獅迎新年",
+        "賞月、吃月餅"
+      ],
+      "answer": 3,
+      "explanation": "中秋節正值滿月，全家人團聚賞月、吃月餅和柚子，象徵團圓，在台灣許多家庭還會烤肉同樂。划龍舟是端午節的活動，掃墓主要在清明節，各節慶的活動不要混淆了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_004（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-005",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "台灣高鐵是重要的交通建設，它主要行駛在哪裡？",
+      "choices": [
+        "海面上",
+        "陸地上，連接西部南北各大城市",
+        "天空中",
+        "河流上"
+      ],
+      "answer": 1,
+      "explanation": "台灣高鐵是行駛於陸地上的軌道運輸，路線沿台灣西部走廊，從南港到左營，大幅縮短南北往來的時間。海上交通靠船舶，空中交通靠飛機，不同的交通工具各有適合的用途。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_005（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-006",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "以捕魚維生、漁業發達的家鄉，大多位於什麼地方？",
+      "choices": [
+        "高山上",
+        "盆地中央",
+        "沿海地區",
+        "森林深處"
+      ],
+      "answer": 2,
+      "explanation": "漁業需要靠近海洋才方便出海捕魚，所以漁村多分布在沿海地區，例如宜蘭南方澳、屏東東港都是著名漁港。家鄉的產業和自然環境關係密切，靠山吃山、靠海吃海就是這個道理。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_006（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-007",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "居住在蘭嶼，以飛魚祭和拼板舟聞名的是哪一個原住民族？",
+      "choices": [
+        "達悟族",
+        "阿美族",
+        "泰雅族",
+        "鄒族"
+      ],
+      "answer": 0,
+      "explanation": "達悟族世代居住在台東外海的蘭嶼，以捕飛魚維生，每年春天舉行飛魚祭，並以手工打造的拼板舟聞名。達悟族是台灣原住民族中唯一主要居住在離島的民族，海洋文化非常獨特。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_007（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-008",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "小華的家鄉氣候溫暖多雨、雲霧多，有許多排水良好的山坡地，最適合發展下列哪種作物的種植？",
+      "choices": [
+        "蘋果",
+        "小麥",
+        "仙人掌",
+        "茶樹"
+      ],
+      "answer": 3,
+      "explanation": "茶樹喜歡溫暖多雨、雲霧繚繞的山坡環境，台灣的南投、嘉義阿里山一帶就以產茶聞名。家鄉的氣候和地形會影響適合發展的產業，這說明自然環境與人們生活的密切關係。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_008（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-009",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "雪山隧道通車後，對台北與宜蘭之間的往來產生什麼影響？",
+      "choices": [
+        "交通變得更不方便",
+        "完全沒有任何影響",
+        "往來時間大幅縮短，兩地交流更頻繁",
+        "從此只有貨車可以通行"
+      ],
+      "answer": 2,
+      "explanation": "雪山隧道通車後，開車從台北到宜蘭不必再繞行山路，時間大幅縮短，觀光和生活往來都更加頻繁。交通建設的進步會改變人們的生活圈，也帶動地方的發展與變化。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_009（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-010",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "每年吸引數十萬人參與的大甲媽祖遶境進香，屬於哪一類活動？",
+      "choices": [
+        "體育競賽活動",
+        "宗教民俗活動",
+        "政府選舉活動",
+        "學校校慶活動"
+      ],
+      "answer": 1,
+      "explanation": "大甲鎮瀾宮媽祖遶境是台灣著名的宗教民俗活動，信眾徒步跟隨媽祖神轎走過中部多個縣市，祈求平安。媽祖信仰源自先民渡海來台祈求航海平安，如今已成為台灣重要的文化資產。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_010（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-011",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "台灣的夏、秋兩季，最常出現並可能造成災害的天氣現象是什麼？",
+      "choices": [
+        "颱風",
+        "寒流",
+        "暴風雪",
+        "霜害"
+      ],
+      "answer": 0,
+      "explanation": "台灣位於颱風經常行經的路徑上，夏、秋季常有颱風帶來強風豪雨，可能造成淹水、土石流等災害。寒流和霜害主要發生在冬季，暴風雪則在台灣平地幾乎不會出現。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_011（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-012",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "在彰化平原上種植稻米，屬於哪一種產業？",
+      "choices": [
+        "工業",
+        "服務業",
+        "礦業",
+        "農業"
+      ],
+      "answer": 3,
+      "explanation": "種植稻米、蔬果等直接利用土地生產的活動屬於農業，彰化平原地形平坦、水源充足，是台灣重要的稻米產區。把農產品加工製造屬於工業，買賣和運送商品則屬於服務業。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_012（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-013",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "參觀原住民族部落的傳統祭典時，下列哪一種行為最恰當？",
+      "choices": [
+        "大聲喧嘩並隨意拍照",
+        "事先了解並遵守部落的規範",
+        "隨意觸摸祭典中的器物",
+        "要求族人隨時為遊客表演"
+      ],
+      "answer": 1,
+      "explanation": "祭典是部落神聖而重要的文化活動，參觀前應先了解相關規範，例如哪些場合不能拍照、哪些區域不能進入。尊重不同族群的文化，是多元社會中每個人應有的態度。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_013（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-014",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "台北市周圍被山地環繞、中間地勢較低平，這種地形稱為什麼？",
+      "choices": [
+        "高原",
+        "台地",
+        "盆地",
+        "丘陵"
+      ],
+      "answer": 2,
+      "explanation": "四周高、中間低平的地形稱為盆地，台北市就位於台北盆地中，台中也有台中盆地。盆地地形平坦、易於開發，因此常成為人口聚集的都市所在地。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_014（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-015",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "下列台灣的交通建設，出現時間最晚的是哪一項？",
+      "choices": [
+        "清領末期劉銘傳興建的鐵路",
+        "日治時期完成的縱貫鐵路",
+        "中山高速公路",
+        "台灣高鐵"
+      ],
+      "answer": 3,
+      "explanation": "台灣高鐵在2007年通車，時間最晚。清代鐵路於1887年動工、1890年代通車到新竹；縱貫鐵路在日治時期1908年全線通車；中山高速公路則在1978年完工。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_015（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-016",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "清明節掃墓祭祖，主要表達的意義是什麼？",
+      "choices": [
+        "慎終追遠、感念祖先",
+        "慶祝農作物豐收",
+        "驅趕傳說中的年獸",
+        "祈求考試順利"
+      ],
+      "answer": 0,
+      "explanation": "清明節掃墓是為了整理祖先墳墓、追思祭拜，表達慎終追遠、飲水思源的精神。節慶習俗背後都有其文化意義，例如過年圍爐象徵團圓，了解意義比只記住活動更重要。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_016（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-017",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "某條老街發展觀光後，許多居民改為經營民宿、餐飲和導覽解說，這些工作屬於哪一種產業？",
+      "choices": [
+        "農業",
+        "工業",
+        "服務業",
+        "礦業"
+      ],
+      "answer": 2,
+      "explanation": "民宿、餐飲和導覽都是提供服務給顧客的行業，屬於服務業。台灣許多家鄉的產業會隨時代轉型，從農業、工業逐漸發展出觀光服務業，為地方帶來新的工作機會。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_017，題目已修訂（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-018",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "冬天東北季風盛行時，宜蘭常常下雨，高雄卻相對乾燥晴朗，主要原因是什麼？",
+      "choices": [
+        "高雄的冬天氣溫太高不會下雨",
+        "宜蘭的人口比較多",
+        "高雄離海洋太遠",
+        "中央山脈阻擋季風，高雄位於背風側"
+      ],
+      "answer": 3,
+      "explanation": "東北季風從海上帶來水氣，宜蘭正好位於迎風面，所以冬天多雨；季風越過中央山脈後水氣減少，位於背風側的高雄就比較乾燥。山脈走向對台灣各地氣候影響很大，這是家鄉氣候差異的重要原因。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_019（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-019",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "台南著名的民俗活動「鹽水蜂炮」，是在哪一個節日舉行的？",
+      "choices": [
+        "中秋節",
+        "元宵節",
+        "端午節",
+        "除夕"
+      ],
+      "answer": 1,
+      "explanation": "鹽水蜂炮在每年元宵節舉行，相傳早年居民為驅除瘟疫，抬神轎繞境並燃放鞭炮，逐漸演變成今日著名的民俗活動。同樣在元宵節，台東有炸寒單、新北平溪有放天燈，各地民俗展現不同的地方特色。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_020（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-020",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "根據下方的地圖與方位指標，「火車站」位於「學校」的哪一個方位？",
+      "choices": [
+        "東方",
+        "西方",
+        "南方",
+        "北方"
+      ],
+      "answer": 2,
+      "explanation": "圖中方位指標的箭頭朝上代表「北」，依「上北、下南、左西、右東」判讀，火車站在學校的正下方，也就是南方。判讀地圖前一定要先找到方位指標，才不會把方向弄錯。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_021（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 240 200\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"30\" width=\"200\" height=\"150\" fill=\"none\" stroke=\"currentColor\"/><polygon points=\"120,8 116,16 124,16\" fill=\"currentColor\" stroke=\"none\"/><line x1=\"120\" y1=\"16\" x2=\"120\" y2=\"27\" stroke=\"currentColor\"/><text x=\"133\" y=\"18\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">北</text><circle cx=\"120\" cy=\"105\" r=\"7\" fill=\"#3b82f6\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"120\" y=\"124\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">學校</text><circle cx=\"120\" cy=\"55\" r=\"6\" fill=\"#ef4444\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"120\" y=\"50\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">醫院</text><circle cx=\"185\" cy=\"105\" r=\"6\" fill=\"#22c55e\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"185\" y=\"124\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">公園</text><circle cx=\"120\" cy=\"155\" r=\"6\" fill=\"#f59e0b\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"120\" y=\"174\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">火車站</text><circle cx=\"55\" cy=\"105\" r=\"6\" fill=\"#a855f7\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"55\" y=\"124\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">郵局</text></svg>"
+    },
+    {
+      "id": "social-g4-teb-021",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "提供民眾免費借閱書籍、查詢資料，並可安靜閱讀的公共場所，是下列哪一種公共設施？",
+      "choices": [
+        "圖書館",
+        "消防局",
+        "菜市場",
+        "加油站"
+      ],
+      "answer": 0,
+      "explanation": "圖書館收藏各類書籍與資料，供民眾免費借閱、查詢與閱讀，是重要的公共設施。消防局負責救災、菜市場用來買賣商品、加油站提供車輛加油，各種公共設施的功能都不相同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_022（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-022",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "下方是某地一年四季平均降雨量的長條圖。從圖中判斷，哪一個季節的降雨量最多？",
+      "choices": [
+        "春季",
+        "夏季",
+        "秋季",
+        "冬季"
+      ],
+      "answer": 1,
+      "explanation": "在長條圖中，長條越高代表數量越多，圖中「夏季」的長條最高，表示降雨量最多。判讀長條圖時，只要比較各長條的高低，就能快速看出資料的多寡與差異。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_023（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"150\" stroke=\"currentColor\"/><line x1=\"40\" y1=\"150\" x2=\"224\" y2=\"150\" stroke=\"currentColor\"/><text x=\"10\" y=\"88\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">雨量</text><rect x=\"55\" y=\"110\" width=\"28\" height=\"40\" fill=\"#3b82f6\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><rect x=\"100\" y=\"40\" width=\"28\" height=\"110\" fill=\"#3b82f6\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><rect x=\"145\" y=\"75\" width=\"28\" height=\"75\" fill=\"#3b82f6\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><rect x=\"190\" y=\"125\" width=\"28\" height=\"25\" fill=\"#3b82f6\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"69\" y=\"166\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">春</text><text x=\"114\" y=\"166\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">夏</text><text x=\"159\" y=\"166\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">秋</text><text x=\"204\" y=\"166\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">冬</text></svg>"
+    },
+    {
+      "id": "social-g4-teb-023",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "每年四、五月油桐花盛開時舉辦的「桐花祭」，主要展現台灣哪一個族群的文化特色？",
+      "choices": [
+        "阿美族",
+        "達悟族",
+        "閩南人",
+        "客家人"
+      ],
+      "answer": 3,
+      "explanation": "桐花祭是客家族群重要的文化活動，因為油桐樹多分布在客家人聚居的丘陵地區。台灣是多元族群的社會，除了原住民族，還有閩南人、客家人和新住民，各自保有不同的文化。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_024（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-024",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "下方是某個家鄉就業人口的產業比例圓餅圖。從圖中判斷，就業人口比例最高的是哪一種產業？",
+      "choices": [
+        "服務業",
+        "工業",
+        "農業",
+        "漁業"
+      ],
+      "answer": 0,
+      "explanation": "圓餅圖用整個圓代表全部，扇形越大表示比例越高。圖中「服務業」占了一半（50%），扇形面積最大，代表就業人口比例最高。工業占30%、農業占20%，都比服務業少。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_025（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M85,95 L85,37 A58,58 0 0 1 85,153 Z\" fill=\"#3b82f6\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><path d=\"M85,95 L85,153 A58,58 0 0 1 29.84,77.08 Z\" fill=\"#f59e0b\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><path d=\"M85,95 L29.84,77.08 A58,58 0 0 1 85,37 Z\" fill=\"#22c55e\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"110\" y=\"100\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">50%</text><text x=\"56\" y=\"124\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">30%</text><text x=\"60\" y=\"72\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">20%</text><rect x=\"168\" y=\"52\" width=\"14\" height=\"14\" fill=\"#3b82f6\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"186\" y=\"64\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">服務業</text><rect x=\"168\" y=\"82\" width=\"14\" height=\"14\" fill=\"#f59e0b\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"186\" y=\"94\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">工業</text><rect x=\"168\" y=\"112\" width=\"14\" height=\"14\" fill=\"#22c55e\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"186\" y=\"124\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">農業</text></svg>"
+    },
+    {
+      "id": "social-g4-teb-025",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "小明發現住家附近的社區公園垃圾亂丟、遊具損壞。下列哪一種做法最恰當？",
+      "choices": [
+        "假裝沒看到，反正不關自己的事",
+        "自己偷偷把遊具全部拆掉丟棄",
+        "向村里辦公室反映，並號召居民一起整理",
+        "把垃圾撿起來丟到隔壁社區去"
+      ],
+      "answer": 2,
+      "explanation": "遇到社區的公共問題，最恰當的是向村里辦公室等單位反映，並邀集居民一起改善，這是關心公共事務、參與家鄉的表現。視而不見或把問題轉移給別人，都無法真正解決問題。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_026（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-026",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "根據下方地圖與比例尺，甲、乙兩地的實際距離大約是多少公里？",
+      "choices": [
+        "1公里",
+        "1.5公里",
+        "2公里",
+        "3公里"
+      ],
+      "answer": 3,
+      "explanation": "地圖上甲到乙的長度剛好等於比例尺的三格，而每一格代表1公里，所以實際距離約為3公里。使用比例尺時，先量出地圖上的長度，再對照比例尺換算成實際距離。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_027（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 240 150\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"45\" y1=\"50\" x2=\"165\" y2=\"50\" stroke=\"currentColor\"/><circle cx=\"45\" cy=\"50\" r=\"5\" fill=\"#3b82f6\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><circle cx=\"165\" cy=\"50\" r=\"5\" fill=\"#ef4444\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"45\" y=\"38\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">甲</text><text x=\"165\" y=\"38\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">乙</text><text x=\"18\" y=\"98\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">比例尺</text><line x1=\"45\" y1=\"110\" x2=\"165\" y2=\"110\" stroke=\"currentColor\"/><line x1=\"45\" y1=\"105\" x2=\"45\" y2=\"115\" stroke=\"currentColor\"/><line x1=\"85\" y1=\"105\" x2=\"85\" y2=\"115\" stroke=\"currentColor\"/><line x1=\"125\" y1=\"105\" x2=\"125\" y2=\"115\" stroke=\"currentColor\"/><line x1=\"165\" y1=\"105\" x2=\"165\" y2=\"115\" stroke=\"currentColor\"/><text x=\"45\" y=\"132\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">0</text><text x=\"85\" y=\"132\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">1</text><text x=\"125\" y=\"132\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">2</text><text x=\"172\" y=\"132\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">3公里</text></svg>"
+    },
+    {
+      "id": "social-g4-teb-027",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "在生活中做好垃圾分類與資源回收，對家鄉環境最主要的好處是什麼？",
+      "choices": [
+        "讓需要處理的垃圾變得更多",
+        "減少垃圾量並讓資源再利用",
+        "使空氣汙染立刻完全消失",
+        "讓髒河水自動變乾淨"
+      ],
+      "answer": 1,
+      "explanation": "資源回收能把還可利用的物品重新製造使用，減少垃圾量，也節省自然資源，對環境很有幫助。它無法「立刻」解決空氣或河川汙染，環境保護仍需要大家在日常生活中一起努力。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_028（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-028",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "根據下方地圖的圖例，位於道路北側（上方）的十字形符號，代表哪一種公共設施？",
+      "choices": [
+        "學校",
+        "公園",
+        "醫院",
+        "廟宇"
+      ],
+      "answer": 2,
+      "explanation": "對照右側圖例可知，十字形符號代表「醫院」，而它出現在道路的北側（上方），所以答案是醫院。看地圖時要善用圖例，才能正確判讀各種符號所代表的地點。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_029（授權未標示，見 data/licenses/taiwan-exam-bank.txt）",
+      "figure": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"15\" y1=\"88\" x2=\"148\" y2=\"88\" stroke=\"currentColor\"/><line x1=\"15\" y1=\"102\" x2=\"148\" y2=\"102\" stroke=\"currentColor\"/><text x=\"82\" y=\"99\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">道路</text><line x1=\"52\" y1=\"52\" x2=\"68\" y2=\"52\" stroke=\"#ef4444\" stroke-width=\"3\"/><line x1=\"60\" y1=\"44\" x2=\"60\" y2=\"60\" stroke=\"#ef4444\" stroke-width=\"3\"/><rect x=\"107\" y=\"46\" width=\"16\" height=\"16\" fill=\"#3b82f6\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><polygon points=\"60,120 52,136 68,136\" fill=\"#f59e0b\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><circle cx=\"115\" cy=\"128\" r=\"9\" fill=\"#22c55e\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><line x1=\"160\" y1=\"42\" x2=\"172\" y2=\"42\" stroke=\"#ef4444\" stroke-width=\"3\"/><line x1=\"166\" y1=\"36\" x2=\"166\" y2=\"48\" stroke=\"#ef4444\" stroke-width=\"3\"/><text x=\"180\" y=\"46\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">醫院</text><rect x=\"160\" y=\"66\" width=\"12\" height=\"12\" fill=\"#3b82f6\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"180\" y=\"76\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">學校</text><polygon points=\"166,96 160,108 172,108\" fill=\"#f59e0b\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"180\" y=\"106\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">廟宇</text><circle cx=\"166\" cy=\"131\" r=\"7\" fill=\"#22c55e\" fill-opacity=\"0.3\" stroke=\"currentColor\"/><text x=\"180\" y=\"135\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">公園</text></svg>"
+    },
+    {
+      "id": "social-g4-teb-029",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "像石門水庫、曾文水庫這類大型水庫，對民眾生活最主要的功能是什麼？",
+      "choices": [
+        "蓄存水源，供應民生用水與農田灌溉",
+        "專門用來養殖魚類拿去販賣",
+        "作為賽車比賽的專用場地",
+        "開採石油和天然氣"
+      ],
+      "answer": 0,
+      "explanation": "水庫能在雨季蓄存大量的水，缺水時供應家庭與農田使用，有些還兼具發電、防洪的功能。台灣降雨集中、河川短促，水資源不易保留，水庫在調節水資源上扮演重要角色。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_030（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-030",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "台灣有些地方的地名叫做「鹽埕」「打鐵街」「魚市仔」。從這些地名，最能推測出當地早期發展過什麼？",
+      "choices": [
+        "曾經發生過大地震",
+        "與地名有關的行業或產業",
+        "居民全部都是外國人",
+        "從來都沒有人居住"
+      ],
+      "answer": 1,
+      "explanation": "「鹽埕」「打鐵街」「魚市仔」等地名，往往記錄了當地早期曾發展曬鹽、打鐵、賣魚等行業，因此能推測出早期的產業活動。地名是認識家鄉歷史的重要線索，許多老地名都藏著先民生活的故事。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_031（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "social-g4-teb-031",
+      "unitId": "social-4-mixed",
+      "type": "choice",
+      "prompt": "阿公說他小時候要聯絡遠方親友只能寫信，等好幾天才收到回音；現在則能用手機立刻通話。這個改變最能說明什麼？",
+      "choices": [
+        "家鄉的人口越來越少",
+        "寫信一定比手機更方便",
+        "過去的生活比現在進步",
+        "隨著科技進步，生活變得更便利"
+      ],
+      "answer": 3,
+      "explanation": "從寫信到使用手機，說明通訊科技不斷進步，讓人們的聯絡更加快速便利，這是家鄉隨時間變遷的具體例子。比較過去與現在的生活，可以幫助我們了解社會如何演變與進步。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_social_4_032（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    }
+  ]
+}

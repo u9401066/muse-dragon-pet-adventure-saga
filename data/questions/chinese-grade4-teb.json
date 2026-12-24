@@ -1,0 +1,546 @@
+{
+  "subject": "chinese",
+  "grade": 4,
+  "questions": [
+    {
+      "id": "chinese-g4-teb-001",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "「夜深了，大家都睡了。」句中「深」的意思是什麼？",
+      "choices": [
+        "水很深",
+        "顏色很濃",
+        "學問很難懂",
+        "時間很晚"
+      ],
+      "answer": 3,
+      "explanation": "「夜深了」的「深」是指夜晚的時間已經很晚。「深」有很多意思，例如「水很深」指水面到水底的距離很大，「深藍色」指顏色很濃，要根據句子判斷字義。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_001（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-002",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "「妹妹的臉紅得像蘋果。」這句話使用了什麼修辭法？",
+      "choices": [
+        "譬喻法",
+        "擬人法",
+        "類疊法",
+        "感嘆法"
+      ],
+      "answer": 0,
+      "explanation": "這句話用「像」把妹妹的臉比喻成蘋果，是譬喻法。譬喻法常有「像」「好像」「彷彿」這些比喻詞，看到把一樣東西比成另一樣東西，就是譬喻。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_002（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-003",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "下列哪一句使用了擬人法？",
+      "choices": [
+        "今天的天空很藍。",
+        "風兒輕輕地唱著歌。",
+        "他跑得像風一樣快。",
+        "今天天氣非常好。"
+      ],
+      "answer": 1,
+      "explanation": "「風兒唱著歌」把風當成會唱歌的人來寫，是擬人法。「他跑得像風一樣快」有比喻詞「像」，是譬喻法，兩種修辭的差別是判斷的關鍵。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_003（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-004",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "成語「畫蛇添足」的意思是什麼？",
+      "choices": [
+        "畫畫的技術很好",
+        "蛇本來就有腳",
+        "多此一舉，反而把事情弄糟",
+        "做事情要仔細觀察"
+      ],
+      "answer": 2,
+      "explanation": "「畫蛇添足」出自畫蛇比賽的故事，先畫好的人多畫了腳反而輸了，比喻做多餘的事，反而弄巧成拙。使用時是批評別人做了不必要的事，不是稱讚畫技。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_004（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-005",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "頓號「、」主要的用途是什麼？",
+      "choices": [
+        "分隔並列的詞語",
+        "表示句子結束",
+        "表示疑問的語氣",
+        "表示驚訝的語氣"
+      ],
+      "answer": 0,
+      "explanation": "頓號用來分隔句子中並列的詞語，例如「蘋果、香蕉、芭樂都是水果」。句子結束用句號，疑問用問號，驚訝用驚嘆號，每種標點各有用途。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_005（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-006",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "「明天下午學校要開會。」句中「開」的意思是什麼？",
+      "choices": [
+        "打開門窗",
+        "駕駛車輛",
+        "花朵綻放",
+        "舉行"
+      ],
+      "answer": 3,
+      "explanation": "「開會」的「開」是舉行、進行的意思。「開」是常見的多義字，「開門」是打開、「開車」是駕駛、「花開」是綻放，同一個字在不同詞語中意思不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_006（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-007",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "下列哪一個成語可以形容人非常專心？",
+      "choices": [
+        "東張西望",
+        "聚精會神",
+        "手忙腳亂",
+        "大驚小怪"
+      ],
+      "answer": 1,
+      "explanation": "「聚精會神」是把精神集中在一起，形容非常專心。「東張西望」是到處亂看、不專心，意思正好相反，作答時要注意成語的正反意義。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_007（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-008",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "下列哪一句使用了譬喻法？",
+      "choices": [
+        "月亮從山後出來了。",
+        "月亮害羞地躲進雲裡。",
+        "彎彎的月亮像一艘小船。",
+        "今天晚上的月色很美。"
+      ],
+      "answer": 2,
+      "explanation": "「彎彎的月亮像一艘小船」用「像」把月亮比喻成小船，是譬喻法。「月亮害羞地躲進雲裡」是把月亮當成人來寫，屬於擬人法，要分辨兩者的不同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_008（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-009",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "「媽媽買了蘋果（　）香蕉（　）葡萄和芒果。」句中兩個空格應該填入哪一種標點符號？",
+      "choices": [
+        "逗號「，」",
+        "句號「。」",
+        "分號「；」",
+        "頓號「、」"
+      ],
+      "answer": 3,
+      "explanation": "蘋果、香蕉、葡萄、芒果是並列的水果名稱，中間要用頓號隔開。逗號用在句子的停頓，並列的詞語之間則用頓號，這是兩者最大的差別。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_009（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-010",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "下列哪一個句子的成語使用正確？",
+      "choices": [
+        "比賽輸了，他垂頭喪氣地走回家。",
+        "他興高采烈地大哭了一場。",
+        "下課時教室吵得鴉雀無聲。",
+        "他愁眉苦臉地開懷大笑。"
+      ],
+      "answer": 0,
+      "explanation": "「垂頭喪氣」形容失望沮喪的樣子，用在比賽輸了的情境很恰當。其他選項都自相矛盾：「興高采烈」是高興，不會大哭；「鴉雀無聲」是非常安靜，不會吵；「愁眉苦臉」是難過的表情，不會開懷大笑。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_010（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-011",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "「打電話」的「打」，意思是什麼？",
+      "choices": [
+        "用手敲擊東西",
+        "進行、從事某種動作",
+        "攻擊別人",
+        "製造物品"
+      ],
+      "answer": 1,
+      "explanation": "「打電話」的「打」是進行、從事某種動作的意思，並不是真的敲打電話。「打」的用法很多，像「打球」「打招呼」也都是這種用法，要依詞語判斷字義。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_011（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-012",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "「小溪一路唱著歌，快樂地向前跑。」這句話把小溪當作什麼來描寫？",
+      "choices": [
+        "一首歌",
+        "一條路",
+        "人",
+        "動物"
+      ],
+      "answer": 2,
+      "explanation": "句子讓小溪會「唱歌」、會「快樂地跑」，這些都是人的動作和情感，所以是把小溪當作人來寫，屬於擬人法。判斷擬人法的關鍵，是找出句中屬於「人」才有的動作或心情。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_012（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-013",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "成語「自相矛盾」用來形容什麼？",
+      "choices": [
+        "武器非常銳利",
+        "做生意很有方法",
+        "團隊合作無間",
+        "言行前後不一致"
+      ],
+      "answer": 3,
+      "explanation": "「自相矛盾」出自賣矛又賣盾的故事，商人說矛能刺穿所有盾，又說盾能擋住所有矛，比喻說話或做事前後衝突、不一致。這個成語是批評的意思，不是形容武器好。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_013（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-014",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "「台灣的夜市小吃遠近馳名，蚵仔煎、鹽酥雞、珍珠奶茶都深受歡迎，許多外國旅客還特地來台灣品嘗。」這段話主要在說什麼？",
+      "choices": [
+        "外國旅客都很有錢",
+        "台灣夜市小吃有名又受歡迎",
+        "珍珠奶茶是最好喝的飲料",
+        "夜市裡人山人海"
+      ],
+      "answer": 1,
+      "explanation": "這段話先說夜市小吃有名，再舉例說明受歡迎的程度，重點是「台灣夜市小吃有名又受歡迎」。找段落大意時，要找出能涵蓋全段的句子，而不是只看其中一個例子。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_014（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-015",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "下列詞語中的「光」，哪一個是「完、盡」的意思？",
+      "choices": [
+        "錢都花光了",
+        "陽光普照",
+        "光明正大",
+        "光滑的地板"
+      ],
+      "answer": 0,
+      "explanation": "「花光了」的「光」表示用完、一點不剩。「陽光」指光線，「光明正大」指坦蕩，「光滑」指平滑，同一個字有多種意思，要放進句子裡判斷。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_015（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-016",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "下列哪一句使用了「誇飾法」？",
+      "choices": [
+        "弟弟的房間有點亂。",
+        "老師的聲音很宏亮。",
+        "他的歌聲把整個屋頂都掀翻了。",
+        "妹妹笑得很開心。"
+      ],
+      "answer": 2,
+      "explanation": "誇飾法是把事物的特點故意放大或縮小，讓句子更生動。「歌聲把屋頂掀翻」明顯超過事實，是誇大形容歌聲宏亮，屬於誇飾法；其他三個選項都只是平實的描述，沒有使用修辭。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_016（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-017",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "下列哪一句引號和冒號的使用完全正確？",
+      "choices": [
+        "老師說，大家要準時交作業。」",
+        "老師說：大家要準時交作業。",
+        "老師說「：大家要準時交作業。」",
+        "老師說：「大家要準時交作業。」"
+      ],
+      "answer": 3,
+      "explanation": "直接引用別人說的話時，要先用冒號「：」，再用引號「」把說的話框起來，寫成「老師說：『大家要準時交作業。』」的格式。冒號要放在引號外面，引號要成對出現，缺一不可。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_017（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-018",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "成語「亡羊補牢」的意思是什麼？",
+      "choices": [
+        "出了問題及時補救，還不算晚",
+        "羊走丟了就再也找不回來",
+        "養羊之前要先把羊圈蓋好",
+        "做事情拖拖拉拉不積極"
+      ],
+      "answer": 0,
+      "explanation": "「亡羊補牢」是說羊走失後趕快修補羊圈，其他的羊就不會再丟，比喻出了差錯後及時補救，還來得及。這個成語帶有正面鼓勵的意思，提醒人犯錯後要趕快改正。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_018（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-019",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "「負責」的「負」，意思是什麼？",
+      "choices": [
+        "比賽輸了",
+        "承擔",
+        "背棄約定",
+        "欠別人錢"
+      ],
+      "answer": 1,
+      "explanation": "「負責」的「負」是承擔、擔起的意思，指把責任擔在身上。「負」在「勝負」中是輸，在「負債」中是欠錢，多義字要依詞語判斷正確的意思。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_019（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-020",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "爸爸常說：「一分耕耘，一分收穫。」小威原本考試成績不理想，後來他每天認真複習功課，這次段考進步了十名。這個故事印證了什麼道理？",
+      "choices": [
+        "天才不需要努力",
+        "考試成績全靠運氣",
+        "努力付出就會有收穫",
+        "讀書沒有什麼用處"
+      ],
+      "answer": 2,
+      "explanation": "小威因為每天認真複習而進步，正好印證「一分耕耘，一分收穫」，也就是努力付出就會有收穫。閱讀時要把故事內容和引用的話語連結起來，找出兩者共同的道理。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_020（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-021",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "下列量詞的使用，哪一個是正確的？",
+      "choices": [
+        "一顆星星",
+        "一棵貓咪",
+        "一隻大樓",
+        "一間西瓜"
+      ],
+      "answer": 0,
+      "explanation": "「顆」用來計算圓形或小而成粒的東西，「一顆星星」是正確的用法。貓咪要用「隻」、大樓要用「棟」、西瓜要用「顆」或「粒」，量詞必須配合對應的名詞，不能隨便互換。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_021（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-022",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "「花」「草」「菜」這三個字有相同的部首，這個部首和什麼最有關係？",
+      "choices": [
+        "和水有關",
+        "和植物有關",
+        "和動物有關",
+        "和金屬有關"
+      ],
+      "answer": 1,
+      "explanation": "「花、草、菜」都有草字頭（艸）這個部首，草字頭大多和植物有關。認識部首可以幫助我們猜出字的大概意思，例如有三點水的字常和水有關，有草字頭的字常和花草植物有關。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_022（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-023",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "「勤勞」的相反詞是下列哪一個？",
+      "choices": [
+        "認真",
+        "努力",
+        "忙碌",
+        "懶惰"
+      ],
+      "answer": 3,
+      "explanation": "「勤勞」是指做事積極、肯付出力氣，相反詞是「懶惰」。「認真」和「努力」的意思跟勤勞很接近，是相似詞；「忙碌」是事情很多，也不是勤勞的相反。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_023（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-024",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "下列「樂」字的讀音，哪一個和其他三個不同？",
+      "choices": [
+        "音樂課",
+        "樂器行",
+        "樂譜",
+        "快樂"
+      ],
+      "answer": 3,
+      "explanation": "「音樂」「樂器」「樂譜」的「樂」都讀ㄩㄝˋ，「快樂」的「樂」讀ㄌㄜˋ，讀音不同。像「樂」這種一個字有兩種以上讀音的字叫破音字，要依照詞語的意思選擇正確的讀音。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_024（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-025",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "「（　）天氣很冷，（　）他還是每天早起去運動。」空格中最適合填入的關聯詞是？",
+      "choices": [
+        "因為……所以……",
+        "雖然……但是……",
+        "如果……就……",
+        "不但……而且……"
+      ],
+      "answer": 1,
+      "explanation": "「天氣很冷」和「還是早起運動」是相反、有轉折的關係，要用「雖然……但是……」。「因為……所以……」表因果，「如果……就……」表假設，「不但……而且……」表更進一步，語意都不合。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_025（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-026",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "「他做事很有恆心，從不會半（　）而廢。」空格中應該填入哪一個字才正確？",
+      "choices": [
+        "途",
+        "塗",
+        "徒",
+        "圖"
+      ],
+      "answer": 0,
+      "explanation": "「半途而廢」的「途」是道路的意思，指事情做到一半就停下來，正確寫法是「途」。「塗」是塗抹、「徒」是徒弟、「圖」是圖畫，它們和「途」同音或字形相近，最容易寫成錯別字。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_026（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-027",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "下列句子的標點符號，哪一句使用得完全正確？",
+      "choices": [
+        "我最喜歡看西遊記這本書。",
+        "我最喜歡看《西遊記》這本書。",
+        "我最喜歡看、西遊記、這本書。",
+        "我最喜歡看──西遊記──這本書。"
+      ],
+      "answer": 1,
+      "explanation": "書名要用書名號《》來標示，所以「《西遊記》」是正確的。頓號「、」是用來隔開並列的詞語，破折號「──」用來表示解釋或語氣的轉折，都不能拿來標示書名。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_027（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-028",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "農夫看見一隻兔子撞死在樹樁上，白白撿到了兔子，從此他天天守在樹樁旁等兔子來撞，結果田地全都荒廢了。這個故事最適合用哪一個成語來形容？",
+      "choices": [
+        "守株待兔",
+        "一舉兩得",
+        "揠苗助長",
+        "對牛彈琴"
+      ],
+      "answer": 0,
+      "explanation": "農夫妄想不勞而獲、坐等好運再度發生，正是「守株待兔」的意思，比喻死守舊經驗、不知變通。「揠苗助長」是急著求成反而壞事，「對牛彈琴」是對不懂的人講道理，意思都不相同。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_028（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-029",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "下列哪一句使用了「排比法」？",
+      "choices": [
+        "他的個子像竹竿一樣高。",
+        "小鳥在枝頭快樂地唱歌。",
+        "讀書可以增加知識，可以陶冶性情，可以開闊視野。",
+        "天空中飄著幾朵白雲。"
+      ],
+      "answer": 2,
+      "explanation": "排比法是把三個以上結構相似的語句排在一起，用來加強語氣。「可以增加知識，可以陶冶性情，可以開闊視野」連用三個相同的句型，就是排比。「像竹竿一樣高」是譬喻，「小鳥快樂地唱歌」是擬人。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_029（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "chinese-g4-teb-030",
+      "unitId": "chinese-4-mixed",
+      "type": "choice",
+      "prompt": "「小明看到公車來了，急忙往前跑，卻還是慢了一步，只能眼睜睜看著公車開走。他嘆了一口氣，低頭看了看手錶，皺起了眉頭。」從這段話可以推測小明現在的心情最可能是？",
+      "choices": [
+        "開心又滿足",
+        "輕鬆又自在",
+        "著急又懊惱",
+        "好奇又興奮"
+      ],
+      "answer": 2,
+      "explanation": "從「急忙」「嘆氣」「皺眉」「看手錶」這些動作和表情，可以推測小明沒趕上公車、擔心遲到，心情是著急又懊惱。閱讀理解要從人物的動作和神情去推想心情，而不是只看字面上的文字。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_mandarin_4_030（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    }
+  ]
+}

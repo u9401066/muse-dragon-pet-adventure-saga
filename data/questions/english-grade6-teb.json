@@ -1,0 +1,546 @@
+{
+  "subject": "english",
+  "grade": 6,
+  "questions": [
+    {
+      "id": "english-g6-teb-001",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "I am ___ a book now.（我現在正在讀一本書）空格應填入哪一個字？",
+      "choices": [
+        "read",
+        "reads",
+        "reading",
+        "to read"
+      ],
+      "answer": 2,
+      "explanation": "句子有 now（現在）又用了 am，是現在進行式，動詞要用 reading，寫成 I am reading a book now.（我現在正在讀一本書。）現在進行式的句型是 be 動詞加上動詞 ing。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_001（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-002",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "在商店裡問店員 How much is it? 是想知道什麼？",
+      "choices": [
+        "現在的時間",
+        "今天的天氣",
+        "商店的位置",
+        "東西的價錢"
+      ],
+      "answer": 3,
+      "explanation": "How much is it? 的意思是「這個多少錢？」，是購物時詢問價錢的用語。問時間用 What time is it?，問天氣用 How's the weather?，問句不同用途也不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_002（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-003",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "I ___ at home yesterday.（我昨天在家）空格應填入哪一個字？",
+      "choices": [
+        "am",
+        "was",
+        "is",
+        "are"
+      ],
+      "answer": 1,
+      "explanation": "句子裡有 yesterday（昨天），是過去的事情，主詞 I 的 be 動詞過去式是 was，所以說 I was at home yesterday.（我昨天在家。）am 和 is、are 都是現在式，不能和 yesterday 一起用。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_003（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-004",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "taller 是形容詞 tall（高的）的什麼形式？",
+      "choices": [
+        "比較級（更高的）",
+        "過去式",
+        "複數形",
+        "縮寫"
+      ],
+      "answer": 0,
+      "explanation": "形容詞字尾加上 er 就變成比較級，taller 的意思是「更高的」，用來比較兩個人或東西。例如：I am taller than you.（我比你高。）",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_004（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-005",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "They ___ playing basketball now.（他們現在正在打籃球）空格應填入哪一個字？",
+      "choices": [
+        "am",
+        "is",
+        "be",
+        "are"
+      ],
+      "answer": 3,
+      "explanation": "主詞 They（他們）要搭配 be 動詞 are，寫成 They are playing basketball now.（他們現在正在打籃球。）am 只給 I 用，is 給第三人稱單數用，主詞和 be 動詞要互相搭配。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_005（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-006",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "店員說：It's ninety dollars. 表示這樣東西賣多少錢？",
+      "choices": [
+        "九元",
+        "十九元",
+        "九十元",
+        "九百元"
+      ],
+      "answer": 2,
+      "explanation": "ninety 的意思是「九十」，所以 It's ninety dollars. 是「九十元」。nine 是九，nineteen 是十九，nine hundred 是九百，數字要看清楚。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_006（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-007",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "We ___ in Tainan last week.（我們上星期在台南）空格應填入哪一個字？",
+      "choices": [
+        "were",
+        "was",
+        "are",
+        "is"
+      ],
+      "answer": 0,
+      "explanation": "last week（上星期）是過去的時間，主詞 We（我們）的 be 動詞過去式要用 were，寫成 We were in Tainan last week.（我們上星期在台南。）was 是給 I、he、she、it 用的過去式。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_007（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-008",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "She is ___ to music.（她正在聽音樂）空格應填入哪一個字？",
+      "choices": [
+        "listen",
+        "listening",
+        "listens",
+        "listened"
+      ],
+      "answer": 1,
+      "explanation": "前面有 be 動詞 is，表示現在進行式，動詞要加 ing，寫成 She is listening to music.（她正在聽音樂。）listens 是現在簡單式，listened 是過去式，都不能接在 is 後面表示進行。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_008（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-009",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "形容詞 big（大的）的比較級是下列哪一個？",
+      "choices": [
+        "biger",
+        "more big",
+        "bigger",
+        "bigest"
+      ],
+      "answer": 2,
+      "explanation": "big 的比較級是 bigger，要先重複字尾的 g 再加 er，例如：An elephant is bigger than a dog.（大象比狗大。）短母音加子音結尾的形容詞，變比較級時通常要重複字尾字母。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_009（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-010",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "He ___ TV last night.（他昨晚看了電視）空格應填入哪一個字？",
+      "choices": [
+        "watched",
+        "watches",
+        "watch",
+        "watching"
+      ],
+      "answer": 0,
+      "explanation": "last night（昨晚）表示過去的時間，動詞要用過去式 watched，寫成 He watched TV last night.（他昨晚看了電視。）規則動詞的過去式是在字尾加上 ed。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_010（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-011",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "A: How much is the cap?  B: ___  下列哪一個回答最合適？",
+      "choices": [
+        "It's ten years old.",
+        "I like it very much.",
+        "It's on the desk.",
+        "It's fifty dollars."
+      ],
+      "answer": 3,
+      "explanation": "How much is the cap?（這頂帽子多少錢？）是在問價錢，所以要回答 It's fifty dollars.（五十元。）回答年紀、喜好或位置都答非所問。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_011（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-012",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "I am taller than my sister. 這句話的中文意思是什麼？",
+      "choices": [
+        "我和妹妹一樣高。",
+        "我比妹妹高。",
+        "妹妹比我高。",
+        "我是全家最矮的。"
+      ],
+      "answer": 1,
+      "explanation": "taller than 的意思是「比……高」，所以這句話是「我比妹妹（姊姊）高」。比較級句型「A is 形容詞er than B」表示 A 勝過 B，方向不要弄反了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_012（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-013",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "___ you at school yesterday?（你昨天在學校嗎？）空格應填入哪一個字？",
+      "choices": [
+        "Were",
+        "Was",
+        "Do",
+        "Is"
+      ],
+      "answer": 0,
+      "explanation": "主詞是 you，過去式的 be 動詞要用 were，問句把 Were 放到句首：Were you at school yesterday?（你昨天在學校嗎？）Was 是搭配 I、he、she、it 的過去式。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_013（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-014",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "Look! The birds are ___.（看！鳥兒們正在飛）空格應填入哪一個字？",
+      "choices": [
+        "fly",
+        "flys",
+        "flying",
+        "flied"
+      ],
+      "answer": 2,
+      "explanation": "Look!（看！）提示事情正在發生，要用現在進行式，are 後面接 flying，寫成 The birds are flying.（鳥兒們正在飛。）fly 直接加 ing 即可，不用改變字尾。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_014（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-015",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "動詞 go（去）的過去式是下列哪一個？",
+      "choices": [
+        "goed",
+        "went",
+        "goes",
+        "going"
+      ],
+      "answer": 1,
+      "explanation": "go 是不規則動詞，過去式是 went，例如：I went to Kaohsiung last summer.（我去年夏天去了高雄。）不規則動詞不能直接加 ed，要一個一個記起來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_015（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-016",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "A: What are you doing?  B: ___  下列哪一個回答正確？",
+      "choices": [
+        "I did my homework yesterday.",
+        "I do my homework every day, yes.",
+        "I can homework.",
+        "I'm doing my homework."
+      ],
+      "answer": 3,
+      "explanation": "What are you doing?（你正在做什麼？）問的是現在正在進行的事，要用現在進行式回答：I'm doing my homework.（我正在做功課。）用過去式或簡單式回答，時態就對不上了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_016（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-017",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "An elephant is ___ than a mouse.（大象比老鼠大）空格應填入哪一個字？",
+      "choices": [
+        "bigger",
+        "big",
+        "biggest",
+        "more bigger"
+      ],
+      "answer": 0,
+      "explanation": "句子裡有 than（比），要用比較級 bigger，寫成 An elephant is bigger than a mouse.（大象比老鼠大。）原級 big 不能和 than 連用，more bigger 則是重複比較，是錯誤的用法。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_017（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-018",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "閱讀對話：A: How much are these apples?  B: They're thirty dollars. 請問這些蘋果賣多少錢？",
+      "choices": [
+        "十三元",
+        "三十元",
+        "三元",
+        "三百元"
+      ],
+      "answer": 1,
+      "explanation": "thirty 的意思是「三十」，所以蘋果賣三十元。thirteen（十三）和 thirty（三十）發音相近，聽和讀的時候都要特別注意字尾的差別。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_018（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-019",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "She was happy because she ___ a gift.（她很開心，因為她收到了一份禮物）空格應填入哪一個字？",
+      "choices": [
+        "get",
+        "gets",
+        "getting",
+        "got"
+      ],
+      "answer": 3,
+      "explanation": "前面用了過去式 was，整句都在說過去的事，動詞 get 要用過去式 got，寫成 She was happy because she got a gift.（她很開心，因為她收到了一份禮物。）get 是不規則動詞，過去式不是 getted 而是 got。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_019（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-020",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "閱讀對話：A: Were you at the park last Sunday?  B: No, I wasn't. I was at the library. 請問 B 上星期日在哪裡？",
+      "choices": [
+        "公園",
+        "學校",
+        "圖書館",
+        "家裡"
+      ],
+      "answer": 2,
+      "explanation": "B 回答 No, I wasn't. 表示他不在公園，接著說 I was at the library.（我在圖書館。）閱讀對話時要看完整個回答，才能找到正確的答案。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_020（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-021",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "A: ___ is my pen?  B: It's on the desk.（我的筆在哪裡？在書桌上）空格應填入哪一個字？",
+      "choices": [
+        "What",
+        "Where",
+        "When",
+        "Who"
+      ],
+      "answer": 1,
+      "explanation": "回答是 It's on the desk.（在書桌上），說的是地點，所以問句要用問地方的 Where。（我的筆在哪裡？）What 問「什麼東西」、When 問「什麼時候」、Who 問「誰」，要依照答句內容選對疑問詞。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_021（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-022",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "一星期的順序是 Sunday, Monday, ___, Wednesday...。空格裡的「星期二」英文是哪一個？",
+      "choices": [
+        "Thursday",
+        "Friday",
+        "Tuesday",
+        "Saturday"
+      ],
+      "answer": 2,
+      "explanation": "星期日到星期六依序是 Sunday、Monday、Tuesday、Wednesday...，所以 Monday 和 Wednesday 中間的星期二是 Tuesday。Thursday 是星期四、Friday 是星期五、Saturday 是星期六，星期的順序要記熟。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_022（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-023",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "Fish can ___ in the water.（魚會在水裡游泳）空格應填入哪一個字？",
+      "choices": [
+        "swim",
+        "swims",
+        "swimming",
+        "swam"
+      ],
+      "answer": 0,
+      "explanation": "助動詞 can（會、能）後面要接原形動詞，所以用 swim，寫成 Fish can swim in the water.（魚會在水裡游泳。）swims 是第三人稱單數現在式、swam 是過去式，都不能接在 can 後面。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_023（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-024",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "My father ___ coffee every morning.（我爸爸每天早上喝咖啡）空格應填入哪一個字？",
+      "choices": [
+        "drink",
+        "drinks",
+        "drinking",
+        "to drink"
+      ],
+      "answer": 1,
+      "explanation": "主詞 My father 是第三人稱單數，又有 every morning（每天早上）表示習慣，動詞現在式要加 s，用 drinks。（我爸爸每天早上喝咖啡。）drink 沒加 s 只能用在 I、you 或複數主詞。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_024（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-025",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "The ball is under the chair. 句中 under 的意思是什麼？",
+      "choices": [
+        "在……上面",
+        "在……旁邊",
+        "在……前面",
+        "在……下面"
+      ],
+      "answer": 3,
+      "explanation": "under 是「在……下面」的意思，所以 The ball is under the chair. 是「球在椅子下面」。在上面用 on、在旁邊用 next to、在前面用 in front of，方位介系詞各有不同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_025（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-026",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "Look at the dark clouds! It ___ rain soon.（看那烏雲！快要下雨了）空格應填入哪一個字？",
+      "choices": [
+        "is going to",
+        "are going to",
+        "am going to",
+        "go to"
+      ],
+      "answer": 0,
+      "explanation": "主詞 It 是單數，表示「即將、預計」要用 be going to，be 動詞用 is，寫成 It is going to rain soon.（快要下雨了。）are 給複數主詞、am 只給 I 用，主詞和 be 動詞要搭配正確。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_026（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-027",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "I want ___ a doctor in the future.（我將來想當醫生）空格應填入哪一個字？",
+      "choices": [
+        "be",
+        "to be",
+        "being",
+        "am"
+      ],
+      "answer": 1,
+      "explanation": "want 後面要接不定詞「to＋原形動詞」，所以用 to be，寫成 I want to be a doctor.（我想當醫生。）直接接 be 或 being 都不對，want to do something 是固定用法。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_027（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-028",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "Yushan (Mt. Jade) is the ___ mountain in Taiwan.（玉山是台灣最高的山）空格應填入哪一個字？",
+      "choices": [
+        "tall",
+        "taller",
+        "tallest",
+        "more tall"
+      ],
+      "answer": 2,
+      "explanation": "句中有 the，又有範圍 in Taiwan（在台灣），表示「最……」要用最高級 tallest，寫成 the tallest mountain（最高的山）。taller 是比較級，用在兩者相比；原級 tall 不能和 the 一起表示最高級。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_028（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-029",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "閱讀對話：A: What day is the school picnic?  B: It's on Wednesday, not Tuesday. 請問學校的野餐在星期幾？",
+      "choices": [
+        "星期三",
+        "星期二",
+        "星期四",
+        "星期一"
+      ],
+      "answer": 0,
+      "explanation": "B 說 It's on Wednesday, not Tuesday.（是星期三，不是星期二），所以野餐在星期三。閱讀時看到 not（不是）要特別小心，別把被否定掉的 Tuesday 當成答案。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_029（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    },
+    {
+      "id": "english-g6-teb-030",
+      "unitId": "english-6-mixed",
+      "type": "choice",
+      "prompt": "閱讀短文：Amy gets up at six every day. She eats breakfast and then goes to school by bus. 請問 Amy 怎麼去上學？",
+      "choices": [
+        "走路",
+        "騎腳踏車",
+        "開車",
+        "搭公車"
+      ],
+      "answer": 3,
+      "explanation": "短文說 goes to school by bus（搭公車去上學），所以 Amy 是搭公車。by bus 表示交通方式「搭公車」，by 後面接不同的交通工具就代表不同的通勤方法。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "taiwan-exam-bank",
+      "sourceNote": "sancola1219-collab/taiwan-exam-bank@3568bd4 elem_english_6_030（授權未標示，見 data/licenses/taiwan-exam-bank.txt）"
+    }
+  ]
+}

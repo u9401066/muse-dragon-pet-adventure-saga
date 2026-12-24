@@ -11,7 +11,7 @@ export const subjectSchema = z.enum([
   'chinese', 'math', 'english', 'science', 'social', 'art', 'health', 'integrated',
 ]);
 
-/** 適用年級：2＝練習場、3–6＝國小、7＝國一（WORLD §8） */
+/** 適用年級：2＝序章、3–6＝國小、7＝國一（WORLD §8） */
 export const gradeSchema = z.number().int().min(2).max(7);
 
 export const questionSchema = z
@@ -30,6 +30,12 @@ export const questionSchema = z
     sourceNote: z.string().optional(),
     zhuyin: z.boolean().optional(),
     curriculumCodes: z.array(z.string()).optional(),
+    /** 選填附圖：SVG 原始碼。一律以 <img src="data:…"> 載入，不插入 DOM；不得含腳本或外部連結 */
+    figure: z
+      .string()
+      .startsWith('<svg')
+      .refine((s) => !/<script|<foreignObject|<image|\son\w+\s*=|(?:href|src)\s*=|url\(\s*['"]?https?:/i.test(s), '附圖含不允許的內容')
+      .optional(),
   })
   .superRefine((q, ctx) => {
     if (q.type === 'choice') {
