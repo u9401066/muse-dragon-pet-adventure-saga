@@ -142,9 +142,19 @@ describe('喚名戰的預告和實際結算一致', () => {
   const rival = (id: string) => foes.find(f => f.id === id)!;
   const q = { difficulty: 1 } as const;
   const fresh = newDuel(500);
+  test('信使馬轉圈時架盾，衝撞時才消耗並回血，逾時也只回一次', () => {
+    const f = rival('lost-courier-horse');
+    const raised = cast({ ...fresh, turn: 2, stars: 2, hp: 60 }, 'guard', f).next;
+    const ready = answer(raised, false, q, f, 0).next;
+    expect(ready).toMatchObject({ hp: 60, shield: true, turn: 3 });
+    const late = timeout(ready, f);
+    expect(late).toMatchObject({ blocked: true, next: { hp: 69, shield: false } });
+    expect(answer(late.next, false, q, f, 0).next.hp).toBe(69);
+    expect(timeout({ ...ready, hp: 97 }, f).next.hp).toBe(100);
+  });
   test('在正確的回合或維持指定狀態時答對才有劍技加成', () => {
     for (const [id, change, extra] of [
-      ['parchment-wyvern', { turn: 2 }, 2], ['grain-measure', { stars: 2 }, 5],
+      ['bookworm', { turn: 2 }, 4], ['parchment-wyvern', { turn: 2 }, 2], ['grain-measure', { stars: 2 }, 5],
       ['cairn-hound', { turn: 3 }, 6], ['fog-bell', { turn: 5 }, 5], ['chest-mimic', { shield: true }, 3], ['ink-wraith', { streak: 2 }, 3],
     ] as const) {
       const f = rival(id), d = { ...fresh, ...change };
@@ -159,7 +169,7 @@ describe('喚名戰的預告和實際結算一致', () => {
     for (const [id, turn, streak, skill, extra] of [
       ['gate-gargoyle', 3, 0, 'breath', 8], ['straw-guard', 2, 0, 'breath', 6],
       ['loose-page', 1, 0, 'breath', 7], ['old-treant', 2, 2, 'breath', 5],
-      ['net-crab', 3, 3, 'breath', 9], ['hollow-armor', 4, 4, 'combo', 10],
+      ['chained-tome', 5, 5, 'combo', 12], ['net-crab', 3, 3, 'breath', 9], ['hollow-armor', 4, 4, 'combo', 10],
     ] as const) {
       const f = rival(id), d = { ...fresh, turn, streak, stars:5 };
       expect(opening(fresh, f)).toBeUndefined();
@@ -181,8 +191,8 @@ describe('喚名戰的預告和實際結算一致', () => {
     expect(timeout({ ...d, turn:0 }, f).next.hp).toBe(70);
     expect(answer({ ...d, hp:99 }, true, q, f, 0).next.hp).toBe(100);
   });
-  test('塞壬與雷鳥的大招依前面的作答減傷，答錯當題或逾時不改預告', () => {
-    for (const [id, streak, hit] of [['prow-siren',2,14], ['half-thunderbird',1,21]] as const) {
+  test('塞壬、酒杯小妖與雷鳥的大招依前面的作答減傷，答錯當題或逾時不改預告', () => {
+    for (const [id, streak, hit] of [['tankard-imp',1,10], ['prow-siren',2,14], ['half-thunderbird',1,21]] as const) {
       const f = rival(id), d = { ...fresh, streak, turn:f.period - 1 };
       expect(opening({ ...d, streak:streak - 1 }, f)).toBeUndefined();
       expect(answer(d, false, q, f, 0).taken).toBe(hit);
