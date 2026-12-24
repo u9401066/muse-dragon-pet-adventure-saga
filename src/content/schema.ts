@@ -222,6 +222,7 @@ export const storyChapterSchema = z
   })
   .superRefine(checkNodes);
 
+export type ReadingLevel = 'retrieve' | 'infer' | 'interpret' | 'evaluate';
 export type StoryChapter = z.infer<typeof storyChapterSchema>;
 
 // ── 書庫：獨立短篇閱讀（docs/reading.md）──────────────────────
@@ -484,7 +485,24 @@ const itemBase = {
   text: z.string().min(1).max(60),
   /** assets/ 底下的圖檔路徑；還沒有圖就不寫，畫面會用墨線圖示代替 */
   art: z.string().regex(/^items\/item-[a-z0-9-]+\.webp$/).optional(),
+  /** 對應 docs/item-plan.tsv 的編號；填了就要照該列的部位、能力與定價 */
+  plan: z.string().optional(),
 };
+const slotSchema = z.enum(['weapon', 'shield', 'helm', 'armor', 'gloves', 'boots', 'belt', 'charm', 'ring', 'cape', 'bell', 'crest']);
+/**
+ * 詛咒：戴上就脫不下來，還有副作用。從行囊挑戰最難的題目，贏了才解開（docs/items.md）。
+ * 副作用只准是百分比能力，才不會讓孩子無法作答或無法走路。
+ */
+export const curseSchema = z.object({
+  side: z.object({ kind: z.enum(['slash', 'breath', 'guard', 'time', 'pace']), amount: z.number().min(0.05).max(0.2) }),
+  /** 纏在上面的東西，也是解咒戰的對手名稱 */
+  name: z.string().min(1).max(12), intro: z.string().min(1).max(80),
+  /** 解咒時一字一字補回的句子 */
+  inscription: z.string().min(6).max(14),
+  /** 解開之後：真名、看見的真相、行囊裡的新說明 */
+  trueName: z.string().min(1).max(8), restored: z.string().min(1).max(90), text: z.string().min(1).max(60),
+});
+export type Curse = z.infer<typeof curseSchema>;
 /** 裝備能力，一件只有一種。數值為小幅加成，不取代答題（docs/items.md） */
 export const perkSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.enum(['slash', 'breath', 'guard', 'time', 'pace', 'sight']), amount: z.number().min(0.01).max(0.2) }),
@@ -499,11 +517,21 @@ export const itemSchema = z.discriminatedUnion('kind', [
   z.object({ ...itemBase, kind: z.literal('decor') }),
   /** 用掉就沒有的旅途用品：hint 劃掉一個錯誤選項、heal 戰鬥中恢復體力、home 回到長明城 */
   z.object({ ...itemBase, kind: z.literal('tool'), use: z.enum(['hint', 'heal', 'home']) }),
-  /** 裝備：weapon、shield、charm 給希爾薇，cape、bell 給幼龍 */
-  z.object({ ...itemBase, kind: z.literal('gear'), slot: z.enum(['weapon', 'shield', 'charm', 'cape', 'bell']), perk: perkSchema }),
+  /** 鍛造用的材料：from 是會掉落它的失名者種類，或從地圖上撿到 */
+  z.object({ ...itemBase, kind: z.literal('material'), from: z.enum(['stone', 'paper', 'sea', 'wild', 'relic', 'found']) }),
+  /** 見聞：沒有能力，值得一讀的小東西。story 為 60–200 字 */
+  z.object({ ...itemBase, kind: z.literal('keepsake'), story: z.string().min(40).max(240) }),
+  /** 裝備：cape、bell、crest 給幼龍，其餘給希爾薇 */
+  z.object({ ...itemBase, kind: z.literal('gear'), slot: slotSchema, /** 屬於哪一套（sets.json） */ set: z.string().optional(), perk: perkSchema, curse: curseSchema.optional() }),
 ]);
 export const itemFileSchema = z.object({ items: z.array(itemSchema).min(1) })
   .refine((f) => new Set(f.items.map((i) => i.id)).size === f.items.length, '物品 id 不可重複');
+/** 套裝：湊滿件數就多一份能力 */
+export const setFileSchema = z.object({ sets: z.array(z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/), name: z.string().min(1).max(8), text: z.string().min(1).max(60),
+  bonus: z.array(z.object({ pieces: z.number().int().min(2).max(5), perk: perkSchema })).min(1).max(2),
+})) });
+export type GearSet = z.infer<typeof setFileSchema>['sets'][number];
 export type Item = z.infer<typeof itemSchema>;
 export type Gear = Extract<Item, { kind: 'gear' }>;
 

@@ -1,6 +1,6 @@
 /** 存檔驗證與遷移。舊版逐版升級；讀不懂的存檔一律保留原檔、不覆寫 */
 import { z } from 'zod';
-import { defaultSave, SUBJECTS, type SaveData, type Subject, type SubjectProgress } from './types.ts';
+import { defaultSave, SLOTS, SUBJECTS, type SaveData, type Subject, type SubjectProgress } from './types.ts';
 
 const count = z.number().int().nonnegative();
 const worn = z.string().nullable();
@@ -41,15 +41,18 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
     surveyed: z.array(z.string()),
     walked: z.array(point),
     opened: z.array(z.string()),
+    lifted: z.array(z.string()).default([]),
   }),
   inventory: z.array(z.object({ item: z.string(), count })),
-  equipment: z.object({ weapon: worn, shield: worn, charm: worn, cape: worn, bell: worn }),
+  equipment: z.object(Object.fromEntries(SLOTS.map((s) => [s, worn.default(null)]))),
   nest: z.array(z.string()),
   visitorLog: z.array(z.object({ nickname: z.string(), action: z.string(), at: z.string() })),
   workXpLog: z.array(z.object({ date: z.string(), source: z.string(), xp: z.number() })),
   daily: z.object({ date: z.string(), careXp: count, careBond: count, workXp: count, found: count, practiced: z.array(z.string()), haggled: z.enum(['won', 'lost']).nullable() }),
   settings: z.object({
     sound: z.boolean(), reducedMotion: z.boolean(), zhuyin: z.boolean(), time: z.enum(['standard', 'relaxed', 'off']),
+    // 後來才加的設定：舊存檔沒有時補上預設值，不必升版
+    voice: z.boolean().default(true), subtitle: z.enum(['zh', 'both', 'en', 'listen']).default('zh'),
     visitor: z.object({ sparkDailyCap: count, sparkPerVisitorCap: count, leaderboardPublic: z.boolean(), allowGuestSave: z.boolean() }).optional(),
   }),
   sync: z.object({ rev: count, updatedAt: z.string(), deviceId: z.string(), batches: z.array(z.string()) }),

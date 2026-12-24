@@ -1,0 +1,521 @@
+編號	年級	地點	種類	部位	來源	能力	數值	價格	套裝	已完成
+g3-1-01	3	石磨鎮	gear	weapon	商店	slash	0.08	120		mill-blade
+g3-1-02	3	石磨鎮	gear	gloves	商店	slash	0.04	70		
+g3-1-03	3	石磨鎮	gear	ring	商店	time	0.04	90		
+g3-1-04	3	石磨鎮	gear	belt	尋得	time	0.03			
+g3-1-05	3	石磨鎮	gear	charm	尋得	stars	1			wheat-knot
+g3-1-06	3	石磨鎮	gear	helm	套裝	time	0.06		road-3	
+g3-1-07	3	石磨鎮	gear	belt	套裝	guard	0.03		road-3	
+g3-1-08	3	石磨鎮	gear	bell	套裝	berry	1		wing-3	
+g3-1-09	3	石磨鎮	gear	ring	詛咒	time	0.2			clinging-ring
+g3-1-10	3	石磨鎮	material		復名後掉落					
+g3-1-11	3	石磨鎮	material		復名後掉落					
+g3-1-12	3	石磨鎮	material		尋得					
+g3-1-13	3	石磨鎮	food		商店			8		
+g3-1-14	3	石磨鎮	food		商店			14		
+g3-1-15	3	石磨鎮	food		商店			22		
+g3-1-16	3	石磨鎮	decor		商店			60		
+g3-1-17	3	石磨鎮	decor		商店			120		
+g3-1-18	3	石磨鎮	decor		商店			220		
+g3-1-19	3	石磨鎮	keepsake		尋得					
+g3-1-20	3	石磨鎮	keepsake		尋得					
+g3-1-21	3	石磨鎮	keepsake		尋得					
+g3-1-22	3	石磨鎮	keepsake		尋得					
+g3-1-23	3	石磨鎮	keepsake		尋得					
+g3-1-24	3	石磨鎮	keepsake		尋得					
+g3-1-25	3	石磨鎮	keepsake		尋得					
+g3-1-26	3	石磨鎮	keepsake		尋得					
+g3-2-01	3	三燈港	gear	shield	商店	guard	0.1	90		door-shield
+g3-2-02	3	三燈港	gear	boots	商店	pace	0.07	80		
+g3-2-03	3	三燈港	gear	cape	商店	breath	0.08	110		wool-cape
+g3-2-04	3	三燈港	gear	armor	尋得	pace	0.03			
+g3-2-05	3	三燈港	gear	gloves	尋得	berry	1			
+g3-2-06	3	三燈港	gear	armor	套裝	guard	0.05		road-3	
+g3-2-07	3	三燈港	gear	charm	套裝	sight	0.1		arms-3	
+g3-2-08	3	三燈港	gear	crest	套裝	breath	0.04		wing-3	
+g3-2-09	3	三燈港	gear	boots	詛咒	pace	0.1			
+g3-2-10	3	三燈港	material		復名後掉落					
+g3-2-11	3	三燈港	material		復名後掉落					
+g3-2-12	3	三燈港	material		尋得					
+g3-2-13	3	三燈港	food		商店			8		
+g3-2-14	3	三燈港	food		商店			14		
+g3-2-15	3	三燈港	food		商店			22		
+g3-2-16	3	三燈港	decor		商店			60		
+g3-2-17	3	三燈港	decor		商店			120		
+g3-2-18	3	三燈港	decor		商店			220		
+g3-2-19	3	三燈港	keepsake		尋得					
+g3-2-20	3	三燈港	keepsake		尋得					
+g3-2-21	3	三燈港	keepsake		尋得					
+g3-2-22	3	三燈港	keepsake		尋得					
+g3-2-23	3	三燈港	keepsake		尋得					
+g3-2-24	3	三燈港	keepsake		尋得					
+g3-2-25	3	三燈港	keepsake		尋得					
+g3-2-26	3	三燈港	keepsake		尋得					
+g3-3-01	3	岔路旅店	gear	helm	商店	time	0.06	90		
+g3-3-02	3	岔路旅店	gear	belt	商店	guard	0.03	60		
+g3-3-03	3	岔路旅店	gear	bell	商店	berry	1	160		sheep-bell
+g3-3-04	3	岔路旅店	gear	weapon	尋得	breath	0.04			
+g3-3-05	3	岔路旅店	gear	cape	尋得	guard	0.03			
+g3-3-06	3	岔路旅店	gear	weapon	套裝	slash	0.1		arms-3	
+g3-3-07	3	岔路旅店	gear	gloves	套裝	slash	0.04		road-3	
+g3-3-08	3	岔路旅店	gear	ring	套裝	time	0.04		arms-3	
+g3-3-09	3	岔路旅店	gear	helm	詛咒	time	0.08			
+g3-3-10	3	岔路旅店	material		復名後掉落					
+g3-3-11	3	岔路旅店	material		復名後掉落					
+g3-3-12	3	岔路旅店	material		尋得					
+g3-3-13	3	岔路旅店	food		商店			8		
+g3-3-14	3	岔路旅店	food		商店			14		
+g3-3-15	3	岔路旅店	food		商店			22		
+g3-3-16	3	岔路旅店	decor		商店			60		
+g3-3-17	3	岔路旅店	decor		商店			120		
+g3-3-18	3	岔路旅店	decor		商店			220		
+g3-3-19	3	岔路旅店	keepsake		尋得					
+g3-3-20	3	岔路旅店	keepsake		尋得					
+g3-3-21	3	岔路旅店	keepsake		尋得					
+g3-3-22	3	岔路旅店	keepsake		尋得					
+g3-3-23	3	岔路旅店	keepsake		尋得					
+g3-3-24	3	岔路旅店	keepsake		尋得					
+g3-3-25	3	岔路旅店	keepsake		尋得					
+g3-3-26	3	岔路旅店	keepsake		尋得					
+g3-4-01	3	風鈴哨塔・東境哨站	gear	armor	商店	guard	0.05	130		
+g3-4-02	3	風鈴哨塔・東境哨站	gear	charm	商店	sight	0.2	120		lookout-glass
+g3-4-03	3	風鈴哨塔・東境哨站	gear	crest	商店	breath	0.04	80		
+g3-4-04	3	風鈴哨塔・東境哨站	gear	shield	尋得	time	0.04			
+g3-4-05	3	風鈴哨塔・東境哨站	gear	bell	尋得	stars	1			
+g3-4-06	3	風鈴哨塔・東境哨站	gear	shield	套裝	guard	0.1		arms-3	
+g3-4-07	3	風鈴哨塔・東境哨站	gear	boots	套裝	pace	0.07		road-3	
+g3-4-08	3	風鈴哨塔・東境哨站	gear	cape	套裝	breath	0.07		wing-3	
+g3-4-09	3	風鈴哨塔・東境哨站	gear	crest	詛咒	breath	0.06			
+g3-4-10	3	風鈴哨塔・東境哨站	material		復名後掉落					
+g3-4-11	3	風鈴哨塔・東境哨站	material		復名後掉落					
+g3-4-12	3	風鈴哨塔・東境哨站	material		尋得					
+g3-4-13	3	風鈴哨塔・東境哨站	food		商店			8		
+g3-4-14	3	風鈴哨塔・東境哨站	food		商店			14		
+g3-4-15	3	風鈴哨塔・東境哨站	food		商店			22		
+g3-4-16	3	風鈴哨塔・東境哨站	decor		商店			60		
+g3-4-17	3	風鈴哨塔・東境哨站	decor		商店			120		
+g3-4-18	3	風鈴哨塔・東境哨站	decor		商店			220		
+g3-4-19	3	風鈴哨塔・東境哨站	keepsake		尋得					
+g3-4-20	3	風鈴哨塔・東境哨站	keepsake		尋得					
+g3-4-21	3	風鈴哨塔・東境哨站	keepsake		尋得					
+g3-4-22	3	風鈴哨塔・東境哨站	keepsake		尋得					
+g3-4-23	3	風鈴哨塔・東境哨站	keepsake		尋得					
+g3-4-24	3	風鈴哨塔・東境哨站	keepsake		尋得					
+g3-4-25	3	風鈴哨塔・東境哨站	keepsake		尋得					
+g3-4-26	3	風鈴哨塔・東境哨站	keepsake		尋得					
+g4-1-01	4	七井礦場	gear	armor	商店	guard	0.06	160		
+g4-1-02	4	七井礦場	gear	charm	商店	sight	0.12	120		
+g4-1-03	4	七井礦場	gear	crest	商店	breath	0.05	100		
+g4-1-04	4	七井礦場	gear	armor	尋得	pace	0.04			
+g4-1-05	4	七井礦場	gear	boots	尋得	sight	0.09			
+g4-1-06	4	七井礦場	gear	shield	套裝	guard	0.12		arms-4	
+g4-1-07	4	七井礦場	gear	boots	套裝	pace	0.09		road-4	
+g4-1-08	4	七井礦場	gear	cape	套裝	breath	0.09		wing-4	
+g4-1-09	4	七井礦場	gear	gloves	詛咒	slash	0.07			
+g4-1-10	4	七井礦場	material		復名後掉落					
+g4-1-11	4	七井礦場	material		復名後掉落					
+g4-1-12	4	七井礦場	material		尋得					
+g4-1-13	4	七井礦場	food		商店			10		
+g4-1-14	4	七井礦場	food		商店			16		
+g4-1-15	4	七井礦場	food		商店			24		
+g4-1-16	4	七井礦場	decor		商店			80		
+g4-1-17	4	七井礦場	decor		商店			140		
+g4-1-18	4	七井礦場	decor		商店			240		
+g4-1-19	4	七井礦場	keepsake		尋得					
+g4-1-20	4	七井礦場	keepsake		尋得					
+g4-1-21	4	七井礦場	keepsake		尋得					
+g4-1-22	4	七井礦場	keepsake		尋得					
+g4-1-23	4	七井礦場	keepsake		尋得					
+g4-1-24	4	七井礦場	keepsake		尋得					
+g4-1-25	4	七井礦場	keepsake		尋得					
+g4-1-26	4	七井礦場	keepsake		尋得					
+g4-2-01	4	晚鐘號	gear	weapon	商店	slash	0.12	180		
+g4-2-02	4	晚鐘號	gear	gloves	商店	slash	0.05	80		
+g4-2-03	4	晚鐘號	gear	ring	商店	time	0.05	110		
+g4-2-04	4	晚鐘號	gear	charm	尋得	stars	1			
+g4-2-05	4	晚鐘號	gear	crest	尋得	sight	0.06			
+g4-2-06	4	晚鐘號	gear	helm	套裝	time	0.07		road-4	
+g4-2-07	4	晚鐘號	gear	belt	套裝	guard	0.03		road-4	
+g4-2-08	4	晚鐘號	gear	bell	套裝	berry	1		wing-4	
+g4-2-09	4	晚鐘號	gear	helm	詛咒	time	0.1			
+g4-2-10	4	晚鐘號	material		復名後掉落					
+g4-2-11	4	晚鐘號	material		復名後掉落					
+g4-2-12	4	晚鐘號	material		尋得					
+g4-2-13	4	晚鐘號	food		商店			10		
+g4-2-14	4	晚鐘號	food		商店			16		
+g4-2-15	4	晚鐘號	food		商店			24		
+g4-2-16	4	晚鐘號	decor		商店			80		
+g4-2-17	4	晚鐘號	decor		商店			140		
+g4-2-18	4	晚鐘號	decor		商店			240		
+g4-2-19	4	晚鐘號	keepsake		尋得					
+g4-2-20	4	晚鐘號	keepsake		尋得					
+g4-2-21	4	晚鐘號	keepsake		尋得					
+g4-2-22	4	晚鐘號	keepsake		尋得					
+g4-2-23	4	晚鐘號	keepsake		尋得					
+g4-2-24	4	晚鐘號	keepsake		尋得					
+g4-2-25	4	晚鐘號	keepsake		尋得					
+g4-2-26	4	晚鐘號	keepsake		尋得					
+g4-3-01	4	羊皮紙坊	gear	shield	商店	guard	0.12	170		
+g4-3-02	4	羊皮紙坊	gear	boots	商店	pace	0.09	90		
+g4-3-03	4	羊皮紙坊	gear	cape	商店	breath	0.09	130		
+g4-3-04	4	羊皮紙坊	gear	belt	尋得	time	0.04			
+g4-3-05	4	羊皮紙坊	gear	ring	尋得	slash	0.03			
+g4-3-06	4	羊皮紙坊	gear	armor	套裝	guard	0.06		road-4	
+g4-3-07	4	羊皮紙坊	gear	charm	套裝	sight	0.12		arms-4	
+g4-3-08	4	羊皮紙坊	gear	crest	套裝	breath	0.05		wing-4	
+g4-3-09	4	羊皮紙坊	gear	shield	詛咒	guard	0.17			
+g4-3-10	4	羊皮紙坊	material		復名後掉落					
+g4-3-11	4	羊皮紙坊	material		復名後掉落					
+g4-3-12	4	羊皮紙坊	material		尋得					
+g4-3-13	4	羊皮紙坊	food		商店			10		
+g4-3-14	4	羊皮紙坊	food		商店			16		
+g4-3-15	4	羊皮紙坊	food		商店			24		
+g4-3-16	4	羊皮紙坊	decor		商店			80		
+g4-3-17	4	羊皮紙坊	decor		商店			140		
+g4-3-18	4	羊皮紙坊	decor		商店			240		
+g4-3-19	4	羊皮紙坊	keepsake		尋得					
+g4-3-20	4	羊皮紙坊	keepsake		尋得					
+g4-3-21	4	羊皮紙坊	keepsake		尋得					
+g4-3-22	4	羊皮紙坊	keepsake		尋得					
+g4-3-23	4	羊皮紙坊	keepsake		尋得					
+g4-3-24	4	羊皮紙坊	keepsake		尋得					
+g4-3-25	4	羊皮紙坊	keepsake		尋得					
+g4-3-26	4	羊皮紙坊	keepsake		尋得					
+g4-4-01	4	雲上牧場・舊渡口	gear	helm	商店	time	0.07	110		
+g4-4-02	4	雲上牧場・舊渡口	gear	belt	商店	guard	0.03	70		
+g4-4-03	4	雲上牧場・舊渡口	gear	bell	商店	berry	1	160		
+g4-4-04	4	雲上牧場・舊渡口	gear	weapon	尋得	breath	0.05			
+g4-4-05	4	雲上牧場・舊渡口	gear	cape	尋得	guard	0.03			
+g4-4-06	4	雲上牧場・舊渡口	gear	weapon	套裝	slash	0.12		arms-4	
+g4-4-07	4	雲上牧場・舊渡口	gear	gloves	套裝	slash	0.05		road-4	
+g4-4-08	4	雲上牧場・舊渡口	gear	ring	套裝	time	0.05		arms-4	
+g4-4-09	4	雲上牧場・舊渡口	gear	bell	詛咒	berry	1			
+g4-4-10	4	雲上牧場・舊渡口	material		復名後掉落					
+g4-4-11	4	雲上牧場・舊渡口	material		復名後掉落					
+g4-4-12	4	雲上牧場・舊渡口	material		尋得					
+g4-4-13	4	雲上牧場・舊渡口	food		商店			10		
+g4-4-14	4	雲上牧場・舊渡口	food		商店			16		
+g4-4-15	4	雲上牧場・舊渡口	food		商店			24		
+g4-4-16	4	雲上牧場・舊渡口	decor		商店			80		
+g4-4-17	4	雲上牧場・舊渡口	decor		商店			140		
+g4-4-18	4	雲上牧場・舊渡口	decor		商店			240		
+g4-4-19	4	雲上牧場・舊渡口	keepsake		尋得					
+g4-4-20	4	雲上牧場・舊渡口	keepsake		尋得					
+g4-4-21	4	雲上牧場・舊渡口	keepsake		尋得					
+g4-4-22	4	雲上牧場・舊渡口	keepsake		尋得					
+g4-4-23	4	雲上牧場・舊渡口	keepsake		尋得					
+g4-4-24	4	雲上牧場・舊渡口	keepsake		尋得					
+g4-4-25	4	雲上牧場・舊渡口	keepsake		尋得					
+g4-4-26	4	雲上牧場・舊渡口	keepsake		尋得					
+g5-1-01	5	無聲穀窖	gear	helm	商店	time	0.08	130		
+g5-1-02	5	無聲穀窖	gear	belt	商店	guard	0.03	80		
+g5-1-03	5	無聲穀窖	gear	bell	商店	berry	1	180		
+g5-1-04	5	無聲穀窖	gear	helm	尋得	hint	1			
+g5-1-05	5	無聲穀窖	gear	cape	尋得	breath	0.15			guard-scarf
+g5-1-06	5	無聲穀窖	gear	weapon	套裝	slash	0.14		arms-5	
+g5-1-07	5	無聲穀窖	gear	gloves	套裝	slash	0.06		road-5	
+g5-1-08	5	無聲穀窖	gear	ring	套裝	time	0.06		arms-5	
+g5-1-09	5	無聲穀窖	gear	weapon	詛咒	slash	0.2			debt-sword
+g5-1-10	5	無聲穀窖	material		復名後掉落					
+g5-1-11	5	無聲穀窖	material		復名後掉落					
+g5-1-12	5	無聲穀窖	material		尋得					
+g5-1-13	5	無聲穀窖	food		商店			12		
+g5-1-14	5	無聲穀窖	food		商店			18		
+g5-1-15	5	無聲穀窖	food		商店			26		
+g5-1-16	5	無聲穀窖	decor		商店			100		
+g5-1-17	5	無聲穀窖	decor		商店			160		
+g5-1-18	5	無聲穀窖	decor		商店			260		
+g5-1-19	5	無聲穀窖	keepsake		尋得					
+g5-1-20	5	無聲穀窖	keepsake		尋得					
+g5-1-21	5	無聲穀窖	keepsake		尋得					
+g5-1-22	5	無聲穀窖	keepsake		尋得					
+g5-1-23	5	無聲穀窖	keepsake		尋得					
+g5-1-24	5	無聲穀窖	keepsake		尋得					
+g5-1-25	5	無聲穀窖	keepsake		尋得					
+g5-1-26	5	無聲穀窖	keepsake		尋得					
+g5-2-01	5	雷痕崖	gear	armor	商店	guard	0.07	180		
+g5-2-02	5	雷痕崖	gear	charm	商店	sight	0.14	140		
+g5-2-03	5	雷痕崖	gear	crest	商店	breath	0.06	110		
+g5-2-04	5	雷痕崖	gear	belt	尋得	time	0.04			
+g5-2-05	5	雷痕崖	gear	bell	尋得	stars	1	260		ship-bell
+g5-2-06	5	雷痕崖	gear	shield	套裝	guard	0.14		arms-5	
+g5-2-07	5	雷痕崖	gear	boots	套裝	pace	0.1		road-5	
+g5-2-08	5	雷痕崖	gear	cape	套裝	breath	0.1		wing-5	
+g5-2-09	5	雷痕崖	gear	boots	詛咒	pace	0.15			
+g5-2-10	5	雷痕崖	material		復名後掉落					
+g5-2-11	5	雷痕崖	material		復名後掉落					
+g5-2-12	5	雷痕崖	material		尋得					
+g5-2-13	5	雷痕崖	food		商店			12		
+g5-2-14	5	雷痕崖	food		商店			18		
+g5-2-15	5	雷痕崖	food		商店			26		
+g5-2-16	5	雷痕崖	decor		商店			100		
+g5-2-17	5	雷痕崖	decor		商店			160		
+g5-2-18	5	雷痕崖	decor		商店			260		
+g5-2-19	5	雷痕崖	keepsake		尋得					
+g5-2-20	5	雷痕崖	keepsake		尋得					
+g5-2-21	5	雷痕崖	keepsake		尋得					
+g5-2-22	5	雷痕崖	keepsake		尋得					
+g5-2-23	5	雷痕崖	keepsake		尋得					
+g5-2-24	5	雷痕崖	keepsake		尋得					
+g5-2-25	5	雷痕崖	keepsake		尋得					
+g5-2-26	5	雷痕崖	keepsake		尋得					
+g5-3-01	5	封印書庫	gear	weapon	商店	slash	0.15	320		ridge-sword
+g5-3-02	5	封印書庫	gear	gloves	商店	slash	0.06	100		
+g5-3-03	5	封印書庫	gear	ring	商店	time	0.06	130		
+g5-3-04	5	封印書庫	gear	gloves	尋得	berry	1			
+g5-3-05	5	封印書庫	gear	crest	尋得	sight	0.07			
+g5-3-06	5	封印書庫	gear	helm	套裝	time	0.08		road-5	
+g5-3-07	5	封印書庫	gear	belt	套裝	guard	0.03		road-5	
+g5-3-08	5	封印書庫	gear	bell	套裝	berry	1		wing-5	
+g5-3-09	5	封印書庫	gear	charm	詛咒	sight	0.2			
+g5-3-10	5	封印書庫	material		復名後掉落					
+g5-3-11	5	封印書庫	material		復名後掉落					
+g5-3-12	5	封印書庫	material		尋得					
+g5-3-13	5	封印書庫	food		商店			12		
+g5-3-14	5	封印書庫	food		商店			18		
+g5-3-15	5	封印書庫	food		商店			26		
+g5-3-16	5	封印書庫	decor		商店			100		
+g5-3-17	5	封印書庫	decor		商店			160		
+g5-3-18	5	封印書庫	decor		商店			260		
+g5-3-19	5	封印書庫	keepsake		尋得					
+g5-3-20	5	封印書庫	keepsake		尋得					
+g5-3-21	5	封印書庫	keepsake		尋得					
+g5-3-22	5	封印書庫	keepsake		尋得					
+g5-3-23	5	封印書庫	keepsake		尋得					
+g5-3-24	5	封印書庫	keepsake		尋得					
+g5-3-25	5	封印書庫	keepsake		尋得					
+g5-3-26	5	封印書庫	keepsake		尋得					
+g5-4-01	5	回頭礁・東橋遺址	gear	shield	商店	guard	0.2	280		weir-shield
+g5-4-02	5	回頭礁・東橋遺址	gear	boots	商店	pace	0.1	100		
+g5-4-03	5	回頭礁・東橋遺址	gear	cape	商店	breath	0.1	150		
+g5-4-04	5	回頭礁・東橋遺址	gear	shield	尋得	time	0.06			
+g5-4-05	5	回頭礁・東橋遺址	gear	ring	尋得	slash	0.03			
+g5-4-06	5	回頭礁・東橋遺址	gear	armor	套裝	guard	0.07		road-5	
+g5-4-07	5	回頭礁・東橋遺址	gear	charm	套裝	sight	0.14		arms-5	
+g5-4-08	5	回頭礁・東橋遺址	gear	crest	套裝	breath	0.06		wing-5	
+g5-4-09	5	回頭礁・東橋遺址	gear	armor	詛咒	guard	0.1			
+g5-4-10	5	回頭礁・東橋遺址	material		復名後掉落					
+g5-4-11	5	回頭礁・東橋遺址	material		復名後掉落					
+g5-4-12	5	回頭礁・東橋遺址	material		尋得					
+g5-4-13	5	回頭礁・東橋遺址	food		商店			12		
+g5-4-14	5	回頭礁・東橋遺址	food		商店			18		
+g5-4-15	5	回頭礁・東橋遺址	food		商店			26		
+g5-4-16	5	回頭礁・東橋遺址	decor		商店			100		
+g5-4-17	5	回頭礁・東橋遺址	decor		商店			160		
+g5-4-18	5	回頭礁・東橋遺址	decor		商店			260		
+g5-4-19	5	回頭礁・東橋遺址	keepsake		尋得					
+g5-4-20	5	回頭礁・東橋遺址	keepsake		尋得					
+g5-4-21	5	回頭礁・東橋遺址	keepsake		尋得					
+g5-4-22	5	回頭礁・東橋遺址	keepsake		尋得					
+g5-4-23	5	回頭礁・東橋遺址	keepsake		尋得					
+g5-4-24	5	回頭礁・東橋遺址	keepsake		尋得					
+g5-4-25	5	回頭礁・東橋遺址	keepsake		尋得					
+g5-4-26	5	回頭礁・東橋遺址	keepsake		尋得					
+g6-1-01	6	衡塔	gear	shield	商店	guard	0.17	240		
+g6-1-02	6	衡塔	gear	boots	商店	pace	0.13	130		
+g6-1-03	6	衡塔	gear	cape	商店	breath	0.13	190		
+g6-1-04	6	衡塔	gear	armor	尋得	pace	0.05			
+g6-1-05	6	衡塔	gear	ring	尋得	slash	0.04			
+g6-1-06	6	衡塔	gear	armor	套裝	guard	0.09		road-6	
+g6-1-07	6	衡塔	gear	charm	套裝	sight	0.17		arms-6	
+g6-1-08	6	衡塔	gear	crest	套裝	breath	0.07		wing-6	
+g6-1-09	6	衡塔	gear	charm	詛咒	sight	0.2			
+g6-1-10	6	衡塔	material		復名後掉落					
+g6-1-11	6	衡塔	material		復名後掉落					
+g6-1-12	6	衡塔	material		尋得					
+g6-1-13	6	衡塔	food		商店			14		
+g6-1-14	6	衡塔	food		商店			20		
+g6-1-15	6	衡塔	food		商店			28		
+g6-1-16	6	衡塔	decor		商店			120		
+g6-1-17	6	衡塔	decor		商店			180		
+g6-1-18	6	衡塔	decor		商店			280		
+g6-1-19	6	衡塔	keepsake		尋得					
+g6-1-20	6	衡塔	keepsake		尋得					
+g6-1-21	6	衡塔	keepsake		尋得					
+g6-1-22	6	衡塔	keepsake		尋得					
+g6-1-23	6	衡塔	keepsake		尋得					
+g6-1-24	6	衡塔	keepsake		尋得					
+g6-1-25	6	衡塔	keepsake		尋得					
+g6-1-26	6	衡塔	keepsake		尋得					
+g6-2-01	6	星塔	gear	helm	商店	time	0.1	150		
+g6-2-02	6	星塔	gear	belt	商店	guard	0.04	100		
+g6-2-03	6	星塔	gear	bell	商店	berry	1	220		
+g6-2-04	6	星塔	gear	boots	尋得	sight	0.13			
+g6-2-05	6	星塔	gear	cape	尋得	guard	0.04			
+g6-2-06	6	星塔	gear	weapon	套裝	slash	0.17		arms-6	
+g6-2-07	6	星塔	gear	gloves	套裝	slash	0.07		road-6	
+g6-2-08	6	星塔	gear	ring	套裝	time	0.07		arms-6	
+g6-2-09	6	星塔	gear	belt	詛咒	guard	0.06			
+g6-2-10	6	星塔	material		復名後掉落					
+g6-2-11	6	星塔	material		復名後掉落					
+g6-2-12	6	星塔	material		尋得					
+g6-2-13	6	星塔	food		商店			14		
+g6-2-14	6	星塔	food		商店			20		
+g6-2-15	6	星塔	food		商店			28		
+g6-2-16	6	星塔	decor		商店			120		
+g6-2-17	6	星塔	decor		商店			180		
+g6-2-18	6	星塔	decor		商店			280		
+g6-2-19	6	星塔	keepsake		尋得					
+g6-2-20	6	星塔	keepsake		尋得					
+g6-2-21	6	星塔	keepsake		尋得					
+g6-2-22	6	星塔	keepsake		尋得					
+g6-2-23	6	星塔	keepsake		尋得					
+g6-2-24	6	星塔	keepsake		尋得					
+g6-2-25	6	星塔	keepsake		尋得					
+g6-2-26	6	星塔	keepsake		尋得					
+g6-3-01	6	書塔	gear	armor	商店	guard	0.09	220		
+g6-3-02	6	書塔	gear	charm	商店	sight	0.17	170		
+g6-3-03	6	書塔	gear	crest	商店	breath	0.07	140		
+g6-3-04	6	書塔	gear	shield	尋得	time	0.07			
+g6-3-05	6	書塔	gear	bell	尋得	stars	1			
+g6-3-06	6	書塔	gear	shield	套裝	guard	0.17		arms-6	
+g6-3-07	6	書塔	gear	boots	套裝	pace	0.13		road-6	
+g6-3-08	6	書塔	gear	cape	套裝	breath	0.13		wing-6	
+g6-3-09	6	書塔	gear	crest	詛咒	breath	0.1			
+g6-3-10	6	書塔	material		復名後掉落					
+g6-3-11	6	書塔	material		復名後掉落					
+g6-3-12	6	書塔	material		尋得					
+g6-3-13	6	書塔	food		商店			14		
+g6-3-14	6	書塔	food		商店			20		
+g6-3-15	6	書塔	food		商店			28		
+g6-3-16	6	書塔	decor		商店			120		
+g6-3-17	6	書塔	decor		商店			180		
+g6-3-18	6	書塔	decor		商店			280		
+g6-3-19	6	書塔	keepsake		尋得					
+g6-3-20	6	書塔	keepsake		尋得					
+g6-3-21	6	書塔	keepsake		尋得					
+g6-3-22	6	書塔	keepsake		尋得					
+g6-3-23	6	書塔	keepsake		尋得					
+g6-3-24	6	書塔	keepsake		尋得					
+g6-3-25	6	書塔	keepsake		尋得					
+g6-3-26	6	書塔	keepsake		尋得					
+g6-4-01	6	潮塔・路塔	gear	weapon	商店	slash	0.17	260		
+g6-4-02	6	潮塔・路塔	gear	gloves	商店	slash	0.07	120		
+g6-4-03	6	潮塔・路塔	gear	ring	商店	time	0.07	150		
+g6-4-04	6	潮塔・路塔	gear	helm	尋得	hint	1			
+g6-4-05	6	潮塔・路塔	gear	gloves	尋得	berry	1			
+g6-4-06	6	潮塔・路塔	gear	helm	套裝	time	0.1		road-6	
+g6-4-07	6	潮塔・路塔	gear	belt	套裝	guard	0.04		road-6	
+g6-4-08	6	潮塔・路塔	gear	bell	套裝	berry	1		wing-6	
+g6-4-09	6	潮塔・路塔	gear	weapon	詛咒	slash	0.2			
+g6-4-10	6	潮塔・路塔	material		復名後掉落					
+g6-4-11	6	潮塔・路塔	material		復名後掉落					
+g6-4-12	6	潮塔・路塔	material		尋得					
+g6-4-13	6	潮塔・路塔	food		商店			14		
+g6-4-14	6	潮塔・路塔	food		商店			20		
+g6-4-15	6	潮塔・路塔	food		商店			28		
+g6-4-16	6	潮塔・路塔	decor		商店			120		
+g6-4-17	6	潮塔・路塔	decor		商店			180		
+g6-4-18	6	潮塔・路塔	decor		商店			280		
+g6-4-19	6	潮塔・路塔	keepsake		尋得					
+g6-4-20	6	潮塔・路塔	keepsake		尋得					
+g6-4-21	6	潮塔・路塔	keepsake		尋得					
+g6-4-22	6	潮塔・路塔	keepsake		尋得					
+g6-4-23	6	潮塔・路塔	keepsake		尋得					
+g6-4-24	6	潮塔・路塔	keepsake		尋得					
+g6-4-25	6	潮塔・路塔	keepsake		尋得					
+g6-4-26	6	潮塔・路塔	keepsake		尋得					
+g7-1-01	7	灰渡外緣	gear	weapon	商店	slash	0.2	300		
+g7-1-02	7	灰渡外緣	gear	gloves	商店	slash	0.08	140		
+g7-1-03	7	灰渡外緣	gear	ring	商店	time	0.08	180		
+g7-1-04	7	灰渡外緣	gear	charm	尋得	stars	1			
+g7-1-05	7	灰渡外緣	gear	crest	尋得	sight	0.1			
+g7-1-06	7	灰渡外緣	gear	helm	套裝	time	0.12		road-7	
+g7-1-07	7	灰渡外緣	gear	belt	套裝	guard	0.05		road-7	
+g7-1-08	7	灰渡外緣	gear	bell	套裝	berry	1		wing-7	
+g7-1-09	7	灰渡外緣	gear	helm	詛咒	time	0.17			
+g7-1-10	7	灰渡外緣	material		復名後掉落					
+g7-1-11	7	灰渡外緣	material		復名後掉落					
+g7-1-12	7	灰渡外緣	material		尋得					
+g7-1-13	7	灰渡外緣	food		商店			16		
+g7-1-14	7	灰渡外緣	food		商店			22		
+g7-1-15	7	灰渡外緣	food		商店			30		
+g7-1-16	7	灰渡外緣	decor		商店			140		
+g7-1-17	7	灰渡外緣	decor		商店			200		
+g7-1-18	7	灰渡外緣	decor		商店			300		
+g7-1-19	7	灰渡外緣	keepsake		尋得					
+g7-1-20	7	灰渡外緣	keepsake		尋得					
+g7-1-21	7	灰渡外緣	keepsake		尋得					
+g7-1-22	7	灰渡外緣	keepsake		尋得					
+g7-1-23	7	灰渡外緣	keepsake		尋得					
+g7-1-24	7	灰渡外緣	keepsake		尋得					
+g7-1-25	7	灰渡外緣	keepsake		尋得					
+g7-1-26	7	灰渡外緣	keepsake		尋得					
+g7-2-01	7	灰渡鎮上	gear	shield	商店	guard	0.2	280		
+g7-2-02	7	灰渡鎮上	gear	boots	商店	pace	0.15	150		
+g7-2-03	7	灰渡鎮上	gear	cape	商店	breath	0.15	220		
+g7-2-04	7	灰渡鎮上	gear	gloves	尋得	berry	1			
+g7-2-05	7	灰渡鎮上	gear	belt	尋得	time	0.06			
+g7-2-06	7	灰渡鎮上	gear	armor	套裝	guard	0.1		road-7	
+g7-2-07	7	灰渡鎮上	gear	charm	套裝	sight	0.2		arms-7	
+g7-2-08	7	灰渡鎮上	gear	crest	套裝	breath	0.08		wing-7	
+g7-2-09	7	灰渡鎮上	gear	shield	詛咒	guard	0.2			
+g7-2-10	7	灰渡鎮上	material		復名後掉落					
+g7-2-11	7	灰渡鎮上	material		復名後掉落					
+g7-2-12	7	灰渡鎮上	material		尋得					
+g7-2-13	7	灰渡鎮上	food		商店			16		
+g7-2-14	7	灰渡鎮上	food		商店			22		
+g7-2-15	7	灰渡鎮上	food		商店			30		
+g7-2-16	7	灰渡鎮上	decor		商店			140		
+g7-2-17	7	灰渡鎮上	decor		商店			200		
+g7-2-18	7	灰渡鎮上	decor		商店			300		
+g7-2-19	7	灰渡鎮上	keepsake		尋得					
+g7-2-20	7	灰渡鎮上	keepsake		尋得					
+g7-2-21	7	灰渡鎮上	keepsake		尋得					
+g7-2-22	7	灰渡鎮上	keepsake		尋得					
+g7-2-23	7	灰渡鎮上	keepsake		尋得					
+g7-2-24	7	灰渡鎮上	keepsake		尋得					
+g7-2-25	7	灰渡鎮上	keepsake		尋得					
+g7-2-26	7	灰渡鎮上	keepsake		尋得					
+g7-3-01	7	長明塔	gear	helm	商店	time	0.12	180		
+g7-3-02	7	長明塔	gear	belt	商店	guard	0.05	120		
+g7-3-03	7	長明塔	gear	bell	商店	berry	1	260		
+g7-3-04	7	長明塔	gear	weapon	尋得	breath	0.08			
+g7-3-05	7	長明塔	gear	cape	尋得	guard	0.05			
+g7-3-06	7	長明塔	gear	weapon	套裝	slash	0.2		arms-7	
+g7-3-07	7	長明塔	gear	gloves	套裝	slash	0.08		road-7	
+g7-3-08	7	長明塔	gear	ring	套裝	time	0.08		arms-7	
+g7-3-09	7	長明塔	gear	boots	詛咒	pace	0.2			
+g7-3-10	7	長明塔	material		復名後掉落					
+g7-3-11	7	長明塔	material		復名後掉落					
+g7-3-12	7	長明塔	material		尋得					
+g7-3-13	7	長明塔	food		商店			16		
+g7-3-14	7	長明塔	food		商店			22		
+g7-3-15	7	長明塔	food		商店			30		
+g7-3-16	7	長明塔	decor		商店			140		
+g7-3-17	7	長明塔	decor		商店			200		
+g7-3-18	7	長明塔	decor		商店			300		
+g7-3-19	7	長明塔	keepsake		尋得					
+g7-3-20	7	長明塔	keepsake		尋得					
+g7-3-21	7	長明塔	keepsake		尋得					
+g7-3-22	7	長明塔	keepsake		尋得					
+g7-3-23	7	長明塔	keepsake		尋得					
+g7-3-24	7	長明塔	keepsake		尋得					
+g7-3-25	7	長明塔	keepsake		尋得					
+g7-3-26	7	長明塔	keepsake		尋得					
+g7-4-01	7	寫回那一頁	gear	armor	商店	guard	0.1	260		
+g7-4-02	7	寫回那一頁	gear	charm	商店	sight	0.2	200		
+g7-4-03	7	寫回那一頁	gear	crest	商店	breath	0.08	160		
+g7-4-04	7	寫回那一頁	gear	armor	尋得	pace	0.06			
+g7-4-05	7	寫回那一頁	gear	bell	尋得	stars	1			
+g7-4-06	7	寫回那一頁	gear	shield	套裝	guard	0.2		arms-7	
+g7-4-07	7	寫回那一頁	gear	boots	套裝	pace	0.15		road-7	
+g7-4-08	7	寫回那一頁	gear	cape	套裝	breath	0.15		wing-7	
+g7-4-09	7	寫回那一頁	gear	ring	詛咒	time	0.11			
+g7-4-10	7	寫回那一頁	material		復名後掉落					
+g7-4-11	7	寫回那一頁	material		復名後掉落					
+g7-4-12	7	寫回那一頁	material		尋得					
+g7-4-13	7	寫回那一頁	food		商店			16		
+g7-4-14	7	寫回那一頁	food		商店			22		
+g7-4-15	7	寫回那一頁	food		商店			30		
+g7-4-16	7	寫回那一頁	decor		商店			140		
+g7-4-17	7	寫回那一頁	decor		商店			200		
+g7-4-18	7	寫回那一頁	decor		商店			300		
+g7-4-19	7	寫回那一頁	keepsake		尋得					
+g7-4-20	7	寫回那一頁	keepsake		尋得					
+g7-4-21	7	寫回那一頁	keepsake		尋得					
+g7-4-22	7	寫回那一頁	keepsake		尋得					
+g7-4-23	7	寫回那一頁	keepsake		尋得					
+g7-4-24	7	寫回那一頁	keepsake		尋得					
+g7-4-25	7	寫回那一頁	keepsake		尋得					
+g7-4-26	7	寫回那一頁	keepsake		尋得					

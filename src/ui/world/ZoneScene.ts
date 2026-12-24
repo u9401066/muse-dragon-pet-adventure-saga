@@ -16,7 +16,12 @@ export interface ZoneInit {
   room?: string | null;
   /** 剛從門走出來：不再顯示地名 */
   back?: boolean;
+  /** 原地換上新的物件（支線開始或結束），不暗場 */
+  quiet?: boolean;
 }
+/** 目標標記：主線是紅色驚嘆號；支線是藍色，還沒接的用問號 */
+export interface Pin { id: string; kind: 'main' | 'taken' | 'open' }
+const PIN = { main: ['！', '#8f2d1b'], taken: ['！', '#2f5d7c'], open: ['？', '#2f5d7c'] } as const;
 /** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
 interface Actor { o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; tag?: Phaser.GameObjects.Text }
 /** 人走到後面會變半透明的立牌 */
@@ -43,8 +48,12 @@ export class ZoneScene extends Phaser.Scene {
   private tinted: (Phaser.GameObjects.Image)[] = [];
   private chests = new Map<string, Phaser.GameObjects.Image>();
   private near: Near | null = null;
-  private mark!: Phaser.GameObjects.Text;
-  private target: string | null = null;
+  private marks: { pin: Pin; text: Phaser.GameObjects.Text }[] = [];
+  private pins: Pin[] = [];
+  /** 目標物件：不走動，也比較容易碰到 */
+  private targets = new Set<string>();
+  /** 場景已經擺好，可以放標記 */
+  private ready = false;
   private lamp: Phaser.GameObjects.Image | null = null;
   private torch: Phaser.GameObjects.Image | null = null;
   private tick = 0;
@@ -58,7 +67,7 @@ export class ZoneScene extends Phaser.Scene {
   create(data: ZoneInit): void {
     const room = data.room ?? null;
     this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
-    this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0;
+    this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.marks = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0;
     this.props ??= new Props(this.textures);
     this.props.make('air', drawAir); frameAir(this.textures);
     const { map, props } = this, { dpr } = data, W = map.rows[0]!.length * TILE, H = map.rows.length * TILE, blankKey = `${data.zone.id}-blank`;
@@ -69,7 +78,6 @@ export class ZoneScene extends Phaser.Scene {
     const ground = this.add.image(0, 0, props.make(`${data.zone.id}-${room ?? 'ground'}`, () => (room ? drawRoom(map, 2, props.tile) : drawGround(map, map.rows.length + SOUTH, 2, props.tile)))).setOrigin(0).setScale(0.5).setDepth(-10);
     if (!room) { this.tinted.push(ground); this.wilds(); this.light(data.zone.lamp, lights); }
     for (const o of map.objects) this.place(o, lights);
-    this.mark = this.add.text(0, 0, '！', { fontFamily: 'serif', fontSize: '26px', fontStyle: 'bold', color: '#8f2d1b', stroke: '#fbf4dc', strokeThickness: 5, resolution: dpr }).setOrigin(0.5, 1).setDepth(95000).setVisible(false);
 
     const at = data.at ?? [(map.spawn[0] + 0.5) * TILE, (map.spawn[1] + 0.5) * TILE];
     this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
@@ -85,18 +93,21 @@ export class ZoneScene extends Phaser.Scene {
     this.frame(W, H, !!room);
     this.cameras.main.startFollow(this.party, true, 0.14, 0.14);
     this.cameras.main.centerOn(at[0], at[1]);
-    if (!data.still && (room || data.back)) this.cameras.main.fadeIn(260, 18, 11, 6);
+    if (!data.still && (room || data.back) && !data.quiet) this.cameras.main.fadeIn(260, 18, 11, 6);
     const resize = () => this.frame(W, H, !!room);
     this.scale.on('resize', resize);
     this.events.once('shutdown', () => {
+      this.ready = false;
       this.scale.off('resize', resize);
       // 進出房間時留著已經畫好的圖；真的離開這個地區才全部清掉
       if (this.passing) return;
       props.clear();
       if (this.textures.exists(blankKey)) this.textures.remove(blankKey);
     });
-    this.point(this.target);
+    this.ready = true;
+    this.point(this.pins);
     emit('near', null);
+    if (data.quiet) return;
     if (!data.back) emit('arrive', { name: data.zone.name, line: data.zone.epigraph ?? '' });
     else if (room) emit('arrive', { name: map.name, line: '' });
   }
@@ -199,35 +210,56 @@ export class ZoneScene extends Phaser.Scene {
     this.busy = true;
     emit('near', (this.near = null));
     const room = g.to === 'room' ? g.id : null, [c, r] = room ? roomZone(this.d.zone, room).spawn : doorstep(this.d.zone, this.d.room!);
-    const go = () => { this.passing = true; this.scene.restart({ ...this.d, room, back: true, at: [(c + 0.5) * TILE, (r + 0.5) * TILE] } satisfies ZoneInit); };
+    const go = () => { this.passing = true; this.scene.restart({ ...this.d, room, back: true, quiet: false, at: [(c + 0.5) * TILE, (r + 0.5) * TILE] } satisfies ZoneInit); };
     if (this.d.still) return go();
     this.cameras.main.once('camerafadeoutcomplete', go);
     this.cameras.main.fadeOut(240, 18, 11, 6);
   }
 
-  /** 標出下一個主線目標 */
-  point(id: string | null): void {
-    this.target = id;
-    this.mark?.setVisible(!!id && !!this.map?.objects.some((e) => e.id === id));
+  /** 標出主線與支線的目標。目標在屋裡時標在門口，人在屋裡而目標在外面時標在出口 */
+  point(pins: Pin[]): void {
+    this.pins = pins;
+    this.targets = new Set(pins.map((p) => p.id));
+    if (!this.ready) return;
+    for (const m of this.marks) m.text.destroy();
+    const seen = new Set<string>();
+    this.marks = pins.flatMap((pin) => {
+      const at = this.spotOf(pin.id), key = at?.join();
+      if (!key || seen.has(key)) return [];
+      seen.add(key);
+      const [sign, color] = PIN[pin.kind];
+      return [{ pin, text: this.add.text(0, 0, sign, { fontFamily: 'serif', fontSize: '26px', fontStyle: 'bold', color, stroke: '#fbf4dc', strokeThickness: 5, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000) }];
+    });
+  }
+  private spotOf(id: string): [number, number] | null {
+    const top = (o: ZoneObject): [number, number] => [(o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, o.at[1] * TILE - 2];
+    const o = this.map.objects.find((e) => e.id === id), a = this.actors.find((e) => e.o === o);
+    if (o) return a ? [a.img.x, a.img.y - 66] : top(o);
+    if (this.d.room) return [this.gates[0]!.x, this.gates[0]!.y - TILE];
+    const room = this.d.zone.rooms?.find((r) => r.objects.some((e) => e.id === id)), door = room && this.map.objects.find((e) => e.door?.to === room.id)?.door;
+    return door ? [(door.at[0] + 0.5) * TILE, door.at[1] * TILE - 4] : null;
   }
   private pin(time: number): void {
-    const o = this.map.objects.find((e) => e.id === this.target), a = this.actors.find((e) => e.o === o);
-    if (!o) return;
-    const x = a ? a.img.x : (o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, y = a ? a.img.y - 66 : o.at[1] * TILE - 2;
-    this.mark.setPosition(x, y - (this.d.still ? 0 : 4 + Math.sin(time / 200) * 4));
+    for (const { pin, text } of this.marks) { const at = this.spotOf(pin.id); if (at) text.setPosition(at[0], at[1] - (this.d.still ? 0 : 4 + Math.sin(time / 200) * 4)); }
+  }
+
+  /** 換上新的物件清單，人留在原地 */
+  refresh(zone: Zone): void {
+    if (!this.ready || this.busy) return;
+    this.passing = true;
+    this.scene.restart({ ...this.d, zone, back: true, quiet: true, at: [this.party.x, this.party.y] } satisfies ZoneInit);
   }
 
   /** 事件解開：墨線從這裡長回整座鎮 */
-  restore(): void {
+  restore(then?: () => void): void {
     this.d.restored = true;
     const { x, y } = this.party, run = { r: 180, k: 0 };
     this.air.thaw();
     this.tweens.add({
       targets: run, r: 1900, k: 1, duration: this.d.still ? 1 : 2600, ease: 'Quad.in',
       onUpdate: () => { this.blank?.wipe(x, y, run.r, true); this.tone(run.k); },
-      onComplete: () => { this.blank?.image.setAlpha(0); this.tone(1); this.lamp?.setTexture(this.props.look('lamp-lit').key); },
+      onComplete: () => { this.blank?.image.setAlpha(0); this.tone(1); this.lamp?.setTexture(this.props.look('lamp-lit').key); then?.(); },
     });
-    this.point(null);
   }
 
   openChest(id: string): void {
@@ -248,7 +280,7 @@ export class ZoneScene extends Phaser.Scene {
   private stroll(a: Actor, dt: number, time: number): void {
     const { img } = a, dx = this.party.x - img.x, dy = this.party.y - (img.y - 20);
     if (Math.hypot(dx, dy) < 70) { face(img, a.o.sprite, dx, Math.abs(dy)); if (a.o.path) img.setRotation(0); return; }
-    if (!a.o.path || a.o.id === this.target) return;
+    if (!a.o.path || this.targets.has(a.o.id)) return;
     if (a.rest > 0) { a.rest -= dt; return; }
     const to = a.stops[a.leg]!, cx = img.x, cy = img.y - 20, ex = to.x - cx, ey = to.y - cy, d = Math.hypot(ex, ey);
     if (d < 3) { a.leg = (a.leg + 1) % a.stops.length; a.rest = 1800 + ((a.leg * 977 + time) % 2600); img.setRotation(0); face(img, a.o.sprite, 0, 1); return; }
@@ -292,7 +324,7 @@ export class ZoneScene extends Phaser.Scene {
       if (!held && !this.d.calmed.includes(a.o.id)) { if (a.o.kind === 'npc') this.stroll(a, dt, time); else this.roam(a, dt); }
       a.tag?.setPosition(a.img.x, a.img.y - 62 + (this.d.still ? 0 : Math.sin(time / 400) * 2));
     }
-    if (this.mark.visible) this.pin(time);
+    this.pin(time);
     for (const c of this.covers) {
       const goal = c.hide ? 0.38 : 1, now = c.img.alpha;
       if (now !== goal) c.img.setAlpha(this.d.still || Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * Math.min(1, dt * 0.009));
@@ -334,7 +366,7 @@ export class ZoneScene extends Phaser.Scene {
       const r = o.size ? l + w * TILE : l, b = o.size ? t + h * TILE : t;
       let d = Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
       if (o.kind === 'building') d += 14;
-      if (o.id === this.target) d -= 24;
+      if (this.targets.has(o.id)) d -= 24;
       if (d < bestD) { best = o; bestD = d; }
     }
     return best;

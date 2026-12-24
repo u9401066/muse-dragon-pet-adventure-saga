@@ -69,12 +69,17 @@ export interface SubjectProgress {
 /** 適用年級：2＝練習場、3–6＝國小、7＝國一（WORLD §8） */
 export type Grade = 2 | 3 | 4 | 5 | 6 | 7;
 
+/** 字幕：中文、中英對照、只有英文、先聽再看（docs/english-voice.md） */
+export type Subtitle = 'zh' | 'both' | 'en' | 'listen';
+
 /** 作答時間：標準、加長、不限時（家長可調） */
 export type TimeMode = 'standard' | 'relaxed' | 'off';
 
-/** 裝備欄位：希爾薇三格、幼龍兩格 */
-export type Slot = 'weapon' | 'shield' | 'charm' | 'cape' | 'bell';
-export const SLOTS: readonly Slot[] = ['weapon', 'shield', 'charm', 'cape', 'bell'];
+/** 裝備欄位：前九格給希爾薇，後三格給幼龍 */
+export const SLOTS = ['weapon', 'shield', 'helm', 'armor', 'gloves', 'boots', 'belt', 'charm', 'ring', 'cape', 'bell', 'crest'] as const;
+export type Slot = (typeof SLOTS)[number];
+export const DRAGON_SLOTS: readonly Slot[] = ['cape', 'bell', 'crest'];
+export const bareSlots = (): Record<Slot, string | null> => Object.fromEntries(SLOTS.map((s) => [s, null])) as Record<Slot, string | null>;
 
 /** 一章的進度：第幾段、停在哪個節點、讀到哪個結局 */
 export interface StoryProgress {
@@ -123,6 +128,8 @@ export interface SaveData {
     walked: [number, number][];
     /** 已打開的箱子：地區/物件 */
     opened: string[];
+    /** 已解開詛咒的物品 */
+    lifted: string[];
   };
   /** 所有物品共用一個背包，裝備穿上後仍留在這裡 */
   inventory: { item: string; count: number }[];
@@ -138,6 +145,9 @@ export interface SaveData {
     reducedMotion: boolean;
     zhuyin: boolean;
     time: TimeMode;
+    /** 英文配音 */
+    voice: boolean;
+    subtitle: Subtitle;
     /** 主人存檔限定 */
     visitor?: {
       sparkDailyCap: number;
@@ -189,14 +199,15 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
       surveyed: [],
       walked: [],
       opened: [],
+      lifted: [],
     },
     inventory: [{ item: 'star-berry', count: 3 }],
-    equipment: { weapon: null, shield: null, charm: null, cape: null, bell: null },
+    equipment: bareSlots(),
     nest: [],
     visitorLog: [],
     workXpLog: [],
     daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null },
-    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard' },
+    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh' },
     sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [] },
   };
 }

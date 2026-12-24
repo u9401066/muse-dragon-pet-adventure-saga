@@ -1,13 +1,23 @@
 #!/usr/bin/env bun
 /** 重新產生各類內容的載入清單：bun run content。新增或刪除 JSON 後執行一次 */
-import { readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dir, '..');
-export const LISTS = ['readings', 'story', 'quests', 'maps'] as const;
+export const LISTS = ['readings', 'story', 'quests', 'maps', 'goods'] as const;
 export const indexOf = (dir: (typeof LISTS)[number]): string => {
   const files = readdirSync(`${root}/src/content/${dir}`).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).sort();
   const name = (f: string) => f.replace('.json', '').replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
   return `/** 自動產生，請勿手改：bun run content */\n${files.map((f) => `import ${name(f)} from './${f}';\n`).join('')}export const files: readonly unknown[] = [\n${files.map((f) => `  ${name(f)},\n`).join('')}];\n`;
 };
-if (import.meta.main) for (const d of LISTS) writeFileSync(`${root}/src/content/${d}/index.ts`, indexOf(d));
+/** 圖放進資料夾就會自動登記：物品 item-<id>、立繪 <人物>-<表情>、小說頁插圖 <章節編號>--<節點> */
+const ART = [['ITEM', 'items', /^item-([a-z0-9-]+)\.webp$/], ['PORTRAIT', 'portraits', /^([a-z0-9-]+-[a-z0-9]+)\.webp$/], ['SCENE', 'scenes', /^((?:ch|q)[a-z0-9-]+--[a-z0-9]+)\.webp$/]] as const;
+export const artIndex = (): string => {
+  const lists = ART.map(([name, dir, re]) => ({ name, dir, files: (existsSync(`${root}/assets/${dir}`) ? readdirSync(`${root}/assets/${dir}`) : []).flatMap((f) => { const key = re.exec(f)?.[1]; return key ? [{ f, key }] : []; }).sort((a, b) => (a.f < b.f ? -1 : 1)) }));
+  const imports = lists.flatMap((l) => l.files.map(({ f }, i) => `import ${l.name.toLowerCase()}${i} from '../../assets/${l.dir}/${f}';\n`)).join('');
+  return `/** 自動產生，請勿手改：bun run content */\n${imports}${lists.map((l) => `export const ${l.name}: Readonly<Record<string, string>> = {\n${l.files.map(({ key }, i) => `  '${key}': ${l.name.toLowerCase()}${i},\n`).join('')}};\n`).join('')}`;
+};
+if (import.meta.main) {
+  for (const d of LISTS) writeFileSync(`${root}/src/content/${d}/index.ts`, indexOf(d));
+  writeFileSync(`${root}/src/ui/art-list.ts`, artIndex());
+}

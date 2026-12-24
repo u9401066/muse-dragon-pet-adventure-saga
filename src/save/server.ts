@@ -14,6 +14,8 @@ const bare = <T extends string>(type: T) => z.object({ type: z.literal(type) });
 /** 前端可以送的動作；roam、work 不在這裡，送來會整批退回 */
 const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('answer'), id: text, choice: z.number().int().min(0).max(9) }),
+  z.object({ type: z.literal('dictate'), id: text, text: z.string().max(80) }),
+  z.object({ type: z.literal('voice'), on: z.boolean() }), z.object({ type: z.literal('subtitle'), mode: z.enum(['zh', 'both', 'en', 'listen']) }),
   z.object({ type: z.literal('win'), foe: text }),
   z.object({ type: z.literal('survey'), place: text }),
   z.object({ type: z.literal('story'), chapter: text, beat: z.number().int().min(0).max(99), at: text.nullable() }),
@@ -25,7 +27,7 @@ const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('sound'), on: z.boolean() }),
   z.object({ type: z.literal('feed'), item: text.optional() }),
   z.object({ type: z.literal('buy'), shop: text, item: text }), z.object({ type: z.literal('sell'), item: text }), z.object({ type: z.literal('haggle'), choice: z.number().int().min(0).max(9) }),
-  z.object({ type: z.literal('equip'), item: text }), z.object({ type: z.literal('place'), item: text }), z.object({ type: z.literal('use'), item: text }), z.object({ type: z.literal('open'), zone: text, object: text }),
+  z.object({ type: z.literal('equip'), item: text }), z.object({ type: z.literal('lift'), item: text }), z.object({ type: z.literal('place'), item: text }), z.object({ type: z.literal('use'), item: text }), z.object({ type: z.literal('open'), zone: text, object: text }),
   bare('pet'), bare('play'), bare('train'), bare('sleep'), bare('wake'), bare('evolve'), bare('tick'),
 ]);
 /** id 每批唯一：網路逾時後重送同一批，不會重複給獎勵。fresh：這個位置還沒有存檔時用來開新檔 */
