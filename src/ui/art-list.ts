@@ -130,12 +130,21 @@ import scene8 from '../../assets/scenes/ch-g5-silent-granary--t02.webp';
 import scene9 from '../../assets/scenes/ch-g5-silent-granary--t03.webp';
 import scene10 from '../../assets/scenes/ch-g5-silent-granary--t04a.webp';
 import scene11 from '../../assets/scenes/ch-g5-silent-granary--t04b.webp';
-import look0 from '../../assets/battle/looks/flame-breath.webp';
-import look1 from '../../assets/battle/looks/flame-hurt.webp';
-import look2 from '../../assets/battle/looks/flame-idle.webp';
-import look3 from '../../assets/battle/looks/frost-breath.webp';
-import look4 from '../../assets/battle/looks/frost-hurt.webp';
-import look5 from '../../assets/battle/looks/frost-idle.webp';
+import look0 from '../../assets/battle/looks/branch-breath.webp';
+import look1 from '../../assets/battle/looks/branch-hurt.webp';
+import look2 from '../../assets/battle/looks/branch-idle.webp';
+import look3 from '../../assets/battle/looks/cloud-breath.webp';
+import look4 from '../../assets/battle/looks/cloud-hurt.webp';
+import look5 from '../../assets/battle/looks/cloud-idle.webp';
+import look6 from '../../assets/battle/looks/flame-breath.webp';
+import look7 from '../../assets/battle/looks/flame-hurt.webp';
+import look8 from '../../assets/battle/looks/flame-idle.webp';
+import look9 from '../../assets/battle/looks/frost-breath.webp';
+import look10 from '../../assets/battle/looks/frost-hurt.webp';
+import look11 from '../../assets/battle/looks/frost-idle.webp';
+import look12 from '../../assets/battle/looks/rock-breath.webp';
+import look13 from '../../assets/battle/looks/rock-hurt.webp';
+import look14 from '../../assets/battle/looks/rock-idle.webp';
 export const ITEM: Readonly<Record<string, string>> = {
   'blue-quill': item0,
   'bucket-fish-tag': item1,
@@ -276,10 +285,19 @@ export const SCENE: Readonly<Record<string, string>> = {
   'ch-g5-silent-granary--t04b': scene11,
 };
 export const LOOK: Readonly<Record<string, string>> = {
-  'flame-breath': look0,
-  'flame-hurt': look1,
-  'flame-idle': look2,
-  'frost-breath': look3,
-  'frost-hurt': look4,
-  'frost-idle': look5,
+  'branch-breath': look0,
+  'branch-hurt': look1,
+  'branch-idle': look2,
+  'cloud-breath': look3,
+  'cloud-hurt': look4,
+  'cloud-idle': look5,
+  'flame-breath': look6,
+  'flame-hurt': look7,
+  'flame-idle': look8,
+  'frost-breath': look9,
+  'frost-hurt': look10,
+  'frost-idle': look11,
+  'rock-breath': look12,
+  'rock-hurt': look13,
+  'rock-idle': look14,
 };
