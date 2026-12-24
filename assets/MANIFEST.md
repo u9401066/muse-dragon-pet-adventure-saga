@@ -112,3 +112,12 @@
 | `foes/loose-page-charge.webp` | 帳頁蓄力 | 1024×840 WebP，透明背景 | 80800 | `33417ff5c5837d7900c4cbf5ed383e2ef9726966f8040798fa3a01afbd0af6af` | ImageGen、ImageMagick，歐洲中古失名者，帳頁蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/loose-page-restored.webp` | 帳頁復名 | 1024×840 WebP，透明背景 | 69130 | `a49e8f21bc05ed5ebaab50b1f870a7cf448696d0caa6856292967be57e3c5859` | ImageGen、ImageMagick，歐洲中古失名者，帳頁復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `battle/silent-granary.webp` | 無聲穀窖戰鬥背景 | 1600×900 WebP | 252430 | `ffb45d50d6b4aac6f91fe8baf895b094c8a58dbafbca5fd7ebf8210d121f759e` | ImageGen、ImageMagick，山腹石窖空了十六年，只有穀格一角留有幾粒麥子，兩座燭台、天秤、窗光與空石地 |
+| `foes/fog-bell-blank.webp` | 霧鐘失名 | 1024×896 WebP，透明背景 | 122080 | `f3136ad0f765866b440838f8b052e4e794d526cf637b1e49d8c9f9feba734b19` | ImageGen、ImageMagick，中古奇幻圖鑑，霧鐘向左，斷木樑懸著長滿藤壺的銅鐘，鐘舌不見，背面淡成墨稿，左上光、手繪墨線 |
+| `foes/fog-bell-charge.webp` | 霧鐘蓄力 | 1024×896 WebP，透明背景 | 161632 | `e0657454e9ba94e2676887f94b12b636964e35749e3ae78960fdcde18e7aa47b` | ImageGen、ImageMagick，中古奇幻圖鑑，霧鐘向左，鐘口向前盪出海霧，斷繩飛起，左上光、手繪墨線 |
+| `foes/fog-bell-restored.webp` | 霧鐘復名 | 1024×896 WebP，透明背景 | 104584 | `637cafe55670ed570c18932bb2822891b27a2d21a6c5ae0f32568c202d0a55c9` | ImageGen、ImageMagick，中古奇幻圖鑑，霧鐘向左，青銅回暖，鐘舌垂直掛在正中，左上光、手繪墨線 |
+| `foes/chest-mimic-blank.webp` | 寶箱怪失名 | 1024×1000 WebP，透明背景 | 128548 | `c425b3f69f307d92b2c433ccc82e01dbd7e3e0310143de7a3217d8657f80bd55` | ImageGen、ImageMagick，中古奇幻圖鑑，寶箱怪向左，鐵箍木箱半張，木齒間垂下紅襯布，箱側淡成墨稿，左上光、手繪墨線 |
+| `foes/chest-mimic-charge.webp` | 寶箱怪蓄力 | 1024×1000 WebP，透明背景 | 158060 | `07bcf06d80df3c14bc14c7ebc2dba8cea6a705f111852f5caecdc55d9b006185` | ImageGen、ImageMagick，中古奇幻圖鑑，寶箱怪向左，箱蓋大張，鐵爪前撲，襯布翻飛，左上光、手繪墨線 |
+| `foes/chest-mimic-restored.webp` | 寶箱怪復名 | 1024×1000 WebP，透明背景 | 128118 | `68a1f0008b9eb83755a755cc8a3ec0dfe1edd15850b9454133b6c12e46707ccd` | ImageGen、ImageMagick，中古奇幻圖鑑，寶箱怪向左，木箱闔好，黃銅鎖孔插著一把鑰匙，左上光、手繪墨線 |
+| `foes/old-treant-blank.webp` | 老樹人失名 | 1024×1024 WebP，透明背景 | 169036 | `9b7c4dff61a0f788af57669d8be0b96501348338e3ca340d2b20948c94b082e0` | ImageGen、ImageMagick，中古奇幻圖鑑，老樹人向左，老橡樹鬍鬚覆苔，背後樹皮淡成墨稿，左上光、手繪墨線 |
+| `foes/old-treant-charge.webp` | 老樹人蓄力 | 1024×1024 WebP，透明背景 | 200208 | `6ef6fa4b5bd0b58235269fd73776642d09699dab270d3d4e7ba9c1ab8b73e48f` | ImageGen、ImageMagick，中古奇幻圖鑑，老樹人向左，雙臂高舉，一側樹根拔地，左上光、手繪墨線 |
+| `foes/old-treant-restored.webp` | 老樹人復名 | 1024×1024 WebP，透明背景 | 246722 | `565ebde1fbefcd67d14a6782e79bb64778c8df6410a5ee1bfc0c31af51228d89` | ImageGen、ImageMagick，中古奇幻圖鑑，老樹人向左，枝頭冒出新綠，手指托住鳥巢，左上光、手繪墨線 |
