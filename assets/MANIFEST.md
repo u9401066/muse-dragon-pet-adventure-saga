@@ -146,6 +146,9 @@
 | `foes/hollow-armor-blank.webp` | 空盔甲失名 | 1024×1024 WebP，透明背景 | 99816 | `db91fcdd30ba9429ab053e62ee10abe49fc118bd9a22096323266e8b9a783ba5` | ImageGen、ImageMagick，中古奇幻圖鑑，空盔甲向左，頭盔浮在護頸上方，雙手拄劍，紅披風一側淡成墨稿，左上光、手繪墨線 |
 | `foes/hollow-armor-charge.webp` | 空盔甲蓄力 | 1024×1024 WebP，透明背景 | 136748 | `027ff6d6e9d18d3887afddfd5bb2f6f5403e2dc8cbd91b1a2a9a455d681065a5` | ImageGen、ImageMagick，中古奇幻圖鑑，空盔甲向左，弓步向前，雙手舉劍過頂，左上光、手繪墨線 |
 | `foes/hollow-armor-restored.webp` | 空盔甲復名 | 1024×1024 WebP，透明背景 | 96240 | `58c4f5ed1526a49b3ee155ddaad7a97ce7e45464d97f02648496d4826c84fd7a` | ImageGen、ImageMagick，中古奇幻圖鑑，空盔甲向左，單膝跪地，雙手將劍橫放在膝上，左上光、手繪墨線 |
+| `foes/half-thunderbird-blank.webp` | 只剩一半的雷鳥失名 | 1024×1024 WebP，透明背景 | 149876 | `b9a00750b061d4408ffdcaafcd3159b7c7ab2a0cba85072094ebaed14b167473` | ImageGen、ImageMagick，中古奇幻圖鑑，雷鳥棲於焦木樁，面向左，左翼閃電、右翼褪成墨線與空白羊皮紙，張喙無聲，左上光 |
+| `foes/half-thunderbird-charge.webp` | 只剩一半的雷鳥蓄力 | 1024×1024 WebP，透明背景 | 132278 | `4e7eccf97bd06ec559a9bb1d9c29ad7d7075680f527e478c801be2abde97a3e8` | ImageGen、ImageMagick，中古奇幻圖鑑，雷鳥棲於焦木樁，面向左，收攏雙翼，胸口聚起白光，左上光 |
+| `foes/half-thunderbird-restored.webp` | 只剩一半的雷鳥復名 | 1024×1024 WebP，透明背景 | 147790 | `92bdca2c6499f54d430f961b43c4d0c00de4242fe52ce853b14a945db9900bed` | ImageGen、ImageMagick，中古奇幻圖鑑，雷鳥棲於焦木樁，面向左，雙翼長回深藍羽毛，翼尖有銀色聲紋，左上光 |
 | `foes/ink-wraith-blank.webp` | 墨漬鬼影失名 | 1024×945 WebP，透明背景 | 132006 | `cb60ad44cae3847ea21519dd5814d739c63af86cc619fbcd0c14ab6c120454af` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，白羽筆別在兜帽，墨影從羊皮紙伸出手，左上光、手繪墨線 |
 | `foes/ink-wraith-charge.webp` | 墨漬鬼影蓄力 | 1024×945 WebP，透明背景 | 123490 | `66a32ee0c480c88a243216be5b3f2fda81a3b7382606bb82d2d6902c5807307b` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，衣袖化成墨潮，捲起羽筆，左上光、手繪墨線 |
 | `foes/ink-wraith-restored.webp` | 墨漬鬼影復名 | 1024×945 WebP，透明背景 | 131250 | `713499cf942118c003cdbbbb32360c17849f18ca7ad4d0954448307dd42e1a00` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，還原成羊皮紙手抄本單頁，金箔小鳥和藤蔓取代文字，左上光、手繪墨線 |
