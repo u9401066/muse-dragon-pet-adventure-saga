@@ -238,6 +238,14 @@ export const FOE_ART: Record<string, { blank: string; restored: string }> = {
 };
 
 export const dataUri = (s: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}`;
-export function loadImage(src: string): Promise<HTMLImageElement> {
+/** 另外放的圖先整份下載再解碼：沙盒網頁裡直接用網址，畫布會被視為跨來源而不能用 */
+export async function loadImage(src: string): Promise<HTMLImageElement> {
+  if (/^(data|blob):/.test(src)) return decode(src);
+  const res = await fetch(src);
+  if (!res.ok) throw new Error(`圖片下載失敗：${res.status}`);
+  const url = URL.createObjectURL(await res.blob());
+  try { return await decode(url); } finally { URL.revokeObjectURL(url); }
+}
+function decode(src: string): Promise<HTMLImageElement> {
   return new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fail(new Error('圖片載入失敗')); i.src = src; });
 }

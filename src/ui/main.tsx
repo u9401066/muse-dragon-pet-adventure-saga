@@ -1,3 +1,4 @@
+/** 掛載遊戲。兩個入口：main-single.ts（全部在一個檔案）與 main-packs.ts（分包下載） */
 import { createRoot } from 'react-dom/client';
 import type { Backend } from '../save/book.ts';
 import { App } from './App.tsx';

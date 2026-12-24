@@ -16,7 +16,7 @@ const Meter = ({ label, value, text }: { label: string; value: number; text: str
 export function Settings({ save, act, onClose }: { save: SaveData; act: (a: GameAction) => void; onClose: () => void }) {
   const { settings, progress } = save, days = progress.dailyStudy, most = Math.max(1, ...days.map((d) => d.answered));
   const levels = LEVELS.map(([id, name, what]) => {
-    const all = readingLevels.filter(([, l]) => l === id).map(([q]) => q), right = all.filter((q) => progress.seen[q]).length, wrong = all.filter((q) => !progress.seen[q] && progress.wrongBook.includes(q)).length;
+    const all = readingLevels().filter(([, l]) => l === id).map(([q]) => q), right = all.filter((q) => progress.seen[q]).length, wrong = all.filter((q) => !progress.seen[q] && progress.wrongBook.includes(q)).length;
     return { id, name, what, right, tried: right + wrong };
   });
   const tried = (Object.keys(NAME) as Subject[]).map((s) => ({ s, ...progress.subjects[s] })).filter((x) => x.answered > 0);

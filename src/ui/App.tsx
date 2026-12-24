@@ -25,6 +25,7 @@ import { Evolve, Nest } from './Nest.tsx';
 import { Choices } from './Quiz.tsx';
 import { Settings } from './Settings.tsx';
 import { Shop } from './Shop.tsx';
+import { bankOf, needPacks, savePacks, zonePacks } from './packs.ts';
 import { Stick } from './Stick.tsx';
 import { openBackend, SLOTS } from './storage.ts';
 import { Bubble, Speech, StoryPanel } from './StoryPanel.tsx';
@@ -69,6 +70,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const [place, setPlace] = useState<PlaceMark | null>(null);
   const [travel, setTravel] = useState<Travel | null>(null);
   const [fps, setFps] = useState(0);
+  /** 正在下載的內容；失敗時留下重試的動作 */
+  const [wait, setWait] = useState<{ retry: (() => void) | null } | null>(null);
   const [toast, setToast] = useState<{ text: string; id: number } | null>(null);
   const at = useRef<[number, number]>(START);
   const walked = useRef<[number, number][]>([]);
@@ -90,7 +93,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       })];
     return () => { alive = false; off.forEach((f) => f()); };
   }, []);
-  useEffect(() => { hold.on = overlay !== null || where === 'title'; }, [overlay, where]);
+  useEffect(() => { hold.on = overlay !== null || wait !== null || where === 'title'; }, [overlay, wait, where]);
 
   const list = async (b: Backend) => {
     setSlotError(false); setSlots(null);
@@ -146,6 +149,14 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     world!.zone({ zone: viewOf(z), foes, childGrade: player.grade, restored: solved, calmed, opened, at: from, big: big() });
     inside.current = z; setZone(z); setPlace(null); setOverlay(null); setWhere('zone');
   };
+  /** 先備好內容與圖再繼續。很快就好的時候不閃出等待畫面 */
+  const ready = (job: () => Promise<unknown>, then: () => void) => {
+    const slow = setTimeout(() => setWait({ retry: null }), 180);
+    void job().then(() => { clearTimeout(slow); setWait(null); then(); }, (e: unknown) => { clearTimeout(slow); console.error('內容下載失敗', e); setWait({ retry: () => { setWait({ retry: null }); ready(job, then); } }); });
+  };
+  const spritesOf = (z: Zone) => [...objectsOf(z), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => o.sprite);
+  const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); };
+  const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
   const open = (slot: number, data: Extract<Slot, { save: unknown }>['save'], begin = false) => {
     book.current?.close();
     book.current = new Book(backend!, slot, data, content, () => redraw((n) => n + 1));
@@ -158,7 +169,12 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     if (sound.chosen !== null && sound.chosen !== data.settings.sound) act({ type: 'sound', on: sound.chosen });
     if (pos && stay) goZone(stay, pos.at); else goKingdom();
   };
-  const begin = (slot: number, grade: Grade, time: TimeMode) => { const s = defaultSave('小騎士', grade); s.settings.time = time; open(slot, s, true); };
+  const openBook = (slot: number, data: Parameters<typeof open>[1], fresh = false) => ready(async () => {
+    await needPacks(savePacks(data));
+    const z = zones.find((e) => e.id === data.player.mapPos?.zone);
+    if (z) await world!.prepare(spritesOf(z));
+  }, () => open(slot, data, fresh));
+  const begin = (slot: number, grade: Grade, time: TimeMode) => { const s = defaultSave('小騎士', grade); s.settings.time = time; openBook(slot, s, true); };
   const backToTitle = () => { book.current?.close(); book.current = null; setOverlay(null); setWhere('title'); void list(backend!); };
 
   const told = save?.progress.story[zone.story] ?? { beat: 0, at: null, ending: null };
@@ -174,8 +190,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
 
   const rival = (f: Fight) => (f.curse ? curseFoe(f.curse) : foeById(f.foe));
   const fight = (f: Fight) => {
-    void world!.battle({ foe: rival(f), scene: zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: save!.dragon.stage, vigor: vigor(save!.progress.subjects[KIND_SUBJECT[rival(f).kind]].mastery) })
-      .then(() => setOverlay({ kind: 'battle', fight: f }));
+    ready(() => needPacks([bankOf(rival(f).level), ...(f.curse ? [bankOf(3), bankOf(5)] : [])]), () => void world!.battle({ foe: rival(f), scene: zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: save!.dragon.stage, vigor: vigor(save!.progress.subjects[KIND_SUBJECT[rival(f).kind]].mastery) })
+      .then(() => setOverlay({ kind: 'battle', fight: f })));
   };
   const endFight = (f: Fight, won: boolean) => {
     world!.endBattle();
@@ -221,7 +237,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     <main className="phone" onClick={(e) => { sound.unlock(); const b = (e.target as Element).closest('button, label'); if (b) sound.play(b.matches('.bubble, .book .go, .letter .go') ? 'page' : 'tap'); }}>
       <div ref={stage} className="stage" />
       {where === 'title' && <Title slots={slots} where={backend?.where ?? 'none'} ready={!!world} failed={failed} error={slotError}
-        onOpen={(i) => { const s = slots![i]; if (s && 'save' in s) open(i, s.save); }} onNew={begin} onRetry={() => void list(backend!)}
+        onOpen={(i) => { const s = slots![i]; if (s && 'save' in s) openBook(i, s.save); }} onNew={begin} onRetry={() => void list(backend!)}
         onRemove={(i) => { void backend!.remove(i).then(() => list(backend!), () => setSlotError(true)); }} />}
 
       {free && (
@@ -247,7 +263,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         <button type="button" className="act" onClick={touch}>{near.kind === 'gate' ? near.label : near.kind === 'npc' ? `和${near.name}說話` : near.kind === 'foe' ? `靠近${near.name}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? '打開箱子' : `查看${near.name}`}</button>
       )}
       {free && where === 'kingdom' && place && (here
-        ? <button type="button" className="act" onClick={() => goZone(here)}>走進{place.name}</button>
+        ? <button type="button" className="act" onClick={() => enter(here)}>走進{place.name}</button>
         : place.name === home.name
         ? <button type="button" className="act" onClick={() => setOverlay({ kind: 'shop', id: 'lantern' })}>逛燭火商鋪</button>
         : <button type="button" className="act" onClick={() => {
@@ -314,6 +330,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           <i style={{ left: `${(travel.at[0] / kingdom.size[0]) * 100}%`, top: `${(travel.at[1] / kingdom.size[1]) * 100}%` }} aria-label="你在這裡" /></div></div>
           <button type="button" className="go" onClick={() => setOverlay(null)}>收起地圖</button></section>
       )}
+      {wait && <section className="sheet low top" role="status">{wait.retry
+        ? <><h2>這一頁還沒送到</h2><p>網路好像斷了。你的進度都還在。</p><div className="row"><button type="button" className="quiet" onClick={() => setWait(null)}>先等等</button><button type="button" className="go" onClick={wait.retry}>再試試</button></div></>
+        : <p>翻到下一頁……</p>}</section>}
       {where !== 'title' && book.current?.state === 'conflict' && (
         <section className="sheet low top"><h2>另一台裝置有新的進度</h2>
           <p>這本書在別的地方又往後翻了。要從哪一份繼續？沒選的那一份會被蓋掉。</p>

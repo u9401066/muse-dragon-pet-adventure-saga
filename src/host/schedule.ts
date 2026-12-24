@@ -5,6 +5,7 @@
  *   已算過的項目由呼叫端以 seenKeys 去重（同一件事不重複送），每日上限 60 在函式內。
  */
 import { roamTick, workTick } from '../save/server.ts';
+import '../ui/packs-all.ts';
 import { content } from '../ui/content.ts';
 import type { WorkEvent } from '../engine/mastery.ts';
 import type { HostDb } from './actions.ts';

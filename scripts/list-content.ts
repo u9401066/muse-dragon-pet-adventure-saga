@@ -1,7 +1,8 @@
 #!/usr/bin/env bun
 /** 重新產生各類內容的載入清單：bun run content。新增或刪除 JSON 後執行一次 */
-import { existsSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import type { Pack } from '../src/content/pack.ts';
 
 const root = resolve(import.meta.dir, '..');
 export const LISTS = ['readings', 'story', 'quests', 'maps', 'goods'] as const;
@@ -15,6 +16,25 @@ export const bankIndex = (): string => {
   const files = readdirSync(`${root}/data/questions`).filter((f) => f.endsWith('.json')).sort();
   return `/** 自動產生，請勿手改：bun run content */\n${files.map((f, i) => `import bank${i} from '../../data/questions/${f}';\n`).join('')}export const files: readonly unknown[] = [${files.map((_, i) => `bank${i}`).join(', ')}];\n`;
 };
+interface Loose { status?: string; chapterId?: string; questId?: string; title?: string; zone?: string; id?: string; story?: string; grade?: number }
+const jsons = (dir: string): Loose[] => readdirSync(`${root}/${dir}`).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).sort().map((f) => JSON.parse(readFileSync(`${root}/${dir}/${f}`, 'utf-8')) as Loose);
+/** 目錄：一開始就要知道的章名與支線所在地。內文等走到那一區才下載（docs/packs.md） */
+export const catalogIndex = (): string => {
+  const row = (o: object) => `  ${JSON.stringify(o)},\n`;
+  const chapters = jsons('src/content/story').filter((s) => s.status === 'published').map((s) => row({ id: s.chapterId, title: s.title })).join('');
+  const quests = jsons('src/content/quests').filter((q) => q.status === 'published').map((q) => row({ id: q.questId, zone: q.zone })).join('');
+  return `/** 自動產生，請勿手改：bun run content */\nexport const chapters: readonly { id: string; title: string }[] = [\n${chapters}];\nexport const questZones: readonly { id: string; zone: string }[] = [\n${quests}];\n`;
+};
+/** 分包：每個地區一包（主線＋支線），每個年級一包（題庫＋書庫） */
+export const packsOf = (): Record<string, Pack> => {
+  const packs: Record<string, Pack> = {}, at = (id: string) => (packs[id] ??= { stories: [], quests: [], banks: [], readings: [] });
+  const zones = jsons('src/content/maps'), live = (x: Loose) => x.status === 'published';
+  for (const s of jsons('src/content/story').filter(live)) { const z = zones.find((e) => e.story === s.chapterId); if (z) at(z.id!).stories.push(s); }
+  for (const q of jsons('src/content/quests').filter(live)) if (packs[q.zone!]) at(q.zone!).quests.push(q);
+  for (const b of jsons('data/questions')) at(`grade-${b.grade}`).banks.push(b);
+  for (const r of jsons('src/content/readings')) if (r.status === 'verified') at(`grade-${r.grade}`).readings.push(r);
+  return packs;
+};
 /** 圖放進資料夾就會自動登記：物品 item-<id>、立繪 <人物>-<表情>、戰鬥背景 battle/<地圖編號>、劇情插圖 scenes/<章節編號>--<節點>、龍的外觀 battle/looks/<外觀>-<姿勢> */
 const ART = [['ITEM', 'items', /^item-([a-z0-9-]+)\.webp$/], ['PORTRAIT', 'portraits', /^([a-z0-9-]+-[a-z0-9]+)\.webp$/], ['BACKDROP', 'battle', /^([a-z0-9-]+)\.webp$/], ['SCENE', 'scenes', /^((?:ch|q)[a-z0-9-]+--[a-z0-9]+)\.webp$/], ['LOOK', 'battle/looks', /^([a-z]+-(?:idle|breath|hurt))\.webp$/]] as const;
 export const artIndex = (): string => {
@@ -25,5 +45,6 @@ export const artIndex = (): string => {
 if (import.meta.main) {
   for (const d of LISTS) writeFileSync(`${root}/src/content/${d}/index.ts`, indexOf(d));
   writeFileSync(`${root}/src/content/banks.ts`, bankIndex());
+  writeFileSync(`${root}/src/content/catalog.ts`, catalogIndex());
   writeFileSync(`${root}/src/ui/art-list.ts`, artIndex());
 }

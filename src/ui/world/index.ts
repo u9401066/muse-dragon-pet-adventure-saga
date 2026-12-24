@@ -4,7 +4,7 @@ import { BattleScene, type BattleInit } from './BattleScene.ts';
 import { dataUri, FIGURES, FOE_ART, loadImage } from './figures.ts';
 import { ACTOR_ART, FOES, SCENES } from '../battle-art.ts';
 import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
-import { SHEETS } from './props.ts';
+import { partySheets, SHEETS, zoneSheets } from './props.ts';
 import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
 
 type Rest<T> = Omit<T, 'dpr' | 'still'>;
@@ -20,10 +20,9 @@ export class World {
     const art: [string, string][] = [
       // 登記了正式圖的人物，連同墨線的側面、背面一起讓位
       ...Object.entries(FIGURES).filter(([key]) => !SHEETS[key.replace(/-(side|back)$/, '')]),
-      ...Object.entries(SHEETS).flatMap(([key, a]): [string, string][] => (a ? [[key, a.url]] : [])),
       ...Object.entries(FOE_ART).flatMap(([id, a]): [string, string][] => [[`${id}-blank`, a.blank], [`${id}-restored`, a.restored]]),
     ];
-    const images = await Promise.all(art.map(async ([key, art]) => [key, await loadImage(art.startsWith('<svg') ? dataUri(art) : art).catch(() => null)] as const));
+    const images = await Promise.all(art.map(async ([key, svg]) => [key, await loadImage(dataUri(svg)).catch(() => null)] as const));
     const game = new Phaser.Game({
       type: Phaser.AUTO, parent, backgroundColor: '#ecdcb4', banner: false,
       width: parent.clientWidth * dpr, height: parent.clientHeight * dpr,
@@ -35,8 +34,20 @@ export class World {
     for (const [key, img] of images) if (img) game.textures.addImage(key, img);
     game.scene.add('kingdom', KingdomScene); game.scene.add('zone', ZoneScene); game.scene.add('battle', BattleScene);
     new ResizeObserver(() => { if (parent.clientWidth && parent.clientHeight) game.scale.resize(parent.clientWidth * dpr, parent.clientHeight * dpr); }).observe(parent);
-    return new World(game, dpr, still);
+    const world = new World(game, dpr, still);
+    await world.sheets(partySheets());
+    return world;
   }
+  /** 載入立牌；讀不到的改用墨線圖，不中斷遊戲 */
+  private async sheets(keys: readonly string[]): Promise<void> {
+    const { textures } = this.game;
+    await Promise.all(keys.filter((k) => !textures.exists(k)).map(async (key) => {
+      const ink = FIGURES[key], img = await loadImage(SHEETS[key]!.url).catch(() => (ink ? loadImage(dataUri(ink)).catch(() => null) : null));
+      if (img && !textures.exists(key)) textures.addImage(key, img);
+    }));
+  }
+  /** 走進地區之前先備好那裡要用的圖 */
+  prepare(sprites: readonly string[]): Promise<void> { return this.sheets(zoneSheets(sprites)); }
 
   get zoneScene(): ZoneScene { return this.game.scene.getScene('zone') as ZoneScene; }
   get battleScene(): BattleScene { return this.game.scene.getScene('battle') as BattleScene; }
