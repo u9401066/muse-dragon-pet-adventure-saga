@@ -378,3 +378,9 @@
 | `items/item-yellow-oar-pennant.webp` | 槳上的黃旗 | 256×256 WebP，透明背景 | 8770 | `39ceab3454b48e862c624e28c57ef9b98f714df44ceb423a363bb80ad9da69eb` | ImageGen、ImageMagick，三燈港物品圖示，小木槳綁著有鹽漬的黃旗，花邊與袖套相同 |
 | `items/item-pocket-sheep.webp` | 船上的木羊 | 256×256 WebP，透明背景 | 12124 | `c07374e88a7b83ebc1114bca4379847e91694b2a7b35f92b3a791cc589820893` | ImageGen、ImageMagick，三燈港物品圖示，白木小羊，蹄下沾著炭灰 |
 | `items/item-split-homecoming-shell.webp` | 對半的貝殼 | 256×256 WebP，透明背景 | 12510 | `297bc947c50e0bf54c87de93e8947734a19ec9794bd741ec2c599f751003bba5` | ImageGen、ImageMagick，三燈港物品圖示，兩片碎殼上的淡紅紋路可以合在一起 |
+| `maps/stamps/mountain-1.webp` | C12 大地圖・山脊 | 880x1040 WebP | 81790 | `51a05e4f758b44a227d44b29e7625ce19aaee0755904fa346a44c2570c636506` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
+| `maps/stamps/mountain-2.webp` | C12 大地圖・山脊 | 880x1040 WebP | 85798 | `e0f8bfc6e011ae6c0ed56c136e0c9624be196bb7a690248d1b84065ae2fe1f11` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
+| `maps/stamps/mountain-3.webp` | C12 大地圖・山脊 | 720x832 WebP | 63600 | `aefb9af2601b674d7ad12ee2e9a161112a98e923f7c870ccaf477ec32890a43a` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
+| `maps/stamps/mountain-4.webp` | C12 大地圖・山脊 | 720x832 WebP | 59028 | `5d4c7b94eb90094bd7d60c1cbbaeb3b9372f5f889fff1c0882d0cd0f43d848ec` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
+| `maps/stamps/mountain-5.webp` | C12 大地圖・山脊 | 512x560 WebP | 23118 | `373734845bb45ead12ecf2132a7d6235a7b4dcb24f75e16919197b77afc819ca` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
+| `maps/stamps/mountain-6.webp` | C12 大地圖・山脊 | 512x560 WebP | 28744 | `fe3a937e98829700ef8026fb22b1b8db1fe23ea82ba3c8e5828c9bc7c130ba75` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
