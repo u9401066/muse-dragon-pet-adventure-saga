@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Foe, Question } from '../content/schema.ts';
 import { BREATH, breathOf } from '../engine/breath.ts';
-import { heal, answer, canUse, cast, COST, draw, inscriptionOf, intentOf, MAX_STARS, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Team } from '../engine/duel.ts';
+import { heal, answer, clueOf, opening, canUse, cast, COST, draw, inscriptionOf, intentOf, MAX_STARS, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Team } from '../engine/duel.ts';
 import { speedBonus, timeLimit } from '../engine/foe.ts';
 import type { Gains } from '../save/actions.ts';
 import type { TimeMode } from '../save/types.ts';
@@ -57,8 +57,19 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
     timer.current = setTimeout(() => setPlaying(false), ms);
   };
   const intent = intentOf(duel.turn, foe.period);
+  // 解咒只借用墨漬鬼影外觀，不套用牠的招式。
+  const rules = hard ? { period: foe.period, power: foe.power } : foe;
+  const chance = opening(duel, rules);
+  const clue = hard ? undefined : clueOf(foe.id);
   const { attack, charge, heavy } = foe.moves;
-  const warning = duel.acted ? '牠喘了口氣' : intent === 'attack' ? `準備${attack}` : intent === 'charge' ? `${charge}，下回合${heavy}` : `${heavy}！只有守護擋得住`;
+  const bonus = chance && ({
+    slash: '答對多打 ' + chance.amount + ' 點',
+    block: duel.hp === PLAYER_HP ? '' : '擋下可回復 ' + Math.min(PLAYER_HP - duel.hp, chance.amount) + ' 點',
+    weaken: '大招減弱 ' + chance.amount + '%',
+    breath: '龍息多打 ' + chance.amount + ' 點',
+    combo: '合擊多打 ' + chance.amount + ' 點',
+  })[chance.effect];
+  const warning = duel.acted ? '牠喘了口氣' : intent === 'attack' ? `準備${attack}` : intent === 'charge' ? `${charge}，下回合${heavy}` : duel.shield ? `${heavy}！護盾已立好` : `${heavy}！只有守護擋得住`;
 
   useEffect(() => { setLeft(limit ?? 0); }, [q.id]);
   useEffect(() => { if (!intro && !over && !playing) scene.stance(duel.acted ? 'attack' : intent); }, [intro, over, live, intent, duel.acted, playing]);
@@ -75,7 +86,7 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
   }, [live, limit, late, q.id, playing]);
   useEffect(() => {
     if (!late || !live) return;
-    const r = timeout(duel, foe);
+    const r = timeout(duel, rules);
     if (r.taken || r.blocked) { play(520); scene.strike(r.taken, r.blocked, intent === 'heavy'); sound.play(r.blocked ? 'guard' : 'hurt', 0.14); }
     setDuel(r.next);
     setNote(intent === 'charge' ? '沙漏流盡了，牠還在蓄力。題目還在，慢慢想。' : '沙漏流盡，牠搶先動了。題目還在，慢慢想。');
@@ -85,7 +96,7 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
 
   const pick = (i: number) => {
     if (playing || picked !== null) return;
-    const right = i === s.answer, r = answer(duel, right, q, foe, late ? 0 : speedBonus(left, limit));
+    const right = i === s.answer, r = answer(duel, right, q, rules, late ? 0 : speedBonus(left, limit));
     setPicked(i); setDuel(r.next); setNote('');
     gain(onAnswer(q, q.choices!.indexOf(s.choices[i]!)));
     play(right && (r.taken || r.blocked) ? 1040 : 480);
@@ -95,12 +106,12 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
   const forward = () => {
     if (duel.foeHp <= 0) return setOver('won');
     if (duel.hp <= 0) return setOver('lost');
-    setPicked(null); setStruck([]); setQ(next(duel));
+    setPicked(null); setStruck([]); setNote(''); setQ(next(duel));
   };
   const air = BREATH[breathOf(foe.kind)].name;
   const use = (skill: Skill) => {
     if (playing) return;
-    const r = cast(duel, skill);
+    const r = cast(duel, skill, rules);
     if (r.next === duel) return;
     play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460);
     setDuel(r.next); sound.play(skill);
@@ -126,7 +137,7 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
           <p className="words" role="img" aria-label={`真名還差 ${text.filter((c) => !c.known).length} 個字`}>{text.map((c, i) => <b key={i} className={c.known ? 'known' : ''}>{c.known ? c.char : ''}</b>)}</p>
           <i><b style={{ width: `${(1 - duel.foeHp / foe.hp) * 100}%` }} /></i></div>
       </div>
-      {!intro && !over && !playing && <p key={warning} className={intent === 'attack' || duel.acted ? 'warn' : 'warn hot'} role="status">{warning}</p>}
+      {!intro && !over && !playing && <p key={warning} className={intent === 'attack' || duel.acted ? 'warn' : 'warn hot'} role="status">{warning}{bonus && <small>{bonus}</small>}</p>}
       <section className="desk">
         {intro ? (
           fitting ? <>
@@ -143,6 +154,7 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
               <button type="button" className="go" onClick={() => setFitting(false)}>穿好了</button>
             </div>
           </> : <><h2>{foe.name}</h2><p>{known ? `${foe.friend}想陪你練習。輸贏都沒關係。` : foe.intro}</p>
+            {clue && <p className="foe-clue">{clue}</p>}
             {team.hunger < 50 && <p className="note">幼龍餓著肚子，龍息會變弱。先餵牠會比較好。</p>}
             <p className="soft">{hard ? '這裡只有難題。每答對一題，被刮掉的字就浮回幾個。輸了也不會失去任何東西，可以再試。' : '每答對一題，牠的真名就亮回幾個字，你也會得到星星。連續答對，星星更多，能用來施展技能。'}</p>
             <div className="row outfit-row">
