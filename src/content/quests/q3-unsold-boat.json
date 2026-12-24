@@ -169,7 +169,7 @@
     "b03": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "你識字？造船簿在檯子上，自己看。看完別念出聲，他就在外頭。",
+      "text": "你識字？造船簿在檯子上，你自己看。別念出聲，安諾就在外頭。",
       "en": "Can you read? My book is on the table. Please do not read out loud.",
       "listen": "table",
       "next": "p01"
@@ -246,7 +246,7 @@
     },
     "c01": {
       "type": "narration",
-      "text": "安諾在船頭裡面摸到一個小小的洞。每條船下水前，師傅都把他趕去掃木屑；裡頭咚咚咚三聲，船主的家人就笑著走出來。他蹲了很久，忽然站起來，往旅店跑去。",
+      "text": "安諾在船頭裡面摸到一個小小的洞。每條船交給船主前，師傅都把他趕去掃木屑；裡頭咚咚咚三聲，船主的家人就笑著走出來。他蹲了很久，忽然站起來，往旅店跑去。",
       "en": "Arno finds a small hole inside the boat. The last nail is not for him. Now he knows. He runs home.",
       "next": "c02"
     },
