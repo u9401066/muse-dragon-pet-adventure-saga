@@ -115,6 +115,14 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     questions: z.array(readingQuestionSchema).min(2).max(6),
     next: z.string().min(1),
   }),
+  /** 小說頁：章回式的長篇敘事，不附題目；插圖登記在 src/ui/art.ts 的 TALES */
+  z.object({
+    type: z.literal('tale'),
+    title: z.string().min(1),
+    text: z.string().min(1),
+    glossary: z.array(z.object({ word: z.string().min(1), meaning: z.string().min(1) })).optional(),
+    next: z.string().min(1),
+  }),
   /** 劇情戰：foe 對應 src/content/foes.json；落敗可重來，勝利才往下走 */
   z.object({ type: z.literal('battle'), foe: z.string().min(1), next: z.string().min(1) }),
   z.object({
@@ -178,10 +186,10 @@ export const storyChapterSchema = z
     };
     check(ch.startNode, ['startNode']);
     for (const [id, node] of Object.entries(ch.nodes)) {
-      if (node.type === 'narration' || node.type === 'line' || node.type === 'passage' || node.type === 'battle') {
+      if (node.type === 'narration' || node.type === 'line' || node.type === 'passage' || node.type === 'tale' || node.type === 'battle') {
         check(node.next, ['nodes', id, 'next']);
       }
-      if (node.type === 'passage') {
+      if (node.type === 'passage' || node.type === 'tale') {
         for (const g of node.glossary ?? []) {
           if (!node.text.includes(g.word)) {
             ctx.addIssue({ code: 'custom', path: ['nodes', id, 'glossary'], message: `釋義詞「${g.word}」不在文本中` });

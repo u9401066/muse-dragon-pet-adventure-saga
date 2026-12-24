@@ -1,7 +1,7 @@
 /** 劇情：旁白、對話、殘卷與閱讀題、選擇。逐節點走完一段劇本 */
 import { useEffect, useState } from 'react';
 import type { StoryChapter, StoryNode } from '../content/schema.ts';
-import { portraitOf } from './art.ts';
+import { portraitOf, taleArt } from './art.ts';
 import { nameOf } from './content.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { dataUri, FIGURES } from './world/figures.ts';
@@ -20,23 +20,30 @@ export function Bubble({ who, art, expr, text, onNext }: { who?: string | undefi
   );
 }
 
-function Letter({ node, onAsk }: { node: Passage; onAsk: () => void }) {
-  const [word, setWord] = useState<{ word: string; meaning: string } | null>(null);
-  const terms = node.glossary ?? [];
+type Term = { word: string; meaning: string };
+
+/** 可點生難詞的長文 */
+function Prose({ text, terms, onWord }: { text: string; terms: readonly Term[]; onWord: (t: Term) => void }) {
   const split = terms.length ? new RegExp(`(${terms.map((g) => g.word).join('|')})`) : null;
+  return <>{text.split('\n\n').map((p, i) => (
+    <p key={i} className={p.includes('\n') ? 'verse' : undefined}>{split ? p.split(split).map((s, k) => {
+      const g = terms.find((t) => t.word === s);
+      return g ? <button key={k} type="button" className="term" onClick={() => onWord(g)}>{s}</button> : s;
+    }) : p}</p>
+  ))}</>;
+}
+
+function Page({ node, art, tale, done, onDone }: { node: { title: string; text: string; glossary?: Term[] | undefined }; art?: string | undefined; tale?: boolean; done: string; onDone: () => void }) {
+  const [word, setWord] = useState<Term | null>(null);
   return (
-    <section className="sheet letter">
+    <section className={tale ? 'sheet letter tale' : 'sheet letter'}>
       <h2>{node.title}</h2>
       <div className="scroll">
-        {node.text.split('\n\n').map((p, i) => (
-          <p key={i}>{split ? p.split(split).map((s, k) => {
-            const g = terms.find((t) => t.word === s);
-            return g ? <button key={k} type="button" className="term" onClick={() => setWord(g)}>{s}</button> : s;
-          }) : p}</p>
-        ))}
+        {art && <img className="plate" src={art} alt="" />}
+        <Prose text={node.text} terms={node.glossary ?? []} onWord={setWord} />
       </div>
       {word && <p className="gloss" role="status"><b>{word.word}</b>　{word.meaning}</p>}
-      <button type="button" className="go" onClick={onAsk}>我讀完了</button>
+      <button type="button" className="go" onClick={onDone}>{done}</button>
     </section>
   );
 }
@@ -47,7 +54,7 @@ function Reading({ node, onDone, onAnswer }: { node: Passage; onDone: () => void
   const [letter, setLetter] = useState(true);
   const q = node.questions[Math.max(0, index)]!;
   const s = useShuffled(q.id, q.choices, q.answer);
-  if (letter) return <Letter node={node} onAsk={() => { setLetter(false); setIndex((i) => Math.max(0, i)); }} />;
+  if (letter) return <Page node={node} done="我讀完了" onDone={() => { setLetter(false); setIndex((i) => Math.max(0, i)); }} />;
   const done = picked.includes(s.answer);
   return (
     <section className="sheet">
@@ -84,6 +91,7 @@ export function StoryPanel({ story, place, at, until, onAt, onAnswer, onBattle, 
   switch (node.type) {
     case 'narration': return <Bubble key={id} text={node.text} onNext={() => go(node.next)} />;
     case 'line': return <Bubble key={id} who={nameOf(node.speaker)} art={node.speaker} expr={node.expr} text={node.text} onNext={() => go(node.next)} />;
+    case 'tale': return <Page key={id} tale node={node} art={taleArt(story.chapterId, id)} done="翻到下一頁" onDone={() => go(node.next)} />;
     case 'passage': return <Reading key={id} node={node} onAnswer={onAnswer} onDone={() => go(node.next)} />;
     case 'choice': return (
       <section className="sheet low">

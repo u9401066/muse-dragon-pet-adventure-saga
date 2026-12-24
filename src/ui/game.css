@@ -27,7 +27,7 @@ fieldset label { flex: 1; text-align: center; border: 1.5px solid var(--ink); bo
 .fps { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(4px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
 
 .bubble { position: absolute; left: 12px; right: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; gap: 12px; text-align: left; min-height: 132px; padding: 16px 18px 26px; background: var(--paper); border: var(--line); border-radius: 6px; z-index: 4; }
-.bubble .words { flex: 1; font-family: var(--kai); font-size: 20px; line-height: 1.75; } .bubble .words b { display: block; color: var(--red); font-size: 18px; line-height: 1.4; }
+.bubble .words { flex: 1; white-space: pre-line; font-family: var(--kai); font-size: 20px; line-height: 1.75; } .bubble .words b { display: block; color: var(--red); font-size: 18px; line-height: 1.4; }
 .face { flex: none; width: 72px; height: 84px; overflow: hidden; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--deep); position: relative; } .face img { position: absolute; width: 128px; left: -29px; top: -14px; } .face.dragon img { width: 104px; left: -4px; top: 4px; }
 .portrait { position: absolute; right: 0; bottom: 100%; width: 74%; pointer-events: none; } .portrait.dragon { width: 56%; right: 12px; } .portrait img { display: block; width: 100%; }
 .more { position: absolute; right: 16px; bottom: 4px; font-style: normal; color: var(--red); }
@@ -58,3 +58,9 @@ article { padding: 12px 0; border-bottom: 1px solid #3a281755; } .sheet.map { pa
 .sheet.top { z-index: 10; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* 小說頁：手抄本的一頁 */
+.tale { border: 3px double var(--ink); } .tale h2 { text-align: center; color: var(--red); padding-bottom: 10px; border-bottom: 1px solid #3a281755; } .tale .scroll { padding: 0 4px; } .tale p { text-indent: 2em; margin-bottom: .7em; line-height: 2; }
+.tale .plate { display: block; width: 100%; border: 1px solid #3a281777; border-radius: 4px; margin-bottom: 14px; }
+.letter .verse { margin: 1em 0 1.2em 1.4em; text-indent: 0; padding-left: 12px; border-left: 3px solid var(--red); }
+.tale p:first-of-type { text-indent: 0; } .tale p:first-of-type::first-letter { float: left; font-size: 2.5em; line-height: 1; padding: 6px 8px 0 0; color: var(--red); }

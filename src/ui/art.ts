@@ -17,3 +17,7 @@ const PORTRAITS: Record<string, { neutral: string } & Record<string, string>> = 
   thomas: { neutral: thomasNeutral, gentle: thomasMoved, sad: thomasMoved },
 };
 export const portraitOf = (who: string, expr = 'neutral'): string | undefined => PORTRAITS[who]?.[expr] ?? PORTRAITS[who]?.neutral;
+
+/** 小說頁插圖，鍵為「章節編號/節點」。沒有登記就只顯示文字（檔名規格見 docs/art-tasks.md） */
+const TALES: Record<string, string> = {};
+export const taleArt = (chapter: string, node: string): string | undefined => TALES[`${chapter}/${node}`];

@@ -349,7 +349,7 @@
       "id": "measure",
       "kind": "foe",
       "sprite": "measure",
-      "name": "石斗",
+      "name": "量麥石斗",
       "at": [
         8,
         7
@@ -360,7 +360,7 @@
       "id": "page",
       "kind": "foe",
       "sprite": "page",
-      "name": "帳頁",
+      "name": "魔導書頁",
       "at": [
         11,
         4
@@ -420,7 +420,7 @@
   "beats": [
     {
       "object": "bart",
-      "at": "a01",
+      "at": "t01",
       "until": "b01",
       "objective": "石門外有人在煮湯，去和他說話"
     },
