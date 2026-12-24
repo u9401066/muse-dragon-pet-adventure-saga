@@ -226,3 +226,5 @@
 | `map/cliff.webp` | 山壁 | 316×268 WebP，透明背景 | 15584 | `3253ee3287011b7f7a98d10e3e7e9f11fbdda73c0bef8e758e55264267e647b6` | ImageGen、ImageMagick，中古歐洲奇幻，直立陡峭灰色岩層，崖頂草皮，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `ref/npc-ruben.webp` | 雷痕崖人物設定圖 · 魯本 | 1600×1000 WebP，羊皮紙色底 | 168328 | `cfea12f34a964714be556651a9da21c63633993549d8084ef0a729ca14e09e22` | ImageGen、ImageMagick 與專案共用設定圖版面，60 歲，1.72 公尺，寬鼻與花白鬍鬚，灰外套、牽手石和破洞手套，以希爾薇 1.60 公尺剪影對照 |
 | `ref/npc-ike.webp` | 雷痕崖人物設定圖 · 艾克 | 1600×1000 WebP，羊皮紙色底 | 161236 | `b1c1fbc634f2d0b13cf36f16e1f4491afd260c57854e6e5a8680da3688ed2370` | ImageGen、ImageMagick 與專案共用設定圖版面，55 歲，1.70 公尺，寬鼻、刮淨鬍鬚，褐外套、低帽簷與留有茶印的半張紙條，以希爾薇 1.60 公尺剪影對照 |
+| `ref/npc-cairn-man.webp` | 雷痕崖人物設定圖 · 阿石（洛伊） | 1600×1000 WebP，羊皮紙色底 | 152820 | `f55b523baaa2dd1e0f51caa05491699730c78d4444a22b8db6e37632452b2e7d` | ImageGen、ImageMagick 與專案共用設定圖版面，35 歲，1.73 公尺，栗色長髮、薄灰衫、扁石與三結羊毛鞋墊，以希爾薇 1.60 公尺剪影對照 |
+| `ref/npc-salt-peddler.webp` | 雷痕崖人物設定圖 · 鹽販 | 1600×1000 WebP，羊皮紙色底 | 161882 | `733f630b4754abcb649b7afcf7ae6dae8b9e310ddfc36a1685bbfac09d097fd4` | ImageGen、ImageMagick 與專案共用設定圖版面，50 歲，1.70 公尺，紅臉、兩撮鬍子、寬邊帽、鹽漬外套、蠟布推車與驢子，以希爾薇 1.60 公尺剪影對照 |
