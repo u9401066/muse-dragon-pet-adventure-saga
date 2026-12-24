@@ -224,3 +224,6 @@
 | `map/rock-a.webp` | 岩石甲 | 276×208 WebP，透明背景 | 9884 | `c1c8bf429eb42a956e7e7acab4cabdf1c52d520069aa3bf26e1aa1860356b426` | ImageGen、ImageMagick，中古歐洲奇幻，粗圓岩石，邊緣覆苔，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/rock-b.webp` | 岩石乙 | 280×232 WebP，透明背景 | 9676 | `91496e6aab09cfa5e2d0b76975e12bbb4a3629ede8ea594cf3ee18ce3efbba41` | ImageGen、ImageMagick，中古歐洲奇幻，稜角岩塊與一線白色石英，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/cliff.webp` | 山壁 | 316×268 WebP，透明背景 | 15584 | `3253ee3287011b7f7a98d10e3e7e9f11fbdda73c0bef8e758e55264267e647b6` | ImageGen、ImageMagick，中古歐洲奇幻，直立陡峭灰色岩層，崖頂草皮，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `foes/lost-courier-horse-blank.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 135496 | `4013655fb72fe6033bd3a6479d30b4eb8795a355d5bf29e30b982c159c3d873d` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
+| `foes/lost-courier-horse-charge.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 148446 | `1bbcc282e0e11ff00fb790b67f727dd42f52205035f3672063ea4de1808814ff` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
+| `foes/lost-courier-horse-restored.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 141336 | `063c10c85784f21b1618b55355238783dabc3748ab1c91d6d28d4903ab85a562` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
