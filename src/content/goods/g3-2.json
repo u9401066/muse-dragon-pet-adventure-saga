@@ -3,6 +3,7 @@
     {
       "plan": "g3-2-02",
       "id": "quay-rope-boots",
+      "art": "items/item-quay-rope-boots.webp",
       "name": "繩底短靴",
       "kind": "gear",
       "slot": "boots",
@@ -13,6 +14,7 @@
     {
       "plan": "g3-2-04",
       "id": "oar-leather-vest",
+      "art": "items/item-oar-leather-vest.webp",
       "name": "划槳皮甲",
       "kind": "gear",
       "slot": "armor",
@@ -23,6 +25,7 @@
     {
       "plan": "g3-2-05",
       "id": "net-menders-mitts",
+      "art": "items/item-net-menders-mitts.webp",
       "name": "補網手套",
       "kind": "gear",
       "slot": "gloves",
@@ -33,6 +36,7 @@
     {
       "plan": "g3-2-06",
       "id": "wayfarer-quilted-coat",
+      "art": "items/item-wayfarer-quilted-coat.webp",
       "name": "旅人厚布甲",
       "kind": "gear",
       "slot": "armor",
@@ -44,6 +48,7 @@
     {
       "plan": "g3-2-07",
       "id": "mill-watch-brooch",
+      "art": "items/item-mill-watch-brooch.webp",
       "name": "守夜銅扣",
       "kind": "gear",
       "slot": "charm",
@@ -55,6 +60,7 @@
     {
       "plan": "g3-2-08",
       "id": "first-flight-crest",
+      "art": "items/item-first-flight-crest.webp",
       "name": "小帆額帶",
       "kind": "gear",
       "slot": "crest",
@@ -66,6 +72,7 @@
     {
       "plan": "g3-2-09",
       "id": "stamping-boots",
+      "art": "items/item-stamping-boots.webp",
       "name": "愛跺腳的靴子",
       "kind": "gear",
       "slot": "boots",
@@ -85,6 +92,7 @@
     {
       "plan": "g3-2-10",
       "id": "mistbell-patina",
+      "art": "items/item-mistbell-patina.webp",
       "name": "霧鐘的銅綠",
       "kind": "material",
       "price": null,
@@ -94,6 +102,7 @@
     {
       "plan": "g3-2-11",
       "id": "treant-bud-scales",
+      "art": "items/item-treant-bud-scales.webp",
       "name": "老樹人的芽衣",
       "kind": "material",
       "price": null,
@@ -103,6 +112,7 @@
     {
       "plan": "g3-2-12",
       "id": "pitch-shaving",
+      "art": "items/item-pitch-shaving.webp",
       "name": "船棚松脂",
       "kind": "material",
       "price": null,

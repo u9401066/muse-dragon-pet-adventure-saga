@@ -328,3 +328,13 @@
 | `foes/lost-courier-horse-blank.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 135496 | `4013655fb72fe6033bd3a6479d30b4eb8795a355d5bf29e30b982c159c3d873d` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
 | `foes/lost-courier-horse-charge.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 148446 | `1bbcc282e0e11ff00fb790b67f727dd42f52205035f3672063ea4de1808814ff` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
 | `foes/lost-courier-horse-restored.webp` | 岔路旅店・信使馬三態 | 1024x1024 WebP | 141336 | `063c10c85784f21b1618b55355238783dabc3748ab1c91d6d28d4903ab85a562` | ImageGen 原創，以石牛的墨線與羊皮紙質感為準，ImageMagick 透明轉檔，蹄底 y=1018 |
+| `items/item-quay-rope-boots.webp` | 繩底短靴 | 256×256 WebP，透明背景 | 13324 | `38194efb6828f445a854aafa769822bb4ea10411fe090216bc9a16beecae1754` | ImageGen、ImageMagick，三燈港物品圖示，繩編鞋底的碼頭短靴 |
+| `items/item-oar-leather-vest.webp` | 划槳皮甲 | 256×256 WebP，透明背景 | 11286 | `26a55d021522304515cd81dbae8cc1ce2c38f2bddecfb23560ddffd473f26ed9` | ImageGen、ImageMagick，三燈港物品圖示，皮甲兩側留有弧形缺口，方便划槳 |
+| `items/item-net-menders-mitts.webp` | 補網手套 | 256×256 WebP，透明背景 | 13252 | `779f32849f90d425b6092583d3289093c233e67a5177d1bd57fe4b9439348a7e` | ImageGen、ImageMagick，三燈港物品圖示，掌心和拇指補皮，兩根食指露出指尖 |
+| `items/item-wayfarer-quilted-coat.webp` | 旅人厚布甲 | 256×256 WebP，透明背景 | 14186 | `6a74521b72de46f2e8544b14173c9c045f2ce0e6f27fc90037a9f5165b02e2b3` | ImageGen、ImageMagick，三燈港物品圖示，夾著羊毛的麻布護甲，左胸口有小口袋 |
+| `items/item-mill-watch-brooch.webp` | 守夜銅扣 | 512×512 WebP，透明背景 | 43096 | `7c04afd096ad9c5ff7c0fdc3e8b7a7fd231cca7428f973387bb0b7172c5e0673` | ImageGen、ImageMagick，三燈港物品圖示，麥穗紋給人摸得發亮的舊銅扣 |
+| `items/item-first-flight-crest.webp` | 小帆額帶 | 256×256 WebP，透明背景 | 7120 | `f1b01200c91d2fbae862d6476010940688db3643098710629f74447e631c0ada` | ImageGen、ImageMagick，三燈港物品圖示，額帶上縫著迎風揚起的三角小白帆 |
+| `items/item-stamping-boots.webp` | 愛跺腳的靴子 | 256×256 WebP，透明背景 | 12188 | `58aa9ff48a34cabcbe141711285790b1b7237da9b697af72b0c3f19dd65b94db` | ImageGen、ImageMagick，三燈港物品圖示，兩隻自己跳起舞的紅靴，鞋跟有鐵片和微捲的墨線 |
+| `items/item-mistbell-patina.webp` | 霧鐘的銅綠 | 256×256 WebP，透明背景 | 15656 | `337cde69ff8e216b1af370d537aec5b26fee63fd41c777c5bc1a073cbdd01fdc` | ImageGen、ImageMagick，三燈港物品圖示，一片曲面銅綠，帶有鐘口葉紋 |
+| `items/item-treant-bud-scales.webp` | 老樹人的芽衣 | 256×256 WebP，透明背景 | 9276 | `b386250ef7810ad1f4d916efe0dcb3f5d035640fcbb9c5ba0ee80640b4595272` | ImageGen、ImageMagick，三燈港物品圖示，褐色薄殼裡還帶了初春的嫩綠 |
+| `items/item-pitch-shaving.webp` | 船棚松脂 | 256×256 WebP，透明背景 | 11970 | `f5c6bf266c238e6e6b3e4e8e5654bd579b6708bb2025437d9137e18fd65429ad` | ImageGen、ImageMagick，三燈港物品圖示，琥珀色松脂裡黏著一點木屑 |
