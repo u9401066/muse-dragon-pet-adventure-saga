@@ -407,3 +407,5 @@
 | `items/item-upland-trout.webp` | 木刻的鮭 | 256x256 WebP | 7906 | `f38766b3d232f35675985eb0bd7184f9f7e0727dd4615900f67360e5cf471892` | ImageGen、ImageMagick，無聲穀窖，冷溪的鮭取材自櫻花鉤吻鮭，見台灣題材查證筆記 A04，寫實靜物，透明背景 |
 | `items/item-tally-charcoal.webp` | 纏布的木炭 | 256x256 WebP | 9610 | `4758473d907c181fc92f4ce64e87fc59923ce81b495a28789d475fc38a98da5d` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
 | `items/item-worn-thimble.webp` | 穿了洞的頂針 | 256x256 WebP | 15446 | `c0176f8cf1608e9e51ad61737caec1ab1d0c59d3cc50d4a3bb5aa4c5405fcf2c` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `scenes/ch-g3-harbor-bowl--g01.webp` | C8 第五只碗・漢克的燈 | 1080x720 WebP | 213502 | `ecd30841c54f1d01a16561942ee219a02bf4d57aa62e059401ed7642280df148` | ImageGen，手抄本墨線淡彩、羊皮紙暈邊、霧藍與琥珀光，漢克提燈看半白霧鐘，回家掛燈照亮旅店門把 |
+| `scenes/ch-g3-harbor-bowl--x01.webp` | C8 第五只碗・漢克的燈 | 1080x720 WebP | 192770 | `d8f8cc4a141a7ac0f66a49f20031b670954410e4f9a4ef7d39c50b0b582cdf54` | ImageGen，手抄本墨線淡彩、羊皮紙暈邊、霧藍與琥珀光，漢克提燈看半白霧鐘，回家掛燈照亮旅店門把 |
