@@ -27,8 +27,8 @@
 | `portraits/sylvie-neutral.webp` | 希爾薇・平靜 | 780x1024 WebP | 287498 | `b9b19b48ec0914d45ee6703e90765e5e1253389fcbc4c97cc64071aefcdaa5f1` | ImageGen、ImageMagick，以 sylvie-ref.jpg 為參考，銀髮藍眼、銀甲緋紅披風、正面半身、透明背景 |
 | `foes/gate-lion-blank.webp` | 石磨鎮戰鬥對手 | 1024x932 WebP | 197070 | `616b440e4bdea674008ff842fa24c5d9f3ef996ffeada7b708f0a239e35e7a01` | ImageGen、ImageMagick，石牛失銘與復原、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
 | `foes/paper-kite-blank.webp` | 石磨鎮戰鬥對手 | 1024x1002 WebP | 170064 | `dae826f462c46653b29728bd8788859ab3777a7d9e71c8db2b4c0d7b3d520357` | ImageGen、ImageMagick，石牛失銘與復原、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
-| `foes/stone-ox-blank.webp` | 石磨鎮戰鬥對手 | 1024x856 WebP | 165084 | `13f8d1bc48a26befbccb193c150658b5e0c2459b0578e25a9a74c6fd9b9d0ca7` | ImageGen、ImageMagick，石牛失銘與復原、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
-| `foes/stone-ox-restored.webp` | 石磨鎮戰鬥對手 | 1024x847 WebP | 129580 | `bad4ce3166947612967f3589ace73c9c5593fea28cd130b7deb097244fae4b8e` | ImageGen、ImageMagick，石牛失銘與復原、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
+| `foes/stone-ox-blank.webp` | 石牛失名 | 1024×850 WebP，透明背景 | 75816 | `b1ff1fc44c12f74fd71a79a63390995552e788caa05e86dcc9005971240db643` | ImageGen、ImageMagick，歐洲中古失名者，石牛失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/stone-ox-restored.webp` | 石牛復名 | 1024×850 WebP，透明背景 | 79558 | `bda7564e79ec56325c1ba6940d972530534da13fc380afeb548a9f353b5c8177` | ImageGen、ImageMagick，歐洲中古失名者，石牛復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `battle/millstone-dawn.webp` | 石磨鎮戰鬥背景 | 1600x900 WebP | 380784 | `b272062a436f3378428812b54b2b4267a6c03129278c3fb312b105e6db88783d` | ImageGen、ImageMagick，晨光下的水磨、麥田、糧倉與空曠石板廣場 |
 | `portraits/sylvie-gentle.webp` | 希爾薇對話表情 | 821x1024 WebP | 144862 | `5d31b4f71a235f89d1a790f56b1636fc4b435b8e5d00d4053263757ebda4a2bd` | ImageGen、ImageMagick，以平靜版為基準，銀髮騎士溫柔、堅定、驚訝、哀傷 |
 | `portraits/sylvie-determined.webp` | 希爾薇對話表情 | 819x1024 WebP | 144032 | `9062be28df74220751a885492659453f92778b755288f7dcf37c8a7aba390511` | ImageGen、ImageMagick，以平靜版為基準，銀髮騎士溫柔、堅定、驚訝、哀傷 |
@@ -72,7 +72,7 @@
 | `battle/gear/tidal-scarf.webp` | 潮紋圍巾 | 274×181 WebP，透明背景 | 13382 | `c05fd3813b2daef6126af300717158c28848329bbbb8c124c38606a795967bdf` | ImageGen、ImageMagick，左上晨光、王國金邊、潮紋圍巾獨立穿戴圖層 |
 | `battle/gear/dawn-bell.webp` | 晨光鈴 | 274×236 WebP，透明背景 | 24194 | `9e46ac6c313415168f74e972e6c18abfa3a919f53ad6dd0c7dc8a7d59d8357c3` | ImageGen、ImageMagick，左上晨光、王國金邊、晨光鈴獨立穿戴圖層 |
 | `battle/gear/star-cape.webp` | 星夜披風 | 274×219 WebP，透明背景 | 19958 | `25670418a4a5643755a4577ca82f7613ed81c03f992bc2c2e3257dfcd6f767fe` | ImageGen、ImageMagick，左上晨光、王國金邊、星夜披風獨立穿戴圖層 |
-| `foes/stone-ox-charge.webp` | 石牛低頭刨地 | 1024×856 WebP，透明背景 | 118908 | `53df25d14588f4325a2e507ea87a6c89da9e78c06a6671240d6c6072aec6b8b4` | ImageGen、ImageMagick，參照失銘原圖、左向、清晨柔光、石牛低頭刨地 |
+| `foes/stone-ox-charge.webp` | 石牛蓄力 | 1024×850 WebP，透明背景 | 75560 | `ee86e8f38bbd850e9902b10aafde98737616c6e7b30fa15cb1718b1cf5d60fb2` | ImageGen、ImageMagick，歐洲中古失名者，石牛蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/gate-lion-charge.webp` | 門獅俯身蓄力 | 1024×932 WebP，透明背景 | 130750 | `a3b896f65ed8837db560da890fd454972654f7022f3d1421edf0f6ade5bd3ffd` | ImageGen、ImageMagick，參照失銘原圖、左向、清晨柔光、門獅俯身蓄力 |
 | `foes/paper-kite-charge.webp` | 紙鳶高舉雙翼 | 1024×1002 WebP，透明背景 | 113926 | `fd6a08398548faa09e9129c1be86c2ec03f40ca21d1028d8d2f3d39fdb7e08eb` | ImageGen、ImageMagick，參照失銘原圖、左向、清晨柔光、紙鳶高舉雙翼 |
 | `foes/gate-lion-restored.webp` | 門獅石雕復原 | 1024×932 WebP，透明背景 | 153376 | `354d663209e4d7710078070d7c2e02240ad94630d4547fb846a04f4f5c83f21f` | ImageGen、ImageMagick，參照失銘原圖、左向、清晨柔光、門獅石雕復原 |
@@ -89,3 +89,18 @@
 | `items/item-proof-slip.webp` | 校對籤 | 512×512 WebP，透明背景 | 29972 | `1cd59da72aec3a49dc55c95de75b8575574b691733d1c7f75911959d7047c812` | ImageGen、ImageMagick，歐洲中古奇幻道具，校對籤單件圖示，深墨描線、左上高光與舊金細節 |
 | `items/item-soup-jar.webp` | 熱湯罐 | 512×512 WebP，透明背景 | 30366 | `e068a5fa55ca324699d49dcabc8767ee6e4d9abce17a9822d7fe4868d8867f51` | ImageGen、ImageMagick，歐洲中古奇幻道具，熱湯罐單件圖示，深墨描線、左上高光與舊金細節 |
 | `items/item-homing-stone.webp` | 歸途石 | 512×512 WebP，透明背景 | 23938 | `b69b1aa1d71eb3d07a7d4cb8b1ba150423210abba3d25cc22aaf3a0667ce961e` | ImageGen、ImageMagick，歐洲中古奇幻道具，歸途石單件圖示，深墨描線、左上高光與舊金細節 |
+| `foes/parchment-wyvern-blank.webp` | 羊皮飛龍失名 | 1024×875 WebP，透明背景 | 85838 | `1916ee86939a97202663cb380264f6f37095ccacf14d50835f1fba64490a6405` | ImageGen、ImageMagick，歐洲中古失名者，羊皮飛龍失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/parchment-wyvern-charge.webp` | 羊皮飛龍蓄力 | 1024×875 WebP，透明背景 | 84450 | `9648c14501345b068128ecde7e70764c4baf186148381fb723df314fd61d7f71` | ImageGen、ImageMagick，歐洲中古失名者，羊皮飛龍蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/parchment-wyvern-restored.webp` | 羊皮飛龍復名 | 1024×875 WebP，透明背景 | 89196 | `ae3d2518fa421e0be442cbae59ad4ce627bff1f78bd266025923477c7e7ec598` | ImageGen、ImageMagick，歐洲中古失名者，羊皮飛龍復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/gate-gargoyle-blank.webp` | 石像鬼失名 | 896×1024 WebP，透明背景 | 73060 | `2fd070f8678574abd38cad760158872a3570761f1e85f705027a2189d916aced` | ImageGen、ImageMagick，歐洲中古失名者，石像鬼失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/gate-gargoyle-charge.webp` | 石像鬼蓄力 | 896×1024 WebP，透明背景 | 97972 | `ebb8eb7aa449f4ce2502c0b15b8f6221b5392fa2c934ad7d72489cfb46ad3b23` | ImageGen、ImageMagick，歐洲中古失名者，石像鬼蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/gate-gargoyle-restored.webp` | 石像鬼復名 | 896×1024 WebP，透明背景 | 71404 | `f2f5f0340f0cbbcc0fd6cba9b36261944cd5cd7866a0a6f996b6a0876ff7c899` | ImageGen、ImageMagick，歐洲中古失名者，石像鬼復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/straw-guard-blank.webp` | 稻草衛士失名 | 1024×800 WebP，透明背景 | 66264 | `355c7c834af3340b9e945d8178093ff4f54e45010321dda5d80a851cbaa832a9` | ImageGen、ImageMagick，歐洲中古失名者，稻草衛士失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/straw-guard-charge.webp` | 稻草衛士蓄力 | 1024×800 WebP，透明背景 | 68530 | `a445322df033d912f8bc911c45bd580001adff94aafefc6e29cb8c12caea7da5` | ImageGen、ImageMagick，歐洲中古失名者，稻草衛士蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/straw-guard-restored.webp` | 稻草衛士復名 | 1024×800 WebP，透明背景 | 55740 | `171becda30ed273080c72e7cdad878f47cdfee6ed244fbae5e4810dac53c5d08` | ImageGen、ImageMagick，歐洲中古失名者，稻草衛士復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/grain-measure-blank.webp` | 石斗失名 | 1024×912 WebP，透明背景 | 109298 | `c6f1f9852543ead5f8ead0af0fddd4bfaeff2e72f735836967342f587176de3f` | ImageGen、ImageMagick，歐洲中古失名者，石斗失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/grain-measure-charge.webp` | 石斗蓄力 | 1024×912 WebP，透明背景 | 107590 | `1c0dd82584d8ebc1dd80a007f4a67b0f2b671c3c8a35f6169ae8adc9ffe86641` | ImageGen、ImageMagick，歐洲中古失名者，石斗蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/grain-measure-restored.webp` | 石斗復名 | 1024×912 WebP，透明背景 | 111242 | `fb749e678ec68bbfd13bd658b1767911231ee981b9e5070d0e87a4656ad3db8e` | ImageGen、ImageMagick，歐洲中古失名者，石斗復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/loose-page-blank.webp` | 帳頁失名 | 1024×840 WebP，透明背景 | 93836 | `911e5097870282c26e69037ba43c9f161ee37f2fd90683535c137e8918cd0c71` | ImageGen、ImageMagick，歐洲中古失名者，帳頁失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/loose-page-charge.webp` | 帳頁蓄力 | 1024×840 WebP，透明背景 | 80800 | `33417ff5c5837d7900c4cbf5ed383e2ef9726966f8040798fa3a01afbd0af6af` | ImageGen、ImageMagick，歐洲中古失名者，帳頁蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/loose-page-restored.webp` | 帳頁復名 | 1024×840 WebP，透明背景 | 69130 | `a49e8f21bc05ed5ebaab50b1f870a7cf448696d0caa6856292967be57e3c5859` | ImageGen、ImageMagick，歐洲中古失名者，帳頁復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
