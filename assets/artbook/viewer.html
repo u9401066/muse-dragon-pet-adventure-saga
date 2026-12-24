@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>洛恩繪卷｜美術圖冊</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1e7cf;color:#39261c;font:16px/1.55 Georgia,"Noto Serif CJK TC",serif}
+header{background:#202f34;color:#faeac2;border-bottom:4px double #b69858;padding:22px 5% 19px}
+h1{margin:0;font-size:clamp(25px,5vw,37px);letter-spacing:.17em;font-weight:600}small{font-size:14px;letter-spacing:.08em;color:#ddbf88}
+nav{position:sticky;top:0;z-index:1;padding:10px 4%;background:#f9f2df;display:flex;overflow:auto;gap:6px;border-bottom:1px solid #c7ae7a}
+button{color:inherit;cursor:pointer;background:none;border:1px solid transparent;font:inherit;white-space:nowrap;border-radius:4px;padding:8px 12px}
+nav button[aria-pressed=true],footer button{background:#783d30;color:#fff1d1}button:focus-visible,button:hover{outline:2px solid #c59142;outline-offset:1px}
+main{display:grid;gap:18px;padding:22px 4% 50px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start}
+main.compact{grid-template-columns:repeat(auto-fill,minmax(min(43%,192px),1fr));gap:12px}
+main button{border:1px solid #c4a975;background:#fbf4e0;box-shadow:0 3px 6px #4a2a1917;white-space:normal;text-align:left;padding:5px;min-width:0}
+img{display:block;margin:auto;max-width:100%;object-fit:contain}
+main img{width:100%;aspect-ratio:1.6;background:#e8d9b8}
+.compact img{aspect-ratio:1}
+span{display:block;margin:8px;font-size:15px;overflow-wrap:anywhere}
+dialog{width:100%;max-width:100%;height:100%;max-height:100%;padding:14px;border:none;background:#152126;color:#f8ebce}
+dialog[open]{display:grid;grid-template-rows:1fr auto auto auto;align-items:center}
+dialog img{min-height:0;width:100%;height:100%;background:radial-gradient(#f7ebd0,#cdb78b)}
+dialog span,footer{text-align:center}footer{display:flex;justify-content:center;gap:14px}
+#desc{color:#dac494;overflow-wrap:anywhere;text-align:center;margin-bottom:12px;font-size:14px}
+</style>
+<header><small>美術圖冊　✦　含劇情</small><h1>洛恩繪卷</h1></header>
+<nav aria-label="分類"></nav><main></main>
+<dialog aria-label="原圖"><img alt=""><span></span><div id="desc"></div><footer><button>上一張</button><button>關閉</button><button>下一張</button></footer></dialog>
+<script>
+const data=/*PICTURES*/
+const $=s=>document.querySelector(s), modal=$('dialog'), buttons=modal.querySelectorAll('button')
+let entries=[],pos=0
+function render(image,row){
+  image.alt=row.title
+  image.src='data:image/webp;base64,'+row.image
+}
+function view(index){
+  pos=(index+entries.length)%entries.length
+  const row=entries[pos]
+  render($('dialog img'),row)
+  $('dialog span').textContent=(pos+1)+' / '+entries.length+'　'+row.title
+  $('#desc').textContent=row.text||row.name
+  if(!modal.open)modal.showModal()
+}
+function select(button,group){
+  entries=data.filter(row=>row.category===group)
+  for(const b of $('nav').children)b.setAttribute('aria-pressed',String(button===b))
+  button.scrollIntoView({inline:'center',block:'nearest'})
+  $('main').classList.toggle('compact',!['人物','插圖','場景'].includes(group))
+  $('main').replaceChildren(...entries.map((row,i)=>{
+    const b=document.createElement('button'),pic=new Image(),label=document.createElement('span')
+    pic.loading='lazy';render(pic,row);label.textContent=row.title;b.append(pic,label);b.onclick=()=>view(i)
+    return b
+  }))
+  window.scrollTo(0,0)
+}
+for(const group of new Set(data.map(row=>row.category))){
+  const b=document.createElement('button')
+  b.textContent=group+' '+data.filter(row=>row.category===group).length
+  b.onclick=()=>select(b,group);$('nav').append(b)
+}
+buttons[0].onclick=()=>view(pos-1);buttons[1].onclick=()=>modal.close();buttons[2].onclick=()=>view(pos+1)
+modal.onkeydown=e=>{if(e.key==='ArrowRight')view(pos+1);if(e.key==='ArrowLeft')view(pos-1)}
+$('nav button').click()
+</script>
+</html>
