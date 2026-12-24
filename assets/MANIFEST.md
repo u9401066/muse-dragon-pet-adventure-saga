@@ -232,3 +232,4 @@
 | `scenes/ch-g5-silent-granary--t02.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 191808 | `9af74624a4e2ce693c80775a8d778cdc6e1ac0e1460950d7054f496c465d9130` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
 | `scenes/ch-g5-silent-granary--p02.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 199970 | `1bc42b8c5cbb132fbef0cd94b4b6bc0fc21e8021136ce5b753ff355556fa2408` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
 | `scenes/ch-g5-silent-granary--t04a.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 213986 | `22e5d7e73f70a3e5b93e658033eaf7c67c9cd65ed96d361fe38e558176564bcb` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
+| `scenes/ch-g5-silent-granary--t04b.webp` | 第四十一頁・並肩守火 | 1080x720 WebP | 207268 | `cf7d4da6dbe222a15949a35b4d8098329aa1ca18a7a74ff749683f54272e895d` | ImageGen 依巴特、葛蘭與希爾薇設定繪製，確認門內空倉、ImageMagick 轉檔 |
