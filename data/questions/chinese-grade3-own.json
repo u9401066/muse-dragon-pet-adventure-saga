@@ -1,0 +1,2866 @@
+{
+  "subject": "chinese",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "chinese-g3-own-001",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「爸爸在銀行上班。」句中的「行」要怎麼讀？",
+      "choices": [
+        "ㄏㄤˋ",
+        "ㄒㄧㄥˊ",
+        "ㄒㄧㄥˋ",
+        "ㄏㄤˊ"
+      ],
+      "answer": 3,
+      "explanation": "「銀行」的「行」讀ㄏㄤˊ，是指買賣或辦事的地方。讀ㄒㄧㄥˊ的是「行走、旅行」的「行」。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-002",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「下一節是音樂課。」句中的「樂」要怎麼讀？",
+      "choices": [
+        "ㄌㄨㄛˋ",
+        "ㄩㄝˋ",
+        "ㄧㄠˋ",
+        "ㄌㄜˋ"
+      ],
+      "answer": 1,
+      "explanation": "「音樂」的「樂」讀ㄩㄝˋ，是指好聽的聲音。讀ㄌㄜˋ的是「快樂」的「樂」。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-003",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「這個字寫錯了，請重新寫一次。」句中的「重」要怎麼讀？",
+      "choices": [
+        "ㄓㄨㄥˊ",
+        "ㄓㄨㄥˋ",
+        "ㄔㄨㄥˋ",
+        "ㄔㄨㄥˊ"
+      ],
+      "answer": 3,
+      "explanation": "「重新」的「重」是「再一次」，讀ㄔㄨㄥˊ。讀ㄓㄨㄥˋ的是「很重」的「重」。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-004",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「天快黑了，我得趕快回家。」句中的「得」要怎麼讀？",
+      "choices": [
+        "ㄉㄟˇ",
+        "ㄉㄞˋ",
+        "˙ㄉㄜ",
+        "ㄉㄜˊ"
+      ],
+      "answer": 0,
+      "explanation": "這裡的「得」是「必須」的意思，讀ㄉㄟˇ。讀ㄉㄜˊ的是「得到」，讀˙ㄉㄜ的是「跑得快」。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-005",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "下面哪一個「長」字，讀音和其他三個不同？",
+      "choices": [
+        "校長",
+        "班長",
+        "長大",
+        "長褲"
+      ],
+      "answer": 3,
+      "explanation": "「長褲」的「長」是「短」的相反，讀ㄔㄤˊ。「班長、長大、校長」的「長」都讀ㄓㄤˇ。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-006",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「弟弟躺在草地上數星星。」哪一個「數」和句中的「數」讀音相同？",
+      "choices": [
+        "數一數",
+        "數學",
+        "人數",
+        "數字"
+      ],
+      "answer": 0,
+      "explanation": "「數星星」是一顆一顆的算，讀ㄕㄨˇ，和「數一數」相同。「數學、數字、人數」的「數」都讀ㄕㄨˋ。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-007",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "下面哪一個「空」字，讀音和其他三個不同？",
+      "choices": [
+        "天空",
+        "空氣",
+        "空軍",
+        "空地"
+      ],
+      "answer": 3,
+      "explanation": "「空地」是沒有使用的地方，讀ㄎㄨㄥˋ。其他三個和天空、空氣有關，都讀ㄎㄨㄥ。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-008",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「奶奶在院子裡種下一顆南瓜種子。」句中兩個「種」字，依序要怎麼讀？",
+      "choices": [
+        "ㄓㄨㄥˋ、ㄓㄨㄥˋ",
+        "ㄓㄨㄥˇ、ㄓㄨㄥˋ",
+        "ㄓㄨㄥˋ、ㄓㄨㄥˇ",
+        "ㄓㄨㄥˇ、ㄓㄨㄥˇ"
+      ],
+      "answer": 2,
+      "explanation": "「種下」是把東西埋進土裡的動作，讀ㄓㄨㄥˋ。「種子」是東西的名稱，讀ㄓㄨㄥˇ。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-009",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「你還沒把書還給圖書館嗎？」句中兩個「還」字，依序要怎麼讀？",
+      "choices": [
+        "ㄏㄞˊ、ㄏㄞˊ",
+        "ㄏㄨㄢˊ、ㄏㄞˊ",
+        "ㄏㄨㄢˊ、ㄏㄨㄢˊ",
+        "ㄏㄞˊ、ㄏㄨㄢˊ"
+      ],
+      "answer": 3,
+      "explanation": "「還沒」是「仍然沒有」，讀ㄏㄞˊ。「還給」是「把東西送回去」，讀ㄏㄨㄢˊ。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-010",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「妹妹抽獎時中了大獎。」哪一個「中」和句中的「中」讀音相同？",
+      "choices": [
+        "中暑",
+        "中午",
+        "中秋節",
+        "中間"
+      ],
+      "answer": 0,
+      "explanation": "「中獎」的「中」是「得到、碰上」，讀ㄓㄨㄥˋ，「中暑」也是。「中午、中間、中秋節」都讀ㄓㄨㄥ。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-011",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「這家店的水果很便宜，走路去買也很方便。」句中兩個「便」字，依序要怎麼讀？",
+      "choices": [
+        "ㄆㄧㄢˊ、ㄆㄧㄢˊ",
+        "ㄆㄧㄢˊ、ㄅㄧㄢˋ",
+        "ㄅㄧㄢˋ、ㄆㄧㄢˊ",
+        "ㄅㄧㄢˋ、ㄅㄧㄢˋ"
+      ],
+      "answer": 1,
+      "explanation": "「便宜」是價錢低，「便」讀ㄆㄧㄢˊ。「方便」的「便」讀ㄅㄧㄢˋ，兩個字寫法相同，讀音不同。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-012",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「爺爺每天清晨替青菜（　）水。」括號裡應填哪個字？",
+      "choices": [
+        "曉",
+        "繞",
+        "燒",
+        "澆"
+      ],
+      "answer": 3,
+      "explanation": "「澆水」要用到水，所以是水部的「澆」。「燒」是用火，「曉」是天亮或知道，「繞」是圍著轉。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-013",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「跑完步後，我覺得口很（　），想喝一大杯水。」括號裡應填哪個字？",
+      "choices": [
+        "歇",
+        "渴",
+        "喝",
+        "揭"
+      ],
+      "answer": 1,
+      "explanation": "嘴巴缺水叫「口渴」，用水部的「渴」。「喝」是用嘴巴喝水的動作，所以是口部，兩個字很容易寫反。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-014",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「下課後，我們到（　）場打躲避球。」括號裡應填哪個字？",
+      "choices": [
+        "澡",
+        "燥",
+        "操",
+        "躁"
+      ],
+      "answer": 2,
+      "explanation": "「操場」是運動的地方，用手部的「操」。「燥」是乾燥，「澡」是洗澡，「躁」是急躁。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-015",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「炒、烤、燒、燈」這四個字都有「火」。「火」在這些字裡告訴我們什麼？",
+      "choices": [
+        "字的意思和火有關",
+        "這些字都是紅色的",
+        "字的讀音和火相同",
+        "這些字的筆畫一樣多"
+      ],
+      "answer": 0,
+      "explanation": "「火」是部首，提醒我們這些字的意思和火、熱或光有關。讀音要看另一邊的部件，四個字都不讀「火」。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-016",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「哥哥（　）著帽子，手上（　）著水壺去爬山。」兩個括號依序應填哪一組字？",
+      "choices": [
+        "戴、戴",
+        "帶、戴",
+        "帶、帶",
+        "戴、帶"
+      ],
+      "answer": 3,
+      "explanation": "把東西穿套在頭上、手上用「戴」；隨身拿著用「帶」。水壺是拿著走的，所以是「帶」。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-017",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「弟弟跑（　）滿頭大汗，臉變成紅紅（　）。」兩個括號依序應填哪一組字？",
+      "choices": [
+        "的、得",
+        "得、得",
+        "得、的",
+        "的、的"
+      ],
+      "answer": 2,
+      "explanation": "動作後面說明結果用「得」，像「跑得滿頭大汗」。「紅紅的」是形容樣子，用「的」。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-018",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「這個週（　），我們要討論（　）來的旅行計畫。」兩個括號依序應填哪一組字？",
+      "choices": [
+        "未、末",
+        "末、未",
+        "未、未",
+        "末、末"
+      ],
+      "answer": 1,
+      "explanation": "「末」上面的橫比較長，是「最後」，所以寫「週末」。「未」上面的橫比較短，是「還沒有」，所以寫「未來」。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-019",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「農夫種田很（　）苦，我們有飯吃真（　）福。」兩個括號依序應填哪一組字？",
+      "choices": [
+        "辛、辛",
+        "幸、幸",
+        "辛、幸",
+        "幸、辛"
+      ],
+      "answer": 2,
+      "explanation": "「辛苦」用「辛」，「幸福」用「幸」。「幸」比「辛」多一橫，上面是「土」，寫的時候要看清楚。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-020",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "下面哪一句「沒有」錯字？",
+      "choices": [
+        "我坐完功課才去玩。",
+        "爸爸做公車去上班。",
+        "我們坐在草地上野餐。",
+        "請你做在我旁邊。"
+      ],
+      "answer": 2,
+      "explanation": "「坐」是把身體放在椅子或地上，也可以是搭車。「做」是動手完成事情，所以要寫「做完功課、坐公車、坐在我旁邊」。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-021",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「水果行的（　）子裡，裝滿了又大又甜的橘子。」括號裡應填哪個字？",
+      "choices": [
+        "監",
+        "籃",
+        "藍",
+        "濫"
+      ],
+      "answer": 1,
+      "explanation": "籃子常用竹子編成，所以是竹部的「籃」。「藍」是藍色，上面是草字頭，兩個字差在頭上的部件。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-022",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「江、河、湖、泳」這四個字，查字典時都要找哪一個部首？",
+      "choices": [
+        "工部",
+        "水部",
+        "火部",
+        "木部"
+      ],
+      "answer": 1,
+      "explanation": "「氵」就是「水」變來的，所以都查水部。「江」右邊的「工」只表示讀音，不是部首。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-10"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-023",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "用注音查字典，找「貓」字時，要先翻到哪一個注音符號？",
+      "choices": [
+        "ㄠ",
+        "ㄋ",
+        "ㄌ",
+        "ㄇ"
+      ],
+      "answer": 3,
+      "explanation": "「貓」讀ㄇㄠ，第一個符號是「ㄇ」，所以先找「ㄇ」。「ㄠ」在後面，找到「ㄇ」以後才用得到。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-10"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-024",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "查「花」字，要先找哪一個部首？",
+      "choices": [
+        "匕部",
+        "人部",
+        "艸部",
+        "竹部"
+      ],
+      "answer": 2,
+      "explanation": "「艹」就是「艸」，表示和草木有關，所以查艸部。竹部的字上面是「⺮」，像「笑、筆」。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-10"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-025",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "查「思」字，要先找哪一個部首？",
+      "choices": [
+        "心部",
+        "田部",
+        "十部",
+        "口部"
+      ],
+      "answer": 0,
+      "explanation": "「思」是用心想，和心有關，所以查心部。上面看起來是「田」，但「思」和田地沒有關係。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-10"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-026",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "小美查「木部」，翻到「除去部首還有六畫」的地方。她可以找到哪一個字？",
+      "choices": [
+        "桃",
+        "橋",
+        "松",
+        "村"
+      ],
+      "answer": 0,
+      "explanation": "「桃」右邊的「兆」是六畫。「村」剩三畫，「松」剩四畫，「橋」剩十二畫。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-10"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-027",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「醫生（　）了一張藥單給我。」字典裡「開」有幾個意思：①打開②駕駛③寫出④開始。這裡用的是哪一個？",
+      "choices": [
+        "②駕駛",
+        "④開始",
+        "③寫出",
+        "①打開"
+      ],
+      "answer": 2,
+      "explanation": "「開藥單」是把要吃的藥寫出來，所以是③。藥單不是門或盒子，不能選「打開」。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-10"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-028",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "小安知道一個字讀「ㄒㄧㄣ」，但是「心、新、辛、欣」都讀這個音。要寫「（　）年快樂」，他接下來該怎麼做？",
+      "choices": [
+        "看哪個字排第一，就選那個字",
+        "看每個字的解釋，選意思對的",
+        "看每個字的筆畫，選畫數最少的",
+        "看每個字的部首，選最好寫的"
+      ],
+      "answer": 1,
+      "explanation": "讀音相同時，要看字的意思。「新」是剛開始的、不舊的，所以寫「新年」；筆畫多少和意思沒有關係。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-10"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-029",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「姐姐會彈鋼琴，也會（　）小提琴。」括號裡應填哪個字？",
+      "choices": [
+        "吹",
+        "拉",
+        "彈",
+        "打"
+      ],
+      "answer": 1,
+      "explanation": "小提琴要用弓在弦上來回拉，所以說「拉小提琴」。鋼琴用手指按，才說「彈」。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-030",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「妹妹有一雙（　）的大眼睛。」括號裡填哪個詞最適合？",
+      "choices": [
+        "明亮",
+        "香甜",
+        "清脆",
+        "響亮"
+      ],
+      "answer": 0,
+      "explanation": "「明亮」形容看得見的光采，適合眼睛。「響亮、清脆」形容聲音，「香甜」形容味道。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-031",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「明天全班要去（　）美術館。」括號裡填哪個詞最適合？",
+      "choices": [
+        "參觀",
+        "參加",
+        "參考",
+        "參賽"
+      ],
+      "answer": 0,
+      "explanation": "到一個地方去看，叫「參觀」。「參加」後面要接活動，例如「參加運動會」。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-032",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "下面哪一個詞，和其他三個「不是」同一類？",
+      "choices": [
+        "爬山",
+        "奔跑",
+        "游泳",
+        "勇敢"
+      ],
+      "answer": 3,
+      "explanation": "「奔跑、游泳、爬山」都是做出來的動作。「勇敢」是形容人的樣子，所以不同類。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-8"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-033",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「這條巷子很狹窄，車子開不進去。」和「狹窄」意思「相反」的是哪一個？",
+      "choices": [
+        "彎曲",
+        "寬敞",
+        "明亮",
+        "擁擠"
+      ],
+      "answer": 1,
+      "explanation": "「狹窄」是寬度很小，相反就是「寬敞」。「擁擠」是人或東西太多，並不是「狹窄」的相反。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-5"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-034",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「科學家（　）了一顆以前沒人看過的星星。」括號裡填哪個詞最適合？",
+      "choices": [
+        "發明",
+        "發現",
+        "發生",
+        "發動"
+      ],
+      "answer": 1,
+      "explanation": "星星本來就在天上，只是第一次被看到，所以用「發現」。「發明」是做出本來沒有的東西，例如發明電燈。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-035",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "下面哪一組詞語的搭配「不恰當」？",
+      "choices": [
+        "發揮問題",
+        "克服困難",
+        "養成習慣",
+        "遵守規則"
+      ],
+      "answer": 0,
+      "explanation": "「發揮」要搭配「長處、力量」，例如「發揮專長」。問題要用「解決」或「提出」。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-036",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「買這本書花了我兩百元。」哪一個「花」和句中的「花」意思相同？",
+      "choices": [
+        "花時間",
+        "浪花",
+        "花園",
+        "花朵"
+      ],
+      "answer": 0,
+      "explanation": "句中的「花」是「用掉」，「花時間」也是把時間用掉。「花園、花朵」是植物的花，「浪花」是形狀像花。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-037",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「大家吃水餃吃得津津有味。」「津津有味」的意思是什麼？",
+      "choices": [
+        "覺得味道很怪",
+        "吃得又急又快",
+        "流了很多口水",
+        "覺得很有滋味"
+      ],
+      "answer": 3,
+      "explanation": "「津津有味」形容吃得很有滋味，也可以形容對事情很有興趣。它和吃得快不快沒有關係。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-5"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-038",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「老師問要不要去戶外上課，全班（　）的說：『要！』」括號裡填哪個成語最適合？",
+      "choices": [
+        "東張西望",
+        "自言自語",
+        "異口同聲",
+        "七嘴八舌"
+      ],
+      "answer": 2,
+      "explanation": "「異口同聲」是不同的人說出一樣的話。「七嘴八舌」是大家搶著說不同的話，正好相反。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-039",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「井底之蛙」用來比喻什麼樣的人？",
+      "choices": [
+        "喜歡安靜的人",
+        "見識很少的人",
+        "很會游泳的人",
+        "跳得很高的人"
+      ],
+      "answer": 1,
+      "explanation": "青蛙住在井底，只看得到井口那一小片天，所以比喻見識很少的人。成語不能只照字面想成會跳、會游泳。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-5"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-040",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「客人突然來了，爸爸在廚房裡（　），差點打翻湯鍋。」括號裡填哪個成語最適合？",
+      "choices": [
+        "垂頭喪氣",
+        "目瞪口呆",
+        "手忙腳亂",
+        "一心一意"
+      ],
+      "answer": 2,
+      "explanation": "「手忙腳亂」形容做事慌亂、沒有條理。「目瞪口呆」是嚇得發呆，就不會忙著煮菜了。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-041",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「一分耕耘，一分收穫」是在鼓勵我們什麼？",
+      "choices": [
+        "東西要平均分配",
+        "種菜要選好日子",
+        "努力才會有成果",
+        "長大要去當農夫"
+      ],
+      "answer": 2,
+      "explanation": "這句話用種田比喻做事：付出多少努力，就得到多少成果。它不是只在說種田。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-5"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-042",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「亡羊補牢」這個成語，最適合用來提醒人什麼？",
+      "choices": [
+        "做錯了要趕快改正",
+        "房子要蓋得很漂亮",
+        "羊不可以隨便亂養",
+        "東西丟了就別再找"
+      ],
+      "answer": 0,
+      "explanation": "羊走丟了就趕快修好羊圈，以後才不會再丟。比喻犯了錯及時改正，還能補救；「亡」在這裡是「丟失」。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-5"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-043",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "弟弟偷吃餅乾時閉上眼睛，以為這樣別人就看不到他。他的做法像哪一個成語？",
+      "choices": [
+        "畫蛇添足",
+        "守株待兔",
+        "亡羊補牢",
+        "掩耳盜鈴"
+      ],
+      "answer": 3,
+      "explanation": "「掩耳盜鈴」是摀住自己的耳朵去偷鈴，以為別人也聽不到，比喻自己騙自己。弟弟閉上眼睛，別人還是看得到。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-044",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「狐假虎威」裡，森林中的動物真正害怕的是誰？",
+      "choices": [
+        "獅子",
+        "老虎",
+        "獵人",
+        "狐狸"
+      ],
+      "answer": 1,
+      "explanation": "動物怕的是跟在狐狸後面的老虎。「假」是「借」的意思，狐狸只是借老虎的威風來嚇人。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-5"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-045",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「三個臭皮匠，勝過一個諸葛亮」是在說什麼？",
+      "choices": [
+        "聰明的人不必聽別人說",
+        "大家一起想，辦法會更好",
+        "人太多了事情就做不好",
+        "做皮鞋的人都非常聰明"
+      ],
+      "answer": 1,
+      "explanation": "諸葛亮是很聰明的人，三個普通人一起想辦法，也能勝過他。重點是合作，不是在說做皮鞋。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-5"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-046",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「聚精會神」和下面哪一個成語的意思「相反」？",
+      "choices": [
+        "小心翼翼",
+        "目不轉睛",
+        "心不在焉",
+        "一心一意"
+      ],
+      "answer": 2,
+      "explanation": "「聚精會神」是非常專心，「心不在焉」是心思不在這裡、不專心。「一心一意、目不轉睛」也有專心的意思。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-5"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-047",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "奶奶家半夜漏水，住在外縣市的叔叔趕不回來，隔壁的陳伯伯馬上來幫忙。這件事最適合用哪一句話來說？",
+      "choices": [
+        "一分耕耘，一分收穫",
+        "遠親不如近鄰",
+        "積少成多",
+        "百聞不如一見"
+      ],
+      "answer": 1,
+      "explanation": "住得遠的親戚一時趕不到，近處的鄰居反而能立刻幫忙，就是「遠親不如近鄰」。「百聞不如一見」是說親眼看到比較清楚。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-048",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "寫信給奶奶，第一行寫「親愛的奶奶（　）」。括號裡應填哪個標點？",
+      "choices": [
+        "？",
+        "、",
+        "：",
+        "。"
+      ],
+      "answer": 2,
+      "explanation": "寫信時，稱呼的後面用冒號「：」，表示下面要對這個人說話。句號是一句話說完才用的。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-049",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「校園裡的杜鵑花都開了（　）」只是平平的說一件事，括號裡應填哪個標點？",
+      "choices": [
+        "。",
+        "？",
+        "、",
+        "："
+      ],
+      "answer": 0,
+      "explanation": "一句話說完了，沒有問人，也沒有很激動，就用句號。頓號用在並列的詞語中間，不放在句子最後。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-050",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「動物園裡有獅子、長頸鹿、大象……」句子最後的「……」表示什麼？",
+      "choices": [
+        "前面寫的三種動物是錯的",
+        "這是動物園的全部動物",
+        "還有很多，沒有全部寫出來",
+        "說話的人非常非常生氣"
+      ],
+      "answer": 2,
+      "explanation": "「……」是刪節號，用在還有別的、省略不寫的時候。動物園不只這三種動物，所以用它表示還有很多。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-051",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「哇這朵花好香啊你聞到了嗎」哪一種標點用得最恰當？",
+      "choices": [
+        "哇：這朵花好香啊、你聞到了嗎！",
+        "哇！這朵花好香啊！你聞到了嗎？",
+        "哇、這朵花好香啊？你聞到了嗎。",
+        "哇？這朵花好香啊。你聞到了嗎！"
+      ],
+      "answer": 1,
+      "explanation": "「哇」和「好香啊」是驚喜的語氣，用驚嘆號。「你聞到了嗎」是問人，用問號。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-052",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "下面哪一句的標點完全正確？",
+      "choices": [
+        "弟弟問，我可以吃餅乾嗎「？」",
+        "弟弟問。「我可以吃餅乾嗎？」",
+        "弟弟問：「我可以吃餅乾嗎。」",
+        "弟弟問：「我可以吃餅乾嗎？」"
+      ],
+      "answer": 3,
+      "explanation": "要寫出別人說的話，先用冒號，再用引號把話框起來。他說的是問句，所以引號裡用問號。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-053",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「（　）外面下著大雨，（　）他還是準時到學校。」兩個括號依序應填哪一組詞？",
+      "choices": [
+        "不但、而且",
+        "如果、就",
+        "雖然、但是",
+        "因為、所以"
+      ],
+      "answer": 2,
+      "explanation": "下大雨會讓人遲到，他卻準時到，前後意思相反，所以用「雖然……但是」。「因為……所以」用在有原因和結果的時候。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-054",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「（　）明天放晴，我們（　）去爬山。」兩個括號依序應填哪一組詞？",
+      "choices": [
+        "不但、而且",
+        "如果、就",
+        "雖然、但是",
+        "因為、但是"
+      ],
+      "answer": 1,
+      "explanation": "明天會不會放晴還不知道，所以先假設，用「如果……就」。「雖然……但是」用在前後意思相反的時候。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-055",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「弟弟（　）看到小狗，（　）開心的跑過去。」兩個括號依序應填哪一組詞？",
+      "choices": [
+        "又、又",
+        "一、就",
+        "先、再",
+        "越、越"
+      ],
+      "answer": 1,
+      "explanation": "「一……就」表示前面的事剛發生，後面的事馬上接著來。「先……再」是說做兩件事的順序，放在這裡不通順。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-056",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「吃點心以前，我們要（　）洗手，（　）坐下來吃。」兩個括號依序應填哪一組詞？",
+      "choices": [
+        "一邊、一邊",
+        "再、先",
+        "又、又",
+        "先、再"
+      ],
+      "answer": 3,
+      "explanation": "洗手在前，吃在後，所以用「先……再」。「一邊……一邊」是同時做兩件事，不能邊洗手邊吃。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-057",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「他遲到（　）因為賴床，（　）因為在路上幫老奶奶提東西。」兩個括號依序應填哪一組詞？",
+      "choices": [
+        "雖然、但是",
+        "不但、而且",
+        "不是、就是",
+        "不是、而是"
+      ],
+      "answer": 3,
+      "explanation": "前面說的原因不對，後面才是真正的原因，用「不是……而是」。「不是……就是」是兩個裡面有一個，意思不同。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-058",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「公車還要等一小時，我們（　）坐著等，（　）慢慢走過去。」兩個括號依序應填哪一組詞？",
+      "choices": [
+        "與其、不如",
+        "不但、而且",
+        "只要、就",
+        "因為、所以"
+      ],
+      "answer": 0,
+      "explanation": "比較兩件事以後，選後面那一件，用「與其……不如」。要等一小時太久了，所以說話的人比較想走過去。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-059",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "下面四句話，哪一句的前後連接得不對？",
+      "choices": [
+        "雖然路很遠，但是他走到了。",
+        "他不但會唱歌，而且會跳舞。",
+        "如果下雨，我們就改天再去。",
+        "因為他每天練習，但是他進步了。"
+      ],
+      "answer": 3,
+      "explanation": "每天練習是原因，進步是結果，要說「因為……所以」。「但是」用在前後意思相反的時候。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-060",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「除了小安以外，全班都交了作業。」根據這句話，哪一個說法正確？",
+      "choices": [
+        "小安也交了作業",
+        "小安沒有交作業",
+        "全班都沒交作業",
+        "只有小安交作業"
+      ],
+      "answer": 1,
+      "explanation": "「除了……以外，都……」是把小安排除在外，所以其他人都交了，只有小安沒交。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-061",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "甲、妹妹很怕水。乙、妹妹每天練習游泳。把兩句合成一句，哪一個最恰當？",
+      "choices": [
+        "妹妹如果很怕水，就會每天練習游泳。",
+        "妹妹不但很怕水，而且每天練習游泳。",
+        "妹妹雖然很怕水，但是每天練習游泳。",
+        "妹妹因為很怕水，所以每天練習游泳。"
+      ],
+      "answer": 2,
+      "explanation": "怕水的人通常不想游泳，她卻每天練習，前後意思相反，所以用「雖然……但是」。怕水並不是她練習的自然結果。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-062",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "下面哪一句把植物寫得「像人一樣」？",
+      "choices": [
+        "小草探出頭來，好奇的看著世界。",
+        "小草又細又長，長滿了整片山坡。",
+        "小草長在石頭的旁邊。",
+        "小草像一根根綠色的針。"
+      ],
+      "answer": 0,
+      "explanation": "「探出頭、好奇的看」是人才會做的事，這是擬人。「像一根根綠色的針」是譬喻，把小草比作東西，不是人。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-063",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「湖面平靜得像（　）。」括號裡填哪一個，最能寫出湖水的樣子？",
+      "choices": [
+        "一面鏡子",
+        "一座高山",
+        "一陣狂風",
+        "一把剪刀"
+      ],
+      "answer": 0,
+      "explanation": "平靜的湖面又平又亮，和鏡子很像。譬喻要找出兩樣東西相像的地方，高山和剪刀都不平。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-064",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「雨點（　）的打在屋頂上。」括號裡填哪一個聲音最適合？",
+      "choices": [
+        "汪汪汪汪",
+        "嘰嘰喳喳",
+        "滴滴答答",
+        "喵喵喵喵"
+      ],
+      "answer": 2,
+      "explanation": "「滴滴答答」是雨點或時鐘的聲音。「嘰嘰喳喳」是小鳥叫，另外兩個是狗和貓的叫聲。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-065",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "把「鬧鐘響了」改成擬人的寫法，哪一句最恰當？",
+      "choices": [
+        "我把鬧鐘關掉了。",
+        "鬧鐘像一顆圓圓的球。",
+        "鬧鐘響了好幾次。",
+        "鬧鐘大聲的催我起床。"
+      ],
+      "answer": 3,
+      "explanation": "「催我起床」是人會做的事，用在鬧鐘上就是擬人。「像一顆圓圓的球」是譬喻。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-066",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "下面哪一句，最能讓人感覺教室裡「非常安靜」？",
+      "choices": [
+        "靜得連針掉在地上都聽得見。",
+        "靜得像菜市場一樣。",
+        "大家坐在自己的位子上。",
+        "教室裡有三十張桌子。"
+      ],
+      "answer": 0,
+      "explanation": "連針掉下的小聲音都聽得到，可見有多安靜。菜市場很吵，用來比喻安靜就不對了。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-067",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「時間像流水。」這個譬喻最想說時間和流水哪裡相像？",
+      "choices": [
+        "都可以拿來喝",
+        "都是透明的",
+        "過去了就不再回來",
+        "都摸起來涼涼的"
+      ],
+      "answer": 2,
+      "explanation": "流水一直往前流，不會回頭，時間也是這樣。時間不能喝，也摸不到，所以其他說法都不是相像的地方。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-068",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "①唱歌②小鳥③快樂的④在樹上，哪一個順序能排成通順的句子？",
+      "choices": [
+        "②④③①",
+        "③④②①",
+        "②①④③",
+        "④③①②"
+      ],
+      "answer": 0,
+      "explanation": "排好是「小鳥在樹上快樂的唱歌」。先說誰，再說在哪裡，最後說怎麼做。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-069",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「弟弟打破了盤子。」哪一句的意思和它相同？",
+      "choices": [
+        "盤子被弟弟打破了。",
+        "弟弟打破了被盤子。",
+        "盤子把弟弟打破了。",
+        "弟弟被盤子打破了。"
+      ],
+      "answer": 0,
+      "explanation": "用「被」的時候，受到動作的東西要放在前面，所以是「盤子被弟弟打破了」。「弟弟被盤子打破」就說反了。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-070",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「這麼重的箱子，我一個人怎麼搬得動呢？」這句話真正的意思是什麼？",
+      "choices": [
+        "我一個人能搬動箱子",
+        "我不知道箱子在哪裡",
+        "我一個人搬不動箱子",
+        "我想知道箱子有多重"
+      ],
+      "answer": 2,
+      "explanation": "這是用問句的樣子，強調「搬不動」。它不是真的在問別人問題，所以不必回答。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-071",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "下面哪一句「沒有」意思重複的詞？",
+      "choices": [
+        "我大約九點左右到學校。",
+        "妹妹慢慢的走進教室。",
+        "媽媽非常很喜歡花。",
+        "他每天天天都練琴。"
+      ],
+      "answer": 1,
+      "explanation": "「大約」和「左右」、「每天」和「天天」、「非常」和「很」都是同樣的意思，留一個就好。「慢慢的」沒有和別的詞重複。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-072",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "①過了二十分鐘。②師傅把麵粉和水揉成麵糰。③香噴噴的麵包出爐了。④他把麵糰放進烤箱。哪一個順序最合理？",
+      "choices": [
+        "②④③①",
+        "②①④③",
+        "④②①③",
+        "②④①③"
+      ],
+      "answer": 3,
+      "explanation": "要先揉好麵糰，才能放進烤箱，過了一段時間，麵包才出爐。「過了二十分鐘」要放在烤麵包的中間。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-073",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「放學後，阿凱在操場撿到一個藍色水壺。他看見壺底貼著『三年二班林小雨』，就把水壺拿到三年二班的教室。小雨一看到水壺，高興得跳了起來。」阿凱怎麼知道水壺是誰的？",
+      "choices": [
+        "小雨跑來告訴他",
+        "老師在操場廣播",
+        "他認得藍色的水壺",
+        "壺底貼著名字"
+      ],
+      "answer": 3,
+      "explanation": "短文說「壺底貼著三年二班林小雨」，所以他看名字就知道了。小雨是在他送回教室以後才看到水壺的。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ba-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-074",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「蚯蚓住在泥土裡。牠沒有眼睛，但是身體能感覺到光亮。牠在土裡鑽來鑽去，把泥土弄得鬆鬆的，空氣和水就容易進去，植物也長得更好。所以農夫很喜歡看到蚯蚓。」農夫為什麼喜歡蚯蚓？",
+      "choices": [
+        "蚯蚓能讓泥土變鬆",
+        "蚯蚓會把害蟲吃光",
+        "蚯蚓的眼睛很漂亮",
+        "蚯蚓能在晚上發光"
+      ],
+      "answer": 0,
+      "explanation": "短文說蚯蚓把泥土弄鬆，植物就長得更好，所以農夫喜歡牠。文章說牠沒有眼睛，也沒有提到吃害蟲或發光。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-075",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「阿姨：謝謝您送我的圍巾。上星期去爬山，山上的風好大，我圍著它，脖子一點也不冷。等放假了，我再去看您。　小晴敬上」小晴寫這張卡片，最主要的目的是什麼？",
+      "choices": [
+        "請阿姨再送一條",
+        "告訴阿姨山上很冷",
+        "謝謝阿姨送圍巾",
+        "邀請阿姨去爬山"
+      ],
+      "answer": 2,
+      "explanation": "卡片一開頭就說「謝謝您送我的圍巾」，後面寫爬山，是要說圍巾很好用。爬山只是例子，不是在邀請阿姨。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Be-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-076",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「清晨，阿公先到溪邊看看水有多高，再把竹筏推下水。中午，他帶著一簍魚回來，在樹下補破掉的魚網。傍晚，他坐在門口，跟我們說溪裡的故事。」阿公什麼時候補魚網？",
+      "choices": [
+        "中午",
+        "半夜",
+        "清晨",
+        "傍晚"
+      ],
+      "answer": 0,
+      "explanation": "短文說「中午，他帶著一簍魚回來，在樹下補破掉的魚網」。清晨是推竹筏，傍晚是說故事，要對清楚時間。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ba-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-077",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「圖書館公告　本館六月三日整理書架，休館一天。當天要還書的人，請把書放進門口的還書箱。六月四日恢復借書。」六月三日那天，下面哪一件事可以做？",
+      "choices": [
+        "把書放進還書箱",
+        "到館裡寫作業",
+        "進館看故事書",
+        "向館員借新書"
+      ],
+      "answer": 0,
+      "explanation": "六月三日休館，不能進去，但是公告說可以把書放進門口的還書箱。借書要等六月四日。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Be-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-078",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「小水滴，愛旅行。跳下山，變成溪；跑過田，看稻米；最後住進大海裡。太陽公公拉拉手，又帶它到天上去。」詩裡的小水滴，最後被誰帶到天上？",
+      "choices": [
+        "稻米",
+        "大海",
+        "山上的風",
+        "太陽公公"
+      ],
+      "answer": 3,
+      "explanation": "詩的最後說「太陽公公拉拉手，又帶它到天上去」。大海是小水滴住過的地方，不是帶它上天的人。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-079",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「我們村子叫『牛背村』。村裡沒有人養牛，可是村子後面有一座小山，中間低低的，兩邊高高的，遠遠看很像牛的背。因為這座山，大家就叫它牛背村。」這個村子為什麼叫「牛背村」？",
+      "choices": [
+        "村裡養了很多牛",
+        "村後的山很像牛背",
+        "村子蓋在牛棚旁",
+        "村民騎牛去上學"
+      ],
+      "answer": 1,
+      "explanation": "短文最後說「因為這座山」，山的樣子像牛背，所以才有這個名字。文章還說村裡沒有人養牛，不能只看名字就猜。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-080",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「奶奶的手粗粗的，摸起來像樹皮。可是，每次我肚子痛，她用這雙手輕輕幫我揉，我就覺得好多了。我最喜歡牽著奶奶的手去散步。」作者對奶奶的手有什麼感覺？",
+      "choices": [
+        "很好奇，想畫下來",
+        "很討厭，覺得太粗",
+        "很害怕，不敢碰",
+        "很喜歡，覺得溫暖"
+      ],
+      "answer": 3,
+      "explanation": "作者說「最喜歡牽著奶奶的手」，還說揉一揉就好多了。雖然手粗粗的，但「可是」後面才是真正的感覺。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bb-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-081",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「麻雀在屋頂的縫裡做窩，燕子在屋簷下用泥土做窩，啄木鳥在樹幹上挖洞當家。牠們的家看起來都不一樣，卻都能擋風遮雨，保護小鳥長大。」這段短文主要在說什麼？",
+      "choices": [
+        "燕子喜歡用泥土來做窩",
+        "鳥都喜歡住在屋頂上",
+        "啄木鳥是最會蓋房子的鳥",
+        "鳥的家不同，但都能保護小鳥"
+      ],
+      "answer": 3,
+      "explanation": "短文先舉三種鳥的家，最後說「都能擋風遮雨，保護小鳥」，這才是整段的重點。燕子用泥土做窩只是其中一個例子。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-082",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「比賽結束了，小傑慢慢的走下臺。他低著頭，把舞鞋塞進袋子裡，一句話也沒說。媽媽想牽他的手，他卻一個人走在最前面。」小傑這時的心情最可能是怎樣？",
+      "choices": [
+        "開心得意",
+        "好奇期待",
+        "難過失望",
+        "緊張害怕"
+      ],
+      "answer": 2,
+      "explanation": "「低著頭、一句話也沒說、一個人走」都是失望難過的樣子。比賽已經結束了，所以不是上臺前的緊張。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bb-II-5"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-083",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「班上種豆子，量一量豆苗的高度：第一週二公分，第二週五公分，第三週十二公分，第四週十四公分。」豆苗在哪一段時間長得「最多」？",
+      "choices": [
+        "第一週到第二週",
+        "第二週到第三週",
+        "每一段都一樣多",
+        "第三週到第四週"
+      ],
+      "answer": 1,
+      "explanation": "第二週到第三週長了七公分，最多。第一週到第二週長三公分，第三週到第四週長二公分；第四週只是最高，不是長最多。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-084",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「我站在領獎臺上，手裡拿著金牌。這時，我想起半年前的那個下午：我第一次下水，連換氣都不會，嗆了好幾口水。」這兩件事，哪一件「先發生」？",
+      "choices": [
+        "第一次下水嗆到水",
+        "兩件事同時發生",
+        "站在領獎臺上",
+        "手裡拿到了金牌"
+      ],
+      "answer": 0,
+      "explanation": "「想起半年前」表示後面寫的是以前的事，所以嗆水先發生。文章先寫的事，不一定先發生。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ba-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-own-085",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「小雞問媽媽：『為什麼我不會飛？』媽媽說：『你看，鴨子不會爬樹，魚不會走路，可是牠們都有自己拿手的事。』小雞想了想，用腳扒開泥土，找到一條大蟲。」小雞最後明白了什麼？",
+      "choices": [
+        "媽媽不想教牠飛",
+        "只要努力就能飛上天",
+        "每個人都有自己的長處",
+        "鴨子和魚都比牠厲害"
+      ],
+      "answer": 2,
+      "explanation": "媽媽說大家都有拿手的事，小雞就發現自己很會扒土找蟲。媽媽並沒有說努力就能飛。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-001",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "下面哪一句裡，兩個「長」字的讀音「不一樣」？",
+      "choices": [
+        "他長大以後當了校長。",
+        "村長和里長一起開會。",
+        "妹妹的頭髮長長了。",
+        "這條長長的繩子很好用。"
+      ],
+      "answer": 2,
+      "explanation": "「頭髮長長了」先讀ㄓㄤˇ（生長），再讀ㄔㄤˊ（不短）。「村長、里長、長大、校長」都讀ㄓㄤˇ，「長長的」都讀ㄔㄤˊ。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-002",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "字典裡「當」有兩個音：ㄉㄤ，擔任；ㄉㄤˋ，看作、以為。「我只是開玩笑，你別當真。」句中的「當」該怎麼讀？",
+      "choices": [
+        "讀ㄉㄤˋ，意思是看作",
+        "讀ㄉㄤ，意思是擔任",
+        "讀ㄉㄤˋ，意思是擔任",
+        "讀ㄉㄤ，意思是看作"
+      ],
+      "answer": 0,
+      "explanation": "「別當真」是「別把它看作真的」，用的是「看作、以為」的意思，所以讀ㄉㄤˋ。要先想意思，再選讀音。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-003",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「她到處找人，請大家幫忙處理垃圾。」句中兩個「處」字，依序要怎麼讀？",
+      "choices": [
+        "ㄔㄨˋ、ㄔㄨˇ",
+        "ㄔㄨˇ、ㄔㄨˋ",
+        "ㄔㄨˋ、ㄔㄨˋ",
+        "ㄔㄨˇ、ㄔㄨˇ"
+      ],
+      "answer": 0,
+      "explanation": "「到處」的「處」是地方，讀ㄔㄨˋ。「處理」的「處」是動作，讀ㄔㄨˇ，常有人兩個都讀成ㄔㄨˋ。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-004",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "下面哪一組詞語裡，兩個「相」字的讀音「相同」？",
+      "choices": [
+        "相信、長相",
+        "相反、相機",
+        "互相、相片",
+        "照相、真相"
+      ],
+      "answer": 3,
+      "explanation": "「照相、真相」的「相」都讀ㄒㄧㄤˋ。「互相、相信、相反」讀ㄒㄧㄤ，「相片、長相、相機」讀ㄒㄧㄤˋ，所以其他三組都不同。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-005",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "小文說：「『背』當動詞時都讀ㄅㄟ。」下面哪一個詞語，可以證明他說錯了？",
+      "choices": [
+        "背弟弟",
+        "手背",
+        "背書包",
+        "背課文"
+      ],
+      "answer": 3,
+      "explanation": "「背課文」是記在心裡再念出來，也是動作，卻讀ㄅㄟˋ。「背書包、背弟弟」讀ㄅㄟ，正好符合他的說法；「手背」不是動作，不能用來證明。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-006",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "小安第一次看到「鯧」字。他想：左邊表示意思，右邊表示讀音。照這個想法，「鯧」最可能是什麼？",
+      "choices": [
+        "一種魚，讀音像「魚」",
+        "一種魚，讀音像「昌」",
+        "一種光，讀音像「昌」",
+        "一種光，讀音像「魚」"
+      ],
+      "answer": 1,
+      "explanation": "左邊的「魚」表示意思，右邊的「昌」表示讀音，所以是一種叫「ㄔㄤ」的魚。有人看到「昌」裡有「日」就猜是光，那是弄錯了部件的工作。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-007",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "小美說：「不會念的字，只念右邊就對了。」下面哪一個字可以證明這個方法「會出錯」？",
+      "choices": [
+        "銅",
+        "怕",
+        "洋",
+        "枝"
+      ],
+      "answer": 1,
+      "explanation": "「怕」讀ㄆㄚˋ，右邊的「白」卻讀ㄅㄞˊ，差很多。「枝、洋、銅」正好和右邊的「支、羊、同」讀音相同，不能證明她錯。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-008",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「我門到公園玩。妹妹跑的太快，跌了一跤，但是她沒有哭。」這段話裡，哪些字寫錯了？",
+      "choices": [
+        "「的」和「跌」",
+        "只有「門」",
+        "「門」和「跤」",
+        "「門」和「的」"
+      ],
+      "answer": 3,
+      "explanation": "應該寫「我們」和「跑得太快」。「跌了一跤」沒有錯；很多人只看到「門」，漏掉了「的」。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-009",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "下面四個字都有「月」。哪一個字的「月」和「身體」有關，而不是和「月亮、時間」有關？",
+      "choices": [
+        "腳",
+        "期",
+        "明",
+        "朗"
+      ],
+      "answer": 0,
+      "explanation": "「腳」的「月」是「肉」變來的，所以和身體有關。「明、朗」和光亮有關，「期」和時間有關。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-010",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "下面哪一個字「不是」水部的字？",
+      "choices": [
+        "海",
+        "流",
+        "酒",
+        "洗"
+      ],
+      "answer": 2,
+      "explanation": "「酒」的部首是「酉」，「酉」就像裝酒的罈子。看到「氵」不一定都是水部，這個字很容易查錯。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-10"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-011",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "查「和」字時，小文先翻「禾部」，卻找不到。他應該改查哪一個部首？",
+      "choices": [
+        "口部",
+        "人部",
+        "日部",
+        "木部"
+      ],
+      "answer": 0,
+      "explanation": "「和」由「禾」和「口」組成，「禾」表示讀音，「口」才是部首。找不到時，要換另一個部件試試看。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-10"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-012",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "字典裡「開」有幾個意思：①打開②駕駛③寫出④開始。「媽媽（　）車送我到書店，可是店門還沒（　）。」依序是哪些意思？",
+      "choices": [
+        "②、③",
+        "④、①",
+        "②、①",
+        "①、②"
+      ],
+      "answer": 2,
+      "explanation": "「開車」是駕駛車子，「店門還沒開」是門還沒打開。題目問的是「門」，所以第二個用「打開」。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-10"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-013",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "下面哪一句的「生氣」，意思和其他三句「不同」？",
+      "choices": [
+        "他生氣的時候不說話。",
+        "弟弟弄壞玩具，姐姐很生氣。",
+        "春天的花園充滿生氣。",
+        "別生氣了，我向你道歉。"
+      ],
+      "answer": 2,
+      "explanation": "「充滿生氣」是指很有活力。其他三句的「生氣」都是不高興、發怒。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-014",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "下面哪一組詞語，是照著程度「由弱到強」排列的？",
+      "choices": [
+        "滾燙、溫熱、冰涼",
+        "大雨、小雨、暴雨",
+        "吵鬧、小聲、安靜",
+        "微風、大風、狂風"
+      ],
+      "answer": 3,
+      "explanation": "「微風」最弱，「狂風」最強，順序正確。「大雨、小雨、暴雨」中間變弱了，另外兩組是越來越弱。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-5"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-015",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「小華練了一百次還是不放棄，教練稱讚他很（　）。」括號裡填哪個詞最適合？",
+      "choices": [
+        "有毅力",
+        "很固執",
+        "沒耐心",
+        "愛逞強"
+      ],
+      "answer": 0,
+      "explanation": "教練是「稱讚」他，所以要用好的意思，「有毅力」是能堅持下去。「固執」也是不肯改變，但多半帶有責備的意思。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-016",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "下面哪一件事，最像「揠苗助長」？",
+      "choices": [
+        "弟弟等著蘋果掉下來，整天坐在樹下",
+        "姐姐每天練琴半小時，一年後會彈很多曲子",
+        "哥哥忘了替花澆水，花過幾天就枯掉了",
+        "妹妹剛學會走路，叔叔就逼她天天練跑步"
+      ],
+      "answer": 3,
+      "explanation": "「揠苗助長」是為了求快，用不對的方法，反而有害。忘了澆水是疏忽，等蘋果掉下來比較像「守株待兔」。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-017",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "小華考試沒考好，小文說：「現在才讀書，已經來不及了。」用「亡羊補牢」的道理，應該怎麼回答他？",
+      "choices": [
+        "現在改進，下次還能進步",
+        "反正考完了，不必再讀了",
+        "下次考試運氣會比較好",
+        "把考卷藏好就沒關係了"
+      ],
+      "answer": 0,
+      "explanation": "「亡羊補牢」是說出了錯以後趕快改，還不算太晚。所以要現在開始改進，而不是放棄、靠運氣或把錯藏起來。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-018",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "下面四句話，哪一句用錯了成語？",
+      "choices": [
+        "大家看得「目瞪口呆」，說不出話。",
+        "他說話很小聲，真是「一鳴驚人」。",
+        "妹妹「小心翼翼」的端著熱湯。",
+        "走路上學能運動又省錢，「一舉兩得」。"
+      ],
+      "answer": 1,
+      "explanation": "「一鳴驚人」是平常不出名，忽然有很好的表現，和聲音大小沒有關係。其他三句的意思都正確。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-019",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「三天打魚，兩天晒網」說的情形，正好和下面哪一句話「相反」？",
+      "choices": [
+        "滴水穿石",
+        "井底之蛙",
+        "自言自語",
+        "一石二鳥"
+      ],
+      "answer": 0,
+      "explanation": "「三天打魚，兩天晒網」是做事斷斷續續，沒有恆心。「滴水穿石」是一直努力不停，最後就會成功，所以意思相反。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-5"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-020",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "哥哥對兩歲的弟弟講解分數，弟弟聽不懂，只顧著玩。有人說哥哥是「對牛彈琴」，這是說哥哥哪裡沒做好？",
+      "choices": [
+        "沒有帶弟弟去看牛",
+        "講解的聲音不夠好聽",
+        "沒有想到弟弟聽不懂",
+        "沒有先教弟弟彈鋼琴"
+      ],
+      "answer": 2,
+      "explanation": "「對牛彈琴」比喻說話、做事沒看對象。兩歲的弟弟還聽不懂分數，問題不在聲音，也和牛、鋼琴沒有關係。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-021",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "小美說：「我看過一隻黑狗很兇，所以黑狗都很兇。」她的想法最像哪一個成語？",
+      "choices": [
+        "井底之蛙",
+        "異口同聲",
+        "掩耳盜鈴",
+        "愚公移山"
+      ],
+      "answer": 0,
+      "explanation": "小美只看過一隻狗，就以為全部的狗都這樣，像井底的青蛙只看到一小片天。「掩耳盜鈴」是騙自己，她並沒有騙自己。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-6"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-022",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「我不知道他為什麼生氣（　）」括號裡應填哪個標點？",
+      "choices": [
+        "：",
+        "。",
+        "？",
+        "、"
+      ],
+      "answer": 1,
+      "explanation": "這句話是在告訴別人「我不知道」，不是在問問題，所以用句號。看到「為什麼」就用問號，是最常見的錯。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-023",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「（　）龜兔賽跑（　）是《伊索寓言》這本書裡的一個故事。」如果書名用《》，一個故事的名稱要用哪一組標點？",
+      "choices": [
+        "〈〉",
+        "「」",
+        "（）",
+        "《》"
+      ],
+      "answer": 0,
+      "explanation": "整本書的名稱用《》，書裡一篇故事的名稱用〈〉。「龜兔賽跑」只是其中一篇，所以用〈〉。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-024",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "主人寫「下雨天留客天留我不留」。哪一種標點，表示主人「願意」留客人住下來？",
+      "choices": [
+        "下雨天，留客天，留我？不留！",
+        "下雨天留客，天留，我不留。",
+        "下雨，天留客；天留，我不留！",
+        "下雨天，留客天。留我不？留！"
+      ],
+      "answer": 3,
+      "explanation": "「留我不？留！」是先問「要不要留我」，再回答「留」。其他三句最後都是「不留」，標點不同，意思就相反。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-025",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「小安喜歡看書（　）畫圖和游泳（　）妹妹只喜歡唱歌。」兩個括號依序應填哪一組標點？",
+      "choices": [
+        "。和、",
+        "、和，",
+        "，和、",
+        "、和？"
+      ],
+      "answer": 1,
+      "explanation": "「看書、畫圖和游泳」是並列的事，用頓號隔開。說到妹妹時是另一個小句子，前面用逗號。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-026",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「假日時，哥哥不是看書，就是打球。」這句話的意思是什麼？",
+      "choices": [
+        "哥哥假日不看書，只打球",
+        "哥哥假日不看書也不打球",
+        "哥哥假日邊看書邊打球",
+        "哥哥假日會看書或打球"
+      ],
+      "answer": 3,
+      "explanation": "「不是……就是」表示兩件事裡面一定有一件。看到「不是」就以為他不看書，是把它和「不是……而是」弄混了。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-027",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "爸爸說到做到。他說：「只要明天放晴，我們就去野餐。」結果第二天他們沒有去野餐。可以推想第二天的天氣怎麼樣？",
+      "choices": [
+        "先放晴又下雨",
+        "一早就放晴了",
+        "沒有放晴",
+        "下午才放晴"
+      ],
+      "answer": 2,
+      "explanation": "只要放晴就會去，爸爸又說到做到，現在卻沒有去，可見那天沒有放晴。如果有放晴，他們就會去野餐了。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-028",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "下面哪一句把「原因」和「結果」說反了？",
+      "choices": [
+        "因為昨晚下雨，所以地上溼溼的。",
+        "因為小華感冒了，所以他昨天淋了雨。",
+        "因為天氣很冷，所以她穿上外套。",
+        "因為燈壞了，所以房間很暗。"
+      ],
+      "answer": 1,
+      "explanation": "先淋了雨，後來才感冒，所以淋雨是原因、感冒是結果。要改成「因為他昨天淋了雨，所以感冒了」。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-029",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "下面哪一句的「像」是「譬喻」的寫法？",
+      "choices": [
+        "他好像忘了帶傘。",
+        "妹妹長得像媽媽。",
+        "妹妹的笑臉像太陽。",
+        "天空陰陰的，好像要下雨了。"
+      ],
+      "answer": 2,
+      "explanation": "譬喻是把一樣東西比作另一種不同的東西，像把笑臉比作太陽。「長得像媽媽」是真的比較長相，「好像要下雨」是猜測。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-030",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "下面哪一句「沒有」用擬人的寫法？",
+      "choices": [
+        "螞蟻排成一排，把餅乾屑搬回洞裡。",
+        "小溪唱著歌，跑向大海。",
+        "雨滴在屋頂上跳起舞來。",
+        "向日葵抬起頭來，對著太陽微笑。"
+      ],
+      "answer": 0,
+      "explanation": "螞蟻真的會排隊搬食物，這句只是照實寫。向日葵不會微笑，小溪不會唱歌，雨滴也不會跳舞，那三句才是擬人。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-031",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「冬天的老樹伸出光溜溜的手臂，在風中發抖。」作者這樣寫，最想讓讀者感覺到什麼？",
+      "choices": [
+        "老樹很忙，正在工作",
+        "老樹很冷，有點可憐",
+        "老樹很開心，在跳舞",
+        "老樹很強壯，不怕風"
+      ],
+      "answer": 1,
+      "explanation": "「光溜溜」是葉子掉光了，「發抖」是冷的樣子，所以讀起來又冷又可憐。只看到「伸出手臂」，才會以為它在跳舞或工作。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-032",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "甲、落葉像蝴蝶一樣飛舞。乙、落葉揮揮手，向大樹說再見。關於這兩句的寫法，哪一個說法正確？",
+      "choices": [
+        "甲是擬人，乙是譬喻",
+        "甲、乙都是譬喻",
+        "甲、乙都是擬人",
+        "甲是譬喻，乙是擬人"
+      ],
+      "answer": 3,
+      "explanation": "甲用「像」把落葉比作蝴蝶，是譬喻。乙讓落葉「揮手、說再見」，做了人的動作，是擬人。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-033",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「只有小安借了三本書。」這句話和「小安只借了三本書」有什麼不同？",
+      "choices": [
+        "前一句是說小安借得很多",
+        "前一句是說別人沒借三本",
+        "後一句是說別人都沒有借",
+        "兩句的意思完全相同"
+      ],
+      "answer": 1,
+      "explanation": "「只有小安」是說別人都沒有借三本；「只借了三本」是說小安沒有借更多。「只」放的位置不同，意思就不同。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-034",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "老師說：「我們班不是每個人都會游泳。」這句話的意思是什麼？",
+      "choices": [
+        "班上沒有人會游泳",
+        "班上有人不會游泳",
+        "每個人都會游泳",
+        "只有一個人會游泳"
+      ],
+      "answer": 1,
+      "explanation": "「不是每個人都會」表示至少有人不會，但還是可能有人會。把它想成「大家都不會」，是最常見的錯。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-4"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-035",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "①小安把種子埋進土裡，每天澆水。②兩星期後，小芽終於冒出來了。「他等了好幾天，一點動靜也沒有。」這句放在哪裡最恰當？",
+      "choices": [
+        "①和②的中間",
+        "①的前面",
+        "哪裡都可以",
+        "②的後面"
+      ],
+      "answer": 0,
+      "explanation": "種下以後才會「等」，發芽以後就不會說「沒有動靜」，所以要放在①和②的中間。「終於」也告訴我們前面等了很久。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-036",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「老師請大家猜：『袋子裡的東西，摸起來圓圓的，表面粗粗的，聞起來酸酸甜甜。』小安說：『是球。』小美說：『是鳳梨。』小文說：『是橘子。』小華說：『是蘋果。』」誰的答案最符合「全部」的線索？",
+      "choices": [
+        "小安",
+        "小華",
+        "小文",
+        "小美"
+      ],
+      "answer": 2,
+      "explanation": "橘子圓圓的、皮粗粗的，又有酸甜的香味。球沒有酸甜味，鳳梨不是圓球形、還有刺，蘋果的皮是光滑的。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-037",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「阿德把五顆雞蛋都放進一個籃子，走著走著，跌了一跤，雞蛋全破了。隔天，他把雞蛋分成兩籃，請姐姐幫忙提一籃。」阿德從第一天的事情學到什麼？",
+      "choices": [
+        "走路跌倒了，要請姐姐來扶",
+        "東西放在一起，比較不會弄丟",
+        "東西分開放，比較不會全部壞掉",
+        "雞蛋很容易破，以後都不要買"
+      ],
+      "answer": 2,
+      "explanation": "第一天全放在一籃，一跌就全破；第二天分成兩籃，就算一籃破了，另一籃還在。看他「後來怎麼做」，就知道他學到什麼。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-038",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「貓頭鷹多半白天睡覺，晚上找食物。牠的眼睛很大，在很暗的地方也看得見。牠的耳朵很靈，老鼠跑過草叢，牠也聽得到。牠飛的時候幾乎沒有聲音。」哪一句話「沒有」辦法從短文裡知道？",
+      "choices": [
+        "貓頭鷹怎麼發現老鼠",
+        "貓頭鷹什麼時候找食物",
+        "貓頭鷹飛的時候吵不吵",
+        "貓頭鷹一次會生幾顆蛋"
+      ],
+      "answer": 3,
+      "explanation": "短文寫了找食物的時間、靈敏的耳朵、飛行沒有聲音，沒有提到生蛋。回答這種題目，要一項一項回去找。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-039",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「弟弟說：『我沒有吃餅乾！』可是，他的嘴角黏著白白的糖粉，手指頭油油的，桌上的餅乾盒也空了。姐姐看了看他，笑著遞給他一面鏡子。」姐姐為什麼要遞鏡子？",
+      "choices": [
+        "請弟弟幫忙擦鏡子",
+        "讓弟弟看見嘴角的糖粉",
+        "讓弟弟把頭髮梳整齊",
+        "想把鏡子送給弟弟"
+      ],
+      "answer": 1,
+      "explanation": "糖粉就是偷吃的證據，照了鏡子，弟弟自己就會看見。文章沒有直接寫原因，要把「嘴角的糖粉」和「鏡子」連起來想。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-040",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "甲：「養狗要每天帶牠散步，要花很多時間，我不贊成。」乙：「養狗能學會照顧別人，我贊成。」丙：「小狗好可愛。」老師問：「班上要不要養狗？」誰說出了意見，也說出了理由？",
+      "choices": [
+        "只有乙",
+        "甲、乙和丙",
+        "乙和丙",
+        "甲和乙"
+      ],
+      "answer": 3,
+      "explanation": "甲不贊成，理由是花時間；乙贊成，理由是能學會照顧。不贊成也是一種意見；丙只說狗很可愛，沒有說要不要養。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-041",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「下課鐘響了，大家都跑去玩。小玉打開便當袋，拿出媽媽寫的紙條看了一遍，摺好，放回口袋；過一會兒，又拿出來看一遍。」小玉為什麼把紙條看了又看？",
+      "choices": [
+        "她想把紙條丟進垃圾桶",
+        "她不想和同學一起玩",
+        "她很珍惜媽媽寫的話",
+        "她看不懂紙條上的字"
+      ],
+      "answer": 2,
+      "explanation": "她看完會「摺好，放回口袋」，表示很寶貝這張紙條。看不懂的人會去問別人，想丟的人也不會摺好收起來。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bb-II-5"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-042",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「市集的攤子越來越少人來。老闆們想了一個辦法：每個攤子前面都掛上燈籠，晚上也開門。一個月後，晚上來逛的人變多了，賣點心的攤子還排起長長的隊伍。」老闆們的辦法有沒有用？要看哪一句？",
+      "choices": [
+        "晚上來逛的人變多了",
+        "老闆們想了一個辦法",
+        "攤子越來越少人來",
+        "每個攤子前面都掛上燈籠"
+      ],
+      "answer": 0,
+      "explanation": "辦法有沒有用，要看「做了以後」的結果，也就是來的人變多了。「掛上燈籠」只是他們做了什麼，還看不出有沒有用。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-2"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-043",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「①我家附近有一條小河。②春天，河邊開滿黃色的小花。③夏天，我們光著腳在水裡抓蝦。④我的鉛筆盒是藍色的。⑤秋天，芒草像白色的波浪。」哪一句和其他句子「沒有關係」，應該拿掉？",
+      "choices": [
+        "③",
+        "②",
+        "⑤",
+        "④"
+      ],
+      "answer": 3,
+      "explanation": "整段都在寫小河和河邊的四季，只有④在說鉛筆盒。②③⑤寫的東西雖然不同，但都是河邊的景色。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-044",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「我們走進山洞，裡面黑漆漆的，只聽見水滴的聲音。妹妹緊緊抓著我的衣服。忽然，前面出現一點亮光，她鬆開手，大步往前跑。」妹妹為什麼鬆開手？",
+      "choices": [
+        "跑太快，抓不住了",
+        "看到亮光，不害怕了",
+        "我的衣服被她抓破了",
+        "聽到水滴聲，嚇到了"
+      ],
+      "answer": 1,
+      "explanation": "她先「緊緊抓著」是因為害怕黑暗，看見亮光就「大步往前跑」，表示不怕了。水滴的聲音在前面就有了，不是鬆手的原因。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ba-II-1"
+      ]
+    },
+    {
+      "id": "chinese-g3-hard-045",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "「大樹對小草說：『你真小，風一吹就彎腰。』晚上，狂風來了，大樹挺著身體不肯低頭，樹枝斷了好幾根。小草貼著地面搖來搖去，第二天又站得直直的。」這個故事最想說什麼？",
+      "choices": [
+        "遇到大風，要躲在大樹下",
+        "身體太小，做不了大事",
+        "懂得彎腰，也是一種本領",
+        "長得高大，什麼都不必怕"
+      ],
+      "answer": 2,
+      "explanation": "大樹笑小草會彎腰，結果彎腰的小草反而沒有受傷。故事的結尾和大樹說的話相反，重點就在這裡。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-2"
+      ]
+    }
+  ]
+}
