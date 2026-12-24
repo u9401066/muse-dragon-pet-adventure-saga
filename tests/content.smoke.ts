@@ -1,4 +1,5 @@
 /** Smoke：題庫 JSON 可載入並通過 Zod schema（只驗範例檔，增量原則） */
+import { voiceLines } from '../scripts/list-voice.ts';
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { gradeSchema, haggleFileSchema, itemFileSchema, publishedQuestions, questionFileSchema, shopFileSchema, storyChapterSchema } from '../src/content/schema.ts';
@@ -83,3 +84,5 @@ describe('smoke：商品', () => {
     expect(items.filter((i) => i.art && !existsSync(`assets/${i.art}`)).map((i) => i.id)).toEqual([]);
   });
 });
+
+test('錄音清單與劇本一致（bun run voice）', () => expect(readFileSync('docs/voice-lines.tsv', 'utf-8')).toBe(voiceLines()));

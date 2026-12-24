@@ -42,7 +42,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onRem
           : error ? <><p className="note">暫時讀不到存檔。你的進度沒有消失，請稍後再試。</p><button type="button" className="go" onClick={onRetry}>再試一次</button></>
           : !slots ? <p>正在找你的書…</p>
           : form ? <>
-            <p>你翻開一本空白的書，跌進了書裡的王國。</p>
+            <p>王國的字正在一個一個消失。只有你，還看得見。</p>
             <fieldset><legend>讀者程度</legend>{([3, 4, 5] as const).map((g) => (
               <label key={g}><input type="radio" name="grade" checked={grade === g} onChange={() => setGrade(g)} />{'三四五'[g - 3]}年級</label>))}</fieldset>
             <TimeChoice value={time} onChange={setTime} />

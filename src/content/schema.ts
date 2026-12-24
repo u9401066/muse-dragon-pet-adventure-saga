@@ -91,11 +91,15 @@ export const readingQuestionSchema = z
 
 export type ReadingQuestion = z.infer<typeof readingQuestionSchema>;
 
+/** 英文配音與聽寫字（docs/english-voice.md） */
+const voiced = { en: z.string().min(1).optional(), listen: z.string().min(1).optional() };
+
 const storyNodeSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('narration'),
     scene: z.string().optional(),
     text: z.string().min(1),
+    ...voiced,
     next: z.string().min(1),
   }),
   z.object({
@@ -104,6 +108,7 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     expr: exprSchema.optional(),
     text: z.string().min(1),
     zhuyin: z.string().optional(),
+    ...voiced,
     next: z.string().min(1),
   }),
   /** 殘卷：推動劇情的閱讀測驗文本 */
@@ -195,6 +200,9 @@ export const storyChapterSchema = z
             ctx.addIssue({ code: 'custom', path: ['nodes', id, 'glossary'], message: `釋義詞「${g.word}」不在文本中` });
           }
         }
+      }
+      if ((node.type === 'line' || node.type === 'narration') && node.listen && !(node.en ?? '').toLowerCase().match(/[a-z'-]+/g)?.includes(node.listen.toLowerCase())) {
+        ctx.addIssue({ code: 'custom', path: ['nodes', id, 'listen'], message: `聽寫字「${node.listen}」不在英文台詞裡` });
       }
       if (node.type === 'choice') node.options.forEach((o, i) => check(o.next, ['nodes', id, 'options', i, 'next']));
       if (node.type === 'branch') {
