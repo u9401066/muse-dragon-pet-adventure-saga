@@ -3,7 +3,8 @@ ch-g3-harbor-bowl/n01.mp3	narrator	The inn has one long table. A woman puts bowl
 ch-g3-harbor-bowl/n02.mp3	innkeeper	Come in, please. Close the door. The soup is hot.
 ch-g3-harbor-bowl/n03.mp3	dragon	Five bowls! Is one for me?
 ch-g3-harbor-bowl/n04.mp3	innkeeper	Not that one. I will get you a new one. Big or small?
-ch-g3-harbor-bowl/n05.mp3	narrator	Four people eat dinner. Martha, Hank, Arno, and Tilly. The fifth bowl has soup, too. But nobody sits there.
+ch-g3-harbor-bowl/n05.mp3	narrator	Four people eat dinner. Martha, Hank, Arno, and Tilly.
+ch-g3-harbor-bowl/n05b.mp3	narrator	The fifth bowl has soup, too. It is by the door. But nobody sits there.
 ch-g3-harbor-bowl/n06.mp3	sylvie	Is someone coming late?
 ch-g3-harbor-bowl/n07.mp3	innkeeper	No. We are a family of four. But every night, I take five bowls. Please do not tell anyone.
 ch-g3-harbor-bowl/n09.mp3	narrator	Hank takes his lamp and goes out. The soup by the door is cold. Martha fills the bowl again.
@@ -23,14 +24,14 @@ ch-g3-harbor-bowl/k01.mp3	narrator	The knot is very tight. Sylvie touches it. Pu
 ch-g3-harbor-bowl/k05.mp3	sylvie	I did not know I could do that. Maybe someone showed me.
 ch-g3-harbor-bowl/k06.mp3	narrator	You read the words. To Three Lamps Harbor. January the eighth, in the evening. One person. Martha will meet the boat.
 ch-g3-harbor-bowl/k07.mp3	innkeeper	Me? Who did I meet? I braided a little girl's hair. Who was she?
-ch-g3-harbor-bowl/k08.mp3	man	It is a boat tag. There are always two tags. But we only have one.
+ch-g3-harbor-bowl/k08.mp3	man	It is a boat tag. There are always two tags. We only have one. She never came.
 ch-g3-harbor-bowl/k12a.mp3	narrator	There is one more line at the top. In Millstone, you could read the letter. But this line is empty. Even for you.
 ch-g3-harbor-bowl/k12b.mp3	narrator	There is one more line at the top. You can always see lost words. But this line is empty. Even for you.
 ch-g3-harbor-bowl/k13.mp3	dragon	It is empty. But it smells like a river.
-ch-g3-harbor-bowl/k14.mp3	innkeeper	Go and ask Hank. He writes in his book every day.
+ch-g3-harbor-bowl/k14.mp3	innkeeper	I had to meet someone. She never came. Ask Hank. He writes in his book every day.
 ch-g3-harbor-bowl/h01.mp3	narrator	Hank stands by the sea. The bell lost its voice. Then the bell was gone. But he comes here every night.
-ch-g3-harbor-bowl/h03.mp3	sylvie	We want to ask about a day. January the eighth, sixteen years ago.
-ch-g3-harbor-bowl/h04.mp3	sailor	That week? Look, the page is empty. I was lazy one time.
+ch-g3-harbor-bowl/h03.mp3	sylvie	The tag says January the eighth. What year? Arno drew her sixteen years ago. Can we see that year?
+ch-g3-harbor-bowl/h04.mp3	sailor	I write in this book every day. But look, that page is empty. I was lazy one time.
 ch-g3-harbor-bowl/h05.mp3	narrator	You take the book. The page is not empty. It is full of words.
 ch-g3-harbor-bowl/h07.mp3	sailor	So I was not lazy. I held up my lamp all night. There was no boat that night.
 ch-g3-harbor-bowl/h09.mp3	narrator	There was a boat. It is Finn, the trader. He always smiles. He is not smiling now.
@@ -61,8 +62,8 @@ ch-g3-harbor-bowl/y01.mp3	narrator	Sylvie and Arno carry the big pot. Tilly carr
 ch-g3-harbor-bowl/y02.mp3	sailor	There is no fog now. I will ring it one time. Just to say hello.
 ch-g3-harbor-bowl/y03.mp3	narrator	The bell rings. Martha looks at the dark sea. She calls out.
 ch-g3-harbor-bowl/y04.mp3	innkeeper	Cora! The soup is hot!
-ch-g3-harbor-bowl/y05.mp3	narrator	A far light turns to them. Three cold fishermen come in. They heard the bell.
-ch-g3-harbor-bowl/y06.mp3	narrator	Arno cuts a name into bowl number four. Cora. Martha fills it again. Now she knows who it is for.
+ch-g3-harbor-bowl/y05.mp3	narrator	Three cold fishermen come in. They heard the bell. Then they saw three lamps. They are home.
+ch-g3-harbor-bowl/y06.mp3	narrator	Arno cuts a name into bowl number four. Cora. Martha puts hot soup in it. Now she knows who it is for.
 ch-g3-millstone-wall/n01.mp3	narrator	Every town has one thing that must not stop. In Millstone, it was the mill. Now the mill is still. Only one old man keeps working.
 ch-g3-millstone-wall/n02.mp3	narrator	The sun is not up yet. The old man climbs a ladder. He paints five big words on the wall. They say: one hundred and twenty days.
 ch-g3-millstone-wall/n03.mp3	thomas	What day is it for? I want to know, too. I only know this. I must paint it every morning.
@@ -194,9 +195,9 @@ q3-sea-on-which-side/a02.mp3	innkeeper	I want to find Cora. Every morning, I wal
 q3-sea-on-which-side/a03.mp3	innkeeper	But which way? I only remember this. The sea was on my left.
 q3-sea-on-which-side/a04.mp3	girl	Dad says no. Not on the left. On the right! They forgot the salt.
 q3-sea-on-which-side/a05.mp3	innkeeper	I looked at the sea for three days. Go and ask Hank again.
-q3-sea-on-which-side/b01.mp3	sailor	It was on the right. I am sure. I will bet this bell.
+q3-sea-on-which-side/b01.mp3	sailor	It was on the right. I am very sure. I remember it well.
 q3-sea-on-which-side/b02.mp3	dragon	Left or right? Is one of them wrong?
-q3-sea-on-which-side/b03.mp3	narrator	Hank opens a very old book. The words are still there. Only one name is gone.
+q3-sea-on-which-side/b03.mp3	narrator	Hank opens a very old book. The words were gone. The bell brought them back. Only one name is still gone.
 q3-sea-on-which-side/b04.mp3	narrator	Hank looks east. The sea is on his right. He turns around. Now the sea is on his left.
 q3-sea-on-which-side/b05.mp3	sailor	I was going there. She was coming here. It was the same road.
 q3-sea-on-which-side/c01.mp3	narrator	Martha stands by the road. The sea is on her right. Hank runs to her. He has her scarf.
@@ -205,7 +206,7 @@ q3-sea-on-which-side/c03.mp3	sylvie	One day there will be a road. I will walk wi
 q3-sea-on-which-side/c04.mp3	narrator	Martha puts down her bag. You write on the sign. Finn cuts the words. Go east. Keep the sea on your right.
 q3-sea-on-which-side/c05.mp3	finn	The back is for Cora. She will come from the east. What do I write?
 q3-sea-on-which-side/c07a.mp3	finn	Yes, on your left! Martha was right.
-q3-sea-on-which-side/c07b.mp3	finn	Oh no, she will walk up the hill! Turn around. It is left.
+q3-sea-on-which-side/c07b.mp3	finn	Oh no, she will walk back east! Turn around. It is left.
 q3-sea-on-which-side/c08.mp3	narrator	Now the sign has words on both sides. Finn will ask in every town. This time, he knows her name.
 q3-three-lines/a01.mp3	narrator	Bram stands in the road. He plays with some yarn. He sees you. He has a question.
 q3-three-lines/a02.mp3	boy	My mom sang a little more yesterday. Then she stopped again.
