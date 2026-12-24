@@ -339,3 +339,7 @@
 | `items/item-treant-bud-scales.webp` | 老樹人的芽衣 | 256×256 WebP，透明背景 | 9276 | `b386250ef7810ad1f4d916efe0dcb3f5d035640fcbb9c5ba0ee80640b4595272` | ImageGen、ImageMagick，三燈港物品圖示，褐色薄殼裡還帶了初春的嫩綠 |
 | `items/item-pitch-shaving.webp` | 船棚松脂 | 256×256 WebP，透明背景 | 11970 | `f5c6bf266c238e6e6b3e4e8e5654bd579b6708bb2025437d9137e18fd65429ad` | ImageGen、ImageMagick，三燈港物品圖示，琥珀色松脂裡黏著一點木屑 |
 | `scenes/ch-g5-silent-granary--t03.webp` | 第四十一頁・稻草站過的夜 | 1080x720 WebP | 196852 | `6d3d15da8405706e5c18d3945e58faf2ca61d680b58a7d67a82ef2fed70fb57a` | ImageGen 依寇爾設定、復名稻草騎士和空倉插圖繪製，ImageMagick 轉檔 |
+| `portraits/tilly-neutral.webp` | 蒂莉（平常） | 731×1024 WebP，透明背景 | 160920 | `064379fca958cb0db564bae88fa35c8dc72981d5c0f0e22b289a843d82828e97` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，深棕長短辮、寬大圍裙，抱著五只疊起的木碗 |
+| `portraits/ruben-neutral.webp` | 魯本（平常） | 903×1024 WebP，透明背景 | 182098 | `f86162545256fd6cbdee3f3188be8fd281d1d32403cc20cba2336984f5faa31f` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，寬鼻、花白大鬍子，破手套捧著砌牆石 |
+| `portraits/nisha-neutral.webp` | 妮莎（平常） | 743×1024 WebP，透明背景 | 150900 | `4f1016567fc4151a7a6cb34b8f741be5c7ed7c31c9f0b63e2f99e5a039827eb4` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，紅毛線綁辮、袖口沾羊毛，雙手捧著一團紅毛線 |
+| `portraits/ike-neutral.webp` | 艾克（平常） | 847×1024 WebP，透明背景 | 150788 | `57eaa6aca80ea50c94f6142889d6f6eb69d59709de0c546006f71c2a8c063d55` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，寬鼻、褐外套，壓低帽子，手持半張舊紙條 |

@@ -75,17 +75,21 @@ import portrait11 from '../../assets/portraits/glenn-weary.webp';
 import portrait12 from '../../assets/portraits/hank-neutral.webp';
 import portrait13 from '../../assets/portraits/hank-sad.webp';
 import portrait14 from '../../assets/portraits/hank-surprised.webp';
-import portrait15 from '../../assets/portraits/mira-neutral.webp';
-import portrait16 from '../../assets/portraits/mira-smile.webp';
-import portrait17 from '../../assets/portraits/rose-gentle.webp';
-import portrait18 from '../../assets/portraits/rose-neutral.webp';
-import portrait19 from '../../assets/portraits/sylvie-determined.webp';
-import portrait20 from '../../assets/portraits/sylvie-gentle.webp';
-import portrait21 from '../../assets/portraits/sylvie-neutral.webp';
-import portrait22 from '../../assets/portraits/sylvie-sad.webp';
-import portrait23 from '../../assets/portraits/sylvie-surprised.webp';
-import portrait24 from '../../assets/portraits/thomas-moved.webp';
-import portrait25 from '../../assets/portraits/thomas-neutral.webp';
+import portrait15 from '../../assets/portraits/ike-neutral.webp';
+import portrait16 from '../../assets/portraits/mira-neutral.webp';
+import portrait17 from '../../assets/portraits/mira-smile.webp';
+import portrait18 from '../../assets/portraits/nisha-neutral.webp';
+import portrait19 from '../../assets/portraits/rose-gentle.webp';
+import portrait20 from '../../assets/portraits/rose-neutral.webp';
+import portrait21 from '../../assets/portraits/ruben-neutral.webp';
+import portrait22 from '../../assets/portraits/sylvie-determined.webp';
+import portrait23 from '../../assets/portraits/sylvie-gentle.webp';
+import portrait24 from '../../assets/portraits/sylvie-neutral.webp';
+import portrait25 from '../../assets/portraits/sylvie-sad.webp';
+import portrait26 from '../../assets/portraits/sylvie-surprised.webp';
+import portrait27 from '../../assets/portraits/thomas-moved.webp';
+import portrait28 from '../../assets/portraits/thomas-neutral.webp';
+import portrait29 from '../../assets/portraits/tilly-neutral.webp';
 import backdrop0 from '../../assets/battle/chime-watch.webp';
 import backdrop1 from '../../assets/battle/crossroads-inn.webp';
 import backdrop2 from '../../assets/battle/east-bridge.webp';
@@ -194,17 +198,21 @@ export const PORTRAIT: Readonly<Record<string, string>> = {
   'hank-neutral': portrait12,
   'hank-sad': portrait13,
   'hank-surprised': portrait14,
-  'mira-neutral': portrait15,
-  'mira-smile': portrait16,
-  'rose-gentle': portrait17,
-  'rose-neutral': portrait18,
-  'sylvie-determined': portrait19,
-  'sylvie-gentle': portrait20,
-  'sylvie-neutral': portrait21,
-  'sylvie-sad': portrait22,
-  'sylvie-surprised': portrait23,
-  'thomas-moved': portrait24,
-  'thomas-neutral': portrait25,
+  'ike-neutral': portrait15,
+  'mira-neutral': portrait16,
+  'mira-smile': portrait17,
+  'nisha-neutral': portrait18,
+  'rose-gentle': portrait19,
+  'rose-neutral': portrait20,
+  'ruben-neutral': portrait21,
+  'sylvie-determined': portrait22,
+  'sylvie-gentle': portrait23,
+  'sylvie-neutral': portrait24,
+  'sylvie-sad': portrait25,
+  'sylvie-surprised': portrait26,
+  'thomas-moved': portrait27,
+  'thomas-neutral': portrait28,
+  'tilly-neutral': portrait29,
 };
 export const BACKDROP: Readonly<Record<string, string>> = {
   'chime-watch': backdrop0,
