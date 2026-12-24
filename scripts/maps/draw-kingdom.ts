@@ -8,6 +8,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import K from '../../src/content/maps/kingdom.json';
+import { stamp, stampDefs, variant } from './stamps.ts';
 
 type P = [number, number];
 const [W, H] = K.size as P;
@@ -126,13 +127,14 @@ function mountain(x: number, y: number, w: number, h: number) {
     const a = left[Math.floor(r(0.25, 0.8) * (left.length - 1))]!;
     s += line(path([a, [a[0] + w * r(0.03, 0.07), a[1] + h * r(0.1, 0.22)]]), 0.9, 'opacity=".6"');
   }
-  glyphs.push({ y, s: s + line(path(left), 1.7) + line(path(right), 2.6) + line(path(ridge), 1.2) });
+  const size = w > 95 ? 0 : w > 72 ? 2 : 4; // 高峰、中峰、矮峰各兩款
+  glyphs.push({ y, s: stamp(`mountain-${size + 1 + (peaks.length % 2)}`, x, y, w) ?? s + line(path(left), 1.7) + line(path(right), 2.6) + line(path(ridge), 1.2) });
 }
 function hill(x: number, y: number, w: number) {
   const h = w * r(0.32, 0.42);
   let s = `<path d="M${f(x - w / 2)} ${f(y)}Q${f(x - w * 0.1)} ${f(y - h * 2)} ${f(x + w / 2)} ${f(y)}" fill="${PAPER}" stroke="${INK}" stroke-width="1.6"/>`;
   for (let i = 0; i < 5; i++) s += line(`M${f(x + w * (0.08 + i * 0.07))} ${f(y - h * (0.82 - i * 0.16))}l${f(w * 0.05)} ${f(h * 0.3)}`, 0.9, 'opacity=".7"');
-  glyphs.push({ y, s });
+  glyphs.push({ y, s: stamp(variant('hill', 3, glyphs.length), x, y, w) ?? s });
 }
 function tree(x: number, y: number, k: number, pine: boolean) {
   let s = '';
@@ -145,7 +147,7 @@ function tree(x: number, y: number, k: number, pine: boolean) {
     s = line(`M${f(x)} ${f(y - 9 * k)}v${f(9 * k)}`, 2) + `<g fill="${INK}" stroke="${INK}" stroke-width="2.6">${blob}</g><g fill="${PAPER}">${blob}</g>`
       + `<path d="M${f(x + 3 * k)} ${f(y - 25 * k)}q${f(12 * k)} ${f(6 * k)} ${f(7 * k)} ${f(17 * k)}q${f(-7 * k)} ${f(2 * k)} ${f(-6 * k)} ${f(-4 * k)}Z" fill="${INK}" opacity=".38"/>`;
   }
-  glyphs.push({ y, s });
+  glyphs.push({ y, s: stamp(pine ? variant('pine', 2, glyphs.length) : variant('oak', 3, glyphs.length), x, y, (pine ? 24 : 30) * k) ?? s });
 }
 const free = (p: P, road: number, site: number) =>
   !allRoads.some((q) => nearLine(p, q, road)) && !sites.some((q) => Math.abs(p[0] - q[0]) < site * 1.5 && p[1] > q[1] - site && p[1] < q[1] + site * 1.35) && dist(p, at(K.center)) > 95;
@@ -173,9 +175,9 @@ scatter([[710, 1090], [860, 1100], [840, 1190], [740, 1190]], 46, (x, y) => hill
 // 舊河原：殘柱、枯草
 scatter([[830, 960], [1060, 1100], [1090, 1240], [960, 1300], [840, 1200]], 46, (x, y) => {
   const k = rnd();
-  if (k < 0.3) glyphs.push({ y, s: `<g fill="${PAPER}" stroke="${INK}" stroke-width="1.5"><path d="M${f(x - 12)} ${f(y)}v-22h6v22zM${f(x + 2)} ${f(y)}v-13l6-3v16z"/><path d="M${f(x - 15)} ${f(y - 22)}h12v-4h-12z"/></g>` });
+  if (k < 0.3) glyphs.push({ y, s: stamp(variant('ruin', 2, glyphs.length), x, y) ?? `<g fill="${PAPER}" stroke="${INK}" stroke-width="1.5"><path d="M${f(x - 12)} ${f(y)}v-22h6v22zM${f(x + 2)} ${f(y)}v-13l6-3v16z"/><path d="M${f(x - 15)} ${f(y - 22)}h12v-4h-12z"/></g>` });
   else if (k < 0.45) hill(x, y, r(34, 46));
-  else glyphs.push({ y, s: line(`M${f(x - 7)} ${f(y)}l-3-9M${f(x - 4)} ${f(y)}v-12M${f(x - 1)} ${f(y)}l4-9M${f(x + 9)} ${f(y + 5)}l-2-7M${f(x + 12)} ${f(y + 5)}l3-7`, 1.2) });
+  else glyphs.push({ y, s: stamp(variant('grass', 2, glyphs.length), x, y + 5) ?? line(`M${f(x - 7)} ${f(y)}l-3-9M${f(x - 4)} ${f(y)}v-12M${f(x - 1)} ${f(y)}l4-9M${f(x + 9)} ${f(y + 5)}l-2-7M${f(x + 12)} ${f(y + 5)}l3-7`, 1.2) });
 }, 18, 36);
 // 風切高原：崖線加短影線
 const cliffs: P[][] = [];
@@ -191,7 +193,7 @@ cliff([[868, 440], [905, 470], [955, 478], [1040, 470]], 17);
 scatter([[840, 490], [1060, 480], [1070, 640], [860, 630]], 40, (x, y) => glyphs.push({ y, s: line(`M${f(x - 12)} ${f(y)}q8-6 16 0t14-2M${f(x - 4)} ${f(y + 6)}q6-4 12 0`, 1.1, 'opacity=".7"') }), 18, 34);
 
 // ── 建築 ─────────────────────────────────
-const bld = (y: number, s: string) => glyphs.push({ y, s: `<g fill="${PAPER}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round">${s}</g>` });
+const bld = (y: number, s: string, id?: string, x = 0) => glyphs.push({ y, s: (id && stamp(id, x, y)) || `<g fill="${PAPER}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round">${s}</g>` });
 const house = (x: number, y: number, k = 1) =>
   `<path d="M${f(x - 9 * k)} ${f(y)}v${f(-9 * k)}l${f(9 * k)} ${f(-8 * k)}l${f(9 * k)} ${f(8 * k)}v${f(9 * k)}z"/><path d="M${f(x)} ${f(y - 17 * k)}l${f(9 * k)} ${f(8 * k)}h${f(8 * k)}l${f(-8 * k)} ${f(-8 * k)}z" fill="${RED}" fill-opacity=".55"/>`;
 /** 有城垛的石砌哨塔 */
@@ -208,14 +210,20 @@ const tower = (x: number, y: number, lit = false) =>
   s += t(-44, 9, 42, 20) + t(44, 9, 42, 20) + t(-23, 9, 62, 24) + t(23, 9, 62, 24) + t(0, 12, 92, 36);
   s += `<path d="M${x - 58} ${y + 18}v-20h6v5h7v-5h7v5h7v-5h7v5h7v-5h7v5h12v-5h7v5h7v-5h7v5h7v-5h7v5h7v-5h7v20z"/><path d="M${x - 9} ${y + 18}v-11a9 9 0 0118 0v11z" fill="${INK}"/>`;
   s += `<path d="M${x} ${y - 112}v-20l17 6-17 6" fill="${RED}"/>`;
-  bld(y + 30, s);
+  bld(y + 30, s, 'castle', x);
 }
+const TOWERS: Record<string, string> = { 'silver-ridge': 'scale-tower', whisperwood: 'book-tower', windcut: 'star-tower', 'old-riverbed': 'road-tower', 'three-lamps': 'tide-tower' };
+/** 地點 → 圖章代號，和 src/content/maps/<代號>.json 相同 */
+const SITE: Record<string, string> = {
+  石磨鎮: 'millstone', 七井礦場: 'seven-wells', 無聲穀窖: 'silent-granary', 岔路旅店: 'crossroads-inn', 羊皮紙坊: 'parchment-mill', 封印書庫: 'sealed-library',
+  風鈴哨塔: 'chime-watch', 雲上牧場: 'cloud-pasture', 雷痕崖: 'thunder-cliff', 東境哨站: 'east-post', 舊渡口: 'old-ferry', 東橋遺址: 'east-bridge', 三燈港: 'three-lamps-harbor',
+};
 for (const g of K.regions) for (const s of g.stops) {
   const [x, y] = at(s);
-  if (s.grade === 6) bld(y, tower(x, y, true));
+  if (s.grade === 6) bld(y, tower(x, y, true), TOWERS[g.id], x);
 }
 const put = (id: string, n: number, fn: (x: number, y: number) => string) => {
-  const g = K.regions.find((x) => x.id === id)!; const s = g.stops.find((x) => x.grade === n)!; const [x, y] = at(s); bld(y, fn(x, y));
+  const g = K.regions.find((x) => x.id === id)!; const s = g.stops.find((x) => x.grade === n)!; const [x, y] = at(s); bld(y, fn(x, y), SITE[s.name], x);
 };
 put('silver-ridge', 3, (x, y) => house(x - 14, y, 1.2) + `<path d="M${x + 8} ${y}v-20a10 6 0 0120 0v20z"/><path d="M${x + 6} ${y - 20}l12-12 12 12z" fill="${RED}" fill-opacity=".55"/>`);
 put('silver-ridge', 4, (x, y) => `<path d="M${x - 15} ${y}l10-34h8l10 34M${x - 11} ${y - 14}h22M${x - 8} ${y - 24}h16"/><circle cx="${x - 1}" cy="${y - 36}" r="6"/><path d="M${x + 16} ${y}v-11h16v11z"/>`);
@@ -233,9 +241,9 @@ put('three-lamps', 3, (x, y) => house(x - 26, y, 1.1) + house(x - 4, y - 5, 1.1)
 for (const v of K.villages) {
   const [x, y] = at(v);
   if (v.id === 'health') bld(y, `<ellipse cx="${x}" cy="${y - 10}" rx="30" ry="15"/><ellipse cx="${x}" cy="${y - 10}" rx="20" ry="9"/><path d="M${x - 30} ${y - 10}v-14l11 4zM${x + 30} ${y - 10}v-14l-11 4z" fill="${RED}"/>`);
-  else bld(y, house(x - 18, y) + house(x + 1, y - 7) + house(x + 18, y + 1));
+  else bld(y, house(x - 18, y) + house(x + 1, y - 7) + house(x + 18, y + 1), v.id, x);
 }
-bld(at(K.practice)[1], ((x: number, y: number) => `<path d="M${x - 24} ${y}v-12h48v12M${x - 12} ${y}v-12M${x} ${y}v-12M${x + 12} ${y}v-12"/><path d="M${x} ${y - 12}v-20l16 6-16 6" fill="${RED}"/>`)(...at(K.practice)));
+bld(at(K.practice)[1], ((x: number, y: number) => `<path d="M${x - 24} ${y}v-12h48v12M${x - 12} ${y}v-12M${x} ${y}v-12M${x + 12} ${y}v-12"/><path d="M${x} ${y - 12}v-20l16 6-16 6" fill="${RED}"/>`)(...at(K.practice)), 'practice', at(K.practice)[0]);
 
 // ── 海上：船、海獸、浪、風 ───────────────────
 const ship = (x: number, y: number, k: number) =>
@@ -253,7 +261,7 @@ for (let i = 0; i < 260; i++) {
 const gust = (x: number, y: number, k: number, flip = 1) =>
   `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k * flip)} ${f(k)})"><path d="M-58 18q-14 0-13-13 2-11 15-10 1-17 18-18 13 0 18 11 12-8 21 1 6 7 3 15 13-1 13 8-1 7-9 6z" fill="#efe4c6" stroke="${INK}" stroke-width="1.7"/><path d="M-50 12h40M-42 7h26M-30 2h12" fill="none" stroke="${INK}" stroke-width="1.1" opacity=".7"/><path d="M24-8q14-7 28-2t26-3M28 2q18-5 32 0t30-2M24 12q12-4 24 0t22-1" fill="none" stroke="${INK}" stroke-width="1.3" opacity=".75"/></g>`;
 let clouds = '';
-for (const [x, y, k, fl] of [[136, 290, 0.9, 1], [205, 262, 0.7, -1], [1050, 262, 0.95, -1], [968, 215, 0.7, 1], [135, 1395, 0.85, 1], [1072, 1378, 0.7, -1]] as const) clouds += gust(x, y, k, fl);
+for (const [x, y, k, fl] of [[136, 290, 0.9, 1], [205, 262, 0.7, -1], [1050, 262, 0.95, -1], [968, 215, 0.7, 1], [135, 1395, 0.85, 1], [1072, 1378, 0.7, -1]] as const) clouds += ((g) => g && `<g transform="translate(${x} ${y}) scale(${fl} 1) translate(${-x} ${-y})">${g}</g>`)(stamp('cloud-1', x, y + 22, 130 * k)) || gust(x, y, k, fl);
 
 // ── 文字 ─────────────────────────────────
 const CN = "'LXGW WenKai TC',serif";
@@ -296,6 +304,9 @@ let compass = '<g transform="translate(1040 1545)">';
 for (let i = 0; i < 16; i++) compass += line('M0-14V-84', 0.7, `transform="rotate(${i * 22.5})" opacity=".6"`);
 for (let i = 0; i < 8; i++) { const L = i % 2 ? 44 : 72; compass += `<g transform="rotate(${i * 45})" stroke="${INK}" stroke-width="1.4"><path d="M0-${L}L9-10H0z" fill="${INK}"/><path d="M0-${L}L-9-10H0z" fill="${PAPER}"/></g>`; }
 compass += `<circle r="56" fill="none" stroke="${INK}" stroke-width="1.4"/><circle r="6" fill="${RED}" stroke="${INK}"/></g>` + label(1040, 1456, '北', 28, { c: RED, w: 700 });
+const words = title.slice(title.indexOf('<text'));
+const titleArt = ((g) => g ? g + words : title)(stamp('title', 330, 182));
+const compassArt = ((g) => g ? g + label(1040, 1456, '北', 28, { c: RED, w: 700 }) : compass)(stamp('compass', 1040, 1640));
 const km = 1 / K.geo.kmPerUnit;
 const bar = [0, 25, 50, 75].map((k, n) => `<rect x="${k * km}" y="-7" width="${25 * km}" height="7" fill="${n % 2 ? PAPER : INK}" stroke="${INK}" stroke-width="1.5"/>`).join('');
 const legend = `<g transform="translate(96 1606)">${bar}</g>` + [0, 50, 100].map((k) => label(96 + k * km, 1590, k === 100 ? '100 公里' : String(k), 18, { sp: 0 })).join('');
@@ -334,10 +345,11 @@ ${lanes.map((p) => line(path(p), 1.8, 'stroke-dasharray="3 7"')).join('')}
 ${roads.map((q) => `<path d="${path(q.pts)}" fill="none" stroke="${PAPER}" stroke-width="7" opacity=".8"/><path d="${path(q.pts)}" fill="none" stroke="${RED}" stroke-width="3.2" stroke-dasharray="10 8"/>`).join('')}
 ${grid}
 ${glyphs.map((g) => g.s).join('\n')}
-${ship(330, 1395, 0.95)}${ship(800, 1560, 0.8)}${wreck}${lightship}${serpent}${clouds}
-${blank}${text}${ticks}${title}${compass}${legend}
+${stamp('ship-1', 330, 1420) ?? ship(330, 1395, 0.95)}${stamp('ship-2', 800, 1582, 70) ?? ship(800, 1560, 0.8)}${stamp('turnback-reef', 490, 1396) ?? wreck}${stamp('evening-bell', 610, 1276) ?? lightship}${stamp('serpent', 905, 1476) ?? serpent}${clouds}
+${blank}${text}${ticks}${titleArt}${compassArt}${legend}
 <rect width="${W}" height="${H}" filter="url(#paper)" opacity=".5"/><rect width="${W}" height="${H}" filter="url(#fiber)" opacity=".35"/><rect width="${W}" height="${H}" fill="url(#edge)"/>
 ${frame}
+<defs>${stampDefs()}</defs>
 </svg>`;
 const out = process.argv[2] ?? 'dist/kingdom.svg';
 writeFileSync(out, svg);
