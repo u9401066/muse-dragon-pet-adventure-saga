@@ -71,6 +71,7 @@
 - [docs/muse-tasks.md](docs/muse-tasks.md) — 給 Muse 的任務單：把養成接進 space
 - [docs/shop.md](docs/shop.md) — 商店與商品（商品由 Codex 負責）
 - [docs/production-list.md](docs/production-list.md) — **製作總表：怪物、塔主、場景、人物**（分七批）
+- [docs/map-art-list.md](docs/map-art-list.md) — **地圖美術清單：大地圖圖章、圖示、小地圖補件**
 - [docs/codex-tasks.md](docs/codex-tasks.md) — 給 Codex 的平行工作包
 - [docs/english-voice.md](docs/english-voice.md) — 英文配音與聽寫
 - [docs/voice-casting.md](docs/voice-casting.md) — 配音定版（Muse 產音檔）
