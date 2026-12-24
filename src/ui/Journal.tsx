@@ -4,7 +4,7 @@ import type { Reading as Text } from '../content/schema.ts';
 import { finished, shelf } from '../engine/library.ts';
 import { beatOf, evidenceOf, stateOf } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
-import { heardIn, journey, lookup, quests, readings, scriptOf, scripts, zoneById } from './content.ts';
+import { chapterTitle, heardIn, journey, lookup, quests, readings, scriptOf, scripts, zoneById } from './content.ts';
 import { Page, Reading } from './StoryPanel.tsx';
 import { voice } from './voice.ts';
 
@@ -26,7 +26,7 @@ export function Journal({ save, onAnswer, onDictate, onClose }: { save: SaveData
   const proofs = tab === 'proof' ? evidenceOf(scripts, progress) : [];
   const known = quests.map((x) => ({ x, state: stateOf(x, progress) })), taken = known.filter((k) => k.state === 'taken'), closed = known.filter((k) => k.state === 'done');
   const people = closed.flatMap(({ x }) => (x.remembers ? [x.remembers] : []));
-  const chapters = journey(save.player.grade).map((z) => { const s = progress.story[z.story], end = s?.ending; return { z, end, title: scriptOf(z.story).title, now: z.beats[s?.beat ?? 0]?.objective, begun: !!s && (s.beat > 0 || !!s.at) }; });
+  const chapters = journey(save.player.grade).map((z) => { const s = progress.story[z.story], end = s?.ending; return { z, end, title: chapterTitle(z.story), now: z.beats[s?.beat ?? 0]?.objective, begun: !!s && (s.beat > 0 || !!s.at) }; });
   const listen = (id: string) => heardIn(scriptOf(id)).some((h) => voice.canSay(h.key)) && <button type="button" className="quiet small" onClick={() => onDictate(id)}>和希爾薇練聽寫</button>;
   const row = (r: Text) => (
     <button key={r.readingId} type="button" className="found" onClick={() => setOpen(r)}>

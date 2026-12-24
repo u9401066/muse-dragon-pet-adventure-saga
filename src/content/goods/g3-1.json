@@ -1,0 +1,240 @@
+{
+  "items": [
+    {
+      "plan": "g3-1-02",
+      "id": "sack-grip-gloves",
+      "art": "items/item-sack-grip-gloves.webp",
+      "name": "扛麥手套",
+      "kind": "gear",
+      "slot": "gloves",
+      "price": 70,
+      "text": "手心多縫了一塊粗皮。抬起手，還能看見麻袋在皮上壓出的小方格。",
+      "perk": { "kind": "slash", "amount": 0.04 }
+    },
+    {
+      "plan": "g3-1-03",
+      "id": "millstone-ring",
+      "art": "items/item-millstone-ring.webp",
+      "name": "小磨盤銅戒",
+      "kind": "gear",
+      "slot": "ring",
+      "price": 90,
+      "text": "戒面是兩片疊在一起的小磨盤。上面那片轉得動，底下那片刻著鐵匠的名字。",
+      "perk": { "kind": "time", "amount": 0.04 }
+    },
+    {
+      "plan": "g3-1-04",
+      "id": "loft-key-belt",
+      "art": "items/item-loft-key-belt.webp",
+      "name": "閣樓鑰匙帶",
+      "kind": "gear",
+      "slot": "belt",
+      "price": null,
+      "text": "守倉人把腰帶上的鐵環包了層布。爬梯子時，鑰匙總算不再一路響到閣樓。",
+      "perk": { "kind": "time", "amount": 0.03 }
+    },
+    {
+      "plan": "g3-1-06",
+      "id": "rain-brim-helm",
+      "art": "items/item-rain-brim-helm.webp",
+      "name": "旅人擋雨盔",
+      "kind": "gear",
+      "slot": "helm",
+      "price": null,
+      "text": "鐵匠把盔沿兩邊各敲出一道小溝。雨水從耳朵旁邊流走，總算不往鼻尖上滴了。",
+      "set": "road-3",
+      "perk": { "kind": "time", "amount": 0.06 }
+    },
+    {
+      "plan": "g3-1-07",
+      "id": "wayfarer-belt",
+      "art": "items/item-wayfarer-belt.webp",
+      "name": "旅人雙面腰帶",
+      "kind": "gear",
+      "slot": "belt",
+      "price": null,
+      "text": "一面是牛皮，一面是軟羊毛。趕路的人解下腰帶，捲起來，羊毛朝外就是枕頭。",
+      "set": "road-3",
+      "perk": { "kind": "guard", "amount": 0.03 }
+    },
+    {
+      "plan": "g3-1-08",
+      "id": "first-flight-bell",
+      "art": "items/item-first-flight-bell.webp",
+      "name": "試飛小銅鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": null,
+      "text": "小布送給幼龍的鈴，繫著一條藍繩。「你飛過我家屋頂的時候，記得搖一下！」",
+      "set": "wing-3",
+      "perk": { "kind": "berry", "amount": 1 }
+    },
+    {
+      "plan": "g3-1-10",
+      "id": "ox-hoof-flint",
+      "art": "items/item-ox-hoof-flint.webp",
+      "name": "石牛蹄下的火石",
+      "kind": "material",
+      "price": null,
+      "from": "stone",
+      "text": "石牛跪下來歇腳時，這塊小石頭從蹄縫裡滾了出來。往鐵上一敲，跳出一點火星。"
+    },
+    {
+      "plan": "g3-1-11",
+      "id": "wyvern-wing-trim",
+      "art": "items/item-wyvern-wing-trim.webp",
+      "name": "飛龍的金邊紙",
+      "kind": "material",
+      "price": null,
+      "from": "paper",
+      "text": "羊皮飛龍在窗台上攤平身子，翅尖落下一條金邊。紙上還留著半片金葉子。"
+    },
+    {
+      "plan": "g3-1-12",
+      "id": "waterwheel-pin",
+      "art": "items/item-waterwheel-pin.webp",
+      "name": "水車木釘",
+      "kind": "material",
+      "price": null,
+      "from": "found",
+      "text": "水車底下撿到的橡木釘。一頭泡得發黑，另一頭削開來，還有一股新木頭的香味。"
+    },
+    {
+      "plan": "g3-1-13",
+      "id": "guest-thumbcake",
+      "art": "items/item-guest-thumbcake.webp",
+      "name": "留客麥餅",
+      "kind": "food",
+      "price": 8,
+      "text": "蘿絲在餅中央按了個拇指印。石磨鎮的孩子都知道，這一盤得等客人來了才能動。",
+      "effect": { "hunger": 28, "mood": 6 }
+    },
+    {
+      "plan": "g3-1-14",
+      "id": "hearth-bean-stew",
+      "art": "items/item-hearth-bean-stew.webp",
+      "name": "爐邊燉豆",
+      "kind": "food",
+      "price": 14,
+      "text": "白豆和蕪菁在壁爐裡燉了一上午。鍋蓋每跳一下，守在爐邊的幼龍就吞一口口水。",
+      "effect": { "hunger": 43, "mood": 7 }
+    },
+    {
+      "plan": "g3-1-15",
+      "id": "honeycomb-wafer",
+      "art": "items/item-honeycomb-wafer.webp",
+      "name": "蜂巢脆餅",
+      "kind": "food",
+      "price": 22,
+      "text": "鐵匠替麵包師傅打了一副夾餅的模子。餅上有一格又一格的小窩，每個窩裡躺著一滴蜂蜜。",
+      "effect": { "hunger": 23, "mood": 21 }
+    },
+    {
+      "plan": "g3-1-16",
+      "id": "wheat-swallow",
+      "art": "items/item-wheat-swallow.webp",
+      "name": "麥稈燕子",
+      "kind": "decor",
+      "price": 60,
+      "text": "收麥那天，小布學著編了一隻燕子。尾巴剪得一長一短，掛起來總往左邊飛。"
+    },
+    {
+      "plan": "g3-1-17",
+      "id": "mill-window-box",
+      "art": "items/item-mill-window-box.webp",
+      "name": "磨坊花槽",
+      "kind": "decor",
+      "price": 120,
+      "text": "水車上換下來的舊木槽，裝了土，種上藍花。一到春天，蜜蜂就來敲磨坊的窗。"
+    },
+    {
+      "plan": "g3-1-18",
+      "id": "harvest-rocker",
+      "art": "items/item-harvest-rocker.webp",
+      "name": "麥穗搖椅",
+      "kind": "decor",
+      "price": 220,
+      "text": "椅背刻著兩排麥穗。木匠量過幼龍的尾巴，特地把中間那根木條挪開了。"
+    },
+    {
+      "plan": "g3-1-19",
+      "id": "mill-fish-head",
+      "art": "items/item-mill-fish-head.webp",
+      "name": "魚頭木牌",
+      "kind": "keepsake",
+      "price": null,
+      "text": "麻繩從魚嘴裡穿過。翻到背面，一個字只剩下左半邊。",
+      "story": "頭一回替家裡送麥子去磨，女孩把自己的名字寫在木牌上，寫得大極了。走到磨坊，她才想起，明天來領麵粉的爺爺不認得字。她在木牌背面畫了一條魚，請木匠把魚鋸成兩半。魚頭綁在袋口，魚尾帶回家，塞進爺爺手心。「明天，您去磨坊釣一條魚回來。」"
+    },
+    {
+      "plan": "g3-1-20",
+      "id": "seventh-rung-wedge",
+      "art": "items/item-seventh-rung-wedge.webp",
+      "name": "梯子下的木片",
+      "kind": "keepsake",
+      "price": null,
+      "text": "小木片前頭薄，後頭厚，剛好塞得進糧倉木梯第七級的縫裡。",
+      "story": "木匠來修梯子，往縫裡敲進一片木頭。那聲像老鵝叫的怪響，總算沒了。隔天，湯瑪捧著木片來找他。「掉了？」木匠問。「我拔的。」湯瑪說。原來閣樓上沒有窗，從前只要聽到那一聲，他就知道有人來接班，可以回家吃飯了。"
+    },
+    {
+      "plan": "g3-1-21",
+      "id": "finns-wind-pouch",
+      "art": "items/item-finns-wind-pouch.webp",
+      "name": "芬恩的空布袋",
+      "kind": "keepsake",
+      "price": null,
+      "text": "袋底沾著幾粒粗鹽。湊近聞，有一點海的味道。",
+      "story": "芬恩在攤子上喊，海風賣完了。小布不信，伸手去捏最後一只鼓起來的布袋。袋口一鬆，正巧一陣風吹過，把他的帽子吹進了河裡。「這下你信了吧？」芬恩捲起褲管，下水撈帽子。小布在岸上想了半天。「這風是從河上吹來的。你怎麼知道它家住在海邊？」"
+    },
+    {
+      "plan": "g3-1-22",
+      "id": "guest-quilt-square",
+      "art": "items/item-guest-quilt-square.webp",
+      "name": "藍格子布角",
+      "kind": "keepsake",
+      "price": null,
+      "text": "蘿絲補披肩剩下的布。藍格子的花樣，在她家那床拼布被上也找得到。",
+      "story": "從前有位借住的客人，臨走前一晚，從披肩上剪下一塊布，請蘿絲縫在被子上。蘿絲怕客人路上冷，趁她睡著，把布縫回披肩上。那年冬天，客人又來了。她又從披肩上剪下一塊布，接著攤開整匹藍格子布。「這回我帶了補丁來。妳要多大一塊？」"
+    },
+    {
+      "plan": "g3-1-23",
+      "id": "mill-fish-tail",
+      "art": "items/item-mill-fish-tail.webp",
+      "name": "魚尾木牌",
+      "kind": "keepsake",
+      "price": null,
+      "text": "魚尾巴塗成了紅色。翻到背面，一個字只剩下右半邊。",
+      "story": "天快黑了，磨坊裡只剩一袋麵粉。蘿絲要幫老人扛上車，老人卻說，還得等一等。他摸遍了衣袋，終於從帽子裡掏出一條紅魚尾，往袋口的魚頭上一接。木牌背面，女孩的名字合起來了。「她說要我釣條魚。」老人提起麻繩，笑得鬍子都翹了起來。"
+    },
+    {
+      "plan": "g3-1-24",
+      "id": "open-house-knocker",
+      "art": "items/item-open-house-knocker.webp",
+      "name": "卸下的門環",
+      "kind": "keepsake",
+      "price": null,
+      "text": "鐵環的底座有兩根彎釘，正好對上空屋門口那兩個舊釘孔。",
+      "story": "木牌上明明寫著「推門就是，不必敲」，來借宿的人還是照樣敲門。屋裡沒人答，他們便在門外等。有一回，雪都積上了客人的肩頭。鐵匠路過，替他推開門。客人進屋烤火去了，鐵匠還站在外頭，望著那只門環。等他走時，手裡就多了這麼一件東西。"
+    },
+    {
+      "plan": "g3-1-25",
+      "id": "calf-stone-shoe",
+      "art": "items/item-calf-stone-shoe.webp",
+      "name": "小石牛的鞋",
+      "kind": "keepsake",
+      "price": null,
+      "text": "一塊指甲大的扁石頭，上頭刻了兩道縫，像隻牛蹄。",
+      "story": "學徒刻的第一頭石牛，四條腿有長有短。他把最長的那條磨短，又換了另一條腿太長。磨到天黑，牛肚子快碰到地了。他正想再磨一下，師傅脫下一隻鞋，站在他面前，一高一低地走了兩步。學徒看了看師傅的腳，放下手裡的工具，去找一塊薄石片。"
+    },
+    {
+      "plan": "g3-1-26",
+      "id": "sill-tapping-spoon",
+      "art": "items/item-sill-tapping-spoon.webp",
+      "name": "窗邊的木匙",
+      "kind": "keepsake",
+      "price": null,
+      "text": "匙柄磨出一道淺溝。小布家窗台的邊角，也缺了這麼一小塊。",
+      "story": "小布坐在矮牆上，聽娘唱歌。她唱一句，他就拿木匙在窗台上敲一下。敲完第三下，他把木匙舉過頭頂，等著。窗子裡伸出一隻手，接過木匙。小布以為娘要敲第四下了。她卻把木匙伸進鍋裡，舀起一口湯，吹涼了，送到他嘴邊。"
+    }
+  ]
+}

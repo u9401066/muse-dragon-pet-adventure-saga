@@ -6,6 +6,8 @@
  * version 遞增必附遷移函數與 smoke test，舊存檔不得遺失。
  */
 
+import type { Breath } from '../engine/breath.ts';
+
 export type Subject =
   | 'chinese'
   | 'math'
@@ -49,7 +51,6 @@ export type DragonStage =
   | 'adult'
   | 'ancient';
 
-export type Lineage = 'flame' | 'star' | 'guardian';
 
 export interface DragonNeeds {
   hunger: number; // 飽食 0–100
@@ -94,7 +95,10 @@ export interface SaveData {
   dragon: {
     name: string;
     stage: DragonStage;
-    lineage: Lineage | null;
+    /** 目前的外觀（engine/breath.ts 的 LOOKS） */
+    look: string;
+    /** 已喚起的氣息，決定能換哪些外觀 */
+    breaths: Breath[];
     needs: DragonNeeds;
     xp: number;
     location: RoomSlug;
@@ -130,6 +134,8 @@ export interface SaveData {
     opened: string[];
     /** 已解開詛咒的物品 */
     lifted: string[];
+    /** 每種氣息最近一次在喚名戰派上用場的日期 */
+    breathed: Partial<Record<Breath, string>>;
   };
   /** 所有物品共用一個背包，裝備穿上後仍留在這裡 */
   inventory: { item: string; count: number }[];
@@ -139,7 +145,7 @@ export interface SaveData {
   visitorLog: { nickname: string; action: string; at: string }[];
   workXpLog: { date: string; source: string; xp: number }[];
   /** 每日封頂計數（Asia/Taipei 日期界） */
-  daily: { date: string; careXp: number; careBond: number; workXp: number; found: number; practiced: string[]; /** 今天和芬恩議價的結果 */ haggled: 'won' | 'lost' | null };
+  daily: { date: string; careXp: number; careBond: number; workXp: number; found: number; practiced: string[]; /** 今天和芬恩議價的結果 */ haggled: 'won' | 'lost' | null; /** 今天領過久別的氣息獎勵 */ rested: boolean };
   settings: {
     sound: boolean;
     reducedMotion: boolean;
@@ -173,7 +179,8 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
     dragon: {
       name: '小傢伙',
       stage: 'hatchling',
-      lineage: null,
+      look: 'silver',
+      breaths: [],
       needs: { hunger: 80, energy: 80, mood: 70, bond: 10 },
       xp: 0,
       location: 'long-chao',
@@ -200,13 +207,14 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
       walked: [],
       opened: [],
       lifted: [],
+      breathed: {},
     },
     inventory: [{ item: 'star-berry', count: 3 }],
     equipment: bareSlots(),
     nest: [],
     visitorLog: [],
     workXpLog: [],
-    daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null },
+    daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false },
     settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh' },
     sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [] },
   };

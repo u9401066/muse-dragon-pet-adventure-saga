@@ -41,18 +41,18 @@
 |---|---|---|
 | hatchling 幼龍 | 初始 | 基本照顧、城堡漫遊 |
 | juvenile 少年龍 | 等級 ≥10 且任一學科達標 | 城堡外圍、技能 1 |
-| young 青年龍 | 等級 ≥25 且三學科達標 且 燈塔 ≥1 | 分支進化、飛行探索 |
+| young 青年龍 | 等級 ≥25 且三學科達標 且 燈塔 ≥1 | 雙氣息外觀、飛行探索 |
 | adult 成年龍 | 等級 ≥50 且五主科達標 且 燈塔 ≥3 | 龍息技能 |
 | ancient 古龍 | 等級 ≥80 且全燈塔 且 bond = 100 | 傳說外觀、專屬劇情 |
 
 - 燈塔數以玩家自己的年級層計算（每層五座，WORLD §8）；「全燈塔」指該層五座全亮。
 - **達標**＝該科作答 ≥30 題且答對率 ≥60%。它和「熟練度」（§2.6 的累積點數，只影響龍息）是兩個不同的數字。五主科為國語、數學、英語、自然、社會（目前有題庫的科目）。
 - 等級由累計 XP 換算：`level = floor(sqrt(xp / 20)) + 1`（Lv10＝1,620 XP，每天約 20 題時約 6 天；Lv25＝11,520、Lv50＝48,020）。除數 2026-12-24 由 100 調為 20，試玩後再校準。單一來源 `src/engine/growth.ts`。
-- 分支（young 時依學科熟練度總分決定，玩家可確認或改選一次）：
-  - `flame` 火焰系（數學+自然）：連對傷害加倍
-  - `star` 星辰系（國語+英語）：提示免費、解說加詳
-  - `guardian` 守護系（社會+藝術+健康）：答錯不扣 mood、訪客貢獻 ×2
-- 進化樹 UI：六階段 × 三分支可視化，未達成灰階、條件即時進度條；進化觸發時全螢幕動畫 + 希爾薇祝賀台詞，不可逆（分支改選僅 young 當下一次）。
+- 五種氣息與外觀（取代舊的三分支，2026-12-25 定案）：規則見 `docs/elements.md`，單一來源 `src/engine/breath.ts`。
+  - `dragon.breaths`：已喚起的氣息（該科達標），只增不減
+  - `dragon.look`：目前外觀，只供收藏，隨時可換
+  - `progress.breathed`、`daily.rested`：最久沒用的氣息，當天第一次派上用場多得 1 顆星莓
+- 進化條件在龍巢即時顯示；進化時全螢幕演出加希爾薇台詞，不可逆。外觀在龍巢更換。
 
 ### 2.2.1 已實作的結算（`src/save/actions.ts`）
 
@@ -123,10 +123,10 @@
 
 **戰鬥影響公式**
 - 希爾薇斬擊傷害 = 基礎（難度 10/18/30）× (1 + min(0.02×(sylvieLevel−1), 0.40)) × 連對加成（每連對 +5%，封頂 +50%）× 速度加成（封頂 +50%）。
-- 守護之盾：答錯自動格擋，mood −3；冷卻 2 回合，守護系節點每點 −0.5 回合（最低 0，守護龍分支再 −1）。
+- 守護之盾：規則改以 `docs/battle.md` 為準（2 顆星，擋下一次攻擊）。
 - 幼龍龍息傷害 = 階段基礎（幼龍 15/少年 30/青年 55/成年 90/古龍 140）× (1 + mastery[當前學科]/100) × 飽食係數（hunger≥50 為 1，<50 線性降至 0.6）。
 - 暴擊率 = 5% + mood/10 % + mastery/10 %（封頂 40%），暴擊傷害 ×1.8。
-- 合擊（緋紅龍焰斬）：5 顆星，傷害 =（斬擊+龍息）×1.5。親密度降低門檻的設計待試玩後再定。
+- 合擊（緋紅龍息斬）：5 顆星，傷害 =（斬擊+龍息）×1.5。親密度降低門檻的設計待試玩後再定。
 
 **家長學習報告**
 - 資料：八科 `mastery`、近 7 日 `answered/correct`（每日計數表）、錯題本數量、各科 `unitsDone` 最新單元、進化條件差距。
@@ -159,7 +159,7 @@
 |---|---|---|
 | 角色待機（idle） | AI 生成立繪 + CSS/Canvas 呼吸搖曳、披風波紋、光塵 | 與城堡 space 現行作法一致，成本最低 |
 | 攻擊/受擊/勝利/格擋 | AI 生成關鍵幀序列（每動作 3–5 幀同角色圖）→ sprite 逐幀或 CSS transform 補間 | 同角色一致性靠固定 prompt + 參考圖（`~/workspace/sylvie-art-style-prompt.md` 風格錨點） |
-| 龍息/連攜特效 | Canvas 粒子（火花、星塵、光軌）+ 角色關鍵幀 | 不用影片，粒子參數依分支換色（火焰紅金/星辰藍紫/守護翠綠） |
+| 龍息/連攜特效 | Canvas 粒子（火花、星塵、光軌）+ 角色關鍵幀 | 不用影片，龍息依五種氣息換色（`BREATH[…].glow`） |
 | Boss 登場/進化 | AI 生成短影片 loop（mp4/webm，≤3 秒）或大圖 + 視差 | 僅重大演出用影片，一般戰鬥不用，控制流量 |
 | 失名者敵人 | AI 生成立繪（每區 2–3 種 + Boss 1 種）+ 碎紙粒子環繞、受擊閃爍 | 詭譎而不血腥（WORLD §9），復名後化作火花粒子被幼龍吸入 |
 
@@ -234,7 +234,7 @@ assets/
 ### 2.14 等級與技能樹
 
 - 希爾薇：`sylvie.knightXp`（工作線騎士經驗，§2.6 每日封頂 60）＋戰鬥 XP，`level = floor(sqrt((knightXp+battleXp)/80))+1`；技能點每級 +1，技能樹三系（劍術/守護/指揮）各 5 節點定義於 `content/skills-sylvie.json`，可重置（金幣費用）；已學技能 `sylvie.skills: string[]`。
-- 幼龍：課業熟練度驅動 XP/進化（§2.2、§2.6），技能依階段/分支自動解鎖，探索技能（嗅寶箱提示、照明半徑）隨階段成長。
+- 幼龍：課業熟練度驅動 XP/進化（§2.2、§2.6），技能依階段自動解鎖，探索技能（嗅寶箱提示、照明半徑）隨階段成長。
 - **雙成長線互不替代**：工作 XP 只進希爾薇、課業 XP 只進幼龍；戰鬥 XP 兩人各得全額（不瓜分）。學科 gamify 為主軸，工作線為加成。
 
 ### 2.15 成就
@@ -311,7 +311,7 @@ ARCHITECTURE「遊戲架構 DB」），主人與訪客皆然，同步以 DB
 
 ### 2.18 訪客自有龍與龍際互動
 
-- **一人一龍**：每位 player（owner/child/guest）各有一列 dragon（DB `dragons` 以 playerId 唯一），含 name/stage/lineage/needs/xp/decorations；訪客首次進入領龍蛋、孵化取名流程同主人小孩。訪客龍巢為個人空間，公開程度 `nestVisibility: private|friends|public`（預設 friends），公開僅展示龍狀態/成就牆/裝飾，不含學習數據。
+- **一人一龍**：每位 player（owner/child/guest）各有一列 dragon（DB `dragons` 以 playerId 唯一），含 name/stage/look/breaths/needs/xp/decorations；訪客首次進入領龍蛋、孵化取名流程同主人小孩。訪客龍巢為個人空間，公開程度 `nestVisibility: private|friends|public`（預設 friends），公開僅展示龍狀態/成就牆/裝飾，不含學習數據。
 - **拜訪**：`visitNest(targetPlayerId)` 每日上限 5 次、同一目標每日 1 次計火花；拜訪互動（feed/play）寫 `contributions`（kind='visit'，冪等鍵 visitorId+targetId+date），雙方火花 +1（拜訪者另得金幣 5），被拜訪龍 mood/bond 小幅提升（伺服器結算、每日封頂）；目標龍睡眠中僅可留言式打招呼（預設文案，無自由文字輸入，兒童安全）。
 - **友誼火花**：`sparks` 累計於 player，僅兌換裝飾/龍巢佈置（content 定義），不可換 XP/金幣、不可交易；解鎖門檻表放 `content/decorations.json`。
 - **排行榜**：主人設定 `leaderboardPublic` 開啟時，`getSparkLeaderboard()` 回暱稱/龍名/階段/火花數（前 20），不含 mastery/答題數據；預設關閉回 null。
@@ -506,7 +506,8 @@ interface SaveData {
   dragon: {
     name: string;
     stage: 'egg'|'hatchling'|'juvenile'|'young'|'adult'|'ancient';
-    lineage: 'flame'|'star'|'guardian'|null;
+    look: string;                 // 外觀 id，見 src/engine/breath.ts
+    breaths: Breath[];            // 已喚起的氣息
     needs: { hunger: number; energy: number; mood: number; bond: number };
     xp: number;
     location: RoomSlug;
@@ -557,7 +558,7 @@ interface SaveData {
 
 ```ts
 // 查詢（唯讀）
-getDragonSummary(): { name; stage; lineage; needs; xp; level; lastAction }
+getDragonSummary(): { name; stage; look; needs; xp; level; lastAction }
 getDragonLocation(room: RoomSlug): { here: boolean }        // 不揭曉實際位置
 getEvolutionProgress(): { stage; nextStage; conditions: {label; current; target}[] }
 getSubjectProgress(): Record<Subject, { answered; correct; mastery: number }>

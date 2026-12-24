@@ -9,15 +9,18 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | 包 | 內容 | 可以改的檔案 | 優先 |
 |---|---|---|---|
 | ~~C1 戰鬥主角動作~~ | ✅ 已收下並接進遊戲：希爾薇 4 動作、幼龍 3、少年龍 3 | — | 完成 |
-| **C2 失名者（長期）** | 第一批六隻 ✅ 已收下。**還有 24 種、73 張，見 [`monster-list.md`](monster-list.md)**，先畫 `net-crab`、`half-thunderbird`、`cairn-hound` | `assets/foes/**`、`foes.json`、`bestiary.md` | 1 |
-| ~~C3 小地圖立牌~~ | ✅ 整套已收下並接進遊戲。**補件清單見 C3 小節** | `assets/map/**` | 1 |
-| **C4 戰鬥手感與平衡** | 演出、換裝、耐久調整 ✅ 已收下。接著讓十二隻對手各有一種不同的行為（見 `docs/bestiary.md` 的個性），並依試玩回饋調數值 | `src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/world/BattleScene.ts`、`tests/duel.smoke.ts` | 2 |
+| **C2 失名者（長期）** | 九隻新怪 ✅ 已收下（含 `net-crab`、`half-thunderbird`、`cairn-hound`）。**還有 21 種，見 [`monster-list.md`](monster-list.md)**，接著畫兩章新場景要用的 `lost-courier-horse`、`tankard-imp`、書蠹 `bookworm` | `assets/foes/**`、`foes.json`、`bestiary.md` | 1 |
+| **C3 小地圖補件** | 整套與 15 件物件 ✅ 已接進遊戲。**新的補件清單見 [`map-art-list.md`](map-art-list.md) C 節** | `assets/map/**` | 2 |
+| **C4 戰鬥手感與平衡** | 十五種破綻、五種龍息演出 ✅ 已收下。接著依試玩回饋調數值；「營火夜談」（落敗後）見 [`play-ideas.md`](play-ideas.md)，**等主人決定再動工** | `src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/world/BattleScene.ts`、`tests/duel.smoke.ts` | 2 |
 | ~~C5 裝備與用品圖~~ | ✅ 12 件已收下並接進遊戲。只剩重畫 2 件，見 C5 小節 | `assets/items/**` | 3 |
-| **C10 人物設定圖** | **27 人可以開畫，見 [`npc-list.md`](npc-list.md)**。立繪、立牌與插圖都以它為準，先交 `bart`、`glenn` | `assets/ref/npc-*.webp` | 1 |
-| **C6 人物立繪** | **18 位、40 張，清單與每人特徵見 [`portrait-list.md`](portrait-list.md)**，先畫第一優先的五位；另重畫一張不含東方元素的石磨鎮封面 | `assets/portraits/**`、`assets/scenes/**` | 2 |
-| **C7 戰鬥背景** | **12 張可以開畫，見 [`scene-list.md`](scene-list.md) 第 3 節**。先交空倉版 `silent-granary`、`three-lamps-harbor`、`thunder-cliff` | `assets/battle/*.webp` | 1 |
-| **C8 劇情插圖** | **47 張（章回頁、轉折、結局），見 [`scene-list.md`](scene-list.md)**。這一包最能提升整部作品的質感 | `assets/scenes/**` | 1 |
-| **C9 裝備與物品（長期）** | 520 件的名稱、說明、見聞與圖，一章一包共 20 包。**先交 `g3-1` 的文字**，見 [`item-plan.md`](item-plan.md) | `src/content/goods/**`、`assets/items/**`、`src/ui/art-list.ts`（自動產生） | 1 |
+| **C10 人物設定圖** | `bart`、`glenn` ✅ 通過，**可以畫其餘的人**，三燈港、雷痕崖優先，見 [`npc-list.md`](npc-list.md)。立繪、立牌與插圖都以它為準 | `assets/ref/npc-*.webp` | 1 |
+| **C6 人物立繪** | 第一優先五位、12 張 ✅ 已收下。**還有 13 位、28 張，見 [`portrait-list.md`](portrait-list.md)**，等 C10 設定圖通過再畫；另重畫一張不含東方元素的石磨鎮封面 | `assets/portraits/**`、`assets/scenes/**` | 2 |
+| ~~C7 戰鬥背景~~ | ✅ 12 張已收下並接進遊戲。其餘等後面章節的劇本；`crossroads-inn` 改為**初春雨夜**，請把落葉與秋色改掉 | `assets/battle/*.webp` | 3 |
+| **C8 劇情插圖** | 5 張 ✅ 已收下。**照這個畫風往下畫**，已經有檔案的就跳過，見 [`scene-list.md`](scene-list.md)。這一包最能提升整部作品的質感 | `assets/scenes/**` | 1 |
+| **C9 裝備與物品（長期）** | `g3-1` 文字與圖、`g3-2` 文字 ✅ 通過。接著補 `g3-2` 的圖，再往下做，一次最多同時交四包。見 [`item-plan.md`](item-plan.md) | `src/content/goods/**`、`assets/items/**`、`src/ui/art-list.ts`（自動產生） | 1 |
+| **C11 龍的外觀** | `flame` ✅ 通過並接進遊戲，**可以畫其餘四種**，規則見 [`elements.md`](elements.md)；雙氣息十種等青年龍的內容接近時再畫 | `assets/battle/looks/**`、`src/ui/battle-art.ts`、`src/ui/world/BattleScene.ts` | 2 |
+| **C12 大地圖圖章（新）** | 山、樹、城堡、五座塔、各地標共 49 張透明圖章，放進資料夾就會自動換上。先交 `castle`、`millstone`、`mountain-1`、`oak-1`。見 [`map-art-list.md`](map-art-list.md) A 節 | `assets/maps/stamps/**` | 1 |
+| **C13 地圖圖示與會動的東西（新）** | 圖示 18 張、小船與海鷗等 13 張。圖示請一次畫完整套。見 [`map-art-list.md`](map-art-list.md) B 節 | `assets/icons/**`、`assets/maps/life/**` | 1 |
 
 `assets/MANIFEST.md` 每包都會用到：各自在自己分支加在檔尾，衝突由 Claude 處理。
 
@@ -76,3 +79,11 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 **47 張可以開畫，逐張的畫面、出場人物與規格見 [`scene-list.md`](scene-list.md) 第 2 節。**
 人物先照 [`npc-list.md`](npc-list.md) 定設定圖，再畫有配角的插圖。先交 `ch-g5-silent-granary--t01`（沒有配角）確認方向。
+
+## C11 龍的外觀
+
+- 造型照 `assets/ref/dragon-subject-lineages.webp`，體型、腳底與姿勢照現有少年龍三張（`assets/battle/actors/juvenile-*.webp`），只換鱗色、角與翼，動作與裝備掛點才能共用。
+- 檔名 `assets/battle/looks/<外觀>-<姿勢>.webp`，姿勢 `idle`、`breath`、`hurt`；規格同戰鬥主角。
+- 緋紅披巾要保留。不要畫吐出來的火或冰，由程式加。
+- 進戰鬥時依 `save.dragon.look` 換圖，沒有圖就用銀白本色；`BattleInit` 需要多傳一個外觀欄位。
+

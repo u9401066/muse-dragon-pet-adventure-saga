@@ -26,6 +26,7 @@
     "test:smoke": "bun test ./tests/engine.smoke.ts ./tests/save.smoke.ts ./tests/content.smoke.ts ./tests/zone.smoke.ts ./tests/duel.smoke.ts ./tests/quest.smoke.ts",
     "typecheck": "tsc --noEmit",
     "content": "bun run scripts/list-content.ts",
+    "volume": "bun run scripts/volume.ts",
     "voice": "bun run scripts/list-voice.ts",
     "demo": "bun run scripts/build-demo.ts"
   },

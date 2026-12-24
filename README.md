@@ -8,14 +8,15 @@
 
 ## 雙成長線（核心設計）
 
-- **小孩課業 → 幼龍成長（主線）**：各學科答題熟練度決定幼龍進化、龍息強度與火焰／星辰／守護分支。學科 gamify 是遊戲主軸。
+- **小孩課業 → 幼龍成長（主線）**：各學科答題熟練度決定幼龍進化、龍息強度與五種氣息（火、木、冰、風、土）。學科 gamify 是遊戲主軸。
 - **主人工作 → 希爾薇成長（加成）**：email 處理、議事廳決議、任務完成換騎士 XP（每日封頂 60），戰鬥時斬擊更強、格擋更穩，但不能替代答題或推進化。
-- 兩條線在**雙人戰鬥**會合：答對希爾薇揮劍、火花滿幼龍放龍息、連對觸發連攜「緋紅龍焰斬」，答錯希爾薇舉盾格擋並顯示解析。
+- 兩條線在**雙人戰鬥**會合：答對希爾薇揮劍、火花滿幼龍放龍息、連對觸發連攜「緋紅龍息斬」，答錯希爾薇舉盾格擋並顯示解析。
 
 ## 玩法核心
 
 - **電子雞養成**：飽食／精力／心情／親密度，餵食、陪玩、訓練、睡覺；需求衰減有下限保護，不會餓死（兒童友善）
-- **進化樹**：龍蛋 → 幼龍 → 少年龍 → 青年龍（火焰／星辰／守護三系）→ 成年龍 → 古龍
+- **五種氣息**：每種失名者各缺一種氣息，幼龍補上那一口牠就醒來；練熟的氣息會解鎖龍的外觀，只供收藏、不影響強弱（[docs/elements.md](docs/elements.md)）
+- **進化樹**：龍蛋 → 幼龍 → 少年龍 → 青年龍→ 成年龍 → 古龍
 - **地圖探索本體**：虛擬搖桿開放探索、明雷遇敵進全屏戰鬥、回城或失敗回龍巢結算狀態；道路全開，3–7 年級每個年級四章，分散在五個地區（見 docs/chapters.md）；優先做深 3、5 年級
 - **學科 RPG**：國語、數學、英語、自然、社會、藝術、健康體育、綜合八科，題目分年級與難度、附解析、對齊十二年國教領綱
 - **城堡漫遊**：幼龍在城堡九房自由移動，主人得自己去找牠
@@ -49,7 +50,13 @@
 - [docs/small-map.md](docs/small-map.md) — 小地圖設計：怎麼讓城鎮有 RPG 感
 - [docs/items.md](docs/items.md) — 物品、裝備與商店規則
 - [docs/world-map.md](docs/world-map.md) — 大地圖設計與王國全圖
+- [docs/packs.md](docs/packs.md)：分包下載，走到哪一區才下載哪一區
+- [docs/play-ideas.md](docs/play-ideas.md)：玩法提案，以及挑戰失敗之後怎麼辦
+- [docs/taiwan.md](docs/taiwan.md)：台灣的特有種、地名與山海怎麼放進故事
+- [docs/volume-plan.md](docs/volume-plan.md)：份量計畫，要多少任務才有預期的遊戲時間
 - [docs/story-plan.md](docs/story-plan.md) — **主線與支線總規劃**（五個年級、三條支線，含全劇祕密）
+- [docs/quest-list.md](docs/quest-list.md) — **任務總表**：主線、支線、夥伴與龍、雁歸驛，含狀態、玩法與均衡表（含全劇祕密）
+- [docs/chapter-beats.md](docs/chapter-beats.md) — **分幕大綱**：還沒寫的十四章、六年級的對證與伏筆總表（含全劇祕密）
 - [docs/east-letters.md](docs/east-letters.md) — 雁歸驛：東方書信、古典詩文與國語題
 - [docs/story-format.md](docs/story-format.md) — 主線、支線、地圖的劇本格式
 - [docs/reading.md](docs/reading.md) — **書庫：閱讀測驗的產出準則與流程**
@@ -64,6 +71,7 @@
 - [docs/muse-tasks.md](docs/muse-tasks.md) — 給 Muse 的任務單：把養成接進 space
 - [docs/shop.md](docs/shop.md) — 商店與商品（商品由 Codex 負責）
 - [docs/production-list.md](docs/production-list.md) — **製作總表：怪物、塔主、場景、人物**（分七批）
+- [docs/map-art-list.md](docs/map-art-list.md) — **地圖美術清單：大地圖圖章、圖示、小地圖補件**
 - [docs/codex-tasks.md](docs/codex-tasks.md) — 給 Codex 的平行工作包
 - [docs/english-voice.md](docs/english-voice.md) — 英文配音與聽寫
 - [docs/voice-casting.md](docs/voice-casting.md) — 配音定版（Muse 產音檔）

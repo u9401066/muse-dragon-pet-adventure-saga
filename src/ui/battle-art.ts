@@ -1,4 +1,7 @@
 /** 喚名戰的圖片登記。主角、對手與背景缺圖時沿用墨線小人。 */
+import halfThunderbird_blank from '../../assets/foes/half-thunderbird-blank.webp';
+import halfThunderbird_charge from '../../assets/foes/half-thunderbird-charge.webp';
+import halfThunderbird_restored from '../../assets/foes/half-thunderbird-restored.webp';
 import juvenileHurt from '../../assets/battle/actors/juvenile-hurt.webp';
 import juvenileBreath from '../../assets/battle/actors/juvenile-breath.webp';
 import dragonHurt from '../../assets/battle/actors/dragon-hurt.webp';
@@ -19,12 +22,18 @@ import gateGargoyle_restored from '../../assets/foes/gate-gargoyle-restored.webp
 import strawGuard_blank from '../../assets/foes/straw-guard-blank.webp';
 import strawGuard_charge from '../../assets/foes/straw-guard-charge.webp';
 import strawGuard_restored from '../../assets/foes/straw-guard-restored.webp';
+import cairnHound_blank from '../../assets/foes/cairn-hound-blank.webp';
+import cairnHound_charge from '../../assets/foes/cairn-hound-charge.webp';
+import cairnHound_restored from '../../assets/foes/cairn-hound-restored.webp';
 import grainMeasure_blank from '../../assets/foes/grain-measure-blank.webp';
 import grainMeasure_charge from '../../assets/foes/grain-measure-charge.webp';
 import grainMeasure_restored from '../../assets/foes/grain-measure-restored.webp';
 import loosePage_blank from '../../assets/foes/loose-page-blank.webp';
 import loosePage_charge from '../../assets/foes/loose-page-charge.webp';
 import loosePage_restored from '../../assets/foes/loose-page-restored.webp';
+import netCrab_blank from '../../assets/foes/net-crab-blank.webp';
+import netCrab_charge from '../../assets/foes/net-crab-charge.webp';
+import netCrab_restored from '../../assets/foes/net-crab-restored.webp';
 import fogBell_blank from '../../assets/foes/fog-bell-blank.webp';
 import fogBell_charge from '../../assets/foes/fog-bell-charge.webp';
 import fogBell_restored from '../../assets/foes/fog-bell-restored.webp';
@@ -60,7 +69,7 @@ import type { Perks } from '../engine/gear.ts';
 import { itemFileSchema, type Gear } from '../content/schema.ts';
 import gearFile from '../content/gear.json';
 import { type DragonStage, type SaveData, type Slot } from '../save/types.ts';
-import { BACKDROP } from './art-list.ts';
+import { BACKDROP, LOOK } from './art-list.ts';
 import dragonIdle from '../../assets/battle/actors/dragon-idle.webp';
 import juvenileIdle from '../../assets/battle/actors/juvenile-idle.webp';
 import sylvieIdle from '../../assets/battle/actors/sylvie-idle.webp';
@@ -76,14 +85,34 @@ export const ACTOR_ART: Record<string, { perMeter: number; foot: readonly [numbe
 /** 目前有圖的龍階段；青年龍以上先沿用少年龍 */
 export const dragonActor = (stage: DragonStage): 'dragon' | 'juvenile' => (stage === 'egg' || stage === 'hatchling' ? 'dragon' : 'juvenile');
 
+/** 三個姿勢共用一個外觀。載入不全時整套退回銀白，避免換動作時忽然變色。 */
+export function lookTextures(stage: DragonStage, look?: string): [string, string][] {
+  if (!look || look === 'silver' || dragonActor(stage) !== 'juvenile') return [];
+  const entries: [string, string][] = [];
+  for (const pose of ['idle', 'breath', 'hurt']) {
+    const url = LOOK[look + '-' + pose];
+    if (!url) return [];
+    entries.push(['actor-juvenile-' + look + '-' + pose, url]);
+  }
+  return entries;
+}
+
+export function juvenileArt(stage: DragonStage, look: string | undefined, loaded: (key: string) => boolean): string {
+  const entries = lookTextures(stage, look);
+  return entries.length && entries.every(([key]) => loaded(key)) ? 'actor-juvenile-' + look : 'actor-juvenile';
+}
+
 /** 對手姿勢：blank 失名、charge 蓄力、restored 復原 */
 export const FOES: Record<string, { blank: string; charge: string; restored: string }> = {
+  'half-thunderbird': { blank: halfThunderbird_blank, charge: halfThunderbird_charge, restored: halfThunderbird_restored },
   'stone-ox': { blank: stoneOx_blank, charge: stoneOx_charge, restored: stoneOx_restored },
   'parchment-wyvern': { blank: parchmentWyvern_blank, charge: parchmentWyvern_charge, restored: parchmentWyvern_restored },
   'gate-gargoyle': { blank: gateGargoyle_blank, charge: gateGargoyle_charge, restored: gateGargoyle_restored },
   'straw-guard': { blank: strawGuard_blank, charge: strawGuard_charge, restored: strawGuard_restored },
+  'cairn-hound': { blank: cairnHound_blank, charge: cairnHound_charge, restored: cairnHound_restored },
   'grain-measure': { blank: grainMeasure_blank, charge: grainMeasure_charge, restored: grainMeasure_restored },
   'loose-page': { blank: loosePage_blank, charge: loosePage_charge, restored: loosePage_restored },
+  'net-crab': { blank: netCrab_blank, charge: netCrab_charge, restored: netCrab_restored },
   'fog-bell': { blank: fogBell_blank, charge: fogBell_charge, restored: fogBell_restored },
   'chest-mimic': { blank: chestMimic_blank, charge: chestMimic_charge, restored: chestMimic_restored },
   'old-treant': { blank: oldTreant_blank, charge: oldTreant_charge, restored: oldTreant_restored },
@@ -141,8 +170,8 @@ function knight(x: number, y: number, tx: number, ty: number, cx: number, cy: nu
 }
 function neck(x: number, y: number, angle: number) {
   return {
-    cape: { x, y, width: 344, angle, originX: .80, originY: .22 },
-    scarf: { x: x - 16, y: y - 24, width: 292, angle, originX: .69, originY: .35 },
+    cape: { x, y, width: 344, angle, originX: .746, originY: .173 },
+    scarf: { x: x - 16, y: y - 24, width: 292, angle, originX: .64, originY: .32 },
     bell: { x: x + 21, y: y + 25, width: 155, angle: 0, originX: .5, originY: .12 },
   };
 }
@@ -161,9 +190,13 @@ const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
 };
 export function mountOf(texture: string, item: Worn): Mount | undefined {
   const slot = item.id === 'guard-scarf' ? 'scarf' : item.slot;
-  const mount = mounts[texture.replace(/^actor-/, '')]?.[slot];
+  const mount = mounts[texture.replace(/^actor-/, '').replace(/^juvenile-[a-z]+-/, 'juvenile-')]?.[slot];
   if (!mount || slot !== 'weapon') return mount;
   // 商品圖上劍身朝右上方，旋轉後讓劍鍔到劍尖對準底圖。
-  const mill = item.id === 'mill-blade';
-  return { ...mount, originX: mill ? .36 : .345, originY: .67, angle: mount.angle + .835, width: mount.width * 1.28 };
+  const [gx, gy, tx, ty] = item.id === 'mill-blade' ? [151, 363, 470, 32] : [145, 361, 476, 32];
+  const dx = tx - gx, dy = ty - gy;
+  return {
+    ...mount, originX: gx / 512, originY: gy / 512,
+    angle: mount.angle - Math.atan2(dy, dx), width: mount.width * 512 / Math.hypot(dx, dy),
+  };
 }

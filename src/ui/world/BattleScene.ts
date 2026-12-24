@@ -1,13 +1,14 @@
 /** 等身戰鬥演出（docs/battle.md）：左右對戰、同一條地面線、依公尺縮放。勝負由 src/engine/duel.ts 決定 */
 import Phaser from 'phaser';
 import type { Foe } from '../../content/schema.ts';
+import { BREATH, breathOf, type Breath } from '../../engine/breath.ts';
 import type { Intent } from '../../engine/duel.ts';
 import type { DragonStage } from '../../save/types.ts';
 import { loadImage } from './figures.ts';
-import { ACTOR_ART, HEIGHT, dragonActor, mountOf, type Worn } from '../battle-art.ts';
+import { ACTOR_ART, HEIGHT, dragonActor, juvenileArt, mountOf, type Worn } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
 
-export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage }
+export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; look?: string; /** 龍息旺度 0–5 */ vigor: number }
 
 type Hero = keyof typeof HEIGHT;
 interface Actor { img: Phaser.GameObjects.Image; x: number; y: number; scale: number; tall: number; art: string }
@@ -114,7 +115,9 @@ export class BattleScene extends Phaser.Scene {
 
   /** 主角圖檔的畫布與腳底位置固定（docs/art-tasks.md），換動作不會跳動 */
   private hero(who: Hero, x: number, y: number): Actor {
-    const spec = ACTOR_ART[who]!, art = `actor-${who}`, drawn = this.textures.exists(`${art}-idle`);
+    const spec = ACTOR_ART[who]!;
+    const art = who === 'juvenile' ? juvenileArt(this.d.stage, this.d.look, key => this.textures.exists(key)) : 'actor-' + who;
+    const drawn = this.textures.exists(`${art}-idle`);
     const img = this.add.image(x, y, drawn ? `${art}-idle` : who === 'sylvie' ? who : 'dragon');
     if (drawn) img.setOrigin(spec.foot[0] / img.width, spec.foot[1] / img.height);
     else img.setOrigin(0.5, 0.94).setFlipX(who !== 'sylvie');
@@ -189,50 +192,114 @@ export class BattleScene extends Phaser.Scene {
       this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), '#8f2d1b');
     });
   }
-  private flames(n: number): void {
+  /** 每種氣息只畫一枚可重用的筆觸。內芯與邊緣取自養成頁的同一組色票。 */
+  private mote(b: Breath): string {
+    const key = 'breath-' + b;
+    if (this.textures.exists(key)) return key;
+    const [light, bright, body, edge] = BREATH[b].glow;
+    this.textures.addCanvas(key, canvas(84, 48, 2, ({ g }) => {
+      const wash = g.createLinearGradient(38, 5, 46, 42);
+      [edge, body, bright, light, body, edge].forEach((c, i) => wash.addColorStop(i / 5, c));
+      g.shadowColor = bright; g.shadowBlur = 7;
+      const paint = (d: string, fill: string | CanvasGradient = wash) => {
+        g.fillStyle = fill;
+        g.fill(new Path2D(d));
+      };
+      switch (b) {
+        case 'ice':
+          paint('M3 24 L38 11 L80 23 L43 38 Z');
+          paint('M3 24 L38 11 L80 23 L42 21 Z', light);
+          paint('M42 21 L80 23 L43 38 Z', body);
+          paint('M42 21 L43 38 L37 24 Z', bright);
+          break;
+        case 'wood':
+          paint('M6 39 Q19 2 76 9 Q59 49 6 39');
+          paint('M6 39 Q36 16 76 9 Q37 28 6 39', light);
+          paint('M34 26 L56 27 L38 29 M24 31 L36 16 L29 31', bright);
+          break;
+        case 'earth':
+          paint('M15 26 L25 8 L55 4 L69 21 L59 39 L31 43 Z');
+          paint('M15 26 L25 8 L55 4 L42 19 Z', bright);
+          paint('M42 19 L55 4 L69 21 L59 39 Z', body);
+          paint('M15 26 L42 19 L59 39 L31 43 Z', edge);
+          paint('M22 19 L25 8 L55 4 L30 12 Z', light);
+          break;
+        case 'wind':
+          paint('M2 32 C26 32 38 2 66 7 C85 12 75 39 60 26 C78 32 72 7 54 17 Q23 37 2 32');
+          paint('M9 41 Q30 38 54 21 Q37 40 9 41', light);
+          break;
+        case 'fire':
+          paint('M2 25 Q21 28 9 8 Q28 22 39 12 Q55 2 77 22 Q64 21 65 28 Q54 44 26 33 Z');
+          paint('M12 28 Q31 30 23 19 Q43 25 47 19 Q57 15 68 24 Q47 36 12 28', light);
+          break;
+      }
+    }));
+    return key;
+  }
+
+  /** 先自龍口射出，再在對手身前散開。旺度增加密度，不延後命中或下一題。 */
+  private exhale(combo = false): void {
     if (this.d.still) return;
-    // 火舌沿龍口到對手的方向伸展，尖端淡出，讓角色與銘文仍看得清楚。
-    const flame = 'battle-flame';
-    if (!this.textures.exists(flame)) this.textures.addCanvas(flame, canvas(80, 32, 2, ({ g }) => {
-      const grad = g.createLinearGradient(0, 16, 80, 16);
-      grad.addColorStop(0, '#fff9ca'); grad.addColorStop(.35, '#ffcf52');
-      grad.addColorStop(.74, '#ee5b22'); grad.addColorStop(1, '#bc352100');
-      g.fillStyle = grad;
-      g.beginPath(); g.moveTo(0, 16);
-      g.bezierCurveTo(26, 13, 44, -6, 79, 6);
-      g.quadraticCurveTo(62, 6, 53, 14);
-      g.quadraticCurveTo(67, 11, 80, 21);
-      g.bezierCurveTo(52, 18, 55, 32, 0, 16); g.fill();
-    }, 1));
-    const img = this.dragon.img, y1 = this.mid(this.foe);
-    const [mouthX, mouthY]: [number, number] = img.texture.key.includes('juvenile') ? [974, 505] : [898, 552];
-    for (let i = 0; i < n; i++) this.time.delayedCall(i * 16, () => {
-      const x0 = img.x + (mouthX - img.displayOriginX) * img.scaleX;
-      const y0 = img.y + (mouthY - img.displayOriginY) * img.scaleY;
-      const x = this.foe.x + Phaser.Math.Between(-14, 14), y = y1 + Phaser.Math.Between(-28, 28);
-      const c = this.add.image(x0, y0, flame).setOrigin(0, .5).setDepth(6).setRotation(Math.atan2(y - y0, x - x0));
-      c.setScale(.18, .11).setFlipY(i % 2 === 0);
-      this.tweens.add({ targets: c, x, y, scaleX: .52, scaleY: .8, alpha: 0, duration: 410, onComplete: () => c.destroy() });
+    const b = breathOf(this.d.foe.kind), key = this.mote(b);
+    const img = this.dragon.img, large = this.dragon.art.startsWith('actor-juvenile');
+    const count = (combo ? 15 : 10) + 2 * this.d.vigor;
+    const endX = this.foe.x, endY = this.mid(this.foe);
+    const scale = this.m / 320 * (combo ? 1.2 : 1);
+    for (let i = 0; i < count; i++) this.time.delayedCall(i * (combo ? 540 : 340) / count, () => {
+      const x = img.x + ((large ? 974 : 898) - img.displayOriginX) * img.scaleX;
+      const y = img.y + ((large ? 505 : 552) - img.displayOriginY) * img.scaleY;
+      const dx = endX - x, dy = endY - y;
+      const lane = Math.sin(i * 2.4), angle = Math.atan2(dy, dx);
+      const p = this.add.image(x, y, key).setDepth(6).setScale(.04).setRotation(angle);
+      const flight = { t: 0 };
+      this.tweens.add({ targets: flight, t: 1, duration: 380, onUpdate: () => {
+        const t = flight.t, arc = Math.sin(t * Math.PI);
+        let lift = 0, spin = 0, size = 1;
+        switch (b) {
+          case 'fire': lift = .19 * lane * t - .08 * t * t; size = 1.4; break;
+          case 'ice': lift = .25 * lane * t; spin = lane * .18; break;
+          case 'wood': lift = .29 * Math.sin(6 * t + i) * arc; spin = lane * 4 * t; size = .76; break;
+          case 'wind': lift = .34 * Math.sin(7 * t + i % 2 * Math.PI) * arc; spin = .55 * Math.cos(t * 7 + i % 2 * Math.PI); size = 1.4; break;
+          case 'earth': lift = -(.36 + lane * .18) * arc; spin = lane * t * 6; size = .72; break;
+        }
+        p.setPosition(x + dx * t, y + dy * t + lift * this.m).setRotation(angle + spin);
+        p.setScale(scale * size * (.22 + .83 * arc)).setAlpha(Math.min(1, (1 - t) * 5));
+      }, onComplete: () => p.destroy() });
+    });
+    // 冰晶直裂、火星上升、木葉翻落、風捲成環、石屑回到地面。
+    this.time.delayedCall(375, () => {
+      for (let i = 0; i < 10; i++) {
+        const a = i * Math.PI / 5, r = this.m * (.4 + i % 3 * .14);
+        const p = this.add.image(endX, endY, key).setDepth(7).setScale(scale * .48);
+        const hit = { t: 0 };
+        this.tweens.add({ targets: hit, t: 1, duration: 410, onUpdate: () => {
+          const t = hit.t, angle = a + (b === 'wind' ? 3 * t : 0);
+          const dy = b === 'earth' ? t * t : b === 'fire' ? -t : b === 'wood' ? .45 * t * t : 0;
+          const d = r * t * (2 - t);
+          p.setPosition(endX + Math.cos(angle) * d, endY + Math.sin(angle) * d + dy * this.m);
+          p.setRotation(angle + (b === 'ice' ? 0 : b === 'wind' ? Math.PI / 2 : t * 3)).setAlpha(1 - t * t);
+        }, onComplete: () => p.destroy() });
+      }
     });
   }
   breath(damage: number): void {
     this.pose(this.dragon, 'breath', 760, 'idle');
     this.dash(this.dragon, 10, 420);
-    this.flames(30);
-    this.time.delayedCall(380, () => { this.hurt(this.foe, 1); this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), '#c4561f', 38); });
+    this.exhale();
+    this.time.delayedCall(380, () => { this.hurt(this.foe, 1); this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), BREATH[breathOf(this.d.foe.kind)].color, 38); });
   }
-  /** 緋紅龍焰斬：變暗、龍焰、三連斬 */
+  /** 緋紅龍息斬：變暗、屬性吐息、三連斬 */
   combo(damage: number): void {
     if (this.d.still) {
       this.pose(this.dragon, 'breath', 600, 'idle');
       this.pose(this.sylvie, 'attack', 600, 'idle');
-      this.label(this.w / 2, this.h * .56, '緋紅龍焰斬 ' + damage, '#8f2d1b', 28);
+      this.label(this.w / 2, this.h * .56, '緋紅龍息斬 ' + damage, '#8f2d1b', 28);
       return;
     }
     const dim = this.add.rectangle(-20, -20, this.w + 40, this.h + 40, 0x1c0d08, 0.62).setOrigin(0).setDepth(1.5);
-    this.label(this.w / 2, this.h * 0.42, '緋紅龍焰斬', '#8f2d1b', 34);
+    this.label(this.w / 2, this.h * 0.42, '緋紅龍息斬', '#8f2d1b', 34);
     this.pose(this.dragon, 'breath', 1000, 'idle'); this.pose(this.sylvie, 'windup', 520, 'idle');
-    this.flames(44);
+    this.exhale(true);
     this.time.delayedCall(420, () => this.dash(this.sylvie, this.w * .21, 420));
     for (let i = 0; i < 3; i++) this.time.delayedCall(560 + i * 150, () => {
       this.pose(this.sylvie, i === 1 ? 'guard' : 'attack', 320, 'idle');
