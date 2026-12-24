@@ -284,3 +284,7 @@
 | `items/item-sill-tapping-spoon.webp` | 窗邊的木匙 | 256×256 WebP，透明背景 | 6062 | `94ebcd8a779e85632cdc19ee4dc1e83e3485c2e1d9ebc1a12017931a6ab9f83a` | ImageGen、ImageMagick，石磨鎮物品圖示，木柄邊緣磨出小溝的湯匙 |
 | `scenes/ch-g3-harbor-bowl--k01.webp` | 章回轉折・解開繩結與發現帳本 | 1080x720 WebP | 210836 | `63afdefef0eb074092e1f87234b4ca83b984e7c86c3f7a527cbe8905e605134a` | ImageGen 依核可的章回風格繪製，ImageMagick 轉檔 |
 | `scenes/ch-g5-silent-granary--n01.webp` | 章回轉折・解開繩結與發現帳本 | 1080x720 WebP | 214222 | `43dfff873bf20440e22cf16b9ef2f6051050c4a1bbf8909b51c2d9e5bc54fe87` | ImageGen 依核可的章回風格繪製，ImageMagick 轉檔 |
+| `battle/chime-watch.webp` | 風鈴哨塔戰鬥背景 | 1600×900 WebP | 318904 | `ba845121d6d89fa3c982a12432e698c3f6f7508594c4b3121adf83918ec147c8` | ImageGen、ImageMagick，雲海上的石造塔頂，十二組銅管風鈴靜垂，左端繫布條，下方三分之一留作平地 |
+| `battle/east-post.webp` | 東境哨站戰鬥背景 | 1600×900 WebP | 291544 | `7b8a0c92849f42f326466998559e23f7f76510bd089143f5fb15b49257b6fdfa` | ImageGen、ImageMagick，晨霧中的營地，烽火台旁有拒馬，空旗座立在瞭望台前，下方三分之一留作平地 |
+| `battle/turnback-reef.webp` | 回頭礁戰鬥背景 | 1600×900 WebP | 306236 | `808909df595b1f3c939118451ac5ecd05fc6879995a920bd1ffb82444b309ff0` | ImageGen、ImageMagick，退潮的濕亮礁岸，沉船僅餘半截，桅杆繫著褪色紅緞帶，下方三分之一留作平地 |
+| `battle/east-bridge.webp` | 東橋遺址戰鬥背景 | 1600×900 WebP | 318832 | `e031938026220c2e83862ebde42a6ab8a659939c46f76f855930bdbb2cd17a27` | ImageGen、ImageMagick，乾河床旁立著舊界碑，夕陽照過石拱橋斷處，下方三分之一留作平地 |
