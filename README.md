@@ -48,6 +48,7 @@
 - [docs/items.md](docs/items.md) — 物品、裝備與商店規則
 - [docs/world-map.md](docs/world-map.md) — 大地圖設計與王國全圖
 - [docs/story-plan.md](docs/story-plan.md) — **主線與支線總規劃**（五個年級、三條支線，含全劇祕密）
+- [docs/east-letters.md](docs/east-letters.md) — 雁歸驛：東方書信、古典詩文與國語題
 - [docs/reading.md](docs/reading.md) — **書庫：閱讀測驗的產出準則與流程**
 - [docs/chapters.md](docs/chapters.md) — 章節規劃（每年級四章，含劇情祕密）
 - [docs/battle.md](docs/battle.md) — 喚名戰設計與接手說明（Codex 負責）
