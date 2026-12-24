@@ -302,3 +302,7 @@
 | `ref/npc-ike.webp` | 雷痕崖人物設定圖 · 艾克 | 1600×1000 WebP，羊皮紙色底 | 161236 | `b1c1fbc634f2d0b13cf36f16e1f4491afd260c57854e6e5a8680da3688ed2370` | ImageGen、ImageMagick 與專案共用設定圖版面，55 歲，1.70 公尺，寬鼻、刮淨鬍鬚，褐外套、低帽簷與留有茶印的半張紙條，以希爾薇 1.60 公尺剪影對照 |
 | `ref/npc-cairn-man.webp` | 雷痕崖人物設定圖 · 阿石（洛伊） | 1600×1000 WebP，羊皮紙色底 | 152820 | `f55b523baaa2dd1e0f51caa05491699730c78d4444a22b8db6e37632452b2e7d` | ImageGen、ImageMagick 與專案共用設定圖版面，35 歲，1.73 公尺，栗色長髮、薄灰衫、扁石與三結羊毛鞋墊，以希爾薇 1.60 公尺剪影對照 |
 | `ref/npc-salt-peddler.webp` | 雷痕崖人物設定圖 · 鹽販 | 1600×1000 WebP，羊皮紙色底 | 161882 | `733f630b4754abcb649b7afcf7ae6dae8b9e310ddfc36a1685bbfac09d097fd4` | ImageGen、ImageMagick 與專案共用設定圖版面，50 歲，1.70 公尺，紅臉、兩撮鬍子、寬邊帽、鹽漬外套、蠟布推車與驢子，以希爾薇 1.60 公尺剪影對照 |
+| `ref/npc-boy.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 116764 | `7d40b944d164bb98cbd92319f5d444dc5e1069db10f0182bbaed43f6441e28a4` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
+| `ref/npc-thomas.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 124032 | `2c40aed4a4c9251ea54953b490e85ca9305ece2847c1bf5a9990b1eb35ea81d3` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
+| `ref/npc-mira.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 113718 | `69bb67b22288da193a37a0bcc88bad1a7eb11b19823474b9c401d4a2688bfa5c` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
+| `ref/npc-rose.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 133610 | `53c055f6aa9ae61871e93f81b357f0ee52b70f873c23e028eef96ea5f3dbbdec` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
