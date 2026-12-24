@@ -291,3 +291,6 @@
 | `battle/tower-scales.webp` | 衡塔對證・演出試稿 | 1600x900 WebP | 286858 | `f9ca04f6a1a0e954f9cb8dc2f94324efac84cb452ee92381c3afc56dd0c4fa5f` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
 | `battle/masters/glenn-stand.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 110996 | `5ea902ea6dca5409b93387b5c818bd489ea7bc2e030166d7561647821aad9a27` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
 | `battle/masters/glenn-yield.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 108926 | `169087d0e4b8063e085e5f2d110df611e638e51e9a90e290528a71a62569ee80` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
+| `battle/looks/frost-idle.webp` | 霜晶少年龍待機 | 1200×1024 WebP，透明背景 | 178438 | `a6b6f76af2f4ca837889a3b88fd2b047ca5c49890f4863f6140f372f94d2029c` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，冰藍晶角與霜紋翼膜，緋紅披巾，腳底中心 (480, 992) |
+| `battle/looks/frost-breath.webp` | 霜晶少年龍吐息 | 1200×1024 WebP，透明背景 | 174816 | `03b1b62f51092a66de2cdeec6b6182f2fd2c3753bee8875139036db0511c7630` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，冰藍晶角與霜紋翼膜，緋紅披巾，腳底中心 (480, 992) |
+| `battle/looks/frost-hurt.webp` | 霜晶少年龍受擊 | 1200×1024 WebP，透明背景 | 129912 | `f5fae378d12d6af896bad494aacca1fe7dd74d38cc28109798fa62eed5b2dc0c` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，冰藍晶角與霜紋翼膜，緋紅披巾，腳底中心 (480, 992) |
