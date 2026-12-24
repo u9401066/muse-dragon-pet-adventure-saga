@@ -73,6 +73,9 @@
 | `battle/actors/dragon-hurt.webp` | 幼龍受擊 | 1200×1024 WebP，透明背景 | 53966 | `e95b5136a12018b90a61e04448a665f6d2dc5712238915b8bf9754c51a7f4f92` | ImageGen、ImageMagick，參照等身待機圖，幼龍受擊、向右、晨光自左上，腳底中心 (480, 992) |
 | `battle/actors/juvenile-breath.webp` | 少年龍吐息 | 1200×1024 WebP，透明背景 | 92586 | `4261a95f3093b9f531738dbed26160b7087ef27bc94ca3b74b6114d9964d69a5` | ImageGen、ImageMagick，參照等身待機圖，少年龍吐息、向右、晨光自左上，腳底中心 (480, 992) |
 | `battle/actors/juvenile-hurt.webp` | 少年龍受擊 | 1200×1024 WebP，透明背景 | 68818 | `1241b3417eaa96f335e8ed91cddb821841f491b2daf196a7fc889f14d0f48a19` | ImageGen、ImageMagick，參照等身待機圖，少年龍受擊、向右、晨光自左上，腳底中心 (480, 992) |
+| `battle/looks/flame-idle.webp` | 赤焰少年龍待機 | 1200×1024 WebP，透明背景 | 208026 | `584882863eee0b2cd8830676fce8e0d8d023fe92b7ea02d07b12706dfdd075b7` | ImageGen、ImageMagick，依本專案銀白少年龍待機姿勢繪製，赤紅鱗甲與金紋翼膜，保留緋紅披巾與腳底中心 (480, 992) |
+| `battle/looks/flame-breath.webp` | 赤焰少年龍吐息 | 1200×1024 WebP，透明背景 | 196034 | `91d2ea44a01fdbebf36dced151ba4b84cdee30e78bbf3c31b61178d214f0ee6e` | ImageGen、ImageMagick，依本專案銀白少年龍吐息姿勢繪製，赤紅鱗甲與金紋翼膜，保留緋紅披巾與腳底中心 (480, 992) |
+| `battle/looks/flame-hurt.webp` | 赤焰少年龍受擊 | 1200×1024 WebP，透明背景 | 145848 | `fca507ab0f27e00bfae246617c6f1347008cf0c4e6477f542c0441bbd5b7d1e8` | ImageGen、ImageMagick，依本專案銀白少年龍受擊姿勢繪製，赤紅鱗甲與金紋翼膜，保留緋紅披巾與腳底中心 (480, 992) |
 | `battle/gear/frost-blade.webp` | 霜紋劍刃 | 426×70 WebP，透明背景 | 8888 | `2b948f0082f6f262db69e94eed70c40ef61caa31147c0be13a00bb402ce5ad84` | ImageGen、ImageMagick，左上晨光、王國金邊、霜紋劍刃獨立穿戴圖層 |
 | `battle/gear/lion-shield.webp` | 獅徽盾 | 205×274 WebP，透明背景 | 20770 | `ad506ec3e26d18f7ad48454daf86cbc03e735a8270f2d2e7c9dba91ce5796f77` | ImageGen、ImageMagick，左上晨光、王國金邊、獅徽盾獨立穿戴圖層 |
 | `battle/gear/jade-pin.webp` | 翠玉胸針 | 261×274 WebP，透明背景 | 21168 | `17cec78fa8b2d0289470488e1544865165800b067b1ac709816fe26d551bdb64` | ImageGen、ImageMagick，左上晨光、王國金邊、翠玉胸針獨立穿戴圖層 |

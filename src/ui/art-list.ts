@@ -55,6 +55,9 @@ import backdrop1 from '../../assets/battle/silent-granary.webp';
 import backdrop2 from '../../assets/battle/three-lamps-harbor.webp';
 import backdrop3 from '../../assets/battle/thunder-cliff.webp';
 import scene0 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
+import look0 from '../../assets/battle/looks/flame-breath.webp';
+import look1 from '../../assets/battle/looks/flame-hurt.webp';
+import look2 from '../../assets/battle/looks/flame-idle.webp';
 export const ITEM: Readonly<Record<string, string>> = {
   'blue-quill': item0,
   'door-shield': item1,
@@ -120,4 +123,7 @@ export const SCENE: Readonly<Record<string, string>> = {
   'ch-g5-silent-granary--t01': scene0,
 };
 export const LOOK: Readonly<Record<string, string>> = {
+  'flame-breath': look0,
+  'flame-hurt': look1,
+  'flame-idle': look2,
 };
