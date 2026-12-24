@@ -33,6 +33,11 @@ for (const file of readdirSync('src/content/maps').filter((f) => !f.startsWith('
       for (const id of wanted) expect(foes.map((f) => f.id)).toContain(id);
     });
 
+    test('地區名稱與大地圖一致', () => {
+      const k = kingdomSchema.parse(json('src/content/maps/kingdom.json'));
+      expect(k.regions.flatMap((r) => r.stops.map((s) => s.name))).toContain(zone.name);
+    });
+
     test('走不進牆裡', () => {
       let p = { x: (zone.spawn[0] + 0.5) * TILE, y: (zone.spawn[1] + 0.5) * TILE };
       for (let i = 0; i < 2000; i++) p = step(zone, p.x, p.y, 7, i % 2 ? 5 : -5);

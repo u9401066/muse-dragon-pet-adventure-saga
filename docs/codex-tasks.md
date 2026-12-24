@@ -8,11 +8,11 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 |---|---|---|---|
 | ~~C1 戰鬥主角動作~~ | ✅ 已收下並接進遊戲：希爾薇 4 動作、幼龍 3、少年龍 3 | — | 完成 |
 | **C2 失名者圖鑑（第二批）** | 第一批六隻 ✅ 已收下。接著畫新的六隻，見下表，每隻三張：`-blank`、`-charge`、`-restored` | `assets/foes/**` | 1 |
-| **C3 小地圖立牌** | 見下表，一批可以組出所有城鎮 | `assets/map/**` | 1 |
-| **C4 戰鬥手感與平衡** | 演出節奏、命中停頓、技能特效、五種對手行為差異、數值；`docs/battle.md` 接手說明 | `src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`tests/duel.smoke.ts` | 2 |
+| **C3 小地圖立牌** | 四張樣圖 ✅ 風格與比例都合格，**可以照這個畫法量產**，見下表 | `assets/map/**` | 1 |
+| **C4 戰鬥手感與平衡** | 演出、換裝、耐久調整 ✅ 已收下。接著讓十二隻對手各有一種不同的行為（見 `docs/bestiary.md` 的個性），並依試玩回饋調數值 | `src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/world/BattleScene.ts`、`tests/duel.smoke.ts` | 2 |
 | ~~C5 裝備與用品圖~~ | ✅ 12 件已收下並接進遊戲。只剩重畫 2 件，見 C5 小節 | `assets/items/**` | 3 |
 | **C6 人物立繪** | 葛蘭 3 表情、巴特、芬恩、蘿絲、米菈、小布各 1；重畫一張不含東方元素的石磨鎮封面 | `assets/portraits/**`、`assets/scenes/**` | 2 |
-| **C7 戰鬥背景** | 無聲穀窖（山腹石窖、燭光）、三燈港、雷痕崖、森林，1600×900 | `assets/battle/*.webp` | 3 |
+| **C7 戰鬥背景** | 無聲穀窖 ✅ 已接上，但**請改一版空的**：劇本裡它空了十六年，木格要全空、沒有麥堆與麥袋，只留一格角落有幾粒麥子、燭光少一半。之後畫三燈港、雷痕崖、森林，1600×900 | `assets/battle/*.webp` | 2 |
 | **C8 小說頁插圖** | 劇本新增的章回插圖，見下方「C8」。**這一包最能提升整部作品的質感** | `assets/scenes/**` | 1 |
 
 `assets/MANIFEST.md` 每包都會用到：各自在自己分支加在檔尾，衝突由 Claude 處理。
@@ -44,7 +44,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | `in-{hearth,bookshelf,desk,bed,table,ladder,sacks,door}.webp` | 室內 |
 | `ground-{grass,dirt,cobble,plank,snow,stone}.webp` | 512×512 **四邊可無縫拼接**的地面材質，低對比 |
 
-先交 `house-a`、`tree-oak`、`prop-well`、`ground-grass` 四張確認風格，再畫其他。
+四張樣圖已確認，其餘照同樣畫法。優先順序：主角三人 → 鎮民 → 建築 → 地面 → 物件與室內。
 
 ## C5 重畫兩件
 

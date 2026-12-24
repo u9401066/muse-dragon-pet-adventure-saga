@@ -1,9 +1,12 @@
 /** Smoke／edge：回合規則、抽題、打亂選項、測繪題 */
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { foeFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
+import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
 import { answer, canUse, cast, draw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
+import { ACTOR_ART, FOES, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
+import { NO_PERKS } from '../src/engine/gear.ts';
+import { FOE_ART } from '../src/ui/world/figures.ts';
 
 const json = (path: string): unknown => JSON.parse(readFileSync(path, 'utf-8'));
 const pool = questionFileSchema.parse(json('data/questions/math-grade3-hub.json')).questions;
@@ -76,5 +79,46 @@ test('smoke：每個地點、每個年級的測繪題都有四個不同選項與
       expect([stop.name, grade, new Set(q.choices).size]).toEqual([stop.name, grade, 4]);
       expect(q.explanation).toContain(q.choices[q.answer]!.replace(/ .*/, ''));
     }
+  }
+});
+
+test('smoke：每件裝備都有對應的姿勢，對手有蓄力和復名圖', () => {
+  const appearance = outfitFromPerks({ ...NO_PERKS, slash: .08, breath: .08, stars: 1 });
+  expect(appearance).toEqual({ weapon: 'mill-blade', cape: 'wool-cape' });
+  expect(wornItems({ shield: 'unknown', bell: 'wheat-knot' })).toEqual([]);
+  expect(wornItems({ ...appearance, bell: 'ship-bell' })).toHaveLength(3);
+  const gear = itemFileSchema.parse(json('src/content/gear.json')).items;
+  expect(wardrobe.map((item) => item.id)).toEqual(gear.map((item) => item.id));
+  for (const [actor, { poses }] of Object.entries(ACTOR_ART)) {
+    for (const pose of Object.keys(poses)) {
+      for (const item of wardrobe) {
+        const mount = mountOf(`actor-${actor}-${pose}`, item);
+        if ((actor === 'sylvie') === (item.slot === 'cape' || item.slot === 'bell')) {
+          expect(mount).toBeUndefined();
+          continue;
+        }
+        expect(mount?.x).toBeWithin(0, 1200);
+        expect(mount?.y).toBeWithin(0, 1024);
+        expect(mount?.width).toBeGreaterThan(0);
+      }
+    }
+  }
+  for (const { id } of foeFileSchema.parse(json('src/content/foes.json')).foes) {
+    // 正式圖還沒交件的對手，要有墨線圖頂替
+    if (!FOES[id]) { expect(FOE_ART[id]?.blank && FOE_ART[id]?.restored).toBeTruthy(); continue; }
+    expect(FOES[id].charge).toBeTruthy();
+    expect(FOES[id].restored).toBeTruthy();
+  }
+});
+
+test('edge：少年龍第三題放龍息，羊皮飛龍和帳頁仍有下一回合', () => {
+  const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
+  for (const foe of foes.filter((f) => f.kind === 'paper')) {
+    const perks = { ...NO_PERKS, slash: .15, breath: .15 };
+    let duel = newDuel(foe.hp, { stage: 'juvenile', mastery: 100, hunger: 100, sylvieLevel: 3, perks });
+    for (let i = 0; i < 3; i++) duel = answer(duel, true, { difficulty: 1 }, foe, .5).next;
+    const fire = cast(duel, 'breath');
+    expect(fire.dealt).toBe(69);
+    expect(fire.next.foeHp).toBeGreaterThan(0);
   }
 });

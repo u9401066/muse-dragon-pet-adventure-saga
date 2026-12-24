@@ -189,7 +189,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const wants = save && (save.dragon.needs.hunger < 30 || nextStage(save)?.ready);
   const perks = save && perksOf(save.equipment, itemById);
   boots.pace = perks?.pace ?? 0; boots.sight = perks?.sight ?? 0;
-  const teamFor = (id: string): Team => ({ perks: perks!, stage: save!.dragon.stage, hunger: save!.dragon.needs.hunger, sylvieLevel: save!.sylvie.level, mastery: save!.progress.subjects[KIND_SUBJECT[foeById(id).kind]].mastery });
+  const teamFor = (id: string): Team => ({ perks: perks!, equipment: save!.equipment, stage: save!.dragon.stage, hunger: save!.dragon.needs.hunger, sylvieLevel: save!.sylvie.level, mastery: save!.progress.subjects[KIND_SUBJECT[foeById(id).kind]].mastery });
   const carried = (use: string) => (save?.inventory ?? []).filter((i) => { const d = itemById(i.item); return i.count > 0 && d?.kind === 'tool' && d.use === use; });
   const missed = (save?.progress.wrongBook ?? []).flatMap((id) => { const q = lookup(id); return q ? [{ id, ...q }] : []; });
 

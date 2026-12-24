@@ -42,6 +42,7 @@
 ## 文件索引
 
 - [docs/playtest.md](docs/playtest.md) — 試玩版：怎麼執行、怎麼裝進 space
+- [docs/platform.md](docs/platform.md) — 平台與備用入口、大小控制
 - [docs/style.md](docs/style.md) — **風格準則：中古世紀奇幻文學**，劇本、怪物、美術都以此為準
 - [docs/small-map.md](docs/small-map.md) — 小地圖設計：怎麼讓城鎮有 RPG 感
 - [docs/items.md](docs/items.md) — 物品、裝備與商店規則

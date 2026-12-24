@@ -1,6 +1,6 @@
 /** 喚名（戰鬥）回合規則：純函式，畫面只負責演出。設計見 docs/battle.md，傷害公式見 battle.ts */
 import type { Foe, Question } from '../content/schema.ts';
-import type { DragonStage } from '../save/types.ts';
+import type { DragonStage, SaveData } from '../save/types.ts';
 import { NO_PERKS, type Perks } from './gear.ts';
 import { adjustDifficulty, breathDamage, comboDamage, slashDamage, type Difficulty } from './battle.ts';
 
@@ -13,7 +13,7 @@ export type Intent = 'attack' | 'charge' | 'heavy';
 type Rules = Pick<Foe, 'power' | 'period'>;
 
 /** 養成帶進戰鬥的實力；mastery 為這場對應學科的熟練度 */
-export interface Team { stage: DragonStage; mastery: number; hunger: number; sylvieLevel: number; /** 裝備加成（gear.ts） */ perks: Perks }
+export interface Team { stage: DragonStage; mastery: number; hunger: number; sylvieLevel: number; /** 裝備加成（gear.ts） */ perks: Perks; equipment?: SaveData['equipment'] }
 export const NEW_TEAM: Team = { stage: 'hatchling', mastery: 0, hunger: 100, sylvieLevel: 1, perks: NO_PERKS };
 
 export interface Duel {
