@@ -9,7 +9,7 @@ for (const f of ['gear.json', 'items.json', ...readdirSync('src/content/goods').
 }
 const names = new Map<string,string>([
   ['gate-lion','石獅'], ['paper-kite','紙鳶'], ['oak-1','闊葉樹叢'], ['mountain-1','主脊高峰'], ['castle','長明城'], ['millstone','石磨鎮'],
-  ['sylvie','希爾薇'], ['dragon','幼龍'], ['juvenile','少年龍'], ['flame','赤焰'], ['frost','霜晶'],
+  ['bram','小布'], ['sylvie','希爾薇'], ['dragon','幼龍'], ['juvenile','少年龍'], ['flame','赤焰'], ['frost','霜晶'],
   ['cloud','流雲'], ['branch','森枝'], ['rock','磐岩'], ['millstone-dawn','石磨鎮'],
 ]);
 for (const list of ['npc-list','monster-list']) {
