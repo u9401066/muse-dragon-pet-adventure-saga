@@ -4,11 +4,16 @@ import type { ZoneObject } from '../../content/schema.ts';
 export interface PlaceMark { name: string; at: readonly [number, number]; grade: number }
 export interface Travel { lat: number; lon: number; terrain: string; at: [number, number] }
 
+/** 腳下的材質，決定腳步聲 */
+export type Ground = 'grass' | 'stone' | 'wood';
+
 export interface LinkEvents {
   near: (o: ZoneObject | null) => void;
   place: (p: PlaceMark | null) => void;
   travel: (t: Travel) => void;
   fps: (fps: number) => void;
+  /** 踏出一步：每走約半格由場景發出一次，聲音由 App 播放 */
+  step: (ground: Ground) => void;
 }
 
 /** -1–1；搖桿與鍵盤都寫進這裡 */
@@ -18,7 +23,7 @@ export const hold = { on: false };
 /** 裝備對走路的加成，例如 0.15 為快 15% */
 export const boots = { pace: 0, sight: 0 };
 
-const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { near: new Set(), place: new Set(), travel: new Set(), fps: new Set() };
+const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { near: new Set(), place: new Set(), travel: new Set(), fps: new Set(), step: new Set() };
 
 export function on<K extends keyof LinkEvents>(key: K, fn: LinkEvents[K]): () => void {
   handlers[key].add(fn);

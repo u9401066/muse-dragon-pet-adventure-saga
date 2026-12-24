@@ -39,6 +39,7 @@ export type GameAction =
   | { type: 'roam'; room: RoomSlug; line: string }
   | { type: 'work'; source: string; events: WorkEvent[] }
   | { type: 'time'; mode: TimeMode }
+  | { type: 'sound'; on: boolean }
   | { type: 'tick' };
 
 export const SERVER_ONLY: readonly GameAction['type'][] = ['roam', 'work'];
@@ -273,6 +274,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       break;
     }
     case 'time': save.settings.time = action.mode; break;
+    case 'sound': save.settings.sound = action.on; break;
     case 'tick': break;
   }
 

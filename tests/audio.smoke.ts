@@ -1,0 +1,60 @@
+/** Smoke／edge：四首曲子的樂譜資料，以及沒有聲音裝置時不丟錯（docs/audio.md） */
+import { describe, expect, test } from 'bun:test';
+import { sound, SFX_NAMES } from '../src/ui/audio.ts';
+import { barsOf, compile, pitchOf, SCORES, songBeats, spread, type SongName, type Voice } from '../src/ui/audio-songs.ts';
+
+const RANGE: Record<Exclude<Voice, 'drum'>, [string, string]> = { lute: ['G2', 'A5'], harp: ['G2', 'C6'], flute: ['G4', 'C6'], organ: ['G2', 'E4'] };
+
+describe('smoke：曲子', () => {
+  for (const [name, song] of Object.entries(SCORES)) {
+    const notes = compile(song);
+    test(`${name}：每小節拍數正確、至少十六小節、有對比段落`, () => {
+      for (const [key, s] of Object.entries(song.sections)) {
+        const bars = s.chords.split(' ').length;
+        expect([key, bars]).toEqual([key, 8]);
+        for (const [voice, line] of s.lines) {
+          expect([key, voice, barsOf(line).length]).toEqual([key, voice, bars]);
+          barsOf(line).forEach((bar, i) => expect([key, voice, i + 1, bar.reduce((n, [, len]) => n + len, 0)]).toEqual([key, voice, i + 1, song.beats]));
+        }
+        for (const [voice, figure] of s.figures) expect(figure).toMatch(voice === 'drum' ? /^[xo.]+$/ : /^[0-5.]+$/);
+      }
+      expect(songBeats(song) / song.beats).toBeGreaterThanOrEqual(16);
+      expect(song.form.every((f) => song.sections[f])).toBe(true);
+      expect(new Set(song.form).size).toBeGreaterThanOrEqual(3);
+    });
+    test(`${name}：循環首尾相接，音都在調式與合理音域內`, () => {
+      expect(notes[0]!.at).toBe(0);
+      expect(Math.max(...notes.map((n) => n.at))).toBeLessThan(songBeats(song));
+      const tail = Math.max(...notes.filter((n) => n.voice !== 'drum').map((n) => n.at + n.len));
+      expect(tail).toBeLessThanOrEqual(songBeats(song) + song.beats / 2); // 尾音只會稍微疊到下一輪
+      const scale = song.mode.map((i) => (i + song.tonic) % 12);
+      for (const n of notes) {
+        if (n.voice === 'drum') continue;
+        const [low, high] = RANGE[n.voice];
+        expect({ ...n, ok: n.pitch >= pitchOf(low) && n.pitch <= pitchOf(high) && scale.includes(n.pitch % 12) }).toMatchObject({ ok: true });
+      }
+    });
+    test(`${name}：旋律落在和弦上，聲部之間沒有持續的半音相撞`, () => {
+      for (const [key, s] of Object.entries(song.sections)) for (const [voice, line] of s.lines) barsOf(line).forEach((bar, i) => {
+        const chord = spread(s.chords.split(' ')[i]!).map((p) => p % 12), first = bar[0]![0];
+        if (first !== 'r') expect([key, voice, i + 1, first, chord.includes(pitchOf(first) % 12)]).toEqual([key, voice, i + 1, first, true]);
+      });
+      const pitched = notes.filter((n) => n.voice !== 'drum');
+      const clash = pitched.flatMap((a, i) => pitched.slice(i + 1, i + 40).filter((b) => [1, 11].includes(Math.abs(a.pitch - b.pitch) % 12) && Math.min(a.at + a.len, b.at + b.len) - Math.max(a.at, b.at) >= 1).map((b) => [a, b]));
+      expect(clash).toEqual([]);
+    });
+  }
+});
+
+describe('edge：沒有聲音裝置', () => {
+  test('沒有 AudioContext 與 localStorage 時，全部安靜略過', () => {
+    expect(typeof AudioContext).toBe('undefined');
+    sound.unlock();
+    for (const n of SFX_NAMES) sound.play(n);
+    for (const n of [...Object.keys(SCORES) as SongName[], null]) sound.music(n);
+    sound.hush(true); sound.hush(false);
+    sound.enable(false); expect(sound.on).toBe(false);
+    sound.enable(true); sound.unlock();
+    expect([sound.on, sound.voices]).toEqual([true, 0]);
+  });
+});

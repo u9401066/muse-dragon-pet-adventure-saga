@@ -52,8 +52,8 @@
 - [docs/muse-tasks.md](docs/muse-tasks.md) — 給 Muse 的任務單：把養成接進 space
 - [docs/shop.md](docs/shop.md) — 商店與商品（商品由 Codex 負責）
 - [docs/codex-tasks.md](docs/codex-tasks.md) — 給 Codex 的平行工作包
+- [docs/audio.md](docs/audio.md) — 聲音：音效名稱、四首曲子、如何新增
 - [docs/art-tasks.md](docs/art-tasks.md) — 給 Codex 的美術任務單
-- [docs/style.md](docs/style.md) — 風格準則：中古世紀奇幻文學、用語與地名對照（最高準則）
 - [WORLD.md](WORLD.md) — 世界觀、年表、五位塔主、NPC、文本準則
 - [GAME-DESIGN.md](GAME-DESIGN.md) — 遊戲企劃、雙成長線、完整 RPG 要素
 - [SPEC.md](SPEC.md) — 功能規格、數值公式、資料模型、action 介面、里程碑驗收

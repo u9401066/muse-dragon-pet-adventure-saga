@@ -4,6 +4,7 @@ import mapImage from '../../assets/maps/kingdom.webp';
 import { levelOf, STAGE_NAME } from '../engine/growth.ts';
 import type { Backend } from '../save/book.ts';
 import type { Grade, SaveData, TimeMode } from '../save/types.ts';
+import { sound } from './audio.ts';
 import { zones } from './content.ts';
 
 /** broken：讀不懂的存檔，原檔保留 */
@@ -17,6 +18,11 @@ export function TimeChoice({ value, onChange }: { value: TimeMode; onChange: (m:
     <label key={v}><input type="radio" name="time" checked={value === v} onChange={() => onChange(v)} />{t}</label>))}</fieldset>;
 }
 
+export function SoundChoice({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+  return <fieldset><legend>聲音</legend>{([[true, '開啟'], [false, '關閉']] as const).map(([v, t]) => (
+    <label key={t}><input type="radio" name="sound" checked={on === v} onChange={() => onChange(v)} />{t}</label>))}</fieldset>;
+}
+
 export function Title({ slots, where, ready, failed, error, onOpen, onNew, onRemove, onRetry }: {
   slots: Slot[] | null; where: Backend['where']; ready: boolean; failed: boolean; error: boolean;
   onOpen: (slot: number) => void; onNew: (slot: number, grade: Grade, time: TimeMode) => void; onRemove: (slot: number) => void; onRetry: () => void;
@@ -24,6 +30,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onRem
   const [grade, setGrade] = useState<Grade>(3);
   const [time, setTime] = useState<TimeMode>('standard');
   const [fresh, setFresh] = useState(false);
+  const [loud, setLoud] = useState(sound.on);
   const [drop, setDrop] = useState<number | null>(null);
   const empty = slots?.findIndex((s) => s === null) ?? -1, used = slots?.some((s) => s !== null) ?? false;
   const form = fresh || !used;
@@ -60,6 +67,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onRem
               </div>))}
             {empty >= 0 && <button type="button" className="quiet" onClick={() => setFresh(true)}>翻開新的一本</button>}
           </>}
+        <SoundChoice on={loud} onChange={(on) => { sound.enable(on); setLoud(on); }} />
         <p className="soft">試玩版：石磨鎮（三年級）、無聲穀窖（五年級）{slots && !error && <><br />{KEPT[where]}</>}</p>
       </div>
     </section>
