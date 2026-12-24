@@ -50,6 +50,7 @@
 - [docs/small-map.md](docs/small-map.md) — 小地圖設計：怎麼讓城鎮有 RPG 感
 - [docs/items.md](docs/items.md) — 物品、裝備與商店規則
 - [docs/world-map.md](docs/world-map.md) — 大地圖設計與王國全圖
+- [docs/volume-plan.md](docs/volume-plan.md)：份量計畫，要多少任務才有預期的遊戲時間
 - [docs/story-plan.md](docs/story-plan.md) — **主線與支線總規劃**（五個年級、三條支線，含全劇祕密）
 - [docs/east-letters.md](docs/east-letters.md) — 雁歸驛：東方書信、古典詩文與國語題
 - [docs/story-format.md](docs/story-format.md) — 主線、支線、地圖的劇本格式
