@@ -18,7 +18,9 @@ for (const id of Object.keys(weight)) {
   images[id] = await data(path+'.webp');
 }
 const css = await Bun.file(at('pack.css')).text();
-const font = await data('../../../src/ui/fonts/wenkai-game.woff2','font/woff2');
+const fonts = '../../../src/ui/fonts/';
+const face = await Bun.file(at(fonts+'kai-game.woff2')).exists() ? 'kai-game.woff2' : 'wenkai-game.woff2';
+const font = await data(fonts+face,'font/woff2');
 const license = await Bun.file(at('../../../src/ui/fonts/OFL.txt')).text();
 const js = (await bundle.outputs[0]!.text()).replaceAll('</script','<\\/script');
 const html = `<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
