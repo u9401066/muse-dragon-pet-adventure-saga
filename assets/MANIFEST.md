@@ -24,3 +24,4 @@
 | `maps/kingdom/31.webp` | 可行走全圖第 4 列第 2 欄 | 1200×1680 WebP | 56988 | `b2acfc3edf751de4ad3dc280e90d7e5746ac070d78d63eed1813152ba6b5a7d0` | 同上 |
 | `maps/kingdom/32.webp` | 可行走全圖第 4 列第 3 欄 | 1200×1680 WebP | 64150 | `36fcf623a60115d9e27b5a85c1d71fe0652079b8d506806d7a01ddc3213f6e2f` | 同上 |
 | `maps/kingdom/33.webp` | 可行走全圖第 4 列第 4 欄 | 1200×1680 WebP | 47066 | `7fd01b30a5a0ccfcdaf1fdab061db2f7327212c43c2e3c57e1606e5a3c7c6a55` | 同上 |
+| `portraits/sylvie-neutral.webp` | 希爾薇・平靜 | 780x1024 WebP | 287498 | `b9b19b48ec0914d45ee6703e90765e5e1253389fcbc4c97cc64071aefcdaa5f1` | ImageGen、ImageMagick，以 sylvie-ref.jpg 為參考，銀髮藍眼、銀甲緋紅披風、正面半身、透明背景 |
