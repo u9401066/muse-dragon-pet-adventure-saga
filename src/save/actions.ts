@@ -49,7 +49,7 @@ export interface Content {
   question(id: string): { subject: Subject; difficulty: Difficulty; answer: number } | undefined;
   foeLevel(id: string): number | undefined;
   /** 結局的獎勵；不存在的結局回傳 undefined */
-  ending(chapter: string, ending: string): Loot | undefined;
+  ending(chapter: string, ending: string): (Loot & { quest?: boolean }) | undefined;
   item(id: string): Item | undefined;
   shop(id: string): Shop | undefined;
   chest(zone: string, object: string): Loot | undefined;
@@ -64,7 +64,7 @@ export interface Result { save: SaveData; gains: Gains; refused: Refusal | null 
 
 export const BERRY = 'star-berry';
 export const CARE = { feedXp: 5, trainXp: 10, xpPerDay: 30, bondPerDay: 5, fullAt: 95, tiredAt: 15, sleepPerHour: 20, wakeAt: 80, foundXp: 15 } as const;
-export const REWARD = { answer: { 1: 5, 2: 10, 3: 20 }, winPerLevel: 10, winBerries: 2, practiceBerries: 1, answerCoins: 1, winCoinsPerLevel: 5, practiceCoins: 5, surveyCoins: 5, haggleXp: 10, surveyXp: 10, surveyBerries: 1, endingXp: 150, endingBerries: 5 } as const;
+export const REWARD = { answer: { 1: 5, 2: 10, 3: 20 }, winPerLevel: 10, winBerries: 2, practiceBerries: 1, answerCoins: 1, winCoinsPerLevel: 5, practiceCoins: 5, surveyCoins: 5, haggleXp: 10, surveyXp: 10, surveyBerries: 1, endingXp: 150, endingBerries: 5, questXp: 60, questBerries: 2 } as const;
 
 export const taipeiDate = (now: Date): string => new Date(now.getTime() + 8 * 3600_000).toISOString().slice(0, 10);
 export const countOf = (save: SaveData, item: string): number => save.inventory.find((i) => i.item === item)?.count ?? 0;
@@ -163,7 +163,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       if (!reward) return refuse('unknown');
       const beat = progress.story[action.chapter]?.beat ?? 0;
       progress.story[action.chapter] = { beat: beat + 1, at: null, ending: action.ending };
-      if (add(progress.questsDone, action.chapter)) { gains.xp = REWARD.endingXp; gains.berries = REWARD.endingBerries; loot(reward); }
+      if (add(progress.questsDone, action.chapter)) { gains.xp = reward.quest ? REWARD.questXp : REWARD.endingXp; gains.berries = reward.quest ? REWARD.questBerries : REWARD.endingBerries; loot(reward); }
       break;
     }
     case 'move':

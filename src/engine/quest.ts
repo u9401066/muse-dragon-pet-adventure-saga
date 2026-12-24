@@ -1,0 +1,52 @@
+/** 支線與劇情旗標：純函式，不碰畫面（docs/story-format.md） */
+import type { Quest, StoryNode, Zone, ZoneObject } from '../content/schema.ts';
+import type { SaveData } from '../save/types.ts';
+
+type Progress = Pick<SaveData['progress'], 'flags' | 'story' | 'seen' | 'wrongBook'>;
+
+/** 劇情旗標，或「done:<id>」「done:<id>:<結局>」 */
+export function has(p: Pick<Progress, 'flags' | 'story'>, flag: string): boolean {
+  if (!flag.startsWith('done:')) return p.flags.includes(flag);
+  const [, id, ending] = flag.split(':'), got = p.story[id!]?.ending;
+  return !!got && (!ending || got === ending);
+}
+
+export type QuestState = 'hidden' | 'open' | 'taken' | 'done';
+/** open：可以接下，手札還沒有記；taken：走過第一段 */
+export function stateOf(q: Quest, p: Progress): QuestState {
+  const s = p.story[q.questId];
+  if (s?.ending) return 'done';
+  if (s && (s.beat > 0 || s.at)) return 'taken';
+  return (q.needs ?? []).every((f) => has(p, f)) ? 'open' : 'hidden';
+}
+export const beatOf = (q: Quest, p: Progress) => q.beats[p.story[q.questId]?.beat ?? 0];
+
+/** 碰到這個物件時該說的支線：已接下的優先 */
+export function questAt(quests: readonly Quest[], zone: string, object: string, p: Progress): Quest | undefined {
+  const here = quests.filter((q) => q.zone === zone && beatOf(q, p)?.object === object);
+  return here.find((q) => stateOf(q, p) === 'taken') ?? here.find((q) => stateOf(q, p) === 'open');
+}
+
+/** 把支線的物件擺進地區。還沒出現的支線不擺 */
+export function dress(zone: Zone, quests: readonly Quest[], p: Progress): Zone {
+  const town: ZoneObject[] = [], rooms = new Map<string, ZoneObject[]>();
+  for (const q of quests) {
+    const state = stateOf(q, p);
+    if (q.zone !== zone.id || state === 'hidden') continue;
+    for (const { room, ...o } of q.adds ?? []) {
+      if (o.when && (o.when === 'after') !== (state === 'done')) continue;
+      const { when: _, ...plain } = o;
+      if (room) rooms.set(room, [...(rooms.get(room) ?? []), plain]); else town.push(plain);
+    }
+  }
+  return { ...zone, objects: [...zone.objects, ...town], rooms: zone.rooms?.map((r) => ({ ...r, objects: [...r.objects, ...(rooms.get(r.id) ?? [])] })) };
+}
+
+/** 完成支線之後，這個人改說什麼；後完成的蓋過先完成的 */
+export const changedTalk = (quests: readonly Quest[], zone: string, object: string, p: Progress): string[] | undefined =>
+  quests.filter((q) => q.zone === zone && stateOf(q, p) === 'done').flatMap((q) => q.changes.filter((c) => c.object === object)).at(-1)?.talk;
+
+type Passage = Extract<StoryNode, { type: 'passage' }>;
+/** 證物：每一題都答過的殘卷 */
+export const evidenceOf = (scripts: readonly { nodes: Record<string, StoryNode> }[], p: Progress): Passage[] =>
+  scripts.flatMap((s) => Object.values(s.nodes)).filter((n): n is Passage => n.type === 'passage' && n.questions.every((q) => p.seen[q.id] !== undefined || p.wrongBook.includes(q.id)));

@@ -1,0 +1,7 @@
+/** 自動產生，請勿手改：bun run content */
+import chG3MillstoneWall from './ch-g3-millstone-wall.json';
+import chG5SilentGranary from './ch-g5-silent-granary.json';
+export const files: readonly unknown[] = [
+  chG3MillstoneWall,
+  chG5SilentGranary,
+];

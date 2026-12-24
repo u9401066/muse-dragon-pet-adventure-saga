@@ -78,8 +78,8 @@ describe('smoke：商品', () => {
     expect(new Set(ids).size).toBe(ids.length);
     const price = new Map(items.map((i) => [i.id, i.price]));
     for (const s of shopFileSchema.parse(load('shops')).shops) for (const id of s.stock) expect([id, typeof price.get(id)]).toEqual([id, 'number']);
-    for (const f of readdirSync('src/content/maps')) for (const o of (load(`maps/${f.slice(0, -5)}`) as { objects?: { loot?: { items?: string[] } }[] }).objects ?? []) for (const id of o.loot?.items ?? []) expect(ids).toContain(id);
-    for (const f of readdirSync('src/content/story')) for (const n of Object.values(storyChapterSchema.parse(load(`story/${f.slice(0, -5)}`)).nodes)) if (n.type === 'ending') for (const r of n.rewards ?? []) if (r.kind === 'item') expect(ids).toContain(r.id);
+    for (const f of readdirSync('src/content/maps').filter((x) => x.endsWith('.json'))) for (const o of (load(`maps/${f.slice(0, -5)}`) as { objects?: { loot?: { items?: string[] } }[] }).objects ?? []) for (const id of o.loot?.items ?? []) expect(ids).toContain(id);
+    for (const f of readdirSync('src/content/story').filter((x) => x.endsWith('.json'))) for (const n of Object.values(storyChapterSchema.parse(load(`story/${f.slice(0, -5)}`)).nodes)) if (n.type === 'ending') for (const r of n.rewards ?? []) if (r.kind === 'item') expect(ids).toContain(r.id);
     haggleFileSchema.parse(load('haggles'));
     expect(items.filter((i) => i.art && !existsSync(`assets/${i.art}`)).map((i) => i.id)).toEqual([]);
   });

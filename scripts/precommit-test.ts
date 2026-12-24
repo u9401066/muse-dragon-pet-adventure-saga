@@ -19,14 +19,14 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
-  { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts', './tests/zone.smoke.ts', './tests/duel.smoke.ts', './tests/save.smoke.ts'] },
+  { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts', './tests/zone.smoke.ts', './tests/duel.smoke.ts', './tests/save.smoke.ts', './tests/quest.smoke.ts'] },
   { pattern: /^src\/dragon\//, label: '養成', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts'] },
   { pattern: /^(src\/questions|data\/questions|data\/examples)\//, label: '題庫', tests: ['./tests/content.smoke.ts'], validateJson: true },
   { pattern: /^(src\/save|dev-saves|server\/src\/db)\//, label: '存檔', tests: ['./tests/save.smoke.ts', './tests/engine.edge.ts'] },
   { pattern: /^src\/ui\//, label: '畫面', tests: ['./tests/engine.smoke.ts'] },
   { pattern: /^src\/ui\/audio/, label: '聲音', tests: ['./tests/audio.smoke.ts'] },
   { pattern: /^data\/[^/]+\.json$/, label: '課綱與 schema', tests: ['./tests/content.smoke.ts'] },
-  { pattern: /^(src\/content|assets)\//, label: '內容', tests: ['./tests/content.smoke.ts', './tests/zone.smoke.ts'], validateJson: true },
+  { pattern: /^(src\/content|assets)\//, label: '內容', tests: ['./tests/content.smoke.ts', './tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/reading.smoke.ts'], validateJson: true },
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
   // 共用型別/schema 變更：受影響模組全部（仍不跑無關模組）

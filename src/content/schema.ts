@@ -143,6 +143,25 @@ const storyNodeSchema = z.discriminatedUnion('type', [
       )
       .min(2),
   }),
+  /** 對證：對方說一段話，從證物裡選出與它矛盾的那一份（docs/story-format.md） */
+  z.object({
+    type: z.literal('testify'),
+    speaker: z.string().min(1),
+    prompt: z.string().min(1),
+    /** evidence 只寫在站不住腳的那幾句；值為下面 evidence 的 id */
+    claims: z.array(z.object({ text: z.string().min(1), evidence: z.string().optional(), /** 被指出之後他說的話 */ reply: z.string().optional() })).min(2).max(5),
+    evidence: z.array(z.object({ id: z.string().min(1), title: z.string().min(1), quote: z.string().min(1) })).min(2).max(6),
+    next: z.string().min(1),
+  }),
+  /** 排出先後：items 依正確順序寫，畫面會打亂 */
+  z.object({
+    type: z.literal('order'),
+    prompt: z.string().min(1),
+    items: z.array(z.string().min(1)).min(3).max(6),
+    explanation: z.string().min(1),
+    next: z.string().min(1),
+  }),
+  /** 分岔：flag 可用劇情旗標，或「done:<章節或支線 id>」「done:<id>:<結局 id>」 */
   z.object({
     type: z.literal('branch'),
     if: z.object({ flag: z.string().min(1) }),
@@ -159,6 +178,30 @@ const storyNodeSchema = z.discriminatedUnion('type', [
 
 export type StoryNode = z.infer<typeof storyNodeSchema>;
 
+/** 節點參照完整性：next／選項指向不存在的節點就是錯誤（SPEC §2.21） */
+function checkNodes(ch: { nodes: Record<string, StoryNode>; startNode?: string | undefined }, ctx: z.RefinementCtx): void {
+  const ids = new Set(Object.keys(ch.nodes)), bad = (message: string, ...path: (string | number)[]) => ctx.addIssue({ code: 'custom', path, message });
+  const check = (target: string, ...path: (string | number)[]) => { if (!ids.has(target)) bad(`指向不存在的節點 ${target}`, ...path); };
+  if (ch.startNode) check(ch.startNode, 'startNode');
+  for (const [id, node] of Object.entries(ch.nodes)) {
+    if ('next' in node) check(node.next, 'nodes', id, 'next');
+    if (node.type === 'passage' || node.type === 'tale')
+      for (const g of node.glossary ?? []) if (!node.text.includes(g.word)) bad(`釋義詞「${g.word}」不在文本中`, 'nodes', id, 'glossary');
+    if ((node.type === 'line' || node.type === 'narration') && node.listen && !(node.en ?? '').toLowerCase().match(/[a-z'-]+/g)?.includes(node.listen.toLowerCase())) bad(`聽寫字「${node.listen}」不在英文台詞裡`, 'nodes', id, 'listen');
+    if (node.type === 'choice') node.options.forEach((o, i) => check(o.next, 'nodes', id, 'options', i, 'next'));
+    if (node.type === 'branch') { check(node.then, 'nodes', id, 'then'); check(node.else, 'nodes', id, 'else'); }
+    if (node.type === 'testify') {
+      const known = new Set(node.evidence.map((e) => e.id)), wrong = node.claims.filter((c) => c.evidence);
+      if (wrong.length === 0) bad('對證至少要有一句站不住腳的話', 'nodes', id, 'claims');
+      for (const c of wrong) { if (!known.has(c.evidence!)) bad(`找不到證物 ${c.evidence}`, 'nodes', id, 'claims'); if (!c.reply) bad('被指出的那句話需要 reply', 'nodes', id, 'claims'); }
+    }
+    if (node.type === 'order' && new Set(node.items).size !== node.items.length) bad('排序的項目不可重複', 'nodes', id, 'items');
+  }
+  if (!Object.values(ch.nodes).some((n) => n.type === 'ending')) bad('至少需要一個 ending 節點', 'nodes');
+}
+/** 這份劇本新登場的人物：代號 → 顯示的名字。代號同時是立繪與小人的名稱 */
+const castSchema = z.record(z.string().regex(/^[a-z-]+$/), z.string().min(1).max(8)).optional();
+
 /** 一章一檔 JSON（src/content/story/<chapterId>.json） */
 export const storyChapterSchema = z
   .object({
@@ -169,51 +212,15 @@ export const storyChapterSchema = z
     gradeBand: z.tuple([gradeSchema, gradeSchema]),
     unlock: z.object({ type: z.string().min(1) }).passthrough(),
     cover: z.string().optional(),
+    cast: castSchema,
     startNode: z.string().min(1),
     nodes: z.record(z.string(), storyNodeSchema),
-    scenes: z
-      .record(
-        z.string(),
-        z.object({
-          background: z.string(),
-          actors: z.array(z.object({ id: z.string(), pos: z.enum(['left', 'center', 'right']) })),
-        }),
-      )
-      .optional(),
+    scenes: z.record(z.string(), z.object({
+      background: z.string(),
+      actors: z.array(z.object({ id: z.string(), pos: z.enum(['left', 'center', 'right']) })),
+    })).optional(),
   })
-  .superRefine((ch, ctx) => {
-    // 節點參照完整性：next/選項指向不存在節點 = 驗證失敗（SPEC §2.21）
-    const ids = new Set(Object.keys(ch.nodes));
-    const check = (target: string, path: (string | number)[]) => {
-      if (!ids.has(target)) {
-        ctx.addIssue({ code: 'custom', path, message: `指向不存在的節點 ${target}` });
-      }
-    };
-    check(ch.startNode, ['startNode']);
-    for (const [id, node] of Object.entries(ch.nodes)) {
-      if (node.type === 'narration' || node.type === 'line' || node.type === 'passage' || node.type === 'tale' || node.type === 'battle') {
-        check(node.next, ['nodes', id, 'next']);
-      }
-      if (node.type === 'passage' || node.type === 'tale') {
-        for (const g of node.glossary ?? []) {
-          if (!node.text.includes(g.word)) {
-            ctx.addIssue({ code: 'custom', path: ['nodes', id, 'glossary'], message: `釋義詞「${g.word}」不在文本中` });
-          }
-        }
-      }
-      if ((node.type === 'line' || node.type === 'narration') && node.listen && !(node.en ?? '').toLowerCase().match(/[a-z'-]+/g)?.includes(node.listen.toLowerCase())) {
-        ctx.addIssue({ code: 'custom', path: ['nodes', id, 'listen'], message: `聽寫字「${node.listen}」不在英文台詞裡` });
-      }
-      if (node.type === 'choice') node.options.forEach((o, i) => check(o.next, ['nodes', id, 'options', i, 'next']));
-      if (node.type === 'branch') {
-        check(node.then, ['nodes', id, 'then']);
-        check(node.else, ['nodes', id, 'else']);
-      }
-    }
-    if (!Object.values(ch.nodes).some((n) => n.type === 'ending')) {
-      ctx.addIssue({ code: 'custom', path: ['nodes'], message: '章節至少需要一個 ending 節點' });
-    }
-  });
+  .superRefine(checkNodes);
 
 export type StoryChapter = z.infer<typeof storyChapterSchema>;
 
@@ -229,9 +236,13 @@ export const READING_RULES: Record<number, { min: number; max: number; questions
 };
 const OUT_OF_WORLD = ['學科', '年級', '單元', '關卡', 'Boss', '小朋友', '同學們', '手機', '電腦', '火車', '電燈', '警察', '先生', '燈籠', '竹簡', '毛筆', '玉米', '馬鈴薯', '番茄', '辣椒', '上帝', '教堂', '聖誕'];
 
+/** 只有東方書信可以用的詞 */
+const EAST_ONLY = new Set(['先生', '燈籠', '竹簡', '毛筆']);
+
 export const readingSchema = z
   .object({
-    readingId: z.string().regex(/^r[3-7]-\d{3}$/),
+    /** r＝洛恩的文字；e＝雁歸驛的東方書信（docs/east-letters.md） */
+    readingId: z.string().regex(/^[re][3-7]-\d{3}$/),
     grade: z.number().int().min(3).max(7),
     genre: z.enum(['tale', 'letter', 'record', 'guide', 'notice', 'ballad', 'bestiary', 'debate']),
     title: z.string().min(1).max(16),
@@ -250,10 +261,10 @@ export const readingSchema = z
   .superRefine((r, ctx) => {
     const bad = (message: string, ...path: (string | number)[]) => ctx.addIssue({ code: 'custom', path, message });
     const rule = READING_RULES[r.grade]!, size = r.text.replace(/\s/g, '').length;
-    if (!r.readingId.startsWith(`r${r.grade}-`)) bad('編號的年級與 grade 不符', 'readingId');
+    if (r.readingId[1] !== String(r.grade)) bad('編號的年級與 grade 不符', 'readingId');
     if (size < rule.min || size > rule.max) bad(`${r.grade} 年級篇幅應為 ${rule.min}–${rule.max} 字，目前 ${size} 字`, 'text');
     if (r.questions.length !== rule.questions) bad(`${r.grade} 年級應有 ${rule.questions} 題`, 'questions');
-    for (const w of OUT_OF_WORLD) if (r.text.includes(w) || r.title.includes(w)) bad(`出現不合世界觀的詞「${w}」`, 'text');
+    for (const w of OUT_OF_WORLD) if (!(r.readingId.startsWith('e') && EAST_ONLY.has(w)) && (r.text.includes(w) || r.title.includes(w))) bad(`出現不合世界觀的詞「${w}」`, 'text');
     for (const g of r.glossary) if (!r.text.includes(g.word)) bad(`釋義詞「${g.word}」不在文本中`, 'glossary');
     const levels = r.questions.map((q) => q.level), need = r.grade >= 5 ? ['infer', 'interpret', 'evaluate'] : ['retrieve', 'infer', 'interpret'];
     for (const l of need) if (!levels.includes(l as (typeof levels)[number])) bad(`缺少 ${l} 層次的題目`, 'questions');
@@ -383,6 +394,9 @@ const roomSchema = z.object({
 });
 export type Room = z.infer<typeof roomSchema>;
 
+/** 一段劇情：碰到 object 時從節點 at 開始，走到 until 之前停下；object 可以在室內 */
+const beatSchema = z.object({ object: z.string().min(1), at: z.string().min(1), until: z.string().optional(), objective: z.string().min(1) });
+
 export const zoneSchema = z
   .object({
     id: z.string().min(1),
@@ -401,9 +415,7 @@ export const zoneSchema = z
     /** 地圖邊緣的出口；at 是最靠邊的一格，目前都通往大地圖 */
     exits: z.array(z.object({ at: pointSchema, dir: z.enum(['north', 'south', 'east', 'west']), label: z.string().min(1) })).optional(),
     /** 主線節拍：在哪個物件觸發哪一段劇本 */
-    beats: z.array(
-      z.object({ object: z.string(), at: z.string(), until: z.string().optional(), objective: z.string().min(1) }),
-    ),
+    beats: z.array(beatSchema),
   })
   .superRefine((zone, ctx) => {
     const bad = (path: string, message: string) => ctx.addIssue({ code: 'custom', path: [path], message });
@@ -412,7 +424,7 @@ export const zoneSchema = z
       if (rows.some((row) => row.length !== rows[0]!.length)) bad('rows', `${id}：每一列的格數必須相同`);
     const all = [...zone.objects, ...rooms.flatMap((r) => r.objects)].map((o) => o.id);
     for (const id of new Set(all.filter((x, i) => all.indexOf(x) !== i))) bad('objects', `物件 id 重複：${id}`);
-    const ids = new Set(zone.objects.map((o) => o.id));
+    const ids = new Set(all);
     for (const b of zone.beats) if (!ids.has(b.object)) bad('beats', `找不到物件 ${b.object}`);
     const doors = zone.objects.flatMap((o) => (o.door ? [o.door.to] : []));
     for (const to of doors) if (!rooms.some((r) => r.id === to)) bad('rooms', `找不到房間 ${to}`);
@@ -423,6 +435,43 @@ export const zoneSchema = z
   });
 export type Zone = z.infer<typeof zoneSchema>;
 export type ZoneObject = Zone['objects'][number];
+
+// ── 託付：支線（docs/story-format.md）──────────────────────────
+
+/** 一條一檔 JSON（src/content/quests/<questId>.json）；劇本節點與主線相同 */
+export const questSchema = z
+  .object({
+    questId: z.string().regex(/^q[3-7]-[a-z0-9-]+$/),
+    title: z.string().min(1).max(12),
+    grade: gradeSchema,
+    /** greywater 灰渡的人、daily 尋常日子、companion 夥伴與龍 */
+    thread: z.enum(['greywater', 'daily', 'companion']),
+    status: z.enum(['draft', 'published']),
+    zone: z.string().min(1),
+    /** 託付的人，給手札顯示 */
+    giver: z.string().min(1),
+    /** 接下之後，手札上的一句話 */
+    note: z.string().min(1).max(60),
+    /** 要先有這些旗標才會出現；格式同 branch */
+    needs: z.array(z.string().min(1)).optional(),
+    cast: castSchema,
+    beats: z.array(beatSchema).min(1),
+    /** 這條支線才有的物件；room 省略時擺在戶外，when 以這條支線是否完成為準 */
+    adds: z.array(zoneObjectSchema.extend({ room: z.string().optional() })).optional(),
+    /** 完成之後，某個物件或人改說這些話 */
+    changes: z.array(z.object({ object: z.string().min(1), talk: z.array(z.string().min(1)).min(1) })).min(1),
+    /** 想起家鄉的人，寫進手札「想起來的人」 */
+    remembers: z.object({ name: z.string().min(1), note: z.string().min(1) }).optional(),
+    nodes: z.record(z.string(), storyNodeSchema),
+  })
+  .superRefine((q, ctx) => {
+    checkNodes(q, ctx);
+    const bad = (message: string, ...path: (string | number)[]) => ctx.addIssue({ code: 'custom', path, message });
+    if (!q.questId.startsWith(`q${q.grade}-`)) bad('編號的年級與 grade 不符', 'questId');
+    if (q.thread === 'greywater' && !q.remembers) bad('灰渡的人需要 remembers', 'remembers');
+    q.beats.forEach((b, i) => { for (const n of [b.at, b.until]) if (n && !q.nodes[n]) bad(`找不到節點 ${n}`, 'beats', i); });
+  });
+export type Quest = z.infer<typeof questSchema>;
 
 // ── 商品（docs/shop.md）────────────────────────────────
 

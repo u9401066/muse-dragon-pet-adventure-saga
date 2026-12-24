@@ -25,6 +25,16 @@ const LOOKS: Record<string, Look> = {
   rose: { hair: '#7a4a2c', hairPath: 'M18 26q-3-18 13-18t12 18l1 12q-5-4-5-18-9 3-15-1-1 12-6 19z', coat: '#7f8f62', under: '#f0e3c0', legs: '#6a4a38', extra: '<path d="M18 62q12 5 25 0l3 14q-15 6-31 0z" fill="#a5674a"/>' },
   boy: { hair: '#8a5a30', hairPath: short, coat: '#6f8794', under: '#eadbb5', legs: '#5a4736' },
   glenn: { hair: '#b9b4aa', hairPath: 'M18 26q-3-18 13-18t12 18q-2-9-7-11-7 3-13 0-4 4-5 11z', skin: '#e8c7a2', coat: '#3f4a5e', under: '#d8d2c2', legs: '#2f3542', extra: '<path d="M15 42q15 8 30 0l2 5q-17 8-34 0z" fill="#8d95a5"/><path d="M36 60v8M36 68l3 2M36 65l3 1" stroke="#b78b32" stroke-width="2"/><path d="M24 24h5M32 24h5" stroke-width="1.200"/>' },
+  // 通用鎮民：章節的 cast 可以直接使用這些代號，或以 look 借用外貌
+  innkeeper: { hair: '#6b4630', hairPath: 'M18 26q-3-18 13-18t12 18l1 8q-5-4-5-14-9 3-15-1-1 9-6 15zM25 8q6-8 12 0-6 5-12 0z', coat: '#8c5a4a', under: '#f0e3c0', legs: '#5a4238', extra: '<path d="M18 50q12 5 25 0l3 24q-15 6-31 0z" fill="#efe2bd"/>' },
+  shipwright: { hair: '#8d8478', hairPath: short, skin: '#d2a27a', coat: '#5b6a5a', under: '#d9c9a0', legs: '#4c3a2c', extra: '<path d="M22 32q8 5 17 0-1 10-8.500 11Q23 42 22 32z" fill="#a89f92"/><path d="M50 48v20" stroke="#8a5f35" stroke-width="3"/><path d="M45 44h11v7H45z" fill="#8d95a5"/>' },
+  sailor: { hair: '#2c241f', hairPath: short, skin: '#c98f68', coat: '#3a6472', under: '#efe2bd', legs: '#43546b', extra: '<path d="M17 19q13-9 27 0l-1-6q-12-8-25 0z" fill="#d9a441"/><path d="M22 40q8 5 17 0l1 4q-9 5-19 0z" fill="#8f2d1b"/>' },
+  shepherd: { hair: '#c9c3b6', hairPath: short, skin: '#dcae86', coat: '#a89572', under: '#e6d9b6', legs: '#6a5a45', extra: '<path d="M14 19q17-10 34 0l-5 1q-12-6-24 0z" fill="#6f5a3e"/><path d="M18 14q13-10 26 0l-1 5q-12-5-24 0z" fill="#7f6848"/><path d="M51 30v52M51 30q0-8-7-7" stroke="#7a5230" stroke-width="2.600" fill="none"/>' },
+  elder: { hair: '#e2ded3', hairPath: 'M18 28q-3-20 13-20t12 20l2 6q-6-1-7-11-8 2-14-1-1 8-7 12z', skin: '#e5c3a0', coat: '#6b5570', under: '#e8dcc0', legs: '#4c4052', extra: '<path d="M15 42q15 9 30 0l4 14q-19 9-38 0z" fill="#9a8a9e"/>' },
+  man: { hair: '#4a3628', hairPath: short, coat: '#70604a', under: '#e6d9b6', legs: '#4a4038' },
+  woman: { hair: '#a5703e', hairPath: 'M18 26q-3-18 13-18t12 18l1 12q-5-4-5-18-9 3-15-1-1 12-6 19z', coat: '#5f7a86', under: '#f0e3c0', legs: '#4a4652' },
+  girl: { hair: '#5a3a28', hairPath: 'M18 26q-3-18 13-18t12 18l5 10q-7 1-8-10-9 3-15-1 0 11-10 11z', coat: '#a88a4a', under: '#f4ead2', legs: '#6a4a38' },
+  messenger: { hair: '#3a2a22', hairPath: short, coat: '#7a3a30', under: '#e8dcc0', legs: '#3e3a38', extra: '<path d="M19 42l24 24" stroke="#4a2f1a" stroke-width="3"/><path d="M38 60h12v11H38z" fill="#a87c4a"/>' },
   mira: { hair: '#3b2a20', hairPath: 'M18 26q-3-18 13-18t12 18l4 12q-7 0-7-12-9 3-15-1 0 12-9 13z', coat: '#b8674a', under: '#f0e3c0', legs: '#6a4a38', extra: '<path d="M17 19q13-7 27 0" stroke="#e2b84f" stroke-width="3" fill="none"/>' },
 };
 export const FIGURES: Record<string, string> = {

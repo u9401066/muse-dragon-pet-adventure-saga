@@ -187,6 +187,31 @@ export const drawBin = () => canvas(156, 118, 2, (ink) => {
   ink.poly([[58, 70], [58, 54], [98, 54], [98, 70]], '#f3e8c8', 1.4); ink.line([[64, 60], [92, 60]], 1.2, INK, 0.7); ink.line([[64, 65], [84, 65]], 1.2, INK, 0.7);
 }, 13);
 
+/** 港口與高地的立牌。人物走在前面，寬的物件用 size 佔格 */
+export const OUTDOORS: Record<string, () => HTMLCanvasElement> = {
+  'boat-hull': () => canvas(168, 96, 2, (ink) => {
+    ink.poly([[4, 40], [22, 82], [138, 82], [164, 34], [130, 46], [40, 48]], '#a5763f', 2.4, 1, 0.8);
+    for (const y of [56, 65, 74]) ink.line([[14 + (y - 48) * 0.5, y], [152 - (y - 48) * 0.7, y - 1]], 1.2, INK, 0.6, 0.6);
+    ink.poly([[40, 48], [130, 46], [120, 54], [48, 55]], '#4a3018', 1.5); for (const x of [58, 82, 106]) ink.line([[x, 47], [x + 2, 80]], 1, INK, 0.35, 0.4);
+    ink.line([[84, 50], [84, 4]], 5, INK, 1, 0.3); ink.line([[84, 50], [84, 5]], 3, '#8a5f35', 1, 0.3); ink.line([[84, 10], [30, 46]], 1.1, INK, 0.8, 0.3); ink.line([[84, 10], [150, 40]], 1.1, INK, 0.8, 0.3);
+    for (const x of [34, 128]) ink.poly([[x, 92], [x + 5, 80], [x + 14, 80], [x + 19, 92]], '#7a4f2a', 1.8);
+  }, 5),
+  net: () => canvas(104, 84, 2, (ink) => {
+    for (const x of [8, 96]) { ink.line([[x, 80], [x, 10]], 5, INK, 1, 0.3); ink.line([[x, 80], [x, 11]], 3, '#9a6d3c', 1, 0.3); } ink.line([[6, 14], [98, 14]], 4, '#7a4f2a', 1, 0.6);
+    for (let i = 0; i < 9; i++) { ink.line([[10 + i * 10, 16], [4 + i * 11, 66 - (i % 3) * 6]], 1, '#5b5a48', 0.9, 1.6); ink.line([[98 - i * 10, 16], [104 - i * 11, 66 - (i % 2) * 8]], 1, '#5b5a48', 0.9, 1.6); }
+    for (const x of [18, 46, 74]) ink.poly([[x, 66], [x + 4, 60], [x + 11, 61], [x + 13, 68], [x + 6, 72]], '#a5763f', 1.4);
+  }, 9),
+  crate: () => canvas(56, 60, 2, (ink) => { ink.poly([[6, 56], [6, 18], [50, 18], [50, 56]], WASH.wood, 2.2); ink.poly([[6, 18], [13, 9], [44, 9], [50, 18]], '#d3a868', 1.8); for (const y of [30, 43]) ink.line([[6, y], [50, y]], 1.2, INK, 0.7); ink.line([[9, 54], [47, 20]], 4, '#8a5f35', 1, 0.3); }, 3),
+  anchor: () => canvas(60, 76, 2, (ink) => { ink.line([[30, 12], [30, 68]], 7, INK, 1, 0.3); ink.line([[30, 12], [30, 68]], 4, '#6d7078', 1, 0.3); ink.line([[16, 24], [44, 24]], 5, '#6d7078', 1, 0.3); ink.line([[6, 48], [12, 64], [30, 71], [48, 64], [54, 48]], 6, INK, 1, 0.3); ink.line([[7, 49], [12, 63], [30, 69], [48, 63], [53, 49]], 3.4, '#6d7078', 1, 0.3); ink.g.strokeStyle = INK; ink.g.lineWidth = 3; ink.g.beginPath(); ink.g.arc(30, 8, 5, 0, 7); ink.g.stroke(); }, 4),
+  fishrack: () => canvas(104, 78, 2, (ink) => { for (const x of [10, 94]) ink.line([[x, 76], [x, 14]], 4, '#7a4f2a', 1, 0.4); ink.line([[4, 18], [100, 18]], 4, '#8a5f35', 1, 0.6); for (let i = 0; i < 6; i++) { const x = 20 + i * 13; ink.line([[x, 18], [x, 26]], 1.1); ink.poly([[x, 26], [x - 5, 38], [x, 52], [x - 5, 60], [x + 5, 60], [x, 52], [x + 5, 38]], i % 2 ? '#a9b0ac' : '#bfb79c', 1.4); } }, 8),
+  well: () => canvas(84, 100, 2, (ink) => { ink.poly([[10, 96], [8, 66], [76, 66], [74, 96]], '#b3a993', 2.2); for (const y of [76, 86]) ink.line([[9, y], [75, y]], 1.1, INK, 0.6); for (const [x, y] of [[26, 66], [48, 66], [36, 76], [60, 76], [24, 86], [48, 86]] as const) ink.line([[x, y], [x, y + 10]], 1, INK, 0.6); ink.poly([[6, 66], [16, 58], [68, 58], [78, 66]], '#2e2a24', 1.8); for (const x of [16, 68]) ink.line([[x, 62], [x, 24]], 4.4, '#7a4f2a', 1, 0.3); roof(ink, [[4, 34], [42, 6], [80, 34]], RED_ROOF, 0.2); ink.line([[42, 30], [42, 58]], 1.4); }, 6),
+  cairn: () => canvas(60, 84, 2, (ink) => { for (const [y, w, x, c] of [[80, 24, 30, '#a59b86'], [64, 20, 29, '#b3a993'], [50, 16, 31, '#988e7a'], [38, 12, 29, '#bcb19a'], [28, 8, 31, '#a59b86']] as const) ink.poly([[x - w, y], [x - w + 3, y - 13], [x + w - 5, y - 15], [x + w, y - 1]], c, 2, 1, 1.4); }, 7),
+  fence: () => canvas(104, 56, 2, (ink) => { for (const y of [22, 38]) ink.line([[2, y], [102, y + 2]], 4, '#9a6d3c', 1, 0.8); for (const x of [10, 38, 66, 94]) { ink.line([[x, 54], [x, 10]], 6, INK, 1, 0.3); ink.line([[x, 54], [x, 11]], 3.8, '#8a5f35', 1, 0.3); } }, 5),
+  'stone-wall': () => canvas(108, 58, 2, (ink) => masonry(ink, 4, 18, 100, 38, GREY, 10), 8),
+  sheep: () => canvas(64, 54, 2, (ink) => { for (const x of [18, 24, 40, 46]) ink.line([[x, 36], [x, 50]], 3.4, INK, 1, 0.2); crown(ink, [[22, 26, 13], [34, 22, 14], [44, 28, 12], [32, 32, 13]], ['#cfc6b2', '#e8e0cc', '#f7f1de']); ink.poly([[46, 18], [58, 18], [60, 28], [52, 34], [46, 28]], '#4a3f34', 1.8); ink.line([[55, 23], [56, 23]], 2, '#f7f1de'); }, 9),
+  'dead-tree': () => canvas(92, 140, 2, (ink) => { ink.poly([[36, 136], [40, 84], [34, 50], [44, 52], [48, 20], [52, 54], [60, 60], [54, 90], [60, 136]], '#6b5a48', 2.2, 1, 1.6); for (const p of [[[42, 58], [22, 38], [14, 18]], [[54, 64], [74, 44], [82, 22]], [[24, 40], [10, 40]], [[72, 46], [86, 48]]] as Pt[][]) ink.line(p, 4, INK, 1, 1.4); ink.poly([[44, 60], [50, 60], [48, 96], [44, 92]], '#1f1610', 0); }, 6),
+};
+
 export type Prop = 'sign' | 'stone' | 'lamp' | 'lamp-lit' | 'chest' | 'chest-open' | 'desk' | 'ledger' | 'straw';
 export const PROPS: readonly Prop[] = ['sign', 'stone', 'lamp', 'lamp-lit', 'chest', 'chest-open', 'desk', 'ledger', 'straw'];
 export const drawProp = (kind: Prop) => canvas(56, 84, 2, (ink) => {

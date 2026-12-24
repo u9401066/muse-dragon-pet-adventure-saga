@@ -7,7 +7,7 @@ import grass from '../../../assets/map/ground-grass.webp';
 import type { ZoneObject } from '../../content/schema.ts';
 import { drawMaterial, type Material, type Tile, type Tiles } from './ground.ts';
 import { INDOORS } from './indoors.ts';
-import { drawBin, drawGranary, drawHouse, drawMill, drawProp, drawRock, drawTree, PROPS } from './town.ts';
+import { drawBin, drawGranary, drawHouse, drawMill, drawProp, drawRock, drawTree, OUTDOORS, PROPS } from './town.ts';
 
 /** 立牌的附加點，單位為地圖像素；以腳底中央為原點，往上為正 */
 interface Spots { windows?: readonly (readonly [number, number])[]; chimney?: readonly [number, number]; /** 火光的位置與半徑 */ fire?: readonly [number, number, number] }
@@ -28,6 +28,7 @@ const DRAWN: Record<string, Drawn> = {
   'table-bread': { make: INDOORS['table-bread']!, fire: [-39, 48, 90] },
 };
 for (const [k, make] of Object.entries(INDOORS)) DRAWN[k] ??= { make };
+for (const [k, make] of Object.entries(OUTDOORS)) DRAWN[k] = { make };
 for (const k of PROPS) DRAWN[k] = { make: () => drawProp(k) };
 DRAWN['lamp-lit']!.fire = [0, 56, 110];
 for (let n = 1; n <= 3; n++) {
@@ -35,6 +36,7 @@ for (let n = 1; n <= 3; n++) {
   for (const t of ['oak', 'pine', 'birch'] as const) DRAWN[`tree-${t}-${n}`] = { make: () => drawTree(t, n * 17) };
 }
 
+export const DRAWN_NAMES: readonly string[] = Object.keys(DRAWN);
 /** 有燈火的房子才點窗、才有炊煙；同一種立牌依 id 換樣子 */
 export const spriteOf = (o: ZoneObject): string =>
   (o.sprite === 'house' ? `house-${(o.id.charCodeAt(o.id.length - 1) % 2) + 1}${o.door ? '-lit' : ''}` : o.sprite);

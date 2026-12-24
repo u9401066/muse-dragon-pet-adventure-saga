@@ -23,9 +23,9 @@
     "precommit": "bun run scripts/precommit-test.ts",
     "prepare": "simple-git-hooks",
     "test:edge": "bun test ./tests/engine.edge.ts",
-    "test:smoke": "bun test ./tests/engine.smoke.ts ./tests/save.smoke.ts ./tests/content.smoke.ts ./tests/zone.smoke.ts ./tests/duel.smoke.ts",
+    "test:smoke": "bun test ./tests/engine.smoke.ts ./tests/save.smoke.ts ./tests/content.smoke.ts ./tests/zone.smoke.ts ./tests/duel.smoke.ts ./tests/quest.smoke.ts",
     "typecheck": "tsc --noEmit",
-    "readings": "bun run scripts/list-readings.ts",
+    "content": "bun run scripts/list-content.ts",
     "voice": "bun run scripts/list-voice.ts",
     "demo": "bun run scripts/build-demo.ts"
   },

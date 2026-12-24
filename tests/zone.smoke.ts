@@ -8,7 +8,7 @@ import { atGate, bearing, doorstep, gatesOf, isBlocked, latLon, objectsOf, paceA
 const json = (path: string): unknown => JSON.parse(readFileSync(path, 'utf-8'));
 const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
 
-for (const file of readdirSync('src/content/maps').filter((f) => !f.startsWith('kingdom'))) {
+for (const file of readdirSync('src/content/maps').filter((f) => f.endsWith('.json') && !f.startsWith('kingdom'))) {
   describe(`smoke：${file}`, () => {
     const zone = zoneSchema.parse(json(`src/content/maps/${file}`));
     const story = storyChapterSchema.parse(json(`src/content/story/${zone.story}.json`));

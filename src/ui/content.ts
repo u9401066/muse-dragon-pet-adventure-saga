@@ -22,13 +22,12 @@ import haggleJson from '../content/haggles.json';
 import itemJson from '../content/items.json';
 import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
-import millstoneJson from '../content/maps/millstone.json';
-import granaryJson from '../content/maps/silent-granary.json';
-import { foeFileSchema, haggleFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, readingSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema, type Foe, type Item, type Question, type Zone } from '../content/schema.ts';
+import { files as zoneFiles } from '../content/maps/index.ts';
+import { files as questFiles } from '../content/quests/index.ts';
+import { files as storyFiles } from '../content/story/index.ts';
+import { foeFileSchema, haggleFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema, type Foe, type Item, type Quest, type Question, type Zone } from '../content/schema.ts';
 import { files as readingFiles } from '../content/readings/index.ts';
 import shopJson from '../content/shops.json';
-import millstoneStory from '../content/story/ch-g3-millstone-wall.json';
-import granaryStory from '../content/story/ch-g5-silent-granary.json';
 import type { Difficulty } from '../engine/battle.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
 import { objectsOf } from '../engine/map.ts';
@@ -36,18 +35,22 @@ import type { Content } from '../save/actions.ts';
 import type { Subject } from '../save/types.ts';
 import type { PlaceMark } from './world/link.ts';
 
+const TERMS: readonly Zone['term'][] = ['first', 'winter', 'second', 'summer'];
 export const kingdom = kingdomSchema.parse(kingdomJson);
 export const terrain = terrainSchema.parse(terrainJson);
 const need = <T,>(v: T | undefined, what: string): T => { if (v === undefined) throw new Error(`找不到${what}`); return v; };
 
-/** 可以走進去的地區，每個地區對應一章。新增章節時在這裡登記 */
-export const zones: Zone[] = [millstoneJson, granaryJson].map((z) => zoneSchema.parse(z));
-const stories = [millstoneStory, granaryStory].map((s) => storyChapterSchema.parse(s));
+const stories = storyFiles.map((s) => storyChapterSchema.parse(s)).filter((s) => s.status === 'published');
+/** 可以走進去的地區，每個地區對應一章；劇本還是草稿的地區不開放 */
+export const zones: Zone[] = zoneFiles.map((z) => zoneSchema.parse(z)).filter((z) => stories.some((s) => s.chapterId === z.story)).sort((a, b) => a.grade - b.grade || TERMS.indexOf(a.term) - TERMS.indexOf(b.term));
+export const quests: Quest[] = questFiles.map((q) => questSchema.parse(q)).filter((q) => q.status === 'published' && zones.some((z) => z.id === q.zone));
+/** 主線與支線的劇本，供證物與題目查詢 */
+export const scripts = [...stories, ...quests];
 export const zoneById = (id: string): Zone => need(zones.find((z) => z.id === id), `地區 ${id}`);
 export const zoneNamed = (name: string | undefined): Zone | undefined => zones.find((z) => z.name === name);
 export const storyOf = (zone: Zone) => need(stories.find((s) => s.chapterId === zone.story), `劇本 ${zone.story}`);
 /** 建議的旅程順序：先走最接近自己程度的地方 */
-export const journey = (grade: number): Zone[] => [...zones].sort((a, b) => Math.abs(a.grade - grade) - Math.abs(b.grade - grade) || a.grade - b.grade);
+export const journey = (grade: number): Zone[] => [...zones].sort((a, b) => Math.abs(a.grade - grade) - Math.abs(b.grade - grade) || a.grade - b.grade || TERMS.indexOf(a.term) - TERMS.indexOf(b.term));
 
 export const { foes } = foeFileSchema.parse(foeJson);
 export const foeById = (id: string): Foe => need(foes.find((f) => f.id === id), `對手 ${id}`);
@@ -74,7 +77,7 @@ const index = new Map<string, Entry>();
 for (const b of banks) for (const q of b.questions)
   if (q.choices && typeof q.answer === 'number') index.set(q.id, { subject: b.subject, difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation });
 /** 殘卷閱讀題算國語；提取與推論為中等，詮釋與評鑑為困難 */
-for (const s of stories) for (const n of Object.values(s.nodes)) if (n.type === 'passage') for (const q of n.questions)
+for (const s of scripts) for (const n of Object.values(s.nodes)) if (n.type === 'passage') for (const q of n.questions)
   index.set(q.id, { subject: 'chinese', difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${n.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation });
 /** 書庫短篇：通過盲測的才進遊戲 */
 export const readings = readingFiles.map((f) => readingSchema.parse(f)).filter((r) => r.status === 'verified');
@@ -87,9 +90,10 @@ export const content: Content = {
   question: lookup,
   foeLevel: (id) => foes.find((f) => f.id === id)?.level,
   ending(chapter, ending) {
-    const n = Object.values(stories.find((s) => s.chapterId === chapter)?.nodes ?? {}).find((e) => e.type === 'ending' && e.endingId === ending);
+    const quest = quests.find((q) => q.questId === chapter);
+    const n = Object.values((quest ?? stories.find((s) => s.chapterId === chapter))?.nodes ?? {}).find((e) => e.type === 'ending' && e.endingId === ending);
     if (n?.type !== 'ending') return undefined;
-    const got = { coins: 0, items: [] as string[] };
+    const got = { coins: 0, items: [] as string[], quest: !!quest };
     for (const r of n.rewards ?? []) { if (r.kind === 'coins') got.coins += r.amount; if (r.kind === 'item') got.items.push(r.id); }
     return got;
   },
@@ -113,4 +117,5 @@ export const places: PlaceMark[] = [
 ];
 
 const NAMES: Record<string, string> = { thomas: '湯瑪', sylvie: '希爾薇', dragon: '幼龍', glenn: '葛蘭', bart: '巴特', finn: '芬恩', clerk: '燭匠', rose: '蘿絲', boy: '小布', mira: '米菈' };
+for (const s of scripts) for (const [id, name] of Object.entries(s.cast ?? {})) if (name) NAMES[id] ??= name;
 export const nameOf = (speaker: string): string => NAMES[speaker] ?? speaker;
