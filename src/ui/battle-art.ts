@@ -1,25 +1,144 @@
-/** 校銘戰的圖片登記：主角動作、對手、背景。沒有登記的自動改用墨線小人 */
-import type { DragonStage } from '../save/types.ts';
+/** 喚名戰的圖片登記。主角、對手與背景缺圖時沿用墨線小人。 */
+import juvenileHurt from '../../assets/battle/actors/juvenile-hurt.webp';
+import juvenileBreath from '../../assets/battle/actors/juvenile-breath.webp';
+import dragonHurt from '../../assets/battle/actors/dragon-hurt.webp';
+import dragonBreath from '../../assets/battle/actors/dragon-breath.webp';
+import sylvieHurt from '../../assets/battle/actors/sylvie-hurt.webp';
+import sylvieGuard from '../../assets/battle/actors/sylvie-guard.webp';
+import sylvieAttack from '../../assets/battle/actors/sylvie-attack.webp';
+import sylvieWindup from '../../assets/battle/actors/sylvie-windup.webp';
+import stoneOx_blank from '../../assets/foes/stone-ox-blank.webp';
+import stoneOx_charge from '../../assets/foes/stone-ox-charge.webp';
+import stoneOx_restored from '../../assets/foes/stone-ox-restored.webp';
+import parchmentWyvern_blank from '../../assets/foes/parchment-wyvern-blank.webp';
+import parchmentWyvern_charge from '../../assets/foes/parchment-wyvern-charge.webp';
+import parchmentWyvern_restored from '../../assets/foes/parchment-wyvern-restored.webp';
+import gateGargoyle_blank from '../../assets/foes/gate-gargoyle-blank.webp';
+import gateGargoyle_charge from '../../assets/foes/gate-gargoyle-charge.webp';
+import gateGargoyle_restored from '../../assets/foes/gate-gargoyle-restored.webp';
+import strawGuard_blank from '../../assets/foes/straw-guard-blank.webp';
+import strawGuard_charge from '../../assets/foes/straw-guard-charge.webp';
+import strawGuard_restored from '../../assets/foes/straw-guard-restored.webp';
+import grainMeasure_blank from '../../assets/foes/grain-measure-blank.webp';
+import grainMeasure_charge from '../../assets/foes/grain-measure-charge.webp';
+import grainMeasure_restored from '../../assets/foes/grain-measure-restored.webp';
+import loosePage_blank from '../../assets/foes/loose-page-blank.webp';
+import loosePage_charge from '../../assets/foes/loose-page-charge.webp';
+import loosePage_restored from '../../assets/foes/loose-page-restored.webp';
+import millBlade from '../../assets/items/item-mill-blade.webp';
+import ridgeSword from '../../assets/items/item-ridge-sword.webp';
+import doorShield from '../../assets/items/item-door-shield.webp';
+import weirShield from '../../assets/items/item-weir-shield.webp';
+import wheatKnot from '../../assets/items/item-wheat-knot.webp';
+import blueQuill from '../../assets/items/item-blue-quill.webp';
+import oldCompass from '../../assets/items/item-old-compass.webp';
+import roadMap from '../../assets/items/item-road-map.webp';
+import lookoutGlass from '../../assets/items/item-lookout-glass.webp';
+import woolCape from '../../assets/items/item-wool-cape.webp';
+import guardScarf from '../../assets/items/item-guard-scarf.webp';
+import sheepBell from '../../assets/items/item-sheep-bell.webp';
+import shipBell from '../../assets/items/item-ship-bell.webp';
+import type { Perks } from '../engine/gear.ts';
+import { itemFileSchema, type Gear } from '../content/schema.ts';
+import gearFile from '../content/gear.json';
+import { type DragonStage, type SaveData, type Slot } from '../save/types.ts';
 import millstoneDawn from '../../assets/battle/millstone-dawn.webp';
 import dragonIdle from '../../assets/battle/actors/dragon-idle.webp';
 import juvenileIdle from '../../assets/battle/actors/juvenile-idle.webp';
 import sylvieIdle from '../../assets/battle/actors/sylvie-idle.webp';
-import oxBlank from '../../assets/foes/stone-ox-blank.webp';
-import oxRestored from '../../assets/foes/stone-ox-restored.webp';
 
 /** 等身戰鬥主角。畫布、比例、腳底位置見 docs/art-tasks.md；新動作交件後加進 poses（attack、guard、hurt、breath） */
 export const ACTOR_ART: Record<string, { perMeter: number; foot: readonly [number, number]; poses: { idle: string } & Record<string, string> }> = {
-  sylvie: { perMeter: 500, foot: [480, 992], poses: { idle: sylvieIdle } },
-  dragon: { perMeter: 1000, foot: [480, 992], poses: { idle: dragonIdle } },
-  juvenile: { perMeter: 560, foot: [480, 992], poses: { idle: juvenileIdle } },
+  sylvie: { perMeter: 500, foot: [480, 992], poses: { idle: sylvieIdle, windup: sylvieWindup, attack: sylvieAttack, guard: sylvieGuard, hurt: sylvieHurt } },
+  dragon: { perMeter: 1000, foot: [480, 992], poses: { idle: dragonIdle, breath: dragonBreath, hurt: dragonHurt } },
+  juvenile: { perMeter: 560, foot: [480, 992], poses: { idle: juvenileIdle, breath: juvenileBreath, hurt: juvenileHurt } },
 };
 
 /** 目前有圖的龍階段；青年龍以上先沿用少年龍 */
 export const dragonActor = (stage: DragonStage): 'dragon' | 'juvenile' => (stage === 'egg' || stage === 'hatchling' ? 'dragon' : 'juvenile');
 
-/** 對手姿勢：blank 失銘、charge 蓄力、restored 復原 */
+/** 對手姿勢：blank 失名、charge 蓄力、restored 復原 */
 export const FOES: Record<string, { blank: string; charge?: string; restored?: string }> = {
-  'stone-ox': { blank: oxBlank, restored: oxRestored },
+  'stone-ox': { blank: stoneOx_blank, charge: stoneOx_charge, restored: stoneOx_restored },
+  'parchment-wyvern': { blank: parchmentWyvern_blank, charge: parchmentWyvern_charge, restored: parchmentWyvern_restored },
+  'gate-gargoyle': { blank: gateGargoyle_blank, charge: gateGargoyle_charge, restored: gateGargoyle_restored },
+  'straw-guard': { blank: strawGuard_blank, charge: strawGuard_charge, restored: strawGuard_restored },
+  'grain-measure': { blank: grainMeasure_blank, charge: grainMeasure_charge, restored: grainMeasure_restored },
+  'loose-page': { blank: loosePage_blank, charge: loosePage_charge, restored: loosePage_restored },
 };
-/** 沒有專屬背景的地區先用石磨鎮 */
 export const SCENES: Record<string, string> = { millstone: millstoneDawn, 'silent-granary': millstoneDawn };
+
+export type BattleEquipment = Partial<SaveData['equipment']>;
+const icons: Record<string, string> = {
+  'mill-blade': millBlade,
+  'ridge-sword': ridgeSword,
+  'door-shield': doorShield,
+  'weir-shield': weirShield,
+  'wheat-knot': wheatKnot,
+  'blue-quill': blueQuill,
+  'old-compass': oldCompass,
+  'road-map': roadMap,
+  'lookout-glass': lookoutGlass,
+  'wool-cape': woolCape,
+  'guard-scarf': guardScarf,
+  'sheep-bell': sheepBell,
+  'ship-bell': shipBell,
+};
+export const wardrobe = itemFileSchema.parse(gearFile).items
+  .filter((g): g is Gear => g.kind === 'gear' && !!icons[g.id])
+  .map((g) => ({ ...g, url: icons[g.id]! }));
+export type Worn = typeof wardrobe[number];
+
+export function wornItems(gear: BattleEquipment): Worn[] {
+  return wardrobe.filter((item) => gear[item.slot] === item.id);
+}
+
+/** 舊入口只傳能力總值。只顯示能唯一對應的裝備，不猜測一顆星來自船鐘或飾品。 */
+export function outfitFromPerks(perks: Perks): BattleEquipment {
+  const outfit: BattleEquipment = {};
+  for (const item of wardrobe) {
+    const { kind, amount } = item.perk;
+    const matches = wardrobe.filter((g) => g.perk.kind === kind && g.perk.amount === amount);
+    if (matches.length === 1 && perks[kind] === amount) outfit[item.slot] = item.id;
+    if (kind === 'stars' && perks.stars === 2) outfit[item.slot] = item.id;
+  }
+  return outfit;
+}
+
+// 每張姿勢共用 1200 × 1024 畫布。座標量到劍鍔、劍尖、胸針、盾心或頸扣。
+type Mount = { x: number; y: number; width: number; angle: number; originX: number; originY: number };
+function knight(x: number, y: number, tx: number, ty: number, cx: number, cy: number, sx: number, sy: number, raised = false) {
+  return {
+    weapon: { x, y, width: Math.hypot(tx-x, ty-y) + 8, angle: Math.atan2(ty-y, tx-x), originX: 0, originY: .5 },
+    charm: { x: cx, y: cy, width: 94, angle: 0, originX: .5, originY: .5 },
+    shield: { x: sx, y: sy, width: raised ? 300 : 222, angle: raised ? .16 : -.24, originX: .5, originY: .5 },
+  };
+}
+function neck(x: number, y: number, angle: number) {
+  return {
+    cape: { x, y, width: 344, angle, originX: .80, originY: .22 },
+    scarf: { x: x - 16, y: y - 24, width: 292, angle, originX: .69, originY: .35 },
+    bell: { x: x + 21, y: y + 25, width: 155, angle: 0, originX: .5, originY: .12 },
+  };
+}
+const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
+  'sylvie-idle': knight(599,525,1004,666,498,348,354,500),
+  'sylvie-windup': knight(416,171,79,362,580,445,423,452),
+  'sylvie-attack': knight(759,658,994,862,562,464,533,506),
+  'sylvie-guard': knight(395,404,766,262,490,414,678,469,true),
+  'sylvie-hurt': knight(650,653,918,822,535,450,374,532),
+  'dragon-idle': neck(548,640,.04),
+  'dragon-breath': neck(596,714,.20),
+  'dragon-hurt': neck(554,740,-.06),
+  'juvenile-idle': neck(748,488,-.06),
+  'juvenile-breath': neck(743,624,.39),
+  'juvenile-hurt': neck(652,710,.2),
+};
+export function mountOf(texture: string, item: Worn): Mount | undefined {
+  const slot = item.id === 'guard-scarf' ? 'scarf' : item.slot;
+  const mount = mounts[texture.replace(/^actor-/, '')]?.[slot];
+  if (!mount || slot !== 'weapon') return mount;
+  // 商品圖上劍身朝右上方，旋轉後讓劍鍔到劍尖對準底圖。
+  const mill = item.id === 'mill-blade';
+  return { ...mount, originX: mill ? .36 : .345, originY: .67, angle: mount.angle + .835, width: mount.width * 1.28 };
+}

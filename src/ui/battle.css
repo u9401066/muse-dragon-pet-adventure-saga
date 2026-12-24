@@ -1,4 +1,4 @@
-/* 校銘戰畫面（docs/battle.md）。共用變數與按鈕在 game.css */
+/* 喚名戰畫面（docs/battle.md）。共用變數與按鈕在 game.css */
 .battle { position: absolute; inset: 0; z-index: 4; } .bars { position: absolute; top: calc(8px + env(safe-area-inset-top)); left: 10px; right: 10px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; align-items: start; }
 .bar { padding: 4px 9px 8px; background: #f5ead0f2; border: 1.5px solid var(--ink); border-radius: 5px; font-size: 14px; font-weight: 700; line-height: 1.5; } .bar em { margin-left: 8px; padding: 0 5px; font-style: normal; font-size: 13px; background: #f0d27c; border-radius: 3px; }
 .bar > i { display: block; height: 10px; border: 1.5px solid var(--ink); border-radius: 3px; background: #fffaea; overflow: hidden; } .bar > i b { display: block; height: 100%; background: var(--green); transition: width .35s; } .bar.foe > i { height: 5px; border-width: 1px; margin-top: 5px; } .bar.foe > i b { background: #c98a22; }
@@ -11,3 +11,23 @@
 .skill { min-height: 50px; padding: 3px; border: var(--line); border-radius: 6px; background: #f3d98a; font-weight: 700; line-height: 1.25; } .skill small { display: block; font-size: 13px; } .skill.breath:enabled { background: #eda65a; } .skill.combo:enabled { background: var(--red); color: #fff6e0; } .skill:disabled { background: transparent; border: 1.5px dashed #3a281788; color: var(--soft); font-weight: 400; }
 .desk .scroll > * + * { margin-top: 10px; } .prompt { font-size: 19px; line-height: 1.65; white-space: pre-line; } .figure { display: block; max-width: 100%; max-height: 190px; margin-inline: auto; background: #fff; }
 .kit { display: flex; gap: 8px; } .kit button { min-height: 40px; padding: 2px 12px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--deep); font-size: 15px; font-weight: 700; } .kit small { margin-left: 6px; font-weight: 400; }
+
+/* 試穿在開戰之前，不占用讀題時間。 */
+.outfit-row { margin-top: auto; }
+.outfit-row button { padding-inline: 8px; }
+.fittings { min-height: 0; overflow-y: auto; display: grid; gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fittings button { padding: 3px; background: #fff8e7; border: 1px solid #977a4d; border-radius: 8px; font-size: 13px; font-weight: 700; }
+.fittings button[aria-pressed=true] { color: #fff8e7; background: #223453; border-color: #deb65d; box-shadow: inset 0 0 0 2px #deb65d; }
+.fittings img { width: 48px; height: 39px; display: block; object-fit: contain; margin: 0 auto; }
+.desk { overflow-y: auto; }
+@media (max-height: 700px) {
+  .battle .desk { line-height: 1.4; padding-top: 7px; gap: 6px; }
+  .battle .warn { top: 82px; font-size: 13px; }
+  .battle .prompt { font-size: 17px; line-height: 1.45; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .words .known { animation: ink-write .42s ease-out; }
+  .stars .on { animation: star-spark .32s ease-out; }
+  @keyframes ink-write { from { opacity: 0; transform: translateY(-3px); } }
+  @keyframes star-spark { 50% { transform: scale(1.28); } }
+}

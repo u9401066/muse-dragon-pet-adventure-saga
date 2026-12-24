@@ -3,7 +3,8 @@ import Phaser from 'phaser';
 import type { Foe } from '../../content/schema.ts';
 import type { Intent } from '../../engine/duel.ts';
 import type { DragonStage } from '../../save/types.ts';
-import { ACTOR_ART, dragonActor } from '../battle-art.ts';
+import { loadImage } from './figures.ts';
+import { ACTOR_ART, dragonActor, mountOf, type Worn } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
 
 export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage }
@@ -23,25 +24,73 @@ export class BattleScene extends Phaser.Scene {
   private foe!: Actor;
   private ward: Phaser.GameObjects.Graphics | null = null;
   private aura: Phaser.Tweens.Tween | null = null;
+  private layers = new Map<string, Phaser.GameObjects.Image>();
+  private wearing = new Map<string, Worn>();
+  private poseTimers = new Map<Actor, Phaser.Time.TimerEvent>();
+  private movement = new Map<Actor, Phaser.Tweens.Tween>();
+  private generation = 0;
   constructor() { super('battle'); }
 
   create(data: BattleInit): void {
+    this.generation++;
+    this.layers.clear();
+    this.movement.clear();
+    this.wearing.clear();
+    this.poseTimers.clear();
     this.d = data; this.ward = null; this.aura = null;
     const cam = this.cameras.main, H = (this.h = data.height), W = (this.w = cam.width / data.dpr);
     cam.setOrigin(0, 0).setZoom(data.dpr).setScroll(0, 0).setBackgroundColor('#ecdcb4');
-    this.m = Math.min(H * 0.3, W * 0.285);
+    const small = dragonActor(data.stage) === 'dragon';
+    this.m = Math.min(H * (small ? .29 : .27), W * (small ? .265 : .22));
     this.backdrop(W, H);
     const floor = H * 0.93;
-    this.foe = this.foeActor(W * 0.72, floor - data.foe.lift * this.m);
-    this.sylvie = this.hero('sylvie', W * 0.2, floor);
+    this.foe = this.foeActor(W * (small ? .74 : .765), floor - data.foe.lift * this.m);
+    this.sylvie = this.hero('sylvie', Math.max(W * .18, this.m * .90), floor);
     // 幼龍蹲在腳邊；少年龍以上站在希爾薇身後
-    const kind = dragonActor(data.stage), small = kind === 'dragon';
-    this.dragon = small ? this.hero(kind, W * 0.41, H * 0.975) : this.hero(kind, W * 0.3, H * 0.865);
+    const kind = dragonActor(data.stage);
+    this.dragon = small ? this.hero(kind, W * .414, H * .975) : this.hero(kind, W * .31, H * .83);
     for (const [a, r] of [[this.sylvie, 0.4], [this.dragon, small ? 0.3 : 0.6], [this.foe, data.foe.height * 0.42]] as const)
       this.add.ellipse(a.x, a === this.foe ? floor : a.y, r * 2 * this.m, r * 0.36 * this.m, 0x2a1a0c, 0.3).setDepth(1);
     this.foe.img.setDepth(2); this.sylvie.img.setDepth(3); this.dragon.img.setDepth(small ? 4 : 1.8);
     for (const [a, ms] of [[this.sylvie, 1500], [this.dragon, 1050], [this.foe, 1700]] as const) this.breathe(a, ms);
     if (data.foe.lift && !data.still) this.tweens.add({ targets: this.foe.img, y: this.foe.y - 9, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+  }
+
+  /** 選到裝備才讀圖。離場時丟棄未完成的載入，跨場沿用 Phaser 的材質快取。 */
+  equip(items: readonly Worn[]): void {
+    const gen = this.generation;
+    this.wearing = new Map(items.map((item) => [item.id, item]));
+    for (const [slot, img] of this.layers) img.setVisible(this.wearing.has(slot));
+    for (const item of items) {
+      const slot = item.id, key = 'gear-' + item.id;
+      const attach = (image?: HTMLImageElement) => {
+        if (gen !== this.generation || !this.sys.isActive() || !this.wearing.has(slot) || this.layers.has(slot)) return;
+        if (image && !this.textures.exists(key)) this.textures.addImage(key, image);
+        if (this.textures.exists(key)) this.layers.set(slot, this.add.image(0, 0, key).setVisible(false));
+      };
+      if (this.layers.has(slot)) continue;
+      if (this.textures.exists(key)) attach();
+      else void loadImage(item.url).then(attach).catch(() => console.warn('無法載入裝備', item.id));
+    }
+  }
+
+  /** 裝備和身體共用腳底原點。每次換姿勢、移動或呼吸，都從當下的角色座標換算。 */
+  update(): void {
+    for (const [id, layer] of this.layers) {
+      const item = this.wearing.get(id);
+      if (!item) continue;
+      const slot = item.slot;
+      const actor = slot === 'cape' || slot === 'bell' ? this.dragon : this.sylvie;
+      const img = actor.img, mount = mountOf(img.texture.key, item);
+      if (!mount) { layer.setVisible(false); continue; }
+      const z = slot === 'bell' ? .3 : slot === 'weapon' ? .2 : .1;
+      layer.setVisible(true).setDepth(img.depth + z).setOrigin(mount.originX, mount.originY);
+      const dx = (mount.x - img.displayOriginX) * img.scaleX, dy = (mount.y - img.displayOriginY) * img.scaleY;
+      const cos = Math.cos(img.rotation), sin = Math.sin(img.rotation);
+      layer.setPosition(img.x + dx * cos - dy * sin, img.y + dx * sin + dy * cos);
+      layer.setRotation(img.rotation + Math.atan2(Math.sin(mount.angle) * img.scaleY, Math.cos(mount.angle) * img.scaleX));
+      layer.setScale(mount.width * img.scaleX / layer.width, mount.width * img.scaleY / layer.width);
+    }
   }
 
   private backdrop(W: number, H: number): void {
@@ -86,18 +135,24 @@ export class BattleScene extends Phaser.Scene {
   private pose(a: Actor, name: string, ms: number, rest: string): void {
     const key = `${a.art}-${name}`, back = `${a.art}-${rest}`;
     if (!this.textures.exists(key) || !this.textures.exists(back)) return;
+    this.poseTimers.get(a)?.remove();
     a.img.setTexture(key);
-    this.time.delayedCall(ms, () => { if (a.img.texture.key === key) a.img.setTexture(back); });
+    this.poseTimers.set(a, this.time.delayedCall(ms, () => {
+      a.img.setTexture(back);
+      this.poseTimers.delete(a);
+    }));
   }
   private mid(a: Actor): number { return a.y - a.tall * 0.52; }
 
   private dash(a: Actor, dx: number, hold = 90): void {
     if (this.d.still) return;
-    this.tweens.add({ targets: a.img, x: a.x + dx, duration: 150, hold, yoyo: true, ease: 'Cubic.out', onComplete: () => a.img.setX(a.x) });
+    this.movement.get(a)?.stop();
+    this.movement.set(a, this.tweens.add({ targets: a.img, x: a.x + dx, duration: 150, hold, yoyo: true, ease: 'Cubic.out', onComplete: () => a.img.setX(a.x) }));
   }
   private hurt(a: Actor, away: number): void {
     if (this.d.still) return;
     this.tweens.add({ targets: a.img, angle: away * 6, x: a.x + away * 14, duration: 90, yoyo: true, ease: 'Quad.out', onComplete: () => a.img.setAngle(0).setX(a.x) });
+    this.movement.get(a)?.stop();
     a.img.setTintMode(Phaser.TintModes.FILL).setTint(0xfff6dc);
     this.time.delayedCall(80, () => a.img.clearTint().setTintMode(Phaser.TintModes.MULTIPLY));
   }
@@ -111,10 +166,12 @@ export class BattleScene extends Phaser.Scene {
   }
   private label(x: number, y: number, text: string, color: string, size = 32): void {
     const t = this.add.text(x, y, text, { fontFamily: "'WenKai Game', serif", fontSize: `${size}px`, fontStyle: 'bold', color, stroke: '#fbf4dc', strokeThickness: 7, resolution: this.d.dpr }).setOrigin(0.5).setDepth(9);
+    if (this.d.still) { this.time.delayedCall(800, () => t.destroy()); return; }
     this.tweens.add({ targets: t, y: y - 38, duration: 950, ease: 'Quad.out' });
     this.tweens.add({ targets: t, alpha: 0, delay: 600, duration: 350, onComplete: () => t.destroy() });
   }
   private blade(size: number): void {
+    if (this.d.still) return;
     const g = this.add.graphics({ x: this.foe.x, y: this.mid(this.foe) }).setDepth(7);
     g.lineStyle(size / 6, 0x8f2d1b, 0.95).beginPath().arc(0, 0, size, -2.3, 0.5).strokePath();
     g.lineStyle(size / 18, 0xfff3d0, 1).beginPath().arc(0, 0, size, -2.1, 0.3).strokePath();
@@ -122,19 +179,41 @@ export class BattleScene extends Phaser.Scene {
   }
 
   slash(damage: number): void {
-    this.pose(this.sylvie, 'attack', 420, 'idle');
-    this.dash(this.sylvie, this.w * 0.26);
-    this.time.delayedCall(this.d.still ? 0 : 130, () => {
+    if (!this.d.still) this.pose(this.sylvie, 'windup', 120, 'idle');
+    this.time.delayedCall(this.d.still ? 0 : 110, () => {
+      this.pose(this.sylvie, 'attack', 305, 'idle');
+      this.dash(this.sylvie, this.w * .18, 40);
+    });
+    this.time.delayedCall(this.d.still ? 0 : 235, () => {
       this.blade(this.m * 0.55); this.hurt(this.foe, 1);
       this.burst(this.foe.x, this.mid(this.foe), 0xfaf3de, 14);
       this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), '#8f2d1b');
     });
   }
   private flames(n: number): void {
-    const x0 = this.dragon.x + this.dragon.tall * 0.35, y0 = this.dragon.y - this.dragon.tall * 0.8, y1 = this.mid(this.foe);
-    for (let i = 0; i < (this.d.still ? 1 : n); i++) this.time.delayedCall(i * 16, () => {
-      const c = this.add.circle(x0, y0, Phaser.Math.Between(5, 12), [0xf0b040, 0xd9622b, 0xfff0b8][i % 3]!, 0.9).setDepth(6);
-      this.tweens.add({ targets: c, x: this.foe.x + Phaser.Math.Between(-34, 34), y: y1 + Phaser.Math.Between(-38, 38), scale: 2.6, alpha: 0, duration: 470, onComplete: () => c.destroy() });
+    if (this.d.still) return;
+    // 火舌沿龍口到對手的方向伸展，尖端淡出，讓角色與銘文仍看得清楚。
+    const flame = 'battle-flame';
+    if (!this.textures.exists(flame)) this.textures.addCanvas(flame, canvas(80, 32, 2, ({ g }) => {
+      const grad = g.createLinearGradient(0, 16, 80, 16);
+      grad.addColorStop(0, '#fff9ca'); grad.addColorStop(.35, '#ffcf52');
+      grad.addColorStop(.74, '#ee5b22'); grad.addColorStop(1, '#bc352100');
+      g.fillStyle = grad;
+      g.beginPath(); g.moveTo(0, 16);
+      g.bezierCurveTo(26, 13, 44, -6, 79, 6);
+      g.quadraticCurveTo(62, 6, 53, 14);
+      g.quadraticCurveTo(67, 11, 80, 21);
+      g.bezierCurveTo(52, 18, 55, 32, 0, 16); g.fill();
+    }, 1));
+    const img = this.dragon.img, y1 = this.mid(this.foe);
+    const [mouthX, mouthY]: [number, number] = img.texture.key.includes('juvenile') ? [974, 505] : [898, 552];
+    for (let i = 0; i < n; i++) this.time.delayedCall(i * 16, () => {
+      const x0 = img.x + (mouthX - img.displayOriginX) * img.scaleX;
+      const y0 = img.y + (mouthY - img.displayOriginY) * img.scaleY;
+      const x = this.foe.x + Phaser.Math.Between(-14, 14), y = y1 + Phaser.Math.Between(-28, 28);
+      const c = this.add.image(x0, y0, flame).setOrigin(0, .5).setDepth(6).setRotation(Math.atan2(y - y0, x - x0));
+      c.setScale(.18, .11).setFlipY(i % 2 === 0);
+      this.tweens.add({ targets: c, x, y, scaleX: .52, scaleY: .8, alpha: 0, duration: 410, onComplete: () => c.destroy() });
     });
   }
   breath(damage: number): void {
@@ -145,12 +224,19 @@ export class BattleScene extends Phaser.Scene {
   }
   /** 緋紅龍焰斬：變暗、龍焰、三連斬 */
   combo(damage: number): void {
+    if (this.d.still) {
+      this.pose(this.dragon, 'breath', 600, 'idle');
+      this.pose(this.sylvie, 'attack', 600, 'idle');
+      this.label(this.w / 2, this.h * .56, '緋紅龍焰斬 ' + damage, '#8f2d1b', 28);
+      return;
+    }
     const dim = this.add.rectangle(-20, -20, this.w + 40, this.h + 40, 0x1c0d08, 0.62).setOrigin(0).setDepth(1.5);
     this.label(this.w / 2, this.h * 0.42, '緋紅龍焰斬', '#8f2d1b', 34);
-    this.pose(this.dragon, 'breath', 1000, 'idle'); this.pose(this.sylvie, 'attack', 1200, 'idle');
+    this.pose(this.dragon, 'breath', 1000, 'idle'); this.pose(this.sylvie, 'windup', 520, 'idle');
     this.flames(44);
-    this.time.delayedCall(420, () => this.dash(this.sylvie, this.w * 0.34, 420));
+    this.time.delayedCall(420, () => this.dash(this.sylvie, this.w * .21, 420));
     for (let i = 0; i < 3; i++) this.time.delayedCall(560 + i * 150, () => {
+      this.pose(this.sylvie, i === 1 ? 'guard' : 'attack', 320, 'idle');
       this.blade(this.m * (0.5 + i * 0.16)); this.hurt(this.foe, 1); this.burst(this.foe.x, this.mid(this.foe), i % 2 ? 0xf0b040 : 0xd9622b, 16, 130);
     });
     this.time.delayedCall(900, () => { if (!this.d.still) this.cameras.main.shake(200, 0.008); this.label(this.foe.x, this.mid(this.foe) - 30, String(damage), '#8f2d1b', 46); });
@@ -170,7 +256,7 @@ export class BattleScene extends Phaser.Scene {
   strike(damage: number, blocked: boolean, heavy: boolean, delay = 0): void {
     this.time.delayedCall(delay, () => {
       this.stance('attack');
-      this.dash(this.foe, -this.w * (heavy ? 0.36 : 0.24));
+      this.dash(this.foe, -this.w * (heavy ? 0.285 : 0.21));
       this.time.delayedCall(this.d.still ? 0 : 140, () => {
         if (!this.d.still) this.cameras.main.shake(heavy ? 240 : 130, heavy ? 0.012 : 0.005);
         if (blocked) {
@@ -197,7 +283,7 @@ export class BattleScene extends Phaser.Scene {
     const glow = { v: 0 };
     this.aura = this.tweens.add({ targets: glow, v: 1, duration: intent === 'heavy' ? 280 : 620, yoyo: true, repeat: -1, onUpdate: () => { const c = Math.round(255 - glow.v * 55); img.setTint(Phaser.Display.Color.GetColor(255, c, c - 14)); } });
   }
-  /** 校正完成：恢復完整的樣子 */
+  /** 復名完成：恢復完整的樣子 */
   restore(): void {
     this.stance('attack');
     const { img, art } = this.foe, id = this.d.foe.id;
@@ -205,6 +291,7 @@ export class BattleScene extends Phaser.Scene {
     const key = [`${art}-restored`, `${art}-blank`, `${id}-restored`].find((k) => this.textures.exists(k))!;
     const whole = this.add.image(this.foe.x, this.d.foe.lift ? img.y : this.foe.y, key).setOrigin(0.5, 1).setAlpha(0).setDepth(2);
     whole.setScale(img.displayWidth / whole.width);
+    if (this.d.still) { whole.setAlpha(1); img.setAlpha(0); return; }
     this.tweens.add({ targets: whole, alpha: 1, duration: 1100 });
     this.tweens.add({ targets: img, alpha: 0, delay: 200, duration: 900 });
     this.burst(this.foe.x, this.mid(this.foe), 0xe2a33a, 30, 140);
