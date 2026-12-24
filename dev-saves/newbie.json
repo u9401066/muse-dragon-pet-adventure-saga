@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "player": {
+    "name": "小騎士",
+    "grade": 3,
+    "coins": 50
+  },
+  "dragon": {
+    "name": "小傢伙",
+    "stage": "hatchling",
+    "lineage": null,
+    "needs": {
+      "hunger": 80,
+      "energy": 80,
+      "mood": 70,
+      "bond": 10
+    },
+    "xp": 0,
+    "location": "long-chao",
+    "locationSince": "2026-12-24T21:00:00+08:00",
+    "sleeping": false,
+    "lastTick": "2026-12-24T21:00:00+08:00",
+    "lastAction": "剛醒來，眨了眨眼",
+    "actionCount": 0
+  },
+  "sylvie": {
+    "knightXp": 0,
+    "battleXp": 0,
+    "level": 1,
+    "skills": []
+  },
+  "progress": {
+    "subjects": {
+      "chinese": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "math": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "english": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "science": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "social": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "art": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "health": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "integrated": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      }
+    },
+    "dailyStudy": [],
+    "lighthouses": 0,
+    "questsDone": [],
+    "mapUnlocked": [],
+    "wrongBook": []
+  },
+  "inventory": [
+    {
+      "item": "star-berry",
+      "count": 3
+    }
+  ],
+  "visitorLog": [],
+  "workXpLog": [],
+  "settings": {
+    "sound": true,
+    "reducedMotion": false,
+    "zhuyin": false
+  },
+  "sync": {
+    "rev": 0,
+    "updatedAt": "2026-12-24T21:00:00+08:00",
+    "deviceId": "dev"
+  }
+}

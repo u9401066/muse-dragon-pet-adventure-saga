@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "player": {
+    "name": "訪客小龍友",
+    "grade": 3,
+    "coins": 50
+  },
+  "dragon": {
+    "name": "小傢伙",
+    "stage": "hatchling",
+    "lineage": null,
+    "needs": {
+      "hunger": 70,
+      "energy": 66,
+      "mood": 82,
+      "bond": 18
+    },
+    "xp": 120,
+    "location": "long-chao",
+    "locationSince": "2026-12-24T21:00:00+08:00",
+    "sleeping": false,
+    "lastTick": "2026-12-24T21:00:00+08:00",
+    "lastAction": "剛醒來，眨了眨眼",
+    "actionCount": 0
+  },
+  "sylvie": {
+    "knightXp": 0,
+    "battleXp": 0,
+    "level": 1,
+    "skills": []
+  },
+  "progress": {
+    "subjects": {
+      "chinese": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "math": {
+        "answered": 12,
+        "correct": 9,
+        "mastery": 14,
+        "unitsDone": []
+      },
+      "english": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "science": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "social": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "art": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "health": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "integrated": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      }
+    },
+    "dailyStudy": [],
+    "lighthouses": 0,
+    "questsDone": [],
+    "mapUnlocked": [],
+    "wrongBook": []
+  },
+  "inventory": [
+    {
+      "item": "star-berry",
+      "count": 3
+    }
+  ],
+  "visitorLog": [
+    {
+      "nickname": "訪客小龍友",
+      "action": "feed",
+      "at": "2026-12-24T21:00:00+08:00"
+    }
+  ],
+  "workXpLog": [],
+  "settings": {
+    "sound": true,
+    "reducedMotion": false,
+    "zhuyin": false
+  },
+  "sync": {
+    "rev": 3,
+    "updatedAt": "2026-12-24T21:00:00+08:00",
+    "deviceId": "guest-dev"
+  }
+}

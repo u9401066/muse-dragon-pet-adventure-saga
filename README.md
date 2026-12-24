@@ -1,24 +1,70 @@
-# Muse Dragon Pet Adventure Saga 🐉
+# Muse Dragon Pet Adventure Saga 🐉⚔️
 
 幼龍養成 × 台灣國小學科 RPG 開放探索。
 
-王國被「遺忘之霧」籠罩，知識燈火熄滅。希爾薇孵出的幼龍以「知識火花」為食——照顧牠、陪牠探索城堡領地、答題戰鬥解謎，龍息將重新點亮王國。
+星火王國被「遺忘之霧」籠罩，知識燈塔熄滅。騎士希爾薇孵出的幼龍以「知識火花」為食——照顧牠、陪牠在城堡與大陸探索、答題戰鬥驅散霧怪，龍息將重新點亮王國。五大學科霧將（墨墨大王、算盤老爺、鸚鵡船長、霧霧博士、路痴將軍）等著被學問打敗，敗北後搬去交誼廳喝茶。
+
+![星火王國地圖](assets/ref/kingdom-map-ref.jpg)
+
+## 雙成長線（核心設計）
+
+- **小孩課業 → 幼龍成長（主線）**：各學科答題熟練度決定幼龍進化、龍息強度與火焰／星辰／守護分支。學科 gamify 是遊戲主軸。
+- **主人工作 → 希爾薇成長（加成）**：email 處理、議事廳決議、任務完成換騎士 XP（每日封頂 60），戰鬥時斬擊更強、格擋更穩，但不能替代答題或推進化。
+- 兩條線在**雙人戰鬥**會合：答對希爾薇揮劍、火花滿幼龍放龍息、連對觸發連攜「緋紅龍焰斬」，答錯希爾薇舉盾格擋並顯示解析。
 
 ## 玩法核心
 
-- **電子雞養成**：飽食 / 精力 / 心情 / 親密度，餵食、陪玩、訓練、睡覺
-- **進化樹**：龍蛋 → 幼龍 → 少年龍 → 青年龍（火焰 / 星辰 / 守護三系分支）→ 成年龍 → 古龍
-- **學科 RPG**：國語、數學、英語、自然、社會、藝術、健康體育、綜合——八大學科對應八個探索區域，答題即戰鬥，分低 / 中 / 高年級
-- **城堡漫遊**：幼龍會在城堡各房間自由移動，主人得自己去找牠
-- **朋友幫養**：分享連結，朋友可餵食陪玩幫忙照顧
+- **電子雞養成**：飽食／精力／心情／親密度，餵食、陪玩、訓練、睡覺；需求衰減有下限保護，不會餓死（兒童友善）
+- **進化樹**：龍蛋 → 幼龍 → 少年龍 → 青年龍（火焰／星辰／守護三系）→ 成年龍 → 古龍
+- **地圖探索本體**：虛擬搖桿開放探索、明雷遇敵進全屏戰鬥、回城或失敗回龍巢結算狀態；年級進程：練習場 1 年級 → 新手村 2 年級 → 第一關 3 年級 → 依序建設到 6 年級（目前主力 3、5 年級）
+- **學科 RPG**：國語、數學、英語、自然、社會、藝術、健康體育、綜合八科，題目分年級與難度、附解析、對齊十二年國教領綱
+- **城堡漫遊**：幼龍在城堡九房自由移動，主人得自己去找牠
+- **一人一龍**：每位訪客養自己的龍；朋友幫養走 Muse Network 連接分享（存檔直進 DB）或公開複本貢獻碼兌換
+- **電子小說**：章節劇情、對話分支、選擇影響親密度與結局（規劃中，見 SPEC §2.21）
 
-## 文件
+## 美術參考
 
-- [GAME-DESIGN.md](GAME-DESIGN.md) — 遊戲企劃與學科地圖
-- [ARCHITECTURE.md](ARCHITECTURE.md) — 技術架構與題庫格式
-- [REFERENCES.md](REFERENCES.md) — 教材與玩法參考來源（授權注意）
-- [AGENTS.md](AGENTS.md) — 多 agent 協作規範（coding agent 必讀）
+| 希爾薇 | 幼龍與龍巢 |
+|---|---|
+| ![希爾薇](assets/ref/sylvie-ref.jpg) | ![幼龍龍巢](assets/ref/dragon-nest-ref.jpg) |
 
-## 開發
+![騎士團出征](assets/ref/knight-order-march-ref.jpg)
 
-TypeScript + React。題目與美術皆為原創，教材結構對齊十二年國教領綱。
+風格錨點：銀甲、長劍、緋紅披風，深藍夜色＋金色點綴；地圖為復古羊皮紙奇幻地圖，作為各學科領地區塊的樣板。
+
+## 現況（2026-12-24）
+
+- **九房原型可玩**：綜合空間、城堡書房、議事廳、裝備間、魔法塔、隘口、交誼廳、龍巢（電子雞＋進化樹＋小遊戲＋訪客幫養）、冒險地圖（搖桿探索＋雙人戰鬥＋商店任務存檔），幼龍漫遊全房接通
+- **文件定版**：企劃、規格、世界觀、架構、協作規範、路線圖（見下）
+- **草稿 code 骨架**（本 repo）：引擎（需求衰減／行為、戰鬥公式、熟練度）、內容 Zod schema、存檔型別、TS daemon、pre-commit 增量測試、dev 存檔 fixtures；3／5 年級數學／國語／英文題庫共 90 題
+- 存檔以 host 端 DB 為準（公開分享版為複本、不回同步）；訪客存檔搬進 DB 與訪客碼同步為下一步
+
+## 文件索引
+
+- [WORLD.md](WORLD.md) — 世界觀、五大霧將、NPC、文本準則、年級區域進程
+- [GAME-DESIGN.md](GAME-DESIGN.md) — 遊戲企劃、雙成長線、完整 RPG 要素
+- [SPEC.md](SPEC.md) — 功能規格、數值公式、資料模型、action 介面、里程碑驗收
+- [ARCHITECTURE.md](ARCHITECTURE.md) — TS 全棧架構、遊戲 DB schema、內容管線、備份與 dev 存檔
+- [ROADMAP.md](ROADMAP.md) — 里程碑 M1–M11 佈局與實作順序
+- [AGENTS.md](AGENTS.md) — 多 agent 協作規範與 Muse 執行環境限制（**coding agent 必讀**）
+- [REFERENCES.md](REFERENCES.md) / [data/SOURCES.md](data/SOURCES.md) — 教材與資料集來源（授權標記）
+
+## 開發原則
+
+- **TypeScript 全棧**（React 19 + Tailwind 4 + Bun；存檔 SQLite + Drizzle），不用 Python
+- **不跑 CI**，只用 **pre-commit**；只跑**增量**測試（依 staged 路徑判定模組），不跑全量
+- **不寫 unit test**，只寫 **smoke + edge case test**
+- 題目與美術皆原創；教材結構對齊領綱，現成資料集只用授權允許者（見 data/SOURCES.md）
+- 獎勵結算一律 server action；個資、金鑰、正式存檔明文絕不進 repo
+
+## 如何開始
+
+```bash
+bun install            # 安裝依賴並自動掛 pre-commit hook
+bun run pet status     # 幼龍 daemon（本地原型）：status|tick|feed|play|name|daemon
+bun run typecheck      # tsc --noEmit
+bun run test:smoke     # smoke test
+bun run test:edge      # edge case test
+```
+
+目錄：`src/engine/` 引擎、`src/content/` 內容 schema、`src/save/` 存檔型別、`daemon/` 幼龍 daemon、`scripts/` pre-commit 與內容驗證、`tests/` smoke+edge、`dev-saves/` 開發存檔 fixtures、`data/` 課綱與題庫、`assets/ref/` 美術參考圖。
