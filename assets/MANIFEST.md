@@ -124,3 +124,11 @@
 | `map/juvenile.webp` | 少年龍正面 | 512×768 WebP，透明背景 | 12298 | `65c398ba024ef739f1e0a537ea60ba2a68e963c055fbe1f9e622449916c902f8` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白長頸、收攏雙翼、緋紅領巾，正面，光從左上來，無地面影子 |
 | `map/juvenile-side.webp` | 少年龍右側面 | 512×768 WebP，透明背景 | 19498 | `a32f4cbd7862cdbda61cede191b30e99ba4cc3dce6f4839f4bf818efe605c01f` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白長頸、收攏雙翼、緋紅領巾，右側面，光從左上來，無地面影子 |
 | `map/juvenile-back.webp` | 少年龍背面 | 512×768 WebP，透明背景 | 11652 | `1b899be5b582989165615afb6fdb77fe6968a01c8679957fb145a6aa2868dffe` | ImageGen、ImageMagick，中古奇幻地圖立牌，銀白長頸、收攏雙翼、緋紅領巾，背面，光從左上來，無地面影子 |
+| `map/npc-thomas.webp` | 湯瑪地圖立牌 | 512×768 WebP，透明背景 | 8980 | `568a11e99bc018cf59658fbf130f3a36a3f4951869c6ecfb1469a1ccb7cf9e0b` | ImageGen、ImageMagick，中古歐洲奇幻，七十歲守倉人，白鬍子，舊皮圍裙，捧著墨桶，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/npc-rose.webp` | 蘿絲地圖立牌 | 512×768 WebP，透明背景 | 9128 | `f37c325a8c4927a0f8d03da133c6f3b6e25a0fee13961b748c088a61063b6372` | ImageGen、ImageMagick，中古歐洲奇幻，栗紅辮子、白頭巾、綠長裙、沾滿麵粉的圍裙和麥穗，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/npc-glenn.webp` | 葛蘭地圖立牌 | 512×768 WebP，透明背景 | 10318 | `be5281299647e2f4847ae07068c72308e4c89aba3b7ebe665b726e1815b6d7f1` | ImageGen、ImageMagick，中古歐洲奇幻，寬肩司庫，深藍斗篷、金扣、鑰匙串與湯碗，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/npc-bart.webp` | 巴特地圖立牌 | 512×768 WebP，透明背景 | 10062 | `74b42a20a07c1855bd48ddadac1151c15b974812a48c9417dcb26ee8047ffd62` | ImageGen、ImageMagick，中古歐洲奇幻，白鬍老廚子，磚紅捲袖、補丁圍裙與大木勺，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/npc-mira.webp` | 米菈地圖立牌 | 512×768 WebP，透明背景 | 7360 | `ba6a3ee37f679d3993a7e4f53d0b5d4e094d83a7bfcf5f2a56b8c73b6c72d753` | ImageGen、ImageMagick，中古歐洲奇幻，十歲短髮女孩，磚紅斗篷、深藍上衣與黃銅礦燈，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/npc-bram.webp` | 布蘭地圖立牌 | 512×768 WebP，透明背景 | 10728 | `44333e960a3a5320b2b60862a1c2697dbf535ea29d099446b8cdb72f5fb0770c` | ImageGen、ImageMagick，中古歐洲奇幻，卸甲老騎士，銀髮、緋紅外衣、星芒別針與手杖，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/npc-finn.webp` | 芬恩地圖立牌 | 512×768 WebP，透明背景 | 13082 | `6c066bc3438e123b61a1047aae1fece97f52b1e67639df81b37fec57d4ab2129` | ImageGen、ImageMagick，中古歐洲奇幻，海民商人，頭巾、金耳環與比肩膀寬的木背架，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/npc-clerk.webp` | 燭匠地圖立牌 | 512×768 WebP，透明背景 | 9742 | `297d877567f019a314ccf1415b409200725d12d843ed1bcc0fbad0b78ea7cf75` | ImageGen、ImageMagick，中古歐洲奇幻，燭火商鋪店主，苔綠衣、沾蠟的圍裙、腰掛蠟燭與銅燭台，正面站姿，依立繪配色，左上光，無地面陰影 |
