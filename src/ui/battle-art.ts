@@ -52,6 +52,15 @@ import hollowArmor_restored from '../../assets/foes/hollow-armor-restored.webp';
 import inkWraith_blank from '../../assets/foes/ink-wraith-blank.webp';
 import inkWraith_charge from '../../assets/foes/ink-wraith-charge.webp';
 import inkWraith_restored from '../../assets/foes/ink-wraith-restored.webp';
+import bookworm_blank from '../../assets/foes/bookworm-blank.webp';
+import bookworm_charge from '../../assets/foes/bookworm-charge.webp';
+import bookworm_restored from '../../assets/foes/bookworm-restored.webp';
+import lostCourierHorse_blank from '../../assets/foes/lost-courier-horse-blank.webp';
+import lostCourierHorse_charge from '../../assets/foes/lost-courier-horse-charge.webp';
+import lostCourierHorse_restored from '../../assets/foes/lost-courier-horse-restored.webp';
+import tankardImp_blank from '../../assets/foes/tankard-imp-blank.webp';
+import tankardImp_charge from '../../assets/foes/tankard-imp-charge.webp';
+import tankardImp_restored from '../../assets/foes/tankard-imp-restored.webp';
 import millBlade from '../../assets/items/item-mill-blade.webp';
 import ridgeSword from '../../assets/items/item-ridge-sword.webp';
 import doorShield from '../../assets/items/item-door-shield.webp';
@@ -119,6 +128,9 @@ export const FOES: Record<string, { blank: string; charge: string; restored: str
   'prow-siren': { blank: prowSiren_blank, charge: prowSiren_charge, restored: prowSiren_restored },
   'hollow-armor': { blank: hollowArmor_blank, charge: hollowArmor_charge, restored: hollowArmor_restored },
   'ink-wraith': { blank: inkWraith_blank, charge: inkWraith_charge, restored: inkWraith_restored },
+  'bookworm': { blank: bookworm_blank, charge: bookworm_charge, restored: bookworm_restored },
+  'lost-courier-horse': { blank: lostCourierHorse_blank, charge: lostCourierHorse_charge, restored: lostCourierHorse_restored },
+  'tankard-imp': { blank: tankardImp_blank, charge: tankardImp_charge, restored: tankardImp_restored },
 };
 export const SCENES: Record<string, string> = { ...BACKDROP, millstone: BACKDROP['millstone-dawn']! };
 

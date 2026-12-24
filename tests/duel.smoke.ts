@@ -1,6 +1,6 @@
 /** Smoke／edge：回合規則、抽題、打亂選項、測繪題 */
 import { describe, expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
 import { answer, canUse, cast, clueOf, opening, draw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
@@ -111,20 +111,17 @@ test('smoke：每件裝備都有對應的姿勢，對手有蓄力和復名圖', 
       }
     }
   }
-  // 兩批已交件的對手均有三態，墨線圖只作為載入失敗時的替代。
-  for (const id of [
-    'stone-ox', 'parchment-wyvern', 'gate-gargoyle', 'straw-guard', 'grain-measure', 'loose-page',
-    'fog-bell', 'chest-mimic', 'old-treant', 'prow-siren', 'hollow-armor', 'ink-wraith',
-  ]) {
-    for (const pose of ['blank', 'charge', 'restored'] as const) {
-      expect(FOES[id]?.[pose]).toEndWith('/' + id + '-' + pose + '.webp');
-    }
-  }
+  // 戰鬥與地圖共用這份清單。新對手三態到齊後，不可還在用墨線圖。
+  const poses = ['blank', 'charge', 'restored'] as const;
   for (const { id } of foeFileSchema.parse(json('src/content/foes.json')).foes) {
-    // 正式圖還沒交件的對手，要有墨線圖頂替
-    if (!FOES[id]) { expect(FOE_ART[id]?.blank && FOE_ART[id]?.restored).toBeTruthy(); continue; }
-    expect(FOES[id].charge).toBeTruthy();
-    expect(FOES[id].restored).toBeTruthy();
+    const ready = poses.every(pose => existsSync(`assets/foes/${id}-${pose}.webp`));
+    if (!ready && !FOES[id]) {
+      expect(FOE_ART[id]?.blank && FOE_ART[id]?.restored).toBeTruthy();
+      continue;
+    }
+    for (const pose of poses) {
+      expect(FOES[id]?.[pose]).toEndWith(`/${id}-${pose}.webp`);
+    }
   }
 });
 
