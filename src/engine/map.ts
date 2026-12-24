@@ -1,20 +1,87 @@
 /** 地區地圖規則：碰撞、移動、可達性（純函式，不依賴 Phaser） */
-import type { Kingdom, Terrain, Zone } from '../content/schema.ts';
+import type { Kingdom, Terrain, Zone, ZoneObject } from '../content/schema.ts';
 
 export const TILE = 48;
-const BLOCKED = new Set(['#', 'T', '~', 'H']);
+const BLOCKED = new Set(['#', 'T', '~', 'H', 'W']);
 
 export const tileAt = (zone: Zone, col: number, row: number): string => zone.rows[row]?.[col] ?? '#';
 
-/** 站著人或石頭的格子也不能穿過；對手可以靠近 */
+const covers = (o: ZoneObject, col: number, row: number): boolean => {
+  const c = col - o.at[0], r = row - o.at[1];
+  return c >= 0 && r >= 0 && c < (o.size?.[0] ?? 1) && r < (o.size?.[1] ?? 1);
+};
+
+/** 站著人或擺著東西的格子也不能穿過；對手可以靠近，會走動的鎮民由場景處理 */
 export function isBlocked(zone: Zone, col: number, row: number): boolean {
   if (BLOCKED.has(tileAt(zone, col, row))) return true;
-  return zone.objects.some((o) => (o.kind === 'npc' || o.kind === 'clue' || o.kind === 'chest') && o.at[0] === col && o.at[1] === row);
+  return zone.objects.some((o) => (o.kind === 'clue' || o.kind === 'chest' || (o.kind === 'npc' && !o.path)) && covers(o, col, row));
 }
 
-/** 依故事是否解開，只留下這時候在場的物件 */
-export const present = (zone: Zone, solved: boolean): Zone =>
-  ({ ...zone, objects: zone.objects.filter((o) => !o.when || (o.when === 'after') === solved) });
+/** 依故事是否解開，只留下這時候在場的物件（室內也一樣） */
+export function present(zone: Zone, solved: boolean): Zone {
+  const keep = (list: ZoneObject[]) => list.filter((o) => !o.when || (o.when === 'after') === solved);
+  return { ...zone, objects: keep(zone.objects), rooms: zone.rooms?.map((r) => ({ ...r, objects: keep(r.objects) })) };
+}
+
+/** 地區與所有房間裡的物件 */
+export const objectsOf = (zone: Zone): ZoneObject[] => [...zone.objects, ...(zone.rooms ?? []).flatMap((r) => r.objects)];
+
+// ── 門與出口 ─────────────────────────────────────────
+
+/** 走近時會出現按鈕的通道；x、y 是感應點 */
+export interface Gate { kind: 'gate'; id: string; label: string; to: 'room' | 'town' | 'kingdom'; x: number; y: number; dir: 'north' | 'south' | 'east' | 'west' }
+
+/** 把房間當成一張小地圖，碰撞與移動沿用同一套規則 */
+export function roomZone(zone: Zone, id: string): Zone {
+  const room = zone.rooms?.find((r) => r.id === id);
+  if (!room) throw new Error(`${zone.id} 沒有房間 ${id}`);
+  return { ...zone, name: room.name, rows: room.rows, spawn: room.spawn, objects: room.objects, rooms: undefined, exits: undefined };
+}
+
+/** 建築門外的那一格；從房間出來，或在室內關閉遊戲後重開，都站在這裡 */
+export function doorstep(zone: Zone, room: string): [number, number] {
+  const door = zone.objects.find((o) => o.door?.to === room)?.door;
+  return door ? [door.at[0], door.at[1] + 1] : zone.spawn;
+}
+
+const EDGE = { north: [0.5, 0], south: [0.5, 1], west: [0, 0.5], east: [1, 0.5] } as const;
+
+/** 這張圖（或這間房）的所有通道 */
+export function gatesOf(zone: Zone, room: string | null): Gate[] {
+  if (room) {
+    const [c, r] = zone.rooms!.find((e) => e.id === room)!.door;
+    return [{ kind: 'gate', id: room, label: '走出門外', to: 'town', x: (c + 0.5) * TILE, y: (r + 0.7) * TILE, dir: 'south' }];
+  }
+  return [
+    ...zone.objects.flatMap((o): Gate[] => (o.door
+      ? [{ kind: 'gate', id: o.door.to, label: o.door.label ?? `走進${o.name}`, to: 'room', x: (o.door.at[0] + 0.5) * TILE, y: (o.door.at[1] + 1) * TILE, dir: 'north' }] : [])),
+    ...(zone.exits ?? []).map((e, i): Gate => ({ kind: 'gate', id: `exit-${i}`, label: e.label, to: 'kingdom', x: (e.at[0] + EDGE[e.dir][0]) * TILE, y: (e.at[1] + EDGE[e.dir][1]) * TILE, dir: e.dir })),
+  ];
+}
+
+/** 站在這裡碰不碰得到這個通道。邊緣出口要真的走到邊上，免得一進地圖就冒出按鈕 */
+export function atGate(g: Gate, x: number, y: number): boolean {
+  const dx = Math.abs(x - g.x), dy = Math.abs(y - g.y);
+  if (g.to !== 'kingdom') return Math.hypot(dx, dy) < 34;
+  return g.dir === 'north' || g.dir === 'south' ? dy < 22 && dx < TILE : dx < 22 && dy < TILE;
+}
+
+/** 地面材質：四周沒有草的路是石板大廳，緊鄰建築門前的路鋪卵石，其餘是泥路 */
+export type Ground = 'grass' | 'dirt' | 'cobble' | 'flag' | 'water' | 'rock';
+export function groundAt(zone: Zone, col: number, row: number): Ground {
+  // 地圖外沿用最靠邊的那一格，道路與樹林才會一路延伸出去
+  const at = (c: number, r: number) => tileAt(zone, Math.min(Math.max(c, 0), zone.rows[0]!.length - 1), Math.min(Math.max(r, 0), zone.rows.length - 1));
+  const t = at(col, row);
+  if (t === '#') return 'rock';
+  if (t === '~' || t === 'B') return 'water';
+  if (t === ':') return 'flag';
+  if (t !== '=' && t !== 'H') return 'grass';
+  let green = false;
+  for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) if ('.T'.includes(at(col + c, row + r))) green = true;
+  if (!green) return 'flag';
+  if (t === 'H') return 'grass';
+  return at(col, row - 1) === 'H' ? 'cobble' : 'dirt';
+}
 
 /** 以腳下的小矩形判定；兩軸分開處理，貼牆時能滑行 */
 export function step(zone: Zone, x: number, y: number, dx: number, dy: number, half = 11): { x: number; y: number } {

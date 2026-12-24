@@ -6,12 +6,13 @@ import type { Team } from '../engine/duel.ts';
 import { isTooHard, KIND_SUBJECT } from '../engine/foe.ts';
 import { perksOf } from '../engine/gear.ts';
 import { nextStage, levelOf, STAGE_NAME } from '../engine/growth.ts';
-import { bearing, present } from '../engine/map.ts';
+import { bearing, objectsOf, present } from '../engine/map.ts';
 import { surveyQuestion, type SurveyQuestion } from '../engine/survey.ts';
 import type { Gains, GameAction, Result } from '../save/actions.ts';
 import { Book, type Backend } from '../save/book.ts';
 import { parseSave } from '../save/schema.ts';
 import { defaultSave, type DragonStage, type Grade, type TimeMode } from '../save/types.ts';
+import { Arrive } from './Arrive.tsx';
 import { sound } from './audio.ts';
 import { Bag } from './Bag.tsx';
 import { BattlePanel } from './BattlePanel.tsx';
@@ -25,7 +26,7 @@ import { openBackend, SLOTS } from './storage.ts';
 import { Bubble, StoryPanel } from './StoryPanel.tsx';
 import { Title, type Slot } from './Title.tsx';
 import { World } from './world/index.ts';
-import { boots, hold, on, type PlaceMark, type Travel } from './world/link.ts';
+import { boots, hold, on, type Near, type PlaceMark, type Travel } from './world/link.ts';
 
 /** object：鎮上的對手；next：劇情戰勝利後的節點 */
 type Fight = { foe: string; object: string | null; next: string | null };
@@ -58,7 +59,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const book = useRef<Book | null>(null);
   const [, redraw] = useState(0);
   const [overlay, setOverlay] = useState<Overlay | null>(null);
-  const [near, setNear] = useState<ZoneObject | null>(null);
+  const [near, setNear] = useState<Near | null>(null);
   const [place, setPlace] = useState<PlaceMark | null>(null);
   const [travel, setTravel] = useState<Travel | null>(null);
   const [fps, setFps] = useState(0);
@@ -126,8 +127,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   };
   const goZone = (z: Zone, from: [number, number] | null = null) => {
     const { progress, player } = book.current!.save, solved = !!progress.story[z.story]?.ending;
-    const calmed = z.objects.flatMap((o) => (o.foe && progress.restored.includes(o.foe) ? [o.id] : []));
-    const opened = z.objects.flatMap((o) => (progress.opened.includes(`${z.id}/${o.id}`) ? [o.id] : []));
+    const calmed = objectsOf(z).flatMap((o) => (o.foe && progress.restored.includes(o.foe) ? [o.id] : []));
+    const opened = objectsOf(z).flatMap((o) => (progress.opened.includes(`${z.id}/${o.id}`) ? [o.id] : []));
     world!.zone({ zone: present(z, solved), foes, childGrade: player.grade, restored: solved, calmed, opened, at: from, big: big() });
     inside.current = z; setZone(z); setPlace(null); setOverlay(null); setWhere('zone');
   };
@@ -166,6 +167,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   };
   const touch = () => {
     if (!near) return;
+    if (near.kind === 'gate') return near.to === 'kingdom' ? goKingdom() : world!.zoneScene.pass(near);
     if (goal && near.id === goal.object) return setOverlay({ kind: 'story', at: told.at ?? goal.at, until: goal.until });
     if (near.kind === 'foe') return setOverlay({ kind: 'ask', o: near });
     if (near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`)) {
@@ -218,8 +220,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         </nav>
       )}
       <Stick hidden={!free} />
+      <Arrive show={where === 'zone'} />
       {free && where === 'zone' && near && (
-        <button type="button" className="act" onClick={touch}>{near.kind === 'npc' ? `和${near.name}說話` : near.kind === 'foe' ? `靠近${near.name}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? '打開箱子' : `查看${near.name}`}</button>
+        <button type="button" className="act" onClick={touch}>{near.kind === 'gate' ? near.label : near.kind === 'npc' ? `和${near.name}說話` : near.kind === 'foe' ? `靠近${near.name}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? '打開箱子' : `查看${near.name}`}</button>
       )}
       {free && where === 'kingdom' && place && (here
         ? <button type="button" className="act" onClick={() => goZone(here)}>走進{place.name}</button>

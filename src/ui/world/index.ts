@@ -4,6 +4,7 @@ import { BattleScene, type BattleInit } from './BattleScene.ts';
 import { dataUri, FIGURES, FOE_ART, loadImage } from './figures.ts';
 import { ACTOR_ART, FOES, SCENES } from '../battle-art.ts';
 import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
+import { SHEETS } from './props.ts';
 import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
 
 type Rest<T> = Omit<T, 'dpr' | 'still'>;
@@ -17,10 +18,12 @@ export class World {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const art: [string, string][] = [
-      ...Object.entries(FIGURES),
+      // 登記了正式圖的人物，連同墨線的側面、背面一起讓位
+      ...Object.entries(FIGURES).filter(([key]) => !SHEETS[key.replace(/-(side|back)$/, '')]),
+      ...Object.entries(SHEETS).flatMap(([key, a]): [string, string][] => (a ? [[key, a.url]] : [])),
       ...Object.entries(FOE_ART).flatMap(([id, a]): [string, string][] => [[`${id}-blank`, a.blank], [`${id}-restored`, a.restored]]),
     ];
-    const images = await Promise.all(art.map(async ([key, svg]) => [key, await loadImage(dataUri(svg))] as const));
+    const images = await Promise.all(art.map(async ([key, art]) => [key, await loadImage(art.startsWith('<svg') ? dataUri(art) : art).catch(() => null)] as const));
     const game = new Phaser.Game({
       type: Phaser.AUTO, parent, backgroundColor: '#ecdcb4', banner: false,
       width: parent.clientWidth * dpr, height: parent.clientHeight * dpr,
@@ -29,7 +32,7 @@ export class World {
       input: { mouse: false, touch: false, keyboard: false },
     });
     await new Promise<void>((ok) => { if (game.isBooted && game.textures.exists('__WHITE')) ok(); else game.events.once('ready', () => ok()); });
-    for (const [key, img] of images) game.textures.addImage(key, img);
+    for (const [key, img] of images) if (img) game.textures.addImage(key, img);
     game.scene.add('kingdom', KingdomScene); game.scene.add('zone', ZoneScene); game.scene.add('battle', BattleScene);
     new ResizeObserver(() => { if (parent.clientWidth && parent.clientHeight) game.scale.resize(parent.clientWidth * dpr, parent.clientHeight * dpr); }).observe(parent);
     return new World(game, dpr, still);

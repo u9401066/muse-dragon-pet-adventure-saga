@@ -4,27 +4,35 @@ import { INK } from './ink.ts';
 const svg = (w: number, h: number, body: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w * 4}" height="${h * 4}" viewBox="0 0 ${w} ${h}"><g stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`;
 const shade = (d: string, a = 0.18) => `<path d="${d}" fill="${INK}" opacity="${a}" stroke="none"/>`;
-const eyes = (y: number, c = INK) => `<g stroke="none" fill="${c}"><ellipse cx="26" cy="${y}" rx="1.7" ry="2.4"/><ellipse cx="35" cy="${y}" rx="1.7" ry="2.4"/></g>`;
+/** 正面、朝右的側面、背面 */
+type View = 'front' | 'side' | 'back';
+const eyes = (y: number, dx = 0) => `<g stroke="none" fill="${INK}"><ellipse cx="${26 + dx}" cy="${y}" rx="1.7" ry="2.4"/><ellipse cx="${35 + dx * 0.7}" cy="${y}" rx="${dx ? 1.4 : 1.7}" ry="2.4"/></g>`;
 
-interface Look { hair: string; hairPath: string; skin?: string; coat: string; under: string; legs: string; extra?: string; back?: string }
-const person = (o: Look) => svg(60, 92, `
-  <ellipse cx="30" cy="87" rx="17" ry="4" fill="${INK}" opacity=".18" stroke="none"/>${o.back ?? ''}
+interface Look { hair: string; hairPath: string; skin?: string; coat: string; under: string; legs: string; extra?: string; back?: string; /** 背面看到的背包或圍裙帶 */ rear?: string }
+const person = (o: Look, view: View = 'front') => svg(60, 92, `
+  <ellipse cx="30" cy="87" rx="17" ry="4" fill="${INK}" opacity=".18" stroke="none"/>${view === 'back' ? '' : o.back ?? ''}
   <path d="M23 66v18h6l1-14 1 14h6V66z" fill="${o.legs}"/>
-  <path d="M19 40q11-7 22 0l4 28q-15 6-30 0z" fill="${o.coat}"/><path d="M26 38h9l-1 30h-7z" fill="${o.under}" stroke-width="1.2"/>
+  <path d="M19 40q11-7 22 0l4 28q-15 6-30 0z" fill="${o.coat}"/>${view === 'back' ? '<path d="M30 40v30" stroke-width="1.2" opacity=".6"/>' : `<path d="M${view === 'side' ? '33 38h7l1 30h-6z' : '26 38h9l-1 30h-7z'}" fill="${o.under}" stroke-width="1.2"/>`}
   <path d="M19 41q-7 9-6 20l5 1 4-14zM41 41q7 9 6 20l-5 1-4-14z" fill="${o.coat}"/>${shade('M35 38l6 2 4 28-9 3z')}
-  <path d="M20 23q0 15 10.500 15T41 23q0-12-10.500-12T20 23z" fill="${o.skin ?? '#f1d2ae'}"/>${eyes(26)}
-  <path d="M28.500 32.500q2 1.300 4 0" fill="none" stroke-width="1.200"/>
-  <path d="${o.hairPath}" fill="${o.hair}"/>${o.extra ?? ''}`);
+  <path d="M20 23q0 15 10.500 15T41 23q0-12-10.500-12T20 23z" fill="${o.skin ?? '#f1d2ae'}"/>${view === 'back' ? '' : `${eyes(26, view === 'side' ? 5 : 0)}
+  <path d="M${view === 'side' ? '33.500' : '28.500'} 32.500q2 1.300 4 0" fill="none" stroke-width="1.200"/>`}
+  ${view === 'back' ? `<path d="M19 22q0 14 11.500 14T42 22q0-13-11.500-13T19 22z" fill="${o.hair}"/>` : ''}<path d="${o.hairPath}" fill="${o.hair}"/>${view === 'back' ? `<path d="M24 14q-2 8 0 17M31 12v21M37 14q2 8 0 17" fill="none" stroke-width="1" opacity=".5"/>${o.rear ?? ''}` : o.extra ?? ''}`);
 
 const short = 'M18 26q-3-18 13-18t12 18q-3-3-4-8-7 4-15 1-4 2-6 7z';
+/** 會走動、需要側面與背面的人 */
+const LOOKS: Record<string, Look> = {
+  player: { hair: '#2c241f', hairPath: short, coat: '#d59a3a', under: '#f4ead2', legs: '#43546b', back: '<path d="M14 42h9v24h-9q-4-12 0-24z" fill="#7a4a34"/>', rear: '<path d="M20 43q10-4 21 0l2 21q-12 4-25 0z" fill="#7a4a34"/><path d="M20 48q10 5 22 0M31 51v5" fill="none" stroke-width="1.400"/><path d="M21 39q10-4 19 0v4q-10-3-19 0z" fill="#a7663f"/>', extra: '<path d="M34 54l12-4 5 10-12 4z" fill="#f7efd9"/><path d="M36 56l4 8" stroke-width="1"/>' },
+  rose: { hair: '#7a4a2c', hairPath: 'M18 26q-3-18 13-18t12 18l1 12q-5-4-5-18-9 3-15-1-1 12-6 19z', coat: '#7f8f62', under: '#f0e3c0', legs: '#6a4a38', extra: '<path d="M18 62q12 5 25 0l3 14q-15 6-31 0z" fill="#a5674a"/>' },
+  boy: { hair: '#8a5a30', hairPath: short, coat: '#6f8794', under: '#eadbb5', legs: '#5a4736' },
+  glenn: { hair: '#b9b4aa', hairPath: 'M18 26q-3-18 13-18t12 18q-2-9-7-11-7 3-13 0-4 4-5 11z', skin: '#e8c7a2', coat: '#3f4a5e', under: '#d8d2c2', legs: '#2f3542', extra: '<path d="M15 42q15 8 30 0l2 5q-17 8-34 0z" fill="#8d95a5"/><path d="M36 60v8M36 68l3 2M36 65l3 1" stroke="#b78b32" stroke-width="2"/><path d="M24 24h5M32 24h5" stroke-width="1.200"/>' },
+  mira: { hair: '#3b2a20', hairPath: 'M18 26q-3-18 13-18t12 18l4 12q-7 0-7-12-9 3-15-1 0 12-9 13z', coat: '#b8674a', under: '#f0e3c0', legs: '#6a4a38', extra: '<path d="M17 19q13-7 27 0" stroke="#e2b84f" stroke-width="3" fill="none"/>' },
+};
 export const FIGURES: Record<string, string> = {
-  player: person({ hair: '#2c241f', hairPath: short, coat: '#d59a3a', under: '#f4ead2', legs: '#43546b', back: '<path d="M14 42h9v24h-9q-4-12 0-24z" fill="#7a4a34"/>', extra: '<path d="M34 54l12-4 5 10-12 4z" fill="#f7efd9"/><path d="M36 56l4 8" stroke-width="1"/>' }),
+  ...Object.fromEntries(Object.entries(LOOKS).flatMap(([id, l]) => [[id, person(l)], [`${id}-side`, person(l, 'side')], [`${id}-back`, person(l, 'back')]])),
   sylvie: person({ hair: '#eceaf0', hairPath: 'M18 24q-1-17 13-17t13 17l4 30q-6-2-8-12l-1-18q-8-1-11-6-3 6-7 7l-1 18q-3 9-8 11z', coat: '#c3c9d3', under: '#dfe3ea', legs: '#aab2c0',
     back: '<path d="M16 40q-12 22-10 42 14 5 24-2 12 7 25 1 0-22-11-41z" fill="#9c2b26"/>' + shade('M42 42q12 18 13 39-8 3-14 1z', 0.22),
     extra: '<path d="M21 62q9 5 19 0l3 9q-13 5-25 0z" fill="#2f4674"/><path d="M43 12l8-5 1 9zM44 14l9 5-7 4z" fill="#a83a2e" stroke-width="1.400"/><path d="M47 58l3 26 2-26z" fill="#eef1f5" stroke-width="1.300"/><path d="M43 58h13" stroke="#b78b32" stroke-width="3"/><path d="M27 46h8M31 42v8" stroke="#b78b32" stroke-width="1.600"/>' }),
-  thomas: person({ hair: '#d9d5ca', hairPath: 'M19 27q-3-12 3-16-1 7 1 8 8-3 16 0 2-3 1-8 5 5 2 16l-2-6h-19z', skin: '#e5bf98', coat: '#7d6a4f', under: '#d9c9a0', legs: '#564635', extra: '<path d="M22 31q8 2 17 0-1 13-8.500 14Q23 44 22 31z" fill="#e6e2d6"/><path d="M12 62l2 14h10l2-14z" fill="#8c7a5c"/><path d="M13 65h12" stroke="#1d130a" stroke-width="3"/>' }),
-  rose: person({ hair: '#7a4a2c', hairPath: 'M18 26q-3-18 13-18t12 18l1 12q-5-4-5-18-9 3-15-1-1 12-6 19z', coat: '#7f8f62', under: '#f0e3c0', legs: '#6a4a38', extra: '<path d="M18 62q12 5 25 0l3 14q-15 6-31 0z" fill="#a5674a"/>' }),
-  boy: person({ hair: '#8a5a30', hairPath: short, coat: '#6f8794', under: '#eadbb5', legs: '#5a4736' }),
+  thomas: person({ hair: '#d9d5ca', hairPath: 'M18 28q-3-19 12.500-19T43 28q-1-3-4-5 0-6-3-7-5 2-11 0-3 1-3 7-3 2-4 5z', skin: '#e5bf98', coat: '#7d6a4f', under: '#d9c9a0', legs: '#564635', extra: '<path d="M22 31q8 2 17 0-1 13-8.500 14Q23 44 22 31z" fill="#e6e2d6"/><path d="M12 62l2 14h10l2-14z" fill="#8c7a5c"/><path d="M13 65h12" stroke="#1d130a" stroke-width="3"/>' }),
   dragon: svg(72, 64, `<ellipse cx="38" cy="60" rx="18" ry="3.500" fill="${INK}" opacity=".16" stroke="none"/>
     <path d="M42 30q16-24 27-20-3 6 0 10-6 1-7 8-6 0-9 7z" fill="#cfd8e6"/><path d="M44 30l22-18M48 32l14-5" stroke-width="1.200"/>
     <path d="M50 44q16 4 18-8-1 18-18 18z" fill="#e8ebf1"/><path d="M28 34q18-7 24 8 3 14-8 15H28q-8-9 0-23z" fill="#f1f3f7"/>${shade('M44 34q10 4 9 13-1 9-9 10 4-12 0-23z')}
@@ -32,11 +40,9 @@ export const FIGURES: Record<string, string> = {
     <path d="M10 24q2-15 17-14 14 1 13 15-1 12-13 12-9 0-12-5-6-2-5-8z" fill="#f6f7fa"/><path d="M24 11l3-10 5 11zM34 14l8-7-1 12z" fill="#d8bd76"/>
     <ellipse cx="22" cy="23" rx="3.200" ry="4" fill="#3b6fb0" stroke-width="1.400"/><circle cx="21" cy="21.500" r="1.200" fill="#fff" stroke="none"/><path d="M12 30q5 3 9 1" fill="none" stroke-width="1.300"/>
     <path d="M30 56v4M42 56v4" stroke-width="5"/>`),
-  glenn: person({ hair: '#b9b4aa', hairPath: 'M18 26q-3-18 13-18t12 18q-2-9-7-11-7 3-13 0-4 4-5 11z', skin: '#e8c7a2', coat: '#3f4a5e', under: '#d8d2c2', legs: '#2f3542', extra: '<path d="M15 42q15 8 30 0l2 5q-17 8-34 0z" fill="#8d95a5"/><path d="M36 60v8M36 68l3 2M36 65l3 1" stroke="#b78b32" stroke-width="2"/><path d="M24 24h5M32 24h5" stroke-width="1.200"/>' }),
   bart: person({ hair: '#d9d5ca', hairPath: 'M19 20q-2-12 11-12t12 12q-12-6-23 0z', skin: '#e0b48c', coat: '#a06a45', under: '#f4ead2', legs: '#5a4736', extra: '<path d="M22 32q8 5 17 0-2 7-8.500 7T22 32z" fill="#e6e2d6"/><path d="M20 46h22l3 24q-14 4-28 0z" fill="#f4ead2"/><path d="M50 50v18" stroke="#8a5f35" stroke-width="2.600"/><ellipse cx="50" cy="72" rx="4" ry="5" fill="#8a5f35"/>' }),
   finn: person({ hair: '#c98f45', hairPath: short, skin: '#d9a57c', coat: '#3f7180', under: '#f0e3c0', legs: '#4c3a2c', back: '<path d="M8 38h20v32H8z" fill="#a87c4a"/><path d="M8 48h20M14 38v32" stroke-width="1.200"/>', extra: '<path d="M17 18q13-10 27 0l-2-6q-11-9-23 0z" fill="#8f2d1b"/><path d="M22 40q8 5 17 0l2 5q-10 5-21 0z" fill="#e2b84f"/>' }),
   clerk: person({ hair: '#4a3628', hairPath: 'M18 26q-3-18 13-18t12 18l-2 4q-3-6-3-12-8 3-15-1-1 8-3 13z', coat: '#6d7a55', under: '#f4ead2', legs: '#564635', extra: '<path d="M20 48h22l2 22q-13 3-26 0z" fill="#d9bb83"/>' }),
-  mira: person({ hair: '#3b2a20', hairPath: 'M18 26q-3-18 13-18t12 18l4 12q-7 0-7-12-9 3-15-1 0 12-9 13z', coat: '#b8674a', under: '#f0e3c0', legs: '#6a4a38', extra: '<path d="M17 19q13-7 27 0" stroke="#e2b84f" stroke-width="3" fill="none"/>' }),
   boat: svg(72, 64, '<path d="M10 40h52l-9 15H19z" fill="#a87c4a"/><path d="M36 40V6" stroke-width="3"/><path d="M39 8q18 12 0 28z" fill="#f3e8c8"/><path d="M33 12Q20 24 33 36z" fill="#e6d3a2"/><path d="M4 58q8-5 16 0t16 0 16 0 16 0" fill="none"/>'),
 };
 

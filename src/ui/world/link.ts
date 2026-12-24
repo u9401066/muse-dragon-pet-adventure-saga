@@ -1,14 +1,20 @@
 /** React 與 Phaser 的唯一接點：搖桿輸入、靠近的物件、手機效能 */
 import type { ZoneObject } from '../../content/schema.ts';
+import type { Gate } from '../../engine/map.ts';
 
 export interface PlaceMark { name: string; at: readonly [number, number]; grade: number }
 export interface Travel { lat: number; lon: number; terrain: string; at: [number, number] }
+
+/** 手邊可以互動的東西：物件，或門與出口 */
+export type Near = ZoneObject | Gate;
 
 /** 腳下的材質，決定腳步聲 */
 export type Ground = 'grass' | 'stone' | 'wood';
 
 export interface LinkEvents {
-  near: (o: ZoneObject | null) => void;
+  near: (o: Near | null) => void;
+  /** 走進一個地方：地名與題辭 */
+  arrive: (p: { name: string; line: string }) => void;
   place: (p: PlaceMark | null) => void;
   travel: (t: Travel) => void;
   fps: (fps: number) => void;
@@ -23,7 +29,7 @@ export const hold = { on: false };
 /** 裝備對走路的加成，例如 0.15 為快 15% */
 export const boots = { pace: 0, sight: 0 };
 
-const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { near: new Set(), place: new Set(), travel: new Set(), fps: new Set(), step: new Set() };
+const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { near: new Set(), arrive: new Set(), place: new Set(), travel: new Set(), fps: new Set(), step: new Set() };
 
 export function on<K extends keyof LinkEvents>(key: K, fn: LinkEvents[K]): () => void {
   handlers[key].add(fn);

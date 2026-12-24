@@ -339,6 +339,42 @@ export const foeFileSchema = z.object({
 });
 export type Foe = z.infer<typeof foeFileSchema>['foes'][number];
 
+const zoneObjectSchema = z.object({
+  id: z.string().min(1),
+  kind: z.enum(['building', 'npc', 'clue', 'foe', 'chest']),
+  sprite: z.string().min(1),
+  name: z.string().min(1),
+  at: pointSchema,
+  size: pointSchema.optional(),
+  talk: z.array(z.string().min(1)).optional(),
+  /** 故事解開之後改說這些話 */
+  later: z.array(z.string().min(1)).optional(),
+  /** 只在故事解開之前或之後出現 */
+  when: z.enum(['before', 'after']).optional(),
+  foe: z.string().optional(),
+  /** 和他說完話可以打開的商店（src/content/shops.json） */
+  shop: z.string().optional(),
+  /** 箱子裡的東西，只能拿一次 */
+  loot: z.object({ coins: z.number().int().positive().optional(), items: z.array(z.string()).optional() }).optional(),
+  /** 建築的門：at 是建築最下排的一格，to 是 rooms 裡的 id，label 是按鈕文字 */
+  door: z.object({ at: pointSchema, to: z.string().min(1), label: z.string().min(1).optional() }).optional(),
+  /** 鎮民依序走過的點，走完回到 at 再開始 */
+  path: z.array(pointSchema).min(1).max(3).optional(),
+});
+
+/** 室內：W 牆 _ 木地板 : 石板 D 門口（每間剛好一格，在最下排） */
+const roomSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  rows: z.array(z.string().regex(/^[W_:D]+$/)).min(3),
+  /** 進門後站的位置 */
+  spawn: pointSchema,
+  /** 出口門；走到這裡回到建築門外 */
+  door: pointSchema,
+  objects: z.array(zoneObjectSchema),
+});
+export type Room = z.infer<typeof roomSchema>;
+
 export const zoneSchema = z
   .object({
     id: z.string().min(1),
@@ -346,40 +382,36 @@ export const zoneSchema = z
     grade: gradeSchema,
     term: z.enum(['first', 'winter', 'second', 'summer']),
     story: z.string().min(1),
-    /** 一字一格：# 山壁 T 樹 ~ 水 H 建築（皆不可走） . 草地 = 路 B 橋 */
-    rows: z.array(z.string().regex(/^[#T~H.=B]+$/)).min(1),
+    /** 進入地點時浮現的一行題辭 */
+    epigraph: z.string().min(1).max(30).optional(),
+    /** 一字一格：# 山壁 T 樹 ~ 水 H 建築（皆不可走） . 草地 = 路 : 石板 B 橋；W _ D 只用在室內 */
+    rows: z.array(z.string().regex(/^[#T~H.=:BW_D]+$/)).min(1),
     spawn: pointSchema,
     lamp: pointSchema,
-    objects: z.array(
-      z.object({
-        id: z.string().min(1),
-        kind: z.enum(['building', 'npc', 'clue', 'foe', 'chest']),
-        sprite: z.string().min(1),
-        name: z.string().min(1),
-        at: pointSchema,
-        size: pointSchema.optional(),
-        talk: z.array(z.string().min(1)).optional(),
-        /** 故事解開之後改說這些話 */
-        later: z.array(z.string().min(1)).optional(),
-        /** 只在故事解開之前或之後出現 */
-        when: z.enum(['before', 'after']).optional(),
-        foe: z.string().optional(),
-        /** 和他說完話可以打開的商店（src/content/shops.json） */
-        shop: z.string().optional(),
-        /** 箱子裡的東西，只能拿一次 */
-        loot: z.object({ coins: z.number().int().positive().optional(), items: z.array(z.string()).optional() }).optional(),
-      }),
-    ),
+    objects: z.array(zoneObjectSchema),
+    rooms: z.array(roomSchema).optional(),
+    /** 地圖邊緣的出口；at 是最靠邊的一格，目前都通往大地圖 */
+    exits: z.array(z.object({ at: pointSchema, dir: z.enum(['north', 'south', 'east', 'west']), label: z.string().min(1) })).optional(),
     /** 主線節拍：在哪個物件觸發哪一段劇本 */
     beats: z.array(
       z.object({ object: z.string(), at: z.string(), until: z.string().optional(), objective: z.string().min(1) }),
     ),
   })
   .superRefine((zone, ctx) => {
-    const width = zone.rows[0]!.length;
-    if (zone.rows.some((row) => row.length !== width)) ctx.addIssue({ code: 'custom', path: ['rows'], message: '每一列的格數必須相同' });
+    const bad = (path: string, message: string) => ctx.addIssue({ code: 'custom', path: [path], message });
+    const rooms = zone.rooms ?? [];
+    for (const { id, rows } of [zone, ...rooms])
+      if (rows.some((row) => row.length !== rows[0]!.length)) bad('rows', `${id}：每一列的格數必須相同`);
+    const all = [...zone.objects, ...rooms.flatMap((r) => r.objects)].map((o) => o.id);
+    for (const id of new Set(all.filter((x, i) => all.indexOf(x) !== i))) bad('objects', `物件 id 重複：${id}`);
     const ids = new Set(zone.objects.map((o) => o.id));
-    for (const b of zone.beats) if (!ids.has(b.object)) ctx.addIssue({ code: 'custom', path: ['beats'], message: `找不到物件 ${b.object}` });
+    for (const b of zone.beats) if (!ids.has(b.object)) bad('beats', `找不到物件 ${b.object}`);
+    const doors = zone.objects.flatMap((o) => (o.door ? [o.door.to] : []));
+    for (const to of doors) if (!rooms.some((r) => r.id === to)) bad('rooms', `找不到房間 ${to}`);
+    for (const r of rooms) {
+      if (doors.filter((to) => to === r.id).length !== 1) bad('rooms', `${r.id} 必須剛好有一扇門通往它`);
+      if (r.rows[r.door[1]]?.[r.door[0]] !== 'D') bad('rooms', `${r.id} 的出口門不在 D 格上`);
+    }
   });
 export type Zone = z.infer<typeof zoneSchema>;
 export type ZoneObject = Zone['objects'][number];

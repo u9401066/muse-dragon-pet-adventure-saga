@@ -1,6 +1,15 @@
 /** 玩家與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
 import type Phaser from 'phaser';
 
+const VIEWS: Record<string, readonly [string, string, string]> = {};
+/** 依方向換成正面、側面或背面；沒有側面與背面圖的人只左右翻面 */
+export function face(img: Phaser.GameObjects.Image, who: string, dx: number, dy: number): void {
+  const [side, back, front] = (VIEWS[who] ??= [`${who}-side`, `${who}-back`, who]), level = Math.abs(dx) > Math.abs(dy) * 0.9, want = level ? side : dy < 0 ? back : front;
+  const key = img.scene.textures.exists(want) ? want : front;
+  if (img.texture.key !== key) img.setTexture(key);
+  if (level) img.setFlipX(dx < 0); else if (key !== front) img.setFlipX(false);
+}
+
 export class Party {
   readonly hero: Phaser.GameObjects.Image;
   readonly dragon: Phaser.GameObjects.Image;
@@ -11,15 +20,18 @@ export class Party {
 
   constructor(private scene: Phaser.Scene, x: number, y: number, private size: number, private still: boolean, private big = 1) {
     this.x = x; this.y = y;
-    this.hero = scene.add.image(x, y, 'player').setOrigin(0.5, 0.94).setScale(size / 368);
+    this.hero = scene.add.image(x, y, 'player').setOrigin(0.5, 0.94);
+    this.hero.setScale(size / this.hero.height);
     this.dragon = scene.add.image(x - 26, y + 6, 'dragon').setOrigin(0.5, 0.94).setScale((size / 400) * big);
   }
+  /** 站著時看向上（-1）或下（1） */
+  look(dy: number): void { face(this.hero, 'player', 0, dy); }
   moveTo(x: number, y: number, dt: number): void {
-    const dx = x - this.x, moved = Math.hypot(dx, y - this.y);
+    const dx = x - this.x, dy = y - this.y, moved = Math.hypot(dx, dy);
     this.x = x; this.y = y;
     if (moved > 0.05) {
       this.t += dt * 0.012;
-      if (Math.abs(dx) > 0.15) this.hero.setFlipX(dx < 0);
+      face(this.hero, 'player', dx, dy);
       const last = this.trail.at(-1);
       if (!last || Math.hypot(last.x - x, last.y - y) > 4) this.trail.push({ x, y });
       if (this.trail.length > 9) this.trail.shift();
@@ -47,12 +59,12 @@ export class Blank {
   readonly image: Phaser.GameObjects.Image;
   private last = { x: -999, y: -999 };
 
-  constructor(scene: Phaser.Scene, key: string, w: number, h: number, private cell: number, alpha: number) {
-    if (scene.textures.exists(key)) scene.textures.remove(key);
-    this.tex = scene.textures.createCanvas(key, Math.ceil(w / cell), Math.ceil(h / cell))!;
+  constructor(scene: Phaser.Scene, key: string, w: number, h: number, private cell: number, alpha: number, /** 沿用已經擦開的同一張 */ keep = false) {
+    const kept = keep && scene.textures.exists(key);
+    if (!kept && scene.textures.exists(key)) scene.textures.remove(key);
+    this.tex = kept ? (scene.textures.get(key) as Phaser.Textures.CanvasTexture) : scene.textures.createCanvas(key, Math.ceil(w / cell), Math.ceil(h / cell))!;
     this.g = this.tex.context;
-    this.g.fillStyle = '#f3e9cc';
-    this.g.fillRect(0, 0, this.tex.width, this.tex.height);
+    if (!kept) { this.g.fillStyle = '#f3e9cc'; this.g.fillRect(0, 0, this.tex.width, this.tex.height); }
     this.tex.refresh();
     this.image = scene.add.image(0, 0, key).setOrigin(0).setDisplaySize(this.tex.width * cell, this.tex.height * cell).setDepth(90000).setAlpha(alpha);
   }
