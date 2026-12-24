@@ -343,3 +343,9 @@
 | `portraits/ruben-neutral.webp` | 魯本（平常） | 903×1024 WebP，透明背景 | 182098 | `f86162545256fd6cbdee3f3188be8fd281d1d32403cc20cba2336984f5faa31f` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，寬鼻、花白大鬍子，破手套捧著砌牆石 |
 | `portraits/nisha-neutral.webp` | 妮莎（平常） | 743×1024 WebP，透明背景 | 150900 | `4f1016567fc4151a7a6cb34b8f741be5c7ed7c31c9f0b63e2f99e5a039827eb4` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，紅毛線綁辮、袖口沾羊毛，雙手捧著一團紅毛線 |
 | `portraits/ike-neutral.webp` | 艾克（平常） | 847×1024 WebP，透明背景 | 150788 | `57eaa6aca80ea50c94f6142889d6f6eb69d59709de0c546006f71c2a8c063d55` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，寬鼻、褐外套，壓低帽子，手持半張舊紙條 |
+| `foes/tankard-imp-blank.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 640x1024 WebP | 77220 | `5fbb019582abd9f7d0e80d0a117ee4d72a41a419a1fb23c75cee15ee50d2004f` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/tankard-imp-charge.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 640x1024 WebP | 104602 | `8c3a83686a12fc4d563376af6f93457df42cbf76685d8afd99cd06428f4c98c7` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/tankard-imp-restored.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 640x1024 WebP | 79324 | `ccf3bab05f804832bb7329520a84714eb83a2444629f5c4e383c1faf346dcf92` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/bookworm-blank.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 800x1024 WebP | 79992 | `0973597002e9c4558f99ed6c44ccc54c86b8a4331234c5c08dda4fb2eb6c7fdc` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/bookworm-charge.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 800x1024 WebP | 82076 | `f8c5b687b2003bc98d85ca13d3efa4605deee2211f3b6dd40cb973fbf4021a49` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
+| `foes/bookworm-restored.webp` | 岔路旅店與封印書庫・酒杯小妖及書蠹三態 | 800x1024 WebP | 86532 | `2fa019aa4e8b46697597c9060ca75f867092750a3431d31f57ee9027f31eeb4d` | ImageGen 原創、ImageMagick 切分校準，透明底，腳底 y=1018 |
