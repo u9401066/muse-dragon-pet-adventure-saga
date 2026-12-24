@@ -22,7 +22,7 @@
     "precommit": "bun run scripts/precommit-test.ts",
     "prepare": "simple-git-hooks",
     "test:edge": "bun test ./tests/engine.edge.ts",
-    "test:smoke": "bun test ./tests/engine.smoke.ts ./tests/save.smoke.ts ./tests/content.smoke.ts",
+    "test:smoke": "bun test ./tests/engine.smoke.ts ./tests/save.smoke.ts ./tests/content.smoke.ts ./tests/zone.smoke.ts",
     "typecheck": "tsc --noEmit"
   },
   "simple-git-hooks": {

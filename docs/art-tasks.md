@@ -8,7 +8,7 @@
 1. 請先只做 **P0 第 1 項**的一張圖，確認風格與透明背景正確，再做其餘項目。
 2. 風格參考：希爾薇 `assets/ref/sylvie-ref.jpg`、幼龍 `assets/ref/dragon-evolution-ref.jpg`。
    `assets/ref/fog-generals-ref.jpg`、`kingdom-map-ref.jpg` 已停用，不要參考。
-3. 地圖與場景底圖由程式繪製（墨線淡彩），不在本單範圍；本單以角色立繪、失銘者與章節插圖為主。
+3. 先做角色立繪、失銘者與章節插圖。地圖（`assets/maps/`）已有程式繪製的可用版本，要精修請見文末「地圖精修」。
 
 ## 交件規格
 
@@ -57,3 +57,10 @@
 | `portraits/elaine` | 伊蓮，觀測長，四十餘歲，女 | `astronomer in midnight blue robes with faded constellation embroidery, brass sextant at her belt, wind-tangled dark hair, polite smile that does not reach her eyes` |
 | `portraits/maree` | 瑪芮，通譯官，五十餘歲，女 | `sea-born interpreter in a weathered navy greatcoat, holding an unlit brass signal lantern, sun-lined face, distant guarded gaze` |
 | `portraits/rhodes` | 羅德，將軍，六十餘歲，男 | `veteran border general in worn plain armor and a mended crimson cloak, folded old map in his hand, boots worn through, upright posture, exhausted eyes` |
+
+## 地圖精修（選做，排在 P0 之後）
+
+- 底稿：`assets/maps/kingdom.webp`（全貌）與 `assets/maps/kingdom/`（4 × 4 塊，行走用）。
+- **只能加質感**：紙張紋理、水彩暈染、山林筆觸。海岸線、河道、道路、地點與文字的位置一律不可移動，
+  因為碰撞與座標是依底稿計算的；文字請保留原圖，不要讓繪圖模型重寫中文。
+- 先交一塊（建議 `11.webp`，長明城西北）確認能與相鄰的塊無縫接合，再做其他塊。

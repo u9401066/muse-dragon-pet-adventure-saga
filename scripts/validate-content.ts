@@ -1,13 +1,14 @@
 #!/usr/bin/env bun
 /** 題庫/劇本 JSON schema 驗證（pre-commit 只驗變更檔，ARCHITECTURE「內容管線」） */
 import { readFileSync } from 'node:fs';
-import { kingdomSchema, questionFileSchema, storyChapterSchema } from '../src/content/schema.ts';
+import { foeFileSchema, kingdomSchema, questionFileSchema, storyChapterSchema, terrainSchema, zoneSchema } from '../src/content/schema.ts';
 
 let failed = false;
 for (const path of process.argv.slice(2)) {
   const data: unknown = JSON.parse(readFileSync(path, 'utf-8'));
   const has = (key: string) => typeof data === 'object' && data !== null && key in data;
-  const schema = has('chapterId') ? storyChapterSchema : has('regions') ? kingdomSchema : questionFileSchema;
+  const schema = has('chapterId') ? storyChapterSchema : has('regions') ? kingdomSchema
+    : has('terrain') ? terrainSchema : has('rows') ? zoneSchema : has('foes') ? foeFileSchema : questionFileSchema;
   const result = schema.safeParse(data);
   if (result.success) {
     console.log(`[validate] ${path} OK`);

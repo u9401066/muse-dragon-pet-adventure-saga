@@ -2,6 +2,7 @@
 /**
  * 繪製王國全圖（手繪古地圖風），輸出 SVG。
  * 地點座標唯一來源：src/content/maps/kingdom.json；改地點先改那份資料再重畫。
+ * 同時輸出可走動的地形格 src/content/maps/kingdom-terrain.json，圖與碰撞永遠一致。
  * 用法：bun run scripts/maps/draw-kingdom.ts <輸出.svg>
  * 轉成 webp 時需安裝「霞鶩文楷 TC」（OFL 授權），做法見 docs/world-map.md。
  */
@@ -105,11 +106,13 @@ const allRoads = [...roads.map((x) => x.pts), ...lanes];
 const glyphs: { y: number; s: string }[] = [];
 const line = (d: string, w = 1.6, extra = '') => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w}" ${extra}/>`;
 
+const peaks: [number, number, number, number][] = [];
 /** 圖形範圍內若有地點或其地名，就不畫，避免遮住 */
 const covers = (x: number, y: number, w: number, h: number) =>
   sites.some(([sx, sy]) => Math.abs(sx - x) < w / 2 + 26 && sy + 26 > y - h && sy - 44 < y);
 function mountain(x: number, y: number, w: number, h: number) {
   if (covers(x, y, w * 0.72, h * 0.8)) return;
+  peaks.push([x, y, w, h]);
   const pk: P = [x + r(-0.08, 0.08) * w, y - h], L: P = [x - w / 2, y], R: P = [x + w / 2, y];
   const left = rough([L, [x - w * 0.27, y - h * r(0.42, 0.52)], pk], w * 0.06, 2);
   const right = rough([pk, [x + w * 0.2, y - h * r(0.5, 0.62)], R], w * 0.06, 2);
@@ -163,7 +166,8 @@ scatter([[245, 430], [320, 300], [440, 262], [560, 232], [700, 255], [800, 320],
 }, 24, 38);
 scatter([[250, 560], [420, 590], [640, 590], [790, 500], [850, 480], [780, 640], [520, 680], [260, 620]], 46, (x, y) => hill(x, y, r(40, 60)), 20, 36);
 // 低語林：西岸到都城之間
-scatter([[110, 590], [330, 580], [470, 660], [480, 860], [420, 985], [250, 985], [110, 1010], [70, 880]], 21, (x, y) => tree(x, y, r(0.85, 1.15), rnd() < 0.28), 15, 31);
+const forest: P[] = [[110, 590], [330, 580], [470, 660], [480, 860], [420, 985], [250, 985], [110, 1010], [70, 880]];
+scatter(forest, 21, (x, y) => tree(x, y, r(0.85, 1.15), rnd() < 0.28), 15, 31);
 scatter([[380, 1120], [480, 1010], [560, 1040], [500, 1170], [400, 1225], [280, 1230], [240, 1130]], 44, (x, y) => tree(x, y, r(0.8, 1), false), 15, 34);
 scatter([[710, 1090], [860, 1100], [840, 1190], [740, 1190]], 46, (x, y) => hill(x, y, r(40, 56)), 18, 38);
 // 舊河原：殘柱、枯草
@@ -174,8 +178,10 @@ scatter([[830, 960], [1060, 1100], [1090, 1240], [960, 1300], [840, 1200]], 46, 
   else glyphs.push({ y, s: line(`M${f(x - 7)} ${f(y)}l-3-9M${f(x - 4)} ${f(y)}v-12M${f(x - 1)} ${f(y)}l4-9M${f(x + 9)} ${f(y + 5)}l-2-7M${f(x + 12)} ${f(y + 5)}l3-7`, 1.2) });
 }, 18, 36);
 // 風切高原：崖線加短影線
+const cliffs: P[][] = [];
 const cliff = (pts: P[], len: number) => {
   const c = curve(rough(pts, 10, 1), 14);
+  cliffs.push(c);
   let s = line(path(c), 2.4);
   for (const p of c) s += line(`M${f(p[0])} ${f(p[1])}l${f(r(-2, 2))} ${f(len * r(0.55, 1.1))}`, 1.2, 'opacity=".85"');
   glyphs.push({ y: Math.max(...pts.map((p) => p[1])), s });
@@ -259,7 +265,23 @@ const big = (d: string, t: string, id: string, size = 50, sp = 18) =>
 text += big('M300 412Q560 330 830 412', '銀脊山脈', 'n1', 54, 46) + big('M95 640Q200 585 330 618', '低語林', 'n2', 50, 20)
   + big('M842 530Q950 507 1080 534', '風切高原', 'n3', 42, 10) + big('M825 1165Q950 1188 1085 1150', '舊河原', 'n4', 46, 22) + big('M690 1300Q800 1338 915 1306', '三燈灣', 'n5', 48, 18);
 const it = (x: number, y: number, t: string, rot: number, sp = 8) => label(x, y, t, 24, { c: '#5b4a33', sp, rot });
-text += it(398, 622, '墨水河', -66, 2) + it(822, 762, '灰河', 74) + it(926, 928, '故道', 42, 2) + it(300, 1052, '琉璃湖', 0, 2) + it(205, 1550, '長風海', -8, 22) + it(1050, 760, '東海', 78, 14);
+text += it(398, 622, '墨水河', -66, 2) + it(822, 762, '灰河', 74) + it(926, 928, '故道', 42, 2) + it(300, 1052, '琉璃湖', 0, 2) + it(250, 1540, '長風海', -6, 30) + it(1050, 760, '東海', 78, 14);
+
+// ── 經緯線 ─────────────────────────────────
+// 1 單位 = 0.25 公里。本初子午線通過長明塔；長明城位於北緯 42 度。
+const deg = (half: number) => `${Math.floor(Math.abs(half) / 2)}°${half % 2 ? '30′' : ''}`;
+let grid = '', ticks = '';
+for (let i = -3; i <= 3; i++) {
+  const x = K.center.at[0]! + i * K.geo.lonHalf;
+  grid += line(`M${f(x)} 40V${H - 40}`, i ? 0.8 : 1.3, `opacity="${i ? 0.3 : 0.45}" ${i ? '' : 'stroke-dasharray="14 5 3 5"'}`);
+  ticks += label(x, H - 48, i ? `${i < 0 ? '西' : '東'}經 ${deg(i)}` : '0°', 17, { c: '#5b4a33', sp: 0 });
+}
+for (let i = -3; i <= 3; i++) {
+  const y = K.center.at[1]! - i * K.geo.latHalf;
+  if (y < 60 || y > H - 60) continue;
+  grid += line(`M40 ${f(y)}H${W - 40}`, 0.8, 'opacity=".3"');
+  ticks += label(62, y - 8, `北緯 ${deg(84 + i)}`, 17, { c: '#5b4a33', sp: 0 }).replace('text-anchor="middle"', 'text-anchor="start"').replace('x="62"', 'x="48"');
+}
 
 // ── 圖框、標題、羅盤、比例尺 ────────────────────
 let frame = `<g fill="none" stroke="${INK}"><rect x="18" y="18" width="${W - 36}" height="${H - 36}" stroke-width="5"/><rect x="40" y="40" width="${W - 80}" height="${H - 80}" stroke-width="2"/></g>`;
@@ -271,7 +293,9 @@ let compass = '<g transform="translate(1040 1545)">';
 for (let i = 0; i < 16; i++) compass += line('M0-14V-84', 0.7, `transform="rotate(${i * 22.5})" opacity=".6"`);
 for (let i = 0; i < 8; i++) { const L = i % 2 ? 44 : 72; compass += `<g transform="rotate(${i * 45})" stroke="${INK}" stroke-width="1.4"><path d="M0-${L}L9-10H0z" fill="${INK}"/><path d="M0-${L}L-9-10H0z" fill="${PAPER}"/></g>`; }
 compass += `<circle r="56" fill="none" stroke="${INK}" stroke-width="1.4"/><circle r="6" fill="${RED}" stroke="${INK}"/></g>` + label(1040, 1456, '北', 28, { c: RED, w: 700 });
-const legend = `<g transform="translate(235 1615)">${line('M-170-6h110', 3, `stroke-dasharray="9 7" style="stroke:${RED}"`)}</g>` + label(265, 1617, '王國大道', 21) + `<g transform="translate(372 1622) scale(.62)" fill="${PAPER}" stroke="${INK}" stroke-width="2.4">${tower(0, 0)}</g>` + label(420, 1617, '燈塔', 21);
+const km = 1 / K.geo.kmPerUnit;
+const bar = [0, 25, 50, 75].map((k, n) => `<rect x="${k * km}" y="-7" width="${25 * km}" height="7" fill="${n % 2 ? PAPER : INK}" stroke="${INK}" stroke-width="1.5"/>`).join('');
+const legend = `<g transform="translate(96 1606)">${bar}</g>` + [0, 50, 100].map((k) => label(96 + k * km, 1590, k === 100 ? '100 公里' : String(k), 18, { sp: 0 })).join('');
 
 const [gx, gy] = at(K.finale);
 const hole = (k: number, a: number) => path(rough(Array.from({ length: 11 }, (_, i): P => {
@@ -305,12 +329,33 @@ ${rivers.map((p, i) => river(p, [7, 7, 6, 3][i]!)).join('')}
 <path d="${coasts}" fill="none" stroke="${INK}" stroke-width="3"/>
 ${lanes.map((p) => line(path(p), 1.8, 'stroke-dasharray="3 7"')).join('')}
 ${roads.map((q) => `<path d="${path(q.pts)}" fill="none" stroke="${PAPER}" stroke-width="7" opacity=".8"/><path d="${path(q.pts)}" fill="none" stroke="${RED}" stroke-width="3.2" stroke-dasharray="10 8"/>`).join('')}
+${grid}
 ${glyphs.map((g) => g.s).join('\n')}
 ${ship(330, 1395, 0.95)}${ship(800, 1560, 0.8)}${wreck}${lightship}${serpent}${clouds}
-${blank}${text}${title}${compass}${legend}
+${blank}${text}${ticks}${title}${compass}${legend}
 <rect width="${W}" height="${H}" filter="url(#paper)" opacity=".5"/><rect width="${W}" height="${H}" filter="url(#fiber)" opacity=".35"/><rect width="${W}" height="${H}" fill="url(#edge)"/>
 ${frame}
 </svg>`;
 const out = process.argv[2] ?? 'dist/kingdom.svg';
 writeFileSync(out, svg);
 console.log(`已輸出 ${out}（${Math.round(svg.length / 1024)} KB）`);
+
+// ── 地形格：圖上看得到的，腳下就走得到 ─────────────────
+const CELL = K.geo.cell;
+const rows: string[] = [];
+for (let y = CELL / 2; y < H; y += CELL) {
+  let row = '';
+  for (let x = CELL / 2; x < W; x += CELL) {
+    const p: P = [x, y];
+    const dry = inside(p, land) || isles.some((q) => inside(p, q));
+    const blankHere = Math.hypot((x - gx) / 118, (y - gy) / 96) < 1;
+    row += blankHere ? '?'
+      : allRoads.some((q) => nearLine(p, q, 13)) || sites.some((q) => dist(p, q) < 26) || dist(p, at(K.center)) < 60 ? (dry ? '=' : 'b')
+      : !dry ? '~'
+      : inside(p, lake) || rivers.some((q) => nearLine(p, q, 9)) ? '~'
+      : peaks.some(([mx, my, w, h]) => Math.abs(x - mx) < w * 0.4 && y > my - h * 0.5 && y < my + 4) || cliffs.some((c) => nearLine(p, c, 9)) ? '^'
+      : inside(p, forest) ? 't' : '.';
+  }
+  rows.push(row);
+}
+writeFileSync('src/content/maps/kingdom-terrain.json', JSON.stringify({ cell: CELL, terrain: rows }, null, 1) + '\n');

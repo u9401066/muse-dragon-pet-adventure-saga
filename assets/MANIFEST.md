@@ -7,4 +7,20 @@
 | 檔案 | 用途 | 尺寸 / 格式 | 位元組 | SHA-256 | 來源與授權 |
 |---|---|---|---|---|---|
 | `items/item-star-berry.webp` | 星莓果：幼龍食物，餵食按鈕與背包圖示 | 512×512 WebP，透明背景 | 72374 | `3949a6fed33cfc83aff9e8939d0442ce16d9082d1ce16c94d11d443f2949f56c` | 本專案以 SVG 自繪；原始檔 `items/src/item-star-berry.svg`（供修改，不載入遊戲） |
-| `maps/kingdom.webp` | 洛恩王國全圖 | 1800×2520 WebP | 365528 | `c44d430779950ef2be4aec0c36151633e5a452dc9e376ed2a737c181db4ea7a0` | 本專案以程式繪製（`scripts/maps/draw-kingdom.ts`）；字型霞鶩文楷 TC（OFL） |
+| `maps/kingdom.webp` | 洛恩王國全圖 | 1800×2520 WebP | 374842 | `320f9901998f6107811b8044ebd8053c12cd8c5c4c7b9583f8a311fb738a41da` | 本專案以程式繪製（`scripts/maps/draw-kingdom.ts`）；字型霞鶩文楷 TC（OFL） |
+| `maps/kingdom/00.webp` | 可行走全圖第 1 列第 1 欄 | 1200×1680 WebP | 49524 | `7b2f109a4057bf0a04417d733af405b7b33d99b78a191050fe7fe1a8fbd7dc58` | 同上 |
+| `maps/kingdom/01.webp` | 可行走全圖第 1 列第 2 欄 | 1200×1680 WebP | 98744 | `56660e583e791233b68f509a1e9f79ab4468003099bfe702e75328fddaaa3f60` | 同上 |
+| `maps/kingdom/02.webp` | 可行走全圖第 1 列第 3 欄 | 1200×1680 WebP | 75154 | `fef0e462971400b33a39f51bffa9e52e5c6ddca6329cccff49c57b29c1858f4a` | 同上 |
+| `maps/kingdom/03.webp` | 可行走全圖第 1 列第 4 欄 | 1200×1680 WebP | 32486 | `080945ee6bf651aead3a5dc401413a4e1195877bfad6fb1ba64b77c11a668506` | 同上 |
+| `maps/kingdom/10.webp` | 可行走全圖第 2 列第 1 欄 | 1200×1680 WebP | 107122 | `23e9ea9c92c889490c5a283e98da9615e0667a38226f8d918518985f7c597df7` | 同上 |
+| `maps/kingdom/11.webp` | 可行走全圖第 2 列第 2 欄 | 1200×1680 WebP | 127842 | `ff8a03eefbe368c0ecb57e498d2530d347389b82fc7dbddea4f418ffe5036b41` | 同上 |
+| `maps/kingdom/12.webp` | 可行走全圖第 2 列第 3 欄 | 1200×1680 WebP | 88670 | `3a2a57daab198f0839396e81f8810c1472510b69129675909e9b41c7e6f97b8f` | 同上 |
+| `maps/kingdom/13.webp` | 可行走全圖第 2 列第 4 欄 | 1200×1680 WebP | 70038 | `633638a6a96fca033275656e7cbf758aaf5ebee0407db8f55f2a281752032c94` | 同上 |
+| `maps/kingdom/20.webp` | 可行走全圖第 3 列第 1 欄 | 1200×1680 WebP | 83572 | `64cddc0a5ea00a99d741e05f4030c154b99109ea7ac143b2927025793446a8a7` | 同上 |
+| `maps/kingdom/21.webp` | 可行走全圖第 3 列第 2 欄 | 1200×1680 WebP | 93088 | `942b09ea56427b550a84ca7198dc7e39cd4bf60a98a2e050225c5f6735c3dca9` | 同上 |
+| `maps/kingdom/22.webp` | 可行走全圖第 3 列第 3 欄 | 1200×1680 WebP | 84256 | `904045722d5b696b802581e3916f881898c19cb932cce36dcfbdc1f47cac648a` | 同上 |
+| `maps/kingdom/23.webp` | 可行走全圖第 3 列第 4 欄 | 1200×1680 WebP | 57182 | `25549a7567ee2ed5253fc4c96e4e2c4c3fb25fdbe14aefd6099876a0b83e5719` | 同上 |
+| `maps/kingdom/30.webp` | 可行走全圖第 4 列第 1 欄 | 1200×1680 WebP | 36264 | `dab5753483d6502053f270240d3ff2806be6791547ccffa9a741f35c478fa396` | 同上 |
+| `maps/kingdom/31.webp` | 可行走全圖第 4 列第 2 欄 | 1200×1680 WebP | 56988 | `b2acfc3edf751de4ad3dc280e90d7e5746ac070d78d63eed1813152ba6b5a7d0` | 同上 |
+| `maps/kingdom/32.webp` | 可行走全圖第 4 列第 3 欄 | 1200×1680 WebP | 64150 | `36fcf623a60115d9e27b5a85c1d71fe0652079b8d506806d7a01ddc3213f6e2f` | 同上 |
+| `maps/kingdom/33.webp` | 可行走全圖第 4 列第 4 欄 | 1200×1680 WebP | 47066 | `7fd01b30a5a0ccfcdaf1fdab061db2f7327212c43c2e3c57e1606e5a3c7c6a55` | 同上 |

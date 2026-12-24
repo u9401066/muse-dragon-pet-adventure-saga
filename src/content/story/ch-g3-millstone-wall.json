@@ -131,6 +131,11 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "牠在害怕。我擋住牠，你念牠身上的字。慢慢來，念對就好。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "battle",
+      "foe": "stone-ox",
       "next": "n10"
     },
     "n10": {

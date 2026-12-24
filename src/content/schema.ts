@@ -114,6 +114,8 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     questions: z.array(readingQuestionSchema).min(2).max(6),
     next: z.string().min(1),
   }),
+  /** 劇情戰：foe 對應 src/content/foes.json；落敗可重來，勝利才往下走 */
+  z.object({ type: z.literal('battle'), foe: z.string().min(1), next: z.string().min(1) }),
   z.object({
     type: z.literal('choice'),
     prompt: z.string().min(1),
@@ -175,7 +177,7 @@ export const storyChapterSchema = z
     };
     check(ch.startNode, ['startNode']);
     for (const [id, node] of Object.entries(ch.nodes)) {
-      if (node.type === 'narration' || node.type === 'line' || node.type === 'passage') {
+      if (node.type === 'narration' || node.type === 'line' || node.type === 'passage' || node.type === 'battle') {
         check(node.next, ['nodes', id, 'next']);
       }
       if (node.type === 'passage') {
@@ -209,6 +211,8 @@ export const kingdomSchema = z
     size: pointSchema,
     title: z.string().min(1),
     year: z.number().int(),
+    /** 1 單位＝kmPerUnit 公里；latHalf／lonHalf 為半度的單位數；本初子午線通過長明塔；pxPerUnit 為行走時的放大倍率 */
+    geo: z.object({ kmPerUnit: z.number().positive(), latHalf: z.number().positive(), lonHalf: z.number().positive(), centerLat: z.number(), cell: z.number().positive(), pxPerUnit: z.number().positive() }),
     center: placeSchema,
     practice: placeSchema.extend({ grade: gradeSchema }),
     finale: placeSchema.extend({ grade: gradeSchema, hidden: z.literal(true) }),
@@ -239,3 +243,69 @@ export const kingdomSchema = z
   });
 
 export type Kingdom = z.infer<typeof kingdomSchema>;
+
+/** 大地圖地形格：. 平原 t 森林（慢） = 大道（快） b 航線 ^ 山崖 ~ 水 ? 白蝕（後三者不可走） */
+export const terrainSchema = z.object({
+  cell: z.number().positive(),
+  terrain: z.array(z.string().regex(/^[.t=b^~?]+$/)).min(1),
+});
+export type Terrain = z.infer<typeof terrainSchema>;
+
+// ── 地區地圖與對手 ─────────────────────────────────────
+
+/** 失銘者種類；對應的學科見 src/engine/foe.ts（WORLD §7.2.1） */
+export const foeKindSchema = z.enum(['stone', 'paper', 'sea', 'wild', 'relic']);
+
+export const foeFileSchema = z.object({
+  foes: z.array(
+    z.object({
+      id: z.string().min(1),
+      name: z.string().min(1),
+      kind: foeKindSchema,
+      /** 程度＝年級；大於小孩檔案年級時顯示「太難」 */
+      level: gradeSchema,
+      hp: z.number().int().positive(),
+      power: z.number().int().positive(),
+      intro: z.string().min(1),
+      restored: z.string().min(1),
+    }),
+  ),
+});
+export type Foe = z.infer<typeof foeFileSchema>['foes'][number];
+
+export const zoneSchema = z
+  .object({
+    id: z.string().min(1),
+    name: z.string().min(1),
+    grade: gradeSchema,
+    term: z.enum(['first', 'winter', 'second', 'summer']),
+    story: z.string().min(1),
+    /** 一字一格：# 山壁 T 樹 ~ 水 H 建築（皆不可走） . 草地 = 路 B 橋 */
+    rows: z.array(z.string().regex(/^[#T~H.=B]+$/)).min(1),
+    spawn: pointSchema,
+    lamp: pointSchema,
+    objects: z.array(
+      z.object({
+        id: z.string().min(1),
+        kind: z.enum(['building', 'npc', 'clue', 'foe']),
+        sprite: z.string().min(1),
+        name: z.string().min(1),
+        at: pointSchema,
+        size: pointSchema.optional(),
+        talk: z.array(z.string().min(1)).optional(),
+        foe: z.string().optional(),
+      }),
+    ),
+    /** 主線節拍：在哪個物件觸發哪一段劇本 */
+    beats: z.array(
+      z.object({ object: z.string(), at: z.string(), until: z.string().optional(), objective: z.string().min(1) }),
+    ),
+  })
+  .superRefine((zone, ctx) => {
+    const width = zone.rows[0]!.length;
+    if (zone.rows.some((row) => row.length !== width)) ctx.addIssue({ code: 'custom', path: ['rows'], message: '每一列的格數必須相同' });
+    const ids = new Set(zone.objects.map((o) => o.id));
+    for (const b of zone.beats) if (!ids.has(b.object)) ctx.addIssue({ code: 'custom', path: ['beats'], message: `找不到物件 ${b.object}` });
+  });
+export type Zone = z.infer<typeof zoneSchema>;
+export type ZoneObject = Zone['objects'][number];

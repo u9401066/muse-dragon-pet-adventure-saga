@@ -1,0 +1,34 @@
+{
+  "foes": [
+    {
+      "id": "stone-ox",
+      "name": "停不下來的石牛",
+      "kind": "stone",
+      "level": 3,
+      "hp": 95,
+      "power": 14,
+      "intro": "牠的肩上刻著字，只剩一半看得見。",
+      "restored": "石牛低下頭。牠想起自己是石頭了。"
+    },
+    {
+      "id": "paper-kite",
+      "name": "斷線的紙鳶",
+      "kind": "paper",
+      "level": 3,
+      "hp": 55,
+      "power": 9,
+      "intro": "翅膀上原本寫滿了字，風一吹就掉一個。",
+      "restored": "紙鳶收起翅膀，變回一封摺好的信。"
+    },
+    {
+      "id": "gate-lion",
+      "name": "離開門口的門獅",
+      "kind": "stone",
+      "level": 5,
+      "hp": 170,
+      "power": 24,
+      "intro": "牠守了一扇門三百年。門不見了，牠還在找。",
+      "restored": "門獅在原地坐下，閉上眼睛。"
+    }
+  ]
+}

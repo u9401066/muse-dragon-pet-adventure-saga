@@ -2,6 +2,7 @@
   "size": [1200, 1680],
   "title": "洛恩王國全圖",
   "year": 428,
+  "geo": { "kmPerUnit": 0.25, "latHalf": 222, "lonHalf": 165, "centerLat": 42, "cell": 10, "pxPerUnit": 4 },
   "center": {
     "id": "castle",
     "name": "長明城",
