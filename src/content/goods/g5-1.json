@@ -1,0 +1,227 @@
+{
+  "items": [
+    {
+      "plan": "g5-1-01",
+      "id": "snow-rim-helm",
+      "name": "羊皮沿盔",
+      "kind": "gear",
+      "slot": "helm",
+      "price": 130,
+      "text": "盔沿下縫了一圈羊皮。趕車人把靠耳朵的兩塊剪短了，說是要聽車輪唱歌。",
+      "perk": { "kind": "time", "amount": 0.08 }
+    },
+    {
+      "plan": "g5-1-02",
+      "id": "carter-belt",
+      "name": "趕車人的腰帶",
+      "kind": "gear",
+      "slot": "belt",
+      "price": 80,
+      "text": "白線從帶頭一路縫到帶尾。有一針縫岔了，趕車人的拇指一摸就知道腰帶繫歪了沒有。",
+      "perk": { "kind": "guard", "amount": 0.03 }
+    },
+    {
+      "plan": "g5-1-03",
+      "id": "snow-road-bell",
+      "name": "雪道鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 180,
+      "text": "紅繩上打了個大結。戴著厚手套，也能把鈴從車頭解下來。",
+      "perk": { "kind": "berry", "amount": 1 }
+    },
+    {
+      "plan": "g5-1-04",
+      "id": "threshing-hat",
+      "name": "曬麥草帽",
+      "kind": "gear",
+      "slot": "helm",
+      "price": null,
+      "text": "藍布條繞著帽子一圈。以前在曬麥場上，孩子看見那抹藍，就知道該往哪兒送飯。",
+      "perk": { "kind": "hint", "amount": 1 }
+    },
+    {
+      "plan": "g5-1-06",
+      "id": "granary-watch-blade",
+      "name": "穀窖守衛劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": null,
+      "text": "十六年沒有人佩過這把劍了。護手上的麥穗，連粒與粒之間的溝都擦得乾乾淨淨。",
+      "set": "arms-5",
+      "perk": { "kind": "slash", "amount": 0.14 }
+    },
+    {
+      "plan": "g5-1-07",
+      "id": "snowpass-mittens",
+      "name": "雪嶺補皮手套",
+      "kind": "gear",
+      "slot": "gloves",
+      "price": null,
+      "text": "兩隻手套都補過。左手用的紅線細密，右手卻縫得歪歪扭扭。你試著換手拿了拿針。",
+      "set": "road-5",
+      "perk": { "kind": "slash", "amount": 0.06 }
+    },
+    {
+      "plan": "g5-1-08",
+      "id": "granary-wheat-signet",
+      "name": "穀窖麥穗戒",
+      "kind": "gear",
+      "slot": "ring",
+      "price": null,
+      "text": "往軟蠟上一按，便留下一穗麥子。你把戒面和劍柄湊在一起，兩穗麥子正好湊成一對。",
+      "set": "arms-5",
+      "perk": { "kind": "time", "amount": 0.06 }
+    },
+    {
+      "plan": "g5-1-10",
+      "id": "watch-straw",
+      "name": "站崗的稻草",
+      "kind": "material",
+      "price": null,
+      "text": "稻草騎士放下長矛，袖口滑出這一小束。繩子解開了，稻草還是站得筆直。",
+      "from": "wild"
+    },
+    {
+      "plan": "g5-1-11",
+      "id": "bushel-rim",
+      "name": "量麥斗的石沿",
+      "kind": "material",
+      "price": null,
+      "text": "石斗不再漏麥子了。拾起地上那塊碎石，裂縫裡還緊緊咬著幾粒麥子。",
+      "from": "stone"
+    },
+    {
+      "plan": "g5-1-12",
+      "id": "gatebook-twine",
+      "name": "簿子的舊麻繩",
+      "kind": "material",
+      "price": null,
+      "text": "石門邊有一捲捲用舊的繩子。你伸手去摸門簿上那條，摸到一手新麻的刺。",
+      "from": "found"
+    },
+    {
+      "plan": "g5-1-13",
+      "id": "carters-onion-cakes",
+      "name": "車伕的洋蔥餅",
+      "kind": "food",
+      "price": 12,
+      "text": "兩塊餅夾在一起帶上山。幼龍很快就弄懂，烤得最香的洋蔥藏在兩塊餅中間。",
+      "effect": { "hunger": 28, "mood": 6 }
+    },
+    {
+      "plan": "g5-1-14",
+      "id": "bart-barley-broth",
+      "name": "巴特的麥粒湯",
+      "kind": "food",
+      "price": 18,
+      "text": "巴特總等到最後才盛自己的。鍋底的麥粒吸飽了湯，咬開一顆，得趕緊張嘴吹氣。",
+      "effect": { "hunger": 43, "mood": 7 }
+    },
+    {
+      "plan": "g5-1-15",
+      "id": "snowline-apples",
+      "name": "雪線蜜蘋果",
+      "kind": "food",
+      "price": 26,
+      "text": "一顆蘋果剖成兩半，填進胡桃和蜜。幼龍挑了半天，最後把蜜快流出來的那半遞給你。",
+      "effect": { "hunger": 23, "mood": 21 }
+    },
+    {
+      "plan": "g5-1-16",
+      "id": "straw-round",
+      "name": "綠線草墊",
+      "kind": "decor",
+      "price": 100,
+      "text": "草墊邊緣有一截綠線。幼龍睡前要把它找出來，壓在尾巴底下才放心。"
+    },
+    {
+      "plan": "g5-1-17",
+      "id": "hearth-bench",
+      "name": "爐邊短凳",
+      "kind": "decor",
+      "price": 160,
+      "text": "凳面剛好夠兩個人坐。若有一個人穿著厚斗篷，就得分一半斗篷給旁邊的人。"
+    },
+    {
+      "plan": "g5-1-18",
+      "id": "snowpost-lamp",
+      "name": "雪哨小燈",
+      "kind": "decor",
+      "price": 260,
+      "text": "灰石砌的小塔只開了一扇窗。把窗口轉向牆壁，幼龍就能在牆上看見天亮。"
+    },
+    {
+      "plan": "g5-1-19",
+      "id": "pierced-ladle",
+      "name": "穿孔的湯勺",
+      "kind": "keepsake",
+      "price": null,
+      "text": "勺柄尾端有一個圓孔，孔邊磨得發白。",
+      "story": "「勺子又沉到鍋底去了！」廚房的學徒挨了罵，跑去找木匠，在柄上鑽了個孔。他把勺子拴在手腕上，這回再也沒掉過。收工時他揮手跟大夥兒道晚安，最後半勺湯，全灑在了自己的帽子上。"
+    },
+    {
+      "plan": "g5-1-20",
+      "id": "one-ear-cup",
+      "name": "獨耳木碗",
+      "kind": "keepsake",
+      "price": null,
+      "text": "小小的木碗，碗耳大得可以穿過三根手指。",
+      "story": "有個學徒把湯灑在帽子上，給大夥兒笑了好些年。後來他自己管了廚房，第一件事就叫木匠把小碗都添上耳朵。此後，來領湯的孩子能一手拎碗，一手牽著弟弟。學徒的帽子倒還是那一頂。"
+    },
+    {
+      "plan": "g5-1-21",
+      "id": "blue-axle-pin",
+      "name": "藍布車銷",
+      "kind": "keepsake",
+      "price": null,
+      "text": "一根把車輪留在車軸上的鐵銷。藍布只剩短短一截。",
+      "story": "每回上路前，趕車人都繞著車走一圈，低頭數四條藍布。有一回他數到三就停了。孩子指著車底下說，第四條掉在地上啦。趕車人趕緊卸下整車的麥子。你猜，光撿回那條布，能讓他放心上路嗎？"
+    },
+    {
+      "plan": "g5-1-22",
+      "id": "pocket-grain-cart",
+      "name": "掌心糧車",
+      "kind": "keepsake",
+      "price": null,
+      "text": "一輛小得能停在掌心裡的木車，車上沒裝糧。",
+      "story": "木匠把一輛小車送給孫女。小姑娘把它翻過來，看了看車輪，搖頭說還不能走。木匠又把四個輪子轉了一遍，個個都順。她從針線籃裡挑出一條藍布，剪成四小段，忙了整個下午才肯發車。"
+    },
+    {
+      "plan": "g5-1-23",
+      "id": "headwater-pebble",
+      "name": "冰時獸彩石",
+      "kind": "keepsake",
+      "price": null,
+      "text": "一顆扁平的灰石，石面畫著短腿、長尾巴的小獸。",
+      "story": "石橋下有孩子等著畫冰時獸。牠住在高山冷溪的石頭底下。等到天都快黑了，孩子的筆還沒沾過顏料。「翻開一塊石頭就能看見啦。」「那牠晚上住哪兒？」第二年春天，孩子才畫好這一顆。"
+    },
+    {
+      "plan": "g5-1-24",
+      "id": "upland-trout",
+      "name": "木刻的鮭",
+      "kind": "keepsake",
+      "price": null,
+      "text": "魚身上有一列深色斑點。木頭磨得很滑，握著握著就溜走了。",
+      "story": "水手把家鄉的鮭刻給山裡的孩子看，說牠們游到大海裡，長大了再回來。孩子也刻了一尾給他。兩條魚擺在一起，誰也分不清哪條是哪條。「這下可糟了，」孩子說，「我們溪裡的鮭，一輩子都沒出過海。」"
+    },
+    {
+      "plan": "g5-1-25",
+      "id": "tally-charcoal",
+      "name": "纏布的木炭",
+      "kind": "keepsake",
+      "price": null,
+      "text": "一小截木炭，握手的地方包著布，布邊印了個黑指頭。",
+      "story": "石屋牆上有一排炭畫的短線。每五道之間就留一條縫，好像在數什麼。你數到第二十道，發現底下畫了扇小門。蹲下來才看見，線上還蹲著一隻貓。原來是道籬笆。"
+    },
+    {
+      "plan": "g5-1-26",
+      "id": "worn-thimble",
+      "name": "穿了洞的頂針",
+      "kind": "keepsake",
+      "price": null,
+      "text": "銅頂針上全是小凹點，只有一個透得過光。",
+      "story": "趕車人的女兒替父親補破糧袋，拿這枚頂針把針尾往裡一推，刺了自己一下。她把頂針舉到窗前，看了半天。「爹，這麼小的洞，怎麼補？」第二天，鐵匠鋪裡多了一個來學手藝的姑娘。"
+    }
+  ]
+}
