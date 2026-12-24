@@ -2,7 +2,7 @@
   "readingId": "r3-011",
   "grade": 3,
   "genre": "bestiary",
-  "title": "刺蝟一條，重寫",
+  "title": "重寫刺蝟這一頁",
   "found": "修院學舍的動物書裡，舊的一頁旁邊貼著新的一頁",
   "source": {
     "kind": "original"
@@ -80,5 +80,5 @@
       "explanation": "老師說舊的那一頁是「書上這樣寫」，沒有人說得出誰看過；新的那一頁寫著「都是我親眼看見的」。舊的一頁本來就在書上，文中沒有說是老師寫的。"
     }
   ],
-  "status": "draft"
+  "status": "verified"
 }
