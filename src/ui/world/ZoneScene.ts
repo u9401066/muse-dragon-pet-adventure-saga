@@ -1,6 +1,7 @@
 /** 地區地圖與室內：小鎮、礦場、森林、推門走進的房間。內容全由 src/content/maps/<地區>.json 決定 */
 import Phaser from 'phaser';
 import type { Foe, Zone, ZoneObject } from '../../content/schema.ts';
+import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
 import { isTooHard } from '../../engine/foe.ts';
 import { atGate, doorstep, gatesOf, groundAt, isBlocked, roomZone, step, TILE, type Gate } from '../../engine/map.ts';
 import { Air, drawAir, frameAir, type Lights } from './air.ts';
@@ -23,7 +24,7 @@ export interface ZoneInit {
 export interface Pin { id: string; kind: 'main' | 'taken' | 'open' }
 const PIN = { main: ['！', '#8f2d1b'], taken: ['！', '#2f5d7c'], open: ['？', '#2f5d7c'] } as const;
 /** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
-interface Actor { o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; tag?: Phaser.GameObjects.Text }
+interface Actor { o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
 /** 人走到後面會變半透明的立牌 */
 interface Cover { img: Phaser.GameObjects.Image; l: number; r: number; t: number; b: number; hide: boolean }
 
@@ -165,7 +166,7 @@ export class ZoneScene extends Phaser.Scene {
     }
     const foe = this.d.foes.find((f) => f.id === o.foe)!, calm = this.d.calmed.includes(o.id);
     const img = this.add.image(x, y, `${foe.id}-${calm ? 'restored' : 'blank'}`).setOrigin(0.5, 0.95).setScale(0.13).setDepth(y), actor: Actor = { o, img, home: foot, goal: foot, stops, leg: 0, rest: 0 };
-    this.tinted.push(img);
+    this.tinted.push(img); this.dressFoe(actor, foe, calm ? 'restored' : 'blank');
     if (!calm) {
       const hard = isTooHard(foe.level, this.d.childGrade);
       actor.tag = this.add.text(x, y - 62, hard ? '太難' : foe.name, { fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold', color: hard ? '#fff6e0' : INK, backgroundColor: hard ? '#8f2d1b' : '#f7eed6', padding: { x: 6, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000);
@@ -262,6 +263,17 @@ export class ZoneScene extends Phaser.Scene {
     });
   }
 
+  /** 墨線圖先頂著，正式圖縮好就換上；名牌跟著身高移動 */
+  private dressFoe(a: Actor, foe: Foe, pose: 'blank' | 'restored'): void {
+    const { img } = a;
+    void foeOnMap(this.textures, foe.id, pose).then((key) => {
+      if (!key || !img.active || this.d.calmed.includes(a.o.id) !== (pose === 'restored')) return;
+      img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(foe.height));
+      a.rise = foe.height * PER_METER + 8;
+      a.tag?.setY(img.y - a.rise);
+    });
+  }
+
   openChest(id: string): void {
     this.d.opened.push(id);
     this.chests.get(id)?.setTexture(this.props.look('chest-open').key);
@@ -271,7 +283,8 @@ export class ZoneScene extends Phaser.Scene {
     const a = this.actors.find((e) => e.o.id === id);
     if (!a) return;
     this.d.calmed.push(id);
-    a.img.setTexture(`${a.o.foe}-restored`);
+    a.img.setTexture(`${a.o.foe}-restored`).setScale(0.13);
+    this.dressFoe(a, this.d.foes.find((f) => f.id === a.o.foe)!, 'restored');
     a.tag?.destroy();
     delete a.tag;
   }
@@ -322,7 +335,7 @@ export class ZoneScene extends Phaser.Scene {
     if (this.blank?.image.alpha) this.blank.wipe(p.x, p.y, 230 * (1 + boots.sight));
     for (const a of this.actors) {
       if (!held && !this.d.calmed.includes(a.o.id)) { if (a.o.kind === 'npc') this.stroll(a, dt, time); else this.roam(a, dt); }
-      a.tag?.setPosition(a.img.x, a.img.y - 62 + (this.d.still ? 0 : Math.sin(time / 400) * 2));
+      a.tag?.setPosition(a.img.x, a.img.y - (a.rise ?? 62) + (this.d.still ? 0 : Math.sin(time / 400) * 2));
     }
     this.pin(time);
     for (const c of this.covers) {
@@ -357,8 +370,8 @@ export class ZoneScene extends Phaser.Scene {
 
   /** 手邊最近、可以互動的東西；站在門口時門優先 */
   private closest(x: number, y: number): Near | null {
-    let best: Near | null = null, bestD = 54;
-    for (const g of this.gates) if (atGate(g, x, y)) { best = g; bestD = g.to === 'kingdom' ? 0 : Math.hypot(x - g.x, y - g.y) - 20; }
+    let best: Near | null = null, bestD = 54, goal: Near | null = null, goalD = 60, atDoor = false;
+    for (const g of this.gates) if (atGate(g, x, y)) { atDoor = true; best = g; bestD = g.to === 'kingdom' ? 0 : Math.hypot(x - g.x, y - g.y) - 20; }
     for (const o of this.map.objects) {
       if (o.kind === 'foe' && this.d.calmed.includes(o.id)) continue;
       const a = this.actors.find((e) => e.o === o), [w, h] = o.size ?? [1, 1];
@@ -367,9 +380,10 @@ export class ZoneScene extends Phaser.Scene {
       let d = Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
       if (o.kind === 'building') d += 14;
       if (o.kind === 'npc') d -= 18; // 人站在桌邊時，先和人說話
-      if (this.targets.has(o.id)) d -= 24;
+      // 目標在手邊就先給目標，不會被旁邊的桌椅搶走
+      if (this.targets.has(o.id) && d < goalD) { goal = o; goalD = d; }
       if (d < bestD) { best = o; bestD = d; }
     }
-    return best;
+    return atDoor ? best : goal ?? best;
   }
 }

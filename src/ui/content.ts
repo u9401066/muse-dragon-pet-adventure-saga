@@ -1,5 +1,5 @@
-/** 內容載入：JSON 經 Zod 驗證後才進遊戲 */
-import { files as bankFiles } from '../content/banks.ts';
+/** 內容載入：JSON 經 Zod 驗證後才進遊戲。地圖與物品一開始就在，劇本與題庫由 packs.ts 分包加入 */
+import { chapters as listed } from '../content/catalog.ts';
 import foeJson from '../content/foes.json';
 import gearJson from '../content/gear.json';
 import { files as goods } from '../content/goods/index.ts';
@@ -8,10 +8,8 @@ import itemJson from '../content/items.json';
 import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import { files as zoneFiles } from '../content/maps/index.ts';
-import { files as questFiles } from '../content/quests/index.ts';
-import { files as storyFiles } from '../content/story/index.ts';
-import { foeFileSchema, haggleFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, setFileSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema, type Foe, type Item, type Quest, type Question, type ReadingLevel, type StoryChapter, type StoryNode, type Zone } from '../content/schema.ts';
-import { files as readingFiles } from '../content/readings/index.ts';
+import type { Pack } from '../content/pack.ts';
+import { foeFileSchema, haggleFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, setFileSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema, type Foe, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type StoryChapter, type StoryNode, type Zone } from '../content/schema.ts';
 import setJson from '../content/sets.json';
 import shopJson from '../content/shops.json';
 import type { Difficulty } from '../engine/battle.ts';
@@ -27,12 +25,14 @@ export const kingdom = kingdomSchema.parse(kingdomJson);
 export const terrain = terrainSchema.parse(terrainJson);
 const need = <T,>(v: T | undefined, what: string): T => { if (v === undefined) throw new Error(`找不到${what}`); return v; };
 
-const stories = storyFiles.map((s) => storyChapterSchema.parse(s)).filter((s) => s.status === 'published');
+const stories: StoryChapter[] = [];
 /** 可以走進去的地區，每個地區對應一章；劇本還是草稿的地區不開放 */
-export const zones: Zone[] = zoneFiles.map((z) => zoneSchema.parse(z)).filter((z) => stories.some((s) => s.chapterId === z.story)).sort((a, b) => a.grade - b.grade || TERMS.indexOf(a.term) - TERMS.indexOf(b.term));
-export const quests: Quest[] = questFiles.map((q) => questSchema.parse(q)).filter((q) => q.status === 'published' && zones.some((z) => z.id === q.zone));
+export const zones: Zone[] = zoneFiles.map((z) => zoneSchema.parse(z)).filter((z) => listed.some((s) => s.id === z.story)).sort((a, b) => a.grade - b.grade || TERMS.indexOf(a.term) - TERMS.indexOf(b.term));
+export const quests: Quest[] = [];
 /** 主線與支線的劇本，供證物與題目查詢 */
-export const scripts: (StoryChapter | Quest)[] = [...stories, ...quests];
+export const scripts: (StoryChapter | Quest)[] = [];
+/** 章名在目錄裡，不必先下載整章 */
+export const chapterTitle = (id: string): string => need(listed.find((c) => c.id === id), `章節 ${id}`).title;
 /** 正在走的一份劇本：主線的段落寫在地圖，支線的寫在自己檔案裡 */
 export interface Script { id: string; title: string; nodes: Record<string, StoryNode>; beats: Zone['beats']; quest: Quest | null; /** 這份劇本裡通用小人的名字 */ cast: Readonly<Record<string, string | undefined>> }
 const toScript = (id: string): Script | undefined => {
@@ -56,7 +56,7 @@ export const { sets } = setFileSchema.parse(setJson);
 const { shops } = shopFileSchema.parse(shopJson);
 const { haggles } = haggleFileSchema.parse(haggleJson);
 
-const banks = bankFiles.map((f) => questionFileSchema.parse(f)).map((b) => ({ ...b, questions: b.questions.filter((q) => q.status === 'published') }));
+const banks: QuestionFile[] = [];
 /** 對手種類決定學科，程度決定年級（WORLD §7.2.1） */
 export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>, wrong: readonly string[] = []): Question[] => {
   const all = banks.filter((b) => b.subject === KIND_SUBJECT[foe.kind] && b.grade === foe.level).flatMap((b) => b.questions);
@@ -90,25 +90,35 @@ export const nameOf = (speaker: string, cast?: Readonly<Record<string, string | 
 
 interface Entry { subject: Subject; difficulty: Difficulty; answer: number; prompt: string; right: string; explanation: string; /** 閱讀題的層次 */ level?: ReadingLevel; /** 聽寫題的答案 */ word?: string }
 const index = new Map<string, Entry>();
-for (const b of banks) for (const q of b.questions)
-  if (q.choices && typeof q.answer === 'number') index.set(q.id, { subject: b.subject, difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation });
+const indexBank = (b: QuestionFile) => { for (const q of b.questions)
+  if (q.choices && typeof q.answer === 'number') index.set(q.id, { subject: b.subject, difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation }); };
 /** 殘卷閱讀題算國語；提取與推論為中等，詮釋與評鑑為困難 */
-for (const s of scripts) for (const n of Object.values(s.nodes)) if (n.type === 'passage') for (const q of n.questions)
-  index.set(q.id, { subject: 'chinese', level: q.level, difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${n.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation });
+const indexScript = (s: StoryChapter | Quest) => { for (const n of Object.values(s.nodes)) if (n.type === 'passage') for (const q of n.questions)
+  index.set(q.id, { subject: 'chinese', level: q.level, difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${n.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation }); };
 /** 書庫短篇：通過盲測的才進遊戲 */
-export const readings = readingFiles.map((f) => readingSchema.parse(f)).filter((r) => r.status === 'verified');
-for (const r of readings) for (const q of r.questions)
-  index.set(q.id, { subject: 'chinese', level: q.level, difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${r.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation });
+export const readings: Reading[] = [];
+const indexReading = (r: Reading) => { for (const q of r.questions)
+  index.set(q.id, { subject: 'chinese', level: q.level, difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${r.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation }); };
 /** 聽寫字：一份劇本裡標了 listen 的句子 */
 export interface Heard { id: string; key: string; speaker: string; /** 說話的人；旁白為 null */ who: string | null; en: string; word: string; zh: string }
 export const heardIn = (script: Script): Heard[] => Object.entries(script.nodes).flatMap(([node, n]) =>
   ((n.type === 'line' || n.type === 'narration') && n.en && n.listen ? [{ id: `listen:${script.id}/${node}`, key: `${script.id}/${node}`, speaker: n.type === 'line' ? n.speaker : 'narrator', who: n.type === 'line' ? nameOf(n.speaker, script.cast) : null, en: n.en, word: n.listen, zh: n.text }] : []));
 /** 把聽寫字換成底線 */
 export const gap = (en: string, word: string): string => en.replace(new RegExp(`\\b${word}\\b`, 'i'), '＿＿＿');
-for (const s of scripts) for (const h of heardIn(scriptOf('questId' in s ? s.questId : s.chapterId)))
-  index.set(h.id, { subject: 'english', difficulty: 1, answer: -1, word: h.word, prompt: `聽寫：${gap(h.en, h.word)}`, right: h.word, explanation: h.zh });
-/** 所有閱讀題，供學習紀錄統計四個層次 */
-export const readingLevels: readonly [string, ReadingLevel][] = [...index].flatMap(([id, e]) => (e.level ? [[id, e.level] as [string, ReadingLevel]] : []));
+const indexHeard = (s: StoryChapter | Quest) => { for (const h of heardIn(scriptOf('questId' in s ? s.questId : s.chapterId)))
+  index.set(h.id, { subject: 'english', difficulty: 1, answer: -1, word: h.word, prompt: `聽寫：${gap(h.en, h.word)}`, right: h.word, explanation: h.zh }); };
+/** 加入一包內容。先整包驗證，通過才放進去，壞掉的包不會留下半套 */
+export function addPack(raw: Pack): void {
+  const s = raw.stories.map((e) => storyChapterSchema.parse(e)).filter((e) => e.status === 'published' && !stories.some((o) => o.chapterId === e.chapterId));
+  const q = raw.quests.map((e) => questSchema.parse(e)).filter((e) => e.status === 'published' && zones.some((z) => z.id === e.zone) && !quests.some((o) => o.questId === e.questId));
+  const b = raw.banks.map((e) => questionFileSchema.parse(e)).filter((e) => !banks.some((o) => o.grade === e.grade && o.subject === e.subject && o.questions[0]?.id === e.questions[0]?.id)).map((e) => ({ ...e, questions: e.questions.filter((x) => x.status === 'published') }));
+  const r = raw.readings.map((e) => readingSchema.parse(e)).filter((e) => e.status === 'verified' && !readings.some((o) => o.readingId === e.readingId));
+  stories.push(...s); quests.push(...q); scripts.push(...s, ...q); banks.push(...b); readings.push(...r);
+  b.forEach(indexBank); r.forEach(indexReading);
+  for (const e of [...s, ...q]) { indexScript(e); indexHeard(e); }
+}
+/** 已下載的閱讀題，供學習紀錄統計四個層次 */
+export const readingLevels = (): readonly [string, ReadingLevel][] => [...index].flatMap(([id, e]) => (e.level ? [[id, e.level] as [string, ReadingLevel]] : []));
 /** 現出的數學題不在索引裡，由題號還原 */
 const madeEntry = (id: string): Entry | undefined => { const q = mathById(id); return q?.choices && typeof q.answer === 'number' ? { subject: 'math', difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation } : undefined; };
 export const lookup = (id: string): Entry | undefined => index.get(id) ?? madeEntry(id);
@@ -116,7 +126,7 @@ export const lookup = (id: string): Entry | undefined => index.get(id) ?? madeEn
 /** 結算時查詢的內容（src/save/actions.ts） */
 export const content: Content = {
   question: lookup,
-  foeLevel: (id) => foes.find((f) => f.id === id)?.level,
+  foe: (id) => foes.find((f) => f.id === id),
   ending(chapter, ending) {
     const quest = quests.find((q) => q.questId === chapter);
     const n = Object.values((quest ?? stories.find((s) => s.chapterId === chapter))?.nodes ?? {}).find((e) => e.type === 'ending' && e.endingId === ending);

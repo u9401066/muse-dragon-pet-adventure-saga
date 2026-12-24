@@ -3,9 +3,10 @@
  * 動作只說「做了什麼」，獎勵一律在這裡計算；試玩版在頁面執行，
  * 正式版由 server action 以同一個函式重算，不採信前端的數字（SPEC §5）。
  */
-import type { GearSet, Haggle, Item, Shop } from '../content/schema.ts';
+import type { Foe, GearSet, Haggle, Item, Shop } from '../content/schema.ts';
 import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';
+import { awakened, breathOf, idlest, looksFor } from '../engine/breath.ts';
 import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } from '../engine/dragon.ts';
 import { cursed, perksOf } from '../engine/gear.ts';
 import { levelOf, nextStage } from '../engine/growth.ts';
@@ -30,6 +31,8 @@ export type GameAction =
   | { type: 'haggle'; choice: number }
   /** 穿上；已經穿著就脫下 */
   | { type: 'equip'; item: string }
+  /** 換上已解鎖的外觀 */
+  | { type: 'look'; look: string }
   /** 贏了解咒戰，解開詛咒 */
   | { type: 'lift'; item: string }
   /** 擺進龍巢；已經擺著就收起來 */
@@ -53,7 +56,7 @@ export const SERVER_ONLY: readonly GameAction['type'][] = ['roam', 'work'];
 /** 結算需要查的內容；查不到就不給獎勵 */
 export interface Content {
   question(id: string): { subject: Subject; difficulty: Difficulty; answer: number; /** 聽寫題的答案 */ word?: string | undefined } | undefined;
-  foeLevel(id: string): number | undefined;
+  foe(id: string): Pick<Foe, 'level' | 'kind'> | undefined;
   /** 結局的獎勵；不存在的結局回傳 undefined */
   ending(chapter: string, ending: string): (Loot & { quest?: boolean }) | undefined;
   item(id: string): Item | undefined;
@@ -71,7 +74,7 @@ export interface Result { save: SaveData; gains: Gains; refused: Refusal | null 
 
 export const BERRY = 'star-berry';
 export const CARE = { feedXp: 5, trainXp: 10, xpPerDay: 30, bondPerDay: 5, fullAt: 95, tiredAt: 15, sleepPerHour: 20, wakeAt: 80, foundXp: 15 } as const;
-export const REWARD = { answer: { 1: 5, 2: 10, 3: 20 }, winPerLevel: 10, winBerries: 2, practiceBerries: 1, answerCoins: 1, winCoinsPerLevel: 5, practiceCoins: 5, surveyCoins: 5, haggleXp: 10, surveyXp: 10, surveyBerries: 1, endingXp: 150, endingBerries: 5, questXp: 60, questBerries: 2, liftXp: 60, liftCoins: 20 } as const;
+export const REWARD = { answer: { 1: 5, 2: 10, 3: 20 }, winPerLevel: 10, winBerries: 2, practiceBerries: 1, restedBerries: 1, answerCoins: 1, winCoinsPerLevel: 5, practiceCoins: 5, surveyCoins: 5, haggleXp: 10, surveyXp: 10, surveyBerries: 1, endingXp: 150, endingBerries: 5, questXp: 60, questBerries: 2, liftXp: 60, liftCoins: 20 } as const;
 
 export const taipeiDate = (now: Date): string => new Date(now.getTime() + 8 * 3600_000).toISOString().slice(0, 10);
 export const countOf = (save: SaveData, item: string): number => save.inventory.find((i) => i.item === item)?.count ?? 0;
@@ -107,7 +110,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
   const { dragon, progress } = save, today = taipeiDate(now);
   const gains: Gains = { xp: 0, berries: 0, coins: 0, items: [], level: null, stage: null };
   const refuse = (refused: Refusal): Result => ({ save: before, gains, refused });
-  if (save.daily.date !== today) save.daily = { date: today, careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null };
+  if (save.daily.date !== today) save.daily = { date: today, careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false };
   const add = (list: string[], v: string): boolean => (list.includes(v) ? false : (list.push(v), true));
 
   const give = (item: string, n: number): void => {
@@ -134,6 +137,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       dragon.sleeping = false; // 要出門就會醒來
       const right = action.type === 'dictate' ? spelled(action.text) === spelled(q.word!) : action.choice === q.answer, times = progress.seen[action.id] ?? 0, missed = progress.wrongBook.indexOf(action.id);
       progress.subjects[q.subject] = applyAnswer(progress.subjects[q.subject], right, q.difficulty, { wrongBookRetry: missed >= 0 });
+      dragon.breaths = awakened(save);
       let day = progress.dailyStudy.find((d) => d.date === today);
       if (!day) { day = { date: today, answered: 0, correct: 0 }; progress.dailyStudy = [...progress.dailyStudy, day].slice(-7); }
       day.answered++;
@@ -149,8 +153,9 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       break;
     }
     case 'win': {
-      const level = content.foeLevel(action.foe);
-      if (level === undefined) return refuse('unknown');
+      const foe = content.foe(action.foe);
+      if (!foe) return refuse('unknown');
+      const { level } = foe, breath = breathOf(foe.kind), rested = !save.daily.rested && idlest(progress.breathed).includes(breath);
       const bonus = perksOf(save.equipment, content.item, progress.lifted, content.sets).berry;
       if (add(progress.restored, action.foe)) {
         gains.xp = REWARD.winPerLevel * level;
@@ -159,6 +164,9 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
         save.sylvie.battleXp += gains.xp;
         save.sylvie.level = sylvieLevel(save.sylvie.knightXp, save.sylvie.battleXp);
       } else if (add(save.daily.practiced, action.foe)) { gains.berries = REWARD.practiceBerries + bonus; gains.coins = REWARD.practiceCoins; }
+      // 請久沒用的氣息回來，不用扣分催孩子練弱科
+      if (rested) { gains.berries += REWARD.restedBerries; save.daily.rested = true; }
+      progress.breathed[breath] = today;
       break;
     }
     case 'survey':
@@ -228,6 +236,10 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       save.equipment[item.slot] = save.equipment[item.slot] === item.id ? null : item.id;
       break;
     }
+    case 'look':
+      if (!looksFor(save).some((l) => l.id === action.look)) return refuse('unknown');
+      dragon.look = action.look;
+      break;
     case 'lift':
       if (countOf(save, action.item) < 1 || !cursed(content.item(action.item), progress.lifted)) return refuse('unknown');
       progress.lifted.push(action.item);

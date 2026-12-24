@@ -14,10 +14,11 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | **C4 戰鬥手感與平衡** | 演出、換裝、耐久調整 ✅ 已收下。接著讓十二隻對手各有一種不同的行為（見 `docs/bestiary.md` 的個性），並依試玩回饋調數值 | `src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/world/BattleScene.ts`、`tests/duel.smoke.ts` | 2 |
 | ~~C5 裝備與用品圖~~ | ✅ 12 件已收下並接進遊戲。只剩重畫 2 件，見 C5 小節 | `assets/items/**` | 3 |
 | **C10 人物設定圖** | **27 人可以開畫，見 [`npc-list.md`](npc-list.md)**。立繪、立牌與插圖都以它為準，先交 `bart`、`glenn` | `assets/ref/npc-*.webp` | 1 |
-| **C6 人物立繪** | **18 位、40 張，清單與每人特徵見 [`portrait-list.md`](portrait-list.md)**，先畫第一優先的五位；另重畫一張不含東方元素的石磨鎮封面 | `assets/portraits/**`、`assets/scenes/**` | 2 |
+| **C6 人物立繪** | 第一優先五位、12 張 ✅ 已收下。**還有 13 位、28 張，見 [`portrait-list.md`](portrait-list.md)**，等 C10 設定圖通過再畫；另重畫一張不含東方元素的石磨鎮封面 | `assets/portraits/**`、`assets/scenes/**` | 2 |
 | **C7 戰鬥背景** | **12 張可以開畫，見 [`scene-list.md`](scene-list.md) 第 3 節**。先交空倉版 `silent-granary`、`three-lamps-harbor`、`thunder-cliff` | `assets/battle/*.webp` | 1 |
-| **C8 劇情插圖** | **47 張（章回頁、轉折、結局），見 [`scene-list.md`](scene-list.md)**。這一包最能提升整部作品的質感 | `assets/scenes/**` | 1 |
-| **C9 裝備與物品（長期）** | 520 件的名稱、說明、見聞與圖，一章一包共 20 包。**先交 `g3-1` 的文字**，見 [`item-plan.md`](item-plan.md) | `src/content/goods/**`、`assets/items/**`、`src/ui/art-list.ts`（自動產生） | 1 |
+| **C8 劇情插圖** | 首張 `ch-g5-silent-granary--t01` ✅ 方向正確，**照這個畫風往下畫其餘 46 張**，見 [`scene-list.md`](scene-list.md)。這一包最能提升整部作品的質感 | `assets/scenes/**` | 1 |
+| **C9 裝備與物品（長期）** | `g3-1` 文字 ✅ 語氣通過，**可以往下做，一次最多同時交四包**；先補 `g3-1` 那 23 件的圖。見 [`item-plan.md`](item-plan.md) | `src/content/goods/**`、`assets/items/**`、`src/ui/art-list.ts`（自動產生） | 1 |
+| **C11 龍的外觀** | 五種氣息已定案，規則見 [`elements.md`](elements.md)。先交 `flame` 一種三張（站立、吐息、受擊），確認後再畫另外四種；雙氣息十種等青年龍的內容接近時再畫 | `assets/battle/looks/**`、`src/ui/battle-art.ts`、`src/ui/world/BattleScene.ts` | 2 |
 
 `assets/MANIFEST.md` 每包都會用到：各自在自己分支加在檔尾，衝突由 Claude 處理。
 
@@ -76,3 +77,11 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 **47 張可以開畫，逐張的畫面、出場人物與規格見 [`scene-list.md`](scene-list.md) 第 2 節。**
 人物先照 [`npc-list.md`](npc-list.md) 定設定圖，再畫有配角的插圖。先交 `ch-g5-silent-granary--t01`（沒有配角）確認方向。
+
+## C11 龍的外觀
+
+- 造型照 `assets/ref/dragon-subject-lineages.webp`，體型、腳底與姿勢照現有少年龍三張（`assets/battle/actors/juvenile-*.webp`），只換鱗色、角與翼，動作與裝備掛點才能共用。
+- 檔名 `assets/battle/looks/<外觀>-<姿勢>.webp`，姿勢 `idle`、`breath`、`hurt`；規格同戰鬥主角。
+- 緋紅披巾要保留。不要畫吐出來的火或冰，由程式加。
+- 進戰鬥時依 `save.dragon.look` 換圖，沒有圖就用銀白本色；`BattleInit` 需要多傳一個外觀欄位。
+

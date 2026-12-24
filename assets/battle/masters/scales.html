@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>衡塔對證 · 第四十一頁</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#402518;background:radial-gradient(ellipse,#553323,#160f0d 70%);font:17px/1.6 Georgia,"Noto Serif CJK TC",serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(100%,530px);background:#f2e3bc;box-shadow:0 12px 55px #100904;position:relative}header{background:#301c14;color:#f7daa3;display:flex;align-items:center;justify-content:space-between;padding:12px 6%;font-size:15px;letter-spacing:.13em;border-block:1px solid #b28849}
+small{font-size:13px;letter-spacing:.1em}.room{position:relative;aspect-ratio:1.42;background:url(../tower-scales.webp) center/cover;isolation:isolate;overflow:hidden}
+.room:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 66%,#1d0e0ac9),radial-gradient(ellipse at 28% 50%,#271309ba,transparent 60%);z-index:-1}
+.room:after{content:"";position:absolute;inset:6px;border:1px solid #ffe09d66;pointer-events:none}
+img{position:absolute;bottom:7%;height:83%;right:0;filter:drop-shadow(0 5px 4px #1d1009aa);transition:opacity .8s}svg{position:absolute;width:61%;left:1%;bottom:8%;filter:drop-shadow(0 4px 4px #140c0b)}
+#beam,.plate{transform-origin:150px 60px;transition:transform 1.15s cubic-bezier(.25,1.45,.4,.93)}.plate{transform-origin:0 0}
+#ledger,#proof,#yield{opacity:0;transition:opacity .65s} [data-step="1"] #beam{transform:rotate(-10deg)}[data-step="1"] .plate{transform:rotate(10deg)}[data-step="1"] #proof,[data-step="2"] #proof,[data-step="2"] #ledger,[data-step="2"] #yield{opacity:1}[data-step="2"] #stand{opacity:0}
+article{padding:17px 6% 23px;border-top:2px solid #a47738;background:linear-gradient(110deg,#d3b77e45,transparent 40%,#e2c58666)}
+h1{font-size:23px;line-height:1.4;margin:0 0 7px;letter-spacing:.08em}p{margin:7px 0 14px;min-height:3.2em}
+button{font:inherit;font-weight:bold;font-size:16px;cursor:pointer;border-radius:4px;min-height:47px;padding:9px 6px;color:#493119;background:#ffefc9;border:1px solid #976432;box-shadow:inset 0 0 0 3px #efd39a,0 2px #a17742}
+button:active{transform:translateY(2px)}button:hover,button:focus-visible{outline:2px solid #884532;outline-offset:2px}nav{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+button:only-child{grid-column:1/-1;background:#713326;color:#fff1cb;box-shadow:inset 0 0 0 3px #522117, inset 0 0 0 4px #ca9958}
+output{color:#7b3925;display:block;font-size:15px;min-height:3.2em;margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main data-step="0">
+<header><strong>衡塔　·　對證</strong><small id="step">第一幕</small></header>
+<div class="room">
+<svg viewBox="0 0 300 250" aria-label="兩盤天平" role="img">
+<defs>
+<linearGradient id="brass"><stop stop-color="#77421e"/><stop offset=".25" stop-color="#ffe39c"/><stop offset=".47" stop-color="#d09338"/><stop offset=".82" stop-color="#7c3d15"/><stop offset="1" stop-color="#e6ab64"/></linearGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#fff0ba"/><stop offset=".45" stop-color="#b07b39"/><stop offset=".76" stop-color="#62310c"/><stop offset="1" stop-color="#ffc878"/></linearGradient>
+<g id="pan"><path d="M-40 95 0 0 40 95M0 0V95" stroke="#f0c480" stroke-width="1.8" fill="none"/><path d="M-44 95Q0 138 44 95Z" fill="url(#brass)" stroke="#fec875"/><ellipse cy="95" rx="44" ry="4" fill="#5b311b" stroke="#ffdf91" stroke-width="2"/><circle r="5" fill="url(#brass)"/></g>
+</defs>
+<g fill="url(#brass)" stroke="#e5af61" stroke-width="1"><ellipse cx="150" cy="227" rx="52" ry="8"/><path d="M102 225Q146 216 144 188L147 57 135 47 150 12 165 47 153 57 156 188Q154 216 198 225Z"/><circle cx="150" cy="186" r="10"/><path d="M140 92H160V98H140ZM134 211H166V216H134Z"/></g>
+<g id="beam">
+<path d="M55 60 Q111 58 150 43 Q189 58 245 60 Q170 60 150 76 Q130 60 55 60Z" fill="url(#rim)" stroke="#ffcf76" stroke-width="2"/>
+<g transform="translate(55 60)"><g class="plate"><use href="#pan"/><g id="proof" fill="#fbe2a8" stroke="#b97639"><path d="M-25 94L-29 67 24 63 28 94Z"/><circle cy="81" r="6" fill="#982b17"/></g></g></g>
+<g transform="translate(245 60)"><g class="plate"><use href="#pan"/><g id="ledger" stroke="#e6b45d"><rect x="-27" y="73" width="54" height="21" rx="3" fill="#632b18"/><path d="M-24 78H24V90H-24Z" fill="#ead7a3"/><path d="M-4 72H4V95H-4Z" fill="#652818"/></g></g></g>
+<circle cx="150" cy="60" r="12" fill="url(#brass)" stroke="#ffdf9e"/><circle cx="150" cy="60" r="6" fill="#7c271b"/>
+</g></svg>
+<img id="stand" src="glenn-stand.webp" alt="葛蘭捧著湯"><img id="yield" src="glenn-yield.webp" alt="葛蘭遞出帳本">
+</div>
+<article><h1></h1><p></p><nav></nav><output role="status"></output></article>
+</main>
+<script>
+const pages=[
+  ['門口的記號','葛蘭記得，每天發十二袋麥子。難民入城以後，實際每天發出去多少袋，該查什麼？','倉門簿','秋收時的帳本','秋收時還沒有難民。找找每天都在門口清點的人留下的紀錄。'],
+  ['天平偏了','倉門簿記著每天二十袋。葛蘭卻還按十二袋來算。他在哪裡寫下了自己沒有重算的事？','倉門簿','帳本第四十一頁','守門人記下發出去的麥子。要知道葛蘭怎麼想，得看他親筆寫的那一頁。'],
+  ['第四十一頁','葛蘭低下頭，把帳本放上另一端。兩本簿子並排攤開，同一個冬天，一本寫二十，一本寫十二。','再看一次']
+]
+const el=s=>document.querySelector(s)
+function show(n){
+  const [title,question,...options]=pages[n]
+  el('main').dataset.step=n
+  el('#step').textContent=['一　·　倉門','二　·　帳本','三　·　對證'][n]
+  el('h1').textContent=title
+  el('p').textContent=question
+  el('output').textContent=n===2?'每天相差八袋。四十二天後，帳上的麥子比窖裡多了三百三十六袋。':''
+  el('#stand').setAttribute('aria-hidden',n===2)
+  el('#yield').setAttribute('aria-hidden',n!==2)
+  const hint=options.length===1?'':options.pop()
+  el('nav').replaceChildren(...options.map((text,i)=>{
+    const btn=document.createElement('button')
+    btn.textContent=text
+    btn.onclick=()=>{
+      if(n===2||i===n){show((n+1)%3);el('h1').focus()}
+      else el('output').textContent=hint
+    }
+    return btn
+  }))
+}
+el('h1').tabIndex=-1
+show(0)
+</script>
+</html>

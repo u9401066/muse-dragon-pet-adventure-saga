@@ -6,7 +6,7 @@
 
 ```bash
 bun install
-bun run demo      # 產生 dist/demo.html，單一檔案，用手機或電腦瀏覽器打開即可
+bun run demo      # 產生 dist/demo.html，單一檔案，用瀏覽器打開即可；正式版在 dist/game/
 ```
 
 ## 裝進 Muse space
@@ -14,19 +14,19 @@ bun run demo      # 產生 dist/demo.html，單一檔案，用手機或電腦瀏
 space 內建的套件版本和遊戲不同（Phaser 的 eventemitter3、Zod 4、`.ts` 匯入），所以**不複製原始碼，只裝打包好的兩個檔案**，所有相依都包在裡面：
 
 ```bash
-bun install && bun run demo   # 產生 dist/demo.html（畫面）與 dist/server.js（結算）
+bun install && bun run demo   # 產生 dist/game/（分包版）與 dist/server.js（結算）
 ```
 
-1. 畫面：把 `dist/demo.html` 放成 space 的靜態檔，用同源的 iframe 顯示，寬高填滿。
+1. 畫面：把**整個 `dist/game/` 資料夾**放成 space 的靜態檔，用同源的 iframe 顯示 `game/index.html`，寬高填滿。原本的 `demo.html` 已超過 20 MB，請改用這個；說明見 [`packs.md`](packs.md)。
 2. 只試玩：到這裡就好，進度存在瀏覽器。
 3. 接資料庫（M-2）：伺服器從 `dist/server.js` 匯入 `makeActions`、`roamJob`、`workJob` 等；網頁在 iframe 載入前設定存檔位置：
 
 ```tsx
 const backend = { where: 'cloud', read: readSave, send: sendSave, remove: removeSave, write: async () => { throw new Error('請用 send'); } };
-<iframe ref={(el) => { if (el && !el.src) { (el as any).gameBackend = backend; el.src = '/demo.html'; } }} />
+<iframe ref={(el) => { if (el && !el.src) { (el as any).gameBackend = backend; el.src = '/game/index.html'; } }} />
 ```
 
-4. 每次更新 `main` 後重新打包並換掉兩個檔案即可。先前複製進 space 的原始碼可以不用。
+4. 每次更新 `main` 後重新打包，**先清空再換上整個資料夾**（檔名帶有版本碼，舊檔不會自己消失）。
 
 請用真的手機回報：
 

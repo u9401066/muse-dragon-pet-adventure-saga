@@ -1,5 +1,6 @@
 /** 存檔驗證與遷移。舊版逐版升級；讀不懂的存檔一律保留原檔、不覆寫 */
 import { z } from 'zod';
+import { BREATHS } from '../engine/breath.ts';
 import { defaultSave, SLOTS, SUBJECTS, type SaveData, type Subject, type SubjectProgress } from './types.ts';
 
 const count = z.number().int().nonnegative();
@@ -15,7 +16,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
   dragon: z.object({
     name: z.string().min(1),
     stage: z.enum(['egg', 'hatchling', 'juvenile', 'young', 'adult', 'ancient']),
-    lineage: z.enum(['flame', 'star', 'guardian']).nullable(),
+    look: z.string().default('silver'), breaths: z.array(z.enum(BREATHS)).default([]),
     needs: z.object({ hunger: pct, energy: pct, mood: pct, bond: pct }),
     xp: count,
     location: z.enum(['zong-he-kong-jian', 'cheng-bao-shu-fang', 'yi-shi-ting', 'zhuang-bei-jian', 'mo-fa-ta', 'ai-kou', 'jiao-yi-ting', 'long-chao', 'mou-xian-di-tu']),
@@ -41,14 +42,14 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
     surveyed: z.array(z.string()),
     walked: z.array(point),
     opened: z.array(z.string()),
-    lifted: z.array(z.string()).default([]),
+    lifted: z.array(z.string()).default([]), breathed: z.record(z.enum(BREATHS), z.string()).default({}),
   }),
   inventory: z.array(z.object({ item: z.string(), count })),
   equipment: z.object(Object.fromEntries(SLOTS.map((s) => [s, worn.default(null)]))),
   nest: z.array(z.string()),
   visitorLog: z.array(z.object({ nickname: z.string(), action: z.string(), at: z.string() })),
   workXpLog: z.array(z.object({ date: z.string(), source: z.string(), xp: z.number() })),
-  daily: z.object({ date: z.string(), careXp: count, careBond: count, workXp: count, found: count, practiced: z.array(z.string()), haggled: z.enum(['won', 'lost']).nullable() }),
+  daily: z.object({ date: z.string(), careXp: count, careBond: count, workXp: count, found: count, practiced: z.array(z.string()), haggled: z.enum(['won', 'lost']).nullable(), rested: z.boolean().default(false) }),
   settings: z.object({
     sound: z.boolean(), reducedMotion: z.boolean(), zhuyin: z.boolean(), time: z.enum(['standard', 'relaxed', 'off']),
     // 後來才加的設定：舊存檔沒有時補上預設值，不必升版

@@ -55,7 +55,7 @@ schema 與遷移（`server/src/db/schema.ts`，遷移檔進 repo）。
 players      { id, role: 'owner'|'guest', nickname, grade,
                guestCodeHash /* 訪客碼雜湊，唯一索引，可 null */,
                createdAt, lastSeenAt }
-dragons      { id, playerId FK, name, stage, lineage,
+dragons      { id, playerId FK, name, stage, look, breathsJson,
                needsJson /* hunger/energy/mood/bond */, xp,
                location, locationSince, sleeping, lastTick,
                lastAction, actionCount }
@@ -174,7 +174,8 @@ GitHub repo（`u9401066/muse-dragon-pet-adventure-saga`）是
   "dragon": {
     "name": "小龍",
     "stage": "hatchling",          // egg | hatchling | juvenile | young | adult | ancient
-    "lineage": null,               // flame | star | guardian（分支進化後填入）
+    "look": "silver",              // 外觀 id，見 src/engine/breath.ts
+    "breaths": [],                 // 已喚起的氣息
     "needs": { "hunger": 73, "energy": 40, "mood": 94, "bond": 13 },
     "xp": 860,
     "location": "mo-fa-ta",        // 目前漫遊的城堡房間 slug

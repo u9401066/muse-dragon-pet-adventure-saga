@@ -1,0 +1,236 @@
+{
+  "items": [
+    {
+      "plan": "g3-2-02",
+      "id": "quay-rope-boots",
+      "name": "繩底短靴",
+      "kind": "gear",
+      "slot": "boots",
+      "price": 80,
+      "text": "靴底用舊船繩編成。從沙灘走進旅店，地上就多了兩排麻花印。",
+      "perk": { "kind": "pace", "amount": 0.07 }
+    },
+    {
+      "plan": "g3-2-04",
+      "id": "oar-leather-vest",
+      "name": "划槳皮甲",
+      "kind": "gear",
+      "slot": "armor",
+      "price": null,
+      "text": "皮甲兩邊各挖去一塊，缺口像彎月。划起槳來，手臂總算不會磨破皮了。",
+      "perk": { "kind": "pace", "amount": 0.03 }
+    },
+    {
+      "plan": "g3-2-05",
+      "id": "net-menders-mitts",
+      "name": "補網手套",
+      "kind": "gear",
+      "slot": "gloves",
+      "price": null,
+      "text": "十個指頭只包了八個。兩根食指要露在外頭，才摸得出網上哪個結鬆了。",
+      "perk": { "kind": "berry", "amount": 1 }
+    },
+    {
+      "plan": "g3-2-06",
+      "id": "wayfarer-quilted-coat",
+      "name": "旅人厚布甲",
+      "kind": "gear",
+      "slot": "armor",
+      "price": null,
+      "text": "兩層麻布中間塞滿羊毛。左胸多縫了一個小口袋，裡頭的錢剛好夠搭船回家。",
+      "set": "road-3",
+      "perk": { "kind": "guard", "amount": 0.05 }
+    },
+    {
+      "plan": "g3-2-07",
+      "id": "mill-watch-brooch",
+      "name": "守夜銅扣",
+      "kind": "gear",
+      "slot": "charm",
+      "price": null,
+      "text": "石磨鎮守夜的人換班時，把這枚銅扣交給下一個人。扣上的麥穗早就摸平了。",
+      "set": "arms-3",
+      "perk": { "kind": "sight", "amount": 0.1 }
+    },
+    {
+      "plan": "g3-2-08",
+      "id": "first-flight-crest",
+      "name": "小帆額帶",
+      "kind": "gear",
+      "slot": "crest",
+      "price": null,
+      "text": "蒂莉把白帆布剪成三角形，縫在藍帶子上。幼龍一抬頭，風就把小帆吹得鼓了起來。",
+      "set": "wing-3",
+      "perk": { "kind": "breath", "amount": 0.04 }
+    },
+    {
+      "plan": "g3-2-09",
+      "id": "stamping-boots",
+      "name": "愛跺腳的靴子",
+      "kind": "gear",
+      "slot": "boots",
+      "price": null,
+      "text": "等著喝湯的時候，兩隻靴子輪流跺起腳來。排在前面的人全回過頭看你。",
+      "perk": { "kind": "pace", "amount": 0.1 },
+      "curse": {
+        "side": { "kind": "time", "amount": 0.1 },
+        "name": "敲著鞋跟的墨影",
+        "intro": "一、二、三、四！一團墨從鞋跟底下鑽出來。奇怪，每敲到第四下，墨點就拐個彎。",
+        "inscription": "聽到第四聲就轉身",
+        "trueName": "領舞靴",
+        "restored": "鞋跟底下各釘了一小片鐵。從前教人跳舞的姑娘穿著它，好讓站在最後一排、看不見她的孩子，也知道哪一步該轉身。",
+        "text": "第四下總比前三下響。蒂莉站到安諾背後，閉著眼睛也能跟著轉。"
+      }
+    },
+    {
+      "plan": "g3-2-10",
+      "id": "mistbell-patina",
+      "name": "霧鐘的銅綠",
+      "kind": "material",
+      "price": null,
+      "text": "鐘一響，這片綠殼就落在漢克的帽子上。翻過來看，裡面還印著鐘口的花紋。",
+      "from": "sea"
+    },
+    {
+      "plan": "g3-2-11",
+      "id": "treant-bud-scales",
+      "name": "老樹人的芽衣",
+      "kind": "material",
+      "price": null,
+      "text": "一小片褐色的薄殼，原來緊緊包著嫩芽。老樹人伸了個懶腰，換下了冬衣。",
+      "from": "wild"
+    },
+    {
+      "plan": "g3-2-12",
+      "id": "pitch-shaving",
+      "name": "船棚松脂",
+      "kind": "material",
+      "price": null,
+      "text": "從船板的縫裡擠出來的一滴松脂。放在手裡才暖了一會兒，就黏住了兩根手指。",
+      "from": "found"
+    },
+    {
+      "plan": "g3-2-13",
+      "id": "kelp-twists",
+      "name": "海菜脆捲",
+      "kind": "food",
+      "price": 8,
+      "text": "把海菜裹在細木棒上烤乾，再抽掉木棒。幼龍先拿它吹了聲口哨，才咬了下去。",
+      "effect": { "hunger": 24, "mood": 8 }
+    },
+    {
+      "plan": "g3-2-14",
+      "id": "harbor-fish-soup",
+      "name": "白蘿蔔魚湯",
+      "kind": "food",
+      "price": 14,
+      "text": "幼龍把湯裡的白蘿蔔吃光了，才問瑪莎：「這些魚怎麼一根刺也沒有？」",
+      "effect": { "hunger": 45, "mood": 6 }
+    },
+    {
+      "plan": "g3-2-15",
+      "id": "sailor-pear",
+      "name": "熱蜜烤梨",
+      "kind": "food",
+      "price": 22,
+      "text": "把梨心挖空，填進蜂蜜和碎胡桃。爐邊的水手教你先扶好梨，免得一刀切下去，蜜全跑了。",
+      "effect": { "hunger": 25, "mood": 20 }
+    },
+    {
+      "plan": "g3-2-16",
+      "id": "tide-shell-rosette",
+      "name": "貝殼小花",
+      "kind": "decor",
+      "price": 60,
+      "text": "蒂莉用五片貝殼排了一朵花。第六片留給幼龍，牠拿去當了指甲套。"
+    },
+    {
+      "plan": "g3-2-17",
+      "id": "quay-net-hammock",
+      "name": "補花吊床",
+      "kind": "decor",
+      "price": 120,
+      "text": "漁網破了七個洞，補網人換了七種顏色的線。幼龍一躺，肚子底下就開滿了花。"
+    },
+    {
+      "plan": "g3-2-18",
+      "id": "three-light-beacon",
+      "name": "三燈港夜燈",
+      "kind": "decor",
+      "price": 220,
+      "text": "木頭刻的小港口，三根燈柱各鑲了一片黃玻璃。背後只要點一支蠟燭，三盞燈就一起亮了。"
+    },
+    {
+      "plan": "g3-2-19",
+      "id": "yellow-waving-sleeve",
+      "name": "黃袖套",
+      "kind": "keepsake",
+      "price": null,
+      "text": "黃布上有兩道摺痕。窄的那一頭，正好套在孩子的手腕上。",
+      "story": "漁夫說，從船上看，岸邊的人都只有一根手指那麼高。女兒聽了，跑回家把黃裙子的一角剪下來，縫成袖套。第二天，她站在碼頭揮手。等船回來，她第一個跑去問：「看見我了嗎？」爸爸點頭。「那你怎麼不揮手？」漁夫看了看自己的灰袖子。"
+    },
+    {
+      "plan": "g3-2-20",
+      "id": "shipwright-half-rule",
+      "name": "歐文的短尺",
+      "kind": "keepsake",
+      "price": null,
+      "text": "尺子從「六」那裡斷了。斷口的木刺都削乾淨了。",
+      "story": "安諾剛進船匠棚那天，一腳踩斷了歐文的尺。他捧著兩截木頭和自己的錢袋，站在師傅面前。歐文只拿走長的那截。「短的給你。」往後量船板，兩個人各從一頭量過來。安諾量得慢。每回抬起頭，師傅的手都在前面等他。"
+    },
+    {
+      "plan": "g3-2-21",
+      "id": "bucket-fish-tag",
+      "name": "水桶的魚牌",
+      "kind": "keepsake",
+      "price": null,
+      "text": "從水桶提把上解下來的小木牌。翻過來，兩面都畫著魚。",
+      "story": "從前，漢克怕人拿錯桶，在洗魚的桶上掛了塊魚牌。第二天，魚牌跑到裝水給人喝的那只桶上去了。漢克把它換回來。蒂莉一看，急得直跺腳。「那只桶是空的，魚怎麼活呀？」從那天起，漢克把魚畫在桶上，連水也畫上了。"
+    },
+    {
+      "plan": "g3-2-22",
+      "id": "knotted-soup-ladle",
+      "name": "打結的湯勺",
+      "kind": "keepsake",
+      "price": null,
+      "text": "勺柄上纏著粗繩。把繩結往鍋邊一掛，勺子就不會滑下去。",
+      "story": "安諾做了一把長柄湯勺，好讓娘舀得到大鍋底下的魚。第一天，湯勺滑進鍋裡。第二天，又滑進去了。第三天，他才想到用繩子打個結。「好用嗎？」安諾問。「好用。明天能不能替我把舀鹽的勺子也綁在你爹摸不到的地方？」"
+    },
+    {
+      "plan": "g3-2-23",
+      "id": "waiting-cat-skewer",
+      "name": "烤魚的木籤",
+      "kind": "keepsake",
+      "price": null,
+      "text": "籤子一頭烤焦了，另一頭黏著幾根白貓毛。",
+      "story": "港口的規矩，第一串烤魚要留給等船的人。賣魚的老伯烤好第一串，往身旁一看，岸邊連個人影也沒有。倒有一隻貓，從天沒亮就坐在那裡。他把魚拆下來，挑乾淨了刺，放在貓面前。天黑時船靠了岸，貓跳進一個水手懷裡，老伯才知道，這串魚給對了。"
+    },
+    {
+      "plan": "g3-2-24",
+      "id": "yellow-oar-pennant",
+      "name": "槳上的黃旗",
+      "kind": "keepsake",
+      "price": null,
+      "text": "這面小旗用黃裙子剩下的布縫成。下頭那圈花邊，還沾著鹽。",
+      "story": "一條小漁船快進港了。別的槳都往水裡划，偏有一支高高舉在半空中。岸上的孩子看見槳頭綁著黃旗，急忙套上黃袖套。爸爸往左揮，她也往左揮。爸爸往右揮，她也往右揮。兩個人玩了好一會兒，船上才有人喊：「喂，能不能把槳還給我？我也想回家呀！」"
+    },
+    {
+      "plan": "g3-2-25",
+      "id": "pocket-sheep",
+      "name": "船上的木羊",
+      "kind": "keepsake",
+      "price": null,
+      "text": "用白木刻的小羊，四隻腳底下都沾了黑炭。",
+      "story": "芬恩在石板上寫下兩個海語的字，請蒂莉把木羊放在「羊」上頭。蒂莉卻把羊放在「船」上。芬恩搖頭，拿炭筆在旁邊畫了一條船，又在岸上畫了一隻羊。蒂莉拿木羊在炭灰裡踩了踩，印出一排小腳印，一直通到船上。「牠要去看住在海那邊的奶奶呀。」芬恩想了想，把羊也畫上了船。"
+    },
+    {
+      "plan": "g3-2-26",
+      "id": "split-homecoming-shell",
+      "name": "對半的貝殼",
+      "kind": "keepsake",
+      "price": null,
+      "text": "白貝殼從中間裂開。兩半合在一起，剛好拼出一圈淡紅色的花紋。",
+      "story": "港口的孩子每看見一條船平安回來，就往石堆裡塞一枚貝殼。有一天，兩個孩子為了同一條船吵了起來。「是我先看見的！」「可是船上有我娘！」那天石堆裡多了兩片碎殼。一片塞在東邊，一片塞在西邊。後來每逢漲潮，兩個人都跑去看對方那一片還在不在。"
+    }
+  ]
+}

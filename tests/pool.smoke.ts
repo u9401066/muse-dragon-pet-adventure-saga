@@ -2,6 +2,7 @@
 import { describe, expect, test } from 'bun:test';
 import { apply } from '../src/save/actions.ts';
 import { defaultSave } from '../src/save/types.ts';
+import '../src/ui/packs-all.ts';
 import { content, foes, hardQuestions, lookup, questionsFor } from '../src/ui/content.ts';
 
 const made = (id: string) => id.includes('-gen-');

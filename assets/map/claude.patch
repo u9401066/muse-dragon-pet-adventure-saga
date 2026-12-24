@@ -1,0 +1,12 @@
+diff --git a/src/ui/world/props.ts b/src/ui/world/props.ts
+index 2c085a7..e13243b 100644
+--- a/src/ui/world/props.ts
++++ b/src/ui/world/props.ts
+@@ -5,2 +5,3 @@
+ import type Phaser from 'phaser';
++import { extraSheets } from '../../../assets/map/sheets.ts';
+ import groundGrass from '../../../assets/map/ground-grass.webp';
+@@ -70,2 +71,3 @@ const HOUSE_1 = { url: houseC, foot: 0.963 }, HOUSE_2 = { url: houseB, foot: 0.9
+ export const SHEETS: Partial<Record<string, Sheet>> = {
++  ...extraSheets,
+   'ground-grass': { url: groundGrass }, 'ground-dirt': { url: groundDirt }, 'ground-cobble': { url: groundCobble }, 'ground-flag': { url: groundStone }, 'ground-plank': { url: groundPlank },

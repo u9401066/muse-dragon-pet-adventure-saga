@@ -1,0 +1,18 @@
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -192,3 +192,3 @@
+   const fight = (f: Fight) => {
+-    ready(() => needPacks([bankOf(rival(f).level), ...(f.curse ? [bankOf(3), bankOf(5)] : [])]), () => void world!.battle({ foe: rival(f), scene: zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: save!.dragon.stage, vigor: vigor(save!.progress.subjects[KIND_SUBJECT[rival(f).kind]].mastery) })
++    ready(() => needPacks([bankOf(rival(f).level), ...(f.curse ? [bankOf(3), bankOf(5)] : [])]), () => void world!.battle({ foe: rival(f), scene: zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: save!.dragon.stage, look: save!.dragon.look, vigor: vigor(save!.progress.subjects[KIND_SUBJECT[rival(f).kind]].mastery) })
+       .then(() => setOverlay({ kind: 'battle', fight: f })));
+--- a/src/ui/world/index.ts
++++ b/src/ui/world/index.ts
+@@ -4,3 +4,3 @@
+ import { dataUri, FIGURES, FOE_ART, loadImage } from './figures.ts';
+-import { ACTOR_ART, FOES, SCENES } from '../battle-art.ts';
++import { ACTOR_ART, FOES, SCENES, lookTextures } from '../battle-art.ts';
+ import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
+@@ -66,2 +66,3 @@
+       [`scene-${data.scene}`, SCENES[data.scene]],
++      ...lookTextures(data.stage, data.look),
+       ...Object.entries(ACTOR_ART).flatMap(([who, a]) => Object.entries(a.poses).map(([pose, url]): [string, string] => [`actor-${who}-${pose}`, url])),

@@ -1,17 +1,19 @@
 /** 龍巢：餵食、陪伴、成長條件、和復名的夥伴練習（SPEC §2.1、§2.2） */
 import { useState } from 'react';
 import type { Foe } from '../content/schema.ts';
+import { awakened, BREATH, breathOf, BREATHS, idlest, looksFor, vigor } from '../engine/breath.ts';
 import { levelOf, nextStage, STAGE_NAME, xpAt } from '../engine/growth.ts';
 import { berries, type GameAction, type Refusal, type Result } from '../save/actions.ts';
 import type { BookState } from '../save/book.ts';
 import type { DragonNeeds, DragonStage, SaveData } from '../save/types.ts';
 import { portraitOf } from './art.ts';
+import { LOOK } from './art-list.ts';
 import { ACTOR_ART, dragonActor } from './battle-art.ts';
 import { itemById } from './content.ts';
 import { iconOf } from './item-art.ts';
 
-export const dragonImage = (stage: DragonStage, expr = 'neutral'): string =>
-  (dragonActor(stage) === 'dragon' ? portraitOf('dragon', expr) : undefined) ?? ACTOR_ART[dragonActor(stage)]!.poses.idle;
+export const dragonImage = (stage: DragonStage, expr = 'neutral', look = 'silver'): string =>
+  LOOK[`${look}-idle`] ?? (dragonActor(stage) === 'dragon' ? portraitOf('dragon', expr) : undefined) ?? ACTOR_ART[dragonActor(stage)]!.poses.idle;
 
 const CALM = ['牠把下巴擱在你的書上。', '牠追著一粒灰塵，撲了個空。', '牠聞了聞你的袖子，打了個噴嚏。', '牠蜷在希爾薇的披風邊，一隻眼睛還看著你。'];
 const mood = (n: DragonNeeds, asleep: boolean): [string, string] =>
@@ -30,6 +32,8 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onSettin
   const [n, setN] = useState(0);
   const { dragon } = save, level = levelOf(dragon.xp), next = nextStage(save), food = berries(save);
   const [expr, line] = say ?? mood(dragon.needs, dragon.sleeping);
+  const awake = awakened(save), idle = idlest(save.progress.breathed), mate = save.daily.rested ? undefined : friends.find((f) => idle.includes(breathOf(f.kind)));
+  const looks = looksFor(save).filter((l) => l.id === 'silver' || LOOK[`${l.id}-idle`]);
   const foods = save.inventory.flatMap(({ item, count }) => { const i = itemById(item); return i?.kind === 'food' && (count > 0 || item === 'star-berry') ? [{ i, count }] : []; });
   const care = (type: 'feed' | 'pet' | 'play' | 'sleep' | 'wake', done: string, item?: string) => {
     const { refused } = act(type === 'feed' ? { type, item } : { type });
@@ -39,7 +43,7 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onSettin
   return (
     <section className="sheet nest">
       <div className="scroll">
-        <div className="den"><img key={n} className={n ? 'hop' : ''} src={dragonImage(dragon.stage, expr)} alt={STAGE_NAME[dragon.stage]} />{save.nest.length > 0 && <div className="decor">{save.nest.map((id) => { const i = itemById(id); return i && <img key={id} src={iconOf(i)} alt={i.name} />; })}</div>}<p role="status">{line}</p></div>
+        <div className="den"><img key={n} className={n ? 'hop' : ''} src={dragonImage(dragon.stage, expr, dragon.look)} alt={STAGE_NAME[dragon.stage]} />{save.nest.length > 0 && <div className="decor">{save.nest.map((id) => { const i = itemById(id); return i && <img key={id} src={iconOf(i)} alt={i.name} />; })}</div>}<p role="status">{line}</p></div>
         <h2>{STAGE_NAME[dragon.stage]}<small>{level} 級</small></h2>
         <Bar label="經驗" value={dragon.xp - xpAt(level)} max={xpAt(level + 1) - xpAt(level)} text={`還差 ${xpAt(level + 1) - dragon.xp}`} />
         <Bar label="飽食" value={dragon.needs.hunger} warn /><Bar label="精力" value={dragon.needs.energy} warn /><Bar label="心情" value={dragon.needs.mood} warn /><Bar label="親密" value={dragon.needs.bond} />
@@ -57,6 +61,11 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onSettin
         {next && <div className="grow"><h3>{next.ready ? `牠準備好長成${STAGE_NAME[next.stage]}了` : `長成${STAGE_NAME[next.stage]}需要`}</h3>
           <ul>{next.needs.map((r) => <li key={r.label} className={r.ok ? 'ok' : ''}><span>{r.label}</span><b>{r.have} / {r.want}</b></li>)}</ul>
           {next.ready && <button type="button" className="go" onClick={onEvolve}>陪牠長大</button>}</div>}
+        <div className="grow"><h3>牠的五種氣息</h3>
+          <ul className="airs">{BREATHS.map((b) => { const { name, subject, color, wakes } = BREATH[b], v = vigor(save.progress.subjects[subject].mastery);
+            return <li key={b}><b style={{ color }}>{name}</b><span>喚醒{wakes}</span><i role="meter" aria-label={`${name}旺度`} aria-valuenow={v} aria-valuemin={0} aria-valuemax={5} style={{ color }}>{[1, 2, 3, 4, 5].map((n) => <u key={n} className={n <= v ? 'on' : ''} />)}</i></li>; })}</ul>
+          <p className="soft">{awake.length ? `牠已經記住了${awake.map((b) => BREATH[b].name).join('、')}。` : '多替失名者喚名，氣息就會越來越旺。'}{mate && `牠好久沒用${BREATH[breathOf(mate.kind)].name}了，找${mate.friend}練一場，會多得 1 顆星莓。`}</p>
+          {looks.length > 1 && <div className="friends">{looks.map((l) => <button key={l.id} type="button" className="quiet" aria-pressed={l.id === dragon.look} onClick={() => act({ type: 'look', look: l.id })}>{l.name}</button>)}</div>}</div>
         {friends.length > 0 && <div className="grow"><h3>找夥伴練習</h3>
           <p className="soft">每位夥伴每天第一次練習贏了，會送你 1 顆星莓。</p>
           <div className="friends">{friends.map((f) => <button key={f.id} type="button" className="quiet" onClick={() => onPractice(f)}>{f.friend}{save.daily.practiced.includes(f.id) && <small>今天練過了</small>}</button>)}</div></div>}

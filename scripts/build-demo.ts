@@ -1,33 +1,51 @@
 #!/usr/bin/env bun
 /**
- * 打包試玩版成單一 HTML（圖片、字型、程式全部內嵌）：bun run demo → dist/demo.html。
- * 同時產生 dist/server.js：存檔結算與內容，給 Muse space 的 server action 使用（Zod 已包在裡面）。
+ * 打包：bun run demo（說明見 docs/packs.md）
+ * - dist/game/      分包版：圖片、字型、劇本與題庫各自成檔，走到才下載。正式版用這個
+ * - dist/demo.html  單一檔案版：全部內嵌，離線也能玩
+ * - dist/server.js  存檔結算與內容，給 Muse space 的 server action 使用（Zod 已包在裡面）
  */
 import { resolve } from 'node:path';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { packsOf } from './list-content.ts';
 
 process.chdir(resolve(import.meta.dir, '..')); // 從任何目錄執行都找得到字型與圖片
-const out = await Bun.build({
-  entrypoints: ['src/ui/main.tsx'], target: 'browser', minify: true,
-  define: { 'process.env.NODE_ENV': '"production"' },
-  loader: { '.woff2': 'dataurl' },
-  plugins: [{
-    name: '圖片內嵌',
-    setup(b) {
-      b.onLoad({ filter: /\.webp$/ }, ({ path }) => ({ loader: 'js', contents: `export default "data:image/webp;base64,${readFileSync(path).toString('base64')}"` }));
-    },
-  }],
-});
-if (!out.success) { console.error(out.logs.join('\n')); process.exit(1); }
-const text = async (ext: string) => (await Promise.all(out.outputs.filter((o) => o.path.endsWith(ext)).map((o) => o.text()))).join('\n');
-const js = (await text('.js')).replaceAll('</script', '<\\/script');
-const css = await text('.css');
-mkdirSync('dist', { recursive: true });
-writeFileSync('dist/demo.html', `<!doctype html>
+const define = { 'process.env.NODE_ENV': '"production"' };
+const HEAD = `<!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>幼龍養成冒險記：試玩版</title><meta name="claude:search" content="直拿手機試玩：大地圖走動、石磨鎮與無聲穀窖、閱讀殘卷、限時喚名戰、商店與裝備"><style>${css}</style></head>
-<body><div id="root"></div><script type="module">${js}</script></body></html>
-`);
-const server = await Bun.build({ entrypoints: ['src/host/server.ts'], target: 'node', outdir: 'dist', naming: 'server.js' });
-if (!server.success) { console.error(server.logs.join('\n')); process.exit(1); }
-console.log(`dist/demo.html ${(js.length / 1048576).toFixed(1)} MB（程式＋圖片）`);
+<title>幼龍養成冒險記：試玩版</title><meta name="claude:search" content="直拿手機試玩：在古地圖上旅行，走進石磨鎮、三燈港、無聲穀窖與雷痕崖，閱讀羊皮信、解開託付、限時喚名戰、照顧幼龍">`;
+const ok = <T extends { success: boolean; logs: unknown[] }>(r: T): T => { if (!r.success) { console.error(r.logs.join('\n')); process.exit(1); } return r; };
+const mb = (n: number) => `${(n / 1048576).toFixed(1)} MB`;
+mkdirSync('dist', { recursive: true });
+
+async function single() {
+  const out = ok(await Bun.build({
+    entrypoints: ['src/ui/main-single.ts'], target: 'browser', minify: true, define, loader: { '.woff2': 'dataurl' },
+    plugins: [{
+      name: '圖片內嵌',
+      setup(b) { b.onLoad({ filter: /\.webp$/ }, ({ path }) => ({ loader: 'js', contents: `export default "data:image/webp;base64,${readFileSync(path).toString('base64')}"` })); },
+    }],
+  }));
+  const text = async (ext: string) => (await Promise.all(out.outputs.filter((o) => o.path.endsWith(ext)).map((o) => o.text()))).join('\n');
+  const js = (await text('.js')).replaceAll('</script', '<\\/script'), css = await text('.css');
+  writeFileSync('dist/demo.html', `${HEAD}<style>${css}</style></head>\n<body><div id="root"></div><script type="module">${js}</script></body></html>\n`);
+  return `dist/demo.html ${mb(js.length)}（單一檔案）`;
+}
+async function split() {
+  rmSync('dist/game', { recursive: true, force: true });
+  const out = ok(await Bun.build({
+    entrypoints: ['src/ui/main-packs.ts'], target: 'browser', minify: true, define, outdir: 'dist/game', publicPath: '',
+    loader: { '.woff2': 'file', '.webp': 'file' }, naming: { entry: 'game-[hash].[ext]', asset: 'img/[name]-[hash].[ext]' },
+  }));
+  const name = (ext: string) => out.outputs.find((o) => o.path.endsWith(ext))!.path.split('/').at(-1)!;
+  mkdirSync('dist/game/packs');
+  const packs = Object.entries(packsOf()).map(([id, p]) => { const s = JSON.stringify(p); writeFileSync(`dist/game/packs/${id}.json`, s); return `${id} ${(Buffer.byteLength(s) / 1024).toFixed(0)} KB`; });
+  writeFileSync('dist/game/index.html', `${HEAD}<link rel="stylesheet" href="${name('.css')}"></head>\n<body><div id="root"><p style="font:18px serif;text-align:center;padding-top:40vh;color:#ecdcb4">翻開書頁……</p></div><script type="module" src="${name('.js')}"></script></body></html>\n`);
+  const first = out.outputs.filter((o) => /\.(js|css|woff2)$/.test(o.path)).reduce((n, o) => n + o.size, 0);
+  return `dist/game/ 程式與字型 ${mb(first)}，另有圖片 ${out.outputs.filter((o) => o.path.endsWith('.webp')).length} 張\n  ${packs.join('、')}`;
+}
+async function server() {
+  ok(await Bun.build({ entrypoints: ['src/host/server.ts'], target: 'node', outdir: 'dist', naming: 'server.js' }));
+  return 'dist/server.js';
+}
+console.log((await Promise.all([single(), split(), server()])).join('\n'));

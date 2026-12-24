@@ -15,7 +15,8 @@
   "dragon": {
     "name": "小傢伙",
     "stage": "juvenile",
-    "lineage": null,
+    "look": "silver",
+    "breaths": [],
     "needs": {
       "hunger": 62,
       "energy": 55,

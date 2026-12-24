@@ -36,6 +36,21 @@ import inBed from '../../../assets/map/in-bed.webp';
 import inTable from '../../../assets/map/in-table.webp';
 import inLadder from '../../../assets/map/in-ladder.webp';
 import inSacks from '../../../assets/map/in-sacks.webp';
+import propCrate from '../../../assets/map/prop-crate.webp';
+import propBin from '../../../assets/map/prop-bin.webp';
+import propStoneWall from '../../../assets/map/prop-stone-wall.webp';
+import propDeadTree from '../../../assets/map/prop-dead-tree.webp';
+import propBoatHull from '../../../assets/map/prop-boat-hull.webp';
+import propNet from '../../../assets/map/prop-net.webp';
+import propFishrack from '../../../assets/map/prop-fishrack.webp';
+import propAnchor from '../../../assets/map/prop-anchor.webp';
+import inShelfJars from '../../../assets/map/in-shelf-jars.webp';
+import inTableBread from '../../../assets/map/in-table-bread.webp';
+import inCandles from '../../../assets/map/in-candles.webp';
+import inTally from '../../../assets/map/in-tally.webp';
+import inSpindle from '../../../assets/map/in-spindle.webp';
+import inBrushes from '../../../assets/map/in-brushes.webp';
+import inMeasureBox from '../../../assets/map/in-measure-box.webp';
 import player from '../../../assets/map/player.webp';
 import playerSide from '../../../assets/map/player-side.webp';
 import playerBack from '../../../assets/map/player-back.webp';
@@ -65,7 +80,8 @@ import { drawBin, drawGranary, drawHouse, drawMill, drawProp, drawRock, drawTree
 interface Spots { windows?: readonly (readonly [number, number])[]; chimney?: readonly [number, number]; /** 火光的位置與半徑 */ fire?: readonly [number, number, number] }
 /** 正式圖。scale 預設 0.25（1 公尺＝圖上 128 px＝地圖 32 px）；foot 為腳底在圖高的比例 */
 export interface Sheet extends Spots { url: string; scale?: number; foot?: number; /** 牆上的字，單位為原圖像素 */ words?: { text: string; x: number; y: number; size: number } }
-const person = (url: string): Sheet => ({ url, foot: 0.94 });
+const PERSON_FOOT = 0.94;
+const person = (url: string): Sheet => ({ url, foot: PERSON_FOOT });
 const HOUSE_1 = { url: houseC, foot: 0.963 }, HOUSE_2 = { url: houseB, foot: 0.963 };
 export const SHEETS: Partial<Record<string, Sheet>> = {
   'ground-grass': { url: groundGrass }, 'ground-dirt': { url: groundDirt }, 'ground-cobble': { url: groundCobble }, 'ground-flag': { url: groundStone }, 'ground-plank': { url: groundPlank },
@@ -80,6 +96,7 @@ export const SHEETS: Partial<Record<string, Sheet>> = {
   barrel: { url: propBarrel }, well: { url: propWell }, sign: { url: propSignpost }, fence: { url: propFence }, chest: { url: propChest }, 'chest-open': { url: propChestOpen },
   lamp: { url: propLamp }, 'lamp-lit': { url: propLampLit, fire: [0, 64, 110] },
   hearth: { url: inHearth, fire: [0, 30, 190] }, bookshelf: { url: inBookshelf }, desk: { url: inDesk }, bed: { url: inBed }, table: { url: inTable }, ladder: { url: inLadder }, sacks: { url: inSacks },
+  crate: { url: propCrate }, bin: { url: propBin }, 'stone-wall': { url: propStoneWall }, 'dead-tree': { url: propDeadTree }, 'boat-hull': { url: propBoatHull }, net: { url: propNet }, fishrack: { url: propFishrack }, anchor: { url: propAnchor }, shelf: { url: inShelfJars }, 'table-bread': { url: inTableBread, fire: [-30, 53, 90] }, candles: { url: inCandles, fire: [0, 64, 130] }, tally: { url: inTally }, spindle: { url: inSpindle }, brushes: { url: inBrushes }, 'measure-box': { url: inMeasureBox },
   'player': person(player),
   'player-side': person(playerSide),
   'player-back': person(playerBack),
@@ -119,6 +136,17 @@ DRAWN['lamp-lit']!.fire = [0, 56, 110];
 for (let n = 1; n <= 3; n++) {
   DRAWN[`rock-${n}`] = { make: () => drawRock(n * 31) };
   for (const t of ['oak', 'pine', 'birch'] as const) DRAWN[`tree-${t}-${n}`] = { make: () => drawTree(t, n * 17) };
+}
+
+/** 去掉方向與狀態，取得立牌的本名 */
+const base = (key: string): string => key.replace(/-(side|back|open|lit)$/, '');
+/** 隊伍走到哪都要用的圖，一開場就載入 */
+const PARTY = ['player', 'sylvie', 'dragon', 'juvenile'];
+export const partySheets = (): string[] => Object.keys(SHEETS).filter((k) => PARTY.includes(base(k)));
+/** 進這個地區要用的圖：地面、樹石、房屋共用；人物只載入會出場的 */
+export function zoneSheets(sprites: readonly string[]): string[] {
+  const here = new Set(sprites.map(base));
+  return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && (s.foot !== PERSON_FOOT || here.has(base(k))) ? [k] : []));
 }
 
 export const DRAWN_NAMES: readonly string[] = [...new Set([...Object.keys(DRAWN), ...Object.keys(SHEETS)])];
