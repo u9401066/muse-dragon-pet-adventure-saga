@@ -1,80 +1,12 @@
-diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
-index dcbf671..0cd0e0e 100644
---- a/src/ui/world/ZoneScene.ts
-+++ b/src/ui/world/ZoneScene.ts
-@@ -9,3 +9,3 @@ import { INK } from './ink.ts';
- import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
--import { Props, spriteOf } from './props.ts';
-+import { Props, spriteOf, SHEETS } from './props.ts';
- import { Blank, face, Party } from './walker.ts';
-@@ -150,2 +150,11 @@ export class ZoneScene extends Phaser.Scene {
-     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
-+    if (o.sprite === 'granary' && SHEETS.granary) {
-+      // 原畫左牆留白，保留劇情中的天數。與建築一起淡出，避免標字懸空。
-+      const days = this.add.text(x - 73, y - 40, '一百二十日', {
-+        fontFamily: "'Kai Game', serif", fontSize: '16px', color: '#512f20', resolution: this.d.dpr,
-+      }).setOrigin(0.5).setDepth(img.depth + 0.1);
-+      const fade = () => days.setAlpha(img.alpha);
-+      this.events.on('postupdate', fade);
-+      this.events.once('shutdown', () => this.events.off('postupdate', fade));
-+    }
-     if (o.kind === 'chest') this.chests.set(o.id, img);
-@@ -159,4 +168,5 @@ export class ZoneScene extends Phaser.Scene {
-     if (o.kind === 'npc') {
--      const img = this.add.image(x, y - 4, o.sprite).setOrigin(0.5, 0.95).setDepth(y - 4);
--      img.setScale(64 / img.height); this.tinted.push(img);
-+      const sheet = SHEETS[o.sprite];
-+      const img = this.add.image(x, y - 4, o.sprite).setOrigin(0.5, sheet?.foot ?? 0.95).setDepth(y - 4);
-+      img.setScale(sheet?.scale ?? 64 / img.height); this.tinted.push(img);
-       if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 diff --git a/src/ui/world/props.ts b/src/ui/world/props.ts
-index a3be922..e6dcf9e 100644
+index 2c085a7..e13243b 100644
 --- a/src/ui/world/props.ts
 +++ b/src/ui/world/props.ts
 @@ -5,2 +5,3 @@
  import type Phaser from 'phaser';
-+import { townSheets } from '../../../assets/map/sheets.ts';
- import grass from '../../../assets/map/ground-grass.webp';
-@@ -16,2 +17,3 @@ export interface Sheet extends Spots { url: string; scale?: number; foot?: numbe
++import { extraSheets } from '../../../assets/map/sheets.ts';
+ import groundGrass from '../../../assets/map/ground-grass.webp';
+@@ -70,2 +71,3 @@ const HOUSE_1 = { url: houseC, foot: 0.963 }, HOUSE_2 = { url: houseB, foot: 0.9
  export const SHEETS: Partial<Record<string, Sheet>> = {
-+  ...townSheets,
-   'ground-grass': { url: grass },
-diff --git a/src/ui/world/walker.ts b/src/ui/world/walker.ts
-index 4341e08..58ca11c 100644
---- a/src/ui/world/walker.ts
-+++ b/src/ui/world/walker.ts
-@@ -1,2 +1,3 @@
- /** 玩家與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
-+import { actorScale, companion, FOOT } from '../../../assets/map/sheets.ts';
- import type Phaser from 'phaser';
-@@ -9,3 +10,3 @@ export function face(img: Phaser.GameObjects.Image, who: string, dx: number, dy:
-   if (img.texture.key !== key) img.setTexture(key);
--  if (level) img.setFlipX(dx < 0); else if (key !== front) img.setFlipX(false);
-+  if (level) img.setFlipX(dx < 0); else img.setFlipX(false);
- }
-@@ -15,2 +16,3 @@ export class Party {
-   readonly dragon: Phaser.GameObjects.Image;
-+  private readonly pet: string;
-   private trail: { x: number; y: number }[] = [];
-@@ -20,7 +22,7 @@ export class Party {
-
--  constructor(private scene: Phaser.Scene, x: number, y: number, private size: number, private still: boolean, private big = 1) {
-+  constructor(private scene: Phaser.Scene, x: number, y: number, private size: number, private still: boolean, big = 1) {
-     this.x = x; this.y = y;
--    this.hero = scene.add.image(x, y, 'player').setOrigin(0.5, 0.94);
--    this.hero.setScale(size / this.hero.height);
--    this.dragon = scene.add.image(x - 26, y + 6, 'dragon').setOrigin(0.5, 0.94).setScale((size / 400) * big);
-+    this.hero = scene.add.image(x, y, 'player').setOrigin(0.5, FOOT).setScale(actorScale(size));
-+    this.pet = companion(big);
-+    this.dragon = scene.add.image(x - 26, y + 6, this.pet).setOrigin(0.5, FOOT).setScale(actorScale(size));
-   }
-@@ -45,3 +47,3 @@ export class Party {
-       const k = Math.min(1, dt * 0.007);
--      if (Math.abs(goal.x - this.dragon.x) > 1) this.dragon.setFlipX(goal.x > this.dragon.x);
-+      face(this.dragon, this.pet, goal.x - this.dragon.x, goal.y - this.dragon.y);
-       this.dragon.x += (goal.x - this.dragon.x) * k;
-@@ -50,3 +52,3 @@ export class Party {
-     this.dragon.setDepth(this.dragon.y - 0.5);
--    this.dragon.scaleY = (this.size / 400) * this.big * (this.still ? 1 : 1 + Math.sin(this.scene.time.now / 260) * 0.02);
-+    this.dragon.scaleY = actorScale(this.size) * (this.still ? 1 : 1 + Math.sin(this.scene.time.now / 260) * 0.02);
-   }
++  ...extraSheets,
+   'ground-grass': { url: groundGrass }, 'ground-dirt': { url: groundDirt }, 'ground-cobble': { url: groundCobble }, 'ground-flag': { url: groundStone }, 'ground-plank': { url: groundPlank },
