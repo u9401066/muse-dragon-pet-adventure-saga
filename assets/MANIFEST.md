@@ -160,6 +160,9 @@
 | `foes/ink-wraith-blank.webp` | 墨漬鬼影失名 | 1024×945 WebP，透明背景 | 132006 | `cb60ad44cae3847ea21519dd5814d739c63af86cc619fbcd0c14ab6c120454af` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，白羽筆別在兜帽，墨影從羊皮紙伸出手，左上光、手繪墨線 |
 | `foes/ink-wraith-charge.webp` | 墨漬鬼影蓄力 | 1024×945 WebP，透明背景 | 123490 | `66a32ee0c480c88a243216be5b3f2fda81a3b7382606bb82d2d6902c5807307b` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，衣袖化成墨潮，捲起羽筆，左上光、手繪墨線 |
 | `foes/ink-wraith-restored.webp` | 墨漬鬼影復名 | 1024×945 WebP，透明背景 | 131250 | `713499cf942118c003cdbbbb32360c17849f18ca7ad4d0954448307dd42e1a00` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，還原成羊皮紙手抄本單頁，金箔小鳥和藤蔓取代文字，左上光、手繪墨線 |
+| `portraits/hank-neutral.webp` | 漢克（平常） | 870×1024 WebP，透明背景 | 129846 | `a5c1f23a0f40f4c7e18cbb4a7db625ab67022c124c74c0da79b40c282524319e` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十五歲掌鐘人，短灰鬍、厚呢帽與深綠油布外衣，手提防風燈，平常 |
+| `portraits/hank-sad.webp` | 漢克（難過） | 870×1024 WebP，透明背景 | 130008 | `cd7446c899ca4cdb0028e393fde03b5bcba2a2b57dc26f3b9ca764735e207072` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十五歲掌鐘人，短灰鬍、厚呢帽與深綠油布外衣，手提防風燈，難過 |
+| `portraits/hank-surprised.webp` | 漢克（吃驚） | 870×1024 WebP，透明背景 | 132574 | `0ce30f5a034a864a6748905265c0050d38889ac6de3ed222650ccc8aee5a469a` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十五歲掌鐘人，短灰鬍、厚呢帽與深綠油布外衣，手提防風燈，吃驚 |
 | `portraits/glenn-neutral.webp` | 葛蘭（平常） | 893×1024 WebP，透明背景 | 122404 | `ce5e20021732a0ce23f6c7ed5a6099c7606eec9815ac5b445219cf92354f7b7d` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十餘歲的司庫，寬肩、灰鬢、深藍羊毛斗篷、舊鑰匙，雙手捧木碗熱湯，平常 |
 | `portraits/glenn-weary.webp` | 葛蘭（疲倦） | 893×1024 WebP，透明背景 | 123674 | `67dcb6847b156488d06ccd2af311c16fd44e56826bf9d4b0614baa3a1a087aeb` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十餘歲的司庫，寬肩、灰鬢、深藍羊毛斗篷、舊鑰匙，雙手捧木碗熱湯，疲倦 |
 | `portraits/glenn-exposed.webp` | 葛蘭（被問倒） | 893×1024 WebP，透明背景 | 122944 | `03fadc1db93cc2631192101ad9b79bfaaea5f0c06d3bb07a0355bfda3044fc94` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十餘歲的司庫，寬肩、灰鬢、深藍羊毛斗篷、舊鑰匙，雙手捧木碗熱湯，被問倒 |
