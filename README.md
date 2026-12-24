@@ -1,4 +1,4 @@
-# Muse Dragon Pet Adventure Saga 🐉⚔️
+# 幼龍養成冒險記（Muse Dragon Pet Adventure Saga）🐉⚔️
 
 幼龍養成 × 台灣國小至國一學科 RPG 開放探索。
 
