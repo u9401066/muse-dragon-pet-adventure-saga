@@ -148,7 +148,7 @@ describe('喚名戰的預告和實際結算一致', () => {
   test('在正確的回合或維持指定狀態時答對才有劍技加成', () => {
     for (const [id, change, extra] of [
       ['parchment-wyvern', { turn: 2 }, 2], ['grain-measure', { stars: 2 }, 5],
-      ['fog-bell', { turn: 5 }, 5], ['chest-mimic', { shield: true }, 3], ['ink-wraith', { streak: 2 }, 3],
+      ['cairn-hound', { turn: 3 }, 6], ['fog-bell', { turn: 5 }, 5], ['chest-mimic', { shield: true }, 3], ['ink-wraith', { streak: 2 }, 3],
     ] as const) {
       const f = rival(id), d = { ...fresh, ...change };
       expect(clueOf(id)).toBeTruthy();
@@ -162,7 +162,7 @@ describe('喚名戰的預告和實際結算一致', () => {
     for (const [id, turn, streak, skill, extra] of [
       ['gate-gargoyle', 3, 0, 'breath', 8], ['straw-guard', 2, 0, 'breath', 6],
       ['loose-page', 1, 0, 'breath', 7], ['old-treant', 2, 2, 'breath', 5],
-      ['hollow-armor', 4, 4, 'combo', 10],
+      ['net-crab', 3, 3, 'breath', 9], ['hollow-armor', 4, 4, 'combo', 10],
     ] as const) {
       const f = rival(id), d = { ...fresh, turn, streak, stars:5 };
       expect(opening(fresh, f)).toBeUndefined();
