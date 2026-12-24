@@ -1,0 +1,70 @@
+/** 玩家與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
+import type Phaser from 'phaser';
+
+export class Party {
+  readonly hero: Phaser.GameObjects.Image;
+  readonly dragon: Phaser.GameObjects.Image;
+  private trail: { x: number; y: number }[] = [];
+  private t = 0;
+  x: number;
+  y: number;
+
+  constructor(private scene: Phaser.Scene, x: number, y: number, private size: number, private still: boolean) {
+    this.x = x; this.y = y;
+    this.hero = scene.add.image(x, y, 'player').setOrigin(0.5, 0.94).setScale(size / 368);
+    this.dragon = scene.add.image(x - 26, y + 6, 'dragon').setOrigin(0.5, 0.94).setScale(size / 400);
+  }
+  moveTo(x: number, y: number, dt: number): void {
+    const dx = x - this.x, moved = Math.hypot(dx, y - this.y);
+    this.x = x; this.y = y;
+    if (moved > 0.05) {
+      this.t += dt * 0.012;
+      if (Math.abs(dx) > 0.15) this.hero.setFlipX(dx < 0);
+      const last = this.trail.at(-1);
+      if (!last || Math.hypot(last.x - x, last.y - y) > 4) this.trail.push({ x, y });
+      if (this.trail.length > 9) this.trail.shift();
+    }
+    const walk = moved > 0.05 && !this.still;
+    const hop = walk ? Math.abs(Math.sin(this.t)) * this.size * 0.05 : 0;
+    this.hero.setPosition(x, y - hop).setDepth(y).setRotation(walk ? Math.sin(this.t) * 0.045 : 0);
+    const goal = this.trail[0] ?? { x: x - 26, y: y + 6 };
+    const far = Math.hypot(goal.x - this.dragon.x, goal.y - this.dragon.y);
+    if (far > 3 && Math.hypot(x - this.dragon.x, y - this.dragon.y) > this.size * 0.42) {
+      const k = Math.min(1, dt * 0.007);
+      if (Math.abs(goal.x - this.dragon.x) > 1) this.dragon.setFlipX(goal.x > this.dragon.x);
+      this.dragon.x += (goal.x - this.dragon.x) * k;
+      this.dragon.y += (goal.y - this.dragon.y) * k;
+    }
+    this.dragon.setDepth(this.dragon.y - 0.5);
+    this.dragon.scaleY = (this.size / 400) * (this.still ? 1 : 1 + Math.sin(this.scene.time.now / 260) * 0.02);
+  }
+}
+
+/** 白蝕：蓋在世界上的紙。走過的地方擦開，墨線與顏色長回來 */
+export class Blank {
+  private g: CanvasRenderingContext2D;
+  private tex: Phaser.Textures.CanvasTexture;
+  readonly image: Phaser.GameObjects.Image;
+  private last = { x: -999, y: -999 };
+
+  constructor(scene: Phaser.Scene, key: string, w: number, h: number, private cell: number, alpha: number) {
+    if (scene.textures.exists(key)) scene.textures.remove(key);
+    this.tex = scene.textures.createCanvas(key, Math.ceil(w / cell), Math.ceil(h / cell))!;
+    this.g = this.tex.context;
+    this.g.fillStyle = '#f3e9cc';
+    this.g.fillRect(0, 0, this.tex.width, this.tex.height);
+    this.tex.refresh();
+    this.image = scene.add.image(0, 0, key).setOrigin(0).setDisplaySize(this.tex.width * cell, this.tex.height * cell).setDepth(90000).setAlpha(alpha);
+  }
+  wipe(x: number, y: number, r: number, force = false): void {
+    if (!force && Math.hypot(x - this.last.x, y - this.last.y) < this.cell * 0.8) return;
+    this.last = { x, y };
+    const [cx, cy, cr] = [x / this.cell, y / this.cell, r / this.cell];
+    const grad = this.g.createRadialGradient(cx, cy, cr * 0.45, cx, cy, cr);
+    grad.addColorStop(0, 'rgba(0,0,0,1)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+    this.g.globalCompositeOperation = 'destination-out';
+    this.g.fillStyle = grad;
+    this.g.fillRect(cx - cr, cy - cr, cr * 2, cr * 2);
+    this.tex.refresh();
+  }
+}

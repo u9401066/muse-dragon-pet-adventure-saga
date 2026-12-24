@@ -36,7 +36,7 @@
     "n05": {
       "type": "line",
       "speaker": "sylvie",
-      "expr": "determined",
+      "expr": "surprised",
       "text": "牆角的石頭鬆了，後面塞著東西。是一封信，可是紙上什麼都沒有。",
       "next": "n06"
     },
@@ -118,6 +118,7 @@
     "n07": {
       "type": "line",
       "speaker": "thomas",
+      "expr": "gentle",
       "text": "……三遍。對，我算了三遍。坐在那張凳子上，蠟燭燒完了兩根。",
       "next": "n08"
     },
@@ -172,12 +173,14 @@
     "n12": {
       "type": "line",
       "speaker": "thomas",
+      "expr": "gentle",
       "text": "七十六。原來是七十六。你看，這麼小的一個數字，我背了十六年。",
       "next": "e01"
     },
     "n13": {
       "type": "line",
       "speaker": "thomas",
+      "expr": "gentle",
       "text": "七十六。和那天晚上一樣。我沒有記錯，我只是沒有等到有人回答。",
       "next": "e02"
     },

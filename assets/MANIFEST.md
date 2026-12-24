@@ -24,3 +24,19 @@
 | `maps/kingdom/31.webp` | 可行走全圖第 4 列第 2 欄 | 1200×1680 WebP | 56988 | `b2acfc3edf751de4ad3dc280e90d7e5746ac070d78d63eed1813152ba6b5a7d0` | 同上 |
 | `maps/kingdom/32.webp` | 可行走全圖第 4 列第 3 欄 | 1200×1680 WebP | 64150 | `36fcf623a60115d9e27b5a85c1d71fe0652079b8d506806d7a01ddc3213f6e2f` | 同上 |
 | `maps/kingdom/33.webp` | 可行走全圖第 4 列第 4 欄 | 1200×1680 WebP | 47066 | `7fd01b30a5a0ccfcdaf1fdab061db2f7327212c43c2e3c57e1606e5a3c7c6a55` | 同上 |
+| `portraits/sylvie-neutral.webp` | 希爾薇・平靜 | 780x1024 WebP | 287498 | `b9b19b48ec0914d45ee6703e90765e5e1253389fcbc4c97cc64071aefcdaa5f1` | ImageGen、ImageMagick，以 sylvie-ref.jpg 為參考，銀髮藍眼、銀甲緋紅披風、正面半身、透明背景 |
+| `foes/gate-lion-blank.webp` | 石磨鎮戰鬥對手 | 1024x932 WebP | 197070 | `616b440e4bdea674008ff842fa24c5d9f3ef996ffeada7b708f0a239e35e7a01` | ImageGen、ImageMagick，石牛失銘與復原、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
+| `foes/paper-kite-blank.webp` | 石磨鎮戰鬥對手 | 1024x1002 WebP | 170064 | `dae826f462c46653b29728bd8788859ab3777a7d9e71c8db2b4c0d7b3d520357` | ImageGen、ImageMagick，石牛失銘與復原、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
+| `foes/stone-ox-blank.webp` | 石磨鎮戰鬥對手 | 1024x856 WebP | 165084 | `13f8d1bc48a26befbccb193c150658b5e0c2459b0578e25a9a74c6fd9b9d0ca7` | ImageGen、ImageMagick，石牛失銘與復原、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
+| `foes/stone-ox-restored.webp` | 石磨鎮戰鬥對手 | 1024x847 WebP | 129580 | `bad4ce3166947612967f3589ace73c9c5593fea28cd130b7deb097244fae4b8e` | ImageGen、ImageMagick，石牛失銘與復原、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
+| `battle/millstone-dawn.webp` | 石磨鎮戰鬥背景 | 1600x900 WebP | 380784 | `b272062a436f3378428812b54b2b4267a6c03129278c3fb312b105e6db88783d` | ImageGen、ImageMagick，晨光下的水磨、麥田、糧倉與空曠石板廣場 |
+| `portraits/sylvie-gentle.webp` | 希爾薇對話表情 | 821x1024 WebP | 144862 | `5d31b4f71a235f89d1a790f56b1636fc4b435b8e5d00d4053263757ebda4a2bd` | ImageGen、ImageMagick，以平靜版為基準，銀髮騎士溫柔、堅定、驚訝、哀傷 |
+| `portraits/sylvie-determined.webp` | 希爾薇對話表情 | 819x1024 WebP | 144032 | `9062be28df74220751a885492659453f92778b755288f7dcf37c8a7aba390511` | ImageGen、ImageMagick，以平靜版為基準，銀髮騎士溫柔、堅定、驚訝、哀傷 |
+| `portraits/sylvie-surprised.webp` | 希爾薇對話表情 | 824x1024 WebP | 143206 | `72880b265e15cbe3c26be3c933fdf4ddefb60c9bc04049d046e404b74aab1174` | ImageGen、ImageMagick，以平靜版為基準，銀髮騎士溫柔、堅定、驚訝、哀傷 |
+| `portraits/sylvie-sad.webp` | 希爾薇對話表情 | 821x1024 WebP | 143604 | `d56a1c51745bdbe2bbcc33d09095f1086a55ef86c121e5e0ddad775664faab53` | ImageGen、ImageMagick，以平靜版為基準，銀髮騎士溫柔、堅定、驚訝、哀傷 |
+| `portraits/dragon-excited.webp` | 幼龍對話表情 | 973x1024 WebP | 139108 | `9e1f067d58ca625ea335be85b5290c2b092128c405d36fb85113bd2735fa3f8e` | ImageGen、ImageMagick，參考 dragon-evolution-ref.jpg，銀白幼龍、緋紅披風，平靜、興奮、哀傷、飢餓 |
+| `portraits/dragon-hungry.webp` | 幼龍對話表情 | 776x1024 WebP | 122568 | `06abd78774c535aad45a7fc9b728f815563f832f70697dcfbec968d74613e30a` | ImageGen、ImageMagick，參考 dragon-evolution-ref.jpg，銀白幼龍、緋紅披風，平靜、興奮、哀傷、飢餓 |
+| `portraits/dragon-neutral.webp` | 幼龍對話表情 | 802x1024 WebP | 119942 | `2f5f7c60dc4f8e59e7d7ad30e3f0334caee708a3ebb29394d3e2be418e7e8578` | ImageGen、ImageMagick，參考 dragon-evolution-ref.jpg，銀白幼龍、緋紅披風，平靜、興奮、哀傷、飢餓 |
+| `portraits/dragon-sad.webp` | 幼龍對話表情 | 805x1024 WebP | 121144 | `c63caaf801bd331ce831ebb21e181781c8d086f322e9d7cb7707e3cd3ce5dc5d` | ImageGen、ImageMagick，參考 dragon-evolution-ref.jpg，銀白幼龍、緋紅披風，平靜、興奮、哀傷、飢餓 |
+| `portraits/thomas-moved.webp` | 湯瑪對話表情 | 1024x946 WebP | 159326 | `0edf0a7b640d94ae317ae7fefde9720e152fe65bff5bf8d73dd072af85af748e` | ImageGen、ImageMagick，白髮守倉人穿舊圍裙手持墨桶，平靜與感動 |
+| `portraits/thomas-neutral.webp` | 湯瑪對話表情 | 1024x941 WebP | 151194 | `8a4feb61090c5e0feb500ad49a0a61411cdbe2f19d60132d1236bf1b21960087` | ImageGen、ImageMagick，白髮守倉人穿舊圍裙手持墨桶，平靜與感動 |

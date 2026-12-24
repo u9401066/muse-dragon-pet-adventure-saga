@@ -1,0 +1,62 @@
+/** 遊戲世界的外殼：啟動 Phaser、處理解析度、切換三個場景 */
+import Phaser from 'phaser';
+import { BattleScene, type BattleInit } from './BattleScene.ts';
+import { dataUri, FIGURES, FOE_ART, loadImage } from './figures.ts';
+import { FOES, portraitOf, SCENES } from '../art.ts';
+import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
+import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
+
+type Rest<T> = Omit<T, 'dpr' | 'still'>;
+
+export class World {
+  private constructor(private game: Phaser.Game, private dpr: number, private still: boolean) {}
+
+  static async boot(parent: HTMLElement): Promise<World> {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const art: [string, string][] = [
+      ...Object.entries(FIGURES),
+      ...Object.entries(FOE_ART).flatMap(([id, a]): [string, string][] => [[`${id}-blank`, a.blank], [`${id}-restored`, a.restored]]),
+    ];
+    const images = await Promise.all(art.map(async ([key, svg]) => [key, await loadImage(dataUri(svg))] as const));
+    const game = new Phaser.Game({
+      type: Phaser.AUTO, parent, backgroundColor: '#ecdcb4', banner: false,
+      width: parent.clientWidth * dpr, height: parent.clientHeight * dpr,
+      scale: { mode: Phaser.Scale.NONE, zoom: 1 / dpr },
+      audio: { noAudio: true },
+      input: { mouse: false, touch: false, keyboard: false },
+    });
+    await new Promise<void>((ok) => { if (game.isBooted && game.textures.exists('__WHITE')) ok(); else game.events.once('ready', () => ok()); });
+    for (const [key, img] of images) game.textures.addImage(key, img);
+    game.scene.add('kingdom', KingdomScene); game.scene.add('zone', ZoneScene); game.scene.add('battle', BattleScene);
+    new ResizeObserver(() => { if (parent.clientWidth && parent.clientHeight) game.scale.resize(parent.clientWidth * dpr, parent.clientHeight * dpr); }).observe(parent);
+    return new World(game, dpr, still);
+  }
+
+  get zoneScene(): ZoneScene { return this.game.scene.getScene('zone') as ZoneScene; }
+  get battleScene(): BattleScene { return this.game.scene.getScene('battle') as BattleScene; }
+
+  private only(key: string, data: object): void {
+    for (const k of ['kingdom', 'zone', 'battle']) if (k !== key) this.game.scene.stop(k);
+    this.game.scene.start(key, { ...data, dpr: this.dpr, still: this.still });
+  }
+  kingdom(data: Rest<KingdomInit>): void { this.only('kingdom', data); }
+  zone(data: Rest<ZoneInit>): void { this.only('zone', data); }
+  /** 戰鬥時小鎮只是睡著，結束後回到原地 */
+  async battle(data: Rest<BattleInit>): Promise<void> {
+    // 大圖到開戰時才載入，不拖慢開場
+    const id = data.foe.id, want: [string, string | undefined][] = [
+      ['art-sylvie', portraitOf('sylvie', 'determined')], ['art-dragon', portraitOf('dragon')], [`scene-${data.scene}`, SCENES[data.scene]],
+      [`art-${id}-blank`, FOES[id]?.blank], [`art-${id}-restored`, FOES[id]?.restored],
+    ];
+    await Promise.all(want.map(async ([key, url]) => {
+      if (!url || this.game.textures.exists(key)) return;
+      // 讀不到就沿用墨線小人，不中斷遊戲
+      const img = await loadImage(url).catch(() => null);
+      if (img && !this.game.textures.exists(key)) this.game.textures.addImage(key, img);
+    }));
+    this.game.scene.sleep('zone');
+    this.game.scene.start('battle', { ...data, dpr: this.dpr, still: this.still });
+  }
+  endBattle(): void { this.game.scene.stop('battle'); this.game.scene.wake('zone'); }
+}

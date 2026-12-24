@@ -1,0 +1,27 @@
+/** React 與 Phaser 的唯一接點：搖桿輸入、靠近的物件、手機效能 */
+import type { ZoneObject } from '../../content/schema.ts';
+
+export interface PlaceMark { name: string; at: readonly [number, number]; grade: number }
+export interface Travel { lat: number; lon: number; terrain: string; at: [number, number] }
+
+export interface LinkEvents {
+  near: (o: ZoneObject | null) => void;
+  place: (p: PlaceMark | null) => void;
+  travel: (t: Travel) => void;
+  fps: (fps: number) => void;
+}
+
+/** -1–1；搖桿與鍵盤都寫進這裡 */
+export const stick = { x: 0, y: 0 };
+/** 對話或面板開啟時為 true，世界暫停接受移動 */
+export const hold = { on: false };
+
+const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { near: new Set(), place: new Set(), travel: new Set(), fps: new Set() };
+
+export function on<K extends keyof LinkEvents>(key: K, fn: LinkEvents[K]): () => void {
+  handlers[key].add(fn);
+  return () => { handlers[key].delete(fn); };
+}
+export function emit<K extends keyof LinkEvents>(key: K, ...args: Parameters<LinkEvents[K]>): void {
+  for (const fn of handlers[key]) (fn as (...a: Parameters<LinkEvents[K]>) => void)(...args);
+}

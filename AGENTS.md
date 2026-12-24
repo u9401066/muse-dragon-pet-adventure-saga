@@ -69,7 +69,7 @@
 ## 多 Agent 分工與衝突避免
 
 - **角色分工（2026-12-24 主人指示）**：Claude 主力程式與文字並維護 `main`；Codex 主力產圖
-  （任務單 `docs/art-tasks.md`，交到 `agent/codex/*` 分支）；Muse 把 `main` 裝進 space 並回報實機結果。
+  （任務單 `docs/art-tasks.md`，交到 `agent/codex/*` 分支）；Claude 每次開工與推送前先看該分支有無新圖，不重複做；Muse 把 `main` 裝進 space 並回報實機結果。
 - **一任務一 branch**：branch 命名 `agent/<工具名>/<任務簡述>`，
   例如 `agent/claude/question-bank-math-g3`、`agent/codex/map-engine`。
 - 開工前先看 open PR 與 issue，避免兩個人做同一件事；認領就留言。

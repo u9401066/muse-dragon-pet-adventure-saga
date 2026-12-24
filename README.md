@@ -41,6 +41,7 @@
 
 ## 文件索引
 
+- [docs/playtest.md](docs/playtest.md) — 試玩版：怎麼執行、怎麼裝進 space
 - [docs/world-map.md](docs/world-map.md) — 大地圖設計與王國全圖
 - [docs/chapters.md](docs/chapters.md) — 章節規劃（每年級四章，含劇情祕密）
 - [docs/art-tasks.md](docs/art-tasks.md) — 給 Codex 的美術任務單

@@ -23,11 +23,29 @@
 
 > semi-realistic anime fantasy illustration, adult proportions about 7.5 heads tall, cinematic rim light, refined costume detail, muted palette of deep navy, silver, crimson and antique gold, quiet literary mood, clean silhouette, transparent background, no text, no watermark, not chibi
 
+## 進度
+
+| 狀態 | 項目 |
+|---|---|
+| ✅ 已驗收並用在遊戲裡 | 希爾薇 5 表情、幼龍 4 表情、湯瑪 2 表情、石牛失銘／復原、門獅與紙鳶失銘、石磨鎮戰鬥背景 |
+| **下一批（請先做）** | 見下方「下一批」 |
+
+### 下一批：讓石磨鎮風格一致
+
+| 檔名 | 內容 | 規格 |
+|---|---|---|
+| `foes/gate-lion-restored.webp`、`foes/paper-kite-restored.webp` | 與失銘版**同姿勢、同大小**的完整版本 | 立繪規格 |
+| `map/player.webp` | 小地圖上的補頁人：約十歲、性別不明顯的孩子，黃褐外套、背包、抱著一本書 | 全身 3/4 正面，512×768 透明；縮到 64px 高仍看得清楚 |
+| `map/dragon.webp`、`map/thomas.webp`、`map/rose.webp`、`map/boy.webp` | 同一組的幼龍、湯瑪、蘿絲（三十多歲的磨坊女兒）、小布（八歲男孩） | 同上，五張人物比例與光源一致 |
+| `portraits/rose-neutral.webp`、`portraits/boy-neutral.webp` | 蘿絲、小布的對話立繪 | 立繪規格 |
+| `map/granary.webp`、`map/mill.webp`、`map/house.webp` | 糧倉、停轉的磨坊、民宅；正面略俯視，糧倉牆面留白（文字由程式寫上） | 透明，寬 1200／864／640px |
+| `scenes/ch-g3-millstone-cover.webp` | P0 第 6 項插圖 | 插圖規格 |
+
 ## P0：〈牆上的數字〉（三年級上學期）
 
 | # | 檔名（`assets/`） | 內容 | 張數 |
 |---|---|---|---|
-| 1 | `portraits/sylvie-neutral.webp` | 希爾薇半身，直視玩家，平靜 | 1 |
+| 1 | `portraits/sylvie-neutral.webp` | 希爾薇半身，直視玩家，平靜 ✅ 已驗收，後續以此圖為準 | 1 |
 | 2 | `portraits/sylvie-{gentle,determined,surprised,sad}.webp` | 同一姿勢，只換表情與頭部角度 | 4 |
 | 3 | `portraits/dragon-{neutral,excited,sad,hungry}.webp` | 銀白幼龍半身，緋紅小披風，不作大頭 Q 版 | 4 |
 | 4 | `portraits/thomas-{neutral,moved}.webp` | 湯瑪：七十歲左右的守倉人，手指沾滿乾掉的墨，舊圍裙，提一桶墨 | 2 |
