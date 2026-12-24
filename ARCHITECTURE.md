@@ -316,6 +316,29 @@ GitHub repo（`u9401066/muse-dragon-pet-adventure-saga`）是
   用 Bun 內建 test runner 跑，不引入額外框架。
 - 題庫 schema 驗證併入 pre-commit，只驗變更的題庫檔。
 
+## Muse 執行環境限制（摘要）
+
+完整規範見 `AGENTS.md`「Muse 執行環境限制（Codex 等外部
+agent 必讀）」，架構面摘要（2026-12-24 實測）：
+
+- **技術棧固定**：React 19 + TypeScript + Tailwind 4 前端、
+  server actions 後端、每 space 獨立 SQLite（Drizzle）、
+  Bun build；手機 WebView 顯示，立繪 ≤300KB、場景 ≤500KB、
+  首屏 ≤2MB。
+- **公開版是複本**：資料不回同步、需手動 Sync updates；
+  公開版不能呼叫 Muse agent task 與網路搜尋，
+  相關功能須優雅降級。排程靠 cron 觸發 refresh action。
+- **跨 space**：頁面互跳 `../<slug>/`、action 呼叫
+  `/spaces/v2/<slug>/actions`，不寫死網域。
+- **無 Docker、無長駐 server、無自訂 port**：daemon 只能
+  排程 tick，狀態存 DB；主人/訪客身分由 host 提供，
+  權限判斷在 server 端；刪除 space 不可逆。
+- **未驗證，勿假設可用**：WebSocket、檔案上傳上限、
+  DB 容量、action 執行時間上限、公開版 action 可達範圍
+  ——開發前先向 Muse 確認。
+- 外部 agent 準則：只用上述棧、不用原生模組/需編譯套件、
+  不用外部 CDN 執行期依賴、獎勵結算全走 server action。
+
 ## 部署
 
 - **Host 在 Muse space server**：前端靜態產物 + server actions

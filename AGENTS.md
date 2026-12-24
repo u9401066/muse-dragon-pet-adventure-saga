@@ -148,6 +148,73 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
 - **誤 commit 禁忌內容**：立即停用相關金鑰/訪客碼並通知
   主人；改寫歷史移除屬 ⛔，主人核准後執行，不自行 force-push。
 
+## Muse 執行環境限制（Codex 等外部 agent 必讀）
+
+> 本專案最終 host 在 Muse 的 space 環境執行與顯示。以下為
+> 2026-12-24 實測事實；開發前先讀完，**不要用 Muse 跑不了的
+> 技術**，免得開發完無法執行或顯示。未驗證項目一律標記，
+> 勿假設可用。
+
+### 已驗證的技術棧（只能用這套）
+
+- 前端：React 19 + TypeScript + Tailwind CSS 4
+  （`client/src/App.tsx` 為入口）；後端：server actions
+  （`server/src/actions.ts`）；每 space 獨立 SQLite 資料庫
+  （Drizzle ORM）；Bun build。
+- 顯示環境：手機 WebView 為主，觸控操作、橫滑導覽；
+  尊重 `prefers-reduced-motion`。
+- 資產大小上限：角色立繪 ≤300KB、場景圖 ≤500KB、
+  戰鬥/首屏載入 ≤2MB；超過在 pre-commit 擋下。
+- 身分：主人/訪客身分由 host 提供，訪客無主人權限；
+  權限判斷一律在 server action 端做，不信任前端傳入的身分。
+
+### 公開分享版的限制
+
+- 公開版是主人版的**複本**：資料不回同步主人版，
+  主人版更新後需手動 Sync updates 公開版才會跟上。
+- 公開版**不能**呼叫 Muse agent task，也不能用網路搜尋；
+  依賴這兩者的功能在公開版必須優雅降級（隱藏或顯示
+  「主人版限定」），不可報錯或空白。
+- 排程靠 cron 觸發 space 的 refresh action（如幼龍每
+  30 分鐘 tick）；沒有常駐 process 幫你跑背景工作。
+
+### 跨 space 通訊
+
+- 頁面互跳用相對路徑 `../<slug>/`；跨 space 呼叫 action
+  用 `/spaces/v2/<slug>/actions`。不要寫死絕對網域或
+  localhost，公開版與主人版路徑環境不同。
+
+### 做不到的事（不要設計進去）
+
+- **無 Docker**，不能自架長駐 server、不能自訂 port 對外
+  提供服務；daemon 只能做成排程觸發的單次 tick
+  （狀態存 DB，tick 之間不保留 process 記憶體）。
+- 不能裝系統套件、不能寫 space 目錄外的持久檔案；
+  持久資料一律進 SQLite。
+- 刪除 space 不可逆（屬 ⛔ 一定要問主人）。
+
+### 未驗證項目（開發前先向 Muse 確認，勿假設可用）
+
+- WebSocket / 即時推播是否支援
+- 檔案上傳的大小與格式上限
+- 每 space DB 容量上限與備份還原方式
+- server action 單次執行時間上限
+- 公開版 server action 的可達範圍（訪客寫入存檔是否全通）
+
+### 給 Codex 等外部 agent 的準則
+
+1. 只用上述技術棧（React 19 + TS + Tailwind 4 + server
+   actions + SQLite/Drizzle + Bun），不引入其他框架或 runtime。
+2. 不用原生模組（native addon）與需要編譯的套件；
+   選套件先確認純 JS/TS、Bun 可跑。
+3. 不用外部 CDN 的執行期依賴（字型、圖庫、JS 函式庫
+   一律打包進產物或自製），公開版離線/CDN 被擋時不能壞。
+4. 所有獎勵結算（金幣/XP/掉落/友誼火花）走 server
+   action 計算後寫 DB，前端只送事件、不申報金額。
+5. 新功能先對照本章：需要長駐 process、WebSocket、
+   外部 API 金鑰、檔案上傳者，先在 PR 標記並向 Muse
+   確認環境支援，再動工。
+
 ## 參考他人作品的授權原則
 
 - 可以參考：玩法機制、教材編排結構、UI 流程、公開的程式技巧。
