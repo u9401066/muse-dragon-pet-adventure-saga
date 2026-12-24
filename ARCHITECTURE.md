@@ -22,6 +22,7 @@ dragon-rpg/
 │   ├── content/           # 劇情、NPC、任務、地圖資料（JSON/TS）
 │   ├── questions/         # 題庫（依學科/年級分檔，見下方 schema）
 │   ├── ui/                # React 元件：場景、對話框、背包、進化樹圖
+│   ├── battle/            # 雙人戰鬥畫面：全屏遊戲模式、站位、演出編排（見下）
 │   └── save/              # 存檔讀寫、版本遷移
 ├── daemon/                # 幼龍 daemon（TS，見下）
 ├── scripts/
@@ -116,6 +117,31 @@ dragon-rpg/
   不懲罰性扣血到挫折（兒童友善）。
 - 題庫以 JSON schema 驗證（pre-commit 只驗本次變更的題庫檔），
   格式錯誤擋 commit。
+
+## 遊戲畫面模組與動畫資產管線
+
+戰鬥時 space/app 切換為全屏遊戲畫面，希爾薇與幼龍雙人出戰
+（設計見 GAME-DESIGN §1.3、規格見 SPEC §2.8）。
+
+- **模組**：`src/battle/`——`BattleScreen`（全屏覆蓋、HUD、題目區）、
+  `stage/`（場景背景、站位佈局、視差與光塵粒子）、
+  `actors/`（希爾薇/幼龍/霧怪的動畫狀態機：idle/attack/block/hurt/
+  breath/combo/victory）、`effects/`（Canvas 粒子：龍息、連攜、火花）。
+  戰鬥邏輯在 `src/engine/`（答題判定、傷害、火花能量、盾冷卻），
+  演出只訂閱事件（`onAnswerCorrect`、`onBreath`…），可跳過不影響結算。
+- **動畫作法**：AI 生成立繪/關鍵幀（webp）+ CSS transform 搖曳與
+  Canvas 粒子為主；Boss 登場/進化才用短影片 loop（webm ≤1.5MB）。
+  不用逐格手繪、不引入大型遊戲引擎，維持 React + Tailwind 棧。
+- **資產管線**：固定風格 prompt（角色錨點見
+  `~/workspace/sylvie-art-style-prompt.md`，只換動作/場景句）→ AI 生成
+  → 一致性檢視（希爾薇銀甲緋紅披風、幼龍配色不漂移）→ 去背裁切
+  → 壓縮 webp（立繪 ≤300KB、場景 ≤500KB）→ `assets/` 依
+  `<角色>_<動作>_<階段/分支>` 命名 → 登記 `assets/MANIFEST.md`
+  （用途、prompt 摘要、尺寸）。資產變更走一般 PR，pre-commit 只驗
+  變更資產的檔案大小上限。
+- **載入策略**：進學科區時預載該區場景/敵人資產；戰鬥首屏 ≤2MB，
+  其餘 lazy load；資產未到先以佔位圖開戰。`prefers-reduced-motion`
+  與低階裝置自動降級為靜態圖。
 
 ## 與城堡 Space / 龍巢整合
 
