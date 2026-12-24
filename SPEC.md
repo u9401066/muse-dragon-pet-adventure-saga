@@ -249,6 +249,26 @@ ARCHITECTURE「遊戲架構 DB」），主人與訪客皆然，同步以 DB
   - `allowGuestSave`：是否允許訪客產生存檔碼（預設開；關閉則訪客僅靠本機 token 識別、無法跨裝置）。
 - 隱私：訪客存檔不收集個資（暱稱自填）；存檔碼即憑證，伺服器僅存雜湊值；排行榜與 visitorLog 不含裝置/位置資訊。兒童友善底線依 AGENTS.md。
 
+### 2.18 訪客自有龍與龍際互動
+
+- **一人一龍**：每位 player（owner/child/guest）各有一列 dragon（DB `dragons` 以 playerId 唯一），含 name/stage/lineage/needs/xp/decorations；訪客首次進入領龍蛋、孵化取名流程同主人小孩。訪客龍巢為個人空間，公開程度 `nestVisibility: private|friends|public`（預設 friends），公開僅展示龍狀態/成就牆/裝飾，不含學習數據。
+- **拜訪**：`visitNest(targetPlayerId)` 每日上限 5 次、同一目標每日 1 次計火花；拜訪互動（feed/play）寫 `contributions`（kind='visit'，冪等鍵 visitorId+targetId+date），雙方火花 +1（拜訪者另得金幣 5），被拜訪龍 mood/bond 小幅提升（伺服器結算、每日封頂）；目標龍睡眠中僅可留言式打招呼（預設文案，無自由文字輸入，兒童安全）。
+- **友誼火花**：`sparks` 累計於 player，僅兌換裝飾/龍巢佈置（content 定義），不可換 XP/金幣、不可交易；解鎖門檻表放 `content/decorations.json`。
+- **排行榜**：主人設定 `leaderboardPublic` 開啟時，`getSparkLeaderboard()` 回暱稱/龍名/階段/火花數（前 20），不含 mastery/答題數據；預設關閉回 null。
+- 訪客龍成長來源同 §2.6 課業線；訪客無工作線（`syncWorkXp` 對 guest 回 403）。
+
+### 2.19 家庭帳號與希爾薇解鎖
+
+- **小孩檔案**：主人模式 `createChildProfile({nickname, grade})` 建立 `role='child'` player，隸屬主人 familyId；年級可調（影響題庫池）、注音開關獨立；裝置以家庭綁定碼綁定（碼僅存雜湊、可撤銷、綁定後裝置可切換該家庭小孩檔案），小孩權限僅遊戲/龍巢/學習報告（自己的），主人私人內容一律 403。
+- **家長報告**：`getChildReport(childId)` 僅主人可呼叫，回八科 mastery、近 7 日答題、錯題本數、進化距離（§1.5 設計面）；多小孩分開呈現、不互相排名。
+- **希爾薇解鎖狀態機**：`sylvieUnlock: { route: 'family'|'apprentice'|null, state: 'locked'|'progress'|'unlocked', progress: { bound: boolean; tutorialDone: boolean; knightXpAtUnlock?: number; apprenticeQuests: string[] } }`
+  - 家庭路線：family 綁定完成 + 新手任務完成（孵化/首戰勝利/第一座燈塔，quest id 判定）+ 主人 `knightXp ≥ 300` → unlocked（完整版，工作線加成依 §2.6）。
+  - 見習路線（guest）：龍達 juvenile + 見習任務鏈完成（八科各答對 ≥10、拜訪龍巢 ≥3 次）→ unlocked（見習版：斬擊加成固定 +10%、盾冷卻 1.5 倍、無工作線）。
+  - 解鎖判定伺服器端於相關事件後重算（任務完成/workXp 同步/拜訪），前端只顯示進度；解鎖觸發登場演出旗標 `sylvieIntroSeen`。
+- **戰鬥影響**：locked 時單龍戰鬥（敵 HP/傷害自動下修 30%、無盾無連攜）；unlocked 開啟雙人站位、守護之盾、連攜（§2.4/§2.8），家庭版與見習版數值差異如上，皆不影響進化/熟練度判定。
+- **資料模型擴充**：SaveData 增 `player.role: 'owner'|'child'|'guest'`、`player.familyId?`、`dragon.decorations: string[]`、`nestVisibility`、`sparks: number`、`sylvieUnlock`（如上）；舊存檔遷移補預設（role 依既有判定、sylvieUnlock 由現有進度推導，主人預設 family 路線 progress）。
+- **Action 擴充**：`visitNest(targetPlayerId, action)`、`getNestShowcase(playerId)`（依公開程度過濾）、`createChildProfile` / `bindFamilyDevice(code)` / `revokeFamilyDevice(deviceId)`（主人限定）、`getChildReport(childId)`（主人限定）、`getSylvieUnlockProgress()`。權限與封頂皆伺服器端驗證；edge test 涵蓋：訪客呼叫家庭 action 回 403、拜訪重送冪等、解鎖門檻臨界（knightXp 299/300）、小孩檔案讀主人報告回 403。
+
 ## 3. 資料模型
 
 存檔單一物件（主人與訪客皆存 host 端 DB，拆表見 ARCHITECTURE「遊戲架構 DB」；API 組裝回傳，共用 schema）：
@@ -366,3 +386,4 @@ syncWorkXp(): { xpGained: number; sources: string[] }        // 每2小時讀各
 - Tick：原 daemon 每 1800 秒；TS 版改排程 action `tickDragon` 每 30 分鐘，結算時間差衰減 → 抽行為 → 決定漫遊換房（§2.3，原型無此項，新增）→ 寫 log（DB 表 `dragon_log`，取代 pet.log）。
 - CLI 對應：`status/feed/play/name` → §5 action；`state.json` 既有狀態（小龍、幼龍、需求值、bond）遷移為初始存檔，不重置。
 - 未來 CPU 小模型反射台詞：介面預留 `reflexLine(behavior, needs): Promise<string>`，預設回台詞池，換模型不動行為引擎。
+
