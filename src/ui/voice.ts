@@ -3,9 +3,8 @@
  * 裝置沒有英文語音時 ready 為 false，字幕會自動補上文字，聽寫也不會出現。
  */
 import { sound } from './audio.ts';
+import { clips } from '../../assets/voice/clips.ts';
 
-/** 錄音登記表：「<劇本 id>/<節點 id>」→ 音檔。Muse 交件後在這裡加一行 import */
-const CLIPS: Record<string, string> = {};
 /** 沒有錄音時，用高低和快慢分出每個人的聲音 */
 const TONE: Record<string, [pitch: number, rate: number]> = { narrator: [1, 0.92], sylvie: [1.15, 0.95], dragon: [1.7, 1], thomas: [0.65, 0.82], bart: [0.7, 0.88], glenn: [0.8, 0.88], elder: [0.85, 0.82], boy: [1.45, 0.95], girl: [1.5, 0.95], rose: [1.2, 0.95], mira: [1.1, 0.95], finn: [0.95, 1] };
 const synth = typeof window === 'undefined' ? undefined : window.speechSynthesis;
@@ -20,16 +19,23 @@ class Voice {
     const all = synth?.getVoices().filter((v) => v.lang.replace('_', '-').startsWith('en')) ?? [];
     return all.find((v) => v.lang.replace('_', '-') === 'en-US') ?? all[0];
   }
-  canSay(key: string): boolean { return key in CLIPS || !!this.english; }
+  canSay(key: string): boolean { return (typeof Audio !== 'undefined' && Object.hasOwn(clips, key)) || !!this.english; }
 
   say(line: { key: string; en: string; speaker: string }, slow = false): void {
     this.stop();
-    const mine = ++this.turn, done = () => { if (mine === this.turn) sound.hush(false); }, clip = CLIPS[line.key];
-    if (clip) {
-      this.clip = new Audio(clip); this.clip.playbackRate = slow ? 0.8 : 1;
-      this.clip.onended = done; this.clip.onerror = done;
+    const mine = ++this.turn, done = () => { if (mine === this.turn) sound.hush(false); }, recording = clips[line.key];
+    if (typeof Audio !== 'undefined' && recording?.en === line.en && recording.speaker === line.speaker) {
+      const clip = this.clip = new Audio(recording.src);
+      clip.playbackRate = slow ? 0.8 : 1;
+      const finish = () => {
+        if (this.clip !== clip || this.turn !== mine) return;
+        this.clip = null;
+        done();
+      };
+      clip.onended = finish;
+      clip.onerror = finish;
       sound.hush(true);
-      void this.clip.play().catch(done);
+      void clip.play().catch(finish);
       return;
     }
     const voice = this.english;
