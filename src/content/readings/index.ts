@@ -1,4 +1,12 @@
 /** 自動產生，請勿手改：bun run content */
+import e3001 from './e3-001.json';
+import e3002 from './e3-002.json';
+import e3003 from './e3-003.json';
+import e3004 from './e3-004.json';
+import e5001 from './e5-001.json';
+import e5002 from './e5-002.json';
+import e5003 from './e5-003.json';
+import e5004 from './e5-004.json';
 import r3001 from './r3-001.json';
 import r3002 from './r3-002.json';
 import r3003 from './r3-003.json';
@@ -24,6 +32,14 @@ import r5010 from './r5-010.json';
 import r5011 from './r5-011.json';
 import r5012 from './r5-012.json';
 export const files: readonly unknown[] = [
+  e3001,
+  e3002,
+  e3003,
+  e3004,
+  e5001,
+  e5002,
+  e5003,
+  e5004,
   r3001,
   r3002,
   r3003,
