@@ -55,8 +55,12 @@ import backdrop1 from '../../assets/battle/silent-granary.webp';
 import scene0 from '../../assets/scenes/ch-g3-harbor-bowl--k01.webp';
 import scene1 from '../../assets/scenes/ch-g3-harbor-bowl--t01.webp';
 import scene2 from '../../assets/scenes/ch-g3-millstone-wall--t01.webp';
-import scene3 from '../../assets/scenes/ch-g5-silent-granary--n01.webp';
-import scene4 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
+import scene3 from '../../assets/scenes/ch-g5-silent-granary--c01.webp';
+import scene4 from '../../assets/scenes/ch-g5-silent-granary--n01.webp';
+import scene5 from '../../assets/scenes/ch-g5-silent-granary--p02.webp';
+import scene6 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
+import scene7 from '../../assets/scenes/ch-g5-silent-granary--t02.webp';
+import scene8 from '../../assets/scenes/ch-g5-silent-granary--t04a.webp';
 export const ITEM: Readonly<Record<string, string>> = {
   'blue-quill': item0,
   'door-shield': item1,
@@ -120,8 +124,12 @@ export const SCENE: Readonly<Record<string, string>> = {
   'ch-g3-harbor-bowl--k01': scene0,
   'ch-g3-harbor-bowl--t01': scene1,
   'ch-g3-millstone-wall--t01': scene2,
-  'ch-g5-silent-granary--n01': scene3,
-  'ch-g5-silent-granary--t01': scene4,
+  'ch-g5-silent-granary--c01': scene3,
+  'ch-g5-silent-granary--n01': scene4,
+  'ch-g5-silent-granary--p02': scene5,
+  'ch-g5-silent-granary--t01': scene6,
+  'ch-g5-silent-granary--t02': scene7,
+  'ch-g5-silent-granary--t04a': scene8,
 };
 export const LOOK: Readonly<Record<string, string>> = {
 };
