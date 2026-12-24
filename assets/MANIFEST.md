@@ -118,3 +118,9 @@
 | `portraits/bart-neutral.webp` | 巴特（平常） | 918×1024 WebP，透明背景 | 161912 | `1a227fd6ce3dcad95597f3369711a0a0ed78b72f5d53376d653247adfe52124c` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，六十多歲老廚子，白鬍子、木長勺、補丁圍裙，手臂有鍋沿的舊燙疤，平常 |
 | `portraits/bart-gentle.webp` | 巴特（溫和） | 918×1024 WebP，透明背景 | 160724 | `2e7485dc17adfdf892f614c68e12a81e94bc00495717329454ded796252dfc6b` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，六十多歲老廚子，白鬍子、木長勺、補丁圍裙，手臂有鍋沿的舊燙疤，溫和 |
 | `portraits/bart-sad.webp` | 巴特（難過） | 918×1024 WebP，透明背景 | 163584 | `6be614afb1ccd2cc3c4e2c6c087fc99fa68626e7bcadbe2b7e24e742320b048d` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，六十多歲老廚子，白鬍子、木長勺、補丁圍裙，手臂有鍋沿的舊燙疤，難過 |
+| `portraits/rose-neutral.webp` | 蘿絲（平常） | 908×1024 WebP，透明背景 | 156708 | `332fc8e7c64972ffc2aac6f7feaff80ef240a73ca5bba3ceb5c0eff3edee1b65` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，四十歲磨坊主人，紅棕辮子、白頭巾、捲袖、臉頰與圍裙上的麵粉、腰間麥穗，平常 |
+| `portraits/rose-gentle.webp` | 蘿絲（溫和） | 908×1024 WebP，透明背景 | 155304 | `657360bf64b4f7c1b40de2f66145a192fa07efe398e513714aaa3c1c3f6b995b` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，四十歲磨坊主人，紅棕辮子、白頭巾、捲袖、臉頰與圍裙上的麵粉、腰間麥穗，溫和 |
+| `portraits/boy-neutral.webp` | 小布（平常） | 888×1024 WebP，透明背景 | 163558 | `1ad37020a8eef779aa24a39c312ae8ff6eb4e61da040a57a61a1a93a62c83471` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，八歲男孩，過大補丁軟帽、金棕捲髮、缺一顆門牙，雙手拉著赭黃披肩，平常 |
+| `portraits/boy-sad.webp` | 小布（難過） | 888×1024 WebP，透明背景 | 163488 | `b7de028c6db7bde9fe6f09abdb3f6ca756b67acda3d397535d466d831d4ad147` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，八歲男孩，過大補丁軟帽、金棕捲髮、缺一顆門牙，雙手拉著赭黃披肩，難過 |
+| `portraits/mira-neutral.webp` | 米菈（平常） | 866×1024 WebP，透明背景 | 134680 | `dd1a216498cd25683087684e803b9cbb8d4fcaebcc276f99e72592d755d9eebf` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，十歲礦工女兒，深棕短髮、磚紅斗篷與深藍衣袖，手捧擦亮的黃銅小礦燈，平常 |
+| `portraits/mira-smile.webp` | 米菈（笑） | 866×1024 WebP，透明背景 | 134750 | `e27ed3b54f49b87aca9aea844d8b193fce16e8cc67543965e862fec66d0e875e` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，十歲礦工女兒，深棕短髮、磚紅斗篷與深藍衣袖，手捧擦亮的黃銅小礦燈，笑 |
