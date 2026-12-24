@@ -72,11 +72,30 @@
 - 訪客貢獻換算「友誼火花」：累計達門檻解鎖裝飾（圍巾、鈴鐺）；訪客 XP 每日封頂 50（全訪客合計），防刷分。
 - 公開連結發布/收回由主人決定（AGENTS.md ⛔ 項）；公開版與主人版資料同步方式發布前由主人確認，預設訪客寫入走主人核准管道。
 
-### 2.6 工作 XP 連動
+### 2.6 雙成長線連動（2026-12-24 定案）
 
-- 來源事件（城堡各房摘要 action 換算）：email 清理/分流完成、議事廳決議同步、任務完成、隘口急報處理。
-- 換算：每事件 XP 5–30 依類型，每日封頂 100；寫入 `dragon.xp` 並記錄 `workXpLog`（日期、來源、XP），龍巢頁顯示「主人今天的努力」。
-- 唯讀原則：遊戲只讀各房摘要，不回寫工作資料；讀不到誠實顯示「今日尚未同步」，不造假。
+**定位**：主人工作進度 → 希爾薇成長（加成線）；小孩課業熟練度 → 幼龍成長（主線，學科 gamify）。工作線不可替代答題、不可推幼龍進化/解鎖地圖，設封頂防喧賓奪主。
+
+**工作線 → 希爾薇騎士經驗**
+- 來源事件（城堡各房摘要 action 差值換算）：email 分流/清理批次 +10、議事廳決議同步 +15、任務完成 +10–30、隘口急報處理 +5。
+- **每日封頂 60**（Asia/Taipei 日期界，伺服器計數）；寫入 `sylvie.knightXp` 並記錄 `workXpLog`（日期、來源、XP），龍巢顯示「主人今天的守護」；超額不累積。
+- 唯讀原則：遊戲只讀各房摘要，不回寫工作資料；讀不到誠實顯示「今日尚未同步」，不造假。訪客不可見工作明細。
+
+**課業線 → 幼龍**
+- 每科熟練度 `mastery[subject]` 0–100：答對 +難度值（1/2/3）、答錯 −0.5（下限 0）、完成單元 +5、Boss +10、錯題重練答對 +1。
+- 幼龍 XP 僅來自課業/照顧/找龍（§2.2、§2.4）；進化條件（等級/學科達標/燈塔）全綁課業，工作 XP 不計入。
+- 課業線無每日封頂，僅同題重複 XP 遞減防刷。
+
+**戰鬥影響公式**
+- 希爾薇斬擊傷害 = 基礎（難度 10/18/30）× (1 + min(0.02×(sylvieLevel−1), 0.40)) × 連對加成（每連對 +5%，封頂 +50%）× 速度加成（封頂 +50%）。
+- 守護之盾：答錯自動格擋，mood −3；冷卻 2 回合，守護系節點每點 −0.5 回合（最低 0，守護龍分支再 −1）。
+- 幼龍龍息傷害 = 階段基礎（幼龍 15/少年 30/青年 55/成年 90/古龍 140）× (1 + mastery[當前學科]/100) × 飽食係數（hunger≥50 為 1，<50 線性降至 0.6）。
+- 暴擊率 = 5% + mood/10 % + mastery/10 %（封頂 40%），暴擊傷害 ×1.8。
+- 連攜門檻：連對 `max(3, 5 − floor(bond/25))` 且火花能量滿；連攜傷害 =（斬擊+龍息）×1.5。
+
+**家長學習報告**
+- 資料：八科 `mastery`、近 7 日 `answered/correct`（每日計數表）、錯題本數量、各科 `unitsDone` 最新單元、進化條件差距。
+- 呈現：龍巢「學習報告」區（主人模式限定）；每週希爾薇對話彙報一次附建議複習單元。不排名、不跨孩子比較、訪客不可見。
 
 ### 2.7 小遊戲（MVP 兩個）
 
@@ -176,9 +195,9 @@ assets/
 
 ### 2.14 等級與技能樹
 
-- 希爾薇：`player.level/xp`（戰鬥 XP），`level = floor(sqrt(xp/80))+1`；技能點每級 +1，技能樹三系（劍術/守護/指揮）各 5 節點定義於 `content/skills-sylvie.json`，可重置（金幣費用）；已學技能 `player.skills: string[]`。
-- 幼龍：既有 XP/進化（§2.2），技能依階段/分支自動解鎖，探索技能（嗅寶箱提示、驅霧半徑）隨階段成長。
-- 戰鬥 XP 分配：希爾薇與幼龍各得全額（不瓜分），工作 XP 只進幼龍（§2.6）。
+- 希爾薇：`sylvie.knightXp`（工作線騎士經驗，§2.6 每日封頂 60）＋戰鬥 XP，`level = floor(sqrt((knightXp+battleXp)/80))+1`；技能點每級 +1，技能樹三系（劍術/守護/指揮）各 5 節點定義於 `content/skills-sylvie.json`，可重置（金幣費用）；已學技能 `sylvie.skills: string[]`。
+- 幼龍：課業熟練度驅動 XP/進化（§2.2、§2.6），技能依階段/分支自動解鎖，探索技能（嗅寶箱提示、驅霧半徑）隨階段成長。
+- **雙成長線互不替代**：工作 XP 只進希爾薇、課業 XP 只進幼龍；戰鬥 XP 兩人各得全額（不瓜分）。學科 gamify 為主軸，工作線為加成。
 
 ### 2.15 成就
 
@@ -212,8 +231,10 @@ interface SaveData {
     lastAction: string;           // 最近行為台詞
     actionCount: number;
   };
+  sylvie: { knightXp: number; battleXp: number; level: number; skills: string[] };
   progress: {
-    subjects: Record<Subject, { answered: number; correct: number; unitsDone: string[] }>;
+    subjects: Record<Subject, { answered: number; correct: number; mastery: number; unitsDone: string[] }>;
+    dailyStudy: { date: string; answered: number; correct: number }[];  // 家長報告近7日
     lighthouses: number;
     questsDone: string[];
     mapUnlocked: string[];
