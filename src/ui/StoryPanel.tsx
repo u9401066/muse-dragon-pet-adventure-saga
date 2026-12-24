@@ -41,11 +41,10 @@ function Letter({ node, onAsk }: { node: Passage; onAsk: () => void }) {
   );
 }
 
-function Reading({ node, onDone }: { node: Passage; onDone: (tries: number) => void }) {
+function Reading({ node, onDone, onAnswer }: { node: Passage; onDone: () => void; onAnswer: (id: string, choice: number) => void }) {
   const [index, setIndex] = useState(-1);
   const [picked, setPicked] = useState<number[]>([]);
   const [letter, setLetter] = useState(true);
-  const [tries, setTries] = useState(0);
   const q = node.questions[Math.max(0, index)]!;
   const s = useShuffled(q.id, q.choices, q.answer);
   if (letter) return <Letter node={node} onAsk={() => { setLetter(false); setIndex((i) => Math.max(0, i)); }} />;
@@ -54,12 +53,16 @@ function Reading({ node, onDone }: { node: Passage; onDone: (tries: number) => v
     <section className="sheet">
       <p className="count">〈{node.title}〉第 {index + 1} 題，共 {node.questions.length} 題</p>
       <h2 className="ask">{q.prompt}</h2>
-      <Choices choices={s.choices} answer={s.answer} picked={picked} done={done} onPick={(i) => { setPicked((p) => [...p, i]); setTries((t) => t + 1); }} />
+      <Choices choices={s.choices} answer={s.answer} picked={picked} done={done} onPick={(i) => {
+        // 只有第一次作答列入學習紀錄，之後可以一直試到對
+        if (picked.length === 0) onAnswer(q.id, q.choices.indexOf(s.choices[i]!));
+        setPicked((p) => [...p, i]);
+      }} />
       {done && <p className="why">{q.explanation}</p>}
       <div className="row">
         <button type="button" className="quiet" onClick={() => setLetter(true)}>回頭看信</button>
         {done && <button type="button" className="go" onClick={() => {
-          if (index + 1 >= node.questions.length) return onDone(tries);
+          if (index + 1 >= node.questions.length) return onDone();
           setIndex(index + 1); setPicked([]);
         }}>{index + 1 < node.questions.length ? '下一題' : '收好這封信'}</button>}
       </div>
@@ -67,18 +70,20 @@ function Reading({ node, onDone }: { node: Passage; onDone: (tries: number) => v
   );
 }
 
-export function StoryPanel({ at, until, onBattle, onFlag, onStop, onEnding }: {
+export function StoryPanel({ at, until, onAt, onAnswer, onBattle, onFlag, onStop, onEnding }: {
   at: string; until?: string | undefined;
-  onBattle: (foe: string, next: string) => void; onFlag: (flag: string) => void; onStop: () => void; onEnding: (title: string) => void;
+  /** 走到新的節點，供存檔記住位置 */
+  onAt: (id: string) => void; onAnswer: (id: string, choice: number) => void;
+  onBattle: (foe: string, next: string) => void; onFlag: (flag: string) => void; onStop: () => void; onEnding: (id: string) => void;
 }) {
   const [id, setId] = useState(at);
   const node = story.nodes[id]!;
-  useEffect(() => { if (node.type === 'battle') onBattle(node.foe, node.next); }, [node]);
+  useEffect(() => { if (node.type === 'battle') onBattle(node.foe, node.next); else onAt(id); }, [id]);
   const go = (next: string) => (next === until ? onStop() : setId(next));
   switch (node.type) {
     case 'narration': return <Bubble key={id} text={node.text} onNext={() => go(node.next)} />;
     case 'line': return <Bubble key={id} who={nameOf(node.speaker)} art={node.speaker} expr={node.expr} text={node.text} onNext={() => go(node.next)} />;
-    case 'passage': return <Reading key={id} node={node} onDone={() => go(node.next)} />;
+    case 'passage': return <Reading key={id} node={node} onAnswer={onAnswer} onDone={() => go(node.next)} />;
     case 'choice': return (
       <section className="sheet low">
         <h2 className="ask">{node.prompt}</h2>
@@ -89,7 +94,7 @@ export function StoryPanel({ at, until, onBattle, onFlag, onStop, onEnding }: {
     );
     case 'ending': return (
       <section className="sheet low ending"><p className="count">寫回了這一頁</p><h2>{node.title}</h2>
-        <button type="button" className="go" onClick={() => onEnding(node.title)}>看看石磨鎮</button></section>
+        <button type="button" className="go" onClick={() => onEnding(node.endingId)}>看看石磨鎮</button></section>
     );
     default: return null;
   }

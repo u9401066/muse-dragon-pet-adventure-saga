@@ -9,10 +9,10 @@ export class Party {
   x: number;
   y: number;
 
-  constructor(private scene: Phaser.Scene, x: number, y: number, private size: number, private still: boolean) {
+  constructor(private scene: Phaser.Scene, x: number, y: number, private size: number, private still: boolean, private big = 1) {
     this.x = x; this.y = y;
     this.hero = scene.add.image(x, y, 'player').setOrigin(0.5, 0.94).setScale(size / 368);
-    this.dragon = scene.add.image(x - 26, y + 6, 'dragon').setOrigin(0.5, 0.94).setScale(size / 400);
+    this.dragon = scene.add.image(x - 26, y + 6, 'dragon').setOrigin(0.5, 0.94).setScale((size / 400) * big);
   }
   moveTo(x: number, y: number, dt: number): void {
     const dx = x - this.x, moved = Math.hypot(dx, y - this.y);
@@ -36,7 +36,7 @@ export class Party {
       this.dragon.y += (goal.y - this.dragon.y) * k;
     }
     this.dragon.setDepth(this.dragon.y - 0.5);
-    this.dragon.scaleY = (this.size / 400) * (this.still ? 1 : 1 + Math.sin(this.scene.time.now / 260) * 0.02);
+    this.dragon.scaleY = (this.size / 400) * this.big * (this.still ? 1 : 1 + Math.sin(this.scene.time.now / 260) * 0.02);
   }
 }
 

@@ -1,0 +1,73 @@
+/** 存檔驗證與遷移。舊版逐版升級；讀不懂的存檔一律保留原檔、不覆寫 */
+import { z } from 'zod';
+import { defaultSave, SUBJECTS, type SaveData, type Subject, type SubjectProgress } from './types.ts';
+
+const count = z.number().int().nonnegative();
+const pct = z.number().min(0).max(100);
+const point = z.tuple([z.number(), z.number()]);
+const subject = z.object({ answered: count, correct: count, mastery: pct, unitsDone: z.array(z.string()) });
+const grade = z.union([z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.literal(6), z.literal(7)]);
+
+export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
+  version: z.literal(2),
+  player: z.object({ name: z.string().min(1), grade, coins: count, mapPos: z.object({ zone: z.string(), at: point }).nullable() }),
+  dragon: z.object({
+    name: z.string().min(1),
+    stage: z.enum(['egg', 'hatchling', 'juvenile', 'young', 'adult', 'ancient']),
+    lineage: z.enum(['flame', 'star', 'guardian']).nullable(),
+    needs: z.object({ hunger: pct, energy: pct, mood: pct, bond: pct }),
+    xp: count,
+    location: z.enum(['zong-he-kong-jian', 'cheng-bao-shu-fang', 'yi-shi-ting', 'zhuang-bei-jian', 'mo-fa-ta', 'ai-kou', 'jiao-yi-ting', 'long-chao', 'mou-xian-di-tu']),
+    locationSince: z.string(),
+    sleeping: z.boolean(),
+    lastTick: z.string().refine((s) => !Number.isNaN(Date.parse(s)), '時間格式錯誤'),
+    lastAction: z.string(),
+    actionCount: count,
+  }),
+  sylvie: z.object({ knightXp: count, battleXp: count, level: z.number().int().min(1), skills: z.array(z.string()) }),
+  progress: z.object({
+    subjects: z.object(Object.fromEntries(SUBJECTS.map((s) => [s, subject])) as unknown as Record<Subject, z.ZodType<SubjectProgress>>),
+    dailyStudy: z.array(z.object({ date: z.string(), answered: count, correct: count })),
+    lighthouses: count,
+    questsDone: z.array(z.string()),
+    mapUnlocked: z.array(z.string()),
+    wrongBook: z.array(z.string()),
+    seen: z.record(count),
+    story: z.record(z.object({ beat: count, at: z.string().nullable(), ending: z.string().nullable() })),
+    flags: z.array(z.string()),
+    restored: z.array(z.string()),
+    surveyed: z.array(z.string()),
+    walked: z.array(point),
+  }),
+  inventory: z.array(z.object({ item: z.string(), count })),
+  visitorLog: z.array(z.object({ nickname: z.string(), action: z.string(), at: z.string() })),
+  workXpLog: z.array(z.object({ date: z.string(), source: z.string(), xp: z.number() })),
+  daily: z.object({ date: z.string(), careXp: count, petBond: count, practiced: z.array(z.string()) }),
+  settings: z.object({
+    sound: z.boolean(), reducedMotion: z.boolean(), zhuyin: z.boolean(), time: z.enum(['standard', 'relaxed', 'off']),
+    visitor: z.object({ sparkDailyCap: count, sparkPerVisitorCap: count, leaderboardPublic: z.boolean(), allowGuestSave: z.boolean() }).optional(),
+  }),
+  sync: z.object({ rev: count, updatedAt: z.string(), deviceId: z.string() }),
+}) as unknown as z.ZodType<SaveData, z.ZodTypeDef, unknown>;
+
+type Loose = Record<string, unknown>;
+const obj = (v: unknown): Loose => (typeof v === 'object' && v !== null && !Array.isArray(v) ? (v as Loose) : {});
+
+/** v1 → v2：補上探索、劇情與每日計數；既有欄位原封不動 */
+function toV2(old: Loose): Loose {
+  const base = defaultSave();
+  return {
+    ...old, version: 2, daily: base.daily,
+    player: { ...obj(old.player), mapPos: null },
+    settings: { ...obj(old.settings), time: 'standard' },
+    progress: { ...obj(old.progress), seen: {}, story: {}, flags: [], restored: [], surveyed: [], walked: [] },
+  };
+}
+
+/** 讀檔：升級到現行版本並驗證；失敗時丟出錯誤，由呼叫端保留原檔 */
+export function parseSave(raw: unknown): SaveData {
+  let data = obj(raw);
+  if (typeof data.version === 'number' && data.version > 2) throw new Error('這份存檔來自較新的版本');
+  if (data.version === 1) data = toV2(data);
+  return saveSchema.parse(data);
+}

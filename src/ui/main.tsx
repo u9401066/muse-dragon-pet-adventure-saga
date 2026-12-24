@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import './game.css';
+import './battle.css';
 
 createRoot(document.getElementById('root')!).render(<App />);

@@ -1,5 +1,6 @@
 /** 校銘（戰鬥）回合規則：純函式，畫面只負責演出。設計見 docs/battle.md，傷害公式見 battle.ts */
 import type { Foe, Question } from '../content/schema.ts';
+import type { DragonStage } from '../save/types.ts';
 import { adjustDifficulty, breathDamage, comboDamage, slashDamage, type Difficulty } from './battle.ts';
 
 export const PLAYER_HP = 100;
@@ -10,7 +11,12 @@ export type Skill = keyof typeof COST;
 export type Intent = 'attack' | 'charge' | 'heavy';
 type Rules = Pick<Foe, 'power' | 'period'>;
 
+/** 養成帶進戰鬥的實力；mastery 為這場對應學科的熟練度 */
+export interface Team { stage: DragonStage; mastery: number; hunger: number; sylvieLevel: number }
+export const NEW_TEAM: Team = { stage: 'hatchling', mastery: 0, hunger: 100, sylvieLevel: 1 };
+
 export interface Duel {
+  team: Team;
   foeHp: number;
   hp: number;
   /** 第幾回合，從 0 起算；決定對手預告 */
@@ -26,8 +32,8 @@ export interface Duel {
   correct: number;
 }
 
-export const newDuel = (foeHp: number): Duel => ({
-  foeHp, hp: PLAYER_HP, turn: 0, acted: false, shield: false, stars: 0, streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
+export const newDuel = (foeHp: number, team: Team = NEW_TEAM): Duel => ({
+  team, foeHp, hp: PLAYER_HP, turn: 0, acted: false, shield: false, stars: 0, streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
 });
 
 /** 對手預告：普通攻擊……蓄力、大招，依 period 循環 */
@@ -55,7 +61,7 @@ export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>,
   let mid: Duel;
   if (right) {
     const streak = d.streak + 1;
-    dealt = Math.min(d.foeHp, slashDamage({ difficulty: q.difficulty, sylvieLevel: 1, streak: d.streak, speedBonus: speed }));
+    dealt = Math.min(d.foeHp, slashDamage({ difficulty: q.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak, speedBonus: speed }));
     mid = {
       ...d, answered, correct: d.correct + 1, streak, wrongStreak: 0, foeHp: d.foeHp - dealt,
       stars: Math.min(MAX_STARS, d.stars + (streak >= 3 ? 2 : 1)),
@@ -76,14 +82,13 @@ export function timeout(d: Duel, foe: Rules): Outcome {
 
 export const canUse = (d: Duel, skill: Skill): boolean => d.foeHp > 0 && d.hp > 0 && d.stars >= COST[skill] && !(skill === 'guard' && d.shield);
 
-/** 放技能：不佔回合、不必作答。熟練度以本場答對率代入 */
+/** 放技能：不佔回合、不必作答。龍息看進化階段、學科熟練度與飽食 */
 export function cast(d: Duel, skill: Skill): { next: Duel; dealt: number } {
   if (!canUse(d, skill)) return { next: d, dealt: 0 };
   const paid = { ...d, stars: d.stars - COST[skill] };
   if (skill === 'guard') return { next: { ...paid, shield: true }, dealt: 0 };
-  const mastery = d.answered ? Math.round((d.correct / d.answered) * 100) : 0;
-  const fire = breathDamage({ stage: 'hatchling', mastery, hunger: 100 });
-  const power = skill === 'breath' ? fire : comboDamage(slashDamage({ difficulty: d.difficulty, sylvieLevel: 1, streak: d.streak }), fire);
+  const fire = breathDamage(d.team);
+  const power = skill === 'breath' ? fire : comboDamage(slashDamage({ difficulty: d.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak }), fire);
   const dealt = Math.min(d.foeHp, power);
   return { next: { ...paid, foeHp: d.foeHp - dealt }, dealt };
 }

@@ -1,9 +1,16 @@
 {
-  "version": 1,
+  "version": 2,
   "player": {
     "name": "小騎士",
     "grade": 5,
-    "coins": 640
+    "coins": 640,
+    "mapPos": {
+      "zone": "millstone",
+      "at": [
+        360,
+        1000
+      ]
+    }
   },
   "dragon": {
     "name": "小傢伙",
@@ -103,7 +110,24 @@
     ],
     "wrongBook": [
       "math-g5-frac-003"
-    ]
+    ],
+    "seen": {},
+    "story": {
+      "ch-g3-millstone-wall": {
+        "beat": 2,
+        "at": null,
+        "ending": "seventy-six"
+      }
+    },
+    "flags": [],
+    "restored": [
+      "stone-ox",
+      "paper-kite"
+    ],
+    "surveyed": [
+      "長明城"
+    ],
+    "walked": []
   },
   "inventory": [
     {
@@ -132,11 +156,18 @@
       "sparkPerVisitorCap": 20,
       "leaderboardPublic": false,
       "allowGuestSave": true
-    }
+    },
+    "time": "standard"
   },
   "sync": {
     "rev": 42,
     "updatedAt": "2026-12-24T21:00:00+08:00",
     "deviceId": "dev"
+  },
+  "daily": {
+    "date": "",
+    "careXp": 0,
+    "petBond": 0,
+    "practiced": []
   }
 }

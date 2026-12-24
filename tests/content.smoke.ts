@@ -1,7 +1,7 @@
 /** Smoke：題庫 JSON 可載入並通過 Zod schema（只驗範例檔，增量原則） */
 import { describe, expect, test } from 'bun:test';
-import { readdirSync, readFileSync } from 'node:fs';
-import { gradeSchema, publishedQuestions, questionFileSchema, storyChapterSchema } from '../src/content/schema.ts';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { gradeSchema, itemFileSchema, publishedQuestions, questionFileSchema, storyChapterSchema } from '../src/content/schema.ts';
 
 describe('smoke：題庫載入', () => {
   test('三年級數學題庫通過 schema 且有 published 題', () => {
@@ -67,5 +67,12 @@ describe('smoke：題庫整體', () => {
         .map((q) => `${q.id} → ${q.unitId}`);
     });
     expect(bad).toEqual([]);
+  });
+});
+
+describe('smoke：商品', () => {
+  test('格式正確，每件商品的圖都在', () => {
+    const { items } = itemFileSchema.parse(JSON.parse(readFileSync('src/content/items.json', 'utf-8')));
+    expect(items.filter((i) => !existsSync(`assets/${i.art}`)).map((i) => i.id)).toEqual([]);
   });
 });

@@ -2,12 +2,13 @@
 import Phaser from 'phaser';
 import type { Foe } from '../../content/schema.ts';
 import type { Intent } from '../../engine/duel.ts';
-import { ACTOR_ART } from '../art.ts';
+import type { DragonStage } from '../../save/types.ts';
+import { ACTOR_ART, dragonActor } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
 
-export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string }
+export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage }
 
-const HEIGHT = { sylvie: 1.7, dragon: 0.7 };
+const HEIGHT = { sylvie: 1.7, dragon: 0.7, juvenile: 1.5 };
 type Hero = keyof typeof HEIGHT;
 interface Actor { img: Phaser.GameObjects.Image; x: number; y: number; scale: number; tall: number; art: string }
 
@@ -33,10 +34,12 @@ export class BattleScene extends Phaser.Scene {
     const floor = H * 0.93;
     this.foe = this.foeActor(W * 0.72, floor - data.foe.lift * this.m);
     this.sylvie = this.hero('sylvie', W * 0.2, floor);
-    this.dragon = this.hero('dragon', W * 0.41, H * 0.975);
-    for (const [a, r] of [[this.sylvie, 0.4], [this.dragon, 0.3], [this.foe, data.foe.height * 0.42]] as const)
+    // 幼龍蹲在腳邊；少年龍以上站在希爾薇身後
+    const kind = dragonActor(data.stage), small = kind === 'dragon';
+    this.dragon = small ? this.hero(kind, W * 0.41, H * 0.975) : this.hero(kind, W * 0.3, H * 0.865);
+    for (const [a, r] of [[this.sylvie, 0.4], [this.dragon, small ? 0.3 : 0.6], [this.foe, data.foe.height * 0.42]] as const)
       this.add.ellipse(a.x, a === this.foe ? floor : a.y, r * 2 * this.m, r * 0.36 * this.m, 0x2a1a0c, 0.3).setDepth(1);
-    this.foe.img.setDepth(2); this.sylvie.img.setDepth(3); this.dragon.img.setDepth(4);
+    this.foe.img.setDepth(2); this.sylvie.img.setDepth(3); this.dragon.img.setDepth(small ? 4 : 1.8);
     for (const [a, ms] of [[this.sylvie, 1500], [this.dragon, 1050], [this.foe, 1700]] as const) this.breathe(a, ms);
     if (data.foe.lift && !data.still) this.tweens.add({ targets: this.foe.img, y: this.foe.y - 9, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   }
@@ -64,9 +67,9 @@ export class BattleScene extends Phaser.Scene {
   /** 主角圖檔的畫布與腳底位置固定（docs/art-tasks.md），換動作不會跳動 */
   private hero(who: Hero, x: number, y: number): Actor {
     const spec = ACTOR_ART[who]!, art = `actor-${who}`, drawn = this.textures.exists(`${art}-idle`);
-    const img = this.add.image(x, y, drawn ? `${art}-idle` : who);
+    const img = this.add.image(x, y, drawn ? `${art}-idle` : who === 'sylvie' ? who : 'dragon');
     if (drawn) img.setOrigin(spec.foot[0] / img.width, spec.foot[1] / img.height);
-    else img.setOrigin(0.5, 0.94).setFlipX(who === 'dragon');
+    else img.setOrigin(0.5, 0.94).setFlipX(who !== 'sylvie');
     const scale = drawn ? this.m / spec.perMeter : (HEIGHT[who] * this.m) / img.height;
     return { img: img.setScale(scale), x, y, scale, tall: HEIGHT[who] * this.m, art };
   }
@@ -128,7 +131,7 @@ export class BattleScene extends Phaser.Scene {
     });
   }
   private flames(n: number): void {
-    const x0 = this.dragon.x + this.m * 0.24, y0 = this.dragon.y - this.dragon.tall * 0.8, y1 = this.mid(this.foe);
+    const x0 = this.dragon.x + this.dragon.tall * 0.35, y0 = this.dragon.y - this.dragon.tall * 0.8, y1 = this.mid(this.foe);
     for (let i = 0; i < (this.d.still ? 1 : n); i++) this.time.delayedCall(i * 16, () => {
       const c = this.add.circle(x0, y0, Phaser.Math.Between(5, 12), [0xf0b040, 0xd9622b, 0xfff0b8][i % 3]!, 0.9).setDepth(6);
       this.tweens.add({ targets: c, x: this.foe.x + Phaser.Math.Between(-34, 34), y: y1 + Phaser.Math.Between(-38, 38), scale: 2.6, alpha: 0, duration: 470, onComplete: () => c.destroy() });

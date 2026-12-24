@@ -1,9 +1,10 @@
 {
-  "version": 1,
+  "version": 2,
   "player": {
     "name": "小騎士",
     "grade": 3,
-    "coins": 50
+    "coins": 50,
+    "mapPos": null
   },
   "dragon": {
     "name": "小傢伙",
@@ -84,7 +85,13 @@
     "lighthouses": 0,
     "questsDone": [],
     "mapUnlocked": [],
-    "wrongBook": []
+    "wrongBook": [],
+    "seen": {},
+    "story": {},
+    "flags": [],
+    "restored": [],
+    "surveyed": [],
+    "walked": []
   },
   "inventory": [
     {
@@ -97,11 +104,18 @@
   "settings": {
     "sound": true,
     "reducedMotion": false,
-    "zhuyin": false
+    "zhuyin": false,
+    "time": "standard"
   },
   "sync": {
     "rev": 0,
     "updatedAt": "2026-12-24T21:00:00+08:00",
     "deviceId": "dev"
+  },
+  "daily": {
+    "date": "",
+    "careXp": 0,
+    "petBond": 0,
+    "practiced": []
   }
 }

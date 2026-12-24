@@ -1,6 +1,6 @@
 /** 對手與回合規則（純函式，不依賴畫面）。限時規則見 SPEC §2.4 */
 import type { Foe } from '../content/schema.ts';
-import type { Subject } from '../save/types.ts';
+import type { Subject, TimeMode } from '../save/types.ts';
 import type { Difficulty } from './battle.ts';
 
 /** 種類 → 學科的唯一對照表（WORLD §7.2.1）。只供抽題，不得顯示給玩家 */
@@ -11,8 +11,6 @@ export const KIND_SUBJECT: Record<Foe['kind'], Subject> = {
   wild: 'science',
   relic: 'social',
 };
-
-export type TimeMode = 'standard' | 'relaxed' | 'off';
 
 /** 限時秒數＝難度基礎（20/30/45）＋字數÷閱讀速度；加長 1.5 倍；不限時回傳 null */
 export function timeLimit(difficulty: Difficulty, chars: number, grade: number, mode: TimeMode = 'standard'): number | null {

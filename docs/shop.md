@@ -1,0 +1,33 @@
+# 商店與商品
+
+分工：**Codex 負責商品（`src/content/items.json` 與圖）；Claude 負責買賣規則、金幣來源與商店畫面。**
+
+## 商品要怎麼設計
+
+這是一個旅人的雜貨攤，賣的是洛恩王國各地的東西。看完商品說明，會多知道一點這個世界。
+
+| 種類 `kind` | 用途 | 價格參考 | 第一批數量 |
+|---|---|---|---|
+| `food` 食物 | 餵龍，補飽食與心情 | 5–25 金幣 | 6 種 |
+| `decor` 龍巢擺設 | 放在龍巢，只有外觀，不影響強弱 | 60–300 金幣 | 6 種 |
+| `tool` 旅途用品 | 例如鵝毛筆、舊羅盤。先交圖與說明，效果由 Claude 之後接上 | 30–120 金幣 | 4 種 |
+
+- 價格基準：玩一天（約 15 分鐘）大約賺 40 金幣。食物天天買得起，擺設要存幾天。
+- 食物以星莓為準（8 金幣，飽食 +35、心情 +5）。比較貴的多給心情，不要讓貴的在每個方面都贏。
+- 取材自 `WORLD.md` 的地區：石磨鎮的麥子、銀脊山、三燈港、霧語林等。
+- **不做**：抽獎與盲盒、限時特賣、要花真錢的東西、能直接加經驗或跳過答題的商品、武器比較。
+
+## 格式
+
+`src/content/items.json`，格式以 `src/content/schema.ts` 的 `itemSchema` 為準：
+
+```json
+{ "id": "star-berry", "name": "星莓", "kind": "food", "price": 8,
+  "text": "銀脊山腳的野莓，夜裡會微微發亮。幼龍最喜歡的點心。",
+  "art": "items/item-star-berry.webp", "effect": { "hunger": 35, "mood": 5 } }
+```
+
+- `id` 進了 `main` 就不能改，存檔會用到。`price: null` 表示非賣品。
+- `text` 60 字以內，三年級看得懂，寫來歷，不寫廣告詞。
+- 圖：`assets/items/item-<id>.webp`，512×512、透明背景、≤80KB，風格與光源比照 `item-star-berry.webp`，縮到 40px 仍認得出來。登記在 `assets/MANIFEST.md`。
+- 交件前執行 `bun run scripts/validate-content.ts src/content/items.json` 與 `bun test ./tests/content.smoke.ts`。

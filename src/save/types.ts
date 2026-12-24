@@ -67,9 +67,19 @@ export interface SubjectProgress {
 /** 適用年級：2＝練習場、3–6＝國小、7＝國一（WORLD §8） */
 export type Grade = 2 | 3 | 4 | 5 | 6 | 7;
 
+/** 作答時間：標準、加長、不限時（家長可調） */
+export type TimeMode = 'standard' | 'relaxed' | 'off';
+
+/** 一章的進度：第幾段、停在哪個節點、讀到哪個結局 */
+export interface StoryProgress {
+  beat: number;
+  at: string | null;
+  ending: string | null;
+}
+
 export interface SaveData {
-  version: 1;
-  player: { name: string; grade: Grade; coins: number };
+  version: 2;
+  player: { name: string; grade: Grade; coins: number; /** 離開時的位置；座標單位依地圖而定 */ mapPos: { zone: string; at: [number, number] } | null };
   dragon: {
     name: string;
     stage: DragonStage;
@@ -93,14 +103,27 @@ export interface SaveData {
     questsDone: string[];
     mapUnlocked: string[];
     wrongBook: string[]; // 題目 id
+    /** 每題累計答對次數，重複題的經驗遞減 */
+    seen: Record<string, number>;
+    story: Record<string, StoryProgress>;
+    flags: string[];
+    /** 已復原的對手（foes.json 的 id） */
+    restored: string[];
+    /** 已測繪的地點 */
+    surveyed: string[];
+    /** 大地圖走過的地方，用來擦開白蝕 */
+    walked: [number, number][];
   };
   inventory: { item: string; count: number }[];
   visitorLog: { nickname: string; action: string; at: string }[];
   workXpLog: { date: string; source: string; xp: number }[];
+  /** 每日封頂計數（Asia/Taipei 日期界） */
+  daily: { date: string; careXp: number; petBond: number; practiced: string[] };
   settings: {
     sound: boolean;
     reducedMotion: boolean;
     zhuyin: boolean;
+    time: TimeMode;
     /** 主人存檔限定 */
     visitor?: {
       sparkDailyCap: number;
@@ -114,14 +137,14 @@ export interface SaveData {
 }
 
 /** 新手存檔預設值（dev-saves/newbie.json 與此對齊） */
-export function defaultSave(playerName = '小騎士', grade: Grade = 3): SaveData {
+export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date = new Date()): SaveData {
   const subjects = Object.fromEntries(
     SUBJECTS.map((s) => [s, { answered: 0, correct: 0, mastery: 0, unitsDone: [] }]),
   ) as unknown as Record<Subject, SubjectProgress>;
-  const now = new Date().toISOString();
+  const now = at.toISOString();
   return {
-    version: 1,
-    player: { name: playerName, grade, coins: 50 },
+    version: 2,
+    player: { name: playerName, grade, coins: 50, mapPos: null },
     dragon: {
       name: '小傢伙',
       stage: 'hatchling',
@@ -143,11 +166,18 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3): SaveDat
       questsDone: [],
       mapUnlocked: [],
       wrongBook: [],
+      seen: {},
+      story: {},
+      flags: [],
+      restored: [],
+      surveyed: [],
+      walked: [],
     },
     inventory: [{ item: 'star-berry', count: 3 }],
     visitorLog: [],
     workXpLog: [],
-    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3 },
+    daily: { date: '', careXp: 0, petBond: 0, practiced: [] },
+    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard' },
     sync: { rev: 0, updatedAt: now, deviceId: 'dev' },
   };
 }

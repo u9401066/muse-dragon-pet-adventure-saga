@@ -8,7 +8,7 @@ import { emit, hold, stick } from './link.ts';
 import { drawGranary, drawGround, drawHouse, drawMill, drawProp, drawRock, drawTree } from './town.ts';
 import { Blank, Party } from './walker.ts';
 
-export interface ZoneInit { zone: Zone; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; at: [number, number] | null; dpr: number; still: boolean }
+export interface ZoneInit { zone: Zone; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; at: [number, number] | null; big: number; dpr: number; still: boolean }
 interface Actor { o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; tag?: Phaser.GameObjects.Text }
 
 export class ZoneScene extends Phaser.Scene {
@@ -46,7 +46,7 @@ export class ZoneScene extends Phaser.Scene {
     this.mark = this.add.text(0, 0, '！', { fontFamily: 'serif', fontSize: '26px', fontStyle: 'bold', color: '#8f2d1b', stroke: '#fbf4dc', strokeThickness: 5, resolution: dpr }).setOrigin(0.5, 1).setDepth(95000).setVisible(false);
 
     const at = data.at ?? [(zone.spawn[0] + 0.5) * TILE, (zone.spawn[1] + 0.5) * TILE];
-    this.party = new Party(this, at[0], at[1], 64, data.still);
+    this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
     this.blank = new Blank(this, `${zone.id}-blank`, W, H, 8, data.restored ? 0 : 0.9);
     this.blank.wipe(at[0], at[1], 190, true);
     this.cameras.main.startFollow(this.party, true, 0.14, 0.14);
@@ -79,6 +79,9 @@ export class ZoneScene extends Phaser.Scene {
     const img = this.add.image(x, y - 4, key).setOrigin(0.5, 0.95).setScale(o.kind === 'npc' ? 64 / 368 : 0.5).setDepth(y - 4);
     if (o.kind === 'npc' && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   }
+
+  /** 玩家目前的位置（存檔用） */
+  get where(): [number, number] { return [Math.round(this.party.x), Math.round(this.party.y)]; }
 
   /** 標出下一個主線目標 */
   point(id: string | null): void {

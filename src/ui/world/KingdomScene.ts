@@ -10,7 +10,7 @@ import { Blank, Party } from './walker.ts';
 const TILE_W = 1200, TILE_H = 1680, SPEED = 118;
 const NAMES: Record<string, string> = { '=': '王國大道', b: '航線', '.': '原野', t: '森林' };
 
-export interface KingdomInit { kingdom: Kingdom; terrain: Terrain; at: [number, number]; walked: [number, number][]; places: PlaceMark[]; dpr: number; still: boolean }
+export interface KingdomInit { kingdom: Kingdom; terrain: Terrain; at: [number, number]; walked: [number, number][]; places: PlaceMark[]; big: number; dpr: number; still: boolean }
 
 export class KingdomScene extends Phaser.Scene {
   private d!: KingdomInit;
@@ -26,7 +26,7 @@ export class KingdomScene extends Phaser.Scene {
     this.d = data; this.tiles.clear(); this.near = null;
     const { kingdom: k, dpr } = data, s = k.geo.pxPerUnit;
     this.cameras.main.setBackgroundColor('#e3cf9f').setZoom(dpr).setBounds(0, 0, k.size[0] * s, k.size[1] * s);
-    this.party = new Party(this, data.at[0] * s, data.at[1] * s, 62, data.still);
+    this.party = new Party(this, data.at[0] * s, data.at[1] * s, 62, data.still, data.big);
     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.26).setVisible(false);
     this.blank = new Blank(this, 'kingdom-blank', k.size[0] * s, k.size[1] * s, 20, 0.62);
     for (const [x, y] of data.walked) this.blank.wipe(x * s, y * s, 300, true);

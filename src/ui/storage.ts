@@ -1,0 +1,53 @@
+/** 試玩版的儲存位置：登入 claude.ai 時存在個人資料區，否則存在瀏覽器 */
+import type { Backend } from '../save/book.ts';
+
+interface Snap { exists: boolean; data(): Record<string, unknown> | undefined; metadata: { fromCache: boolean } }
+interface Doc { get(): Promise<Snap>; set(d: Record<string, unknown>): Promise<void>; delete(): Promise<void> }
+interface Host { use(name: 'db'): Promise<{ doc(path: string): Doc } | null>; use(name: 'user'): Promise<{ id(): Promise<string | null> } | null> }
+
+export const SLOTS = 3;
+const key = (slot: number) => `dragon-book-${slot + 1}`;
+const plain = (v: unknown): Record<string, unknown> => JSON.parse(JSON.stringify(v)) as Record<string, unknown>;
+
+async function cloud(host: Host): Promise<Backend | null> {
+  const [db, user] = await Promise.all([host.use('db'), host.use('user')]);
+  const id = await user?.id();
+  if (!db || !id) return null;
+  const doc = (slot: number) => db.doc(`data/users/${id}/${key(slot)}`);
+  return {
+    where: 'cloud',
+    async read(slot) {
+      const snap = await doc(slot).get();
+      if (snap.exists) return snap.data();
+      // 快取說沒有不代表真的沒有，不可當成空白存檔
+      if (snap.metadata.fromCache) throw new Error('資料庫還沒有回應');
+      return null;
+    },
+    write: (slot, save) => doc(slot).set(plain(save)),
+    remove: (slot) => doc(slot).delete(),
+  };
+}
+function device(): Backend | null {
+  try {
+    localStorage.setItem('dragon-test', '1'); localStorage.removeItem('dragon-test');
+  } catch { return null; }
+  return {
+    where: 'device',
+    read: async (slot) => { const t = localStorage.getItem(key(slot)); return t === null ? null : JSON.parse(t) as unknown; },
+    write: async (slot, save) => localStorage.setItem(key(slot), JSON.stringify(save)),
+    remove: async (slot) => localStorage.removeItem(key(slot)),
+  };
+}
+function memory(): Backend {
+  const m = new Map<number, unknown>();
+  return { where: 'none', read: async (s) => m.get(s) ?? null, write: async (s, v) => { m.set(s, plain(v)); }, remove: async (s) => { m.delete(s); } };
+}
+
+export async function openBackend(): Promise<Backend> {
+  const host = (window as unknown as { claude?: Host }).claude;
+  if (host?.use) {
+    const found = await Promise.race([cloud(host).catch(() => null), new Promise<null>((ok) => setTimeout(() => ok(null), 10_000))]);
+    if (found) return found;
+  }
+  return device() ?? memory();
+}

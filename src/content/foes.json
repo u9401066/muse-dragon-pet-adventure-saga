@@ -17,7 +17,8 @@
         "attack": "頂撞",
         "charge": "低頭刨地",
         "heavy": "全力衝撞"
-      }
+      },
+      "friend": "石牛"
     },
     {
       "id": "paper-kite",
@@ -36,7 +37,8 @@
         "attack": "紙翼割風",
         "charge": "飛高盤旋",
         "heavy": "俯衝"
-      }
+      },
+      "friend": "紙鳶"
     },
     {
       "id": "gate-lion",
@@ -55,7 +57,8 @@
         "attack": "揮爪",
         "charge": "壓低身子",
         "heavy": "飛撲"
-      }
+      },
+      "friend": "門獅"
     }
   ]
 }

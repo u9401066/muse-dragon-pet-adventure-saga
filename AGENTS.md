@@ -68,8 +68,15 @@
 
 ## 多 Agent 分工與衝突避免
 
-- **角色分工（2026-12-24 主人指示）**：Claude 主力程式與文字並維護 `main`；Codex 主力產圖
-  （任務單 `docs/art-tasks.md`，交到 `agent/codex/*` 分支）；Claude 每次開工與推送前先看該分支有無新圖，不重複做；Muse 把 `main` 裝進 space 並回報實機結果。
+- **角色分工（2026-12-24 主人指示）**：
+  | 誰 | 負責 | 可以直接改的檔案 |
+  |---|---|---|
+  | Claude | 維護 `main`、劇情與文字、題庫、地圖、養成、存檔、商店規則與畫面 | 下列以外的全部 |
+  | Codex | 美術、**戰鬥（程式＋演出＋平衡）**、**商品（內容＋圖）** | `assets/**`；`src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/battle-art.ts`、`src/ui/world/BattleScene.ts`、`src/content/foes.json`、`tests/duel.smoke.ts`、`docs/battle.md`；`src/content/items.json` |
+  | Muse | 把 `main` 裝進 space，回報實機結果 | 不改 repo 內的程式 |
+  - 要改到對方的檔案時，先在自己的分支寫明需求，由負責的一方改。
+  - Codex 交到 `agent/codex/*` 分支，由 Claude 檢查後合併；Claude 每次開工與推送前先看這些分支，不重複做。
+  - 戰鬥與其他系統的接點見 `docs/battle.md`「接手說明」。
 - **一任務一 branch**：branch 命名 `agent/<工具名>/<任務簡述>`，
   例如 `agent/claude/question-bank-math-g3`、`agent/codex/map-engine`。
 - 開工前先看 open PR 與 issue，避免兩個人做同一件事；認領就留言。

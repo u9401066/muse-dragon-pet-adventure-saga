@@ -39,18 +39,35 @@
 | 階段 | 條件 | 解鎖 |
 |---|---|---|
 | hatchling 幼龍 | 初始 | 基本照顧、城堡漫遊 |
-| juvenile 少年龍 | 等級 ≥10 且任一學科熟練度 ≥60%（答對率且答題數 ≥30） | 城堡外圍、技能 1 |
+| juvenile 少年龍 | 等級 ≥10 且任一學科達標 | 城堡外圍、技能 1 |
 | young 青年龍 | 等級 ≥25 且三學科達標 且 燈塔 ≥1 | 分支進化、飛行探索 |
-| adult 成年龍 | 等級 ≥50 且全學科達標 且 燈塔 ≥3 | 龍息技能 |
+| adult 成年龍 | 等級 ≥50 且五主科達標 且 燈塔 ≥3 | 龍息技能 |
 | ancient 古龍 | 等級 ≥80 且全燈塔 且 bond = 100 | 傳說外觀、專屬劇情 |
 
 - 燈塔數以玩家自己的年級層計算（每層五座，WORLD §8）；「全燈塔」指該層五座全亮。
-- 等級由累計 XP 換算：`level = floor(sqrt(xp / 100)) + 1`（Lv10≈8,100 XP、Lv25≈57,600、Lv50≈240,100；數值為 v1 初始，封測後校準，公式寫入 `src/dragon/level.ts` 單一來源）。
+- **達標**＝該科作答 ≥30 題且答對率 ≥60%。它和「熟練度」（§2.6 的累積點數，只影響龍息）是兩個不同的數字。五主科為國語、數學、英語、自然、社會（目前有題庫的科目）。
+- 等級由累計 XP 換算：`level = floor(sqrt(xp / 20)) + 1`（Lv10＝1,620 XP，每天約 20 題時約 6 天；Lv25＝11,520、Lv50＝48,020）。除數 2026-12-24 由 100 調為 20，試玩後再校準。單一來源 `src/engine/growth.ts`。
 - 分支（young 時依學科熟練度總分決定，玩家可確認或改選一次）：
   - `flame` 火焰系（數學+自然）：連對傷害加倍
   - `star` 星辰系（國語+英語）：提示免費、解說加詳
   - `guardian` 守護系（社會+藝術+健康）：答錯不扣 mood、訪客貢獻 ×2
 - 進化樹 UI：六階段 × 三分支可視化，未達成灰階、條件即時進度條；進化觸發時全螢幕動畫 + 希爾薇祝賀台詞，不可逆（分支改選僅 young 當下一次）。
+
+### 2.2.1 已實作的結算（`src/save/actions.ts`）
+
+所有進度只能透過 `apply(存檔, 動作, 時間, 內容)` 改變；動作只說「做了什麼」，獎勵在函式內計算。正式版由 server action 用同一個函式重算。
+
+| 動作 | 獎勵 |
+|---|---|
+| 答對 | XP 5／10／20（難度 1／2／3），同一題第二次減半、第三次起四分之一；答錯收進正誤錄，答對後劃掉 |
+| 第一次復原對手 | XP＝對手年級×10（希爾薇同額戰鬥經驗）、星莓 2 |
+| 和復原的夥伴練習 | 每位每天第一次勝利星莓 1；題目照常給 XP |
+| 測繪新地點 | XP 10、星莓 1 |
+| 讀完一章 | XP 150、星莓 5、劇本寫的金幣（只領一次） |
+| 餵星莓 | 飽食 +35、心情 +5、親密 +1、XP +5（每日 30 為限）；飽食 95 以上會拒吃 |
+| 摸摸牠 | 心情 +4、親密 +1（親密每日 5 為限） |
+
+精力、陪玩、訓練、睡覺尚未接上畫面。
 
 ### 2.3 城堡漫遊
 
@@ -475,8 +492,8 @@ endingId)`。劇本本體為靜態 content 資產隨頁面 lazy load，
 
 ```ts
 interface SaveData {
-  version: 1;
-  player: { name: string; grade: 1|2|3|4|5|6; coins: number };
+  version: 2;                     // v1 → v2 遷移見 src/save/schema.ts
+  player: { name: string; grade: 2|3|4|5|6|7; coins: number; mapPos: { zone: string; at: [number, number] } | null };
   dragon: {
     name: string;
     stage: 'egg'|'hatchling'|'juvenile'|'young'|'adult'|'ancient';
@@ -498,11 +515,15 @@ interface SaveData {
     questsDone: string[];
     mapUnlocked: string[];
     wrongBook: string[];          // 題目 id
+    seen: Record<string, number>; // 每題答對次數，重複題 XP 遞減（1、1/2、1/4）
+    story: Record<string, { beat: number; at: string | null; ending: string | null }>;
+    flags: string[]; restored: string[]; surveyed: string[]; walked: [number, number][];
   };
   inventory: { item: string; count: number }[];
   visitorLog: { nickname: string; action: string; at: string }[];
   workXpLog: { date: string; source: string; xp: number }[];
-  settings: { sound: boolean; reducedMotion: boolean; zhuyin: boolean;
+  daily: { date: string; careXp: number; petBond: number; practiced: string[] };  // 每日封頂計數，臺北時間換日
+  settings: { sound: boolean; reducedMotion: boolean; zhuyin: boolean; time: 'standard'|'relaxed'|'off';
     visitor?: { sparkDailyCap: number; sparkPerVisitorCap: number;
                 leaderboardPublic: boolean; allowGuestSave: boolean } };  // 主人存檔限定
   sync: { rev: number; updatedAt: string; deviceId: string };  // 對應 DB saves 列，寫入帶 baseRev 裁決，見 §2.17

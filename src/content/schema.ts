@@ -266,6 +266,8 @@ export const foeFileSchema = z.object({
       level: gradeSchema,
       hp: z.number().int().positive(),
       power: z.number().int().positive(),
+      /** 復原後的稱呼（龍巢「找夥伴練習」） */
+      friend: z.string().min(1),
       /** 身高（公尺），等身戰鬥依此縮放；lift 為離地高度 */
       height: z.number().positive(),
       lift: z.number().nonnegative(),
@@ -317,3 +319,23 @@ export const zoneSchema = z
   });
 export type Zone = z.infer<typeof zoneSchema>;
 export type ZoneObject = Zone['objects'][number];
+
+// ── 商品（docs/shop.md）────────────────────────────────
+
+export const itemSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.string().min(1).max(8),
+  /** food 餵龍、decor 龍巢擺設（不影響強弱）、tool 旅途用品 */
+  kind: z.enum(['food', 'decor', 'tool']),
+  /** null 為非賣品，只能從旅途取得 */
+  price: z.number().int().positive().nullable(),
+  /** 商店裡看到的一兩句話，寫來歷，不寫廣告 */
+  text: z.string().min(1).max(60),
+  /** assets/ 底下的圖檔路徑 */
+  art: z.string().regex(/^items\/item-[a-z0-9-]+\.webp$/),
+  /** 食物效果 */
+  effect: z.object({ hunger: z.number().int().min(0).max(100), mood: z.number().int().min(0).max(30) }).optional(),
+}).refine((i) => (i.kind === 'food') === (i.effect !== undefined), '只有食物要寫效果，而且一定要寫');
+export const itemFileSchema = z.object({ items: z.array(itemSchema).min(1) })
+  .refine((f) => new Set(f.items.map((i) => i.id)).size === f.items.length, '商品 id 不可重複');
+export type Item = z.infer<typeof itemSchema>;

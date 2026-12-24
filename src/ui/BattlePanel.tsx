@@ -1,8 +1,10 @@
 /** 校銘戰（docs/battle.md）：上方血量與銘文，下方星星、計時、題目與技能 */
 import { useEffect, useRef, useState } from 'react';
 import type { Foe, Question } from '../content/schema.ts';
-import { answer, canUse, cast, COST, draw, inscriptionOf, intentOf, MAX_STARS, newDuel, PLAYER_HP, timeout, type Duel, type Skill } from '../engine/duel.ts';
-import { speedBonus, timeLimit, type TimeMode } from '../engine/foe.ts';
+import { answer, canUse, cast, COST, draw, inscriptionOf, intentOf, MAX_STARS, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Team } from '../engine/duel.ts';
+import { speedBonus, timeLimit } from '../engine/foe.ts';
+import type { Gains } from '../save/actions.ts';
+import type { TimeMode } from '../save/types.ts';
 import { questionsFor } from './content.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { dataUri } from './world/figures.ts';
@@ -10,18 +12,24 @@ import type { World } from './world/index.ts';
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ foe, grade, time, world, onEnd, onMiss }: {
-  foe: Foe; grade: number; time: TimeMode; world: World; onEnd: (won: boolean) => void; onMiss: (q: Question) => void;
+export function BattlePanel({ foe, grade, time, world, team, seen, friend, onEnd, onAnswer, onWin }: {
+  foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>;
+  /** 已經復原、只是來練習的夥伴 */
+  friend: boolean; onEnd: (won: boolean) => void; onAnswer: (q: Question, choice: number) => Gains; onWin: () => Gains;
 }) {
-  const pool = useRef(questionsFor(foe)).current;
+  const pool = useRef<Question[] | null>(null);
+  pool.current ??= questionsFor(foe, seen);
+  const known = useRef(friend).current; // 勝利後 friend 會變，本場以開戰時為準
   const used = useRef(new Set<string>());
-  const next = (d: Duel) => { const q = draw(pool, used.current, d.difficulty, Math.random); used.current.add(q.id); return q; };
-  const [duel, setDuel] = useState<Duel>(() => newDuel(foe.hp));
+  const next = (d: Duel) => { const q = draw(pool.current!, used.current, d.difficulty, Math.random); used.current.add(q.id); return q; };
+  const [duel, setDuel] = useState<Duel>(() => newDuel(foe.hp, team));
   const [q, setQ] = useState<Question>(() => next(newDuel(foe.hp)));
   const [picked, setPicked] = useState<number | null>(null);
   const [intro, setIntro] = useState(true);
   const [over, setOver] = useState<'won' | 'lost' | null>(null);
   const [note, setNote] = useState('');
+  const [got, setGot] = useState({ xp: 0, berries: 0, level: 0 });
+  const gain = (g: Gains) => setGot((s) => ({ xp: s.xp + g.xp, berries: s.berries + g.berries, level: g.level ?? s.level }));
   const why = useRef<HTMLParagraphElement>(null);
   const s = useShuffled(q.id, q.choices ?? [], q.answer as number);
   const limit = timeLimit(q.difficulty, q.prompt.length + (q.choices ?? []).join('').length, grade, time);
@@ -54,13 +62,14 @@ export function BattlePanel({ foe, grade, time, world, onEnd, onMiss }: {
     setNote(intent === 'charge' ? '時間到了，牠還在蓄力。題目還在，慢慢想。' : '時間到，牠先動了。題目還在，慢慢想。');
     if (r.next.hp <= 0) setOver('lost');
   }, [late]);
-  useEffect(() => { if (over === 'won') { const t = setTimeout(() => scene.restore(), 700); return () => clearTimeout(t); } return undefined; }, [over]);
+  useEffect(() => { if (over === 'won') { gain(onWin()); const t = setTimeout(() => scene.restore(), 700); return () => clearTimeout(t); } return undefined; }, [over]);
 
   const pick = (i: number) => {
     if (picked !== null) return;
     const right = i === s.answer, r = answer(duel, right, q, foe, late ? 0 : speedBonus(left, limit));
     setPicked(i); setDuel(r.next); setNote('');
-    if (right) scene.slash(r.dealt); else onMiss(q);
+    gain(onAnswer(q, q.choices!.indexOf(s.choices[i]!)));
+    if (right) scene.slash(r.dealt);
     if (r.taken || r.blocked) scene.strike(r.taken, r.blocked, intent === 'heavy', right ? 700 : 0);
   };
   const forward = () => {
@@ -90,14 +99,16 @@ export function BattlePanel({ foe, grade, time, world, onEnd, onMiss }: {
       {!intro && !over && <p key={warning} className={intent === 'attack' || duel.acted ? 'warn' : 'warn hot'} role="status">{warning}</p>}
       <section className="desk">
         {intro ? (
-          <><h2>{foe.name}</h2><p>{foe.intro}</p>
+          <><h2>{foe.name}</h2><p>{known ? `${foe.friend}想陪你練習。輸贏都沒關係。` : foe.intro}</p>
+            {team.hunger < 50 && <p className="note">幼龍餓著肚子，龍息會變弱。先餵牠會比較好。</p>}
             <p className="soft">答對就能補回牠身上的字，也會得到星星。連對越多，星星越多，可以用來放技能。</p>
             <button type="button" className="go" onClick={() => setIntro(false)}>開始校銘</button></>
         ) : over ? (
-          <><h2>{over === 'won' ? '牠想起來了' : '先退回鎮上'}</h2>
+          <><h2>{over === 'won' ? (known ? '練習完成' : '牠想起來了') : '先退回鎮上'}</h2>
             {over === 'won' && <p className="whole">「{foe.inscription}」</p>}
-            <p>{over === 'won' ? foe.restored : '希爾薇扶住你。「休息一下，我們再來。」你什麼都沒有失去。'}</p>
+            <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : '希爾薇扶住你。「休息一下，我們再來。」你什麼都沒有失去。'}</p>
             <p className="soft">作答 {duel.answered} 題，答對 {duel.correct} 題</p>
+            <p className="got">經驗 +{got.xp}{got.berries > 0 && `　星莓 +${got.berries}`}{got.level > 0 && `　升到 ${got.level} 級`}</p>
             <button type="button" className="go" onClick={() => onEnd(over === 'won')}>{over === 'won' ? '繼續' : '好'}</button></>
         ) : (
           <>

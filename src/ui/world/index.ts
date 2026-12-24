@@ -2,13 +2,15 @@
 import Phaser from 'phaser';
 import { BattleScene, type BattleInit } from './BattleScene.ts';
 import { dataUri, FIGURES, FOE_ART, loadImage } from './figures.ts';
-import { ACTOR_ART, FOES, SCENES } from '../art.ts';
+import { ACTOR_ART, FOES, SCENES } from '../battle-art.ts';
 import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
 import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
 
 type Rest<T> = Omit<T, 'dpr' | 'still'>;
 
 export class World {
+  /** 戰鬥前所在的場景，結束後回到原地 */
+  private place: 'kingdom' | 'zone' = 'kingdom';
   private constructor(private game: Phaser.Game, private dpr: number, private still: boolean) {}
 
   static async boot(parent: HTMLElement): Promise<World> {
@@ -36,13 +38,14 @@ export class World {
   get zoneScene(): ZoneScene { return this.game.scene.getScene('zone') as ZoneScene; }
   get battleScene(): BattleScene { return this.game.scene.getScene('battle') as BattleScene; }
 
-  private only(key: string, data: object): void {
+  private only(key: 'kingdom' | 'zone', data: object): void {
+    this.place = key;
     for (const k of ['kingdom', 'zone', 'battle']) if (k !== key) this.game.scene.stop(k);
     this.game.scene.start(key, { ...data, dpr: this.dpr, still: this.still });
   }
   kingdom(data: Rest<KingdomInit>): void { this.only('kingdom', data); }
   zone(data: Rest<ZoneInit>): void { this.only('zone', data); }
-  /** 戰鬥時小鎮只是睡著，結束後回到原地 */
+  /** 戰鬥時地圖只是睡著，結束後回到原地 */
   async battle(data: Rest<BattleInit>): Promise<void> {
     // 大圖到開戰時才載入，不拖慢開場
     const id = data.foe.id, want: [string, string | undefined][] = [
@@ -56,8 +59,8 @@ export class World {
       const img = await loadImage(url).catch(() => null);
       if (img && !this.game.textures.exists(key)) this.game.textures.addImage(key, img);
     }));
-    this.game.scene.sleep('zone');
+    this.game.scene.sleep(this.place);
     this.game.scene.start('battle', { ...data, dpr: this.dpr, still: this.still });
   }
-  endBattle(): void { this.game.scene.stop('battle'); this.game.scene.wake('zone'); }
+  endBattle(): void { this.game.scene.stop('battle'); this.game.scene.wake(this.place); }
 }
