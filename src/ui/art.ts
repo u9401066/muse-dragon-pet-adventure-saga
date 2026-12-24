@@ -20,5 +20,5 @@ export const portraitOf = (code: string, expr = 'neutral'): string | undefined =
 /** 劇本裡的說話者 → 立繪代號。用通用小人登場的人一定要查名字，免得兩個人共用一張臉 */
 export const faceOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => { const name = cast?.[speaker]; return name ? PEOPLE[name] ?? '' : speaker; };
 
-/** 小說頁插圖：assets/scenes/<章節編號>--<節點>.webp。沒有圖就只顯示文字 */
+/** 劇情插圖：assets/scenes/<章節編號>--<節點>.webp。小說頁、閱讀、旁白與台詞都能放，沒有圖就只顯示文字 */
 export const taleArt = (chapter: string, node: string): string | undefined => SCENE[`${chapter}--${node}`];

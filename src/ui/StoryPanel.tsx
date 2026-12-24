@@ -14,7 +14,7 @@ type Passage = Extract<StoryNode, { type: 'passage' }>;
 export const Speech = createContext<{ on: boolean; subtitle: Subtitle }>({ on: false, subtitle: 'zh' });
 export interface Spoken { key: string; en: string; speaker: string }
 
-export function Bubble({ who, art, face = art, expr, text, spoken, onNext }: { who?: string | undefined; art?: string | undefined; /** 立繪代號，預設與 art 相同 */ face?: string | undefined; expr?: string | undefined; text: string; spoken?: Spoken | undefined; onNext: () => void }) {
+export function Bubble({ who, art, face = art, expr, plate, text, spoken, onNext }: { /** 劇情插圖，顯示在對話框上方 */ plate?: string | undefined; who?: string | undefined; art?: string | undefined; /** 立繪代號，預設與 art 相同 */ face?: string | undefined; expr?: string | undefined; text: string; spoken?: Spoken | undefined; onNext: () => void }) {
   const { on, subtitle } = useContext(Speech), portrait = face ? portraitOf(face, expr) : undefined;
   const heard = on && !!spoken && voice.canSay(spoken.key), [shown, setShown] = useState(false);
   useEffect(() => { if (heard) voice.say(spoken!); return () => voice.stop(); }, []);
@@ -22,6 +22,7 @@ export function Bubble({ who, art, face = art, expr, text, spoken, onNext }: { w
   const mode: Subtitle = !spoken ? 'zh' : subtitle === 'listen' && (shown || !heard) ? 'both' : subtitle;
   return (
     <div className="talk">
+      {plate && <img className="plate" src={plate} alt="" />}
       {heard && <div className="say"><button type="button" onClick={() => voice.say(spoken!)}>再聽</button><button type="button" onClick={() => voice.say(spoken!, true)}>慢慢聽</button></div>}
       <button type="button" className="bubble" onClick={() => (mode === 'listen' ? setShown(true) : onNext())}>
         {portrait ? <span className={`portrait ${art}`}><img src={portrait} alt="" /></span>
@@ -67,13 +68,13 @@ export function Page({ node, found, art, tale, done, onDone, onLeave }: { found?
 }
 
 /** 一篇文字與它的題目。found、onLeave 只有手札裡的短篇會用到 */
-export function Reading({ node, found, onDone, onLeave, onAnswer }: { node: Pick<Passage, 'title' | 'text' | 'glossary' | 'questions'>; found?: string; onLeave?: () => void; onDone: () => void; onAnswer: (id: string, choice: number) => void }) {
+export function Reading({ node, art, found, onDone, onLeave, onAnswer }: { art?: string | undefined; node: Pick<Passage, 'title' | 'text' | 'glossary' | 'questions'>; found?: string; onLeave?: () => void; onDone: () => void; onAnswer: (id: string, choice: number) => void }) {
   const [index, setIndex] = useState(-1);
   const [picked, setPicked] = useState<number[]>([]);
   const [letter, setLetter] = useState(true);
   const q = node.questions[Math.max(0, index)]!;
   const s = useShuffled(q.id, q.choices, q.answer);
-  if (letter) return <Page node={node} found={found} onLeave={onLeave} done="我讀完了" onDone={() => { setLetter(false); setIndex((i) => Math.max(0, i)); }} />;
+  if (letter) return <Page node={node} art={art} found={found} onLeave={onLeave} done="我讀完了" onDone={() => { setLetter(false); setIndex((i) => Math.max(0, i)); }} />;
   const done = picked.includes(s.answer);
   return (
     <section className="sheet">
@@ -169,10 +170,10 @@ export function StoryPanel({ story, place, at, until, holds, onAt, onAnswer, onB
   const go = (next: string) => { const to = land(next); if (to === until) onStop(); else setId(to); };
   const spoken = (speaker: string, en?: string): Spoken | undefined => (en ? { key: `${story.id}/${id}`, en, speaker } : undefined);
   switch (node.type) {
-    case 'narration': return <Bubble key={id} text={node.text} spoken={spoken('narrator', node.en)} onNext={() => go(node.next)} />;
-    case 'line': return <Bubble key={id} who={nameOf(node.speaker, story.cast)} art={node.speaker} face={faceOf(node.speaker, story.cast)} expr={node.expr} text={node.text} spoken={spoken(node.speaker, node.en)} onNext={() => go(node.next)} />;
+    case 'narration': return <Bubble key={id} plate={taleArt(story.id, id)} text={node.text} spoken={spoken('narrator', node.en)} onNext={() => go(node.next)} />;
+    case 'line': return <Bubble key={id} plate={taleArt(story.id, id)} who={nameOf(node.speaker, story.cast)} art={node.speaker} face={faceOf(node.speaker, story.cast)} expr={node.expr} text={node.text} spoken={spoken(node.speaker, node.en)} onNext={() => go(node.next)} />;
     case 'tale': return <Page key={id} tale node={node} art={taleArt(story.id, id)} done="翻到下一頁" onDone={() => go(node.next)} />;
-    case 'passage': return <Reading key={id} node={node} onAnswer={onAnswer} onDone={() => go(node.next)} />;
+    case 'passage': return <Reading key={id} node={node} art={taleArt(story.id, id)} onAnswer={onAnswer} onDone={() => go(node.next)} />;
     case 'testify': return <Testimony key={id} node={node} cast={story.cast} onDone={() => go(node.next)} />;
     case 'order': return <Order key={id} node={node} onDone={() => go(node.next)} />;
     case 'choice': return (
