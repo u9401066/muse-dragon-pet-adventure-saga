@@ -50,16 +50,18 @@ const ox = (restored: boolean) => svg(170, 124, `
   <path d="M12 58q8 8 24 4l-2 10q-12 6-20-4z" fill="#a89b80"/><circle cx="19" cy="64" r="1.600" fill="${INK}"/><circle cx="29" cy="65" r="1.600" fill="${INK}"/>
   ${restored ? '<path d="M15 44h8M31 45h8" stroke-width="2.600"/>' : '<circle cx="19" cy="44" r="4" fill="#fdf8e8"/><circle cx="35" cy="45" r="4" fill="#fdf8e8"/><circle cx="19" cy="44" r="1.300" fill="#3a2817"/><circle cx="35" cy="45" r="1.300" fill="#3a2817"/>'}
   <path d="M48 24q12 20 4 54" fill="none" stroke="#6b4a2a" stroke-width="6"/><path d="M60 46l12 2M62 54l9 1M60 62l14 1" stroke-width="1.500" opacity=".7"/><path d="M52 34l10 8-6 8 9 9" fill="none" stroke-width="1.300" opacity=".7"/>`);
-const kite = (restored: boolean) => svg(120, 104, `
-  <path d="M60 40L8 14l22 40z" fill="#f3e9cd"/><path d="M60 40l52-30-24 46z" fill="${restored ? '#f3e9cd' : '#fbf6e6'}" ${restored ? '' : 'stroke-dasharray="4 4"'}/>
-  <path d="M60 34L40 62l20 30 20-30z" fill="#efe2bd"/><path d="M60 34v58" stroke-width="1.200"/>${shade('M60 34l20 28-20 30z', 0.16)}
-  <g stroke-width="1.300" opacity=".75"><path d="M22 24l24 12M26 34l20 6M32 43l14 1M48 56h8M46 62h10M50 70h7"/></g>
-  <path d="M52 36L42 22l16 8z" fill="#efe2bd"/><circle cx="50" cy="29" r="1.700" fill="${INK}"/><path d="M60 92q-8 6 0 10 8 2 12-3" fill="none" stroke="#a83a2e" stroke-width="2.400"/>`);
-const lion = svg(120, 124, `<ellipse cx="60" cy="117" rx="42" ry="6" fill="${INK}" opacity=".18" stroke="none"/>
-  <path d="M30 116V72q-4-20 18-26h30q18 10 16 40v30z" fill="#a9a08a"/>${shade('M74 46q20 6 20 40v30H78q6-40-4-70z')}
-  <path d="M34 116v-26h14v26zM66 116v-26h14v26z" fill="#b9b099"/><path d="M22 34q0-28 34-28t36 28q2 32-36 32T22 34z" fill="#c4bba2"/>
-  <g fill="#b0a68c"><circle cx="26" cy="22" r="8"/><circle cx="22" cy="40" r="8"/><circle cx="32" cy="56" r="8"/><circle cx="86" cy="22" r="8"/><circle cx="91" cy="40" r="8"/><circle cx="82" cy="56" r="8"/><circle cx="44" cy="10" r="7"/><circle cx="68" cy="10" r="7"/></g>
-  <ellipse cx="56" cy="38" rx="24" ry="22" fill="#d2c9b0"/><path d="M40 28l12 5M72 28l-12 5" stroke-width="3"/><circle cx="47" cy="36" r="3" fill="#fdf8e8"/><circle cx="65" cy="36" r="3" fill="#fdf8e8"/><path d="M52 42h8l-4 5zM44 52q12 7 24 0" fill="none"/>`);
+const wyvern = (restored: boolean) => svg(150, 112, `<ellipse cx="74" cy="106" rx="34" ry="4" fill="${INK}" opacity=".16" stroke="none"/>
+  <path d="M70 50Q50 8 10 6l8 14-10 6 14 8-6 10 20 2-2 10z" fill="#efe2bd"/><path d="M82 50Q104 8 142 10l-10 12 10 8-14 6 6 10-20 2 2 10z" fill="${restored ? '#efe2bd' : '#fbf6e6'}" ${restored ? '' : 'stroke-dasharray="4 4"'}/>
+  <g stroke-width="1.200" opacity=".8"><path d="M24 16l34 28M26 32l30 14M128 18l-32 28M128 36l-28 12"/><path d="M36 20l12 5M34 26l14 6M112 22l-10 6" stroke="#8f2d1b"/></g>
+  <path d="M64 46q12-8 24 0l4 26q8 14 28 14-22 14-40 0-16-14-16-40z" fill="#e2cf9c"/><path d="M118 82l14-6-4 14z" fill="#8f2d1b"/>
+  <path d="M66 50q-14-4-20-16-8 2-16 10 4 8 16 10 6 8 18 8z" fill="#efe2bd"/><path d="M46 34l-2-10 8 7M54 38l2-9 6 9" fill="#c9a24a"/><circle cx="42" cy="43" r="3" fill="#8f2d1b" stroke-width="1.200"/><path d="M32 47l8 2" stroke-width="1.200"/>
+  <path d="M72 58h10M71 64h12M74 70h10" stroke-width="1.200"/>`);
+const gargoyle = (restored: boolean) => svg(140, 132, `<ellipse cx="70" cy="126" rx="44" ry="5" fill="${INK}" opacity=".18" stroke="none"/>
+  <path d="M26 108h88l-6 18H32z" fill="#9a9384"/><path d="M34 108l8-8h56l8 8" fill="#b8b09c"/><path d="M58 126l5-9 6 4 4-13" stroke-width="1.400"/>
+  <path d="M50 54Q22 20 6 34l8 8-8 10 14 4-4 14 16-4 4 14 18-16z" fill="#8e887a"/><path d="M90 54q28-34 44-20l-8 8 8 10-14 4 4 14-16-4-4 14-18-16z" fill="${restored ? '#8e887a' : '#f3ead2'}" ${restored ? '' : 'stroke-dasharray="5 4"'}/><path d="M48 56L14 42M50 62L20 56M92 56l34-14M90 62l30-6" stroke-width="1.200"/>
+  <path d="M48 100q-8-34 8-48h28q16 14 8 48z" fill="#a8a190"/>${shade('M76 52h8q16 14 8 48H76z', 0.22)}<path d="M52 104l-10-20 14-8 8 28zM88 104l10-20-14-8-8 28z" fill="#a8a190"/><path d="M50 104l-6 4M56 104l-2 5M90 104l6 4M84 104l2 5" stroke-width="2.400"/>
+  <path d="M52 36q0-16 18-16t18 16q0 22-18 24-18-2-18-24z" fill="#b2ab99"/><path d="M54 26Q44 20 46 6q12 4 14 16zM86 26q10-6 8-20-12 4-14 16z" fill="#8e887a"/><path d="M52 36l-10-6 6 14zM88 36l10-6-6 14z" fill="#b2ab99"/>
+  ${restored ? '<path d="M58 37h8M74 37h8" stroke-width="2.600"/><path d="M63 49q7 4 14 0" fill="none"/>' : '<path d="M56 32l11 6M84 32l-11 6"/><circle cx="62" cy="39" r="3" fill="#fdf8e8" stroke-width="1.400"/><circle cx="78" cy="39" r="3" fill="#fdf8e8" stroke-width="1.400"/><path d="M60 50q10-5 20 0l-3 4-3-3-4 4-4-4-3 3z" fill="#4a3824" stroke-width="1.400"/>'}`);
 const guard = (restored: boolean) => svg(120, 124, `<ellipse cx="60" cy="118" rx="34" ry="5" fill="${INK}" opacity=".18" stroke="none"/>
   <path d="M96 10v106" stroke="#7a5a35" stroke-width="5"/><path d="M96 2l7 16H89z" fill="#dfe3ea"/>
   <path d="M44 84l-4 32h14l5-26 6 26h14l-5-32z" fill="#dcc27a"/><path d="M42 100l-6 16M50 98v18M70 98l2 18" stroke-width="1.200"/>
@@ -78,8 +80,8 @@ const page = (restored: boolean) => svg(120, 104, restored
   <g stroke-width="1.300" opacity=".8"><path d="M44 46l30-8M46 54l30-8M50 70l18-5M20 24l18-4M22 32l14-3M84 18l16 6M80 28l14 5"/></g><circle cx="56" cy="58" r="3.500" fill="#fdf8e8"/><circle cx="70" cy="54" r="3.500" fill="#fdf8e8"/>`);
 export const FOE_ART: Record<string, { blank: string; restored: string }> = {
   'stone-ox': { blank: ox(false), restored: ox(true) },
-  'paper-kite': { blank: kite(false), restored: kite(true) },
-  'gate-lion': { blank: lion, restored: lion },
+  'parchment-wyvern': { blank: wyvern(false), restored: wyvern(true) },
+  'gate-gargoyle': { blank: gargoyle(false), restored: gargoyle(true) },
   'straw-guard': { blank: guard(false), restored: guard(true) },
   'grain-measure': { blank: measure(false), restored: measure(true) },
   'loose-page': { blank: page(false), restored: page(true) },

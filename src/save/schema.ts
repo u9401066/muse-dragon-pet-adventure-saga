@@ -71,10 +71,13 @@ function toV2(old: Loose): Loose {
   };
 }
 
+/** 2026-12-25 改版時換掉的對手 */
+const RENAMED: Record<string, string> = { 'paper-kite': 'parchment-wyvern', 'gate-lion': 'gate-gargoyle' };
+
 /** v2 → v3：補上裝備、擺設、箱子與議價 */
 function toV3(old: Loose): Loose {
   const base = defaultSave();
-  return { ...old, version: 3, equipment: base.equipment, nest: [], daily: { ...obj(old.daily), haggled: null }, progress: { ...obj(old.progress), opened: [] } };
+  return { ...old, version: 3, equipment: base.equipment, nest: [], daily: { ...obj(old.daily), haggled: null }, progress: { ...obj(old.progress), opened: [], restored: (Array.isArray(obj(old.progress).restored) ? (obj(old.progress).restored as unknown[]) : []).map((id) => RENAMED[String(id)] ?? id) } };
 }
 
 /** 讀檔：升級到現行版本並驗證；失敗時丟出錯誤，由呼叫端保留原檔 */

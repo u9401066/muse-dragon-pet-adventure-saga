@@ -4,8 +4,6 @@ import millstoneDawn from '../../assets/battle/millstone-dawn.webp';
 import dragonIdle from '../../assets/battle/actors/dragon-idle.webp';
 import juvenileIdle from '../../assets/battle/actors/juvenile-idle.webp';
 import sylvieIdle from '../../assets/battle/actors/sylvie-idle.webp';
-import lionBlank from '../../assets/foes/gate-lion-blank.webp';
-import kiteBlank from '../../assets/foes/paper-kite-blank.webp';
 import oxBlank from '../../assets/foes/stone-ox-blank.webp';
 import oxRestored from '../../assets/foes/stone-ox-restored.webp';
 
@@ -22,8 +20,6 @@ export const dragonActor = (stage: DragonStage): 'dragon' | 'juvenile' => (stage
 /** 對手姿勢：blank 失銘、charge 蓄力、restored 復原 */
 export const FOES: Record<string, { blank: string; charge?: string; restored?: string }> = {
   'stone-ox': { blank: oxBlank, restored: oxRestored },
-  'paper-kite': { blank: kiteBlank },
-  'gate-lion': { blank: lionBlank },
 };
 /** 沒有專屬背景的地區先用石磨鎮 */
 export const SCENES: Record<string, string> = { millstone: millstoneDawn, 'silent-granary': millstoneDawn };

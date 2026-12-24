@@ -291,12 +291,12 @@
       "id": "lion",
       "kind": "foe",
       "sprite": "lion",
-      "name": "門獅",
+      "name": "石像鬼",
       "at": [
         12,
         19
       ],
-      "foe": "gate-lion"
+      "foe": "gate-gargoyle"
     },
     {
       "id": "chest-scarf",

@@ -35,7 +35,8 @@ describe('smoke：存檔', () => {
   test('dev-saves 都能載入；v1 遷移後原有進度不變', () => {
     for (const n of ['newbie', 'midgame', 'guest']) expect(parseSave(read(n)).version).toBe(3);
     const v2 = read('legacy/v2-midgame') as SaveData;
-    expect(parseSave(v2)).toMatchObject({ version: 3, dragon: v2.dragon, inventory: v2.inventory, progress: { ...v2.progress, opened: [] } });
+    expect(parseSave(v2)).toMatchObject({ version: 3, dragon: v2.dragon, inventory: v2.inventory, progress: { ...v2.progress, opened: [], restored: v2.progress.restored.map((id) => (id === 'paper-kite' ? 'parchment-wyvern' : id)) } });
+    expect(parseSave({ ...v2, progress: { ...v2.progress, restored: ['stone-ox', 'gate-lion'] } }).progress.restored).toEqual(['stone-ox', 'gate-gargoyle']);
     const old = read('legacy/v1-midgame') as SaveData, now = parseSave(old);
     expect(now).toMatchObject({ version: 3, equipment: { weapon: null }, nest: [], daily: { haggled: null }, dragon: old.dragon, sylvie: old.sylvie, inventory: old.inventory, player: { coins: 640, mapPos: null }, progress: { lighthouses: 1, seen: {}, wrongBook: old.progress.wrongBook } });
   });

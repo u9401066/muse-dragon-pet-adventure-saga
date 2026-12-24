@@ -21,14 +21,14 @@
       "friend": "石牛"
     },
     {
-      "id": "paper-kite",
-      "name": "斷線的紙鳶",
+      "id": "parchment-wyvern",
+      "name": "掉字的羊皮飛龍",
       "kind": "paper",
       "level": 3,
       "hp": 80,
       "power": 9,
-      "intro": "翅膀上原本寫滿了字，風一吹就掉一個。",
-      "restored": "紙鳶收起翅膀，變回一封摺好的信。",
+      "intro": "牠是手抄本的書頁折成的。每拍一下翅膀，就掉下一個字。",
+      "restored": "羊皮飛龍收起翅膀，變回一封蠟封完好的信。",
       "height": 1.45,
       "lift": 0.45,
       "inscription": "願此信平安抵達",
@@ -38,27 +38,27 @@
         "charge": "飛高盤旋",
         "heavy": "俯衝"
       },
-      "friend": "紙鳶"
+      "friend": "羊皮飛龍"
     },
     {
-      "id": "gate-lion",
-      "name": "離開門口的門獅",
+      "id": "gate-gargoyle",
+      "name": "找不到城門的石像鬼",
       "kind": "stone",
       "level": 5,
       "hp": 210,
       "power": 24,
-      "intro": "牠守了一扇門三百年。門不見了，牠還在找。",
-      "restored": "門獅在原地坐下，閉上眼睛。",
+      "intro": "牠在同一座門樓上蹲了三百年。門不見了，牠還在找。",
+      "restored": "石像鬼收攏翅膀，蹲回原處，閉上眼睛。",
       "height": 1.9,
       "lift": 0,
       "inscription": "守此門者三百年",
       "period": 3,
       "moves": {
-        "attack": "揮爪",
-        "charge": "壓低身子",
-        "heavy": "飛撲"
+        "attack": "石爪橫掃",
+        "charge": "張開雙翼",
+        "heavy": "凌空撲擊"
       },
-      "friend": "門獅"
+      "friend": "石像鬼"
     },
     {
       "id": "straw-guard",

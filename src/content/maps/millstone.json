@@ -190,23 +190,23 @@
       "id": "kite",
       "kind": "foe",
       "sprite": "kite",
-      "name": "紙鳶",
+      "name": "羊皮飛龍",
       "at": [
         3,
         18
       ],
-      "foe": "paper-kite"
+      "foe": "parchment-wyvern"
     },
     {
       "id": "lion",
       "kind": "foe",
       "sprite": "lion",
-      "name": "門獅",
+      "name": "石像鬼",
       "at": [
         13,
         12
       ],
-      "foe": "gate-lion"
+      "foe": "gate-gargoyle"
     },
     {
       "id": "finn",
