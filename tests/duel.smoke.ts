@@ -2,7 +2,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
-import { answer, canUse, cast, draw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
+import { answer, canUse, cast, clueOf, opening, draw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
 import { ACTOR_ART, HEIGHT, FOES, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS } from '../src/engine/gear.ts';
@@ -22,7 +22,7 @@ describe('smoke：喚名戰', () => {
         const q = draw(pool, used, win.difficulty, Math.random);
         expect(used.has(q.id)).toBe(false);
         used.add(q.id);
-        if (canUse(win, 'combo')) win = cast(win, 'combo').next;
+        if (canUse(win, 'combo')) win = cast(win, 'combo', foe).next;
         if (win.foeHp > 0) win = answer(win, true, q, foe, 0.2).next;
       }
       expect([foe.id, win.foeHp]).toEqual([foe.id, 0]);
@@ -134,8 +134,66 @@ test('edge：少年龍第三題放龍息，羊皮飛龍和帳頁仍有下一回�
     const perks = { ...NO_PERKS, slash: .15, breath: .15 };
     let duel = newDuel(foe.hp, { stage: 'juvenile', mastery: 100, hunger: 100, sylvieLevel: 3, perks });
     for (let i = 0; i < 3; i++) duel = answer(duel, true, { difficulty: 1 }, foe, .5).next;
-    const fire = cast(duel, 'breath');
+    const fire = cast(duel, 'breath', foe);
     expect(fire.dealt).toBe(69);
     expect(fire.next.foeHp).toBeGreaterThan(0);
   }
+});
+
+describe('喚名戰的預告和實際結算一致', () => {
+  const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
+  const rival = (id: string) => foes.find(f => f.id === id)!;
+  const q = { difficulty: 1 } as const;
+  const fresh = newDuel(500);
+  test('在正確的回合或維持指定狀態時答對才有劍技加成', () => {
+    for (const [id, change, extra] of [
+      ['parchment-wyvern', { turn: 2 }, 2], ['grain-measure', { stars: 2 }, 5],
+      ['fog-bell', { turn: 5 }, 5], ['chest-mimic', { shield: true }, 3], ['ink-wraith', { streak: 2 }, 3],
+    ] as const) {
+      const f = rival(id), d = { ...fresh, ...change };
+      expect(clueOf(id)).toBeTruthy();
+      expect(opening(fresh, f)).toBeUndefined();
+      expect(opening(d, f)).toMatchObject({ effect:'slash', amount:extra });
+      expect(answer(d, true, q, f, 0).dealt).toBe(answer(d, true, q, { power:f.power, period:f.period }, 0).dealt + extra);
+      expect(answer(d, false, q, f, 0).dealt).toBe(0);
+    }
+  });
+  test('龍息和合擊只強化預告的技能，照常消耗星星', () => {
+    for (const [id, turn, streak, skill, extra] of [
+      ['gate-gargoyle', 3, 0, 'breath', 8], ['straw-guard', 2, 0, 'breath', 6],
+      ['loose-page', 1, 0, 'breath', 7], ['old-treant', 2, 2, 'breath', 5],
+      ['hollow-armor', 4, 4, 'combo', 10],
+    ] as const) {
+      const f = rival(id), d = { ...fresh, turn, streak, stars:5 };
+      expect(opening(fresh, f)).toBeUndefined();
+      expect(opening(d, f)).toMatchObject({ effect:skill, amount:extra });
+      const boosted = cast(d, skill, f), normal = cast(d, skill);
+      expect(boosted.dealt).toBe(normal.dealt + extra);
+      expect(boosted.next.stars).toBe(normal.next.stars);
+      expect(cast({ ...d, stars:0 }, skill, f).dealt).toBe(0);
+      const other = skill === 'combo' ? 'breath' : 'combo';
+      expect(cast(d, other, f)).toEqual(cast(d, other));
+    }
+  });
+  test('石牛衝撞只回復一次，逾時後保留題目，擋普通攻擊不回復', () => {
+    const f = rival('stone-ox'), d = { ...fresh, turn:2, hp:70, shield:true };
+    const late = timeout(d, f);
+    expect(late).toMatchObject({ blocked:true, next:{ hp:78, shield:false, turn:2 } });
+    expect(opening(late.next, f)).toBeUndefined();
+    expect(answer(late.next, false, q, f, 0).next.hp).toBe(78);
+    expect(timeout({ ...d, turn:0 }, f).next.hp).toBe(70);
+    expect(answer({ ...d, hp:99 }, true, q, f, 0).next.hp).toBe(100);
+  });
+  test('塞壬與雷鳥的大招依前面的作答減傷，答錯當題或逾時不改預告', () => {
+    for (const [id, streak, hit] of [['prow-siren',2,14], ['half-thunderbird',1,21]] as const) {
+      const f = rival(id), d = { ...fresh, streak, turn:f.period - 1 };
+      expect(opening({ ...d, streak:streak - 1 }, f)).toBeUndefined();
+      expect(answer(d, false, q, f, 0).taken).toBe(hit);
+      expect(answer(d, true, q, f, 0).taken).toBe(hit);
+      const late = timeout(d, f);
+      expect(late.taken).toBe(hit);
+      expect(answer(late.next, false, q, f, 0).taken).toBe(0);
+      expect(timeout({ ...d, shield:true }, f).taken).toBe(0);
+    }
+  });
 });
