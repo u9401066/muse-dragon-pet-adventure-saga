@@ -293,3 +293,6 @@
 | `battle/masters/glenn-yield.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 108926 | `169087d0e4b8063e085e5f2d110df611e638e51e9a90e290528a71a62569ee80` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
 | `ref/npc-shepherd.webp` | 葛妲人物設定圖 | 1600×1000 WebP | 160348 | `59c59a46372d9c201d35dd3d4b1bc0bc77e9738c6c70b28142da17725fca85a7` | ImageGen、ImageMagick、SVG，1.60 公尺，歪帽、三結收邊與十六道刻痕的彎頭牧杖，附希爾薇等比例剪影與色票 |
 | `ref/npc-nisha.webp` | 妮莎人物設定圖 | 1600×1000 WebP | 157220 | `c4cead506eead186579f8859dd3295a213f0c0886f26cd85650697f0fd7c8401` | ImageGen、ImageMagick、SVG，1.35 公尺，承襲祖母的瞇眼笑，羊毛背心與綁髮的紅毛線，附希爾薇等比例剪影與色票 |
+| `ref/npc-cian.webp` | 席恩人物設定圖 | 1600×1000 WebP | 130368 | `d4f7ab091b878f1d1a26ced534b9fc1cbec01772aaf3e314c9613cbd9f20c467` | ImageGen、ImageMagick、SVG，1.79 公尺，亞麻色束髮、沾泥深藍長袍、厚簿子與舊紙條，附希爾薇等比例剪影與色票 |
+| `ref/npc-cian-boy.webp` | 少年席恩人物設定圖 | 1600×1000 WebP | 134798 | `3ba821d8efc96acbb18dd47297aeee52fbb12b538137f41f90bc04d0e6b54d31` | ImageGen、ImageMagick、SVG，1.58 公尺，十四歲短髮，袖口捲三摺，攜銅鈴舌布袋與結霜手套，附希爾薇等比例剪影與色票 |
+| `ref/npc-elaine.webp` | 伊蓮人物設定圖 | 1600×1000 WebP | 161570 | `3d27b679b1d26112a4b28143f8db8c4ad2194987f9554599c50d38ee0824487a` | ImageGen、ImageMagick、SVG，1.72 公尺，深色亂髮、褪色星圖刺繡長袍與黃銅星盤，附希爾薇等比例剪影與色票 |
