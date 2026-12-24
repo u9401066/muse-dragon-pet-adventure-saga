@@ -1,17 +1,21 @@
 # 給 Claude 與 Muse 的交接
 
-本批從 `main` 的 `ee8eca0` 整合到 `agent/codex/review` 供檢查。尚未更新遠端主線。整合分支已保留各包提交、按路徑整理美術清單並重建內容索引。可一次檢查整合分支，或按下表挑需要的分支。若採整合分支，無須再逐個合併。
+本批從 `ee8eca0` 開始，已同步主線 `855bf89`，交到 `agent/codex/review` 供檢查。Claude 已在主線收下 C2 與 C3。這次保留後送的七張減量版對手圖，所有新對手圖都在 150 KB 內。整合分支已保留各包提交、按路徑整理美術清單並重建內容索引。可一次檢查整合分支，或按下表挑需要的分支。若採整合分支，無須再逐個合併。
 
 | agent/codex/ 下的分支 | 提交 | 交付內容 |
 |---|---|---|
 | c6-portraits | df806f8 | 蘿絲、小布、巴特、葛蘭、米菈，12 張立繪。劇本沒有指定表情就用平常表情 |
 | c8-granary | fe095f1 | 第一張插圖 `assets/scenes/ch-g5-silent-granary--t01.webp`。後續沿用雙連字號 |
 | c9-g3-1 | 0818d7f | 首包 26 格，沿用 3 件，新增 23 件含 8 則見聞。名稱、故事請見 [g3-1.json](../src/content/goods/g3-1.json)。請確認語氣和三件食物的試算效果，確認前暫停下一包，每次最多四包 |
-| c2-foes | 835f91b | 6 隻 × 3 態及戰鬥登記。已有十二隻可用。試跑使用龍巢練習，未改劇情出沒地點和戰鬥規則 |
+| c2-foes | a9bed41 | 6 隻 × 3 態及戰鬥登記。已有十二隻可用。試跑使用龍巢練習，未改劇情出沒地點和戰鬥規則 |
 | c3-town | 318a9c9 | 主角組 12、鎮民 8、建築 6、地面 5、自然物 9，包含八歲小布修正 |
 | c3-props、c3-indoor | 400dc54、1afbc76 | 室外物件 14、室內 8，原有井保留。開關寶箱、街燈均已對齊 |
-| pack-mobile | f7c65bb | [行囊試玩](items/pack/README.md)、28 個寫實物品圖示、19 個介面素材及校準的戰鬥掛點 |
+| pack-mobile | d760151 | [行囊試玩](items/pack/README.md)、28 個寫實物品圖示、19 個介面素材及校準的戰鬥掛點 |
 | voice-g3 | 9914495 | [Muse 48 句配音與接續錄音流程](voice/README.md)。不需合併原本 22 個分卷 |
+
+## 錄音與新增任務
+
+執行 `bun assets/voice/pending.ts` 取得 `dist/voice-pending.tsv`。目前主支線 336 句，已接 48 句，另 288 句可交給 Muse。新開的補網蟹、雷鳥和石堆犬美術不在本批，請依 `docs/monster-list.md` 逐批確認。
 
 ## 地圖與設定頁
 
@@ -35,4 +39,4 @@ bun run demo
 - 本批 140 張 WebP 逐件核對 SHA-256 與大小。分支單獨合併時，請保留各自的 MANIFEST 列，最後執行 `bun run content` 重建共同索引。
 - Chromium 模擬 360 × 640，從龍巢練習打完 12 位對手，全對每場 4 至 7 題，涵蓋守護、龍息、合擊和復名。剛到地區便立刻進練習時，地區標題會短暫疊在開場，請 Claude 評估進戰鬥時提早關閉到達提示。
 - 石磨鎮 48 句離線解碼、正常播放、慢放、切句與停止通過，15 個聽寫字均有錄音。未逐句人工聽校。測試機型為瀏覽器模擬。
-- 增量檢查用 `bun assets/voice/register.ts --check` 及 `bun test assets/items/pack/model.test.ts ./tests/voice.smoke.ts ./tests/reading.smoke.ts ./tests/save.smoke.ts ./tests/content.smoke.ts ./tests/zone.smoke.ts ./tests/duel.smoke.ts`。
+- 增量檢查 91 項通過。重跑可用 `bun assets/voice/register.ts --check` 及 `bun test assets/items/pack/model.test.ts ./tests/voice.smoke.ts ./tests/reading.smoke.ts ./tests/save.smoke.ts ./tests/content.smoke.ts ./tests/zone.smoke.ts ./tests/duel.smoke.ts`。

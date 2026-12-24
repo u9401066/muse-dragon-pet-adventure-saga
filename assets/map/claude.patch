@@ -12,7 +12,7 @@ index dcbf671..0cd0e0e 100644
 +    if (o.sprite === 'granary' && SHEETS.granary) {
 +      // 原畫左牆留白，保留劇情中的天數。與建築一起淡出，避免標字懸空。
 +      const days = this.add.text(x - 73, y - 40, '一百二十日', {
-+        fontFamily: "'WenKai Game', serif", fontSize: '16px', color: '#512f20', resolution: this.d.dpr,
++        fontFamily: "'Kai Game', serif", fontSize: '16px', color: '#512f20', resolution: this.d.dpr,
 +      }).setOrigin(0.5).setDepth(img.depth + 0.1);
 +      const fade = () => days.setAlpha(img.alpha);
 +      this.events.on('postupdate', fade);
