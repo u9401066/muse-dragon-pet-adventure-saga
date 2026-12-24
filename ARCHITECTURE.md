@@ -2,10 +2,13 @@
 
 ## 總覽
 
-TypeScript web app，與城堡 space 群同一技術棧（React 19 + TypeScript +
-Tailwind CSS），可獨立部署成公開連結給朋友玩，也可嵌入龍巢 space。
+**全棧 TypeScript**（2026-12-24 主人定案）：前端、後端、daemon、
+腳本、測試全部 TS，不用 Python。與城堡 space 群同一技術棧
+（React 19 + TypeScript + Tailwind CSS，Bun runtime），
+可獨立部署成公開連結給朋友玩，也可嵌入龍巢 space。
 遊戲狀態以「存檔物件」為核心：主人模式存伺服器（space 資料庫），
-訪客模式存瀏覽器 localStorage，兩者共用同一份 schema。
+訪客模式存瀏覽器 localStorage，兩者共用同一份 schema（Zod 定義，
+前後端共用型別）。
 
 ## 目錄結構（建議）
 
@@ -20,6 +23,9 @@ dragon-rpg/
 │   ├── questions/         # 題庫（依學科/年級分檔，見下方 schema）
 │   ├── ui/                # React 元件：場景、對話框、背包、進化樹圖
 │   └── save/              # 存檔讀寫、版本遷移
+├── daemon/                # 幼龍 daemon（TS，見下）
+├── scripts/
+│   └── precommit-test.ts  # 增量測試判定與執行（見測試策略）
 ├── assets/                # 美術素材（壓縮後）、音效
 └── docs/
     └── license-notes.md   # 參考來源與授權判斷紀錄
@@ -56,9 +62,27 @@ dragon-rpg/
 }
 ```
 
-- 需求值衰減與行為亂數由 daemon/排程 tick 推進（原型見
-  `~/workspace/pet-bot/pet.py`：80% 需求加權、20% 亂數搞怪），
-  之後可換 CPU 小模型做反射台詞，行為引擎介面不變。
+- 需求值衰減與行為亂數由 daemon/排程 tick 推進（80% 需求加權、
+  20% 亂數搞怪），之後可換 CPU 小模型做反射台詞，行為引擎介面不變。
+
+### 幼龍 Daemon（TypeScript 版）
+
+原 Python 原型（`~/workspace/pet-bot/pet.py`）依全棧 TS 原則大改，
+行為規格不變、語言與整合方式換掉：
+
+- **位置**：`daemon/`，Bun 直接跑 TS，不需編譯步驟；
+  入口 `daemon/pet.ts`，行為表 `daemon/behaviors.ts`，
+  狀態型別與存檔 schema 共用 `src/save/` 的 Zod 定義。
+- **職責**：每 30 分鐘 tick——需求值衰減、亂數加權選行為、
+  決定漫遊房間、寫回狀態（龍巢資料庫或狀態檔）、寫 log。
+- **介面**：CLI 子命令 `status | tick | feed | play | name | daemon`，
+  與 Python 版相同，方便主人與其他 agent 手動操作；
+  程式內部以函數呼叫（`tick(state)`、`reflex(state)`）供遊戲本體共用。
+- **執行方式**：城堡環境用排程（cron）觸發單次 tick 為主，
+  長駐 daemon 模式保留給獨立部署；兩者共用同一 tick 邏輯，
+  避免長駐 process 與排程重複推進。
+- **反射層**：先用台詞池；接 CPU 小模型時只換 `reflex()` 實作，
+  行為引擎與狀態格式不動。
 - 工作進度 XP：email 處理、議事廳決議、任務完成等事件由城堡各房
   摘要 action 換算後寫入 `dragon.xp`，龍跟著主人工作進度成長。
 - 存檔遷移：`version` 遞增時寫遷移函數，舊存檔不得遺失。
@@ -90,7 +114,8 @@ dragon-rpg/
 - 每題必附 `explanation`；`draft` 題不進正式遊戲。
 - 答題即戰鬥：答對造成傷害/獲得獎勵，答錯顯示解析並給提示，
   不懲罰性扣血到挫折（兒童友善）。
-- 題庫以 JSON schema 驗證（CI 跑驗證腳本），格式錯誤擋 PR。
+- 題庫以 JSON schema 驗證（pre-commit 只驗本次變更的題庫檔），
+  格式錯誤擋 commit。
 
 ## 與城堡 Space / 龍巢整合
 
@@ -116,8 +141,26 @@ dragon-rpg/
 - 公開連結發布與收回由主人決定（見 AGENTS.md 授權分級）；
   公開版資料與主人版的同步方式在發布前由主人確認。
 
-## 部署與測試
+## 測試策略（2026-12-24 主人定案）
 
-- CI：typecheck、lint、題庫 schema 驗證、單元測試（引擎與存檔遷移）。
-- 部署：靜態建置產物可放任何靜態主機；嵌入 space 時走 space 建置流程。
+**不跑 CI、只用 pre-commit、只跑增量、不做 unit test。**
+規範細節見 `AGENTS.md`「測試原則」，架構面配合如下：
+
+- **無 CI**：不設 GitHub Actions；品質把關在本機 pre-commit。
+- **Pre-commit**：`simple-git-hooks` 或 `husky` 寫入 `package.json`，
+  `bun install` 自動安裝。Hook 三步：增量 typecheck、lint staged 檔、
+  增量 smoke + edge test；總時長目標 < 30 秒，不准 `--no-verify` 繞過。
+- **增量判定**：`scripts/precommit-test.ts` 依 staged 路徑對照模組邊界
+  （engine/dragon/questions/save/ui/content），只跑受影響模組的測試；
+  共用型別/schema 變更才擴大到相依模組，文件變更不跑測試。
+- **測試種類**：只有 smoke test（關鍵路徑跑通：開局、答題、存檔讀寫、
+  龍巢 action、題庫載入）與 edge case test（存檔損毀/遷移、需求值
+  0/100 邊界、題庫格式錯誤、訪客越權、位置查詢失敗、離線）。
+  不寫逐函數 unit test；測試檔放模組旁 `*.smoke.ts` / `*.edge.ts`，
+  用 Bun 內建 test runner 跑，不引入額外框架。
+- 題庫 schema 驗證併入 pre-commit，只驗變更的題庫檔。
+
+## 部署
+
+- 靜態建置產物可放任何靜態主機；嵌入 space 時走 space 建置流程。
 - 手機優先：觸控操作、橫滑導覽、尊重 `prefers-reduced-motion`。

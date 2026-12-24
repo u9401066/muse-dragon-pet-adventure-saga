@@ -1,0 +1,191 @@
+# 幼龍 RPG — 開發 Spec
+
+> 版本：2026-12-24 v1（對應 GAME-DESIGN 初版企劃）
+> 技術前提：**TypeScript 全棧**（React 19 + TS + Tailwind，與城堡 space 同棧）。
+> 原 Python pet daemon（`~/workspace/pet-bot/pet.py`）改以 TS 重寫，行為引擎規格見 §8。
+> 協作規範見 `AGENTS.md`；本文件定「做什麼、介面長什麼樣、怎樣算完成」。
+
+---
+
+## 1. 範圍與版本切分
+
+| 版本 | 內容 |
+|---|---|
+| **MVP (v0.1)** | 龍巢養成、城堡漫遊找龍、數學+國語試玩（各年級 30–50 題）、答題戰鬥最小版、進化樹展示、訪客幫養、工作 XP 連動 |
+| v0.2 | 英語/自然區、地圖探索介面、Boss 燈塔、裝備掉落、難度自動調整、題庫每科每級 100 題 |
+| v1.0 | 全學科八區、劇情章節、友誼火花排行榜、季節活動、題庫 PR 貢獻流程 |
+
+非目標（v1.0 前不做）：即時多人連線、課金、兒童帳號註冊、原生 App。
+
+## 2. 功能規格
+
+### 2.1 養成系統（電子雞）
+
+- 需求值四項，範圍 0–100：`hunger` 飽食、`energy` 精力、`mood` 心情、`bond` 親密度。
+- 衰減（每小時）：hunger −4、energy −3；hunger < 30 時 mood 額外 −2。衰減以「上次 tick 時間差」結算，離線期間照常衰減但設下限保護：任一需求值最低停在 5，不會餓死/病倒（兒童友善，無死亡懲罰）。
+- 互動動作（主人與訪客皆可，效果見 §5 action）：
+  - `feed` 餵食：hunger +35、mood +5、bond +1（消耗食物道具 1，MVP 免費無限但每日 XP 封頂）
+  - `play` 陪玩：energy −10、mood +12、bond +2
+  - `train` 訓練：energy −15、XP +10、bond +1（v0.2 起綁小遊戲成績）
+  - `sleep` 睡覺：進入睡眠狀態，energy 以 +20/小時回復至 80 自動醒；睡眠中不可餵食/陪玩，可被「找到」但台詞為夢話
+- 狀態呈現：需求值以圖示條顯示；任一值 < 30 時幼龍表情/台詞反映需求（餓、睏、無聊），希爾薇給照顧提示。
+
+### 2.2 進化樹
+
+階段：`egg → hatchling → juvenile → young → adult → ancient`。
+
+| 階段 | 條件 | 解鎖 |
+|---|---|---|
+| hatchling 幼龍 | 初始 | 基本照顧、城堡漫遊 |
+| juvenile 少年龍 | 等級 ≥10 且任一學科熟練度 ≥60%（答對率且答題數 ≥30） | 城堡外圍、技能 1 |
+| young 青年龍 | 等級 ≥25 且三學科達標 且 燈塔 ≥1 | 分支進化、飛行探索 |
+| adult 成年龍 | 等級 ≥50 且全學科達標 且 燈塔 ≥3 | 龍息技能 |
+| ancient 古龍 | 等級 ≥80 且全燈塔 且 bond = 100 | 傳說外觀、專屬劇情 |
+
+- 等級由累計 XP 換算：`level = floor(sqrt(xp / 100)) + 1`（Lv10≈8,100 XP、Lv25≈57,600、Lv50≈240,100；數值為 v1 初始，封測後校準，公式寫入 `src/dragon/level.ts` 單一來源）。
+- 分支（young 時依學科熟練度總分決定，玩家可確認或改選一次）：
+  - `flame` 火焰系（數學+自然）：連對傷害加倍
+  - `star` 星辰系（國語+英語）：提示免費、解說加詳
+  - `guardian` 守護系（社會+藝術+健康）：答錯不扣 mood、訪客貢獻 ×2
+- 進化樹 UI：六階段 × 三分支可視化，未達成灰階、條件即時進度條；進化觸發時全螢幕動畫 + 希爾薇祝賀台詞，不可逆（分支改選僅 young 當下一次）。
+
+### 2.3 城堡漫遊
+
+- 幼龍位置 `location` 為城堡房間 slug 之一：`zong-he-kong-jian`、`cheng-bao-shu-fang`、`yi-shi-ting`、`zhuang-bei-jian`、`mo-fa-ta`、`ai-kou`、`jiao-yi-ting`、`long-chao`（龍巢）。
+- 每 30 分鐘 tick 依「亂數 + 需求」決定是否換房：hunger 低偏向交誼廳（討食）、energy 低偏向書房（打盹）、mood 低偏向龍巢，其餘均勻亂數；換房機率 60%，不連續停同一房超過 3 次 tick。
+- 各房開啟時查詢位置：龍在本房才顯示幼龍動畫與專屬台詞；不在不顯示、**不揭曉去向**（任何 UI/API 對主人以外角色不得洩漏位置；主人查詢 `getDragonLocation` 亦只回「在不在本房」，龍巢頁只給模糊線索）。
+- 找到獎勵：點幼龍領取，每趟（同一 location 期間）一次：XP +15、bond +1；每日首次找到 XP ×2。
+
+### 2.4 學科 RPG 探索 / 戰鬥
+
+- 地圖：城堡為中心，八學科區域（國語文字森林、數學數字礦坑、英語港口市集、自然天文台、社會時光長廊、藝術彩繪工坊、健康訓練場、綜合日常任務），霧散程度 = 該科完成度。MVP 先開放數學、國語兩區以清單式入口呈現，v0.2 上俯瞰地圖。
+- 年級：玩家選 1–6 年級（可隨時改），題目池依年級切換；難度自動調整：連對 3 題升一階、連錯 2 題降一階（階 = 題目 `difficulty` 1–3，封頂/封底不溢出）。
+- 戰鬥：遭遇霧怪（HP 依區域/年級），答對 = 幼龍攻擊（基礎傷害依難度、連對加成、速度加成上限 +50%）；答錯 mood −3（守護系免）、顯示解說；同題錯 2 次給提示、錯 3 次給答案且該題 XP = 0 並換題。戰鬥失敗（mood 歸零保護下限 5）不扣 XP，希爾薇安慰並建議休息/餵食。
+- 解謎機關：門/橋/寶箱以對應學科題開啟，答對永久開啟並記錄於存檔。
+- Boss：每區綜合題組 5–10 題連戰，全對/達門檻點亮該區燈塔（`lighthouses` 計數），解鎖進化條件與新區。
+- 學習紀錄：每科 `answered`/`correct`、單元完成清單、錯題本（錯題自動收藏，可重練，重練答對 XP 遞減至 1/4）。
+
+### 2.5 訪客幫養
+
+- 主人發布公開連結後，訪客免註冊進入訪客模式：可 `feed`/`play`/玩小遊戲/答每日一題，效果寫入幼龍狀態並記錄 `visitorLog`（暱稱自填、時間、動作；不收集個資）。
+- 訪客不可：改名、改設定、刪除、看主人私人內容（email/FB/Network 一律不在訪客可見範圍）、領走獎勵。
+- 訪客貢獻換算「友誼火花」：累計達門檻解鎖裝飾（圍巾、鈴鐺）；訪客 XP 每日封頂 50（全訪客合計），防刷分。
+- 公開連結發布/收回由主人決定（AGENTS.md ⛔ 項）；公開版與主人版資料同步方式發布前由主人確認，預設訪客寫入走主人核准管道。
+
+### 2.6 工作 XP 連動
+
+- 來源事件（城堡各房摘要 action 換算）：email 清理/分流完成、議事廳決議同步、任務完成、隘口急報處理。
+- 換算：每事件 XP 5–30 依類型，每日封頂 100；寫入 `dragon.xp` 並記錄 `workXpLog`（日期、來源、XP），龍巢頁顯示「主人今天的努力」。
+- 唯讀原則：遊戲只讀各房摘要，不回寫工作資料；讀不到誠實顯示「今日尚未同步」，不造假。
+
+### 2.7 小遊戲（MVP 兩個）
+
+- 接金幣（反應）：30 秒接落下金幣/避霧球，得分換金幣與 mood。
+- 記憶翻牌（國語/英語單字配對）：翻對得分，綁學科詞彙。
+- 小遊戲獎勵每日封頂，訪客可玩。
+
+## 3. 資料模型
+
+存檔單一物件（主人存伺服器 DB、訪客進度存 localStorage，共用 schema）：
+
+```ts
+interface SaveData {
+  version: 1;
+  player: { name: string; grade: 1|2|3|4|5|6; coins: number };
+  dragon: {
+    name: string;
+    stage: 'egg'|'hatchling'|'juvenile'|'young'|'adult'|'ancient';
+    lineage: 'flame'|'star'|'guardian'|null;
+    needs: { hunger: number; energy: number; mood: number; bond: number };
+    xp: number;
+    location: RoomSlug;
+    locationSince: string;        // ISO8601 +08:00
+    sleeping: boolean;
+    lastTick: string;
+    lastAction: string;           // 最近行為台詞
+    actionCount: number;
+  };
+  progress: {
+    subjects: Record<Subject, { answered: number; correct: number; unitsDone: string[] }>;
+    lighthouses: number;
+    questsDone: string[];
+    mapUnlocked: string[];
+    wrongBook: string[];          // 題目 id
+  };
+  inventory: { item: string; count: number }[];
+  visitorLog: { nickname: string; action: string; at: string }[];
+  workXpLog: { date: string; source: string; xp: number }[];
+  settings: { sound: boolean; reducedMotion: boolean; zhuyin: boolean };
+}
+```
+
+- `Subject = 'chinese'|'math'|'english'|'science'|'social'|'art'|'health'|'integrated'`。
+- 存檔遷移：`version` 遞增必附遷移函數與 smoke test，舊存檔不得遺失。
+- 每日封頂計數以 Asia/Taipei 日期為界，存於伺服器端計數表，不信任前端時間。
+
+## 4. 題庫管線
+
+- 格式：每學科一年級一檔 JSON（`src/questions/<subject>-g<grade>.json`），schema 見 ARCHITECTURE.md；每題必附 `explanation`，`status: draft|published`，draft 不進遊戲。
+- 題目欄位補強：`curriculumRef`（領綱學習內容條目編號）、`unit`、`type: choice|fill|match|order`、`difficulty: 1|2|3`。
+- 管線：自編/改寫 → JSON schema 驗證（pre-commit 增量驗證變更檔）→ 人工/agent 校對正確性（數學自然題可驗算）→ `published`。授權原則依 AGENTS.md：不複製他人題目/美術，疑慮標記 `docs/license-notes.md`。
+- 低年級（1–2）國語題附注音欄位 `zhuyin`，UI 可開關；語音讀題 v0.2。
+
+## 5. API / Action 介面
+
+龍巢 space 與遊戲共用以下 action（TS 型別為契約，跨模組先定版）：
+
+```ts
+// 查詢（唯讀）
+getDragonSummary(): { name; stage; lineage; needs; xp; level; lastAction }
+getDragonLocation(room: RoomSlug): { here: boolean }        // 不揭曉實際位置
+getEvolutionProgress(): { stage; nextStage; conditions: {label; current; target}[] }
+getSubjectProgress(): Record<Subject, { answered; correct; mastery: number }>
+
+// 互動（寫入，含每日封頂與防刷）
+feedDragon(actor: 'owner'|'visitor', nickname?): { needs; xpGained }
+playWithDragon(actor, nickname?): { needs; xpGained }
+trainDragon(actor): { needs; xpGained }
+sleepDragon(): { sleeping: true }
+guessRoom(room: RoomSlug): { found: boolean; reward?: { xp; bond } }  // 找到領獎，每趟一次
+answerQuestion(questionId: string, answer: number|string): { correct; explanation; xpGained; damage? }
+submitMiniGame(game: 'coins'|'memory', score: number, actor): { coins; xpGained }
+
+// 系統（排程/內部）
+tickDragon(): { needs; behavior: string; line: string; locationChanged: boolean }  // 每30分鐘
+syncWorkXp(): { xpGained: number; sources: string[] }        // 每2小時讀各房摘要
+```
+
+- 所有寫入 action 伺服器端驗證封頂與狀態（如睡眠中拒絕餵食回 `error: 'sleeping'`），前端不自行計算獎勵。
+- 訪客呼叫僅允許標示 actor 的互動類與小遊戲/每日題，其餘回 403。
+
+## 6. 開發與測試原則
+
+- 語言：TypeScript 全棧；Python 原型僅作規格參考，不再維護。
+- **不跑 CI**；品質把關在本地 **pre-commit**：只跑**增量**檢查（變更檔案的 typecheck/lint/題庫 schema 驗證），不跑全量。
+- **不寫 unit test**；測試以 **edge case + smoke test** 為主：存檔遷移、需求衰減邊界（離線長假、封頂、睡眠狀態）、進化條件臨界、訪客權限、題庫 schema 壞檔攔截。Smoke：遊戲可啟動、餵食→答題→進化展示主流程可走完。
+- 手機優先、觸控操作、尊重 `prefers-reduced-motion`；美術維持城堡風格（`~/workspace/sylvie-art-style-prompt.md`）。
+
+## 7. 里程碑與驗收標準
+
+| 里程碑 | 驗收標準 |
+|---|---|
+| M1 養成核心 | 需求衰減/互動/睡眠正確結算（含離線）；龍巢頁即時顯示；tick 排程運作 |
+| M2 漫遊找龍 | 八房查詢正確、不洩漏位置、找到獎勵每趟一次、每日首次加倍 |
+| M3 學科試玩 | 數學+國語各年級 30–50 題 published；答題戰鬥/解說/錯題本可用；難度自動調整 |
+| M4 進化樹 | 六階段三分支展示與條件進度正確；進化動畫觸發 |
+| M5 訪客幫養 | 公開連結訪客可餵食陪玩答每日題；權限隔離；友誼火花累計 |
+| M6 工作 XP | 各房摘要換算寫入、每日封頂、龍巢顯示來源 |
+| v0.2 | 英語自然區、地圖介面、Boss 燈塔、裝備、題庫 100 題/科/級 |
+
+每里程碑完成定義：功能可用 + edge/smoke test 通過 + PR 說明附測試結果（UI 附截圖）。
+
+## 8. Python Daemon → TS 移植規格
+
+原 `pet.py` 行為引擎 1:1 移植至 `src/dragon/behavior.ts`，數值不變：
+
+- 行為表八項（覓食/打盹/撒嬌/探險/發呆/搞怪/巡邏/想你）：基礎權重、需求修正、台詞池、效果值照原表，台詞改幼龍口吻（原表為通用寵物，移植時改寫並擴充每行為 ≥4 句）。
+- 需求修正函數：`hunger_low`（hunger<35 → ×3，否則 ×0.3）、`energy_low`（energy<35 → ×3 / ×0.3）、`energy_high`（energy>65 → ×2 / ×0.4）、`bond_high`（×(0.5 + bond/50)）。
+- 反射抽選：20% 純亂數均勻抽（搞怪）、80% 依權重×修正抽選；效果套用後 clamp 0–100（下限保護 5 見 §2.1，僅衰減適用，行為效果可至 0 以上任意值但不低於 0）。
+- Tick：原 daemon 每 1800 秒；TS 版改排程 action `tickDragon` 每 30 分鐘，結算時間差衰減 → 抽行為 → 決定漫遊換房（§2.3，原型無此項，新增）→ 寫 log（DB 表 `dragon_log`，取代 pet.log）。
+- CLI 對應：`status/feed/play/name` → §5 action；`state.json` 既有狀態（小龍、幼龍、需求值、bond）遷移為初始存檔，不重置。
+- 未來 CPU 小模型反射台詞：介面預留 `reflexLine(behavior, needs): Promise<string>`，預設回台詞池，換模型不動行為引擎。

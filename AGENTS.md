@@ -17,7 +17,8 @@
 
 - 讀取任何**公開** GitHub 專案，參考其玩法、教材結構、程式寫法
 - 開 branch、commit、push 到自己的 branch、開 PR、回覆 PR 討論
-- 跑測試、lint、typecheck、build；修自己 branch 上的 CI 失敗
+- 跑 pre-commit 增量測試（見「測試原則」）、lint、typecheck、build；
+  修自己 branch 上的 pre-commit 失敗
 - 新增/修改遊戲內容：劇情、NPC、任務、地圖、題庫、美術素材（自製或授權明確者）
 - 重構自己負責模組內的程式碼（不改公開 API 時）
 - 新增文件、更新本規範的「範例/說明」段落（不改授權分級本身）
@@ -28,7 +29,8 @@
 - **Merge 進 `main`**（或任何受保護 branch）——主人親自按，或明確授權
 - **發布公開連結**（公開部署、公開分享 space/repo、對外宣傳）
 - **刪除**檔案、branch、tag、release、issue；force-push、改寫歷史
-- **金鑰與帳號設定**：新增/更換 token、secret、webhook、CI 權限、repo 可見性
+- **金鑰與帳號設定**：新增/更換 token、secret、webhook、repo 可見性；
+  新增 CI（本專案原則上不跑 CI，見「測試原則」）
 - **私人資料進公開 repo**：主人或家人的姓名、照片、信件、行程、帳號資訊，
   以及任何未公開的個人資料，一律不得寫入；不確定算不算私人，先問
 - 變更授權分級本身、變更遊戲定位（學科範圍、目標年齡、收費與否）
@@ -61,6 +63,67 @@
 - 共用檔案（`package.json`、lockfile、schema）改動前先在 issue 喊一聲。
 - 進度回報格式：做了什麼、測試結果、還剩什麼、有無需要主人裁決的點。
   沒有裁決點就不要丟問題給主人。
+
+## 測試原則（2026-12-24 主人定案）
+
+核心：**不跑 CI、不跑全量、不寫 unit test**。品質把關只靠
+pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小。
+
+### 規則
+
+1. **不跑 CI**：不設 GitHub Actions 等雲端流水線；驗證在本機
+   pre-commit 完成。新增 CI 屬「一定要問」事項。
+2. **只用 pre-commit test**：commit 前自動跑，沒過不准 commit，
+   也不准用 `--no-verify` 繞過（緊急情況先問主人）。
+3. **只跑增量式**：依本次 staged 變更判定受影響範圍，只測相關模組，
+   不跑全量測試。判定方式見下。
+4. **不做 unit test**：不寫逐函數的單元測試。只寫兩種：
+   - **Smoke test**：關鍵路徑能跑通（遊戲能開、存檔能讀寫、答題流程走完、
+     龍巢 action 有回應、題庫 JSON 能載入）。
+   - **Edge case test**：邊界與異常（存檔損毀/舊版本遷移、需求值 0 與 100、
+     題庫空檔/格式錯誤、訪客越權操作、龍位置查詢失敗、離線狀態）。
+
+### Pre-commit 設置方式
+
+- 用 `simple-git-hooks` 或 `husky`（擇一，寫入 `package.json`），
+  `prepare` script 自動安裝 hook，新 clone 後 `bun install` 即生效，
+  不要求開發者手動設定。
+- Hook 內容固定三步，皆增量：
+  1. `tsc --noEmit`（只查 staged 的 TS 檔及其相依，工具支援時；
+     不支援則查受影響模組）
+  2. lint staged 檔案
+  3. 增量 smoke + edge test（見下）
+- 題庫 JSON 變更時，額外跑該檔的 schema 驗證（只驗變更的題庫檔）。
+- Hook 總時長目標 < 30 秒；超過就縮小增量範圍，不加機器硬撐。
+
+### 增量測試判定方式
+
+以 staged 檔案路徑對照模組邊界（見 `ARCHITECTURE.md` 目錄結構）：
+
+| 變更路徑 | 跑的測試 |
+|---|---|
+| `src/engine/**` | 引擎 smoke（開局/答題流程）+ 相關 edge |
+| `src/dragon/**` | 養成 smoke（餵食/進化/漫遊查詢）+ 需求值邊界 edge |
+| `src/questions/**` | 該題庫檔 schema 驗證 + 載入 smoke |
+| `src/save/**` | 存檔讀寫 smoke + 損毀/遷移 edge |
+| `src/ui/**` | 畫面 smoke（主要頁面能渲染） |
+| `src/content/**`、`assets/**` | 資料載入 smoke |
+| 共用型別/schema 變更 | 上述受影響模組全部（仍不跑無關模組） |
+| 文件（`*.md`） | 不跑測試 |
+
+判定腳本放 `scripts/precommit-test.ts`，路徑對照表寫在腳本內，
+新增模組時同步更新對照表（屬「先做後報」標記事項）。
+
+### 多 Agent 遵守方式
+
+- 每個 agent commit 前確認 hook 有跑且通過；PR 說明附增量測試結果
+  （跑了哪些、通過與否），不附全量報告。
+- 不得為了「保險」私自加 CI、加 unit test 或跑全量——違反本原則，
+  主人可要求移除。覺得增量範圍不足，先在 PR 標記建議，不自行擴大。
+- 新增功能時同步補對應的 smoke/edge test（放模組旁 `*.smoke.ts` /
+  `*.edge.ts`），沒有測試的新模組不進 PR。
+- Hook 壞掉或誤擋：先修 hook（屬不用問範圍），不要繞過；
+  修不好就在 issue 回報並標記主人。
 
 ## 參考他人作品的授權原則
 
