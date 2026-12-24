@@ -1,0 +1,336 @@
+{
+  "subject": "chinese",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "chinese-g3-idiom-001",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「他做事總是半途而廢」中，「半途而廢」的意思是？",
+      "answer": 1,
+      "explanation": "半途而廢指事情進行到一半就停止、不再繼續。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "走到一半很累",
+        "事情做一半就放棄",
+        "走錯路回頭",
+        "做事很快"
+      ],
+      "curriculumCodes": [
+        "Ab-II"
+      ]
+    },
+    {
+      "id": "chinese-g3-measure-002",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「一（　）橋」空格中適合填哪個量詞？",
+      "answer": 1,
+      "explanation": "橋的量詞常用「座」，一座橋。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "條",
+        "座",
+        "張",
+        "片"
+      ],
+      "curriculumCodes": [
+        "Ac-II"
+      ]
+    },
+    {
+      "id": "chinese-g3-word-003",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "下列哪一個詞和「高興」意思最接近？",
+      "answer": 1,
+      "explanation": "喜悅和高興都是開心的情緒，意思最接近。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "難過",
+        "喜悅",
+        "生氣",
+        "害怕"
+      ],
+      "curriculumCodes": [
+        "Ab-II"
+      ]
+    },
+    {
+      "id": "chinese-g3-word-004",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「仔細」的相反詞是？",
+      "answer": 1,
+      "explanation": "仔細表示認真細心，相反是馬虎。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "認真",
+        "馬虎",
+        "小心",
+        "專心"
+      ],
+      "curriculumCodes": [
+        "Ab-II"
+      ]
+    },
+    {
+      "id": "chinese-g3-punct-005",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "句子「你明天要去圖書館嗎」最後應該加什麼標點？",
+      "answer": 1,
+      "explanation": "這是疑問句，句末要用問號。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "。",
+        "？",
+        "！",
+        "、"
+      ],
+      "curriculumCodes": [
+        "Ac-II"
+      ]
+    },
+    {
+      "id": "chinese-g3-idiom-006",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「守株待兔」比喻什麼？",
+      "answer": 1,
+      "explanation": "守株待兔比喻不主動努力，只想僥倖等待好運。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "很會打獵",
+        "不努力，只想等好運",
+        "跑得很快",
+        "喜歡兔子"
+      ],
+      "curriculumCodes": [
+        "Ab-II"
+      ]
+    },
+    {
+      "id": "chinese-g3-read-007",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "短文：小龍每天清晨到河邊練習噴火，起初只能冒煙，練了一個月，終於能噴出小火苗。這段主要在說什麼？",
+      "answer": 1,
+      "explanation": "短文重點是小龍每天練習、逐漸進步。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "河邊風景很美",
+        "小龍靠持續練習進步",
+        "噴火很危險",
+        "清晨空氣很好"
+      ],
+      "curriculumCodes": [
+        "Ba-II"
+      ]
+    },
+    {
+      "id": "chinese-g3-word-008",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「他把書（　）在桌上」空格適合填？",
+      "answer": 0,
+      "explanation": "「放在桌上」是正確用法，其餘三字意思不合。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "放",
+        "方",
+        "房",
+        "訪"
+      ],
+      "curriculumCodes": [
+        "Ab-II"
+      ]
+    },
+    {
+      "id": "chinese-g3-measure-009",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「一（　）雨傘」空格適合填？",
+      "answer": 0,
+      "explanation": "雨傘的量詞是「把」。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "把",
+        "條",
+        "顆",
+        "本"
+      ],
+      "curriculumCodes": [
+        "Ac-II"
+      ]
+    },
+    {
+      "id": "chinese-g3-sent-010",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "下列哪一句最通順？",
+      "answer": 0,
+      "explanation": "「我把作業寫完了」主詞、動作、受詞順序正確。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "我把作業寫完了。",
+        "作業我把寫完了。",
+        "寫完了我把作業。",
+        "把作業我寫完了。"
+      ],
+      "curriculumCodes": [
+        "Ac-II"
+      ]
+    },
+    {
+      "id": "chinese-g3-idiom-011",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "形容很多人一起努力、力量很大的成語是？",
+      "answer": 1,
+      "explanation": "眾志成城指大家同心協力，力量像城牆一樣堅固。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "一心一意",
+        "眾志成城",
+        "三心二意",
+        "自言自語"
+      ],
+      "curriculumCodes": [
+        "Ab-II"
+      ]
+    },
+    {
+      "id": "chinese-g3-read-012",
+      "unitId": "chinese-II-reading",
+      "type": "choice",
+      "prompt": "短文：蜜蜂採花蜜時，腳上會沾到花粉，飛到另一朵花時，花粉就被帶過去，幫助植物結種子。蜜蜂對植物的幫助是？",
+      "answer": 1,
+      "explanation": "短文明說蜜蜂把花粉帶到另一朵花，幫助植物結種子。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "吃掉害蟲",
+        "傳播花粉",
+        "製造雨水",
+        "遮擋陽光"
+      ],
+      "curriculumCodes": [
+        "Bc-II"
+      ]
+    },
+    {
+      "id": "chinese-g3-word-013",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「遙遠」的「遙」和下列哪個字的讀音相同？",
+      "answer": 0,
+      "explanation": "遙和搖都讀「ㄧㄠˊ」。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "搖",
+        "遠",
+        "路",
+        "邊"
+      ],
+      "curriculumCodes": [
+        "Ab-II"
+      ]
+    },
+    {
+      "id": "chinese-g3-sent-014",
+      "unitId": "chinese-II-measure",
+      "type": "choice",
+      "prompt": "「因為下雨，（　）比賽延期了」空格適合填？",
+      "answer": 1,
+      "explanation": "前因後果關係要用「因為……所以……」。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "但是",
+        "所以",
+        "如果",
+        "或者"
+      ],
+      "curriculumCodes": [
+        "Ac-II"
+      ]
+    },
+    {
+      "id": "chinese-g3-idiom-015",
+      "unitId": "chinese-II-words",
+      "type": "choice",
+      "prompt": "「畫蛇添足」的意思是？",
+      "answer": 1,
+      "explanation": "畫蛇添足比喻多此一舉，反而把事情弄糟。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "畫畫很厲害",
+        "多做不必要的事反而壞事",
+        "蛇跑得很快",
+        "做事很仔細"
+      ],
+      "curriculumCodes": [
+        "Ab-II"
+      ]
+    }
+  ]
+}

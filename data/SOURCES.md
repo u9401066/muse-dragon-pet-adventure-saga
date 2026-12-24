@@ -57,3 +57,26 @@
 4. **數學計算題**用產生器（TS 的 math-tasks-generator，Apache-2.0）無限產生，只自編應用題情境模板。
 5. **自然/社會**題目素材從教育大市集篩 CC BY/BY-SA 逐筆取用改編；均一內容有 NC-SA 限制，產品若商用避開。
 6. 真正需要自編的只剩：應用題情境、閱讀理解短文、Boss 綜合題組——token 花在刀口上。
+
+## 七、三、五年級進階與英文學科補充（2026-12-24 增補）
+
+小孩為國小三年級與五年級，題目需較難並含英文。國小英語課綱門檻：畢業聽說讀應用 300 字、拼寫 180 字；1200 基本字彙為國中小範圍，五年級可往 800 常用字與 CEFR A1–A2 延伸。
+
+| 名稱 | 連結 | 內容規模 | 格式 | 授權 | 年級涵蓋 | 用途 |
+|---|---|---|---|---|---|---|
+| HowWeiChi-app/JuanGo | https://github.com/HowWeiChi-app/JuanGo | words.json 10,492 字含分級/例句/相似字，含教育部國中小 1200 基本字彙標記 | JSON | 程式 PolyForm Noncommercial；字表依原授權（教育部附錄五） | 國小–高中 | **直接用字表標記**：1200 字已整理成 JSON 省轉檔；程式不可商用不併入 |
+| skywind3000/ECDICT | https://github.com/skywind3000/ECDICT | 英漢辭典 340 萬+詞條，音標/詞性/詞頻/詞形變化/考試標籤 | CSV/SQLite | **MIT** | 全齡（以詞頻篩 A1–A2） | **直接用**：1200/800 字表補中文釋義、音標、詞形變化（過去式/複數）出文法題，簡體釋義需轉繁篩選 |
+| amirj4m/openjam | https://github.com/amirj4m/openjam | 英文單字資料庫，CEFR 分級/詞頻/主題/例句，目標 3 萬字 | JSON/SQL/API | **MIT**（含資料） | CEFR A1–C2 | 直接用：CEFR 分級對照年級難度（三年級 A1、五年級 A1–A2），例句出題 |
+| cagoooo/Word-Wiz-Kids | https://github.com/cagoooo/Word-Wiz-Kids | 國小英語單字平台，CSV 匯入、聽力測驗、錯題本 | Web/CSV | 取用前查 LICENSE（阿凱老師工具多為 MIT） | 國小 3–6 | 參考結構：聽力題型與 CSV 單字格式 |
+| cagoooo/pirls-questioncraft | https://cagoooo.github.io/Akai/tool/4/ | PIRLS 四層次閱讀理解出題（訊息提取/直接推論/詮釋整合/評估批判），依年級改寫文章 | Web/Next.js | 取用前查 LICENSE | 國小 3–6 | 參考結構：五年級閱讀 Boss 題組的四層次配比與解析寫法 |
+| openai/grade-school-math（GSM8K） | https://huggingface.co/datasets/openai/gsm8k | 8.5K 國小數學應用題（英文、多步驟推理） | JSONL | **MIT** | 國小高年級程度 | 直接用/改編：五年級進階應用題與 Boss 題，翻譯改寫成繁中情境；三年級挑單步驟題 |
+| SVAMP / MAWPS | https://github.com/LYH-YF/MWPToolkit | SVAMP 1,000 題、MAWPS 1,921 題數學文字題 | JSON | MIT | 國小 | 直接用/改編：三年級應用題變式（換數字/換問法）產生器種子 |
+| ASDiv（中研院） | 經 ThoughtSource 整合 | 國小各主題數學題，標年級/運算/解析 | JSON | CC BY-NC 4.0 | 國小 1–6 分級 | 條件式：非商用可用，年級標籤最完整；商用避開 |
+| zzqlwh/quanlan（全览数学） | https://github.com/zzqlwh/quanlan | 1–6 年級 1,712 題、428 知識點、基礎/標準/挑戰三級 | Web | All Rights Reserved（題目） | 國小 1–6（中國人教版） | 僅參考結構：三級難度配比與知識點圖譜，題目不可複製 |
+| 數學腦開發中（wuzongzhan） | https://wuzongzhan.github.io/courses/elementary/ | 台灣康軒/南一/翰林三版單元對照，小三–小六每單元 11–16 題、一題多解 | Web | 未明示 | 國小 3–6 | 參考結構：三、五年級單元清單與進階題型（一題多解）對照課本進度，題目自編 |
+
+### 三、五年級取用策略
+1. **英文**：JuanGo 的 1200 字 JSON 為底 + ECDICT 補釋義音標詞形 + openjam CEFR 分級定難度；三年級鎖基本字彙前段與自然發音，五年級加 800 常用字、過去式/比較級等文法題。
+2. **數學進階**：GSM8K 改編供五年級多步驟應用題，SVAMP 變式供三年級；計算題仍用產生器。
+3. **國語閱讀**：PIRLS 四層次配比出五年級閱讀題組，成語典供進階成語題。
+4. 授權地雷：ASDiv NC、quanlan 版權保留、JuanGo 程式非商用——只取資料/結構不複製題目程式。

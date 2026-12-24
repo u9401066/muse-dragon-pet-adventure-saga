@@ -1,0 +1,291 @@
+{
+  "subject": "english",
+  "grade": 5,
+  "questions": [
+    {
+      "id": "english-g5-tense-001",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Yesterday, we ___ to the zoo.",
+      "answer": 2,
+      "explanation": "yesterday 表示過去，go 的過去式是 went。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "go",
+        "goes",
+        "went",
+        "going"
+      ]
+    },
+    {
+      "id": "english-g5-comp-002",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "An elephant is ___ than a mouse.",
+      "answer": 1,
+      "explanation": "than 前面用比較級 bigger。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "big",
+        "bigger",
+        "biggest",
+        "more big"
+      ]
+    },
+    {
+      "id": "english-g5-tense-003",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "She ___ her homework every day.",
+      "answer": 1,
+      "explanation": "every day 是習慣，主詞 She 用 does。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "do",
+        "does",
+        "did",
+        "doing"
+      ]
+    },
+    {
+      "id": "english-g5-dialog-004",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: How much is this book? B: ___",
+      "answer": 0,
+      "explanation": "問價錢 How much，回答金額。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "It is fifty dollars.",
+        "It is red.",
+        "I am fine.",
+        "Yes, it is."
+      ]
+    },
+    {
+      "id": "english-g5-tense-005",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Look! The dragon ___ in the sky.",
+      "answer": 2,
+      "explanation": "Look! 表示正在發生，用現在進行式 is flying。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "fly",
+        "flies",
+        "is flying",
+        "flew"
+      ]
+    },
+    {
+      "id": "english-g5-vocab-006",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Which word means 「圖書館」?",
+      "answer": 1,
+      "explanation": "圖書館的英文是 library。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "hospital",
+        "library",
+        "market",
+        "station"
+      ]
+    },
+    {
+      "id": "english-g5-tense-007",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "He did not ___ to school yesterday.",
+      "answer": 0,
+      "explanation": "did not 後面用原形動詞 go。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "go",
+        "went",
+        "goes",
+        "gone"
+      ]
+    },
+    {
+      "id": "english-g5-read-008",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Lisa gets up at six. She eats breakfast at six thirty. When does Lisa eat breakfast?",
+      "answer": 1,
+      "explanation": "文中說 eats breakfast at six thirty。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "At six.",
+        "At six thirty.",
+        "At seven.",
+        "At night."
+      ]
+    },
+    {
+      "id": "english-g5-comp-009",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "This is the ___ mountain in Taiwan.",
+      "answer": 2,
+      "explanation": "the 後面用最高級 highest。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "high",
+        "higher",
+        "highest",
+        "more high"
+      ]
+    },
+    {
+      "id": "english-g5-dialog-010",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: ___ do you go to school? B: By bus.",
+      "answer": 1,
+      "explanation": "問交通方式用 How。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "What",
+        "How",
+        "Where",
+        "Who"
+      ]
+    },
+    {
+      "id": "english-g5-tense-011",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "They ___ soccer last Sunday.",
+      "answer": 2,
+      "explanation": "last Sunday 是過去，play 的過去式是 played。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "play",
+        "plays",
+        "played",
+        "playing"
+      ]
+    },
+    {
+      "id": "english-g5-vocab-012",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "「天氣」的英文是？",
+      "answer": 0,
+      "explanation": "天氣的英文是 weather。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "weather",
+        "water",
+        "winter",
+        "window"
+      ]
+    },
+    {
+      "id": "english-g5-read-013",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "It is rainy today, so Ben takes an umbrella. Why does Ben take an umbrella?",
+      "answer": 1,
+      "explanation": "因為下雨，所以帶傘。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "Because it is sunny.",
+        "Because it is rainy.",
+        "Because he is hungry.",
+        "Because it is cold."
+      ]
+    },
+    {
+      "id": "english-g5-gram-014",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "There ___ three apples on the table.",
+      "answer": 1,
+      "explanation": "three apples 是複數，用 are。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ]
+    },
+    {
+      "id": "english-g5-dialog-015",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Would you like some juice? B: ___",
+      "answer": 0,
+      "explanation": "接受邀請回答 Yes, please。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "Yes, please.",
+        "I am ten.",
+        "It is a cat.",
+        "No, I am not."
+      ]
+    }
+  ]
+}

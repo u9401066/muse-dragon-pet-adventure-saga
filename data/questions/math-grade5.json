@@ -1,0 +1,332 @@
+{
+  "subject": "math",
+  "grade": 5,
+  "questions": [
+    {
+      "id": "math-g5-frac-001",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "2/3＋1/6 的答案是多少？",
+      "answer": 1,
+      "explanation": "通分：2/3＝4/6，4/6＋1/6＝5/6。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "3/9",
+        "5/6",
+        "1/2",
+        "7/6"
+      ],
+      "curriculumCodes": [
+        "N-5"
+      ]
+    },
+    {
+      "id": "math-g5-frac-002",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "3/4－1/8 的答案是多少？",
+      "answer": 1,
+      "explanation": "3/4＝6/8，6/8－1/8＝5/8。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "2/8",
+        "5/8",
+        "1/2",
+        "7/8"
+      ],
+      "curriculumCodes": [
+        "N-5"
+      ]
+    },
+    {
+      "id": "math-g5-dec-003",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "2.75×4 的答案是多少？",
+      "answer": 1,
+      "explanation": "2.75×4＝11.00，也就是 11。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "10.5",
+        "11",
+        "11.5",
+        "12"
+      ],
+      "curriculumCodes": [
+        "N-5"
+      ]
+    },
+    {
+      "id": "math-g5-dec-004",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "7.2÷0.9 的答案是多少？",
+      "answer": 1,
+      "explanation": "被除數和除數同時乘以 10：72÷9＝8。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "0.8",
+        "8",
+        "9",
+        "80"
+      ],
+      "curriculumCodes": [
+        "N-5"
+      ]
+    },
+    {
+      "id": "math-g5-vol-005",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "長方體長 5 公分、寬 4 公分、高 3 公分，體積是多少？",
+      "answer": 1,
+      "explanation": "體積＝長×寬×高＝5×4×3＝60 立方公分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "47 立方公分",
+        "60 立方公分",
+        "72 立方公分",
+        "94 立方公分"
+      ],
+      "curriculumCodes": [
+        "S-5",
+        "N-5"
+      ]
+    },
+    {
+      "id": "math-g5-vol-006",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "邊長 3 公分的正方體，表面積是多少？",
+      "answer": 2,
+      "explanation": "一個面 3×3＝9，六個面共 9×6＝54 平方公分。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "27 平方公分",
+        "36 平方公分",
+        "54 平方公分",
+        "81 平方公分"
+      ],
+      "curriculumCodes": [
+        "S-5"
+      ]
+    },
+    {
+      "id": "math-g5-dec-007",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "1.25＋3.8 的答案是多少？",
+      "answer": 1,
+      "explanation": "小數點對齊：1.25＋3.80＝5.05。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "4.33",
+        "5.05",
+        "5.5",
+        "6.05"
+      ],
+      "curriculumCodes": [
+        "N-5"
+      ]
+    },
+    {
+      "id": "math-g5-frac-008",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "5/6×3/10 約分後的答案是多少？",
+      "answer": 1,
+      "explanation": "分子乘分子、分母乘分母得 15/60，約分後是 1/4。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "15/60",
+        "1/4",
+        "1/3",
+        "8/16"
+      ],
+      "curriculumCodes": [
+        "N-5"
+      ]
+    },
+    {
+      "id": "math-g5-frac-009",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "1又2/3＋2又1/6 的答案是多少？",
+      "answer": 1,
+      "explanation": "整數 1＋2＝3，分數 2/3＋1/6＝5/6，合起來 3又5/6。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "3又1/2",
+        "3又5/6",
+        "4又1/6",
+        "3又2/3"
+      ],
+      "curriculumCodes": [
+        "N-5"
+      ]
+    },
+    {
+      "id": "math-g5-dec-010",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "0.36÷0.04 的答案是多少？",
+      "answer": 1,
+      "explanation": "同時乘以 100：36÷4＝9。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "0.9",
+        "9",
+        "90",
+        "1.44"
+      ],
+      "curriculumCodes": [
+        "N-5"
+      ]
+    },
+    {
+      "id": "math-g5-dec-011",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "一瓶藥水 0.75 公升，8 瓶共有幾公升？",
+      "answer": 1,
+      "explanation": "0.75×8＝6 公升。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "5.6 公升",
+        "6 公升",
+        "6.4 公升",
+        "7.5 公升"
+      ],
+      "curriculumCodes": [
+        "N-5"
+      ]
+    },
+    {
+      "id": "math-g5-vol-012",
+      "unitId": "math-5-volume",
+      "type": "choice",
+      "prompt": "水箱內部長 40 公分、寬 25 公分、高 20 公分，最多可裝幾公升水？（1000 立方公分＝1 公升）",
+      "answer": 1,
+      "explanation": "體積 40×25×20＝20000 立方公分，換算為 20 公升。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "2 公升",
+        "20 公升",
+        "200 公升",
+        "20000 公升"
+      ],
+      "curriculumCodes": [
+        "S-5",
+        "N-5"
+      ]
+    },
+    {
+      "id": "math-g5-frac-013",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "64 顆寶石的 3/8 是幾顆？",
+      "answer": 1,
+      "explanation": "64÷8＝8，8×3＝24 顆。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "16 顆",
+        "24 顆",
+        "32 顆",
+        "40 顆"
+      ],
+      "curriculumCodes": [
+        "N-5"
+      ]
+    },
+    {
+      "id": "math-g5-cmp-014",
+      "unitId": "math-5-frac-dec",
+      "type": "choice",
+      "prompt": "下面哪一個數比較大？",
+      "answer": 1,
+      "explanation": "7/10＝0.7，小於 0.75。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "7/10",
+        "0.75",
+        "一樣大",
+        "無法比較"
+      ],
+      "curriculumCodes": [
+        "N-5"
+      ]
+    },
+    {
+      "id": "math-g5-vol-015",
+      "unitId": "math-5-volume",
+      "type": "fill",
+      "prompt": "長方體長 4 公分、寬 3 公分、高 2 公分，表面積是多少？（填入數字，單位平方公分）",
+      "answer": "52",
+      "explanation": "2×(4×3＋3×2＋4×2)＝2×26＝52 平方公分。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-5"
+      ]
+    }
+  ]
+}
