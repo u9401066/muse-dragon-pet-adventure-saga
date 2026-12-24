@@ -62,22 +62,122 @@ const gargoyle = (restored: boolean) => svg(140, 132, `<ellipse cx="70" cy="126"
   <path d="M48 100q-8-34 8-48h28q16 14 8 48z" fill="#a8a190"/>${shade('M76 52h8q16 14 8 48H76z', 0.22)}<path d="M52 104l-10-20 14-8 8 28zM88 104l10-20-14-8-8 28z" fill="#a8a190"/><path d="M50 104l-6 4M56 104l-2 5M90 104l6 4M84 104l2 5" stroke-width="2.400"/>
   <path d="M52 36q0-16 18-16t18 16q0 22-18 24-18-2-18-24z" fill="#b2ab99"/><path d="M54 26Q44 20 46 6q12 4 14 16zM86 26q10-6 8-20-12 4-14 16z" fill="#8e887a"/><path d="M52 36l-10-6 6 14zM88 36l10-6-6 14z" fill="#b2ab99"/>
   ${restored ? '<path d="M58 37h8M74 37h8" stroke-width="2.600"/><path d="M63 49q7 4 14 0" fill="none"/>' : '<path d="M56 32l11 6M84 32l-11 6"/><circle cx="62" cy="39" r="3" fill="#fdf8e8" stroke-width="1.400"/><circle cx="78" cy="39" r="3" fill="#fdf8e8" stroke-width="1.400"/><path d="M60 50q10-5 20 0l-3 4-3-3-4 4-4-4-3 3z" fill="#4a3824" stroke-width="1.400"/>'}`);
-const guard = (restored: boolean) => svg(120, 124, `<ellipse cx="60" cy="118" rx="34" ry="5" fill="${INK}" opacity=".18" stroke="none"/>
-  <path d="M96 10v106" stroke="#7a5a35" stroke-width="5"/><path d="M96 2l7 16H89z" fill="#dfe3ea"/>
-  <path d="M44 84l-4 32h14l5-26 6 26h14l-5-32z" fill="#dcc27a"/><path d="M42 100l-6 16M50 98v18M70 98l2 18" stroke-width="1.200"/>
-  <path d="M36 48q24-8 48 0l6 42q-30 8-60 0z" fill="${restored ? '#4c5f80' : '#8d95a5'}" ${restored ? '' : 'stroke-dasharray="5 4"'}/><path d="M60 46v46M44 62h8M44 72h8" stroke-width="1.400"/>
-  <path d="M36 50Q18 62 22 84l8 2 10-20zM84 50q16 4 14 20l-10 2-8-12z" fill="${restored ? '#4c5f80' : '#8d95a5'}"/><path d="M20 84l-5 8M25 86l-2 9M30 86l1 8" stroke="#b8923f"/>
-  <path d="M40 26q0-18 20-18t20 18-20 20-20-20z" fill="#e6cf8a"/><path d="M34 18h52l-8-12H42z" fill="#5a4a38"/><path d="M46 38l-6 8M54 42l-3 7M68 42l4 7" stroke="#b8923f"/>
-  ${restored ? '<path d="M48 28h7M65 28h7" stroke-width="2.600"/>' : '<circle cx="52" cy="28" r="3.500" fill="#fdf8e8"/><circle cx="68" cy="28" r="3.500" fill="#fdf8e8"/>'}
-  <path d="M46 74h28v12H46z" fill="#f3e9cd"/><path d="M50 80h${restored ? 20 : 8}" stroke-width="2"/>`);
-const measure = (restored: boolean) => svg(120, 100, `<ellipse cx="60" cy="94" rx="42" ry="5" fill="${INK}" opacity=".18" stroke="none"/>
-  <path d="M16 26h88L92 90H28z" fill="#b8ab8e"/><path d="M8 14h104v14H8z" fill="#cfc4a8"/>${shade('M80 28h22L92 90H74z', 0.24)}
-  <path d="M28 44h14M30 58h10M31 72h12" stroke-width="2"/><path d="M${restored ? '34 8q26-8 52 0' : '24 10q20-14 40-2t34-6'}" fill="none" stroke="#dcc27a" stroke-width="6"/>
-  ${restored ? '<path d="M50 48h9M69 48h9" stroke-width="2.800"/>' : '<circle cx="54" cy="48" r="5" fill="#fdf8e8"/><circle cx="74" cy="48" r="5" fill="#fdf8e8"/><circle cx="55" cy="46" r="1.500" fill="#3a2817"/><circle cx="72" cy="50" r="1.500" fill="#3a2817"/><path d="M96 30l-8 14 8 8-7 12" stroke-width="1.600"/>'}<path d="M58 ${restored ? '60q6 4 12 0' : '64q6-5 12 0'}" fill="none"/>`);
-const page = (restored: boolean) => svg(120, 104, restored
-  ? `<ellipse cx="60" cy="96" rx="36" ry="5" fill="${INK}" opacity=".18" stroke="none"/><path d="M26 84V34l60-8v50z" fill="#efe2bd"/><path d="M26 84l60-8 6 6-60 9z" fill="#d9c69a"/><g stroke-width="1.300"><path d="M36 46l40-5M36 56l40-5M36 66l28-4"/></g>`
-  : `<path d="M34 40l44-12 10 40-44 12z" fill="#efe2bd"/><path d="M14 18l28-6 4 26-26 6z" fill="#f3e9cd"/><path d="M80 8l28 10-10 28-26-12z" fill="#f3e9cd"/><path d="M16 70l24 4-6 24-22-8z" fill="#fbf6e6" stroke-dasharray="4 4"/><path d="M84 74l26-6 2 24-24 6z" fill="#fbf6e6" stroke-dasharray="4 4"/>
-  <g stroke-width="1.300" opacity=".8"><path d="M44 46l30-8M46 54l30-8M50 70l18-5M20 24l18-4M22 32l14-3M84 18l16 6M80 28l14 5"/></g><circle cx="56" cy="58" r="3.500" fill="#fdf8e8"/><circle cx="70" cy="54" r="3.500" fill="#fdf8e8"/>`);
+/** 失名的部分只剩虛線與空白的羊皮紙 */
+const faded = (restored: boolean, color: string) => (restored ? `fill="${color}"` : 'fill="#f7eed6" stroke-dasharray="5 4"');
+const glow = (...at: [number, number][]) => at.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.600" ry="2.200" fill="#fdf3c8" stroke="none"/>`).join('');
+/** 沿橢圓弧排列的鐵鏈，角度為度 */
+const chain = (cx: number, cy: number, rx: number, ry: number, from: number, to: number, n: number) => Array.from({ length: n }, (_, i) => {
+  const a = ((from + ((to - from) * i) / (n - 1)) * Math.PI) / 180, x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
+  const turn = (Math.atan2(ry * Math.cos(a), -rx * Math.sin(a)) * 180) / Math.PI;
+  return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="${i % 2 ? 1.2 : 3}" transform="rotate(${turn.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${i % 2 ? '#8d95a5' : 'none'}" stroke-width="1.800"/>`;
+}).join('');
+/** 復名後兩半合而為一：蓋掉中間的接縫 */
+const seam = (restored: boolean, d: string, color: string) => (restored ? `<path d="${d}" stroke="${color}" stroke-width="3.500" fill="none"/>` : '');
+/** 以某一點為準縮放，調整身材比例 */
+const fit = (x: number, y: number, sx: number, sy: number, body: string) => `<g transform="translate(${x} ${y}) scale(${sx} ${sy}) translate(${-x} ${-y})">${body}</g>`;
+const ground = (cx: number, cy: number, rx: number) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="5" fill="${INK}" opacity=".18" stroke="none"/>`;
+
+/** 稻草騎士：鐵桶盔、褪色罩袍、長矛，胸前掛木牌 */
+const guard = (restored: boolean) => svg(116, 164, `${ground(62, 158, 38)}
+  ${fit(66, 96, 1, 1.55, `<path d="M50 96l-5 34h15l5-28 6 28h15l-4-34z" fill="#d6bb74"/><path d="M51 104l-2 24M57 104l-3 26M76 104l3 26M82 106l1 22" stroke-width="1.100"/><path d="M48 112l13 2M74 114l12-2" stroke="#7a5a35" stroke-width="3"/><path d="M45 130l-5 4M52 131l-1 5M80 131l2 5M86 130l5 4" stroke="#b8923f"/>`)}
+  ${fit(66, 50, 1, 1.2, `<path d="M66 50L44 55q-2 26-9 52l8-4 5 7 8-6 10 6z" fill="${restored ? '#4a5d80' : '#7d8799'}"/><path d="M66 50l24 5q2 26 9 52l-8-3-6 6-9-6-10 6z" ${faded(restored, '#4a5d80')}/>
+  <path d="M52 66q-2 20-7 34M59 84l-3 20M78 84l3 18M84 66q2 18 6 32" stroke-width="1.100" opacity=".7" fill="none"/>${seam(restored, 'M66 54v42', '#4a5d80')}${shade('M82 56l8-1q2 26 9 52l-8-3z')}`)}
+  <path d="M41 88q24 7 51 0v7q-25 7-52 0z" fill="#7a5a35"/><path d="M60 91h9v7h-9z" fill="#c9a24a" stroke-width="1.400"/>
+  <path d="M47 53q-13 2-18 14l-3 14 9 4 12-15z" fill="${restored ? '#4a5d80' : '#7d8799'}"/><path d="M86 53q14 3 17 17l3 18-9 2-12-18z" ${faded(restored, '#4a5d80')}/><path d="M97 90l-3 9M101 91v10M105 89l4 8" stroke="#b8923f"/>
+  <path d="M42 52q8-6 15-3l-3 12q-10 1-15 3zM89 52q-8-6-14-3l3 12q10 1 14 3z" fill="#9aa1ad"/>
+  <path d="M55 46l-6 9M60 48l-3 9M66 48v9M72 48l3 9M77 46l6 9" stroke="#b8923f"/>
+  ${fit(66, 50, 0.78, 0.8, `<path d="M48 16q18-8 36 0l1 25-8 7q-11 4-22 0l-8-7z" fill="#a9b0bb"/>${shade('M72 11l12 5 1 25-8 7-5 1z', 0.2)}
+  <path d="M61 11l1 11M62 34l1 13" stroke-width="1.400"/><path d="M47 28h38" stroke="#b78b32" stroke-width="4.500"/><path d="M50 28h33" stroke-width="3.400"/>${restored ? '' : glow([55, 28], [71, 28])}<path d="M52 36h.1M56 38h.1M52 41h.1M68 37h.1M73 36h.1M71 41h.1" stroke-width="2.200"/>`)}
+  <path d="M24 12v146" stroke="#6b4a2a" stroke-width="4.500"/><path d="M24 1q7 9 0 19-7-10 0-19z" fill="#dfe3ea"/><path d="M25 24l19 4-7 5 6 6-18 1z" fill="#8f2d1b"/><path d="M18 78h12v11H18z" fill="#9aa1ad"/><path d="M19 82h10M19 86h10" stroke-width="1.100"/>
+  <path d="M57 54l-2 8M75 54l2 8" stroke-width="1.300"/><path d="M52 61h28v15H52z" fill="#b98f5a"/><path d="M56 66h${restored ? 20 : 6}M56 71h${restored ? 16 : 3}" stroke-width="1.600"/>`);
+/** 量麥斗：鑿石為桶、鐵箍為骨，桶身刻著一張老面孔 */
+const measure = (restored: boolean) => svg(132, 124, `${ground(66, 116, 48)}
+  <path d="M28 98l-6 18h20l5-14zM86 102l5 14h20l-7-18z" fill="#92876f"/><path d="M56 104l-3 14h26l-4-14z" fill="#a3977c"/>
+  <path d="M20 30l7 68q18 9 39 9V42Q34 42 20 30z" fill="#b8ab8e"/><path d="M112 30l-7 68q-18 9-39 9V42q32 0 46-12z" ${faded(restored, '#b8ab8e')}/>${seam(restored, 'M66 43v62', '#b8ab8e')}
+  ${shade('M96 38l16-8-7 68-14 6z', restored ? 0.24 : 0.08)}<path d="M30 60l7 4M34 88l8 3M50 98l7-2M88 96l8-3M94 58l7-3" stroke-width="1.200" opacity=".7"/>
+  <path d="M21 40q14 11 45 11t45-11l-1 9q-14 10-44 10T22 49zM26 88q14 9 40 9t40-9l-1 9q-14 9-39 9t-39-9z" fill="#6e7480"/><g fill="#d4d8df" stroke-width="1"><circle cx="34" cy="52" r="1.800"/><circle cx="56" cy="56" r="1.800"/><circle cx="78" cy="56" r="1.800"/><circle cx="99" cy="52" r="1.800"/><circle cx="37" cy="98" r="1.800"/><circle cx="66" cy="101" r="1.800"/><circle cx="95" cy="98" r="1.800"/></g>
+  <ellipse cx="66" cy="28" rx="48" ry="14" fill="#cfc4a8"/><ellipse cx="66" cy="28" rx="40" ry="10" fill="${restored ? '#d9b865' : '#5a4630'}"/>
+  ${restored ? '<path d="M34 27h.1M44 31h.1M54 26h.1M66 32h.1M76 25h.1M86 30h.1M96 27h.1M62 22h.1" stroke="#8a6a2a" stroke-width="3"/><path d="M20 22l92 8v5l-92-8z" fill="#b98f5a"/>'
+    : '<path d="M30 31q10-22 30-17 10-8 20 5-6 12-18 18-20 2-32-6z" fill="#d9b865"/><path d="M42 24h.1M52 20h.1M50 30h.1M62 22h.1M68 28h.1" stroke="#8a6a2a" stroke-width="3"/>'}
+  <path d="M42 64l14 4M90 64l-14 4" stroke-width="3"/><path d="M62 66l-3 12h14l-3-12" fill="#a3977c" stroke-width="1.500"/>
+  ${restored ? '<path d="M43 72q6 4 12 0M77 72q6 4 12 0M54 85h24" fill="none" stroke-width="2.200"/><path d="M50 82q-4 3-3 7M82 82q4 3 3 7" fill="none" stroke-width="1.200"/>'
+    : `<path d="M42 69l14 3-2 6-9-1zM90 69l-14 3 2 6 9-1z" fill="#3a2817"/>${glow([50, 74], [82, 74])}<path d="M50 85l9-2 14 1 9 2-1 9-30-1z" fill="#3a2817"/><path d="M54 92l-3 14 6 8M58 96v4M50 102v.1M54 108v.1M60 114v.1M48 114v.1" stroke="#c99a3c" stroke-width="3.400" fill="none"/><path d="M108 46l-10 14 7 9-9 13" fill="none" stroke-width="1.800"/>`}`);
+const leaf = (x: number, y: number, turn: number, gone = false) => `<g transform="translate(${x} ${y}) rotate(${turn})"><path d="M-16-20Q-2-25 14-20l2 34q-4 7-10 8-12-4-22 0z" ${gone ? 'fill="#fbf6e6" stroke-dasharray="4 4"' : 'fill="#efe2bd"'}/>${gone ? '' : `<path d="M16 14l-10 8 0-8z" fill="#d9c69a" stroke-width="1.200"/><path d="M-12-16h8v9h-8z" fill="#8f2d1b" stroke-width="1"/>`}<path d="M0-14h11M0-8h10${gone ? '' : 'M-12-1h23M-12 5h23M-12 11h14'}" stroke-width="1.200" opacity=".8"/></g>`;
+/** 魔導書頁：書頁繞著斷鏈打轉；復名後合成一本上鎖的書 */
+const page = (restored: boolean) => svg(140, 128, restored ? `${ground(70, 121, 44)}
+  <path d="M34 20l58-8 12 8v88l-58 9-12-9z" fill="#d9c69a"/><path d="M96 16v94M100 18v92" stroke-width="1"/><path d="M34 20l58-8v92l-58 9z" fill="#6b3a2a"/><path d="M41 28l44-6v75l-44 7z" fill="none" stroke="#c9a24a" stroke-width="1.600"/>
+  <path d="M34 20l10-1-10 13zM92 12l-10 1 10 11zM34 113l10-2-10-11zM92 104l-10 2 10-13z" fill="#c9a24a"/><path d="M63 42l13 19-13 23-13-19z" fill="#2f4674"/><path d="M63 48l3 11 6 2-6 3-3 12-3-11-6-2 6-4z" fill="#e7c676" stroke-width="1.200"/>
+  <path d="M86 52l19-2v14l-19 2z" fill="#8d95a5"/><circle cx="94" cy="58" r="2" fill="${INK}"/>${chain(66, 84, 48, 24, 8, 172, 19)}`
+  : `${ground(70, 121, 34)}<path d="M30 100Q8 58 44 28q38-22 72 14" fill="none" stroke-width="1.200" opacity=".35"/>${leaf(36, 86, -24)}${leaf(112, 80, 26, true)}${leaf(104, 30, 38, true)}${leaf(38, 32, -34)}
+  ${chain(70, 64, 56, 27, 195, 330, 14)}${leaf(72, 60, 7)}${chain(70, 64, 56, 27, 20, 150, 15)}
+  <path d="M121 80q5 7-1 12M16 80q-7 5-3 12 3 4 7 2" fill="none" stroke-width="2.600"/><path d="M64 112l8-3 5 7-9 2zM20 58l5-3 2 6zM86 10l6 2-4 5z" fill="#efe2bd" stroke-width="1.200"/>`);
+/** 霧鐘：青銅裡結著海鹽，鐘舌不見了 */
+const bell = (restored: boolean) => svg(124, 132, `${ground(62, 126, 30)}
+  <path d="M38 22Q30 12 36 0M86 22q8-10 2-22" fill="none" stroke="#a88a55" stroke-width="4"/><path d="M38 22Q30 12 36 0M86 22q8-10 2-22" fill="none" stroke-width="1" stroke-dasharray="2 4"/>
+  <path d="M20 20h84l-5 13H25z" fill="#8a6338"/><path d="M28 25h22M58 28h30" stroke-width="1.100"/><path d="M34 19h8v15h-8zM82 19h8v15h-8z" fill="#6e7480"/><path d="M53 42q-2-10 9-10t9 10" fill="none" stroke="#7b6a3a" stroke-width="5"/>
+  <path d="M62 38q-22 0-25 24-2 24-19 36 18 9 44 9z" fill="${restored ? '#b08f4a' : '#8f8a62'}"/><path d="M62 38q22 0 25 24 2 24 19 36-18 9-44 9z" ${faded(restored, '#b08f4a')}/>${seam(restored, 'M62 41v63', '#b08f4a')}${restored ? shade('M74 41q12 5 13 21 2 24 19 36-9 5-22 7-6-30-10-64z', 0.24) : ''}
+  <path d="M37 60q25 8 50 0M36 66q26 8 52 0M27 90q35 11 70 0" fill="none" stroke-width="1.300"/><path d="M48 76q5-6 9 0t9 0 9 0" fill="none" stroke="#e7d9a0" stroke-width="2"/>
+  <path d="M31 81q8 1 6 9-2 8 4 13M42 50q-6 4-4 10" fill="none" stroke="#5f7a4a" stroke-width="3"/><g fill="#e4dcc4" stroke-width="1.100"><circle cx="35" cy="98" r="3.500"/><circle cx="42" cy="101" r="2.600"/><circle cx="46" cy="55" r="2.600"/></g><circle cx="35" cy="98" r="1" fill="${INK}"/>
+  ${restored ? `<ellipse cx="62" cy="99" rx="42" ry="9" fill="#4a3824"/><path d="M62 98v10" stroke="#6e7480" stroke-width="4"/><circle cx="62" cy="112" r="6" fill="#8d95a5"/>`
+    : `<ellipse cx="62" cy="99" rx="43" ry="10" fill="#33261a"/>${glow([50, 100], [68, 100])}<path d="M66 42l-6 12 8 7-7 12 5 8" fill="none" stroke-width="1.800"/><path d="M4 112q12-8 24-2t24 0 24 0 24 0 18-1M18 120q14-6 26 0t26-1 28-1" fill="none" stroke="#9fb0a2" stroke-width="3" opacity=".8"/>`}`);
+/** 寶箱怪：箱蓋咬著一道黑暗，襯布垂在外面 */
+const chest = (restored: boolean) => svg(140, 120, `<g transform="translate(0 4)">${ground(70, 109, 54)}
+  <path d="M14 96l-6 12h16l5-10zM84 98l4 11h16l-4-13zM112 92l8 9h10l-6-14z" fill="#6e7480"/>
+  <path d="M12 58h84v42H12z" fill="#9c6f3f"/><path d="M96 58l30-8v40l-30 10z" ${faded(restored, '#7e5730')}/><path d="M12 72h84M12 86h84" stroke-width="1.200"/><path d="M34 65h14M20 79h18M60 79h16M30 93h20M66 93h14" stroke-width=".9" opacity=".6"/>
+  ${restored ? `<path d="M12 56q0-30 18-32h62l28-6q10 6 6 32l-30 8H12z" fill="#7e5730"/><path d="M12 56q0-32 20-32h60q-10 6-10 32z" fill="#a87a48"/><path d="M82 56q0-26 12-32 12 4 12 32z" fill="none" stroke="none"/><path d="M17 38h66M13 48h69" stroke-width="1.200"/><path d="M26 24q-8 8-7 33h11q-1-25 6-33zM68 24q-7 8-7 33h11q0-25 7-33z" fill="#6e7480"/><path d="M12 54h84v7H12zM96 54l30-8v7l-30 8z" fill="#8d95a5"/>`
+    : `<path d="M12 58l9-22h72l33 14-30 8z" fill="#2a1f16"/>${glow([44, 48], [62, 48])}
+  <path d="M18 34q-8-28 14-32h56q-10 10-4 32z" fill="#a87a48"/><path d="M88 2l24 2q16 10 10 38l-38-8q-6-22 4-32z" ${faded(false, '')}/><path d="M17 14h66M16 24h66" stroke-width="1.200"/><path d="M34 2q-8 8-5 33h11q-3-24 5-33zM70 2q-7 8-3 33h10q-3-24 5-33z" fill="#6e7480"/>
+  <path d="M18 34h66l38 8-1 5-6-2-3 7-6-9-5 7-5-9-6 6-4-8-5 8-6-8-6 9-6-9-6 8-6-8-6 9-6-9-6 8-6-8z" fill="#d9c39a"/>
+  <path d="M12 58l5-7 5 7 6-8 5 8 6-7 5 7 6-8 5 8 6-7 5 7 6-8 5 8 6-7 5 7z" fill="#d9c39a"/><path d="M48 57q8 4 16 0l2 26-5-4-5 7-5-6-5 4z" fill="#8f2d1b"/><path d="M53 60l1 16M60 60v14" stroke-width="1" opacity=".6"/>`}
+  <path d="M22 60h10v40H22zM74 60h10v40H74z" fill="#6e7480"/><path d="M27 66h.1M27 80h.1M27 94h.1M79 66h.1M79 80h.1M79 94h.1" stroke="#d4d8df" stroke-width="2.800"/>
+  ${restored ? '<path d="M46 58h18v18q-9 7-18 0z" fill="#c9a24a"/><path d="M55 64v6" stroke-width="3.400"/><path d="M64 70q12 2 10 12" fill="none" stroke="#a88a55"/><circle cx="74" cy="85" r="4" fill="none" stroke="#c9a24a" stroke-width="2.400"/><path d="M74 89v10h4M74 95h3" stroke="#c9a24a" stroke-width="2.400" fill="none"/>' : '<path d="M36 100l5-9h12v9z" fill="#c9a24a"/><path d="M41 91q-3-9 4-10" fill="none" stroke-width="2.600"/><path d="M120 60l-8 10 7 6-8 10" fill="none" stroke-width="1.400"/>'}</g>`);
+const tuft = (x: number, y: number, r: number, c: string) => `<path d="M${x - r} ${y}q-${r * 0.3} -${r * 0.8} ${r * 0.5} -${r * 0.7}q${r * 0.3} -${r * 0.8} ${r} -${r * 0.2}q${r * 0.7} 0 ${r * 0.5} ${r * 0.8}q-${r * 0.1} ${r * 0.8} -${r} ${r * 0.5}q-${r * 0.9} ${r * 0.2} -${r} -${r * 0.4}z" fill="${c}" stroke-width="1.500"/>`;
+/** 老樹人：樹洞是眼睛，根是腳 */
+const treant = (restored: boolean) => svg(168, 194, `<g transform="translate(0 18)">${ground(84, 169, 60)}
+  ${restored ? tuft(48, 30, 24, '#8b9a55') + tuft(120, 32, 24, '#7f8f4e') + tuft(84, 20, 26, '#97a660') : ''}
+  <path d="M92 66q10-22 8-46l6-10 1 14 12-14-4 18 20-8-20 18q-6 12-7 34z" ${faded(restored, '#8a6a48')}/><path d="M74 64q-6-20-20-32L32 24l16-2-6-14 14 14 2-16 8 18q12 14 18 40z" fill="#8a6a48"/>
+  <path d="M112 78q18-2 24-18l12-10-4 12 14-2-12 8 8 8-14-2q-8 20-30 24z" ${faded(restored, '#8a6a48')}/>
+  <path d="M58 78q-20 2-26 24l-14 14 8 1-5 12 11-8 3 13 5-17q2-16 20-18z" fill="#8a6a48"/>
+  <path d="M84 52q-22 2-28 18-4 28-3 52-2 22-20 36l-13 8 20 1 10-7-2 11 14-12 8 11 6-12 8 8z" fill="#96754f"/><path d="M84 52q26 2 32 20 2 28 0 48 2 22 18 36l14 9-20 2-10-7v11l-14-12-8 11-6-11-6 7z" ${faded(restored, '#96754f')}/>${seam(restored, 'M84 55v98', '#96754f')}
+  <path d="M62 116q0 22-10 36M72 124q2 20-6 38M66 62q-4 10-4 22" stroke-width="1.300" fill="none" opacity=".8"/>${restored ? shade('M104 58q10 6 12 14 2 28 0 48 2 22 18 36l14 9-20 2q-26-28-24-109z', 0.22) + '<path d="M98 122q0 20 8 34M108 112q0 22 12 40" stroke-width="1.300" fill="none" opacity=".8"/>' : ''}
+  <path d="M55 84q8-4 6 6t4 12-8 12l-4 2zM40 158q8-6 16-4l-8 10z" fill="#7f8f4e" stroke-width="1.200"/>
+  <path d="M60 80q9-7 18-1M90 79q9-6 18 1" fill="none" stroke-width="3.400"/><path d="M82 82l-5 18 7 3 6-3-4-18" fill="#7d5f3f" stroke-width="1.500"/>
+  ${restored ? '<path d="M63 89q7 5 13 0M93 89q7 5 13 0" fill="none" stroke-width="2.400"/><path d="M68 112q15 7 31-1" fill="none" stroke-width="2.200"/><path d="M69 116q-3 14 6 26 3-10 9-10t8 10q8-12 6-27-14 6-29 1z" fill="#7f8f4e" stroke-width="1.400"/><path d="M126 58q-8 0-10-6h20q-2 6-10 6z" fill="#a88a55" stroke-width="1.400"/><path d="M121 51q1-5 5-5t5 5z" fill="#6f8794" stroke-width="1.200"/>'
+    : `<path d="M61 86q8-6 16 1-2 10-9 9-6-1-7-10zM92 87q8-7 16-1-1 9-7 10-7 1-9-9z" fill="#33261a"/>${glow([69, 90], [99, 90])}<path d="M75 108q9-6 18 0 4 13-6 22-15-6-12-22z" fill="#33261a"/><path d="M71 104q-5 12 3 24M97 104q4 12-3 24" fill="none" stroke-width="1.200"/><path d="M104 60l-6 10 8 8M110 104l-8 10 6 12" fill="none" stroke-width="1.300"/><path d="M36 60l5 3-3 5zM22 78l4 5-6 1z" fill="#c98f45" stroke-width="1.200"/>`}</g>`);
+/** 船首塞壬像：木雕的歌者，從折斷的船首探出身子 */
+const siren = (restored: boolean) => svg(168, 148, `${ground(100, 142, 44)}
+  <path d="M78 96l66-26-3 9 13-1-8 11 14 3-12 8 10 9-14 4-46 24q-20 6-32-8z" ${faded(restored, '#8a6338')}/><path d="M92 104l52-20M94 116l54-20M92 128l50-20" fill="none" stroke-width="1.300" opacity=".7"/><path d="M108 85l10-4 10 40-10 5z" fill="#6e7480"/><path d="M115 90h.1M119 105h.1M121 117h.1" stroke="#d4d8df" stroke-width="2.800"/>
+  <path d="M74 60Q104 26 148 24l-12 12 16 2-16 10 12 6-18 6 8 9q-24 10-54 4z" ${faded(restored, '#b7a98a')}/><path d="M84 62q24-20 50-26M88 66q22-10 46-14M92 70q18-6 34-6" fill="none" stroke-width="1.200" opacity=".7"/>
+  <path d="M48 58q14-8 26-2 20 16 24 42 2 24-16 32-22 8-32-8-4-12 8-14 10 0 8 10-14-12-16-30-6-14-2-30z" fill="${restored ? '#4d7a80' : '#8a9a8e'}"/>
+  <path d="M56 72q18 6 30-4M54 84q20 8 38-2M58 98q18 6 38 0" fill="none" stroke="#c9a24a" stroke-width="2"/>${shade('M74 56q20 16 24 42 2 24-16 32-6 2-12 2 22-24 4-76z', 0.2)}
+  <path d="M50 60q-12 4-20 16L12 84l-4 5 7 1 20-4q12-4 20-12z" fill="#c9a77a"/><path d="M8 84l-5-3M7 88H2M10 91l-5 3" stroke-width="1.800"/>
+  <path d="M34 18Q48 2 66 12q14 10 18 28 6 16 22 18-14 8-26 0 0 12 12 16-20 2-28-16l-6-26z" fill="${restored ? '#7a4a2c' : '#8a6a48'}"/><path d="M58 14q12 12 14 28 4 14 14 18M50 14q14 10 16 30" fill="none" stroke-width="1.200" opacity=".7"/>
+  <path d="M34 22q14-4 24 4 2 20-4 28l-10 6q-6-4-8-12-6-12-2-26z" fill="#d9bb8a"/><path d="M46 56l12-8 4 12-14 6z" fill="#c9a77a"/><path d="M33 22q12-10 28 0" fill="none" stroke="#c9a24a" stroke-width="4"/><path d="M42 13l3 6 4-7 3 7 6-4" fill="none" stroke="#c9a24a" stroke-width="2"/>
+  ${restored ? '<path d="M36 34q3 2 6 0M48 35q4 2 7 0M41 47q4 2 8-1" fill="none" stroke-width="1.800"/><path d="M43 34l-2 8 4 1" fill="none" stroke-width="1.200"/>' : `<path d="M36 34l6-3 1 5-5 2zM55 35l-7-3-1 5 6 2z" fill="#33261a" stroke-width="1"/><path d="M43 36l-2 6 4 1" fill="none" stroke-width="1.200"/><ellipse cx="43" cy="50" rx="3.500" ry="4.500" fill="#33261a" stroke-width="1.200"/><path d="M54 26l-3 8 4 6-3 8" fill="none" stroke-width="1.300"/><path d="M26 44q-10-4-18 2M28 52q-8 0-14 6M27 36q-9-8-19-6" fill="none" stroke="#7d93a0" stroke-width="2.200" opacity=".8"/>`}`);
+/** 空盔甲：頭盔與護頸之間什麼也沒有 */
+const armor = (restored: boolean) => { const up = restored ? 5 : -2; return svg(136, 184, `${ground(70, 177, 42)}
+  ${fit(70, 56, 1, 1.24, `<path d="M44 56q-14 40-22 84l12-6 6 10 10-8 40 2 10 8 6-9 12 4q-8-46-22-86z" fill="#7d2a22"/><path d="M34 96l-6 36M104 96l8 34" stroke-width="1.200" opacity=".6"/>`)}
+  ${fit(70, 100, 0.94, 1.48, `<path d="M52 100l-6 34-6 16h22l4-46z" fill="#9aa1ad"/><path d="M72 100l2 50h22l-6-16-4-36z" ${faded(restored, '#9aa1ad')}/><path d="M44 126q8-6 17 0M46 134l14 1M74 126q8-6 17 0M75 134l15 0" fill="none" stroke-width="1.600"/>`)}
+  <path d="M42 88q28 10 54 0l6 20-14 3-6-6-6 8h-12l-6-8-6 6-14-3z" fill="#838b99"/><path d="M69 58l-26 2q-6 18 2 32 12 6 24 6z" fill="#b1b8c4"/><path d="M69 58l26 2q6 18-2 32-12 6-24 6z" ${faded(restored, '#b1b8c4')}/>${seam(restored, 'M69 61v34', '#b1b8c4')}${restored ? shade('M82 59l13 1q6 18-2 32l-10 4q6-18-1-37z', 0.22) : ''}
+  <path d="M69 58v40M46 80q22 8 46 0" stroke-width="1.300" fill="none"/><path d="M42 88q28 10 54 0v6q-26 9-54 0z" fill="#7a5a35"/>
+  <path d="M46 56q-16-2-20 14 8 6 18 4zM92 56q16-2 20 14-8 6-18 4z" fill="#a4abb8"/><path d="M29 74q-6 14 4 24l14 8 6-8-12-10 2-14z" fill="#9aa1ad"/><path d="M109 74q6 14-4 24l-14 8-6-8 12-10-2-14z" ${faded(restored, '#9aa1ad')}/>
+  <path d="M50 58q19-14 38 0-19 8-38 0z" fill="#2a1f16"/><path d="M48 58q21 10 42 0l-3 7q-18 8-36 0z" fill="#a4abb8"/>
+  <g transform="translate(0 ${up})">${fit(68, 54, 0.78, 0.8, `<path d="M46 44q-2-32 24-40 22 6 21 40-4 6-10 7H56q-8-1-10-7z" fill="#b1b8c4"/>${shade('M76 7q16 10 15 37-4 6-10 7h-5q8-22 0-44z', 0.22)}<path d="M70 4v18" stroke="#b78b32" stroke-width="3"/><path d="M36 34l14-14h38l4 4-4 20-22 6z" fill="#9aa1ad"/><path d="M42 31q22-5 46-3" stroke-width="4.500" fill="none"/>${restored ? '' : glow([52, 30], [70, 28])}<path d="M52 40h.1M58 39h.1M64 38h.1M56 44h.1M62 43h.1" stroke-width="2.200"/><circle cx="86" cy="24" r="3" fill="#b78b32" stroke-width="1.300"/>
+  <path d="M70 5q10-8 24 2 8 10 6 24-6-12-14-16-6-6-16-10z" fill="${restored ? '#a83a2e' : '#cbb9a0'}"/>`)}</g>
+  <path d="M66 112l4 62 5-62z" fill="#eef1f5"/><path d="M70 114v50" stroke-width="1"/><path d="M52 109h36v5H52z" fill="#b78b32"/><path d="M67 86h7v23h-7z" fill="#5a3a26"/><circle cx="70.500" cy="83" r="4.500" fill="#b78b32"/><path d="M58 92l16-2v7l-15 3zM84 98l-17 1v7l17-1z" fill="#8d95a5"/><path d="M62 92v7M67 91v7M73 99v7M78 98v7" stroke-width="1"/>`); };
+/** 墨漬鬼影：從一格塗壞的字裡站起來；復名後是一枚工整的花飾字 */
+const wraith = (restored: boolean) => svg(140, 148, restored ? `${ground(70, 142, 42)}
+  <path d="M22 12q46-6 94 0l3 122q-12-5-24 0-24-5-48 0-14 2-28-1z" fill="#efe2bd"/><path d="M116 134l-16-2 14-14z" fill="#d9c69a"/><path d="M32 22h50v56H32z" fill="#2f4674"/><path d="M36 26h42v48H36z" fill="none" stroke="#c9a24a"/>
+  <path d="M44 66q10 4 26-2M57 32q-3 16 0 33M57 34q-14 0-13 11 7 6 13 0M57 48q13-8 14 6-4 8-14 4" fill="none" stroke="#e7c676" stroke-width="4.500"/><path d="M44 66q10 4 26-2M57 32q-3 16 0 33M57 34q-14 0-13 11 7 6 13 0M57 48q13-8 14 6-4 8-14 4" fill="none" stroke="#1f1b22" stroke-width="2.400"/><path d="M42 32h.1M72 32h.1M72 70h.1M42 58h.1" stroke="#e7c676" stroke-width="3"/>
+  <path d="M26 82q-4 14 4 20t-2 16 8 10 18-2" fill="none" stroke="#6f7f45" stroke-width="2.400"/><path d="M30 94q8-2 8 5-6 2-8-5zM28 112q-8-2-8 4 5 3 8-4z" fill="#8b9a55" stroke-width="1.200"/><circle cx="52" cy="126" r="3" fill="#8f2d1b" stroke-width="1.200"/>
+  <path d="M90 28h18M90 38h16M90 48h18M90 58h14M90 68h18M46 88h60M46 98h56M46 108h60M62 118h38" stroke-width="1.600" opacity=".8"/>`
+  : `<path d="M14 132l22-14 78 2 16 12-26 10H34z" fill="#efe2bd"/><path d="M104 122l22 1M98 130l24 1M30 131l14 0" stroke-width="1.300" opacity=".6"/><path d="M34 132q10-12 24-8 18-8 40 2 6 6-8 9-32 6-56-3z" fill="#1f1b22"/>
+  <path d="M72 14Q50 12 48 38q-4 10-14 16Q18 62 6 54q6 10 2 18 8-4 8 6 8-8 14 0 4-10 14-10-2 20-8 34-4 14 6 24l5-9 5 12 5-14 6 12 6-9q-4-50 3-104z" fill="#2b2733"/>
+  <path d="M72 14q22 0 22 26 4 10 16 12 14 4 24-6-4 12 2 18-10-2-8 8-10-6-14 2-6-10-14-6 4 20 10 34 2 14-6 24l-6-9-6 11-5-13-8 11-10-8q-4-50 3-104z" fill="#c9bfa8" fill-opacity=".55" stroke-dasharray="5 4"/>
+  <path d="M72 24q-15 2-15 20 2 12 15 14 14-2 15-14 0-18-15-20z" fill="#100d14" stroke-width="1.400"/><ellipse cx="65" cy="42" rx="4" ry="3" fill="#fdf3c8" stroke="none"/><ellipse cx="79" cy="42" rx="4" ry="3" fill="#fdf3c8" stroke="none"/>
+  <path d="M54 74l10-2M50 84h8M52 92l12-3M56 102l8 1M60 78v8" stroke="#cbbf9e" stroke-width="1.800" opacity=".75"/><path d="M84 76l8 3M86 88l10-1M84 98l6 3" stroke-width="1.400" opacity=".6"/>
+  <g fill="#2b2733"><path d="M18 88q-4 7 0 9 4-2 0-9zM12 100q-2 5 0 6 3-1 0-6zM30 80q-3 6 0 8 3-2 0-8z"/><circle cx="24" cy="118" r="2.500"/><circle cx="112" cy="112" r="2"/></g>
+  <path d="M94 4Q82 10 76 24l2 2Q92 20 98 8z" fill="#f3f0e6" stroke-width="1.500"/><path d="M96 6L76 27" stroke-width="1.200"/>`);
 export const FOE_ART: Record<string, { blank: string; restored: string }> = {
   'stone-ox': { blank: ox(false), restored: ox(true) },
   'parchment-wyvern': { blank: wyvern(false), restored: wyvern(true) },
@@ -85,6 +185,12 @@ export const FOE_ART: Record<string, { blank: string; restored: string }> = {
   'straw-guard': { blank: guard(false), restored: guard(true) },
   'grain-measure': { blank: measure(false), restored: measure(true) },
   'loose-page': { blank: page(false), restored: page(true) },
+  'fog-bell': { blank: bell(false), restored: bell(true) },
+  'chest-mimic': { blank: chest(false), restored: chest(true) },
+  'old-treant': { blank: treant(false), restored: treant(true) },
+  'prow-siren': { blank: siren(false), restored: siren(true) },
+  'hollow-armor': { blank: armor(false), restored: armor(true) },
+  'ink-wraith': { blank: wraith(false), restored: wraith(true) },
 };
 
 export const dataUri = (s: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}`;

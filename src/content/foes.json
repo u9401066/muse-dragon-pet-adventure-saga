@@ -2,41 +2,41 @@
   "foes": [
     {
       "id": "stone-ox",
-      "name": "停不下來的石牛",
+      "name": "停不下來的石牛魔像",
       "kind": "stone",
       "level": 3,
       "hp": 120,
       "power": 14,
-      "intro": "牠的肩上刻著字，只剩一半看得見。",
-      "restored": "石牛低下頭。牠想起自己是石頭了。",
+      "intro": "牠拉了一輩子的磨，忘了自己是石頭，也忘了怎麼停下。肩上的符文只剩一半看得見。",
+      "restored": "石牛魔像低下頭，把木軛輕輕擱在磨坊門邊。天黑了，牠終於想起可以歇一歇。",
       "height": 1.6,
       "lift": 0,
-      "inscription": "石磨鎮水磨之牛",
+      "inscription": "負磨而行日落則息",
       "period": 3,
       "moves": {
-        "attack": "頂撞",
+        "attack": "犄角頂撞",
         "charge": "低頭刨地",
-        "heavy": "全力衝撞"
+        "heavy": "裂地衝撞"
       },
-      "friend": "石牛"
+      "friend": "石牛魔像"
     },
     {
       "id": "parchment-wyvern",
-      "name": "掉字的羊皮飛龍",
+      "name": "遺落字句的羊皮飛龍",
       "kind": "paper",
       "level": 3,
       "hp": 80,
       "power": 9,
-      "intro": "牠是手抄本的書頁折成的。每拍一下翅膀，就掉下一個字。",
-      "restored": "羊皮飛龍收起翅膀，變回一封蠟封完好的信。",
+      "intro": "牠是手抄本的書頁折成的。每拍一下翅膀就掉下一個字，牠急著回頭去撿。",
+      "restored": "掉落的字飛回翼上，排成整齊的一行。羊皮飛龍收起翅膀，變回一封蓋著火漆印的信。",
       "height": 1.45,
       "lift": 0.45,
-      "inscription": "願此信平安抵達",
+      "inscription": "乘風送信不遺一字",
       "period": 4,
       "moves": {
         "attack": "紙翼割風",
-        "charge": "飛高盤旋",
-        "heavy": "俯衝"
+        "charge": "盤旋升空",
+        "heavy": "收翼俯衝"
       },
       "friend": "羊皮飛龍"
     },
@@ -47,11 +47,11 @@
       "level": 5,
       "hp": 210,
       "power": 24,
-      "intro": "牠在同一座門樓上蹲了三百年。門不見了，牠還在找。",
-      "restored": "石像鬼收攏翅膀，蹲回原處，閉上眼睛。",
+      "intro": "牠在門樓上蹲了三百年。如今城門不見了，牠還在找該守的那一扇。",
+      "restored": "石像鬼收攏雙翼，蹲回簷座上。牠望著門外的路，安靜得像一塊石頭。",
       "height": 1.9,
       "lift": 0,
-      "inscription": "守此門者三百年",
+      "inscription": "守此門者不眠不休",
       "period": 3,
       "moves": {
         "attack": "石爪橫掃",
@@ -62,63 +62,183 @@
     },
     {
       "id": "straw-guard",
-      "name": "不肯下崗的稻草衛士",
+      "name": "不肯卸甲的稻草騎士",
       "kind": "wild",
       "level": 5,
       "hp": 150,
       "power": 16,
-      "intro": "舊制服裡塞滿了稻草。它握緊長矛，好像還有人要保護。",
-      "restored": "稻草衛士放下長矛。胸前的木牌上，字一個一個回來了。",
+      "intro": "褪色的罩袍裡塞滿稻草，鐵盔底下沒有臉。牠握緊長矛，好像身後還有人要保護。",
+      "restored": "稻草騎士垂下長矛，往旁邊讓開一步。胸前的木牌上，字一個一個回來了。",
       "height": 1.8,
       "lift": 0,
       "inscription": "此倉日夜有人看守",
       "period": 3,
       "moves": {
         "attack": "長矛直刺",
-        "charge": "立正站好",
+        "charge": "舉矛立誓",
         "heavy": "全力突刺"
       },
-      "friend": "稻草衛士"
+      "friend": "稻草騎士"
     },
     {
       "id": "grain-measure",
-      "name": "量不準的石斗",
+      "name": "量不準的石製量麥斗",
       "kind": "stone",
       "level": 5,
       "hp": 130,
       "power": 15,
-      "intro": "它一會兒說這是一斗，一會兒說這是兩斗，自己也急得團團轉。",
-      "restored": "石斗穩穩落地。一斗就是一斗，它不再改口了。",
+      "intro": "王國的麥子都要經過牠。現在牠一會兒說一斗，一會兒說兩斗，麥粒從裂縫裡漏了一地。",
+      "restored": "石斗穩穩落地，麥粒剛好和斗口一樣平。一斗就是一斗，牠不再改口了。",
       "height": 1.2,
       "lift": 0,
-      "inscription": "平口一斗不多不少",
+      "inscription": "滿斗刮平分毫不差",
       "period": 4,
       "moves": {
-        "attack": "石角撞擊",
+        "attack": "鐵箍撞擊",
         "charge": "越轉越快",
-        "heavy": "從高處砸下"
+        "heavy": "凌空砸落"
       },
-      "friend": "石斗"
+      "friend": "量麥石斗"
     },
     {
       "id": "loose-page",
-      "name": "找不到書的帳頁",
+      "name": "掙斷鎖鏈的魔導書頁",
       "kind": "paper",
       "level": 5,
       "hp": 110,
       "power": 13,
-      "intro": "一疊帳頁在空中打轉，每一張都想回到原來的位置。",
-      "restored": "帳頁依序疊好，邊緣對得整整齊齊。",
+      "intro": "一條斷掉的鎖鏈在半空打轉，書頁繞著它飛。每一頁都想回家，卻沒有一頁記得自己排第幾。",
+      "restored": "書頁一張一張落回書裡，鎖鏈喀的一聲扣上。魔導書輕輕闔起來，像睡著了。",
       "height": 1.3,
       "lift": 0.4,
-      "inscription": "第四十頁接下頁",
+      "inscription": "此頁歸書永不離鏈",
       "period": 3,
       "moves": {
         "attack": "紙緣劃過",
-        "charge": "捲成一束",
-        "heavy": "漫天飛散"
+        "charge": "鎖鏈收緊",
+        "heavy": "群頁狂舞"
       },
-      "friend": "帳頁"
+      "friend": "魔導書頁"
+    },
+    {
+      "id": "fog-bell",
+      "name": "敲不響的霧鐘",
+      "kind": "sea",
+      "level": 3,
+      "hp": 95,
+      "power": 10,
+      "intro": "起霧的夜裡，牠該響三聲，替漁船指路。可是鐘舌不見了，牠只能在霧裡搖來搖去。",
+      "restored": "噹，噹，噹。霧鐘響了三聲。很遠的地方，有一盞船燈慢慢轉了過來。",
+      "height": 1.4,
+      "lift": 0.35,
+      "inscription": "霧起三響引船歸港",
+      "period": 4,
+      "moves": {
+        "attack": "銅緣撞擊",
+        "charge": "吸進濃霧",
+        "heavy": "霧浪轟鳴"
+      },
+      "friend": "霧鐘"
+    },
+    {
+      "id": "chest-mimic",
+      "name": "忘了主人的寶箱怪",
+      "kind": "relic",
+      "level": 3,
+      "hp": 90,
+      "power": 15,
+      "intro": "箱蓋一開一合，牙齒是裂開的木板。牠不記得鑰匙在誰手上，只好見人就咬。",
+      "restored": "寶箱怪闔上蓋子，喀的一聲鎖好了。原來鑰匙一直掛在牠自己的鎖頭旁邊。",
+      "height": 1.0,
+      "lift": 0,
+      "inscription": "唯持鑰者可啟此蓋",
+      "period": 3,
+      "moves": {
+        "attack": "箱蓋夾咬",
+        "charge": "掀蓋露齒",
+        "heavy": "翻身重壓"
+      },
+      "friend": "寶箱怪"
+    },
+    {
+      "id": "old-treant",
+      "name": "忘了春天的老樹人",
+      "kind": "wild",
+      "level": 3,
+      "hp": 135,
+      "power": 11,
+      "intro": "牠以為冬天還沒有過去，一片葉子也不敢長。誰走近，牠就當誰是來砍柴的。",
+      "restored": "老樹人的枝頭冒出一點綠。牠伸了伸根，說出今年的第一句話：「早。」",
+      "height": 2.2,
+      "lift": 0,
+      "inscription": "冬眠一季逢春發芽",
+      "period": 5,
+      "moves": {
+        "attack": "枯枝抽打",
+        "charge": "根鬚入土",
+        "heavy": "盤根突起"
+      },
+      "friend": "老樹人"
+    },
+    {
+      "id": "prow-siren",
+      "name": "唱錯歌的船首塞壬像",
+      "kind": "sea",
+      "level": 5,
+      "hp": 165,
+      "power": 18,
+      "intro": "牠從折斷的船首探出身子，張口唱歌。歌詞錯了一句，聽見的船都繞了遠路。",
+      "restored": "塞壬像把那一句重新唱過，這次唱對了。海浪安靜下來，好像也在聽。",
+      "height": 1.7,
+      "lift": 0.25,
+      "inscription": "以歌引路不使船沉",
+      "period": 4,
+      "moves": {
+        "attack": "浪花拍擊",
+        "charge": "深吸一口氣",
+        "heavy": "迷航之歌"
+      },
+      "friend": "塞壬像"
+    },
+    {
+      "id": "hollow-armor",
+      "name": "等不到主人的空盔甲",
+      "kind": "relic",
+      "level": 5,
+      "hp": 190,
+      "power": 21,
+      "intro": "頭盔底下什麼也沒有。牠每晚把劍擦亮，站在門邊，等那個人回來穿上牠。",
+      "restored": "空盔甲把劍尖輕輕抵在地上。牠想起主人臨走時說的話，又能安心地等下去了。",
+      "height": 1.9,
+      "lift": 0,
+      "inscription": "主人未歸此誓不解",
+      "period": 5,
+      "moves": {
+        "attack": "鐵手重擊",
+        "charge": "舉劍過頂",
+        "heavy": "斷門一斬"
+      },
+      "friend": "空盔甲"
+    },
+    {
+      "id": "ink-wraith",
+      "name": "不成字的墨漬鬼影",
+      "kind": "paper",
+      "level": 5,
+      "hp": 125,
+      "power": 19,
+      "intro": "抄寫士滴下一大滴墨，蓋住了一個字。沒有人記得原來寫的是什麼，牠就從墨裡站了起來。",
+      "restored": "墨漬一筆一筆收攏，回到羊皮紙上，成了一個漂亮的花飾字。牠本來就是一個字。",
+      "height": 1.6,
+      "lift": 0.2,
+      "inscription": "我是一字並非污痕",
+      "period": 3,
+      "moves": {
+        "attack": "墨指抓撓",
+        "charge": "漫成一片",
+        "heavy": "潑墨成夜"
+      },
+      "friend": "墨漬鬼影"
     }
   ]
 }

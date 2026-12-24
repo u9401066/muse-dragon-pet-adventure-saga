@@ -9,6 +9,13 @@ import math3hub from '../../data/questions/math-grade3-hub.json';
 import math5 from '../../data/questions/math-grade5.json';
 import math5hub from '../../data/questions/math-grade5-hub.json';
 import science5hub from '../../data/questions/science-grade5-hub.json';
+import science3hub from '../../data/questions/science-grade3-hub.json';
+import english3 from '../../data/questions/english-grade3.json';
+import english3hub from '../../data/questions/english-grade3-hub.json';
+import english5 from '../../data/questions/english-grade5.json';
+import english5hub from '../../data/questions/english-grade5-hub.json';
+import social3hub from '../../data/questions/social-grade3-hub.json';
+import social5hub from '../../data/questions/social-grade5-hub.json';
 import foeJson from '../content/foes.json';
 import gearJson from '../content/gear.json';
 import haggleJson from '../content/haggles.json';
@@ -48,7 +55,10 @@ export const itemById = (id: string): Item | undefined => items.get(id);
 const { shops } = shopFileSchema.parse(shopJson);
 const { haggles } = haggleFileSchema.parse(haggleJson);
 
-const banks = [math3, math3cong, math3hub, math5, math5hub, chinese3, chinese3hub, chinese5, chinese5hub, science5hub].map((f) => questionFileSchema.parse(f));
+const banks = [
+  math3, math3cong, math3hub, math5, math5hub, chinese3, chinese3hub, chinese5, chinese5hub,
+  english3, english3hub, english5, english5hub, science3hub, science5hub, social3hub, social5hub,
+].map((f) => questionFileSchema.parse(f));
 /** 對手種類決定學科，程度決定年級（WORLD §7.2.1） */
 export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>): Question[] => {
   const all = banks.filter((b) => b.subject === KIND_SUBJECT[foe.kind] && b.grade === foe.level).flatMap((b) => b.questions);

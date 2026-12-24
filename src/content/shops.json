@@ -2,10 +2,10 @@
   "shops": [
     {
       "id": "finn",
-      "name": "芬恩的攤子",
+      "name": "芬恩的旅行貨攤",
       "keeper": "finn",
-      "greeting": "Good day, friend! 走過路過，看看也不收錢。",
-      "thanks": "Thank you! 路上小心，天氣要變了。",
+      "greeting": "Good day, traveler! 海風帶來的好東西，看看不收錢。",
+      "thanks": "Thank you, friend! 路上小心，天氣要變了。",
       "haggle": true,
       "stock": [
         "star-berry",
@@ -24,10 +24,10 @@
     },
     {
       "id": "lantern",
-      "name": "長明城雜貨店",
+      "name": "燭火商鋪",
       "keeper": "clerk",
-      "greeting": "東西都在架上。要找什麼，慢慢看。",
-      "thanks": "拿好。舊的別急著丟，修一修還能用。",
+      "greeting": "蠟燭、陶罐、斗篷，都在架上。慢慢看，燈還亮著。",
+      "thanks": "拿好。東西舊了別急著丟，修一修還能陪你走一段。",
       "haggle": false,
       "stock": [
         "star-berry",

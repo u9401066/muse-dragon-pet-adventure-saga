@@ -45,6 +45,7 @@
 - [docs/world-map.md](docs/world-map.md) — 大地圖設計與王國全圖
 - [docs/chapters.md](docs/chapters.md) — 章節規劃（每年級四章，含劇情祕密）
 - [docs/battle.md](docs/battle.md) — 校銘戰設計與接手說明（Codex 負責）
+- [docs/bestiary.md](docs/bestiary.md) — 失名者圖鑑：十二隻對手的來歷、真名、招式與外觀
 - [docs/muse-tasks.md](docs/muse-tasks.md) — 給 Muse 的任務單：把養成接進 space
 - [docs/shop.md](docs/shop.md) — 商店與商品（商品由 Codex 負責）
 - [docs/art-tasks.md](docs/art-tasks.md) — 給 Codex 的美術任務單
