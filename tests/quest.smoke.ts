@@ -10,7 +10,7 @@ const json = (p: string): unknown => JSON.parse(readFileSync(p, 'utf-8'));
 const load = <T,>(dir: string, parse: (v: unknown) => T): T[] => readdirSync(`src/content/${dir}`).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).map((f) => parse(json(`src/content/${dir}/${f}`)));
 const zones = load('maps', (v) => zoneSchema.parse(v)), stories = load('story', (v) => storyChapterSchema.parse(v)), quests = load('quests', (v) => questSchema.parse(v));
 const foes = foeFileSchema.parse(json('src/content/foes.json')).foes.map((f) => f.id);
-const items = ['items', 'gear'].flatMap((f) => itemFileSchema.parse(json(`src/content/${f}.json`)).items.map((i) => i.id));
+const items = ['items', 'gear', ...readdirSync('src/content/goods').filter((f) => f.endsWith('.json')).map((f) => `goods/${f.slice(0, -5)}`)].flatMap((f) => itemFileSchema.parse(json(`src/content/${f}.json`)).items.map((i) => i.id));
 
 /** 從一個節點走得到的所有節點 */
 const walk = (nodes: Record<string, StoryNode>, from: string): Set<string> => {

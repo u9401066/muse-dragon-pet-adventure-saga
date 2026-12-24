@@ -48,11 +48,12 @@ import dragonIdle from '../../assets/battle/actors/dragon-idle.webp';
 import juvenileIdle from '../../assets/battle/actors/juvenile-idle.webp';
 import sylvieIdle from '../../assets/battle/actors/sylvie-idle.webp';
 
-/** 等身戰鬥主角。畫布、比例、腳底位置見 docs/art-tasks.md；新動作交件後加進 poses（attack、guard、hurt、breath） */
+/** 定案身高（公尺）。每公尺的像素數用原圖待機高度換算，各姿勢和裝備共用同一倍率。 */
+export const HEIGHT = { sylvie: 1.60, dragon: 0.70, juvenile: 1.50 } as const;
 export const ACTOR_ART: Record<string, { perMeter: number; foot: readonly [number, number]; poses: { idle: string } & Record<string, string> }> = {
-  sylvie: { perMeter: 500, foot: [480, 992], poses: { idle: sylvieIdle, windup: sylvieWindup, attack: sylvieAttack, guard: sylvieGuard, hurt: sylvieHurt } },
-  dragon: { perMeter: 1000, foot: [480, 992], poses: { idle: dragonIdle, breath: dragonBreath, hurt: dragonHurt } },
-  juvenile: { perMeter: 560, foot: [480, 992], poses: { idle: juvenileIdle, breath: juvenileBreath, hurt: juvenileHurt } },
+  sylvie: { perMeter: 850 / HEIGHT.sylvie, foot: [480, 992], poses: { idle: sylvieIdle, windup: sylvieWindup, attack: sylvieAttack, guard: sylvieGuard, hurt: sylvieHurt } },
+  dragon: { perMeter: 700 / HEIGHT.dragon, foot: [480, 992], poses: { idle: dragonIdle, breath: dragonBreath, hurt: dragonHurt } },
+  juvenile: { perMeter: 840 / HEIGHT.juvenile, foot: [480, 992], poses: { idle: juvenileIdle, breath: juvenileBreath, hurt: juvenileHurt } },
 };
 
 /** 目前有圖的龍階段；青年龍以上先沿用少年龍 */

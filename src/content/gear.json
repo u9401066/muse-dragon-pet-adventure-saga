@@ -168,6 +168,8 @@
         "amount": 1
       },
       "art": "items/item-ship-bell.webp"
-    }
+    },
+    {"id": "clinging-ring", "name": "不肯放手的戒指", "kind": "gear", "slot": "ring", "price": null, "text": "戒指內側的字被人刮過。戴上以後，手指變得很沉，怎麼轉也褪不下來。", "perk": {"kind": "time", "amount": 0.2}, "curse": {"side": {"kind": "pace", "amount": 0.15}, "name": "纏住戒指的墨影", "intro": "刮痕裡滲出一縷黑墨，在你的指節上繞了三圈。它好像很怕你走掉。", "inscription": "路遠慢慢走我在橋頭等", "trueName": "等人的戒指", "restored": "刮痕底下的字浮了出來：路遠，慢慢走，我在橋頭等。原來它不是要抓住你，只是怕你走得太急。", "text": "內側刻著：路遠，慢慢走，我在橋頭等。沒有人知道是誰刻的，也不知道後來等到了沒有。"}},
+    {"id": "debt-sword", "name": "討債的劍", "kind": "gear", "slot": "weapon", "price": null, "text": "劍柄纏著一層又一層的欠條。握住它的人，總覺得背後有人要來討錢。", "perk": {"kind": "slash", "amount": 0.2}, "curse": {"side": {"kind": "guard", "amount": 0.15}, "name": "守著舊帳的墨影", "intro": "欠條一張張翻起來，背後伸出一隻墨黑的手。它反覆數著同一個數目，從來沒有數完。", "inscription": "此帳已清劍歸原主兩不相欠", "trueName": "還清的劍", "restored": "最裡面那張不是欠條，是收據：此帳已清，劍歸原主，兩不相欠。錢早就還完了，只是沒有人告訴它。", "text": "劍柄裡收著一張舊收據。它已經不必再數了，揮起來也輕了許多。"}}
   ]
 }
