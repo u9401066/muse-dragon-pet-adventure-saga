@@ -24,7 +24,8 @@ import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import millstoneJson from '../content/maps/millstone.json';
 import granaryJson from '../content/maps/silent-granary.json';
-import { foeFileSchema, haggleFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema, type Foe, type Item, type Question, type Zone } from '../content/schema.ts';
+import { foeFileSchema, haggleFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, readingSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema, type Foe, type Item, type Question, type Zone } from '../content/schema.ts';
+import { files as readingFiles } from '../content/readings/index.ts';
 import shopJson from '../content/shops.json';
 import millstoneStory from '../content/story/ch-g3-millstone-wall.json';
 import granaryStory from '../content/story/ch-g5-silent-granary.json';
@@ -74,6 +75,10 @@ for (const b of banks) for (const q of b.questions)
 /** 殘卷閱讀題算國語；提取與推論為中等，詮釋與評鑑為困難 */
 for (const s of stories) for (const n of Object.values(s.nodes)) if (n.type === 'passage') for (const q of n.questions)
   index.set(q.id, { subject: 'chinese', difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${n.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation });
+/** 書庫短篇：通過盲測的才進遊戲 */
+export const readings = readingFiles.map((f) => readingSchema.parse(f)).filter((r) => r.status === 'verified');
+for (const r of readings) for (const q of r.questions)
+  index.set(q.id, { subject: 'chinese', difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${r.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation });
 export const lookup = (id: string): Entry | undefined => index.get(id);
 
 /** 結算時查詢的內容（src/save/actions.ts） */

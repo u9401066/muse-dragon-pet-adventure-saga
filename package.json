@@ -25,6 +25,7 @@
     "test:edge": "bun test ./tests/engine.edge.ts",
     "test:smoke": "bun test ./tests/engine.smoke.ts ./tests/save.smoke.ts ./tests/content.smoke.ts ./tests/zone.smoke.ts ./tests/duel.smoke.ts",
     "typecheck": "tsc --noEmit",
+    "readings": "bun run scripts/list-readings.ts",
     "demo": "bun run scripts/build-demo.ts"
   },
   "simple-git-hooks": {

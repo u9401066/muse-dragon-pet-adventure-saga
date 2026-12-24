@@ -64,3 +64,4 @@ article { padding: 12px 0; border-bottom: 1px solid #3a281755; } .sheet.map { pa
 .tale .plate { display: block; width: 100%; border: 1px solid #3a281777; border-radius: 4px; margin-bottom: 14px; }
 .letter .verse { margin: 1em 0 1.2em 1.4em; text-indent: 0; padding-left: 12px; border-left: 3px solid var(--red); }
 .tale p:first-of-type { text-indent: 0; } .tale p:first-of-type::first-letter { float: left; font-size: 2.5em; line-height: 1; padding: 6px 8px 0 0; color: var(--red); }
+.found { font: inherit; color: inherit; display: block; width: 100%; padding: 12px 2px; border: 0; border-bottom: 1px solid #3a281744; background: none; text-align: left; line-height: 1.5; } .found > span { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .found b { font-family: var(--kai); font-size: 20px; } .found > span + span { color: var(--soft); font-size: 15px; } .found small { flex: none; }

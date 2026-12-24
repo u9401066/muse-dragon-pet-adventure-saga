@@ -33,28 +33,31 @@ function Prose({ text, terms, onWord }: { text: string; terms: readonly Term[]; 
   ))}</>;
 }
 
-function Page({ node, art, tale, done, onDone }: { node: { title: string; text: string; glossary?: Term[] | undefined }; art?: string | undefined; tale?: boolean; done: string; onDone: () => void }) {
+function Page({ node, found, art, tale, done, onDone, onLeave }: { found?: string | undefined; onLeave?: (() => void) | undefined; node: { title: string; text: string; glossary?: Term[] | undefined }; art?: string | undefined; tale?: boolean; done: string; onDone: () => void }) {
   const [word, setWord] = useState<Term | null>(null);
   return (
     <section className={tale ? 'sheet letter tale' : 'sheet letter'}>
       <h2>{node.title}</h2>
+      {found && <p className="soft">{found}</p>}
       <div className="scroll">
         {art && <img className="plate" src={art} alt="" />}
         <Prose text={node.text} terms={node.glossary ?? []} onWord={setWord} />
       </div>
       {word && <p className="gloss" role="status"><b>{word.word}</b>　{word.meaning}</p>}
-      <button type="button" className="go" onClick={onDone}>{done}</button>
+      {onLeave ? <div className="row"><button type="button" className="quiet" onClick={onLeave}>先夾回去</button><button type="button" className="go" onClick={onDone}>{done}</button></div>
+        : <button type="button" className="go" onClick={onDone}>{done}</button>}
     </section>
   );
 }
 
-function Reading({ node, onDone, onAnswer }: { node: Passage; onDone: () => void; onAnswer: (id: string, choice: number) => void }) {
+/** 一篇文字與它的題目。found、onLeave 只有手札裡的短篇會用到 */
+export function Reading({ node, found, onDone, onLeave, onAnswer }: { node: Pick<Passage, 'title' | 'text' | 'glossary' | 'questions'>; found?: string; onLeave?: () => void; onDone: () => void; onAnswer: (id: string, choice: number) => void }) {
   const [index, setIndex] = useState(-1);
   const [picked, setPicked] = useState<number[]>([]);
   const [letter, setLetter] = useState(true);
   const q = node.questions[Math.max(0, index)]!;
   const s = useShuffled(q.id, q.choices, q.answer);
-  if (letter) return <Page node={node} done="我讀完了" onDone={() => { setLetter(false); setIndex((i) => Math.max(0, i)); }} />;
+  if (letter) return <Page node={node} found={found} onLeave={onLeave} done="我讀完了" onDone={() => { setLetter(false); setIndex((i) => Math.max(0, i)); }} />;
   const done = picked.includes(s.answer);
   return (
     <section className="sheet">

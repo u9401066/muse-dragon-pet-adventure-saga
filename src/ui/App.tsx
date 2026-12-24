@@ -15,7 +15,8 @@ import { defaultSave, type DragonStage, type Grade, type TimeMode } from '../sav
 import { sound } from './audio.ts';
 import { Bag } from './Bag.tsx';
 import { BattlePanel } from './BattlePanel.tsx';
-import { content, foeById, foes, itemById, journey, kingdom, lookup, places, storyOf, terrain, zoneById, zoneNamed, zones } from './content.ts';
+import { content, foeById, foes, itemById, journey, kingdom, places, storyOf, terrain, zoneById, zoneNamed, zones } from './content.ts';
+import { Journal } from './Journal.tsx';
 import { Evolve, Nest } from './Nest.tsx';
 import { Choices } from './Quiz.tsx';
 import { Shop } from './Shop.tsx';
@@ -191,7 +192,6 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   boots.pace = perks?.pace ?? 0; boots.sight = perks?.sight ?? 0;
   const teamFor = (id: string): Team => ({ perks: perks!, equipment: save!.equipment, stage: save!.dragon.stage, hunger: save!.dragon.needs.hunger, sylvieLevel: save!.sylvie.level, mastery: save!.progress.subjects[KIND_SUBJECT[foeById(id).kind]].mastery });
   const carried = (use: string) => (save?.inventory ?? []).filter((i) => { const d = itemById(i.item); return i.count > 0 && d?.kind === 'tool' && d.use === use; });
-  const missed = (save?.progress.wrongBook ?? []).flatMap((id) => { const q = lookup(id); return q ? [{ id, ...q }] : []; });
 
   return (
     <main className="phone" onClick={(e) => { sound.unlock(); const b = (e.target as Element).closest('button, label'); if (b) sound.play(b.matches('.bubble, .book .go, .letter .go') ? 'page' : 'tap'); }}>
@@ -213,7 +213,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         <nav className="tools">
           <button type="button" onClick={() => { act({ type: 'tick' }); setOverlay({ kind: 'nest' }); }}>龍巢{wants && <b>！</b>}</button>
           <button type="button" onClick={() => setOverlay({ kind: 'bag' })}>行囊</button>
-          <button type="button" onClick={() => setOverlay({ kind: 'book' })}>手札{missed.length > 0 && <b>{missed.length}</b>}</button>
+          <button type="button" onClick={() => setOverlay({ kind: 'book' })}>手札{save!.progress.wrongBook.length > 0 && <b>{save!.progress.wrongBook.length}</b>}</button>
           {where === 'zone' ? <button type="button" onClick={goKingdom}>離開</button> : <button type="button" onClick={() => setOverlay({ kind: 'map' })}>地圖</button>}
         </nav>
       )}
@@ -272,12 +272,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         onEvolve={() => { const from = save.dragon.stage, { gains } = act({ type: 'evolve' }); if (gains.stage) setOverlay({ kind: 'evolve', from, to: gains.stage }); }}
         onClose={() => setOverlay(null)} />}
       {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else goKingdom(); }} />}
-      {o?.kind === 'book' && (
-        <section className="sheet"><h2>旅人手札</h2>
-          <div className="scroll">{missed.length === 0 ? <p>第一頁寫著：「錯了，就寫下來。」後面的羊皮紙還是空白的。</p> : <><p className="soft">再遇到同一題並答對，這一條就會劃掉。</p>{missed.map((q) => (
-            <article key={q.id}><p>{q.prompt}</p><p><b>{q.right}</b></p><p className="soft">{q.explanation}</p></article>))}</>}</div>
-          <button type="button" className="go" onClick={() => setOverlay(null)}>闔上</button></section>
-      )}
+      {o?.kind === 'book' && save && <Journal save={save} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onClose={() => setOverlay(null)} />}
       {o?.kind === 'map' && travel && (
         <section className="sheet map"><div className="scroll" ref={(el) => {
           // 打開時把自己放在畫面中央
