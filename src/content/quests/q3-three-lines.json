@@ -1,0 +1,374 @@
+{
+  "questId": "q3-three-lines",
+  "title": "三句歌",
+  "grade": 3,
+  "thread": "greywater",
+  "status": "published",
+  "zone": "millstone",
+  "giver": "小布",
+  "note": "小布的母親每年冬天唱三句就停。她在哪裡學會這首歌？",
+  "needs": [
+    "done:ch-g3-millstone-wall"
+  ],
+  "cast": {
+    "woman": "艾妲"
+  },
+  "beats": [
+    {
+      "object": "bram",
+      "at": "a01",
+      "until": "b01",
+      "objective": "小布有話想問，去聽他說完"
+    },
+    {
+      "object": "ada-wheel",
+      "at": "b01",
+      "until": "c01",
+      "objective": "小布的母親在蘿絲家紡羊毛，去聽她唱歌"
+    },
+    {
+      "object": "guest-book",
+      "at": "c01",
+      "until": "d01",
+      "objective": "糧倉裡有一本借住的名冊，翻到十六年前"
+    },
+    {
+      "object": "rope-stone",
+      "at": "d01",
+      "objective": "河邊有塊繫著繩子的石頭，去看看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ada-wheel",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "艾妲",
+      "at": [
+        6,
+        5
+      ],
+      "room": "rose-home",
+      "when": "before",
+      "talk": [
+        "紡車轉一圈，毛線長一寸。她哼著歌，沒有發現有人進來。"
+      ]
+    },
+    {
+      "id": "guest-book",
+      "kind": "clue",
+      "sprite": "ledger",
+      "name": "借住的名冊",
+      "at": [
+        6,
+        2
+      ],
+      "room": "granary-hall",
+      "talk": [
+        "封面包著舊圍裙布。住過鎮上的人，名字都在裡面。"
+      ]
+    },
+    {
+      "id": "ada-river",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "艾妲",
+      "at": [
+        9,
+        13
+      ],
+      "when": "after",
+      "talk": [
+        "我每天來拉一拉繩子。水有時候急，有時候慢，手都知道。",
+        "這條河太窄了，拉一把就到岸。我記得的那條，要拉很久很久。",
+        "小布問我會不會冷。繩子是冷的，手不會。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "bram",
+      "talk": [
+        "木板上還沒有字。我留了位置，兩個字剛剛好。",
+        "我現在也會打那種結了！娘教一次，我就學會了，手好像本來就會。"
+      ]
+    },
+    {
+      "object": "rope-stone",
+      "talk": [
+        "繩結重新打過了，還是一樣講究。繩子的另一頭垂在水裡，跟著河水輕輕地動。"
+      ]
+    },
+    {
+      "object": "sign",
+      "talk": [
+        "「石磨鎮。往南半日，長明城。」",
+        "木牌的東側釘上了一塊新木板。上面沒有字，只畫了一條河、一條繩子，和一艘很寬的船。"
+      ]
+    },
+    {
+      "object": "guest-book",
+      "talk": [
+        "三月五日那一行底下，多了幾個歪歪的新字：「還有一句，先留著。」"
+      ]
+    }
+  ],
+  "remembers": {
+    "name": "艾妲",
+    "note": "小時候，她和父親在一條很寬的河上拉渡船。唱一句，拉一把。渡口的名字，她還念不出來。"
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "小布站在路中間，把一截毛線繞在手指上，繞緊，又鬆開。看見你們，他把帽子往後一推，好像已經等了一個早上。",
+      "en": "Bram stands in the road. He plays with some yarn. He sees you. He has a question.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我娘昨天多哼了半句：「天亮以前，我們回——」哼到這裡，又不見了。",
+      "en": "My mom sang a little more yesterday. Then she stopped again.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "回哪裡？",
+      "en": "Go back where?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "她不知道。我問她歌是在哪裡學的，她想了好久才說：「大概是北邊吧，大家都這麼說。」",
+      "en": "She does not know. I asked her, where did you learn it? She said, maybe in the north.",
+      "listen": "north",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "雪崩那年，北邊逃來好多人，後來留下幾家。大家說我娘也是，可是那幾家都不會唱。",
+      "en": "Many people came from the north that winter. Some are still here. But they do not know this song.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "她在蘿絲家紡羊毛。你們去聽聽看，她一唱歌，兩隻手就會自己動。",
+      "en": "She is in Rose's house now. Go and listen. Her hands move when she sings.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "紡車旁擺著一排毛線團，每一團都打著同一種怪結，繞兩圈，再從底下穿回去。小布的母親艾妲坐在那裡哼歌，每哼完一句，兩隻手就在空中往回拉：左手，右手，好像有一條看不見的繩子。",
+      "en": "This is Ada, Bram's mother. There are strange knots on her yarn. She sings one line. Then her hands pull, left and right. But there is no rope.",
+      "listen": "pull",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "「月亮下河，洗她的銀梳。」拉。\n「蘆花點頭，替船引路。」拉。\n「撐船的人哪，燈別吹熄——」拉。\n然後她的手又抬起來，抬到一半，停住了。",
+      "en": "Line one, pull. Line two, pull. Line three, pull. Her hands go up again. Then they stop.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "手？我的手在動嗎？我還以為大家唱歌都是這樣。",
+      "en": "My hands? Are they moving? I think everyone sings like this.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "毛線團上的結，和河邊石頭上的繩結，長得一樣。",
+      "en": "I know that knot. There is one by the river, too.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "這不就是平常的結嗎？誰都會打呀。",
+      "en": "This? It is just a knot. Everyone can make it.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "鎮上的人說，石磨鎮沒有人會打這種結。",
+      "en": "The people here say nobody can make it.",
+      "listen": "nobody",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我剛來的時候，是蘿絲的祖母照顧我。借住的人，她都寫在糧倉的名冊裡。",
+      "en": "Rose's grandmother took care of me. She wrote about us in a book. It is in the granary.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "名冊掛在糧倉的牆釘上，封面包著一塊舊圍裙布。翻到雪最大的那一年，字又大又圓，好像寫的人怕別人看不清楚。",
+      "en": "The book is very old. The words are big and round. Grandmother wrote them sixteen years ago.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "借住的名冊",
+      "text": "【十一月二十三日】\n北邊的山雪崩了，好多人踏著雪逃來。我請他們把靴子脫在門口。靴底都是紅土，一排紅腳印從門口走到爐火邊。今晚磨坊住滿了。\n\n【三月四日】\n雪融了，北邊的人一家一家回去，只有幾家留下來。今天卻來了一位姑娘，大約十四歲，一個人，裹著濕披肩。鎮上的人說，又是一個從北邊來的。可是她鞋底的泥是灰色的，又細又軟，像河底的泥。我問她叫什麼，她說艾妲。我問她從哪裡來，她張開嘴，又閉上了。\n\n【三月五日】\n艾妲陪我到橋上提水。繩子拉一把，她就唱一句。一桶水要拉四把，她的歌剛好四句。我想把歌記下來，可是手上都是水，就對自己說，過幾天再寫吧。\n\n【三月九日】\n今天水桶還差一把才到橋上，她的歌就停了。我問，後面那一句呢？她看著我說：「奶奶，這首歌一直都是三句呀。」\n\n【三月十日】\n她把帶來的一捲繩子，繫在河邊的石頭上。我問她在等誰。她說不知道，只是覺得，有河的地方，就該有一條繩子。",
+      "glossary": [
+        {
+          "word": "雪崩",
+          "meaning": "山上的積雪突然大量滑落"
+        },
+        {
+          "word": "裹著",
+          "meaning": "緊緊包在身上"
+        },
+        {
+          "word": "披肩",
+          "meaning": "披在肩膀上保暖的布"
+        },
+        {
+          "word": "提水",
+          "meaning": "把水從低處拿上來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-three-lines-p01-1",
+          "level": "infer",
+          "prompt": "寫名冊的人看到什麼，才覺得艾妲不像從北邊來的？",
+          "choices": [
+            "她來得比別人晚",
+            "她說不出自己的名字",
+            "她鞋底的泥不一樣",
+            "她身上裹著濕披肩"
+          ],
+          "answer": 2,
+          "explanation": "北邊來的人「靴底都是紅土」，艾妲「鞋底的泥是灰色的，又細又軟，像河底的泥」。前面有個「可是」，表示寫的人起了疑心。她說得出名字，說不出的是從哪裡來。"
+        },
+        {
+          "id": "q3-three-lines-p01-2",
+          "level": "retrieve",
+          "prompt": "三月五日那天，艾妲提水時唱的歌有幾句？",
+          "choices": [
+            "五句",
+            "四句",
+            "三句",
+            "兩句"
+          ],
+          "answer": 1,
+          "explanation": "三月五日寫著：「一桶水要拉四把，她的歌剛好四句。」三句是四天以後，三月九日的事。"
+        },
+        {
+          "id": "q3-three-lines-p01-3",
+          "level": "infer",
+          "prompt": "三月九日，艾妲發生了什麼變化？",
+          "choices": [
+            "她忘了一句，自己不知道",
+            "她不想再陪奶奶去提水了",
+            "她把歌改短，方便奶奶記住",
+            "她力氣變大，少拉一把就夠"
+          ],
+          "answer": 0,
+          "explanation": "三月五日還有四句，三月九日她卻說：「這首歌一直都是三句呀。」可見她不但忘了一句，還以為從來沒有那一句。那天「水桶還差一把才到橋上」，所以不是少拉一把就夠。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她本來有四句。最後那句，是來了以後才不見的。",
+      "en": "She had four lines. She lost the last one here.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "灰色的泥，一條河，一捲繩子。走吧，去看看河邊那塊石頭。",
+      "en": "Gray mud, a river, and a rope. Let us go to the stone by the river.",
+      "listen": "river",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "艾妲已經在河邊了，小布拉著她的袖子。她蹲下來，手指才碰到繩結，結就自己鬆開了。鎮上的人拉了十六年，誰也沒有解開過。",
+      "en": "Ada and Bram are by the river. She touches the knot. It opens in her hand.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "看不見的船",
+      "text": "希爾薇撿起繩子的另一頭，走到橋上站好。\n\n艾妲握住這一頭，閉上眼睛。\n\n「月亮下河，洗她的銀梳。」拉。\n\n「蘆花點頭，替船引路。」拉。\n\n「我在船上。」她忽然說，「那艘船很寬，沒有帆，也沒有槳。河上橫著一條大繩子，我和我爹站在船頭，一把一把地拉，船就過河了。歌裡唱的撐船的人，是更早以前，還沒有繩子的時候。」\n\n「為什麼要唱歌？」小布問。\n\n「霧太大，看不見對岸。唱一句，拉一把，兩個人的手才會一起動。」她的聲音輕輕的，「繩子是濕的，很冰。前面那雙手，是我爹的。」\n\n「對岸叫什麼名字？」\n\n艾妲張開嘴，沒有聲音。她又試了一次。\n\n「我看得見蘆花，看得見木樁。就是那兩個字，像雪一樣，一碰就化了。」\n\n她吸了一口氣，唱第三句：「撐船的人哪，燈別吹熄——」拉。\n\n「天亮以前，我們回——」\n\n聲音斷了。可是繩子又動了一下。\n\n第四把。\n\n橋上，希爾薇低頭看著自己的手。沒有人告訴她要拉第四把。她拉了，拉得剛剛好。",
+      "glossary": [
+        {
+          "word": "船頭",
+          "meaning": "船最前面的地方"
+        },
+        {
+          "word": "木樁",
+          "meaning": "插在土裡或水裡的粗木頭"
+        }
+      ],
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "原來是拉渡船的歌！唱完四句，船就到了，對不對？",
+      "en": "It is a boat song! Four lines, and the boat is there!",
+      "listen": "boat",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "gentle",
+      "text": "對。我的船還在河上，所以歌先停在這裡。",
+      "en": "Yes. My boat is still on the water. So the song stops here.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "希爾薇，你也拉了第四把。是誰教你的？",
+      "en": "Sylvie, you pulled four times, too. Who taught you?",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "希爾薇把繩子一圈一圈捲好，捲得很慢。「沒有人教過我。」她看著自己的手，「它們是在哪裡學會的，我也想知道。」",
+      "en": "\"Nobody taught me,\" says Sylvie. She looks at her hands. \"I want to know, too.\"",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "那天下午，小布搬來一塊木板，釘在路標東側的舊釘孔上。守倉人湯瑪把刷子借給他。他想了很久，沒有寫字，只畫了一條河、一條繩子，和一艘很寬的船。",
+      "en": "Bram puts a new board on the sign. He does not know the name. So he paints a river and a boat.",
+      "listen": "board",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "fourth-pull",
+      "title": "第四把",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}

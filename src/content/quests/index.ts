@@ -1,3 +1,11 @@
 /** 自動產生，請勿手改：bun run content */
+import q3MillScale from './q3-mill-scale.json';
+import q3ThreeLines from './q3-three-lines.json';
+import q5KoleWentEast from './q5-kole-went-east.json';
+import q5MirasLamp from './q5-miras-lamp.json';
 export const files: readonly unknown[] = [
+  q3MillScale,
+  q3ThreeLines,
+  q5KoleWentEast,
+  q5MirasLamp,
 ];
