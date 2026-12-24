@@ -10,7 +10,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 |---|---|---|---|
 | ~~C1 戰鬥主角動作~~ | ✅ 已收下並接進遊戲：希爾薇 4 動作、幼龍 3、少年龍 3 | — | 完成 |
 | **C2 失名者（長期）** | 第一批六隻 ✅ 已收下。**還有 24 種、73 張，見 [`monster-list.md`](monster-list.md)**，先畫 `net-crab`、`half-thunderbird`、`cairn-hound` | `assets/foes/**`、`foes.json`、`bestiary.md` | 1 |
-| ~~C3 小地圖立牌~~ | ✅ 整套已收下，Claude 正在接進遊戲。三燈港與雷痕崖的鎮民等 C10 定案後再補 | `assets/map/**` | 1 |
+| ~~C3 小地圖立牌~~ | ✅ 整套已收下並接進遊戲。**補件清單見 C3 小節** | `assets/map/**` | 1 |
 | **C4 戰鬥手感與平衡** | 演出、換裝、耐久調整 ✅ 已收下。接著讓十二隻對手各有一種不同的行為（見 `docs/bestiary.md` 的個性），並依試玩回饋調數值 | `src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/world/BattleScene.ts`、`tests/duel.smoke.ts` | 2 |
 | ~~C5 裝備與用品圖~~ | ✅ 12 件已收下並接進遊戲。只剩重畫 2 件，見 C5 小節 | `assets/items/**` | 3 |
 | **C10 人物設定圖** | **27 人可以開畫，見 [`npc-list.md`](npc-list.md)**。立繪、立牌與插圖都以它為準，先交 `bart`、`glenn` | `assets/ref/npc-*.webp` | 1 |
@@ -53,7 +53,16 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 房屋寬度以 `3 × 2` 格為準（原圖 576 px 寬、門高約 230 px），完整顯示約 144 地圖像素。交件前請把圖縮到 25% 自己看一次。
 整套（房屋、樹、地面、人物）到齊後一起替換，避免兩種畫風混在同一個畫面。
 
-四張樣圖已確認，其餘照同樣畫法。優先順序：主角三人 → 鎮民 → 建築 → 地面 → 物件與室內。
+**整套已接進遊戲（2026-12-25）。** 人物在手機上太小，程式已放大到約 1.3 倍，幼龍 1.7 倍；之後的人物請把五官和手勢再簡化、輪廓再粗一點。
+
+還缺這些，畫面上仍是墨線暫用圖，畫風會不一致，請補：
+
+| 檔名（`assets/map/`） | 內容 |
+|---|---|
+| `prop-bin.webp`、`prop-stone-wall.webp`、`prop-dead-tree.webp` | 穀窖的大糧倉（圓木桶形，約 4.5 公尺寬）、乾砌石牆一段（3 公尺寬）、枯樹 |
+| `prop-boat-hull.webp`、`prop-net.webp`、`prop-fishrack.webp`、`prop-anchor.webp` | 港口：架在木墩上的小船、晾著的漁網、曬魚架、舊船錨 |
+| `in-shelf-jars.webp`、`in-table-bread.webp`、`in-candles.webp`、`in-tally.webp`、`in-spindle.webp`、`in-brushes.webp`、`in-measure-box.webp` | 室內：陶罐架、擺了麵包和蠟燭的矮桌、三叉燭臺、刻滿記號的石板（**不可有可讀的字**）、紡錘、一罐刷子、量糧的方斗 |
+| `npc-<代號>.webp` | 三燈港、雷痕崖的鎮民，等 C10 設定圖通過後畫；另交湯瑪、蘿絲、小布的 `-side`、`-back` |
 
 ## C5 重畫兩件
 

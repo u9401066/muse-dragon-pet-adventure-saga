@@ -848,7 +848,7 @@
         {
           "id": "book-shelf",
           "kind": "clue",
-          "sprite": "shelf",
+          "sprite": "bookshelf",
           "name": "一整架的舊簿子",
           "at": [
             1,

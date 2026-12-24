@@ -1,5 +1,6 @@
 /** 玩家與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
 import type Phaser from 'phaser';
+import { SHEETS } from './props.ts';
 
 const VIEWS: Record<string, readonly [string, string, string]> = {};
 /** 依方向換成正面、側面或背面；沒有側面與背面圖的人只左右翻面 */
@@ -10,7 +11,15 @@ export function face(img: Phaser.GameObjects.Image, who: string, dx: number, dy:
   if (level) img.setFlipX(dx < 0); else if (key !== front) img.setFlipX(false);
 }
 
+/** 人物比房屋略大一點，手機上才看得清表情與動作；幼龍再大一些 */
+const PERSON = 0.32, DRAGON = 0.42, JUVENILE = 0.36;
+/** 正式立牌保留彼此的身高差；墨線小人一律同高 */
+export const stature = (img: Phaser.GameObjects.Image, who: string, size: number): number => (SHEETS[who] ? PERSON * (size / 64) : size / img.height);
+
 export class Party {
+  /** 幼龍，或長大後的少年龍 */
+  private readonly pet: string;
+  private readonly petSize: number;
   readonly hero: Phaser.GameObjects.Image;
   readonly dragon: Phaser.GameObjects.Image;
   private trail: { x: number; y: number }[] = [];
@@ -18,11 +27,13 @@ export class Party {
   x: number;
   y: number;
 
-  constructor(private scene: Phaser.Scene, x: number, y: number, private size: number, private still: boolean, private big = 1) {
+  constructor(private scene: Phaser.Scene, x: number, y: number, private size: number, private still: boolean, big = 1) {
     this.x = x; this.y = y;
     this.hero = scene.add.image(x, y, 'player').setOrigin(0.5, 0.94);
-    this.hero.setScale(size / this.hero.height);
-    this.dragon = scene.add.image(x - 26, y + 6, 'dragon').setOrigin(0.5, 0.94).setScale((size / 400) * big);
+    this.hero.setScale(stature(this.hero, 'player', size));
+    this.pet = big > 1 && scene.textures.exists('juvenile') ? 'juvenile' : 'dragon';
+    this.petSize = SHEETS[this.pet] ? (this.pet === 'juvenile' ? JUVENILE : DRAGON) * (size / 64) : (size / 400) * big;
+    this.dragon = scene.add.image(x - 26, y + 6, SHEETS[this.pet] ? `${this.pet}-side` : 'dragon').setOrigin(0.5, 0.94).setScale(this.petSize);
   }
   /** 站著時看向上（-1）或下（1） */
   look(dy: number): void { face(this.hero, 'player', 0, dy); }
@@ -43,12 +54,13 @@ export class Party {
     const far = Math.hypot(goal.x - this.dragon.x, goal.y - this.dragon.y);
     if (far > 3 && Math.hypot(x - this.dragon.x, y - this.dragon.y) > this.size * 0.42) {
       const k = Math.min(1, dt * 0.007);
-      if (Math.abs(goal.x - this.dragon.x) > 1) this.dragon.setFlipX(goal.x > this.dragon.x);
+      if (SHEETS[this.pet]) face(this.dragon, this.pet, goal.x - this.dragon.x, goal.y - this.dragon.y);
+      else if (Math.abs(goal.x - this.dragon.x) > 1) this.dragon.setFlipX(goal.x > this.dragon.x); // 墨線幼龍原圖朝左
       this.dragon.x += (goal.x - this.dragon.x) * k;
       this.dragon.y += (goal.y - this.dragon.y) * k;
     }
     this.dragon.setDepth(this.dragon.y - 0.5);
-    this.dragon.scaleY = (this.size / 400) * this.big * (this.still ? 1 : 1 + Math.sin(this.scene.time.now / 260) * 0.02);
+    this.dragon.scaleY = this.petSize * (this.still ? 1 : 1 + Math.sin(this.scene.time.now / 260) * 0.02);
   }
 }
 

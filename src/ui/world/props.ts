@@ -3,7 +3,59 @@
  * Codex 交件後只要在 SHEETS 加一行，例如：'house-1': { url: houseA, chimney: [30, 120] }
  */
 import type Phaser from 'phaser';
-import grass from '../../../assets/map/ground-grass.webp';
+import groundGrass from '../../../assets/map/ground-grass.webp';
+import groundDirt from '../../../assets/map/ground-dirt.webp';
+import groundCobble from '../../../assets/map/ground-cobble.webp';
+import groundStone from '../../../assets/map/ground-stone.webp';
+import groundPlank from '../../../assets/map/ground-plank.webp';
+import houseB from '../../../assets/map/house-b.webp';
+import houseC from '../../../assets/map/house-c.webp';
+import inn from '../../../assets/map/inn.webp';
+import mill from '../../../assets/map/mill.webp';
+import granary from '../../../assets/map/granary.webp';
+import treeOak1 from '../../../assets/map/tree-oak-1.webp';
+import treeOak2 from '../../../assets/map/tree-oak-2.webp';
+import treeOak3 from '../../../assets/map/tree-oak-3.webp';
+import treePine from '../../../assets/map/tree-pine.webp';
+import treeBirch from '../../../assets/map/tree-birch.webp';
+import rockA from '../../../assets/map/rock-a.webp';
+import rockB from '../../../assets/map/rock-b.webp';
+import cliff from '../../../assets/map/cliff.webp';
+import propBarrel from '../../../assets/map/prop-barrel.webp';
+import propWell from '../../../assets/map/prop-well.webp';
+import propSignpost from '../../../assets/map/prop-signpost.webp';
+import propFence from '../../../assets/map/prop-fence.webp';
+import propLamp from '../../../assets/map/prop-lamp.webp';
+import propLampLit from '../../../assets/map/prop-lamp-lit.webp';
+import propChest from '../../../assets/map/prop-chest.webp';
+import propChestOpen from '../../../assets/map/prop-chest-open.webp';
+import inHearth from '../../../assets/map/in-hearth.webp';
+import inBookshelf from '../../../assets/map/in-bookshelf.webp';
+import inDesk from '../../../assets/map/in-desk.webp';
+import inBed from '../../../assets/map/in-bed.webp';
+import inTable from '../../../assets/map/in-table.webp';
+import inLadder from '../../../assets/map/in-ladder.webp';
+import inSacks from '../../../assets/map/in-sacks.webp';
+import player from '../../../assets/map/player.webp';
+import playerSide from '../../../assets/map/player-side.webp';
+import playerBack from '../../../assets/map/player-back.webp';
+import sylvie from '../../../assets/map/sylvie.webp';
+import sylvieSide from '../../../assets/map/sylvie-side.webp';
+import sylvieBack from '../../../assets/map/sylvie-back.webp';
+import dragon from '../../../assets/map/dragon.webp';
+import dragonSide from '../../../assets/map/dragon-side.webp';
+import dragonBack from '../../../assets/map/dragon-back.webp';
+import juvenile from '../../../assets/map/juvenile.webp';
+import juvenileSide from '../../../assets/map/juvenile-side.webp';
+import juvenileBack from '../../../assets/map/juvenile-back.webp';
+import npcThomas from '../../../assets/map/npc-thomas.webp';
+import npcRose from '../../../assets/map/npc-rose.webp';
+import npcBram from '../../../assets/map/npc-bram.webp';
+import npcBart from '../../../assets/map/npc-bart.webp';
+import npcGlenn from '../../../assets/map/npc-glenn.webp';
+import npcMira from '../../../assets/map/npc-mira.webp';
+import npcFinn from '../../../assets/map/npc-finn.webp';
+import npcClerk from '../../../assets/map/npc-clerk.webp';
 import type { ZoneObject } from '../../content/schema.ts';
 import { drawMaterial, type Material, type Tile, type Tiles } from './ground.ts';
 import { INDOORS } from './indoors.ts';
@@ -12,9 +64,42 @@ import { drawBin, drawGranary, drawHouse, drawMill, drawProp, drawRock, drawTree
 /** 立牌的附加點，單位為地圖像素；以腳底中央為原點，往上為正 */
 interface Spots { windows?: readonly (readonly [number, number])[]; chimney?: readonly [number, number]; /** 火光的位置與半徑 */ fire?: readonly [number, number, number] }
 /** 正式圖。scale 預設 0.25（1 公尺＝圖上 128 px＝地圖 32 px）；foot 為腳底在圖高的比例 */
-export interface Sheet extends Spots { url: string; scale?: number; foot?: number }
+export interface Sheet extends Spots { url: string; scale?: number; foot?: number; /** 牆上的字，單位為原圖像素 */ words?: { text: string; x: number; y: number; size: number } }
+const person = (url: string): Sheet => ({ url, foot: 0.94 });
+const HOUSE_1 = { url: houseC, foot: 0.963 }, HOUSE_2 = { url: houseB, foot: 0.963 };
 export const SHEETS: Partial<Record<string, Sheet>> = {
-  'ground-grass': { url: grass },
+  'ground-grass': { url: groundGrass }, 'ground-dirt': { url: groundDirt }, 'ground-cobble': { url: groundCobble }, 'ground-flag': { url: groundStone }, 'ground-plank': { url: groundPlank },
+  'house-1': HOUSE_1, 'house-1-lit': { ...HOUSE_1, windows: [[-39, 39], [40, 39], [1, 95]], chimney: [-42, 150] },
+  'house-2': HOUSE_2, 'house-2-lit': { ...HOUSE_2, windows: [[-38, 40], [39, 41], [0, 89]], chimney: [39, 150] },
+  inn: { url: inn, foot: 0.966, windows: [[-30, 38], [43, 38], [-20, 95], [35, 95]], chimney: [-38, 164] },
+  mill: { url: mill, foot: 0.963 }, granary: { url: granary, foot: 0.968, windows: [[105, 47]], words: { text: '一百二十日', x: 332, y: 346, size: 92 } },
+  'tree-oak-1': { url: treeOak1 }, 'tree-oak-2': { url: treeOak2 }, 'tree-oak-3': { url: treeOak3 },
+  'tree-pine-1': { url: treePine }, 'tree-pine-2': { url: treePine, scale: 0.22 }, 'tree-pine-3': { url: treePine, scale: 0.28 },
+  'tree-birch-1': { url: treeBirch }, 'tree-birch-2': { url: treeBirch, scale: 0.22 }, 'tree-birch-3': { url: treeBirch, scale: 0.27 },
+  'rock-1': { url: cliff, scale: 0.3 }, 'rock-2': { url: rockB, scale: 0.3 }, 'rock-3': { url: cliff, scale: 0.26 }, stone: { url: rockA, scale: 0.18 },
+  barrel: { url: propBarrel }, well: { url: propWell }, sign: { url: propSignpost }, fence: { url: propFence }, chest: { url: propChest }, 'chest-open': { url: propChestOpen },
+  lamp: { url: propLamp }, 'lamp-lit': { url: propLampLit, fire: [0, 64, 110] },
+  hearth: { url: inHearth, fire: [0, 30, 190] }, bookshelf: { url: inBookshelf }, desk: { url: inDesk }, bed: { url: inBed }, table: { url: inTable }, ladder: { url: inLadder }, sacks: { url: inSacks },
+  'player': person(player),
+  'player-side': person(playerSide),
+  'player-back': person(playerBack),
+  'sylvie': person(sylvie),
+  'sylvie-side': person(sylvieSide),
+  'sylvie-back': person(sylvieBack),
+  'dragon': person(dragon),
+  'dragon-side': person(dragonSide),
+  'dragon-back': person(dragonBack),
+  'juvenile': person(juvenile),
+  'juvenile-side': person(juvenileSide),
+  'juvenile-back': person(juvenileBack),
+  'thomas': person(npcThomas),
+  'rose': person(npcRose),
+  'boy': person(npcBram),
+  'bart': person(npcBart),
+  'glenn': person(npcGlenn),
+  'mira': person(npcMira),
+  'finn': person(npcFinn),
+  'clerk': person(npcClerk),
 };
 
 interface Drawn extends Spots { make: () => HTMLCanvasElement }
@@ -36,7 +121,7 @@ for (let n = 1; n <= 3; n++) {
   for (const t of ['oak', 'pine', 'birch'] as const) DRAWN[`tree-${t}-${n}`] = { make: () => drawTree(t, n * 17) };
 }
 
-export const DRAWN_NAMES: readonly string[] = Object.keys(DRAWN);
+export const DRAWN_NAMES: readonly string[] = [...new Set([...Object.keys(DRAWN), ...Object.keys(SHEETS)])];
 /** 有燈火的房子才點窗、才有炊煙；同一種立牌依 id 換樣子 */
 export const spriteOf = (o: ZoneObject): string =>
   (o.sprite === 'house' ? `house-${(o.id.charCodeAt(o.id.length - 1) % 2) + 1}${o.door ? '-lit' : ''}` : o.sprite);
@@ -49,10 +134,20 @@ export class Props {
   /** 找不到同名的點燈版正式圖時，退回一般版 */
   look(name: string): Look {
     const key = SHEETS[name] ? name : SHEETS[name.replace(/-lit$/, '')] ? name.replace(/-lit$/, '') : name, sheet = SHEETS[key];
-    if (sheet && this.textures.exists(key)) return { key, scale: sheet.scale ?? 0.25, foot: sheet.foot ?? 0.97, spots: sheet };
+    if (sheet && this.textures.exists(key)) return { key: sheet.words ? this.write(key, sheet.words) : key, scale: sheet.scale ?? 0.25, foot: sheet.foot ?? 0.97, spots: sheet };
     const drawn = DRAWN[name];
     if (!drawn) return { key: name, scale: 0.5, foot: 1, spots: {} };
     return { key: this.make(name, drawn.make), scale: 0.5, foot: 1, spots: drawn };
+  }
+  /** 把劇情要的字寫在空白的牆上；字用字型畫，不請繪圖模型寫 */
+  private write(key: string, w: NonNullable<Sheet['words']>): string {
+    const img = this.textures.get(key).getSourceImage() as HTMLImageElement;
+    return this.make(`${key}-${w.text}`, () => {
+      const el = document.createElement('canvas'); el.width = img.width; el.height = img.height;
+      const g = el.getContext('2d')!; g.drawImage(img, 0, 0);
+      g.font = `700 ${w.size}px 'Kai Game','BiauKai','DFKai-SB',serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1f140a'; g.fillText(w.text, w.x, w.y);
+      return el;
+    });
   }
   make(key: string, draw: () => HTMLCanvasElement): string {
     if (!this.textures.exists(key)) { this.textures.addCanvas(key, draw()); this.made.add(key); }

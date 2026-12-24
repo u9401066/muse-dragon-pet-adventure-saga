@@ -83,7 +83,7 @@
     {
       "id": "inn",
       "kind": "building",
-      "sprite": "house",
+      "sprite": "inn",
       "name": "旅店",
       "at": [
         2,

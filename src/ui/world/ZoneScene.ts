@@ -8,7 +8,7 @@ import { drawGround, drawRoom } from './ground.ts';
 import { INK } from './ink.ts';
 import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
 import { Props, spriteOf } from './props.ts';
-import { Blank, face, Party } from './walker.ts';
+import { Blank, face, Party, stature } from './walker.ts';
 
 export interface ZoneInit {
   zone: Zone; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; at: [number, number] | null; big: number; dpr: number; still: boolean;
@@ -158,7 +158,7 @@ export class ZoneScene extends Phaser.Scene {
     const foot = { x, y: y - TILE / 2 }, stops = [foot, ...(o.path ?? []).map(([c, r]) => ({ x: (c + 0.5) * TILE, y: (r + 0.5) * TILE }))];
     if (o.kind === 'npc') {
       const img = this.add.image(x, y - 4, o.sprite).setOrigin(0.5, 0.95).setDepth(y - 4);
-      img.setScale(64 / img.height); this.tinted.push(img);
+      img.setScale(stature(img, o.sprite, 64)); this.tinted.push(img);
       if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       this.actors.push({ o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) });
       return;
