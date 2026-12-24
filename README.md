@@ -42,11 +42,16 @@
 ## 文件索引
 
 - [docs/playtest.md](docs/playtest.md) — 試玩版：怎麼執行、怎麼裝進 space
+- [docs/style.md](docs/style.md) — **風格準則：中古世紀奇幻文學**，劇本、怪物、美術都以此為準
+- [docs/small-map.md](docs/small-map.md) — 小地圖設計：怎麼讓城鎮有 RPG 感
+- [docs/items.md](docs/items.md) — 物品、裝備與商店規則
 - [docs/world-map.md](docs/world-map.md) — 大地圖設計與王國全圖
 - [docs/chapters.md](docs/chapters.md) — 章節規劃（每年級四章，含劇情祕密）
 - [docs/battle.md](docs/battle.md) — 喚名戰設計與接手說明（Codex 負責）
+- [docs/bestiary.md](docs/bestiary.md) — 失名者圖鑑：十二隻對手的來歷、真名、招式與外觀
 - [docs/muse-tasks.md](docs/muse-tasks.md) — 給 Muse 的任務單：把養成接進 space
 - [docs/shop.md](docs/shop.md) — 商店與商品（商品由 Codex 負責）
+- [docs/codex-tasks.md](docs/codex-tasks.md) — 給 Codex 的平行工作包
 - [docs/art-tasks.md](docs/art-tasks.md) — 給 Codex 的美術任務單
 - [docs/style.md](docs/style.md) — 風格準則：中古世紀奇幻文學、用語與地名對照（最高準則）
 - [WORLD.md](WORLD.md) — 世界觀、年表、五位塔主、NPC、文本準則

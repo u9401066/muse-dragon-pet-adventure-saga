@@ -5,7 +5,7 @@
       "name": "星莓",
       "kind": "food",
       "price": 8,
-      "text": "銀脊山腳的野莓，夜裡會微微發亮。幼龍最喜歡的點心。",
+      "text": "銀脊山腳的野莓，夜裡會微微發亮。牧羊人說，那是星星經過時沾上去的光。",
       "art": "items/item-star-berry.webp",
       "effect": {
         "hunger": 35,
@@ -14,10 +14,10 @@
     },
     {
       "id": "mill-loaf",
-      "name": "石磨麥包",
+      "name": "石磨麥穗麵包",
       "kind": "food",
       "price": 6,
-      "text": "石磨鎮的麵包師傅會在麵糰上壓一枝麥穗。烤好了，麥穗也變成金色。",
+      "text": "石磨鎮的麵包師傅會在麵糰上壓一枝麥穗。爐火一旺，麥穗也變成金色。",
       "art": "items/item-mill-loaf.webp",
       "effect": {
         "hunger": 30,
@@ -29,7 +29,7 @@
       "name": "山泉梨",
       "kind": "food",
       "price": 10,
-      "text": "銀脊山腳有口泉水。摘梨的人把梨泡在泉裡，帶下山時還是涼的。",
+      "text": "摘梨的人把梨浸在銀脊山的泉水裡。揹下山時，梨還是涼的。",
       "art": "items/item-ridge-pear.webp",
       "effect": {
         "hunger": 24,
@@ -41,7 +41,7 @@
       "name": "鹽烤銀魚",
       "kind": "food",
       "price": 14,
-      "text": "三燈港的漁船一靠岸，芬恩就把第一串魚留給等在碼頭的小龍。",
+      "text": "三燈港的老規矩：漁船一靠岸就生火烤魚，第一串留給在碼頭等船的人。",
       "art": "items/item-harbor-fish.webp",
       "effect": {
         "hunger": 48,
@@ -53,7 +53,7 @@
       "name": "林間巢蜜",
       "kind": "food",
       "price": 18,
-      "text": "低語林的養蜂人只取半片蜂巢，另一半留給蜜蜂過冬。",
+      "text": "低語林的養蜂人只取半片蜂巢，另一半留給蜜蜂過冬。這是他們和蜂后的約定。",
       "art": "items/item-grove-honey.webp",
       "effect": {
         "hunger": 16,
@@ -62,10 +62,10 @@
     },
     {
       "id": "star-tart",
-      "name": "星莓小塔",
+      "name": "星莓蜜餡餅",
       "kind": "food",
       "price": 24,
-      "text": "長明城的孩子會把塔上的星星留到最後一口，吃之前先許個願。",
+      "text": "長明城的孩子會把餡餅上的星星留到最後一口，吃之前先許個願。",
       "art": "items/item-star-tart.webp",
       "effect": {
         "hunger": 28,
@@ -74,10 +74,10 @@
     },
     {
       "id": "wheat-nest",
-      "name": "麥穗軟窩",
+      "name": "麥稈軟窩",
       "kind": "decor",
       "price": 60,
-      "text": "石磨鎮收過麥子，家家戶戶都挑出最軟的麥稈，編成一圈小窩。",
+      "text": "石磨鎮收過麥子，家家戶戶挑出最軟的麥稈，圍著爐火編成一圈小窩。",
       "art": "items/item-wheat-nest.webp"
     },
     {
@@ -85,7 +85,7 @@
       "name": "掌心水車",
       "kind": "decor",
       "price": 100,
-      "text": "石磨鎮的木匠把磨坊縮小了。往上頭倒一小杯水，輪子就轉了。",
+      "text": "石磨鎮的木匠把磨坊刻成巴掌大。往上頭倒一小杯水，輪子就轉了。",
       "art": "items/item-mill-wheel.webp"
     },
     {
@@ -93,7 +93,7 @@
       "name": "長明提燈",
       "kind": "decor",
       "price": 140,
-      "text": "長明塔換下的舊燈罩，洗去煙灰，剛好能裝下一盞床頭燈。",
+      "text": "長明塔換下來的舊燈罩。洗去多年的煙灰，剛好裝得下一支蠟燭。",
       "art": "items/item-tower-lamp.webp"
     },
     {
@@ -101,15 +101,15 @@
       "name": "銀脊小松",
       "kind": "decor",
       "price": 80,
-      "text": "銀脊山的松果落進空花盆。過了一年，盆裡長出一座小山。",
+      "text": "一顆松果從銀脊山滾下來，掉進空陶盆。過了一年，盆裡長出一座小山。",
       "art": "items/item-ridge-pine.webp"
     },
     {
       "id": "wind-chime",
-      "name": "聽風鈴",
+      "name": "哨塔風鈴",
       "kind": "decor",
       "price": 180,
-      "text": "風鈴哨塔的人用藍玻璃做鈴。幼龍一搖尾巴，龍巢裡就有了風聲。",
+      "text": "風鈴哨塔的守衛用藍玻璃做鈴。幼龍一搖尾巴，龍巢裡就有了高原的風聲。",
       "art": "items/item-wind-chime.webp"
     },
     {
@@ -122,28 +122,28 @@
     },
     {
       "id": "proof-slip",
-      "name": "校對籤",
+      "name": "抄寫士木籤",
       "kind": "tool",
       "price": 15,
-      "text": "夾在書裡的細木籤。把不對的那一行輕輕劃掉。",
+      "text": "修院學舍的抄寫士用舊書板削成，夾在書裡，專門用來指出寫錯的那一行。",
       "use": "hint",
       "art": "items/item-proof-slip.webp"
     },
     {
       "id": "soup-jar",
-      "name": "熱湯罐",
+      "name": "旅店熱湯罐",
       "kind": "tool",
       "price": 12,
-      "text": "粗陶罐，外面裹著舊毛巾。走半天路，打開還是燙的。",
+      "text": "岔路旅店的粗陶罐，外面裹著羊毛氈。走了半天的路，打開還冒著白煙。",
       "use": "heal",
       "art": "items/item-soup-jar.webp"
     },
     {
       "id": "homing-stone",
-      "name": "歸途石",
+      "name": "歸途符石",
       "kind": "tool",
       "price": 20,
-      "text": "長明塔台階磨下來的小石子。握緊它，就會想起回家的路。",
+      "text": "長明塔石階上磨落的小石子，刻著一枚「歸」的符文。握緊它，就會想起回家的路。",
       "use": "home",
       "art": "items/item-homing-stone.webp"
     }

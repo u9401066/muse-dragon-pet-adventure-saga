@@ -20,11 +20,11 @@
       "prompt": "芬恩要你做什麼？",
       "choices": [
         "打開窗戶",
-        "穿上外套",
-        "買一杯水"
+        "穿上外衣",
+        "打一桶水"
       ],
       "answer": 1,
-      "explanation": "Put on 是「穿上」，coat 是「外套」。"
+      "explanation": "Put on 是「穿上」，coat 是「外衣」。"
     },
     {
       "id": "haggle-low-03",
@@ -34,7 +34,7 @@
       "choices": [
         "在椅子下面",
         "在桌子上",
-        "在箱子裡"
+        "在木箱裡"
       ],
       "answer": 1,
       "explanation": "on the table 是「在桌子上」。"
@@ -43,10 +43,10 @@
       "id": "haggle-low-04",
       "band": "low",
       "says": "I am hungry. Do you have any bread?",
-      "prompt": "芬恩想要什麼？",
+      "prompt": "芬恩想跟你要什麼？",
       "choices": [
         "麵包",
-        "雨傘",
+        "蠟燭",
         "地圖"
       ],
       "answer": 0,
@@ -95,14 +95,14 @@
       "id": "haggle-low-08",
       "band": "low",
       "says": "Can you open the box for me?",
-      "prompt": "芬恩想請你做什麼？",
+      "prompt": "芬恩想請你幫什麼忙？",
       "choices": [
-        "把盒子打開",
-        "把盒子搬走",
-        "買下盒子"
+        "打開箱子",
+        "搬走箱子",
+        "買下箱子"
       ],
       "answer": 0,
-      "explanation": "open the box 是「打開盒子」。"
+      "explanation": "open the box 是「打開箱子」。"
     },
     {
       "id": "haggle-high-01",
@@ -125,7 +125,7 @@
       "choices": [
         "在山上",
         "在燈塔",
-        "在市場"
+        "在市集"
       ],
       "answer": 1,
       "explanation": "was at the lighthouse yesterday 是「昨天在燈塔」。"
@@ -133,20 +133,20 @@
     {
       "id": "haggle-high-03",
       "band": "high",
-      "says": "You should buy the soup before you climb. There is no shop up there.",
+      "says": "You should buy the soup before you climb. There is no inn up there.",
       "prompt": "芬恩為什麼建議你先買湯？",
       "choices": [
-        "山上沒有商店",
+        "山上沒有旅店",
         "湯快要賣完了",
         "今天湯比較便宜"
       ],
       "answer": 0,
-      "explanation": "There is no shop up there 是「上面沒有商店」。"
+      "explanation": "There is no inn up there 是「上面沒有旅店」，所以買不到熱湯。"
     },
     {
       "id": "haggle-high-04",
       "band": "high",
-      "says": "If it rains, I will close early.",
+      "says": "If it rains, I will close my stall early.",
       "prompt": "什麼情況下芬恩會提早收攤？",
       "choices": [
         "客人太少的時候",
@@ -154,13 +154,13 @@
         "天黑的時候"
       ],
       "answer": 1,
-      "explanation": "If it rains 是「如果下雨」。"
+      "explanation": "If it rains 是「如果下雨」，close my stall 是「收攤」。"
     },
     {
       "id": "haggle-high-05",
       "band": "high",
-      "says": "The blue lamp is the cheapest, and the green one is the oldest.",
-      "prompt": "最舊的是哪一盞燈？",
+      "says": "The blue lantern is the cheapest, and the green one is the oldest.",
+      "prompt": "最舊的是哪一盞提燈？",
       "choices": [
         "藍色的",
         "綠色的",
@@ -186,7 +186,7 @@
       "id": "haggle-high-07",
       "band": "high",
       "says": "Three jars cost twenty-seven coins, so one jar costs nine.",
-      "prompt": "一罐多少錢？",
+      "prompt": "一罐要多少錢？",
       "choices": [
         "三枚金幣",
         "九枚金幣",
