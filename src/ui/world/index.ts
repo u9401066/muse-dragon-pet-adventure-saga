@@ -2,7 +2,7 @@
 import Phaser from 'phaser';
 import { BattleScene, type BattleInit } from './BattleScene.ts';
 import { dataUri, FIGURES, FOE_ART, loadImage } from './figures.ts';
-import { FOES, portraitOf, SCENES } from '../art.ts';
+import { ACTOR_ART, FOES, SCENES } from '../art.ts';
 import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
 import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
 
@@ -46,8 +46,9 @@ export class World {
   async battle(data: Rest<BattleInit>): Promise<void> {
     // 大圖到開戰時才載入，不拖慢開場
     const id = data.foe.id, want: [string, string | undefined][] = [
-      ['art-sylvie', portraitOf('sylvie', 'determined')], ['art-dragon', portraitOf('dragon')], [`scene-${data.scene}`, SCENES[data.scene]],
-      [`art-${id}-blank`, FOES[id]?.blank], [`art-${id}-restored`, FOES[id]?.restored],
+      [`scene-${data.scene}`, SCENES[data.scene]],
+      ...Object.entries(ACTOR_ART).flatMap(([who, a]) => Object.entries(a.poses).map(([pose, url]): [string, string] => [`actor-${who}-${pose}`, url])),
+      ...Object.entries(FOES[id] ?? {}).map(([pose, url]): [string, string] => [`art-${id}-${pose}`, url]),
     ];
     await Promise.all(want.map(async ([key, url]) => {
       if (!url || this.game.textures.exists(key)) return;

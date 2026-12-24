@@ -72,6 +72,8 @@
 | 6 | `battle/actors/dragon-breath.webp` | 面向右，前傾張口、翅膀張開（火焰由程式畫） |
 | 7 | `battle/actors/dragon-hurt.webp` | 面向右，縮起脖子、耳朵後貼 |
 
+`main` 裡已有的 `sylvie-idle.webp`、`dragon-idle.webp` 是從設定稿裁出的暫用圖，解析度較低、希爾薇也還沒拔劍，請用同檔名覆蓋。畫布與腳底位置可以直接對照這兩張。
+
 希爾薇 prompt（接在共同 prompt 後）：
 
 > full body from head to boots, three-quarter side view facing right, silver-haired knight in engraved silver armor over navy dress, crimson cloak with gold embroidery, red ribbon and gold flower ornament, longsword drawn, feet planted on an invisible ground line, no shadow, no motion effects

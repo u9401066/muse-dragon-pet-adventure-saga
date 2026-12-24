@@ -67,7 +67,7 @@ export function App() {
   useEffect(() => { if (world && where === 'zone') world.zoneScene.point(goal?.object ?? null); }, [world, where, beat]);
 
   const fight = (f: Fight) => {
-    void world!.battle({ foe: foeById(f.foe), scene: zone.id, height: Math.round(stage.current!.clientHeight * 0.42) })
+    void world!.battle({ foe: foeById(f.foe), scene: zone.id, height: Math.round(stage.current!.clientHeight * 0.45) })
       .then(() => setOverlay({ kind: 'battle', fight: f }));
   };
   const endFight = (f: Fight, won: boolean) => {

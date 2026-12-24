@@ -1,59 +1,98 @@
-/** 校銘（戰鬥）回合狀態：純函式，畫面只負責演出。限時見 foe.ts，傷害公式見 battle.ts */
-import type { Question } from '../content/schema.ts';
+/** 校銘（戰鬥）回合規則：純函式，畫面只負責演出。設計見 docs/battle.md，傷害公式見 battle.ts */
+import type { Foe, Question } from '../content/schema.ts';
 import { adjustDifficulty, breathDamage, comboDamage, slashDamage, type Difficulty } from './battle.ts';
 
 export const PLAYER_HP = 100;
+export const MAX_STARS = 5;
+/** 技能需要的星星 */
+export const COST = { guard: 2, breath: 3, combo: 5 } as const;
+export type Skill = keyof typeof COST;
+export type Intent = 'attack' | 'charge' | 'heavy';
+type Rules = Pick<Foe, 'power' | 'period'>;
 
 export interface Duel {
   foeHp: number;
   hp: number;
+  /** 第幾回合，從 0 起算；決定對手預告 */
+  turn: number;
+  /** 對手本回合已因逾時行動過 */
+  acted: boolean;
+  shield: boolean;
+  stars: number;
   streak: number;
   wrongStreak: number;
-  /** 龍息能量 0–100 */
-  energy: number;
   difficulty: Difficulty;
   answered: number;
   correct: number;
 }
 
 export const newDuel = (foeHp: number): Duel => ({
-  foeHp, hp: PLAYER_HP, streak: 0, wrongStreak: 0, energy: 0, difficulty: 1, answered: 0, correct: 0,
+  foeHp, hp: PLAYER_HP, turn: 0, acted: false, shield: false, stars: 0, streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
 });
 
-/** 答對：希爾薇出劍並累積龍息；答錯：對手行動 */
-export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>, foePower: number, speed: number): { next: Duel; damage: number } {
-  const answered = d.answered + 1;
-  if (!right) {
-    const wrongStreak = d.wrongStreak + 1;
-    const difficulty = adjustDifficulty(d.difficulty, 0, wrongStreak);
-    return {
-      damage: foePower,
-      next: { ...d, answered, streak: 0, wrongStreak: difficulty === d.difficulty ? wrongStreak : 0, difficulty, hp: Math.max(0, d.hp - foePower) },
-    };
-  }
-  const damage = slashDamage({ difficulty: q.difficulty, sylvieLevel: 1, streak: d.streak, speedBonus: speed });
-  const streak = d.streak + 1;
-  return {
-    damage,
-    next: {
-      ...d, answered, correct: d.correct + 1, streak, wrongStreak: 0,
-      energy: Math.min(100, d.energy + 20 + q.difficulty * 5),
-      difficulty: streak % 3 === 0 ? adjustDifficulty(d.difficulty, streak, 0) : d.difficulty,
-      foeHp: Math.max(0, d.foeHp - damage),
-    },
-  };
+/** 對手預告：普通攻擊……蓄力、大招，依 period 循環 */
+export function intentOf(turn: number, period: number): Intent {
+  const step = turn % period;
+  return step === period - 1 ? 'heavy' : step === period - 2 ? 'charge' : 'attack';
 }
 
-/** 逾時：對手先行動一次，不算答錯、不影響連對 */
-export const timeout = (d: Duel, foePower: number): Duel => ({ ...d, hp: Math.max(0, d.hp - Math.ceil(foePower / 2)) });
+/** 對手行動；護盾抵擋一次。蓄力回合不攻擊，也不消耗護盾 */
+function foeActs(d: Duel, foe: Rules): { next: Duel; taken: number; blocked: boolean } {
+  const intent = intentOf(d.turn, foe.period);
+  if (intent === 'charge' || d.acted) return { next: d, taken: 0, blocked: false };
+  if (d.shield) return { next: { ...d, shield: false, acted: true }, taken: 0, blocked: true };
+  const taken = Math.min(d.hp, intent === 'heavy' ? Math.ceil(foe.power * 1.5) : foe.power);
+  return { next: { ...d, hp: d.hp - taken, acted: true }, taken, blocked: false };
+}
 
-/** 龍息：能量滿才能用；連對 5 題以上時與希爾薇連攜 */
-export function breath(d: Duel): { next: Duel; damage: number; combo: boolean } {
-  if (d.energy < 100) return { next: d, damage: 0, combo: false };
-  const fire = breathDamage({ stage: 'hatchling', mastery: 0, hunger: 100 });
-  const combo = d.streak >= 5;
-  const damage = combo ? comboDamage(slashDamage({ difficulty: d.difficulty, sylvieLevel: 1, streak: d.streak }), fire) : fire;
-  return { damage, combo, next: { ...d, energy: 0, foeHp: Math.max(0, d.foeHp - damage) } };
+export interface Outcome { next: Duel; dealt: number; taken: number; blocked: boolean }
+
+/** 作答結束一回合：答對出劍；答錯或遇上大招時對手行動 */
+export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>, foe: Rules, speed: number): Outcome {
+  const intent = intentOf(d.turn, foe.period);
+  const answered = d.answered + 1;
+  let dealt = 0;
+  let mid: Duel;
+  if (right) {
+    const streak = d.streak + 1;
+    dealt = Math.min(d.foeHp, slashDamage({ difficulty: q.difficulty, sylvieLevel: 1, streak: d.streak, speedBonus: speed }));
+    mid = {
+      ...d, answered, correct: d.correct + 1, streak, wrongStreak: 0, foeHp: d.foeHp - dealt,
+      stars: Math.min(MAX_STARS, d.stars + (streak >= 3 ? 2 : 1)),
+      difficulty: streak % 3 === 0 ? adjustDifficulty(d.difficulty, streak, 0) : d.difficulty,
+    };
+  } else {
+    const wrongStreak = d.wrongStreak + 1, difficulty = adjustDifficulty(d.difficulty, 0, wrongStreak);
+    mid = { ...d, answered, streak: 0, wrongStreak: difficulty === d.difficulty ? wrongStreak : 0, difficulty, stars: Math.max(0, d.stars - 1) };
+  }
+  const hit = mid.foeHp > 0 && (!right || intent === 'heavy') ? foeActs(mid, foe) : { next: mid, taken: 0, blocked: false };
+  return { dealt, taken: hit.taken, blocked: hit.blocked, next: { ...hit.next, turn: d.turn + 1, acted: false } };
+}
+
+/** 逾時：對手照預告先行動一次，不算答錯、不影響連對與星星 */
+export function timeout(d: Duel, foe: Rules): Outcome {
+  return { dealt: 0, ...foeActs(d, foe) };
+}
+
+export const canUse = (d: Duel, skill: Skill): boolean => d.foeHp > 0 && d.hp > 0 && d.stars >= COST[skill] && !(skill === 'guard' && d.shield);
+
+/** 放技能：不佔回合、不必作答。熟練度以本場答對率代入 */
+export function cast(d: Duel, skill: Skill): { next: Duel; dealt: number } {
+  if (!canUse(d, skill)) return { next: d, dealt: 0 };
+  const paid = { ...d, stars: d.stars - COST[skill] };
+  if (skill === 'guard') return { next: { ...paid, shield: true }, dealt: 0 };
+  const mastery = d.answered ? Math.round((d.correct / d.answered) * 100) : 0;
+  const fire = breathDamage({ stage: 'hatchling', mastery, hunger: 100 });
+  const power = skill === 'breath' ? fire : comboDamage(slashDamage({ difficulty: d.difficulty, sylvieLevel: 1, streak: d.streak }), fire);
+  const dealt = Math.min(d.foeHp, power);
+  return { next: { ...paid, foeHp: d.foeHp - dealt }, dealt };
+}
+
+/** 銘文就是血條：每三字留一字，其餘依命中比例由左至右補回，全部補完才算校正 */
+export function inscriptionOf(text: string, foeHp: number, max: number): { char: string; known: boolean }[] {
+  const chars = [...text], missing = chars.flatMap((_, i) => (i % 3 === 0 ? [] : [i]));
+  const back = new Set(missing.slice(0, Math.floor((1 - foeHp / max) * missing.length)));
+  return chars.map((char, i) => ({ char, known: i % 3 === 0 || back.has(i) }));
 }
 
 /** 依目前難度抽一題沒出過的；該難度用完就往鄰近難度找，全部用完才重來 */

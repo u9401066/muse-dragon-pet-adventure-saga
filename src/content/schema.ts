@@ -266,6 +266,14 @@ export const foeFileSchema = z.object({
       level: gradeSchema,
       hp: z.number().int().positive(),
       power: z.number().int().positive(),
+      /** 身高（公尺），等身戰鬥依此縮放；lift 為離地高度 */
+      height: z.number().positive(),
+      lift: z.number().nonnegative(),
+      /** 牠身上的銘文，命中後逐字補回 */
+      inscription: z.string().min(4).max(10),
+      /** 每幾回合放一次大招（前一回合蓄力） */
+      period: z.number().int().min(3),
+      moves: z.object({ attack: z.string().min(1), charge: z.string().min(1), heavy: z.string().min(1) }),
       intro: z.string().min(1),
       restored: z.string().min(1),
     }),

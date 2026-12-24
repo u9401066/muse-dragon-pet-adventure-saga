@@ -63,7 +63,7 @@ export function critRate(mood: number, mastery: number): number {
 
 export const CRIT_MULTIPLIER = 1.8;
 
-/** 連攜門檻：連對 max(3, 5 − floor(bond/25)) 且火花能量滿 */
+/** 親密度降低合擊門檻的舊公式；現行戰鬥改用星星（docs/battle.md），此式保留待試玩後決定 */
 export function comboStreakNeeded(bond: number): number {
   return Math.max(3, 5 - Math.floor(Math.max(0, bond) / 25));
 }
