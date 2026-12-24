@@ -26,19 +26,34 @@ const poses: Record<string,string> = {
   blank:'失名', charge:'蓄力', restored:'復名', neutral:'平常', gentle:'溫和', sad:'難過', smile:'微笑', surprised:'吃驚',
   excited:'興奮', hungry:'肚子餓', moved:'感動', determined:'決心', weary:'疲倦', exposed:'被問倒',
 };
+// 地圖各類會重複使用相同代號，名稱分開查，例如城鎮與戰場都有 millstone。
+const mapNames = new Map<string, string>();
+for (const row of read('docs/map-art-list.md').split('## C.')[0]!.split('\n')) {
+  const [, keys, spec, desc, scene] = row.split('|').map(s => s.trim());
+  if (!keys?.startsWith('`') || !spec || !desc) continue;
+  const ids = [...keys.matchAll(/`([\w-]+)`/g)].map(match => match[1]!);
+  const title = (/^\d/.test(spec) ? scene || desc : spec).split(/[：，。（]/)[0]!.replaceAll('**', '');
+  for (const id of ids) mapNames.set(id, title + (ids.length > 1 ? ' · ' + id.split('-').at(-1) : ''));
+}
+for (const [id, title] of Object.entries({
+  'boat-side':'渡船 · 側面', 'boat-front':'渡船 · 正面', 'boat-back':'渡船 · 背面',
+  'gull-1':'海鷗 · 展翅', 'gull-2':'海鷗 · 下拍', 'crow-1':'烏鴉 · 展翅', 'crow-2':'烏鴉 · 下拍',
+})) mapNames.set(id, title);
 const pictures = [];
 for (const [dir,section] of [['scenes','插圖'],['battle','場景'],['ref','人物'],['portraits','立繪'],['battle/masters','塔主'],
-  ['battle/looks','龍'],['battle/actors','戰鬥'],['foes','失名者'],['items','物品'],['maps/stamps','圖章']] as const) {
+  ['battle/looks','龍'],['battle/actors','戰鬥'],['foes','失名者'],['items','物品'],['maps/stamps','圖章'],
+  ['icons','圖示'],['maps/life','地圖動態'],['map','立牌']] as const) {
   const path = join('assets',dir);
   if (!existsSync(path)) continue;
   for (const name of readdirSync(path).sort()) {
-    if (!name.endsWith('.webp') || (dir === 'ref' && !name.startsWith('npc-'))) continue;
+    if (!name.endsWith('.webp') || ((dir === 'ref' || dir === 'map') && !name.startsWith('npc-'))) continue;
     const id = name.slice(0,-5).replace(/^(npc|item)-/, '');
     const suffix = id.split('-').at(-1)!;
-    const pose = poses[suffix];
+    const pose = dir === 'map' ? ({ back: '背面', side: '側面' } as Record<string,string>)[suffix] : poses[suffix];
     const key = pose ? id.slice(0,-suffix.length-1) : id;
     const item = dir === 'items' ? items.get(id) : undefined;
-    const title = item?.name ?? (names.get(key) ?? key) + (pose ? ' · ' + pose : '');
+    const mapName = dir === 'icons' || dir.startsWith('maps/') ? mapNames.get(id) : undefined;
+    const title = item?.name ?? mapName ?? (names.get(key) ?? key) + (pose ? ' · ' + pose : dir === 'map' ? ' · 正面' : '');
     const category = item?.kind === 'gear' ? '裝備' : section;
     pictures.push({ category, title, text:item?.text, name, image:readFileSync(join(path,name)).toString('base64') });
   }
