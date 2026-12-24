@@ -117,8 +117,8 @@ export function tickDragon(needs: DragonNeeds, hours: number, rng: () => number 
 /** 互動效果（SPEC §2.1）；結算與封頂在 server action，這裡只算數值。 */
 export const INTERACTIONS = {
   feed: { hunger: 35, mood: 5, bond: 1 },
-  play: { mood: 12, energy: -8, bond: 2 },
-  train: { energy: -10, mood: 3, bond: 1 },
+  play: { mood: 12, energy: -10, bond: 2 },
+  train: { energy: -15, mood: 3, bond: 1 },
   pet: { mood: 4, bond: 1 },
 } as const satisfies Record<string, Partial<Record<NeedKey, number>>>;
 

@@ -39,6 +39,8 @@ export type RoomSlug =
   | 'long-chao' // 龍巢
   | 'mou-xian-di-tu'; // 冒險地圖
 
+export const ROOMS: readonly RoomSlug[] = ['zong-he-kong-jian', 'cheng-bao-shu-fang', 'yi-shi-ting', 'zhuang-bei-jian', 'mo-fa-ta', 'ai-kou', 'jiao-yi-ting', 'long-chao', 'mou-xian-di-tu'];
+
 export type DragonStage =
   | 'egg'
   | 'hatchling'
@@ -88,6 +90,8 @@ export interface SaveData {
     xp: number;
     location: RoomSlug;
     locationSince: string; // ISO8601 +08:00
+    /** 已領過「找到牠」獎勵的那一次停留（等於當時的 locationSince） */
+    foundSince: string | null;
     sleeping: boolean;
     lastTick: string;
     lastAction: string; // 最近行為台詞
@@ -118,7 +122,7 @@ export interface SaveData {
   visitorLog: { nickname: string; action: string; at: string }[];
   workXpLog: { date: string; source: string; xp: number }[];
   /** 每日封頂計數（Asia/Taipei 日期界） */
-  daily: { date: string; careXp: number; petBond: number; practiced: string[] };
+  daily: { date: string; careXp: number; careBond: number; workXp: number; found: number; practiced: string[] };
   settings: {
     sound: boolean;
     reducedMotion: boolean;
@@ -133,7 +137,8 @@ export interface SaveData {
     };
   };
   /** 對應 DB saves 列，寫入帶 baseRev 裁決（SPEC §2.17） */
-  sync: { rev: number; updatedAt: string; deviceId: string };
+  /** batches：最近結算過的動作批號，重送時用來避免重複給獎勵 */
+  sync: { rev: number; updatedAt: string; deviceId: string; batches: string[] };
 }
 
 /** 新手存檔預設值（dev-saves/newbie.json 與此對齊） */
@@ -153,6 +158,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
       xp: 0,
       location: 'long-chao',
       locationSince: now,
+      foundSince: null,
       sleeping: false,
       lastTick: now,
       lastAction: '剛醒來，眨了眨眼',
@@ -176,8 +182,8 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
     inventory: [{ item: 'star-berry', count: 3 }],
     visitorLog: [],
     workXpLog: [],
-    daily: { date: '', careXp: 0, petBond: 0, practiced: [] },
+    daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [] },
     settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard' },
-    sync: { rev: 0, updatedAt: now, deviceId: 'dev' },
+    sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [] },
   };
 }

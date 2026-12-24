@@ -19,6 +19,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
     xp: count,
     location: z.enum(['zong-he-kong-jian', 'cheng-bao-shu-fang', 'yi-shi-ting', 'zhuang-bei-jian', 'mo-fa-ta', 'ai-kou', 'jiao-yi-ting', 'long-chao', 'mou-xian-di-tu']),
     locationSince: z.string(),
+    foundSince: z.string().nullable(),
     sleeping: z.boolean(),
     lastTick: z.string().refine((s) => !Number.isNaN(Date.parse(s)), '時間格式錯誤'),
     lastAction: z.string(),
@@ -42,12 +43,12 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
   inventory: z.array(z.object({ item: z.string(), count })),
   visitorLog: z.array(z.object({ nickname: z.string(), action: z.string(), at: z.string() })),
   workXpLog: z.array(z.object({ date: z.string(), source: z.string(), xp: z.number() })),
-  daily: z.object({ date: z.string(), careXp: count, petBond: count, practiced: z.array(z.string()) }),
+  daily: z.object({ date: z.string(), careXp: count, careBond: count, workXp: count, found: count, practiced: z.array(z.string()) }),
   settings: z.object({
     sound: z.boolean(), reducedMotion: z.boolean(), zhuyin: z.boolean(), time: z.enum(['standard', 'relaxed', 'off']),
     visitor: z.object({ sparkDailyCap: count, sparkPerVisitorCap: count, leaderboardPublic: z.boolean(), allowGuestSave: z.boolean() }).optional(),
   }),
-  sync: z.object({ rev: count, updatedAt: z.string(), deviceId: z.string() }),
+  sync: z.object({ rev: count, updatedAt: z.string(), deviceId: z.string(), batches: z.array(z.string()) }),
 }) as unknown as z.ZodType<SaveData, z.ZodTypeDef, unknown>;
 
 type Loose = Record<string, unknown>;
@@ -58,6 +59,8 @@ function toV2(old: Loose): Loose {
   const base = defaultSave();
   return {
     ...old, version: 2, daily: base.daily,
+    dragon: { ...obj(old.dragon), foundSince: null },
+    sync: { ...obj(old.sync), batches: [] },
     player: { ...obj(old.player), mapPos: null },
     settings: { ...obj(old.settings), time: 'standard' },
     progress: { ...obj(old.progress), seen: {}, story: {}, flags: [], restored: [], surveyed: [], walked: [] },

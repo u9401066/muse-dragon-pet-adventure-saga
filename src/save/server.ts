@@ -1,0 +1,81 @@
+/**
+ * 伺服器端結算：給 Muse space 的 server action 使用（docs/muse-tasks.md）。
+ * 全是純函式，不碰資料庫；讀出一列 → 呼叫 → 寫回同一列，三步要在同一個交易裡。
+ */
+import { z } from 'zod';
+import type { WorkEvent } from '../engine/mastery.ts';
+import { reflex } from '../engine/dragon.ts';
+import { apply, SERVER_ONLY, type Content, type GameAction, type Refusal } from './actions.ts';
+import { parseSave } from './schema.ts';
+import { defaultSave, ROOMS, type RoomSlug, type SaveData } from './types.ts';
+
+const text = z.string().min(1).max(80), point = z.tuple([z.number().finite(), z.number().finite()]);
+const bare = <T extends string>(type: T) => z.object({ type: z.literal(type) });
+/** 前端可以送的動作；roam、work 不在這裡，送來會整批退回 */
+const actionSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('answer'), id: text, choice: z.number().int().min(0).max(9) }),
+  z.object({ type: z.literal('win'), foe: text }),
+  z.object({ type: z.literal('survey'), place: text }),
+  z.object({ type: z.literal('story'), chapter: text, beat: z.number().int().min(0).max(99), at: text.nullable() }),
+  z.object({ type: z.literal('flag'), flag: text }),
+  z.object({ type: z.literal('ending'), chapter: text, ending: text }),
+  z.object({ type: z.literal('move'), zone: text, at: point, walked: z.array(point).max(4000).optional() }),
+  z.object({ type: z.literal('found'), room: z.enum(ROOMS as [RoomSlug, ...RoomSlug[]]) }),
+  z.object({ type: z.literal('time'), mode: z.enum(['standard', 'relaxed', 'off']) }),
+  bare('feed'), bare('pet'), bare('play'), bare('train'), bare('sleep'), bare('wake'), bare('evolve'), bare('tick'),
+]);
+/** id 每批唯一：網路逾時後重送同一批，不會重複給獎勵。fresh：這個位置還沒有存檔時用來開新檔 */
+export const batchSchema = z.object({
+  id: text, actions: z.array(actionSchema).max(200),
+  fresh: z.object({ name: z.string().min(1).max(12), grade: z.number().int().min(2).max(7) }).optional(),
+});
+export interface Batch { id: string; actions: GameAction[]; fresh?: { name: string; grade: SaveData['player']['grade'] } | undefined }
+
+const KEEP = 20;
+const bump = (save: SaveData, now: Date, batches = save.sync.batches): SaveData =>
+  ({ ...save, sync: { ...save.sync, rev: save.sync.rev + 1, updatedAt: now.toISOString(), batches } });
+
+/** 結算前端送來的一批動作。raw 為資料庫裡的存檔（沒有就給 null）；格式不對會丟出錯誤，資料庫不要寫入 */
+export function settleBatch(raw: unknown, input: unknown, now: Date, content: Content): { save: SaveData; refused: (Refusal | null)[] } {
+  const batch = batchSchema.parse(input) as Batch;
+  if (!raw && !batch.fresh) throw new Error('找不到這本存檔');
+  let save = raw ? parseSave(raw) : defaultSave(batch.fresh!.name, batch.fresh!.grade, now);
+  if (save.sync.batches.includes(batch.id)) return { save, refused: [] };
+  const refused = batch.actions.map((a) => {
+    if (SERVER_ONLY.includes(a.type)) throw new Error(`前端不能送出 ${a.type}`);
+    const r = apply(save, a, now, content);
+    save = r.save;
+    return r.refused;
+  });
+  return { save: bump(save, now, [...save.sync.batches, batch.id].slice(-KEEP)), refused };
+}
+
+/** 每 30 分鐘排程：結算需求、決定牠去哪個房間（SPEC §2.3） */
+export function roamTick(raw: unknown, now: Date, content: Content, rng: () => number = Math.random): SaveData {
+  const save = apply(parseSave(raw), { type: 'tick' }, now, content).save, { needs, location, locationSince, sleeping } = save.dragon;
+  if (sleeping) return bump(save, now);
+  const stayed = now.getTime() - Date.parse(locationSince) >= 85 * 60_000; // 約三次排程
+  let room = location;
+  if (stayed || rng() < 0.6) {
+    const want: RoomSlug | null = needs.hunger < 35 ? 'jiao-yi-ting' : needs.energy < 35 ? 'cheng-bao-shu-fang' : needs.mood < 35 ? 'long-chao' : null;
+    const others = ROOMS.filter((r) => r !== location);
+    room = want && want !== location ? want : others[Math.min(others.length - 1, Math.floor(rng() * others.length))]!;
+  }
+  return bump(apply(save, { type: 'roam', room, line: reflex(needs, rng).line }, now, content).save, now);
+}
+
+/** 工作經驗：source 用功能名稱（例如「議事廳」），不要寫入信件或行程內容 */
+export const workTick = (raw: unknown, source: string, events: WorkEvent[], now: Date, content: Content): SaveData =>
+  bump(apply(parseSave(raw), { type: 'work', source, events }, now, content).save, now);
+
+/** 龍巢原型（space 現有資料）搬進新存檔：只搬名字、需求與互動次數，等級從新規則重新累積 */
+export function adoptPet(save: SaveData, old: unknown): SaveData {
+  const n = z.number().min(0).max(100).catch(70);
+  const pet = z.object({ name: z.string().min(1).max(12).catch(save.dragon.name),    hunger: n, energy: n, mood: n, bond: n, actionCount: z.number().int().min(0).catch(0) }).parse(old);
+  return { ...save, dragon: { ...save.dragon, name: pet.name, actionCount: pet.actionCount, needs: { hunger: pet.hunger, energy: pet.energy, mood: pet.mood, bond: pet.bond } } };
+}
+
+/** 各房間查詢：只回答「在不在這裡」，不透露去向 */
+export const dragonIn = (save: SaveData, room: RoomSlug) => save.dragon.location === room
+  ? { here: true as const, stage: save.dragon.stage, name: save.dragon.name, line: save.dragon.lastAction, sleeping: save.dragon.sleeping, reward: save.dragon.foundSince !== save.dragon.locationSince }
+  : { here: false as const };

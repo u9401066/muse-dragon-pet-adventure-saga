@@ -22,7 +22,8 @@
     "sleeping": false,
     "lastTick": "2026-12-24T21:00:00+08:00",
     "lastAction": "剛醒來，眨了眨眼",
-    "actionCount": 0
+    "actionCount": 0,
+    "foundSince": null
   },
   "sylvie": {
     "knightXp": 0,
@@ -116,12 +117,15 @@
   "sync": {
     "rev": 3,
     "updatedAt": "2026-12-24T21:00:00+08:00",
-    "deviceId": "guest-dev"
+    "deviceId": "guest-dev",
+    "batches": []
   },
   "daily": {
     "date": "",
     "careXp": 0,
-    "petBond": 0,
+    "careBond": 0,
+    "workXp": 0,
+    "found": 0,
     "practiced": []
   }
 }

@@ -41,7 +41,8 @@ const objectOf = (foe: string) => zone.objects.find((o) => o.foe === foe)?.id;
 const degree = (v: number) => { const m = Math.round(Math.abs(v) * 60); return `${Math.floor(m / 60)}°${String(m % 60).padStart(2, '0')}′`; };
 const gainText = (g: Gains) => [g.xp && `經驗 +${g.xp}`, g.berries && `星莓 +${g.berries}`, g.coins && `金幣 +${g.coins}`, g.level && `升到 ${g.level} 級`].filter(Boolean).join('　');
 
-export function App() {
+/** backend：由外層提供存檔位置（Muse space）；沒有就自動選帳號或瀏覽器 */
+export function App({ backend: given }: { backend?: Backend }) {
   const stage = useRef<HTMLDivElement>(null);
   const [world, setWorld] = useState<World | null>(null);
   const [failed, setFailed] = useState(false);
@@ -65,7 +66,7 @@ export function App() {
   useEffect(() => {
     let alive = true;
     World.boot(stage.current!).then((w) => { if (alive) setWorld(w); }, (e: unknown) => { console.error('世界啟動失敗', e); setFailed(true); });
-    void openBackend().then((b) => { if (alive) setBackend(b); });
+    if (given) setBackend(given); else void openBackend().then((b) => { if (alive) setBackend(b); });
     const off = [on('near', setNear), on('place', setPlace), on('fps', (f) => setFps(Math.round(f))),
       on('travel', (t) => {
         setTravel(t); at.current = t.at;

@@ -73,9 +73,9 @@
   |---|---|---|
   | Claude | 維護 `main`、劇情與文字、題庫、地圖、養成、存檔、商店規則與畫面 | 下列以外的全部 |
   | Codex | 美術、**戰鬥（程式＋演出＋平衡）**、**商品（內容＋圖）** | `assets/**`；`src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/battle-art.ts`、`src/ui/world/BattleScene.ts`、`src/content/foes.json`、`tests/duel.smoke.ts`、`docs/battle.md`；`src/content/items.json` |
-  | Muse | 把 `main` 裝進 space，回報實機結果 | 不改 repo 內的程式 |
+  | Muse | **養成接進 space**（資料庫、排程、九個房間、舊資料搬移），把 `main` 裝進 space，回報實機結果；任務單 `docs/muse-tasks.md` | `src/host/**`、`docs/muse-report.md` |
   - 要改到對方的檔案時，先在自己的分支寫明需求，由負責的一方改。
-  - Codex 交到 `agent/codex/*` 分支，由 Claude 檢查後合併；Claude 每次開工與推送前先看這些分支，不重複做。
+  - Codex 交到 `agent/codex/*`、Muse 交到 `agent/muse/*` 分支，由 Claude 檢查後合併；Claude 每次開工與推送前先看這些分支，不重複做。
   - 戰鬥與其他系統的接點見 `docs/battle.md`「接手說明」。
 - **一任務一 branch**：branch 命名 `agent/<工具名>/<任務簡述>`，
   例如 `agent/claude/question-bank-math-g3`、`agent/codex/map-engine`。
@@ -212,7 +212,7 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
 ### Repo → space 搬運（2026-12-24 實測通過）
 
 - 方向固定為 **repo → space**：space 現行程式碼無法匯出，repo 的 `main` 是
-  正式版來源，由 Muse 裝回 space。
+  正式版來源，由 Muse 裝回 space。Muse 新寫的接線程式先推進 `src/host/`，再裝進 space。
 - 圖片等二進位檔必須以**原始位元組**進 repo，不可存成 base64 文字；每個上線
   資產在 `assets/MANIFEST.md` 登記位元組數與 SHA-256，Muse 裝入後核對。
 - 資產放 space 的 `client/src/assets/`，以 `import` 引用；可一次批量複製。

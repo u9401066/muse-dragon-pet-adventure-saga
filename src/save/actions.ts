@@ -5,10 +5,10 @@
  */
 import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';
-import { applyInteraction, decayNeeds } from '../engine/dragon.ts';
+import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } from '../engine/dragon.ts';
 import { levelOf, nextStage } from '../engine/growth.ts';
-import { applyAnswer } from '../engine/mastery.ts';
-import type { DragonStage, SaveData, Subject, TimeMode } from './types.ts';
+import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
+import { ROOMS, type DragonStage, type RoomSlug, type SaveData, type Subject, type TimeMode } from './types.ts';
 
 export type GameAction =
   /** choice 為題庫原始的選項索引 */
@@ -19,9 +19,16 @@ export type GameAction =
   | { type: 'flag'; flag: string }
   | { type: 'ending'; chapter: string; ending: string }
   | { type: 'move'; zone: string; at: [number, number]; walked?: [number, number][] }
-  | { type: 'feed' } | { type: 'pet' } | { type: 'evolve' }
+  | { type: 'feed' } | { type: 'pet' } | { type: 'play' } | { type: 'train' } | { type: 'sleep' } | { type: 'wake' } | { type: 'evolve' }
+  /** 在城堡某個房間找到牠 */
+  | { type: 'found'; room: RoomSlug }
+  /** 以下只能由伺服器排程發出，不接受前端呼叫 */
+  | { type: 'roam'; room: RoomSlug; line: string }
+  | { type: 'work'; source: string; events: WorkEvent[] }
   | { type: 'time'; mode: TimeMode }
   | { type: 'tick' };
+
+export const SERVER_ONLY: readonly GameAction['type'][] = ['roam', 'work'];
 
 /** 結算需要查的內容；查不到就不給獎勵 */
 export interface Content {
@@ -31,11 +38,11 @@ export interface Content {
 }
 
 export interface Gains { xp: number; berries: number; coins: number; level: number | null; stage: DragonStage | null }
-export type Refusal = 'no-berry' | 'full' | 'not-ready' | 'unknown';
+export type Refusal = 'no-berry' | 'full' | 'sleeping' | 'tired' | 'not-tired' | 'not-here' | 'not-ready' | 'unknown';
 export interface Result { save: SaveData; gains: Gains; refused: Refusal | null }
 
 export const BERRY = 'star-berry';
-export const CARE = { feedXp: 5, xpPerDay: 30, petBondPerDay: 5, fullAt: 95 } as const;
+export const CARE = { feedXp: 5, trainXp: 10, xpPerDay: 30, bondPerDay: 5, fullAt: 95, tiredAt: 15, sleepPerHour: 20, wakeAt: 80, foundXp: 15 } as const;
 export const REWARD = { answer: { 1: 5, 2: 10, 3: 20 }, winPerLevel: 10, winBerries: 2, practiceBerries: 1, surveyXp: 10, surveyBerries: 1, endingXp: 150, endingBerries: 5 } as const;
 
 export const taipeiDate = (now: Date): string => new Date(now.getTime() + 8 * 3600_000).toISOString().slice(0, 10);
@@ -45,8 +52,17 @@ export const berries = (save: SaveData): number => save.inventory.find((i) => i.
 export function settle(save: SaveData, now: Date): SaveData {
   const hours = (now.getTime() - Date.parse(save.dragon.lastTick)) / 3600_000;
   if (hours >= 0 && hours < 0.25) return save;
-  const needs = hours > 0 ? decayNeeds(save.dragon.needs, hours) : save.dragon.needs;
-  return { ...save, dragon: { ...save.dragon, needs, lastTick: now.toISOString() } };
+  let { needs, sleeping } = save.dragon;
+  if (hours > 0) {
+    const { energy } = needs, nap = sleeping ? Math.min(hours, Math.max(0, CARE.wakeAt - energy) / CARE.sleepPerHour) : 0;
+    needs = decayNeeds(needs, hours);
+    if (sleeping) {
+      // 睡著時回復精力，睡飽自動醒來，之後才開始消耗
+      needs = clampNeeds({ ...needs, energy: energy + nap * CARE.sleepPerHour - (hours - nap) * DECAY_PER_HOUR.energy }, NEED_FLOOR);
+      sleeping = nap === hours;
+    }
+  }
+  return { ...save, dragon: { ...save.dragon, needs, sleeping, lastTick: now.toISOString() } };
 }
 
 export function apply(before: SaveData, action: GameAction, now: Date, content: Content): Result {
@@ -54,13 +70,25 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
   const { dragon, progress } = save, today = taipeiDate(now);
   const gains: Gains = { xp: 0, berries: 0, coins: 0, level: null, stage: null };
   const refuse = (refused: Refusal): Result => ({ save: before, gains, refused });
-  if (save.daily.date !== today) save.daily = { date: today, careXp: 0, petBond: 0, practiced: [] };
+  if (save.daily.date !== today) save.daily = { date: today, careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [] };
   const add = (list: string[], v: string): boolean => (list.includes(v) ? false : (list.push(v), true));
+
+  /** 照顧：經驗與親密共用每日上限 */
+  const care = (kind: 'pet' | 'play' | 'train', xp: number): void => {
+    const { bond } = dragon.needs, next = applyInteraction(dragon.needs, kind);
+    const up = Math.min(next.bond - bond, CARE.bondPerDay - save.daily.careBond);
+    dragon.needs = { ...next, bond: bond + up };
+    save.daily.careBond += Math.ceil(up);
+    gains.xp = Math.min(xp, CARE.xpPerDay - save.daily.careXp);
+    save.daily.careXp += gains.xp;
+    dragon.actionCount++;
+  };
 
   switch (action.type) {
     case 'answer': {
       const q = content.question(action.id);
       if (!q) return refuse('unknown');
+      dragon.sleeping = false; // 要出門就會醒來
       const right = action.choice === q.answer, times = progress.seen[action.id] ?? 0, missed = progress.wrongBook.indexOf(action.id);
       progress.subjects[q.subject] = applyAnswer(progress.subjects[q.subject], right, q.difficulty, { wrongBookRetry: missed >= 0 });
       let day = progress.dailyStudy.find((d) => d.date === today);
@@ -106,6 +134,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       if (action.walked) progress.walked = action.walked;
       break;
     case 'feed': {
+      if (dragon.sleeping) return refuse('sleeping');
       const food = save.inventory.find((i) => i.item === BERRY);
       if (!food || food.count < 1) return refuse('no-berry');
       if (dragon.needs.hunger >= CARE.fullAt) return refuse('full');
@@ -116,11 +145,38 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       dragon.actionCount++;
       break;
     }
-    case 'pet': {
-      const { bond } = dragon.needs;
-      dragon.needs = applyInteraction(dragon.needs, 'pet');
-      if (save.daily.petBond >= CARE.petBondPerDay) dragon.needs.bond = bond; else save.daily.petBond++;
-      dragon.actionCount++;
+    case 'pet': care('pet', 0); break; // 睡著也可以輕輕摸
+    case 'play': case 'train':
+      if (dragon.sleeping) return refuse('sleeping');
+      if (dragon.needs.energy < CARE.tiredAt) return refuse('tired');
+      care(action.type, action.type === 'train' ? CARE.trainXp : 0);
+      break;
+    case 'sleep':
+      if (dragon.needs.energy >= CARE.wakeAt) return refuse('not-tired');
+      dragon.sleeping = true;
+      break;
+    case 'wake': dragon.sleeping = false; break;
+    case 'found': {
+      if (action.room !== dragon.location || dragon.foundSince === dragon.locationSince) return refuse('not-here');
+      dragon.foundSince = dragon.locationSince;
+      gains.xp = CARE.foundXp * (save.daily.found === 0 ? 2 : 1);
+      save.daily.found++;
+      dragon.needs.bond = Math.min(100, dragon.needs.bond + 1);
+      break;
+    }
+    case 'roam':
+      if (!ROOMS.includes(action.room)) return refuse('unknown');
+      if (action.room !== dragon.location) { dragon.location = action.room; dragon.locationSince = now.toISOString(); }
+      dragon.lastAction = action.line;
+      break;
+    case 'work': {
+      // 工作只讓希爾薇變強，不給幼龍經驗（SPEC §2.6）
+      if (action.events.some((e) => !(e in WORK_XP))) return refuse('unknown');
+      const { gained } = workXpGain(action.events, save.daily.workXp);
+      save.daily.workXp += gained;
+      save.sylvie.knightXp += gained;
+      save.sylvie.level = sylvieLevel(save.sylvie.knightXp, save.sylvie.battleXp);
+      if (gained) save.workXpLog = [...save.workXpLog, { date: today, source: action.source, xp: gained }].slice(-60);
       break;
     }
     case 'evolve': {

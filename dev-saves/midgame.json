@@ -28,7 +28,8 @@
     "sleeping": false,
     "lastTick": "2026-12-24T21:00:00+08:00",
     "lastAction": "追著光塵跑了一圈，撲了個空",
-    "actionCount": 318
+    "actionCount": 318,
+    "foundSince": null
   },
   "sylvie": {
     "knightXp": 420,
@@ -162,12 +163,15 @@
   "sync": {
     "rev": 42,
     "updatedAt": "2026-12-24T21:00:00+08:00",
-    "deviceId": "dev"
+    "deviceId": "dev",
+    "batches": []
   },
   "daily": {
     "date": "",
     "careXp": 0,
-    "petBond": 0,
+    "careBond": 0,
+    "workXp": 0,
+    "found": 0,
     "practiced": []
   }
 }

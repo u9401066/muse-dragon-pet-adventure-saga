@@ -15,8 +15,7 @@ bun run demo      # 產生 dist/demo.html，單一檔案，用手機或電腦瀏
 2. 依原路徑複製 `src/ui/`、`src/content/`、`src/engine/`、`src/save/`、`data/questions/`、`assets/`（不含 `assets/ref/`）。相對路徑不要改。
 3. 掛上元件：`import { App } from './ui/App.tsx'; import './ui/game.css'; import './ui/battle.css';`，放在一個獨立頁面，先不要取代龍巢首頁。
 4. 圖片與字型以 `import` 引用，由建置工具打包，不外連 GitHub。
-
-5. 存檔預設存在瀏覽器（`src/ui/storage.ts`）。要存進 space 的 SQLite，請依 `src/save/book.ts` 的 `Backend` 介面實作 `read`、`write`、`remove` 三個 server action，並在 `openBackend()` 回傳它。寫入前先用 `parseSave()` 驗證。
+5. 存檔預設存在瀏覽器。要存進 space 的資料庫，見 `docs/muse-tasks.md` 的 M-2。
 
 請用真的手機回報：
 
