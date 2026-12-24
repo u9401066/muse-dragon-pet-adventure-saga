@@ -22,6 +22,9 @@ import gateGargoyle_restored from '../../assets/foes/gate-gargoyle-restored.webp
 import strawGuard_blank from '../../assets/foes/straw-guard-blank.webp';
 import strawGuard_charge from '../../assets/foes/straw-guard-charge.webp';
 import strawGuard_restored from '../../assets/foes/straw-guard-restored.webp';
+import cairnHound_blank from '../../assets/foes/cairn-hound-blank.webp';
+import cairnHound_charge from '../../assets/foes/cairn-hound-charge.webp';
+import cairnHound_restored from '../../assets/foes/cairn-hound-restored.webp';
 import grainMeasure_blank from '../../assets/foes/grain-measure-blank.webp';
 import grainMeasure_charge from '../../assets/foes/grain-measure-charge.webp';
 import grainMeasure_restored from '../../assets/foes/grain-measure-restored.webp';
@@ -106,6 +109,7 @@ export const FOES: Record<string, { blank: string; charge: string; restored: str
   'parchment-wyvern': { blank: parchmentWyvern_blank, charge: parchmentWyvern_charge, restored: parchmentWyvern_restored },
   'gate-gargoyle': { blank: gateGargoyle_blank, charge: gateGargoyle_charge, restored: gateGargoyle_restored },
   'straw-guard': { blank: strawGuard_blank, charge: strawGuard_charge, restored: strawGuard_restored },
+  'cairn-hound': { blank: cairnHound_blank, charge: cairnHound_charge, restored: cairnHound_restored },
   'grain-measure': { blank: grainMeasure_blank, charge: grainMeasure_charge, restored: grainMeasure_restored },
   'loose-page': { blank: loosePage_blank, charge: loosePage_charge, restored: loosePage_restored },
   'net-crab': { blank: netCrab_blank, charge: netCrab_charge, restored: netCrab_restored },
