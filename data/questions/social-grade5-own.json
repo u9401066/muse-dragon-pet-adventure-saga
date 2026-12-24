@@ -1,0 +1,2938 @@
+{
+  "subject": "social",
+  "grade": 5,
+  "questions": [
+    {
+      "id": "social-g5-own-001",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "校規、市政府的規定和法律，都不能違反下面哪一項？",
+      "choices": [
+        "社區公約",
+        "班級公約",
+        "憲法",
+        "交通規則"
+      ],
+      "answer": 2,
+      "explanation": "憲法是國家的根本大法，保障人民的基本權利，其他法律和規定都不能和它牴觸。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-002",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "依照憲法，下面哪一項是人民應盡的「義務」？",
+      "choices": [
+        "依照法律納稅",
+        "自由搬家和旅行",
+        "選擇宗教信仰",
+        "發表自己的意見"
+      ],
+      "answer": 0,
+      "explanation": "依法納稅是人民必須做到的義務。信仰宗教、發表意見和遷徙，都是人民可以自己決定的自由權利。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-003",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "有人被控告偷東西，但他說自己沒有做。應該由哪一個機關來判定他有沒有罪？",
+      "choices": [
+        "法院",
+        "市政府",
+        "立法院",
+        "警察局"
+      ],
+      "answer": 0,
+      "explanation": "法院負責依照法律審判。警察負責調查和逮捕，但不能決定一個人有沒有罪。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-own-004",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "開班會時，小安想到一個建議。依照會議規則，他應該怎麼做？",
+      "choices": [
+        "想到就馬上大聲說出來",
+        "請好朋友一起鼓掌支持",
+        "舉手，主席同意後再發言",
+        "等散會後再埋怨沒人問他"
+      ],
+      "answer": 2,
+      "explanation": "開會要先舉手取得發言權，大家輪流說，才能聽清楚每個人的意見。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-005",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "班上有三十人，表決旅行地點：甲案十六票，乙案九票，五人沒有意見。下面哪個做法最合適？",
+      "choices": [
+        "兩案都不算，由班長自己決定",
+        "採用甲案，也尊重不同意見",
+        "採用乙案，因為要照顧少數人",
+        "採用甲案，乙案的人不能說話"
+      ],
+      "answer": 1,
+      "explanation": "甲案超過半數，所以採用甲案；但少數人的意見也該被聽見和尊重，這就是「服從多數、尊重少數」。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-III-1",
+        "Aa-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-own-006",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "小芸每天放學後都排滿了補習，連假日也沒有時間休息和玩耍。依照《兒童權利公約》，她的哪一項權利沒有受到照顧？",
+      "choices": [
+        "擁有財產的權利",
+        "休息和遊戲的權利",
+        "選擇國籍的權利",
+        "投票選舉的權利"
+      ],
+      "answer": 1,
+      "explanation": "《兒童權利公約》明白寫出，兒童有休息、休閒和遊戲的權利。玩耍不是浪費時間，也是成長需要的。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Af-III-1",
+        "Ac-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-007",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "沒有問過同學，就把他的照片、地址和電話貼到網路上，這樣做最可能侵犯同學的什麼權利？",
+      "choices": [
+        "受教權",
+        "投票權",
+        "隱私權",
+        "工作權"
+      ],
+      "answer": 2,
+      "explanation": "照片、地址和電話都是個人資料，要不要公開應該由本人決定，隨便公開會侵犯隱私權。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-2",
+        "Ae-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-own-008",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "想求助或通報家庭暴力、兒童受虐時，可以撥打二十四小時的「保護專線」。號碼是哪一個？",
+      "choices": [
+        "117",
+        "113",
+        "165",
+        "119"
+      ],
+      "answer": 1,
+      "explanation": "113是保護專線。119是火災和救護車，165是反詐騙，117是報時臺。如果有立即危險，就直接打110報警。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-009",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "學校組足球隊，有人說：「女生不能參加，足球是男生的運動。」這種說法最大的問題是什麼？",
+      "choices": [
+        "用性別限制別人的機會",
+        "沒有先問教練喜歡誰",
+        "沒有說清楚練習的時間",
+        "沒有考慮球場夠不夠大"
+      ],
+      "answer": 0,
+      "explanation": "能不能參加應該看意願和能力，不是看性別。只因為是女生就不讓她參加，是不公平的差別待遇。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-010",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "圖書館在樓梯旁加蓋斜坡道，主要是為了讓哪些人也能方便進出？",
+      "choices": [
+        "沒有借書證的外地人",
+        "想要運動、減重的人",
+        "坐輪椅或推娃娃車的人",
+        "騎腳踏車趕時間的人"
+      ],
+      "answer": 2,
+      "explanation": "斜坡道是無障礙設施，讓行動不方便的人也能自己進出，享有同樣使用公共設施的機會。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-011",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "選舉時，不管是老闆還是員工，每個人都只有一票，每一票的價值也都一樣。這符合選舉的哪一個原則？",
+      "choices": [
+        "平等",
+        "直接",
+        "公開",
+        "祕密"
+      ],
+      "answer": 0,
+      "explanation": "每人票數相同、票票等值，叫「平等」原則。「祕密」是指不公開自己投給誰。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-III-1",
+        "Aa-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-own-012",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "「無國界醫生」是國際民間組織。下面哪一件事，最符合它的工作？",
+      "choices": [
+        "決定各國的進出口稅金",
+        "到戰亂或受災地區救治傷病",
+        "替每個國家制定法律",
+        "舉辦四年一次的奧運會"
+      ],
+      "answer": 1,
+      "explanation": "無國界醫生到戰爭、傳染病或天災發生的地方，提供醫療幫助。看名字也能推想：不分國界的醫療工作。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Af-III-1",
+        "Af-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-own-013",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "市政府要王先生拆掉店門口的招牌。他認為不合理，提出訴願後，還是不服結果。接下來他可以怎麼做？",
+      "choices": [
+        "請警察局評斷對錯",
+        "向法院提起訴訟",
+        "請全校師生投票決定",
+        "請立法院改變決定"
+      ],
+      "answer": 1,
+      "explanation": "人民覺得政府的處分不對，可以先訴願，還不服就請法院審理。立法院負責制定法律，不能替人審判。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-own-014",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "媽媽收到一封信，鄰居好奇，偷偷拆開來看。鄰居侵犯了憲法保障的哪一種自由？",
+      "choices": [
+        "祕密通訊的自由",
+        "居住遷徙的自由",
+        "集會結社的自由",
+        "信仰宗教的自由"
+      ],
+      "answer": 0,
+      "explanation": "憲法規定人民有祕密通訊的自由，別人的信件、訊息都不能隨便偷看。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-015",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "小傑在群組說某同學偷錢，其實是他編的。被質問時，他說：「我有言論自由！」下面哪個回應最合理？",
+      "choices": [
+        "言論自由不能拿來傷害別人名譽",
+        "只要刪掉訊息，就不用負責任",
+        "言論自由只有成年人才能擁有",
+        "群組裡的話不算是公開的言論"
+      ],
+      "answer": 0,
+      "explanation": "人民有言論自由，但不能用不實的話傷害別人。就算後來刪掉，造成的傷害還在，仍然要負責。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-2",
+        "Aa-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-own-016",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "一項新的法律要正式施行，下面哪個順序正確？",
+      "choices": [
+        "提出草案→總統公布→立法院審查表決",
+        "立法院審查表決→提出草案→總統公布",
+        "提出草案→立法院審查表決→總統公布",
+        "總統公布→立法院審查表決→提出草案"
+      ],
+      "answer": 2,
+      "explanation": "要先有草案，立法院才能審查、討論和表決；通過之後，再由總統公布，讓全國人民知道。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-2",
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-own-017",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "民主國家的人民想知道政府有沒有亂花錢，下面哪個做法最合適？",
+      "choices": [
+        "直接到機關裡拿走帳冊檢查",
+        "查閱公開的預算，並提出意見",
+        "相信政府，不必過問錢的用途",
+        "等下次選舉前再來關心就好"
+      ],
+      "answer": 1,
+      "explanation": "政府的預算是人民繳的稅，應該公開。人民可以查閱、提問、向民意代表反映，但不能自己闖進去拿資料。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-own-018",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "下面哪一項是「為了公平而提供的協助」，不是歧視？",
+      "choices": [
+        "考試時，替視障同學報讀題目",
+        "因為家裡窮，不讓同學選班長",
+        "因為膚色不同，不讓客人進店",
+        "因為口音不同，不讓同學上臺"
+      ],
+      "answer": 0,
+      "explanation": "視障同學看不到題目，報讀才能讓他和大家一樣有機會作答。其他三項是用口音、膚色和家境限制別人的機會。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-2",
+        "Aa-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-own-019",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "學校打算改變下課時間，先發問卷問學生的看法，再開會討論。這最符合《兒童權利公約》的哪個精神？",
+      "choices": [
+        "尊重兒童表達意見的權利",
+        "只有成績好的學生才能表達",
+        "兒童可以自己決定所有的事",
+        "兒童的意見一定要全部照做"
+      ],
+      "answer": 0,
+      "explanation": "和兒童有關的事，要讓兒童有機會說出想法，並認真考慮；但不是每個意見都必須照做。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Af-III-1",
+        "Dc-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-020",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "討論議案時，會議主席怎麼做最恰當？",
+      "choices": [
+        "保持中立，讓正反雙方都發言",
+        "有人反對時，就立刻結束會議",
+        "只請支持自己的人起來說明",
+        "先說自己贊成哪邊，再開始討論"
+      ],
+      "answer": 0,
+      "explanation": "主席要主持程序，讓不同意見都有機會說明。一開始就表態或只點同一邊的人，都會讓討論不公平。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-021",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "依照法律，原住民可以用傳統名字登記在身分證上。這項規定最主要的意義是什麼？",
+      "choices": [
+        "規定原住民都要改用漢名",
+        "減少全國同名同姓的人數",
+        "尊重各族群的文化和認同",
+        "讓戶政人員方便背誦名字"
+      ],
+      "answer": 2,
+      "explanation": "名字和一個族群的文化、家族記憶有關。法律讓人自己選擇使用傳統名字，是尊重不同族群的文化。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-III-1",
+        "Ac-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-022",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "班規寫著「遲到一次罰一百元」，有同學覺得不合理。下面哪個做法最恰當？",
+      "choices": [
+        "只在背後抱怨，照樣乖乖交錢",
+        "在班會提案，說明理由再討論",
+        "偷偷把貼在牆上的班規撕掉",
+        "故意天天遲到，表示不滿意"
+      ],
+      "answer": 1,
+      "explanation": "規則可以改，但要透過大家同意的程序：提案、說明、討論、表決。破壞或只抱怨，都沒有辦法解決問題。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-III-2",
+        "Dc-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-023",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "1948 年，聯合國通過《世界人權宣言》。會有這份宣言，和當時哪一件事最有關？",
+      "choices": [
+        "第一次世界大戰即將爆發",
+        "第二次世界大戰剛結束不久",
+        "各國開始簽訂減碳的協定",
+        "聯合國決定要舉辦奧運會"
+      ],
+      "answer": 1,
+      "explanation": "第二次世界大戰在 1945 年結束，許多人在戰爭中受到迫害，各國因此希望共同訂出保障人權的標準。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Af-III-1",
+        "Af-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-024",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "一家商店想裝設「人臉辨識」來認出顧客。為了保護顧客的權利，店家應該先做什麼？",
+      "choices": [
+        "清楚告知用途，並取得同意",
+        "把資料賣掉，補貼裝設費用",
+        "先蒐集資料，有人問再說明",
+        "裝在隱密處，別讓人發現"
+      ],
+      "answer": 0,
+      "explanation": "臉部資料是個人資料，蒐集之前要讓當事人知道用途並同意。新科技再方便，也不能侵犯隱私。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-3",
+        "Ac-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-025",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "許多國家立法禁止工廠雇用年幼的兒童。下面哪個理由最重要？",
+      "choices": [
+        "兒童的力氣小，東西做得慢",
+        "保護兒童的健康和受教育機會",
+        "兒童的薪水太低，賺不到錢",
+        "把工作留給成年人比較輕鬆"
+      ],
+      "answer": 1,
+      "explanation": "年幼的兒童長時間工作，會傷害身體，也會失去上學的機會，所以法律要保護他們。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Af-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-026",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "甲為了較高的薪水到國外工作；乙到國外念大學；丙因為家鄉發生戰爭，被迫逃到鄰國；丁到國外旅行。誰最需要以「難民」的身分得到保護？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "難民是因為戰爭或受到迫害，不得不離開家鄉、也不敢回去的人。甲、乙、丁都是自己選擇出國。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Af-III-2",
+        "Af-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-027",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "颱風過後，菜園泡水，市場裡的青菜變貴了。最主要的原因是什麼？",
+      "choices": [
+        "大家都不想吃青菜",
+        "能賣的青菜變少了",
+        "青菜變得更新鮮了",
+        "菜販一起休息不賣"
+      ],
+      "answer": 1,
+      "explanation": "想買的人差不多，能賣的菜卻變少，價格就容易上漲。這是「供給」減少造成的。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-III-1",
+        "Ce-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-028",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "農民種出芒果，工廠把芒果加工成果乾，商店再賣給客人。「把芒果做成果乾」屬於哪一種行業？",
+      "choices": [
+        "零售業",
+        "農業",
+        "製造業",
+        "運輸業"
+      ],
+      "answer": 2,
+      "explanation": "把原料加工變成新產品，屬於製造業。種芒果是農業，賣給客人是零售業。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-029",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "買了一臺電風扇，下面哪一組東西應該收好，壞掉時才方便維修或退換？",
+      "choices": [
+        "朋友的推薦信",
+        "紙箱上的貼紙",
+        "發票和保證書",
+        "店家的廣告單"
+      ],
+      "answer": 2,
+      "explanation": "發票可以證明在哪裡、什麼時候買的，保證書寫明保固的內容和期限。廣告單不能當作購買證明。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-030",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "下面哪一項是在做「預算」？",
+      "choices": [
+        "錢花完了，再向家人借錢來用",
+        "出遊後，把發票全部收進抽屜裡",
+        "出遊前，先分配好每項要花多少錢",
+        "逛街時，看到喜歡的東西就先買"
+      ],
+      "answer": 2,
+      "explanation": "「預」是事先，預算就是花錢之前先規劃好。花完才整理，只能算是記錄。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-031",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "小芸吃到花生會過敏。她買餅乾之前，最應該先看包裝上的哪一項？",
+      "choices": [
+        "漂亮的卡通圖案",
+        "過敏原和成分標示",
+        "抽獎活動的說明",
+        "製造工廠的電話"
+      ],
+      "answer": 1,
+      "explanation": "包裝上會標示成分和容易引起過敏的東西，先看清楚才能保護自己的健康。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-032",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "有人來電說：「你中了大獎，要先匯手續費才能領。」想確認是不是詐騙，最適合撥打哪一支電話？",
+      "choices": [
+        "113保護專線",
+        "117報時臺",
+        "165反詐騙專線",
+        "119消防專線"
+      ],
+      "answer": 2,
+      "explanation": "165是反詐騙諮詢專線。要先付錢才能領獎，是常見的詐騙手法，先不要匯款，也不要照對方的話做。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-1",
+        "Db-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-033",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "爸爸向銀行借錢買房子，還錢的時候要付什麼？",
+      "choices": [
+        "先付一半，剩下不用還",
+        "借來的錢，加上利息",
+        "只要付利息，不用還錢",
+        "只要還借來的錢就好"
+      ],
+      "answer": 1,
+      "explanation": "借來的錢叫本金，使用別人的錢要付出代價，叫利息，兩者都要還。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-034",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "有些巧克力和咖啡印有「公平貿易」標章。這種貿易最主要的目的是什麼？",
+      "choices": [
+        "讓每個國家賣出的數量都相同",
+        "讓商品的價格變成全世界最低",
+        "讓生產的農民得到合理的收入",
+        "讓所有的農民都改種咖啡和可可"
+      ],
+      "answer": 2,
+      "explanation": "公平貿易希望保障生產者的收入和工作環境。買的人有時要多付一點錢，並不是為了賣得最便宜。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Af-III-3",
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-035",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "便當工廠裡，有人專門煮飯，有人專門夾菜，有人專門包裝。這樣分工最大的好處是什麼？",
+      "choices": [
+        "每個便當的菜色都不會一樣",
+        "工廠從此不再需要任何機器",
+        "每個人都學會做全部的工作",
+        "每個人動作熟練，做得更快"
+      ],
+      "answer": 3,
+      "explanation": "分工之後，每個人一直做同一件事，動作熟練，速度就會提高。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-036",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "下面哪一種買東西的方式，最能減少對環境的負擔？",
+      "choices": [
+        "東西用一次就買新的來換",
+        "自備容器，選包裝少的商品",
+        "買很多層包裝的精美禮盒",
+        "每次購物都拿新的塑膠袋"
+      ],
+      "answer": 1,
+      "explanation": "少用包裝、重複使用容器，可以減少垃圾和資源的浪費，這就是綠色消費。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-III-1",
+        "Ce-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-037",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "小芸有兩百元，剛好只夠看電影或買一本書。她想了很久，最後選擇買書。她為了買書而放棄的是什麼？",
+      "choices": [
+        "下個月的零用錢",
+        "想了很久的時間",
+        "看電影的機會",
+        "買來的那本書"
+      ],
+      "answer": 2,
+      "explanation": "錢有限的時候，選了一樣，就要放棄另一樣。做選擇之前，也要想想自己放棄的是什麼，值不值得。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-038",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "同一種米，小包五百公克賣九十元，大包八百公克賣一百三十六元。只比價格，哪一包比較划算？",
+      "choices": [
+        "兩包一樣，都是十八元",
+        "大包，每百公克十七元",
+        "小包，總價少了四十六元",
+        "小包，每百公克十七元"
+      ],
+      "answer": 1,
+      "explanation": "小包每百公克是90÷5＝18元，大包是136÷8＝17元，所以大包比較划算。總價低，不代表單位價格低。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-039",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "廣告說：「喝三天，保證長高五公分！」看到這種廣告，最聰明的做法是什麼？",
+      "choices": [
+        "介紹給同學，一起買比較便宜",
+        "先買三天份，沒長高就算了",
+        "先查有沒有證據，不要急著買",
+        "既然寫了保證，就可以放心買"
+      ],
+      "answer": 2,
+      "explanation": "人不可能喝三天飲料就長高五公分，誇大不實的廣告不能相信。「保證」兩個字也要有可靠的證據支持。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-040",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "小傑把五千元存進銀行兩年，每年利率百分之二，利息每年領出來、不再存入。兩年一共可以領到多少利息？",
+      "choices": [
+        "五千二百元",
+        "二百元",
+        "一千元",
+        "一百元"
+      ],
+      "answer": 1,
+      "explanation": "一年的利息是5000×2%＝100元，兩年是200元。一百元只算了一年；五千二百元是把本金也加進去了。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-041",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "一公斤番茄賣二十元，做成番茄醬後，一共可以賣八十元。價格變高，最主要的原因是什麼？",
+      "choices": [
+        "加工和包裝增加了價值",
+        "番茄醬的味道比較濃厚",
+        "番茄煮過後重量增加了",
+        "農民把番茄賣得太便宜"
+      ],
+      "answer": 0,
+      "explanation": "工廠加入了技術、人力、包裝和保存方法，讓產品更有價值，所以能賣得更高。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-042",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "某市場高麗菜的進貨量和每公斤價格：第一週十噸、三十元；第二週二十噸、十八元；第三週三十噸、十元。這份資料顯示什麼？",
+      "choices": [
+        "供應越多，價格越低",
+        "供應減少，價格不變",
+        "供應越多，價格越高",
+        "價格高低和數量無關"
+      ],
+      "answer": 0,
+      "explanation": "進貨量從十噸增加到三十噸，價格卻從三十元降到十元，表示東西越多，價格就越容易下跌。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-043",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "一支手機在甲國設計，晶片在乙國製造，螢幕在丙國生產，最後在丁國組裝。這種情形最能說明什麼？",
+      "choices": [
+        "只有甲國需要用到手機",
+        "丁國負責了全部的工作",
+        "各國發揮專長，分工合作",
+        "每個國家都能獨自做手機"
+      ],
+      "answer": 2,
+      "explanation": "不同國家負責自己擅長的部分，叫做國際分工。所以其中一國停工，也可能影響其他國家。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Af-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-own-044",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "臺灣使用的石油和天然氣，大多從國外進口。國際油價大漲時，最可能發生什麼事？",
+      "choices": [
+        "臺灣變成石油出口大國",
+        "國內的物價全都會下降",
+        "運輸和生產的成本增加",
+        "對臺灣的生活沒有影響"
+      ],
+      "answer": 2,
+      "explanation": "車輛、船隻和許多工廠都要用油，油價上漲，成本就提高，商品也可能跟著變貴。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Ce-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-045",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "阿姨說：「信用卡刷了就能買，不用花自己的錢。」這個想法哪裡不對？",
+      "choices": [
+        "只有銀行員才能使用信用卡",
+        "刷卡是先欠錢，到期還是要還",
+        "信用卡只能在國外的商店使用",
+        "用信用卡買東西一定比較貴"
+      ],
+      "answer": 1,
+      "explanation": "信用卡是銀行先替你付錢，之後要還。如果沒有全部還清，還要多付利息。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-046",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "一百個人每年各交一點錢，有人發生意外時，就從這筆錢拿出來幫助他。這種「保險」的做法，主要是為了什麼？",
+      "choices": [
+        "讓每個人都能賺到很多的錢",
+        "讓交錢的人都不會發生意外",
+        "由大家一起分擔意外的損失",
+        "讓發生意外的人賠錢給大家"
+      ],
+      "answer": 2,
+      "explanation": "意外很難預測，一個人可能付不起，大家一起分擔就輕鬆得多。保險不能讓意外消失，也不是為了賺大錢。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-047",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "有人在網路上說：「加入我們的投資，每月保證賺三成，絕不賠錢！」下面哪個判斷最正確？",
+      "choices": [
+        "很可能是詐騙，不要相信",
+        "先投一點點，應該沒關係",
+        "賺得多，要趕快介紹給親友",
+        "有保證，所以比存銀行安全"
+      ],
+      "answer": 0,
+      "explanation": "報酬越高，通常風險也越高，沒有「絕不賠錢又賺很多」的投資。看到「保證獲利」就要提高警覺。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-048",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "網路購物越來越普遍，下面哪一項改變最可能發生？",
+      "choices": [
+        "送貨的工作增加，有些實體店減少",
+        "大家都不再需要買任何東西",
+        "送貨的工作減少，有些實體店增加",
+        "貨物從此不必經過任何運送"
+      ],
+      "answer": 0,
+      "explanation": "在網路上買的東西要有人包裝、運送，所以物流工作增加；到店裡買的人變少，有些商店就可能關門或改變做法。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-049",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "恆春半島每年秋冬，常吹起又乾又強的風。當地人把這種風叫做什麼？",
+      "choices": [
+        "海陸風",
+        "落山風",
+        "西南季風",
+        "龍捲風"
+      ],
+      "answer": 1,
+      "explanation": "東北季風越過中央山脈南端較低的地方，向下吹得又強又急，稱為「落山風」。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-050",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "哪個離島以一根根柱子般的玄武岩景觀聞名？",
+      "choices": [
+        "澎湖",
+        "馬祖",
+        "金門",
+        "小琉球"
+      ],
+      "answer": 0,
+      "explanation": "澎湖群島大多由玄武岩組成，岩漿冷卻收縮後裂成柱狀。金門和馬祖以花崗岩為主，小琉球則是珊瑚礁島。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-051",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "蘭陽平原主要是由什麼力量堆積出來的？",
+      "choices": [
+        "火山噴出的岩漿",
+        "河流帶來的泥沙",
+        "珊瑚死後的骨骼",
+        "強風吹來的沙塵"
+      ],
+      "answer": 1,
+      "explanation": "蘭陽溪從山上帶下大量泥沙，在出海口附近慢慢堆積成平原。臺灣許多平原都是這樣形成的。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-052",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "夏天的同一個中午，山下的城市很熱，三千公尺的高山上卻要穿外套。主要的原因是什麼？",
+      "choices": [
+        "城市的位置比較南邊",
+        "高山離太陽比較遠",
+        "高山上看不到太陽",
+        "海拔越高，氣溫越低"
+      ],
+      "answer": 3,
+      "explanation": "地勢越高，氣溫越低，大約每上升一千公尺下降六度。山上不會更遠離太陽，反而稍微近一點，所以和距離無關。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-053",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "每年五、六月，冷暖空氣在臺灣附近相遇，常連續下好幾天的雨。這段時期叫什麼？",
+      "choices": [
+        "寒流期",
+        "乾燥期",
+        "枯水期",
+        "梅雨季"
+      ],
+      "answer": 3,
+      "explanation": "五、六月冷暖空氣勢力差不多，停留在臺灣附近，帶來連續的降雨，稱為梅雨。這也是重要的水源。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-054",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "從屏東要搭火車到臺東，會經過哪一條鐵路？",
+      "choices": [
+        "南迴鐵路",
+        "阿里山林業鐵路",
+        "北迴鐵路",
+        "平溪線"
+      ],
+      "answer": 0,
+      "explanation": "南迴鐵路繞過臺灣南端，連接屏東和臺東；北迴鐵路則連接宜蘭和花蓮。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-055",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "太魯閣有又深又窄的大理石峽谷。這種地形主要是怎麼形成的？",
+      "choices": [
+        "海浪長期拍打岸邊岩石",
+        "河水長期向下切割岩石",
+        "地震一次就裂開的大縫",
+        "人們開採石頭留下大洞"
+      ],
+      "answer": 1,
+      "explanation": "立霧溪長時間切割不斷上升的大理石岩層，才形成又深又陡的峽谷。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-056",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "強烈颱風快來了，住在沿海低窪地區的居民接到撤離通知。怎麼做最安全？",
+      "choices": [
+        "留在地下室躲避風雨",
+        "依照通知，提早到避難處所",
+        "先到海邊看看浪有多大",
+        "等水淹進家裡再決定"
+      ],
+      "answer": 1,
+      "explanation": "提早撤離，路上還安全。等到淹水才走會更危險，地下室更可能淹水而無法逃出。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-own-057",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "工廠和車輛排放越來越多二氧化碳，最可能使地球發生什麼變化？",
+      "choices": [
+        "白天的時間越來越長",
+        "地震越來越常發生",
+        "海水的味道越來越淡",
+        "平均氣溫慢慢上升"
+      ],
+      "answer": 3,
+      "explanation": "二氧化碳等溫室氣體會讓熱不容易散出去，使地球平均氣溫上升，這叫全球暖化。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Af-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-own-058",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "打開世界地圖，在臺灣東北方、和臺灣隔海相鄰的國家是哪一個？",
+      "choices": [
+        "澳洲",
+        "印尼",
+        "菲律賓",
+        "日本"
+      ],
+      "answer": 3,
+      "explanation": "日本的琉球群島就在臺灣的東北方。菲律賓在臺灣的南方，中間隔著巴士海峽。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-059",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "一個地方的老年人所占的比例越來越高，這種現象叫做什麼？",
+      "choices": [
+        "人口高齡化",
+        "人口都市化",
+        "貿易全球化",
+        "產業自動化"
+      ],
+      "answer": 0,
+      "explanation": "六十五歲以上人口的比例增加，稱為高齡化。都市化是指住在都市的人越來越多。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-060",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "看等高線地形圖時，某一段的線條擠得很密。這表示那裡的地形怎麼樣？",
+      "choices": [
+        "坡度很陡",
+        "是一座湖",
+        "樹木很多",
+        "地勢平坦"
+      ],
+      "answer": 0,
+      "explanation": "等高線把高度相同的地方連起來，線擠在一起，表示短短的距離就上升很多，所以很陡；線條稀疏才是平緩。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-061",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "從前，臺灣的鹽田多分布在西南沿海，而不是東北部海邊。最主要的原因是什麼？",
+      "choices": [
+        "那裡的海水比較鹹",
+        "海浪較大，海水較多",
+        "靠近山區，溪水很多",
+        "日照充足，冬季少雨"
+      ],
+      "answer": 3,
+      "explanation": "曬鹽要靠太陽和風讓海水蒸發。西南沿海地勢平坦、冬天少雨；東北部冬天多雨，鹽很難曬乾。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Bb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-062",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "金門雨少、風大、土壤貧瘠，農民種植高粱比種水稻多。最主要的原因是什麼？",
+      "choices": [
+        "高粱的價格低，大家才種得多",
+        "高粱喜歡潮溼，水稻喜歡乾燥",
+        "高粱怕風吹，水稻不怕強風",
+        "高粱比較耐旱，水稻要很多水"
+      ],
+      "answer": 3,
+      "explanation": "水稻需要充足的水，高粱比較耐旱、耐貧瘠，適合金門的環境。農作物的選擇和氣候、土壤有很大的關係。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Bb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-063",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "臺灣的年平均雨量是世界平均的兩倍多，可是平均每人能分到的雨水卻比世界平均少。主要的原因是什麼？",
+      "choices": [
+        "雨都下在東部的高山",
+        "土地不大，人口卻很多",
+        "天氣熱，水都蒸發了",
+        "一年只有夏天會下雨"
+      ],
+      "answer": 1,
+      "explanation": "雨量雖然多，但要分給很多人，每人分到的就少了；再加上雨水很快流進海裡，所以要珍惜用水。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-own-064",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "某水庫剛完工時能蓄水五千萬噸，現在只剩三千五百萬噸。最可能的原因是什麼？",
+      "choices": [
+        "天氣熱，水蒸發得比較快",
+        "上游的泥沙沉積在水庫裡",
+        "這幾年的雨下得比較少",
+        "下游的居民用水變得更多"
+      ],
+      "answer": 1,
+      "explanation": "山區土石被雨水沖進水庫，沉在底部，能裝水的空間就變小了。雨量和用水只會影響當時的水量，不會讓水庫能裝的空間變小。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Ce-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-065",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "澎湖的農民用石頭砌起一格一格的矮牆，把菜種在裡面，叫做「菜宅」。這些石牆最主要的作用是什麼？",
+      "choices": [
+        "增加陽光，讓蔬菜曬更久",
+        "擋住強風和帶鹽分的水氣",
+        "防止農民走進別人的菜園",
+        "引來海水，讓蔬菜喝更多水"
+      ],
+      "answer": 1,
+      "explanation": "澎湖冬天東北季風強勁，還會帶來海水的鹽分，蔬菜很難生長。石牆可以擋風，也讓人看見居民適應環境的智慧。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Bc-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-066",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "臺灣的離岸風力發電，大多設在中部外海的臺灣海峽。最主要的原因是什麼？",
+      "choices": [
+        "風浪很小，機器不容易壞掉",
+        "離都市很遠，土地比較便宜",
+        "海水很深，風機可以蓋得高",
+        "風力強，而且海水不會太深"
+      ],
+      "answer": 3,
+      "explanation": "臺灣海峽冬天東北季風強勁，海水又比較淺，適合架設風機。東部外海很快就變深，架設困難得多。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Ce-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-067",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "捷運通車後，住在郊區的人到市中心上班，從九十分鐘縮短為四十分鐘。最可能帶來什麼影響？",
+      "choices": [
+        "郊區的房子變得更沒人要",
+        "郊區的居民全都搬離那裡",
+        "更多人願意搬到郊區居住",
+        "市中心從此不再有人上班"
+      ],
+      "answer": 2,
+      "explanation": "交通變方便，住得遠一點也能每天通勤，所以郊區的人口和商店常會跟著增加。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-2",
+        "Ca-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-068",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "南投埔里有造紙和釀酒兩種傳統產業。這兩種產業都特別需要當地的什麼條件？",
+      "choices": [
+        "方便的海港運輸",
+        "終年積雪的高山",
+        "大片平坦的鹽田",
+        "乾淨充足的水源"
+      ],
+      "answer": 3,
+      "explanation": "造紙要用大量清水洗漿，釀酒也要好水。埔里水質好，產業的發展常和自然環境有關；埔里在內陸，沒有海港。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bb-III-1",
+        "Ce-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-069",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "夏天的同一個下午，商業區三十五度，旁邊的大公園只有三十一度。最可能的原因是什麼？",
+      "choices": [
+        "公園的地勢比較高很多",
+        "商業區的陽光比較強烈",
+        "公園裡的人都比較少動",
+        "樹木和草地能幫助降溫"
+      ],
+      "answer": 3,
+      "explanation": "植物能遮陽、散發水氣，使溫度降低；水泥和柏油則容易吸熱，再加上冷氣和車輛排熱，都市就更熱。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Ca-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-070",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "某鄉的國小學生，二十年前有六百人，現在剩一百二十人。如果這個情形持續下去，最可能出現什麼問題？",
+      "choices": [
+        "托兒所和文具店越開越多",
+        "鄉裡的工廠找到更多年輕人",
+        "教室不夠用，要蓋新的大樓",
+        "學校可能要合併，老師變少"
+      ],
+      "answer": 3,
+      "explanation": "小孩越來越少，學校可能減班或合併，賣文具、照顧幼兒的商店也會減少，將來工作的人也變少。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-071",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "太平洋上有些國家的島嶼地勢很低。全球氣溫上升時，這些國家的人民最擔心什麼？",
+      "choices": [
+        "天氣變冷，農作物全凍死",
+        "島嶼慢慢升高，變成高山",
+        "海水退走，再也沒有魚抓",
+        "海平面上升，淹沒家園"
+      ],
+      "answer": 3,
+      "explanation": "氣溫上升會使冰川融化、海水膨脹，海平面因此升高，低窪的島國可能淹水，連喝的水都會變鹹。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Af-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-own-072",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "1968 年起，臺灣的國民教育延長為九年。這項改變最直接的影響是什麼？",
+      "choices": [
+        "孩子不必再讀國小",
+        "所有人都一定要讀大學",
+        "更多孩子能繼續讀國中",
+        "學校從此不用課本"
+      ],
+      "answer": 2,
+      "explanation": "國民教育原本是六年國小，延長為九年後，加上了三年國中，讓更多人有受教育的機會。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-073",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "1970 年代，政府推動興建中山高速公路、桃園國際機場和臺中港等大型工程。這些建設合稱什麼？",
+      "choices": [
+        "九年國教",
+        "土地改革",
+        "十大建設",
+        "開山撫番"
+      ],
+      "answer": 2,
+      "explanation": "「十大建設」包括公路、鐵路、機場、港口和重工業，改善了交通，也幫助產業發展。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-074",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "1930 年，賽德克族人因為長期受到壓迫，起來反抗日本的統治。這件事稱為什麼？",
+      "choices": [
+        "霧社事件",
+        "美麗島事件",
+        "牡丹社事件",
+        "二二八事件"
+      ],
+      "answer": 0,
+      "explanation": "霧社事件發生在今天的南投縣仁愛鄉，由莫那．魯道等人帶領。牡丹社事件則發生在清帝國統治的時期。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-075",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "1995 年，政府開辦「全民健康保險」。這項制度最主要的目的是什麼？",
+      "choices": [
+        "讓看病從此完全免費",
+        "讓每個人都不會生病",
+        "讓醫生的收入變更高",
+        "減輕民眾看病的負擔"
+      ],
+      "answer": 3,
+      "explanation": "大家平常繳交保險費，生病時由保險分擔醫療費用，讓人不會因為沒有錢而不敢看病。看病時通常還是要付一部分費用，並不是完全免費。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-076",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "學校開設越南語、印尼語課程，街上也有各國的小吃店。這些現象最能反映臺灣社會的什麼變化？",
+      "choices": [
+        "大家不再學習本土語言",
+        "外國人不能在臺灣開店",
+        "本地的飲食都消失了",
+        "不同文化的人越來越多"
+      ],
+      "answer": 3,
+      "explanation": "因為婚姻或工作，許多人從不同國家來到臺灣，帶來語言和飲食，讓臺灣的文化更加豐富。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cc-III-2",
+        "Bc-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-077",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "1988 年，許多客家人走上臺北街頭，參加「還我母語」運動。他們最主要的訴求是什麼？",
+      "choices": [
+        "希望學校從此不再教國語",
+        "要求全國的人都只能說客語",
+        "讓客語在廣播電視中得到尊重",
+        "反對電視臺播出外國的節目"
+      ],
+      "answer": 2,
+      "explanation": "當時的規定限制了廣播電視使用本土語言，許多孩子漸漸不會說客語。他們爭取的是各種語言都受到平等對待，不是只准說一種。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cd-III-2",
+        "Bc-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-078",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "1966 年，高雄設立加工出口區，用優惠吸引外國公司來設廠。這對當時的臺灣最主要的影響是什麼？",
+      "choices": [
+        "停止和其他國家做生意",
+        "讓農業的人口快速地增加",
+        "增加工作機會和商品出口",
+        "讓高雄港變成軍事基地"
+      ],
+      "answer": 2,
+      "explanation": "工廠進口原料，在區內加工後再賣到國外，帶來許多工作，也讓臺灣的出口增加。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-079",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "1949 年推行「三七五減租」，規定地租最多只能收全年收成的百分之三十七點五。如果某塊田的收成是一千公斤，地主最多能收多少？",
+      "choices": [
+        "六百二十五公斤",
+        "三百七十五公斤",
+        "三十七點五公斤",
+        "五百公斤"
+      ],
+      "answer": 1,
+      "explanation": "1000×37.5%＝375公斤。六百二十五公斤是佃農能留下的部分，兩者不要弄反。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-080",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "1697 年，郁永河來臺灣採硫磺，把旅途中看到的事寫成《裨海紀遊》。這本書為什麼能幫助我們了解當時的臺灣？",
+      "choices": [
+        "是現代學者新寫的研究報告",
+        "書裡記錄了日治時期的建設",
+        "書裡的每一句話都不會有錯",
+        "是當時的人親身見聞的紀錄"
+      ],
+      "answer": 3,
+      "explanation": "作者親自走過、看過，留下了當時的景象，所以是珍貴的史料。不過，他也有自己的看法和限制，不能說每句話都對。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-own-081",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "日治時期，「放足」和「斷髮」逐漸推行開來。這項改變主要影響了人們的什麼？",
+      "choices": [
+        "婦女的頭髮和男子的鞋",
+        "過年過節拜拜的規矩",
+        "人們走路上學的距離遠近",
+        "婦女的雙腳和男子的髮式"
+      ],
+      "answer": 3,
+      "explanation": "放足是不再纏小腳，斷髮是剪掉辮子，都是風俗習慣的改變。放足之後，婦女行動更方便，也更容易上學和工作。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1",
+        "Aa-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-own-082",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "日治時期開始實施標準時間，學校和火車都按照鐘點上課、開車。這對人們的生活習慣有什麼影響？",
+      "choices": [
+        "開始依照太陽的位置安排工作",
+        "慢慢養成看時間、守時的習慣",
+        "不再需要和別人約定見面時間",
+        "每個村子各自使用不同的時間"
+      ],
+      "answer": 1,
+      "explanation": "火車準時開走，學校準時上課，人們就得學會看時鐘、守時。以前看太陽估計時間的方式，漸漸被改變了。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Aa-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-own-083",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "1950 年代的老照片裡，有孩子穿著用麵粉袋縫成的褲子，袋上印著「中美合作」。這最可能和哪一件事有關？",
+      "choices": [
+        "美國提供物資援助臺灣",
+        "臺灣大量出口衣服到美國",
+        "日本在臺灣設立麵粉廠",
+        "荷蘭人來臺灣種植小麥"
+      ],
+      "answer": 0,
+      "explanation": "1950 年代到 1960 年代，美國援助臺灣麵粉等物資。當時生活困苦，人們捨不得丟掉麵粉袋，就拿來做衣褲。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1",
+        "Af-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-own-084",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "阿嬤說：「我年輕時，工廠把聖誕燈泡送來家裡，全家晚上一起組裝，算件數領錢。」這段話反映了當時臺灣的什麼情形？",
+      "choices": [
+        "工廠還沒有出現，只能手工做",
+        "農村的人都搬到了國外去工作",
+        "大家都喜歡過聖誕節的氣氛",
+        "家庭也參與了出口商品的加工"
+      ],
+      "answer": 3,
+      "explanation": "1960 年代到 1970 年代，臺灣的加工出口業很興盛，許多家庭在客廳做代工貼補家用。燈泡是要賣到國外的，不是自家過節用。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Ca-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-001",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "班規寫著：「全班過半數出席才能開會；出席者過半數贊成，提案才通過。」全班三十人，今天出席二十人，提案有十一人贊成。結果怎麼樣？",
+      "choices": [
+        "通過，只要有人贊成就算數",
+        "沒通過，十一人不到全班的一半",
+        "通過，十一人超過出席者的一半",
+        "沒通過，出席人數還不到標準"
+      ],
+      "answer": 2,
+      "explanation": "二十人出席，超過三十人的一半，可以開會；出席者的一半是十人，十一人贊成就過半了。用全班三十人來算贊成人數，是最常見的錯。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-002",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "學校電梯只讓受傷或行動不便的人使用。小傑說：「大家都要爬樓梯才平等！」下面哪個回應最有道理？",
+      "choices": [
+        "電梯太貴，所以越少人用越好",
+        "人數比較少的一方，應該要讓步",
+        "需要不同，給必要的協助才公平",
+        "只要是學校規定的，就不能討論"
+      ],
+      "answer": 2,
+      "explanation": "要求每個人都一樣，行動不便的人就到不了教室。真正的公平，是讓每個人都有同樣的機會參與，而不是用同樣的方式對待。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-III-4",
+        "Bc-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hard-003",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "班會提案：「以後垃圾都由小安一個人倒。」結果二十五人贊成、三人反對。下面哪個說法最合理？",
+      "choices": [
+        "只要主席同意，多數決就算有效",
+        "多數決不能拿來侵害個人的權利",
+        "過半數就通過，小安一定要接受",
+        "反對的三個人違反了會議的規則"
+      ],
+      "answer": 1,
+      "explanation": "多數決可以決定大家的事，但不能用來欺負少數人。即使票數夠多，不公平的決定也應該重新討論。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-III-1",
+        "Ac-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-004",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "一名少年犯了錯，記者想報導這件事。下面哪個做法，最能兼顧「大眾知道的權利」和「少年的隱私」？",
+      "choices": [
+        "登出照片和校名，讓大家提高警覺",
+        "只登姓名和住址，不寫發生什麼事",
+        "完全不能報導，一個字都不能寫",
+        "報導經過，但不透露少年是誰"
+      ],
+      "answer": 3,
+      "explanation": "大眾可以知道發生了什麼事，但公開姓名、照片或學校，會讓少年很難重新開始。兩種權利有衝突時，要找能兼顧的方法。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-2",
+        "Aa-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-hard-005",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "某國的總統自己訂法律、自己指揮警察抓人，還自己審判反對他的人。這種情形最大的危險是什麼？",
+      "choices": [
+        "工作太多，總統會來不及處理",
+        "事情太雜，人民記不住是誰管",
+        "意見太多，法律會訂得比較慢",
+        "權力集中，沒有人能阻止他濫用"
+      ],
+      "answer": 3,
+      "explanation": "立法、行政和司法分開，才能互相監督。全部由一個人決定，他做錯時就沒有人能糾正，人民的權利也沒有保障。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-hard-006",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "社區的空地，有人想蓋停車場，有人想留作公園。下面哪個做法最符合民主的精神？",
+      "choices": [
+        "公開資料，聽各方說明，再討論表決",
+        "直接抽籤，省下大家討論的時間",
+        "先說先贏，照最早提出的意見做",
+        "請最年長的人決定，大家照做就好"
+      ],
+      "answer": 0,
+      "explanation": "公共的事要讓資訊公開，讓不同意見的人都能說明，理性討論後再一起決定。抽籤雖然快，卻沒有考慮理由和需要。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-III-1",
+        "Aa-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-hard-007",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "某校選自治市長，規定得票最多的人當選。共有四百張有效票：甲一百八十票，乙一百五十票，丙七十票。下面哪個說法正確？",
+      "choices": [
+        "甲當選，但支持他的人沒過半",
+        "甲當選，而且過半的人支持他",
+        "沒有人過半，所以沒人能當選",
+        "乙和丙合起來多，所以乙當選"
+      ],
+      "answer": 0,
+      "explanation": "規則是「得票最多」就當選，所以甲當選；但四百票的一半是二百票，甲只有一百八十票，沒有過半。所以他更要聽聽其他人的想法。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-008",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "憲法保障人民的自由，只有在必要時才能用法律限制。下面哪一種限制最合理？",
+      "choices": [
+        "有人批評市長，就關閉他的報社",
+        "官員不愛某首歌，就禁止人民唱",
+        "為了街道整齊，規定都穿白衣服",
+        "傳染病流行時，要求病人隔離"
+      ],
+      "answer": 3,
+      "explanation": "隔離病人是為了保護大家的健康，理由正當而且有必要。因為不喜歡被批評或個人喜好就限制自由，都不合理。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "Ac-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hard-009",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "甲、1893 年以前，紐西蘭婦女不能投票選國會議員。乙、三年間，她們多次連署，最後一次將近三萬兩千人簽名。丙、1893 年，法律修改，成年婦女都能投票。這些事最能說明什麼？",
+      "choices": [
+        "權利從一開始就是人人都一樣的",
+        "投票的權利，不需要法律來規定",
+        "權利靠人民爭取，再由法律保障",
+        "只要有人連署，法律就會立刻改"
+      ],
+      "answer": 2,
+      "explanation": "從甲到丙，可以看到婦女長期連署請願，最後才修改法律。連署不是一次就成功，所以不能說「立刻改」。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cd-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hard-010",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "想知道社區旁的河水乾不乾淨，下面哪一項資料最可信？",
+      "choices": [
+        "網友留言說：「聽說那裡很髒。」",
+        "環保機關公布的檢測數據和日期",
+        "一張沒有寫時間和地點的照片",
+        "賣淨水器的廣告說：「河水有毒！」"
+      ],
+      "answer": 1,
+      "explanation": "有數據、有日期、有負責的機關，才能查證。廣告為了賣東西可能說得誇張，傳言和來源不明的照片也無法確認。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-3",
+        "Aa-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-hard-011",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "父母離婚後，為了決定孩子和誰住，法官先了解誰能好好照顧孩子，也單獨聽孩子說出想法。法官的做法最重視什麼？",
+      "choices": [
+        "孩子要替父母分擔家庭責任",
+        "父母兩個人誰賺的錢比較多",
+        "孩子的最佳利益和表達意見",
+        "法官自己小時候的生活經驗"
+      ],
+      "answer": 2,
+      "explanation": "《兒童權利公約》要求，和兒童有關的決定要優先考慮兒童的最佳利益，也要聽他們的意見。收入只是其中一個參考，不是全部。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Af-III-1",
+        "Ac-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hard-012",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "小安從網路上抓了一張插畫，印在自己做的卡片上賣，並寫上「圖片來自網路」。他說：「我有寫出處，沒問題。」下面哪個說法正確？",
+      "choices": [
+        "寫出處不夠，還要得到作者同意",
+        "只要不賣太貴，就不會有問題",
+        "寫出處就夠了，可以自由販賣",
+        "網路上的圖都是免費給人用的"
+      ],
+      "answer": 0,
+      "explanation": "插畫的作者有著作權，拿來印製販賣，要先得到同意。寫出處是尊重作者，但不等於取得授權。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hard-013",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "學校前的路口常發生車禍，居民希望加裝紅綠燈。下面哪個做法最可能讓主管機關認真處理？",
+      "choices": [
+        "自己做一個紅綠燈，掛在路口",
+        "在網路上責罵所有開車的駕駛",
+        "用石頭擋住馬路，不讓車子通過",
+        "整理事故紀錄，向主管機關陳情"
+      ],
+      "answer": 3,
+      "explanation": "用具體的資料說明問題，再向負責的機關提出，是有效又合法的公共參與。自己裝設或擋路反而會造成危險。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-III-4",
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-hard-014",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "里長想裝監視器。甲說：「這樣才安全。」乙說：「我不想一直被拍。」下面哪個做法最能兼顧兩人的意見？",
+      "choices": [
+        "只拍公共路口，公告位置並管制調閱",
+        "每一家的門口和窗戶，都對準拍清楚",
+        "完全不裝，發生事情時再來想辦法",
+        "裝好後不公告，免得有人出來反對"
+      ],
+      "answer": 0,
+      "explanation": "只拍公共的地方、讓大家知道位置，也不讓人隨便看畫面，可以保護安全，也減少對隱私的影響。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-III-4",
+        "Ac-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hard-015",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "大包餅乾十片一百元，小包餅乾三片三十六元，過期就要丟掉。小安在期限內只吃得完六片，怎麼買最省錢？",
+      "choices": [
+        "買一小包，只要三十六元",
+        "買一大包，剩四片可以存著",
+        "買兩小包，共七十二元",
+        "買一大包，每片只要十元"
+      ],
+      "answer": 2,
+      "explanation": "大包每片雖然便宜，但吃不完的四片要丟掉，等於花一百元吃六片。買兩小包剛好六片，只要七十二元；一小包則不夠吃。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-016",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "園遊會擺攤要付場地費二百元。每份點心材料費十二元，賣二十元。至少要賣出幾份，才不會賠錢？",
+      "choices": [
+        "二十五份",
+        "十七份",
+        "十份",
+        "二十份"
+      ],
+      "answer": 0,
+      "explanation": "每賣一份賺20－12＝8元，200÷8＝25，所以要賣二十五份。用二百元除以二十元得到十份，是忘了扣掉材料費。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-III-1",
+        "Ce-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-017",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "飲料店每天賣一百杯，每杯賺十元。老闆降價後，每杯賺六元，每天賣一百五十杯。下面哪個說法正確？",
+      "choices": [
+        "賣得比較多，賺的錢也變多了",
+        "賣得比較少，賺的錢卻變多了",
+        "賣的杯數不同，賺的錢一樣多",
+        "賣得比較多，賺的錢卻變少了"
+      ],
+      "answer": 3,
+      "explanation": "原來賺100×10＝1000元，降價後賺150×6＝900元。賣出的數量增加，不代表賺的錢一定增加。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-III-1",
+        "Ce-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-018",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "每年六月，某鄉的鳳梨同時大量成熟，價格跌得很低。下面哪個辦法，最能長期幫助農民？",
+      "choices": [
+        "明年再多種一倍，靠數量來賺錢",
+        "請政府每年都用高價全部買下",
+        "把鳳梨都留在田裡，一顆也不賣",
+        "加工成果乾，並分散採收時間"
+      ],
+      "answer": 3,
+      "explanation": "問題出在「同一時間太多」。加工可以保存更久，分散採收能避免擠在一起賣。再多種一倍，價格只會更低；每年靠政府收購，也沒有解決產量太集中的問題。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-019",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "甲村的水果有九成賣到同一個國家，乙村的水果分別賣到五個國家和國內。如果其中一個國家突然停止購買，下面哪個說法最合理？",
+      "choices": [
+        "兩村的風險一樣，都是賣水果",
+        "甲村風險較大，市場太過集中",
+        "乙村風險較大，因為客人太多",
+        "甲村風險較小，只要顧好一國"
+      ],
+      "answer": 1,
+      "explanation": "把大部分的水果都賣給同一個國家，對方一停買就損失慘重。分散到不同的市場，就算少了一個，還有其他的客人。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-020",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "老街發展觀光後：遊客從每年十萬人增加到三十萬人；店租從每月一萬元漲到三萬元；開業三十年以上的老店，從四十家減為十五家。從這些資料推論，哪一個最合理？",
+      "choices": [
+        "老店減少，是因為遊客都不來了",
+        "店租上漲，和觀光發展沒有關係",
+        "遊客越多，每一家老店賺得越多",
+        "觀光帶來人潮，老店經營卻更困難"
+      ],
+      "answer": 3,
+      "explanation": "遊客增加、店租也漲了三倍，老店卻少了一半以上，可見觀光有好處也有壞處，不是每個人都得到好處。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Ca-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-021",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "某地一杯咖啡賣一百元：種咖啡的農民得到五元，加工和運送二十元，店租、人事和其他費用七十五元。下面哪個說法有資料支持？",
+      "choices": [
+        "加工和運送的費用，占了一半",
+        "農民分到的錢，占的比例最小",
+        "農民分到的錢，和店家差不多",
+        "咖啡會這麼貴，是農民賺太多"
+      ],
+      "answer": 1,
+      "explanation": "一百元裡，農民只得到五元，是最少的一部分。這也是有人推動公平貿易的原因。加工和運送是二十元，不到一半。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Af-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-hard-022",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "銀行存款一年的利率是百分之一，但是一年來東西平均漲價百分之三。小芸把一千元存了一年，下面哪個說法正確？",
+      "choices": [
+        "錢變多了，能買的東西卻變少",
+        "錢沒有變，能買的東西也一樣",
+        "錢變少了，能買的東西也變少",
+        "錢變多了，能買的東西也變多"
+      ],
+      "answer": 0,
+      "explanation": "一年後有1010元，但原本賣1000元的東西要1030元了，反而買不起。錢的數字增加，不代表能買更多東西。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-023",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "同款的襪子每雙原價一百元。甲店：「第二雙打六折」；乙店：「全部打七五折」。買兩雙，去哪家比較便宜？",
+      "choices": [
+        "甲店，因為六折比較低",
+        "兩家的總價剛好一樣",
+        "乙店，兩雙一百五十元",
+        "甲店，兩雙一百二十元"
+      ],
+      "answer": 2,
+      "explanation": "甲店是100＋60＝160元，乙店是200×0.75＝150元。甲店只有第二雙打六折，不是兩雙都六折。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-III-1",
+        "Ad-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-024",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "省電燈具比普通的貴三百元，每個月可以省十元電費。小傑一家再過一年就要搬家，燈具不能帶走。只考慮省錢，該不該換？",
+      "choices": [
+        "應該換，一年就能省到三百元",
+        "不換，因為省電燈具比較耗電",
+        "應該換，每個月都能省下電費",
+        "不換，一年省的錢比多花的少"
+      ],
+      "answer": 3,
+      "explanation": "一年只省10×12＝120元，但要多花300元，不划算；要三十個月才會回本。如果會住很久，答案就不同了，所以要看使用時間。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-III-1",
+        "Ce-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hard-025",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "陳先生說：「我沒有小孩，為什麼我繳的稅要拿去蓋學校？」下面哪個回應最有道理？",
+      "choices": [
+        "教育培養人才，整個社會都受益",
+        "稅金是政府的錢，要怎麼用都行",
+        "不想用學校的人，可以不必繳稅",
+        "只有家長才應該繳稅給政府使用"
+      ],
+      "answer": 0,
+      "explanation": "學校教出來的醫生、司機和工程師，會服務所有的人，所以由大家一起負擔。稅金來自人民，政府也不能隨意使用。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-026",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "某工廠提供三百個工作，卻把廢水排進河裡，下游的漁民抱怨魚變少了。下面哪個做法最能兼顧工作和環境？",
+      "choices": [
+        "工廠馬上關門，員工自己想辦法",
+        "工作最重要，河水的事以後再說",
+        "請漁民搬走，就不會再有人抱怨",
+        "要求處理廢水，並公開檢測結果"
+      ],
+      "answer": 3,
+      "explanation": "廢水經過處理、結果讓大家監督，工廠可以繼續經營，河川也受到保護。其他做法都只顧到一邊，或沒有解決汙染。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-2",
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-027",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "某地各行業工作人口的百分比：六十年前，農業五十、工業二十、服務業三十；現在，農業五、工業三十五、服務業六十。下面哪個說法，從這份資料「無法」知道？",
+      "choices": [
+        "農產品的產量變成以前的十分之一",
+        "從事農業的人，所占的比例大減少",
+        "現在從事服務業的人，比例最高",
+        "工業人口的比例，比六十年前高"
+      ],
+      "answer": 0,
+      "explanation": "資料只說從事農業的「人口比例」減少，沒有說「產量」。使用機器和新技術後，人變少，產量不一定跟著減少。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-028",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "甲、乙兩地的年雨量都是二千毫米。甲地有一千八百毫米集中在五到十月；乙地每個月的雨量差不多。哪一地更需要興建水庫？為什麼？",
+      "choices": [
+        "乙地，夏季的雨量比甲地多",
+        "乙地，每個月都下雨比較麻煩",
+        "甲地，雨季的水要存到乾季用",
+        "甲地，全年的總雨量比較少"
+      ],
+      "answer": 2,
+      "explanation": "總雨量一樣，但甲地十一月到四月只下二百毫米，必須把雨季的水存起來。只看總雨量，就看不出差別。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-hard-029",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "一月平均氣溫：臺北約十六度，阿里山約六點五度。阿里山的位置比臺北更南邊，為什麼反而比較冷？",
+      "choices": [
+        "阿里山離海洋比較近",
+        "越往南邊，氣溫就越低",
+        "阿里山冬天沒有太陽",
+        "阿里山的海拔高很多"
+      ],
+      "answer": 3,
+      "explanation": "一般來說越靠近赤道越溫暖，但阿里山海拔超過二千公尺，高度的影響比南北位置更大。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-030",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "水庫快見底了，工廠、農民和家庭都需要用水。下面哪個做法最公平，也最能長久？",
+      "choices": [
+        "不必管它，等颱風來了就有水",
+        "公開水情，各方節水並分配用量",
+        "全部給農民，因為他們最早用水",
+        "全部給工廠，因為工廠賺最多錢"
+      ],
+      "answer": 1,
+      "explanation": "水是大家共用的資源，要讓資訊公開、各方都節約，再討論怎麼分配。只給一方不公平，等颱風更是把問題交給運氣。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Aa-III-4"
+      ]
+    },
+    {
+      "id": "social-g5-hard-031",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "小傑說：「再生能源對環境完全沒有影響。」下面哪一個例子，最能說明這句話不正確？",
+      "choices": [
+        "颱風來襲時，風力發電機要暫停運轉",
+        "在溼地鋪滿太陽能板，水鳥少了棲地",
+        "學校的屋頂裝設太陽能板，省了電費",
+        "燒煤炭發電，會排放出很多的廢氣"
+      ],
+      "answer": 1,
+      "explanation": "要反駁「完全沒有影響」，必須找出再生能源也影響環境的例子。燒煤不是再生能源，不能用來反駁這句話。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-2",
+        "Ab-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-hard-032",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "人們搬家，有時是被家鄉的缺點「推」出去，有時是被別處的優點「拉」過去。下面哪一項屬於「推」的原因？",
+      "choices": [
+        "大城市的薪水比較高",
+        "大城市的醫院比較多",
+        "大城市的交通很方便",
+        "家鄉的工作機會太少"
+      ],
+      "answer": 3,
+      "explanation": "「推力」是原本住的地方不好的條件，「拉力」是目的地吸引人的條件。只有「家鄉工作太少」說的是原本住的地方。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hard-033",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "甲、乙兩地這個月都下了三百毫米的雨。甲地在一天內下完，乙地分成十天慢慢下。哪個說法最合理？",
+      "choices": [
+        "甲地較不會淹水，雨很快就停了",
+        "甲地較易淹水，雨水也較難留住",
+        "乙地較易淹水，因為下雨天數多",
+        "兩地雨量相同，影響也完全相同"
+      ],
+      "answer": 1,
+      "explanation": "短時間下大雨，水來不及排走或滲入地下，容易淹水，又很快流進海裡。總雨量一樣，下的方式不同，影響也不同。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-hard-034",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "地圖上一公分代表實際五百公尺。甲、乙兩村在圖上的直線距離是四公分，但是開車要走六公里。為什麼開車的路比較長？",
+      "choices": [
+        "山路彎曲，不是直線前進",
+        "四公分代表實際的六公里",
+        "地圖上的比例一定算錯了",
+        "開車的速度比走路還要快"
+      ],
+      "answer": 0,
+      "explanation": "直線距離是4×500＝2000公尺，也就是二公里。實際的路要繞過山或河，所以比直線長；速度快慢不會改變路的長度。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-035",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "煉鋼需要大量從國外進口的鐵礦和煤，產品也有不少賣到國外。煉鋼廠設在哪裡最合適？",
+      "choices": [
+        "出產木材的山區裡",
+        "地價便宜的內陸山谷",
+        "客人最多的市中心",
+        "大型國際港口的旁邊"
+      ],
+      "answer": 3,
+      "explanation": "鐵礦和煤又重又多，靠近港口可以直接從船上卸貨，節省運費，產品也方便出口。市中心人多，但地價高又怕汙染；內陸地價便宜，卻要多花很多運費。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bb-III-1",
+        "Ce-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-036",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "某種水果適合種在二十四度以下的地方。原產區的平均氣溫，三十年來從二十三度升到二十五度。果農最可能遇到什麼情形？",
+      "choices": [
+        "原產區不再適合，得找較涼的地方",
+        "原產區更加適合，產量會越來越多",
+        "氣溫只差兩度，完全不會有影響",
+        "要搬到更低、更熱的平地去種植"
+      ],
+      "answer": 0,
+      "explanation": "二十五度已經超過適合的溫度，果農可能要改種別的作物，或往較高較涼的地方移。平均氣溫差兩度，對農作物影響很大。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Ae-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-037",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "某海灘的垃圾，有三成來自本地遊客，三成從河川上游沖下來，四成從國外漂來。要減少垃圾，哪一個做法最完整？",
+      "choices": [
+        "只要請鄰近國家負責，自己不必做",
+        "只要禁止遊客進入，垃圾就會消失",
+        "每年淨灘一次，就能永久解決問題",
+        "宣導遊客、清理河川，並和他國合作"
+      ],
+      "answer": 3,
+      "explanation": "垃圾有三種來源，只處理其中一種，其他的還是會繼續出現。所以個人、政府和各國都要一起努力。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Af-III-3",
+        "Ab-III-3"
+      ]
+    },
+    {
+      "id": "social-g5-hard-038",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "甲村：十四歲以下占百分之八，六十五歲以上占百分之三十五。乙市：十四歲以下占百分之二十，六十五歲以上占百分之十。甲村目前最優先需要哪一項服務？",
+      "choices": [
+        "送餐和接送看病",
+        "擴建小學的教室",
+        "增加嬰兒托育中心",
+        "增設兒童遊戲場"
+      ],
+      "answer": 0,
+      "explanation": "甲村超過三分之一是老年人、小孩很少，所以最需要照顧長者的服務。其他三項比較符合乙市的需要。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-2",
+        "Ca-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-039",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "小芸家每天用水：洗澡一百五十公升、沖馬桶一百二十公升、洗衣一百公升。下面哪個方法一天省下最多水？",
+      "choices": [
+        "馬桶的用水量減少一半",
+        "洗澡的用水量減少兩成",
+        "洗衣的用水量減少三成",
+        "洗澡的用水量減少三成"
+      ],
+      "answer": 0,
+      "explanation": "馬桶省60公升，洗澡兩成是30公升、三成是45公升，洗衣三成是30公升。用水量最大的是洗澡，但減少的比例小，省得不一定最多。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Ce-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hard-040",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "關於霧社事件，有兩種說法（依史料情境改寫）。甲、當時的官方報告：「族人突然暴動。」乙、賽德克族後代口述：「長期被迫勞動，受不了才反抗。」想弄清楚原因，下面哪個做法最好？",
+      "choices": [
+        "只聽後代口述，因為是自己族人",
+        "兩邊說法不同，所以都不能相信",
+        "再找當時的勞役紀錄，互相對照",
+        "只看官方報告，因為是正式文件"
+      ],
+      "answer": 2,
+      "explanation": "不同立場的人會用不同的字眼。找其他資料來對照，例如勞動的次數和工資，才能更接近事實，不能只選一邊。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1",
+        "Ba-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-041",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "阿公說這張老照片是 1955 年拍的。照片裡，全家正圍著看電視節目。已知臺灣第一家電視臺在 1962 年開播。下面哪個推論最合理？",
+      "choices": [
+        "照片是假的，因為以前沒有電視機",
+        "阿公親自在場，所以年代一定正確",
+        "電視臺開播的年代，一定是寫錯了",
+        "照片可能拍得更晚，阿公記錯年代"
+      ],
+      "answer": 3,
+      "explanation": "有電視節目可看，應該在 1962 年以後。人的記憶可能出錯，用其他可以查證的事實來檢查，就能發現問題。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-042",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "甲、總統由國民大會代表投票選出；乙、1987 年解除戒嚴；丙、1996 年，第一次由人民直接投票選總統。從甲到丙的變化，最能說明什麼？",
+      "choices": [
+        "總統的任期變得比以前還要長",
+        "人民對投票選舉越來越沒興趣",
+        "國民大會的權力變得越來越大",
+        "人民能直接參與政治的範圍擴大"
+      ],
+      "answer": 3,
+      "explanation": "從代表投票，到解除戒嚴、放寬限制，再到人民自己選總統，可以看出民主逐步發展。資料沒有提到任期或投票興趣。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cd-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hard-043",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "十九世紀後期，淡水是北臺灣最重要的港口，後來被基隆取代。相關的事實有：甲、淡水河口泥沙淤積；乙、基隆港擴建，大船能停靠；丙、鐵路連接基隆和臺北。哪個說法最完整？",
+      "choices": [
+        "基隆人比較多，所以港口比較重要",
+        "只因為泥沙淤積，淡水港才會沒落",
+        "自然環境和交通建設共同造成改變",
+        "只因為有了鐵路，大家才不用淡水"
+      ],
+      "answer": 2,
+      "explanation": "甲是自然環境，乙、丙是人為的建設，三個原因一起影響了結果。歷史的變化常常不是只有一個原因。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Ab-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hard-044",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "對於二二八事件，後來政府公開檔案、向受難者家屬道歉，並訂定紀念日。這些做法最重要的意義是什麼？",
+      "choices": [
+        "面對過去的錯誤，避免再次發生",
+        "讓過去的事從此不必再有人討論",
+        "讓大家多放一天假，可以去旅行",
+        "證明以前的政府從來沒有做錯事"
+      ],
+      "answer": 0,
+      "explanation": "公開真相、道歉和紀念，是承認當時人民的權利受到傷害，也提醒大家珍惜人權和民主。紀念是為了記得，不是為了不再討論。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cd-III-1",
+        "Cd-III-2"
+      ]
+    },
+    {
+      "id": "social-g5-hard-045",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "日治時期，稻米的價格上漲後，許多農民想把甘蔗田改種水稻。糖廠為了留住甘蔗的來源，最可能怎麼做？",
+      "choices": [
+        "請農民把水稻都賣給糖廠",
+        "提高收購甘蔗的價格",
+        "停止使用甘蔗來製糖",
+        "降低收購甘蔗的價格"
+      ],
+      "answer": 1,
+      "explanation": "農民會選收入較高的作物，糖廠要有甘蔗，就得讓種甘蔗也划算。稻米和甘蔗互相搶土地的情形，後來稱為「米糖相剋」。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Da-III-1"
+      ]
+    },
+    {
+      "id": "social-g5-hard-046",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "以前政府宣傳「兩個孩子恰恰好」，後來卻改成發津貼、鼓勵大家生孩子。政策為什麼會有這麼大的轉變？",
+      "choices": [
+        "從擔心孩子太少，變成擔心人口太多",
+        "因為宣傳標語用太久，想換新的說法",
+        "從擔心人口太多，變成擔心孩子太少",
+        "因為以前的人，都不聽政府的宣傳"
+      ],
+      "answer": 2,
+      "explanation": "早期人口增加得很快，擔心糧食和學校不夠；後來出生的孩子越來越少，反而擔心將來工作的人不夠。政策會隨社會情況改變。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cd-III-1",
+        "Ab-III-2"
+      ]
+    }
+  ]
+}
