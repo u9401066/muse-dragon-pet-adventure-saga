@@ -381,3 +381,29 @@
 | `foes/chained-tome-blank.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 112452 | `b67bd4bef60c7d1be9ba8f8fc97f482cee63980ca555317469bbcf87307242e6` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
 | `foes/chained-tome-charge.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 119330 | `7f02ffc2bb9d5dccac5dd8de3e43d5b2804c934353d2277a9c1562801b5461c8` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
 | `foes/chained-tome-restored.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 125914 | `f0aebfe00fe5dddc34e534c0b5af9d988b35851b176dde9ba8e3bc9a674717a3` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
+| `items/item-snow-rim-helm.webp` | 羊皮沿盔 | 256x256 WebP | 11930 | `63694e7926b0ff5e70bf9c59a12c423d32295031b3a59916ffcac1e2e6743f87` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-carter-belt.webp` | 趕車人的腰帶 | 256x256 WebP | 13738 | `e9b5cdc8b4b49da903bd53324a2d98c732c3df458d2032d975f6a2cce0c9a9e6` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-snow-road-bell.webp` | 雪道鈴 | 512x512 WebP | 19624 | `f1ec1f97748463b39db775db9ab23fd9fc5d9e7d75793bf877de403b1641e76b` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-threshing-hat.webp` | 曬麥草帽 | 256x256 WebP | 14364 | `0ca043c3a57c42335f7bf6aa32f738e27474ac71dd01a6cd82ae6992d12d9b43` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-granary-watch-blade.webp` | 穀窖守衛劍 | 512x512 WebP | 18442 | `89cadf739d43a67042ef2eebaa8cb7a7f218ed185e0e7abf53dc4241aab559c9` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-snowpass-mittens.webp` | 雪嶺補皮手套 | 256x256 WebP | 16570 | `ebfdbbe5eee56ebbe5cf47416c24888203b3ac9ec7af26fd4595ee0ec6d604e7` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-granary-wheat-signet.webp` | 穀窖麥穗戒 | 512x512 WebP | 38134 | `37235b4d683999c4a5e122f60c893e15c41aec58686cebf3ebb01cf769991baa` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-debt-sword.webp` | 討債的劍 | 512x512 WebP | 21520 | `70384da86cd5b48eaa0669e6d70003a103e0757a9544d060ea2f93ecc2b6aadb` | ImageGen、ImageMagick，解咒裝備，寫實靜物，透明背景 |
+| `items/item-clinging-ring.webp` | 不肯放手的戒指 | 512x512 WebP | 36346 | `53db91da5ff7f16040628b36c34e4765112602a76efa59b6b225e395c4d4dd8b` | ImageGen、ImageMagick，解咒裝備，寫實靜物，透明背景 |
+| `items/item-watch-straw.webp` | 站崗的稻草 | 256x256 WebP | 16036 | `dc70538de5d3cca0738add253ec48808d99d61e94539e8e6f10e2fe09a604b20` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-bushel-rim.webp` | 量麥斗的石沿 | 256x256 WebP | 14186 | `cfb409d917a7843604d2aab1939fe26b78c66ad4a137b77520356b81dda2cec0` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-gatebook-twine.webp` | 簿子的舊麻繩 | 256x256 WebP | 17790 | `5378daccf57a2441c2ecc8cf365697ec1805ba1144c7fc33f01fbe5ac1f36142` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-carters-onion-cakes.webp` | 車伕的洋蔥餅 | 256x256 WebP | 13994 | `b1f3ebb33edf031ac2410ae62163632b887d95533592c5d4d3df7af14287e7ac` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-bart-barley-broth.webp` | 巴特的麥粒湯 | 256x256 WebP | 15272 | `8650565032fd8b127bc15532a4a091251af8735a5caca5fc23ba9e7c56fd5ec6` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-snowline-apples.webp` | 雪線蜜蘋果 | 256x256 WebP | 13410 | `c6e02c774a9500887f49315841612ca7567426b830e250da5aa5e030fc5f89a2` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-straw-round.webp` | 綠線草墊 | 256x256 WebP | 17260 | `ff784cc34c550a490feb3c60bf983110d315a9767e3a6f992a79c027f46d4dcd` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-hearth-bench.webp` | 爐邊短凳 | 256x256 WebP | 11474 | `a8197f9ade47b5a2eaaedf6f29b6bea492145bb1b9315be6cc637c8c1435c89a` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-snowpost-lamp.webp` | 雪哨小燈 | 256x256 WebP | 11684 | `bb5187e081b3452e91299777bf5b935a9fa36eff6ebbd9859922e213b899de78` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-pierced-ladle.webp` | 穿孔的湯勺 | 256x256 WebP | 6766 | `a28ff79d129e392183eaaaf8e2d7807294ab3d4d8089a5d81c04afa90c5e2bc5` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-one-ear-cup.webp` | 獨耳木碗 | 256x256 WebP | 9564 | `69b332b382e03db629dd02c89b0f3a1da13c57dc06948dc2b655c6c4f6891f70` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-blue-axle-pin.webp` | 藍布車銷 | 256x256 WebP | 9210 | `9b80c1ce192d6bed251a33037cf1d79aa39c7a36ba207fcb7668931e04841534` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-pocket-grain-cart.webp` | 掌心糧車 | 256x256 WebP | 13274 | `015a93408dacf14ae3dc2402db030ddfa1e609abbad45716c06a17bf9de296e6` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-headwater-pebble.webp` | 冰時獸彩石 | 256x256 WebP | 14786 | `75e5c7ccc765733f78d37c341de7f2175d1cd4eabd734e6710613e00971c4391` | ImageGen、ImageMagick，無聲穀窖，冰時獸取材自台灣的山椒魚，見台灣題材查證筆記 A03，寫實靜物，透明背景 |
+| `items/item-upland-trout.webp` | 木刻的鮭 | 256x256 WebP | 7906 | `f38766b3d232f35675985eb0bd7184f9f7e0727dd4615900f67360e5cf471892` | ImageGen、ImageMagick，無聲穀窖，冷溪的鮭取材自櫻花鉤吻鮭，見台灣題材查證筆記 A04，寫實靜物，透明背景 |
+| `items/item-tally-charcoal.webp` | 纏布的木炭 | 256x256 WebP | 9610 | `4758473d907c181fc92f4ce64e87fc59923ce81b495a28789d475fc38a98da5d` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-worn-thimble.webp` | 穿了洞的頂針 | 256x256 WebP | 15446 | `c0176f8cf1608e9e51ad61737caec1ab1d0c59d3cc50d4a3bb5aa4c5405fcf2c` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
