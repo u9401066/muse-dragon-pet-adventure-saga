@@ -61,6 +61,9 @@ import lostCourierHorse_restored from '../../assets/foes/lost-courier-horse-rest
 import tankardImp_blank from '../../assets/foes/tankard-imp-blank.webp';
 import tankardImp_charge from '../../assets/foes/tankard-imp-charge.webp';
 import tankardImp_restored from '../../assets/foes/tankard-imp-restored.webp';
+import chainedTome_blank from '../../assets/foes/chained-tome-blank.webp';
+import chainedTome_charge from '../../assets/foes/chained-tome-charge.webp';
+import chainedTome_restored from '../../assets/foes/chained-tome-restored.webp';
 import millBlade from '../../assets/items/item-mill-blade.webp';
 import ridgeSword from '../../assets/items/item-ridge-sword.webp';
 import doorShield from '../../assets/items/item-door-shield.webp';
@@ -131,6 +134,7 @@ export const FOES: Record<string, { blank: string; charge: string; restored: str
   'bookworm': { blank: bookworm_blank, charge: bookworm_charge, restored: bookworm_restored },
   'lost-courier-horse': { blank: lostCourierHorse_blank, charge: lostCourierHorse_charge, restored: lostCourierHorse_restored },
   'tankard-imp': { blank: tankardImp_blank, charge: tankardImp_charge, restored: tankardImp_restored },
+  'chained-tome': { blank: chainedTome_blank, charge: chainedTome_charge, restored: chainedTome_restored },
 };
 export const SCENES: Record<string, string> = { ...BACKDROP, millstone: BACKDROP['millstone-dawn']! };
 
