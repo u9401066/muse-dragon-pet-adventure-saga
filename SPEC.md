@@ -4,6 +4,8 @@
 > 技術前提：**TypeScript 全棧**（React 19 + TS + Tailwind，與城堡 space 同棧）。
 > 原 Python pet daemon（`~/workspace/pet-bot/pet.py`）改以 TS 重寫，行為引擎規格見 §8。
 > 協作規範見 `AGENTS.md`；本文件定「做什麼、介面長什麼樣、怎樣算完成」。
+> 交叉引用：世界觀/文本 [WORLD.md](WORLD.md)、企劃 [GAME-DESIGN.md](GAME-DESIGN.md)、架構/DB [ARCHITECTURE.md](ARCHITECTURE.md)、里程碑佈局 [ROADMAP.md](ROADMAP.md)（M1–M11，§7 為驗收標準）、來源授權 [REFERENCES.md](REFERENCES.md) / [data/SOURCES.md](data/SOURCES.md)。
+> 美術參考圖（`assets/ref/`，已上傳 repo）：[星火王國地圖](assets/ref/kingdom-map-ref.jpg)、[希爾薇](assets/ref/sylvie-ref.jpg)、[幼龍龍巢](assets/ref/dragon-nest-ref.jpg)、[騎士團出征](assets/ref/knight-order-march-ref.jpg)。
 
 ---
 
@@ -136,6 +138,8 @@
 
 ```
 assets/
+├── ref/      美術參考圖（已上傳）：kingdom-map-ref.jpg（王國地圖樣板）、
+│             sylvie-ref.jpg、dragon-nest-ref.jpg、knight-order-march-ref.jpg
 ├── sylvie/   sylvie-idle.webp, sylvie-attack-01..03.webp, sylvie-block.webp,
 │             sylvie-hurt.webp, sylvie-victory.webp, sylvie-combo.webp
 ├── dragon/   dragon-hatchling-idle.webp, dragon-hatchling-breath.webp, …
@@ -567,7 +571,7 @@ syncWorkXp(): { xpGained: number; sources: string[] }        // 每2小時讀各
 
 ## 8. Python Daemon → TS 移植規格
 
-原 `pet.py` 行為引擎 1:1 移植至 `src/dragon/behavior.ts`，數值不變：
+原 `pet.py` 行為引擎 1:1 移植至 `src/engine/dragon.ts`（草稿 code 已落地，daemon CLI 在 `daemon/pet.ts`），數值不變：
 
 - 行為表八項（覓食/打盹/撒嬌/探險/發呆/搞怪/巡邏/想你）：基礎權重、需求修正、台詞池、效果值照原表，台詞改幼龍口吻（原表為通用寵物，移植時改寫並擴充每行為 ≥4 句）。
 - 需求修正函數：`hunger_low`（hunger<35 → ×3，否則 ×0.3）、`energy_low`（energy<35 → ×3 / ×0.3）、`energy_high`（energy>65 → ×2 / ×0.4）、`bond_high`（×(0.5 + bond/50)）。
