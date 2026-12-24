@@ -378,3 +378,5 @@
 | `items/item-yellow-oar-pennant.webp` | 槳上的黃旗 | 256×256 WebP，透明背景 | 8770 | `39ceab3454b48e862c624e28c57ef9b98f714df44ceb423a363bb80ad9da69eb` | ImageGen、ImageMagick，三燈港物品圖示，小木槳綁著有鹽漬的黃旗，花邊與袖套相同 |
 | `items/item-pocket-sheep.webp` | 船上的木羊 | 256×256 WebP，透明背景 | 12124 | `c07374e88a7b83ebc1114bca4379847e91694b2a7b35f92b3a791cc589820893` | ImageGen、ImageMagick，三燈港物品圖示，白木小羊，蹄下沾著炭灰 |
 | `items/item-split-homecoming-shell.webp` | 對半的貝殼 | 256×256 WebP，透明背景 | 12510 | `297bc947c50e0bf54c87de93e8947734a19ec9794bd741ec2c599f751003bba5` | ImageGen、ImageMagick，三燈港物品圖示，兩片碎殼上的淡紅紋路可以合在一起 |
+| `scenes/ch-g3-harbor-bowl--g01.webp` | C8 第五只碗・漢克的燈 | 1080x720 WebP | 213502 | `ecd30841c54f1d01a16561942ee219a02bf4d57aa62e059401ed7642280df148` | ImageGen，手抄本墨線淡彩、羊皮紙暈邊、霧藍與琥珀光，漢克提燈看半白霧鐘，回家掛燈照亮旅店門把 |
+| `scenes/ch-g3-harbor-bowl--x01.webp` | C8 第五只碗・漢克的燈 | 1080x720 WebP | 192770 | `d8f8cc4a141a7ac0f66a49f20031b670954410e4f9a4ef7d39c50b0b582cdf54` | ImageGen，手抄本墨線淡彩、羊皮紙暈邊、霧藍與琥珀光，漢克提燈看半白霧鐘，回家掛燈照亮旅店門把 |
