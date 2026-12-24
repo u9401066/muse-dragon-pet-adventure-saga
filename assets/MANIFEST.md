@@ -288,3 +288,6 @@
 | `battle/east-post.webp` | 東境哨站戰鬥背景 | 1600×900 WebP | 291544 | `7b8a0c92849f42f326466998559e23f7f76510bd089143f5fb15b49257b6fdfa` | ImageGen、ImageMagick，晨霧中的營地，烽火台旁有拒馬，空旗座立在瞭望台前，下方三分之一留作平地 |
 | `battle/turnback-reef.webp` | 回頭礁戰鬥背景 | 1600×900 WebP | 306236 | `808909df595b1f3c939118451ac5ecd05fc6879995a920bd1ffb82444b309ff0` | ImageGen、ImageMagick，退潮的濕亮礁岸，沉船僅餘半截，桅杆繫著褪色紅緞帶，下方三分之一留作平地 |
 | `battle/east-bridge.webp` | 東橋遺址戰鬥背景 | 1600×900 WebP | 318832 | `e031938026220c2e83862ebde42a6ab8a659939c46f76f855930bdbb2cd17a27` | ImageGen、ImageMagick，乾河床旁立著舊界碑，夕陽照過石拱橋斷處，下方三分之一留作平地 |
+| `battle/tower-scales.webp` | 衡塔對證・演出試稿 | 1600x900 WebP | 286858 | `f9ca04f6a1a0e954f9cb8dc2f94324efac84cb452ee92381c3afc56dd0c4fa5f` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
+| `battle/masters/glenn-stand.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 110996 | `5ea902ea6dca5409b93387b5c818bd489ea7bc2e030166d7561647821aad9a27` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
+| `battle/masters/glenn-yield.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 108926 | `169087d0e4b8063e085e5f2d110df611e638e51e9a90e290528a71a62569ee80` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
