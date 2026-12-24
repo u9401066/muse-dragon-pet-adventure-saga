@@ -121,3 +121,12 @@
 | `foes/old-treant-blank.webp` | 老樹人失名 | 1024×1024 WebP，透明背景 | 169036 | `9b7c4dff61a0f788af57669d8be0b96501348338e3ca340d2b20948c94b082e0` | ImageGen、ImageMagick，中古奇幻圖鑑，老樹人向左，老橡樹鬍鬚覆苔，背後樹皮淡成墨稿，左上光、手繪墨線 |
 | `foes/old-treant-charge.webp` | 老樹人蓄力 | 1024×1024 WebP，透明背景 | 200208 | `6ef6fa4b5bd0b58235269fd73776642d09699dab270d3d4e7ba9c1ab8b73e48f` | ImageGen、ImageMagick，中古奇幻圖鑑，老樹人向左，雙臂高舉，一側樹根拔地，左上光、手繪墨線 |
 | `foes/old-treant-restored.webp` | 老樹人復名 | 1024×1024 WebP，透明背景 | 246722 | `565ebde1fbefcd67d14a6782e79bb64778c8df6410a5ee1bfc0c31af51228d89` | ImageGen、ImageMagick，中古奇幻圖鑑，老樹人向左，枝頭冒出新綠，手指托住鳥巢，左上光、手繪墨線 |
+| `foes/prow-siren-blank.webp` | 船首塞壬像失名 | 1024×970 WebP，透明背景 | 119722 | `5d755d27a8d9dabad5806492aabbc9ed45488725a355afd331a2afc0b642d6ef` | ImageGen、ImageMagick，中古奇幻圖鑑，船首塞壬像向左，木翼與斷船板淡成墨稿，穿海綠長袍的木雕低頭伸手，左上光、手繪墨線 |
+| `foes/prow-siren-charge.webp` | 船首塞壬像蓄力 | 1024×970 WebP，透明背景 | 158668 | `00ac83d351dc4b532808a2bebd65256f7ae741ac76e00b6d28b801cc406e8d82` | ImageGen、ImageMagick，中古奇幻圖鑑，船首塞壬像向左，仰頭唱歌，掌上捲起海霧，左上光、手繪墨線 |
+| `foes/prow-siren-restored.webp` | 船首塞壬像復名 | 1024×970 WebP，透明背景 | 120222 | `3c2299b301f25c8a95e81bdb72ccf20dc3d2b69dc63af2aa2b1283f6842479d6` | ImageGen、ImageMagick，中古奇幻圖鑑，船首塞壬像向左，木翼漆色恢復，扶住船首閉眼微笑，左上光、手繪墨線 |
+| `foes/hollow-armor-blank.webp` | 空盔甲失名 | 1024×1024 WebP，透明背景 | 99816 | `db91fcdd30ba9429ab053e62ee10abe49fc118bd9a22096323266e8b9a783ba5` | ImageGen、ImageMagick，中古奇幻圖鑑，空盔甲向左，頭盔浮在護頸上方，雙手拄劍，紅披風一側淡成墨稿，左上光、手繪墨線 |
+| `foes/hollow-armor-charge.webp` | 空盔甲蓄力 | 1024×1024 WebP，透明背景 | 136748 | `027ff6d6e9d18d3887afddfd5bb2f6f5403e2dc8cbd91b1a2a9a455d681065a5` | ImageGen、ImageMagick，中古奇幻圖鑑，空盔甲向左，弓步向前，雙手舉劍過頂，左上光、手繪墨線 |
+| `foes/hollow-armor-restored.webp` | 空盔甲復名 | 1024×1024 WebP，透明背景 | 96240 | `58c4f5ed1526a49b3ee155ddaad7a97ce7e45464d97f02648496d4826c84fd7a` | ImageGen、ImageMagick，中古奇幻圖鑑，空盔甲向左，單膝跪地，雙手將劍橫放在膝上，左上光、手繪墨線 |
+| `foes/ink-wraith-blank.webp` | 墨漬鬼影失名 | 1024×945 WebP，透明背景 | 132006 | `cb60ad44cae3847ea21519dd5814d739c63af86cc619fbcd0c14ab6c120454af` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，白羽筆別在兜帽，墨影從羊皮紙伸出手，左上光、手繪墨線 |
+| `foes/ink-wraith-charge.webp` | 墨漬鬼影蓄力 | 1024×945 WebP，透明背景 | 153638 | `5be3ea318e70daba933e13007baafd79c038bb0882b15867f1576c4dbe71cc27` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，衣袖化成墨潮，捲起羽筆，左上光、手繪墨線 |
+| `foes/ink-wraith-restored.webp` | 墨漬鬼影復名 | 1024×945 WebP，透明背景 | 131250 | `713499cf942118c003cdbbbb32360c17849f18ca7ad4d0954448307dd42e1a00` | ImageGen、ImageMagick，中古奇幻圖鑑，墨漬鬼影向左，還原成羊皮紙手抄本單頁，金箔小鳥和藤蔓取代文字，左上光、手繪墨線 |
