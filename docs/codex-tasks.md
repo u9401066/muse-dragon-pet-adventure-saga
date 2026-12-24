@@ -9,18 +9,18 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | 包 | 內容 | 可以改的檔案 | 優先 |
 |---|---|---|---|
 | ~~C1 戰鬥主角動作~~ | ✅ 已收下並接進遊戲：希爾薇 4 動作、幼龍 3、少年龍 3 | — | 完成 |
-| **C2 失名者（長期）** | 十八種 ✅ 已收下。**先畫 `chained-tome`（封印書庫已經用到，現在是墨線圖）**，其餘照 [`monster-list.md`](monster-list.md) 往下畫，已有檔案的跳過 | `assets/foes/**`、`foes.json`、`bestiary.md` | 1 |
+| **C2 失名者（長期）** | 十九種 ✅ 已收下，已寫好的章節全部到齊。接著照 [`monster-list.md`](monster-list.md) 畫雁歸驛的 `stele-turtle`、`ink-carp`、`lost-goose` | `assets/foes/**`、`foes.json`、`bestiary.md` | 3 |
 | **C3 小地圖補件** | 整套與 15 件物件 ✅ 已接進遊戲。**新的補件清單見 [`map-art-list.md`](map-art-list.md) C 節** | `assets/map/**` | 2 |
-| **C4 戰鬥手感與平衡** | 十五種破綻、五種龍息演出 ✅ 已收下。接著依試玩回饋調數值；「營火夜談」（落敗後）見 [`play-ideas.md`](play-ideas.md)，**等主人決定再動工** | `src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/world/BattleScene.ts`、`tests/duel.smoke.ts` | 2 |
+| **C4 戰鬥手感與換裝** | 營火夜談 ✅ 由 Claude 完成。**接著做兩件事**，見 C4 小節：①四種新怪補破綻 ②把換裝補齊。**血量、傷害、週期改由 Muse 調**，請不要動 | `src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/battle-art.ts`、`src/ui/world/BattleScene.ts`、`tests/duel.smoke.ts`、`assets/battle/worn/**` | 1 |
 | ~~C5 裝備與用品圖~~ | ✅ 12 件已收下並接進遊戲。只剩重畫 2 件，見 C5 小節 | `assets/items/**` | 3 |
 | **C10 人物設定圖** | 27 人 ✅ 全部通過。下一批是兩章新場景的人物，見 [`npc-list.md`](npc-list.md)，沒有設定圖的才畫 | `assets/ref/npc-*.webp` | 1 |
 | **C6 人物立繪** | 漢克、艾克、妮莎、魯本、蒂莉 ✅ 已收下。**設定圖都通過了，可以把其餘的立繪畫完**，見 [`portrait-list.md`](portrait-list.md)；兩章新場景的諾拉、賽勒斯、墨婆婆優先 | `assets/portraits/**`、`assets/scenes/**` | 1 |
 | ~~C7 戰鬥背景~~ | ✅ 12 張已收下，`crossroads-inn` 雨夜版也已換上。其餘等後面章節的劇本 | `assets/battle/*.webp` | 完成 |
-| **C8 劇情插圖** | 12 張 ✅ 已收下，無聲穀窖整章到齊。**接著畫三燈港、雷痕崖、封印書庫**，已有檔案的跳過，見 [`scene-list.md`](scene-list.md) | `assets/scenes/**` | 1 |
+| **C8 劇情插圖** | 只畫**主線**（檔名 `ch-` 開頭），支線（`q` 開頭）改由 Muse 畫。先畫序章三張與 `ch-g3-millstone-wall--t01`（孩子一打開遊戲就會看到），再接三燈港、雷痕崖、岔路旅店、封印書庫。見 [`scene-list.md`](scene-list.md) | `assets/scenes/ch-*` | 1 |
 | **C9 裝備與物品（長期）** | `g3-1`、`g3-2` 文字與圖 ✅ 全部通過。接著往下做，一次最多同時交四包。見 [`item-plan.md`](item-plan.md) | `src/content/goods/**`、`assets/items/**`、`src/ui/art-list.ts`（自動產生） | 1 |
 | **C11 龍的外觀** | 五種單氣息 ✅ 全部通過並接進遊戲。雙氣息十種等青年龍的內容接近時再畫 | — | 暫停 |
-| **C12 大地圖圖章** | `castle`、`millstone`、`oak-1` ✅ 通過，**照這三張的畫風畫完其餘 45 張**；`mountain-1` 要重畫，意見見 [`map-art-list.md`](map-art-list.md) A 節 | `assets/maps/stamps/**` | 1 |
-| **C13 地圖圖示與會動的東西（新）** | 圖示 18 張、小船與海鷗等 12 張。圖示請一次畫完整套。見 [`map-art-list.md`](map-art-list.md) B 節 | `assets/icons/**`、`assets/maps/life/**` | 1 |
+| **C12 大地圖圖章** | 28 張 ✅ 已收下並畫進全圖。還缺：五座塔、丘陵 3、橡樹 2、松樹 2、殘柱 2、枯草 2、船 2、海蛇、雲、羅盤、標題框 | `assets/maps/stamps/**` | 1 |
+| ~~C13 地圖圖示與會動的東西~~ | ✅ 30 張全部收下。任務標記、小船、海鷗、烏鴉、羊群、炊煙、鯨尾已接進遊戲 | — | 完成 |
 
 `assets/MANIFEST.md` 每包都會用到：各自在自己分支加在檔尾，衝突由 Claude 處理。
 
@@ -70,6 +70,21 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 ## C14 地圖上的人物立牌
 
 逐人清單、規格與順序在 [`map-figures.md`](map-figures.md)。先交 `npc-martha`、`npc-tilly` 各三面當樣圖。取代 C3 補件表最後一列。
+
+## C4 補破綻與換裝
+
+**破綻：** `bookworm`、`chained-tome`、`lost-courier-horse`、`tankard-imp` 還沒有破綻（`src/engine/duel.ts` 的 `traits`）。每種一句看得懂的線索，對應牠的來歷；`bun run balance` 的表會列出「待補」。
+
+**換裝現況：** 戰鬥時會畫在身上的有 13 件（劍 2、盾 2、飾品 5、披風 2、鈴 2）。`gear.json` 的 `debt-sword`、`clinging-ring`，以及 `goods/` 裡所有裝備，穿上只有能力，看不到外觀。
+
+1. 先補**看得見的部位**：劍、盾、頭盔、鎧甲、披風、額飾。手套、靴子、腰帶、戒指太小，戰鬥中不畫，只在行囊顯示。
+2. 頭盔與鎧甲不要一件一件疊圖對位，改成**每套一組完整姿勢**：`assets/battle/worn/<套裝代號>-<idle|windup|attack|guard|hurt>.webp`。先做三年級的一套給我看，通過再往下。
+3. 登記改成資料驅動：圖放進資料夾、執行 `bun run content` 就會出現，不要每件手寫 import。
+4. 地圖上的希爾薇先不換裝。
+
+## 長明城的新場景（C3，序章用）
+
+`src/content/maps/everlight.json` 現在有兩件是程式畫的：`prop-tower`（長明塔，720 × 990，塔頂有燈火、正門半開）、`prop-bell`（早課的木鐘架，256 × 368）。另外請畫學徒庭 `bldg-school`（576 × 640，尖窗、門上有書本木牌，不可有文字）。放進 `assets/map/`。
 
 ## C5 重畫兩件
 

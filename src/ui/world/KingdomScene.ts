@@ -22,6 +22,8 @@ export class KingdomScene extends Phaser.Scene {
   private near: PlaceMark | null = null;
   private tick = 0;
   private stuck = 0;
+  /** 天上飛的、海裡游的；只是風景，不擋路 */
+  private life: { img: Phaser.GameObjects.Image; move: (t: number) => void }[] = [];
   constructor() { super('kingdom'); }
 
   create(data: KingdomInit): void {
@@ -35,8 +37,32 @@ export class KingdomScene extends Phaser.Scene {
     for (const [x, y] of data.walked) this.blank.wipe(x * s, y * s, 300, true);
     this.cameras.main.startFollow(this.party, true, 0.14, 0.14);
     this.cameras.main.centerOn(this.party.x, this.party.y);
+    this.stir();
     this.stream();
     this.events.once('shutdown', () => { for (const key of [...this.tiles.keys()]) this.drop(key); });
+  }
+
+  private stir(): void {
+    this.life = [];
+    const { still } = this.d, s = VIEW, stop = (name: string) => this.d.places.find((p) => p.name === name)?.at;
+    const put = (art: string, size: number, move: (img: Phaser.GameObjects.Image, t: number) => void, depth = 90000) => {
+      if (!this.textures.exists(`life-${art}`)) return;
+      const img = this.add.image(0, 0, `life-${art}`).setDepth(depth); img.setScale(size / img.width);
+      const go = (t: number) => move(img, t); go(0); this.life.push({ img, move: go });
+    };
+    /** 繞著一點飛橢圓，翅膀上下拍 */
+    const bird = (kind: string, [x, y]: readonly [number, number], rx: number, ry: number, size: number, phase: number) => put(`${kind}-1`, size, (img, t) => {
+      const a = t / 5200 + phase, wing = Math.floor(t / 260 + phase * 3) % 4 === 0 ? 2 : 1;
+      if (this.textures.exists(`life-${kind}-${wing}`)) img.setTexture(`life-${kind}-${wing}`);
+      img.setPosition((x + Math.cos(a) * rx) * s, (y + Math.sin(a) * ry) * s + Math.sin(t / 700 + phase) * 4).setFlipX(Math.sin(a) > 0);
+    });
+    bird('gull', [600, 1210], 120, 34, 34, 0); bird('gull', [520, 1330], 90, 46, 30, 2.1); bird('gull', [760, 1390], 80, 30, 28, 4);
+    bird('crow', [905, 1130], 70, 40, 30, 1); bird('crow', [860, 1210], 54, 26, 26, 3.4);
+    const farm = stop('雲上牧場'), mill = stop('石磨鎮'), inn = stop('岔路旅店');
+    if (farm) put('flock', 66, (img, t) => { img.setPosition((farm[0] + 46 + Math.sin(t / 9000) * 10) * s, (farm[1] + 16) * s); }, 5);
+    for (const [i, at] of [mill, inn].entries()) if (at) put('smoke', 26, (img, t) => { const u = ((t / 4200 + i * 0.4) % 1); img.setPosition((at[0] + 12) * s + Math.sin(u * 5) * 4, (at[1] - 46) * s - u * 34).setAlpha(still ? 0.5 : Math.sin(u * Math.PI) * 0.65); });
+    // 鯨尾每 14 秒露出水面一次
+    put('whale', 70, (img, t) => { const u = still ? 0.15 : (t / 14000) % 1, up = u < 0.3 ? Math.sin((u / 0.3) * Math.PI) : 0; img.setPosition(300 * s, 1500 * s + (1 - up) * 16).setAlpha(up); }, 5);
   }
 
   private drop(key: string): void {
@@ -75,13 +101,18 @@ export class KingdomScene extends Phaser.Scene {
       if (!paceAt(this.d.terrain, x, y)) return emit('blocked', terrainAt(this.d.terrain, x, y));
     }
   }
-  override update(_: number, delta: number): void {
+  override update(time: number, delta: number): void {
+    if (!this.d.still) for (const l of this.life) l.move(time);
     const dt = Math.min(delta, 50), { kingdom: k, terrain, places } = this.d, s = VIEW;
     const v = hold.on ? 0 : (SPEED * (1 + boots.pace) * dt) / 1000 / s;
     const p = travel(terrain, this.party.x / s, this.party.y / s, stick.x * v, stick.y * v);
     this.feel(dt, v, p);
     this.party.moveTo(p.x * s, p.y * s, dt);
     const ground = terrainAt(terrain, p.x, p.y), sea = ground === 'b';
+    if (sea && Math.hypot(stick.x, stick.y) > 0.1) {
+      const side = Math.abs(stick.x) >= Math.abs(stick.y), art = `life-boat-${side ? 'side' : stick.y > 0 ? 'front' : 'back'}`;
+      if (this.textures.exists(art)) { this.boat.setTexture(art).setFlipX(side && stick.x < 0); this.boat.setScale(70 / this.boat.width); }
+    }
     this.boat.setVisible(sea).setPosition(this.party.x, this.party.y + 12).setDepth(this.party.y - 1);
     this.party.dragon.setAlpha(sea ? 0 : 1);
     this.blank.wipe(this.party.x, this.party.y, 300 * (1 + boots.sight));

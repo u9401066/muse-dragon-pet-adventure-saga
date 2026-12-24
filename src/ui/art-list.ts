@@ -181,6 +181,36 @@ import npc19 from '../../assets/map/npc-thomas.webp';
 import npc20 from '../../assets/map/npc-tilly-back.webp';
 import npc21 from '../../assets/map/npc-tilly-side.webp';
 import npc22 from '../../assets/map/npc-tilly.webp';
+import icon0 from '../../assets/icons/exit-map.webp';
+import icon1 from '../../assets/icons/pin-foe.webp';
+import icon2 from '../../assets/icons/pin-friend.webp';
+import icon3 from '../../assets/icons/pin-hard.webp';
+import icon4 from '../../assets/icons/pin-listen.webp';
+import icon5 from '../../assets/icons/pin-main.webp';
+import icon6 from '../../assets/icons/pin-quest.webp';
+import icon7 from '../../assets/icons/pin-read.webp';
+import icon8 from '../../assets/icons/place-been.webp';
+import icon9 from '../../assets/icons/place-door.webp';
+import icon10 from '../../assets/icons/place-inn.webp';
+import icon11 from '../../assets/icons/place-lit.webp';
+import icon12 from '../../assets/icons/place-new.webp';
+import icon13 from '../../assets/icons/place-ship.webp';
+import icon14 from '../../assets/icons/place-shop.webp';
+import icon15 from '../../assets/icons/place-smith.webp';
+import icon16 from '../../assets/icons/place-tower.webp';
+import icon17 from '../../assets/icons/you-are-here.webp';
+import life0 from '../../assets/maps/life/beam.webp';
+import life1 from '../../assets/maps/life/boat-back.webp';
+import life2 from '../../assets/maps/life/boat-front.webp';
+import life3 from '../../assets/maps/life/boat-side.webp';
+import life4 from '../../assets/maps/life/cart.webp';
+import life5 from '../../assets/maps/life/crow-1.webp';
+import life6 from '../../assets/maps/life/crow-2.webp';
+import life7 from '../../assets/maps/life/flock.webp';
+import life8 from '../../assets/maps/life/gull-1.webp';
+import life9 from '../../assets/maps/life/gull-2.webp';
+import life10 from '../../assets/maps/life/smoke.webp';
+import life11 from '../../assets/maps/life/whale.webp';
 import look0 from '../../assets/battle/looks/branch-breath.webp';
 import look1 from '../../assets/battle/looks/branch-hurt.webp';
 import look2 from '../../assets/battle/looks/branch-idle.webp';
@@ -387,6 +417,40 @@ export const NPC: Readonly<Record<string, string>> = {
   'tilly-back': npc20,
   'tilly-side': npc21,
   'tilly': npc22,
+};
+export const ICON: Readonly<Record<string, string>> = {
+  'exit-map': icon0,
+  'pin-foe': icon1,
+  'pin-friend': icon2,
+  'pin-hard': icon3,
+  'pin-listen': icon4,
+  'pin-main': icon5,
+  'pin-quest': icon6,
+  'pin-read': icon7,
+  'place-been': icon8,
+  'place-door': icon9,
+  'place-inn': icon10,
+  'place-lit': icon11,
+  'place-new': icon12,
+  'place-ship': icon13,
+  'place-shop': icon14,
+  'place-smith': icon15,
+  'place-tower': icon16,
+  'you-are-here': icon17,
+};
+export const LIFE: Readonly<Record<string, string>> = {
+  'beam': life0,
+  'boat-back': life1,
+  'boat-front': life2,
+  'boat-side': life3,
+  'cart': life4,
+  'crow-1': life5,
+  'crow-2': life6,
+  'flock': life7,
+  'gull-1': life8,
+  'gull-2': life9,
+  'smoke': life10,
+  'whale': life11,
 };
 export const LOOK: Readonly<Record<string, string>> = {
   'branch-breath': look0,

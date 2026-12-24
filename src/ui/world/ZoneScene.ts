@@ -23,7 +23,8 @@ export interface ZoneInit {
 }
 /** 目標標記：主線是紅色驚嘆號；支線是藍色，還沒接的用問號 */
 export interface Pin { id: string; kind: 'main' | 'taken' | 'open' }
-const PIN = { main: ['！', '#8f2d1b'], taken: ['！', '#2f5d7c'], open: ['？', '#2f5d7c'] } as const;
+/** 主線是火漆印，支線是藍灰信紙；還沒接下的支線多一個問號 */
+const PIN = { main: ['！', '#8f2d1b', 'icon-pin-main'], taken: ['！', '#2f5d7c', 'icon-pin-quest'], open: ['？', '#2f5d7c', 'icon-pin-quest'] } as const;
 /** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
 interface Actor { o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
 /** 人走到後面會變半透明的立牌 */
@@ -50,7 +51,7 @@ export class ZoneScene extends Phaser.Scene {
   private tinted: (Phaser.GameObjects.Image)[] = [];
   private chests = new Map<string, Phaser.GameObjects.Image>();
   private near: Near | null = null;
-  private marks: { pin: Pin; text: Phaser.GameObjects.Text }[] = [];
+  private marks: { pin: Pin; text: Phaser.GameObjects.Container }[] = [];
   private pins: Pin[] = [];
   /** 目標物件：不走動，也比較容易碰到 */
   private targets = new Set<string>();
@@ -233,8 +234,10 @@ export class ZoneScene extends Phaser.Scene {
       const at = this.spotOf(pin.id), key = at?.join();
       if (!key || seen.has(key)) return [];
       seen.add(key);
-      const [sign, color] = PIN[pin.kind];
-      return [{ pin, text: this.add.text(0, 0, sign, { fontFamily: 'serif', fontSize: '26px', fontStyle: 'bold', color, stroke: '#fbf4dc', strokeThickness: 5, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000) }];
+      const [sign, color, art] = PIN[pin.kind], drawn = this.textures.exists(art), parts: Phaser.GameObjects.GameObject[] = [];
+      if (drawn) parts.push(this.add.image(0, 0, art).setOrigin(0.5, 1).setDisplaySize(38, 38));
+      if (!drawn || pin.kind !== 'main') parts.push(this.add.text(0, drawn ? -6 : 0, sign, { fontFamily: 'serif', fontSize: drawn ? '20px' : '26px', fontStyle: 'bold', color, stroke: '#fbf4dc', strokeThickness: drawn ? 3 : 5, resolution: this.d.dpr }).setOrigin(0.5, 1));
+      return [{ pin, text: this.add.container(0, 0, parts).setDepth(95000) }];
     });
   }
   private spotOf(id: string): [number, number] | null {

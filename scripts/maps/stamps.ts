@@ -11,7 +11,7 @@ export const STAMPS: Record<string, readonly [number, number]> = {
   'hill-1': [56, 30], 'hill-2': [56, 30], 'hill-3': [56, 30],
   'oak-1': [30, 34], 'oak-2': [30, 34], 'oak-3': [30, 34], 'pine-1': [24, 36], 'pine-2': [24, 36],
   'ruin-1': [40, 36], 'ruin-2': [40, 36], 'grass-1': [32, 20], 'grass-2': [32, 20],
-  castle: [190, 165], practice: [64, 48],
+  castle: [132, 115], practice: [64, 48],
   'millstone': [80, 60], 'seven-wells': [80, 60], 'silent-granary': [80, 60], 'scale-tower': [56, 84],
   'crossroads-inn': [90, 60], 'parchment-mill': [80, 60], 'sealed-library': [90, 72], 'book-tower': [56, 84],
   'chime-watch': [72, 76], 'cloud-pasture': [80, 66], 'thunder-cliff': [80, 72], 'star-tower': [56, 84],
@@ -28,7 +28,8 @@ const used = new Set<string>();
 export function stamp(id: string, x: number, y: number, w?: number): string | null {
   const size = STAMPS[id];
   if (!size) throw new Error(`沒有登記的圖章：${id}`);
-  if (!existsSync(url(id))) return null;
+  // 同一組還沒畫齊時，先借用第一張，免得兩種畫風混在一起
+  if (!existsSync(url(id))) { const first = id.replace(/-\d$/, '-1'); return first !== id && existsSync(url(first)) ? stamp(first, x, y, w) : null; }
   used.add(id);
   return `<use href="#stamp-${id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${((w ?? size[0]) / size[0]).toFixed(3)})"/>`;
 }

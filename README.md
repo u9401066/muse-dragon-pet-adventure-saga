@@ -51,6 +51,7 @@
 - [docs/items.md](docs/items.md) — 物品、裝備與商店規則
 - [docs/world-map.md](docs/world-map.md) — 大地圖設計與王國全圖
 - [docs/packs.md](docs/packs.md)：分包下載，走到哪一區才下載哪一區
+- [docs/balance.md](docs/balance.md)：戰鬥數值表，`bun run balance` 產生
 - [docs/play-ideas.md](docs/play-ideas.md)：玩法提案，以及挑戰失敗之後怎麼辦
 - [docs/taiwan.md](docs/taiwan.md)：台灣的特有種、地名與山海怎麼放進故事
 - [docs/volume-plan.md](docs/volume-plan.md)：份量計畫，要多少任務才有預期的遊戲時間

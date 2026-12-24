@@ -297,7 +297,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             setOverlay({ kind: 'survey', place: place.name, picked: [], q: surveyQuestion(kingdom, home, place, grade, Math.random) });
           }}>{save!.progress.surveyed.includes(place.name) ? '再量一次' : `測繪${place.name}`}</button>)}
       {free && <output className="fps">{SAVING[book.current?.state ?? 'saved']}　{fps} FPS</output>}
-      {toast && o?.kind !== 'battle' && <p key={toast.id} className={free ? 'toast low' : 'toast'} role="status">{toast.text}</p>}
+      {toast && o?.kind !== 'battle' && <p key={toast.id} className={free ? 'toast under' : 'toast'} role="status">{toast.text}</p>}
 
       {o?.kind === 'story' && save && <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}>
         <StoryPanel key={`${o.script}/${o.at}`} story={scriptOf(o.script)} place={zone.name} at={o.at} until={o.until} holds={(flag) => has(book.current!.save.progress, flag)}

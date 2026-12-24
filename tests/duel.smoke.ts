@@ -1,6 +1,7 @@
 /** Smoke／edge：回合規則、抽題、打亂選項、測繪題 */
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
+import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
 import { answer, canUse, cast, clueOf, opening, draw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
@@ -214,4 +215,10 @@ test('外觀只影響少年龍，讀圖不全或切回銀白時三種動作一�
     expect(base).toBeDefined();
     expect(mountOf(key, bell)).toEqual(base);
   }
+});
+
+test('數值表是最新的，而且每種對手普通孩子都打得贏', () => {
+  const foes = foeFileSchema.parse(JSON.parse(readFileSync(`${import.meta.dir}/../src/content/foes.json`, 'utf8'))).foes;
+  expect(readFileSync(`${import.meta.dir}/../docs/balance.md`, 'utf8')).toBe(table(foes));
+  for (const f of foes) expect(measure(f, TEAMS[0]!.team, KIDS[1]).win).toBeGreaterThan(0.6);
 });

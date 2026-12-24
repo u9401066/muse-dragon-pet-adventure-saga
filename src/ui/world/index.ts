@@ -2,6 +2,7 @@
 import Phaser from 'phaser';
 import { BattleScene, type BattleInit } from './BattleScene.ts';
 import { dataUri, FIGURES, FOE_ART, loadImage } from './figures.ts';
+import { ICON, LIFE } from '../art-list.ts';
 import { ACTOR_ART, FOES, SCENES, lookTextures } from '../battle-art.ts';
 import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
 import { partySheets, SHEETS, zoneSheets } from './props.ts';
@@ -22,7 +23,9 @@ export class World {
       ...Object.entries(FIGURES).filter(([key]) => !SHEETS[key.replace(/-(side|back)$/, '')]),
       ...Object.entries(FOE_ART).flatMap(([id, a]): [string, string][] => [[`${id}-blank`, a.blank], [`${id}-restored`, a.restored]]),
     ];
+    const drawn = [...['pin-main', 'pin-quest'].map((k) => [`icon-${k}`, ICON[k]] as const), ...Object.entries(LIFE).map(([k, url]) => [`life-${k}`, url] as const)];
     const images = await Promise.all(art.map(async ([key, svg]) => [key, await loadImage(dataUri(svg)).catch(() => null)] as const));
+    images.push(...await Promise.all(drawn.map(async ([key, url]) => [key, url ? await loadImage(url).catch(() => null) : null] as const)));
     const game = new Phaser.Game({
       type: Phaser.AUTO, parent, backgroundColor: '#ecdcb4', banner: false,
       width: parent.clientWidth * dpr, height: parent.clientHeight * dpr,
