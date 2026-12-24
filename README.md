@@ -57,6 +57,8 @@
 - [docs/curriculum-map.md](docs/curriculum-map.md) — **課綱與劇情對照表**：每個學習重點藏在故事哪裡、還缺什麼（含劇情祕密）
 - [docs/battle.md](docs/battle.md) — 喚名戰設計與接手說明（Codex 負責）
 - [docs/bestiary.md](docs/bestiary.md) — 失名者圖鑑：十二隻對手的來歷、真名、招式與外觀
+- [docs/scene-list.md](docs/scene-list.md)：場景與劇情插圖清單，逐張的畫面與出場人物
+- [docs/npc-list.md](docs/npc-list.md)：人物設定清單，長相、衣著、身高與關係
 - [docs/monster-list.md](docs/monster-list.md)：失名者繪製清單，全劇 30 種的姿勢、招式與外觀
 - [docs/elements.md](docs/elements.md)：五種氣息（學科與屬性）的提案
 - [docs/muse-tasks.md](docs/muse-tasks.md) — 給 Muse 的任務單：把養成接進 space
