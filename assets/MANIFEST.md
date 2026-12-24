@@ -39,7 +39,7 @@
 | `battle/millstone-dawn.webp` | 石磨鎮戰鬥背景 | 1600x900 WebP | 380784 | `b272062a436f3378428812b54b2b4267a6c03129278c3fb312b105e6db88783d` | ImageGen、ImageMagick，晨光下的水磨、麥田、糧倉與空曠石板廣場 |
 | `battle/open-road.webp` | 野外大道戰鬥背景 | 1600×900 WebP | 345428 | `c4078a23e6a6f229b839b76a7123698a269c17061820e8b2e488917d6d73a951` | ImageGen、ImageMagick，秋日遠山、零星樹叢與石里程碑，土路上的兩道車轍貫穿前景 |
 | `battle/whisperwood.webp` | 低語林戰鬥背景 | 1600×900 WebP | 325520 | `cc390e0d86eb4c53b6fe03d302dbf8d1be550ade4eca9df1f113d80e152e13e9` | ImageGen、ImageMagick，巨木間斜射的陽光落在林地，苔石旁的樹皮像空白的羊皮紙 |
-| `battle/crossroads-inn.webp` | 岔路旅店戰鬥背景 | 1600×900 WebP | 318130 | `07d1ed76739af02bc8f928582188c14778540eb09f45d9290b36cecf0fb02c93` | ImageGen、ImageMagick，秋夜十字路口的五支木路標，旅店窗光照著停靠的馬車 |
+| `battle/crossroads-inn.webp` | 岔路旅店・初春雨夜 | 1600x900 WebP | 333268 | `35685e45b7438c122e6e19d4a3d4823dc53c6a4e5c834253ba60f4565dc5e7c6` | ImageGen 依原稿修改、ImageMagick 轉檔，雨痕、初春新芽、五片路牌，移除秋色 |
 | `battle/sealed-library.webp` | 封印書庫戰鬥背景 | 1600×900 WebP | 308266 | `d35ed4b91302ae1dfccb22c447a1194f2259c7a9584a065ff7c87878ab47cfa3` | ImageGen、ImageMagick，月光照亮三層書架間的浮塵，鎖鏈閱讀桌與螺旋石階分列兩側 |
 | `battle/goose-relay.webp` | 雁歸驛戰鬥背景 | 1600×900 WebP | 323694 | `c0ef3ad3083e56e4da39bd5946e45538b51ff72ae5e434ff5753655a571170e7` | ImageGen、ImageMagick，黃昏風沙中的東方驛站，殘簷下的題詩白牆與碑亭，石階半埋在沙裡 |
 | `portraits/sylvie-gentle.webp` | 希爾薇對話表情 | 821x1024 WebP | 144862 | `5d31b4f71a235f89d1a790f56b1636fc4b435b8e5d00d4053263757ebda4a2bd` | ImageGen、ImageMagick，以平靜版為基準，銀髮騎士溫柔、堅定、驚訝、哀傷 |
