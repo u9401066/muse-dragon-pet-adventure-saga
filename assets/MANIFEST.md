@@ -161,3 +161,4 @@
 | `portraits/boy-sad.webp` | 小布（難過） | 888×1024 WebP，透明背景 | 163488 | `b7de028c6db7bde9fe6f09abdb3f6ca756b67acda3d397535d466d831d4ad147` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，八歲男孩，過大補丁軟帽、金棕捲髮、缺一顆門牙，雙手拉著赭黃披肩，難過 |
 | `portraits/mira-neutral.webp` | 米菈（平常） | 866×1024 WebP，透明背景 | 134680 | `dd1a216498cd25683087684e803b9cbb8d4fcaebcc276f99e72592d755d9eebf` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，十歲礦工女兒，深棕短髮、磚紅斗篷與深藍衣袖，手捧擦亮的黃銅小礦燈，平常 |
 | `portraits/mira-smile.webp` | 米菈（笑） | 866×1024 WebP，透明背景 | 134750 | `e27ed3b54f49b87aca9aea844d8b193fce16e8cc67543965e862fec66d0e875e` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，十歲礦工女兒，深棕短髮、磚紅斗篷與深藍衣袖，手捧擦亮的黃銅小礦燈，笑 |
+| `scenes/ch-g5-silent-granary--t01.webp` | 第四十一頁・第一章〈車輪唱歌的路〉 | 1080×720 WebP，不透明 | 196268 | `3b8a267016660d1adb305b58a5d37988ea81023262b97e42bf871b492158364a` | ImageGen、ImageMagick，參照補頁人與幼龍的地圖背影，午夜從石屋門口仰望雪線，山壁外有紅火、內有黃燈，深藍水彩與墨線淡入羊皮紙 |
