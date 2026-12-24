@@ -229,7 +229,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             setOverlay({ kind: 'survey', place: place.name, picked: [], q: surveyQuestion(kingdom, home, place, grade, Math.random) });
           }}>{save!.progress.surveyed.includes(place.name) ? '再量一次' : `測繪${place.name}`}</button>)}
       {free && <output className="fps">{fps} FPS</output>}
-      {toast && o?.kind !== 'battle' && <p key={toast.id} className={overlay ? 'toast low' : 'toast'} role="status">{toast.text}</p>}
+      {toast && o?.kind !== 'battle' && <p key={toast.id} className="toast" role="status">{toast.text}</p>}
 
       {o?.kind === 'story' && <StoryPanel key={o.at} story={storyOf(zone)} place={zone.name} at={o.at} until={o.until}
         onAt={(id) => keep(id)} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)}

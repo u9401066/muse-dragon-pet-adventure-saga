@@ -1,4 +1,4 @@
-/** 校銘戰的圖片登記：主角動作、對手、背景。沒有登記的自動改用墨線小人 */
+/** 喚名戰的圖片登記：主角動作、對手、背景。沒有登記的自動改用墨線小人 */
 import type { DragonStage } from '../save/types.ts';
 import millstoneDawn from '../../assets/battle/millstone-dawn.webp';
 import sylvieIdle from '../../assets/battle/actors/sylvie-idle.webp';
@@ -40,7 +40,7 @@ export const ACTOR_ART: Record<string, { perMeter: number; foot: readonly [numbe
 /** 目前有圖的龍階段；青年龍以上先沿用少年龍 */
 export const dragonActor = (stage: DragonStage): 'dragon' | 'juvenile' => (stage === 'egg' || stage === 'hatchling' ? 'dragon' : 'juvenile');
 
-/** 對手姿勢：blank 失銘、charge 蓄力、restored 復原 */
+/** 對手姿勢：blank 失名、charge 蓄力、restored 復名 */
 export const FOES: Record<string, { blank: string; charge?: string; restored?: string }> = {
   'stone-ox': { blank: stoneOxBlank, charge: stoneOxCharge, restored: stoneOxRestored },
   'parchment-wyvern': { blank: parchmentWyvernBlank, charge: parchmentWyvernCharge, restored: parchmentWyvernRestored },

@@ -1,4 +1,4 @@
-/** 人物與失銘者的墨線小人（暫用；正式立繪由 docs/art-tasks.md 提供） */
+/** 人物與失名者的墨線小人（暫用；正式立繪由 docs/art-tasks.md 提供） */
 import { INK } from './ink.ts';
 
 const svg = (w: number, h: number, body: string) =>

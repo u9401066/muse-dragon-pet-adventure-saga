@@ -209,6 +209,53 @@ export const storyChapterSchema = z
 
 export type StoryChapter = z.infer<typeof storyChapterSchema>;
 
+// ── 書庫：獨立短篇閱讀（docs/reading.md）──────────────────────
+
+/** 各年級的篇幅與題數（不含標點以外的空白） */
+export const READING_RULES: Record<number, { min: number; max: number; questions: number }> = {
+  3: { min: 300, max: 560, questions: 4 },
+  4: { min: 400, max: 760, questions: 4 },
+  5: { min: 550, max: 1100, questions: 5 },
+  6: { min: 700, max: 1300, questions: 5 },
+  7: { min: 800, max: 1600, questions: 5 },
+};
+const OUT_OF_WORLD = ['學科', '年級', '單元', '關卡', 'Boss', '小朋友', '同學們', '手機', '電腦', '火車', '電燈', '警察', '先生', '燈籠', '竹簡', '毛筆', '玉米', '馬鈴薯', '番茄', '辣椒', '上帝', '教堂', '聖誕'];
+
+export const readingSchema = z
+  .object({
+    readingId: z.string().regex(/^r[3-7]-\d{3}$/),
+    grade: z.number().int().min(3).max(7),
+    genre: z.enum(['tale', 'letter', 'record', 'guide', 'notice', 'ballad', 'bestiary', 'debate']),
+    title: z.string().min(1).max(16),
+    /** 在哪裡找到它：給玩家看的一句話 */
+    found: z.string().min(1).max(40),
+    source: z.discriminatedUnion('kind', [
+      z.object({ kind: z.literal('original') }),
+      z.object({ kind: z.literal('public-domain'), work: z.string().min(1), author: z.string().min(1), note: z.string().min(1) }),
+    ]),
+    text: z.string().min(1),
+    glossary: z.array(z.object({ word: z.string().min(1), meaning: z.string().min(1) })).min(2).max(8),
+    questions: z.array(readingQuestionSchema),
+    /** draft 只存在 repo；verified 才會進遊戲 */
+    status: z.enum(['draft', 'verified']),
+  })
+  .superRefine((r, ctx) => {
+    const bad = (message: string, ...path: (string | number)[]) => ctx.addIssue({ code: 'custom', path, message });
+    const rule = READING_RULES[r.grade]!, size = r.text.replace(/\s/g, '').length;
+    if (!r.readingId.startsWith(`r${r.grade}-`)) bad('編號的年級與 grade 不符', 'readingId');
+    if (size < rule.min || size > rule.max) bad(`${r.grade} 年級篇幅應為 ${rule.min}–${rule.max} 字，目前 ${size} 字`, 'text');
+    if (r.questions.length !== rule.questions) bad(`${r.grade} 年級應有 ${rule.questions} 題`, 'questions');
+    for (const w of OUT_OF_WORLD) if (r.text.includes(w) || r.title.includes(w)) bad(`出現不合世界觀的詞「${w}」`, 'text');
+    for (const g of r.glossary) if (!r.text.includes(g.word)) bad(`釋義詞「${g.word}」不在文本中`, 'glossary');
+    const levels = r.questions.map((q) => q.level), need = r.grade >= 5 ? ['infer', 'interpret', 'evaluate'] : ['retrieve', 'infer', 'interpret'];
+    for (const l of need) if (!levels.includes(l as (typeof levels)[number])) bad(`缺少 ${l} 層次的題目`, 'questions');
+    r.questions.forEach((q, i) => { if (q.id !== `read-${r.readingId}-${i + 1}`) bad(`題號應為 read-${r.readingId}-${i + 1}`, 'questions', i, 'id'); });
+    // 正解明顯最長會被猜到：全篇最多一題
+    const obvious = r.questions.filter((q) => { const n = q.choices.map((c) => c.length), own = n[q.answer]!; return n.every((x, i) => i === q.answer || own >= x + 4); });
+    if (obvious.length > 1) bad('太多題的正解明顯比其他選項長，容易猜中', 'questions');
+  });
+export type Reading = z.infer<typeof readingSchema>;
+
 // ── 王國全圖（docs/world-map.md）────────────────────────────
 
 const pointSchema = z.tuple([z.number(), z.number()]);
