@@ -447,3 +447,6 @@
 | `map/npc-shipwright.webp` | 三燈港地圖立牌，歐文，正面站姿 | 512x768 WebP | 11444 | `e2d4d73051984d16848e8e4a26623e114a32ea573f81070ca235b599b27be8af` | ImageGen、ImageMagick，依 npc-shipwright 設定稿，中古寫實，禿頂白鬍、帆布工具圍裙，舉起一根鐵釘，正面站姿，墨線輪廓、透明底、無投影 |
 | `map/npc-shipwright-side.webp` | 三燈港地圖立牌，歐文，向右走 | 512x768 WebP | 10956 | `828899a37ee8c0144d474d2b80d5ddb0ada60a7e42298302bc83e3a8eb716ef0` | ImageGen、ImageMagick，依 npc-shipwright 設定稿，中古寫實，禿頂白鬍、帆布工具圍裙，舉起一根鐵釘，向右走，墨線輪廓、透明底、無投影 |
 | `map/npc-shipwright-back.webp` | 三燈港地圖立牌，歐文，背面站姿 | 512x768 WebP | 9768 | `21a5e80310830128328bf727d6de2e2d3624b66ebed5ad7907a491d1e12e7e38` | ImageGen、ImageMagick，依 npc-shipwright 設定稿，中古寫實，禿頂白鬍、帆布工具圍裙，舉起一根鐵釘，背面站姿，墨線輪廓、透明底、無投影 |
+| `foes/chained-tome-blank.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 112452 | `b67bd4bef60c7d1be9ba8f8fc97f482cee63980ca555317469bbcf87307242e6` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
+| `foes/chained-tome-charge.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 119330 | `7f02ffc2bb9d5dccac5dd8de3e43d5b2804c934353d2277a9c1562801b5461c8` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
+| `foes/chained-tome-restored.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 125914 | `f0aebfe00fe5dddc34e534c0b5af9d988b35851b176dde9ba8e3bc9a674717a3` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
