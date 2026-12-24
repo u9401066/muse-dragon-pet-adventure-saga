@@ -112,3 +112,9 @@
 | `foes/loose-page-charge.webp` | 帳頁蓄力 | 1024×840 WebP，透明背景 | 80800 | `33417ff5c5837d7900c4cbf5ed383e2ef9726966f8040798fa3a01afbd0af6af` | ImageGen、ImageMagick，歐洲中古失名者，帳頁蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/loose-page-restored.webp` | 帳頁復名 | 1024×840 WebP，透明背景 | 69130 | `a49e8f21bc05ed5ebaab50b1f870a7cf448696d0caa6856292967be57e3c5859` | ImageGen、ImageMagick，歐洲中古失名者，帳頁復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `battle/silent-granary.webp` | 無聲穀窖戰鬥背景 | 1600×900 WebP | 252430 | `ffb45d50d6b4aac6f91fe8baf895b094c8a58dbafbca5fd7ebf8210d121f759e` | ImageGen、ImageMagick，山腹石窖空了十六年，只有穀格一角留有幾粒麥子，兩座燭台、天秤、窗光與空石地 |
+| `portraits/glenn-neutral.webp` | 葛蘭（平常） | 893×1024 WebP，透明背景 | 122404 | `ce5e20021732a0ce23f6c7ed5a6099c7606eec9815ac5b445219cf92354f7b7d` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十餘歲的司庫，寬肩、灰鬢、深藍羊毛斗篷、舊鑰匙，雙手捧木碗熱湯，平常 |
+| `portraits/glenn-weary.webp` | 葛蘭（疲倦） | 893×1024 WebP，透明背景 | 123674 | `67dcb6847b156488d06ccd2af311c16fd44e56826bf9d4b0614baa3a1a087aeb` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十餘歲的司庫，寬肩、灰鬢、深藍羊毛斗篷、舊鑰匙，雙手捧木碗熱湯，疲倦 |
+| `portraits/glenn-exposed.webp` | 葛蘭（被問倒） | 893×1024 WebP，透明背景 | 122944 | `03fadc1db93cc2631192101ad9b79bfaaea5f0c06d3bb07a0355bfda3044fc94` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十餘歲的司庫，寬肩、灰鬢、深藍羊毛斗篷、舊鑰匙，雙手捧木碗熱湯，被問倒 |
+| `portraits/bart-neutral.webp` | 巴特（平常） | 918×1024 WebP，透明背景 | 161912 | `1a227fd6ce3dcad95597f3369711a0a0ed78b72f5d53376d653247adfe52124c` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，六十多歲老廚子，白鬍子、木長勺、補丁圍裙，手臂有鍋沿的舊燙疤，平常 |
+| `portraits/bart-gentle.webp` | 巴特（溫和） | 918×1024 WebP，透明背景 | 160724 | `2e7485dc17adfdf892f614c68e12a81e94bc00495717329454ded796252dfc6b` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，六十多歲老廚子，白鬍子、木長勺、補丁圍裙，手臂有鍋沿的舊燙疤，溫和 |
+| `portraits/bart-sad.webp` | 巴特（難過） | 918×1024 WebP，透明背景 | 163584 | `6be614afb1ccd2cc3c4e2c6c087fc99fa68626e7bcadbe2b7e24e742320b048d` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，六十多歲老廚子，白鬍子、木長勺、補丁圍裙，手臂有鍋沿的舊燙疤，難過 |
