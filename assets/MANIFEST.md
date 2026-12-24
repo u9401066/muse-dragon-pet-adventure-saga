@@ -200,3 +200,5 @@
 | `ref/npc-torben.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 116636 | `22ee71474c6199856402a96b464104102ff5d310b92dc8b1a1236ba1ce19224c` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
 | `ref/npc-dugan.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 117768 | `c7ffd5d419c99921483d76e0bbeebafac62a68ae875aa21dbedbc4f19f63548f` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
 | `ref/npc-ada.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 107170 | `78844d755bf66f69e73ef9a0405b114ef885313e495ac8fc02f6a1b16664d6d2` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `ref/npc-kober.webp` | 無聲穀窖與三燈港・人物設定 | 1600x1000 WebP | 109134 | `e6dbb3f4488884ff98190f916fbae9d7b9213b76f6e39d87894060285d2d5cb3` | ImageGen 依人物清單繪製、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `ref/npc-finn.webp` | 無聲穀窖與三燈港・人物設定 | 1600x1000 WebP | 128778 | `4c7e09ca579d527ee7212738df3e3475ef417c2310093941db21466105fe6a11` | ImageGen 依人物清單繪製、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
