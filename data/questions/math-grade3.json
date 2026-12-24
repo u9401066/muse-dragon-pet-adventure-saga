@@ -179,28 +179,6 @@
       ]
     },
     {
-      "id": "math-g3-frac-009",
-      "unitId": "math-3-fraction",
-      "type": "choice",
-      "prompt": "20 顆星星的 1/4 是幾顆？",
-      "answer": 1,
-      "explanation": "把 20 平均分成 4 份，20÷4＝5。",
-      "difficulty": 3,
-      "status": "published",
-      "author": "muse",
-      "sourceNote": "原創題目",
-      "zhuyin": false,
-      "choices": [
-        "4 顆",
-        "5 顆",
-        "10 顆",
-        "16 顆"
-      ],
-      "curriculumCodes": [
-        "N-3"
-      ]
-    },
-    {
       "id": "math-g3-mul-010",
       "unitId": "math-3-muldiv",
       "type": "choice",
@@ -306,22 +284,6 @@
         "14",
         "16"
       ],
-      "curriculumCodes": [
-        "N-3"
-      ]
-    },
-    {
-      "id": "math-g3-div-015",
-      "unitId": "math-3-muldiv",
-      "type": "fill",
-      "prompt": "144÷12＝？（填入數字）",
-      "answer": "12",
-      "explanation": "12×12＝144，所以 144÷12＝12。",
-      "difficulty": 3,
-      "status": "published",
-      "author": "muse",
-      "sourceNote": "原創題目",
-      "zhuyin": false,
       "curriculumCodes": [
         "N-3"
       ]

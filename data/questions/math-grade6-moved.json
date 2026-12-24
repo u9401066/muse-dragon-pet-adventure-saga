@@ -1,0 +1,50 @@
+{
+  "subject": "math",
+  "grade": 6,
+  "questions": [
+    {
+      "id": "math-g6-dec-004",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "7.2÷0.9 的答案是多少？",
+      "answer": 1,
+      "explanation": "被除數和除數同時乘以 10：72÷9＝8。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目；原題號 math-g5-dec-004，依領綱移到六年級",
+      "zhuyin": false,
+      "choices": [
+        "0.8",
+        "8",
+        "9",
+        "80"
+      ],
+      "curriculumCodes": [
+        "N-6"
+      ]
+    },
+    {
+      "id": "math-g6-dec-010",
+      "unitId": "math-6-mixed",
+      "type": "choice",
+      "prompt": "0.36÷0.04 的答案是多少？",
+      "answer": 1,
+      "explanation": "同時乘以 100：36÷4＝9。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目；原題號 math-g5-dec-010，依領綱移到六年級",
+      "zhuyin": false,
+      "choices": [
+        "0.9",
+        "9",
+        "90",
+        "1.44"
+      ],
+      "curriculumCodes": [
+        "N-6"
+      ]
+    }
+  ]
+}

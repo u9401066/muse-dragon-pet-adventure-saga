@@ -1,0 +1,198 @@
+{
+  "subject": "math",
+  "grade": 4,
+  "questions": [
+    {
+      "id": "math-g4-frac-009",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "20 顆星星的 1/4 是幾顆？",
+      "answer": 1,
+      "explanation": "把 20 平均分成 4 份，20÷4＝5。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目；原題號 math-g3-frac-009，依領綱移到四年級",
+      "zhuyin": false,
+      "choices": [
+        "4 顆",
+        "5 顆",
+        "10 顆",
+        "16 顆"
+      ],
+      "curriculumCodes": [
+        "N-4"
+      ]
+    },
+    {
+      "id": "math-g4-div-015",
+      "unitId": "math-4-mixed",
+      "type": "fill",
+      "prompt": "144÷12＝？（填入數字）",
+      "answer": "12",
+      "explanation": "12×12＝144，所以 144÷12＝12。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目；原題號 math-g3-div-015，依領綱移到四年級",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-4"
+      ]
+    },
+    {
+      "id": "math-g4-hub-014",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "長方形長 8 公分、寬 5 公分，周長是幾公分？",
+      "choices": [
+        "13公分",
+        "21公分",
+        "40公分",
+        "26公分"
+      ],
+      "answer": 3,
+      "explanation": "長方形有 2 條長和 2 條寬。8 + 5 = 13，13 × 2 = 26，周長是 26 公分。只算 8 + 5 的話，只有走了半圈。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-014（角、正方形和長方形）；解析為本專案補寫；原題號 math-g3-hub-014，依領綱移到四年級",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-4"
+      ]
+    },
+    {
+      "id": "math-g4-hub-015",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "正方形的周長是 36 公分，一邊長幾公分？",
+      "choices": [
+        "6公分",
+        "12公分",
+        "9公分",
+        "18公分"
+      ],
+      "answer": 2,
+      "explanation": "正方形的 4 條邊一樣長，周長是 4 條邊的總長，所以一邊長是 36 ÷ 4 = 9 公分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-015（角、正方形和長方形）；解析為本專案補寫；原題號 math-g3-hub-015，依領綱移到四年級",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-4"
+      ]
+    },
+    {
+      "id": "math-g4-hub-038",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "三角形三邊各長 7、9、12 公分，周長是幾公分？",
+      "choices": [
+        "27公分",
+        "28公分",
+        "16公分",
+        "21公分"
+      ],
+      "answer": 1,
+      "explanation": "周長是三條邊的總長：7 + 9 + 12 = 28 公分。只加其中兩條邊的話，就沒有繞完一圈。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-038（角、正方形和長方形）；解析為本專案補寫；原題號 math-g3-hub-038，依領綱移到四年級",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-4"
+      ]
+    },
+    {
+      "id": "math-g4-hub-043",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "24 顆糖的 3/8 是幾顆？",
+      "choices": [
+        "9顆",
+        "21顆",
+        "11顆",
+        "3顆"
+      ],
+      "answer": 0,
+      "explanation": "把 24 顆平分成 8 份，每份 24 ÷ 8 = 3 顆，3/8 是其中的 3 份，3 × 3 = 9 顆。3 顆只是 1/8 而已。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "classroom-hub",
+      "sourceNote": "chrisyeh891216-ui/classroom-hub@0fffe3c ma3-043（分數）；解析為本專案補寫；原題號 math-g3-hub-043，依領綱移到四年級",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-4"
+      ]
+    },
+    {
+      "id": "math-g4-cc5-010",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "下列哪一個時刻，時針和分針所成的角是鈍角？",
+      "choices": [
+        "1 點整",
+        "2 點整",
+        "3 點整",
+        "5 點整"
+      ],
+      "answer": 3,
+      "explanation": "3 點整是直角。1 點整、2 點整兩針張開比直角小，是銳角；5 點整兩針張開比直角大，是鈍角。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #10（MIT，見 data/licenses/congcong-school.txt）；原題號 math-g3-cc5-010，依領綱移到四年級",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-4"
+      ]
+    },
+    {
+      "id": "math-g4-cc5-011",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "下列哪一個時刻，時針和分針所成的角是銳角？",
+      "choices": [
+        "9 點整",
+        "10 點整",
+        "8 點整",
+        "7 點整"
+      ],
+      "answer": 1,
+      "explanation": "9 點整兩針成直角。10 點整時針離 12 比 9 點近，張開比直角小，是銳角；8 點整、7 點整張開比直角大，是鈍角。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #11（MIT，見 data/licenses/congcong-school.txt）；原題號 math-g3-cc5-011，依領綱移到四年級",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-4"
+      ]
+    },
+    {
+      "id": "math-g4-cc5-012",
+      "unitId": "math-4-mixed",
+      "type": "choice",
+      "prompt": "時鐘從 12 點整開始走，在 1 點整、2 點整、3 點整……這些整點中，時針和分針第一次形成鈍角是在幾點整？",
+      "choices": [
+        "3 點整",
+        "4 點整",
+        "5 點整",
+        "6 點整"
+      ],
+      "answer": 1,
+      "explanation": "1 點、2 點是銳角，3 點整是直角，過了 3 點時針再往前走，角就比直角大。所以第一次是鈍角的整點是 4 點整。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #12（MIT，見 data/licenses/congcong-school.txt）；原題號 math-g3-cc5-012，依領綱移到四年級",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-4"
+      ]
+    }
+  ]
+}
