@@ -1,0 +1,22 @@
+# 依賴與建置產物
+node_modules/
+dist/
+*.tsbuildinfo
+
+# 金鑰與環境設定（範例放 .env.example）
+.env
+.env.*
+!.env.example
+
+# 正式存檔與本地資料庫（絕不進 repo，見 AGENTS.md）
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+*.sqlite-shm
+*.sqlite-wal
+
+# 系統與日誌
+.DS_Store
+*.log
