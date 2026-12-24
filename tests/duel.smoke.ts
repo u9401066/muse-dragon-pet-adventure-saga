@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
 import { answer, canUse, cast, draw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
-import { ACTOR_ART, FOES, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
+import { ACTOR_ART, HEIGHT, FOES, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS } from '../src/engine/gear.ts';
 import { FOE_ART } from '../src/ui/world/figures.ts';
 
@@ -79,6 +79,14 @@ test('smoke：每個地點、每個年級的測繪題都有四個不同選項與
       expect([stop.name, grade, new Set(q.choices).size]).toEqual([stop.name, grade, 4]);
       expect(q.explanation).toContain(q.choices[q.answer]!.replace(/ .*/, ''));
     }
+  }
+});
+
+test('希爾薇與龍的待機圖、特效和替代圖共用身高基準', () => {
+  expect(HEIGHT).toEqual({ sylvie: 1.60, dragon: 0.70, juvenile: 1.50 });
+  for (const id of ['sylvie', 'dragon', 'juvenile'] as const) {
+    const pixels = { sylvie: 850, dragon: 700, juvenile: 840 };
+    expect(pixels[id] / ACTOR_ART[id]!.perMeter).toBeCloseTo(HEIGHT[id]);
   }
 });
 

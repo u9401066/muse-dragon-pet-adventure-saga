@@ -4,12 +4,11 @@ import type { Foe } from '../../content/schema.ts';
 import type { Intent } from '../../engine/duel.ts';
 import type { DragonStage } from '../../save/types.ts';
 import { loadImage } from './figures.ts';
-import { ACTOR_ART, dragonActor, mountOf, type Worn } from '../battle-art.ts';
+import { ACTOR_ART, HEIGHT, dragonActor, mountOf, type Worn } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
 
 export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage }
 
-const HEIGHT = { sylvie: 1.7, dragon: 0.7, juvenile: 1.5 };
 type Hero = keyof typeof HEIGHT;
 interface Actor { img: Phaser.GameObjects.Image; x: number; y: number; scale: number; tall: number; art: string }
 
@@ -49,7 +48,7 @@ export class BattleScene extends Phaser.Scene {
     // 幼龍蹲在腳邊；少年龍以上站在希爾薇身後
     const kind = dragonActor(data.stage);
     this.dragon = small ? this.hero(kind, W * .414, H * .975) : this.hero(kind, W * .31, H * .83);
-    for (const [a, r] of [[this.sylvie, 0.4], [this.dragon, small ? 0.3 : 0.6], [this.foe, data.foe.height * 0.42]] as const)
+    for (const [a, r] of [[this.sylvie, HEIGHT.sylvie * .24], [this.dragon, small ? 0.3 : 0.6], [this.foe, data.foe.height * 0.42]] as const)
       this.add.ellipse(a.x, a === this.foe ? floor : a.y, r * 2 * this.m, r * 0.36 * this.m, 0x2a1a0c, 0.3).setDepth(1);
     this.foe.img.setDepth(2); this.sylvie.img.setDepth(3); this.dragon.img.setDepth(small ? 4 : 1.8);
     for (const [a, ms] of [[this.sylvie, 1500], [this.dragon, 1050], [this.foe, 1700]] as const) this.breathe(a, ms);
