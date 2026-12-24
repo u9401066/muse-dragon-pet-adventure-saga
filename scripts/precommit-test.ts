@@ -7,6 +7,7 @@
  * 新增模組時同步更新下方對照表（先做後報標記）。
  */
 import { execSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 
 interface Rule {
   pattern: RegExp;
@@ -23,6 +24,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/questions|data\/questions|data\/examples)\//, label: '題庫', tests: ['./tests/content.smoke.ts'], validateJson: true },
   { pattern: /^(src\/save|dev-saves|server\/src\/db)\//, label: '存檔', tests: ['./tests/save.smoke.ts', './tests/engine.edge.ts'] },
   { pattern: /^src\/ui\//, label: '畫面', tests: ['./tests/engine.smoke.ts'] },
+  { pattern: /^data\/[^/]+\.json$/, label: '課綱與 schema', tests: ['./tests/content.smoke.ts'] },
   { pattern: /^(src\/content|assets)\//, label: '內容', tests: ['./tests/content.smoke.ts'], validateJson: true },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
   // 共用型別/schema 變更：受影響模組全部（仍不跑無關模組）
@@ -50,13 +52,13 @@ if (codeFiles.length === 0) {
 
 const tests = new Set<string>();
 const labels = new Set<string>();
-let validateJson = false;
+const contentJson = new Set<string>(); // 只驗題庫/劇本檔，不含課綱、schema、存檔等其他 JSON
 for (const file of codeFiles) {
   for (const rule of RULES) {
     if (rule.pattern.test(file)) {
       labels.add(rule.label);
       rule.tests.forEach((t) => tests.add(t));
-      if (rule.validateJson && file.endsWith('.json')) validateJson = true;
+      if (rule.validateJson && file.endsWith('.json') && existsSync(file)) contentJson.add(file);
     }
   }
 }
@@ -67,9 +69,8 @@ console.log(`[precommit] 變更模組：${[...labels].join('、') || '（未對�
 execSync('bun x tsc --noEmit', { stdio: 'inherit' });
 
 // 2) 題庫/內容 JSON schema 驗證（只驗變更檔）
-if (validateJson) {
-  const jsonFiles = codeFiles.filter((f) => f.endsWith('.json'));
-  execSync(`bun run scripts/validate-content.ts ${jsonFiles.join(' ')}`, { stdio: 'inherit' });
+if (contentJson.size > 0) {
+  execSync(`bun run scripts/validate-content.ts ${[...contentJson].join(' ')}`, { stdio: 'inherit' });
 }
 
 // 3) 增量 smoke + edge test

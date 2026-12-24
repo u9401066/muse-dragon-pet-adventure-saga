@@ -11,6 +11,9 @@ export const subjectSchema = z.enum([
   'chinese', 'math', 'english', 'science', 'social', 'art', 'health', 'integrated',
 ]);
 
+/** 適用年級：2＝練習場、3–6＝國小、7＝國一（WORLD §8） */
+export const gradeSchema = z.number().int().min(2).max(7);
+
 export const questionSchema = z
   .object({
     id: z.string().min(1),
@@ -43,7 +46,7 @@ export type Question = z.infer<typeof questionSchema>;
 /** 一學科一年級一檔（data/questions/<subject>-grade<grade>.json） */
 export const questionFileSchema = z.object({
   subject: subjectSchema,
-  grade: z.number().int().min(1).max(6),
+  grade: gradeSchema,
   questions: z.array(questionSchema),
 });
 
@@ -67,6 +70,20 @@ const effectSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('decoration'), id: z.string().min(1) }),
 ]);
 
+/** 閱讀題（WORLD §6.3）：四層次，答案必須能從殘卷文本找到根據 */
+export const readingQuestionSchema = z
+  .object({
+    id: z.string().min(1),
+    level: z.enum(['retrieve', 'infer', 'interpret', 'evaluate']),
+    prompt: z.string().min(1),
+    choices: z.array(z.string().min(1)).length(4),
+    answer: z.number().int().min(0).max(3),
+    explanation: z.string().min(1),
+  })
+  .refine((q) => new Set(q.choices).size === q.choices.length, { message: '選項不可重複' });
+
+export type ReadingQuestion = z.infer<typeof readingQuestionSchema>;
+
 const storyNodeSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('narration'),
@@ -80,6 +97,15 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     expr: exprSchema.optional(),
     text: z.string().min(1),
     zhuyin: z.string().optional(),
+    next: z.string().min(1),
+  }),
+  /** 殘卷：推動劇情的閱讀測驗文本 */
+  z.object({
+    type: z.literal('passage'),
+    title: z.string().min(1),
+    text: z.string().min(1),
+    glossary: z.array(z.object({ word: z.string().min(1), meaning: z.string().min(1) })).optional(),
+    questions: z.array(readingQuestionSchema).min(2).max(6),
     next: z.string().min(1),
   }),
   z.object({
@@ -116,7 +142,9 @@ export const storyChapterSchema = z
   .object({
     chapterId: z.string().min(1),
     title: z.string().min(1),
-    gradeBand: z.tuple([z.number().int().min(1).max(6), z.number().int().min(1).max(6)]),
+    /** draft 不進正式遊戲 */
+    status: z.enum(['draft', 'published']),
+    gradeBand: z.tuple([gradeSchema, gradeSchema]),
     unlock: z.object({ type: z.string().min(1) }).passthrough(),
     cover: z.string().optional(),
     startNode: z.string().min(1),
@@ -141,7 +169,16 @@ export const storyChapterSchema = z
     };
     check(ch.startNode, ['startNode']);
     for (const [id, node] of Object.entries(ch.nodes)) {
-      if (node.type === 'narration' || node.type === 'line') check(node.next, ['nodes', id, 'next']);
+      if (node.type === 'narration' || node.type === 'line' || node.type === 'passage') {
+        check(node.next, ['nodes', id, 'next']);
+      }
+      if (node.type === 'passage') {
+        for (const g of node.glossary ?? []) {
+          if (!node.text.includes(g.word)) {
+            ctx.addIssue({ code: 'custom', path: ['nodes', id, 'glossary'], message: `釋義詞「${g.word}」不在文本中` });
+          }
+        }
+      }
       if (node.type === 'choice') node.options.forEach((o, i) => check(o.next, ['nodes', id, 'options', i, 'next']));
       if (node.type === 'branch') {
         check(node.then, ['nodes', id, 'then']);

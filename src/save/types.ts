@@ -64,9 +64,12 @@ export interface SubjectProgress {
   unitsDone: string[];
 }
 
+/** 適用年級：2＝練習場、3–6＝國小、7＝國一（WORLD §8） */
+export type Grade = 2 | 3 | 4 | 5 | 6 | 7;
+
 export interface SaveData {
   version: 1;
-  player: { name: string; grade: 1 | 2 | 3 | 4 | 5 | 6; coins: number };
+  player: { name: string; grade: Grade; coins: number };
   dragon: {
     name: string;
     stage: DragonStage;
@@ -111,7 +114,7 @@ export interface SaveData {
 }
 
 /** 新手存檔預設值（dev-saves/newbie.json 與此對齊） */
-export function defaultSave(playerName = '小騎士', grade: SaveData['player']['grade'] = 3): SaveData {
+export function defaultSave(playerName = '小騎士', grade: Grade = 3): SaveData {
   const subjects = Object.fromEntries(
     SUBJECTS.map((s) => [s, { answered: 0, correct: 0, mastery: 0, unitsDone: [] }]),
   ) as unknown as Record<Subject, SubjectProgress>;
@@ -144,7 +147,7 @@ export function defaultSave(playerName = '小騎士', grade: SaveData['player'][
     inventory: [{ item: 'star-berry', count: 3 }],
     visitorLog: [],
     workXpLog: [],
-    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 2 },
+    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3 },
     sync: { rev: 0, updatedAt: now, deviceId: 'dev' },
   };
 }
