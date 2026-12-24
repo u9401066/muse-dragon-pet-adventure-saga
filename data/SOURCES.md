@@ -95,7 +95,16 @@
 |---|---|---|---|---|
 | 縣市學生學習能力檢測（國立臺中教育大學） | https://saaassessment.ntcu.edu.tw/ExamReleases | 106、108–115 年題本，三、五年級共 49 份（國 18、數 18、英 9、自 4）；抽查 3 份為每份 25–30 題，PDF 題本＋xlsx 答案，免登入 | 頁面**未標示授權**，僅有 © 臺中教育大學。著作權法第 9 條第 1 項第 5 款排除「依法令舉行之各類考試試題」，但本檢測是否適用須向主辦單位確認 | 現在：難度與題型基準，不收錄原題。確認後：可考慮收錄 |
 | congcong-school（台灣版） | https://github.com/ismylofe/congcong-school | 台灣版只有三上數學 9 單元 124 題（JSON，四級難度）；三上國語尚未有內容 | **MIT**；README 自述題目全部原創 | **已匯入** `data/questions/math-grade3-congcong.json`：逐題讀過並以程式驗算；難度 4 併入 3；授權全文在 `data/licenses/`。**同 repo 其餘數百檔簡體題庫不可用**：對應大陸教科書，部分依課本 OCR 出題，MIT 不涵蓋教材權利，課綱也不同 |
-| classroom-hub | https://github.com/chrisyeh891216-ui/classroom-hub | 1–6 年級國英數社自 2,617 題，JSON，附 108 課綱代碼 | **未標示**；PR 自述原創，由 AI 協作產生 | 規模與格式最合適，但須先請作者授權 |
+| classroom-hub | https://github.com/chrisyeh891216-ui/classroom-hub | 1–6 年級國英數社自 2,617 題，JSON，附 108 課綱代碼，無解析 | **未標示**；程式註解自述「自原創」，提交紀錄為與 Claude 協作產生。五年級約 198 題出自「1F library」，原始來源不明且無法逐題辨識 | **主人 2026-12-24 指示使用**；先匯入三、五年級，重新解題比對答案並補寫解析後上架。作者若有異議即下架 |
+| taiwan-exam-bank | https://github.com/sancola1219-collab/taiwan-exam-bank | 國小三至六年級國英數社自 624 題、國一 7 科 216 題，JSON，**每題附詳解** | **未標示**；README 自述教師原創，規範明文禁止抄襲試題與課文 | 國一與四、六年級的首選，待主人決定是否使用 |
+| 國教院數學素養試題（第一期，2020） | https://www.naer.edu.tw/upload/1/10/doc/2687/數學-「素養導向試題研發人才培訓計畫（第一期）」數學科試題研發成果.pdf | 約 38 個生活情境題組，多數為五年級，附評分說明；PDF、多為非選擇題 | 文件內載明 **CC 姓名標示-非商業性-相同方式分享**（優先於官網的資料開放宣告） | 本遊戲免費時可改寫為五年級情境題；須獨立檔案、標示出處、同授權釋出 |
+| 國教院官網其他文件 | https://www.naer.edu.tw/PageDoc?fid=324 | 政府網站資料開放宣告 | 允許無償重製、改作、再授權，須註明出處；**個別文件另有聲明者從其聲明**（例：多份教師培訓簡報為「非商業性、禁止改作」） | 逐份確認後使用 |
+| TASA 範例試題（國教院） | https://tasal.naer.edu.tw/dsa/dsa | 國小國語、數學、英語、自然、社會部分釋出題，PDF | 尚未確認（本環境連不上該站） | 待確認 |
+| 四年級國語學力檢測整理 | https://github.com/floralinlolo-max/xueli-chinese-g4 | 110–115 年官方題本 180 題，JSON，解析為 AI 整理 | 整理者未標示授權；試題本身見上列學力檢測的著作權說明，選文可能另有著作權 | 待確認學力檢測可用後，四年級國語優先 |
+| 國中教育會考歷屆試題 | https://cap.rcpet.edu.tw/examination.html | 107–115 年官方題本 | 智慧局簡報把依《國民小學及國民中學成績評量準則》舉行的試題列為不受著作權保護，但提醒應向主管機關確認；題中引用的文章、圖片可能另有權利 | 九年級程度，國一只能挑選，非優先 |
+| yuhuanstudio/gsm8k_zhtw | https://huggingface.co/datasets/yuhuanstudio/gsm8k_zhtw | GSM8K 繁中機器翻譯 | Apache-2.0 | 譯文生硬（同一人名前後不一、用美元），只當改寫底稿 |
+| TIMSS／PIRLS 公開題 | https://www.sec.ntnu.edu.tw/ 、https://cacler.hku.hk/hk/content/basic/5675 | 四年級科學、閱讀 | IEA 保留權利，用於評量或教材須事先取得許可 | 只當難度參考 |
+| 不採用 | sanguo-learning-tactics（明文不轉授權）、renmei-grade5-review 與 grade4-exam（綁定課文或含出版社題庫）、mathtest（臺南市檢測，題目為圖片） | — | — | — |
 | learning-island-grade3 | https://github.com/SinLiongToo/learning-island-grade3 | 三至九年級，README 自述三年級逾千題 | **未標示** | 須先請作者授權 |
 | KentQuiz_game | https://github.com/kentxchang-goedutw/KentQuiz_game | 內建 180 題範例與匯入格式 | **未標示** | 僅參考結構 |
 | GSM8K | https://huggingface.co/datasets/openai/gsm8k | 英文數學應用題 | **MIT** | 五年級應用題改寫 |
