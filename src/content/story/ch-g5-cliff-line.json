@@ -1,0 +1,851 @@
+{
+  "chapterId": "ch-g5-cliff-line",
+  "title": "刮掉的一行",
+  "status": "published",
+  "gradeBand": [
+    5,
+    6
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "cast": {
+    "shepherd": "葛妲",
+    "copyist": "席恩",
+    "ruben": "魯本",
+    "nisha": "妮莎",
+    "ike": "艾克"
+  },
+  "startNode": "t01",
+  "nodes": {
+    "t01": {
+      "type": "tale",
+      "title": "第一章　朝同一邊歪的樹",
+      "text": "到了第四天，路上的樹全都歪了。\n\n不是一棵兩棵，是每一棵。樹幹往東斜，樹枝也往東伸，像一群人正要出門，忽然被叫住，就那樣站了一輩子。幼龍歪著頭看，看久了，自己也跟著歪了過去。\n\n「是風。」希爾薇替牠把小披風的扣子扣緊，「高原上一年到頭颳西風。樹還小的時候，就學會了。」\n\n風真的很大。它把你說出口的話吹到身後去，你得轉過臉，才聽得見自己說了什麼。草全貼著地，只有石頭不動。石頭上又疊著石頭，一堆一堆，齊腰高，沿著路往前排。\n\n「起霧的時候看不見路，就從這一堆走到下一堆。」希爾薇說。\n\n你們走到第二十三堆，路邊出現一塊木板，四個角各釘了三根釘子。板上夾著一疊巴掌大的羊皮紙籤，被風翻得啪啪響。你按住最上面那張。\n\n「明日晴，風如常。星塔。」\n\n第二張寫的是「明日晴，風如常」。第三張，第四張，一直翻到第十張，都是同一句話，同一種墨色，連「晴」字最後一筆往上勾的樣子，都一模一樣。\n\n「星塔每天送一張來嗎？」幼龍問。\n\n路旁有個歇腳的鹽販，替你回答了：「十天送一回，一回送十張。省事嘛。」\n\n「可是第十天的天氣，」你說，「十天以前怎麼會知道？」\n\n鹽販張開嘴，想了想，把帽子往下拉。「星塔說的，」他說，「星塔不會錯。」\n\n他說，整座高原只有一個人不看這塊板子。崖頂那個放羊的，十六年了，逢人就說那年冬天有過一場大雷雨，把天都劈開了。可是星塔的簿子寫得清清楚楚，那天是晴天。「那一晚我就在路上趕車，」鹽販說，「真打過雷，我會不記得？」\n\n「那她怎麼說？」\n\n「還能怎麼說？記錯了嘛。大家勸她改口，她不改。」他從車上拿出一包鹽，塞到你手裡，「人倒是不壞。你們要是上去，替我把這個帶給她。上回她說要下雨，我沒信，淋壞了半車鹽。」\n\n他推起車子，往西邊下山去了。\n\n太陽很大，天上一朵雲也沒有。你抱著那包鹽，看他走遠，看了好一會兒才發現哪裡不對勁。那麼好的晴天，他的車上，嚴嚴實實地蓋著一張上過蠟的厚布。",
+      "glossary": [
+        {
+          "word": "歇腳",
+          "meaning": "走累了，停下來休息"
+        },
+        {
+          "word": "嚴嚴實實",
+          "meaning": "蓋得很緊，一點縫也沒有"
+        }
+      ],
+      "next": "a00"
+    },
+    "a00": {
+      "type": "branch",
+      "if": {
+        "flag": "done:ch-g5-silent-granary"
+      },
+      "then": "a00a",
+      "else": "a00b"
+    },
+    "a00a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "葛蘭說過，風最大的山崖上，有個不改口的牧羊人。",
+      "en": "Lord Glenn told us about a shepherd who never changed her story.",
+      "next": "a01"
+    },
+    "a00b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "neutral",
+      "text": "大家都說她記錯了。我想先聽聽她自己怎麼說。",
+      "en": "Everyone says she is wrong, but I want to hear her first.",
+      "next": "a01"
+    },
+    "a01": {
+      "type": "narration",
+      "text": "崖頂散著四十隻羊。一個戴歪帽子的婦人站在羊群中間，牧杖的彎頭磨得發亮。她沒有看你們，看的是門上那串羊鈴。",
+      "en": "Forty sheep stood on the cliff. An old shepherd was watching the bell on her door.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "鹽放桌上。會託人帶鹽來的，都是淋過雨的人。",
+      "en": "Put the salt on the table. He got wet, so he sent it.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是他說他不相信妳。",
+      "en": "But he said that he did not believe you.",
+      "listen": "believe",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "他嘴上不信。今天他的車蓋了布沒有？",
+      "en": "His mouth did not believe me. Did he cover his cart today?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "隔著一道石牆，有個鬍子花白的男人直起腰來。他腳邊堆著石頭，看起來正在修牆，也聽了好一會兒了。",
+      "en": "A man with a gray beard stood behind a stone wall. He was listening while he fixed it.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "又是那場雷雨？那晚我就站在院子裡，一絲風也沒有。",
+      "en": "That storm again? I was outside that night, and there was no wind at all.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "星星亮得像撒了一地鹽。那是我和弟弟分家的日子，忘不掉。",
+      "en": "The stars were as bright as salt. I will never forget that night.",
+      "listen": "bright",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "我記得的是雷。打在那棵老樹上，光和聲音一起到。",
+      "en": "I remember thunder. It hit that old tree. The light and the sound came together.",
+      "listen": "thunder",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "樹是被雷劈過，我沒說不是。可是哪一年劈的，誰說得準？",
+      "en": "Lightning hit the tree, yes. But which year was it? Nobody can say.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "奇怪。他們兩個，沒有一個在說謊。",
+      "en": "This is strange. Neither of them is telling a lie.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "前天有個過路人，問的也是這件事。五十來歲，空著手，站著卻像握著長矛。",
+      "en": "Two days ago, a stranger asked me, too. He stood like a guard, but he had no spear.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "他掃乾淨我的門階，天沒亮就往南走了。南邊明明沒有路。",
+      "en": "He cleaned my steps and left before the sun came up. He went south, but there is no road.",
+      "listen": "before",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "想知道簿子怎麼寫，去北邊小屋找席恩。簿子是他抄的。",
+      "en": "If you want to see the book, ask Sean in the north hut. He copied it.",
+      "listen": "copied",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "觀星小屋裡只有一張床、一張桌子，和一扇朝天開的木窗。架上擺滿舊簿子，每本書脊都寫著年份，一點灰也沒有。",
+      "en": "The hut had one bed, one table and a window to the sky. The old books were very clean.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "借看可以，請先洗手。那年一月七日寫的是晴，我沒有抄錯。",
+      "en": "You may read it, but wash your hands first. The book says it was sunny on January seventh.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "他說得很快，像一扇早就關好的門。可是他伸手去抽那一本的時候，連書脊都沒有看，手自己就知道在哪裡。",
+      "en": "He spoke fast, like a closed door. But his hand found the book without looking.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "星塔星象簿・抄本",
+      "text": "封面內側寫著抄寫的規矩：\n\n「星塔每一本簿子都抄兩份，一份留在塔裡，一份存在雷痕崖的小屋，免得一場火把天空燒掉。原簿有什麼，抄本就有什麼。墨漬、蟲洞、刮痕，一律照樣畫下，不可代為補字。」\n\n下面是記天象的規矩：\n\n「鈴數：天亮以前登塔，翻一次沙漏，數塔頂八只銅鈴一共響幾聲。冰厚：日落以前，量院子裡的水盆。天色：日落以前寫定。日落以後的事，寫進第二天。」\n\n翻到那年冬天的一月，一天占一行：\n\n一日　鈴五十八聲。冰三指。晴。\n二日　鈴六十一聲。冰三指。晴。\n三日　鈴五十聲。冰三指。陰。西北角那只沒有響，是鈴舌凍住了。敲掉冰，又響了。\n四日　鈴四十四聲。冰三指。晴。\n五日　鈴二十三聲。冰三指。晴。\n六日　（此處刮去）\n七日　鈴舌送修，未數。冰，無。晴。\n八日　（原簿無字）\n九日　鈴舌送修，未數。冰一指。晴。\n十日　鈴舌送修，未數。冰四指。晴。\n十一日　鈴舌裝回。鈴七十二聲。冰四指。晴。\n\n抄的人在六日那一行畫了一個長方框，框邊用很小的字寫著：\n\n「刮痕長四指。前後幾行，從『鈴』字到『晴』字，也差不多長四指，可見原來寫滿了一行。刮得很深，羊皮紙薄得透光。對著燈斜斜地看，開頭還留著半個『鈴』字，後面的數目看不出來。依規矩，不補。」",
+      "glossary": [
+        {
+          "word": "墨漬",
+          "meaning": "墨水滴到或暈開留下的髒痕"
+        },
+        {
+          "word": "代為",
+          "meaning": "替別人做"
+        },
+        {
+          "word": "鈴舌",
+          "meaning": "掛在鈴裡面的小錘，敲到鈴邊才會響"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ch-g5-cliff-line-p01-1",
+          "level": "retrieve",
+          "prompt": "一月三日，西北角的鈴沒有響。簿子怎麼記這件事？",
+          "choices": [
+            "沒有寫原因，只在旁邊畫了一個長方框",
+            "寫下是鈴舌凍住了，敲掉冰以後又響了",
+            "寫下八只鈴都壞了，要送下山修理",
+            "把鈴數刮掉，改寫成「鈴舌送修，未數」"
+          ],
+          "answer": 1,
+          "explanation": "三日那一行寫著：「西北角那只沒有響，是鈴舌凍住了。敲掉冰，又響了。」畫框的是六日那一行；「鈴舌送修」要到七日才出現。"
+        },
+        {
+          "id": "ch-g5-cliff-line-p01-2",
+          "level": "infer",
+          "prompt": "把一日到五日的鈴數，用高低不同的點連成一條線。這條線會是什麼樣子？",
+          "choices": [
+            "一路往上升，三日那天升得最多",
+            "忽高忽低，看不出來是往上還是往下",
+            "五天幾乎一樣高，像一條平平的路",
+            "先升一點，再往下掉，五日掉最多"
+          ],
+          "answer": 3,
+          "explanation": "五天的鈴數是 58、61、50、44、23。一日到二日多了 3 聲；接著少 11 聲、少 6 聲、少 21 聲。從四日到五日，掉得最多。也就是說，風已經一天比一天小了。"
+        },
+        {
+          "id": "ch-g5-cliff-line-p01-3",
+          "level": "infer",
+          "prompt": "抄寫的人在框邊寫了幾行小字。根據這些小字，六日那一行原來寫了什麼，我們能確定到什麼程度？",
+          "choices": [
+            "原來寫滿一行，開頭是「鈴」，數目不明",
+            "原來只寫了一個數目，其他地方是空白的",
+            "原來寫著「有暴風」，被人改成了「晴」",
+            "原來什麼都沒有寫，是抄寫的人自己畫了框"
+          ],
+          "answer": 0,
+          "explanation": "小字寫著「可見原來寫滿了一行」、「開頭還留著半個『鈴』字，後面的數目看不出來」。至於刮掉的是不是「有暴風」，框邊並沒有說，那是猜的。"
+        },
+        {
+          "id": "ch-g5-cliff-line-p01-4",
+          "level": "interpret",
+          "prompt": "七日那一行寫著「冰，無」。和前後幾天放在一起看，這兩個字透露了什麼？",
+          "choices": [
+            "那天的水盆被人搬走，所以沒有量",
+            "那天風太大，把盆裡的冰吹跑了",
+            "那天忽然變得很暖，過兩天又冷回來",
+            "那天和平常一樣，只是抄寫的人忘了記"
+          ],
+          "answer": 2,
+          "explanation": "一日到五日都是「冰三指」，七日忽然「無」，九日又結了「一指」，十日「四指」。盆裡的水不結冰，表示那天特別暖，然後很快又變冷。寫「無」表示量過了，盆裡真的沒有冰。"
+        },
+        {
+          "id": "ch-g5-cliff-line-p01-5",
+          "level": "evaluate",
+          "prompt": "高原上的人說：「簿子寫著七日是晴天，可見那天夜裡沒有雷雨。」這句話最大的漏洞在哪裡？",
+          "choices": [
+            "七日的鈴送修了，所以那一行寫的字都不算數",
+            "七日的「晴」日落前就寫好了，管不到夜裡",
+            "抄本是別人抄的，內容一定和原來的簿子不一樣",
+            "雷痕崖離星塔很近，兩個地方的天氣會相同"
+          ],
+          "answer": 1,
+          "explanation": "規矩寫著：「天色：日落以前寫定。日落以後的事，寫進第二天。」所以七日夜裡要是有雷雨，應該記在八日那一行，而八日偏偏「原簿無字」。簿子並沒有說那一夜是晴天。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "八日那一行是空的。六日那一行，又是誰刮掉的？",
+      "en": "The line for the eighth is empty. And who scraped the line for the sixth?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "我只管抄。框是我畫的，刮痕不是我的。",
+      "en": "I only copied it. I drew the box, but I did not scrape the page.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "封底掉出一張舊籤，正面是「明日晴，風如常」。翻過來，背面有一行匆忙的字：「塔頂八只鈴都壞了，命學徒即刻送下山修理。一月六日。」你問席恩，以前有沒有人問過這些。",
+      "en": "An old note fell out of the book. The back said that all eight bells were broken.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "沒有。大家只問七日寫了什麼，問完就走了。",
+      "en": "No. They only asked about the seventh, and then they left.",
+      "listen": "asked",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "寫簿子的伊蓮大人是我老師。天上每一顆星，都是她教我認的。",
+      "en": "Lady Elaine wrote the book. She was my teacher, and she taught me every star.",
+      "listen": "taught",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "就在這時候，屋裡好像少了什麼。窗板不響了，門縫不響了，書頁也不動了。過了一會兒你才明白，是風停了。",
+      "en": "Then something was missing. The window was quiet. The door was quiet. The wind had stopped.",
+      "listen": "stopped",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "幼龍豎起耳朵，牠說牠聽得見羊在吃草。席恩走到窗邊，伸出手掌等了很久。然後他把窗子閂上，閂了兩道。",
+      "en": "Sean held his hand out of the window and waited. Then he closed it and locked it twice.",
+      "listen": "waited",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "石屋門上的羊鈴垂著，一只也不動。屋裡，有個小女孩踩著凳子往牆上釘木釘，釘子之間牽著一條紅毛線。",
+      "en": "The bell on the door did not move. Inside, a girl was putting red wool on the wall.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "nisha",
+      "text": "鈴響得多，釘子就高；響得少就低。六日是空的，我不知道該釘在哪裡。",
+      "en": "I put a nail high if the bells rang a lot. But where do I put the sixth?",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "坐下，聽我說。妮莎，我說一句妳寫一句，一個字也別改。",
+      "en": "Sit down and listen. Nisha, write my words, and do not change them.",
+      "listen": "change",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "葛妲說的那一夜",
+      "text": "奶奶說，我寫。她說一句，我寫一句，她不准我改。　妮莎\n\n那年一月六日，我是被吵醒的。被什麼吵醒？被安靜吵醒的。那時候我在這片崖上已經住了四十四年，門板沒有一天不響。那天早上，門不響，窗不響，門口的羊鈴也不響。我躺在床上，聽見自己吞口水的聲音。\n\n羊比我先知道。牠們不肯出圈，全擠在牆邊，叫都叫不動。\n\n那天一整天沒有風，夜裡也沒有。天上的星星倒是多得嚇人。\n\n七日中午，暖起來了。屋簷的冰柱掉得一根不剩，我脫了一件羊毛衣，還在流汗。後來風又來了，可是來錯了邊。這裡颳的向來是西風，那天的風從東南邊來，濕濕的，有海的味道。我就把門閂好，把蠟燭拿出來。\n\n傍晚先下起雨。有個年輕的信使冒著雨來借宿，那是另一個故事，以後再說。妮莎說，大家現在只想聽雷。\n\n天黑以後，我數雷。第一次看見光，數到二十五才聽見聲音。再一次，十八。再一次，九。再一次，三。接下來那一次我沒有數，光和聲音是一起到的。整間屋子跳了一下，鹽罐從架上摔下來。窗板的縫裡一片紅，是崖邊那棵老樹在燒。雨那麼大，它還在燒。\n\n那是多晚的事？我不知道。我只知道第二支蠟燭燒完，雷才走遠。\n\n天亮以後我去數羊，四十隻，一隻也沒有少。我撿了一塊燒焦的樹皮回來，收在針線籃裡，現在還在。\n\n你們問我會不會記錯。會啊。我記錯過鹽放在哪裡，也記錯過妮莎的生日。所以這件事，我不靠腦子記。每過一年，我就在牧杖上刻一道。你們自己數。",
+      "glossary": [
+        {
+          "word": "借宿",
+          "meaning": "在別人家裡暫住一晚"
+        },
+        {
+          "word": "針線籃",
+          "meaning": "裝針、線和碎布的籃子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ch-g5-cliff-line-p02-1",
+          "level": "retrieve",
+          "prompt": "葛妲說，那天的風「來錯了邊」。這是什麼意思？",
+          "choices": [
+            "平常颳西風，那天卻是東南風",
+            "平常沒有風，那天卻忽然颳起大風",
+            "風把屋裡的東西全吹到另一邊去了",
+            "風先吹到羊圈，後來才吹到石屋"
+          ],
+          "answer": 0,
+          "explanation": "她接著解釋：「這裡颳的向來是西風，那天的風從東南邊來，濕濕的，有海的味道。」「來錯了邊」說的是風的方向和平常相反。"
+        },
+        {
+          "id": "ch-g5-cliff-line-p02-2",
+          "level": "infer",
+          "prompt": "葛妲數雷，數到的數目依序是二十五、十八、九、三。這表示什麼？",
+          "choices": [
+            "雷聲越來越小，雨就快要停了",
+            "她越數越累，所以數得越來越快",
+            "打雷的地方離石屋越來越近",
+            "閃電的次數一次比一次少"
+          ],
+          "answer": 2,
+          "explanation": "數的是從看見光到聽見聲音隔了多久。隔得越短，打雷的地方就越近。最後「光和聲音是一起到的」，雷就打在崖邊那棵老樹上。"
+        },
+        {
+          "id": "ch-g5-cliff-line-p02-3",
+          "level": "interpret",
+          "prompt": "葛妲說：「這件事，我不靠腦子記。」她想表達的是什麼？",
+          "choices": [
+            "年紀大了，很多事她早就忘光了",
+            "這件事實在太可怕，她寧可不要再想起來",
+            "她把事情講給妮莎聽，讓妮莎替她記",
+            "她知道人會記錯，所以留下憑據"
+          ],
+          "answer": 3,
+          "explanation": "她先承認自己「記錯過鹽放在哪裡，也記錯過妮莎的生日」，接著說「所以」每過一年就在牧杖上刻一道。再加上收在針線籃裡的樹皮，都是不靠記性也查得到的東西。"
+        },
+        {
+          "id": "ch-g5-cliff-line-p02-4",
+          "level": "evaluate",
+          "prompt": "有個沒聽見雷聲的人，還是不相信葛妲。文中哪一項最能讓他自己去查證？",
+          "choices": [
+            "她在這片崖上住了四十四年",
+            "崖邊的老樹上，有雷火燒過的痕跡",
+            "她記得那天熱得脫了一件羊毛衣",
+            "那天早上的羊全擠在牆邊，叫不動"
+          ],
+          "answer": 1,
+          "explanation": "她說「窗板的縫裡一片紅，是崖邊那棵老樹在燒」，又撿了燒焦的樹皮。樹還站在那裡，誰都可以走過去看。住得久、覺得熱、羊不肯動，都只能聽她說，別人沒辦法自己查。"
+        }
+      ],
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "牧杖上有十六道。一道深，一道淺，都是同一把刀刻的。",
+      "en": "There are sixteen lines on your stick. You cut them with the same knife.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "妮莎把木釘遞給你。你的手指按著五日的釘子，順著毛線往前滑，越滑越低，最後碰到了牆腳的石頭。沒有人說出那個數目。",
+      "en": "Your finger followed the wool down the wall. It touched the floor. Nobody said the number.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "風停了，天又要變暖。先別管牆上那條線，去看看羊。",
+      "en": "The wind has stopped, and it is getting warm. Forget the wall and check the sheep.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "第二章　沒有聲音的閃電",
+      "text": "安靜待了一整夜，第二天還沒有走。\n\n沒有風的高原，看起來像另一個地方。草直起了腰，樹卻還是斜的，忘了該怎麼站。太陽隔著一層薄薄的雲，外面圍著一圈淡淡的光。到了中午，天氣暖得不像冬天，屋簷上的冰柱一根接一根往下掉。\n\n「這種暖是借來的。」葛妲把鼻子朝向東南邊，「晚上就要還。」\n\n她的牧杖往地上一頓，整片崖頂就動了起來。妮莎打開羊圈，魯本和他弟弟一人守一邊。席恩也來了，沒有解釋，挽起袖子就搬石頭去壓草料。路口的木板上，今天那張籤還夾著：「明日晴。」沒有人提起它。\n\n葛妲一邊數羊，一邊念，大家都跟著念：\n\n白光一閃，開口就數，\n雷聲一響，馬上進屋。\n不靠老樹，不上崖頂，\n不當平地上最高的人影。\n雷走遠了，先別開門，\n蠟燭再燒兩指深。\n\n「為什麼要數？」幼龍問。\n\n「光跑得快，雷聲跑得慢。」妮莎搶著回答，「看見光，數三下才聽見雷，雷就在一公里外。數得越少，離得越近。」\n\n「數，是為了知道它往哪邊走。」葛妲說，「腳不必等嘴巴數完。」\n\n天暗得很早。最後一批羊進了圈，妮莎數完，臉色變了。「三十九。少了小灰。」\n\n小灰站在崖邊那棵老樹底下，正在啃樹根旁的草。\n\n妮莎拔腿就跑。葛妲一把抓住她的腰帶。\n\n「牠在樹下！」\n\n「牠在樹下，所以妳不准去。」\n\n天空亮了。整片高原白得像紙。\n\n「進屋！」葛妲把大家一個一個推進石屋。你們一邊跑一邊數，數到十，數到二十，數到四十，什麼聲音也沒有。\n\n「沒有雷，」妮莎喘著氣說，「就不知道它有多遠了。」\n\n「這十六年常常這樣，只看得見，聽不見。所以看見光就進來，別等。」葛妲叫大家退到屋子中間，「門邊也不准站。鹽呢？」\n\n你把鹽販給的那包鹽遞過去。葛妲倒了一把在木碗裡，用牧杖的彎頭把門勾開，自己退後三大步，用力搖。沙，沙，沙。\n\n樹下的小灰抬起頭來。沙，沙，沙。牠轉過身，邁開短腿，從老樹那邊一路衝過來，跳進門裡，一頭撞翻了板凳。\n\n「全高原的羊都聽得懂這個。」葛妲伸長牧杖一頂，門砰地關上，門閂跟著落下。\n\n窗板的縫隙一下子全亮了。這一次，光沒有馬上暗下去。它停在門外，好像在找門。",
+      "glossary": [
+        {
+          "word": "草料",
+          "meaning": "餵牲口吃的草"
+        },
+        {
+          "word": "門閂",
+          "meaning": "橫著卡住門的木條"
+        }
+      ],
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "有東西在撞門板。不是風，風是用推的。這個是用敲的，敲一下，停一會兒，再敲一下。",
+      "en": "Something was at the door. It was not the wind. It knocked, waited, and knocked again.",
+      "listen": "knocked",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "離爐子、窗子和門都遠一點。不管外面是誰，都不准出去。",
+      "en": "Stay away from the fire, the windows and the door. Nobody goes outside.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "門閂跳了起來，門自己開了。屋簷下縮著一隻比門還高的大鳥，左翼亮著電光，右翼只剩幾道墨線，像一張沒有畫完的圖。",
+      "en": "A huge bird sat under the roof. One wing was full of light. The other was only thin lines.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "牠張著嘴在叫，卻沒有聲音。你待在屋子中間念，前面有我的盾。",
+      "en": "It is calling, but it has no voice. Stay back and read. I have my shield.",
+      "listen": "voice",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "battle",
+      "foe": "half-thunderbird",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "最後一個字亮了：「先閃後鳴告人歸家。」墨線長出羽毛，一根一根，黑得發藍。大鳥仰起頭，雷聲終於從牠身上滾了出來。",
+      "en": "The last word came back, and the lines became feathers. Then the bird lifted its head and thundered.",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "第三章　牠看過的那一夜",
+      "text": "雷鳥沒有飛走。牠把頭伸進門裡，額頭抵著希爾薇的盾。電光順著盾面流下來，流過門檻，流過地上的石板。\n\n「剛找回真名的，會先想起自己看過的事。」希爾薇低聲說，「讓牠想。」\n\n你忽然站得很高，比崖高，比雲高。底下是十六年前的高原，又黑又亮。\n\n牠那時有兩隻完整的翅膀。左翼一揮，是光；停一會兒，右翼一揮，是雷。中間那一會兒是故意留的，好讓地上的人來得及跑回家。這件事，牠做了幾百年，從來沒有弄錯過順序。\n\n那一夜，牠先往北飛。北邊有一座高塔。照規矩，暴風要來的時候，塔頂會升起一堆火。火一亮，每個山頭都看得見，家家戶戶就知道要關門。\n\n塔頂堆著柴，柴上蓋著布，沒有點。八只銅鈴在風裡搖得像要掉下來，卻一點聲音也沒有。鈴肚子裡是空的，鈴舌全不見了。底下有一扇亮著燈的窗。窗邊有個人仰著頭，看見了牠。\n\n牠又往南飛。飛過崖頂，石屋的門正好打開，一個濕透的人跌了進去，門又關上了。\n\n再往南，是牠很少去的地方。那裡有一條很寬的河，河邊有許多小小的燈，一排一排，靠得很近，像怕冷。風把河水吹得站了起來。低處的燈暗了一盞，又暗了一盞。剩下的開始往高處移，移得很慢，一盞跟著一盞。\n\n牠在那上面閃了一次，又閃了一次。每亮一次，底下就有人抬起頭，看清楚下一步該踩在哪裡。\n\n「把燈舉高。」希爾薇忽然說。\n\n她的聲音很輕，眼睛盯著那些燈。\n\n「舉高一點，船才看得見。」\n\n沒有人接話。她自己好像也沒有聽見。\n\n天快亮的時候，牠飛不動了，落回崖邊那棵老樹上。樹幹還是燙的。\n\n後來的事都很安靜。有人翻開一本簿子，問那天有沒有雷雨。簿子上寫的是晴。一年過去，又一年過去，每個人都說那天是晴。\n\n說得久了，連那一夜聽過雷的人，也想不起自己聽過。只剩一點怪事留在各人家裡：一輛翻過的車，一片掀掉的屋頂，一隻躲在床底下的狗。沒有人知道是為什麼。\n\n既然是晴天，就沒有暴風；既然沒有暴風，牠就沒有來過。先不見的是聲音。接著是右邊的羽毛，一根，又一根，變成了紙的顏色。\n\n牠只剩下光。牠一直閃，一直閃，再也沒有人抬起頭來數。\n\n電光收了回去，石屋又暗下來，只剩一支蠟燭。雷鳥轉過頭，看著葛妲。\n\n「我聽見了。」牧羊人說。她伸出手，放在牠濕濕的羽毛上，「我一直都說，我聽見了。」",
+      "glossary": [
+        {
+          "word": "抵著",
+          "meaning": "用力頂住、靠著"
+        }
+      ],
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "希爾薇，妳剛才為什麼說，要把燈舉高？",
+      "en": "Sylvie, why did you say to hold the lamps up high?",
+      "listen": "lamps",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "我說了嗎？我以為是我心裡想的。……我沒有住過河邊。",
+      "en": "Did I say that? I thought it was only in my head. I never lived by a river.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "雷鳥飛走以後，沒有人急著開門。外面一亮，大家就一起數。最後一聲雷過去，妮莎在蠟燭上量了兩指寬，掐一道印子。細蠟燭燒到那裡，要半個多小時。",
+      "en": "The bird flew away, but nobody opened the door. After the last thunder, they waited half an hour.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "早晨的天空洗得很乾淨。崖邊的老樹斷了一根粗枝，斷口又新又白。木頭裡面藏著一道焦黑的痕，外面包著一圈一圈的年輪。",
+      "en": "The morning sky was clean. A big branch had broken, and there was an old black mark inside.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "nisha",
+      "text": "樹一年長一圈，把燒過的地方包起來。黑痕外面有十六圈！",
+      "en": "A tree grows one ring every year. There are sixteen rings outside the black mark!",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "neutral",
+      "text": "樹記得是哪一年，可是記不得是哪一天。",
+      "en": "The tree remembers the year, but it cannot remember the day.",
+      "listen": "remember",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "魯本不說話了。妮莎跑到兩兄弟的石牆邊，撥開牆角的草。分家那天，他們在最底下的石頭上刻過日期：一月六日。",
+      "en": "Nisha ran to the wall. There was a date on the lowest stone. It said January sixth.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "六日……七日一早我就下山去找石匠，過了十天才回來。我一直以為是同一晚。",
+      "en": "The sixth. I left the next morning for ten days. I thought it was the same night.",
+      "next": "d05b"
+    },
+    "d05b": {
+      "type": "line",
+      "speaker": "ike",
+      "text": "七日我在家。那一晚，我只記得被子蒙著頭，不記得為什麼。",
+      "en": "I was home on the seventh. I had a blanket over my head, but I forgot why.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "葛妲看著魯本，魯本看著葛妲。隔著一道牆，吵了十六年，兩個人說的原來是兩個晚上。",
+      "en": "They looked at each other. For sixteen years, they had talked about two different nights.",
+      "listen": "different",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "有人踩著濕草走過來。席恩懷裡抱著那本簿子，手上捏著一張紙條，摺痕已經磨得快要斷開。",
+      "en": "Sean walked over the wet grass. He had the book and an old piece of paper.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "有件事，從來沒有人問我。所以我也從來沒有說。",
+      "en": "There is something that nobody ever asked me, so I never told anyone.",
+      "listen": "nobody",
+      "next": "t04"
+    },
+    "t04": {
+      "type": "tale",
+      "title": "第四章　八個鈴舌",
+      "text": "「那年我十四歲。」席恩坐在斷枝上，簿子放在膝蓋上，「在塔裡替老師削筆、調墨水、掃雪。\n\n「六日那天，天還沒亮，老師把我搖醒。她手裡提著燈，說塔頂的鈴壞了，八只都壞了，叫我把鈴舌拆下來，送到山下去修。她順手抓了一張籤，在背面寫了幾個字，讓我帶著。那張籤，本來是要釘在木板上的。\n\n「我爬上塔頂。鈴架上結著霜，八只鈴掛在八個方向，一動也不動。我伸出手，推了一下東邊那只。」\n\n他停下來，吞了一口口水。\n\n「噹。它響了。\n\n「我以為是碰巧，又推了東南邊那只。也響了。我站在那裡，手上都是銅的味道。我應該下樓去告訴她：老師，鈴會響。就這幾個字。可是她說八只都壞了。她是全王國最年輕的星象師，我是削筆的。我就想，大概是我不懂。\n\n「所以那八只鈴明明會響，我還是把鈴舌一個一個拆了下來。\n\n「我騎著騾子離開星塔，傍晚到了這裡，在小屋裡過夜。那晚星星真的很多，靜得聽得見騾子嚼草。魯本叔沒有說錯。\n\n「七日又騎了一天，到了山下的鐵匠鋪。夜裡，東邊的天一閃一閃，沒有聲音。我問鐵匠那是什麼。他抬頭看了一眼，說，大概是誰家在燒荒草吧。我說，喔。\n\n「九日，他把八個鈴舌排在桌上，一個一個敲給我聽。敲完，寫了這張紙條。」\n\n他把紙條攤開：「鈴舌八個，驗過，皆無裂損，原物奉還。一月九日。」\n\n「我把紙條交給老師。她讀完，摺起來，說：『路上冷，去烤火。』我在火邊坐到半夜，等她來問我。她沒有來。後來輪到我抄那本簿子，抄到六日，看見那道刮痕，我就照規矩畫了一個框。我想，總有一天，會有人問我這是什麼。到那時候我再說。」\n\n風把紙條的一角吹得抖了起來。\n\n「等了十六年，」他說，「每個人都只問七日。」\n\n葛妲用牧杖撥了撥地上的木屑。「你每天早上站在窗口看我的門，是為什麼？」\n\n席恩的臉紅了。他從懷裡掏出一本更小的簿子。一天三格：星塔的籤怎麼說，葛妲的門上有沒有掛紅線，天氣真正是什麼樣子。最近三十天，籤上天天都是晴，真正放晴的只有十八天。葛妲掛出紅線，說要變天，只有一回沒說中。\n\n「所以誰說得準，你早就知道。」\n\n「早就知道了。」\n\n「怎麼不說？」\n\n「妳……也沒有問過。」\n\n葛妲瞪著他，瞪了好一會兒，把牧杖的另一頭伸過去。\n\n「扶著。」她說，「草是濕的，會滑。」",
+      "glossary": [
+        {
+          "word": "奉還",
+          "meaning": "恭敬地歸還"
+        },
+        {
+          "word": "裂損",
+          "meaning": "裂開或損壞"
+        },
+        {
+          "word": "皆無",
+          "meaning": "全都沒有"
+        },
+        {
+          "word": "荒草",
+          "meaning": "沒有人整理、長得很亂的草"
+        }
+      ],
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "席恩翻開空白的一頁，請你把那幾天的事，照先後排好。",
+      "items": [
+        "西北角的鈴舌凍住了，敲掉冰又會響",
+        "天還沒亮，高原上的風全停了",
+        "席恩騎著騾子，帶八個鈴舌離開星塔",
+        "天氣忽然變暖，屋簷的冰柱全掉了",
+        "雷打在崖邊的老樹上，樹燒了起來",
+        "鐵匠寫下紙條，說鈴舌一個也沒有壞"
+      ],
+      "explanation": "鈴舌凍住是三日，記在星象簿裡。六日天還沒亮，風停了，老師要席恩拆下鈴舌，他當天就騎著騾子離開了。七日中午變暖，盆裡的冰也沒有了，當天夜裡打雷。鐵匠的紙條寫著一月九日。",
+      "next": "d08b"
+    },
+    "d08b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "雷鳥讓我們看過。七日夜裡，塔上有個人仰著頭，看見了牠。",
+      "en": "The bird showed us that night. Someone in the tower looked up and saw it.",
+      "next": "d08c"
+    },
+    "d08c": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "她看見了雷。可是她哪一天刮的、為什麼刮，你也沒看見。",
+      "en": "She saw the lightning. But when did she scrape the page, and why? You did not see that.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "我和葛妲各說各的看法，都寫下來。不一樣，就兩份都留著。",
+      "en": "Greta and I have different ideas, so we will keep both.",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "同一個框，兩份說法",
+      "text": "這一頁由席恩執筆，先寫我的想法，再寫葛妲的。寫完互相念給對方聽。聽的人可以要求補上一句，不可以要求刪掉一句。\n\n【席恩的說法】\n\n我認為，老師是弄錯了，不是存心瞞人。\n\n第一，鈴真的會不響。三日那天，西北角的鈴舌才凍住過，是我爬上去敲的冰。隔了三天，塔頂又沒有聲音，換成是誰，都會先想到鈴出了毛病。\n\n第二，她不是什麼都沒做。六日天還沒亮，她就叫我把八個鈴舌送去修理。如果她知道是風停了，何必修鈴？\n\n第三，我推過那些鈴，它們會響。這件事我沒有告訴她。她要是弄錯了，有一部分是因為我沒有開口。\n\n不過我得承認，那天早上我就離開了星塔。那一行是什麼時候刮掉的，刮的時候她在想什麼，我都沒有看見。鐵匠的紙條，也要到九日才有。雷鳥讓大家看過，七日夜裡，她在窗邊看見了雷。可是那一行是在那以前刮的，還是以後，牠也沒有看見。\n\n還有一件事，我要趁現在寫下來。七日夜裡，我在三十多公里外的鐵匠鋪，看見東邊的天一閃一閃，聽不見聲音。離得太遠，雷聲傳不到，只看得見光，這是常有的事。我當時沒有說，後來也沒有補記。所以大家說「沒有別人看見那場雷雨」，這句話不對。看見的人，就是我。\n\n【葛妲的說法】\n\n我不認識她。我只認得羊和天氣。有人勸我，星塔的大人那麼有學問，怎麼會弄錯。我說，有學問的人跟我們一樣，也有睏的時候，也有手冷的時候。\n\n第一，凍住一只，和八只全停，不是同一回事。八只鈴掛在八個方向，哪有約好一起壞的？我門上的羊鈴，離星塔有四十公里，那天早上也沒有響。\n\n第二，東西壞了，在旁邊寫「壞了」就好。三日那天，她就是這樣寫的，寫得清清楚楚，一個字也沒有刮。為什麼到了六日，就要刮得紙都快破了？\n\n第三，八日那一行為什麼是空的？那時候雷已經打過了。簿子是她的，她要是真的什麼都不知道，就會照平常那樣，寫一個「晴」。\n\n所以我猜，她起先是弄錯，後來是明白了，卻說不出口。可是「猜」這個字，寫字的你要替我寫大一點。我沒有進過那座塔，也沒有看過她的手。我親眼看見的只有兩件事：那兩天風停過，那一夜樹燒起來。還有一件是沒看見的。暴風來以前，北邊的山頭上應該有火。我站在門口等，沒有火。\n\n【補上的話】\n\n念完以後，兩個人各補了一句，都補在對方那一份的後面。\n\n席恩補在葛妲後面：「羊鈴的事，我可以作證。六日傍晚我經過石屋，那串鈴一動也不動。」\n\n葛妲補在席恩後面：「八個銅鈴舌很重。他那時候才十四歲。這件事，我以前不知道。」",
+      "glossary": [
+        {
+          "word": "執筆",
+          "meaning": "拿筆寫字，負責寫"
+        },
+        {
+          "word": "存心",
+          "meaning": "故意"
+        },
+        {
+          "word": "作證",
+          "meaning": "說出自己知道的事，當作證明"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ch-g5-cliff-line-p03-1",
+          "level": "retrieve",
+          "prompt": "兩個人寫這一頁以前，先說好了什麼規矩？",
+          "choices": [
+            "兩份說法不一樣的地方，要一起刪掉",
+            "聽的人只能點頭，不可以加任何一句",
+            "由席恩決定哪一份比較對，再抄進簿子",
+            "可以請人補一句，不能叫人刪一句"
+          ],
+          "answer": 3,
+          "explanation": "開頭寫著：「聽的人可以要求補上一句，不可以要求刪掉一句。」所以兩份不同的說法都完整留著，最後又各多了一句。"
+        },
+        {
+          "id": "ch-g5-cliff-line-p03-2",
+          "level": "interpret",
+          "prompt": "兩個人都提到「三日鈴舌凍住」這件事。他們用它來說明的事，有什麼不同？",
+          "choices": [
+            "席恩說鈴本來就會出毛病，葛妲說出毛病可以照實寫",
+            "席恩說三日那天的風特別大，葛妲說那天其實一點風也沒有",
+            "席恩說鈴是自己修好的，葛妲說鈴是鐵匠修好的",
+            "席恩說老師不該修鈴，葛妲說老師應該早一點修"
+          ],
+          "answer": 0,
+          "explanation": "席恩說：「換成是誰，都會先想到鈴出了毛病。」葛妲說：「三日那天，她就是這樣寫的，寫得清清楚楚，一個字也沒有刮。」同一件事，一個拿來說明為什麼會弄錯，一個拿來問為什麼要刮掉。"
+        },
+        {
+          "id": "ch-g5-cliff-line-p03-3",
+          "level": "interpret",
+          "prompt": "葛妲說：「『猜』這個字，寫字的你要替我寫大一點。」她為什麼這樣要求？",
+          "choices": [
+            "她年紀大了，字太小會看不清楚",
+            "她覺得自己猜得很準，想讓大家佩服",
+            "她想讓人分清楚，這不是她看見的",
+            "她不相信席恩會把她的話照實寫下來"
+          ],
+          "answer": 2,
+          "explanation": "她接著說：「我沒有進過那座塔，也沒有看過她的手。我親眼看見的只有兩件事。」她把看見的和猜想的分開，不讓別人把猜想當成事實。"
+        },
+        {
+          "id": "ch-g5-cliff-line-p03-4",
+          "level": "evaluate",
+          "prompt": "要說明「八只鈴同時不響，是因為風停了，不是鈴壞了」，下面哪一項最有力？",
+          "choices": [
+            "三日那天，西北角的鈴舌凍住過",
+            "四十公里外的羊鈴，同一天也沒有響",
+            "六日一早，老師就叫席恩送鈴舌去修理",
+            "八日那一行，原來的簿子上沒有字"
+          ],
+          "answer": 1,
+          "explanation": "葛妲說：「我門上的羊鈴，離星塔有四十公里，那天早上也沒有響。」席恩也替她作證。兩個離得很遠的地方，不同的鈴同時安靜，就不會是鈴壞了。鈴舌凍過反而像是鈴會壞；送修只說明老師當時怎麼想。"
+        },
+        {
+          "id": "ch-g5-cliff-line-p03-5",
+          "level": "evaluate",
+          "prompt": "有人讀完這一頁說：「可見伊蓮刮掉那一行的時候，心裡早就知道是風停了。」這個說法站得住腳嗎？",
+          "choices": [
+            "站得住腳，鐵匠的紙條在六日就送到了",
+            "站得住腳，席恩把鈴會響的事告訴過她",
+            "站不住腳，因為葛妲說的每一句話都是她自己猜的",
+            "站不住腳，沒人看見她何時刮、那時怎麼想"
+          ],
+          "answer": 3,
+          "explanation": "席恩寫著「刮的時候她在想什麼，我都沒有看見」。雷鳥看見她在七日夜裡抬頭看雷，卻沒有看見那一行是「在那以前刮的，還是以後」；葛妲也說自己是「猜」，而且猜她「起先是弄錯，後來是明白了」。紙條要到九日才有，鈴會響的事席恩也沒有說出來。所以刮的當時她知不知道，這一頁還不能證明。"
+        }
+      ],
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "框裡的那個數目，他們兩個都沒有寫。",
+      "en": "Neither of them wrote the number in the box.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "那一格，得由刮掉它的人自己來寫。",
+      "en": "The person who scraped it should write that number.",
+      "listen": "person",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "席恩把抄本交到你手上。葛妲在旁邊看著，沒有說話。你要把它……",
+      "options": [
+        {
+          "text": "帶在身上。有一天，親手拿到星塔給她看。",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "cliff-copy-carried"
+            }
+          ]
+        },
+        {
+          "text": "留在高原。掛上路口的木板，讓每個人都讀得到。",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "cliff-copy-posted"
+            }
+          ]
+        }
+      ]
+    },
+    "e01": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "好。給她看的時候，請她先坐下。壞消息，她總是站著聽。",
+      "en": "All right. Ask her to sit down first. She always stands up for bad news.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "那個月的急信，塔裡一封也不剩，全鎖進了西邊的封印書庫。",
+      "en": "All the letters from that month are gone. They are locked in the library in the west.",
+      "listen": "letters",
+      "next": "t05a"
+    },
+    "f01": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "掛高一點。羊會吃紙。",
+      "en": "Put it up high. Sheep eat paper.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "那個月的急信，我也想找來掛。可惜全鎖進了西邊的封印書庫。",
+      "en": "I want to post the letters from that month, too. But they are locked in the library in the west.",
+      "next": "t05b"
+    },
+    "t05a": {
+      "type": "tale",
+      "title": "第五章　空著的框",
+      "text": "席恩用上過蠟的厚布把抄本包了三層，拿繩子捆好。捆到最後，他又全部拆開，再看了一眼六日那一行，才重新包回去。\n\n「見到她的時候，替我說一句話。」他說，「就說，鈴會響，我推過。」\n\n「你想她會怎麼回答？」你問。\n\n他想了很久。「想不出來。」他說，「以前我總以為我想得出來。」\n\n妮莎把牆上的紅毛線拆下來，重新釘了一次。五日和七日中間，她還是留了一個空位，不過在底下的地板上放了一只小碗。「毛線走到這裡會往下掉。」她說，「我先幫它接著。」\n\n葛妲送你們到最後一堆石頭。她手裡抓著那包鹽，分了一半，塞進你的背袋。\n\n「帶鹽來的人，也要帶鹽走。」\n\n西風回來了，一下一下推著你們的背。走出一百步，你回過頭。葛妲沒有揮手。她正低頭看著牧杖，用拇指摸了摸第十六道刻痕，把小刀收進口袋裡。\n\n那天晚上，你們睡在山下鹽販的小店裡。那是一間石頭砌的屋子，牆很厚，窗子關得緊緊的。天黑透的時候，窗玻璃遠遠亮了一下。你們三個同時開口數。數到三十七，雷聲才慢慢滾過來，輕得像有人在隔壁搬椅子。\n\n「很遠。」幼龍滿意地說，「牠在叫別的人回家。」\n\n北邊很高的地方，還有另一點光。那一點不會閃，安安靜靜的，像一顆特別低的星。\n\n「是星塔頂上的燈。」希爾薇說，「這麼晚了，她還沒有睡。」\n\n幼龍把下巴擱在你的膝蓋上。過了很久，牠才開口。\n\n「我好像聽過她的聲音。我還在蛋裡的時候，有五個人說了一整夜的話。別人說話，有一個人一直走到窗邊去。每走一次，就問一句：『外面有風嗎？』」\n\n「有人回答她嗎？」\n\n「有。他們說，有，風很大。」幼龍想了想，「她聽了就坐下。過一會兒，又站起來，走過去，再問一次。」\n\n希爾薇把披風拉過來，蓋住你們兩個。她自己沒有睡，手指繞著髮上的紅緞帶，一圈，又一圈。\n\n你把抄本往懷裡拉了拉。最外面那層布上，席恩用炭筆寫了要送去的地方，只有兩個字：「星塔」。底下該寫是誰送的，他本來空著。現在你把布湊近燭光，才看見他後來還是補上了自己的名字，寫得很小，很清楚，沒有塗改。",
+      "glossary": [
+        {
+          "word": "塗改",
+          "meaning": "把寫好的字塗掉，改成別的"
+        }
+      ],
+      "next": "e03"
+    },
+    "e03": {
+      "type": "ending",
+      "endingId": "empty-box",
+      "title": "空著的框",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    },
+    "t05b": {
+      "type": "tale",
+      "title": "第五章　第十一張",
+      "text": "中午，星塔的新籤送到了。十張，每一張都寫著「明日晴，風如常」。\n\n席恩照樣把它們夾好。然後他在旁邊釘上那本抄本，翻開六日那一頁，又釘上兩份說法。最後他想了想，加了第十一張。這一張比別的大得多，最上面寫著一行字，底下全是空的：\n\n「你記得那兩天嗎？請寫在這裡。」\n\n第一個停下來的是鹽販。他用手指點著字，一行一行讀過去，讀到六日那個框，手指在框邊繞了一圈。\n\n「七日晚上，我在路上趕車。」他慢慢地說，「有沒有打雷，我到現在還是想不起來。我只記得驢子忽然發了狂，把車翻進溝裡。我跟我太太說，是驢子笨。」他抓了抓頭，「我從來沒有想過，驢子是在怕什麼。」\n\n他借了筆，寫下：「七日夜，驢子受驚。牠不笨。」\n\n到了黃昏，板子前面站了九個人。有人寫：「屋頂掀掉半邊。一直以為是我釘子沒釘牢。」有人寫：「狗躲在床底下，兩天不肯出來。」有個老婦人不會寫字，畫了一道歪歪的閃電，畫完還吹了吹墨。\n\n每個人都只記得一小塊，每個人都以為只有自己家出了事。十六年來，他們把那一小塊收在心裡，不好意思拿出來。\n\n葛妲趕著羊過來的時候，大家往兩邊讓開。她從第一張看到最後一張，看得很慢。看完，她把那頂歪帽子拿下來，捏在手裡，又戴了回去。\n\n沒有人說對不起。鹽販清了清喉嚨。\n\n「葛妲，妳看明天……會不會下雨？」\n\n葛妲瞇起眼睛，看著西邊的天。九個人一起抬起頭，跟著她看。\n\n「不會。」她說，「明天真的是晴天。」\n\n不知道是誰先笑出來，後來大家都笑了。席恩拿起筆，在星塔那張「明日晴」的旁邊，補了三個小字：「葛妲說。」\n\n天黑以後，人都走了。北邊很高的地方亮著一點光，不閃，也不動，是星塔頂上的燈。\n\n「她會看見這塊板子嗎？」妮莎問。\n\n「板子在路邊。」席恩說，「走這條路的人，早晚都會看見。」\n\n幼龍望著那盞燈，望了很久。\n\n「我還在蛋裡的時候，聽過五個人說了一整夜的話。」牠說，「別人說話，有一個人一直走到窗邊去。每走一次，就問一句：『外面有風嗎？』」\n\n「有人回答她嗎？」\n\n「有。他們說，有，風很大。她聽了就坐下。過一會兒，又去問一次。」\n\n希爾薇沒有說話。她伸手按住第十一張，不讓風把它掀起來，指尖停在最底下那片還沒有人寫的空白上，停了很久。",
+      "glossary": [
+        {
+          "word": "受驚",
+          "meaning": "忽然受到驚嚇"
+        },
+        {
+          "word": "發了狂",
+          "meaning": "失去控制，亂衝亂跑"
+        }
+      ],
+      "next": "f03"
+    },
+    "f03": {
+      "type": "ending",
+      "endingId": "eleventh-slip",
+      "title": "第十一張",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

@@ -35,6 +35,12 @@ const LOOKS: Record<string, Look> = {
   woman: { hair: '#a5703e', hairPath: 'M18 26q-3-18 13-18t12 18l1 12q-5-4-5-18-9 3-15-1-1 12-6 19z', coat: '#5f7a86', under: '#f0e3c0', legs: '#4a4652' },
   girl: { hair: '#5a3a28', hairPath: 'M18 26q-3-18 13-18t12 18l5 10q-7 1-8-10-9 3-15-1 0 11-10 11z', coat: '#a88a4a', under: '#f4ead2', legs: '#6a4a38' },
   messenger: { hair: '#3a2a22', hairPath: short, coat: '#7a3a30', under: '#e8dcc0', legs: '#3e3a38', extra: '<path d="M19 42l24 24" stroke="#4a2f1a" stroke-width="3"/><path d="M38 60h12v11H38z" fill="#a87c4a"/>' },
+  // 雷痕崖；葛妲用通用的 shepherd
+  copyist: { hair: '#5b4632', hairPath: short, coat: '#4a5a78', under: '#e8dcc0', legs: '#3c4252', extra: '<path d="M15 42q15 7 30 0l2 5q-17 7-34 0z" fill="#7f8ca6"/><path d="M36 52l10-3 4 12-10 3z" fill="#efe2bd" stroke-width="1.400"/><path d="M39 55l7-2M40 59l7-2" stroke-width="1"/>' },
+  ruben: { hair: '#a49a8a', hairPath: short, skin: '#d9ae84', coat: '#7d6a4f', under: '#e6d9b6', legs: '#564635', extra: '<path d="M21 31q9 3 19 0 0 13-9.500 14Q21 44 21 31z" fill="#b5ab9b"/><path d="M12 64l3 9 9-1 2-8z" fill="#a9a08d"/>' },
+  ike: { hair: '#7a5a3a', hairPath: short, skin: '#d9ae84', coat: '#6d7a55', under: '#e6d9b6', legs: '#564635', extra: '<path d="M22 32q8 4 17 0-1 7-8.500 7Q23 39 22 32z" fill="#8a6a48"/><path d="M12 64l3 9 9-1 2-8z" fill="#a9a08d"/>' },
+  nisha: { hair: '#2f241d', hairPath: 'M18 26q-3-18 13-18t12 18l4 14q-6-1-8-19-9 4-15 0-1 14-9 18z', skin: '#dcae86', coat: '#a5574a', under: '#f4ead2', legs: '#5a4238', extra: '<circle cx="46" cy="66" r="6" fill="#b23a2e"/><path d="M41 64q5 3 10 0M42 69q5-1 8-6M46 72q6 6 0 12" fill="none" stroke="#7a241c" stroke-width="1.200"/>' },
+  'cairn-man': { hair: '#5a5148', hairPath: 'M18 28q-3-20 13-20t12 20l1 5q-5-1-6-10-8 2-14-1-1 7-6 10z', coat: '#8a8577', under: '#cfc4aa', legs: '#4f4a42', extra: '<path d="M22 32q8 4 17 0-1 9-8.500 10Q23 41 22 32z" fill="#6f665b"/><path d="M19 42l23 22" stroke="#4a2f1a" stroke-width="3"/><path d="M22 66q8-5 17 0l-2 7H24z" fill="#b1a78f"/>' },
   mira: { hair: '#3b2a20', hairPath: 'M18 26q-3-18 13-18t12 18l4 12q-7 0-7-12-9 3-15-1 0 12-9 13z', coat: '#b8674a', under: '#f0e3c0', legs: '#6a4a38', extra: '<path d="M17 19q13-7 27 0" stroke="#e2b84f" stroke-width="3" fill="none"/>' },
 };
 export const FIGURES: Record<string, string> = {
@@ -181,6 +187,27 @@ const armor = (restored: boolean) => { const up = restored ? 5 : -2; return svg(
   <g transform="translate(0 ${up})">${fit(68, 54, 0.78, 0.8, `<path d="M46 44q-2-32 24-40 22 6 21 40-4 6-10 7H56q-8-1-10-7z" fill="#b1b8c4"/>${shade('M76 7q16 10 15 37-4 6-10 7h-5q8-22 0-44z', 0.22)}<path d="M70 4v18" stroke="#b78b32" stroke-width="3"/><path d="M36 34l14-14h38l4 4-4 20-22 6z" fill="#9aa1ad"/><path d="M42 31q22-5 46-3" stroke-width="4.500" fill="none"/>${restored ? '' : glow([52, 30], [70, 28])}<path d="M52 40h.1M58 39h.1M64 38h.1M56 44h.1M62 43h.1" stroke-width="2.200"/><circle cx="86" cy="24" r="3" fill="#b78b32" stroke-width="1.300"/>
   <path d="M70 5q10-8 24 2 8 10 6 24-6-12-14-16-6-6-16-10z" fill="${restored ? '#a83a2e' : '#cbb9a0'}"/>`)}</g>
   <path d="M66 112l4 62 5-62z" fill="#eef1f5"/><path d="M70 114v50" stroke-width="1"/><path d="M52 109h36v5H52z" fill="#b78b32"/><path d="M67 86h7v23h-7z" fill="#5a3a26"/><circle cx="70.500" cy="83" r="4.500" fill="#b78b32"/><path d="M58 92l16-2v7l-15 3zM84 98l-17 1v7l17-1z" fill="#8d95a5"/><path d="M62 92v7M67 91v7M73 99v7M78 98v7" stroke-width="1"/>`); };
+/** 雷鳥：張開雙翼站在焦黑的斷樹上。左翼管光，右翼管雷聲；失名時右半邊只剩墨線 */
+const thunderbird = (restored: boolean) => {
+  const wing = '<path d="M78 66Q62 28 30 12 18 7 8 16l9 3L2 32l12 2L1 48l13 1L4 64l14-1-6 15 15-5-2 14 14-8 2 13 11-10 6 10 9-11 4 7 8-8z" FILL/>';
+  const quills = '<path d="M72 62Q48 40 17 19M72 66Q42 50 14 34M71 70Q42 60 14 49M71 74Q44 70 18 63M71 78Q48 78 27 73M71 82Q56 84 39 79M71 85Q62 88 52 82" fill="none" stroke-width="1.200" opacity=".7"/><path d="M74 60q-14-20-34-32 4 12 12 18-10-3-16-1 8 9 19 13-9 0-14 4 12 8 31 10z" FILL stroke-width="1.500"/>';
+  const bolt = '<path d="M20 10l13 14-7 2 17 14-8 3 19 15-6 2 15 12" fill="none" stroke="#e2b84f" stroke-width="5"/><path d="M20 10l13 14-7 2 17 14-8 3 19 15-6 2 15 12" fill="none" stroke="#fdf3c8" stroke-width="2.200"/><path d="M4 28l-3-7M1 52l-1 8M16 82l-6 5" stroke="#e2b84f" stroke-width="2.200"/>';
+  const paint = (body: string, color: string, on: boolean) => body.replace('FILL', faded(on, color));
+  return svg(192, 164, `<g transform="translate(8 0)">${ground(88, 158, 48)}
+  <path d="M62 158q6-8 4-18l-5-8 11 3 6-9 7 8 12-6 1 9 11-1-7 9q0 8 6 13z" fill="#4a3a2c"/><path d="M74 140l-2 16M84 138l1 18M95 140l2 16" stroke-width="1.200" opacity=".7"/><path d="M61 132l-14-6M108 135l13-9 6 2" fill="none" stroke-width="5"/>
+  <path d="M80 112l-14 28 9-3 3 9 9-8 1-24z" fill="#53647c"/><path d="M96 112l14 28-9-3-3 9-10-8v-24z" ${faded(restored, '#53647c')}/><path d="M80 118l-6 19M86 118l-2 22M96 118l6 19M90 118l2 22" stroke-width="1.200" opacity=".7"/>
+  ${paint(wing, '#5d708b', true)}${paint(quills, '#8496ad', true)}${bolt}
+  <g transform="translate(176 0) scale(-1 1)">${paint(wing, '#46566f', restored)}${paint(quills, '#6d7f98', restored)}</g>
+  ${restored ? '<path d="M150 88q9-3 13-12M154 97q14-4 19-18M144 80q5-2 7-7" fill="none" stroke="#e2b84f" stroke-width="2.400"/>' : '<path d="M138 30l-7 9 9 6-6 9M152 54l-9 6 4 9M122 62l-5 8 7 6" fill="none" stroke-width="1.300"/><path d="M164 92l5 6-3 5M148 98l3 7M172 76l4 3" fill="none" stroke-width="1.200" opacity=".6"/>'}
+  <path d="M88 54q-20 2-24 24-1 26 12 42 6 6 12 6z" fill="#7d8fa6"/><path d="M88 54q20 2 24 24 1 26-12 42-6 6-12 6z" ${faded(restored, '#7d8fa6')}/>${seam(restored, 'M88 58v64', '#7d8fa6')}
+  <path d="M70 76q5 6 9 0 4 6 9 0M68 88q5 6 10 0 5 6 10 0M71 100q4 6 8 0 5 6 9 0M75 111q3 5 6 0 4 5 7 0" fill="none" stroke-width="1.400"/>${restored ? '<path d="M88 76q5 6 9 0 4 6 9 0M88 88q5 6 10 0 5 6 10 0M88 100q4 6 9 0 4 6 8 0M88 111q3 5 7 0 3 5 6 0" fill="none" stroke-width="1.400"/>' + shade('M100 58q10 6 12 20 1 26-12 42l-6 5q12-30 6-67z', 0.2) : ''}
+  <path d="M76 122l-3 11-6 3M76 122l0 13M76 122l4 12" stroke="#c98f3a" stroke-width="3.400" fill="none"/><path d="M98 122l3 11 6 3M98 122v13M98 122l-4 12" stroke="${restored ? '#c98f3a' : INK}" stroke-width="${restored ? 3.4 : 1.3}" fill="none"/>
+  <path d="M92 28l22-16-5 12 17-4-11 10 14 3-16 6 8 8-20-2z" ${faded(restored, '#46566f')}/><path d="M88 58q-20-2-20-20 1-17 20-19 20 2 20 19-1 18-20 20z" fill="#7d8fa6"/>${restored ? shade('M96 21q12 5 12 17-1 18-20 20 14-12 8-37z', 0.2) : '<path d="M90 19q18 3 18 19-1 18-18 20 7-10 5-19t-5-20z" fill="#f7eed6" stroke-dasharray="5 4"/>'}
+  <path d="M78 20q-4-9 4-16 0 8 6 12 0-9 8-13-2 10 0 17-10-4-18 0z" fill="#53647c" stroke-width="1.500"/>
+  ${restored ? '<path d="M70 32q-18-2-26 8-3 5 0 11 5-8 13-7 9 1 14-1 3-6-1-11z" fill="#d9a441"/><path d="M48 44q12-5 22-3" fill="none" stroke-width="1.300"/><path d="M57 36h.1" stroke-width="2.400"/><path d="M72 28q8-4 15 1" fill="none" stroke-width="3"/><circle cx="80" cy="35" r="4.200" fill="#f3cf5a" stroke-width="1.500"/><circle cx="79" cy="35" r="1.700" fill="#1d130a" stroke="none"/>'
+    : '<path d="M70 30q-18-5-27 4-4 5-2 12 6-8 13-6l17 2z" fill="#d9a441"/><path d="M71 43q-9 1-16 9 7 5 17-2z" fill="#c98f3a"/><path d="M71 40l-17 2 1 9 16-6z" fill="#33261a" stroke-width="1.200"/><path d="M57 34h.1" stroke-width="2.400"/><path d="M73 26q8-1 13 5" fill="none" stroke-width="3"/><circle cx="80" cy="35" r="5" fill="#33261a" stroke-width="1.500"/>' + glow([79, 34])}
+  <path d="M74 52q6 8 14 7M88 59q9 0 13-7" fill="none" stroke-width="1.300" opacity=".7"/></g>`);
+};
 /** 墨漬鬼影：從一格塗壞的字裡站起來；復名後是一枚工整的花飾字 */
 const wraith = (restored: boolean) => svg(140, 148, restored ? `${ground(70, 142, 42)}
   <path d="M22 12q46-6 94 0l3 122q-12-5-24 0-24-5-48 0-14 2-28-1z" fill="#efe2bd"/><path d="M116 134l-16-2 14-14z" fill="#d9c69a"/><path d="M32 22h50v56H32z" fill="#2f4674"/><path d="M36 26h42v48H36z" fill="none" stroke="#c9a24a"/>
@@ -207,6 +234,7 @@ export const FOE_ART: Record<string, { blank: string; restored: string }> = {
   'prow-siren': { blank: siren(false), restored: siren(true) },
   'hollow-armor': { blank: armor(false), restored: armor(true) },
   'ink-wraith': { blank: wraith(false), restored: wraith(true) },
+  'half-thunderbird': { blank: thunderbird(false), restored: thunderbird(true) },
 };
 
 export const dataUri = (s: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}`;
