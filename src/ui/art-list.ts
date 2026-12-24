@@ -73,10 +73,15 @@ import portrait19 from '../../assets/portraits/sylvie-sad.webp';
 import portrait20 from '../../assets/portraits/sylvie-surprised.webp';
 import portrait21 from '../../assets/portraits/thomas-moved.webp';
 import portrait22 from '../../assets/portraits/thomas-neutral.webp';
-import backdrop0 from '../../assets/battle/millstone-dawn.webp';
-import backdrop1 from '../../assets/battle/silent-granary.webp';
-import backdrop2 from '../../assets/battle/three-lamps-harbor.webp';
-import backdrop3 from '../../assets/battle/thunder-cliff.webp';
+import backdrop0 from '../../assets/battle/crossroads-inn.webp';
+import backdrop1 from '../../assets/battle/goose-relay.webp';
+import backdrop2 from '../../assets/battle/millstone-dawn.webp';
+import backdrop3 from '../../assets/battle/open-road.webp';
+import backdrop4 from '../../assets/battle/sealed-library.webp';
+import backdrop5 from '../../assets/battle/silent-granary.webp';
+import backdrop6 from '../../assets/battle/three-lamps-harbor.webp';
+import backdrop7 from '../../assets/battle/thunder-cliff.webp';
+import backdrop8 from '../../assets/battle/whisperwood.webp';
 import scene0 from '../../assets/scenes/ch-g3-harbor-bowl--t01.webp';
 import scene1 from '../../assets/scenes/ch-g3-millstone-wall--t01.webp';
 import scene2 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
@@ -162,10 +167,15 @@ export const PORTRAIT: Readonly<Record<string, string>> = {
   'thomas-neutral': portrait22,
 };
 export const BACKDROP: Readonly<Record<string, string>> = {
-  'millstone-dawn': backdrop0,
-  'silent-granary': backdrop1,
-  'three-lamps-harbor': backdrop2,
-  'thunder-cliff': backdrop3,
+  'crossroads-inn': backdrop0,
+  'goose-relay': backdrop1,
+  'millstone-dawn': backdrop2,
+  'open-road': backdrop3,
+  'sealed-library': backdrop4,
+  'silent-granary': backdrop5,
+  'three-lamps-harbor': backdrop6,
+  'thunder-cliff': backdrop7,
+  'whisperwood': backdrop8,
 };
 export const SCENE: Readonly<Record<string, string>> = {
   'ch-g3-harbor-bowl--t01': scene0,
