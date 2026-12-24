@@ -22,8 +22,8 @@ small { font-weight:600; color:#864027; font-size:14px; letter-spacing:.08em }
 .oak { --w:40%; --x:73%; --y:73% }
 .oak::before { inset:86% 15% 0 }
 .well { --w:14.375%; --x:56%; --y:92% }
-.knight { --w:12%; --x:33%; --y:88% }
-.knight::before { inset:91% 26% 0 14% }
+.knight { --w:20%; --x:33%; --y:88%; transform:translate(-50%,-94%) }
+.knight::before { inset:92% 42% 5% }
 .fit .house { width:22.5% }
 .fit .oak { width:11.25% }
 .fit .well { width:8.75% }
@@ -54,7 +54,7 @@ footer { border-top:1px solid #bc9e6b; padding:12px 0 0; font-size:14px; color:#
     <div class="sprite house"><img src="house-a.webp" alt="民宅"></div>
     <div class="sprite oak"><img src="tree-oak.webp" alt="橡樹"></div>
     <div class="sprite well"><img src="prop-well.webp" alt="水井"></div>
-    <div class="sprite knight"><img src="../battle/actors/sylvie-idle.webp" alt="希爾薇"></div>
+    <div class="sprite knight"><img src="sylvie.webp" alt="希爾薇"></div>
   </figure>
   <div class="controls">
     <fieldset aria-label="物件尺寸">
@@ -67,7 +67,7 @@ footer { border-top:1px solid #bc9e6b; padding:12px 0 0; font-size:14px; color:#
     </fieldset>
   </div>
   <p role="status" id="note"></p>
-  <footer><span>每格 1.5 公尺　·　希爾薇身高 1.70 公尺</span><span>示意擺位，陰影由此頁繪製</span></footer>
+  <footer><span>每格 1.5 公尺　·　希爾薇 18 歲，身高 1.60 公尺</span><span>示意擺位，陰影由此頁繪製</span></footer>
 </main>
 <script>
 const scene = document.querySelector('.scene')

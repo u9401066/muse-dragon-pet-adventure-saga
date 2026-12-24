@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>洛恩旅行圖鑑 · 同行者與行囊</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#422e20;background:#1e3434;font:16px/1.6 system-ui,sans-serif}
+main{margin:20px auto;width:min(1100px,100%);padding:clamp(15px,4vw,45px);background:radial-gradient(#fff9ea,#f3e6c8);outline:1px solid #ae8851;outline-offset:-9px}
+h1,h2,b{font-family:"Noto Serif CJK TC",serif;letter-spacing:.1em;margin:0}
+h1{font-size:clamp(24px,4vw,40px)}
+small,label{font-size:14px;color:#744332;font-weight:600}
+header,nav,section,article{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+button,select{background:#fffaf0;border:1px solid #a68852;color:inherit;font:inherit;border-radius:4px;padding:6px 12px;cursor:pointer;min-height:42px}
+button[aria-pressed=true],button:hover{background:#21433d;color:#fff6de}
+nav{justify-content:flex-start;gap:4px;margin:4px 0}
+canvas{width:100%;display:block;margin-top:16px}
+#labels{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:15px;border-bottom:1px solid #aa8860;padding:9px 0 14px}
+b{display:block;font-size:18px}
+#slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:12px 0}
+select{display:block;width:100%;font-size:15px;font-weight:500;margin-top:3px;color:#382a20;padding:4px}
+aside{padding:10px 0 16px;font-size:14px}
+section{margin:12px 0}
+article{justify-content:flex-start;flex-wrap:nowrap;border-block:1px solid #b69a6c;padding:12px 0;margin-bottom:13px;min-height:168px;gap:20px}
+article img{width:clamp(110px,18vw,190px)}
+p{margin:5px 0}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+#list button{padding:6px;font-size:14px;position:relative}
+#list img{width:90%;display:block;margin:auto}
+#list i{position:absolute;right:4px;top:4px;font-style:normal;font-size:11px;background:#96482f;color:#fff5db;padding:1px 5px}
+@media(max-width:650px){main{margin:0}nav{gap:3px}button{font-size:14px;padding:6px 8px}#labels,#labels small{font-size:12px}b{font-size:16px}article{gap:8px;font-size:14px}#list{grid-template-columns:repeat(3,1fr)}#list button{font-size:12px}#slots{grid-template-columns:repeat(2,1fr)}}
+</style>
+<main>
+<header><div><small>洛恩王國　✦　旅人手札</small><h1>同行者與行囊</h1></div>
+<nav id="faces" aria-label="方向"><button value="" aria-pressed="true">正面</button><button value="right">向右</button><button value="left">向左</button><button value="back">背面</button></nav></header>
+<canvas aria-label="同一基線上的補頁人、希爾薇、幼龍和少年龍"></canvas>
+<div id="labels"></div>
+<section><nav><button id="clear">卸下裝備</button><button id="port">試穿三燈港五件</button></nav>
+<button aria-pressed="false" id="size">地圖尺寸</button></section>
+<div id="slots"></div>
+<aside>補頁人身高供試排。兩隻龍代表不同成長階段。側面以右側圖翻轉，背面隱藏胸飾和鈴。試穿只在本頁有效。</aside>
+<section><h2>行囊圖鑑</h2><nav id="filter" aria-label="種類"></nav></section>
+<article aria-live="polite"><img alt=""><div><small></small><h2></h2><p></p></div></article>
+<div id="list"></div>
+</main>
+<script type="application/json" id="atlas">/*DATA*/</script>
+<script>
+const $=q=>document.querySelector(q), atlas=JSON.parse($('#atlas').textContent)
+const {items,actors,foot,mounts,origins}=atlas, images={}, controls={}
+const canvas=$('canvas'), g=canvas.getContext('2d')
+const ids=Object.keys(actors)
+let facing='', small=false
+const add=(el,tag,text)=>{const n=document.createElement(tag);n.textContent=text;el.append(n);return n}
+for(const a of Object.values(actors)){
+  const label=add($('#labels'),'div','')
+  add(label,'b',a.name)
+  add(label,'small',a.meters.toFixed(2)+' m '+(a.note||''))
+}
+for(const [slot,name] of Object.entries({weapon:'劍',shield:'盾',charm:'飾品',cape:'披風',bell:'鈴'})){
+  const select=controls[slot]=add(add($('#slots'),'label',name),'select','')
+  select.add(new Option('未配戴',''))
+  for(const it of items.filter(i=>i.slot===slot))select.add(new Option(it.name+(it.draft?' ◇':''),it.id))
+  select.onchange=paint
+}
+function paint(){
+  const width=small?Math.floor(canvas.clientWidth):920
+  const h=small?88:246
+  canvas.width=width*2;canvas.height=h*2
+  g.scale(2,2)
+  const scale=small?atlas.scale:1
+  if(small){
+    g.save();g.scale(atlas.scale,atlas.scale)
+    g.fillStyle=g.createPattern(images['map/ground-grass.webp'],'repeat')
+    g.fillRect(0,0,width/atlas.scale,h/atlas.scale);g.restore()
+  }else{
+    g.fillStyle='#88683e';g.font='11px serif'
+    for(let i=0;i<=8;i++){
+      const y=h-12-i*atlas.pixelsPerMeter/5
+      g.fillRect(0,y,width,i===0?1:.35)
+      if(i%2===0)g.fillText((i/5).toFixed(1)+' m',0,y-4)
+    }
+  }
+  for(const [index,id] of ids.entries()){
+    const key=id+(facing==='back'?'-back':facing?'-side':'')
+    g.save();g.translate((index+.5)*width/4,h-12)
+    g.scale(facing==='left'?-scale:scale,scale)
+    g.fillStyle='#37230e32';g.beginPath();g.ellipse(0,0,id==='dragon'?24:45,6,0,0,Math.PI*2);g.fill()
+    g.translate(-foot[0],-foot[1])
+    function layer(behind){
+      for(const [slot,select] of Object.entries(controls)){
+        const item=items.find(i=>i.id===select.value)
+        if(!item)continue
+        const mount=mounts[key]?.[item.id==='guard-scarf'?'scarf':slot]
+        if(!mount)continue
+        const [x,y,w,angle=0,under=false]=mount
+        if(under!==behind)continue
+        const [u,v]=origins[item.id]||[.5,.5]
+        g.save();g.translate(x,y);g.rotate(angle*Math.PI/180)
+        g.drawImage(images[item.art],-u*w,-v*w,w,w);g.restore()
+      }
+    }
+    layer(true);g.drawImage(images['map/'+key+'.webp'],0,0);layer(false);g.restore()
+  }
+}
+function pressed(nav,target){
+  for(const el of nav.children)el.setAttribute('aria-pressed',el===target)
+}
+$('#faces').onclick=e=>{
+  if(e.target.tagName!=='BUTTON')return
+  facing=e.target.value;pressed($('#faces'),e.target);paint()
+}
+$('#size').onclick=e=>{small=!small;e.target.setAttribute('aria-pressed',small);paint()}
+$('#clear').onclick=()=>{for(const sel of Object.values(controls))sel.value='';paint()}
+$('#port').onclick=()=>{
+  for(const it of items.filter(i=>i.draft&&i.slot).slice(0,5))controls[it.slot].value=it.id
+  paint()
+}
+function inspect(it){
+  $('article img').src=atlas.assets[it.art]
+  $('article small').textContent=(it.draft?'候選稿':'正式')+'　·　'+(it.price===null?'非賣品':it.price+' 金幣')
+  $('article h2').textContent=it.name
+  $('article p').textContent=it.text
+}
+for(const [key,name] of Object.entries({all:'全部',gear:'裝備',food:'食物',decor:'擺設',tool:'用品',draft:'候選'})){
+  const subset=items.filter(i=>key==='all'||i.kind===key||key==='draft'&&i.draft)
+  const button=add($('#filter'),'button',name+' '+subset.length)
+  button.onclick=()=>{
+    pressed($('#filter'),button);$('#list').replaceChildren()
+    for(const it of subset){
+      const tile=add($('#list'),'button','')
+      add(tile,'img','').src=atlas.assets[it.art]
+      if(it.draft)add(tile,'i','候選')
+      tile.append(it.name)
+      tile.onclick=()=>{pressed($('#list'),tile);inspect(it)}
+    }
+    $('#list button')?.click()
+  }
+}
+Promise.all(Object.entries(atlas.assets).map(([key,url])=>{
+  const im=images[key]=new Image();im.src=url;return im.decode()
+})).then(()=>{
+  $('#filter button').click();$('#list button:nth-child(3)').click()
+  paint();window.onresize=paint
+})
+</script>
+</html>
