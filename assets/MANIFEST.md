@@ -307,3 +307,11 @@
 | `items/item-tide-shell-rosette.webp` | 貝殼小花 | 256×256 WebP，透明背景 | 16146 | `84f870f6d8fec5267113adf3aac07abefe39259ee2427ef1da927499700aabd4` | ImageGen、ImageMagick，三燈港物品圖示，五片貝殼圍著麻繩結 |
 | `items/item-quay-net-hammock.webp` | 補花吊床 | 256×256 WebP，透明背景 | 23148 | `02df9ce38f0b6e78d805eea89fb2d59e3cda884a4a2e4b0cb367e2c74ff431a3` | ImageGen、ImageMagick，三燈港物品圖示，漁網上織補的七朵彩花 |
 | `items/item-three-light-beacon.webp` | 三燈港夜燈 | 256×256 WebP，透明背景 | 15152 | `119e2735d3e41a44f3e09aebbd27e7a62b56485eac3f81cb1b77c87541c3f5dc` | ImageGen、ImageMagick，三燈港物品圖示，木雕碼頭邊三盞黃玻璃燈 |
+| `items/item-yellow-waving-sleeve.webp` | 黃袖套 | 256×256 WebP，透明背景 | 8420 | `521b61b4e897df8bd8693499bc59a45ad43feee6c50bf053f196a40c6fa31cf6` | ImageGen、ImageMagick，三燈港物品圖示，黃裙布做的小袖套，與槳上黃旗有相同花邊 |
+| `items/item-shipwright-half-rule.webp` | 歐文的短尺 | 256×256 WebP，透明背景 | 8148 | `5ae5fd81faa146a681006542d4a08a80b09bf8cba5d6cb8022ff81414e21dc6f` | ImageGen、ImageMagick，三燈港物品圖示，船匠的木尺，斷口磨去木刺 |
+| `items/item-bucket-fish-tag.webp` | 水桶的魚牌 | 256×256 WebP，透明背景 | 10242 | `3069a8d4ed267cc1f18a41a768ec330ef5e964eb1cc7bc8ce91a67ec658747b6` | ImageGen、ImageMagick，三燈港物品圖示，木牌上的小魚和短繩 |
+| `items/item-knotted-soup-ladle.webp` | 打結的湯勺 | 256×256 WebP，透明背景 | 7822 | `804d01b220f6817ad998f49153f706508d205a8e969f80352fb946469e4028fe` | ImageGen、ImageMagick，三燈港物品圖示，木湯勺長柄上的止滑繩結 |
+| `items/item-waiting-cat-skewer.webp` | 烤魚的木籤 | 256×256 WebP，透明背景 | 5054 | `8358e7ceef306beac5fd052734def8c3c39351648b4780213dcc73b85b733a61` | ImageGen、ImageMagick，三燈港物品圖示，烤焦的木籤另一頭沾了白貓毛 |
+| `items/item-yellow-oar-pennant.webp` | 槳上的黃旗 | 256×256 WebP，透明背景 | 8770 | `39ceab3454b48e862c624e28c57ef9b98f714df44ceb423a363bb80ad9da69eb` | ImageGen、ImageMagick，三燈港物品圖示，小木槳綁著有鹽漬的黃旗，花邊與袖套相同 |
+| `items/item-pocket-sheep.webp` | 船上的木羊 | 256×256 WebP，透明背景 | 12124 | `c07374e88a7b83ebc1114bca4379847e91694b2a7b35f92b3a791cc589820893` | ImageGen、ImageMagick，三燈港物品圖示，白木小羊，蹄下沾著炭灰 |
+| `items/item-split-homecoming-shell.webp` | 對半的貝殼 | 256×256 WebP，透明背景 | 12510 | `297bc947c50e0bf54c87de93e8947734a19ec9794bd741ec2c599f751003bba5` | ImageGen、ImageMagick，三燈港物品圖示，兩片碎殼上的淡紅紋路可以合在一起 |

@@ -179,6 +179,7 @@
     {
       "plan": "g3-2-19",
       "id": "yellow-waving-sleeve",
+      "art": "items/item-yellow-waving-sleeve.webp",
       "name": "黃袖套",
       "kind": "keepsake",
       "price": null,
@@ -188,6 +189,7 @@
     {
       "plan": "g3-2-20",
       "id": "shipwright-half-rule",
+      "art": "items/item-shipwright-half-rule.webp",
       "name": "歐文的短尺",
       "kind": "keepsake",
       "price": null,
@@ -197,6 +199,7 @@
     {
       "plan": "g3-2-21",
       "id": "bucket-fish-tag",
+      "art": "items/item-bucket-fish-tag.webp",
       "name": "水桶的魚牌",
       "kind": "keepsake",
       "price": null,
@@ -206,6 +209,7 @@
     {
       "plan": "g3-2-22",
       "id": "knotted-soup-ladle",
+      "art": "items/item-knotted-soup-ladle.webp",
       "name": "打結的湯勺",
       "kind": "keepsake",
       "price": null,
@@ -215,6 +219,7 @@
     {
       "plan": "g3-2-23",
       "id": "waiting-cat-skewer",
+      "art": "items/item-waiting-cat-skewer.webp",
       "name": "烤魚的木籤",
       "kind": "keepsake",
       "price": null,
@@ -224,6 +229,7 @@
     {
       "plan": "g3-2-24",
       "id": "yellow-oar-pennant",
+      "art": "items/item-yellow-oar-pennant.webp",
       "name": "槳上的黃旗",
       "kind": "keepsake",
       "price": null,
@@ -233,6 +239,7 @@
     {
       "plan": "g3-2-25",
       "id": "pocket-sheep",
+      "art": "items/item-pocket-sheep.webp",
       "name": "船上的木羊",
       "kind": "keepsake",
       "price": null,
@@ -242,6 +249,7 @@
     {
       "plan": "g3-2-26",
       "id": "split-homecoming-shell",
+      "art": "items/item-split-homecoming-shell.webp",
       "name": "對半的貝殼",
       "kind": "keepsake",
       "price": null,
