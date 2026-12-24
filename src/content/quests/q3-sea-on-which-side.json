@@ -3,7 +3,7 @@
   "title": "海在哪一邊",
   "grade": 3,
   "thread": "greywater",
-  "status": "draft",
+  "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "瑪莎",
   "note": "瑪莎想去找妹妹。她記得海在左手邊，漢克記得海在右手邊。回家的路，到底怎麼走？",
@@ -115,7 +115,7 @@
       "type": "line",
       "speaker": "girl",
       "text": "爸爸說是右手邊！他們昨天說這件事，說到湯都忘了放鹽。",
-      "en": "Dad says it was on the right! They forgot the salt in the soup.",
+      "en": "Dad says no. Not on the left. On the right! They forgot the salt.",
       "listen": "right",
       "next": "a05"
     },
@@ -149,8 +149,16 @@
     "p01": {
       "type": "passage",
       "title": "接瑪莎的那幾天",
-      "text": "四百零五年，十月二日\n請了七天假，去接瑪莎。歐文笑我，兩隻鞋子穿反了。\n出了港口，一直往東走。左邊是山坡，右邊是海。晚上住在牧羊人的草棚裡，聽了一整夜的浪。\n\n十月三日\n還是往東。海還在右邊，跟著它走，怎麼走都走不丟。中午坐在石頭上吃魚乾，海鷗分走了一半。\n\n十月四日\n中午走到渡口。兩岸都是蘆花，白得像下過雪。瑪莎的妹妹坐在木樁上等我。她十歲，綁著辮子，拿一根蘆花當旗子揮。\n她說：「你遲到了。」\n我說：「信上寫中午，現在就是中午。」\n她說：「我姊姊天一亮就站在門口了。」\n\n十月六日\n回家。瑪莎坐在驢車上，我牽著驢子，走原來那條路。她妹妹跟著車子跑了好遠，一路唱歌，唱得比驢子走的還慢。\n瑪莎說，海風一直吹著她同一邊的臉，那一邊都吹紅了。\n\n十月八日\n中午到家。瑪莎放下行李，頭一件事就是在門邊擺一張凳子。她說：「我妹妹以後會常來。她總是晚到，坐那裡最好。」",
+      "text": "四百零五年，十月二日\n請了七天假，去接瑪莎。歐文笑我，兩隻鞋子穿反了。\n出了港口，一直往東走。左邊是山坡，右邊是海。晚上住在牧羊人的草棚裡，聽了一整夜的浪。\n\n十月三日\n還是往東。海還在右邊，跟著它走，怎麼走都走不丟。中午坐在石頭上吃魚乾，海鷗分走了一半。\n\n十月四日\n中午走到渡口。兩岸都是蘆花，白得像下過雪。瑪莎的妹妹坐在木樁上等我。她十歲，綁著辮子，拿一根蘆花當旗子揮。\n她說：「你遲到了。」\n我說：「信上寫中午，現在就是中午。」\n她說：「我姊姊天一亮就站在門口了。」\n\n十月六日\n回家。瑪莎坐在驢車上，我牽著驢子，走原來那條路。她妹妹跟著車子跑了好遠，一路唱歌。她唱得好慢，驢車都轉彎了，她才唱完一句。\n瑪莎說，海風一直吹著她同一邊的臉，那一邊都吹紅了。\n\n十月八日\n中午到家。瑪莎放下行李，頭一件事就是在門邊擺一張凳子。她說：「我妹妹以後會常來。她總是晚到，坐那裡最好。」",
       "glossary": [
+        {
+          "word": "渡口",
+          "meaning": "河邊讓人上船、下船和過河的地方"
+        },
+        {
+          "word": "蘆花",
+          "meaning": "長在水邊的高草，秋天開出白白軟軟的花"
+        },
         {
           "word": "草棚",
           "meaning": "用乾草搭屋頂的小屋子"
@@ -211,7 +219,7 @@
       "type": "narration",
       "text": "漢克站起來，臉朝著東，伸出右手，摸到了海風。然後他慢慢轉過身，臉朝著西。海風換到了他的左手上。",
       "en": "Hank looks east. The sea is on his right. He turns around. Now the sea is on his left.",
-      "listen": "turns",
+      "listen": "sea",
       "next": "b05"
     },
     "b05": {
@@ -233,7 +241,7 @@
       "type": "line",
       "speaker": "finn",
       "text": "“Wait!” 我走過這條路。走了兩天，後面就沒有路了，全是白的。",
-      "en": "Wait! I know this road. I walked for two days. Then there was no road.",
+      "en": "Wait! I walked on this road for two days. Then I saw only white.",
       "listen": "road",
       "next": "c03"
     },
@@ -247,8 +255,8 @@
     },
     "c04": {
       "type": "narration",
-      "text": "瑪莎望著東邊，站了很久，才把布包放下來。她向安諾借了刻刀，在木牌上刻：「往東，有蘆花的渡口。海在右手邊。」渡口的名字，她先空著。",
-      "en": "Martha puts down her bag. She cuts some words into the sign. Go east. Keep the sea on your right.",
+      "text": "瑪莎望著東邊，站了很久，才把布包放下來。她說一句，你就用炭筆在木牌上寫一句，芬恩照著刻：「往東，有蘆花的渡口。海在右手邊。」渡口的名字，先空著。",
+      "en": "Martha puts down her bag. You write on the sign. Finn cuts the words. Go east. Keep the sea on your right.",
       "listen": "sign",
       "next": "c05"
     },
@@ -261,7 +269,7 @@
     },
     "c06": {
       "type": "choice",
-      "prompt": "芬恩把刻刀遞給你，等你決定背面的字。",
+      "prompt": "芬恩拿著刻刀，等你先用炭筆寫好背面的字。你要寫……",
       "options": [
         {
           "text": "Keep the sea on your left.",

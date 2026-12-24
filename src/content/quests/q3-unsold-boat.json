@@ -3,7 +3,7 @@
   "title": "不肯賣的船",
   "grade": 3,
   "thread": "daily",
-  "status": "draft",
+  "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "安諾",
   "note": "船早就做好了，歐文師傅卻說還差一根釘子。安諾數了十一遍，一根也沒少。",
@@ -102,6 +102,7 @@
       "object": "owen",
       "talk": [
         "第四十一道刻痕，刻完了。第四十二條？先讓我睡個午覺。",
+        "「熱湯號」下水那天晚上，我睡得真好。沒有人在外頭數釘子了。",
         "口袋空了，手反而不知道要放哪裡。安諾就塞給我一把掃帚。"
       ]
     },
@@ -109,7 +110,7 @@
       "object": "shed-count",
       "talk": [
         "每做好一條船，牆上就刻一道。四十一道，都刻滿了。",
-        "最後一道旁邊有一個小小的點，像一根釘子的頭。"
+        "第四十一道旁邊有一個小小的點，像釘子的頭。底下寫著：「熱湯號。釘子歪了，很好。」"
       ]
     }
   ],
@@ -245,8 +246,8 @@
     },
     "c01": {
       "type": "narration",
-      "text": "安諾把手伸進船頭，摸了一圈，摸到一個小小的洞。他在船匠棚待了六年，知道那個洞是做什麼的。他蹲了很久，站起來，往旅店跑去。",
-      "en": "Arno puts his hand into the boat. He finds a small hole. He knows what it is for. He runs home.",
+      "text": "安諾在船頭裡面摸到一個小小的洞。每條船下水前，師傅都把他趕去掃木屑；裡頭咚咚咚三聲，船主的家人就笑著走出來。他蹲了很久，忽然站起來，往旅店跑去。",
+      "en": "Arno finds a small hole inside the boat. The last nail is not for him. Now he knows. He runs home.",
       "next": "c02"
     },
     "c02": {

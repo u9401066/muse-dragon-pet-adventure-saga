@@ -1,7 +1,7 @@
 {
   "chapterId": "ch-g3-harbor-bowl",
-  "title": "第五副碗筷",
-  "status": "draft",
+  "title": "第五只碗",
+  "status": "published",
   "gradeBand": [
     3,
     4
@@ -20,7 +20,7 @@
     "t01": {
       "type": "tale",
       "title": "往海邊走",
-      "text": "從長明城往南，路一天比一天軟。先是石板，再來是泥，最後變成沙，一腳踩下去，沙子就從靴子兩邊冒出來。\n\n你抱著《旅人手札》，走在希爾薇旁邊。這些年，王國裡的字一個一個變白，別人看見的是空白，你卻還念得出來。所以一路上，總有人指著空空的路標問你：「孩子，上面寫什麼？」\n\n「三燈港。」你念。\n\n「再走一頓飯的工夫就到了。」希爾薇把披風拉高，替你擋風。冬天的海風又鹹又冷，幼龍鑽進你的斗篷，只露出一個鼻子。\n\n「有魚。」牠說。\n\n港口很小。碼頭邊立著三根燈柱，海上的人遠遠看見三點光，就知道到家了。可是今晚只亮著兩盞。霧從水面爬上石階，一級，一級，像有誰光著腳走上岸來。\n\n棧橋一直伸到海裡，盡頭的礁石上有個木架，看起來應該掛著一口鐘。架子是空的。一條斷掉的繩子垂在那裡，輕輕地晃。\n\n離碼頭最近的屋子還亮著窗。你推開門，熱湯的香味撲到臉上。",
+      "text": "從長明城往南，路一天比一天軟。先是石板，再來是泥，最後變成沙，一腳踩下去，沙子就從靴子兩邊冒出來。\n\n這些年，王國裡的字一個一個變白。字白了，寫在裡面的事，人也慢慢想不起來。只有你還看得見那些字，所以一路上，總有人指著空空的路標問你：「孩子，上面寫什麼？」\n\n「三燈港。」你念。\n\n希爾薇把披風拉高，替你擋住又鹹又冷的海風。幼龍鑽進你的斗篷，只露出一個鼻子。\n\n「有魚。」牠說。\n\n港口很小。碼頭邊立著三根燈柱，海上的人遠遠看見三點光，就知道到家了。可是今晚只亮著兩盞。\n\n棧橋一直伸到海裡，盡頭的礁石上有個掛鐘的木架。架子是空的，一條斷掉的繩子垂在那裡，輕輕地晃。\n\n離碼頭最近的屋子還亮著窗。你推開門，熱湯的香味撲到臉上。",
       "glossary": [
         {
           "word": "棧橋",
@@ -64,7 +64,7 @@
     },
     "n05": {
       "type": "narration",
-      "text": "一家人坐下來吃飯：老闆娘瑪莎，掌鐘的丈夫漢克，在船匠棚做工的大兒子安諾，還有九歲的蒂莉。四個人，四把湯匙。第五副碗筷擺在靠門的位子，湯也盛好了，熱氣直直地往上冒。",
+      "text": "一家人坐下來吃飯：老闆娘瑪莎，掌鐘的丈夫漢克，在船匠棚做工的大兒子安諾，還有九歲的蒂莉。四個人，坐了四個位子。第五只碗擺在靠門的地方，湯和湯匙都有，熱氣直直往上冒，凳子卻是空的。",
       "en": "Four people eat dinner. Martha, Hank, Arno, and Tilly. The fifth bowl has soup, too. But nobody sits there.",
       "next": "n06"
     },
@@ -78,17 +78,10 @@
     "n07": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "沒有，我們家就四個人。你們別說出去，街坊會笑我。",
-      "en": "No. We are a family of four. Please do not tell anyone.",
-      "listen": "family",
-      "next": "n08"
-    },
-    "n08": {
-      "type": "line",
-      "speaker": "innkeeper",
       "expr": "sad",
-      "text": "可是天一黑，我的手就會多拿一副。收起來，我一整夜都睡不著。",
-      "en": "But every night, I take five bowls. I cannot stop.",
+      "text": "沒有，我們家就四個人。可是天一黑，我的手就會多拿一只碗。別說出去，街坊會笑我。",
+      "en": "No. We are a family of four. But every night, I take five bowls. Please do not tell anyone.",
+      "listen": "family",
       "next": "n09"
     },
     "n09": {
@@ -121,36 +114,62 @@
     "d03": {
       "type": "line",
       "speaker": "man",
-      "text": "不對。這是我六歲的時候畫的，那個小男孩才是我。",
-      "en": "No. I was six. I made this picture. The boy is me.",
+      "text": "不對。這是我六歲畫的，小男孩才是我。大家都說我多畫了一個。",
+      "en": "No. I was six. The boy is me. They say I drew one person too many.",
       "listen": "boy",
       "next": "d04"
     },
     "d04": {
       "type": "narration",
-      "text": "畫的背面寫著：「安諾，六歲，冬天。」安諾今年二十二歲，蒂莉九歲。幼龍看看畫，看看蒂莉的辮子，又扳著爪子算了半天。",
-      "en": "Arno is twenty-two now. Tilly is nine. The little dragon counts on its fingers.",
+      "text": "他把畫翻過來。背面歪歪扭扭寫著一行字：「安諾，六歲，冬天。」幼龍看看畫，看看蒂莉的辮子，扳著爪子算了半天，爪子不夠用，就轉過頭來看你。",
+      "en": "Look at the back. Arno, six years old, winter. The little dragon counts. It needs your help.",
       "next": "d05"
     },
     "d05": {
+      "type": "choice",
+      "prompt": "安諾六歲畫了這張畫，他今年二十二歲。這張畫幾歲了？",
+      "options": [
+        {
+          "text": "六歲",
+          "next": "d05b"
+        },
+        {
+          "text": "十六歲",
+          "next": "d05a"
+        },
+        {
+          "text": "二十八歲",
+          "next": "d05b"
+        }
+      ]
+    },
+    "d05a": {
       "type": "line",
       "speaker": "dragon",
-      "text": "畫十六歲，她九歲。畫比她大。",
-      "en": "The picture is sixteen. She is nine. The picture is older.",
+      "text": "十六歲！蒂莉才九歲。畫這張畫的時候，她還沒有出生。",
+      "en": "The picture is sixteen. Tilly is nine. The picture is older.",
+      "listen": "older",
+      "next": "d06"
+    },
+    "d05b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我也這樣想。可是從六歲長到二十二歲，是十六年。那時候還沒有蒂莉！",
+      "en": "Six to twenty-two is sixteen years. Tilly is nine. The picture is older.",
       "listen": "older",
       "next": "d06"
     },
     "d06": {
       "type": "narration",
-      "text": "蒂莉不服氣，跑去翻洗好的碗。木碗底下都刻著數字：爸爸是一，媽媽是二，安諾是三。她自己那只，刻的是五。安諾小心端起靠門的那碗湯，彎下腰去看碗底。",
-      "en": "Every bowl has a number. Dad is one. Mom is two. Arno is three. Tilly is five.",
+      "text": "蒂莉不服氣，跑去翻洗好的碗。木碗底下都刻著數字：爸爸是一，媽媽是二，安諾是三，她是五。安諾把靠門那碗湯倒回鍋裡，擦乾碗，再翻過來看碗底。",
+      "en": "Dad is one. Mom is two. Arno is three. Tilly is five. Where is four?",
       "next": "d07"
     },
     "d07": {
       "type": "line",
       "speaker": "man",
       "expr": "surprised",
-      "text": "四。大家都叫它第五副，可是它刻的是四。",
+      "text": "四。大家都叫它第五只碗，可是它刻的是四。",
       "en": "Four. This is bowl number four.",
       "next": "d08"
     },
@@ -158,8 +177,8 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "surprised",
-      "text": "怎麼會……我一直以為，是生蒂莉那年我多買了一只。",
-      "en": "How can it be? I thought it was a new bowl.",
+      "text": "蒂莉出生那年，櫃子裡已經有四只碗，我才替她刻五。我怎麼沒想過，四是誰的？",
+      "en": "We had four bowls before Tilly. So I gave her number five. But who is number four?",
       "next": "d09"
     },
     "d09": {
@@ -177,37 +196,23 @@
     },
     "k01": {
       "type": "narration",
-      "text": "木牌只有手掌大，掛在釘子上，被爐煙燻得發黑。瑪莎說那是一塊沒有字的舊木頭，她想丟，又捨不得剪斷繩子。繩結很緊，一圈套著一圈，把木牌綁得翻不過來。",
-      "en": "A small piece of wood is by the door. The knot is very tight. Nobody can turn it over.",
-      "next": "k03"
-    },
-    "k03": {
-      "type": "narration",
-      "text": "希爾薇伸手去摸。她的眼睛還看著你，手指卻自己動了起來：一推，一挑，再輕輕一拉。安諾解了好幾年的結，就這樣鬆開了，像一朵花。",
-      "en": "Sylvie touches the rope. She does not look at it. Push, turn, pull. The knot opens like a flower.",
+      "text": "木牌只有手掌大，繩結綁得死緊，翻不過來。希爾薇伸手去摸。她的眼睛還看著你，手指卻自己動了起來：一推，一挑，輕輕一拉。安諾解了好幾年的結，鬆開了，像一朵花。",
+      "en": "The knot is very tight. Sylvie touches it. Push, turn, pull. The knot opens like a pretty flower.",
       "listen": "flower",
-      "next": "k04"
-    },
-    "k04": {
-      "type": "line",
-      "speaker": "dragon",
-      "expr": "surprised",
-      "text": "你怎麼會？",
-      "en": "How did you do that?",
       "next": "k05"
     },
     "k05": {
       "type": "line",
       "speaker": "sylvie",
       "expr": "surprised",
-      "text": "……我不知道。大概是騎士團裡，有人教過我吧。",
-      "en": "I don't know. Maybe someone showed me.",
+      "text": "……我不知道我會這個。大概是騎士團裡，有人教過我吧。",
+      "en": "I did not know I could do that. Maybe someone showed me.",
       "next": "k06"
     },
     "k06": {
       "type": "narration",
       "text": "木牌翻了過來。瑪莎只看見一塊光溜溜的木頭。你看見的是刀刻的字，你念給她聽：\n「往，三燈港。\n到，一月八日，晚潮。\n坐船的，一人。\n接船的，瑪莎。」",
-      "en": "You read the words. To Three Lamps Harbor. January eight, in the evening. One person. Martha will meet the boat.",
+      "en": "You read the words. To Three Lamps Harbor. January the eighth, in the evening. One person. Martha will meet the boat.",
       "listen": "boat",
       "next": "k07"
     },
@@ -215,8 +220,8 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "surprised",
-      "text": "接船的是……我？我接過誰？",
-      "en": "Me? Who did I meet?",
+      "text": "接船的是……我？我接過誰？……我小時候，都幫誰綁辮子？",
+      "en": "Me? Who did I meet? I braided a little girl's hair. Who was she?",
       "next": "k08"
     },
     "k08": {
@@ -236,14 +241,14 @@
     },
     "k12a": {
       "type": "narration",
-      "text": "你還沒有念第一行。石磨鎮那封信，別人看是空白，你看是滿滿一頁。這一行不一樣。「啟航」兩個字後面，連你也看不見。沒有字，沒有刀痕，連木紋都沒有。",
-      "en": "You did not read the first line. In Millstone, you could read the letter. But this line is empty. Even for you.",
+      "text": "最上面還有一行，你剛才沒有念。石磨鎮那封信，別人看是空白，你看是滿滿一頁。這一行不一樣。「啟航」兩個字後面，連你也看不見，連一點刀痕都沒有。",
+      "en": "There is one more line at the top. In Millstone, you could read the letter. But this line is empty. Even for you.",
       "next": "k13"
     },
     "k12b": {
       "type": "narration",
-      "text": "你還沒有念第一行。別人看不見的字，你向來看得見。這一行不一樣。「啟航」兩個字後面，連你也看不見。沒有字，沒有刀痕，連木紋都沒有。",
-      "en": "You did not read the first line. You can always see lost words. But this line is empty. Even for you.",
+      "text": "最上面還有一行，你剛才沒有念。別人看不見的字，你向來看得見。這一行不一樣。「啟航」兩個字後面，連你也看不見，連一點刀痕都沒有。",
+      "en": "There is one more line at the top. You can always see lost words. But this line is empty. Even for you.",
       "next": "k13"
     },
     "k13": {
@@ -264,7 +269,7 @@
     },
     "h01": {
       "type": "narration",
-      "text": "漢克站在棧橋上，對著一個空空的木架。那口鐘在一年冬天啞了，後來連鐘也不見了。漁夫說，夜裡聽見牠在霧中走來走去。漢克還是每晚都來。",
+      "text": "漢克站在棧橋上，對著一個空空的木架。有一年冬天，那口鐘忽然啞了，後來連鐘也不見了。漁夫說，夜裡聽見牠在霧中走來走去。漢克還是每晚都來。",
       "en": "Hank stands by the sea. The bell lost its voice. Then the bell was gone. But he comes here every night.",
       "next": "h03"
     },
@@ -272,7 +277,7 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "那張畫是十六年前冬天畫的。我們想問，那年的一月八日。",
-      "en": "We want to ask about a day. January eight, sixteen years ago.",
+      "en": "We want to ask about a day. January the eighth, sixteen years ago.",
       "next": "h04"
     },
     "h04": {
@@ -292,7 +297,7 @@
     "p01": {
       "type": "passage",
       "title": "鐘守簿的那一頁",
-      "text": "一月五日\n晴。早潮出港六艘船，晚潮回來六艘。\n\n一月六日\n晴。一點風也沒有，連旗子都垂著。這麼靜的冬天，我沒有見過。\n\n一月七日\n白天，海鳥全躲進船棚，趕也趕不走。天黑以後起了大風，浪頭打上石階。半夜，鐘忽然啞了。外頭站不住人，只能等天亮。\n\n一月八日\n天亮，風停了。鐘還掛在那裡，鐘舌卻被大風帶走了。下午起霧，越來越濃，坐在窗邊，連門口的碼頭都看不見。\n今晚本來有一艘船要進港。瑪莎從中午就開始燉湯，桌上多擺了一副碗筷。\n起霧的時候，鐘要敲三響，替船引路。鐘不能響，我就提著燈，在碼頭站了一整夜。燈光走不遠，才幾步，霧就把它吞了。\n天亮時我寫下：沒有船進港。\n\n一月九日\n霧散了，海上什麼都沒有。瑪莎把那副碗筷洗好，擦乾，又擺回桌上。她說：「船只是慢了。」",
+      "text": "一月五日\n晴。早潮出港六艘船，晚潮回來六艘。\n\n一月六日\n晴。一點風也沒有，連旗子都垂著。這麼靜的冬天，我沒有見過。\n\n一月七日\n白天，海鳥全躲進船棚，趕也趕不走。天黑以後起了大風，浪頭打上石階。半夜，鐘忽然啞了。外頭站不住人，只能等天亮。\n\n一月八日\n天亮，風停了。鐘還掛在那裡，鐘舌卻被大風帶走了。我拿木槌敲了敲，只有悶悶一聲，傳不到碼頭外。下午起霧，越來越濃，坐在窗邊，連門口的碼頭都看不見。\n今晚本來有一艘船要進港。瑪莎從中午就開始燉湯，桌上多擺了一只碗。\n起霧的時候，鐘要敲三響，替船引路。鐘不能響，我就提著燈，在碼頭站了一整夜。燈光走不遠，才幾步，霧就把它吞了。\n天亮時我寫下：沒有船進港。\n\n一月九日\n起了北風，霧散了，海上什麼都沒有。瑪莎把那只碗洗好，擦乾，又擺回桌上。她說：「船只是慢了。」",
       "glossary": [
         {
           "word": "晚潮",
@@ -304,7 +309,11 @@
         },
         {
           "word": "鐘舌",
-          "meaning": "掛在鐘裡面、碰到鐘才會響的那根東西"
+          "meaning": "掛在鐘裡面的那根東西，搖起來敲到鐘，鐘才會響"
+        },
+        {
+          "word": "木槌",
+          "meaning": "木頭做的大錘子"
         },
         {
           "word": "引路",
@@ -340,29 +349,29 @@
         },
         {
           "id": "ch-g3-harbor-bowl-p01-3",
-          "level": "interpret",
-          "prompt": "「燈光走不遠，才幾步，霧就把它吞了。」這句話是在說什麼？",
+          "level": "infer",
+          "prompt": "一月八日半夜，如果有一艘船停在離碼頭很遠的海上，船上的人會怎麼樣？",
           "choices": [
-            "海風太大，把燈吹熄了",
-            "霧太濃，遠處看不見燈光",
-            "漢克走了幾步就回家去了",
-            "燈油快用完，光越來越弱"
+            "看得見漢克的燈，聽不見鐘聲",
+            "看不見漢克的燈，也聽不見鐘聲",
+            "看不見漢克的燈，聽得見木槌敲鐘",
+            "看得見漢克的燈，也聽得見三響"
           ],
           "answer": 1,
-          "explanation": "「霧就把它吞了」的「它」是燈光。燈還亮著，只是霧太濃，走幾步遠就看不見了。這一天的簿子也寫著「風停了」，所以不是被風吹熄的。"
+          "explanation": "燈的事，簿子上寫著：「燈光走不遠，才幾步，霧就把它吞了。」鐘的事，寫著用木槌敲「只有悶悶一聲，傳不到碼頭外」。兩句合起來，遠處的船看不見，也聽不見。"
         },
         {
           "id": "ch-g3-harbor-bowl-p01-4",
           "level": "infer",
-          "prompt": "一月九日，瑪莎為什麼又把碗筷擺回桌上？",
+          "prompt": "那艘船一整夜都沒有來。從哪一件事看得出，瑪莎在那之後還在等？",
           "choices": [
-            "她要讓碗筷在桌上晾乾",
-            "漢克站了一夜，還沒有吃飯",
-            "她準備請碼頭上的人來喝湯",
-            "她相信要等的人還會來"
+            "她從中午就開始燉一鍋湯",
+            "她叫漢克提著燈去碼頭站著",
+            "她整夜坐在窗邊看著海面",
+            "她把洗好的碗又擺回桌上"
           ],
           "answer": 3,
-          "explanation": "她說：「船只是慢了。」慢了，就是還會到。碗筷已經「擦乾」了，所以不是擺著晾乾。"
+          "explanation": "一月九日寫著：「瑪莎把那只碗洗好，擦乾，又擺回桌上。」她還說：「船只是慢了。」燉湯是一月八日中午的事，那時候大家都還不知道船不會來。簿子也沒有寫她叫漢克去站，或是坐在窗邊看海。"
         }
       ],
       "next": "h07"
@@ -376,37 +385,23 @@
       "next": "h09"
     },
     "h09": {
-      "type": "line",
-      "speaker": "finn",
-      "text": "“There was a boat.” 有。那一晚有船。",
-      "en": "There was a boat.",
-      "next": "h10"
-    },
-    "h10": {
       "type": "narration",
-      "text": "說話的人站在三步外，背著一個比他還寬的貨架，是賣貨的芬恩。他平常一開口就笑，這一回，他沒有笑。",
-      "en": "It is Finn, the trader. He always smiles. He is not smiling now.",
+      "text": "“There was a boat.”\n有人在背後說話。是賣貨的芬恩，背著一個比他還寬的貨架。他平常一開口就笑，這一回，他沒有笑。",
+      "en": "There was a boat. It is Finn, the trader. He always smiles. He is not smiling now.",
       "next": "f01"
     },
     "f01": {
       "type": "line",
       "speaker": "finn",
-      "text": "漢克沒有說謊。他在岸上，我在海上。",
-      "en": "Hank is right. He was on land. I was at sea.",
-      "next": "f02"
-    },
-    "f02": {
-      "type": "line",
-      "speaker": "finn",
-      "text": "那年我十四歲。霧太大，“We stopped our boat.” 我們聽見有人唱歌。",
-      "en": "I was fourteen. The fog was thick. We stopped our boat. Then we heard a song.",
-      "listen": "song",
+      "text": "漢克沒有說謊。他在岸上，我在海上。霧太大，“We stopped our boat.”",
+      "en": "Hank is right. He was on land. I was at sea. We stopped our boat.",
       "next": "f03"
     },
     "f03": {
       "type": "narration",
-      "text": "芬恩閉上眼睛，輕輕地哼：\n「月亮下河，洗她的銀梳，\n銅鐘點頭，替船引路。\n撐船的人哪，燈別吹熄——」",
-      "en": "The moon goes down to the river. The bell shows the way. Do not put out the light.",
+      "text": "「我們的船一停，就聽見有人唱歌。」芬恩閉上眼睛，輕輕地哼：\n「月亮下河，洗她的銀梳，\n銅鐘點頭，替船引路。\n撐船的人哪，燈別吹熄——」",
+      "en": "We heard a song. The moon goes down to the river. The bell shows the way. Do not put out the light.",
+      "listen": "song",
       "next": "f04"
     },
     "f04": {
@@ -436,15 +431,9 @@
       "type": "line",
       "speaker": "finn",
       "expr": "sad",
-      "text": "原來的詞是「蘆花點頭」。她改了詞，她在叫鐘。鐘沒有回答。",
-      "en": "The old song has no bell. She called the bell. The bell did not answer.",
+      "text": "本來是「蘆花點頭」，蘆花是河邊白白的草。她改了詞，在叫鐘。鐘沒有回答。",
+      "en": "The old song has white grass. She sang to the bell. The bell did not answer.",
       "listen": "answer",
-      "next": "f08"
-    },
-    "f08": {
-      "type": "narration",
-      "text": "漢克手裡的燈晃了一下。他望著霧，望了很久。那一晚，他舉著燈在岸上等；霧的另一頭，也有人在等。",
-      "en": "Hank looks at the fog. That night, he waited on land. She waited at sea.",
       "next": "f09"
     },
     "f09": {
@@ -457,33 +446,26 @@
     },
     "f11": {
       "type": "narration",
-      "text": "芬恩只記得調子，沒有詞。前三句往下走，第四句往上走。他輕輕地哼，希爾薇跟著吸了一口氣，比他還早半拍，好像早就知道，那裡有一級臺階要踩上去。",
+      "text": "芬恩只記得調子，沒有詞。前三句往下走，第四句往上走。他輕輕地哼，希爾薇跟著吸了一口氣，比他還早半拍，好像早就知道，那裡有一級台階要踩上去。",
       "en": "Finn has the tune, but no words. It goes up, not down. Sylvie takes a breath. She does it before him.",
       "next": "f12"
     },
     "f12": {
       "type": "narration",
-      "text": "棧橋盡頭忽然傳來一聲悶響。不像鐘聲，像有人隔著厚棉被敲門。霧一下子濃了，碼頭上的兩盞燈變成兩粒米。幼龍縮起脖子，說：「牠沒有舌頭，說不出話。」",
+      "text": "棧橋盡頭忽然傳來一聲悶響。不像鐘聲，像有人隔著厚棉被敲門。霧一下子濃了，碼頭上的兩盞燈，小得像兩粒豆子。幼龍縮起脖子，說：「牠沒有舌頭，說不出話。」",
       "en": "There is a heavy knock in the fog. The lamps look very small. Something wants to speak. But it cannot.",
       "listen": "speak",
       "next": "g01"
     },
     "g01": {
       "type": "narration",
-      "text": "一口比你還高的銅鐘浮在棧橋盡頭，半邊長滿銅綠，半邊白得像沒寫過字的羊皮紙。鐘口裡黑漆漆的，什麼也沒有。牠一搖，霧就從裡頭湧出來。",
+      "text": "一口比你還高的銅鐘浮在棧橋盡頭，半邊長滿綠綠的銅鏽，半邊白得像沒寫過字的羊皮紙。鐘口裡黑漆漆的，什麼也沒有。牠一搖，霧就從裡頭湧出來。",
       "en": "A big bell is in the fog. Half of it is green. Half of it is white. There is nothing inside.",
-      "next": "g02"
-    },
-    "g02": {
-      "type": "line",
-      "speaker": "sailor",
-      "text": "是我們的鐘！騎士大人，輕一點。每一艘船，牠都認得。",
-      "en": "It is our bell! Please be kind. It knows every boat.",
       "next": "g03"
     },
     "g03": {
       "type": "narration",
-      "text": "漢克念起港口的老歌謠，像在哄一個睡不著的孩子：\n「一響，收網；\n二響，轉舵；\n三響，看見灶上的火。\n霧再厚啊，厚不過湯一鍋。」",
+      "text": "漢克念起港口的老歌謠，像在哄一個睡不著的孩子：\n「一響，收網；\n二響，回頭；\n三響，看見灶上的火。\n霧再厚啊，厚不過湯一鍋。」",
       "en": "One bell, take in your net. Two bells, turn your boat. Three bells, come home to soup.",
       "listen": "home",
       "next": "g04"
@@ -520,22 +502,22 @@
     },
     "a01": {
       "type": "narration",
-      "text": "芬恩把帽子摘下來，等到最後一點鐘聲也停了，才走過來。他放下貨架，從最裡面那一格拿出一本帳本，帳本裡夾著一塊帆布，四個角都磨白了。",
-      "en": "Finn takes off his hat. He waits for the bell to stop. Then he takes out a piece of old cloth.",
+      "text": "芬恩把帽子摘下來，等到最後一點鐘聲也停了，才走過來。他放下貨架，從最裡面那一格拿出一本帳本，帳本裡夾著一塊做船帆的厚布，四個角都磨白了。他帶著它，走了十六年。",
+      "en": "Finn takes off his hat. He waits for the bell to stop. He takes out some old cloth.",
       "next": "a02"
     },
     "a02": {
       "type": "line",
       "speaker": "finn",
-      "text": "我帶著它走了十六年。“I could not find the right door.”",
-      "en": "I carried this for sixteen years. I could not find the right door.",
+      "text": "“I could not find the right door.” 我找不到那扇門。",
+      "en": "I had this for sixteen years. I could not find the right door.",
       "listen": "door",
       "next": "p02"
     },
     "p02": {
       "type": "passage",
       "title": "帳本的最後一頁",
-      "text": "我叫芬恩，是海民的孩子。這件事寫在帳本最後一頁，免得連我也忘了。\n\n那年我十四歲。一月八日晚上，海上起了大霧。母親下了錨，不讓船再往前走。她說：「看不見路的時候，停下來，才回得了家。」\n\n半夜，我們聽見一個女孩在唱歌，唱完了又從頭唱。母親舉起燈，朝歌聲喊話，過了很久，才有一艘小船慢慢靠過來。撐船的人說，他知道港口就在前面，可是聽不到鐘聲，怕撞上礁石，不敢進去。兩艘船綁在一起，等天亮。\n\n天快亮的時候，又有一艘船從東邊來。船上的人和女孩說了幾句話，她的臉就白了。她要先趕回家去。臨走前，她請母親寫一封短信，交給三燈港的姊姊。母親只會寫海語，就寫在一塊帆布上：\n\nI am safe.\nFather needs me at home.\nSave my bowl.\nI will be late.\n\n春天，我們的船進了港。我帶著信跑上岸，才發現寫名字的地方變成一塊白，誰的名字也看不見。我敲了旅店的門，問老闆娘：「你是不是在等妹妹？」她想了很久，才說：「我沒有妹妹。」我沒有走進去，也沒有看見她的桌子。\n\n母親的船開走了，我留在岸上。這封信還沒有送到，我不能走。",
+      "text": "我叫芬恩，是海民的孩子。這件事寫在帳本最後一頁，免得連我也忘了。\n\n那年我十四歲。一月八日晚上，海上起了大霧。母親下了錨，不讓船再往前走。她說：「看不見路的時候，停下來，才回得了家。」\n\n半夜，我們聽見一個女孩在唱歌，唱完了又從頭唱。母親舉起燈，朝歌聲喊話，過了很久，才有一艘小船慢慢靠過來。撐船的人說，他知道港口就在前面，可是聽不到鐘聲，怕撞上礁石，不敢進去。兩艘船綁在一起，等天亮。\n\n天快亮的時候，又有一艘船從東邊來。船上的人和女孩說了幾句話，她的臉就白了。她要先趕回家去。臨走前，她請母親寫一封短信，交給三燈港的姊姊。母親只會寫海語，就寫在一塊帆布上：\n\nI am safe.\nFather needs me at home.\nSave my bowl.\nI will be late.\n\n天一亮就起了北風，把我們的船吹得好遠，等到春天才能回頭。\n\n船一進港，我就帶著信跑上岸，才發現寫名字的地方變成一塊白，誰的名字也看不見。我敲了旅店的門，問老闆娘：「你是不是在等妹妹？」她想了很久，才說：「我沒有妹妹。」我沒有走進去，也沒有看見她的桌子。\n\n我又敲了每一扇門，每一家都搖頭。我問起那晚的船，大家都說，沒有船。\n\n母親的船開走了，我留在岸上。這封信還沒有送到，我不能走。",
       "glossary": [
         {
           "word": "帳本",
@@ -605,7 +587,7 @@
             "她怕陌生人，不敢讓他進門"
           ],
           "answer": 0,
-          "explanation": "芬恩寫著：「她想了很久，才說」。如果是生氣或害怕，不必想那麼久。信上的名字也在同一個春天「變成一塊白」，可是她每晚還是多擺一副碗筷，可見她心裡一直在等。"
+          "explanation": "芬恩寫著：「她想了很久，才說」。如果是生氣或害怕，不必想那麼久。信上的名字也在同一個春天「變成一塊白」，可是她每晚還是多擺一只碗，可見她心裡一直在等。"
         }
       ],
       "next": "a03"
@@ -614,21 +596,17 @@
       "type": "narration",
       "text": "你把帆布湊近燈火。信的最上面和最下面各有一塊白，芬恩看不見，你看得見。上面寫的是「瑪莎」，下面寫的是「珂拉」。",
       "en": "You see two names on the cloth. Finn cannot see them. One is Martha. One is Cora.",
-      "next": "a05"
-    },
-    "a05": {
-      "type": "line",
-      "speaker": "sylvie",
-      "expr": "gentle",
-      "text": "現在送，也還來得及。走，我們去敲那扇門。",
-      "en": "It is not too late. Let us go to that door.",
       "next": "t03"
     },
     "t03": {
       "type": "tale",
       "title": "靠門的位子",
-      "text": "旅店的門開著一條縫。瑪莎正要替靠門的那碗湯換熱的，聽見鐘聲，手就停在那裡，停到現在。\n\n芬恩在門口擦了三次鞋底，才走進去。他在碼頭擺了十六年的攤，從來沒有進過這扇門。他把帆布攤在桌上，就攤在那只碗旁邊。\n\n「Save my bowl.」你念一句，就說一句給她聽，「替我留著碗。I will be late. 我會晚一點到。」\n\n瑪莎用手指去摸那幾行字。她只摸到布很粗，邊上有鹽。\n\n「是誰寫的？」她問。\n\n「珂拉。」你說。\n\n她沒有馬上說話。她走到牆邊，看著那張畫，看那個綁辮子、張著嘴的女孩。\n\n「珂拉。」她說。她又說了一次，像在叫一個人下樓吃飯，「珂拉！她唱歌老是慢半拍，坐船也老是趕不上早潮。每年冬天，她都來住到開春。所以我讓她坐靠門的位子，晚到了，也不會有人回頭看她。」\n\n蒂莉爬上椅子，把自己的辮子拉到前面，和畫裡的比了比。\n\n「原來她是我阿姨！」\n\n「那年冬天，我先把她畫好了。」安諾低聲說，「等她到了，要給她看的。」\n\n外頭的鐘輕輕響了一聲，像只是路過。",
+      "text": "旅店的門開著一條縫。瑪莎正要把湯盛回靠門的那只碗，聽見鐘聲，手就停在那裡，停到現在。\n\n芬恩在門口擦了三次鞋底，才走進去。每年冬天，他都回這個碼頭擺攤，十六年了，從來沒有進過這扇門。他把帆布攤在那只碗旁邊。\n\n你念一句，就說一句給她聽：「Father needs me at home. 爸爸要我回家。Save my bowl. 替我留著碗。I will be late. 我會晚一點到。」\n\n瑪莎用手指去摸那幾行字。她只摸到布很粗，邊上有鹽。\n\n「是誰寫的？」她問。\n\n「珂拉。」你說。\n\n她走到牆邊，看畫裡那個綁辮子、張著嘴的女孩。\n\n「珂拉。」她說。她又說了一次，像在叫一個人下樓吃飯，「珂拉！她唱歌老是慢半拍，坐船也老是趕不上早潮。每年冬天，她都從渡口坐船來，住到開春。所以我讓她坐靠門的位子，晚到了，也不會有人回頭看她。」\n\n蒂莉爬上椅子，把自己的辮子拉到前面，和畫裡的比了比。\n\n「原來她是我阿姨！」\n\n「那年冬天，我先把她畫好了。」安諾低聲說，「等她到了，要給她看的。」\n\n外頭的鐘輕輕響了一聲，像只是路過。",
       "glossary": [
+        {
+          "word": "渡口",
+          "meaning": "河邊讓人上船、下船和過河的地方"
+        },
         {
           "word": "慢半拍",
           "meaning": "唱歌時跟不上節奏，比別人晚一點點"
@@ -644,22 +622,31 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "sad",
-      "text": "我也是在那裡長大的。渡口有風，有蘆花。名字……名字沒有了。",
+      "text": "信上說，爸爸要她回家……那時候，家裡出了什麼事？",
+      "en": "Father needed her at home. What happened there?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "sad",
+      "text": "“She did not say.” 她沒說。我只看見，她的臉都白了。",
+      "en": "She did not say. But her face was white.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "sad",
+      "text": "珂拉住的那個渡口，我也是在那裡長大的。有風，有蘆花。名字……沒有了。",
       "en": "I grew up there, too. But I lost the name of the town.",
       "next": "a08"
     },
     "a08": {
       "type": "narration",
-      "text": "希爾薇打開地圖。從三燈港往東，山畫到一半，路也畫到一半，後面全是白的。船牌上的第一行，也是這樣的白。",
-      "en": "Sylvie opens the map. The land in the east is white. There is no name.",
+      "text": "希爾薇打開地圖。從三燈港往東，山畫到一半，路也畫到一半，後面全是白的，和船牌最上面那一行一樣。幼龍聞了很久，說：「不是本來就沒有。是有東西不見了。」",
+      "en": "Sylvie opens the map. The land in the east is white. It was not always empty. Something is gone.",
       "listen": "map",
-      "next": "a09"
-    },
-    "a09": {
-      "type": "line",
-      "speaker": "dragon",
-      "text": "那裡不是本來就沒有。是有東西不見了。",
-      "en": "It was not always empty. Something is gone.",
       "next": "c01"
     },
     "c01": {
@@ -750,14 +737,14 @@
     },
     "y05": {
       "type": "narration",
-      "text": "遠遠的，真的有一盞船燈轉了過來。進港的是三個凍壞了的漁夫，他們說，聽見鐘聲才找到路。瑪莎趕緊替他們盛湯，用的是旅店的碗。",
+      "text": "遠遠的，真的有一盞船燈轉了過來。進港的是三個凍壞了的漁夫，他們說，天太黑，聽見鐘聲才找到方向。瑪莎趕緊替他們盛湯，用的是旅店的碗。",
       "en": "A far light turns to them. Three cold fishermen come in. They heard the bell.",
       "next": "y06"
     },
     "y06": {
       "type": "narration",
-      "text": "第四只碗放在木箱靠海的那一邊，誰也沒有動它。湯涼了，瑪莎就換一碗熱的。這一次，她知道自己在等誰。",
-      "en": "Nobody takes bowl number four. Martha fills it again. Now she knows who it is for.",
+      "text": "安諾先在第四只碗的碗底，刻好「珂拉」兩個字，才讓瑪莎盛湯。碗放在靠海的那一邊，誰也沒有動它。湯涼了，她就換一碗熱的。這一次，她知道自己在等誰。",
+      "en": "Arno cuts a name into bowl number four. Cora. Martha fills it again. Now she knows who it is for.",
       "next": "e02"
     },
     "e01": {
