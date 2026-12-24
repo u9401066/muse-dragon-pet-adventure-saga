@@ -10,6 +10,13 @@
 | `maps/kingdom.webp` | 洛恩王國全圖 | 1800×2520 WebP | 373734 | `7b44986d9a150f8382c9a4ead25097d05b9adc664d489f388906f1f104cb469b` | 本專案以程式繪製（`scripts/maps/draw-kingdom.ts`）；字型霞鶩文楷 TC（OFL） |
 | `maps/kingdom/00.webp` | 可行走全圖第 1 列第 1 欄 | 1200×1680 WebP | 46722 | `0683a2c1cead0da6ad273a317bf66dd51a1c5862268ec36519c4a8a28b770a15` | 同上 |
 | `maps/kingdom/01.webp` | 可行走全圖第 1 列第 2 欄 | 1200×1680 WebP | 100762 | `562d05751510c695b7234b3882e52722300c3a1dbb485701da6e68cf3361d438` | 同上 |
+| `map/house-a.webp` | 石磨鎮民宅 | 944×928 WebP，透明背景 | 174398 | `b9259ad7a4f3ab7b4cff766d78fd6a92ad421b6499d922d118eebe50d6ee9b53` | ImageGen、ImageMagick，歐洲中古奇幻手繪，正面略俯視，木桁架、石砌牆基、赤陶陡屋頂、菱格窗、橡木拱門和窗臺花箱，左上晨光，無地面投影 |
+| `map/tree-oak.webp` | 老橡樹 | 1024×976 WebP，透明背景 | 185400 | `3bc611836a0d48876d63c838080c234e66dad1e05044e1d6d36cc6790fe176f7` | ImageGen、ImageMagick，歐洲中古奇幻手繪，正面略俯視，苔綠與金黃樹冠、深褐分岔樹幹與盤根，枝葉間留空，左上晨光，無地面投影 |
+| `map/prop-well.webp` | 石砌水井 | 368×400 WebP，透明背景 | 36770 | `02f415741d76f8bb8dfb5ddc41eba773693c38fc2d3116d1100bfe2b46c9916a` | ImageGen、ImageMagick，歐洲中古奇幻手繪，正面略俯視，圓形石井、赤陶瓦頂、橡木絞盤、麻繩與提桶，左上晨光，無地面投影 |
+| `map/ground-grass.webp` | 草地材質 | 512×512 WebP，不透明 | 160838 | `1ea8c37902c10e676e6835b78c04f01cfa6cab43f8283ecdb10fe436d312b1a4` | ImageGen、ImageMagick、Node.js，歐洲中古奇幻手繪，俯視四公尺見方的低對比苔綠草地，水彩細草叢，雙軸餘弦混合、四邊無縫拼接，無損 WebP |
+| `maps/kingdom.webp` | 洛恩王國全圖 | 1800×2520 WebP | 374842 | `320f9901998f6107811b8044ebd8053c12cd8c5c4c7b9583f8a311fb738a41da` | 本專案以程式繪製（`scripts/maps/draw-kingdom.ts`）；字型霞鶩文楷 TC（OFL） |
+| `maps/kingdom/00.webp` | 可行走全圖第 1 列第 1 欄 | 1200×1680 WebP | 49524 | `7b2f109a4057bf0a04417d733af405b7b33d99b78a191050fe7fe1a8fbd7dc58` | 同上 |
+| `maps/kingdom/01.webp` | 可行走全圖第 1 列第 2 欄 | 1200×1680 WebP | 98744 | `56660e583e791233b68f509a1e9f79ab4468003099bfe702e75328fddaaa3f60` | 同上 |
 | `maps/kingdom/02.webp` | 可行走全圖第 1 列第 3 欄 | 1200×1680 WebP | 75154 | `fef0e462971400b33a39f51bffa9e52e5c6ddca6329cccff49c57b29c1858f4a` | 同上 |
 | `maps/kingdom/03.webp` | 可行走全圖第 1 列第 4 欄 | 1200×1680 WebP | 29720 | `e9a719bd11a654bf05251e9552c183d836c7314fe94391e159ea0fd1a1bc1e32` | 同上 |
 | `maps/kingdom/10.webp` | 可行走全圖第 2 列第 1 欄 | 1200×1680 WebP | 106714 | `1f62ce5e25cfcbc6eb8f4636b082df1bbc2a8f4f93a069f6635fee14045cc0f2` | 同上 |
