@@ -6,9 +6,12 @@
 腳本、測試全部 TS，不用 Python。與城堡 space 群同一技術棧
 （React 19 + TypeScript + Tailwind CSS，Bun runtime），
 可獨立部署成公開連結給朋友玩，也可嵌入龍巢 space。
-遊戲狀態以「存檔物件」為核心：主人模式存伺服器（space 資料庫），
-訪客模式存瀏覽器 localStorage，兩者共用同一份 schema（Zod 定義，
-前後端共用型別）。
+**存檔以 host 端資料庫為準**（2026-12-24 主人定案）：遊戲由
+Muse space server host，主人與訪客的存檔都存 server 端
+SQLite（Drizzle ORM），同步 API 以 DB 為唯一真相。
+瀏覽器 localStorage 只作離線快取與訪客識別 token 存放，
+不是存檔本體；清掉 localStorage 不遺失進度（訪客憑存檔碼找回）。
+前後端共用 Zod schema 與型別，DB schema 見「遊戲架構 DB」。
 
 ## 目錄結構（建議）
 
@@ -25,6 +28,8 @@ dragon-rpg/
 │   ├── battle/            # 雙人戰鬥畫面：全屏遊戲模式、站位、演出編排（見下）
 │   └── save/              # 存檔讀寫、版本遷移
 ├── daemon/                # 幼龍 daemon（TS，見下）
+├── server/src/db/         # Drizzle schema、migrations、seed（進 repo，見下）
+├── dev-saves/             # 開發用存檔 fixtures（進 repo，見下）
 ├── scripts/
 │   └── precommit-test.ts  # 增量測試判定與執行（見測試策略）
 ├── assets/                # 美術素材（壓縮後）、音效
@@ -35,9 +40,130 @@ dragon-rpg/
 模組邊界即分工邊界：引擎、題庫、美術、劇情可由不同 agent 並行，
 跨模組介面（型別定義）先定版再各自實作。
 
-## 遊戲狀態存檔
+## 遊戲架構 DB（host 端，SQLite + Drizzle）
 
-單一存檔物件，含版本號以便遷移：
+存檔真相在 host（Muse space server）的 SQLite，Drizzle 定義
+schema 與遷移（`server/src/db/schema.ts`，遷移檔進 repo）。
+主人、訪客同一套表，以 `players.role` 區分；訪客免註冊，
+首次進入即在 DB 建 player 列，識別 token 存 localStorage、
+跨裝置憑訪客碼找回（DB 只存訪客碼雜湊）。
+
+```ts
+// Drizzle schema 骨架（欄位名定版，型別細節實作時補）
+players      { id, role: 'owner'|'guest', nickname, grade,
+               guestCodeHash /* 訪客碼雜湊，唯一索引，可 null */,
+               createdAt, lastSeenAt }
+dragons      { id, playerId FK, name, stage, lineage,
+               needsJson /* hunger/energy/mood/bond */, xp,
+               location, locationSince, sleeping, lastTick,
+               lastAction, actionCount }
+saves        { id, playerId FK 唯一, version, rev /* 同步裁決 */,
+               dataJson /* SaveData 全量快照 */, updatedAt, deviceId }
+mastery      { playerId FK, subject, answered, correct, mastery,
+               unitsDoneJson, wrongBookJson, PK(playerId, subject) }
+quests       { playerId FK, questId, state, progress, updatedAt,
+               PK(playerId, questId) }
+inventory    { playerId FK, itemId, count, PK(playerId, itemId) }
+equipment    { playerId FK, slot, itemId, PK(playerId, slot) }
+achievements { playerId FK, achievementId, unlockedAt,
+               PK(playerId, achievementId) }
+contributions{ id, fromPlayerId FK, toPlayerId FK /* 主人 */,
+               action, sparks, idempotencyKey 唯一, createdAt }
+battle_log   { id, playerId FK, enemyId, subject, result,
+               rewardsJson, createdAt }
+leaderboard  { playerId FK 唯一, nickname, sparksTotal, updatedAt }
+               /* 由 contributions 聚合維護，公開與否主人設定 */
+```
+
+設計原則：
+
+- **DB 為準、rev 裁決**：`saves.rev` 單調遞增，寫入帶 `baseRev`，
+  與 DB 不符回衝突（規格見 SPEC §2.17），不自動合併；
+  裝置時鐘不作裁決依據。
+- **正規化 + 快照並存**：需查詢/聚合/防刷的資料拆表
+  （mastery、contributions、battle_log、leaderboard），
+  其餘遊戲狀態存 `saves.dataJson` 全量快照，讀寫快、遷移簡單；
+  拆表資料與快照在同一 transaction 寫入，避免不一致。
+- **獎勵伺服器結算**：金幣/XP/掉落/友誼火花一律 server 依
+  掉落表與封頂計算後寫 DB，前端只送事件不申報金額；
+  contributions 以 `idempotencyKey` 唯一索引防重送灌水。
+- **訪客隔離**：所有查詢以 playerId 為界；訪客只能讀寫自己
+  的列與對主人的 contributions，主人私人資料不在遊戲 DB 內。
+- **localStorage 定位**：僅存訪客識別 token、離線快取的
+  最後一份存檔與待送事件佇列；連線後以 DB 版為準覆蓋快取。
+- 備份：見下節「Repo remote 備份與 dev 存檔」；schema 變更附
+  Drizzle 遷移與 smoke test，舊存檔不得遺失。
+
+## Repo remote 備份與 dev 存檔（2026-12-24 主人定案）
+
+GitHub repo（`u9401066/muse-dragon-pet-adventure-saga`）是
+程式與資料定義的 remote 備份；host 端 SQLite 是正式存檔的
+真相。兩者分工：**定義與範例進 repo，玩家資料不進 repo**。
+
+### 1. DB schema / migrations / seed 進 repo 版控
+
+- `server/src/db/schema.ts`（Drizzle schema）、`migrations/`
+  （每次 schema 變更一支遷移檔，編號遞增、只進不改）、
+  `seed.ts`（初始資料：題庫索引、道具/裝備/任務定義、
+  掉落表、主人 player 列骨架）全部進 repo。
+- 新環境（新 space、其他 agent 本地）以
+  `bun install` → 跑 migrations → 跑 seed 即可重建空遊戲 DB；
+  seed 只放定義與假資料，不放任何真實玩家列。
+- schema 變更屬 AGENTS.md「先做後報」：PR 標記遷移方式與
+  相容性；遷移須可對既有正式存檔執行，舊存檔不得遺失，
+  並附存檔遷移 smoke/edge test。
+
+### 2. Dev 存檔 fixtures（`dev-saves/`）
+
+供各 agent 本地開發與測試直接載入，不必從零玩起：
+
+| 檔案 | 內容 |
+|---|---|
+| `dev-saves/newbie.json` | 新手：龍蛋/幼龍、零進度、教學任務未完成 |
+| `dev-saves/midgame.json` | 中期：少年龍、數區解鎖、裝備/道具齊全、任務進行中 |
+| `dev-saves/full-evolution.json` | 全進化：古龍三分支各一份（`flame/star/guardian`）或單檔含三分支快照，成就近全滿 |
+| `dev-saves/guest.json` | 訪客：guest player + 自己的龍 + contributions 範例列 |
+
+- 格式 = `saves.dataJson` 的 SaveData 快照 + 拆表範例列
+  （mastery/quests/inventory 等），附 `dev-saves/README.md`
+  說明載入方式（seed 參數或 `scripts/load-dev-save.ts <name>`）。
+- 內容全為虛構假資料（暱稱「測試冒險者」等），不得從正式
+  存檔複製；存檔格式改版時同步更新 fixtures 與遷移測試。
+- pre-commit 增量：`dev-saves/**` 或存檔 schema 變更時，
+  跑 fixtures 載入 smoke + 遷移 edge test。
+
+### 3. 正式存檔定期匯出備份
+
+- **頻率**：每日排程匯出一次（host 端 cron action），
+  另在 schema 遷移前手動匯出一次；保留最近 30 份日備份
+  + 每月一份月備份。
+- **形式**：SQLite 全量匯出（或逐表 JSON dump）存 host 端
+  私人備份區（space 私有檔案/主人工作區），**不進公開 repo**；
+  檔名含日期與 schema 版本，附 checksum。
+- **去識別化**：若備份需離開 host（例如另存他處或除錯分享），
+  先去識別化——移除/雜湊暱稱、移除 `guestCodeHash` 與
+  deviceId、只保留遊戲狀態統計；訪客碼雜湊永遠不進 repo、
+  不進去識別化備份。
+- **還原流程**：停寫（維護模式）→ 選定備份檔驗 checksum →
+  以對應 schema 版本建新 DB → 跑後續 migrations 至現行版 →
+  smoke test（主人/訪客存檔可讀、龍狀態正常）→ 切換上線；
+  還原屬不可逆操作，執行前先經主人核准（AGENTS.md ⛔）。
+
+### 4. 進 repo / 絕不進 repo
+
+| ✅ 進 repo | ⛔ 絕不進 repo |
+|---|---|
+| 程式碼、文件、題庫、美術素材 | 金鑰、token、`.env` 真值 |
+| DB schema、migrations、seed 定義 | 正式存檔明文（主人/訪客真實進度） |
+| dev-saves fixtures（虛構假資料） | 訪客碼明文與雜湊、識別 token |
+| `.env.example`（無真值）、去識別化統計 | 個資：姓名、照片、信件、行程、帳號 |
+| 測試與 pre-commit 腳本 | 正式 DB 檔、未去識別化的備份檔 |
+
+誤 commit 上表右欄內容：立即停用相關金鑰/訪客碼、通知主人，
+並以改寫歷史方式移除（改寫歷史屬 ⛔，主人核准後執行）。
+
+前端仍以單一存檔物件操作（API 回傳組裝好的 SaveData），
+含版本號以便遷移：
 
 ```jsonc
 {
@@ -162,10 +288,14 @@ dragon-rpg/
   效果寫入幼龍狀態（心情/飽食/XP 小額加成）。
 - 訪客**不能**：改龍的名字與設定、刪除資料、看主人的私人內容
   （email、FB 動態、Network 現況等一律不在訪客可見範圍）。
-- 訪客自己的遊戲進度存 localStorage，不需註冊、不收集個資；
-  想「幫養」到進化，靠累積訪客照顧紀錄換算親密度加成。
+- 訪客等同玩完整遊戲，有自己的龍與進度，存 host 端 DB
+  （`players.role='guest'`），不需註冊、不收集個資；
+  localStorage 只存識別 token 與離線快取，跨裝置憑訪客碼
+  （DB 存雜湊）找回，同步衝突以 `saves.rev` 裁決（SPEC §2.17）。
+- 幫養貢獻寫 `contributions` 表換算友誼火花，伺服器封頂。
 - 公開連結發布與收回由主人決定（見 AGENTS.md 授權分級）；
-  公開版資料與主人版的同步方式在發布前由主人確認。
+  公開版與主人版共用同一 host DB，訪客列與主人列隔離，
+  不需另行同步。
 
 ## 測試策略（2026-12-24 主人定案）
 
@@ -188,5 +318,10 @@ dragon-rpg/
 
 ## 部署
 
-- 靜態建置產物可放任何靜態主機；嵌入 space 時走 space 建置流程。
+- **Host 在 Muse space server**：前端靜態產物 + server actions
+  + SQLite DB 同一 space；公開分享連結即訪客入口，存檔寫回
+  host DB（公開版需確認 server action 可達，否則訪客僅能
+  本機快取遊玩、連線後補同步）。
+- 獨立部署（未來）需自備同等 server + DB，靜態主機不足以
+  支撐存檔/同步/防刷。
 - 手機優先：觸控操作、橫滑導覽、尊重 `prefers-reduced-motion`。

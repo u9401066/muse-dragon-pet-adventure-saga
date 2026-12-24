@@ -190,7 +190,7 @@ assets/
 
 - 任務：`content/quests.json`（id、類型 main|side|daily、前置、目標 kill|collect|talk|answer|reach、獎勵、學科標記）；狀態 `quests: Record<id, 'available'|'active'|'done'>` 與進度計數；每日任務以 Asia/Taipei 日期重置。
 - NPC：`content/npcs.json`（id、區域、座標、頭像資產、對話樹參照、商店/任務連結）；對話引擎支援選項分支、條件（任務狀態/道具）、觸發動作（接任務/開商店/出題）；注音開關沿用 settings。
-- 存檔點：傳送點與燈塔自動存檔；地圖位置 `player.mapPos {zone, x, y}` 隨存檔保存，離線回來在原地（訪客 localStorage、主人伺服器）。
+- 存檔點：傳送點與燈塔自動存檔；地圖位置 `player.mapPos {zone, x, y}` 隨存檔保存，離線回來在原地（主人與訪客皆存 host DB，§2.17）。
 - 回城：選單/回城卷軸 → 轉場回龍巢頁，HP 全滿、需求結算；失敗：HP/mood 歸零 → 安慰演出 → 回龍巢，保留地圖/任務/寶箱進度，不扣 XP/金幣/道具。
 
 ### 2.14 等級與技能樹
@@ -205,14 +205,53 @@ assets/
 
 ### 2.16 訪客遊玩與分享頁面
 
-- 分享頁 = 地圖探索頁公開版：免註冊、選年級暱稱即玩；訪客存檔 localStorage（同 SaveData schema），探索/任務/等級獨立，不寫主人存檔。
+- 分享頁 = 地圖探索頁公開版：免註冊、選年級暱稱即玩；訪客等同玩完整遊戲（探索/戰鬥/養成/任務/商店/成就皆可），有自己的一隻龍與完整進度，探索/任務/等級獨立，不寫主人存檔。
 - 幫養寫入：訪客餵食/陪玩/答題貢獻經主人核准管道寫入友誼火花（每日封頂 §2.5），其餘訪客操作不回寫。
 - 主人模式：同一頁面主人身分讀寫伺服器存檔，工作 XP/漫遊/城堡連動開啟；訪客不可見主人私人內容。
 - 分享規格：OG 預覽圖與標題、首屏資產 ≤2MB（城堡區）、區域 lazy load、載入畫面幼龍動畫；發布/收回主人決定（AGENTS.md ⛔）。
 
+### 2.17 存檔與同步（host 端 DB 為準）
+
+**定案（2026-12-24 主人指示）**：遊戲由 Muse space server host，
+存檔存 host 端資料庫（SQLite + Drizzle，schema 見
+ARCHITECTURE「遊戲架構 DB」），主人與訪客皆然，同步以 DB
+為唯一真相。localStorage 不是存檔本體，只存訪客識別 token、
+離線快取與待送事件佇列；清掉 localStorage 不遺失進度。
+
+訪客識別三級，皆對應 DB 中同一 player 列，升級不遺失進度：
+
+| 級別 | 方式 | 同步範圍 | 遺失風險 |
+|---|---|---|---|
+| 1 匿名訪客 | 首次進入即在 DB 建 guest player，識別 token 存 localStorage | 本裝置自動接續；存檔在 host DB | 清 localStorage 後 token 遺失，須憑訪客碼找回（未產碼者無法找回，UI 提醒產碼） |
+| 2 訪客碼/連結 | server 產生專屬存檔碼（≥12 字元隨機碼，DB 只存雜湊）+ 綁定連結（URL fragment 帶碼，不進伺服器 log） | 跨裝置：輸入存檔碼或開綁定連結即綁定同一 player 列 | 存檔碼遺失無法找回（免註冊代價，產生時明示並提示截圖保存） |
+| 3 帳號綁定（未來） | FB/Google 登入（OAuth）綁定同一 player 列 | 跨裝置自動同步 | 帳號本身；需主人核准引入登入服務（AGENTS.md ⛔ 外部服務） |
+
+- 升級路徑：1→2 一鍵「產生我的存檔碼」（DB 寫入雜湊、回碼）；
+  2→3 登入後綁帳號，之後免碼。降級不支援；同一 player 列
+  同時只能綁一個身分。主人存檔同表（`role='owner'`），
+  以主人身分存取，不經訪客碼。
+- 同步規則：
+  - **訪客自己的龍/進度獨立**：訪客 SaveData 與主人存檔完全分離，互不覆寫；訪客養的是自己的龍，主人龍只接收友誼火花貢獻。
+  - **貢獻回報**：幫養行為（餵食/陪玩/答題）以事件回報主人存檔：`contributeSpark(visitorId, action)` 伺服器端驗證並累計友誼火花、寫 `visitorLog`，每日封頂 §2.5；事件帶冪等鍵（visitorId+action+時間窗）防重送灌水。
+  - **衝突處理**：DB `saves` 列帶 `rev`（單調遞增）與
+    `updatedAt/deviceId`；寫入須帶 `baseRev`，與 DB `rev` 不符
+    即衝突——不自動合併遊戲進度，呈現兩份摘要（等級/龍階段/
+    最後遊玩時間/裝置）讓玩家二選一，落選份保留 7 天可還原。
+    裁決以 `rev` 為準，不信任裝置時鐘；正常連線遊玩每次寫入
+    即時進 DB，衝突僅發生於離線/多裝置並行。
+  - **離線**：離線可玩（寫 localStorage 快取），連線後以
+    `baseRev` 上傳 DB；離線期間的友誼火花貢獻排入待送佇列，
+    連線後補送，封頂以伺服器收到日計算。
+- 主人設定（主人模式限定，存主人存檔 `settings.visitor`）：
+  - `sparkDailyCap`：訪客貢獻每日上限（預設 50，可調 0–200，0 = 關閉幫養寫入）。
+  - `sparkPerVisitorCap`：單一訪客每日上限（預設 20，防單人刷分）。
+  - `leaderboardPublic`：友誼火花排行榜是否公開（預設關閉；開啟僅顯示訪客暱稱與火花數，不顯示學習數據）。
+  - `allowGuestSave`：是否允許訪客產生存檔碼（預設開；關閉則訪客僅靠本機 token 識別、無法跨裝置）。
+- 隱私：訪客存檔不收集個資（暱稱自填）；存檔碼即憑證，伺服器僅存雜湊值；排行榜與 visitorLog 不含裝置/位置資訊。兒童友善底線依 AGENTS.md。
+
 ## 3. 資料模型
 
-存檔單一物件（主人存伺服器 DB、訪客進度存 localStorage，共用 schema）：
+存檔單一物件（主人與訪客皆存 host 端 DB，拆表見 ARCHITECTURE「遊戲架構 DB」；API 組裝回傳，共用 schema）：
 
 ```ts
 interface SaveData {
@@ -243,7 +282,10 @@ interface SaveData {
   inventory: { item: string; count: number }[];
   visitorLog: { nickname: string; action: string; at: string }[];
   workXpLog: { date: string; source: string; xp: number }[];
-  settings: { sound: boolean; reducedMotion: boolean; zhuyin: boolean };
+  settings: { sound: boolean; reducedMotion: boolean; zhuyin: boolean;
+    visitor?: { sparkDailyCap: number; sparkPerVisitorCap: number;
+                leaderboardPublic: boolean; allowGuestSave: boolean } };  // 主人存檔限定
+  sync: { rev: number; updatedAt: string; deviceId: string };  // 對應 DB saves 列，寫入帶 baseRev 裁決，見 §2.17
 }
 ```
 
@@ -286,7 +328,8 @@ syncWorkXp(): { xpGained: number; sources: string[] }        // 每2小時讀各
 
 - 所有寫入 action 伺服器端驗證封頂與狀態（如睡眠中拒絕餵食回 `error: 'sleeping'`），前端不自行計算獎勵。
 - 訪客呼叫僅允許標示 actor 的互動類與小遊戲/每日題，其餘回 403。
-- 地圖探索 action（主人存檔寫入；訪客同名操作只寫 localStorage 不呼叫伺服器，幫養除外）：`saveMapPos(zone,x,y)`、`unlockTeleport(id)`、`completeLandmark(id)`、`questAction(id, 'accept'|'progress'|'complete')`、`buyItem(itemId)` / `sellItem(itemId)` / `useItem(itemId)`、`equipItem(slot, itemId)`、`learnSkill(skillId)`、`battleResult(enemyId, 'win'|'retreat'|'fail', rewards)`——獎勵一律伺服器端依掉落表結算，前端不自行申報金額。
+- 地圖探索 action（主人與訪客皆寫 host DB，以 playerId 隔離；離線時寫 localStorage 快取佇列、連線補送）：`saveMapPos(zone,x,y)`、`unlockTeleport(id)`、`completeLandmark(id)`、`questAction(id, 'accept'|'progress'|'complete')`、`buyItem(itemId)` / `sellItem(itemId)` / `useItem(itemId)`、`equipItem(slot, itemId)`、`learnSkill(skillId)`、`battleResult(enemyId, 'win'|'retreat'|'fail', rewards)`——獎勵一律伺服器端依掉落表結算，前端不自行申報金額。
+- 訪客存檔/同步 action（§2.17）：`createGuestCode(): { code }`（為 DB guest player 產碼，存雜湊）、`loadGuestSave(code): { save; rev }`（憑碼綁定並讀 DB 存檔）、`syncGuestSave(code, baseRev, save): { rev } | { conflict: { serverRev; summary } }`、`contributeSpark(visitorId, action, idempotencyKey): { sparks; cappedToday: boolean }`、`getSparkLeaderboard(): { nickname; sparks }[] | null`（主人未公開回 null）。存檔碼伺服器僅存雜湊，錯誤碼回 404 不洩漏存在與否；同步衝突不自動合併，待玩家二選一後以選定份 `rev+1` 寫入。
 
 ## 6. 開發與測試原則
 
@@ -308,6 +351,7 @@ syncWorkXp(): { xpGained: number; sources: string[] }        // 每2小時讀各
 | M7 地圖探索最小版 | 虛擬搖桿+鍵盤移動、城堡區與數學/國語兩區、迷霧、小地圖、明雷遇敵銜接戰鬥、回城/失敗回龍巢 |
 | M8 RPG 系統 | HP/MP、道具背包、商店金幣、裝備、主線/支線/每日任務、NPC 對話、存檔點 |
 | M9 技能與成就 | 希爾薇技能樹三系、幼龍探索技能、成就牆、訪客完整遊玩與分享頁 OG/效能達標 |
+| M10 訪客存檔同步 | host DB 存檔+訪客碼跨裝置同步可用；衝突二選一與還原；友誼火花回報封頂與主人設定（上限/排行榜開關）生效；帳號綁定（第 3 級）待主人核准登入服務後另排 |
 | v0.2 | 英語自然區、Boss 燈塔全區、題庫 100 題/科/級 |
 
 每里程碑完成定義：功能可用 + edge/smoke test 通過 + PR 說明附測試結果（UI 附截圖）。

@@ -105,7 +105,7 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
 | `src/engine/**` | 引擎 smoke（開局/答題流程）+ 相關 edge |
 | `src/dragon/**` | 養成 smoke（餵食/進化/漫遊查詢）+ 需求值邊界 edge |
 | `src/questions/**` | 該題庫檔 schema 驗證 + 載入 smoke |
-| `src/save/**` | 存檔讀寫 smoke + 損毀/遷移 edge |
+| `src/save/**`、`dev-saves/**`、`server/src/db/**` | 存檔讀寫 smoke + fixtures 載入/遷移 edge |
 | `src/ui/**` | 畫面 smoke（主要頁面能渲染） |
 | `src/content/**`、`assets/**` | 資料載入 smoke |
 | 共用型別/schema 變更 | 上述受影響模組全部（仍不跑無關模組） |
@@ -124,6 +124,29 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
   `*.edge.ts`），沒有測試的新模組不進 PR。
 - Hook 壞掉或誤擋：先修 hook（屬不用問範圍），不要繞過；
   修不好就在 issue 回報並標記主人。
+
+## Repo remote 備份與 dev 存檔（2026-12-24 主人定案）
+
+細節見 `ARCHITECTURE.md`「Repo remote 備份與 dev 存檔」。
+原則：**定義與範例進 repo，玩家資料不進 repo**——repo 是
+程式/schema/內容的 remote 備份，正式存檔只在 host 端 DB。
+
+- **進 repo**：DB schema（`server/src/db/schema.ts`）、
+  migrations（只進不改）、seed 定義（假資料）、
+  `dev-saves/` fixtures（新手/中期/全進化/訪客，虛構假資料，
+  供本地開發載入）、題庫、美術、文件、`.env.example`。
+- **絕不進 repo**：金鑰/token/`.env` 真值、正式存檔明文、
+  正式 DB 檔與未去識別化備份、訪客碼明文與雜湊、識別
+  token、主人與家人個資。不確定算不算，先問主人。
+- **Dev 存檔維護**：存檔格式改版時同步更新 fixtures；
+  不得從正式存檔複製內容進 fixtures；本地除錯需要真實
+  狀態時，用去識別化匯出且不 commit。
+- **正式備份**：每日排程匯出至 host 私人備份區（保留
+  30 份日備份 + 月備份），遷移前加匯出一次；離開 host 的
+  備份先去識別化（去暱稱、`guestCodeHash`、deviceId）。
+  還原正式存檔屬不可逆操作，⛔ 先經主人核准。
+- **誤 commit 禁忌內容**：立即停用相關金鑰/訪客碼並通知
+  主人；改寫歷史移除屬 ⛔，主人核准後執行，不自行 force-push。
 
 ## 參考他人作品的授權原則
 
