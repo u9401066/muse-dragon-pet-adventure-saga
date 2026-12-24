@@ -1,0 +1,11 @@
+diff --git a/src/ui/Settings.tsx b/src/ui/Settings.tsx
+index ca3a6e1..19a6120 100644
+--- a/src/ui/Settings.tsx
++++ b/src/ui/Settings.tsx
+@@ -31,5 +31,5 @@ export function Settings({ save, act, onClose }: { save: SaveData; act: (a: Game
+         <fieldset className="wrap"><legend>對話字幕</legend>{SUBTITLES.map(([v, t]) => (
+           <label key={v}><input type="radio" name="subtitle" checked={settings.subtitle === v} onChange={() => act({ type: 'subtitle', mode: v })} />{t}</label>))}</fieldset>
+-        <p className="soft">{voice.canSay('') ? '目前用這台裝置的英文語音代替，正式配音錄好後會換上。' : '這台裝置沒有英文語音，正式配音錄好之前聽不到聲音。'}長篇的信和故事不配音，讓孩子自己讀。</p>
++        <p className="soft">石磨鎮有英文配音。{voice.canSay('') ? '其他章節沒有錄音時，會用這台裝置的英文語音。' : '其他章節沒有錄音時，可以看字幕。'}長篇的信和故事不配音，讓孩子自己讀。</p>
+
+         <div className="grow"><h3>最近 7 天</h3>
