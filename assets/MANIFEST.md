@@ -352,3 +352,9 @@
 | `battle/looks/frost-idle.webp` | 霜晶少年龍待機 | 1200×1024 WebP，透明背景 | 178438 | `a6b6f76af2f4ca837889a3b88fd2b047ca5c49890f4863f6140f372f94d2029c` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，冰藍晶角與霜紋翼膜，緋紅披巾，腳底中心 (480, 992) |
 | `battle/looks/frost-breath.webp` | 霜晶少年龍吐息 | 1200×1024 WebP，透明背景 | 174816 | `03b1b62f51092a66de2cdeec6b6182f2fd2c3753bee8875139036db0511c7630` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，冰藍晶角與霜紋翼膜，緋紅披巾，腳底中心 (480, 992) |
 | `battle/looks/frost-hurt.webp` | 霜晶少年龍受擊 | 1200×1024 WebP，透明背景 | 129912 | `f5fae378d12d6af896bad494aacca1fe7dd74d38cc28109798fa62eed5b2dc0c` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，冰藍晶角與霜紋翼膜，緋紅披巾，腳底中心 (480, 992) |
+| `items/item-kelp-twists.webp` | 海菜脆捲 | 256×256 WebP，透明背景 | 12026 | `7ad314aaf867c5a383a213e30464d7e53c1db7cb87b27c0f40c74568f17973b0` | ImageGen、ImageMagick，三燈港物品圖示，木盤上的中空海菜脆捲 |
+| `items/item-harbor-fish-soup.webp` | 白蘿蔔魚湯 | 256×256 WebP，透明背景 | 11734 | `a0731bd207ae023632170f1ae728716450a8fc8f1aad9accaad1e0bd30fc132a` | ImageGen、ImageMagick，三燈港物品圖示，木碗裡盛著白蘿蔔片與銀皮魚肉 |
+| `items/item-sailor-pear.webp` | 熱蜜烤梨 | 256×256 WebP，透明背景 | 12546 | `df5fc32551c205e0f79146312af385e789b44cffeeddb9a81f54e1b87ebee631` | ImageGen、ImageMagick，三燈港物品圖示，烤梨填入碎胡桃，蜂蜜流到藍釉盤裡 |
+| `items/item-tide-shell-rosette.webp` | 貝殼小花 | 256×256 WebP，透明背景 | 16146 | `84f870f6d8fec5267113adf3aac07abefe39259ee2427ef1da927499700aabd4` | ImageGen、ImageMagick，三燈港物品圖示，五片貝殼圍著麻繩結 |
+| `items/item-quay-net-hammock.webp` | 補花吊床 | 256×256 WebP，透明背景 | 23148 | `02df9ce38f0b6e78d805eea89fb2d59e3cda884a4a2e4b0cb367e2c74ff431a3` | ImageGen、ImageMagick，三燈港物品圖示，漁網上織補的七朵彩花 |
+| `items/item-three-light-beacon.webp` | 三燈港夜燈 | 256×256 WebP，透明背景 | 15152 | `119e2735d3e41a44f3e09aebbd27e7a62b56485eac3f81cb1b77c87541c3f5dc` | ImageGen、ImageMagick，三燈港物品圖示，木雕碼頭邊三盞黃玻璃燈 |
