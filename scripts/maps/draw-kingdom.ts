@@ -3,7 +3,8 @@
  * 繪製王國全圖（手繪古地圖風），輸出 SVG。
  * 地點座標唯一來源：src/content/maps/kingdom.json；改地點先改那份資料再重畫。
  * 同時輸出可走動的地形格 src/content/maps/kingdom-terrain.json，圖與碰撞永遠一致。
- * 用法：bun run scripts/maps/draw-kingdom.ts <輸出.svg>
+ * 用法：bun run scripts/maps/draw-kingdom.ts <輸出.svg> [--walk]
+ * --walk：行走用的底圖，不印地名（地名由遊戲以固定大小疊上去）
  * 轉成 webp 時需安裝「霞鶩文楷 TC」（OFL 授權），做法見 docs/world-map.md。
  */
 import { writeFileSync } from 'node:fs';
@@ -271,6 +272,7 @@ let text = '';
 for (const g of K.regions) for (const s of g.stops) text += label(s.at[0]!, s.at[1]! + (g.id === 'three-lamps' && s.grade === 3 ? 60 : 28), s.name, 23, { w: 700 });
 for (const v of [...K.villages, K.practice]) text += label(v.at[0]!, v.at[1]! + 27, v.name, 21);
 text += label(600, 872, K.center.name, 40, { w: 700, sp: 8, c: RED });
+if (process.argv.includes('--walk')) text = '';
 const big = (d: string, t: string, id: string, size = 50, sp = 18) =>
   `<path id="${id}" d="${d}" fill="none"/><text font-size="${size}" font-weight="700" letter-spacing="${sp}" fill="${RED}" text-anchor="middle" paint-order="stroke" stroke="${PAPER}" stroke-width="13" stroke-linejoin="round" stroke-opacity=".9"><textPath href="#${id}" startOffset="50%">${t}</textPath></text>`;
 text += big('M300 412Q560 330 830 412', '銀脊山脈', 'n1', 54, 46) + big('M95 640Q200 585 330 618', '低語林', 'n2', 50, 20)

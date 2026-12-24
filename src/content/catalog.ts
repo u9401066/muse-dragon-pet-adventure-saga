@@ -1,5 +1,6 @@
 /** 自動產生，請勿手改：bun run content */
 export const chapters: readonly { id: string; title: string }[] = [
+  {"id":"ch-g0-last-line","title":"最後一行"},
   {"id":"ch-g3-harbor-bowl","title":"第五只碗"},
   {"id":"ch-g3-millstone-wall","title":"牆上的數字"},
   {"id":"ch-g3-missing-sign","title":"少一支的路標"},

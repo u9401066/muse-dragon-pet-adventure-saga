@@ -118,10 +118,10 @@ import backdrop10 from '../../assets/battle/thunder-cliff.webp';
 import backdrop11 from '../../assets/battle/tower-scales.webp';
 import backdrop12 from '../../assets/battle/turnback-reef.webp';
 import backdrop13 from '../../assets/battle/whisperwood.webp';
-import scene0 from '../../assets/scenes/ch-g3-harbor-bowl--k01.webp';
-import scene1 from '../../assets/scenes/ch-g3-harbor-bowl--t01.webp';
-import scene2 from '../../assets/scenes/ch-g3-millstone-wall--n10.webp';
-import scene3 from '../../assets/scenes/ch-g3-millstone-wall--t01.webp';
+import scene0 from '../../assets/scenes/ch-g0-last-line--b13.webp';
+import scene1 from '../../assets/scenes/ch-g3-harbor-bowl--k01.webp';
+import scene2 from '../../assets/scenes/ch-g3-harbor-bowl--t01.webp';
+import scene3 from '../../assets/scenes/ch-g3-millstone-wall--n10.webp';
 import scene4 from '../../assets/scenes/ch-g5-silent-granary--c01.webp';
 import scene5 from '../../assets/scenes/ch-g5-silent-granary--n01.webp';
 import scene6 from '../../assets/scenes/ch-g5-silent-granary--p02.webp';
@@ -279,10 +279,10 @@ export const BACKDROP: Readonly<Record<string, string>> = {
   'whisperwood': backdrop13,
 };
 export const SCENE: Readonly<Record<string, string>> = {
-  'ch-g3-harbor-bowl--k01': scene0,
-  'ch-g3-harbor-bowl--t01': scene1,
-  'ch-g3-millstone-wall--n10': scene2,
-  'ch-g3-millstone-wall--t01': scene3,
+  'ch-g0-last-line--b13': scene0,
+  'ch-g3-harbor-bowl--k01': scene1,
+  'ch-g3-harbor-bowl--t01': scene2,
+  'ch-g3-millstone-wall--n10': scene3,
   'ch-g5-silent-granary--c01': scene4,
   'ch-g5-silent-granary--n01': scene5,
   'ch-g5-silent-granary--p02': scene6,

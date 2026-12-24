@@ -1,5 +1,7 @@
 /** 設定與學習紀錄：給孩子調整，也給家長看（SPEC 家長頁） */
+import { useState } from 'react';
 import type { ReadingLevel } from '../content/schema.ts';
+import type { BookState } from '../save/book.ts';
 import type { GameAction } from '../save/actions.ts';
 import type { SaveData, Subject, Subtitle } from '../save/types.ts';
 import { readingLevels } from './content.ts';
@@ -13,7 +15,8 @@ const SUBTITLES: readonly [Subtitle, string][] = [['zh', '中文'], ['both', '�
 const Meter = ({ label, value, text }: { label: string; value: number; text: string }) =>
   <div className="need"><span>{label}</span><i role="meter" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}><b style={{ width: `${value}%` }} /></i><span>{text}</span></div>;
 
-export function Settings({ save, act, onClose }: { save: SaveData; act: (a: GameAction) => void; onClose: () => void }) {
+export function Settings({ save, state, onSave, act, onClose }: { save: SaveData; state: BookState; onSave: () => Promise<boolean>; act: (a: GameAction) => void; onClose: () => void }) {
+  const [done, setDone] = useState('');
   const { settings, progress } = save, days = progress.dailyStudy, most = Math.max(1, ...days.map((d) => d.answered));
   const levels = LEVELS.map(([id, name, what]) => {
     const all = readingLevels().filter(([, l]) => l === id).map(([q]) => q), right = all.filter((q) => progress.seen[q]).length, wrong = all.filter((q) => !progress.seen[q] && progress.wrongBook.includes(q)).length;
@@ -24,6 +27,9 @@ export function Settings({ save, act, onClose }: { save: SaveData; act: (a: Game
     <section className="sheet nest">
       <h2>設定與學習紀錄</h2>
       <div className="scroll">
+        <div className="grow"><h3>存檔</h3><p className="soft">每答一題、每翻一頁都會自動寫進書裡，走路時每 6 秒記一次位置。想放心一點，也可以自己按。</p>
+          <button type="button" className="quiet" disabled={state === 'saving'} onClick={() => void onSave().then((ok) => setDone(ok ? '寫好了。現在關掉也沒關係。' : '還沒存好，會自動再試。請先別關掉。'))}>{state === 'saving' ? '正在寫…' : '立即存檔'}</button>
+          {done && <p className="note" role="status">{done}</p>}</div>
         <TimeChoice value={settings.time} onChange={(mode) => act({ type: 'time', mode })} />
         <SoundChoice on={settings.sound} onChange={(on) => act({ type: 'sound', on })} />
         <fieldset><legend>英文配音</legend>{([[true, '開啟'], [false, '關閉']] as const).map(([v, t]) => (

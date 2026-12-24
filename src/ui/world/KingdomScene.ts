@@ -1,13 +1,14 @@
 /** 大地圖：在手繪古地圖上走動。圖塊隨鏡頭載入，離開就釋放 */
 import Phaser from 'phaser';
 import type { Kingdom, Terrain } from '../../content/schema.ts';
-import { latLon, terrainAt, travel } from '../../engine/map.ts';
+import { latLon, paceAt, terrainAt, travel } from '../../engine/map.ts';
 import { loadImage } from './figures.ts';
 import { boots, emit, hold, stick, type PlaceMark } from './link.ts';
 import { KINGDOM_TILES } from './tiles.ts';
 import { Blank, Party } from './walker.ts';
 
-const TILE_W = 1200, TILE_H = 1680, SPEED = 118;
+/** 行走圖以每單位 4 像素繪製，畫面上縮成 VIEW 像素，城堡與山才不會大得不成比例 */
+const DRAWN = 4, VIEW = 2.2, TILE_W = 1200 * (VIEW / DRAWN), TILE_H = 1680 * (VIEW / DRAWN), SPEED = 74;
 const NAMES: Record<string, string> = { '=': '王國大道', b: '航線', '.': '原野', t: '森林' };
 
 export interface KingdomInit { kingdom: Kingdom; terrain: Terrain; at: [number, number]; walked: [number, number][]; places: PlaceMark[]; big: number; dpr: number; still: boolean }
@@ -20,15 +21,17 @@ export class KingdomScene extends Phaser.Scene {
   private tiles = new Map<string, Phaser.GameObjects.Image | null>();
   private near: PlaceMark | null = null;
   private tick = 0;
+  private stuck = 0;
   constructor() { super('kingdom'); }
 
   create(data: KingdomInit): void {
     this.d = data; this.tiles.clear(); this.near = null;
-    const { kingdom: k, dpr } = data, s = k.geo.pxPerUnit;
+    const { kingdom: k, dpr } = data, s = VIEW;
     this.cameras.main.setBackgroundColor('#e3cf9f').setZoom(dpr).setBounds(0, 0, k.size[0] * s, k.size[1] * s);
     this.party = new Party(this, data.at[0] * s, data.at[1] * s, 62, data.still, data.big);
     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.26).setVisible(false);
     this.blank = new Blank(this, 'kingdom-blank', k.size[0] * s, k.size[1] * s, 20, 0.62);
+    for (const p of data.places) this.add.text(p.at[0] * s, (p.at[1] + 13) * s, p.name, { fontFamily: 'Iansui, serif', fontSize: p.name === k.center.name ? '20px' : '16px', color: p.name === k.center.name ? '#8f2d1b' : '#3a2817', stroke: '#f3e6c4', strokeThickness: 5, resolution: dpr }).setOrigin(0.5, 0).setDepth(90000);
     for (const [x, y] of data.walked) this.blank.wipe(x * s, y * s, 300, true);
     this.cameras.main.startFollow(this.party, true, 0.14, 0.14);
     this.cameras.main.centerOn(this.party.x, this.party.y);
@@ -54,16 +57,29 @@ export class KingdomScene extends Phaser.Scene {
         loadImage(KINGDOM_TILES[r]![c]!).then((img) => {
           if (!this.scene.isActive() || !this.tiles.has(key) || this.tiles.get(key)) return;
           if (!this.textures.exists(key)) this.textures.addImage(key, img);
-          this.tiles.set(key, this.add.image(c * TILE_W, r * TILE_H, key).setOrigin(0).setDepth(-10));
+          this.tiles.set(key, this.add.image(c * TILE_W, r * TILE_H, key).setOrigin(0).setScale(VIEW / DRAWN).setDepth(-10));
         }, () => this.tiles.delete(key));
       }
     for (const key of [...this.tiles.keys()]) if (!want.has(key)) this.drop(key);
   }
 
+  /** 一直往走不過去的地方推，就說明被什麼擋住 */
+  private feel(dt: number, v: number, p: { x: number; y: number }): void {
+    const push = Math.hypot(stick.x, stick.y), went = Math.hypot(p.x - this.party.x / VIEW, p.y - this.party.y / VIEW);
+    if (push < 0.5 || hold.on || went > v * push * 0.25) { this.stuck = 0; return; }
+    const before = this.stuck; this.stuck += dt;
+    if (before >= 350 || this.stuck < 350) return;
+    // 往前一小步一小步找，回報真正擋住去路的地形；窄窄的河也不會漏掉
+    for (let i = 1; i <= 8; i++) {
+      const x = p.x + (stick.x / push) * i * 2, y = p.y + (stick.y / push) * i * 2;
+      if (!paceAt(this.d.terrain, x, y)) return emit('blocked', terrainAt(this.d.terrain, x, y));
+    }
+  }
   override update(_: number, delta: number): void {
-    const dt = Math.min(delta, 50), { kingdom: k, terrain, places } = this.d, s = k.geo.pxPerUnit;
+    const dt = Math.min(delta, 50), { kingdom: k, terrain, places } = this.d, s = VIEW;
     const v = hold.on ? 0 : (SPEED * (1 + boots.pace) * dt) / 1000 / s;
     const p = travel(terrain, this.party.x / s, this.party.y / s, stick.x * v, stick.y * v);
+    this.feel(dt, v, p);
     this.party.moveTo(p.x * s, p.y * s, dt);
     const ground = terrainAt(terrain, p.x, p.y), sea = ground === 'b';
     this.boat.setVisible(sea).setPosition(this.party.x, this.party.y + 12).setDepth(this.party.y - 1);

@@ -41,11 +41,13 @@ const toScript = (id: string): Script | undefined => {
 };
 const byId = new Map<string, Script>();
 export const scriptOf = (id: string): Script => { let s = byId.get(id); if (!s) byId.set(id, (s = need(toScript(id), `劇本 ${id}`))); return s; };
+/** 故事開始的地方 */
+export const homeZone: Zone = need(zones.find((z) => z.home), '起點');
 export const zoneById = (id: string): Zone => need(zones.find((z) => z.id === id), `地區 ${id}`);
 export const zoneNamed = (name: string | undefined): Zone | undefined => zones.find((z) => z.name === name);
 export const storyOf = (zone: Zone) => need(stories.find((s) => s.chapterId === zone.story), `劇本 ${zone.story}`);
 /** 建議的旅程順序：先走最接近自己程度的地方 */
-export const journey = (grade: number): Zone[] => [...zones].sort((a, b) => Math.abs(a.grade - grade) - Math.abs(b.grade - grade) || a.grade - b.grade || TERMS.indexOf(a.term) - TERMS.indexOf(b.term));
+export const journey = (grade: number): Zone[] => [...zones].sort((a, b) => Number(!!b.home) - Number(!!a.home) || Math.abs(a.grade - grade) - Math.abs(b.grade - grade) || a.grade - b.grade || TERMS.indexOf(a.term) - TERMS.indexOf(b.term));
 
 export const { foes } = foeFileSchema.parse(foeJson);
 export const foeById = (id: string): Foe => need(foes.find((f) => f.id === id), `對手 ${id}`);

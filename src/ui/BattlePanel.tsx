@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Foe, Question } from '../content/schema.ts';
 import { BREATH, breathOf } from '../engine/breath.ts';
-import { heal, answer, clueOf, opening, canUse, cast, COST, draw, inscriptionOf, intentOf, MAX_STARS, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Team } from '../engine/duel.ts';
+import { heal, answer, clueOf, opening, canUse, cast, COST, draw, inscriptionOf, intentOf, MAX_STARS, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
 import { speedBonus, timeLimit } from '../engine/foe.ts';
 import type { Gains } from '../save/actions.ts';
 import type { TimeMode } from '../save/types.ts';
@@ -15,19 +15,21 @@ import type { World } from './world/index.ts';
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong, friend, hard, onEnd, onAnswer, onWin, onUse }: {
+export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong, friend, hard, start, onEnd, onAnswer, onWin, onUse }: {
   foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[];
   /** 已經復名、只是來練習的夥伴 */
-  friend: boolean; /** 解咒戰只出這些最難的題 */ hard?: Question[] | undefined; onEnd: (won: boolean) => void; onAnswer: (q: Question, choice: number) => Gains; onWin: () => Gains;
+  friend: boolean; /** 解咒戰只出這些最難的題 */ hard?: Question[] | undefined; /** 餘燼、保留的真名、來幫忙的夥伴 */ start: Start;
+  /** back 為這一場念回的真名比例，missed 為答錯的題 */ onEnd: (won: boolean, back: number, missed: Question[]) => void; onAnswer: (q: Question, choice: number) => Gains; onWin: () => Gains;
   /** 行囊裡可用的提示用品與熱湯；onUse 用掉一個，成功才回傳 true */
   tools: { hint: number; heal: number }; onUse: (kind: 'hint' | 'heal') => boolean;
 }) {
   const pool = useRef<Question[] | null>(null);
   pool.current ??= hard ?? questionsFor(foe, seen, wrong);
   const known = useRef(friend).current; // 勝利後 friend 會變，本場以開戰時為準
-  const used = useRef(new Set<string>());
+  const used = useRef(new Set<string>()), missed = useRef<Question[]>([]);
+  const opened = useRef(start).current;
   const next = (d: Duel) => { const q = draw(pool.current!, used.current, d.difficulty, Math.random); used.current.add(q.id); return q; };
-  const [duel, setDuel] = useState<Duel>(() => newDuel(foe.hp, team));
+  const [duel, setDuel] = useState<Duel>(() => newDuel(foe.hp, team, opened));
   const [q, setQ] = useState<Question>(() => next(newDuel(foe.hp)));
   const [picked, setPicked] = useState<number | null>(null);
   const [intro, setIntro] = useState(true);
@@ -97,6 +99,7 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
   const pick = (i: number) => {
     if (playing || picked !== null) return;
     const right = i === s.answer, r = answer(duel, right, q, rules, late ? 0 : speedBonus(left, limit));
+    if (!right) missed.current.push(q);
     setPicked(i); setDuel(r.next); setNote('');
     gain(onAnswer(q, q.choices!.indexOf(s.choices[i]!)));
     play(right && (r.taken || r.blocked) ? 1040 : 480);
@@ -153,7 +156,9 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
               <button type="button" className="quiet" onClick={() => setOutfit(initial)}>還原</button>
               <button type="button" className="go" onClick={() => setFitting(false)}>穿好了</button>
             </div>
-          </> : <><h2>{foe.name}</h2><p>{known ? `${foe.friend}想陪你練習。輸贏都沒關係。` : foe.intro}</p>
+          </> : <><h2>{foe.name}</h2><p>{known ? `${foe.friend}想陪你練習。輸贏都沒關係。` : opened.times > 0 ? `牠停下來，看了你一眼。牠記得你${opened.kept > 0 ? '，也記得你念回來的那幾個字' : ''}。` : foe.intro}</p>
+            {opened.ally && <p className="note">{opened.ally}站到你身前：「第一下，我替你擋。」</p>}
+            {opened.ember && <p className="note">掌心的餘燼還溫著。開場就帶 2 顆星。</p>}
             {clue && <p className="foe-clue">{clue}</p>}
             {team.hunger < 50 && <p className="note">幼龍餓著肚子，龍息會變弱。先餵牠會比較好。</p>}
             <p className="soft">{hard ? '這裡只有難題。每答對一題，被刮掉的字就浮回幾個。輸了也不會失去任何東西，可以再試。' : '每答對一題，牠的真名就亮回幾個字，你也會得到星星。連續答對，星星更多，能用來施展技能。'}</p>
@@ -167,7 +172,7 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
             <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : `希爾薇扶住你。「先歇一會兒，${hard ? '那些字跑不掉的' : '牠的名字還在那裡'}。」你什麼都沒有失去。`}</p>
             <p className="soft">作答 {duel.answered} 題，答對 {duel.correct} 題</p>
             <p className="got">經驗 +{got.xp}{got.berries > 0 && `　星莓 +${got.berries}`}{got.coins > 0 && `　金幣 +${got.coins}`}{got.level > 0 && `　升到 ${got.level} 級`}</p>
-            <button type="button" className="go" onClick={() => onEnd(over === 'won')}>{over === 'won' ? '繼續' : '好'}</button></>
+            <button type="button" className="go" onClick={() => onEnd(over === 'won', 1 - duel.foeHp / foe.hp, missed.current)}>{over === 'won' ? '繼續' : '在火邊坐下'}</button></>
         ) : (
           <>
             <div className="status">

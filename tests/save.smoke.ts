@@ -34,6 +34,30 @@ const run = (s: SaveData, now: Date, ...list: GameAction[]) => list.reduce((a, x
 /** 舊版的分支欄位已停用，載入時略過 */
 const bare = (s: SaveData) => Object.fromEntries(Object.entries(s.dragon).filter(([k]) => k !== 'lineage'));
 
+test('落敗會記得：保留三分之一真名，餘燼用過就沒有，贏了就清掉', () => {
+  const lost = run(defaultSave('小騎士', 3), T0, { type: 'lose', foe: 'ox', back: 0.9 }, { type: 'lose', foe: 'ox', back: 0.3 }, { type: 'ember' });
+  expect(lost.progress.losses.ox).toEqual({ times: 2, kept: 0.3 });
+  expect(lost.progress.ember).toBe(true);
+  expect(lost.player.coins).toBe(defaultSave('小騎士', 3).player.coins);
+  const won = run(lost, T0, { type: 'kindle' }, { type: 'win', foe: 'ox' });
+  expect(won.progress.ember).toBe(false);
+  expect(won.progress.losses.ox).toBeUndefined();
+  // 不存在的對手、超過範圍的比例都不接受；解咒戰另外記
+  expect(run(lost, T0, { type: 'lose', foe: 'nobody', back: 1 }).progress.losses.nobody).toBeUndefined();
+  const curse = run(lost, T0, { type: 'lose', foe: 'curse:relic', back: 9 });
+  expect(curse.progress.losses['curse:relic']!.kept).toBeCloseTo(1 / 3);
+  expect(parseSave(JSON.parse(JSON.stringify(curse))).progress.losses.ox!.times).toBe(2);
+});
+
+test('立即存檔：沒有新動作也會寫一次', async () => {
+  let wrote = 0;
+  const b: Backend = { where: 'device', read: async () => null, write: async () => { wrote += 1; }, remove: async () => {} };
+  const book = new Book(b, 0, defaultSave('小騎士', 3), content, () => {});
+  expect(await book.saveNow()).toBe(true);
+  expect(wrote).toBe(1);
+  book.close();
+});
+
 describe('smoke：存檔', () => {
   test('dev-saves 都能載入；v1 遷移後原有進度不變', () => {
     for (const n of ['newbie', 'midgame', 'guest']) expect(parseSave(read(n)).version).toBe(3);

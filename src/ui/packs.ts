@@ -20,7 +20,7 @@ export const needPacks = async (ids: readonly string[]): Promise<void> => { if (
 
 export const bankOf = (grade: number): string => `grade-${grade}`;
 /** 開戰與解咒用的題庫，以及這個地區的劇本 */
-export const zonePacks = (id: string): string[] => { const z = zones.find((e) => e.id === id); return z ? [id, bankOf(z.grade)] : []; };
+export const zonePacks = (id: string): string[] => { const z = zones.find((e) => e.id === id); return z ? (z.home ? [id] : [id, bankOf(z.grade)]) : []; };
 /** 翻開一本存檔前要有的：自己年級、走過的地區、錯題本裡的題目 */
 export function savePacks({ player, progress }: SaveData): string[] {
   const been = [...zones.filter((z) => progress.story[z.story]).map((z) => z.id), ...questZones.filter((q) => progress.story[q.id]).map((q) => q.zone), ...(player.mapPos ? [player.mapPos.zone] : [])];

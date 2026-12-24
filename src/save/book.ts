@@ -42,6 +42,9 @@ export class Book {
   private later(ms: number): void { clearTimeout(this.timer); this.timer = setTimeout(() => void this.flush(), ms); }
   private set(state: BookState): void { if (this.state !== state) { this.state = state; this.changed(); } }
 
+  /** 孩子自己按「立即存檔」：就算沒有新動作也再寫一次，讓人看得到結果 */
+  async saveNow(): Promise<boolean> { this.dirty = true; await this.flush(); return this.state === 'saved'; }
+
   /** 同一時間只寫一次；寫入期間的新動作合併到下一次 */
   async flush(): Promise<void> {
     clearTimeout(this.timer);

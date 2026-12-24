@@ -13,7 +13,7 @@ import { bodyOf, Props, spriteOf } from './props.ts';
 import { Blank, face, Party, stature } from './walker.ts';
 
 export interface ZoneInit {
-  zone: Zone; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; at: [number, number] | null; big: number; dpr: number; still: boolean;
+  zone: Zone; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; /** 還沒有幼龍 */ alone: boolean; at: [number, number] | null; big: number; dpr: number; still: boolean;
   /** 目前在哪個房間；從門進出時由場景自己填 */
   room?: string | null;
   /** 剛從門走出來：不再顯示地名 */
@@ -84,6 +84,7 @@ export class ZoneScene extends Phaser.Scene {
     const at = data.at ?? [(map.spawn[0] + 0.5) * TILE, (map.spawn[1] + 0.5) * TILE];
     this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
     this.party.look(room ? -1 : 1);
+    this.party.dragon.setVisible(!data.alone);
     if (room) this.dusk(room, W, H, lights);
     else {
       this.blank = new Blank(this, blankKey, W, H + SOUTH * TILE, 8, data.restored ? 0 : 0.62, true);
@@ -254,6 +255,9 @@ export class ZoneScene extends Phaser.Scene {
     this.passing = true;
     this.scene.restart({ ...this.d, zone, back: true, quiet: true, at: [this.party.x, this.party.y] } satisfies ZoneInit);
   }
+
+  /** 幼龍從這一刻起跟著走 */
+  befriend(): void { this.d.alone = false; this.party.dragon.setVisible(true); }
 
   /** 事件解開：墨線從這裡長回整座鎮 */
   restore(then?: () => void): void {

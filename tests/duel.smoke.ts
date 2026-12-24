@@ -194,6 +194,11 @@ describe('喚名戰的預告和實際結算一致', () => {
     }
   });
 });
+test('營火的幫助：餘燼 2 顆星、保留真名、夥伴擋第一擊；預設沒有任何幫助', () => {
+  const plain = newDuel(60), helped = newDuel(60, undefined, { ember: true, kept: 1 / 3, ally: '橡果', times: 3 });
+  expect([plain.foeHp, plain.stars, plain.shield]).toEqual([60, 0, false]);
+  expect([helped.foeHp, helped.stars, helped.shield]).toEqual([40, 2, true]);
+});
 test('外觀只影響少年龍，讀圖不全或切回銀白時三種動作一起還原', () => {
   const poses = lookTextures('juvenile', 'flame');
   expect(poses.length).toBe(3);

@@ -403,6 +403,8 @@ export const zoneSchema = z
     id: z.string().min(1),
     name: z.string().min(1),
     grade: gradeSchema,
+    /** 故事開始的地方：不受白蝕影響，排在旅程最前面；劇情走完以前還沒有幼龍 */
+    home: z.boolean().optional(),
     term: z.enum(['first', 'winter', 'second', 'summer']),
     story: z.string().min(1),
     /** 進入地點時浮現的一行題辭 */

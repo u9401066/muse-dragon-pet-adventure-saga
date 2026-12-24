@@ -33,8 +33,13 @@ export interface Duel {
   correct: number;
 }
 
-export const newDuel = (foeHp: number, team: Team = NEW_TEAM): Duel => ({
-  team, foeHp, hp: PLAYER_HP, turn: 0, acted: false, shield: false, stars: Math.min(MAX_STARS, team.perks.stars), streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
+/** 開場時已經有的幫助：全部由孩子看得見的事得來，不悄悄降低難度 */
+export interface Start { /** 營火的餘燼 */ ember: boolean; /** 上次念回、還亮著的真名比例 */ kept: number; /** 來幫忙的夥伴 */ ally: string | null; /** 輸過幾次 */ times: number }
+export const FRESH: Start = { ember: false, kept: 0, ally: null, times: 0 };
+export const EMBER_STARS = 2;
+
+export const newDuel = (foeHp: number, team: Team = NEW_TEAM, start: Start = FRESH): Duel => ({
+  team, foeHp: Math.max(1, Math.round(foeHp * (1 - start.kept))), hp: PLAYER_HP, turn: 0, acted: false, shield: start.ally !== null, stars: Math.min(MAX_STARS, team.perks.stars + (start.ember ? EMBER_STARS : 0)), streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
 });
 
 /** 對手預告：普通攻擊……蓄力、大招，依 period 循環 */

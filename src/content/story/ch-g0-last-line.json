@@ -1,0 +1,235 @@
+{
+  "chapterId": "ch-g0-last-line",
+  "title": "最後一行",
+  "status": "published",
+  "gradeBand": [
+    3,
+    7
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "cast": {
+    "teacher": "老師",
+    "pip": "皮普"
+  },
+  "startNode": "t00",
+  "nodes": {
+    "t00": {
+      "type": "tale",
+      "title": "早課",
+      "text": "長明城的早晨，是被鐘聲叫醒的。\n\n鐘敲七下，燭匠把街燈一盞一盞吹熄。麵包店推開窗子，香味跑得比風還快。學徒庭的孩子抱著書，踩過濕濕的石板路，一路跑，一路喊：「等等我！」\n\n你也在跑。昨天那一頁還沒有背熟，老師一定會點到你。\n\n每天早上，全城的學徒都要念同一本書。那本書叫做《王國編年史》，真正的一本收在長明塔裡，比桌子還大，你們念的是抄本。書裡寫著山的名字、河的名字，還有每一座橋是誰蓋的。\n\n老師常說：「有人記得它的名字，它就會好好地在那裡。」\n\n你從來沒有想過，要是名字不見了，會怎麼樣。\n\n鐘聲停了。\n\n平常這個時候，學徒庭裡早就傳出一大群孩子念書的聲音，連塔頂的鴿子都會被吵飛。\n\n今天，一點聲音也沒有。",
+      "next": "a01",
+      "glossary": [
+        {
+          "word": "編年史",
+          "meaning": "按照年代先後，記下大事的書"
+        },
+        {
+          "word": "抄本",
+          "meaning": "照著原來的書，用手一個字一個字抄出來的本子"
+        }
+      ]
+    },
+    "a01": {
+      "type": "narration",
+      "text": "教室裡坐滿了人，卻沒有人開口。三十本書攤在桌上，每一本都是白的。",
+      "en": "The classroom is full, but nobody speaks. There are thirty books on the desks. Every page is white.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "昨天還好好的。昨天，我才在板子上抄過第一句……第一句是什麼？",
+      "en": "The books were fine yesterday. I wrote the first line on the board. What was it?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "pip",
+      "text": "老師，我的書是不是拿錯了？怎麼全都是白紙？",
+      "en": "Teacher, is this the wrong book? It is all white!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你低頭看自己的書。字還在。只是很淡很淡，像隔著一層霧，一個接著一個，正往紙裡沉下去。",
+      "en": "You look at your book. You can still see the words. But they are going away, one by one.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "pip",
+      "text": "你在看什麼？你的也是白的啊。",
+      "en": "What are you looking at? Your book is white, too.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "choice",
+      "prompt": "你翻到最後一頁。整頁的字都快要沉下去了，只剩三行還看得清楚。你先念哪一行？",
+      "options": [
+        {
+          "text": "「山有山的名字，河有河的名字。」",
+          "next": "a07a"
+        },
+        {
+          "text": "「冬天很長，柴要留到最後。」",
+          "next": "a07b"
+        },
+        {
+          "text": "「還有人讀到這裡，就請把我叫醒。」",
+          "next": "a08"
+        }
+      ]
+    },
+    "a07a": {
+      "type": "narration",
+      "text": "你念出聲。那一行字停了一下，好像有人在很遠的地方回過頭來。然後，它又慢慢淡下去了。不是這一行。剩下最後一行，你深深吸了一口氣。",
+      "en": "You read it out loud. The words stop for a moment. Then they go away again. Now there is only the last line.",
+      "next": "a08"
+    },
+    "a07b": {
+      "type": "narration",
+      "text": "你念出聲。教室後面的爐子「啪」地響了一下，火旺了一點點。除此之外，什麼事也沒有發生。剩下最後一行，你深深吸了一口氣。",
+      "en": "You read it out loud. The fire gets a little bigger. Nothing else happens. Now there is only the last line.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "「還有人讀到這裡，就請把我叫醒。」話才念完，那一行字忽然黑得發亮。桌上的墨水瓶晃了晃。接著，從很深很深的地底下，傳來一聲：喀。",
+      "en": "You read the last line. The words turn black and bright. Then, from deep under the ground, you hear it: crack!",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "pip",
+      "text": "那是什麼？聽起來好像……有人敲破了一顆蛋。",
+      "en": "What was that? It sounds like an egg.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "是長明塔那邊。塔底已經三百年沒有人下去過了。孩子，你剛才念了什麼？那一頁，我一個字也看不見。",
+      "en": "It came from the tower. What did you read, child? I cannot see any words on that page.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "長明塔的門開了一條縫。門前站著一位騎士，銀色的鎧甲，緋紅的披風，頭髮上繫著一條舊紅緞帶。她的手按著劍，眼睛卻看著自己的腳邊。",
+      "en": "The tower door is open a little. A knight stands there. She has a red cape and an old red ribbon. She is looking down at her feet.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "別跑，慢慢走過來。牠比你還怕。",
+      "en": "Do not run. Walk slowly. It is more afraid than you are.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "披風底下探出一顆小小的頭。銀白色的鱗片還是濕的，頭頂上黏著一片蛋殼。牠看看騎士，又看看你，忽然跌跌撞撞地跑過來，一頭撞在你的膝蓋上。",
+      "en": "A small head comes out from under the cape. It is a baby dragon! There is a piece of egg on its head. It runs to you.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "是你。叫我起床的聲音，就是你。",
+      "en": "It is you! You woke me up!",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "我守著這座塔很久了，那顆蛋從來沒有動過。今天早上，它自己裂開了。你手上的書，能讓我看看嗎？",
+      "en": "I watch this tower every day. That egg never moved. May I see your book?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你指著最後一行給她看。她看了很久，把書拿近，又拿遠，最後輕輕搖了搖頭。",
+      "en": "You show her the last line. She looks at it for a long time. Then she shakes her head.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我只看見白紙。昨天夜裡，城外也有人來報信：路標空了，招牌空了，有人站在自己家門口，想不起那條街叫什麼。",
+      "en": "I only see white paper. Outside the city, the signs are empty, too. People forget the names of their own streets.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我也看得見字。可是，我還不會念。",
+      "en": "I can see the words, too. But I cannot read yet.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "古書裡提過這樣的人。大家都看不見的字，只有他們讀得出來。從前的人，叫他們「補頁人」。",
+      "en": "Old books tell of people like you. They can read words that nobody else can see.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "choice",
+      "prompt": "希爾薇蹲下來，和你一樣高。「城外有很多東西，忘了自己叫什麼。你願意去念給它們聽嗎？」",
+      "options": [
+        {
+          "text": "「可是，我認得的字還不多。」",
+          "next": "b11a"
+        },
+        {
+          "text": "「什麼時候出發？」",
+          "next": "b11b"
+        }
+      ]
+    },
+    "b11a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "那就一路走，一路認。我會走慢一點。",
+      "en": "Then we will learn on the way. I will walk slowly.",
+      "next": "b12"
+    },
+    "b11b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "等牠把頭上的蛋殼甩掉，我們就走。",
+      "en": "When it shakes that egg off its head, we will go.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "她從披風上剪下一角，三兩針縫成一件小斗篷，替小龍繫上。又從塔裡拿出一本空白的《旅人手札》，放進你手裡。第一頁上，有人寫了一句話：「錯了，就寫下來。」",
+      "en": "She cuts a piece from her cape and makes a small one for the dragon. Then she gives you a notebook.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我叫希爾薇。我守過很多扇門。這一次，我想陪你走出去。",
+      "en": "My name is Sylvie. I have stood at many doors. This time, I want to walk out with you.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "first-page",
+      "title": "翻開第一頁",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}

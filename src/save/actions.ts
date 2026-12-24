@@ -19,6 +19,10 @@ export type GameAction =
   /** 聽寫：id 為「listen:<劇本>/<節點>」 */
   | { type: 'dictate'; id: string; text: string }
   | { type: 'win'; foe: string }
+  /** 落敗；back 為這一場念回的真名比例，保留三分之一 */
+  | { type: 'lose'; foe: string; back: number }
+  /** 在營火邊看懂了，得到餘燼；帶進下一場就用掉 */
+  | { type: 'ember' } | { type: 'kindle' }
   | { type: 'survey'; place: string }
   | { type: 'story'; chapter: string; beat: number; at: string | null }
   | { type: 'flag'; flag: string }
@@ -155,6 +159,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'win': {
       const foe = content.foe(action.foe);
       if (!foe) return refuse('unknown');
+      delete progress.losses[action.foe];
       const { level } = foe, breath = breathOf(foe.kind), rested = !save.daily.rested && idlest(progress.breathed).includes(breath);
       const bonus = perksOf(save.equipment, content.item, progress.lifted, content.sets).berry;
       if (add(progress.restored, action.foe)) {
@@ -169,6 +174,15 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       progress.breathed[breath] = today;
       break;
     }
+    case 'lose': {
+      const id = action.foe.replace(/^curse:/, '');
+      if (id === action.foe ? !content.foe(id) : !content.item(id)) return refuse('unknown');
+      const old = progress.losses[action.foe];
+      progress.losses[action.foe] = { times: (old?.times ?? 0) + 1, kept: Math.max(old?.kept ?? 0, Math.min(1, Math.max(0, action.back)) / 3) };
+      break;
+    }
+    case 'ember': progress.ember = true; break;
+    case 'kindle': progress.ember = false; break;
     case 'survey':
       if (add(progress.surveyed, action.place)) { gains.xp = REWARD.surveyXp; gains.berries = REWARD.surveyBerries; gains.coins = REWARD.surveyCoins; }
       break;
@@ -243,6 +257,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'lift':
       if (countOf(save, action.item) < 1 || !cursed(content.item(action.item), progress.lifted)) return refuse('unknown');
       progress.lifted.push(action.item);
+      delete progress.losses[`curse:${action.item}`];
       gains.xp = REWARD.liftXp; gains.coins = REWARD.liftCoins;
       break;
     case 'place': {

@@ -1,0 +1,59 @@
+/** 營火夜談：落敗之後，希爾薇陪你看懂一題（docs/play-ideas.md 第 1 節） */
+import { useState } from 'react';
+import type { Question } from '../content/schema.ts';
+import type { TimeMode } from '../save/types.ts';
+import { portraitOf } from './art.ts';
+import { Choices, useShuffled } from './Quiz.tsx';
+import { dataUri } from './world/figures.ts';
+
+const Fire = () => <svg className="fire" viewBox="0 0 120 90" aria-hidden="true">
+  <path d="M60 6c6 16 24 24 22 44a22 22 0 0 1-44 0c0-10 6-14 9-22 3 5 5 7 8 8 1-12-1-20 5-30z" fill="#e8792b" stroke="#3a2412" strokeWidth="2.5" />
+  <path d="M61 34c3 9 11 12 10 22a11 11 0 0 1-22 0c0-7 9-11 12-22z" fill="#f8d368" />
+  <path d="M22 78 92 62M28 62l70 16" stroke="#3a2412" strokeWidth="12" strokeLinecap="round" /><path d="M22 78 92 62M28 62l70 16" stroke="#8a5a30" strokeWidth="7.5" strokeLinecap="round" />
+</svg>;
+
+function Look({ q, onAnswer, onDone }: { q: Question; onAnswer: (choice: number) => void; onDone: () => void }) {
+  const s = useShuffled(q.id, q.choices ?? [], q.answer as number), [picked, setPicked] = useState<number[]>([]), done = picked.includes(s.answer);
+  return <>
+    <div className="scroll">
+      <p className="count">「這一題剛才絆了我們一下。」希爾薇用樹枝在灰上寫，「不急，火還旺著。」</p>
+      <p className="prompt">{q.prompt}</p>
+      {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" />}
+      <Choices choices={s.choices} answer={s.answer} picked={picked} done={done} onPick={(i) => { setPicked([...picked, i]); onAnswer(q.choices!.indexOf(s.choices[i]!)); }} />
+      {done && <p className="why">{q.explanation}</p>}
+    </div>
+    {done && <button type="button" className="go" onClick={onDone}>我懂了</button>}
+  </>;
+}
+
+export function Campfire({ missed, times, hunger, ally, time, again, onAnswer, onEmber, onAlly, onSlower, onFeed, onLeave }: {
+  missed: Question[]; /** 對這個對手連輸幾次 */ times: number; hunger: number; /** 請得動的夥伴 */ ally: string | undefined; time: TimeMode;
+  /** 可以立刻再挑戰；劇情戰則回到開戰前那一句 */ again: boolean;
+  onAnswer: (q: Question, choice: number) => void; onEmber: () => void; onAlly: (name: string) => void; onSlower: () => void; onFeed: () => void; onLeave: (again: boolean) => void;
+}) {
+  // 答錯不只一次的優先，其次是最後答錯的
+  const [q] = useState(() => missed.at(-1)), [step, setStep] = useState<'sit' | 'look' | 'ember'>('sit'), [help, setHelp] = useState('');
+  const sylvie = portraitOf('sylvie', 'gentle'), warm = () => { onEmber(); setStep('ember'); };
+  return (
+    <section className="sheet camp">
+      <div className="hearth">{sylvie && <img src={sylvie} alt="" />}<Fire /></div>
+      <h2>營火夜談</h2>
+      {step === 'look' && q ? <Look q={q} onAnswer={(c) => onAnswer(q, c)} onDone={warm} /> : <>
+        <div className="scroll">
+          {step === 'sit' ? (q
+            ? <p>希爾薇往火裡添了一根柴。幼龍縮在你腳邊，下巴擱在你的鞋子上。「有一題，我也想弄清楚。要不要一起看？」</p>
+            : <p>希爾薇往火裡添了一根柴。「你每一題都答對了，只是牠比較快。下一次記得留兩顆星，把盾立起來。」</p>)
+            : <><p>火堆塌了一角，滾出一小塊餘燼。它不燙，只是溫溫的，剛好放得進掌心。</p><p className="note">得到餘燼：下一場開場就帶 2 顆星。</p></>}
+          {times >= 3 && <div className="grow"><h3>換個辦法</h3><p className="soft">「同一扇門敲了三次，」希爾薇說，「可以想想有沒有別的走法。你來決定。」</p>
+            {hunger < 80 && <button type="button" className="quiet" onClick={onFeed}>先餵飽幼龍，龍息會更強</button>}
+            {ally && <button type="button" className="quiet" disabled={!!help} onClick={() => { onAlly(ally); setHelp(ally); }}>{help ? `${help}答應了，會替你擋下第一擊` : `請${ally}來幫忙`}</button>}
+            {time !== 'off' && <button type="button" className="quiet" onClick={onSlower}>{time === 'standard' ? '把沙漏換成大的（時間變長）' : '把沙漏收起來（不限時）'}</button>}
+          </div>}
+        </div>
+        {step === 'sit'
+          ? <div className="row"><button type="button" className="quiet" onClick={() => onLeave(false)}>今天先休息</button><button type="button" className="go" onClick={() => (q ? setStep('look') : warm())}>{q ? '一起看看' : '記住了'}</button></div>
+          : <div className="row">{again && <button type="button" className="quiet" onClick={() => onLeave(false)}>先走走</button>}<button type="button" className="go" onClick={() => onLeave(again)}>{again ? '再去找牠' : '站起來，再試一次'}</button></div>}
+      </>}
+    </section>
+  );
+}
