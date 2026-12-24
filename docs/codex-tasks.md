@@ -20,7 +20,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | **C9 裝備與物品（長期）** | `g3-1` 文字與圖、`g3-2` 文字 ✅ 通過。接著補 `g3-2` 的圖，再往下做，一次最多同時交四包。見 [`item-plan.md`](item-plan.md) | `src/content/goods/**`、`assets/items/**`、`src/ui/art-list.ts`（自動產生） | 1 |
 | **C11 龍的外觀** | `flame` ✅ 通過並接進遊戲，**可以畫其餘四種**，規則見 [`elements.md`](elements.md)；雙氣息十種等青年龍的內容接近時再畫 | `assets/battle/looks/**`、`src/ui/battle-art.ts`、`src/ui/world/BattleScene.ts` | 2 |
 | **C12 大地圖圖章（新）** | 山、樹、城堡、五座塔、各地標共 49 張透明圖章，放進資料夾就會自動換上。先交 `castle`、`millstone`、`mountain-1`、`oak-1`。見 [`map-art-list.md`](map-art-list.md) A 節 | `assets/maps/stamps/**` | 1 |
-| **C13 地圖圖示與會動的東西（新）** | 圖示 18 張、小船與海鷗等 13 張。圖示請一次畫完整套。見 [`map-art-list.md`](map-art-list.md) B 節 | `assets/icons/**`、`assets/maps/life/**` | 1 |
+| **C13 地圖圖示與會動的東西（新）** | 圖示 18 張、小船與海鷗等 12 張。圖示請一次畫完整套。見 [`map-art-list.md`](map-art-list.md) B 節 | `assets/icons/**`、`assets/maps/life/**` | 1 |
 
 `assets/MANIFEST.md` 每包都會用到：各自在自己分支加在檔尾，衝突由 Claude 處理。
 
