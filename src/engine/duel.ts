@@ -1,4 +1,4 @@
-/** 校銘（戰鬥）回合規則：純函式，畫面只負責演出。設計見 docs/battle.md，傷害公式見 battle.ts */
+/** 喚名（戰鬥）回合規則：純函式，畫面只負責演出。設計見 docs/battle.md，傷害公式見 battle.ts */
 import type { Foe, Question } from '../content/schema.ts';
 import type { DragonStage } from '../save/types.ts';
 import { NO_PERKS, type Perks } from './gear.ts';
@@ -98,7 +98,7 @@ export function cast(d: Duel, skill: Skill): { next: Duel; dealt: number } {
 export const HEAL = 40;
 export const heal = (d: Duel): Duel => ({ ...d, hp: Math.min(PLAYER_HP, d.hp + HEAL) });
 
-/** 銘文就是血條：每三字留一字，其餘依命中比例由左至右補回，全部補完才算校正 */
+/** 真名就是血條：每三字留一字，其餘依命中比例由左至右補回，全部補完才算復名 */
 export function inscriptionOf(text: string, foeHp: number, max: number): { char: string; known: boolean }[] {
   const chars = [...text], missing = chars.flatMap((_, i) => (i % 3 === 0 ? [] : [i]));
   const back = new Set(missing.slice(0, Math.floor((1 - foeHp / max) * missing.length)));

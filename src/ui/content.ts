@@ -96,5 +96,5 @@ export const places: PlaceMark[] = [
   ...kingdom.regions.flatMap((r) => r.stops),
 ];
 
-const NAMES: Record<string, string> = { thomas: '湯瑪', sylvie: '希爾薇', dragon: '幼龍', glenn: '葛蘭', bart: '巴特', finn: '芬恩', clerk: '店員' };
+const NAMES: Record<string, string> = { thomas: '湯瑪', sylvie: '希爾薇', dragon: '幼龍', glenn: '葛蘭', bart: '巴特', finn: '芬恩', clerk: '燭匠' };
 export const nameOf = (speaker: string): string => NAMES[speaker] ?? speaker;

@@ -59,7 +59,7 @@ describe('smoke：存檔', () => {
 
 describe('edge：結算', () => {
   const s = defaultSave('測試', 3, T0);
-  test('重複答對遞減；答錯收進正誤錄，答對後劃掉', () => {
+  test('重複答對遞減；答錯記進旅人手札，答對後劃掉', () => {
     const xp = [1, 2, 3, 4].reduce<{ s: SaveData; got: number[] }>((m) => { const r = apply(m.s, { type: 'answer', id: 'q', choice: 1 }, T0, content); return { s: r.save, got: [...m.got, r.gains.xp] }; }, { s, got: [] });
     expect(xp.got).toEqual([10, 5, 2, 2]);
     const miss = run(s, T0, { type: 'answer', id: 'q', choice: 0 }, { type: 'answer', id: 'q', choice: 0 });

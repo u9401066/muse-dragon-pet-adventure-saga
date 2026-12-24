@@ -254,7 +254,7 @@ export type Terrain = z.infer<typeof terrainSchema>;
 
 // ── 地區地圖與對手 ─────────────────────────────────────
 
-/** 失銘者種類；對應的學科見 src/engine/foe.ts（WORLD §7.2.1） */
+/** 失名者種類；對應的學科見 src/engine/foe.ts（WORLD §7.2.1） */
 export const foeKindSchema = z.enum(['stone', 'paper', 'sea', 'wild', 'relic']);
 
 export const foeFileSchema = z.object({
@@ -272,7 +272,7 @@ export const foeFileSchema = z.object({
       /** 身高（公尺），等身戰鬥依此縮放；lift 為離地高度 */
       height: z.number().positive(),
       lift: z.number().nonnegative(),
-      /** 牠身上的銘文，命中後逐字補回 */
+      /** 牠身上的真名，命中後逐字補回 */
       inscription: z.string().min(4).max(10),
       /** 每幾回合放一次大招（前一回合蓄力） */
       period: z.number().int().min(3),

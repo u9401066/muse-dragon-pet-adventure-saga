@@ -3,14 +3,14 @@
 分工（2026-12-24 主人指示）：**Codex 主力產圖；Claude 主力程式與文字；Muse 裝進 space。**
 故事背景見 `WORLD.md` §3、§4、§9，本檔只列要畫什麼、怎麼交。
 
-> **2026-12-25：新的分工單在 `docs/codex-tasks.md`，風格以 `docs/style.md`（中古世紀奇幻）為準。** 本檔保留圖檔規格與 A 組畫布比例；下方的紙鳶、門獅已停用。
+> **2026-12-25：新的分工單在 `docs/codex-tasks.md`，風格以 `docs/style.md`（中古世紀奇幻）為準。** 本檔保留圖檔規格與 A 組畫布比例；先前交件的紙鳶（`foes/paper-kite-*`）、門獅（`foes/gate-lion-*`）是東方造型，已停用，由羊皮飛龍與石像鬼接替。
 
 ## 開始前
 
 1. 每次開工先 `git fetch` 並讀最新的本檔（`main`），從「現在要做」由上往下做，做完一組就推一次。
 2. 風格參考：已驗收的 `assets/portraits/`、`assets/foes/`，以及身高基準 `assets/ref/sylvie-dragon-scale.webp`。
    `assets/ref/fog-generals-ref.jpg`、`kingdom-map-ref.jpg` 已停用，不要參考。
-3. 先做角色立繪、失銘者與章節插圖。地圖（`assets/maps/`）已有程式繪製的可用版本，要精修請見文末「地圖精修」。
+3. 先做角色立繪、失名者與章節插圖。地圖（`assets/maps/`）已有程式繪製的可用版本，要精修請見文末「地圖精修」。
 
 ## 交件規格
 
@@ -30,7 +30,7 @@
 
 | 狀態 | 項目 |
 |---|---|
-| ✅ 已驗收 | 希爾薇 5 表情、幼龍 4 表情、湯瑪 2 表情、石牛失銘／復原、門獅與紙鳶失銘、石磨鎮戰鬥背景、希爾薇與龍六階段身高設定稿、希爾薇拔劍待機（A 組第 1 張，合格，可以繼續畫其他張） |
+| ✅ 已驗收 | 希爾薇 5 表情、幼龍 4 表情、湯瑪 2 表情、石牛魔像失名／復名（門獅與紙鳶曾驗收，已停用）、石磨鎮戰鬥背景、希爾薇與龍六階段身高設定稿、希爾薇拔劍待機（A 組第 1 張，合格，可以繼續畫其他張） |
 | 🔨 **現在要做** | A 組第 2–7 張 → B 組 → 商品（`docs/shop.md`）→ C 組 |
 | 💬 等主人決定 | 學科屬性進化圖鑑（`agent/codex/art-lineages`）。目前維持火焰、星辰、守護三分支，先不要畫各屬性的正式圖 |
 
@@ -86,22 +86,22 @@
 
 | 檔名 | 內容 |
 |---|---|
-| `foes/stone-ox-charge.webp` | 石牛蓄力：低頭、前蹄刨地。其餘與 `stone-ox-blank` 相同 |
-| `foes/paper-kite-charge.webp` | 紙鳶蓄力：雙翼高舉，準備俯衝 |
-| `foes/gate-lion-charge.webp` | 門獅蓄力：前身壓低，準備撲擊 |
-| `foes/paper-kite-restored.webp` | 紙鳶完整版：同姿勢，紙面與花紋補齊 |
-| `foes/gate-lion-restored.webp` | 門獅完整版：同姿勢，石雕補齊，神情安靜 |
+| `foes/stone-ox-charge.webp` | 石牛魔像蓄力：低頭、前蹄刨地。其餘與 `stone-ox-blank` 相同 |
+| `foes/parchment-wyvern-charge.webp` | 羊皮飛龍蓄力：雙翼高舉，準備俯衝 |
+| `foes/gate-gargoyle-charge.webp` | 石像鬼蓄力：張開雙翼，前身壓低 |
+| `foes/parchment-wyvern-restored.webp` | 羊皮飛龍完整版：同姿勢，紙面與藤蔓邊飾補齊 |
+| `foes/gate-gargoyle-restored.webp` | 石像鬼完整版：同姿勢，石雕補齊，神情安靜 |
 
-身高（程式依此縮放）：石牛 1.6 公尺、門獅 1.9 公尺、紙鳶翼展 1.6 公尺。
+身高（程式依此縮放）：石牛魔像 1.6 公尺、石像鬼 1.9 公尺、羊皮飛龍翼展 1.6 公尺。
 
 ### C 組：地圖上的小人與房子
 
 | 檔名 | 內容 | 規格 |
 |---|---|---|
-| `map/player.webp` | 補頁人：約十歲、性別不明顯的孩子，黃褐外套、背包、抱著一本書 | 全身 3/4 正面，512×768 透明；縮到 64px 高仍看得清楚 |
+| `map/player.webp` | 補頁人：約十歲、性別不明顯的孩子，黃褐斗篷、行囊、抱著一本書 | 全身 3/4 正面，512×768 透明；縮到 64px 高仍看得清楚 |
 | `map/dragon.webp`、`map/thomas.webp`、`map/rose.webp`、`map/boy.webp` | 幼龍、湯瑪、蘿絲（三十多歲的磨坊女兒）、小布（八歲男孩） | 同上，五張比例與光源一致 |
 | `portraits/rose-neutral.webp`、`portraits/boy-neutral.webp` | 蘿絲、小布的對話立繪 | 立繪規格 |
-| `map/granary.webp`、`map/mill.webp`、`map/house.webp` | 糧倉、停轉的磨坊、民宅；正面略俯視，糧倉牆面留白（文字由程式寫上） | 透明，寬 1200／864／640px |
+| `map/granary.webp`、`map/mill.webp`、`map/house.webp` | 糧倉、停轉的磨坊、民宅（石砌底、木桁架、陡屋頂）；正面略俯視，糧倉牆面留白（文字由程式寫上） | 透明，寬 1200／864／640px |
 | `scenes/ch-g3-millstone-cover.webp` | P0 第 6 項插圖 | 插圖規格 |
 
 之後的龍成長階段（少年龍以上）與其他城鎮，等前三組驗收後再開。
@@ -114,10 +114,10 @@
 | 2 | `portraits/sylvie-{gentle,determined,surprised,sad}.webp` | 同一姿勢，只換表情與頭部角度 | 4 |
 | 3 | `portraits/dragon-{neutral,excited,sad,hungry}.webp` | 銀白幼龍半身，緋紅小披風，不作大頭 Q 版 | 4 |
 | 4 | `portraits/thomas-{neutral,moved}.webp` | 湯瑪：七十歲左右的守倉人，手指沾滿乾掉的墨，舊圍裙，提一桶墨 | 2 |
-| 5 | `foes/stone-ox-blank.webp`、`foes/stone-ox-restored.webp` | 拉磨的石牛：半身已成空白的紙、邊緣只剩墨線；復原後是安靜的石像 | 2 |
+| 5 | `foes/stone-ox-blank.webp`、`foes/stone-ox-restored.webp` | 拉磨的石牛魔像：半身已成空白的羊皮紙、邊緣只剩墨線；復名後是安靜的石像 | 2 |
 | 6 | `scenes/ch-g3-millstone-cover.webp` | 直式插圖：清晨，老人在巨大糧倉牆前描字，孩子、騎士與幼龍站在遠處 | 1 |
 
-石牛 prompt：
+石牛魔像 prompt：
 
 > a massive weathered stone ox statue that once turned a mill, half of its body fading into blank parchment with only thin ink outlines remaining, broken yoke, frightened rather than fierce, solemn, dust in dawn light
 
@@ -125,9 +125,9 @@
 
 | 檔名 | 內容 |
 |---|---|
-| `portraits/glenn-{neutral,weary,exposed}.webp` | 葛蘭：五十餘歲的司庫長，寬肩、深色厚外套、腰間一串舊鑰匙，端著一碗熱湯；和善而疲倦 |
-| `foes/straw-guard-{blank,restored}.webp` | 守著空倉的稻草衛士 |
-| `scenes/ch-g5-granary-cover.webp` | 山腹裡空無一物的巨大糧倉，只有一張書桌和一盞燈 |
+| `portraits/glenn-{neutral,weary,exposed}.webp` | 葛蘭：五十餘歲的司庫大人，寬肩、深色厚羊毛斗篷、腰間一串舊鑰匙，端著一碗熱湯；和善而疲倦 |
+| `foes/straw-guard-{blank,restored}.webp` | 守著空穀窖的稻草騎士 |
+| `scenes/ch-g5-granary-cover.webp` | 山腹裡空無一物的巨大穀窖，只有一張書桌和一盞燭燈 |
 
 ## P2：其餘四位塔主
 
@@ -136,10 +136,10 @@
 
 | 檔名開頭 | 人物 | 描述 |
 |---|---|---|
-| `portraits/cyrus` | 賽勒斯，書記長，七十餘歲，男 | `elderly royal scribe in layered dark scholar robes with silver trim, long white hair tied back, ink-stained fingertips, courteous and precise` |
-| `portraits/elaine` | 伊蓮，觀測長，四十餘歲，女 | `astronomer in midnight blue robes with faded constellation embroidery, brass sextant at her belt, wind-tangled dark hair, polite smile that does not reach her eyes` |
-| `portraits/maree` | 瑪芮，通譯官，五十餘歲，女 | `sea-born interpreter in a weathered navy greatcoat, holding an unlit brass signal lantern, sun-lined face, distant guarded gaze` |
-| `portraits/rhodes` | 羅德，將軍，六十餘歲，男 | `veteran border general in worn plain armor and a mended crimson cloak, folded old map in his hand, boots worn through, upright posture, exhausted eyes` |
+| `portraits/cyrus` | 賽勒斯，大書記，七十餘歲，男 | `elderly royal scribe in layered dark scholar robes with silver trim, long white hair tied back, ink-stained fingertips, courteous and precise` |
+| `portraits/elaine` | 伊蓮，星象師，四十餘歲，女 | `astronomer in midnight blue robes with faded constellation embroidery, brass astrolabe at her belt, wind-tangled dark hair, polite smile that does not reach her eyes` |
+| `portraits/maree` | 瑪芮，燈語者，五十餘歲，女 | `sea-born lantern-signaler in a weathered navy hooded wool cloak, holding an unlit iron signal lantern, sun-lined face, distant guarded gaze` |
+| `portraits/rhodes` | 羅德，東境元帥，六十餘歲，男 | `veteran marshal of the eastern march in worn plain medieval armor and a mended crimson cloak, folded old map in his hand, boots worn through, upright posture, exhausted eyes` |
 
 ## 地圖精修（選做，排在 P0 之後）
 

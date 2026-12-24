@@ -1,4 +1,4 @@
-/** 校銘戰（docs/battle.md）：上方血量與銘文，下方星星、計時、題目與技能 */
+/** 喚名戰（docs/battle.md）：上方血量與真名，下方星星、計時、題目與技能 */
 import { useEffect, useRef, useState } from 'react';
 import type { Foe, Question } from '../content/schema.ts';
 import { answer, canUse, cast, COST, draw, heal, inscriptionOf, intentOf, MAX_STARS, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Team } from '../engine/duel.ts';
@@ -14,9 +14,9 @@ const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '�
 
 export function BattlePanel({ foe, grade, time, world, team, tools, seen, friend, onEnd, onAnswer, onWin, onUse }: {
   foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>;
-  /** 已經復原、只是來練習的夥伴 */
+  /** 已經復名、只是來練習的夥伴 */
   friend: boolean; onEnd: (won: boolean) => void; onAnswer: (q: Question, choice: number) => Gains; onWin: () => Gains;
-  /** 行囊裡可用的校對籤與熱湯；onUse 用掉一個，成功才回傳 true */
+  /** 行囊裡可用的提示用品與熱湯；onUse 用掉一個，成功才回傳 true */
   tools: { hint: number; heal: number }; onUse: (kind: 'hint' | 'heal') => boolean;
 }) {
   const pool = useRef<Question[] | null>(null);
@@ -63,7 +63,7 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, friend
     const r = timeout(duel, foe);
     if (r.taken || r.blocked) scene.strike(r.taken, r.blocked, intent === 'heavy');
     setDuel(r.next);
-    setNote(intent === 'charge' ? '時間到了，牠還在蓄力。題目還在，慢慢想。' : '時間到，牠先動了。題目還在，慢慢想。');
+    setNote(intent === 'charge' ? '沙漏流盡了，牠還在蓄力。題目還在，慢慢想。' : '沙漏流盡，牠搶先動了。題目還在，慢慢想。');
     if (r.next.hp <= 0) setOver('lost');
   }, [late]);
   useEffect(() => { if (over === 'won') { gain(onWin()); const t = setTimeout(() => scene.restore(), 700); return () => clearTimeout(t); } return undefined; }, [over]);
@@ -85,9 +85,9 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, friend
     const r = cast(duel, skill);
     if (r.next === duel) return;
     setDuel(r.next);
-    if (skill === 'guard') { scene.guard(); setNote('護盾展開，可以擋下一次攻擊。'); }
-    else if (skill === 'breath') { scene.breath(r.dealt); setNote('幼龍吐出龍息！'); }
-    else { scene.combo(r.dealt); setNote('希爾薇與幼龍一起出手！'); }
+    if (skill === 'guard') { scene.guard(); setNote('希爾薇把盾立在你身前，能擋下一次攻擊。'); }
+    else if (skill === 'breath') { scene.breath(r.dealt); setNote('幼龍深吸一口氣，吐出龍息！'); }
+    else { scene.combo(r.dealt); setNote('長劍裹上龍焰，希爾薇與幼龍一起出手！'); }
     if (r.next.foeHp <= 0) setOver('won');
   };
   const strike = () => {
@@ -104,7 +104,7 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, friend
       <div className="bars">
         <div className="bar"><span>隊伍{duel.shield && <em>護盾</em>}</span><i role="meter" aria-label="隊伍體力" aria-valuenow={duel.hp} aria-valuemin={0} aria-valuemax={PLAYER_HP}><b style={{ width: `${(duel.hp / PLAYER_HP) * 100}%` }} /></i></div>
         <div className="bar foe"><span>{foe.name}</span>
-          <p className="words" role="img" aria-label={`銘文還差 ${text.filter((c) => !c.known).length} 個字`}>{text.map((c, i) => <b key={i} className={c.known ? 'known' : ''}>{c.known ? c.char : ''}</b>)}</p>
+          <p className="words" role="img" aria-label={`真名還差 ${text.filter((c) => !c.known).length} 個字`}>{text.map((c, i) => <b key={i} className={c.known ? 'known' : ''}>{c.known ? c.char : ''}</b>)}</p>
           <i><b style={{ width: `${(1 - duel.foeHp / foe.hp) * 100}%` }} /></i></div>
       </div>
       {!intro && !over && <p key={warning} className={intent === 'attack' || duel.acted ? 'warn' : 'warn hot'} role="status">{warning}</p>}
@@ -112,12 +112,12 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, friend
         {intro ? (
           <><h2>{foe.name}</h2><p>{known ? `${foe.friend}想陪你練習。輸贏都沒關係。` : foe.intro}</p>
             {team.hunger < 50 && <p className="note">幼龍餓著肚子，龍息會變弱。先餵牠會比較好。</p>}
-            <p className="soft">答對就能補回牠身上的字，也會得到星星。連對越多，星星越多，可以用來放技能。</p>
-            <button type="button" className="go" onClick={() => setIntro(false)}>開始校銘</button></>
+            <p className="soft">每答對一題，牠的真名就亮回幾個字，你也會得到星星。連續答對，星星更多，能用來施展技能。</p>
+            <button type="button" className="go" onClick={() => setIntro(false)}>開始喚名</button></>
         ) : over ? (
-          <><h2>{over === 'won' ? (known ? '練習完成' : '牠想起來了') : '先退回鎮上'}</h2>
+          <><h2>{over === 'won' ? (known ? '練習完成' : '牠想起自己的名字了') : '先回營火邊'}</h2>
             {over === 'won' && <p className="whole">「{foe.inscription}」</p>}
-            <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : '希爾薇扶住你。「休息一下，我們再來。」你什麼都沒有失去。'}</p>
+            <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : '希爾薇扶住你。「先歇一會兒，牠的名字還在那裡。」你什麼都沒有失去。'}</p>
             <p className="soft">作答 {duel.answered} 題，答對 {duel.correct} 題</p>
             <p className="got">經驗 +{got.xp}{got.berries > 0 && `　星莓 +${got.berries}`}{got.coins > 0 && `　金幣 +${got.coins}`}{got.level > 0 && `　升到 ${got.level} 級`}</p>
             <button type="button" className="go" onClick={() => onEnd(over === 'won')}>{over === 'won' ? '繼續' : '好'}</button></>

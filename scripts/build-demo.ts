@@ -25,7 +25,7 @@ const css = await text('.css');
 mkdirSync('dist', { recursive: true });
 writeFileSync('dist/demo.html', `<!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>幼龍養成冒險記：試玩版</title><meta name="claude:search" content="直拿手機試玩：大地圖走動、石磨鎮與無聲倉、閱讀殘卷、限時校銘戰、商店與裝備"><style>${css}</style></head>
+<title>幼龍養成冒險記：試玩版</title><meta name="claude:search" content="直拿手機試玩：大地圖走動、石磨鎮與無聲穀窖、閱讀殘卷、限時喚名戰、商店與裝備"><style>${css}</style></head>
 <body><div id="root"></div><script type="module">${js}</script></body></html>
 `);
 const server = await Bun.build({ entrypoints: ['src/host/server.ts'], target: 'node', outdir: 'dist', naming: 'server.js' });

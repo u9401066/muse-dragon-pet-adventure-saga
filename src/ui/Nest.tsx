@@ -1,4 +1,4 @@
-/** 龍巢：餵食、陪伴、成長條件、和復原的夥伴練習（SPEC §2.1、§2.2） */
+/** 龍巢：餵食、陪伴、成長條件、和復名的夥伴練習（SPEC §2.1、§2.2） */
 import { useState } from 'react';
 import type { Foe } from '../content/schema.ts';
 import { levelOf, nextStage, STAGE_NAME, xpAt } from '../engine/growth.ts';
@@ -16,9 +16,9 @@ export const dragonImage = (stage: DragonStage, expr = 'neutral'): string =>
 
 const CALM = ['牠把下巴擱在你的書上。', '牠追著一粒灰塵，撲了個空。', '牠聞了聞你的袖子，打了個噴嚏。', '牠蜷在希爾薇的披風邊，一隻眼睛還看著你。'];
 const mood = (n: DragonNeeds, asleep: boolean): [string, string] =>
-  asleep ? ['neutral', '牠睡著了，尾巴蓋住鼻子。'] : n.hunger < 30 ? ['hungry', '牠聞了聞你的口袋，又坐回去。'] : n.mood < 30 ? ['sad', '牠把頭埋在翅膀底下。'] : ['neutral', CALM[Math.floor(n.bond + n.hunger) % CALM.length]!];
+  asleep ? ['neutral', '牠睡著了，尾巴蓋住鼻子。'] : n.hunger < 30 ? ['hungry', '牠聞了聞你的行囊，又坐回去。'] : n.mood < 30 ? ['sad', '牠把頭埋在翅膀底下。'] : ['neutral', CALM[Math.floor(n.bond + n.hunger) % CALM.length]!];
 const NO: Partial<Record<Refusal, string>> = { full: '牠搖搖頭，把星莓推回你手裡。', sleeping: '牠睡得正熟，先別吵牠。', tired: '牠打了個大呵欠，玩不動了。', 'not-tired': '牠睜大眼睛，一點都不睏。' };
-const STATE: Record<BookState, string> = { saved: '進度已保存', saving: '正在保存…', failed: '還沒存好，會自動再試', conflict: '別的裝置有新進度' };
+const STATE: Record<BookState, string> = { saved: '進度已寫進書裡', saving: '墨水未乾，正在保存…', failed: '還沒存好，會自動再試', conflict: '別的裝置有新進度' };
 
 function Bar({ label, value, max = 100, text, warn = false }: { label: string; value: number; max?: number; text?: string; warn?: boolean }) {
   return <div className="need"><span>{label}</span><i role="meter" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={max}><b className={warn && value < 30 ? 'low' : ''} style={{ width: `${Math.min(100, (value / max) * 100)}%` }} /></i><span>{text ?? Math.round(value)}</span></div>;
@@ -50,11 +50,11 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onClose 
         </div>
         <div className="row">
           <button type="button" className="quiet" onClick={() => care('pet', dragon.sleeping ? '牠在夢裡動了動翅膀。' : '牠閉上眼睛，尾巴輕輕拍著地。')}>摸摸牠</button>
-          <button type="button" className="quiet" onClick={() => care('play', '牠撲向你丟出去的紙團，滾了兩圈。')}>陪牠玩</button>
+          <button type="button" className="quiet" onClick={() => care('play', '牠撲向你丟出去的羊毛球，滾了兩圈。')}>陪牠玩</button>
           {dragon.sleeping ? <button type="button" className="quiet" onClick={() => care('wake', '牠揉揉眼睛，慢吞吞地站起來。')}>叫醒牠</button>
             : <button type="button" className="quiet" onClick={() => care('sleep', '牠轉了三圈，蜷成一團睡著了。')}>讓牠睡</button>}
         </div>
-        {food < 1 && <p className="soft">星莓吃完了。替失銘者校銘、測繪新地方，都能找到星莓，雜貨店也買得到。</p>}
+        {food < 1 && <p className="soft">星莓吃完了。替失名者喚名、測繪新地方，都能找到星莓，燭火商鋪也買得到。</p>}
         {next && <div className="grow"><h3>{next.ready ? `牠準備好長成${STAGE_NAME[next.stage]}了` : `長成${STAGE_NAME[next.stage]}需要`}</h3>
           <ul>{next.needs.map((r) => <li key={r.label} className={r.ok ? 'ok' : ''}><span>{r.label}</span><b>{r.have} / {r.want}</b></li>)}</ul>
           {next.ready && <button type="button" className="go" onClick={onEvolve}>陪牠長大</button>}</div>}
