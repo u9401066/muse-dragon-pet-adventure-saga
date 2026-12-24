@@ -25,6 +25,24 @@ import grainMeasure_restored from '../../assets/foes/grain-measure-restored.webp
 import loosePage_blank from '../../assets/foes/loose-page-blank.webp';
 import loosePage_charge from '../../assets/foes/loose-page-charge.webp';
 import loosePage_restored from '../../assets/foes/loose-page-restored.webp';
+import fogBell_blank from '../../assets/foes/fog-bell-blank.webp';
+import fogBell_charge from '../../assets/foes/fog-bell-charge.webp';
+import fogBell_restored from '../../assets/foes/fog-bell-restored.webp';
+import chestMimic_blank from '../../assets/foes/chest-mimic-blank.webp';
+import chestMimic_charge from '../../assets/foes/chest-mimic-charge.webp';
+import chestMimic_restored from '../../assets/foes/chest-mimic-restored.webp';
+import oldTreant_blank from '../../assets/foes/old-treant-blank.webp';
+import oldTreant_charge from '../../assets/foes/old-treant-charge.webp';
+import oldTreant_restored from '../../assets/foes/old-treant-restored.webp';
+import prowSiren_blank from '../../assets/foes/prow-siren-blank.webp';
+import prowSiren_charge from '../../assets/foes/prow-siren-charge.webp';
+import prowSiren_restored from '../../assets/foes/prow-siren-restored.webp';
+import hollowArmor_blank from '../../assets/foes/hollow-armor-blank.webp';
+import hollowArmor_charge from '../../assets/foes/hollow-armor-charge.webp';
+import hollowArmor_restored from '../../assets/foes/hollow-armor-restored.webp';
+import inkWraith_blank from '../../assets/foes/ink-wraith-blank.webp';
+import inkWraith_charge from '../../assets/foes/ink-wraith-charge.webp';
+import inkWraith_restored from '../../assets/foes/ink-wraith-restored.webp';
 import millBlade from '../../assets/items/item-mill-blade.webp';
 import ridgeSword from '../../assets/items/item-ridge-sword.webp';
 import doorShield from '../../assets/items/item-door-shield.webp';
@@ -59,13 +77,19 @@ export const ACTOR_ART: Record<string, { perMeter: number; foot: readonly [numbe
 export const dragonActor = (stage: DragonStage): 'dragon' | 'juvenile' => (stage === 'egg' || stage === 'hatchling' ? 'dragon' : 'juvenile');
 
 /** 對手姿勢：blank 失名、charge 蓄力、restored 復原 */
-export const FOES: Record<string, { blank: string; charge?: string; restored?: string }> = {
+export const FOES: Record<string, { blank: string; charge: string; restored: string }> = {
   'stone-ox': { blank: stoneOx_blank, charge: stoneOx_charge, restored: stoneOx_restored },
   'parchment-wyvern': { blank: parchmentWyvern_blank, charge: parchmentWyvern_charge, restored: parchmentWyvern_restored },
   'gate-gargoyle': { blank: gateGargoyle_blank, charge: gateGargoyle_charge, restored: gateGargoyle_restored },
   'straw-guard': { blank: strawGuard_blank, charge: strawGuard_charge, restored: strawGuard_restored },
   'grain-measure': { blank: grainMeasure_blank, charge: grainMeasure_charge, restored: grainMeasure_restored },
   'loose-page': { blank: loosePage_blank, charge: loosePage_charge, restored: loosePage_restored },
+  'fog-bell': { blank: fogBell_blank, charge: fogBell_charge, restored: fogBell_restored },
+  'chest-mimic': { blank: chestMimic_blank, charge: chestMimic_charge, restored: chestMimic_restored },
+  'old-treant': { blank: oldTreant_blank, charge: oldTreant_charge, restored: oldTreant_restored },
+  'prow-siren': { blank: prowSiren_blank, charge: prowSiren_charge, restored: prowSiren_restored },
+  'hollow-armor': { blank: hollowArmor_blank, charge: hollowArmor_charge, restored: hollowArmor_restored },
+  'ink-wraith': { blank: inkWraith_blank, charge: inkWraith_charge, restored: inkWraith_restored },
 };
 export const SCENES: Record<string, string> = { ...BACKDROP, millstone: BACKDROP['millstone-dawn']! };
 

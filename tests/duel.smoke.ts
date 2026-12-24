@@ -111,6 +111,15 @@ test('smoke：每件裝備都有對應的姿勢，對手有蓄力和復名圖', 
       }
     }
   }
+  // 兩批已交件的對手均有三態，墨線圖只作為載入失敗時的替代。
+  for (const id of [
+    'stone-ox', 'parchment-wyvern', 'gate-gargoyle', 'straw-guard', 'grain-measure', 'loose-page',
+    'fog-bell', 'chest-mimic', 'old-treant', 'prow-siren', 'hollow-armor', 'ink-wraith',
+  ]) {
+    for (const pose of ['blank', 'charge', 'restored'] as const) {
+      expect(FOES[id]?.[pose]).toEndWith('/' + id + '-' + pose + '.webp');
+    }
+  }
   for (const { id } of foeFileSchema.parse(json('src/content/foes.json')).foes) {
     // 正式圖還沒交件的對手，要有墨線圖頂替
     if (!FOES[id]) { expect(FOE_ART[id]?.blank && FOE_ART[id]?.restored).toBeTruthy(); continue; }
