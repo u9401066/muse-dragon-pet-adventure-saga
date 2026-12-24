@@ -306,3 +306,8 @@
 | `ref/npc-thomas.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 124032 | `2c40aed4a4c9251ea54953b490e85ca9305ece2847c1bf5a9990b1eb35ea81d3` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
 | `ref/npc-mira.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 113718 | `69bb67b22288da193a37a0bcc88bad1a7eb11b19823474b9c401d4a2688bfa5c` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
 | `ref/npc-rose.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 133610 | `53c055f6aa9ae61871e93f81b357f0ee52b70f873c23e028eef96ea5f3dbbdec` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
+| `scenes/ch-g5-silent-granary--c01.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 198080 | `7d855a411492027ea34299510151adbf9824522dfcb3c193c697ab87bb87a9f6` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
+| `scenes/ch-g5-silent-granary--t02.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 191808 | `9af74624a4e2ce693c80775a8d778cdc6e1ac0e1460950d7054f496c465d9130` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
+| `scenes/ch-g5-silent-granary--p02.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 199970 | `1bc42b8c5cbb132fbef0cd94b4b6bc0fc21e8021136ce5b753ff355556fa2408` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
+| `scenes/ch-g5-silent-granary--t04a.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 213986 | `22e5d7e73f70a3e5b93e658033eaf7c67c9cd65ed96d361fe38e558176564bcb` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
+| `scenes/ch-g5-silent-granary--t04b.webp` | 第四十一頁・並肩守火 | 1080x720 WebP | 207268 | `cf7d4da6dbe222a15949a35b4d8098329aa1ca18a7a74ff749683f54272e895d` | ImageGen 依巴特、葛蘭與希爾薇設定繪製，確認門內空倉、ImageMagick 轉檔 |
