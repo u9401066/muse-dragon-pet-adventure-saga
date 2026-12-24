@@ -43,3 +43,18 @@
 | `battle/actors/dragon-idle.webp` | 幼龍等身站姿（暫用） | 1200×1024 WebP，透明背景 | 81724 | `0001aba40a7e901ecd50ab0664d9c1c70d6a83d3f32eda2f87260cf1a0115b36` | 由 `ref/sylvie-dragon-scale.webp` 裁切去背，等 Codex A 組交件後替換 |
 | `battle/actors/sylvie-idle.webp` | 希爾薇拔劍待機 | 1200×1024 WebP，透明背景 | 143306 | `7968e46c604b75be653298de55cb29d24edd848942fa75b77b4725420ecf93d9` | Codex 產圖，腳底中心 (480, 992) |
 | `battle/actors/juvenile-idle.webp` | 少年龍等身站姿（暫用） | 1200×1024 WebP，透明背景 | 110998 | `246c750e34993924e1ef71b3f45a37fcb46f30106fa7646d5460afc82d9c61c1` | 由 `ref/sylvie-dragon-scale.webp` 裁切去背；1 公尺＝560 px，腳底中心 (480, 992) |
+| `items/item-mill-loaf.webp` | 石磨麥包 | 512×512 WebP，透明背景 | 36048 | `9ac4697e2680662bc0942310fc5e7a8148df5d9211e996d06c0beb97f71b07dd` | ImageGen、ImageMagick，以星莓為參考，石磨麥包單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-ridge-pear.webp` | 山泉梨 | 512×512 WebP，透明背景 | 28470 | `a3c39c107fb9f99157fb474420ca50faeb72915c95ea361b2e6482fd44cf8964` | ImageGen、ImageMagick，以星莓為參考，山泉梨單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-harbor-fish.webp` | 鹽烤銀魚 | 512×512 WebP，透明背景 | 28782 | `d130e4d2a434fa7f983bbdb0789ed9a78fbdb3b4560258d872f0227eea58c885` | ImageGen、ImageMagick，以星莓為參考，鹽烤銀魚單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-grove-honey.webp` | 林間巢蜜 | 512×512 WebP，透明背景 | 38736 | `f1ab7cafb9a6b59b6e4dba2532a808ff86bb2147d5b50a16e784c231b9783276` | ImageGen、ImageMagick，以星莓為參考，林間巢蜜單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-star-tart.webp` | 星莓小塔 | 512×512 WebP，透明背景 | 34680 | `e97e4b7ab9ac7429f0c53b01322114822e47b6d25410d505fc47b9c07fbb8fd4` | ImageGen、ImageMagick，以星莓為參考，星莓小塔單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-wheat-nest.webp` | 麥穗軟窩 | 512×512 WebP，透明背景 | 38336 | `00619acadf9085252b6fcf5af332ced967ee5324a923635e52cca0ecf2bde927` | ImageGen、ImageMagick，以星莓為參考，麥穗軟窩單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-mill-wheel.webp` | 掌心水車 | 512×512 WebP，透明背景 | 40906 | `b942357e247d714396eab319291317287f87882b445b08a3b1355487eb25cc4b` | ImageGen、ImageMagick，以星莓為參考，掌心水車單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-tower-lamp.webp` | 長明提燈 | 512×512 WebP，透明背景 | 31408 | `e3d01f49a829602b3264620a2ffe78cb673c07a08d28ce8b32bf004806d838e1` | ImageGen、ImageMagick，以星莓為參考，長明提燈單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-ridge-pine.webp` | 銀脊小松 | 512×512 WebP，透明背景 | 28856 | `37522675278bd604ab72f1adf3bc75728b55e464561720dc3ce19b9959563b60` | ImageGen、ImageMagick，以星莓為參考，銀脊小松單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-wind-chime.webp` | 聽風鈴 | 512×512 WebP，透明背景 | 24172 | `efb2c618f16ee1b83ca059a86dcee8509c0a64c98d1e4f99b8b394fa7a26a924` | ImageGen、ImageMagick，以星莓為參考，聽風鈴單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-red-sail.webp` | 歸港紅帆 | 512×512 WebP，透明背景 | 39608 | `c772b47f1057c98329daeabb16730307b088577ceddf28fa4acb3a87038ee8fa` | ImageGen、ImageMagick，以星莓為參考，歸港紅帆單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-blue-quill.webp` | 藍羽墨筆 | 512×512 WebP，透明背景 | 29448 | `c56cc6fe07e6a4baa6c0f8e8a303207b8de0eb2be992546515861981b402882b` | ImageGen、ImageMagick，以星莓為參考，藍羽墨筆單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-old-compass.webp` | 舊黃銅羅盤 | 512×512 WebP，透明背景 | 36110 | `c9489731b0ca4a75c2c527f0d0017dd41b48e2c0fea9a78997a2850d6d74445f` | ImageGen、ImageMagick，以星莓為參考，舊黃銅羅盤單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-road-map.webp` | 驛路手圖 | 512×512 WebP，透明背景 | 31892 | `7122e15ac09eaff78ae1e861e52ccc7ec33bc2fdaad4f4d31cf2f3846d88f2a1` | ImageGen、ImageMagick，以星莓為參考，驛路手圖單件圖示、深色細輪廓、左上高光、金色細節 |
+| `items/item-lookout-glass.webp` | 望海鏡 | 512×512 WebP，透明背景 | 28328 | `653871d247966b19833c478d32059a4dddd39b5852ed940e8defca600df2df18` | ImageGen、ImageMagick，以星莓為參考，望海鏡單件圖示、深色細輪廓、左上高光、金色細節 |

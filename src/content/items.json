@@ -11,6 +11,146 @@
         "hunger": 35,
         "mood": 5
       }
+    },
+    {
+      "id": "mill-loaf",
+      "name": "石磨麥包",
+      "kind": "food",
+      "price": 6,
+      "text": "石磨鎮的麵包師傅會在麵糰上壓一枝麥穗。烤好了，麥穗也變成金色。",
+      "art": "items/item-mill-loaf.webp",
+      "effect": {
+        "hunger": 30,
+        "mood": 2
+      }
+    },
+    {
+      "id": "ridge-pear",
+      "name": "山泉梨",
+      "kind": "food",
+      "price": 10,
+      "text": "銀脊山腳有口泉水。摘梨的人把梨泡在泉裡，帶下山時還是涼的。",
+      "art": "items/item-ridge-pear.webp",
+      "effect": {
+        "hunger": 24,
+        "mood": 10
+      }
+    },
+    {
+      "id": "harbor-fish",
+      "name": "鹽烤銀魚",
+      "kind": "food",
+      "price": 14,
+      "text": "三燈港的漁船一靠岸，芬恩就把第一串魚留給等在碼頭的小龍。",
+      "art": "items/item-harbor-fish.webp",
+      "effect": {
+        "hunger": 48,
+        "mood": 4
+      }
+    },
+    {
+      "id": "grove-honey",
+      "name": "林間巢蜜",
+      "kind": "food",
+      "price": 18,
+      "text": "低語林的養蜂人只取半片蜂巢，另一半留給蜜蜂過冬。",
+      "art": "items/item-grove-honey.webp",
+      "effect": {
+        "hunger": 16,
+        "mood": 18
+      }
+    },
+    {
+      "id": "star-tart",
+      "name": "星莓小塔",
+      "kind": "food",
+      "price": 24,
+      "text": "長明城的孩子會把塔上的星星留到最後一口，吃之前先許個願。",
+      "art": "items/item-star-tart.webp",
+      "effect": {
+        "hunger": 28,
+        "mood": 22
+      }
+    },
+    {
+      "id": "wheat-nest",
+      "name": "麥穗軟窩",
+      "kind": "decor",
+      "price": 60,
+      "text": "石磨鎮收過麥子，家家戶戶都挑出最軟的麥稈，編成一圈小窩。",
+      "art": "items/item-wheat-nest.webp"
+    },
+    {
+      "id": "mill-wheel",
+      "name": "掌心水車",
+      "kind": "decor",
+      "price": 100,
+      "text": "石磨鎮的木匠把磨坊縮小了。往上頭倒一小杯水，輪子就轉了。",
+      "art": "items/item-mill-wheel.webp"
+    },
+    {
+      "id": "tower-lamp",
+      "name": "長明提燈",
+      "kind": "decor",
+      "price": 140,
+      "text": "長明塔換下的舊燈罩，洗去煙灰，剛好能裝下一盞床頭燈。",
+      "art": "items/item-tower-lamp.webp"
+    },
+    {
+      "id": "ridge-pine",
+      "name": "銀脊小松",
+      "kind": "decor",
+      "price": 80,
+      "text": "銀脊山的松果落進空花盆。過了一年，盆裡長出一座小山。",
+      "art": "items/item-ridge-pine.webp"
+    },
+    {
+      "id": "wind-chime",
+      "name": "聽風鈴",
+      "kind": "decor",
+      "price": 180,
+      "text": "風鈴測站的人用藍玻璃做鈴。幼龍一搖尾巴，龍巢裡就有了風聲。",
+      "art": "items/item-wind-chime.webp"
+    },
+    {
+      "id": "red-sail",
+      "name": "歸港紅帆",
+      "kind": "decor",
+      "price": 280,
+      "text": "三燈港的船長把舊帆裁成小片，每次出海前，都送孩子一艘小船。",
+      "art": "items/item-red-sail.webp"
+    },
+    {
+      "id": "blue-quill",
+      "name": "藍羽墨筆",
+      "kind": "tool",
+      "price": 30,
+      "text": "長明城的書記把羽毛尖削成兩半，墨水就能順著中間的細縫流下來。",
+      "art": "items/item-blue-quill.webp"
+    },
+    {
+      "id": "old-compass",
+      "name": "舊黃銅羅盤",
+      "kind": "tool",
+      "price": 80,
+      "text": "芬恩的羅盤背面有一圈小刻痕。每平安回港一次，他就添上一道。",
+      "art": "items/item-old-compass.webp"
+    },
+    {
+      "id": "road-map",
+      "name": "驛路手圖",
+      "kind": "tool",
+      "price": 50,
+      "text": "岔路驛的旅人輪流在圖上添路。紅帶子打結的地方，就是上回停下來的地方。",
+      "art": "items/item-road-map.webp"
+    },
+    {
+      "id": "lookout-glass",
+      "name": "望海鏡",
+      "kind": "tool",
+      "price": 120,
+      "text": "三燈港的孩子用它數遠方的帆。看到紅帆時，就跑去叫人開飯。",
+      "art": "items/item-lookout-glass.webp"
     }
   ]
 }
