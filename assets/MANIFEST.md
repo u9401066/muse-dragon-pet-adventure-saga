@@ -291,3 +291,4 @@
 | `battle/tower-scales.webp` | 衡塔對證・演出試稿 | 1600x900 WebP | 286858 | `f9ca04f6a1a0e954f9cb8dc2f94324efac84cb452ee92381c3afc56dd0c4fa5f` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
 | `battle/masters/glenn-stand.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 110996 | `5ea902ea6dca5409b93387b5c818bd489ea7bc2e030166d7561647821aad9a27` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
 | `battle/masters/glenn-yield.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 108926 | `169087d0e4b8063e085e5f2d110df611e638e51e9a90e290528a71a62569ee80` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
+| `scenes/ch-g3-millstone-wall--n10.webp` | 石牛復名・山林與藍鵲 | 1080x720 WebP | 217488 | `890677d8a9219391ed9a4c035a10f30d4ec42a3898804a7231d08bffb2686acc` | ImageGen 原創、ImageMagick 轉檔，參照石牛設定，生態查證見 ART-DIRECTION.md |
