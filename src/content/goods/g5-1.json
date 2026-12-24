@@ -3,6 +3,7 @@
     {
       "plan": "g5-1-01",
       "id": "snow-rim-helm",
+      "art": "items/item-snow-rim-helm.webp",
       "name": "羊皮沿盔",
       "kind": "gear",
       "slot": "helm",
@@ -13,6 +14,7 @@
     {
       "plan": "g5-1-02",
       "id": "carter-belt",
+      "art": "items/item-carter-belt.webp",
       "name": "趕車人的腰帶",
       "kind": "gear",
       "slot": "belt",
@@ -23,6 +25,7 @@
     {
       "plan": "g5-1-03",
       "id": "snow-road-bell",
+      "art": "items/item-snow-road-bell.webp",
       "name": "雪道鈴",
       "kind": "gear",
       "slot": "bell",
@@ -33,6 +36,7 @@
     {
       "plan": "g5-1-04",
       "id": "threshing-hat",
+      "art": "items/item-threshing-hat.webp",
       "name": "曬麥草帽",
       "kind": "gear",
       "slot": "helm",
@@ -43,6 +47,7 @@
     {
       "plan": "g5-1-06",
       "id": "granary-watch-blade",
+      "art": "items/item-granary-watch-blade.webp",
       "name": "穀窖守衛劍",
       "kind": "gear",
       "slot": "weapon",
@@ -54,6 +59,7 @@
     {
       "plan": "g5-1-07",
       "id": "snowpass-mittens",
+      "art": "items/item-snowpass-mittens.webp",
       "name": "雪嶺補皮手套",
       "kind": "gear",
       "slot": "gloves",
@@ -65,6 +71,7 @@
     {
       "plan": "g5-1-08",
       "id": "granary-wheat-signet",
+      "art": "items/item-granary-wheat-signet.webp",
       "name": "穀窖麥穗戒",
       "kind": "gear",
       "slot": "ring",
@@ -76,6 +83,7 @@
     {
       "plan": "g5-1-10",
       "id": "watch-straw",
+      "art": "items/item-watch-straw.webp",
       "name": "站崗的稻草",
       "kind": "material",
       "price": null,
@@ -85,6 +93,7 @@
     {
       "plan": "g5-1-11",
       "id": "bushel-rim",
+      "art": "items/item-bushel-rim.webp",
       "name": "量麥斗的石沿",
       "kind": "material",
       "price": null,
@@ -94,6 +103,7 @@
     {
       "plan": "g5-1-12",
       "id": "gatebook-twine",
+      "art": "items/item-gatebook-twine.webp",
       "name": "簿子的舊麻繩",
       "kind": "material",
       "price": null,
@@ -103,6 +113,7 @@
     {
       "plan": "g5-1-13",
       "id": "carters-onion-cakes",
+      "art": "items/item-carters-onion-cakes.webp",
       "name": "車伕的洋蔥餅",
       "kind": "food",
       "price": 12,
@@ -112,6 +123,7 @@
     {
       "plan": "g5-1-14",
       "id": "bart-barley-broth",
+      "art": "items/item-bart-barley-broth.webp",
       "name": "巴特的麥粒湯",
       "kind": "food",
       "price": 18,
@@ -121,6 +133,7 @@
     {
       "plan": "g5-1-15",
       "id": "snowline-apples",
+      "art": "items/item-snowline-apples.webp",
       "name": "雪線蜜蘋果",
       "kind": "food",
       "price": 26,
@@ -130,6 +143,7 @@
     {
       "plan": "g5-1-16",
       "id": "straw-round",
+      "art": "items/item-straw-round.webp",
       "name": "綠線草墊",
       "kind": "decor",
       "price": 100,
@@ -138,6 +152,7 @@
     {
       "plan": "g5-1-17",
       "id": "hearth-bench",
+      "art": "items/item-hearth-bench.webp",
       "name": "爐邊短凳",
       "kind": "decor",
       "price": 160,
@@ -146,6 +161,7 @@
     {
       "plan": "g5-1-18",
       "id": "snowpost-lamp",
+      "art": "items/item-snowpost-lamp.webp",
       "name": "雪哨小燈",
       "kind": "decor",
       "price": 260,
@@ -154,6 +170,7 @@
     {
       "plan": "g5-1-19",
       "id": "pierced-ladle",
+      "art": "items/item-pierced-ladle.webp",
       "name": "穿孔的湯勺",
       "kind": "keepsake",
       "price": null,
@@ -163,6 +180,7 @@
     {
       "plan": "g5-1-20",
       "id": "one-ear-cup",
+      "art": "items/item-one-ear-cup.webp",
       "name": "獨耳木碗",
       "kind": "keepsake",
       "price": null,
@@ -172,6 +190,7 @@
     {
       "plan": "g5-1-21",
       "id": "blue-axle-pin",
+      "art": "items/item-blue-axle-pin.webp",
       "name": "藍布車銷",
       "kind": "keepsake",
       "price": null,
@@ -181,6 +200,7 @@
     {
       "plan": "g5-1-22",
       "id": "pocket-grain-cart",
+      "art": "items/item-pocket-grain-cart.webp",
       "name": "掌心糧車",
       "kind": "keepsake",
       "price": null,
@@ -190,6 +210,7 @@
     {
       "plan": "g5-1-23",
       "id": "headwater-pebble",
+      "art": "items/item-headwater-pebble.webp",
       "name": "冰時獸彩石",
       "kind": "keepsake",
       "price": null,
@@ -199,6 +220,7 @@
     {
       "plan": "g5-1-24",
       "id": "upland-trout",
+      "art": "items/item-upland-trout.webp",
       "name": "木刻的鮭",
       "kind": "keepsake",
       "price": null,
@@ -208,6 +230,7 @@
     {
       "plan": "g5-1-25",
       "id": "tally-charcoal",
+      "art": "items/item-tally-charcoal.webp",
       "name": "纏布的木炭",
       "kind": "keepsake",
       "price": null,
@@ -217,6 +240,7 @@
     {
       "plan": "g5-1-26",
       "id": "worn-thimble",
+      "art": "items/item-worn-thimble.webp",
       "name": "穿了洞的頂針",
       "kind": "keepsake",
       "price": null,
