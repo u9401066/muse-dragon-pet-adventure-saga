@@ -292,3 +292,7 @@
 | `battle/masters/glenn-stand.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 110996 | `5ea902ea6dca5409b93387b5c818bd489ea7bc2e030166d7561647821aad9a27` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
 | `battle/masters/glenn-yield.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 108926 | `169087d0e4b8063e085e5f2d110df611e638e51e9a90e290528a71a62569ee80` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
 | `scenes/ch-g3-millstone-wall--n10.webp` | 石牛復名・山林與藍鵲 | 1080x720 WebP | 217488 | `890677d8a9219391ed9a4c035a10f30d4ec42a3898804a7231d08bffb2686acc` | ImageGen 原創、ImageMagick 轉檔，參照石牛設定，生態查證見 ART-DIRECTION.md |
+| `ref/npc-ruben.webp` | 雷痕崖人物設定圖 · 魯本 | 1600×1000 WebP，羊皮紙色底 | 168328 | `cfea12f34a964714be556651a9da21c63633993549d8084ef0a729ca14e09e22` | ImageGen、ImageMagick 與專案共用設定圖版面，60 歲，1.72 公尺，寬鼻與花白鬍鬚，灰外套、牽手石和破洞手套，以希爾薇 1.60 公尺剪影對照 |
+| `ref/npc-ike.webp` | 雷痕崖人物設定圖 · 艾克 | 1600×1000 WebP，羊皮紙色底 | 161236 | `b1c1fbc634f2d0b13cf36f16e1f4491afd260c57854e6e5a8680da3688ed2370` | ImageGen、ImageMagick 與專案共用設定圖版面，55 歲，1.70 公尺，寬鼻、刮淨鬍鬚，褐外套、低帽簷與留有茶印的半張紙條，以希爾薇 1.60 公尺剪影對照 |
+| `ref/npc-cairn-man.webp` | 雷痕崖人物設定圖 · 阿石（洛伊） | 1600×1000 WebP，羊皮紙色底 | 152820 | `f55b523baaa2dd1e0f51caa05491699730c78d4444a22b8db6e37632452b2e7d` | ImageGen、ImageMagick 與專案共用設定圖版面，35 歲，1.73 公尺，栗色長髮、薄灰衫、扁石與三結羊毛鞋墊，以希爾薇 1.60 公尺剪影對照 |
+| `ref/npc-salt-peddler.webp` | 雷痕崖人物設定圖 · 鹽販 | 1600×1000 WebP，羊皮紙色底 | 161882 | `733f630b4754abcb649b7afcf7ae6dae8b9e310ddfc36a1685bbfac09d097fd4` | ImageGen、ImageMagick 與專案共用設定圖版面，50 歲，1.70 公尺，紅臉、兩撮鬍子、寬邊帽、鹽漬外套、蠟布推車與驢子，以希爾薇 1.60 公尺剪影對照 |
