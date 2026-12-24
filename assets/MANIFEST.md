@@ -314,3 +314,8 @@
 | `scenes/ch-g5-silent-granary--p02.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 199970 | `1bc42b8c5cbb132fbef0cd94b4b6bc0fc21e8021136ce5b753ff355556fa2408` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
 | `scenes/ch-g5-silent-granary--t04a.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 213986 | `22e5d7e73f70a3e5b93e658033eaf7c67c9cd65ed96d361fe38e558176564bcb` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
 | `scenes/ch-g5-silent-granary--t04b.webp` | 第四十一頁・並肩守火 | 1080x720 WebP | 207268 | `cf7d4da6dbe222a15949a35b4d8098329aa1ca18a7a74ff749683f54272e895d` | ImageGen 依巴特、葛蘭與希爾薇設定繪製，確認門內空倉、ImageMagick 轉檔 |
+| `ref/npc-shepherd.webp` | 葛妲人物設定圖 | 1600×1000 WebP | 160348 | `59c59a46372d9c201d35dd3d4b1bc0bc77e9738c6c70b28142da17725fca85a7` | ImageGen、ImageMagick、SVG，1.60 公尺，歪帽、三結收邊與十六道刻痕的彎頭牧杖，附希爾薇等比例剪影與色票 |
+| `ref/npc-nisha.webp` | 妮莎人物設定圖 | 1600×1000 WebP | 157220 | `c4cead506eead186579f8859dd3295a213f0c0886f26cd85650697f0fd7c8401` | ImageGen、ImageMagick、SVG，1.35 公尺，承襲祖母的瞇眼笑，羊毛背心與綁髮的紅毛線，附希爾薇等比例剪影與色票 |
+| `ref/npc-cian.webp` | 席恩人物設定圖 | 1600×1000 WebP | 130368 | `d4f7ab091b878f1d1a26ced534b9fc1cbec01772aaf3e314c9613cbd9f20c467` | ImageGen、ImageMagick、SVG，1.79 公尺，亞麻色束髮、沾泥深藍長袍、厚簿子與舊紙條，附希爾薇等比例剪影與色票 |
+| `ref/npc-cian-boy.webp` | 少年席恩人物設定圖 | 1600×1000 WebP | 134798 | `3ba821d8efc96acbb18dd47297aeee52fbb12b538137f41f90bc04d0e6b54d31` | ImageGen、ImageMagick、SVG，1.58 公尺，十四歲短髮，袖口捲三摺，攜銅鈴舌布袋與結霜手套，附希爾薇等比例剪影與色票 |
+| `ref/npc-elaine.webp` | 伊蓮人物設定圖 | 1600×1000 WebP | 161570 | `3d27b679b1d26112a4b28143f8db8c4ad2194987f9554599c50d38ee0824487a` | ImageGen、ImageMagick、SVG，1.72 公尺，深色亂髮、褪色星圖刺繡長袍與黃銅星盤，附希爾薇等比例剪影與色票 |
