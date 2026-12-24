@@ -291,6 +291,14 @@ ARCHITECTURE「遊戲架構 DB」），主人與訪客皆然，同步以 DB
 - **資料模型擴充**：SaveData 增 `player.role: 'owner'|'child'|'guest'`、`player.familyId?`、`dragon.decorations: string[]`、`nestVisibility`、`sparks: number`、`sylvieUnlock`（如上）；舊存檔遷移補預設（role 依既有判定、sylvieUnlock 由現有進度推導，主人預設 family 路線 progress）。
 - **Action 擴充**：`visitNest(targetPlayerId, action)`、`getNestShowcase(playerId)`（依公開程度過濾）、`createChildProfile` / `bindFamilyDevice(code)` / `revokeFamilyDevice(deviceId)`（主人限定）、`getChildReport(childId)`（主人限定）、`getSylvieUnlockProgress()`。權限與封頂皆伺服器端驗證；edge test 涵蓋：訪客呼叫家庭 action 回 403、拜訪重送冪等、解鎖門檻臨界（knightXp 299/300）、小孩檔案讀主人報告回 403。
 
+### 2.20 世界觀與年級區域（2026-12-24 定案，設定檔 WORLD.md）
+
+- 世界觀/角色/霧將/NPC/文本/任務模板以 `WORLD.md` 為單一真相來源；content 資料檔（`src/content/`）欄位比照 WORLD.md §7 任務模板，台詞不寫死程式碼。
+- 年級區域進程：練習場（1 年級）→ 新手村（2）→ 第一關（3）→ 第二關（4）→ 第三關（5）→ 知識之塔（6），依序解鎖；解鎖判定 = 前區主線/燈塔條件 OR 小孩檔案年級 ≥ 區域年級（跳級開放）。未建設區域霧牆封鎖、顯示建設中台詞，不可進入。
+- 題目池依區域年級切換（`data/questions/<subject>-grade<N>.json`），難度 1–3 自動微調；3、5 年級題庫優先（現有玩家），難度 2–3 為主。
+- 五大霧將 Boss：國語/數學/英語/自然/社會各一，綜合題組 5–10 題、多階段、勝利點亮燈塔；霧將台詞（開場/受擊/慌張/敗北/閒聊各 ≥3 句）存 content 資料檔。
+- 文本呈現：繁中、注音開關依小孩檔案（1–2 預設開、3–4 可選、5–6 預設關）；對話一句 ≤30 字、一次 ≤3 句（WORLD.md §6）。
+
 ## 3. 資料模型
 
 存檔單一物件（主人與訪客皆存 host 端 DB，拆表見 ARCHITECTURE「遊戲架構 DB」；API 組裝回傳，共用 schema）：
@@ -408,4 +416,3 @@ syncWorkXp(): { xpGained: number; sources: string[] }        // 每2小時讀各
 - Tick：原 daemon 每 1800 秒；TS 版改排程 action `tickDragon` 每 30 分鐘，結算時間差衰減 → 抽行為 → 決定漫遊換房（§2.3，原型無此項，新增）→ 寫 log（DB 表 `dragon_log`，取代 pet.log）。
 - CLI 對應：`status/feed/play/name` → §5 action；`state.json` 既有狀態（小龍、幼龍、需求值、bond）遷移為初始存檔，不重置。
 - 未來 CPU 小模型反射台詞：介面預留 `reflexLine(behavior, needs): Promise<string>`，預設回台詞池，換模型不動行為引擎。
-
