@@ -104,6 +104,9 @@ import look8 from '../../assets/battle/looks/flame-idle.webp';
 import look9 from '../../assets/battle/looks/frost-breath.webp';
 import look10 from '../../assets/battle/looks/frost-hurt.webp';
 import look11 from '../../assets/battle/looks/frost-idle.webp';
+import look12 from '../../assets/battle/looks/rock-breath.webp';
+import look13 from '../../assets/battle/looks/rock-hurt.webp';
+import look14 from '../../assets/battle/looks/rock-idle.webp';
 export const ITEM: Readonly<Record<string, string>> = {
   'blue-quill': item0,
   'calf-stone-shoe': item1,
@@ -218,4 +221,7 @@ export const LOOK: Readonly<Record<string, string>> = {
   'frost-breath': look9,
   'frost-hurt': look10,
   'frost-idle': look11,
+  'rock-breath': look12,
+  'rock-hurt': look13,
+  'rock-idle': look14,
 };
