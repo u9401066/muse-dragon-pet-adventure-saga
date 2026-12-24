@@ -193,3 +193,5 @@
 | `map/in-sacks.webp` | 麥袋與空麻袋 | 324×236 WebP，透明背景 | 28124 | `a228d493b46ca8338ab0c7cd99944108da29ee0b23cc32e96e84568fb40068af` | ImageGen、ImageMagick，中古奇幻室內立牌，兩個草繩結與折好的空麻袋，布上織著雙紅條，正面略俯視、左上光、無地面陰影 |
 | `map/in-door.webp` | 石拱木門 | 232×328 WebP，透明背景 | 29040 | `a00a487568f8ed60f829fbaae6733f496a51b8d8d171b1af7c702f99b85f1ced` | ImageGen、ImageMagick，中古奇幻室內立牌，圓拱石框、直木板、兩道鍛鐵鉸鏈與圓門環，正面略俯視、左上光、無地面陰影 |
 | `foes/net-crab-blank.webp` | 解不開結的補網蟹・失名 | 1024×720 WebP，透明背景 | 134496 | `8d2ec8c898895a23eb4b875146693b03e1081d824b866f806fa717d7827c29e4` | ImageGen、ImageMagick，三燈港補網蟹向左，青灰濕甲、鏽紅雙鉗，打死結的漁網纏住腳，背上卡著木梭與軟木浮子，右側甲殼與腳褪成羊皮紙墨線 |
+| `foes/net-crab-charge.webp` | 補網蟹・收緊漁網與復名 | 1024x720 WebP | 132060 | `cfe2353a84f7bf00ac504cacf3cc88cc745b7b326ce0ef4a902f8ce64dbae6cc` | ImageGen 依失名原稿繪製、ImageMagick 分切與轉檔，透明底 |
+| `foes/net-crab-restored.webp` | 補網蟹・收緊漁網與復名 | 1024x720 WebP | 131194 | `bfca547418a6a11cac7cd994eedcbeb72b0da891beb4b7aa4d32549c7f3505b2` | ImageGen 依失名原稿繪製、ImageMagick 分切與轉檔，透明底 |

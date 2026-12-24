@@ -25,6 +25,9 @@ import grainMeasure_restored from '../../assets/foes/grain-measure-restored.webp
 import loosePage_blank from '../../assets/foes/loose-page-blank.webp';
 import loosePage_charge from '../../assets/foes/loose-page-charge.webp';
 import loosePage_restored from '../../assets/foes/loose-page-restored.webp';
+import netCrab_blank from '../../assets/foes/net-crab-blank.webp';
+import netCrab_charge from '../../assets/foes/net-crab-charge.webp';
+import netCrab_restored from '../../assets/foes/net-crab-restored.webp';
 import fogBell_blank from '../../assets/foes/fog-bell-blank.webp';
 import fogBell_charge from '../../assets/foes/fog-bell-charge.webp';
 import fogBell_restored from '../../assets/foes/fog-bell-restored.webp';
@@ -84,6 +87,7 @@ export const FOES: Record<string, { blank: string; charge: string; restored: str
   'straw-guard': { blank: strawGuard_blank, charge: strawGuard_charge, restored: strawGuard_restored },
   'grain-measure': { blank: grainMeasure_blank, charge: grainMeasure_charge, restored: grainMeasure_restored },
   'loose-page': { blank: loosePage_blank, charge: loosePage_charge, restored: loosePage_restored },
+  'net-crab': { blank: netCrab_blank, charge: netCrab_charge, restored: netCrab_restored },
   'fog-bell': { blank: fogBell_blank, charge: fogBell_charge, restored: fogBell_restored },
   'chest-mimic': { blank: chestMimic_blank, charge: chestMimic_charge, restored: chestMimic_restored },
   'old-treant': { blank: oldTreant_blank, charge: oldTreant_charge, restored: oldTreant_restored },

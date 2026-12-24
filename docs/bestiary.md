@@ -178,3 +178,13 @@
 | 電羽橫掃 | 無聲聚光 | 白光落崖 |
 
 外觀：a storm-blue thunderbird perched on a charred tree stump, wings spread like a heraldic eagle, the left wing bright with a jagged bolt of light, the right wing only broken ink outlines, golden hooked beak open in a silent cry; restored with a dark blue right wing and faint rings of sound at its tips, 2.1 m tall
+
+## 補網蟹 `net-crab`
+
+海上・程度 3・1.0 公尺
+
+三燈港的漁夫收了網，總會在最破的那一角綁一條紅布。夜裡，補網蟹循著紅布爬上岸，一鉗挑線，一鉗穿梭，天亮前就補好了。有一回，木梭穿到一半，牠忘了下一扣該往哪兒去。牠一急，把八隻腳全縫了進去。有人過來幫忙，牠就把鉗子舉得老高，生怕給人瞧見。復名以後，牠第一次肯把梭子交給旁人，自己在一旁替人拉線。
+
+| 攻擊 | 蓄力 | 大招 |
+|---|---|---|
+| 鉗尖夾擊 | 收緊漁網 | 撒網罩頂 |
