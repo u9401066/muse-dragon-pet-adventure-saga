@@ -51,7 +51,9 @@ import portrait20 from '../../assets/portraits/sylvie-surprised.webp';
 import portrait21 from '../../assets/portraits/thomas-moved.webp';
 import portrait22 from '../../assets/portraits/thomas-neutral.webp';
 import backdrop0 from '../../assets/battle/millstone-dawn.webp';
-import backdrop1 from '../../assets/battle/silent-granary.webp';
+import backdrop1 from '../../assets/battle/open-road.webp';
+import backdrop2 from '../../assets/battle/silent-granary.webp';
+import backdrop3 from '../../assets/battle/whisperwood.webp';
 import scene0 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
 export const ITEM: Readonly<Record<string, string>> = {
   'blue-quill': item0,
@@ -110,7 +112,9 @@ export const PORTRAIT: Readonly<Record<string, string>> = {
 };
 export const BACKDROP: Readonly<Record<string, string>> = {
   'millstone-dawn': backdrop0,
-  'silent-granary': backdrop1,
+  'open-road': backdrop1,
+  'silent-granary': backdrop2,
+  'whisperwood': backdrop3,
 };
 export const SCENE: Readonly<Record<string, string>> = {
   'ch-g5-silent-granary--t01': scene0,
