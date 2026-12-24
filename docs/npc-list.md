@@ -386,7 +386,7 @@
 - 出場插圖：`ch-g5-cliff-line--t04`
 - 外觀：`astronomer in midnight blue robes with faded constellation embroidery, brass astrolabe at her belt, wind-tangled dark hair, polite smile that does not reach her eyes`
 
-## 5. 第三批：岔路旅店、封印書庫（封印書庫劇本已完成草稿，可先畫設定圖）（9 人）
+## 5. 第三批：岔路旅店、封印書庫（封印書庫劇本已定稿，可以開畫）（9 人）
 
 ### 哈洛 `innkeeper`
 

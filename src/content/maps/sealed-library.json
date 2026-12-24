@@ -512,7 +512,7 @@
           "id": "tall-ladder",
           "kind": "clue",
           "sprite": "ladder",
-          "name": "通往三樓的梯子",
+          "name": "通往三樓的樓梯",
           "at": [
             11,
             2
@@ -760,13 +760,13 @@
           "id": "waste-basket",
           "kind": "clue",
           "sprite": "barrel",
-          "name": "紙簍",
+          "name": "字紙簍",
           "at": [
             8,
             6
           ],
           "talk": [
-            "紙簍裡的紙都攤平了才丟，因為背面還可以打草稿。"
+            "字紙簍裡的紙都攤平了才丟，因為背面還可以打草稿。"
           ]
         }
       ]

@@ -3,7 +3,7 @@
   "title": "被退回的詩",
   "grade": 5,
   "thread": "daily",
-  "status": "draft",
+  "status": "published",
   "zone": "sealed-library",
   "giver": "蓓卡",
   "note": "紫色的詩，退回來變成紅色的。蓓卡把它塞進一本詩冊，那本書就不肯張嘴了。",
@@ -68,7 +68,7 @@
       "object": "becca",
       "talk": [
         "我現在寫兩種：給自己看的，還有給老師看的。後來發現，是同一種。",
-        "昨天寄了一份給隔壁的老爹。他回信只有一句：「我就知道妳怕。」"
+        "我寄了一份給隔壁的老爹。今天他回信了，只有一句：「我就知道妳怕。」"
       ]
     },
     {
@@ -96,7 +96,7 @@
     "k02": {
       "type": "line",
       "speaker": "girl",
-      "text": "我買不起黑墨，就用它的汁寫了一首詩，八行。",
+      "text": "我買不起黑墨，就用它的汁寫詩，寫了一整夜。",
       "en": "Black ink costs too much, so I wrote my poem with cabbage juice.",
       "listen": "poem",
       "next": "k03"
@@ -104,8 +104,8 @@
     "k03": {
       "type": "line",
       "speaker": "girl",
-      "text": "柏恩老師還給我的時候，八行全是紅的。我的詩，一個字也沒有剩。",
-      "en": "When my teacher gave it back, all the lines were red. My poem was gone.",
+      "text": "柏恩老師還給我的時候，整張紙都紅了，字也不是我的字。",
+      "en": "When my teacher gave it back, the page was all red. The words were not mine.",
       "next": "k04"
     },
     "k04": {
@@ -127,14 +127,14 @@
       "type": "line",
       "speaker": "girl",
       "text": "可是半夜我又後悔了，想拿回來。那本書……牠不肯張嘴。",
-      "en": "At night I wanted it back, but the book kept its mouth shut.",
+      "en": "At night I wanted it back, but the book would not open its mouth.",
       "listen": "mouth",
       "next": "h01"
     },
     "h01": {
       "type": "narration",
       "text": "《學徒詩冊》用鐵鍊把自己捆了三圈，兩排鎖扣咬得緊緊的，像牙齒。一角紅紅的紙露在外面。蓓卡伸手去拉，書就往後退一步，吼了一聲。",
-      "en": "The poem book had tied itself up with chains. A red corner of paper was in its teeth.",
+      "en": "There were chains around the poem book. A red corner of paper was in its teeth.",
       "listen": "chains",
       "next": "h02"
     },
@@ -142,7 +142,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "牠說：從前誰都可以借牠。有個孩子撕走一頁，牠痛到現在。",
-      "en": "It says everyone could borrow it once. Then a child tore out a page, and it still hurts.",
+      "en": "Long ago, anyone could borrow it. Then a child tore out a page, and it still hurts.",
       "listen": "borrow",
       "next": "h03"
     },
@@ -204,7 +204,7 @@
     "p01": {
       "type": "passage",
       "title": "一張紙的兩面",
-      "text": "【正面】黑墨寫的，底下的紙一片一片都是紅的。\n\n別燈\n\n鄰翁借我一盞燈，\n囑我林前要歸還。\n行到林前天已晚，\n燈歸舊主路猶暗。\n翁言且去莫遲疑，\n明月為妳照前山。\n此去頻頻回首望，\n點點珠淚濕衣衫。\n\n紙邊的小字：\n第一晚，順了頭兩行。\n第二晚，順了中間三行。\n第三晚，順了最後三行。加上月亮和眼淚，才感人。\n\n【背面】淡淡的紫色，字是反的，照著銅盤才讀得出來。\n\n借燈\n\n隔壁的老爹借我一盞燈，\n叫我走到林子口再還他。\n我走到林子口，\n燈還他，路還黑。\n他說，妳走，我在這裡亮著。\n那天沒有月亮。\n我一直走，沒有回頭。\n一回頭，他就知道我怕了。\n\n【背面最底下，還有三行小小的字】\n\n老爹是賣炭的。那天他送完最後一家，本來可以回去睡覺。我離開家到書庫來，天還沒亮。他把燈舉得好高，我走了很久，地上都還有一點點光。這件事我沒有跟別人說過，所以寫成詩。\n\n【廚房門上的紙條，貝絲寫的】\n\n「紫甘藍切絲，紫的。倒醋下去，變紅，好看又好吃。要是有誰的紙也變紅了，別怪我的甘藍，先聞聞看有沒有醋味。」",
+      "text": "【正面】黑墨寫的，底下的紙一片一片都是紅的。\n\n別燈\n\n鄰翁借我一盞燈，\n囑我林前要歸還。\n行到林前天已晚，\n燈歸舊主路猶暗。\n翁言且去莫遲疑，\n明月為妳照前山。\n此去頻頻回首望，\n點點珠淚濕衣衫。\n\n紙邊的小字：\n第一晚，順了頭兩行。\n第二晚，順了中間三行。\n第三晚，順了最後三行。加上月亮和眼淚，才感人。\n\n【背面】淡淡的紫色，字是反的，照著銅盤才讀得出來。\n\n借燈\n\n隔壁的老爹借我一盞燈，\n叫我走到林子口再還他。\n我走到林子口，\n燈還他，路還黑。\n他說，妳走，我在這裡亮著。\n那天沒有月亮。\n我一直走，沒有回頭。\n一回頭，他就知道我怕了。\n\n【摺角裡藏著一段小小的字，是正的，沒有人翻開過】\n\n我離開家到書庫來那天，天還沒亮。老爹是賣炭的，本來可以回去睡覺，卻陪我走到林子口。他把燈接回去，舉得好高。我走了很久，地上都還有一點點光。這件事我沒有跟別人說過，所以寫成詩。\n\n【廚房門上的紙條，貝絲寫的】\n\n「紫甘藍切絲，紫的。倒醋下去，變紅，好看又好吃。要是有誰的紙也變紅了，別怪我的甘藍，先聞聞看有沒有醋味。」",
       "glossary": [
         {
           "word": "鄰翁",
@@ -221,6 +221,10 @@
         {
           "word": "頻頻",
           "meaning": "一次又一次"
+        },
+        {
+          "word": "紫甘藍",
+          "meaning": "紫色的高麗菜"
         }
       ],
       "questions": [
@@ -270,7 +274,7 @@
           "choices": [
             "紅的每行都是七個字，紫的有長有短",
             "紅的題目叫「別燈」，紫的叫「借燈」",
-            "紅的有月亮和回頭，紫的說都沒有",
+            "紅的寫月亮和回頭，紫的說沒這回事",
             "紅的用黑墨寫的，紫的用菜汁寫的"
           ],
           "answer": 2,
@@ -348,7 +352,7 @@
     },
     "g02": {
       "type": "narration",
-      "text": "她寫了一整個下午，改掉四個地方，都是自己改的。柏恩老師坐在旁邊，兩隻手壓在膝蓋底下，一個字也沒有碰。最後一行是新的：「點點燈火，沒有叫我。」",
+      "text": "她寫了一整個下午，改掉四個地方，都是自己改的。柏恩老師坐在旁邊，兩隻手壓在膝蓋底下。最後一行是新的：「點點燈火，沒有叫我。」晾乾以後，她自己把它夾進缺頁的地方。",
       "en": "She changed four things by herself. Her teacher sat on his hands, and he did not touch the page.",
       "next": "x02"
     },
