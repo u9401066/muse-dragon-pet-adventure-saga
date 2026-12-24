@@ -54,6 +54,7 @@
 - [docs/story-format.md](docs/story-format.md) — 主線、支線、地圖的劇本格式
 - [docs/reading.md](docs/reading.md) — **書庫：閱讀測驗的產出準則與流程**
 - [docs/chapters.md](docs/chapters.md) — 章節規劃（每年級四章，含劇情祕密）
+- [docs/curriculum-map.md](docs/curriculum-map.md) — **課綱與劇情對照表**：每個學習重點藏在故事哪裡、還缺什麼（含劇情祕密）
 - [docs/battle.md](docs/battle.md) — 喚名戰設計與接手說明（Codex 負責）
 - [docs/bestiary.md](docs/bestiary.md) — 失名者圖鑑：十二隻對手的來歷、真名、招式與外觀
 - [docs/muse-tasks.md](docs/muse-tasks.md) — 給 Muse 的任務單：把養成接進 space
