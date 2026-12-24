@@ -183,6 +183,9 @@
 | `ref/npc-martha.webp` | 三燈港人物設定稿：瑪莎 | 1600×1000 WebP | 144428 | `581ee577866f472012abf73e8520234f95eeffdb71ef28e9be30891ba0144296` | ImageGen、ImageMagick、SVG，五十歲旅店主人，深棕灰髮盤髻，海風吹紅單頰，深藍裙與白圍裙，木碗湯匙托盤，身高 1.62 公尺，對照希爾薇 1.60 公尺剪影 |
 | `ref/npc-hank.webp` | 三燈港人物設定稿：漢克 | 1600×1000 WebP | 167436 | `9f8ba56b2882070f224e58be31364114addb30ff77100dfd2f46683a5db1971c` | ImageGen、ImageMagick、SVG，五十五歲掌鐘人，灰短鬍、厚呢帽與深綠油布外衣，防風提燈與鐘繩，身高 1.74 公尺，對照希爾薇 1.60 公尺剪影 |
 | `ref/npc-anno.webp` | 三燈港人物設定稿：安諾 | 1600×1000 WebP | 138310 | `3922702754bb39225908e3377c7e376472fe6df106aa4e7f066687f6bc0781a9` | ImageGen、ImageMagick、SVG，二十二歲船匠學徒，濃眉、深棕髮夾著刨花，棕色背心，刻刀入鞘，身高 1.77 公尺，對照希爾薇 1.60 公尺剪影 |
+| `ref/npc-tilly.webp` | 三燈港人物設定稿：蒂莉 | 1600×1000 WebP | 164256 | `4c36182d6397177ae58353179e30f388ea8b47dd491af9772cf395ad12d0d5ef` | ImageGen、ImageMagick、SVG，九歲女孩，深棕辮子一長一短，過大的圍裙、條紋襪與疊起的木碗，身高 1.30 公尺，對照希爾薇 1.60 公尺剪影 |
+| `ref/npc-shipwright.webp` | 三燈港人物設定稿：歐文 | 1600×1000 WebP | 169920 | `90c8fd5a97462f54e559e2882786820ad641af7cff27afcb13e67cbb7277fbec` | ImageGen、ImageMagick、SVG，七十歲老船匠，禿頂、長白鬍夾著刨花，多口袋帆布圍裙與摸亮的鐵釘，身高 1.65 公尺，對照希爾薇 1.60 公尺剪影 |
+| `ref/npc-cora.webp` | 三燈港人物設定稿：珂拉 | 1600×1000 WebP | 158524 | `ae2f4444fbe51ae00f167c93e19398d345667b5e40823c0f08baa19285d5633a` | ImageGen、ImageMagick、SVG，回憶中十五歲的少女，唱歌時張著嘴，深棕雙辮、旅行斗篷與布包，身高 1.56 公尺，對照希爾薇 1.60 公尺剪影 |
 | `map/npc-finn.webp` | 芬恩地圖立牌 | 512×768 WebP，透明背景 | 13082 | `6c066bc3438e123b61a1047aae1fece97f52b1e67639df81b37fec57d4ab2129` | ImageGen、ImageMagick，中古歐洲奇幻，海民商人，頭巾、金耳環與比肩膀寬的木背架，正面站姿，依立繪配色，左上光，無地面陰影 |
 | `map/npc-clerk.webp` | 燭匠地圖立牌 | 512×768 WebP，透明背景 | 9742 | `297d877567f019a314ccf1415b409200725d12d843ed1bcc0fbad0b78ea7cf75` | ImageGen、ImageMagick，中古歐洲奇幻，燭火商鋪店主，苔綠衣、沾蠟的圍裙、腰掛蠟燭與銅燭台，正面站姿，依立繪配色，左上光，無地面陰影 |
 | `map/house-b.webp` | 石磨鎮民宅乙 | 576×640 WebP，透明背景 | 83022 | `ebb725f04cbe6d62ab2aa105776c269817aeac3351e781df0abbfd6533a504cc` | ImageGen、ImageMagick，中古歐洲奇幻，藍灰石板屋頂、苔綠窗板與紫花，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
