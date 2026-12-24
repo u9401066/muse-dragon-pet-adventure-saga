@@ -1,0 +1,2935 @@
+{
+  "subject": "english",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "english-g3-own-001",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "大寫字母 G 的小寫是哪一個？",
+      "choices": [
+        "g",
+        "p",
+        "q",
+        "j"
+      ],
+      "answer": 0,
+      "explanation": "G 的小寫是 g，尾巴往左邊彎。q 的尾巴在右邊，它是 Q 的小寫，兩個很容易看錯。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1",
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-own-002",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "小寫字母 d 的大寫是哪一個？",
+      "choices": [
+        "T",
+        "P",
+        "D",
+        "B"
+      ],
+      "answer": 2,
+      "explanation": "d 的大寫是 D。小寫的 b 和 d 方向相反，很容易把 d 看成 b，選成 B。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1",
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-own-003",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字開頭的音和 ball 一樣？",
+      "choices": [
+        "dog",
+        "bird",
+        "pen",
+        "cat"
+      ],
+      "answer": 1,
+      "explanation": "bird 和 ball 的開頭都是 b 的音。p 和 b 的嘴型很像，但 pen 開頭的音比較輕，喉嚨不會振動。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-004",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字開頭的音和 sun 一樣？",
+      "choices": [
+        "red",
+        "zoo",
+        "ten",
+        "six"
+      ],
+      "answer": 3,
+      "explanation": "six 和 sun 的開頭都是 s 的音。zoo 的開頭是 z，發音時喉嚨會振動，和 s 不一樣。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-005",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字「最後」的音和 cat 一樣？",
+      "choices": [
+        "cup",
+        "car",
+        "net",
+        "cap"
+      ],
+      "answer": 2,
+      "explanation": "cat 和 net 都用 t 的音結尾。cap、car、cup 是「開頭」和 cat 一樣，題目問的是最後的音。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-006",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "下列哪一個字的開頭「不是」p 的音？",
+      "choices": [
+        "bed",
+        "pig",
+        "pink",
+        "pen"
+      ],
+      "answer": 0,
+      "explanation": "bed 的開頭是 b 的音，另外三個都是 p 的音。b 和 p 字形和嘴型都像，要看清楚。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Aa-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-007",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字和 cat 押韻？",
+      "choices": [
+        "cap",
+        "car",
+        "cup",
+        "hat"
+      ],
+      "answer": 3,
+      "explanation": "cat 和 hat 後面都是 -at，唸起來押韻。cap、cup、car 只是開頭和 cat 一樣，結尾的音不同。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-008",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字和 ten 押韻？",
+      "choices": [
+        "tea",
+        "pen",
+        "net",
+        "can"
+      ],
+      "answer": 1,
+      "explanation": "ten 和 pen 後面都是 -en，所以押韻。net 是把 ten 倒過來寫，結尾是 t，沒有押韻。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-009",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字母排在 H 和 J 的中間？",
+      "choices": [
+        "I",
+        "K",
+        "L",
+        "G"
+      ],
+      "answer": 0,
+      "explanation": "字母順序是 G、H、I、J、K，所以 H 和 J 中間是 I。G 在 H 的前面，K 在 J 的後面。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-010",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "英文有五個主要的母音字母：a、e、i、o，還有哪一個？",
+      "choices": [
+        "v",
+        "n",
+        "w",
+        "u"
+      ],
+      "answer": 3,
+      "explanation": "五個主要的母音字母是 a、e、i、o、u。n 和 v 的樣子很像 u，但它們是子音字母。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1",
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-011",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一組的大寫和小寫配對正確？",
+      "choices": [
+        "N — m",
+        "R — r",
+        "B — d",
+        "L — i"
+      ],
+      "answer": 1,
+      "explanation": "R 的小寫是 r。N 的小寫是 n，L 的小寫是 l，B 的小寫是 b，都是長得像的字母配錯了。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-own-012",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "「狗」的英文是 _og。空格要填哪一個字母？",
+      "choices": [
+        "b",
+        "p",
+        "d",
+        "g"
+      ],
+      "answer": 2,
+      "explanation": "狗是 dog，開頭是 d。b 和 d 只有方向不同：d 的圓肚子在左邊，b 的在右邊。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-own-013",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "「杯子」的英文是 c_p。空格要填哪一個字母？",
+      "choices": [
+        "o",
+        "u",
+        "a",
+        "i"
+      ],
+      "answer": 1,
+      "explanation": "杯子是 cup，中間是短音的 u。填 a 會變成 cap，意思是帽子。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-014",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字開頭的音和 she 一樣？",
+      "choices": [
+        "shoe",
+        "sock",
+        "six",
+        "chair"
+      ],
+      "answer": 0,
+      "explanation": "she 和 shoe 開頭都是 sh，像請人安靜時的「噓」。sock 和 six 的開頭只有 s 的音，chair 是 ch 的音。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-own-015",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字開頭的音和 chair 一樣？",
+      "choices": [
+        "cake",
+        "shoe",
+        "chicken",
+        "car"
+      ],
+      "answer": 2,
+      "explanation": "chicken 和 chair 開頭都是 ch 的音。cake 和 car 也是 c 開頭，但後面沒有 h，唸的是 k 的音。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-own-016",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字開頭的音和 three 一樣？",
+      "choices": [
+        "ten",
+        "free",
+        "tree",
+        "thank"
+      ],
+      "answer": 3,
+      "explanation": "three 和 thank 開頭都是 th，舌頭要輕輕放在牙齒中間。tree 看起來和 three 很像，但開頭是 t 的音。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-own-017",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "cake 的 a 唸成字母 A 的名字。哪一個字的 a 也這樣唸？",
+      "choices": [
+        "bag",
+        "name",
+        "hat",
+        "map"
+      ],
+      "answer": 1,
+      "explanation": "name 和 cake 都是「a＋子音＋e」，a 唸成字母 A 的名字。hat、bag、map 字尾沒有 e，a 唸短音。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-own-018",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "bike 的 i 唸成字母 I 的名字。哪一個字的 i 也這樣唸？",
+      "choices": [
+        "pink",
+        "milk",
+        "pig",
+        "kite"
+      ],
+      "answer": 3,
+      "explanation": "kite 和 bike 都是「i＋子音＋e」，i 唸成字母 I 的名字。pig、milk、pink 的 i 都唸短音。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-own-019",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字的 o 和 nose 的 o 唸法一樣？",
+      "choices": [
+        "box",
+        "hot",
+        "home",
+        "dog"
+      ],
+      "answer": 2,
+      "explanation": "home 和 nose 字尾都有不發音的 e，o 唸成字母 O 的名字。hot、dog、box 的 o 都唸短音。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-own-020",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "把 cat 的第一個字母換成 h，會變成哪一樣東西？",
+      "choices": [
+        "帽子",
+        "母雞",
+        "蝙蝠",
+        "手"
+      ],
+      "answer": 0,
+      "explanation": "cat 換成 h 開頭是 hat，意思是帽子。手是 hand、母雞是 hen，雖然也是 h 開頭，但後面的字母不同。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-021",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "把 pig 的第一個字母換成 b，會變成什麼意思？",
+      "choices": [
+        "床",
+        "男孩",
+        "大的",
+        "書包"
+      ],
+      "answer": 2,
+      "explanation": "pig 換成 b 開頭是 big，意思是大的。bed 是床、bag 是書包，中間的母音和 big 不同。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-022",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "看每個字的第一個字母，哪一組是照字母順序排的？",
+      "choices": [
+        "dog, egg, fish",
+        "dog, fish, egg",
+        "egg, dog, fish",
+        "fish, egg, dog"
+      ],
+      "answer": 0,
+      "explanation": "第一個字母是 d、e、f，正好照順序。其他幾組都有字母前後排錯了。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-023",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字雖然是 c 開頭，但開頭的音和 cat「不」一樣？",
+      "choices": [
+        "car",
+        "chair",
+        "cake",
+        "cup"
+      ],
+      "answer": 1,
+      "explanation": "chair 開頭的 ch 合起來唸一個新的音，不是 k 的音。cup、cake、car 開頭的音都和 cat 一樣。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-own-024",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "用 n、e、p 三個字母，可以排成哪一樣文具？",
+      "choices": [
+        "橡皮擦",
+        "尺",
+        "書",
+        "筆"
+      ],
+      "answer": 3,
+      "explanation": "排成 pen，意思是筆。尺是 ruler，書是 book，橡皮擦是 eraser，字母都不只三個。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-025",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字的母音和 bee 一樣？",
+      "choices": [
+        "egg",
+        "green",
+        "red",
+        "desk"
+      ],
+      "answer": 1,
+      "explanation": "green 和 bee 都有 ee，唸成長長的字母 E 的名字。red、desk、egg 只有一個 e，唸短音。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-own-026",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字和其他三個「沒有」押韻？",
+      "choices": [
+        "cake",
+        "make",
+        "take",
+        "bike"
+      ],
+      "answer": 3,
+      "explanation": "cake、make、take 後面都是 -ake，互相押韻。bike 也是 ke 結尾，但母音是 i，唸起來不同。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-027",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字「開頭」和「結尾」的音都和 big 一樣？",
+      "choices": [
+        "bag",
+        "bed",
+        "pig",
+        "dig"
+      ],
+      "answer": 0,
+      "explanation": "bag 和 big 一樣是 b 開頭、g 結尾，只有中間母音不同。bed 只有開頭一樣，dig 和 pig 只有後面一樣。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-028",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字和 sing 押韻？",
+      "choices": [
+        "pink",
+        "song",
+        "king",
+        "six"
+      ],
+      "answer": 2,
+      "explanation": "king 和 sing 後面都是 -ing，所以押韻。song 開頭和結尾都像 sing，但母音不同，沒有押韻。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-001",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "我和 hat 押韻，開頭的音和 cup 一樣。我是什麼動物？",
+      "choices": [
+        "bat",
+        "cat",
+        "dog",
+        "cow"
+      ],
+      "answer": 1,
+      "explanation": "和 hat 押韻，後面是 -at；開頭和 cup 一樣，是 c 的音，合起來是 cat。cow 只符合開頭，bat 只符合押韻。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-hard-002",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "我和 ten 押韻，開頭的音和 hat 一樣。我是誰？",
+      "choices": [
+        "hand（手）",
+        "hot（熱的）",
+        "hen（母雞）",
+        "pen（筆）"
+      ],
+      "answer": 2,
+      "explanation": "和 ten 押韻，後面是 -en；開頭和 hat 一樣，是 h 的音，合起來是 hen。pen 只符合押韻，hand 和 hot 只符合開頭。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-hard-003",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "我和 dog 押韻，開頭的音和 fish 一樣。我是誰？",
+      "choices": [
+        "frog（青蛙）",
+        "log（木頭）",
+        "fan（電風扇）",
+        "fox（狐狸）"
+      ],
+      "answer": 0,
+      "explanation": "frog 是 f 開頭，後面的 -og 和 dog 押韻，兩個線索都符合。fox 也有 o，但結尾的音不同，沒有押韻。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-hard-004",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "先把 cat 的第一個字母換成 b，再把最後一個字母換成 g，會變成哪一個字？",
+      "choices": [
+        "bug",
+        "bat",
+        "big",
+        "bag"
+      ],
+      "answer": 3,
+      "explanation": "cat 先變成 bat，再變成 bag，意思是袋子。停在 bat 就少做了一步；中間的 a 沒有換，所以不是 big 或 bug。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4",
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-hard-005",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "先把 bed 中間的母音換成 a，再把第一個字母換成 d，會變成誰？",
+      "choices": [
+        "did（做了）",
+        "dad（爸爸）",
+        "bad（壞的）",
+        "dog（狗）"
+      ],
+      "answer": 1,
+      "explanation": "bed 先變成 bad，再變成 dad。只做第一步會停在 bad；中間換成 i 才是 did。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hard-006",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字母，在 milk 和 black 裡都有，但是 blue 裡沒有？",
+      "choices": [
+        "l",
+        "b",
+        "i",
+        "k"
+      ],
+      "answer": 3,
+      "explanation": "milk 和 black 都有 l 和 k，但 blue 裡面有 l，所以答案是 k。b 不在 milk 裡，i 不在 black 裡。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1",
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-hard-007",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "查字典時，第一個字母一樣，就比第二個字母。cow、cup、cat 要怎麼排？",
+      "choices": [
+        "cup, cow, cat",
+        "cat, cup, cow",
+        "cat, cow, cup",
+        "cow, cup, cat"
+      ],
+      "answer": 2,
+      "explanation": "第一個字母都是 c，就比第二個：a 在 o 前面，o 在 u 前面，所以是 cat、cow、cup。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-008",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一組三個字，開頭的「音」全部一樣？",
+      "choices": [
+        "cat, kite, key",
+        "cat, chair, cup",
+        "sun, shoe, six",
+        "ten, three, two"
+      ],
+      "answer": 0,
+      "explanation": "cat 的 c 和 kite、key 的 k，唸的是同一個音。chair 的 ch、three 的 th、shoe 的 sh 都是兩個字母合起來唸新的音。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-hard-009",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "小明說：「同一個字母，在每個字裡的唸法都一樣。」哪一組可以證明他說錯了？",
+      "choices": [
+        "pig 和 six 的 i",
+        "hat 和 bag 的 a",
+        "bed 和 pen 的 e",
+        "cat 和 cake 的 a"
+      ],
+      "answer": 3,
+      "explanation": "cat 的 a 唸短音，cake 的 a 唸成字母 A 的名字，兩個不同。其他三組的母音都唸短音，不能推翻他的話。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-hard-010",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "cut 加上 e 變成 cute，u 就唸成字母 U 的名字，e 不發音。照這個規則，哪一個字的 i 唸成字母 I 的名字？",
+      "choices": [
+        "sing",
+        "pink",
+        "nine",
+        "milk"
+      ],
+      "answer": 2,
+      "explanation": "nine 和 cute 一樣，是「母音＋子音＋不發音的 e」。milk、pink、sing 字尾沒有 e，i 都唸短音。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-hard-011",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "A=1、B=2、C=3、D=4，照順序一直數下去。4-15-7 是哪一種動物？",
+      "choices": [
+        "豬",
+        "狗",
+        "貓",
+        "牛"
+      ],
+      "answer": 1,
+      "explanation": "4 是 D，15 是 O，7 是 G，合起來是 DOG，就是狗。貓是 CAT、牛是 COW，都要從 3 開始；豬是 PIG，要從 16 開始。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hard-012",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "只能用 table 裡的字母，每個字母只能用一次。可以拼出哪一個字？",
+      "choices": [
+        "bat",
+        "bed",
+        "ball",
+        "cat"
+      ],
+      "answer": 0,
+      "explanation": "b、a、t 在 table 裡都有。cat 的 c 和 bed 的 d 都沒有；ball 要用兩個 l，table 只有一個。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-hard-013",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "My name is Ben. I have a red ___.  空格的字要和 Ben 押韻，選哪一個？",
+      "choices": [
+        "bed",
+        "cap",
+        "bag",
+        "pen"
+      ],
+      "answer": 3,
+      "explanation": "pen 和 Ben 都用 -en 結尾，唸起來押韻。bed 的母音雖然一樣，結尾卻是 d，沒有押韻。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hard-014",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "哪一個字開頭的音和 dog 一樣，母音和 cup 一樣？",
+      "choices": [
+        "doll",
+        "duck",
+        "bus",
+        "desk"
+      ],
+      "answer": 1,
+      "explanation": "duck 是 d 開頭，中間是短音的 u，兩個線索都符合。desk 和 doll 只有開頭一樣，bus 只有母音一樣。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-029",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「星期四」的英文是哪一個？",
+      "choices": [
+        "Saturday",
+        "Sunday",
+        "Thursday",
+        "Tuesday"
+      ],
+      "answer": 2,
+      "explanation": "星期四是 Thursday。星期二是 Tuesday，兩個字都是 T 開頭、day 結尾，要看清楚中間的字母。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-030",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "今天的天氣是 snowy。天空最可能怎樣？",
+      "choices": [
+        "正在下雪",
+        "正在下雨",
+        "出大太陽",
+        "吹著大風"
+      ],
+      "answer": 0,
+      "explanation": "snow 是雪，snowy 就是下雪的。下雨是 rainy，出太陽是 sunny，颳風是 windy，字尾都有 y。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-031",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "elephant 是哪一種動物？",
+      "choices": [
+        "猴子",
+        "獅子",
+        "老虎",
+        "大象"
+      ],
+      "answer": 3,
+      "explanation": "elephant 是大象。獅子是 lion，老虎是 tiger，猴子是 monkey，都是動物園裡常見的動物。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-032",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「老師」的英文是哪一個？",
+      "choices": [
+        "teacher",
+        "student",
+        "doctor",
+        "father"
+      ],
+      "answer": 0,
+      "explanation": "老師是 teacher，由 teach（教）變來的。student 是學生，在學校裡也常聽到，不要弄反。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-033",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "下列哪一個字是顏色？",
+      "choices": [
+        "pen",
+        "pig",
+        "pink",
+        "milk"
+      ],
+      "answer": 2,
+      "explanation": "pink 是粉紅色。pig 是豬、pen 是筆，都是 p 開頭；milk 是牛奶，它的顏色才是白色。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "D-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-034",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "下列哪一個字「不是」動物？",
+      "choices": [
+        "rabbit",
+        "table",
+        "monkey",
+        "tiger"
+      ],
+      "answer": 1,
+      "explanation": "table 是桌子，不是動物。tiger 是老虎，也是 t 開頭；rabbit 是兔子，monkey 是猴子。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "D-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-035",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「30」的英文是哪一個？",
+      "choices": [
+        "thirteen",
+        "forty",
+        "three",
+        "thirty"
+      ],
+      "answer": 3,
+      "explanation": "30 是 thirty，字尾是 -ty。thirteen 是 13，字尾是 -teen，兩個很容易聽錯。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-036",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「飯」的英文是哪一個？",
+      "choices": [
+        "rice",
+        "fish",
+        "milk",
+        "cake"
+      ],
+      "answer": 0,
+      "explanation": "飯是 rice。milk 是牛奶，cake 是蛋糕，fish 是魚，都是餐桌上常見的東西。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-037",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "I am hungry. 這個人現在怎麼了？",
+      "choices": [
+        "很高興",
+        "很想睡",
+        "肚子餓",
+        "很生氣"
+      ],
+      "answer": 2,
+      "explanation": "hungry 是肚子餓。生氣是 angry，兩個字長得很像，差在開頭的字母。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-038",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "uncle 可以指家裡的哪一個人？",
+      "choices": [
+        "哥哥或弟弟",
+        "叔叔或舅舅",
+        "姑姑或阿姨",
+        "爺爺或外公"
+      ],
+      "answer": 1,
+      "explanation": "uncle 可以指伯伯、叔叔或舅舅。姑姑或阿姨是 aunt，和 uncle 一樣是爸媽那一輩的人。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-039",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "Tuesday 的隔一天是星期幾？",
+      "choices": [
+        "Wednesday",
+        "Friday",
+        "Thursday",
+        "Monday"
+      ],
+      "answer": 0,
+      "explanation": "Tuesday 是星期二，隔一天是星期三 Wednesday。Monday 是前一天，Thursday 是再過兩天。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-040",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「星期三」的哪一個拼法正確？",
+      "choices": [
+        "Wednsday",
+        "Wednesday",
+        "Wedensday",
+        "Wensday"
+      ],
+      "answer": 1,
+      "explanation": "星期三是 Wednesday。第一個 d 不發音，所以常常漏掉；中間的 e 也不能少。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-own-041",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「兔子」的哪一個拼法正確？",
+      "choices": [
+        "rabit",
+        "rappit",
+        "rabbit",
+        "rabitt"
+      ],
+      "answer": 2,
+      "explanation": "兔子是 rabbit，中間有兩個 b，後面是 i。只寫一個 b 是最常見的錯。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "Ab-II-4"
+      ]
+    },
+    {
+      "id": "english-g3-own-042",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "It's ___ today. The road is wet. Take your umbrella.  空格要填哪一個字？",
+      "choices": [
+        "cloudy",
+        "sunny",
+        "windy",
+        "rainy"
+      ],
+      "answer": 3,
+      "explanation": "路是溼的，又要帶雨傘，表示在下雨，所以是 rainy。cloudy 只是多雲，還不一定下雨。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-043",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "eraser、ruler、pencil 都是同一類。哪一個字也可以放進來？",
+      "choices": [
+        "marker",
+        "banana",
+        "kitchen",
+        "doctor"
+      ],
+      "answer": 0,
+      "explanation": "eraser、ruler、pencil 都是文具，marker 是麥克筆，也是文具。banana 是水果，kitchen 是廚房，doctor 是醫生。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-044",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "哪一個字和其他三個「不」同類？",
+      "choices": [
+        "brother",
+        "mother",
+        "nurse",
+        "uncle"
+      ],
+      "answer": 2,
+      "explanation": "mother、uncle、brother 都是家人的稱呼，nurse 是護理師，是一種工作。四個都是人，要再看是哪一類。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-045",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "big 的相反是 small。那麼 tall 的相反是哪一個？",
+      "choices": [
+        "old",
+        "short",
+        "long",
+        "thin"
+      ],
+      "answer": 1,
+      "explanation": "tall 是高的，相反是 short（矮的）。long 是長的，它的相反也是 short，但 long 不是 tall 的相反。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "D-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-046",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "My father's mother is my ___.  空格要填哪一個字？",
+      "choices": [
+        "mother",
+        "sister",
+        "grandfather",
+        "grandmother"
+      ],
+      "answer": 3,
+      "explanation": "father's mother 是爸爸的媽媽，就是奶奶 grandmother。grandfather 是爺爺，是爸爸的爸爸。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-047",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "I'm hungry. Let's go to the ___.  空格選哪一個最合理？",
+      "choices": [
+        "park",
+        "restaurant",
+        "bathroom",
+        "library"
+      ],
+      "answer": 1,
+      "explanation": "hungry 是肚子餓，要去餐廳 restaurant 吃東西。library 是圖書館，bathroom 是浴室，park 是公園。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-048",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "We kick a ball with our ___.  空格要填哪一個字？",
+      "choices": [
+        "eyes",
+        "hands",
+        "ears",
+        "feet"
+      ],
+      "answer": 3,
+      "explanation": "kick 是踢，踢球要用腳，所以是 feet。用 hands（手）是拍球或丟球。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-049",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "It's white and cold. It falls from the sky in winter.  它是什麼？",
+      "choices": [
+        "milk",
+        "rain",
+        "snow",
+        "ice cream"
+      ],
+      "answer": 2,
+      "explanation": "冬天從天空落下、又白又冷的是 snow（雪）。ice cream 也又白又冷，但不會從天空落下；rain 不是白色的。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-050",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "There are ___ days in a week.  空格要填哪一個字？",
+      "choices": [
+        "seven",
+        "twelve",
+        "ten",
+        "five"
+      ],
+      "answer": 0,
+      "explanation": "一週有七天，從 Sunday 到 Saturday，所以是 seven。five 只算了要上學的日子，忘了週末。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hard-015",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "I have four legs. I am very big. I have a long nose.  我是誰？",
+      "choices": [
+        "a horse",
+        "a bird",
+        "a mouse",
+        "an elephant"
+      ],
+      "answer": 3,
+      "explanation": "又大、鼻子又長的是大象 elephant。horse 也有四條腿、也很大，但鼻子不長，不符合最後一個線索。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-016",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "I am small and green. I can swim, and I can jump. I have four legs.  我是誰？",
+      "choices": [
+        "a fish",
+        "a frog",
+        "a duck",
+        "a rabbit"
+      ],
+      "answer": 1,
+      "explanation": "會游泳、會跳、有四條腿，又小又綠的是青蛙 frog。fish 沒有腿，duck 只有兩隻腳，rabbit 不是綠色的。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-017",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "Yesterday was Monday. What day is tomorrow?  答案是哪一天？",
+      "choices": [
+        "Wednesday",
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ],
+      "answer": 0,
+      "explanation": "昨天是星期一，今天就是星期二，明天是星期三 Wednesday。只推一天會選成 Tuesday，那是今天。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-018",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "Ann is my mother's sister. Tim is Ann's son.  Tim 是我的什麼人？",
+      "choices": [
+        "爺爺或外公",
+        "叔叔或舅舅",
+        "表哥或表弟",
+        "哥哥或弟弟"
+      ],
+      "answer": 2,
+      "explanation": "Ann 是媽媽的姊妹，就是我的阿姨。阿姨的兒子是表哥或表弟，不是和我同一個媽媽的哥哥或弟弟。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-019",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "It's in the classroom. It has four legs, but it can't walk. We write on it.  它是什麼？",
+      "choices": [
+        "a desk",
+        "a pencil",
+        "a dog",
+        "a blackboard"
+      ],
+      "answer": 0,
+      "explanation": "在教室、有四隻腳不會走，又能在上面寫字，是書桌 desk。blackboard 可以寫字，但沒有腳；pencil 是拿來寫的。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-020",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "It has a face and two hands, but it has no eyes. It has numbers on its face.  它是什麼？",
+      "choices": [
+        "a monkey",
+        "a baby",
+        "a clock",
+        "a doll"
+      ],
+      "answer": 2,
+      "explanation": "時鐘的鐘面叫 face，指針叫 hands，上面還有數字，卻沒有眼睛。看到 face 和 hands 就想到人或動物，會漏掉後面的線索。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-021",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "bird 配 fly，fish 要配哪一個字才對？",
+      "choices": [
+        "water",
+        "walk",
+        "sing",
+        "swim"
+      ],
+      "answer": 3,
+      "explanation": "bird（鳥）會 fly（飛），fish（魚）會 swim（游泳），後面配的都是動作。water 是魚住的地方，不是動作。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "D-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-022",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "apple 屬於 fruit。照這個關係，blue 屬於哪一個字？",
+      "choices": [
+        "red",
+        "color",
+        "ball",
+        "sky"
+      ],
+      "answer": 1,
+      "explanation": "apple 是一種 fruit（水果），blue 是一種 color（顏色）。sky 是藍色的東西，red 和 blue 是同一類，但都不是類別的名稱。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hard-023",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "小華說：「All animals with four legs are big.」哪一種動物可以證明他說錯了？",
+      "choices": [
+        "a horse",
+        "an elephant",
+        "a bird",
+        "a mouse"
+      ],
+      "answer": 3,
+      "explanation": "小華說四條腿的動物都很大。mouse（老鼠）有四條腿卻很小，正好推翻。bird 只有兩隻腳，和他說的沒有關係。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-024",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "找規律：Sunday, Tuesday, Thursday, ___",
+      "choices": [
+        "Wednesday",
+        "Friday",
+        "Saturday",
+        "Monday"
+      ],
+      "answer": 2,
+      "explanation": "每次多跳過一天：星期日、星期二、星期四，下一個是星期六 Saturday。Friday 只往後一天，沒有跳過。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hard-025",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "It's sunny today, but it's very cold.  出門穿戴哪一組最合適？",
+      "choices": [
+        "a cap and a T-shirt",
+        "a cap and a coat",
+        "an umbrella and a T-shirt",
+        "an umbrella and a coat"
+      ],
+      "answer": 1,
+      "explanation": "出太陽可以戴帽子 cap，很冷要穿外套 coat，兩個線索都要顧到。只穿 T-shirt 會冷，晴天也不需要雨傘。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-026",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "I can read many books here. I can take the books home, but I can't buy them.  這是哪裡？",
+      "choices": [
+        "a library",
+        "a supermarket",
+        "a restaurant",
+        "a bookstore"
+      ],
+      "answer": 0,
+      "explanation": "能看書、借回家，但不能買，是圖書館 library。bookstore 是書店，那裡的書是要用買的。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-027",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "I have a long tail. I can climb trees. I like bananas.  我是誰？",
+      "choices": [
+        "a cat",
+        "a monkey",
+        "a pig",
+        "a bird"
+      ],
+      "answer": 1,
+      "explanation": "長尾巴、會爬樹、喜歡香蕉的是猴子 monkey。cat 也有長尾巴、會爬樹，但最後一個線索不像。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-051",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "早上在校門口遇到老師，應該說什麼？",
+      "choices": [
+        "Good night!",
+        "Thank you!",
+        "Goodbye!",
+        "Good morning!"
+      ],
+      "answer": 3,
+      "explanation": "早上打招呼說 Good morning!。Good night! 是晚上睡覺前或道別時說的，不是一般的打招呼。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "C-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-052",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "同學送你一張生日卡片，你應該說什麼？",
+      "choices": [
+        "You're welcome!",
+        "Goodbye!",
+        "Thank you!",
+        "I'm sorry!"
+      ],
+      "answer": 2,
+      "explanation": "收到東西要說 Thank you! 謝謝對方。You're welcome! 是別人謝你時，你回答的話。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-own-053",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "你不小心踩到同學的腳，應該說什麼？",
+      "choices": [
+        "I'm sorry.",
+        "I'm fine.",
+        "Good morning.",
+        "Thank you."
+      ],
+      "answer": 0,
+      "explanation": "做錯事要道歉，說 I'm sorry.。I'm fine. 是「我很好」，用來回答別人的問候。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-own-054",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Thank you!  B: ___",
+      "choices": [
+        "I'm fine.",
+        "Thank you.",
+        "You're welcome.",
+        "I'm sorry."
+      ],
+      "answer": 2,
+      "explanation": "別人說謝謝時，要回答 You're welcome.（不客氣）。I'm fine. 是回答 How are you? 用的。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "C-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-055",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "老師說：Stand up, please. 你應該怎麼做？",
+      "choices": [
+        "坐下來",
+        "舉起手",
+        "排好隊",
+        "站起來"
+      ],
+      "answer": 3,
+      "explanation": "stand up 是站起來。坐下來是 sit down，兩句常一起出現，要聽清楚第一個字。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-own-056",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "老師說：Open your book, please. 你應該怎麼做？",
+      "choices": [
+        "闔上課本",
+        "打開課本",
+        "拿出鉛筆",
+        "收起課本"
+      ],
+      "answer": 1,
+      "explanation": "open 是打開，book 是書。闔上課本是 Close your book.，和 open 意思相反。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-own-057",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "老師說：Raise your hand. 你應該怎麼做？",
+      "choices": [
+        "舉手",
+        "洗手",
+        "拍手",
+        "揮手"
+      ],
+      "answer": 0,
+      "explanation": "raise 是舉起，raise your hand 就是舉手。洗手是 wash your hands，拍手是 clap your hands。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-own-058",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: What's your name?  B: ___",
+      "choices": [
+        "I'm fine, thank you.",
+        "My name is Amy.",
+        "It's a pen.",
+        "I'm eight years old."
+      ],
+      "answer": 1,
+      "explanation": "What's your name? 是問名字，所以回答名字。I'm fine 是回答 How are you?，I'm eight 是回答年紀。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-059",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Can your father cook?  B: Yes, he ___.",
+      "choices": [
+        "is",
+        "do",
+        "does",
+        "can"
+      ],
+      "answer": 3,
+      "explanation": "用 Can 問，就用 can 回答：Yes, he can.。does 是回答 Does he…? 用的，is 是回答 Is he…? 用的。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-060",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "選出正確的句子（我喜歡貓）：",
+      "choices": [
+        "I likes cats.",
+        "I like cat.",
+        "I like cats.",
+        "I am like cats."
+      ],
+      "answer": 2,
+      "explanation": "I 後面直接用 like，喜歡一整類動物時用 cats。like 本身就是動詞，前面不用再加 am。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-061",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "This is my mother. ___ is a teacher.  空格要填哪一個字？",
+      "choices": [
+        "She",
+        "It",
+        "They",
+        "He"
+      ],
+      "answer": 0,
+      "explanation": "mother 是女生，一個人用 She。He 用在男生，It 用在東西或動物，They 用在兩個人以上。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-062",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "晚上要上床睡覺了，應該跟家人說什麼？",
+      "choices": [
+        "Thank you!",
+        "Good afternoon!",
+        "Good night!",
+        "Good morning!"
+      ],
+      "answer": 2,
+      "explanation": "睡覺前說 Good night!（晚安）。Good morning! 是早安，Good afternoon! 是午安。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "C-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-063",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Is she your mother?  B: Yes, ___.",
+      "choices": [
+        "I am",
+        "it is",
+        "he is",
+        "she is"
+      ],
+      "answer": 3,
+      "explanation": "問句用 she，回答也用 she：Yes, she is.。he 用在男生，I am 是別人問 Are you…? 才用的。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-064",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "你指著遠方樹上的一隻鳥，想說「那是一隻鳥」，要說哪一句？",
+      "choices": [
+        "That is a bird.",
+        "That are a bird.",
+        "This is a bird.",
+        "That is birds."
+      ],
+      "answer": 0,
+      "explanation": "遠的東西用 That，近的用 This。一隻鳥用 is a bird，不能用 are，也不能只說 birds。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-065",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Is it hot today?  B: No, it isn't. ___",
+      "choices": [
+        "It's hot.",
+        "It's cold.",
+        "It's Monday.",
+        "It's a coat."
+      ],
+      "answer": 1,
+      "explanation": "No, it isn't. 表示今天不熱，所以後面接 It's cold.。接 It's hot. 就和前面說的相反了。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-066",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "老師說：Line up, please. 你應該怎麼做？",
+      "choices": [
+        "畫線",
+        "站起來唱歌",
+        "上臺報告",
+        "排隊"
+      ],
+      "answer": 3,
+      "explanation": "line up 是排隊。line 單獨看是「線」，但和 up 合起來就不是畫線的意思了。",
+      "difficulty": 1,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-own-067",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Can you ride a bike?  B: No, ___.",
+      "choices": [
+        "it isn't",
+        "I'm not",
+        "I can't",
+        "I don't"
+      ],
+      "answer": 2,
+      "explanation": "用 Can 問，不會就回答 No, I can't.。I don't 是回答 Do you…?，I'm not 是回答 Are you…?。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-068",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: What day is today?  B: ___",
+      "choices": [
+        "It's ten o'clock.",
+        "It's Monday.",
+        "I'm Monday.",
+        "It's sunny."
+      ],
+      "answer": 1,
+      "explanation": "What day 是問星期幾，所以回答 It's Monday.。sunny 是天氣，ten o'clock 是時間。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-own-069",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Who's that girl?  B: ___",
+      "choices": [
+        "She's my sister.",
+        "He's my brother.",
+        "She's nine.",
+        "It's a girl."
+      ],
+      "answer": 0,
+      "explanation": "Who 是問「誰」，girl 用 She，所以是 She's my sister.。She's nine. 是回答年紀，不是回答她是誰。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-070",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Where's my ruler?  B: ___",
+      "choices": [
+        "It's my ruler.",
+        "They're on the desk.",
+        "It's on the desk.",
+        "It's a ruler."
+      ],
+      "answer": 2,
+      "explanation": "Where 是問「在哪裡」，要回答地方。只有一把尺，所以用 It's，不用 They're。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-071",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: What time is it?  B: ___",
+      "choices": [
+        "It's seven o'clock.",
+        "I'm seven.",
+        "It's seven dollars.",
+        "It's Sunday."
+      ],
+      "answer": 0,
+      "explanation": "What time 是問幾點，所以回答 seven o'clock。I'm seven. 是年紀，seven dollars 是價錢，數字一樣但意思不同。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-072",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "選出正確的句子（我不會飛）：",
+      "choices": [
+        "I don't can fly.",
+        "I can't fly.",
+        "I can't flying.",
+        "I not can fly."
+      ],
+      "answer": 1,
+      "explanation": "「不會」用 can't，後面接動詞原來的樣子 fly。can 自己就能變成 can't，不用再加 don't。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-073",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: What do you like?  B: ___",
+      "choices": [
+        "Yes, I do.",
+        "I'm noodles.",
+        "I can cook.",
+        "I like noodles."
+      ],
+      "answer": 3,
+      "explanation": "What 是問「什麼」，要說出喜歡的東西。Yes, I do. 是回答 Do you like…? 用的，沒有說出是什麼。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-074",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Are you hungry?  B: ___",
+      "choices": [
+        "No, it isn't.",
+        "No, I can't.",
+        "No, I'm not.",
+        "No, I don't."
+      ],
+      "answer": 2,
+      "explanation": "用 Are you 問，就用 I'm 回答：No, I'm not.。I don't 是回答 Do you…?，問句開頭不同，回答也不同。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-075",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Do you have a pencil?  B: ___",
+      "choices": [
+        "Yes, I do.",
+        "Yes, I can.",
+        "Yes, I am.",
+        "Yes, it is."
+      ],
+      "answer": 0,
+      "explanation": "用 Do you 問，就用 do 回答：Yes, I do.。Yes, I am. 是回答 Are you…? 用的。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-076",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "想向同學借橡皮擦，應該怎麼說？",
+      "choices": [
+        "Do you like my eraser?",
+        "May I use your eraser?",
+        "Is this an eraser?",
+        "This is your eraser."
+      ],
+      "answer": 1,
+      "explanation": "May I use…? 是有禮貌地問「我可以用嗎？」。其他句子雖然都有 eraser，卻沒有向同學借的意思。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-077",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "上課時想去上廁所，舉手後應該怎麼跟老師說？",
+      "choices": [
+        "Is this the bathroom?",
+        "Do you go to the bathroom?",
+        "I like the bathroom.",
+        "May I go to the bathroom?"
+      ],
+      "answer": 3,
+      "explanation": "May I…? 是請求允許，問「我可以去廁所嗎？」。Is this…? 是問「這是廁所嗎？」，意思不同。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-own-078",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Let's play ball.  B: ___",
+      "choices": [
+        "OK! I have a ball.",
+        "I'm a ball.",
+        "Yes, it is.",
+        "You're welcome."
+      ],
+      "answer": 0,
+      "explanation": "Let's… 是邀請別人一起做，願意就說 OK!。Yes, it is. 是回答 Is it…? 用的。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-079",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: How old is your brother?  B: ___",
+      "choices": [
+        "He's fine.",
+        "I'm six.",
+        "She's six.",
+        "He's six."
+      ],
+      "answer": 3,
+      "explanation": "問的是 brother 的年紀，男生用 He，所以是 He's six.。I'm six. 是說自己的年紀；He's fine. 是說他很好。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-080",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: What are these?  B: ___",
+      "choices": [
+        "They're tomato.",
+        "They're tomatoes.",
+        "It's a tomato.",
+        "This is tomatoes."
+      ],
+      "answer": 1,
+      "explanation": "these 是「這些」，不只一個，用 They're，後面的 tomatoes 也要用複數。It's 只能說一個東西。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-081",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "The cat is under the table.  貓在哪裡？",
+      "choices": [
+        "桌子的旁邊",
+        "桌子的上面",
+        "桌子的下面",
+        "抽屜的裡面"
+      ],
+      "answer": 2,
+      "explanation": "under 是「在…下面」。在上面是 on，在裡面是 in，要看清楚是哪一個小字。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-082",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "老師在走廊說：Don't run. Walk, please.  你應該怎麼做？",
+      "choices": [
+        "用走的，不要跑",
+        "用跑的，不要走",
+        "坐下來，不要說話",
+        "停下來，不要動"
+      ],
+      "answer": 0,
+      "explanation": "Don't run 是不要跑，Walk, please 是請用走的。只聽到 run 就以為要跑，就會做反了。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-own-083",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Amy and Ben ___ my friends.  空格要填哪一個字？",
+      "choices": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ],
+      "answer": 1,
+      "explanation": "Amy 和 Ben 是兩個人，用 are。空格旁邊的 Ben 雖然是一個人，但主詞是兩個人一起，所以不用 is。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-084",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "今天是你的生日。A: Happy birthday!  B: ___",
+      "choices": [
+        "You're welcome!",
+        "Good night!",
+        "Thank you!",
+        "I'm sorry!"
+      ],
+      "answer": 2,
+      "explanation": "別人祝你生日快樂，要說 Thank you! 謝謝他。You're welcome! 是別人謝你時才說的。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "C-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-own-085",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "第一次見面。A: Nice to meet you.  B: ___",
+      "choices": [
+        "I'm fine, thank you.",
+        "My book is nice.",
+        "Yes, I meet you.",
+        "Nice to meet you, too."
+      ],
+      "answer": 3,
+      "explanation": "第一次見面，互相說 Nice to meet you, too.（我也很高興認識你）。I'm fine 是回答 How are you?。",
+      "difficulty": 2,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "C-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-028",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Amy: I can swim, but I can't ride a bike.  Ben: I can ride a bike, but I can't swim.  Cathy: I can swim and ride a bike.  誰可以騎車到湖邊，再下水游泳？",
+      "choices": [
+        "Amy 和 Ben",
+        "只有 Amy",
+        "只有 Cathy",
+        "只有 Ben"
+      ],
+      "answer": 2,
+      "explanation": "騎車和游泳兩樣都要會，只有 Cathy 說兩樣都 can。Amy 不會騎車，Ben 不會游泳，要注意 can't。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-029",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Tom: Is this your bag, Amy?  Amy: No, it isn't. My bag is blue.  Ben: Oh, it's my bag!  關於這個書包，哪一個說法最合理？",
+      "choices": [
+        "是 Amy 的，是藍色",
+        "是 Tom 的，是藍色",
+        "是 Amy 的，不是藍色",
+        "是 Ben 的，不是藍色"
+      ],
+      "answer": 3,
+      "explanation": "Ben 說 it's my bag，所以是 Ben 的。Amy 用「我的是藍色」來說明這個不是她的，可見這個書包不是藍色。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-030",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: Do you like apples?  B: Yes, I do.  A: Do you like milk?  B: No, I don't.  幫 B 準備哪一份點心最合適？",
+      "choices": [
+        "an apple and water",
+        "a cake and milk",
+        "a banana and milk",
+        "an apple and milk"
+      ],
+      "answer": 0,
+      "explanation": "B 喜歡蘋果、不喜歡牛奶，所以有蘋果又沒有牛奶的最合適。只看到 apple 就選，會漏掉後面的 milk。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hard-031",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Mom: Where's your cap?  Ben: It's in my bag.  Mom: Where's your bag?  Ben: It's on the chair.  帽子在哪裡？",
+      "choices": [
+        "椅子下的書包裡",
+        "椅子上的書包裡",
+        "書包上，椅子旁邊",
+        "椅子上，書包外面"
+      ],
+      "answer": 1,
+      "explanation": "帽子 in my bag，書包 on the chair，合起來是在椅子上的書包裡。in 是裡面，on 是上面。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-032",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Kevin: Let's go to the park.  Amy: Look! It's raining. Let's go to the library.  Kevin: OK!  他們最後去哪裡？為什麼？",
+      "choices": [
+        "圖書館，因為要買書",
+        "公園，因為天氣好",
+        "公園，因為下雨了",
+        "圖書館，因為下雨了"
+      ],
+      "answer": 3,
+      "explanation": "Kevin 先說去公園，Amy 說在下雨，改去 library，Kevin 說 OK。只看第一句，會選成公園。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-033",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "哪一組問答「對不起來」？",
+      "choices": [
+        "How old are you? — I'm fine.",
+        "Can you sing? — Yes, I can.",
+        "What color is it? — It's red.",
+        "Who's he? — He's my uncle."
+      ],
+      "answer": 0,
+      "explanation": "How old are you? 是問年紀，應該回答 I'm nine. 這類的話。I'm fine. 是回答 How are you?，兩個問句只差一個字。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1",
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-hard-034",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "①Fine, thank you. And you?  ②Hi, Amy! How are you?  ③I'm fine, too.  怎麼排才是通順的對話？",
+      "choices": [
+        "①②③",
+        "②③①",
+        "②①③",
+        "③②①"
+      ],
+      "answer": 2,
+      "explanation": "先打招呼問 How are you?，對方回答後反問 And you?，最後才說 I'm fine, too.。too 是「也」，要放在後面。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1",
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-hard-035",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: ___  B: No, it isn't. It's a marker.  A 最可能問了什麼？",
+      "choices": [
+        "What is it?",
+        "Is it a pen?",
+        "Is it a marker?",
+        "Are you a pen?"
+      ],
+      "answer": 1,
+      "explanation": "B 用 No, it isn't. 回答，問句要用 Is it 開頭；它又是 marker，所以 A 猜的是別的東西。如果問 Is it a marker?，就該回答 Yes。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-036",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: ___  B: He's ten, and she's six.  A 最可能問了什麼？",
+      "choices": [
+        "How old are you?",
+        "Who are they?",
+        "How are they?",
+        "How old are they?"
+      ],
+      "answer": 3,
+      "explanation": "ten 和 six 是年紀，要用 How old 問；B 說的是 he 和 she 兩個人，所以是 they。Who are they? 是問他們是誰。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-037",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Ben: This is my family. I have a father, a mother, two brothers, and a baby sister.  Ben 的家裡一共有幾個人？",
+      "choices": [
+        "six",
+        "seven",
+        "five",
+        "four"
+      ],
+      "answer": 0,
+      "explanation": "爸爸、媽媽、兩個兄弟、一個妹妹是五個人，再加上 Ben 自己，一共六個人。最容易忘記算 Ben。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hard-038",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Ben 手上拿著一顆蘋果，遠遠的桌上有一根香蕉。他應該怎麼介紹？",
+      "choices": [
+        "This is a apple. That is an banana.",
+        "This is an apple. That is a banana.",
+        "This is an apple. This is a banana.",
+        "That is an apple. This is a banana."
+      ],
+      "answer": 1,
+      "explanation": "手上的東西很近，用 This；遠的用 That。apple 開頭是母音，前面用 an，banana 前面用 a。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-039",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Amy: I like dogs and cats.  Ben: I like dogs. I don't like cats.  Cathy: I like cats. I don't like dogs.  哪一個說法正確？",
+      "choices": [
+        "Cathy 喜歡狗",
+        "三個人都喜歡貓",
+        "有兩個人喜歡狗",
+        "只有 Amy 喜歡貓"
+      ],
+      "answer": 2,
+      "explanation": "喜歡狗的是 Amy 和 Ben，一共兩個人。喜歡貓的是 Amy 和 Cathy，也是兩個人；don't like 是不喜歡。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-040",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Teacher: Open your book. Read page ten and page eleven. Don't write.  應該怎麼做？",
+      "choices": [
+        "讀兩頁，然後寫字",
+        "闔上書，不要寫字",
+        "讀一頁，然後寫字",
+        "讀兩頁，不要寫字"
+      ],
+      "answer": 3,
+      "explanation": "要讀第十頁和第十一頁，是兩頁；Don't write 是不要寫。Open your book 是打開書，不是闔上。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hard-041",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Ben: Can I have some cake?  Mom: Sure! But wash your hands first.  Ben 應該先做什麼？",
+      "choices": [
+        "做蛋糕",
+        "切蛋糕",
+        "洗手",
+        "吃蛋糕"
+      ],
+      "answer": 2,
+      "explanation": "Sure 是可以，但媽媽說 wash your hands first，first 是「先」，所以先洗手，再吃蛋糕。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1",
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-hard-042",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Teacher: Boys, stand up. Girls, sit down.  Ken is a boy. Amy is Ken's sister. Ben is Ken's brother.  誰要站起來？",
+      "choices": [
+        "Ken 和 Ben",
+        "Ken 和 Amy",
+        "Amy 和 Ben",
+        "只有 Ken"
+      ],
+      "answer": 0,
+      "explanation": "男生要站起來。Ken 是男生，Ben 是他的 brother，也是男生；Amy 是 sister，是女生，要坐下。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1",
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "english-g3-hard-043",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Ben 只有星期六和星期日不上學。他說：I don't go to school today. I don't go to school tomorrow.  今天是星期幾？",
+      "choices": [
+        "Friday",
+        "Saturday",
+        "Sunday",
+        "Monday"
+      ],
+      "answer": 1,
+      "explanation": "今天和明天都不上學，只有星期六符合，因為明天是星期日。如果今天是 Sunday，明天星期一就要上學了。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1",
+        "Ac-II-3"
+      ]
+    },
+    {
+      "id": "english-g3-hard-044",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Tom: Is this your book, Amy?  Amy: No. My name is on my book. Look! The name here is Ann.  這本書最可能是誰的？",
+      "choices": [
+        "Amy 的",
+        "Tom 的",
+        "老師的",
+        "Ann 的"
+      ],
+      "answer": 3,
+      "explanation": "Amy 說自己的書上有她的名字，而這本書上寫的是 Ann，所以最可能是 Ann 的。Ann 和 Amy 都是 A 開頭，要看清楚。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-hard-045",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "老師說：Listen to me. Don't look at your book. Don't talk.  哪一位同學做對了？",
+      "choices": [
+        "看著老師安靜聽的小美",
+        "看著老師小聲聊天的小明",
+        "看著課本安靜聽的小華",
+        "看著課本小聲聊天的小安"
+      ],
+      "answer": 0,
+      "explanation": "三個要求是聽老師說、不要看課本、不要講話，要全部做到才對。只做到「安靜」還不夠，也不能看課本。",
+      "difficulty": 3,
+      "status": "draft",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    }
+  ]
+}
