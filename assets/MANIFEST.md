@@ -192,3 +192,7 @@
 | `map/in-ladder.webp` | 閣樓木梯 | 168×440 WebP，透明背景 | 24600 | `ea4dc086b5cc29d48d585657116d3da9f8ae56f320e26e6f07c79c8e6310d069` | ImageGen、ImageMagick，中古奇幻室內立牌，麻繩綁住兩端的九級木梯，踏板間鏤空，正面略俯視、左上光、無地面陰影 |
 | `map/in-sacks.webp` | 麥袋與空麻袋 | 324×236 WebP，透明背景 | 28124 | `a228d493b46ca8338ab0c7cd99944108da29ee0b23cc32e96e84568fb40068af` | ImageGen、ImageMagick，中古奇幻室內立牌，兩個草繩結與折好的空麻袋，布上織著雙紅條，正面略俯視、左上光、無地面陰影 |
 | `map/in-door.webp` | 石拱木門 | 232×328 WebP，透明背景 | 29040 | `a00a487568f8ed60f829fbaae6733f496a51b8d8d171b1af7c702f99b85f1ced` | ImageGen、ImageMagick，中古奇幻室內立牌，圓拱石框、直木板、兩道鍛鐵鉸鏈與圓門環，正面略俯視、左上光、無地面陰影 |
+| `ref/npc-boy.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 116764 | `7d40b944d164bb98cbd92319f5d444dc5e1069db10f0182bbaed43f6441e28a4` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
+| `ref/npc-thomas.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 124032 | `2c40aed4a4c9251ea54953b490e85ca9305ece2847c1bf5a9990b1eb35ea81d3` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
+| `ref/npc-mira.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 113718 | `69bb67b22288da193a37a0bcc88bad1a7eb11b19823474b9c401d4a2688bfa5c` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
+| `ref/npc-rose.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 133610 | `53c055f6aa9ae61871e93f81b357f0ee52b70f873c23e028eef96ea5f3dbbdec` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
