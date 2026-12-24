@@ -111,7 +111,7 @@
 | `foes/loose-page-blank.webp` | 帳頁失名 | 1024×840 WebP，透明背景 | 93836 | `911e5097870282c26e69037ba43c9f161ee37f2fd90683535c137e8918cd0c71` | ImageGen、ImageMagick，歐洲中古失名者，帳頁失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/loose-page-charge.webp` | 帳頁蓄力 | 1024×840 WebP，透明背景 | 80800 | `33417ff5c5837d7900c4cbf5ed383e2ef9726966f8040798fa3a01afbd0af6af` | ImageGen、ImageMagick，歐洲中古失名者，帳頁蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/loose-page-restored.webp` | 帳頁復名 | 1024×840 WebP，透明背景 | 69130 | `a49e8f21bc05ed5ebaab50b1f870a7cf448696d0caa6856292967be57e3c5859` | ImageGen、ImageMagick，歐洲中古失名者，帳頁復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
-| `battle/silent-granary.webp` | 無聲穀窖戰鬥背景 | 1600×900 WebP | 252430 | `ffb45d50d6b4aac6f91fe8baf895b094c8a58dbafbca5fd7ebf8210d121f759e` | ImageGen、ImageMagick，山腹石窖空了十六年，只有穀格一角留有幾粒麥子，兩座燭台、天秤、窗光與空石地 |
+| `battle/silent-granary.webp` | 無聲穀窖戰鬥背景 | 1600×900 WebP | 347252 | `c7f3f556ef3c7c3e4933c320807091eea62fa9d7e9f32f579027627706629053` | ImageGen、ImageMagick，山腹石窖空了十六年，只有木格角落幾粒麥子，遠處書桌上留一盞燈 |
 | `items/pack/art/armor.webp` | 行囊試作・雕紋胸甲 | 256×256 WebP，透明背景 | 13450 | `b2c02d720b33869d2fe0b4659852338bc026a059349af777b588318c6978db5a` | ImageGen、ImageMagick，寫實西歐中古奇幻裝備介面，雕紋胸甲，自然磨損，暖色高光與冷灰暗面 |
 | `items/pack/art/bag.webp` | 行囊試作・黃銅扣旅行皮囊 | 128×128 WebP，透明背景 | 6928 | `18a19064845f6209223f46af28d49464fedff57c7449ebc5a1a6812855b996d6` | ImageGen、ImageMagick，寫實西歐中古奇幻裝備介面，黃銅扣旅行皮囊，自然磨損，暖色高光與冷灰暗面 |
 | `items/pack/art/belt.webp` | 行囊試作・舊皮帶 | 256×256 WebP，透明背景 | 9362 | `98ffeaafdfc4a704f6006fba78830ce113d9e0d6d8578cba687ca2e75e1cc0f5` | ImageGen、ImageMagick，寫實西歐中古奇幻裝備介面，舊皮帶，自然磨損，暖色高光與冷灰暗面 |
@@ -224,3 +224,5 @@
 | `map/rock-a.webp` | 岩石甲 | 276×208 WebP，透明背景 | 9884 | `c1c8bf429eb42a956e7e7acab4cabdf1c52d520069aa3bf26e1aa1860356b426` | ImageGen、ImageMagick，中古歐洲奇幻，粗圓岩石，邊緣覆苔，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/rock-b.webp` | 岩石乙 | 280×232 WebP，透明背景 | 9676 | `91496e6aab09cfa5e2d0b76975e12bbb4a3629ede8ea594cf3ee18ce3efbba41` | ImageGen、ImageMagick，中古歐洲奇幻，稜角岩塊與一線白色石英，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/cliff.webp` | 山壁 | 316×268 WebP，透明背景 | 15584 | `3253ee3287011b7f7a98d10e3e7e9f11fbdda73c0bef8e758e55264267e647b6` | ImageGen、ImageMagick，中古歐洲奇幻，直立陡峭灰色岩層，崖頂草皮，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `battle/three-lamps-harbor.webp` | 三燈港戰鬥背景 | 1600×900 WebP | 279148 | `391003984a840c3a2c58451f77500a07bc381387432c4ec3f72a42f194de8d85` | ImageGen、ImageMagick，霧中的黃昏石棧橋，兩燈亮、一燈熄，漁網與木箱置於邊緣，中央留空 |
+| `battle/thunder-cliff.webp` | 雷痕崖戰鬥背景 | 1600×900 WebP | 325792 | `5c6844bbadd852f4dfd1985e589a5632691cd85c483a98fb51b4260b44a7cec0` | ImageGen、ImageMagick，暴風前的高原，東歪的樹與石堆路標，遠方雲下閃過一道細光 |
