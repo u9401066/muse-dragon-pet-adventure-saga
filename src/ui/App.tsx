@@ -12,6 +12,7 @@ import type { Gains, GameAction, Result } from '../save/actions.ts';
 import { Book, type Backend } from '../save/book.ts';
 import { parseSave } from '../save/schema.ts';
 import { defaultSave, type DragonStage, type Grade, type TimeMode } from '../save/types.ts';
+import { sound } from './audio.ts';
 import { Bag } from './Bag.tsx';
 import { BattlePanel } from './BattlePanel.tsx';
 import { content, foeById, foes, itemById, journey, kingdom, lookup, places, storyOf, terrain, zoneById, zoneNamed, zones } from './content.ts';
@@ -72,7 +73,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     let alive = true;
     World.boot(stage.current!).then((w) => { if (alive) setWorld(w); }, (e: unknown) => { console.error('世界啟動失敗', e); setFailed(true); });
     if (given) setBackend(given); else void openBackend().then((b) => { if (alive) setBackend(b); });
-    const off = [on('near', setNear), on('place', setPlace), on('fps', (f) => setFps(Math.round(f))),
+    const off = [on('near', setNear), on('place', setPlace), on('fps', (f) => setFps(Math.round(f))), on('step', (g) => sound.play(`step-${g}`)),
       on('travel', (t) => {
         setTravel(t); at.current = t.at;
         const last = walked.current.at(-1);
@@ -93,7 +94,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   useEffect(() => { if (backend) void list(backend); }, [backend]);
 
   const save = book.current?.save ?? null;
-  const act = (a: GameAction): Result => book.current!.act(a);
+  const act = (a: GameAction): Result => { const r = book.current!.act(a); sound.cue(a.type, r); return r; };
+  useEffect(() => { if (save) sound.enable(save.settings.sound); }, [save?.settings.sound]);
   const cheer = (g: Gains) => { const text = gainText(g); if (text) setToast((t) => ({ text, id: (t?.id ?? 0) + 1 })); };
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 2600); return () => clearTimeout(t); }, [toast]);
 
@@ -137,6 +139,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     else if (stay) { const s = stopOf(stay); at.current = [s.at[0], s.at[1] + 16]; }
     else at.current = START;
     if (begin) act({ type: 'time', mode: data.settings.time }); else act({ type: 'tick' });
+    if (sound.chosen !== null && sound.chosen !== data.settings.sound) act({ type: 'sound', on: sound.chosen });
     if (pos && stay) goZone(stay, pos.at); else goKingdom();
   };
   const begin = (slot: number, grade: Grade, time: TimeMode) => { const s = defaultSave('小騎士', grade); s.settings.time = time; open(slot, s, true); };
@@ -178,6 +181,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const target = stopOf(heading ?? zones[0]!);
   const way = travel ? bearing(kingdom.geo, travel.at, target.at) : null;
   const here = zoneNamed(place?.name);
+  const reading = overlay?.kind === 'story' && storyOf(zone).nodes[told.at ?? overlay.at]?.type === 'passage';
+  const tune = overlay?.kind === 'battle' ? 'battle' : reading || overlay?.kind === 'nest' || overlay?.kind === 'shop' ? 'quiet' : where === 'zone' ? 'town' : 'road';
+  useEffect(() => sound.music(tune), [tune]);
   const o = overlay, grade = save?.player.grade ?? 3;
   const foe = o?.kind === 'ask' ? foeById(o.o.foe!) : null;
   const wants = save && (save.dragon.needs.hunger < 30 || nextStage(save)?.ready);
@@ -188,7 +194,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const missed = (save?.progress.wrongBook ?? []).flatMap((id) => { const q = lookup(id); return q ? [{ id, ...q }] : []; });
 
   return (
-    <main className="phone">
+    <main className="phone" onClick={(e) => { sound.unlock(); const b = (e.target as Element).closest('button, label'); if (b) sound.play(b.matches('.bubble, .book .go, .letter .go') ? 'page' : 'tap'); }}>
       <div ref={stage} className="stage" />
       {where === 'title' && <Title slots={slots} where={backend?.where ?? 'none'} ready={!!world} failed={failed} error={slotError}
         onOpen={(i) => { const s = slots![i]; if (s && 'save' in s) open(i, s.save); }} onNew={begin} onRetry={() => void list(backend!)}

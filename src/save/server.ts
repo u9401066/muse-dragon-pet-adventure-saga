@@ -22,6 +22,7 @@ const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('move'), zone: text, at: point, walked: z.array(point).max(4000).optional() }),
   z.object({ type: z.literal('found'), room: z.enum(ROOMS as [RoomSlug, ...RoomSlug[]]) }),
   z.object({ type: z.literal('time'), mode: z.enum(['standard', 'relaxed', 'off']) }),
+  z.object({ type: z.literal('sound'), on: z.boolean() }),
   z.object({ type: z.literal('feed'), item: text.optional() }),
   z.object({ type: z.literal('buy'), shop: text, item: text }), z.object({ type: z.literal('sell'), item: text }), z.object({ type: z.literal('haggle'), choice: z.number().int().min(0).max(9) }),
   z.object({ type: z.literal('equip'), item: text }), z.object({ type: z.literal('place'), item: text }), z.object({ type: z.literal('use'), item: text }), z.object({ type: z.literal('open'), zone: text, object: text }),

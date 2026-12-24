@@ -205,6 +205,12 @@ describe('edge：伺服器結算（Muse space）', () => {
     for (const actions of [[{ type: 'work', source: 'x', events: ['taskDone'] }], [{ type: 'roam', room: 'ai-kou', line: 'x' }], [{ type: 'win' }]]) expect(() => settleBatch(s, { id: 'x', actions }, T0, content)).toThrow();
     expect(() => settleBatch(null, { id: 'x', actions: [] }, T0, content)).toThrow('找不到');
   });
+  test('作答時間與聲音可以改；格式不對整批退回，其他進度不變', () => {
+    const { save } = settleBatch(s, { id: 'set', actions: [{ type: 'sound', on: false }, { type: 'time', mode: 'relaxed' }] }, T0, content);
+    expect(save.settings).toEqual({ ...s.settings, sound: false, time: 'relaxed' });
+    expect([save.dragon.xp, save.player.coins]).toEqual([s.dragon.xp, s.player.coins]);
+    expect(() => settleBatch(s, { id: 'bad', actions: [{ type: 'sound', on: 'yes' }] }, T0, content)).toThrow();
+  });
   test('排程與孩子同時改存檔不衝突；逾時重送不漏也不重複', async () => {
     let row: unknown = null, lost = true;
     const backend: Backend = { where: 'cloud', read: async () => row, write: async () => { throw new Error('不該整份寫入'); }, remove: async () => {},

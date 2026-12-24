@@ -47,6 +47,7 @@
 - [docs/battle.md](docs/battle.md) — 校銘戰設計與接手說明（Codex 負責）
 - [docs/muse-tasks.md](docs/muse-tasks.md) — 給 Muse 的任務單：把養成接進 space
 - [docs/shop.md](docs/shop.md) — 商店與商品（商品由 Codex 負責）
+- [docs/audio.md](docs/audio.md) — 聲音：音效名稱、四首曲子、如何新增
 - [docs/art-tasks.md](docs/art-tasks.md) — 給 Codex 的美術任務單
 - [WORLD.md](WORLD.md) — 世界觀、年表、五位塔主、NPC、文本準則
 - [GAME-DESIGN.md](GAME-DESIGN.md) — 遊戲企劃、雙成長線、完整 RPG 要素

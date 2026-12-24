@@ -5,6 +5,7 @@ import { answer, canUse, cast, COST, draw, heal, inscriptionOf, intentOf, MAX_ST
 import { speedBonus, timeLimit } from '../engine/foe.ts';
 import type { Gains } from '../save/actions.ts';
 import type { TimeMode } from '../save/types.ts';
+import { sound } from './audio.ts';
 import { questionsFor } from './content.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { dataUri } from './world/figures.ts';
@@ -61,7 +62,7 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, friend
   useEffect(() => {
     if (!late || !live) return;
     const r = timeout(duel, foe);
-    if (r.taken || r.blocked) scene.strike(r.taken, r.blocked, intent === 'heavy');
+    if (r.taken || r.blocked) { scene.strike(r.taken, r.blocked, intent === 'heavy'); sound.play(r.blocked ? 'guard' : 'hurt', 0.14); }
     setDuel(r.next);
     setNote(intent === 'charge' ? '時間到了，牠還在蓄力。題目還在，慢慢想。' : '時間到，牠先動了。題目還在，慢慢想。');
     if (r.next.hp <= 0) setOver('lost');
@@ -73,8 +74,8 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, friend
     const right = i === s.answer, r = answer(duel, right, q, foe, late ? 0 : speedBonus(left, limit));
     setPicked(i); setDuel(r.next); setNote('');
     gain(onAnswer(q, q.choices!.indexOf(s.choices[i]!)));
-    if (right) scene.slash(r.dealt);
-    if (r.taken || r.blocked) scene.strike(r.taken, r.blocked, intent === 'heavy', right ? 700 : 0);
+    if (right) { scene.slash(r.dealt); sound.play('slash', 0.1); }
+    if (r.taken || r.blocked) { scene.strike(r.taken, r.blocked, intent === 'heavy', right ? 700 : 0); sound.play(r.blocked ? 'guard' : 'hurt', right ? 0.84 : 0.14); }
   };
   const forward = () => {
     if (duel.foeHp <= 0) return setOver('won');
@@ -84,7 +85,7 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, friend
   const use = (skill: Skill) => {
     const r = cast(duel, skill);
     if (r.next === duel) return;
-    setDuel(r.next);
+    setDuel(r.next); sound.play(skill);
     if (skill === 'guard') { scene.guard(); setNote('護盾展開，可以擋下一次攻擊。'); }
     else if (skill === 'breath') { scene.breath(r.dealt); setNote('幼龍吐出龍息！'); }
     else { scene.combo(r.dealt); setNote('希爾薇與幼龍一起出手！'); }

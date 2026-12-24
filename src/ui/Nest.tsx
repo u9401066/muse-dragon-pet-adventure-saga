@@ -9,7 +9,7 @@ import { portraitOf } from './art.ts';
 import { ACTOR_ART, dragonActor } from './battle-art.ts';
 import { itemById } from './content.ts';
 import { iconOf } from './item-art.ts';
-import { TimeChoice } from './Title.tsx';
+import { SoundChoice, TimeChoice } from './Title.tsx';
 
 export const dragonImage = (stage: DragonStage, expr = 'neutral'): string =>
   (dragonActor(stage) === 'dragon' ? portraitOf('dragon', expr) : undefined) ?? ACTOR_ART[dragonActor(stage)]!.poses.idle;
@@ -62,6 +62,7 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onClose 
           <p className="soft">每位夥伴每天第一次練習贏了，會送你 1 顆星莓。</p>
           <div className="friends">{friends.map((f) => <button key={f.id} type="button" className="quiet" onClick={() => onPractice(f)}>{f.friend}{save.daily.practiced.includes(f.id) && <small>今天練過了</small>}</button>)}</div></div>}
         <TimeChoice value={save.settings.time} onChange={(mode) => act({ type: 'time', mode })} />
+        <SoundChoice on={save.settings.sound} onChange={(on) => act({ type: 'sound', on })} />
         <p className="soft" role="status">{STATE[state]}</p>
       </div>
       <button type="button" className="go" onClick={onClose}>繼續旅程</button>
