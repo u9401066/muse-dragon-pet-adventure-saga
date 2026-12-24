@@ -319,3 +319,7 @@
 | `ref/npc-cian.webp` | 席恩人物設定圖 | 1600×1000 WebP | 130368 | `d4f7ab091b878f1d1a26ced534b9fc1cbec01772aaf3e314c9613cbd9f20c467` | ImageGen、ImageMagick、SVG，1.79 公尺，亞麻色束髮、沾泥深藍長袍、厚簿子與舊紙條，附希爾薇等比例剪影與色票 |
 | `ref/npc-cian-boy.webp` | 少年席恩人物設定圖 | 1600×1000 WebP | 134798 | `3ba821d8efc96acbb18dd47297aeee52fbb12b538137f41f90bc04d0e6b54d31` | ImageGen、ImageMagick、SVG，1.58 公尺，十四歲短髮，袖口捲三摺，攜銅鈴舌布袋與結霜手套，附希爾薇等比例剪影與色票 |
 | `ref/npc-elaine.webp` | 伊蓮人物設定圖 | 1600×1000 WebP | 161570 | `3d27b679b1d26112a4b28143f8db8c4ad2194987f9554599c50d38ee0824487a` | ImageGen、ImageMagick、SVG，1.72 公尺，深色亂髮、褪色星圖刺繡長袍與黃銅星盤，附希爾薇等比例剪影與色票 |
+| `ref/npc-clerk.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 111978 | `9a09fce9927d09b2660a5dbfc9b06f4f437d4f158d2d17891bc73a0336370b2d` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `ref/npc-torben.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 116636 | `22ee71474c6199856402a96b464104102ff5d310b92dc8b1a1236ba1ce19224c` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `ref/npc-dugan.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 117768 | `c7ffd5d419c99921483d76e0bbeebafac62a68ae875aa21dbedbc4f19f63548f` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
+| `ref/npc-ada.webp` | 石磨鎮、商鋪與礦工・人物設定 | 1600x1000 WebP | 107170 | `78844d755bf66f69e73ef9a0405b114ef885313e495ac8fc02f6a1b16664d6d2` | ImageGen 原創、ImageMagick 裁切轉檔，希爾薇 1.60m 比例對照 |
