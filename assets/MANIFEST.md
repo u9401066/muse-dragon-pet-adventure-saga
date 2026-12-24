@@ -226,3 +226,5 @@
 | `map/cliff.webp` | 山壁 | 316×268 WebP，透明背景 | 15584 | `3253ee3287011b7f7a98d10e3e7e9f11fbdda73c0bef8e758e55264267e647b6` | ImageGen、ImageMagick，中古歐洲奇幻，直立陡峭灰色岩層，崖頂草皮，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `battle/chime-watch.webp` | 風鈴哨塔戰鬥背景 | 1600×900 WebP | 318904 | `ba845121d6d89fa3c982a12432e698c3f6f7508594c4b3121adf83918ec147c8` | ImageGen、ImageMagick，雲海上的石造塔頂，十二組銅管風鈴靜垂，左端繫布條，下方三分之一留作平地 |
 | `battle/east-post.webp` | 東境哨站戰鬥背景 | 1600×900 WebP | 291544 | `7b8a0c92849f42f326466998559e23f7f76510bd089143f5fb15b49257b6fdfa` | ImageGen、ImageMagick，晨霧中的營地，烽火台旁有拒馬，空旗座立在瞭望台前，下方三分之一留作平地 |
+| `battle/turnback-reef.webp` | 回頭礁戰鬥背景 | 1600×900 WebP | 306236 | `808909df595b1f3c939118451ac5ecd05fc6879995a920bd1ffb82444b309ff0` | ImageGen、ImageMagick，退潮的濕亮礁岸，沉船僅餘半截，桅杆繫著褪色紅緞帶，下方三分之一留作平地 |
+| `battle/east-bridge.webp` | 東橋遺址戰鬥背景 | 1600×900 WebP | 318832 | `e031938026220c2e83862ebde42a6ab8a659939c46f76f855930bdbb2cd17a27` | ImageGen、ImageMagick，乾河床旁立著舊界碑，夕陽照過石拱橋斷處，下方三分之一留作平地 |

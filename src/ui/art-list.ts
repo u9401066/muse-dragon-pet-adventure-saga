@@ -51,9 +51,11 @@ import portrait20 from '../../assets/portraits/sylvie-surprised.webp';
 import portrait21 from '../../assets/portraits/thomas-moved.webp';
 import portrait22 from '../../assets/portraits/thomas-neutral.webp';
 import backdrop0 from '../../assets/battle/chime-watch.webp';
-import backdrop1 from '../../assets/battle/east-post.webp';
-import backdrop2 from '../../assets/battle/millstone-dawn.webp';
-import backdrop3 from '../../assets/battle/silent-granary.webp';
+import backdrop1 from '../../assets/battle/east-bridge.webp';
+import backdrop2 from '../../assets/battle/east-post.webp';
+import backdrop3 from '../../assets/battle/millstone-dawn.webp';
+import backdrop4 from '../../assets/battle/silent-granary.webp';
+import backdrop5 from '../../assets/battle/turnback-reef.webp';
 import scene0 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
 export const ITEM: Readonly<Record<string, string>> = {
   'blue-quill': item0,
@@ -112,9 +114,11 @@ export const PORTRAIT: Readonly<Record<string, string>> = {
 };
 export const BACKDROP: Readonly<Record<string, string>> = {
   'chime-watch': backdrop0,
-  'east-post': backdrop1,
-  'millstone-dawn': backdrop2,
-  'silent-granary': backdrop3,
+  'east-bridge': backdrop1,
+  'east-post': backdrop2,
+  'millstone-dawn': backdrop3,
+  'silent-granary': backdrop4,
+  'turnback-reef': backdrop5,
 };
 export const SCENE: Readonly<Record<string, string>> = {
   'ch-g5-silent-granary--t01': scene0,
