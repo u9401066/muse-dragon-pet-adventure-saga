@@ -1,116 +1,182 @@
-/** 依地區格子畫出墨線淡彩小鎮。換成繪圖工具產生的底圖時，只要保持格線一致即可 */
-import type { Zone } from '../../content/schema.ts';
-import { TILE, tileAt } from '../../engine/map.ts';
-import { canvas, Ink, INK, PAPER, RED, WASH } from './ink.ts';
+/** 戶外立牌：房屋、糧倉、磨坊、樹、山壁與小物件。全部用程式畫一次後重複使用；有正式圖時由 props.ts 換掉 */
+import { canvas, Ink, INK, PAPER, RED, WASH, type Pt } from './ink.ts';
 
-const T = TILE;
+const pick = <V,>(ink: Ink, list: readonly V[]): V => list[Math.min(list.length - 1, Math.floor(ink.rnd(0, list.length)))]!;
+const clip = (ink: Ink, pts: readonly Pt[], draw: () => void) => { const g = ink.g; g.save(); g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.clip(); draw(); g.restore(); };
+const dark = (ink: Ink, pts: readonly Pt[], a: number) => ink.poly(pts, '#2a1a10', 0, a, 0);
+const GREY = ['#a59b86', '#b3a993', '#988e7a', '#bcb19a'] as const;
 
-function paper(ink: Ink, w: number, h: number): void {
-  ink.g.fillStyle = PAPER; ink.g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 46; i++) ink.blot(ink.rnd(0, w), ink.rnd(0, h), ink.rnd(60, 190), '#b98f4e', ink.rnd(0.04, 0.11));
+/** 石砌牆：大小不一的石塊與深色灰縫 */
+function masonry(ink: Ink, x: number, y: number, w: number, h: number, tones: readonly string[] = GREY, course = 10): void {
+  clip(ink, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], () => {
+    const g = ink.g; g.fillStyle = '#5f5646'; g.fillRect(x, y, w, h);
+    for (let b = y, k = 0; b < y + h; b += course, k++) for (let a = x - (k % 2) * 9 - 3; a < x + w;) {
+      const wide = ink.rnd(course * 1.3, course * 2.4);
+      g.fillStyle = pick(ink, tones); g.beginPath(); g.roundRect(a + 0.7, b + 0.7, wide - 1.4, course - 1.4, 2.2); g.fill();
+      g.strokeStyle = '#fff4d4'; g.globalAlpha = 0.35; g.lineWidth = 0.9; g.beginPath(); g.moveTo(a + 3, b + 1.6); g.lineTo(a + wide - 4, b + 1.6); g.stroke(); g.globalAlpha = 1;
+      a += wide;
+    }
+  });
+  ink.poly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], null, 2, 1, 0.5);
+}
+const plaster = (ink: Ink, pts: readonly Pt[], tone = '#e9dab2') => { ink.poly(pts, tone, 1.8, 1, 0.5); clip(ink, pts, () => { const [x, y] = pts[0]!; for (let i = 0; i < 16; i++) ink.blot(x + ink.rnd(0, 160), y + ink.rnd(-80, 80), ink.rnd(10, 26), i % 2 ? '#a88a55' : '#fff5d8', 0.16); }); };
+/** 木樑：深色粗線加一道亮邊 */
+const beam = (ink: Ink, a: Pt, b: Pt, w = 5.5) => { ink.line([a, b], w + 2.2, INK, 1, 0.2); ink.line([a, b], w, '#6d4626', 1, 0.2); ink.line([[a[0] - 1, a[1] - 1], [b[0] - 1, b[1] - 1]], 1.1, '#b98650', 0.7, 0.2); };
+
+/** 屋瓦：逐片畫出弧形的木瓦，右側較暗，屋脊較亮 */
+function roof(ink: Ink, pts: readonly Pt[], tones: readonly string[], light = 0): void {
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), l = Math.min(...xs), r = Math.max(...xs), t = Math.min(...ys), b = Math.max(...ys), g = ink.g;
+  clip(ink, pts, () => {
+    g.fillStyle = tones[0]!; g.fillRect(l, t, r - l, b - t);
+    for (let y = b - 9, k = 0; y > t - 12; y -= 8, k++) for (let x = l - (k % 2) * 6; x < r + 6; x += 12) {
+      g.fillStyle = pick(ink, tones); g.strokeStyle = INK; g.lineWidth = 0.9; g.beginPath(); g.moveTo(x, y - 1); g.lineTo(x, y + 7); g.quadraticCurveTo(x + 6, y + 13, x + 12, y + 7); g.lineTo(x + 12, y - 1); g.fill(); g.globalAlpha = 0.5; g.stroke(); g.globalAlpha = 1;
+    }
+    for (let i = 0; i < 5; i++) ink.blot(ink.rnd(l, r), ink.rnd((t + b) / 2, b), ink.rnd(9, 20), '#6f7d3f', 0.4); // 青苔
+    const s = g.createLinearGradient(l, t, r, t + (b - t) * 0.4); s.addColorStop(0, '#fff0c23a'); s.addColorStop(0.5, '#fff0c200'); s.addColorStop(1, `rgba(35,20,14,${0.42 - light})`); g.fillStyle = s; g.fillRect(l, t, r - l, b - t);
+    const e = g.createLinearGradient(0, b - 16, 0, b); e.addColorStop(0, '#23140e00'); e.addColorStop(1, '#23140e66'); g.fillStyle = e; g.fillRect(l, b - 16, r - l, 16);
+  });
+  ink.poly(pts, null, 2.6, 1, 0.9);
 }
 
-/** 地面：紙、草地淡彩、道路、河 */
-export function drawGround(zone: Zone, scale: number): HTMLCanvasElement {
-  const cols = zone.rows[0]!.length, rows = zone.rows.length;
-  return canvas(cols * T, rows * T, scale, (ink) => {
-    paper(ink, cols * T, rows * T);
-    const each = (chars: string, fn: (x: number, y: number, c: number, r: number) => void) => {
-      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (chars.includes(tileAt(zone, c, r))) fn(c * T + T / 2, r * T + T / 2, c, r);
-    };
-    each('.TH', (x, y) => ink.blot(x + ink.rnd(-9, 9), y + ink.rnd(-9, 9), 46, WASH.grass, 0.3));
-    each('#', (x, y) => ink.blot(x, y, 52, WASH.rock, 0.42));
-    each('=B', (x, y) => ink.blot(x + ink.rnd(-3, 3), y, 38, WASH.path, 0.62));
-    each('~B', (x, y) => { ink.g.fillStyle = WASH.water; ink.g.globalAlpha = 0.85; ink.g.fillRect(x - T / 2 - 1, y - T / 2 - 1, T + 2, T + 2); ink.g.globalAlpha = 1; });
-    // 岸線與水紋
-    each('~B', (x, y, c, r) => {
-      const l = x - T / 2, t = y - T / 2;
-      if (!'~B'.includes(tileAt(zone, c, r - 1))) { ink.line([[l, t], [l + T, t]], 2.4, INK, 1, 2.4); ink.hatch(l, t + 2, T, 9, 7, 0.45); }
-      if (!'~B'.includes(tileAt(zone, c, r + 1))) ink.line([[l, t + T], [l + T, t + T]], 2.2, INK, 1, 2.4);
-      if (tileAt(zone, c, r) === '~') for (let i = 0; i < 2; i++) { const a = l + ink.rnd(4, 18), b = t + ink.rnd(14, 42); ink.line([[a, b], [a + 8, b - 3], [a + 17, b], [a + 26, b - 2]], 1, INK, 0.5); }
-    });
-    // 橋板
-    each('B', (x, y, c, r) => {
-      const l = x - T / 2, t = y - T / 2;
-      ink.g.fillStyle = WASH.wood; ink.g.fillRect(l, t - 2, T, T + 4);
-      for (let i = 0; i < 5; i++) ink.line([[l, t + i * 10 + 2], [l + T, t + i * 10 + 2]], 1.2, INK, 0.8);
-      if (tileAt(zone, c - 1, r) !== 'B') ink.line([[l + 2, t - 4], [l + 2, t + T + 4]], 4);
-      if (tileAt(zone, c + 1, r) !== 'B') ink.line([[l + T - 2, t - 4], [l + T - 2, t + T + 4]], 4);
-    });
-    // 路緣、碎石、草
-    each('=', (x, y, c, r) => {
-      const l = x - T / 2, t = y - T / 2;
-      for (const [dc, a, b] of [[-1, [l, t], [l, t + T]], [1, [l + T, t], [l + T, t + T]]] as const)
-        if (tileAt(zone, c + dc, r) === '.') ink.line([[a[0], a[1] + 4], [b[0], b[1] - 8]], 1.1, INK, 0.5, 2.5);
-      for (const [dr, yy] of [[-1, t], [1, t + T]] as const)
-        if (tileAt(zone, c, r + dr) === '.') ink.line([[l + 4, yy], [l + T - 8, yy]], 1.1, INK, 0.5, 2.5);
-      if (ink.rnd() < 0.5) { const a = x + ink.rnd(-15, 15), b = y + ink.rnd(-15, 15); ink.line([[a, b], [a + 5, b - 2], [a + 8, b + 1]], 1, INK, 0.45); }
-    });
-    each('.', (x, y) => {
-      if (ink.rnd() < 0.55) { const a = x + ink.rnd(-17, 17), b = y + ink.rnd(-15, 17); ink.line([[a - 5, b - 7], [a - 2, b], [a, b - 10]], 1.1, INK, 0.65); ink.line([[a + 2, b], [a + 6, b - 7]], 1.1, INK, 0.65); }
-      else if (ink.rnd() < 0.22) { const a = x + ink.rnd(-14, 14), b = y; for (let i = 0; i < 3; i++) { ink.g.fillStyle = RED; ink.g.globalAlpha = 0.7; ink.g.beginPath(); ink.g.arc(a + i * 6, b + (i % 2) * 4, 1.9, 0, 7); ink.g.fill(); ink.g.globalAlpha = 1; } }
-    });
-  }, 11);
+/** 鉛條菱格窗，附木窗框與窗台；lit 為點著燭火 */
+export function pane(ink: Ink, x: number, y: number, w: number, h: number, lit: boolean): void {
+  const g = ink.g; ink.poly([[x - 3, y - 3], [x + w + 3, y - 3], [x + w + 3, y + h + 3], [x - 3, y + h + 3]], '#6d4626', 1.6, 1, 0.3);
+  const s = g.createLinearGradient(0, y, 0, y + h); s.addColorStop(0, lit ? '#f6b84a' : '#56656b'); s.addColorStop(1, lit ? '#ffe39a' : '#7e8c8a'); g.fillStyle = s; g.fillRect(x, y, w, h);
+  clip(ink, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], () => { for (let i = -h; i < w + h; i += 6.5) { ink.line([[x + i, y], [x + i + h, y + h]], 0.9, INK, 0.75, 0); ink.line([[x + i, y + h], [x + i + h, y]], 0.9, INK, 0.75, 0); } });
+  ink.line([[x + w / 2, y], [x + w / 2, y + h]], 2, '#4a2f1a', 1, 0); ink.line([[x - 5, y + h + 4], [x + w + 5, y + h + 4]], 3.4, '#4a2f1a', 1, 0.2);
 }
+/** 拱形木門：石框、鐵鉸鍊與門環 */
+function door(ink: Ink, cx: number, base: number, w: number, h: number, leaves = 1): void {
+  const g = ink.g, arch = (e: number) => { g.beginPath(); g.moveTo(cx - w / 2 - e, base); g.lineTo(cx - w / 2 - e, base - h * 0.68); g.quadraticCurveTo(cx - w / 2 - e, base - h - e, cx, base - h - e); g.quadraticCurveTo(cx + w / 2 + e, base - h - e, cx + w / 2 + e, base - h * 0.68); g.lineTo(cx + w / 2 + e, base); g.closePath(); };
+  g.strokeStyle = INK; arch(6); g.fillStyle = '#b9ae97'; g.fill(); g.lineWidth = 1.8; g.stroke();
+  for (let i = 0; i < 9; i++) { const a = Math.PI * (1 + i / 8), x = cx + Math.cos(a) * (w / 2 + 3), y = base - h * 0.62 + Math.sin(a) * h * 0.42; ink.line([[x - Math.cos(a) * 3, y - Math.sin(a) * 3], [x + Math.cos(a) * 4, y + Math.sin(a) * 4]], 1, INK, 0.6, 0); }
+  arch(0); g.fillStyle = '#7a4d28'; g.fill(); g.save(); arch(0); g.clip();
+  for (let x = cx - w / 2; x < cx + w / 2; x += 7) { g.fillStyle = '#c08a4e'; g.globalAlpha = 0.22; g.fillRect(x + 1, base - h, 1.4, h); g.globalAlpha = 1; ink.line([[x, base], [x, base - h]], 1, INK, 0.7, 0.2); }
+  for (const y of [base - h * 0.2, base - h * 0.62]) { ink.line([[cx - w / 2, y], [cx + w / 2, y]], 3, '#2c2620', 1, 0.2); for (let x = cx - w / 2 + 4; x < cx + w / 2; x += 8) { g.fillStyle = '#8a8276'; g.beginPath(); g.arc(x, y, 1, 0, 7); g.fill(); } }
+  if (leaves === 2) ink.line([[cx, base], [cx, base - h]], 2.4, INK, 1, 0);
+  g.restore(); arch(0); g.lineWidth = 2; g.stroke();
+  for (const x of leaves === 2 ? [cx - 6, cx + 6] : [cx + w / 2 - 7]) { g.strokeStyle = '#e2b84f'; g.lineWidth = 1.8; g.beginPath(); g.arc(x, base - h * 0.42, 3, 0, 7); g.stroke(); }
+  ink.poly([[cx - w / 2 - 9, base + 3], [cx - w / 2 - 6, base - 3], [cx + w / 2 + 6, base - 3], [cx + w / 2 + 9, base + 3]], '#c9bea6', 1.5, 1, 0.4);
+}
+function chimney(ink: Ink, x: number, top: number, bottom: number, w = 20): void {
+  masonry(ink, x, top, w, bottom - top, ['#a08d78', '#8f7c68', '#ad9b85'], 8); dark(ink, [[x + w * 0.6, top], [x + w, top], [x + w, bottom], [x + w * 0.6, bottom]], 0.28);
+  ink.poly([[x - 4, top + 5], [x - 4, top - 2], [x + w + 4, top - 2], [x + w + 4, top + 5]], '#8f7c68', 1.8, 1, 0.3);
+}
+export function cask(ink: Ink, x: number, base: number, w: number, h: number): void {
+  const g = ink.g; g.beginPath(); g.moveTo(x, base); g.quadraticCurveTo(x - w * 0.14, base - h / 2, x, base - h); g.lineTo(x + w, base - h); g.quadraticCurveTo(x + w * 1.14, base - h / 2, x + w, base); g.closePath(); g.fillStyle = '#a87843'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.8; g.stroke();
+  for (const k of [0.25, 0.5, 0.75]) ink.line([[x + w * k, base - 1], [x + w * k, base - h + 1]], 0.9, INK, 0.55, 0.2);
+  for (const k of [0.2, 0.8]) ink.line([[x - w * 0.07, base - h * k], [x + w * 1.07, base - h * k]], 3, '#4c4a46', 1, 0.2);
+  dark(ink, [[x + w * 0.66, base], [x + w * 0.66, base - h], [x + w, base - h], [x + w * 1.06, base - h / 2], [x + w, base]], 0.24);
+  g.fillStyle = '#c69a62'; g.beginPath(); g.ellipse(x + w / 2, base - h, w / 2, w * 0.17, 0, 0, 7); g.fill(); g.stroke();
+}
+const ivy = (ink: Ink, x: number, base: number, h: number) => { const g = ink.g; for (let i = 0; i < h * 0.9; i++) { const y = base - ink.rnd(0, h), s = 1 - (base - y) / h; g.fillStyle = pick(ink, ['#5f7034', '#76863f', '#4e5d2b']); g.beginPath(); g.ellipse(x + ink.rnd(-9, 9) * (0.4 + s), y, 3, 2.3, ink.rnd(0, 3), 0, 7); g.fill(); } };
+const box = (ink: Ink, x: number, y: number, w: number) => { ink.poly([[x, y], [x + w, y], [x + w - 2, y + 6], [x + 2, y + 6]], '#7a4d28', 1.3, 1, 0.3); for (let i = 3; i < w; i += 5) { const g = ink.g; g.fillStyle = '#6f8038'; g.beginPath(); g.arc(x + i, y - 1, 3, 0, 7); g.fill(); g.fillStyle = i % 2 ? '#c0432e' : '#f1e6c6'; g.beginPath(); g.arc(x + i, y - 3, 1.8, 0, 7); g.fill(); } };
 
-/** 山壁：畫在格子上方，形成遮擋與高度 */
-export const drawRock = (seed: number) => canvas(72, 96, 2, (ink) => {
-  const top = ink.rnd(6, 24), px = ink.rnd(28, 44);
-  ink.poly([[4, 94], [ink.rnd(12, 18), 52], [px, top], [ink.rnd(54, 58), 46], [68, 94]], PAPER, 0, 1, 2);
-  ink.poly([[4, 94], [15, 52], [px, top], [56, 46], [68, 94]], WASH.rock, 0, 0.35, 2);
-  ink.poly([[px, top], [px + 4, 50], [px - 3, 94], [68, 94], [56, 46]], INK, 0, 0.22, 2);
-  for (let i = 0; i < 6; i++) ink.line([[px + 2 + i * 3, top + 16 + i * 9], [px + 14 + i * 3.4, top + 30 + i * 9]], 1.1, INK, 0.65);
-  ink.line([[4, 94], [15, 52], [px, top]], 2, INK, 1, 1.6); ink.line([[px, top], [56, 46], [68, 94]], 2.8, INK, 1, 1.6);
-}, seed);
+const RED_ROOF = ['#a4523a', '#b3614a', '#97472f', '#ad5a3c'] as const, SLATE = ['#6d7078', '#7b7f86', '#5f636c', '#747a80'] as const;
 
-export const drawTree = (seed: number) => canvas(72, 92, 2, (ink) => {
-  ink.g.fillStyle = INK; ink.g.globalAlpha = 0.16; ink.g.beginPath(); ink.g.ellipse(38, 86, 24, 6, 0, 0, 7); ink.g.fill(); ink.g.globalAlpha = 1;
-  ink.poly([[31, 86], [33, 58], [40, 58], [42, 86]], WASH.wood, 1.8);
-  const blobs = [[20, 48, 15], [52, 48, 15], [36, 28, 19], [24, 34, 13], [48, 33, 13], [36, 50, 15]] as const, g = ink.g;
-  g.fillStyle = INK; for (const [x, y, r] of blobs) { g.beginPath(); g.arc(x, y, r + 1.8, 0, 7); g.fill(); }
-  g.fillStyle = '#d9d09a'; for (const [x, y, r] of blobs) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
-  g.save(); g.beginPath(); for (const [x, y, r] of blobs) { g.moveTo(x + r, y); g.arc(x, y, r, 0, 7); } g.clip();
-  g.fillStyle = WASH.leaf; g.globalAlpha = 0.55; g.fillRect(0, 0, 72, 70); g.fillStyle = INK; g.globalAlpha = 0.2; g.beginPath(); g.ellipse(56, 52, 24, 34, 0.5, 0, 7); g.fill(); g.restore();
-  for (let i = 0; i < 9; i++) { const a = ink.rnd(16, 50), b = ink.rnd(20, 54); ink.line([[a, b], [a + 4, b + 3], [a + 8, b]], 1.1, INK, 0.6); }
-}, seed);
+/** 民房：石砌底、木桁架、陡屋頂。1 為橫脊加老虎窗，2 為正面山牆 */
+export const drawHouse = (style: number, lit: boolean) => canvas(188, 212, 2, (ink) => {
+  const L = 24, R = 164, B = 206, M = B - 24, top = 122;
+  if (style === 1) chimney(ink, 44, 14, 80); else chimney(ink, 136, 24, 118);
+  plaster(ink, [[L, M], [L, top], [R, top], [R, M]]);
+  masonry(ink, L - 3, M, R - L + 6, B - M);
+  dark(ink, [[R - 34, top], [R, top], [R + 3, B], [R - 34, B]], 0.16);
+  if (style === 1) {
+    for (const x of [L + 2, 62, 126, R - 2]) beam(ink, [x, top], [x, M]);
+    beam(ink, [L, M], [R, M], 6.5); beam(ink, [L + 2, M - 3], [60, top + 10], 4); beam(ink, [R - 2, M - 3], [128, top + 10], 4);
+    door(ink, 94, B, 34, 58); pane(ink, 34, 146, 20, 22, lit); pane(ink, 134, 146, 20, 22, lit); box(ink, 30, 173, 28);
+    roof(ink, [[8, 136], [40, 36], [148, 36], [180, 136]], RED_ROOF); ink.line([[38, 36], [150, 36]], 6, '#7f3c28', 1, 0.6); ink.line([[38, 34], [150, 34]], 1.4, '#e0a17c', 0.7, 0.4);
+    plaster(ink, [[78, 112], [78, 80], [94, 60], [110, 80], [110, 112]]); pane(ink, 86, 86, 16, 18, lit);
+    roof(ink, [[68, 86], [94, 50], [94, 62], [76, 92]], RED_ROOF, 0.2); roof(ink, [[120, 86], [94, 50], [94, 62], [112, 92]], RED_ROOF);
+    cask(ink, 140, B + 2, 19, 25);
+  } else {
+    plaster(ink, [[L - 2, top + 4], [94, 26], [R + 2, top + 4]]);
+    for (const x of [L + 2, 60, 128, R - 2]) beam(ink, [x, top], [x, M]);
+    beam(ink, [L - 6, top + 2], [R + 6, top + 2], 8); beam(ink, [L, M], [R, M], 6.5); beam(ink, [62, 82], [126, 82], 5); beam(ink, [94, 30], [94, 78], 5); beam(ink, [62, 82], [44, top], 4); beam(ink, [126, 82], [144, top], 4);
+    for (const [a, b] of [[62, 82], [106, 126]] as const) { beam(ink, [a, 84], [b, top], 3.6); beam(ink, [b, 84], [a, top], 3.6); }
+    pane(ink, 84, 88, 20, 22, lit); door(ink, 94, B, 34, 58); pane(ink, 32, 144, 20, 24, lit); pane(ink, 136, 144, 20, 24, lit); box(ink, 28, 173, 28); box(ink, 132, 173, 28);
+    roof(ink, [[4, 134], [94, 8], [94, 30], [20, 138]], SLATE, 0.3); roof(ink, [[184, 134], [94, 8], [94, 30], [168, 138]], SLATE);
+    ivy(ink, 164, B, 74); cask(ink, 6, B + 2, 17, 23);
+  }
+}, style * 7 + 4);
 
-const roofTiles = (ink: Ink, l: number, r: number, t: number, b: number, inset: number) => {
-  for (let y = t + 9; y < b; y += 9) { const k = (y - t) / (b - t), a = l + inset * (1 - k), c = r - inset * (1 - k); ink.line([[a, y], [c, y]], 1, INK, 0.5); for (let x = a + ink.rnd(4, 12); x < c - 4; x += 13) ink.line([[x, y], [x, y + 7]], 0.9, INK, 0.4, 0.2); }
-};
-
-export const drawHouse = (seed: number) => canvas(160, 150, 2, (ink) => {
-  ink.poly([[14, 146], [14, 84], [146, 84], [146, 146]], '#e6d2a2', 2.2);
-  ink.g.fillStyle = INK; ink.g.globalAlpha = 0.14; ink.g.fillRect(104, 84, 42, 62); ink.g.globalAlpha = 1;
-  for (const x of [14, 56, 104, 146]) ink.line([[x, 84], [x, 146]], 3.4, '#6b4a2a');
-  ink.line([[14, 114], [56, 84]], 2.4, '#6b4a2a'); ink.line([[104, 84], [146, 114]], 2.4, '#6b4a2a');
-  ink.poly([[66, 146], [66, 106], [80, 99], [94, 106], [94, 146]], '#8a5f35', 2); ink.line([[80, 100], [80, 146]], 1.1, INK, 0.7);
-  ink.poly([[24, 126], [24, 104], [46, 104], [46, 126]], '#e7b75c', 1.8); ink.line([[35, 104], [35, 126]], 1.4); ink.line([[24, 115], [46, 115]], 1.4);
-  ink.poly([[114, 134], [114, 116], [136, 116], [136, 134]], '#e7b75c', 1.8); ink.line([[125, 116], [125, 134]], 1.4);
-  ink.poly([[2, 90], [30, 34], [130, 34], [158, 90]], '#b8674a', 2.4); roofTiles(ink, 2, 158, 34, 90, 28);
-  ink.poly([[108, 46], [108, 16], [124, 16], [124, 50]], WASH.stone, 2); ink.line([[104, 16], [128, 16]], 3);
-}, seed);
-
-export const drawGranary = (words: string) => canvas(300, 250, 2, (ink) => {
-  ink.poly([[16, 246], [16, 112], [284, 112], [284, 246]], '#e2d3ac', 2.6);
-  for (let y = 126; y < 246; y += 15) { ink.line([[16, y], [284, y]], 0.9, INK, 0.28); for (let x = 20 + ((y / 15) % 2) * 14; x < 284; x += 30) ink.line([[x, y], [x, y + 14]], 0.8, INK, 0.22, 0.3); }
-  ink.g.fillStyle = INK; ink.g.globalAlpha = 0.12; ink.g.fillRect(238, 112, 46, 134); ink.g.globalAlpha = 1;
-  ink.poly([[116, 246], [116, 208], [150, 194], [184, 208], [184, 246]], '#7c5833', 2.4); ink.line([[150, 196], [150, 246]], 1.6); for (const x of [132, 168]) ink.line([[x, 204], [x, 246]], 0.9, INK, 0.5);
-  // 牆上的字：湯瑪描了十六年
-  ink.poly([[34, 188], [34, 130], [266, 130], [266, 188]], '#f3e8c8', 1.6, 0.9);
-  ink.g.font = "700 42px 'WenKai Game','LXGW WenKai TC','BiauKai','DFKai-SB',serif"; ink.g.textAlign = 'center'; ink.g.textBaseline = 'middle'; ink.g.fillStyle = '#1f140a';
-  ink.g.fillText(words, 150, 161); ink.g.globalAlpha = 0.35; ink.g.fillText(words, 151.5, 162.5); ink.g.globalAlpha = 1;
-  ink.poly([[2, 118], [46, 40], [254, 40], [298, 118]], '#a5583e', 2.8); roofTiles(ink, 2, 298, 40, 118, 44);
-  ink.poly([[118, 44], [118, 18], [182, 18], [182, 44]], '#e2d3ac', 2); ink.poly([[108, 20], [150, 2], [192, 20]], '#a5583e', 2.2);
+/** 鎮上的大糧倉。words 是牆上的字：湯瑪描了十六年；門開在中央偏右的那一格 */
+export const drawGranary = (words: string) => canvas(328, 290, 2, (ink) => {
+  const L = 22, R = 306, B = 284, top = 150;
+  masonry(ink, L, top, R - L, B - top, ['#c0b497', '#cabfa3', '#b3a78a', '#d3c8ab'], 12);
+  dark(ink, [[R - 52, top], [R, top], [R, B], [R - 52, B]], 0.16);
+  for (const x of [L - 8, R - 14]) { masonry(ink, x, top + 22, 22, B - top - 22, GREY, 11); ink.poly([[x - 1, top + 24], [x + 4, top + 12], [x + 23, top + 12], [x + 23, top + 24]], '#8f8571', 1.6, 1, 0.4); }
+  for (const x of [66, 118, 254]) { pane(ink, x - 6, 232, 12, 28, true); }
+  door(ink, 188, B, 56, 64, 2);
+  // 白灰底上的墨字
+  ink.poly([[46, 212], [44, 164], [284, 164], [282, 212]], '#f5ebcd', 2.2, 1, 1.4); for (let i = 0; i < 10; i++) ink.blot(ink.rnd(56, 272), ink.rnd(170, 208), ink.rnd(8, 18), '#b79a62', 0.16);
+  const g = ink.g; g.font = "700 42px 'WenKai Game','LXGW WenKai TC','BiauKai','DFKai-SB',serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1f140a';
+  g.fillText(words, 164, 189); g.globalAlpha = 0.35; g.fillText(words, 165.5, 190.5); g.globalAlpha = 1; for (const x of [84, 171, 239]) ink.line([[x, 206], [x + 1, 211]], 1.4, '#1f140a', 0.5, 0.4);
+  roof(ink, [[2, 162], [52, 42], [276, 42], [326, 162]], RED_ROOF); ink.line([[50, 42], [278, 42]], 7, '#7f3c28', 1, 0.6); ink.line([[50, 39], [278, 39]], 1.6, '#e0a17c', 0.7, 0.4);
+  // 閣樓吊口：吊臂、繩子與麥袋
+  plaster(ink, [[132, 128], [132, 78], [164, 44], [196, 78], [196, 128]], '#dcc99d'); beam(ink, [134, 78], [134, 126], 4.5); beam(ink, [194, 78], [194, 126], 4.5); beam(ink, [132, 126], [196, 126], 6);
+  ink.poly([[148, 124], [148, 88], [180, 88], [180, 124]], '#3c2716', 2, 1, 0.4); beam(ink, [164, 74], [164, 86], 5); ink.line([[164, 86], [164, 100]], 1.6, '#c9ad77', 1, 0.2); ink.poly([[156, 118], [155, 106], [161, 100], [167, 100], [173, 106], [172, 118]], '#d9bf87', 1.6, 1, 0.6);
+  roof(ink, [[118, 88], [164, 28], [164, 44], [128, 96]], RED_ROOF, 0.2); roof(ink, [[210, 88], [164, 28], [164, 44], [200, 96]], RED_ROOF);
+  // 風向標、牆邊的麥束
+  ink.line([[164, 30], [164, 6]], 2, INK, 1, 0.2); ink.poly([[164, 9], [178, 13], [164, 17]], RED, 1.3, 1, 0.3); ink.line([[156, 20], [172, 20]], 1.6, INK, 1, 0.2);
+  for (const x of [34, 50, 292]) { for (let i = -4; i < 5; i++) ink.line([[x + i * 0.8, B], [x + i * 2, B - 28 - Math.abs(4 - i)]], 1.7, i % 2 ? '#d9b35e' : '#b98d3f', 1, 0.4); ink.line([[x - 5, B - 15], [x + 5, B - 15]], 2.4, '#8a5f30', 1, 0.3); }
 }, 5);
 
-export const drawMill = () => canvas(216, 200, 2, (ink) => {
-  ink.poly([[16, 196], [16, 108], [158, 108], [158, 196]], '#ddcda5', 2.4);
-  for (let y = 122; y < 196; y += 13) ink.line([[16, y], [158, y]], 0.9, INK, 0.28);
-  ink.poly([[58, 196], [58, 146], [116, 146], [116, 196]], '#4a3420', 2.2); for (let i = 0; i < 6; i++) ink.line([[24, 156 + i * 6], [44, 156 + i * 6]], 1.6);
-  ink.poly([[2, 114], [34, 48], [140, 48], [172, 114]], '#8d8265', 2.6); roofTiles(ink, 2, 172, 48, 114, 32);
-  const g = ink.g; g.strokeStyle = INK; g.fillStyle = WASH.wood; g.lineWidth = 7; g.beginPath(); g.arc(176, 158, 32, 0, 7); g.stroke(); g.strokeStyle = '#9a7443'; g.lineWidth = 3.4; g.stroke();
-  for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4; ink.line([[176, 158], [176 + Math.cos(a) * 37, 158 + Math.sin(a) * 37]], 3); }
+/** 水車磨坊：門被石牛撞開過，門柱上刻著一行行的麥袋 */
+export const drawMill = () => canvas(236, 240, 2, (ink) => {
+  const L = 14, R = 164, B = 234, M = B - 60, top = 126, g = ink.g;
+  chimney(ink, 34, 36, 90, 18); plaster(ink, [[L, M], [L, top], [R, top], [R, M]], '#dccaa0'); masonry(ink, L - 3, M, R - L + 6, B - M, GREY, 12); dark(ink, [[R - 30, top], [R, top], [R + 3, B], [R - 30, B]], 0.18);
+  for (const x of [L + 2, 52, 126, R - 2]) beam(ink, [x, top], [x, M]); beam(ink, [L, M], [R, M], 7); beam(ink, [L + 2, M - 4], [50, top + 10], 4); beam(ink, [R - 2, M - 4], [128, top + 10], 4);
+  pane(ink, 80, 142, 18, 20, false);
+  ink.poly([[66, B], [66, B - 48], [112, B - 48], [112, B]], '#22160d', 2, 1, 0.6); ink.poly([[66, B], [66, B - 46], [78, B - 40], [78, B + 3]], '#7a4d28', 1.6, 1, 0.8); ink.line([[84, B], [100, B - 14], [96, B - 28]], 3, '#5a3a1f', 1, 1);
+  for (const x of [56, 114]) { masonry(ink, x - 3, B - 54, 13, 54, ['#cabfa6', '#d6cbb1'], 18); for (let i = 0; i < 9; i++) ink.line([[x, B - 48 + i * 5], [x + (i < 4 ? 4 : 7), B - 48 + i * 5]], 1, INK, 0.85 - i * 0.06, 0.2); }
+  roof(ink, [[0, 138], [30, 42], [148, 42], [178, 138]], SLATE); ink.line([[28, 42], [150, 42]], 6, '#4f535b', 1, 0.6); ink.line([[28, 40], [150, 40]], 1.4, '#c6cbd0', 0.6, 0.4);
+  // 水車與水渠
+  const cx = 192, cy = 190, r = 40; beam(ink, [160, cy], [cx, cy], 7);
+  for (const [w, c] of [[9, INK], [5.5, '#7d5630'], [1.4, '#c99a5f']] as const) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke(); g.lineWidth = w * 0.7; g.beginPath(); g.arc(cx, cy, r * 0.62, 0, 7); g.stroke(); }
+  for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6, c = Math.cos(a), s = Math.sin(a); if (i < 12) beam(ink, [cx + c * 6, cy + s * 6], [cx + c * (r - 3), cy + s * (r - 3)], 2.4); ink.poly([[cx + c * (r - 2) - s * 6, cy + s * (r - 2) + c * 6], [cx + c * (r + 5) - s * 6, cy + s * (r + 5) + c * 6], [cx + c * (r + 5) + s * 6, cy + s * (r + 5) - c * 6], [cx + c * (r - 2) + s * 6, cy + s * (r - 2) - c * 6]], '#8a6034', 1.3, 1, 0.3); }
+  g.fillStyle = '#4a2f1a'; g.beginPath(); g.arc(cx, cy, 7, 0, 7); g.fill(); ivy(ink, 16, B, 60);
 }, 9);
+
+/** 山壁：畫在格子上方，前後相疊成一道山脊 */
+export const drawRock = (seed: number) => canvas(108, 128, 2, (ink) => {
+  const px = ink.rnd(42, 64), t = ink.rnd(8, 30), a = ink.rnd(20, 28), b = ink.rnd(80, 90), ya = ink.rnd(46, 62), yb = ink.rnd(42, 58), B = 124;
+  const body: Pt[] = [[3, B], [10, 92], [a, ya], [px - 10, t + 10], [px, t], [px + 12, t + 12], [b, yb], [98, 88], [105, B]];
+  ink.poly(body, '#a2947c', 0, 1, 1); clip(ink, body, () => {
+    for (let i = 0; i < 14; i++) ink.blot(ink.rnd(6, 100), ink.rnd(t, B), ink.rnd(10, 26), pick(ink, ['#c5b899', '#857862', '#b2a588']), 0.35);
+    dark(ink, [[px, t], [px + 6, 54], [px - 6, 84], [px + 4, B], [110, B], [110, 30]], 0.3); dark(ink, [[b, yb], [b - 8, 84], [b + 2, B], [110, B], [110, yb]], 0.22);
+    ink.poly([[a, ya], [px - 10, t + 10], [px - 14, 58], [a + 6, 86]], '#efe3c2', 0, 0.35, 0);
+    for (let i = 0; i < 7; i++) { const x = ink.rnd(px + 2, b), y = ink.rnd(yb, B - 14); ink.line([[x, y], [x + 8, y + 9], [x + 6, y + 17]], 1.1, INK, 0.5); }
+    ink.line([[px, t], [px + 6, 54], [px - 6, 84], [px + 4, B]], 1.5, INK, 0.75); ink.line([[a, ya], [a + 7, 86], [a, B]], 1.2, INK, 0.5); ink.line([[b, yb], [b - 8, 84], [b + 2, B]], 1.3, INK, 0.6);
+    for (let i = 0; i < 16; i++) { ink.g.fillStyle = pick(ink, ['#76863f', '#5f7034']); ink.g.globalAlpha = 0.8; ink.g.beginPath(); ink.g.ellipse(ink.rnd(4, 104), B - ink.rnd(0, 9), 6, 4, 0, 0, 7); ink.g.fill(); ink.g.globalAlpha = 1; }
+  });
+  ink.poly(body, null, 2.4, 1, 1);
+}, seed);
+
+/** 樹冠：一團團葉子，左上受光、右下偏暗 */
+function crown(ink: Ink, blobs: readonly (readonly [number, number, number])[], tones: readonly [string, string, string]): void {
+  const g = ink.g, all = (grow: number) => { g.beginPath(); for (const [x, y, r] of blobs) for (let i = 0; i < 9; i++) { const a = i * 0.698; g.moveTo(x + Math.cos(a) * r * 0.62 + r * 0.45 + grow, y + Math.sin(a) * r * 0.62); g.arc(x + Math.cos(a) * r * 0.62, y + Math.sin(a) * r * 0.62, r * 0.45 + grow, 0, 7); } for (const [x, y, r] of blobs) { g.moveTo(x + r * 0.8, y); g.arc(x, y, r * 0.8, 0, 7); } };
+  g.fillStyle = INK; all(2); g.fill(); g.fillStyle = tones[1]; all(0); g.fill(); g.save(); all(0); g.clip();
+  for (const [x, y, r] of [...blobs].sort((a, b) => a[1] - b[1])) { ink.blot(x + r * 0.35, y + r * 0.55, r, tones[2], 0.85); ink.blot(x - r * 0.35, y - r * 0.4, r * 0.8, tones[0], 0.85); }
+  for (const [x, y, r] of blobs) for (let i = 0; i < r * 1.5; i++) { const a = ink.rnd(0, 6.28), d = ink.rnd(0, r), p = x + Math.cos(a) * d, q = y + Math.sin(a) * d, up = p + q < x + y; g.strokeStyle = up ? '#f0e6a8' : INK; g.globalAlpha = up ? 0.5 : 0.4; g.lineWidth = 1.1; g.beginPath(); g.arc(p, q, 2.6, 0.4, 2.8); g.stroke(); g.globalAlpha = 1; }
+  g.restore();
+}
+/** 橡樹、雲杉、白樺；seed 決定枝葉 */
+export type Tree = 'oak' | 'pine' | 'birch';
+export const drawTree = (kind: Tree, seed: number) => canvas(116, 148, 2, (ink) => {
+  const B = 142, g = ink.g;
+  if (kind === 'pine') {
+    ink.poly([[53, B], [55, 110], [62, 110], [65, B]], '#6b4527', 1.8);
+    for (let i = 0; i < 6; i++) { const y = 122 - i * 19, w = 40 - i * 5.6, t = y - 32, pts: Pt[] = [[58, t]]; for (let k = 0; k <= 8; k++) { const f = k / 8; pts.push([58 + w - f * w * 2, y + (k % 2 ? -5 : 2) + ink.rnd(-1, 1) - Math.abs(f - 0.5) * -5]); }
+      ink.poly(pts, pick(ink, ['#566b3d', '#5f7443', '#4e6338']), 2, 1, 0.6); clip(ink, pts, () => { dark(ink, [[60, t], [100, y + 8], [62, y + 8]], 0.3); for (let k = 0; k < 9; k++) { const x = 58 + ink.rnd(-w, w * 0.4), q = ink.rnd(t + 12, y); ink.line([[x, q], [x - 2, q + 6]], 1, '#b9c07d', 0.55, 0.2); } }); }
+  } else if (kind === 'birch') {
+    for (const [x, tilt] of [[52, -5], [64, 6]] as const) { ink.poly([[x - 4, B], [x - 3 + tilt, 70], [x + 3 + tilt, 70], [x + 4, B]], '#efe8d6', 1.6); for (let i = 0; i < 7; i++) { const y = ink.rnd(86, B - 6), o = tilt * (B - y) / 72; ink.line([[x - 3 + o, y], [x + ink.rnd(-1, 2) + o, y + 1]], 1.8, INK, 0.8, 0.1); } }
+    crown(ink, [[36, 70, 18], [80, 66, 18], [58, 44, 23], [44, 28, 14], [72, 34, 15], [58, 78, 17]], ['#d6cf7a', '#a9b05a', '#7a8742']);
+  } else {
+    ink.poly([[42, B], [50, 118], [48, 86], [70, 86], [67, 118], [78, B], [66, B - 5], [58, B], [52, B - 5]], '#76502c', 2); clip(ink, [[42, B], [50, 118], [48, 86], [70, 86], [67, 118], [78, B]], () => { dark(ink, [[61, 86], [72, 86], [80, B], [60, B]], 0.35); for (let i = 0; i < 5; i++) { const x = 50 + i * 4; ink.line([[x, 90], [x + ink.rnd(-3, 3), B - 6]], 1, INK, 0.5); } });
+    crown(ink, [[28, 78, 22], [88, 76, 22], [58, 86, 21], [36, 50, 23], [82, 48, 23], [59, 32, 25], [58, 60, 24]], seed % 2 ? ['#b9bf6b', '#8a9a4b', '#5f7034'] : ['#c4bd66', '#96a04c', '#697836']);
+  }
+}, seed);
 
 /** 空倉格：木板隔間，裡面只剩陰影 */
 export const drawBin = () => canvas(156, 118, 2, (ink) => {
@@ -122,7 +188,7 @@ export const drawBin = () => canvas(156, 118, 2, (ink) => {
 }, 13);
 
 export type Prop = 'sign' | 'stone' | 'lamp' | 'lamp-lit' | 'chest' | 'chest-open' | 'desk' | 'ledger' | 'straw';
-export const PROPS: readonly string[] = ['sign', 'stone', 'chest', 'desk', 'ledger', 'straw'];
+export const PROPS: readonly Prop[] = ['sign', 'stone', 'lamp', 'lamp-lit', 'chest', 'chest-open', 'desk', 'ledger', 'straw'];
 export const drawProp = (kind: Prop) => canvas(56, 84, 2, (ink) => {
   if (kind === 'sign') {
     ink.poly([[25, 82], [25, 24], [31, 24], [31, 82]], WASH.wood, 2);

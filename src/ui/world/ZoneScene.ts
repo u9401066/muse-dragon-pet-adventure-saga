@@ -1,118 +1,236 @@
-/** 地區地圖：小鎮、礦場、森林。內容全由 src/content/maps/<地區>.json 決定 */
+/** 地區地圖與室內：小鎮、礦場、森林、推門走進的房間。內容全由 src/content/maps/<地區>.json 決定 */
 import Phaser from 'phaser';
 import type { Foe, Zone, ZoneObject } from '../../content/schema.ts';
 import { isTooHard } from '../../engine/foe.ts';
-import { isBlocked, step, TILE, tileAt } from '../../engine/map.ts';
+import { atGate, doorstep, gatesOf, isBlocked, roomZone, step, TILE, type Gate } from '../../engine/map.ts';
+import { Air, drawAir, frameAir, type Lights } from './air.ts';
+import { drawGround, drawRoom } from './ground.ts';
 import { INK } from './ink.ts';
-import { boots, emit, hold, stick } from './link.ts';
-import { drawBin, drawGranary, drawGround, drawHouse, drawMill, drawProp, drawRock, drawTree, PROPS, type Prop } from './town.ts';
-import { Blank, Party } from './walker.ts';
+import { boots, emit, hold, stick, type Near } from './link.ts';
+import { Props, spriteOf } from './props.ts';
+import { Blank, face, Party } from './walker.ts';
 
-export interface ZoneInit { zone: Zone; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; at: [number, number] | null; big: number; dpr: number; still: boolean }
-interface Actor { o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; tag?: Phaser.GameObjects.Text }
+export interface ZoneInit {
+  zone: Zone; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; at: [number, number] | null; big: number; dpr: number; still: boolean;
+  /** 目前在哪個房間；從門進出時由場景自己填 */
+  room?: string | null;
+  /** 剛從門走出來：不再顯示地名 */
+  back?: boolean;
+}
+/** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
+interface Actor { o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; tag?: Phaser.GameObjects.Text }
+/** 人走到後面會變半透明的立牌 */
+interface Cover { img: Phaser.GameObjects.Image; l: number; r: number; t: number; b: number; hide: boolean }
+
+const TREES = ['oak', 'oak', 'pine', 'oak', 'birch', 'oak', 'pine'] as const;
+/** 地圖南邊多畫幾列，人走到最南端時不會被搖桿和按鈕蓋住 */
+const SOUTH = 5;
+/** 上方提示列與下方操作鈕佔去的高度 */
+const HUD_TOP = 74, HUD_BOTTOM = 230;
+const COOL = Phaser.Display.Color.ValueToColor(0xc3cddd), WARM = Phaser.Display.Color.ValueToColor(0xffefd2);
 
 export class ZoneScene extends Phaser.Scene {
   private d!: ZoneInit;
+  /** 目前踩著的這張圖：整座鎮，或一間房 */
+  private map!: Zone;
   party!: Party;
-  private blank!: Blank;
+  private props!: Props;
+  private air!: Air;
+  private blank: Blank | null = null;
   private actors: Actor[] = [];
+  private covers: Cover[] = [];
+  private gates: Gate[] = [];
+  private tinted: (Phaser.GameObjects.Image)[] = [];
   private chests = new Map<string, Phaser.GameObjects.Image>();
-  private near: ZoneObject | null = null;
+  private near: Near | null = null;
   private mark!: Phaser.GameObjects.Text;
   private target: string | null = null;
-  private lamp!: Phaser.GameObjects.Image;
+  private lamp: Phaser.GameObjects.Image | null = null;
+  private torch: Phaser.GameObjects.Image | null = null;
   private tick = 0;
+  /** 開門的暗場進行中 */
+  private busy = false;
+  private passing = false;
   constructor() { super('zone'); }
 
-  /** 程式畫的圖只畫一次，重複使用 */
-  private art(key: string, make: () => HTMLCanvasElement): string {
-    if (!this.textures.exists(key)) this.textures.addCanvas(key, make());
-    return key;
-  }
-
   create(data: ZoneInit): void {
-    this.d = data; this.actors = []; this.chests.clear(); this.near = null;
-    const { zone, dpr } = data, cols = zone.rows[0]!.length, rows = zone.rows.length, W = cols * TILE, H = rows * TILE;
-    this.cameras.main.setBackgroundColor('#cdb583').setZoom(dpr).setBounds(0, 0, W, H);
-    this.add.image(0, 0, this.art(`${zone.id}-ground`, () => drawGround(zone, 2))).setOrigin(0).setScale(0.5).setDepth(-10);
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const t = tileAt(zone, c, r), n = ((c * 7 + r * 13) % 3) + 1, x = (c + 0.5) * TILE, y = (r + 1) * TILE;
-      if (t === '#') this.add.image(x, y + 2, this.art(`rock-${n}`, () => drawRock(n * 31))).setOrigin(0.5, 1).setScale(0.5).setDepth(y - 6);
-      if (t === 'T') this.add.image(x, y, this.art(`tree-${n}`, () => drawTree(n * 17))).setOrigin(0.5, 1).setScale(0.5).setDepth(y - 6);
-    }
-    const [lx, ly] = zone.lamp;
-    this.art('lamp', () => drawProp('lamp')); this.art('lamp-lit', () => drawProp('lamp-lit'));
-    this.lamp = this.add.image((lx + 0.5) * TILE, (ly + 1) * TILE, data.restored ? 'lamp-lit' : 'lamp').setOrigin(0.5, 1).setScale(0.5).setDepth((ly + 1) * TILE - 4);
-    for (const o of zone.objects) this.place(o);
+    const room = data.room ?? null;
+    this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
+    this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0;
+    this.props ??= new Props(this.textures);
+    this.props.make('air', drawAir); frameAir(this.textures);
+    const { map, props } = this, { dpr } = data, W = map.rows[0]!.length * TILE, H = map.rows.length * TILE, blankKey = `${data.zone.id}-blank`;
+    this.gates = gatesOf(data.zone, room);
+    this.cameras.main.setZoom(dpr).setBackgroundColor(room ? '#17110c' : '#6f7a45');
+
+    const lights: Lights = { windows: [], fires: [], chimneys: [] };
+    const ground = this.add.image(0, 0, props.make(`${data.zone.id}-${room ?? 'ground'}`, () => (room ? drawRoom(map, 2, props.tile) : drawGround(map, map.rows.length + SOUTH, 2, props.tile)))).setOrigin(0).setScale(0.5).setDepth(-10);
+    if (!room) { this.tinted.push(ground); this.wilds(); this.light(data.zone.lamp, lights); }
+    for (const o of map.objects) this.place(o, lights);
     this.mark = this.add.text(0, 0, '！', { fontFamily: 'serif', fontSize: '26px', fontStyle: 'bold', color: '#8f2d1b', stroke: '#fbf4dc', strokeThickness: 5, resolution: dpr }).setOrigin(0.5, 1).setDepth(95000).setVisible(false);
 
-    const at = data.at ?? [(zone.spawn[0] + 0.5) * TILE, (zone.spawn[1] + 0.5) * TILE];
+    const at = data.at ?? [(map.spawn[0] + 0.5) * TILE, (map.spawn[1] + 0.5) * TILE];
     this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
-    this.blank = new Blank(this, `${zone.id}-blank`, W, H, 8, data.restored ? 0 : 0.9);
-    this.blank.wipe(at[0], at[1], 190, true);
+    this.party.look(room ? -1 : 1);
+    if (room) this.dusk(room, W, H, lights);
+    else {
+      this.blank = new Blank(this, blankKey, W, H + SOUTH * TILE, 8, data.restored ? 0 : 0.62, true);
+      this.blank.wipe(at[0], at[1], 230, true);
+      this.tinted.push(this.party.hero, this.party.dragon);
+      this.tone(data.restored ? 1 : 0);
+    }
+    this.air = new Air(this, data.still, data.restored, !!room, lights, this.gates, W, H);
+    this.frame(W, H, !!room);
     this.cameras.main.startFollow(this.party, true, 0.14, 0.14);
     this.cameras.main.centerOn(at[0], at[1]);
+    if (!data.still && (room || data.back)) this.cameras.main.fadeIn(260, 18, 11, 6);
+    const resize = () => this.frame(W, H, !!room);
+    this.scale.on('resize', resize);
+    this.events.once('shutdown', () => {
+      this.scale.off('resize', resize);
+      // 進出房間時留著已經畫好的圖；真的離開這個地區才全部清掉
+      if (this.passing) return;
+      props.clear();
+      if (this.textures.exists(blankKey)) this.textures.remove(blankKey);
+    });
     this.point(this.target);
+    emit('near', null);
+    if (!data.back) emit('arrive', { name: data.zone.name, line: data.zone.epigraph ?? '' });
+    else if (room) emit('arrive', { name: map.name, line: '' });
   }
 
-  private place(o: ZoneObject): void {
+  /** 鏡頭範圍：讓房間落在提示列與操作鈕之間 */
+  private frame(W: number, H: number, indoors: boolean): void {
+    const cam = this.cameras.main, w = this.scale.width / this.d.dpr, h = this.scale.height / this.d.dpr;
+    if (!indoors) { cam.setBounds(0, 0, W, H + SOUTH * TILE); return; }
+    const gap = Math.max(0, h - HUD_TOP - HUD_BOTTOM - H) / 2, side = Math.max(0, w - W) / 2;
+    cam.setBounds(-side, -HUD_TOP - gap, W + side * 2, H + HUD_TOP + HUD_BOTTOM + gap * 2);
+  }
+
+  /** 山壁與樹。往南延伸的幾列沿用最後一列 */
+  private wilds(): void {
+    const { rows } = this.map, cols = rows[0]!.length;
+    for (let r = 0; r < rows.length + SOUTH; r++) for (let c = 0; c < cols; c++) {
+      const t = rows[Math.min(r, rows.length - 1)]![c], h = c * 7 + r * 13, n = (h % 3) + 1;
+      if (t !== '#' && t !== 'T') continue;
+      const look = this.props.look(t === '#' ? `rock-${n}` : `tree-${TREES[(c * 5 + r * 3) % 7]}-${n}`);
+      this.stand(look.key, (c + 0.5) * TILE + (t === 'T' ? (h % 5) * 3 - 6 : 0), (r + 1) * TILE - 2, look.scale, look.foot, 6);
+    }
+  }
+  /** 立起一張圖，並登記色調與遮擋 */
+  private stand(key: string, x: number, y: number, scale: number, foot: number, under: number): Phaser.GameObjects.Image {
+    const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale).setDepth(y - under), w = img.displayWidth, h = img.displayHeight;
+    if (h > 90) this.covers.push({ img, l: x - w / 2 + 14, r: x + w / 2 - 14, t: y - h * foot + 16, b: y - under, hide: false });
+    this.tinted.push(img);
+    return img;
+  }
+  private light([c, r]: readonly [number, number], lights: Lights): void {
+    this.props.look('lamp'); const lit = this.props.look('lamp-lit'), look = this.d.restored ? lit : this.props.look('lamp'), x = (c + 0.5) * TILE, y = (r + 1) * TILE - 4;
+    this.lamp = this.stand(look.key, x, y, look.scale, look.foot, 0);
+    if (this.d.restored && lit.spots.fire) { const [dx, up, rad] = lit.spots.fire; lights.fires.push([x + dx, y - up, rad]); }
+  }
+
+  private place(o: ZoneObject, lights: Lights): void {
     const [w, h] = o.size ?? [1, 1], x = (o.at[0] + w / 2) * TILE, y = (o.at[1] + h) * TILE;
-    const building = {
-      granary: () => drawGranary('一百二十日'), mill: drawMill, house: () => drawHouse(4), bin: drawBin,
-    }[o.sprite];
-    if (building) {
-      this.add.image(x, y, this.art(o.sprite, building)).setOrigin(0.5, 1).setScale(0.5).setDepth(y - 8);
-      return;
-    }
-    if (o.kind === 'foe') {
-      const foe = this.d.foes.find((f) => f.id === o.foe)!;
-      const calm = this.d.calmed.includes(o.id);
-      const img = this.add.image(x, y, `${foe.id}-${calm ? 'restored' : 'blank'}`).setOrigin(0.5, 0.95).setScale(0.13).setDepth(y);
-      const actor: Actor = { o, img, home: { x, y: y - TILE / 2 }, goal: { x, y: y - TILE / 2 } };
-      if (!calm) {
-        const hard = isTooHard(foe.level, this.d.childGrade);
-        actor.tag = this.add.text(x, y - 62, hard ? '太難' : foe.name, { fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold', color: hard ? '#fff6e0' : INK, backgroundColor: hard ? '#8f2d1b' : '#f7eed6', padding: { x: 6, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000);
-      }
-      this.actors.push(actor);
-      return;
-    }
-    const prop = o.kind === 'chest' && this.d.opened.includes(o.id) ? 'chest-open' : o.sprite;
-    const key = PROPS.includes(o.sprite) ? this.art(prop, () => drawProp(prop as Prop)) : o.sprite;
-    const img = this.add.image(x, y - 4, key).setOrigin(0.5, 0.95).setScale(o.kind === 'npc' ? 64 / 368 : 0.5).setDepth(y - 4);
+    if (o.kind === 'foe' || o.kind === 'npc') { this.cast(o, x, y); return; }
+    const look = this.props.look(o.kind === 'chest' && this.d.opened.includes(o.id) ? 'chest-open' : spriteOf(o)), big = o.kind === 'building';
+    const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
     if (o.kind === 'chest') this.chests.set(o.id, img);
-    if (o.kind === 'npc' && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    for (const [dx, up] of windows ?? []) lights.windows.push([x + dx, y - up, y - 7]);
+    if (chimney) lights.chimneys.push([x + chimney[0], y - chimney[1], y - 7]);
+    if (fire) lights.fires.push([x + fire[0], y - fire[1], fire[2]]);
+  }
+  /** 人物與對手 */
+  private cast(o: ZoneObject, x: number, y: number): void {
+    const foot = { x, y: y - TILE / 2 }, stops = [foot, ...(o.path ?? []).map(([c, r]) => ({ x: (c + 0.5) * TILE, y: (r + 0.5) * TILE }))];
+    if (o.kind === 'npc') {
+      const img = this.add.image(x, y - 4, o.sprite).setOrigin(0.5, 0.95).setDepth(y - 4);
+      img.setScale(64 / img.height); this.tinted.push(img);
+      if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      this.actors.push({ o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) });
+      return;
+    }
+    const foe = this.d.foes.find((f) => f.id === o.foe)!, calm = this.d.calmed.includes(o.id);
+    const img = this.add.image(x, y, `${foe.id}-${calm ? 'restored' : 'blank'}`).setOrigin(0.5, 0.95).setScale(0.13).setDepth(y), actor: Actor = { o, img, home: foot, goal: foot, stops, leg: 0, rest: 0 };
+    this.tinted.push(img);
+    if (!calm) {
+      const hard = isTooHard(foe.level, this.d.childGrade);
+      actor.tag = this.add.text(x, y - 62, hard ? '太難' : foe.name, { fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold', color: hard ? '#fff6e0' : INK, backgroundColor: hard ? '#8f2d1b' : '#f7eed6', padding: { x: 6, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000);
+    }
+    this.actors.push(actor);
   }
 
-  /** 玩家目前的位置（存檔用） */
-  get where(): [number, number] { return [Math.round(this.party.x), Math.round(this.party.y)]; }
+  /** 室內的昏暗：一張低解析的暗幕，在火光與門口挖出亮處 */
+  private dusk(room: string, W: number, H: number, lights: Lights): void {
+    const cell = 6, key = this.props.make(`${this.d.zone.id}-${room}-dusk`, () => {
+      const el = document.createElement('canvas'); el.width = Math.ceil(W / cell); el.height = Math.ceil(H / cell);
+      const g = el.getContext('2d')!; g.fillStyle = '#17110c'; g.fillRect(0, 0, el.width, el.height); g.globalCompositeOperation = 'destination-out';
+      const hole = (x: number, y: number, r: number, a: number, c = '0,0,0') => { const s = g.createRadialGradient(x / cell, y / cell, 0, x / cell, y / cell, r / cell); s.addColorStop(0, `rgba(${c},${a})`); s.addColorStop(1, `rgba(${c},0)`); g.fillStyle = s; g.fillRect(0, 0, el.width, el.height); };
+      hole(W / 2, H / 2, Math.max(W, H) * 0.66, 0.64);
+      for (const [x, y, r] of lights.fires) hole(x, y, r * 1.5, 0.95);
+      const gate = this.gates[0]!; hole(gate.x, gate.y, 120, 0.8);
+      // 火光的暖色直接畫進暗幕，不必再疊一張大光暈
+      g.globalCompositeOperation = 'source-over';
+      for (const [x, y, r] of lights.fires) hole(x, y, r * 1.35, 0.4, '255,158,62');
+      return el;
+    });
+    this.add.image(0, 0, key).setOrigin(0).setDisplaySize(W, H).setDepth(90000).setAlpha(0.62);
+    // 手邊的一小圈燭光，跟著人走
+    this.torch = this.add.image(0, 0, 'air', 'glow').setScale(1.5).setAlpha(0.22).setBlendMode(Phaser.BlendModes.ADD).setDepth(90500);
+  }
+
+  /** 晨昏色調：0 清冷，1 溫暖。直接染在圖上，不多蓋一層 */
+  private tone(k: number): void {
+    const c = Phaser.Display.Color.Interpolate.ColorWithColor(COOL, WARM, 100, k * 100), tint = Phaser.Display.Color.GetColor(c.r, c.g, c.b);
+    for (const i of this.tinted) i.setTint(tint);
+  }
+
+  /** 玩家目前的位置（存檔用）；在室內時記成建築門外 */
+  get where(): [number, number] {
+    if (this.d.room) { const [c, r] = doorstep(this.d.zone, this.d.room); return [(c + 0.5) * TILE, (r + 0.5) * TILE]; }
+    return [Math.round(this.party.x), Math.round(this.party.y)];
+  }
+
+  /** 走進門或走出門：暗場之後換圖 */
+  pass(g: Gate): void {
+    if (this.busy || g.to === 'kingdom') return;
+    this.busy = true;
+    emit('near', (this.near = null));
+    const room = g.to === 'room' ? g.id : null, [c, r] = room ? roomZone(this.d.zone, room).spawn : doorstep(this.d.zone, this.d.room!);
+    const go = () => { this.passing = true; this.scene.restart({ ...this.d, room, back: true, at: [(c + 0.5) * TILE, (r + 0.5) * TILE] } satisfies ZoneInit); };
+    if (this.d.still) return go();
+    this.cameras.main.once('camerafadeoutcomplete', go);
+    this.cameras.main.fadeOut(240, 18, 11, 6);
+  }
 
   /** 標出下一個主線目標 */
   point(id: string | null): void {
     this.target = id;
-    const o = this.d?.zone.objects.find((e) => e.id === id);
-    this.mark?.setVisible(!!o);
+    this.mark?.setVisible(!!id && !!this.map?.objects.some((e) => e.id === id));
+  }
+  private pin(time: number): void {
+    const o = this.map.objects.find((e) => e.id === this.target), a = this.actors.find((e) => e.o === o);
     if (!o) return;
-    this.tweens.killTweensOf(this.mark);
-    const x = (o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, y = o.at[1] * TILE - (o.kind === 'npc' ? 18 : 2);
-    this.mark.setPosition(x, y);
-    if (!this.d.still) this.tweens.add({ targets: this.mark, y: y - 8, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    const x = a ? a.img.x : (o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, y = a ? a.img.y - 66 : o.at[1] * TILE - 2;
+    this.mark.setPosition(x, y - (this.d.still ? 0 : 4 + Math.sin(time / 200) * 4));
   }
 
   /** 事件解開：墨線從這裡長回整座鎮 */
   restore(): void {
     this.d.restored = true;
-    const { x, y } = this.party, run = { r: 180 };
+    const { x, y } = this.party, run = { r: 180, k: 0 };
+    this.air.thaw();
     this.tweens.add({
-      targets: run, r: 1700, duration: this.d.still ? 1 : 2600, ease: 'Quad.in',
-      onUpdate: () => this.blank.wipe(x, y, run.r, true),
-      onComplete: () => { this.blank.image.setAlpha(0); this.lamp.setTexture('lamp-lit'); },
+      targets: run, r: 1900, k: 1, duration: this.d.still ? 1 : 2600, ease: 'Quad.in',
+      onUpdate: () => { this.blank?.wipe(x, y, run.r, true); this.tone(run.k); },
+      onComplete: () => { this.blank?.image.setAlpha(0); this.tone(1); this.lamp?.setTexture(this.props.look('lamp-lit').key); },
     });
     this.point(null);
   }
 
   openChest(id: string): void {
     this.d.opened.push(id);
-    this.chests.get(id)?.setTexture(this.art('chest-open', () => drawProp('chest-open')));
+    this.chests.get(id)?.setTexture(this.props.look('chest-open').key);
   }
 
   calm(id: string): void {
@@ -124,38 +242,88 @@ export class ZoneScene extends Phaser.Scene {
     delete a.tag;
   }
 
-  override update(time: number, delta: number): void {
-    const dt = Math.min(delta, 50), zone = this.d.zone, v = hold.on ? 0 : (136 * (1 + boots.pace) * dt) / 1000;
-    const p = step(zone, this.party.x, this.party.y, stick.x * v, stick.y * v);
-    this.party.moveTo(p.x, p.y, dt);
-    this.blank.wipe(p.x, p.y, 190 * (1 + boots.sight));
+  /** 鎮民：玩家靠近就停下來轉身，走遠了再繼續走 */
+  private stroll(a: Actor, dt: number, time: number): void {
+    const { img } = a, dx = this.party.x - img.x, dy = this.party.y - (img.y - 20);
+    if (Math.hypot(dx, dy) < 70) { face(img, a.o.sprite, dx, Math.abs(dy)); if (a.o.path) img.setRotation(0); return; }
+    if (!a.o.path || a.o.id === this.target) return;
+    if (a.rest > 0) { a.rest -= dt; return; }
+    const to = a.stops[a.leg]!, cx = img.x, cy = img.y - 20, ex = to.x - cx, ey = to.y - cy, d = Math.hypot(ex, ey);
+    if (d < 3) { a.leg = (a.leg + 1) % a.stops.length; a.rest = 1800 + ((a.leg * 977 + time) % 2600); img.setRotation(0); face(img, a.o.sprite, 0, 1); return; }
+    const v = Math.min(d, dt * 0.036), q = step(this.map, cx, cy, (ex / d) * v, (ey / d) * v);
+    if (Math.hypot(q.x - cx, q.y - cy) < v * 0.2) { a.leg = (a.leg + 1) % a.stops.length; return; }
+    face(img, a.o.sprite, ex, ey);
+    img.setPosition(q.x, q.y + 20).setDepth(q.y + 20).setRotation(this.d.still ? 0 : Math.sin(time / 130) * 0.04);
+  }
+  /** 失名者：在原地附近徘徊 */
+  private roam(a: Actor, dt: number): void {
+    const cx = a.img.x, cy = a.img.y - TILE / 2, dx = a.goal.x - cx, dy = a.goal.y - cy, d = Math.hypot(dx, dy);
+    if (d < 4) {
+      const g = { x: a.home.x + Phaser.Math.Between(-52, 52), y: a.home.y + Phaser.Math.Between(-34, 34) };
+      if (!isBlocked(this.map, Math.floor(g.x / TILE), Math.floor(g.y / TILE))) a.goal = g;
+      return;
+    }
+    const q = step(this.map, cx, cy, (dx / d) * dt * 0.022, (dy / d) * dt * 0.022);
+    if (Math.hypot(q.x - cx, q.y - cy) < 0.01) a.goal = a.home;
+    a.img.setPosition(q.x, q.y + TILE / 2).setDepth(q.y + TILE / 2).setFlipX(dx > 0);
+  }
+  /** 會走動的鎮民不佔格子，改用距離擋住玩家；往外走永遠可以 */
+  private crowded(x: number, y: number): boolean {
     for (const a of this.actors) {
-      if (this.d.calmed.includes(a.o.id) || hold.on) continue;
-      const cx = a.img.x, cy = a.img.y - TILE / 2, dx = a.goal.x - cx, dy = a.goal.y - cy, d = Math.hypot(dx, dy);
-      if (d < 4) {
-        const g = { x: a.home.x + Phaser.Math.Between(-52, 52), y: a.home.y + Phaser.Math.Between(-34, 34) };
-        if (!isBlocked(zone, Math.floor(g.x / TILE), Math.floor(g.y / TILE))) a.goal = g;
-      } else {
-        const q = step(zone, cx, cy, (dx / d) * dt * 0.022, (dy / d) * dt * 0.022);
-        if (Math.hypot(q.x - cx, q.y - cy) < 0.01) a.goal = a.home;
-        a.img.setPosition(q.x, q.y + TILE / 2).setDepth(q.y + TILE / 2).setFlipX(dx > 0);
-      }
+      if (!a.o.path) continue;
+      const ax = a.img.x, ay = a.img.y - 20, d = Math.hypot(x - ax, y - ay);
+      if (d < 24 && d < Math.hypot(this.party.x - ax, this.party.y - ay)) return true;
+    }
+    return false;
+  }
+
+  override update(time: number, delta: number): void {
+    const dt = Math.min(delta, 50), { map, party } = this, held = hold.on || this.busy, v = held ? 0 : (136 * (1 + boots.pace) * dt) / 1000;
+    const p = step(map, party.x, party.y, stick.x * v, stick.y * v);
+    if (v && this.crowded(p.x, p.y)) { p.x = party.x; p.y = party.y; }
+    party.moveTo(p.x, p.y, dt);
+    this.torch?.setPosition(p.x, p.y - 26);
+    if (this.blank?.image.alpha) this.blank.wipe(p.x, p.y, 230 * (1 + boots.sight));
+    for (const a of this.actors) {
+      if (!held && !this.d.calmed.includes(a.o.id)) { if (a.o.kind === 'npc') this.stroll(a, dt, time); else this.roam(a, dt); }
       a.tag?.setPosition(a.img.x, a.img.y - 62 + (this.d.still ? 0 : Math.sin(time / 400) * 2));
     }
+    if (this.mark.visible) this.pin(time);
+    for (const c of this.covers) {
+      const goal = c.hide ? 0.38 : 1, now = c.img.alpha;
+      if (now !== goal) c.img.setAlpha(this.d.still || Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * Math.min(1, dt * 0.009));
+    }
+    this.air.update(time, dt);
+    if (this.busy) return;
+    // 走到房間門口的最外緣，直接走出去
+    if (this.d.room && !held && stick.y > 0.3 && atGate(this.gates[0]!, p.x, p.y) && p.y > this.gates[0]!.y + 6) return this.pass(this.gates[0]!);
     if ((this.tick += dt) < 100) return;
     this.tick = 0;
-    let best: ZoneObject | null = null, bestD = 54;
-    for (const o of zone.objects) {
+    const view = this.cameras.main.worldView;
+    for (const c of this.covers) {
+      c.hide = p.y < c.b && p.y > c.t && p.x + 12 > c.l && p.x - 12 < c.r;
+      // 畫面外的房屋與樹不必送去繪製；留一點邊，走路時不會突然冒出來
+      c.img.visible = c.r > view.x - 70 && c.l < view.right + 70 && c.b > view.y - 60 && c.t < view.bottom + 60;
+    }
+    const best = this.closest(p.x, p.y);
+    if (best !== this.near) emit('near', (this.near = best));
+    emit('fps', this.game.loop.actualFps);
+  }
+
+  /** 手邊最近、可以互動的東西；站在門口時門優先 */
+  private closest(x: number, y: number): Near | null {
+    let best: Near | null = null, bestD = 54;
+    for (const g of this.gates) if (atGate(g, x, y)) { best = g; bestD = g.to === 'kingdom' ? 0 : Math.hypot(x - g.x, y - g.y) - 20; }
+    for (const o of this.map.objects) {
       if (o.kind === 'foe' && this.d.calmed.includes(o.id)) continue;
       const a = this.actors.find((e) => e.o === o), [w, h] = o.size ?? [1, 1];
       const l = a ? a.img.x : o.at[0] * TILE + (o.size ? 0 : TILE / 2), t = a ? a.img.y - 20 : o.at[1] * TILE + (o.size ? 0 : TILE / 2);
       const r = o.size ? l + w * TILE : l, b = o.size ? t + h * TILE : t;
-      let d = Math.hypot(Math.max(l - p.x, 0, p.x - r), Math.max(t - p.y, 0, p.y - b));
+      let d = Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
       if (o.kind === 'building') d += 14;
       if (o.id === this.target) d -= 24;
       if (d < bestD) { best = o; bestD = d; }
     }
-    if (best !== this.near) emit('near', (this.near = best));
-    emit('fps', this.game.loop.actualFps);
+    return best;
   }
 }

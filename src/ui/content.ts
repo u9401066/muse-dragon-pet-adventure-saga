@@ -23,6 +23,7 @@ import millstoneStory from '../content/story/ch-g3-millstone-wall.json';
 import granaryStory from '../content/story/ch-g5-silent-granary.json';
 import type { Difficulty } from '../engine/battle.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
+import { objectsOf } from '../engine/map.ts';
 import type { Content } from '../save/actions.ts';
 import type { Subject } from '../save/types.ts';
 import type { PlaceMark } from './world/link.ts';
@@ -80,7 +81,7 @@ export const content: Content = {
   item: itemById,
   shop: (id) => shops.find((s) => s.id === id),
   chest(zone, object) {
-    const loot = zones.find((z) => z.id === zone)?.objects.find((o) => o.id === object)?.loot;
+    const loot = zones.filter((z) => z.id === zone).flatMap(objectsOf).find((o) => o.id === object)?.loot;
     return loot && { coins: loot.coins ?? 0, items: loot.items ?? [] };
   },
   haggle(date, grade) {
