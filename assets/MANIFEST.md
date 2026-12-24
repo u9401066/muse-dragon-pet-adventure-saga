@@ -192,3 +192,5 @@
 | `map/in-ladder.webp` | 閣樓木梯 | 168×440 WebP，透明背景 | 24600 | `ea4dc086b5cc29d48d585657116d3da9f8ae56f320e26e6f07c79c8e6310d069` | ImageGen、ImageMagick，中古奇幻室內立牌，麻繩綁住兩端的九級木梯，踏板間鏤空，正面略俯視、左上光、無地面陰影 |
 | `map/in-sacks.webp` | 麥袋與空麻袋 | 324×236 WebP，透明背景 | 28124 | `a228d493b46ca8338ab0c7cd99944108da29ee0b23cc32e96e84568fb40068af` | ImageGen、ImageMagick，中古奇幻室內立牌，兩個草繩結與折好的空麻袋，布上織著雙紅條，正面略俯視、左上光、無地面陰影 |
 | `map/in-door.webp` | 石拱木門 | 232×328 WebP，透明背景 | 29040 | `a00a487568f8ed60f829fbaae6733f496a51b8d8d171b1af7c702f99b85f1ced` | ImageGen、ImageMagick，中古奇幻室內立牌，圓拱石框、直木板、兩道鍛鐵鉸鏈與圓門環，正面略俯視、左上光、無地面陰影 |
+| `battle/three-lamps-harbor.webp` | 三燈港戰鬥背景 | 1600×900 WebP | 279148 | `391003984a840c3a2c58451f77500a07bc381387432c4ec3f72a42f194de8d85` | ImageGen、ImageMagick，霧中的黃昏石棧橋，兩燈亮、一燈熄，漁網與木箱置於邊緣，中央留空 |
+| `battle/thunder-cliff.webp` | 雷痕崖戰鬥背景 | 1600×900 WebP | 325792 | `5c6844bbadd852f4dfd1985e589a5632691cd85c483a98fb51b4260b44a7cec0` | ImageGen、ImageMagick，暴風前的高原，東歪的樹與石堆路標，遠方雲下閃過一道細光 |
