@@ -96,7 +96,13 @@ test('smoke：每件裝備都有對應的姿勢，對手有蓄力和復名圖', 
   expect(wornItems({ shield: 'unknown', bell: 'wheat-knot' })).toEqual([]);
   expect(wornItems({ ...appearance, bell: 'ship-bell' })).toHaveLength(3);
   const gear = itemFileSchema.parse(json('src/content/gear.json')).items;
-  expect(wardrobe.map((item) => item.id)).toEqual(gear.filter((item) => item.art).map((item) => item.id));
+  for (const item of gear.filter(g => g.art)) expect(wardrobe.some(g => g.id === item.id)).toBe(true);
+  for (const id of ['granary-watch-blade', 'debt-sword', 'first-flight-bell', 'snow-road-bell', 'mill-watch-brooch']) {
+    expect(wardrobe.find(item => item.id === id)?.url).toEndWith('/item-' + id + '.webp');
+  }
+  expect(wornItems({ weapon: 'debt-sword', bell: 'snow-road-bell' })).toHaveLength(2);
+  expect(outfitFromPerks({ ...NO_PERKS, berry: 1 })).toEqual({});
+  expect(new Set(wardrobe.map(g => g.id)).size).toBe(wardrobe.length);
   for (const [actor, { poses }] of Object.entries(ACTOR_ART)) {
     for (const pose of Object.keys(poses)) {
       for (const item of wardrobe) {
