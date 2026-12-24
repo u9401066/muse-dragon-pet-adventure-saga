@@ -224,3 +224,5 @@
 | `map/rock-a.webp` | 岩石甲 | 276×208 WebP，透明背景 | 9884 | `c1c8bf429eb42a956e7e7acab4cabdf1c52d520069aa3bf26e1aa1860356b426` | ImageGen、ImageMagick，中古歐洲奇幻，粗圓岩石，邊緣覆苔，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/rock-b.webp` | 岩石乙 | 280×232 WebP，透明背景 | 9676 | `91496e6aab09cfa5e2d0b76975e12bbb4a3629ede8ea594cf3ee18ce3efbba41` | ImageGen、ImageMagick，中古歐洲奇幻，稜角岩塊與一線白色石英，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/cliff.webp` | 山壁 | 316×268 WebP，透明背景 | 15584 | `3253ee3287011b7f7a98d10e3e7e9f11fbdda73c0bef8e758e55264267e647b6` | ImageGen、ImageMagick，中古歐洲奇幻，直立陡峭灰色岩層，崖頂草皮，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `ref/npc-ruben.webp` | 雷痕崖人物設定圖 · 魯本 | 1600×1000 WebP，羊皮紙色底 | 168328 | `cfea12f34a964714be556651a9da21c63633993549d8084ef0a729ca14e09e22` | ImageGen、ImageMagick 與專案共用設定圖版面，60 歲，1.72 公尺，寬鼻與花白鬍鬚，灰外套、牽手石和破洞手套，以希爾薇 1.60 公尺剪影對照 |
+| `ref/npc-ike.webp` | 雷痕崖人物設定圖 · 艾克 | 1600×1000 WebP，羊皮紙色底 | 161236 | `b1c1fbc634f2d0b13cf36f16e1f4491afd260c57854e6e5a8680da3688ed2370` | ImageGen、ImageMagick 與專案共用設定圖版面，55 歲，1.70 公尺，寬鼻、刮淨鬍鬚，褐外套、低帽簷與留有茶印的半張紙條，以希爾薇 1.60 公尺剪影對照 |
