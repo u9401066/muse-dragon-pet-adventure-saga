@@ -294,3 +294,6 @@
 | `battle/looks/frost-idle.webp` | 霜晶少年龍待機 | 1200×1024 WebP，透明背景 | 178438 | `a6b6f76af2f4ca837889a3b88fd2b047ca5c49890f4863f6140f372f94d2029c` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，冰藍晶角與霜紋翼膜，緋紅披巾，腳底中心 (480, 992) |
 | `battle/looks/frost-breath.webp` | 霜晶少年龍吐息 | 1200×1024 WebP，透明背景 | 174816 | `03b1b62f51092a66de2cdeec6b6182f2fd2c3753bee8875139036db0511c7630` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，冰藍晶角與霜紋翼膜，緋紅披巾，腳底中心 (480, 992) |
 | `battle/looks/frost-hurt.webp` | 霜晶少年龍受擊 | 1200×1024 WebP，透明背景 | 129912 | `f5fae378d12d6af896bad494aacca1fe7dd74d38cc28109798fa62eed5b2dc0c` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，冰藍晶角與霜紋翼膜，緋紅披巾，腳底中心 (480, 992) |
+| `battle/looks/branch-idle.webp` | 森枝少年龍待機 | 1200×1024 WebP，透明背景 | 179020 | `753e753cde436d6080a07b8f8c197dc0b99a472b1c762eb667c742199c2defc8` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，枝椏雙角與層疊綠葉翼，緋紅披巾，腳底中心 (480, 992) |
+| `battle/looks/branch-breath.webp` | 森枝少年龍吐息 | 1200×1024 WebP，透明背景 | 174492 | `7e4b1d213ad131d5add408f14728545ec484ba193dc8bc7b1d47bad27e878880` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，枝椏雙角與層疊綠葉翼，緋紅披巾，腳底中心 (480, 992) |
+| `battle/looks/branch-hurt.webp` | 森枝少年龍受擊 | 1200×1024 WebP，透明背景 | 131172 | `667159e67e16e5e4c869f8cea40b120edc978bc813b95520a16a6d8be924ccb6` | ImageGen、ImageMagick，依銀白少年龍姿勢與龍族圖鑑繪製，枝椏雙角與層疊綠葉翼，緋紅披巾，腳底中心 (480, 992) |

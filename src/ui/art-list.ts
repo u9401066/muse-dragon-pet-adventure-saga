@@ -95,15 +95,12 @@ import scene4 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
 import look0 from '../../assets/battle/looks/branch-breath.webp';
 import look1 from '../../assets/battle/looks/branch-hurt.webp';
 import look2 from '../../assets/battle/looks/branch-idle.webp';
-import look3 from '../../assets/battle/looks/cloud-breath.webp';
-import look4 from '../../assets/battle/looks/cloud-hurt.webp';
-import look5 from '../../assets/battle/looks/cloud-idle.webp';
-import look6 from '../../assets/battle/looks/flame-breath.webp';
-import look7 from '../../assets/battle/looks/flame-hurt.webp';
-import look8 from '../../assets/battle/looks/flame-idle.webp';
-import look9 from '../../assets/battle/looks/frost-breath.webp';
-import look10 from '../../assets/battle/looks/frost-hurt.webp';
-import look11 from '../../assets/battle/looks/frost-idle.webp';
+import look3 from '../../assets/battle/looks/flame-breath.webp';
+import look4 from '../../assets/battle/looks/flame-hurt.webp';
+import look5 from '../../assets/battle/looks/flame-idle.webp';
+import look6 from '../../assets/battle/looks/frost-breath.webp';
+import look7 from '../../assets/battle/looks/frost-hurt.webp';
+import look8 from '../../assets/battle/looks/frost-idle.webp';
 export const ITEM: Readonly<Record<string, string>> = {
   'blue-quill': item0,
   'calf-stone-shoe': item1,
@@ -209,13 +206,10 @@ export const LOOK: Readonly<Record<string, string>> = {
   'branch-breath': look0,
   'branch-hurt': look1,
   'branch-idle': look2,
-  'cloud-breath': look3,
-  'cloud-hurt': look4,
-  'cloud-idle': look5,
-  'flame-breath': look6,
-  'flame-hurt': look7,
-  'flame-idle': look8,
-  'frost-breath': look9,
-  'frost-hurt': look10,
-  'frost-idle': look11,
+  'flame-breath': look3,
+  'flame-hurt': look4,
+  'flame-idle': look5,
+  'frost-breath': look6,
+  'frost-hurt': look7,
+  'frost-idle': look8,
 };
