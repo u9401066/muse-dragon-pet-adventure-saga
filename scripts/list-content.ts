@@ -15,8 +15,8 @@ export const bankIndex = (): string => {
   const files = readdirSync(`${root}/data/questions`).filter((f) => f.endsWith('.json')).sort();
   return `/** 自動產生，請勿手改：bun run content */\n${files.map((f, i) => `import bank${i} from '../../data/questions/${f}';\n`).join('')}export const files: readonly unknown[] = [${files.map((_, i) => `bank${i}`).join(', ')}];\n`;
 };
-/** 圖放進資料夾就會自動登記：物品 item-<id>、立繪 <人物>-<表情>、戰鬥背景 battle/<地圖編號>、劇情插圖 scenes/<章節編號>--<節點> */
-const ART = [['ITEM', 'items', /^item-([a-z0-9-]+)\.webp$/], ['PORTRAIT', 'portraits', /^([a-z0-9-]+-[a-z0-9]+)\.webp$/], ['BACKDROP', 'battle', /^([a-z0-9-]+)\.webp$/], ['SCENE', 'scenes', /^((?:ch|q)[a-z0-9-]+--[a-z0-9]+)\.webp$/]] as const;
+/** 圖放進資料夾就會自動登記：物品 item-<id>、立繪 <人物>-<表情>、戰鬥背景 battle/<地圖編號>、劇情插圖 scenes/<章節編號>--<節點>、龍的外觀 battle/looks/<外觀>-<姿勢> */
+const ART = [['ITEM', 'items', /^item-([a-z0-9-]+)\.webp$/], ['PORTRAIT', 'portraits', /^([a-z0-9-]+-[a-z0-9]+)\.webp$/], ['BACKDROP', 'battle', /^([a-z0-9-]+)\.webp$/], ['SCENE', 'scenes', /^((?:ch|q)[a-z0-9-]+--[a-z0-9]+)\.webp$/], ['LOOK', 'battle/looks', /^([a-z]+-(?:idle|breath|hurt))\.webp$/]] as const;
 export const artIndex = (): string => {
   const lists = ART.map(([name, dir, re]) => ({ name, dir, files: (existsSync(`${root}/assets/${dir}`) ? readdirSync(`${root}/assets/${dir}`) : []).flatMap((f) => { const key = re.exec(f)?.[1]; return key ? [{ f, key }] : []; }).sort((a, b) => (a.f < b.f ? -1 : 1)) }));
   const imports = lists.flatMap((l) => l.files.map(({ f }, i) => `import ${l.name.toLowerCase()}${i} from '../../assets/${l.dir}/${f}';\n`)).join('');

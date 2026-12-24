@@ -5,6 +5,7 @@ import type { Question, Zone, ZoneObject } from '../content/schema.ts';
 import type { Team } from '../engine/duel.ts';
 import { isTooHard, KIND_SUBJECT } from '../engine/foe.ts';
 import { perksOf } from '../engine/gear.ts';
+import { vigor } from '../engine/breath.ts';
 import { nextStage, levelOf, STAGE_NAME } from '../engine/growth.ts';
 import { bearing, objectsOf, present } from '../engine/map.ts';
 import { beatOf, changedTalk, dress, has, questAt, stateOf } from '../engine/quest.ts';
@@ -173,7 +174,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
 
   const rival = (f: Fight) => (f.curse ? curseFoe(f.curse) : foeById(f.foe));
   const fight = (f: Fight) => {
-    void world!.battle({ foe: rival(f), scene: zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: save!.dragon.stage })
+    void world!.battle({ foe: rival(f), scene: zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: save!.dragon.stage, vigor: vigor(save!.progress.subjects[KIND_SUBJECT[rival(f).kind]].mastery) })
       .then(() => setOverlay({ kind: 'battle', fight: f }));
   };
   const endFight = (f: Fight, won: boolean) => {

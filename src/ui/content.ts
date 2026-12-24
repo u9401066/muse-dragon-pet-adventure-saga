@@ -116,7 +116,7 @@ export const lookup = (id: string): Entry | undefined => index.get(id) ?? madeEn
 /** 結算時查詢的內容（src/save/actions.ts） */
 export const content: Content = {
   question: lookup,
-  foeLevel: (id) => foes.find((f) => f.id === id)?.level,
+  foe: (id) => foes.find((f) => f.id === id),
   ending(chapter, ending) {
     const quest = quests.find((q) => q.questId === chapter);
     const n = Object.values((quest ?? stories.find((s) => s.chapterId === chapter))?.nodes ?? {}).find((e) => e.type === 'ending' && e.endingId === ending);

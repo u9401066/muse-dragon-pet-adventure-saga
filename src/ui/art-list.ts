@@ -115,3 +115,5 @@ export const BACKDROP: Readonly<Record<string, string>> = {
 export const SCENE: Readonly<Record<string, string>> = {
   'ch-g5-silent-granary--t01': scene0,
 };
+export const LOOK: Readonly<Record<string, string>> = {
+};

@@ -1,13 +1,14 @@
 /** 等身戰鬥演出（docs/battle.md）：左右對戰、同一條地面線、依公尺縮放。勝負由 src/engine/duel.ts 決定 */
 import Phaser from 'phaser';
 import type { Foe } from '../../content/schema.ts';
+import { BREATH, breathOf } from '../../engine/breath.ts';
 import type { Intent } from '../../engine/duel.ts';
 import type { DragonStage } from '../../save/types.ts';
 import { loadImage } from './figures.ts';
 import { ACTOR_ART, HEIGHT, dragonActor, mountOf, type Worn } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
 
-export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage }
+export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; /** 龍息旺度 0–5 */ vigor: number }
 
 type Hero = keyof typeof HEIGHT;
 interface Actor { img: Phaser.GameObjects.Image; x: number; y: number; scale: number; tall: number; art: string }
@@ -192,11 +193,11 @@ export class BattleScene extends Phaser.Scene {
   private flames(n: number): void {
     if (this.d.still) return;
     // 火舌沿龍口到對手的方向伸展，尖端淡出，讓角色與銘文仍看得清楚。
-    const flame = 'battle-flame';
+    const breath = breathOf(this.d.foe.kind), [core, inner, deep, edge] = BREATH[breath].glow, flame = `battle-${breath}`;
     if (!this.textures.exists(flame)) this.textures.addCanvas(flame, canvas(80, 32, 2, ({ g }) => {
       const grad = g.createLinearGradient(0, 16, 80, 16);
-      grad.addColorStop(0, '#fff9ca'); grad.addColorStop(.35, '#ffcf52');
-      grad.addColorStop(.74, '#ee5b22'); grad.addColorStop(1, '#bc352100');
+      grad.addColorStop(0, core); grad.addColorStop(.35, inner);
+      grad.addColorStop(.74, deep); grad.addColorStop(1, `${edge}00`);
       g.fillStyle = grad;
       g.beginPath(); g.moveTo(0, 16);
       g.bezierCurveTo(26, 13, 44, -6, 79, 6);
@@ -218,21 +219,21 @@ export class BattleScene extends Phaser.Scene {
   breath(damage: number): void {
     this.pose(this.dragon, 'breath', 760, 'idle');
     this.dash(this.dragon, 10, 420);
-    this.flames(30);
-    this.time.delayedCall(380, () => { this.hurt(this.foe, 1); this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), '#c4561f', 38); });
+    this.flames(20 + this.d.vigor * 5);
+    this.time.delayedCall(380, () => { this.hurt(this.foe, 1); this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), BREATH[breathOf(this.d.foe.kind)].color, 38); });
   }
-  /** 緋紅龍焰斬：變暗、龍焰、三連斬 */
+  /** 緋紅龍息斬：變暗、龍焰、三連斬 */
   combo(damage: number): void {
     if (this.d.still) {
       this.pose(this.dragon, 'breath', 600, 'idle');
       this.pose(this.sylvie, 'attack', 600, 'idle');
-      this.label(this.w / 2, this.h * .56, '緋紅龍焰斬 ' + damage, '#8f2d1b', 28);
+      this.label(this.w / 2, this.h * .56, '緋紅龍息斬 ' + damage, '#8f2d1b', 28);
       return;
     }
     const dim = this.add.rectangle(-20, -20, this.w + 40, this.h + 40, 0x1c0d08, 0.62).setOrigin(0).setDepth(1.5);
-    this.label(this.w / 2, this.h * 0.42, '緋紅龍焰斬', '#8f2d1b', 34);
+    this.label(this.w / 2, this.h * 0.42, '緋紅龍息斬', '#8f2d1b', 34);
     this.pose(this.dragon, 'breath', 1000, 'idle'); this.pose(this.sylvie, 'windup', 520, 'idle');
-    this.flames(44);
+    this.flames(34 + this.d.vigor * 5);
     this.time.delayedCall(420, () => this.dash(this.sylvie, this.w * .21, 420));
     for (let i = 0; i < 3; i++) this.time.delayedCall(560 + i * 150, () => {
       this.pose(this.sylvie, i === 1 ? 'guard' : 'attack', 320, 'idle');

@@ -68,15 +68,9 @@ export function comboStreakNeeded(bond: number): number {
   return Math.max(3, 5 - Math.floor(Math.max(0, bond) / 25));
 }
 
-/** 連攜「緋紅龍焰斬」傷害 =（斬擊 + 龍息）× 1.5 */
+/** 連攜「緋紅龍息斬」傷害 =（斬擊 + 龍息）× 1.5 */
 export function comboDamage(slash: number, breath: number): number {
   return Math.round((slash + breath) * 1.5);
-}
-
-/** 守護之盾冷卻（回合）：守護系 1、一般 2、見習版 1.5 倍（SPEC §2.19） */
-export function shieldCooldown(lineage: 'flame' | 'star' | 'guardian' | null, apprentice = false): number {
-  const base = lineage === 'guardian' ? 1 : 2;
-  return apprentice ? Math.ceil(base * 1.5) : base;
 }
 
 /** 希爾薇等級：level = floor(sqrt((knightXp+battleXp)/80))+1（SPEC §2.14） */

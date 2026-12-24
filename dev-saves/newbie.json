@@ -9,7 +9,8 @@
   "dragon": {
     "name": "小傢伙",
     "stage": "hatchling",
-    "lineage": null,
+    "look": "silver",
+    "breaths": [],
     "needs": {
       "hunger": 80,
       "energy": 80,

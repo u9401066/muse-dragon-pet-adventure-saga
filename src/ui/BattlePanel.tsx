@@ -1,6 +1,7 @@
 /** 喚名戰（docs/battle.md）：上方血量與真名，下方星星、計時、題目與技能 */
 import { useEffect, useRef, useState } from 'react';
 import type { Foe, Question } from '../content/schema.ts';
+import { BREATH, breathOf } from '../engine/breath.ts';
 import { heal, answer, canUse, cast, COST, draw, inscriptionOf, intentOf, MAX_STARS, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Team } from '../engine/duel.ts';
 import { speedBonus, timeLimit } from '../engine/foe.ts';
 import type { Gains } from '../save/actions.ts';
@@ -96,6 +97,7 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
     if (duel.hp <= 0) return setOver('lost');
     setPicked(null); setStruck([]); setQ(next(duel));
   };
+  const air = BREATH[breathOf(foe.kind)].name;
   const use = (skill: Skill) => {
     if (playing) return;
     const r = cast(duel, skill);
@@ -103,8 +105,8 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
     play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460);
     setDuel(r.next); sound.play(skill);
     if (skill === 'guard') { scene.guard(); setNote('希爾薇把盾立在你身前，能擋下一次攻擊。'); }
-    else if (skill === 'breath') { scene.breath(r.dealt); setNote('幼龍深吸一口氣，吐出龍息！'); }
-    else { scene.combo(r.dealt); setNote('長劍裹上龍焰，希爾薇與幼龍一起出手！'); }
+    else if (skill === 'breath') { scene.breath(r.dealt); setNote(`幼龍深吸一口氣，吐出${air}！`); }
+    else { scene.combo(r.dealt); setNote(`長劍裹上${air}，希爾薇與幼龍一起出手！`); }
     if (r.next.foeHp <= 0) setOver('won');
   };
   const strike = () => {
