@@ -1,0 +1,2924 @@
+{
+  "subject": "science",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "science-g3-own-001",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "把晒乾的紅豆種進土裡，會長出新的植株。紅豆是植物的哪一個部位？",
+      "choices": [
+        "種子",
+        "根",
+        "花",
+        "果實"
+      ],
+      "answer": 0,
+      "explanation": "紅豆能發芽長成新植株，是種子。果實是外面那個豆莢，種子長在果實裡面，兩個不要弄混。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-6"
+      ]
+    },
+    {
+      "id": "science-g3-own-002",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "我們吃高麗菜時，一片一片剝下來吃的主要是哪一個部位？",
+      "choices": [
+        "花",
+        "葉",
+        "莖",
+        "果實"
+      ],
+      "answer": 1,
+      "explanation": "高麗菜是許多葉片層層包起來的，剝下來的每一片都是葉。它圓圓的像果實，但切開裡面沒有種子。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-6"
+      ]
+    },
+    {
+      "id": "science-g3-own-003",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "大樹粗粗的樹幹，是植物的哪一個部位？",
+      "choices": [
+        "果實",
+        "根",
+        "莖",
+        "葉"
+      ],
+      "answer": 2,
+      "explanation": "樹幹就是大樹的莖，能支撐枝葉並運送水分。根通常長在土裡，樹幹靠近地面，所以常被看成根。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-6"
+      ]
+    },
+    {
+      "id": "science-g3-own-004",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "把一片葉子墊在紙下，用蠟筆在紙上輕輕塗，紙上最容易出現什麼？",
+      "choices": [
+        "葉子的綠色",
+        "葉子的香味",
+        "葉子裡的水",
+        "葉脈的紋路"
+      ],
+      "answer": 3,
+      "explanation": "葉脈比較凸，墊在紙下輕塗會印出一條條紋路。塗出來的顏色是蠟筆的顏色，不是葉子的綠色。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-6"
+      ]
+    },
+    {
+      "id": "science-g3-own-005",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "番茄切開後，裡面有許多扁扁的小顆粒。這些小顆粒有什麼功能？",
+      "choices": [
+        "製造番茄的養分",
+        "長成新的番茄植株",
+        "撐住番茄的果實",
+        "吸收土裡的水分"
+      ],
+      "answer": 1,
+      "explanation": "扁扁的小顆粒是番茄的種子，能長成新的植株。吸收水分是根的工作，製造養分主要靠葉。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-4",
+        "INb-II-6"
+      ]
+    },
+    {
+      "id": "science-g3-own-006",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "想連續一星期觀察同一棵豆苗的根，哪一種做法最不會傷到它？",
+      "choices": [
+        "種在透明的水瓶裡看",
+        "把根旁的土挖光看",
+        "把根剪下來排好看",
+        "每天拔出來看一看"
+      ],
+      "answer": 0,
+      "explanation": "用透明瓶子裝水栽培，不必動到豆苗就看得到根。每天拔出來會弄斷細細的根，豆苗可能就活不好。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-6"
+      ]
+    },
+    {
+      "id": "science-g3-own-007",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "用手指輕輕碰含羞草的葉子，葉子最可能怎樣？",
+      "choices": [
+        "朝手指彎過來捲住",
+        "一動也不動",
+        "很快合起來並下垂",
+        "變成紅色再掉落"
+      ],
+      "answer": 2,
+      "explanation": "含羞草的葉子被碰到，會很快合起來並垂下，過一段時間再張開。植物雖然不會走路，還是會對外界有反應。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-008",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "鬼針草的果實有小刺，會勾在人的衣服或動物的毛上。這對它有什麼幫助？",
+      "choices": [
+        "從毛髮上吸收水分",
+        "幫助葉子製造養分",
+        "讓果實不會被太陽晒",
+        "把種子帶到別的地方"
+      ],
+      "answer": 3,
+      "explanation": "果實勾在衣服或毛上，跟著移動，種子就能到遠一點的地方發芽。它不是要吸別人的水分或養分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-009",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "兩盤綠豆各10顆，放在同一張桌上。甲盤棉花一直是溼的，發芽9顆；乙盤棉花是乾的，發芽0顆。從結果可以知道什麼？",
+      "choices": [
+        "綠豆發芽需要水分",
+        "綠豆發芽需要土壤",
+        "綠豆發芽需要肥料",
+        "綠豆發芽需要陽光"
+      ],
+      "answer": 0,
+      "explanation": "兩盤只有「有沒有水」不同，所以差別是水造成的。兩盤都沒有用土壤和肥料，不能說發芽需要它們。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-11"
+      ]
+    },
+    {
+      "id": "science-g3-own-010",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "想知道「有沒有照光」會不會影響豆苗長大，哪一組比較最公平？",
+      "choices": [
+        "兩盆都照光，也都澆一樣多的水",
+        "兩盆都照光，但是只有一盆澆水",
+        "一盆照光並澆水，一盆不照光也不澆水",
+        "兩盆澆一樣多的水，只有一盆照光"
+      ],
+      "answer": 3,
+      "explanation": "要比較光的影響，就只能讓「照光」不同，其他都一樣。如果連澆水也不同，就分不出是誰造成的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-11"
+      ]
+    },
+    {
+      "id": "science-g3-own-011",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "用透明塑膠袋把樹上的一叢葉子包住綁緊，半天後袋子內側出現小水珠。水珠主要從哪裡來？",
+      "choices": [
+        "樹根噴到袋子上的水",
+        "塑膠袋自己流出的水",
+        "從葉子散出來的水",
+        "從袋外鑽進來的雨水"
+      ],
+      "answer": 2,
+      "explanation": "根吸收的水送到葉子後，會從葉面散到空氣中，被袋子擋住就變成小水珠。袋子綁緊了，外面的水進不去。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-4"
+      ]
+    },
+    {
+      "id": "science-g3-own-012",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "青楓的果實有薄翅。從同樣高度落下，有翅的要3秒，剪掉翅的只要1秒。翅對青楓最可能有什麼好處？",
+      "choices": [
+        "變得重一點，不怕被風吹",
+        "在空中停久一點，被風帶遠",
+        "吸到多一點陽光，長得快",
+        "掉得快一點，趕快碰到土"
+      ],
+      "answer": 1,
+      "explanation": "有翅的果實落得慢，在空中的時間長，就容易被風吹到遠處。看紀錄，剪掉翅的反而比較快落地。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-4",
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-013",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "榕樹的樹枝上，垂下一條條像鬍鬚的東西，碰到泥土後會變粗，還能吸水。它是榕樹的什麼？",
+      "choices": [
+        "乾掉的花",
+        "細長的葉子",
+        "長在空中的根",
+        "垂下來的樹枝"
+      ],
+      "answer": 2,
+      "explanation": "那是氣根，碰到泥土後能吸水，也能支撐樹。根不一定都長在土裡，要看它的功能。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-4",
+        "INb-II-6"
+      ]
+    },
+    {
+      "id": "science-g3-own-014",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "甲堆有大的綠葉、小的紅葉，邊緣都平滑；乙堆有大的紅葉、小的綠葉，邊緣都像鋸子。這是依什麼來分堆？",
+      "choices": [
+        "葉子的香味",
+        "葉子的顏色",
+        "葉子的大小",
+        "葉子的邊緣"
+      ],
+      "answer": 3,
+      "explanation": "甲堆邊緣都平滑，乙堆邊緣都像鋸子，標準是邊緣。兩堆裡都有紅有綠、有大有小，所以不是看顏色或大小。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-6",
+        "INc-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-own-015",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "小美每星期量同一棵豆苗，想知道它長高多少。哪一種量法最好？",
+      "choices": [
+        "每次都從土面量到莖的頂端",
+        "第一次從盆底量，之後從土面量",
+        "哪裡方便就從哪裡開始量",
+        "每次都挑最高的豆苗來量"
+      ],
+      "answer": 0,
+      "explanation": "每次都從同一個起點量到頂端，數字才能互相比較。起點換來換去，或換了別棵豆苗，就不知道它真正長高多少。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-2",
+        "INc-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-own-016",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "菜苗長得太擠時，農夫會拔掉幾棵，留下來的反而長得更大。最主要的原因是什麼？",
+      "choices": [
+        "菜苗變少，土裡會自己長肥料",
+        "每棵分到的光、水和空間變多",
+        "留下的菜苗不用再吸收水分",
+        "拔掉的菜苗把水留在葉子裡"
+      ],
+      "answer": 1,
+      "explanation": "擠在一起的菜苗會互相搶光、水和空間，拔掉幾棵，剩下的就分到比較多。留下的菜苗還是需要水。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-11",
+        "INe-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-own-017",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "放在窗邊的豆苗，莖都彎向窗戶。把花盆轉半圈，讓莖彎向屋內，再放幾天，莖最可能怎樣？",
+      "choices": [
+        "一直彎向屋內",
+        "馬上全部枯掉",
+        "彎向地面的泥土",
+        "慢慢又彎向窗戶"
+      ],
+      "answer": 3,
+      "explanation": "豆苗的莖會朝比較亮的地方長，所以轉了方向後，新長的部分又會彎向窗戶。它跟著光走，不是固定朝同一邊。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-11",
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-hard-001",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "同樣溫度下種綠豆：甲有水有光，發芽；乙有水沒有光，也發芽；丙沒水有光，沒發芽。哪一個說法最合理？",
+      "choices": [
+        "發芽同時需要水和光才可以",
+        "發芽需要水，但不一定要有光",
+        "發芽不需要水，也不需要光",
+        "發芽需要光，但不一定要有水"
+      ],
+      "answer": 1,
+      "explanation": "乙沒有光也發芽，表示光不是一定要有；丙沒有水就沒發芽，表示水是需要的。綠豆長出葉子以後，才很需要光。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-11"
+      ]
+    },
+    {
+      "id": "science-g3-hard-002",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "甲盆放窗邊，每天澆水；乙盆放櫃子裡，沒有澆水。乙盆枯了，小宇說：「沒有光，植物就會枯。」他的說法有什麼問題？",
+      "choices": [
+        "兩盆應該都放進櫃子裡才對",
+        "乙盆枯了，表示光一點也不重要",
+        "兩盆的水也不同，分不出原因",
+        "兩盆的花盆一樣，不能比較"
+      ],
+      "answer": 2,
+      "explanation": "兩盆的光和水都不同，乙盆也可能是缺水才枯。要證明是光的影響，兩盆必須澆一樣多的水。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-11"
+      ]
+    },
+    {
+      "id": "science-g3-hard-003",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "三枝同樣的枝條各插在一瓶水裡，瓶口封好。一天後，葉子很多的少了20毫升，葉子剪一半的少了11毫升，葉子全剪掉的少了2毫升。這最能說明什麼？",
+      "choices": [
+        "水主要從葉子散到空氣中",
+        "水主要從瓶口跑到空氣中",
+        "莖沒有辦法把水往上送",
+        "葉子越少的枝條用水越多"
+      ],
+      "answer": 0,
+      "explanation": "葉子越多，水少得越多，可見水主要是從葉子散出去。瓶口都封好了，不會是從瓶口跑掉。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-4"
+      ]
+    },
+    {
+      "id": "science-g3-hard-004",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "小德說：「長在土裡的部位，一定是根。」哪一個例子可以證明他說錯了？",
+      "choices": [
+        "蘿蔔長在土裡，它是根",
+        "薑長在土裡，它是莖",
+        "地瓜長在土裡，它是根",
+        "榕樹的氣根在空中，它是根"
+      ],
+      "answer": 1,
+      "explanation": "要找「長在土裡、卻不是根」的例子，薑是地下莖，正好符合。氣根只能說明根也會長在空中，不能推翻小德這句話。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-6"
+      ]
+    },
+    {
+      "id": "science-g3-hard-005",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "甲植物的葉子又厚又能存水，乙植物的葉子又大又薄。把它們移到很少下雨的地方，哪一種較容易活下來？為什麼？",
+      "choices": [
+        "甲，葉子存的水可以慢慢用",
+        "乙，薄葉子的水不容易散掉",
+        "甲，厚葉子完全不需要水",
+        "乙，大葉子能接到更多雨水"
+      ],
+      "answer": 0,
+      "explanation": "少雨的地方，能存水的厚葉比較有利。甲還是需要水，只是比較耐旱；又大又薄的葉子，水反而容易散掉。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-7",
+        "INe-II-11"
+      ]
+    },
+    {
+      "id": "science-g3-hard-006",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "榕樹一年四季都有綠葉。小志說：「這種常綠樹不會落葉。」哪一個觀察可以證明他說錯了？",
+      "choices": [
+        "榕樹旁的欖仁樹在冬天落光葉子",
+        "榕樹在冬天還有很多綠葉子",
+        "榕樹下每個月都有掉落的榕樹葉",
+        "榕樹在夏天長出很多新葉子"
+      ],
+      "answer": 2,
+      "explanation": "榕樹下每個月都有它的落葉，可見它也會落葉，只是一邊掉、一邊長新葉。別種樹落葉，不能拿來說明榕樹。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-7",
+        "INd-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-hard-007",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "一星期內，甲豆苗從2公分長到9公分，乙豆苗從6公分長到11公分。小明說乙長得比較快。他說得對嗎？",
+      "choices": [
+        "不對，兩棵長得一樣多",
+        "對，乙最後比較高",
+        "對，乙一開始就比較高",
+        "不對，甲多長了2公分"
+      ],
+      "answer": 3,
+      "explanation": "甲長了7公分，乙只長了5公分，甲比乙多長2公分。比誰長得快，要看「增加多少」，不是看最後誰比較高。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-2"
+      ]
+    },
+    {
+      "id": "science-g3-hard-008",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "小芸說：「不甜的東西，就不是植物的果實。」哪一個例子可以證明她說錯了？",
+      "choices": [
+        "甘蔗很甜，它是植物的莖",
+        "青椒不甜，切開裡面有種子",
+        "西瓜很甜，切開裡面有種子",
+        "白蘿蔔不甜，它是植物的根"
+      ],
+      "answer": 1,
+      "explanation": "青椒裡面有種子，是果實，卻不甜，正好推翻她的話。判斷是不是果實，要看裡面有沒有種子，不是看甜不甜。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-6"
+      ]
+    },
+    {
+      "id": "science-g3-hard-009",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "把一枝白花的莖下半段直直剪成兩半，一半插進紅色水，一半插進藍色水。過一天，花最可能變成什麼樣子？",
+      "choices": [
+        "整朵都還是白色",
+        "整朵都變成藍色",
+        "整朵都變成紅色",
+        "一邊偏紅，一邊偏藍"
+      ],
+      "answer": 3,
+      "explanation": "莖裡有許多運水的細管，各自把水往上送，所以兩種顏色會送到花的不同邊。水不會先在莖裡全部混在一起。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-4"
+      ]
+    },
+    {
+      "id": "science-g3-hard-010",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "大樹下的草很少，旁邊空地的草很多。小傑猜是樹下光線太少。要檢查他的想法，哪一個做法最好？",
+      "choices": [
+        "在樹下多澆水，看草會不會變多",
+        "數一數樹上和地上各有幾片葉子",
+        "在空地搭網遮光，其他照顧都一樣",
+        "把空地的草拔光，再重新種一次"
+      ],
+      "answer": 2,
+      "explanation": "要檢查光的影響，就只改變光。遮住空地的一部分，若那裡的草也變少，就支持他的想法；多澆水檢查的是水。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-11",
+        "INe-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-own-018",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "天氣預報說今天吹「北風」。這是什麼意思？",
+      "choices": [
+        "風從北方吹過來",
+        "風只在北部吹",
+        "風會把人往北推",
+        "風往北方吹過去"
+      ],
+      "answer": 0,
+      "explanation": "風向說的是風「從哪裡來」，北風就是從北方吹來的風，會往南方吹去。最常見的錯，是把它想成往北方吹。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-019",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "天氣預報說「降雨機率80%」。這句話是什麼意思？",
+      "choices": [
+        "雨量會有80毫米",
+        "下雨的可能性很大",
+        "雨會連續下80分鐘",
+        "有80個地方會下雨"
+      ],
+      "answer": 1,
+      "explanation": "降雨機率說的是下雨的可能性有多大，數字越大越可能下雨。它沒有告訴我們雨下多久，也沒有說雨量多少。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-020",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "想測量校園裡的氣溫，溫度計放在哪裡最合適？",
+      "choices": [
+        "裝熱水的保溫瓶旁邊",
+        "太陽正照著的水泥地上",
+        "通風又晒不到太陽的地方",
+        "冷氣機吹得到的地方"
+      ],
+      "answer": 2,
+      "explanation": "量氣溫是量空氣的溫度，要通風，也不能被太陽直接晒。放在太陽下或冷氣旁，量到的溫度會偏高或偏低。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-7",
+        "INc-II-2"
+      ]
+    },
+    {
+      "id": "science-g3-own-021",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "操場上的旗子直直垂下來，一點也不動。這時候的風最可能怎樣？",
+      "choices": [
+        "從下往上吹",
+        "吹很強的風",
+        "從兩邊一起吹",
+        "幾乎沒有風"
+      ],
+      "answer": 3,
+      "explanation": "有風時旗子會飄起來，風越大飄得越高。旗子垂著不動，表示幾乎沒有風。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-4",
+        "INd-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-022",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "小安想讓紙風車轉動。哪一個做法「沒有」幫助？",
+      "choices": [
+        "把風車放進密封的箱子裡",
+        "把風車放在電風扇前面",
+        "拿著風車往前跑",
+        "對著風車的葉片吹氣"
+      ],
+      "answer": 0,
+      "explanation": "風車要有流動的空氣推它才會轉，密封的箱子裡空氣幾乎不流動。往前跑時，風車和空氣相遇，也會轉起來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-4",
+        "INc-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-own-023",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "颱風快要來了，下列哪一個準備是正確的？",
+      "choices": [
+        "把窗戶全部打開來通風",
+        "到溪邊看水有沒有變多",
+        "到海邊看又高又大的浪",
+        "把陽臺的花盆收進屋內"
+      ],
+      "answer": 3,
+      "explanation": "強風會把花盆吹落，可能打傷人，所以要先收好或固定。颱風前後海邊和溪邊都很危險，不可以靠近。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-6",
+        "INf-II-4"
+      ]
+    },
+    {
+      "id": "science-g3-own-024",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "一週雨量紀錄：星期一0毫米、星期二12毫米、星期三35毫米、星期四3毫米。哪一個說法正確？",
+      "choices": [
+        "星期三比星期二多23毫米",
+        "雨量從星期一起一天比一天多",
+        "星期一的雨量是最多的",
+        "星期四完全沒有下雨"
+      ],
+      "answer": 0,
+      "explanation": "35減12是23，所以星期三比星期二多23毫米。星期四還有3毫米，表示有下一點雨；0毫米才是沒有下雨。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-025",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "同一場雨，空地上的雨量筒接到20毫米，大樹下的只接到8毫米。最合理的原因是什麼？",
+      "choices": [
+        "樹根把筒裡的雨水吸走了",
+        "樹上方的雲比空地上方少",
+        "樹葉擋住了一部分的雨水",
+        "樹下的雨水比較不容易流動"
+      ],
+      "answer": 2,
+      "explanation": "大樹的枝葉會擋住一部分雨，所以樹下接到的比較少。因此雨量筒要放在空曠的地方，量到的才準。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-026",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "操場的旗子被風吹得往南邊飄。這時候吹的是什麼風？",
+      "choices": [
+        "東風",
+        "北風",
+        "南風",
+        "西風"
+      ],
+      "answer": 1,
+      "explanation": "旗子往南飄，表示風從北方吹來，所以是北風。常見的錯是把旗子飄去的方向當成風向。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-027",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "兩支一樣的針筒，甲裝空氣，乙裝水，都用手指堵住前端再推活塞。結果最可能怎樣？",
+      "choices": [
+        "甲推得進一些，乙幾乎推不動",
+        "乙推得進一些，甲幾乎推不動",
+        "兩支都一點也推不動",
+        "兩支都能輕鬆推到底"
+      ],
+      "answer": 0,
+      "explanation": "空氣可以被壓縮，所以甲推得進一些；水很難被壓縮，所以乙幾乎推不動。兩種東西都占有空間，但特性不同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-II-2",
+        "INa-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-own-028",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "漏斗插在瓶口，四周用黏土封緊。倒水進漏斗，水卻停在漏斗裡流不下去。為什麼？",
+      "choices": [
+        "漏斗裡的水太重，所以流不動",
+        "黏土把漏斗裡的水全部吸走了",
+        "瓶裡的空氣占著空間，跑不出來",
+        "瓶子裡面沒有空氣，水進不去"
+      ],
+      "answer": 2,
+      "explanation": "瓶子看起來是空的，其實裝滿空氣。瓶口封緊，空氣出不來，水就進不去；在黏土上戳個小洞，水就會流下去。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-II-2"
+      ]
+    },
+    {
+      "id": "science-g3-own-029",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "小美拿同樣的紙條到三個地方：操場的紙條飄平了，走廊的斜斜飄，教室的垂著不動。風由大到小怎麼排？",
+      "choices": [
+        "操場、教室、走廊",
+        "操場、走廊、教室",
+        "走廊、操場、教室",
+        "教室、走廊、操場"
+      ],
+      "answer": 1,
+      "explanation": "紙條飄得越高，風越大。操場飄平最大，走廊斜斜的其次，教室垂著不動，幾乎沒有風。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-7",
+        "INc-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-own-030",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "一杯熱水每隔5分鐘量一次水溫：80°C、62°C、50°C、42°C。哪一個說法符合紀錄？",
+      "choices": [
+        "水溫先下降，後來又上升",
+        "水溫每5分鐘都降一樣多",
+        "水溫一直下降，而且越降越快",
+        "水溫一直下降，但是越降越慢"
+      ],
+      "answer": 3,
+      "explanation": "三次分別降了18、12、8度，一次比一次少，所以是越降越慢。水溫越接近室溫，就降得越慢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-2",
+        "INa-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-hard-011",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "把紅色的冰水倒進杯子，杯子外壁出現水珠，用白紙擦，紙上沒有紅色。這最能說明水珠從哪裡來？",
+      "choices": [
+        "杯口的紅水流下來的",
+        "空氣中的水蒸氣變成的",
+        "杯裡的水穿過杯壁來的",
+        "杯子本身融化流出來的"
+      ],
+      "answer": 1,
+      "explanation": "如果水珠是杯裡滲出來或流下來的，就會是紅色的。水珠沒有顏色，是空氣裡的水蒸氣碰到冰冷的杯壁變成的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-II-6",
+        "INa-II-4"
+      ]
+    },
+    {
+      "id": "science-g3-hard-012",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "小明想知道黑杯和白杯哪一種晒太陽後水溫比較高。他在黑杯裝200毫升水，白杯裝100毫升水，一起晒一小時。要改哪裡才公平？",
+      "choices": [
+        "兩杯裝一樣多的水",
+        "兩杯都換成黑色",
+        "白杯多晒一小時",
+        "黑杯改放在樹蔭下"
+      ],
+      "answer": 0,
+      "explanation": "他只想比較顏色，所以水量、時間和地點都要一樣。現在兩杯水量不同，就分不出是顏色還是水量造成的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-II-5",
+        "INc-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-hard-013",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "木棒兩端各掛一顆吹得一樣大的同款氣球，木棒是平的。讓其中一顆漏光氣，木棒會怎樣？為什麼？",
+      "choices": [
+        "還是平的，因為空氣沒有重量",
+        "漏氣那端往下，因為氣球變小了",
+        "沒漏氣那端往下，因為空氣有重量",
+        "沒漏氣那端往上，因為空氣會往上飄"
+      ],
+      "answer": 2,
+      "explanation": "漏氣的那顆少了裡面的空氣，變輕了，所以另一端往下沉，可見空氣有重量。用嘴吹的氣球並不會自己往上飄。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-II-2"
+      ]
+    },
+    {
+      "id": "science-g3-hard-014",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "放風箏需要有風、不下雨。星期五：無風、不下雨；星期六：有風、降雨機率10%；星期日：有風、降雨機率90%。哪一天最適合？",
+      "choices": [
+        "星期五",
+        "星期日",
+        "三天都一樣",
+        "星期六"
+      ],
+      "answer": 3,
+      "explanation": "兩個條件都要符合。星期五沒有風，風箏飛不起來；星期日很可能下雨；只有星期六有風又不太會下雨。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-7",
+        "INf-II-4"
+      ]
+    },
+    {
+      "id": "science-g3-hard-015",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "小志說：「天上有雲，就一定會下雨。」哪一筆紀錄可以證明他說錯了？",
+      "choices": [
+        "星期四：沒有雲，雨量0毫米",
+        "星期二：多雲，雨量0毫米",
+        "星期五：多雲，雨量20毫米",
+        "星期三：多雲，雨量8毫米"
+      ],
+      "answer": 1,
+      "explanation": "要找「有雲，卻沒下雨」的日子，就是多雲、雨量0毫米那天。沒有雲又沒下雨的日子，不能推翻他的話。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-hard-016",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "四個地方同一天的最低和最高氣溫：甲18和27°C，乙24和30°C，丙15和22°C，丁20和28°C。哪裡的溫差最大？",
+      "choices": [
+        "丙",
+        "乙",
+        "丁",
+        "甲"
+      ],
+      "answer": 3,
+      "explanation": "溫差要用最高減最低：甲9度、乙6度、丙7度、丁8度，甲最大。乙的最高溫雖然最高，溫差卻最小。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-hard-017",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "把氣球塞進塑膠瓶，套在瓶口往裡吹。甲瓶完好，乙瓶底下有一個小洞。哪一瓶的氣球比較容易吹大？",
+      "choices": [
+        "乙，瓶裡的空氣能從洞跑出去",
+        "甲，瓶子不漏氣，力氣不會跑掉",
+        "甲，瓶裡的空氣會把氣球拉大",
+        "乙，外面的空氣從洞進來幫忙吹"
+      ],
+      "answer": 0,
+      "explanation": "瓶子裡本來就有空氣占著空間。乙瓶的空氣能從小洞出去，讓出位置，氣球就吹得大；甲瓶的空氣出不去，會擋住氣球。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-II-2"
+      ]
+    },
+    {
+      "id": "science-g3-own-031",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "天氣很熱時，狗常常張開嘴、伸出舌頭喘氣。這樣做主要有什麼幫助？",
+      "choices": [
+        "讓牙齒變乾淨",
+        "嚇走其他動物",
+        "讓身體散熱",
+        "表示肚子餓了"
+      ],
+      "answer": 2,
+      "explanation": "狗不像人能靠全身流汗散熱，所以天熱時會伸舌頭喘氣來降溫。這不一定是生氣或肚子餓。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-10",
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-032",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "下列哪一種動物是昆蟲？",
+      "choices": [
+        "蜘蛛",
+        "蝸牛",
+        "蜈蚣",
+        "螞蟻"
+      ],
+      "answer": 3,
+      "explanation": "螞蟻有六隻腳，身體分成頭、胸、腹，是昆蟲。蜘蛛有八隻腳，蜈蚣的腳更多，蝸牛沒有六隻腳，都不是昆蟲。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-own-033",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "壁虎能在光滑的牆上爬，主要是靠身體的哪一個部位？",
+      "choices": [
+        "特別的腳趾",
+        "長長的尾巴",
+        "硬硬的鱗片",
+        "溼溼的舌頭"
+      ],
+      "answer": 0,
+      "explanation": "壁虎的腳趾底下有非常細小的毛，能緊緊貼住牆面。尾巴雖然很顯眼，卻不是牠貼在牆上的主要原因。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-4"
+      ]
+    },
+    {
+      "id": "science-g3-own-034",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "兔子的耳朵又長又會轉動。這對牠最有什麼幫助？",
+      "choices": [
+        "聞到青草的味道",
+        "聽出聲音從哪裡來",
+        "看清楚遠方的東西",
+        "跳得比別的動物高"
+      ],
+      "answer": 1,
+      "explanation": "又長又會轉動的耳朵，能幫兔子發現敵人靠近的聲音。看東西靠眼睛，聞味道靠鼻子，各有各的工作。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-4",
+        "INe-II-10"
+      ]
+    },
+    {
+      "id": "science-g3-own-035",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "下列哪一種動物的身體表面有羽毛？",
+      "choices": [
+        "鯊魚",
+        "海豹",
+        "企鵝",
+        "海龜"
+      ],
+      "answer": 2,
+      "explanation": "企鵝是鳥類，全身有又短又密的羽毛。牠不會飛、很會游泳，所以常被誤認為沒有羽毛。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-own-036",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "螃蟹身體外面有一層硬硬的殼。這層殼最主要的功能是什麼？",
+      "choices": [
+        "吸收太陽的光",
+        "保護柔軟的身體",
+        "幫忙製造食物",
+        "讓身體變得更輕"
+      ],
+      "answer": 1,
+      "explanation": "硬殼像盔甲，能保護裡面柔軟的身體。硬殼不會讓螃蟹變輕，動物也不能像植物那樣用光製造食物。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-4"
+      ]
+    },
+    {
+      "id": "science-g3-own-037",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "在校園裡看到一隻獨角仙，哪一種觀察方式最好？",
+      "choices": [
+        "用樹枝一直戳牠",
+        "把牠翻過來撥牠的腳",
+        "帶回家關在罐子裡",
+        "安靜地看，不打擾牠"
+      ],
+      "answer": 3,
+      "explanation": "安靜觀察不會傷到牠，也能看到牠平常的樣子。翻動、戳牠或把牠關起來，都可能讓牠受傷。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-own-038",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "在山路邊發現一個大蜂窩，旁邊有蜂在飛。應該怎麼做？",
+      "choices": [
+        "丟石頭讓蜂窩掉下來",
+        "靠近一點看清楚",
+        "安靜地離開，再告訴大人",
+        "用力揮手把蜂趕走"
+      ],
+      "answer": 2,
+      "explanation": "保持安靜、慢慢離開，再請大人處理最安全。揮手或丟東西會讓蜂覺得受到攻擊，反而容易被螫。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-10"
+      ]
+    },
+    {
+      "id": "science-g3-own-039",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "下列哪一組動物，小時候都要喝媽媽的奶？",
+      "choices": [
+        "老鼠和蝙蝠",
+        "蝙蝠和麻雀",
+        "老鼠和青蛙",
+        "兔子和烏龜"
+      ],
+      "answer": 0,
+      "explanation": "老鼠和蝙蝠都是媽媽餵奶長大的。蝙蝠雖然會飛，卻不是鳥；麻雀、烏龜和青蛙都不喝奶。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-5",
+        "INd-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-own-040",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "小安說蜘蛛是昆蟲。看蜘蛛的哪一個特徵，就知道他說錯了？",
+      "choices": [
+        "牠身體很小",
+        "牠會吐絲",
+        "牠沒有翅膀",
+        "牠有八隻腳"
+      ],
+      "answer": 3,
+      "explanation": "昆蟲的成蟲有六隻腳，蜘蛛有八隻，所以不是昆蟲。沒有翅膀不能當理由，因為有些昆蟲也沒有翅膀，像工蟻。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-own-041",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "綠草地上放綠色和褐色的紙蟲各10隻，請同學在10秒內撿。綠色撿到3隻，褐色撿到8隻。這最能說明什麼？",
+      "choices": [
+        "綠色的蟲跑得比褐色的蟲快",
+        "顏色和環境差很多，比較安全",
+        "顏色和環境像，比較不容易被發現",
+        "褐色的蟲比較喜歡待在草地上"
+      ],
+      "answer": 2,
+      "explanation": "綠色紙蟲和草地顏色相近，所以被撿到的比較少。紙蟲不會跑，差別是顏色造成的；許多動物也靠這樣躲避敵人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-042",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "哪一組「口器」和「食物」配得最合理？",
+      "choices": [
+        "蝴蝶：捲捲的長吸管，吸花蜜",
+        "蝴蝶：像剪刀的大顎，咬葉片",
+        "蚊子：像剪刀的大顎，咬葉片",
+        "蝗蟲：捲捲的長吸管，吸花蜜"
+      ],
+      "answer": 0,
+      "explanation": "蝴蝶的口器像捲起來的吸管，伸直就能吸花蜜。蝗蟲才是用大顎咬葉片，蚊子的口器則是細細的，用來吸食。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-4",
+        "INb-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-own-043",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "蝌蚪長成青蛙的過程中，會發生哪一種變化？",
+      "choices": [
+        "四隻腳慢慢不見，長出尾巴",
+        "長出四隻腳，尾巴慢慢不見",
+        "長出四隻腳，尾巴越來越長",
+        "身體變大，樣子完全不變"
+      ],
+      "answer": 1,
+      "explanation": "蝌蚪會先長後腳、再長前腳，尾巴慢慢縮短不見。有些動物長大後只是變大，青蛙卻連樣子都變了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-own-044",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "小琪在花圃數蝸牛：晴天中午0隻，陰天傍晚5隻，下雨後的早晨18隻。哪一個說法最合理？",
+      "choices": [
+        "蝸牛在潮溼時比較常出來",
+        "蝸牛在太陽大時比較常出來",
+        "蝸牛在哪種天氣都一樣多",
+        "蝸牛只有在晚上才會出來"
+      ],
+      "answer": 0,
+      "explanation": "下雨後最潮溼，數到最多；晴天中午又熱又乾，一隻也沒有。早晨也數到很多，所以不能說牠們只在晚上出來。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-7",
+        "INe-II-10"
+      ]
+    },
+    {
+      "id": "science-g3-own-045",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "甲組：蝴蝶、麻雀、蝙蝠。乙組：蛇、狗、魚。這是依什麼來分的？",
+      "choices": [
+        "是不是昆蟲",
+        "有沒有腳",
+        "會不會飛",
+        "有沒有羽毛"
+      ],
+      "answer": 2,
+      "explanation": "甲組都會飛，乙組都不會飛。蝴蝶和蝙蝠沒有羽毛，乙組的狗也有腳，所以不是看羽毛或腳。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-5",
+        "INc-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-own-046",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "有一種動物，前腳寬大像鏟子，眼睛很小，看不太清楚。牠最可能怎樣生活？",
+      "choices": [
+        "在樹林間滑翔",
+        "在地底下挖地道",
+        "在水面上找小魚",
+        "在草原上追獵物"
+      ],
+      "answer": 1,
+      "explanation": "像鏟子的前腳適合挖土，地底下很暗，也不太需要好眼力，鼴鼠就是這樣。追獵物通常需要好眼力和快腿。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-4",
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-047",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "天氣冷時，小鳥常把羽毛蓬起來，看起來像一顆球。這樣做主要有什麼好處？",
+      "choices": [
+        "身體變重，不怕被風吹走",
+        "羽毛分開，讓冷風吹進去",
+        "身體變大，可以飛得更快",
+        "羽毛間留住空氣，比較保暖"
+      ],
+      "answer": 3,
+      "explanation": "蓬起的羽毛之間留住了空氣，像穿羽絨外套一樣保暖。小鳥並沒有真的變胖或變重。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-7",
+        "INd-II-6"
+      ]
+    },
+    {
+      "id": "science-g3-own-048",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "螞蟻排隊走在桌上，小華用溼布擦掉路線中間的一段。螞蟻走到那裡，就繞來繞去找路。最合理的原因是什麼？",
+      "choices": [
+        "螞蟻的眼睛溼掉了",
+        "地上留的氣味不見了",
+        "桌子變得比較高了",
+        "前面的螞蟻走太快了"
+      ],
+      "answer": 1,
+      "explanation": "許多螞蟻會在地上留下氣味，讓同伴跟著走。擦掉後氣味斷了，牠們就要重新找路。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-10"
+      ]
+    },
+    {
+      "id": "science-g3-hard-018",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "盒子裡有3隻動物，每隻不是螞蟻就是蜘蛛，一共有20隻腳。蜘蛛有幾隻？",
+      "choices": [
+        "3隻",
+        "0隻",
+        "1隻",
+        "2隻"
+      ],
+      "answer": 2,
+      "explanation": "螞蟻有6隻腳，蜘蛛有8隻腳。2隻螞蟻和1隻蜘蛛是6＋6＋8＝20；如果有2隻蜘蛛，就會是22隻腳。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-hard-019",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "分類規則：有六隻腳的放「昆蟲盒」；不是六隻腳、但有羽毛的放「鳥盒」；其他放「第三盒」。蝙蝠的卡片放哪裡？",
+      "choices": [
+        "第三盒，因為牠沒有羽毛",
+        "鳥盒，因為牠有兩隻腳",
+        "鳥盒，因為牠會飛",
+        "昆蟲盒，因為牠有翅膀"
+      ],
+      "answer": 0,
+      "explanation": "照規則一步步看：蝙蝠沒有六隻腳，也沒有羽毛，所以放第三盒。規則沒有問會不會飛，不能自己加條件。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-5",
+        "INc-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-hard-020",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "盒子一半是乾土，照著燈；一半是溼土，蓋著黑布。放進20隻鼠婦，10分鐘後溼土那半有18隻。能說「牠們喜歡潮溼」嗎？",
+      "choices": [
+        "可以，因為大部分都在溼土那半",
+        "還不能，因為還有2隻在乾土那半",
+        "可以，因為鼠婦看得見土是溼的",
+        "還不能，兩邊的亮暗也不一樣"
+      ],
+      "answer": 3,
+      "explanation": "兩半除了溼度，亮暗也不同，鼠婦也可能是在躲光。要讓兩邊一樣亮，再比一次，才能知道是不是因為潮溼。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-10",
+        "INc-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-hard-021",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "小寶說：「有翅膀的動物都會飛。」哪一個例子可以證明他說錯了？",
+      "choices": [
+        "蛇沒有翅膀，也不會飛",
+        "鴕鳥有翅膀，但是不會飛",
+        "蝴蝶有翅膀，而且會飛",
+        "麻雀有翅膀，而且會飛"
+      ],
+      "answer": 1,
+      "explanation": "要找「有翅膀、卻不會飛」的動物，鴕鳥正好符合。蛇沒有翅膀，和小寶說的那句話沒有關係。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-4",
+        "INb-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-hard-022",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "想知道螞蟻比較愛糖水還是鹽水，哪一種做法最公平？",
+      "choices": [
+        "今天只放糖水，下星期只放鹽水",
+        "兩種水一樣多，糖水離蟻窩近一點",
+        "兩種水一樣多，離蟻窩一樣遠",
+        "糖水多一點，離蟻窩一樣遠"
+      ],
+      "answer": 2,
+      "explanation": "只有「糖或鹽」不同，其他都要一樣。離得近、分量多或天氣不同，都會影響來的螞蟻數量。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-10",
+        "INc-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-hard-023",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "小琪看到一隻麻雀一小時內叼著蟲飛進屋簷的洞12次，每次出來時嘴裡都空了，洞裡還有細細的叫聲。最合理的推論是什麼？",
+      "choices": [
+        "洞裡有小鳥，牠在餵小鳥",
+        "牠把蟲存起來，等冬天再吃",
+        "洞裡有很多蟲，牠在抓蟲",
+        "牠正在用蟲蓋一個新的窩"
+      ],
+      "answer": 0,
+      "explanation": "蟲被帶進去，出來時嘴是空的，洞裡又有叫聲，合起來看最像在餵小鳥。牠是把蟲叼進去，不是去洞裡抓蟲。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-3",
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-hard-024",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "稻田裡有些蛇會吃老鼠，老鼠會吃稻子。如果蛇全被抓走，稻子最可能怎樣？",
+      "choices": [
+        "被吃掉更多，因為蛇會吃稻子",
+        "被吃掉更少，因為老鼠變少",
+        "不會改變，因為蛇不吃稻子",
+        "被吃掉更多，因為老鼠變多"
+      ],
+      "answer": 3,
+      "explanation": "蛇不見了，老鼠少了敵人就會變多，稻子就被吃得更多。蛇雖然不吃稻子，還是會間接影響它。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-hard-025",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "小明只在中午數校園裡的鳥，數到5隻，就說：「我們學校整天鳥都很少。」他的說法有什麼問題？",
+      "choices": [
+        "五隻鳥，已經算是非常多了",
+        "中午的鳥，應該再少數幾隻",
+        "別的時間，數量可能不一樣",
+        "數鳥時，只能數同一種鳥"
+      ],
+      "answer": 2,
+      "explanation": "只看一個時間，不能代表一整天，清晨或傍晚的鳥可能多很多。應該在不同時間都數一數再下結論。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-II-1",
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-hard-026",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "阿寶說鯨魚是魚，小米說不是。哪一個觀察最能支持小米？",
+      "choices": [
+        "牠的身體長得像魚",
+        "牠會餵小鯨魚喝奶",
+        "牠用扁扁的尾巴游泳",
+        "牠一直生活在海裡"
+      ],
+      "answer": 1,
+      "explanation": "魚不會餵奶，鯨魚會餵小鯨魚喝奶，也用肺呼吸，所以不是魚。生活在海裡、樣子像魚，不能當作分類的證據。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-own-049",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "把迴紋針放在薄紙上，磁鐵在紙的下面慢慢移動。迴紋針會怎樣？",
+      "choices": [
+        "停在原地不動",
+        "黏在紙上變熱",
+        "被磁鐵推到紙外",
+        "跟著磁鐵移動"
+      ],
+      "answer": 3,
+      "explanation": "磁力能隔著薄紙作用，所以迴紋針會跟著磁鐵走。磁鐵不一定要直接碰到鐵，才吸得住。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-050",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "磁鐵可以吸在某臺冰箱的門上。這表示冰箱門裡面最可能含有什麼？",
+      "choices": [
+        "鐵",
+        "塑膠",
+        "銅",
+        "鋁"
+      ],
+      "answer": 0,
+      "explanation": "磁鐵會吸引含鐵的東西，吸得住就表示門裡有鐵。鋁和銅也是金屬，但磁鐵吸不住它們。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-051",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "磁鐵甲的S極靠近磁鐵乙的哪裡，兩個磁鐵會互相排斥？",
+      "choices": [
+        "N極",
+        "S極",
+        "任何地方",
+        "正中間"
+      ],
+      "answer": 1,
+      "explanation": "同極相斥、異極相吸，S極遇到S極會互相推開。S極遇到N極則會吸在一起。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-052",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "推車正往前滑，想讓它停下來，應該怎麼做？",
+      "choices": [
+        "往前再推一下",
+        "放開手讓它滑",
+        "往後拉住推車",
+        "往上提起把手"
+      ],
+      "answer": 2,
+      "explanation": "要讓往前滑的東西停下來，就要往相反的方向用力。往前推只會讓它更快。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-9",
+        "INc-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-own-053",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "下列哪一個動作，讓物體的「形狀」改變了？",
+      "choices": [
+        "把空鋁罐踩扁",
+        "把書推到桌邊",
+        "把球滾向同學",
+        "把書包提起來"
+      ],
+      "answer": 0,
+      "explanation": "鋁罐被踩扁，形狀變了。推書、滾球、提書包，都只改變物體的位置或運動，形狀沒有變。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-9"
+      ]
+    },
+    {
+      "id": "science-g3-own-054",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "下列哪一樣東西，最不適合放在強力磁鐵旁邊？",
+      "choices": [
+        "透明的塑膠尺",
+        "沒有上色的木頭積木",
+        "圓圓的玻璃彈珠",
+        "背面有黑色磁條的卡片"
+      ],
+      "answer": 3,
+      "explanation": "磁條是用磁性來記錄資料的，靠近強力磁鐵可能會壞掉。木頭、玻璃和塑膠不受磁鐵影響。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-055",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "兩個同樣的紙箱，甲是空的，乙裝滿書，放在同樣的地板上。要推動它們，哪一個需要比較大的力？",
+      "choices": [
+        "兩箱都不用力",
+        "乙箱",
+        "兩箱一樣",
+        "甲箱"
+      ],
+      "answer": 1,
+      "explanation": "裝滿書的箱子比較重，要用比較大的力才推得動。箱子一樣大，不代表需要一樣的力。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-9",
+        "INc-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-own-056",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "下列哪一種固定紙張的方法，是利用磁力？",
+      "choices": [
+        "用圓形磁鐵把紙壓在白板上",
+        "用膠帶把紙黏在牆壁上",
+        "用迴紋針把兩張紙夾起來",
+        "用圖釘把紙釘在布告欄上"
+      ],
+      "answer": 0,
+      "explanation": "磁鐵隔著紙吸住白板裡的鐵，把紙固定住。迴紋針雖然是鐵做的，卻是靠夾住紙，不是靠磁力。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-057",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "磁鐵隔著紙板吸迴紋針：隔1張吸住8個，隔3張吸住4個，隔6張吸住1個。哪一個說法最合理？",
+      "choices": [
+        "隔得越厚，吸住的越多",
+        "隔著紙板就吸不住了",
+        "隔得越厚，吸住的越少",
+        "隔幾張吸住的都一樣多"
+      ],
+      "answer": 2,
+      "explanation": "從1張到6張，吸住的從8個變成1個，可見隔得越遠磁力影響越小。不過隔著紙板，磁鐵還是吸得住。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-058",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "盒子裡有鐵釘、橡皮擦、鋁片和鐵製迴紋針。用磁鐵把能吸的都吸走，盒子裡剩下什麼？",
+      "choices": [
+        "只有橡皮擦",
+        "鐵釘和鋁片",
+        "橡皮擦和迴紋針",
+        "橡皮擦和鋁片"
+      ],
+      "answer": 3,
+      "explanation": "磁鐵會吸走含鐵的鐵釘和迴紋針。鋁雖然是金屬，磁鐵卻吸不住，所以會和橡皮擦一起留下來。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-059",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "兩個環形磁鐵套在直立的木棒上，上面那個浮在空中。把上面那個翻面再套進去，會怎樣？",
+      "choices": [
+        "和下面的吸在一起",
+        "從木棒上飛出去",
+        "還是浮在空中",
+        "浮得比原來高"
+      ],
+      "answer": 0,
+      "explanation": "會浮著，是因為相對的兩面是同極，互相排斥。翻面後變成異極相對，就會吸在一起。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-060",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "用橡皮筋彈射玩具車：拉長5公分，車跑40公分；拉長10公分，跑85公分；拉長15公分，跑130公分。拉長12公分，最可能跑幾公分？",
+      "choices": [
+        "85公分",
+        "60公分",
+        "105公分",
+        "150公分"
+      ],
+      "answer": 2,
+      "explanation": "12公分在10和15公分之間，所以距離應該在85和130公分之間。拉得越長，彈的力越大，車跑得越遠。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-9",
+        "INc-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-own-061",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "同一輛車從同一個斜坡滑下，在木板上跑120公分，在毛巾上跑40公分。最合理的原因是什麼？",
+      "choices": [
+        "毛巾比較軟，把車子往前推",
+        "木板比較重，車子就跑得遠",
+        "木板比較硬，把車子往後拉",
+        "毛巾比較粗，車比較快停下來"
+      ],
+      "answer": 3,
+      "explanation": "毛巾表面粗，對車輪的阻礙比較大，車很快就停了。木板比較平滑，阻礙小，所以跑得遠。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-9"
+      ]
+    },
+    {
+      "id": "science-g3-own-062",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "想知道「斜坡的高度」會不會影響車子滑多遠，哪一種做法最公平？",
+      "choices": [
+        "高斜坡用力推，低斜坡輕輕放",
+        "用同一輛車，只改變斜坡高度",
+        "同一輛車，高度和地板都改變",
+        "高斜坡放大車，低斜坡放小車"
+      ],
+      "answer": 1,
+      "explanation": "只能改變想研究的「高度」，車子、地板和放手的方式都要一樣。同時改兩樣，就不知道是誰的影響。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-9",
+        "INc-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-own-063",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "鐵製迴紋針掉進裝水的玻璃杯底。不把手弄溼，也不倒水，怎麼拿出來最好？",
+      "choices": [
+        "用手掌貼住杯子，慢慢往上帶",
+        "磁鐵放在杯口上方，等它跳上來",
+        "磁鐵貼著杯底，等它自己浮起來",
+        "磁鐵貼著杯子外面，慢慢往上帶"
+      ],
+      "answer": 3,
+      "explanation": "磁力可以隔著玻璃和水吸住迴紋針，貼著杯壁往上移就能帶出來。放在杯口離太遠，磁力可能不夠。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-own-064",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "同一條橡皮筋，掛甲袋時伸長3公分，掛乙袋時伸長7公分。哪一個說法最合理？",
+      "choices": [
+        "兩袋一樣重",
+        "乙袋比較大",
+        "乙袋比較重",
+        "甲袋比較重"
+      ],
+      "answer": 2,
+      "explanation": "掛的東西越重，橡皮筋被拉得越長，所以乙袋比較重。但是我們不知道袋子的大小，重的東西不一定比較大。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-9",
+        "INd-II-2"
+      ]
+    },
+    {
+      "id": "science-g3-own-065",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "在鐵桌上看指北針，指針指的方向和平常不一樣。應該怎麼做？",
+      "choices": [
+        "用力搖一搖，讓指針轉快一點",
+        "拿到離鐵桌遠一點的地方再看",
+        "用磁鐵吸住指針，讓它不要動",
+        "把盒子轉半圈，讓指針換方向"
+      ],
+      "answer": 1,
+      "explanation": "指針本身是磁鐵，靠近鐵桌會受影響而指錯。離開鐵製品和磁鐵，等指針停下來再看才準。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-hard-027",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "用一個磁鐵的兩極分別靠近三塊東西：甲兩次都被吸，乙一次被吸、一次被推開，丙兩次都沒反應。哪一個說法正確？",
+      "choices": [
+        "乙是磁鐵，甲含有鐵",
+        "乙和丙都沒有磁性",
+        "甲是磁鐵，乙含有鐵",
+        "甲和乙都一定是磁鐵"
+      ],
+      "answer": 0,
+      "explanation": "會被推開的一定是磁鐵，所以乙是磁鐵。甲兩次都被吸，沒有同極相斥，是含鐵的東西；丙沒有反應，不含鐵。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-hard-028",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "小東說：「只要是金屬，磁鐵都吸得住。」哪一個例子可以證明他說錯了？",
+      "choices": [
+        "鐵釘是金屬，磁鐵吸得住",
+        "木頭不是金屬，磁鐵吸不住",
+        "鋁罐是金屬，磁鐵吸不住",
+        "塑膠不是金屬，磁鐵吸不住"
+      ],
+      "answer": 2,
+      "explanation": "要找「是金屬、卻吸不住」的例子，鋁罐就是。木頭和塑膠本來就不是金屬，不能推翻他的話。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-hard-029",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "小芳測試三個磁鐵：大的吸住5個迴紋針，中的吸住12個，小的吸住8個。根據結果，哪一個說法最合理？",
+      "choices": [
+        "磁鐵越小，吸住的迴紋針越多",
+        "三個磁鐵的磁力全部一樣強",
+        "磁鐵越大，吸住的迴紋針越多",
+        "磁鐵比較大，磁力不一定比較強"
+      ],
+      "answer": 3,
+      "explanation": "最大的只吸住5個，比小的還少，所以大不一定強。小的也沒有贏過中的，所以也不能說越小越強。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-hard-030",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "阿傑比較地板的影響：在木板上用力推車，在毛巾上輕輕推車。要怎麼改，結果才可靠？",
+      "choices": [
+        "兩次都讓車從同樣高的斜坡滑下",
+        "木板用大車，毛巾改用小車",
+        "兩次都在木板上，用力推兩次",
+        "兩次都推，毛巾上推得更用力"
+      ],
+      "answer": 0,
+      "explanation": "他想比較地板，所以車子得到的力要一樣。從同樣高的斜坡放開，比用手推更容易保持相同。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-9",
+        "INc-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-hard-031",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "甲、乙、丙三盒分別裝磁鐵、鐵塊、木塊。迴紋針會被甲盒吸住，不會被乙、丙吸住；拿磁鐵靠近，乙盒會被吸住，丙盒不會。三盒各裝什麼？",
+      "choices": [
+        "甲木塊、乙鐵塊、丙磁鐵",
+        "甲磁鐵、乙鐵塊、丙木塊",
+        "甲鐵塊、乙磁鐵、丙木塊",
+        "甲磁鐵、乙木塊、丙鐵塊"
+      ],
+      "answer": 1,
+      "explanation": "能吸住迴紋針的是磁鐵，所以是甲。鐵塊自己不會吸迴紋針，但會被磁鐵吸住，所以是乙；都沒反應的是木塊。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-hard-032",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "拔河時，兩隊都很用力，繩子卻一動也不動。小玲說：「繩子沒動，表示沒有人出力。」哪一個說法最好？",
+      "choices": [
+        "不對，兩邊的力一樣大、方向相同",
+        "對，有力的話，繩子就一定會動",
+        "不對，兩邊的力一樣大、方向相反",
+        "對，兩邊的力都跑到地上去了"
+      ],
+      "answer": 2,
+      "explanation": "兩邊的力一樣大、方向相反，繩子就不動。物體不動，不代表沒有受到力；如果方向相同，繩子就會往那邊跑。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-9",
+        "INc-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-hard-033",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "用磁鐵釣竿釣夾著迴紋針的紙魚，每次一提起來魚就掉了。哪一個改法「沒有」幫助？",
+      "choices": [
+        "把迴紋針換成鋁片",
+        "多夾一個迴紋針",
+        "換一個比較強的磁鐵",
+        "把紙魚剪小一點"
+      ],
+      "answer": 0,
+      "explanation": "磁鐵吸不住鋁，換成鋁片就完全釣不起來。讓磁力變強、紙魚變輕或多一點鐵，都比較容易釣起來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-hard-034",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "三個條形磁鐵排成一直線。甲的右端是N極，它和乙的左端相斥；乙的右端和丙的左端相吸。丙的左端是什麼極？",
+      "choices": [
+        "兩極都有",
+        "沒有磁極",
+        "S極",
+        "N極"
+      ],
+      "answer": 3,
+      "explanation": "甲的N極和乙左端相斥，所以乙左端是N極，乙右端就是S極。S極和丙左端相吸，所以丙左端是N極。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7"
+      ]
+    },
+    {
+      "id": "science-g3-hard-035",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "傍晚，小華拿著指北針，面向指針N極指的方向。這時候太陽在他的哪一邊？",
+      "choices": [
+        "右邊",
+        "左邊",
+        "頭頂上",
+        "前面"
+      ],
+      "answer": 1,
+      "explanation": "N極指向北方，面向北方時，左手邊是西方，右手邊是東方。傍晚太陽在西方，所以在左邊。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-7",
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g3-own-066",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "一邊說話，一邊把手指輕輕放在喉嚨上，手指會感覺到什麼？",
+      "choices": [
+        "喉嚨變得很硬",
+        "喉嚨變得很冷",
+        "喉嚨在振動",
+        "喉嚨沒有動靜"
+      ],
+      "answer": 2,
+      "explanation": "聲音是物體振動產生的，說話時喉嚨裡的聲帶會振動。不說話時再摸摸看，振動就不見了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-own-067",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "下列哪一樣東西放進水裡攪拌後，會溶解在水中？",
+      "choices": [
+        "砂糖",
+        "生米",
+        "沙子",
+        "綠豆"
+      ],
+      "answer": 0,
+      "explanation": "砂糖攪拌後看不到顆粒，溶在水裡了。沙子、綠豆和生米攪拌後，還是看得到一粒一粒的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-own-068",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "把衛生紙的一角碰到水面，過一會兒會看到什麼？",
+      "choices": [
+        "紙很快變成糖水",
+        "水沿著紙往上爬",
+        "只有碰水處是溼的",
+        "水離紙越來越遠"
+      ],
+      "answer": 1,
+      "explanation": "紙裡有許多細小的縫，水會沿著縫往上爬，叫做毛細現象。所以沒碰到水的地方，也會慢慢變溼。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-II-6"
+      ]
+    },
+    {
+      "id": "science-g3-own-069",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "把水放進冷凍庫，水會變成冰。這是哪一種變化？",
+      "choices": [
+        "固體變成液體",
+        "液體變成氣體",
+        "氣體變成液體",
+        "液體變成固體"
+      ],
+      "answer": 3,
+      "explanation": "水是液體，冰是固體，溫度夠低時水就會結成冰。冰拿出來融化，才是固體變成液體。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-II-6",
+        "INa-II-4"
+      ]
+    },
+    {
+      "id": "science-g3-own-070",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "溼衣服晾在陽臺，過了半天就乾了。衣服上的水到哪裡去了？",
+      "choices": [
+        "變成水蒸氣，跑到空氣中",
+        "全部變不見，完全消失了",
+        "變成很小的冰，掉到地上",
+        "被衣服吃掉，藏在布裡面"
+      ],
+      "answer": 0,
+      "explanation": "水慢慢變成看不見的水蒸氣，跑到空氣中，這叫蒸發。看不見，不代表水消失了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-II-6"
+      ]
+    },
+    {
+      "id": "science-g3-own-071",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "廚房桌上有一杯不知道是什麼的透明液體。應該怎麼做？",
+      "choices": [
+        "倒進水壺裡和水混合",
+        "喝一小口，看看甜不甜",
+        "用手指沾一點舔舔看",
+        "不要碰也不要喝，問大人"
+      ],
+      "answer": 3,
+      "explanation": "透明的液體不一定是水，也可能是清潔劑。不知道是什麼的東西，不可以用嘴巴嘗，也不要隨便混合。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-4"
+      ]
+    },
+    {
+      "id": "science-g3-own-072",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "檸檬汁是酸性的。下列哪一樣也是酸性的？",
+      "choices": [
+        "小蘇打水",
+        "白醋",
+        "肥皂水",
+        "乾淨的水"
+      ],
+      "answer": 1,
+      "explanation": "白醋和檸檬汁都是酸性的。肥皂水和小蘇打水是鹼性的，不要因為都是透明或白色就當成一樣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-4"
+      ]
+    },
+    {
+      "id": "science-g3-own-073",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "戴耳機聽音樂時，哪一種做法最能保護耳朵？",
+      "choices": [
+        "音量開到最大，聽快一點結束",
+        "兩邊耳機輪流戴，聽久一點",
+        "音量小一點，聽一陣子就休息",
+        "音量大一點，蓋過旁邊的車聲"
+      ],
+      "answer": 2,
+      "explanation": "音量太大或聽太久，都可能傷害聽力，所以要小聲又要休息。為了蓋過車聲而調大，反而更傷耳朵。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-own-074",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "餅乾打開後沒吃完，想讓它保持脆脆的，怎麼做最好？",
+      "choices": [
+        "放在桌上打開著",
+        "放進密封罐蓋緊",
+        "灑一點水再包起來",
+        "放在水槽旁邊"
+      ],
+      "answer": 1,
+      "explanation": "餅乾會吸收空氣中的水氣而變軟，密封起來就能擋住水氣。放在水槽邊水氣更多，會軟得更快。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-1",
+        "INf-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-own-075",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "一樣重的三種糖放進一樣的溫水，攪拌方式也相同。溶解時間：砂糖15秒、方糖40秒、大塊冰糖90秒。哪一個說法最合理？",
+      "choices": [
+        "糖的重量越重，溶解得越快",
+        "塊越大，溶解得越快",
+        "塊越小，溶解得越快",
+        "三種糖溶解得一樣快"
+      ],
+      "answer": 2,
+      "explanation": "砂糖塊最小，最快溶完；冰糖塊最大，最慢。三種糖一樣重，所以差別不是重量造成的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-2",
+        "INe-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-own-076",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "鹽溶在水裡，看不見顆粒。把這杯鹽水倒在盤子裡晒到乾，盤子上會有什麼？",
+      "choices": [
+        "留下一層薄冰",
+        "留下白色的糖",
+        "什麼都不會留下",
+        "留下白色的鹽"
+      ],
+      "answer": 3,
+      "explanation": "晒太陽時，水蒸發跑到空氣中，鹽會留在盤子上。鹽溶解後只是看不見，並沒有不見。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-3",
+        "INc-II-6"
+      ]
+    },
+    {
+      "id": "science-g3-own-077",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "敲一下音叉，馬上輕輕碰水面，水會濺起來；沒有敲的音叉碰水面，水幾乎不動。這最能說明什麼？",
+      "choices": [
+        "發出聲音的音叉正在振動",
+        "音叉的聲音是水發出來的",
+        "沒有敲的音叉比較重",
+        "敲過的音叉溫度變得很高"
+      ],
+      "answer": 0,
+      "explanation": "音叉發出聲音時正在快速振動，所以會把水濺起來。沒有敲，就沒有振動，水面也就平靜。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-own-078",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "同學輕敲桌子的一端，你在另一端聽，聲音很小；把耳朵貼在桌面，聲音變得很清楚。這說明什麼？",
+      "choices": [
+        "耳朵貼著桌子會長大",
+        "聲音只能在空氣裡傳播",
+        "桌子自己會發出新的聲音",
+        "聲音可以在桌子裡傳播"
+      ],
+      "answer": 3,
+      "explanation": "桌子是固體，也能傳聲，而且貼著聽更清楚。很多人以為聲音只能靠空氣傳播，其實固體和液體也可以。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-own-079",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "杯子和水一共150公克，加入20公克的鹽，攪拌到完全溶解，沒有灑出來。現在杯子、水和鹽一共多重？",
+      "choices": [
+        "170公克",
+        "150公克",
+        "20公克",
+        "130公克"
+      ],
+      "answer": 0,
+      "explanation": "鹽溶解後雖然看不見，但還在水裡，所以要加起來：150＋20＝170公克。最常見的錯是以為鹽不見了，重量就不變。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-II-2",
+        "INe-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-own-080",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "三種材料的下端都碰到水，5分鐘後，水在餐巾紙爬高8公分，在影印紙爬高2公分，在塑膠片上沒有爬高。擦桌上的水，選哪一種最好？",
+      "choices": [
+        "三種一樣好",
+        "影印紙",
+        "餐巾紙",
+        "塑膠片"
+      ],
+      "answer": 2,
+      "explanation": "水在餐巾紙裡爬得最快最高，表示它最會吸水。塑膠片沒有細縫，水爬不上去，擦了也吸不乾。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-II-6",
+        "INa-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-own-081",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "新鮮的龍眼放幾天就壞了，晒乾的龍眼乾可以放很久。最主要的原因是什麼？",
+      "choices": [
+        "外殼變硬，空氣完全進不去",
+        "水分變少，黴菌不容易生長",
+        "顏色變深，黴菌看不見它",
+        "味道變甜，所以永遠不會壞"
+      ],
+      "answer": 1,
+      "explanation": "黴菌需要水分才容易生長，晒乾後水分少，就能放比較久。但不是永遠不會壞，受潮了還是可能發霉。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-1",
+        "INf-II-2"
+      ]
+    },
+    {
+      "id": "science-g3-own-082",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "同一個喇叭聲音不變，離1公尺量到80分貝，離5公尺量到66分貝，離20公尺量到54分貝。哪一個說法最合理？",
+      "choices": [
+        "離5公尺時，聲音是最大的",
+        "不管離多遠，聲音都一樣大",
+        "離得越遠，聽到的聲音越大",
+        "離得越遠，聽到的聲音越小"
+      ],
+      "answer": 3,
+      "explanation": "分貝數越大，聲音越大。從80降到66、再降到54，表示離得越遠，聽到的聲音越小。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-own-083",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "把一杯水全部倒進又大又平的盤子裡，一滴也沒有灑出來。水有什麼改變？",
+      "choices": [
+        "形狀變了，水量變少",
+        "形狀變了，水量不變",
+        "形狀和水量都變了",
+        "形狀不變，水量變多"
+      ],
+      "answer": 1,
+      "explanation": "液體沒有固定的形狀，倒進什麼容器就變成什麼樣子。水面看起來比較低，但水量一樣多。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-own-084",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "為什麼不可以把裝滿水、蓋緊的玻璃瓶放進冷凍庫？",
+      "choices": [
+        "水結冰後會變重，可能壓破瓶子",
+        "水結冰後會變熱，瓶子可能融化",
+        "水結冰後會變大，可能撐破瓶子",
+        "水結冰後會變小，瓶子會跟著縮"
+      ],
+      "answer": 2,
+      "explanation": "水結成冰，重量不變，體積卻會變大，瓶子裡沒有多餘空間就可能破掉。撐破瓶子的不是重量。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-II-4",
+        "INc-II-6"
+      ]
+    },
+    {
+      "id": "science-g3-own-085",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "下列哪一種食物加熱以後，就算再放進冷凍庫，也「不能」變回原來的樣子？",
+      "choices": [
+        "煎熟的蛋",
+        "融化的巧克力",
+        "融化的冰塊",
+        "融化的奶油塊"
+      ],
+      "answer": 0,
+      "explanation": "蛋煮熟後，再怎麼冰也不會變回生蛋。奶油塊、巧克力和冰塊加熱後只是融化，再變冷又會變硬。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-II-1",
+        "INa-II-4"
+      ]
+    },
+    {
+      "id": "science-g3-hard-036",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "三塊同樣溼的布：攤開晒太陽，30分鐘乾；攤開放陰涼處，70分鐘乾；揉成團晒太陽，100分鐘乾。哪一個說法最合理？",
+      "choices": [
+        "放在陰涼處，比晒太陽乾得快",
+        "攤開不攤開，對變乾沒有影響",
+        "攤開和晒太陽，都能幫助布變乾",
+        "只要晒太陽，揉成團也乾得最快"
+      ],
+      "answer": 2,
+      "explanation": "都晒太陽時，攤開的比揉成團的快；都攤開時，晒太陽的比陰涼處快，所以兩樣都有幫助。每次只比一樣不同的地方。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-II-6",
+        "INc-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-hard-037",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "小美想知道水分會不會讓麵包更快發霉。她把一片乾麵包裝進袋子封好，放在桌上。另一片應該怎麼做？",
+      "choices": [
+        "同樣的麵包噴一點水，也封好放桌上",
+        "同樣的麵包不噴水，封好放冰箱",
+        "換成蛋糕噴一點水，也封好放桌上",
+        "同樣的麵包噴一點水，封好放冰箱"
+      ],
+      "answer": 0,
+      "explanation": "兩片只能有「水分」不同，溫度和食物種類都要一樣。放進冰箱就連溫度也變了，分不出是誰的影響。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-1",
+        "INc-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-hard-038",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "小偉說：「糖溶在水裡，就消失了。」哪一個結果最能證明他說錯了？",
+      "choices": [
+        "攪拌以後，看不見糖的顆粒",
+        "糖水看起來和水一樣透明",
+        "攪拌以後，水面沒有泡泡",
+        "糖水的重量等於水加上糖的重量"
+      ],
+      "answer": 3,
+      "explanation": "重量加起來剛好，表示糖還在水裡，只是分散得看不見。看不見顆粒、看起來透明，正是他誤會的原因。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-3",
+        "INa-II-2"
+      ]
+    },
+    {
+      "id": "science-g3-hard-039",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "鐵粉、沙子和鹽混在一起，想把三樣都分開。哪一個順序最好？",
+      "choices": [
+        "用磁鐵吸沙子，加水溶解鹽，再過濾鐵粉",
+        "用磁鐵吸鐵粉，加水溶解鹽，再過濾沙子",
+        "加水溶解沙子，再過濾鹽，用磁鐵吸鐵粉",
+        "用磁鐵吸鹽，加水溶解鐵粉，再過濾沙子"
+      ],
+      "answer": 1,
+      "explanation": "磁鐵只吸鐵粉，鹽會溶於水，沙子不溶，所以能被濾紙擋下。要先想好每一樣東西的特性，再決定方法。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-II-2",
+        "INe-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-hard-040",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "兩人用紙杯傳聲筒說話，線拉得很緊，本來很清楚。後來線的中間靠到門框，聲音就變得很小。為什麼？",
+      "choices": [
+        "門框把紙杯吸過去了",
+        "門框把線變得更長了",
+        "門框擋住了線的振動",
+        "線靠到門框就變鬆了"
+      ],
+      "answer": 2,
+      "explanation": "聲音靠線的振動傳到另一端，線碰到門框，振動就傳不過去。題目說線還是很緊，所以不是變鬆的關係。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-5"
+      ]
+    },
+    {
+      "id": "science-g3-hard-041",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "同樣多的水放一天：又寬又平的盤子剩40毫升，又細又高的杯子剩85毫升。改用開口不寬也不窄的碗，最可能剩多少？",
+      "choices": [
+        "約60毫升",
+        "約20毫升",
+        "約40毫升",
+        "約95毫升"
+      ],
+      "answer": 0,
+      "explanation": "水面越寬，蒸發得越快，剩下越少。碗的開口在兩者中間，所以剩下的水也應該在40和85毫升之間。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-II-6",
+        "INd-II-2"
+      ]
+    },
+    {
+      "id": "science-g3-hard-042",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "糖放進熱水並攪拌，20秒溶完；放進冷水不攪拌，90秒溶完。想確定「水溫」有沒有影響，接下來該怎麼做？",
+      "choices": [
+        "照原來的方法，多放一點糖再比",
+        "熱水不攪拌，冷水要攪拌，再比一次",
+        "只用熱水，比較攪拌和不攪拌",
+        "熱水和冷水都不攪拌，再比一次"
+      ],
+      "answer": 3,
+      "explanation": "原來的水溫和攪拌都不同，分不出是誰的影響。讓攪拌方式一樣、只有水溫不同，才能看出水溫的影響。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-2",
+        "INc-II-1"
+      ]
+    },
+    {
+      "id": "science-g3-hard-043",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "白醋、清水、小蘇打水各一杯。滴入紫色高麗菜汁後，甲變紅，乙還是紫色，丙變藍綠色。已知檸檬汁會讓它變紅。三杯各是什麼？",
+      "choices": [
+        "甲清水、乙白醋、丙小蘇打水",
+        "甲白醋、乙清水、丙小蘇打水",
+        "甲白醋、乙小蘇打水、丙清水",
+        "甲小蘇打水、乙清水、丙白醋"
+      ],
+      "answer": 1,
+      "explanation": "檸檬汁是酸性，會變紅，所以也變紅的甲是白醋。清水不酸不鹼，顏色不太變；剩下變藍綠色的是小蘇打水。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-4"
+      ]
+    },
+    {
+      "id": "science-g3-hard-044",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "兩塊同樣的冰，一塊用毛巾包好，一塊放在盤子上。小米說：「毛巾很暖，包著的會先融化。」結果最可能怎樣？",
+      "choices": [
+        "包毛巾的先融，毛巾會自己發熱",
+        "盤子上的先融，毛巾把冷氣變多",
+        "兩塊同時融化，因為冰一樣大",
+        "盤子上的先融，毛巾擋住外面的熱"
+      ],
+      "answer": 3,
+      "explanation": "毛巾自己不會發熱，它會讓外面的熱比較慢傳進去，所以包著的冰融得慢。我們穿外套會暖，是因為身體的熱跑得慢。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-II-4",
+        "INa-II-3"
+      ]
+    },
+    {
+      "id": "science-g3-hard-045",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "小杰把很多鹽倒進一杯水，攪拌很久，杯底還是有鹽。哪一個方法最能讓剩下的鹽也溶解？",
+      "choices": [
+        "再加一些水進去攪拌",
+        "倒掉一半鹽水，留下杯底的鹽",
+        "再加一些鹽進去攪拌",
+        "蓋上蓋子，放著不要動"
+      ],
+      "answer": 0,
+      "explanation": "一杯水能溶解的鹽有限，已經溶不下了，加水就能再溶一些。再加鹽，只會讓杯底的鹽更多。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-3"
+      ]
+    }
+  ]
+}
