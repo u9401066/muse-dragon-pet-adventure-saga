@@ -338,3 +338,4 @@
 | `items/item-mistbell-patina.webp` | 霧鐘的銅綠 | 256×256 WebP，透明背景 | 15656 | `337cde69ff8e216b1af370d537aec5b26fee63fd41c777c5bc1a073cbdd01fdc` | ImageGen、ImageMagick，三燈港物品圖示，一片曲面銅綠，帶有鐘口葉紋 |
 | `items/item-treant-bud-scales.webp` | 老樹人的芽衣 | 256×256 WebP，透明背景 | 9276 | `b386250ef7810ad1f4d916efe0dcb3f5d035640fcbb9c5ba0ee80640b4595272` | ImageGen、ImageMagick，三燈港物品圖示，褐色薄殼裡還帶了初春的嫩綠 |
 | `items/item-pitch-shaving.webp` | 船棚松脂 | 256×256 WebP，透明背景 | 11970 | `f5c6bf266c238e6e6b3e4e8e5654bd579b6708bb2025437d9137e18fd65429ad` | ImageGen、ImageMagick，三燈港物品圖示，琥珀色松脂裡黏著一點木屑 |
+| `scenes/ch-g5-silent-granary--t03.webp` | 第四十一頁・稻草站過的夜 | 1080x720 WebP | 196852 | `6d3d15da8405706e5c18d3945e58faf2ca61d680b58a7d67a82ef2fed70fb57a` | ImageGen 依寇爾設定、復名稻草騎士和空倉插圖繪製，ImageMagick 轉檔 |
