@@ -22,7 +22,7 @@
 | 冒險地圖（搖桿探索、五學科區、明雷遇敵、雙人答題戰鬥、商店任務存檔、訪客貢獻面板） | 已建可玩，訪客存檔仍在瀏覽器端 | M3、M7、M8 原型 |
 | Python pet daemon 原型 | 運行中，待 TS 移植 | M1 規格來源（SPEC §8） |
 | 文件與資料 | GAME-DESIGN/SPEC/WORLD/ARCHITECTURE/AGENTS/REFERENCES、學科資料庫骨架、3/5 年級數學國語英文各 15 題（共 90 題） | 全部里程碑的規格基礎 |
-| GitHub repo `u9401066/muse-dragon-pet-adventure-saga` | PR #1 文件待主人 merge | 開發主線起點 |
+| GitHub repo `u9401066/muse-dragon-pet-adventure-saga` | PR #1 已合併；`main` 由 Claude 維護（AGENTS.md） | 開發主線起點 |
 
 **佈局含意**：M1–M8 不是從零開始，而是「把 space 原型收斂成 repo
 正式實作 + 補齊規格落差」。每個里程碑的交付定義都包含：
@@ -203,7 +203,7 @@ PR 小而完整附增量測試結果。
 | v0.3 | M10+M11 | 存檔同步穩固、電子小說上線 |
 | v1.0 | M9 + 4/6 年級建設 + 全學科八區 | 完整版：技能成就、年級進程全開、劇情章節齊備 |
 
-發布公開連結、merge main、刪除、外部服務皆屬 AGENTS.md ⛔，
+發布公開連結、刪除、外部服務皆屬 AGENTS.md ⛔（merge main 已授權 Claude），
 每個版本上線前經主人核准。
 
 ## 5. 風險與未驗證項目（開工前先解）

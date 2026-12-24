@@ -80,3 +80,44 @@
 2. **數學進階**：GSM8K 改編供五年級多步驟應用題，SVAMP 變式供三年級；計算題仍用產生器。
 3. **國語閱讀**：PIRLS 四層次配比出五年級閱讀題組，成語典供進階成語題。
 4. 授權地雷：ASDiv NC、quanlan 版權保留、JuanGo 程式非商用——只取資料/結構不複製題目程式。
+
+## 八、可重用資源查證（2026-12-24 第二次增補）
+
+以下授權是直接讀原始頁面的結果；「未標示」代表沒看到 LICENSE，依著作權法預設**不可取用**，須先取得作者同意。
+
+### 題庫
+
+| 名稱 | 連結 | 內容 | 授權（查證結果） | 用途 |
+|---|---|---|---|---|
+| 縣市學生學習能力檢測（國立臺中教育大學） | https://saaassessment.ntcu.edu.tw/ExamReleases | 106、108–115 年題本，三、五年級共 49 份（國 18、數 18、英 9、自 4）；抽查 3 份為每份 25–30 題，PDF 題本＋xlsx 答案，免登入 | 頁面**未標示授權**，僅有 © 臺中教育大學。著作權法第 9 條第 1 項第 5 款排除「依法令舉行之各類考試試題」，但本檢測是否適用須向主辦單位確認 | 現在：難度與題型基準，不收錄原題。確認後：可考慮收錄 |
+| congcong-school（台灣版） | https://github.com/ismylofe/congcong-school | 三上數學（康軒單元 1–9）、三上國語（翰林，製作中），JSON，四級難度 | **MIT**；README 自述題目全部原創 | 三年級候選題庫，題目內容尚未檢視；逐題校對後才可 published |
+| classroom-hub | https://github.com/chrisyeh891216-ui/classroom-hub | 1–6 年級國英數社自 2,617 題，JSON，附 108 課綱代碼 | **未標示**；PR 自述原創，由 AI 協作產生 | 規模與格式最合適，但須先請作者授權 |
+| learning-island-grade3 | https://github.com/SinLiongToo/learning-island-grade3 | 三至九年級，README 自述三年級逾千題 | **未標示** | 須先請作者授權 |
+| KentQuiz_game | https://github.com/kentxchang-goedutw/KentQuiz_game | 內建 180 題範例與匯入格式 | **未標示** | 僅參考結構 |
+| GSM8K | https://huggingface.co/datasets/openai/gsm8k | 英文數學應用題 | **MIT** | 五年級應用題改寫 |
+| ARC（AI2） | https://huggingface.co/datasets/allenai/ai2_arc | 英文自然科選擇題 7,787 題，未標年級 | **CC BY-SA 4.0**（改作須同授權釋出） | 自然科改寫，須獨立檔案並標示授權 |
+| TMMLU+ | https://huggingface.co/datasets/ikala/tmmluplus | 繁中評測題 | MIT，但子集名稱沒有國小級別 | 不採用 |
+| 全國中小學題庫網 | https://data.gov.tw/dataset/29027 | 段考卷 | 網站已關閉、資料集下架 | 不採用 |
+
+更正：第一節 zetria-org/curriculum 授權確為 MIT，但頂層的課本單元對照只有國中與高中，未見國小；國小仍以領綱文件為準。
+
+### 遊戲程式
+
+| 名稱 | 連結 | 可重用部分 | 授權 |
+|---|---|---|---|
+| phaserjs/template-react-ts | https://github.com/phaserjs/template-react-ts | Phaser 4 + React 19 橋接（`PhaserGame.tsx`、`EventBus.ts`）；不要帶入會對外連線的 `log.js` | MIT |
+| rexrainbow/phaser3-rex-notes | https://github.com/rexrainbow/phaser3-rex-notes | Phaser 外掛集（搖桿等，Phaser 4 相容性待實測） | MIT |
+| studyquest | https://github.com/youseftahboub/studyquest | 走地圖、NPC、答題戰鬥、Leitner 錯題間隔複習 | MIT |
+| battlemath | https://github.com/JesseRWeigel/battlemath | 四則題目產生、適性難度、逐步提示 | MIT |
+| math-tasks-generator | https://github.com/ArtemZhyto/math-tasks-generator | TS 數學出題器（分數、單位、選項） | Apache-2.0 |
+| mathemagicum | https://github.com/ivankovic/mathemagicum | 7–12 歲數學 RPG，僅參考玩法 | PolyForm Noncommercial；美術 CC BY-NC-ND |
+| quotientquest、math-quest-game、idiom-rpg | https://github.com/jesse-spevack/quotientquest 、https://github.com/jhzymkx/math-quest-game 、https://github.com/lulumiaw/idiom-rpg | 僅參考玩法 | **未標示** |
+
+### 字型、圖示、聲音
+
+| 名稱 | 連結 | 用途 | 授權 |
+|---|---|---|---|
+| 字嗨注音 bpmfvs | https://github.com/ButTaiwan/bpmfvs | 注音字型，支援破音字 | 程式 Apache-2.0；字型 README 寫「OTF 1.1」，下載時以隨附授權檔為準 |
+| game-icons.net | https://game-icons.net/about.html | 技能、道具圖示 | CC BY 3.0（須標示作者） |
+| Kenney 音效包 | https://kenney.nl/assets | 介面、RPG 音效與短樂句 | 第三方頁面標 CC0；官網無法讀取，下載時以包內 License 檔為準 |
+| 教育部辭典公眾授權網 | https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/index.html | 成語典、簡編本、小字典 | CC BY-ND 3.0 TW（可商用、不可改作） |

@@ -26,7 +26,9 @@
 
 ### ⛔ 一定要問主人，核准後才做
 
-- **Merge 進 `main`**（或任何受保護 branch）——主人親自按，或明確授權
+- **Merge 進 `main`**——2026-12-24 起主人授權 **Claude** 直接合併並維護本 repo 的
+  `main`（合併前須通過 typecheck 與 smoke/edge test）；其他 agent 照舊推自己的
+  branch，由 Claude 檢視後合併，或由主人親自按
 - **發布公開連結**（公開部署、公開分享 space/repo、對外宣傳）
 - **刪除**檔案、branch、tag、release、issue；force-push、改寫歷史
 - **金鑰與帳號設定**：新增/更換 token、secret、webhook、repo 可見性；
@@ -184,6 +186,16 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
   未核准前不得自行串接外部後端或把存檔送出 host。
 - 排程靠 cron 觸發 space 的 refresh action（如幼龍每
   30 分鐘 tick）；沒有常駐 process 幫你跑背景工作。
+
+### Repo → space 搬運（2026-12-24 實測通過）
+
+- 方向固定為 **repo → space**：space 現行程式碼無法匯出，repo 的 `main` 是
+  正式版來源，由 Muse 裝回 space。
+- 圖片等二進位檔必須以**原始位元組**進 repo，不可存成 base64 文字；每個上線
+  資產在 `assets/MANIFEST.md` 登記位元組數與 SHA-256，Muse 裝入後核對。
+- 資產放 space 的 `client/src/assets/`，以 `import` 引用；可一次批量複製。
+- `.ts`/`.tsx` 可批量複製進目錄，但 import 路徑與接線須逐檔檢視，不可整包覆蓋。
+  因此程式要集中在獨立目錄、只用相對路徑，並只留少數接線點。
 
 ### 跨 space 通訊
 
