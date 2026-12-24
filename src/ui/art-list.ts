@@ -52,7 +52,8 @@ import portrait21 from '../../assets/portraits/thomas-moved.webp';
 import portrait22 from '../../assets/portraits/thomas-neutral.webp';
 import backdrop0 from '../../assets/battle/millstone-dawn.webp';
 import backdrop1 from '../../assets/battle/silent-granary.webp';
-import scene0 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
+import scene0 from '../../assets/scenes/ch-g3-millstone-wall--n10.webp';
+import scene1 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
 export const ITEM: Readonly<Record<string, string>> = {
   'blue-quill': item0,
   'door-shield': item1,
@@ -113,7 +114,8 @@ export const BACKDROP: Readonly<Record<string, string>> = {
   'silent-granary': backdrop1,
 };
 export const SCENE: Readonly<Record<string, string>> = {
-  'ch-g5-silent-granary--t01': scene0,
+  'ch-g3-millstone-wall--n10': scene0,
+  'ch-g5-silent-granary--t01': scene1,
 };
 export const LOOK: Readonly<Record<string, string>> = {
 };
