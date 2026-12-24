@@ -77,3 +77,15 @@
 | `foes/paper-kite-charge.webp` | 紙鳶高舉雙翼 | 1024×1002 WebP，透明背景 | 113926 | `fd6a08398548faa09e9129c1be86c2ec03f40ca21d1028d8d2f3d39fdb7e08eb` | ImageGen、ImageMagick，參照失銘原圖、左向、清晨柔光、紙鳶高舉雙翼 |
 | `foes/gate-lion-restored.webp` | 門獅石雕復原 | 1024×932 WebP，透明背景 | 153376 | `354d663209e4d7710078070d7c2e02240ad94630d4547fb846a04f4f5c83f21f` | ImageGen、ImageMagick，參照失銘原圖、左向、清晨柔光、門獅石雕復原 |
 | `foes/paper-kite-restored.webp` | 紙鳶金線復原 | 1024×1002 WebP，透明背景 | 144712 | `9544da04ffc6715967b0a5a18f6787e71a93c042a862f00f24efd462e7cec357` | ImageGen、ImageMagick，參照失銘原圖、左向、清晨柔光、紙鳶金線復原 |
+| `items/item-mill-blade.webp` | 石磨鎮長劍 | 512×512 WebP，透明背景 | 16244 | `4706cd765a029f6828c92b6d39b41cdf07a394f33ac6d05d85652fa2c53da7d5` | ImageGen、ImageMagick，歐洲中古奇幻道具，石磨鎮長劍單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-ridge-sword.webp` | 銀脊長劍 | 512×512 WebP，透明背景 | 21028 | `d9f77a33f1f6bae62083e8a214f51d30b20a47a05ad542aab6ac93b70098c3d8` | ImageGen、ImageMagick，歐洲中古奇幻道具，銀脊長劍單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-door-shield.webp` | 倉門盾 | 512×512 WebP，透明背景 | 26124 | `ed269f3066bb1d01c8d31ce03882079c2143a8335f4b86af5989a5606c106c72` | ImageGen、ImageMagick，歐洲中古奇幻道具，倉門盾單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-weir-shield.webp` | 水閘圓盾 | 512×512 WebP，透明背景 | 34314 | `ca8c2a0ec46a744597e93007b15f2ea84cfca0803ae86adb33c534777da8e13a` | ImageGen、ImageMagick，歐洲中古奇幻道具，水閘圓盾單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-wheat-knot.webp` | 麥稈結 | 512×512 WebP，透明背景 | 52934 | `f52821b27d4be258e02adb7a4a9d1e6d1bb70502bb3b1beb1de250ffaaac3005` | ImageGen、ImageMagick，歐洲中古奇幻道具，麥稈結單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-wool-cape.webp` | 羊毛小披風 | 512×512 WebP，透明背景 | 28348 | `feb40d6580e30116fbe832476f7f5502153b4f7b7dc260acd23c95dbfe63d048` | ImageGen、ImageMagick，歐洲中古奇幻道具，羊毛小披風單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-guard-scarf.webp` | 看守人的圍巾 | 512×512 WebP，透明背景 | 36600 | `04b0c1493843c35e6ce43f6d8f913b5c0d6a5da4477973b7eff69a308feb035d` | ImageGen、ImageMagick，歐洲中古奇幻道具，看守人的圍巾單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-sheep-bell.webp` | 羊鈴 | 512×512 WebP，透明背景 | 20046 | `e6f81ff066c9f6efba5f0b23a8218425280f46d4ac7ef446ffc4bd55e993ec3f` | ImageGen、ImageMagick，歐洲中古奇幻道具，羊鈴單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-ship-bell.webp` | 小船鐘 | 512×512 WebP，透明背景 | 19928 | `7b5a75aea50e918fc82e7cb80894f51257ccae7cfa0149e9416d5e6aa4c8e7c1` | ImageGen、ImageMagick，歐洲中古奇幻道具，小船鐘單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-proof-slip.webp` | 校對籤 | 512×512 WebP，透明背景 | 29972 | `1cd59da72aec3a49dc55c95de75b8575574b691733d1c7f75911959d7047c812` | ImageGen、ImageMagick，歐洲中古奇幻道具，校對籤單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-soup-jar.webp` | 熱湯罐 | 512×512 WebP，透明背景 | 30366 | `e068a5fa55ca324699d49dcabc8767ee6e4d9abce17a9822d7fe4868d8867f51` | ImageGen、ImageMagick，歐洲中古奇幻道具，熱湯罐單件圖示，深墨描線、左上高光與舊金細節 |
+| `items/item-homing-stone.webp` | 歸途石 | 512×512 WebP，透明背景 | 23938 | `b69b1aa1d71eb3d07a7d4cb8b1ba150423210abba3d25cc22aaf3a0667ce961e` | ImageGen、ImageMagick，歐洲中古奇幻道具，歸途石單件圖示，深墨描線、左上高光與舊金細節 |
