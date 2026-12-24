@@ -380,3 +380,5 @@
 | `items/item-split-homecoming-shell.webp` | 對半的貝殼 | 256×256 WebP，透明背景 | 12510 | `297bc947c50e0bf54c87de93e8947734a19ec9794bd741ec2c599f751003bba5` | ImageGen、ImageMagick，三燈港物品圖示，兩片碎殼上的淡紅紋路可以合在一起 |
 | `scenes/ch-g3-harbor-bowl--t02.webp` | 第五只碗・鐘聲穿霧 | 1080x720 WebP | 211164 | `b0e3fc19f38d1f03942cbe33add5b6b9a1026753bb8935894bbf57ac5c9ca0c7` | ImageGen、ImageMagick，依三燈港章回與人物設定稿，三盞燈亮起，漢克靠著鐘架，歐文披毯拈釘傾聽，山海間星空倒映，墨線水彩淡入羊皮紙 |
 | `scenes/ch-g3-harbor-bowl--y01.webp` | 第五只碗・棧橋的熱湯 | 1080x720 WebP | 219100 | `dfb5d9c93af89c6b717fd3bb041ae29ab0227ae7c6904b5ec91308cba7372327` | ImageGen、ImageMagick，依三燈港章回與人物設定稿，希爾薇與安諾抬湯鍋，蒂莉捧五碗隨漢克和瑪莎走向木箱，海上一點船燈，墨線水彩淡入羊皮紙 |
+| `scenes/ch-g3-harbor-bowl--n05.webp` | 第五只碗・靠門的空凳 | 1080x720 WebP | 196956 | `c535a896711518ade7bdc9c800c642fd2d4aaed485bbcf1b6e13225ed8c1750f` | ImageGen、ImageMagick，依三燈港章回與人物設定稿，瑪莎、蒂莉、漢克和安諾各吃一碗湯，靠門空凳前的第五只碗還冒熱氣，墨線水彩淡入羊皮紙 |
+| `scenes/ch-g3-harbor-bowl--t03.webp` | 第五只碗・遲來的帆布信 | 1080x720 WebP | 199464 | `c0eddc91ae147cb86cd56be9c1dbf53024bb650bc499729c7c56b2e88c96f508` | ImageGen、ImageMagick，依三燈港章回與人物設定稿，瑪莎指尖觸到帆布的鹽漬，芬恩低頭站在門口，蒂莉比著辮子，安諾扶椅，墨線水彩淡入羊皮紙 |
