@@ -19,7 +19,7 @@
 
 ## 1. 失名者（怪物）
 
-每隻三張：`assets/foes/<代號>-{blank,charge,restored}.webp`。前十二隻的來歷與個性見 `docs/bestiary.md`。
+每隻三張：`assets/foes/<代號>-{blank,charge,restored}.webp`。**每隻的三個姿勢、招式、身高與外觀見 [`monster-list.md`](monster-list.md)，開畫看那一份。**前十二隻的來歷與個性見 `docs/bestiary.md`。
 種類決定出什麼題，不在畫面上說明：石造 `stone`、羊皮紙 `paper`、海上 `sea`、山野 `wild`、舊物 `relic`。
 
 | 批次 | 代號 | 名稱 | 種類 | 程度 | 外觀重點 | 出沒 | 圖 |
