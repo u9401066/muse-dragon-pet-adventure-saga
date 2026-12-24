@@ -69,6 +69,10 @@ const traits: Readonly<Record<string, Trait>> = {
   'net-crab': { clue: '網一撒開，繩結就露出來了。這時用冰息，多打 9 點。', effect: 'breath', amount: 9, when: heavy },
   'cairn-hound': { clue: '石堆犬一口氣衝下山，回頭得數三顆石子。牠每次衝完，下一題答對多打 6 點。', effect: 'slash', amount: 6, when: (d, i) => d.turn > 0 && i === 'attack' },
   'half-thunderbird': { clue: '雷鳥先閃光才打雷。蓄力那題答對，雷聲就會弱三成。', effect: 'weaken', amount: 30, when: (d, i) => i === 'heavy' && d.streak >= 1 },
+  'bookworm': { clue: '書蠹吞字時肚子會亮。趁牠蓄力答對，多打 4 點。', effect: 'slash', amount: 4, when: charging },
+  'chained-tome': { clue: '書要咬人時，鎖扣會彈開。趁牠出大招用合擊，多打 12 點。', effect: 'combo', amount: 12, when: heavy },
+  'lost-courier-horse': { clue: '信使馬一見盾牌就認得路。擋住旋牌衝撞，回復 9 點體力。', effect: 'block', amount: 9, when: heavy },
+  'tankard-imp': { clue: '三隻杯子疊不穩。牠搖晃時答對，下一招只剩一半力氣。', effect: 'weaken', amount: 50, when: (d, i) => i === 'heavy' && d.streak >= 1 },
 };
 
 export function opening(d: Duel, foe: Pick<Rules, 'id' | 'period'>): Trait | undefined {
