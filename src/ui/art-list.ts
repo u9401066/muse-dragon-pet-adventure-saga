@@ -54,7 +54,9 @@ import backdrop0 from '../../assets/battle/millstone-dawn.webp';
 import backdrop1 from '../../assets/battle/silent-granary.webp';
 import backdrop2 from '../../assets/battle/three-lamps-harbor.webp';
 import backdrop3 from '../../assets/battle/thunder-cliff.webp';
-import scene0 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
+import scene0 from '../../assets/scenes/ch-g3-harbor-bowl--t01.webp';
+import scene1 from '../../assets/scenes/ch-g3-millstone-wall--t01.webp';
+import scene2 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
 import look0 from '../../assets/battle/looks/flame-breath.webp';
 import look1 from '../../assets/battle/looks/flame-hurt.webp';
 import look2 from '../../assets/battle/looks/flame-idle.webp';
@@ -120,7 +122,9 @@ export const BACKDROP: Readonly<Record<string, string>> = {
   'thunder-cliff': backdrop3,
 };
 export const SCENE: Readonly<Record<string, string>> = {
-  'ch-g5-silent-granary--t01': scene0,
+  'ch-g3-harbor-bowl--t01': scene0,
+  'ch-g3-millstone-wall--t01': scene1,
+  'ch-g5-silent-granary--t01': scene2,
 };
 export const LOOK: Readonly<Record<string, string>> = {
   'flame-breath': look0,

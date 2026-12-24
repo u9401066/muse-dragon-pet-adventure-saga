@@ -244,3 +244,5 @@
 | `map/in-brushes.webp` | 牆邊的一罐刷子 | 116×140 WebP，透明背景 | 5006 | `a0dc8884a210936c06d3d0701c47f56f62a2b8eee538cf07f6d535bd5dc791b8` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，有磨損痕跡的寬頭木刷與鐵箍木罐 |
 | `map/in-measure-box.webp` | 量麥的方斗 | 128×132 WebP，透明背景 | 6358 | `24460a6818af6e953b516204f7e4143532a9047e6e7e1b4b8cf4582f148e7b7c` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，裝滿麥粒的木斗，斗口光亮，兩道鐵箍固定 |
 | `foes/net-crab-blank.webp` | 解不開結的補網蟹・失名 | 1024×720 WebP，透明背景 | 134496 | `8d2ec8c898895a23eb4b875146693b03e1081d824b866f806fa717d7827c29e4` | ImageGen、ImageMagick，三燈港補網蟹向左，青灰濕甲、鏽紅雙鉗，打死結的漁網纏住腳，背上卡著木梭與軟木浮子，右側甲殼與腳褪成羊皮紙墨線 |
+| `scenes/ch-g3-millstone-wall--t01.webp` | 牆上的數字・第一章〈出城〉 | 1080×720 WebP，不透明 | 217318 | `225833f15635392fd5d6a8b6149e594ea01cabc8b2cc14ea890c79290f222f4b` | ImageGen、ImageMagick，清晨城門下，希爾薇向抱書的孩子行禮，幼龍探頭望她，河畔山路蜿蜒經過水車，水彩墨線淡入羊皮紙 |
+| `scenes/ch-g3-harbor-bowl--t01.webp` | 第五只碗・第一章〈往海邊走〉 | 1080×720 WebP，不透明 | 213106 | `ab181299d01c168275c847b4578fdb6ab79b41137d962dee6f80d71d54012f9b` | ImageGen、ImageMagick，黃昏三燈港，希爾薇護住孩子，幼龍從斗篷裡探鼻，兩燈照著潮水，遠處鐘架只剩斷繩，水彩墨線淡入羊皮紙 |
