@@ -1,0 +1,377 @@
+{
+  "questId": "q3-always-east",
+  "title": "總是往東坐",
+  "grade": 3,
+  "thread": "greywater",
+  "status": "draft",
+  "zone": "crossroads-inn",
+  "giver": "貝絲",
+  "note": "信上的班諾，總是坐在朝東的窗邊看家。老客人也坐在那裡，到了別的地方卻朝南坐。他是班諾嗎？",
+  "needs": [
+    "done:ch-g3-missing-sign"
+  ],
+  "cast": {
+    "harold": "哈洛",
+    "sailor": "多恩",
+    "innkeeper": "貝絲",
+    "shipwright": "老客人"
+  },
+  "beats": [
+    {
+      "object": "window-guest",
+      "at": "a01",
+      "until": "b01",
+      "objective": "老客人又在轉椅子了，去窗邊看看他"
+    },
+    {
+      "object": "window-bench",
+      "at": "b01",
+      "until": "c01",
+      "objective": "走到旅店外頭，坐在朝東的窗子底下，學他轉一轉"
+    },
+    {
+      "object": "post",
+      "at": "c01",
+      "until": "t01",
+      "objective": "把地圖帶到路標底下，拉線找出他在看什麼"
+    },
+    {
+      "object": "milestone",
+      "at": "t01",
+      "objective": "陪老客人沿著舊車轍，走到里程石"
+    }
+  ],
+  "adds": [
+    {
+      "id": "wave-marks",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "石頭背後的水波",
+      "at": [
+        18,
+        17
+      ],
+      "when": "after",
+      "talk": [
+        "三道水波一組，刻了好多組。最新的一組旁邊，多刻了一扇小窗子。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "window-guest",
+      "talk": [
+        "叫我班諾吧。十六年沒聽人這樣叫了，多叫幾聲沒關係。",
+        "我還是要轉椅子。不過現在，我知道自己在看誰了。",
+        "等想起那個名字，我就把木牌補好，照著它走回家。"
+      ]
+    },
+    {
+      "object": "post",
+      "talk": [
+        "東南邊那支木牌上沒有字，刻著一扇小窗子，窗裡點著一盞燈。",
+        "路過的人都會問：「這是哪裡？」哈洛就說：「有人住的地方。」"
+      ]
+    },
+    {
+      "object": "milestone",
+      "talk": [
+        "石頭背後的水波，都用手擦乾淨了。站在這裡，臉朝東南，風有一點河水的味道。"
+      ]
+    }
+  ],
+  "remembers": {
+    "name": "班諾",
+    "note": "他是木匠，每年春天出門替人修路標。家裡的窗子朝西，有人在窗邊等他。那個地方叫什麼，他還想不起來。"
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "老客人又坐到朝東的窗邊。他沒有馬上喝湯，先抓住椅子，往右轉了一點點。地板上有一道彎彎的刮痕，椅腳年年走同一條路，走了十六年。",
+      "en": "The old man sits by the east window. First, he turns his chair a little. Then he eats his soup.",
+      "listen": "chair",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "湯都快涼了。先生，你為什麼每次都要轉椅子？",
+      "en": "Your soup is getting cold. Why do you turn your chair?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "不轉過去，湯就沒有味道。為什麼呢……我也說不上來。",
+      "en": "If I do not turn, it tastes bad. I do not know why.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "（小聲）信上的班諾，也愛坐這裡看家。我問他是不是班諾，他說不知道。",
+      "en": "In the letter, Benno sits here, too. He looks at his home. Is this man Benno?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "不會吧！去年我載他去雷痕崖，他天天朝南坐。看家的人怎麼會換方向？",
+      "en": "No! I took him to the cliff. There, he always looked south.",
+      "listen": "south",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "瑪琳的姊姊來信說，他在三燈港又朝東坐，對著海。他只是愛看海吧？",
+      "en": "In Three Lamps, he looked east. The sea is there. Maybe he likes the sea?",
+      "listen": "sea",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "東邊，南邊，又是東邊。他的家會跑來跑去嗎？",
+      "en": "East, south, and east again. Does his home run around?",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "家不會跑，人才會跑。先看看他在這裡，鼻子對著哪一條路。",
+      "en": "Homes do not run. People do. Go out to his window. Look where he looks.",
+      "listen": "window",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你走到旅店外頭，坐在窗子底下，背貼著牆。這樣就和老客人朝著同一邊，臉正對東方。然後你學他，往右轉一點點，還不到朝南的一半。",
+      "en": "You sit under the window. Your face is to the east. Then you turn right, just a little.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "prompt": "從正東往右轉一點點。現在，你的鼻子對著哪一條路？",
+      "options": [
+        {
+          "text": "往長明城，正東的大路",
+          "next": "b03b"
+        },
+        {
+          "text": "往三燈港，正南的大路",
+          "next": "b03c"
+        },
+        {
+          "text": "東南邊，沒有名字的那條路",
+          "next": "b03a"
+        }
+      ]
+    },
+    "b03a": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "第六條路！他每天都看著第六條路！",
+      "en": "The sixth road! He looks at it every day!",
+      "listen": "road",
+      "next": "b04"
+    },
+    "b03b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那是還沒轉的時候。再往右一點，看，是第六條路。",
+      "en": "You did not turn yet. Turn right a little. See? It is the sixth road.",
+      "listen": "road",
+      "next": "b04"
+    },
+    "b03c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "轉太多了，左耳都對著太陽了。往回一點，看，是第六條路。",
+      "en": "That is too far. Turn back a little. See? It is the sixth road.",
+      "listen": "road",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "那雷痕崖怎麼說？第六條路又不在雷痕崖的南邊。",
+      "en": "But what about the cliff? The sixth road is not there.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "路不在那裡，可是路的另一頭呢？把地圖拿到路標那裡去。",
+      "en": "Where does the road end? Let us take the map to the signpost.",
+      "listen": "map",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你們在路標底下攤開王國地圖。貝絲送來一團棉線，多恩找來幾顆小石頭壓住紙角。大家圍成一圈，你看我，我看你，誰也不知道該從哪裡開始。",
+      "en": "You open the big map under the signpost. Bess has some string. But what comes first?",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "老客人在三個地方，朝著三個方向。要在地圖上找出他在看什麼，該怎麼做？把步驟排好。",
+      "items": [
+        "把地圖轉一轉，讓圖上的北對準路標的北",
+        "在轉好的地圖上，找到他坐過的三個地方",
+        "從這三個地方，照他面對的方向各拉一條線",
+        "線都拉好了，看它們往哪裡靠攏"
+      ],
+      "explanation": "先把地圖對好方向，圖上的東才會是真的東。再找到地方，才知道線從哪裡拉起。三條線都拉好，才看得出它們往哪裡靠攏。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "多恩拉第一條線，從雷痕崖筆直往南。貝絲拉第二條，從三燈港筆直往東。你拉第三條，從旅店往東，再偏右一點點。三條線越靠越近。",
+      "en": "One line goes south from the cliff. One line goes east from the sea town. Your line goes from the inn.",
+      "listen": "line",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "choice",
+      "prompt": "看看地圖。雷痕崖在右上方，三燈港在下方，旅店在左邊。三條線在哪裡靠攏？",
+      "options": [
+        {
+          "text": "右下方，一塊什麼都沒寫的空白",
+          "next": "c04a"
+        },
+        {
+          "text": "左上方，畫著森林的地方",
+          "next": "c04b"
+        },
+        {
+          "text": "正中間，長明城的城門口",
+          "next": "c04b"
+        }
+      ]
+    },
+    "c04a": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "三條線指著同一個地方！他的家沒有跑！",
+      "en": "All the lines go to one place! His home did not move!",
+      "next": "c05"
+    },
+    "c04b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "手指沿著線走走看，往右，再往下……是這塊空白。三條線指著同一個地方，家沒有跑。",
+      "en": "Follow the lines with your finger. Here. His home did not move.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "可是那裡什麼都沒有呀。",
+      "en": "But there is nothing there.",
+      "listen": "nothing",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "有。……有人坐在那裡，臉朝著我。",
+      "en": "No. Someone is there. She is looking at me.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "大家都回過頭。老客人不知道什麼時候走了出來，湯匙還握在手裡。他看著東南邊那條路，像在聽很遠的聲音。「陪我走一段吧，」他說，「走到石頭那裡就好。」",
+      "en": "The old man stands behind you. He still has his spoon. Please walk with me, he says. Just to the stone.",
+      "listen": "walk",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "兩扇窗",
+      "text": "哈洛提著燈，多恩抱著地圖，大家陪老客人走到里程石。\n\n他沒有看石頭的正面。他繞到後面，撥開草，手指摸到了什麼，就不動了。石頭背後刻著一排小小的水波，三道一組，三道一組，密密麻麻。\n\n「我刻的。」他說，「每年春天出門替人修路標，走到這裡，就刻一組。」\n\n他閉上眼睛，手指還按在石頭上。\n\n「我家的窗子朝西。她說，你往這邊看，我往那邊看，兩個人的眼睛，會在半路碰到。」他笑了，「我說怎麼可能，那麼遠。她說，看不見沒關係，方向對就好。」\n\n哈洛的燈抖了一下。他從紅背心裡掏出一封信，信角都壓皺了。\n\n「給……的木匠……」他看不見字，念不下去，把信遞給你。\n\n你替他念：「給木匠班諾。」\n\n老客人慢慢睜開眼睛。\n\n「班諾，」他說，「對了，那是我。」",
+      "glossary": [
+        {
+          "word": "密密麻麻",
+          "meaning": "又多又擠，排得滿滿的"
+        }
+      ],
+      "next": "d01"
+    },
+    "d01": {
+      "type": "line",
+      "speaker": "harold",
+      "expr": "sad",
+      "text": "信上說，我記性很好，不會忘記你要來。我忘了，忘了十六年。",
+      "en": "I said I never forget. But I forgot you. For sixteen years.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "shipwright",
+      "expr": "gentle",
+      "text": "你沒有全忘。每年春天，你都給我六號房。",
+      "en": "Not everything. Every spring, you gave me room six.",
+      "listen": "spring",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "班諾把信從頭到尾聽了兩遍。他記起朝西的窗，記起窗裡的燈，連窗簾是藍色的都想起來了。只有那個地方的名字，到了嘴邊，又不見了。",
+      "en": "You read the letter two times. He remembers a window and a lamp. But the name of the town is gone.",
+      "listen": "name",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "branch",
+      "if": {
+        "flag": "sixth-sign-up"
+      },
+      "then": "d05a",
+      "else": "d05b"
+    },
+    "d05a": {
+      "type": "narration",
+      "text": "回到路口，他搬來梯子，爬到那支空白的木牌前面，拿出刻刀。他沒有刻字，只刻了一扇小窗子，窗裡點著一盞燈。",
+      "en": "He climbs up to the empty sign. He cuts a small window in the wood. There is a lamp in it.",
+      "next": "d06"
+    },
+    "d05b": {
+      "type": "narration",
+      "text": "回到旅店，他拿起窗邊那支空白的木牌，刻了一扇點著燈的小窗子，再把牌子插進東南邊的孔裡。四根釘子，咚，咚，咚，咚。",
+      "en": "He takes the empty sign. He cuts a small window in the wood. Then he puts the sign on the post.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "名字以後再補。先讓路過的人知道，那邊有人住。",
+      "en": "The name can wait. Now people will know. Someone lives there.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "那天的湯，貝絲少放了半匙鹽。班諾轉好椅子，喝了一口，停下來，又喝一口。他一共喝了三碗。哈洛站在旁邊，一碗一碗替他數。",
+      "en": "Bess uses less salt today. Benno turns his chair. He eats one bowl. Then two. Then three!",
+      "listen": "three",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "two-windows",
+      "title": "兩扇窗",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        },
+        {
+          "kind": "item",
+          "id": "tower-lamp"
+        }
+      ]
+    }
+  }
+}

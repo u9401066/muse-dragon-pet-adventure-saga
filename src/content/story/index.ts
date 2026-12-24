@@ -1,11 +1,13 @@
 /** 自動產生，請勿手改：bun run content */
 import chG3HarborBowl from './ch-g3-harbor-bowl.json';
 import chG3MillstoneWall from './ch-g3-millstone-wall.json';
+import chG3MissingSign from './ch-g3-missing-sign.json';
 import chG5CliffLine from './ch-g5-cliff-line.json';
 import chG5SilentGranary from './ch-g5-silent-granary.json';
 export const files: readonly unknown[] = [
   chG3HarborBowl,
   chG3MillstoneWall,
+  chG3MissingSign,
   chG5CliffLine,
   chG5SilentGranary,
 ];

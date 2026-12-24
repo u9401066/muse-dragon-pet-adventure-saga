@@ -42,6 +42,10 @@ const LOOKS: Record<string, Look> = {
   nisha: { hair: '#2f241d', hairPath: 'M18 26q-3-18 13-18t12 18l4 14q-6-1-8-19-9 4-15 0-1 14-9 18z', skin: '#dcae86', coat: '#a5574a', under: '#f4ead2', legs: '#5a4238', extra: '<circle cx="46" cy="66" r="6" fill="#b23a2e"/><path d="M41 64q5 3 10 0M42 69q5-1 8-6M46 72q6 6 0 12" fill="none" stroke="#7a241c" stroke-width="1.200"/>' },
   'cairn-man': { hair: '#5a5148', hairPath: 'M18 28q-3-20 13-20t12 20l1 5q-5-1-6-10-8 2-14-1-1 7-6 10z', coat: '#8a8577', under: '#cfc4aa', legs: '#4f4a42', extra: '<path d="M22 32q8 4 17 0-1 9-8.500 10Q23 41 22 32z" fill="#6f665b"/><path d="M19 42l23 22" stroke="#4a2f1a" stroke-width="3"/><path d="M22 66q8-5 17 0l-2 7H24z" fill="#b1a78f"/>' },
   mira: { hair: '#3b2a20', hairPath: 'M18 26q-3-18 13-18t12 18l4 12q-7 0-7-12-9 3-15-1 0 12-9 13z', coat: '#b8674a', under: '#f0e3c0', legs: '#6a4a38', extra: '<path d="M17 19q13-7 27 0" stroke="#e2b84f" stroke-width="3" fill="none"/>' },
+  // 岔路旅店：哈洛的紅背心與鑰匙、老信使的白髮與信袋、釘馬蹄的羅文
+  harold: { hair: '#6b4630', hairPath: short, coat: '#a8432f', under: '#f0e3c0', legs: '#4c3a2c', extra: '<path d="M23 31q7.500-4 15 0-3 3.500-7.500 1.500Q26 34.500 23 31z" fill="#6b4630" stroke-width="1.200"/><circle cx="43" cy="66" r="5.500" fill="none" stroke="#b78b32" stroke-width="2"/><path d="M40 71l-2 8M44 72v8M47 70l3 7" stroke="#b78b32" stroke-width="2.200"/>' },
+  'old-courier': { hair: '#eceae2', hairPath: short, skin: '#d9ae84', coat: '#8a7a66', under: '#e8dcc0', legs: '#4f463c', extra: '<path d="M15 42q15 8 30 0l3 13q-18 8-36 0z" fill="#7b8a95"/><path d="M19 44l22 20" stroke="#5a3a20" stroke-width="2.600"/><path d="M36 60h14v12H36z" fill="#a0713f"/><path d="M36 64h14" stroke-width="1.200"/>' },
+  smith: { hair: '#7c3f22', hairPath: short, skin: '#d9a57c', coat: '#8c8d86', under: '#e6d9b6', legs: '#43382e', extra: '<path d="M22 44h18l3 28q-12 4-24 0z" fill="#6a452c"/><path d="M50 56v18" stroke="#8a5f35" stroke-width="2.600"/><path d="M44 52h12v6H44z" fill="#838b99"/>' },
 };
 export const FIGURES: Record<string, string> = {
   ...Object.fromEntries(Object.entries(LOOKS).flatMap(([id, l]) => [[id, person(l)], [`${id}-side`, person(l, 'side')], [`${id}-back`, person(l, 'back')]])),
@@ -221,6 +225,23 @@ const wraith = (restored: boolean) => svg(140, 148, restored ? `${ground(70, 142
   <path d="M54 74l10-2M50 84h8M52 92l12-3M56 102l8 1M60 78v8" stroke="#cbbf9e" stroke-width="1.800" opacity=".75"/><path d="M84 76l8 3M86 88l10-1M84 98l6 3" stroke-width="1.400" opacity=".6"/>
   <g fill="#2b2733"><path d="M18 88q-4 7 0 9 4-2 0-9zM12 100q-2 5 0 6 3-1 0-6zM30 80q-3 6 0 8 3-2 0-8z"/><circle cx="24" cy="118" r="2.500"/><circle cx="112" cy="112" r="2"/></g>
   <path d="M94 4Q82 10 76 24l2 2Q92 20 98 8z" fill="#f3f0e6" stroke-width="1.500"/><path d="M96 6L76 27" stroke-width="1.200"/>`);
+/** 忘記路的信使馬：鞍上長出會轉的路標。復名後木牌停住，低頭站好 */
+const horse = (restored: boolean) => { const c = '#9a5a34', head = restored ? 'translate(0 12)' : ''; return svg(176, 168, `${ground(90, 161, 62)}
+  <path d="M116 104l4 28-4 26h11l6-26 2-30zM134 100l10 28 2 30h11l-2-32-8-32z" ${faded(restored, c)}/><path d="M54 104l-4 28 2 26h11l2-28 6-24zM74 106l2 26-4 26h11l6-28-2-24z" fill="${c}"/>
+  <path d="M46 78q20-14 50-10v44q-30 6-44-6-12-12-6-28z" fill="${c}"/><path d="M95 68q34-6 56 6 8 16-2 32-24 8-54 6z" ${faded(restored, c)}/>
+  <path d="M150 76q18 6 16 44l-6 8q2-26-13-38z" ${faded(restored, '#4a2c1c')}/>${restored ? shade('M95 100q30 6 58-4-2 8-6 10-24 8-52 6z', 0.22) : shade('M48 98q20 12 46 8v6q-30 6-42-6z', 0.22)}
+  <g transform="${head}"><path d="M46 104q-6-24 0-46L30 34q-4-10 6-12l22 10q14 16 14 42z" fill="${c}"/><path d="M36 24L16 42q-8 8-4 16 6 6 14 2l18-12q8-14 0-22z" fill="${c}"/><path d="M34 24l-2-13 9 9M42 24l4-12 5 13" fill="${c}"/>
+  <path d="M40 20q14 4 22 22 6 14 8 32l-8-2q-2-24-18-42z" fill="#4a2c1c"/><path d="M30 24q4 10 0 20" stroke="#f1e3c4" stroke-width="3.400"/>${restored ? '<path d="M31 37q3 3 6 0" stroke-width="2.200" fill="none"/>' : '<circle cx="34" cy="36" r="2.600" fill="#2c1a10"/>'}<circle cx="13" cy="51" r="1.400" fill="${INK}"/>
+  <path d="M18 42l12 14M24 34l14 16" stroke="#5a3a20" stroke-width="2.400"/></g>
+  <path d="${restored ? 'M28 68q18 26 44 16' : 'M26 56q-2 60 10 98 12 4 22 2'}" fill="none" stroke="#5a3a20" stroke-width="2.600"/>
+  <path d="M76 66q18-10 38 0l2 14q-20 8-42 0z" fill="#7a4a28"/><path d="M80 82h26v24q-13 6-26 0z" fill="#a0713f"/><path d="M80 90h26M93 90v7" stroke-width="1.600"/>
+  <path d="M91 66V6h8v60z" fill="#8a6a48"/>${restored ? '<path d="M99 20h42l10 8-10 8H99z" fill="#d9bb83"/><path d="M128 32q3-3 6 0t6 0" fill="none" stroke-width="1.300"/>' : `<g fill="#f7eed6" stroke-dasharray="5 4"><path d="M99 8h38l9 7-9 7H99zM91 22H56l-9 6 9 7h35zM99 37h30l8 6-8 7H99zM91 46H66l-7 5 7 6h25z"/></g>`}`); };
+/** 數不清帳的酒杯小妖：三隻錫杯疊成的小人，杯裡冒著蘋果汁的熱氣 */
+const tankards = (restored: boolean) => { const t = restored ? 0 : 1, cup = (y: number, w: number, tilt: number, body: string) => `<g transform="rotate(${tilt * t} 60 ${y + 34})"><path d="M${60 - w} ${y}h${w * 2}l-3 34q-${w - 3} 6-${w * 2 - 6} 0z" ${body}/><path d="M${60 - w + 1} ${y + 7}h${w * 2 - 2}M${60 - w + 3} ${y + 29}h${w * 2 - 6}" stroke-width="1.300"/><ellipse cx="60" cy="${y}" rx="${w}" ry="5" fill="#c9824a"/>`;
+  const tin = 'fill="#b1b8c4"', arm = (y: number, w: number) => restored ? `<path d="M${60 - w} ${y + 9}q-18 0-14 12 4 8 15 2M${60 + w} ${y + 9}q18 0 14 12-4 8-15 2" fill="none" stroke-width="5" stroke="#838b99"/>` : `<path d="M${60 - w} ${y + 9}q-20-14-26-4M${60 + w} ${y + 9}q18 8 24-6" fill="none" stroke-width="5" stroke="#838b99"/>`;
+  return svg(120, 150, `${ground(60, 143, 34)}<path d="M50 128l-3 12h-9M70 128l3 12h9" fill="none" stroke="#838b99" stroke-width="4.500"/>
+  ${cup(94, 27, -4, tin)}</g>${cup(60, 24, 7, tin)}${arm(60, 24)}</g>${cup(26, 21, -11, faded(restored, '#c3c9d2'))}${restored ? '<path d="M51 42q3-3 6 0M65 42q3-3 6 0" fill="none" stroke-width="2.200"/><path d="M55 50q6 5 12 0" fill="none" stroke-width="1.800"/>' : '<circle cx="53" cy="43" r="3.600" fill="#fff"/><circle cx="68" cy="43" r="3.600" fill="#fff"/><circle cx="54" cy="44" r="1.300" fill="#2c1a10"/><circle cx="67" cy="42" r="1.300" fill="#2c1a10"/><path d="M57 52q4-3 8 1" fill="none" stroke-width="1.800"/>'}</g>
+  <path d="M52 16q-5-6 0-11M66 15q5-6 0-12" fill="none" stroke-width="1.500" opacity=".6"/>${restored ? shade('M72 60h12l-3 34-9 3zM76 94h11l-3 33-10 3z', 0.18) : ''}`); };
 export const FOE_ART: Record<string, { blank: string; restored: string }> = {
   'stone-ox': { blank: ox(false), restored: ox(true) },
   'parchment-wyvern': { blank: wyvern(false), restored: wyvern(true) },
@@ -235,6 +256,8 @@ export const FOE_ART: Record<string, { blank: string; restored: string }> = {
   'hollow-armor': { blank: armor(false), restored: armor(true) },
   'ink-wraith': { blank: wraith(false), restored: wraith(true) },
   'half-thunderbird': { blank: thunderbird(false), restored: thunderbird(true) },
+  'lost-courier-horse': { blank: horse(false), restored: horse(true) },
+  'tankard-imp': { blank: tankards(false), restored: tankards(true) },
 };
 
 export const dataUri = (s: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}`;
