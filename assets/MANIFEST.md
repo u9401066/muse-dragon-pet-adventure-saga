@@ -40,5 +40,5 @@
 | `portraits/dragon-sad.webp` | 幼龍對話表情 | 805x1024 WebP | 121144 | `c63caaf801bd331ce831ebb21e181781c8d086f322e9d7cb7707e3cd3ce5dc5d` | ImageGen、ImageMagick，參考 dragon-evolution-ref.jpg，銀白幼龍、緋紅披風，平靜、興奮、哀傷、飢餓 |
 | `portraits/thomas-moved.webp` | 湯瑪對話表情 | 1024x946 WebP | 159326 | `0edf0a7b640d94ae317ae7fefde9720e152fe65bff5bf8d73dd072af85af748e` | ImageGen、ImageMagick，白髮守倉人穿舊圍裙手持墨桶，平靜與感動 |
 | `portraits/thomas-neutral.webp` | 湯瑪對話表情 | 1024x941 WebP | 151194 | `8a4feb61090c5e0feb500ad49a0a61411cdbe2f19d60132d1236bf1b21960087` | ImageGen、ImageMagick，白髮守倉人穿舊圍裙手持墨桶，平靜與感動 |
-| `battle/actors/sylvie-idle.webp` | 希爾薇等身站姿（暫用） | 1200×1024 WebP，透明背景 | 97400 | `8b2a459ee366d5ea65c1aff166ec14a120e39cacf8837cefc4f5ecac6f8081ca` | 由 `ref/sylvie-dragon-scale.webp` 裁切去背，等 Codex A 組交件後替換 |
+| `battle/actors/sylvie-idle.webp` | 希爾薇拔劍待機 | 1200×1024 WebP，透明背景 | 143306 | `7968e46c604b75be653298de55cb29d24edd848942fa75b77b4725420ecf93d9` | ImageGen、ImageMagick，參考平靜立繪與原始全身設定，朝右的四分之三側身、雙手持劍斜向下、晨光自左上照入，腳底中心 (480, 992) |
 | `battle/actors/dragon-idle.webp` | 幼龍等身站姿（暫用） | 1200×1024 WebP，透明背景 | 81724 | `0001aba40a7e901ecd50ab0664d9c1c70d6a83d3f32eda2f87260cf1a0115b36` | 由 `ref/sylvie-dragon-scale.webp` 裁切去背，等 Codex A 組交件後替換 |
