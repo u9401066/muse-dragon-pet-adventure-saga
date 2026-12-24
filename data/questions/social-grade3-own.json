@@ -1,0 +1,2875 @@
+{
+  "subject": "social",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "social-g3-own-001",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "看地圖上的指北箭頭和圖例。學校的東邊是什麼地方？",
+      "choices": [
+        "書店",
+        "郵局",
+        "廟",
+        "公園"
+      ],
+      "answer": 0,
+      "explanation": "箭頭指著上方是北方，所以右邊是東方。學校右邊的方形是書店；公園在北邊，廟在南邊，郵局在西邊。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ],
+      "figure": "<svg viewBox=\"0 0 300 190\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"198\" height=\"178\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M105,12 L105,178 M12,95 L198,95\" stroke=\"#cbd5e1\" stroke-width=\"16\"/><path d=\"M105.0,84.0 L107.9,91.0 L115.5,91.6 L109.7,96.5 L111.5,103.9 L105.0,100.0 L98.5,103.9 L100.3,96.5 L94.5,91.6 L102.1,91.0 Z\" fill=\"#ef4444\" stroke=\"currentColor\"/><circle cx=\"105\" cy=\"28\" r=\"9\" fill=\"#22c55e\" stroke=\"currentColor\"/><rect x=\"171\" y=\"86\" width=\"18\" height=\"18\" fill=\"#3b82f6\" stroke=\"currentColor\"/><path d=\"M105,152 L115,170 L95,170 Z\" fill=\"#f59e0b\" stroke=\"currentColor\"/><path d=\"M30,85 L40,95 L30,105 L20,95 Z\" fill=\"#a855f7\" stroke=\"currentColor\"/><path d=\"M270,50 L270,22 M264,32 L270,20 L276,32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"270\" y=\"15\" font-size=\"13\" fill=\"currentColor\" text-anchor=\"middle\">北</text><rect x=\"212\" y=\"58\" width=\"80\" height=\"124\" fill=\"none\" stroke=\"currentColor\"/><text x=\"252\" y=\"76\" font-size=\"13\" fill=\"currentColor\" text-anchor=\"middle\">圖例</text><path d=\"M228.0,82.0 L230.4,87.7 L236.6,88.2 L231.9,92.3 L233.3,98.3 L228.0,95.0 L222.7,98.3 L224.1,92.3 L219.4,88.2 L225.6,87.7 Z\" fill=\"#ef4444\" stroke=\"currentColor\"/><text x=\"242\" y=\"96\" font-size=\"13\" fill=\"currentColor\">學校</text><circle cx=\"228\" cy=\"111\" r=\"7\" fill=\"#22c55e\" stroke=\"currentColor\"/><text x=\"242\" y=\"116\" font-size=\"13\" fill=\"currentColor\">公園</text><rect x=\"221\" y=\"124\" width=\"14\" height=\"14\" fill=\"#3b82f6\" stroke=\"currentColor\"/><text x=\"242\" y=\"136\" font-size=\"13\" fill=\"currentColor\">書店</text><path d=\"M228,143 L236,157 L220,157 Z\" fill=\"#f59e0b\" stroke=\"currentColor\"/><text x=\"242\" y=\"156\" font-size=\"13\" fill=\"currentColor\">廟</text><path d=\"M228,162 L236,170 L228,178 L220,170 Z\" fill=\"#a855f7\" stroke=\"currentColor\"/><text x=\"242\" y=\"175\" font-size=\"13\" fill=\"currentColor\">郵局</text></svg>"
+    },
+    {
+      "id": "social-g3-own-002",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "地圖上有一個小小的「▲」符號。想知道它代表什麼，應該看地圖的哪個部分？",
+      "choices": [
+        "地圖的名稱",
+        "比例尺",
+        "指北箭頭",
+        "圖例"
+      ],
+      "answer": 3,
+      "explanation": "圖例會說明每一個符號代表什麼。指北箭頭告訴我們方向，比例尺告訴我們距離。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-003",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "早上，小安面對剛剛升起的太陽。他的前面大約是哪一個方向？",
+      "choices": [
+        "西方",
+        "東方",
+        "南方",
+        "北方"
+      ],
+      "answer": 1,
+      "explanation": "太陽大約從東方升起，所以早上面對太陽，前面就是東方。傍晚的太陽才在西方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-004",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小美面向北方站好，兩手平舉。她的右手指著哪一個方向？",
+      "choices": [
+        "西方",
+        "北方",
+        "南方",
+        "東方"
+      ],
+      "answer": 3,
+      "explanation": "面向北方時，右手邊是東方，左手邊是西方，背後是南方。最常見的錯是把東和西弄反。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-005",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "圖書館在學校的南邊。那麼，學校在圖書館的哪一邊？",
+      "choices": [
+        "西邊",
+        "南邊",
+        "東邊",
+        "北邊"
+      ],
+      "answer": 3,
+      "explanation": "換成站在圖書館看，方向就會相反，所以學校在圖書館的北邊。答「南邊」是忘了換位置。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-006",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "郵局在學校的北邊，市場在學校的南邊。從市場走到郵局，要往哪個方向走？",
+      "choices": [
+        "往東走",
+        "往北走",
+        "往西走",
+        "往南走"
+      ],
+      "answer": 1,
+      "explanation": "市場在最南邊，中間是學校，郵局在最北邊，所以要一直往北走。從郵局走到市場才是往南。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-007",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小美想找出從家裡走到社區圖書館的路。看哪一種地圖最適合？",
+      "choices": [
+        "校園平面圖",
+        "世界地圖",
+        "臺灣全圖",
+        "社區地圖"
+      ],
+      "answer": 3,
+      "explanation": "社區地圖會畫出附近的街道和地點。世界地圖和臺灣全圖範圍太大，看不到小路；校園平面圖只畫學校裡面。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-008",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "圖例寫著：藍線是河流，黑白線是鐵路，綠色是公園。小安在地圖上看到藍線旁邊有一大片綠色，那裡最可能是什麼？",
+      "choices": [
+        "河上的火車站",
+        "鐵路旁的公園",
+        "河邊的公園",
+        "山上的樹林"
+      ],
+      "answer": 2,
+      "explanation": "藍線是河流，綠色是公園，所以是河邊的公園。看地圖要照圖例的說明，不能只憑顏色猜是樹林。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-009",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "澎湖的冬天風很大。農民用石頭在菜園四周圍起矮牆，最主要是為了什麼？",
+      "choices": [
+        "不讓海水流進來",
+        "替蔬菜擋住強風",
+        "方便農民坐著休息",
+        "讓菜園變得美觀"
+      ],
+      "answer": 1,
+      "explanation": "強風會把菜吹壞，也會吹乾泥土，所以用石牆擋風。這是居民想辦法適應當地環境的例子。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-010",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "從前，有些山區的居民用石板蓋房子，竹林多的地方就用竹子蓋房子。這說明了什麼？",
+      "choices": [
+        "以前的人都住在山上",
+        "人們會用當地容易取得的材料",
+        "竹子不可以搬到別的地方",
+        "石板屋一定比竹子屋還要漂亮"
+      ],
+      "answer": 1,
+      "explanation": "以前運東西很不方便，附近有什麼就用什麼來蓋房子。不同的房子，是配合不同的環境，不是比誰漂亮。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-011",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "同一條街，早上擺滿菜攤，晚上變成夜市。這告訴我們什麼？",
+      "choices": [
+        "街上的人從來不必休息",
+        "夜市賣的東西都是早上剩下的",
+        "同一個地方可以有不同用途",
+        "早上和晚上是兩條街"
+      ],
+      "answer": 2,
+      "explanation": "人們會照著時間和需要，用不同的方式使用同一個地方。地點沒有改變，改變的是大家使用它的方法。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-012",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "公園的草地上立著「草皮養護中」的牌子，旁邊有步道。小安想到對面的涼亭，該怎麼走？",
+      "choices": [
+        "快快跑過草地",
+        "輕輕踩過草地",
+        "沿著步道走過去",
+        "把牌子移開再走"
+      ],
+      "answer": 2,
+      "explanation": "「養護中」表示草正在長，踩了會受傷，走旁邊的步道就好。不管走快走慢，踩上去都會傷到草。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-013",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "小安想用姐姐的彩色筆，姐姐正好不在房間。小安該怎麼做？",
+      "choices": [
+        "等姐姐回來，先問她",
+        "用了以後再告訴姐姐",
+        "先拿來用，用完放回去",
+        "拿幾枝就好，不用說"
+      ],
+      "answer": 0,
+      "explanation": "彩色筆是姐姐的東西，要先得到她的同意。就算會放回去，沒有問過就拿，還是不尊重別人。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-014",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "小美家約定：晚上九點以後，說話和音樂都要小聲。訂這個約定最主要是為了什麼？",
+      "choices": [
+        "不打擾別人休息",
+        "讓大家都不能說話",
+        "讓電視不容易壞掉",
+        "比賽誰最安靜"
+      ],
+      "answer": 0,
+      "explanation": "晚上是家人和鄰居休息的時間，小聲一點，大家才睡得好。約定是「小聲」，並不是不准說話。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-015",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "爸爸的姐姐，小安應該怎麼稱呼她？",
+      "choices": [
+        "舅媽",
+        "阿姨",
+        "姑姑",
+        "嬸嬸"
+      ],
+      "answer": 2,
+      "explanation": "爸爸的姐妹叫「姑姑」，媽媽的姐妹才叫「阿姨」。「嬸嬸」是叔叔的太太，「舅媽」是舅舅的太太。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-016",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "小安本來是家裡唯一的孩子。妹妹出生以後，他多了哪一個角色？",
+      "choices": [
+        "爸爸",
+        "哥哥",
+        "舅舅",
+        "叔叔"
+      ],
+      "answer": 1,
+      "explanation": "妹妹出生，小安就成了哥哥，同時也還是爸爸媽媽的兒子。家裡的人改變時，我們的角色也可能增加。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-017",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "姐姐的房門關著，小美有事要找她。小美該怎麼做最有禮貌？",
+      "choices": [
+        "從門縫偷看裡面",
+        "站在門外一直大叫她",
+        "直接開門走進去",
+        "先敲門，等姐姐回答"
+      ],
+      "answer": 3,
+      "explanation": "每個人都需要自己的空間，先敲門、等回答，就是尊重別人的隱私。家人之間也要這樣做。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-018",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "小安和舅舅的兒子一起去看外婆。小安該叫這位年紀比他大的男生什麼？",
+      "choices": [
+        "堂哥",
+        "表哥",
+        "舅舅",
+        "叔叔"
+      ],
+      "answer": 1,
+      "explanation": "舅舅是媽媽的兄弟，他的孩子是小安的「表」兄弟姐妹。爸爸兄弟的孩子，才叫「堂哥、堂弟」。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-019",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "親戚來家裡玩，想親小美的臉。小美覺得不舒服，她可以怎麼做？",
+      "choices": [
+        "忍耐一下，不要說話",
+        "說「我不喜歡這樣」",
+        "因為是親戚就要答應",
+        "生氣的打對方一下"
+      ],
+      "answer": 1,
+      "explanation": "身體是自己的，覺得不舒服就可以說「不」，不管對方是不是認識的人。如果對方不停，要趕快告訴信任的大人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-020",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "有大人做了讓小華很不舒服的事，還說：「這是祕密，不可以告訴別人。」小華該怎麼做？",
+      "choices": [
+        "只寫在日記本裡",
+        "照他說的，保守祕密",
+        "等長大以後再說",
+        "告訴信任的大人"
+      ],
+      "answer": 3,
+      "explanation": "讓人害怕、不舒服的祕密，不需要保守。要告訴爸媽、老師等信任的大人，一個人不幫忙，就再找另一個人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-021",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "晚上只有一臺電視。哥哥想看球賽，妹妹想看卡通。哪一個辦法最能顧到兩個人？",
+      "choices": [
+        "誰先搶到就給誰看",
+        "哥哥力氣大，聽他的",
+        "妹妹年紀小，都讓她",
+        "說好時間，兩人輪流看"
+      ],
+      "answer": 3,
+      "explanation": "輪流看，兩個人都有機會，也是一起商量出來的。用力氣、年紀或搶的來決定，總有一個人只能一直讓步。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ba-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-022",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "媽媽下班回家，臉色很難看，也不說話。小安以為媽媽在生他的氣。他先怎麼做最好？",
+      "choices": [
+        "跟弟弟說媽媽很兇",
+        "關心的問媽媽怎麼了",
+        "大聲說自己沒有做錯",
+        "也不理媽媽，自己生氣"
+      ],
+      "answer": 1,
+      "explanation": "媽媽可能只是累了或身體不舒服，要問過才知道。沒弄清楚就生氣或到處說，容易產生誤會。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ba-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-023",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "爺爺最近走路不太穩，要扶著牆壁走。小美做哪一件事，最能幫助爺爺在家裡平安走動？",
+      "choices": [
+        "把地上的玩具收好",
+        "在地上多放小地毯",
+        "把走道的燈關掉",
+        "叫爺爺都不要走路"
+      ],
+      "answer": 0,
+      "explanation": "地上有東西，走路不穩的人很容易絆倒，收乾淨就安全多了。小地毯會滑動，關燈又看不清楚，反而更危險。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-024",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "同學的媽媽來自越南，帶了家鄉的點心請大家吃。小安從來沒看過，他怎麼做最有禮貌？",
+      "choices": [
+        "跟同學說這個看起來好奇怪",
+        "捏著鼻子，把點心推遠一點",
+        "偷偷把點心丟進垃圾桶",
+        "謝謝阿姨，問問是什麼點心"
+      ],
+      "answer": 3,
+      "explanation": "沒看過的食物，可以有禮貌的請教別人，還能多認識一種文化。就算不想吃，也可以好好說「謝謝，我不吃」。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-025",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "阿里因為信仰，不吃豬肉。班上要辦同樂會，怎麼準備點心最好？",
+      "choices": [
+        "也準備沒有豬肉的點心",
+        "騙他說裡面沒有豬肉",
+        "叫阿里只吃一口就好",
+        "叫阿里那天不要參加"
+      ],
+      "answer": 0,
+      "explanation": "不同信仰的人，有不同的飲食習慣。多準備一種他能吃的點心，大家就能一起同樂；騙他吃是很不尊重的事。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2",
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-026",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "路上，小美看見一隻穿著工作背心的導盲犬，正帶著主人走路。她怎麼做才對？",
+      "choices": [
+        "走過去摸摸牠的頭",
+        "不去摸牠，讓牠專心工作",
+        "拿餅乾餵牠，謝謝牠幫忙",
+        "吹口哨，叫牠過來玩"
+      ],
+      "answer": 1,
+      "explanation": "導盲犬工作時要專心帶路，分心了，主人就可能受傷。喜歡牠也不能摸、不能餵，想幫忙要先問主人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-027",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "向學校圖書館借的書，為什麼要在到期以前歸還？",
+      "choices": [
+        "因為書放久了會變重",
+        "因為老師要數學生的人數",
+        "因為看太久會忘記內容",
+        "讓其他同學也能借到"
+      ],
+      "answer": 3,
+      "explanation": "圖書館的書是大家一起用的。準時歸還，等著看這本書的人才借得到。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-028",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "我們有使用學校球具的權利，同時也有什麼責任？",
+      "choices": [
+        "把球具帶回家收好",
+        "用壞了就藏起來",
+        "愛惜球具，用完歸還",
+        "只借給自己的好朋友"
+      ],
+      "answer": 2,
+      "explanation": "有使用的權利，也就有愛惜和歸還的責任。球具是大家的，不可以帶回家，也不能只給少數人用。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-029",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "不管家裡有沒有錢、住在哪裡，每個兒童都可以上學讀書。這是哪一種權利？",
+      "choices": [
+        "受教育的權利",
+        "投票的權利",
+        "遊戲的權利",
+        "隱私的權利"
+      ],
+      "answer": 0,
+      "explanation": "上學、學習屬於受教育的權利，每個兒童都有。隱私的權利是不讓別人隨便看自己的日記或私事。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-030",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "下課時，小安在操場跌倒，膝蓋流血了。他應該到學校的哪裡請人幫忙？",
+      "choices": [
+        "圖書館",
+        "音樂教室",
+        "健康中心",
+        "總務處"
+      ],
+      "answer": 2,
+      "explanation": "健康中心有護理師，可以處理傷口。總務處管理學校的東西和修理工作，圖書館則是借書的地方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-031",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "下課時，很多人要玩溜滑梯。怎麼做最公平又安全？",
+      "choices": [
+        "排隊，一個一個輪流",
+        "大家擠在一起溜",
+        "高年級的人先玩",
+        "跑得快的人先玩"
+      ],
+      "answer": 0,
+      "explanation": "排隊輪流，每個人都有機會，也不會撞在一起。用速度或年級來決定，對其他人不公平。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ba-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-032",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "大家都叫阿德「小胖」，阿德說他不喜歡。同學接下來應該怎麼做？",
+      "choices": [
+        "只在下課的時候叫",
+        "小聲一點叫就可以",
+        "叫他大方一點，別小氣",
+        "不再這樣叫，改叫名字"
+      ],
+      "answer": 3,
+      "explanation": "別人說了不喜歡，就要停止，這是尊重。不管小聲叫或下課叫，都還是會讓他難過。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-033",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "小美看到幾個同學每天都把小文推來推去，還不准他告訴別人。小美怎麼做最好？",
+      "choices": [
+        "裝作沒有看到",
+        "趕快告訴老師",
+        "站在旁邊看熱鬧",
+        "跟著一起推小文"
+      ],
+      "answer": 1,
+      "explanation": "一直欺負同一個人是霸凌，要請老師來處理。告訴老師是在幫助人，不是打小報告；裝作沒看到，小文會繼續受傷。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-034",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "很多人覺得班級公約有一條不合理。他們應該怎麼做？",
+      "choices": [
+        "寫在黑板上罵訂的人",
+        "大家約好，從今天起都不要遵守",
+        "在班會提出來，一起討論修改",
+        "叫班長把那一條擦掉"
+      ],
+      "answer": 2,
+      "explanation": "公約是大家一起訂的，也可以一起討論修改。在改好以前，還是要先遵守，不能自己決定不理它。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-035",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "班級公約規定：「沒帶作業的人，下課要補寫。」今天忘記帶作業的是班長。應該怎麼做？",
+      "choices": [
+        "班長可以叫別人補寫",
+        "班長也要下課補寫",
+        "班長很忙，不必補寫",
+        "把公約改成不必補寫"
+      ],
+      "answer": 1,
+      "explanation": "公約對每個人都一樣，班長也不能例外。如果只有某些人不必遵守，大家就不會相信公約了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-036",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "小美的藍筆不見了。她看到小華有一枝一樣的藍筆，就說：「是你拿的！」小美的做法哪裡不對？",
+      "choices": [
+        "她應該直接把筆拿走",
+        "她不該用藍色的筆",
+        "她應該叫全班都別理小華",
+        "還沒弄清楚就怪別人"
+      ],
+      "answer": 3,
+      "explanation": "一樣的筆，很多人都買得到，不能證明是小華拿的。應該先找一找，再好好問，不然很容易冤枉別人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ba-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-037",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "分組做海報，組長覺得別人做得慢，就一個人全部做完。這樣做最大的問題是什麼？",
+      "choices": [
+        "海報的字會寫得太小",
+        "組長的分數會變低",
+        "其他人沒有機會參與",
+        "海報會太早做好"
+      ],
+      "answer": 2,
+      "explanation": "分組是要讓每個人都出力、學習合作。組長可以依照每個人會做的事分工，而不是自己全做完。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-038",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "買盒裝牛奶時，為了不喝到壞掉的牛奶，最該先看什麼？",
+      "choices": [
+        "盒子的顏色",
+        "廣告的明星",
+        "架子的高低",
+        "有效日期"
+      ],
+      "answer": 3,
+      "explanation": "有效日期告訴我們食物可以放到什麼時候。盒子好不好看、誰拍廣告，都和牛奶有沒有壞掉無關。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-039",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "下面哪一樣，是小安現在「需要」買的東西？",
+      "choices": [
+        "鉛筆用完了，要買新鉛筆",
+        "已經有三個玩偶，還想再買",
+        "水壺沒有壞，想換新花樣",
+        "同學有新貼紙，也想要一張"
+      ],
+      "answer": 0,
+      "explanation": "鉛筆用完就不能寫字，所以是「需要」。其他三樣沒有買也不影響生活，只是「想要」。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-040",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小美每天把零用錢買了什麼、花多少錢寫下來。這樣做最大的好處是什麼？",
+      "choices": [
+        "可以不必再存錢",
+        "零用錢會自己變多",
+        "知道錢花到哪裡去了",
+        "買的東西會變便宜了"
+      ],
+      "answer": 2,
+      "explanation": "記帳可以看出錢花在哪裡，下次就能少花不必要的錢。記帳本身不會讓錢變多。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-041",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小安跟媽媽去市場買菜。下面哪一個做法，最能少用塑膠袋？",
+      "choices": [
+        "自己帶購物袋去裝",
+        "拿兩個袋子套在一起",
+        "每樣菜各拿一個新袋子",
+        "把袋子帶回家馬上丟掉"
+      ],
+      "answer": 0,
+      "explanation": "自己帶的購物袋可以用很多次，就不必一直拿新的塑膠袋。套兩個袋子，用得反而更多。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-042",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小華買了一把新雨傘，第一次打開就壞了。他想拿回店裡處理，最好帶著什麼一起去？",
+      "choices": [
+        "雨傘和買傘的發票",
+        "雨傘的包裝紙屑",
+        "另一把一樣的雨傘",
+        "店裡的廣告單"
+      ],
+      "answer": 0,
+      "explanation": "發票可以證明東西是什麼時候、在哪一家店買的，店家比較容易幫忙處理。所以買完東西，先把發票收好。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-043",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "店門口寫著：「最後一天！不買可惜！」小美看了很心動。她最好先想什麼？",
+      "choices": [
+        "別人會不會先買走",
+        "明天會不會更貴",
+        "明天還有沒有便宜的",
+        "我真的需要這個東西嗎"
+      ],
+      "answer": 3,
+      "explanation": "這種話是要讓人著急，快點掏錢。先想自己需不需要，才不會買了用不到的東西。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-044",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "大瓶牛奶「買一送一」，兩天後到期。小安家只有兩個人，兩天只喝得完一瓶。哪一個想法最合理？",
+      "choices": [
+        "先買起來，放一個月再喝",
+        "買四瓶，就可以再送四瓶",
+        "只喝得完一瓶，多的會浪費",
+        "有送就要拿，一定比較划算"
+      ],
+      "answer": 2,
+      "explanation": "東西便宜，也要用得完才划算。多的那瓶兩天後就過期了，喝不完只能倒掉。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-045",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小美有 100 元，要留 30 元坐車回家。她買了 35 元的筆記本和 20 元的筆，最多還能花多少元？",
+      "choices": [
+        "15 元",
+        "55 元",
+        "70 元",
+        "45 元"
+      ],
+      "answer": 0,
+      "explanation": "先扣掉車錢和買的東西：100－30－35－20＝15。答 45 元，是忘了要留 30 元坐車。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-046",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小華玩遊戲時，畫面跳出：「按這裡，馬上買寶物！」他該怎麼做？",
+      "choices": [
+        "叫同學幫他按",
+        "用媽媽的手機偷偷買",
+        "按下去，看看要多少錢",
+        "先問爸媽，不要自己按"
+      ],
+      "answer": 3,
+      "explanation": "按下去可能就會真的付錢。花的是家裡的錢，要先和爸媽商量，不能自己決定。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-047",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小安買完東西，走出店門才發現，老闆多找給他 50 元。他怎麼做最好？",
+      "choices": [
+        "是老闆自己算錯的，不用還",
+        "回店裡把 50 元還給老闆",
+        "拿去買東西請同學吃",
+        "等老闆發現了再說"
+      ],
+      "answer": 1,
+      "explanation": "多出來的錢是老闆的，不是小安的。誠實歸還，買賣才公平，老闆也不會白白損失。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-048",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "路邊攤的糖果很便宜，但是包裝上沒有寫製造日期、有效日期，也沒有寫是誰做的。小華該怎麼做？",
+      "choices": [
+        "不要買，選標示清楚的",
+        "便宜就好，多買一些吃",
+        "買回家送給弟弟吃",
+        "先吃一顆，沒事再吃"
+      ],
+      "answer": 0,
+      "explanation": "沒有標示，就不知道放了多久、裡面有什麼，吃壞肚子也找不到人負責。買食物，標示比價錢更重要。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-049",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "「公車司機、火車駕駛、捷運站的站務員」，他們的工作都和什麼有關？",
+      "choices": [
+        "替生病的人看病和拿藥",
+        "幫助大家到想去的地方",
+        "教大家讀書和寫字",
+        "幫大家種菜、養魚賺錢"
+      ],
+      "answer": 1,
+      "explanation": "這三種工作都是交通服務。各行各業做的事不同，合起來才能滿足我們的生活需要。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-050",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "如果清潔隊員一個星期都沒有來收垃圾，社區最可能變成怎樣？",
+      "choices": [
+        "垃圾會自己變少",
+        "路燈全都不亮",
+        "垃圾堆積，又臭又髒",
+        "馬路變得更寬"
+      ],
+      "answer": 2,
+      "explanation": "清潔隊員每天幫大家收走垃圾，環境才會乾淨。平常不太注意的工作，少了就會很不方便。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-051",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "下面哪一件事，「不是」消防員的工作？",
+      "choices": [
+        "撲滅火災",
+        "救出受困的人",
+        "教大家防火知識",
+        "替人補牙齒"
+      ],
+      "answer": 3,
+      "explanation": "補牙齒是牙醫師的工作。消防員除了滅火，還會救人、教大家怎麼防火。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-052",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小美想知道麵包師傅每天怎麼工作，下面哪一個方法最好？",
+      "choices": [
+        "訪問一位麵包師傅",
+        "看麵包店的招牌",
+        "自己隨便猜一猜",
+        "問沒做過麵包的同學"
+      ],
+      "answer": 0,
+      "explanation": "做這份工作的人，最清楚工作的內容。招牌只能看出賣什麼，看不出師傅怎麼工作。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-053",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "一個麵包要經過很多人的手：①師傅烤麵包②農夫種小麥③店員賣麵包④工廠把小麥磨成麵粉。正確的順序是哪一個？",
+      "choices": [
+        "②④①③",
+        "②①④③",
+        "②④③①",
+        "④②①③"
+      ],
+      "answer": 0,
+      "explanation": "先有小麥，才能磨成麵粉，再烤成麵包，最後賣給客人。每一步都要靠前一步的人先完成。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-054",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "半夜大家都在睡覺，醫院的護理師、派出所的警察卻還在工作。最主要的原因是什麼？",
+      "choices": [
+        "半夜工作比較好玩",
+        "晚上的馬路比較好走",
+        "生病或危險隨時會發生",
+        "他們白天不想出門工作"
+      ],
+      "answer": 2,
+      "explanation": "生病、意外不會只在白天發生，所以要有人輪流值班。他們晚上工作，白天就需要休息。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-055",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "以前郵差送的多半是信，現在很多人上網買東西，郵差送的包裹變多了。這說明了什麼？",
+      "choices": [
+        "包裹都比信還要輕",
+        "工作內容會隨生活改變",
+        "現在已經沒有人寫信",
+        "郵差的工作變得不重要"
+      ],
+      "answer": 1,
+      "explanation": "大家的生活方式改變，工作的內容也會跟著調整。寫信的人只是變少，並不是完全沒有。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-056",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小玉說長大想當消防員，小華說：「那是男生的工作。」哪一個回答最恰當？",
+      "choices": [
+        "消防員都要長得很高",
+        "女生等長大就不想當了",
+        "對，女生只能當護理師",
+        "看能力和興趣，不看男女"
+      ],
+      "answer": 3,
+      "explanation": "有很多女性是消防員，也有很多男性是護理師。選擇工作要看能力和興趣，不是看性別。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-057",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "圖書館門口除了樓梯，還有一條斜斜的坡道。這條坡道最主要是讓誰方便進出？",
+      "choices": [
+        "搬家具來賣的人",
+        "坐輪椅或推嬰兒車的人",
+        "趕時間不想走樓梯的人",
+        "想要溜滑板的人"
+      ],
+      "answer": 1,
+      "explanation": "輪椅和嬰兒車不能走樓梯，有坡道才進得去。所以不能在坡道上玩耍或停車，擋住需要的人。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-058",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "奶奶想把一個包裹寄給住在外縣市的叔叔，她可以到哪裡辦理？",
+      "choices": [
+        "郵局",
+        "派出所",
+        "圖書館",
+        "衛生所"
+      ],
+      "answer": 0,
+      "explanation": "郵局可以寄信和包裹。派出所處理報案，圖書館可以借書，衛生所提供打預防針等服務。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-059",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "公園的鞦韆掛著「故障，請勿使用」的牌子。小安很想玩，他該怎麼做？",
+      "choices": [
+        "叫弟弟先試試看",
+        "不要玩，改玩別的",
+        "把牌子拿掉再玩",
+        "輕輕坐一下就下來"
+      ],
+      "answer": 1,
+      "explanation": "壞掉的鞦韆可能會突然斷掉，讓人受傷。看起來好好的，也要相信牌子，等修好再玩。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-060",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "巷子裡的路燈壞了好幾天，晚上很暗。小美請爸爸幫忙，最適合通知誰來處理？",
+      "choices": [
+        "里長或里辦公處",
+        "巷口賣燈泡的老闆",
+        "消防隊的隊員",
+        "公車站的司機"
+      ],
+      "answer": 0,
+      "explanation": "路燈是公共設施，可以告訴里長，由他通知負責的單位來修。不要自己爬上去換燈泡，很危險。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-061",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "人行道上有一排凸起來的磚，上面卻停滿了機車。這樣最先影響到誰？",
+      "choices": [
+        "正在馬路上等公車的人",
+        "看不見、靠它走路的人",
+        "想要買機車的人",
+        "住在樓上的人"
+      ],
+      "answer": 1,
+      "explanation": "凸起來的磚叫導盲磚，視障的人用腳或手杖感覺它來找路。機車擋在上面，他們就可能撞到。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-062",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "公園、路燈和公立圖書館，大家都可以使用。蓋這些設施的錢，最主要從哪裡來？",
+      "choices": [
+        "大家繳給政府的稅",
+        "賣燈泡的老闆送的",
+        "圖書館賣書賺的錢",
+        "里長自己的零用錢"
+      ],
+      "answer": 0,
+      "explanation": "政府用大家繳的稅來蓋公共設施，讓大家一起用。所以愛惜公物，也是愛惜大家的錢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-063",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "同一條路上，有學校、醫院和老人活動中心。這條路上最需要加強哪一種設施？",
+      "choices": [
+        "高高的廣告看板",
+        "更多擺攤子的位置",
+        "讓車子可以開更快的路",
+        "清楚的斑馬線和紅綠燈"
+      ],
+      "answer": 3,
+      "explanation": "學生、病人和長輩過馬路比較慢，也比較需要保護。斑馬線和紅綠燈能讓車子停下來，大家才能安全通過。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-064",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "「包粽子、划龍舟、門口掛艾草」，這些是哪一個節日的習俗？",
+      "choices": [
+        "中秋節",
+        "清明節",
+        "端午節",
+        "元宵節"
+      ],
+      "answer": 2,
+      "explanation": "這些都是農曆五月五日端午節的習俗。中秋節賞月、吃月餅，元宵節提燈籠，清明節掃墓。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-065",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "清明節，許多家庭會一起去掃墓。這樣做最主要是為了什麼？",
+      "choices": [
+        "慶祝新的一年",
+        "比賽誰跑得快",
+        "感謝老師的教導",
+        "紀念過世的祖先"
+      ],
+      "answer": 3,
+      "explanation": "掃墓是整理祖先的墓地，表示想念和感謝。清明節在四月初，不是過新年。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-066",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "「這一天，臺灣的白天最短、黑夜最長，許多人家會吃湯圓。」說的是哪一天？",
+      "choices": [
+        "重陽",
+        "端午",
+        "冬至",
+        "中秋"
+      ],
+      "answer": 2,
+      "explanation": "冬至大約在十二月下旬，白天最短，很多人會吃湯圓，象徵團圓。元宵節也吃湯圓，但那天不是白天最短的日子。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-067",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "除夕夜，在外地工作的家人都趕回家吃年夜飯。這個習俗最看重的是什麼？",
+      "choices": [
+        "把菜全部吃完",
+        "早一點去睡覺",
+        "一家人團聚",
+        "吃得比別人多"
+      ],
+      "answer": 2,
+      "explanation": "除夕吃年夜飯又叫「圍爐」，重點是全家團聚。有些人家還會故意留一點魚，表示「年年有餘」。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-068",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小安想知道五十年前的社區是什麼樣子，他先訪問誰最適合？",
+      "choices": [
+        "今年剛出生的小妹妹",
+        "在這裡住了六十年的爺爺",
+        "上個月才剛搬來的新鄰居",
+        "來這裡玩的觀光客"
+      ],
+      "answer": 1,
+      "explanation": "住了六十年的爺爺，親眼看過五十年前的社區。剛搬來的人和觀光客，沒有看過以前的樣子。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-069",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "在臺灣的地名裡，「埔」多半指平坦的地方。從名字來猜，「大埔」這個地方早期最可能是什麼樣子？",
+      "choices": [
+        "一條很深的河",
+        "一大片平地",
+        "一個很小的島",
+        "一座很高的山"
+      ],
+      "answer": 1,
+      "explanation": "「埔」是平坦的地方，「大埔」就是大片的平地。地名常常藏著以前的環境，不過還要找資料，才能確定。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-II-1",
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-070",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "同一條街，舊照片裡有牛車和木頭房子，新照片裡是汽車和樓房。比較這兩張照片，最能知道什麼？",
+      "choices": [
+        "以前沒有人住在這裡",
+        "牛車跑得比汽車快",
+        "街上的生活有了改變",
+        "以前的人比較不快樂"
+      ],
+      "answer": 2,
+      "explanation": "照片裡看得到的是車子和房子改變了。人快不快樂，照片看不出來；有牛車和房子，也表示以前就有人住。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-071",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "元宵節時，新北平溪放天燈，臺南鹽水放蜂炮，臺東有炸寒單。這說明了什麼？",
+      "choices": [
+        "同一個節日，各地習俗不同",
+        "只有最熱鬧的習俗才正確",
+        "三個地方過的節日不同",
+        "元宵節只能在晚上過"
+      ],
+      "answer": 0,
+      "explanation": "三個地方過的都是元宵節，只是慶祝的方式不一樣。地方的歷史和信仰不同，習俗就各有特色，沒有誰對誰錯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-072",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "農曆正月二十是客家人的「天穿日」。傳說女媧在這天把破掉的天補好，所以人們放下工作休息一天。這個節日最能看出什麼？",
+      "choices": [
+        "人們感謝天，也懂得休息",
+        "天空每年都會破掉",
+        "這天要做更多的工作",
+        "人們都很討厭工作"
+      ],
+      "answer": 0,
+      "explanation": "人們用休息和祭拜，表示對天的感謝。女媧補天是傳說，不是說天空真的每年都會破掉。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-073",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "廟會時，以前會放很多鞭炮，現在有些廟改用播放鞭炮聲。這樣改變，最主要的好處是什麼？",
+      "choices": [
+        "神明就聽不到聲音了",
+        "大家可以不必打掃廟",
+        "保留熱鬧，又減少煙和垃圾",
+        "廟會只要一個人就能辦好了"
+      ],
+      "answer": 2,
+      "explanation": "鞭炮的煙和紙屑會弄髒環境。用播放的，熱鬧的氣氛還在，環境也比較乾淨；傳統可以保留，也可以調整。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1",
+        "Da-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-074",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "阿美族的豐年祭，最主要的意義是什麼？",
+      "choices": [
+        "紀念屈原，划船比賽",
+        "感謝老師，送上卡片",
+        "慶祝豐收，感謝祖靈",
+        "慶祝新年，歡迎春天"
+      ],
+      "answer": 2,
+      "explanation": "豐年祭在收成以後舉行，族人聚在一起唱歌跳舞，感謝祖靈保佑。這是重要的祭典，參觀時要尊重族人的規定。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-075",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "達悟族住在蘭嶼，有許多和飛魚有關的祭典。這最能說明什麼？",
+      "choices": [
+        "飛魚只有祭典時才會飛",
+        "只有蘭嶼的海裡有魚",
+        "達悟族人除了魚都不吃別的",
+        "祭典和族人的生活環境有關"
+      ],
+      "answer": 3,
+      "explanation": "蘭嶼四面是海，族人靠捕魚生活，所以有感謝和祈求飛魚的祭典。從祭典可以看出一族人的生活。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1",
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-076",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "泰國的「潑水節」是當地的新年，人們互相潑水。潑水代表什麼意思？",
+      "choices": [
+        "洗去不好的，迎接新的一年",
+        "處罰前一年做錯事的人",
+        "比賽誰的水潑得最遠",
+        "天氣太熱，想要沖涼"
+      ],
+      "answer": 0,
+      "explanation": "潑水節的水有洗淨、祝福的意思，就像我們過年前要大掃除。天氣雖然熱，但涼快不是它最主要的意義。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-077",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "阮阿姨從越南嫁到臺灣，她把臺灣的滷肉包進越南的春捲裡，客人很喜歡。這個例子說明了什麼？",
+      "choices": [
+        "越南的食物都比較好吃",
+        "來到臺灣就不能做家鄉菜",
+        "滷肉本來就是越南菜",
+        "不同文化相遇，會有新的創意"
+      ],
+      "answer": 3,
+      "explanation": "兩種飲食碰在一起，就做出了新的口味。不同的文化可以互相學習，不需要丟掉自己原來的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Af-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-078",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "上課時忽然地震，教室搖得很厲害。小安應該先怎麼做？",
+      "choices": [
+        "馬上站起來，跑下樓到操場",
+        "趴低躲到桌下，抓住桌腳",
+        "站到窗戶旁邊看",
+        "跑去把電燈關掉"
+      ],
+      "answer": 1,
+      "explanation": "搖晃時要「趴下、掩護、穩住」，等停了再聽老師的話離開。邊搖邊跑，容易跌倒或被掉下來的東西打到。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-079",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "看到房子失火，要打哪一個電話，請消防隊來救火？",
+      "choices": [
+        "110",
+        "119",
+        "113",
+        "165"
+      ],
+      "answer": 1,
+      "explanation": "失火或有人受傷需要救護車，打 119。110 是找警察，113 是保護兒童和家人的專線，165 是防詐騙的專線。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-own-080",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小美不小心被熱湯燙到手，第一步應該做什麼？",
+      "choices": [
+        "用手一直搓揉",
+        "在燙到的地方塗牙膏",
+        "用流動的冷水沖",
+        "馬上貼住傷口"
+      ],
+      "answer": 2,
+      "explanation": "先用冷水沖，讓皮膚降溫，再請大人幫忙處理。塗牙膏會讓熱散不出去，還可能讓傷口感染。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-081",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "整理緊急避難包時，下面哪一樣「最不適合」放進去？",
+      "choices": [
+        "鮮奶油蛋糕",
+        "小哨子",
+        "瓶裝水",
+        "手電筒"
+      ],
+      "answer": 0,
+      "explanation": "避難包要放能保存很久、緊急時用得到的東西。鮮奶油蛋糕很快就會壞掉；哨子可以用來求救。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-082",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小安在海邊玩，忽然感覺到很強的地震。搖晃停了以後，他應該怎麼做？",
+      "choices": [
+        "走到海水邊，看有沒有大浪",
+        "躲進沙灘上的帳篷裡",
+        "留在沙灘上，等別人通知",
+        "馬上離開海邊，往高處走"
+      ],
+      "answer": 3,
+      "explanation": "強烈地震以後可能會有海嘯，要馬上往高處走，不要等通知。走到水邊去看，是最危險的做法。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-083",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "家裡失火了。小華在房間打開門，看見外面都是濃濃的黑煙。他應該怎麼做？",
+      "choices": [
+        "躲進廁所，把門鎖起來",
+        "關上門，到窗邊大聲求救",
+        "躲到衣櫃裡，不要出聲",
+        "用溼毛巾摀住嘴，衝出去"
+      ],
+      "answer": 1,
+      "explanation": "濃煙又熱又有毒，溼毛巾擋不住毒氣，不能硬衝。關上門能擋住煙，再到窗邊求救、打 119；廁所的門大多是塑膠做的，擋不住熱煙。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-084",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小美看見有人掉進溪裡，在水中掙扎。她應該怎麼做？",
+      "choices": [
+        "馬上跳下水，游過去把他拉回來",
+        "自己走到水裡伸手拉",
+        "大聲喊人來，丟漂浮的東西給他",
+        "怕被罵，趕快回家"
+      ],
+      "answer": 2,
+      "explanation": "救人以前要先保護自己，所以留在岸上喊人、打 119，再把救生圈或空寶特瓶等丟給他。跳下水去救，常常連自己也有危險。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-085",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小安在路口等著過馬路，一輛大貨車正要轉彎。他站在哪裡最安全？",
+      "choices": [
+        "站在車子旁邊等它轉",
+        "趁它轉彎，趕快跑過去",
+        "往後退，離大貨車遠一點",
+        "站到車頭前面，讓司機看到"
+      ],
+      "answer": 2,
+      "explanation": "大車轉彎時，後輪會比前輪更靠近路邊，司機也有很多看不到的地方。往後退，才不會被車身掃到。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-own-086",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小華打 119 說：「我家廚房失火了，快來！」說完就掛斷電話。他忘了說哪一件最重要的事？",
+      "choices": [
+        "家裡的地址",
+        "廚房是誰在打掃",
+        "家裡吃什麼晚餐",
+        "自己讀哪一班"
+      ],
+      "answer": 0,
+      "explanation": "消防隊要知道地點，才能趕過來。打 119 要說清楚「發生什麼事、在哪裡」，並且等對方說可以了再掛斷。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hard-001",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "先看清楚這張地圖的指北箭頭。公園在學校的哪一邊？",
+      "choices": [
+        "南邊",
+        "東邊",
+        "西邊",
+        "北邊"
+      ],
+      "answer": 2,
+      "explanation": "這張地圖的北方在右邊，所以上方是西方，公園在學校的西邊。看到「上面」就說是北邊，是忘了先看指北箭頭。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ],
+      "figure": "<svg viewBox=\"0 0 300 190\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"198\" height=\"178\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M105,12 L105,178 M12,95 L198,95\" stroke=\"#cbd5e1\" stroke-width=\"16\"/><path d=\"M105.0,84.0 L107.9,91.0 L115.5,91.6 L109.7,96.5 L111.5,103.9 L105.0,100.0 L98.5,103.9 L100.3,96.5 L94.5,91.6 L102.1,91.0 Z\" fill=\"#ef4444\" stroke=\"currentColor\"/><circle cx=\"105\" cy=\"28\" r=\"9\" fill=\"#22c55e\" stroke=\"currentColor\"/><rect x=\"171\" y=\"86\" width=\"18\" height=\"18\" fill=\"#3b82f6\" stroke=\"currentColor\"/><path d=\"M105,152 L115,170 L95,170 Z\" fill=\"#f59e0b\" stroke=\"currentColor\"/><path d=\"M30,85 L40,95 L30,105 L20,95 Z\" fill=\"#a855f7\" stroke=\"currentColor\"/><path d=\"M246,35 L274,35 M264,29 L276,35 L264,41\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"286\" y=\"40\" font-size=\"13\" fill=\"currentColor\" text-anchor=\"middle\">北</text><rect x=\"212\" y=\"58\" width=\"80\" height=\"124\" fill=\"none\" stroke=\"currentColor\"/><text x=\"252\" y=\"76\" font-size=\"13\" fill=\"currentColor\" text-anchor=\"middle\">圖例</text><path d=\"M228.0,82.0 L230.4,87.7 L236.6,88.2 L231.9,92.3 L233.3,98.3 L228.0,95.0 L222.7,98.3 L224.1,92.3 L219.4,88.2 L225.6,87.7 Z\" fill=\"#ef4444\" stroke=\"currentColor\"/><text x=\"242\" y=\"96\" font-size=\"13\" fill=\"currentColor\">學校</text><circle cx=\"228\" cy=\"111\" r=\"7\" fill=\"#22c55e\" stroke=\"currentColor\"/><text x=\"242\" y=\"116\" font-size=\"13\" fill=\"currentColor\">公園</text><rect x=\"221\" y=\"124\" width=\"14\" height=\"14\" fill=\"#3b82f6\" stroke=\"currentColor\"/><text x=\"242\" y=\"136\" font-size=\"13\" fill=\"currentColor\">書店</text><path d=\"M228,143 L236,157 L220,157 Z\" fill=\"#f59e0b\" stroke=\"currentColor\"/><text x=\"242\" y=\"156\" font-size=\"13\" fill=\"currentColor\">廟</text><path d=\"M228,162 L236,170 L228,178 L220,170 Z\" fill=\"#a855f7\" stroke=\"currentColor\"/><text x=\"242\" y=\"175\" font-size=\"13\" fill=\"currentColor\">郵局</text></svg>"
+    },
+    {
+      "id": "social-g3-hard-002",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "清晨，小華面對剛升起的太陽，兩手平舉。他的左手指著哪一個方向？",
+      "choices": [
+        "北方",
+        "西方",
+        "南方",
+        "東方"
+      ],
+      "answer": 0,
+      "explanation": "先想前面是東方，再想左手邊是北方、右手邊是南方。如果以為面對的是北方，就會誤答成西方。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-003",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小安說：「圖書館在我家東邊。」小美說：「圖書館在我家西邊。」兩個人都沒有說錯，為什麼？",
+      "choices": [
+        "兩家在同一個地方",
+        "圖書館有兩個一樣的門",
+        "方向每天都會改變",
+        "圖書館在兩家的中間"
+      ],
+      "answer": 3,
+      "explanation": "站的位置不同，說出來的方向就會不同。圖書館在兩家中間，從西邊的家看是東邊，從東邊的家看就是西邊。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-004",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小華說：「廟在我的右邊。」他轉身以後，廟卻變成在左邊。要讓別人找到廟，怎麼說比較清楚？",
+      "choices": [
+        "廟在學校的南邊",
+        "廟在你的左邊",
+        "廟在我的旁邊",
+        "廟在路的那一邊"
+      ],
+      "answer": 0,
+      "explanation": "左邊和右邊會隨著人轉身而改變，「東、西、南、北」不會。用大家都知道的地方加上方位，最不容易弄錯。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-005",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小安從車站往北走一個路口，再往西走一個路口，就到了廟。他要「照原路」走回車站，該怎麼走？",
+      "choices": [
+        "先往西，再往南",
+        "先往北，再往西",
+        "先往南，再往東",
+        "先往東，再往南"
+      ],
+      "answer": 3,
+      "explanation": "照原路回去，順序和方向都要反過來：最後往西，現在就先往東，再往南。「先往南，再往東」雖然也會到，卻不是原來的路。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-006",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "四個人買飲料。誰的做法最能讓垃圾「一開始就變少」？",
+      "choices": [
+        "小美把塑膠杯洗好拿去回收",
+        "小華把塑膠杯帶回家丟掉",
+        "小文多拿一個紙杯套著用",
+        "小安自己帶杯子去裝飲料"
+      ],
+      "answer": 3,
+      "explanation": "自己帶杯子，就不會多出一個用過的杯子。回收也很好，但是杯子已經用掉了，還要再花力氣處理。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hard-007",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "居民每個星期都到溪邊撿垃圾，可是隔幾天又有新的垃圾。要真正解決問題，接下來最該做什麼？",
+      "choices": [
+        "請大家以後不要走近溪邊",
+        "換一條溪去撿垃圾",
+        "找出垃圾是從哪裡來的",
+        "等垃圾變多再一起撿"
+      ],
+      "answer": 2,
+      "explanation": "只撿不查，垃圾還是會一直來。先找出來源，才能請亂丟的人改正，這才是從原因解決問題。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hard-008",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小華拿著舊地圖找一座小橋，走到那裡卻只看到新的馬路。哪一個想法最合理？",
+      "choices": [
+        "地圖都不能信，以後不用看",
+        "畫地圖的人故意畫錯了",
+        "這張地圖是別的地方的",
+        "那裡已經改變，要找新地圖"
+      ],
+      "answer": 3,
+      "explanation": "地方會隨著時間改變，舊地圖畫的是以前的樣子。要找現在的路，就該用比較新的地圖；舊地圖還可以幫我們認識過去。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ca-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-009",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "叔叔是爸爸的弟弟。小華和叔叔一起去看奶奶，這位奶奶是「叔叔的」什麼人？",
+      "choices": [
+        "奶奶",
+        "媽媽",
+        "姐姐",
+        "阿姨"
+      ],
+      "answer": 1,
+      "explanation": "奶奶是爸爸的媽媽，叔叔和爸爸是兄弟，所以奶奶也是叔叔的媽媽。對小華來說是奶奶，對叔叔來說就不一樣了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hard-010",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "弟弟半夜在客廳敲玩具鼓，他說：「小孩有遊戲的權利！」哪一個回答最有道理？",
+      "choices": [
+        "可以玩，但不能吵到別人休息",
+        "有權利就可以想玩就玩",
+        "小孩沒有權利，全部都要聽大人的",
+        "鼓是玩具，所以不算吵"
+      ],
+      "answer": 0,
+      "explanation": "兒童真的有遊戲的權利，可是家人也需要休息。用自己的權利時，也要想到別人，例如改在白天玩。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-011",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "小安五點到家，七點吃晚餐。寫功課要一小時，練琴要半小時，洗澡要半小時。他還想在晚餐前看一小時卡通。哪一個說法正確？",
+      "choices": [
+        "晚餐前沒有時間看卡通",
+        "晚餐前什麼事都做不完",
+        "晚餐前還能看半小時",
+        "晚餐前剛好能看完卡通"
+      ],
+      "answer": 0,
+      "explanation": "五點到七點共兩小時，功課、練琴和洗澡加起來正好兩小時。卡通要等晚餐後，或另外找時間再看。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-012",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "爸爸改上夜班，白天要睡覺，家人很少一起說話。哪一個辦法最能同時顧到「爸爸的休息」和「家人相處」？",
+      "choices": [
+        "等爸爸換工作以後再聊天",
+        "白天叫醒爸爸，陪大家聊天",
+        "白天小聲，晚餐時一起聊天",
+        "大家各忙各的，都不用說話"
+      ],
+      "answer": 2,
+      "explanation": "白天小聲，爸爸睡得好；晚餐時爸爸醒著，大家就能聊天。其他辦法只顧到一邊，或是兩邊都沒有顧到。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hard-013",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "星期六，小美要排練話劇，她是主角；那天也是奶奶生日，全家要吃晚餐。排練到下午四點，晚餐六點開始。怎麼安排最好？",
+      "choices": [
+        "不去排練，也不說原因",
+        "排練完再去吃晚餐",
+        "兩邊都不去，在家休息",
+        "不吃晚餐，只去排練"
+      ],
+      "answer": 1,
+      "explanation": "小美有「主角」和「孫女」兩個角色。先看時間，排練四點結束、晚餐六點開始，兩件事都做得到，不必放棄一個。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-014",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "小華說：「阿美族的同學一定都很會唱歌。」哪一個回答最恰當？",
+      "choices": [
+        "不對，他們都不會唱歌",
+        "每個人會的事情不一樣",
+        "對，因為他們每天練習",
+        "對，看是哪一族就知道"
+      ],
+      "answer": 1,
+      "explanation": "同一族的人，也各有不同的興趣和本領。用「一定都」來說一群人，不管是稱讚還是批評，都可能不正確。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hard-015",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "轉學生說話的口音和大家不同，有人學他說話來取笑，還說：「我只是開玩笑。」哪一個看法最正確？",
+      "choices": [
+        "大家都笑，就不算取笑",
+        "他改掉口音就沒事了",
+        "讓人難過的玩笑不該開",
+        "說是開玩笑就沒關係"
+      ],
+      "answer": 2,
+      "explanation": "是不是玩笑，要看對方的感受。口音不同很正常，該改的是取笑別人的人，不是有口音的人。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hard-016",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "全班投票，20 人想玩躲避球，6 人想玩別的，於是決定玩躲避球。小安手受傷不能打球。全班怎麼做最好？",
+      "choices": [
+        "重新投票，一直投到小安滿意",
+        "玩躲避球，也請小安當記分員",
+        "小安不能玩，就全部不玩",
+        "20 人贏了，不必管小安"
+      ],
+      "answer": 1,
+      "explanation": "決定要照多數人的意見，但也要照顧少數人的需要。請小安記分，他就能一起參加，又不會受傷。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-017",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "公約寫著：「走廊上不奔跑。」小華在走廊上用力跳來跳去，說：「我沒有跑呀！」哪一個回答最有道理？",
+      "choices": [
+        "改到樓梯上跳就可以了",
+        "跳也會撞到人，一樣危險",
+        "只要跳得慢一點就可以",
+        "公約沒有寫，所以可以跳"
+      ],
+      "answer": 1,
+      "explanation": "這條公約是為了大家的安全。遵守公約要想它的目的，不能只看字面；在樓梯上跳，更加危險。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-018",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "老師想把全班的合照放上學校網站，小玉說她不想讓臉出現在網路上。怎麼做最好？",
+      "choices": [
+        "叫小玉以後不要拍照",
+        "先放上去，她應該不會發現",
+        "大家都同意了，照樣放",
+        "換一張沒有小玉的照片"
+      ],
+      "answer": 3,
+      "explanation": "自己的照片要不要公開，小玉可以決定，這是她的權利。多數人同意，也不能代替她同意。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-019",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "班上規定得票要超過一半才通過。全班 26 人都投了票：桌遊 10 票、種菜 9 票、摺紙 7 票。接下來怎麼辦？",
+      "choices": [
+        "種菜和摺紙加起來，算通過",
+        "桌遊的票最多，所以直接通過",
+        "三種都通過，全部都要辦",
+        "都沒有過半，要再討論或投票"
+      ],
+      "answer": 3,
+      "explanation": "26 人的一半是 13 人，要超過 13 票才通過。桌遊雖然最多，也只有 10 票，所以還要再討論或投票。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-020",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "老師讓看不清楚黑板的同學坐前面。小文說：「這樣不公平，座位應該抽籤！」哪一個回答最有道理？",
+      "choices": [
+        "老師喜歡誰，誰就坐前面",
+        "前面的座位應該給成績好的人",
+        "照顧不同需要，也是一種公平",
+        "抽籤最快，所以最公平"
+      ],
+      "answer": 2,
+      "explanation": "坐前面是為了讓他和大家一樣看得到黑板。公平不一定是每個人完全一樣，有時要看每個人的需要。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hard-021",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小安住的地方常下雨。甲雨衣 50 元，穿一次就破；乙雨衣 150 元，能穿一整年。哪一個選擇比較合理？",
+      "choices": [
+        "兩件都買，比較安心",
+        "買乙，能用很久",
+        "買甲，因為最便宜",
+        "買甲，破了再淋雨"
+      ],
+      "answer": 1,
+      "explanation": "甲只要買四次就要 200 元，比乙還貴，又多出很多垃圾。選東西不能只看價錢，還要看耐不耐用。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-022",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小美想買 300 元的望遠鏡，已經存了 180 元，每週再存 40 元。如果這一週她把 40 元拿去買貼紙，會怎麼樣？",
+      "choices": [
+        "要晚一週才能買望遠鏡",
+        "望遠鏡會變成 340 元",
+        "還是三週後就能買",
+        "再也買不到望遠鏡"
+      ],
+      "answer": 0,
+      "explanation": "還差 120 元，每週存 40 元，本來三週就夠。這週沒有存，就要四週；買了貼紙，望遠鏡就得多等。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hard-023",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小安想買一個「耐用」的書包，四位同學給他意見。誰的話最有幫助？",
+      "choices": [
+        "丙：「電視上的明星也背它。」",
+        "丁：「昨天很多人排隊買。」",
+        "甲：「我背了兩年，都沒有破。」",
+        "乙：「這是今年最流行的顏色。」"
+      ],
+      "answer": 2,
+      "explanation": "小安在意的是耐不耐用，只有甲說出了真的用很久的經驗。流行、明星和排隊，都不能證明書包耐用。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-024",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "同一種蘋果，甲店一包 6 顆賣 60 元，乙店一包 4 顆賣 48 元。哪一店的「一顆」比較便宜？",
+      "choices": [
+        "甲店，一顆 10 元",
+        "乙店，一包只要 48 元",
+        "兩店的一顆一樣貴",
+        "乙店，一顆 12 元"
+      ],
+      "answer": 0,
+      "explanation": "甲店 60÷6＝10 元，乙店 48÷4＝12 元，所以甲店比較便宜。只看一包的價錢，就會誤以為乙店便宜。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Db-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-025",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "同樂會有 500 元。點心要 300 元，飲料要 150 元，買布置用品要 100 元。錢不夠，怎麼改最好？",
+      "choices": [
+        "把點心加買到 400 元",
+        "用回收紙自己做布置",
+        "點心和飲料都不要了",
+        "不管錢，先全部買了"
+      ],
+      "answer": 1,
+      "explanation": "全部要 550 元，多了 50 元。自己做布置就省下 100 元，點心和飲料也都還有；其他辦法不是沒得吃，就是錢更不夠。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-026",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "山村裡只有一位會修車的師傅，他生病休息了一個月。農夫的貨車壞了，沒有人修。接下來「最可能」發生什麼事？",
+      "choices": [
+        "村裡的人都不吃菜了",
+        "農夫的菜很難運出去賣",
+        "農夫的菜會全部枯掉",
+        "農夫馬上學會修車"
+      ],
+      "answer": 1,
+      "explanation": "貨車不能開，菜就不容易送到市場。修車和種菜看起來沒有關係，其實各行各業互相需要。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-027",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "木工店裡，甲切木頭，乙組裝，丙上漆，做得很快。今天乙請假，沒有人會組裝，椅子就做不出來。以後怎麼做最好？",
+      "choices": [
+        "讓每個人也學一點別人的工作",
+        "沒有組裝好，也拿去賣",
+        "以後不分工，每個人都自己做",
+        "請假的人不能再回來"
+      ],
+      "answer": 0,
+      "explanation": "分工可以做得快，但是少了一個人就會停下來。互相學一點別人的工作，有人請假時就能幫忙，不必放棄分工。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-028",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "超市裝了自助結帳機。原來負責結帳的店員，改成教客人用機器、幫忙拿高處的東西。哪一個說法最合理？",
+      "choices": [
+        "店員不會用機器，才換工作",
+        "機器做的事比人多，也比較好",
+        "機器改變了店員的工作內容",
+        "有了機器，就不需要店員"
+      ],
+      "answer": 2,
+      "explanation": "短文裡的店員還在工作，只是做的事不同了。機器能算錢，但教人、幫忙拿東西，還是需要人來做。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-029",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小安說：「醫生救人，最重要。其他工作沒有也沒關係。」下面哪一個想法，最能說明他的話有問題？",
+      "choices": [
+        "醫生每天工作很久，也需要多休息",
+        "醫生生病的時候也會請假",
+        "沒有人供應水電，醫院也不能救人",
+        "有的人長大以後不想當醫生"
+      ],
+      "answer": 2,
+      "explanation": "醫院要有水電、藥品和清潔人員，醫生才能救人。這個例子說明了每種工作都有人需要，要合作才行。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-030",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小華在公園的椅子上刻字，他說：「公園是大家的，也有我的一份。」哪一個回答最有道理？",
+      "choices": [
+        "刻得小小的，看不清楚就沒關係",
+        "反正會有人來換新椅子",
+        "你只能刻在自己那一份上",
+        "大家的東西，更要一起愛惜"
+      ],
+      "answer": 3,
+      "explanation": "「大家的」表示別人也要用，不是一個人可以決定的。修理要花大家繳的稅，修理時別人也沒得坐。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Da-II-2"
+      ]
+    },
+    {
+      "id": "social-g3-hard-031",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "社區要整理一塊空地。長輩說想坐著聊天，小孩說想玩球，有些家長說怕球打到人。哪一個計畫最能顧到大家？",
+      "choices": [
+        "整塊空地都放滿椅子",
+        "樹下放椅子，另一邊圍網子玩球",
+        "整塊空地拿來玩球，長輩去別處",
+        "把空地圍起來，誰都不能用"
+      ],
+      "answer": 1,
+      "explanation": "把聊天和玩球的地方分開，再加上網子，三種人的需要都顧到了。其他計畫都只有一種人滿意，或沒有人能用。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-032",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "圖書館平日白天有 20 人來，晚上有 90 人。只能多開放一段時間，甲說選白天，乙說選晚上。誰比較有根據？",
+      "choices": [
+        "甲，因為白天來的人比較少",
+        "乙，因為晚上來的人比較多",
+        "乙，因為晚上館員不必休息",
+        "甲，因為白天的光線比較亮"
+      ],
+      "answer": 1,
+      "explanation": "要讓最多人用到，就看調查的數字：晚上 90 人，比白天多很多。「比較少人來」不是多開放的好理由。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-033",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "老井的石頭邊緣，有好幾道被繩子磨出來的深溝。從這些深溝，最能推想出什麼？",
+      "choices": [
+        "以前很多人常來這裡打水",
+        "以前的人喜歡在井邊刻字",
+        "這口井是上個月才挖的",
+        "這口井從來沒有裝過水"
+      ],
+      "answer": 0,
+      "explanation": "繩子要拉很多很多次，才能把石頭磨出深溝，可見這口井用了很久。老東西上的痕跡，也會告訴我們以前的生活。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-034",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小美問兩位長輩老橋是哪一年蓋的，兩人說的不一樣。她接下來怎麼做最好？",
+      "choices": [
+        "自己選一個喜歡的年份",
+        "把兩個年份加起來",
+        "再找石碑或舊報紙來比對",
+        "聽年紀大的，他一定記得對"
+      ],
+      "answer": 2,
+      "explanation": "人的記憶可能會出錯，年紀大也不一定記得對。多找幾種資料比一比，特別是當時留下來的紀錄，才比較可靠。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-035",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "甲、傳說仙人丟下一顆石頭，變成村後的小山。乙、村口石碑刻著當年大水沖走舊橋。哪一個說法最正確？",
+      "choices": [
+        "甲是假的，所以沒有用處",
+        "甲和乙都是真正發生的事",
+        "甲有仙人，所以比較可信",
+        "乙可以找其他紀錄來查證"
+      ],
+      "answer": 3,
+      "explanation": "乙有石碑，還能找其他紀錄比對。甲是傳說，不是真的發生過，但能讓我們知道村民的想像，仍然值得保存。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Cb-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-036",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "社區有一間老碾米廠。有人說太舊了要拆掉，有人說充滿回憶要留下，還有人說社區缺少活動的地方。哪一個辦法最能顧到大家？",
+      "choices": [
+        "鎖起來，不准任何人進去",
+        "什麼都不做，等它自己倒",
+        "修好老房子，讓大家辦活動",
+        "馬上拆掉，全部蓋成停車場"
+      ],
+      "answer": 2,
+      "explanation": "把老房子修得安全，再拿來辦活動，回憶留住了，社區也有地方用。鎖起來雖然沒有拆，卻沒有解決大家的需要。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Dc-II-1",
+        "Cb-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-037",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "甲、小安家過農曆年，全家團聚，長輩給紅包。乙、阿里家過開齋節，全家團聚，互相祝福。比較甲和乙，哪一個說法最正確？",
+      "choices": [
+        "只有發紅包才算過節",
+        "節日不同，但都看重家人團聚",
+        "阿里家應該改過農曆年",
+        "兩家都有團聚，過的是同一個節日"
+      ],
+      "answer": 1,
+      "explanation": "一個是農曆新年，一個是伊斯蘭教的節日，由來並不相同。但是兩家都重視團聚和祝福，不同文化裡也有相同的心意。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-038",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "小華到部落參觀祭典，族人說：「現在這一段不能拍照。」旁邊有遊客說：「我偷偷拍一張，沒關係。」小華該怎麼想？",
+      "choices": [
+        "我是遊客，不必守規定",
+        "不開閃光燈，不吵到人就可以拍",
+        "別人有拍，我也可以拍",
+        "祭典是族人的，要照他們的規定"
+      ],
+      "answer": 3,
+      "explanation": "祭典對族人來說很神聖，客人要尊重主人的規定。不開閃光燈還是在拍，別人做錯了，也不能當作理由。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Aa-II-2",
+        "Bc-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-039",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "新鄰居煮家鄉菜，香料的味道很重，飄進小美家。媽媽不習慣這個味道。哪一個做法最好？",
+      "choices": [
+        "告訴別人他們家很臭",
+        "叫他們搬到別的地方去煮菜",
+        "在他們門口貼紙條罵人",
+        "有禮貌的說明，一起想辦法"
+      ],
+      "answer": 3,
+      "explanation": "新鄰居可能不知道味道會飄過去，好好說明，就能一起想辦法，例如開抽油煙機。他們有煮家鄉菜的自由，我們也可以說出自己的困擾。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Af-II-1",
+        "Ba-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-040",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "早上山裡出太陽，氣象預報說下午山區有大雷雨。小安想下午到溪裡玩水。哪一個決定最好？",
+      "choices": [
+        "改天再去，因為溪水可能暴漲",
+        "照樣去，因為早上是晴天",
+        "照樣去，看到下雨再趕快上岸",
+        "照樣去，躲在大樹下就好"
+      ],
+      "answer": 0,
+      "explanation": "上游下大雨，溪水會突然變高，玩水的地方就算沒下雨，也很危險，等看到下雨才走可能來不及。打雷時，也不能躲在大樹下。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-041",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "冬天很冷，浴室和陽臺的門窗都關著，瓦斯熱水器正開著。洗澡時，姐姐覺得頭暈、想吐。她最該先想到什麼？",
+      "choices": [
+        "可能是一氧化碳中毒，要快到通風處",
+        "可能是太冷，把窗戶關更緊",
+        "可能是肚子餓，洗完再吃飯",
+        "可能是水太熱，把水調冷一點再洗"
+      ],
+      "answer": 0,
+      "explanation": "熱水器燒瓦斯時不通風，會產生看不見、聞不到的一氧化碳。要立刻告訴大人、關掉熱水器、打開門窗，到通風的地方，再打 119。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-042",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "群組裡有人傳來：「明天下午三點會有大地震，快告訴別人！」小文該怎麼做？",
+      "choices": [
+        "把時間改一改再傳出去",
+        "趕快傳給每一個朋友",
+        "相信它，叫全家明天都不要出門",
+        "先不要傳，查氣象署的消息"
+      ],
+      "answer": 3,
+      "explanation": "現在的科學還沒辦法準確說出哪一天、幾點會地震，這是謠言。看到嚇人的消息，要先查證，不要急著傳。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-043",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "颱風過後，小美看見路上有一條斷掉的電線，掉在一灘水裡。她應該怎麼做？",
+      "choices": [
+        "踩過水，趕快走過去",
+        "用乾手撿起來放路邊",
+        "離得遠遠的，請大人通知處理",
+        "找一根長長的樹枝，把電線撥開"
+      ],
+      "answer": 2,
+      "explanation": "斷掉的電線可能還有電，水也會導電，靠近就有觸電的危險。樹枝沾溼了一樣會導電，所以絕對不要去碰。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    },
+    {
+      "id": "social-g3-hard-044",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "下面四個人在家裡做了颱風前的準備。誰的做法反而會「增加」危險？",
+      "choices": [
+        "小文在強風時爬上屋頂修理",
+        "小安把陽臺的花盆搬進屋裡",
+        "小華把水溝的落葉清乾淨",
+        "小美準備手電筒和乾淨的水"
+      ],
+      "answer": 0,
+      "explanation": "修理屋頂要在颱風來以前，由大人做好；強風時爬上去，很容易被吹落。準備的事對不對，還要看「什麼時候做」。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-II-1"
+      ]
+    }
+  ]
+}
