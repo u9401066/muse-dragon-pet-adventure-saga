@@ -14,11 +14,35 @@ import starTart from '../../assets/items/item-star-tart.webp';
 import towerLamp from '../../assets/items/item-tower-lamp.webp';
 import wheatNest from '../../assets/items/item-wheat-nest.webp';
 import windChime from '../../assets/items/item-wind-chime.webp';
+import proofSlip from '../../assets/items/item-proof-slip.webp';
+import soupJar from '../../assets/items/item-soup-jar.webp';
+import homingStone from '../../assets/items/item-homing-stone.webp';
+import millBlade from '../../assets/items/item-mill-blade.webp';
+import ridgeSword from '../../assets/items/item-ridge-sword.webp';
+import doorShield from '../../assets/items/item-door-shield.webp';
+import weirShield from '../../assets/items/item-weir-shield.webp';
+import wheatKnot from '../../assets/items/item-wheat-knot.webp';
+import woolCape from '../../assets/items/item-wool-cape.webp';
+import guardScarf from '../../assets/items/item-guard-scarf.webp';
+import sheepBell from '../../assets/items/item-sheep-bell.webp';
+import shipBell from '../../assets/items/item-ship-bell.webp';
 import starBerry from '../../assets/items/item-star-berry.webp';
 import type { Item } from '../content/schema.ts';
 import { dataUri } from './world/figures.ts';
 
 const ART: Record<string, string> = {
+  'proof-slip': proofSlip,
+  'soup-jar': soupJar,
+  'homing-stone': homingStone,
+  'mill-blade': millBlade,
+  'ridge-sword': ridgeSword,
+  'door-shield': doorShield,
+  'weir-shield': weirShield,
+  'wheat-knot': wheatKnot,
+  'wool-cape': woolCape,
+  'guard-scarf': guardScarf,
+  'sheep-bell': sheepBell,
+  'ship-bell': shipBell,
   'star-berry': starBerry,
   'mill-loaf': millLoaf,
   'ridge-pear': ridgePear,
