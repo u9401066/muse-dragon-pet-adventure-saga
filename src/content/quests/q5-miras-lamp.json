@@ -356,13 +356,13 @@
           "level": "interpret",
           "prompt": "他先說「這一段不要告訴她」，後來又改口說「還是告訴她吧」。從這裡看得出他想怎麼做？",
           "choices": [
-            "想讓女兒覺得他很勇敢",
+            "把危險說得更大，讓她不敢下去看",
             "不要騙女兒，也不要嚇到她",
-            "希望女兒以後別再問這種事",
-            "想讓女兒長大以後也去挖礦"
+            "等女兒長大以後，再把實話告訴她",
+            "只說有趣的事，危險的一句也不提"
           ],
           "answer": 1,
-          "explanation": "不想說，是因為「她會睡不著」；後來改口「還是告訴她吧」，再加上「我每次都走得很快」，既說了實話，又讓她放心。他也說過「頭一年怕」，沒有要裝勇敢。"
+          "explanation": "不想說，是因為「她會睡不著」；後來改口「還是告訴她吧」，再加上「我每次都走得很快」，既說了實話，又讓她放心。他現在就說了，沒有等她長大，也沒有把危險說得更大。"
         },
         {
           "id": "q5-miras-lamp-p02-4",
@@ -427,7 +427,7 @@
     },
     "d01": {
       "type": "narration",
-      "text": "米菈接過羊皮紙，先湊到鼻子前聞了聞。「是礦坑的味道。」她說。她把提燈點亮，放在地上，蹲下來看。看了很久，她都沒有抬頭。",
+      "text": "你告訴米菈，她爹就在路標旁邊等。她接過羊皮紙，先湊到鼻子前聞了聞。「是礦坑的味道。」她說。她把提燈點亮，放在地上，蹲下來看。看了很久，她都沒有抬頭。",
       "en": "Mira held the page close to her nose. \"It smells like the mine,\" she said. Then she lit her lamp. She did not look up for a long time.",
       "next": "d02"
     },
@@ -456,7 +456,7 @@
     "g01": {
       "type": "line",
       "speaker": "mira",
-      "text": "整張只有一個字，其他都是畫。星星、燈、葉子、碗……這就是箱子上那些東西嘛！",
+      "text": "我說過，寫一個「好」字就可以……他真的寫了。其他都是畫。星星、燈、葉子、碗……這就是箱子上那些東西嘛！",
       "en": "There is only one word here. The rest are pictures. They are the things on my box!",
       "next": "g02"
     },
@@ -500,9 +500,9 @@
     },
     "i01": {
       "type": "narration",
-      "text": "托本下山的時候，籃子裡多了一疊舊羊皮紙，每一張的紙角都空著。米菈說，一次學一個字，學到雪融，剩下的話就能自己寫了。",
-      "en": "Mira put some clean pages in his basket. She said, \"Learn one word at a time. When the snow melts, you can write me a letter.\"",
-      "listen": "melts",
+      "text": "臨走以前，托本說，他還有好多話寫不出來。米菈在籃子裡放了一疊舊羊皮紙，每一張的紙角都空著。「一次學一個字，」她說，「學會了就寫上去，讓籃子帶回來。」",
+      "en": "Mira put some clean pages in his basket. \"Learn one word at a time,\" she said. \"Then write it down and send it to me.\"",
+      "listen": "write",
       "next": "e02"
     },
     "e01": {
