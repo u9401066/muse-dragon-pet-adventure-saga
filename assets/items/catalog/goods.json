@@ -1,0 +1,736 @@
+{
+  "items": [
+    {
+      "id": "court-carrots",
+      "name": "學徒庭甜胡蘿蔔",
+      "price": 5,
+      "text": "學徒庭的菜園裡，兩根胡蘿蔔抱在一起長。孩子捨不得分開，連葉子一起綁。",
+      "art": "items/item-court-carrots.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 18,
+        "mood": 4
+      }
+    },
+    {
+      "id": "oven-onion",
+      "name": "爐烤起司洋蔥",
+      "price": 11,
+      "text": "麵包出爐後，師傅把挖空的紫洋蔥塞滿起司，送進還熱的爐子。",
+      "art": "items/item-oven-onion.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 39,
+        "mood": 6
+      }
+    },
+    {
+      "id": "plum-braid",
+      "name": "李子辮子酥",
+      "price": 18,
+      "text": "燭匠街的姊妹輪流編頭髮。輪到做點心，也給酥皮編了條辮子。",
+      "art": "items/item-plum-braid.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 29,
+        "mood": 15
+      }
+    },
+    {
+      "id": "candle-swan",
+      "name": "白蠟天鵝",
+      "price": 80,
+      "text": "燭匠把滴在盤裡的白蠟收起來，捏成一隻天鵝。背上還留著一小截燭芯。",
+      "art": "items/item-candle-swan.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "oak-lectern",
+      "name": "橡木讀書架",
+      "price": 160,
+      "text": "抄寫士把架子鋸矮一截。幼龍趴著，也能把書看到最後一行。",
+      "art": "items/item-oak-lectern.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "gate-wax",
+      "name": "城門火漆印",
+      "price": 20,
+      "text": "長明城的信使出門前，總留半枚火漆在門房。捏碎手裡這一半，兩半就會在城門重合。",
+      "art": "items/item-gate-wax.webp",
+      "kind": "tool",
+      "use": "home"
+    },
+    {
+      "id": "mill-porridge",
+      "name": "磨坊麥粥",
+      "price": 7,
+      "text": "蘿絲把新磨的麥粒煮成一鍋粥。水車每轉一圈，她就拿木勺攪一下。",
+      "art": "items/item-mill-porridge.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 33,
+        "mood": 3
+      }
+    },
+    {
+      "id": "pear-chips",
+      "name": "曬梨片",
+      "price": 9,
+      "text": "石磨鎮家家戶戶朝南的窗邊，都掛著一串金黃的小月亮。咬起來有點酸。",
+      "art": "items/item-pear-chips.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 17,
+        "mood": 9
+      }
+    },
+    {
+      "id": "cabbage-pie",
+      "name": "高麗菜肉派",
+      "price": 17,
+      "text": "農夫忙著收麥，騰不出手拿盤子。這塊厚餅的硬邊正好能托住肉汁。",
+      "art": "items/item-cabbage-pie.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 53,
+        "mood": 5
+      }
+    },
+    {
+      "id": "flour-cat",
+      "name": "沾粉木貓",
+      "price": 95,
+      "text": "磨坊裡的貓睡著了，木匠照牠的樣子刻了一隻。連鼻頭的白麵粉也點上了。",
+      "art": "items/item-flour-cat.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "sickle-wreath",
+      "name": "豐收花環",
+      "price": 120,
+      "text": "收割完的田埂上開滿藍花。孩子把花和麥穗編成圈，掛在第一個揮鐮刀的人家門上。",
+      "art": "items/item-sickle-wreath.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "grain-tally",
+      "name": "合縫木片",
+      "price": 15,
+      "text": "守倉人把刻了記號的木片剖成兩半。拿來一合，哪道刻痕不對，一眼就看得出來。",
+      "art": "items/item-grain-tally.webp",
+      "kind": "tool",
+      "use": "hint"
+    },
+    {
+      "id": "pit-beans",
+      "name": "井口燜豆",
+      "price": 10,
+      "text": "礦工下井前，把一小鍋豆子埋在熱灰裡。等腰上的燈油用完，豆子也燜透了。",
+      "art": "items/item-pit-beans.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 42,
+        "mood": 3
+      }
+    },
+    {
+      "id": "walnut-stones",
+      "name": "核桃小石餅",
+      "price": 12,
+      "text": "七井礦場的石頭裡有銀子。午餐袋裡的石頭剝開來，藏了一整顆核桃。",
+      "art": "items/item-walnut-stones.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 31,
+        "mood": 9
+      }
+    },
+    {
+      "id": "quartz-candy",
+      "name": "冰晶糖",
+      "price": 21,
+      "text": "糖匠把熱糖漿拉成一根長柱，用小錘敲成碎塊。最透的一塊能看見對面的山峰。",
+      "art": "items/item-quartz-candy.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 10,
+        "mood": 22
+      }
+    },
+    {
+      "id": "geode-cradle",
+      "name": "紫晶石洞",
+      "price": 220,
+      "text": "礦工原想拿這塊圓石墊桌腳。一錘敲下去，裡頭是滿天紫色的星光。",
+      "art": "items/item-geode-cradle.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "bucket-lift",
+      "name": "七井小吊桶",
+      "price": 145,
+      "text": "一隻木桶、一圈粗繩、一支能搖的木柄。幼龍把松果放進桶裡，等牠升上來。",
+      "art": "items/item-bucket-lift.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "miners-wrap",
+      "name": "礦工護布",
+      "price": 12,
+      "text": "井口的老婦人把洗淨的麻布捲成筒。布頭縫一條黃線，燈暗時也找得到。",
+      "art": "items/item-miners-wrap.webp",
+      "kind": "tool",
+      "use": "heal"
+    },
+    {
+      "id": "turnip-broth",
+      "name": "旅店蕪菁湯",
+      "price": 8,
+      "text": "岔路旅店的鍋蓋一掀，白霧湧到門外。馬車還沒停穩，旅人先聞到了晚餐。",
+      "art": "items/item-turnip-broth.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 27,
+        "mood": 6
+      }
+    },
+    {
+      "id": "rosemary-leg",
+      "name": "迷迭香烤雞腿",
+      "price": 15,
+      "text": "小廚子拿一枝迷迭香當刷子，把盤底的熱油刷回雞皮上。",
+      "art": "items/item-rosemary-leg.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 49,
+        "mood": 5
+      }
+    },
+    {
+      "id": "spiced-apple",
+      "name": "肉桂烤蘋果",
+      "price": 16,
+      "text": "住在閣樓的客人聞見肉桂香就下樓。蘋果出爐時，壁爐邊往往已經坐滿了人。",
+      "art": "items/item-spiced-apple.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 21,
+        "mood": 16
+      }
+    },
+    {
+      "id": "fork-sign",
+      "name": "岔路招牌",
+      "price": 105,
+      "text": "店主換下的舊木牌。兩個箭頭指向不同的路，底下都畫著一張床。",
+      "art": "items/item-fork-sign.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "hearth-rug",
+      "name": "爐邊拼布毯",
+      "price": 185,
+      "text": "走了許多路的斗篷，最後都在這裡歇腳。最厚的那塊紅布，曾陪一位騎士翻過雪山。",
+      "art": "items/item-hearth-rug.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "home-key",
+      "name": "旅店銅鑰匙",
+      "price": 20,
+      "text": "岔路旅店在每把舊鑰匙上刻一道符文。往空中轉半圈，就能推開長明城的門。",
+      "art": "items/item-home-key.webp",
+      "kind": "tool",
+      "use": "home"
+    },
+    {
+      "id": "ink-berries",
+      "name": "黑指桑葚",
+      "price": 6,
+      "text": "在羊皮紙坊附近，孩子都說手指是寫字染黑的。師傅看了看他們的舌頭。",
+      "art": "items/item-ink-berries.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 12,
+        "mood": 7
+      }
+    },
+    {
+      "id": "hazel-round",
+      "name": "榛果圓餅",
+      "price": 13,
+      "text": "抄寫士把榛果磨進麵粉裡。這樣咬下去，安靜的書房就不會響起喀的一聲。",
+      "art": "items/item-hazel-round.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 37,
+        "mood": 9
+      }
+    },
+    {
+      "id": "forest-mushrooms",
+      "name": "林菇奶燉鍋",
+      "price": 19,
+      "text": "低語林的廚娘把菇切成薄片。奶湯一滾，鍋裡就像長出了一排小傘。",
+      "art": "items/item-forest-mushrooms.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 50,
+        "mood": 9
+      }
+    },
+    {
+      "id": "leaf-press",
+      "name": "壓葉木板",
+      "price": 85,
+      "text": "兩片山毛櫸木夾住一枚紅葉。等到林子又綠了，打開還能看見去年的秋天。",
+      "art": "items/item-leaf-press.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "owl-bookends",
+      "name": "守書貓頭鷹",
+      "price": 205,
+      "text": "羊皮紙坊送來一對石雕貓頭鷹。把書排在中間，牠們就各守一頭。",
+      "art": "items/item-owl-bookends.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "scribe-sand",
+      "name": "吸墨細沙",
+      "price": 15,
+      "text": "抄寫士在濕墨上撒一撮細沙。吹去沙粒，多出來的那一筆就露了出來。",
+      "art": "items/item-scribe-sand.webp",
+      "kind": "tool",
+      "use": "hint"
+    },
+    {
+      "id": "pasture-curd",
+      "name": "牧場鮮乳酪",
+      "price": 9,
+      "text": "清晨擠的羊奶吊在麻布袋裡。等羊群爬過第一座坡，袋子裡就有了軟乳酪。",
+      "art": "items/item-pasture-curd.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 36,
+        "mood": 5
+      }
+    },
+    {
+      "id": "clover-cups",
+      "name": "紅花蜜盞",
+      "price": 14,
+      "text": "雲上牧場的孩子把紅花蜜滴在薄脆的小餅杯裡。得一口吃完，免得蜜從底下漏出去。",
+      "art": "items/item-clover-cups.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 13,
+        "mood": 15
+      }
+    },
+    {
+      "id": "lamb-stew",
+      "name": "牧人燉羊肉",
+      "price": 20,
+      "text": "牧人帶著鍋子跟羊群走。到了背風的山坡，就撿些乾枝，燉一鍋裹著濃汁的羊肉。",
+      "art": "items/item-lamb-stew.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 57,
+        "mood": 6
+      }
+    },
+    {
+      "id": "felt-cloud",
+      "name": "羊毛雲枕",
+      "price": 100,
+      "text": "每剪完一隻羊，牧人就留下一把最軟的毛。湊到第七把，剛好縫成一朵雲。",
+      "art": "items/item-felt-cloud.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "weaving-frame",
+      "name": "牧場織架",
+      "price": 230,
+      "text": "木架上繃著一條織到一半的毯子。白線走過青線，山坡上就多了一隻羊。",
+      "art": "items/item-weaving-frame.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "shepherd-balm",
+      "name": "牧人草膏",
+      "price": 12,
+      "text": "牧人用一對小牛角裝草膏，一支留給自己，另一支給走不動的旅人。",
+      "art": "items/item-shepherd-balm.webp",
+      "kind": "tool",
+      "use": "heal"
+    },
+    {
+      "id": "wind-apricot",
+      "name": "風乾杏肉",
+      "price": 8,
+      "text": "風切高原的風有多快？把杏子剖開曬在架上，等你擺到第十片，第一片已經跑了。",
+      "art": "items/item-wind-apricot.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 14,
+        "mood": 8
+      }
+    },
+    {
+      "id": "oat-wheel",
+      "name": "哨兵燕麥圈",
+      "price": 12,
+      "text": "守夜人把燕麥餅做成圓環，套在手腕上。另一隻手還能拉住被風吹起的斗篷。",
+      "art": "items/item-oat-wheel.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 44,
+        "mood": 4
+      }
+    },
+    {
+      "id": "storm-meringue",
+      "name": "雷雲蛋白霜",
+      "price": 23,
+      "text": "雷痕崖附近的糕餅師把蛋白打成一朵雲。一咬下去，裡面響了一聲小雷。",
+      "art": "items/item-storm-meringue.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 12,
+        "mood": 24
+      }
+    },
+    {
+      "id": "copper-vane",
+      "name": "迎風銅雞",
+      "price": 165,
+      "text": "塔頂的銅雞換了新尾巴。舊尾巴上的羽毛拆開來，剛好又能拼成一隻小雞。",
+      "art": "items/item-copper-vane.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "sky-globe",
+      "name": "黃銅星球儀",
+      "price": 300,
+      "text": "星象師把星星刻在一顆銅球上。摸著北方那顆最深的凹點，閉起眼也找得到家。",
+      "art": "items/item-sky-globe.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "shadow-notch",
+      "name": "日影刻尺",
+      "price": 15,
+      "text": "哨兵把細木尺放在窗下。日影還沒縮到刻痕處，原來他把正午的鐘敲早了。",
+      "art": "items/item-shadow-notch.webp",
+      "kind": "tool",
+      "use": "hint"
+    },
+    {
+      "id": "dock-mussels",
+      "name": "蒜香淡菜",
+      "price": 11,
+      "text": "三燈港的小販拿空貝殼當夾子。最後一顆淡菜吃完，兩手竟連一滴蒜汁也沒沾到。",
+      "art": "items/item-dock-mussels.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 32,
+        "mood": 8
+      }
+    },
+    {
+      "id": "sailors-biscuit",
+      "name": "水手硬餅",
+      "price": 9,
+      "text": "船長拿餅敲了三下桌板。新來的水手還以為有人在敲門。",
+      "art": "items/item-sailors-biscuit.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 40,
+        "mood": 1
+      }
+    },
+    {
+      "id": "crab-bake",
+      "name": "奶油烤蟹殼",
+      "price": 22,
+      "text": "漁人把挑出的蟹肉拌上奶油，填回蟹殼裡烤。幼龍翻遍了盤子，想找那八條腿。",
+      "art": "items/item-crab-bake.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 46,
+        "mood": 14
+      }
+    },
+    {
+      "id": "shell-curtain",
+      "name": "浪花貝簾",
+      "price": 130,
+      "text": "織網人把白貝殼串在舊漁網上。風一吹，龍巢的門口也有了海浪聲。",
+      "art": "items/item-shell-curtain.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "pier-capstan",
+      "name": "碼頭絞盤",
+      "price": 195,
+      "text": "掌心大的木絞盤纏著三圈繩子。轉動頂上的橫桿，連幼龍的玩具船也拉得上岸。",
+      "art": "items/item-pier-capstan.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "harbor-knots",
+      "name": "引路繩結",
+      "price": 20,
+      "text": "芬恩把長明城的路打成一串繩結。最後一個結鬆開時，城門就在眼前。",
+      "art": "items/item-harbor-knots.webp",
+      "kind": "tool",
+      "use": "home"
+    },
+    {
+      "id": "reef-kelp",
+      "name": "海鹽脆藻",
+      "price": 7,
+      "text": "退潮後，礁石上鋪滿綠色長帶。漁人把它們曬乾烤脆，捲成一口一個的小筒。",
+      "art": "items/item-reef-kelp.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 16,
+        "mood": 7
+      }
+    },
+    {
+      "id": "rock-shrimp",
+      "name": "礁蝦串",
+      "price": 15,
+      "text": "回頭礁的蝦一碰熱鐵就捲起尾巴。船上的廚子拿鐵籤一串，就有了一排紅月牙。",
+      "art": "items/item-rock-shrimp.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 40,
+        "mood": 10
+      }
+    },
+    {
+      "id": "lemon-cream",
+      "name": "檸檬奶霜",
+      "price": 20,
+      "text": "遠燈島的船夫把奶霜裝進半顆檸檬裡。海上風浪再大，果皮的小碗也卡在杯口上，晃都不晃。",
+      "art": "items/item-lemon-cream.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 22,
+        "mood": 19
+      }
+    },
+    {
+      "id": "tide-pool",
+      "name": "潮池石盤",
+      "price": 155,
+      "text": "石盤的凹處盛著一小池海水。日頭一照，池底那顆白石子就像在游泳。",
+      "art": "items/item-tide-pool.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "reef-beacon",
+      "name": "礁岸燈塔",
+      "price": 260,
+      "text": "三塊黑岩托著一座白塔。燭光穿過藍玻璃，在牆上照出一道蜿蜒的海岸。",
+      "art": "items/item-reef-beacon.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "sailcloth-sling",
+      "name": "帆布吊帶",
+      "price": 12,
+      "text": "船醫用舊帆布縫了個三角袋。受傷的手臂放進去，另一隻手還能抓緊船邊的繩子。",
+      "art": "items/item-sailcloth-sling.webp",
+      "kind": "tool",
+      "use": "heal"
+    },
+    {
+      "id": "river-plums",
+      "name": "渡口青李",
+      "price": 6,
+      "text": "撐船人把青李放在船頭。吃一顆，酸得瞇起眼睛，再張開眼就到了對岸。",
+      "art": "items/item-river-plums.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 15,
+        "mood": 6
+      }
+    },
+    {
+      "id": "ferry-eel",
+      "name": "炭火鰻魚",
+      "price": 16,
+      "text": "舊渡口的烤架一頭高、一頭低。魚油順著鐵籤滴進碟裡，正好拿來沾麵包。",
+      "art": "items/item-ferry-eel.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 45,
+        "mood": 8
+      }
+    },
+    {
+      "id": "willow-jelly",
+      "name": "柳籃果凍",
+      "price": 17,
+      "text": "河邊的蘋果熬成金黃的凍，倒進鋪了麻布的小柳籃。倒扣出來，還留著一圈編紋。",
+      "art": "items/item-willow-jelly.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 19,
+        "mood": 17
+      }
+    },
+    {
+      "id": "reed-heron",
+      "name": "蘆葦白鷺",
+      "price": 70,
+      "text": "老船夫教孫女編白鷺。編到第二條腿時，窗外那隻把腳收起來了。",
+      "art": "items/item-reed-heron.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "river-stones",
+      "name": "河石過河棋",
+      "price": 175,
+      "text": "舊渡口的孩子拿黑白河石當棋子。棋盤上留了一條河，過河得靠自己搭橋。",
+      "art": "items/item-river-stones.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "sound-line",
+      "name": "探水繩",
+      "price": 15,
+      "text": "渡船上有條綁著鉛塊的長繩。沉到河底一量，船夫就能劃掉圖上那條太淺的水路。",
+      "art": "items/item-sound-line.webp",
+      "kind": "tool",
+      "use": "hint"
+    },
+    {
+      "id": "scout-rye",
+      "name": "斥候黑麥卷",
+      "price": 13,
+      "text": "哨站的麵包師把黑麥餅捲得又細又緊，正好能放進馬鞍邊的長袋。",
+      "art": "items/item-scout-rye.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 46,
+        "mood": 4
+      }
+    },
+    {
+      "id": "juniper-venison",
+      "name": "杜松鹿肉乾",
+      "price": 23,
+      "text": "東境的獵人把鹿肉切成長條，掛在火堆上。添一枝杜松，香氣就留在肉裡。",
+      "art": "items/item-juniper-venison.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 61,
+        "mood": 4
+      }
+    },
+    {
+      "id": "camp-cherries",
+      "name": "營火櫻桃",
+      "price": 19,
+      "text": "夜裡輪到站崗的人，總能在炭火旁找到一碗熱櫻桃。碗上扣著半個乾麵包。",
+      "art": "items/item-camp-cherries.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 18,
+        "mood": 19
+      }
+    },
+    {
+      "id": "fort-pennant",
+      "name": "雙燕小旗",
+      "price": 125,
+      "text": "哨兵替舊旗補了兩個洞。一隻燕子朝東飛，一隻已經掉頭回家。",
+      "art": "items/item-fort-pennant.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "road-relief",
+      "name": "木雕山河圖",
+      "price": 270,
+      "text": "路塔的木匠在厚木板上刻出山谷。雨天把水倒進山頂，就知道溪水會流去哪裡。",
+      "art": "items/item-road-relief.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "milestone-chip",
+      "name": "路碑陶片",
+      "price": 20,
+      "text": "東境哨站燒製路碑時，多燒了一片小陶板。沿著凹槽畫到盡頭，腳下就是長明城的石路。",
+      "art": "items/item-milestone-chip.webp",
+      "kind": "tool",
+      "use": "home"
+    },
+    {
+      "id": "kiln-chestnuts",
+      "name": "窯邊栗子",
+      "price": 10,
+      "text": "玻璃匠在栗子上劃一道口子，放在窯邊。栗子咧開嘴，學徒也到了歇手的時候。",
+      "art": "items/item-kiln-chestnuts.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 30,
+        "mood": 8
+      }
+    },
+    {
+      "id": "glass-grapes",
+      "name": "琥珀葡萄串",
+      "price": 25,
+      "text": "村裡的糖匠給葡萄裹上一層透亮的糖衣。幼龍看了好久，先去問玻璃匠能不能吃。",
+      "art": "items/item-glass-grapes.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 15,
+        "mood": 26
+      }
+    },
+    {
+      "id": "baker-pumpkin",
+      "name": "炭烤南瓜盅",
+      "price": 21,
+      "text": "南瓜挖去籽，填進奶香麥粒。等火熄了，揭開瓜蓋，白霧在冷窗上結成一片雲。",
+      "art": "items/item-baker-pumpkin.webp",
+      "kind": "food",
+      "effect": {
+        "hunger": 43,
+        "mood": 15
+      }
+    },
+    {
+      "id": "sun-catcher",
+      "name": "彩窗圓片",
+      "price": 150,
+      "text": "玻璃匠把剩下的碎片拼成一扇小窗。清晨一地紅花，傍晚滿牆藍海。",
+      "art": "items/item-sun-catcher.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "glass-fox",
+      "name": "玻璃眠狐",
+      "price": 240,
+      "text": "一隻赤狐抱著透明的尾巴睡著了。吹玻璃的師傅留了一粒氣泡，恰好落在鼻尖上。",
+      "art": "items/item-glass-fox.webp",
+      "kind": "decor"
+    },
+    {
+      "id": "kiln-cloth",
+      "name": "窯工冷敷巾",
+      "price": 12,
+      "text": "窯工把亞麻巾折成方塊，浸在井水裡。攤開來敷在額頭上，燙熱的臉頰就涼了下來。",
+      "art": "items/item-kiln-cloth.webp",
+      "kind": "tool",
+      "use": "heal"
+    }
+  ]
+}

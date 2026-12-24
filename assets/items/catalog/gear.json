@@ -1,0 +1,784 @@
+{
+  "items": [
+    {
+      "id": "breakwater-blade",
+      "name": "防波堤長劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": 190,
+      "text": "三燈港的鐵匠把護手打成兩道浪。劍一舉高，兩道浪就托起一顆藍玻璃珠。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.11
+      },
+      "art": "items/item-breakwater-blade.webp"
+    },
+    {
+      "id": "lobster-shield",
+      "name": "龍蝦盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": 138,
+      "text": "船匠拿造船剩下的木板拼了這面盾。小水手畫的紅龍蝦，兩隻大螯剛好護住盾邊。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.13
+      },
+      "art": "items/item-lobster-shield.webp"
+    },
+    {
+      "id": "tide-hourglass",
+      "name": "潮汐沙漏",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 112,
+      "text": "漲潮前，碼頭上的孩子輪流翻沙漏。沙子快漏完，第一艘船就到了。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.12
+      },
+      "art": "items/item-tide-hourglass.webp"
+    },
+    {
+      "id": "sail-cape",
+      "name": "風帆披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": 144,
+      "text": "一張舊帆裁了九件披風。幼龍挑了帆角那一件，上頭還有一枚穿繩的銅環。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.1
+      },
+      "art": "items/item-sail-cape.webp"
+    },
+    {
+      "id": "conch-bell",
+      "name": "海螺鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 44,
+      "text": "海民把小銅舌掛進空螺殼。幼龍趴著不動的時候，殼裡還聽得見浪。",
+      "perk": {
+        "kind": "pace",
+        "amount": 0.04
+      },
+      "art": "items/item-conch-bell.webp"
+    },
+    {
+      "id": "yard-sword",
+      "name": "校場練習劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": 48,
+      "text": "老騎士拿炭在木劍上畫了一條黑線。每天收操，他都看看誰握劍握過了線。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.05
+      },
+      "art": "items/item-yard-sword.webp"
+    },
+    {
+      "id": "quilt-shield",
+      "name": "厚布小盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": 60,
+      "text": "裡頭塞滿了碎羊毛。剛到校場的見習騎士最愛它，挨上一劍只有一聲悶響。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.08
+      },
+      "art": "items/item-quilt-shield.webp"
+    },
+    {
+      "id": "spur-pin",
+      "name": "靴刺別針",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 22,
+      "text": "長明城的馬夫把斷了的靴刺磨圓，別在衣領上。那枚小輪子還會轉。",
+      "perk": {
+        "kind": "pace",
+        "amount": 0.08
+      },
+      "art": "items/item-spur-pin.webp"
+    },
+    {
+      "id": "coal-cape",
+      "name": "炭匠短披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": 52,
+      "text": "燭匠街的炭爐旁掛著一件厚麻布披風。幼龍試穿了一回，抖出一陣黑雪。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.05
+      },
+      "art": "items/item-coal-cape.webp"
+    },
+    {
+      "id": "watch-bell",
+      "name": "換班鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 34,
+      "text": "首班衛兵交出這只方口鐵鈴時，接班的人總會多問一句，夜裡冷不冷？",
+      "perk": {
+        "kind": "time",
+        "amount": 0.03
+      },
+      "art": "items/item-watch-bell.webp"
+    },
+    {
+      "id": "furrow-blade",
+      "name": "犁尖劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": 92,
+      "text": "春耕結束，一把斷犁送到石磨鎮的鐵匠鋪。出爐時，劍脊上還有一條細長的田溝。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.07
+      },
+      "art": "items/item-furrow-blade.webp"
+    },
+    {
+      "id": "sieve-shield",
+      "name": "穀篩盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": 104,
+      "text": "磨坊的舊穀篩蒙上一層牛皮，邊上還留了兩隻耳朵。小布說是給盾聽腳步用的。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.11
+      },
+      "art": "items/item-sieve-shield.webp"
+    },
+    {
+      "id": "kestrel-pin",
+      "name": "隼羽胸針",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 36,
+      "text": "麥田上空有隻隼，能看見田鼠探出來的半截鼻子。收麥的人撿到牠一根帶斑的羽毛。",
+      "perk": {
+        "kind": "sight",
+        "amount": 0.08
+      },
+      "art": "items/item-kestrel-pin.webp"
+    },
+    {
+      "id": "picker-cape",
+      "name": "採莓斗篷",
+      "kind": "gear",
+      "slot": "cape",
+      "price": 164,
+      "text": "這件粗布斗篷有一排小口袋。採莓人每摘滿一袋就扣上木扣，免得下山時灑了一路。",
+      "perk": {
+        "kind": "berry",
+        "amount": 1
+      },
+      "art": "items/item-picker-cape.webp"
+    },
+    {
+      "id": "cart-bell",
+      "name": "車轅鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 34,
+      "text": "載麥子的車還遠在坡下，馬具上那兩片撞在一起的銅葉，就先把孩子們叫出門了。",
+      "perk": {
+        "kind": "pace",
+        "amount": 0.03
+      },
+      "art": "items/item-cart-bell.webp"
+    },
+    {
+      "id": "thorn-blade",
+      "name": "棘枝長劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": 140,
+      "text": "低語林的守林人走過刺叢，衣袖完好。原來劍柄上那圈鐵枝替他勾住了長刺。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.09
+      },
+      "art": "items/item-thorn-blade.webp"
+    },
+    {
+      "id": "boar-buckler",
+      "name": "獠牙小盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": 96,
+      "text": "盾沿嵌著一截彎彎的野豬牙。撥開擋路的樹枝時，另一隻手就能自在使劍。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.03
+      },
+      "art": "items/item-boar-buckler.webp"
+    },
+    {
+      "id": "owl-brooch",
+      "name": "夜梟胸針",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 74,
+      "text": "兩粒琥珀嵌在木頭刻的鳥臉上。守林人夜巡回來，總把牠的眼睛朝向窗外。",
+      "perk": {
+        "kind": "sight",
+        "amount": 0.14
+      },
+      "art": "items/item-owl-brooch.webp"
+    },
+    {
+      "id": "resin-cape",
+      "name": "松脂雨披",
+      "kind": "gear",
+      "slot": "cape",
+      "price": 126,
+      "text": "林裡的雨下了三天，松脂封住的接縫還是乾的。幼龍把鼻子埋在披風裡，聞見了夏天。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.09
+      },
+      "art": "items/item-resin-cape.webp"
+    },
+    {
+      "id": "acorn-bell",
+      "name": "橡實鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 50,
+      "text": "小橡實嵌在青銅殼裡。松鼠捧著它轉了半天，最後把它埋在一棵橡樹下。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.05
+      },
+      "art": "items/item-acorn-bell.webp"
+    },
+    {
+      "id": "anvil-blade",
+      "name": "砧角重劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": 252,
+      "text": "七井礦場最大的鐵砧缺了一角。打鐵師傅指指劍尾那塊方鐵，笑說他沒丟。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.13
+      },
+      "art": "items/item-anvil-blade.webp"
+    },
+    {
+      "id": "shaft-shield",
+      "name": "井架塔盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": 212,
+      "text": "礦坑入口換了新木架。木工照著老木架的樣子，在長盾背後也釘了兩道斜撐。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.17
+      },
+      "art": "items/item-shaft-shield.webp"
+    },
+    {
+      "id": "plumb-charm",
+      "name": "石匠鉛錘",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 38,
+      "text": "鉛錘在細繩下晃，一個學徒急著扶住它。師傅把手攤開，陪他等到錘尖自己停下來。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.06
+      },
+      "art": "items/item-plumb-charm.webp"
+    },
+    {
+      "id": "forge-cape",
+      "name": "爐邊皮披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": 190,
+      "text": "打鐵師傅剪下圍裙最厚的一角，給幼龍縫了個護領。打個噴嚏也燒不穿。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.12
+      },
+      "art": "items/item-forge-cape.webp"
+    },
+    {
+      "id": "cage-bell",
+      "name": "井口拉鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 28,
+      "text": "細鐵籠裡裝著一塊會響的石頭。井下的人拉動繩子，井口的人就停下手裡的絞盤。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.02
+      },
+      "art": "items/item-cage-bell.webp"
+    },
+    {
+      "id": "crook-blade",
+      "name": "牧杖劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": 68,
+      "text": "有隻小羊認得劍柄上那道牧杖彎鉤。換了主人，牠還是從牧場跟到山腳。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.06
+      },
+      "art": "items/item-crook-blade.webp"
+    },
+    {
+      "id": "wicker-shield",
+      "name": "柳條圓盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": 74,
+      "text": "柳條要泡過水才好彎。牧人一邊等羊吃飽，一邊把最後幾根編進盾面。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.09
+      },
+      "art": "items/item-wicker-shield.webp"
+    },
+    {
+      "id": "hare-clasp",
+      "name": "野兔扣",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 42,
+      "text": "牧場的孩子拿皮繩打了個活結，一拉就露出兩隻長耳朵。誰先綁好，誰先跑下坡。",
+      "perk": {
+        "kind": "pace",
+        "amount": 0.13
+      },
+      "art": "items/item-hare-clasp.webp"
+    },
+    {
+      "id": "down-cape",
+      "name": "雁絨斗篷",
+      "kind": "gear",
+      "slot": "cape",
+      "price": 68,
+      "text": "雲上牧場的水塘邊散著雁群換下的絨毛。裝進一格格布袋裡，披起來像一朵雲。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.06
+      },
+      "art": "items/item-down-cape.webp"
+    },
+    {
+      "id": "ram-bell",
+      "name": "羊角號鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 92,
+      "text": "老牧人把裂了的號角鋸短，裝上鈴舌。幼龍鼓起兩頰，還是想把它吹響。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.03
+      },
+      "art": "items/item-ram-bell.webp"
+    },
+    {
+      "id": "scribe-blade",
+      "name": "校書劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": 156,
+      "text": "書塔的守衛腰間掛著一把窄劍。遇上看不懂的長句，他就用鈍劍尖一字一字指著讀。",
+      "perk": {
+        "kind": "hint",
+        "amount": 1
+      },
+      "art": "items/item-scribe-blade.webp"
+    },
+    {
+      "id": "folio-shield",
+      "name": "書封盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": 120,
+      "text": "兩扇木書封在中間合起，留下粗皮做的書脊。盾背的小夾層裡還藏著一張乾葉。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.12
+      },
+      "art": "items/item-folio-shield.webp"
+    },
+    {
+      "id": "wax-seal",
+      "name": "蜂蠟印戒",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 94,
+      "text": "書塔的信寫完，得等蠟稍涼才能蓋印。太早按下去，戒面上的蜂翅就糊成一團。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.11
+      },
+      "art": "items/item-wax-seal.webp"
+    },
+    {
+      "id": "ribbon-cape",
+      "name": "書帶披肩",
+      "kind": "gear",
+      "slot": "cape",
+      "price": 88,
+      "text": "捆書的布帶磨破了，抄寫士挑出結實的幾段，交錯織成一件小披肩。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.07
+      },
+      "art": "items/item-ribbon-cape.webp"
+    },
+    {
+      "id": "page-bell",
+      "name": "翻頁鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 72,
+      "text": "掌書官在小鈴裡墊了薄皮。只有靠得很近，才聽得見那聲像翻過一頁書的輕響。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.07
+      },
+      "art": "items/item-page-bell.webp"
+    },
+    {
+      "id": "kiln-sword",
+      "name": "窯火長劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": 164,
+      "text": "窯火將熄，玻璃匠挑起最後一絲金黃的玻璃，在劍尾繞出一朵小火苗。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.1
+      },
+      "art": "items/item-kiln-sword.webp"
+    },
+    {
+      "id": "mirror-shield",
+      "name": "銀鏡盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": 154,
+      "text": "玻璃匠村有面盾，裡頭鑲著六片小圓鏡。幼龍第一次靠過去，朝六隻龍打了招呼。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.14
+      },
+      "art": "items/item-mirror-shield.webp"
+    },
+    {
+      "id": "lens-loop",
+      "name": "單片水晶鏡",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 96,
+      "text": "磨鏡師傅讓學徒隔著鏡片數自己的指紋。連最細的岔路都看清了，才准他裝上銀框。",
+      "perk": {
+        "kind": "sight",
+        "amount": 0.17
+      },
+      "art": "items/item-lens-loop.webp"
+    },
+    {
+      "id": "bead-cape",
+      "name": "玻璃珠披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": 166,
+      "text": "下襬墜了一圈小玻璃珠。幼龍一展翅，地上就滾過一串五顏六色的光點。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.11
+      },
+      "art": "items/item-bead-cape.webp"
+    },
+    {
+      "id": "bubble-bell",
+      "name": "泡影鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 60,
+      "text": "吹玻璃的師傅留了一對大小不同的空心球。兩顆輕輕一碰，一聲高，一聲低。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.06
+      },
+      "art": "items/item-bubble-bell.webp"
+    },
+    {
+      "id": "forked-guard",
+      "name": "雷痕長劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": 360,
+      "text": "雷痕崖上的石頭裂成三道岔。鐵匠把裂紋拓回去，打出一副三叉形的護手。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.16
+      },
+      "art": "items/item-forked-guard.webp"
+    },
+    {
+      "id": "kite-shield",
+      "name": "鷹翼尖盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": 192,
+      "text": "山鷹迎著強風收起翅膀，哨兵也把盾的兩邊往後收。走過崖邊，手臂就沒那麼痠了。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.16
+      },
+      "art": "items/item-kite-shield.webp"
+    },
+    {
+      "id": "storm-vane",
+      "name": "風向標墜子",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 112,
+      "text": "風切高原的信使帶著一支會轉的小銅箭。箭頭一偏，他先抬頭看山口的雲。",
+      "perk": {
+        "kind": "sight",
+        "amount": 0.19
+      },
+      "art": "items/item-storm-vane.webp"
+    },
+    {
+      "id": "gust-cape",
+      "name": "裂尾披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": 306,
+      "text": "高原裁縫故意讓披風後襬分成兩片。疾風從中間穿過，幼龍再也不怕被兜頭蓋住。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.16
+      },
+      "art": "items/item-gust-cape.webp"
+    },
+    {
+      "id": "swallow-bell",
+      "name": "燕尾鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 54,
+      "text": "兩片燕尾似的薄銅朝後拖著。走得慢時沒聲音，跑起來倒像有一群燕子跟在後頭。",
+      "perk": {
+        "kind": "pace",
+        "amount": 0.05
+      },
+      "art": "items/item-swallow-bell.webp"
+    },
+    {
+      "id": "signpost-sword",
+      "name": "岔路劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": 220,
+      "text": "岔路旅店的招牌上畫著一把劍，護手兩端各指一條路。鐵匠住過一晚，隔年帶來了真傢伙。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.12
+      },
+      "art": "items/item-signpost-sword.webp"
+    },
+    {
+      "id": "kettle-shield",
+      "name": "鍋蓋盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": 172,
+      "text": "旅店那口大鍋早就裂了，圓鼓鼓的鍋蓋卻還在。盾背的把手上有股淡淡的洋蔥味。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.15
+      },
+      "art": "items/item-kettle-shield.webp"
+    },
+    {
+      "id": "mile-charm",
+      "name": "旅人鞋扣",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 30,
+      "text": "一位鞋匠用碎皮做了隻拇指大的靴子。趕路的人把它別在斗篷上，鞋底朝著要去的地方。",
+      "perk": {
+        "kind": "pace",
+        "amount": 0.1
+      },
+      "art": "items/item-mile-charm.webp"
+    },
+    {
+      "id": "hearth-cape",
+      "name": "爐火披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": 216,
+      "text": "老闆娘把壁爐旁一塊舊掛毯改成披風。攤開來看，織在上頭的狐狸還守著一簇火苗。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.13
+      },
+      "art": "items/item-hearth-cape.webp"
+    },
+    {
+      "id": "supper-bell",
+      "name": "晚餐鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 42,
+      "text": "旅店的晚餐鈴像一口倒扣的湯鍋。第一聲催人洗手，第二聲叫人趁熱吃。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.04
+      },
+      "art": "items/item-supper-bell.webp"
+    },
+    {
+      "id": "reed-sword",
+      "name": "蘆葉劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": 284,
+      "text": "舊河原的蘆葉窄，葉脈直。打劍的人挑了最長的一片，沿著葉脈磨出一道淺槽。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.14
+      },
+      "art": "items/item-reed-sword.webp"
+    },
+    {
+      "id": "ferry-shield",
+      "name": "渡筏盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": 234,
+      "text": "渡船人用粗繩把四塊浮木綁緊。學徒試盾那天掉進水裡，先浮上來的就是這面盾。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.18
+      },
+      "art": "items/item-ferry-shield.webp"
+    },
+    {
+      "id": "reed-float",
+      "name": "蘆管浮子",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 58,
+      "text": "一截蘆管，一根紅羽。老船夫看它從橋這頭漂到那頭要多久，就知道今天的水有多急。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.08
+      },
+      "art": "items/item-reed-float.webp"
+    },
+    {
+      "id": "heron-cape",
+      "name": "白鷺羽披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": 244,
+      "text": "淺灘上撿來的長羽，一排壓住一排。雨水順著羽尖滴下來，像屋簷下的一道水簾。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.14
+      },
+      "art": "items/item-heron-cape.webp"
+    },
+    {
+      "id": "pebble-bell",
+      "name": "河石鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 24,
+      "text": "扁石中央有個天然的小孔。用一根麻線穿起來，走一步，石頭就輕敲一下腰間的銅片。",
+      "perk": {
+        "kind": "pace",
+        "amount": 0.02
+      },
+      "art": "items/item-pebble-bell.webp"
+    },
+    {
+      "id": "beacon-sword",
+      "name": "引航長劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": 400,
+      "text": "遠燈島的守夜人在劍身磨出兩個亮面。晴天站上高處，往海面一晃，漁船就看得見。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.17
+      },
+      "art": "items/item-beacon-sword.webp"
+    },
+    {
+      "id": "harbor-wall",
+      "name": "燈塔重盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": 256,
+      "text": "潮塔外牆的石塊一層壓著一層。島上的鐵匠照這個排法，把小鐵片一排排扣上盾面。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.19
+      },
+      "art": "items/item-harbor-wall.webp"
+    },
+    {
+      "id": "gull-ring",
+      "name": "海鷗指環",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 48,
+      "text": "指環上的海鷗張著雙翼。船上一看見這樣的翅影，水手就爬上桅杆去找陸地。",
+      "perk": {
+        "kind": "sight",
+        "amount": 0.1
+      },
+      "art": "items/item-gull-ring.webp"
+    },
+    {
+      "id": "nightwatch-cape",
+      "name": "守夜長披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": 340,
+      "text": "島上的夜風會從領口鑽進去。燈塔的守夜人把兩層厚呢交疊起來，用一根長銅針別住。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.17
+      },
+      "art": "items/item-nightwatch-cape.webp"
+    },
+    {
+      "id": "fog-buoy-bell",
+      "name": "浮標鐘",
+      "kind": "gear",
+      "slot": "bell",
+      "price": 88,
+      "text": "浮木托著一口小鐘。霧裡看不見礁石，船上的人就靠著一聲又一聲的鐘響慢慢划。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.08
+      },
+      "art": "items/item-fog-buoy-bell.webp"
+    }
+  ]
+}
