@@ -25,19 +25,19 @@
 
 ## 總覽
 
-已完成的八隻：`stone-ox`、`parchment-wyvern`、`straw-guard`、`gate-gargoyle`、`grain-measure`、`loose-page`，以及雁歸驛沿用的 `paper-kite`、`gate-lion`。
+已完成的十四隻：`chest-mimic`、`old-treant`、`ink-wraith`、`fog-bell`、`prow-siren`、`hollow-armor`、`stone-ox`、`parchment-wyvern`、`straw-guard`、`gate-gargoyle`、`grain-measure`、`loose-page`，以及雁歸驛沿用的 `paper-kite`、`gate-lion`。
 
 | 批次 | 地點 | 要畫的 | 張數 |
 |---|---|---|---|
-| **1** | 石磨鎮、無聲穀窖 | `chest-mimic`、`old-treant`、`ink-wraith` | 9 |
-| **2** | 三燈港、雷痕崖 | `fog-bell`、`prow-siren`、`hollow-armor`、`net-crab`、`half-thunderbird`、`cairn-hound` | 18 |
+| ~~1~~ | 石磨鎮、無聲穀窖 | ✅ 已收下 | 0 |
+| **2** | 三燈港、雷痕崖 | `net-crab`、`half-thunderbird`、`cairn-hound`（另三隻 ✅） | 9 |
 | **3** | 岔路旅店、封印書庫、雁歸驛 | `lost-courier-horse`、`tankard-imp`、`bookworm`、`chained-tome`、`stele-turtle`、`ink-carp`、`lost-goose` | 21 |
 | **4** | 風鈴哨塔、東境哨站、回頭礁、東橋遺址 | `windless-griffin`、`torn-banner`、`bridge-colossus`、`barnacle-knight` | 12 |
 | **5** | 四年級四章 | `beam-giant`、`lamp-moth`、`scraped-sheep`、`river-serpent` | 12 |
 | **6** | 六年級四章（五塔） | `scale-sentinel`、`star-hound`、`quill-harpy`、`tide-choir`、`last-footprint` | 15 |
 | **7** | 國一四章 | `door-keeper`、`nameless-crowd`（場景） | 4 |
 
-合計 91 張。
+還要畫 24 種、73 張。
 
 ## 批次 1、2 的前六隻
 

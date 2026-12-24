@@ -9,8 +9,8 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | 包 | 內容 | 可以改的檔案 | 優先 |
 |---|---|---|---|
 | ~~C1 戰鬥主角動作~~ | ✅ 已收下並接進遊戲：希爾薇 4 動作、幼龍 3、少年龍 3 | — | 完成 |
-| **C2 失名者（長期）** | **全劇 30 種、91 張，三個姿勢、招式與數值見 [`monster-list.md`](monster-list.md)**。批次 1、2 共 9 隻先畫；前六隻的姿勢也列在下方 | `assets/foes/**`、`foes.json`、`bestiary.md` | 1 |
-| **C3 小地圖立牌** | 四張樣圖 ✅ 風格與比例都合格，**可以照這個畫法量產**，見下表 | `assets/map/**` | 1 |
+| **C2 失名者（長期）** | 第一批六隻 ✅ 已收下。**還有 24 種、73 張，見 [`monster-list.md`](monster-list.md)**，先畫 `net-crab`、`half-thunderbird`、`cairn-hound` | `assets/foes/**`、`foes.json`、`bestiary.md` | 1 |
+| ~~C3 小地圖立牌~~ | ✅ 整套已收下，Claude 正在接進遊戲。三燈港與雷痕崖的鎮民等 C10 定案後再補 | `assets/map/**` | 1 |
 | **C4 戰鬥手感與平衡** | 演出、換裝、耐久調整 ✅ 已收下。接著讓十二隻對手各有一種不同的行為（見 `docs/bestiary.md` 的個性），並依試玩回饋調數值 | `src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/world/BattleScene.ts`、`tests/duel.smoke.ts` | 2 |
 | ~~C5 裝備與用品圖~~ | ✅ 12 件已收下並接進遊戲。只剩重畫 2 件，見 C5 小節 | `assets/items/**` | 3 |
 | **C10 人物設定圖** | **27 人可以開畫，見 [`npc-list.md`](npc-list.md)**。立繪、立牌與插圖都以它為準，先交 `bart`、`glenn` | `assets/ref/npc-*.webp` | 1 |
