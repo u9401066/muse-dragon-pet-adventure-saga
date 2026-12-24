@@ -343,3 +343,7 @@
 | `portraits/ruben-neutral.webp` | 魯本（平常） | 903×1024 WebP，透明背景 | 182098 | `f86162545256fd6cbdee3f3188be8fd281d1d32403cc20cba2336984f5faa31f` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，寬鼻、花白大鬍子，破手套捧著砌牆石 |
 | `portraits/nisha-neutral.webp` | 妮莎（平常） | 743×1024 WebP，透明背景 | 150900 | `4f1016567fc4151a7a6cb34b8f741be5c7ed7c31c9f0b63e2f99e5a039827eb4` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，紅毛線綁辮、袖口沾羊毛，雙手捧著一團紅毛線 |
 | `portraits/ike-neutral.webp` | 艾克（平常） | 847×1024 WebP，透明背景 | 150788 | `57eaa6aca80ea50c94f6142889d6f6eb69d59709de0c546006f71c2a8c063d55` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，寬鼻、褐外套，壓低帽子，手持半張舊紙條 |
+| `maps/stamps/castle.webp` | 長明城圖章 | 1520×1320 WebP，透明背景 | 119292 | `41bdfd400088433e37acf8b6b8c4a0439a264713019925ed92340a74bc1caef1` | ImageGen、ImageMagick，中古手繪地圖，山丘上的五座紅頂塔，中央長明塔最高，塔頂燃著金色火光，褐墨淡彩、底部中央定位 |
+| `maps/stamps/millstone.webp` | 石磨鎮圖章 | 640×480 WebP，透明背景 | 47806 | `9a38c72088df2b5fde2d7e33ac93f39afa3ec5fb95a34ba5db4c048f53200bc3` | ImageGen、ImageMagick，中古手繪地圖，水車磨坊與紅瓦圓頂糧倉，褐墨淡彩、底部中央定位 |
+| `maps/stamps/mountain-1.webp` | 銀脊山脈高峰圖章 | 880×1040 WebP，透明背景 | 94590 | `39b98a67235fd2176eb83bc8ef8906ddf2ba5f2851074ae502e306b6f0ba8ef7` | ImageGen、ImageMagick，中古手繪地圖，主脊尖峭，背風面積雪，右坡以排線畫出暗面，褐墨淡彩、底部中央定位 |
+| `maps/stamps/oak-1.webp` | 闊葉樹叢圖章 | 240×272 WebP，透明背景 | 8796 | `2bd822d324e80eb5d503dcc2bfdf79245f45756e1272d97f68e5ccd7c4468f00` | ImageGen、ImageMagick，中古手繪地圖，闊葉樹冠連成一叢，右側排線、樹幹底部收線，褐墨淡彩、底部中央定位 |
