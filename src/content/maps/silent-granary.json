@@ -548,6 +548,7 @@
             "架上擺著一疊洗乾淨的湯碗。最底下那只缺了口，邊緣磨得很圓，像有人每天用拇指摸過。"
           ]
         },
+        {"id": "chest-sword", "kind": "chest", "sprite": "chest", "name": "貼著封條的長箱", "at": [7, 6], "talk": ["封條上寫著：「欠帳未清，不得開啟。」日期是十九年前。"], "loot": {"items": ["debt-sword"]}},
         {
           "id": "cellar-candle",
           "kind": "clue",

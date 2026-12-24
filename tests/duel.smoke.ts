@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
 import { answer, canUse, cast, draw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
-import { ACTOR_ART, FOES, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
+import { ACTOR_ART, HEIGHT, FOES, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS } from '../src/engine/gear.ts';
 import { FOE_ART } from '../src/ui/world/figures.ts';
 
@@ -82,13 +82,21 @@ test('smoke：每個地點、每個年級的測繪題都有四個不同選項與
   }
 });
 
+test('希爾薇與龍的待機圖、特效和替代圖共用身高基準', () => {
+  expect(HEIGHT).toEqual({ sylvie: 1.60, dragon: 0.70, juvenile: 1.50 });
+  for (const id of ['sylvie', 'dragon', 'juvenile'] as const) {
+    const pixels = { sylvie: 850, dragon: 700, juvenile: 840 };
+    expect(pixels[id] / ACTOR_ART[id]!.perMeter).toBeCloseTo(HEIGHT[id]);
+  }
+});
+
 test('smoke：每件裝備都有對應的姿勢，對手有蓄力和復名圖', () => {
   const appearance = outfitFromPerks({ ...NO_PERKS, slash: .08, breath: .08, stars: 1 });
   expect(appearance).toEqual({ weapon: 'mill-blade', cape: 'wool-cape' });
   expect(wornItems({ shield: 'unknown', bell: 'wheat-knot' })).toEqual([]);
   expect(wornItems({ ...appearance, bell: 'ship-bell' })).toHaveLength(3);
   const gear = itemFileSchema.parse(json('src/content/gear.json')).items;
-  expect(wardrobe.map((item) => item.id)).toEqual(gear.map((item) => item.id));
+  expect(wardrobe.map((item) => item.id)).toEqual(gear.filter((item) => item.art).map((item) => item.id));
   for (const [actor, { poses }] of Object.entries(ACTOR_ART)) {
     for (const pose of Object.keys(poses)) {
       for (const item of wardrobe) {

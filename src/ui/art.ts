@@ -1,23 +1,24 @@
-/** 正式美術（docs/art-tasks.md 交件）。沒有登記的人物與對手，自動改用墨線小人 */
-import dragonExcited from '../../assets/portraits/dragon-excited.webp';
-import dragonHungry from '../../assets/portraits/dragon-hungry.webp';
-import dragonNeutral from '../../assets/portraits/dragon-neutral.webp';
-import dragonSad from '../../assets/portraits/dragon-sad.webp';
-import sylvieDetermined from '../../assets/portraits/sylvie-determined.webp';
-import sylvieGentle from '../../assets/portraits/sylvie-gentle.webp';
-import sylvieNeutral from '../../assets/portraits/sylvie-neutral.webp';
-import sylvieSad from '../../assets/portraits/sylvie-sad.webp';
-import sylvieSurprised from '../../assets/portraits/sylvie-surprised.webp';
-import thomasMoved from '../../assets/portraits/thomas-moved.webp';
-import thomasNeutral from '../../assets/portraits/thomas-neutral.webp';
+/** 對話立繪與小說頁插圖。圖放進資料夾後執行 bun run content 就會登記；沒有圖的人物自動改用墨線小人 */
+import { PORTRAIT, SCENE } from './art-list.ts';
 
-const PORTRAITS: Record<string, { neutral: string } & Record<string, string>> = {
-  sylvie: { neutral: sylvieNeutral, gentle: sylvieGentle, smile: sylvieGentle, determined: sylvieDetermined, surprised: sylvieSurprised, sad: sylvieSad },
-  dragon: { neutral: dragonNeutral, excited: dragonExcited, smile: dragonExcited, sad: dragonSad, hungry: dragonHungry },
-  thomas: { neutral: thomasNeutral, gentle: thomasMoved, sad: thomasMoved },
+/** 劇本用通用小人登場的人物（cast），在這裡對到他自己的立繪代號。清單見 docs/portrait-list.md */
+export const PEOPLE: Readonly<Record<string, string>> = {
+  瑪莎: 'martha', 漢克: 'hank', 安諾: 'anno', 蒂莉: 'tilly', 歐文: 'shipwright',
+  葛妲: 'shepherd', 席恩: 'cian', 魯本: 'ruben', 妮莎: 'nisha',
+  托本: 'torben', 艾妲: 'ada', 杜根: 'dugan',
 };
-export const portraitOf = (who: string, expr = 'neutral'): string | undefined => PORTRAITS[who]?.[expr] ?? PORTRAITS[who]?.neutral;
+/** 沒有這個表情時，依序改用相近的 */
+const NEAR: Readonly<Record<string, readonly string[]>> = {
+  smile: ['gentle', 'excited', 'moved'], gentle: ['smile', 'moved'], excited: ['smile', 'gentle'],
+  sad: ['weary', 'moved'], surprised: ['moved'], determined: [], hungry: [], weary: ['sad'], exposed: ['weary', 'sad'],
+};
+/** code 為立繪代號 */
+export const portraitOf = (code: string, expr = 'neutral'): string | undefined => {
+  for (const e of [expr, ...(NEAR[expr] ?? []), 'neutral']) { const art = PORTRAIT[`${code}-${e}`]; if (art) return art; }
+  return undefined;
+};
+/** 劇本裡的說話者 → 立繪代號。用通用小人登場的人一定要查名字，免得兩個人共用一張臉 */
+export const faceOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => { const name = cast?.[speaker]; return name ? PEOPLE[name] ?? '' : speaker; };
 
-/** 小說頁插圖，鍵為「章節編號/節點」。沒有登記就只顯示文字（檔名規格見 docs/art-tasks.md） */
-const TALES: Record<string, string> = {};
-export const taleArt = (chapter: string, node: string): string | undefined => TALES[`${chapter}/${node}`];
+/** 小說頁插圖：assets/scenes/<章節編號>--<節點>.webp。沒有圖就只顯示文字 */
+export const taleArt = (chapter: string, node: string): string | undefined => SCENE[`${chapter}--${node}`];

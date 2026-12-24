@@ -2,7 +2,7 @@
 import { voiceLines } from '../scripts/list-voice.ts';
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { gradeSchema, haggleFileSchema, itemFileSchema, publishedQuestions, questionFileSchema, shopFileSchema, storyChapterSchema } from '../src/content/schema.ts';
+import { gradeSchema, haggleFileSchema, itemFileSchema, publishedQuestions, questionFileSchema, setFileSchema, shopFileSchema, storyChapterSchema } from '../src/content/schema.ts';
 
 describe('smoke：題庫載入', () => {
   test('三年級數學題庫通過 schema 且有 published 題', () => {
@@ -73,8 +73,23 @@ describe('smoke：題庫整體', () => {
 
 describe('smoke：商品', () => {
   const load = (f: string): unknown => JSON.parse(readFileSync(`src/content/${f}.json`, 'utf-8'));
+  const goods = () => readdirSync('src/content/goods').filter((f) => f.endsWith('.json')).flatMap((f) => itemFileSchema.parse(load(`goods/${f.slice(0, -5)}`)).items.map((i) => ({ ...i, file: f.slice(0, -5) })));
+  test('依總表製作的物品，部位、能力、定價與套裝都和 docs/item-plan.tsv 相同', () => {
+    const [, ...lines] = readFileSync('docs/item-plan.tsv', 'utf-8').trimEnd().split('\n'), plan = new Map(lines.map((l) => { const c = l.split('\t'); return [c[0]!, c] as const; }));
+    expect(plan.size).toBe(lines.length);
+    const made = goods(), sets = setFileSchema.parse(load('sets')).sets.map((s) => s.id);
+    expect(new Set(made.map((i) => i.plan)).size).toBe(made.length);
+    for (const i of made) {
+      const [no, , , kind, slot, from, perk, amount, price, set] = plan.get(i.plan ?? '') ?? [];
+      expect([i.id, no?.slice(0, 4)]).toEqual([i.id, i.file]);
+      expect([i.id, i.kind, i.price]).toEqual([i.id, kind as typeof i.kind, price ? Number(price) : null]);
+      if (i.kind !== 'gear') continue;
+      expect([i.id, i.slot, i.perk.kind, i.perk.amount, i.set ?? '', !!i.curse]).toEqual([i.id, slot as typeof i.slot, perk as typeof i.perk.kind, Number(amount), set ?? '', from === '詛咒']);
+      if (i.set) expect(sets).toContain(i.set);
+    }
+  });
   test('格式正確；登記的圖都在；商店、箱子、結局提到的物品都存在', () => {
-    const items = [...itemFileSchema.parse(load('items')).items, ...itemFileSchema.parse(load('gear')).items], ids = items.map((i) => i.id);
+    const items = [...itemFileSchema.parse(load('items')).items, ...itemFileSchema.parse(load('gear')).items, ...goods()], ids = items.map((i) => i.id);
     expect(new Set(ids).size).toBe(ids.length);
     const price = new Map(items.map((i) => [i.id, i.price]));
     for (const s of shopFileSchema.parse(load('shops')).shops) for (const id of s.stock) expect([id, typeof price.get(id)]).toEqual([id, 'number']);

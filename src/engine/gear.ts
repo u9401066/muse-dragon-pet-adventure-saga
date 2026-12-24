@@ -1,17 +1,33 @@
 /** 裝備能力：把身上的裝備加總成一組數值（純函式，docs/items.md） */
-import type { Gear, Item, Perk } from '../content/schema.ts';
+import type { Curse, Gear, GearSet, Item, Perk } from '../content/schema.ts';
 import { SLOTS, type SaveData } from '../save/types.ts';
 
 export type Perks = Record<Perk['kind'], number>;
 export const NO_PERKS: Perks = { slash: 0, breath: 0, guard: 0, time: 0, pace: 0, sight: 0, stars: 0, hint: 0, berry: 0 };
 
-export function perksOf(equipment: SaveData['equipment'], item: (id: string) => Item | undefined): Perks {
-  const sum = { ...NO_PERKS };
+/** 全身加總的上限（docs/item-plan.md） */
+export const CAP: Perks = { slash: 0.4, breath: 0.4, guard: 0.35, time: 0.4, pace: 0.35, sight: 0.5, stars: 2, hint: 2, berry: 2 };
+
+export function perksOf(equipment: SaveData['equipment'], item: (id: string) => Item | undefined, lifted: readonly string[] = [], sets: readonly GearSet[] = []): Perks {
+  const sum = { ...NO_PERKS }, worn = new Map<string, number>();
   for (const slot of SLOTS) {
     const g = equipment[slot] ? item(equipment[slot]) : undefined;
-    if (g?.kind === 'gear') sum[g.perk.kind] += g.perk.amount;
+    if (g?.kind !== 'gear') continue;
+    sum[g.perk.kind] += g.perk.amount;
+    if (g.set) worn.set(g.set, (worn.get(g.set) ?? 0) + 1);
+    if (cursed(g, lifted)) sum[g.curse!.side.kind] -= g.curse!.side.amount;
   }
+  for (const s of sets) for (const b of s.bonus) if ((worn.get(s.id) ?? 0) >= b.pieces) sum[b.perk.kind] += b.perk.amount;
+  // 裝備再齊全也不能取代答題
+  for (const k of Object.keys(CAP) as (keyof Perks)[]) sum[k] = Math.min(CAP[k], sum[k]);
   return sum;
+}
+
+/** 還沒解開的詛咒 */
+export const cursed = (i: Item | undefined, lifted: readonly string[]): boolean => i?.kind === 'gear' && !!i.curse && !lifted.includes(i.id);
+export function sideText({ kind, amount }: Curse['side']): string {
+  const n = pct(amount);
+  return { slash: `劍技傷害 -${n}`, breath: `龍息傷害 -${n}`, guard: `受到的傷害 +${n}`, time: `作答時間 -${n}`, pace: `走路速度 -${n}` }[kind];
 }
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
@@ -27,4 +43,12 @@ export function perkText({ perk: { kind, amount } }: Pick<Gear, 'perk'>): string
     case 'hint': return `每場可劃掉 ${amount} 個錯誤選項`;
     case 'berry': return `贏得星莓時多 ${amount} 顆`;
   }
+}
+
+/** 身上穿到的套裝：件數，以及已經生效的能力 */
+export function setsWorn(equipment: SaveData['equipment'], item: (id: string) => Item | undefined, sets: readonly GearSet[]): { name: string; count: number; text: string }[] {
+  return sets.flatMap((s) => {
+    const count = Object.values(equipment).filter((id) => { const g = id ? item(id) : undefined; return g?.kind === 'gear' && g.set === s.id; }).length;
+    return count > 0 ? [{ name: s.name, count, text: s.bonus.filter((b) => count >= b.pieces).map((b) => perkText(b)).join('、') }] : [];
+  });
 }
