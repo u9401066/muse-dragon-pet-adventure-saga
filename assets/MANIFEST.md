@@ -402,3 +402,33 @@
 | `maps/stamps/glass-lake.webp` | C12 中古王國地標 | 640x416 WebP | 55518 | `770178f48be4b024e9ebf0b2913ba75e71d1f4e50f9b39b5d43134d3f1a3f485` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
 | `maps/stamps/knights.webp` | C12 中古王國地標 | 640x416 WebP | 48514 | `a4c3d0e8ee221620294357f404e3daae1b3793c94bddada0724f6b77dcd9c5a2` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
 | `maps/stamps/lantern-street.webp` | C12 中古王國地標 | 640x416 WebP | 56788 | `666daaf46e5fde1d516dc2384d1f665a53626fd416afaed146b9f88118a9b14f` | ImageGen，依城堡與石磨鎮的淡彩墨線，正面地標、木樑瓦頂與石材，地面錨點置中，透明無字 |
+| `icons/pin-main.webp` | 主線目標 | 128×128 WebP，透明背景 | 7338 | `95cf8bc92d3b422cfd5fa928a58a9029216d4af9b86aa91f1430b5626ffe921b` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，紅色火漆印，中間一支羽毛筆 |
+| `icons/pin-quest.webp` | 可以接的支線 | 128×128 WebP，透明背景 | 6948 | `85b75b0dd636bc252abb3d679831dc539d3ea3f422775219a32a2d7396fbfbba` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，摺角的藍灰信紙 |
+| `icons/pin-hard.webp` | 太難的失名者 | 128×128 WebP，透明背景 | 7040 | `013b45b33be9cc66d2fced2d9b5a4a732bddbe0fb14301ecad8a00a25b82c7b7` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，交叉的斷劍 |
+| `icons/pin-foe.webp` | 能喚名的失名者 | 128×128 WebP，透明背景 | 5576 | `2bf4d7b03e17bc4eff52be9dee050d68858f2d9b7c54ac0727495d1c64f824d8` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，缺了一角的名牌 |
+| `icons/pin-friend.webp` | 已復名的夥伴 | 128×128 WebP，透明背景 | 6038 | `536aa47f0d6e652cb5eccce00c6a554212745d9975110e18bea3be8a724a5cd7` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，完整的名牌，繫一條緞帶 |
+| `icons/pin-read.webp` | 可以讀的文字 | 128×128 WebP，透明背景 | 7256 | `92ead7e9776b82f2a52b8f7be9bc2ff51b3039765a26c66f1af8432755f21e84` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，攤開的小卷軸 |
+| `icons/pin-listen.webp` | 英文聽寫 | 128×128 WebP，透明背景 | 5070 | `11db7006c170693419501ef33407097582dc3dd57636095b539200de3a458756` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，一只手搖鈴 |
+| `icons/place-new.webp` | 還沒去過的地方 | 128×128 WebP，透明背景 | 5466 | `a703edd81fc2875e05976343cf685dc8e96fc3f2205e633e98f85f37ee048969` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，空心墨圈 |
+| `icons/place-been.webp` | 去過的地方 | 128×128 WebP，透明背景 | 8084 | `5d191aa349c28d464c022592bcc69c24af65809cc41c140f78a886020d01b7d7` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，蓋了印的墨圈 |
+| `icons/place-lit.webp` | 已經恢復的地方 | 128×128 WebP，透明背景 | 6240 | `ceda99e855012ae2b845a2b221bd4701a0859d676fadc0dac6a6f01e51758d84` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，點亮的提燈 |
+| `icons/place-tower.webp` | 五座塔 | 128×128 WebP，透明背景 | 5688 | `9807c80c837d54f3a21194ab79d2655cf8e74025dd0a85648000d55ab68d7246` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，塔頂一點火 |
+| `icons/place-inn.webp` | 可以休息 | 128×128 WebP，透明背景 | 7082 | `c0b00c2f1bb803b5a5b77bda8dfe460577beaa4d994712e46b8b1e22f7ddb122` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，冒煙的湯碗 |
+| `icons/place-shop.webp` | 商店 | 128×128 WebP，透明背景 | 9172 | `2f1ca8dab586363ea789221ec857a6d209f0f7ec9da5d9e00397bc3cc5477d8b` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，天平與錢袋 |
+| `icons/place-smith.webp` | 鐵匠 | 128×128 WebP，透明背景 | 6500 | `974fa441affa01b4c010b4c5c66d69811042a5c4fb22598e49abf4018ef4c8d0` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，鐵砧與錘 |
+| `icons/place-ship.webp` | 可以搭船 | 128×128 WebP，透明背景 | 6836 | `d83062e6c756a67900e63ef8149c731e0db4652434136b031285f0d4e20b2046` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，船錨 |
+| `icons/place-door.webp` | 進屋 | 128×128 WebP，透明背景 | 7148 | `1f822c1244119c5ed3b0e1325e4909331a9b27d1f703ec64f85a1848f209fdfa` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，半開的木門 |
+| `icons/exit-map.webp` | 回大地圖 | 128×128 WebP，透明背景 | 6300 | `36f331c992b6a0c981f28fe05168540ad96cf65c79b9ffa77217f0b92157b2c8` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，捲起的地圖 |
+| `icons/you-are-here.webp` | 自己的位置 | 128×128 WebP，透明背景 | 7728 | `34968d6f14c29d88ae7e192b24f8b72eb56b1a95759a2e539b73c40e4ae10b9c` | ImageGen、ImageMagick，中古手繪地圖圖示，褐墨淡彩，羽毛筆尖插在圖上 |
+| `maps/life/boat-side.webp` | 小船側面 | 384×384 WebP，透明背景 | 22794 | `8467c5147f89ce562a700b53676ae9b2c0d588976085ebf99d24ec0571792e19` | ImageGen、ImageMagick，中古手繪地圖，藍邊木造空船，船首向右 |
+| `maps/life/boat-front.webp` | 小船正面 | 384×384 WebP，透明背景 | 32306 | `6d08d1dd04824f81f8eb17b227f37d99568f15ab2158ba2ce3f027aafa4905cf` | ImageGen、ImageMagick，中古手繪地圖，藍邊木造空船，尖船首朝向玩家 |
+| `maps/life/boat-back.webp` | 小船背面 | 384×384 WebP，透明背景 | 36518 | `e486939e064a9562c9b716984a28c55b3305ac830237f0edce061c5c02ee566b` | ImageGen、ImageMagick，中古手繪地圖，藍邊木造空船，方船尾朝向玩家 |
+| `maps/life/cart.webp` | 運糧車 | 256×192 WebP，透明背景 | 18450 | `fd6e5338c8917b9273dcffdd0deb6b9ed3cc65e9d93dc136cb961907061b37a3` | ImageGen、ImageMagick，中古手繪地圖，木輪車上載著三袋穀物，車轅向右 |
+| `maps/life/flock.webp` | 高原羊群 | 256×160 WebP，透明背景 | 16122 | `f8c59a48461d1776127e5fbb73e494651b63eb8717c855296b3d9d6efe055307` | ImageGen、ImageMagick，中古手繪地圖，四頭羊聚在一處，一頭抬頭張望 |
+| `maps/life/whale.webp` | 外海鯨尾 | 320×224 WebP，透明背景 | 16788 | `7df845414bd1e7aefa1b3e4144cd777142eb870fd546cf9945e205d39f216acb` | ImageGen、ImageMagick，中古手繪地圖，靛青鯨尾伸出海面，分岔的尾鰭上有細排線 |
+| `maps/life/gull-1.webp` | 海鷗展翅 | 128×96 WebP，透明背景 | 3000 | `948d1e4ecbcf83ba2c7ee4a4dc69390a2edcd219694433231a89d0d221d9288b` | ImageGen、ImageMagick，中古手繪地圖，白羽黑翅尖，向右飛，雙翼抬起 |
+| `maps/life/gull-2.webp` | 海鷗振翅 | 128×96 WebP，透明背景 | 2602 | `d12b64d71bcb8e89d0baed4dd7941fae8732c3b2c93b54b8ccb3c38f828b68a1` | ImageGen、ImageMagick，中古手繪地圖，白羽黑翅尖，向右飛，雙翼下拍 |
+| `maps/life/crow-1.webp` | 烏鴉展翅 | 128×96 WebP，透明背景 | 2938 | `fa875d5c0b6fb9bb3366d327631752b93c80fae426a56c2fc8f52d50b724ad9f` | ImageGen、ImageMagick，中古手繪地圖，黑羽帶靛色，向右飛，雙翼抬起 |
+| `maps/life/crow-2.webp` | 烏鴉振翅 | 128×96 WebP，透明背景 | 2462 | `8671c2f726d7ce391ff99e8686e53aaf6b52705c5d62cf8c6e015dfab6a36b60` | ImageGen、ImageMagick，中古手繪地圖，黑羽帶靛色，向右飛，雙翼下拍 |
+| `maps/life/smoke.webp` | 炊煙 | 128×192 WebP，透明背景 | 5064 | `4955804eebcda4cb7d67bfce0ae98e16d3905d4955975bd1af92acdee6df325d` | ImageGen、ImageMagick，中古手繪地圖，一縷灰白炊煙彎曲向上消散 |
+| `maps/life/beam.webp` | 燈塔光束 | 512×256 WebP，透明背景 | 26338 | `03c5adf15eeeac9aa5fb5cefb26093aa5b0ab2323f445eff6ab8fa15f7789c14` | ImageGen、ImageMagick，中古手繪地圖，金黃的扇形燈光，左端聚光，向右漸淡 |
