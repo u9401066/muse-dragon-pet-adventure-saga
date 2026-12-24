@@ -130,14 +130,29 @@ import scene8 from '../../assets/scenes/ch-g5-silent-granary--t02.webp';
 import scene9 from '../../assets/scenes/ch-g5-silent-granary--t03.webp';
 import scene10 from '../../assets/scenes/ch-g5-silent-granary--t04a.webp';
 import scene11 from '../../assets/scenes/ch-g5-silent-granary--t04b.webp';
-import npc0 from '../../assets/map/npc-bart.webp';
-import npc1 from '../../assets/map/npc-bram.webp';
-import npc2 from '../../assets/map/npc-clerk.webp';
-import npc3 from '../../assets/map/npc-finn.webp';
-import npc4 from '../../assets/map/npc-glenn.webp';
-import npc5 from '../../assets/map/npc-mira.webp';
-import npc6 from '../../assets/map/npc-rose.webp';
-import npc7 from '../../assets/map/npc-thomas.webp';
+import npc0 from '../../assets/map/npc-anno-back.webp';
+import npc1 from '../../assets/map/npc-anno-side.webp';
+import npc2 from '../../assets/map/npc-anno.webp';
+import npc3 from '../../assets/map/npc-bart.webp';
+import npc4 from '../../assets/map/npc-bram.webp';
+import npc5 from '../../assets/map/npc-clerk.webp';
+import npc6 from '../../assets/map/npc-finn.webp';
+import npc7 from '../../assets/map/npc-glenn.webp';
+import npc8 from '../../assets/map/npc-hank-back.webp';
+import npc9 from '../../assets/map/npc-hank-side.webp';
+import npc10 from '../../assets/map/npc-hank.webp';
+import npc11 from '../../assets/map/npc-martha-back.webp';
+import npc12 from '../../assets/map/npc-martha-side.webp';
+import npc13 from '../../assets/map/npc-martha.webp';
+import npc14 from '../../assets/map/npc-mira.webp';
+import npc15 from '../../assets/map/npc-rose.webp';
+import npc16 from '../../assets/map/npc-shipwright-back.webp';
+import npc17 from '../../assets/map/npc-shipwright-side.webp';
+import npc18 from '../../assets/map/npc-shipwright.webp';
+import npc19 from '../../assets/map/npc-thomas.webp';
+import npc20 from '../../assets/map/npc-tilly-back.webp';
+import npc21 from '../../assets/map/npc-tilly-side.webp';
+import npc22 from '../../assets/map/npc-tilly.webp';
 import look0 from '../../assets/battle/looks/branch-breath.webp';
 import look1 from '../../assets/battle/looks/branch-hurt.webp';
 import look2 from '../../assets/battle/looks/branch-idle.webp';
@@ -293,14 +308,29 @@ export const SCENE: Readonly<Record<string, string>> = {
   'ch-g5-silent-granary--t04b': scene11,
 };
 export const NPC: Readonly<Record<string, string>> = {
-  'bart': npc0,
-  'bram': npc1,
-  'clerk': npc2,
-  'finn': npc3,
-  'glenn': npc4,
-  'mira': npc5,
-  'rose': npc6,
-  'thomas': npc7,
+  'anno-back': npc0,
+  'anno-side': npc1,
+  'anno': npc2,
+  'bart': npc3,
+  'bram': npc4,
+  'clerk': npc5,
+  'finn': npc6,
+  'glenn': npc7,
+  'hank-back': npc8,
+  'hank-side': npc9,
+  'hank': npc10,
+  'martha-back': npc11,
+  'martha-side': npc12,
+  'martha': npc13,
+  'mira': npc14,
+  'rose': npc15,
+  'shipwright-back': npc16,
+  'shipwright-side': npc17,
+  'shipwright': npc18,
+  'thomas': npc19,
+  'tilly-back': npc20,
+  'tilly-side': npc21,
+  'tilly': npc22,
 };
 export const LOOK: Readonly<Record<string, string>> = {
   'branch-breath': look0,
