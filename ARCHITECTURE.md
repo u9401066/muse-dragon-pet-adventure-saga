@@ -19,6 +19,8 @@ SQLite（Drizzle ORM），同步 API 以 DB 為唯一真相。
 dragon-rpg/
 ├── AGENTS.md              # 協作規範（所有 agent 先讀）
 ├── ARCHITECTURE.md        # 本文件
+├── ROADMAP.md             # 里程碑佈局 M1–M11（順序/交付/驗收/依賴）
+├── SPEC.md / WORLD.md     # 功能規格 / 世界觀文本設定檔
 ├── src/
 │   ├── engine/            # 遊戲引擎：地圖移動、戰鬥/答題流程、事件系統
 │   ├── dragon/            # 幼龍系統：需求值、成長、進化樹、漫遊
@@ -296,6 +298,70 @@ GitHub repo（`u9401066/muse-dragon-pet-adventure-saga`）是
 - 公開連結發布與收回由主人決定（見 AGENTS.md 授權分級）；
   公開版與主人版共用同一 host DB，訪客列與主人列隔離，
   不需另行同步。
+
+## 內容管線（劇本 / 題庫 / 任務共用 content 模組）
+
+劇情劇本（電子小說，SPEC §2.21）、題庫、任務/NPC/地標/道具
+等所有「內容」走同一條管線：**資料檔進 repo、Zod schema 定版、
+pre-commit 增量驗證、程式只讀不寫死文本**。內容供貨與程式
+開發可由不同 agent 並行，互不阻塞。
+
+### 目錄與格式
+
+```
+src/content/
+├── schema/          # 共用 Zod schema（單一真相，前後端共用型別）
+│   ├── question.ts  # 題目（對齊 data/question-schema.json）
+│   ├── story.ts     # 劇本章節/節點/效果（SPEC §2.21）
+│   ├── quest.ts     # 任務（WORLD §7 模板）
+│   └── world.ts     # NPC/地標/敵人/道具/裝備/成就
+├── questions/       # <subject>-grade<N>.json（一學科一年級一檔）
+├── story/           # <chapterId>.json（一章一檔）
+├── quests.json  npcs.json  landmarks.json  enemies.json
+├── items.json   equipment.json  achievements.json  decorations.json
+└── index.ts         # 載入器：lazy load、快取、draft 過濾
+```
+
+- 格式一律 JSON 定版（YAML 僅寫作草稿，轉 JSON 才進 repo）；
+  每檔含 `version`，schema 變更附遷移說明（先做後報標記）。
+- 狀態欄位共用慣例：`status: draft|published`，draft 不進
+  正式遊戲（題目、章節、任務皆然），供寫作中內容先進 repo 協作。
+- 參照完整性：劇本節點指向、任務前置、地標題目參照、NPC
+  對話樹參照，皆以 id 連結，驗證腳本檢查斷鏈。
+
+### 驗證（pre-commit 增量）
+
+- `scripts/validate-content.ts`：只驗 staged 的 content 檔——
+  Zod schema、id 唯一、參照不斷鏈、劇本路徑可達 ending、
+  題目答案索引合法、資產路徑存在且大小合規（立繪 ≤300KB、
+  場景/背景 ≤500KB）。
+- 併入 pre-commit 增量判定（AGENTS.md 對照表 `src/content/**`
+  列）：內容變更跑該檔驗證 + 載入 smoke，不跑無關模組；
+  schema 本身變更擴大到相依內容類型。
+- 驗證失敗擋 commit；警告級（不可達節點、缺注音欄位）只印
+  提醒不擋，PR 說明標記。
+
+### 載入與執行
+
+- 前端經 `src/content/index.ts` lazy load（進區載該區題庫/
+  地標、開章載該章劇本），首屏不載全量內容；載入後 Zod
+  parse 一次，壞檔降級為「內容暫時無法載入」不白屏。
+- 獎勵/效果結算不信任內容檔數值直接入帳：一律送 server
+  action 依 id 查定義、驗證封頂與重複領取後寫 DB
+  （題目答對、任務完成、劇情選擇/結局獎勵皆然）。
+- 內容版本與存檔相容：存檔只存 id 與進度，不存內容副本；
+  內容改版（題目修正、台詞調整）不影響既有存檔；刪除已
+  上線 id 屬破壞性變更，先標記 deprecated 保留一版。
+
+### 供貨流程（省 token）
+
+- 題庫：優先 SOURCES.md 現成資料集/產生器，自編只做應用題
+  情境、閱讀短文、Boss 題組；3、5 年級優先（ROADMAP）。
+- 劇本/任務文本：依 WORLD.md 文本準則與模板寫作，先序章
+  驗證管線再量產章節；台詞不寫死程式碼。
+- 美術資產：固定風格 prompt 生成 → 一致性檢視 → 壓縮 webp
+  → `assets/` + MANIFEST 登記（見「遊戲畫面模組與動畫資產
+  管線」）；表情差分同管線。
 
 ## 測試策略（2026-12-24 主人定案）
 

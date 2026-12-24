@@ -299,6 +299,164 @@ ARCHITECTURE「遊戲架構 DB」），主人與訪客皆然，同步以 DB
 - 五大霧將 Boss：國語/數學/英語/自然/社會各一，綜合題組 5–10 題、多階段、勝利點亮燈塔；霧將台詞（開場/受擊/慌張/敗北/閒聊各 ≥3 句）存 content 資料檔。
 - 文本呈現：繁中、注音開關依小孩檔案（1–2 預設開、3–4 可選、5–6 預設關）；對話一句 ≤30 字、一次 ≤3 句（WORLD.md §6）。
 
+### 2.21 電子小說互動頁面（劇情章節系統，2026-12-24 主人指定佈局）
+
+定位：與 RPG 共用世界觀（WORLD.md）、角色與存檔的**互動式
+電子小說**——讀劇情、做選擇、選擇影響親密度與結局分支，
+章節解鎖與獎勵綁 RPG 進度。不是獨立遊戲，是「把主線劇情
+寫成可讀可選的章節」，補足地圖探索放不下的敘事（希爾薇身世、
+霧將敗北後的生活、進化與解鎖演出）。里程碑 M11（ROADMAP）。
+
+#### 章節結構
+
+- **章節（chapter）**：一章一個故事弧，對應年級區域/燈塔/
+  進化節點。例：序章「龍巢的蛋」、第一關章「文字森林的霧」
+  （3 年級）、第三關章（5 年級）、霧將交誼廳番外、古龍終章。
+  章節清單頁顯示：標題、封面圖、解鎖狀態、閱讀進度、結局收集。
+- **場景（scene）**：章節內單位，一個場景 = 一個背景 + 一組
+  立繪站位 + 一串對話節點；場景切換有轉場（淡入/霧散）。
+- **對話節點（node）**：旁白、角色台詞、選擇、條件跳轉、
+  效果結算五種節點型別（見劇本格式）；節點以 id 連結成圖，
+  不寫死順序陣列，分支與匯流皆可。
+- **選擇分支**：每章 2–4 個關鍵選擇點（另有不影響結局的
+  風味選擇），選項 2–3 個；選擇影響：
+  - `bond` 親密度（±1–3，伺服器結算、每章每日封頂，防重讀刷分）
+  - 角色好感旗標（如霧將好感、NPC 旗標）→ 後續章節台詞/
+    支線解鎖
+  - **結局分支**：每章 2–3 種結局（皆正向、無壞結局懲罰；
+    差異在演出、獎勵裝飾與下一章開場台詞），結局收集記錄
+    於存檔，可重讀收集其他結局。
+- **無死路原則**：任何選擇都能讀完本章；條件不足的選項顯示
+  鎖定與條件提示（如「親密度 50 解鎖」），不隱藏不卡關。
+
+#### 劇本資料格式（content 資料檔，不寫死程式碼）
+
+一章一檔 JSON（`src/content/story/<chapterId>.json`），
+schema 由 Zod 定義、pre-commit 增量驗證（ARCHITECTURE
+「內容管線」）。YAML 僅供寫作草稿，進 repo 前轉 JSON 定版。
+
+```jsonc
+{
+  "chapterId": "ch00-prologue",
+  "title": "龍巢的蛋",
+  "gradeBand": [1, 6],               // 建議閱讀年級帶
+  "unlock": { "type": "always" },    // 見下方解鎖條件
+  "cover": "assets/story/ch00-cover.webp",
+  "startNode": "n001",
+  "nodes": {
+    "n001": { "type": "narration", "scene": "dragon-nest",
+              "text": "塔樓的龍巢裡，有一顆沉睡了好多年的蛋。",
+              "next": "n002" },
+    "n002": { "type": "line", "speaker": "sylvie", "expr": "gentle",
+              "text": "小傢伙，今天也一起守護城堡吧。",
+              "zhuyin": "（低年級注音欄位，可選）",
+              "next": "n003" },
+    "n003": { "type": "choice", "prompt": "蛋殼輕輕晃了一下，你要……",
+              "options": [
+                { "text": "輕輕摸摸蛋殼", "next": "n004",
+                  "effects": [{ "kind": "bond", "delta": 2 }] },
+                { "text": "唱一首搖籃曲", "next": "n005",
+                  "effects": [{ "kind": "flag", "flag": "sang-lullaby" }] }
+              ] },
+    "n010": { "type": "branch",
+              "if": { "flag": "sang-lullaby" },
+              "then": "n011", "else": "n012" },
+    "n099": { "type": "ending", "endingId": "warm-hatch",
+              "title": "溫暖的孵化",
+              "rewards": [{ "kind": "coins", "amount": 30 },
+                          { "kind": "decoration", "id": "egg-shell-charm" }] }
+  },
+  "scenes": {
+    "dragon-nest": { "background": "assets/scenes/dragon-nest.webp",
+                     "actors": [{ "id": "sylvie", "pos": "left" },
+                                { "id": "dragon", "pos": "right" }] }
+  }
+}
+```
+
+- 文本準則依 WORLD §6：繁中、一句 ≤30 字、一次 ≤3 句、
+  注音開關依小孩檔案（`zhuyin` 欄位可選，缺漏時 UI 不顯示）。
+- 節點 id 章內唯一；`next`/選項指向不存在節點 = schema
+  驗證失敗擋 commit；不可達節點與無 ending 的路徑由
+  內容驗證腳本警告（edge test 覆蓋）。
+- 效果（effects/rewards）只宣告意圖，**結算一律 server action**
+  驗證封頂與重複領取，前端不申報金額（AGENTS.md 準則）。
+
+#### 立繪演出（表情差分）
+
+- 角色立繪資產沿用 §2.8 管線與命名，新增表情差分：
+  `sylvie-<expr>.webp`、`dragon-<stage>-<expr>.webp`、
+  `npc-<id>-<expr>.webp`、`boss-<subject>-<expr>.webp`；
+  表情集定版：`neutral|smile|gentle|surprised|sad|determined|sleepy`
+  （幼龍另加 `hungry|excited`），每角色先供 3–4 種常用，
+  其餘隨章節補。資產上限同 §2.8（立繪 ≤300KB、背景 ≤500KB）。
+- 演出：說話者立繪亮起+微放大、非說話者壓暗；進退場滑入；
+  幼龍呼吸搖曳、披風波紋、光塵粒子與城堡 space 一致；
+  打字機文字效果可點按快轉；`prefers-reduced-motion` 改
+  靜態切換。手機直式：背景全屏、立繪下半部、對話框底部，
+  觸控 ≥48px，點按推進、長按快轉已讀。
+- 閱讀輔助：自動播放（間隔可調）、回顧上一句、章節內
+  「已讀跳過」；語音朗讀 v0.2 後評估（不假設 host 支援 TTS）。
+
+#### 與 RPG 連動（解鎖與獎勵）
+
+- **解鎖條件**（`unlock.type`）：`always`（序章）、
+  `lighthouse`（點亮指定燈塔）、`quest`（完成指定任務）、
+  `evolution`（龍達指定階段）、`sylvieUnlocked`（希爾薇
+  解鎖後）、`bond`（親密度門檻）、`chapter`（讀完前章）。
+  判定伺服器端以存檔為準；未解鎖章節顯示條件提示與
+  「去冒險」捷徑（跳地圖/龍巢），不劇透內容。
+- **獎勵**：首讀完成給金幣/食物/裝飾（結局獎勵，領取記錄
+  `story.rewardsClaimed` 防重複）；重讀收集其他結局只給
+  小額火花與收集記錄；選擇的 bond 影響每日封頂 +3。
+- **反向連動**：劇情旗標可解鎖支線任務/NPC 台詞/交誼廳
+  霧將閒聊；RPG 事件（進化、解鎖希爾薇、燈塔全亮）觸發
+  新章節通知（龍巢與章節清單紅點，不跳彈窗打擾）。
+- 雙成長線不變：劇情不給課業 XP、不推幼龍進化（進化仍全綁
+  課業），獎勵以裝飾與情感回饋為主，學科 gamify 主軸不動搖。
+
+#### 閱讀進度存檔
+
+- 存檔擴充（SaveData 遷移加入，舊存檔補預設）：
+  `story: { chapters: Record<chapterId, { nodeId: string;
+  flags: string[]; endingsSeen: string[]; completedAt?: string;
+  readCount: number }>; rewardsClaimed: string[] }`。
+- 進度寫 host DB（同 §2.17，rev 裁決）；中途離開回來從
+  `nodeId` 續讀；跨裝置憑身分/訪客碼接續。旗標以章節為
+  範圍加全域旗標（`story.globalFlags`）供跨章條件。
+- 選擇效果在節點推進時即時送 server 結算（冪等鍵 =
+  playerId+chapterId+nodeId+readCount），離線閱讀排入待送
+  佇列、連線補送，封頂以伺服器收到日計算。
+
+#### 訪客可讀
+
+- 訪客（含公開複本）可讀已解鎖章節（依訪客自己存檔判定），
+  選擇影響訪客自己的龍與旗標；不寫主人存檔、不領主人獎勵。
+- 序章與第一章對訪客預設開放（分享頁的劇情入口）；
+  主人專屬章節（如工作線番外）訪客不可見，UI 不顯示不洩漏。
+- 公開複本進度不回同步（§2.17 定案），UI 明示；連接分享
+  （方案 1）訪客讀的是原版、進度進其 player 列。
+
+#### Action 擴充
+
+`getStoryChapters(): { chapterId; title; unlocked; lockHint?;
+progress?; endingsSeen }[]`、`startChapter(chapterId):
+{ nodeId; flags }`、`advanceStory(chapterId, nodeId, choiceIndex?):
+{ nextNodeId; effectsApplied; ending? }`（伺服器驗證節點
+合法性與封頂，非法跳轉回錯誤）、`claimStoryReward(chapterId,
+endingId)`。劇本本體為靜態 content 資產隨頁面 lazy load，
+不經 action 傳輸全文。
+
+#### 驗收（M11）
+
+- 序章+3 年級主線章+5 年級主線章可完整讀完，所有分支
+  無死路、每章 ≥2 結局可收集。
+- 選擇 bond/旗標正確結算且重讀不刷分（封頂與冪等 edge test）。
+- 中途離開續讀、跨裝置進度接續；訪客唯讀隔離（主人章節
+  不可見、訪客選擇不寫主人存檔）。
+- 劇本 schema 壞檔（斷鏈節點/缺 ending）pre-commit 攔截；
+  表情差分資產符合大小上限、首屏 ≤2MB。
+
 ## 3. 資料模型
 
 存檔單一物件（主人與訪客皆存 host 端 DB，拆表見 ARCHITECTURE「遊戲架構 DB」；API 組裝回傳，共用 schema）：
@@ -402,6 +560,7 @@ syncWorkXp(): { xpGained: number; sources: string[] }        // 每2小時讀各
 | M8 RPG 系統 | HP/MP、道具背包、商店金幣、裝備、主線/支線/每日任務、NPC 對話、存檔點 |
 | M9 技能與成就 | 希爾薇技能樹三系、幼龍探索技能、成就牆、訪客完整遊玩與分享頁 OG/效能達標 |
 | M10 訪客存檔同步 | host DB 存檔+訪客碼跨裝置同步可用；衝突二選一與還原；友誼火花回報封頂與主人設定（上限/排行榜開關）生效；帳號綁定（第 3 級）待主人核准登入服務後另排 |
+| M11 電子小說 | 劇情章節系統（§2.21）：序章+3/5 年級主線章、分支選擇影響親密度與結局、立繪表情差分、閱讀進度存檔、訪客可讀；佈局見 ROADMAP |
 | v0.2 | 英語自然區、Boss 燈塔全區、題庫 100 題/科/級 |
 
 每里程碑完成定義：功能可用 + edge/smoke test 通過 + PR 說明附測試結果（UI 附截圖）。
