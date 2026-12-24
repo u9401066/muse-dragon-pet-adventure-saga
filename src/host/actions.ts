@@ -4,6 +4,7 @@
  * 交易介面由 space 提供：同一個交易內讀出 → settleBatch → 寫回；丟錯不寫入。
  */
 import { settleBatch, type Batch } from '../save/server.ts';
+import '../ui/packs-all.ts';
 import { content } from '../ui/content.ts';
 import type { SaveData } from '../save/types.ts';
 import type { SaveRow } from './schema.ts';

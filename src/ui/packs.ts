@@ -1,0 +1,29 @@
+/** 分包下載：走到哪一區才下載哪一區（docs/packs.md） */
+import { questZones } from '../content/catalog.ts';
+import type { Pack } from '../content/pack.ts';
+import type { SaveData } from '../save/types.ts';
+import { addPack, zones } from './content.ts';
+
+type Source = (id: string) => Promise<Pack>;
+let source: Source | null = null;
+/** 單一檔案版不設定來源，內容早已全部在裡面（packs-all.ts） */
+export const packsFrom = (s: Source | null): void => { source = s; jobs.clear(); };
+
+const jobs = new Map<string, Promise<void>>();
+const one = (id: string): Promise<void> => {
+  let job = jobs.get(id);
+  // 失敗的不留著，下次可以再試
+  if (!job) jobs.set(id, (job = source!(id).then(addPack).catch((e: unknown) => { jobs.delete(id); throw e; })));
+  return job;
+};
+export const needPacks = async (ids: readonly string[]): Promise<void> => { if (source) await Promise.all([...new Set(ids)].map(one)); };
+
+export const bankOf = (grade: number): string => `grade-${grade}`;
+/** 開戰與解咒用的題庫，以及這個地區的劇本 */
+export const zonePacks = (id: string): string[] => { const z = zones.find((e) => e.id === id); return z ? [id, bankOf(z.grade)] : []; };
+/** 翻開一本存檔前要有的：自己年級、走過的地區、錯題本裡的題目 */
+export function savePacks({ player, progress }: SaveData): string[] {
+  const been = [...zones.filter((z) => progress.story[z.story]).map((z) => z.id), ...questZones.filter((q) => progress.story[q.id]).map((q) => q.zone), ...(player.mapPos ? [player.mapPos.zone] : [])];
+  const grades = [player.grade, ...progress.wrongBook.flatMap((id) => { const g = /(?:-g|^r|^e)(\d)-/.exec(id)?.[1]; return g ? [Number(g)] : []; })];
+  return [...new Set([...grades.map(bankOf), ...been.flatMap(zonePacks)])];
+}
