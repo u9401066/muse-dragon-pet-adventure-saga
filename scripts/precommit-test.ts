@@ -1,0 +1,80 @@
+#!/usr/bin/env bun
+/**
+ * Pre-commit 增量測試判定（草稿版，依 AGENTS.md「測試原則」）
+ *
+ * 不跑 CI、不跑全量、不寫 unit test：依 staged 路徑對照模組邊界，
+ * 只跑受影響的 smoke + edge test 與題庫 schema 驗證，目標 < 30 秒。
+ * 新增模組時同步更新下方對照表（先做後報標記）。
+ */
+import { execSync } from 'node:child_process';
+
+interface Rule {
+  pattern: RegExp;
+  label: string;
+  /** 要跑的測試檔（相對 repo 根目錄） */
+  tests: string[];
+  /** 額外驗證：題庫/內容 JSON schema */
+  validateJson?: boolean;
+}
+
+const RULES: Rule[] = [
+  { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts'] },
+  { pattern: /^src\/dragon\//, label: '養成', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts'] },
+  { pattern: /^(src\/questions|data\/questions|data\/examples)\//, label: '題庫', tests: ['./tests/content.smoke.ts'], validateJson: true },
+  { pattern: /^(src\/save|dev-saves|server\/src\/db)\//, label: '存檔', tests: ['./tests/save.smoke.ts', './tests/engine.edge.ts'] },
+  { pattern: /^src\/ui\//, label: '畫面', tests: ['./tests/engine.smoke.ts'] },
+  { pattern: /^(src\/content|assets)\//, label: '內容', tests: ['./tests/content.smoke.ts'], validateJson: true },
+  { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
+  // 共用型別/schema 變更：受影響模組全部（仍不跑無關模組）
+  { pattern: /^(package\.json|tsconfig\.json)$/, label: '共用設定', tests: ['./tests/engine.smoke.ts', './tests/save.smoke.ts'] },
+];
+
+function stagedFiles(): string[] {
+  try {
+    return execSync('git diff --cached --name-only', { encoding: 'utf-8' })
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+const files = process.argv.slice(2).length > 0 ? process.argv.slice(2) : stagedFiles();
+const codeFiles = files.filter((f) => !f.endsWith('.md')); // 文件不跑測試
+
+if (codeFiles.length === 0) {
+  console.log('[precommit] 僅文件變更，跳過測試');
+  process.exit(0);
+}
+
+const tests = new Set<string>();
+const labels = new Set<string>();
+let validateJson = false;
+for (const file of codeFiles) {
+  for (const rule of RULES) {
+    if (rule.pattern.test(file)) {
+      labels.add(rule.label);
+      rule.tests.forEach((t) => tests.add(t));
+      if (rule.validateJson && file.endsWith('.json')) validateJson = true;
+    }
+  }
+}
+
+console.log(`[precommit] 變更模組：${[...labels].join('、') || '（未對照，僅 typecheck）'}`);
+
+// 1) 增量 typecheck（草稿版先全專案 tsc，模組長大後再縮小範圍）
+execSync('bun x tsc --noEmit', { stdio: 'inherit' });
+
+// 2) 題庫/內容 JSON schema 驗證（只驗變更檔）
+if (validateJson) {
+  const jsonFiles = codeFiles.filter((f) => f.endsWith('.json'));
+  execSync(`bun run scripts/validate-content.ts ${jsonFiles.join(' ')}`, { stdio: 'inherit' });
+}
+
+// 3) 增量 smoke + edge test
+if (tests.size > 0) {
+  execSync(`bun test ${[...tests].join(' ')}`, { stdio: 'inherit' });
+}
+
+console.log('[precommit] 通過');

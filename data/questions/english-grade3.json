@@ -1,0 +1,291 @@
+{
+  "subject": "english",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "english-g3-vocab-001",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "What is the English word for 「蘋果」?",
+      "answer": 1,
+      "explanation": "蘋果的英文是 apple。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "banana",
+        "apple",
+        "orange",
+        "grape"
+      ]
+    },
+    {
+      "id": "english-g3-phon-002",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "Which word starts with the same sound as \"cat\"?",
+      "answer": 1,
+      "explanation": "cat 和 cup 都以 /k/ 音開頭。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "dog",
+        "cup",
+        "sun",
+        "fish"
+      ]
+    },
+    {
+      "id": "english-g3-vocab-003",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「狗」的英文是？",
+      "answer": 2,
+      "explanation": "狗的英文是 dog。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "cat",
+        "bird",
+        "dog",
+        "pig"
+      ]
+    },
+    {
+      "id": "english-g3-gram-004",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "I ___ a student.",
+      "answer": 1,
+      "explanation": "主詞 I 後面用 am。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "is",
+        "am",
+        "are",
+        "be"
+      ]
+    },
+    {
+      "id": "english-g3-gram-005",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "She ___ my sister.",
+      "answer": 1,
+      "explanation": "主詞 She 是第三人稱單數，用 is。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "am",
+        "is",
+        "are",
+        "do"
+      ]
+    },
+    {
+      "id": "english-g3-vocab-006",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "What color is the sky on a sunny day?",
+      "answer": 2,
+      "explanation": "晴天的天空是藍色 blue。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "red",
+        "green",
+        "blue",
+        "black"
+      ]
+    },
+    {
+      "id": "english-g3-plural-007",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "What is the plural of \"box\"?",
+      "answer": 1,
+      "explanation": "以 x 結尾的名詞複數加 es：boxes。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "boxs",
+        "boxes",
+        "boxies",
+        "box"
+      ]
+    },
+    {
+      "id": "english-g3-vocab-008",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「書」的英文是？",
+      "answer": 1,
+      "explanation": "書的英文是 book。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "pen",
+        "book",
+        "bag",
+        "desk"
+      ]
+    },
+    {
+      "id": "english-g3-read-009",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "Tom has a red ball. What color is the ball?",
+      "answer": 1,
+      "explanation": "句子說 red ball，所以是紅色。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "blue",
+        "red",
+        "green",
+        "yellow"
+      ]
+    },
+    {
+      "id": "english-g3-gram-010",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "They ___ happy.",
+      "answer": 2,
+      "explanation": "主詞 They 後面用 are。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "am",
+        "is",
+        "are",
+        "has"
+      ]
+    },
+    {
+      "id": "english-g3-vocab-011",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "Which one can fly?",
+      "answer": 1,
+      "explanation": "bird（鳥）會飛。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "fish",
+        "bird",
+        "cat",
+        "dog"
+      ]
+    },
+    {
+      "id": "english-g3-phon-012",
+      "unitId": "english-II-letters",
+      "type": "choice",
+      "prompt": "Which letter comes after \"M\"?",
+      "answer": 1,
+      "explanation": "字母順序 M 之後是 N。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "L",
+        "N",
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "english-g3-vocab-013",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "「水」的英文是？",
+      "answer": 2,
+      "explanation": "水的英文是 water。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "milk",
+        "juice",
+        "water",
+        "tea"
+      ]
+    },
+    {
+      "id": "english-g3-read-014",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "Amy is seven years old. How old is Amy?",
+      "answer": 1,
+      "explanation": "seven 是七歲。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "six",
+        "seven",
+        "eight",
+        "nine"
+      ]
+    },
+    {
+      "id": "english-g3-gram-015",
+      "unitId": "english-II-words",
+      "type": "choice",
+      "prompt": "This is ___ egg.",
+      "answer": 1,
+      "explanation": "egg 以母音開頭，前面用 an。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "a",
+        "an",
+        "the two",
+        "some"
+      ]
+    }
+  ]
+}

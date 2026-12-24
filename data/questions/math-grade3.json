@@ -1,0 +1,330 @@
+{
+  "subject": "math",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "math-g3-mul-001",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "一盒星莓果有 48 顆，幼龍買了 6 盒，一共有幾顆？",
+      "answer": 1,
+      "explanation": "48×6＝288，所以共有 288 顆。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "242 顆",
+        "288 顆",
+        "268 顆",
+        "308 顆"
+      ],
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-div-002",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "96 顆火花糖平均分給 8 隻小龍，每隻分到幾顆？",
+      "answer": 1,
+      "explanation": "96÷8＝12，每隻分到 12 顆。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "11 顆",
+        "12 顆",
+        "14 顆",
+        "16 顆"
+      ],
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-mul-003",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "125×4 的答案是多少？",
+      "answer": 2,
+      "explanation": "125×4＝500，可以想成 100×4＋25×4＝400＋100。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "450",
+        "480",
+        "500",
+        "520"
+      ],
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-frac-004",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "下面哪一個分數比較大？",
+      "answer": 1,
+      "explanation": "分母相同時，分子越大分數越大，7/8 大於 5/8。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "5/8",
+        "7/8",
+        "一樣大",
+        "無法比較"
+      ],
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-frac-005",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "一條緞帶用掉 3/7，還剩下多少？",
+      "answer": 1,
+      "explanation": "1＝7/7，7/7－3/7＝4/7。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "3/7",
+        "4/7",
+        "5/7",
+        "1/7"
+      ],
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-div-006",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "234÷3 的答案是多少？",
+      "answer": 2,
+      "explanation": "234÷3＝78，驗算 78×3＝234。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "68",
+        "72",
+        "78",
+        "88"
+      ],
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-two-007",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "3 箱寶石每箱 24 顆，送出 15 顆後還剩幾顆？",
+      "answer": 1,
+      "explanation": "先算 24×3＝72，再算 72－15＝57。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "42 顆",
+        "57 顆",
+        "72 顆",
+        "87 顆"
+      ],
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-two-008",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "56÷7＋9 的答案是多少？",
+      "answer": 2,
+      "explanation": "先算除法 56÷7＝8，再算 8＋9＝17。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-frac-009",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "20 顆星星的 1/4 是幾顆？",
+      "answer": 1,
+      "explanation": "把 20 平均分成 4 份，20÷4＝5。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "4 顆",
+        "5 顆",
+        "10 顆",
+        "16 顆"
+      ],
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-mul-010",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "305×3 的答案是多少？",
+      "answer": 1,
+      "explanation": "300×3＝900，5×3＝15，合起來是 915。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "905",
+        "915",
+        "925",
+        "955"
+      ],
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-div-011",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "47÷6 的商和餘數是多少？",
+      "answer": 1,
+      "explanation": "6×7＝42，47－42＝5，所以商 7、餘數 5。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "商 6 餘 11",
+        "商 7 餘 5",
+        "商 8 餘 1",
+        "商 7 餘 3"
+      ],
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-frac-012",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "2/5＋2/5 的答案是多少？",
+      "answer": 1,
+      "explanation": "分母不變，分子相加：2＋2＝4，得到 4/5。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "4/10",
+        "4/5",
+        "2/5",
+        "1"
+      ],
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-two-013",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "希爾薇有 100 元，買 2 支每支 38 元的箭，找回多少元？",
+      "answer": 1,
+      "explanation": "38×2＝76，100－76＝24 元。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "14 元",
+        "24 元",
+        "34 元",
+        "62 元"
+      ],
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-two-014",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "9×8÷6 的答案是多少？",
+      "answer": 1,
+      "explanation": "9×8＝72，72÷6＝12。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-div-015",
+      "unitId": "math-3-muldiv",
+      "type": "fill",
+      "prompt": "144÷12＝？（填入數字）",
+      "answer": "12",
+      "explanation": "12×12＝144，所以 144÷12＝12。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    }
+  ]
+}

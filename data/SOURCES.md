@@ -1,0 +1,82 @@
+# 幼龍 RPG — 現成資料集/題庫/Repo 來源清單
+
+整理日期：2026-12-24。目的：避免重複造輪子浪費 token。與 `../REFERENCES.md`（玩法/平台參考）互補，本檔專收**可直接取用的結構化資料與產生器**。授權欄位以搜尋當下公開標示為準，正式取用前逐一複查 LICENSE 原文。
+
+## 一、課綱/領綱結構化資料
+
+| 名稱 | 連結 | 內容規模 | 格式 | 授權 | 用途 |
+|---|---|---|---|---|---|
+| zetria-org/curriculum（台灣十二年國教資料集） | https://github.com/zetria-org/curriculum/blob/HEAD/README.md | 108 課綱各版本課本章節對照、文字版課綱與索引、課綱重點摘要、教學資源列表 | 文字/結構化檔案（適合 LLM 處理） | **MIT**（除非另註明；保留版權聲明即可商用/改作） | **直接用**：學科地圖與單元對照骨架，省去自己爬 PDF 整理 |
+| 國教院課程綱要資料集（TAIDE 資料源） | 經政府開放資料/TAIDE 清單（搜尋「國教院課程綱要 十二年國教 資料集」） | 總綱＋各科目領綱共 110 筆、約 10MB | 文件 | 不受著作權保護（政府公告） | 直接用：領綱原文對照條目編號 |
+| FW1201/tw-edu-skills | https://github.com/FW1201/tw-edu-skills | 台灣 K-12 教師 36 個 AI Skills，含課綱對應/課程地圖/評量命題的 schema 與範例 | Markdown + JSON schema + Python | 取用前查 LICENSE | 參考結構：命題 schema 與課綱回查流程 |
+| cn-math-taxonomy（中國 K-12 知識圖譜） | https://www.itnotetk.com/2026/11/09/cn-math-taxonomy-knowledge-graph/ | 3,383 知識點、4,873 先修邊、數千題題庫，topics/dependencies/questions 三個 JSON | JSON | CC BY-NC 4.0（非商用）；內容 AI 生成未經教師審核 | 參考結構：先修 DAG 與適性診斷設計；課綱為中國版、題目不可直接用於台灣產品 |
+
+## 二、國語文資料集（注音/國字/成語/辭典）
+
+| 名稱 | 連結 | 內容規模 | 格式 | 授權 | 用途 |
+|---|---|---|---|---|---|
+| 教育部國語辭典公眾授權網 | https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/index.html | 重編國語辭典修訂本、簡編本、國語小字典、成語典（釋義/音讀/典故/例句） | xlsx（需轉 JSON） | **CC BY-ND 3.0 TW**：可商用、需標示、**禁止改作**（格式轉換可，文字內容不可改寫後散布） | 直接用（原樣呈現+標示）：成語典供成語題、簡編本供字詞注音；題目敘述自編、釋義引用原文 |
+| g0v 萌典 moedict 系列 | https://github.com/g0v/moedict.tw | 教育部辭典完整詞條、發音清單、主題分類 dict-cat.json | JSON/txt | 程式 CC0-1.0；辭典內容 CC BY-ND 3.0 TW | 直接用：已整理好的 JSON，省轉檔工；注意內容授權同上 |
+| wastu01/chinese_dictionary_collection | https://hackmd.io/@DCT/chinese_dictionary_collections | 萌典+教育部辭典彙整，附 xlsx→JSON 轉檔腳本與轉好 JSON | JSON | 依來源（CC BY-ND 3.0 TW 等） | 直接用：現成轉檔成果，查證後取用 |
+| gitqwerty777/Chinese-Characters-Standards | https://github.com/gitqwerty777/Chinese-Characters-Standards | 教育部國字標準字體表：常用字 4,808、次常用 6,343、罕用/異體字，含注音/拼音/解釋 | JSON | 取用前查 LICENSE（資料源為教育部異體字字典） | 直接用/參考：國字分級（常用字表）對應年級識字量、注音查詢 |
+| pwxcoo/chinese-xinhua | https://docsearch.algolia.com/mcp/docs/repo/pwxcoo/chinese-xinhua | 成語 31,648、詞語 264,334、漢字 16,142、歇後語 14,032（簡體為主） | JSON | 取用前查 LICENSE | 參考結構/備用：量大但簡體與用語差異，台灣國小需繁簡轉換與篩選，不建議直接用 |
+
+## 三、英語字彙表
+
+| 名稱 | 連結 | 內容規模 | 格式 | 授權 | 用途 |
+|---|---|---|---|---|---|
+| 108 課綱英語文領綱附錄五參考字彙表 | 國教署課綱專區 PDF（附錄五表一基本 1,200 字詞、表二其他常用 800 字、表三主題分類） | 約 2,000 字詞（基本 1,211 條）；國小畢業門檻約 300 字 | PDF（需自行整理成 JSON） | 政府公告文件 | **直接用**：英語區字彙範圍的權威依據；注意坊間流傳版與現行版差約 ±60 字，以官方附錄為準 |
+| 整理版 1200 字表（附中譯/Excel/CSV） | https://americanenglish.com.tw/moe-1200-words-guide/ | 1,211 條逐條核對版，附 PDF/Excel/CSV 下載 | xlsx/csv | 免費下載，授權未明示 | 參考/省工：中譯與主題分類可參考，正式字表回官方附錄核對，勿整包複製其編輯成果 |
+| Cool English 酷英網（教育部委辦） | 教育部國教署委辦平台（搜尋 Cool English 酷英網） | 國中小聽說讀寫/字彙文法/遊戲，字彙對應課綱字表 | 平台 | 平台內容 | 參考結構：字彙分級與遊戲化呈現 |
+
+## 四、數學題目產生器（程式產生、免題庫）
+
+| 名稱 | 連結 | 內容規模 | 格式 | 授權 | 用途 |
+|---|---|---|---|---|---|
+| ArtemZhyto/math-tasks-generator | https://@github.com/ArtemZhyto/math-tasks-generator | TypeScript 函式庫：四則運算、分數、小數、周長、單位換算，變數約束+自動答案+自動產生選擇題選項 | TS | **Apache-2.0** | **直接用**：與我們 TS 全棧同語言，數學計算題無限產生，省大量出題 token |
+| prasannassp/mathgenerator | https://github.com/prasannassp/mathgenerator | 40+ 種產生器（四則、LCM、面積、代數等） | Python | **MIT** | 參考結構：產生器清單與參數設計，移植 TS 或挑國小適用項 |
+| namishu/arithmetic | https://@github.com/namishu/arithmetic | 68 級整數/分數/小數四則（含缺數題、括號、混合運算），可固定種子 | Python | **MIT**（產生之題目可自由使用/販售） | 參考結構：難度分級設計對應年級 |
+| januschung/math-worksheet-generator | https://github.com/januschung/math-worksheet-generator | 基本四則練習卷產生 | Python | GPL-2.0 | 僅參考概念，程式不併入（copyleft） |
+| 中文國小數學文字問題語料庫（中研院） | https://www.iis.sinica.edu.tw/papers/ma/20261-F.pdf | 台灣三家出版社授權之國小數學應用題，依年級分層、XML 標註 | XML | 學術研究授權（出版社授權提供） | 不可用於產品；僅參考應用題題型分類 |
+
+## 五、題庫/教材資料集與 OER
+
+| 名稱 | 連結 | 內容規模 | 格式 | 授權 | 用途 |
+|---|---|---|---|---|---|
+| kentxchang-goedutw/KentQuiz_game（好學小學堂） | https://github.com/kentxchang-goedutw/KentQuiz_game | 答題闖關遊戲+題庫系統，內建 6 份範例題庫（國語/數學/自然/社會/生活/台灣文化各 30 題）+題庫資料夾範例（五下社會、六年級自然、五年級數學分數 CSV） | HTML/CSV/JSON 匯入匯出 | 取用前查 LICENSE（題目自述原創） | 參考結構：題庫 CSV/JSON 格式、題庫組合比例出題、AI 出題提示詞流程 |
+| 均一教育平台課程內容 | https://taiwanlens.dream-coders.com/tool/junyi-academy | 國小至高中對應 108 課綱影片+互動習題+評量 | 平台 | **CC BY-NC-SA 3.0 TW**：非商用、標示、相同方式分享 | 條件式可用：若產品非商用且願 SA 釋出可改作；商用則不可。先確認產品定位再決定 |
+| 教育大市集（教育部） | https://copeneduc.org/oers/%e7%b6%90%e5%90%88%e8%b3%87%e6%ba%90/ | 全國 22 縣市+部屬機構資源逾 15 萬筆，國小至高中職考卷/學習單/簡報逾 11 萬筆 | 多格式 | 多為創用 CC，逐筆標示 | 直接用（逐筆查授權）：自然/社會學習單與考卷素材來源，篩 CC BY 或 BY-SA 者 |
+| lianghsun/tw-textbook（Hugging Face） | https://huggingface.co/datasets/lianghsun/tw-textbook | 台灣國小至大專各科中文教育文本（志工筆記/講義改寫，非教科書原文） | HF dataset | CC BY-NC-SA 4.0 | 參考/生成素材：出題語料參考，非商用限制注意 |
+| 因材網社會領域教案（教育大市集範例） | https://market.cloud.edu.tw/resources/web/1842780 | 國小社會高年級教案，含學習內容條目對照 | zip/web | CC BY-NC-ND 3.0 TW | 參考結構：條目對照寫法；ND 不可改作、NC 非商用 |
+
+## 六、結論：最省 token 的取用策略
+
+1. **課綱骨架**直接用 zetria-org/curriculum（MIT），不要自己解析領綱 PDF。
+2. **國語**用教育部成語典/簡編本（CC BY-ND，原樣引用+標示）＋國字標準字體表分級，不自建辭典。
+3. **英語**字表以官方附錄五為準整理一次成 JSON，之後只查表。
+4. **數學計算題**用產生器（TS 的 math-tasks-generator，Apache-2.0）無限產生，只自編應用題情境模板。
+5. **自然/社會**題目素材從教育大市集篩 CC BY/BY-SA 逐筆取用改編；均一內容有 NC-SA 限制，產品若商用避開。
+6. 真正需要自編的只剩：應用題情境、閱讀理解短文、Boss 綜合題組——token 花在刀口上。
+
+## 七、三、五年級進階與英文學科補充（2026-12-24 增補）
+
+小孩為國小三年級與五年級，題目需較難並含英文。國小英語課綱門檻：畢業聽說讀應用 300 字、拼寫 180 字；1200 基本字彙為國中小範圍，五年級可往 800 常用字與 CEFR A1–A2 延伸。
+
+| 名稱 | 連結 | 內容規模 | 格式 | 授權 | 年級涵蓋 | 用途 |
+|---|---|---|---|---|---|---|
+| HowWeiChi-app/JuanGo | https://github.com/HowWeiChi-app/JuanGo | words.json 10,492 字含分級/例句/相似字，含教育部國中小 1200 基本字彙標記 | JSON | 程式 PolyForm Noncommercial；字表依原授權（教育部附錄五） | 國小–高中 | **直接用字表標記**：1200 字已整理成 JSON 省轉檔；程式不可商用不併入 |
+| skywind3000/ECDICT | https://github.com/skywind3000/ECDICT | 英漢辭典 340 萬+詞條，音標/詞性/詞頻/詞形變化/考試標籤 | CSV/SQLite | **MIT** | 全齡（以詞頻篩 A1–A2） | **直接用**：1200/800 字表補中文釋義、音標、詞形變化（過去式/複數）出文法題，簡體釋義需轉繁篩選 |
+| amirj4m/openjam | https://github.com/amirj4m/openjam | 英文單字資料庫，CEFR 分級/詞頻/主題/例句，目標 3 萬字 | JSON/SQL/API | **MIT**（含資料） | CEFR A1–C2 | 直接用：CEFR 分級對照年級難度（三年級 A1、五年級 A1–A2），例句出題 |
+| cagoooo/Word-Wiz-Kids | https://github.com/cagoooo/Word-Wiz-Kids | 國小英語單字平台，CSV 匯入、聽力測驗、錯題本 | Web/CSV | 取用前查 LICENSE（阿凱老師工具多為 MIT） | 國小 3–6 | 參考結構：聽力題型與 CSV 單字格式 |
+| cagoooo/pirls-questioncraft | https://cagoooo.github.io/Akai/tool/4/ | PIRLS 四層次閱讀理解出題（訊息提取/直接推論/詮釋整合/評估批判），依年級改寫文章 | Web/Next.js | 取用前查 LICENSE | 國小 3–6 | 參考結構：五年級閱讀 Boss 題組的四層次配比與解析寫法 |
+| openai/grade-school-math（GSM8K） | https://huggingface.co/datasets/openai/gsm8k | 8.5K 國小數學應用題（英文、多步驟推理） | JSONL | **MIT** | 國小高年級程度 | 直接用/改編：五年級進階應用題與 Boss 題，翻譯改寫成繁中情境；三年級挑單步驟題 |
+| SVAMP / MAWPS | https://github.com/LYH-YF/MWPToolkit | SVAMP 1,000 題、MAWPS 1,921 題數學文字題 | JSON | MIT | 國小 | 直接用/改編：三年級應用題變式（換數字/換問法）產生器種子 |
+| ASDiv（中研院） | 經 ThoughtSource 整合 | 國小各主題數學題，標年級/運算/解析 | JSON | CC BY-NC 4.0 | 國小 1–6 分級 | 條件式：非商用可用，年級標籤最完整；商用避開 |
+| zzqlwh/quanlan（全览数学） | https://github.com/zzqlwh/quanlan | 1–6 年級 1,712 題、428 知識點、基礎/標準/挑戰三級 | Web | All Rights Reserved（題目） | 國小 1–6（中國人教版） | 僅參考結構：三級難度配比與知識點圖譜，題目不可複製 |
+| 數學腦開發中（wuzongzhan） | https://wuzongzhan.github.io/courses/elementary/ | 台灣康軒/南一/翰林三版單元對照，小三–小六每單元 11–16 題、一題多解 | Web | 未明示 | 國小 3–6 | 參考結構：三、五年級單元清單與進階題型（一題多解）對照課本進度，題目自編 |
+
+### 三、五年級取用策略
+1. **英文**：JuanGo 的 1200 字 JSON 為底 + ECDICT 補釋義音標詞形 + openjam CEFR 分級定難度；三年級鎖基本字彙前段與自然發音，五年級加 800 常用字、過去式/比較級等文法題。
+2. **數學進階**：GSM8K 改編供五年級多步驟應用題，SVAMP 變式供三年級；計算題仍用產生器。
+3. **國語閱讀**：PIRLS 四層次配比出五年級閱讀題組，成語典供進階成語題。
+4. 授權地雷：ASDiv NC、quanlan 版權保留、JuanGo 程式非商用——只取資料/結構不複製題目程式。

@@ -1,0 +1,336 @@
+{
+  "subject": "chinese",
+  "grade": 5,
+  "questions": [
+    {
+      "id": "chinese-g5-rhet-001",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「月亮像一面銀盤掛在天空」用了什麼修辭？",
+      "answer": 1,
+      "explanation": "把月亮比作銀盤，是譬喻。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "擬人",
+        "譬喻",
+        "排比",
+        "誇飾"
+      ],
+      "curriculumCodes": [
+        "Ac-III"
+      ]
+    },
+    {
+      "id": "chinese-g5-rhet-002",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「風兒輕輕地唱著歌」用了什麼修辭？",
+      "answer": 1,
+      "explanation": "把風當作會唱歌的人，是擬人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "譬喻",
+        "擬人",
+        "對偶",
+        "設問"
+      ],
+      "curriculumCodes": [
+        "Ac-III"
+      ]
+    },
+    {
+      "id": "chinese-g5-idiom-003",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「他說話總是拐彎抹角」中「拐彎抹角」的意思是？",
+      "answer": 1,
+      "explanation": "拐彎抹角形容說話不直截了當。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "走路不直",
+        "說話不直接",
+        "很會迷路",
+        "動作很慢"
+      ],
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "chinese-g5-read-004",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "短文：老船長說，海圖只能告訴你方向，真正讓船回港的，是每天檢查繩索的習慣。作者想表達的是？",
+      "answer": 1,
+      "explanation": "文章強調平日檢查的習慣才是安全關鍵。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "海圖沒有用",
+        "日常的謹慎比工具更重要",
+        "船長很老",
+        "繩索很貴"
+      ],
+      "curriculumCodes": [
+        "Ba-III"
+      ]
+    },
+    {
+      "id": "chinese-g5-vocab-005",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "下列哪個詞語的用法正確？",
+      "answer": 1,
+      "explanation": "敷衍指做事不認真，「不能敷衍了事」用法正確。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "他做事非常敷衍，所以大家都稱讚他。",
+        "這件工作需要耐心，不能敷衍了事。",
+        "敷衍的陽光照進房間。",
+        "他敷衍地跑得飛快。"
+      ],
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "chinese-g5-sent-006",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "把「小龍打敗了霧怪」改成被動句，正確的是？",
+      "answer": 0,
+      "explanation": "被動句主詞是受詞「霧怪」，動作執行者是小龍。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "霧怪被小龍打敗了。",
+        "小龍被霧怪打敗了。",
+        "打敗了霧怪小龍。",
+        "霧怪打敗了小龍。"
+      ],
+      "curriculumCodes": [
+        "Ac-III"
+      ]
+    },
+    {
+      "id": "chinese-g5-idiom-007",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "形容事情到了最危急的時刻，成語是？",
+      "answer": 0,
+      "explanation": "千鈞一髮比喻情況極為危急。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "千鈞一髮",
+        "一帆風順",
+        "風平浪靜",
+        "安然無恙"
+      ],
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "chinese-g5-read-008",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "短文：圖書館延長開放到晚上九點後，借書人數增加了三成。下列推論最合理的是？",
+      "answer": 1,
+      "explanation": "人數增加顯示晚間時段符合更多讀者需求。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "大家都不喜歡白天",
+        "晚間開放方便了更多讀者",
+        "圖書館書變多了",
+        "借書不用還"
+      ],
+      "curriculumCodes": [
+        "Bc-III"
+      ]
+    },
+    {
+      "id": "chinese-g5-rhet-009",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「他的笑聲能震碎玻璃」用了什麼修辭？",
+      "answer": 1,
+      "explanation": "故意誇大笑聲的效果，是誇飾。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "譬喻",
+        "誇飾",
+        "擬人",
+        "排比"
+      ],
+      "curriculumCodes": [
+        "Ac-III"
+      ]
+    },
+    {
+      "id": "chinese-g5-vocab-010",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「謙虛」的相反詞是？",
+      "answer": 0,
+      "explanation": "謙虛的相反是驕傲自滿。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "驕傲",
+        "禮貌",
+        "安靜",
+        "勇敢"
+      ],
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "chinese-g5-idiom-011",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「亡羊補牢」給我們的啟示是？",
+      "answer": 1,
+      "explanation": "亡羊補牢比喻出了問題後想辦法補救，仍可避免更大損失。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "羊很難養",
+        "出錯後及時補救還不晚",
+        "不要養羊",
+        "補牆很累"
+      ],
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "chinese-g5-read-012",
+      "unitId": "chinese-III-reading",
+      "type": "choice",
+      "prompt": "短文：有人主張校園應全面禁用手機，理由是避免分心；也有人認為應教學生自律使用。作者的寫法是？",
+      "answer": 1,
+      "explanation": "短文並列正反兩種看法，是觀點呈現。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "只支持一方",
+        "呈現兩種觀點",
+        "講一個故事",
+        "介紹手機功能"
+      ],
+      "curriculumCodes": [
+        "Bd-III"
+      ]
+    },
+    {
+      "id": "chinese-g5-sent-013",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "下列哪一句沒有語病？",
+      "answer": 1,
+      "explanation": "「大約」與「整整」「左右」不可同時使用，第二句正確。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "他大約等了整整三小時左右。",
+        "他等了大約三小時。",
+        "他等了整整大約三小時。",
+        "他左右等了三小時整整。"
+      ],
+      "curriculumCodes": [
+        "Ac-III"
+      ]
+    },
+    {
+      "id": "chinese-g5-vocab-014",
+      "unitId": "chinese-III-vocab",
+      "type": "choice",
+      "prompt": "「這座橋歷經百年風雨仍屹立不搖」中「屹立」的意思是？",
+      "answer": 1,
+      "explanation": "屹立指高聳而穩固地立著。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "搖搖晃晃",
+        "高聳穩固地站立",
+        "慢慢倒下",
+        "被水沖走"
+      ],
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "chinese-g5-rhet-015",
+      "unitId": "chinese-III-rhetoric",
+      "type": "choice",
+      "prompt": "「讀書破萬卷，下筆如有神」主要強調什麼？",
+      "answer": 1,
+      "explanation": "詩句強調博覽群書對寫作的幫助。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "muse",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "choices": [
+        "書很重",
+        "大量閱讀能提升寫作",
+        "毛筆很好用",
+        "神明保佑"
+      ],
+      "curriculumCodes": [
+        "Ad-III"
+      ]
+    }
+  ]
+}
