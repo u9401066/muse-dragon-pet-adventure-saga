@@ -170,3 +170,17 @@
 | `map/rock-a.webp` | 岩石甲 | 276×208 WebP，透明背景 | 9884 | `c1c8bf429eb42a956e7e7acab4cabdf1c52d520069aa3bf26e1aa1860356b426` | ImageGen、ImageMagick，中古歐洲奇幻，粗圓岩石，邊緣覆苔，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/rock-b.webp` | 岩石乙 | 280×232 WebP，透明背景 | 9676 | `91496e6aab09cfa5e2d0b76975e12bbb4a3629ede8ea594cf3ee18ce3efbba41` | ImageGen、ImageMagick，中古歐洲奇幻，稜角岩塊與一線白色石英，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/cliff.webp` | 山壁 | 316×268 WebP，透明背景 | 15584 | `3253ee3287011b7f7a98d10e3e7e9f11fbdda73c0bef8e758e55264267e647b6` | ImageGen、ImageMagick，中古歐洲奇幻，直立陡峭灰色岩層，崖頂草皮，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `map/prop-barrel.webp` | 木桶 | 128×176 WebP，透明背景 | 9422 | `4c5dc59afb3afee1355e6ea0792573abcb8eecd1f9e391e1b962169c66ff6efe` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，三道鐵箍、木塞與橡木桶板 |
+| `map/prop-crate.webp` | 木箱 | 168×192 WebP，透明背景 | 12404 | `25e82e97b62771c7d5845c59b89a41aebf51dbddace97efcbd1dcc177147d658` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，交叉木撐、鐵護角 |
+| `map/prop-cart.webp` | 糧車 | 320×272 WebP，透明背景 | 25722 | `b3b03c5fc5a4d3218b2a7bb27bc76fc750a967be607d7d1bcbd7c1cd55c14fc4` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，兩輪木車、鐵箍輪輻與兩袋麥子 |
+| `map/prop-haystack.webp` | 乾草堆 | 240×256 WebP，透明背景 | 21250 | `c77b07339b69009117583bfe2fe60fb123d20263f8ba5ae0429e357c7b928be9` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，繩綁木樁與金黃色乾草 |
+| `map/prop-signpost.webp` | 木路標 | 240×240 WebP，透明背景 | 9480 | `27f1bef8616d4a9b3d80a0200df5fffe68025248abfdd0f7bf94bd8104334979` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，向左的留白箭頭木牌與鐵箍木柱 |
+| `map/prop-noticeboard.webp` | 告示板 | 264×248 WebP，透明背景 | 19252 | `09155323754d475d244a68d08ee483643405d1bc09692de0e8bf969579123a30` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，陶瓦小簷、三份留白羊皮紙、緋紅蠟印 |
+| `map/prop-brazier.webp` | 火盆 | 144×216 WebP，透明背景 | 11156 | `402a37d5ce09b0f038cb01e3d6c0c736bf3b625821279a757a83aef61f5b4da6` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，鍛鐵架、炭火與橘黃火舌 |
+| `map/prop-gravestone.webp` | 墓碑 | 136×168 WebP，透明背景 | 7764 | `0d529e5a9e44ef40bdf318ff8073950daec02a56621bd77e5a964306dc16180b` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，圓拱砂岩碑、淺雕麥穗與青苔 |
+| `map/prop-fence.webp` | 木柵欄 | 400×180 WebP，透明背景 | 23830 | `a1e2f72c75c0e6d2ade62c8fbba5a92b52f0f88709ed24232abf4e6e105a6a2b` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，四根木柱與兩根橫木、鍛鐵釘 |
+| `map/prop-stall.webp` | 市集攤位 | 388×320 WebP，透明背景 | 37402 | `818ec56f5a53d84925e3ac3cd55315eccc29cb6ebdce0735a9d96cfe31abe075` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，緋紅米白條紋棚布、木台、蘋果、梨與麵包 |
+| `map/prop-lamp.webp` | 街燈 | 112×336 WebP，透明背景 | 26368 | `1d71744794cfb8a3d57ee94dfde528c9152be22165cf8c2f201d92336ae1acaf` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，石座、木柱、尖頂銅燈，燈芯未點亮 |
+| `map/prop-lamp-lit.webp` | 街燈點亮 | 112×336 WebP，透明背景 | 26990 | `14732c14f45bfaf8b09038a732ad2effd4be3463d3809913affa616c9cb3b49d` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，石座、木柱、尖頂銅燈，玻璃內的燭光 |
+| `map/prop-chest.webp` | 木寶箱 | 208×216 WebP，透明背景 | 45120 | `d0bd5c2c840da36abb9fade94a480746ffa0612c16c165cd61eaadcdf9f3a883` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，胡桃木箱、弧形箱蓋、鐵箍與黃銅鎖孔 |
+| `map/prop-chest-open.webp` | 木寶箱開啟 | 208×216 WebP，透明背景 | 52120 | `0f242afde33f01bbd143dc26cf6d1a97f377e55aa06633fbe18a1a701b41e01f` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，胡桃木箱、弧形箱蓋向上掀起、內裡空蕩、鐵箍與黃銅鎖孔 |
