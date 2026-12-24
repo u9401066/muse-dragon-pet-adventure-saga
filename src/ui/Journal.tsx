@@ -1,21 +1,33 @@
-/** 旅人手札：路上拾來的文字（書庫短篇，docs/reading.md）與寫錯的題 */
+/** 旅人手札：旅途與託付、拾來的文字（書庫短篇，docs/reading.md）、證物、寫錯的題 */
 import { useState } from 'react';
 import type { Reading as Text } from '../content/schema.ts';
 import { finished, shelf } from '../engine/library.ts';
+import { beatOf, evidenceOf, stateOf } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
-import { lookup, readings } from './content.ts';
-import { Reading } from './StoryPanel.tsx';
+import { heardIn, journey, lookup, quests, readings, scriptOf, scripts, zoneById } from './content.ts';
+import { Page, Reading } from './StoryPanel.tsx';
+import { voice } from './voice.ts';
 
 const GENRE: Record<Text['genre'], string> = { tale: '傳說', letter: '書信', record: '紀錄', guide: '須知', notice: '告示', ballad: '歌謠', bestiary: '生靈志', debate: '爭論' };
 
-export function Journal({ save, onAnswer, onClose }: { save: SaveData; onAnswer: (id: string, choice: number) => void; onClose: () => void }) {
-  const [tab, setTab] = useState<'found' | 'missed'>('found');
+const TABS = [['road', '旅途'], ['found', '拾來的文字'], ['proof', '證物'], ['missed', '寫錯的題']] as const;
+
+export function Journal({ save, onAnswer, onDictate, onClose }: { save: SaveData; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onClose: () => void }) {
+  const [tab, setTab] = useState<(typeof TABS)[number][0]>('road');
+  const [proof, setProof] = useState<ReturnType<typeof evidenceOf>[number] | null>(null);
   const [open, setOpen] = useState<Text | null>(null);
   const { progress } = save;
   if (open) return <Reading key={open.readingId} node={open} found={open.found} onAnswer={onAnswer} onLeave={() => setOpen(null)} onDone={() => setOpen(null)} />;
 
+  if (proof) return <Page node={proof} done="夾回去" onDone={() => setProof(null)} />;
+
   const { fresh, read } = shelf(readings, save.player.grade, progress);
   const missed = progress.wrongBook.flatMap((id) => { const q = lookup(id); return q ? [{ id, ...q }] : []; });
+  const proofs = tab === 'proof' ? evidenceOf(scripts, progress) : [];
+  const known = quests.map((x) => ({ x, state: stateOf(x, progress) })), taken = known.filter((k) => k.state === 'taken'), closed = known.filter((k) => k.state === 'done');
+  const people = closed.flatMap(({ x }) => (x.remembers ? [x.remembers] : []));
+  const chapters = journey(save.player.grade).map((z) => { const s = progress.story[z.story], end = s?.ending; return { z, end, title: scriptOf(z.story).title, now: z.beats[s?.beat ?? 0]?.objective, begun: !!s && (s.beat > 0 || !!s.at) }; });
+  const listen = (id: string) => heardIn(scriptOf(id)).some((h) => voice.canSay(h.key)) && <button type="button" className="quiet small" onClick={() => onDictate(id)}>和希爾薇練聽寫</button>;
   const row = (r: Text) => (
     <button key={r.readingId} type="button" className="found" onClick={() => setOpen(r)}>
       <span><b>{r.title}</b><small>{GENRE[r.genre]}{finished(r, progress) && '　讀過了'}</small></span><span>{r.found}</span>
@@ -25,11 +37,22 @@ export function Journal({ save, onAnswer, onClose }: { save: SaveData; onAnswer:
     <section className="sheet">
       <h2>旅人手札</h2>
       <div className="tabs" role="tablist">
-        <button type="button" role="tab" aria-selected={tab === 'found'} onClick={() => setTab('found')}>拾來的文字</button>
-        <button type="button" role="tab" aria-selected={tab === 'missed'} onClick={() => setTab('missed')}>寫錯的題</button>
+        {TABS.map(([id, name]) => <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>{name}</button>)}
       </div>
       <div className="scroll">
-        {tab === 'found' ? <>
+        {tab === 'road' ? <>
+          {chapters.filter((c) => !c.end).map((c) => <article key={c.z.id}><p><b>{c.title}</b>　{c.z.name}</p><p className="soft">{c.begun ? c.now : `還沒去過${c.z.name}`}</p></article>)}
+          {taken.length > 0 && <h3>答應過的事</h3>}
+          {taken.map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{x.giver}</p><p>{x.note}</p><p className="soft">接下來：{beatOf(x, progress)?.objective}</p></article>)}
+          {people.length > 0 && <h3>想起來的人</h3>}
+          {people.map((p) => <article key={p.name}><p><b>{p.name}</b></p><p>{p.note}</p></article>)}
+          {(closed.length > 0 || chapters.some((c) => c.end)) && <h3>寫回書裡的事</h3>}
+          {chapters.filter((c) => c.end).map((c) => <article key={c.z.id}><p><b>{c.title}</b>　{c.z.name}</p>{listen(c.z.story)}</article>)}
+          {closed.map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{x.giver}</p>{listen(x.questId)}</article>)}
+        </> : tab === 'proof' ? <>
+          <p className="soft">{proofs.length > 0 ? '讀過的信、帳本和抄件都收在這裡。有人說的話和它對不上的時候，再拿出來看。' : '還沒有證物。讀過的信和帳本會收在這裡。'}</p>
+          {proofs.map((n) => <button key={n.title} type="button" className="found" onClick={() => setProof(n)}><span><b>{n.title}</b></span><span>{n.text.replaceAll('\n', ' ').slice(0, 34)}……</span></button>)}
+        </> : tab === 'found' ? <>
           <p className="soft">{fresh.length > 0 ? '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
           {fresh.map(row)}
           {read.length > 0 && <><h3>讀過的</h3>{read.map(row)}</>}

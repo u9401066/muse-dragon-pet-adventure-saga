@@ -275,6 +275,7 @@
         "Hello there! 鹽、貝殼、海風，我都背上山了。海風已經賣完。"
       ]
     },
+    {"id": "chest-ring", "kind": "chest", "sprite": "chest", "name": "河邊的小箱子", "at": [1, 17], "talk": ["箱蓋內側有一行小字：「撿到的人，請不要戴。」"], "loot": {"items": ["clinging-ring"]}},
     {
       "id": "chest-mill",
       "kind": "chest",

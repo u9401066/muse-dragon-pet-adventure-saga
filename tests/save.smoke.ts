@@ -239,3 +239,41 @@ describe('edge：伺服器結算（Muse space）', () => {
     expect(parseSave(JSON.parse(JSON.stringify(moved))).dragon).toMatchObject({ name: '小傢伙', needs: { hunger: 41, bond: 37 }, xp: 0 });
   });
 });
+
+describe('smoke：聽寫與字幕設定', () => {
+  const words: Content = { ...content, question: (id) => (id === 'listen:ch/n1' ? { subject: 'english', difficulty: 1, answer: -1, word: 'cold' } : content.question(id)) };
+  const go = (save: SaveData, a: GameAction) => apply(save, a, new Date('2026-12-25T02:00:00Z'), words);
+  test('大小寫與空白不影響；第一次聽對給一顆星莓；不能拿選項矇混', () => {
+    const s = defaultSave(), good = go(s, { type: 'dictate', id: 'listen:ch/n1', text: ' Cold ' });
+    expect([good.gains.berries, good.gains.xp > 0, good.save.progress.subjects.english.correct]).toEqual([1, true, 1]);
+    expect(go(good.save, { type: 'dictate', id: 'listen:ch/n1', text: 'cold' }).gains.berries).toBe(0);
+    expect(go(s, { type: 'dictate', id: 'listen:ch/n1', text: 'code' }).save.progress.wrongBook).toEqual(['listen:ch/n1']);
+    expect(go(s, { type: 'answer', id: 'listen:ch/n1', choice: 0 }).refused).toBe('unknown');
+  });
+  test('舊存檔沒有配音設定時補上預設值', () => {
+    const { voice: _v, subtitle: _s, ...settings } = defaultSave().settings;
+    expect(parseSave({ ...defaultSave(), settings }).settings).toMatchObject({ voice: true, subtitle: 'zh' });
+  });
+});
+
+describe('smoke：詛咒物品', () => {
+  const ring = { id: 'ring', name: '戒指', kind: 'gear', slot: 'charm', price: null, text: '重。', perk: { kind: 'time', amount: 0.2 }, curse: { side: { kind: 'pace', amount: 0.15 }, name: '墨影', intro: '一', inscription: '路遠慢慢走我等你', trueName: '真戒指', restored: '二', text: '三' } } as Item;
+  const plain = { id: 'plain', name: '羅盤', kind: 'gear', slot: 'charm', price: 80, text: '舊。', perk: { kind: 'pace', amount: 0.1 } } as Item;
+  const world: Content = { ...content, item: (id) => ({ ring, plain })[id] ?? content.item(id) };
+  const go = (save: SaveData, a: GameAction) => apply(save, a, new Date('2026-12-25T02:00:00Z'), world);
+  test('戴上有副作用、脫不下來也換不掉；贏了解咒戰才恢復，而且只給一次獎勵', () => {
+    let s = defaultSave(); s.inventory.push({ item: 'ring', count: 1 }, { item: 'plain', count: 1 });
+    s = go(s, { type: 'equip', item: 'ring' }).save;
+    expect(perksOf(s.equipment, world.item, s.progress.lifted)).toMatchObject({ time: 0.2, pace: -0.15 });
+    for (const item of ['ring', 'plain']) expect([go(s, { type: 'equip', item }).refused, s.equipment.charm]).toEqual(['cursed', 'ring']);
+    const free = go(s, { type: 'lift', item: 'ring' });
+    expect([free.gains.xp > 0, perksOf(free.save.equipment, world.item, free.save.progress.lifted).pace]).toEqual([true, 0]);
+    expect(go(free.save, { type: 'lift', item: 'ring' }).refused).toBe('unknown');
+    expect(go(free.save, { type: 'equip', item: 'plain' }).save.equipment.charm).toBe('plain');
+    expect(go(defaultSave(), { type: 'lift', item: 'ring' }).refused).toBe('unknown');
+  });
+  test('舊存檔沒有解咒紀錄時補成空的', () => {
+    const d = defaultSave(), { lifted: _l, ...progress } = d.progress;
+    expect(parseSave({ ...d, progress }).progress.lifted).toEqual([]);
+  });
+});

@@ -9,7 +9,6 @@ import { portraitOf } from './art.ts';
 import { ACTOR_ART, dragonActor } from './battle-art.ts';
 import { itemById } from './content.ts';
 import { iconOf } from './item-art.ts';
-import { SoundChoice, TimeChoice } from './Title.tsx';
 
 export const dragonImage = (stage: DragonStage, expr = 'neutral'): string =>
   (dragonActor(stage) === 'dragon' ? portraitOf('dragon', expr) : undefined) ?? ACTOR_ART[dragonActor(stage)]!.poses.idle;
@@ -24,8 +23,8 @@ function Bar({ label, value, max = 100, text, warn = false }: { label: string; v
   return <div className="need"><span>{label}</span><i role="meter" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={max}><b className={warn && value < 30 ? 'low' : ''} style={{ width: `${Math.min(100, (value / max) * 100)}%` }} /></i><span>{text ?? Math.round(value)}</span></div>;
 }
 
-export function Nest({ save, state, friends, act, onPractice, onEvolve, onClose }: {
-  save: SaveData; state: BookState; friends: Foe[]; act: (a: GameAction) => Result; onPractice: (f: Foe) => void; onEvolve: () => void; onClose: () => void;
+export function Nest({ save, state, friends, act, onPractice, onEvolve, onSettings, onClose }: {
+  save: SaveData; state: BookState; friends: Foe[]; act: (a: GameAction) => Result; onPractice: (f: Foe) => void; onEvolve: () => void; onSettings: () => void; onClose: () => void;
 }) {
   const [say, setSay] = useState<[string, string] | null>(null);
   const [n, setN] = useState(0);
@@ -61,8 +60,7 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onClose 
         {friends.length > 0 && <div className="grow"><h3>找夥伴練習</h3>
           <p className="soft">每位夥伴每天第一次練習贏了，會送你 1 顆星莓。</p>
           <div className="friends">{friends.map((f) => <button key={f.id} type="button" className="quiet" onClick={() => onPractice(f)}>{f.friend}{save.daily.practiced.includes(f.id) && <small>今天練過了</small>}</button>)}</div></div>}
-        <TimeChoice value={save.settings.time} onChange={(mode) => act({ type: 'time', mode })} />
-        <SoundChoice on={save.settings.sound} onChange={(on) => act({ type: 'sound', on })} />
+        <button type="button" className="quiet" onClick={onSettings}>設定與學習紀錄</button>
         <p className="soft" role="status">{STATE[state]}</p>
       </div>
       <button type="button" className="go" onClick={onClose}>繼續旅程</button>
