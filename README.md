@@ -54,6 +54,7 @@
 - [docs/bestiary.md](docs/bestiary.md) — 失名者圖鑑：十二隻對手的來歷、真名、招式與外觀
 - [docs/muse-tasks.md](docs/muse-tasks.md) — 給 Muse 的任務單：把養成接進 space
 - [docs/shop.md](docs/shop.md) — 商店與商品（商品由 Codex 負責）
+- [docs/production-list.md](docs/production-list.md) — **製作總表：怪物、塔主、場景、人物**（分七批）
 - [docs/codex-tasks.md](docs/codex-tasks.md) — 給 Codex 的平行工作包
 - [docs/audio.md](docs/audio.md) — 聲音：音效名稱、四首曲子、如何新增
 - [docs/art-tasks.md](docs/art-tasks.md) — 給 Codex 的美術任務單
