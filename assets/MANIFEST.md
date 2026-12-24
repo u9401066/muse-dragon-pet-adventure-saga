@@ -378,3 +378,9 @@
 | `items/item-yellow-oar-pennant.webp` | 槳上的黃旗 | 256×256 WebP，透明背景 | 8770 | `39ceab3454b48e862c624e28c57ef9b98f714df44ceb423a363bb80ad9da69eb` | ImageGen、ImageMagick，三燈港物品圖示，小木槳綁著有鹽漬的黃旗，花邊與袖套相同 |
 | `items/item-pocket-sheep.webp` | 船上的木羊 | 256×256 WebP，透明背景 | 12124 | `c07374e88a7b83ebc1114bca4379847e91694b2a7b35f92b3a791cc589820893` | ImageGen、ImageMagick，三燈港物品圖示，白木小羊，蹄下沾著炭灰 |
 | `items/item-split-homecoming-shell.webp` | 對半的貝殼 | 256×256 WebP，透明背景 | 12510 | `297bc947c50e0bf54c87de93e8947734a19ec9794bd741ec2c599f751003bba5` | ImageGen、ImageMagick，三燈港物品圖示，兩片碎殼上的淡紅紋路可以合在一起 |
+| `map/npc-martha.webp` | 三燈港地圖立牌，瑪莎，正面站姿 | 512x768 WebP | 8392 | `40a440d8ea73d83e46c156e214199f00ea434f1e12685221fc0ce77497469475` | ImageGen、ImageMagick，依 npc-martha 設定稿，中古寫實，灰棕低髻、深藍長裙、白圍裙，手擦木碗，正面站姿，墨線輪廓、透明底、無投影 |
+| `map/npc-martha-side.webp` | 三燈港地圖立牌，瑪莎，向右走 | 512x768 WebP | 8670 | `55e98d2f6f5af3c93e1a42201fea73493250833d42872a94b941cbc6b764755a` | ImageGen、ImageMagick，依 npc-martha 設定稿，中古寫實，灰棕低髻、深藍長裙、白圍裙，手擦木碗，向右走，墨線輪廓、透明底、無投影 |
+| `map/npc-martha-back.webp` | 三燈港地圖立牌，瑪莎，背面站姿 | 512x768 WebP | 7154 | `22216558f571dfa57945c19708d80dd69bd6d30307f4e90e28eb66a706b47582` | ImageGen、ImageMagick，依 npc-martha 設定稿，中古寫實，灰棕低髻、深藍長裙、白圍裙，手擦木碗，背面站姿，墨線輪廓、透明底、無投影 |
+| `map/npc-tilly.webp` | 三燈港地圖立牌，蒂莉，正面站姿 | 512x768 WebP | 7170 | `b5bb5731104c9cc7b1a49f8f5084765043d4e91271277cbb91c95d890a2face3` | ImageGen、ImageMagick，依 npc-tilly 設定稿，中古寫實，九歲雙辮紅髮帶、苔綠裙、寬圍裙、條紋襪，捧五只碗，正面站姿，墨線輪廓、透明底、無投影 |
+| `map/npc-tilly-side.webp` | 三燈港地圖立牌，蒂莉，向右走 | 512x768 WebP | 7596 | `aad20b5b7b129ffee219275c8941913f6c5bc8f600afd581df4bc76f3eae19b6` | ImageGen、ImageMagick，依 npc-tilly 設定稿，中古寫實，九歲雙辮紅髮帶、苔綠裙、寬圍裙、條紋襪，捧五只碗，向右走，墨線輪廓、透明底、無投影 |
+| `map/npc-tilly-back.webp` | 三燈港地圖立牌，蒂莉，背面站姿 | 512x768 WebP | 6700 | `0496082c7eda43acd60c063468f970b6a2b7fe9b639f645b6b80b148cea07966` | ImageGen、ImageMagick，依 npc-tilly 設定稿，中古寫實，九歲雙辮紅髮帶、苔綠裙、寬圍裙、條紋襪，捧五只碗，背面站姿，墨線輪廓、透明底、無投影 |

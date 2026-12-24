@@ -135,9 +135,15 @@ import npc1 from '../../assets/map/npc-bram.webp';
 import npc2 from '../../assets/map/npc-clerk.webp';
 import npc3 from '../../assets/map/npc-finn.webp';
 import npc4 from '../../assets/map/npc-glenn.webp';
-import npc5 from '../../assets/map/npc-mira.webp';
-import npc6 from '../../assets/map/npc-rose.webp';
-import npc7 from '../../assets/map/npc-thomas.webp';
+import npc5 from '../../assets/map/npc-martha-back.webp';
+import npc6 from '../../assets/map/npc-martha-side.webp';
+import npc7 from '../../assets/map/npc-martha.webp';
+import npc8 from '../../assets/map/npc-mira.webp';
+import npc9 from '../../assets/map/npc-rose.webp';
+import npc10 from '../../assets/map/npc-thomas.webp';
+import npc11 from '../../assets/map/npc-tilly-back.webp';
+import npc12 from '../../assets/map/npc-tilly-side.webp';
+import npc13 from '../../assets/map/npc-tilly.webp';
 import look0 from '../../assets/battle/looks/branch-breath.webp';
 import look1 from '../../assets/battle/looks/branch-hurt.webp';
 import look2 from '../../assets/battle/looks/branch-idle.webp';
@@ -298,9 +304,15 @@ export const NPC: Readonly<Record<string, string>> = {
   'clerk': npc2,
   'finn': npc3,
   'glenn': npc4,
-  'mira': npc5,
-  'rose': npc6,
-  'thomas': npc7,
+  'martha-back': npc5,
+  'martha-side': npc6,
+  'martha': npc7,
+  'mira': npc8,
+  'rose': npc9,
+  'thomas': npc10,
+  'tilly-back': npc11,
+  'tilly-side': npc12,
+  'tilly': npc13,
 };
 export const LOOK: Readonly<Record<string, string>> = {
   'branch-breath': look0,
