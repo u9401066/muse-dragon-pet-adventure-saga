@@ -66,7 +66,7 @@
 | `ch-g3-missing-sign--m05` | 轉折 | 雨裡的棗紅馬回過頭，鞍上木柱長出好多支空白木牌，韁繩拖在地上 | `lost-courier-horse` |
 | `ch-g3-missing-sign--t03` | 章回頁 | 馬廄門口，馬把鼻子擱在老信使肩上，韁繩垂到他手邊；鞍旁綁著一支沒有字的木牌 | `old-courier`、`lost-courier-horse` |
 | `ch-g3-missing-sign--t04` | 章回頁 | 夜裡的大廳，桌上排開一圈鑰匙，哈洛的手停在第六把上；窗邊的老客人望著外頭的黑 | `innkeeper`、`benno` |
-| `ch-g3-missing-sign--t05` | 章回頁 | 雨後清晨，大家閉著眼睛在路口慢慢轉身，陽光照在不同的臉頰上；多恩站在梯子上，貝絲遞釘子 | `old-courier`、`dorn`、`jamie`、`bess`、`marin` |
+| `ch-g3-missing-sign--t05` | 章回頁 | 雨後清晨，大家閉著眼睛在路口慢慢轉身，陽光照在不同的臉頰上；多恩站在梯子上，手裡的木牌插不下去，因為孔裡已經有一支 | `old-courier`、`dorn`、`jamie`、`pella`、`marin` |
 | `ch-g3-missing-sign--x01` | 結局 | 六支木牌都在柱子上，朝東南的那支是空白的，指著淡成白色的路 | `player`、`innkeeper` |
 | `ch-g3-missing-sign--y01` | 結局 | 傍晚，空著的孔裡掛著一盞小燈；窗裡看得見一支空白木牌靠在窗台，旁邊四根釘子 | `innkeeper` |
 
@@ -117,11 +117,11 @@
 | `q5-brothers-wall--j01` | 轉折 | 矮牆兩邊，兩兄弟各捏著半張紙條拼在牆頭，風把紙吹向同一邊，兩人同時伸手去按 | `ruben`、`ike` |
 | `q5-brothers-wall--j04` | 結局 | 第五段石牆換成一道矮木門，小灰第一個走過去；兩兄弟站在門兩邊，門上沒有門閂 | `ruben`、`ike` |
 | `q5-steady-shepherd--k09` | 結局 | 傍晚石屋門口，洛伊拿著洗過的鞋墊；葛妲把椅子往外拉，桌上一碗新倒的羊奶 | `cairn-man`、`shepherd` |
-| `q3-always-east--c02` | 轉折 | 路標底下，王國地圖攤在地上，三條棉線從三個方向拉過來，在一塊空白上靠攏；幾雙手按著紙角 | `dorn`、`bess`、`player` |
+| `q3-always-east--c02` | 轉折 | 路標底下，王國地圖攤在地上，三條棉線照 `kingdom.json` 的真實方位拉過來：雷痕崖往正南、三燈港往東偏北 13 度、旅店往東偏南 23 度，在右下方一塊空白上靠攏；幾雙手按著紙角 | `dorn`、`pella`、`player` |
 | `q3-always-east--t01` | 章回頁 | 里程石背後刻滿小水波，老客人的手指按在上面；哈洛提著燈，從紅背心裡掏出皺掉的信 | `benno`、`innkeeper` |
 | `q3-always-east--d06` | 結局 | 空白木牌上刻了一扇亮著燈的小窗子，班諾站在梯子上，手裡拿著刻刀 | `benno` |
 | `q3-misplaced-letter--b01` | 轉折 | 櫃台上三隻錫杯疊成歪歪的小人，扳著杯耳數數，哈洛站在旁邊滿臉通紅 | `tankard-imp`、`innkeeper` |
-| `q3-misplaced-letter--d06` | 轉折 | 貝絲站在窗邊讀信，笑得麵粉飛了滿臉 | `bess` |
+| `q3-misplaced-letter--d06` | 轉折 | 佩拉站在窗邊讀信，笑得麵粉飛了滿臉 | `pella` |
 | `q3-misplaced-letter--d11` | 結局 | 傍晚，廚房窗台上一盞燈；路口另一頭，羅文放下鐵鎚抬起頭，另一手拿著用布包的蘋果餅 | `rowan` |
 
 ## 3. 戰鬥背景

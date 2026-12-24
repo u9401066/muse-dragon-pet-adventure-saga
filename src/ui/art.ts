@@ -6,7 +6,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   瑪莎: 'martha', 漢克: 'hank', 安諾: 'anno', 蒂莉: 'tilly', 歐文: 'shipwright',
   葛妲: 'shepherd', 席恩: 'cian', 魯本: 'ruben', 妮莎: 'nisha', 艾克: 'ike', 阿石: 'cairn-man',
   托本: 'torben', 艾妲: 'ada', 杜根: 'dugan',
-  哈洛: 'innkeeper', 老信使: 'old-courier', 多恩: 'dorn', 潔米: 'jamie', 貝絲: 'bess', 羅文: 'rowan', 老客人: 'benno',
+  哈洛: 'innkeeper', 老信使: 'old-courier', 多恩: 'dorn', 潔米: 'jamie', 佩拉: 'pella', 羅文: 'rowan', 老客人: 'benno',
 };
 /** 沒有這個表情時，依序改用相近的 */
 const NEAR: Readonly<Record<string, readonly string[]>> = {

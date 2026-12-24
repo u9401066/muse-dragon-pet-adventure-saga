@@ -412,17 +412,17 @@
 - 立繪：neutral
 - 外觀：`a retired courier of seventy-five, cropped white hair, wind-cracked face, faded courier mantle, a single leather mail satchel`
 
-### 貝絲 `bess`
+### 佩拉 `pella`
 
-岔路旅店的廚娘。四十歲，女，1.62 公尺。
+岔路旅店的廚娘，和哈洛沒有親戚關係。四十八歲，女，1.62 公尺。
 
 - 臉與髮：紅褐色頭髮包在頭巾裡，臉頰常沾著麵粉
 - 衣著：芥末黃洋裝、大口袋白圍裙
-- 隨身物：半滿的湯瓢；右手背有一道舊燙傷
-- 姿態與脾氣：說話很大聲，罵完人會多給半瓢湯
+- 隨身物：半滿的湯勺；右手背有一道舊燙傷
+- 姿態與脾氣：說話很大聲，罵完人會多給半勺湯；記得每位客人愛吃什麼
 - 關係：和哈洛共事二十年；羅文喜歡她
 - 立繪：neutral、smile、surprised
-- 外觀：`a hearty inn cook of forty, auburn hair wrapped in a kerchief, flour on her cheek, mustard yellow dress, big-pocketed white apron, holding a soup ladle, an old burn scar on the back of her right hand`
+- 外觀：`a hearty inn cook of forty-eight, auburn hair wrapped in a kerchief, flour on her cheek, mustard yellow dress, big-pocketed white apron, holding a soup ladle, an old burn scar on the back of her right hand`
 
 ### 潔米 `jamie`
 
@@ -450,15 +450,15 @@
 
 ### 羅文 `rowan`
 
-釘馬蹄鐵的人，在岔路口長大。三十八歲，男，1.83 公尺。
+釘馬蹄鐵的人，在岔路口長大。四十五歲，男，1.83 公尺。
 
 - 臉與髮：紅褐短髮，耳朵很容易紅
 - 衣著：灰色粗布衣、深褐皮圍裙
 - 隨身物：一把小鐵鎚；手指染著黑
 - 姿態與脾氣：個子大、聲音小，和馬說話比和人說話順
-- 關係：暗自喜歡貝絲
+- 關係：暗自喜歡佩拉
 - 立繪：neutral、sad、surprised、smile
-- 外觀：`a big shy farrier of thirty-eight, short rusty hair, ears turning red, grey work shirt, dark leather apron, small hammer, soot-stained fingers`
+- 外觀：`a big shy farrier of forty-five, short rusty hair, ears turning red, grey work shirt, dark leather apron, small hammer, soot-stained fingers`
 
 ### 班諾 `benno`
 

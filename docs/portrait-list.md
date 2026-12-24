@@ -54,8 +54,8 @@
 | `old-courier` | 老信使，七十五歲，男 | 全白短髮，褪色披肩，只剩一只的信袋 | `neutral`、`sad`、`smile` | 待畫 |
 | `jamie` | 潔米，馬廄的女孩，十二歲 | 辮子裡插著稻草，抱著量東西的長桿 | `neutral`、`smile` | 待畫 |
 | `dorn` | 多恩，車夫，三十五歲，男 | 頭巾、粗眉毛、肩上一截韁繩 | `neutral`、`smile` | 待畫 |
-| `bess` | 貝絲，廚娘，四十歲，女 | 包頭巾，臉上有麵粉，手裡一把湯瓢 | `neutral`、`smile`、`surprised` | 待畫 |
-| `rowan` | 羅文，釘蹄鐵的人，三十八歲，男 | 個子很大、耳朵很紅，皮圍裙和小鐵鎚 | `neutral`、`sad`、`surprised`、`smile` | 待畫 |
+| `pella` | 佩拉，廚娘，四十八歲，女 | 包頭巾，臉上有麵粉，手裡一把湯勺 | `neutral`、`smile`、`surprised` | 待畫 |
+| `rowan` | 羅文，釘蹄鐵的人，四十五歲，男 | 個子很大、耳朵很紅，皮圍裙和小鐵鎚 | `neutral`、`sad`、`surprised`、`smile` | 待畫 |
 | `benno` | 老客人（班諾），木匠，六十八歲，男 | 修短的灰白鬍子，望著遠處，腰間一把刻刀 | `neutral`、`gentle` | 待畫 |
 
 ## 補齊主角的表情
