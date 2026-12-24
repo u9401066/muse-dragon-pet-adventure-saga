@@ -224,3 +224,6 @@
 | `map/rock-a.webp` | 岩石甲 | 276×208 WebP，透明背景 | 9884 | `c1c8bf429eb42a956e7e7acab4cabdf1c52d520069aa3bf26e1aa1860356b426` | ImageGen、ImageMagick，中古歐洲奇幻，粗圓岩石，邊緣覆苔，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/rock-b.webp` | 岩石乙 | 280×232 WebP，透明背景 | 9676 | `91496e6aab09cfa5e2d0b76975e12bbb4a3629ede8ea594cf3ee18ce3efbba41` | ImageGen、ImageMagick，中古歐洲奇幻，稜角岩塊與一線白色石英，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/cliff.webp` | 山壁 | 316×268 WebP，透明背景 | 15584 | `3253ee3287011b7f7a98d10e3e7e9f11fbdda73c0bef8e758e55264267e647b6` | ImageGen、ImageMagick，中古歐洲奇幻，直立陡峭灰色岩層，崖頂草皮，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `foes/cairn-hound-blank.webp` | 石堆犬失名 | 1024×840 WebP，透明背景 | 143872 | `a37fba00d1862e8413d08d4eb8cb7c67ea73268ec5c578469ba877dd0479e924` | ImageGen、ImageMagick，中古奇幻圖鑑，石堆犬向左，後腿和尾巴褪成羊皮紙色，浮石以墨線相連，左上光、手繪墨線 |
+| `foes/cairn-hound-charge.webp` | 石堆犬蓄力 | 1024×840 WebP，透明背景 | 146546 | `400a7a9a53e3dabe5aeb1c2332be6007600d2edacf042b7d7697c49b5fc3cd2b` | ImageGen、ImageMagick，中古奇幻圖鑑，石堆犬向左，前腳壓低，背上石片豎起，左上光、手繪墨線 |
+| `foes/cairn-hound-restored.webp` | 石堆犬復名 | 1024×840 WebP，透明背景 | 93652 | `ebdf141c47780eb7e63f367241ff8f2ee99e7f2c491e06b9d66761fd3f3be919` | ImageGen、ImageMagick，中古奇幻圖鑑，石堆犬向左，石片歸位，端坐頂著一顆小石子，左上光、手繪墨線 |

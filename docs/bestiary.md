@@ -16,6 +16,7 @@
 | 忘了春天的老樹人 | 山野 | 3 | 冬眠一季逢春發芽 | 每 5 回合 | 石磨鎮南邊 |
 | 找不到城門的石像鬼 | 石造 | 5 | 守此門者不眠不休 | 每 3 回合 | 石磨鎮、無聲穀窖 |
 | 不肯卸甲的稻草騎士 | 山野 | 5 | 此倉日夜有人看守 | 每 3 回合 | 無聲穀窖 |
+| 守錯山頭的石堆犬 | 石造 | 5 | 疊石為記引人下山 | 每 3 回合 | 雷痕崖（待安置） |
 | 量不準的石製量麥斗 | 石造 | 5 | 滿斗刮平分毫不差 | 每 4 回合 | 無聲穀窖 |
 | 掙斷鎖鏈的魔導書頁 | 羊皮紙 | 5 | 此頁歸書永不離鏈 | 每 3 回合 | 無聲穀窖 |
 | 唱錯歌的船首塞壬像 | 海上 | 5 | 以歌引路不使船沉 | 每 4 回合 | 待安置 |
@@ -106,6 +107,18 @@
 | 長矛直刺 | 舉矛立誓 | 全力突刺 |
 
 外觀：a straw-stuffed knight in a faded blue tattered surcoat and dented great helm, straw poking from collar and sleeves, holding a long spear with a small crimson pennon, blank wooden plaque on its chest, 1.8 m tall
+
+## 石堆犬 `cairn-hound`
+
+石造・程度 5・1.3 公尺
+
+雷痕崖的牧羊人每次下山，經過岔路口，總要在石堆上添一塊石頭。疊得久了，石堆聽得懂羊鈴，一聽見就搖尾巴。牠最怕天黑了，還有一串鈴聲留在山上。失名那天，牠跑去找，守錯了山頭，等到肩上長出一層青苔。復名以後，牠坐回岔路口，鼻尖朝著下山的小徑。孩子踮起腳，往牠頭頂添了一顆小石子。那一晚，牠只敢搖尾巴。
+
+| 攻擊 | 蓄力 | 大招 |
+|---|---|---|
+| 石顎咬擊 | 抖落碎石 | 崩石奔襲 |
+
+外觀：a big loyal hound built from stacked trail-marker stones, flat grey slabs for ribs, lichen on the shoulders, pebble eyes, held together by balance alone, 1.3 m tall
 
 ## 量麥石斗 `grain-measure`
 

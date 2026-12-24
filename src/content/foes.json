@@ -81,6 +81,26 @@
       "friend": "稻草騎士"
     },
     {
+      "id": "cairn-hound",
+      "name": "守錯山頭的石堆犬",
+      "kind": "stone",
+      "level": 5,
+      "hp": 145,
+      "power": 16,
+      "intro": "牧羊人在岔路口疊的石頭，長出了四隻腳。牠記得要等人，卻忘了該在哪座山頭等。",
+      "restored": "石片一塊塊落回原處。石堆犬在下山的路口坐好，低下頭，讓孩子在牠頭上添了一顆小石子。",
+      "height": 1.3,
+      "lift": 0,
+      "inscription": "疊石為記引人下山",
+      "period": 3,
+      "moves": {
+        "attack": "石顎咬擊",
+        "charge": "抖落碎石",
+        "heavy": "崩石奔襲"
+      },
+      "friend": "石堆犬"
+    },
+    {
       "id": "grain-measure",
       "name": "量不準的石製量麥斗",
       "kind": "stone",
