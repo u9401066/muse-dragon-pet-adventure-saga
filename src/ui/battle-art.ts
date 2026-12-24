@@ -64,24 +64,12 @@ import tankardImp_restored from '../../assets/foes/tankard-imp-restored.webp';
 import chainedTome_blank from '../../assets/foes/chained-tome-blank.webp';
 import chainedTome_charge from '../../assets/foes/chained-tome-charge.webp';
 import chainedTome_restored from '../../assets/foes/chained-tome-restored.webp';
-import millBlade from '../../assets/items/item-mill-blade.webp';
-import ridgeSword from '../../assets/items/item-ridge-sword.webp';
-import doorShield from '../../assets/items/item-door-shield.webp';
-import weirShield from '../../assets/items/item-weir-shield.webp';
-import wheatKnot from '../../assets/items/item-wheat-knot.webp';
-import blueQuill from '../../assets/items/item-blue-quill.webp';
-import oldCompass from '../../assets/items/item-old-compass.webp';
-import roadMap from '../../assets/items/item-road-map.webp';
-import lookoutGlass from '../../assets/items/item-lookout-glass.webp';
-import woolCape from '../../assets/items/item-wool-cape.webp';
-import guardScarf from '../../assets/items/item-guard-scarf.webp';
-import sheepBell from '../../assets/items/item-sheep-bell.webp';
-import shipBell from '../../assets/items/item-ship-bell.webp';
 import type { Perks } from '../engine/gear.ts';
 import { itemFileSchema, type Gear } from '../content/schema.ts';
 import gearFile from '../content/gear.json';
 import { type DragonStage, type SaveData, type Slot } from '../save/types.ts';
-import { BACKDROP, LOOK } from './art-list.ts';
+import { files as goods } from '../content/goods/index.ts';
+import { BACKDROP, ITEM, LOOK } from './art-list.ts';
 import dragonIdle from '../../assets/battle/actors/dragon-idle.webp';
 import juvenileIdle from '../../assets/battle/actors/juvenile-idle.webp';
 import sylvieIdle from '../../assets/battle/actors/sylvie-idle.webp';
@@ -139,24 +127,11 @@ export const FOES: Record<string, { blank: string; charge: string; restored: str
 export const SCENES: Record<string, string> = { ...BACKDROP, millstone: BACKDROP['millstone-dawn']! };
 
 export type BattleEquipment = Partial<SaveData['equipment']>;
-const icons: Record<string, string> = {
-  'mill-blade': millBlade,
-  'ridge-sword': ridgeSword,
-  'door-shield': doorShield,
-  'weir-shield': weirShield,
-  'wheat-knot': wheatKnot,
-  'blue-quill': blueQuill,
-  'old-compass': oldCompass,
-  'road-map': roadMap,
-  'lookout-glass': lookoutGlass,
-  'wool-cape': woolCape,
-  'guard-scarf': guardScarf,
-  'sheep-bell': sheepBell,
-  'ship-bell': shipBell,
-};
-export const wardrobe = itemFileSchema.parse(gearFile).items
-  .filter((g): g is Gear => g.kind === 'gear' && !!icons[g.id])
-  .map((g) => ({ ...g, url: icons[g.id]! }));
+// 行囊和試穿使用同一份圖表。只有已量好穿戴座標的部位才出現在戰鬥中。
+const fittedSlots = new Set<Slot>(['weapon', 'shield', 'charm', 'cape', 'bell']);
+export const wardrobe = [gearFile, ...goods].flatMap(file => itemFileSchema.parse(file).items)
+  .filter((g): g is Gear => g.kind === 'gear' && fittedSlots.has(g.slot) && !!ITEM[g.id])
+  .map(g => ({ ...g, url: ITEM[g.id]! }));
 export type Worn = typeof wardrobe[number];
 
 export function wornItems(gear: BattleEquipment): Worn[] {
@@ -204,12 +179,19 @@ const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
   'juvenile-breath': neck(743,624,.39),
   'juvenile-hurt': neck(652,710,.2),
 };
+// 以商品圖的 512 × 512 參考座標記下劍鍔中心、劍尖。
+const blades: Readonly<Record<string, [number, number, number, number]>> = {
+  'mill-blade': [151, 363, 470, 32],
+  'ridge-sword': [145, 361, 476, 32],
+  'debt-sword': [188, 307, 497, 21],
+  'granary-watch-blade': [146, 354, 493, 13],
+};
 export function mountOf(texture: string, item: Worn): Mount | undefined {
   const slot = item.id === 'guard-scarf' ? 'scarf' : item.slot;
   const mount = mounts[texture.replace(/^actor-/, '').replace(/^juvenile-[a-z]+-/, 'juvenile-')]?.[slot];
   if (!mount || slot !== 'weapon') return mount;
   // 商品圖上劍身朝右上方，旋轉後讓劍鍔到劍尖對準底圖。
-  const [gx, gy, tx, ty] = item.id === 'mill-blade' ? [151, 363, 470, 32] : [145, 361, 476, 32];
+  const [gx, gy, tx, ty] = blades[item.id] ?? [145, 361, 476, 32];
   const dx = tx - gx, dy = ty - gy;
   return {
     ...mount, originX: gx / 512, originY: gy / 512,
