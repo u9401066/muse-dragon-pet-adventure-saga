@@ -1,0 +1,2939 @@
+{
+  "subject": "english",
+  "grade": 5,
+  "questions": [
+    {
+      "id": "english-g5-own-001",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個字的 ea，唸起來和 bread 的 ea 一樣？",
+      "choices": [
+        "eat",
+        "head",
+        "clean",
+        "sea"
+      ],
+      "answer": 1,
+      "explanation": "bread 和 head 的 ea 都唸短音，像 bed 的 e。sea、eat、clean 的 ea 唸長音，和 bee 的 ee 一樣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-own-002",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "knife 開頭的 k 不發音。哪一個字開頭的 k 也不發音？",
+      "choices": [
+        "key",
+        "kite",
+        "know",
+        "king"
+      ],
+      "answer": 2,
+      "explanation": "字首 kn 的 k 不發音，know 和 knife 都是這樣。kite、king、key 後面不是接 n，k 要唸出來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-own-003",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個字開頭的 th，唸起來和 three 的 th 一樣？",
+      "choices": [
+        "this",
+        "that",
+        "they",
+        "think"
+      ],
+      "answer": 3,
+      "explanation": "three 和 think 的 th 只送氣，喉嚨不振動。this、they、that 的 th 喉嚨會振動，摸喉嚨就能分辨。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-own-004",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個字的 oo，唸起來和 book 的 oo 一樣？",
+      "choices": [
+        "good",
+        "food",
+        "moon",
+        "school"
+      ],
+      "answer": 0,
+      "explanation": "book 和 good 的 oo 唸得短。food、moon、school 的 oo 唸得長，嘴巴也比較圓。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-own-005",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個字和 night 押韻（從母音到字尾的音相同）？",
+      "choices": [
+        "right",
+        "eight",
+        "eat",
+        "sit"
+      ],
+      "answer": 0,
+      "explanation": "night 和 right 都有 -ight，尾音相同。eight 雖然也有 -ight，但它和 late 押韻，是要特別記住的字。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-own-006",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個字開頭的音，和 photo 開頭的音一樣？",
+      "choices": [
+        "hat",
+        "fish",
+        "pig",
+        "park"
+      ],
+      "answer": 1,
+      "explanation": "ph 合起來唸成 f 的音，所以 photo 和 fish 開頭同音。不要看到 p 就唸成 pig 的音。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-own-007",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "not 的字尾加上 e，變成 note。中間的 o 會怎麼變？",
+      "choices": [
+        "變成短音，像 hot",
+        "變成不發音的字母",
+        "變成長音，像字母 O",
+        "唸法完全沒有改變"
+      ],
+      "answer": 2,
+      "explanation": "字尾的 e 不發音，但會讓前面的母音唸長音，像字母自己的名稱。所以 note 不能照 not 的短音來唸。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-own-008",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個字的 ar，唸起來和 car 的 ar 一樣？",
+      "choices": [
+        "dollar",
+        "library",
+        "warm",
+        "park"
+      ],
+      "answer": 3,
+      "explanation": "car 和 park 的 ar 嘴巴張得很大。warm 的 ar 像 for 的 or，dollar 和 library 的 ar 也都不同，看到 ar 不能只有一種唸法。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-own-009",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個字開頭的 c，唸起來和 sit 的 s 一樣？",
+      "choices": [
+        "cut",
+        "cold",
+        "cake",
+        "city"
+      ],
+      "answer": 3,
+      "explanation": "c 後面接 i 時，常唸成 s 的音，所以 city 的開頭像 s。c 後面接 a、o、u 時，常唸成 k 的音。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-own-010",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個字開頭的 g，唸起來和 jump 的 j 一樣？",
+      "choices": [
+        "goat",
+        "gym",
+        "game",
+        "girl"
+      ],
+      "answer": 1,
+      "explanation": "gym 的 g 唸成 j 的音。girl、goat、game 的 g 都唸像 go 的 g，這是比較常見的唸法。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-own-011",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個字開頭的音，和 who 開頭的音一樣？",
+      "choices": [
+        "what",
+        "where",
+        "home",
+        "water"
+      ],
+      "answer": 2,
+      "explanation": "who 的 wh 唸成 h 的音，和 home 一樣。what 和 where 雖然也是 wh 開頭，卻唸成 w 的音。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-own-012",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "cats 的字尾 s 唸得像 sit 的 s。哪一個字的字尾 s 不一樣，唸得像 zoo 的 z？",
+      "choices": [
+        "cups",
+        "maps",
+        "books",
+        "dogs"
+      ],
+      "answer": 3,
+      "explanation": "g 發音時喉嚨會振動，後面的 s 就唸成 z 的音。k、p、t 是無聲的子音，後面的 s 仍唸 s。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-own-013",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個動詞加上 -ed 之後，會多出一個音節？",
+      "choices": [
+        "jump → jumped",
+        "play → played",
+        "want → wanted",
+        "wash → washed"
+      ],
+      "answer": 2,
+      "explanation": "字尾是 t 或 d 的動詞，加 -ed 會多唸一個音節，所以 want-ed 有兩個音節。played、washed、jumped 都還是一個音節。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-own-014",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "下列哪一組的兩個字，重音的位置「相同」？",
+      "choices": [
+        "computer 和 tomato",
+        "banana 和 elephant",
+        "hospital 和 tomato",
+        "computer 和 animal"
+      ],
+      "answer": 0,
+      "explanation": "com-PU-ter 和 to-MA-to 都是中間最重，banana 也是。animal、hospital、elephant 雖然也有三個音節，重音卻在第一個。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-015",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "把下列四個字唸出來，哪一個字的音節「最多」？",
+      "choices": [
+        "breakfast",
+        "animal",
+        "straight",
+        "sandwich"
+      ],
+      "answer": 1,
+      "explanation": "an-i-mal 有三個音節。breakfast 和 sandwich 都是兩個，straight 只有一個；字母多不代表音節多，要數聽到幾次母音。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-016",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個字裡面的 l 不發音？",
+      "choices": [
+        "cold",
+        "walk",
+        "milk",
+        "help"
+      ],
+      "answer": 1,
+      "explanation": "walk 的 l 不發音，talk 也是一樣。milk、help、cold 的 l 都要唸出來。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-own-017",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個字的母音，唸起來和 shoe 一樣？",
+      "choices": [
+        "blue",
+        "note",
+        "shop",
+        "show"
+      ],
+      "answer": 0,
+      "explanation": "shoe 和 blue 拼法不同，母音卻都像 food 的 oo。show 只是開頭和 shoe 一樣，母音不同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-own-018",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個字的 ou，唸起來和 house 的 ou 一樣？",
+      "choices": [
+        "four",
+        "soup",
+        "young",
+        "mouse"
+      ],
+      "answer": 3,
+      "explanation": "house 和 mouse 的 ou 同音。soup 的 ou 像 food 的 oo，young 像 cup 的 u，four 像 for，同樣的拼法有好幾種唸法。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-own-019",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個字的母音，唸起來和 bird 的 ir 一樣？",
+      "choices": [
+        "car",
+        "fire",
+        "nurse",
+        "door"
+      ],
+      "answer": 2,
+      "explanation": "ir、ur、er 常常唸成同一個音，所以 bird 和 nurse 的母音相同。fire 裡面也有 ir，但後面有 e，唸法就不同了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-own-020",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "下列哪一組的兩個字，th 的唸法「相同」？",
+      "choices": [
+        "mouth 和 these",
+        "this 和 mother",
+        "three 和 they",
+        "thank 和 that"
+      ],
+      "answer": 1,
+      "explanation": "this 和 mother 的 th 喉嚨都會振動。three、thank、mouth 的 th 喉嚨不振動，和後面那個字不同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-own-021",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "問別人 Are you hungry? 時，句尾的語調通常會怎樣？",
+      "choices": [
+        "往上升",
+        "每個字都一樣高",
+        "往下降",
+        "完全沒有聲音"
+      ],
+      "answer": 0,
+      "explanation": "用 Are、Do、Can 等開頭，要回答 Yes 或 No 的問句，句尾通常往上升。What、Where 開頭的問句，句尾通常往下降。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-own-022",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "A: Is that your red bag?  B: No. It's my blue bag. B 說第二句話時，哪一個字應該唸得最重？",
+      "choices": [
+        "It's",
+        "my",
+        "bag",
+        "blue"
+      ],
+      "answer": 3,
+      "explanation": "A 說錯的是顏色，所以 B 要加重正確的顏色 blue，讓對方聽清楚。bag 兩個人都說過了，不是新的重點。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-023",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "哪一個字開頭的 s，唸起來和 ship 的 sh 一樣？",
+      "choices": [
+        "summer",
+        "salt",
+        "sugar",
+        "seven"
+      ],
+      "answer": 2,
+      "explanation": "sugar 的 s 唸成 sh 的音，是比較特別的字。summer、salt、seven 都唸成一般的 s，拼字時別把 sugar 寫成 sh 開頭。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-hard-001",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "規則：「字尾是 e 時，e 不發音，前面的母音唸長音。」下列哪一個字「不」符合這個規則？",
+      "choices": [
+        "have",
+        "cake",
+        "late",
+        "name"
+      ],
+      "answer": 0,
+      "explanation": "have 的字尾 e 不發音，可是 a 唸短音，是例外的字。name、late、cake 的 a 都唸長音，符合規則。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-hard-002",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "小安說：「兩個母音字母在一起時，都唸第一個字母的長音，像 rain、boat、tea。」哪一個字能證明這個規則有例外？",
+      "choices": [
+        "train",
+        "meat",
+        "coat",
+        "bread"
+      ],
+      "answer": 3,
+      "explanation": "bread 的 ea 唸短音，不是 e 的長音，所以是例外。train、coat、meat 都符合小安的說法，不能用來反駁他。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-hard-003",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "小華說：「ch 都唸得像 chair 的 ch。」哪一個字可以證明他說錯了？",
+      "choices": [
+        "children",
+        "school",
+        "lunch",
+        "teacher"
+      ],
+      "answer": 1,
+      "explanation": "school 的 ch 唸成 k 的音，和 chair 不同。lunch、teacher、children 的 ch 都和 chair 一樣，只能支持小華的說法。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-hard-004",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "小安聽寫時寫下：My sister is ate years old. 有一個字「聽對了，卻拼錯了」。應該改成哪一個字？",
+      "choices": [
+        "eat",
+        "late",
+        "eight",
+        "at"
+      ],
+      "answer": 2,
+      "explanation": "ate 和 eight 發音完全相同，但說年齡要用數字 eight（八）。ate 是 eat 的過去式，意思是「吃了」。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-005",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "有些字發音相同，意思卻不同。下列哪一句用錯了同音字？",
+      "choices": [
+        "I can hear the music from here.",
+        "They won the game last week.",
+        "She wants to buy a new hat.",
+        "We meat at the bus stop at nine."
+      ],
+      "answer": 3,
+      "explanation": "「見面」是 meet，meat 是「肉」，兩個字同音。其他三句的 hear（聽見）、buy（買）、won（贏了）都用對了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-006",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "washed、jumped 的 -ed 唸得像 t；played、cleaned 的 -ed 唸得像 d。依這個規律，helped 的 -ed 應該怎麼唸？",
+      "choices": [
+        "完全不發音，因為 e 不發音",
+        "像 t，因為 p 的喉嚨不振動",
+        "像 d，因為 p 的喉嚨會振動",
+        "多一個音節，因為 p 像字母 t"
+      ],
+      "answer": 1,
+      "explanation": "helped 和 jumped 的字尾一樣是 p，喉嚨不振動，所以 -ed 唸成 t 的音。只有 t 或 d 結尾的字，才會多一個音節。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-hard-007",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "猜猜看：It is something to eat. 它有三個音節，而且重音在第二個音節。它是哪一個字？",
+      "choices": [
+        "tomato",
+        "hamburger",
+        "noodles",
+        "sandwich"
+      ],
+      "answer": 0,
+      "explanation": "to-MA-to 有三個音節，中間最重。hamburger 也有三個音節，但重音在第一個；noodles 和 sandwich 都只有兩個音節。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-008",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "從 cat 開始：先把第一個音換掉，變成「帽子」；再在字尾加上 e，變成「討厭」。最後是哪一個字？",
+      "choices": [
+        "hat",
+        "cute",
+        "hate",
+        "late"
+      ],
+      "answer": 2,
+      "explanation": "cat 換開頭變成 hat（帽子），再加 e 變成 hate（討厭），a 也從短音變長音。hat 只做到第一步。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1",
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-hard-009",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "bread、eat、great、breakfast、tea 這五個字都有 ea。下列哪一組的兩個字，ea 唸法相同？",
+      "choices": [
+        "bread 和 breakfast",
+        "great 和 tea",
+        "bread 和 great",
+        "eat 和 breakfast"
+      ],
+      "answer": 0,
+      "explanation": "bread 和 breakfast 的 ea 都唸短音，像 bed 的 e。eat 和 tea 是長音，great 的 ea 又像 late 的 a，一共有三種唸法。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1",
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-hard-010",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "把 moon、cook、school、foot 依照 oo 的唸法分成兩組，哪一種分法正確？",
+      "choices": [
+        "四個字的唸法都相同",
+        "moon、cook／school、foot",
+        "moon、foot／cook、school",
+        "moon、school／cook、foot"
+      ],
+      "answer": 3,
+      "explanation": "moon 和 school 的 oo 唸得長，cook 和 foot 唸得短。只看拼法會以為四個都一樣，要唸出來才聽得出差別。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-hard-011",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "A: I'm from Japan.  B: Japan? B 只說了一個字，而且句尾的語調往上升。B 最可能想表達什麼？",
+      "choices": [
+        "命令對方馬上去日本",
+        "有點驚訝，想再確認一次",
+        "已經知道了，不想再聽",
+        "告訴對方自己是日本人"
+      ],
+      "answer": 1,
+      "explanation": "一個字的句尾往上升，像在發問，表示想確認剛才聽到的話。如果是平淡地說自己知道了，語調通常會往下降。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-4",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-012",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "A: ___  B: No, I want TWO pens. B 特別加重 two 這個字。A 剛才最可能說了什麼？",
+      "choices": [
+        "You want two books, right?",
+        "Do you have two pens?",
+        "You want three pens, right?",
+        "Does Amy want two pens?"
+      ],
+      "answer": 2,
+      "explanation": "B 加重 two，表示要更正的是數量，所以 A 把數量說錯了。如果 A 說 two books，B 應該加重的是 pens。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-3",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-013",
+      "unitId": "english-III-phonics",
+      "type": "choice",
+      "prompt": "規律：只有一個音節的短字，字尾 y 唸得像 my；兩個音節的字，字尾 y 常唸得像 happy。依照規律，cry 和 candy 的 y 怎麼唸？",
+      "choices": [
+        "cry 像 my，candy 像 happy",
+        "cry 像 happy，candy 像 my",
+        "cry 和 candy 都像 happy",
+        "cry 和 candy 都像 my"
+      ],
+      "answer": 0,
+      "explanation": "cry 只有一個音節，y 像 my；can-dy 有兩個音節，y 像 happy。要先數音節，再套用規律。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ab-III-2",
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g5-own-024",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "My sister ___ milk every morning.",
+      "choices": [
+        "drinks",
+        "drinking",
+        "is drink",
+        "drink"
+      ],
+      "answer": 0,
+      "explanation": "every morning 表示每天的習慣，用現在式；主詞 My sister 是第三人稱單數，動詞要加 s。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-025",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Listen! The baby ___.",
+      "choices": [
+        "cry",
+        "are crying",
+        "crying",
+        "is crying"
+      ],
+      "answer": 3,
+      "explanation": "Listen! 表示事情正在發生，要用「be 動詞＋動詞-ing」。The baby 是一個人，用 is；只寫 crying 少了 be 動詞。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-026",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "My parents ___ busy last night.",
+      "choices": [
+        "were",
+        "are",
+        "is",
+        "was"
+      ],
+      "answer": 0,
+      "explanation": "last night 是昨晚，要用過去式；parents 是兩個人，所以用 were，不是 was。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-027",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: ___ you watch TV last night?  B: Yes, I did.",
+      "choices": [
+        "Are",
+        "Do",
+        "Did",
+        "Were"
+      ],
+      "answer": 2,
+      "explanation": "last night 是過去，後面又有動詞 watch，問句用 Did 開頭，回答也是 did。Were 後面不能直接接 watch。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-028",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Ken 從來不喝咖啡。Ken ___ drinks coffee.",
+      "choices": [
+        "always",
+        "never",
+        "often",
+        "sometimes"
+      ],
+      "answer": 1,
+      "explanation": "never 是「從來不」。always 是總是，often 是常常，sometimes 是有時候，都表示他會喝咖啡。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-029",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: What ___ you do on Sundays?  B: I often go hiking.",
+      "choices": [
+        "is",
+        "are",
+        "do",
+        "does"
+      ],
+      "answer": 2,
+      "explanation": "on Sundays 是平常星期日的習慣，主詞 you 用 do。does 要用在 he、she、it 等第三人稱單數。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-030",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "We ___ pizza for lunch yesterday.",
+      "choices": [
+        "ate",
+        "eating",
+        "eats",
+        "eat"
+      ],
+      "answer": 0,
+      "explanation": "yesterday 表示昨天，eat 的過去式是 ate，不是加 -ed。eat 是現在式，用在平常的習慣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-031",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "My dog ___ like fish.",
+      "choices": [
+        "isn't",
+        "not",
+        "don't",
+        "doesn't"
+      ],
+      "answer": 3,
+      "explanation": "主詞 My dog 是第三人稱單數，否定用 doesn't，後面接原形 like。isn't 後面不能直接接動詞原形。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-032",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "I visited my grandma ___.",
+      "choices": [
+        "tomorrow",
+        "last weekend",
+        "next week",
+        "now"
+      ],
+      "answer": 1,
+      "explanation": "visited 是過去式，要搭配過去的時間 last weekend（上個週末）。next week 和 tomorrow 是未來，now 是現在。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-033",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: Is Amy reading a book?  B: ___",
+      "choices": [
+        "Yes, she is.",
+        "Yes, she did.",
+        "Yes, she does.",
+        "Yes, she reads."
+      ],
+      "answer": 0,
+      "explanation": "問句用 Is 開頭，簡答也用 is。用 Does 開頭的問句，才用 does 回答。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-034",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "My brother can ___ very fast.",
+      "choices": [
+        "runs",
+        "run",
+        "ran",
+        "running"
+      ],
+      "answer": 1,
+      "explanation": "can（能、會）後面要接動詞原形，不管主詞是誰，都不加 s 或 -ing。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-035",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Ben usually ___ to school, but he ___ a bus today. Look! He is on the bus now.",
+      "choices": [
+        "is walking, takes",
+        "walks, taking",
+        "walk, is taking",
+        "walks, is taking"
+      ],
+      "answer": 3,
+      "explanation": "usually 說的是平常的習慣，用 walks；現在正在搭車，用 is taking。兩格的時間不同，不能用同一種寫法。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-036",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Amy 上週的紀錄：wash the dishes 七天、walk the dog 兩天、play the piano 零天。她每週都是這樣。Which sentence is true?",
+      "choices": [
+        "Amy sometimes plays the piano.",
+        "Amy always washes the dishes.",
+        "Amy never walks the dog.",
+        "Amy always plays the piano."
+      ],
+      "answer": 1,
+      "explanation": "七天都洗碗，所以用 always。遛狗兩天是 sometimes，不是 never；彈琴零天才是 never。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-037",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: Your room is so clean!  B: Thanks. I ___ it this morning. It took one hour.",
+      "choices": [
+        "cleaned",
+        "am cleaning",
+        "cleans",
+        "clean"
+      ],
+      "answer": 0,
+      "explanation": "房間已經乾淨，而且 took 是過去式，表示打掃的事早上做完了，用 cleaned。am cleaning 是現在正在打掃。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-038",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: What did Amy do yesterday?  B: ___",
+      "choices": [
+        "She did baking a cake.",
+        "She bakes a cake.",
+        "She baked a cake.",
+        "She is baking a cake."
+      ],
+      "answer": 2,
+      "explanation": "問句用 did 問昨天做了什麼，回答要用過去式 baked。直述句不需要 did，也不能寫成 did baking。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-039",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "下列哪一個句子的文法正確？",
+      "choices": [
+        "Did he went to the park?",
+        "Did he go to the park?",
+        "Did he goes to the park?",
+        "Did he going to the park?"
+      ],
+      "answer": 1,
+      "explanation": "問句已經用 Did 表示過去，後面的動詞要用原形 go。最常見的錯是又寫成 went，等於把過去式說了兩次。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-040",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "There ___ a big tree here last year, but now there is a store.",
+      "choices": [
+        "were",
+        "are",
+        "was",
+        "is"
+      ],
+      "answer": 2,
+      "explanation": "last year 是去年，要用過去式；a big tree 是一棵，所以用 was。were 用在兩個以上的東西。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-041",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "哪一個動詞變成 -ing 時，要先「重複最後一個字母」？",
+      "choices": [
+        "rain",
+        "eat",
+        "read",
+        "sit"
+      ],
+      "answer": 3,
+      "explanation": "sit 只有一個短母音，再接一個子音，所以寫成 sitting。eat、read、rain 都有兩個母音字母，直接加 -ing 就好。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-042",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "哪一個動詞變成 -ing 時，要先「去掉字尾的 e」？",
+      "choices": [
+        "dance",
+        "play",
+        "see",
+        "sing"
+      ],
+      "answer": 0,
+      "explanation": "dance 的字尾 e 不發音，要去掉再加 -ing，寫成 dancing。see 的 ee 有發音，所以直接寫成 seeing。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-043",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: ___  B: I went to the beach.",
+      "choices": [
+        "Who did you go with?",
+        "Where did you go?",
+        "Where do you go?",
+        "When did you go?"
+      ],
+      "answer": 1,
+      "explanation": "回答的 went 是過去式，the beach 是地點，所以問 Where did you go?。When 要回答時間，Who 要回答人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-044",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "哪一個句子的字詞順序正確？",
+      "choices": [
+        "She gets up early always is.",
+        "She gets always up early.",
+        "She always gets up early.",
+        "Always gets she up early."
+      ],
+      "answer": 2,
+      "explanation": "always 這類表示頻率的字，通常放在一般動詞的前面。gets up 是一組，不能把 always 塞在中間。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-045",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: Can I turn off the TV?  B: No, please don't. Dad ___ the news.",
+      "choices": [
+        "is watching",
+        "watch",
+        "watched",
+        "watches"
+      ],
+      "answer": 0,
+      "explanation": "爸爸現在正在看，所以電視不能關，用 is watching。watched 表示已經看完了，那就可以關電視了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-046",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Today is Wednesday. Amy says, \"We had an English test yesterday.\" The test was on ___.",
+      "choices": [
+        "Monday",
+        "Thursday",
+        "Wednesday",
+        "Tuesday"
+      ],
+      "answer": 3,
+      "explanation": "今天是星期三，yesterday 是昨天，所以考試在星期二。Thursday 是明天，要用 tomorrow。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-014",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Tom usually drinks milk in the morning, but there is no milk at home today. He is drinking juice now. Which sentence is true?",
+      "choices": [
+        "Tom is drinking milk right now.",
+        "Tom drinks milk on most mornings.",
+        "Tom never drinks milk at home.",
+        "Tom drinks juice every morning."
+      ],
+      "answer": 1,
+      "explanation": "usually 表示平常大多喝牛奶。今天沒有牛奶才喝果汁，這只是現在的情形，不能說他每天早上都喝果汁。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-015",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "It was sunny all day yesterday. Amy: \"I flew a kite in the park.\" Ben: \"I stayed home and read.\" Ken: \"I got wet in the rain.\" 誰的話和天氣「不合」？",
+      "choices": [
+        "Ben",
+        "Amy",
+        "Ken",
+        "Amy and Ben"
+      ],
+      "answer": 2,
+      "explanation": "昨天整天都是晴天，不可能被雨淋濕，所以 Ken 的話不合。晴天可以放風箏，也可以選擇待在家裡看書。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-016",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Amy goes swimming every day. Ben never goes swimming. Cathy goes swimming more often than Ben, but not every day. Which sentence can be true?",
+      "choices": [
+        "Cathy always goes swimming.",
+        "Cathy doesn't swim at all.",
+        "Cathy never goes swimming.",
+        "Cathy sometimes goes swimming."
+      ],
+      "answer": 3,
+      "explanation": "Cathy 比從來不去的 Ben 多，所以不是 never；她又不是每天去，所以不是 always。只有 sometimes 符合兩個線索。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-017",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Dad washes the dishes at seven every evening. It's seven now, but Mom is washing the dishes. Dad is sick and is sleeping. What does Dad usually do at seven?",
+      "choices": [
+        "He helps Mom cook.",
+        "He sleeps in his room.",
+        "He washes the dishes.",
+        "He goes to see a doctor."
+      ],
+      "answer": 2,
+      "explanation": "usually 問的是平常的習慣，爸爸每天七點洗碗。睡覺是他今天生病才做的事，回答成現在的動作就錯了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-018",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "I ___ in Tainan when I was six, but now I ___ in Taipei.",
+      "choices": [
+        "live, lived",
+        "lived, lived",
+        "living, live",
+        "lived, live"
+      ],
+      "answer": 3,
+      "explanation": "when I was six 是過去，用 lived；now 是現在，用 live。一個句子裡有兩個時間，要分開判斷。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hard-019",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "下列哪一組對話「不合理」？",
+      "choices": [
+        "What did you do last night? — I watched TV.",
+        "What do you do on Sundays? — I'm playing baseball now.",
+        "Do you play baseball? — Yes, I sometimes do.",
+        "What are you doing? — I'm reading a story."
+      ],
+      "answer": 1,
+      "explanation": "What do you do on Sundays? 問平常星期日的習慣，不能回答現在正在做的事，應該說 I play baseball.。其他三組的時間都對得起來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hard-020",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Yesterday ___ Sunday. We ___ to the beach and ___ many pictures.",
+      "choices": [
+        "was, went, took",
+        "was, go, took",
+        "were, went, took",
+        "is, went, take"
+      ],
+      "answer": 0,
+      "explanation": "整段都在說昨天，三格都要用過去式：was、went、took。Yesterday 當作一天，用 was，不用 were。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "Ae-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-hard-021",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Dear Mom, I finished my homework. I'm walking the dog in the park now. I'll wash the dishes after dinner. Ben. 哪一件事 Ben 還沒開始做？",
+      "choices": [
+        "wash the dishes",
+        "do his homework",
+        "write to Mom",
+        "walk the dog"
+      ],
+      "answer": 0,
+      "explanation": "I'll 表示之後才要做，所以還沒洗碗。finished 是做完了，I'm walking 是正在做，都不是還沒開始。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "Ae-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-hard-022",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Amy came home at five. Her shoes and umbrella were wet. Now the sky is blue, and people are walking without umbrellas. What probably happened?",
+      "choices": [
+        "It is still raining now.",
+        "It rained, but it has stopped.",
+        "It was sunny all day long.",
+        "It will rain in ten minutes."
+      ],
+      "answer": 1,
+      "explanation": "雨傘和鞋子濕了，表示之前下過雨；現在天空是藍的、大家不撐傘，表示雨停了。只看濕雨傘，就會誤以為現在還在下雨。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-023",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Tom went to school yesterday. He didn't take the bus. He lost his bike last week, and his parents were not at home. How did he probably go to school?",
+      "choices": [
+        "He went by school bus.",
+        "His father drove him.",
+        "He walked to school.",
+        "He rode his bike."
+      ],
+      "answer": 2,
+      "explanation": "沒搭公車、腳踏車上週不見了，爸媽又不在家，剩下最可能的就是走路。要把每個線索都刪掉一個選項。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-024",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "I read a book on Monday. The next day, I went swimming. That was yesterday. Today I'm making a cake for tomorrow's party. When is the party?",
+      "choices": [
+        "On Wednesday.",
+        "On Friday.",
+        "On Tuesday.",
+        "On Thursday."
+      ],
+      "answer": 3,
+      "explanation": "星期一的隔天是星期二，那是昨天，所以今天是星期三，明天的派對在星期四。選星期三的人，是把做蛋糕的日子當成派對。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-025",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "把 She does her homework and goes to bed. 改成「昨天」的事，哪一句完全正確？",
+      "choices": [
+        "She does her homework and went to bed.",
+        "She did her homework and goed to bed.",
+        "She did her homework and goes to bed.",
+        "She did her homework and went to bed."
+      ],
+      "answer": 3,
+      "explanation": "兩個動作都在昨天，does 要改成 did，goes 要改成 went，不能只改一個。go 的過去式不是 goed。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hard-026",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: I didn't see you at the party yesterday.  B: I was there, but I left at six.  A: Oh! I got there at six thirty. Why didn't A see B?",
+      "choices": [
+        "A left before B got there.",
+        "A went to the wrong party.",
+        "B left before A got there.",
+        "B didn't go to the party."
+      ],
+      "answer": 2,
+      "explanation": "B 六點離開，A 六點半才到，所以 B 先走了，兩人沒遇到。B 說 I was there，表示他有去派對。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-047",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "We don't go to school ___ Sundays.",
+      "choices": [
+        "in",
+        "to",
+        "on",
+        "at"
+      ],
+      "answer": 2,
+      "explanation": "星期幾前面用 on。in 用在月份或季節，例如 in July；at 用在幾點鐘，例如 at eight。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-048",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "The bank is ___ the park and the school.（在兩者中間）",
+      "choices": [
+        "behind",
+        "under",
+        "across",
+        "between"
+      ],
+      "answer": 3,
+      "explanation": "between A and B 是「在 A 和 B 之間」。behind 是在後面，under 是在下面，都不會用 and 連接兩個地方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4",
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-049",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "We have lunch ___ noon.",
+      "choices": [
+        "at",
+        "in",
+        "of",
+        "on"
+      ],
+      "answer": 0,
+      "explanation": "noon（中午）是一個時間點，用 at。in 用在 the morning、the afternoon 這種一段時間。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-050",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "This bag is not expensive. It is ___.",
+      "choices": [
+        "heavy",
+        "short",
+        "new",
+        "cheap"
+      ],
+      "answer": 3,
+      "explanation": "expensive 是貴的，不貴就是 cheap（便宜的）。heavy 是重的，和價錢沒有關係。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-own-051",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "apple、banana、guava 都屬於哪一類？",
+      "choices": [
+        "vegetable",
+        "drink",
+        "fruit",
+        "animal"
+      ],
+      "answer": 2,
+      "explanation": "蘋果、香蕉和芭樂都是 fruit（水果）。vegetable 是蔬菜，不要因為都是植物就弄混。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-own-052",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "「七點三十分」還可以怎麼說？",
+      "choices": [
+        "three seven",
+        "half past seven",
+        "half past eight",
+        "seven thirteen"
+      ],
+      "answer": 1,
+      "explanation": "half 是一半，half past seven 是七點過了半小時，也就是 7:30。seven thirteen 是 7:13，thirteen 和 thirty 很容易聽錯。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-own-053",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "時鐘顯示 9:15，英文怎麼說？",
+      "choices": [
+        "nine fifteen",
+        "five fifteen",
+        "nine fifty",
+        "fifteen nine"
+      ],
+      "answer": 0,
+      "explanation": "先說小時，再說分鐘，9:15 是 nine fifteen。nine fifty 是 9:50，fifteen 和 fifty 的字尾不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-own-054",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "There are five ___ in the room.",
+      "choices": [
+        "childrens",
+        "childs",
+        "children",
+        "child"
+      ],
+      "answer": 2,
+      "explanation": "child 的複數是 children，不是加 s。five 表示有五個，所以不能用單數 child。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4",
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-055",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "The red bag is 200 dollars. The blue bag is 350 dollars. The red bag is ___ than the blue bag.",
+      "choices": [
+        "cheaper",
+        "more expensive",
+        "more cheap",
+        "cheapest"
+      ],
+      "answer": 0,
+      "explanation": "200 元比 350 元少，所以紅色的比較便宜，用 cheaper than。cheap 是短字，直接加 -er，不用 more。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-056",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "The cat is behind the sofa, and you are in front of the sofa. Why can't you see the cat?",
+      "choices": [
+        "The cat is on the sofa.",
+        "The sofa hides the cat.",
+        "You are behind the sofa.",
+        "The cat is next to you."
+      ],
+      "answer": 1,
+      "explanation": "貓在沙發後面、你在前面，沙發擋住了視線。hide 是「藏住、遮住」；on the sofa 是在沙發上，那就看得到了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-057",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "How ___ water do you drink every day?",
+      "choices": [
+        "old",
+        "long",
+        "many",
+        "much"
+      ],
+      "answer": 3,
+      "explanation": "water 不能一個一個數，問多少用 How much。How many 用在數得出來的東西，例如 How many cups。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-058",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "If yesterday was Monday, what day is tomorrow?",
+      "choices": [
+        "Thursday",
+        "Sunday",
+        "Wednesday",
+        "Tuesday"
+      ],
+      "answer": 2,
+      "explanation": "昨天是星期一，今天是星期二，明天就是星期三。選 Tuesday 是只算到今天。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-059",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "The movie starts at two forty. It is one hour and thirty minutes long. What time does it end?",
+      "choices": [
+        "At three ten.",
+        "At three seventy.",
+        "At four ten.",
+        "At four forty."
+      ],
+      "answer": 2,
+      "explanation": "2:40 加 1 小時是 3:40，再加 30 分鐘是 4:10。分鐘滿 60 要進成 1 小時，沒有 three seventy 這種時間。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-060",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "下列四個日期，哪一個在一年之中「最晚」？",
+      "choices": [
+        "August thirty-first",
+        "October first",
+        "September ninth",
+        "September nineteenth"
+      ],
+      "answer": 1,
+      "explanation": "月份的順序是 August、September、October，所以十月一日最晚。要先比月份，不能只看日期的數字大小。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-own-061",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "hand : glove = foot : ___",
+      "choices": [
+        "hat",
+        "finger",
+        "ring",
+        "sock"
+      ],
+      "answer": 3,
+      "explanation": "glove（手套）戴在手上，sock（襪子）穿在腳上。finger 是手指，ring 是戒指，都和手有關。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-own-062",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "哪一個字和其他三個「不同類」？",
+      "choices": [
+        "sunny",
+        "spring",
+        "winter",
+        "summer"
+      ],
+      "answer": 0,
+      "explanation": "summer、winter、spring 都是季節，sunny 是形容天氣晴朗。sunny 和 summer 長得像，意思卻不同類。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-own-063",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "For me, math is ___ than English.（easy → 比較簡單）",
+      "choices": [
+        "easiest",
+        "easier",
+        "more easy",
+        "easyer"
+      ],
+      "answer": 1,
+      "explanation": "easy 的字尾是子音加 y，要把 y 改成 i 再加 er，寫成 easier。easiest 是「最簡單」，後面不會接 than。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hard-027",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "（taller 比較高）Amy is taller than Ben. Ben is taller than Cathy. Dan is taller than Amy. Who is the second tallest?",
+      "choices": [
+        "Cathy",
+        "Amy",
+        "Ben",
+        "Dan"
+      ],
+      "answer": 1,
+      "explanation": "由高到矮是 Dan、Amy、Ben、Cathy，第二高的是 Amy。Dan 是最後才提到的，但他比 Amy 高，所以是最高的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-028",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "There are three shops in a row: a bookstore, a bakery and a flower shop. The bookstore is not next to the bakery. Which one is in the middle?",
+      "choices": [
+        "The flower shop.",
+        "The bookstore.",
+        "The bakery.",
+        "We can't know."
+      ],
+      "answer": 0,
+      "explanation": "書店和麵包店不相鄰，所以一定在兩端，花店在中間。如果書店或麵包店在中間，它就會和另外兩家都相鄰。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-029",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "Today is Friday, May tenth. Amy's party is in five days. When is the party?",
+      "choices": [
+        "Thursday, May fifteenth",
+        "Friday, May fifteenth",
+        "Wednesday, May fifteenth",
+        "Wednesday, May fourteenth"
+      ],
+      "answer": 2,
+      "explanation": "in five days 是五天後，10＋5＝15 日；星期五往後數五天是星期三。星期和日期都要一起推算。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-030",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "It has a face and two hands, but it has no eyes and no arms. You look at it when you don't want to be late. What is it?",
+      "choices": [
+        "A robot.",
+        "A monkey.",
+        "A doll.",
+        "A clock."
+      ],
+      "answer": 3,
+      "explanation": "時鐘的鐘面叫 face，指針叫 hands，怕遲到時會看它。機器人和娃娃也可能有臉和手，但和「怕遲到」無關。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-3",
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g5-hard-031",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "（cheaper 比較便宜）The cap is cheaper than the shirt. The socks are cheaper than the cap. The shoes are more expensive than the shirt. What is the cheapest thing?",
+      "choices": [
+        "The cap.",
+        "The socks.",
+        "The shoes.",
+        "The shirt."
+      ],
+      "answer": 1,
+      "explanation": "由便宜到貴是 socks、cap、shirt、shoes，所以襪子最便宜。帽子雖然比襯衫便宜，卻比襪子貴。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ad-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-032",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "（older 年紀較大，younger 年紀較小）Amy is eleven years old. Her brother is three years older than Amy. Her sister is five years younger than her brother. How old is her sister?",
+      "choices": [
+        "Nine.",
+        "Fourteen.",
+        "Six.",
+        "Nineteen."
+      ],
+      "answer": 0,
+      "explanation": "哥哥是 11＋3＝14 歲，妹妹是 14－5＝9 歲。六歲是直接用 Amy 的 11 去減 5，看錯了比較的對象。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-033",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "Ken's clock is ten minutes fast. The clock says 8:05 now. What time is it really?",
+      "choices": [
+        "Seven forty-five.",
+        "Eight five.",
+        "Eight fifteen.",
+        "Seven fifty-five."
+      ],
+      "answer": 3,
+      "explanation": "時鐘快十分鐘，表示它顯示的比真正的時間多十分鐘，所以要減回去，是 7:55。看到 fast 就加十分鐘，方向就反了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-034",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "There are three chairs in the room. My grandma, my parents, my sister and I each need one chair. How many more chairs do we need?",
+      "choices": [
+        "Five.",
+        "Three.",
+        "Two.",
+        "One."
+      ],
+      "answer": 2,
+      "explanation": "parents 是爸爸和媽媽兩個人，一共 1＋2＋1＋1＝5 人，5－3＝2。把 parents 當成一個人，就會算成 One。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-035",
+      "unitId": "english-III-words",
+      "type": "choice",
+      "prompt": "Look for the ball. It is not on the chair. It is not under the chair. The box is next to the chair, and the ball is not outside the box. Where is the ball?",
+      "choices": [
+        "Behind the chair.",
+        "In the box.",
+        "Under the box.",
+        "On the box."
+      ],
+      "answer": 1,
+      "explanation": "not outside the box 是「不在箱子外面」，所以在箱子裡面。on、under 的位置都還是在箱子外面。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-4",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-064",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Thank you for your help.  B: ___",
+      "choices": [
+        "Good morning.",
+        "I'm sorry.",
+        "Yes, please.",
+        "You're welcome."
+      ],
+      "answer": 3,
+      "explanation": "別人道謝時，回答 You're welcome.（不客氣）。Yes, please. 是接受別人的東西或幫忙時說的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-065",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Excuse me. Where is the restroom?  B: ___",
+      "choices": [
+        "It's very clean.",
+        "It's next to the library.",
+        "It's three o'clock.",
+        "It's my restroom."
+      ],
+      "answer": 1,
+      "explanation": "Where 問地點，所以回答在圖書館旁邊。三點鐘回答的是 What time，很乾淨回答的是 How。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-066",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "打電話時：A: Hello. May I speak to Amy, please?  B 就是 Amy，她應該怎麼說？",
+      "choices": [
+        "This is Amy.",
+        "She is Amy.",
+        "You are Amy.",
+        "That is Amy."
+      ],
+      "answer": 0,
+      "explanation": "在電話裡介紹自己要說 This is ...。用 She is Amy. 會變成在說另一個人。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-067",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: ___ is that girl?  B: She's my cousin.",
+      "choices": [
+        "What color",
+        "Where",
+        "When",
+        "Who"
+      ],
+      "answer": 3,
+      "explanation": "回答是「我的表妹」，問的是人，所以用 Who。Where 問地點，When 問時間。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "B-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-own-068",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: ___ is the music class?  B: It's on Monday afternoon.",
+      "choices": [
+        "What color",
+        "When",
+        "How much",
+        "Who"
+      ],
+      "answer": 1,
+      "explanation": "回答是星期一下午，問的是時間，用 When。How much 用來問價錢或分量。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-069",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "博物館的門口寫著：No Food or Drinks. 這是什麼意思？",
+      "choices": [
+        "食物和飲料今天免費",
+        "裡面有賣食物和飲料",
+        "不可以帶食物和飲料進去",
+        "食物和飲料已經賣完"
+      ],
+      "answer": 2,
+      "explanation": "標示上的 No ... 表示禁止，所以不能帶食物和飲料進去。它不是在說「沒有東西可以買」。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-own-070",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Go straight and turn right at the bank. 應該怎麼走？",
+      "choices": [
+        "直走，到銀行左轉",
+        "走到銀行裡面等人",
+        "直走，到銀行右轉",
+        "右轉，再直走到銀行"
+      ],
+      "answer": 2,
+      "explanation": "go straight 是直走，turn right 是右轉，at the bank 說明在哪裡轉彎。left 才是左邊，順序也不能顛倒。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-071",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: I'm sorry I'm late.  B: ___",
+      "choices": [
+        "That's OK.",
+        "Here you are.",
+        "Nice to meet you.",
+        "You're welcome."
+      ],
+      "answer": 0,
+      "explanation": "對方道歉時，可以說 That's OK.（沒關係）。You're welcome. 是回應道謝，不是回應道歉。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-072",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "店員問：May I help you? 你想買一件外套，應該怎麼回答？",
+      "choices": [
+        "Yes. I can help you, too.",
+        "Yes. I'm looking for a jacket.",
+        "No. This is not my jacket.",
+        "Yes. My jacket is at home."
+      ],
+      "answer": 1,
+      "explanation": "店員問需要什麼，要說 I'm looking for ...（我在找……）。May I help you? 不是請你去幫忙他。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-073",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Man: This T-shirt is too small for me.  Clerk: ___",
+      "choices": [
+        "OK. Here's a smaller one.",
+        "OK. Here's a cheaper one.",
+        "OK. Here's your change.",
+        "OK. Here's a bigger one."
+      ],
+      "answer": 3,
+      "explanation": "衣服太小，所以要換大一點的 bigger one。too small 是「太小」，客人沒有說太貴，不需要拿便宜的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-074",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "The library is across from the park and next to the bakery. Ken is at the library now. He wants some bread. Where should he go?",
+      "choices": [
+        "Across the street.",
+        "To the park.",
+        "Next door.",
+        "Back to school."
+      ],
+      "answer": 2,
+      "explanation": "麵包店就在圖書館旁邊（next to），所以去隔壁就行。對面（across from）的是公園，不是麵包店。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-075",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: How often do you visit your grandma?  B: ___",
+      "choices": [
+        "Twice a week.",
+        "At two o'clock.",
+        "For two hours.",
+        "Two years ago."
+      ],
+      "answer": 0,
+      "explanation": "How often 問多久一次，回答一週兩次 Twice a week。For two hours 回答的是 How long，不要只看到 two 就選。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-076",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: How long is the bus ride?  B: ___",
+      "choices": [
+        "At ten o'clock.",
+        "Ten dollars.",
+        "Ten years old.",
+        "About ten minutes."
+      ],
+      "answer": 3,
+      "explanation": "How long 在這裡問搭車要多久，所以回答大約十分鐘。At ten o'clock 是時刻，Ten dollars 是票價。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-own-077",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Do you want to go hiking tomorrow?  B: ___",
+      "choices": [
+        "Yes, I did. It was a lot of fun.",
+        "Sorry, I can't. I like hiking a lot.",
+        "Sorry, I can't. I have a piano lesson.",
+        "Yes, I do. I'm busy all day tomorrow."
+      ],
+      "answer": 2,
+      "explanation": "拒絕邀請時先說 Sorry，再說有鋼琴課的理由才合理。說好卻又整天很忙，前後矛盾；I did 說的是過去的事。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-078",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "My grandpa lives on a farm. He has ten cows and many chickens. He gets up at five every morning to feed them. I help him in summer. Why does Grandpa get up at five?",
+      "choices": [
+        "To go to school.",
+        "To feed the animals.",
+        "To cook breakfast.",
+        "To help a doctor."
+      ],
+      "answer": 1,
+      "explanation": "第三句說他五點起床餵牠們，them 指的是前面的牛和雞。文中沒有提到煮早餐。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-079",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "This is my turtle, Speedy. He is very slow. He eats vegetables and sleeps a lot. He likes to sit in the sun. Which sentence is true?",
+      "choices": [
+        "Speedy likes the sun.",
+        "Speedy eats only meat.",
+        "Speedy runs very fast.",
+        "Speedy does not sleep."
+      ],
+      "answer": 0,
+      "explanation": "He likes to sit in the sun. 表示牠喜歡曬太陽。牠的名字 Speedy 有「快」的意思，但文中說牠很慢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1"
+      ]
+    },
+    {
+      "id": "english-g5-own-080",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Menu: Noodles $60, Soup $30, Juice $25. Ken has 100 dollars. Which can he buy?",
+      "choices": [
+        "Two bowls of noodles.",
+        "Noodles, soup and juice.",
+        "Noodles and two juices.",
+        "Noodles and soup."
+      ],
+      "answer": 3,
+      "explanation": "60＋30＝90 元，沒有超過 100 元。兩份麵 120 元，三樣各一份 115 元，一份麵兩杯果汁 110 元，都不夠付。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-081",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "餐廳地上放著牌子：Wet Floor. 看到它，應該怎麼做？",
+      "choices": [
+        "快點跑過那個地方",
+        "慢慢走，小心滑倒",
+        "在那裡倒水洗地板",
+        "脫掉鞋子再進去"
+      ],
+      "answer": 1,
+      "explanation": "wet 是濕的，floor 是地板，牌子提醒地板濕滑，要慢慢走。跑過去最容易滑倒。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-082",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: You don't look well. What's wrong?  B: I have a fever.  A: ___",
+      "choices": [
+        "You should see a doctor.",
+        "You should go swimming.",
+        "I'm hungry, too.",
+        "That's great. Have fun!"
+      ],
+      "answer": 0,
+      "explanation": "fever 是發燒，應該建議去看醫生。生病時去游泳不合適，也不能對生病的人說太棒了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-083",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Are you ready to order?  B: Yes. I'd like beef noodles, please.  A: Anything to drink?  B: Just water. Who is A?",
+      "choices": [
+        "A teacher.",
+        "A doctor.",
+        "A waiter.",
+        "A bus driver."
+      ],
+      "answer": 2,
+      "explanation": "A 問要點什麼、要喝什麼，最可能是餐廳的服務生 waiter。B 才是客人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-own-084",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "把買東西的對話排出合理的順序：① It's ninety dollars. ② How much is this cap? ③ Here's your cap. Thank you. ④ OK. I'll take it.",
+      "choices": [
+        "②④①③",
+        "④②①③",
+        "②①④③",
+        "①②③④"
+      ],
+      "answer": 2,
+      "explanation": "先問價錢，店員回答，客人決定要買，最後店員把帽子交給他。還沒聽到價錢就決定買，順序不合理。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hard-036",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Ken is walking north. He turns right at the bank and walks to the park. Then he turns right again. Which way is he walking now?",
+      "choices": [
+        "South.",
+        "North.",
+        "East.",
+        "West."
+      ],
+      "answer": 0,
+      "explanation": "往北走時右轉是往東，再右轉就是往南。只轉一次是 East；兩次都向右轉，就和原來的方向相反。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-037",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Mom gives Amy 200 dollars. Amy must buy milk (80 dollars) and bread (50 dollars). She wants one more thing: candy (40), a toy car (90), ice cream (75) or a book (120). What can she buy?",
+      "choices": [
+        "The candy.",
+        "The ice cream.",
+        "The book.",
+        "The toy car."
+      ],
+      "answer": 0,
+      "explanation": "先買牛奶和麵包，剩 200－80－50＝70 元，只夠買 40 元的糖果。忘了扣掉一定要買的東西，就會以為每樣都買得起。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-038",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Amy is free on Monday, Wednesday and Friday. Ben is free on Tuesday, Wednesday, Thursday and Friday. The pool is closed on Wednesdays. When can they swim together?",
+      "choices": [
+        "On Wednesday.",
+        "On Friday.",
+        "On Thursday.",
+        "On Monday."
+      ],
+      "answer": 1,
+      "explanation": "兩人都有空的是星期三和星期五，但游泳池星期三不開，所以只剩星期五。選 Wednesday 是漏看了最後的線索。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-039",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Ken looked at his math test. He smiled and jumped up. After school, he ran home to show it to his mom. How did Ken probably do on the test?",
+      "choices": [
+        "He did not finish it.",
+        "He forgot to take it.",
+        "He got a zero.",
+        "He did very well."
+      ],
+      "answer": 3,
+      "explanation": "文章沒有直接說分數，但他微笑、跳起來，還急著給媽媽看，表示考得很好。這要用動作來推測心情。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-040",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "LOST DOG: Small, white, with black ears. He is afraid of people. 誰看到的最可能是這隻狗？",
+      "choices": [
+        "Cathy: A small black dog with white ears ran away from me.",
+        "Dan: A big white dog with black ears ran away from me.",
+        "Amy: A small white dog with black ears ran away from me.",
+        "Ben: A small white dog with black ears jumped on me to play."
+      ],
+      "answer": 2,
+      "explanation": "要同時符合小隻、白色、黑耳朵和怕人四個線索，只有 Amy 看到的全對。Ben 看到的狗會撲上來玩，不像怕人的狗。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-041",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "朋友請你吃蛋糕，但是你吃飽了。哪一種回答最有禮貌，又能清楚表達？",
+      "choices": [
+        "No. I don't like your cake at all.",
+        "Cake? Give it to that boy over there.",
+        "No, thanks. It looks good, but I'm full.",
+        "Yes, please. I can't eat any more."
+      ],
+      "answer": 2,
+      "explanation": "先說 No, thanks.，稱讚蛋糕，再說吃飽了，既清楚又體貼。Yes, please. 是「好，請給我」，和吃不下互相矛盾。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-hard-042",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A little bear wanted some honey. He put his hand into the bees' home. The bees were angry and flew at him. The bear ran and jumped into the lake. Why did he jump into the lake?",
+      "choices": [
+        "To get away from the bees.",
+        "To catch some fish to eat.",
+        "To wash his dirty hands.",
+        "To look for more honey."
+      ],
+      "answer": 0,
+      "explanation": "蜜蜂生氣地飛向小熊，牠才逃跑、跳進湖裡，所以是為了躲開蜜蜂。原因要從前一件事找，文中沒有提到魚或髒手。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "Ae-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-043",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Library: You can keep a book for fourteen days. Amy borrowed a book on March first and must bring it back by March fifteenth. Today is March twelfth. Which is true?",
+      "choices": [
+        "She is already late.",
+        "She has three more days.",
+        "She has fourteen more days.",
+        "She must take it back today."
+      ],
+      "answer": 1,
+      "explanation": "最晚 15 日還，今天是 12 日，還有 15－12＝3 天。十四天是從借書那天開始算，不是從今天開始。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-044",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Four boys: Ken is tall and has glasses. Ben is short and has glasses. Tom is short and has no glasses. Jack is tall and has no glasses. Ms. Lin says, \"My son has glasses, but he isn't tall.\" Who is her son?",
+      "choices": [
+        "Tom",
+        "Ken",
+        "Jack",
+        "Ben"
+      ],
+      "answer": 3,
+      "explanation": "有戴眼鏡的是 Ken 和 Ben，其中不高的是 Ben。只看到 glasses 就選 Ken，會漏掉後面的 isn't tall。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-045",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "The rabbit was fast, but he stopped to sleep. The turtle was slow, but he never stopped. The turtle won the race. What can we learn from this story?",
+      "choices": [
+        "Sleep well before every race.",
+        "Fast people always win races.",
+        "Keep going, and don't give up.",
+        "Slow animals can't win races."
+      ],
+      "answer": 2,
+      "explanation": "烏龜雖然慢，卻一直不停地走，最後贏了，所以故事要說的是「堅持下去」。兔子跑得快卻輸了，可見跑得快不一定會贏。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-hard-046",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Amy: Does this bus go to the zoo?  Driver: No. You need Bus 5. Take it across from the bank. What should Amy do next?",
+      "choices": [
+        "Walk to the zoo and look for Bus 5.",
+        "Go into the bank and buy a ticket.",
+        "Stay on this bus and go to the zoo.",
+        "Go to the stop across from the bank."
+      ],
+      "answer": 3,
+      "explanation": "司機說這班車不到動物園，要到銀行對面搭 5 號公車。across from the bank 是銀行對面，不是走進銀行裡面。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-III-2",
+        "D-III-3"
+      ]
+    }
+  ]
+}

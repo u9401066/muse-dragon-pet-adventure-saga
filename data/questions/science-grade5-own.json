@@ -1,0 +1,2910 @@
+{
+  "subject": "science",
+  "grade": 5,
+  "questions": [
+    {
+      "id": "science-g5-own-001",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "同一條河流，上游和下游的石頭通常有什麼不同？",
+      "choices": [
+        "上游的大而有稜角，下游的小而圓滑",
+        "上游和下游的大小與形狀差不多",
+        "上游的小而圓滑，下游的大而有稜角",
+        "上游的大而圓滑，下游的小而有稜角"
+      ],
+      "answer": 0,
+      "explanation": "石頭被河水一路帶往下游，互相碰撞摩擦，越來越小、稜角也磨圓了。磨圓需要路程，所以圓滑的石頭多在下游，不是上游。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-own-002",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "河水把山上的泥沙帶到平原，這個「帶走」的過程是流水的哪一種作用？",
+      "choices": [
+        "堆積作用",
+        "搬運作用",
+        "侵蝕作用",
+        "蒸發作用"
+      ],
+      "answer": 1,
+      "explanation": "把泥沙從一處帶到另一處是搬運。侵蝕是把土石沖刷下來，堆積是泥沙停下來累積，三個常連著發生但意思不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-own-003",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "河流快到出海口時，河道變寬、水流變慢，水中的泥沙最容易怎樣？",
+      "choices": [
+        "溶進河水裡消失",
+        "浮到水面上結成塊",
+        "被水流帶得更快",
+        "沉到河底堆積下來"
+      ],
+      "answer": 3,
+      "explanation": "水流變慢，帶不動泥沙，泥沙就沉下來堆積。泥沙不會溶進水裡，只是沉到了河底。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-own-004",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "下列哪一種景觀，主要是「風」把沙子吹來堆積而成的？",
+      "choices": [
+        "海邊的海蝕洞",
+        "河口的三角洲",
+        "海邊的沙丘",
+        "山谷中的瀑布"
+      ],
+      "answer": 2,
+      "explanation": "海邊的沙丘是風把乾沙吹起、再堆積成的小丘。河口三角洲也是堆積出來的，但搬運泥沙的是河水，不是風。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-own-005",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "用放大鏡觀察花圃裡的土壤，最可能看到裡面有什麼？",
+      "choices": [
+        "只有腐爛的枯葉和樹枝",
+        "完全相同的一種細小顆粒",
+        "岩石碎屑和枯葉等生物遺骸",
+        "只有大小一樣的岩石碎屑"
+      ],
+      "answer": 2,
+      "explanation": "土壤是岩石碎成的顆粒，加上生物的遺骸等混合而成。它不是只有石頭或只有枯葉的單一東西。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-own-006",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "下列哪一個是化石？",
+      "choices": [
+        "岩層中恐龍留下的腳印",
+        "海灘上剛撿到的新貝殼",
+        "埋在沙坑裡的塑膠恐龍",
+        "形狀剛好像魚的石頭"
+      ],
+      "answer": 0,
+      "explanation": "化石是古代生物的遺骸，或牠們活動的痕跡，保留在岩層中，所以腳印也算。只是長得像生物的石頭並不是化石。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-own-007",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "半夜發生地震，你正躺在床上，搖晃得很厲害。先怎麼做比較安全？",
+      "choices": [
+        "站到窗戶旁邊看看外面",
+        "躲到衣櫃旁邊的角落裡",
+        "馬上下床，衝出房門外面",
+        "留在床上，用枕頭保護頭頸"
+      ],
+      "answer": 3,
+      "explanation": "強烈搖晃時走動容易跌倒或被掉落物砸傷，消防署建議留在床上，用枕頭保護頭和頸部。衣櫃可能倒下，窗戶可能破裂，都不能靠近。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INf-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-own-008",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "在海邊玩時，突然感到非常強烈的地震。搖晃停下來後，應該先做什麼？",
+      "choices": [
+        "走到水邊，看海水退了沒",
+        "馬上離開海邊，往高處走",
+        "躲進海邊的小船裡休息",
+        "留在沙灘上，等家人來找"
+      ],
+      "answer": 1,
+      "explanation": "海底地震可能引起海嘯，要立刻離開海邊往高處走。走到水邊查看最危險，因為海嘯可能很快就到。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INf-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-own-009",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "用放大鏡看一塊花岡岩，看到白色、黑色和半透明的顆粒緊緊聚在一起。這說明什麼？",
+      "choices": [
+        "這塊岩石由不同的礦物組成",
+        "這塊岩石裡住著小昆蟲",
+        "這塊岩石只有一種礦物",
+        "這塊岩石是用顏料染色的"
+      ],
+      "answer": 0,
+      "explanation": "不同顏色的顆粒是不同的礦物，岩石常由一種或多種礦物組成。看到好幾種顆粒，就不能說它只有一種礦物。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-11"
+      ]
+    },
+    {
+      "id": "science-g5-own-010",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "在兩個一樣的沙堆上澆水，坡度相同。甲慢慢澆500毫升，乙在同樣時間內澆2000毫升，乙的沙堆被沖出比較深的溝。最合理的結論是什麼？",
+      "choices": [
+        "時間越久，侵蝕越明顯",
+        "水量越大，侵蝕越明顯",
+        "沙粒越細，侵蝕越明顯",
+        "坡度越陡，侵蝕越明顯"
+      ],
+      "answer": 1,
+      "explanation": "兩個沙堆只有水量不同，所以差別來自水量。坡度、沙粒和時間都一樣，這個實驗沒辦法證明它們的影響。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-011",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "想用沙堆和水，研究「坡度大小會不會影響流水侵蝕」，兩個沙堆應該怎麼安排？",
+      "choices": [
+        "坡度、水量和沙子全都不同",
+        "坡度相同，水量和沙子不同",
+        "坡度不同，水量和沙子相同",
+        "坡度和水量不同，沙子相同"
+      ],
+      "answer": 2,
+      "explanation": "想知道坡度的影響，就只能改變坡度，其他條件都要相同。如果水量也一起改變，就分不出是誰造成的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-012",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "河流轉彎的地方，外側河岸又陡、水又深，內側卻有一片石灘。這是為什麼？",
+      "choices": [
+        "外側的水比內側的水熱",
+        "外側水流慢，內側水流快",
+        "內側的石頭是人搬來的",
+        "外側水流快，內側水流慢"
+      ],
+      "answer": 3,
+      "explanation": "轉彎時外側水流快、侵蝕強，所以又陡又深；內側水流慢，沙石容易堆積成灘。看起來平靜的外側水深流急，其實很危險。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-own-013",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "把碎石、沙子和泥土一起倒進裝水的透明瓶，蓋緊搖一搖，再靜置一天。瓶底由下到上的順序最可能是什麼？",
+      "choices": [
+        "碎石、沙子、泥土",
+        "沙子、碎石、泥土",
+        "三種均勻混在一起",
+        "泥土、沙子、碎石"
+      ],
+      "answer": 0,
+      "explanation": "顆粒大的沉得快，會先落到瓶底；細小的泥土最慢沉下來，留在最上層。河流和湖泊裡的沉積也有相同的道理。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-own-014",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "在同一條河的三個地點測量石頭，平均直徑是：甲30公分、乙2公分、丙9公分。從上游到下游，最可能的順序是哪一個？",
+      "choices": [
+        "丙、甲、乙",
+        "乙、丙、甲",
+        "甲、丙、乙",
+        "甲、乙、丙"
+      ],
+      "answer": 2,
+      "explanation": "石頭越往下游通常越小，所以由大排到小：30、9、2公分，就是甲、丙、乙。別直接照題目的順序排。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-own-015",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "兩個大小、坡度相同的土坡，甲長滿草、乙光禿禿。澆同樣多的水後，甲流失5公克泥土，乙流失40公克。這個結果最能支持哪一個說法？",
+      "choices": [
+        "植物能減少土壤被沖走",
+        "光禿的土坡比較不怕雨",
+        "草地下的泥土比較重",
+        "植物會讓雨水變得更多"
+      ],
+      "answer": 0,
+      "explanation": "兩坡只有長草與否不同，長草的坡流失的泥土少很多，表示植物能保護土壤。實驗沒有測量雨量或泥土本身的重量變化。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-10",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-016",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "同一次地震，花蓮的震度是5弱，高雄的震度是2級。為什麼兩地的震度不同？",
+      "choices": [
+        "其中一地的儀器一定壞了",
+        "兩地離震央的遠近不同",
+        "高雄的地震規模比較小",
+        "兩地發生了不同的地震"
+      ],
+      "answer": 1,
+      "explanation": "震度表示各地實際搖晃的程度，會因離震央的遠近和當地的地質而不同。規模是整個地震的大小，同一次地震不會每個地方有不同規模。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INf-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-own-017",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "連續下了幾天大雨，住在山區溪邊的小安發現，溪水突然變少，而且非常混濁。最適合的做法是什麼？",
+      "choices": [
+        "等溪水變多，再準備離開",
+        "安心睡覺，因為水變少了",
+        "走到上游，看看哪裡堵住",
+        "通知大人，盡快離開溪邊"
+      ],
+      "answer": 3,
+      "explanation": "雨還很多，溪水卻突然變少又混濁，可能是上游被土石堵住，這是土石流的前兆，要盡快離開。水變少並不代表安全，更不能往上游去看。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INf-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-own-018",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "有一處海岸蓋了一道伸進海裡的長堤。幾年後，長堤一側的沙灘變寬，另一側變窄。最合理的解釋是什麼？",
+      "choices": [
+        "長堤讓一側的海水變得更鹹",
+        "長堤讓海浪完全消失不見",
+        "長堤把沙子變成了石頭",
+        "長堤擋住沿著海岸移動的沙"
+      ],
+      "answer": 3,
+      "explanation": "海流會帶著沙沿岸移動，長堤擋住了沙，一側越積越多，另一側得不到補充就變窄。沙的總量沒有憑空變多，只是停在不同地方。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9",
+        "INd-III-10"
+      ]
+    },
+    {
+      "id": "science-g5-own-019",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "一塊岩石上有一層一層的紋路，裡面還夾著貝殼化石。這塊岩石最可能怎麼形成？",
+      "choices": [
+        "火山噴出的岩漿快速冷卻",
+        "泥沙和貝殼在水底堆積壓實",
+        "貝類鑽進堅硬的岩石裡面",
+        "海水直接結冰變成了石頭"
+      ],
+      "answer": 1,
+      "explanation": "一層層的紋路和貝殼化石，都是泥沙在水底慢慢堆積、壓實留下的證據。滾燙的岩漿冷卻成的岩石，不會留下完整的貝殼。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-11",
+        "INd-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-own-020",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "科學家在岩層上發現一長串恐龍腳印。直接測量這些腳印，最能推測恐龍的什麼事？",
+      "choices": [
+        "走路時步伐的大小",
+        "叫聲聽起來像什麼",
+        "每天大約睡幾小時",
+        "皮膚上花紋的顏色"
+      ],
+      "answer": 0,
+      "explanation": "腳印之間的距離能看出步伐大小，再推測走路的樣子。顏色、叫聲和睡眠不會留在腳印裡，沒有證據就不能下結論。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-own-021",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "山壁的岩縫裡長出一棵小樹。幾年後，樹根變粗，岩縫也變寬，還有碎石掉落。這個現象說明什麼？",
+      "choices": [
+        "只有流水才會改變岩石",
+        "岩石會自己長大裂開來",
+        "植物的生長也會改變岩石",
+        "樹根能把岩石變成泥水"
+      ],
+      "answer": 2,
+      "explanation": "樹根長粗會把岩縫慢慢撐開，使岩石破碎。改變地表的不只有流水、風和海浪，生物的活動也會。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-10"
+      ]
+    },
+    {
+      "id": "science-g5-own-022",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "小安的床邊有一座沒有固定的高書櫃，重的書都放在最上層。下列哪一種改變，最能減少地震時的危險？",
+      "choices": [
+        "把下層的書也全部搬到最上層",
+        "在書櫃頂端多放幾箱重物壓住",
+        "把書櫃固定在牆上，重書放下層",
+        "把書櫃移到房門口，擋住走道"
+      ],
+      "answer": 2,
+      "explanation": "固定書櫃能防止傾倒，重物放低也比較穩。在頂端加重物會更容易倒，擋住房門則會讓人逃不出去。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INf-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hard-001",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "用指甲可以在礦物甲留下刮痕，卻刮不動礦物乙；乙可以在礦物丙留下刮痕。下列哪一個說法「一定」正確？",
+      "choices": [
+        "三種礦物中，乙最硬",
+        "丙比指甲還要硬",
+        "三種礦物中，丙最軟",
+        "甲和丙的硬度一樣"
+      ],
+      "answer": 0,
+      "explanation": "乙比指甲硬，指甲又比甲硬，所以乙比甲硬；乙也比丙硬，因此乙最硬。甲和丙沒有互相比過，丙也沒有和指甲比過，不能亂猜。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-11"
+      ]
+    },
+    {
+      "id": "science-g5-hard-002",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "甲地的地層由下到上是A、B、C，乙地是D、E、F，都沒有翻轉過。B層和D層含有同一種化石，年代相同。哪一層最古老？",
+      "choices": [
+        "B層",
+        "D層",
+        "A層",
+        "C層"
+      ],
+      "answer": 2,
+      "explanation": "B和D同年代，而A在B的下面，比B更早堆積，所以也比D更老。只看「最下面」會誤選D，但兩地的最底層不一定同時形成。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hard-003",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "一處地層由下到上是甲、乙、丙、丁。有一道斷層切斷了甲、乙、丙，但是沒有切到丁。斷層最可能是什麼時候發生的？",
+      "choices": [
+        "甲堆積之後，乙堆積之前",
+        "丙堆積之後，丁堆積之前",
+        "丁堆積之後，才發生錯動",
+        "乙堆積之後，丙堆積之前"
+      ],
+      "answer": 1,
+      "explanation": "要先有丙層，斷層才能把它切斷；丁層完整，表示錯動時丁還沒堆積。如果發生在丁之後，丁也會一起被切斷。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-8",
+        "INd-III-10"
+      ]
+    },
+    {
+      "id": "science-g5-hard-004",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "某地的地層沒有翻轉，由下到上依序含有：海貝化石、陸上樹葉化石、海貝化石。這個地方的環境最可能怎樣變化？",
+      "choices": [
+        "一直是海，樹葉都長在海底",
+        "一直是陸地，貝類都爬上岸",
+        "先是陸地，變成海，又變成陸地",
+        "先是海，變成陸地，又變成海"
+      ],
+      "answer": 3,
+      "explanation": "地層由下到上就是由早到晚，海貝代表海、陸上樹葉代表陸地，所以是海、陸、海。讀反順序或忽略中間那層，都會判斷錯。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hard-005",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "流水沖沙實驗：甲坡度10度、水1公升，沖走20公克；乙坡度20度、水1公升，沖走45公克；丙坡度20度、水2公升，沖走90公克。要證明「坡度」有影響，應該比較哪兩組？",
+      "choices": [
+        "甲和乙",
+        "只看丙",
+        "甲和丙",
+        "乙和丙"
+      ],
+      "answer": 0,
+      "explanation": "甲和乙的水量相同，只有坡度不同，才能看出坡度的影響。甲和丙差最多，但坡度和水量都變了，分不清是誰造成的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hard-006",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "乾季時，小安在一條水很淺的溪裡，看到一顆比桌子還大的圓滑巨石，平常的水流完全推不動它。它最可能怎麼來到這裡？",
+      "choices": [
+        "平常的淺水，每天推動一點",
+        "它從小石頭慢慢長大而成",
+        "以前發大水時，被急流搬來",
+        "它一直在這裡，從沒動過"
+      ],
+      "answer": 2,
+      "explanation": "石頭圓滑，表示它曾被搬運、磨過；平常的水推不動，所以應該是大水時的急流帶來的。石頭不會長大，而「從沒動過」解釋不了圓滑的外形。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-hard-007",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "甲地震的規模是6.5，震央離小鎮200公里，小鎮的震度2級。乙地震的規模是5.0，震央就在小鎮旁，小鎮的震度5弱。哪一個說法正確？",
+      "choices": [
+        "兩次規模相同，只是震度不同",
+        "甲規模較大，小鎮在乙時搖得較強",
+        "甲規模較大，小鎮在甲時搖得較強",
+        "乙規模較大，小鎮在乙時搖得較強"
+      ],
+      "answer": 1,
+      "explanation": "規模比整個地震的大小，6.5大於5.0；震度比小鎮搖晃的程度，5弱大於2級。離震央近，規模較小的地震也可能搖得更厲害。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INf-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hard-008",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "一塊大岩石的上層堅硬、下層鬆軟，長年受風雨侵蝕後，變成上面粗、下面細的樣子。如果當初上下兩層一樣硬，現在最可能是什麼樣子？",
+      "choices": [
+        "完全沒有受到侵蝕",
+        "上面更粗、下面更細",
+        "上面變細、下面變粗",
+        "上下的粗細比較接近"
+      ],
+      "answer": 3,
+      "explanation": "鬆軟的下層被侵蝕得快，才會變細。如果硬度相同，上下被侵蝕的程度會差不多，粗細就比較接近；硬的岩石還是會被侵蝕。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-hard-009",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "河流上游蓋了水庫後，河口的沙洲一年比一年小，海浪的大小卻沒有明顯改變。下列哪一個推論最合理？",
+      "choices": [
+        "水庫攔住泥沙，河口補充變少",
+        "水庫使海浪變強，沖走了沙洲",
+        "水庫讓更多泥沙流到了河口",
+        "水庫使沙子溶進河水裡消失"
+      ],
+      "answer": 0,
+      "explanation": "沙洲靠河水帶來的泥沙補充，水庫攔住泥沙後，補充比海浪帶走的少，沙洲就縮小。題目已說海浪沒變，所以不能怪海浪。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9",
+        "INd-III-10"
+      ]
+    },
+    {
+      "id": "science-g5-hard-010",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "在三個相同的漏斗裡，分別放入等量的礫石、沙子和黏土，再各倒100毫升的水。5分鐘後流出：礫石95、沙子70、黏土20毫升。哪一個結論有實驗證據支持？",
+      "choices": [
+        "礫石最適合種所有的植物",
+        "黏土裡面含有最多的養分",
+        "三種之中，水通過礫石最快",
+        "不管等多久，黏土都不漏水"
+      ],
+      "answer": 2,
+      "explanation": "相同時間內礫石流出的水最多，可以說水通過得最快。養分和植物生長都沒有測量，黏土也流出了20毫升，所以其他說法都沒有證據。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-8",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hard-011",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "在某個地層找到許多貝類化石，但沒有水母化石。小華說：「這表示當時這裡沒有水母。」怎樣評論最合理？",
+      "choices": [
+        "正確，沒有化石就表示沒有生存過",
+        "不對，有貝類的地方一定會有水母",
+        "正確，有貝類的地方就不會有水母",
+        "不一定，水母身體軟，很難留下化石"
+      ],
+      "answer": 3,
+      "explanation": "柔軟的身體很快就腐爛，不容易變成化石，所以「沒找到」不等於「沒有過」。但也不能反過來說一定有，因為同樣沒有證據。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hard-012",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "現在的造礁珊瑚大多生活在溫暖的淺海。科學家在一座寒冷的內陸高山上，發現岩層裡有造礁珊瑚化石。最合理的推論是什麼？",
+      "choices": [
+        "這座山現在還泡在淺海的水裡",
+        "這些岩層以前在溫暖的淺海中",
+        "這種珊瑚以前生活在高山雪地",
+        "珊瑚是被強風從海裡吹上山的"
+      ],
+      "answer": 1,
+      "explanation": "用現在珊瑚的生活環境推想過去，這些岩層應該是在溫暖的淺海形成，後來才被抬高。化石在岩層裡面，不是後來被風吹來的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hard-013",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "同一條溪的紀錄：開墾前，下雨50毫米，每公升溪水有泥沙60毫克；開墾後，同樣下雨50毫米，每公升有300毫克。哪一個推論最合理？",
+      "choices": [
+        "泥沙變多，是因為下了更多雨",
+        "開墾後，雨水更容易帶走泥沙",
+        "開墾後，這裡的雨量變成五倍",
+        "開墾後，溪裡的泥沙變得更少"
+      ],
+      "answer": 1,
+      "explanation": "兩次雨量都是50毫米，泥沙卻變成五倍，所以差別不是來自雨量，而是開墾後地面失去保護。看到五倍就以為雨變多，是看錯了欄位。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-10",
+        "INd-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-hard-014",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "河流彎道外側的河岸，5年內被侵蝕後退了10公尺。有一間小屋離河岸16公尺。如果速度不變，大約幾年後河岸會退到小屋旁？",
+      "choices": [
+        "32年",
+        "16年",
+        "6年",
+        "8年"
+      ],
+      "answer": 3,
+      "explanation": "5年退10公尺，每年退2公尺，16÷2＝8年。16年是把每年當成退1公尺，32年是把16乘以2。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-9"
+      ]
+    },
+    {
+      "id": "science-g5-hard-015",
+      "unitId": "science-III-ground",
+      "type": "choice",
+      "prompt": "方解石比玻璃軟，滴稀酸會冒泡；石英比玻璃硬，滴稀酸不冒泡。桌上有兩顆外形相似的礦物，一顆是方解石、一顆是石英。只有一片玻璃，能分辨它們嗎？",
+      "choices": [
+        "不能，兩顆都刮得動玻璃",
+        "不能，一定要有稀酸才行",
+        "能，刮得動玻璃的是石英",
+        "能，刮得動玻璃的是方解石"
+      ],
+      "answer": 2,
+      "explanation": "石英比玻璃硬，能在玻璃上留下刮痕；方解石比玻璃軟，刮不動。兩種性質只要用其中一種就能分辨，不一定要有稀酸。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-11"
+      ]
+    },
+    {
+      "id": "science-g5-own-023",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "乾燥的空氣中，含量最多的氣體是哪一種？",
+      "choices": [
+        "二氧化碳",
+        "氫氣",
+        "氧氣",
+        "氮氣"
+      ],
+      "answer": 3,
+      "explanation": "空氣中約五分之四是氮氣，氧氣約五分之一。我們呼吸需要氧氣，所以很多人誤以為氧氣最多。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-4"
+      ]
+    },
+    {
+      "id": "science-g5-own-024",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "老師把點燃的線香放進裝滿氧氣的瓶子裡，最可能看到什麼？",
+      "choices": [
+        "線香的火立刻熄滅",
+        "線香變成了紫色",
+        "線香燒得更旺更亮",
+        "線香沒有任何變化"
+      ],
+      "answer": 2,
+      "explanation": "氧氣能幫助燃燒，所以線香會燒得更旺。立刻熄滅是放進二氧化碳中會看到的情形。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-own-025",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "發生火災時，你在房間裡，發現門外走廊都是濃煙。應該怎麼做？",
+      "choices": [
+        "打開房門，憋住氣衝過走廊的濃煙",
+        "關緊房門、塞住門縫，到窗邊求救",
+        "躲到床底下，安靜地等別人來找",
+        "躲進浴室，把門關上再打開水龍頭"
+      ],
+      "answer": 1,
+      "explanation": "濃煙又熱又有毒，關緊門並塞住門縫能擋煙，再到窗邊打119或呼救。憋氣衝過濃煙非常危險，浴室的塑膠門也擋不住高溫。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INf-III-5",
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-own-026",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "插著電的電鍋起火了，首先應該怎麼處理？",
+      "choices": [
+        "立刻提一桶水往電鍋潑",
+        "通知大人，在安全處關掉總開關",
+        "拿濕抹布直接蓋住電鍋",
+        "用手去拔冒著火的插頭"
+      ],
+      "answer": 1,
+      "explanation": "電器起火要通知大人，先在安全的地方切斷電源。還有電時潑水或蓋濕布，可能觸電。火太大或濃煙多時不要處理，先離開並打119。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3",
+        "INf-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-own-027",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "用完的鐵剪刀沾了水，怎樣收藏最不容易生鏽？",
+      "choices": [
+        "泡在水杯裡，下次再使用",
+        "放在潮濕的浴室洗手臺上",
+        "擦乾後，放在乾燥的抽屜",
+        "不擦乾，直接放進塑膠袋"
+      ],
+      "answer": 2,
+      "explanation": "鐵要同時碰到水和氧氣才容易生鏽，擦乾並放在乾燥處就能減少水分。塑膠袋會把水氣悶在裡面，反而更容易生鏽。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-028",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "烤肉時，用扇子對著燒紅的木炭搧風，火會變旺。主要是因為搧風帶來了什麼？",
+      "choices": [
+        "更多的氧氣",
+        "更多的二氧化碳",
+        "更多的可燃物",
+        "更低的燃點"
+      ],
+      "answer": 0,
+      "explanation": "搧風讓新鮮空氣不斷流進來，帶來更多氧氣，木炭就燒得更旺。木炭才是可燃物，搧風不會增加木炭。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-own-029",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "一支閃亮的鐵釘生鏽後，通常會變成什麼樣子？",
+      "choices": [
+        "表面變成亮銀色，摸起來光滑",
+        "表面變成透明，看起來像玻璃",
+        "表面變成綠色，摸起來軟軟的",
+        "表面變成紅褐色，摸起來粗糙"
+      ],
+      "answer": 3,
+      "explanation": "鐵鏽是紅褐色、粗糙又容易剝落的東西，和原來的鐵性質不同。綠色的鏽常見於銅，不是鐵。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-030",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "把瓦斯爐的開關關掉，火就熄滅了。這是移除了燃燒的哪一個條件？",
+      "choices": [
+        "燃點",
+        "二氧化碳",
+        "可燃物",
+        "氧氣"
+      ],
+      "answer": 2,
+      "explanation": "關掉開關，瓦斯不再流出來，等於拿走了可燃物。爐子四周還是有空氣，所以不是隔絕氧氣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-own-031",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "老師把胡蘿蔔塊放進雙氧水裡，產生許多氣泡，並用瓶子收集氣體。要確認收集到的是氧氣，用哪一種方法最好？",
+      "choices": [
+        "倒入澄清石灰水，看有沒有變濁",
+        "對著光看一看，有沒有藍顏色",
+        "打開瓶蓋聞一聞，有沒有臭味",
+        "放入點燃的線香，看有沒有更旺"
+      ],
+      "answer": 3,
+      "explanation": "氧氣能幫助燃燒，線香會燒得更旺。石灰水變混濁是檢驗二氧化碳的方法；氧氣沒有顏色也沒有味道，用看的、聞的都分不出來。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3",
+        "INb-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-032",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "三個瓶子分別裝空氣、氧氣和二氧化碳。放入點燃的線香：甲瓶變得更旺，乙瓶立刻熄滅，丙瓶和原來差不多。哪一個判斷正確？",
+      "choices": [
+        "甲氧氣、乙空氣、丙二氧化碳",
+        "甲氧氣、乙二氧化碳、丙空氣",
+        "甲二氧化碳、乙氧氣、丙空氣",
+        "甲空氣、乙二氧化碳、丙氧氣"
+      ],
+      "answer": 1,
+      "explanation": "更旺的是助燃的氧氣，立刻熄滅的是不助燃的二氧化碳，沒什麼變化的就是平常的空氣。空氣裡也有氧氣，所以線香不會馬上熄滅。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3",
+        "INb-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-033",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "想知道「鹽會不會讓鐵釘更快生鏽」，下列哪一種實驗安排最恰當？",
+      "choices": [
+        "相同鐵釘，一支沾清水、一支沾鹽水",
+        "大鐵釘沾清水，小鐵釘改沾鹽水",
+        "相同鐵釘，兩支都沾一樣濃的鹽水",
+        "一支沾鹽水放戶外，一支沾清水放屋內"
+      ],
+      "answer": 0,
+      "explanation": "要比較鹽的影響，就只能讓「有沒有鹽」不同，鐵釘、水量和放置地點都相同。鐵釘大小或地點也改變，就不公平了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-2",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-034",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "兩輛一樣的鐵製腳踏車，一輛停在海邊，一輛停在乾燥的山城。一年後，海邊那輛鏽得嚴重許多。最主要的原因是什麼？",
+      "choices": [
+        "海風潮濕，又帶有鹽分",
+        "海邊的氧氣比山城少",
+        "山城的鐵比較不怕水",
+        "海邊的陽光會曬出鐵鏽"
+      ],
+      "answer": 0,
+      "explanation": "海邊空氣潮濕又含鹽分，會讓鐵更快生鏽。氧氣少反而不容易生鏽；陽光曬乾水分，也不是造成鐵鏽的主因。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-035",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "甲、乙、丙三種可燃物的燃點分別是140°C、230°C、400°C。在空氣充足的地方，把三種都慢慢加熱到300°C，哪些會燃燒起來？",
+      "choices": [
+        "只有丙",
+        "甲、乙、丙",
+        "甲和乙",
+        "乙和丙"
+      ],
+      "answer": 2,
+      "explanation": "溫度到達燃點才會燃燒，300°C已超過140°C和230°C，但還不到400°C。燃點越低越容易燒起來，不是燃點高的先燒。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-own-036",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "在營地升火時，把大木頭劈成細木條，並且交叉架高、留下空隙，會比較容易點燃。主要原因是什麼？",
+      "choices": [
+        "細木條裡面的水分變得更多",
+        "木頭和空氣接觸的地方變多",
+        "留下空隙，可以把氧氣擋住",
+        "木頭劈細以後，重量增加了"
+      ],
+      "answer": 1,
+      "explanation": "劈細和留空隙都讓木頭接觸更多空氣，也更快被加熱到燃點。如果疊得密密的，空氣進不去，火反而容易熄。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-own-037",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "露營結束前，怎樣處理營火最安全？",
+      "choices": [
+        "留一點小火，讓它自己慢慢燒完",
+        "看不見火焰，就可以馬上離開",
+        "蓋上一層乾樹葉，把火星遮住",
+        "澆水、撥開木炭，確定沒有餘溫"
+      ],
+      "answer": 3,
+      "explanation": "木炭裡可能還有看不見的火星，要澆水、撥開檢查，確定完全熄滅和冷卻才離開。乾樹葉是可燃物，蓋上去反而容易再燒起來。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3",
+        "INf-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-own-038",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "冬天在門窗緊閉的屋裡燒木炭取暖，非常危險。最主要的原因是什麼？",
+      "choices": [
+        "會讓屋裡的氧氣變得越來越多",
+        "木炭的煙有顏色，會弄髒牆壁",
+        "會產生看不見、有毒的一氧化碳",
+        "木炭燃燒時，會吸走屋裡的熱"
+      ],
+      "answer": 2,
+      "explanation": "氧氣不足時，木炭燃燒不完全，會產生沒有顏色、沒有味道的一氧化碳，讓人不知不覺中毒。燃燒會消耗氧氣，不會讓氧氣變多。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3",
+        "INf-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-own-039",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "做麵包時，把加了酵母和糖的麵糰放在溫暖的地方，一小時後麵糰變大了。主要原因是什麼？",
+      "choices": [
+        "酵母產生氣體，把麵糰撐大",
+        "麵粉受熱後，自己長出麵粉",
+        "酵母吸走水分，使麵糰變硬",
+        "糖受熱後融化，把麵糰壓扁"
+      ],
+      "answer": 0,
+      "explanation": "酵母發酵時會產生二氧化碳，許多小氣泡把麵糰撐大。麵粉並沒有變多，切開麵糰會看到裡面有很多小洞。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hard-016",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "用玻璃筒罩住點燃的蠟燭：甲上下都有開口，一直燃燒；乙蓋住上方、下方有開口，不久熄滅；丙上下都封住，很快熄滅。最合理的結論是什麼？",
+      "choices": [
+        "空氣要能流通，蠟燭才能持續燃燒",
+        "蠟燭不需要空氣，也能一直燃燒",
+        "玻璃筒越高，蠟燭燃燒得就越久",
+        "只要下方有開口，蠟燭就不會熄滅"
+      ],
+      "answer": 0,
+      "explanation": "甲的熱空氣從上方出去，新鮮空氣從下方進來，氧氣才能不斷補充。乙的下方也有開口卻熄滅，所以「只要下方有開口就好」是錯的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hard-017",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "老師示範：紙杯裝水後，用小火在杯底加熱，水慢慢變熱，杯底卻沒有燒起來。空紙杯同樣加熱，很快就燒焦。最合理的解釋是什麼？",
+      "choices": [
+        "裝水後，紙就不是可燃物",
+        "水把火焰直接澆熄了",
+        "裝水後，杯底就沒有氧氣",
+        "水帶走熱，紙達不到燃點"
+      ],
+      "answer": 3,
+      "explanation": "水不斷吸走熱，讓紙的溫度升不到燃點，所以沒燒起來。紙仍是可燃物，杯底外面也有空氣，三個條件中只有溫度沒達到。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hard-018",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "把濕的鋼絲絨塞在試管底部，再把試管倒立在水中。一週後鋼絲絨生鏽，水進入試管，占了原本空氣體積的大約五分之一。這最能說明什麼？",
+      "choices": [
+        "生鏽用掉了試管裡的氮氣",
+        "生鏽使鋼絲絨把水吸上去",
+        "生鏽用掉了試管裡的氧氣",
+        "生鏽產生了更多新的氣體"
+      ],
+      "answer": 2,
+      "explanation": "空氣約五分之一是氧氣，生鏽把氧氣用掉，水就補進那個空間。氮氣約占五分之四，如果用掉的是氮氣，水面會升得更高；產生氣體則會把水往下推。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-2",
+        "INa-III-4"
+      ]
+    },
+    {
+      "id": "science-g5-hard-019",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "一團乾燥的鋼絲絨重10.0公克。完全生鏽並烘乾後，沒有掉落任何碎屑，重量變成比10.0公克多。哪一個解釋最合理？",
+      "choices": [
+        "鐵生鏽時，自己長出了鐵",
+        "鐵和空氣中的氧氣結合了",
+        "鐵被鏽吃掉一部分而變少",
+        "烘乾後，裡面多了很多水"
+      ],
+      "answer": 1,
+      "explanation": "生鏽時鐵和氧氣結合，多了氧的重量，所以變重。已經烘乾，就不是水造成的；如果鐵只是被吃掉，重量應該變輕。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-2",
+        "INe-III-4"
+      ]
+    },
+    {
+      "id": "science-g5-hard-020",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "把相同的鐵釘放在四種環境：甲20°C清水、乙20°C鹽水、丙40°C清水、丁40°C鹽水。想知道「溫度」對生鏽的影響，應該比較哪兩組？",
+      "choices": [
+        "甲和丙",
+        "甲和丁",
+        "甲和乙",
+        "乙和丙"
+      ],
+      "answer": 0,
+      "explanation": "甲和丙都是清水，只有溫度不同。甲和乙比的是鹽；甲和丁、乙和丙則是溫度與鹽都不同，看不出是誰造成的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-2",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hard-021",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "用不同大小的瓶子罩住相同的蠟燭，記錄多久熄滅：200毫升8秒、400毫升16秒、800毫升32秒。照這個規律，改用500毫升的瓶子，大約幾秒會熄滅？",
+      "choices": [
+        "20秒",
+        "24秒",
+        "18秒",
+        "40秒"
+      ],
+      "answer": 0,
+      "explanation": "每100毫升的空氣大約燒4秒，所以500毫升約5×4＝20秒。24秒是把400和800的中間當成500，其實中間是600毫升。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hard-022",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "四種滅火方法：甲砍出防火線、乙蓋上鍋蓋、丙對燃燒的木頭灑水、丁關掉漏氣的瓦斯。哪兩種的滅火原理最相同？",
+      "choices": [
+        "甲和乙",
+        "甲和丁",
+        "丙和丁",
+        "乙和丁"
+      ],
+      "answer": 1,
+      "explanation": "砍防火線和關瓦斯都是移除可燃物。蓋鍋蓋是隔絕氧氣，灑水主要是降低溫度；鍋蓋和關瓦斯常一起做，原理卻不同。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hard-023",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "刷了油漆的鐵門，只有被刮掉油漆的地方生鏽，其他地方都好好的。下列哪一個推論最合理？",
+      "choices": [
+        "油漆把鐵變成了不會鏽的金屬",
+        "油漆會吸引水，使鐵容易生鏽",
+        "油漆能隔開鐵與水、空氣",
+        "刮掉油漆的地方沒有氧氣"
+      ],
+      "answer": 2,
+      "explanation": "有油漆的地方，鐵碰不到水和氧氣；刮掉後就失去保護而生鏽。鐵還是鐵，如果它變成別的金屬，刮痕處就不會生鏽了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hard-024",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "水槽裡有高、中、低三支點燃的蠟燭。老師從水槽邊慢慢倒入二氧化碳，低的先熄滅，再來是中的，最後才是高的。由此可以推論二氧化碳有哪兩種性質？",
+      "choices": [
+        "比空氣輕，不能幫助燃燒",
+        "比空氣輕，能夠幫助燃燒",
+        "比空氣重，能夠幫助燃燒",
+        "比空氣重，不能幫助燃燒"
+      ],
+      "answer": 3,
+      "explanation": "低處的先熄滅，表示二氧化碳從底部往上累積，比空氣重；蠟燭熄滅，表示它不助燃。如果比空氣輕，就會是高的蠟燭先熄滅。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3",
+        "INb-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hard-025",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "點燃的線香放進氧氣瓶後燒得更旺。小明說：「這證明氧氣自己會燃燒。」下列哪一個評論最正確？",
+      "choices": [
+        "不對，燒的是線香，氧氣只是助燃",
+        "正確，火變旺就是氧氣著火了",
+        "正確，瓶子裡只有氧氣可以燃燒",
+        "不對，氧氣會讓線香的火立刻熄滅"
+      ],
+      "answer": 0,
+      "explanation": "真正在燒的是線香，氧氣是幫助它燃燒的助燃物。「幫助燃燒」和「自己會燃燒」是兩回事，實驗中火也一直在線香上。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hard-026",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "把鐵釘、銅線和塑膠棒放在相同的濕棉花上，一星期後，只有鐵釘出現紅褐色的鏽。哪一個結論有這個實驗的證據支持？",
+      "choices": [
+        "不管放多久，銅線都不會有任何變化",
+        "在這次實驗中，三種裡只有鐵釘生紅褐色的鏽",
+        "只要放三天，鐵釘就會開始生鏽",
+        "棉花越濕，鐵釘生鏽的速度就越快"
+      ],
+      "answer": 1,
+      "explanation": "實驗只看了一星期、一種濕度，結論不能超過看到的範圍。更久以後的銅線、不同的濕度和第三天的情形都沒有觀察，不能下結論。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-040",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "下列哪一杯攪拌均勻後，可以稱為「水溶液」？",
+      "choices": [
+        "上面浮著油的油加水",
+        "糖完全溶解的糖水",
+        "靜置後會沉澱的泥水",
+        "杯底留著沙的沙加水"
+      ],
+      "answer": 1,
+      "explanation": "糖溶解後均勻分散在水中，看不見顆粒，也不會沉澱，就是水溶液。泥、沙和油都沒有溶解，放久了會分開。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-own-041",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "用石蕊試紙檢驗好幾種液體時，為什麼每次都要換一張新的試紙？",
+      "choices": [
+        "用過的試紙會變成鹼性",
+        "新的試紙顏色比較漂亮",
+        "舊試紙碰到水就會燃燒",
+        "避免前一種液體影響結果"
+      ],
+      "answer": 3,
+      "explanation": "試紙上殘留的液體，會讓下一次的顏色不準。滴管也一樣，不同液體要用不同的滴管，或先洗乾淨。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-own-042",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "蝶豆花泡的水是藍色的，加入檸檬汁變成紫紅色，加入小蘇打水變成藍綠色。蝶豆花水可以用來做什麼？",
+      "choices": [
+        "分辨液體是酸性還是鹼性",
+        "讓酸性液體變成純水",
+        "知道液體裡面有多少糖",
+        "測量液體的溫度有多高"
+      ],
+      "answer": 0,
+      "explanation": "它遇到酸和鹼會變成不同的顏色，所以能當酸鹼指示劑。它只是用顏色告訴我們酸鹼，不能測量溫度或糖分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-own-043",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "糖和水的分量都不變，怎樣做能讓糖最快溶解？",
+      "choices": [
+        "用冰水，但是完全不攪拌",
+        "用冰水，並且不停攪拌",
+        "用溫水，並且不停攪拌",
+        "用溫水，但是完全不攪拌"
+      ],
+      "answer": 2,
+      "explanation": "溫度高和攪拌都能讓糖溶解得更快，兩種一起用最快。只做其中一種，都會比較慢。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-2",
+        "INa-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-044",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "老師想讓一杯鹼性的石灰水接近中性，可以慢慢加入哪一種液體？",
+      "choices": [
+        "稀釋的白醋",
+        "小蘇打水",
+        "濃的糖水",
+        "肥皂水"
+      ],
+      "answer": 0,
+      "explanation": "酸性和鹼性的液體混合，會互相中和，慢慢加入白醋就能接近中性。小蘇打水和肥皂水也是鹼性，糖水是中性，都不能中和。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-own-045",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "家裡打掃時，漂白水和酸性的廁所清潔劑為什麼絕對不可以混在一起用？",
+      "choices": [
+        "會變成可以喝的水",
+        "會產生有毒的氣體",
+        "會讓水結成冰塊",
+        "會讓瓷磚立刻變黑"
+      ],
+      "answer": 1,
+      "explanation": "漂白水遇到酸性清潔劑會產生有毒的氯氣，吸入會傷害呼吸道。不同的清潔劑要分開使用，也要保持通風。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-own-046",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "方糖放進水裡攪拌後看不見了，可是喝起來甜甜的。糖到哪裡去了？",
+      "choices": [
+        "變成氣體，跑到空氣裡面去了",
+        "全部躲在杯底，只是太小看不見",
+        "變成了水，所以杯中沒有糖了",
+        "變成很小的粒子，分散在水中"
+      ],
+      "answer": 3,
+      "explanation": "水喝起來甜，表示糖還在，只是變成看不見的小粒子，均勻分散在水中。如果糖消失了，水就不會有甜味。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-4",
+        "INa-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-own-047",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "一杯糖水完全溶解並攪拌均勻後，靜置一小時。杯子上層和底部的糖水，哪一邊比較甜？",
+      "choices": [
+        "上層比較甜",
+        "一樣甜",
+        "底部比較甜",
+        "中間才會甜"
+      ],
+      "answer": 1,
+      "explanation": "糖完全溶解後會均勻分散，每個地方一樣甜，靜置也不會沉到底部。會沉到杯底的，是沒有溶解的糖。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-own-048",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "200公克的水加入30公克的食鹽，全部溶解。放在窗邊幾天後，水蒸發了50公克，食鹽仍全部溶解。現在的食鹽水重多少？",
+      "choices": [
+        "230公克",
+        "180公克",
+        "150公克",
+        "130公克"
+      ],
+      "answer": 1,
+      "explanation": "原本總重200＋30＝230公克，蒸發50公克的水，剩230－50＝180公克。150公克是只算了水，忘了加上食鹽。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-4"
+      ]
+    },
+    {
+      "id": "science-g5-own-049",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "用電池、LED燈（正負極已接對）和兩根鐵釘測試導電性，LED燈發亮表示容易導電。下列哪一組液體「都」容易導電？",
+      "choices": [
+        "糖水和純水",
+        "食鹽水和糖水",
+        "白醋和純水",
+        "食鹽水和白醋"
+      ],
+      "answer": 3,
+      "explanation": "食鹽水和白醋都能導電，糖水和純水幾乎不導電，所以能溶解不代表能導電。做實驗只能用乾電池，絕對不可以接家裡的插座。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-050",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "想知道「水溫會不會影響食鹽最多能溶解多少」，兩杯水應該怎麼準備？",
+      "choices": [
+        "水量相同，水溫也相同",
+        "水量不同，水溫相同",
+        "水量不同，水溫也不同",
+        "水量相同，水溫不同"
+      ],
+      "answer": 3,
+      "explanation": "只讓水溫不同，水量要相同，才能比出水溫的影響。水多本來就能溶更多鹽，水量也改變就無法判斷。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-2",
+        "INa-III-2",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-051",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "紫色高麗菜汁遇到酸變紅或紫紅，遇到鹼變藍綠。用它測試汽水，變成紫紅色。如果把藍色石蕊試紙放進汽水，最可能怎樣？",
+      "choices": [
+        "變成白色",
+        "維持藍色",
+        "變成紅色",
+        "變成藍綠色"
+      ],
+      "answer": 2,
+      "explanation": "紫紅色表示汽水是酸性，而酸性會使藍色石蕊試紙變紅。變藍綠是高麗菜汁遇鹼的顏色，不是石蕊試紙的反應。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-own-052",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "食鹽不小心和沙子混在一起，想要取回乾淨的食鹽，正確的步驟是什麼？",
+      "choices": [
+        "加水溶解、過濾、把水蒸發",
+        "加水溶解、把水蒸發、過濾",
+        "過濾、加水溶解、把水蒸發",
+        "加水溶解、過濾、把水倒掉"
+      ],
+      "answer": 0,
+      "explanation": "先讓鹽溶進水裡，再過濾掉不溶的沙，最後蒸發水就得到鹽。沒加水就過濾分不開；過濾後把水倒掉，鹽也跟著不見了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-2",
+        "INa-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-own-053",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "檸檬汁打翻在大理石桌面上，沒有馬上擦掉，後來那裡變得粗糙、失去光澤。原因最可能是什麼？",
+      "choices": [
+        "鹼性的汁液侵蝕了大理石",
+        "酸性的汁液侵蝕了大理石",
+        "檸檬汁結冰，把石頭撐裂了",
+        "檸檬汁裡的水把石頭溶化了"
+      ],
+      "answer": 1,
+      "explanation": "檸檬汁是酸性，會和大理石起反應，使表面變粗糙，所以要趕快擦乾淨。平常用清水擦桌子不會這樣，可見原因不是水。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5",
+        "INe-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-054",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "雞蛋放在清水裡會沉下去，加入很多食鹽、攪拌溶解後，雞蛋浮了起來。如果再慢慢加入大量清水並攪拌，雞蛋最可能怎樣？",
+      "choices": [
+        "立刻裂開來",
+        "停在水面，不再改變",
+        "浮得比剛才更高",
+        "又沉到杯底"
+      ],
+      "answer": 3,
+      "explanation": "蛋會浮起來，是因為鹽水夠濃。加入大量清水會把鹽水變淡，浮力不夠，蛋就又沉下去了；水變多並不會讓蛋浮更高。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-3",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-055",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "一杯攪拌均勻的糖水，倒掉半杯後，剩下的半杯和原來相比，甜味會怎樣？",
+      "choices": [
+        "一樣甜",
+        "完全不甜",
+        "變成兩倍甜",
+        "變成一半甜"
+      ],
+      "answer": 0,
+      "explanation": "均勻的糖水每個地方糖和水的比例都相同，倒掉一半，糖和水一起減少，所以一樣甜。糖的總量變少，不等於味道變淡。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-own-056",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "把一小匙白色粉末加入一大杯水中攪拌，水變得白濁；靜置後，上層的水變清，杯底出現一層白色粉末。這種粉末最可能是哪一種？",
+      "choices": [
+        "砂糖",
+        "麵粉",
+        "小蘇打粉",
+        "食鹽"
+      ],
+      "answer": 1,
+      "explanation": "放久了會沉到杯底，表示它沒有溶解，麵粉就是這樣。一小匙砂糖、食鹽或小蘇打粉攪拌後會溶在水裡，不會變回一層粉末。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hard-027",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "小明說：「能導電的水溶液，一定是酸性或鹼性。」下列哪一種水溶液可以證明他說錯了？",
+      "choices": [
+        "石灰水",
+        "白醋",
+        "糖水",
+        "食鹽水"
+      ],
+      "answer": 3,
+      "explanation": "要推翻他，得找「能導電、但既不酸也不鹼」的例子，食鹽水正好是中性又能導電。糖水雖是中性，卻不導電；白醋和石灰水符合他的說法。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-2",
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hard-028",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "20°C時，100毫升的水最多能溶解36公克食鹽。在50毫升、20°C的水中加入25公克食鹽，充分攪拌後，杯底大約剩下多少食鹽？",
+      "choices": [
+        "11公克",
+        "18公克",
+        "7公克",
+        "0公克"
+      ],
+      "answer": 2,
+      "explanation": "水只有一半，最多溶解36÷2＝18公克，剩25－18＝7公克。11公克是直接用36減25，忘了水只有50毫升。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-2",
+        "INa-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hard-029",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "甲、乙、丙三杯是白醋、石灰水和食鹽水，順序不明。用紅色石蕊試紙測試，只有乙變藍，甲和丙都不變色。接下來怎樣做，能分出甲和丙？",
+      "choices": [
+        "再用紅色石蕊試紙測甲和丙",
+        "把甲和丙倒在一起再測試",
+        "用紅色石蕊試紙多測幾次乙",
+        "用藍色石蕊試紙測甲和丙"
+      ],
+      "answer": 3,
+      "explanation": "乙是鹼性的石灰水，剩下酸性的白醋和中性的食鹽水。它們都不會讓紅色試紙變色，要用藍色試紙：會變紅的就是白醋。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hard-030",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "100毫升的水最多能溶解的量：甲物質20°C時36公克、60°C時37公克；乙物質20°C時32公克、60°C時110公克。想從熱水溶液冷卻得到較多的固體，應該選哪一種？",
+      "choices": [
+        "甲，溫度改變時溶解量差很少",
+        "乙，溫度改變時溶解量差很多",
+        "甲，20°C時能溶解的量比較多",
+        "兩種一樣，冷卻後都不會有固體"
+      ],
+      "answer": 1,
+      "explanation": "從60°C冷卻到20°C，乙最多可以跑出110－32＝78公克，甲只有1公克。重點是兩個溫度的「差」，不是哪一種在20°C溶得多。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-2",
+        "INa-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hard-031",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "三杯糖水都完全溶解：甲用100公克水、10公克糖；乙用200公克水、15公克糖；丙用50公克水、8公克糖。哪一杯最甜？",
+      "choices": [
+        "三杯一樣甜",
+        "乙",
+        "丙",
+        "甲"
+      ],
+      "answer": 2,
+      "explanation": "都換成100公克的水來比：甲10公克糖，乙7.5公克，丙16公克，所以丙最甜。乙的糖最多，但水更多，反而最淡。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-3"
+      ]
+    },
+    {
+      "id": "science-g5-hard-032",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "甲、乙兩杯小蘇打水一樣多，都加了紫色高麗菜汁，呈現藍綠色。慢慢滴入同一種白醋，甲滴了8滴變成紫色，乙滴了16滴才變成紫色。最合理的推論是什麼？",
+      "choices": [
+        "乙溶解的小蘇打比甲多",
+        "甲溶解的小蘇打比乙多",
+        "乙原本就是酸性的",
+        "兩杯的小蘇打一樣多"
+      ],
+      "answer": 0,
+      "explanation": "變成紫色表示接近中性，乙需要兩倍的醋才能中和，可見鹼性的小蘇打比較多。乙一開始是藍綠色，所以是鹼性，不是酸性。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hard-033",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "小美把20公克的糖加入100公克的水，用湯匙攪拌到完全溶解，結果糖水只有118公克。她說：「糖溶解後會變輕。」想確認這個說法，最好怎麼做？",
+      "choices": [
+        "改用鹽來做一次，看重量是不是變輕",
+        "把糖水喝一口，確認糖還在裡面",
+        "直接相信結果，因為秤出來就是這樣",
+        "連同杯子和湯匙，前後秤總重，多做幾次"
+      ],
+      "answer": 3,
+      "explanation": "湯匙上會黏著糖水，也可能灑出一些，所以要把全部東西一起秤，並重複測量。用這種方法會發現，溶解前後總重量不變。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-4",
+        "INc-III-4"
+      ]
+    },
+    {
+      "id": "science-g5-hard-034",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "四杯無色水溶液是食鹽水、糖水、白醋和石灰水。甲能導電，而且紅、藍石蕊試紙都不變色；乙不能導電，兩種試紙也不變色。甲和乙分別是什麼？",
+      "choices": [
+        "甲食鹽水、乙糖水",
+        "甲糖水、乙食鹽水",
+        "甲白醋、乙糖水",
+        "甲食鹽水、乙石灰水"
+      ],
+      "answer": 0,
+      "explanation": "兩種試紙都不變色，表示甲、乙都是中性，只能是食鹽水和糖水；其中能導電的是食鹽水。只看一個線索，沒辦法分清楚。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-2",
+        "INe-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-hard-035",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "相同的方糖放進等量的水，完全溶解的時間：冷水不攪拌120秒、冷水攪拌60秒、熱水不攪拌40秒、熱水攪拌20秒。哪一個結論有資料支持？",
+      "choices": [
+        "熱水能溶解的糖總量比較多",
+        "攪拌和提高水溫都能加快溶解",
+        "只要攪拌，冷水就比熱水快",
+        "水越多，方糖就會溶解得越快"
+      ],
+      "answer": 1,
+      "explanation": "水溫相同時，攪拌的較快；都攪拌或都不攪拌時，熱水較快。實驗沒有改變水量，也沒測「最多溶解多少」；冷水攪拌60秒，還比熱水不攪拌慢。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-2",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-057",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "太陽系的行星中，離太陽最近的是哪一顆？",
+      "choices": [
+        "水星",
+        "地球",
+        "金星",
+        "火星"
+      ],
+      "answer": 0,
+      "explanation": "由近到遠是水星、金星、地球、火星……，所以水星最近。金星看起來最亮，但它排在第二。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-15"
+      ]
+    },
+    {
+      "id": "science-g5-own-058",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "雨後天空出現彩虹，是因為陽光遇到了空氣中的什麼？",
+      "choices": [
+        "樹葉",
+        "灰塵",
+        "小水滴",
+        "氧氣"
+      ],
+      "answer": 2,
+      "explanation": "陽光進出空中的小水滴時會折射和反射，分成多種顏色，就成了彩虹。所以彩虹常出現在雨剛停、又有太陽的時候。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-own-059",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "下列哪一個「不是」太陽系的行星？",
+      "choices": [
+        "土星",
+        "火星",
+        "木星",
+        "月球"
+      ],
+      "answer": 3,
+      "explanation": "行星是繞著太陽轉的天體，月球則是繞著地球轉的衛星。月球看起來很大，是因為它離我們很近。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-15"
+      ]
+    },
+    {
+      "id": "science-g5-own-060",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "使用星座盤找星星時，要先把哪兩樣資料對齊？",
+      "choices": [
+        "觀測者的身高和年齡",
+        "觀測的日期和時刻",
+        "當天的氣溫和雨量",
+        "星星的顏色和大小"
+      ],
+      "answer": 1,
+      "explanation": "星空會隨日期和時刻改變，把兩者對齊，星座盤的窗口才會顯示當時的星空。氣溫不會改變星星的位置。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    },
+    {
+      "id": "science-g5-own-061",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "某天測量太陽的高度角：上午9時35度、中午12時70度、下午3時38度。這三個時刻中，同一根竿子的影子什麼時候最長？",
+      "choices": [
+        "中午12時",
+        "三個時刻一樣長",
+        "上午9時",
+        "下午3時"
+      ],
+      "answer": 2,
+      "explanation": "太陽越低，影子越長，35度最低，所以上午9時的影子最長。中午太陽最高，影子反而最短。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-13",
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g5-own-062",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "想看清楚報紙上的小字，手邊沒有放大鏡。下列哪一種物品放在字上，最可能讓字看起來變大？",
+      "choices": [
+        "裝滿水的圓形透明瓶",
+        "裝滿水的方形不透明盒",
+        "一塊平平的透明玻璃",
+        "一面擦得很亮的平面鏡"
+      ],
+      "answer": 0,
+      "explanation": "圓形水瓶中間厚、旁邊薄，和放大鏡的形狀相似，光通過時會偏折，字就變大了。平的玻璃雖然透明，但厚薄一樣，沒有放大的效果。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-own-063",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "傍晚下過一陣雨，太陽從西方的雲縫中露出來。小安想找彩虹，應該看向哪一邊？",
+      "choices": [
+        "太陽的旁邊",
+        "西方的天空",
+        "東方的天空",
+        "頭頂的正上方"
+      ],
+      "answer": 2,
+      "explanation": "彩虹會出現在和太陽相反的方向，太陽在西方，所以要背對太陽看東方。直視太陽不但看不到彩虹，還會傷眼睛。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-own-064",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "在臺灣，晚上8點看到一顆星剛從正東方升起不久。到了半夜12點，它最可能在哪裡？",
+      "choices": [
+        "還是停在原來的位置",
+        "往下沉到東方地面下",
+        "移到北方就停住不動",
+        "升到比較高的天空"
+      ],
+      "answer": 3,
+      "explanation": "地球自轉使星星看起來東升西落，剛升起的星會越升越高。幾乎不動的是北極星附近，不是東方升起的星。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    },
+    {
+      "id": "science-g5-hard-036",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "小安家的窗戶面向正東。夏至前後，她從窗戶看到太陽從正東方的左邊升起。到了冬至前後，太陽最可能從哪裡升起？",
+      "choices": [
+        "正東方的左邊",
+        "正好在正東方",
+        "正東方的右邊",
+        "換成從西方升起"
+      ],
+      "answer": 2,
+      "explanation": "面向東方時，左邊是北、右邊是南。夏季日出偏北，在左邊；冬季日出偏南，所以在右邊。日出的位置會隨季節改變，不是永遠在正東。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g5-hard-037",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "站在池邊斜斜地看水裡的魚，魚看起來比實際的位置淺。如果想用長竿的末端碰到魚身旁的水草，竿子應該對準哪裡？",
+      "choices": [
+        "比看到的位置更深",
+        "比看到的位置更淺",
+        "水面上反光的位置",
+        "正好在看到的位置"
+      ],
+      "answer": 0,
+      "explanation": "光從水中進入空氣時會偏折，讓東西看起來比較淺，所以真正的位置更深。對準看到的位置，長竿會從上方錯過。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hard-038",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "行星離太陽越遠，繞太陽一圈越久：金星225天、地球365天、火星687天。如果有一顆小行星，離太陽的距離在地球和火星之間，它繞一圈最可能要多久？",
+      "choices": [
+        "約300天",
+        "約200天",
+        "約500天",
+        "約800天"
+      ],
+      "answer": 2,
+      "explanation": "它比地球遠、比火星近，所以時間在365天和687天之間，只有500天符合。300天比地球還短，表示離太陽更近。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-15"
+      ]
+    },
+    {
+      "id": "science-g5-hard-039",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "小明夏天早上8時量到竿影長150公分，冬天中午12時量到同一根竿子的影長100公分。他說：「冬天的太陽比夏天高。」他的方法有什麼問題？",
+      "choices": [
+        "冬天的影子不能測量",
+        "兩次測量的時刻不同",
+        "影子長短和太陽無關",
+        "兩次用了同一根竿子"
+      ],
+      "answer": 1,
+      "explanation": "同一天裡，早上太陽低、中午太陽高，時刻不同就不能比較季節。都在正午測量，才會發現夏天的太陽比較高；用同一根竿子是對的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-13",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-065",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "蕨類的葉子背面，常有一點一點的褐色小堆。蕨類主要靠裡面的什麼來繁殖？",
+      "choices": [
+        "孢子",
+        "花粉",
+        "果實",
+        "種子"
+      ],
+      "answer": 0,
+      "explanation": "蕨類不開花，也不結果實和種子，而是靠葉背孢子囊裡的孢子繁殖。那些褐色小堆不是蟲卵，也不是生病。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-own-066",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "仙人掌的葉子變成針狀，對它在沙漠生活最主要的好處是什麼？",
+      "choices": [
+        "增加光合作用",
+        "吸引昆蟲授粉",
+        "幫助根吸收養分",
+        "減少水分散失"
+      ],
+      "answer": 3,
+      "explanation": "針狀的葉子表面積小，水分不容易散失，也能防止動物啃食。葉子變小後，光合作用改由綠色的莖來做。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-own-067",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "用玫瑰的一段枝條插在土裡，長成新的植株。它開出的花，顏色通常會怎樣？",
+      "choices": [
+        "只會長葉不會開花",
+        "每天變換不同顏色",
+        "和原來的玫瑰相同",
+        "一定會變成白色"
+      ],
+      "answer": 2,
+      "explanation": "用枝條繁殖沒有經過授粉，新植株的特徵和原來的植株相同。想保留喜歡的花色，常會用這種方法。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-own-068",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "許多會飛的鳥，骨頭是中空的。這對牠們最主要的好處是什麼？",
+      "choices": [
+        "骨頭可以儲存食物",
+        "方便潛到深水裡面",
+        "身體較輕，容易飛行",
+        "能讓叫聲傳得更遠"
+      ],
+      "answer": 2,
+      "explanation": "中空的骨頭重量輕，飛行時比較省力。骨頭裡裝的不是食物，而要潛水的鳥反而不需要太輕。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-own-069",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "寒冷的冬天，許多企鵝緊緊擠在一起，還會輪流換到中間。這種行為最主要的好處是什麼？",
+      "choices": [
+        "練習游泳時的隊形",
+        "減少熱量散失，保持溫暖",
+        "讓敵人聽不到牠們的叫聲",
+        "方便一起找到更多魚"
+      ],
+      "answer": 1,
+      "explanation": "擠在一起能減少吹到冷風的部分，輪流換位讓大家都能取暖。這是動物用群體行為適應環境的例子。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-11"
+      ]
+    },
+    {
+      "id": "science-g5-own-070",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "小安把動物分成兩組。甲組：麻雀、鯉魚、壁虎；乙組：蝴蝶、蝸牛、螃蟹。她最可能依照什麼來分？",
+      "choices": [
+        "生活在水中或陸地",
+        "有沒有脊椎骨",
+        "身體有沒有外殼",
+        "會不會飛行"
+      ],
+      "answer": 1,
+      "explanation": "甲組都有脊椎骨，乙組都沒有。麻雀和蝴蝶都會飛、鯉魚和螃蟹都在水中，卻在不同組，所以不是依飛行或生活環境分的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-own-071",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "甲朵絲瓜雌花在開花前套上袋子，一直沒有授粉；乙朵雌花人工授粉後再套上袋子。結果只有乙朵長出絲瓜。這說明什麼？",
+      "choices": [
+        "套上袋子，雌花就不能結果",
+        "雄花授粉後，會結出果實",
+        "雌花授粉後，才能結出果實",
+        "雌花不需要花粉也能結果"
+      ],
+      "answer": 2,
+      "explanation": "兩朵都套了袋子，差別只在有沒有授粉，所以授粉才是結果的關鍵。乙朵套了袋仍能結果，可見不是袋子的問題。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-072",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "在相同的枝葉上塗凡士林，擋住水分散失。只塗葉子上面的，一天減少8公克；只塗葉子下面的，一天減少2公克。最合理的推論是什麼？",
+      "choices": [
+        "水分大多從葉子下面散失",
+        "水分大多從葉子上面散失",
+        "葉子上面和下面散失一樣多",
+        "塗凡士林會讓葉子喝更多水"
+      ],
+      "answer": 0,
+      "explanation": "塗住下面後，減少的水變得很少，表示下面是主要的出口。只塗上面時水仍大量散失，也是同一個證據。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-own-073",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "想研究「溫度會不會影響綠豆發芽」，下列哪一項必須讓各組「不同」？",
+      "choices": [
+        "綠豆的種類",
+        "放置地方的溫度",
+        "每天澆水的水量",
+        "使用的棉花厚度"
+      ],
+      "answer": 1,
+      "explanation": "要研究哪一個條件，就只改變那一個條件，所以溫度要不同。水量、種類和棉花都要相同，才知道差別是溫度造成的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-2",
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-own-074",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "甲鳥的嘴又長又細，腳也很長；乙鳥的嘴粗短堅硬；丙鳥的嘴像彎鉤，爪子銳利。哪一隻最適合在淺水泥灘裡找小蟲吃？",
+      "choices": [
+        "丙鳥",
+        "三隻一樣適合",
+        "乙鳥",
+        "甲鳥"
+      ],
+      "answer": 3,
+      "explanation": "長腳方便涉水，細長的嘴能伸進泥裡找小蟲。粗短的嘴適合咬開種子，彎鉤嘴和利爪適合捉獵物、撕肉。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-hard-040",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "每盤放20顆綠豆，三天後的發芽數：有水有光19顆、有水無光18顆、無水有光0顆、無水無光0顆。哪一個結論最合理？",
+      "choices": [
+        "綠豆發芽需要光，不一定要有水",
+        "綠豆長大以後，都不需要陽光",
+        "綠豆發芽必須同時有水和光",
+        "綠豆發芽需要水，不一定要有光"
+      ],
+      "answer": 3,
+      "explanation": "有水的兩盤不管有沒有光都發芽，沒水的兩盤都不發芽，所以關鍵是水。實驗只看發芽，不能說長大後也不需要光，植物製造養分仍要靠光。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-2",
+        "INb-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hard-041",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "小華說：「會飛的動物都是鳥類。」下列哪一種動物可以證明他說錯了？",
+      "choices": [
+        "蝙蝠",
+        "企鵝",
+        "燕子",
+        "鴕鳥"
+      ],
+      "answer": 0,
+      "explanation": "要找「會飛、但不是鳥」的動物，蝙蝠會飛卻是哺乳類。企鵝和鴕鳥是「不會飛的鳥」，只能推翻「鳥都會飛」這句不同的話。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-hard-042",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "蜜蜂常到藍色卡片上吃糖水。研究者換上全新的藍色和灰色卡片，都不放糖水，蜜蜂還是大多停在藍色卡片上。為什麼要換成全新的卡片？",
+      "choices": [
+        "使蜜蜂忘記藍色的卡片",
+        "排除舊卡片留下的氣味",
+        "讓蜜蜂吃到更多的糖水",
+        "讓卡片的顏色變得更多"
+      ],
+      "answer": 1,
+      "explanation": "舊卡片可能留下糖或蜜蜂的氣味，換新的才能確定蜜蜂是靠顏色找來的。實驗中兩種卡片都沒有糖水，所以不是為了吃。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-11",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hard-043",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "碘液遇到澱粉會變藍黑色。先把植物放在暗處兩天，再用鋁箔包住一片葉子的左半邊，曬太陽數小時。處理後滴碘液，只有右半邊變藍黑。最能說明什麼？",
+      "choices": [
+        "葉子的左半邊天生就沒有澱粉",
+        "植物在暗處能製造更多的澱粉",
+        "鋁箔會把葉子裡的碘液吸走",
+        "有照到光的部分才製造出澱粉"
+      ],
+      "answer": 3,
+      "explanation": "同一片葉子，左右只差在有沒有照光，照光的右半邊才有澱粉。先放在暗處是為了用掉原有的澱粉，讓結果更清楚。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-9",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-own-075",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "炒菜鍋的把手，常用木頭或塑膠製作，最主要的原因是什麼？",
+      "choices": [
+        "木頭和塑膠會自己變冷",
+        "木頭和塑膠能讓菜變熱",
+        "木頭和塑膠比鐵還要硬",
+        "木頭和塑膠不容易傳熱"
+      ],
+      "answer": 3,
+      "explanation": "木頭和塑膠傳熱很慢，鍋子很燙時，把手還不會燙手。它們不會自己變冷，只是熱傳得慢。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-own-076",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "用同一面鼓，輕輕敲和用力敲，聽起來最主要的差別是什麼？",
+      "choices": [
+        "用力敲的聲音比較大",
+        "輕輕敲的聲音比較大",
+        "用力敲的音高比較低",
+        "兩次的聲音完全相同"
+      ],
+      "answer": 0,
+      "explanation": "用力敲，鼓面振動的幅度大，聲音就大。同一面鼓的音高差不多，不要把「大聲」和「高音」弄混。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-own-077",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "兩個人要移動一個很重的箱子，怎樣用力最容易推動？",
+      "choices": [
+        "兩人面對面互相推",
+        "一人往前推、一人往下壓",
+        "兩人往同一個方向推",
+        "一人往左推、一人往右推"
+      ],
+      "answer": 2,
+      "explanation": "兩個力方向相同，效果會加在一起。面對面推或往左往右，力量會互相抵消，箱子反而不容易動。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-13"
+      ]
+    },
+    {
+      "id": "science-g5-own-078",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "鐵橋的橋面接縫處，常留有一小段空隙。這是為了什麼？",
+      "choices": [
+        "讓雨水可以流進鐵裡面",
+        "讓車子經過時發出聲音",
+        "讓橋面看起來比較整齊",
+        "讓鐵受熱變長時有空間"
+      ],
+      "answer": 3,
+      "explanation": "夏天鐵受熱會膨脹變長，沒有空隙就會互相擠壓而變形。到了冬天遇冷縮短，空隙又會變大。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-4"
+      ]
+    },
+    {
+      "id": "science-g5-own-079",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "四個人都跑同一段60公尺的路，花的時間是：甲12秒、乙10秒、丙15秒、丁11秒。誰跑得最快？",
+      "choices": [
+        "乙",
+        "丁",
+        "甲",
+        "丙"
+      ],
+      "answer": 0,
+      "explanation": "距離相同時，花的時間越少，跑得越快，10秒最少，所以是乙。15秒的數字最大，卻是最慢的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-own-080",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "甲1分鐘走90公尺，乙10秒走20公尺。如果兩人速度不變，誰比較快？",
+      "choices": [
+        "一樣快，兩人都在走路",
+        "甲，90公尺比20公尺長",
+        "甲，1分鐘比10秒走得遠",
+        "乙，1分鐘可走120公尺"
+      ],
+      "answer": 3,
+      "explanation": "要換成相同的時間再比：乙10秒走20公尺，60秒走120公尺，比甲的90公尺多。只看距離長短，忘了時間不同，就會選錯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-own-081",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "拔河時，兩隊都很用力，繩子中間的記號卻停在原地不動。這時候最合理的解釋是什麼？",
+      "choices": [
+        "兩隊的力一樣大，方向相反",
+        "兩隊都沒有對繩子用力",
+        "兩隊的力一樣大，方向相同",
+        "繩子太長，力量傳不過去"
+      ],
+      "answer": 0,
+      "explanation": "兩個力大小相同、方向相反，互相抵消，所以記號不動。靜止不代表沒有受力，也可能是力剛好平衡。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INd-III-13"
+      ]
+    },
+    {
+      "id": "science-g5-own-082",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "兩個相同的罐子，一個漆黑色、一個漆白色，裝同樣多的水，一起曬太陽一小時。黑罐的水升到45°C，白罐升到36°C。最合理的推論是什麼？",
+      "choices": [
+        "白色吸收較多太陽的熱",
+        "黑色吸收較多太陽的熱",
+        "黑罐自己會產生更多熱",
+        "黑罐裡裝的水比較少"
+      ],
+      "answer": 1,
+      "explanation": "兩罐只有顏色不同，黑罐的水溫升得多，表示深色吸收較多輻射熱。罐子本身不會發熱，水量也相同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-8"
+      ]
+    },
+    {
+      "id": "science-g5-own-083",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "一條彈簧在彈性限度內，每多掛10公克就多伸長1.5公分。掛上一塊石頭後，彈簧伸長了6公分。這塊石頭大約多重？",
+      "choices": [
+        "15公克",
+        "60公克",
+        "40公克",
+        "90公克"
+      ],
+      "answer": 2,
+      "explanation": "6÷1.5＝4，表示有4個10公克，也就是40公克。60公克是把1公分當成10公克；90公克是該用除法，卻用了乘法。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-own-084",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "把響著的鬧鐘放在玻璃罩裡，慢慢抽走罩內的空氣，鈴聲越來越小，但還看得到鐘錘在敲。這說明什麼？",
+      "choices": [
+        "聲音要靠空氣等物質傳播",
+        "玻璃罩把聲音變成了光",
+        "抽走空氣後，鐘錘就不振動",
+        "空氣越少，聲音傳得越遠"
+      ],
+      "answer": 0,
+      "explanation": "鐘錘仍在敲，表示聲音還在產生，只是能傳播聲音的空氣變少了。外太空幾乎沒有空氣，所以聽不到遠處的聲音。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INe-II-5",
+        "INe-III-6"
+      ]
+    },
+    {
+      "id": "science-g5-hard-044",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "兩個玻璃杯疊在一起，卡住拔不開。利用熱脹冷縮，怎樣做最容易分開？",
+      "choices": [
+        "裡面裝冷水，外面的也泡冷水",
+        "裡面的杯子裝溫水，外面的泡冷水",
+        "裡面的杯子裝冷水，外面的泡溫水",
+        "裡面裝溫水，外面的也泡溫水"
+      ],
+      "answer": 2,
+      "explanation": "冷水讓裡面的杯子縮小，溫水讓外面的杯子膨脹，中間就有了空隙。如果內外相反，會卡得更緊。溫差不能太大，免得玻璃破裂。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INa-III-4",
+        "INa-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hard-045",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "用彈簧秤等速拉木塊：甲一塊木塊、放木板上，讀數2；乙兩塊疊起、放木板上，讀數4；丙一塊木塊、放砂紙上，讀數3.5。要證明「表面粗糙會增加摩擦力」，應該比較哪兩組？",
+      "choices": [
+        "乙和丙",
+        "甲和丙",
+        "三組都不行",
+        "甲和乙"
+      ],
+      "answer": 1,
+      "explanation": "甲和丙都是一塊木塊，只有表面不同，可以看出粗糙的影響。甲和乙比的是重量；乙和丙重量與表面都不同，不能直接比。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INb-III-3",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hard-046",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "小安離家的距離紀錄：0分鐘0公尺、5分鐘300公尺、10分鐘300公尺、15分鐘750公尺。下列哪一個說法正確？",
+      "choices": [
+        "她從頭到尾速度都一樣",
+        "0到5分鐘她走得最快",
+        "5到10分鐘她又走了300公尺",
+        "5到10分鐘她可能停下來休息"
+      ],
+      "answer": 3,
+      "explanation": "5到10分鐘時離家都是300公尺，可能停在那裡。前5分鐘走300公尺，最後5分鐘走450公尺，所以最後一段才最快。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "INc-III-6"
+      ]
+    }
+  ]
+}
