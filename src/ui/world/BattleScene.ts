@@ -164,7 +164,7 @@ export class BattleScene extends Phaser.Scene {
     }
   }
   private label(x: number, y: number, text: string, color: string, size = 32): void {
-    const t = this.add.text(x, y, text, { fontFamily: "'WenKai Game', serif", fontSize: `${size}px`, fontStyle: 'bold', color, stroke: '#fbf4dc', strokeThickness: 7, resolution: this.d.dpr }).setOrigin(0.5).setDepth(9);
+    const t = this.add.text(x, y, text, { fontFamily: "'Kai Game', serif", fontSize: `${size}px`, fontStyle: 'bold', color, stroke: '#fbf4dc', strokeThickness: 7, resolution: this.d.dpr }).setOrigin(0.5).setDepth(9);
     if (this.d.still) { this.time.delayedCall(800, () => t.destroy()); return; }
     this.tweens.add({ targets: t, y: y - 38, duration: 950, ease: 'Quad.out' });
     this.tweens.add({ targets: t, alpha: 0, delay: 600, duration: 350, onComplete: () => t.destroy() });

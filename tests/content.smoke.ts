@@ -101,3 +101,15 @@ describe('smoke：商品', () => {
 });
 
 test('錄音清單與劇本一致（bun run voice）', () => expect(readFileSync('docs/voice-lines.tsv', 'utf-8')).toBe(voiceLines()));
+
+test('插圖清單列出的節點都在劇本裡，小說頁沒有漏掉', () => {
+  const list = readFileSync(`${import.meta.dir}/../docs/scene-list.md`, 'utf8');
+  const wanted = new Set([...list.matchAll(/^\| `((?:ch|q)[a-z0-9-]+--[a-z0-9]+)`/gm)].map((m) => m[1]!));
+  const nodes = new Map<string, string>();
+  for (const dir of ['story', 'quests']) for (const f of readdirSync(`${import.meta.dir}/../src/content/${dir}`).filter((x) => x.endsWith('.json'))) {
+    const script = JSON.parse(readFileSync(`${import.meta.dir}/../src/content/${dir}/${f}`, 'utf8')) as { nodes: Record<string, { type: string }> };
+    for (const [id, n] of Object.entries(script.nodes)) nodes.set(`${f.replace('.json', '')}--${id}`, n.type);
+  }
+  expect([...wanted].filter((k) => !nodes.has(k))).toEqual([]);
+  expect([...nodes].filter(([k, type]) => type === 'tale' && !wanted.has(k)).map(([k]) => k)).toEqual([]);
+});

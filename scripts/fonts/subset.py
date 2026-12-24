@@ -1,7 +1,8 @@
-"""把霞鶩文楷 TC 縮成遊戲用得到的字（劇本、地圖、介面）。新增劇本後要重跑。
+"""把芫荽縮成遊戲用得到的字（劇本、地圖、介面）。新增劇本後要重跑。
 
-用法：uv run --no-project --with fonttools --with brotli python scripts/fonts/subset.py <LXGWWenKaiTC-Regular.ttf>
-字型來源：https://github.com/google/fonts/tree/main/ofl/lxgwwenkaitc（OFL 1.1，授權全文 src/ui/fonts/OFL.txt）
+用法：uv run --no-project --with fonttools --with brotli python scripts/fonts/subset.py <Iansui-Regular.ttf>
+芫荽的字形貼近教育部標準字體，孩子看到的「為、真」和課本一致；不要換回舊字形的字型。
+字型來源：https://github.com/google/fonts/tree/main/ofl/iansui（OFL 1.1，授權全文 src/ui/fonts/OFL.txt）
 """
 import sys
 from pathlib import Path
@@ -15,6 +16,6 @@ font = subset.load_font(sys.argv[1], options)
 sub = subset.Subsetter(options)
 sub.populate(text=''.join(sorted(chars)))
 sub.subset(font)
-out = Path('src/ui/fonts/wenkai-game.woff2')
+out = Path('src/ui/fonts/kai-game.woff2')
 subset.save_font(font, str(out), options)
 print(f'{len(chars)} 字，{out.stat().st_size // 1024} KB')

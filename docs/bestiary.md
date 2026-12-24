@@ -21,6 +21,7 @@
 | 唱錯歌的船首塞壬像 | 海上 | 5 | 以歌引路不使船沉 | 每 4 回合 | 待安置 |
 | 等不到主人的空盔甲 | 舊物 | 5 | 主人未歸此誓不解 | 每 5 回合 | 待安置 |
 | 不成字的墨漬鬼影 | 羊皮紙 | 5 | 我是一字並非污痕 | 每 3 回合 | 無聲穀窖地窖 |
+| 只剩一半的雷鳥 | 山野 | 5 | 先閃後鳴告人歸家 | 每 4 回合 | 雷痕崖（劇情戰） |
 
 ## 石牛魔像 `stone-ox`
 
@@ -165,3 +166,15 @@
 | 墨指抓撓 | 漫成一片 | 潑墨成夜 |
 
 外觀：a hooded figure of dripping iron-gall ink rising from a blot on torn parchment, pale eyes in a dark cowl, ragged sleeves like splashes, a white quill caught in its hood, faint unreadable strokes on its robe, 1.6 m tall; restored as a vellum leaf with one ornate illuminated initial
+
+## 雷鳥 `half-thunderbird`
+
+山野・程度 5・2.1 公尺，會飛
+
+風切高原的牧羊人說，暴風不是雷鳥帶來的，雷鳥只是比暴風先到。牠的左翼管光，右翼管雷聲，先閃一下，停一會兒，再叫一聲。中間那一段空是故意留的，好讓地上的人數一數，跑回家去。某個冬天過後，簿子上說那一夜沒有下雨，牠去過的地方便一點一點不算數。先不見的是聲音，接著是右邊的羽毛。牠怕的不是暴風，是閃了又閃，沒有人抬頭。復名以後，牠照舊先閃後鳴，從不弄錯順序。聽得見牠的人，會一邊數，一邊把門關好。
+
+| 攻擊 | 蓄力 | 大招 |
+|---|---|---|
+| 電羽橫掃 | 無聲聚光 | 白光落崖 |
+
+外觀：a storm-blue thunderbird perched on a charred tree stump, wings spread like a heraldic eagle, the left wing bright with a jagged bolt of light, the right wing only broken ink outlines, golden hooked beak open in a silent cry; restored with a dark blue right wing and faint rings of sound at its tips, 2.1 m tall

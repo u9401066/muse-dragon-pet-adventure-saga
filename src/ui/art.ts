@@ -4,7 +4,7 @@ import { PORTRAIT, SCENE } from './art-list.ts';
 /** 劇本用通用小人登場的人物（cast），在這裡對到他自己的立繪代號。清單見 docs/portrait-list.md */
 export const PEOPLE: Readonly<Record<string, string>> = {
   瑪莎: 'martha', 漢克: 'hank', 安諾: 'anno', 蒂莉: 'tilly', 歐文: 'shipwright',
-  葛妲: 'shepherd', 席恩: 'cian', 魯本: 'ruben', 妮莎: 'nisha',
+  葛妲: 'shepherd', 席恩: 'cian', 魯本: 'ruben', 妮莎: 'nisha', 艾克: 'ike', 阿石: 'cairn-man',
   托本: 'torben', 艾妲: 'ada', 杜根: 'dugan',
 };
 /** 沒有這個表情時，依序改用相近的 */
@@ -20,5 +20,5 @@ export const portraitOf = (code: string, expr = 'neutral'): string | undefined =
 /** 劇本裡的說話者 → 立繪代號。用通用小人登場的人一定要查名字，免得兩個人共用一張臉 */
 export const faceOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => { const name = cast?.[speaker]; return name ? PEOPLE[name] ?? '' : speaker; };
 
-/** 小說頁插圖：assets/scenes/<章節編號>--<節點>.webp。沒有圖就只顯示文字 */
+/** 劇情插圖：assets/scenes/<章節編號>--<節點>.webp。小說頁、閱讀、旁白與台詞都能放，沒有圖就只顯示文字 */
 export const taleArt = (chapter: string, node: string): string | undefined => SCENE[`${chapter}--${node}`];

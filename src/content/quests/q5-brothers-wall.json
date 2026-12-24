@@ -1,0 +1,300 @@
+{
+  "questId": "q5-brothers-wall",
+  "title": "兩兄弟的牆",
+  "grade": 5,
+  "thread": "daily",
+  "status": "published",
+  "zone": "thunder-cliff",
+  "giver": "魯本",
+  "note": "分家時砌的石牆，每年春天都倒在同一處。哥哥說石頭不會自己走路，弟弟也這麼說。",
+  "cast": {
+    "ruben": "魯本",
+    "ike": "艾克"
+  },
+  "beats": [
+    {
+      "object": "ruben",
+      "at": "r01",
+      "until": "w01",
+      "objective": "牆邊的魯本又在修同一段牆，聽他說說看"
+    },
+    {
+      "object": "wall-low",
+      "at": "w01",
+      "until": "i01",
+      "objective": "看看每年都倒的那一段石牆"
+    },
+    {
+      "object": "ike",
+      "at": "i01",
+      "objective": "牆的另一邊，去問弟弟艾克"
+    }
+  ],
+  "adds": [
+    {
+      "id": "wall-low",
+      "kind": "clue",
+      "sprite": "stone-wall",
+      "name": "老是倒掉的那一段",
+      "at": [
+        14,
+        20
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "when": "before",
+      "talk": [
+        "這一段比別處矮，石頭疊得歪歪的，縫裡還夾著去年的草。"
+      ]
+    },
+    {
+      "id": "wall-gate",
+      "kind": "clue",
+      "sprite": "fence",
+      "name": "新的木門",
+      "at": [
+        14,
+        20
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "when": "after",
+      "talk": [
+        "一道矮木門，兩邊都推得開，沒有裝門閂。底下有一條小水溝，水從哥哥那邊流到弟弟那邊。",
+        "門柱上貼著一張拼起來的小紙條，用樹脂黏得很牢。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "ruben",
+      "talk": [
+        "門是我和艾克一起做的。他鋸歪了一塊，我說沒關係，歪的那塊朝我這邊。",
+        "爹那句話，我只看了半句，就照著做了十六年。",
+        "我想把整道牆的牽手石都補上去。一塊要兩個人抬。慢慢來，不急。"
+      ]
+    },
+    {
+      "object": "ike",
+      "talk": [
+        "今天早上小灰從門底下鑽過來，又鑽回去，來回七次。",
+        "我哥修門，我挖水溝。我們說好了，誰先看見壞了，誰就動手。",
+        "他的手套是我補的。補得很醜，他說風吹不進去就好。"
+      ]
+    },
+    {
+      "object": "wall-east",
+      "talk": [
+        "牆頭上那兩只杯子翻過來了，裡面裝著熱茶。"
+      ]
+    }
+  ],
+  "nodes": {
+    "r01": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "每年春天，牆都倒在同一個地方。今年暖得早，倒得也早。我手藝沒那麼差。",
+      "en": "Every spring, this wall falls down in the same place. This year it was warm early, so it fell early.",
+      "next": "r02"
+    },
+    "r02": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "我不說是誰推的。我只說，石頭不會自己走路。",
+      "en": "I will not say who pushed it. But stones do not walk.",
+      "next": "r03"
+    },
+    "r03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那你問過牆那邊的弟弟嗎？",
+      "en": "Did you ask your brother on the other side?",
+      "next": "r04"
+    },
+    "r04": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "我們有事都對羊說。羊會走過去，他大概就知道了。",
+      "en": "We tell the sheep. The sheep walk over there, so he probably knows.",
+      "next": "w01"
+    },
+    "w01": {
+      "type": "narration",
+      "text": "倒掉的那一段，兩邊的草都枯了，只有牆腳一小片是綠的。曬得到太陽的泥土已經化成了爛泥，曬不到的石縫裡，還結著冰。",
+      "en": "The grass was green under the broken wall. The ground was wet, but there was still ice between the stones.",
+      "next": "w02"
+    },
+    "w02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "你看，最底下那塊被抬高了。推牆的人，會從地底下推嗎？",
+      "en": "Look, the lowest stone has moved up. Would anyone push a wall from under the ground?",
+      "next": "i01"
+    },
+    "i01": {
+      "type": "line",
+      "speaker": "ike",
+      "text": "我推的？我還以為是他推的。石頭每年都掉在我這邊啊。",
+      "en": "Me? I thought he pushed it. The stones always fall on my side.",
+      "next": "i02"
+    },
+    "i02": {
+      "type": "narration",
+      "text": "你隔著矮牆往兩邊看。石頭兩邊都有，只是從哪一邊看，都只看得見自己腳邊的。艾克順著你的手指看過去，看了好一會兒。",
+      "en": "You looked at both sides. There were stones on both sides, but each brother saw only his own.",
+      "next": "i03"
+    },
+    "i03": {
+      "type": "line",
+      "speaker": "ike",
+      "text": "舊牆在我們出生以前就拆了。分家那年，我們照著舊牆腳重新砌。",
+      "en": "The old wall was gone before we were born. We built this one on the same stones.",
+      "next": "i03b"
+    },
+    "i03b": {
+      "type": "line",
+      "speaker": "ike",
+      "text": "我爹在工具房門上貼過一張小紙條。分家那天正在吵架，一人撕走一半，誰也沒有先讀完。",
+      "en": "Our father left a small note on the door. We were angry that day. We each took one half, and nobody read it all.",
+      "next": "i04"
+    },
+    "i04": {
+      "type": "line",
+      "speaker": "ike",
+      "text": "我這半張寫「修的是門，不要管它」。那裡又沒有門，我就沒有管。",
+      "en": "My half talks about a gate. It says, \"Leave it alone.\" There was no gate, so I did.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "父親的砌牆筆記",
+      "text": "父親的筆記本，躺在舊工具箱的最底下。魯本以為艾克拿走了，艾克以為魯本拿走了，所以誰也沒有找過。\n\n「砌牆不用灰泥。石頭靠自己的重量，你壓著我，我壓著你。大的在下，小的在上，縫裡塞碎石。風可以從縫裡穿過去，牆就不怕風。\n\n「一道牆好不好，不要只看它直不直。用手推推看，再等它過一個冬天。冬天比我會挑毛病。\n\n「一道牆，其實是兩面。左手一面，右手一面，中間填碎石。每走三步，要放一塊長石頭，從這一面伸到那一面，我們叫它牽手石。少了牽手石，兩面牆各站各的，看起來是一道，其實誰也沒有靠著誰。\n\n「東邊第五段，底下有泉水，土一年到頭都是濕的。天冷，濕土裡結了冰，冰會脹，一點一點把石頭往上拱。等到春天冰化了，土變軟，石頭往下一沉，牆就倒了。這不是手藝不好，也不是誰的錯。\n\n「我年輕的時候不信，年年砌，年年倒。後來我爹對我說：水要走的地方，不要跟它爭。我就把那一段空出來，挖一條小溝讓水過去，上面架一道木門。羊要喝水，也從那裡走。\n\n「今年兩塊地併成一塊，牆用不著了，我把它拆了，牆腳還留著。以後誰要重砌，照著牆腳砌就好，只是第五段要記得留門。怕人懶得翻筆記，我另外寫一張短的，貼在工具房的門上。」\n\n筆記最後的日期，比魯本的年紀還大兩歲。\n\n那張短的只有兩行，早就從中間撕成了左右兩半。哥哥那一半夾在羊帳裡，只剩下「這一段要年年修」和「壞在哪一邊」。弟弟那一半墊在茶壺底下，只剩下「修的是門」和「不要管它」。\n\n兩半拼在一起，才是父親的話：\n\n這一段要年年修，修的是門。\n壞在哪一邊，不要管它。",
+      "glossary": [
+        {
+          "word": "砌牆",
+          "meaning": "把石頭或磚一塊一塊疊起來，做成牆"
+        },
+        {
+          "word": "灰泥",
+          "meaning": "用來黏住石頭的泥"
+        },
+        {
+          "word": "牆腳",
+          "meaning": "牆最底下、靠近地面的部分"
+        },
+        {
+          "word": "拱",
+          "meaning": "從下面往上頂"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-brothers-wall-p01-1",
+          "level": "retrieve",
+          "prompt": "照父親的說法，「牽手石」有什麼用處？",
+          "choices": [
+            "塞在石縫裡，讓風吹不進來",
+            "墊在牆腳，把泉水擋在外面",
+            "把左右兩面牆拉在一起",
+            "壓在牆頭，免得羊把石頭撞下來"
+          ],
+          "answer": 2,
+          "explanation": "筆記上寫著：每走三步放一塊長石頭，「從這一面伸到那一面」。少了它，「兩面牆各站各的」，「誰也沒有靠著誰」。塞石縫的是碎石，而且本來就要讓風穿過去。"
+        },
+        {
+          "id": "q5-brothers-wall-p01-2",
+          "level": "infer",
+          "prompt": "那一段牆，為什麼總是等到春天才倒？",
+          "choices": [
+            "春天冰化了，土變軟，石頭就往下沉",
+            "春天風最大，把石頭一塊一塊吹落",
+            "春天羊要喝水，會把牆腳踩壞",
+            "春天泉水才開始流，把石頭沖走"
+          ],
+          "answer": 0,
+          "explanation": "冬天濕土結冰，把石頭往上拱；「等到春天冰化了，土變軟，石頭往下一沉，牆就倒了」。泉水並不是春天才有，筆記說那裡的土「一年到頭都是濕的」。"
+        },
+        {
+          "id": "q5-brothers-wall-p01-3",
+          "level": "interpret",
+          "prompt": "十六年來，哥哥年年重砌，弟弟從來不修。把兩半紙條拼起來以後，最合適的說法是哪一個？",
+          "choices": [
+            "哥哥比較勤勞，弟弟只想偷懶",
+            "兩個人都照父親的話做，只是各讀到一半",
+            "父親偏心，故意寫給兩個人不同的話",
+            "兩個人都知道底下有泉，卻誰也不肯先說"
+          ],
+          "answer": 1,
+          "explanation": "哥哥那半只看得到「這一段要年年修」，沒有說修的是門；弟弟那半只看得到「修的是門。不要管它」，那裡沒有門，他就不管了。拼起來才知道，要年年修的是門，不要管的是壞在哪一邊。"
+        },
+        {
+          "id": "q5-brothers-wall-p01-4",
+          "level": "evaluate",
+          "prompt": "魯本說：「石頭不會自己走路。」他是在懷疑有人推牆。哪一項最能說明不需要有人推，牆也會倒？",
+          "choices": [
+            "石頭兩邊都有，不是只掉在一邊",
+            "父親年輕的時候，也砌過同一段牆",
+            "弟弟那半張紙條，一直墊在茶壺底下",
+            "濕土結冰會脹，把最底下的石頭往上拱"
+          ],
+          "answer": 3,
+          "explanation": "筆記說冰「一點一點把石頭往上拱」，和你們看到最底下那塊石頭被抬高、縫裡結著冰，正好合得上。石頭兩邊都有，只能說明牆往兩邊散，還沒有說明是什麼讓它倒的。"
+        }
+      ],
+      "next": "j01"
+    },
+    "j01": {
+      "type": "narration",
+      "text": "兄弟倆站在矮牆兩邊，一人捏著半張紙條，拼在牆頭上。風吹過來，紙往同一個方向飄，兩個人同時伸出另一隻手去按住。",
+      "en": "The brothers stood on each side of the wall. The wind blew, and they both put a hand on the page.",
+      "next": "j01b"
+    },
+    "j01b": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "原來是說，不管壞在誰那一邊，都要修。",
+      "en": "So this is what he meant. It does not matter which side falls. We must fix it.",
+      "next": "j02"
+    },
+    "j02": {
+      "type": "line",
+      "speaker": "ike",
+      "text": "你一個人砌了十六年？怎麼不叫我？",
+      "en": "You built it alone for sixteen years? Why did you not call me?",
+      "next": "j03"
+    },
+    "j03": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "我叫了，我叫羊去叫你。……欸，過來。牽手石要兩個人才抬得動。",
+      "en": "I did. I sent the sheep. Now come here. It takes two people to lift this stone.",
+      "next": "j04"
+    },
+    "j04": {
+      "type": "narration",
+      "text": "太陽下山以前，第五段牆不見了，換成一道矮木門，底下有一條細細的水溝。兩個人都說自己沒有想到要裝門閂。小灰第一個走過去。",
+      "en": "Before the sun went down, there was a small gate in the wall. Nobody put a lock on it. The gray sheep walked through first.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "gate-between",
+      "title": "沒有門閂的門",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        },
+        {
+          "kind": "item",
+          "id": "ridge-pear"
+        }
+      ]
+    }
+  }
+}

@@ -61,7 +61,7 @@
 
 ## 立牌與人物代號
 
-- 人物：`thomas`、`rose`、`boy`、`glenn`、`mira`、`bart`、`finn`、`clerk`，以及通用外貌 `innkeeper`（旅店老闆娘）、`shipwright`（船匠）、`sailor`、`shepherd`、`elder`（老婦）、`man`、`woman`、`girl`、`messenger`。
+- 人物：`thomas`、`rose`、`boy`、`glenn`、`mira`、`bart`、`finn`、`clerk`，以及通用外貌 `innkeeper`（旅店老闆娘）、`shipwright`（船匠）、`sailor`、`shepherd`、`elder`（老婦）、`man`、`woman`、`girl`、`messenger`。雷痕崖另有 `copyist`（席恩）、`ruben`（魯本）、`ike`（艾克）、`nisha`（妮莎）、`cairn-man`（阿石），葛妲用 `shepherd`。
 - 戶外擺設：`sign`、`stone`、`chest`、`desk`、`ledger`、`boat-hull`（3 格寬）、`net`（2）、`fishrack`（2）、`fence`（2）、`stone-wall`（2）、`crate`、`anchor`、`well`、`cairn`、`sheep`、`dead-tree`、`barrel`。
 - 建築：`house`（3×2）、`mill`、`bin`。`granary` 的牆上寫著「一百二十日」，只給石磨鎮用。
 - 室內：`sacks`、`ladder`、`table`、`table-bread`、`brushes`、`measure-box`、`barrel`、`shelf`、`hearth`、`bed`、`spindle`、`tally`、`candles`。

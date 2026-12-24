@@ -60,8 +60,7 @@ import type { Perks } from '../engine/gear.ts';
 import { itemFileSchema, type Gear } from '../content/schema.ts';
 import gearFile from '../content/gear.json';
 import { type DragonStage, type SaveData, type Slot } from '../save/types.ts';
-import millstoneDawn from '../../assets/battle/millstone-dawn.webp';
-import granary from '../../assets/battle/silent-granary.webp';
+import { BACKDROP } from './art-list.ts';
 import dragonIdle from '../../assets/battle/actors/dragon-idle.webp';
 import juvenileIdle from '../../assets/battle/actors/juvenile-idle.webp';
 import sylvieIdle from '../../assets/battle/actors/sylvie-idle.webp';
@@ -92,7 +91,7 @@ export const FOES: Record<string, { blank: string; charge: string; restored: str
   'hollow-armor': { blank: hollowArmor_blank, charge: hollowArmor_charge, restored: hollowArmor_restored },
   'ink-wraith': { blank: inkWraith_blank, charge: inkWraith_charge, restored: inkWraith_restored },
 };
-export const SCENES: Record<string, string> = { millstone: millstoneDawn, 'silent-granary': granary };
+export const SCENES: Record<string, string> = { ...BACKDROP, millstone: BACKDROP['millstone-dawn']! };
 
 export type BattleEquipment = Partial<SaveData['equipment']>;
 const icons: Record<string, string> = {

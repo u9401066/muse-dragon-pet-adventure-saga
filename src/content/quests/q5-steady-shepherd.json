@@ -1,0 +1,309 @@
+{
+  "questId": "q5-steady-shepherd",
+  "title": "不改口的牧羊人",
+  "grade": 5,
+  "thread": "greywater",
+  "status": "published",
+  "zone": "thunder-cliff",
+  "giver": "葛妲",
+  "note": "打雷那一晚，有個信使來石屋借宿，天沒亮就走了。葛妲說她認得他，那個人卻說不是。",
+  "needs": [
+    "done:ch-g5-cliff-line"
+  ],
+  "cast": {
+    "shepherd": "葛妲",
+    "cairn-man": "阿石"
+  },
+  "beats": [
+    {
+      "object": "gerda",
+      "at": "s01",
+      "until": "g01",
+      "objective": "葛妲還有一件事沒說完"
+    },
+    {
+      "object": "guest-board",
+      "at": "g01",
+      "until": "k01",
+      "objective": "石屋的門邊有一塊借宿板，看看角落那張空白的紙"
+    },
+    {
+      "object": "cairn-man",
+      "at": "k01",
+      "objective": "去找疊石頭的阿石，把那張紙念給他聽"
+    }
+  ],
+  "adds": [
+    {
+      "id": "spare-boots",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "門邊的鞋架",
+      "at": [
+        1,
+        3
+      ],
+      "room": "stone-home",
+      "when": "after",
+      "talk": [
+        "鞋架上有兩雙靴子，一大一小。大的那一雙，鞋墊抽出來晾著，邊上縫了三個結。",
+        "椅子也拿下來一把。現在桌邊有三把了。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "gerda",
+      "talk": [
+        "他每天傍晚都來還一碗羊奶。喝完，又欠一碗。",
+        "我說過他來過。現在他自己也說來過。",
+        "前幾天替我掃門階的那個過路人，我也要記著。總有一天，會有人說我又記錯了。"
+      ]
+    },
+    {
+      "object": "cairn-man",
+      "talk": [
+        "我叫洛伊。你叫叫看。……嗯，我還是會回頭看看後面有沒有別人。",
+        "最南邊那堆石頭，我每天去點一次燈。我想起來了，是要點燈的。",
+        "前幾天那個過路人，說要找地方換班的，走的時候，我教他認石堆。他學得很快，像站過很多年的崗。"
+      ]
+    },
+    {
+      "object": "guest-board",
+      "talk": [
+        "角落那張紙底下，多了一張新的：「羊奶一碗，已還。又欠一碗。洛伊。」"
+      ]
+    }
+  ],
+  "remembers": {
+    "name": "洛伊",
+    "note": "河口小鎮的信使。那年一月，他騎馬上高原，要替大家問一句天氣；雷雨那夜在葛妲家借宿，天沒亮就往家的方向跑回去。"
+  },
+  "nodes": {
+    "s01": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "雷，他們信了。可是那個來借宿的信使，他們還是說我記錯了。",
+      "en": "They believe me about the thunder now. But they still do not believe me about the messenger.",
+      "next": "s02"
+    },
+    "s02": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "七日傍晚他來敲門，濕得像從河裡撈起來的。天沒亮就走了。",
+      "en": "He knocked on my door that evening, and he was very wet. He left before the sun came up.",
+      "next": "s03"
+    },
+    "s03": {
+      "type": "narration",
+      "text": "葛妲用牧杖指了指南邊。那個大家叫他阿石的男人，正蹲在路的盡頭，把一塊石頭放上去，又拿下來，換一個方向再放。",
+      "en": "She pointed south. The man everyone calls Stone was building with rocks, one by one.",
+      "next": "s04"
+    },
+    "s04": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "就是他。那年春天他又走回來，卻說從來沒有進過我家。",
+      "en": "That is the man. He came back in spring. He said he had never seen my house.",
+      "next": "s04b"
+    },
+    "s04b": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "可是每天天沒亮，他就走到最南邊的石堆，一個人站著。",
+      "en": "But he walks south before the sun comes up. He stands there alone every day.",
+      "next": "s05"
+    },
+    "s05": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "借宿的人都會留一句話，釘在板子上。他那張，我看是空白的。",
+      "en": "Every guest leaves a note on my board. His note looks empty to me.",
+      "next": "g01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "借宿板最角落，有一張捲了邊的紙。別人眼裡它是空白的，你卻看見正面寫滿了，背面也寫滿了，字擠得像在躲雨。",
+      "en": "One old note was in the corner. It looked empty, but you could see small words on both sides.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "借宿板上的一張紙",
+      "text": "石屋的規矩：借宿不收錢，走的時候留一句話。板上的紙大多很短。\n\n「雪大，湯好。磨刀匠。」\n\n「謝謝。狗很兇。不過狗是對的，我走錯門了。」\n\n釘在最角落的那一張，寫得很長。\n\n「一月七日夜。我替□□送信，要去星塔問一句話。」\n\n寫著地名的地方，墨色已經完全褪了，只剩筆尖壓出來的凹痕。用指腹去摸，第一個字的下半邊是個「火」，第二個字的左邊有三點水。\n\n「六日清早，河口的風忽然全停了。海鳥不往海上飛，反而往山這邊飛。碼頭上最老的人說，這種事他只見過一次，那一次後來很不好。偏偏中午又有信來，說過兩天會有船送東西來，要我們等。大家吵了起來：該到岸邊點燈等船，還是該往高處搬？最後決定派我騎馬來問星塔。星塔的人看得見整片天空，一定知道。\n\n「我騎了一天半，馬在山腳下跛了，最後一段是牽著牠走上來的。天快黑的時候，雨先來了，我看見這裡有燈。主人沒有先問我是誰，先問我餓不餓。我說我趕路，要去問星塔會不會變天。她把門打開，指著外面說：『你要問的事，天正在回答。』\n\n「她說得對。我坐在桌邊數雷，數到後來，一下都不必數了。\n\n「現在雷走遠了，蠟燭又燒掉兩指。往北，再走一天，可以問到一個我已經知道的答案。往南，是我家。碼頭上的人還在等我告訴他們，要不要點燈。\n\n「我不去問了。我回去。\n\n「主人睡著了，沒有吵醒她。靴子裡墊的是她給的羊毛墊，桌上那碗羊奶也喝完了。欠主人一雙鞋墊、一碗羊奶，回程再還。」\n\n最後一行應該是名字，也只剩凹痕了。",
+      "glossary": [
+        {
+          "word": "指腹",
+          "meaning": "手指前端有指紋、柔軟的那一面"
+        },
+        {
+          "word": "跛",
+          "meaning": "腳受傷，走路一高一低"
+        },
+        {
+          "word": "褪",
+          "meaning": "顏色慢慢變淡、不見"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-steady-shepherd-p01-1",
+          "level": "retrieve",
+          "prompt": "信使本來要去星塔，是為了問什麼事？",
+          "choices": [
+            "送東西來的船，哪一天會到",
+            "風忽然停了，會不會變天",
+            "往高處搬家，要走哪一條路",
+            "星塔的簿子，寫的是不是晴天"
+          ],
+          "answer": 1,
+          "explanation": "他寫道：「六日清早，河口的風忽然全停了。」又對主人說，他「要去問星塔會不會變天」。船要來是當天中午從另一封信知道的，不是他要問的事。"
+        },
+        {
+          "id": "q5-steady-shepherd-p01-2",
+          "level": "infer",
+          "prompt": "雷走遠以後，他為什麼決定往南，不再往北？",
+          "choices": [
+            "馬跛了，走不到星塔那麼遠的地方",
+            "主人告訴他，星塔裡已經沒有人了",
+            "他忘了自己本來要去問什麼事",
+            "答案他已經知道了，家裡的人還在等"
+          ],
+          "answer": 3,
+          "explanation": "紙上寫著：「往北，再走一天，可以問到一個我已經知道的答案。往南，是我家。碼頭上的人還在等我告訴他們，要不要點燈。」馬雖然跛了，往南一樣要走路，所以那不是原因。"
+        },
+        {
+          "id": "q5-steady-shepherd-p01-3",
+          "level": "interpret",
+          "prompt": "「主人沒有先問我是誰，先問我餓不餓。」信使特地寫下這一句，最可能是因為什麼？",
+          "choices": [
+            "他謝謝主人先照顧人，再問來歷",
+            "他不想說自己是誰，慶幸主人沒有問",
+            "他擔心主人忘了問，以後會認不出他",
+            "他其實不餓，覺得主人問得有一點奇怪"
+          ],
+          "answer": 0,
+          "explanation": "他接著寫下羊毛墊和羊奶，還說「回程再還」，可見他記著這份照顧。他自己馬上就說了「我趕路，要去問星塔會不會變天」，並不想隱瞞；桌上那碗羊奶也喝完了，不是不餓。"
+        },
+        {
+          "id": "q5-steady-shepherd-p01-4",
+          "level": "evaluate",
+          "prompt": "有人說：「根本沒有什麼信使，是葛妲記錯了。」這張紙上，哪一點最能回答他？",
+          "choices": [
+            "他寫得很長，比別的客人都仔細",
+            "他欠的是羊奶和鞋墊，這兩樣東西很多人家都有",
+            "他來的日期和離開的時候，都和葛妲說的一樣",
+            "碼頭上的老人也見過一次，可見風真的會停"
+          ],
+          "answer": 2,
+          "explanation": "葛妲說信使在七日傍晚來敲門、天沒亮就走。紙上寫著「一月七日夜」、「天快黑的時候」，又說主人睡著時他就要離開。兩個人分開說的事情對得上。寫得長不一定是真的；羊奶和鞋墊，很多人家都有；老人見過風停，和有沒有信使來借宿是兩回事。"
+        }
+      ],
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "text": "你用手指沾了麵粉，把那兩個字摸得到的部分畫在桌上。你一停手，希爾薇的手指就接著畫下去，畫到一半，她自己停住了。",
+      "en": "You drew the two broken words with flour. Sylvie went on drawing, and then she stopped.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "branch",
+      "if": {
+        "flag": "done:ch-g5-silent-granary"
+      },
+      "then": "g03a",
+      "else": "g03b"
+    },
+    "g03a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "一個有火，一個有水。葛蘭的帳本上，也有這兩個字。",
+      "en": "One has fire, and one has water. We saw the same two words in Lord Glenn's book.",
+      "next": "k01"
+    },
+    "g03b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "sad",
+      "text": "我不認得這兩個字。可是我的手，好像寫過很多次。",
+      "en": "I do not know these words. But my hand feels that it has written them many times.",
+      "next": "k01"
+    },
+    "k01": {
+      "type": "line",
+      "speaker": "cairn-man",
+      "text": "她又說我住過她家？沒有。我是那年春天才走到這裡的。",
+      "en": "Did she say that I stayed in her house? No. I first came here in spring.",
+      "next": "k02"
+    },
+    "k02": {
+      "type": "line",
+      "speaker": "cairn-man",
+      "text": "再早的事，我想不起來。可是人要是去過哪裡，自己總該知道吧？",
+      "en": "I cannot remember anything before that. But I should know where I have been, right?",
+      "next": "k03"
+    },
+    "k03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那你為什麼每天天沒亮，就走到最南邊的石堆那裡站著？",
+      "en": "Then why do you walk south every morning, before the sun comes up?",
+      "next": "k04"
+    },
+    "k04": {
+      "type": "line",
+      "speaker": "cairn-man",
+      "text": "……我不知道。腳自己要去。去了，又不曉得要告訴誰什麼。",
+      "en": "I do not know. My feet want to go. But I do not know what to say, or to whom.",
+      "next": "k05"
+    },
+    "k05": {
+      "type": "narration",
+      "text": "他的靴子晾在石頭上，鞋墊是舊羊毛的，邊上縫著三個結。葛妲的門簾、葛妲的鹽袋，收邊的地方也都是這樣三個結。",
+      "en": "His boots were on a stone. The wool inside had three knots, just like the ones Greta makes.",
+      "next": "k06"
+    },
+    "k06": {
+      "type": "narration",
+      "text": "你把那張紙上的話，一句一句念給他聽。念到「欠主人一雙鞋墊、一碗羊奶」，他手裡的石頭停在半空中，沒有放下去。",
+      "en": "You read the note to him. At the bowl of milk, his hand stopped in the air.",
+      "next": "k07"
+    },
+    "k07": {
+      "type": "line",
+      "speaker": "cairn-man",
+      "text": "「回程再還。」……這一句是我寫的。洛伊。我叫洛伊。",
+      "en": "\"I will pay you back when I return.\" I wrote that. Roy. My name is Roy.",
+      "next": "k08"
+    },
+    "k08": {
+      "type": "line",
+      "speaker": "cairn-man",
+      "text": "我一直往回跑。他們在等我說，要不要點燈。後來……後來是白的。",
+      "en": "I ran all the way back. They were waiting for me. And then everything was white.",
+      "next": "k09"
+    },
+    "k09": {
+      "type": "narration",
+      "text": "傍晚，洛伊站在石屋門口，手裡拿著那雙洗過的鞋墊。葛妲看了一眼：「穿了十六年的東西，誰要。」她倒了一碗羊奶放在桌上，把椅子往外拉。「坐。這一碗是新的，明天再還。」",
+      "en": "That evening, Roy came to give back the old wool. \"Keep it,\" Greta said. \"Sit down. Here is some milk. You can pay me back tomorrow.\"",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "owed-milk",
+      "title": "欠一碗羊奶",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    }
+  }
+}

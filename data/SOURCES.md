@@ -134,3 +134,33 @@
 | game-icons.net | https://game-icons.net/about.html | 技能、道具圖示 | CC BY 3.0（須標示作者） |
 | Kenney 音效包 | https://kenney.nl/assets | 介面、RPG 音效與短樂句 | 第三方頁面標 CC0；官網無法讀取，下載時以包內 License 檔為準 |
 | 教育部辭典公眾授權網 | https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/index.html | 成語典、簡編本、小字典 | CC BY-ND 3.0 TW（可商用、不可改作） |
+
+## 九、課綱與劇情對照表用到的官方來源（2026-12-25）
+
+`docs/curriculum-map.md` 與 `data/curriculum-map.json` 的代碼，都在下列領綱 PDF 裡逐條找到。摘要是自己寫的，不是原文。
+
+總目錄：https://www.naer.edu.tw/PageSyllabus?fid=52 （國家教育研究院，十二年國民基本教育課程綱要）
+
+| 名稱 | 連結 | 用途 |
+|---|---|---|
+| 國語文 | [領綱 PDF](<https://www.naer.edu.tw/upload/1/16/doc/806/%E5%8D%81%E4%BA%8C%E5%B9%B4%E5%9C%8B%E6%B0%91%E5%9F%BA%E6%9C%AC%E6%95%99%E8%82%B2%E8%AA%B2%E7%A8%8B%E7%B6%B1%E8%A6%81%E5%9C%8B%E6%B0%91%E4%B8%AD%E5%B0%8F%E5%AD%B8%E6%9A%A8%E6%99%AE%E9%80%9A%E5%9E%8B%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E5%AD%B8%E6%A0%A1(%E8%AA%9E%E6%96%87%E9%A0%98%E5%9F%9F%E2%94%80%E5%9C%8B%E8%AA%9E%E6%96%87).pdf>) | 代碼、學習階段 |
+| 英語文 | [領綱 PDF](<https://www.naer.edu.tw/upload/1/16/doc/812/(%E7%99%BC%E5%B8%83%E7%89%88)%E5%9C%8B%E6%B0%91%E4%B8%AD%E5%B0%8F%E5%AD%B8%E6%9A%A8%E6%99%AE%E9%80%9A%E5%9E%8B%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E5%AD%B8%E6%A0%A1-%E8%AA%9E%E6%96%87%E9%A0%98%E5%9F%9F-%E8%8B%B1%E8%AA%9E%E6%96%87%E8%AA%B2%E7%A8%8B%E7%B6%B1%E8%A6%81.pdf>) | 代碼、學習階段 |
+| 健康與體育 | [領綱 PDF](<https://www.naer.edu.tw/upload/1/16/doc/814/%E5%8D%81%E4%BA%8C%E5%B9%B4%E5%9C%8B%E6%B0%91%E5%9F%BA%E6%9C%AC%E6%95%99%E8%82%B2%E8%AA%B2%E7%A8%8B%E7%B6%B1%E8%A6%81%E5%9C%8B%E6%B0%91%E4%B8%AD%E5%B0%8F%E5%AD%B8%E6%9A%A8%E6%99%AE%E9%80%9A%E5%9E%8B%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E5%AD%B8%E6%A0%A1-%E5%81%A5%E5%BA%B7%E8%88%87%E9%AB%94%E8%82%B2%E9%A0%98%E5%9F%9F.pdf>) | 代碼、學習階段 |
+| 數學 | [領綱 PDF](<https://www.naer.edu.tw/upload/1/16/doc/815/%E5%8D%81%E4%BA%8C%E5%B9%B4%E5%9C%8B%E6%B0%91%E5%9F%BA%E6%9C%AC%E6%95%99%E8%82%B2%E8%AA%B2%E7%A8%8B%E7%B6%B1%E8%A6%81%E5%9C%8B%E6%B0%91%E4%B8%AD%E5%B0%8F%E5%AD%B8%E6%9A%A8%E6%99%AE%E9%80%9A%E5%9E%8B%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E5%AD%B8%E6%A0%A1-%E6%95%B8%E5%AD%B8%E9%A0%98%E5%9F%9F.pdf>) | 逐年代碼（N、S、R、D、G、A） |
+| 綜合活動 | [領綱 PDF](<https://www.naer.edu.tw/upload/1/16/doc/817/%E5%8D%81%E4%BA%8C%E5%B9%B4%E5%9C%8B%E6%B0%91%E5%9F%BA%E6%9C%AC%E6%95%99%E8%82%B2%E8%AA%B2%E7%A8%8B%E7%B6%B1%E8%A6%81%E5%9C%8B%E6%B0%91%E4%B8%AD%E5%B0%8F%E5%AD%B8%E6%9A%A8%E6%99%AE%E9%80%9A%E5%9E%8B%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E6%A0%A1-%E7%B6%9C%E5%90%88%E6%B4%BB%E5%8B%95%E9%A0%98%E5%9F%9F.pdf>) | 代碼、學習階段 |
+| 藝術 | [領綱 PDF](<https://www.naer.edu.tw/upload/1/16/doc/818/%E5%8D%81%E4%BA%8C%E5%B9%B4%E5%9C%8B%E6%B0%91%E5%9F%BA%E6%9C%AC%E6%95%99%E8%82%B2%E8%AA%B2%E7%A8%8B%E7%B6%B1%E8%A6%81%E5%9C%8B%E6%B0%91%E4%B8%AD%E5%B0%8F%E5%AD%B8%E6%9A%A8%E6%99%AE%E9%80%9A%E5%9E%8B%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E6%A0%A1-%E8%97%9D%E8%A1%93%E9%A0%98%E5%9F%9F.pdf>) | 代碼、學習階段 |
+| 社會 | [領綱 PDF](<https://www.naer.edu.tw/upload/1/16/doc/819/%E5%8D%81%E4%BA%8C%E5%B9%B4%E5%9C%8B%E6%B0%91%E5%9F%BA%E6%9C%AC%E6%95%99%E8%82%B2%E8%AA%B2%E7%A8%8B%E7%B6%B1%E8%A6%81%E5%9C%8B%E6%B0%91%E4%B8%AD%E5%B0%8F%E5%AD%B8%E6%9A%A8%E6%99%AE%E9%80%9A%E5%9E%8B%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E6%A0%A1-%E7%A4%BE%E6%9C%83%E9%A0%98%E5%9F%9F.pdf>) | 代碼、學習階段 |
+| 自然科學 | [領綱 PDF](<https://www.naer.edu.tw/upload/1/16/doc/820/%E5%8D%81%E4%BA%8C%E5%B9%B4%E5%9C%8B%E6%B0%91%E5%9F%BA%E6%9C%AC%E6%95%99%E8%82%B2%E8%AA%B2%E7%A8%8B%E7%B6%B1%E8%A6%81%E5%9C%8B%E6%B0%91%E4%B8%AD%E5%B0%8F%E5%AD%B8%E6%9A%A8%E6%99%AE%E9%80%9A%E5%9E%8B%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E6%A0%A1-%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%B8%E9%A0%98%E5%9F%9F.pdf>) | 代碼、學習階段 |
+| 閩南語文 | [領綱 PDF](<https://www.naer.edu.tw/upload/1/16/doc/1278/%E5%8D%81%E4%BA%8C%E5%B9%B4%E5%9C%8B%E6%B0%91%E5%9F%BA%E6%9C%AC%E6%95%99%E8%82%B2%E8%AA%B2%E7%A8%8B%E7%B6%B1%E8%A6%81%E8%AA%9E%E6%96%87%E9%A0%98%E5%9F%9F-%E6%9C%AC%E5%9C%9F%E8%AA%9E%E6%96%87(%E9%96%A9%E5%8D%97%E8%AA%9E%E6%96%87)-%E7%99%BC%E5%B8%83%E7%89%88.pdf>) | 代碼、學習階段 |
+| 客語文 | [領綱 PDF](<https://www.naer.edu.tw/upload/1/16/doc/1280/%E5%8D%81%E4%BA%8C%E5%B9%B4%E5%9C%8B%E6%B0%91%E5%9F%BA%E6%9C%AC%E6%95%99%E8%82%B2%E8%AA%B2%E7%A8%8B%E7%B6%B1%E8%A6%81%E8%AA%9E%E6%96%87%E9%A0%98%E5%9F%9F-%E6%9C%AC%E5%9C%9F%E8%AA%9E%E6%96%87(%E5%AE%A2%E8%AA%9E%E6%96%87)-%E7%99%BC%E5%B8%83%E7%89%88.pdf>) | 代碼、學習階段 |
+| 原住民族語文 | [領綱 PDF](<https://www.naer.edu.tw/upload/1/16/doc/1282/%E5%8D%81%E4%BA%8C%E5%B9%B4%E5%9C%8B%E6%B0%91%E5%9F%BA%E6%9C%AC%E6%95%99%E8%82%B2%E8%AA%B2%E7%A8%8B%E7%B6%B1%E8%A6%81%E8%AA%9E%E6%96%87%E9%A0%98%E5%9F%9F-%E6%9C%AC%E5%9C%9F%E8%AA%9E%E6%96%87(%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F%E8%AA%9E%E6%96%87)-%E7%99%BC%E5%B8%83%E7%89%88.pdf>) | 代碼、學習階段 |
+
+- 連結於 2026-12-25 實測可開；若日後失效，從總目錄點進各領域即可。
+- **使用條件**：課程綱要由教育部發布，屬著作權法第 9 條的法律、命令或公文，不得為著作權標的；引用時註明出處。網站的版面、圖片與其他文章不在此列。
+
+| 名稱 | 連結 | 用途 | 使用條件 |
+|---|---|---|---|
+| 彰化縣國中小課程計畫（114 學年度） | https://www.curriculum.chc.edu.tw/years/114/plans | 統計康軒、南一、翰林三個版本的數學、自然科學、社會在上、下學期各教哪些代碼 | 各校文件，未標示授權。**只取「哪個學期教」這個事實**，不轉載內文、題目與圖表，也不保留檔案 |
+| zetria-org/curriculum | https://github.com/zetria-org/curriculum | 國中各版本章節順序，用來估計國一的學期 | MIT（同第一節） |
+
+限制：計畫樣本裡，三年級與六年級數學沒有翰林版；部分南一版社會計畫沒有列代碼。遇到版本不一致，對照表寫「各版本不同」。

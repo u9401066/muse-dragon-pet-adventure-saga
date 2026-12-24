@@ -1,6 +1,6 @@
-@font-face { font-family: 'WenKai Game'; src: url('./fonts/wenkai-game.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Kai Game'; src: url('./fonts/kai-game.woff2') format('woff2'); font-display: swap; }
 :root { --ink: #3a2817; --soft: #6b5234; --paper: #f5ead0; --deep: #ecdcb4; --red: #8f2d1b; --green: #55652c; --line: 2px solid var(--ink);
-  --kai: 'WenKai Game', 'BiauKai', 'DFKai-SB', serif; --sans: system-ui, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; color-scheme: light; }
+  --kai: 'Kai Game', 'BiauKai', 'DFKai-SB', serif; --sans: system-ui, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; color-scheme: light; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #2a1d12; overflow: hidden; overscroll-behavior: none; }
 .phone { position: relative; width: 100%; max-width: 480px; height: 100dvh; margin: 0 auto; overflow: hidden; background: var(--deep); color: var(--ink); font: 17px/1.7 var(--sans); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
@@ -65,13 +65,13 @@ article { padding: 12px 0; border-bottom: 1px solid #3a281755; } .sheet.map { pa
 
 /* 小說頁：手抄本的一頁 */
 .tale { border: 3px double var(--ink); } .tale h2 { text-align: center; color: var(--red); padding-bottom: 10px; border-bottom: 1px solid #3a281755; } .tale .scroll { padding: 0 4px; } .tale p { clear: both; text-indent: 2em; margin-bottom: .7em; line-height: 2; }
-.tale .plate { display: block; width: 100%; border: 1px solid #3a281777; border-radius: 4px; margin-bottom: 14px; }
+.plate { display: block; width: 100%; border: 1px solid #3a281777; border-radius: 4px; margin-bottom: 14px; }
 .letter .verse { margin: 1em 0 1.2em 1.4em; text-indent: 0; padding-left: 12px; border-left: 3px solid var(--red); }
 .tale p:first-of-type { text-indent: 0; } .tale p:first-of-type::first-letter { float: left; font-size: 2.5em; line-height: 1; padding: 6px 8px 0 0; color: var(--red); }
 .found { font: inherit; color: inherit; display: block; width: 100%; padding: 12px 2px; border: 0; border-bottom: 1px solid #3a281744; background: none; text-align: left; line-height: 1.5; } .found > span { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .found b { font-family: var(--kai); font-size: 20px; } .found > span + span { color: var(--soft); font-size: 15px; } .found small { flex: none; }
 
 /* 配音、對證、排序、聽寫 */
-.talk { position: absolute; left: 12px; right: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 4; } .talk .bubble { position: relative; left: 0; right: 0; bottom: 0; width: 100%; }
+.talk { position: absolute; left: 12px; right: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 4; } .talk .plate { margin-bottom: 10px; border: var(--line); background: var(--paper); } .talk .bubble { position: relative; left: 0; right: 0; bottom: 0; width: 100%; }
 .say { position: absolute; left: 0; bottom: calc(100% + 8px); display: grid; gap: 8px; z-index: 3; } .say button { min-height: 44px; padding: 4px 14px; background: #f5ead0ee; border: var(--line); border-radius: 6px; font-weight: 700; }
 .words .en { display: block; font: 17px/1.5 var(--sans); color: var(--soft); margin-bottom: 4px; } .words .en.only { font-size: 20px; line-height: 1.6; color: var(--ink); }
 .quiet.small { min-height: 44px; padding: 4px 14px; margin-top: 6px; font-size: 15px; } fieldset.wrap { flex-wrap: wrap; } fieldset.wrap label { flex: 1 1 45%; }

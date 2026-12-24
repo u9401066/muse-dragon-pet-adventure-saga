@@ -69,28 +69,6 @@
       ]
     },
     {
-      "id": "math-g5-dec-004",
-      "unitId": "math-5-frac-dec",
-      "type": "choice",
-      "prompt": "7.2÷0.9 的答案是多少？",
-      "answer": 1,
-      "explanation": "被除數和除數同時乘以 10：72÷9＝8。",
-      "difficulty": 3,
-      "status": "published",
-      "author": "muse",
-      "sourceNote": "原創題目",
-      "zhuyin": false,
-      "choices": [
-        "0.8",
-        "8",
-        "9",
-        "80"
-      ],
-      "curriculumCodes": [
-        "N-5"
-      ]
-    },
-    {
       "id": "math-g5-vol-005",
       "unitId": "math-5-volume",
       "type": "choice",
@@ -196,28 +174,6 @@
         "3又5/6",
         "4又1/6",
         "3又2/3"
-      ],
-      "curriculumCodes": [
-        "N-5"
-      ]
-    },
-    {
-      "id": "math-g5-dec-010",
-      "unitId": "math-5-frac-dec",
-      "type": "choice",
-      "prompt": "0.36÷0.04 的答案是多少？",
-      "answer": 1,
-      "explanation": "同時乘以 100：36÷4＝9。",
-      "difficulty": 3,
-      "status": "published",
-      "author": "muse",
-      "sourceNote": "原創題目",
-      "zhuyin": false,
-      "choices": [
-        "0.9",
-        "9",
-        "90",
-        "1.44"
       ],
       "curriculumCodes": [
         "N-5"
