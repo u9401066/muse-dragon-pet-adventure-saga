@@ -291,3 +291,5 @@
 | `battle/tower-scales.webp` | 衡塔對證・演出試稿 | 1600x900 WebP | 286858 | `f9ca04f6a1a0e954f9cb8dc2f94324efac84cb452ee92381c3afc56dd0c4fa5f` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
 | `battle/masters/glenn-stand.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 110996 | `5ea902ea6dca5409b93387b5c818bd489ea7bc2e030166d7561647821aad9a27` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
 | `battle/masters/glenn-yield.webp` | 衡塔對證・演出試稿 | 704x1024 WebP | 108926 | `169087d0e4b8063e085e5f2d110df611e638e51e9a90e290528a71a62569ee80` | ImageGen、ImageMagick。依葛蘭設定稿與第四十一頁製作，天平另以程式繪製 |
+| `ref/npc-shepherd.webp` | 葛妲人物設定圖 | 1600×1000 WebP | 160348 | `59c59a46372d9c201d35dd3d4b1bc0bc77e9738c6c70b28142da17725fca85a7` | ImageGen、ImageMagick、SVG，1.60 公尺，歪帽、三結收邊與十六道刻痕的彎頭牧杖，附希爾薇等比例剪影與色票 |
+| `ref/npc-nisha.webp` | 妮莎人物設定圖 | 1600×1000 WebP | 157220 | `c4cead506eead186579f8859dd3295a213f0c0886f26cd85650697f0fd7c8401` | ImageGen、ImageMagick、SVG，1.35 公尺，承襲祖母的瞇眼笑，羊毛背心與綁髮的紅毛線，附希爾薇等比例剪影與色票 |
