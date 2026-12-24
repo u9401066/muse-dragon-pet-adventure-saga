@@ -22,7 +22,10 @@ const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('move'), zone: text, at: point, walked: z.array(point).max(4000).optional() }),
   z.object({ type: z.literal('found'), room: z.enum(ROOMS as [RoomSlug, ...RoomSlug[]]) }),
   z.object({ type: z.literal('time'), mode: z.enum(['standard', 'relaxed', 'off']) }),
-  bare('feed'), bare('pet'), bare('play'), bare('train'), bare('sleep'), bare('wake'), bare('evolve'), bare('tick'),
+  z.object({ type: z.literal('feed'), item: text.optional() }),
+  z.object({ type: z.literal('buy'), shop: text, item: text }), z.object({ type: z.literal('sell'), item: text }), z.object({ type: z.literal('haggle'), choice: z.number().int().min(0).max(9) }),
+  z.object({ type: z.literal('equip'), item: text }), z.object({ type: z.literal('place'), item: text }), z.object({ type: z.literal('use'), item: text }), z.object({ type: z.literal('open'), zone: text, object: text }),
+  bare('pet'), bare('play'), bare('train'), bare('sleep'), bare('wake'), bare('evolve'), bare('tick'),
 ]);
 /** id 每批唯一：網路逾時後重送同一批，不會重複給獎勵。fresh：這個位置還沒有存檔時用來開新檔 */
 export const batchSchema = z.object({

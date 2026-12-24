@@ -9,8 +9,12 @@ export const tileAt = (zone: Zone, col: number, row: number): string => zone.row
 /** 站著人或石頭的格子也不能穿過；對手可以靠近 */
 export function isBlocked(zone: Zone, col: number, row: number): boolean {
   if (BLOCKED.has(tileAt(zone, col, row))) return true;
-  return zone.objects.some((o) => (o.kind === 'npc' || o.kind === 'clue') && o.at[0] === col && o.at[1] === row);
+  return zone.objects.some((o) => (o.kind === 'npc' || o.kind === 'clue' || o.kind === 'chest') && o.at[0] === col && o.at[1] === row);
 }
+
+/** 依故事是否解開，只留下這時候在場的物件 */
+export const present = (zone: Zone, solved: boolean): Zone =>
+  ({ ...zone, objects: zone.objects.filter((o) => !o.when || (o.when === 'after') === solved) });
 
 /** 以腳下的小矩形判定；兩軸分開處理，貼牆時能滑行 */
 export function step(zone: Zone, x: number, y: number, dx: number, dy: number, half = 11): { x: number; y: number } {

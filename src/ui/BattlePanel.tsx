@@ -1,7 +1,7 @@
 /** 校銘戰（docs/battle.md）：上方血量與銘文，下方星星、計時、題目與技能 */
 import { useEffect, useRef, useState } from 'react';
 import type { Foe, Question } from '../content/schema.ts';
-import { answer, canUse, cast, COST, draw, inscriptionOf, intentOf, MAX_STARS, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Team } from '../engine/duel.ts';
+import { answer, canUse, cast, COST, draw, heal, inscriptionOf, intentOf, MAX_STARS, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Team } from '../engine/duel.ts';
 import { speedBonus, timeLimit } from '../engine/foe.ts';
 import type { Gains } from '../save/actions.ts';
 import type { TimeMode } from '../save/types.ts';
@@ -12,10 +12,12 @@ import type { World } from './world/index.ts';
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ foe, grade, time, world, team, seen, friend, onEnd, onAnswer, onWin }: {
+export function BattlePanel({ foe, grade, time, world, team, tools, seen, friend, onEnd, onAnswer, onWin, onUse }: {
   foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>;
   /** 已經復原、只是來練習的夥伴 */
   friend: boolean; onEnd: (won: boolean) => void; onAnswer: (q: Question, choice: number) => Gains; onWin: () => Gains;
+  /** 行囊裡可用的校對籤與熱湯；onUse 用掉一個，成功才回傳 true */
+  tools: { hint: number; heal: number }; onUse: (kind: 'hint' | 'heal') => boolean;
 }) {
   const pool = useRef<Question[] | null>(null);
   pool.current ??= questionsFor(foe, seen);
@@ -28,11 +30,13 @@ export function BattlePanel({ foe, grade, time, world, team, seen, friend, onEnd
   const [intro, setIntro] = useState(true);
   const [over, setOver] = useState<'won' | 'lost' | null>(null);
   const [note, setNote] = useState('');
-  const [got, setGot] = useState({ xp: 0, berries: 0, level: 0 });
-  const gain = (g: Gains) => setGot((s) => ({ xp: s.xp + g.xp, berries: s.berries + g.berries, level: g.level ?? s.level }));
+  const [got, setGot] = useState({ xp: 0, berries: 0, coins: 0, level: 0 });
+  const [free, setFree] = useState(team.perks.hint);
+  const [struck, setStruck] = useState<number[]>([]);
+  const gain = (g: Gains) => setGot((s) => ({ xp: s.xp + g.xp, berries: s.berries + g.berries, coins: s.coins + g.coins, level: g.level ?? s.level }));
   const why = useRef<HTMLParagraphElement>(null);
   const s = useShuffled(q.id, q.choices ?? [], q.answer as number);
-  const limit = timeLimit(q.difficulty, q.prompt.length + (q.choices ?? []).join('').length, grade, time);
+  const base = timeLimit(q.difficulty, q.prompt.length + (q.choices ?? []).join('').length, grade, time), limit = base && Math.round(base * (1 + team.perks.time));
   const [left, setLeft] = useState(limit ?? 0);
   const late = limit !== null && left <= 0;
   const live = !intro && !over && picked === null;
@@ -75,7 +79,7 @@ export function BattlePanel({ foe, grade, time, world, team, seen, friend, onEnd
   const forward = () => {
     if (duel.foeHp <= 0) return setOver('won');
     if (duel.hp <= 0) return setOver('lost');
-    setPicked(null); setQ(next(duel));
+    setPicked(null); setStruck([]); setQ(next(duel));
   };
   const use = (skill: Skill) => {
     const r = cast(duel, skill);
@@ -86,6 +90,13 @@ export function BattlePanel({ foe, grade, time, world, team, seen, friend, onEnd
     else { scene.combo(r.dealt); setNote('希爾薇與幼龍一起出手！'); }
     if (r.next.foeHp <= 0) setOver('won');
   };
+  const strike = () => {
+    if (free > 0) setFree(free - 1); else if (!onUse('hint')) return;
+    const wrong = s.choices.map((_, i) => i).filter((i) => i !== s.answer);
+    setStruck([wrong[Math.floor(Math.random() * wrong.length)]!]);
+  };
+  const drink = () => { if (onUse('heal')) { setDuel(heal(duel)); setNote('熱湯下肚，力氣回來了。'); } };
+  const hints = free + tools.hint;
   const text = inscriptionOf(foe.inscription, duel.foeHp, foe.hp);
 
   return (
@@ -108,7 +119,7 @@ export function BattlePanel({ foe, grade, time, world, team, seen, friend, onEnd
             {over === 'won' && <p className="whole">「{foe.inscription}」</p>}
             <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : '希爾薇扶住你。「休息一下，我們再來。」你什麼都沒有失去。'}</p>
             <p className="soft">作答 {duel.answered} 題，答對 {duel.correct} 題</p>
-            <p className="got">經驗 +{got.xp}{got.berries > 0 && `　星莓 +${got.berries}`}{got.level > 0 && `　升到 ${got.level} 級`}</p>
+            <p className="got">經驗 +{got.xp}{got.berries > 0 && `　星莓 +${got.berries}`}{got.coins > 0 && `　金幣 +${got.coins}`}{got.level > 0 && `　升到 ${got.level} 級`}</p>
             <button type="button" className="go" onClick={() => onEnd(over === 'won')}>{over === 'won' ? '繼續' : '好'}</button></>
         ) : (
           <>
@@ -120,9 +131,12 @@ export function BattlePanel({ foe, grade, time, world, team, seen, friend, onEnd
             </div>
             <div className="scroll">
               {note && <p className="note" role="status">{note}</p>}
+              {live && ((hints > 0 && struck.length === 0 && s.choices.length > 2) || (tools.heal > 0 && duel.hp < PLAYER_HP)) && <div className="kit">
+                {hints > 0 && struck.length === 0 && s.choices.length > 2 && <button type="button" onClick={strike}>劃掉一個<small>剩 {hints}</small></button>}
+                {tools.heal > 0 && duel.hp < PLAYER_HP && <button type="button" onClick={drink}>喝熱湯<small>剩 {tools.heal}</small></button>}</div>}
               <p className="prompt">{q.prompt}</p>
               {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" />}
-              <Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} once onPick={pick} />
+              <Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} />
               {picked !== null && <p className="why" ref={why}>{q.explanation}</p>}
             </div>
             <div className={picked === null ? 'skills' : 'skills next'}>

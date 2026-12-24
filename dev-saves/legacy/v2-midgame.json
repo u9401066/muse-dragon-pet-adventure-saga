@@ -1,0 +1,177 @@
+{
+  "version": 2,
+  "player": {
+    "name": "小騎士",
+    "grade": 5,
+    "coins": 640,
+    "mapPos": {
+      "zone": "millstone",
+      "at": [
+        360,
+        1000
+      ]
+    }
+  },
+  "dragon": {
+    "name": "小傢伙",
+    "stage": "juvenile",
+    "lineage": null,
+    "needs": {
+      "hunger": 62,
+      "energy": 55,
+      "mood": 78,
+      "bond": 46
+    },
+    "xp": 1240,
+    "location": "mo-fa-ta",
+    "locationSince": "2026-12-24T21:00:00+08:00",
+    "sleeping": false,
+    "lastTick": "2026-12-24T21:00:00+08:00",
+    "lastAction": "追著光塵跑了一圈，撲了個空",
+    "actionCount": 318,
+    "foundSince": null
+  },
+  "sylvie": {
+    "knightXp": 420,
+    "battleXp": 260,
+    "level": 3,
+    "skills": [
+      "slash-1",
+      "guard-1"
+    ]
+  },
+  "progress": {
+    "subjects": {
+      "chinese": {
+        "answered": 72,
+        "correct": 55,
+        "mastery": 47,
+        "unitsDone": []
+      },
+      "math": {
+        "answered": 86,
+        "correct": 64,
+        "mastery": 58,
+        "unitsDone": [
+          "math-5-fraction"
+        ]
+      },
+      "english": {
+        "answered": 54,
+        "correct": 38,
+        "mastery": 39,
+        "unitsDone": []
+      },
+      "science": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "social": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "art": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "health": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      },
+      "integrated": {
+        "answered": 0,
+        "correct": 0,
+        "mastery": 0,
+        "unitsDone": []
+      }
+    },
+    "dailyStudy": [
+      {
+        "date": "2026-12-24",
+        "answered": 18,
+        "correct": 14
+      }
+    ],
+    "lighthouses": 1,
+    "questsDone": [
+      "main-01-hatch"
+    ],
+    "mapUnlocked": [
+      "text-forest",
+      "number-mine",
+      "harbor-market"
+    ],
+    "wrongBook": [
+      "math-g5-frac-003"
+    ],
+    "seen": {},
+    "story": {
+      "ch-g3-millstone-wall": {
+        "beat": 2,
+        "at": null,
+        "ending": "seventy-six"
+      }
+    },
+    "flags": [],
+    "restored": [
+      "stone-ox",
+      "paper-kite"
+    ],
+    "surveyed": [
+      "長明城"
+    ],
+    "walked": []
+  },
+  "inventory": [
+    {
+      "item": "star-berry",
+      "count": 6
+    },
+    {
+      "item": "potion",
+      "count": 2
+    }
+  ],
+  "visitorLog": [],
+  "workXpLog": [
+    {
+      "date": "2026-12-24",
+      "source": "email",
+      "xp": 30
+    }
+  ],
+  "settings": {
+    "sound": true,
+    "reducedMotion": false,
+    "zhuyin": false,
+    "visitor": {
+      "sparkDailyCap": 50,
+      "sparkPerVisitorCap": 20,
+      "leaderboardPublic": false,
+      "allowGuestSave": true
+    },
+    "time": "standard"
+  },
+  "sync": {
+    "rev": 42,
+    "updatedAt": "2026-12-24T21:00:00+08:00",
+    "deviceId": "dev",
+    "batches": []
+  },
+  "daily": {
+    "date": "",
+    "careXp": 0,
+    "careBond": 0,
+    "workXp": 0,
+    "found": 0,
+    "practiced": []
+  }
+}

@@ -3,13 +3,14 @@ import { z } from 'zod';
 import { defaultSave, SUBJECTS, type SaveData, type Subject, type SubjectProgress } from './types.ts';
 
 const count = z.number().int().nonnegative();
+const worn = z.string().nullable();
 const pct = z.number().min(0).max(100);
 const point = z.tuple([z.number(), z.number()]);
 const subject = z.object({ answered: count, correct: count, mastery: pct, unitsDone: z.array(z.string()) });
 const grade = z.union([z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.literal(6), z.literal(7)]);
 
 export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
-  version: z.literal(2),
+  version: z.literal(3),
   player: z.object({ name: z.string().min(1), grade, coins: count, mapPos: z.object({ zone: z.string(), at: point }).nullable() }),
   dragon: z.object({
     name: z.string().min(1),
@@ -39,11 +40,14 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
     restored: z.array(z.string()),
     surveyed: z.array(z.string()),
     walked: z.array(point),
+    opened: z.array(z.string()),
   }),
   inventory: z.array(z.object({ item: z.string(), count })),
+  equipment: z.object({ weapon: worn, shield: worn, charm: worn, cape: worn, bell: worn }),
+  nest: z.array(z.string()),
   visitorLog: z.array(z.object({ nickname: z.string(), action: z.string(), at: z.string() })),
   workXpLog: z.array(z.object({ date: z.string(), source: z.string(), xp: z.number() })),
-  daily: z.object({ date: z.string(), careXp: count, careBond: count, workXp: count, found: count, practiced: z.array(z.string()) }),
+  daily: z.object({ date: z.string(), careXp: count, careBond: count, workXp: count, found: count, practiced: z.array(z.string()), haggled: z.enum(['won', 'lost']).nullable() }),
   settings: z.object({
     sound: z.boolean(), reducedMotion: z.boolean(), zhuyin: z.boolean(), time: z.enum(['standard', 'relaxed', 'off']),
     visitor: z.object({ sparkDailyCap: count, sparkPerVisitorCap: count, leaderboardPublic: z.boolean(), allowGuestSave: z.boolean() }).optional(),
@@ -56,7 +60,7 @@ const obj = (v: unknown): Loose => (typeof v === 'object' && v !== null && !Arra
 
 /** v1 → v2：補上探索、劇情與每日計數；既有欄位原封不動 */
 function toV2(old: Loose): Loose {
-  const base = defaultSave();
+  const base = { daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [] } };
   return {
     ...old, version: 2, daily: base.daily,
     dragon: { ...obj(old.dragon), foundSince: null },
@@ -67,10 +71,20 @@ function toV2(old: Loose): Loose {
   };
 }
 
+/** 2026-12-25 改版時換掉的對手 */
+const RENAMED: Record<string, string> = { 'paper-kite': 'parchment-wyvern', 'gate-lion': 'gate-gargoyle' };
+
+/** v2 → v3：補上裝備、擺設、箱子與議價 */
+function toV3(old: Loose): Loose {
+  const base = defaultSave();
+  return { ...old, version: 3, equipment: base.equipment, nest: [], daily: { ...obj(old.daily), haggled: null }, progress: { ...obj(old.progress), opened: [], restored: (Array.isArray(obj(old.progress).restored) ? (obj(old.progress).restored as unknown[]) : []).map((id) => RENAMED[String(id)] ?? id) } };
+}
+
 /** 讀檔：升級到現行版本並驗證；失敗時丟出錯誤，由呼叫端保留原檔 */
 export function parseSave(raw: unknown): SaveData {
   let data = obj(raw);
-  if (typeof data.version === 'number' && data.version > 2) throw new Error('這份存檔來自較新的版本');
+  if (typeof data.version === 'number' && data.version > 3) throw new Error('這份存檔來自較新的版本');
   if (data.version === 1) data = toV2(data);
+  if (data.version === 2) data = toV3(data);
   return saveSchema.parse(data);
 }

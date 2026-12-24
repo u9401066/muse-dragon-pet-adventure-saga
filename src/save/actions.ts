@@ -3,9 +3,11 @@
  * 動作只說「做了什麼」，獎勵一律在這裡計算；試玩版在頁面執行，
  * 正式版由 server action 以同一個函式重算，不採信前端的數字（SPEC §5）。
  */
+import type { Haggle, Item, Shop } from '../content/schema.ts';
 import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';
 import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } from '../engine/dragon.ts';
+import { perksOf } from '../engine/gear.ts';
 import { levelOf, nextStage } from '../engine/growth.ts';
 import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
 import { ROOMS, type DragonStage, type RoomSlug, type SaveData, type Subject, type TimeMode } from './types.ts';
@@ -19,7 +21,18 @@ export type GameAction =
   | { type: 'flag'; flag: string }
   | { type: 'ending'; chapter: string; ending: string }
   | { type: 'move'; zone: string; at: [number, number]; walked?: [number, number][] }
-  | { type: 'feed' } | { type: 'pet' } | { type: 'play' } | { type: 'train' } | { type: 'sleep' } | { type: 'wake' } | { type: 'evolve' }
+  /** item 省略時餵星莓 */
+  | { type: 'feed'; item?: string | undefined } | { type: 'pet' } | { type: 'play' } | { type: 'train' } | { type: 'sleep' } | { type: 'wake' } | { type: 'evolve' }
+  | { type: 'buy'; shop: string; item: string } | { type: 'sell'; item: string }
+  /** 今天的議價題，choice 為原始選項索引 */
+  | { type: 'haggle'; choice: number }
+  /** 穿上；已經穿著就脫下 */
+  | { type: 'equip'; item: string }
+  /** 擺進龍巢；已經擺著就收起來 */
+  | { type: 'place'; item: string }
+  /** 用掉一個旅途用品 */
+  | { type: 'use'; item: string }
+  | { type: 'open'; zone: string; object: string }
   /** 在城堡某個房間找到牠 */
   | { type: 'found'; room: RoomSlug }
   /** 以下只能由伺服器排程發出，不接受前端呼叫 */
@@ -34,19 +47,33 @@ export const SERVER_ONLY: readonly GameAction['type'][] = ['roam', 'work'];
 export interface Content {
   question(id: string): { subject: Subject; difficulty: Difficulty; answer: number } | undefined;
   foeLevel(id: string): number | undefined;
-  endingCoins(chapter: string, ending: string): number | undefined;
+  /** 結局的獎勵；不存在的結局回傳 undefined */
+  ending(chapter: string, ending: string): Loot | undefined;
+  item(id: string): Item | undefined;
+  shop(id: string): Shop | undefined;
+  chest(zone: string, object: string): Loot | undefined;
+  /** 某一天的議價題 */
+  haggle(date: string, grade: number): Haggle;
 }
+export interface Loot { coins: number; items: string[] }
 
-export interface Gains { xp: number; berries: number; coins: number; level: number | null; stage: DragonStage | null }
-export type Refusal = 'no-berry' | 'full' | 'sleeping' | 'tired' | 'not-tired' | 'not-here' | 'not-ready' | 'unknown';
+export interface Gains { xp: number; berries: number; coins: number; items: string[]; level: number | null; stage: DragonStage | null }
+export type Refusal = 'no-berry' | 'full' | 'sleeping' | 'tired' | 'not-tired' | 'not-here' | 'not-ready' | 'poor' | 'owned' | 'full-nest' | 'unknown';
 export interface Result { save: SaveData; gains: Gains; refused: Refusal | null }
 
 export const BERRY = 'star-berry';
 export const CARE = { feedXp: 5, trainXp: 10, xpPerDay: 30, bondPerDay: 5, fullAt: 95, tiredAt: 15, sleepPerHour: 20, wakeAt: 80, foundXp: 15 } as const;
-export const REWARD = { answer: { 1: 5, 2: 10, 3: 20 }, winPerLevel: 10, winBerries: 2, practiceBerries: 1, surveyXp: 10, surveyBerries: 1, endingXp: 150, endingBerries: 5 } as const;
+export const REWARD = { answer: { 1: 5, 2: 10, 3: 20 }, winPerLevel: 10, winBerries: 2, practiceBerries: 1, answerCoins: 1, winCoinsPerLevel: 5, practiceCoins: 5, surveyCoins: 5, haggleXp: 10, surveyXp: 10, surveyBerries: 1, endingXp: 150, endingBerries: 5 } as const;
 
 export const taipeiDate = (now: Date): string => new Date(now.getTime() + 8 * 3600_000).toISOString().slice(0, 10);
-export const berries = (save: SaveData): number => save.inventory.find((i) => i.item === BERRY)?.count ?? 0;
+export const countOf = (save: SaveData, item: string): number => save.inventory.find((i) => i.item === item)?.count ?? 0;
+export const berries = (save: SaveData): number => countOf(save, BERRY);
+export const NEST_MAX = 3;
+/** 議價成功當天九折，無條件進位 */
+export const priceFor = (save: SaveData, shop: Shop, item: Item, now: Date): number =>
+  Math.ceil((item.price ?? 0) * (shop.haggle && save.daily.date === taipeiDate(now) && save.daily.haggled === 'won' ? 0.9 : 1));
+/** 賣價為定價的一半；非賣品不能賣 */
+export const resale = (item: Item): number => Math.floor((item.price ?? 0) / 2);
 
 /** 依離開的時間結算需求；不足 15 分鐘先不算，免得四捨五入誤差累積。時鐘倒退時只重設起點 */
 export function settle(save: SaveData, now: Date): SaveData {
@@ -68,11 +95,17 @@ export function settle(save: SaveData, now: Date): SaveData {
 export function apply(before: SaveData, action: GameAction, now: Date, content: Content): Result {
   const save = structuredClone(settle(before, now));
   const { dragon, progress } = save, today = taipeiDate(now);
-  const gains: Gains = { xp: 0, berries: 0, coins: 0, level: null, stage: null };
+  const gains: Gains = { xp: 0, berries: 0, coins: 0, items: [], level: null, stage: null };
   const refuse = (refused: Refusal): Result => ({ save: before, gains, refused });
-  if (save.daily.date !== today) save.daily = { date: today, careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [] };
+  if (save.daily.date !== today) save.daily = { date: today, careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null };
   const add = (list: string[], v: string): boolean => (list.includes(v) ? false : (list.push(v), true));
 
+  const give = (item: string, n: number): void => {
+    const row = save.inventory.find((i) => i.item === item);
+    if (row) row.count += n; else save.inventory.push({ item, count: n });
+    save.inventory = save.inventory.filter((i) => i.count > 0 || i.item === BERRY);
+  };
+  const loot = (l: Loot): void => { gains.coins += l.coins; for (const id of l.items) { give(id, 1); gains.items.push(id); } };
   /** 照顧：經驗與親密共用每日上限 */
   const care = (kind: 'pet' | 'play' | 'train', xp: number): void => {
     const { bond } = dragon.needs, next = applyInteraction(dragon.needs, kind);
@@ -99,6 +132,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
         // 同一題第二次答對減半，第三次起四分之一
         gains.xp = Math.max(1, Math.floor(REWARD.answer[q.difficulty] / [1, 2, 4][Math.min(times, 2)]!));
         progress.seen[action.id] = times + 1;
+        if (times === 0) gains.coins = REWARD.answerCoins;
         if (missed >= 0) progress.wrongBook.splice(missed, 1);
       } else if (missed < 0) progress.wrongBook.push(action.id);
       break;
@@ -106,27 +140,29 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'win': {
       const level = content.foeLevel(action.foe);
       if (level === undefined) return refuse('unknown');
+      const bonus = perksOf(save.equipment, content.item).berry;
       if (add(progress.restored, action.foe)) {
         gains.xp = REWARD.winPerLevel * level;
-        gains.berries = REWARD.winBerries;
+        gains.berries = REWARD.winBerries + bonus;
+        gains.coins = REWARD.winCoinsPerLevel * level;
         save.sylvie.battleXp += gains.xp;
         save.sylvie.level = sylvieLevel(save.sylvie.knightXp, save.sylvie.battleXp);
-      } else if (add(save.daily.practiced, action.foe)) gains.berries = REWARD.practiceBerries;
+      } else if (add(save.daily.practiced, action.foe)) { gains.berries = REWARD.practiceBerries + bonus; gains.coins = REWARD.practiceCoins; }
       break;
     }
     case 'survey':
-      if (add(progress.surveyed, action.place)) { gains.xp = REWARD.surveyXp; gains.berries = REWARD.surveyBerries; }
+      if (add(progress.surveyed, action.place)) { gains.xp = REWARD.surveyXp; gains.berries = REWARD.surveyBerries; gains.coins = REWARD.surveyCoins; }
       break;
     case 'story':
       progress.story[action.chapter] = { beat: action.beat, at: action.at, ending: progress.story[action.chapter]?.ending ?? null };
       break;
     case 'flag': add(progress.flags, action.flag); break;
     case 'ending': {
-      const coins = content.endingCoins(action.chapter, action.ending);
-      if (coins === undefined) return refuse('unknown');
+      const reward = content.ending(action.chapter, action.ending);
+      if (!reward) return refuse('unknown');
       const beat = progress.story[action.chapter]?.beat ?? 0;
       progress.story[action.chapter] = { beat: beat + 1, at: null, ending: action.ending };
-      if (add(progress.questsDone, action.chapter)) { gains.xp = REWARD.endingXp; gains.berries = REWARD.endingBerries; gains.coins = coins; }
+      if (add(progress.questsDone, action.chapter)) { gains.xp = REWARD.endingXp; gains.berries = REWARD.endingBerries; loot(reward); }
       break;
     }
     case 'move':
@@ -135,14 +171,65 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       break;
     case 'feed': {
       if (dragon.sleeping) return refuse('sleeping');
-      const food = save.inventory.find((i) => i.item === BERRY);
-      if (!food || food.count < 1) return refuse('no-berry');
+      const id = action.item ?? BERRY, food = content.item(id);
+      if (food?.kind !== 'food') return refuse('unknown');
+      if (countOf(save, id) < 1) return refuse('no-berry');
       if (dragon.needs.hunger >= CARE.fullAt) return refuse('full');
-      food.count--;
-      dragon.needs = applyInteraction(dragon.needs, 'feed');
+      give(id, -1);
+      dragon.needs = applyInteraction(dragon.needs, 'feed', food.effect);
       gains.xp = Math.min(CARE.feedXp, CARE.xpPerDay - save.daily.careXp);
       save.daily.careXp += gains.xp;
       dragon.actionCount++;
+      break;
+    }
+    case 'buy': {
+      const shop = content.shop(action.shop), item = content.item(action.item);
+      if (!shop?.stock.includes(action.item) || !item?.price) return refuse('unknown');
+      if (item.kind === 'gear' && countOf(save, item.id) > 0) return refuse('owned');
+      const cost = priceFor(save, shop, item, now);
+      if (save.player.coins < cost) return refuse('poor');
+      gains.coins = -cost;
+      give(item.id, 1);
+      break;
+    }
+    case 'sell': {
+      const item = content.item(action.item);
+      if (!item?.price || countOf(save, item.id) < 1) return refuse('unknown');
+      if (Object.values(save.equipment).includes(item.id) || (save.nest.includes(item.id) && countOf(save, item.id) < 2)) return refuse('owned');
+      give(item.id, -1);
+      gains.coins = resale(item);
+      break;
+    }
+    case 'haggle': {
+      if (save.daily.haggled) return refuse('unknown');
+      const right = content.haggle(today, save.player.grade).answer === action.choice;
+      save.daily.haggled = right ? 'won' : 'lost';
+      progress.subjects.english = applyAnswer(progress.subjects.english, right, 1);
+      if (right) gains.xp = REWARD.haggleXp;
+      break;
+    }
+    case 'equip': {
+      const item = content.item(action.item);
+      if (item?.kind !== 'gear' || countOf(save, item.id) < 1) return refuse('unknown');
+      save.equipment[item.slot] = save.equipment[item.slot] === item.id ? null : item.id;
+      break;
+    }
+    case 'place': {
+      const item = content.item(action.item), i = save.nest.indexOf(action.item);
+      if (i >= 0) { save.nest.splice(i, 1); break; }
+      if (item?.kind !== 'decor' || countOf(save, item.id) < 1) return refuse('unknown');
+      if (save.nest.length >= NEST_MAX) return refuse('full-nest');
+      save.nest.push(item.id);
+      break;
+    }
+    case 'use':
+      if (content.item(action.item)?.kind !== 'tool' || countOf(save, action.item) < 1) return refuse('unknown');
+      give(action.item, -1);
+      break;
+    case 'open': {
+      const inside = content.chest(action.zone, action.object);
+      if (!inside || !add(progress.opened, `${action.zone}/${action.object}`)) return refuse('unknown');
+      loot(inside);
       break;
     }
     case 'pet': care('pet', 0); break; // 睡著也可以輕輕摸
@@ -193,9 +280,6 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
   dragon.xp += gains.xp;
   if (levelOf(dragon.xp) > level) gains.level = levelOf(dragon.xp);
   save.player.coins += gains.coins;
-  if (gains.berries) {
-    const food = save.inventory.find((i) => i.item === BERRY);
-    if (food) food.count += gains.berries; else save.inventory.push({ item: BERRY, count: gains.berries });
-  }
+  if (gains.berries) give(BERRY, gains.berries);
   return { save, gains, refused: null };
 }

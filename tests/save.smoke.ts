@@ -1,8 +1,10 @@
 /** Smoke／edge：存檔載入、遷移、結算、寫入衝突（SPEC §2.17、§6） */
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
+import type { Item } from '../src/content/schema.ts';
+import { NO_PERKS, perksOf } from '../src/engine/gear.ts';
 import { levelOf, nextStage, xpAt } from '../src/engine/growth.ts';
-import { apply, berries, taipeiDate, type Content, type GameAction } from '../src/save/actions.ts';
+import { apply, berries, countOf, taipeiDate, type Content, type GameAction } from '../src/save/actions.ts';
 import { Book, type Backend } from '../src/save/book.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { adoptPet, dragonIn, roamTick, settleBatch, workTick, type Batch } from '../src/save/server.ts';
@@ -11,21 +13,35 @@ import { defaultSave, type SaveData } from '../src/save/types.ts';
 const read = (name: string): unknown => JSON.parse(readFileSync(`dev-saves/${name}.json`, 'utf-8'));
 const T0 = new Date('2026-12-24T12:00:00Z');
 const later = (hours: number) => new Date(T0.getTime() + hours * 3600_000);
+const ITEMS: Item[] = [
+  { id: 'star-berry', name: '星莓', kind: 'food', price: 8, text: '。', effect: { hunger: 35, mood: 5 } },
+  { id: 'loaf', name: '麥包', kind: 'food', price: 6, text: '。', effect: { hunger: 10, mood: 0 } },
+  { id: 'blade', name: '劍', kind: 'gear', slot: 'weapon', price: 45, text: '。', perk: { kind: 'slash', amount: 0.1 } },
+  { id: 'relic', name: '紀念品', kind: 'gear', slot: 'charm', price: null, text: '。', perk: { kind: 'stars', amount: 1 } },
+  ...['a', 'b', 'c', 'd'].map((x): Item => ({ id: `nest-${x}`, name: x, kind: 'decor', price: 20, text: '。' })),
+];
 const content: Content = {
   question: (id) => (id === 'none' ? undefined : { subject: 'math', difficulty: 2, answer: 1 }),
   foeLevel: (id) => (id === 'ox' ? 3 : undefined),
-  endingCoins: (_, e) => (e === 'good' ? 30 : undefined),
+  ending: (_, e) => (e === 'good' ? { coins: 30, items: ['blade'] } : undefined),
+  item: (id) => ITEMS.find((i) => i.id === id),
+  shop: (id) => (id === 'finn' ? { id, name: '攤子', keeper: 'finn', greeting: '嗨', thanks: '謝謝', haggle: true, stock: ['star-berry', 'blade', 'nest-a', 'relic'] } : undefined),
+  chest: (zone, o) => (zone === 'z' && o === 'box' ? { coins: 15, items: ['star-berry'] } : undefined),
+  haggle: () => ({ id: 'h', band: 'low', says: 'Hi', prompt: '？', choices: ['a', 'b', 'c'], answer: 2, explanation: '。' }),
 };
 const run = (s: SaveData, now: Date, ...list: GameAction[]) => list.reduce((a, x) => apply(a, x, now, content).save, s);
 
 describe('smoke：存檔', () => {
   test('dev-saves 都能載入；v1 遷移後原有進度不變', () => {
-    for (const n of ['newbie', 'midgame', 'guest']) expect(parseSave(read(n)).version).toBe(2);
+    for (const n of ['newbie', 'midgame', 'guest']) expect(parseSave(read(n)).version).toBe(3);
+    const v2 = read('legacy/v2-midgame') as SaveData;
+    expect(parseSave(v2)).toMatchObject({ version: 3, dragon: v2.dragon, inventory: v2.inventory, progress: { ...v2.progress, opened: [], restored: v2.progress.restored.map((id) => (id === 'paper-kite' ? 'parchment-wyvern' : id)) } });
+    expect(parseSave({ ...v2, progress: { ...v2.progress, restored: ['stone-ox', 'gate-lion'] } }).progress.restored).toEqual(['stone-ox', 'gate-gargoyle']);
     const old = read('legacy/v1-midgame') as SaveData, now = parseSave(old);
-    expect(now).toMatchObject({ version: 2, dragon: old.dragon, sylvie: old.sylvie, inventory: old.inventory, player: { coins: 640, mapPos: null }, progress: { lighthouses: 1, seen: {}, wrongBook: old.progress.wrongBook } });
+    expect(now).toMatchObject({ version: 3, equipment: { weapon: null }, nest: [], daily: { haggled: null }, dragon: old.dragon, sylvie: old.sylvie, inventory: old.inventory, player: { coins: 640, mapPos: null }, progress: { lighthouses: 1, seen: {}, wrongBook: old.progress.wrongBook } });
   });
   test('壞檔與較新版本會丟出錯誤，不會變成空白存檔', () => {
-    for (const bad of [null, {}, 'x', { version: 2 }, { version: 3 }, { ...defaultSave(), dragon: null }]) expect(() => parseSave(bad)).toThrow();
+    for (const bad of [null, {}, 'x', { version: 2 }, { version: 3 }, { version: 4 }, { ...defaultSave(), dragon: null }]) expect(() => parseSave(bad)).toThrow();
   });
   test('答題 → 勝利 → 餵龍 → 升級', () => {
     const s = defaultSave('測試', 3, T0);
@@ -102,6 +118,45 @@ describe('edge：結算', () => {
     expect(run(ready, T0, { type: 'evolve' }).dragon.stage).toBe('juvenile');
     ready.progress.subjects.math.correct = 17;
     expect(nextStage(ready)?.ready).toBe(false);
+  });
+});
+
+describe('edge：物品、裝備、商店', () => {
+  const s = { ...defaultSave('測試', 3, T0) };
+  const go = (x: SaveData, a: GameAction) => apply(x, a, T0, content);
+  test('金幣不夠、已有裝備、非賣品都買不到；失敗時存檔不變', () => {
+    const poor = go({ ...s, player: { ...s.player, coins: 7 } }, { type: 'buy', shop: 'finn', item: 'star-berry' });
+    expect([poor.refused, poor.save.player.coins, berries(poor.save)]).toEqual(['poor', 7, 3]);
+    const one = go(s, { type: 'buy', shop: 'finn', item: 'blade' });
+    expect([one.refused, one.save.player.coins, countOf(one.save, 'blade')]).toEqual([null, 5, 1]);
+    expect(go({ ...one.save, player: { ...s.player, coins: 999 } }, { type: 'buy', shop: 'finn', item: 'blade' }).refused).toBe('owned');
+    for (const item of ['relic', 'loaf', '沒有']) expect(go(s, { type: 'buy', shop: 'finn', item }).refused).toBe('unknown');
+  });
+  test('穿著的裝備不能賣；脫下後半價賣出；買賣不能套利', () => {
+    const worn = run(s, T0, { type: 'buy', shop: 'finn', item: 'blade' }, { type: 'equip', item: 'blade' });
+    expect(perksOf(worn.equipment, content.item)).toEqual({ ...NO_PERKS, slash: 0.1 });
+    expect(go(worn, { type: 'sell', item: 'blade' }).refused).toBe('owned');
+    const sold = run(worn, T0, { type: 'equip', item: 'blade' }, { type: 'sell', item: 'blade' });
+    expect([sold.player.coins, countOf(sold, 'blade'), sold.equipment.weapon]).toEqual([27, 0, null]);
+    expect(go(s, { type: 'equip', item: 'blade' }).refused).toBe('unknown');
+  });
+  test('議價一天一次，答對當天九折，隔天恢復原價', () => {
+    const won = run(s, T0, { type: 'haggle', choice: 2 });
+    expect(go(won, { type: 'haggle', choice: 2 }).refused).toBe('unknown');
+    expect(go(won, { type: 'buy', shop: 'finn', item: 'blade' }).save.player.coins).toBe(50 - 41);
+    expect(apply(won, { type: 'buy', shop: 'finn', item: 'blade' }, later(24), content).save.player.coins).toBe(5);
+    expect(go(run(s, T0, { type: 'haggle', choice: 0 }), { type: 'buy', shop: 'finn', item: 'blade' }).save.player.coins).toBe(5);
+  });
+  test('箱子只能開一次；擺設最多三件；用品用掉就沒有；不同食物效果不同', () => {
+    const box = go(s, { type: 'open', zone: 'z', object: 'box' });
+    expect([box.save.player.coins, berries(box.save), go(box.save, { type: 'open', zone: 'z', object: 'box' }).refused]).toEqual([65, 4, 'unknown']);
+    const deco: SaveData = { ...s, inventory: ['a', 'b', 'c', 'd'].map((x) => ({ item: `nest-${x}`, count: 1 })) };
+    const full = run(deco, T0, ...['a', 'b', 'c'].map((x): GameAction => ({ type: 'place', item: `nest-${x}` })));
+    expect([full.nest.length, go(full, { type: 'place', item: 'nest-d' }).refused, go(full, { type: 'sell', item: 'nest-a' }).refused]).toEqual([3, 'full-nest', 'owned']);
+    expect(go(s, { type: 'use', item: 'star-berry' }).refused).toBe('unknown');
+    const hungry: SaveData = { ...s, dragon: { ...s.dragon, needs: { ...s.dragon.needs, hunger: 40 } }, inventory: [{ item: 'loaf', count: 1 }] };
+    const fed = go(hungry, { type: 'feed', item: 'loaf' }).save;
+    expect([fed.dragon.needs.hunger, countOf(fed, 'loaf')]).toEqual([50, 0]);
   });
 });
 

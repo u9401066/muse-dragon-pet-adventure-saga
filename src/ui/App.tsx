@@ -1,26 +1,29 @@
-/** 可玩的第一段：書封 → 大地圖 → 石磨鎮〈牆上的數字〉，進度由 src/save 結算與保存 */
+/** 遊戲主畫面：書封 → 大地圖 → 各地區。進度由 src/save 結算與保存 */
 import { useEffect, useRef, useState } from 'react';
 import mapImage from '../../assets/maps/kingdom.webp';
-import type { Question, ZoneObject } from '../content/schema.ts';
+import type { Question, Zone, ZoneObject } from '../content/schema.ts';
 import type { Team } from '../engine/duel.ts';
 import { isTooHard, KIND_SUBJECT } from '../engine/foe.ts';
+import { perksOf } from '../engine/gear.ts';
 import { nextStage, levelOf, STAGE_NAME } from '../engine/growth.ts';
-import { bearing } from '../engine/map.ts';
+import { bearing, present } from '../engine/map.ts';
 import { surveyQuestion, type SurveyQuestion } from '../engine/survey.ts';
 import type { Gains, GameAction, Result } from '../save/actions.ts';
 import { Book, type Backend } from '../save/book.ts';
 import { parseSave } from '../save/schema.ts';
 import { defaultSave, type DragonStage, type Grade, type TimeMode } from '../save/types.ts';
+import { Bag } from './Bag.tsx';
 import { BattlePanel } from './BattlePanel.tsx';
-import { content, foeById, foes, kingdom, lookup, places, story, terrain, zone } from './content.ts';
+import { content, foeById, foes, itemById, journey, kingdom, lookup, places, storyOf, terrain, zoneById, zoneNamed, zones } from './content.ts';
 import { Evolve, Nest } from './Nest.tsx';
 import { Choices } from './Quiz.tsx';
+import { Shop } from './Shop.tsx';
 import { Stick } from './Stick.tsx';
 import { openBackend, SLOTS } from './storage.ts';
 import { Bubble, StoryPanel } from './StoryPanel.tsx';
 import { Title, type Slot } from './Title.tsx';
 import { World } from './world/index.ts';
-import { hold, on, type PlaceMark, type Travel } from './world/link.ts';
+import { boots, hold, on, type PlaceMark, type Travel } from './world/link.ts';
 
 /** object：鎮上的對手；next：劇情戰勝利後的節點 */
 type Fight = { foe: string; object: string | null; next: string | null };
@@ -31,22 +34,22 @@ type Overlay =
   | { kind: 'battle'; fight: Fight }
   | { kind: 'survey'; q: SurveyQuestion; picked: number[]; place: string }
   | { kind: 'evolve'; from: DragonStage; to: DragonStage }
-  | { kind: 'nest' } | { kind: 'book' } | { kind: 'map' };
+  | { kind: 'shop'; id: string } | { kind: 'bag' } | { kind: 'nest' } | { kind: 'book' } | { kind: 'map' };
 
 const home = kingdom.center;
 const START: [number, number] = [home.at[0], home.at[1] + 16];
-const CHAPTER = zone.story;
-/** 石牛只在劇情裡出現；其餘對手對應鎮上的物件 */
-const objectOf = (foe: string) => zone.objects.find((o) => o.foe === foe)?.id;
+const stopOf = (zone: Zone) => kingdom.regions.flatMap((r) => r.stops).find((s) => s.name === zone.name)!;
 const degree = (v: number) => { const m = Math.round(Math.abs(v) * 60); return `${Math.floor(m / 60)}°${String(m % 60).padStart(2, '0')}′`; };
-const gainText = (g: Gains) => [g.xp && `經驗 +${g.xp}`, g.berries && `星莓 +${g.berries}`, g.coins && `金幣 +${g.coins}`, g.level && `升到 ${g.level} 級`].filter(Boolean).join('　');
+const gainText = (g: Gains) => [g.xp && `經驗 +${g.xp}`, g.berries && `星莓 +${g.berries}`, g.coins && `金幣 ${g.coins > 0 ? '+' : ''}${g.coins}`, ...g.items.map((i) => `得到${itemById(i)?.name ?? i}`), g.level && `升到 ${g.level} 級`].filter(Boolean).join('　');
 
 /** backend：由外層提供存檔位置（Muse space）；沒有就自動選帳號或瀏覽器 */
-export function App({ backend: given }: { backend?: Backend }) {
+export function App({ backend: given }: { backend?: Backend | undefined }) {
   const stage = useRef<HTMLDivElement>(null);
   const [world, setWorld] = useState<World | null>(null);
   const [failed, setFailed] = useState(false);
   const [where, setWhere] = useState<'title' | 'kingdom' | 'zone'>('title');
+  /** 目前（或最近一次）走進的地區 */
+  const [zone, setZone] = useState<Zone>(zones[0]!);
   const [backend, setBackend] = useState<Backend | null>(null);
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [slotError, setSlotError] = useState(false);
@@ -62,6 +65,8 @@ export function App({ backend: given }: { backend?: Backend }) {
   const walked = useRef<[number, number][]>([]);
   const spot = useRef<'title' | 'kingdom' | 'zone'>('title');
   spot.current = where;
+  const inside = useRef(zone);
+  inside.current = zone;
 
   useEffect(() => {
     let alive = true;
@@ -97,7 +102,7 @@ export function App({ backend: given }: { backend?: Backend }) {
     const b = book.current;
     if (!b || spot.current === 'title') return;
     const now = spot.current === 'zone' ? world!.zoneScene.where : at.current.map(Math.round) as [number, number], old = b.save.player.mapPos;
-    const id = spot.current === 'zone' ? zone.id : 'kingdom';
+    const id = spot.current === 'zone' ? inside.current.id : 'kingdom';
     if (old?.zone === id && Math.hypot(old.at[0] - now[0], old.at[1] - now[1]) < 4) return;
     b.act({ type: 'move', zone: id, at: now, walked: [...walked.current] });
   };
@@ -116,31 +121,32 @@ export function App({ backend: given }: { backend?: Backend }) {
     world!.kingdom({ kingdom, terrain, at: at.current, walked: walked.current, places, big: big() });
     setNear(null); setOverlay(null); setWhere('kingdom');
   };
-  const goZone = (from: [number, number] | null = null) => {
-    const { progress, player } = book.current!.save;
-    const calmed = progress.restored.flatMap((f) => objectOf(f) ?? []);
-    world!.zone({ zone, foes, childGrade: player.grade, restored: !!progress.story[CHAPTER]?.ending, calmed, at: from, big: big() });
-    setPlace(null); setOverlay(null); setWhere('zone');
+  const goZone = (z: Zone, from: [number, number] | null = null) => {
+    const { progress, player } = book.current!.save, solved = !!progress.story[z.story]?.ending;
+    const calmed = z.objects.flatMap((o) => (o.foe && progress.restored.includes(o.foe) ? [o.id] : []));
+    const opened = z.objects.flatMap((o) => (progress.opened.includes(`${z.id}/${o.id}`) ? [o.id] : []));
+    world!.zone({ zone: present(z, solved), foes, childGrade: player.grade, restored: solved, calmed, opened, at: from, big: big() });
+    inside.current = z; setZone(z); setPlace(null); setOverlay(null); setWhere('zone');
   };
   const open = (slot: number, data: Extract<Slot, { save: unknown }>['save'], begin = false) => {
     book.current?.close();
     book.current = new Book(backend!, slot, data, content, () => redraw((n) => n + 1));
     walked.current = data.progress.walked.map((p) => [...p]);
-    const pos = data.player.mapPos;
+    const pos = data.player.mapPos, stay = zones.find((z) => z.id === pos?.zone);
     if (pos?.zone === 'kingdom') at.current = pos.at;
-    else if (pos?.zone === zone.id) { const s = kingdom.regions.flatMap((r) => r.stops).find((e) => e.name === zone.name)!; at.current = [s.at[0], s.at[1] + 16]; }
+    else if (stay) { const s = stopOf(stay); at.current = [s.at[0], s.at[1] + 16]; }
     else at.current = START;
     if (begin) act({ type: 'time', mode: data.settings.time }); else act({ type: 'tick' });
-    if (pos?.zone === zone.id) goZone(pos.at); else goKingdom();
+    if (pos && stay) goZone(stay, pos.at); else goKingdom();
   };
   const begin = (slot: number, grade: Grade, time: TimeMode) => { const s = defaultSave('小騎士', grade); s.settings.time = time; open(slot, s, true); };
   const backToTitle = () => { book.current?.close(); book.current = null; setOverlay(null); setWhere('title'); void list(backend!); };
 
-  const told = save?.progress.story[CHAPTER] ?? { beat: 0, at: null, ending: null };
+  const told = save?.progress.story[zone.story] ?? { beat: 0, at: null, ending: null };
   const restored = told.ending !== null;
   const goal = zone.beats[told.beat];
   useEffect(() => { if (world && where === 'zone') world.zoneScene.point(goal?.object ?? null); }, [world, where, told.beat]);
-  const keep = (next: string | null, beat = told.beat) => act({ type: 'story', chapter: CHAPTER, beat, at: next });
+  const keep = (next: string | null, beat = told.beat) => act({ type: 'story', chapter: zone.story, beat, at: next });
 
   const fight = (f: Fight) => {
     void world!.battle({ foe: foeById(f.foe), scene: zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: save!.dragon.stage })
@@ -149,26 +155,36 @@ export function App({ backend: given }: { backend?: Backend }) {
   const endFight = (f: Fight, won: boolean) => {
     world!.endBattle();
     if (won && f.object) world!.zoneScene.calm(f.object);
-    if (won && f.next) return setOverlay({ kind: 'story', at: f.next });
-    // 劇情戰落敗：從開戰前再來一次，不必重讀整封信
-    if (f.next) return setOverlay({ kind: 'story', at: 'n09' });
+    if (won && f.next) return setOverlay({ kind: 'story', at: f.next, until: goal?.until });
+    // 劇情戰落敗：從開戰前再來一次，不必重讀殘卷
+    if (f.next && told.at) return setOverlay({ kind: 'story', at: told.at, until: goal?.until });
     setOverlay(null);
   };
   const touch = () => {
     if (!near) return;
     if (goal && near.id === goal.object) return setOverlay({ kind: 'story', at: told.at ?? goal.at, until: goal.until });
     if (near.kind === 'foe') return setOverlay({ kind: 'ask', o: near });
+    if (near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`)) {
+      cheer(act({ type: 'open', zone: zone.id, object: near.id }).gains);
+      return world!.zoneScene.openChest(near.id);
+    }
     if (near.talk) setOverlay({ kind: 'talk', o: near, line: 0 });
   };
 
+  /** 故事解開之後，鎮民會說不同的話 */
+  const words = (e: ZoneObject) => (restored && e.later) || e.talk!;
   const free = overlay === null && where !== 'title';
-  const target = kingdom.regions.flatMap((r) => r.stops).find((s) => s.name === zone.name)!;
+  const heading = journey(save?.player.grade ?? 3).find((z) => !save?.progress.story[z.story]?.ending);
+  const target = stopOf(heading ?? zones[0]!);
   const way = travel ? bearing(kingdom.geo, travel.at, target.at) : null;
-  const here = place?.name === zone.name;
+  const here = zoneNamed(place?.name);
   const o = overlay, grade = save?.player.grade ?? 3;
   const foe = o?.kind === 'ask' ? foeById(o.o.foe!) : null;
   const wants = save && (save.dragon.needs.hunger < 30 || nextStage(save)?.ready);
-  const teamFor = (id: string): Team => ({ stage: save!.dragon.stage, hunger: save!.dragon.needs.hunger, sylvieLevel: save!.sylvie.level, mastery: save!.progress.subjects[KIND_SUBJECT[foeById(id).kind]].mastery });
+  const perks = save && perksOf(save.equipment, itemById);
+  boots.pace = perks?.pace ?? 0; boots.sight = perks?.sight ?? 0;
+  const teamFor = (id: string): Team => ({ perks: perks!, stage: save!.dragon.stage, hunger: save!.dragon.needs.hunger, sylvieLevel: save!.sylvie.level, mastery: save!.progress.subjects[KIND_SUBJECT[foeById(id).kind]].mastery });
+  const carried = (use: string) => (save?.inventory ?? []).filter((i) => { const d = itemById(i.item); return i.count > 0 && d?.kind === 'tool' && d.use === use; });
   const missed = (save?.progress.wrongBook ?? []).flatMap((id) => { const q = lookup(id); return q ? [{ id, ...q }] : []; });
 
   return (
@@ -181,39 +197,41 @@ export function App({ backend: given }: { backend?: Backend }) {
       {free && (
         <header className="hud">
           {where === 'kingdom'
-            ? <><p><b>{restored ? '石磨鎮已經寫回地圖' : `往${way?.dir ?? '北'}方走，找到石磨鎮`}</b>
-                {!restored && way && <span>還有大約 {way.km} 公里</span>}</p>
+            ? <><p><b>{heading ? `往${way?.dir ?? '北'}方走，找到${heading.name}` : '這一帶的墨線都長回來了'}</b>
+                {heading && way && <span>還有大約 {way.km} 公里</span>}</p>
                 {travel && <small>北緯 {degree(travel.lat)}　{travel.lon < 0 ? '西' : '東'}經 {degree(travel.lon)}　{travel.terrain}</small>}</>
             : <p><b>{zone.name}</b><span>{goal ? goal.objective : '可以四處走走，或回到大地圖'}</span></p>}
         </header>
       )}
       {free && save && (
         <nav className="tools">
-          <button type="button" onClick={() => { act({ type: 'tick' }); setOverlay({ kind: 'nest' }); }}>{STAGE_NAME[save.dragon.stage]} {levelOf(save.dragon.xp)} 級{wants && <b>！</b>}</button>
+          <button type="button" onClick={() => { act({ type: 'tick' }); setOverlay({ kind: 'nest' }); }}>龍巢{wants && <b>！</b>}</button>
+          <button type="button" onClick={() => setOverlay({ kind: 'bag' })}>行囊</button>
           <button type="button" onClick={() => setOverlay({ kind: 'book' })}>正誤錄{missed.length > 0 && <b>{missed.length}</b>}</button>
-          {where === 'zone' ? <button type="button" onClick={goKingdom}>離開鎮上</button> : <button type="button" onClick={() => setOverlay({ kind: 'map' })}>攤開地圖</button>}
+          {where === 'zone' ? <button type="button" onClick={goKingdom}>離開</button> : <button type="button" onClick={() => setOverlay({ kind: 'map' })}>地圖</button>}
         </nav>
       )}
       <Stick hidden={!free} />
       {free && where === 'zone' && near && (
-        <button type="button" className="act" onClick={touch}>{near.kind === 'npc' ? `和${near.name}說話` : near.kind === 'foe' ? `靠近${near.name}` : `查看${near.name}`}</button>
+        <button type="button" className="act" onClick={touch}>{near.kind === 'npc' ? `和${near.name}說話` : near.kind === 'foe' ? `靠近${near.name}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? '打開箱子' : `查看${near.name}`}</button>
       )}
       {free && where === 'kingdom' && place && (here
-        ? <button type="button" className="act" onClick={() => goZone()}>走進{place.name}</button>
+        ? <button type="button" className="act" onClick={() => goZone(here)}>走進{place.name}</button>
+        : place.name === home.name
+        ? <button type="button" className="act" onClick={() => setOverlay({ kind: 'shop', id: 'lantern' })}>逛雜貨店</button>
         : <button type="button" className="act" onClick={() => {
-            const from = place.name === home.name ? target : home;
-            setOverlay({ kind: 'survey', place: place.name, picked: [], q: surveyQuestion(kingdom, from, place, grade, Math.random) });
+            setOverlay({ kind: 'survey', place: place.name, picked: [], q: surveyQuestion(kingdom, home, place, grade, Math.random) });
           }}>{save!.progress.surveyed.includes(place.name) ? '再測量一次' : `測繪${place.name}`}</button>)}
       {free && <output className="fps">{fps} FPS</output>}
       {toast && o?.kind !== 'battle' && <p key={toast.id} className={overlay ? 'toast low' : 'toast'} role="status">{toast.text}</p>}
 
-      {o?.kind === 'story' && <StoryPanel key={o.at} at={o.at} until={o.until}
+      {o?.kind === 'story' && <StoryPanel key={o.at} story={storyOf(zone)} place={zone.name} at={o.at} until={o.until}
         onAt={(id) => keep(id)} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)}
         onBattle={(f, next) => fight({ foe: f, object: null, next })} onFlag={(flag) => act({ type: 'flag', flag })}
         onStop={() => { keep(null, told.beat + 1); setOverlay(null); }}
-        onEnding={(ending) => { cheer(act({ type: 'ending', chapter: CHAPTER, ending }).gains); setOverlay(null); world!.zoneScene.restore(); }} />}
-      {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} art={o.o.kind === 'npc' ? o.o.sprite : undefined} text={o.o.talk![o.line]!}
-        onNext={() => setOverlay(o.line + 1 < o.o.talk!.length ? { ...o, line: o.line + 1 } : null)} />}
+        onEnding={(ending) => { cheer(act({ type: 'ending', chapter: zone.story, ending }).gains); setOverlay(null); world!.zoneScene.restore(); }} />}
+      {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} art={o.o.kind === 'npc' ? o.o.sprite : undefined} text={words(o.o)[o.line]!}
+        onNext={() => setOverlay(o.line + 1 < words(o.o).length ? { ...o, line: o.line + 1 } : o.o.shop ? { kind: 'shop', id: o.o.shop } : null)} />}
       {o?.kind === 'ask' && foe && (
         <section className="sheet low">
           <h2>{foe.name}</h2><p>{foe.intro}</p>
@@ -226,7 +244,12 @@ export function App({ backend: given }: { backend?: Backend }) {
         team={teamFor(o.fight.foe)} seen={save.progress.seen} friend={save.progress.restored.includes(o.fight.foe)}
         onAnswer={(q: Question, choice) => act({ type: 'answer', id: q.id, choice }).gains}
         onWin={() => { const { gains } = act({ type: 'win', foe: o.fight.foe }); if (o.fight.next) keep(o.fight.next); return gains; }}
-        onEnd={(won) => endFight(o.fight, won)} />}
+        onEnd={(won) => endFight(o.fight, won)}
+        tools={{ hint: carried('hint').reduce((n, i) => n + i.count, 0), heal: carried('heal').reduce((n, i) => n + i.count, 0) }}
+        onUse={(use) => { const i = carried(use)[0]; return !!i && !act({ type: 'use', item: i.item }).refused; }} />}
+      {o?.kind === 'bag' && save && <Bag save={save} act={(a) => { const r = act(a); cheer(r.gains); return r; }} onClose={() => setOverlay(null)}
+        onHome={(item) => { if (act({ type: 'use', item }).refused) return; if (where === 'zone') marker.current(); at.current = [...START]; spot.current = 'kingdom'; goKingdom(); }} />}
+      {o?.kind === 'shop' && save && <Shop shop={content.shop(o.id)!} save={save} act={(a) => { const r = act(a); if (a.type !== 'buy' && a.type !== 'sell') cheer(r.gains); return r; }} onClose={() => setOverlay(null)} />}
       {o?.kind === 'survey' && (
         <section className="sheet low">
           <p className="count">測繪{o.place}　這裡的故事還沒寫好，先替地圖量一量</p>
@@ -242,7 +265,7 @@ export function App({ backend: given }: { backend?: Backend }) {
         onPractice={(f) => fight({ foe: f.id, object: null, next: null })}
         onEvolve={() => { const from = save.dragon.stage, { gains } = act({ type: 'evolve' }); if (gains.stage) setOverlay({ kind: 'evolve', from, to: gains.stage }); }}
         onClose={() => setOverlay(null)} />}
-      {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} onDone={() => { if (where === 'zone') goZone(world!.zoneScene.where); else goKingdom(); }} />}
+      {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else goKingdom(); }} />}
       {o?.kind === 'book' && (
         <section className="sheet"><h2>正誤錄</h2>
           <div className="scroll">{missed.length === 0 ? <p>這裡會收錄你念錯過的字。現在是空白的。</p> : <><p className="soft">再遇到同一題並答對，就會從這裡劃掉。</p>{missed.map((q) => (

@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "player": {
     "name": "小騎士",
     "grade": 5,
@@ -128,7 +128,8 @@
     "surveyed": [
       "長明城"
     ],
-    "walked": []
+    "walked": [],
+    "opened": []
   },
   "inventory": [
     {
@@ -137,6 +138,18 @@
     },
     {
       "item": "potion",
+      "count": 2
+    },
+    {
+      "item": "mill-blade",
+      "count": 1
+    },
+    {
+      "item": "wool-cape",
+      "count": 1
+    },
+    {
+      "item": "proof-slip",
       "count": 2
     }
   ],
@@ -172,6 +185,15 @@
     "careBond": 0,
     "workXp": 0,
     "found": 0,
-    "practiced": []
-  }
+    "practiced": [],
+    "haggled": null
+  },
+  "equipment": {
+    "weapon": "mill-blade",
+    "shield": null,
+    "charm": null,
+    "cape": "wool-cape",
+    "bell": null
+  },
+  "nest": []
 }

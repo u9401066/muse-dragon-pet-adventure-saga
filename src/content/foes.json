@@ -21,14 +21,14 @@
       "friend": "石牛"
     },
     {
-      "id": "paper-kite",
-      "name": "斷線的紙鳶",
+      "id": "parchment-wyvern",
+      "name": "掉字的羊皮飛龍",
       "kind": "paper",
       "level": 3,
       "hp": 80,
       "power": 9,
-      "intro": "翅膀上原本寫滿了字，風一吹就掉一個。",
-      "restored": "紙鳶收起翅膀，變回一封摺好的信。",
+      "intro": "牠是手抄本的書頁折成的。每拍一下翅膀，就掉下一個字。",
+      "restored": "羊皮飛龍收起翅膀，變回一封蠟封完好的信。",
       "height": 1.45,
       "lift": 0.45,
       "inscription": "願此信平安抵達",
@@ -38,27 +38,87 @@
         "charge": "飛高盤旋",
         "heavy": "俯衝"
       },
-      "friend": "紙鳶"
+      "friend": "羊皮飛龍"
     },
     {
-      "id": "gate-lion",
-      "name": "離開門口的門獅",
+      "id": "gate-gargoyle",
+      "name": "找不到城門的石像鬼",
       "kind": "stone",
       "level": 5,
       "hp": 210,
       "power": 24,
-      "intro": "牠守了一扇門三百年。門不見了，牠還在找。",
-      "restored": "門獅在原地坐下，閉上眼睛。",
+      "intro": "牠在同一座門樓上蹲了三百年。門不見了，牠還在找。",
+      "restored": "石像鬼收攏翅膀，蹲回原處，閉上眼睛。",
       "height": 1.9,
       "lift": 0,
       "inscription": "守此門者三百年",
       "period": 3,
       "moves": {
-        "attack": "揮爪",
-        "charge": "壓低身子",
-        "heavy": "飛撲"
+        "attack": "石爪橫掃",
+        "charge": "張開雙翼",
+        "heavy": "凌空撲擊"
       },
-      "friend": "門獅"
+      "friend": "石像鬼"
+    },
+    {
+      "id": "straw-guard",
+      "name": "不肯下崗的稻草衛士",
+      "kind": "wild",
+      "level": 5,
+      "hp": 150,
+      "power": 16,
+      "intro": "舊制服裡塞滿了稻草。它握緊長矛，好像還有人要保護。",
+      "restored": "稻草衛士放下長矛。胸前的木牌上，字一個一個回來了。",
+      "height": 1.8,
+      "lift": 0,
+      "inscription": "此倉日夜有人看守",
+      "period": 3,
+      "moves": {
+        "attack": "長矛直刺",
+        "charge": "立正站好",
+        "heavy": "全力突刺"
+      },
+      "friend": "稻草衛士"
+    },
+    {
+      "id": "grain-measure",
+      "name": "量不準的石斗",
+      "kind": "stone",
+      "level": 5,
+      "hp": 130,
+      "power": 15,
+      "intro": "它一會兒說這是一斗，一會兒說這是兩斗，自己也急得團團轉。",
+      "restored": "石斗穩穩落地。一斗就是一斗，它不再改口了。",
+      "height": 1.2,
+      "lift": 0,
+      "inscription": "平口一斗不多不少",
+      "period": 4,
+      "moves": {
+        "attack": "石角撞擊",
+        "charge": "越轉越快",
+        "heavy": "從高處砸下"
+      },
+      "friend": "石斗"
+    },
+    {
+      "id": "loose-page",
+      "name": "找不到書的帳頁",
+      "kind": "paper",
+      "level": 5,
+      "hp": 110,
+      "power": 13,
+      "intro": "一疊帳頁在空中打轉，每一張都想回到原來的位置。",
+      "restored": "帳頁依序疊好，邊緣對得整整齊齊。",
+      "height": 1.3,
+      "lift": 0.4,
+      "inscription": "第四十頁接下頁",
+      "period": 3,
+      "moves": {
+        "attack": "紙緣劃過",
+        "charge": "捲成一束",
+        "heavy": "漫天飛散"
+      },
+      "friend": "帳頁"
     }
   ]
 }

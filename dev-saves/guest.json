@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "player": {
     "name": "訪客小龍友",
     "grade": 3,
@@ -92,7 +92,8 @@
     "flags": [],
     "restored": [],
     "surveyed": [],
-    "walked": []
+    "walked": [],
+    "opened": []
   },
   "inventory": [
     {
@@ -126,6 +127,15 @@
     "careBond": 0,
     "workXp": 0,
     "found": 0,
-    "practiced": []
-  }
+    "practiced": [],
+    "haggled": null
+  },
+  "equipment": {
+    "weapon": null,
+    "shield": null,
+    "charm": null,
+    "cape": null,
+    "bell": null
+  },
+  "nest": []
 }

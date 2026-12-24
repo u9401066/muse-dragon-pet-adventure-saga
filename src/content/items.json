@@ -121,36 +121,28 @@
       "art": "items/item-red-sail.webp"
     },
     {
-      "id": "blue-quill",
-      "name": "藍羽墨筆",
+      "id": "proof-slip",
+      "name": "校對籤",
       "kind": "tool",
-      "price": 30,
-      "text": "長明城的書記把羽毛尖削成兩半，墨水就能順著中間的細縫流下來。",
-      "art": "items/item-blue-quill.webp"
+      "price": 15,
+      "text": "夾在書裡的細竹籤。把不對的那一行輕輕劃掉。",
+      "use": "hint"
     },
     {
-      "id": "old-compass",
-      "name": "舊黃銅羅盤",
+      "id": "soup-jar",
+      "name": "熱湯罐",
       "kind": "tool",
-      "price": 80,
-      "text": "芬恩的羅盤背面有一圈小刻痕。每平安回港一次，他就添上一道。",
-      "art": "items/item-old-compass.webp"
+      "price": 12,
+      "text": "粗陶罐，外面裹著舊毛巾。走半天路，打開還是燙的。",
+      "use": "heal"
     },
     {
-      "id": "road-map",
-      "name": "驛路手圖",
+      "id": "homing-stone",
+      "name": "歸途石",
       "kind": "tool",
-      "price": 50,
-      "text": "岔路驛的旅人輪流在圖上添路。紅帶子打結的地方，就是上回停下來的地方。",
-      "art": "items/item-road-map.webp"
-    },
-    {
-      "id": "lookout-glass",
-      "name": "望海鏡",
-      "kind": "tool",
-      "price": 120,
-      "text": "三燈港的孩子用它數遠方的帆。看到紅帆時，就跑去叫人開飯。",
-      "art": "items/item-lookout-glass.webp"
+      "price": 20,
+      "text": "長明塔台階磨下來的小石子。握緊它，就會想起回家的路。",
+      "use": "home"
     }
   ]
 }

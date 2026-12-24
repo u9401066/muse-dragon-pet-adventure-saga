@@ -1,6 +1,5 @@
 /** 龍巢：餵食、陪伴、成長條件、和復原的夥伴練習（SPEC §2.1、§2.2） */
 import { useState } from 'react';
-import berryImage from '../../assets/items/item-star-berry.webp';
 import type { Foe } from '../content/schema.ts';
 import { levelOf, nextStage, STAGE_NAME, xpAt } from '../engine/growth.ts';
 import { berries, type GameAction, type Refusal, type Result } from '../save/actions.ts';
@@ -8,6 +7,8 @@ import type { BookState } from '../save/book.ts';
 import type { DragonNeeds, DragonStage, SaveData } from '../save/types.ts';
 import { portraitOf } from './art.ts';
 import { ACTOR_ART, dragonActor } from './battle-art.ts';
+import { itemById } from './content.ts';
+import { iconOf } from './item-art.ts';
 import { TimeChoice } from './Title.tsx';
 
 export const dragonImage = (stage: DragonStage, expr = 'neutral'): string =>
@@ -30,29 +31,30 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onClose 
   const [n, setN] = useState(0);
   const { dragon } = save, level = levelOf(dragon.xp), next = nextStage(save), food = berries(save);
   const [expr, line] = say ?? mood(dragon.needs, dragon.sleeping);
-  const care = (type: 'feed' | 'pet' | 'play' | 'sleep' | 'wake', done: string) => {
-    const { refused } = act({ type });
+  const foods = save.inventory.flatMap(({ item, count }) => { const i = itemById(item); return i?.kind === 'food' && (count > 0 || item === 'star-berry') ? [{ i, count }] : []; });
+  const care = (type: 'feed' | 'pet' | 'play' | 'sleep' | 'wake', done: string, item?: string) => {
+    const { refused } = act(type === 'feed' ? { type, item } : { type });
     setSay(refused ? ['neutral', NO[refused] ?? '牠歪著頭看你。'] : [type === 'sleep' || dragon.sleeping ? 'neutral' : 'excited', done]);
     setN((v) => v + 1);
   };
   return (
     <section className="sheet nest">
       <div className="scroll">
-        <div className="den"><img key={n} className={n ? 'hop' : ''} src={dragonImage(dragon.stage, expr)} alt={STAGE_NAME[dragon.stage]} /><p role="status">{line}</p></div>
+        <div className="den"><img key={n} className={n ? 'hop' : ''} src={dragonImage(dragon.stage, expr)} alt={STAGE_NAME[dragon.stage]} />{save.nest.length > 0 && <div className="decor">{save.nest.map((id) => { const i = itemById(id); return i && <img key={id} src={iconOf(i)} alt={i.name} />; })}</div>}<p role="status">{line}</p></div>
         <h2>{STAGE_NAME[dragon.stage]}<small>{level} 級</small></h2>
         <Bar label="經驗" value={dragon.xp - xpAt(level)} max={xpAt(level + 1) - xpAt(level)} text={`還差 ${xpAt(level + 1) - dragon.xp}`} />
         <Bar label="飽食" value={dragon.needs.hunger} warn /><Bar label="精力" value={dragon.needs.energy} warn /><Bar label="心情" value={dragon.needs.mood} warn /><Bar label="親密" value={dragon.needs.bond} />
         {dragon.needs.hunger < 50 && <p className="note">牠餓著肚子，龍息會變弱。</p>}
         <div className="row">
-          <button type="button" className="quiet feed" disabled={food < 1} onClick={() => care('feed', '牠小口小口地吃，把籽留給你。')}><img src={berryImage} alt="" />餵星莓<small>剩 {food} 顆</small></button>
-          <button type="button" className="quiet" onClick={() => care('pet', dragon.sleeping ? '牠在夢裡動了動翅膀。' : '牠閉上眼睛，尾巴輕輕拍著地。')}>摸摸牠</button>
+          {foods.map(({ i, count }) => <button key={i.id} type="button" className="quiet feed" disabled={count < 1} onClick={() => care('feed', '牠小口小口地吃，還抬頭看了你一眼。', i.id)}><img src={iconOf(i)} alt="" />餵{i.name}<small>剩 {count}</small></button>)}
         </div>
         <div className="row">
+          <button type="button" className="quiet" onClick={() => care('pet', dragon.sleeping ? '牠在夢裡動了動翅膀。' : '牠閉上眼睛，尾巴輕輕拍著地。')}>摸摸牠</button>
           <button type="button" className="quiet" onClick={() => care('play', '牠撲向你丟出去的紙團，滾了兩圈。')}>陪牠玩</button>
           {dragon.sleeping ? <button type="button" className="quiet" onClick={() => care('wake', '牠揉揉眼睛，慢吞吞地站起來。')}>叫醒牠</button>
             : <button type="button" className="quiet" onClick={() => care('sleep', '牠轉了三圈，蜷成一團睡著了。')}>讓牠睡</button>}
         </div>
-        {food < 1 && <p className="soft">星莓吃完了。替失銘者校銘、測繪新地方，都能找到星莓。</p>}
+        {food < 1 && <p className="soft">星莓吃完了。替失銘者校銘、測繪新地方，都能找到星莓，雜貨店也買得到。</p>}
         {next && <div className="grow"><h3>{next.ready ? `牠準備好長成${STAGE_NAME[next.stage]}了` : `長成${STAGE_NAME[next.stage]}需要`}</h3>
           <ul>{next.needs.map((r) => <li key={r.label} className={r.ok ? 'ok' : ''}><span>{r.label}</span><b>{r.have} / {r.want}</b></li>)}</ul>
           {next.ready && <button type="button" className="go" onClick={onEvolve}>陪牠長大</button>}</div>}

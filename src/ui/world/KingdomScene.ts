@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import type { Kingdom, Terrain } from '../../content/schema.ts';
 import { latLon, terrainAt, travel } from '../../engine/map.ts';
 import { loadImage } from './figures.ts';
-import { emit, hold, stick, type PlaceMark } from './link.ts';
+import { boots, emit, hold, stick, type PlaceMark } from './link.ts';
 import { KINGDOM_TILES } from './tiles.ts';
 import { Blank, Party } from './walker.ts';
 
@@ -62,13 +62,13 @@ export class KingdomScene extends Phaser.Scene {
 
   override update(_: number, delta: number): void {
     const dt = Math.min(delta, 50), { kingdom: k, terrain, places } = this.d, s = k.geo.pxPerUnit;
-    const v = hold.on ? 0 : (SPEED * dt) / 1000 / s;
+    const v = hold.on ? 0 : (SPEED * (1 + boots.pace) * dt) / 1000 / s;
     const p = travel(terrain, this.party.x / s, this.party.y / s, stick.x * v, stick.y * v);
     this.party.moveTo(p.x * s, p.y * s, dt);
     const ground = terrainAt(terrain, p.x, p.y), sea = ground === 'b';
     this.boat.setVisible(sea).setPosition(this.party.x, this.party.y + 12).setDepth(this.party.y - 1);
     this.party.dragon.setAlpha(sea ? 0 : 1);
-    this.blank.wipe(this.party.x, this.party.y, 300);
+    this.blank.wipe(this.party.x, this.party.y, 300 * (1 + boots.sight));
     if ((this.tick += dt) < 140) return;
     this.tick = 0;
     this.stream();
