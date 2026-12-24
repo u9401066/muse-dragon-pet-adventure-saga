@@ -207,7 +207,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         <nav className="tools">
           <button type="button" onClick={() => { act({ type: 'tick' }); setOverlay({ kind: 'nest' }); }}>龍巢{wants && <b>！</b>}</button>
           <button type="button" onClick={() => setOverlay({ kind: 'bag' })}>行囊</button>
-          <button type="button" onClick={() => setOverlay({ kind: 'book' })}>正誤錄{missed.length > 0 && <b>{missed.length}</b>}</button>
+          <button type="button" onClick={() => setOverlay({ kind: 'book' })}>手札{missed.length > 0 && <b>{missed.length}</b>}</button>
           {where === 'zone' ? <button type="button" onClick={goKingdom}>離開</button> : <button type="button" onClick={() => setOverlay({ kind: 'map' })}>地圖</button>}
         </nav>
       )}
@@ -218,10 +218,10 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {free && where === 'kingdom' && place && (here
         ? <button type="button" className="act" onClick={() => goZone(here)}>走進{place.name}</button>
         : place.name === home.name
-        ? <button type="button" className="act" onClick={() => setOverlay({ kind: 'shop', id: 'lantern' })}>逛雜貨店</button>
+        ? <button type="button" className="act" onClick={() => setOverlay({ kind: 'shop', id: 'lantern' })}>逛燭火商鋪</button>
         : <button type="button" className="act" onClick={() => {
             setOverlay({ kind: 'survey', place: place.name, picked: [], q: surveyQuestion(kingdom, home, place, grade, Math.random) });
-          }}>{save!.progress.surveyed.includes(place.name) ? '再測量一次' : `測繪${place.name}`}</button>)}
+          }}>{save!.progress.surveyed.includes(place.name) ? '再量一次' : `測繪${place.name}`}</button>)}
       {free && <output className="fps">{fps} FPS</output>}
       {toast && o?.kind !== 'battle' && <p key={toast.id} className={overlay ? 'toast low' : 'toast'} role="status">{toast.text}</p>}
 
@@ -235,9 +235,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {o?.kind === 'ask' && foe && (
         <section className="sheet low">
           <h2>{foe.name}</h2><p>{foe.intro}</p>
-          {isTooHard(foe.level, grade) && <p className="note"><b>太難</b>　牠的程度比你高。落敗也不會失去任何東西。</p>}
+          {isTooHard(foe.level, grade) && <p className="note"><b>太難</b>　牠比你老練得多。就算落敗，你也不會失去任何東西。</p>}
           <div className="row"><button type="button" className="quiet" onClick={() => setOverlay(null)}>先繞開</button>
-            <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null })}>{isTooHard(foe.level, grade) ? '還是要試' : '替牠校銘'}</button></div>
+            <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null })}>{isTooHard(foe.level, grade) ? '還是要試' : '替牠喚名'}</button></div>
         </section>
       )}
       {o?.kind === 'battle' && world && save && <BattlePanel foe={foeById(o.fight.foe)} grade={grade} time={save.settings.time} world={world}
@@ -252,7 +252,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {o?.kind === 'shop' && save && <Shop shop={content.shop(o.id)!} save={save} act={(a) => { const r = act(a); if (a.type !== 'buy' && a.type !== 'sell') cheer(r.gains); return r; }} onClose={() => setOverlay(null)} />}
       {o?.kind === 'survey' && (
         <section className="sheet low">
-          <p className="count">測繪{o.place}　這裡的故事還沒寫好，先替地圖量一量</p>
+          <p className="count">測繪{o.place}　這裡的故事還沒有人寫下，先替地圖量一量</p>
           <h2 className="ask">{o.q.prompt}</h2>
           <Choices choices={o.q.choices} answer={o.q.answer} picked={o.picked} done={o.picked.includes(o.q.answer)} onPick={(i) => setOverlay({ ...o, picked: [...o.picked, i] })} />
           {o.picked.includes(o.q.answer) && <p className="why">{o.q.explanation}</p>}
@@ -267,8 +267,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         onClose={() => setOverlay(null)} />}
       {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else goKingdom(); }} />}
       {o?.kind === 'book' && (
-        <section className="sheet"><h2>正誤錄</h2>
-          <div className="scroll">{missed.length === 0 ? <p>這裡會收錄你念錯過的字。現在是空白的。</p> : <><p className="soft">再遇到同一題並答對，就會從這裡劃掉。</p>{missed.map((q) => (
+        <section className="sheet"><h2>旅人手札</h2>
+          <div className="scroll">{missed.length === 0 ? <p>第一頁寫著：「錯了，就寫下來。」後面的羊皮紙還是空白的。</p> : <><p className="soft">再遇到同一題並答對，這一條就會劃掉。</p>{missed.map((q) => (
             <article key={q.id}><p>{q.prompt}</p><p><b>{q.right}</b></p><p className="soft">{q.explanation}</p></article>))}</>}</div>
           <button type="button" className="go" onClick={() => setOverlay(null)}>闔上</button></section>
       )}

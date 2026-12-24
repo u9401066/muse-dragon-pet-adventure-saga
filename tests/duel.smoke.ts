@@ -8,7 +8,7 @@ import { surveyQuestion } from '../src/engine/survey.ts';
 const json = (path: string): unknown => JSON.parse(readFileSync(path, 'utf-8'));
 const pool = questionFileSchema.parse(json('data/questions/math-grade3-hub.json')).questions;
 
-describe('smoke：校銘戰', () => {
+describe('smoke：喚名戰', () => {
   const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
 
   test('程度相符的對手，全部答對要 4–8 題；全部答錯會退回營地', () => {
@@ -53,7 +53,7 @@ describe('smoke：校銘戰', () => {
     expect(cast({ ...late.next, stars: 5, foeHp: 3 }, 'combo')).toMatchObject({ dealt: 3, next: { foeHp: 0, stars: 0 } });
   });
 
-  test('銘文隨命中補回，血量歸零才完整', () => {
+  test('真名隨命中補回，血量歸零才完整', () => {
     const shown = (hp: number) => inscriptionOf('石磨鎮水磨之牛', hp, 100).filter((c) => c.known).length;
     expect([shown(100), shown(1), shown(0)]).toEqual([3, 6, 7]);
   });

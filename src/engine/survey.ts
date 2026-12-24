@@ -19,7 +19,7 @@ export function surveyQuestion(k: Pick<Kingdom, 'geo'>, from: Place, to: Place, 
   if (grade <= 3) {
     const i = DIRS.indexOf(dir);
     return build(
-      `攤開地圖，上方是北方。從${from.name}看過去，${to.name}在哪一個方向？`,
+      `攤開羊皮地圖，上方是北方。從${from.name}看過去，${to.name}在哪一個方向？`,
       `${dir}方`,
       [4, 2, 6].map((n) => `${DIRS[(i + n) % 8]}方`),
       `地圖上方是北、右方是東。${to.name}在${from.name}的${dir}方。`,
@@ -30,7 +30,7 @@ export function surveyQuestion(k: Pick<Kingdom, 'geo'>, from: Place, to: Place, 
   if (grade === 4) {
     const cm = near / 10;
     return build(
-      `隊伍的地圖上，1 公分代表實際 10 公里。量得${from.name}到${to.name}是 ${cm} 公分，實際距離大約是幾公里？`,
+      `羊皮地圖上，1 公分代表實際 10 公里。繪圖師量得${from.name}到${to.name}是 ${cm} 公分，實際距離大約是幾公里？`,
       `${near} 公里`,
       [`${cm} 公里`, `${near * 10} 公里`, `${near + 10} 公里`],
       `1 公分代表 10 公里，${cm} 公分就是 ${cm} × 10 ＝ ${near} 公里。`,
@@ -40,10 +40,10 @@ export function surveyQuestion(k: Pick<Kingdom, 'geo'>, from: Place, to: Place, 
   const speed = near % 20 === 0 ? 20 : 10;
   const hours = near / speed;
   return build(
-    `${from.name}到${to.name}大約 ${near} 公里。馬車每小時走 ${speed} 公里，中途休息 1 小時，一共需要幾小時？`,
+    `${from.name}到${to.name}大約 ${near} 公里。馬車每小時走 ${speed} 公里，途中停下來餵馬 1 小時，一共需要幾小時？`,
     `${hours + 1} 小時`,
     [`${hours} 小時`, `${hours + 2} 小時`, `${hours * 2 + 1} 小時`],
-    `行走時間是 ${near} ÷ ${speed} ＝ ${hours} 小時，再加上休息 1 小時，共 ${hours + 1} 小時。`,
+    `行走時間是 ${near} ÷ ${speed} ＝ ${hours} 小時，再加上餵馬 1 小時，共 ${hours + 1} 小時。`,
     rnd,
   );
 }

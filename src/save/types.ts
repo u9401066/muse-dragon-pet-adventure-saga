@@ -115,7 +115,7 @@ export interface SaveData {
     seen: Record<string, number>;
     story: Record<string, StoryProgress>;
     flags: string[];
-    /** 已復原的對手（foes.json 的 id） */
+    /** 已復名的對手（foes.json 的 id） */
     restored: string[];
     /** 已測繪的地點 */
     surveyed: string[];

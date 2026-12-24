@@ -60,7 +60,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onRem
               </div>))}
             {empty >= 0 && <button type="button" className="quiet" onClick={() => setFresh(true)}>翻開新的一本</button>}
           </>}
-        <p className="soft">試玩版：石磨鎮（三年級）、無聲倉（五年級）{slots && !error && <><br />{KEPT[where]}</>}</p>
+        <p className="soft">試玩版：石磨鎮（三年級）、無聲穀窖（五年級）{slots && !error && <><br />{KEPT[where]}</>}</p>
       </div>
     </section>
   );

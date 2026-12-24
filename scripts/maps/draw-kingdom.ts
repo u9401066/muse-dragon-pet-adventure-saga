@@ -194,6 +194,9 @@ scatter([[840, 490], [1060, 480], [1070, 640], [860, 630]], 40, (x, y) => glyphs
 const bld = (y: number, s: string) => glyphs.push({ y, s: `<g fill="${PAPER}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round">${s}</g>` });
 const house = (x: number, y: number, k = 1) =>
   `<path d="M${f(x - 9 * k)} ${f(y)}v${f(-9 * k)}l${f(9 * k)} ${f(-8 * k)}l${f(9 * k)} ${f(8 * k)}v${f(9 * k)}z"/><path d="M${f(x)} ${f(y - 17 * k)}l${f(9 * k)} ${f(8 * k)}h${f(8 * k)}l${f(-8 * k)} ${f(-8 * k)}z" fill="${RED}" fill-opacity=".55"/>`;
+/** 有城垛的石砌哨塔 */
+const keep = (x: number, y: number) =>
+  `<path d="M${x - 8} ${y}l1-27h14l1 27z"/><path d="M${x - 10} ${y - 27}v-9h5v4h3v-4h4v4h3v-4h5v9z"/><path d="M${x - 3} ${y}v-6a3 3 0 016 0v6z" fill="${INK}"/><path d="M${x} ${y - 32}v-20l14 5-14 5" fill="${RED}" fill-opacity=".8"/>`;
 const tower = (x: number, y: number, lit = false) =>
   (lit ? `<circle cx="${x}" cy="${y - 44}" r="19" fill="#d9912b" opacity=".35" stroke="none"/>` : '')
   + `<path d="M${x - 9} ${y}l3-36h12l3 36z"/><path d="M${x - 9} ${y - 36}h18v-5h-18z"/><path d="M${x - 5} ${y - 41}h10v-9h-10z" fill="${RED}"/><path d="M${x - 9} ${y - 50}h18l-9-11z"/>`;
@@ -217,15 +220,15 @@ const put = (id: string, n: number, fn: (x: number, y: number) => string) => {
 put('silver-ridge', 3, (x, y) => house(x - 14, y, 1.2) + `<path d="M${x + 8} ${y}v-20a10 6 0 0120 0v20z"/><path d="M${x + 6} ${y - 20}l12-12 12 12z" fill="${RED}" fill-opacity=".55"/>`);
 put('silver-ridge', 4, (x, y) => `<path d="M${x - 15} ${y}l10-34h8l10 34M${x - 11} ${y - 14}h22M${x - 8} ${y - 24}h16"/><circle cx="${x - 1}" cy="${y - 36}" r="6"/><path d="M${x + 16} ${y}v-11h16v11z"/>`);
 put('silver-ridge', 5, (x, y) => `<path d="M${x - 18} ${y}v-14a18 16 0 0136 0v14z" fill="${INK}"/><path d="M${x - 22} ${y}v-15h5v15zM${x + 17} ${y}v-15h5v15zM${x - 24} ${y - 15}h48v-5h-48z"/>`);
-put('whisperwood', 3, (x, y) => `<path d="M${x - 2} ${y}v-34h4v34z"/><path d="M${x - 18} ${y - 31}h30l6 6-6 6h-30z"/><path d="M${x + 14} ${y - 17}h-24l-5 5 5 5h24z"/>`);
+put('whisperwood', 3, (x, y) => `<path d="M${x - 2} ${y}v-34h4v34z"/><path d="M${x - 18} ${y - 31}h30l6 6-6 6h-30z"/><path d="M${x + 14} ${y - 17}h-24l-5 5 5 5h24z"/>` + house(x + 32, y, 1.2));
 put('whisperwood', 4, (x, y) => house(x - 12, y, 1.4) + `<circle cx="${x + 16}" cy="${y - 9}" r="12"/><path d="M${x + 16} ${y - 21}v24M${x + 4} ${y - 9}h24M${x + 8} ${y - 17}l16 16M${x + 24} ${y - 17}l-16 16"/>`);
-put('whisperwood', 5, (x, y) => `<path d="M${x - 24} ${y}v-24h48v24z"/><path d="M${x - 29} ${y - 24}l29-16 29 16z" fill="${RED}" fill-opacity=".55"/><path d="M${x - 15} ${y}v-18M${x - 5} ${y}v-18M${x + 5} ${y}v-18M${x + 15} ${y}v-18"/><path d="M${x - 28} ${y - 4}l56-14M${x - 28} ${y - 18}l56 14" stroke-width="2.6"/>`);
+put('whisperwood', 5, (x, y) => `<path d="M${x - 20} ${y}v-22h40v22z"/><path d="M${x - 24} ${y - 22}l24-24 24 24z" fill="${RED}" fill-opacity=".55"/><path d="M${x - 26} ${y}v-34h10v34zM${x + 16} ${y}v-34h10v34z"/><path d="M${x - 28} ${y - 34}l7-14 7 14zM${x + 14} ${y - 34}l7-14 7 14z" fill="${RED}" fill-opacity=".75"/><path d="M${x - 7} ${y}v-9a7 7 0 0114 0v9z" fill="${INK}"/><path d="M${x - 16} ${y - 3}l32-14M${x - 16} ${y - 17}l32 14" fill="none" stroke-width="2.4" stroke-dasharray="4 3"/>`);
 put('old-riverbed', 5, (x, y) => `<path d="M${x - 40} ${y - 2}v-13q13-9 24-6l3 7-6 3v9h-6v-6q-4-5-8 0v6zM${x + 40} ${y - 2}v-13q-12-9-21-7l-4 8 6 3v9h6v-6q3-5 7 0v6z"/>`);
-put('windcut', 3, (x, y) => `<path d="M${x - 2} ${y}v-36h4v36z"/><path d="M${x} ${y - 36}l22 4-22 8z" fill="${RED}" fill-opacity=".7"/>` + house(x - 16, y));
+put('windcut', 3, (x, y) => house(x - 15, y) + keep(x + 6, y));
 put('windcut', 4, (x, y) => `<path d="M${x - 8} ${y}l3-26h10l3 26z"/>` + [20, 110, 200, 290].map((a) => `<path d="M${x} ${y - 26}l5-20-9 1z" transform="rotate(${a} ${x} ${y - 26})"/>`).join(''));
 put('windcut', 5, (x, y) => line(`M${x - 24} ${y - 18}q10-12 20 0t20 0M${x - 18} ${y - 6}q10-12 20 0t18 0`, 2) + `<path d="M${x + 4} ${y - 44}l-9 17h8l-6 15 16-20h-8l7-12z" fill="${RED}"/>`);
-put('old-riverbed', 3, (x, y) => house(x - 11, y, 1.2) + house(x + 14, y + 4));
-put('old-riverbed', 4, (x, y) => `<path d="M${x - 6} ${y}l2-30h8l2 30z"/><path d="M${x - 14} ${y - 22}h28v-7h-28z" fill="${RED}" fill-opacity=".6"/>`);
+put('old-riverbed', 3, (x, y) => house(x - 17, y, 1.1) + keep(x + 6, y));
+put('old-riverbed', 4, (x, y) => `<path d="M${x - 24} ${y - 8}h24v4h-24z"/><path d="M${x - 21} ${y - 4}v6M${x - 12} ${y - 4}v6M${x - 3} ${y - 4}v6" fill="none"/><path d="M${x - 21} ${y - 8}v-12h3v12z"/><path d="M${x + 1} ${y - 4}h26l-6 9h-15z"/><path d="M${x + 13} ${y - 4}v-26M${x - 18} ${y - 17}q10 10 20 12" fill="none"/><path d="M${x + 13} ${y - 29}l11 19h-11z" fill="${RED}" fill-opacity=".7"/>`);
 put('three-lamps', 3, (x, y) => house(x - 26, y, 1.1) + house(x - 4, y - 5, 1.1) + house(x + 18, y, 1.1) + `<path d="M${x - 8} ${y + 4}h7v30h-7zM${x + 16} ${y + 4}h7v24h-7z"/>`);
 for (const v of K.villages) {
   const [x, y] = at(v);
@@ -234,23 +237,23 @@ for (const v of K.villages) {
 }
 bld(at(K.practice)[1], ((x: number, y: number) => `<path d="M${x - 24} ${y}v-12h48v12M${x - 12} ${y}v-12M${x} ${y}v-12M${x + 12} ${y}v-12"/><path d="M${x} ${y - 12}v-20l16 6-16 6" fill="${RED}"/>`)(...at(K.practice)));
 
-// ── 海上：船、海獸、浪、霧 ───────────────────
+// ── 海上：船、海獸、浪、風 ───────────────────
 const ship = (x: number, y: number, k: number) =>
   `<g transform="translate(${x} ${y}) scale(${k})" fill="${PAPER}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"><path d="M-32 0q32 14 64-3l-8 19h-46z"/><path d="M-12-2v-44M12-3v-52" /><path d="M-26-10q12-14 0-31h28q10 16 0 31zM1-12q11-17 0-37h26q10 18 0 37z"/><path d="M12-55l14 4-14 5z" fill="${RED}"/><path d="M-40 20q10-7 20 0t20 0 20 0 20 0" fill="none"/></g>`;
 const serpent = `<g transform="translate(905 1455)" fill="${PAPER}" stroke="${INK}" stroke-width="2"><path d="M-70 8q0-44 26-44t22 44h-13q2-28-9-28t-12 28zM-14 8q2-32 24-32t22 32h-12q0-18-10-18t-12 18zM42 8q4-22 22-24l22-14q-4 13 6 18-10 2-14 8-16 0-20 12z"/><circle cx="79" cy="-14" r="1.6" fill="${INK}"/><path d="M-90 14q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0" fill="none"/></g>`;
 const wreck = `<g transform="translate(490 1385)" fill="${PAPER}" stroke="${INK}" stroke-width="1.8"><path d="M-30-4l8-14 34 10 12-6-8 18z"/><path d="M-6-14l-14-32M6-10l10-24" /><path d="M-19-44l14 8-6 10z" fill="${RED}" fill-opacity=".6"/><path d="M-46 8l8-10 9 10zM30 8l7-13 10 13zM-8 12l6-8 8 8z"/></g>`;
-const lightship = `<g transform="translate(610 1262)" fill="${PAPER}" stroke="${INK}" stroke-width="1.8"><circle cx="0" cy="-34" r="13" fill="#d9912b" fill-opacity=".35" stroke="none"/><path d="M-24-6h48l-8 13h-32z"/><path d="M-4-6v-22h8v22z"/><path d="M-5-28h10v-9h-10z" fill="${RED}"/><path d="M-34 10q8-6 17 0t17 0 17 0 17 0" fill="none"/></g>`;
+const lightship = `<g transform="translate(610 1262)" fill="${PAPER}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"><circle cx="-15" cy="-23" r="12" fill="#d9912b" fill-opacity=".35" stroke="none"/><path d="M-30-10h9l3 4h28l4-7h10l-8 20h-38z"/><path d="M0-6v-40M-2-40h20M15-13v-27" fill="none"/><path d="M4-24q1-12 5-12t5 12l2 3h-14z" fill="#d9912b" fill-opacity=".7"/><path d="M0-46l-13 4 13 4z" fill="${RED}"/><path d="M-18-6v-12h6v12z"/><path d="M-19-18h8v-9h-8z" fill="${RED}"/><path d="M-34 10q8-6 17 0t17 0 17 0 17 0" fill="none"/></g>`;
 let waves = '';
 for (let i = 0; i < 260; i++) {
   const p: P = [r(50, W - 50), r(60, H - 60)];
   if (inside(p, land) || nearLine(p, land, 52) || isles.some((q) => nearLine(p, q, 44))) continue;
   waves += line(`M${f(p[0] - 11)} ${f(p[1])}q5.500-5 11 0t11 0`, 1, 'opacity=".4"');
 }
-/** 版畫式捲雲，只作海面裝飾 */
-const curl = (x: number, y: number, k: number, flip = 1) =>
-  `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k * flip)} ${f(k)})"><path d="M-62 20q-26-4-20-24 6-17 25-11 1-24 28-24 20 0 25 17 13-13 29-3 12 9 6 23 20-3 24 11 1 14-16 15z" fill="#efe4c6" stroke="${INK}" stroke-width="1.7"/><path d="M-60 8q-8-14 6-16 10 1 8 10-4 6-9 2M-14 2q-13-12 1-22 15-4 18 9-1 11-11 9-4-5 1-8M32 9q-8-11 4-16 11 0 9 10-5 6-9 2" fill="none" stroke="${INK}" stroke-width="1.3"/></g>`;
+/** 海圖邊角的風：蓬雲吹出幾道風線（不用捲雲紋） */
+const gust = (x: number, y: number, k: number, flip = 1) =>
+  `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k * flip)} ${f(k)})"><path d="M-58 18q-14 0-13-13 2-11 15-10 1-17 18-18 13 0 18 11 12-8 21 1 6 7 3 15 13-1 13 8-1 7-9 6z" fill="#efe4c6" stroke="${INK}" stroke-width="1.7"/><path d="M-50 12h40M-42 7h26M-30 2h12" fill="none" stroke="${INK}" stroke-width="1.1" opacity=".7"/><path d="M24-8q14-7 28-2t26-3M28 2q18-5 32 0t30-2M24 12q12-4 24 0t22-1" fill="none" stroke="${INK}" stroke-width="1.3" opacity=".75"/></g>`;
 let clouds = '';
-for (const [x, y, k, fl] of [[128, 330, 0.9, 1], [205, 262, 0.7, -1], [1050, 262, 0.95, -1], [968, 215, 0.7, 1], [135, 1395, 0.85, 1], [1072, 1378, 0.7, -1]] as const) clouds += curl(x, y, k, fl);
+for (const [x, y, k, fl] of [[136, 290, 0.9, 1], [205, 262, 0.7, -1], [1050, 262, 0.95, -1], [968, 215, 0.7, 1], [135, 1395, 0.85, 1], [1072, 1378, 0.7, -1]] as const) clouds += gust(x, y, k, fl);
 
 // ── 文字 ─────────────────────────────────
 const CN = "'LXGW WenKai TC',serif";
@@ -265,7 +268,7 @@ const big = (d: string, t: string, id: string, size = 50, sp = 18) =>
 text += big('M300 412Q560 330 830 412', '銀脊山脈', 'n1', 54, 46) + big('M95 640Q200 585 330 618', '低語林', 'n2', 50, 20)
   + big('M842 530Q950 507 1080 534', '風切高原', 'n3', 42, 10) + big('M825 1165Q950 1188 1085 1150', '舊河原', 'n4', 46, 22) + big('M690 1300Q800 1338 915 1306', '三燈灣', 'n5', 48, 18);
 const it = (x: number, y: number, t: string, rot: number, sp = 8) => label(x, y, t, 24, { c: '#5b4a33', sp, rot });
-text += it(398, 622, '墨水河', -66, 2) + it(822, 762, '灰河', 74) + it(926, 928, '故道', 42, 2) + it(300, 1052, '琉璃湖', 0, 2) + it(250, 1540, '長風海', -6, 30) + it(1050, 760, '東海', 78, 14);
+text += it(398, 622, '墨水河', -66, 2) + it(822, 762, '灰河', 74) + it(926, 928, '故道', 42, 2) + it(300, 1052, '鏡湖', 0, 2) + it(250, 1540, '長風海', -6, 30) + it(1050, 760, '東海', 78, 14);
 
 // ── 經緯線 ─────────────────────────────────
 // 1 單位 = 0.25 公里。本初子午線通過長明塔；長明城位於北緯 42 度。
@@ -288,7 +291,7 @@ let frame = `<g fill="none" stroke="${INK}"><rect x="18" y="18" width="${W - 36}
 for (let i = 0; i < 28; i++) { const w = (W - 80) / 28; if (i % 2) frame += `<path d="M${f(40 + i * w)} 24h${f(w)}v12h${f(-w)}zM${f(40 + i * w)} ${H - 36}h${f(w)}v12h${f(-w)}z" fill="${INK}"/>`; }
 for (let i = 0; i < 40; i++) { const h = (H - 80) / 40; if (i % 2) frame += `<path d="M24 ${f(40 + i * h)}h12v${f(h)}h-12zM${W - 36} ${f(40 + i * h)}h12v${f(h)}h-12z" fill="${INK}"/>`; }
 const title = `<g transform="translate(330 122)" stroke="${INK}" stroke-linejoin="round"><path d="M-232-34l-34 12 18 26-18 26 34 12zM232-34l34 12-18 26 18 26-34 12z" fill="#d8c394" stroke-width="2"/><path d="M-236-52q236 16 472 0v96q-236 16-472 0z" fill="#efe1ba" stroke-width="2.6"/><path d="M-224-40q224 14 448 0v72q-224 14-448 0z" fill="none" stroke-width="1.1"/></g>`
-  + `<text x="336" y="134" font-size="54" font-weight="700" letter-spacing="12" text-anchor="middle" fill="${INK}">${K.title}</text><text x="334" y="160" font-size="19" letter-spacing="5" text-anchor="middle" fill="${INK}">長明曆四百二十八年　校訂</text>`;
+  + `<text x="336" y="130" font-size="52" font-weight="700" letter-spacing="12" text-anchor="middle" fill="${INK}">${K.title}</text><text x="334" y="151" font-size="16" letter-spacing="4" text-anchor="middle" fill="${INK}">長明曆四百二十八年　王室繪圖師重繪</text>`;
 let compass = '<g transform="translate(1040 1545)">';
 for (let i = 0; i < 16; i++) compass += line('M0-14V-84', 0.7, `transform="rotate(${i * 22.5})" opacity=".6"`);
 for (let i = 0; i < 8; i++) { const L = i % 2 ? 44 : 72; compass += `<g transform="rotate(${i * 45})" stroke="${INK}" stroke-width="1.4"><path d="M0-${L}L9-10H0z" fill="${INK}"/><path d="M0-${L}L-9-10H0z" fill="${PAPER}"/></g>`; }

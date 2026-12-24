@@ -8,7 +8,7 @@ import { content, itemById, nameOf } from './content.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { dataUri, FIGURES } from './world/figures.ts';
 
-const NO: Partial<Record<Refusal, string>> = { poor: '金幣還不夠。答題、測繪和找夥伴練習都能賺到金幣。', owned: '這件正在使用，先脫下或收起來才能賣。' };
+const NO: Partial<Record<Refusal, string>> = { poor: '金幣還不夠。喚名、測繪和找夥伴練習都能賺到金幣。', owned: '這件正在使用，先脫下或收起來才能賣。' };
 
 export function Shop({ shop, save, act, onClose }: { shop: ShopData; save: SaveData; act: (a: GameAction) => Result; onClose: () => void }) {
   const [tab, setTab] = useState<'buy' | 'sell'>('buy');
