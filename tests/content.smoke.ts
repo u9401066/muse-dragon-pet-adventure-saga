@@ -45,3 +45,27 @@ describe('edge：適用年級 2–7', () => {
     expect([1, 2, 7, 8].map((g) => gradeSchema.safeParse(g).success)).toEqual([false, true, true, false]);
   });
 });
+
+describe('smoke：題庫整體', () => {
+  const files = readdirSync('data/questions').map((f) =>
+    questionFileSchema.parse(JSON.parse(readFileSync(`data/questions/${f}`, 'utf-8'))),
+  );
+
+  test('題目 id 跨檔不重複', () => {
+    const ids = files.flatMap((f) => f.questions.map((q) => q.id));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  test('unitId 存在於課綱，且年級相符', () => {
+    const curriculum = JSON.parse(readFileSync('data/curriculum.json', 'utf-8')) as {
+      subjects: { id: string; units: { id: string; grades: number[] }[] }[];
+    };
+    const bad = files.flatMap((f) => {
+      const units = curriculum.subjects.find((s) => s.id === f.subject)?.units ?? [];
+      return f.questions
+        .filter((q) => !units.some((u) => u.id === q.unitId && u.grades.includes(f.grade)))
+        .map((q) => `${q.id} → ${q.unitId}`);
+    });
+    expect(bad).toEqual([]);
+  });
+});

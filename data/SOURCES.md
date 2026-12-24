@@ -94,7 +94,7 @@
 | 名稱 | 連結 | 內容 | 授權（查證結果） | 用途 |
 |---|---|---|---|---|
 | 縣市學生學習能力檢測（國立臺中教育大學） | https://saaassessment.ntcu.edu.tw/ExamReleases | 106、108–115 年題本，三、五年級共 49 份（國 18、數 18、英 9、自 4）；抽查 3 份為每份 25–30 題，PDF 題本＋xlsx 答案，免登入 | 頁面**未標示授權**，僅有 © 臺中教育大學。著作權法第 9 條第 1 項第 5 款排除「依法令舉行之各類考試試題」，但本檢測是否適用須向主辦單位確認 | 現在：難度與題型基準，不收錄原題。確認後：可考慮收錄 |
-| congcong-school（台灣版） | https://github.com/ismylofe/congcong-school | 三上數學（康軒單元 1–9）、三上國語（翰林，製作中），JSON，四級難度 | **MIT**；README 自述題目全部原創 | 三年級候選題庫，題目內容尚未檢視；逐題校對後才可 published |
+| congcong-school（台灣版） | https://github.com/ismylofe/congcong-school | 台灣版只有三上數學 9 單元 124 題（JSON，四級難度）；三上國語尚未有內容 | **MIT**；README 自述題目全部原創 | **已匯入** `data/questions/math-grade3-congcong.json`：逐題讀過並以程式驗算；難度 4 併入 3；授權全文在 `data/licenses/`。**同 repo 其餘數百檔簡體題庫不可用**：對應大陸教科書，部分依課本 OCR 出題，MIT 不涵蓋教材權利，課綱也不同 |
 | classroom-hub | https://github.com/chrisyeh891216-ui/classroom-hub | 1–6 年級國英數社自 2,617 題，JSON，附 108 課綱代碼 | **未標示**；PR 自述原創，由 AI 協作產生 | 規模與格式最合適，但須先請作者授權 |
 | learning-island-grade3 | https://github.com/SinLiongToo/learning-island-grade3 | 三至九年級，README 自述三年級逾千題 | **未標示** | 須先請作者授權 |
 | KentQuiz_game | https://github.com/kentxchang-goedutw/KentQuiz_game | 內建 180 題範例與匯入格式 | **未標示** | 僅參考結構 |

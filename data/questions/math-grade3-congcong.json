@@ -1,0 +1,2734 @@
+{
+  "subject": "math",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "math-g3-cc1-001",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "10 個 100 是多少？",
+      "choices": [
+        "110",
+        "1000",
+        "10000",
+        "100"
+      ],
+      "answer": 1,
+      "explanation": "10 個 100 合起來是 1000。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit1 #1（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc1-002",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "3456 的千位數字是多少？",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 0,
+      "explanation": "3456 由左到右是千位、百位、十位、個位，所以千位是 3。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit1 #2（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc1-003",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "9999 再多 1 是多少？",
+      "choices": [
+        "9998",
+        "10000",
+        "1000",
+        "9990"
+      ],
+      "answer": 1,
+      "explanation": "9999 再多 1 就進位到萬位，是 10000（一萬）。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit1 #3（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc1-004",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "5 個 1000、2 個 100、4 個 10、7 個 1，合起來是多少？",
+      "choices": [
+        "5247",
+        "5427",
+        "2547",
+        "5274"
+      ],
+      "answer": 0,
+      "explanation": "5000 + 200 + 40 + 7 = 5247。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit1 #4（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc1-005",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "下列哪一個數最大？",
+      "choices": [
+        "4075",
+        "4705",
+        "4057",
+        "4570"
+      ],
+      "answer": 1,
+      "explanation": "千位都是 4，再比百位：7 最大，所以 4705 最大。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit1 #5（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc1-006",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "小美有 1 張 500 元、3 張 100 元、2 個 10 元，一共有多少元？",
+      "choices": [
+        "820",
+        "640",
+        "1020",
+        "610"
+      ],
+      "answer": 0,
+      "explanation": "500 + 300 + 20 = 820（元）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit1 #6（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc1-007",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "用 3、0、7、5 各一次，排成最大的四位數，是多少？",
+      "choices": [
+        "7530",
+        "7503",
+        "7350",
+        "5730"
+      ],
+      "answer": 0,
+      "explanation": "數字由大到小排：7、5、3、0，就是最大的四位數 7530。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit1 #7（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc1-008",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "在數線上，從 2000 開始，每次往右走 500，連續走 3 次，會走到哪個數？",
+      "choices": [
+        "3500",
+        "3000",
+        "4000",
+        "2500"
+      ],
+      "answer": 0,
+      "explanation": "走 3 次，共走 500 × 3 = 1500，2000 + 1500 = 3500。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit1 #8（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc1-009",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "要付 3600 元，只能用 1000 元和 100 元的錢幣，怎麼付用到的錢幣張數最少？",
+      "choices": [
+        "3 張 1000 元、6 張 100 元",
+        "2 張 1000 元、16 張 100 元",
+        "36 張 100 元",
+        "1 張 1000 元、26 張 100 元"
+      ],
+      "answer": 0,
+      "explanation": "盡量用大面額：3 張 1000 元是 3000 元，再用 6 張 100 元，共 9 張，最少。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit1 #9（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc1-010",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "一個四位數，千位是 6，百位比千位少 2，十位是 0，個位比百位多 3，這個數是多少？",
+      "choices": [
+        "6407",
+        "6437",
+        "6047",
+        "6470"
+      ],
+      "answer": 0,
+      "explanation": "百位是 6 − 2 = 4，十位是 0，個位是 4 + 3 = 7，所以是 6407。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit1 #10（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc1-011",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "下列哪一個數在數線上介於 6480 和 6520 之間？",
+      "choices": [
+        "6510",
+        "6470",
+        "6530",
+        "6479"
+      ],
+      "answer": 0,
+      "explanation": "6480 < 6510 < 6520，只有 6510 在兩個數中間。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit1 #11（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc1-012",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "小明存了 123 個 10 元硬幣。把它們換成 100 元和 10 元的錢幣，100 元要盡量多換，可以換成幾個 100 元和幾個 10 元？",
+      "choices": [
+        "12 個 100 元、3 個 10 元",
+        "1 個 100 元、23 個 10 元",
+        "123 個 100 元",
+        "12 個 100 元、30 個 10 元"
+      ],
+      "answer": 0,
+      "explanation": "123 個 10 元是 1230 元；10 個 10 元換 1 個 100 元，所以換成 12 個 100 元，剩 3 個 10 元。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit1 #12（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-001",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "352 + 416 = ？",
+      "choices": [
+        "758",
+        "768",
+        "668",
+        "778"
+      ],
+      "answer": 1,
+      "explanation": "352 + 416 = 768。個位 2 + 6 = 8，十位 5 + 1 = 6，百位 3 + 4 = 7。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #1（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-002",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "2468 + 1357 = ？",
+      "choices": [
+        "3715",
+        "3725",
+        "3825",
+        "3925"
+      ],
+      "answer": 2,
+      "explanation": "2468 + 1357 = 3825。個位 8 + 7 = 15 進 1，十位 6 + 5 + 1 = 12 進 1，百位 4 + 3 + 1 = 8，千位 2 + 1 = 3。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #2（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-003",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "圖書室原本有 1586 本故事書，今天又買進 749 本，現在一共有幾本？",
+      "choices": [
+        "2335",
+        "1235",
+        "2235",
+        "2325"
+      ],
+      "answer": 0,
+      "explanation": "1586 + 749 = 2335（本）。個位、十位、百位都要進位。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #3（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-004",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "3□75 + 1846 = 5521，□ 裡應該填多少？",
+      "choices": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "5521 − 1846 = 3675，所以 3□75 = 3675，□ = 6。驗算：3675 + 1846 = 5521。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #4（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-005",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "786 − 352 = ？",
+      "choices": [
+        "444",
+        "424",
+        "534",
+        "434"
+      ],
+      "answer": 3,
+      "explanation": "786 − 352 = 434。個位 6 − 2 = 4，十位 8 − 5 = 3，百位 7 − 3 = 4。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #5（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-006",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "632 − 278 = ？",
+      "choices": [
+        "446",
+        "354",
+        "364",
+        "454"
+      ],
+      "answer": 1,
+      "explanation": "632 − 278 = 354。個位 2 不夠減 8，向十位借 1 變 12 − 8 = 4；十位剩 2 不夠減 7，向百位借 1 變 12 − 7 = 5；百位剩 5 − 2 = 3。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #6（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-007",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "605 − 238 = ？",
+      "choices": [
+        "433",
+        "377",
+        "367",
+        "467"
+      ],
+      "answer": 2,
+      "explanation": "605 − 238 = 367。十位是 0，要先向百位借 1，十位變 10，再借 1 給個位：15 − 8 = 7，9 − 3 = 6，5 − 2 = 3。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #7（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-008",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "小明有 500 元，買了一本 168 元的書和一枝 85 元的筆，還剩下多少元？",
+      "choices": [
+        "247",
+        "257",
+        "347",
+        "253"
+      ],
+      "answer": 0,
+      "explanation": "500 − 168 = 332，332 − 85 = 247（元）。也可以先算 168 + 85 = 253，500 − 253 = 247。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #8（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-009",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "5876 − 2431 = ？",
+      "choices": [
+        "3455",
+        "3445",
+        "3345",
+        "3435"
+      ],
+      "answer": 1,
+      "explanation": "5876 − 2431 = 3445。個位 6 − 1 = 5，十位 7 − 3 = 4，百位 8 − 4 = 4，千位 5 − 2 = 3。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #9（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-010",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "6342 − 2758 = ？",
+      "choices": [
+        "4416",
+        "3684",
+        "3594",
+        "3584"
+      ],
+      "answer": 3,
+      "explanation": "6342 − 2758 = 3584。個位 12 − 8 = 4，十位 13 − 5 = 8，百位 12 − 7 = 5，千位 5 − 2 = 3，連續退位三次。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #10（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-011",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "7003 − 2468 = ？",
+      "choices": [
+        "4535",
+        "5465",
+        "4635",
+        "4545"
+      ],
+      "answer": 0,
+      "explanation": "7003 − 2468 = 4535。百位、十位都是 0，要從千位一路借下來：7003 可看成 6 個千、9 個百、9 個十、13 個一，13 − 8 = 5，9 − 6 = 3，9 − 4 = 5，6 − 2 = 4。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #11（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-012",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "一個數減去 1879 等於 3264，這個數是多少？",
+      "choices": [
+        "1385",
+        "5133",
+        "5143",
+        "5043"
+      ],
+      "answer": 2,
+      "explanation": "被減數 = 差 + 減數，3264 + 1879 = 5143。驗算：5143 − 1879 = 3264。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #12（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-013",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "3896 最接近哪一個整千？",
+      "choices": [
+        "3000",
+        "3900",
+        "4000",
+        "5000"
+      ],
+      "answer": 2,
+      "explanation": "3896 在 3000 和 4000 之間，4000 − 3896 = 104，3896 − 3000 = 896，比較接近 4000。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #13（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-014",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "把 412 和 389 都估成最接近的整百，412 + 389 大約是多少？",
+      "choices": [
+        "700",
+        "800",
+        "900",
+        "1000"
+      ],
+      "answer": 1,
+      "explanation": "412 ≈ 400，389 ≈ 400，400 + 400 = 800。（精確答案 412 + 389 = 801，很接近。）",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #14（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-015",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "把 6120 和 2890 都估成最接近的整千，6120 − 2890 大約是多少？",
+      "choices": [
+        "3000",
+        "4000",
+        "2000",
+        "9000"
+      ],
+      "answer": 0,
+      "explanation": "6120 ≈ 6000，2890 ≈ 3000，6000 − 3000 = 3000。（精確答案 6120 − 2890 = 3230。）",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #15（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc2-016",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "媽媽帶了 3000 元，想買 1290 元的外套和 1840 元的鞋子。用估到整百的方法判斷，錢夠不夠？",
+      "choices": [
+        "夠，大約需要 2900 元",
+        "夠，大約需要 3000 元",
+        "不夠，大約需要 3100 元",
+        "不夠，大約需要 4000 元"
+      ],
+      "answer": 2,
+      "explanation": "1290 ≈ 1300，1840 ≈ 1800，1300 + 1800 = 3100，比 3000 多，所以不夠。（精確：1290 + 1840 = 3130，3000 − 3130 不夠減。）",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit2 #16（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc3-001",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "1 公分等於幾毫米？",
+      "choices": [
+        "1",
+        "10",
+        "100",
+        "1000"
+      ],
+      "answer": 1,
+      "explanation": "尺上 1 公分之間平分成 10 小格，每一小格是 1 毫米，所以 1 公分 = 10 毫米。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit3 #1（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc3-002",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "4 公分 7 毫米等於幾毫米？",
+      "choices": [
+        "407",
+        "74",
+        "47",
+        "470"
+      ],
+      "answer": 2,
+      "explanation": "4 公分 = 40 毫米，40 + 7 = 47（毫米）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit3 #2（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc3-003",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "一條緞帶的左端對齊尺上的 2 公分，右端對齊 9 公分 4 毫米，緞帶長多少？",
+      "choices": [
+        "9 公分 4 毫米",
+        "7 公分 4 毫米",
+        "11 公分 4 毫米",
+        "7 公分 2 毫米"
+      ],
+      "answer": 1,
+      "explanation": "9 公分 4 毫米 = 94 毫米，2 公分 = 20 毫米，94 − 20 = 74（毫米）= 7 公分 4 毫米。沒有從 0 開始量，要用終點減起點。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit3 #3（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc3-004",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "小華量了四樣東西：橡皮擦 48 毫米、迴紋針 3 公分 2 毫米、硬幣 2 公分 6 毫米、螺絲 51 毫米。最長的和最短的相差幾毫米？",
+      "choices": [
+        "25",
+        "22",
+        "16",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "先都換成毫米：迴紋針 32 毫米、硬幣 26 毫米。最長是螺絲 51 毫米，最短是硬幣 26 毫米，51 − 26 = 25（毫米）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit3 #4（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc3-005",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "35 毫米 + 28 毫米 = ？",
+      "choices": [
+        "53 毫米",
+        "6 公分 3 毫米",
+        "5 公分 3 毫米",
+        "7 公分 3 毫米"
+      ],
+      "answer": 1,
+      "explanation": "35 + 28 = 63（毫米），63 毫米 = 6 公分 3 毫米。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit3 #5（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc3-006",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "6 公分 4 毫米 + 2 公分 5 毫米 = ？",
+      "choices": [
+        "8 公分 9 毫米",
+        "8 公分 1 毫米",
+        "9 公分 9 毫米",
+        "4 公分 1 毫米"
+      ],
+      "answer": 0,
+      "explanation": "公分加公分：6 + 2 = 8（公分）；毫米加毫米：4 + 5 = 9（毫米），合起來是 8 公分 9 毫米。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit3 #6（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc3-007",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "9 公分 2 毫米 − 3 公分 6 毫米 = ？",
+      "choices": [
+        "6 公分 4 毫米",
+        "6 公分 6 毫米",
+        "5 公分 6 毫米",
+        "5 公分 4 毫米"
+      ],
+      "answer": 2,
+      "explanation": "2 毫米不夠減 6 毫米，向公分借 1 公分 = 10 毫米：12 − 6 = 6（毫米），8 − 3 = 5（公分），答案是 5 公分 6 毫米。也可以換成毫米：92 − 36 = 56。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit3 #7（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc3-008",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "一根 15 公分長的吸管，先剪下 4 公分 7 毫米，再剪下 38 毫米，還剩下多長？",
+      "choices": [
+        "6 公分 5 毫米",
+        "10 公分 3 毫米",
+        "10 公分",
+        "7 公分 5 毫米"
+      ],
+      "answer": 0,
+      "explanation": "全部換成毫米：15 公分 = 150 毫米，4 公分 7 毫米 = 47 毫米。150 − 47 = 103，103 − 38 = 65（毫米）= 6 公分 5 毫米。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit3 #8（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-001",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "23 × 3 = ？",
+      "choices": [
+        "66",
+        "69",
+        "96",
+        "26"
+      ],
+      "answer": 1,
+      "explanation": "23 × 3 = 69。個位 3 × 3 = 9，十位 2 × 3 = 6（個十）。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #1（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-002",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "47 × 6 = ？",
+      "choices": [
+        "242",
+        "272",
+        "282",
+        "382"
+      ],
+      "answer": 2,
+      "explanation": "47 × 6 = 282。個位 7 × 6 = 42，寫 2 進 4；十位 4 × 6 = 24，24 + 4 = 28。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #2（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-003",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "一盒彩色筆有 24 枝，老師買了 8 盒，一共有幾枝？",
+      "choices": [
+        "192",
+        "162",
+        "172",
+        "32"
+      ],
+      "answer": 0,
+      "explanation": "24 × 8 = 192（枝）。4 × 8 = 32，寫 2 進 3；2 × 8 = 16，16 + 3 = 19。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #3（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-004",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "□6 × 7 = 532，□ 裡應該填多少？",
+      "choices": [
+        "6",
+        "8",
+        "7",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "6 × 7 = 42，寫 2 進 4；532 的前兩位是 53，53 − 4 = 49，□ × 7 = 49，所以 □ = 7。驗算：76 × 7 = 532。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #4（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-005",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "213 × 3 = ？",
+      "choices": [
+        "639",
+        "636",
+        "939",
+        "619"
+      ],
+      "answer": 0,
+      "explanation": "213 × 3 = 639。3 × 3 = 9，1 × 3 = 3，2 × 3 = 6。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #5（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-006",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "365 × 4 = ？",
+      "choices": [
+        "1240",
+        "1450",
+        "1560",
+        "1460"
+      ],
+      "answer": 3,
+      "explanation": "365 × 4 = 1460。5 × 4 = 20，寫 0 進 2；6 × 4 = 24，24 + 2 = 26，寫 6 進 2；3 × 4 = 12，12 + 2 = 14。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #6（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-007",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "406 × 7 = ？",
+      "choices": [
+        "2802",
+        "2842",
+        "2482",
+        "2942"
+      ],
+      "answer": 1,
+      "explanation": "406 × 7 = 2842。6 × 7 = 42，寫 2 進 4；十位 0 × 7 = 0，0 + 4 = 4；4 × 7 = 28。十位是 0 也要記得加上進位。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #7（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-008",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "學校買了 8 箱牛奶，每箱 305 元，付了 3000 元，應該找回多少元？",
+      "choices": [
+        "600",
+        "2440",
+        "560",
+        "660"
+      ],
+      "answer": 2,
+      "explanation": "305 × 8 = 2440（元），3000 − 2440 = 560（元）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #8（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-009",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "2 × 3 × 4 = ？",
+      "choices": [
+        "9",
+        "14",
+        "24",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "由左往右算：2 × 3 = 6，6 × 4 = 24。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #9（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-010",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "一盒有 6 個蛋糕，一箱裝 4 盒。3 箱一共有幾個蛋糕？",
+      "choices": [
+        "72",
+        "13",
+        "24",
+        "18"
+      ],
+      "answer": 0,
+      "explanation": "一箱有 6 × 4 = 24（個），3 箱有 24 × 3 = 72（個）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #10（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-011",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "書架每一層放 25 本書，一個書櫃有 3 層，圖書室有 4 個書櫃，全部放滿一共有幾本書？",
+      "choices": [
+        "75",
+        "100",
+        "300",
+        "250"
+      ],
+      "answer": 2,
+      "explanation": "一個書櫃放 25 × 3 = 75（本），4 個書櫃放 75 × 4 = 300（本）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #11（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-012",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "禮堂分成 6 區，每一區有 8 排，每一排有 15 張椅子。禮堂一共有幾張椅子？",
+      "choices": [
+        "120",
+        "29",
+        "630",
+        "720"
+      ],
+      "answer": 3,
+      "explanation": "一區有 15 × 8 = 120（張），6 區有 120 × 6 = 720（張）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #12（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-013",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "把 48 估成最接近的整十，48 × 3 大約是多少？",
+      "choices": [
+        "120",
+        "140",
+        "150",
+        "200"
+      ],
+      "answer": 2,
+      "explanation": "48 ≈ 50，50 × 3 = 150。（精確答案 48 × 3 = 144。）",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #13（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-014",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "把 312 估成最接近的整百，312 × 4 大約是多少？",
+      "choices": [
+        "1200",
+        "1600",
+        "800",
+        "1300"
+      ],
+      "answer": 0,
+      "explanation": "312 ≈ 300，300 × 4 = 1200。（精確答案 312 × 4 = 1248。）",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #14（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-015",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "一個書包 189 元，買 5 個。把價錢估成最接近的整百，大約要多少元？",
+      "choices": [
+        "500",
+        "1000",
+        "900",
+        "1500"
+      ],
+      "answer": 1,
+      "explanation": "189 ≈ 200，200 × 5 = 1000（元）。（精確答案 189 × 5 = 945。）",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #15（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc4-016",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "爸爸帶了 2500 元，想買 6 張 395 元的門票。把票價估成整百來判斷，錢夠不夠？",
+      "choices": [
+        "不夠，大約需要 2400 元",
+        "夠，大約需要 2400 元",
+        "不夠，大約需要 3000 元",
+        "夠，大約需要 1800 元"
+      ],
+      "answer": 1,
+      "explanation": "395 ≈ 400，400 × 6 = 2400（元），比 2500 少。395 比 400 還少，實際花費一定比 2400 少，所以夠。（精確：395 × 6 = 2370。）",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit4 #16（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-001",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "一個角是由什麼組成的？",
+      "choices": [
+        "兩個頂點和一條邊",
+        "一個頂點和兩條邊",
+        "三條邊",
+        "一個頂點和一條邊"
+      ],
+      "answer": 1,
+      "explanation": "從同一個點畫出兩條直直的邊，就形成一個角；這個點叫做頂點，所以角有一個頂點和兩條邊。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #1（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-002",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "一個三角形和一個長方形，一共有幾個角？",
+      "choices": [
+        "6",
+        "7",
+        "8",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "三角形有 3 個角，長方形有 4 個角，3 + 4 = 7（個）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #2（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-003",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "一張長方形紙，沿著直線剪掉一個角（剪刀剪過相鄰的兩條邊），剩下的紙有幾個角？",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "剪掉 1 個角，但剪口的兩端多出 2 個新角：4 − 1 + 2 = 5（個）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #3（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-004",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "一張正方形紙沿著對角的兩個頂點連線剪開，得到兩個三角形。這兩個三角形一共有幾個角？",
+      "choices": [
+        "4",
+        "8",
+        "5",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "每個三角形有 3 個角，兩個三角形有 3 × 2 = 6（個）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #4（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-005",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "比較兩個角的大小，要看什麼？",
+      "choices": [
+        "兩條邊的長短",
+        "兩條邊張開的程度",
+        "頂點的位置",
+        "角畫的顏色"
+      ],
+      "answer": 1,
+      "explanation": "角的大小是看兩條邊張開的程度，張得越開，角越大。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #5（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-006",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "時鐘在 3 點整和 2 點整時，哪一個時刻時針和分針所成的角比較大？",
+      "choices": [
+        "3 點整",
+        "2 點整",
+        "一樣大",
+        "無法比較"
+      ],
+      "answer": 0,
+      "explanation": "分針都指著 12；3 點整時針指著 3，2 點整時針指著 2。時針離 12 越遠，兩針張得越開，所以 3 點整的角比較大。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #6（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-007",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "把一個角的兩條邊都畫長一倍，這個角會怎麼樣？",
+      "choices": [
+        "變大",
+        "變小",
+        "大小不變",
+        "變成直角"
+      ],
+      "answer": 2,
+      "explanation": "角的大小只看兩邊張開的程度，和邊的長短無關。邊畫長了，張開的程度沒變，所以大小不變。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #7（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-008",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "1 點整、4 點整、2 點整時，時針和分針所成的角，由小到大排列是哪一個？",
+      "choices": [
+        "1 點、2 點、4 點",
+        "1 點、4 點、2 點",
+        "4 點、2 點、1 點",
+        "2 點、1 點、4 點"
+      ],
+      "answer": 0,
+      "explanation": "分針都指著 12，時針離 12 越遠，角越大。時針指著 1、2、4，離 12 由近到遠，所以由小到大是 1 點、2 點、4 點。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #8（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-009",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "3 點整時，時針和分針所成的角是什麼角？",
+      "choices": [
+        "銳角",
+        "直角",
+        "鈍角",
+        "不能形成角"
+      ],
+      "answer": 1,
+      "explanation": "3 點整時，分針指著 12、時針指著 3，兩針正好成一個直角，像三角板的直角一樣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #9（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-010",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "下列哪一個時刻，時針和分針所成的角是鈍角？",
+      "choices": [
+        "1 點整",
+        "2 點整",
+        "3 點整",
+        "5 點整"
+      ],
+      "answer": 3,
+      "explanation": "3 點整是直角。1 點整、2 點整兩針張開比直角小，是銳角；5 點整兩針張開比直角大，是鈍角。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #10（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-011",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "下列哪一個時刻，時針和分針所成的角是銳角？",
+      "choices": [
+        "9 點整",
+        "10 點整",
+        "8 點整",
+        "7 點整"
+      ],
+      "answer": 1,
+      "explanation": "9 點整兩針成直角。10 點整時針離 12 比 9 點近，張開比直角小，是銳角；8 點整、7 點整張開比直角大，是鈍角。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #11（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-012",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "時鐘從 12 點整開始走，在 1 點整、2 點整、3 點整……這些整點中，時針和分針第一次形成鈍角是在幾點整？",
+      "choices": [
+        "3 點整",
+        "4 點整",
+        "5 點整",
+        "6 點整"
+      ],
+      "answer": 1,
+      "explanation": "1 點、2 點是銳角，3 點整是直角，過了 3 點時針再往前走，角就比直角大。所以第一次是鈍角的整點是 4 點整。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #12（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-013",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "長方形有幾個直角？",
+      "choices": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "長方形的 4 個角都是直角，所以有 4 個直角。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #13（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-014",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "下列關於正方形的說法，哪一個正確？",
+      "choices": [
+        "4 條邊一樣長，4 個角都是直角",
+        "只有 2 條邊一樣長",
+        "有 2 個直角和 2 個鈍角",
+        "4 個角都是銳角"
+      ],
+      "answer": 0,
+      "explanation": "正方形的 4 條邊一樣長，4 個角都是直角。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #14（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-015",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "一個四邊形依序量出 4 條邊長是 6 公分、4 公分、6 公分、4 公分，用三角板檢查，4 個角都是直角。它是什麼形狀？",
+      "choices": [
+        "正方形",
+        "長方形",
+        "不是正方形也不是長方形",
+        "三角形"
+      ],
+      "answer": 1,
+      "explanation": "4 個角都是直角；相對的兩條邊一樣長（6 公分和 6 公分、4 公分和 4 公分），但 4 條邊不是都一樣長，所以是長方形，不是正方形。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #15（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc5-016",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "一個四邊形的 4 條邊都是 5 公分，但用三角板檢查，它的角都不是直角。它是正方形嗎？",
+      "choices": [
+        "是，因為 4 條邊一樣長",
+        "不是，因為正方形的 4 個角都要是直角",
+        "是，因為它有 4 個角",
+        "不是，因為正方形的邊要比 5 公分長"
+      ],
+      "answer": 1,
+      "explanation": "正方形要同時符合兩個條件：4 條邊一樣長，而且 4 個角都是直角。這個四邊形的角不是直角，所以不是正方形。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit5 #16（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "S-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc6-001",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "邊長 1 公分的正方形，面積是多少？",
+      "choices": [
+        "1 公分",
+        "1 平方公分",
+        "4 公分",
+        "4 平方公分"
+      ],
+      "answer": 1,
+      "explanation": "邊長 1 公分的正方形，面積就是 1 平方公分，這是面積的單位。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit6 #1（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc6-002",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "長 4 公分、寬 3 公分的長方形，用邊長 1 公分的方瓦鋪滿，需要幾片？",
+      "choices": [
+        "7",
+        "14",
+        "12",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "每一排可以放 4 片，共 3 排：4 × 3 = 12（片）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit6 #2（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc6-003",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "下列哪一個圖形的面積最大？",
+      "choices": [
+        "用 15 片 1 平方公分方瓦排成的圖形",
+        "邊長 4 公分的正方形",
+        "長 5 公分、寬 3 公分的長方形",
+        "長 7 公分、寬 2 公分的長方形"
+      ],
+      "answer": 1,
+      "explanation": "都換成幾平方公分來比：15 片方瓦是 15 平方公分；邊長 4 公分的正方形是 4 × 4 = 16 平方公分；長 5 寬 3 是 5 × 3 = 15 平方公分；長 7 寬 2 是 7 × 2 = 14 平方公分。最大的是邊長 4 公分的正方形。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit6 #3（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc6-004",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "一個長方形長 6 公分、寬 2 公分，一個正方形邊長 3 公分。哪一個面積比較大？大多少？",
+      "choices": [
+        "長方形比較大，大 3 平方公分",
+        "正方形比較大，大 3 平方公分",
+        "一樣大",
+        "長方形比較大，大 1 平方公分"
+      ],
+      "answer": 0,
+      "explanation": "長方形：6 × 2 = 12（平方公分）；正方形：3 × 3 = 9（平方公分）。12 − 9 = 3，長方形比較大，大 3 平方公分。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit6 #4（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc6-005",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "一個圖形可以切成一個 6 平方公分的長方形和一個 4 平方公分的正方形，這個圖形的面積是多少？",
+      "choices": [
+        "10 平方公分",
+        "2 平方公分",
+        "24 平方公分",
+        "10 公分"
+      ],
+      "answer": 0,
+      "explanation": "切開的兩塊合起來就是原來的圖形：6 + 4 = 10（平方公分）。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit6 #5（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc6-006",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "把一個面積 12 平方公分的長方形紙剪成兩塊，再拼成另一個形狀（不重疊、沒有空隙），新圖形的面積是多少？",
+      "choices": [
+        "6 平方公分",
+        "12 平方公分",
+        "24 平方公分",
+        "沒辦法知道"
+      ],
+      "answer": 1,
+      "explanation": "剪開再拼，紙沒有變多也沒有變少，所以面積不變，還是 12 平方公分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit6 #6（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc6-007",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "一個 L 形的圖形，是由一個長 5 公分、寬 2 公分的長方形，和一個長 3 公分、寬 2 公分的長方形拼成的（沒有重疊）。這個圖形的面積是多少？",
+      "choices": [
+        "10 平方公分",
+        "12 平方公分",
+        "16 平方公分",
+        "30 平方公分"
+      ],
+      "answer": 2,
+      "explanation": "5 × 2 = 10（平方公分），3 × 2 = 6（平方公分），10 + 6 = 16（平方公分）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit6 #7（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc6-008",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "一張長 6 公分、寬 4 公分的長方形紙，在一個角剪掉一個邊長 2 公分的正方形。剩下的紙面積是多少？",
+      "choices": [
+        "24 平方公分",
+        "20 平方公分",
+        "22 平方公分",
+        "16 平方公分"
+      ],
+      "answer": 1,
+      "explanation": "原來是 6 × 4 = 24（平方公分），剪掉 2 × 2 = 4（平方公分），24 − 4 = 20（平方公分）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit6 #8（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc6-009",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "下列哪一樣東西的面積，最接近 1 平方公分？",
+      "choices": [
+        "小指的指甲",
+        "一張郵票",
+        "數學課本的封面",
+        "教室的黑板"
+      ],
+      "answer": 0,
+      "explanation": "1 平方公分是邊長 1 公分的正方形，大約和小指的指甲一樣大；郵票、課本封面、黑板都比它大很多。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit6 #9（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc6-010",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "把一片葉子描在 1 平方公分的方格紙上：完整的方格有 8 格，不完整的方格有 7 格。葉子的面積比多少大、比多少小？",
+      "choices": [
+        "比 8 平方公分大，比 15 平方公分小",
+        "比 7 平方公分大，比 8 平方公分小",
+        "剛好是 15 平方公分",
+        "剛好是 8 平方公分"
+      ],
+      "answer": 0,
+      "explanation": "葉子至少蓋住 8 個完整方格，所以面積比 8 平方公分大；就算把 7 個不完整的方格都當成完整的，也只有 8 + 7 = 15（平方公分），葉子沒有蓋滿這些格子，所以比 15 平方公分小。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit6 #10（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc6-011",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "小明把一片楓葉描在 1 平方公分的方格紙上：完整的方格有 14 格，不完整的方格有 11 格。下列哪一個最可能是這片楓葉的面積？",
+      "choices": [
+        "12 平方公分",
+        "14 平方公分",
+        "20 平方公分",
+        "27 平方公分"
+      ],
+      "answer": 2,
+      "explanation": "完整的有 14 格，面積比 14 平方公分大；14 + 11 = 25，面積比 25 平方公分小。楓葉面積在 14 和 25 平方公分之間，選項中只有 20 平方公分在這個範圍裡。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit6 #11（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc6-012",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "甲、乙兩片葉子描在 1 平方公分的方格紙上。甲：完整的方格 10 格、不完整的方格 4 格；乙：完整的方格 15 格、不完整的方格 6 格。哪一片葉子的面積比較大？",
+      "choices": [
+        "乙比較大，因為乙的面積比 15 平方公分大，甲的面積比 14 平方公分小",
+        "甲比較大，因為甲的不完整方格比較少",
+        "一樣大",
+        "沒辦法判斷，因為不完整的方格不知道有多大"
+      ],
+      "answer": 0,
+      "explanation": "甲：比 10 平方公分大，比 10 + 4 = 14（平方公分）小。乙：比 15 平方公分大，比 15 + 6 = 21（平方公分）小。甲最大也不到 14 平方公分，乙最小也超過 15 平方公分，所以乙一定比較大。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit6 #12（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-001",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "12 ÷ 3 = ？",
+      "choices": [
+        "3",
+        "4",
+        "9",
+        "15"
+      ],
+      "answer": 1,
+      "explanation": "3 × 4 = 12，所以 12 ÷ 3 = 4。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #1（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-002",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "20 顆糖平分給 5 個小朋友，每人分到幾顆？",
+      "choices": [
+        "4",
+        "5",
+        "15",
+        "25"
+      ],
+      "answer": 0,
+      "explanation": "20 ÷ 5 = 4（顆）。驗算：5 × 4 = 20。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #2（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-003",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "有 36 枝鉛筆，每 4 枝綁成一束，可以綁成幾束？",
+      "choices": [
+        "8",
+        "32",
+        "9",
+        "40"
+      ],
+      "answer": 2,
+      "explanation": "36 ÷ 4 = 9（束）。驗算：4 × 9 = 36。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #3（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-004",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "老師有 45 張貼紙，平分給 5 組。第一組把分到的貼紙送給隔壁班 3 張，第一組還剩幾張？",
+      "choices": [
+        "9",
+        "6",
+        "12",
+        "37"
+      ],
+      "answer": 1,
+      "explanation": "先算每組分到 45 ÷ 5 = 9（張），再減去送出的 3 張：9 − 3 = 6（張）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #4（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-005",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "有 13 顆糖，每人分 4 顆，可以分給幾人？剩下幾顆？",
+      "choices": [
+        "3 人，剩下 1 顆",
+        "4 人，剩下 1 顆",
+        "3 人，剩下 4 顆",
+        "2 人，剩下 5 顆"
+      ],
+      "answer": 0,
+      "explanation": "13 ÷ 4 = 3 … 1，可以分給 3 人，剩下 1 顆。驗算：4 × 3 + 1 = 13。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #5（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-006",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "17 ÷ 5 的商和餘數是多少？",
+      "choices": [
+        "商 2，餘數 7",
+        "商 3，餘數 2",
+        "商 4，餘數 3",
+        "商 3，餘數 3"
+      ],
+      "answer": 1,
+      "explanation": "5 × 3 = 15，17 − 15 = 2，所以 17 ÷ 5 = 3 … 2。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #6（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-007",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "下列哪一個算式是錯的？",
+      "choices": [
+        "23 ÷ 4 = 5 … 3",
+        "19 ÷ 6 = 3 … 1",
+        "23 ÷ 4 = 4 … 7",
+        "15 ÷ 2 = 7 … 1"
+      ],
+      "answer": 2,
+      "explanation": "23 ÷ 4 = 4 … 7 的餘數 7 比除數 4 大，表示還可以再分一次，所以是錯的。正確是 23 ÷ 4 = 5 … 3。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #7（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-008",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "一個數除以 7，商是 4，餘數是 3，這個數是多少？",
+      "choices": [
+        "28",
+        "25",
+        "31",
+        "34"
+      ],
+      "answer": 2,
+      "explanation": "除數 × 商 + 餘數 = 被除數：7 × 4 + 3 = 31。驗算：31 ÷ 7 = 4 … 3。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #8（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-009",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "35 ÷ 5 = ？",
+      "choices": [
+        "6",
+        "7",
+        "8",
+        "30"
+      ],
+      "answer": 1,
+      "explanation": "想 5 × □ = 35，5 × 7 = 35，所以商是 7，餘數 0。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #9（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-010",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "用直式計算 47 ÷ 6，商和餘數是多少？",
+      "choices": [
+        "商 7，餘數 5",
+        "商 8，餘數 1",
+        "商 6，餘數 11",
+        "商 7，餘數 4"
+      ],
+      "answer": 0,
+      "explanation": "6 × 7 = 42，6 × 8 = 48 太大，所以商 7；47 − 42 = 5。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #10（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-011",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "用直式計算 58 ÷ 7，商和餘數是多少？",
+      "choices": [
+        "商 7，餘數 9",
+        "商 8，餘數 2",
+        "商 8，餘數 3",
+        "商 9，餘數 0"
+      ],
+      "answer": 1,
+      "explanation": "7 × 8 = 56，7 × 9 = 63 比 58 大，所以商 8；58 − 56 = 2。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #11（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-012",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "小明用直式算 62 ÷ 9，寫出商 5、餘數 17。下列哪一個說法正確？",
+      "choices": [
+        "算對了，因為 9 × 5 + 17 = 62",
+        "餘數比除數大，商要改成 6，餘數 8",
+        "商要改成 6，餘數 0",
+        "餘數比除數大，商要改成 4"
+      ],
+      "answer": 1,
+      "explanation": "9 × 5 + 17 雖然等於 62，但餘數 17 比除數 9 大，還可以再分。9 × 6 = 54，62 − 54 = 8，正確是商 6、餘數 8。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #12（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-013",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "一盒可以裝 6 顆蛋，有 27 顆蛋，可以裝滿幾盒？",
+      "choices": [
+        "4",
+        "5",
+        "3",
+        "21"
+      ],
+      "answer": 0,
+      "explanation": "27 ÷ 6 = 4 … 3，剩下的 3 顆裝不滿一盒，所以可以裝滿 4 盒。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #13（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-014",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "有 22 人要搭車，每輛車最多坐 5 人，至少需要幾輛車？",
+      "choices": [
+        "4",
+        "5",
+        "2",
+        "17"
+      ],
+      "answer": 1,
+      "explanation": "22 ÷ 5 = 4 … 2，4 輛車坐 20 人，還有 2 人要再坐 1 輛，4 + 1 = 5（輛）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #14（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-015",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "一條緞帶長 50 公分，每 8 公分剪一段做一個蝴蝶結，最多可以做幾個？",
+      "choices": [
+        "7",
+        "6",
+        "42",
+        "2"
+      ],
+      "answer": 1,
+      "explanation": "50 ÷ 8 = 6 … 2，剩下的 2 公分不夠做一個，所以最多做 6 個。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #15（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc7-016",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "全班 34 人去露營，每頂帳篷最多睡 4 人。至少要搭幾頂帳篷？如果前面的帳篷都睡滿，最後一頂睡幾人？",
+      "choices": [
+        "8 頂，最後一頂睡 2 人",
+        "9 頂，最後一頂睡 2 人",
+        "9 頂，最後一頂睡 4 人",
+        "8 頂，最後一頂睡 4 人"
+      ],
+      "answer": 1,
+      "explanation": "34 ÷ 4 = 8 … 2，8 頂睡滿 32 人，還有 2 人要再搭 1 頂：8 + 1 = 9（頂），最後一頂睡 2 人。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit7 #16（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc8-001",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "下列哪一樣東西的容量最適合用「毫升」來表示？",
+      "choices": [
+        "一瓶眼藥水",
+        "一個水桶",
+        "一個浴缸",
+        "一座游泳池"
+      ],
+      "answer": 0,
+      "explanation": "毫升是很小的容量單位。眼藥水只裝一點點，適合用毫升；水桶、浴缸、游泳池裝很多水，適合用公升。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit8 #1（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc8-002",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "一個量杯每一大格是 100 毫升，每一小格是 10 毫升。水面在第 3 大格再上去 2 小格，杯子裡有多少水？",
+      "choices": [
+        "320 毫升",
+        "302 毫升",
+        "230 毫升",
+        "500 毫升"
+      ],
+      "answer": 0,
+      "explanation": "3 大格是 3 × 100 = 300（毫升），2 小格是 2 × 10 = 20（毫升），300 + 20 = 320（毫升）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit8 #2（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc8-003",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "用一個 250 毫升的杯子裝滿水，倒進空水壺，倒了 3 杯。水壺裡有多少毫升的水？",
+      "choices": [
+        "253 毫升",
+        "500 毫升",
+        "750 毫升",
+        "1 公升"
+      ],
+      "answer": 2,
+      "explanation": "250 × 3 = 750（毫升）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit8 #3（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc8-004",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "甲杯有 180 毫升果汁，乙杯比甲杯多 45 毫升，丙杯比乙杯少 70 毫升。丙杯有多少毫升？",
+      "choices": [
+        "225 毫升",
+        "110 毫升",
+        "155 毫升",
+        "295 毫升"
+      ],
+      "answer": 2,
+      "explanation": "乙杯：180 + 45 = 225（毫升）；丙杯：225 − 70 = 155（毫升）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit8 #4（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc8-005",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "1 公升等於幾毫升？",
+      "choices": [
+        "10",
+        "100",
+        "1000",
+        "10000"
+      ],
+      "answer": 2,
+      "explanation": "1 公升 = 1000 毫升。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit8 #5（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc8-006",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "一大瓶水有 2 公升，等於幾毫升？",
+      "choices": [
+        "200",
+        "2000",
+        "20",
+        "20000"
+      ],
+      "answer": 1,
+      "explanation": "1 公升 = 1000 毫升，2 公升 = 2 × 1000 = 2000（毫升）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit8 #6（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc8-007",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "3 公升 250 毫升等於幾毫升？",
+      "choices": [
+        "325",
+        "3025",
+        "3250",
+        "5250"
+      ],
+      "answer": 2,
+      "explanation": "3 公升 = 3000 毫升，3000 + 250 = 3250（毫升）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit8 #7（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc8-008",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "下列哪一個容量最多？",
+      "choices": [
+        "2 公升 50 毫升",
+        "2500 毫升",
+        "2 公升 450 毫升",
+        "2005 毫升"
+      ],
+      "answer": 1,
+      "explanation": "都換成毫升比較：2 公升 50 毫升 = 2050 毫升，2 公升 450 毫升 = 2450 毫升，另外兩個是 2500 毫升和 2005 毫升。最多的是 2500 毫升。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit8 #8（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc8-009",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "350 毫升 + 420 毫升 = ？",
+      "choices": [
+        "770 毫升",
+        "670 毫升",
+        "760 毫升",
+        "870 毫升"
+      ],
+      "answer": 0,
+      "explanation": "350 + 420 = 770（毫升）。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit8 #9（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc8-010",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "2 公升 300 毫升 + 1 公升 400 毫升 = ？",
+      "choices": [
+        "3 公升 600 毫升",
+        "3 公升 700 毫升",
+        "2 公升 700 毫升",
+        "4 公升 700 毫升"
+      ],
+      "answer": 1,
+      "explanation": "公升加公升：2 + 1 = 3（公升）；毫升加毫升：300 + 400 = 700（毫升），合起來是 3 公升 700 毫升。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit8 #10（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc8-011",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "5 公升 200 毫升 − 2 公升 650 毫升 = ？",
+      "choices": [
+        "3 公升 450 毫升",
+        "3 公升 550 毫升",
+        "2 公升 550 毫升",
+        "2 公升 450 毫升"
+      ],
+      "answer": 2,
+      "explanation": "200 毫升不夠減 650 毫升，向公升借 1 公升 = 1000 毫升：1200 − 650 = 550（毫升），4 − 2 = 2（公升），答案是 2 公升 550 毫升。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit8 #11（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc8-012",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "一個水桶裝了 4 公升的水，倒出 1 公升 750 毫升後，又加入 600 毫升。現在水桶裡有多少水？",
+      "choices": [
+        "2 公升 250 毫升",
+        "2 公升 850 毫升",
+        "1 公升 650 毫升",
+        "3 公升 150 毫升"
+      ],
+      "answer": 1,
+      "explanation": "換成毫升：4000 − 1750 = 2250（毫升），2250 + 600 = 2850（毫升）= 2 公升 850 毫升。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit8 #12（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-001",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "一個披薩平分成 4 片，弟弟吃了 1 片。弟弟吃了這個披薩的幾分之幾？",
+      "choices": [
+        "二分之一",
+        "四分之一",
+        "三分之一",
+        "四分之三"
+      ],
+      "answer": 1,
+      "explanation": "平分成 4 片，每片是四分之一；吃 1 片就是四分之一。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #1（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-002",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "一條緞帶平分成 5 段，取其中 3 段，是這條緞帶的幾分之幾？",
+      "choices": [
+        "四分之三",
+        "五分之二",
+        "五分之三",
+        "八分之三"
+      ],
+      "answer": 2,
+      "explanation": "平分成 5 段，分母是 5；取 3 段，分子是 3，所以是五分之三。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #2（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-003",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "一張色紙平分成 8 格，塗了 3 格顏色。沒有塗色的部分是這張色紙的幾分之幾？",
+      "choices": [
+        "八分之三",
+        "八分之五",
+        "八分之一",
+        "五分之三"
+      ],
+      "answer": 1,
+      "explanation": "全部 8 格，塗了 3 格，沒塗的有 8 − 3 = 5（格），是八分之五。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #3（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-004",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "一個蛋糕切成大小不一樣的 4 塊，拿走其中 1 塊。可以說拿走了這個蛋糕的四分之一嗎？",
+      "choices": [
+        "可以，因為切成 4 塊",
+        "可以，因為只拿走 1 塊",
+        "不可以，因為 4 塊沒有一樣大",
+        "不可以，因為應該說四分之三"
+      ],
+      "answer": 2,
+      "explanation": "分數要先「平分」，每一份要一樣大。這 4 塊大小不一樣，所以不能說是四分之一。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #4（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-005",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "把 12 顆糖平分成 4 份，1 份是全部糖果的幾分之幾？",
+      "choices": [
+        "十二分之一",
+        "四分之一",
+        "三分之一",
+        "十二分之四"
+      ],
+      "answer": 1,
+      "explanation": "12 顆糖平分成 4 份，每份 3 顆。分母看的是平分成幾份（4 份），不是糖果有幾顆，所以 1 份是全部的四分之一。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #5（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-006",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "8 個陀螺平分給 4 個小朋友，每人 2 個。其中 3 個小朋友的陀螺合起來，是全部陀螺的幾分之幾？",
+      "choices": [
+        "四分之一",
+        "四分之三",
+        "八分之三",
+        "三分之一"
+      ],
+      "answer": 1,
+      "explanation": "8 個陀螺平分成 4 份，每份（2 個）是全部的四分之一。3 個小朋友就是 3 份，3 個四分之一合起來是四分之三。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #6（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-007",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "一包彈珠平分成 3 份，其中 1 份有 4 顆，是這包彈珠的三分之一。這包彈珠一共有幾顆？",
+      "choices": [
+        "7",
+        "12",
+        "4",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "三分之一表示平分成 3 份中的 1 份。1 份有 4 顆，3 份合起來是整包：4 × 3 = 12（顆）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #7（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-008",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "10 顆蘋果分給哥哥和弟弟，哥哥拿 7 顆，弟弟拿 3 顆。可以說哥哥拿了這些蘋果的二分之一嗎？",
+      "choices": [
+        "可以，因為分給 2 個人",
+        "可以，因為哥哥是 2 個人中的 1 個",
+        "不可以，因為兩人拿的顆數不一樣，沒有平分",
+        "不可以，因為蘋果有 10 顆，要說十分之一"
+      ],
+      "answer": 2,
+      "explanation": "要用「二分之一」，必須把蘋果平分成 2 份，每份一樣多（各 5 顆）。哥哥拿 7 顆、弟弟拿 3 顆，沒有平分，所以不能說哥哥拿了二分之一。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #8（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-009",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "五分之一、五分之二、□、五分之四，□ 裡應該是多少？",
+      "choices": [
+        "五分之二",
+        "五分之三",
+        "四分之三",
+        "三分之一"
+      ],
+      "answer": 1,
+      "explanation": "一次多一個五分之一：五分之一、五分之二、五分之三、五分之四。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #9（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-010",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "七分之三再多一個七分之一是多少？",
+      "choices": [
+        "八分之三",
+        "八分之四",
+        "七分之四",
+        "七分之二"
+      ],
+      "answer": 2,
+      "explanation": "七分之三是 3 個七分之一，再多 1 個是 4 個七分之一，就是七分之四。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #10（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-011",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "四分之一、四分之二、四分之三，再多一個四分之一，就是四分之四。四分之四也可以說成多少？",
+      "choices": [
+        "4",
+        "1",
+        "四分之一",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "四分之四表示平分成 4 份，4 份全部都拿，合起來就是 1 個整體，所以四分之四 = 1。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #11（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-012",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "一條數線從 0 到 1 平分成 6 格。A 點從 0 往右數第 5 格，B 點從 A 點往左數 2 格。B 點是多少？",
+      "choices": [
+        "六分之五",
+        "六分之二",
+        "六分之三",
+        "六分之四"
+      ],
+      "answer": 2,
+      "explanation": "每一格是六分之一。A 點在 5 個六分之一，就是六分之五；往左 2 格少 2 個六分之一，5 − 2 = 3，B 點是六分之三。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #12（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-013",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "五分之二和五分之四，哪一個比較大？",
+      "choices": [
+        "五分之二",
+        "五分之四",
+        "一樣大",
+        "無法比較"
+      ],
+      "answer": 1,
+      "explanation": "分母一樣，表示每一份一樣大。五分之四有 4 份，五分之二只有 2 份，所以五分之四比較大。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #13（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-014",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "下列哪一個分數最大？",
+      "choices": [
+        "九分之四",
+        "九分之七",
+        "九分之二",
+        "九分之五"
+      ],
+      "answer": 1,
+      "explanation": "分母都是 9，每一份一樣大，分子越大，份數越多，分數就越大。7 最大，所以九分之七最大。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #14（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-015",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "八分之五、八分之一、八分之三，由小到大排列是哪一個？",
+      "choices": [
+        "八分之一、八分之三、八分之五",
+        "八分之五、八分之一、八分之三",
+        "八分之五、八分之三、八分之一",
+        "八分之一、八分之五、八分之三"
+      ],
+      "answer": 0,
+      "explanation": "分母一樣，比分子：1 < 3 < 5，所以由小到大是八分之一、八分之三、八分之五。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #15（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    },
+    {
+      "id": "math-g3-cc9-016",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "分母是 7 的分數中，比七分之三大、又比七分之六小的有幾個？",
+      "choices": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "分母一樣，分子要比 3 大、比 6 小，只有 4 和 5，也就是七分之四、七分之五，共 2 個。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "congcong-school",
+      "sourceNote": "ismylofe/congcong-school@2de8efc 三上 unit9 #16（MIT，見 data/licenses/congcong-school.txt）",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "N-3"
+      ]
+    }
+  ]
+}

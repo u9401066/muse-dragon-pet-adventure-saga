@@ -43,7 +43,7 @@ export const questionSchema = z
 
 export type Question = z.infer<typeof questionSchema>;
 
-/** 一學科一年級一檔（data/questions/<subject>-grade<grade>.json） */
+/** 一學科一年級一檔（data/questions/<subject>-grade<grade>.json）；外部匯入另存 -<來源> 檔 */
 export const questionFileSchema = z.object({
   subject: subjectSchema,
   grade: gradeSchema,
