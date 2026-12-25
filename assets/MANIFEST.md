@@ -2692,3 +2692,11 @@
 | `scenes/ch-g3-never-out--t02.webp` | 主線章回頁〈兩針和一個空碗〉 | 1080×720 WebP | 176346 | `54d80d129ecff54cb0ea509e9164e5450b0610b2f1312241c3f1f315eaddd138` | ImageGen 原創，ImageMagick 分切製版。依 ch-g3-never-out 的 t02 劇情與人物設定繪製 |
 | `scenes/ch-g3-never-out--t03.webp` | 主線章回頁〈她自己答的〉 | 1080×720 WebP | 205716 | `d6504fc95de40a7d0ea65b38f4443a9926ccaa6979a17f80e66e217c49e21061` | ImageGen 原創，ImageMagick 分切製版。依 ch-g3-never-out 的 t03 劇情與人物設定繪製 |
 | `scenes/m3-eleventh-ring--t01.webp` | 主線章回頁〈風在發脾氣〉 | 1080×720 WebP | 164964 | `0bb749d9a878677ee97dbf097a4aa223de9706c3883b489a7291716d13dbbad5` | ImageGen 原創，ImageMagick 分切製版。依 m3-eleventh-ring 的 t01 劇情與人物設定繪製 |
+| `scenes/ch-g5-low-tide--c01.webp` | 主線章回頁〈走在海的地板上〉 | 1080×720 WebP | 191698 | `39a0df5fbc4cfce3cf1ce012ecf4bb2e5b4efd2f0a76b8ad6a17f526ea208f5d` | ImageGen 原創，ImageMagick 分切製版。依 ch-g5-low-tide 的 c01 劇情與人物設定繪製 |
+| `scenes/ch-g5-low-tide--f01.webp` | 主線章回頁〈多走了一半〉 | 1080×720 WebP | 200788 | `33a6ec51dd6676f35a8d54aa9ee21edb184484055d5703adfa07d7c361686560` | ImageGen 原創，ImageMagick 分切製版。依 ch-g5-low-tide 的 f01 劇情與人物設定繪製 |
+| `scenes/ch-g5-low-tide--t03.webp` | 主線章回頁〈旗桿上的東西〉 | 1080×720 WebP | 188844 | `c576822fd16bd3c4c2e5e286b3613e519100223ad87c81d4bae985554cd00c60` | ImageGen 原創，ImageMagick 分切製版。依 ch-g5-low-tide 的 t03 劇情與人物設定繪製 |
+| `scenes/m5-how-long-dark--e01.webp` | 主線章回頁〈兩座燈〉 | 1080×720 WebP | 138708 | `0a655b6ab8dc077229c8c55023e7444da9bb4ee28b0373cb4ceacb2c73a973f7` | ImageGen 原創，ImageMagick 分切製版。依 m5-how-long-dark 的 e01 劇情與人物設定繪製 |
+| `scenes/m5-still-holding--t02.webp` | 主線章回頁〈我們來換班〉 | 1080×720 WebP | 158040 | `44ab08308b1fe90fabad0ec5b58cffd5b0e8c9e1a1616483195f4f87b03819f8` | ImageGen 原創，ImageMagick 分切製版。依 m5-still-holding 的 t02 劇情與人物設定繪製 |
+| `scenes/m5-same-winter--t01.webp` | 主線章回頁〈一個人站一份〉 | 1080×720 WebP | 151386 | `8755b5c70f91152eefb76f6756411a8b74427740ec9b25a8215dd29c02b5fa5f` | ImageGen 原創，ImageMagick 分切製版。依 m5-same-winter 的 t01 劇情與人物設定繪製 |
+| `scenes/m5-same-winter--t02.webp` | 主線章回頁〈兩個字〉 | 1080×720 WebP | 155878 | `23f6d9dd01983bb3e5fcd6fce297024f15b9d8dfb32ac012e3990350e3e39e74` | ImageGen 原創，ImageMagick 分切製版。依 m5-same-winter 的 t02 劇情與人物設定繪製 |
+| `scenes/m5-same-winter--t03.webp` | 主線章回頁〈抵達〉 | 1080×720 WebP | 143514 | `e8fd7218e0724fe3f6abb83e588e56aa898836db8047131e67f9906e629c6c02` | ImageGen 原創，ImageMagick 分切製版。依 m5-same-winter 的 t03 劇情與人物設定繪製 |
