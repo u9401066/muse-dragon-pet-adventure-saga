@@ -1,0 +1,152 @@
+diff --git a/scripts/art-packs.ts b/scripts/art-packs.ts
+index b49a040..31178d8 100644
+--- a/scripts/art-packs.ts
++++ b/scripts/art-packs.ts
+@@ -1,3 +1,4 @@
++import { pages } from '../assets/map/atlas/index.ts';
+ /** 分包版的圖包與聲音包：哪些檔案放在一起（docs/packs.md）。只收走 loadImage 或 voice 載入的檔案 */
+ import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
+ import { readdirSync, statSync } from 'node:fs';
+@@ -52,6 +53,8 @@ export function artPacks(): Record<string, string[]> {
+     put(`scene-${zone}-${batch.part}`, file);
+     batch.bytes += bytes; plates.set(zone, batch);
+   }
++  // 山海手札按地區下載，每區最多六幅。
++  for (const zone of new Set(pages.map(p => p.zone))) put('atlas-' + zone, root + '/map/atlas/' + zone + '.webp');
+   // 配音：每章一包
+   for (const d of readdirSync(`${root}/voice`, { withFileTypes: true }).filter((x) => x.isDirectory())) for (const f of readdirSync(`${root}/voice/${d.name}`).filter((x) => x.endsWith('.mp3'))) put(`voice-${d.name}`, `${root}/voice/${d.name}/${f}`);
+   return out;
+diff --git a/src/ui/TownMap.tsx b/src/ui/TownMap.tsx
+index 6afe08f..77f6543 100644
+--- a/src/ui/TownMap.tsx
++++ b/src/ui/TownMap.tsx
+@@ -1,3 +1,5 @@
++import { FieldBook, finds } from '../../assets/map/atlas/FieldBook.tsx';
++import '../../assets/map/atlas/field.css';
+ /** 城鎮地圖：右上角的羊皮紙小圖，點開看全鎮（docs/small-map.md）。只畫走過的地方 */
+ import { useEffect, useMemo, useRef, useState } from 'react';
+ import type { Zone } from '../content/schema.ts';
+@@ -89,13 +91,16 @@ export function MiniMap({ zone, points, pins, onTrace, onOpen }: { zone: Zone; p
+ export function TownMap({ zone, points, pins, here, onGo, onRealm, onClose }: { zone: Zone; points: Points; pins: readonly Pin[]; here: readonly [number, number]; onGo: (id: string) => void; /** 換看王國全圖；序章還不能出城時沒有 */ onRealm?: (() => void) | undefined; onClose: () => void }) {
+   const box = useRef<HTMLDivElement>(null), W = zone.rows[0]!.length, H = zone.rows.length;
+   const [pick, setPick] = useState<Landmark | null>(null);
++  const [book, setBook] = useState(false);
++  const { all, count } = finds({zone: zone.id, points});
+   const marks = useMemo(() => landmarks(zone, points), [signOf(zone, points)]);
+   const goals = pins.flatMap((pin) => { const p = !pin.shy && spotOn(zone, pin.id); return p && (pin.kind !== 'open' || marks.some((m) => Math.hypot(m.c - p[0], m.r - p[1]) < 3)) ? [{ pin, p }] : []; });
+   useEffect(() => {
++    if (book) return;
+     const el = draw(zone, points, 40), host = box.current!; el.setAttribute('aria-hidden', 'true');
+     host.prepend(el);
+     return () => el.remove();
+-  }, []);
++  }, [book]);
+   const place = ([c, r]: readonly [number, number]) => ({ left: `${(c / W) * 100}%`, top: `${(r / H) * 100}%` });
+   /** 邊緣的字往內收，不被裁掉 */
+   const tucked = (at: readonly [number, number]) => { const { left, top } = place(at); return { left: `clamp(20px, ${left}, calc(100% - 20px))`, top: `clamp(11px, ${top}, calc(100% - 11px))` }; };
+@@ -105,9 +110,10 @@ export function TownMap({ zone, points, pins, here, onGo, onRealm, onClose }: {
+     const near = marks.map((m) => ({ m, d: Math.hypot(m.c - c, m.r - r) - (m.kind === 'building' ? 0.4 : 0) })).sort((x, y) => x.d - y.d)[0];
+     setPick(near && near.d < 2.6 ? near.m : null);
+   };
++  if (book) return <FieldBook zone={zone.id} points={points} name={zone.name} back={() => setBook(false)} />;
+   return (
+     <section className="sheet town">
+-      <h2>{zone.name}</h2>
++      <div className="town-name"><h2>{zone.name}</h2>{all.length > 0 && <button className="folio" type="button" onClick={() => setBook(true)}>山海手札 {count}/{all.length}</button>}</div>
+       <div className="scroll">
+         <div className="townmap" ref={box} style={{ aspectRatio: `${W} / ${H}` }} onClick={touch}>
+           {marks.filter((m) => m.kind !== 'npc').map((m) => <span key={m.id} className={m.kind} style={tucked([m.c, m.kind === 'building' ? m.r + 1 : m.r])}>{m.kind === 'exit' ? '出口' : m.name}</span>)}
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index 31cfdc8..1cb4cde 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -1,4 +1,5 @@
+ /** 大地圖：在手繪古地圖上走動。圖塊隨鏡頭載入，離開就釋放 */
++import { Trail } from '../../../assets/map/atlas/Trail.ts';
+ import { Landmarks } from '../../../assets/maps/depth/Landmarks.ts';
+ import Phaser from 'phaser';
+ import type { Kingdom, Terrain } from '../../content/schema.ts';
+@@ -6,7 +7,7 @@ import { latLon, paceAt, terrainAt, travel } from '../../engine/map.ts';
+ import { loadImage } from './figures.ts';
+ import { boots, emit, hold, stick, type PlaceMark } from './link.ts';
+ import { KINGDOM_TILES } from './tiles.ts';
+-import { Blank, Pace, Party } from './walker.ts';
++import { Blank, CYCLE, Pace, Party } from './walker.ts';
+
+ /** 行走圖以每單位 4 像素繪製，畫面上縮成 VIEW 像素，城堡與山才不會大得不成比例 */
+ const DRAWN = 4, VIEW = 2.2, TILE_W = 1200 * (VIEW / DRAWN), TILE_H = 1680 * (VIEW / DRAWN), SPEED = 74;
+@@ -18,6 +19,7 @@ export class KingdomScene extends Phaser.Scene {
+   private d!: KingdomInit;
+   private party!: Party;
+   private landmarks!: Landmarks;
++  private trail: Trail | null = null;
+   private pace = new Pace();
+   private boat!: Phaser.GameObjects.Image;
+   private blank!: Blank;
+@@ -35,6 +37,7 @@ export class KingdomScene extends Phaser.Scene {
+     this.cameras.main.setBackgroundColor('#e3cf9f').setZoom(dpr).setBounds(0, 0, k.size[0] * s, k.size[1] * s);
+     this.party = new Party(this, data.at[0] * s, data.at[1] * s, 62, data.still, data.big);
+     this.landmarks = new Landmarks(this, data.places, s, data.still);
++    this.trail = data.still ? null : new Trail(this, this.party.x, this.party.y, CYCLE.hero / 2);
+     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.26).setVisible(false);
+     this.blank = new Blank(this, 'kingdom-blank', k.size[0] * s, k.size[1] * s, 20, 0.48);
+     for (const p of data.places) this.add.text(p.at[0] * s, (p.at[1] + 13) * s, p.name, { fontFamily: 'Iansui, serif', fontSize: p.name === k.center.name ? '20px' : '16px', color: p.name === k.center.name ? '#8f2d1b' : '#3a2817', stroke: '#f3e6c4', strokeThickness: 5, resolution: dpr }).setOrigin(0.5, 0).setDepth(90000);
+@@ -117,6 +120,7 @@ export class KingdomScene extends Phaser.Scene {
+     this.party.moveTo(p.x * s, p.y * s, dt);
+     this.landmarks.update(this.party, dt);
+     const ground = terrainAt(terrain, p.x, p.y), sea = ground === 'b';
++    this.trail?.update(this.party.x, this.party.y, ground, dt);
+     if (sea && Math.hypot(stick.x, stick.y) > 0.1) {
+       const side = Math.abs(stick.x) >= Math.abs(stick.y), art = `life-boat-${side ? 'side' : stick.y > 0 ? 'front' : 'back'}`;
+       if (this.textures.exists(art)) { this.boat.setTexture(art).setFlipX(side && stick.x < 0); this.boat.setScale(70 / this.boat.width); }
+diff --git a/src/ui/world/walker.ts b/src/ui/world/walker.ts
+index e9a709f..e58b130 100644
+--- a/src/ui/world/walker.ts
++++ b/src/ui/world/walker.ts
+@@ -1,3 +1,4 @@
++import { Mist } from '../../../assets/map/atlas/Mist.ts';
+ /** 玩家與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
+ import { figureScale, PERSON_FOOT } from '../../../assets/map/scale.ts';
+ import type Phaser from 'phaser';
+@@ -117,7 +118,9 @@ export class Party {
+
+ /** 白蝕：蓋在世界上的紙。走過的地方擦開，墨線與顏色長回來 */
+ export class Blank {
+-  private g: CanvasRenderingContext2D;
++  private mist: Mist;
++  private paper: ImageData;
++  private dirty = false;
+   private tex: Phaser.Textures.CanvasTexture;
+   readonly image: Phaser.GameObjects.Image;
+   private last = { x: -999, y: -999 };
+@@ -126,20 +129,21 @@ export class Blank {
+     const kept = keep && scene.textures.exists(key);
+     if (!kept && scene.textures.exists(key)) scene.textures.remove(key);
+     this.tex = kept ? (scene.textures.get(key) as Phaser.Textures.CanvasTexture) : scene.textures.createCanvas(key, Math.ceil(w / cell), Math.ceil(h / cell))!;
+-    this.g = this.tex.context;
+-    if (!kept) { this.g.fillStyle = '#f3e9cc'; this.g.fillRect(0, 0, this.tex.width, this.tex.height); }
+-    this.tex.refresh();
++    const g = this.tex.context;
++    this.paper = kept ? g.getImageData(0,0,this.tex.width,this.tex.height) : g.createImageData(this.tex.width,this.tex.height);
++    this.mist = new Mist(this.paper, kept);
++    this.dirty = !kept;
+     this.image = scene.add.image(0, 0, key).setOrigin(0).setDisplaySize(this.tex.width * cell, this.tex.height * cell).setDepth(90000).setAlpha(alpha);
+   }
+   wipe(x: number, y: number, r: number, force = false, refresh = true): void {
+     if (!force && Math.hypot(x - this.last.x, y - this.last.y) < this.cell * 0.8) return;
+     this.last = { x, y };
+     const [cx, cy, cr] = [x / this.cell, (y - this.image.y) / this.cell, r / this.cell];
+-    const grad = this.g.createRadialGradient(cx, cy, cr * 0.45, cx, cy, cr);
+-    grad.addColorStop(0, 'rgba(0,0,0,1)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+-    this.g.globalCompositeOperation = 'destination-out';
+-    this.g.fillStyle = grad;
+-    this.g.fillRect(cx - cr, cy - cr, cr * 2, cr * 2);
+-    if (refresh) this.tex.refresh();
++    if (this.mist.clear(cx, cy, cr)) this.dirty = true;
++    if (refresh && this.dirty) {
++      this.tex.context.putImageData(this.paper,0,0);
++      this.tex.refresh();
++      this.dirty = false;
++    }
+   }
+ }

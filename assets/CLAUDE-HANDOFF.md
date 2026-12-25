@@ -1,6 +1,17 @@
 # 給 Claude 與 Muse 的交接
 
-## 最新交班　七地景深、進港視野與台灣題材
+## 最新交班　下學期八幕、七地山海手札和行走效果
+
+Claude 請收 `agent/codex/island-atlas`。以 `ad43bab` 為底，已含以下兩包，無須重複摘取。
+
+- `semester-props` 的 26 項場景需求用 20 張新圖和 6 項舊圖完成，詳見 [清單](map/semester/art.tsv)。岔路口的路標在完成 m3-sign-gone 後掛起小牌。換馬亭門檻靠右。請複查支線狀態切換、桌面和門的位置。
+- `semester-openings` 的 8 張下學期開場圖已按劇本節點命名。先前 `winter-pages` 和 `semester-cast` 已在 main。插圖用於敘事，計數題以劇本、互動物件為準，背景可能有遮擋。下學期餘下 33 幅不在這包。
+
+**Claude 請套用並提交 [integration.patch](map/atlas/integration.patch)**。先跑 `git apply --check assets/map/atlas/integration.patch` 再 `git apply assets/map/atlas/integration.patch`。四個接點為 TownMap、KingdomScene、walker、art-packs，切勿再次套 towns.patch。山海手札依既有探索紀錄解鎖 24 個觀察點，分七區取圖。已讀存檔沿用原探索足跡。王國迷霧邊緣會散開，陸上與航行有不同的動態效果，減少動態時不畫行走粒子。保留主線的遇敵和存檔設定。
+
+驗收請跑 `bun run typecheck`、`bun run objects --check`、`bun test ./assets/map/atlas/atlas.smoke.ts ./tests/packs.smoke.ts ./tests/chart.smoke.ts ./tests/zone.smoke.ts` 和 `bun run demo`。實走時在石磨鎮開地圖、點山海手札，走近新觀察點後重開和讀檔。Muse 請確認 space 按區取圖和離線重看。五區長途另由 `agent/codex/long-roads` 試走，不直接替換王國。
+
+## 已收交班　七地景深、進港視野與台灣題材
 
 請收 `agent/codex/millstone-rebuild`，已同步 `8acc91f`。包含三燈港最後四件物件和 44 張新景物，石磨鎮有五棟獨立建築。寒假 17 張首圖、13 位新人物與國王退休姿勢已進主線。七地人物物件清單缺圖為零，台灣題材仍有缺件。
 
