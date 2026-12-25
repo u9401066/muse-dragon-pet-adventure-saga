@@ -158,6 +158,7 @@ import q5NoBirthday from './q5-no-birthday.json';
 import q5NoSuchPlace from './q5-no-such-place.json';
 import q5NobodyCrosses from './q5-nobody-crosses.json';
 import q5NotForSale from './q5-not-for-sale.json';
+import q5OneKnot from './q5-one-knot.json';
 import q5OneMoreHandful from './q5-one-more-handful.json';
 import q5OneSmallDot from './q5-one-small-dot.json';
 import q5OneStepLate from './q5-one-step-late.json';
@@ -175,6 +176,7 @@ import q5SecondBend from './q5-second-bend.json';
 import q5SevenSpills from './q5-seven-spills.json';
 import q5SirRoundbelly from './q5-sir-roundbelly.json';
 import q5SixteenYearsWages from './q5-sixteen-years-wages.json';
+import q5SleepyJoe from './q5-sleepy-joe.json';
 import q5SnailKnight from './q5-snail-knight.json';
 import q5SorryDonkey from './q5-sorry-donkey.json';
 import q5SteadyShepherd from './q5-steady-shepherd.json';
@@ -186,6 +188,7 @@ import q5ThatSalt from './q5-that-salt.json';
 import q5ThirdLayerSpoon from './q5-third-layer-spoon.json';
 import q5ThreeInnSigns from './q5-three-inn-signs.json';
 import q5ThreeLadles from './q5-three-ladles.json';
+import q5ThreeRings from './q5-three-rings.json';
 import q5ThreeTubs from './q5-three-tubs.json';
 import q5ThunderKnocks from './q5-thunder-knocks.json';
 import q5TieYourShoe from './q5-tie-your-shoe.json';
@@ -196,6 +199,7 @@ import q5TwiceCopied from './q5-twice-copied.json';
 import q5TwoHingeRecipes from './q5-two-hinge-recipes.json';
 import q5TwoLogbooks from './q5-two-logbooks.json';
 import q5TwoPots from './q5-two-pots.json';
+import q5UpsideDownBoat from './q5-upside-down-boat.json';
 import q5UpsideDownGuests from './q5-upside-down-guests.json';
 import q5WaterLooksBack from './q5-water-looks-back.json';
 import q5WhoIsMissing from './q5-who-is-missing.json';
@@ -365,6 +369,7 @@ export const files: readonly unknown[] = [
   q5NoSuchPlace,
   q5NobodyCrosses,
   q5NotForSale,
+  q5OneKnot,
   q5OneMoreHandful,
   q5OneSmallDot,
   q5OneStepLate,
@@ -382,6 +387,7 @@ export const files: readonly unknown[] = [
   q5SevenSpills,
   q5SirRoundbelly,
   q5SixteenYearsWages,
+  q5SleepyJoe,
   q5SnailKnight,
   q5SorryDonkey,
   q5SteadyShepherd,
@@ -393,6 +399,7 @@ export const files: readonly unknown[] = [
   q5ThirdLayerSpoon,
   q5ThreeInnSigns,
   q5ThreeLadles,
+  q5ThreeRings,
   q5ThreeTubs,
   q5ThunderKnocks,
   q5TieYourShoe,
@@ -403,6 +410,7 @@ export const files: readonly unknown[] = [
   q5TwoHingeRecipes,
   q5TwoLogbooks,
   q5TwoPots,
+  q5UpsideDownBoat,
   q5UpsideDownGuests,
   q5WaterLooksBack,
   q5WhoIsMissing,

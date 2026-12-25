@@ -1,0 +1,635 @@
+{
+  "questId": "q5-sleepy-joe",
+  "title": "瞌睡喬",
+  "curriculum": [
+    "英 Ab-III-1",
+    "英 Ab-III-5",
+    "英 Ae-III-1",
+    "英 D-III-3"
+  ],
+  "grade": 5,
+  "thread": "daily",
+  "status": "published",
+  "zone": "sealed-library",
+  "giver": "蓓卡",
+  "note": "一首海語船歌，笑一個叫喬的水手整天睡覺。歌本撕掉了一段，剩下的最後一段卻變得好溫柔。中間到底唱了什麼？",
+  "needs": [
+    "done:ch-g5-missing-word"
+  ],
+  "cast": {
+    "becca": "蓓卡",
+    "otis": "奧提斯",
+    "bess": "貝絲",
+    "finn": "芬恩"
+  },
+  "beats": [
+    {
+      "object": "becca",
+      "at": "a01",
+      "until": "b01",
+      "objective": "蓓卡在菜圃旁邊一邊唱歌一邊偷笑。去聽聽她在唱什麼"
+    },
+    {
+      "object": "shelf-b",
+      "at": "b01",
+      "until": "c01",
+      "objective": "歌是從一本海語歌本上學來的。到書庫大廳的「歌謠與食譜」書架，把整首歌找出來"
+    },
+    {
+      "object": "otis",
+      "at": "c01",
+      "until": "d01",
+      "objective": "歌本破了，要送去修。到裝訂坊找奧提斯，看看書背裡有沒有不見的那一段"
+    },
+    {
+      "object": "visitor-book",
+      "at": "d01",
+      "objective": "歌找齊了。貝絲正在大廳門口打瞌睡，旁邊放著她的簿子。過去看看"
+    }
+  ],
+  "changes": [
+    {
+      "object": "shelf-b",
+      "talk": [
+        "《船上的歌》補好了，夾在兩本食譜中間。第三段的紙比別頁皺，邊緣用薄紙貼得很平。",
+        "封面底下多了一張小紙條：“If you sing part one, sing part three, too.”"
+      ]
+    },
+    {
+      "object": "visitor-book",
+      "ending": "soft-doors",
+      "talk": [
+        "簿子旁邊放著一塊折好的厚布，中午的時候，就塞在門縫裡，門關起來一點聲音也沒有。",
+        "門後面貼了一張紙，紫色的手指印還在上面：“PLEASE CLOSE THE DOOR SLOWLY.”"
+      ]
+    },
+    {
+      "object": "visitor-book",
+      "ending": "two-lamps-at-night",
+      "talk": [
+        "簿子的背面，字跡變成了兩種。一種是貝絲的，另一種很大，每一行的最後都畫著一顆紫甘藍。",
+        "最新的一行寫著：「三樓，窗關好。九點。我睡著了，貝絲把我抱回去。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "紫甘藍菜圃旁邊，書庫最小的學徒蓓卡一邊澆水一邊唱歌。她唱的是海語，用腳打拍子，唱到第二句就笑得把水澆到自己的鞋子上。",
+      "en": "Becca is singing a song in the garden. It is very funny to her.",
+      "listen": "song",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "becca",
+      "expr": "excited",
+      "text": "“But Sleepy Bess is still in bed!”",
+      "en": "But Sleepy Bess is still in bed!",
+      "listen": "still",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "Bess 是貝絲嗎？這首歌是在唱貝絲喔？",
+      "en": "Bess? Is this song about our Bess?",
+      "listen": "about",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "becca",
+      "text": "本來是唱一個叫喬的水手啦，“Sleepy Joe”，瞌睡喬！我把名字換掉了。貝絲每天中午都坐在門口，毛巾蓋著臉睡覺，跟他一模一樣！",
+      "en": "It was “Sleepy Joe.” I changed the name. Bess sleeps by the door every day at noon!",
+      "listen": "changed",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "貝絲是書庫的門房，誰進門都要先給她看手有沒有洗乾淨。學徒們有點怕她，所以這首歌一下子就傳開了。現在一到中午，躲在書架後面小聲唱的，已經有七個人。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "becca",
+      "text": "可是芬恩聽到以後，沒有笑。他問我，第三段呢？我說沒有第三段啊，書上破了一個洞。他說，那妳還不能唱。你們知道第三段是什麼嗎？",
+      "en": "Finn asked me, “Where is part three?” But that page is torn!",
+      "listen": "page",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "我小時候聽過一次而已，真的忘記詞了。我只記得，唱完第三段，我爸爸就去幫一個人蓋被子。",
+      "en": "I heard it only once. I forgot the words. After part three, my dad covered someone with a blanket.",
+      "listen": "forgot",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "少了一段，會差那麼多嗎？我們把整首歌從頭念一遍看看。歌本應該還在大廳的書架上。",
+      "en": "Let us read the whole song. The book is in the hall.",
+      "listen": "whole",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "「歌謠與食譜」的書架上，夾著一本薄薄的《船上的歌》，封面有鹽水乾掉的白印子。蓓卡翻到中間那一頁。紙的下半邊被撕走了，只留下一排毛毛的邊。",
+      "next": "b01b"
+    },
+    "b01b": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "在船上，大家唱這種歌才拉得動繩子。唱到最後一個字，全部的人一起用力。所以最後一個字的聲音一定要一樣，手才知道什麼時候要拉。",
+      "en": "Sailors sing when they pull a rope. They all pull on the last word of the line.",
+      "listen": "pull",
+      "next": "b01c"
+    },
+    "b01c": {
+      "type": "narration",
+      "text": "他解下裝書木箱上的繩子，一頭綁在書架腳上，一頭交給你們，帶著大家試了一次。唱到第一段的 red，拉！唱到 bed，再拉！貝絲從門口看過來，書架馬上就被放開了。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "Sleepy Joe",
+      "text": "SLEEPY JOE\n(Sing it when you pull a rope. There are four parts.)\n\n【1】\nThe sun is up, the sky is red,\nBut Sleepy Joe is still in bed.\nWe pull the rope, we wash the floor,\nAnd Joe rolls over and sleeps some more.\n\n【2】\nWe eat our bread, we drink our tea,\nWe sing and work upon the sea.\n“Where is Joe?” the captain said.\nHe ate his lunch and went to bed!\n\n【3】\n(This part is torn.)\n\n【4】\nSo pull the rope, but pull it slow,\nAnd shut the door for Sleepy Joe.\nBe quiet now, and walk on your toes,\nAnd put a blanket over his nose.\n\n(If you sing part one, you must sing part three, too! — Joe)",
+      "glossary": [
+        {
+          "word": "rolls over",
+          "meaning": "翻身"
+        },
+        {
+          "word": "upon the sea",
+          "meaning": "在海上"
+        },
+        {
+          "word": "torn",
+          "meaning": "撕破了"
+        },
+        {
+          "word": "shut",
+          "meaning": "關上"
+        },
+        {
+          "word": "walk on your toes",
+          "meaning": "踮著腳尖走路"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-sleepy-joe-p01-1",
+          "level": "infer",
+          "prompt": "Songs often use words with the same ending sound. Which word has the same ending sound as “said”?",
+          "choices": [
+            "paid",
+            "side",
+            "bed",
+            "maid"
+          ],
+          "answer": 2,
+          "explanation": "第二段把 said 和 bed 排在一起，因為句尾的聲音一樣。said 雖然寫成 ai，後半念起來卻跟 bed 一樣短；paid 和 maid 也寫成 ai，聲音卻比較長。要用耳朵聽，不能只看字母。"
+        },
+        {
+          "id": "q5-sleepy-joe-p01-2",
+          "level": "retrieve",
+          "prompt": "In part two, what does Joe do?",
+          "choices": [
+            "He eats lunch and goes to bed.",
+            "He sings and works with his friends.",
+            "He drinks tea with the captain.",
+            "He looks for the captain."
+          ],
+          "answer": 0,
+          "explanation": "“He ate his lunch and went to bed!” 吃完午餐就去睡了。唱歌、做事的是 we，問話的是船長。"
+        },
+        {
+          "id": "q5-sleepy-joe-p01-3",
+          "level": "infer",
+          "prompt": "比一比第一段和第四段。大家對喬的態度，變成怎麼樣了？",
+          "choices": [
+            "本來很怕他，後來敢去叫他起床",
+            "本來在笑他，後來想讓他好好睡",
+            "本來常幫他，後來不想再理他了",
+            "本來很喜歡他，後來生他的氣"
+          ],
+          "answer": 1,
+          "explanation": "第一段說大家都在拉繩子，只有喬還在睡，是在笑他。第四段卻要大家輕輕拉、把門關上、踮腳走路，還要幫他蓋毯子，都是為了不要吵醒他。"
+        },
+        {
+          "id": "q5-sleepy-joe-p01-4",
+          "level": "interpret",
+          "prompt": "照這樣看，不見的第三段最需要唱出哪一件事？",
+          "choices": [
+            "船長是在哪裡找到喬的",
+            "大家中午吃了哪些東西",
+            "拉繩子要怎麼拉才省力",
+            "喬為什麼白天一直在睡覺"
+          ],
+          "answer": 3,
+          "explanation": "第二段還在笑他，到了第四段，大家忽然都對他好。中間一定唱了一件讓大家改變想法的事，那就是他白天睡覺的原因。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "becca",
+      "text": "那我自己寫一段補上去就好啦！反正只要有押韻，就可以唱了。",
+      "en": "I can write a new part three! It only has to rhyme.",
+      "listen": "write",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "我也要寫！我會寫蛋糕！",
+      "en": "I want to write one, too! About cake!",
+      "listen": "cake",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "芬恩聽說要寫歌，也跟進來湊熱鬧。三個人各拿一張紙，趴在地板上寫。過了一會兒，三張紙排在你面前，三雙眼睛都看著你。",
+      "en": "They wrote three new parts. Now you must choose.",
+      "listen": "choose",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "三個人寫的第三段",
+      "text": "【Becca】\nWe put a crab on Joe's big toe,\nBut nothing wakes up Sleepy Joe!\nWe ring a bell, we bang a pan,\nOh, Joe is such a sleepy man!\n\n【Finn】\nAt night, when all of us lie down,\nJoe walks and walks and walks around.\nHe looks for rocks with his small lamp,\nAnd comes back cold and wet and tired.\n\n【Little Dragon】\nCake, cake, cake, cake, cake, cake, cake!\nCan I eat the cake you make?\nGive me cake and give me tea.\nIs there more? It is for me!",
+      "glossary": [
+        {
+          "word": "crab",
+          "meaning": "螃蟹"
+        },
+        {
+          "word": "bang a pan",
+          "meaning": "敲鍋子"
+        },
+        {
+          "word": "lie down",
+          "meaning": "躺下來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-sleepy-joe-p02-1",
+          "level": "infer",
+          "prompt": "Which part does NOT rhyme at the end?",
+          "choices": [
+            "Becca's: “pan” and “man”",
+            "Finn's: “lamp” and “tired”",
+            "Little Dragon's: “tea” and “me”",
+            "Becca's: “toe” and “Joe”"
+          ],
+          "answer": 1,
+          "explanation": "pan 和 man、tea 和 me、toe 和 Joe，句尾的聲音都一樣。lamp 和 tired 的尾音完全不同，唱到那裡就接不起來。"
+        },
+        {
+          "id": "q5-sleepy-joe-p02-2",
+          "level": "evaluate",
+          "prompt": "蓓卡寫的這一段，每一句都押韻，也很好笑。放進第三段，為什麼還是不對？",
+          "choices": [
+            "句子太長了，拉繩子的時候來不及唱",
+            "沒有寫到船長，跟第二段接不起來",
+            "唱完大家還在鬧他，接不上第四段",
+            "螃蟹住在沙灘上，船上不會有螃蟹"
+          ],
+          "answer": 2,
+          "explanation": "第四段要大家安靜、關門、蓋毯子。蓓卡的第三段還在放螃蟹、敲鍋子，跟第一段一樣是在笑他，沒有說明大家為什麼忽然對他好。"
+        },
+        {
+          "id": "q5-sleepy-joe-p02-3",
+          "level": "interpret",
+          "prompt": "芬恩只記得一點點。他寫的這一段，最有用的地方是什麼？",
+          "choices": [
+            "說出喬晚上沒有睡，在替大家看礁石",
+            "說出喬的燈太小，看不到前面的路",
+            "說出喬常常淋雨，後來就生病了",
+            "說出喬喜歡一個人散步，不想工作"
+          ],
+          "answer": 0,
+          "explanation": "“At night, when all of us lie down” 大家都躺下的時候，喬還在走來走去，“He looks for rocks”。這就解釋了他白天為什麼想睡。只是最後兩句沒有押韻，應該不是原來的詞。"
+        }
+      ],
+      "next": "b04b"
+    },
+    "b04b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我的那一段最好唱，對不對？每一句都有蛋糕！喬在船上值班，肚子一定很餓，所以要蛋糕！",
+      "en": "My part is the best! Joe must be hungry on the ship!",
+      "listen": "hungry",
+      "next": "b04c"
+    },
+    "b04c": {
+      "type": "line",
+      "speaker": "becca",
+      "expr": "sad",
+      "text": "我本來覺得我寫的很好笑。可是跟第四段連起來唱，就變得好奇怪。前一句才敲鍋子，下一句又叫大家安靜。",
+      "en": "Mine is funny, but it does not fit part four.",
+      "listen": "fit",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "對！他晚上在找東西！我寫著寫著，手自己想起來了。可是最後一句我怎麼湊都不對，原來的詞一定不是這樣。",
+      "en": "Yes! At night, he was looking for something. But my last line is not right.",
+      "listen": "line",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "紙是撕下來的，不是被燒掉的。奧提斯說過，書背裡什麼都藏得下。我們把歌本送去給他修，順便請他找找看。",
+      "en": "Someone tore the page. Maybe the piece is still inside the book. Let us ask Otis.",
+      "listen": "inside",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "裝訂坊裡，裝訂匠奧提斯把歌本夾在木架上，用骨刀把舊書背輕輕挑開。他先拿出一根魚刺，再拿出一粒鈕釦。最後，他用鑷子夾出一小團黃黃的紙。",
+      "en": "Otis opened the back of the book. He found a small ball of paper inside.",
+      "listen": "found",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "otis",
+      "text": "有人把紙揉成一團，塞在書背裡，已經裂成八片了。我會補紙，可是海語我不會。你把字接對，我才貼得上去。",
+      "en": "The paper is in eight pieces. Put the words in order, and I will fix it.",
+      "listen": "pieces",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "請把不見的第三段拼回來。左右兩片接成一行，句尾的聲音要兩行兩行押在一起。",
+      "title": "第三段",
+      "cols": 2,
+      "pieces": [
+        "When we go down to",
+        "sleep at night,",
+        "who walks the ship and",
+        "holds the light?",
+        "It's Joe! He looks for",
+        "rocks and land,",
+        "with one small lamp",
+        "in his cold hand."
+      ],
+      "explanation": "night 和 light 押韻，land 和 hand 押韻。先問大家睡覺的時候是誰拿著燈，再回答是喬，他整夜都在找礁石和陸地。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你把四行念了一遍，又唱了一遍，每個字都剛好落在拍子上。蓓卡本來張著嘴巴要一起唱，唱到 “It's Joe!” 那裡，聲音就停住了。",
+      "next": "c03b"
+    },
+    "c03b": {
+      "type": "line",
+      "speaker": "otis",
+      "text": "我修了三十年的書，撕掉的地方，大多是有人不想讓別人看。這一頁倒是把人說得很好，誰會想撕掉它？",
+      "en": "People often tear out bad words. But these are kind words. Who tore them out?",
+      "listen": "kind",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "becca",
+      "text": "所以大家在拉繩子的時候，他是剛剛才去睡覺的。他前面已經走了一整個晚上……",
+      "en": "So he was working all night. When they started to work, he was just going to bed.",
+      "listen": "night",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "otis",
+      "expr": "surprised",
+      "text": "等一下，先不要貼。背面也有字，寫得好擠，看起來是同一個人的筆跡。你念給我們聽。",
+      "en": "Wait. Do not fix it yet. There are words on the back, too. Please read them to us.",
+      "listen": "back",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "背面的字",
+      "text": "奧提斯用兩塊玻璃把碎片夾好，翻過來，拿到窗戶旁邊。\n\n背面的字又小又斜，有幾個字被水泡開了。你一行一行念出來：\n\n“I need part three tonight. I will put it back in the morning. Joe”\n\n「他自己撕的？」蓓卡叫了起來，「他把自己的歌撕掉？」\n\n底下還有一行，寫得更小：\n\n“It is dark and cold up here. I sing it, and then I do not sleep.”\n\n屋子裡沒有人說話，只聽見角落的紡線架子咯噠轉了一下。\n\n你想像那個樣子。整艘船的人都睡了，只剩下海浪的聲音。有一個人提著一盞小燈，從船頭走到船尾，再從船尾走到船頭。他很睏，睏得眼皮一直掉下來。他就把口袋裡的紙拿出來，湊近燈火，小聲唱給自己聽。唱的是別人寫他的歌：是誰拿著燈？是喬。\n\n「那他早上為什麼沒有放回去？」幼龍問。\n\n奧提斯把書背轉過來給大家看。塞紙團的地方，壓出了一個圓圓的凹洞。\n\n「他放了。」奧提斯說，「你看，他是塞在書裡沒有錯。天亮了，他睏成那樣，大概以為自己已經夾好了，就去睡了。」\n\n芬恩笑了一聲，然後用袖子擦了一下眼睛。\n\n「這就是我爸爸會幫他蓋被子的那種人。」他說。\n\n「後來大家找不到第三段，」蓓卡說得很慢，「就只唱第一段和第二段。唱給沒有聽過的人聽，那些人又去唱給別人聽……」\n\n她低下頭，看著自己紫色的手指頭。你猜她正在數。七個人。\n\n外面傳來中午的鐘聲。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "歌找到了，我們趕快去唱給貝絲聽！她的名字也可以放進去！",
+      "en": "We have the whole song now! Let us sing it to Bess!",
+      "listen": "now",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "大廳門口，貝絲坐在小凳子上睡著了。毛巾蓋著臉，隨著呼吸一起一落，腰間那一大串鑰匙放在膝蓋上，手還壓著。書架後面有人在偷笑，兩個學徒已經開始哼第一段。",
+      "en": "Bess is sleeping by the door. Her keys are on her knees.",
+      "listen": "keys",
+      "next": "d01b"
+    },
+    "d01b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她真的睡得好熟。鑰匙掉下來，她的手馬上就接住了，可是眼睛都沒有張開！",
+      "en": "She caught the keys with her eyes closed!",
+      "listen": "caught",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "她的腳邊放著進門的簿子，風把它吹開，翻到了背面。正面是每天進來的人名，背面卻是貝絲自己的字，一行一行，寫得很用力。蓓卡蹲下來，小聲念給你聽。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "becca",
+      "text": "「二樓，蠟燭都熄了。十一點。三樓，窗子關好。一點。大廳，有人讀到睡著，叫醒，送回宿舍。三點。廚房，起火煮粥。五點。」……每一天都有。",
+      "en": "Eleven, one, three, five... She writes it down every night.",
+      "listen": "every",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "蓓卡把簿子往前翻，一頁，一頁，又一頁。書架後面的歌聲還在繼續，唱到 “still in bed”，又笑成一團。蓓卡抬起頭來看著你，好像想請你告訴她，她現在想的對不對。",
+      "next": "ch0"
+    },
+    "ch0": {
+      "type": "choice",
+      "prompt": "你把歌本打開，放在貝絲的簿子旁邊，指著……",
+      "options": [
+        {
+          "text": "“Who walks the ship and holds the light?”",
+          "next": "d04b"
+        },
+        {
+          "text": "“Be quiet now, and walk on your toes.”",
+          "next": "d04b"
+        }
+      ]
+    },
+    "d04b": {
+      "type": "narration",
+      "text": "蓓卡看看歌本，又看看簿子上的十一點、一點、三點、五點。毛巾底下，貝絲輕輕打了一聲呼。離下一次有人推門進來，大概只剩下一點點時間可以睡。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "蓓卡的臉慢慢紅了，一直紅到耳朵。她站起來，踮著腳尖走到書架後面。你聽見她小聲說了幾句話，歌聲就停了。過了一會兒，她抱著廚房的毯子走回來，輕輕蓋在貝絲身上。",
+      "en": "Becca walked on her toes. Then the singing stopped.",
+      "listen": "stopped",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "bess",
+      "text": "……我沒有睡，我只是閉著眼睛。誰把廚房的毯子蓋在我身上？手有沒有先洗過？",
+      "en": "I was not sleeping. Who put this blanket on me? Did you wash your hands?",
+      "listen": "wash",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "becca",
+      "text": "有洗！可是洗不掉。……貝絲，對不起，我把妳的名字放進一首歌裡，只唱了一半。我想把另外一半也唱給大家聽。",
+      "en": "Yes! I am sorry, Bess. I put your name in a song, and I sang only half of it.",
+      "listen": "sorry",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "貝絲的晚上",
+      "text": "蓓卡小聲把第三段唱完，又用我們的話說了一遍意思。貝絲沒有馬上說話，她把膝蓋上的鑰匙一把一把理好。\n\n「喬走的是船，我走的是樓梯。」她說，「船會搖，樓梯不會。他比較辛苦。」\n\n書庫最怕火。天黑以後，每一根蠟燭都要有人親眼看過，手摸過，確定燭芯是冷的。三層樓，一百零六個燭臺，一個晚上走三趟。她做了二十年，從來沒有跟誰說過，因為也沒有人問。\n\n「一個人走，不會怕嗎？」幼龍問。\n\n「怕什麼？書又不會咬人。……有幾本會。」貝絲想了一下，「最麻煩的是你們這些小的。看書看到睡著，躲在哪裡都有。桌子底下，書架上面，還有一個睡在裝麥稈的箱子裡，只露出兩隻鞋子。」\n\n兩個學徒互相看了一眼，慢慢把鞋子縮到袍子底下。\n\n「我就一個一個送回去。叫得醒的，自己走。叫不醒的，用抱的。」\n\n「我沒有睡著過，」蓓卡說，「我都是自己走回床上的。上個月我看書看到好晚，我記得我走回去了，還自己蓋好被子……」\n\n她說到一半，停住了。\n\n「妳那天，」貝絲說，「手上的墨水沒有乾。我這件圍裙，洗了三次。」\n\n她把白圍裙的邊翻過來。靠近肩膀的地方，有五個小小的紫色指印，已經洗得很淡了，還是看得出來，是一隻抓得很緊的手。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "bess",
+      "text": "好了，不要每個人都站著看我。中午這半個鐘頭我最好睡，你們少跑幾趟大門就好。",
+      "en": "Do not all stand there and look at me. I just need a little sleep at noon.",
+      "listen": "noon",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "蓓卡把那七個學徒都找來了，問大家可以為貝絲做什麼。",
+      "options": [
+        {
+          "text": "中午把門縫塞上厚布，貼一張紙，請大家慢慢關門。",
+          "next": "f01"
+        },
+        {
+          "text": "每天晚上派一個人，陪貝絲走第一趟，她就可以早一點睡。",
+          "next": "g01"
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "text": "蓓卡寫的字貼在大門後面：“PLEASE CLOSE THE DOOR SLOWLY.” 奧提斯剪了一塊厚布，塞在門縫裡。第二天中午，那扇又高又重的門關上的時候，只有很輕的一聲「噗」。",
+      "en": "The sign says, “Please close the door slowly.”",
+      "listen": "slowly",
+      "next": "f01b"
+    },
+    "f01b": {
+      "type": "line",
+      "speaker": "becca",
+      "text": "我試過了，用推的會叫，用抬的就不會。我教每一個人都練了三次，現在連跑最快的那個也會慢慢關了。",
+      "en": "I tried it three times. If you lift the door, it makes no sound.",
+      "listen": "lift",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "smile",
+      "text": "我爸爸說，這首歌要拉繩子的時候唱，最後一段要越唱越小聲。唱到最後，整艘船都聽得到喬在打呼。",
+      "en": "Sing the last part softly. Then you can hear Joe sleeping.",
+      "listen": "softly",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "narration",
+      "text": "現在書庫裡還是有人唱〈Sleepy Bess〉，不過一定四段都唱。唱到最後一段，大家的聲音越來越小，小到聽得見毛巾底下的呼吸聲。貝絲說她從來沒有聽過這首歌，一邊說，一邊把毯子拉高一點。",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "soft-doors",
+      "title": "慢慢關門",
+      "thought": {
+        "saw": "歌的前兩段在笑喬，最後一段卻要幫他蓋毯子。",
+        "guessed": "蓓卡以為，只要押韻，隨便補一段都可以。",
+        "but": "可是第三段拼回來，喬整夜提著燈，在替大家找礁石。",
+        "so": "原來他白天睡覺，是因為晚上沒有睡。貝絲的簿子也是這樣寫的。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    },
+    "g01": {
+      "type": "narration",
+      "text": "那天晚上，第一個去的是蓓卡。她提著一盞小燈，跟在貝絲後面，走過二樓，走上三樓，四十二級樓梯，每一級都在腳底下咿呀響。她本來想唱歌，後來發現喘得唱不出來。",
+      "en": "That night, Becca walked with Bess. She held a small lamp.",
+      "listen": "held",
+      "next": "g01b"
+    },
+    "g01b": {
+      "type": "line",
+      "speaker": "becca",
+      "text": "三樓好黑喔。白天我都不怕，晚上那些書好像都在看我。妳每天都自己一個人走上來嗎？",
+      "en": "It is so dark up here. Do you come here alone every night?",
+      "listen": "alone",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "bess",
+      "text": "走慢一點，燈不要靠近書。……妳那首歌，第三段怎麼唱？小聲唱，我聽聽看。",
+      "en": "Walk slowly, and keep the lamp away from the books. How does part three go?",
+      "listen": "away",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "narration",
+      "text": "蓓卡小聲唱了一遍，貝絲聽完，伸手把一扇沒有關好的窗子拉緊。走到一半，蓓卡就靠著書架睡著了。隔天早上，她在自己的床上醒來，身上蓋著廚房的那條毯子。",
+      "next": "z02"
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "two-lamps-at-night",
+      "title": "陪她走一趟",
+      "thought": {
+        "saw": "貝絲每天中午睡覺，簿子背面卻寫滿了夜裡的時間。",
+        "guessed": "學徒們以為她很愛睡，還把她的名字唱進歌裡。",
+        "but": "可是不見的那一段問，大家睡著的時候，是誰拿著燈。",
+        "so": "原來少唱了一段，喬和貝絲就都變成了只會睡覺的人。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

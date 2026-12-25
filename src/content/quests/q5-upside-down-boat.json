@@ -1,0 +1,973 @@
+{
+  "questId": "q5-upside-down-boat",
+  "title": "倒扣的船",
+  "curriculum": [
+    "英 B-III-1",
+    "英 Ad-III-1",
+    "英 Ad-III-2",
+    "英 D-III-2",
+    "英 D-III-3"
+  ],
+  "grade": 5,
+  "thread": "daily",
+  "status": "published",
+  "zone": "turnback-reef",
+  "giver": "朵兒",
+  "note": "每年夏天，海上都會漂來一只小木桶，裡面的東西都是修船用的。木牌上寫著：“For our boat.” 是誰和誰的船？",
+  "needs": [
+    "done:m5-how-long-dark"
+  ],
+  "cast": {
+    "dorrie": "朵兒",
+    "hella": "海菈",
+    "finn": "芬恩",
+    "woman": "溫蒂",
+    "sailor": "山姆"
+  },
+  "beats": [
+    {
+      "object": "dorrie",
+      "at": "a01",
+      "until": "b01",
+      "objective": "朵兒在沙灘上撿到一只小木桶，抱著它到處找人。去看看桶子裡裝了什麼"
+    },
+    {
+      "object": "ub-wendy",
+      "at": "b01",
+      "until": "c01",
+      "objective": "全村只有一艘船是兩個人合造的。到西邊沙地，去問船旁邊的溫蒂"
+    },
+    {
+      "object": "flagpole",
+      "at": "c01",
+      "until": "d01",
+      "objective": "十年來漂到岸上的桶子，每一只都有木牌。到旗桿底下，把大家撿到的牌子湊在一起看"
+    },
+    {
+      "object": "ub-boat",
+      "at": "d01",
+      "until": "e01",
+      "objective": "溫蒂跑回倒扣的船旁邊去了。跟過去，看她在船底下找什麼"
+    },
+    {
+      "object": "tide-board",
+      "at": "e01",
+      "objective": "第九天到了，大船今天會從北邊回來。到潮汐牌旁邊，和大家一起等"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ub-wendy",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "溫蒂",
+      "at": [
+        6,
+        12
+      ]
+    },
+    {
+      "id": "ub-boat",
+      "kind": "clue",
+      "sprite": "boat-hull",
+      "name": "倒扣的小船",
+      "at": [
+        4,
+        12
+      ],
+      "when": "before"
+    },
+    {
+      "id": "ub-boat-after",
+      "kind": "clue",
+      "sprite": "boat-hull",
+      "name": "翻過來的小船",
+      "at": [
+        3,
+        15
+      ],
+      "when": "after",
+      "talk": [
+        "小船漆成藍色，肚子朝下，停在水邊。左右兩邊的藍色深淺差了一點點。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "ub-boat-after",
+      "ending": "named-cant-wait",
+      "talk": [
+        "船身漆成藍色，左右兩邊的藍色深淺差了一點點。船頭寫著 “CAN'T WAIT”。",
+        "山姆漆的那半邊有三根刷毛黏在上面。溫蒂說，不准挑掉。"
+      ]
+    },
+    {
+      "object": "ub-boat-after",
+      "ending": "named-one-hour",
+      "talk": [
+        "船身漆成藍色，船頭寫著 “ONE HOUR”。船裡放了兩支槳、兩件軟木背心，還有一包橘子皮。",
+        "秋天還沒到，溫蒂已經把山姆那支槳磨好了。她說，只是順便。"
+      ]
+    },
+    {
+      "object": "ub-wendy",
+      "talk": [
+        "我把那張舊字表找出來，在 “can't wait” 旁邊畫了一塊蛋糕。這樣以後的人就不會看錯了。",
+        "十年前跟著點頭的大人，這幾天見到我都特別有禮貌，還有人送魚來。我收了，魚又沒有錯。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "朵兒抱著一只小木桶，從沙灘上跑過來。桶子是剛剛漂到岸邊的，蓋子封得很緊，把手上綁著一塊小木牌，上面寫了好幾行海語。幼龍湊過去聞，聞到一點點橘子味，尾巴馬上搖了起來。",
+      "en": "A small barrel came in from the sea. Dorrie found it on the beach. There is a tag on it.",
+      "listen": "barrel",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dorrie",
+      "expr": "excited",
+      "text": "每年夏天都會漂來一只喔！去年裡面是刷子，前年泡壞了，看不出來是什麼。誰先看到，桶子就是誰的！",
+      "en": "One comes every summer! Last year, there was a brush in it!",
+      "listen": "summer",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "管潮水的海菈婆婆也走過來了。漂上岸的東西，照規矩要先給她看過。她用小刀撬開蓋子，裡面塞滿了乾掉的橘子皮。撥開橘子皮，中間是一罐藍色的油漆，封得好好的，一滴也沒有漏。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "只有橘子的皮，沒有橘子……誰會把油漆包得這麼小心啊？",
+      "en": "There is orange peel, but no orange. Who packed this paint so well?",
+      "listen": "paint",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "十年了，每年都在這幾天漂來一只。我們一直以為是大船上掉下來的貨。牌子上的海語沒有人會念，就跟桶子一起丟在屋角。",
+      "en": "For ten years, one barrel has come every summer. We thought they fell from a ship.",
+      "listen": "fell",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你把木牌轉過來。底下幾行沾滿溼沙，要晾乾了才看得清楚。最上面一行的字最大，只有三個字：“For our boat.”",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "boat 是船！所以這罐油漆是給船用的。可是這個村子裡，家家戶戶都有船，到底是給哪一艘呢？",
+      "en": "It is for a boat! But everyone here has a boat. Whose boat is it?",
+      "listen": "everyone",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "choice",
+      "prompt": "大家都盯著 boat 看。你卻指著中間那個 “our”，說……",
+      "options": [
+        {
+          "text": "「寫牌子的人，和這裡的某個人，一起有一艘船。」",
+          "next": "a09"
+        },
+        {
+          "text": "「這不是掉下來的貨。貨牌上才不會寫 our。」",
+          "next": "a09"
+        }
+      ]
+    },
+    "a09": {
+      "type": "narration",
+      "text": "海菈本來正要把蓋子蓋回去，聽到你這樣說，手停了下來。她望向西邊的沙地，看了好一會兒。",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "兩個人一起造的船，全村只有一艘。十年來一直倒扣在西邊沙地上，沒有下過水。那是溫蒂的船。你們去問的時候，慢慢問。",
+      "en": "Only one boat here was made by two people. It is Wendy's boat. Please be gentle when you ask.",
+      "listen": "gentle",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "西邊沙地上，一艘小船肚子朝天倒扣著。溫蒂坐在旁邊，正在幫別人修一支斷掉的槳。她今年二十六歲，全村的船壞了都找她修，只有眼前這一艘，她從來不讓人碰。",
+      "en": "Wendy fixes boats for the whole village. But she never lets anyone touch this one.",
+      "listen": "never",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "油漆？我的船不用漆，它哪裡也不去。拿去給朵兒的爸爸漆窗子吧。",
+      "en": "Paint? My boat does not need paint. It is not going anywhere.",
+      "listen": "anywhere",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是妳的船底下好乾淨喔。旁邊那幾只箱子都結了蜘蛛網，只有船沒有。",
+      "en": "But your boat is so clean. The boxes have spider webs, and the boat has none.",
+      "listen": "clean",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "溫蒂的耳朵紅了。你蹲下來看，船底的木板滑滑的，今年才上過油。只是兩邊長得不一樣：左半邊刨得很平，每根釘子都釘得好好的；右半邊還是粗的，有一排洞連釘子也沒有。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "sad",
+      "text": "左邊是山姆做的，右邊是我。十六歲那年，我們說好一個人做一半，做完就一起漆成藍色。他那一半做好了，人就走了。",
+      "en": "Sam made the left half. I was making the right half. He finished his half, and then he left.",
+      "listen": "half",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "山姆是海民的孩子，家就在大船上。他十二歲摔斷了腿，在搖來搖去的船上養不好，爸媽就請海菈照顧他，一住就是四年。",
+      "next": "b06b"
+    },
+    "b06b": {
+      "type": "narration",
+      "text": "十年前的一個早上，溫蒂醒來的時候，山姆家的大船已經開走了。她在碼頭上站到中午。過了一個月，她才收到一封信，整封都是用海語寫的。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "determined",
+      "text": "他教過我四十個海語字，我抄成一張字表。那封信，我就照著字表一個一個查。看不懂的，我畫一條線。全村的大人都看過，都說我沒有查錯。",
+      "en": "He taught me forty words. I looked up every word I knew. Everyone said I was right.",
+      "listen": "taught",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "她從工具箱最底下抽出兩張紙。一張是信，一張是她當年翻的，有一半都是畫線。她看得懂的只有這幾句：「妳在睡覺。我沒有說再見。……不要來。我一個人。……我不能等妳了。」",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "芬恩說要幫我看，我沒有答應。以前那麼多大人都點過頭了，我不想再看一次大人點頭。你不知道答案，也沒有同情我。你來念。",
+      "en": "All the grown-ups looked at it and nodded. You don't know the story yet. You read it.",
+      "listen": "read",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "山姆的信",
+      "text": "Dear Wendy,\n\nI am writing this on the ship. We left very early, and you were sleeping. I did not say goodbye. I am sorry.\n\nMy mother is the captain of this ship. My father is the cook. Every summer, we will pass your village on our way north. Our ship is too big, and there are many rocks, so we cannot come in. But my mother says we can stop for one hour.\n\nPlease come out to us in our little boat! Do not come alone. Bring Hella. She knows the rocks.\n\nMy half of the boat is finished. How is your half?\n\nI can't wait to see you!\n\nSam",
+      "glossary": [
+        {
+          "word": "pass",
+          "meaning": "經過"
+        },
+        {
+          "word": "on our way north",
+          "meaning": "往北邊去的路上"
+        },
+        {
+          "word": "alone",
+          "meaning": "自己一個人"
+        },
+        {
+          "word": "finished",
+          "meaning": "做完了"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-upside-down-boat-p01-1",
+          "level": "retrieve",
+          "prompt": "Why can't the ship come into the village?",
+          "choices": [
+            "It has only one hour to go north.",
+            "The captain is angry with the village.",
+            "It is too big, and there are many rocks.",
+            "Hella told the ship not to come in."
+          ],
+          "answer": 2,
+          "explanation": "信上寫著：“Our ship is too big, and there are many rocks, so we cannot come in.” 船太大，礁石又多，so 後面就是結果。“one hour” 說的是可以停多久。"
+        },
+        {
+          "id": "q5-upside-down-boat-p01-2",
+          "level": "infer",
+          "prompt": "Sam writes, “Do not come alone.” What does he want Wendy to do?",
+          "choices": [
+            "Come to the ship with Hella.",
+            "Stay at home and not come.",
+            "Come to the ship by herself.",
+            "Send Hella and stay at home."
+          ],
+          "answer": 0,
+          "explanation": "alone 是「自己一個人」。“Do not come alone.” 四個字要連在一起讀：不要一個人來。下一句 “Bring Hella.” 就說了要帶誰來。只看到 “Do not come” 就停下來，意思會變成相反的。"
+        },
+        {
+          "id": "q5-upside-down-boat-p01-3",
+          "level": "infer",
+          "prompt": "山姆走的那天，為什麼沒有當面說再見？",
+          "choices": [
+            "他在生溫蒂的氣，不想看見她",
+            "他的媽媽不准他下船",
+            "他忘記了，後來才想起來",
+            "船很早就開了，溫蒂還在睡覺"
+          ],
+          "answer": 3,
+          "explanation": "“We left very early, and you were sleeping.” 船走得很早，她還在睡。他後面寫的是 “I am sorry.”，說的是對不起，不是生氣。"
+        },
+        {
+          "id": "q5-upside-down-boat-p01-4",
+          "level": "interpret",
+          "prompt": "“But my mother says we can stop for one hour.” 這一行，溫蒂當年看不懂，只畫了一條線。少了這一行，她最重要的是不知道什麼？",
+          "choices": [
+            "山姆的媽媽是大船的船長",
+            "大船每年夏天會停下來等她",
+            "山姆做的那一半已經完成了",
+            "大船要到北邊去做生意"
+          ],
+          "answer": 1,
+          "explanation": "前面說每年夏天會經過，但是進不來；這一行用 But 一轉，說可以停一個小時。少了這一行，她只知道船進不來，不知道船會停在外面等人。"
+        }
+      ],
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "surprised",
+      "text": "「不要一個人來」……他叫我帶海菈一起去？我看到 not，看到 come，就把後面那個字切開，讀成另外一句了。",
+      "en": "“Do not come alone.” He wanted me to bring Hella. I read it as two sentences!",
+      "listen": "sentences",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "那他沒有生氣！他還說對不起！妳快去找他，順便問他橘子在哪裡！",
+      "en": "Then he was not angry! He even said sorry!",
+      "listen": "sorry",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "sad",
+      "text": "等一下，還有最後一行。can't 是「不能」，wait 是「等」，這兩個字都在他自己教我的字表上。我查了二十遍，不可能查錯。",
+      "en": "Wait. Look at the last line. “Can't” and “wait.” I looked them up twenty times.",
+      "listen": "last",
+      "next": "b12b"
+    },
+    "b12b": {
+      "type": "narration",
+      "text": "她把字表也拿給你看。紙邊都摸得起毛了，四十個字排成四排，每個字旁邊畫著一個小圖。wait 旁邊畫的是一個小人坐在碼頭上，can't 旁邊畫的是一個大叉叉。",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "她真的沒有查錯。可是把信從頭念下來，就覺得很奇怪：他請她來，問她的船做得怎麼樣，為什麼最後一行忽然說不等她了？",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "excited",
+      "text": "“I know! I know!” 我知道那一句！他的意思是……唔！",
+      "en": "I know! I know this one! He means... mmph!",
+      "listen": "means",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "芬恩不知道什麼時候跟來的。他想起溫蒂不要大人幫忙，趕快用兩隻手摀住自己的嘴巴，臉都憋紅了。溫蒂瞪了他一眼，他就一步一步往後退，退到晒魚架後面去。",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "同樣的兩個字，山姆說不定在別的地方也用過。看看他是在什麼時候說的，也許就知道意思了。海菈說，每只桶子都有一塊牌子。",
+      "en": "Maybe Sam used the same words in another place. Let us look at the other tags.",
+      "listen": "another",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "朵兒繞著村子喊了一圈。太陽下山以前，大家把十年來撿到的東西都抱到旗桿底下，有的還在用，有的已經忘了是從哪裡來的。十塊牌子裡，有四塊泡爛了，剩下六塊還看得清楚。",
+      "en": "Everyone brought the things from the barrels. Six of the ten tags were still good.",
+      "listen": "brought",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "hella",
+      "expr": "surprised",
+      "text": "第一年是一包釘子，歸我撿到。我拿來釘門，用掉了三根。……我等一下就去拔下來還。",
+      "en": "The first barrel had nails in it. I used three of them for my door. I will give them back.",
+      "listen": "nails",
+      "next": "c02b"
+    },
+    "c02b": {
+      "type": "narration",
+      "text": "繩子被補網的大叔拿去綁漁網，一綁就是八年，到現在還沒有斷。小旗子插在比爾家的菜園裡，用來嚇海鷗，可是海鷗都愛站在上面。每個人把東西放下來的時候，都有一點不好意思。",
+      "next": "c02c"
+    },
+    "c02c": {
+      "type": "line",
+      "speaker": "dorrie",
+      "text": "去年的刷子是我撿到的！我拿來幫老狗刷毛。牠很喜歡，現在一看到刷子就會自己躺好。",
+      "en": "I used the brush on the old dog. He likes it very much!",
+      "listen": "brush",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "杯子我看過了，裡面是空的。十年都沒有人寄吃的來，好奇怪的人喔。",
+      "en": "I looked in the cup. It is empty. Ten years, and no food!",
+      "listen": "empty",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "桶子上的六塊牌子",
+      "text": "（每塊牌子最上面都寫著 “For our boat.”，最底下都有一個 S。）\n\n【Year 1】 Nails\nYou wrote, “Go! I can't wait!” I read it to everyone on the ship. We stopped for one hour. Maybe you were busy.\n\n【Year 2】 A rope\nI saw your red door. I did not see you.\n\n【Year 4】 A cup\nMy father made orange cake today. I can't wait! I am first in line, and my plate is ready.\n\n【Year 5】 A small flag\nI am taller than my mother now!\n\n【Year 9】 A brush\nMy friends always ask, “Why do you still look for her?” I always say, “She can't wait to see me. She told me.”\n\n【Year 10】 Blue paint\nWe are going north today. In nine days, we will come back this way. My mother never stops on the way south. This is my last summer on the ship. I will look for you.",
+      "glossary": [
+        {
+          "word": "rope",
+          "meaning": "繩子"
+        },
+        {
+          "word": "first in line",
+          "meaning": "排隊排第一個"
+        },
+        {
+          "word": "plate",
+          "meaning": "盤子"
+        },
+        {
+          "word": "taller than",
+          "meaning": "長得比……高"
+        },
+        {
+          "word": "on the way south",
+          "meaning": "往南邊回來的路上"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-upside-down-boat-p02-1",
+          "level": "infer",
+          "prompt": "Look at Year 4. How does Sam feel about the orange cake?",
+          "choices": [
+            "He is angry because the line is long.",
+            "He wants to eat it very much.",
+            "He has no time, so he will not eat it.",
+            "He does not like cake with oranges."
+          ],
+          "answer": 1,
+          "explanation": "他說 “I can't wait!”，後面接著 “I am first in line, and my plate is ready.” 排隊排第一個，連盤子都拿好了，表示他很想吃，已經等不及了。"
+        },
+        {
+          "id": "q5-upside-down-boat-p02-2",
+          "level": "retrieve",
+          "prompt": "When will the ship come back this way?",
+          "choices": [
+            "In one hour.",
+            "Next summer.",
+            "In nine years.",
+            "In nine days."
+          ],
+          "answer": 3,
+          "explanation": "第十年的牌子寫著：“In nine days, we will come back this way.” 是九天以後。“one hour” 是第一年停船的時間。"
+        },
+        {
+          "id": "q5-upside-down-boat-p02-3",
+          "level": "infer",
+          "prompt": "把每年桶子裡的東西和 “For our boat.” 連起來想，山姆最想做什麼？",
+          "choices": [
+            "讓溫蒂把東西賣掉，換一點錢",
+            "把以前跟海菈借的東西還完",
+            "和溫蒂一起把那艘小船做好",
+            "請村子裡的人幫他修理大船"
+          ],
+          "answer": 2,
+          "explanation": "釘子、繩子、刷子、油漆，都是造船用得到的。牌子上每年都寫 “For our boat.”，our 就是他和溫蒂。她那一半還沒有做完，他一年送來一樣。"
+        },
+        {
+          "id": "q5-upside-down-boat-p02-4",
+          "level": "infer",
+          "prompt": "第九年，朋友問山姆為什麼還在找溫蒂。他憑什麼相信溫蒂想見他？",
+          "choices": [
+            "溫蒂寫信跟他這樣說過",
+            "溫蒂每年都在岸上揮手",
+            "海菈託人帶話告訴他的",
+            "溫蒂把刷子洗乾淨還給他"
+          ],
+          "answer": 0,
+          "explanation": "他回答：“She can't wait to see me. She told me.” 第一年的牌子也寫著 “You wrote”。他相信的，是溫蒂寫給他的一封信。"
+        },
+        {
+          "id": "q5-upside-down-boat-p02-5",
+          "level": "evaluate",
+          "prompt": "有人說：「明年夏天再去等船就好了。」為什麼不行？",
+          "choices": [
+            "油漆放到明年就會乾掉",
+            "船長說明年起不再停船",
+            "今年是他在船上的最後一個夏天",
+            "大船明年不會再往北邊去"
+          ],
+          "answer": 2,
+          "explanation": "最後一塊牌子寫著：“This is my last summer on the ship.” 明年大船也許還會來，可是山姆不在上面了。“never stops” 說的是往南回來的時候，不是明年。"
+        }
+      ],
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "六塊牌子排在沙地上，海菈還是聽得頭昏。請你把這些事照發生的先後排給她看。",
+      "items": [
+        "Sam and Wendy start to make a boat.",
+        "The ship leaves while Wendy is sleeping.",
+        "Wendy gets a letter from Sam.",
+        "A barrel of nails comes from the sea.",
+        "Sam is now taller than his mother.",
+        "Dorrie finds a can of blue paint."
+      ],
+      "hint": "先找出信是什麼時候寄來的，再看牌子上的 Year。",
+      "explanation": "船走的時候，信上說 “you were sleeping”。一個月後信才到。Year 1 是釘子，Year 5 他長得比媽媽高，Year 10 才是今天朵兒撿到的油漆。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "testify",
+      "speaker": "woman",
+      "prompt": "溫蒂把她十年前翻的那張紙攤開，壓在旗桿底下。哪幾句翻錯了？拿山姆自己寫的話給她看。",
+      "claims": [
+        {
+          "text": "「妳在睡覺。我沒有說再見。」"
+        },
+        {
+          "text": "「不要來。我一個人。」",
+          "evidence": "bring",
+          "reply": "alone 前面沒有句點，我卻自己加了一個。他是叫我不要一個人來，要帶海菈一起去。"
+        },
+        {
+          "text": "「大船進不來。」"
+        },
+        {
+          "text": "「我不能等妳了。」",
+          "evidence": "cake",
+          "reply": "排第一個，盤子都拿好了……那是等不及要吃啊。他寫給我的，是「我等不及要見妳」！"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cake",
+          "title": "第四年的牌子",
+          "quote": "I can't wait! I am first in line, and my plate is ready."
+        },
+        {
+          "id": "tall",
+          "title": "第五年的牌子",
+          "quote": "I am taller than my mother now!"
+        },
+        {
+          "id": "bring",
+          "title": "山姆的信",
+          "quote": "Do not come alone. Bring Hella."
+        },
+        {
+          "id": "rocks",
+          "title": "山姆的信",
+          "quote": "Our ship is too big, and there are many rocks"
+        }
+      ],
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "旗桿底下忽然很安靜。十年前點過頭的幾個大人，有的看著自己的鞋子，有的去摸老狗的頭。躲在晒魚架後面的芬恩終於把手放開，大大地喘了一口氣。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我有一個地方不懂。第一年的牌子說 “You wrote”。溫蒂，妳也寫過這兩個字給他嗎？",
+      "en": "The first tag says, “You wrote.” Did you write to him, too?",
+      "listen": "wrote",
+      "next": "c06b"
+    },
+    "c06b": {
+      "type": "narration",
+      "text": "朵兒把第一塊牌子舉高，讓大家都看得到。“You wrote, ‘Go! I can't wait!’” 山姆還把這句話念給整艘船的人聽。看他的字，寫到這裡特別大，好像高興得不得了。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "溫蒂的臉一下子白了。她把紙一丟，轉身就往西邊的沙地跑，連鞋子跑掉了一只也沒有回頭撿。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "溫蒂整個人鑽進倒扣的船底下，只露出兩隻腳，一隻有鞋子，一隻沒有。裡面傳來翻箱子的聲音。過了一會兒，她倒退著爬出來，手裡捏著一張摺得很小的紙。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "sad",
+      "text": "收到信那天，我氣得手一直抖。我也用海語回了他一封信，只有一行，託賣鹽的人帶去。這是草稿。",
+      "en": "I was so angry. I wrote back to him, in his language. It was only one line.",
+      "listen": "angry",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "你把草稿打開。紙上只有四個字，寫得很用力，筆尖都戳破了紙：“Go. I can't wait.”",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "字表上會的字，我都用上了。我想說的是：「你走吧，我不等你了。」",
+      "en": "I wanted to say, “Go away. I will not wait for you.”",
+      "listen": "away",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "choice",
+      "prompt": "你把草稿和第一年的牌子排在一起。山姆收到這句話的時候……",
+      "options": [
+        {
+          "text": "「他以為妳在說，妳等不及要見他。」",
+          "next": "d06"
+        },
+        {
+          "text": "「妳寫的是句點，他念成了驚嘆號！」",
+          "next": "d06"
+        }
+      ]
+    },
+    "d06": {
+      "type": "narration",
+      "text": "溫蒂把兩樣東西看過來，又看過去。同樣的幾個字，她是咬著牙寫的，山姆卻笑著念給整艘船的人聽。她張著嘴巴，不知道該哭還是該笑，最後發出一個像打嗝的聲音。",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "所以他高興了十年，妳氣了十年，因為你們寫了一模一樣的話？",
+      "en": "He was happy for ten years. You were angry for ten years. And you both wrote the same words?",
+      "listen": "same",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "每年的那一個小時",
+      "text": "「我看過那艘船。」溫蒂說。\n\n她坐在沙地上，背靠著倒扣的小船，把那只掉了的鞋子抱在懷裡。\n\n「每年夏天都有一天，一艘大白船停在礁石外面。停一個小時就走。我以為它在等潮水。」\n\n第一年，她十七歲。大船停下來的時候，她正在釘自己那一半的船。她認得那面帆，知道是山姆家的船。她把背轉過去，釘得特別大聲，好讓船上的人知道她很忙，一點也不在乎。結果一排釘子全部釘歪了，她拔出來，洞就一直留到現在。\n\n第二年，她躲在紅色的門後面，從門縫看。船上有一個人站在欄杆旁邊，站了很久。她想，那一定是在看風景。\n\n第五年，欄杆旁邊的人拿著一面小旗子，用力揮來揮去。\n\n「我以為他在趕海鷗。」溫蒂說。\n\n幼龍本來想笑，看看她的臉，又忍住了。\n\n後來每到那一天，她就來這裡，替船擦油。她告訴自己，木頭不擦油會裂開，裂了多可惜。她擦得很慢，一定要擦滿一個小時。等她擦完抬起頭，船已經走了。\n\n「我每年都跟自己說，明年就把它劈了當柴燒。」她用手指頭摸著船底，「可是他做的這一半，做得真的很好。你看，十年了，一條縫也沒有。」\n\n海菈不知道什麼時候也來了。她沒有說話，只是攤開手掌，上面是三根剛從門板上拔下來的釘子，有一根彎了，已經敲直了。\n\n「我那扇門，用繩子綁著就好。」海菈說，「船先。」\n\n溫蒂看著那三根釘子，看了很久。然後她站起來，把鞋子穿好，走到船的另一邊去。\n\n「來幫我翻船，」她說，「數到三。」",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "大船九天以後才會回來。今天已經過了一天，剩下八天。從那天傍晚開始，西邊的沙地上一直有敲敲打打的聲音。",
+      "en": "They had only eight days to finish the boat. They started that evening.",
+      "listen": "finish",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "每一樣都用得到",
+      "text": "第一天，船翻過來了，裡面掉出一窩小螃蟹，和一只溫蒂十六歲的時候弄丟的手套。\n\n第二天，山姆送的釘子上場了。以前那一排洞，每一個都釘得直直的。釘到最後少了三根，剛好是海菈拔下來的那三根。\n\n第三天，來了一個補網的大叔。十年前，他是第一個點頭說「妳沒有查錯」的人。他站在旁邊看了很久，才說：「我其實一個海語字也不認識。大家都在點頭，我就跟著點了。」溫蒂沒有罵他，只遞給他一把刨刀。他刨了一整天，手上起了兩個水泡，第二天還是來了，後面跟著另外兩個點過頭的人。\n\n第五天，小船第一次下水。大人把它推到水淺的地方，海菈和溫蒂坐上去，大家在岸上拍手。拍到一半，溫蒂低下頭，看見水從右邊的木板縫裡慢慢冒出來。\n\n「杯子！」朵兒在岸上大叫。\n\n溫蒂抓起第四年的那只杯子，一杯一杯把水舀出去，舀得又快又穩。原來杯子是做這個用的。幼龍看得目瞪口呆，牠一直以為那是拿來裝蛋糕的。\n\n第六天，補好那條縫。第七天，磨木頭。大人刨過的地方，你和朵兒用粗布包著細沙，再磨一遍，磨到臉貼上去也不會刺。繩子綁在船頭，小旗子插在船尾。老狗把刷子叼來，放在溫蒂腳邊，表情有一點捨不得。\n\n到了第八天傍晚，十年來漂上岸的東西，每一樣都在船上找到了自己的位置，只剩下那罐藍色的油漆，還放在沙地上。\n\n朵兒拿起刷子，正要去開蓋子，溫蒂卻伸手把罐子蓋住了。",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "smile",
+      "text": "說好要兩個人一起漆的，就要等兩個人都在。",
+      "en": "We said we would paint it together. So the paint has to wait for him.",
+      "listen": "together",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "還有一個問題。牌子上寫了 “My mother never stops on the way south.” 明天大船不會停。我們得先讓他們看見妳寫的話。",
+      "en": "There is one problem. His mother never stops on the way south. We need a big sign.",
+      "listen": "problem",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "朵兒的爸爸里歐借來一塊舊帆布，攤開來比小船還大。溫蒂拿著炭筆，先在碎紙上打草稿。第一張只寫了一個字：“STOP!”",
+      "next": "d11b"
+    },
+    "d11b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "不行不行！他會以為妳叫他不要來！妳上次就是這樣害自己生氣的。",
+      "en": "No, no! He will think you mean “Stop! Do not come!”",
+      "listen": "mean",
+      "next": "d11c"
+    },
+    "d11c": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "那我寫 “I will wait.”……也不行。他看了會說，她要等，那我明年再來。明年他就不在船上了。",
+      "en": "“I will wait.” No! Then he will say, “Good. I will come next year.”",
+      "listen": "next",
+      "next": "d11d"
+    },
+    "d11d": {
+      "type": "narration",
+      "text": "她寫一張，大家就搶著說會看成什麼意思，寫到最後，沙地上全是撕掉的紙。等她終於寫出一張誰也挑不出毛病的，一陣海風吹過來，把那張草稿也撕成了好幾片。",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "帆布上只能寫一次，不能寫錯。請你把溫蒂要對大船說的話拼回來，左右兩片接成一句。",
+      "title": "給大船看的話",
+      "cols": 2,
+      "pieces": [
+        "SAM! My half of",
+        "the boat is finished.",
+        "First, please stop",
+        "the ship for one hour.",
+        "Then Hella and I will",
+        "come out to you."
+      ],
+      "explanation": "先叫名字，說自己那一半做好了。First 是先請船停下來，Then 是接下來她和海菈才划出去。這次她照著信上說的，沒有一個人來。",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "第九天中午，海面很平。海菈看過潮水，又看過天色，才點頭說可以出海。她和溫蒂穿上軟木背心，坐進小船裡等。帆布掛在兩根長竿中間，每個字都有你的手臂那麼長。",
+      "en": "On the ninth day, the sea was quiet. Hella and Wendy sat in the little boat and waited.",
+      "listen": "quiet",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "hella",
+      "expr": "determined",
+      "text": "小孩全部站在繩子後面，沒有哨聲不准過來。里歐看著你們。我們只划到外面那塊礁石，不管船停不停，一個小時一定回來。",
+      "en": "Children, stay behind the rope. We will be back in one hour.",
+      "listen": "behind",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "北邊的海上出現了一點白，慢慢變成一面大帆。大船順著風，走得很快。它離礁石越來越近，然後，從礁石外面開了過去。它沒有慢下來。",
+      "next": "e03b"
+    },
+    "e03b": {
+      "type": "line",
+      "speaker": "dorrie",
+      "expr": "excited",
+      "text": "來了來了！就是那艘！欄杆那邊有人，旁邊還晒著一排衣服！爸爸，他們離我們這麼遠，看得到帆布上的字嗎？",
+      "en": "There it is! Can they read our sign from there?",
+      "listen": "sign",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "它沒有停！never 就是從來不停……溫蒂都還沒有划出去！",
+      "en": "It is not stopping! She never stops!",
+      "listen": "stopping",
+      "next": "e04b"
+    },
+    "e04b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "再等一下。他們要先看見帆布，才會知道該停下來。那幾個字夠大，欄杆旁邊的人看得到。",
+      "en": "Wait a little. The sailors have to read it first.",
+      "listen": "sailors",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "你看見欄杆旁邊站著一個很高的人。他本來在看溫蒂的紅色大門，後來轉過頭，看見了帆布。他的嘴巴一動一動的，像在一行一行往下念。念到一半，他忽然跳起來，往船尾跑過去。",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "噹！噹！噹！船鐘急急地響起來，大帆嘩啦嘩啦地降下來。那艘從來不在回程停下來的船，歪歪斜斜地在海中間停住了。隔著一大片水，有人用全身的力氣大喊。",
+      "en": "The bell rang. The big sail came down. The ship stopped!",
+      "listen": "rang",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "sailor",
+      "expr": "excited",
+      "text": "“I can't wait! I can't wait!”",
+      "en": "I can't wait! I can't wait!",
+      "listen": "wait",
+      "next": "e07b"
+    },
+    "e07b": {
+      "type": "narration",
+      "text": "他喊得破音了，後面那個字拉得好長好長。旁邊的水手跟著喊，廚子揮著鍋鏟也跟著喊，整艘船的人都在喊同一句話。",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "這一次，岸上每個人都聽懂了。溫蒂也喊了一句一模一樣的，拿起槳就划。海菈在船頭看著水底下的礁石，一下指左邊，一下指右邊。小船去的時候坐兩個人，回來的時候坐了三個。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "兩封信",
+      "text": "山姆比溫蒂高出一個頭。他踩上沙灘，走了兩步，就跌坐在地上。\n\n「船坐太久了，」他說，「地不會搖，我反而站不穩。」\n\n他從懷裡拿出一張紙，攤開來有四條很深的摺痕，中間都快斷了。“Go. I can't wait.” 溫蒂也拿出她的那一封。兩張紙並排放在小船的船底上。\n\n溫蒂從頭說起。說她怎麼查字表，怎麼把一句話切成兩句，怎麼氣得把筆尖戳斷。山姆聽到一半，肩膀就開始抖。他笑到趴在船上，笑到眼淚都流出來。\n\n「我跟全船的人說，她寫得這麼用力，紙都破了，」他說，「一定是太想見我了。」\n\n笑著笑著，他慢慢不笑了。\n\n「所以第一年，妳背對著我，是在生氣？」\n\n「對。」\n\n「第五年呢？我揮了一個小時的旗子。」\n\n「我以為你在趕海鷗。」\n\n山姆又想笑，又笑不出來。他低頭看那艘小船，看右半邊新釘的木板，看那一排剛剛補滿的洞，又看左半邊。他用手摸了摸自己十年前刨的木頭，發現滑滑的，沾了滿手的油。\n\n「這個，」他說，「不是這幾天擦的。」\n\n溫蒂把臉轉開。「木頭不擦油會裂開。」\n\n「妳氣了十年，也擦了十年？」\n\n「我先生氣，再擦油。」溫蒂說，「兩件事又沒有衝突。」\n\n幼龍一直蹲在旁邊等，等到現在才找到機會開口。牠問的是一件很重要的事。\n\n山姆拍了一下額頭，從背後的袋子裡拿出一個布包。打開來，是一塊壓扁的橘子蛋糕。\n\n「我爸爸每年都多烤一塊，」他說，「每年都是我替妳吃掉的。」",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "line",
+      "speaker": "sailor",
+      "expr": "smile",
+      "text": "我媽媽說，她開了三十年的船，往南走的時候從來沒有停過。她叫我告訴妳，今天是第一次。",
+      "en": "My mother never stops on the way south. Today was the first time.",
+      "listen": "first",
+      "next": "e09b"
+    },
+    "e09b": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "你媽媽停了，我就要謝謝她。我看船看了六十年，還沒有看過哪一艘停得這麼難看的。",
+      "en": "I have watched ships for years. That was the worst stop I ever saw. Please thank your mother for me.",
+      "listen": "worst",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "narration",
+      "text": "溫蒂終於把那罐藍漆打開。兩個人一人一邊，各漆自己做的那一半。漆到船頭，剩下一塊空白，要寫上船的名字。兩個人都停下來，一起看著你。",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "這艘船等了十年，該叫什麼名字？",
+      "options": [
+        {
+          "text": "“CAN'T WAIT”。以後誰看見，都不會再讀錯。",
+          "next": "f01"
+        },
+        {
+          "text": "“ONE HOUR”。每年的那一個小時，都要記得。",
+          "next": "g01"
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "text": "溫蒂寫 CAN'T，山姆寫 WAIT。他寫完最後一筆，就跑去對大船揮旗子。船上的人好像早就猜到了，把一只舊皮箱用繩子慢慢放下來。他本來要等夏天過完才下船，現在他說，等不及了。",
+      "en": "Sam did not go back to the ship. He could not wait until the end of summer.",
+      "listen": "until",
+      "next": "f01b"
+    },
+    "f01b": {
+      "type": "narration",
+      "text": "皮箱裡有三件衣服、一頂帽子，還有一疊紙。那是十年來寫木牌打的草稿，每一塊牌子他都先寫過三遍。溫蒂坐在沙地上，一張一張念。念到第三年，她忽然抬起頭來。",
+      "next": "f01c"
+    },
+    "f01c": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "surprised",
+      "text": "第三年的桶子裡裝的是橘子？可是那一只漂上來的時候，蓋子已經開了，裡面只有幾粒籽啊！",
+      "en": "There were oranges in the third barrel? We found only some seeds!",
+      "listen": "seeds",
+      "next": "f01d"
+    },
+    "f01d": {
+      "type": "narration",
+      "text": "大家慢慢轉過頭，看著海鷗。屋頂上的海鷗也看著大家。幼龍走到屋簷底下，抬頭對牠們說了好久的話，聽起來很不客氣。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "smile",
+      "text": "住我家隔壁的空屋。先說好，明天早上就要開工，全村還有三艘船等著修。",
+      "en": "You can live next door. We have three boats to fix, and we start tomorrow morning.",
+      "listen": "tomorrow",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "named-cant-wait",
+      "title": "等不及",
+      "thought": {
+        "saw": "每年漂來的桶子，裝的都是造船用的東西。",
+        "guessed": "我們猜是貨，溫蒂猜山姆不想等她了。",
+        "but": "可是他要吃蛋糕的時候，也寫 can't wait，還排第一個。",
+        "so": "原來那句話是「等不及」。兩個人都寫過，一個很想見面，一個在生氣。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    },
+    "g01": {
+      "type": "narration",
+      "text": "溫蒂寫 ONE，山姆寫 HOUR。一個小時快到了，他要先回大船，陪爸爸媽媽走完最後一個夏天。海菈划船送他回去。他站在小船上，一直揮手，這次溫蒂也站在沙灘上，兩隻手一起揮。",
+      "en": "Sam went back to the ship for the rest of the summer. This time, they both waved.",
+      "listen": "waved",
+      "next": "g01b"
+    },
+    "g01b": {
+      "type": "narration",
+      "text": "大船升起帆，比平常晚了一個小時才往南走。溫蒂沒有回去做事，她把鞋子脫了，走到水剛好碰到腳踝的地方，一直看到那面帆變成一個小白點。",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "smile",
+      "text": "他說秋天就下船，來跟我學修船。他還說會先寫信。我跟他說，寫好了先念三遍，不可以有兩種意思。",
+      "en": "He will be back in the fall. He will write to me first.",
+      "listen": "fall",
+      "next": "z02"
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "named-one-hour",
+      "title": "一個小時",
+      "thought": {
+        "saw": "一艘大船每年停在礁石外面，停一個小時就走。",
+        "guessed": "溫蒂以為，那艘船只是在等潮水。",
+        "but": "可是牌子上寫著 We stopped for one hour，還問她是不是很忙。",
+        "so": "原來那一個小時是停給她的。她只要轉過身，就看得到。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

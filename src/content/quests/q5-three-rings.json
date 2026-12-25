@@ -1,0 +1,602 @@
+{
+  "questId": "q5-three-rings",
+  "title": "三聲鈴",
+  "curriculum": [
+    "英 Ac-III-1",
+    "英 Ad-III-2",
+    "英 D-III-2",
+    "英 D-III-3"
+  ],
+  "grade": 5,
+  "thread": "daily",
+  "status": "published",
+  "zone": "thunder-cliff",
+  "giver": "芬恩",
+  "note": "暴風雪的晚上，芬恩倒在石屋門口，有人搖了三聲鈴，門才打開。三張海語字條都說，搖鈴的不是自己。",
+  "needs": [
+    "done:ch-g5-cliff-line"
+  ],
+  "cast": {
+    "finn": "芬恩",
+    "shepherd": "葛妲",
+    "nisha": "妮莎"
+  },
+  "beats": [
+    {
+      "object": "finn",
+      "at": "a01",
+      "until": "b01",
+      "objective": "芬恩蒙著眼睛，坐在路邊跟一塊石頭說早安。去看看他怎麼了"
+    },
+    {
+      "object": "guest-board",
+      "at": "b01",
+      "until": "c01",
+      "objective": "那天晚上借宿的三個人，走以前都留了字條。到葛妲的石屋，看門邊的借宿板"
+    },
+    {
+      "object": "sheep-gray",
+      "at": "c01",
+      "until": "d01",
+      "objective": "石屋門口有兩種腳印。跟著只有兩個腳趾頭的那一種走",
+      "trail": {
+        "mark": "hoof",
+        "way": [
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            18
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            8,
+            22
+          ]
+        ],
+        "others": [
+          {
+            "mark": "boot",
+            "way": [
+              [
+                9,
+                13
+              ],
+              [
+                9,
+                24
+              ]
+            ],
+            "note": "三雙大人的靴子，一路往山下走，沒有回頭。"
+          }
+        ]
+      }
+    },
+    {
+      "object": "home-table",
+      "at": "d01",
+      "objective": "鹽販中午就要下山。回石屋的長桌，幫芬恩把謝謝的信寫好"
+    }
+  ],
+  "changes": [
+    {
+      "object": "sheep-gray",
+      "talk": [
+        "小灰聞聞你的口袋，沒有鹽。牠還是讓你摸了一下頭，大概是看在芬恩的面子上。"
+      ]
+    },
+    {
+      "object": "guest-board",
+      "talk": [
+        "三張字條旁邊多了一張新的，字歪歪的，是芬恩蒙著眼睛寫的：“Thank you.” 最後一筆寫到木板外面去了。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "“Good morning, my friend!” 芬恩坐在路邊的貨箱上，很有精神地對著一塊大石頭說早安。他的眼睛上蒙著一條白布，在腦袋後面打了一個大大的結。石頭當然沒有回答他。",
+      "en": "Finn is sitting on a box. There is a white cloth over his eyes. He is talking to a stone.",
+      "listen": "cloth",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "芬恩，那是石頭，我們在這邊啦！你的眼睛怎麼了？",
+      "en": "Finn, that is a stone! What happened to your eyes?",
+      "listen": "happened",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "前天我在雪地上走了一整天，太陽照著雪，亮得不得了。到了傍晚，兩隻眼睛又紅又痛，眼淚一直流，什麼都看不清楚。葛妲叫我蒙兩天，明天就可以拿下來。",
+      "en": "I walked on the bright snow all day, and my eyes hurt. I must cover them for two days.",
+      "listen": "bright",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "偏偏那天晚上來了暴風雪。芬恩看不見路，走著走著跌了一跤，就爬不起來了。葛妲和妮莎不在家，她們去坡下幫鄰居的母羊接生。石屋先借給三個要下山的海民過夜，昨天天還沒亮，那三個人就走了。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "我只記得三件事。有一個暖暖的東西靠著我的臉，有人搖鈴，搖了三聲，然後有人把我抱進屋子裡。醒來的時候，我蓋著一條不認識的毯子。",
+      "en": "I remember three things. Something warm was near my face. A bell rang three times. Then someone carried me in.",
+      "listen": "warm",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "他從懷裡拿出一只布袋，兩隻手捧著。那是他最好的一包海鹽，又白又細，本來要賣給城裡的大廚師。袋子的一個角破了洞，摸起來溼溼的，他說大概是跌倒的時候勾到石頭。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "determined",
+      "text": "這包鹽，我要送給救我的那個人。鹽販今天中午下山，追得上他們。可是他們有三個人，鹽只有一包。你說，我該送給誰？",
+      "en": "I want to give this salt to the person who saved me. But there were three people. Who was it?",
+      "listen": "person",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "來葛妲家借宿的人，走以前都會在門邊的木板上留一張字條。他們三個說不定也寫了。",
+      "en": "Guests always leave a note on the board. Let us go and look.",
+      "listen": "note",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "smile",
+      "text": "“Read it to me, please!” 你念，我聽。我猜，一定是那個高高的男人！抱我進去的就是他，他的手臂跟船桅一樣粗。",
+      "en": "Read it to me, please! I think it was the tall man. He carried me in.",
+      "listen": "tall",
+      "next": "t00"
+    },
+    "t00": {
+      "type": "tale",
+      "title": "芬恩講了二十遍的故事",
+      "text": "從石頭那裡走到石屋，只有幾十步路，芬恩卻可以把整件事從頭到尾再講一遍。葛妲說，這是第二十一遍了。\n\n「你們想想看，」他扶著你的肩膀，一邊走一邊比手畫腳，「風雪那麼大，連狼都不出門。有一個人，聽見遠遠的地方有人倒下去。咚！他馬上跳起來！」\n\n「在屋子裡聽得到嗎？」幼龍問。\n\n「勇敢的人耳朵都很好。」芬恩說，「他衝進風雪裡，找到我，把我揹到門口。可是他自己也沒有力氣了，門又鎖著，他就用最後一點力氣，搖鈴！一聲！兩聲！三聲！」\n\n「昨天你說他是用爬的。」葛妲在前面說。\n\n「爬著衝。」芬恩說，「他長得很高，有鬍子，鬍子上都是冰。他一定不愛說話。你們知道嗎，真正勇敢的人都不愛說話，所以他救了人，一句話也不提就走了。」\n\n他停下腳步，摸了摸懷裡的鹽袋，聲音忽然變小了。\n\n「我從三燈港走到這裡，走了十幾年。在路上跌倒，自己爬起來，這種事很多次。」他說，「跌倒了，有人來開門，這是第一次。」\n\n葛妲沒有再笑他。她把手伸過來，拉了他一把，免得他撞上門柱。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "葛妲的石屋裡，爐火燒得正旺。你牽著芬恩的袖子，走到門邊的借宿板前面。板子上釘著三張新的紙，全是海語，每一張的字都不一樣。葛妲拿著湯勺走過來，跟著你一起看。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "我一個字也看不懂。不過最後那張畫了一碗湯，我知道是誰寫的。他把我的洋蔥全煮了。煮得很好喝，所以我沒有生氣。",
+      "en": "I cannot read them. But one man used all my onions. The soup was good, so I am not angry.",
+      "listen": "onions",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "三張字條",
+      "text": "【The tall man】\nI was sleeping. A bell rang three times, very near the door. It was a small, high bell. It stopped before I opened the door. Finn was lying on the step, and both his hands were inside his coat. There was nobody else. I carried him in.\n\n【The woman in the green hat】\nWe did not put his cold hands near the fire. I held them in warm wool until they were pink again. He said, “Thank you, thank you,” in his sleep! After that, I gave him my blanket.\n\n【The old cook】\nWhile the others were sleeping, I made onion soup. Then I opened the door to get some clean snow. There were small marks around the step. Each foot had two toes! They came from the animals' pen, and they went back there. We left before sunrise. Thank you for the onions.",
+      "glossary": [
+        {
+          "word": "step",
+          "meaning": "門口的臺階"
+        },
+        {
+          "word": "wool",
+          "meaning": "羊毛"
+        },
+        {
+          "word": "blanket",
+          "meaning": "毯子"
+        },
+        {
+          "word": "marks",
+          "meaning": "印子，痕跡"
+        },
+        {
+          "word": "toes",
+          "meaning": "腳趾頭"
+        },
+        {
+          "word": "animals' pen",
+          "meaning": "關動物的圍欄"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-three-rings-p01-1",
+          "level": "infer",
+          "prompt": "How do we know that Finn did not ring the bell?",
+          "choices": [
+            "He was sleeping in the bed.",
+            "He came after the bell stopped.",
+            "He was still far from the house.",
+            "His hands were inside his coat."
+          ],
+          "answer": 3,
+          "explanation": "高個子的男人開門就看見：“both his hands were inside his coat.” 芬恩的兩隻手都在外套裡面，沒有辦法拉鈴。他那時候已經躺在臺階上了，不在屋裡，也不在遠處。"
+        },
+        {
+          "id": "q5-three-rings-p01-2",
+          "level": "retrieve",
+          "prompt": "What did the woman do before she gave Finn her blanket?",
+          "choices": [
+            "She held his hands in warm wool.",
+            "She put his hands near the fire.",
+            "She made some onion soup.",
+            "She carried him into the house."
+          ],
+          "answer": 0,
+          "explanation": "字條最後寫 “After that, I gave him my blanket.” that 指的是前面做的事：“I held them in warm wool until they were pink again.” 她還特別說，“We did not put his cold hands near the fire.”"
+        },
+        {
+          "id": "q5-three-rings-p01-3",
+          "level": "infer",
+          "prompt": "高個子的男人打開門的時候，鈴聲怎麼樣了？",
+          "choices": [
+            "還在響，而且越來越快",
+            "他一開門，鈴才開始響",
+            "已經停了，外面也沒有別的人",
+            "響了三聲，又接著響三聲"
+          ],
+          "answer": 2,
+          "explanation": "“It stopped before I opened the door.” before 告訴我們先後：鈴先停，門才開。他還說，外面沒有別的人，所以他沒有看見是誰搖的。"
+        },
+        {
+          "id": "q5-three-rings-p01-4",
+          "level": "interpret",
+          "prompt": "老廚子特別寫下 “Each foot had two toes!”，後面還加了驚嘆號。他最想說什麼？",
+          "choices": [
+            "那個人在雪地上沒有穿鞋子",
+            "留下腳印的，根本就不是人",
+            "芬恩的腳凍傷了，要趕快看",
+            "腳印太小，應該是小孩子的"
+          ],
+          "answer": 1,
+          "explanation": "每隻腳只有兩個腳趾頭，人不會這樣。後面又寫腳印從 “the animals' pen” 來，也回那裡去。他覺得很奇怪，所以加了驚嘆號。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "高個子抱我進來，戴綠帽子的女士幫我把手弄暖，老廚子煮湯……可是他們都沒有說是自己搖鈴的。那個有鬍子、不愛說話的人呢？",
+      "en": "One man carried me, the woman warmed my hands, and the cook made soup. But who rang the bell?",
+      "listen": "cook",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "芬恩聽得頭都昏了。三個人各寫各的，while、before、after 混在一起。請你把那一夜照先後排給他聽。",
+      "items": [
+        "A small bell rings three times.",
+        "The tall man opens the door.",
+        "The woman holds Finn's cold hands.",
+        "Finn gets a blanket.",
+        "The old cook goes out to get snow.",
+        "The three guests go down the mountain."
+      ],
+      "hint": "before 後面的事比較晚；after that 前面的事比較早。",
+      "explanation": "鈴停了，門才開。手暖了以後（after that）才蓋毯子。別人睡著的時候，老廚子起來煮湯，再出門拿雪，看見腳印。三個人在日出以前離開。",
+      "next": "b03b"
+    },
+    "b03b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "會不會是風搖的？門上不是有一只鈴嗎？",
+      "en": "Maybe the wind rang the bell on the door?",
+      "listen": "wind",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "不是風。門上那只是我的羊鈴，又大又沉，聲音沙沙的。而且那天晚上，我把它帶下坡去了，那時候門上什麼也沒有。",
+      "en": "It was not my bell. My bell is big and low, and I took it with me that night.",
+      "listen": "low",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你又看了一次字條。高個子寫的是 “a small, high bell”，小小的，聲音很高，跟葛妲的羊鈴剛好相反。你打開門，低頭看臺階。前天夜裡以後就沒有再下雪，門口的雪地上，密密的都是印子。",
+      "en": "The note says “a small, high bell.” You look at the snow near the door.",
+      "listen": "high",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "有大腳印，有小腳印！小的這種，前面分成兩半，真的只有兩個腳趾頭！我們去找兩個腳趾頭的人！",
+      "en": "Big marks and small marks! The small ones have two toes. Let us find them!",
+      "listen": "small",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "跟著腳印走可以，不要跑。雪底下有的地方結了冰。芬恩，你抓好孩子的肩膀，不要又去跟石頭講話。",
+      "en": "Follow the marks, but do not run. There is ice under the snow.",
+      "listen": "ice",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "大腳印有三排，都是靴子，往山下去了。小腳印只有一排，繞著臺階走了一圈又一圈，有一塊雪都被踩平了，好像在那裡站了很久。然後，它不慌不忙地往西邊走。",
+      "en": "The small marks go around the step many times. Then they go to the west.",
+      "listen": "around",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "腳印穿過大路，停在羊圈旁邊。一隻灰色的小羊站在那裡嚼草，牠抬起頭看你們，脖子上叮的一聲，又細又高。芬恩本來扶著你的肩膀，一聽到這個聲音，馬上站直了。",
+      "en": "The marks stop near a small gray sheep. It has a little bell on its neck.",
+      "listen": "neck",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "surprised",
+      "text": "“That is it! That is the bell!” 就是這個聲音！那天晚上，就在我的耳朵旁邊！",
+      "en": "That is it! That is the bell!",
+      "listen": "bell",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "nisha",
+      "expr": "surprised",
+      "text": "是小灰？前天晚上，羊圈的門被風吹開，早上我看到牠站在外面，還罵了牠一頓。原來牠跑去救人了！",
+      "en": "It was Little Gray! The wind opened the gate that night. I was angry with her in the morning.",
+      "listen": "gate",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "小灰好厲害！牠看到芬恩跌倒，就跑到門口去搖鈴，叫人快點出來救他！",
+      "en": "Little Gray saw Finn, so she ran to the door and rang the bell for help!",
+      "listen": "help",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "妮莎抱著小灰的脖子，一直跟牠說對不起。芬恩感動得鼻子都紅了。他慢慢跪下來，從懷裡拿出那包最好的海鹽，兩隻手捧到小灰面前。「這包鹽，」他說，「我找到該送的人了。該送的羊。」",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "叮、叮、叮",
+      "text": "小灰根本沒有聽他把話說完。\n\n牠一聞到鹽，眼睛就亮了，整顆頭往前一鑽，鼻子準準地鑽進布袋破掉的那個角。那個洞的大小，跟牠的嘴巴一模一樣。\n\n牠伸出舌頭，舔了一下。\n\n叮。\n\n脖子上的鈴響了。牠把鹽吞下去，又舔一下。\n\n叮。\n\n再一下。\n\n叮。\n\n然後牠停下來，嚼了嚼，抬起頭看看四周，好像在看有沒有人要來搶。大家都不說話。風把羊圈的門吹得咿呀響了一聲。\n\n「三聲。」妮莎說。\n\n「停了。」希爾薇說。\n\n芬恩還捧著那只袋子。他雖然看不見，手指頭倒是摸得很清楚：袋角溼溼的，布邊被舔得又薄又毛，跟石頭一點關係也沒有。\n\n「所以那天晚上，」他慢慢地說，「我躺在臺階上，快要凍僵了，有一個暖暖的東西靠著我的臉……」\n\n「牠在舔你的鹽。」妮莎的聲音很小。\n\n「牠搖鈴搖了三聲……」\n\n「牠舔了三下。」\n\n「牠不是去叫人，」幼龍終於想通了，「牠是在吃宵夜！」\n\n小灰聽見大家都在說牠，得意地又舔了一下。叮。\n\n芬恩的肩膀開始發抖。幼龍以為他哭了，緊張地跑到前面去看。他沒有哭。他笑得坐到雪地上，笑得白布都歪了，露出一隻紅紅的眼睛，又趕快蓋回去。\n\n「我跟每一個人都說，」他一邊喘一邊說，「我說，有人聽見我快要死了，冒著大雪跑來搖鈴。我說了兩天！我連那個人的長相都想好了，他還有鬍子！」\n\n小灰有鬍子。只有幾根。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "那我現在不知道了。牠只是想吃鹽，根本沒有想要救我。那牠到底算不算救了我呢？",
+      "en": "Now I don't know. She only wanted my salt. Did she save me, or not?",
+      "listen": "wanted",
+      "next": "ch0"
+    },
+    "ch0": {
+      "type": "choice",
+      "prompt": "大家都看著小灰，小灰看著鹽。你說……",
+      "options": [
+        {
+          "text": "「牠沒有想要救你。可是牠的鈴響了，門才會開。」",
+          "next": "c07"
+        },
+        {
+          "text": "「牠搖鈴，三個人開門、暖手、煮湯。少一個都不行。」",
+          "next": "c07"
+        }
+      ]
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "羊就是羊，牠想的只有鹽。不過羊的身體是熱的，牠在你旁邊擋著風，你的臉才沒有凍傷。你要謝牠，牠也不會覺得奇怪。",
+      "en": "A sheep is a sheep. She was thinking about salt. But she was warm, and she stood between you and the wind.",
+      "listen": "between",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "nisha",
+      "text": "牠身上有羊味，嘴巴有草味，舌頭還刺刺的。芬恩，你都沒有發現那不是人喔？",
+      "en": "She smells like a sheep. Didn't you know?",
+      "listen": "smells",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "我以為是那位英雄趕路趕得太累，好幾天沒有洗澡。我不好意思說出來。",
+      "en": "I thought the hero needed a bath. I was too polite to say it.",
+      "listen": "polite",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "芬恩靠著羊圈坐了一會兒，伸手去摸小灰的背。毛又厚又暖，跟他記得的一模一樣。小灰舔夠了，就踩過他的靴子，頭也不回地去吃草了。芬恩把破掉的袋角捏緊，站起來說，他想回石屋去。",
+      "en": "Finn touched the sheep. It was thick and warm, just like that night.",
+      "listen": "touched",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "回到石屋，芬恩把海鹽倒在長桌上，用手摸著分成四堆，三堆大的，一堆小的。大的三堆包起來，要送給那三個人。小的那一堆是小灰的，因為牠已經先吃過了。",
+      "en": "Finn made three big bags of salt for the guests, and one small bag for Little Gray.",
+      "listen": "guests",
+      "next": "d01b"
+    },
+    "d01b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "本來只有一包，分一分就有四包了！我以後的蛋糕也要這樣分……還是不要好了，會變小塊。",
+      "en": "One bag is now four bags! I will not do that with my cake.",
+      "listen": "bags",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "我還要寫一封信。我蒙著眼睛寫，一句寫在兩張小紙上，應該不會寫歪……咦，剛剛是誰把門打開？我的紙呢？",
+      "en": "I will write a letter, too. Who opened the door? Where are my papers?",
+      "listen": "letter",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "妮莎正好開門進來，一陣風把六張小紙片全部吹到地上。芬恩急得在桌上亂摸，鹽販已經在外面牽驢子了。每個人做過什麼，你剛剛才排過一遍。",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "一句話被拆成兩張紙。請你照三張字條的順序，先謝高個子，再謝戴綠帽子的女士，最後謝老廚子。",
+      "title": "芬恩的信",
+      "cols": 2,
+      "pieces": [
+        "You opened the door after",
+        "you heard three rings.",
+        "You held my cold hands",
+        "until they were pink.",
+        "I finished your onion soup",
+        "before I could see it."
+      ],
+      "explanation": "高個子聽見三聲鈴以後（after）才開門；女士一直握著，直到（until）手變成粉紅色；芬恩眼睛蒙著，還沒看到湯長什麼樣子（before），就把湯喝光了。",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "鹽販把三包鹽和信塞進驢子背上的袋子裡，趁著天氣好，往山下走了。芬恩站在門口，對著鈴鐺的聲音一直揮手，揮的方向差了一點點。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "山下的回信",
+      "text": "傍晚，鹽販牽著空驢子回來了。那三個人走得腿痠，在山腳下的客棧多住了一天，他剛好追上。他們收到鹽，很高興，馬上借了筆，每個人都寫了幾句，要他帶回來。\n\n芬恩坐得直直的，等你念。\n\n第一張是老廚子的：\n\n“I used your salt in the soup tonight. Now it is a very good soup.”\n\n「我就說這包鹽是最好的！」芬恩拍了一下桌子。\n\n第二張是戴綠帽子的女士寫的：\n\n“You can keep the blanket. You talk a lot when you are sleeping. You sold me a fish three times.”\n\n妮莎笑得把臉埋進手臂裡。芬恩的耳朵慢慢紅了。\n\n第三張是那個高個子的男人。他的字很大，寫得有點不好意思：\n\n“I am sorry. I did not open the door to help you. I opened it because I was angry. That bell was too loud, and I wanted to sleep!”\n\n你念完了，屋子裡靜了一下。\n\n「他也不是要來救我的？」芬恩說。\n\n「他是要去罵人的。」幼龍說。\n\n可是紙的背面還有一行。你翻過來，才看到：\n\n“Then I saw your face. I forgot to be angry.”\n\n芬恩請你把這一行再念一次。你念了。他又請你念了一次。然後他把三張紙疊整齊，小心地放進懷裡，就是原來放鹽的那個地方。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "我想了一整天。下次再有人倒在門口，不會剛好帶著一包鹽，也不會剛好有一隻羊跑出來。我家的門，要改一改。",
+      "en": "Next time, there may be no sheep. I must change something about my door.",
+      "listen": "door",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "葛妲拿出一只小銅鈴，問大家要掛在哪裡、怎麼掛。",
+      "options": [
+        {
+          "text": "掛得低低的，綁一條長繩子，再寫一塊牌子，躺著也拉得到。",
+          "next": "f01"
+        },
+        {
+          "text": "掛在門邊，底下放一碗鹽。讓小灰天天來，天天響。",
+          "next": "g01"
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "text": "妮莎量了又量，還叫幼龍躺在臺階上，伸長爪子試試看。芬恩念，你寫，木牌上只有四個大字：“PLEASE RING. ANY TIME.”",
+      "en": "The sign says, “Please ring. Any time.”",
+      "listen": "sign",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "smile",
+      "text": "“Any time” 就是什麼時候都可以，半夜也可以，下雪也可以。海上的船看得懂這種話，山上的人現在也看得懂了。",
+      "en": "Any time. At night, or in the snow. Any time is fine.",
+      "listen": "fine",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "narration",
+      "text": "第二天早上，葛妲把白布解下來。芬恩眨了好幾次眼睛，第一個看到的是小灰，牠正站在門口，嘴裡咬著新鈴的繩子，用力一拉。",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "ring-any-time",
+      "title": "什麼時候都可以",
+      "thought": {
+        "saw": "有人搖了三聲鈴，可是三個人都說不是自己。",
+        "guessed": "芬恩猜，一定是抱他進去的高個子救了他。",
+        "but": "可是門打開以前，鈴就停了，雪地上還有兩個腳趾頭的腳印。",
+        "so": "原來是小灰在舔鹽，舔一下就響一聲。門口真的需要一只鈴。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    },
+    "g01": {
+      "type": "narration",
+      "text": "木碗釘在門邊，妮莎在碗裡放了一小塊鹽。小灰半天都等不了，踩著雪就來了。牠低頭舔一下，頭頂碰到門邊的鈴，脖子上的鈴也跟著響，叮叮，一高一低。",
+      "en": "Little Gray came for the salt, and both bells rang.",
+      "listen": "both",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "nisha",
+      "text": "這樣奶奶每天都要起來開好幾次門。我說太麻煩了，奶奶說，聽到鈴聲就開門，又不用先問是誰。",
+      "en": "Grandma will open the door every time. She will not ask who it is first.",
+      "listen": "ask",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "narration",
+      "text": "第二天早上，葛妲把白布解下來。芬恩眨了好幾次眼睛，慢慢看清楚這個屋子：長桌，爐火，還有門口那隻羊。他站起來，很正式地對小灰鞠了一個躬。小灰打了一個嗝。",
+      "next": "z02"
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "salt-by-the-door",
+      "title": "每一次都開門",
+      "thought": {
+        "saw": "鹽袋破了一個角，摸起來還溼溼的。",
+        "guessed": "芬恩以為是被石頭勾破的，幼龍以為小灰去搖鈴求救。",
+        "but": "可是小灰每舔一下鹽，脖子上的鈴就響一聲，剛好三聲。",
+        "so": "原來牠只是在吃鹽。牠沒有想救人，門還是因為牠開了。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}
