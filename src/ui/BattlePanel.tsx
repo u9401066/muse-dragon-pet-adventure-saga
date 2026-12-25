@@ -233,7 +233,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
                 {tools.heal > 0 && duel.hp < PLAYER_HP && <button type="button" onClick={drink}>喝熱湯<small>剩 {tools.heal}</small></button>}</div>}
               <div className="question-text"><span className="question-rank">{gradeLabel(exam)} · {difficultyLabel[q.difficulty]}</span><p className="prompt">{q.prompt}</p></div>
               {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" />}
-              <div inert={playing}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>
+              <div inert={playing} className={s.choices.every(c => c.length <= 12) ? 'brief-options' : undefined}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>
               {picked !== null && <p className="why" ref={why}>{q.explanation}</p>}
             </div>
             <div className={picked === null ? 'skills' : 'skills next'}>

@@ -26,6 +26,12 @@
   .battle .desk { line-height: 1.4; padding-top: 7px; gap: 6px; }
   .battle .warn { top: 82px; font-size: 13px; }
   .battle .prompt { font-size: 17px; line-height: 1.45; }
+  /* 兩行放得下的選項並排，留出技能列。長句維持單欄捲動。 */
+  .battle .brief-options .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .battle .brief-options .choice {
+    min-height: 46px; padding: 5px 8px; font-size: calc(16px * var(--t));
+    line-height: 1.35; text-wrap: balance; overflow-wrap: anywhere;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .words .known { animation: ink-write .42s ease-out; }
