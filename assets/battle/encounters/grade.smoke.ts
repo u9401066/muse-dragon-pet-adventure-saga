@@ -14,7 +14,7 @@ for (const file of files) {
   const bank = questionFileSchema.parse(file);
   for (const q of bank.questions) grades.set(q.id, bank.grade);
 }
-const gradeOf = (id: string) => grades.get(id) ?? Number(/^math-g(\d)-/.exec(id)?.[1]);
+const gradeOf = (id: string) => grades.get(id) ?? Number(/^[a-z]+-g(\d)-gen-/.exec(id)?.[1]);
 const subjectOf = (id: string) => lookup(id)?.subject;
 
 test('每種失名者都標實際題庫年級，題目和氣息對得上', () => {

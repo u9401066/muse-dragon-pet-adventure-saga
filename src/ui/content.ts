@@ -20,7 +20,7 @@ import { BREATH, type Breath } from '../engine/breath.ts';
 import { guardOf, levelsOf } from '../engine/hearts.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
 import { trialGrade } from '../engine/duel.ts';
-import { mathBatch, mathById } from '../engine/mathgen.ts';
+import { madeBatch, madeById, SUBJECTS_MADE } from '../engine/made.ts';
 import { objectsOf } from '../engine/map.ts';
 import type { Content } from '../save/actions.ts';
 import type { Subject } from '../save/types.ts';
@@ -77,9 +77,9 @@ export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>, w
   const all = banks.filter((b) => b.subject === KIND_SUBJECT[foe.kind] && b.grade === foe.level).flatMap((b) => b.questions);
   // 先出沒答對過的；剩太少時才混入舊題
   const fresh = all.filter((q) => !seen[q.id]);
-  if (KIND_SUBJECT[foe.kind] !== 'math') return fresh.length >= 30 ? fresh : all;
-  // 數學另外現出新題；答錯過的現出題要放回來，錯題才劃得掉
-  const made = mathBatch(foe.level, 1, Math.random), again = wrong.flatMap((id) => { const q = id.startsWith(`math-g${foe.level}-`) ? mathById(id) : undefined; return q ? [q] : []; });
+  // 會自己出題的科目另外現出新題；答錯過的現出題要放回來，錯題才劃得掉
+  const subject = KIND_SUBJECT[foe.kind], made = madeBatch(subject, foe.level, 1, Math.random);
+  const again = wrong.flatMap((id) => { const m = madeById(id); return m?.subject === subject && m.grade === foe.level ? [m.question] : []; });
   return [...(fresh.length + made.length >= 30 ? fresh : all), ...made, ...again];
 };
 
@@ -100,13 +100,13 @@ export const heartFoe = (b: Breath, layer: number, won: number): Foe => {
 export const heartQuestions = (b: Breath, layer: number, won: number, grade: number, seen: Readonly<Record<string, number>>): Question[] => {
   const level = trialGrade(grade), { subject } = BREATH[b], want = levelsOf(layer, won), fits = (q: Question) => q.type === 'choice' && want.includes(q.difficulty);
   const all = banks.filter((x) => x.grade === level && x.subject === subject).flatMap((x) => x.questions).filter(fits), fresh = all.filter((q) => !seen[q.id]);
-  return [...(fresh.length >= 20 ? fresh : all), ...(subject === 'math' ? mathBatch(level, 1, Math.random, [...want]) : [])];
+  return [...(fresh.length >= 20 ? fresh : all), ...madeBatch(subject, level, 1, Math.random, [...want])];
 };
 /** 早期自編題標成「困難」的其實不難，解咒只用兩個匯入題庫，以及日後編號含 hard 的難題 */
 const REALLY_HARD = /-(hard|hub|cc\d+)-/;
 /** 解咒只出自己程度裡最難的題，五科輪流，不讓題數多的科目佔滿 */
 export const hardQuestions = (grade: number, seen: Readonly<Record<string, number>>): Question[] => {
-  const level = trialGrade(grade), all = [...banks.filter((b) => b.grade === level).flatMap((b) => b.questions).filter((q) => q.difficulty === 3 && q.type === 'choice' && REALLY_HARD.test(q.id)), ...mathBatch(level, 1, Math.random, [3])];
+  const level = trialGrade(grade), all = [...banks.filter((b) => b.grade === level).flatMap((b) => b.questions).filter((q) => q.difficulty === 3 && q.type === 'choice' && REALLY_HARD.test(q.id)), ...SUBJECTS_MADE.flatMap((s) => madeBatch(s, level, 1, Math.random, [3]))];
   // 各科分別補滿，避免某一科只剩舊題時，整場都抽不到它。
   const bySubject = new Map<string, Question[]>();
   for (const q of all) {
@@ -156,7 +156,7 @@ export function addPack(raw: Pack): void {
 /** 已下載的閱讀題，供學習紀錄統計四個層次 */
 export const readingLevels = (): readonly [string, ReadingLevel][] => [...index].flatMap(([id, e]) => (e.level ? [[id, e.level] as [string, ReadingLevel]] : []));
 /** 現出的數學題不在索引裡，由題號還原 */
-const madeEntry = (id: string): Entry | undefined => { const q = mathById(id); return q?.choices && typeof q.answer === 'number' ? { subject: 'math', difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation } : undefined; };
+const madeEntry = (id: string): Entry | undefined => { const m = madeById(id), q = m?.question; return q?.choices && typeof q.answer === 'number' ? { subject: m!.subject as Subject, difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation } : undefined; };
 export const lookup = (id: string): Entry | undefined => index.get(id) ?? madeEntry(id);
 
 /** 結算時查詢的內容（src/save/actions.ts） */

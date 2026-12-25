@@ -12,11 +12,11 @@ export const KIND_SUBJECT: Record<Foe['kind'], Subject> = {
   relic: 'social',
 };
 
-/** 限時秒數＝難度基礎（20/30/45）＋字數÷閱讀速度；加長 1.5 倍；不限時回傳 null */
-export function timeLimit(difficulty: Difficulty, chars: number, grade: number, mode: TimeMode = 'standard'): number | null {
+/** 限時秒數＝難度基礎（20/30/45）＋字數÷閱讀速度；有附圖多 15 秒；加長 1.5 倍；不限時回傳 null */
+export function timeLimit(difficulty: Difficulty, chars: number, grade: number, mode: TimeMode = 'standard', figure = false): number | null {
   if (mode === 'off') return null;
   const speed = grade <= 3 ? 3 : grade <= 5 ? 4 : 5;
-  const seconds = { 1: 20, 2: 30, 3: 45 }[difficulty] + Math.max(0, chars) / speed;
+  const seconds = { 1: 20, 2: 30, 3: 45 }[difficulty] + Math.max(0, chars) / speed + (figure ? 15 : 0);
   return Math.round(seconds * (mode === 'relaxed' ? 1.5 : 1));
 }
 

@@ -100,6 +100,7 @@ describe('edge：限時與難度', () => {
   test('不限時、時間歸零、超時都不會算出奇怪的加成', () => {
     expect(timeLimit(1, 30, 3)).toBe(30);
     expect(timeLimit(1, 30, 3, 'relaxed')).toBe(45);
+    expect(timeLimit(1, 30, 3, 'standard', true)).toBe(45);
     expect(timeLimit(3, 0, 7, 'off')).toBeNull();
     expect(speedBonus(-5, 30)).toBe(0);
     expect(speedBonus(99, 30)).toBe(0.5);

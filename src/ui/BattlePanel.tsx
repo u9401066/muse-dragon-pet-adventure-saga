@@ -54,7 +54,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
   const gain = (g: Gains) => setGot((s) => ({ xp: s.xp + g.xp, berries: s.berries + g.berries, coins: s.coins + g.coins, level: g.level ?? s.level, items: [...s.items, ...g.items] }));
   const why = useRef<HTMLParagraphElement>(null);
   const s = useShuffled(q.id, q.choices ?? [], q.answer as number);
-  const base = timeLimit(q.difficulty, q.prompt.length + (q.choices ?? []).join('').length, grade, time), limit = base && Math.round(base * (1 + team.perks.time));
+  const base = timeLimit(q.difficulty, q.prompt.length + (q.choices ?? []).join('').length, grade, time, !!q.figure), limit = base && Math.round(base * (1 + team.perks.time));
   const [left, setLeft] = useState(limit ?? 0);
   const late = limit !== null && left <= 0;
   const live = !intro && !over && picked === null;
