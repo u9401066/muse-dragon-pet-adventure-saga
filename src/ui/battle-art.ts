@@ -124,6 +124,49 @@ export const FOES: Record<string, { blank: string; charge: string; restored: str
   'tankard-imp': { blank: tankardImp_blank, charge: tankardImp_charge, restored: tankardImp_restored },
   'chained-tome': { blank: chainedTome_blank, charge: chainedTome_charge, restored: chainedTome_restored },
 };
+/**
+ * 三張原圖共用畫布，只用失名姿勢的實高換算公尺，保留蓄力時的蹲伏和復名動作。
+ * 取每張 alpha > 15% 的外框，半寬從畫布中心量到較遠一側。單位為原圖像素。
+ * magick assets/foes/<代號>-*.webp -alpha extract -threshold 15% -format '%f %wx%h %@\n' info:
+ */
+type Frame = readonly [foot: number, height: number, tallest: number, radius: number, widest: number];
+export const FOE_FRAMES: Readonly<Record<string, Frame>> = {
+  'stone-ox': [849, 849, 849, 448, 512],
+  'parchment-wyvern': [875, 874, 874, 479, 512],
+  'gate-gargoyle': [1024, 1024, 1024, 317, 441],
+  'straw-guard': [799, 799, 799, 325, 512],
+  'cairn-hound': [831, 755, 803, 393, 493],
+  'grain-measure': [912, 908, 910, 475, 488],
+  'loose-page': [840, 840, 840, 317, 512],
+  'fog-bell': [889, 877, 877, 316, 500],
+  'chest-mimic': [992, 779, 973, 415, 499],
+  'old-treant': [1017, 887, 1007, 314, 392],
+  'prow-siren': [964, 899, 953, 368, 368],
+  'hollow-armor': [1018, 1007, 1007, 189, 381],
+  'ink-wraith': [938, 926, 926, 362, 401],
+  'half-thunderbird': [1018, 1010, 1010, 504, 504],
+  'net-crab': [713, 669, 669, 492, 496],
+  'bookworm': [1018, 873, 873, 298, 361],
+  'chained-tome': [1018, 793, 958, 397, 486],
+  'lost-courier-horse': [1018, 938, 1000, 492, 492],
+  'tankard-imp': [1018, 736, 998, 200, 221],
+};
+
+/** 新圖和墨線備援以整張畫布計。正式圖的影子、落腳和受擊效果都以可見部分為準。 */
+export function foeMeasure(id: string, meters: number, width: number, height: number) {
+  const [foot, body, tallest, radius, widest] = FOE_FRAMES[id] ?? [height, height, height, width / 2, width / 2];
+  const unit = meters / body;
+  return { origin: foot / height, unit, height: tallest * unit, radius: radius * unit, widest: widest * unit };
+}
+
+/** 保留右側受擊退讓空間和上方預告，寬大的對手用全場一起拉遠的方式入鏡。 */
+export function battleScale(w: number, h: number, small: boolean, foe: ReturnType<typeof foeMeasure>, lift: number) {
+  const room = h * .93 - Math.min(h * .5, 118);
+  const hover = lift ? 9 : 0;
+  return Math.min(h * (small ? .29 : .27), w * (small ? .265 : .22),
+    w * .225 / foe.widest, Math.max(1, room - hover) / (foe.height * 1.018 + lift));
+}
+
 export const SCENES: Record<string, string> = { ...BACKDROP, millstone: BACKDROP['millstone-dawn']! };
 
 export type BattleEquipment = Partial<SaveData['equipment']>;

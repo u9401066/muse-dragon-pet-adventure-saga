@@ -5,7 +5,7 @@ import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
 import { answer, canUse, cast, clueOf, opening, draw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
-import { ACTOR_ART, HEIGHT, FOES, bodyPiece, suitOf, suitPoses, lookTextures, juvenileArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
+import { ACTOR_ART, HEIGHT, FOES, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, juvenileArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS } from '../src/engine/gear.ts';
 import { FOE_ART } from '../src/ui/world/figures.ts';
 import { HIT_MATERIALS } from '../assets/battle/impact.ts';
@@ -92,6 +92,28 @@ test('希爾薇與龍的待機圖、特效和替代圖共用身高基準', () =>
     const pixels = { sylvie: 850, dragon: 700, juvenile: 840 };
     expect(pixels[id] / ACTOR_ART[id]!.perMeter).toBeCloseTo(HEIGHT[id]);
   }
+});
+
+test('smoke：戰鬥依可見身高換算，三種姿勢都在手機畫面內', () => {
+  const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
+  for (const { id, height, lift } of foes) {
+    if (!FOES[id]) continue;
+    const frame = FOE_FRAMES[id];
+    expect(frame).toBeDefined();
+    const [foot, body, tallest, radius, widest] = frame!;
+    expect(body <= tallest && tallest <= foot && radius <= widest).toBe(true);
+    const fit = foeMeasure(id, height, widest * 2, foot);
+    expect(body * fit.unit).toBeCloseTo(height);
+    for (const [w, h] of [[320, 256], [390, 380]] as const) for (const small of [false, true]) {
+      const m = battleScale(w, h, small, fit, lift);
+      expect(m * fit.widest * 2).toBeLessThanOrEqual(.451 * w);
+      expect(h * .93 - (lift + fit.height * 1.018) * m - (lift ? 9 : 0)).toBeGreaterThan(117);
+    }
+  }
+  const cup = foeMeasure('tankard-imp', .8, 640, 1024);
+  expect(cup.origin * 1024).toBeCloseTo(1018);
+  expect(cup.unit * 736).toBeCloseTo(.8);
+  expect(foeMeasure('', 1.6, 500, 800).unit).toBeCloseTo(.002, 5);
 });
 
 test('edge：失名禮甲只在終局前可挑戰，復名後與其他鎧甲互斥', () => {
