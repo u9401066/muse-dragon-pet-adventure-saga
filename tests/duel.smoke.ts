@@ -1,4 +1,6 @@
 /** Smoke／edge：回合規則、抽題、打亂選項、測繪題 */
+import { stream } from '../assets/battle/stream.ts';
+import { breathOf } from '../src/engine/breath.ts';
 import { dragonFrame, scaleColors } from '../assets/dragon/battle.ts';
 import { dragonProfile } from '../assets/dragon/growth.ts';
 import { STAGES } from '../src/engine/growth.ts';
@@ -426,4 +428,50 @@ test('劍譜：級數到了才能選，同一頁只算一招，也受裝備上�
   const bare = bareSlots(), all = SWORDBOOK.map((p) => p.forms[0].id);
   expect(perksOf(bare, () => undefined, [], [], at(15, all))).toMatchObject({ slash: 0.05, time: 0.08, hint: 1, breath: 0.08, guard: 0.08 });
   expect(perksOf(bare, () => undefined, [], [], at(1, all))).toEqual(perksOf(bare, () => undefined));
+});
+
+test('邊界：五種龍息和合擊跳幀時不補發舊粒子，收招不留刻紋和飛屑', () => {
+  const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
+  const breaths = new Set(foes.map((foe) => breathOf(foe.kind)));
+  expect(breaths.size).toBe(5);
+  for (const b of breaths) for (const combo of [false, true]) {
+    // 模擬手機第一次繪製後停頓到命中，標記用已快取的紋理。
+    const live = new Set<Sprite>();
+    class Sprite {
+      visible = true;
+      depth = 0;
+      constructor(readonly key: string) { live.add(this); }
+      setVisible(v: boolean) { this.visible = v; return this; }
+      setDepth(d: number) { this.depth = d; return this; }
+      setPosition(x: number, y: number) { expect(Number.isFinite(x + y)).toBe(true); return this; }
+      setScale() { return this; }
+      setRotation() { return this; }
+      setAlpha() { return this; }
+      destroy() { live.delete(this); }
+    }
+    const timelines: { targets: { ms: number }; duration: number; onUpdate(): void; onComplete(): void }[] = [];
+    const scene = {
+      textures: { exists: () => true },
+      add: { image: (_x: number, _y: number, key: string) => new Sprite(key) },
+      tweens: { add: (t: typeof timelines[number]) => timelines.push(t) },
+    };
+    let launches = 0;
+    stream(scene as unknown as Phaser.Scene, b, 'breath-' + b, 56, 5, combo, 230, 160, () => ({ x: 120 + launches++, y: 180 }));
+    expect(timelines).toHaveLength(1);
+    const run = timelines[0]!;
+    const visible = () => [...live].filter((s) => s.visible).map((s) => s.key);
+    run.onUpdate();
+    expect(visible()).toEqual(['breath-' + b]);
+    run.targets.ms = 570;
+    run.onUpdate();
+    expect(visible()).toContain('breath-mark-' + b);
+    expect(launches).toBeLessThan(combo ? 25 : 20);
+    run.targets.ms = 790;
+    run.onUpdate();
+    expect(visible().length > 0).toBe(combo);
+    run.targets.ms = run.duration;
+    run.onUpdate();
+    run.onComplete();
+    expect(live.size).toBe(0);
+  }
 });

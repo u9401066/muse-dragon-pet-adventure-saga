@@ -11,6 +11,7 @@ import { loadImage } from './figures.ts';
 import { WORN } from '../art-list.ts';
 import { bladeClip, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, dragonArt, mountOf, type Worn } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
+import { stream } from '../../../assets/battle/stream.ts';
 
 export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; look?: string; /** 龍息旺度 0–5 */ vigor: number }
 
@@ -380,47 +381,12 @@ export class BattleScene extends Phaser.Scene {
     if (this.d.still) return;
     const b = breathOf(this.d.foe.kind), key = this.mote(b);
     const img = this.dragon.img, unit = this.dragon.art.endsWith('-glaze') ? .5 : 1;
-    const count = (combo ? 15 : 10) + 2 * this.d.vigor;
-    const endX = this.foe.x, endY = this.mid(this.foe);
-    const scale = this.m / 320 * (combo ? 1.2 : 1);
-    for (let i = 0; i < count; i++) this.time.delayedCall(i * (combo ? 540 : 340) / count, () => {
+    stream(this, b, key, this.m, this.d.vigor, combo, this.foe.x, this.mid(this.foe), () => {
       const mouth = img.texture.key.endsWith('-breath');
       const dx0 = mouth ? (this.mouth[0] * unit - img.displayOriginX) * img.scaleX : 0;
       const dy0 = mouth ? (this.mouth[1] * unit - img.displayOriginY) * img.scaleY : -this.dragon.tall * .76;
       const c = Math.cos(img.rotation), s = Math.sin(img.rotation);
-      const x = img.x + dx0 * c - dy0 * s, y = img.y + dy0 * c + dx0 * s;
-      const dx = endX - x, dy = endY - y;
-      const lane = Math.sin(i * 2.4), angle = Math.atan2(dy, dx);
-      const p = this.add.image(x, y, key).setDepth(6).setScale(.04).setRotation(angle);
-      const flight = { t: 0 };
-      this.tweens.add({ targets: flight, t: 1, duration: 380, onUpdate: () => {
-        const t = flight.t, arc = Math.sin(t * Math.PI);
-        let lift = 0, spin = 0, size = 1;
-        switch (b) {
-          case 'fire': lift = .19 * lane * t - .08 * t * t; size = 1.4; break;
-          case 'ice': lift = .25 * lane * t; spin = lane * .18; break;
-          case 'wood': lift = .29 * Math.sin(6 * t + i) * arc; spin = lane * 4 * t; size = .76; break;
-          case 'wind': lift = .34 * Math.sin(7 * t + i % 2 * Math.PI) * arc; spin = .55 * Math.cos(t * 7 + i % 2 * Math.PI); size = 1.4; break;
-          case 'earth': lift = -(.36 + lane * .18) * arc; spin = lane * t * 6; size = .72; break;
-        }
-        p.setPosition(x + dx * t, y + dy * t + lift * this.m).setRotation(angle + spin);
-        p.setScale(scale * size * (.22 + .83 * arc)).setAlpha(Math.min(1, (1 - t) * 5));
-      }, onComplete: () => p.destroy() });
-    });
-    // 冰晶直裂、火星上升、木葉翻落、風捲成環、石屑回到地面。
-    this.time.delayedCall(375, () => {
-      for (let i = 0; i < 10; i++) {
-        const a = i * Math.PI / 5, r = this.m * (.4 + i % 3 * .14);
-        const p = this.add.image(endX, endY, key).setDepth(7).setScale(scale * .48);
-        const hit = { t: 0 };
-        this.tweens.add({ targets: hit, t: 1, duration: 410, onUpdate: () => {
-          const t = hit.t, angle = a + (b === 'wind' ? 3 * t : 0);
-          const dy = b === 'earth' ? t * t : b === 'fire' ? -t : b === 'wood' ? .45 * t * t : 0;
-          const d = r * t * (2 - t);
-          p.setPosition(endX + Math.cos(angle) * d, endY + Math.sin(angle) * d + dy * this.m);
-          p.setRotation(angle + (b === 'ice' ? 0 : b === 'wind' ? Math.PI / 2 : t * 3)).setAlpha(1 - t * t);
-        }, onComplete: () => p.destroy() });
-      }
+      return { x: img.x + dx0 * c - dy0 * s, y: img.y + dy0 * c + dx0 * s };
     });
   }
   breath(damage: number, onHit: () => void): void {
