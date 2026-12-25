@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
 import type { Props } from '../../../src/ui/world/props.ts';
+import { NORTH } from './terrain.ts';
 import mill from './millstone.webp';
 import port from './three-lamps-harbor.webp';
 import snow from './silent-granary.webp';
@@ -46,7 +47,7 @@ function soften(img: HTMLImageElement) {
   return el;
 }
 
-export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: Props, depth = 95001) {
+export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: Props, _legacyDepth?: number) {
   const view = vistas[zone.id];
   if (!view) return;
   const [,focus] = view, key='vista-'+zone.id, cam=scene.cameras.main;
@@ -58,18 +59,16 @@ export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: 
     props.make(key,()=>soften(scene.textures.get(source).getSourceImage() as HTMLImageElement));
   }
   if (scene.textures.exists(source)) scene.textures.remove(source);
-  const img=scene.add.image(0,0,key).setDepth(depth).setOrigin(0).setScrollFactor(0);
+  // 遠景只佔北側場外的五格。地板在 -10，山林、屋頂和所有人都在遠景之前。
+  // 水平方向保留緩慢的視差，垂直方向交給相機，沿側邊或南門走時不會再浮上來。
+  const height=NORTH*TILE;
+  const img=scene.add.image(0,-height,key).setDepth(-9).setOrigin(0).setScrollFactor(0,1);
   const update=()=>{
-    const w=scene.scale.width/dpr, h=scene.scale.height/dpr;
-    // 越接近外沿，越能看見遠方。走回街內，遠景隨鏡頭退到任務欄後。
-    const frame=cam.worldView;
-    const edge=Math.min(frame.left, width-frame.right, frame.top, zone.rows.length*TILE-frame.bottom);
-    const rise=Math.min(1,Math.max(0,(edge+90)/162));
-    const height=Math.min(270,h*.312), span=Math.max(w+2,height*img.width/img.height);
+    const w=scene.scale.width/dpr;
+    const span=Math.max(w+2,height*img.width/img.height);
     const pos=cam.worldView.centerX/width;
     const pan=Math.min(span-w,Math.max(0,span*focus-w*.39+(pos-.5)*Math.min(width*.39,span*.46)));
-    const inset=rise*height*.64;
-    img.setDisplaySize(span,height).setPosition((scene.scale.width-w)/2-pan,(scene.scale.height-h)/2-inset);
+    img.setDisplaySize(span,height).setX((scene.scale.width-w)/2-pan);
   };
   update();
   scene.events.on('postupdate',update);
