@@ -461,7 +461,7 @@
     "b08": {
       "type": "narration",
       "text": "比賽結果，蘆花掃帚最後一名。這時候門口有人咳了一聲，原來是蘇娜。「我在攤子那邊坐不住，」她說，「就請人幫我看著，自己跑來了。」她拿起紀錄，仔細看了好幾遍。",
-      "en": "Suna is at the door. She could not wait. She reads the paper.",
+      "en": "Suna is at the door. She could not wait. She reads the note.",
       "next": "b09"
     },
     "b09": {
@@ -957,7 +957,7 @@
     "d10z": {
       "type": "narration",
       "text": "這時候瑪莎也來了，一手抱著籃子，一手牽著蒂莉。你把紙條的正面和背面，又念了一遍給她們聽。念到「不要掃掉」，瑪莎就轉過身去，用圍裙擦眼睛。",
-      "en": "Here come Martha and Tilly. You read the paper to them. You read the front and the back.",
+      "en": "Here come Martha and Tilly. You read the note to them. You read the front and the back.",
       "listen": "front",
       "next": "d11"
     },
@@ -973,13 +973,13 @@
       "speaker": "woman",
       "expr": "sad",
       "text": "都是我不好。這些年，我只記得要把柄挖空，卻忘了裡面要放紙條。",
-      "en": "I made the hole. But I forgot the paper.",
+      "en": "I made the hole. But I forgot the note.",
       "next": "d13"
     },
     "d13": {
       "type": "narration",
       "text": "最後一根特別黑，是瑪莎剛嫁來三燈港那幾年買的，比蘇娜忘記的時候還要早。啵！裡面真的有一張紙！瑪莎用兩隻手接住，交給你念，跟招牌裡那張的正面，一個字也不差。",
-      "en": "Martha opens the last one. Pop! There is a paper inside. It has the same words.",
+      "en": "Martha opens the last one. Pop! There is a note inside. It has the same words.",
       "next": "d14"
     },
     "d14": {
@@ -1034,7 +1034,7 @@
       "type": "line",
       "speaker": "innkeeper",
       "text": "麵粉一下雨就變成漿糊啦！紙條上說，要把白絮壓在門檻的縫裡。",
-      "en": "Flour? No! It will rain. Read the paper again.",
+      "en": "Flour? No! It will rain. Read the note again.",
       "next": "d16f"
     },
     "d16e": {
@@ -1055,7 +1055,7 @@
       "type": "line",
       "speaker": "girl",
       "text": "成功了！那紙條呢？每一把新掃帚都要塞一張紙條，誰來寫？",
-      "en": "We need a paper for every broom. Who can write?",
+      "en": "We need a note for every broom. Who can write?",
       "next": "d16h"
     },
     "d16h": {
@@ -1070,7 +1070,7 @@
     "d16i": {
       "type": "narration",
       "text": "你念，希爾薇寫，蒂莉負責把紙捲起來。寫到第十張，蘇娜拿起一張，對著光看。「這些字，我看得見！」她高興地說。那是新寫的字，沒有變白。她把紙條貼在胸口，好久才放下。",
-      "en": "Sylvie writes ten papers. Suna takes one. “I can see these words,” she says.",
+      "en": "Sylvie writes ten notes. Suna takes one. “I can see these words,” she says.",
       "next": "d16j"
     },
     "d16j": {
@@ -1151,7 +1151,7 @@
       "speaker": "woman",
       "expr": "smile",
       "text": "小掃帚的柄裡有一張紙條，我檢查過三次，這次絕對不會忘了放。",
-      "en": "The little one has a paper inside. I looked three times.",
+      "en": "The little one has a note inside. I looked three times.",
       "next": "t02"
     },
     "t02": {

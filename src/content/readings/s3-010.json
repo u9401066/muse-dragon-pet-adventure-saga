@@ -3,16 +3,16 @@
   "grade": 3,
   "genre": "letter",
   "title": "Dear Nell",
-  "found": "三燈港晒魚架後面，壓在同一面牆的石縫裡，包著三枚銅幣的印子",
+  "found": "三燈港晒魚架後面，壓在同一面牆的石縫裡，紙上還有三枚銅幣壓過的印子",
   "source": {
     "kind": "original"
   },
-  "text": "Dear Nell,\n\nI am the captain of the Lucky Bean.\nWe are back at the harbor. I see your note now.\nMy face is very red!\n\nThe thief lives on my ship.\nShe is small and gray. She has four feet.\nShe puts your fish on my bed!\n\nHere are three coins for your three lost fish.\nHere is one more fish for your mom.\n\nMop cannot write, but she is sorry.\nPlease shut the door at night!\n\nCaptain Jo",
-  "translation": "親愛的妮兒：\n\n我是幸運豆號的船長。\n我們又回到港口了。我現在才看到妳的紙條。\n我的臉好紅！\n\n小偷就住在我的船上。\n她小小的，灰灰的，有四隻腳。\n她把妳的魚放在我床上！\n\n這裡有三枚錢幣，賠妳丟掉的三條魚。\n另外這一條魚，送給妳媽媽。\n\n抹布不會寫字，可是她很抱歉。\n晚上請把門關好！\n\n船長阿喬",
+  "text": "Dear Nell,\n\nI am the captain of the Lucky Bean.\nWe are back at the harbor. Now I see your note.\nMy face is very red!\n\nThe thief lives on my ship.\nShe is small and gray. She has four feet.\nShe puts your fish on my bed!\n\nHere are three coins for your three lost fish.\nHere is one more fish for your mom.\n\nMop cannot write, but she is sorry.\nPlease shut the door at night!\n\nCaptain Jo",
+  "translation": "親愛的妮兒：\n\n我是幸運豆號的船長。\n我們又回到港口了。我現在才看到妳的紙條。\n我的臉好紅！\n\n小偷就住在我的船上。\n牠小小的，灰灰的，有四隻腳。\n牠把妳的魚放在我床上！\n\n這裡有三枚錢幣，賠妳丟掉的三條魚。\n另外這一條魚，送給妳媽媽。\n\n抹布不會寫字，可是牠很抱歉。\n晚上請把門關好！\n\n船長阿喬",
   "glossary": [
     {
       "word": "captain",
-      "meaning": "船長，船上最大的那個人"
+      "meaning": "船長，船上的人都聽他的"
     },
     {
       "word": "thief",
@@ -86,7 +86,7 @@
         "他怕 Mop 又去拿魚"
       ],
       "answer": 3,
-      "explanation": "“Mop cannot write, but she is sorry.” 是船長替她說的。下一句馬上就說 “Please shut the door at night!”，因為他也不敢保證 Mop 不會再去。"
+      "explanation": "“Mop cannot write, but she is sorry.” 是船長替牠說的。下一句馬上就說 “Please shut the door at night!”，因為他也不敢保證 Mop 不會再去。"
     }
   ],
   "status": "verified"

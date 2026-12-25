@@ -328,7 +328,7 @@
       "id": "english-g5-text-015",
       "unitId": "english-III-reading",
       "type": "choice",
-      "prompt": "Every Monday is washing day at our house. My sister gets the water, I wash the clothes, and Dad puts them on the line. Last Monday, a strong wind took Dad's shirt away. We looked for it for an hour. Then we saw it. The shirt was on our cow!\nWho washes the clothes?",
+      "prompt": "Monday is washing day at our house. My sister gets the water, I wash the clothes, and Dad puts them on the line. Last Monday, a strong wind took Dad's shirt away. We looked for it for an hour. Then we saw it. The shirt was on our cow!\nWho washes the clothes?",
       "choices": [
         "The writer's sister.",
         "The writer.",
@@ -351,7 +351,7 @@
       "id": "english-g5-text-016",
       "unitId": "english-III-reading",
       "type": "choice",
-      "prompt": "Every Monday is washing day at our house. My sister gets the water, I wash the clothes, and Dad puts them on the line. Last Monday, a strong wind took Dad's shirt away. We looked for it for an hour. Then we saw it. The shirt was on our cow!\nWhat happened to Dad's shirt?",
+      "prompt": "Monday is washing day at our house. My sister gets the water, I wash the clothes, and Dad puts them on the line. Last Monday, a strong wind took Dad's shirt away. We looked for it for an hour. Then we saw it. The shirt was on our cow!\nWhat happened to Dad's shirt?",
       "choices": [
         "The cow ate it.",
         "Dad gave it to his cow.",
@@ -420,7 +420,7 @@
       "id": "english-g5-text-019",
       "unitId": "english-III-reading",
       "type": "choice",
-      "prompt": "The old bridge in our village was not safe. Last spring, everyone helped to make a new one. The men cut the wood, the women made strong ropes, and the children brought water and bread. It took thirty days. Now carts can cross the river again, and we have a party there every year.（rope：繩子）\nWhat did the children bring?",
+      "prompt": "The old bridge in our village was not safe. Three years ago, everyone helped to make a new one. The men cut the wood, the women made strong ropes, and the children brought water and bread. It took thirty days. Now carts can cross the river again, and we have a party there every year.（rope：繩子）\nWhat did the children bring?",
       "choices": [
         "Water and bread.",
         "Ropes.",
@@ -443,7 +443,7 @@
       "id": "english-g5-text-020",
       "unitId": "english-III-reading",
       "type": "choice",
-      "prompt": "The old bridge in our village was not safe. Last spring, everyone helped to make a new one. The men cut the wood, the women made strong ropes, and the children brought water and bread. It took thirty days. Now carts can cross the river again, and we have a party there every year.（rope：繩子）\nWhat is this story mostly about?",
+      "prompt": "The old bridge in our village was not safe. Three years ago, everyone helped to make a new one. The men cut the wood, the women made strong ropes, and the children brought water and bread. It took thirty days. Now carts can cross the river again, and we have a party there every year.（rope：繩子）\nWhat is this story mostly about?",
       "choices": [
         "People working together.",
         "A dangerous river.",
@@ -1018,7 +1018,7 @@
       "id": "english-g5-text-045",
       "unitId": "english-III-reading",
       "type": "choice",
-      "prompt": "Mr. Gray keeps the lamp on the tower. He has a white cat, and its name is Moon. On clear nights, Moon sleeps on the bed. But when fog comes, Moon runs up the stairs and cries. Then Mr. Gray lights the lamp. \"She is better than a bell,\" he says.（fog：霧）\nWhat does Moon do when fog comes?",
+      "prompt": "Mr. Gray keeps the lamp on the tower. He has a white cat, and her name is Moon. On clear nights, Moon sleeps on the bed. But when fog comes, Moon runs up the stairs and cries. Then Mr. Gray lights the lamp. \"She is better than a bell,\" he says.（fog：霧）\nWhat does Moon do when fog comes?",
       "choices": [
         "She lights the lamp.",
         "She sleeps on the bed.",
@@ -1041,7 +1041,7 @@
       "id": "english-g5-text-046",
       "unitId": "english-III-reading",
       "type": "choice",
-      "prompt": "Mr. Gray keeps the lamp on the tower. He has a white cat, and its name is Moon. On clear nights, Moon sleeps on the bed. But when fog comes, Moon runs up the stairs and cries. Then Mr. Gray lights the lamp. \"She is better than a bell,\" he says.（fog：霧）\nWhy is Moon \"better than a bell\"?",
+      "prompt": "Mr. Gray keeps the lamp on the tower. He has a white cat, and her name is Moon. On clear nights, Moon sleeps on the bed. But when fog comes, Moon runs up the stairs and cries. Then Mr. Gray lights the lamp. \"She is better than a bell,\" he says.（fog：霧）\nWhy is Moon \"better than a bell\"?",
       "choices": [
         "She is louder than a real bell.",
         "She looks like the moon.",
@@ -1064,7 +1064,7 @@
       "id": "english-g5-text-047",
       "unitId": "english-III-reading",
       "type": "choice",
-      "prompt": "Making bread is easy, but you have to wait. First, put flour, water, and salt in a bowl. Next, push it with your hands for ten minutes. Then cover it and leave it in a warm place for two hours. It gets bigger! Last, bake it until it is brown.（flour：麵粉；bake：烤）\nWhat do you do right after you push it with your hands?",
+      "prompt": "Making bread is easy, but you have to wait. First, put flour, water, salt, and yeast in a bowl. Next, push it with your hands for ten minutes. Then cover it and leave it in a warm place for two hours. It gets bigger! Last, bake it until it is brown.（flour：麵粉；yeast：酵母；bake：烤）\nWhat do you do right after you push it with your hands?",
       "choices": [
         "Cover it.",
         "Bake it.",
@@ -1087,7 +1087,7 @@
       "id": "english-g5-text-048",
       "unitId": "english-III-reading",
       "type": "choice",
-      "prompt": "Making bread is easy, but you have to wait. First, put flour, water, and salt in a bowl. Next, push it with your hands for ten minutes. Then cover it and leave it in a warm place for two hours. It gets bigger! Last, bake it until it is brown.（flour：麵粉；bake：烤）\nWhy do you wait for two hours?",
+      "prompt": "Making bread is easy, but you have to wait. First, put flour, water, salt, and yeast in a bowl. Next, push it with your hands for ten minutes. Then cover it and leave it in a warm place for two hours. It gets bigger! Last, bake it until it is brown.（flour：麵粉；yeast：酵母；bake：烤）\nWhy do you wait for two hours?",
       "choices": [
         "The bowl is too hot.",
         "The bread needs time to get bigger.",
@@ -1202,7 +1202,7 @@
       "id": "english-g5-text-053",
       "unitId": "english-III-reading",
       "type": "choice",
-      "prompt": "Theo never talks much. At the harbor party, everyone was singing, but Theo sat in the corner with a box between his knees. Then the music stopped because the drummer was sick. Theo began to hit the box with his hands. Soon everyone was dancing. \"Who is that boy?\" they asked.（drummer：鼓手）\nWhat did Theo use the box for?",
+      "prompt": "Theo never talks much. At the harbor party, everyone was singing, but Theo sat in the corner with a box between his knees. Then the music stopped because the drummer was sick. Theo began to hit the box with his hands. Soon everyone was dancing. \"Who is that boy?\" they asked.（drummer：鼓手）\nWhat did Theo use the box as?",
       "choices": [
         "A bag.",
         "A drum.",
@@ -1666,7 +1666,7 @@
       "choices": [
         "Let's swim faster.",
         "Let's go home.",
-        "Let's go now, then.",
+        "Let's jump in now, then.",
         "Let's wait on the rock."
       ],
       "answer": 1,
@@ -1808,7 +1808,7 @@
         "You can go home now."
       ],
       "answer": 1,
-      "explanation": "Nell 嫌湯是冷的，後來說 That's much better（好多了），所以廚師幫她重新熱湯。加冰會更冷。",
+      "explanation": "Nell 嫌湯是冷的，後來說 That's much better（好多了），所以廚師把湯重新熱過。加冰會更冷。",
       "difficulty": 2,
       "status": "published",
       "author": "claude",
@@ -2168,7 +2168,7 @@
       "id": "english-g5-chart-005",
       "unitId": "english-III-reading",
       "type": "choice",
-      "prompt": "WEATHER THIS WEEK\nMonday: sunny\nTuesday: windy\nWednesday: rainy\nThursday: sunny\nFriday: snowy\nBen says, \"It was rainy yesterday. I hope it's sunny tomorrow.\" What day is it, if he is talking on a day this week?",
+      "prompt": "WEATHER THIS WEEK\nMonday: sunny\nTuesday: windy\nWednesday: rainy\nThursday: sunny\nFriday: snowy\nBen says, \"It was rainy yesterday. I hope it's sunny tomorrow.\" He is talking about this week. What day is it today?",
       "choices": [
         "Thursday.",
         "Tuesday.",
@@ -2904,7 +2904,7 @@
       "id": "english-g5-order-012",
       "unitId": "english-III-reading",
       "type": "choice",
-      "prompt": "哪一個順序最合理？\n① So she made a new one from an old shirt.\n② Nell's doll had no dress.\n③ Now the doll and Nell's brother look the same!\n④ The shirt was her brother's.（doll：娃娃）",
+      "prompt": "哪一個順序最合理？\n① So she made one from an old shirt.\n② Nell's doll had no dress.\n③ Now the doll and Nell's brother look the same!\n④ The shirt was her brother's.（doll：娃娃）",
       "choices": [
         "② → ① → ④ → ③",
         "② → ④ → ① → ③",
@@ -3088,7 +3088,7 @@
       "id": "english-g5-order-020",
       "unitId": "english-III-reading",
       "type": "choice",
-      "prompt": "This is how we find the way at night. ___ Then we look for the brightest star above it. That star is always in the north.\n空格要放哪一句？（brightest：最亮的）",
+      "prompt": "This is how we find the way at night. ___ Then we look for a small star above it. That star is always in the north.\n空格要放哪一句？",
       "choices": [
         "We can't see any stars at night.",
         "First, we find the top of the hill.",
@@ -3134,7 +3134,7 @@
       "id": "english-g5-order-022",
       "unitId": "english-III-reading",
       "type": "choice",
-      "prompt": "哪一個順序最合理？\n① The next morning, there were small feet marks in it.\n② That night, it snowed.\n③ We followed them to the barn and found a baby fox.\n④ We heard a strange cry before we went to bed.（strange：奇怪的）",
+      "prompt": "哪一個順序最合理？\n① The next morning, there were small footprints in it.\n② That night, it snowed.\n③ We followed them to the barn and found a baby fox.\n④ We heard a strange cry before we went to bed.（strange：奇怪的；footprint：腳印）",
       "choices": [
         "④ → ① → ② → ③",
         "① → ③ → ④ → ②",

@@ -410,7 +410,7 @@
       "id": "english-g4-note-009",
       "unitId": "english-II-reading",
       "type": "choice",
-      "prompt": "I am a door, but I don't open. I am a small picture of a door on the wall. A little boy makes me with a brown pen. Every night, he says \"Good night\" to me.\nWhat is the \"door\"?",
+      "prompt": "I am a door, but I don't open. I am a small picture of a door on the wall. A little boy drew me with a brown pen. Every night, he says \"Good night\" to me.（drew：畫了）\nWhat is the \"door\"?",
       "choices": [
         "A little boy.",
         "A real door.",

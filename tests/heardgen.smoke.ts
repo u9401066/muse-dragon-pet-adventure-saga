@@ -41,9 +41,9 @@ describe('清單', () => {
       expect(lines.flatMap((l) => flaws(l).map((f) => `${l.at} ${f}`))).toEqual([]);
     }
   });
-  test('中文和劇本那一格說的一樣', () => {
+  test('中文和劇本那一格說的一樣；標了 own 的是照英文直接翻的', () => {
     const bare = (s: string) => s.replace(/[「」『』]/g, '').replace(/^……/, '');
-    expect(live.flatMap(({ lines }) => lines.filter((l) => !bare(nodes.get(l.at)!.text!).includes(bare(l.zh).replace(/[。！？]$/, ''))).map((l) => `${l.at} ${l.zh}`))).toEqual([]);
+    expect(live.flatMap(({ lines }) => lines.filter((l) => !l.own && !bare(nodes.get(l.at)!.text!).includes(bare(l.zh).replace(/[。！？]$/, ''))).map((l) => `${l.at} ${l.zh}`))).toEqual([]);
   });
   test('挑句條件擋得住太短、太長、兩句、陌生名字與引號', () => {
     expect(quotable('Where are my scissors?', '我的剪刀在哪裡？')).toBe(true);

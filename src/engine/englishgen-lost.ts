@@ -17,7 +17,9 @@ const BE = { I: 'am', s: 'is', p: 'are' } as const;
 const last = (text: string): string => text.split(' ').at(-1)!;
 const one = (text: string): string => PEOPLE.find((p) => p.en === text)!.zh;
 const FEEL = [['happy', '開心'], ['sad', '難過'], ['tired', '累'], ['hungry', '餓'], ['thirsty', '口渴'], ['angry', '生氣']] as const;
-const EASY: readonly Noun[] = COUNT3.filter((n) => plural(n.en) === `${n.en}s` && !['boy', 'door', 'girl', 'star', 'tree', 'bed'].includes(n.en));
+const EASY: readonly Noun[] = COUNT3.filter((n) => plural(n.en) === `${n.en}s` && !['boy', 'door', 'girl', 'star', 'tree', 'bed', 'elephant', 'bear', 'monkey', 'ant'].includes(n.en));
+/** 可以說「我的」「新的」「你的是什麼顏色」的東西 */
+const OWN: readonly Noun[] = EASY.filter((n) => /^(book|pen|pencil|eraser|ruler|notebook|marker|bag|cup|key|chair|desk|ball|doll|kite|robot|car|bike|hat|umbrella)$/.test(n.en));
 const PETS = [['dogs', '狗'], ['cats', '貓'], ['rabbits', '兔子'], ['apples', '蘋果'], ['bananas', '香蕉'], ['lemons', '檸檬'], ['birds', '鳥'], ['cookies', '餅乾']] as const;
 const MANY = PEOPLE.filter((p) => ['I', 'You', 'We', 'They', 'My parents', 'The students'].includes(p.en));
 
@@ -34,7 +36,7 @@ const beVerb: Loss = (r) => {
 /** 把一句話裡該大寫的一個字改成小寫 */
 const lower = (r: Rng, whole: string, zh: string, word: string, plain: string[], why: string): Gap => ({ whole, broken: whole.replace(new RegExp(`\\b${word}\\b`), word.toLowerCase()), zh, fix: upper(word.toLowerCase()), bad: r.mix(plain).slice(0, 3).map(upper), why });
 const capital: Loss = (r) => {
-  const [n] = names(r.mix, 1) as [string], i = r.n(0, 6), d = DAYS[i]!, g = r.of(EASY), day = `星期${'日一二三四五六'[i]}`;
+  const [n] = names(r.mix, 1) as [string], i = r.n(0, 6), d = DAYS[i]!, g = r.of(OWN), day = `星期${'日一二三四五六'[i]}`;
   return r.of([
     () => lower(r, `This is my ${g.en}.`, `這是我的${g.zh}。`, 'This', ['is', 'my', g.en], '句子的第一個字母要大寫'),
     () => lower(r, `The ${g.en} is new.`, `那${g.m}${g.zh}是新的。`, 'The', [g.en, 'is', 'new'], '句子的第一個字母要大寫'),
@@ -49,18 +51,18 @@ const notBe: Loss = (r) => {
   return { whole: `${s.en} don't like ${en}.`, broken: `${s.en} like ${en}.`, zh: `${s.zh}不喜歡${zh}。`, fix: after(s.en, "don't"), bad: [after(s.en, 'not'), after('like', "don't"), after(en, "don't")], why: "少了 don't，意思就相反了：句子說「喜歡」，中文卻說「不喜歡」。don't 要放在 like 的前面" };
 };
 const article: Loss = (r) => {
-  const n = r.of(COUNT3.filter((x) => !['sheep', 'door', 'star'].includes(x.en))), s = r.of(MANY), a = an(n.en).split(' ')[0]!, w = a === 'an' ? 'a' : 'an', what = r.n(0, 1) === 1 || /^(boy|girl|baby)$/.test(n.en);
+  const n = r.of(COUNT3.filter((x) => !['sheep', 'door', 'star'].includes(x.en))), s = r.of(MANY), a = an(n.en).split(' ')[0]!, w = a === 'an' ? 'a' : 'an', what = r.n(0, 1) === 1 || /^(boy|girl|baby|bus|bear|elephant|tree|monkey)$/.test(n.en);
   const [head, zh, verb] = what ? [['This is', '這是', 'is'], ['That is', '那是', 'is']][r.n(0, 1)]! as [string, string, string] : [`${s.en} have`, `${s.zh}有`, 'have'];
   return { whole: `${head} ${a} ${n.en}.`, broken: `${head} ${n.en}.`, zh: `${zh}一${n.m}${n.zh}。`, fix: after(verb, a), bad: [after(verb, w), after(n.en, a), after(head.split(' ')[0]!, a)], why: `一${n.m}${n.zh}，${n.en} 前面要有 ${a}。${n.en} 的開頭${a === 'an' ? '是' : '不是'}母音，不用 ${w}` };
 };
 const mark: Loss = (r) => {
-  const g = r.of(EASY), [n] = names(r.mix, 1) as [string], ask = r.n(0, 1) === 1;
-  const [text, zh, mid] = ask ? r.of([[`Is this your ${g.en}`, `這是你的${g.zh}嗎？`, 'this'], [`Do you like ${plural(g.en)}`, `你喜歡${g.zh}嗎？`, 'like'], [`Where is my ${g.en}`, `我的${g.zh}在哪裡？`, 'is'], [`Can ${n} swim`, `${n} 會游泳嗎？`, n]] as const) : r.of([[`This is my ${g.en}`, `這是我的${g.zh}。`, 'is'], [`We like ${plural(g.en)}`, `我們喜歡${g.zh}。`, 'We'], [`${n} can swim`, `${n} 會游泳。`, 'can']] as const);
+  const g = r.of(EASY), o = r.of(OWN), [n] = names(r.mix, 1) as [string], ask = r.n(0, 1) === 1;
+  const [text, zh, mid] = ask ? r.of([[`Is this your ${o.en}`, `這是你的${o.zh}嗎？`, 'this'], [`Do you like ${plural(g.en)}`, `你喜歡${g.zh}嗎？`, 'like'], [`Where is my ${o.en}`, `我的${o.zh}在哪裡？`, 'is'], [`Can ${n} swim`, `${n} 會游泳嗎？`, n]] as const) : r.of([[`This is my ${o.en}`, `這是我的${o.zh}。`, 'is'], [`We like ${plural(g.en)}`, `我們喜歡${g.zh}。`, 'We'], [`${n} can swim`, `${n} 會游泳。`, 'can']] as const);
   const [x, w] = ask ? ['?', '.'] : ['.', '?'];
   return { whole: `${text}${x}`, broken: text, zh, fix: end(x), bad: [end(w), end(','), after(mid, x)], why: ask ? '這一句在問問題，最後要有問號' : '這一句在說一件事，說完要有句點' };
 };
 const asking: Loss = (r) => {
-  const g = r.of(EASY), [w, rest, zh, bad] = r.of([
+  const g = r.of(OWN), [w, rest, zh, bad] = r.of([
     ['What', `color is your ${g.en}?`, `你的${g.zh}是什麼顏色？`, 'Who Where How'], ['What', 'time is it?', '現在幾點？', 'Who Where How'], ['What', 'is your name?', '你叫什麼名字？', 'Where When How'], ['Where', `is my ${g.en}?`, `我的${g.zh}在哪裡？`, 'What Who How'], ['How', 'old are you?', '你幾歲？', 'What Where Who'],
     ['How', `many ${plural(g.en)} do you have?`, `你有幾${g.m}${g.zh}？`, 'What Where Who'], ['Who', `is that ${r.of(['girl', 'boy'])}?`, '', 'What Where How'], ['How', 'are you today?', '你今天好嗎？', 'What Where Who'],
   ] as const), text = zh || `那個${rest.includes('girl') ? '女孩' : '男孩'}是誰？`;
@@ -77,12 +79,12 @@ const thirdS: Loss = (r) => {
   return { whole: `${s.en} ${a.s} ${a.rest} every day.`, broken: `${s.en} ${a.v} ${a.rest} every day.`, zh: `${s.zh}每天${a.zh}。`, fix: after(a.v, 's'), bad: [after(a.v, 'ing'), after(s.en, 'is'), after(s.en, 'not')], why: `每天做的事用現在式，主詞 ${s.en} 是第三人稱單數，${a.v} 後面要有 s` };
 };
 const owner: Loss = (r) => {
-  const w = r.of(['sister', 'brother', 'father', 'mother', 'uncle', 'aunt']), g = r.of(EASY.filter((n) => !/[顆根片隻]/.test(n.m))), z = one(`My ${w}`);
+  const w = r.of(['sister', 'brother', 'father', 'mother', 'uncle', 'aunt']), g = r.of(OWN), z = one(`My ${w}`);
   return r.n(0, 1) ? { whole: `This is my ${w}'s ${g.en}.`, broken: `This is my ${w} ${g.en}.`, zh: `這是${z}的${g.zh}。`, fix: after(w, "'s"), bad: [after('my', "'s"), after(g.en, "'s"), after(w, 'is')], why: `「${z}的」要在 ${w} 後面有 's` }
     : { whole: `My ${w}'s ${g.en} is new.`, broken: `My ${w} ${g.en} is new.`, zh: `${z}的${g.zh}是新的。`, fix: after(w, "'s"), bad: [after('My', "'s"), after(g.en, "'s"), after(w, 'is')], why: `「${z}的」要在 ${w} 後面有 's` };
 };
 const capital5: Loss = (r) => {
-  const [n] = names(r.mix, 1) as [string], i = r.n(0, 6), m = r.n(0, 11), a = r.of(ACTS), sub = r.of([['music', '音樂'], ['art', '美術'], ['math', '數學'], ['science', '自然']] as const);
+  const [n] = names(r.mix, 1) as [string], i = r.n(0, 6), m = r.n(0, 11), a = r.of(ACTS.filter((x) => !/English|TV/.test(x.rest))), sub = r.of([['music', '音樂'], ['art', '美術'], ['math', '數學'], ['science', '自然']] as const);
   return r.of([
     () => lower(r, `We have ${sub[0]} class on ${DAYS[i]}.`, `我們星期${'日一二三四五六'[i]}有${sub[1]}課。`, DAYS[i]!, ['have', sub[0], 'class', 'on'], `${DAYS[i]} 是星期的名稱，不管在哪個位置都要大寫`),
     () => lower(r, `My birthday is in ${MONTHS[m]}.`, `我的生日在 ${m + 1} 月。`, MONTHS[m]!, ['birthday', 'is', 'in'], `${MONTHS[m]} 是月份，不管在哪個位置都要大寫`),
@@ -103,9 +105,9 @@ const helper: Loss = (r) => {
   return { whole: `${d} ${rest}`, broken: rest, zh: `${you(s)}${past ? '昨天有' : '每天都'}${a.zh}嗎？`, fix: front(d), bad: (past ? ['Does', 'Is', 'Are'] : [d === 'Do' ? 'Does' : 'Do', 'Is', 'Are']).map(front), why: `句子裡有動詞原形 ${a.v}，${past ? '時間是昨天，問句開頭要有 Did' : `說的是平常的習慣，問句開頭要有 ${d}`}` };
 };
 const comma: Loss = (r) => {
-  const g = r.of(EASY), [n] = names(r.mix, 1) as [string], a: Act = r.of(SOME), [whole, zh, w, bad] = r.of([
+  const g = r.of(OWN), [n] = names(r.mix, 1) as [string], a: Act = r.of(SOME), c = r.of(SOME.filter((x) => /^(play|sing|draw|cook|make|bake|ride|swim|fly|speak|fix|paint|jump)$/.test(x.v))), [whole, zh, w, bad] = r.of([
     [`No, it isn't my ${g.en}.`, `不，那不是我的${g.zh}。`, 'No', ['it', "isn't", 'my']], [`Yes, this is my ${g.en}.`, `對，這是我的${g.zh}。`, 'Yes', ['this', 'is', 'my']], [`Thank you, ${n}.`, `謝謝你，${n}。`, 'you', ['Thank', n, '']],
-    [`No, I didn't ${a.v} ${a.rest}.`, `不，我沒有${a.zh}。`, 'No', ['I', "didn't", a.v]], [`Yes, I can ${a.v} ${a.rest}.`, `對，我會${a.zh}。`, 'Yes', ['I', 'can', a.v]],
+    [`No, I didn't ${a.v} ${a.rest}.`, `不，我沒有${a.zh}。`, 'No', ['I', "didn't", a.v]], [`Yes, I can ${c.v} ${c.rest}.`, `對，我會${c.zh}。`, 'Yes', ['I', 'can', c.v]],
   ] as [string, string, string, string[]][]);
   return { whole, broken: whole.replace(',', ''), zh, fix: after(w, ','), bad: bad.map((x) => (x ? after(x, ',') : end('?'))), why: `${w === 'you' ? '叫人的名字以前' : `${w} 說完`}要停一下，用逗號隔開` };
 };

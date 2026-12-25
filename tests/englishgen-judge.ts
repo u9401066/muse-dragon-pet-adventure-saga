@@ -160,7 +160,7 @@ export function amount(text: string): string | null {
   return k > 1 && (n[1] === 'p' || PLURAL[m[3]!] === m[3]) ? `${k}${adj}${n[0]}` : null;
 }
 const split = <R,>(text: string, use: (head: string, tail: string) => R | null): R | null => { const w = text.split(' '); for (let i = w.length - 1; i > 0; i--) { const r = use(w.slice(0, i).join(' '), w.slice(i).join(' ')); if (r !== null) return r; } return null; };
-const ROOM = table('in the classroom=教室裡,on the table=桌子上,in the kitchen=廚房裡,under the bed=床底下,on the sofa=沙發上'), LESSON = table('music=音樂,art=美術,math=數學,science=自然'), SKY = table('sunny=晴朗,cloudy=多雲,rainy=下雨,windy=有風'), HEAT = table('hot=熱,warm=溫暖,cool=涼爽,cold=冷');
+const ROOM = table('in the classroom=教室裡,on the table=桌子上,in the kitchen=廚房裡,under the bed=床底下,on the sofa=沙發上'), LESSON = table('music=音樂,art=美術,math=數學,science=自然'), SKY = table('sunny=出太陽,cloudy=雲很多,rainy=下雨,windy=風很大'), HEAT = table('hot=熱,warm=溫暖,cool=涼爽,cold=冷');
 const mine = (text: string): string | null => { const p = phrase(text), o = /^(my|your|his|her|our|their) /.test(text); return p && o ? p[0] : null; };
 /** 固定的幾種句子 */
 const FIXED: [RegExp, (m: string[]) => string | null][] = [
@@ -180,7 +180,7 @@ const FIXED: [RegExp, (m: string[]) => string | null][] = [
   [/^No, I didn't (.+)\.$/, ([, x]) => (DEEDS[x!] ? `不我沒有${DEEDS[x!]}` : null)], [/^Yes, I can (.+)\.$/, ([, x]) => (DEEDS[x!] ? `對我會${DEEDS[x!]}` : null)],
   [/^There (is|are) (.+?) ((?:in|on|under) the \w+)\.$/, ([, be, x, w]) => { const a = amount(x!); return a && ROOM[w!] && (be === 'is') === a.startsWith('1') && !/^1\d/.test(a) ? `${ROOM[w!]}有${a}` : null; }],
   [/^Are there any (\w+) ((?:in|on|under) the \w+)\?$/, ([, x, w]) => (things[x!]?.[1] === 'p' && ROOM[w!] ? `${ROOM[w!]}有${things[x!]![0]}嗎` : null)],
-  [/^It (is|was) (\w+) and (\w+) (.+)\.$/, ([, be, h, k, t]) => { const day = t === 'today' ? ['今天', 'now'] : t === 'now' ? ['現在', 'now'] : TIMES[t!]; return day && HEAT[h!] && SKY[k!] && (be === 'was') === (day[1] === 'past') ? `${day[0]}又${HEAT[h!]}又${SKY[k!]}` : null; }],
+  [/^It (is|was) (\w+) and (\w+) (.+)\.$/, ([, be, h, k, t]) => { const day = t === 'today' ? ['今天', 'now'] : t === 'now' ? ['現在', 'now'] : TIMES[t!]; return day && HEAT[h!] && SKY[k!] && (be === 'was') === (day[1] === 'past') ? `${day[0]}很${HEAT[h!]}，而且${SKY[k!]}` : null; }],
   [/^(Does|Do|Did) (.+)\?$/, ([, h, x]) => split(x!, (s, v) => { const p = phrase(s), t = timed(v), act = deed('base', t.rest), like = /^like (\w+)$/.exec(v); if (!p || (h !== 'Did' && (h === 'Does') !== (p[1] === 's'))) return null; if (like && h !== 'Did') return things[like[1]!]?.[1] === 'p' ? `${p[0]}喜歡${things[like[1]!]![0]}嗎` : null; return act && t.kind === (h === 'Did' ? 'past' : 'habit') ? `${p[0]}${t.zh}${h === 'Did' ? '有' : ''}${act}嗎` : null; })],
   [/^(Is|Are) (.+)\?$/, ([, h, x]) => split(x!, (s, v) => { const p = phrase(s), a = p && after(v, ''); return a && BE[p[1]] === h!.toLowerCase() ? `${p[0]}${a}嗎` : null; })],
   [/^(Was|Were) (.+)\?$/, ([, h, x]) => split(x!, (s, v) => { const p = phrase(s), t = timed(v); return p && t.kind === 'past' && ADJ[t.rest] && WAS[p[1]] === h!.toLowerCase() ? `${p[0]}${t.zh}是${ADJ[t.rest]}嗎` : null; })],
@@ -246,7 +246,7 @@ const CLUE: [RegExp, string][] = Object.entries({
   'take them home': 'library', 'see a doctor': 'hospital', 'send letters': 'post office', 'buy bread': 'bakery', 'buy storybooks': 'bookstore', 'lions and monkeys': 'zoo', 'watch a movie': 'movie theater', 'Planes land': 'airport', 'Travelers sleep': 'hotel', 'Cows and chickens': 'farm', 'in the sand': 'beach', 'save your money': 'bank',
   'long neck': 'giraffe', bamboo: 'panda', 'cannot fly': 'penguin', 'eight legs': 'spider', 'baby in its pocket': 'kangaroo', 'flies at night': 'owl', 'house on its back': 'snail', 'eight arms': 'octopus', 'beautiful wings': 'butterfly', desert: 'camel', 'biggest animal': 'whale', 'eats nuts': 'squirrel',
   'use it in the rain': 'umbrella', 'keeps food cold': 'refrigerator', 'clean your teeth': 'toothbrush', 'see your face': 'mirror', 'put your money': 'wallet', 'shows you the way': 'map', 'take pictures': 'camera', 'carry your books': 'backpack', 'dry your body': 'towel', 'gives light': 'candle', 'around your neck': 'scarf', 'on your finger': 'ring', 'see better': 'glasses', 'in bed at night': 'pajamas', 'on your arm': 'watch', 'on rainy days': 'raincoat',
-  'hot season': 'summer', 'cold season': 'winter', 'add numbers': 'math', 'sing songs': 'music', 'draw and paint': 'art', 'run and play ball': 'PE', 'Bees make it': 'honey', 'put it in soup': 'salt', 'to the hospital fast': 'ambulance', 'not a plane': 'helicopter', Rabbits: 'carrot', 'very hot. You are sick': 'fever', 'up into a ring': 'basketball', 'Players kick': 'soccer', 'on snow': 'skiing', 'big waves': 'surfing',
+  'hot season': 'summer', 'cold season': 'winter', 'add numbers': 'math', 'sing songs': 'music', 'draw and paint': 'art', 'run and play ball': 'PE', 'Bees make it': 'honey', 'put it in soup': 'salt', 'to the hospital fast': 'ambulance', 'not a plane': 'helicopter', Rabbits: 'carrot', 'very hot. You are sick': 'fever', 'through a ring': 'basketball', 'Players kick': 'soccer', 'on snow': 'skiing', 'big waves': 'surfing',
 }).map(([k, v]) => [new RegExp(k), v]);
 
 /** 問句要問什麼 → 疑問詞 */
@@ -346,7 +346,7 @@ const SIGN: Record<string, [RegExp, RegExp?]> = {
   'Put Trash Here': [/垃圾/], 'Do Not Drink the Water': [/水不可以喝/, /喝.*水/], 'No Dogs': [/不.*狗/, /狗/], 'Watch Your Head': [/撞到頭/], 'Wet Floor': [/地板溼/], 'Turn Off the Lights': [/燈關/, /燈一直亮/], 'Line Up Here': [/排隊/, /不排隊/], 'No Climbing': [/不.*爬/, /爬/], 'Write Your Name Here': [/寫名字/],
 };
 /** 便條和短文裡的字；同一個字在不同句子裡的說法用 | 隔開 */
-const SAID = table('on the table=在桌子上,under the bed=在床底下,in the box=在箱子裡,by the door=在門旁邊,in the bag=在袋子裡,on the chair=在椅子上,red=紅色,blue=藍色,yellow=黃色,green=綠色,white=白色,black=黑色,brown=咖啡色,gray=灰色,rice=飯,bread=麵包,cake=蛋糕,fish=魚,park=公園,library=圖書館,farm=農場,shop=商店,beach=海邊,cups=杯子,plates=盤子,bowls=碗,spoons=湯匙,forks=叉子,apples=蘋果,bananas=香蕉,lemons=檸檬,cookies=餅乾,peaches=桃子,mangoes=芒果,pencil=鉛筆,ruler=尺,notebook=筆記本,eraser=橡皮擦,book=書,hat=帽子,glove=手套,umbrella=雨傘,scarf=圍巾,watch=手錶,wallet=皮夾,sunny=出太陽,cloudy=陰陰的,rainy=下雨,windy=風很大,foggy=起霧,fish shop=魚店,post office=郵局,clock tower=鐘塔,hotel=旅館,shirt=襯衫,towel=毛巾,kite=風箏,corn=玉米,dumplings=水餃,noodles=麵,swim=游泳,cook=煮飯,sing=唱歌,draw=畫畫,dance=跳舞,skate=溜冰,guitar=吉他,violin=小提琴,flute=長笛,drums=鼓,piano=鋼琴');
+const SAID = table('on the table=在桌子上,under the bed=在床底下,in the box=在箱子裡,by the door=在門旁邊,in the bag=在袋子裡,on the chair=在椅子上,red=紅色,blue=藍色,yellow=黃色,green=綠色,white=白色,black=黑色,brown=咖啡色,gray=灰色,rice=飯,bread=麵包,cake=蛋糕,fish=魚,park=公園,library=圖書館,farm=農場,shop=商店,beach=海邊,cups=杯子,plates=盤子,bowls=碗,spoons=湯匙,forks=叉子,apples=蘋果,bananas=香蕉,oranges=柳橙,in the kitchen=在廚房裡,in the pot=在鍋子裡,under the chair=在椅子底下,behind the box=在箱子後面,in the red bag=在紅色袋子裡,cookies=餅乾,peaches=桃子,mangoes=芒果,pencil=鉛筆,ruler=尺,notebook=筆記本,eraser=橡皮擦,book=書,hat=帽子,glove=手套,umbrella=雨傘,scarf=圍巾,watch=手錶,wallet=皮夾,sunny=出太陽,cloudy=陰陰的,rainy=下雨,windy=風很大,foggy=起霧,fish shop=魚店,post office=郵局,clock tower=鐘塔,hotel=旅館,shirt=襯衫,towel=毛巾,kite=風箏,corn=玉米,dumplings=水餃,noodles=麵,swim=游泳,cook=煮飯,sing=唱歌,draw=畫畫,dance=跳舞,skate=溜冰,guitar=吉他,violin=小提琴,flute=長笛,trumpet=小號,piano=鋼琴');
 const HAN = '零一兩三四五六七八九十'; const han = (n: number): string => (n === 11 ? '十一' : HAN[n]!);
 /** 一個英文說法，在中文裡可以寫成什麼 */
 const spoken = (en: string): string[] => {
@@ -415,7 +415,7 @@ const RULES: Record<string, Rule[]> = {
   '3/group': group, '5/group': group, '3/spell': spell, '5/spell': spell, '3/lost': lost, '5/lost': lost,
   '3/number': [
     by(/^「(\d+)」的英文/, ([, n]) => isNum(Number(n))), by(/^(\S+) 是哪一個數？/, ([, n]) => isNum(num(n!))), by(/^數數的時候，(\S+) 的(.)一個數/, ([, n, d]) => isNum(num(n!) + (d === '下' ? 1 : -1))),
-    by(/^找規律：(.+), ___$/, ([, l]) => { const [a, b, c] = l!.split(', ').map(num) as [number, number, number]; return isNum(b - a === c - b ? 2 * c - b : NaN); }), by(/has (\S+) \w+\. .+ has (\S+) .+一共/, ([, a, b]) => isNum(num(a!) + num(b!))), by(/has (\S+) .+朋友 (\S+) 個/, ([, a, b]) => isNum(num(a!) - num(b!))),
+    by(/^找規律：(.+), ___$/, ([, l]) => { const [a, b, c] = l!.split(', ').map(num) as [number, number, number]; return isNum(b - a === c - b ? 2 * c - b : NaN); }), by(/has (\S+) \w+\. .+ has (\S+) .+一共/, ([, a, b]) => isNum(num(a!) + num(b!))), by(/has (\S+) .+朋友 (\S+) [枝本顆張]以後/, ([, a, b]) => isNum(num(a!) - num(b!))),
   ],
   '3/letter': [
     by(/，(.) 的(下|前)一個字母/, ([, x, d]) => (c) => ABC.indexOf(c) === ABC.indexOf(x!) + (d === '下' ? 1 : -1)), by(/排在 (.) 和 (.) 的中間/, ([, a, b]) => (c) => ABC.slice(ABC.indexOf(a!) + 1, ABC.indexOf(b!)) === c),

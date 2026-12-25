@@ -7,7 +7,7 @@
   "source": {
     "kind": "original"
   },
-  "text": "Ship's log of the Slow Duck. Captain Moss is writing.\n\nEight o'clock. The fog came down on us like a wet blanket. I could not see my own boots.\n\nNine o'clock. We moved slowly and listened for rocks. Nobody talked. Even the cook stopped singing, and that never happens.\n\nTen o'clock. We saw a light! It was small and yellow, high up on our left. That was strange, because there is no lighthouse on our map. The light moved slowly. Then it went up and down three times. “It is telling us to turn right,” I said. So we turned.\n\nEleven o'clock. We are in quiet water now. We will wait here for the morning.\n\nMorning. The fog is gone. I can see big black rocks. Last night, we were going right at them! Above the rocks, there is a hill with a small house and six goats. There is still no lighthouse.\n\nWho held that light? I asked the goats. They looked at me and said nothing.",
+  "text": "Ship's log of the Slow Duck. Captain Moss is writing.\n\nEight o'clock. The fog came down on us like a wet blanket. I could not see my own boots.\n\nNine o'clock. We moved slowly and listened for rocks. Nobody talked. Even the cook stopped singing, and that never happens.\n\nTen o'clock. We saw a light! It was small and yellow, high up on our left. That was strange, because there is no lighthouse on our map. The light moved slowly. Then it went up and down three times. “It is telling us to turn right,” I said. So we turned.\n\nEleven o'clock. We are in quiet water now. We will wait here for the morning.\n\nMorning. The fog is gone. I can see big black rocks. Last night, we were going straight at them! Above the rocks, there is a hill with a small house and six goats. There is still no lighthouse.\n\nWho held that light? I asked the goats. They looked at me and said nothing.",
   "translation": "慢鴨號航海日誌。寫的人：莫斯船長。\n\n八點。霧像一條溼毯子蓋下來。我連自己的靴子都看不見。\n\n九點。我們慢慢走，仔細聽有沒有礁石的聲音。沒有人說話。連廚師都不唱歌了，這是從來沒有過的事。\n\n十點。我們看見一盞燈！小小的，黃黃的，高高地在我們左邊。這就怪了，因為我們的地圖上，這裡沒有燈塔。那盞燈慢慢移動，然後上上下下晃了三次。「它在叫我們向右轉。」我說。我們就轉了。\n\n十一點。現在我們停在平靜的水面上。我們要在這裡等到天亮。\n\n早上。霧散了。我看得到又大又黑的礁石。昨天晚上，我們正對著它們開過去！礁石上面有一座山坡，坡上有一間小房子和六隻羊。還是沒有燈塔。\n\n那盞燈是誰拿的？我問了那些羊。牠們看看我，什麼也沒說。",
   "glossary": [
     {
@@ -78,7 +78,7 @@
     {
       "id": "read-s5-001-4",
       "level": "infer",
-      "prompt": "When did the captain learn that the rocks had been in front of the ship?",
+      "prompt": "When did the captain find out that there were rocks in front of the ship?",
       "choices": [
         "At nine o'clock",
         "At ten o'clock",
@@ -86,7 +86,7 @@
         "At eleven o'clock"
       ],
       "answer": 2,
-      "explanation": "霧散了以後他才寫 “I can see big black rocks. Last night, we were going right at them!”。九點時他們只是在聽有沒有礁石，十點轉彎的時候，也還不知道礁石在哪裡。"
+      "explanation": "霧散了以後他才寫 “I can see big black rocks. Last night, we were going straight at them!”。九點時他們只是在聽有沒有礁石，十點轉彎的時候，也還不知道礁石在哪裡。"
     },
     {
       "id": "read-s5-001-5",

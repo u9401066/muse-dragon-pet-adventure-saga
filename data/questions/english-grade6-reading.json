@@ -221,7 +221,7 @@
         "Someone has two right boots."
       ],
       "answer": 3,
-      "explanation": "店家把兩雙靴子配錯了，Dan 拿到兩隻左腳，另一個人應該拿到兩隻右腳，一樣沒辦法穿。店裡只有兩隻左腳給了 Dan。",
+      "explanation": "店家把兩雙靴子配錯了，Dan 拿到兩隻左腳，另一個人應該拿到兩隻右腳，一樣沒辦法穿。如果那個人拿到的也是兩隻左腳，找到他也沒有用。",
       "difficulty": 3,
       "status": "published",
       "author": "claude",
@@ -520,7 +520,7 @@
         "No. My drum is at home."
       ],
       "answer": 0,
-      "explanation": "Ella 已經替鼓買了票，所以會說 Yes，原因是鼓比她還大，很占位子。說 No 就和 the other is for my drum 相反。",
+      "explanation": "Ella 已經幫鼓買了票，所以會說 Yes，原因是鼓比她還大，很占位子。說 No 就和 the other is for my drum 相反。",
       "difficulty": 2,
       "status": "published",
       "author": "claude",
@@ -857,7 +857,7 @@
       "id": "english-g6-chart-008",
       "unitId": "english-III-reading",
       "type": "choice",
-      "prompt": "NOTICE\nThe well is being cleaned from Tuesday to Thursday.\nPlease get your water from the river.\nThe well will open again on Friday.\nWhere can people get water on Wednesday?（well：水井）",
+      "prompt": "NOTICE\nWe are cleaning the well from Tuesday to Thursday.\nPlease get your water from the river.\nThe well will open again on Friday.\nWhere can people get water on Wednesday?（well：水井）",
       "choices": [
         "From the river.",
         "From the market.",
