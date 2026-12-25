@@ -15,6 +15,14 @@ const SUBTITLES: readonly [Subtitle, string][] = [['zh', '中文'], ['both', '�
 const Meter = ({ label, value, text }: { label: string; value: number; text: string }) =>
   <div className="need"><span>{label}</span><i role="meter" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}><b style={{ width: `${value}%` }} /></i><span>{text}</span></div>;
 
+/** 掛名只寫角色與產品名，不寫作者的姓名（AGENTS.md） */
+export const CREDITS: readonly (readonly [string, string])[] = [
+  ['作者', '企劃、監製與世界觀定案'],
+  ['Claude', '程式、劇本、題庫與系統設計'],
+  ['Codex', '美術、戰鬥演出與商品'],
+  ['Muse', '英文配音、實機測試、戰鬥平衡與插圖'],
+];
+
 export function Settings({ save, state, onSave, act, onClose }: { save: SaveData; state: BookState; onSave: () => Promise<boolean>; act: (a: GameAction) => void; onClose: () => void }) {
   const [done, setDone] = useState('');
   const { settings, progress } = save, days = progress.dailyStudy, most = Math.max(1, ...days.map((d) => d.answered));
@@ -38,6 +46,7 @@ export function Settings({ save, state, onSave, act, onClose }: { save: SaveData
           <label key={v}><input type="radio" name="subtitle" checked={settings.subtitle === v} onChange={() => act({ type: 'subtitle', mode: v })} />{t}</label>))}</fieldset>
         <p className="soft">石磨鎮第一章有錄好的英文配音。其他地方{voice.canSay('') ? '先用這台裝置的英文語音代替。' : '還沒有配音，這台裝置也沒有英文語音，所以聽不到聲音。'}長篇的信和故事不配音，讓孩子自己讀。</p>
 
+        <div className="grow credits"><h3>製作群</h3><ul>{CREDITS.map(([who, what]) => <li key={who}><b>{who}</b><span>{what}</span></li>)}</ul></div>
         <div className="grow"><h3>來源與致謝</h3><p className="soft">英文配音由 Muse 的文字轉語音工具產生，是 AI 生成語音，不是真人聲音。圖片由 Codex 與 Muse 以 AI 繪圖工具製作。音樂與音效為本作原創。字型為芫荽（SIL Open Font License 1.1）。</p></div>
 
         <div className="grow"><h3>最近 7 天</h3>

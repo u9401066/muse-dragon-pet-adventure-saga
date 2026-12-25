@@ -1,7 +1,7 @@
 /** Smoke／edge：五種氣息、外觀解鎖與久別獎勵（docs/elements.md） */
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { awakened, BREATH, breathOf, BREATHS, idlest, LOOKS, looksFor, vigor } from '../src/engine/breath.ts';
+import { awakened, BREATH, breathOf, BREATHS, idlest, LOOKS, vigor } from '../src/engine/breath.ts';
 import { apply, type Content } from '../src/save/actions.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
@@ -25,15 +25,12 @@ describe('smoke：五種氣息', () => {
     const by = (n: number) => LOOKS.filter((l) => typeof l.needs !== 'number' && l.needs.length === n).map((l) => [...(l.needs as string[])].sort().join());
     expect([new Set(by(1)).size, new Set(by(2)).size, new Set(LOOKS.map((l) => l.id)).size]).toEqual([5, 10, 19]);
   });
-  test('外觀看階段與已喚起的氣息', () => {
-    const s = good(defaultSave('測試', 3, T0), 'fire', 'ice');
-    expect(looksFor(s).map((l) => l.id)).toEqual(['silver']);
-    s.dragon.stage = 'juvenile';
-    expect(looksFor(s).map((l) => l.id)).toEqual(['silver', 'frost', 'flame']);
-    s.dragon.stage = 'young';
-    expect(looksFor(s).map((l) => l.id)).toContain('frostflame');
-    expect(apply(s, { type: 'look', look: 'frostflame' }, T0, content).save.dragon.look).toBe('frostflame');
-    expect(apply(s, { type: 'look', look: 'magma' }, T0, content).refused).toBe('unknown');
+  test('舊存檔：記住氣息就換過的樣子全部保留', () => {
+    const old = good(defaultSave('測試', 3, T0), 'fire', 'ice') as unknown as { dragon: Record<string, unknown> };
+    old.dragon.stage = 'juvenile'; old.dragon.look = 'frost'; delete old.dragon.forms; delete old.dragon.hearts;
+    const now = parseSave(old);
+    expect([now.dragon.look, now.dragon.forms, now.dragon.hearts]).toEqual(['frost', ['frost', 'flame'], {}]);
+    expect(parseSave({ ...now, dragon: { ...now.dragon, forms: [] } }).dragon.forms).toEqual([]);
   });
 });
 

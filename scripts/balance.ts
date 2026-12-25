@@ -34,22 +34,22 @@ function skills(d: Duel, foe: Foe, plans: boolean): Duel {
   if (canUse(d, 'breath') && (!plans || opening(d, foe)?.effect === 'breath' || d.stars >= 4)) return cast(d, 'breath', foe).next;
   return d;
 }
-export function fight(foe: Foe, team: Team, kid: (typeof KIDS)[number], rnd: () => number): { won: boolean; asked: number } {
+export function fight(foe: Foe, team: Team, kid: (typeof KIDS)[number], rnd: () => number, /** 只出這些難度的題（心石試煉） */ levels?: readonly Difficulty[]): { won: boolean; asked: number } {
   let d = newDuel(foe.hp, team);
   while (d.answered < 60) {
     d = skills(d, foe, kid.plans);
     if (d.foeHp <= 0) return { won: true, asked: d.answered };
     const late = rnd() < kid.late;
     if (late) { d = timeout(d, foe).next; if (d.hp <= 0) return { won: false, asked: d.answered }; }
-    const difficulty = d.difficulty as Difficulty;
+    const difficulty = levels ? levels.reduce((a, b) => (Math.abs(b - d.difficulty) < Math.abs(a - d.difficulty) ? b : a)) : d.difficulty as Difficulty;
     d = answer(d, rnd() < kid.right[difficulty - 1]!, { difficulty }, foe, late ? 0 : 0.25).next;
     if (d.foeHp <= 0) return { won: true, asked: d.answered };
     if (d.hp <= 0) return { won: false, asked: d.answered };
   }
   return { won: false, asked: 60 };
 }
-export function measure(foe: Foe, team: Team, kid: (typeof KIDS)[number], rounds = ROUNDS) {
-  const rnd = seeded([...foe.id].reduce((n, c) => n * 31 + c.charCodeAt(0), 7) | 0), all = Array.from({ length: rounds }, () => fight(foe, team, kid, rnd));
+export function measure(foe: Foe, team: Team, kid: (typeof KIDS)[number], rounds = ROUNDS, levels?: readonly Difficulty[]) {
+  const rnd = seeded([...foe.id].reduce((n, c) => n * 31 + c.charCodeAt(0), 7) | 0), all = Array.from({ length: rounds }, () => fight(foe, team, kid, rnd, levels));
   return { win: all.filter((x) => x.won).length / rounds, asked: all.map((x) => x.asked).sort((a, b) => a - b)[rounds >> 1]! };
 }
 export function warnings(foe: Foe, results: readonly { win: number; asked: number }[]): string[] {

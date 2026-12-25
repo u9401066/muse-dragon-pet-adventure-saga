@@ -89,6 +89,9 @@ export interface StoryProgress {
   ending: string | null;
 }
 
+export type Heartstones = Partial<Record<Breath, number>>;
+/** 一道門的進度：過了幾層（0–2）、總共拿過幾顆、上次拿到的日期 */
+export interface Trial { layer: number; won: number; last: string }
 export interface SaveData {
   version: 3;
   player: { name: string; grade: Grade; coins: number; /** 離開時的位置；座標單位依地圖而定 */ mapPos: { zone: string; at: [number, number] } | null };
@@ -99,6 +102,10 @@ export interface SaveData {
     look: string;
     /** 已喚起的氣息，決定能換哪些外觀 */
     breaths: Breath[];
+    /** 手上的心石，進化或換樣子時用掉 */
+    hearts: Heartstones;
+    /** 已經換過、可以隨時換回來的外觀；銀白不用記 */
+    forms: string[];
     needs: DragonNeeds;
     xp: number;
     location: RoomSlug;
@@ -139,6 +146,8 @@ export interface SaveData {
     /** 營火邊得到的餘燼：下一場開場帶 2 顆星 */
     ember: boolean;
     /** 每種氣息最近一次在喚名戰派上用場的日期 */
+    /** 心石試煉 */
+    trials: Partial<Record<Breath, Trial>>;
     breathed: Partial<Record<Breath, string>>;
   };
   /** 所有物品共用一個背包，裝備穿上後仍留在這裡 */
@@ -184,7 +193,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
       name: '小傢伙',
       stage: 'hatchling',
       look: 'silver',
-      breaths: [],
+      breaths: [], hearts: {}, forms: [],
       needs: { hunger: 80, energy: 80, mood: 70, bond: 10 },
       xp: 0,
       location: 'long-chao',
@@ -212,6 +221,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
       opened: [],
       lifted: [],
       losses: {},
+      trials: {},
       ember: false,
       breathed: {},
     },

@@ -6,8 +6,9 @@
 import type { Foe, GearSet, Haggle, Item, Shop } from '../content/schema.ts';
 import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';
-import { awakened, breathOf, idlest, looksFor } from '../engine/breath.ts';
+import { awakened, breathOf, BREATHS, idlest, LOOKS, type Breath } from '../engine/breath.ts';
 import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } from '../engine/dragon.ts';
+import { doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
 import { cursed, perksOf } from '../engine/gear.ts';
 import { levelOf, nextStage } from '../engine/growth.ts';
 import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
@@ -29,7 +30,13 @@ export type GameAction =
   | { type: 'ending'; chapter: string; ending: string }
   | { type: 'move'; zone: string; at: [number, number]; walked?: [number, number][] }
   /** item 省略時餵星莓 */
-  | { type: 'feed'; item?: string | undefined } | { type: 'pet' } | { type: 'play' } | { type: 'train' } | { type: 'sleep' } | { type: 'wake' } | { type: 'evolve' }
+  | { type: 'feed'; item?: string | undefined } | { type: 'pet' } | { type: 'play' } | { type: 'train' } | { type: 'sleep' } | { type: 'wake' }
+  /** 通過心石試煉的一層；第三層得到一顆心石 */
+  | { type: 'layer'; breath: Breath }
+  /** 吃下心石長大；hearts 為要用掉的幾顆不同心石，決定長成的樣子 */
+  | { type: 'evolve'; hearts: Breath[] }
+  /** 長大之後，再用心石換一種樣子收藏 */
+  | { type: 'reshape'; look: string; hearts: Breath[] }
   | { type: 'buy'; shop: string; item: string } | { type: 'sell'; item: string }
   /** 今天的議價題，choice 為原始選項索引 */
   | { type: 'haggle'; choice: number }
@@ -74,13 +81,13 @@ export interface Content {
 }
 export interface Loot { coins: number; items: string[] }
 
-export interface Gains { xp: number; berries: number; coins: number; items: string[]; level: number | null; stage: DragonStage | null }
+export interface Gains { /** 得到的心石 */ heart?: Breath | undefined; xp: number; berries: number; coins: number; items: string[]; level: number | null; stage: DragonStage | null }
 export type Refusal = 'no-berry' | 'full' | 'sleeping' | 'tired' | 'not-tired' | 'not-here' | 'not-ready' | 'poor' | 'owned' | 'full-nest' | 'cursed' | 'unknown';
 export interface Result { save: SaveData; gains: Gains; refused: Refusal | null }
 
 export const BERRY = 'star-berry';
 export const CARE = { feedXp: 5, trainXp: 10, xpPerDay: 30, bondPerDay: 5, fullAt: 95, tiredAt: 15, sleepPerHour: 20, wakeAt: 80, foundXp: 15 } as const;
-export const REWARD = { answer: { 1: 5, 2: 10, 3: 20 }, winPerLevel: 10, winBerries: 2, practiceBerries: 1, restedBerries: 1, answerCoins: 1, winCoinsPerLevel: 5, practiceCoins: 5, surveyCoins: 5, haggleXp: 10, surveyXp: 10, surveyBerries: 1, endingXp: 150, endingBerries: 5, questXp: 60, questBerries: 2, liftXp: 60, liftCoins: 20 } as const;
+export const REWARD = { answer: { 1: 5, 2: 10, 3: 20 }, winPerLevel: 10, winBerries: 2, practiceBerries: 1, layerXp: 10, restedBerries: 1, answerCoins: 1, winCoinsPerLevel: 5, practiceCoins: 5, surveyCoins: 5, haggleXp: 10, surveyXp: 10, surveyBerries: 1, endingXp: 150, endingBerries: 5, questXp: 60, questBerries: 2, liftXp: 60, liftCoins: 20 } as const;
 
 export const taipeiDate = (now: Date): string => new Date(now.getTime() + 8 * 3600_000).toISOString().slice(0, 10);
 export const countOf = (save: SaveData, item: string): number => save.inventory.find((i) => i.item === item)?.count ?? 0;
@@ -181,8 +188,8 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       break;
     }
     case 'lose': {
-      const id = action.foe.replace(/^curse:/, '');
-      if (id === action.foe ? !content.foe(id) : !content.item(id)) return refuse('unknown');
+      const [, rite, id] = /^(?:(curse|heart):)?(.*)$/.exec(action.foe)!;
+      if (!(rite === 'heart' ? BREATHS.includes(id as Breath) : rite ? content.item(id!) : content.foe(id!))) return refuse('unknown');
       const old = progress.losses[action.foe];
       progress.losses[action.foe] = { times: (old?.times ?? 0) + 1, kept: Math.max(old?.kept ?? 0, Math.min(1, Math.max(0, action.back)) / 3) };
       break;
@@ -257,7 +264,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       break;
     }
     case 'look':
-      if (!looksFor(save).some((l) => l.id === action.look)) return refuse('unknown');
+      if (!formsOf(save).some((l) => l.id === action.look)) return refuse('unknown');
       dragon.look = action.look;
       break;
     case 'lift':
@@ -320,8 +327,31 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     }
     case 'evolve': {
       const next = nextStage(save);
-      if (!next?.ready) return refuse('not-ready');
+      if (!next?.ready || action.hearts.length !== heartsFor(next.stage) || !holds(dragon.hearts, action.hearts)) return refuse('not-ready');
+      dragon.hearts = spend(dragon.hearts, action.hearts);
       dragon.stage = gains.stage = next.stage;
+      const look = formOf(action.hearts);
+      if (look) { add(dragon.forms, look.id); dragon.look = look.id; }
+      break;
+    }
+    case 'reshape': {
+      const look = LOOKS.find((l) => l.id === action.look);
+      if (!look || formOf(action.hearts) !== look || !grownFor(look, dragon.stage) || dragon.forms.includes(look.id)) return refuse('unknown');
+      if (!holds(dragon.hearts, action.hearts)) return refuse('not-ready');
+      dragon.hearts = spend(dragon.hearts, action.hearts);
+      dragon.forms.push(look.id); dragon.look = look.id;
+      break;
+    }
+    case 'layer': {
+      const b = action.breath, trial = trialOf(save, b);
+      if (doorOf(save, b, today) !== 'open') return refuse('not-ready');
+      delete progress.losses[`heart:${b}`];
+      gains.xp = REWARD.layerXp * (trial.layer + 1);
+      progress.breathed[b] = today;
+      if (trial.layer + 1 < LAYERS) { progress.trials[b] = { ...trial, layer: trial.layer + 1 }; break; }
+      progress.trials[b] = { layer: 0, won: trial.won + 1, last: today };
+      dragon.hearts = { ...dragon.hearts, [b]: (dragon.hearts[b] ?? 0) + 1 };
+      gains.heart = b;
       break;
     }
     case 'time': save.settings.time = action.mode; break;

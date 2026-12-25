@@ -5,12 +5,12 @@ import type { Question, Zone, ZoneObject } from '../content/schema.ts';
 import type { Start, Team } from '../engine/duel.ts';
 import { isTooHard, KIND_SUBJECT } from '../engine/foe.ts';
 import { perksOf } from '../engine/gear.ts';
-import { vigor } from '../engine/breath.ts';
+import { vigor, type Breath } from '../engine/breath.ts';
 import { nextStage, levelOf, STAGE_NAME } from '../engine/growth.ts';
 import { bearing, objectsOf, present } from '../engine/map.ts';
 import { beatOf, changedTalk, dress, has, questAt, stateOf, actOf } from '../engine/quest.ts';
 import { surveyQuestion, type SurveyQuestion } from '../engine/survey.ts';
-import type { Gains, GameAction, Result } from '../save/actions.ts';
+import { taipeiDate, type Gains, type GameAction, type Result } from '../save/actions.ts';
 import { Book, type Backend } from '../save/book.ts';
 import { parseSave } from '../save/schema.ts';
 import { defaultSave, type DragonStage, type Grade, type TimeMode } from '../save/types.ts';
@@ -20,8 +20,10 @@ import { sound } from './audio.ts';
 import { Bag } from './Bag.tsx';
 import { Campfire } from './Campfire.tsx';
 import { BattlePanel } from './BattlePanel.tsx';
-import { content, curseFoe, foeById, foundAt, hardQuestions, foes, homeZone, itemById, heardIn, journey, kingdom, places, quests, scriptOf, terrain, zoneNamed, zones } from './content.ts';
+import { content, curseFoe, foeById, foundAt, hardQuestions, heartFoe, heartOf, heartQuestions, foes, homeZone, itemById, heardIn, journey, kingdom, places, quests, scriptOf, terrain, zoneNamed, zones } from './content.ts';
 import { Dictation } from './Dictation.tsx';
+import { Hearts } from './Hearts.tsx';
+import { LAYERS, trialOf } from '../engine/hearts.ts';
 import { Journal, type JournalTab } from './Journal.tsx';
 import { Evolve, Nest } from './Nest.tsx';
 import { Choices } from './Quiz.tsx';
@@ -41,7 +43,7 @@ import { bodyOf } from './world/props.ts';
 import type { Pin } from './world/ZoneScene.ts';
 
 /** object：鎮上的對手；next：劇情戰勝利後的節點；script：正在走的主線或支線 */
-type Fight = { foe: string; object: string | null; next: string | null; script: string | null; /** 正在解咒的物品 */ curse?: string };
+type Fight = { foe: string; object: string | null; next: string | null; script: string | null; /** 正在解咒的物品 */ curse?: string; /** 心石試煉的哪一層；開戰時就定下來 */ heart?: { breath: Breath; layer: number; won: number } };
 type Overlay =
   | { kind: 'story'; script: string; at: string; until?: string | undefined }
   | { kind: 'talk'; o: ZoneObject; line: number }
@@ -49,7 +51,8 @@ type Overlay =
   | { kind: 'battle'; fight: Fight; start: Start }
   | { kind: 'camp'; fight: Fight; missed: Question[] }
   | { kind: 'survey'; q: SurveyQuestion; picked: number[]; place: string }
-  | { kind: 'evolve'; from: DragonStage; to: DragonStage }
+  | { kind: 'evolve'; from: DragonStage; to: DragonStage; look: string; heart: Breath }
+  | { kind: 'hearts'; at: Breath | null; won: boolean }
   | { kind: 'shop'; id: string } | { kind: 'dictation'; script: string } | { kind: 'settings' } | { kind: 'bag' } | { kind: 'nest' } | { kind: 'book'; tab?: JournalTab } | { kind: 'map' };
 
 const home = kingdom.center;
@@ -215,27 +218,30 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   /** 從上次停下的地方接著走這份劇本的目前一段 */
   const resume = (id: string, at?: string): Overlay | null => { const s = stand(id), b = scriptOf(id).beats[s.beat]; return b ? { kind: 'story', script: id, at: at ?? s.at ?? b.at, until: b.until } : null; };
 
-  const rival = (f: Fight) => (f.curse ? curseFoe(f.curse) : foeById(f.foe));
-  const against = (f: Fight) => (f.curse ? `curse:${f.curse}` : f.foe);
+  const rival = (f: Fight) => (f.heart ? heartFoe(f.heart.breath, f.heart.layer, f.heart.won) : f.curse ? curseFoe(f.curse) : foeById(f.foe));
+  /** 解咒與試煉：借用失名者的樣子，不算在圖鑑裡 */
+  const rite = (f: Fight) => (f.heart ? 'heart' as const : f.curse ? 'curse' as const : undefined);
+  const descend = (b: Breath) => { const { layer, won } = trialOf(book.current!.save, b); fight({ foe: heartOf(b).layers[layer]!.foe, object: null, next: null, script: null, heart: { breath: b, layer, won } }); };
+  const against = (f: Fight) => (f.heart ? `heart:${f.heart.breath}` : f.curse ? `curse:${f.curse}` : f.foe);
   const helper = useRef<string | null>(null);
   const fight = (f: Fight) => {
     const { losses, ember, restored: back } = book.current!.save.progress, past = losses[against(f)];
     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
-    const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !f.curse && back.includes(f.foe) ? null : helper.current };
-    ready(() => needPacks([bankOf(rival(f).level), ...(f.curse ? [bankOf(3), bankOf(5)] : [])]), () => void world!.battle({ foe: rival(f), scene: zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: save!.dragon.stage, look: save!.dragon.look, vigor: vigor(save!.progress.subjects[KIND_SUBJECT[rival(f).kind]].mastery) })
+    const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !rite(f) && back.includes(f.foe) ? null : helper.current };
+    ready(() => needPacks([bankOf(rival(f).level), ...(rite(f) ? [bankOf(3), bankOf(5)] : [])]), () => void world!.battle({ foe: rival(f), scene: zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: save!.dragon.stage, look: save!.dragon.look, vigor: vigor(save!.progress.subjects[KIND_SUBJECT[rival(f).kind]].mastery) })
       .then(() => setOverlay({ kind: 'battle', fight: f, start })));
   };
   const endFight = (f: Fight, won: boolean) => {
     if (won && f.object) world!.zoneScene.calm(f.object);
     // 劇情戰落敗：從開戰前再來一次，不必重讀殘卷
     if (f.script && f.next && (won || stand(f.script).at)) return setOverlay(resume(f.script, won ? f.next : undefined));
-    setOverlay(f.curse ? { kind: 'bag' } : null);
+    setOverlay(f.heart ? { kind: 'hearts', at: f.heart.breath, won: won && f.heart.layer === LAYERS - 1 } : f.curse ? { kind: 'bag' } : null);
   };
   const finish = (f: Fight, start: Start, won: boolean, back: number, missed: Question[]) => {
     world!.endBattle(); helper.current = null;
     if (start.ember) act({ type: 'kindle' });
     if (won) return endFight(f, true);
-    if (f.curse || !book.current!.save.progress.restored.includes(f.foe)) act({ type: 'lose', foe: against(f), back });
+    if (rite(f) || !book.current!.save.progress.restored.includes(f.foe)) act({ type: 'lose', foe: against(f), back });
     setOverlay({ kind: 'camp', fight: f, missed });
   };
   const touch = () => {
@@ -347,10 +353,10 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{isTooHard(foe.level, grade) ? '還是要試' : '替牠喚名'}</button></div>
         </section>
       )}
-      {o?.kind === 'battle' && world && save && <BattlePanel foe={rival(o.fight)} hard={o.fight.curse ? hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
-        team={teamFor(o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} friend={!o.fight.curse && save.progress.restored.includes(o.fight.foe)}
+      {o?.kind === 'battle' && world && save && <BattlePanel foe={rival(o.fight)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
+        team={teamFor(o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} friend={!rite(o.fight) && save.progress.restored.includes(o.fight.foe)}
         onAnswer={(q: Question, choice) => act({ type: 'answer', id: q.id, choice }).gains}
-        onWin={() => { const { gains } = act(o.fight.curse ? { type: 'lift', item: o.fight.curse } : { type: 'win', foe: o.fight.foe }); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next); return gains; }}
+        onWin={() => { const { gains } = act(o.fight.heart ? { type: 'layer', breath: o.fight.heart.breath } : o.fight.curse ? { type: 'lift', item: o.fight.curse } : { type: 'win', foe: o.fight.foe }); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next); return gains; }}
         start={o.start} onEnd={(won, back, missed) => finish(o.fight, o.start, won, back, missed)}
         tools={{ hint: carried('hint').reduce((n, i) => n + i.count, 0), heal: carried('heal').reduce((n, i) => n + i.count, 0) }}
         onUse={(use) => { const i = carried(use)[0]; return !!i && !act({ type: 'use', item: i.item }).refused; }} />}
@@ -375,9 +381,11 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {o?.kind === 'nest' && save && book.current && <Nest save={save} state={book.current.state} friends={foes.filter((f) => save.progress.restored.includes(f.id))}
         act={(a) => { const r = act(a); cheer(r.gains); return r; }}
         onPractice={(f) => fight({ foe: f.id, object: null, next: null, script: null })}
-        onEvolve={() => { const from = save.dragon.stage, { gains } = act({ type: 'evolve' }); if (gains.stage) setOverlay({ kind: 'evolve', from, to: gains.stage }); }}
+        onDoors={() => setOverlay({ kind: 'hearts', at: null, won: false })}
+        onEvolve={(hearts) => { const from = save.dragon.stage, { gains, save: now } = act({ type: 'evolve', hearts }); if (gains.stage) setOverlay({ kind: 'evolve', from, to: gains.stage, look: now.dragon.look, heart: hearts[0]! }); }}
         onSettings={() => setOverlay({ kind: 'settings' })} onClose={() => setOverlay(null)} />}
-      {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else goKingdom(); }} />}
+      {o?.kind === 'hearts' && save && <Hearts save={save} today={taipeiDate(new Date())} at={o.at} won={o.won} onAt={(at) => setOverlay({ kind: 'hearts', at, won: false })} onEnter={descend} onClose={() => setOverlay({ kind: 'nest' })} />}
+      {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} look={o.look} heart={o.heart} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else goKingdom(); }} />}
       {o?.kind === 'book' && save && <Journal save={save} first={o.tab} keep={{ where: backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt, onSave: () => { marker.current(); return book.current!.saveNow(); }, onLeave: backToTitle }} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script })} onClose={() => setOverlay(null)} />}
       {o?.kind === 'map' && travel && (
         <section className="sheet map"><div className="scroll" ref={(el) => {

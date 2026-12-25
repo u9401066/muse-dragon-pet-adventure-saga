@@ -1,6 +1,6 @@
 /** 存檔驗證與遷移。舊版逐版升級；讀不懂的存檔一律保留原檔、不覆寫 */
 import { z } from 'zod';
-import { BREATHS } from '../engine/breath.ts';
+import { BREATHS, looksFor } from '../engine/breath.ts';
 import { defaultSave, SLOTS, SUBJECTS, type SaveData, type Subject, type SubjectProgress } from './types.ts';
 
 const count = z.number().int().nonnegative();
@@ -16,7 +16,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
   dragon: z.object({
     name: z.string().min(1),
     stage: z.enum(['egg', 'hatchling', 'juvenile', 'young', 'adult', 'ancient']),
-    look: z.string().default('silver'), breaths: z.array(z.enum(BREATHS)).default([]),
+    look: z.string().default('silver'), breaths: z.array(z.enum(BREATHS)).default([]), hearts: z.record(z.enum(BREATHS), count).default({}), forms: z.array(z.string()).default([]),
     needs: z.object({ hunger: pct, energy: pct, mood: pct, bond: pct }),
     xp: count,
     location: z.enum(['zong-he-kong-jian', 'cheng-bao-shu-fang', 'yi-shi-ting', 'zhuang-bei-jian', 'mo-fa-ta', 'ai-kou', 'jiao-yi-ting', 'long-chao', 'mou-xian-di-tu']),
@@ -42,7 +42,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
     surveyed: z.array(z.string()),
     walked: z.array(point),
     opened: z.array(z.string()),
-    lifted: z.array(z.string()).default([]), losses: z.record(z.object({ times: count, kept: z.number().min(0).max(0.34) })).default({}), ember: z.boolean().default(false), breathed: z.record(z.enum(BREATHS), z.string()).default({}),
+    lifted: z.array(z.string()).default([]), losses: z.record(z.object({ times: count, kept: z.number().min(0).max(0.34) })).default({}), ember: z.boolean().default(false), trials: z.record(z.enum(BREATHS), z.object({ layer: z.number().int().min(0).max(2), won: count, last: z.string() })).default({}), breathed: z.record(z.enum(BREATHS), z.string()).default({}),
   }),
   inventory: z.array(z.object({ item: z.string(), count })),
   equipment: z.object(Object.fromEntries(SLOTS.map((s) => [s, worn.default(null)]))),
@@ -90,5 +90,8 @@ export function parseSave(raw: unknown): SaveData {
   if (typeof data.version === 'number' && data.version > 3) throw new Error('這份存檔來自較新的版本');
   if (data.version === 1) data = toV2(data);
   if (data.version === 2) data = toV3(data);
-  return saveSchema.parse(data);
+  const save = saveSchema.parse(data);
+  // 心石之前的存檔：當時記住氣息就能換的樣子，全部留給孩子
+  if (!('forms' in obj(data.dragon))) save.dragon.forms = looksFor(save).flatMap((l) => (l.id === 'silver' ? [] : [l.id]));
+  return save;
 }

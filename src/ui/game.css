@@ -125,3 +125,11 @@ details.grow summary { cursor: pointer; font: 700 18px var(--kai); min-height: 3
 .party i { display: block; height: 5px; margin-top: 3px; border-radius: 3px; background: #cdb98a; overflow: hidden; } .party i b { display: block; height: 100%; background: #9a7220; } .party i + i b { background: var(--green); } .party i.low b { background: var(--red); }
 .grow .row + .note { margin-top: 12px; }
 .record dl { margin: 8px 0 0; } .record dl div { display: flex; gap: 12px; padding: 5px 0; border-top: 1px solid #0002; } .record dt { flex: 0 0 104px; color: var(--soft); } .record dd { flex: 1; margin: 0; }
+/* 心石試煉 */
+.stone { width: 48px; height: 54px; flex: none; } .stone.dim { filter: grayscale(1); opacity: .38; }
+.purse { display: flex; justify-content: space-between; gap: 6px; margin: 10px 0; padding: 0; list-style: none; } .purse li, .grow .purse li { display: grid; justify-items: center; gap: 2px; padding: 0; border: 0; font: 700 18px var(--kai); } .purse .stone { width: 40px; height: 46px; }
+.doors { margin: 0; padding: 0; list-style: none; } .doors li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgb(59 42 24 / .2); } .doors li > div { flex: 1; display: grid; gap: 2px; } .doors b { font: 700 20px var(--kai); } .doors span { font-size: 15px; line-height: 1.5; } .doors .quiet { flex: none; width: auto; }
+.steps { display: flex; gap: 8px; margin: 8px 0 14px; padding: 0; list-style: none; } .steps li { flex: 1; display: grid; justify-items: center; padding: 10px 4px; border: 1.5px solid rgb(59 42 24 / .35); border-radius: 6px; opacity: .6; } .steps .got, .steps [aria-current] { opacity: 1; } .steps [aria-current] { border-color: var(--ink); background: rgb(255 246 214 / .7); } .steps span { font-size: 14px; }
+.gem { display: grid; align-content: center; justify-items: center; text-align: center; gap: 8px; } .gem .stone { width: 150px; height: 170px; filter: drop-shadow(0 0 18px rgb(255 222 130 / .9)); }
+.pickstone { display: inline-flex; white-space: nowrap; align-items: center; gap: 8px; } .pickstone .stone { width: 26px; height: 30px; }
+.credits li { gap: 14px; } .credits li b { flex: 0 0 64px; } .credits li span { flex: 1; }

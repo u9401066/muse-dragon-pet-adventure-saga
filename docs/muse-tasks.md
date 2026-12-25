@@ -48,6 +48,8 @@
 4. 在 space 內把前後數值給主人看。`docs/muse-report.md` 只寫「已搬移，核對一致」，不要寫出數值或備份內容。
 5. 確認沒問題後，再把龍巢的畫面切到新存檔。若有任何一項不一致，先停下來，換回舊的。
 
+**2026-12-25 注意：**進化動作改成 `{ type: 'evolve', hearts: [...] }`，並新增 `layer`、`reshape`（見 `docs/heart-stones.md`）。`settleBatch` 已經支援，space 的進化按鈕若是自己寫的，要改用遊戲內的龍巢畫面。
+
 ### M-4 排程與房間
 - 每 30 分鐘：`roamTick(raw, new Date(), content)`，結果寫回同一列（同一個交易）。
 - 各房間開啟時：`dragonIn(save, 房間)`。`here` 為真才顯示幼龍與 `line`；為假就不顯示，也不要透露牠在哪裡。
