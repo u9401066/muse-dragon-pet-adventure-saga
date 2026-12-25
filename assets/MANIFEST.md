@@ -2541,6 +2541,9 @@
 | `foes/torn-banner-blank.webp` | 東境哨站・沒有軍隊的戰旗（失名） | 1184×912 WebP，透明背景 | 92304 | `0d204a266f17a70e2b6135fc31414ac2af0512bb192e5e98cbb160b97b7be1e0` | ImageGen 原創，ImageMagick 製版。朝左，基線 y=902。旗面褪色，空白的徽記垂在破布間，衣角只剩墨線 |
 | `foes/torn-banner-charge.webp` | 東境哨站・沒有軍隊的戰旗（蓄力） | 1184×912 WebP，透明背景 | 132616 | `3d2b500f94e9b5582b3ba9ba713a37de4205a68f8b2b53fdc659306de2840ca9` | ImageGen 原創，ImageMagick 製版。朝左，基線 y=902。破舊旗面迎風鼓起，像點名前吸了一大口氣 |
 | `foes/torn-banner-restored.webp` | 東境哨站・沒有軍隊的戰旗（復名） | 1184×912 WebP，透明背景 | 104146 | `6d1f59a456826800559c4d3afcd2a235db2c093d8c8a0025eaed1d9e3c8dbae3` | ImageGen 原創，ImageMagick 製版。朝左，基線 y=902。紅旗補好，旗桿挺直，針腳留在金邊旁 |
+| `foes/windless-griffin-blank.webp` | 風鈴哨塔・找不到風的獅鷲（失名） | 960×800 WebP，透明背景 | 123522 | `7bf2a3bb42201132dc250d9b601722ae42f47c0b2585511a33ef601f61811803` | ImageGen 原創，ImageMagick 製版。朝左，基線 y=792。低頭收翼步行，鳥爪在前、獅掌在後，羽尖只剩墨線 |
+| `foes/windless-griffin-charge.webp` | 風鈴哨塔・找不到風的獅鷲（蓄力） | 960×800 WebP，透明背景 | 148184 | `a6d3c0eae22b55f600c6cccaff15cfeb6acfc894dd0b266c56dd16b555094875` | ImageGen 原創，ImageMagick 製版。朝左，基線 y=792。雙翼向上張開，頸羽豎起，迎風鳴叫 |
+| `foes/windless-griffin-restored.webp` | 風鈴哨塔・找不到風的獅鷲（復名） | 960×800 WebP，透明背景 | 131818 | `375f2dc9c641ade7f0f80b17c3fff3f945aa90b83bd50abc9d7df26aa280213a` | ImageGen 原創，ImageMagick 製版。朝左，基線 y=792。羽尖恢復金褐色，抬頭豎起兩隻耳朵等鐘聲 |
 | `foes/stele-turtle-blank.webp` | 雁歸驛・背錯碑的石龜（失名） | 1024×1024 WebP | 148098 | `ade6b6f2abe564c9f989a29035a4b2ff2f5a89ef0fdbd116f4e686c17f13bd5f` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。石龜背上立著直碑，碑面有一行只剩刮痕，後腳是墨線 |
 | `foes/stele-turtle-charge.webp` | 雁歸驛・背錯碑的石龜（蓄力） | 1024×1024 WebP | 149558 | `b5fb9bcd00e58d9827fa49a31451c58f0fff5f9c9e7ed6fc6d998495558683b0` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。四腳撐高，石碑向前傾 |
 | `foes/stele-turtle-restored.webp` | 雁歸驛・背錯碑的石龜（復名） | 1024×1024 WebP | 148182 | `6aa88400b5259704dbc4a57b0f8c9448ef6102625d3074b34b9d10dd5c5e078f` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。安穩趴著，碑面完整，一隻銅雁停在碑頂 |

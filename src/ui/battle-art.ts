@@ -7,6 +7,9 @@ import halfThunderbird_restored from '../../assets/foes/half-thunderbird-restore
 import bridgeColossus_blank from '../../assets/foes/bridge-colossus-blank.webp';
 import bridgeColossus_charge from '../../assets/foes/bridge-colossus-charge.webp';
 import bridgeColossus_restored from '../../assets/foes/bridge-colossus-restored.webp';
+import windlessGriffin_blank from '../../assets/foes/windless-griffin-blank.webp';
+import windlessGriffin_charge from '../../assets/foes/windless-griffin-charge.webp';
+import windlessGriffin_restored from '../../assets/foes/windless-griffin-restored.webp';
 import tornBanner_blank from '../../assets/foes/torn-banner-blank.webp';
 import tornBanner_charge from '../../assets/foes/torn-banner-charge.webp';
 import tornBanner_restored from '../../assets/foes/torn-banner-restored.webp';
@@ -125,6 +128,7 @@ export const juvenileArt = dragonArt;
 export const FOES: Record<string, { blank: string; charge: string; restored: string }> = {
   'half-thunderbird': { blank: halfThunderbird_blank, charge: halfThunderbird_charge, restored: halfThunderbird_restored },
   'bridge-colossus': { blank: bridgeColossus_blank, charge: bridgeColossus_charge, restored: bridgeColossus_restored },
+  'windless-griffin': { blank: windlessGriffin_blank, charge: windlessGriffin_charge, restored: windlessGriffin_restored },
   'torn-banner': { blank: tornBanner_blank, charge: tornBanner_charge, restored: tornBanner_restored },
   'barnacle-knight': { blank: barnacleKnight_blank, charge: barnacleKnight_charge, restored: barnacleKnight_restored },
   'stone-ox': { blank: stoneOx_blank, charge: stoneOx_charge, restored: stoneOx_restored },
@@ -168,6 +172,7 @@ export const FOE_FRAMES: Readonly<Record<string, Frame>> = {
   'ink-wraith': [938, 926, 926, 362, 401],
   'half-thunderbird': [1018, 1010, 1010, 504, 504],
   'bridge-colossus': [824, 785, 793, 404, 405],
+  'windless-griffin': [792, 450, 776, 464, 464],
   'torn-banner': [902, 820, 879, 309, 566],
   'barnacle-knight': [886, 855, 861, 267, 279],
   'net-crab': [713, 669, 669, 492, 496],
