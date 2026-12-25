@@ -8,7 +8,7 @@
   "thread": "greywater",
   "zone": "three-lamps-harbor",
   "giver": "瑪莎",
-  "note": "瑪莎的臉頰只紅一邊。客人問，她總說是爐火烤的。可是煮湯的時候，爐火明明在正前方。",
+  "note": "瑪莎的臉只紅一邊。客人問起，她總說是爐火烤的。可是煮湯的時候，爐火明明在她的正前方，怎麼會只紅一邊？",
   "needs": [
     "done:q3-sea-on-which-side"
   ],
@@ -40,15 +40,15 @@
     {
       "object": "martha",
       "talk": [
-        "客人再問，我就說：「那是回門的路。」有人聽懂了，有人說：「喔，路上有爐子？」",
-        "漢克把我的凳子搬到窗邊，說那裡切蘿蔔比較亮。他也學會講爐火了。"
+        "客人再問，我就說：「那是回娘家的路吹的。」有人聽懂了，有人說：「喔，路上有爐子？」",
+        "漢克把我的凳子搬到窗邊，說那裡切蘿蔔比較亮。其實他是想讓我看得到外面的路。"
       ]
     },
     {
       "object": "east-sign",
       "talk": [
         "正面：「往東，有蘆花的（　　）渡口。海在右手邊。」背面：“Cora, keep the sea on your left.”",
-        "路牌旁邊的草都長得很好，一根也沒有人拔。只有一小塊踩平了，剛好是兩隻腳那麼大。"
+        "路牌旁邊的草都長得很好。只有一小塊被踩平了，剛好是兩隻腳那麼大，那是瑪莎常常站的地方。"
       ]
     }
   ],
@@ -60,14 +60,14 @@
     "a01": {
       "type": "line",
       "speaker": "man",
-      "text": "老闆娘，你的臉怎麼只紅了一邊？",
+      "text": "老闆娘，我看了好久，妳的臉怎麼只紅了一邊？",
       "en": "Your face is red. Only on one side!",
       "listen": "side",
       "next": "a02"
     },
     "a02": {
       "type": "narration",
-      "text": "瑪莎的湯勺停了一下。她把湯盛得滿滿的，放到客人面前，轉身去擦桌子。「爐火烤的。」她說。賣碗的客人點點頭，低頭喝湯。這個答案，他很滿意。",
+      "text": "瑪莎的湯勺停了一下。她把湯盛得滿滿的，放到客人面前。「是爐火烤的。」說完，她趕快轉身去擦桌子。賣碗的客人點點頭，相信了，低頭喝湯。",
       "en": "It is the fire, says Martha. The guest nods. He likes this answer.",
       "listen": "fire",
       "next": "a03"
@@ -75,13 +75,13 @@
     "a03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "我不滿意。",
+      "text": "我不相信。我要試試看！",
       "en": "I do not like it.",
       "next": "a04"
     },
     "a04": {
       "type": "narration",
-      "text": "幼龍坐到離壁爐三步遠的地方，臉對著火。過了一會兒，牠轉過來給大家看，左邊右邊都熱呼呼的。瑪莎煮湯的時候，也是這樣站的。",
+      "text": "幼龍坐到離壁爐三步遠的地方，臉對著火，就跟瑪莎煮湯的時候一樣。過了一會兒，牠轉過來給大家看，左臉和右臉都熱呼呼的。",
       "en": "The dragon looks at the fire. Now both sides are warm.",
       "listen": "both",
       "next": "a05"
@@ -89,7 +89,7 @@
     "a05": {
       "type": "line",
       "speaker": "dragon",
-      "text": "火在前面。要紅，兩邊會一起紅。",
+      "text": "你看！火在前面，要紅就會兩邊一起紅。所以瑪莎的臉不是爐火烤的！",
       "en": "The fire is in front. Both sides get red.",
       "next": "a06"
     },
@@ -97,7 +97,7 @@
       "type": "line",
       "speaker": "girl",
       "expr": "excited",
-      "text": "我早就在查了！誰問過，媽媽說什麼、做什麼，我全記著。",
+      "text": "我也覺得奇怪，早就在查了！誰問過，媽媽怎麼說，說完又去做什麼，我全都記下來了。",
       "en": "I write it all down. What Mom says. What Mom does.",
       "listen": "write",
       "next": "p01"
@@ -152,21 +152,21 @@
     "a07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "沒有晒衣服，那她去東邊路口做什麼？",
+      "text": "蒂莉寫，那天根本沒有晒衣服。那妳媽媽去東邊的路口，到底是要做什麼呢？",
       "en": "There are no clothes. Why does she go there?",
       "listen": "clothes",
       "next": "a08"
     },
     "a08": {
       "type": "narration",
-      "text": "你們回頭一看，鍋子旁邊沒有人了。湯勺擱在碗上，圍裙不在釘子上，門開著一條縫，冷風正從那裡鑽進來。",
+      "text": "你們正想去問瑪莎，一回頭，她已經不見了。湯勺還擱在碗上，門開著一條縫，冷風從那裡吹進來。她一定又去東邊的路口了。",
       "en": "Martha is not here. The door is open.",
       "listen": "door",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "瑪莎站在路牌旁邊，圍裙還沒解下來。她的臉朝著東邊，海在她的右手邊。風從海上吹過來，把圍裙的帶子吹得直直的。",
+      "text": "瑪莎果然站在東邊路口的路牌旁邊，連圍裙都沒有解。她的臉朝著東邊，海在她的右手邊。風從海上吹過來，把圍裙的帶子吹得飛起來。",
       "en": "Martha looks east. The sea is on her right.",
       "listen": "right",
       "next": "b02"
@@ -174,14 +174,14 @@
     "b02": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "我來收衣服。",
+      "text": "啊，你們怎麼來了？我……我是來收衣服的。",
       "en": "I am here for the clothes.",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "這裡沒有衣服。",
+      "text": "這裡沒有晒衣服呀。",
       "en": "There are no clothes here.",
       "next": "b04"
     },
@@ -189,20 +189,20 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "gentle",
-      "text": "……這一次，沒有騙到你們。",
+      "text": "好吧，這次騙不了你們了。我不是來收衣服的，我的臉也不是爐火烤紅的，是在這條路上，被海風吹紅的。",
       "en": "You are too smart for me.",
       "next": "b05"
     },
     "b05": {
       "type": "narration",
-      "text": "你站到她旁邊，臉也朝著東。風從海上來，吹在你的右臉上，又冷又鹹。你抬頭看瑪莎。她紅的那一邊，是左邊。",
+      "text": "你站到她旁邊，臉也朝著東邊。風從海上吹來，吹在你的右臉上，又冷又鹹。你抬頭看看瑪莎，咦，她紅的那一邊，是左臉。",
       "en": "You look east. The wind is on your right. But Martha's left side is red.",
       "listen": "wind",
       "next": "b06"
     },
     "b06": {
       "type": "choice",
-      "prompt": "瑪莎的左臉，是往哪裡走的時候，被海風吹紅的？",
+      "prompt": "瑪莎的娘家在東邊。她的左臉，是往哪裡走的時候，被海風吹紅的？",
       "options": [
         {
           "text": "往東，去娘家的時候",
@@ -217,27 +217,27 @@
     "b07a": {
       "type": "line",
       "speaker": "girl",
-      "text": "往東走，風吹的是右臉，你剛剛才站過。左邊，是走回來的時候！",
+      "text": "不對喔，往東走，風吹的是右臉，你剛剛才試過。左臉，是往西走回來的時候吹的！",
       "en": "No! Going east is the right side. She was coming back.",
       "next": "b08"
     },
     "b07b": {
       "type": "line",
       "speaker": "girl",
-      "text": "對！往西走，海在左手邊。是走回港口的時候吹的。",
+      "text": "對！往西走，海就在左手邊。所以是從娘家走回港口的時候吹的！",
       "en": "Yes! She was coming back to the harbor.",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "回娘家，有去，也有回。照理說，兩邊的臉都該吹紅。",
+      "text": "可是回娘家，有去也有回。去的時候吹右臉，回來吹左臉，兩邊都該紅才對，怎麼只有左臉紅呢？",
       "en": "She goes, and she comes back. Why only one side?",
       "next": "b09"
     },
     "b09": {
       "type": "narration",
-      "text": "瑪莎望著那條路，沒有馬上回答。她把被風吹亂的頭髮撥到耳朵後面，撥了兩次。「從路牌立好那天起，我就一點一點想起來了。」她說，「去的時候，我坐船。」",
+      "text": "瑪莎望著那條路，把被風吹亂的頭髮撥到耳朵後面。「以前的事我本來都忘了，從路牌立好那天起，才一點一點想起來。」她說，「只紅一邊，是因為我去的時候坐船。」",
       "en": "Now I remember, says Martha. I went there by boat.",
       "listen": "boat",
       "next": "t01"
@@ -256,7 +256,7 @@
     },
     "b10": {
       "type": "narration",
-      "text": "蒂莉伸出手，把掌心貼在媽媽的左臉上。她的手很小，蓋不住整片紅。「冰的。」蒂莉說。「當然是冰的，」瑪莎說，「又沒有爐火。」",
+      "text": "蒂莉聽完，伸出手，把掌心貼在媽媽的左臉上。她的手很小，蓋不住整片紅。「好冰喔。」蒂莉說。「當然是冰的，」瑪莎笑了，「又不是真的爐火烤的。」",
       "en": "Tilly touches the red side. It is cold.",
       "listen": "cold",
       "next": "b11"
@@ -264,16 +264,16 @@
     "b11": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "那個客人明天一早就走。他要是再問，我該怎麼說？",
+      "text": "那個賣碗的客人明天一早就要走了。他要是再問，我還要說是爐火嗎？我該怎麼說才好？",
       "en": "He may ask again. What can I say?",
       "next": "b12"
     },
     "b12": {
       "type": "choice",
-      "prompt": "瑪莎等你開口。你會跟她說……",
+      "prompt": "瑪莎不想再說謊了，等著聽你的主意。你會跟她說……",
       "options": [
         {
-          "text": "「照實說：那是回門的路。」",
+          "text": "「照實說：那是走回娘家的路吹的。」",
           "next": "c01",
           "effects": [
             {
@@ -283,7 +283,7 @@
           ]
         },
         {
-          "text": "「帶他來這裡，讓他自己站一站。」",
+          "text": "「帶他來這裡吹吹風，他就懂了。」",
           "next": "c01",
           "effects": [
             {
@@ -296,14 +296,14 @@
     },
     "c01": {
       "type": "narration",
-      "text": "賣碗的客人把一擔碗綁好，吃完最後一口麵包。他走到門口，又走回來，看看瑪莎，再看看壁爐。",
+      "text": "第二天早上，賣碗的客人綁好他的碗，準備要走了。他走到門口，又走回來，看看瑪莎的臉，再看看壁爐。",
       "en": "The guest is ready to go. He looks at Martha again.",
       "next": "c02"
     },
     "c02": {
       "type": "line",
       "speaker": "man",
-      "text": "老闆娘，爐火還沒生呢，你的臉還是紅的。",
+      "text": "老闆娘，今天爐火還沒生呢，可是妳的臉還是紅的。",
       "en": "There is no fire now. Your face is still red.",
       "listen": "still",
       "next": "c03"
@@ -319,20 +319,20 @@
     "d01": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "那是回門的路。",
+      "text": "其實不是爐火。我嫁到這裡以後，常常回娘家看我娘，回來的時候用走的。這邊臉，是一路上被海風吹紅的。",
       "en": "It is the road from my mother's home.",
       "next": "d02"
     },
     "d02": {
       "type": "narration",
-      "text": "「很遠？」客人問。「走到第三天中午。」客人沒有再問。他把綁好的擔子解開一角，挑出一只最圓的碗，輕輕放在桌上，才挑起擔子出門。",
+      "text": "「那條路很遠嗎？」客人問。「要走到第三天中午。」瑪莎說。客人聽了，沒有再問。他打開綁好的擔子，挑出一只最圓的碗，輕輕放在桌上送給她，才出門去。",
       "en": "The guest says, Is it far? Martha says, Yes. He gives her a nice bowl.",
       "listen": "bowl",
       "next": "g01"
     },
     "f01": {
       "type": "narration",
-      "text": "瑪莎帶他走到東邊路口，要他臉朝著西站好。海風呼呼地吹。才站一會兒，客人就摀住自己的左臉，縮起脖子。「這樣走，要走多久？」「走到第三天中午。」",
+      "text": "瑪莎帶他走到東邊的路口，要他臉朝著西邊站好。海風呼呼地吹，才站一會兒，客人就摀住自己的左臉，縮起脖子。「這樣走，要走多久？」他問。「走到第三天中午。」",
       "en": "He stands in the wind. His left side gets cold.",
       "listen": "stands",
       "next": "f02"
@@ -340,34 +340,34 @@
     "f02": {
       "type": "line",
       "speaker": "man",
-      "text": "……這哪裡是爐火。",
+      "text": "要走那麼久！妳的臉是這樣吹紅的呀，哪裡是爐火烤的。",
       "en": "This is not a fire.",
       "next": "f03"
     },
     "f03": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "那是回門的路。",
+      "text": "對，這就是從我娘家回來的路。每次從娘那裡回來，我都是這樣走的。",
       "en": "It is the road from my mother's home.",
       "next": "g01"
     },
     "g01": {
       "type": "narration",
-      "text": "客人走遠了。瑪莎拉了一張凳子，在旅店的窗邊坐下來。平常這個時候，她忙得沒空坐。窗子開著一條縫，她把紅的那一邊臉，轉向窗外。",
+      "text": "客人走了以後，瑪莎拉了一張凳子，在旅店的窗邊坐下來。平常這個時候，她都忙得沒空坐。她把窗子打開一條縫，紅的那一邊臉對著窗外，那是東邊那條路的方向。",
       "en": "Martha sits by the window. She turns the red side to the window.",
       "listen": "window",
       "next": "g02"
     },
     "g02": {
       "type": "narration",
-      "text": "爐火剛生起來。漢克端著一杯熱茶走過來，看見她的臉，什麼也沒有問。他放下茶杯，伸手把窗子再推開一點。",
+      "text": "漢克端著一杯熱茶走過來。他看見瑪莎的臉，就知道她在想家，所以什麼也沒有問。他放下茶杯，伸手替她把窗子再推開一點。",
       "en": "Hank brings hot tea. He opens the window a little more.",
       "next": "g03"
     },
     "g03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那一邊比較冷。",
+      "text": "妳把臉對著窗外，那一邊會冷喔。",
       "en": "That side is cold.",
       "next": "g04"
     },
@@ -375,7 +375,7 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "gentle",
-      "text": "我知道。",
+      "text": "我知道。這樣吹著風，我就會想起我娘，心裡反而覺得很暖。",
       "en": "I know.",
       "next": "end"
     },
