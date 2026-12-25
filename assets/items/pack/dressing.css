@@ -21,21 +21,32 @@
 .dressing .rack .equipped { background-color: #753518; border-color: #f4cd78; box-shadow: inset 0 0 7px #ffc251; }
 .dressing .rack [aria-pressed=true] { outline: 2px solid #ffdf83; outline-offset: 0; box-shadow: inset 0 0 12px #ffbb48; }
 /* 兩側預留按鈕與選取框，待機圖的可見寬度約佔畫布 68%。三種角色均以腳底 y=992 對地。 */
-.dressing .dressed {
+:is(.dressing, .pack .stand) .dressed {
   --figure-width: min(305px, calc((100% - 116px) * 1.46));
   position: absolute; aspect-ratio: 1200 / 1024; left: 50%; top: 94%; transform: translate(-50%, -96.875%);
   pointer-events: none; filter: drop-shadow(0 3px 3px #160c07b3);
 }
-.dressing .juvenile { transform: translate(-37%, -96.875%); }
-.dressing .dragon { transform: translate(-34%, -96.875%); }
-.dressing .dressed img { position: absolute; max-width: none; }
-.dressing .dressed::before {
+:is(.dressing, .pack .stand) .juvenile { transform: translate(-37%, -96.875%); }
+:is(.dressing, .pack .stand) .dragon { transform: translate(-34%, -96.875%); }
+:is(.dressing, .pack .stand) .dressed img { position: absolute; max-width: none; }
+:is(.dressing, .pack .stand) .dressed::before {
   content: ""; position: absolute; left: 15%; width: 50%; height: 7%; bottom: 0;
   background: radial-gradient(ellipse, #160d09ad, transparent 70%);
 }
-.dressing .body.booted { clip-path: inset(0 0 8%); }
-.dressing .body { width: 100%; inset: 0; }
-.dressing :is(.weapon,.bell) { z-index: 1; }
+:is(.dressing, .pack .stand) .body.booted { clip-path: inset(0 0 8%); }
+:is(.dressing, .pack .stand) .body { width: 100%; inset: 0; }
+:is(.dressing, .pack .stand) :is(.weapon,.bell) { z-index: 1; }
+/* 新版石廳保留左右裝備格與底部名牌。共用戰鬥的腳底原點。 */
+.pack .stand .dressed {
+  --socket-size: clamp(44px, min(16cqw, 7.4cqh), 78px);
+  --figure-width: min(calc((91cqw - 2 * var(--socket-size) - 8px) * 1.45), calc((clamp(250px, 44cqh, 470px) - 40px) * 1.27));
+  top: calc(100% - 38px); z-index: -1;
+}
+.pack .stand .dressed img { height: auto; }
+.phone .pack .stand { background-size: 100% 100%, cover; background-position: center, center 80%; }
+.phone .pack .coins::before { content: none; }
+.pack .socket.regalia-ready { filter: drop-shadow(0 0 4px #ffd573); }
+.pack .socket.regalia-ready::after { content: "✦"; position: absolute; right: 10%; top: 5%; color: #ffdf74; }
 .phone .fittings { padding: 8px; gap: 5px; }
 .phone .fittings button { background: radial-gradient(ellipse at 50% 30%, #926d4bda, #281509f5 75%); color: #fff3cf; border: 1px solid #b38a55; border-radius: 4px; }
 .phone .fittings button[aria-pressed=true] { background: #82371b; border-color: #ffe79c; box-shadow: inset 0 0 0 2px #c69243; }

@@ -3,8 +3,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { figureScale, PERSON_FOOT, PER_METER } from './scale.ts';
 
 const heights: Record<string, number> = { player: 1.35, sylvie: 1.60, dragon: 0.70, juvenile: 1.50, 'npc-clerk': 1.58, 'npc-bran': 1.82, 'npc-molly': 1.61 };
-const list = readFileSync('docs/map-figures.md', 'utf8');
-for (const [, id, height] of list.matchAll(/`(npc-[a-z-]+)` \| [^|]+ \| ([\d.]+) 公尺/g)) heights[id!] = Number(height);
+// map-figures.md 已改為自動清單。直接比對人物設定裡人名下一行的身高。
+const list = readFileSync('docs/npc-list.md', 'utf8');
+for (const [, id, height] of list.matchAll(/^### .+? `([a-z-]+)`\r?\n\r?\n[^\n]*?(\d+\.\d+) 公尺/gm)) {
+  heights['npc-' + (id === 'boy' ? 'bram' : id)] = Number(height);
+}
 const files = readdirSync('assets/map').filter(name => /^(?:npc-.+|(?:player|sylvie|dragon|juvenile)(?:-back|-side)?)\.webp$/.test(name));
 const result = Bun.spawnSync(['magick', ...files.map(f => 'assets/map/' + f), '-alpha', 'extract', '-threshold', '12%', '-format', '%f %w %h %@\n', 'info:']);
 if (!result.success) throw Error(result.stderr.toString());

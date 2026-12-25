@@ -5,7 +5,7 @@ import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
 import { answer, canUse, cast, clueOf, opening, draw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
-import { ACTOR_ART, HEIGHT, FOES, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, juvenileArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
+import { bladeClip, ACTOR_ART, HEIGHT, FOES, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, juvenileArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS } from '../src/engine/gear.ts';
 import { FOE_ART } from '../src/ui/world/figures.ts';
 import { HIT_MATERIALS } from '../assets/battle/impact.ts';
@@ -124,6 +124,22 @@ test('edge：失名禮甲只在終局前可挑戰，復名後與其他鎧甲互�
   expect(regaliaGuard(null, [])).toBe(0);
   expect(regaliaGuard(null, [REGALIA])).toBe(GUARD);
   expect(regaliaGuard('wayfarer-quilted-coat', [REGALIA])).toBe(0);
+});
+
+test('edge：所有可換劍都保留握柄前的手指，換姿勢不放大盾牌', () => {
+  for (const item of wardrobe) {
+    if (item.slot === 'weapon') {
+      const clip = bladeClip(item)!;
+      expect(clip).toHaveLength(5);
+      for (const [x, y] of clip) {
+        expect(Math.min(x, y)).toBeGreaterThanOrEqual(0);
+        expect(Math.max(x, y)).toBeLessThanOrEqual(1);
+      }
+    } else if (item.slot === 'shield') {
+      const sizes = suitPoses.map(p => mountOf('actor-sylvie-' + p, item)!.width);
+      expect(new Set(sizes).size).toBe(1);
+    }
+  }
 });
 
 test('smoke：旅人盔、甲單穿與合穿的每個動作保留武器、胸針、盾牌掛點', () => {

@@ -3,7 +3,7 @@ import { GUARD, REGALIA, TRUE_NAME, regaliaState } from '../../battle/worn/regal
 import { useState } from 'react';
 import { DRAGON_SLOTS, type SaveData, type Slot } from '../../../src/save/types.ts';
 import { STAGE_NAME } from '../../../src/engine/growth.ts';
-import { ACTOR_ART, dragonActor, lookTextures, mountOf, suitOf, wornItems } from '../../../src/ui/battle-art.ts';
+import { bladeClip, ACTOR_ART, dragonActor, lookTextures, mountOf, suitOf, wornItems } from '../../../src/ui/battle-art.ts';
 import { itemById } from '../../../src/ui/content.ts';
 import { iconOf, slotIcon } from '../../../src/ui/item-art.ts';
 import helm from './art/helm.webp';
@@ -60,7 +60,7 @@ function Details({ suit, equipment }: { suit: string; equipment: SaveData['equip
 }
 
 /** 底圖與裝備均在戰鬥的 1200 × 1024 畫布定位，套用相同原點和角度。 */
-function Figure({ save, dragon }: { save: SaveData; dragon: boolean }) {
+export function Figure({ save, dragon }: { save: SaveData; dragon: boolean }) {
   const { stage, look } = save.dragon;
   const actor = dragon ? dragonActor(stage) : 'sylvie';
   const base = ACTOR_ART[actor]!.poses.idle;
@@ -80,7 +80,9 @@ function Figure({ save, dragon }: { save: SaveData; dragon: boolean }) {
       const m = mountOf(shown + '-idle', item);
       if (!m) return null;
       const { x, y, width, angle, originX, originY } = m;
+      const clip = bladeClip(item);
       return <img key={item.id} alt="" className={item.slot} src={item.url} style={{
+        clipPath: clip && 'polygon(' + clip.map(([u, v]) => u * 100 + '% ' + v * 100 + '%').join(',') + ')',
         left: (x - width * originX) / 12 + '%', top: (y - width * originY) / 10.24 + '%',
         width: width / 12 + '%', transformOrigin: originX * 100 + '% ' + originY * 100 + '%',
         transform: 'rotate(' + angle + 'rad)',

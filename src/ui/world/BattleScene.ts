@@ -7,7 +7,7 @@ import type { Intent } from '../../engine/duel.ts';
 import type { DragonStage } from '../../save/types.ts';
 import { loadImage } from './figures.ts';
 import { WORN } from '../art-list.ts';
-import { battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, juvenileArt, mountOf, type Worn } from '../battle-art.ts';
+import { bladeClip, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, juvenileArt, mountOf, type Worn } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
 
 export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; look?: string; /** 龍息旺度 0–5 */ vigor: number }
@@ -82,7 +82,17 @@ export class BattleScene extends Phaser.Scene {
       const slot = item.id, key = 'gear-' + item.id;
       const attach = (image?: HTMLImageElement) => {
         if (gen !== this.generation || !this.sys.isActive() || !this.wearing.has(slot) || this.layers.has(slot)) return;
-        if (image && !this.textures.exists(key)) this.textures.addImage(key, image);
+        if (image && !this.textures.exists(key)) {
+          const clip = bladeClip(item);
+          if (!clip) this.textures.addImage(key, image);
+          else this.textures.addCanvas(key, canvas(image.width, image.height, 1, ({ g }) => {
+            g.beginPath();
+            for (const [x, y] of clip) g.lineTo(x * image.width, y * image.height);
+            g.closePath();
+            g.clip();
+            g.drawImage(image, 0, 0);
+          }));
+        }
         if (this.textures.exists(key)) this.layers.set(slot, this.add.image(0, 0, key).setVisible(false));
       };
       if (this.layers.has(slot)) continue;
