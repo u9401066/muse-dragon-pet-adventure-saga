@@ -399,170 +399,177 @@ import scene31 from '../../assets/scenes/ch-g5-cliff-line--t03.webp';
 import scene32 from '../../assets/scenes/ch-g5-cliff-line--t04.webp';
 import scene33 from '../../assets/scenes/ch-g5-cliff-line--t05a.webp';
 import scene34 from '../../assets/scenes/ch-g5-cliff-line--t05b.webp';
-import scene35 from '../../assets/scenes/ch-g5-missing-word--t01.webp';
-import scene36 from '../../assets/scenes/ch-g5-missing-word--t03.webp';
-import scene37 from '../../assets/scenes/ch-g5-missing-word--t05.webp';
-import scene38 from '../../assets/scenes/ch-g5-silent-granary--c01.webp';
-import scene39 from '../../assets/scenes/ch-g5-silent-granary--n01.webp';
-import scene40 from '../../assets/scenes/ch-g5-silent-granary--p02.webp';
-import scene41 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
-import scene42 from '../../assets/scenes/ch-g5-silent-granary--t02.webp';
-import scene43 from '../../assets/scenes/ch-g5-silent-granary--t03.webp';
-import scene44 from '../../assets/scenes/ch-g5-silent-granary--t04a.webp';
-import scene45 from '../../assets/scenes/ch-g5-silent-granary--t04b.webp';
-import scene46 from '../../assets/scenes/m3-black-white--d03.webp';
-import scene47 from '../../assets/scenes/m3-black-white--f04.webp';
-import scene48 from '../../assets/scenes/m3-black-white--g05.webp';
-import scene49 from '../../assets/scenes/m3-black-white--t01.webp';
-import scene50 from '../../assets/scenes/m3-black-white--t02.webp';
-import scene51 from '../../assets/scenes/m3-black-white--t03.webp';
-import scene52 from '../../assets/scenes/m3-blank-column--a06.webp';
-import scene53 from '../../assets/scenes/m3-blank-column--d08.webp';
-import scene54 from '../../assets/scenes/m3-blank-column--e13.webp';
-import scene55 from '../../assets/scenes/m3-blank-column--t01.webp';
-import scene56 from '../../assets/scenes/m3-blank-column--t02.webp';
-import scene57 from '../../assets/scenes/m3-blank-column--t03.webp';
-import scene58 from '../../assets/scenes/m3-blank-column--t04.webp';
-import scene59 from '../../assets/scenes/m3-eighteen-letters--b04.webp';
-import scene60 from '../../assets/scenes/m3-eighteen-letters--c12.webp';
-import scene61 from '../../assets/scenes/m3-eighteen-letters--d20.webp';
-import scene62 from '../../assets/scenes/m3-eighteen-letters--t01.webp';
-import scene63 from '../../assets/scenes/m3-eighteen-letters--t02.webp';
-import scene64 from '../../assets/scenes/m3-fourth-post--c01b.webp';
-import scene65 from '../../assets/scenes/m3-fourth-post--d07.webp';
-import scene66 from '../../assets/scenes/m3-fourth-post--t01.webp';
-import scene67 from '../../assets/scenes/m3-fourth-post--t02.webp';
-import scene68 from '../../assets/scenes/m3-fourth-post--x01.webp';
-import scene69 from '../../assets/scenes/m3-growing-granary--a12.webp';
-import scene70 from '../../assets/scenes/m3-growing-granary--d08.webp';
-import scene71 from '../../assets/scenes/m3-growing-granary--t01.webp';
-import scene72 from '../../assets/scenes/m3-growing-granary--t02.webp';
-import scene73 from '../../assets/scenes/m3-growing-granary--t03.webp';
-import scene74 from '../../assets/scenes/m3-line-46--e04.webp';
-import scene75 from '../../assets/scenes/m3-line-46--t00.webp';
-import scene76 from '../../assets/scenes/m3-line-46--t01.webp';
-import scene77 from '../../assets/scenes/m3-line-46--t02.webp';
-import scene78 from '../../assets/scenes/m3-line-46--t03.webp';
-import scene79 from '../../assets/scenes/m3-rider-north--c13.webp';
-import scene80 from '../../assets/scenes/m3-rider-north--f07.webp';
-import scene81 from '../../assets/scenes/m3-rider-north--t01.webp';
-import scene82 from '../../assets/scenes/m3-rider-north--t02.webp';
-import scene83 from '../../assets/scenes/m3-ship-that-waits--c13.webp';
-import scene84 from '../../assets/scenes/m3-ship-that-waits--d12.webp';
-import scene85 from '../../assets/scenes/m3-ship-that-waits--m01.webp';
-import scene86 from '../../assets/scenes/m3-ship-that-waits--t01.webp';
-import scene87 from '../../assets/scenes/m3-ship-that-waits--t02.webp';
-import scene88 from '../../assets/scenes/m3-ship-that-waits--t03.webp';
-import scene89 from '../../assets/scenes/m3-ship-that-waits--t04.webp';
-import scene90 from '../../assets/scenes/m3-ship-that-waits--t05.webp';
-import scene91 from '../../assets/scenes/m3-sign-gone--c10.webp';
-import scene92 from '../../assets/scenes/m3-sign-gone--j03.webp';
-import scene93 from '../../assets/scenes/m3-sign-gone--t01.webp';
-import scene94 from '../../assets/scenes/m3-sign-gone--t02.webp';
-import scene95 from '../../assets/scenes/m3-sign-gone--t03.webp';
-import scene96 from '../../assets/scenes/m3-singing-road--d05.webp';
-import scene97 from '../../assets/scenes/m3-singing-road--d11.webp';
-import scene98 from '../../assets/scenes/m3-singing-road--f07.webp';
-import scene99 from '../../assets/scenes/m3-singing-road--t01.webp';
-import scene100 from '../../assets/scenes/m3-singing-road--t02.webp';
-import scene101 from '../../assets/scenes/m3-singing-road--t03.webp';
-import scene102 from '../../assets/scenes/m3-sixteen-years-late--c11.webp';
-import scene103 from '../../assets/scenes/m3-sixteen-years-late--d06.webp';
-import scene104 from '../../assets/scenes/m3-sixteen-years-late--t01.webp';
-import scene105 from '../../assets/scenes/m3-sixteen-years-late--t02.webp';
-import scene106 from '../../assets/scenes/m3-what-to-write--d01.webp';
-import scene107 from '../../assets/scenes/m3-what-to-write--d08.webp';
-import scene108 from '../../assets/scenes/m3-what-to-write--e02.webp';
-import scene109 from '../../assets/scenes/m3-what-to-write--t01.webp';
-import scene110 from '../../assets/scenes/m3-what-to-write--v02.webp';
-import scene111 from '../../assets/scenes/m3-what-to-write--v10.webp';
-import scene112 from '../../assets/scenes/m5-airing-day--b09.webp';
-import scene113 from '../../assets/scenes/m5-airing-day--c10.webp';
-import scene114 from '../../assets/scenes/m5-airing-day--e04.webp';
-import scene115 from '../../assets/scenes/m5-airing-day--t01.webp';
-import scene116 from '../../assets/scenes/m5-airing-day--t02.webp';
-import scene117 from '../../assets/scenes/m5-average-sixteen--a08.webp';
-import scene118 from '../../assets/scenes/m5-average-sixteen--t01.webp';
-import scene119 from '../../assets/scenes/m5-average-sixteen--t02.webp';
-import scene120 from '../../assets/scenes/m5-average-sixteen--t03.webp';
-import scene121 from '../../assets/scenes/m5-average-sixteen--t04.webp';
-import scene122 from '../../assets/scenes/m5-back-of-the-slip--c13.webp';
-import scene123 from '../../assets/scenes/m5-back-of-the-slip--d06.webp';
-import scene124 from '../../assets/scenes/m5-back-of-the-slip--t01.webp';
-import scene125 from '../../assets/scenes/m5-back-of-the-slip--t02.webp';
-import scene126 from '../../assets/scenes/m5-count-together--c08.webp';
-import scene127 from '../../assets/scenes/m5-count-together--t01.webp';
-import scene128 from '../../assets/scenes/m5-count-together--t02.webp';
-import scene129 from '../../assets/scenes/m5-count-together--t03.webp';
-import scene130 from '../../assets/scenes/m5-eight-bells--c13.webp';
-import scene131 from '../../assets/scenes/m5-eight-bells--f13.webp';
-import scene132 from '../../assets/scenes/m5-eight-bells--t01.webp';
-import scene133 from '../../assets/scenes/m5-eight-bells--t02.webp';
-import scene134 from '../../assets/scenes/m5-eight-bells--t03.webp';
-import scene135 from '../../assets/scenes/m5-give-back-my-words--a03.webp';
-import scene136 from '../../assets/scenes/m5-give-back-my-words--f05.webp';
-import scene137 from '../../assets/scenes/m5-give-back-my-words--t01.webp';
-import scene138 from '../../assets/scenes/m5-give-back-my-words--t02.webp';
-import scene139 from '../../assets/scenes/m5-looks-full--a20.webp';
-import scene140 from '../../assets/scenes/m5-looks-full--t01.webp';
-import scene141 from '../../assets/scenes/m5-looks-full--t02.webp';
-import scene142 from '../../assets/scenes/m5-looks-full--t03.webp';
-import scene143 from '../../assets/scenes/m5-looks-full--t04.webp';
-import scene144 from '../../assets/scenes/m5-looks-full--t05.webp';
-import scene145 from '../../assets/scenes/m5-not-one-wrong--d03.webp';
-import scene146 from '../../assets/scenes/m5-not-one-wrong--e06.webp';
-import scene147 from '../../assets/scenes/m5-not-one-wrong--t01.webp';
-import scene148 from '../../assets/scenes/m5-not-one-wrong--t02.webp';
-import scene149 from '../../assets/scenes/m5-not-one-wrong--t03a.webp';
-import scene150 from '../../assets/scenes/m5-not-one-wrong--t03b.webp';
-import scene151 from '../../assets/scenes/m5-our-own-lamp--b09.webp';
-import scene152 from '../../assets/scenes/m5-our-own-lamp--p03.webp';
-import scene153 from '../../assets/scenes/m5-our-own-lamp--t01.webp';
-import scene154 from '../../assets/scenes/m5-our-own-lamp--t02.webp';
-import scene155 from '../../assets/scenes/m5-our-own-lamp--t03.webp';
-import scene156 from '../../assets/scenes/m5-snowbound--a08.webp';
-import scene157 from '../../assets/scenes/m5-snowbound--t01.webp';
-import scene158 from '../../assets/scenes/m5-snowbound--t02.webp';
-import scene159 from '../../assets/scenes/m5-snowbound--t03.webp';
-import scene160 from '../../assets/scenes/m5-snowbound--t04.webp';
-import scene161 from '../../assets/scenes/m5-thirty-seventh--c03.webp';
-import scene162 from '../../assets/scenes/m5-thirty-seventh--e11.webp';
-import scene163 from '../../assets/scenes/m5-thirty-seventh--t01.webp';
-import scene164 from '../../assets/scenes/m5-thirty-seventh--t02.webp';
-import scene165 from '../../assets/scenes/m5-unlit-hill--a02.webp';
-import scene166 from '../../assets/scenes/m5-unlit-hill--e11.webp';
-import scene167 from '../../assets/scenes/m5-unlit-hill--t01.webp';
-import scene168 from '../../assets/scenes/m5-unlit-hill--t02.webp';
-import scene169 from '../../assets/scenes/m5-unlit-hill--t03.webp';
-import scene170 from '../../assets/scenes/q3-always-east--c02.webp';
-import scene171 from '../../assets/scenes/q3-always-east--d06.webp';
-import scene172 from '../../assets/scenes/q3-always-east--t01.webp';
-import scene173 from '../../assets/scenes/q3-ink-trap--c02.webp';
-import scene174 from '../../assets/scenes/q3-ink-trap--t01.webp';
-import scene175 from '../../assets/scenes/q3-mill-scale--d03.webp';
-import scene176 from '../../assets/scenes/q3-mill-scale--t01.webp';
-import scene177 from '../../assets/scenes/q3-misplaced-letter--b01.webp';
-import scene178 from '../../assets/scenes/q3-misplaced-letter--d06.webp';
-import scene179 from '../../assets/scenes/q3-misplaced-letter--d11.webp';
-import scene180 from '../../assets/scenes/q3-sea-on-which-side--c08.webp';
-import scene181 from '../../assets/scenes/q3-three-lines--d06.webp';
-import scene182 from '../../assets/scenes/q3-three-lines--t01.webp';
-import scene183 from '../../assets/scenes/q3-unsold-boat--c06.webp';
-import scene184 from '../../assets/scenes/q3-unsold-boat--c08.webp';
-import scene185 from '../../assets/scenes/q5-brothers-wall--j01.webp';
-import scene186 from '../../assets/scenes/q5-brothers-wall--j04.webp';
-import scene187 from '../../assets/scenes/q5-endless-list--b08.webp';
-import scene188 from '../../assets/scenes/q5-endless-list--b10.webp';
-import scene189 from '../../assets/scenes/q5-endless-list--m01.webp';
-import scene190 from '../../assets/scenes/q5-kole-went-east--e05.webp';
-import scene191 from '../../assets/scenes/q5-kole-went-east--t01.webp';
-import scene192 from '../../assets/scenes/q5-miras-lamp--h01.webp';
-import scene193 from '../../assets/scenes/q5-miras-lamp--t01.webp';
-import scene194 from '../../assets/scenes/q5-returned-poem--f02.webp';
-import scene195 from '../../assets/scenes/q5-returned-poem--g02.webp';
-import scene196 from '../../assets/scenes/q5-returned-poem--h01.webp';
-import scene197 from '../../assets/scenes/q5-returned-poem--w03.webp';
-import scene198 from '../../assets/scenes/q5-steady-shepherd--k09.webp';
+import scene35 from '../../assets/scenes/ch-g5-missing-word--c02.webp';
+import scene36 from '../../assets/scenes/ch-g5-missing-word--d02.webp';
+import scene37 from '../../assets/scenes/ch-g5-missing-word--p02.webp';
+import scene38 from '../../assets/scenes/ch-g5-missing-word--t01.webp';
+import scene39 from '../../assets/scenes/ch-g5-missing-word--t02.webp';
+import scene40 from '../../assets/scenes/ch-g5-missing-word--t03.webp';
+import scene41 from '../../assets/scenes/ch-g5-missing-word--t04.webp';
+import scene42 from '../../assets/scenes/ch-g5-missing-word--t05.webp';
+import scene43 from '../../assets/scenes/ch-g5-missing-word--t06a.webp';
+import scene44 from '../../assets/scenes/ch-g5-missing-word--t06b.webp';
+import scene45 from '../../assets/scenes/ch-g5-silent-granary--c01.webp';
+import scene46 from '../../assets/scenes/ch-g5-silent-granary--n01.webp';
+import scene47 from '../../assets/scenes/ch-g5-silent-granary--p02.webp';
+import scene48 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
+import scene49 from '../../assets/scenes/ch-g5-silent-granary--t02.webp';
+import scene50 from '../../assets/scenes/ch-g5-silent-granary--t03.webp';
+import scene51 from '../../assets/scenes/ch-g5-silent-granary--t04a.webp';
+import scene52 from '../../assets/scenes/ch-g5-silent-granary--t04b.webp';
+import scene53 from '../../assets/scenes/m3-black-white--d03.webp';
+import scene54 from '../../assets/scenes/m3-black-white--f04.webp';
+import scene55 from '../../assets/scenes/m3-black-white--g05.webp';
+import scene56 from '../../assets/scenes/m3-black-white--t01.webp';
+import scene57 from '../../assets/scenes/m3-black-white--t02.webp';
+import scene58 from '../../assets/scenes/m3-black-white--t03.webp';
+import scene59 from '../../assets/scenes/m3-blank-column--a06.webp';
+import scene60 from '../../assets/scenes/m3-blank-column--d08.webp';
+import scene61 from '../../assets/scenes/m3-blank-column--e13.webp';
+import scene62 from '../../assets/scenes/m3-blank-column--t01.webp';
+import scene63 from '../../assets/scenes/m3-blank-column--t02.webp';
+import scene64 from '../../assets/scenes/m3-blank-column--t03.webp';
+import scene65 from '../../assets/scenes/m3-blank-column--t04.webp';
+import scene66 from '../../assets/scenes/m3-eighteen-letters--b04.webp';
+import scene67 from '../../assets/scenes/m3-eighteen-letters--c12.webp';
+import scene68 from '../../assets/scenes/m3-eighteen-letters--d20.webp';
+import scene69 from '../../assets/scenes/m3-eighteen-letters--t01.webp';
+import scene70 from '../../assets/scenes/m3-eighteen-letters--t02.webp';
+import scene71 from '../../assets/scenes/m3-fourth-post--c01b.webp';
+import scene72 from '../../assets/scenes/m3-fourth-post--d07.webp';
+import scene73 from '../../assets/scenes/m3-fourth-post--t01.webp';
+import scene74 from '../../assets/scenes/m3-fourth-post--t02.webp';
+import scene75 from '../../assets/scenes/m3-fourth-post--x01.webp';
+import scene76 from '../../assets/scenes/m3-growing-granary--a12.webp';
+import scene77 from '../../assets/scenes/m3-growing-granary--d08.webp';
+import scene78 from '../../assets/scenes/m3-growing-granary--t01.webp';
+import scene79 from '../../assets/scenes/m3-growing-granary--t02.webp';
+import scene80 from '../../assets/scenes/m3-growing-granary--t03.webp';
+import scene81 from '../../assets/scenes/m3-line-46--e04.webp';
+import scene82 from '../../assets/scenes/m3-line-46--t00.webp';
+import scene83 from '../../assets/scenes/m3-line-46--t01.webp';
+import scene84 from '../../assets/scenes/m3-line-46--t02.webp';
+import scene85 from '../../assets/scenes/m3-line-46--t03.webp';
+import scene86 from '../../assets/scenes/m3-rider-north--c13.webp';
+import scene87 from '../../assets/scenes/m3-rider-north--f07.webp';
+import scene88 from '../../assets/scenes/m3-rider-north--t01.webp';
+import scene89 from '../../assets/scenes/m3-rider-north--t02.webp';
+import scene90 from '../../assets/scenes/m3-ship-that-waits--c13.webp';
+import scene91 from '../../assets/scenes/m3-ship-that-waits--d12.webp';
+import scene92 from '../../assets/scenes/m3-ship-that-waits--m01.webp';
+import scene93 from '../../assets/scenes/m3-ship-that-waits--t01.webp';
+import scene94 from '../../assets/scenes/m3-ship-that-waits--t02.webp';
+import scene95 from '../../assets/scenes/m3-ship-that-waits--t03.webp';
+import scene96 from '../../assets/scenes/m3-ship-that-waits--t04.webp';
+import scene97 from '../../assets/scenes/m3-ship-that-waits--t05.webp';
+import scene98 from '../../assets/scenes/m3-sign-gone--c10.webp';
+import scene99 from '../../assets/scenes/m3-sign-gone--j03.webp';
+import scene100 from '../../assets/scenes/m3-sign-gone--t01.webp';
+import scene101 from '../../assets/scenes/m3-sign-gone--t02.webp';
+import scene102 from '../../assets/scenes/m3-sign-gone--t03.webp';
+import scene103 from '../../assets/scenes/m3-singing-road--d05.webp';
+import scene104 from '../../assets/scenes/m3-singing-road--d11.webp';
+import scene105 from '../../assets/scenes/m3-singing-road--f07.webp';
+import scene106 from '../../assets/scenes/m3-singing-road--t01.webp';
+import scene107 from '../../assets/scenes/m3-singing-road--t02.webp';
+import scene108 from '../../assets/scenes/m3-singing-road--t03.webp';
+import scene109 from '../../assets/scenes/m3-sixteen-years-late--c11.webp';
+import scene110 from '../../assets/scenes/m3-sixteen-years-late--d06.webp';
+import scene111 from '../../assets/scenes/m3-sixteen-years-late--t01.webp';
+import scene112 from '../../assets/scenes/m3-sixteen-years-late--t02.webp';
+import scene113 from '../../assets/scenes/m3-what-to-write--d01.webp';
+import scene114 from '../../assets/scenes/m3-what-to-write--d08.webp';
+import scene115 from '../../assets/scenes/m3-what-to-write--e02.webp';
+import scene116 from '../../assets/scenes/m3-what-to-write--t01.webp';
+import scene117 from '../../assets/scenes/m3-what-to-write--v02.webp';
+import scene118 from '../../assets/scenes/m3-what-to-write--v10.webp';
+import scene119 from '../../assets/scenes/m5-airing-day--b09.webp';
+import scene120 from '../../assets/scenes/m5-airing-day--c10.webp';
+import scene121 from '../../assets/scenes/m5-airing-day--e04.webp';
+import scene122 from '../../assets/scenes/m5-airing-day--t01.webp';
+import scene123 from '../../assets/scenes/m5-airing-day--t02.webp';
+import scene124 from '../../assets/scenes/m5-average-sixteen--a08.webp';
+import scene125 from '../../assets/scenes/m5-average-sixteen--t01.webp';
+import scene126 from '../../assets/scenes/m5-average-sixteen--t02.webp';
+import scene127 from '../../assets/scenes/m5-average-sixteen--t03.webp';
+import scene128 from '../../assets/scenes/m5-average-sixteen--t04.webp';
+import scene129 from '../../assets/scenes/m5-back-of-the-slip--c13.webp';
+import scene130 from '../../assets/scenes/m5-back-of-the-slip--d06.webp';
+import scene131 from '../../assets/scenes/m5-back-of-the-slip--t01.webp';
+import scene132 from '../../assets/scenes/m5-back-of-the-slip--t02.webp';
+import scene133 from '../../assets/scenes/m5-count-together--c08.webp';
+import scene134 from '../../assets/scenes/m5-count-together--t01.webp';
+import scene135 from '../../assets/scenes/m5-count-together--t02.webp';
+import scene136 from '../../assets/scenes/m5-count-together--t03.webp';
+import scene137 from '../../assets/scenes/m5-eight-bells--c13.webp';
+import scene138 from '../../assets/scenes/m5-eight-bells--f13.webp';
+import scene139 from '../../assets/scenes/m5-eight-bells--t01.webp';
+import scene140 from '../../assets/scenes/m5-eight-bells--t02.webp';
+import scene141 from '../../assets/scenes/m5-eight-bells--t03.webp';
+import scene142 from '../../assets/scenes/m5-give-back-my-words--a03.webp';
+import scene143 from '../../assets/scenes/m5-give-back-my-words--f05.webp';
+import scene144 from '../../assets/scenes/m5-give-back-my-words--t01.webp';
+import scene145 from '../../assets/scenes/m5-give-back-my-words--t02.webp';
+import scene146 from '../../assets/scenes/m5-looks-full--a20.webp';
+import scene147 from '../../assets/scenes/m5-looks-full--t01.webp';
+import scene148 from '../../assets/scenes/m5-looks-full--t02.webp';
+import scene149 from '../../assets/scenes/m5-looks-full--t03.webp';
+import scene150 from '../../assets/scenes/m5-looks-full--t04.webp';
+import scene151 from '../../assets/scenes/m5-looks-full--t05.webp';
+import scene152 from '../../assets/scenes/m5-not-one-wrong--d03.webp';
+import scene153 from '../../assets/scenes/m5-not-one-wrong--e06.webp';
+import scene154 from '../../assets/scenes/m5-not-one-wrong--t01.webp';
+import scene155 from '../../assets/scenes/m5-not-one-wrong--t02.webp';
+import scene156 from '../../assets/scenes/m5-not-one-wrong--t03a.webp';
+import scene157 from '../../assets/scenes/m5-not-one-wrong--t03b.webp';
+import scene158 from '../../assets/scenes/m5-our-own-lamp--b09.webp';
+import scene159 from '../../assets/scenes/m5-our-own-lamp--p03.webp';
+import scene160 from '../../assets/scenes/m5-our-own-lamp--t01.webp';
+import scene161 from '../../assets/scenes/m5-our-own-lamp--t02.webp';
+import scene162 from '../../assets/scenes/m5-our-own-lamp--t03.webp';
+import scene163 from '../../assets/scenes/m5-snowbound--a08.webp';
+import scene164 from '../../assets/scenes/m5-snowbound--t01.webp';
+import scene165 from '../../assets/scenes/m5-snowbound--t02.webp';
+import scene166 from '../../assets/scenes/m5-snowbound--t03.webp';
+import scene167 from '../../assets/scenes/m5-snowbound--t04.webp';
+import scene168 from '../../assets/scenes/m5-thirty-seventh--c03.webp';
+import scene169 from '../../assets/scenes/m5-thirty-seventh--e11.webp';
+import scene170 from '../../assets/scenes/m5-thirty-seventh--t01.webp';
+import scene171 from '../../assets/scenes/m5-thirty-seventh--t02.webp';
+import scene172 from '../../assets/scenes/m5-unlit-hill--a02.webp';
+import scene173 from '../../assets/scenes/m5-unlit-hill--e11.webp';
+import scene174 from '../../assets/scenes/m5-unlit-hill--t01.webp';
+import scene175 from '../../assets/scenes/m5-unlit-hill--t02.webp';
+import scene176 from '../../assets/scenes/m5-unlit-hill--t03.webp';
+import scene177 from '../../assets/scenes/q3-always-east--c02.webp';
+import scene178 from '../../assets/scenes/q3-always-east--d06.webp';
+import scene179 from '../../assets/scenes/q3-always-east--t01.webp';
+import scene180 from '../../assets/scenes/q3-ink-trap--c02.webp';
+import scene181 from '../../assets/scenes/q3-ink-trap--t01.webp';
+import scene182 from '../../assets/scenes/q3-mill-scale--d03.webp';
+import scene183 from '../../assets/scenes/q3-mill-scale--t01.webp';
+import scene184 from '../../assets/scenes/q3-misplaced-letter--b01.webp';
+import scene185 from '../../assets/scenes/q3-misplaced-letter--d06.webp';
+import scene186 from '../../assets/scenes/q3-misplaced-letter--d11.webp';
+import scene187 from '../../assets/scenes/q3-sea-on-which-side--c08.webp';
+import scene188 from '../../assets/scenes/q3-three-lines--d06.webp';
+import scene189 from '../../assets/scenes/q3-three-lines--t01.webp';
+import scene190 from '../../assets/scenes/q3-unsold-boat--c06.webp';
+import scene191 from '../../assets/scenes/q3-unsold-boat--c08.webp';
+import scene192 from '../../assets/scenes/q5-brothers-wall--j01.webp';
+import scene193 from '../../assets/scenes/q5-brothers-wall--j04.webp';
+import scene194 from '../../assets/scenes/q5-endless-list--b08.webp';
+import scene195 from '../../assets/scenes/q5-endless-list--b10.webp';
+import scene196 from '../../assets/scenes/q5-endless-list--m01.webp';
+import scene197 from '../../assets/scenes/q5-kole-went-east--e05.webp';
+import scene198 from '../../assets/scenes/q5-kole-went-east--t01.webp';
+import scene199 from '../../assets/scenes/q5-miras-lamp--h01.webp';
+import scene200 from '../../assets/scenes/q5-miras-lamp--t01.webp';
+import scene201 from '../../assets/scenes/q5-returned-poem--f02.webp';
+import scene202 from '../../assets/scenes/q5-returned-poem--g02.webp';
+import scene203 from '../../assets/scenes/q5-returned-poem--h01.webp';
+import scene204 from '../../assets/scenes/q5-returned-poem--w03.webp';
+import scene205 from '../../assets/scenes/q5-steady-shepherd--k09.webp';
 import npc0 from '../../assets/map/npc-aaron-back.webp';
 import npc1 from '../../assets/map/npc-aaron-side.webp';
 import npc2 from '../../assets/map/npc-aaron.webp';
@@ -1405,170 +1412,177 @@ export const SCENE: Readonly<Record<string, string>> = {
   'ch-g5-cliff-line--t04': scene32,
   'ch-g5-cliff-line--t05a': scene33,
   'ch-g5-cliff-line--t05b': scene34,
-  'ch-g5-missing-word--t01': scene35,
-  'ch-g5-missing-word--t03': scene36,
-  'ch-g5-missing-word--t05': scene37,
-  'ch-g5-silent-granary--c01': scene38,
-  'ch-g5-silent-granary--n01': scene39,
-  'ch-g5-silent-granary--p02': scene40,
-  'ch-g5-silent-granary--t01': scene41,
-  'ch-g5-silent-granary--t02': scene42,
-  'ch-g5-silent-granary--t03': scene43,
-  'ch-g5-silent-granary--t04a': scene44,
-  'ch-g5-silent-granary--t04b': scene45,
-  'm3-black-white--d03': scene46,
-  'm3-black-white--f04': scene47,
-  'm3-black-white--g05': scene48,
-  'm3-black-white--t01': scene49,
-  'm3-black-white--t02': scene50,
-  'm3-black-white--t03': scene51,
-  'm3-blank-column--a06': scene52,
-  'm3-blank-column--d08': scene53,
-  'm3-blank-column--e13': scene54,
-  'm3-blank-column--t01': scene55,
-  'm3-blank-column--t02': scene56,
-  'm3-blank-column--t03': scene57,
-  'm3-blank-column--t04': scene58,
-  'm3-eighteen-letters--b04': scene59,
-  'm3-eighteen-letters--c12': scene60,
-  'm3-eighteen-letters--d20': scene61,
-  'm3-eighteen-letters--t01': scene62,
-  'm3-eighteen-letters--t02': scene63,
-  'm3-fourth-post--c01b': scene64,
-  'm3-fourth-post--d07': scene65,
-  'm3-fourth-post--t01': scene66,
-  'm3-fourth-post--t02': scene67,
-  'm3-fourth-post--x01': scene68,
-  'm3-growing-granary--a12': scene69,
-  'm3-growing-granary--d08': scene70,
-  'm3-growing-granary--t01': scene71,
-  'm3-growing-granary--t02': scene72,
-  'm3-growing-granary--t03': scene73,
-  'm3-line-46--e04': scene74,
-  'm3-line-46--t00': scene75,
-  'm3-line-46--t01': scene76,
-  'm3-line-46--t02': scene77,
-  'm3-line-46--t03': scene78,
-  'm3-rider-north--c13': scene79,
-  'm3-rider-north--f07': scene80,
-  'm3-rider-north--t01': scene81,
-  'm3-rider-north--t02': scene82,
-  'm3-ship-that-waits--c13': scene83,
-  'm3-ship-that-waits--d12': scene84,
-  'm3-ship-that-waits--m01': scene85,
-  'm3-ship-that-waits--t01': scene86,
-  'm3-ship-that-waits--t02': scene87,
-  'm3-ship-that-waits--t03': scene88,
-  'm3-ship-that-waits--t04': scene89,
-  'm3-ship-that-waits--t05': scene90,
-  'm3-sign-gone--c10': scene91,
-  'm3-sign-gone--j03': scene92,
-  'm3-sign-gone--t01': scene93,
-  'm3-sign-gone--t02': scene94,
-  'm3-sign-gone--t03': scene95,
-  'm3-singing-road--d05': scene96,
-  'm3-singing-road--d11': scene97,
-  'm3-singing-road--f07': scene98,
-  'm3-singing-road--t01': scene99,
-  'm3-singing-road--t02': scene100,
-  'm3-singing-road--t03': scene101,
-  'm3-sixteen-years-late--c11': scene102,
-  'm3-sixteen-years-late--d06': scene103,
-  'm3-sixteen-years-late--t01': scene104,
-  'm3-sixteen-years-late--t02': scene105,
-  'm3-what-to-write--d01': scene106,
-  'm3-what-to-write--d08': scene107,
-  'm3-what-to-write--e02': scene108,
-  'm3-what-to-write--t01': scene109,
-  'm3-what-to-write--v02': scene110,
-  'm3-what-to-write--v10': scene111,
-  'm5-airing-day--b09': scene112,
-  'm5-airing-day--c10': scene113,
-  'm5-airing-day--e04': scene114,
-  'm5-airing-day--t01': scene115,
-  'm5-airing-day--t02': scene116,
-  'm5-average-sixteen--a08': scene117,
-  'm5-average-sixteen--t01': scene118,
-  'm5-average-sixteen--t02': scene119,
-  'm5-average-sixteen--t03': scene120,
-  'm5-average-sixteen--t04': scene121,
-  'm5-back-of-the-slip--c13': scene122,
-  'm5-back-of-the-slip--d06': scene123,
-  'm5-back-of-the-slip--t01': scene124,
-  'm5-back-of-the-slip--t02': scene125,
-  'm5-count-together--c08': scene126,
-  'm5-count-together--t01': scene127,
-  'm5-count-together--t02': scene128,
-  'm5-count-together--t03': scene129,
-  'm5-eight-bells--c13': scene130,
-  'm5-eight-bells--f13': scene131,
-  'm5-eight-bells--t01': scene132,
-  'm5-eight-bells--t02': scene133,
-  'm5-eight-bells--t03': scene134,
-  'm5-give-back-my-words--a03': scene135,
-  'm5-give-back-my-words--f05': scene136,
-  'm5-give-back-my-words--t01': scene137,
-  'm5-give-back-my-words--t02': scene138,
-  'm5-looks-full--a20': scene139,
-  'm5-looks-full--t01': scene140,
-  'm5-looks-full--t02': scene141,
-  'm5-looks-full--t03': scene142,
-  'm5-looks-full--t04': scene143,
-  'm5-looks-full--t05': scene144,
-  'm5-not-one-wrong--d03': scene145,
-  'm5-not-one-wrong--e06': scene146,
-  'm5-not-one-wrong--t01': scene147,
-  'm5-not-one-wrong--t02': scene148,
-  'm5-not-one-wrong--t03a': scene149,
-  'm5-not-one-wrong--t03b': scene150,
-  'm5-our-own-lamp--b09': scene151,
-  'm5-our-own-lamp--p03': scene152,
-  'm5-our-own-lamp--t01': scene153,
-  'm5-our-own-lamp--t02': scene154,
-  'm5-our-own-lamp--t03': scene155,
-  'm5-snowbound--a08': scene156,
-  'm5-snowbound--t01': scene157,
-  'm5-snowbound--t02': scene158,
-  'm5-snowbound--t03': scene159,
-  'm5-snowbound--t04': scene160,
-  'm5-thirty-seventh--c03': scene161,
-  'm5-thirty-seventh--e11': scene162,
-  'm5-thirty-seventh--t01': scene163,
-  'm5-thirty-seventh--t02': scene164,
-  'm5-unlit-hill--a02': scene165,
-  'm5-unlit-hill--e11': scene166,
-  'm5-unlit-hill--t01': scene167,
-  'm5-unlit-hill--t02': scene168,
-  'm5-unlit-hill--t03': scene169,
-  'q3-always-east--c02': scene170,
-  'q3-always-east--d06': scene171,
-  'q3-always-east--t01': scene172,
-  'q3-ink-trap--c02': scene173,
-  'q3-ink-trap--t01': scene174,
-  'q3-mill-scale--d03': scene175,
-  'q3-mill-scale--t01': scene176,
-  'q3-misplaced-letter--b01': scene177,
-  'q3-misplaced-letter--d06': scene178,
-  'q3-misplaced-letter--d11': scene179,
-  'q3-sea-on-which-side--c08': scene180,
-  'q3-three-lines--d06': scene181,
-  'q3-three-lines--t01': scene182,
-  'q3-unsold-boat--c06': scene183,
-  'q3-unsold-boat--c08': scene184,
-  'q5-brothers-wall--j01': scene185,
-  'q5-brothers-wall--j04': scene186,
-  'q5-endless-list--b08': scene187,
-  'q5-endless-list--b10': scene188,
-  'q5-endless-list--m01': scene189,
-  'q5-kole-went-east--e05': scene190,
-  'q5-kole-went-east--t01': scene191,
-  'q5-miras-lamp--h01': scene192,
-  'q5-miras-lamp--t01': scene193,
-  'q5-returned-poem--f02': scene194,
-  'q5-returned-poem--g02': scene195,
-  'q5-returned-poem--h01': scene196,
-  'q5-returned-poem--w03': scene197,
-  'q5-steady-shepherd--k09': scene198,
+  'ch-g5-missing-word--c02': scene35,
+  'ch-g5-missing-word--d02': scene36,
+  'ch-g5-missing-word--p02': scene37,
+  'ch-g5-missing-word--t01': scene38,
+  'ch-g5-missing-word--t02': scene39,
+  'ch-g5-missing-word--t03': scene40,
+  'ch-g5-missing-word--t04': scene41,
+  'ch-g5-missing-word--t05': scene42,
+  'ch-g5-missing-word--t06a': scene43,
+  'ch-g5-missing-word--t06b': scene44,
+  'ch-g5-silent-granary--c01': scene45,
+  'ch-g5-silent-granary--n01': scene46,
+  'ch-g5-silent-granary--p02': scene47,
+  'ch-g5-silent-granary--t01': scene48,
+  'ch-g5-silent-granary--t02': scene49,
+  'ch-g5-silent-granary--t03': scene50,
+  'ch-g5-silent-granary--t04a': scene51,
+  'ch-g5-silent-granary--t04b': scene52,
+  'm3-black-white--d03': scene53,
+  'm3-black-white--f04': scene54,
+  'm3-black-white--g05': scene55,
+  'm3-black-white--t01': scene56,
+  'm3-black-white--t02': scene57,
+  'm3-black-white--t03': scene58,
+  'm3-blank-column--a06': scene59,
+  'm3-blank-column--d08': scene60,
+  'm3-blank-column--e13': scene61,
+  'm3-blank-column--t01': scene62,
+  'm3-blank-column--t02': scene63,
+  'm3-blank-column--t03': scene64,
+  'm3-blank-column--t04': scene65,
+  'm3-eighteen-letters--b04': scene66,
+  'm3-eighteen-letters--c12': scene67,
+  'm3-eighteen-letters--d20': scene68,
+  'm3-eighteen-letters--t01': scene69,
+  'm3-eighteen-letters--t02': scene70,
+  'm3-fourth-post--c01b': scene71,
+  'm3-fourth-post--d07': scene72,
+  'm3-fourth-post--t01': scene73,
+  'm3-fourth-post--t02': scene74,
+  'm3-fourth-post--x01': scene75,
+  'm3-growing-granary--a12': scene76,
+  'm3-growing-granary--d08': scene77,
+  'm3-growing-granary--t01': scene78,
+  'm3-growing-granary--t02': scene79,
+  'm3-growing-granary--t03': scene80,
+  'm3-line-46--e04': scene81,
+  'm3-line-46--t00': scene82,
+  'm3-line-46--t01': scene83,
+  'm3-line-46--t02': scene84,
+  'm3-line-46--t03': scene85,
+  'm3-rider-north--c13': scene86,
+  'm3-rider-north--f07': scene87,
+  'm3-rider-north--t01': scene88,
+  'm3-rider-north--t02': scene89,
+  'm3-ship-that-waits--c13': scene90,
+  'm3-ship-that-waits--d12': scene91,
+  'm3-ship-that-waits--m01': scene92,
+  'm3-ship-that-waits--t01': scene93,
+  'm3-ship-that-waits--t02': scene94,
+  'm3-ship-that-waits--t03': scene95,
+  'm3-ship-that-waits--t04': scene96,
+  'm3-ship-that-waits--t05': scene97,
+  'm3-sign-gone--c10': scene98,
+  'm3-sign-gone--j03': scene99,
+  'm3-sign-gone--t01': scene100,
+  'm3-sign-gone--t02': scene101,
+  'm3-sign-gone--t03': scene102,
+  'm3-singing-road--d05': scene103,
+  'm3-singing-road--d11': scene104,
+  'm3-singing-road--f07': scene105,
+  'm3-singing-road--t01': scene106,
+  'm3-singing-road--t02': scene107,
+  'm3-singing-road--t03': scene108,
+  'm3-sixteen-years-late--c11': scene109,
+  'm3-sixteen-years-late--d06': scene110,
+  'm3-sixteen-years-late--t01': scene111,
+  'm3-sixteen-years-late--t02': scene112,
+  'm3-what-to-write--d01': scene113,
+  'm3-what-to-write--d08': scene114,
+  'm3-what-to-write--e02': scene115,
+  'm3-what-to-write--t01': scene116,
+  'm3-what-to-write--v02': scene117,
+  'm3-what-to-write--v10': scene118,
+  'm5-airing-day--b09': scene119,
+  'm5-airing-day--c10': scene120,
+  'm5-airing-day--e04': scene121,
+  'm5-airing-day--t01': scene122,
+  'm5-airing-day--t02': scene123,
+  'm5-average-sixteen--a08': scene124,
+  'm5-average-sixteen--t01': scene125,
+  'm5-average-sixteen--t02': scene126,
+  'm5-average-sixteen--t03': scene127,
+  'm5-average-sixteen--t04': scene128,
+  'm5-back-of-the-slip--c13': scene129,
+  'm5-back-of-the-slip--d06': scene130,
+  'm5-back-of-the-slip--t01': scene131,
+  'm5-back-of-the-slip--t02': scene132,
+  'm5-count-together--c08': scene133,
+  'm5-count-together--t01': scene134,
+  'm5-count-together--t02': scene135,
+  'm5-count-together--t03': scene136,
+  'm5-eight-bells--c13': scene137,
+  'm5-eight-bells--f13': scene138,
+  'm5-eight-bells--t01': scene139,
+  'm5-eight-bells--t02': scene140,
+  'm5-eight-bells--t03': scene141,
+  'm5-give-back-my-words--a03': scene142,
+  'm5-give-back-my-words--f05': scene143,
+  'm5-give-back-my-words--t01': scene144,
+  'm5-give-back-my-words--t02': scene145,
+  'm5-looks-full--a20': scene146,
+  'm5-looks-full--t01': scene147,
+  'm5-looks-full--t02': scene148,
+  'm5-looks-full--t03': scene149,
+  'm5-looks-full--t04': scene150,
+  'm5-looks-full--t05': scene151,
+  'm5-not-one-wrong--d03': scene152,
+  'm5-not-one-wrong--e06': scene153,
+  'm5-not-one-wrong--t01': scene154,
+  'm5-not-one-wrong--t02': scene155,
+  'm5-not-one-wrong--t03a': scene156,
+  'm5-not-one-wrong--t03b': scene157,
+  'm5-our-own-lamp--b09': scene158,
+  'm5-our-own-lamp--p03': scene159,
+  'm5-our-own-lamp--t01': scene160,
+  'm5-our-own-lamp--t02': scene161,
+  'm5-our-own-lamp--t03': scene162,
+  'm5-snowbound--a08': scene163,
+  'm5-snowbound--t01': scene164,
+  'm5-snowbound--t02': scene165,
+  'm5-snowbound--t03': scene166,
+  'm5-snowbound--t04': scene167,
+  'm5-thirty-seventh--c03': scene168,
+  'm5-thirty-seventh--e11': scene169,
+  'm5-thirty-seventh--t01': scene170,
+  'm5-thirty-seventh--t02': scene171,
+  'm5-unlit-hill--a02': scene172,
+  'm5-unlit-hill--e11': scene173,
+  'm5-unlit-hill--t01': scene174,
+  'm5-unlit-hill--t02': scene175,
+  'm5-unlit-hill--t03': scene176,
+  'q3-always-east--c02': scene177,
+  'q3-always-east--d06': scene178,
+  'q3-always-east--t01': scene179,
+  'q3-ink-trap--c02': scene180,
+  'q3-ink-trap--t01': scene181,
+  'q3-mill-scale--d03': scene182,
+  'q3-mill-scale--t01': scene183,
+  'q3-misplaced-letter--b01': scene184,
+  'q3-misplaced-letter--d06': scene185,
+  'q3-misplaced-letter--d11': scene186,
+  'q3-sea-on-which-side--c08': scene187,
+  'q3-three-lines--d06': scene188,
+  'q3-three-lines--t01': scene189,
+  'q3-unsold-boat--c06': scene190,
+  'q3-unsold-boat--c08': scene191,
+  'q5-brothers-wall--j01': scene192,
+  'q5-brothers-wall--j04': scene193,
+  'q5-endless-list--b08': scene194,
+  'q5-endless-list--b10': scene195,
+  'q5-endless-list--m01': scene196,
+  'q5-kole-went-east--e05': scene197,
+  'q5-kole-went-east--t01': scene198,
+  'q5-miras-lamp--h01': scene199,
+  'q5-miras-lamp--t01': scene200,
+  'q5-returned-poem--f02': scene201,
+  'q5-returned-poem--g02': scene202,
+  'q5-returned-poem--h01': scene203,
+  'q5-returned-poem--w03': scene204,
+  'q5-steady-shepherd--k09': scene205,
 };
 export const NPC: Readonly<Record<string, string>> = {
   'aaron-back': npc0,
