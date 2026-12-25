@@ -26,14 +26,14 @@ export default {
   'seven-storey-light-a': 1.10, 'seven-storey-light-b': 0.68, // 七層石塔
   // 低語林
   'flower-carts-a': 1.50, 'flower-carts-b': 1.65, // 花車營地
-  'jelly-well-a': 0.82, 'jelly-well-b': 0.42, // 涼凍井
-  'green-bamboo-a': 0.85, 'green-bamboo-b': 3.55, // 青竹渡
+  'jelly-well-a': 0.60, 'jelly-well-b': 0.32, // 涼凍井
+  'green-bamboo-a': 0.85, 'green-bamboo-b': 2.65, // 青竹渡
   'oldest-tree-a': 3.30, 'oldest-tree-b': 1.10, // 杉王驛
-  'covered-walk-a': 2.25, 'covered-walk-b': 2.40, // 雨廊街
+  'covered-walk-a': 1.80, 'covered-walk-b': 1.65, // 雨廊街
   // 風切高原
-  'persimmon-racks-a': 2.20, 'persimmon-racks-b': 1.85, // 曬柿場
-  'walled-garden-a': 1.60, 'walled-garden-b': 0.74, // 牆裡的菜園
-  'gold-lily-slope-a': 1.95, 'gold-lily-slope-b': 0.55, // 金針坡
-  'marble-gorge-a': 0.69, 'marble-gorge-b': 1.90, // 白紋峽
+  'persimmon-racks-a': 0.82, 'persimmon-racks-b': 0.68, // 曬柿場
+  'walled-garden-a': 1.35, 'walled-garden-b': 0.74, // 牆裡的菜園
+  'gold-lily-slope-a': 1.45, 'gold-lily-slope-b': 0.55, // 金針坡
+  'marble-gorge-a': 0.69, 'marble-gorge-b': 1.55, // 白紋峽
   'lights-out-hill-a': 0.34, 'lights-out-hill-b': 1.20, // 熄燈坡
 } as const;
