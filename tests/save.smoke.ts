@@ -304,3 +304,15 @@ describe('smoke：詛咒物品', () => {
     expect(parseSave({ ...d, progress }).progress.lifted).toEqual([]);
   });
 });
+
+test('存檔頁的時間：寫入成功才更新，失敗時保留上一次', async () => {
+  let ok = true, now = new Date('2026-12-25T01:00:00Z');
+  const book = new Book({ where: 'device', read: async () => null, write: async () => { if (!ok) throw new Error('滿了'); }, remove: async () => {} }, 0, defaultSave('測試'), content, () => {}, () => now);
+  const first = book.savedAt;
+  expect(await book.saveNow()).toBe(true);
+  expect(book.savedAt).toBe(now.toISOString()); expect(book.savedAt).not.toBe(first);
+  ok = false; now = new Date('2026-12-25T02:00:00Z');
+  expect(await book.saveNow()).toBe(false);
+  expect(book.savedAt).toBe('2026-12-25T01:00:00.000Z');
+  book.close();
+});
