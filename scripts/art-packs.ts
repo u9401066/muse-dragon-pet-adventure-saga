@@ -39,10 +39,18 @@ export function artPacks(): Record<string, string[]> {
       faces.set(group, batch);
     }
   }
+  // 大地圖的地標：一定會一起出現。腳下的大圖塊（walk）走到才載，保留獨立檔
+  readdirSync(`${root}/maps/depth`).filter((x) => x.endsWith('.webp')).sort().forEach((f, i) => put(`map-realm-${1 + (i % 2)}`, `${root}/maps/depth/${f}`));
   // 失名者：每一種的所有姿勢一包
-  for (const f of readdirSync(`${root}/foes`).filter((x) => x.endsWith('.webp'))) put(`foe-${f.replace(/-[a-z]+\.webp$/, '')}`, `${root}/foes/${f}`);
-  // 劇情插圖：每份劇本一包
-  for (const f of readdirSync(`${root}/scenes`).filter((x) => x.endsWith('.webp'))) put(`scene-${f.split('--')[0]}`, `${root}/scenes/${f}`);
+  for (const f of readdirSync(`${root}/foes`).filter((x) => x.endsWith('.webp')).sort()) put(`foe-${f.replace(/-[a-z]+\.webp$/, '')}`, `${root}/foes/${f}`);
+  // 劇情插圖：同一個地區的合成幾包，每包約 900 KB。一份劇本的圖盡量排在一起
+  const home = new Map([...zones.map((z) => [z.story, z.id] as const), ...quests.map((q) => [q.questId, q.zone] as const)]), plates = new Map<string, { part: number; bytes: number }>();
+  for (const f of readdirSync(`${root}/scenes`).filter((x) => x.endsWith('.webp')).sort()) {
+    const zone = home.get(f.split('--')[0]!) ?? 'rest', file = `${root}/scenes/${f}`, bytes = statSync(file).size, batch = plates.get(zone) ?? { part: 1, bytes: 0 };
+    if (batch.bytes && batch.bytes + bytes > 900 * 1024) { batch.part++; batch.bytes = 0; }
+    put(`scene-${zone}-${batch.part}`, file);
+    batch.bytes += bytes; plates.set(zone, batch);
+  }
   // 配音：每章一包
   for (const d of readdirSync(`${root}/voice`, { withFileTypes: true }).filter((x) => x.isDirectory())) for (const f of readdirSync(`${root}/voice/${d.name}`).filter((x) => x.endsWith('.mp3'))) put(`voice-${d.name}`, `${root}/voice/${d.name}/${f}`);
   return out;

@@ -209,7 +209,8 @@ export class ZoneScene extends Phaser.Scene {
     const foot = { x, y: y - TILE / 2 }, stops = [foot, ...(o.path ?? []).map(([c, r]) => ({ x: (c + 0.5) * TILE, y: (r + 0.5) * TILE }))];
     if (o.kind === 'npc') {
       // 還沒有正式圖、只用程式畫的動物（牧羊犬）要先畫出來
-      const body = bodyOf(o), drawn = !this.textures.exists(body) && isDrawn(body) ? this.props.look(body) : null, img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
+      const resting = o.id === 'king-dog' && this.d.completed?.includes('q5-king-retires') && this.textures.exists('npc-king-dog-rest');
+      const body = resting ? 'npc-king-dog-rest' : bodyOf(o), drawn = !this.textures.exists(body) && isDrawn(body) ? this.props.look(body) : null, img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
       img.setScale(drawn ? drawn.scale : stature(img, body, 64)); this.tinted.push(img);
       if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) }, was = /^(.+)-(blank|restored)$/.exec(o.sprite);
@@ -354,6 +355,7 @@ export class ZoneScene extends Phaser.Scene {
   /** 鎮民：玩家靠近就停下來轉身，走遠了再繼續走 */
   private stroll(a: Actor, dt: number, time: number): void {
     const { img } = a, dx = this.party.x - img.x, dy = this.party.y - (img.y - 20);
+    if (img.texture.key === 'npc-king-dog-rest') { img.setFlipX(dx < 0); return; }
     if (Math.hypot(dx, dy) < 70) { face(img, bodyOf(a.o), dx, dy); if (a.o.path) img.setRotation(0); return; }
     if (!a.o.path || this.targets.has(a.o.id)) return;
     if (a.rest > 0) { a.rest -= dt; return; }

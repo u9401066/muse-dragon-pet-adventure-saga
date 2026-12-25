@@ -18,7 +18,7 @@ export interface Problem { where: string; what: string; quest?: string; object?:
 interface World { zones: Zone[]; stories: { id: string; nodes: Record<string, StoryNode>; start: string }[]; quests: Quest[] }
 
 const root = new URL('../src/content/', import.meta.url).pathname;
-const files = (dir: string) => readdirSync(root + dir).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).map((f) => `${root}${dir}/${f}`);
+const files = (dir: string) => readdirSync(root + dir).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).sort().map((f) => `${root}${dir}/${f}`);
 const read = (f: string): unknown => JSON.parse(readFileSync(f, 'utf-8'));
 export const loadWorld = (): World => ({
   zones: files('maps').map((f) => zoneSchema.parse(read(f))),

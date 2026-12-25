@@ -13,7 +13,7 @@ type Loose = Record<string, unknown>;
 export const zh = (v: unknown): number => typeof v === 'string' ? (v.match(/[\u4e00-\u9fff]/g)?.length ?? 0)
   : Array.isArray(v) ? v.reduce<number>((n, x) => n + zh(x), 0)
   : v && typeof v === 'object' ? Object.entries(v).reduce((n, [k, x]) => n + (['source', 'tags', 'note', 'cast'].includes(k) ? 0 : zh(x)), 0) : 0;
-const load = (dir: string): Loose[] => readdirSync(`${root}/${dir}`).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).map((f) => ({ file: f, ...JSON.parse(readFileSync(`${root}/${dir}/${f}`, 'utf-8')) as Loose }));
+const load = (dir: string): Loose[] => readdirSync(`${root}/${dir}`).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).sort().map((f) => ({ file: f, ...JSON.parse(readFileSync(`${root}/${dir}/${f}`, 'utf-8')) as Loose }));
 const gradeOf = (f: Loose): number => Number(f.grade ?? /(?:-g|^q|^m|^r|^e)(\d)/.exec(String(f.file))?.[1] ?? 0);
 
 export function volume(): { grade: number; main: number; side: number; chapters: number; quests: number; readings: number }[] {
