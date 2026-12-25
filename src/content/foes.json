@@ -419,6 +419,26 @@
         "heavy": "大潮推進"
       },
       "friend": "藤壺騎士"
+    },
+    {
+      "id": "bridge-colossus",
+      "name": "撐著斷橋的守橋石巨人",
+      "kind": "stone",
+      "level": 5,
+      "hp": 155,
+      "power": 20,
+      "intro": "橋斷的那一夜，牠用肩膀頂住剩下的半座。橋上有人喊了一聲「等一等」。牠就一直等到現在。",
+      "restored": "石巨人把半座橋輕輕放到河岸邊，坐了下來。牠轉了轉肩膀，掉下十六年的灰。",
+      "height": 3.2,
+      "lift": 0,
+      "inscription": "我肩為橋人車皆渡",
+      "period": 5,
+      "moves": {
+        "attack": "石掌拍落",
+        "charge": "雙膝沉河",
+        "heavy": "斷橋橫掃"
+      },
+      "friend": "守橋石巨人"
     }
   ]
 }
