@@ -28,6 +28,7 @@ export const questZones: readonly { id: string; zone: string }[] = [
   {"id":"m5-count-together","zone":"silent-granary"},
   {"id":"m5-eight-bells","zone":"thunder-cliff"},
   {"id":"m5-give-back-my-words","zone":"sealed-library"},
+  {"id":"m5-how-long-dark","zone":"turnback-reef"},
   {"id":"m5-looks-full","zone":"silent-granary"},
   {"id":"m5-not-one-wrong","zone":"sealed-library"},
   {"id":"m5-our-own-lamp","zone":"thunder-cliff"},
