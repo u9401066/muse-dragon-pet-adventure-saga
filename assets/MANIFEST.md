@@ -1330,6 +1330,8 @@
 | `map/horizon/everlight.webp` | 長明城遠景，環城牆與金燈 | 2172×354 WebP | 247942 | `13340219f0196b33035980722da4a2a1cc5fbfd09edc446d6ade355fa3dd5c3f` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `ref/everlight-road.jpg` | 長明城街心、北緣與南門修正後 | 1176×738 JPEG | 309482 | `9a1903110f0646880f11ef2c2913a08ed2c56e98ee50e10b0ace749ca4baec56` | 直式手機實機畫面，展示用，不載入遊戲 |
 | `map/horizon/millstone.webp` | 石磨鎮遠景，溪谷梯田與水磨 | 2172×354 WebP | 248348 | `117353c1f66f98461dc5999e1c340f8f64121e15e0bc5a9fa9c301c2057a6de6` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/memory/traces.webp` | 遠方的回音，十二種旅途信物 | 720×540 WebP，透明背景 | 146620 | `e6e5f806d49cee5825a2e1a74edc3de55fce4cdaa205088e4fdf4f7b41f42a14` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `ref/world-memory.jpg` | 手札尋路、他鄉信物、重讀、入夜 | 1256×675 JPEG | 229607 | `a180fb14b467e1f90626e94997aa000f431e21375f48b48bf4cba762447cae4e` | Chromium 直式手機模擬，驗收用，不載入遊戲 |
 | `opening/cover-sky.webp` | 歸名物語・晨光與雲海 | 1080×2400 WebP | 210916 | `e94c6a564b8807cb525354f6caac0b5d6e8e98b4b0cad2ba528ed10f72285a39` | ImageGen 原創，ImageMagick 分層製版 |
 | `opening/cover-city.webp` | 歸名物語・長明城與長明塔 | 1080×2400 WebP，透明背景 | 144556 | `2a31b8f0683ab3668231a1300fd97675627d1199722c05bfb44fbf78c7710780` | ImageGen 原創，ImageMagick 分層製版 |
 | `opening/cover-lamp.webp` | 歸名物語・塔頂金燈 | 1080×2400 WebP，透明背景 | 12962 | `91ecba7bdd212a6d40870c6904a5cd85c9e60ffff6f9559ede27b5ad764b4bf0` | ImageGen 原創，ImageMagick 分層製版 |
