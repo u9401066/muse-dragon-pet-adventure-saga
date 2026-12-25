@@ -2,7 +2,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { itemFileSchema, foeFileSchema, questSchema, storyChapterSchema, zoneSchema, type Quest, type StoryNode } from '../src/content/schema.ts';
-import { isBlocked, objectsOf, reachable, roomZone, standTiles, TILE } from '../src/engine/map.ts';
+import { isBlocked, objectsOf, present, reachable, roomZone, routeTo, safePosition, standTiles, step, TILE } from '../src/engine/map.ts';
 import { atEnd, clarity, loudness, printsAlong } from '../src/engine/trail.ts';
 import { actOf, changedTalk, dress, evidenceOf, has, questAt, stateOf } from '../src/engine/quest.ts';
 import { defaultSave } from '../src/save/types.ts';
@@ -126,5 +126,38 @@ describe('smoke：支線進度', () => {
     expect(evidenceOf([s], p)).toEqual([]);
     first.questions.forEach((x, i) => { if (i) p.seen[x.id] = 1; else p.wrongBook.push(x.id); });
     expect(evidenceOf([s], p).map((e) => e.title)).toEqual([first.title]);
+  });
+});
+
+describe('石磨鎮開場尋路', () => {
+  const town = zones.find(z => z.id === 'millstone')!;
+  const map = dress(present(town, false), quests, defaultSave().progress);
+  const elder = map.objects.find(o => o.id === 'thomas')!;
+  const goals = standTiles(elder);
+
+  test('從鎮口、磨坊死角和舊存檔走到湯瑪身旁，不穿過支線的大秤或寶箱', () => {
+    expect(map.objects.find(o => o.id === 'big-scale')?.at).toEqual([4, 11]);
+    expect(safePosition(map, [236, 598])).toEqual([236, 598]);
+    for (const saved of [null, [236, 598], [264, 648], [216, 552], [229, 648]] as const) {
+      const [x, y] = safePosition(map, saved);
+      const route = routeTo(map, x, y, goals);
+      expect(route.length).toBeGreaterThan(0);
+      let p = { x, y };
+      for (const [tx, ty] of route) {
+        // 每次走一小步，若轉彎抄過牆角或起點仍卡住，就到不了下一個格心。
+        for (let i = 0; i < 16; i++) {
+          const dx = tx - p.x, dy = ty - p.y, k = Math.min(1, 4 / Math.hypot(dx, dy));
+          if (!dx && !dy) break;
+          p = step(map, p.x, p.y, dx * k, dy * k);
+        }
+        expect(p).toEqual({ x: tx, y: ty });
+      }
+      expect(goals).toContainEqual([Math.floor(p.x / TILE), Math.floor(p.y / TILE)]);
+    }
+  });
+
+  test('無路時不穿牆，已經站在目標格時只需回到格心', () => {
+    expect(routeTo(map, 236, 598, [[4, 11], [5, 13]])).toEqual([]);
+    expect(routeTo(map, 408, 264, goals)).toEqual([[408, 264]]);
   });
 });
