@@ -1,0 +1,135 @@
+diff --git a/src/ui/App.tsx b/src/ui/App.tsx
+index 27e30c5..f364d59 100644
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -36,4 +36,5 @@ import { against, gainText, gateOf, home, rite, rival, START, stopOf, type Overl
+ import { Forge } from './Forge.tsx';
+ import { Hearts } from './Hearts.tsx';
++import { echoes, remember } from '../../assets/map/memory/echoes.ts';
+ import { Journal } from './Journal.tsx';
+ import { Evolve, Nest } from './Nest.tsx';
+@@ -167,5 +168,5 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+     setNear(null); setOverlay(null); setWhere('kingdom');
+   };
+-  const view = (z: Zone) => viewOf(z, book.current!.save.progress), completed = () => completedOf(book.current!.save.progress);
++  const view = (z: Zone) => remember(viewOf(z, book.current!.save.progress), book.current!.save.progress), completed = () => completedOf(book.current!.save.progress);
+   const looks = (z: Zone) => objectsOf(view(z)).map((e) => e.id).join() + '/' + completed().join();
+   const shown = useRef('');
+@@ -279,4 +280,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+   useEffect(() => sound.music(tune), [tune]);
+   const o = overlay, grade = save?.player.grade ?? 3;
++  // 先走完原有任務與對話，讀完新增的最後一句才留下足跡。
++  const echo = o?.kind === 'talk' && save ? echoes(zone, save.progress).find(e => !e.read && e.object === o.o.id) : undefined;
++  const lines = o?.kind === 'talk' ? [...words(o.o), ...(echo ? [echo.text] : [])] : [];
+   const foe = o?.kind === 'ask' ? foeById(o.o.foe!) : null;
+   const wants = save && (save.dragon.needs.hunger < 30 || nextStage(save)?.ready);
+@@ -357,6 +361,10 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+       {o?.kind === 'dictation' && save && <Dictation script={scriptOf(o.script)} grade={grade} seen={save.progress.seen} onAnswer={(id, text) => cheer(act({ type: 'dictate', id, text }).gains)} onDone={() => { voice.stop(); setOverlay(null); }} />}
+       {o?.kind === 'settings' && save && <Settings save={save} state={book.current!.state} onSave={() => { marker.current(); return book.current!.saveNow(); }} act={act} onGrade={regrade} onClose={() => setOverlay(null)} />}
+-      {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} compact face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={words(o.o)[o.line]!}
+-        onNext={() => setOverlay(o.line + 1 < words(o.o).length ? { ...o, line: o.line + 1 } : o.o.shop ? { kind: 'shop', id: o.o.shop } : o.o.forge ? { kind: 'forge' } : null)} />}
++      {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} compact face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={lines[o.line]!}
++        onNext={() => {
++          if (o.line + 1 < lines.length) return setOverlay({ ...o, line: o.line + 1 });
++          if (echo) act({ type: 'flag', flag: echo.flag });
++          setOverlay(o.o.shop ? { kind: 'shop', id: o.o.shop } : o.o.forge ? { kind: 'forge' } : null);
++        }} />}
+       {o?.kind === 'road' && save && world && <RoadEncounter encounter={o.encounter} world={world} save={save}
+         height={Math.round(stage.current!.clientHeight * 0.45)} team={teamFor(save, o.encounter.foe.id)} onAnswer={(q, choice) => act({ type: 'answer', id: q.id, choice }).gains} onLeave={(lost) => { setOverlay(null); if (lost) battle.retreat(); }} />}
+@@ -405,5 +413,5 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+       {o?.kind === 'hearts' && save && <Hearts save={save} today={taipeiDate(new Date())} at={o.at} won={o.won} onAt={(at) => setOverlay({ kind: 'hearts', at, won: false })} onEnter={battle.descend} onClose={() => setOverlay({ kind: 'nest' })} />}
+       {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} look={o.look} heart={o.heart} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else if (where === 'road') setOverlay(null); else goKingdom(); }} />}
+-      {o?.kind === 'book' && save && <Journal save={save} first={o.tab} onTrack={(quest) => { act({ type: 'track', quest }); setOverlay(null); }} keep={{ where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt, onSave: () => { marker.current(); return book.current!.saveNow(); }, onLeave: backToTitle }} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script })} onClose={() => setOverlay(null)} />}
++      {o?.kind === 'book' && save && <Journal save={save} here={where === 'zone' ? zone.id : ''} onGo={(id) => { errand.current = id; setOverlay(null); }} first={o.tab} onTrack={(quest) => { act({ type: 'track', quest }); setOverlay(null); }} keep={{ where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt, onSave: () => { marker.current(); return book.current!.saveNow(); }, onLeave: backToTitle }} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script })} onClose={() => setOverlay(null)} />}
+       {o?.kind === 'part' && save && <PartEnd part={o.part} next={nextStop(journey(save.player.grade), quests, { ...save.progress, flags: [...save.progress.flags, o.part.flag] }, save.player.grade)?.name} save={save} onClose={() => { act({ type: 'flag', flag: o.part.flag }); setOverlay(null); }} />}
+       {o?.kind === 'closed' && <section className="sheet low"><h2>{o.zone.name}</h2><p>路口拉著一條麻繩，繩子上掛著一塊木牌：</p><blockquote>{o.zone.closed}</blockquote>
+diff --git a/src/ui/Journal.tsx b/src/ui/Journal.tsx
+index 1c3b417..da04b89 100644
+--- a/src/ui/Journal.tsx
++++ b/src/ui/Journal.tsx
+@@ -1,3 +1,4 @@
+ /** 旅人手札：旅途與託付、拾來的文字（書庫短篇，docs/reading.md）、證物、寫錯的題 */
++import { EchoBook } from '../../assets/map/memory/Book.tsx';
+ import { useState } from 'react';
+ import type { Reading as Text } from '../content/schema.ts';
+@@ -5,5 +6,5 @@ import { finished, shelf } from '../engine/library.ts';
+ import { beatOf, closedTo, evidenceOf, stateOf, trackedOf } from '../engine/quest.ts';
+ import type { SaveData } from '../save/types.ts';
+-import { chapterTitle, heardIn, journey, lookup, quests, readings, scriptOf, scripts, tales, zoneById } from './content.ts';
++import { chapterTitle, heardIn, journey, lookup, quests, readings, scriptOf, scripts, tales, zoneById, zones } from './content.ts';
+ import { Companions, Guide } from './Guide.tsx';
+ import { type Keeping, Record } from './Record.tsx';
+@@ -19,5 +20,5 @@ const TABS = [['road', '旅途'], ['found', '拾來的文字'], ['proof', '證
+
+ export type JournalTab = (typeof TABS)[number][0];
+-export function Journal({ save, first = 'road', keep, onTrack, onAnswer, onDictate, onClose }: { onTrack: (quest: string | null) => void; save: SaveData; first?: JournalTab | undefined; keep: Keeping; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onClose: () => void }) {
++export function Journal({ here, onGo, save, first = 'road', keep, onTrack, onAnswer, onDictate, onClose }: { here: string; onGo: (id: string) => void; onTrack: (quest: string | null) => void; save: SaveData; first?: JournalTab | undefined; keep: Keeping; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onClose: () => void }) {
+   const [tab, setTab] = useState<JournalTab>(first);
+   const [proof, setProof] = useState<ReturnType<typeof evidenceOf>[number] | null>(null);
+@@ -55,4 +56,5 @@ export function Journal({ save, first = 'road', keep, onTrack, onAnswer, onDicta
+       <div className="scroll">
+         {tab === 'road' ? <>
++          <EchoBook progress={progress} zones={zones} here={here} onGo={onGo} />
+           {chapters.filter((c) => !c.end).map((c) => <article key={c.z.id}><p><b>{c.title}</b>　{c.z.name}</p><p className="soft">{closedTo(c.z, progress) ? (c.z.term === 'summer' ? '夏天才走得到' : '雪還沒化，春天才走得到') : c.begun ? c.now : `還沒去過${c.z.name}`}</p>{reread(c.z.story)}</article>)}
+           {acts.filter((a) => a.state === 'open' || a.state === 'taken').map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{ACT[x.act!]}</p><p>{x.note}</p><p className="soft">{beatOf(x, progress)?.objective}</p>{reread(x.questId)}</article>)}
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 7d53c43..030ef9a 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -1,4 +1,5 @@
+ /** 地區地圖與室內：小鎮、礦場、森林、推門走進的房間。內容全由 src/content/maps/<地區>.json 決定 */
+ import Phaser from 'phaser';
++import { mountTraces } from '../../../assets/map/memory/props.ts';
+ import { stands } from '../../../assets/map/errands/stands.ts';
+ import { towns } from '../../../assets/map/millstone/scenery.ts';
+@@ -92,4 +93,5 @@ export class ZoneScene extends Phaser.Scene {
+   create(data: ZoneInit): void {
+     const room = data.room ?? null;
++    this.inspection.clear();
+     this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
+     this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.marks = []; this.halos = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
+@@ -111,4 +113,5 @@ export class ZoneScene extends Phaser.Scene {
+     if (!room) { this.tinted.push(ground); this.wilds(); this.light(data.zone.lamp, lights); }
+     for (const o of map.objects) this.place(o, lights);
++    if (!room) mountTraces(this, map);
+
+     const at = safePosition(map, data.at);
+@@ -445,4 +448,6 @@ export class ZoneScene extends Phaser.Scene {
+   private wanted: string | null = null;
+   /** wanted 是從地圖點的 */
++  // 從手札或城鎮地圖明確點的物件，停在旁邊時別讓整棟建築搶走按鈕。
++  private inspection = new Set<string>();
+   private any = false;
+   stopWalk(): void {
+@@ -457,4 +462,5 @@ export class ZoneScene extends Phaser.Scene {
+   guideTo(id: string, any = false): void {
+     if (!this.ready || this.busy || hold.on || !(any || this.pins.some(p => p.id === id && p.kind !== 'open' && !p.shy))) return;
++    this.inspection.clear();
+     this.any = any;
+     const object = this.map.objects.find(o => o.id === id);
+@@ -467,4 +473,5 @@ export class ZoneScene extends Phaser.Scene {
+     if (any && gate && this.d.room) { this.wanted = id; return this.pass(gate); }
+     if (!object && !gate) { this.wanted = id; return emit('hint', '墨線還在長回來，長好了就出發。'); }
++    if (any && object && !gate && (object.kind === 'clue' || object.kind === 'npc')) this.inspection.add(id);
+     const goals: [number, number][] = [];
+     const way = gate && approach(this.map, gate);
+@@ -478,5 +485,5 @@ export class ZoneScene extends Phaser.Scene {
+     }
+     const steps = routeTo(this.map, this.party.x, this.party.y, goals);
+-    if (!steps.length) return emit('hint', '這裡走不過去，換個地方再試試。');
++    if (!steps.length) { this.inspection.clear(); return emit('hint', '這裡走不過去，換個地方再試試。'); }
+     if (gate && gate.to === 'kingdom' && way) steps.push(way.end);
+     this.walk = { target: gate ? gate.id : id, steps };
+@@ -486,4 +493,5 @@ export class ZoneScene extends Phaser.Scene {
+   private movement(distance: number, held: boolean, dt: number): [number, number] {
+     // 開門的暗場裡不能忘了要去哪裡
++    if (stick.x || stick.y) this.inspection.clear();
+     if ((held && !this.busy) || stick.x || stick.y) this.stopWalk();
+     if (held) this.pace.stop();
+@@ -579,5 +587,5 @@ export class ZoneScene extends Phaser.Scene {
+   /** 手邊最近、可以互動的東西；站在門口時門優先。安撫過的失名者平常不必理，但任務要找牠時仍要能互動 */
+   private closest(x: number, y: number): Near | null {
+-    return nearest(this.map.objects, this.gates, x, y, this.targets,
++    return nearest(this.map.objects, this.gates, x, y, this.inspection.size ? this.inspection : this.targets,
+       (o) => (o.kind === 'foe' && this.d.calmed.includes(o.id) && !this.targets.has(o.id)) || (this.underground(o) && o !== this.scent?.o),
+       (o) => { const a = this.actors.find((e) => e.o === o); return a && { x: a.img.x, y: a.img.y - 20 }; });
