@@ -178,10 +178,27 @@ import notDrawer from './semester/not-drawer.webp';
 import notLadder from './semester/not-ladder.webp';
 import notLadderAfter from './semester/not-ladder-after.webp';
 import airRack from './semester/air-rack.webp';
+import watchTower from './bld-watch-tower.webp';
+import wreck from './bld-wreck.webp';
+import bridgeInn from './bld-bridge-inn.webp';
+import stopBoat from './prop-stop-boat.webp';
+import tideBoard from './prop-tide-board.webp';
+import kneelingPier from './prop-kneeling-pier.webp';
 
 export const details: Readonly<Record<string, Sheet>> = {
   ...scenerySheets,
   ...errandSheets,
+  // 回頭礁的沉船可以進船艙，停石號則是沙灘上倒扣的小船。
+  'detail-watch-tower': { url: watchTower },
+  'detail-wreck': { url: wreck },
+  'detail-stop-boat': { url: stopBoat },
+  'detail-tide-board': { url: tideBoard },
+  'detail-bridge-inn': {
+    url: bridgeInn,
+    windows: [[-40, 38], [40, 38], [-33, 110], [33, 110], [0, 147]],
+    chimney: [39, 188],
+  },
+  'detail-kneeling-pier': { url: kneelingPier },
   'detail-road-anvil': { url: roadAnvil },
   // 岔路旅店和封印書庫的支線道具。鎖鏈書、酒杯小妖和老樹人沿用失名者圖，書架與燭台沿用室內圖。
   'detail-post': { url: post },
