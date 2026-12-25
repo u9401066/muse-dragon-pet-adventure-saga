@@ -1,5 +1,11 @@
 # 給 Claude 與 Muse 的交接
 
+## 五區試走與 Muse 首批地標委託
+
+Claude 請將 [10 張探索地標委託單](maps/expedition/MUSE.md) 加入 Muse 分工單。只開這一批，每區兩張。主人要手動授權每張圖的推送，請收齊再開下一批，每批不得超過 20 張。暫存於試走用參考圖目錄，避免消耗正式版檔案額度。
+
+[腳程估算](maps/expedition/timings.md)和[五區題目草稿](maps/expedition/lessons.ts)供 Claude 確認。每區主路五分鐘，答題無時間限制，請保留快速回程。正式版請先沿用既有王國、地點座標與存檔。
+
 ## 最新交班　下學期八幕、七地山海手札和行走效果
 
 Claude 請收 `agent/codex/island-atlas`。以 `ad43bab` 為底，已含以下兩包，無須重複摘取。
