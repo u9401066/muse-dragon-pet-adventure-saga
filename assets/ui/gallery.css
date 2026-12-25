@@ -1,0 +1,51 @@
+/* 僅由 gallery.html 載入。 */
+@font-face { font-family: 'Kai Game'; src: url('../../src/ui/fonts/kai-game.woff2') format('woff2'); font-display: swap; }
+* { box-sizing: border-box; }
+body {
+  --kai: 'Kai Game','BiauKai',serif;
+  --sans: system-ui,'PingFang TC','Noto Sans TC',sans-serif;
+  margin: auto; padding-bottom: 25px;
+  color: #452b19; font: 15px/1.4 var(--sans);
+  background: repeating-linear-gradient(100deg,#19090511 0 1px,transparent 1px 4px),#29190e;
+}
+header {
+  color: #ffefc8; text-shadow: 1px 1px 4px #160903;
+  border-bottom: 3px double #c29250;
+  background: linear-gradient(90deg,#26140de8,#2413074a 75%), linear-gradient(0deg,#18090680,transparent 80%),
+    url('../battle/millstone-dawn.webp') center 42% / cover;
+  max-width: 1100px; margin: auto; padding: 32px max(6%,18px) 26px;
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+}
+h1,h2,p { margin: 0; }
+h1,h2 { font-family: var(--kai); }
+h1 { font-size: clamp(29px,7vw,46px); letter-spacing: .08em; }
+p { font-size: 14px; color: #f6d895; grid-column: 1 / -1; letter-spacing: .15em; }
+button:not(.c17-up) {
+  font: 15px/1.2 var(--sans); background: var(--studs),var(--hide);
+  color: #ffefc9; border: 1px solid #3b1e0b; border-radius: 6px;
+  box-shadow: var(--brass); min-height: 44px; padding: 10px 15px;
+  cursor: pointer; touch-action: manipulation;
+}
+button:not(.c17-up):active { background: #552813; }
+main {
+  display: grid; gap: 14px; max-width: 900px; margin: auto; padding: 14px clamp(9px,3vw,22px);
+}
+main > div { display: grid; gap: 14px; align-content: start; min-width: 0; }
+section {
+  border: 1px solid #46230f; border-radius: 7px;
+  background: var(--studs),var(--vellum); box-shadow: var(--brass),inset 0 0 20px #8e4d2055;
+  padding: 14px clamp(14px,4vw,21px) 19px; display: grid; gap: 11px; min-width: 0;
+  grid-template-columns: minmax(0,1fr);
+}
+h2 { display: flex; align-items: center; justify-content: center; gap: 10px; color: #78321b; font-size: 21px; }
+h2::before,h2::after {
+  content: ''; flex: 1; height: 7px;
+  background: linear-gradient(90deg,transparent,#ab7637) left center / calc(100% - 5px) 1px no-repeat,
+    radial-gradient(circle,#79401e 1px,#cc994b 2px,transparent 3px) right / 7px 7px no-repeat;
+}
+h2::after { transform: rotate(180deg); }
+.pair { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+.pair small { font-size: 13px; }
+.pair button { flex: none; }
+.sample .c17-up { animation: none; }
+@media (min-width: 680px) { main { grid-template-columns: repeat(2,minmax(0,1fr)); } }

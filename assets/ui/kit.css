@@ -1,0 +1,144 @@
+/* C17。所有元件都在文件流內，外部容器決定可用寬度。 */
+:is(.c17-xp,.c17-vital,.c17-stars,.c17-up,.c17-loot,.c17-quest,.c17-save) {
+  box-sizing: border-box; min-width: 0; max-width: 100%; line-height: 1.35;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+:is(.c17-xp,.c17-vital,.c17-stars,.c17-up,.c17-loot,.c17-quest,.c17-save) * { box-sizing: border-box; min-width: 0; }
+.c17-xp,.c17-vital { display: grid; width: 100%; gap: 3px; }
+.c17-xp[data-size="party"] { max-width: 96px; margin-top: 3px; }
+.c17-xp[data-size="companion"] { max-width: 245px; }
+.c17-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .45em; font-size: 14px; }
+.c17-vital .c17-caption { font-size: 13px; }
+.c17-vital[data-compact="true"] .c17-channel { height: 7px; padding: 0; margin-top: 4px; }
+.c17-channel {
+  --top: #fff497; --mid: #efb93a; --base: #ae5b11;
+  display: block; height: 14px; padding: 2px; border: 1px solid #53361c; border-radius: 5px;
+  box-shadow: 0 1px 1px #ffedb66b, inset 0 1px #ffefadd1, inset 0 -1px #784e23;
+  background: linear-gradient(115deg,#976433,#ffeb99 18%,#bd8141 45%,#f5cc7a 80%,#805022);
+}
+.c17-xp[data-size="party"] .c17-channel { height: 7px; padding: 0; border-color: #895121; }
+.c17-xp[data-size="companion"] .c17-channel,.c17-vital .c17-channel { height: 11px; padding: 1px; }
+.c17-well {
+  position: relative; display: block; overflow: hidden; height: 100%; border-radius: 3px;
+  background: linear-gradient(#24120c,#56301c); box-shadow: inset 0 1px 2px #0e0604;
+}
+.c17-liquid,.c17-trail,.c17-well[data-motion="roll"]::after {
+  position: absolute; inset: 0; border-radius: 3px; transform-origin: left; transform: scaleX(var(--new));
+}
+.c17-liquid {
+  background: radial-gradient(ellipse at right,#fff9bc99,transparent 12%),
+    repeating-linear-gradient(105deg,transparent 0 6px,#ffedbc19 7px 8px),
+    linear-gradient(var(--top),var(--mid) 36%,var(--base) 85%,var(--mid));
+  box-shadow: inset -1px 0 #fff9b9, inset 0 1px #fffbe68f;
+}
+.c17-well[data-motion="flow"] .c17-liquid { animation: c17-fill .65s ease-in-out; }
+.c17-well[data-motion="roll"] .c17-liquid { animation: c17-roll 1.28s ease-in-out; }
+.c17-well[data-motion="roll"]::after {
+  content: ''; background: #fff5c5; opacity: 0; transform: none; animation: c17-flash 1.28s ease;
+}
+.c17-trail { background: #ecbd7d; animation: c17-fill .49s .21s ease-out backwards; }
+.c17-channel[data-ink="true"] { --top: #fff; --mid: #f9faf7; --base: #9eb4bd; }
+.c17-channel[data-ink="safe"] { --top: #e3ef92; --mid: #98b953; --base: #456327; }
+.c17-channel[data-ink="worn"] { --top: #ffe398; --mid: #ed973b; --base: #af5718; }
+.c17-channel[data-ink="danger"] {
+  --top: #ffbe91; --mid: #e15839; --base: #97251c;
+  border-color: #9b2d19; box-shadow: 0 0 5px 1px #ed704799, inset 0 1px #ffe6af;
+}
+@keyframes c17-fill { from { transform: scaleX(var(--old)); } }
+@keyframes c17-roll {
+  0% { transform: scaleX(var(--old)); } 40%,60% { transform: scaleX(1); }
+  61% { transform: scaleX(0); } 100% { transform: scaleX(var(--new)); }
+}
+@keyframes c17-flash { 0%,40%,60%,100% { opacity: 0; } 48% { opacity: .85; } }
+
+/* 旅伴升級與蠟封共用紙面，沿用 controls.css 的材質。 */
+.c17-up,.c17-quest,.c17-item {
+  border: 1px solid #5d371a; color: #392515;
+  background: var(--vellum, linear-gradient(105deg,#dfbe83,#fff2d2 21%,#f5e6c5 88%,#d3ab6b));
+  box-shadow: var(--brass, inset 0 0 0 1px #ffe199, inset 0 0 0 3px #9b672f, 0 2px 4px #1b0e0966);
+}
+.c17-up,.c17-quest {
+  display: flex; align-items: center; width: 100%; border-radius: 5px;
+  padding: 9px 14px; gap: 12px; text-align: left; font: 15px/1.4 var(--sans, sans-serif);
+}
+.c17-up strong,.c17-quest strong {
+  display: block; color: #7c2814; font: bold 19px/1.3 var(--kai,serif); margin-bottom: 2px;
+}
+.c17-up { cursor: pointer; touch-action: manipulation; animation: c17-rise 1.4s both; }
+.c17-up:focus-visible { outline: 2px solid #9d5e10; outline-offset: 2px; }
+.c17-up img {
+  width: clamp(42px,22%,64px); aspect-ratio: 1; object-fit: cover; object-position: center 22%;
+  border: 2px solid #673712; border-radius: 50%; flex: none;
+  background: radial-gradient(#eed195,#704024); box-shadow: 0 0 0 1px #f1c878,0 0 0 2px #6a3a19;
+}
+@keyframes c17-rise {
+  0% { opacity: 0; transform: translateY(6px); }
+  13%,91% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+.c17-quest { gap: 14px; animation: c17-enter .24s ease-out; }
+.c17-quest strong { font-size: 17px; }
+.c17-wax {
+  position: relative; display: grid; place-items: center; width: 34px; height: 34px; flex: none;
+  color: #ffe5a6; background: radial-gradient(at 38% 30%,#fff8be44,transparent 56%),var(--wax);
+  border: 2px solid #40140896; border-radius: 48% 52% 46% 54% / 47% 55% 45% 53%;
+  box-shadow: inset 1px 2px 2px #fff0ad88,inset -1px -2px 2px #180a0877,1px 2px 3px #56260a88;
+}
+.c17-quest[data-seal="accepted"] { --wax: #9d2815; }
+.c17-quest[data-seal="progress"] { --wax: #245468; }
+.c17-quest[data-seal="completed"] { --wax: #34552f; }
+.c17-wax svg {
+  width: 80%; padding: 2px; border-radius: 50%; border: 1px solid #fae29b94;
+  box-shadow: 0 1px 1px #210e0944,inset 1px 1px 3px #1e060995;
+}
+@keyframes c17-enter { from { opacity: 0; transform: translateY(-4px); } }
+
+/* 每顆星的金屬切面與星槽。 */
+.c17-stars,.c17-sockets { display: inline-flex; align-items: center; vertical-align: middle; }
+.c17-stars { gap: 2px 7px; font-size: 13px; flex-wrap: wrap; }
+.c17-sockets {
+  width: 118px; padding: 3px 6px; gap: 1px; border-radius: 6px; background: linear-gradient(#54321b,#2d1a0c);
+  box-shadow: inset 0 0 0 1px #926127,inset 0 0 4px #150904,0 1px 1px #ffe8a480;
+}
+.c17-sockets > span {
+  flex: 1; aspect-ratio: 1; display: grid; background: linear-gradient(125deg,#fff4ab,#b4782b 75%);
+  clip-path: polygon(50% 0,64% 34%,100% 38%,73% 62%,81% 100%,50% 80%,19% 100%,27% 62%,0 38%,36% 34%);
+}
+.c17-sockets > span::after {
+  content: ''; margin: 2px; clip-path: inherit;
+  background: repeating-conic-gradient(#edac38 0 36deg,#fff296 36deg 72deg);
+}
+.c17-sockets > [data-star="empty"] { background: #ac8453; }
+.c17-sockets > [data-star="empty"]::after { background: #2b170e; }
+.c17-sockets > [data-star="new"] { animation: c17-earn .52s ease; }
+.c17-stars[data-ready="true"] .c17-sockets {
+  box-shadow: inset 0 0 0 1px #e5b34e,inset 0 0 7px #e68c2275,0 0 6px #e4992377;
+}
+@keyframes c17-earn { 0% { transform: scale(.6); opacity: .2; } 50% { transform: scale(1.25); } }
+
+.c17-loot { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.c17-item {
+  display: flex; flex-flow: column; flex: 1 1 0; max-width: 118px; padding: 7px;
+  gap: 3px; text-align: center; border-radius: 5px; font-size: 14px; animation: c17-enter .28s ease;
+}
+.c17-item img {
+  display: block; width: 100%; aspect-ratio: 1.22; object-fit: contain; padding: 3px;
+  border-radius: 3px; background: radial-gradient(ellipse,#a67a44,#452712 93%);
+  box-shadow: inset 0 0 0 1px #653d1f,inset 0 0 7px #140a07;
+}
+.c17-item strong { margin-top: auto; color: #822f16; }
+.c17-more { flex-basis: 100%; font-size: 14px; text-align: center; }
+.c17-save { display: inline-flex; align-items: center; font-size: 14px; gap: 3px; }
+.c17-save svg { width: 28px; flex: none; }
+.c17-save[data-failed="false"] .c17-pen { animation: c17-write .72s ease; }
+.c17-stroke { transform-origin: left; animation: c17-fill-ink .72s ease; }
+@keyframes c17-write { 0% { transform: translate(0,-4px); } 58% { transform: translate(8px,1px); } }
+@keyframes c17-fill-ink { 0%,15% { transform: scaleX(0); } }
+
+/* 停用所有動態時，液面立即到位，橫幅保留可讀的最終狀態。 */
+.c17-still :is(.c17-liquid,.c17-trail,.c17-up,.c17-quest,.c17-item,.c17-sockets > span,.c17-pen,.c17-stroke),
+.c17-still .c17-well::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.c17-liquid,.c17-trail,.c17-up,.c17-quest,.c17-item,.c17-sockets > span,.c17-pen,.c17-stroke),
+  .c17-well::after { animation: none !important; }
+}
