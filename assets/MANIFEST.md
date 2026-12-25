@@ -1492,3 +1492,4 @@
 | `map/atlas/crossroads-inn.webp` | 山海手札，crossroads-inn | 720×960 WebP | 270222 | `6a7c53c9068f2b737bc619d9243a8ffb531d9719f159cea39a1b6e9928e90c7c` | ImageGen 原創、ImageMagick 製版。臺灣題材寫實水彩，由上而下為a11 讓路日、a05 捲甲獸。 |
 | `map/atlas/sealed-library.webp` | 山海手札，sealed-library | 720×480 WebP | 121566 | `ecc97e3e7d8002f834058d7d5956d540a0d7ce22c8022e4d4854054a56572884` | ImageGen 原創、ImageMagick 製版。臺灣題材寫實水彩，由上而下為a14 霧王雉。 |
 | `map/prop-road-anvil.webp` | 七地路砧 | 132×132 WebP | 5844 | `d99b02554de1a7d57b5d4c242499f65827872dd8128263ca2e816afc00696e5e` | ImageGen 原創、ImageMagick 製版。磨亮的鐵砧架在綁繩木座上，側邊掛一把共用短鎚。 |
+| `ref/expedition-preview.jpg` | 五境行旅試走截圖 | 912×615 JPEG | 228314 | `7fc63032beeeaf7bc9714af6ce4d2a5caf07e5cca9efe18cc42e6dbc606b3d7f` | Chromium 試走版三處畫面拼接，供交班驗收，不隨遊戲上傳。 |
