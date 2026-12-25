@@ -171,7 +171,7 @@
       "type": "line",
       "speaker": "hella",
       "expr": "determined",
-      "text": "那不是吵架的小事，會出大事的。他們來了二十天，有三個早上，我都看到綁船的繩子整條是溼的。要是查不出是誰，明天中午漲潮，兩個人都得把船開走。",
+      "text": "這不是吵架的小事，會出大事的。他們來了二十天，有三個早上，我都看到綁船的繩子整條是溼的。要是查不出是誰，明天中午漲潮，兩個人都要把船開走。",
       "en": "No one may row at night. It is too dangerous. If we cannot find out who did it, they must both leave tomorrow.",
       "listen": "dangerous",
       "next": "a07"
@@ -437,7 +437,7 @@
     },
     "e04": {
       "type": "narration",
-      "text": "繩子整條都是溼的，連最後面那一段也溼透了。尾巴上打了一個大疙瘩，剛好卡在碼頭的鐵環上，船才沒有漂得更遠。你再去看槳，槳卻是乾的，兩支中間還結了一張小小的蜘蛛網。",
+      "text": "繩子整條都是溼的，連最後面那一段也溼透了。你再去看槳，槳卻是乾的，兩支中間還結了一張小小的蜘蛛網。",
       "en": "The rope is wet. But the oars are dry, and there is a spider web on them.",
       "listen": "wet",
       "next": "e05"
@@ -620,7 +620,7 @@
         {
           "text": "洛可說，他每天都綁兩個結。",
           "evidence": "usually",
-          "reply": "他說的是「通常」。芬恩，你翻給我聽的時候，可沒有這兩個字。"
+          "reply": "他說的是「通常」。芬恩，你翻給我聽的時候，沒有說這兩個字。"
         }
       ],
       "evidence": [
