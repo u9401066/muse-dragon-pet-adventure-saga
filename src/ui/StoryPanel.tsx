@@ -103,9 +103,10 @@ function Testimony({ node, cast, onDone }: { node: Testify; cast: Script['cast']
   const [solved, setSolved] = useState<number[]>([]);
   const [says, setSays] = useState<string | null>(null);
   const left = node.claims.filter((c, i) => c.evidence && !solved.includes(i)).length, name = nameOf(node.speaker, cast);
+  const witness = <Face code={faceOf(node.speaker, cast)} name={name} />;
   if (claim !== null) return (
     <section className="sheet">
-      <p className="count">{name}說</p><blockquote>{node.claims[claim]!.text}</blockquote>
+      <div className="witness">{witness}<p className="count">{name}說</p></div><blockquote>{node.claims[claim]!.text}</blockquote>
       <h2 className="ask">哪一份證物和這句話對不上？</h2>
       <div className="scroll choices">{node.evidence.map((e) => (
         <button key={e.id} type="button" className="choice" onClick={() => {
@@ -119,7 +120,7 @@ function Testimony({ node, cast, onDone }: { node: Testify; cast: Script['cast']
   );
   return (
     <section className="sheet">
-      <p className="count">{name}的證詞{left > 0 && `　還有 ${left} 句站不住腳`}</p>
+      <div className="witness">{witness}<p className="count">{name}的證詞{left > 0 && `　還有 ${left} 句站不住腳`}</p></div>
       <h2 className="ask">{node.prompt}</h2>
       <div className="scroll choices">{node.claims.map((c, i) => (
         <button key={i} type="button" className={solved.includes(i) ? 'choice right' : 'choice'} disabled={left === 0 || solved.includes(i)} onClick={() => { setSays(null); setClaim(i); }}>{c.text}{solved.includes(i) && <b>已經對證</b>}</button>))}</div>

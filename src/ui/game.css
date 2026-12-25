@@ -33,6 +33,7 @@ fieldset label { flex: 1; text-align: center; border: 1.5px solid var(--ink); bo
 .bubble .words { flex: 1; white-space: pre-line; font-family: var(--kai); font-size: 20px; line-height: 1.75; } .bubble .words b { display: block; color: var(--red); font-size: 18px; line-height: 1.4; }
 .face { display: flex; align-items: center; justify-content: center; flex: none; width: 72px; height: 72px; overflow: hidden; border: 1.5px solid #8b6a3e; border-radius: 6px; background: radial-gradient(#fbf4dc, #e2c998); color: var(--soft); font: 700 32px/1 var(--kai); }
 .face img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center top; }
+.witness { display: flex; gap: 10px; align-items: center; } .witness .face { width: 44px; height: 44px; }
 .face img.bust { transform-origin: center top; transform: scale(1.35); }
 .portrait { position: absolute; right: 0; bottom: 100%; width: 74%; pointer-events: none; } .portrait.dragon { width: 56%; right: 12px; } .portrait img { display: block; width: 100%; }
 .more { position: absolute; right: 16px; bottom: 4px; font-style: normal; color: var(--red); }

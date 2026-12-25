@@ -1,4 +1,43 @@
 /** 自動產生，請勿手改：bun run content */
+import avatars0 from '../../assets/avatars/ada.webp';
+import avatars1 from '../../assets/avatars/anno.webp';
+import avatars2 from '../../assets/avatars/apprentice.webp';
+import avatars3 from '../../assets/avatars/becca.webp';
+import avatars4 from '../../assets/avatars/benno.webp';
+import avatars5 from '../../assets/avatars/bern.webp';
+import avatars6 from '../../assets/avatars/bess.webp';
+import avatars7 from '../../assets/avatars/book-girl.webp';
+import avatars8 from '../../assets/avatars/braid-girl.webp';
+import avatars9 from '../../assets/avatars/bran.webp';
+import avatars10 from '../../assets/avatars/cairn-man.webp';
+import avatars11 from '../../assets/avatars/cian-boy.webp';
+import avatars12 from '../../assets/avatars/cian.webp';
+import avatars13 from '../../assets/avatars/clerk.webp';
+import avatars14 from '../../assets/avatars/cora.webp';
+import avatars15 from '../../assets/avatars/cyrus.webp';
+import avatars16 from '../../assets/avatars/dorn.webp';
+import avatars17 from '../../assets/avatars/dugan.webp';
+import avatars18 from '../../assets/avatars/elaine.webp';
+import avatars19 from '../../assets/avatars/finn.webp';
+import avatars20 from '../../assets/avatars/granny-ink.webp';
+import avatars21 from '../../assets/avatars/hunter.webp';
+import avatars22 from '../../assets/avatars/innkeeper.webp';
+import avatars23 from '../../assets/avatars/jamie.webp';
+import avatars24 from '../../assets/avatars/kober.webp';
+import avatars25 from '../../assets/avatars/marin.webp';
+import avatars26 from '../../assets/avatars/martha.webp';
+import avatars27 from '../../assets/avatars/molly.webp';
+import avatars28 from '../../assets/avatars/old-courier.webp';
+import avatars29 from '../../assets/avatars/otis.webp';
+import avatars30 from '../../assets/avatars/pella.webp';
+import avatars31 from '../../assets/avatars/pip.webp';
+import avatars32 from '../../assets/avatars/rowan.webp';
+import avatars33 from '../../assets/avatars/salt-peddler.webp';
+import avatars34 from '../../assets/avatars/shepherd.webp';
+import avatars35 from '../../assets/avatars/shipwright.webp';
+import avatars36 from '../../assets/avatars/teacher.webp';
+import avatars37 from '../../assets/avatars/torben.webp';
+import avatars38 from '../../assets/avatars/window-boy.webp';
 import item0 from '../../assets/items/item-bart-barley-broth.webp';
 import item1 from '../../assets/items/item-blue-axle-pin.webp';
 import item2 from '../../assets/items/item-blue-quill.webp';
@@ -254,6 +293,47 @@ import look11 from '../../assets/battle/looks/frost-idle.webp';
 import look12 from '../../assets/battle/looks/rock-breath.webp';
 import look13 from '../../assets/battle/looks/rock-hurt.webp';
 import look14 from '../../assets/battle/looks/rock-idle.webp';
+export const AVATARS: Readonly<Record<string, string>> = {
+  'ada': avatars0,
+  'anno': avatars1,
+  'apprentice': avatars2,
+  'becca': avatars3,
+  'benno': avatars4,
+  'bern': avatars5,
+  'bess': avatars6,
+  'book-girl': avatars7,
+  'braid-girl': avatars8,
+  'bran': avatars9,
+  'cairn-man': avatars10,
+  'cian-boy': avatars11,
+  'cian': avatars12,
+  'clerk': avatars13,
+  'cora': avatars14,
+  'cyrus': avatars15,
+  'dorn': avatars16,
+  'dugan': avatars17,
+  'elaine': avatars18,
+  'finn': avatars19,
+  'granny-ink': avatars20,
+  'hunter': avatars21,
+  'innkeeper': avatars22,
+  'jamie': avatars23,
+  'kober': avatars24,
+  'marin': avatars25,
+  'martha': avatars26,
+  'molly': avatars27,
+  'old-courier': avatars28,
+  'otis': avatars29,
+  'pella': avatars30,
+  'pip': avatars31,
+  'rowan': avatars32,
+  'salt-peddler': avatars33,
+  'shepherd': avatars34,
+  'shipwright': avatars35,
+  'teacher': avatars36,
+  'torben': avatars37,
+  'window-boy': avatars38,
+};
 export const ITEM: Readonly<Record<string, string>> = {
   'bart-barley-broth': item0,
   'blue-axle-pin': item1,
