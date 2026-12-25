@@ -54,7 +54,7 @@ import { Settings } from './Settings.tsx';
 import { Shop } from './Shop.tsx';
 import { bankOf, needPacks, roadPacks, savePacks, zonePacks } from './packs.ts';
 import { Retelling } from './Retelling.tsx';
-import { markObject, marksIn, placeOf, realm, roadsAt, roadTraces, stampOf, stations, taleAt, talesIn } from './realm.ts';
+import { lookedAt, markObject, marksIn, placeOf, realm, roadsAt, roadTraces, stampOf, stations, taleAt, talesIn, waysides } from './realm.ts';
 import { aloneIn, Companions, Guide } from './Guide.tsx';
 import { Status } from './Status.tsx';
 import { Stick } from './Stick.tsx';
@@ -64,8 +64,10 @@ import { MiniMap, TownMap } from './TownMap.tsx';
 import { perksIn, teamFor, useBattle } from './useBattle.ts';
 import { useShelf } from './useShelf.ts';
 import { voice } from './voice.ts';
+import { Lookout } from './Wayside.tsx';
 import { World } from './world/index.ts';
-import { landArt } from './world/country.ts';
+import { WAYSIDE } from './art-list.ts';
+import { landArt, type Mark } from './world/country.ts';
 import type { Art } from './world/land.ts';
 import { boots, hold, on, type Near, type PlaceMark, type SpotMark, type Travel } from './world/link.ts';
 import { bodyOf, settle } from './world/props.ts';
@@ -75,6 +77,8 @@ const WALLED: Record<string, string> = { '^': '山壁太陡，翻不過去。沿
 const regionName = (id: string | undefined) => kingdom.regions.find((r) => r.id === id)?.name;
 /** 走到旁邊會停下來的地方：城鎮、村子與小站 */
 const stops: PlaceMark[] = [...places, ...realm().stations.map((s) => ({ name: s.name, at: s.at, grade: s.grade, isle: s.isle }))];
+/** 大道旁的觀察牌：圖擺在路外，走在路上就讀得到 */
+const views: Mark[] = waysides.map((w) => ({ id: w.id, at: w.at, view: { url: WAYSIDE[w.id]!, at: w.art, tall: w.tall } }));
 const SAVING = { saving: '存檔中…', failed: '還沒存好，會自動再試', conflict: '別臺裝置有新的進度' } as const;
 const degree = (v: number) => { const m = Math.round(Math.abs(v) * 60); return `${Math.floor(m / 60)}°${String(m % 60).padStart(2, '0')}′`; };
 
@@ -168,7 +172,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     if (!land.current) return ready(async () => { land.current = await landArt(); }, goKingdom);
     if (spot.current === 'zone') marker.current();
     road.current?.arrive(at.current);
-    world!.kingdom({ realm: realm(), art: land.current, at: at.current, walked: walked.current, places: stops, tales: () => talesIn(book.current!.save.progress), marks: marksIn(book.current!.save.progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), big: big() });
+    world!.kingdom({ realm: realm(), art: land.current, at: at.current, walked: walked.current, places: stops, tales: () => talesIn(book.current!.save.progress), marks: [...marksIn(book.current!.save.progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), ...views], big: big() });
     setNear(null); setBeside(null); setWayside(null); setPlace(null); setOverlay(null); setWhere('kingdom');
   };
   const view = (z: Zone) => remember(viewOf(z, book.current!.save.progress), book.current!.save.progress), completed = () => completedOf(book.current!.save.progress);
@@ -335,7 +339,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {free && where === 'zone' && !guiding && near && (
         <button type="button" className="act" onClick={touch}>{near.kind === 'gate' ? near.label : near.kind === 'npc' ? `和${near.name}說話` : near.kind === 'foe' ? `靠近${near.name}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${near.name}`}</button>
       )}
-      {free && where === 'kingdom' && !guiding && wayside && (() => { const t = roadTraces.find((e) => e.id === wayside)!; return <button type="button" className="act" onClick={() => { sound.play('page'); setOverlay({ kind: 'talk', o: markObject(t), line: 0 }); }}>{t.kind === 'npc' ? `和${t.name}說話` : `看看${t.name}`}</button>; })()}
+      {free && where === 'kingdom' && !guiding && wayside && (() => { const v = waysides.find((e) => e.id === wayside); if (v) return <button type="button" className="act" onClick={() => { sound.play('page'); setOverlay({ kind: 'wayside', id: v.id }); }}>看看{v.name}</button>; const t = roadTraces.find((e) => e.id === wayside)!; return <button type="button" className="act" onClick={() => { sound.play('page'); setOverlay({ kind: 'talk', o: markObject(t), line: 0 }); }}>{t.kind === 'npc' ? `和${t.name}說話` : `看看${t.name}`}</button>; })()}
       {free && where === 'kingdom' && !(wayside && !guiding) && camp && campTale && !campTold && save && <button type="button" className="act" onClick={() => ready(() => needPacks(roadPacks(camp.region)), () => { marker.current(); setOverlay(resume(campTale.id)); })}>{save.progress.story[campTale.id]?.at ? '接著往下看' : '過去看看'}</button>}
       {free && where === 'kingdom' && !(wayside && !guiding) && camp && (!campTale || campTold) && save && <button type="button" className="act" onClick={() => {
         const got = save.progress.flags.includes(stampOf(camp.id)), all = stations.filter((s) => s.region === camp.region);
@@ -381,6 +385,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           world!.zoneScene.dim(o.o.id);
           setOverlay(o.o.shop ? { kind: 'shop', id: o.o.shop } : o.o.forge ? { kind: 'forge' } : null);
         }} />}
+      {o?.kind === 'wayside' && <Lookout key={o.id} id={o.id} onClose={() => { act({ type: 'flag', flag: lookedAt(o.id) }); setOverlay(null); }} />}
       {o?.kind === 'road' && save && world && <RoadEncounter encounter={o.encounter} world={world} save={save}
         height={Math.round(stage.current!.clientHeight * 0.45)} team={teamFor(save, o.encounter.foe.id)} onAnswer={(q, choice) => act({ type: 'answer', id: q.id, choice }).gains} onWin={() => act({ type: 'win', foe: o.encounter.foe.id, road: true }).gains} onLeave={(lost) => { setOverlay(null); if (lost) battle.retreat(); }} />}
       {o?.kind === 'ask' && foe && (

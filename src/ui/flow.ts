@@ -22,7 +22,7 @@ export type Overlay =
   | { kind: 'survey'; q: SurveyQuestion; picked: number[]; place: string }
   | { kind: 'evolve'; from: DragonStage; to: DragonStage; look: string; heart: Breath }
   | { kind: 'hearts'; at: Breath | null; won: boolean }
-  | { kind: 'part'; part: Part } | { kind: 'closed'; zone: Zone }
+  | { kind: 'part'; part: Part } | { kind: 'closed'; zone: Zone } | { kind: 'wayside'; id: string }
   | { kind: 'shop'; id: string } | { kind: 'forge' } | { kind: 'dictation'; script: string; /** 從手札進來的，聽完回手札 */ back?: Tab } | { kind: 'bag' } | { /** 四組分頁的面板 */ kind: 'panel'; tab: Tab; /** 剛換好樣子，龍巢先說的一句話 */ say?: string } | { kind: 'recap' } | { kind: 'practice' } | { kind: 'posts' } | { kind: 'again'; script: string };
 
 /** 對手跟著龍一起變壯，[第一次遇到, 找回名字以後再來練習]。只加血量，不加攻擊；模擬過，龍越大還是越好打（docs/growth.md） */

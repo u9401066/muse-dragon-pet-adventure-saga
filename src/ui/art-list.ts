@@ -175,6 +175,16 @@ import station116 from '../../assets/maps/stations/walled-garden-a.webp';
 import station117 from '../../assets/maps/stations/walled-garden-b.webp';
 import station118 from '../../assets/maps/stations/walled-garden-stamp.webp';
 import station119 from '../../assets/maps/stations/walled-garden.webp';
+import wayside0 from '../../assets/maps/wayside/amber-spring.webp';
+import wayside1 from '../../assets/maps/wayside/bamboo-frog.webp';
+import wayside2 from '../../assets/maps/wayside/estuary-sketch.webp';
+import wayside3 from '../../assets/maps/wayside/gravel-refuge.webp';
+import wayside4 from '../../assets/maps/wayside/honey-wagon.webp';
+import wayside5 from '../../assets/maps/wayside/rain-gauge.webp';
+import wayside6 from '../../assets/maps/wayside/snow-marker.webp';
+import wayside7 from '../../assets/maps/wayside/turtle-lookout.webp';
+import wayside8 from '../../assets/maps/wayside/white-claw.webp';
+import wayside9 from '../../assets/maps/wayside/winter-wings.webp';
 import avatars0 from '../../assets/avatars/ada.webp';
 import avatars1 from '../../assets/avatars/anno.webp';
 import avatars2 from '../../assets/avatars/apprentice.webp';
@@ -2031,6 +2041,18 @@ export const STATION: Readonly<Record<string, string>> = {
   'walled-garden-b': station117,
   'walled-garden-stamp': station118,
   'walled-garden': station119,
+};
+export const WAYSIDE: Readonly<Record<string, string>> = {
+  'amber-spring': wayside0,
+  'bamboo-frog': wayside1,
+  'estuary-sketch': wayside2,
+  'gravel-refuge': wayside3,
+  'honey-wagon': wayside4,
+  'rain-gauge': wayside5,
+  'snow-marker': wayside6,
+  'turtle-lookout': wayside7,
+  'white-claw': wayside8,
+  'winter-wings': wayside9,
 };
 export const AVATARS: Readonly<Record<string, string>> = {
   'ada': avatars0,

@@ -95,7 +95,7 @@ blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--red); f
 .item .against { color: var(--soft); border-left: 3px solid var(--line-soft, #c9b68a); padding-left: 8px; }
 .picks { display: flex; gap: 6px; overflow-x: auto; } .picks button { flex: 1 0 auto; min-width: 56px; min-height: 44px; padding: 4px 10px; font-size: 15px; border: var(--line); border-radius: 999px; background: none; } .picks [aria-pressed=true] { background: var(--ink); color: #fbf4dc; }
 .cover { position: absolute; inset: 0; z-index: 30; background: rgb(40 28 16 / .75); } .cover .sheet { inset: auto 16px; top: 28%; }
-.forge .row { margin-top: auto; }
+.forge .row { margin-top: auto; } .forge .hammer { text-align: center; }
 .item .do { display: grid; gap: 6px; } .item .do .quiet { min-width: 64px; padding: 6px 10px; }
 
 .grow .airs li { align-items: center; gap: 10px; } .airs li > b { flex: 0 0 44px; font: 700 18px var(--kai); } .airs span { flex: 1; } .airs i { display: flex; gap: 4px; } .airs u { width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 50%; } .airs u.on { background: currentColor; } .friends [aria-pressed=true] { outline: 2px solid var(--ink); }
@@ -165,6 +165,7 @@ img.stone { object-fit: contain; }
 @media (max-width: 360px) { .picked { flex-wrap: wrap; } .picked p { flex: 1 0 100%; } .picked :is(button, .go) { flex: 1; white-space: nowrap; } }
 .stop { position: absolute; width: 44px; height: 44px; margin: -22px; padding: 0; border: 0; background: none; } .stop::before { content: ''; position: absolute; inset: 13px; border: 3px solid var(--ink); border-radius: 50%; background: #fff6e0aa; } .stop.been::before { background: #fff6e0; box-shadow: 0 0 0 2px #fff6e0; } .stop.on::before { border-color: var(--red); inset: 9px; } .stop > b { left: 50%; top: 2px; } .sheetmap i { pointer-events: none; }
 /* 手札小註：讀完路邊故事後，另外夾進來的一張紙條 */
+.looking { background: radial-gradient(#fffaf0, #ecdcb0); border: 1px solid #a47237; border-radius: 4px; margin-bottom: 12px; } .looking .plate { width: auto; max-width: 100%; height: min(230px, 30vh); object-fit: contain; margin: 0 auto; border: 0; } .looking.short .plate { height: 104px; } .looking .plate.wait { aspect-ratio: 6 / 5; background: none; }
 .remark { margin: 10px 0 14px; padding: 12px 14px; background: #fffaf0; border: 1px solid #d9c391; border-left: 4px solid #6f8a5b; border-radius: 4px; text-align: left; }
 .remark b { color: #4c6340; }
 .remark p { margin: 6px 0 0; line-height: 1.8; }

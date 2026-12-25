@@ -35,3 +35,14 @@ test('城邊只擴畫面，原來的道路、河道與出入口仍對齊，含�
     expect(JSON.stringify(zone)).toEqual(before);
   }
 });
+
+test('石磨鎮退霧後，糧倉後方有林帶、低岩與通向遠景的缺口', () => {
+  const zone = files.map(file => zoneSchema.parse(file)).find(z => z.id === 'millstone')!;
+  const ridge = Array.from({length: 16}, (_, c) => outcrop(zone, c, 1)!);
+  expect(new Set(ridge.map(o => o.id)).size).toBeGreaterThanOrEqual(4);
+  expect(ridge.filter(o => o.id === 'marble').length).toBeLessThan(8);
+  for (const c of [10, 11]) {
+    expect(ridge[c]!.id).toBe(c === 10 ? 'marble' : 'tea');
+    expect(ridge[c]!.width).toBeLessThan(80);
+  }
+});
