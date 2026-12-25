@@ -1,0 +1,175 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>洛恩 · 王國小站踏查</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#30241e;color:#41271a;font:16px/1.55 Georgia,"Noto Serif CJK TC","Songti TC",serif}
+main{margin:auto;max-width:1200px;background:radial-gradient(ellipse at 68% 30%,#fff9e9,#f1dfba 75%,#dbbb89);min-height:100vh;border-inline:4px double #ad8957}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:19px 3%;border-bottom:3px double #a3783f}
+h1,h2,p{margin:0}
+h1{font-size:28px;letter-spacing:.08em}
+h2{color:#813a21;font-size:31px;letter-spacing:.08em}
+small,footer{color:#765733;font-size:14px}
+button,select{background:#fff8e173;color:inherit;border:1px solid #9a713e;cursor:pointer;border-radius:4px;min-height:42px;padding:5px 10px;font:inherit}
+button:hover{background:#fff8e8}
+button[aria-pressed=true]{background:#205349;color:#fff5d7;border-color:#15392e}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #cf630c;outline-offset:2px}
+section{display:grid;grid-template-columns:47% 1fr;gap:3%;padding:2% 3%}
+#map{height:clamp(530px,80vh,780px);overflow:auto;position:relative;background:#4f7a72;border:2px solid #7f5d34;scrollbar-color:#efd6a0 #685137;overscroll-behavior:contain}
+#paper{position:relative;aspect-ratio:1200 / 1680;width:100%;background-size:100% 100%}
+#paper button,#paper span{position:absolute;transform:translate(-50%,-50%);background:#9c361d;border-radius:50%;border:1.7px solid #fff0b8;min-height:0;width:17px;height:17px;padding:0;color:#fff;box-shadow:0 1px 3px #1b130c;font:bold 10px Arial,sans-serif}
+
+#paper .add{background:#18574d;border-radius:3px}
+#paper span{width:8px;height:8px;background:#473023;border:1px solid #fff4c1;pointer-events:none}
+#paper button:hover,#paper [aria-pressed=true]{background:#ffce54;color:#351708;z-index:5;border-color:#643024;box-shadow:0 0 0 3px #fff1bd,0 0 0 5px #381609}
+
+#legend{display:flex;align-items:center;gap:12px;font-size:14px;flex-wrap:wrap;padding-bottom:9px}
+#legend button{margin-left:auto;font-size:14px;min-height:35px}
+#legend b{color:#9c361d}
+#legend i{color:#18574d;font-style:normal}
+article{min-width:0}
+nav,#subset,.ctrl{display:flex;flex-wrap:wrap;gap:6px}
+nav button{padding-inline:9px;flex:auto;font-weight:bold}
+nav button:last-child{border-style:dashed;color:#165146}
+nav button:last-child[aria-pressed=true]{color:white}
+#subset{padding:12px 0;border-bottom:1px solid #bb9b6e}
+#subset button{min-width:44px}
+#subset button[aria-pressed=true]{background:#883d23}
+#meta{color:#296052;font-size:15px;font-weight:bold;margin-top:12px}
+#art{width:100%;height:clamp(155px,30vh,292px);padding:5px;border:0;background:none;cursor:zoom-in}
+#art img{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 5px 3px #38210e27)}
+.ctrl{margin-top:14px;flex-wrap:nowrap}
+.ctrl button{min-width:44px;font-size:22px}
+select{min-width:0;flex:1}
+#line{font-size:17px}
+#idea{padding-top:8px;color:#793115;font-weight:bold}
+#note{font-size:14px;color:#644b32;margin-top:4px}
+#proto{color:#265750;margin-top:10px}
+footer{border-top:1px solid #b59565;padding:13px 3% 22px}
+dialog{max-width:96vw;background:#f6e7c3;border:3px double #785332}
+dialog img{max-height:74dvh;max-width:82vw;display:block}
+dialog button{margin:10px auto 0;display:block}
+dialog::backdrop{background:#1f130cce}
+#leg{font-size:13px;margin-top:5px}
+#source{color:#205349}
+#index{margin:0 3% 2%;border-top:3px double #a27748;padding-top:12px}
+summary{cursor:pointer;font-weight:bold}
+#tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:12px}
+#tiles button{font-size:15px}
+#tiles img{height:110px;object-fit:contain;width:100%;display:block}
+#tiles button[aria-pressed=true]{background:#ffe8b4;color:#762b15}
+
+#paper.magnified button{width:29px;height:29px;font-size:13px}
+@media(max-width:820px){body{font-size:15px}
+main{border:0}
+header{padding-block:10px}
+h1{font-size:20px;white-space:nowrap}
+header{display:block}
+header small{font-size:12px}
+section{display:block}
+#map{height:clamp(235px,35dvh,370px)}
+#legend{gap:8px;font-size:13px;padding-bottom:5px}
+nav{margin-top:10px;gap:4px}
+nav button{font-size:14px;padding:5px 7px}
+#subset{padding:7px 0;gap:4px}
+#subset button{min-width:35px;padding:4px 8px}
+#art{height:174px}
+h2{font-size:24px}
+#meta{margin-top:7px}
+#tiles{grid-template-columns:repeat(2,1fr)}
+#index{margin-top:17px}
+#tiles img{height:90px}
+}
+
+</style>
+<main><header>
+<h1>洛恩 · 王國小站</h1>
+<small>25 處原有地點　／　30 座小站　／　8 處備選</small>
+</header>
+<section>
+<div>
+<div id="legend">
+<span>● 原有</span>
+<b>● 小站</b>
+<i>■ 備選</i>
+<button id="zoom">放大地圖</button>
+</div>
+<div id="map" tabindex="0" aria-label="可拖動捲軸的王國大地圖">
+<div id="paper">
+</div>
+</div>
+<div id="leg">按地圖編號或地區列表切換。方形標記為提案，未列入木章。</div>
+</div>
+<article>
+<nav aria-label="切換地區">
+</nav>
+<div id="subset">
+</div>
+<div aria-live="polite">
+<div id="meta">
+</div>
+<h2>
+</h2>
+</div>
+<button id="art" aria-label="放大主景">
+<img alt="">
+</button>
+<p id="line">
+</p>
+<p id="idea">
+</p>
+<p id="proto">
+</p>
+<p id="note">
+</p>
+<a id="source" target="_blank" rel="noreferrer">查閱原型資料 ↗</a>
+<div class="ctrl">
+<button id="prev" aria-label="上一站">‹</button>
+<select aria-label="所有小站">
+</select>
+<button id="next" aria-label="下一站">›</button>
+</div>
+</article>
+</section>
+<details id="index">
+<summary>展開三十張主景圖鑑</summary>
+<div id="tiles">
+</div>
+</details>
+<footer>製作對照圖 · 依王國小站製作表和全圖座標標示，底圖沿用王國圖。小站圖是獨立主景，大小按版面縮放。遊戲實際遮擋、互動範圍與步行時間須以新版引擎測試。台灣原型供查考，遊戲中的真實地名留在手札。</footer>
+</main>
+<dialog><img alt=""><button>關閉</button></dialog>
+<script>
+const {list,map,old}=__MAP__, $=s=>document.querySelector(s), sheet=$('#paper'),box=$('#map'),select=$('select'),art=$('#art'),areas=['銀脊山脈','低語林','風切高原','舊河原','三燈灣','王畿','備選'],group=p=>p.priority?6:p.regionIndex;
+const create=(e,tag,t)=>{const n=document.createElement(tag);if(t)n.textContent=t;e.append(n);return n},mark=(n,f)=>n.setAttribute('aria-pressed',String(f)),num=i=>i<30?String(i+1).padStart(2,'0'):'＋'+(i-29)
+const locationOf=(el,p)=>{el.style.left=p.at[0]/12+'%';el.style.top=p.at[1]/16.8+'%';el.title=p.name}
+let pos=0,large=false,active=-1
+sheet.style.backgroundImage='url('+map+')'
+for(const p of old)locationOf(create(sheet,'span'),p)
+for(const a of [5,0,1,2,3,4,6]){let b=create($('nav'),'button',areas[a]);b.dataset.area=a;b.onclick=()=>show(list.findIndex(p=>group(p)===a))}
+list.forEach((p,i)=>{
+ const pin=create(sheet,'button',i<30?i+1:'+'+(i-29));locationOf(pin,p)
+ pin.setAttribute('aria-label',p.name);pin.setAttribute('data-i',i);if(p.priority)pin.className='add';pin.onclick=()=>show(i)
+ create(select,'option',num(i)+'　'+areas[group(p)]+' · '+p.name).value=i
+ if(p.url){const t=create($('#tiles'),'button');create(t,'img').src=p.url;t.append(num(i)+'　'+p.name);t.onclick=()=>{show(i);window.scrollTo(0,0)}}
+})
+function focusMap(){
+ const p=list[pos];sheet.classList.toggle("magnified",large);sheet.style.width=(large?Math.max(1350,box.clientWidth*2.4):Math.max(box.clientWidth,box.clientHeight/1.4))+'px'
+ box.scrollLeft=sheet.offsetWidth*p.at[0]/1200-box.clientWidth/2;box.scrollTop=sheet.offsetHeight*p.at[1]/1680-box.clientHeight/2
+ $('#zoom').textContent=large?'縮小地圖':'放大地圖'
+}
+function show(i){
+ pos=(i+list.length)%list.length;const p=list[pos],a=group(p);select.value=pos
+ if(a!==active){$('#subset').replaceChildren();list.forEach((s,k)=>{if(group(s)!==a)return;let b=create($('#subset'),'button',num(k));b.title=s.name;b.setAttribute('aria-label',s.name);b.dataset.i=k;b.onclick=()=>show(k)});active=a}
+ document.querySelectorAll('[data-i]').forEach(el=>mark(el,+el.dataset.i===pos))
+ document.querySelectorAll('nav button').forEach(el=>mark(el,+el.dataset.area===a))
+ ;[...$('#tiles').children].forEach((el,k)=>mark(el,k===pos))
+ $('#meta').textContent=[num(pos),areas[p.regionIndex],p.grade+' 年級',p.width?p.width+' 公尺寬':'優先序 '+p.priority,'('+p.at.join(', ')+')'].join('　')
+ $('h2').textContent=p.name;art.hidden=!p.url;$('#source').hidden=!p.priority
+ if(p.url){$('#art img').src=p.url;$('#art img').alt=p.name;$('#line').textContent=p.scene+'。';$('#idea').textContent=''+p.topic+'？';$('#note').textContent='規劃住民　'+p.resident+'。'+(p.near.clearance<34?'與'+p.near.nearest+'相距 '+p.near.clearance+' 單位，待驗互動提示。':'')}
+ else{$('#line').textContent=p.between.join(' → ')+'，建議沿路觀察。';$('#idea').textContent=p.activity;$('#note').textContent=p.avoid;$('#source').href=p.source}
+ $('#proto').textContent='台灣原型　'+p.inspiration;focusMap()
+}
+$('#zoom').onclick=()=>{large=!large;focusMap()};window.onresize=focusMap;select.onchange=()=>show(+select.value)
+$('#prev').onclick=()=>show(pos-1);$('#next').onclick=()=>show(pos+1);const d=$('dialog');art.onclick=()=>{$('dialog img').src=list[pos].url;d.showModal()};d.onclick=()=>d.close()
+show(1)
+</script></html>
