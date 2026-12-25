@@ -139,7 +139,7 @@ export function zoneSheets(sprites: readonly string[]): string[] {
 
 export const DRAWN_NAMES: readonly string[] = [...new Set([...Object.keys(DRAWN), ...Object.keys(SHEETS)])];
 /** 鎮民的立牌：依名字找正式圖，還沒有圖的先用劇本指定的墨線小人 */
-export const bodyOf = (o: ZoneObject): string => { const own = `npc-${o.sprite === 'boy' ? 'bram' : PEOPLE[o.name] ?? o.sprite}`; return o.kind === 'npc' && SHEETS[own] ? own : o.sprite; };
+export const bodyOf = (o: ZoneObject): string => { const id = PEOPLE[o.name] ?? o.sprite, own = `npc-${id === 'boy' ? 'bram' : id}`; return o.kind === 'npc' && SHEETS[own] ? own : o.sprite; };
 /** 有燈火的房子才點窗、才有炊煙；同一種立牌依 id 換樣子 */
 export const spriteOf = (o: ZoneObject): string =>
   (o.sprite === 'house' ? `house-${(o.id.charCodeAt(o.id.length - 1) % 2) + 1}${o.door ? '-lit' : ''}` : o.sprite);
