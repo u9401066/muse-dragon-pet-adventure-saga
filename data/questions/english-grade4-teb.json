@@ -276,7 +276,7 @@
       "id": "english-g4-teb-016",
       "unitId": "english-4-mixed",
       "type": "choice",
-      "prompt": "Monday（星期一）的下一天是星期幾？",
+      "prompt": "Monday（星期一）的隔天是星期幾？",
       "choices": [
         "Sunday",
         "Tuesday",
@@ -284,7 +284,7 @@
         "Wednesday"
       ],
       "answer": 1,
-      "explanation": "Monday（星期一）的下一天是 Tuesday（星期二）。一週的順序是 Sunday、Monday、Tuesday、Wednesday、Thursday、Friday、Saturday，要照順序記起來。",
+      "explanation": "Monday（星期一）的隔天是 Tuesday（星期二）。一週的順序是 Sunday、Monday、Tuesday、Wednesday、Thursday、Friday、Saturday，要照順序記起來。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",
