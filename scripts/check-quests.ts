@@ -188,7 +188,8 @@ if (import.meta.main) {
     console.log(`✗ ${p.where}：${p.what}${p.quest ? `（${p.quest}）` : ''}`);
     const zone = world.zones.find((z) => p.where === z.name || p.where.startsWith(`${z.name}・`))!.id;
     const move = p.what.includes('兩次') ? null : (p.what.startsWith('走不') ? blocker(world, zone, p) : null) ?? (p.quest && p.object ? { quest: p.quest, object: p.object } : null);
-    const at = move && suggest(world, move.quest, move.object);
+    // 試位置很花時間（每件最多 40 格），前三件有建議就夠用，不讓檢查跑不完
+    const at = move && i < 3 ? suggest(world, move.quest, move.object) : null;
     if (!move || !at) { console.log('    → 請人工調整'); continue; }
     console.log(`    → 把 ${move.quest} 的 ${move.object} 移到 [${at}]`);
     world.quests.find((q) => q.questId === move.quest)!.adds!.find((a) => a.id === move.object)!.at = at;

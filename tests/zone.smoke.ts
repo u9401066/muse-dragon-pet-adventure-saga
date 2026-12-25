@@ -133,3 +133,12 @@ describe('smoke：王國全圖可以走', () => {
     expect(latLon(k, k.center.at)).toEqual({ lat: 42, lon: 0 });
   });
 });
+
+test('每個走得進去的城鎮都有一座路砧，也都買得到補給', () => {
+  const zones = readdirSync('src/content/maps').filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).map((f) => zoneSchema.parse(JSON.parse(readFileSync(`src/content/maps/${f}`, 'utf-8'))));
+  expect(zones.length).toBeGreaterThan(5);
+  for (const z of zones) {
+    const all = [...z.objects, ...(z.rooms ?? []).flatMap((r) => r.objects)];
+    expect([z.name, z.objects.filter((o) => o.forge).length, all.some((o) => o.shop)]).toEqual([z.name, 1, true]);
+  }
+});

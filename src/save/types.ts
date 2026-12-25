@@ -150,6 +150,8 @@ export interface SaveData {
     opened: string[];
     /** 已解開詛咒的物品 */
     lifted: string[];
+    /** 在路砧打過幾次的裝備：1 打磨、2 刻銘 */
+    tempered: Record<string, number>;
     /** 還沒贏過的對手：輸過幾次、下次保留多少真名（0–0.34）。解咒戰的代號是「curse:物品」 */
     losses: Record<string, { times: number; kept: number }>;
     /** 營火邊得到的餘燼：下一場開場帶 2 顆星 */
@@ -235,7 +237,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
       walked: [],
       explored: {}, marks: {},
       opened: [],
-      lifted: [],
+      lifted: [], tempered: {},
       losses: {},
       trials: {},
       ember: false,
