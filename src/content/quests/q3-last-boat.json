@@ -10,7 +10,7 @@
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "布魯諾",
-  "note": "賣魚的布魯諾每天收攤，都要喊一聲「過河囉，最後一班」。港口只有海，哪來的河？",
+  "note": "賣魚的布魯諾每天收攤，都要大喊一聲「過河囉，最後一班」。可是港口只有海，哪來的河？",
   "needs": [
     "done:ch-g3-harbor-bowl"
   ],
@@ -23,7 +23,7 @@
       "object": "lastboat-bruno",
       "at": "a01",
       "until": "b01",
-      "objective": "傍晚了，路邊賣魚的人要收攤，去看看他在喊什麼"
+      "objective": "傍晚了，路邊賣魚的人要收攤。去看看他在喊什麼"
     },
     {
       "object": "lamp-one",
@@ -83,7 +83,7 @@
     {
       "object": "lastboat-bruno",
       "at": "c01",
-      "objective": "第二天傍晚，回到布魯諾的魚攤"
+      "objective": "第二天傍晚，回到布魯諾的魚攤看看"
     }
   ],
   "adds": [
@@ -97,8 +97,8 @@
         13
       ],
       "talk": [
-        "鯖魚、銀魚，還有一條不肯說自己是什麼魚的魚。",
-        "要買魚嗎？這一條便宜一點，牠今天早上瞪過我。"
+        "今天有鯖魚，有銀魚，還有一條我也叫不出名字的魚。",
+        "要買魚嗎？這一條算你便宜一點，因為牠今天早上瞪過我。"
       ]
     },
     {
@@ -111,7 +111,7 @@
         13
       ],
       "talk": [
-        "空籃子疊得整整齊齊。撐著布棚的那根柱子特別光滑，比人還高，中間有兩隻手握過的痕跡。",
+        "空籃子疊得整整齊齊。撐著布棚的是一根比人還高的木頭，摸起來特別光滑，中間有兩個地方像是常常被手握著。",
         "價目板上寫著：「最後一條，留給跑得最慢的人。」"
       ]
     }
@@ -120,23 +120,23 @@
     {
       "object": "lastboat-bruno",
       "talk": [
-        "過——河——囉！最後一班！……今天才數到八，人就到齊了。",
-        "“Mind your step, please.” 我的海語還是只有四句。夠用了。",
-        "那條河叫什麼，我還沒有想起來。船我記得，可以坐十二個人，擠一擠，十四個。"
+        "過——河——囉！最後一班！……今天才數到八，孩子們就到齊了。",
+        "“Mind your step, please.” 我會說的海語還是只有四句。招呼客人上船，這樣就夠用了。",
+        "那條河叫什麼名字，我還沒有想起來。可是船我記得，坐得下十二個人，擠一擠，可以坐十四個。"
       ]
     },
     {
       "object": "lastboat-stall",
       "talk": [
-        "空籃子倒過來放，左邊三個，右邊三個。每個籃子底下都用炭筆畫了一個小人，那是座位。",
-        "撐棚子的換成一根新柱子。舊的那一根靠在旁邊，拿起來很順手。"
+        "空籃子倒過來放，左邊三個，右邊三個。每個籃子底下都用炭筆畫了一個小人，那是孩子們「坐船」的座位。",
+        "撐棚子的換成一根新柱子了。舊的那根是布魯諾的木篙，靠在旁邊，要用的時候一伸手就拿得到。"
       ]
     },
     {
       "object": "martha",
       "talk": [
-        "布魯諾收攤的時候，我會走到門口聽。奇怪，我總覺得那一聲，是在催我妹妹。",
-        "蒂莉每天都趕去坐最後一班船，坐完才回來吃飯。湯我就晚一點盛。"
+        "布魯諾收攤的時候，我都會走到門口聽。也許從前我妹妹趕船，催她的就是這一聲。",
+        "蒂莉每天都趕去坐布魯諾的最後一班船，坐完才回來吃飯。湯我就晚一點盛。"
       ]
     }
   ],
@@ -147,7 +147,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "太陽一碰到海面，布魯諾就收攤了。他把魚籃疊好，圍裙摺好，刀子擦乾淨。然後他把兩隻手圈在嘴邊，朝著上坡的路，喊得整條街都聽得見。",
+      "text": "路邊有個賣魚的人，名叫布魯諾。太陽一碰到海面，他就收攤，把魚籃疊好，圍裙摺好，刀子擦乾淨。然後他把兩隻手圈在嘴邊，朝著上坡的路大喊，整條街都聽得見。",
       "en": "The sun is low. Bruno closes his fish shop. Then he shouts up the road.",
       "next": "a02"
     },
@@ -160,7 +160,7 @@
     },
     "a03": {
       "type": "narration",
-      "text": "沒有人抬頭，大家都聽慣了。布魯諾卻沒有走。他一隻手扶著攤子的柱子，看著那條路，嘴巴輕輕地動，數到二十，才把手放下來。",
+      "text": "街上的人都聽慣了，沒有人回頭看。布魯諾喊完，卻沒有馬上走。他扶著攤子的柱子，一直看著那條上坡路，嘴裡小聲數數。數到二十，他才把手放下來。",
       "en": "No one looks up. Bruno waits. He looks at the road. He counts to twenty.",
       "listen": "waits",
       "next": "a04"
@@ -168,7 +168,7 @@
     "a04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "這裡沒有河。",
+      "text": "他說要過河，可是這裡只有海，沒有河呀！",
       "en": "There is no river here.",
       "listen": "river",
       "next": "a05"
@@ -176,14 +176,14 @@
     "a05": {
       "type": "line",
       "speaker": "girl",
-      "text": "他天天喊！我們都會學。過——河——囉！",
+      "text": "他天天都這樣喊！我們港口的小孩都會學。過——河——囉！",
       "en": "He says it every day! We can do it, too!",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "man",
-      "text": "我也不知道為什麼。不喊這一聲，我的腳就不肯回家。",
+      "text": "我也不知道自己為什麼要喊。可是不喊這一聲，我就覺得事情還沒做完，走不開，回不了家。",
       "en": "I do not know why. My feet will not go home.",
       "listen": "feet",
       "next": "a07"
@@ -191,7 +191,7 @@
     "a07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "你數到二十，是在等誰？",
+      "text": "您喊完以後，還數到二十才走。您是在等什麼人嗎？",
       "en": "You count to twenty. Who are you waiting for?",
       "next": "a08"
     },
@@ -199,25 +199,25 @@
       "type": "line",
       "speaker": "man",
       "expr": "sad",
-      "text": "等……",
+      "text": "對，我是在等……奇怪，我在等誰呢？我想不起來了。",
       "en": "I'm waiting for…",
       "next": "a09"
     },
     "a09": {
       "type": "narration",
-      "text": "他張著嘴，後面的話沒有來。他搖搖頭，提起燈，拿了一小包用葉子包好的東西，慢慢走遠了。剛洗過的地上，留下一排溼溼的鞋印。",
+      "text": "布魯諾搖搖頭，提起燈，又拿了一小包用葉子包好的東西，慢慢走遠了。他沒有往家裡走，而是往碼頭去。剛洗過的地上，留下一排溼溼的鞋印。",
       "en": "He cannot say it. He takes his lamp and walks away. He leaves wet footprints.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "第一根燈柱上刻著「給出門的人」。布魯諾坐在底下，背靠著柱子，葉子裡包的是一條魚，今天最後的一條。「我每天都留一條。」他說，「放到天黑，沒有人來，我才拿回家煮。」",
+      "text": "碼頭的第一根燈柱上刻著「給出門的人」，布魯諾就坐在燈柱底下。葉子裡包的是一條魚，是今天的最後一條。「我每天都留一條魚。」他說，「等到天黑，都沒有人來拿，我才帶回家煮。」",
       "en": "Bruno sits under the lamp. He has one fish. He keeps one every day. No one comes for it.",
       "next": "b02"
     },
     "b02": {
       "type": "narration",
-      "text": "芬恩背著大貨架，從石階上走下來。他看不見自己的腳。布魯諾沒有抬頭，嘴巴卻先動了，說得又快又順：“Mind your step.”",
+      "text": "這時候，芬恩背著大貨架從石階上走下來。貨架太大，他看不見自己的腳。布魯諾連頭都沒有抬，嘴裡就說出一句海語，又快又順：“Mind your step.”",
       "en": "Finn comes down with his big bag. He cannot see his feet. Mind your step, says Bruno.",
       "listen": "step",
       "next": "b03"
@@ -226,27 +226,27 @@
       "type": "line",
       "speaker": "finn",
       "expr": "surprised",
-      "text": "“You speak our language!” 你會說海語？",
+      "text": "“You speak our language!” 你叫我小心腳下？原來你會說我們的海語！",
       "en": "You speak our language!",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "man",
-      "text": "不會啊。“Sit down, please. Hold on tight.”",
+      "text": "不會啊，我從來沒有學過。“Sit down, please. Hold on tight.”",
       "en": "No, I do not. Sit down, please. Hold on tight.",
       "next": "b05"
     },
     "b05": {
       "type": "narration",
-      "text": "布魯諾嚇了一跳，趕快把嘴巴閉緊，瞪大了眼睛。過了一會兒，嘴巴自己打開一條縫，又漏出一句：“Last boat!”",
+      "text": "布魯諾被自己說的話嚇了一跳，趕快把嘴巴閉緊。可是過了一會兒，嘴巴又自己打開，再說出一句：“Last boat!”",
       "en": "Bruno shuts his mouth. Then one more comes out. Last boat!",
       "listen": "mouth",
       "next": "b06"
     },
     "b06": {
       "type": "choice",
-      "prompt": "小心腳下。請坐下。抓緊了。會天天說這三句話的，最可能是什麼人？",
+      "prompt": "布魯諾說的是「小心腳下」、「請坐下」、「抓緊了」。什麼人會天天說這三句話？",
       "options": [
         {
           "text": "在市場賣魚的人",
@@ -265,27 +265,27 @@
     "b07a": {
       "type": "line",
       "speaker": "finn",
-      "text": "賣魚的人說 “Fresh fish!”。剛才那些，是船上的話。",
+      "text": "不對，我天天聽，賣魚的人都說 “Fresh fish!”。他剛才說的，是船上的人才會說的話。",
       "en": "No. A fish seller says, Fresh fish! These are boat words.",
       "next": "b08"
     },
     "b07b": {
       "type": "line",
       "speaker": "finn",
-      "text": "“Yes! A ferry!” 渡船！我坐過，那個人就是這樣喊的。",
+      "text": "“Yes! A ferry!” 對，是渡船！我坐過渡船，船上招呼客人的人就是這樣說的。",
       "en": "Yes! A ferry! A ferryman says that.",
       "next": "b08"
     },
     "b07c": {
       "type": "line",
       "speaker": "finn",
-      "text": "教字的人說 “Read it again.”。剛才那些，是船上的話。",
+      "text": "不對，教字的人會說 “Read it again.”。他剛才說的，是船上的人才會說的話。",
       "en": "No. A teacher says, Read it again. These are boat words.",
       "next": "b08"
     },
     "b08": {
       "type": "narration",
-      "text": "布魯諾攤開兩隻手，看著掌心。那裡有一道橫橫的厚繭。賣魚的人，厚繭都長在手指上。幼龍湊過去，聞了很久，說：「聞起來有河。」",
+      "text": "渡船？布魯諾攤開自己的手看。他的掌心有一道橫橫的厚繭，那是長年握著長棍子才會有的，賣魚的人不會長在那裡。幼龍湊過去聞了好久，說：「你的手，聞起來有河的味道。」",
       "en": "Bruno looks at his hands. They are not a fish seller's hands. The dragon smells a river.",
       "listen": "hands",
       "next": "b09"
@@ -293,7 +293,7 @@
     "b09": {
       "type": "line",
       "speaker": "man",
-      "text": "這是我自己寫的，看了好多年，還是看不懂自己。你替我看看。",
+      "text": "難道我以前不是賣魚的？這本簿子是我每天收攤寫的，我看了好多年，還是想不明白。你替我看看好嗎？",
       "en": "These are my notes. I still do not know why. Please read them for me.",
       "next": "p01"
     },
@@ -370,14 +370,14 @@
     },
     "b10": {
       "type": "narration",
-      "text": "布魯諾聽你念完，很久沒有說話。「天黑以前，還有最後一班。」他慢慢地說，「船要離岸了，我一定再數二十下。因為路上總有人還在跑。有一個綁辮子的，每次都是辮子先到。」",
+      "text": "布魯諾聽你念完，慢慢想起來了。「我以前是在渡船上工作的。」他說，「天黑以前開最後一班，開走以前，我一定多數二十下，因為路上總有人還在跑。有一個綁辮子的女孩，每次都遲到。」",
       "en": "Now Bruno remembers. He worked on a ferry. He always counted to twenty. Someone was always late.",
       "next": "b11"
     },
     "b11": {
       "type": "line",
       "speaker": "dragon",
-      "text": "是哪一條河？",
+      "text": "那你的渡船，是在哪一條河上呀？",
       "en": "What is the name of the river?",
       "next": "b12"
     },
@@ -385,20 +385,20 @@
       "type": "line",
       "speaker": "man",
       "expr": "sad",
-      "text": "名字……沒有了。船沒有了，路也沒有了。只有我，還在這裡數。",
+      "text": "我想不起河的名字了。船沒有了，那條路也沒有了，只有我還在這裡，每天喊一聲，等人來坐船。",
       "en": "I do not know. The name is gone. The boat is gone.",
       "next": "b13"
     },
     "b13": {
       "type": "narration",
-      "text": "他提起燈，走回去了。燈光一格一格，爬上石階。蒂莉不知道什麼時候來的，站在你旁邊，兩隻手抓著自己的辮子。她沒有說話，只是把鞋帶綁得好緊好緊。",
+      "text": "布魯諾提起燈，走上石階回家去了。你一轉頭，才看見蒂莉站在旁邊，她全聽見了。她摸摸自己的辮子，好像想到了什麼，蹲下來把鞋帶綁得好緊好緊。",
       "en": "Bruno goes home. Tilly is here, too. She does not talk. She ties her shoes very tight.",
       "listen": "shoes",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "第二天，魚攤前面沒有客人。蒂莉在街角探出頭，又縮回去，後面還有好幾顆小腦袋。她把手指放在嘴唇上，要你別說出去。太陽一碰到海面，布魯諾就把手圈在嘴邊。",
+      "text": "第二天傍晚，你們回到魚攤。蒂莉躲在街角，後面還有好幾個孩子。她看見你，把手指放在嘴唇上，要你先別說出去。太陽一碰到海面，布魯諾又把手圈在嘴邊。",
       "en": "The next day, some children hide by the road. Tilly looks at you. Do not tell him!",
       "next": "c02"
     },
@@ -423,7 +423,7 @@
     },
     "c03": {
       "type": "narration",
-      "text": "船過了河。孩子們一個一個下船，每個人都跟布魯諾說 “Thank you!”。最後一條魚，他包好了，放進最小的那個孩子懷裡，和那隻鞋子放在一起。",
+      "text": "大家玩得好開心，一個一個「下船」，每個人都跟布魯諾說 “Thank you!”。平常沒有人來拿的最後一條魚，今天他包好了，送給跑在最後面、最小的那個孩子。",
       "en": "They cross the river. Thank you, say the children. Bruno gives the last fish to the smallest child.",
       "next": "c04"
     },
@@ -431,7 +431,7 @@
       "type": "line",
       "speaker": "girl",
       "expr": "excited",
-      "text": "我們明天還要坐！",
+      "text": "好好玩！我們明天還要來坐船！",
       "en": "We want to come again tomorrow!",
       "listen": "tomorrow",
       "next": "c05"
@@ -440,13 +440,13 @@
       "type": "line",
       "speaker": "man",
       "expr": "smile",
-      "text": "那要早一點。……不早也沒關係。",
+      "text": "好啊，那明天要早一點來。……晚一點也沒關係，我會等你們。",
       "en": "Come early. Or come late. I will wait.",
       "next": "c06"
     },
     "c06": {
       "type": "narration",
-      "text": "布魯諾提起燈，往家的方向走。這一次，他沒有繞到燈柱那邊去。走了幾步，他回過頭看那條路，笑了一下，用袖子擦了擦眼睛，再往前走。",
+      "text": "布魯諾提起燈，直接往家的方向走，今天他不用再去燈柱底下等人了。走了幾步，他回過頭看看那條上坡路，笑了一下，用袖子擦擦眼睛，再往前走。",
       "en": "Bruno takes his lamp. He looks back at the road one more time. Then he goes home.",
       "listen": "home",
       "next": "end"

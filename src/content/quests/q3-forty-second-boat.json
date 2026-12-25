@@ -8,7 +8,7 @@
   "thread": "daily",
   "zone": "three-lamps-harbor",
   "giver": "歐文",
-  "note": "歐文說，他不再造船了。蒂莉頂著洗澡盆走進船匠棚，問他：這麼大的，算不算船？",
+  "note": "歐文說他不再造船了。蒂莉卻頂著一只洗澡盆走進船匠棚，問他：這麼大的，算不算船？",
   "needs": [
     "done:q3-unsold-boat"
   ],
@@ -28,12 +28,12 @@
       "object": "shed-bench",
       "at": "b01",
       "until": "c01",
-      "objective": "歐文要動手了。到船匠棚的工作檯旁邊，幫他遞東西"
+      "objective": "歐文要動手做了。到船匠棚的工作檯旁邊，幫他遞東西"
     },
     {
       "object": "owen",
       "at": "c01",
-      "objective": "倒進去的水放了一整晚。早上再到船匠棚找歐文，看看有沒有漏"
+      "objective": "大湯碗裝滿水，放了一整晚。早上再到船匠棚找歐文，看看有沒有漏"
     }
   ],
   "adds": [
@@ -49,8 +49,8 @@
       "when": "after",
       "room": "shed-hall",
       "talk": [
-        "剛好坐得下一個蒂莉，前面還空著兩個拳頭。碗邊寫著：「不下海。要坐，先跟歐文說。」",
-        "碗頭裡面有一根歪歪的釘子。摸一下，就知道是誰釘的。"
+        "蒂莉坐進去剛剛好，前面還空著兩個拳頭，等她長大。碗邊寫著：「不下海。要坐，先跟歐文說。」",
+        "碗頭裡面有一根釘子，歪歪的，那是歐文釘的。"
       ]
     }
   ],
@@ -58,22 +58,22 @@
     {
       "object": "owen",
       "talk": [
-        "大湯碗還好用嗎？碗，我是說碗。",
-        "第四十三條？……你們有沒有看見我的枕頭？"
+        "那條船……不是，那只大湯碗還好用嗎？我說的是碗。",
+        "你問我做不做第四十三條？……我要去睡午覺了，你們有沒有看見我的枕頭？"
       ]
     },
     {
       "object": "shed-count",
       "talk": [
-        "牆上有四十二道。最後一道特別短，只有小指頭那麼長。",
-        "第四十二道旁邊刻著一只碗。碗的底下，偷偷刻了兩條波浪。"
+        "牆上有四十二道刻痕，一道是一條船。最後一道特別短，只有小指頭那麼長。",
+        "第四十二道旁邊刻著一只碗。碗的底下，還偷偷刻了兩條波浪。"
       ]
     }
   ],
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "一只洗澡盆自己走進了船匠棚。盆子底下露出兩條腿，穿著條紋襪。它撞到門，說了一聲「對不起」，才把自己放到地上。底下是蒂莉。",
+      "text": "一只洗澡盆自己走進了船匠棚！盆子底下露出兩條腿，穿著條紋襪。它撞到門，說了一聲「對不起」，才停下來。原來是蒂莉，她把盆子頂在頭上。",
       "en": "A big tub walks in. It has two legs. It is Tilly!",
       "listen": "legs",
       "next": "a02"
@@ -81,28 +81,28 @@
     "a02": {
       "type": "line",
       "speaker": "girl",
-      "text": "歐文爺爺，這麼大的，算不算船？",
+      "text": "歐文爺爺，我問你喔，像這個盆子這麼大的，算不算船？",
       "en": "Is it a boat? It is this big.",
       "next": "a03"
     },
     "a03": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "不造了。四十一條，夠了。",
+      "text": "不算，也別叫我做。我不造船了，我已經做了四十一條，夠了。",
       "en": "No more boats. I made forty-one.",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "girl",
-      "text": "我又沒有問你造不造。我問你，算不算。",
+      "text": "我又沒有叫你造船，我只是問你，這麼大的算不算船。",
       "en": "I did not ask that. Is it a boat?",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "蒂莉，你想坐船去哪裡？",
+      "text": "蒂莉，妳是不是想坐船？妳想去哪裡呢？",
       "en": "Where do you want to go?",
       "listen": "where",
       "next": "a06"
@@ -110,13 +110,13 @@
     "a06": {
       "type": "line",
       "speaker": "girl",
-      "text": "哪裡也不去。哥哥春天要出海了。我想先坐坐看，他會看到什麼。",
+      "text": "我哪裡也不去。哥哥安諾春天就要出海了，我想先坐坐看，看他在船上會是什麼感覺。",
       "en": "Nowhere. I want to see what Arno will see.",
       "next": "a07"
     },
     "a07": {
       "type": "narration",
-      "text": "歐文沒有回答。他繞著牆邊的木料走了一圈，用眼睛看。又走一圈，用手摸。第三圈走完，他耳朵後面多了一枝炭筆。",
+      "text": "歐文聽了，沒有說好，也沒有說不好。他繞著牆邊的木料走了一圈又一圈，看看這塊，摸摸那塊。走完第三圈，他把一枝炭筆夾到耳朵後面，那是他要動工的樣子。",
       "en": "Owen walks around the wood. One time, two times, three times.",
       "listen": "wood",
       "next": "a08"
@@ -124,42 +124,42 @@
     "a08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "木頭又不會跑，他追了三圈。",
+      "text": "木頭又不會跑，他為什麼要繞三圈？",
       "en": "The wood does not run. Why does he walk around it?",
       "next": "a09"
     },
     "a09": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "那不是船。那是大湯碗。",
+      "text": "先說清楚，我做的不是船，是一只大湯碗。",
       "en": "That is not a boat. It is a big soup bowl.",
       "listen": "bowl",
       "next": "a10"
     },
     "a10": {
       "type": "narration",
-      "text": "他說完，就開始挑料、刨料。每刨一塊，他就叫大家退到門邊，等刨刀掛回牆上才准過來。木屑飛得到處都是，這一次，沒有人被叫去掃地。",
+      "text": "說完，他就開始挑木頭、刨木板。刨刀很利，他每刨一塊，都叫大家退到門邊，等刨刀掛回牆上才可以過來。木屑飛得到處都是，他一點也不在意，看起來很高興。",
       "en": "He picks good wood. Everyone stands by the door.",
       "listen": "door",
       "next": "a11"
     },
     "a11": {
       "type": "narration",
-      "text": "晚上，工作檯上多了一張紙，墨水還沒乾。歐文說，人老了記性差，得一步一步寫清楚。紙上有兩個字被劃掉，改成了別的字。",
+      "text": "到了晚上，工作檯上多了一張紙，墨水還沒乾。歐文說，人老了記性差，做法要一步一步寫清楚。紙上有兩個字被劃掉，改成了別的字。",
       "en": "Owen writes it all down. Step one, step two, step three.",
       "listen": "step",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "第二天一早，歐文把那張紙釘在工作檯上，捲起袖子。刨好的木板靠著牆排成一排。他才摸了兩片，兩隻手就沾滿了木粉。",
+      "text": "第二天一早，歐文把那張紙釘在工作檯上，捲起袖子準備動工。刨好的木板靠著牆排成一排，他才摸了兩片，手上就沾滿了木粉。",
       "en": "It is morning. Owen is ready. He has wood on his hands.",
       "next": "b01a"
     },
     "b01a": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "我的手沒空。誰識字，念給我聽。",
+      "text": "我的手都是木粉，不能碰那張紙。你識字，替我念出來好不好？",
       "en": "My hands are full. Read it to me, please.",
       "listen": "read",
       "next": "p01"
@@ -214,21 +214,21 @@
     "b02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "湯都在碗裡面，怎麼會從外面打過來？",
+      "text": "好奇怪喔，湯不是都在碗裡面嗎？怎麼會從外面打過來？",
       "en": "Soup is in the bowl. How can it hit the bowl?",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "……有人喝得很用力。東西拿來！",
+      "text": "那是……那是因為有人喝湯喝得很用力！別問了，快把東西拿來！",
       "en": "Some people eat very hard! Now help me.",
       "listen": "help",
       "next": "b04"
     },
     "b04": {
       "type": "narration",
-      "text": "歐文伸出一隻手，眼睛盯著木板。蒂莉一急，把麻繩、木板、水桶全抱了過來，一樣一樣往他手上塞。他要的是木板，拿到的是一桶水。",
+      "text": "歐文眼睛盯著木頭，伸出一隻手要木板。蒂莉太急了，把麻繩、木板和水桶全抱了過來，看到什麼就往他手上塞。他拿到的不是木板，是一桶水。",
       "en": "Owen needs wood. Tilly gives him water!",
       "next": "o01"
     },
@@ -249,7 +249,7 @@
     },
     "b05": {
       "type": "narration",
-      "text": "鋸子，錘子，刨刀，輪流響到天黑。塗松脂的時候，歐文一個人站在門外的爐子邊，誰也不准靠近。等它涼了、硬了，大家才一桶一桶把水倒進去。",
+      "text": "大家忙了一整天，鋸子、錘子、刨刀輪流響。塗松脂要用火，歐文自己一個人在門外的爐子邊做，誰也不准靠近。等松脂涼了、硬了，大家才一桶一桶，把大湯碗裝滿水。",
       "en": "They work all day. Then they put water in the bowl.",
       "listen": "water",
       "next": "b06"
@@ -257,20 +257,20 @@
     "b06": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "回家睡覺，門我來鎖。漏不漏，水自己會說。",
+      "text": "好了，都回家睡覺，門我來鎖。明天早上看看地板有沒有溼，就知道會不會漏水了。",
       "en": "Go home. I will lock the door. The water will tell us.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "天才剛亮，歐文打開鎖，推開門，蒂莉就趴到地板上，臉貼著木頭，從這一頭看到那一頭。她的鼻子沾滿了木屑，沒有沾到一滴水。「乾的！」她喊。",
+      "text": "天才剛亮，歐文打開門鎖，蒂莉就衝進去，趴在地板上看，從這一頭看到那一頭。她的鼻子沾滿了木屑，可是沒有沾到一滴水。「乾的！沒有漏！」她大喊。",
       "en": "It is morning. The floor is dry!",
       "listen": "dry",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
-      "text": "水舀乾了，她爬進去，把腳伸直。前面還空著兩個拳頭。歐文坐在旁邊，用掃帚掃地板，沙，沙，沙，一下近，一下遠。「眼睛閉起來。」他說。",
+      "text": "大家把水舀乾，蒂莉爬進去坐好，把腳伸直，前面還空著兩個拳頭。歐文叫她閉上眼睛，自己拿起掃帚，在旁邊掃起地來，沙，沙，沙，一下近，一下遠。",
       "en": "Tilly sits in it. Close your eyes, says Owen.",
       "next": "c03"
     },
@@ -278,7 +278,7 @@
       "type": "line",
       "speaker": "girl",
       "expr": "excited",
-      "text": "有水的聲音！哥哥就是聽這個？",
+      "text": "有海浪的聲音！哥哥在船上，聽到的就是這個嗎？",
       "en": "I hear the sea! Will Arno hear this?",
       "listen": "hear",
       "next": "c04"
@@ -286,13 +286,13 @@
     "c04": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "差不多。還要再冷一點，魚腥一點。",
+      "text": "差不多就是這樣。不過海上還要冷一點，魚腥味也重一點。",
       "en": "Yes. But it is cold, and it smells of fish.",
       "next": "c05"
     },
     "c05": {
       "type": "narration",
-      "text": "蒂莉在大湯碗裡坐了好一陣子。她伸手到處摸，摸到前面最裡頭，手指頭停住了。那裡有一個小小的洞，是空的。",
+      "text": "蒂莉在大湯碗裡坐了好久，伸手到處摸。摸到前面最裡頭，她的手停住了。那裡有一個小小的洞，還沒有釘釘子。",
       "en": "Her finger finds a small hole. There is no nail in it.",
       "listen": "hole",
       "next": "c06"
@@ -300,28 +300,28 @@
     "c06": {
       "type": "line",
       "speaker": "girl",
-      "text": "媽媽說過，只有船，才會留這個洞。",
+      "text": "哥哥的船也有這個洞！媽媽說過，只有船才會留這個洞，碗才不會。",
       "en": "Mom told me. Only a boat has this hole.",
       "next": "c07"
     },
     "c07": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "……",
+      "text": "……被妳看出來了。",
       "en": "He says nothing.",
       "next": "c08"
     },
     "c08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "最後一根釘子，要給留在岸上的人釘。",
+      "text": "我知道！這個洞要釘最後一根釘子，要給留在岸上等船回來的人釘。",
       "en": "The last nail is for someone who stays.",
       "listen": "last",
       "next": "c09"
     },
     "c09": {
       "type": "choice",
-      "prompt": "這一根，該由誰來釘？",
+      "prompt": "大湯碗的最後一根釘子，該由誰來釘？",
       "options": [
         {
           "text": "蒂莉自己",
@@ -340,21 +340,21 @@
     "c10a": {
       "type": "line",
       "speaker": "girl",
-      "text": "不行，我是坐船的人。要留在岸上等我的人才可以。",
+      "text": "不行，我是坐船的人。要留在岸上等我的人來釘才對。……我知道了，是歐文爺爺！",
       "en": "Not me. I am the one in the boat.",
       "next": "t01"
     },
     "c10b": {
       "type": "line",
       "speaker": "girl",
-      "text": "媽媽會先問我三十個問題。可是昨天是誰教我的？是誰掃地給我聽？",
+      "text": "媽媽一定會先問我三十個問題。而且，做船給我、掃地給我聽海浪的，是歐文爺爺呀！應該讓他釘。",
       "en": "Mom? But who made the sea for me? Owen did!",
       "next": "t01"
     },
     "c10c": {
       "type": "line",
       "speaker": "girl",
-      "text": "對！你掃地給我聽。你就在岸上。",
+      "text": "對，要讓歐文爺爺釘！他做船給我，還掃地給我聽海浪。他就是留在岸上等我的人。",
       "en": "Yes! You stay here. You made the sea for me.",
       "next": "t01"
     },
@@ -366,7 +366,7 @@
     },
     "c11": {
       "type": "narration",
-      "text": "幼龍把頭伸進去看。前面二十九根，每一根都直得很。最後一根，歪了。「木屑跑進我的眼睛。」歐文說。今天早上，他一塊木頭也還沒有鋸。",
+      "text": "幼龍把頭伸進去看。前面二十九根釘子，每一根都很直，只有最後一根，歪了。歐文一直揉眼睛。「是木屑跑進我的眼睛。」他說。可是今天早上，他一塊木頭也還沒有鋸。",
       "en": "The last nail is not straight. Something is in my eye, says Owen.",
       "listen": "eye",
       "next": "c12"
@@ -374,27 +374,27 @@
     "c12": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "先說好，大湯碗不下海。只放在棚子裡。",
+      "text": "不過要先說好，大湯碗不可以下海，只能放在棚子裡坐。",
       "en": "This bowl stays here. Not in the sea.",
       "next": "c13"
     },
     "c13": {
       "type": "line",
       "speaker": "girl",
-      "text": "等我長大呢？穿好軟木背心，大人划呢？",
+      "text": "那等我長大呢？我會穿好軟木背心，再請大人來划，這樣可以嗎？",
       "en": "And when I am big? With a vest, and a grown-up?",
       "next": "c14"
     },
     "c14": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "到時候再量一次腳。",
+      "text": "……那就等妳長大。到時候再來量一次腳，看妳坐不坐得下。",
       "en": "Then we will look at your feet again.",
       "next": "c15"
     },
     "c15": {
       "type": "narration",
-      "text": "他拿起小刀，走到刻痕那面牆前面。四十一道，整整齊齊。他在最後面補了一道，短短的，只有小指頭那麼長，又很快用身體擋住。",
+      "text": "歐文拿起小刀，走到牆邊。他每做好一條船，就在這面牆上刻一道，已經有四十一道了。他在最後面又刻了一道，短短的，只有小指頭那麼長，刻完趕快用身體擋住。",
       "en": "Owen cuts one more line on the wall. It is very short.",
       "listen": "line",
       "next": "c16"
@@ -403,20 +403,20 @@
       "type": "line",
       "speaker": "girl",
       "expr": "excited",
-      "text": "那是第四十二條！",
+      "text": "我看到了！那是第四十二道！刻一道就是一條船，所以它是第四十二條船！",
       "en": "That is number forty-two!",
       "next": "c17"
     },
     "c17": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "那是刀子滑了一下。",
+      "text": "沒有沒有，那是我的刀子滑了一下。",
       "en": "No, no. My knife slipped.",
       "next": "c18"
     },
     "c18": {
       "type": "narration",
-      "text": "瑪莎提著湯鍋來送早飯。蒂莉又爬進去坐好了。瑪莎看看她，看看牆，看看歐文通紅的耳朵。歐文咳了一聲：「這是碗。」瑪莎低頭看手上的鍋子。",
+      "text": "瑪莎提著一鍋湯來送早飯，看見蒂莉坐在裡面，又看見歐文紅通通的耳朵，就猜到了。歐文咳了一聲：「這不是船，這是湯碗。」瑪莎低頭看看手上的鍋子。",
       "en": "Martha comes with soup. It is a bowl, says Owen.",
       "next": "c19"
     },
@@ -424,7 +424,7 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "smile",
-      "text": "這麼大的碗，我一鍋可裝不滿。",
+      "text": "是是是，是湯碗。可是這麼大的碗，我一鍋湯可裝不滿。",
       "en": "That is a very big bowl. I need more soup.",
       "next": "end"
     },
