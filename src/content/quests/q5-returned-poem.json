@@ -1,6 +1,7 @@
 {
   "questId": "q5-returned-poem",
   "title": "被退回的詩",
+  "curriculum": ["國 Bb-III-1", "社 Aa-III-3"],
   "grade": 5,
   "thread": "daily",
   "status": "published",
@@ -34,7 +35,7 @@
     {
       "id": "tome-shut",
       "kind": "clue",
-      "sprite": "page",
+      "sprite": "ledger",
       "name": "鎖起來的詩冊",
       "at": [
         2,

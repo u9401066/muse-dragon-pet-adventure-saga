@@ -1,6 +1,7 @@
 {
   "questId": "q5-miras-lamp",
   "title": "米菈的燈",
+  "curriculum": ["綜 Ac-III-1", "自 INd-III-8"],
   "grade": 5,
   "thread": "daily",
   "status": "published",

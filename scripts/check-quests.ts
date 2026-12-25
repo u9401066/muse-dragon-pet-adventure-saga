@@ -1,0 +1,203 @@
+#!/usr/bin/env bun
+/**
+ * 任務總檢查：bun run quests。不開畫面，幾秒內把所有任務「一起」跑過。
+ * 每個地點都模擬主線走到每一幕，加上支線全部出現、全部完成、只差一條的組合，檢查：
+ *   觸發：前置任務存在、不繞圈、旗標有人設、每一段都走得到結尾
+ *   課綱：每份任務都標了條目，而且和大綱一致
+ *   擺放：門口沒被擋、任務目標走得到、東西沒疊在一起、同一個人沒有同時出現兩次
+ * 擺放有問題時會建議最近的空位；加 --fix 直接改進任務檔。
+ */
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { questSchema, storyChapterSchema, zoneSchema, type Quest, type StoryNode, type Zone, type ZoneObject } from '../src/content/schema.ts';
+import { gatesOf, nearest, present, reachable, roomZone, standTiles, tileAt, TILE } from '../src/engine/map.ts';
+import { codeOf, entries, idOf, outlines, scripts as written } from './quest-progress.ts';
+import { dress, stateOf } from '../src/engine/quest.ts';
+import { defaultSave } from '../src/save/types.ts';
+
+export interface Problem { where: string; what: string; quest?: string; object?: string }
+interface World { zones: Zone[]; stories: { id: string; nodes: Record<string, StoryNode>; start: string }[]; quests: Quest[] }
+
+const root = new URL('../src/content/', import.meta.url).pathname;
+const files = (dir: string) => readdirSync(root + dir).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).map((f) => `${root}${dir}/${f}`);
+const read = (f: string): unknown => JSON.parse(readFileSync(f, 'utf-8'));
+export const loadWorld = (): World => ({
+  zones: files('maps').map((f) => zoneSchema.parse(read(f))),
+  stories: files('story').map((f) => storyChapterSchema.parse(read(f))).map((s) => ({ id: s.chapterId, nodes: s.nodes, start: s.startNode })),
+  quests: files('quests').map((f) => questSchema.parse(read(f))),
+});
+
+const nextOf = (n: StoryNode): string[] => [...('next' in n ? [n.next] : []), ...(n.type === 'choice' ? n.options.map((o) => o.next) : []), ...(n.type === 'branch' ? [n.then, n.else] : [])];
+const endingsOf = (nodes: Record<string, StoryNode>) => Object.values(nodes).flatMap((n) => (n.type === 'ending' ? [n.endingId] : []));
+
+/** 觸發：不看地圖，只看前置條件與節點 */
+export function checkFlow({ zones, stories, quests }: World): Problem[] {
+  const out: Problem[] = [], scripts = new Map([...stories.map((s) => [s.id, s.nodes] as const), ...quests.map((q) => [q.questId, q.nodes] as const)]);
+  const flags = new Set([...scripts.values()].flatMap((nodes) => Object.values(nodes)).flatMap((n) => (n.type === 'choice' ? n.options.flatMap((o) => o.effects ?? []) : [])).flatMap((e) => (e.kind === 'flag' ? [e.flag] : [])));
+  const known = (flag: string): boolean => {
+    if (!flag.startsWith('done:')) return flags.has(flag);
+    const [, id, ending] = flag.split(':'), nodes = scripts.get(id!);
+    return !!nodes && (!ending || endingsOf(nodes).includes(ending));
+  };
+  for (const [id, nodes] of scripts) for (const [k, n] of Object.entries(nodes)) if (n.type === 'branch' && !known(n.if.flag)) out.push({ where: id, what: `節點 ${k} 查的條件 ${n.if.flag} 永遠不會成立` });
+  for (const q of quests) for (const f of q.needs ?? []) if (!known(f)) out.push({ where: q.questId, quest: q.questId, what: `前置條件 ${f} 永遠不會成立` });
+  // 一輪一輪往後推，推不到的就是繞圈
+  const done = new Set(stories.map((s) => s.id));
+  for (let grew = true; grew;) { grew = false; for (const q of quests) if (!done.has(q.questId) && (q.needs ?? []).every((f) => !f.startsWith('done:') || done.has(f.split(':')[1]!))) { done.add(q.questId); grew = true; } }
+  for (const q of quests) if (!done.has(q.questId)) out.push({ where: q.questId, quest: q.questId, what: '前置任務互相等待，永遠不會出現' });
+  // 每一段：不論怎麼選，都還走得到這一段的結尾
+  const legs = [...quests.map((q) => ({ id: q.questId, nodes: q.nodes, beats: q.beats })), ...zones.map((z) => ({ id: z.story, nodes: scripts.get(z.story) ?? {}, beats: z.beats }))];
+  for (const { id, nodes, beats } of legs) for (const [i, b] of beats.entries()) {
+    const seen = new Set<string>(), todo = [b.at], back = new Map<string, string[]>(), stops: string[] = [];
+    while (todo.length) {
+      const k = todo.pop()!;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      const n = nodes[k];
+      if (!n) { out.push({ where: id, what: `第 ${i + 1} 段找不到節點 ${k}` }); continue; }
+      if (k === b.until || n.type === 'ending') { stops.push(k); continue; }
+      for (const to of nextOf(n)) { back.set(to, [...(back.get(to) ?? []), k]); todo.push(to); }
+    }
+    const safe = new Set<string>();
+    while (stops.length) { const k = stops.pop()!; if (safe.has(k)) continue; safe.add(k); stops.push(...(back.get(k) ?? [])); }
+    const stuck = [...seen].filter((k) => !safe.has(k));
+    if (stuck.length) out.push({ where: id, what: `第 ${i + 1} 段從節點 ${stuck.slice(0, 3).join('、')} 走不到結尾` });
+  }
+  return out;
+}
+
+/** 課綱：每份任務都要有條目，條目要存在，而且和大綱寫的一樣 */
+export function checkCurriculum(): Problem[] {
+  const known = new Set(entries.map((e) => e.code)), plan = new Map<string, ReturnType<typeof outlines>[number]>([3, 5].flatMap((g) => outlines(g).map((o) => [`${g}${o.title}`, o] as const)));
+  return written.filter((s) => idOf(s) !== 'ch-g0-last-line').flatMap((s): Problem[] => {
+    const where = idOf(s), mine = s.curriculum ?? [], o = plan.get(`${/\d/.exec(where)![0]}${s.title}`), miss = o?.codes.filter((c) => !mine.includes(c)) ?? [];
+    return [
+      ...(mine.length ? [] : [{ where, what: '沒有寫課綱條目' }]),
+      ...mine.filter((c) => !known.has(codeOf(c))).map((c) => ({ where, what: `課綱條目 ${c} 不在 data/curriculum-map.json` })),
+      ...(o ? miss.map((c) => ({ where, what: `大綱排了 ${c}，任務沒有寫` })) : [{ where, what: `docs/quests-g*.md 沒有〈${s.title}〉的大綱` }]),
+    ];
+  });
+}
+
+const cells = (o: ZoneObject): string[] => Array.from({ length: (o.size?.[0] ?? 1) * (o.size?.[1] ?? 1) }, (_, i) => `${o.at[0] + (i % (o.size?.[0] ?? 1))},${o.at[1] + Math.floor(i / (o.size?.[0] ?? 1))}`);
+const solid = (o: ZoneObject) => (o.kind === 'clue' || o.kind === 'npc' || o.kind === 'chest') && !o.buried;
+
+/** 這個地點在一種進度下的樣子；done 是已完成的任務 */
+function sceneOf(zone: Zone, quests: readonly Quest[], done: ReadonlySet<string>): { zone: Zone; active: Quest[] } {
+  const p = defaultSave().progress;
+  for (const id of done) p.story[id] = { beat: 9, at: null, ending: 'x' };
+  // 指定結局與旗標的前置條件，一律當成有走過那一邊，才不會漏看
+  for (const q of quests) for (const f of q.needs ?? []) { const [, id, ending] = f.split(':'); if (!f.startsWith('done:')) p.flags.push(f); else if (ending && done.has(id!)) p.story[id!]!.ending = ending; }
+  const here = quests.filter((q) => q.zone === zone.id);
+  return { zone: dress(present(zone, done.has(zone.story)), here, p), active: here.filter((q) => ['open', 'taken'].includes(stateOf(q, p))) };
+}
+
+function checkScene(zone: Zone, active: readonly Quest[], owner: (id: string) => string | undefined): Problem[] {
+  const out: Problem[] = [], tag = (o: ZoneObject) => { const quest = owner(o.id); return { object: o.id, ...(quest ? { quest } : {}) }; };
+  const targets = new Set([...active.flatMap((q) => q.beats.map((b) => b.object)), ...zone.beats.map((b) => b.object)]);
+  const area = (map: Zone, name: string, room: string | null) => {
+    const way = reachable(map), taken = new Map<string, ZoneObject>();
+    for (const o of map.objects) {
+      if (solid(o)) for (const c of cells(o)) { const other = taken.get(c); if (other) out.push({ where: name, what: `「${o.name}」和「${other.name}」疊在 [${c}]`, ...tag(owner(o.id) ? o : other) }); taken.set(c, o); }
+      if (o.buried ? !way.has(o.at.join(',')) : !standTiles(o).some((c) => way.has(c.join(',')))) out.push({ where: name, what: `走不到「${o.name}」旁邊${targets.has(o.id) ? '（任務目標）' : ''}`, ...tag(o) });
+    }
+    // 任務目標旁邊至少有一格，站上去按鈕給的就是它
+    const gates = gatesOf(zone, room);
+    for (const o of map.objects) if (targets.has(o.id) && !o.buried && !(o.kind === 'npc' && o.path)) {
+      const spots = standTiles(o).filter((c) => way.has(c.join(',')));
+      if (spots.length && !spots.some(([c, r]) => nearest(map.objects, gates, (c + 0.5) * TILE, (r + 0.5) * TILE, new Set([o.id])) === o)) out.push({ where: name, what: `站在「${o.name}」旁邊，按鈕卻不是它（任務目標）`, ...tag(o) });
+    }
+    if (!room) for (const q of active) for (const b of q.beats) if (b.trail) for (const c of b.trail.way) if (!way.has(c.join(','))) out.push({ where: name, what: `〈${q.title}〉的線索經過 [${c}]，那裡被擋住了`, quest: q.questId });
+    const people = map.objects.filter((o) => o.kind === 'npc');
+    for (const [i, o] of people.entries()) if (people.findIndex((e) => e.name === o.name) !== i) out.push({ where: name, what: `「${o.name}」同時出現兩次`, ...tag(o) });
+    return { way, taken };
+  };
+  const { way, taken } = area(zone, zone.name, null);
+  for (const o of zone.objects) if (o.door) {
+    const step = `${o.door.at[0]},${o.door.at[1] + 1}`, block = taken.get(step);
+    if (block) out.push({ where: zone.name, what: `「${block.name}」擋住「${o.door.label ?? o.name}」的門口`, ...tag(block) });
+    else if (!way.has(step)) out.push({ where: zone.name, what: `走不到「${o.door.label ?? o.name}」的門口`, object: o.id });
+  }
+  for (const r of zone.rooms ?? []) {
+    const { way: inside } = area(roomZone(zone, r.id), `${zone.name}・${r.name}`, r.id);
+    if (!inside.has(r.door.join(','))) out.push({ where: `${zone.name}・${r.name}`, what: '走不出房門' });
+  }
+  return out;
+}
+
+/** 主線每一幕 × 支線的各種組合 */
+function* timelines(zone: Zone, quests: readonly Quest[]): Generator<Set<string>> {
+  const here = quests.filter((q) => q.zone === zone.id), acts = [zone.story, ...here.filter((q) => q.thread === 'main').sort((a, b) => a.act! - b.act!).map((q) => q.questId)];
+  const sides = here.filter((q) => q.thread !== 'main').map((q) => q.questId), others = [...new Set(quests.flatMap((q) => (q.needs ?? []).filter((f) => f.startsWith('done:')).map((f) => f.split(':')[1]!)))].filter((id) => !acts.includes(id) && !sides.includes(id));
+  for (let k = 0; k <= acts.length; k++) {
+    const base = [...acts.slice(0, k), ...others];
+    if (k === 0) { yield new Set(others); continue; }
+    yield new Set(base);
+    yield new Set([...base, ...sides]);
+    for (const s of sides) { yield new Set([...base, s]); yield new Set([...base, ...sides.filter((x) => x !== s)]); }
+  }
+}
+
+export function checkPlaces({ zones, quests }: World, only?: string): { problems: Problem[]; scenes: number } {
+  const found = new Map<string, Problem>(), owners = new Map(quests.flatMap((q) => (q.adds ?? []).map((a) => [a.id, q.questId] as const)));
+  let scenes = 0;
+  for (const zone of zones) if (!only || zone.id === only) for (const done of timelines(zone, quests)) {
+    const s = sceneOf(zone, quests, done); scenes++;
+    for (const p of checkScene(s.zone, s.active, (id) => owners.get(id))) found.set(`${p.where} ${p.what}`, p);
+  }
+  return { problems: [...found.values()], scenes };
+}
+
+/** 從原來的位置往外找，第一個讓這件東西再也沒有問題、也不惹出新問題的位置 */
+/** 走不到的時候，是誰擋在路上：拿走它問題就消失的那件任務物件 */
+function blocker(world: World, zone: string, p: Problem): { quest: string; object: string } | null {
+  const key = (e: Problem) => `${e.where} ${e.what}`;
+  for (const q of world.quests.filter((e) => e.zone === zone)) for (const a of q.adds ?? []) {
+    if (a.room || !solid(a) || a.id === p.object) continue;
+    const all = q.adds!;
+    q.adds = all.filter((e) => e !== a);
+    const gone = !checkPlaces(world, zone).problems.some((e) => key(e) === key(p));
+    q.adds = all;
+    if (gone) return { quest: q.questId, object: a.id };
+  }
+  return null;
+}
+
+export function suggest(world: World, quest: string, object: string): [number, number] | null {
+  const q = world.quests.find((e) => e.questId === quest)!, add = q.adds!.find((a) => a.id === object)!, home = add.at, zone = world.zones.find((z) => z.id === q.zone)!;
+  const rows = add.room ? zone.rooms!.find((r) => r.id === add.room)!.rows : zone.rows, was = new Set(checkPlaces(world, zone.id).problems.map((p) => `${p.where} ${p.what}`));
+  const spots = rows.flatMap((row, r) => [...row].map((_, c): [number, number] => [c, r])).filter(([c, r]) => tileAt({ ...zone, rows }, c, r) === tileAt({ ...zone, rows }, ...home)).sort((a, b) => Math.hypot(a[0] - home[0], a[1] - home[1]) - Math.hypot(b[0] - home[0], b[1] - home[1]));
+  for (const at of spots.slice(1, 40)) {
+    add.at = at;
+    const now = checkPlaces(world, zone.id).problems;
+    if (now.length < was.size && now.every((p) => was.has(`${p.where} ${p.what}`)) && !now.some((p) => p.object === object)) { add.at = home; return at; }
+  }
+  add.at = home;
+  return null;
+}
+
+if (import.meta.main) {
+  const world = loadWorld(), t0 = performance.now(), flow = [...checkFlow(world), ...checkCurriculum()], { problems, scenes } = checkPlaces(world);
+  console.log(`${world.stories.length + world.quests.length} 份劇本、${scenes} 種場面，${Math.round(performance.now() - t0)} 毫秒`);
+  for (const p of flow) console.log(`✗ ${p.where}：${p.what}`);
+  const shown = new Set<string>();
+  // 每解決一件就重算：搬走一個擋路的，常常一次解決好幾件
+  for (let left = problems, i = 0; left.length && i < 40; i++) {
+    const p = left.find((e) => !shown.has(`${e.where} ${e.what}`));
+    if (!p) break;
+    shown.add(`${p.where} ${p.what}`);
+    console.log(`✗ ${p.where}：${p.what}${p.quest ? `（${p.quest}）` : ''}`);
+    const zone = world.zones.find((z) => p.where === z.name || p.where.startsWith(`${z.name}・`))!.id;
+    const move = p.what.includes('兩次') ? null : (p.what.startsWith('走不') ? blocker(world, zone, p) : null) ?? (p.quest && p.object ? { quest: p.quest, object: p.object } : null);
+    const at = move && suggest(world, move.quest, move.object);
+    if (!move || !at) { console.log('    → 請人工調整'); continue; }
+    console.log(`    → 把 ${move.quest} 的 ${move.object} 移到 [${at}]`);
+    world.quests.find((q) => q.questId === move.quest)!.adds!.find((a) => a.id === move.object)!.at = at;
+    left = checkPlaces(world, zone).problems.concat(left.filter((e) => !e.where.startsWith(p.where.split('・')[0]!)));
+    if (!process.argv.includes('--fix')) continue;
+    const file = files('quests').find((f) => f.endsWith(`/${move.quest}.json`))!, text = readFileSync(file, 'utf-8');
+    const from = text.indexOf('"at"', text.indexOf(`"id": "${move.object}"`)), end = text.indexOf(']', from) + 1;
+    writeFileSync(file, `${text.slice(0, from)}"at": [${at.join(', ')}]${text.slice(end)}`);
+  }
+  if (flow.length + problems.length === 0) console.log('全部通過');
+  else if (!process.argv.includes('--fix')) process.exitCode = 1;
+}

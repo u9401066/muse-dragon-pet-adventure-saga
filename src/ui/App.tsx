@@ -20,7 +20,7 @@ import { sound } from './audio.ts';
 import { Bag } from './Bag.tsx';
 import { Campfire } from './Campfire.tsx';
 import { BattlePanel } from './BattlePanel.tsx';
-import { content, curseFoe, foeById, hardQuestions, foes, homeZone, itemById, heardIn, journey, kingdom, places, quests, scriptOf, terrain, zoneNamed, zones } from './content.ts';
+import { content, curseFoe, foeById, foundAt, hardQuestions, foes, homeZone, itemById, heardIn, journey, kingdom, places, quests, scriptOf, terrain, zoneNamed, zones } from './content.ts';
 import { Dictation } from './Dictation.tsx';
 import { Journal, type JournalTab } from './Journal.tsx';
 import { Evolve, Nest } from './Nest.tsx';
@@ -171,7 +171,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     const slow = setTimeout(() => setWait({ retry: null }), 180);
     void job().then(() => { clearTimeout(slow); setWait(null); then(); }, (e: unknown) => { clearTimeout(slow); console.error('內容下載失敗', e); setWait({ retry: () => { setWait({ retry: null }); ready(job, then); } }); });
   };
-  const spritesOf = (z: Zone) => [...objectsOf(z), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o));
+  const spritesOf = (z: Zone) => [...(z.ground ? [`ground-${z.ground}`] : []), ...[...objectsOf(z), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o))];
   const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); };
   const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
   const open = (slot: number, data: Extract<Slot, { save: unknown }>['save'], begin = false) => {
@@ -252,6 +252,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     const task = questAt(quests, zone.id, near.id, save!.progress);
     if (task) return setOverlay(resume(task.questId));
     if (near.kind === 'foe') return setOverlay({ kind: 'ask', o: near });
+    // 第一次仔細看，可能會發現小東西
+    if (foundAt(zone.id, near.id) && !save!.progress.opened.includes(`${zone.id}/${near.id}`)) cheer(act({ type: 'open', zone: zone.id, object: near.id }).gains);
     if (!shut && near.talk) setOverlay({ kind: 'talk', o: near, line: 0 });
   };
 
@@ -310,7 +312,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       )}
       {free && save && <Status save={save} alone={aloneIn(save)} onOpen={() => setOverlay({ kind: 'book', tab: 'party' })} />}
       <Stick hidden={!free} />
-      <Arrive show={where === 'zone'} />
+      <Arrive show={where === 'zone' && overlay?.kind !== 'battle'} />
       {free && where === 'zone' && !guiding && near && (
         <button type="button" className="act" onClick={touch}>{near.kind === 'gate' ? near.label : near.kind === 'npc' ? `和${near.name}說話` : near.kind === 'foe' ? `靠近${near.name}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${near.name}`}</button>
       )}
@@ -359,7 +361,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         again={!o.fight.script} onLeave={(again) => (again ? fight(o.fight) : endFight(o.fight, false))} />}
       {o?.kind === 'bag' && save && <Bag save={save} act={(a) => { const r = act(a); cheer(r.gains); return r; }} onClose={() => setOverlay(null)} onLift={(item) => fight({ foe: 'ink-wraith', object: null, next: null, script: null, curse: item })}
         onHome={(item) => { if (act({ type: 'use', item }).refused) return; if (where === 'zone') marker.current(); at.current = [...START]; spot.current = 'kingdom'; goKingdom(); }} />}
-      {o?.kind === 'shop' && save && <Shop shop={content.shop(o.id)!} save={save} act={(a) => { const r = act(a); if (a.type !== 'buy' && a.type !== 'sell') cheer(r.gains); return r; }} onClose={() => setOverlay(null)} />}
+      {o?.kind === 'shop' && save && <Shop shop={content.shop(o.id)!} zone={zone.id} save={save} act={(a) => { const r = act(a); if (a.type !== 'buy' && a.type !== 'sell') cheer(r.gains); return r; }} onClose={() => setOverlay(null)} />}
       {o?.kind === 'survey' && (
         <section className="sheet low">
           <p className="count">測繪{o.place}　這裡的故事還沒有人寫下，先替地圖量一量</p>

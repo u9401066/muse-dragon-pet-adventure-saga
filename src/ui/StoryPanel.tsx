@@ -7,6 +7,12 @@ import { nameOf, type Script } from './content.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { voice } from './voice.ts';
 import { Face } from './Face.tsx';
+import { ProofSeal } from '../../assets/battle/masters/ProofSeal.tsx';
+import glennStand from '../../assets/battle/masters/glenn-stand.webp';
+import glennYield from '../../assets/battle/masters/glenn-yield.webp';
+
+/** 對證時的全身立繪：還在堅持，以及被說服 */
+const STANCE: Record<string, { stand: string; yield: string } | undefined> = { glenn: { stand: glennStand, yield: glennYield } };
 
 type Passage = Extract<StoryNode, { type: 'passage' }>;
 
@@ -100,9 +106,11 @@ type Testify = Extract<StoryNode, { type: 'testify' }>;
 /** 對證：聽完證詞，挑出站不住腳的一句，再拿出與它矛盾的證物 */
 function Testimony({ node, cast, onDone }: { node: Testify; cast: Script['cast']; onDone: () => void }) {
   const [claim, setClaim] = useState<number | null>(null);
+  const [confirmed, setConfirmed] = useState(false);
   const [solved, setSolved] = useState<number[]>([]);
   const [says, setSays] = useState<string | null>(null);
   const left = node.claims.filter((c, i) => c.evidence && !solved.includes(i)).length, name = nameOf(node.speaker, cast);
+  const stance = STANCE[node.speaker];
   const witness = <Face code={faceOf(node.speaker, cast)} name={name} />;
   if (claim !== null) return (
     <section className="sheet">
@@ -111,6 +119,7 @@ function Testimony({ node, cast, onDone }: { node: Testify; cast: Script['cast']
       <div className="scroll choices">{node.evidence.map((e) => (
         <button key={e.id} type="button" className="choice" onClick={() => {
           const c = node.claims[claim]!, hit = c.evidence === e.id;
+          setConfirmed(hit);
           if (hit) setSolved((s) => [...s, claim]);
           setSays(hit ? `${name}：${c.reply}` : '你把這份證物放在他面前。兩邊說的是同一回事，並沒有對不上的地方。');
           setClaim(null);
@@ -120,12 +129,13 @@ function Testimony({ node, cast, onDone }: { node: Testify; cast: Script['cast']
   );
   return (
     <section className="sheet">
-      <div className="witness">{witness}<p className="count">{name}的證詞{left > 0 && `　還有 ${left} 句站不住腳`}</p></div>
+      {stance && <img className="stance" src={left === 0 ? stance.yield : stance.stand} alt="" />}
+      <div className="witness">{!stance && witness}<p className="count">{name}的證詞{left > 0 && `　還有 ${left} 句站不住腳`}</p></div>
       <h2 className="ask">{node.prompt}</h2>
       <div className="scroll choices">{node.claims.map((c, i) => (
         <button key={i} type="button" className={solved.includes(i) ? 'choice right' : 'choice'} disabled={left === 0 || solved.includes(i)} onClick={() => { setSays(null); setClaim(i); }}>{c.text}{solved.includes(i) && <b>已經對證</b>}</button>))}</div>
-      {says && <p className="why" role="status">{says}</p>}
-      {left === 0 && <button type="button" className="go" onClick={onDone}>他沒有再說話</button>}
+      {says && <p className="why" role="status">{confirmed && <ProofSeal speaker={node.speaker} />}{says}</p>}
+      {left === 0 && <button type="button" className="go" onClick={onDone}>{name}沒有再說話</button>}
     </section>
   );
 }
@@ -231,14 +241,18 @@ export function StoryPanel({ story, place, at, until, holds, onAt, onAnswer, onB
     case 'testify': return <Testimony key={id} node={node} cast={story.cast} onDone={() => go(node.next)} />;
     case 'mend': return <Mend key={id} node={node} onDone={() => go(node.next)} />;
     case 'order': return <Order key={id} node={node} onDone={() => go(node.next)} />;
-    case 'choice': return (
+    case 'choice': {
+      // 「三個辦法都試試」這類會回來的選擇：試過的打勾；全部試過就都能再選，不會卡住
+      const tried = node.options.map((o) => (o.effects ?? []).some((e) => e.kind === 'flag' && holds(e.flag))), all = tried.every(Boolean);
+      return (
       <section className="sheet low">
         <h2 className="ask">{node.prompt}</h2>
-        <div className="choices">{node.options.map((o) => (
-          <button key={o.text} type="button" className="choice" onClick={() => { for (const e of o.effects ?? []) if (e.kind === 'flag') onFlag(e.flag); go(o.next); }}>{o.text}</button>
+        <div className="choices">{node.options.map((o, i) => (
+          <button key={o.text} type="button" className="choice" disabled={tried[i] && !all} onClick={() => { for (const e of o.effects ?? []) if (e.kind === 'flag') onFlag(e.flag); go(o.next); }}>{o.text}{tried[i] && !all && <b>試過了</b>}</button>
         ))}</div>
       </section>
-    );
+      );
+    }
     case 'ending': return (
       <section className="sheet low ending"><p className="count">{story.quest ? story.quest.title : '寫回了這一頁'}</p><h2>{node.title}</h2>
         {story.quest?.remembers && <p><b>想起來的人：{story.quest.remembers.name}</b><br />{story.quest.remembers.note}</p>}

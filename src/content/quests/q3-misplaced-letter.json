@@ -1,6 +1,7 @@
 {
   "questId": "q3-misplaced-letter",
   "title": "寄錯的信",
+  "curriculum": ["國 Ab-II-4", "綜 Ad-II-1"],
   "grade": 3,
   "thread": "daily",
   "status": "published",

@@ -7,7 +7,7 @@
 
 | 種類 | 現在可以畫 | 等後面章節 | 合計 |
 |---|---|---|---|
-| 人物設定圖 | **27** | 16 | 43 |
+| 人物設定圖 | **33**（第 7 節；前兩批 27 人已畫好，第三批直接有立牌，不必補） | 7 | 77 |
 
 立繪的張數與表情見下方每人的「立繪」欄；開畫先後見 [`portrait-list.md`](portrait-list.md)。五到七年級以後才出場的人，等劇本再補。
 
@@ -672,3 +672,454 @@
 - 關係：教過三代學徒
 - 立繪：neutral、sad
 - 外觀：`a very old archivist of eighty, dandelion-like white hair, single reading lenses sliding down his nose, faded brown robe, a paper slip covered in tiny unreadable reminders`
+
+## 7. 第五批：石磨鎮與無聲穀窖第二幕以後（33 人，**現在最急**）
+
+這些人已經在遊戲裡說話、走動，但只有墨線小人和姓名首字。設定圖、立牌、立繪都還沒有。長相由各章作者依劇本寫定。
+
+#### 石磨鎮主線
+
+### 波頓 `boton`
+
+石磨鎮鎮長。七十三歲，男，1.82 公尺。
+
+- 臉與髮：高瘦，長臉，灰髮往後梳，灰鬍子修得很整齊；眼睛下面有沒睡好的影子
+- 衣著：洗得有點發白的深藍色長罩袍，胸前一條鎮長的銅鍊，袖口補得很細；深灰厚襪、舊皮鞋
+- 隨身物：銅鍊。右手一直插在罩袍口袋裡，捏著一樣很小的東西；設定圖、立繪與立牌都不畫出來，也不要在色塊或註記裡透露
+- 姿態與脾氣：背挺得很直，左手打拍子，話說不出口就清喉嚨；眼神常避開別人
+- 關係：湯瑪的老鄰居，瞞了他一件事十六年；養一隻很乾淨的狗（不必畫進設定圖）
+- 立繪：neutral
+- 地圖：石磨鎮，站著（糧倉前的路邊、石牆前）；最高最瘦的深藍色直條，胸口一點銅光，右手插口袋
+- 外觀：`a tall thin town mayor of seventy-three, long face, neatly trimmed grey beard, combed-back grey hair, very upright posture, washed-out dark blue ankle-length robe with carefully mended cuffs, a plain bronze chain of office on his chest, right hand kept inside his robe pocket, tired evasive eyes`
+
+插圖 `m3-rider-north--t01` 要畫十六年前的他：五十七歲，同一張臉，鬍子還是黑灰相間，罩袍的深藍還很新。
+
+### 葛羅 `garo`
+
+蘿絲的父親，磨坊的老主人。七十二歲，男，1.72 公尺。
+
+- 臉與髮：頭頂光光的，方臉，兩撇白鬍子往上翹，像兩把小刷子，下巴刮得乾淨；眉形和蘿絲一樣，臉頰和鬍尖沾著麵粉
+- 衣著：米白粗布襯衫、麥黃色羊毛背心、寬皮帶、棕色長褲；兩隻袖子沾滿麵粉，左袖有三塊補丁（灰、綠、碎花）；鞋跟釘著七顆磨亮的釘子
+- 隨身物：一只空的木碗，常藏在背後
+- 姿態與脾氣：肩膀很寬，坐著蹺腳，兩手往胸前一叉就能擋住整扇門；嘴很硬，心虛時鬍子會先垂下來
+- 關係：蘿絲的爹；和貝嬸、柯提吵了十六年
+- 立繪：neutral
+- 地圖：石磨鎮磨坊裡，大磨盤旁邊，不走動；寬肩的麥黃色方塊，光頭加兩撇翹起的白鬍子。別畫成歐文（長白鬍子）或杜根（黑色大鬍子、皮圍裙）
+- 外觀：`a broad-shouldered old miller of seventy-two, bald head, square clean-shaven chin, two upturned white moustache tips like small brushes, stubborn eyebrows, cream linen shirt dusted with flour, three mismatched patches on the left sleeve in grey, green and floral cloth, wheat-yellow wool vest, wide leather belt, shoe heels studded with polished nails, hiding an empty wooden bowl behind his back`
+
+### 黛恩 `dayan`
+
+修院學舍的老師。五十歲，女，1.64 公尺。
+
+- 臉與髮：黑頭髮盤在腦後，夾著幾根白的，髮髻上插著三支白粉筆；眼睛很亮，眼角有笑紋，鼻梁上一抹粉筆灰
+- 衣著：梅紫色厚羊毛長裙、米色高領襯衣、有大口袋的灰圍裙，圍裙上有好幾個白手印；厚羊毛襪、短靴
+- 隨身物：一疊寫字板抱在臂彎裡（板上不要有字）
+- 姿態與脾氣：動作快，老在找粉筆，其實就在頭上；和孩子說話會先蹲下來
+- 關係：孩子們的老師，十六年前封路以前最後一個上山
+- 立繪：neutral、smile、gentle
+- 地圖：石磨鎮修院學舍裡，老師的桌子旁邊，站著；梅紫長裙加灰圍裙，黑髮髻上三道白粉筆
+- 外觀：`a lively village schoolteacher of fifty, black hair with a few white strands in a bun with three white chalk sticks stuck through it, smile lines, chalk smudge on her nose, plum-purple wool dress, cream high-collared shift, grey apron with large pockets and white handprints, holding a stack of blank wooden slates`
+
+插圖 `m3-growing-granary--t03` 要畫十六年前的她：三十四歲，全黑的頭髮，同樣的髮髻，提著燈，衣服外面加一條厚披巾。
+
+### 柯提 `cobbler`
+
+皮匠，做了五十年靴子。六十九歲，男，1.60 公尺。
+
+- 臉與髮：小個子，圓鼻子，眉毛又長又亂，蓋住半個眼睛；短白鬍渣，耳朵大，心虛時會發紅
+- 衣著：扁扁的棕色軟皮帽、赭紅色粗毛衫、膝蓋上一條磨亮的長皮圍裙；自己的靴子補得最舊
+- 隨身物：一隻補到一半的靴子、一根粗針和蠟線
+- 姿態與脾氣：駝背，坐矮凳，手上的針一直不停；話傳來傳去會變樣，靴子從來沒縫錯
+- 關係：和貝嬸互相說是對方告訴自己的；和葛羅搶當第一，後來又搶當最後
+- 立繪：neutral
+- 地圖：石磨鎮，坐在糧倉前的空地，後來移到學舍外的路邊；矮矮一團赭紅色，扁帽、亂眉毛，膝上一隻靴子。立牌請把矮凳一起畫進去。別畫成岔路旅店的老信使（披肩、信袋）
+- 外觀：`a small hunched cobbler of sixty-nine, long unruly white eyebrows half covering his eyes, round nose, big ears, white stubble, flat soft brown leather cap, ochre-red wool tunic, long polished leather apron, sitting on a low stool, stitching a half-mended boot with a thick needle and waxed thread`
+
+### 莉芙 `liv`
+
+往北送信的信使。二十四歲，女，1.70 公尺。
+
+- 臉與髮：深棕色頭髮剪得短短的，被風吹得往一邊翹；臉頰和鼻尖凍得發紅，笑起來很快
+- 衣著：紅褐色及膝披肩，在肩上扣得緊緊的，裡面縫著一塊繡滿細線的舊布（只畫線條，不要像字）；深灰騎馬衣褲、高筒靴、皮手套、灰色氈帽
+- 隨身物：斜背的舊皮信袋，袋口有扣
+- 姿態與脾氣：站得直、重心在前腳，像隨時要出發；對信很鄭重，拿到要緊的信會先脫帽
+- 關係：她的馬叫「慢慢」，跑起來比誰都快（棕色、鬃毛濃密的北地馬，只在插圖 `m3-rider-north--t02` 出現）
+- 立繪：neutral、smile、surprised
+- 地圖：石磨鎮石橋北端，站著，只畫她一個人；紅褐色三角形披肩、短髮、斜背一只皮袋，氈帽拿在手上才看得見頭髮
+- 外觀：`a brisk young courier woman of twenty-four, short windswept dark brown hair, wind-reddened cheeks and nose, russet knee-length mantle fastened tightly at one shoulder, dark grey riding clothes, tall boots, leather gloves, grey felt hat held in one hand, old buckled leather mail satchel across her body, weight on her front foot ready to leave`
+
+#### 石磨鎮支線
+
+### 貝嬸 `beth`
+
+石磨鎮的養鵝人，伯爵夫人的主人。六十歲，女，1.54 公尺。
+
+- 臉與髮：圓臉，兩頰紅通通的；灰白頭髮在腦後挽成一個鬆鬆的小髻，總有幾根翹起來；眼睛小而亮，眼角很多笑紋
+- 衣著：赭黃色厚羊毛裙，外面交叉綁一條米白羊毛披肩；棕色粗布圍裙，下襬有補丁；短靴沾著泥。**袖子上黏著三根白鵝毛**
+- 隨身物：手臂挽著一只裝羽毛的籃子；寬邊草帽，帽邊被鵝咬掉一小塊缺口，下巴繫著繩子（這是第五頂，前四頂都被鵝甩掉了）
+- 姿態與脾氣：矮矮圓圓，腰不好，站著時一隻手撐在後腰；愛說話，話比人先到，心很軟
+- 關係：養伯爵夫人十七年，另有六隻年輕的鵝；常和補靴子的柯提站在一起聊天
+- 立繪：neutral、smile、sad（立繪**不戴草帽**，劇情裡帽子會飛走；看得到髮髻與袖子上的鵝毛）
+- 地圖：石磨鎮石橋北邊，站著。立牌**戴草帽**。輪廓是矮圓身形加一頂寬草帽，主色赭黃配米白
+- 外觀：`a short round goose keeper woman of sixty, rosy round face, loose grey bun, small bright eyes with laugh lines, ochre yellow wool dress, cream wool shawl crossed over the chest, patched brown apron, three white goose feathers stuck to her sleeve, a basket of feathers on one arm, one hand on her sore back, muddy short boots, a wide straw hat with a bitten brim tied with cord (map figure only)`
+
+### 葛蕾塔 `greta`
+
+秋天剛搬到鎮東小屋、一個人住的老婦人。七十二歲，女，1.70 公尺。**含劇情祕密：灰渡人，從前每年替六戶人家管麥船的箱子。**
+
+- 臉與髮：長臉，高顴骨，下巴抬得高高的；雪白長髮編成一條辮子，繞著頭頂盤成一圈；難為情的時候耳朵會紅
+- 衣著：深酒紅色長外衣，釦子一路扣到領口，肘部有同色補丁；白色立領；深灰長裙。舊，但刷得很乾淨
+- 隨身物：腰帶上掛一把舊鐵鑰匙；雙手捧著一只自己帶來的木碗
+- 姿態與脾氣：瘦高，背挺得像一根柱子；說話短，不求人；挑麥子時會抓幾粒放到耳邊搖一搖
+- 關係：那只會咬帳布的舊木箱跟了她一輩子；蘿絲請她到家裡吃飯
+- 立繪：neutral、gentle、surprised
+- 地圖：石磨鎮糧倉前，之後在蘿絲家，都站著。輪廓又高又直又窄，頭上一圈白辮子，主色深酒紅
+- 外觀：`a tall thin upright old woman of seventy-two, long face, high cheekbones, proud raised chin, snow-white braid wound around her head like a crown, dark wine-red long coat buttoned to a white standing collar, neat elbow patches, dark grey skirt, an old iron key on her belt, holding a plain wooden bowl in both hands`
+
+### 霍克 `hawk`
+
+石磨鎮的木匠，鎮上每一道高門檻都是他做的。四十八歲，男，1.72 公尺。**含劇情祕密：灰渡人，父親也是木匠。**
+
+- 臉與髮：方臉，下巴有短鬍渣；深褐色捲髮夾著幾絲灰，**頭髮裡卡著木屑**；眉頭常皺著，像在想一件想不通的事
+- 衣著：磚紅色粗布背心，米色襯衫，袖口綁緊；深褐長褲，膝蓋有兩塊補丁；厚靴子的鞋尖踢到發白
+- 隨身物：耳朵上夾一小截木炭；一把磨得發亮的舊木尺，比手臂長一點，刻著一格一格的線，**不要畫數字和文字**；腰間掛一把刨子
+- 姿態與脾氣：肩膀寬，動作慢而準；自己也會被自己的門檻絆倒，跳完照樣記一筆
+- 關係：替蘿絲、湯瑪和全鎮的人做門檻
+- 立繪：neutral
+- 地圖：石磨鎮西邊空屋後面，站著。輪廓是寬肩加一把斜靠在肩上的長木尺，主色磚紅。要和光頭黑鬍子、皮圍裙的杜根分得開：霍克有捲髮、不穿圍裙
+- 外觀：`a broad-shouldered carpenter of forty-eight, square stubbled face, puzzled frown, dark brown curly hair with a little grey and wood shavings caught in it, a stub of charcoal behind his ear, brick-red work vest over a cream shirt, patched brown trousers, boots with scuffed toes, a worn wooden measuring stick with plain notches resting on his shoulder, a small hand plane at his belt, no apron, no text`
+
+### 奈德 `ned`
+
+果餅師傅歐嘉的學徒。十六歲，男，1.67 公尺。
+
+- 臉與髮：瘦長臉，招風耳，臉很容易紅；沙金色直髮，被風吹得全倒向一邊
+- 衣著：藍綠色短背心，米白襯衫，**袖子捲得一邊高一邊低**；灰褐長褲有點短，露出厚襪子；短圍裙沾著橘紅色的果汁印
+- 隨身物：一頂軟布帽，李子紫色，尖頂往後垂，一隻手總按著它怕被風吹走；另一手提著一小串橘紅色的扁果餅
+- 姿態與脾氣：瘦長，手腳還沒長齊的樣子；認真、心急，做錯了會先問是誰的錯，弄懂以後會道歉
+- 關係：師傅歐嘉；也把山口的風當成另一位師傅
+- 立繪：neutral
+- 地圖：石磨鎮糧倉東邊的小院子，之後在山口，都站著。輪廓是瘦高少年一手按住尖頂軟帽，主色藍綠，帽子李子紫
+- 外觀：`a lanky sixteen-year-old apprentice boy, thin blushing face, protruding ears, sandy hair blown to one side, soft plum-purple cloth cap with a drooping point held down by one hand, teal vest, cream shirt with one sleeve rolled higher than the other, slightly short brown trousers and thick wool socks, short apron with orange fruit stains, a small string of flat dried orange fruit in the other hand`
+
+### 伯爵夫人（鵝） `goose`
+
+貝嬸養的老白鵝，二十一歲，母。神情像一位真正的伯爵夫人。
+
+- 大小：是一隻**特別大的鵝**，但仍是真鵝的比例。站直、脖子伸長時高 0.90 公尺，脖子收起來約 0.70 公尺；身體從胸口到尾巴長 0.85 公尺
+- 長相：全身白羽毛，胸口蓬厚，年紀大了，翅膀尖有幾根毛亂翹；嘴和腳是橘色，**左腳有一根腳趾是灰色**；眼睛半閉，看人的時候像在打量；脖子上用細皮繩繫一顆小銅鈴。不戴帽子、不穿衣服、不要皇冠
+- 站姿：胸口挺出來，脖子筆直，頭微微抬高，兩隻腳站得很穩，翅膀收得整整齊齊；嘴裡橫叼一根又長又直的金色麥稈
+- 坐在木盆裡（**地圖立牌畫這個樣子**）：
+  - 木盆是蘿絲的揉麵盆，淺色木頭的圓盆，直徑 1.00 公尺、高 0.35 公尺，左右各一個鐵環，不必畫繩子
+  - 盆裡墊一個小布的舊枕頭，米色、有一塊藍補丁，露出一角
+  - 牠坐在枕頭上，腳看不見，身體露出盆邊以上約 0.55 公尺；盆底到頭頂總高約 0.85 公尺
+  - 坐得很直，臉朝前進的方向，胸口鼓得圓圓的，像一面吃飽了風的帆；嘴裡**不叼**麥稈，牠在等別人付
+  - 正面、側面（面向右）兩張就夠；側面最能看出脖子與胸口的線條，請先畫側面。背面可以不畫
+- 立繪：neutral 一張。半身，畫到胸口和銅鈴，四分之三側面，半閉眼、下巴抬高。牠沒有台詞，但地圖上查看牠時會用到
+- 地圖：石磨鎮石橋東邊的河岸，坐在木盆裡不走動。輪廓是圓盆上立起一條白色長脖子，主色純白、橘嘴、淺木色盆子
+- 外觀（站著，立繪與插圖用）：`a very large elderly white goose with the dignity of a countess, realistic goose anatomy, puffed chest, straight neck, half-closed judging eyes, orange beak and feet, one grey toe on the left foot, a small copper bell on a thin leather cord, holding one long straight golden wheat straw across its beak, no clothes, no crown`
+- 外觀（坐盆，地圖立牌用）：`a very large elderly white goose sitting upright on a small patched cream pillow inside a round shallow pale-wood dough tub with one iron ring on each side, neck straight, chest puffed like a full sail, half-closed eyes, small copper bell on its neck, feet hidden, realistic goose anatomy, side view facing right, no water, no ground shadow`
+
+#### 無聲穀窖主線
+
+### 莫里 `mori`
+
+趕驢車的人，十天跑一趟六站，替人送貨也送口信。五十歲，男，1.66 公尺。
+
+- 臉與髮：曬紅的圓臉，深棕鬍子夾灰，兩頰有笑出來的深紋；頭髮短而亂，常被帽子壓扁
+- 衣著：赭黃厚羊毛外套，肩上一塊深色補丁；寬邊軟氈帽，帽簷一邊往下垂；綁腿、沾泥的短靴
+- 隨身物：**右手一只舊皮手套，拇指用紅線補過，左手平常是光的**；扁扁的皮信袋斜背；短趕車鞭
+- 姿態與脾氣：愛說笑，人沒到笑聲先到；有壞消息時會搓手、不敢看人。不識字，靠記性
+- 關係：十六年前替糧倉趕車，疊了那面稻草牆；和昆恩從生氣走到和解
+- 立繪：neutral、sad、smile（劇本目前只用 neutral；第四、五幕的情緒靠另外兩張）
+- 地圖：無聲穀窖門外的驢車旁，也在下層窖；站著。赭黃外套、垂一邊的寬帽、斜背信袋
+- 外觀：`a cheerful donkey-cart driver of fifty, short and stocky, sun-reddened round face with deep laugh lines, dark brown beard streaked with grey, floppy wide-brimmed felt hat drooping on one side, thick ochre wool coat with a dark shoulder patch, one worn leather glove on his right hand mended with red thread at the thumb, bare left hand, flat leather mail satchel across his chest`
+
+### 奧娜 `ona`
+
+帶麥種回東邊的農婦。三十五歲，女，1.58 公尺。
+
+- 臉與髮：曬成淺棕的瘦臉，顴骨明顯；麥稈色長髮編成一條粗辮，盤在頭後，用素布巾包住一半
+- 衣著：磨白的灰綠長裙，泥褐色厚披肩在胸前交叉打結；腰帶掛針線包；走遠路的舊靴，補過鞋頭
+- 隨身物：一只及腰高的麻袋，**袋口用紅線縫住**，抱著或立在腿邊
+- 姿態與脾氣：話少，站得穩；一隻手總按在袋口上。不罵人
+- 關係：帶著全村十一戶人家要種的麥子
+- 立繪：neutral、determined（劇本目前只用 neutral）
+- 地圖：無聲穀窖通鋪，站著。灰綠裙、交叉披肩、身邊的紅線麻袋
+- 外觀：`a quiet farm woman of thirty-five, lean sun-browned face, high cheekbones, straw-colored thick braid pinned up under a plain linen kerchief, faded grey-green wool dress, mud-brown shawl crossed and knotted over her chest, small sewing pouch at her belt, one hand resting on a waist-high burlap sack stitched shut with red thread`
+
+### 瓦奶奶 `granny-wa`
+
+諾姆的母親，十六年前從北邊逃雪崩來的人。七十歲，女，1.48 公尺。
+
+- 臉與髮：小而圓的臉，皺紋很深，眼睛明亮；雪白頭髮在頭頂綁成一個小髻
+- 衣著：好幾層深紫紅羊毛衣，外面一條很長的手織灰圍巾繞兩圈；厚裙；**兩隻羊毛襪顏色不同**
+- 隨身物：一盞小油燈，或一只捧在手裡的木碗
+- 姿態與脾氣：駝背，但問話時會把圍巾拉正、站直；愛追問，不好騙。不識字
+- 關係：兒子諾姆，孫子尼爾，孫女珊妮
+- 立繪：neutral、sad、smile（劇本用到 neutral、sad；smile 給結尾「我幫你數」）
+- 地圖：無聲穀窖通鋪最裡面，站著。矮小、紫紅、長圍巾、頭頂小髻
+- 外觀：`a tiny sharp-eyed grandmother of seventy, deeply wrinkled round face, snow-white hair in a small topknot, layers of dark plum-red wool, a very long hand-knitted grey scarf wrapped twice, mismatched wool socks, slightly hunched, holding a small oil lamp in both hands`
+
+### 諾姆 `norm`
+
+帶全家搬去山南的父親。三十七歲，男，1.74 公尺。
+
+- 臉與髮：和瓦奶奶一樣的圓臉與明亮眼睛；深棕短髮，鬍子刮得不乾淨，眼下有倦意
+- 衣著：褪色的磚紅短外套，手肘有補丁；灰羊毛背心；一條粗繩當腰帶
+- 隨身物：一把鏟子，或捲起來的鋪蓋
+- 姿態與脾氣：肩膀微微往前縮，坐在床沿像一扇門；不好意思時臉會發白，說話斷斷續續
+- 關係：母親瓦奶奶，妻子，兒子尼爾（八歲，圓臉、深棕亂髮、一雙靴子原本繫藍鞋帶，後來左腳換成三股紅線），女兒珊妮
+- 立繪：neutral、sad（劇本目前只用 neutral；認錯那段需要 sad）
+- 地圖：無聲穀窖通鋪的角落，站著。磚紅短外套、繩腰帶、縮著的肩膀
+- 外觀：`a tired gentle father of thirty-seven, round face, bright eyes with dark circles, short dark brown hair, patchy stubble, faded brick-red short coat with elbow patches, grey wool vest, rope used as a belt, shoulders slightly hunched forward, holding a wooden snow shovel`
+
+### 珊妮 `sunny`
+
+諾姆的女兒。四歲，女，1.02 公尺。
+
+- 臉與髮：圓臉、紅通通的臉頰；深棕細髮在頭頂綁一撮，像小蘿蔔的葉子
+- 衣著：太長的鵝黃羊毛罩衫，袖子捲三折；厚襪，小靴子**繫紅鞋帶**
+- 隨身物：抱著一只柳條雞籠，裡面是一隻棕色母雞，叫小豆
+- 姿態與脾氣：抱東西抱得很緊；數數時很認真，會跳過好多個數
+- 關係：哥哥尼爾，奶奶瓦奶奶
+- 立繪：neutral、smile（劇本沒有她單獨的台詞節點，小說頁裡很多；先畫 neutral 即可）
+- 地圖：無聲穀窖通鋪，站著，旁邊是雞籠。最矮、鵝黃罩衫、頭頂一撮頭髮
+- 外觀：`a four-year-old girl with toddler-like proportions, round rosy cheeks, fine dark brown hair tied in one tiny sprout on top of her head, oversized pale-yellow wool smock with sleeves rolled three times, thick socks, small boots with red laces, tightly hugging a wicker cage with a brown hen inside`
+
+### 諾姆的妻子 `norm-wife`
+
+長明城鐘樓街出身，尼爾和珊妮的母親。二十八歲，女，1.62 公尺。地圖上沒有立牌，只出現在小說頁與插圖。
+
+- 臉與髮：橢圓臉，淡雀斑；紅棕長髮鬆鬆束在一邊肩上
+- 衣著：灰藍羊毛長裙，外面一條可以把孩子裹進去的米白大披巾
+- 隨身物：多半抱著睡著的珊妮
+- 姿態與脾氣：輕聲說話，看人看很久；知道的事不一定馬上說
+- 關係：十二歲那年上山看過那面牆，莫里給過她半塊麵包
+- 立繪：不畫立繪；需要一張設定圖，給 `m5-looks-full--t03`、`m5-looks-full--t04`、`m5-looks-full--t05`
+- 地圖：不上地圖
+- 外觀：`a soft-spoken young mother of twenty-eight, oval face with faint freckles, long auburn-brown hair loosely tied over one shoulder, grey-blue wool dress, large cream shawl wrapped around herself and a sleeping four-year-old girl on her shoulder`
+
+### 達克 `dirk`
+
+七井礦場的礦工頭子。四十八歲，男，1.85 公尺。
+
+- 臉與髮：寬臉，斷過一次的扁鼻子，濃密的鐵灰絡腮鬍；眼角有洗不掉的煤灰線
+- 衣著：深炭灰厚呢外套，磨亮的皮護肩；圓頂硬皮礦工帽，裡襯縫著一塊舊布
+- 隨身物：礦燈掛在腰間；背後一只炭簍
+- 姿態與脾氣：站得像門柱，聲音宏亮，說笑話時臉不動；做錯了會摘帽子直說。不識字
+- 關係：帶著五個弟兄，其中有昆恩和艾文；認識米菈的父親托本
+- 立繪：neutral、sad（劇本目前只用 neutral；「炭是我添的」需要 sad）
+- 地圖：無聲穀窖通鋪，站著。最寬的肩膀、圓頂礦工帽、大鬍子、腰間礦燈
+- 外觀：`a massive mine foreman of forty-eight, broad face, once-broken flat nose, bushy iron-grey full beard, faint coal lines at the corners of his eyes, rounded hard leather miner's cap, heavy charcoal-grey wool coat with worn leather shoulder guards, a miner's lamp hanging at his belt, a wicker charcoal basket on his back`
+
+### 昆恩 `quinn`
+
+替礦場搓繩子的製繩匠，從前住長明城釀酒街。六十歲，男，1.88 公尺。
+
+- 臉與髮：**高瘦，比莫里高一個頭**；花白長髮往後梳，薄鬍髭，長下巴
+- 衣著：麻褐色長背心，袖子綁緊；軟毛氈便帽常拿在手裡；腰間纏一圈一圈的麻繩
+- 隨身物：一捲新麻繩；手指很長，指腹磨得發亮
+- 姿態與脾氣：笑起來最大聲，生氣時一句話也不說，只對著牆站；想事情時會一根一根撿稻草
+- 關係：十六年前兩次替街坊上山看糧，寫過「滿的」；和莫里
+- 立繪：neutral、sad（劇本目前只用 neutral；指認那段需要 sad）
+- 地圖：無聲穀窖下層窖牆角，站著。最高最瘦、沒有大鬍子、腰纏麻繩
+- 外觀：`a very tall thin ropemaker of sixty, long grey-streaked hair combed back, thin moustache, long chin, hemp-brown long sleeveless coat over tied sleeves, coils of hemp rope wound around his waist, soft felt cap held in long calloused fingers with straw stuck to it`
+
+### 艾文 `evan`
+
+年紀最小的礦工，下坑還不到一年。十七歲，男，1.72 公尺。
+
+- 臉與髮：瘦臉，耳朵大，容易紅；沙褐色頭髮剪得參差，下巴只有幾根細鬍子
+- 衣著：大一號的藍灰礦工外套，袖子蓋住半個手掌；過大的礦工帽往後滑；暗綠粗圍巾
+- 隨身物：一盞還很新的礦燈；數麥子時拿一支木瓢
+- 姿態與脾氣：站著會縮脖子，聲音很小；下定決心以後反而太大聲
+- 關係：達克的手下；昆恩照顧他
+- 立繪：neutral、sad、determined（劇本目前只用 neutral；「我怕吵醒人」需要 sad，「四十七」需要 determined）
+- 地圖：目前沒有立牌，只有台詞頭像與插圖；若加立牌，在通鋪。過大的外套與帽子、暗綠圍巾，沒有鬍子，和達克一眼分得開
+- 外觀：`a shy seventeen-year-old apprentice miner, thin face, large reddened ears, unevenly cut sandy brown hair, a few wisps on his chin, oversized blue-grey miner's coat with sleeves covering half his hands, a too-big miner's cap sliding back, coarse dark green scarf, holding a new miner's lamp`
+
+### 貝琪 `becky`
+
+到處收舊衣服的人。四十五歲，女，1.60 公尺。她忘了自己從哪裡來（後面的支線才想起）。
+
+- 臉與髮：方臉，嘴角往下，眉毛很會動；黑髮夾一撮白，用三條不同顏色的布條綁起來
+- 衣著：好幾件別人的舊衣疊著穿，主色是暗玫瑰紅，每塊補丁顏色都不同；腰間掛剪刀與線軸
+- 隨身物：**比她肩膀還寬的大包袱**，平常坐在上面
+- 姿態與脾氣：兩手扠腰，嗓門大，先罵人再幫忙；丟毯子給人時不回頭
+- 關係：和柯爾互不相識，卻總在同一時間伸手做同一件事
+- 立繪：neutral、surprised（劇本目前只用 neutral）
+- 地圖：無聲穀窖通鋪，站著。大包袱、花花的補丁、扠腰
+- 外觀：`a loud warm-hearted rag collector of forty-five, square face, expressive eyebrows, down-turned mouth, black hair with one white streak tied up with three different cloth strips, layers of mismatched old clothes in dusty rose with many colorful patches, scissors and thread spools at her belt, an enormous cloth bundle wider than her shoulders, hands on hips`
+
+### 柯爾 `kole`
+
+替人修屋頂的人。四十六歲，男，1.76 公尺。他也忘了自己從哪裡來。注意和看門人寇爾 `kober` 是兩個人。
+
+- 臉與髮：曬黑的長臉，短黑捲髮，鬢角灰白，沒有鬍子；左眉有一道舊疤
+- 衣著：深藍綠油布短披風，補得像屋瓦一樣一片疊一片；膝蓋有皮護墊
+- 隨身物：腰間一把瓦刀、一小捆木瓦片
+- 姿態與脾氣：一天說不到十句話；別人罵他，他就看自己的手。肩膀放鬆，蹲得很穩
+- 關係：貝琪；看見諾姆做的事，沒有說破
+- 立繪：neutral、gentle（劇本目前只用 neutral）
+- 地圖：無聲穀窖通鋪靠門的地方，站著。瓦片般的藍綠短披風、捲髮、沒有鬍子
+- 外觀：`a silent roofer of forty-six, long weathered tan face, short curly black hair greying at the temples, clean-shaven, an old scar through his left eyebrow, short dark teal oilcloth cape patched in overlapping pieces like roof shingles, leather knee pads, a slater's hammer and a small bundle of wooden shingles at his belt`
+
+### 薇拉 `vera`
+
+木匠，總把門檻做得太高。四十歲，女，1.70 公尺。她其實是河口的船屋木匠，自己還沒想起來。
+
+- 臉與髮：瘦削，鼻梁挺；深紅棕頭髮剪到耳下，耳後夾一截木炭筆
+- 衣著：深褐皮背心，奶油色厚襯衫，袖子捲起；**穿長褲與高到膝蓋的防水靴**
+- 隨身物：長方形木工具箱扛在肩上；一把摺尺
+- 姿態與脾氣：看到門檻就蹲下去量，量完搖頭；說不出理由，只說「手自己知道」
+- 關係：替莫里代寫貨單；和達克為了門檻吵過嘴
+- 立繪：neutral
+- 地圖：無聲穀窖通鋪，站著。短髮、長褲高靴、肩上的工具箱
+- 外觀：`a lean woman carpenter of forty, straight nose, dark reddish-brown hair cropped below the ears, a charcoal stick tucked behind one ear, cream thick shirt with rolled sleeves, dark brown leather vest, trousers and knee-high waterproof boots, a long wooden toolbox on one shoulder, a folding wooden ruler in her hand`
+
+### 布莉 `brie`
+
+絞盤工，姊妹裡的妹妹，算得準。二十歲，女，1.56 公尺。
+
+- 臉與髮：尖下巴，眼睛轉得很快；薑紅色頭髮編兩條短辮，往上翹
+- 衣著：亮松綠短上衣，皮圍裙的口袋插滿小木片；寬褲塞進短靴
+- 隨身物：掛在脖子上的一串小石砝碼
+- 姿態與脾氣：說話快，手指一直在算；一天要喊二十遍「籃子底下不要站」
+- 關係：姊姊古妮；兩人同樣的薑紅頭髮與雀斑
+- 立繪：neutral、surprised（劇本目前只用 neutral）
+- 地圖：無聲穀窖大廳的吊籃旁，站著。瘦小、翹起來的兩條辮子、松綠上衣
+- 外觀：`a quick-witted winch operator of twenty, small and slim, pointed chin, freckles, ginger hair in two short upturned braids, bright pine-green short tunic, leather apron with pockets full of small wooden tallies, wide trousers tucked into short boots, a string of small stone weights around her neck, counting on her fingers`
+
+### 古妮 `gunni`
+
+絞盤工，姊妹裡的姊姊，力氣大。二十四歲，女，1.80 公尺。
+
+- 臉與髮：同樣的雀斑，方下巴；薑紅色長髮編成一條粗辮，繞在頭上一圈
+- 衣著：和妹妹同色系的深松綠無袖皮背心，裡面是厚羊毛衣；手腕到手肘纏著護臂布
+- 隨身物：一捲比手腕還粗的絞盤繩扛在肩上
+- 姿態與脾氣：雙手抱胸，話短；凡事喜歡「各讓一步」；踢石頭會踢痛自己的腳
+- 關係：妹妹布莉
+- 立繪：neutral
+- 地圖：目前沒有立牌，只有台詞頭像與插圖；若加立牌，站在布莉旁邊。高大、頭上一圈辮子、抱胸
+- 外觀：`a tall powerful winch operator of twenty-four, broad shoulders, square jaw, freckles, thick ginger braid wrapped around her head like a crown, dark pine-green leather vest over a heavy wool sweater, cloth-wrapped forearms, a coil of very thick rope over one shoulder, arms crossed`
+
+#### 無聲穀窖支線
+
+### 朵拉 `dora`
+
+山口過路站的管帳人，從父親手上接下這個站，管了三十年。六十四歲，女，1.46 公尺。
+
+- 臉與髮：瘦瘦小小，尖下巴，灰髮中分、緊緊貼著頭；耳朵上夾著一枝鵝毛筆，瞇著眼看東西，眼角皺紋很深
+- 衣著：墨綠色厚羊毛短斗篷，領口扣到最上面一顆；深灰長裙，露出指頭的舊手套，指尖有墨漬
+- 隨身物：一本比她肩膀還寬的大帳本，總是抱在懷裡
+- 姿態與脾氣：抱著帳本微微後仰，數什麼都要數兩遍；嘴上講規矩，心比規矩軟
+- 關係：杭特每年到她的站付錢；她替他保管了十六年
+- 立繪：neutral
+- 地圖：無聲穀窖院子南邊的過路站，站著不走。輪廓是一個小個子橫抱一本大書，主色墨綠，頭側一枝白羽毛
+- 外觀：`a tiny thin old tollkeeper woman of sixty-four, sharp chin, grey hair parted in the middle and pulled flat, a white goose quill tucked behind one ear, squinting eyes with deep crow's feet, dark green wool capelet buttoned to the neck, charcoal long skirt, ink-stained fingerless gloves, hugging a huge ledger wider than her shoulders`
+
+### 杭特 `hunt`
+
+七井礦場的礦工，每年替「下一輛從東邊來的車」先付過路錢。四十四歲，男，1.76 公尺。
+
+- 臉與髮：肩膀很寬，方臉，剃得很短的深棕髮，耳朵大，一不好意思就紅；沒有鬍子，手指上全是舊疤
+- 衣著：深藍灰的厚礦工外套，肘部補了兩塊皮；褐色氈帽，帽簷被手轉得軟塌塌的；一雙補過很多次的靴子
+- 隨身物：補靴用的粗針、麻線和一小塊皮；腰間一只扁扁的錢袋
+- 姿態與脾氣：話少，兩腳習慣分得很開，像站在搖晃的船上；做了好事會低頭找事做
+- 關係：朵拉的老熟人；灰渡的倖存者，自己還不知道家鄉的名字（這一點不可畫出線索文字）
+- 立繪：neutral
+- 地圖：無聲穀窖院子的路邊，站著不走。輪廓是寬肩、軟簷帽、兩腳分開，主色深藍灰。地圖圖兩腳都穿靴；一腳光著只在插圖 `q5-already-paid--t01` 出現
+- 外觀：`a broad-shouldered miner of forty-four, square clean-shaven face, close-cropped dark brown hair, large reddened ears, old scars on his fingers, thick slate-blue miner coat with leather elbow patches, floppy brown felt hat, much-mended boots, feet planted wide apart, holding a cobbler's needle and waxed thread`
+
+### 提爾 `tir`
+
+走村串鎮的修車輪匠，晚上愛講鬼故事。三十六歲，男，1.82 公尺。
+
+- 臉與髮：又高又瘦，脖子特別長，喉結突出；窄臉、大眼睛，亂翹的淺褐髮，下巴一小撮鬍子
+- 衣著：赭黃色無領短外衣，讓長脖子整段露出來；外罩木屑色皮背心，膝蓋有補丁，厚綁腿
+- 隨身物：背後斜背一只小車輪，腰帶上插著木槌和輻條刨刀
+- 姿態與脾氣：講故事時脖子往前伸、兩手張開；自己嚇到的時候，脖子會整個縮進肩膀裡
+- 關係：和太太一起趕路；和歐麗一個愛編、一個只信數過的
+- 立繪：neutral、surprised（脖子縮起來，肩膀聳到耳朵）
+- 地圖：無聲穀窖大廳北邊，站著不走。輪廓是長脖子加背後一圈車輪，主色赭黃
+- 外觀：`a tall lanky wheelwright of thirty-six with a remarkably long neck and prominent adam's apple, narrow face, big round eyes, tousled light brown hair, a small chin tuft, ochre yellow collarless tunic, sawdust-colored leather vest, patched knees, wrapped leggings, a small wooden cartwheel slung on his back, a mallet at his belt`
+
+### 歐麗 `ollie`
+
+賣了四十年鹽的老婦人，睡不著，替大家守夜記簿子。六十七歲，女，1.52 公尺。
+
+- 臉與髮：圓臉，臉頰被風吹得粗紅，眼袋重但眼神很清醒；頭髮全包在白色粗布頭巾裡，只露出一綹灰髮
+- 衣著：灰白色鹽袋布縫的寬大罩衣，外面交叉綁一條淡藍羊毛披肩；手背被鹽弄得乾裂
+- 隨身物：一只有蓋的灰陶鹽罐；一本用鹽袋麻線縫的小簿子、一截炭筆
+- 姿態與脾氣：盤腿坐著像一只穩穩的甕；不信鬼，也不信別人說的，只信自己數過的
+- 關係：與高原上的鹽販 `salt-peddler` 是不同的人，長相不要相近
+- 立繪：neutral、gentle
+- 地圖：目前只在對話裡出現，地圖上沒有她的立牌，先畫立繪與頭像即可。若日後放上地圖：坐姿，圓胖的甕形，主色灰白配淡藍
+- 外觀：`a round stout old salt-seller woman of sixty-seven, wind-reddened cheeks, heavy eye bags but alert eyes, white coarse headscarf with one grey lock showing, loose off-white smock sewn from salt sacks, pale blue wool shawl crossed over her chest, cracked hands, a lidded grey clay salt jar and a small hand-stitched notebook`
+
+### 古斯 `gus`
+
+趕驢車的三兄妹中的老大。二十九歲，男，1.86 公尺。
+
+- 臉與髮：高個子，長臉、長鼻樑，下巴中間一道淺溝；栗棕短髮梳得整整齊齊
+- 衣著：灰褐色長大衣，每顆扣子都扣上，衣領立得很直；左邊袖口被箱子咬破，用粗線整齊縫好
+- 隨身物：捲得一絲不亂的韁繩；腰間一只給驢子的小燕麥袋
+- 姿態與脾氣：站得直，動作慢，說每個字都像先秤過；怕占人便宜，多拿一根驢毛都不肯
+- 關係：蒂爾達、妮娜的大哥；父親柯本今年秋天過世
+- 立繪：neutral
+- 地圖：無聲穀窖院子西邊，驢子木欄旁，站著不走。輪廓是又高又直的一長條，主色灰褐
+- 外觀：`a very tall upright donkey driver of twenty-nine, long face, long straight nose, cleft chin, neatly combed short chestnut-brown hair, long taupe wool coat with every button fastened and a stiff collar, one torn cuff carefully stitched, a perfectly coiled rein in his hand, a small oat pouch at his belt`
+
+### 蒂爾達 `tilda`
+
+三兄妹的老二，嗓門大得能震下松枝上的雪。二十六歲，女，1.68 公尺。
+
+- 臉與髮：和古斯一樣的長鼻樑與下巴淺溝；濃密的栗棕髮編成一條粗辮，甩在肩後，碎髮亂飛，臉頰紅紅的
+- 衣著：正紅色圍裙，下襬有一排箱子咬出的齒痕；深棕厚毛衣，袖子捲到手肘，厚裙與靴子
+- 隨身物：趕驢用的短木棍，插在圍裙帶子上
+- 姿態與脾氣：兩手叉腰，重心往前；說話本來就大聲，不是在生氣，心軟得快
+- 關係：古斯的妹妹、妮娜的姊姊；驢子走散了都是聽她的聲音找回來
+- 立繪：neutral、surprised
+- 地圖：無聲穀窖院子東邊，箱子與篷車附近，站著不走。輪廓是叉腰的三角形，主色是一大片紅圍裙
+- 外觀：`a sturdy loud-voiced donkey driver woman of twenty-six, long straight nose, cleft chin, rosy cheeks, thick messy chestnut-brown braid over her shoulder, bright red apron with a row of bite marks along the hem, dark brown wool sweater with rolled sleeves, heavy skirt and boots, hands on her hips`
+
+### 妮娜 `nina`
+
+三兄妹的老么，每晚數驢子的人。十二歲，女，1.44 公尺。
+
+- 臉與髮：和哥哥姊姊一樣的栗棕髮與長鼻樑，剪到耳下、別一支小木夾；安靜的大眼睛，臉上幾點雀斑
+- 衣著：哥哥舊外套改的麥黃色外套，袖子還是長了一截、捲了兩圈；灰羊毛圍巾、厚褲襪、小靴子
+- 隨身物：一本用繩子綁起來的小簿子；一根在雪地上寫字的樹枝；口袋露出一截草繩
+- 姿態與脾氣：常蹲著寫寫擦擦，話說得小聲但很準；被打斷就把嘴閉上，走去陪驢子
+- 關係：古斯、蒂爾達的小妹；驢子「等一下」最聽她的
+- 立繪：neutral、sad
+- 地圖：無聲穀窖院子西邊，木欄旁，站著不走。輪廓是孩子的個頭、過大的外套、手拿樹枝，主色麥黃。不可畫得和米菈相近（米菈是黑短髮、紅襪子、提礦燈）
+- 外觀：`a quiet twelve-year-old girl, chin-length chestnut-brown hair held by a small wooden clip, long straight nose, light freckles, large thoughtful eyes, oversized wheat-yellow coat cut down from an adult's with sleeves rolled twice, grey wool scarf, thick stockings, small boots, a string-bound little notebook under her arm, a twig in her hand`
+
+### 佩姬 `peggy`
+
+柯本家從前的鄰居，三十年沒有開門的老太太。六十歲，女，1.62 公尺。
+
+- 臉與髮：瘦、背挺得很直，薄嘴唇抿著；白頭髮盤成一個緊緊的髻，只用一根普通的木簪固定（她的銀梳子三十年前賣掉了，不可畫銀飾）
+- 衣著：洗得發白的紫藤色長外套，深紫圍巾一直拉到下巴；圍巾的穗子上沾著幾根驢毛
+- 隨身物：刷驢子的毛刷；開門之後手上是一支大木勺
+- 姿態與脾氣：下巴抬高，眼睛卻往驢子那邊看；心裡越在意，嘴上越說「順路」
+- 關係：柯本的老鄰居，和三兄妹後來一起上路；母驢「栗子」的主人
+- 立繪：neutral
+- 地圖：無聲穀窖院子，任務完成後才出現在古斯旁邊，站著不走；完成前只在篷車的門縫裡露臉。輪廓是細直的一條加頭頂小圓髻，主色紫藤
+- 外觀：`a lean straight-backed old woman of sixty, white hair in a tight bun fixed with a plain wooden pin, thin pursed lips, chin raised, faded wisteria-purple long coat, deep purple scarf pulled up to her chin with a few donkey hairs on the fringe, holding a donkey grooming brush, no jewelry`
+
+### 胡戈 `hugo`
+
+挖了二十年石頭的礦工，為三支湯勺寫了抗議書。四十二歲，男，1.74 公尺。
+
+- 臉與髮：一大把濃密的紅鬍子蓋到胸口，頭頂的紅髮已經稀了；濃眉，圓鼻頭，額頭常皺著
+- 衣著：磚褐色厚襯衫，前襟繃在大肚子上；深色皮背心，寬皮帶（後來圍裙的帶子不夠長，就綁在這條皮帶上）
+- 隨身物：一只木碗，碗底敲得有點扁
+- 姿態與脾氣：抱著碗，一本正經，像隨時要替大家主持公道；認錯的時候也很乾脆
+- 關係：和老廚子巴特打對臺，後來接過巴特的圍裙
+- 立繪：neutral
+- 地圖：無聲穀窖石門內的大廳南邊，站著不走，任務完成後離開。輪廓是圓桶身形加一片紅鬍子，主色磚褐與火紅。平常不穿圍裙，才不會和巴特混淆
+- 外觀：`a barrel-bellied miner of forty-two, huge bushy red beard down to his chest, thinning red hair, thick eyebrows, round nose, stern righteous frown, brick-brown heavy shirt stretched over his belly, dark leather vest, wide leather belt, holding a wooden bowl`
+

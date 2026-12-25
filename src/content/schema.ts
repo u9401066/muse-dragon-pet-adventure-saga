@@ -220,10 +220,14 @@ function checkNodes(ch: { nodes: Record<string, StoryNode>; startNode?: string |
 const castSchema = z.record(z.string().regex(/^[a-z-]+$/), z.string().min(1).max(8)).optional();
 
 /** 一章一檔 JSON（src/content/story/<chapterId>.json） */
+const curriculumSchema = z.array(z.string().regex(/^[國英數自社健藝綜本] \S+/));
+
 export const storyChapterSchema = z
   .object({
     chapterId: z.string().min(1),
     title: z.string().min(1),
+    /** 對應的課綱條目，「科 代碼」；給編劇與家長頁用，不顯示給孩子 */
+    curriculum: curriculumSchema.optional(),
     /** draft 不進正式遊戲 */
     status: z.enum(['draft', 'published']),
     gradeBand: z.tuple([gradeSchema, gradeSchema]),
@@ -436,6 +440,8 @@ export const zoneSchema = z
     epigraph: z.string().min(1).max(30).optional(),
     /** 一字一格：# 山壁 T 樹 ~ 水 H 建築（皆不可走） . 草地 = 路 : 石板 B 橋；W _ D 只用在室內 */
     rows: z.array(z.string().regex(/^[#T~H.=:BW_D]+$/)).min(1),
+    /** 戶外的地面；不寫就是草地 */
+    ground: z.literal('snow').optional(),
     spawn: pointSchema,
     lamp: pointSchema,
     objects: z.array(zoneObjectSchema),
@@ -474,6 +480,8 @@ export const questSchema = z
     questId: z.string().regex(/^[qm][3-7]-[a-z0-9-]+$/),
     title: z.string().min(1).max(12),
     grade: gradeSchema,
+    /** 對應的課綱條目，「科 代碼」；給編劇與家長頁用，不顯示給孩子 */
+    curriculum: curriculumSchema.min(1),
     /** main 主線、greywater 灰渡的人、daily 尋常日子、companion 夥伴與龍 */
     thread: z.enum(['main', 'greywater', 'daily', 'companion']),
     /** 主線的第幾幕；第一幕寫在 story/ */
@@ -574,9 +582,23 @@ export const shopFileSchema = z.object({
     id: z.string().min(1), name: z.string().min(1), keeper: z.string().min(1), greeting: z.string().min(1), thanks: z.string().min(1),
     /** 賣海語的攤子可以議價 */
     haggle: z.boolean(), stock: z.array(z.string()).min(1),
+    /** 走到那個地區才買得到的當地貨 */
+    local: z.record(z.string(), z.array(z.string()).min(1)).optional(),
   })).min(1),
 });
 export type Shop = z.infer<typeof shopFileSchema>['shops'][number];
+
+/** 物品來源：箱子與劇本以外，東西從哪裡來（docs/items.md）。placed 是已經排好來源的物品包 */
+export const findFileSchema = z.object({
+  placed: z.array(z.string()),
+  /** 對手復名後留下的材料 */
+  foes: z.record(z.string(), z.string()),
+  /** 章節或支線結尾的答謝 */
+  endings: z.record(z.string(), z.array(z.string()).min(1)),
+  /** 地區 → 物件 → 第一次仔細看時發現的東西 */
+  spots: z.record(z.string(), z.record(z.string(), z.string())),
+});
+export type Finds = z.infer<typeof findFileSchema>;
 
 /** 議價：聽懂芬恩的海語，當天打九折 */
 export const haggleFileSchema = z.object({

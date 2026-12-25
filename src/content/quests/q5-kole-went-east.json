@@ -1,6 +1,7 @@
 {
   "questId": "q5-kole-went-east",
   "title": "寇爾往東去了",
+  "curriculum": ["國 Bb-III-2", "綜 Ba-III-2"],
   "grade": 5,
   "thread": "greywater",
   "status": "published",

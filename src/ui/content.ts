@@ -1,5 +1,6 @@
 /** 內容載入：JSON 經 Zod 驗證後才進遊戲。地圖與物品一開始就在，劇本與題庫由 packs.ts 分包加入 */
 import { chapters as listed } from '../content/catalog.ts';
+import findJson from '../content/finds.json';
 import foeJson from '../content/foes.json';
 import gearJson from '../content/gear.json';
 import { files as goods } from '../content/goods/index.ts';
@@ -9,7 +10,7 @@ import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import { files as zoneFiles } from '../content/maps/index.ts';
 import type { Pack } from '../content/pack.ts';
-import { foeFileSchema, haggleFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, setFileSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema, type Foe, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type StoryChapter, type StoryNode, type Zone } from '../content/schema.ts';
+import { findFileSchema, foeFileSchema, haggleFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, setFileSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema, type Foe, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type StoryChapter, type StoryNode, type Zone } from '../content/schema.ts';
 import setJson from '../content/sets.json';
 import shopJson from '../content/shops.json';
 import type { Difficulty } from '../engine/battle.ts';
@@ -56,6 +57,9 @@ const items = new Map<string, Item>([...itemFileSchema.parse(itemJson).items, ..
 export const itemById = (id: string): Item | undefined => items.get(id);
 export const { sets } = setFileSchema.parse(setJson);
 const { shops } = shopFileSchema.parse(shopJson);
+const finds = findFileSchema.parse(findJson);
+/** 這個東西仔細看會發現什麼 */
+export const foundAt = (zone: string, object: string): string | undefined => finds.spots[zone]?.[object];
 const { haggles } = haggleFileSchema.parse(haggleJson);
 
 const banks: QuestionFile[] = [];
@@ -135,12 +139,16 @@ export const content: Content = {
     if (n?.type !== 'ending') return undefined;
     const got = { coins: 0, items: [] as string[], quest: !!quest && quest.thread !== 'main' };
     for (const r of n.rewards ?? []) { if (r.kind === 'coins') got.coins += r.amount; if (r.kind === 'item') got.items.push(r.id); }
+    got.items.push(...(finds.endings[chapter] ?? []));
     return got;
   },
   item: itemById,
   sets,
   shop: (id) => shops.find((s) => s.id === id),
+  leaves: (foe) => finds.foes[foe],
   chest(zone, object) {
+    const found = foundAt(zone, object);
+    if (found) return { coins: 0, items: [found] };
     const loot = [...zones.filter((z) => z.id === zone).flatMap(objectsOf), ...quests.filter((q) => q.zone === zone).flatMap((q) => q.adds ?? [])].find((o) => o.id === object)?.loot;
     return loot && { coins: loot.coins ?? 0, items: loot.items ?? [] };
   },

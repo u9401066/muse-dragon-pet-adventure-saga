@@ -42,6 +42,8 @@
 
 ## 文件索引
 
+- [docs/quest-progress.md](docs/quest-progress.md)：任務寫到哪、連續任務、課綱涵蓋（自動產生）
+- [docs/scene-objects.md](docs/scene-objects.md)：每個場景的人物、物件、觸發與缺圖（自動產生）
 - [docs/playtest.md](docs/playtest.md) — 試玩版：怎麼執行、怎麼裝進 space
 - [docs/platform.md](docs/platform.md) — 平台與備用入口、大小控制
 - [docs/portrait-list.md](docs/portrait-list.md)：還缺的劇情立繪與每人特徵

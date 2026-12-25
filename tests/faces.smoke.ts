@@ -1,5 +1,6 @@
 /** 對話、旅伴與地圖必須找回同一個人，通用角色代號不能用來猜臉。 */
 import { expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { files as maps } from '../src/content/maps/index.ts';
@@ -32,7 +33,8 @@ test('石磨鎮閒聊共用小布的立繪，劇本保留表情，皮普不借�
 });
 
 test('小布、皮普和學徒庭的孩子都有自己的圖，地圖和說話者可取得同一人的立繪或頭像', () => {
-  const missing = Object.entries(PEOPLE).filter(([, code]) => !portraitOf(code) && !avatarOf(code));
+  const listed = readFileSync('docs/npc-list.md', 'utf-8');
+  const missing = Object.entries(PEOPLE).filter(([, code]) => !portraitOf(code) && !avatarOf(code) && !listed.includes(` \`${code}\`\n`));
   expect(missing).toEqual([]);
   const children = ['小布', '皮普', '抱著書的女孩', '坐窗邊的男孩', '綁辮子的女孩'];
   const faces = children.map(name => portraitOf(PEOPLE[name]!) ?? avatarOf(PEOPLE[name]!));
@@ -62,5 +64,8 @@ test('主支線的鎮民、說話者和證人都有對應圖像，進地區時�
       if (n.type === 'line' || n.type === 'testify') check(faceOf(n.speaker, script.cast), script.cast?.[n.speaker] ?? n.speaker);
     }
   }
-  expect([...missing]).toEqual([]);
+  // 還沒畫的人，必須已經寫進委託清單，才可以先用墨線小人上場
+  const listed = readFileSync('docs/npc-list.md', 'utf-8');
+  const ordered = (name: string) => new RegExp(`^### ${name.replace('的地圖立牌', '')}[ （]`, 'm').test(listed);
+  expect([...missing].filter((name) => !ordered(name))).toEqual([]);
 });

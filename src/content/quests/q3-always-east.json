@@ -1,6 +1,7 @@
 {
   "questId": "q3-always-east",
   "title": "總是往東坐",
+  "curriculum": ["社 Aa-II-2"],
   "grade": 3,
   "thread": "greywater",
   "status": "published",

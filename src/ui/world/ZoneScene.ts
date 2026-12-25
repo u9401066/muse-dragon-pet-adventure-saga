@@ -4,7 +4,7 @@ import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
 import { foes } from '../content.ts';
 import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
 import { isTooHard } from '../../engine/foe.ts';
-import { atGate, doorstep, gatesOf, groundAt, isBlocked, roomZone, routeTo, safePosition, standTiles, step, TILE, type Gate } from '../../engine/map.ts';
+import { atGate, nearest, doorstep, gatesOf, groundAt, isBlocked, roomZone, routeTo, safePosition, standTiles, step, TILE, type Gate } from '../../engine/map.ts';
 import { Air, drawAir, frameAir, type Lights } from './air.ts';
 import { Clues } from './clues.ts';
 import { drawGround, drawRoom } from './ground.ts';
@@ -86,7 +86,10 @@ export class ZoneScene extends Phaser.Scene {
     this.cameras.main.setZoom(dpr).setBackgroundColor(room ? '#17110c' : '#6f7a45');
 
     const lights: Lights = { windows: [], fires: [], chimneys: [] };
-    const ground = this.add.image(0, 0, props.make(`${data.zone.id}-${room ?? 'ground'}`, () => (room ? drawRoom(map, 2, props.tile) : drawGround(map, map.rows.length + SOUTH, 2, props.tile)))).setOrigin(0).setScale(0.5).setDepth(-10);
+    // 只延伸塔後方的山壁，保留所有事件與碰撞座標。
+    const north = this.northRows;
+    const floor = north ? { ...map, rows: [...Array<string>(north).fill(map.rows[0]!), ...map.rows] } : map;
+    const ground = this.add.image(0, -north * TILE, props.make(`${data.zone.id}-${room ?? 'ground'}`, () => (room ? drawRoom(map, 2, props.tile) : drawGround(floor, floor.rows.length + SOUTH, 2, props.tile)))).setOrigin(0).setScale(0.5).setDepth(-10);
     if (!room) { this.tinted.push(ground); this.wilds(); this.light(data.zone.lamp, lights); }
     for (const o of map.objects) this.place(o, lights);
 
@@ -103,7 +106,7 @@ export class ZoneScene extends Phaser.Scene {
     }
     this.air = new Air(this, data.still, data.restored, !!room, lights, this.gates, W, H);
     this.frame(W, H, !!room);
-    this.cameras.main.startFollow(this.party, true, 0.14, 0.14);
+    this.cameras.main.startFollow(this.party, true, 0.14, 0.14, 0, north * 20);
     this.cameras.main.centerOn(at[0], at[1]);
     if (!data.still && (room || data.back) && !data.quiet) this.cameras.main.fadeIn(260, 18, 11, 6);
     const resize = () => this.frame(W, H, !!room);
@@ -127,10 +130,16 @@ export class ZoneScene extends Phaser.Scene {
     else if (room) emit('arrive', { name: map.name, line: '' });
   }
 
+  private get northRows(): number { return !this.d.room && this.d.zone.id === 'everlight' ? 2 : 0; }
+
   /** 鏡頭範圍：讓房間落在提示列與操作鈕之間 */
   private frame(W: number, H: number, indoors: boolean): void {
     const cam = this.cameras.main, w = this.scale.width / this.d.dpr, h = this.scale.height / this.d.dpr;
-    if (!indoors) { cam.setBounds(0, 0, W, H + SOUTH * TILE); return; }
+    if (!indoors) {
+      const north = this.northRows * TILE;
+      cam.setBounds(0, -north, W, H + SOUTH * TILE + north);
+      return;
+    }
     const gap = Math.max(0, h - HUD_TOP - HUD_BOTTOM - H) / 2, side = Math.max(0, w - W) / 2;
     cam.setBounds(-side, -HUD_TOP - gap, W + side * 2, H + HUD_TOP + HUD_BOTTOM + gap * 2);
   }
@@ -471,21 +480,8 @@ export class ZoneScene extends Phaser.Scene {
 
   /** 手邊最近、可以互動的東西；站在門口時門優先 */
   private closest(x: number, y: number): Near | null {
-    let best: Near | null = null, bestD = 54, goal: Near | null = null, goalD = 60, atDoor = false;
-    for (const g of this.gates) if (atGate(g, x, y)) { atDoor = true; best = g; bestD = g.to === 'kingdom' ? 0 : Math.hypot(x - g.x, y - g.y) - 20; }
-    for (const o of this.map.objects) {
-      if (o.kind === 'foe' && this.d.calmed.includes(o.id)) continue;
-      if (this.underground(o) && o !== this.scent?.o) continue;
-      const a = this.actors.find((e) => e.o === o), [w, h] = o.size ?? [1, 1];
-      const l = a ? a.img.x : o.at[0] * TILE + (o.size ? 0 : TILE / 2), t = a ? a.img.y - 20 : o.at[1] * TILE + (o.size ? 0 : TILE / 2);
-      const r = o.size ? l + w * TILE : l, b = o.size ? t + h * TILE : t;
-      let d = Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
-      if (o.kind === 'building') d += 14;
-      if (o.kind === 'npc') d -= 18; // 人站在桌邊時，先和人說話
-      // 目標在手邊就先給目標，不會被旁邊的桌椅搶走
-      if (this.targets.has(o.id) && d < goalD) { goal = o; goalD = d; }
-      if (d < bestD) { best = o; bestD = d; }
-    }
-    return atDoor ? best : goal ?? best;
+    return nearest(this.map.objects, this.gates, x, y, this.targets,
+      (o) => (o.kind === 'foe' && this.d.calmed.includes(o.id)) || (this.underground(o) && o !== this.scent?.o),
+      (o) => { const a = this.actors.find((e) => e.o === o); return a && { x: a.img.x, y: a.img.y - 20 }; });
   }
 }

@@ -1,52 +1,125 @@
-/** 行囊：穿戴裝備、使用旅途用品、擺設龍巢（docs/items.md） */
-import { useState } from 'react';
+/** 行囊：穿戴裝備、使用旅途用品、擺設龍巢（docs/items.md）。版面與圖由 Codex 設計（assets/items/pack/README.md） */
+import { useRef, useState, type CSSProperties } from 'react';
 import type { Item } from '../content/schema.ts';
-import { cursed, perkText, setsWorn, sideText } from '../engine/gear.ts';
+import { cursed, perksOf, perkText, setsWorn, sideText, type Perks } from '../engine/gear.ts';
 import type { GameAction, Result } from '../save/actions.ts';
-import { DRAGON_SLOTS, SLOTS, type SaveData, type Slot } from '../save/types.ts';
+import { DRAGON_SLOTS, type SaveData, type Slot } from '../save/types.ts';
+import { ACTOR_ART, dragonActor, lookTextures, mountOf, wornItems } from './battle-art.ts';
 import { itemById, sets } from './content.ts';
 import { iconOf, slotIcon } from './item-art.ts';
+import { dragonImage } from './Nest.tsx';
+import bagArt from '../../assets/items/pack/art/bag.webp';
+import coins from '../../assets/items/pack/art/coins.webp';
+import corner from '../../assets/items/pack/art/corner.webp';
+import dark from '../../assets/items/pack/art/dark.webp';
+import hall from '../../assets/items/pack/art/hall.webp';
+import knight from '../../assets/items/pack/art/knight.webp';
+import label from '../../assets/items/pack/art/label.webp';
+import pocket from '../../assets/items/pack/art/pocket.webp';
+import red from '../../assets/items/pack/art/red.webp';
+import socket from '../../assets/items/pack/art/socket.webp';
+import stone from '../../assets/items/pack/art/stone.webp';
 
 const SLOT_NAME: Record<Slot, string> = { weapon: '劍', shield: '盾', helm: '頭盔', armor: '鎧甲', gloves: '手套', boots: '靴子', belt: '腰帶', charm: '飾品', ring: '戒指', cape: '披風', bell: '鈴', crest: '額飾' };
-const TABS = [['gear', '裝備'], ['tool', '用品'], ['food', '食物'], ['decor', '擺設'], ['material', '材料'], ['keepsake', '見聞']] as const;
+const TABS = [['gear', '裝備'], ['food', '食物'], ['tool', '用品'], ['decor', '擺設'], ['material', '材料'], ['keepsake', '見聞']] as const;
 const USE = { hint: '喚名時使用，劃掉一個錯誤選項。', heal: '喚名時使用，恢復 40 點體力。', home: '立刻回到長明城。' } as const;
-const EMPTY = { gear: '還沒有裝備。燭火商鋪、芬恩的攤子和旅途中的箱子裡都找得到。', tool: '行囊裡沒有旅途用品。', food: '乾糧袋是空的。', decor: '還沒有擺設。擺出來的東西會出現在龍巢裡。', material: '還沒有材料。', keepsake: '路上遇到值得留下的小東西，會收在這裡。' };
+const EMPTY = { gear: '沒有收著的裝備。商店、箱子和幫助過的人，都可能給你一件。', tool: '行囊裡沒有旅途用品。', food: '乾糧袋是空的。', decor: '還沒有擺設。擺出來的東西會出現在龍巢裡。', material: '還沒有材料。想起名字的對手，會留下一點東西給你。', keepsake: '還沒有撿到什麼。旅途上多翻翻、多看看。' } as const;
+const RACK: Record<'sylvie' | 'dragon', readonly [readonly Slot[], readonly Slot[]]> = { sylvie: [['helm', 'armor', 'weapon', 'gloves', 'boots'], ['charm', 'ring', 'shield', 'belt']], dragon: [['crest', 'cape'], ['bell']] };
+const TOTAL: readonly [keyof Perks, string][] = [['slash', '劍技傷害'], ['breath', '龍息傷害'], ['guard', '減少受到的傷害'], ['time', '作答時間'], ['pace', '走路速度'], ['sight', '探路範圍'], ['stars', '開戰的星星'], ['hint', '劃掉錯誤選項'], ['berry', '多得的星莓']];
+const COUNTED: readonly (keyof Perks)[] = ['stars', 'hint', 'berry'];
+const ART = Object.fromEntries(Object.entries({ corner, dark, hall, label, pocket, red, socket, stone }).map(([k, url]) => [`--${k}`, `url("${url}")`])) as CSSProperties;
 
 export function describe(item: Item): string {
   return item.kind === 'gear' ? perkText(item) : item.kind === 'tool' ? USE[item.use] : item.kind === 'food' ? `飽食 +${item.effect.hunger}　心情 +${item.effect.mood}` : item.kind === 'material' ? '鍛造用的材料。' : item.kind === 'keepsake' ? item.story : '擺在龍巢裡。';
 }
-export function ItemCard({ item, note, lifted, children }: { item: Item; note?: string | undefined; lifted?: readonly string[]; children: React.ReactNode }) {
-  const curse = item.kind === 'gear' ? item.curse : undefined, bound = cursed(item, lifted ?? []);
-  return <article className="item"><img className={bound ? 'bound' : ''} src={iconOf(item)} alt="" /><div><b>{curse && !bound ? curse.trueName : item.name}{note && <small>{note}</small>}</b><p>{describe(item)}</p>{bound && <p className="curse">被詛咒：{sideText(curse!.side)}，戴上就脫不下來</p>}<p className="soft">{curse && !bound ? curse.text : item.text}</p></div><div className="do">{children}</div></article>;
+const titleOf = (item: Item, lifted: readonly string[]): string => (item.kind === 'gear' && item.curse && !cursed(item, lifted) ? item.curse.trueName : item.name);
+/** 商店的一列 */
+export function ItemCard({ item, note, children }: { item: Item; note?: string | undefined; children: React.ReactNode }) {
+  return <article className="item"><img src={iconOf(item)} alt="" /><div><b>{item.name}{note && <small>{note}</small>}</b><p>{describe(item)}</p><p className="soft">{item.text}</p></div><div className="do">{children}</div></article>;
 }
 
+/** 少年龍：與戰鬥共用待機圖和裝備掛點（畫布 1200×1024，出自 Codex 的 Dressing） */
+function Grown({ save }: { save: SaveData }) {
+  const { stage, look } = save.dragon, actor = dragonActor(stage);
+  return <div className="grown"><img src={lookTextures(stage, look)[0]?.[1] ?? ACTOR_ART[actor]!.poses.idle} alt="" />{wornItems(save.equipment).map((g) => {
+    const m = mountOf(`${actor}-idle`, g);
+    return m && <img key={g.id} src={g.url} alt="" style={{ left: `${(m.x - m.width * m.originX) / 12}%`, top: `${(m.y - m.width * m.originY) / 10.24}%`, width: `${m.width / 12}%`, transformOrigin: `${m.originX * 100}% ${m.originY * 100}%`, transform: `rotate(${m.angle}rad)` }} />;
+  })}</div>;
+}
+type Panel = { item: string } | { slot: Slot } | 'stats';
 export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; act: (a: GameAction) => Result; /** 開始解咒戰 */ onLift: (item: string) => void; onHome: (item: string) => void; onClose: () => void }) {
+  const [who, setWho] = useState<'sylvie' | 'dragon'>('sylvie');
   const [tab, setTab] = useState<Item['kind']>('gear');
+  const [panel, setPanel] = useState<Panel | null>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const { equipment, dragon } = save, { lifted } = save.progress;
+  const wearing = (s: Slot): Item | undefined => (equipment[s] ? itemById(equipment[s]) : undefined);
+  const worn = (id: string) => Object.values(equipment).includes(id), stuck = (s: Slot) => cursed(wearing(s), lifted);
   const own = save.inventory.flatMap(({ item, count }) => { const i = itemById(item); return i && count > 0 ? [{ i, count }] : []; });
-  const list = own.filter((o) => o.i.kind === tab);
-  const { lifted } = save.progress, stuck = (i: Item) => i.kind === 'gear' && cursed(itemById(save.equipment[i.slot] ?? ''), lifted);
-  const worn = (id: string) => Object.values(save.equipment).includes(id);
+  // 穿在身上的看上面的格子，下面只列收著的
+  const list = own.filter(({ i }) => i.kind === tab && !(i.kind === 'gear' && worn(i.id)));
+  const run = (a: GameAction, slot?: Slot) => { if (act(a).refused === null) { setPanel(null); if (slot) setWho(DRAGON_SLOTS.includes(slot) ? 'dragon' : 'sylvie'); } };
+  const swap = () => setWho(who === 'sylvie' ? 'dragon' : 'sylvie'), name = who === 'sylvie' ? '希爾薇' : dragon.name;
+  const cell = (s: Slot) => { const g = wearing(s); return (
+    <button key={s} type="button" className={`socket${g ? '' : ' empty'}`} aria-label={`${SLOT_NAME[s]}，${g ? titleOf(g, lifted) : '沒有穿戴'}`} onClick={() => setPanel(g ? { item: g.id } : { slot: s })}>
+      <img className={cursed(g, lifted) ? 'bound' : ''} src={g ? iconOf(g) : slotIcon(s)} alt="" />{!g && <span>{SLOT_NAME[s]}</span>}
+    </button>); };
+  /** 立繪上看得到的裝備；額飾還沒有配合立繪的圖，只看格子。少年龍以後改用戰鬥的姿勢與掛點 */
+  const small = dragonActor(dragon.stage) === 'dragon', shown: readonly Slot[] = who === 'sylvie' ? ['charm', 'weapon', 'shield'] : small ? ['cape', 'bell'] : [];
+
+  const body = (p: Panel) => {
+    if (p === 'stats') {
+      const sum = perksOf(equipment, itemById, lifted, sets), rows = TOTAL.filter(([k]) => sum[k] !== 0), suits = setsWorn(equipment, itemById, sets);
+      return <><h2>全身裝備的力量</h2>
+        {rows.length ? rows.map(([k, t]) => <p className="line" key={k}>{t}<strong>{sum[k] > 0 && '+'}{COUNTED.includes(k) ? sum[k] : `${Math.round(sum[k] * 100)}%`}</strong></p>) : <p>還沒有穿上裝備。</p>}
+        {suits.map((s) => <p key={s.name} className="compare"><b>{s.name}</b>　{s.count} 件{s.text && <><br />{s.text}</>}</p>)}</>;
+    }
+    if ('slot' in p) {
+      const fits = own.filter(({ i }) => i.kind === 'gear' && i.slot === p.slot);
+      return <><h2>{SLOT_NAME[p.slot]}</h2>{fits.length === 0 ? <p>行囊裡還沒有合適的{SLOT_NAME[p.slot]}。</p> : fits.map(({ i }) => (
+        <button key={i.id} type="button" className="pick" onClick={() => setPanel({ item: i.id })}><img src={iconOf(i)} alt="" /><span>{titleOf(i, lifted)}<small>{describe(i)}</small></span></button>))}</>;
+    }
+    const i = itemById(p.item), count = own.find((o) => o.i.id === p.item)?.count ?? 0;
+    if (!i) return null;
+    const gear = i.kind === 'gear' ? i : null, on = worn(i.id), old = gear && !on ? wearing(gear.slot) : undefined, bound = cursed(i, lifted);
+    const placed = save.nest.includes(i.id), fits = gear && on ? own.filter((o) => o.i.kind === 'gear' && o.i.slot === gear.slot && o.i.id !== i.id).length : 0;
+    return <>
+      <div className="focus"><img className={bound ? 'bound' : ''} src={iconOf(i)} alt="" /><div>
+        <small>{gear ? `${DRAGON_SLOTS.includes(gear.slot) ? dragon.name : '希爾薇'}的${SLOT_NAME[gear.slot]}${on ? '　穿戴中' : ''}` : `有 ${count} 個`}</small>
+        <h2>{titleOf(i, lifted)}</h2>{i.kind !== 'keepsake' && <strong>{describe(i)}</strong>}</div></div>
+      <p>{gear?.curse && !bound ? gear.curse.restored : i.text}</p>
+      {i.kind === 'keepsake' && <p className="memo">{i.story}</p>}
+      {bound && <p className="warn">被詛咒：{sideText(gear!.curse!.side)}，戴上就脫不下來。贏得解咒戰，才會知道它原本是什麼。</p>}
+      {old && <p className="compare">現在穿的是{titleOf(old, lifted)}<br />{describe(old)}</p>}
+      {old && gear && stuck(gear.slot) && <p className="warn">{SLOT_NAME[gear.slot]}被詛咒鎖住了，要先解咒才能換。</p>}
+      <div className="actions">
+        {bound && <button type="button" className="slab red" onClick={() => onLift(i.id)}>解咒</button>}
+        {gear && on && fits > 0 && !bound && <button type="button" className="slab" onClick={() => setPanel({ slot: gear.slot })}>換一件</button>}
+        {gear && <button type="button" className={bound ? 'slab' : 'slab red'} disabled={stuck(gear.slot)} onClick={() => run({ type: 'equip', item: i.id }, gear.slot)}>{on ? '脫下' : old ? '換上' : '穿上'}</button>}
+        {i.kind === 'decor' && <button type="button" className="slab red" disabled={!placed && save.nest.length >= 3} onClick={() => run({ type: 'place', item: i.id })}>{placed ? '從龍巢收起' : save.nest.length >= 3 ? '龍巢擺滿了' : '擺進龍巢'}</button>}
+        {i.kind === 'food' && <button type="button" className="slab red" onClick={() => run({ type: 'feed', item: i.id })}>餵{dragon.name}</button>}
+        {i.kind === 'tool' && i.use === 'home' && <button type="button" className="slab red" onClick={() => onHome(i.id)}>使用</button>}
+      </div></>;
+  };
+
   return (
-    <section className="sheet bag">
-      <div className="top"><h2>行囊</h2><span className="coins">{save.player.coins} 金幣</span></div>
-      {([['希爾薇', SLOTS.filter((s) => !DRAGON_SLOTS.includes(s))], ['幼龍', DRAGON_SLOTS]] as const).map(([who, list]) => <div key={who} className="wear"><span>{who}</span><div className="slots">{list.map((s) => {
-        const g = save.equipment[s] ? itemById(save.equipment[s]) : undefined;
-        return <div key={s} className={g ? 'on' : ''}><img src={g ? iconOf(g) : slotIcon(s)} alt="" /><span>{SLOT_NAME[s]}</span></div>;
-      })}</div></div>)}
-      {tab === 'gear' && setsWorn(save.equipment, itemById, sets).map((s) => <p key={s.name} className="soft">{s.name}　{s.count} 件{s.text && `：${s.text}`}</p>)}
-      <div className="tabs" role="tablist">{TABS.map(([k, t]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{t}</button>)}</div>
-      <div className="scroll">
-        {list.length === 0 && <p className="soft">{EMPTY[tab]}</p>}
-        {list.map(({ i, count }) => (
-          <ItemCard key={i.id} item={i} lifted={lifted} note={i.kind === 'gear' ? `${SLOT_NAME[i.slot]}` : `×${count}`}>
-            {cursed(i, lifted) && <button type="button" className="quiet curse" onClick={() => onLift(i.id)}>解咒</button>}
-            {i.kind === 'gear' && <button type="button" className={worn(i.id) ? 'quiet on' : 'quiet'} disabled={stuck(i)} onClick={() => act({ type: 'equip', item: i.id })}>{worn(i.id) ? '脫下' : '穿上'}</button>}
-            {i.kind === 'decor' && <button type="button" className={save.nest.includes(i.id) ? 'quiet on' : 'quiet'} disabled={!save.nest.includes(i.id) && save.nest.length >= 3} onClick={() => act({ type: 'place', item: i.id })}>{save.nest.includes(i.id) ? '收起' : '擺出'}</button>}
-            {i.kind === 'food' && <button type="button" className="quiet" onClick={() => act({ type: 'feed', item: i.id })}>餵龍</button>}
-            {i.kind === 'tool' && i.use === 'home' && <button type="button" className="quiet" onClick={() => onHome(i.id)}>使用</button>}
-          </ItemCard>))}
+    <section className="pack" style={ART} aria-label="行囊">
+      <header><img src={bagArt} alt="" /><h2>行囊</h2><span className="coins" aria-label={`${save.player.coins} 金幣`}><img src={coins} alt="" />{save.player.coins}</span></header>
+      <div className="stand">
+        <div className={who === 'sylvie' ? 'actor' : 'actor dragon'} aria-hidden="true">{who === 'dragon' && !small ? <Grown save={save} /> : <img className="base" src={who === 'sylvie' ? knight : dragonImage(dragon.stage, 'neutral', dragon.look)} alt="" />}
+          {shown.map((s) => { const g = wearing(s); return g && <img key={s} className={s} src={iconOf(g)} alt="" />; })}</div>
+        <div className="rack">{RACK[who][0].map(cell)}</div>
+        <div className="rack">{RACK[who][1].map(cell)}<button type="button" className="socket stats" aria-label="全身裝備的力量" onClick={() => setPanel('stats')}><i /><i /><i /></button></div>
+        <div className="who"><button type="button" aria-label="換一位旅伴" onClick={swap}>◀</button><button type="button" className="tag" aria-label={`正在看${name}，換一位旅伴`} onClick={swap}>{name}</button><button type="button" aria-label="換一位旅伴" onClick={swap}>▶</button></div>
       </div>
-      <button type="button" className="go" onClick={onClose}>收好行囊</button>
+      <div className="kinds" role="tablist">{TABS.map(([k, t]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => { setTab(k); grid.current?.scrollTo(0, 0); }}>{t}</button>)}</div>
+      <div className="grid" ref={grid}>
+        {list.length === 0 && <p>{EMPTY[tab]}</p>}
+        {list.map(({ i, count }) => <button key={i.id} type="button" className="tile" aria-label={`${titleOf(i, lifted)}${count > 1 ? `，${count} 個` : ''}`} onClick={() => setPanel({ item: i.id })}>
+          <img className={cursed(i, lifted) ? 'bound' : ''} src={iconOf(i)} alt="" />{count > 1 && <span>{count}</span>}{save.nest.includes(i.id) && <em>已擺出</em>}</button>)}
+      </div>
+      <footer><button type="button" className="slab red" onClick={onClose}>收好行囊</button></footer>
+      {panel && <div className="veil" onClick={(e) => { if (e.target === e.currentTarget) setPanel(null); }}><div className="board" role="dialog" aria-modal="true">{body(panel)}<button type="button" className="close" aria-label="關閉" autoFocus onClick={() => setPanel(null)}>×</button></div></div>}
     </section>
   );
 }

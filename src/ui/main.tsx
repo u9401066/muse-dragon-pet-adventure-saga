@@ -2,7 +2,9 @@
 import { createRoot } from 'react-dom/client';
 import type { Backend } from '../save/book.ts';
 import { App } from './App.tsx';
+import '../../assets/ui/controls.ts';
 import './game.css';
+import './pack.css';
 import './battle.css';
 
 /** 放在 iframe 裡時，外層網頁可先設定 iframe.gameBackend（Muse space，見 docs/playtest.md） */

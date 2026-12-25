@@ -69,6 +69,8 @@ export interface Content {
   chest(zone: string, object: string): Loot | undefined;
   /** 某一天的議價題 */
   haggle(date: string, grade: number): Haggle;
+  /** 對手復名後留下的材料 */
+  leaves?(foe: string): string | undefined;
 }
 export interface Loot { coins: number; items: string[] }
 
@@ -84,6 +86,8 @@ export const taipeiDate = (now: Date): string => new Date(now.getTime() + 8 * 36
 export const countOf = (save: SaveData, item: string): number => save.inventory.find((i) => i.item === item)?.count ?? 0;
 export const berries = (save: SaveData): number => countOf(save, BERRY);
 /** 聽寫只看字母，不計大小寫與前後空白 */
+/** 店裡的貨；不給地區時列出全部當地貨 */
+export const stockOf = (shop: Shop, zone?: string): string[] => [...(zone ? shop.local?.[zone] ?? [] : Object.values(shop.local ?? {}).flat()), ...shop.stock];
 export const spelled = (s: string): string => s.trim().toLowerCase().replaceAll('’', "'");
 export const NEST_MAX = 3;
 /** 議價成功當天九折，無條件進位 */
@@ -169,6 +173,8 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
         save.sylvie.battleXp += gains.xp;
         save.sylvie.level = sylvieLevel(save.sylvie.knightXp, save.sylvie.battleXp);
       } else if (add(save.daily.practiced, action.foe)) { gains.berries = REWARD.practiceBerries + bonus; gains.coins = REWARD.practiceCoins; }
+      // 第一次復名，以及每天第一次練習，都會留下一份材料
+      if (gains.coins > 0) { const left = content.leaves?.(action.foe); if (left) loot({ coins: 0, items: [left] }); }
       // 請久沒用的氣息回來，不用扣分催孩子練弱科
       if (rested) { gains.berries += REWARD.restedBerries; save.daily.rested = true; }
       progress.breathed[breath] = today;
@@ -217,7 +223,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     }
     case 'buy': {
       const shop = content.shop(action.shop), item = content.item(action.item);
-      if (!shop?.stock.includes(action.item) || !item?.price) return refuse('unknown');
+      if (!shop || !stockOf(shop).includes(action.item) || !item?.price) return refuse('unknown');
       if (item.kind === 'gear' && countOf(save, item.id) > 0) return refuse('owned');
       const cost = priceFor(save, shop, item, now);
       if (save.player.coins < cost) return refuse('poor');
