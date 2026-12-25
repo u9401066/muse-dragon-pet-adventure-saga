@@ -68,6 +68,19 @@ describe('smoke：存檔', () => {
     const old = read('legacy/v1-midgame') as SaveData, now = parseSave(old);
     expect(now).toMatchObject({ version: 3, equipment: { weapon: null }, nest: [], daily: { haggled: null }, dragon: bare(old), sylvie: old.sylvie, inventory: old.inventory, player: { coins: 640, mapPos: null }, progress: { lighthouses: 1, seen: {}, wrongBook: old.progress.wrongBook } });
   });
+  test('換版不掉進度：space 第一次安裝的版本（46ac2c3）存的檔，每一項都還在', () => {
+    const old = read('legacy/v3-first-install') as SaveData, now = parseSave(old), lost: string[] = [];
+    const walk = (was: unknown, is: unknown, at: string): void => {
+      if (was && typeof was === 'object') for (const [k, v] of Object.entries(was)) walk(v, (is as Record<string, unknown> | undefined)?.[k], `${at}.${k}`);
+      // 龍的路線改成氣息，舊欄位不再使用
+      else if (was !== is && at !== '.dragon.lineage') lost.push(at);
+    };
+    walk(old, now, '');
+    expect(lost).toEqual([]);
+    expect([now.player.coins, now.progress.restored.length, now.progress.story['ch-g5-silent-granary']!.beat]).toEqual([638, 3, 1]);
+    // 新版存下去再讀回來也一樣
+    expect(parseSave(JSON.parse(JSON.stringify(now)))).toEqual(now);
+  });
   test('壞檔與較新版本會丟出錯誤，不會變成空白存檔', () => {
     for (const bad of [null, {}, 'x', { version: 2 }, { version: 3 }, { version: 4 }, { ...defaultSave(), dragon: null }]) expect(() => parseSave(bad)).toThrow();
   });

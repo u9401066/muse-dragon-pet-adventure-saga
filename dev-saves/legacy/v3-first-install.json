@@ -1,0 +1,182 @@
+{
+ "version": 3,
+ "player": {
+  "name": "測試龍",
+  "grade": 3,
+  "coins": 638,
+  "mapPos": {
+   "zone": "millstone",
+   "at": [
+    480,
+    600
+   ]
+  }
+ },
+ "dragon": {
+  "name": "小傢伙",
+  "stage": "hatchling",
+  "lineage": null,
+  "needs": {
+   "hunger": 100,
+   "energy": 80,
+   "mood": 79,
+   "bond": 12
+  },
+  "xp": 305,
+  "location": "long-chao",
+  "locationSince": "2026-12-20T02:00:00.000Z",
+  "foundSince": null,
+  "sleeping": false,
+  "lastTick": "2026-12-20T02:00:00.000Z",
+  "lastAction": "剛醒來，眨了眨眼",
+  "actionCount": 2
+ },
+ "sylvie": {
+  "knightXp": 0,
+  "battleXp": 110,
+  "level": 2,
+  "skills": []
+ },
+ "progress": {
+  "subjects": {
+   "chinese": {
+    "answered": 4,
+    "correct": 3,
+    "mastery": 6.5,
+    "unitsDone": []
+   },
+   "math": {
+    "answered": 0,
+    "correct": 0,
+    "mastery": 0,
+    "unitsDone": []
+   },
+   "english": {
+    "answered": 0,
+    "correct": 0,
+    "mastery": 0,
+    "unitsDone": []
+   },
+   "science": {
+    "answered": 0,
+    "correct": 0,
+    "mastery": 0,
+    "unitsDone": []
+   },
+   "social": {
+    "answered": 0,
+    "correct": 0,
+    "mastery": 0,
+    "unitsDone": []
+   },
+   "art": {
+    "answered": 0,
+    "correct": 0,
+    "mastery": 0,
+    "unitsDone": []
+   },
+   "health": {
+    "answered": 0,
+    "correct": 0,
+    "mastery": 0,
+    "unitsDone": []
+   },
+   "integrated": {
+    "answered": 0,
+    "correct": 0,
+    "mastery": 0,
+    "unitsDone": []
+   }
+  },
+  "dailyStudy": [
+   {
+    "date": "2026-12-20",
+    "answered": 4,
+    "correct": 3
+   }
+  ],
+  "lighthouses": 0,
+  "questsDone": [
+   "ch-g3-millstone-wall"
+  ],
+  "mapUnlocked": [],
+  "wrongBook": [
+   "read-g3-millstone-003"
+  ],
+  "seen": {
+   "read-g3-millstone-001": 1,
+   "read-g3-millstone-002": 1,
+   "read-g3-millstone-004": 1
+  },
+  "story": {
+   "ch-g3-millstone-wall": {
+    "beat": 2,
+    "at": null,
+    "ending": "seventy-six"
+   },
+   "ch-g5-silent-granary": {
+    "beat": 1,
+    "at": "b01",
+    "ending": null
+   }
+  },
+  "flags": [
+   "read-wall"
+  ],
+  "restored": [
+   "stone-ox",
+   "parchment-wyvern",
+   "gate-gargoyle"
+  ],
+  "surveyed": [],
+  "walked": [],
+  "opened": [],
+  "lifted": []
+ },
+ "inventory": [
+  {
+   "item": "star-berry",
+   "count": 13
+  }
+ ],
+ "equipment": {
+  "weapon": null,
+  "shield": null,
+  "helm": null,
+  "armor": null,
+  "gloves": null,
+  "boots": null,
+  "belt": null,
+  "charm": null,
+  "ring": null,
+  "cape": null,
+  "bell": null,
+  "crest": null
+ },
+ "nest": [],
+ "visitorLog": [],
+ "workXpLog": [],
+ "daily": {
+  "date": "2026-12-20",
+  "careXp": 5,
+  "careBond": 1,
+  "workXp": 0,
+  "found": 0,
+  "practiced": [],
+  "haggled": null
+ },
+ "settings": {
+  "sound": true,
+  "reducedMotion": false,
+  "zhuyin": true,
+  "time": "standard",
+  "voice": true,
+  "subtitle": "zh"
+ },
+ "sync": {
+  "rev": 0,
+  "updatedAt": "2026-12-20T02:00:00.000Z",
+  "deviceId": "dev",
+  "batches": []
+ }
+}
