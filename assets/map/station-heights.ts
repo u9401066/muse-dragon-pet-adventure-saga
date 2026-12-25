@@ -12,4 +12,22 @@ export default {
   'st-oldest-tree': 1.81, // 杉王驛・守林人
   'st-covered-walk': 1.64, // 雨廊街・信差
   'st-persimmon-racks': 1.72, // 曬柿場・曬柿人家
+  'st-walled-garden': 1.68, // 牆裡的菜園・種菜人
+  'st-gold-lily-slope': 1.61, // 金針坡・採金針花的姊妹
+  'st-marble-gorge': 1.78, // 白紋峽・刻字匠
+  'st-lights-out-hill': 1.69, // 熄燈坡・守夜人
+  'st-banyan-market': 1.64, // 大榕集市・下棋老人
+  'st-hundred-ponds': 1.83, // 百塘田・閘長
+  'st-melon-sandbar': 1.72, // 沙洲瓜田・瓜農
+  'st-ox-sugar-mill': 1.65, // 牛磨糖坊・熬糖師傅
+  'st-moon-gullies': 1.58, // 月牙荒地・牧羊人
+  'st-long-net-beach': 1.81, // 長繩灘・拉網人家
+  'st-oyster-racks': 1.55, // 蚵棚村・剝蚵的婆婆
+  'st-hanging-pencils': 1.69, // 懸筆林・看灘人
+  'st-dark-beach': 1.62, // 不點燈的沙灘・守灘人
+  'st-spoonbill-marsh': 1.67, // 湯匙鳥澤・數鳥人
+  'st-turtle-back-isle': 1.77, // 龜背島・渡船人
+  'st-seven-storey-light': 1.76, // 七層石塔・添油人
+  'st-free-tea': 1.63, // 奉茶亭・燒水人
+  'st-lantern-market': 1.67, // 提燈夜市・夜市攤主
 } as const;
