@@ -1,0 +1,44 @@
+/** 書架與打開的那一本：讀寫存檔、列出三個位置 */
+import { useEffect, useRef, useState } from 'react';
+import type { GameAction, Result } from '../save/actions.ts';
+import { Book, type Backend } from '../save/book.ts';
+import { parseSave } from '../save/schema.ts';
+import type { SaveData } from '../save/types.ts';
+import { sound } from './audio.ts';
+import { content } from './content.ts';
+import { openBackend, SLOTS } from './storage.ts';
+import type { Slot } from './Title.tsx';
+import { voice } from './voice.ts';
+
+/** given：由外層提供存檔位置（Muse space）；沒有就自動選帳號或瀏覽器 */
+export function useShelf(given: Backend | undefined) {
+  const [backend, setBackend] = useState<Backend | null>(given ?? null), [slots, setSlots] = useState<Slot[] | null>(null), [error, setError] = useState(false);
+  const book = useRef<Book | null>(null), [, redraw] = useState(0);
+  const refresh = () => redraw((n) => n + 1);
+
+  const list = async (b: Backend) => {
+    setError(false); setSlots(null);
+    try {
+      const raw = await Promise.all(Array.from({ length: SLOTS }, (_, i) => b.read(i)));
+      setSlots(raw.map((r) => { if (!r) return null; try { return { save: parseSave(r) }; } catch (e) { console.warn('存檔讀不出來，保留原檔', e); return { broken: true }; } }));
+    } catch (e) { console.warn('讀不到存檔', e); setSlots([]); setError(true); }
+  };
+  useEffect(() => {
+    let alive = true;
+    if (!given) void openBackend().then((b) => { if (alive) setBackend(b); });
+    return () => { alive = false; };
+  }, []);
+  useEffect(() => { if (backend) void list(backend); }, [backend]);
+
+  const save = book.current?.save ?? null;
+  useEffect(() => { if (save) sound.enable(save.settings.sound); }, [save?.settings.sound]);
+  useEffect(() => { if (save && !save.settings.voice) voice.stop(); }, [save?.settings.voice]);
+  return {
+    backend, slots, error, book, save, refresh,
+    list: () => void list(backend!),
+    remove: (slot: number) => void backend!.remove(slot).then(() => list(backend!), () => setError(true)),
+    open: (slot: number, data: SaveData) => { book.current?.close(); book.current = new Book(backend!, slot, data, content, refresh); },
+    close: () => { book.current?.close(); book.current = null; void list(backend!); },
+    act: (a: GameAction): Result => { const r = book.current!.act(a); sound.cue(a.type, r); return r; },
+  };
+}
