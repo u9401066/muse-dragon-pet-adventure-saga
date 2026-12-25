@@ -1061,7 +1061,7 @@
     "h02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "原來您在這裡！您今天排了那麼久，要領的是哪一張？",
+      "text": "原來你在這裡！你今天排了那麼久，要領的是哪一張？",
       "en": "Which paper did you come for today?",
       "next": "h03"
     },
@@ -1089,7 +1089,7 @@
     "h06": {
       "type": "line",
       "speaker": "ansel",
-      "text": "那本書叫《百家書信帖》，你們書庫裡就有。不過我聽說，它現在會咬人。",
+      "text": "那本書叫《百家書信帖》，你們書庫裡就有。不過我聽說，牠現在會咬人。",
       "en": "It is in a book of letters. I copied that book, and I hear that it bites people now.",
       "next": "h07"
     },
@@ -1097,7 +1097,7 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "今天下午開始，牠就不咬人了！牠找到了缺頁，還會跟大家說再見。您快來看！",
+      "text": "今天下午開始，牠就不咬人了！牠找到了缺頁，還會跟大家說再見。你快來看！",
       "en": "It stopped biting this afternoon. Now it even says goodbye.",
       "listen": "afternoon",
       "next": "t02"

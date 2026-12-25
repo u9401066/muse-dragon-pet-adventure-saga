@@ -739,14 +739,14 @@
     },
     "c13": {
       "type": "narration",
-      "text": "來不及了。少了一頁，前面四頁也跟著散開，飛到半空中。紙上的日子一個一個變白，它們忘了自己是哪一天，繞著桌子亂飛，越飛越急。",
+      "text": "來不及了。少了一頁，前面四頁也跟著散開，飛到半空中。紙上的日子一個一個變白，牠們忘了自己是哪一天，繞著桌子亂飛，越飛越急。",
       "next": "c14"
     },
     "c14": {
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "快躲到桌子底下去！抽掉一頁，剩下的就忘了自己是第幾頁，也變成失名者了。你念它們的真名，我來擋。",
+      "text": "快躲到桌子底下去！抽掉一頁，剩下的就忘了自己是第幾頁，也變成失名者了。你念牠們的真名，我來擋。",
       "en": "Get under the table! One page is gone, so the others forgot who they are. You read, and I will guard you.",
       "next": "c15"
     },

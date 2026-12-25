@@ -756,14 +756,14 @@
     },
     "d13": {
       "type": "narration",
-      "text": "老人沒有回答，只把左邊的袖子拉給你們看。上面有三塊補丁，一塊灰的，一塊綠的，一塊是花的。「這三個洞，都是它咬的。」他一說完，牆角的麻袋底下就傳出喀、喀的聲音。",
+      "text": "老人沒有回答，只把左邊的袖子拉給你們看。上面有三塊補丁，一塊灰的，一塊綠的，一塊是花的。「這三個洞，都是牠咬的。」他一說完，牆角的麻袋底下就傳出喀、喀的聲音。",
       "en": "The old man shows you his arm. There are three holes in his shirt. \"The box did this,\" he says. Something goes snap, snap in the corner.",
       "next": "d14"
     },
     "d14": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "石牛撞門那天，箱子從閣樓上震下來了。它見人就咬，連我也咬！我只好拿麻袋蓋住它，好幾天不敢往那邊走。",
+      "text": "石牛撞門那天，箱子從閣樓上震下來了。牠見人就咬，連我也咬！我只好拿麻袋蓋住牠，好幾天不敢往那邊走。",
       "en": "The ox shook the mill that day. The box fell down. I put a bag over it. I do not go near it!",
       "next": "e01"
     },
@@ -816,7 +816,7 @@
     "e08": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "它怎麼只給妳，不給我？我也是磨坊的人啊。",
+      "text": "牠怎麼只給妳，不給我？我也是磨坊的人啊。",
       "en": "Why did it not give it to me?",
       "next": "e09"
     },
@@ -1078,7 +1078,7 @@
       "type": "line",
       "speaker": "rose",
       "expr": "gentle",
-      "text": "牠讓您看了！那麼從今天起，您也算是磨坊的人。",
+      "text": "牠讓你看了！那麼從今天起，你也算是磨坊的人。",
       "en": "Look at it. Now you are from the mill, too.",
       "next": "g06"
     },

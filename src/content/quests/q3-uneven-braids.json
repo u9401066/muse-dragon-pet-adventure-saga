@@ -351,7 +351,7 @@
     "c10": {
       "type": "line",
       "speaker": "sailor",
-      "text": "你那邊綁得太鬆了，風一吹就會散掉。",
+      "text": "妳那邊綁得太鬆了，風一吹就會散掉。",
       "en": "Your side is not good. The wind will open it.",
       "next": "c11"
     },

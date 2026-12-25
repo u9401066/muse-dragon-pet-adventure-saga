@@ -993,7 +993,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "surprised",
-      "text": "船長！您不是要先去書庫嗎？",
+      "text": "船長！你不是要先去書庫嗎？",
       "en": "Captain! Weren't you going to the library first?",
       "next": "i10"
     },

@@ -1190,7 +1190,7 @@
     "g03": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "有一條後路，晚上才睡得著。你放心，我會替你看著，看得很緊，誰也別想偷拿。",
+      "text": "有一條後路，晚上才睡得著。妳放心，我會替妳看著，看得很緊，誰也別想偷拿。",
       "en": "I sleep better when we have one more way out. I will watch it. I will watch it very closely.",
       "next": "t04"
     },
