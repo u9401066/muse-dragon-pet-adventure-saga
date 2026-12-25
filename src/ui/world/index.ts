@@ -5,8 +5,8 @@ import { dataUri, FIGURES, FOE_ART, loadImage } from './figures.ts';
 import { ICON, LIFE } from '../art-list.ts';
 import { ACTOR_ART, FOES, SCENES, lookTextures } from '../battle-art.ts';
 import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
-import { emit } from './link.ts';
-import { partySheets, SHEETS, zoneSheets } from './props.ts';
+import { attire, emit } from './link.ts';
+import { partySheets, SHEETS, suitSheets, zoneSheets } from './props.ts';
 import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
 
 type Rest<T> = Omit<T, 'dpr' | 'still'>;
@@ -57,6 +57,8 @@ export class World {
       if (img && !textures.exists(key)) textures.addImage(key, img);
     }));
   }
+  /** 希爾薇換裝：圖到了，地圖上的她才換 */
+  async dress(suit: string): Promise<void> { attire.suit = suit; if (suit !== 'sylvie') await this.sheets(suitSheets(suit)); }
   /** 走進地區之前先備好那裡要用的圖 */
   prepare(sprites: readonly string[]): Promise<void> { return this.sheets(zoneSheets(sprites)); }
 

@@ -111,7 +111,7 @@ export class ZoneScene extends Phaser.Scene {
     const at = safePosition(map, data.at);
     this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
     this.party.look(room ? -1 : 1);
-    this.party.dragon.setVisible(!data.alone);
+    this.party.dragon.setVisible(!data.alone); this.party.guide.setVisible(!data.alone);
     if (room) this.dusk(room, W, H, lights);
     else {
       const resume = this.textures.exists(blankKey);
@@ -121,7 +121,7 @@ export class ZoneScene extends Phaser.Scene {
         this.blank.wipe((c+.5)*TILE, (r+.5)*TILE, SIGHT*TILE, true, false);
       }
       this.blank.wipe(at[0], at[1], 230, true);
-      this.tinted.push(this.party.hero, this.party.dragon);
+      this.tinted.push(this.party.hero, this.party.dragon, this.party.guide);
       this.tone(data.restored ? 1 : 0);
     }
     this.air = new Air(this, data.still, data.restored, !!room, lights, this.gates, W, H);
@@ -365,7 +365,7 @@ export class ZoneScene extends Phaser.Scene {
   }
 
   /** 幼龍從這一刻起跟著走 */
-  befriend(): void { this.d.alone = false; this.party.dragon.setVisible(true); }
+  befriend(): void { this.d.alone = false; this.party.dragon.setVisible(true); this.party.guide.setVisible(true); }
 
   /** 事件解開：墨線從這裡長回整座鎮 */
   restore(then?: () => void): void {
@@ -558,7 +558,7 @@ export class ZoneScene extends Phaser.Scene {
     const view = this.cameras.main.worldView;
     for (const c of this.covers) {
       const covers = (x:number,y:number) => y < c.b && y > c.t && x + 12 > c.l && x - 12 < c.r;
-      c.hide = covers(p.x,p.y) || (party.dragon.visible && covers(party.dragon.x,party.dragon.y));
+      c.hide = covers(p.x,p.y) || [party.dragon, party.guide].some((e) => e.visible && covers(e.x, e.y));
       // 畫面外的房屋與樹不必送去繪製；留一點邊，走路時不會突然冒出來
       c.img.visible = c.r > view.x - 70 && c.l < view.right + 70 && c.b > view.y - 60 && c.t < view.bottom + 60;
     }

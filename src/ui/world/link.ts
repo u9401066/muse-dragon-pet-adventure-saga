@@ -39,6 +39,8 @@ export const stick = { x: 0, y: 0 };
 export const hold = { on: false };
 /** 裝備對走路的加成，例如 0.15 為快 15% */
 export const boots = { pace: 0, sight: 0 };
+/** 希爾薇身上的行裝：立牌的名字（world/props.ts）；圖還沒到時畫面沿用平常的盔甲 */
+export const attire = { suit: 'sylvie' };
 
 const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { guiding: new Set(), near: new Set(), arrive: new Set(), tread: new Set(), place: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), lost: new Set(), step: new Set(), hint: new Set(), toll: new Set() };
 

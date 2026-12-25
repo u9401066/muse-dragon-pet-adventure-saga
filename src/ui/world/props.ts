@@ -63,6 +63,7 @@ import propNoticeboard from '../../../assets/map/prop-noticeboard.webp';
 import propStall from '../../../assets/map/prop-stall.webp';
 import smithy from '../../../assets/map/smithy.webp';
 import groundSnow from '../../../assets/map/ground-snow.webp';
+import { suits } from '../../../assets/map/party/suits.ts';
 import player from '../../../assets/map/player.webp';
 import playerSide from '../../../assets/map/player-side.webp';
 import playerBack from '../../../assets/map/player-back.webp';
@@ -145,18 +146,21 @@ for (let n = 1; n <= 3; n++) {
   for (const t of ['oak', 'pine', 'birch'] as const) DRAWN[`tree-${t}-${n}`] = { make: () => drawTree(t, n * 17) };
 }
 
+/** 希爾薇換上的行裝，穿上時才載入 */
+for (const [id, views] of Object.entries(suits)) views!.forEach((url, i) => { SHEETS[id + ['', '-side', '-back'][i]!] = person(url); });
 /** 去掉方向與狀態，取得立牌的本名 */
 const base = (key: string): string => key.replace(/-(side|back|open|lit)$/, '');
 /** 隊伍走到哪都要用的圖，一開場就載入 */
 const PARTY = ['player', 'sylvie', 'dragon', 'juvenile'];
 export const partySheets = (): string[] => Object.keys(SHEETS).filter((k) => PARTY.includes(base(k)));
+export const suitSheets = (suit?: string): string[] => Object.keys(suits).filter((k) => !suit || k === suit).flatMap((k) => [k, `${k}-side`, `${k}-back`]);
 /** 進這個地區要用的圖：地面、樹石、房屋共用；人物只載入會出場的 */
 const RARE = ['ground-snow', 'tower', 'bell', 'school', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy'];
 export function zoneSheets(sprites: readonly string[]): string[] {
   const here = new Set(sprites.map(base));
   includeGestures(here);
   if (here.has('npc-king-dog')) here.add('npc-king-dog-rest');
-  return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && ((s.foot !== PERSON_FOOT && !RARE.includes(k) && !details[k]) || here.has(base(normalKey(k)))) ? [k] : []));
+  return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && !(base(k) in suits) && ((s.foot !== PERSON_FOOT && !RARE.includes(k) && !details[k]) || here.has(base(normalKey(k)))) ? [k] : []));
 }
 
 export const isDrawn = (name: string): boolean => name in DRAWN;

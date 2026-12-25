@@ -9,7 +9,7 @@ import { landmark, landmarkOf, type Art } from './art.ts';
 import { atEnd, SHOULDER, stationAt, type Facing, type Trek } from './walk.ts';
 
 type Paint = CanvasRenderingContext2D;
-export interface Look { face: Facing; flip: boolean; /** 走了多遠，決定步伐 */ gone: number; walking: boolean; pet: 'dragon' | 'juvenile'; still: boolean }
+export interface Look { face: Facing; flip: boolean; /** 走了多遠，決定步伐 */ gone: number; walking: boolean; pet: 'dragon' | 'juvenile'; /** 希爾薇的行裝 */ suit: string; still: boolean }
 /** 路口的牌子：故事題名與讀過了沒 */
 export interface Sign { title: string; done: boolean }
 const { abs, max, min, round, sin, sign } = Math, clamp = (n: number, a: number, b: number) => min(b, max(n, a));
@@ -79,14 +79,17 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
   for (const at of [0, 0.125, 0.8, 1]) edge.addColorStop(at, at === 0 || at === 1 ? '#f1ebd598' : '#f1ebd500');
   g.fillStyle = edge; g.fillRect(left, top, w, h);
 
-  const walker = (hero: boolean) => {
-    const back = look.pet === 'juvenile' ? 40 : 28, gap = look.flip ? back : -back, level = look.face === '-side';
-    const u = x + (hero ? 0 : level ? gap : -24), v = y + (hero ? 0 : level ? roadY(r, x + gap) - roadY(r, x) : look.face === '-back' ? 24 : -20);
-    const step = look.walking && !look.still ? sin(look.gone * 0.19 + (hero ? 0 : 1)) : 0, img = art[(hero ? 'player' : look.pet) + look.face]!;
-    shade(g, u, v, hero ? 13 : look.pet === 'juvenile' ? 17 : 9);
-    g.save(); g.translate(u, v - abs(step) * (hero ? 2 : 4)); g.scale(look.flip && level ? -1 : 1, 1); g.rotate(step * (hero ? 0.032 : 0.045));
+  const near = look.pet === 'juvenile' ? 40 : 28, level = look.face === '-side', suit = art[look.suit + look.face] ? look.suit : 'sylvie';
+  /** 依序是孩子、幼龍、希爾薇：橫著走時一個接一個，走小路時幼龍和希爾薇在兩旁 */
+  const walker = (who: string, back: number, aside: number) => {
+    const hero = !back, pet = who === look.pet, gap = look.flip ? back : -back;
+    const u = x + (hero ? 0 : level ? gap : aside), v = y + (hero ? 0 : level ? roadY(r, x + gap) - roadY(r, x) : look.face === '-back' ? 24 : -20);
+    const step = look.walking && !look.still ? sin(look.gone * 0.19 + back / 28) : 0, img = art[who + look.face]!;
+    shade(g, u, v, !pet ? 13 : look.pet === 'juvenile' ? 17 : 9);
+    g.save(); g.translate(u, v - abs(step) * (pet ? 4 : 2)); g.scale(look.flip && level ? -1 : 1, 1); g.rotate(step * (pet ? 0.045 : 0.032));
     g.drawImage(img, (-img.width * SHEET_SCALE) / 2, -img.height * SHEET_SCALE * PERSON_FOOT, img.width * SHEET_SCALE, img.height * SHEET_SCALE); g.restore();
   };
-  walker(look.face === '-back'); walker(look.face !== '-back');
+  const rest = () => { walker(suit, near + 26, 25); walker(look.pet, near, -24); };
+  if (look.face === '-back') { walker('player', 0, 0); rest(); } else { rest(); walker('player', 0, 0); }
   g.restore();
 }

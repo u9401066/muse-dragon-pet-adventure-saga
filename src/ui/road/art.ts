@@ -3,7 +3,7 @@ import { sites, stops } from '../../../assets/maps/expedition/scale.ts';
 import { LANDMARK, ROAD } from '../art-list.ts';
 import { loadImage } from '../world/figures.ts';
 import { roadImages } from '../../../assets/runtime/road.ts';
-import { SHEETS } from '../world/props.ts';
+import { SHEETS, suitSheets } from '../world/props.ts';
 import basalt from '../../../assets/maps/depth/basalt.webp';
 import fir from '../../../assets/maps/depth/fir.webp';
 import stoneBridge from '../../../assets/maps/depth/stone-bridge.webp';
@@ -90,7 +90,11 @@ export const roadKeys = (region: number): string[] => [...new Set(['ground-dirt'
 export const roadFile = (key: string): string => FILES[key]!;
 
 export type Art = Record<string, HTMLImageElement>;
-const PARTY = ['player', 'dragon', 'juvenile'].flatMap((k) => ['', '-side', '-back'].map((v) => k + v));
+const PARTY = ['player', 'sylvie', 'dragon', 'juvenile'].flatMap((k) => ['', '-side', '-back'].map((v) => k + v));
+/** 希爾薇換上的行裝；讀不到時沿用平常的盔甲 */
+export async function roadSuit(suit: string, art: Art): Promise<void> {
+  await Promise.all(suitSheets(suit).filter((k) => !art[k]).map(async (k) => { const img = await loadImage(SHEETS[k]!.url).catch(() => null); if (img) art[k] = img; }));
+}
 /** 地面、驛站本體、路標、十個故事地標與隊伍要齊，花草等配景可以稍後再試。 */
 export async function roadArt(region: number): Promise<Art> {
   const required = new Set(['ground-dirt', 'ground-cobble', 'prop-signpost', ...PARTY,
