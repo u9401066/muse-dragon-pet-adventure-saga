@@ -649,3 +649,13 @@
 | `scenes/q3-unsold-boat--c06.webp` | 支線插圖：瑪莎釘新船最後一根釘子 | 1080×720 WebP | 83072 | `bc8161d8a16d00f1fbd9580638bcb161cd24efd2171b058a4526924b0c1b9d0e` | Muse ImageGen，參考 npc-martha/shipwright/anno 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |
 | `scenes/q5-miras-lamp--t01.webp` | 支線插圖：雪夜米菈提燈走向路標 | 1080×720 WebP | 86600 | `06d3a2e17d6a036d045b11551869167b0fa71256e5520fe17062dd9cd497b34c` | Muse ImageGen，參考 npc-mira/torben 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |
 | `items/pack/art/quay-rope-front.webp` | 行囊穿戴・繩底短靴正面 | 256×256 WebP，透明背景 | 9324 | `202e153366583230d7a43b4d08ad859ab86acba1d2bdc387e66ea00ad83313ca` | ImageGen 原創，依繩底短靴商品圖與穿戴側面製作 |
+| `map/npc-brie.webp` | C14 正面立牌・布莉（1.56 公尺） | 512×768 WebP，透明背景 | 10104 | `29dd6d39d66a0a2c7a19907f34a0c51c5d16f3309799cb8e783220489609fb85` | ImageGen 原創，依無聲穀窖人物設定製作，自然身形、無落影，每公尺 128 像素 |
+| `map/npc-quinn.webp` | C14 正面立牌・昆恩（1.88 公尺） | 512×768 WebP，透明背景 | 13450 | `c3f75349eea4bfcdfc8061cd2911148034b7304597db0d9c05056d78bac9324e` | ImageGen 原創，依無聲穀窖人物設定製作，自然身形、無落影，每公尺 128 像素 |
+| `map/npc-mori.webp` | C14 正面立牌・莫里（1.66 公尺） | 512×768 WebP，透明背景 | 13544 | `81ce80703f9bc449e8dac8770cbf90b18b38247aabf55c48d11592f9e10e6938` | ImageGen 原創，依無聲穀窖人物設定製作，自然身形、無落影，每公尺 128 像素 |
+| `map/npc-ona.webp` | C14 正面立牌・奧娜（1.58 公尺） | 512×768 WebP，透明背景 | 11988 | `9377b6580be3eac0abc568c98f43b40d9316415b7307e88b78f213d776a0f14a` | ImageGen 原創，依無聲穀窖人物設定製作，自然身形、無落影，每公尺 128 像素 |
+| `map/npc-becky.webp` | C14 正面立牌・貝琪（1.60 公尺） | 512×768 WebP，透明背景 | 12934 | `ea727c9a15c660fbbdc20efd12ca7b53f5cd94ac4119ad0fd7e35b08878464a7` | ImageGen 原創，依無聲穀窖人物設定製作，自然身形、無落影，每公尺 128 像素 |
+| `map/npc-kole.webp` | C14 正面立牌・柯爾（1.76 公尺） | 512×768 WebP，透明背景 | 13114 | `37ab15f1ef0db04690aab43823888d94387170ec325d5294b92426517da7a8e3` | ImageGen 原創，依無聲穀窖人物設定製作，自然身形、無落影，每公尺 128 像素 |
+| `map/npc-vera.webp` | C14 正面立牌・薇拉（1.70 公尺） | 512×768 WebP，透明背景 | 12978 | `cf273bc157c855a27756526342e4616e573b25c1bcbf23d8424ee1046380e630` | ImageGen 原創，依無聲穀窖人物設定製作，自然身形、無落影，每公尺 128 像素 |
+| `map/npc-norm.webp` | C14 正面立牌・諾姆（1.74 公尺） | 512×768 WebP，透明背景 | 12216 | `aa5c2026b6cb5342068fbdf42985b55efce28e676f93018624a4c9512df45e7e` | ImageGen 原創，依無聲穀窖人物設定製作，自然身形、無落影，每公尺 128 像素 |
+| `map/npc-granny-wa.webp` | C14 正面立牌・瓦奶奶（1.48 公尺） | 512×768 WebP，透明背景 | 9892 | `79e4cedddf28526a1993138cd4e879abf0bab901fde2c16830fcc0cefba9e626` | ImageGen 原創，依無聲穀窖人物設定製作，自然身形、無落影，每公尺 128 像素 |
+| `map/npc-sunny.webp` | C14 正面立牌・珊妮（1.02 公尺） | 512×768 WebP，透明背景 | 6492 | `a2dbdc486d6090fae8e1bbb18cfcd7ba1feef9966660dadbf8a6eac2acc293c1` | ImageGen 原創，依無聲穀窖人物設定製作，自然身形、無落影，每公尺 128 像素 |
