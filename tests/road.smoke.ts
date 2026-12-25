@@ -71,7 +71,7 @@ describe('存檔', () => {
 });
 
 describe('路邊故事', () => {
-  const base = { taleId: 'w3-sample', title: '試寫', grade: 3, region: 'windcut', stop: 1, curriculum: ['國 Ab-II-1'], status: 'published', note: '試寫一則。', startNode: 'e', nodes: { e: { type: 'ending', endingId: 'end', title: '完' } }, remark: { title: '小註', text: '字'.repeat(80), sources: ['https://example.org/'] } };
+  const base = { taleId: 'w3-sample', title: '試寫', grade: 3, region: 'windcut', stop: 1, curriculum: ['國 Ab-II-1'], status: 'published', note: '試寫一則。', startNode: 'e', nodes: { e: { type: 'ending', endingId: 'end', title: '完', entry: '日'.repeat(50) } }, remark: { title: '小註', text: '字'.repeat(80), sources: ['https://example.org/'] } };
   test('路口的故事與小站的故事，代號開頭和欄位要對得上', () => {
     const why = (o: object) => roadTaleSchema.safeParse({ ...base, ...o }).error?.issues.some((i) => i.path[0] === 'taleId') ?? false;
     expect(why({})).toBe(false); expect(why({ taleId: 's3-sample', stop: undefined, station: 'free-tea', region: 'crown' })).toBe(false);

@@ -122,8 +122,6 @@ export type ReadingQuestion = z.infer<typeof readingQuestionSchema>;
 const voiced = { en: z.string().min(1).optional(), listen: z.string().min(1).optional() };
 
 /** 想法的腳印（docs/first-principles.md）：看見什麼、先猜什麼、哪裡對不上、原來怎麼回事 */
-const thoughtSchema = z.object({ saw: z.string().min(6).max(48), guessed: z.string().min(6).max(48), but: z.string().min(6).max(48), so: z.string().min(6).max(48) });
-export type Thought = z.infer<typeof thoughtSchema>;
 
 const storyNodeSchema = z.discriminatedUnion('type', [
   z.object({
@@ -217,8 +215,7 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     endingId: z.string().min(1),
     title: z.string().min(1),
     /** 手札日記：這件事的起頭、轉折和結果，寫成一段話，不貼標籤 */
-    entry: z.string().min(40).max(150).optional(),
-    thought: thoughtSchema.optional(),
+    entry: z.string().min(40).max(150),
     rewards: z.array(effectSchema).optional(),
   }),
 ]);

@@ -99,7 +99,7 @@ describe('smoke：跟著線索走', () => {
 });
 
 describe('smoke：支線進度', () => {
-  const end: StoryNode = { type: 'ending', endingId: 'kept', title: '收好了' };
+  const end: StoryNode = { type: 'ending', endingId: 'kept', title: '收好了', entry: '測試用的日記：我們把東西收回原來的地方，門關好，燈也熄了，隔天早上再來看一次，一樣也沒有少，大家才放心回家。' };
   const quest = { questId: 'q3-demo', zone: 'millstone', needs: ['done:ch:good'], beats: [{ object: 'a', at: 'n1', until: 'n2', objective: '一' }, { object: 'b', at: 'n2', objective: '二' }], adds: [{ id: 'cup', kind: 'clue', sprite: 'stone', name: '杯子', at: [1, 1] }, { id: 'gone', kind: 'clue', sprite: 'stone', name: '灰', at: [2, 1], when: 'after' }], changes: [{ object: 'a', talk: ['謝謝'] }], nodes: { n1: { type: 'narration', text: '一', next: 'n2' }, n2: end } } as unknown as Quest;
   const bare = { id: 'millstone', objects: [], rooms: undefined } as unknown as Parameters<typeof dress>[0];
   test('條件到了才出現，做完之後物件與台詞改變', () => {

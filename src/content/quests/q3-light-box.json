@@ -1,6 +1,6 @@
 {
   "questId": "q3-light-box",
-  "title": "最亮的那一箱",
+  "title": "瑪露要的箱子",
   "grade": 3,
   "curriculum": [
     "英 Ac-II-3",
@@ -10,7 +10,7 @@
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "漢克",
-  "note": "瑪露在船上喊：“The light box, please!” light 就是燈，大家抬了一箱燈給她，她卻搖頭。",
+  "note": "瑪露在船上喊：“The light box, please!” 大家知道 light 是燈，抬了一箱過去，她卻一直搖頭。",
   "needs": [
     "done:q3-old-biscuit"
   ],
@@ -239,7 +239,7 @@
     },
     "c03": {
       "type": "narration",
-      "text": "大家趕快把箱子抬回岸上，船又浮起來了。漢克很著急，他從箱子的縫指進去，指著銅燈說：“Light! Light!” 他一個字一個字說得很清楚，怕瑪露沒聽懂。",
+      "text": "大家趕快把箱子抬回岸上，船又浮起來了。漢克很著急，他把手指頭從箱子的縫伸進去，指著銅燈說：“Light! Light!” 他一個字一個字說得很清楚，怕瑪露沒聽懂。",
       "en": "They take the box off the boat. Hank points at a lamp. Light! Light! he says.",
       "listen": "lamp",
       "next": "c04"
@@ -685,7 +685,7 @@
     },
     "t02": {
       "type": "tale",
-      "title": "十個人，十盞燈",
+      "title": "十個人拿燈排成一排",
       "text": "船匠棚離小船，平常走一百步。\n\n瑪莎站在旅店門口，舉著第一盞燈。安諾站在水井旁邊，丹尼站在木牌旁邊，一個人隔著十步，一直排到大鐵錨。天上沒有星星，地上卻有了一排。\n\n有兩艘漁船回來得晚，在外面找不到碼頭在哪裡。他們看見這一排光，慢慢地靠了過來。船上的人問，今天是什麼節日？\n\n「今天不是節日。」漢克說，「今天我們抬錯了箱子。」\n\n他說完，把空箱子舉起來。剛才五個人才抬得起來的箱子，他現在用一隻手舉著，還轉了一圈給大家看。\n\n“Now it is a light box!” 漢克說得好大聲。\n\n這是他今天說得最對的一句海語。瑪露笑彎了腰。她懷裡的寶寶包在羽毛被子裡，只露出一張小臉。寶寶打了一個呵欠，把小手伸出被子，張開，又握起來，好像也想拿一盞。",
       "next": "d13"
     },
@@ -722,13 +722,8 @@
     "e02": {
       "type": "ending",
       "endingId": "little-feather",
-      "title": "輕輕的小羽毛",
-      "thought": {
-        "saw": "瑪露要 the light box，大家抬來一箱燈。",
-        "guessed": "light 就是燈，所以她要的是裝燈的那箱。",
-        "but": "可是箱子重得讓船往下沉，紙條卻說不重。",
-        "so": "原來 light 也可以是「輕」。看前後的話，才知道是哪一個。"
-      },
+      "title": "寶寶的小名叫小羽毛",
+      "entry": "瑪露剛生了寶寶，她要 light box，五個大人抬來一箱燈。紙條上卻寫著 not heavy，不重。靠牆的大箱子，她兒子托比一個人就抱得動。裡面是羽毛做的小被子，light 也可以是「輕」。寶寶蓋上被子就不哭了，小名叫小羽毛。",
       "rewards": [
         {
           "kind": "coins",
@@ -750,13 +745,8 @@
     "f02": {
       "type": "ending",
       "endingId": "little-lantern",
-      "title": "全家的小燈籠",
-      "thought": {
-        "saw": "瑪露要 the light box，大家抬來一箱燈。",
-        "guessed": "light 就是燈，所以她要的是裝燈的那箱。",
-        "but": "可是箱子重得讓船往下沉，紙條卻說不重。",
-        "so": "原來 light 也可以是「輕」。看前後的話，才知道是哪一個。"
-      },
+      "title": "寶寶的小名叫小燈籠",
+      "entry": "三燈港的人都知道，light 就是燈。瑪露剛生了寶寶，要一個 light box，大家抬來一箱燈，她說不對。她要的是輕的那一箱，裡面有寶寶的羽毛被子。那箱燈也用上了，十個人一人拿一盞，替漁船照路。寶寶叫小燈籠，眼睛裡有十個小光點。",
       "rewards": [
         {
           "kind": "coins",

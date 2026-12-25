@@ -1,17 +1,17 @@
 // 路邊故事自動試玩：node tale.cjs <故事id>…；從長路走進小路，讀到結局
 const {chromium}=require('playwright');const fs=require('fs');const R=require('path').resolve(__dirname,'../..')+'/';const U=process.env.GAME||'http://localhost:4180/';const pick=0;
+const SPOTS=JSON.parse(require('child_process').execFileSync('bun',['-e',"const {realm}=await import('./src/ui/realm.ts');console.log(JSON.stringify(realm().spots))"],{cwd:R,encoding:'utf8'}));
 const J=f=>JSON.parse(fs.readFileSync(f)),K=J(R+'src/content/maps/kingdom.json');const bank={};
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
 for(const id of process.argv.slice(2)){const T=J(R+`src/content/roads/${id}.json`),nodes=T.nodes,qs={};for(const n of Object.values(nodes))for(const q of n.questions??[])qs[q.prompt]=q.choices[q.answer];
 const region=K.regions.findIndex(r=>r.id===T.region);globalThis.wrong=0;globalThis.turn={};
 const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const p=await c.newPage();p.setDefaultTimeout(12000);let n=0,bad=0;const s=()=>p.screenshot({path:`${id}-${String(++n).padStart(2,'0')}.png`});
 p.on('pageerror',e=>{bad++;console.log('ERR',e.stack.slice(0,400))});p.on('console',m=>{if(m.type()==='error'){bad++;console.log('console',m.text().slice(0,300))}});
-const {branches}=await import(R+'assets/maps/expedition/route.ts').catch(()=>({}));
-const x=branches&&!T.station?branches(region)[T.stop-1].x:0;
+const spot=T.station?null:SPOTS.find(s=>s.region===region&&s.fork===T.stop-1).at;
 await p.goto(U);await p.waitForTimeout(800);
-const d=J(R+'dev-saves/newbie.json');d.player.grade=T.grade;d.settings.encounters=false;d.progress.story['ch-g0-last-line']={beat:9,at:null,turns:[],ending:'first-page'};for(const f of T.needs??[]){const before=f.split(':')[1];d.progress.story[before]={beat:0,at:null,turns:[],ending:Object.values(J(R+`src/content/roads/${before}.json`).nodes).find(n=>n.type==='ending').endingId}}d.progress.roads={[T.region]:{x,off:0,max:x,depths:Array(10).fill(0)}};const camp=T.station&&J(R+'src/content/maps/kingdom-stations.json').stations.find(s=>s.id===T.station);d.player.mapPos=camp?{zone:'kingdom',at:camp.at}:{zone:'road/'+T.region,at:[x,0]};d.dragon.lastTick=d.sync.updatedAt=new Date().toISOString();
+const d=J(R+'dev-saves/newbie.json');d.player.grade=T.grade;d.settings.encounters=false;d.progress.story['ch-g0-last-line']={beat:9,at:null,turns:[],ending:'first-page'};for(const f of T.needs??[]){const before=f.split(':')[1];d.progress.story[before]={beat:0,at:null,turns:[],ending:Object.values(J(R+`src/content/roads/${before}.json`).nodes).find(n=>n.type==='ending').endingId}}const camp=T.station&&J(R+'src/content/maps/kingdom-stations.json').stations.find(s=>s.id===T.station);d.player.mapPos={zone:'kingdom',at:camp?camp.at:spot};d.dragon.lastTick=d.sync.updatedAt=new Date().toISOString();
 await p.goto('about:blank');await p.goto(U);await p.evaluate(d=>localStorage.setItem('dragon-book-1',JSON.stringify(d)),d);await p.reload();await p.locator('.book .go').first().click();await p.waitForTimeout(3500);
-const on=p.getByRole('button',{name:'接著走'});if(await on.count())await on.click();if(!T.station)await p.getByRole('button',{name:'走進小路'}).click();await p.locator('.act').waitFor({timeout:40000});await p.waitForTimeout(600);await s();await p.locator('.act').click();await p.waitForTimeout(500);
+const on=p.getByRole('button',{name:'接著走'});if(await on.count())await on.click();await p.locator('.act').waitFor({timeout:40000});await p.waitForTimeout(600);await s();await p.locator('.act').click();await p.waitForTimeout(500);
 let last='',same=0,seen={},end='';
 for(let k=0;k<400;k++){
   const st=await p.evaluate(()=>{const q=x=>document.querySelector(x),T=x=>q(x)?.textContent??'';return{bubble:T('.bubble'),letter:!!q('.letter'),count:T('.count'),ask:T('.ask'),go:T('.sheet .go:not([disabled])'),end:!!q('.ending'),mend:!!q('.mend'),battle:T('.prompt'),act:!!q('.act'),hud:!!q('.hud'),h2:T('.sheet h2'),skills:!!q('.skills .go'),any:[...document.querySelectorAll('button')].map(b=>b.textContent).join('|').slice(0,200)}});

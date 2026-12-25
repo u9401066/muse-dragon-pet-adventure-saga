@@ -3,7 +3,7 @@ import { actNote, actTitle } from './saga.ts';
 import { steady } from '../engine/steady.ts';
 import { DialogueImages, upcoming } from '../../assets/runtime/dialogue.ts';
 import { Plate } from './Plate.tsx';
-import { Thought } from './Thought.tsx';
+import { Entry, Phrases } from './Entry.tsx';
 import { createContext, Fragment, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { StoryNode } from '../content/schema.ts';
 import type { Subtitle } from '../save/types.ts';
@@ -327,8 +327,8 @@ export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer
       );
     }
     case 'ending': return (
-      <section className="sheet low ending"><p className="count">{story.quest || story.tale ? story.title : `${story.title}　完`}</p><h2>{node.title}</h2>
-        <Thought of={node} />
+      <section className="sheet low ending"><p className="count">{story.quest || story.tale ? story.title : `${story.title}　完`}</p><h2><Phrases text={node.title} /></h2>
+        <Entry text={node.entry} />
         {remark && <Remark of={remark} />}
         {story.quest?.remembers && <p><b>想起來的人：{story.quest.remembers.name}</b><br />{story.quest.remembers.note}</p>}
         {gifts(story.id, node.endingId).map((i) => <div key={i.id} className="gift"><ItemIcon item={i} alt="" /><p><b>得到{i.name}</b>{i.text}</p></div>)}

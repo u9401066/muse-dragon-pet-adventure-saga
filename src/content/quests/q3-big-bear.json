@@ -10,7 +10,7 @@
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "蒂莉",
-  "note": "托比在港口的木牌上釘了一張紙條，說船上有一隻 big bear。小船出海去了，下午三點才會回來。全鎮的人忙著準備救人。",
+  "note": "托比留了一張紙條，說船上有一隻 big bear。小船下午三點才會回來，全鎮的人忙著準備去救他。",
   "needs": [
     "done:q3-light-box"
   ],
@@ -447,13 +447,8 @@
     "e01": {
       "type": "ending",
       "endingId": "one-letter-pear",
-      "title": "又黃又甜的大熊",
-      "thought": {
-        "saw": "紙條上說，船上有一隻 big bear。",
-        "guessed": "全鎮以為托比被熊困住，要去救他。",
-        "but": "可是紙條又說牠黃黃的，甜甜的，可以切。",
-        "so": "原來托比把 p 寫成 b。船上的不是 bear，是 pear，一顆大梨子。"
-      },
+      "title": "托比改好紙條，請大家吃梨子",
+      "entry": "托比的紙條說，船上有一隻 big bear。漢克戴著鍋蓋，丹尼拿著漁網，趕去碼頭救他。毯子一掀，是一顆比洗衣盆還大的梨子！托比把 pear 的 p 寫反，就變成 bear 了。梨子切成十片，十個盤子剛剛好。幼龍的尾巴還纏在鐵錨上。",
       "rewards": [
         {
           "kind": "coins",

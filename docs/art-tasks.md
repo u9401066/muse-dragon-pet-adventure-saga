@@ -106,7 +106,7 @@
 
 之後的龍成長階段（少年龍以上）與其他城鎮，等前三組驗收後再開。
 
-## P0：〈牆上的數字〉（三年級上學期）
+## P0：〈糧倉牆上的數字〉（三年級上學期）
 
 | # | 檔名（`assets/`） | 內容 | 張數 |
 |---|---|---|---|
@@ -121,7 +121,7 @@
 
 > a massive weathered stone ox statue that once turned a mill, half of its body fading into blank parchment with only thin ink outlines remaining, broken yoke, frightened rather than fierce, solemn, dust in dawn light
 
-## P1：〈第四十一頁〉（五年級上學期）
+## P1：〈葛蘭大人的帳本〉（五年級上學期）
 
 | 檔名 | 內容 |
 |---|---|

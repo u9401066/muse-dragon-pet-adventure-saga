@@ -4,7 +4,7 @@ import type { Told } from '../engine/retell.ts';
 import { taleArt } from './art.ts';
 import { foeById, nameOf, type Script } from './content.ts';
 import { Plate } from './Plate.tsx';
-import { Thought } from './Thought.tsx';
+import { Entry } from './Entry.tsx';
 
 const paras = (text: string) => text.split('\n\n').map((p, i) => <p key={i} className={p.includes('\n') ? 'verse' : undefined}>{p}</p>);
 
@@ -19,7 +19,7 @@ function One({ t: { id, node, chosen }, story }: { t: Told; story: Script }) {
     case 'order': return <p className="soft">{node.prompt}</p>;
     case 'mend': return <p className="soft">{node.prompt}</p>;
     case 'battle': return <p className="soft">你在這裡遇上了{foeById(node.foe).name}。</p>;
-    case 'ending': return <><h3>{node.title}</h3><Thought of={node} /></>;
+    case 'ending': return <><h3>{node.title}</h3><Entry text={node.entry} /></>;
     default: return null;
   }
 }

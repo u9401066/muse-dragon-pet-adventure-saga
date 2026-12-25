@@ -597,7 +597,7 @@
 - 衣著：灰斗篷
 - 隨身物：一籃布條
 - 姿態與脾氣：不看人，走路沒有聲音
-- 關係：哨站叫她「補衣服的」；小名「小蘆」在〈裙子上的三十六格〉才說出來。其餘是劇情祕密，見 `WORLD.md` 1.4
+- 關係：哨站叫她「補衣服的」；小名「小蘆」在〈補好一條藍裙子〉才說出來。其餘是劇情祕密，見 `WORLD.md` 1.4
 - 立繪：neutral
 - 外觀：`a woman of forty in a grey hooded cloak, one early-white lock of hair, a basket of cloth ribbons, quiet and guarded`
 
@@ -1362,7 +1362,7 @@
 
 ### 泰德 `ted`
 
-急性子的漁夫，〈給下一個來借錢的人〉。三十二歲，男，1.75 公尺。不上地圖，只有對話與插圖。
+急性子的漁夫，〈歐文的銅幣罐〉。三十二歲，男，1.75 公尺。不上地圖，只有對話與插圖。
 
 - 臉與髮：長臉，被風吹紅的鼻子，亂翹的紅褐色頭髮，下巴一點短鬍渣
 - 衣著：灰綠色粗毛衣，肘部補丁一塊紅一塊藍；鞋帶永遠沒綁好
@@ -1374,7 +1374,7 @@
 
 ### 布魯諾 `bruno`
 
-三燈港賣魚的人，〈海邊哪來的河〉。五十五歲，男，1.76 公尺。**含劇情祕密：灰渡人，從前在渡船上招呼客人。**
+三燈港賣魚的人，〈布魯諾喊過河〉。五十五歲，男，1.76 公尺。**含劇情祕密：灰渡人，從前在渡船上招呼客人。**
 
 - 臉與髮：方臉，皺紋都在眼角；灰白短捲髮，花白短鬍子；眼睛常看著很遠的地方
 - 衣著：洗得發白的藍色長衣，深灰長圍裙摺得很整齊，厚木底鞋
@@ -1617,7 +1617,7 @@
 
 ### 妲雅 `daya`
 
-三燈港招領處的管事，記性很好，誰丟過幾次東西都記得。五十四歲，女，1.60 公尺。（`r5-009`、〈不靠岸的船〉、〈一整欄的空白〉都提過她；如果鎮民故事那一批也寫了她，以那一批為準。）
+三燈港招領處的管事，記性很好，誰丟過幾次東西都記得。五十四歲，女，1.60 公尺。（`r5-009`、〈不靠岸的船〉、〈少一行的船牌〉都提過她；如果鎮民故事那一批也寫了她，以那一批為準。）
 
 - 臉與髮：方臉，下巴有肉，灰棕色頭髮在腦後盤成扁扁的髻，插著一枝筆；眉毛一高一低
 - 衣著：深酒紅長裙，灰羊毛披肩用一顆撿來沒人領的大木釦扣住
@@ -1656,7 +1656,7 @@
 
 ### 不肯退房的補網蟹 `net-crab`
 
-和〈第四根石樁〉那一隻同種、同圖，小一號（高 0.7 公尺）。沿用 `net-crab-restored`，頭上能加一個倒扣的舊木湯碗最好。
+和〈第四個停船的地方〉那一隻同種、同圖，小一號（高 0.7 公尺）。沿用 `net-crab-restored`，頭上能加一個倒扣的舊木湯碗最好。
 
 ### 潘妮 `penny`
 
@@ -1751,7 +1751,7 @@
 
 ### 賣碗的客人 `bowl-seller`
 
-〈吹紅的那一邊〉裡一早離開旅店的客人。四十歲左右，男，1.70 公尺。不上地圖。
+〈瑪莎的臉紅一邊〉裡一早離開旅店的客人。四十歲左右，男，1.70 公尺。不上地圖。
 
 - 臉與髮：長臉，留短鬍子，鼻子凍得紅紅的
 - 衣著：褐色厚斗篷，背著疊滿木碗的背架
@@ -2081,7 +2081,7 @@
 - 外觀：a lean 41-year-old medieval archive clerk, long face, neat side-parted dark brown hair greying at the temples, slightly squinting eyes, clean grey-green robe buttoned to the collar, brown sleeve covers, three wooden stamps hanging from his belt, one worn smooth, careful upright posture, storybook style
 
 ### 安芙 `anfe`
-書庫的廚娘，三十八歲，女，1.60 公尺。〈靠窗的那張桌子〉。
+書庫的廚娘，三十八歲，女，1.60 公尺。〈空盔甲守椅子〉。
 - 臉與髮：圓臉，栗色頭髮用藍布巾包起來，額頭常沾麵粉；眼睛亮，眼角有細紋。
 - 衣著：米色襯衫捲到手肘，藏青色裙子，白色大圍裙，口袋很深。
 - 隨身物：圍裙口袋裡一把小刀，刀柄纏藍線。
@@ -2092,7 +2092,7 @@
 - 外觀：a sturdy 38-year-old medieval kitchen cook, round face, chestnut hair under a blue headscarf, flour on her forehead, cream shirt rolled to the elbows, navy skirt, large white apron with deep pockets, small knife with blue-thread handle in the pocket, storybook style
 
 ### 奇普 `chip`
-跑遍王國的信使，三十二歲，男，1.76 公尺。〈從第二個彎數起〉的託付人。
+跑遍王國的信使，三十二歲，男，1.76 公尺。〈奇普送錯信了〉的託付人。
 - 臉與髮：瘦臉，晒得很黑，亂翹的黑色短髮，笑起來露出一顆歪牙。
 - 衣著：芥末黃短斗篷，灰色長褲，靴子一隻新一隻舊；軟帽裡藏著地址簿。
 - 隨身物：鼓鼓的皮信袋，一本給汗水泡皺的小簿子。
@@ -2343,7 +2343,7 @@
 - 外觀：`a cheerful 80-year-old medieval village grandmother, laugh lines, snow-white hair in a small bun, grey-purple dress, thick shawl, sturdy short boots, sitting on a stump with a large white goose at her feet, storybook style`
 
 ### 艾德溫 `edwin`
-書庫的抄寫士，二十六歲，男，1.75 公尺。〈下雨的鞋子〉的託付人，想起一點家鄉的人。
+書庫的抄寫士，二十六歲，男，1.75 公尺。〈下雨就抱鞋子〉的託付人，想起一點家鄉的人。
 - 臉與髮：清瘦，深棕色頭髮剪得很齊，眼睛下面有淡淡的陰影。
 - 衣著：洗得乾淨的灰藍長袍，褲腳捲起；下雨時光著腳。
 - 隨身物：一雙棕色短靴抱在胸前，左靴裡塞一本捲起來的小簿子。
@@ -2507,7 +2507,7 @@
 - 外觀：`a lanky nervous 20-year-old medieval night watchman, long thin face, big ears, messy pale blond hair, dark circles under his eyes, oversized grey wool coat, dark red scarf, mittens, an upside-down copper cooking pot worn as a helmet with the handle pointing back, endearing and honest, storybook style`
 
 ### 塔維 `tavi`
-〈兩個人都說自己近〉。專走山脊的信差，二十六歲，女，1.62 公尺。
+〈哪條路比較近〉。專走山脊的信差，二十六歲，女，1.62 公尺。
 - 臉與髮：小臉，兩頰給風吹得通紅，黑色短捲髮，眉毛挑得高。
 - 衣著：深綠毛邊斗篷，毛邊上鉤滿細枝碎葉；棕色短衣，綁腿，釘底皮靴。
 - 隨身物：斜背信袋，半塊用紙包的起司。
@@ -2639,7 +2639,7 @@
 
 ### 柯維 `corvin`
 
-〈沒有石匠來過〉。石匠行會的收稅員，一板一眼，連「巨人」都有專用表格。三十四歲，男，1.60 公尺。
+〈石柱要繳稅〉。石匠行會的收稅員，一板一眼，連「巨人」都有專用表格。三十四歲，男，1.60 公尺。
 
 - 臉與髮：小圓臉，尖下巴，深棕短髮梳得很平，中分；鼻子上有一點墨漬，眉毛細，一緊張就擠在一起
 - 衣著：合身的灰綠長外衣，銅扣子一顆也沒少；胸前別著行會徽章（交叉的鎚子和鑿子），黑長襪，鞋尖沾著漿糊
@@ -2650,7 +2650,7 @@
 
 ### 蕾妲 `leda`
 
-〈草叢裡的回信〉。風鈴哨塔的燈語學徒，四夜沒睡好。十九歲，女，1.66 公尺。
+〈草叢裡的暗號〉。風鈴哨塔的燈語學徒，四夜沒睡好。十九歲，女，1.66 公尺。
 
 - 臉與髮：瘦臉，大眼睛，黑眼圈；墨黑短髮剪到耳下，夾著草葉；下巴有一道青草壓出來的印子
 - 衣著：深藍短斗篷，灰色罩袍，手肘磨出兩塊綠綠的草汁；軟底靴
@@ -2683,7 +2683,7 @@
 
 ### 瑟拉 `sera`
 
-〈叫風停下來的字〉。護路隊隊長，問話直接，摸石頭怕人看見。四十六歲，女，1.76 公尺。
+〈埡口的鎮風石〉。護路隊隊長，問話直接，摸石頭怕人看見。四十六歲，女，1.76 公尺。
 
 - 臉與髮：稜角分明的臉，被風吹得粗粗的，右眉斷了一小截；鐵灰色短髮，用皮繩勒住
 - 衣著：深灰厚斗篷，肩上三個不同顏色的補丁，寬皮帶，長筒皮靴，腰上掛著錢袋
@@ -2693,7 +2693,7 @@
 - 外觀：`a blunt weathered 46-year-old medieval captain of the road wardens, woman, angular wind-roughened face, a small gap in her right eyebrow, iron-grey short hair held by a leather cord, heavy dark grey cloak with three mismatched patches on the shoulder, wide belt, tall leather boots, iron-tipped staff, coin pouch, stern but secretly soft-hearted, storybook style`
 
 ### 洛蒂 `lottie`
-〈晚一點才藍的布〉。染坊主人，客人越急她越慢。四十二歲，女，1.68 公尺。
+〈洛蒂的染坊〉。染坊主人，客人越急她越慢。四十二歲，女，1.68 公尺。
 - 臉與髮：長臉，高顴骨，深褐直髮盤成一個歪歪的髻，用一根木匙插著；嘴角總像忍著笑。
 - 衣著：米白寬袖上衣，袖子捲到手肘上面，深色皮圍裙沾滿藍點，灰綠長裙，木底鞋。
 - 隨身物：一副長到手肘的皮手套（脫下來搭在肩上）；手肘上面各有一圈洗不掉的藍。
@@ -2704,7 +2704,7 @@
 號角手（不必立繪，插圖用）：三十多歲，男，圓胖，紅臉，鑲黃邊的城樓守衛短衣，胳膊底下夾一支銅號角。
 
 ### 阿爾文 `alvin`
-〈聞得到的箱子〉。做了三代箱子的木匠，五十六歲，男，1.74 公尺。
+〈不怕蟲的老木箱〉。做了三代箱子的木匠，五十六歲，男，1.74 公尺。
 - 臉與髮：方臉，眼睛小而溫和，灰白短髮，修得很短的灰鬍子裡卡著木屑。
 - 衣著：洗得發白的靛灰長衫，厚麻布背心，胸前口袋插著木尺和炭筆，膝蓋有兩塊皮補丁。
 - 隨身物：一把刨刀；最後背著一個紅褐色、四角包銅的老木箱。
@@ -2724,7 +2724,7 @@
 收茶的老太太（不必立繪，插圖用）：七十歲上下，瘦小，寬帽子，深紫旅行斗篷，騎一頭灰驢，鞍袋裡有小陶罐。
 
 ### 奎爾 `quill`
-〈四件衣服的樹〉。替書庫畫樹譜的年輕書記，十九歲，男，1.76 公尺。
+〈四衣樹的畫像〉。替書庫畫樹譜的年輕書記，十九歲，男，1.76 公尺。
 - 臉與髮：瘦臉，大耳朵，亂亂的沙金色短髮，耳朵後面夾著一枝鵝毛筆，鼻尖一點綠顏料。
 - 衣著：太大的深藍罩袍，墨水染黑的袖套，斜背一個畫筆筒。
 - 隨身物：抱在胸前的大開本樹譜。
@@ -2735,7 +2735,7 @@
 樹下四人（不必立繪，插圖用）：補鞋的（中年男，皮圍裙，藍眼睛）；賣蛋的（六十歲上下女，白頭巾，雞蛋籃）；趕車的（五十多歲男，寬帽子，鞭子插在腰後）；守林的（七十多歲男，褐斗篷，手裡一條沒有繫狗的舊牽繩）。
 
 ### 瓦倫 `warren`
-〈替字蓋的小塔〉。收了三十年破紙，自己不識字。五十三歲，男，1.79 公尺。
+〈瓦倫撿字紙〉。收了三十年破紙，自己不識字。五十三歲，男，1.79 公尺。
 - 臉與髮：寬臉，深褐眼睛，眼角下垂，黑灰夾雜的短捲髮，鬍子刮得乾淨，下巴有一道小疤。
 - 衣著：磚褐色粗布長衣，領口縫著暗綠布邊，厚披肩，手掌很大，指甲剪得很乾淨。
 - 隨身物：背上一個大柳條簍；右邊口袋裡一塊摺得方方正正的白布。
@@ -2800,7 +2800,7 @@
 - 外觀：`a theatrical 50-year-old medieval innkeeper, small round face, bald crown with puffy dark brown curls at the sides, expressive eyebrows, deep purple velvet waistcoat covered in patches, white shirt with frayed cuffs, a string of paper tickets around his neck, a small notebook and a lantern, hopeful showman, storybook style`
 
 ### 多格 `doug`
-〈搬走的海〉。麥田中央那座碼頭的主人，四十六歲，男，1.78 公尺。
+〈麥田裡的碼頭〉。麥田中央那座碼頭的主人，四十六歲，男，1.78 公尺。
 - 臉與髮：晒紅的方臉，淺棕色亂髮夾著麥稈，下巴短鬍渣，眉頭常皺著
 - 衣著：米白粗麻襯衫捲到手肘，棕色皮背帶，褐色長褲沾著麥殼，寬邊草帽
 - 隨身物：一把長柄斧頭；帽子裡塞著一張摺得軟軟的羊皮紙
@@ -2809,7 +2809,7 @@
 - 外觀：`a sturdy 46-year-old medieval wheat farmer, sunburnt square face, messy light brown hair with bits of straw, stubble, cream linen shirt with rolled sleeves, brown leather suspenders, wide-brimmed straw hat with a folded parchment tucked inside, long-handled axe, grumpy but proud, storybook style`
 
 ### 奧拉 `orla`
-〈大風走了以後〉。看守河灘、管一口鐘的人，五十一歲，女，1.68 公尺。
+〈奧拉不敲鐘〉。看守河灘、管一口鐘的人，五十一歲，女，1.68 公尺。
 - 臉與髮：瘦長的臉，被風吹得粗粗的，灰黑色頭髮編成一條緊緊的辮子，眼睛總是看著遠方的山頂
 - 衣著：深綠色厚羊毛斗篷，灰色長上衣，高筒皮靴，皮帶上掛一枝筆
 - 隨身物：一條磨得發亮的鐘繩，纏在手腕上；鐘架上拴著一本厚簿子
@@ -2818,7 +2818,7 @@
 - 外觀：`a lean 51-year-old medieval river warden woman, weathered long face, dark grey hair in one tight braid, deep green wool cloak, grey tunic, tall leather boots, a worn bell rope wrapped around her wrist, watchful and steady, storybook style`
 
 ### 柏塔 `berta`
-〈石頭上沒有名字〉。編石籠的老人，七十三歲，女，1.50 公尺。
+〈四個村子搶恩人〉。編石籠的老人，七十三歲，女，1.50 公尺。
 - 臉與髮：圓圓的臉滿是皺紋，雪白頭髮盤成小髻，眼睛瞇瞇的，看東西要湊得很近
 - 衣著：土黃色長裙，藍灰色圍裙，袖口沾滿藤屑，厚毛線披肩
 - 隨身物：一個還沒編好的藤籠，一把小彎刀
@@ -2902,7 +2902,7 @@
 
 ### 維克 `vick`
 
-〈替魚留的門〉。城裡來的麵包師傅，繼承了六分之一道石牆，花三天把魚的門補好了。三十八歲，男，1.74 公尺。
+〈維克補石牆〉。城裡來的麵包師傅，繼承了六分之一道石牆，花三天把魚的門補好了。三十八歲，男，1.74 公尺。
 
 - 臉與髮：圓臉，臉頰紅，下巴有一點麵粉似的淺鬍渣；沙金色短捲髮，鬢角捲得最厲害
 - 衣著：米白亞麻襯衫，袖子捲到手肘，褲管捲到膝蓋，外面還圍著烤麵包的棕色長圍裙，赤腳
@@ -3377,7 +3377,7 @@
 - 外觀：`a round-faced 61-year-old medieval village cook woman, cheeks flushed from steam, pale brown short-sighted eyes, grey-brown hair in a low bun, dull red coarse long dress with sleeves rolled to the elbows, heavy apron with two big pockets, wooden clogs with a chipped left heel, holding a shallow basket of wet seaweed, always half turning as if to check on a pot, warm and restless, storybook style`
 
 ### 杜克 `duke`
-〈只有一盞燈〉說一盞的漁夫。四十六歲，男，1.76 公尺。（劇本借用 `man`）
+〈海上有幾盞燈〉說一盞的漁夫。四十六歲，男，1.76 公尺。（劇本借用 `man`）
 - 臉與髮：方臉，晒成紅褐色，頸子很粗，短短的栗色頭髮，眼睛總看著自己的手。
 - 衣著：灰藍油布背心，粗麻襯衫，膝蓋補了皮；赤腳穿草編鞋。
 - 隨身物：一團收到一半的漁網。
@@ -3388,7 +3388,7 @@
 - 外觀：`a stocky 46-year-old medieval fisherman, square sunburnt face, thick neck, short chestnut hair, grey-blue oilcloth vest over a coarse linen shirt, leather-patched trousers, straw sandals, hauling a half-gathered fishing net hand over hand, lips moving as he counts, stubborn but honest, storybook style`
 
 ### 培里 `pelly`
-〈只有一盞燈〉說兩盞的漁夫，只在對話與插圖出現。四十四歲，男，1.80 公尺。（劇本借用 `sailor`）
+〈海上有幾盞燈〉說兩盞的漁夫，只在對話與插圖出現。四十四歲，男，1.80 公尺。（劇本借用 `sailor`）
 - 臉與髮：瘦長臉，尖下巴，淺色睫毛，沙黃色頭髮被風吹得豎起來。
 - 衣著：褪色的黃麻外衣，領口縫著一塊補帆剩下的布。
 - 隨身物：補帆的針和一捲麻線。
@@ -3420,7 +3420,7 @@
 - 外觀：a tall thin 33-year-old medieval street vendor, long face, big ears, curly light brown hair, yellowed white shirt with rolled sleeves, green apron with huge pockets stuffed with thin seaweed crackers, holding a stick of charcoal, cheerful and a little nervous, storybook style
 
 ### 黑衣 `black-coat`
-野生的黑鳥，身長約 26 公分。〈黑衣學舌〉。
+野生的黑鳥，身長約 26 公分。〈黑鳥說你遲到了〉。
 - 外形：全身黑，額頭有一小撮豎起的冠羽，嘴象牙白，眼睛橘黃，張開翅膀露出兩塊白斑。原型是臺灣八哥，不要畫成烏鴉，也不要畫成眼後有黃肉垂的九官鳥或嘴腳全黃的家八哥。
 - 衣著、隨身物：沒有。牠是野鳥，沒有籠子，沒有腳環，沒有人餵。
 - 姿態與脾氣：說完話喜歡歪著頭。
@@ -3431,7 +3431,7 @@
 
 ### 歐茲 `ozzie`
 
-西岸賣馬蹄鐵的人。四十七歲，男，1.72 公尺。〈沒有人要過的橋〉；〈空出來的肩膀〉只從遠處提到。
+西岸賣馬蹄鐵的人。四十七歲，男，1.72 公尺。〈哈爾想蓋小橋〉；〈石巨人睡不著〉只從遠處提到。
 
 - 臉與髮：長臉，下巴一圈短短的棕鬍子，眉毛往下垂，頭頂的頭髮薄了；鼻梁上有一點鐵屑的灰
 - 衣著：深褐色皮圍裙，一邊口袋磨破了；墨綠粗布衣，袖子捲到手肘；方頭皮鞋
@@ -3444,7 +3444,7 @@
 
 ### 葛列格 `greg`
 
-東岸養羊的人，兩岸最大聲的人。五十四歲，男，1.80 公尺。〈沒有人要過的橋〉。
+東岸養羊的人，兩岸最大聲的人。五十四歲，男，1.80 公尺。〈哈爾想蓋小橋〉。
 
 - 臉與髮：寬臉，紅通通的大鼻子，灰白的亂髮像羊毛，兩道很濃的眉毛
 - 衣著：沒有染色的厚羊毛背心，灰藍粗布長衣，厚重的木鞋（右腳的釘子鬆了）
@@ -3523,7 +3523,7 @@
 
 ### 黛博 `deb`
 
-騎士校場的新車夫，第一天上工。二十三歲，女，1.65 公尺。〈沒有人要過的橋〉。
+騎士校場的新車夫，第一天上工。二十三歲，女，1.65 公尺。〈哈爾想蓋小橋〉。
 
 - 臉與髮：圓臉，雀斑，黑色短捲髮從皮帽底下跑出來
 - 衣著：全新的紅褐色短外套，還有摺痕；車夫手套太大，露出一截手指頭的空位
@@ -3536,7 +3536,7 @@
 
 ### 琪拉 `kira`
 
-在河床上畫石巨人的小女孩。八歲，女，1.24 公尺。〈空出來的肩膀〉。
+在河床上畫石巨人的小女孩。八歲，女，1.24 公尺。〈石巨人睡不著〉。
 
 - 臉與髮：圓臉，下巴有一點尖，淺棕頭髮剪到耳朵下面，一邊夾著一小片鐵打的葉子；臉頰上有炭筆的黑手印
 - 衣著：芥末黃的連身裙，外面罩一件爸爸的舊襯衫改的工作衫，袖子捲了三圈
@@ -3580,7 +3580,7 @@
 
 ### 佐伊 `st-swaying-bridge`
 
-搖橋村管橋人的女兒，替每個過橋的人數步子。九歲，女，1.28 公尺。〈請各走各的〉。
+搖橋村管橋人的女兒，替每個過橋的人數步子。九歲，女，1.28 公尺。〈鼓號隊過不了橋〉。
 
 - 臉與髮：圓額頭，淺褐色皮膚，濃眉毛，深褐色頭髮綁成兩條短辮子，一條高、一條低
 - 衣著：墨綠短外套，赭黃裙子，厚襪子，綁帶皮鞋；耳朵上夾著一枝炭筆
@@ -3591,7 +3591,7 @@
 
 ### 艾伯特 `st-cloud-sea-hut`
 
-雲海小屋的看守人，每天下午準時敲鍋子。五十六歲，男，1.86 公尺。〈少喝一碗湯的人〉。
+雲海小屋的看守人，每天下午準時敲鍋子。五十六歲，男，1.86 公尺。〈誰還沒回來喝湯〉。
 
 - 臉與髮：長臉，顴骨高，灰色短髮和灰色短鬍子修得很整齊，眼睛淺灰色，眼角有看遠方看出來的細紋
 - 衣著：深灰厚羊毛背心，米色高領衫，長皮靴；出門時披一件上油的深綠雨披
@@ -3613,7 +3613,7 @@
 
 ### 艾格妮婆婆 `st-jelly-well`
 
-涼凍井茶棚的主人，不用火也能煮東西。七十二歲，女，1.5 公尺。〈最乾淨的那一碗〉。
+涼凍井茶棚的主人，不用火也能煮東西。七十二歲，女，1.5 公尺。〈小徒弟做涼凍〉。
 
 - 臉與髮：小而圓的臉，笑起來眼睛不見了，銀白頭髮盤成小圓髻，插一支細細的木髮簪
 - 衣著：靛藍粗布裙，白圍裙，袖子捲到手肘；沾著泥巴的木鞋
@@ -3624,7 +3624,7 @@
 
 ### 裘德 `st-covered-walk`
 
-雨廊街的信差，十年沒有帶過傘。三十四歲，男，1.78 公尺。〈溼掉的三步〉。
+雨廊街的信差，十年沒有帶過傘。三十四歲，男，1.78 公尺。〈雨廊街的麵包店〉。
 
 - 臉與髮：瘦長的臉，八字眉，黑色直髮，溼了就貼在額頭上；左眼下面一顆痣
 - 衣著：褪色的酒紅短斗篷，深藍上衣，磨得發亮的皮鞋
@@ -3635,7 +3635,7 @@
 
 ### 芭芭拉奶奶 `st-persimmon-racks`
 
-晒柿場的奶奶，削一顆柿子，皮從頭到尾不斷。七十四歲，女，1.52 公尺。〈誰偷了我的重量〉。
+晒柿場的奶奶，削一顆柿子，皮從頭到尾不斷。七十四歲，女，1.52 公尺。〈柿子變輕了〉。
 
 - 臉與髮：扁圓的臉，皺紋多得像晒好的柿子，眼睛很亮；灰白頭髮包在橘紅色頭巾裡
 - 衣著：深褐色長裙，暗橘色披肩，兩手指尖染成淡淡的橘褐色
@@ -3646,7 +3646,7 @@
 
 ### 瑪歌 `st-gold-lily-slope`
 
-金針坡採花的妹妹。十歲，女，1.34 公尺。〈明天的花〉。
+金針坡採花的妹妹。十歲，女，1.34 公尺。〈採花姊妹和畫家〉。
 
 - 臉與髮：尖下巴，晒黑的臉，鼻子上一排雀斑，栗色長髮編成一條粗辮子塞進衣領
 - 衣著：灰綠色長袖衣褲，手上戴著露出指尖的布手套，寬邊草帽掛在背後
@@ -3656,7 +3656,7 @@
 - 外觀：`a plain-spoken 10-year-old medieval mountain girl who picks daylily buds, pointed chin, tanned face, a row of freckles across her nose, thick chestnut braid tucked into her collar, grey-green long-sleeved tunic and trousers, fingerless cloth gloves, straw hat hanging on her back, a large woven back-basket full of closed yellow-green buds, storybook style`
 
 ### 亨利 `st-switchback`
-之字坡的駕車人。五十二歲，男，1.78 公尺。〈碰壁三次〉。
+之字坡的駕車人。五十二歲，男，1.78 公尺。〈帽匠的投訴信〉。
 - 臉與髮：長臉，下巴方，深棕色短鬍子夾著幾根白的；眼睛小而安穩，一不好意思耳朵就紅
 - 衣著：深綠色厚羊毛外衣，寬皮帶，厚皮手套（掌心磨得發亮），沾著油漬的長靴
 - 隨身物：一小罐替石牛蹄子上油的油，一塊舊布
@@ -3667,7 +3667,7 @@
 - 外觀：`a quiet 52-year-old medieval mine-cart driver, long face with square jaw, short dark brown beard flecked with white, small calm eyes, ears that turn red, dark green thick wool coat, wide leather belt, worn leather gloves, oil-stained tall boots, holding a small oil can and a rag, storybook style`
 
 ### 庫伯 `st-smoking-vale`
-冒煙谷的採礦人。四十七歲，男，1.74 公尺。〈最不怕臭的人〉。
+冒煙谷的採礦人。四十七歲，男，1.74 公尺。〈庫伯聞不到臭味了〉。
 - 臉與髮：寬臉，晒成紅褐色，眉毛被熱氣燻得稀稀的，灰褐色亂髮，鼻子又大又直
 - 衣著：灰白粗麻上衣，袖口和膝蓋染著淡淡的黃，厚皮圍裙，短靴
 - 隨身物：一本厚厚的舊日記；一顆發黑的銅扣子
@@ -3699,7 +3699,7 @@
 - 外觀：`a brisk 55-year-old medieval bamboo weaver woman, round evenly tanned face, down-curving smiling eyes, grey-black hair pinned up with a strip of bamboo, grass-green short tunic, wide brown trousers, thick apron with many pockets, cloth-wrapped fingers, a short saw at her belt, a strip of bamboo between her teeth and a half-woven basket in her hands, storybook style`
 
 ### 凱特 `st-oldest-tree`
-杉王驛的守林人。四十歲，女，1.70 公尺。〈第一頁在最中間〉。
+杉王驛的守林人。四十歲，女，1.70 公尺。〈大樹的日記〉。
 - 臉與髮：橢圓臉，雀斑很淡，深棕色眼睛；紅棕色長髮鬆鬆綁在背後，常夾著一根針葉
 - 衣著：深苔綠斗篷，灰色長衣，軟底靴
 - 隨身物：一本很厚的日記，一塊舊小木牌（伐木隊留下的，圖上不寫字）
@@ -3709,7 +3709,7 @@
 - 外觀：`a calm 40-year-old medieval forest keeper woman, oval lightly freckled face, dark brown eyes, long auburn hair loosely tied back with a conifer needle caught in it, deep moss-green cloak, grey long tunic, soft boots, holding a very thick diary and a small blank wooden tag, quiet and unhurried, storybook style`
 
 ### 達芙 `st-walled-garden`
-牆裡的菜園的種菜人。五十歲，女，1.68 公尺。〈一個一個進來〉。
+牆裡的菜園的種菜人。五十歲，女，1.68 公尺。〈高麗菜倒了二十二棵〉。
 - 臉與髮：方臉，被風吹得粗粗的紅臉頰，濃眉；黑髮全包在紅頭巾裡
 - 衣著：土黃色厚布長衣，袖子捲到手肘，深藍圍裙，木鞋
 - 隨身物：小鋤頭
@@ -3720,7 +3720,7 @@
 - 外觀：`a sturdy 50-year-old medieval vegetable grower woman, square wind-chapped red-cheeked face, thick eyebrows, black hair fully wrapped in a red headscarf, ochre heavy cloth dress with sleeves rolled to the elbows, dark blue apron, wooden clogs, holding a small hoe, gruff but kind, storybook style`
 
 ### 魯道 `st-marble-gorge`
-白紋峽的刻字匠。六十三歲，男，1.72 公尺。〈被切斷的比較老〉。
+白紋峽的刻字匠。六十三歲，男，1.72 公尺。〈三個徒弟看岩壁〉。
 - 臉與髮：長臉，兩道又濃又翹的白眉毛（左邊那一條會自己動），白色短鬍，頭頂光光的
 - 衣著：灰白粗布長衣，皮圍裙，胸前掛著鑿子套；皮盔
 - 隨身物：懷裡一封摺痕磨起毛的舊信
@@ -3754,7 +3754,7 @@
 
 ### 寶拉 `st-ox-sugar-mill`
 
-〈喊得最大聲的人〉。牛磨糖坊的師傅，用鼻子認火候，也用鼻子認人。五十五歲，女，1.66 公尺。
+〈糖裡加了灰〉。牛磨糖坊的師傅，用鼻子認火候，也用鼻子認人。五十五歲，女，1.66 公尺。
 
 - 臉與髮：方臉，皮膚給灶火烤得微紅，鼻子又直又挺；黑灰色頭髮緊緊包在淺褐頭巾裡
 - 衣著：赭褐色短袖粗布衣，長皮圍裙，前臂有舊燙疤，厚皮手套夾在腰帶上
@@ -3765,7 +3765,7 @@
 
 ### 喬治 `st-moon-gullies`
 
-〈不要講話〉。在月牙荒地養十一隻山羊的人，從頭到尾沒有機會解釋。六十二歲，男，1.70 公尺。
+〈十一隻羊舔牆〉。在月牙荒地養十一隻山羊的人，從頭到尾沒有機會解釋。六十二歲，男，1.70 公尺。
 
 - 臉與髮：瘦長臉，晒得很黑，鬍子稀疏，像一隻老山羊；白髮蓬蓬的，沾著乾草
 - 衣著：灰白粗布長衫，泥色羊毛披肩，草編寬帽掛在背後，沾滿乾泥的草底鞋
@@ -3787,7 +3787,7 @@
 
 ### 克萊兒 `st-dark-beach`
 
-〈他們今晚會來〉。守海龜沙灘的海民，走夜路不帶燈。三十四歲，女，1.68 公尺。
+〈沙灘上的怪印子〉。守海龜沙灘的海民，走夜路不帶燈。三十四歲，女，1.68 公尺。
 
 - 臉與髮：鵝蛋臉，深棕皮膚，黑眼睛很亮；黑色長捲髮編成一條辮子，綁深藍布條
 - 衣著：靛黑色寬袖上衣，及膝麻布裙，赤腳，腳踝沾著沙
@@ -3798,7 +3798,7 @@
 
 ### 維吉爾 `st-seven-storey-light`
 
-〈多出來的三十罐〉。石塔的管帳人，去年從山裡搬來，不懂海語。四十四歲，男，1.74 公尺。
+〈石塔多了三十罐油〉。石塔的管帳人，去年從山裡搬來，不懂海語。四十四歲，男，1.74 公尺。
 
 - 臉與髮：尖下巴，黑眼圈很重，淺棕色眼睛；棕髮中分，抓得亂七八糟
 - 衣著：深灰棕窄袖長袍，扣子全部扣好，墨水沾到的白領子，布鞋（右腳鞋裡塞著一張摺小的紙條）
@@ -3987,7 +3987,7 @@
 - 地圖：〈船上有一隻熊〉完成後，在碼頭東邊的沙灘旁邊
 - 外觀：`a lively medieval seafaring boy of seven, pointed chin, big ears, brown skin, short curly black hair, one missing front tooth, off-white short jacket made from old sailcloth, a very long blue scarf wrapped twice and hanging to his waist, trousers with orange patches, a stub of charcoal in his hand, a feather sticking out of his pocket`
 ### 溫蒂 `wendy`
-回頭礁替全村修船的人，只有自己的那一艘不修。二十六歲，女，1.66 公尺。〈倒扣的船〉。（劇本借用 `woman`）
+回頭礁替全村修船的人，只有自己的那一艘不修。二十六歲，女，1.66 公尺。〈每年漂來的小木桶〉。（劇本借用 `woman`）
 - 臉與髮：鵝蛋臉，晒成淺褐色，鼻梁上有幾顆雀斑；栗紅色頭髮編成一條鬆辮子，辮尾用船釘當夾子
 - 衣著：洗淡的紅色短外衣，袖子捲到手肘，厚帆布圍裙，寬褲，厚底鞋（常掉一只）
 - 隨身物：腰上一把刨刀、一枝炭筆；工具箱底下壓著兩張摺得很小的紙
@@ -3997,7 +3997,7 @@
 - 地圖：回頭礁西邊沙地，倒扣的小船旁邊。輪廓是帆布圍裙加一條長辮子，主色淡紅
 - 外觀：`a stubborn medieval boat mender, woman of twenty-six, oval face tanned light brown, freckles across the nose, chestnut-red hair in a loose braid held with a boat nail, faded red short jacket with sleeves rolled up, heavy canvas apron, wide trousers, thick-soled shoes, a hand plane at her belt, storybook style`
 ### 山姆 `sam`
-大船上長大的海民，十二歲在回頭礁養腿傷，住了四年。二十六歲，男，1.88 公尺。〈倒扣的船〉最後一段才出場。（劇本借用 `sailor`）
+大船上長大的海民，十二歲在回頭礁養腿傷，住了四年。二十六歲，男，1.88 公尺。〈每年漂來的小木桶〉最後一段才出場。（劇本借用 `sailor`）
 - 臉與髮：長圓臉，深膚色，笑起來眼睛瞇成一條線；黑色短捲髮，耳朵旁邊晒成淺棕色
 - 衣著：深藍粗毛衫，肩膀有點緊，灰白帆布長褲，赤腳
 - 隨身物：懷裡一封快要從摺痕斷掉的信；背後一個布袋，裡面有壓扁的橘子蛋糕
@@ -4007,7 +4007,7 @@
 - 外觀：`a cheerful tall sea-folk sailor of twenty-six, man, long round face, dark skin, eyes that crinkle shut when he laughs, short black curly hair bleached light brown at the sides, tight dark blue wool jumper, off-white canvas trousers, barefoot, a cloth sack over one shoulder, a worn folded letter in his hand, storybook style`
 ## 五年級原創支線的新人物（4 人）
 ### 敏蒂 `mindy`
-〈一包也沒少〉。藥草師傅的學徒，第一次自己出來巡藥包。十四歲，女，1.56 公尺。
+〈敏蒂巡藥包〉。藥草師傅的學徒，第一次自己出來巡藥包。十四歲，女，1.56 公尺。
 - 臉與髮：長臉，雀斑，兩道會跳的眉毛，淺棕色頭髮剪到耳下，後面翹起一撮
 - 衣著：芥末黃的短斗篷，深綠裙子，軟布帽，靴子上都是乾泥
 - 隨身物：比肩膀還寬的木藥箱，一打開有好多小抽屜；摺了角的簿子
@@ -4015,7 +4015,7 @@
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a talkative medieval herbalist's apprentice girl of fourteen, long freckled face, lively eyebrows, light brown hair cut below the ears with one tuft sticking up, mustard short cape, dark green skirt, soft cloth cap, muddy boots, a wooden medicine chest wider than her shoulders on her back, a dog-eared notebook in hand`
 ### 彼得 `peter`
-〈一包也沒少〉。河邊第一家最小的孩子。六歲，男，1.12 公尺。
+〈敏蒂巡藥包〉。河邊第一家最小的孩子。六歲，男，1.12 公尺。
 - 臉與髮：小圓臉，大耳朵，黑色直髮睡得翹起來
 - 衣著：藍格子襯衫，褲管短一截，光腳
 - 隨身物：一對曬衣服的木夾子
@@ -4025,7 +4025,7 @@
 ### 晾衣繩後的男孩 `peter`
 就是彼得，還沒說出名字以前的稱呼。同一套圖，不必另畫。
 ### 約瑟 `joseph`
-〈對面好〉。對門村單號那一排的老人，走三天來領麥子。六十多歲，男，1.72 公尺。
+〈兩個對門村〉。對門村單號那一排的老人，走三天來領麥子。六十多歲，男，1.72 公尺。
 - 臉與髮：瘦長臉，深眼窩，灰白短鬍子，頭頂禿了一圈
 - 衣著：舊羊皮背心，深藍粗布衫，膝蓋補過的褲子
 - 隨身物：一袋小木牌；巴特的斧頭
@@ -4033,7 +4033,7 @@
 - 地圖：正面立牌一張（先借用 `elder`）
 - 外觀：`a lean medieval mountain villager in his sixties, long narrow face with deep-set eyes, short grey beard, balding crown, worn sheepskin vest over dark blue rough shirt, patched knees, a cloth bag of small wooden tags at his belt, sitting very upright`
 ### 蘇菲 `sophie`
-〈對面好〉。對門村雙號那一排的女孩，第一次一個人出遠門。十七歲，女，1.62 公尺。
+〈兩個對門村〉。對門村雙號那一排的女孩，第一次一個人出遠門。十七歲，女，1.62 公尺。
 - 臉與髮：方圓臉，紅通通的鼻頭，深褐色長髮鬆鬆編一條辮子
 - 衣著：灰綠長外套，磚紅圍巾繞三圈，厚手套掛在脖子上
 - 隨身物：一袋小木牌，裡面有一塊是十三號

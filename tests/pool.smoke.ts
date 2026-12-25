@@ -69,7 +69,7 @@ test('每場的前三題裡一定有消失題；沒有消失題的年級照常�
 test('讀過的路邊故事會在同科同年級的戰鬥裡回來，沒讀過的不提', () => {
   const read = (...ids: string[]) => Object.fromEntries(ids.map((id) => [id, { ending: 'e1' }])), of = (kind: string, level: number) => foes.find((f) => f.kind === kind && f.level === level)!;
   const wild = of('wild', 5), story = read('w3-walking-pinecone', 'w5-letters-in-the-grass'), back = recalled(wild, story);
-  expect(back.map((q) => toldIn(q, story)).sort()).toEqual(['會走的松果', '草叢裡的回信'].sort());
+  expect(back.map((q) => toldIn(q, story)).sort()).toEqual(['會走的松果', '草叢裡的暗號'].sort());
   for (const q of back) { expect(lookup(q.id)?.answer).toBe(q.answer as number); expect(q.id.startsWith('science-g5-')).toBe(true); expect(toldIn(q, {})).toBeUndefined(); }
   expect(recalled(wild, {})).toEqual([]);
   expect(recalled(wild, { 'w3-walking-pinecone': { ending: null } })).toEqual([]);

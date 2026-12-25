@@ -1,6 +1,6 @@
 {
   "questId": "q5-three-rings",
-  "title": "三聲鈴",
+  "title": "芬恩找恩人",
   "curriculum": [
     "英 Ac-III-1",
     "英 Ad-III-2",
@@ -12,7 +12,7 @@
   "status": "published",
   "zone": "thunder-cliff",
   "giver": "芬恩",
-  "note": "暴風雪的晚上，芬恩倒在石屋門口，有人搖了三聲鈴，門才打開。三張海語字條都說，搖鈴的不是自己。",
+  "note": "暴風雪的晚上，芬恩倒在石屋門口，聽見有人搖了三聲鈴。他想把最好的一包海鹽送給救他的人，卻不知道是誰。",
   "needs": [
     "done:ch-g5-cliff-line"
   ],
@@ -186,7 +186,7 @@
     },
     "p01": {
       "type": "passage",
-      "title": "三張字條",
+      "title": "借宿板上的三張字條",
       "text": "【The tall man】\nI was sleeping. A bell rang three times, very near the door. It was a small, high bell. It stopped before I opened the door. Finn was lying on the step, and both his hands were inside his coat. There was nobody else. I carried him in.\n\n【The woman in the green hat】\nWe did not put his cold hands near the fire. I held them in warm wool until they were pink again. He said, “Thank you, thank you,” in his sleep! After that, I gave him my blanket.\n\n【The old cook】\nLater, while the others were sleeping, I made onion soup. Then I opened the door to get some clean snow. There were small marks around the step. Each foot had two toes! They came from the animals' pen, and they went back there. We left before sunrise. Thank you for the onions.",
       "glossary": [
         {
@@ -381,7 +381,7 @@
     },
     "t01": {
       "type": "tale",
-      "title": "叮、叮、叮",
+      "title": "芬恩把鹽送給小灰",
       "text": "小灰根本沒有聽他把話說完。\n\n牠一聞到鹽，眼睛就亮了，整顆頭往前一鑽，鼻子準準地鑽進布袋破掉的那個角。那個洞的大小，跟牠的嘴巴一模一樣。\n\n牠伸出舌頭，舔了一下。\n\n叮。\n\n脖子上的鈴響了。牠把鹽吞下去，又舔一下。\n\n叮。\n\n再一下。\n\n叮。\n\n然後牠停下來，嚼了嚼，抬起頭看看四周，好像在看有沒有人要來搶。大家都不說話。風把羊圈的門吹得咿呀響了一聲。\n\n「三聲。」妮莎說。\n\n「停了。」希爾薇說。\n\n芬恩還捧著那個袋子。他雖然看不見，手指頭倒是摸得很清楚：袋角溼溼的，布邊被舔得又薄又毛，跟石頭一點關係也沒有。\n\n「所以那天晚上，」他慢慢地說，「我躺在臺階上，快要凍僵了，有一個暖暖的東西靠著我的臉……」\n\n「牠在舔你的鹽。」妮莎的聲音很小。\n\n「牠搖鈴搖了三聲……」\n\n「牠舔了三下。」\n\n「牠不是去叫人，」幼龍終於想通了，「牠是在吃宵夜！」\n\n小灰聽見大家都在說牠，得意地又舔了一下。叮。\n\n芬恩的肩膀開始發抖。幼龍以為他哭了，緊張地跑到前面去看。他沒有哭。他笑得坐到雪地上，笑得白布都歪了，露出一隻紅紅的眼睛，又趕快蓋回去。\n\n「我跟每一個人都說，」他一邊喘一邊說，「我說，有人聽見我快要死了，冒著大雪跑來搖鈴。我說了兩天！我連那個人的長相都想好了，他還有鬍子！」\n\n小灰有鬍子。只有幾根。",
       "next": "c06"
     },
@@ -539,13 +539,8 @@
     "z01": {
       "type": "ending",
       "endingId": "ring-any-time",
-      "title": "什麼時候都可以",
-      "thought": {
-        "saw": "有人搖了三聲鈴，可是三個人都說不是自己。",
-        "guessed": "芬恩猜，一定是抱他進去的高個子救了他。",
-        "but": "可是門打開以前，鈴就停了，雪地上還有兩個腳趾頭的腳印。",
-        "so": "原來是小灰在舔鹽，舔一下就響一聲。門口真的需要一個鈴。"
-      },
+      "title": "門口掛了躺著也拉得到的鈴",
+      "entry": "芬恩說救他的人又高又勇敢，還有鬍子，他講了二十一遍。三張字條都沒有說是自己搖的鈴，我們就跟著門口的小腳印，走到羊圈。小羊小灰聞到鹽，舔一下，鈴就響一聲，舔了三下。葛妲說下次不會這麼剛好，就在門口掛了一個鈴，躺在地上也拉得到。",
       "rewards": [
         {
           "kind": "coins",
@@ -580,13 +575,8 @@
     "z02": {
       "type": "ending",
       "endingId": "salt-by-the-door",
-      "title": "每一次都開門",
-      "thought": {
-        "saw": "鹽袋破了一個角，摸起來還溼溼的。",
-        "guessed": "芬恩以為是被石頭勾破的，幼龍以為小灰去搖鈴求救。",
-        "but": "可是小灰每舔一下鹽，脖子上的鈴就響一聲，剛好三聲。",
-        "so": "原來牠只是在吃鹽。牠沒有想救人，門還是因為牠開了。"
-      },
+      "title": "小灰天天來舔鹽，鈴天天響",
+      "entry": "鹽袋破了一個角，芬恩說是石頭勾的。小羊小灰把鼻子鑽進那個洞，大小剛剛好，幼龍才想通，牠那天晚上是在吃宵夜。開門的高個子也沒有要救人，他嫌鈴太吵，打開門才看見芬恩。妮莎在門邊放了一碗鹽，現在鈴一響，葛妲就起來開門。",
       "rewards": [
         {
           "kind": "coins",
