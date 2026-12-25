@@ -9,6 +9,7 @@
 | 主線一章 | `src/content/story/<chapterId>.json` | `bun run scripts/validate-content.ts <檔>` |
 | 支線一條 | `src/content/quests/<questId>.json` | 同上，另有 `bun test ./tests/quest.smoke.ts` |
 | 主線第二幕以後 | `src/content/quests/<questId>.json`，編號用 `m` 開頭 | 同支線 |
+| 路邊故事 | `src/content/roads/<taleId>.json`，寫法見 [`long-roads.md`](long-roads.md) | 同上 |
 | 地區地圖 | `src/content/maps/<zoneId>.json`，欄位見 `small-map.md` | `bun test ./tests/zone.smoke.ts` |
 
 新增或刪除檔案後執行 `bun run content`，載入清單會自動更新，**不必改程式**。`status: "draft"` 不會進遊戲。

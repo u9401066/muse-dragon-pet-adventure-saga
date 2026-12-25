@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import type { Pack } from '../src/content/pack.ts';
 
 const root = resolve(import.meta.dir, '..');
-export const LISTS = ['readings', 'story', 'quests', 'maps', 'goods'] as const;
+export const LISTS = ['readings', 'story', 'quests', 'maps', 'goods', 'roads'] as const;
 export const indexOf = (dir: (typeof LISTS)[number]): string => {
   const files = readdirSync(`${root}/src/content/${dir}`).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).sort();
   const name = (f: string) => f.replace('.json', '').replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
@@ -16,23 +16,25 @@ export const bankIndex = (): string => {
   const files = readdirSync(`${root}/data/questions`).filter((f) => f.endsWith('.json')).sort();
   return `/** 自動產生，請勿手改：bun run content */\n${files.map((f, i) => `import bank${i} from '../../data/questions/${f}';\n`).join('')}export const files: readonly unknown[] = [${files.map((_, i) => `bank${i}`).join(', ')}];\n`;
 };
-interface Loose { status?: string; chapterId?: string; questId?: string; title?: string; zone?: string; id?: string; story?: string; grade?: number }
+interface Loose { status?: string; chapterId?: string; questId?: string; taleId?: string; region?: string; stop?: number; title?: string; note?: string; zone?: string; id?: string; story?: string; grade?: number }
 const jsons = (dir: string): Loose[] => readdirSync(`${root}/${dir}`).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).sort().map((f) => JSON.parse(readFileSync(`${root}/${dir}/${f}`, 'utf-8')) as Loose);
 /** 目錄：一開始就要知道的章名與支線所在地。內文等走到那一區才下載（docs/packs.md） */
 export const catalogIndex = (): string => {
   const row = (o: object) => `  ${JSON.stringify(o)},\n`;
   const chapters = jsons('src/content/story').filter((s) => s.status === 'published').map((s) => row({ id: s.chapterId, title: s.title })).join('');
   const quests = jsons('src/content/quests').filter((q) => q.status === 'published').map((q) => row({ id: q.questId, zone: q.zone })).join('');
-  return `/** 自動產生，請勿手改：bun run content */\nexport const chapters: readonly { id: string; title: string }[] = [\n${chapters}];\nexport const questZones: readonly { id: string; zone: string }[] = [\n${quests}];\n`;
+  const tales = jsons('src/content/roads').filter((t) => t.status === 'published').map((t) => row({ id: t.taleId, title: t.title, region: t.region, stop: t.stop, grade: t.grade, note: t.note })).join('');
+  return `/** 自動產生，請勿手改：bun run content */\nexport const chapters: readonly { id: string; title: string }[] = [\n${chapters}];\nexport const questZones: readonly { id: string; zone: string }[] = [\n${quests}];\n/** 長路上的路邊故事：在哪一條路的第幾個路口 */\nexport const roadTales: readonly { id: string; title: string; region: string; stop: number; grade: number; note: string }[] = [\n${tales}];\n`;
 };
 /** 分包：每個地區一包（主線＋支線），每個年級一包（題庫＋書庫） */
 export const packsOf = (): Record<string, Pack> => {
-  const packs: Record<string, Pack> = {}, at = (id: string) => (packs[id] ??= { stories: [], quests: [], banks: [], readings: [] });
+  const packs: Record<string, Pack> = {}, at = (id: string) => (packs[id] ??= { stories: [], quests: [], banks: [], readings: [], tales: [] });
   const zones = jsons('src/content/maps'), live = (x: Loose) => x.status === 'published';
   for (const s of jsons('src/content/story').filter(live)) { const z = zones.find((e) => e.story === s.chapterId); if (z) at(z.id!).stories.push(s); }
   for (const q of jsons('src/content/quests').filter(live)) if (packs[q.zone!]) at(q.zone!).quests.push(q);
   for (const b of jsons('data/questions')) at(`grade-${b.grade}`).banks.push(b);
   for (const r of jsons('src/content/readings')) if (r.status === 'verified') at(`grade-${r.grade}`).readings.push(r);
+  for (const t of jsons('src/content/roads').filter(live)) at(`road-${t.region}`).tales.push(t);
   return packs;
 };
 /** 圖放進資料夾就會自動登記：物品 item-<id>、立繪 <人物>-<表情>、頭像 avatars/<人物>、戰鬥背景 battle/<地圖編號>、劇情插圖 scenes/<章節編號>--<節點>、地圖立牌 map/npc-<代號>[-side|-back]、龍的外觀 battle/looks/<外觀>-<姿勢> */

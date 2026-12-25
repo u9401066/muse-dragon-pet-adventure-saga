@@ -1,6 +1,6 @@
 /** 內容載入：JSON 經 Zod 驗證後才進遊戲。地圖與物品一開始就在，劇本與題庫由 packs.ts 分包加入 */
 import { REGALIA, regaliaTrial } from '../../assets/battle/worn/regalia.ts';
-import { chapters as listed } from '../content/catalog.ts';
+import { chapters as listed, roadTales } from '../content/catalog.ts';
 import findJson from '../content/finds.json';
 import foeJson from '../content/foes.json';
 import gearJson from '../content/gear.json';
@@ -12,7 +12,7 @@ import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import { files as zoneFiles } from '../content/maps/index.ts';
 import type { Pack } from '../content/pack.ts';
-import { findFileSchema, foeFileSchema, haggleFileSchema, heartFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, setFileSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema, type Foe, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type StoryChapter, type StoryNode, type Zone } from '../content/schema.ts';
+import { findFileSchema, foeFileSchema, haggleFileSchema, heartFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema, type Foe, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type RoadTale, type StoryChapter, type StoryNode, type Zone } from '../content/schema.ts';
 import setJson from '../content/sets.json';
 import shopJson from '../content/shops.json';
 import type { Difficulty } from '../engine/battle.ts';
@@ -35,14 +35,18 @@ const stories: StoryChapter[] = [];
 export const zones: Zone[] = zoneFiles.map((z) => zoneSchema.parse(z)).filter((z) => listed.some((s) => s.id === z.story)).sort((a, b) => a.grade - b.grade || TERMS.indexOf(a.term) - TERMS.indexOf(b.term));
 export const quests: Quest[] = [];
 /** 主線與支線的劇本，供證物與題目查詢 */
-export const scripts: (StoryChapter | Quest)[] = [];
+export const scripts: (StoryChapter | Quest | RoadTale)[] = [];
+/** 長路上的路邊故事 */
+export const tales: RoadTale[] = [];
+/** 一條長路的十個路口：第幾個路口是哪個故事，還沒寫的是 undefined */
+export const talesOn = (region: string) => Array.from({ length: ROAD_STOPS }, (_, i) => roadTales.find((t) => t.region === region && t.stop === i + 1));
 /** 章名在目錄裡，不必先下載整章 */
 export const chapterTitle = (id: string): string => need(listed.find((c) => c.id === id), `章節 ${id}`).title;
 /** 正在走的一份劇本：主線的段落寫在地圖，支線的寫在自己檔案裡 */
-export interface Script { id: string; title: string; nodes: Record<string, StoryNode>; beats: Zone['beats']; quest: Quest | null; /** 這份劇本裡通用小人的名字 */ cast: Readonly<Record<string, string | undefined>> }
+export interface Script { id: string; title: string; nodes: Record<string, StoryNode>; beats: Zone['beats']; quest: Quest | null; /** 路邊故事 */ tale: RoadTale | null; /** 這份劇本裡通用小人的名字 */ cast: Readonly<Record<string, string | undefined>> }
 const toScript = (id: string): Script | undefined => {
-  const quest = quests.find((q) => q.questId === id), zone = zones.find((z) => z.story === id), ch = stories.find((s) => s.chapterId === id);
-  return quest ? { id, title: quest.title, nodes: quest.nodes, beats: quest.beats, quest, cast: quest.cast ?? {} } : ch && zone ? { id, title: ch.title, nodes: ch.nodes, beats: zone.beats, quest: null, cast: ch.cast ?? {} } : undefined;
+  const quest = quests.find((q) => q.questId === id), zone = zones.find((z) => z.story === id), ch = stories.find((s) => s.chapterId === id), tale = tales.find((t) => t.taleId === id);
+  return quest ? { id, title: quest.title, nodes: quest.nodes, beats: quest.beats, quest, tale: null, cast: quest.cast ?? {} } : ch && zone ? { id, title: ch.title, nodes: ch.nodes, beats: zone.beats, quest: null, tale: null, cast: ch.cast ?? {} } : tale ? { id, title: tale.title, nodes: tale.nodes, beats: [{ objective: tale.note, object: tale.taleId, at: tale.startNode }], quest: null, tale, cast: tale.cast ?? {} } : undefined;
 };
 const byId = new Map<string, Script>();
 export const scriptOf = (id: string): Script => { let s = byId.get(id); if (!s) byId.set(id, (s = need(toScript(id), `劇本 ${id}`))); return s; };
@@ -116,7 +120,7 @@ const index = new Map<string, Entry>();
 const indexBank = (b: QuestionFile) => { for (const q of b.questions)
   if (q.choices && typeof q.answer === 'number') index.set(q.id, { subject: b.subject, difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation }); };
 /** 殘卷閱讀題算國語；提取與推論為中等，詮釋與評鑑為困難 */
-const indexScript = (s: StoryChapter | Quest) => { for (const n of Object.values(s.nodes)) if (n.type === 'passage') for (const q of n.questions)
+const indexScript = (s: StoryChapter | Quest | RoadTale) => { for (const n of Object.values(s.nodes)) if (n.type === 'passage') for (const q of n.questions)
   index.set(q.id, { subject: 'chinese', level: q.level, difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${n.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation }); };
 /** 書庫短篇：通過盲測的才進遊戲 */
 export const readings: Reading[] = [];
@@ -128,7 +132,7 @@ export const heardIn = (script: Script): Heard[] => Object.entries(script.nodes)
   ((n.type === 'line' || n.type === 'narration') && n.en && n.listen ? [{ id: `listen:${script.id}/${node}`, key: `${script.id}/${node}`, speaker: n.type === 'line' ? n.speaker : 'narrator', who: n.type === 'line' ? nameOf(n.speaker, script.cast) : null, en: n.en, word: n.listen, zh: n.text }] : []));
 /** 把聽寫字換成底線 */
 export const gap = (en: string, word: string): string => en.replace(new RegExp(`\\b${word}\\b`, 'i'), '＿＿＿');
-const indexHeard = (s: StoryChapter | Quest) => { for (const h of heardIn(scriptOf('questId' in s ? s.questId : s.chapterId)))
+const indexHeard = (s: StoryChapter | Quest | RoadTale) => { for (const h of heardIn(scriptOf('questId' in s ? s.questId : 'taleId' in s ? s.taleId : s.chapterId)))
   index.set(h.id, { subject: 'english', difficulty: 1, answer: -1, word: h.word, prompt: `聽寫：${gap(h.en, h.word)}`, right: h.word, explanation: h.zh }); };
 /** 加入一包內容。先整包驗證，通過才放進去，壞掉的包不會留下半套 */
 export function addPack(raw: Pack): void {
@@ -136,9 +140,10 @@ export function addPack(raw: Pack): void {
   const q = raw.quests.map((e) => questSchema.parse(e)).filter((e) => e.status === 'published' && zones.some((z) => z.id === e.zone) && !quests.some((o) => o.questId === e.questId));
   const b = raw.banks.map((e) => questionFileSchema.parse(e)).filter((e) => !banks.some((o) => o.grade === e.grade && o.subject === e.subject && o.questions[0]?.id === e.questions[0]?.id)).map((e) => ({ ...e, questions: e.questions.filter((x) => x.status === 'published') }));
   const r = raw.readings.map((e) => readingSchema.parse(e)).filter((e) => e.status === 'verified' && !readings.some((o) => o.readingId === e.readingId));
-  stories.push(...s); quests.push(...q); scripts.push(...s, ...q); banks.push(...b); readings.push(...r);
+  const w = raw.tales.map((e) => roadTaleSchema.parse(e)).filter((e) => e.status === 'published' && !tales.some((o) => o.taleId === e.taleId));
+  stories.push(...s); quests.push(...q); tales.push(...w); scripts.push(...s, ...q, ...w); banks.push(...b); readings.push(...r);
   b.forEach(indexBank); r.forEach(indexReading);
-  for (const e of [...s, ...q]) { indexScript(e); indexHeard(e); }
+  for (const e of [...s, ...q, ...w]) { indexScript(e); indexHeard(e); }
 }
 /** 已下載的閱讀題，供學習紀錄統計四個層次 */
 export const readingLevels = (): readonly [string, ReadingLevel][] => [...index].flatMap(([id, e]) => (e.level ? [[id, e.level] as [string, ReadingLevel]] : []));
@@ -151,10 +156,10 @@ export const content: Content = {
   question: lookup,
   foe: (id) => foes.find((f) => f.id === id),
   ending(chapter, ending) {
-    const quest = quests.find((q) => q.questId === chapter);
-    const n = Object.values((quest ?? stories.find((s) => s.chapterId === chapter))?.nodes ?? {}).find((e) => e.type === 'ending' && e.endingId === ending);
+    const quest = quests.find((q) => q.questId === chapter), tale = tales.find((t) => t.taleId === chapter);
+    const n = Object.values((quest ?? tale ?? stories.find((s) => s.chapterId === chapter))?.nodes ?? {}).find((e) => e.type === 'ending' && e.endingId === ending);
     if (n?.type !== 'ending') return undefined;
-    const got = { coins: 0, items: [] as string[], quest: !!quest && quest.thread !== 'main' };
+    const got = { coins: 0, items: [] as string[], quest: !!tale || (!!quest && quest.thread !== 'main') };
     for (const r of n.rewards ?? []) { if (r.kind === 'coins') got.coins += r.amount; if (r.kind === 'item') got.items.push(r.id); }
     got.items.push(...(finds.endings[chapter] ?? []));
     return got;

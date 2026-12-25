@@ -527,6 +527,39 @@ export const questSchema = z
   });
 export type Quest = z.infer<typeof questSchema>;
 
+// ── 長路上的路邊故事（docs/long-roads.md）──────────────────────
+
+/** 一條長路有幾個路口 */
+export const ROAD_STOPS = 10;
+export const roadTaleSchema = z
+  .object({
+    /** w＝路上（way）；後面是年級 */
+    taleId: z.string().regex(/^w[3-7]-[a-z0-9-]+$/),
+    title: z.string().min(1).max(12),
+    grade: gradeSchema,
+    /** 哪一條長路（kingdom.json 的地區代號）、第幾個路口 */
+    region: z.string().min(1),
+    stop: z.number().int().min(1).max(ROAD_STOPS),
+    curriculum: curriculumSchema.min(1),
+    status: z.enum(['draft', 'published']),
+    /** 還沒走到時，手札上的一句話 */
+    note: z.string().min(1).max(60),
+    needs: z.array(z.string().min(1)).optional(),
+    cast: castSchema,
+    startNode: z.string().min(1),
+    nodes: z.record(z.string(), storyNodeSchema),
+    /** 手札小註：用現在的話說出這個故事在臺灣的真實原型。sources 給審稿看，不顯示給孩子 */
+    remark: z.object({ title: z.string().min(1).max(16), text: z.string().min(60).max(420), sources: z.array(z.string().url()).min(1) }),
+  })
+  .superRefine((t, ctx) => {
+    checkNodes(t, ctx);
+    const bad = (message: string, ...path: (string | number)[]) => ctx.addIssue({ code: 'custom', path, message }), all = Object.values(t.nodes);
+    if (t.taleId[1] !== String(t.grade)) bad('編號的年級與 grade 不符', 'taleId');
+    if (!all.some((n) => n.type === 'passage')) bad('路邊故事至少要有一篇閱讀', 'nodes');
+    if (all.some((n) => n.type === 'battle')) bad('路邊故事不開戰', 'nodes');
+  });
+export type RoadTale = z.infer<typeof roadTaleSchema>;
+
 // ── 商品（docs/shop.md）────────────────────────────────
 
 const itemBase = {

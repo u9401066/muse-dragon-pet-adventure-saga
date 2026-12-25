@@ -18,6 +18,8 @@ import glennYield from '../../assets/battle/masters/glenn-yield.webp';
 /** 對證時的全身立繪：還在堅持，以及被說服 */
 const STANCE: Record<string, { stand: string; yield: string } | undefined> = { glenn: { stand: glennStand, yield: glennYield } };
 
+/** 手札小註：讀完之後，用現在的話說出故事在臺灣的真實原型（docs/taiwan.md） */
+export const Remark = ({ of }: { of: { title: string; text: string } }) => <aside className="remark"><b>手札小註・{of.title}</b><p>{of.text}</p></aside>;
 type Passage = Extract<StoryNode, { type: 'passage' }>;
 
 /** 配音與字幕設定，由 App 提供 */
@@ -293,9 +295,10 @@ export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswe
       );
     }
     case 'ending': return (
-      <section className="sheet low ending"><p className="count">{story.quest ? story.quest.title : '寫回了這一頁'}</p><h2>{node.title}</h2>
+      <section className="sheet low ending"><p className="count">{story.quest || story.tale ? story.title : '寫回了這一頁'}</p><h2>{node.title}</h2>
+        {story.tale && <Remark of={story.tale.remark} />}
         {story.quest?.remembers && <p><b>想起來的人：{story.quest.remembers.name}</b><br />{story.quest.remembers.note}</p>}
-        <button type="button" className="go" onClick={() => onEnding(node.endingId)}>{story.quest ? '記進手札' : `看看${place}`}</button></section>
+        <button type="button" className="go" onClick={() => onEnding(node.endingId)}>{story.quest || story.tale ? '記進手札' : `看看${place}`}</button></section>
     );
     default: return null;
   }

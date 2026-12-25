@@ -6,14 +6,14 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url).pathname, text = (p: string) => readFileSync(root + p, 'utf-8');
-interface Script { questId?: string; chapterId?: string; title: string; status: string; curriculum?: string[]; needs?: string[]; zone?: string; nodes: Record<string, { type: string; questions?: unknown[] }> }
+interface Script { questId?: string; chapterId?: string; taleId?: string; title: string; status: string; curriculum?: string[]; needs?: string[]; zone?: string; nodes: Record<string, { type: string; questions?: unknown[] }> }
 interface Outline { id: string; title: string; kind: string; chapter: string; codes: string[] }
 interface Entry { code: string; subject: string; grade: number; summary: string; via: string }
 
-export const scripts: Script[] = ['story', 'quests'].flatMap((d) => readdirSync(`${root}src/content/${d}`).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(text(`src/content/${d}/${f}`)) as Script));
+export const scripts: Script[] = ['story', 'quests', 'roads'].flatMap((d) => readdirSync(`${root}src/content/${d}`).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(text(`src/content/${d}/${f}`)) as Script));
 export const entries = JSON.parse(text('data/curriculum-map.json')) as Entry[];
 export const codeOf = (c: string): string => c.slice(c.indexOf(' ') + 1);
-export const idOf = (s: Script): string => s.questId ?? s.chapterId!;
+export const idOf = (s: Script): string => s.questId ?? s.taleId ?? s.chapterId!;
 const gradeOf = (s: Script) => Number(/\d/.exec(idOf(s))![0]);
 const KIND: Record<string, string> = { M: '主線', L: '長支線', S: '短支線', T: '鎮民故事' };
 

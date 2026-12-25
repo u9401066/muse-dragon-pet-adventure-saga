@@ -1,13 +1,13 @@
 #!/usr/bin/env bun
 /** 題庫/劇本 JSON schema 驗證（pre-commit 只驗變更檔，ARCHITECTURE「內容管線」） */
 import { readFileSync } from 'node:fs';
-import { findFileSchema, foeFileSchema, haggleFileSchema, heartFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, setFileSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema } from '../src/content/schema.ts';
+import { findFileSchema, foeFileSchema, haggleFileSchema, heartFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, roadTaleSchema, readingSchema, setFileSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema } from '../src/content/schema.ts';
 
 let failed = false;
 for (const path of process.argv.slice(2)) {
   const data: unknown = JSON.parse(readFileSync(path, 'utf-8'));
   const has = (key: string) => typeof data === 'object' && data !== null && key in data;
-  const schema = has('questId') ? questSchema : has('chapterId') ? storyChapterSchema : has('readingId') ? readingSchema : has('regions') ? kingdomSchema
+  const schema = has('questId') ? questSchema : has('taleId') ? roadTaleSchema : has('chapterId') ? storyChapterSchema : has('readingId') ? readingSchema : has('regions') ? kingdomSchema
     : has('terrain') ? terrainSchema : has('rows') ? zoneSchema : has('placed') ? findFileSchema : has('foes') ? foeFileSchema : has('sets') ? setFileSchema : has('items') ? itemFileSchema : has('shops') ? shopFileSchema : has('hearts') ? heartFileSchema : has('haggles') ? haggleFileSchema : questionFileSchema;
   const result = schema.safeParse(data);
   if (result.success) {

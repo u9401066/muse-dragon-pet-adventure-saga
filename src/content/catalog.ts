@@ -146,3 +146,6 @@ export const questZones: readonly { id: string; zone: string }[] = [
   {"id":"q5-window-desk","zone":"sealed-library"},
   {"id":"q5-worst-dish","zone":"silent-granary"},
 ];
+/** 長路上的路邊故事：在哪一條路的第幾個路口 */
+export const roadTales: readonly { id: string; title: string; region: string; stop: number; grade: number; note: string }[] = [
+];

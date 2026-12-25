@@ -9,7 +9,7 @@ const WORDS: Record<string, string> = {
   質量好: '品質好', 土豆: '馬鈴薯', 西紅柿: '番茄', 酸奶: '優格', 奶酪: '起司', 出租車: '計程車', 早上好: '早安', 晚上好: '晚安', 小夥伴: '同伴', 塑料: '塑膠',
 };
 const root = `${import.meta.dir}/..`;
-const files = [...['story', 'quests', 'maps', 'readings', 'goods', ''].flatMap((d) => readdirSync(`${root}/src/content/${d}`).filter((f) => f.endsWith('.json')).map((f) => `src/content/${d ? `${d}/` : ''}${f}`)), ...readdirSync(`${root}/data/questions`).filter((f) => f.endsWith('.json')).map((f) => `data/questions/${f}`)];
+const files = [...['story', 'quests', 'roads', 'maps', 'readings', 'goods', ''].flatMap((d) => readdirSync(`${root}/src/content/${d}`).filter((f) => f.endsWith('.json')).map((f) => `src/content/${d ? `${d}/` : ''}${f}`)), ...readdirSync(`${root}/data/questions`).filter((f) => f.endsWith('.json')).map((f) => `data/questions/${f}`)];
 
 test('遊戲文字與題庫都是臺灣的繁體中文', () => {
   const bad: string[] = [];

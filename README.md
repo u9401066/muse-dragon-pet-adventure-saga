@@ -54,6 +54,7 @@
 - [docs/ui-kit.md](docs/ui-kit.md) — 經驗條等介面元件清單（給 Codex）
 - [docs/forge.md](docs/forge.md) — 路砧：用材料加強裝備
 - [docs/map-growth.md](docs/map-growth.md) — 地圖擴大對任務與文本的影響（提案）
+- [docs/long-roads.md](docs/long-roads.md) — 長路與 50 則路邊故事：寫法、大綱與進度
 - [docs/small-map.md](docs/small-map.md) — 小地圖設計：怎麼讓城鎮有 RPG 感
 - [docs/items.md](docs/items.md) — 物品、裝備與商店規則
 - [docs/world-map.md](docs/world-map.md) — 大地圖設計與王國全圖

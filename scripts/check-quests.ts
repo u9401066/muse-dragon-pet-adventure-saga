@@ -69,6 +69,7 @@ export function checkFlow({ zones, stories, quests }: World): Problem[] {
 /** 課綱：每份任務都要有條目，條目要存在，而且和大綱寫的一樣 */
 export function checkCurriculum(): Problem[] {
   const known = new Set(entries.map((e) => e.code)), plan = new Map<string, ReturnType<typeof outlines>[number]>([3, 5].flatMap((g) => outlines(g).map((o) => [`${g}${o.title}`, o] as const)));
+  // 路邊故事的課綱由它自己的格式檢查，大綱在 docs/long-roads.md
   return written.filter((s) => idOf(s) !== 'ch-g0-last-line').flatMap((s): Problem[] => {
     const where = idOf(s), mine = s.curriculum ?? [], o = plan.get(`${/\d/.exec(where)![0]}${s.title}`), miss = o?.codes.filter((c) => !mine.includes(c)) ?? [];
     return [
