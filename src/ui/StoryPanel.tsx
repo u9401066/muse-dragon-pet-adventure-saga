@@ -7,6 +7,7 @@ import { nameOf, type Script } from './content.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { voice } from './voice.ts';
 import { Face } from './Face.tsx';
+import { ProofSeal } from '../../assets/battle/masters/ProofSeal.tsx';
 import glennStand from '../../assets/battle/masters/glenn-stand.webp';
 import glennYield from '../../assets/battle/masters/glenn-yield.webp';
 
@@ -105,6 +106,7 @@ type Testify = Extract<StoryNode, { type: 'testify' }>;
 /** 對證：聽完證詞，挑出站不住腳的一句，再拿出與它矛盾的證物 */
 function Testimony({ node, cast, onDone }: { node: Testify; cast: Script['cast']; onDone: () => void }) {
   const [claim, setClaim] = useState<number | null>(null);
+  const [confirmed, setConfirmed] = useState(false);
   const [solved, setSolved] = useState<number[]>([]);
   const [says, setSays] = useState<string | null>(null);
   const left = node.claims.filter((c, i) => c.evidence && !solved.includes(i)).length, name = nameOf(node.speaker, cast);
@@ -117,6 +119,7 @@ function Testimony({ node, cast, onDone }: { node: Testify; cast: Script['cast']
       <div className="scroll choices">{node.evidence.map((e) => (
         <button key={e.id} type="button" className="choice" onClick={() => {
           const c = node.claims[claim]!, hit = c.evidence === e.id;
+          setConfirmed(hit);
           if (hit) setSolved((s) => [...s, claim]);
           setSays(hit ? `${name}：${c.reply}` : '你把這份證物放在他面前。兩邊說的是同一回事，並沒有對不上的地方。');
           setClaim(null);
@@ -131,7 +134,7 @@ function Testimony({ node, cast, onDone }: { node: Testify; cast: Script['cast']
       <h2 className="ask">{node.prompt}</h2>
       <div className="scroll choices">{node.claims.map((c, i) => (
         <button key={i} type="button" className={solved.includes(i) ? 'choice right' : 'choice'} disabled={left === 0 || solved.includes(i)} onClick={() => { setSays(null); setClaim(i); }}>{c.text}{solved.includes(i) && <b>已經對證</b>}</button>))}</div>
-      {says && <p className="why" role="status">{says}</p>}
+      {says && <p className="why" role="status">{confirmed && <ProofSeal speaker={node.speaker} />}{says}</p>}
       {left === 0 && <button type="button" className="go" onClick={onDone}>{name}沒有再說話</button>}
     </section>
   );

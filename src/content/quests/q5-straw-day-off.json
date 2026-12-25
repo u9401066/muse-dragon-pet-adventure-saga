@@ -55,7 +55,7 @@
     {
       "id": "straw-on-leave",
       "kind": "npc",
-      "sprite": "straw",
+      "sprite": "straw-guard-restored",
       "name": "請假的稻草騎士",
       "at": [
         9,

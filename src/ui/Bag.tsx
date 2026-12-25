@@ -4,7 +4,7 @@ import type { Item } from '../content/schema.ts';
 import { cursed, perksOf, perkText, setsWorn, sideText, type Perks } from '../engine/gear.ts';
 import type { GameAction, Result } from '../save/actions.ts';
 import { DRAGON_SLOTS, type SaveData, type Slot } from '../save/types.ts';
-import { dragonActor } from './battle-art.ts';
+import { ACTOR_ART, dragonActor, lookTextures, mountOf, wornItems } from './battle-art.ts';
 import { itemById, sets } from './content.ts';
 import { iconOf, slotIcon } from './item-art.ts';
 import { dragonImage } from './Nest.tsx';
@@ -38,6 +38,14 @@ export function ItemCard({ item, note, children }: { item: Item; note?: string |
   return <article className="item"><img src={iconOf(item)} alt="" /><div><b>{item.name}{note && <small>{note}</small>}</b><p>{describe(item)}</p><p className="soft">{item.text}</p></div><div className="do">{children}</div></article>;
 }
 
+/** 少年龍：與戰鬥共用待機圖和裝備掛點（畫布 1200×1024，出自 Codex 的 Dressing） */
+function Grown({ save }: { save: SaveData }) {
+  const { stage, look } = save.dragon, actor = dragonActor(stage);
+  return <div className="grown"><img src={lookTextures(stage, look)[0]?.[1] ?? ACTOR_ART[actor]!.poses.idle} alt="" />{wornItems(save.equipment).map((g) => {
+    const m = mountOf(`${actor}-idle`, g);
+    return m && <img key={g.id} src={g.url} alt="" style={{ left: `${(m.x - m.width * m.originX) / 12}%`, top: `${(m.y - m.width * m.originY) / 10.24}%`, width: `${m.width / 12}%`, transformOrigin: `${m.originX * 100}% ${m.originY * 100}%`, transform: `rotate(${m.angle}rad)` }} />;
+  })}</div>;
+}
 type Panel = { item: string } | { slot: Slot } | 'stats';
 export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; act: (a: GameAction) => Result; /** 開始解咒戰 */ onLift: (item: string) => void; onHome: (item: string) => void; onClose: () => void }) {
   const [who, setWho] = useState<'sylvie' | 'dragon'>('sylvie');
@@ -56,7 +64,7 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
     <button key={s} type="button" className={`socket${g ? '' : ' empty'}`} aria-label={`${SLOT_NAME[s]}，${g ? titleOf(g, lifted) : '沒有穿戴'}`} onClick={() => setPanel(g ? { item: g.id } : { slot: s })}>
       <img className={cursed(g, lifted) ? 'bound' : ''} src={g ? iconOf(g) : slotIcon(s)} alt="" />{!g && <span>{SLOT_NAME[s]}</span>}
     </button>); };
-  /** 立繪上看得到的裝備；額飾還沒有配合立繪的圖，少年龍以後姿勢不同，都只看格子 */
+  /** 立繪上看得到的裝備；額飾還沒有配合立繪的圖，只看格子。少年龍以後改用戰鬥的姿勢與掛點 */
   const small = dragonActor(dragon.stage) === 'dragon', shown: readonly Slot[] = who === 'sylvie' ? ['charm', 'weapon', 'shield'] : small ? ['cape', 'bell'] : [];
 
   const body = (p: Panel) => {
@@ -98,7 +106,7 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
     <section className="pack" style={ART} aria-label="行囊">
       <header><img src={bagArt} alt="" /><h2>行囊</h2><span className="coins" aria-label={`${save.player.coins} 金幣`}><img src={coins} alt="" />{save.player.coins}</span></header>
       <div className="stand">
-        <div className={who === 'sylvie' ? 'actor' : 'actor dragon'} aria-hidden="true"><img className="base" src={who === 'sylvie' ? knight : dragonImage(dragon.stage, 'neutral', dragon.look)} alt="" />
+        <div className={who === 'sylvie' ? 'actor' : 'actor dragon'} aria-hidden="true">{who === 'dragon' && !small ? <Grown save={save} /> : <img className="base" src={who === 'sylvie' ? knight : dragonImage(dragon.stage, 'neutral', dragon.look)} alt="" />}
           {shown.map((s) => { const g = wearing(s); return g && <img key={s} className={s} src={iconOf(g)} alt="" />; })}</div>
         <div className="rack">{RACK[who][0].map(cell)}</div>
         <div className="rack">{RACK[who][1].map(cell)}<button type="button" className="socket stats" aria-label="全身裝備的力量" onClick={() => setPanel('stats')}><i /><i /><i /></button></div>

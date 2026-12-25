@@ -72,7 +72,7 @@
     {
       "id": "song-sheet",
       "kind": "clue",
-      "sprite": "sign",
+      "sprite": "noticeboard",
       "name": "釘著歌單的木柱",
       "at": [
         6,

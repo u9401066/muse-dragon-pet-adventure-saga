@@ -4,19 +4,21 @@
 開工前先讀 `docs/style.md`，畫人物與插圖前請讀 `src/content/story/` 裡對應的劇本（中古世紀奇幻，全作最高風格準則）。交件由 Claude 檢查後合併，請不要直接推 `main`。
 Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `docs/art-tasks.md` 的「交件規格」。
 
+**每個場景有哪些人、物件、觸發什麼、還缺哪張圖，看 [`scene-objects.md`](scene-objects.md)**（程式產生，永遠是最新的）。
 **整部作品要畫什麼，看 [`production-list.md`](production-list.md)**（怪物、塔主、場景、人物四張總表，分七批）。本檔是目前這一批的細節。
 
 | 包 | 內容 | 可以改的檔案 | 優先 |
 |---|---|---|---|
 | ~~C1 戰鬥主角動作~~ | ✅ 已收下並接進遊戲：希爾薇 4 動作、幼龍 3、少年龍 3 | — | 完成 |
 | **C2 失名者（長期）** | 十九種 ✅ 已收下，已寫好的章節全部到齊。接著照 [`monster-list.md`](monster-list.md) 畫雁歸驛的 `stele-turtle`、`ink-carp`、`lost-goose` | `assets/foes/**`、`foes.json`、`bestiary.md` | 3 |
-| **C3 小地圖補件** | 整套與 15 件物件 ✅ 已接進遊戲。**新的補件清單見 [`map-art-list.md`](map-art-list.md) C 節** | `assets/map/**` | 2 |
+| **C3 小地圖補件** | 行囊、布告板、雪地等 ✅ 已接進遊戲。**新增 28 件急件**見 [`map-art-list.md`](map-art-list.md)「第二幕以後的物件」，先畫鵝的木盆、果餅架、布巾、驢車、草袋牆；其餘借用圖看 [`scene-objects.md`](scene-objects.md) | `assets/map/**` | **1** |
 | **C4 戰鬥手感與換裝** | 營火夜談 ✅ 由 Claude 完成。**接著做兩件事**，見 C4 小節：①四種新怪的破綻與大招 ✅ ②把換裝補齊（討債的劍、穀窖守衛劍 ✅）。**血量、傷害、週期改由 Muse 調**，請不要動 | `src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/battle-art.ts`、`src/ui/world/BattleScene.ts`、`tests/duel.smoke.ts`、`assets/battle/worn/**` | 1 |
 | ~~C5 裝備與用品圖~~ | ✅ 12 件已收下並接進遊戲。只剩重畫 2 件，見 C5 小節 | `assets/items/**` | 3 |
-| **C10 人物設定圖** | 27 人 ✅ 全部通過。下一批是兩章新場景的人物，見 [`npc-list.md`](npc-list.md)，沒有設定圖的才畫 | `assets/ref/npc-*.webp` | 1 |
-| **C6 人物立繪** | 漢克、艾克、妮莎、魯本、蒂莉 ✅ 已收下。**設定圖都通過了，可以把其餘的立繪畫完**，見 [`portrait-list.md`](portrait-list.md)；兩章新場景的諾拉、賽勒斯、墨婆婆優先 | `assets/portraits/**`、`assets/scenes/**` | 1 |
+| **C10 人物設定圖** | 前 27 人 ✅。**新增 33 人**（石磨鎮、無聲穀窖第二幕以後），見 [`npc-list.md`](npc-list.md) 第 7 節。先交 `beth`、`mori` 兩張確認 | `assets/ref/npc-*.webp` | **1** |
+| **C6 人物立繪** | 新人物各先畫 `neutral` 一張，其餘表情等設定圖通過。名單見 [`scene-objects.md`](scene-objects.md) 的「要畫的人物」 | `assets/portraits/**` | 2 |
 | ~~C7 戰鬥背景~~ | ✅ 12 張已收下，`crossroads-inn` 雨夜版也已換上。其餘等後面章節的劇本 | `assets/battle/*.webp` | 完成 |
-| **C8 劇情插圖** | 只畫**主線**（檔名 `ch-` 開頭），支線（`q` 開頭）改由 Muse 畫。先畫序章三張與 `ch-g3-millstone-wall--t01`（孩子一打開遊戲就會看到），再接三燈港、雷痕崖、岔路旅店、封印書庫。見 [`scene-list.md`](scene-list.md) | `assets/scenes/ch-*` | 1 |
+| **C8 劇情插圖** | 只畫**主線**（`ch-`、`m` 開頭），支線（`q`）由 Muse 畫。先畫序章三張與 `ch-g3-millstone-wall--t01`，再畫 `m3-growing-granary--t03`、`m3-line-46--t02`、`m5-snowbound--t03`、`m5-count-together--c08`。有新人物的，等設定圖通過。見 [`scene-list.md`](scene-list.md) | `assets/scenes/ch-*`、`assets/scenes/m*` | 1 |
+| **C15 行囊與選單外觀** | ✅ 已接進遊戲：行囊用你的石廳版面（`src/ui/Bag.tsx`、`pack.css`），選單、受擊碎屑、五塔印記照 `gear-room` 分支收下。少年龍用戰鬥掛點。`Dressing.tsx` 沒有另外掛上。**想請你補**：希爾薇立繪的頭盔、鎧甲、手套、靴子、腰帶分層，以及幼龍立繪專用的額飾 | `assets/items/pack/**` | 3 |
 | **C9 裝備與物品（長期）** | `g3-1`、`g3-2` 文字與圖 ✅ 全部通過。接著往下做，一次最多同時交四包。見 [`item-plan.md`](item-plan.md) | `src/content/goods/**`、`assets/items/**`、`src/ui/art-list.ts`（自動產生） | 1 |
 | **C11 龍的外觀** | 五種單氣息 ✅ 已接進戰鬥、龍巢與進化圖鑑（圖鑑小卡由你的進化圖裁成）。青年龍以後等內容接近時再畫。`assets/battle/looks/claude.patch` 已套用，請自行移除 | — | 暫停 |
 | ~~C12 大地圖圖章~~ | ✅ 49 張全部收下，已畫進全圖與行走圖 | — | 完成 |
