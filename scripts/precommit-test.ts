@@ -26,6 +26,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/engine\/(socialgen|gen[.-])|tests\/(socialgen|figure-reader))/, label: '社會出題', tests: ['./tests/socialgen.smoke.ts'] },
   { pattern: /^(src\/engine\/(chinesegen|gen[.-])|tests\/chinesegen)/, label: '國語出題', tests: ['./tests/chinesegen.smoke.ts'] },
   { pattern: /^(src\/engine\/(englishgen|gen[.-])|tests\/englishgen)/, label: '英語出題', tests: ['./tests/englishgen.smoke.ts'] },
+  { pattern: /^(src\/engine\/(heardgen|mathgen-core)|src\/content\/(heard|story|quests|roads|schema)|src\/ui\/content\.ts|scripts\/list-content|tests\/heardgen)/, label: '聽過的海語', tests: ['./tests/heardgen.smoke.ts'] },
   { pattern: /^(src\/engine\/(loregen|gen[.-])|tests\/loregen|src\/content\/knowledge|data\/knowledge\/)/, label: '知識卡出題', tests: ['./tests/loregen.smoke.ts'] },
   { pattern: /^(src\/(content|engine)|data\/(questions|knowledge)|scripts\/fonts|src\/ui\/fonts)\//, label: '字型', tests: ['./tests/font.smoke.ts'] },
   { pattern: /^src\/engine\/made\.ts/, label: '現出的題目', tests: ['./tests/pool.smoke.ts'] },

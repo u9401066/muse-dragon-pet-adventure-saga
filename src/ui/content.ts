@@ -12,13 +12,14 @@ import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import { files as zoneFiles } from '../content/maps/index.ts';
 import type { Pack } from '../content/pack.ts';
-import { findFileSchema, foeFileSchema, haggleFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Foe, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
+import { findFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
 import setJson from '../content/sets.json';
 import shopJson from '../content/shops.json';
 import type { Difficulty } from '../engine/battle.ts';
 import { BREATH, type Breath } from '../engine/breath.ts';
 import { guardOf, levelsOf } from '../engine/hearts.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
+import { alive, heardBatch, heardQuestion, heardRef, type Told } from '../engine/heardgen.ts';
 import { trialGrade } from '../engine/duel.ts';
 import { lostBatch, madeBatch, madeById, recallBatch, taleOf, SUBJECTS_MADE } from '../engine/made.ts';
 import { objectsOf } from '../engine/map.ts';
@@ -76,30 +77,52 @@ export const foundAt = (zone: string, object: string): string | undefined => fin
 const { haggles } = haggleFileSchema.parse(haggleJson);
 
 const banks: QuestionFile[] = [];
+/** 哪些劇本已經讀完一次 */
+type Read = Readonly<Record<string, { ending: string | null }>>;
+/** 聽過的海語：一個年級一份清單，跟著年級題庫下載 */
+const heardLists = new Map<number, readonly HeardLine[]>();
+/** 句子的出處。劇本還沒下載，或那一格的英文改掉了，這一句就先不用 */
+const spokenAt = (l: HeardLine): { key: string; speaker: string; told: Told } | undefined => {
+  const [id, node] = l.at.split('/') as [string, string], s = byId.get(id) ?? toScript(id), n = s?.nodes[node];
+  return s && (n?.type === 'line' || n?.type === 'narration') && alive(l, n.en) ? { key: l.at, speaker: n.type === 'line' ? n.speaker : 'narrator', told: { who: n.type === 'line' ? nameOf(n.speaker, s.cast) : null, title: s.title } } : undefined;
+};
+/** 讀過的劇本裡的句子變成的英語題，每個難度各 each 題；還沒讀過任何劇本就是空的 */
+export const heardQuestions = (grade: number, story: Read, each: number): Question[] =>
+  heardBatch(grade, (heardLists.get(grade) ?? []).filter((l) => story[l.at.split('/')[0]!]?.ending && spokenAt(l)), (l) => spokenAt(l)!.told, each, Math.random);
+/** 由題號找回聽過的海語，連同念出來要用的資料 */
+const heardEntry = (id: string): { question: Question; line: { key: string; en: string; speaker: string }; listen: boolean } | undefined => {
+  const ref = heardRef(id), l = ref && heardLists.get(ref.grade)?.find((e) => e.n === ref.n), from = l && spokenAt(l), question = from && heardQuestion(ref!.grade, l, ref!.kind, from.told);
+  return question && { question, line: { key: from.key, en: l.en, speaker: from.speaker }, listen: ref!.kind === 4 };
+};
+/** 「聽一句，選意思」要念的句子；別種題目是 undefined */
+export const toHear = (id: string): { key: string; en: string; speaker: string } | undefined => { const h = heardEntry(id); return h?.listen ? h.line : undefined; };
+/** 答錯過的現出題，由題號找回來 */
+const remade = (id: string): { subject: string; grade: number; question: Question } | undefined => { const h = heardEntry(id); return h ? { subject: 'english', grade: heardRef(id)!.grade, question: h.question } : madeById(id); };
 /** 對手種類決定學科，程度決定年級（WORLD §7.2.1） */
-export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>, wrong: readonly string[] = []): Question[] => {
+export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>, wrong: readonly string[] = [], story: Read = {}): Question[] => {
   const all = banks.filter((b) => b.subject === KIND_SUBJECT[foe.kind] && b.grade === foe.level).flatMap((b) => b.questions);
   // 先出沒答對過的；剩太少時才混入舊題
   const fresh = all.filter((q) => !seen[q.id]);
   // 會自己出題的科目另外現出新題；答錯過的現出題要放回來，錯題才劃得掉
-  const subject = KIND_SUBJECT[foe.kind], made = [...madeBatch(subject, foe.level, 1, Math.random), ...lostBatch(subject, foe.level, 20, Math.random)];
-  const again = wrong.flatMap((id) => { const m = madeById(id); return m?.subject === subject && m.grade === foe.level ? [m.question] : []; });
+  const subject = KIND_SUBJECT[foe.kind], made = [...madeBatch(subject, foe.level, 1, Math.random), ...lostBatch(subject, foe.level, 20, Math.random), ...(subject === 'english' ? heardQuestions(foe.level, story, 8) : [])];
+  const again = wrong.flatMap((id) => { const m = remade(id); return m?.subject === subject && m.grade === foe.level ? [m.question] : []; });
   return [...(fresh.length + made.length >= 30 ? fresh : all), ...made, ...again];
 };
 
 /** 學科練習的題目從哪裡來 */
-export type Source = 'all' | 'bank' | 'made' | 'lost';
-/** 學科練習：這一科這個年級的題，可再指定單元與來源。每次呼叫，現場出的題都不同 */
-export const practiceQuestions = (subject: Subject, grade: number, unit: string | null, source: Source): Question[] => {
+export type Source = 'all' | 'bank' | 'made' | 'lost' | 'heard';
+/** 學科練習：這一科這個年級的題，可再指定單元與來源。每次呼叫，現場出的題都不同。還沒讀過故事時，「聽過的海語」先用現場出的題代替 */
+export const practiceQuestions = (subject: Subject, grade: number, unit: string | null, source: Source, story: Read = {}): Question[] => {
   const bank = banks.filter((b) => b.subject === subject && b.grade === grade).flatMap((b) => b.questions).filter((q) => q.type === 'choice');
-  const made = source === 'bank' ? [] : source === 'lost' ? lostBatch(subject, grade, 10, Math.random) : madeBatch(subject, grade, 3, Math.random);
-  return [...(source === 'all' || source === 'bank' ? bank : []), ...made].filter((q) => !unit || q.unitId === unit);
+  const heard = subject === 'english' && source !== 'bank' && source !== 'lost' ? heardQuestions(grade, story, source === 'heard' ? 10 : 5) : [];
+  const made = source === 'bank' || heard.length > 0 && source === 'heard' ? [] : source === 'lost' ? lostBatch(subject, grade, 10, Math.random) : madeBatch(subject, grade, 3, Math.random);
+  return [...(source === 'all' || source === 'bank' ? bank : []), ...made, ...heard].filter((q) => !unit || q.unitId === unit);
 };
 
-/** 讀過的路邊故事，換一個樣子在戰鬥裡回來：和這個對手同科同年級的線索題 */
-export const recalled = (foe: Foe, story: Readonly<Record<string, { ending: string | null }>>): Question[] => recallBatch(KIND_SUBJECT[foe.kind], foe.level, (t) => !!story[t]?.ending, Math.random);
+/** 讀過的路邊故事，換一個樣子在戰鬥裡回來：和這個對手同科同年級的線索題；英語對手問的是聽過的海語 */
+export const recalled = (foe: Foe, story: Read): Question[] => KIND_SUBJECT[foe.kind] === 'english' ? heardQuestions(foe.level, story, 4) : recallBatch(KIND_SUBJECT[foe.kind], foe.level, (t) => !!story[t]?.ending, Math.random);
 /** 這一題問的事，孩子在哪一則路邊故事裡讀過；沒讀過就不提 */
-export const toldIn = (q: Question, story: Readonly<Record<string, { ending: string | null }>>): string | undefined => { const id = taleOf(q); return id && story[id]?.ending ? roadTales.find((t) => t.id === id)?.title : undefined; };
+export const toldIn = (q: Question, story: Read): string | undefined => { const id = taleOf(q); return id && story[id]?.ending ? roadTales.find((t) => t.id === id)?.title : undefined; };
 
 /** 解咒戰的對手：借用墨漬鬼影的身形，名字與句子來自物品 */
 export const curseFoe = (item: string): Foe => {
@@ -167,6 +190,7 @@ export function addPack(raw: Pack): void {
   const b = raw.banks.map((e) => questionFileSchema.parse(e)).filter((e) => !banks.some((o) => o.grade === e.grade && o.subject === e.subject && o.questions[0]?.id === e.questions[0]?.id)).map((e) => ({ ...e, questions: e.questions.filter((x) => x.status === 'published') }));
   const r = raw.readings.map((e) => readingSchema.parse(e)).filter((e) => e.status === 'verified' && !readings.some((o) => o.readingId === e.readingId));
   const w = raw.tales.map((e) => roadTaleSchema.parse(e)).filter((e) => e.status === 'published' && !tales.some((o) => o.taleId === e.taleId));
+  for (const h of raw.heard.map((e) => heardFileSchema.parse(e))) heardLists.set(h.grade, h.lines);
   const m = raw.traces.map((e) => traceFileSchema.parse(e)).filter((e) => !traceFiles.some((o) => o.zone === e.zone));
   traceFiles.push(...m); stories.push(...s); quests.push(...q); tales.push(...w); scripts.push(...s, ...q, ...w); banks.push(...b); readings.push(...r);
   b.forEach(indexBank); r.forEach(indexReading);
@@ -174,8 +198,8 @@ export function addPack(raw: Pack): void {
 }
 /** 已下載的閱讀題，供學習紀錄統計四個層次 */
 export const readingLevels = (): readonly [string, ReadingLevel][] => [...index].flatMap(([id, e]) => (e.level ? [[id, e.level] as [string, ReadingLevel]] : []));
-/** 現出的數學題不在索引裡，由題號還原 */
-const madeEntry = (id: string): Entry | undefined => { const m = madeById(id), q = m?.question; return q?.choices && typeof q.answer === 'number' ? { subject: m!.subject as Subject, difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation } : undefined; };
+/** 現出的題目與聽過的海語不在索引裡，由題號還原 */
+const madeEntry = (id: string): Entry | undefined => { const m = remade(id), q = m?.question; return q?.choices && typeof q.answer === 'number' ? { subject: m!.subject as Subject, difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation } : undefined; };
 export const lookup = (id: string): Entry | undefined => index.get(id) ?? madeEntry(id);
 /** 寫錯的題裡，現在還找得到內容的。數字和清單都用它，才不會寫著 1 題、打開卻是空的 */
 export const missedIn = (ids: readonly string[]): (Entry & { id: string })[] => ids.flatMap((id) => { const q = lookup(id); return q ? [{ ...q, id }] : []; });

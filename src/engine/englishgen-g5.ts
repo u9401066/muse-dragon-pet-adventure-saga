@@ -1,6 +1,7 @@
 /** 五年級英語的出題句型：現在式、進行式、過去式、情境對話與表格閱讀。不出未來式、完成式與比較級 */
 import { draft, G, grouping, misspell, other, rightSpelling, toChinese, toEnglish, unscramble } from './englishgen-core.ts';
 import { LOST5 } from './englishgen-lost.ts';
+import { NEXT5, NOTICE5, PASSAGE5 } from './englishgen-read.ts';
 import { ACTS, ALL_WORDS, an, cap, COUNT3, COUNT5, DAYS, digits, MONTHS, names, nth, oclock, PEOPLE, plural, say, WORDS5, type Act, type Noun, type Subject } from './englishgen-words.ts';
 import type { Make, Rng, Skill } from './mathgen-core.ts';
 
@@ -428,5 +429,8 @@ export const GRADE5: readonly Skill[] = [
     const [a, b, c, d] = r.mix(ROOM) as [Noun, Noun, Noun, Noun], [w, z] = r.of(INSIDE), has = [`${say(r.n(2, 6))} ${plural(a.en)}`, an(b.en), `${say(r.n(2, 6))} ${plural(c.en)}`], many = r.n(0, 1) === 1, x = r.n(0, 1) ? d : many ? r.of([a, c]) : b, yes = x !== d, be = many ? 'are' : 'is';
     return draft(r, `${z}有：${has.join(', ')}\nA: ${many ? `Are there any ${plural(x.en)}` : `Is there ${an(x.en)}`} ${w}?\nB: ___`, yes ? `Yes, there ${be}.` : `No, there ${be}n't.`, ['Yes, there is.', 'Yes, there are.', "No, there isn't.", "No, there aren't."], `先看有沒有 ${x.en}（${x.zh}）：${yes ? '有' : '沒有'}。問句用 ${cap(be)} there，回答也用 ${yes ? be : `${be}n't`}。`);
   }])),
+  S('passage', 'dialogue', ['Ac-III-4', 'D-III-3'], '讀一段短文', PASSAGE5),
+  S('notice', 'dialogue', ['Ac-III-1', 'D-III-3'], '告示與時刻表', NOTICE5),
+  S('next', 'dialogue', ['B-III-2', 'Ac-III-3'], '接下一句話', NEXT5),
   S('lost', 'tense', ['Ad-III-1', 'Ad-III-2'], '少了什麼', LOST5),
 ];

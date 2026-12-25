@@ -2,10 +2,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import curriculum from '../../data/curriculum.json';
 import type { Question } from '../content/schema.ts';
+import { heardRef } from '../engine/heardgen.ts';
 import { mix } from '../engine/steady.ts';
 import type { SaveData, Subject } from '../save/types.ts';
 import { missedIn, practiceQuestions, type Source } from './content.ts';
 import { bankOf, needPacks } from './packs.ts';
+import { Ask } from './Ask.tsx';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { Jumps } from './Ribbon.tsx';
 import { dataUri } from './world/figures.ts';
@@ -13,23 +15,24 @@ import { dataUri } from './world/figures.ts';
 const ROUND = 10;
 const SUBJECTS = [['chinese', '國語'], ['math', '數學'], ['english', '英語'], ['science', '自然'], ['social', '社會']] as const;
 const GRADES = [[3, '三年級'], [4, '四年級'], [5, '五年級'], [6, '六年級'], [7, '國一']] as const;
-const SOURCES = [['all', '全部'], ['bank', '題庫'], ['made', '現場出題'], ['lost', '消失的知識']] as const;
+const SOURCES = [['all', '全部'], ['bank', '題庫'], ['made', '現場出題'], ['lost', '消失的知識'], ['heard', '聽過的海語']] as const;
 const UNIT = new Map(curriculum.subjects.flatMap((s) => s.units.map((u) => [u.id, u.name] as const)));
 
 export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手札進來時的分頁列；從封面進來沒有 */ head?: ReactNode; /** 接在選單下面的內容：寫錯的題 */ below?: ReactNode; save: SaveData | null; onAnswer: (id: string, choice: number) => void; /** 回封面 */ onClose?: () => void }) {
   const [subject, setSubject] = useState<Subject>('chinese'), [grade, setGrade] = useState<number>(save?.player.grade ?? 3), [unit, setUnit] = useState<string | null>(null), [source, setSource] = useState<Source>('all');
   const [ready, setReady] = useState<number | null>(null), [failed, setFailed] = useState(false), [tries, setTries] = useState(0);
   const [round, setRound] = useState<Question[] | null>(null);
+  const story = save?.progress.story, kind: Source = source === 'heard' && subject !== 'english' ? 'all' : source;
   useEffect(() => {
     let live = true; setFailed(false);
     needPacks([bankOf(grade)]).then(() => { if (live) setReady(grade); }, () => { if (live) setFailed(true); });
     return () => { live = false; };
   }, [grade, tries]);
-  const all = useMemo(() => (ready === grade ? practiceQuestions(subject, grade, null, source) : []), [ready, subject, grade, source]);
+  const all = useMemo(() => (ready === grade ? practiceQuestions(subject, grade, null, kind, story) : []), [ready, subject, grade, kind, story]);
   const units = useMemo(() => { const n = new Map<string, number>(); for (const q of all) n.set(q.unitId, (n.get(q.unitId) ?? 0) + 1); return [...n]; }, [all]);
   const picked = unit && units.some(([id]) => id === unit) ? unit : null, count = picked ? units.find(([id]) => id === picked)![1] : all.length;
-  const start = () => setRound(mix(practiceQuestions(subject, grade, picked, source), Math.random).slice(0, ROUND));
-  if (round) return <Round key={round[0]!.id} questions={round} onAnswer={onAnswer} onAgain={start} onBack={() => setRound(null)} />;
+  const start = () => setRound(mix(practiceQuestions(subject, grade, picked, kind, story), Math.random).slice(0, ROUND));
+  if (round) return <Round key={round[0]!.id} questions={round} voice={!!save?.settings.voice} onAnswer={onAnswer} onAgain={start} onBack={() => setRound(null)} />;
   const chips = <T extends string | number>(name: string, list: readonly (readonly [T, string])[], value: T, set: (v: T) => void) => <div className="pick" role="group" aria-label={name}><b>{name}</b><div>{list.map(([id, text]) => <button key={id} type="button" className="quiet" aria-pressed={id === value} onClick={() => set(id)}>{text}</button>)}</div></div>;
   return (
     <section className="sheet practice">
@@ -40,12 +43,12 @@ export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手�
         <p className="soft">一次十題，不計時，答完馬上看解說。{save ? '練習不會得到經驗和金幣，答錯的題目會記進手札。' : '從封面進來的練習不會留下紀錄。'}</p>
         {chips('科目', SUBJECTS, subject, (v) => { setSubject(v); setUnit(null); })}
         {chips('年級', GRADES, grade, (v) => { setGrade(v); setUnit(null); })}
-        {chips('題目', SOURCES, source, setSource)}
+        {chips('題目', SOURCES.filter(([id]) => id !== 'heard' || subject === 'english'), kind, setSource)}
         <label className="pick"><b>單元</b><select value={picked ?? ''} onChange={(e) => setUnit(e.target.value || null)}>
           <option value="">全部單元</option>{units.map(([id]) => <option key={id} value={id}>{UNIT.get(id) ?? id}</option>)}</select></label>
         {failed ? <p>題目沒有下載成功。<button type="button" className="quiet small" onClick={() => setTries(tries + 1)}>再試一次</button></p>
           : ready !== grade ? <p className="soft">正在準備題目……</p>
-          : <p className="soft">{count === 0 ? '這個年級的這一科還沒有這種題目。換一種試試看。' : source === 'lost' || source === 'made' ? '每次出的題目都不一樣。' : `現在有 ${count} 題可以練。`}</p>}
+          : <p className="soft">{count === 0 ? '這一科這個年級，還沒有這種題目。換一種試試看。' : kind === 'heard' && !all.some((q) => heardRef(q.id)) ? '你還沒讀過這個年級的故事，先用現場出的題目練習。讀過以後，故事裡的海語就會來這裡找你。' : kind === 'lost' || kind === 'made' || kind === 'heard' ? '每次出的題目都不一樣。' : `現在有 ${count} 題可以練。`}</p>}
         {below}
       </div>
       <div className="row">{onClose && <button type="button" className="quiet" onClick={onClose}>回去</button>}<button type="button" className="go" disabled={ready !== grade || count === 0} onClick={start}>{head ? '開始練習' : '開始'}</button></div>
@@ -53,10 +56,10 @@ export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手�
   );
 }
 
-function Round({ questions, onAnswer, onAgain, onBack }: { questions: Question[]; onAnswer: (id: string, choice: number) => void; onAgain: () => void; onBack: () => void }) {
+function Round({ questions, voice, onAnswer, onAgain, onBack }: { questions: Question[]; voice: boolean; onAnswer: (id: string, choice: number) => void; onAgain: () => void; onBack: () => void }) {
   const [at, setAt] = useState(0), [missed, setMissed] = useState<Question[]>([]);
   const q = questions[at];
-  if (q) return <One key={q.id} q={q} at={at} of={questions.length} onBack={onBack} onNext={() => setAt(at + 1)} onPick={(i) => { onAnswer(q.id, i); if (i !== q.answer) setMissed([...missed, q]); }} />;
+  if (q) return <One key={q.id} q={q} voice={voice} at={at} of={questions.length} onBack={onBack} onNext={() => setAt(at + 1)} onPick={(i) => { onAnswer(q.id, i); if (i !== q.answer) setMissed([...missed, q]); }} />;
   return (
     <section className="sheet practice">
       <h2>答對 {questions.length - missed.length} 題，共 {questions.length} 題</h2>
@@ -66,7 +69,7 @@ function Round({ questions, onAnswer, onAgain, onBack }: { questions: Question[]
   );
 }
 
-function One({ q, at, of, onPick, onNext, onBack }: { q: Question; at: number; of: number; onPick: (choice: number) => void; onNext: () => void; onBack: () => void }) {
+function One({ q, voice, at, of, onPick, onNext, onBack }: { q: Question; voice: boolean; at: number; of: number; onPick: (choice: number) => void; onNext: () => void; onBack: () => void }) {
   const [picked, setPicked] = useState<number | null>(null), why = useRef<HTMLDivElement>(null);
   const s = useShuffled(q.id, q.choices!, q.answer as number);
   useEffect(() => { if (picked !== null) why.current?.scrollIntoView({ block: 'nearest' }); }, [picked]);
@@ -74,7 +77,7 @@ function One({ q, at, of, onPick, onNext, onBack }: { q: Question; at: number; o
     <section className="sheet practice">
       <p className="count">第 {at + 1} 題，共 {of} 題　{UNIT.get(q.unitId)}</p>
       <div className="scroll">
-        <p className="ask-text">{q.prompt}</p>
+        <Ask q={q} on={voice} done={picked !== null} className="ask-text" />
         {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" />}
         <Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} once onPick={(i) => { setPicked(i); onPick(q.choices!.indexOf(s.choices[i]!)); }} />
         {picked !== null && <div className="why" ref={why}>{q.explanation}</div>}

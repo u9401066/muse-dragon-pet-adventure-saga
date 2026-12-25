@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import type { Pack } from '../src/content/pack.ts';
 
 const root = resolve(import.meta.dir, '..');
-export const LISTS = ['readings', 'story', 'quests', 'maps', 'goods', 'roads', 'traces'] as const;
+export const LISTS = ['readings', 'story', 'quests', 'maps', 'goods', 'roads', 'traces', 'heard'] as const;
 export const indexOf = (dir: (typeof LISTS)[number]): string => {
   const files = readdirSync(`${root}/src/content/${dir}`).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).sort();
   const name = (f: string) => f.replace('.json', '').replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
@@ -38,15 +38,16 @@ export const catalogIndex = (): string => {
   const tales = jsons('src/content/roads').filter((t) => t.status === 'published').map((t) => row({ id: t.taleId, title: t.title, region: t.region, ...(t.station ? { station: t.station } : { stop: t.stop }), grade: t.grade, note: t.note })).join('');
   return `/** 自動產生，請勿手改：bun run content */\nexport const lamps: readonly { grade: number; zone: string; acts: { id: string; endings: string[] }[] }[] = [\n${lamps}];\nexport const chapters: readonly { id: string; title: string }[] = [\n${chapters}];\nexport const questZones: readonly { id: string; zone: string }[] = [\n${quests}];\n/** 長路上的路邊故事：在哪一條路的第幾個路口 */\nexport const roadTales: readonly { id: string; title: string; region: string; stop?: number; station?: string; grade: number; note: string }[] = [\n${tales}];\n`;
 };
-/** 分包：每個地區一包（主線＋支線），每個年級一包（題庫＋書庫） */
+/** 分包：每個地區一包（主線＋支線），每個年級一包（題庫＋書庫＋聽過的海語） */
 export const packsOf = (): Record<string, Pack> => {
-  const packs: Record<string, Pack> = {}, at = (id: string) => (packs[id] ??= { stories: [], quests: [], banks: [], readings: [], tales: [], traces: [] });
+  const packs: Record<string, Pack> = {}, at = (id: string) => (packs[id] ??= { stories: [], quests: [], banks: [], readings: [], tales: [], traces: [], heard: [] });
   const zones = jsons('src/content/maps'), live = (x: Loose) => x.status === 'published';
   for (const s of jsons('src/content/story').filter(live)) { const z = zones.find((e) => e.story === s.chapterId); if (z) at(z.id!).stories.push(s); }
   for (const q of jsons('src/content/quests').filter(live)) if (packs[q.zone!]) at(q.zone!).quests.push(q);
   for (const t of jsons('src/content/traces')) if (packs[t.zone!]) at(t.zone!).traces.push(t);
   for (const b of jsons('data/questions')) at(`grade-${b.grade}`).banks.push(b);
   for (const r of jsons('src/content/readings')) if (r.status === 'verified') at(`grade-${r.grade}`).readings.push(r);
+  for (const h of jsons('src/content/heard')) at(`grade-${h.grade}`).heard.push(h);
   for (const t of jsons('src/content/roads').filter(live)) at(`road-${t.region}`).tales.push(t);
   return packs;
 };
