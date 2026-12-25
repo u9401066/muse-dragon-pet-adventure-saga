@@ -13,7 +13,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 1. ✅ 主線插圖第一波 17 張、寒假支線的 13 位人物（含國王退休趴姿）、七地物件、2.5D 大地圖、路上遇敵，全部收下並接進遊戲。路上遇敵預設打開，設定裡可以關（`SPEC.md` §2.11）。
    ✅ `millstone-rebuild` 七地街景、台灣動植物與探索霧也已收下，`towns.patch` 已套用。
-2. **主線插圖第二波**：寒假每一幕剩下的小說頁插圖，照 [`scene-list.md`](scene-list.md) 裡沒有打勾的 `m3-`、`m5-`、`ch-g3-harbor-bowl`、`ch-g5-cliff-line`。同一幕的人物長相、衣服要和已收下的第一張一致。這一波不擋出版，畫好幾張就可以先交。
+2. ✅ **主線插圖第二波**：寒假主線全部收下（`winter-pages`）。
 3. 第二波畫完，接著畫下面的「0.2.0 下學期」。
 
 **同時可以開工的兩包**（和插圖互不影響，請各派一個 subagent）：
@@ -25,7 +25,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 八幕劇本已定稿，現在用暫代圖。照這個順序畫：
 
-1. **新人物 12 位**的立繪與立牌，設定在 [`npc-list.md`](npc-list.md) 第 8 節，搜尋代號：`matty`、`luca`、`ludden`、`linnie`、`flory`、`ansel`、`hannah`、`orlo`、`martin`、`hilda`、`raymond`；`berland` 只在對話出現，不必畫立牌。**`linnie`、`flory`、`ansel` 最先**，戲份最重。
+1. ✅ **新人物 12 位**的立繪、表情與立牌全部收下（`semester-cast`）。
 2. **每幕第一張插圖**，共 8 張：`m3-sign-gone--t01`、`m3-singing-road--t01`、`m3-eighteen-letters--t02`、`m3-what-to-write--d01`、`m5-give-back-my-words--a03`、`m5-thirty-seventh--c03`、`m5-not-one-wrong--t01`、`m5-airing-day--b09`。
 3. **物件**：見 [`map-art-list.md`](map-art-list.md) 的「支線與鎮民故事的物件」最後 26 列。最急的是曬字的繩架 `air-rack`（現在借曬魚架，畫面上有魚）、三級矮梯凳 `not-ladder`、告示庫側門 `notice-door`、換馬亭與信格、石頭羊 `m3sing-sheep`。
 4. 八幕其餘的插圖，見 [`scene-list.md`](scene-list.md) 的「下學期主線」四張表（共 41 張，含上面 8 張）。
