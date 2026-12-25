@@ -1,5 +1,7 @@
 import { WIDTH, roadY, branches, SPEED } from './route.ts';
+import {exploredDepths,reveal,mist} from './mist.ts';
 import { drawTerrain } from './terrain.ts';
+import {openStreet, townAt} from './street.ts';
 import { lessons } from './lessons.ts';
 import { PERSON_FOOT, SHEET_SCALE } from '../../map/scale.ts';
 import { lens, span, atlasFraction, stops, sites, objectScale } from './scale.ts';
@@ -9,11 +11,12 @@ const $ = (name:string) => document.getElementById(name)!;
 const text = (id:string,s:string) => { if ($(id).textContent!==s) $(id).textContent=s; };
 const canvas=document.querySelector('canvas')!,g=canvas.getContext('2d',{alpha:false})!;
 const modal=document.querySelector('dialog')!, still=matchMedia('(prefers-reduced-motion: reduce)');
+const streets=$('streets') as HTMLDialogElement;
 const art:Record<string,HTMLImageElement>={};
 const objectives=['數學','國語','自然','社會','英語'];
 const saveKey='loen-expedition-v1';
-type Journal={x:number;off:number;max:number;visited:number;solved:number};
-const records:Journal[]=regions.map(()=>({x:0,off:0,max:0,visited:0,solved:0}));
+type Journal={x:number;off:number;max:number;visited:number;solved:number;depths:number[]};
+const records:Journal[]=regions.map((_,i)=>({depths:exploredDepths(i,0),x:0,off:0,max:0,visited:0,solved:0}));
 let r=0;
 try {
   const s=JSON.parse(localStorage.getItem(saveKey)??'null');
@@ -22,7 +25,7 @@ try {
     records.forEach((_,i)=>{
       const v=s.pages[i];
       if(v && [v.x,v.off,v.max,v.visited,v.solved].every(Number.isFinite) &&
-        v.x>=0 && v.max>=v.x && v.max<=WIDTH && Math.abs(v.off)<=480) records[i]=v;
+        v.x>=0 && v.max>=v.x && v.max<=WIDTH && Math.abs(v.off)<=480) records[i]={...v,depths:exploredDepths(i,v.visited,v.depths)};
     });
   }
 } catch { /* 部分離線瀏覽器只支援當次遊玩 */ }
@@ -126,6 +129,11 @@ $('go').onclick=()=>{
   else if(state.x===WIDTH)$('rides').click();
   else auto=true;
 };
+$('enter').onclick=()=>{
+  const id=townAt(r,state.x);
+  if(!id)return;
+  stop();controls();openStreet(streets,id,art);
+};
 $('action').onclick=()=>{
   const i=nearest();if(i<0)return;
   stop();if(atSite(i))quiz(i);else target=i;
@@ -140,7 +148,7 @@ canvas.onpointermove=e=>{
 canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId) stop();};
 const dirs:Record<string,string>={w:'up',s:'down',a:'left',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};
 onkeydown=e=>{
-  const key=dirs[e.key.toLowerCase()];if(!key||modal.open)return;
+  const key=dirs[e.key.toLowerCase()];if(!key||modal.open||streets.open)return;
   e.preventDefault(); keys.add(key);auto=false;target=null;
 };
 onkeyup=e=>{const key=dirs[e.key.toLowerCase()];if(key){keys.delete(key);save();}};
@@ -187,7 +195,11 @@ function move(dt:number){
   }
   if(state.x>WIDTH-.0001)state.x=WIDTH;
   state.max=Math.max(state.max,state.x);
-  if(i>=0 && atSite(i)) state.visited|=1<<i;
+  reveal(r,state.x,state.off,state.depths);
+  if(i>=0 && atSite(i)){
+    state.visited|=1<<i;
+    state.depths[i]=abs(offset(i));
+  }
   if(state.x!==x0){face='-side';flip=state.x<x0;}
   else if(state.off!==d0){face=state.off<d0?'-back':'';flip=false;}
   const dist=Math.hypot(state.x-x0,state.off-d0);phase+=dist*.19;
@@ -271,7 +283,8 @@ function scenery(walking:boolean){
     const v=roadY(r,u)-76;
     const height=station(i,u,v);
     const above=v-height-20/zoom;
-    label(p.name,u,above<top+115/zoom?v+155:above);
+    if(above>=top+115/zoom)label(p.name,u,above);
+    else if(!townAt(r,x))label(p.name,u,v+132);
   });
   branches(r).forEach((p,i)=>{
     if(p.x<left-170||p.x>left+w+170)return;
@@ -280,13 +293,10 @@ function scenery(walking:boolean){
     const muse='r'+(r+1)+'-'+String(i+1).padStart(2,'0');
     const height=stamp(art[muse]?muse:sites[r]![i]!,p.x,p.y-52,!!art[muse]);
     const done=has(state.solved,i);
-    if(abs(state.off)>50)label((done?'✓ ':'')+lessons[r]![i]!.title,p.x,Math.max(top+118/zoom,p.y-height-73));
+    if(atSite(i))label((done?'✓ ':'')+lessons[r]![i]!.title,p.x,Math.max(top+118/zoom,p.y-height-73));
     if(abs(state.off)<50)label((side===1?'↓ ':'↑ ')+lessons[r]![i]!.title,p.x,entrance+side*104);
   });
-  // 未走到的前方和兩側保留淡霧。已走過的大道不再覆蓋。
-  const fog=g.createLinearGradient(state.max+105,0,state.max+410,0);
-  fog.addColorStop(0,'#f6edcc00');fog.addColorStop(1,'#eee6cdde');
-  g.fillStyle=fog;g.fillRect(left,top,w,h);
+  mist(g,r,left,top,w,h,state.max,state.depths);
   const edge=g.createLinearGradient(0,y-505,0,y+380);
   for(const t of [0,.125,.8,1])edge.addColorStop(t,t===0||t===1?'#f1ebd598':'#f1ebd500');
   g.fillStyle=edge;g.fillRect(left,top,w,h);
@@ -309,18 +319,23 @@ function controls(){
   $('where').style.left=100*state.x/WIDTH+'%';$('reached').style.width=100*state.max/WIDTH+'%';
   text('go',walking?'停下':abs(state.off)>36?'回大道':finished?'回程':'沿路走');
   text('count',total(state)+' / 10');$('notes').setAttribute('aria-label','旅途手札 '+total(state)+' / 10');
+  const town=townAt(r,state.x);
+  $('enter').hidden=!town||target!==null||abs(state.off)>36;
+  if(town) text('enter','進入'+regions[r]!.stops[Math.round(state.x*3/WIDTH)]!.name);
   $('action').hidden=i<0||target!==null;
   if(i>=0)text('action',(atSite(i)?'查看':'探訪')+'・'+lessons[r]![i]!.title);
   const nextFork=branches(r).find(p=>p.x>state.x);
   const distance=nextFork?Math.ceil((nextFork.x-state.x)/SPEED):0;
+  $('tip').hidden=!$('enter').hidden&&!$('action').hidden;
   text('tip',target!==null?(target<0?'走回大道':'沿岔路探索'):finished?'抵達終點 · 點左上角換區':
     i>=0?'岔路可自由探索，答錯可以重試':!walking && state.x===0?'拖曳行走，或點「沿路走」自動前進':
     distance?'下一條岔路約 '+distance+' 秒':'前方就是'+next.name);
 }
+streets.onclose=()=>{previous=0;controls();};
 let lastSaved=0;
 function tick(t:number){
   const dt=previous?clamp((t-previous)/1000,0,.25):0;previous=t;
-  if(!modal.open&&!document.hidden){
+  if(!modal.open&&!streets.open&&!document.hidden){
     const moving=move(dt);
     if(moving && (t-lastSaved>1000 || state.x===WIDTH || state.x%8000<1)){save();lastSaved=t;}
     scenery(moving);controls();
