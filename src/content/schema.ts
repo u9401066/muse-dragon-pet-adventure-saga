@@ -441,6 +441,8 @@ export const zoneSchema = z
     /** 故事開始的地方：不受白蝕影響，排在旅程最前面；劇情走完以前還沒有幼龍 */
     home: z.boolean().optional(),
     term: z.enum(['first', 'winter', 'second', 'summer']),
+    /** 同一季有兩個以上的地方時，先去哪一個；小的在前，不寫就照檔名 */
+    seq: z.number().int().positive().optional(),
     story: z.string().min(1),
     /** 進入地點時浮現的一行題辭 */
     epigraph: z.string().min(1).max(30).optional(),
