@@ -44,7 +44,7 @@ export class SkyPlate {
   light = daylight(12);
   private last = -1;
   refresh(hour: number) {
-    const tick = hour >= 9 && hour <= 16 ? 1200 : hour < 4 || hour > 20.25 ? 0 : Math.round(hour * 100);
+    const tick = hour >= 9 && hour <= 15.25 ? 1200 : hour < 4 || hour > 20.25 ? 0 : Math.round(hour * 100);
     if (this.last === tick) return false;
     this.last = tick;
     this.light = daylight(tick / 100);

@@ -15,7 +15,7 @@ const relief: Record<string, readonly [number, number][]> = {
 
 /** 遠景與霧仍由地圖自行繪製。色層只佔一個螢幕，任務標記與名牌在上層。 */
 export class Outdoors {
-  horizon: Image | undefined;
+  private horizon: Image | undefined;
   private sky = new SkyPlate();
   private frame = plate();
   private last = { x: -999, y: -999, w: 0, h: 0 };
@@ -57,6 +57,11 @@ export class Outdoors {
     this.update(0, party, true);
   }
 
+  setHorizon(horizon: Image | undefined) {
+    this.horizon = horizon;
+    if (horizon && horizon.depth > this.tint.depth) horizon.setDepth(this.tint.depth - 1);
+  }
+
   lamp(x: number, y: number, radius: number, owner?: Image) {
     const img = this.scene.add.image(x, y, 'night-lantern').setDepth(this.tint.depth + 2)
       .setDisplaySize(radius * 2, radius * 2).setBlendMode('ADD').setAlpha(0);
@@ -93,7 +98,7 @@ export class Outdoors {
     }
     // 遠景蓋住街道時，屋窗也要跟著藏起來。
     const horizon = this.horizon;
-    const edge = horizon ? horizon.y - (cam.height - h) / 2 + view.y + horizon.displayHeight * .75 : -Infinity;
+    const edge = horizon && horizon.depth >= 0 ? horizon.y - (cam.height - h) / 2 + view.y + horizon.displayHeight * .75 : -Infinity;
     for (const [img, owner] of this.pools) {
       const visible = Math.max(0, Math.min(1, (img.y - edge) / 32));
       img.setAlpha(lamps * .71 * visible * (owner?.alpha ?? 1));
