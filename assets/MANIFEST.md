@@ -525,3 +525,13 @@
 | `scenes/ch-g3-harbor-bowl--y01.webp` | 第五只碗・棧橋的熱湯 | 1080x720 WebP | 219100 | `dfb5d9c93af89c6b717fd3bb041ae29ab0227ae7c6904b5ec91308cba7372327` | ImageGen、ImageMagick，依三燈港章回與人物設定稿，希爾薇與安諾抬湯鍋，蒂莉捧五碗隨漢克和瑪莎走向木箱，海上一點船燈，墨線水彩淡入羊皮紙 |
 | `scenes/ch-g3-harbor-bowl--n05.webp` | 第五只碗・靠門的空凳 | 1080x720 WebP | 196956 | `c535a896711518ade7bdc9c800c642fd2d4aaed485bbcf1b6e13225ed8c1750f` | ImageGen、ImageMagick，依三燈港章回與人物設定稿，瑪莎、蒂莉、漢克和安諾各吃一碗湯，靠門空凳前的第五只碗還冒熱氣，墨線水彩淡入羊皮紙 |
 | `scenes/ch-g3-harbor-bowl--t03.webp` | 第五只碗・遲來的帆布信 | 1080x720 WebP | 199464 | `c0eddc91ae147cb86cd56be9c1dbf53024bb650bc499729c7c56b2e88c96f508` | ImageGen、ImageMagick，依三燈港章回與人物設定稿，瑪莎指尖觸到帆布的鹽漬，芬恩低頭站在門口，蒂莉比著辮子，安諾扶椅，墨線水彩淡入羊皮紙 |
+| `map/npc-dugan.webp` | C14 正面立牌・杜根 | 512x768 WebP | 12272 | `2d61142dddccd73a57802d97a5c438ff2a13d92f01a9a4d055c875345c1fdac2` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
+| `map/npc-hunter.webp` | C14 正面立牌・沃恩 | 512x768 WebP | 10370 | `72ed399c531c8744cb575ea5deb4d91093cf25925996d2ea78f7b45d5c16350f` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
+| `map/npc-ada.webp` | C14 正面立牌・艾妲 | 512x768 WebP | 9154 | `9af8b22116ded079d11acaf9a02f1c8b3d77dd02a16cf6172370c30de4636c87` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
+| `map/npc-torben.webp` | C14 正面立牌・托本 | 512x768 WebP | 9840 | `1962ad792f4fbf9d865fb8a02452b79a3b468819f85f9beabbae9421ae7fbe28` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
+| `map/npc-shepherd.webp` | C14 正面立牌・葛妲 | 512x768 WebP | 9886 | `51d2476e1628afcba382210339b592e9fc16e12b91684f8af903394df29b6841` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
+| `map/npc-nisha.webp` | C14 正面立牌・妮莎 | 512x768 WebP | 7210 | `de4e9bb1d6c1d287d616cdb30ed62fa0771b83b81dc5bccdb76a5964d4bd04f3` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
+| `map/npc-cian.webp` | C14 正面立牌・席恩 | 512x768 WebP | 8890 | `83bef9df23e0a77e460251736ca97a6bef56b1bdf263db2a951f39cd0467a73e` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
+| `map/npc-ruben.webp` | C14 正面立牌・魯本 | 512x768 WebP | 10114 | `ece86336bfc75c5664a9d67726686ce81400b63d80e1d61e06fc49a66b0b9530` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
+| `map/npc-ike.webp` | C14 正面立牌・艾克 | 512x768 WebP | 9160 | `86448b062c0fee17d242ca7b44ac25990b9027b4e7480966311f531229b4d6c9` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
+| `map/npc-cairn-man.webp` | C14 正面立牌・阿石 | 512x768 WebP | 9366 | `c238b0903f43455f80e2abf98176f382018fbb9f6ae1b1d610426a5e01ddaaa6` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
