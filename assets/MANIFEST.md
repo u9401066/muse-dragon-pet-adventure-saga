@@ -607,3 +607,7 @@
 | `map/prop-tower.webp` | C3 長明城・長明塔 | 720×990 WebP，透明背景 | 107566 | `af91baf2ec4b26be4e29577f1540d4460747c06322b638f204728b7112ae3c65` | ImageGen，依小地圖既有建築繪製，石砌塔身、塔頂明火、正門透出暗縫，正面無影 |
 | `map/prop-bell.webp` | C3 長明城・早課鐘架 | 256×368 WebP，透明背景 | 34346 | `1be872dcf4ed1f4c391b3d64e9dac26956b0f705706fea22ef55e534d216eecf` | ImageGen，依小地圖既有建築繪製，紅瓦木架、青銅鐘與麻繩，正面無影 |
 | `map/bldg-school.webp` | C3 長明城・學徒庭 | 576×640 WebP，透明背景 | 99816 | `d42afc0c49d7f8d1e459698a8219e3b7d0e5750250755094222c972e39e46fee` | ImageGen，依小地圖既有建築繪製，尖拱窗、門上無字木書牌，正面無影 |
+| `scenes/ch-g0-last-line--t00.webp` | 序章〈最後一行〉章回頁 | 1080×720 WebP，不透明 | 207308 | `12ce3dbe9b470f19b5561a05eb098c519201ecf3092c33c3567ac282e8ea71b6` | ImageGen、ImageMagick，長明城清晨的燭匠吹熄街燈，孩子抱書跑過石板路，水彩墨線淡入羊皮紙 |
+| `scenes/ch-g0-last-line--a08.webp` | 序章〈最後一行〉轉折 | 1080×720 WebP，不透明 | 210424 | `8a10ab6c4a6c92c4cbb5c986c47311a817600773d237cf70b9271dd82b8de5e9` | ImageGen、ImageMagick，孩子按著空白書頁，最後一行墨跡亮起，水彩墨線淡入羊皮紙 |
+| `scenes/ch-g0-last-line--b03.webp` | 序章〈最後一行〉轉折 | 1080×720 WebP，不透明 | 197810 | `497f6d9c259459ba3f014a594b4cf981e65ab46945c8d4212dc39b7390007be1` | ImageGen、ImageMagick，幼龍頭頂蛋殼，從希爾薇的緋紅披風下探出頭，水彩墨線淡入羊皮紙 |
+| `scenes/ch-g3-millstone-wall--t01.webp` | 三上〈牆上的數字〉章回頁 | 1080×720 WebP，不透明 | 202474 | `9eae21320462debad23d94257d460728ac1a8e2ee8616e3d4877a9052263e3f3` | ImageGen、ImageMagick，橋頭空白石碑亮起微光，幼龍嘴邊掛著蘋果皮，水彩墨線淡入羊皮紙 |
