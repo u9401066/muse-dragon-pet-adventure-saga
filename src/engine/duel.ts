@@ -35,6 +35,9 @@ export const NEW_TEAM: Team = { stage: 'hatchling', mastery: 0, hunger: 100, syl
 
 export interface Duel {
   team: Team;
+  /** 百分之一點。小額減傷與劍技加成在本場累計，不能每一擊都被取整吃掉。 */
+  guardCredit?: number;
+  slashCredit?: number;
   foeHp: number;
   hp: number;
   /** 第幾回合，從 0 起算；決定對手預告 */
@@ -117,6 +120,32 @@ export const clueOf = (id: string) => traits[id]?.clue;
 
 /** 凍住以後剩下的力氣 */
 const cold = (d: Duel): number => (d.chill ? GIFTS.ice[rankOf(d.team.arts, 'ice')] : 1);
+/** 首次不足一點先結算一點，之後扣回多算的零頭。全場誤差不到一點，詛咒同理。 */
+export function gearPoints(base: number, rate: number, credit = 0) {
+  const units = base * Math.round(rate * 100) - credit;
+  const points = rate < 0 ? Math.floor(units / 100) : Math.ceil(units / 100);
+  return { points, credit: points * 100 - units };
+}
+
+/** 先處理冰息與破綻，再讓裝備減傷。護盾擋下的攻擊不動用減傷。 */
+function hurt(d: Duel, power: number) {
+  const raw = Math.ceil(power);
+  const guard = gearPoints(raw, d.team.perks.guard, d.guardCredit);
+  const taken = Math.min(d.hp, Math.max(0, raw - guard.points));
+  return { taken, next: { ...d, hp: d.hp - taken, chill: false, guardCredit: guard.credit } };
+}
+
+/** 兩個選項時不提示，避免直接送出答案或白白用掉木籤。 */
+export function hintChoice(count: number, correct: number, rnd: () => number): number | null {
+  if (count < 3 || !Number.isInteger(correct) || correct < 0 || correct >= count) return null;
+  const n = Math.floor(rnd() * (count - 1));
+  return n < correct ? n : n + 1;
+}
+
+export function equippedTime(base: number | null, rate: number): number | null {
+  return base === null ? null : Math.max(1, Math.round(base * (1 + rate)));
+}
+
 /** 盾擋掉一擊；學會「守住大家」會還回一顆星 */
 const blocked = (d: Duel): Duel => ({ ...d, shield: false, stars: Math.min(MAX_STARS, d.stars + (d.team.arts?.includes('shield-wall') ? 1 : 0)) });
 /** 對手行動；護盾抵擋一次。蓄力回合不攻擊，也不消耗護盾 */
@@ -128,8 +157,8 @@ function foeActs(d: Duel, foe: Rules, chance: Trait | undefined): { next: Duel; 
     return { next: { ...blocked(d), hp, acted: true }, taken: 0, blocked: true };
   }
   const scale = (chance?.effect === 'weaken' ? 1 - chance.amount / 100 : 1) * cold(d);
-  const taken = Math.min(d.hp, Math.ceil((intent === 'heavy' ? Math.ceil(foe.power * 1.5) : foe.power) * scale * (1 - d.team.perks.guard)));
-  return { next: { ...d, hp: d.hp - taken, acted: true, chill: false }, taken, blocked: false };
+  const hit = hurt(d, (intent === 'heavy' ? Math.ceil(foe.power * 1.5) : foe.power) * scale);
+  return { ...hit, next: { ...hit.next, acted: true }, blocked: false };
 }
 
 export interface Outcome { next: Duel; dealt: number; taken: number; blocked: boolean; /** 餘火燒掉的 */ burnt?: number }
@@ -144,9 +173,11 @@ export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>,
   let mid: Duel;
   if (right) {
     const streak = d.streak + 1;
-    dealt = Math.min(d.foeHp, Math.round(slashDamage({ difficulty: q.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak, speedBonus: speed }) * (1 + d.team.perks.slash)) + (chance?.effect === 'slash' ? chance.amount : 0));
+    const base = slashDamage({ difficulty: q.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak, speedBonus: speed });
+    const slash = gearPoints(base, d.team.perks.slash, d.slashCredit);
+    dealt = Math.min(d.foeHp, base + slash.points + (chance?.effect === 'slash' ? chance.amount : 0));
     mid = {
-      ...d, answered, correct: d.correct + 1, streak, wrongStreak: 0, foeHp: d.foeHp - dealt,
+      ...d, slashCredit: slash.credit, answered, correct: d.correct + 1, streak, wrongStreak: 0, foeHp: d.foeHp - dealt,
       stars: Math.min(MAX_STARS, d.stars + (streak >= 3 ? 2 : 1)),
       difficulty: streak % 3 === 0 ? adjustDifficulty(d.difficulty, streak, 0) : d.difficulty,
     };
@@ -190,7 +221,13 @@ export function cast(d: Duel, skill: Skill, foe?: Pick<Rules, 'id' | 'period' | 
   // 合擊帶著龍的本命氣息：有幾種，就一起發動幾種
   const airs = skill === 'combo' ? d.team.attuned ?? [] : breath ? [breath] : [];
   const fire = breath ? spellPower(d.team, breath, lacks) : Math.round(breathDamage(d.team) * (1 + d.team.perks.breath));
-  const power = skill === 'breath' ? fire : comboDamage(slashDamage({ difficulty: d.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak }), fire);
+  let power = fire;
+  if (skill === 'combo') {
+    const base = slashDamage({ difficulty: d.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak });
+    const slash = gearPoints(base, d.team.perks.slash, d.slashCredit);
+    power = comboDamage(base + slash.points, fire);
+    paid.slashCredit = slash.credit;
+  }
   const dealt = Math.min(d.foeHp, power + (power > 0 && chance?.effect === skill ? chance.amount : 0) + (airs.includes('earth') ? GIFTS.earth[rankOf(d.team.arts, 'earth')] : 0));
   return { next: airs.reduce(gifted, { ...paid, foeHp: d.foeHp - dealt }), dealt };
 }
@@ -208,7 +245,8 @@ function gifted(d: Duel, breath: Breath): Duel {
 
 /** 喝下熱湯：恢復體力，不佔回合 */
 export const HEAL = 40;
-export const heal = (d: Duel): Duel => ({ ...d, hp: Math.min(PLAYER_HP, d.hp + HEAL) });
+export const heal = (d: Duel): Duel => d.hp <= 0 || d.hp >= PLAYER_HP || d.foeHp <= 0
+  ? d : { ...d, hp: Math.min(PLAYER_HP, d.hp + HEAL) };
 
 /** 真名就是血條：每三字留一字，其餘依命中比例由左至右補回，全部補完才算復名 */
 export function inscriptionOf(text: string, foeHp: number, max: number): { char: string; known: boolean }[] {
@@ -237,8 +275,7 @@ export function tilesOf(text: string, foeHp: number, max: number, others: readon
 export function callName(d: Duel, said: string, text: string, foe: Pick<Rules, 'power'>): Outcome & { right: boolean } {
   if (said === text) return { right: true, next: { ...d, foeHp: 0 }, dealt: d.foeHp, taken: 0, blocked: false };
   if (d.shield) return { right: false, next: blocked(d), dealt: 0, taken: 0, blocked: true };
-  const taken = Math.min(d.hp, Math.ceil(foe.power * cold(d) * (1 - d.team.perks.guard)));
-  return { right: false, next: { ...d, hp: d.hp - taken, chill: false }, dealt: 0, taken, blocked: false };
+  return { right: false, ...hurt(d, foe.power * cold(d)), dealt: 0, blocked: false };
 }
 
 /** 依目前難度抽一題沒出過的；該難度用完就往鄰近難度找，全部用完才重來 */

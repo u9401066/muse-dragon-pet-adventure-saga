@@ -2610,3 +2610,8 @@
 | `map/bld-bridge-inn.webp` | 東橋遺址・亮著燈的客棧 | 608×786 WebP，透明背景 | 100608 | `277773da3c9f1554216c020df7e4494b96726d0a7bbe5e6fe239ca70f942dc6f` | ImageGen 原創、ImageMagick 製版。中古寫實，正面微俯視、左上光、無地面陰影。紅瓦木桁屋、門燈與暖窗，門楣並排三塊招牌，分別為冒煙大鍋、靴子及公雞 |
 | `map/bld-bridge-inn-turned.webp` | 東橋遺址・靴子招牌翻面 | 608×786 WebP，透明背景 | 105460 | `20fc27d925c1272b721717aff9a5a093920ed2a2433f58675ac551bc7999e588` | 取自 `map/bld-bridge-inn.webp`，ImageGen 局部重繪、ImageMagick 製版。只翻轉中間的靴子招牌，露出淡色木紋，保留黃銅框，刻字由遊戲排印 |
 | `map/prop-kneeling-pier.webp` | 東橋遺址・長著肩膀的橋墩 | 384×380 WebP，透明背景 | 35930 | `d356b2666f51d286fe4dbb3c1addb2db592a61952a00c8dfe66585d4734ee699` | ImageGen 原創、ImageMagick 製版。中古寫實，正面微俯視、左上光、無地面陰影。跪姿石巨人雙肩撐起斷橋，石縫長苔，身前一圈繩欄與木牌 |
+| `items/item-mill-watch-blade.webp` | 守夜短劍 | 512×512 WebP | 18720 | `7e89904d151703ba3db7763be4276e5c58573ec272200a6e89330e932022576f` | ImageGen 原創，ImageMagick 製版。中古寫實，透明底，鋼製直刃、麥穗黃銅護手、棕皮握柄，劍尖朝右上 |
+| `items/item-mill-watch-ring.webp` | 磨輪戒指 | 256×256 WebP | 21000 | `291059bba268bd2920bcc06d2832139438068074ca0983d865660f3143fb652a` | ImageGen 原創，ImageMagick 製版。中古寫實，透明底，銀戒托住小水車，八根輪輻與黃銅輪軸 |
+| `items/item-granary-watch-shield.webp` | 穀窖守衛盾 | 512×512 WebP | 47544 | `09fd6e091764fb47e719d4ef56e64e5c69165880af59eacbd9b12404112b8752` | ImageGen 原創，ImageMagick 製版。中古寫實，透明底，藍灰木盾、舊鐵護邊與金色麥束 |
+| `items/item-snowpass-boots.webp` | 雪嶺釘靴 | 256×256 WebP | 21312 | `e05c12a4d69fa74a85bc03660dae81aa2fbc1163fbbc9646d569532a432a6d76` | ImageGen 原創，ImageMagick 製版。中古寫實，透明底，深褐色皮靴、白色羊毛與鞋底短釘 |
+| `items/item-snowpass-helm.webp` | 雪嶺護耳盔 | 256×256 WebP | 19390 | `29fd07ec2494dcee3e56c316cf5358a854b7c4ed0121d09ad7967d688fef3bfa` | ImageGen 原創，ImageMagick 製版。中古寫實，透明底，鐵盔、銅肋、羊皮護耳與繫帶 |

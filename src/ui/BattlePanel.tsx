@@ -6,7 +6,7 @@ import { BREATH, breathOf, type Breath } from '../engine/breath.ts';
 import { giftText, rankOf, SPELL } from '../engine/skilltree.ts';
 import { airText } from './flow.ts';
 import { Challenge } from '../../assets/battle/encounters/Challenge.tsx';
-import { spellPower, spellsOf, callName, canCall, tilesOf, mixedDraw, lostDue, trialGrade, gradeLabel, difficultyLabel, difficultyRange, heal, answer, clueOf, opening, canUse, cast, costOf, draw, inscriptionOf, intentOf, NAME_ROW, rowsOf, steady, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
+import { hintChoice, equippedTime, spellPower, spellsOf, callName, canCall, tilesOf, mixedDraw, lostDue, trialGrade, gradeLabel, difficultyLabel, difficultyRange, heal, answer, clueOf, opening, canUse, cast, costOf, draw, inscriptionOf, intentOf, NAME_ROW, rowsOf, steady, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
 import { speedBonus, timeLimit } from '../engine/foe.ts';
 import { BERRY, type Gains, type GameAction, type Result } from '../save/actions.ts';
 import type { SaveData, TimeMode } from '../save/types.ts';
@@ -77,7 +77,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
   // 每一題都從頭讀起，不留在上一題捲到的位置
   useLayoutEffect(() => { sheet.current?.scrollTo(0, 0); }, [q.id]);
   const s = useShuffled(q.id, q.choices ?? [], q.answer as number);
-  const base = timeLimit(q.difficulty, q.prompt.length + (q.choices ?? []).join('').length, grade, time, !!q.figure), limit = base && Math.round(base * (1 + team.perks.time));
+  const base = timeLimit(q.difficulty, q.prompt.length + (q.choices ?? []).join('').length, grade, time, !!q.figure), limit = equippedTime(base, team.perks.time);
   const [left, setLeft] = useState(limit ?? 0);
   const told = toldIn(q, story);
   const late = limit !== null && left <= 0;
@@ -128,7 +128,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
   })[chance.effect];
   const warning = duel.acted ? '牠喘了口氣' : intent === 'attack' ? `準備${attack}` : intent === 'charge' ? `${charge}，下回合${heavy}` : duel.shield ? `${heavy}！護盾已立好` : `${heavy}！只有守護擋得住`;
 
-  useEffect(() => { setLeft(limit ?? 0); }, [q.id]);
+  useEffect(() => { setLeft(limit ?? 0); }, [q.id, limit]);
   useEffect(() => { if (!intro && !over && !playing) scene.stance(duel.acted ? 'attack' : intent); }, [intro, over, live, intent, duel.acted, playing]);
   useEffect(() => { if (picked !== null) why.current?.scrollIntoView({ block: 'nearest' }); }, [picked]);
   useEffect(() => {
@@ -177,7 +177,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
   const forward = () => {
     if (duel.foeHp <= 0) return setOver('won');
     if (duel.hp <= 0) return setOver('lost');
-    setPicked(null); setStruck([]); setNote(''); setCasting(false); setQ(next(duel));
+    setLeft(limit ?? 0); setPicked(null); setStruck([]); setNote(''); setCasting(false); setQ(next(duel));
   };
   const lacks = breathOf(foe.kind), spells = spellsOf(duel.team, lacks);
   const use = (skill: Skill, air: Breath = lacks) => {
@@ -193,11 +193,19 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
     if (r.next.foeHp <= 0) setOver('won');
   };
   const strike = () => {
+    if (!live || playing || struck.length || s.choices.length <= 2) return;
+    const wrong = hintChoice(s.choices.length, s.answer, Math.random);
+    if (wrong === null) return;
     if (free > 0) setFree(free - 1); else if (!onUse('hint')) return;
-    const wrong = s.choices.map((_, i) => i).filter((i) => i !== s.answer);
-    setStruck([wrong[Math.floor(Math.random() * wrong.length)]!]);
+    setStruck([wrong]);
   };
-  const drink = () => { if (onUse('heal')) { setDuel(heal(duel)); setNote('喝完熱湯，力氣又回來了。'); } };
+  const drink = () => {
+    if (!live || playing) return;
+    const after = heal(duel);
+    if (after === duel || !onUse('heal')) return;
+    setDuel(after);
+    setNote(`喝下熱湯，恢復 ${after.hp - duel.hp} 點體力。`);
+  };
   const hints = free + tools.hint;
   const nameable = !rite && live && !playing && canCall(duel, foe.hp);
   // 混進去的字整場不變，重開幾次也比對不出來
@@ -271,7 +279,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
             <div className="scroll" ref={sheet} onScroll={(e) => { if (e.currentTarget.scrollTop > 8) setSlid(q.id); }}>
               {note && <p className="note" role="status">{note}</p>}
               {live && ((hints > 0 && struck.length === 0 && s.choices.length > 2) || (tools.heal > 0 && duel.hp < PLAYER_HP)) && <div className="kit" inert={playing}>
-                {hints > 0 && struck.length === 0 && s.choices.length > 2 && <button type="button" onClick={strike}>劃掉一個<small>剩 {hints}</small></button>}
+                {hints > 0 && struck.length === 0 && s.choices.length > 2 && <button type="button" onClick={strike}>劃掉一個<small>{free > 0 ? `免費剩 ${free} 次` : `木籤剩 ${hints} 支`}</small></button>}
                 {tools.heal > 0 && duel.hp < PLAYER_HP && <button type="button" onClick={drink}>喝熱湯<small>剩 {tools.heal}</small></button>}</div>}
               <div className="question-text"><span className="question-rank">{difficultyLabel[q.difficulty]}</span>{isLost(q.id) && <span className="question-rank lost">{picked === s.answer ? '回來了' : '有東西消失了'}</span>}<Ask q={q} on={voice} done={picked !== null} className="prompt" /></div>
               {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" onLoad={() => setDrawn(q.id)} />}

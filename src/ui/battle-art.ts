@@ -294,6 +294,7 @@ const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
 const blades: Readonly<Record<string, [number, number, number, number]>> = {
   'breakwater-blade': [144, 363, 476, 32],
   'mill-blade': [151, 363, 470, 32],
+  'mill-watch-blade': [145, 356, 479, 28],
   'ridge-sword': [145, 361, 476, 32],
   'debt-sword': [188, 307, 497, 21],
   'granary-watch-blade': [146, 354, 493, 13],
