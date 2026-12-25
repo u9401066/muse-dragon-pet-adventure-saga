@@ -68,6 +68,6 @@
 
 | 代號 | 人物 | 一眼認得的東西 | 表情 | 狀態 |
 |---|---|---|---|---|
-| `apprentice` | 諾拉，抄寫學徒，十三歲 | 髮間的羽毛筆、鼻尖的墨、半張抄本 | `neutral`、`surprised` | `neutral` ✅，其餘待畫 |
-| `cyrus` | 賽勒斯，大書記，七十五歲 | 束起的白長髮、銀邊學者袍、鵝毛筆 | `neutral`、`weary`、`exposed` | `neutral` ✅，其餘待畫 |
-| `granny-ink` | 墨婆婆，老抄寫士，六十八歲 | 銀白短髮、灰披肩，用細線繫著的筆 | `neutral`、`sad` | `neutral` ✅，其餘待畫 |
+| `apprentice` | 諾拉，抄寫學徒，十三歲 | 髮間的羽毛筆、鼻尖的墨、半張抄本 | `neutral`、`surprised` | ✅ |
+| `cyrus` | 賽勒斯，大書記，七十五歲 | 束起的白長髮、銀邊學者袍、鵝毛筆 | `neutral`、`weary`、`exposed` | ✅ |
+| `granny-ink` | 墨婆婆，老抄寫士，六十八歲 | 銀白短髮、灰披肩，用細線繫著的筆 | `neutral`、`sad` | ✅ |
