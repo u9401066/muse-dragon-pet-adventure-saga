@@ -2679,3 +2679,8 @@
 | `ui/skills/earth-1.webp` | 技能「山壁」 | 128×128 WebP | 5934 | `e11782298fc3e59211409246141baf98612a1d6f36a788056082c7e97b28a16e` | ImageGen 原創，ImageMagick 製版。聳立的石壁，木刻墨線、淡彩透明底 |
 | `ui/skills/earth-2.webp` | 技能「落石」 | 128×128 WebP | 4506 | `9128e4b10c79d164154dff1623469b88029de88187112dd9550950482f15c9d8` | ImageGen 原創，ImageMagick 製版。落下的碎石，木刻墨線、淡彩透明底 |
 | `ui/skills/earth-3.webp` | 技能「山牆」 | 128×128 WebP | 3736 | `b9ef1cddc9e6024cec46fbe2e335503b2a22ff4d47c26c3efb71e681e2133b30` | ImageGen 原創，ImageMagick 製版。綿延的山峰，木刻墨線、淡彩透明底 |
+| `battle/spells/fire.webp` | 火息，貼地燃燒六格 | 1536×256 WebP | 115036 | `53db06e6c49b604c7cd56de15ad50d91b59d72a4f9c8c50825a46ca5931577ac` | Codex 原創，Canvas 程序繪製 |
+| `battle/spells/wood.webp` | 木息，嫩葉繞身六格 | 1536×256 WebP | 137582 | `82186663c2bc36f13b4fe008b5234f63d65f90f557d159a2d6b5b168f8db9f20` | Codex 原創，Canvas 程序繪製 |
+| `battle/spells/wind.webp` | 風息，飛羽迴旋六格 | 1536×256 WebP | 185888 | `b714db2d301d06c6c35ee6a2587079f0848b5c47679524311c6ec4c8723ca5cb` | Codex 原創，Canvas 程序繪製 |
+| `battle/spells/ice.webp` | 冰息，腳邊凝霜六格 | 1536×256 WebP | 147696 | `15a557eef050f1aab09867e4e5accc13151e8379966f8e15c5655061fca6572f` | Codex 原創，Canvas 程序繪製 |
+| `battle/spells/earth.webp` | 土息，玄武岩柱拔地而起六格 | 1536×256 WebP | 152204 | `5f4dafa84c2e3435cfc648a7ec98ec3e9f12e8e2eb388cdda0cba10d6bbdf663` | Codex 原創，Canvas 程序繪製 |

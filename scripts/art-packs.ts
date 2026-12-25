@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
 import { roadTales } from '../src/content/catalog.ts';
 import { traceFiles, itemById, kingdom, quests, zones } from '../src/ui/content.ts';
-import { STATION, WAYSIDE } from '../src/ui/art-list.ts';
+import { SKILL_ART, STATION, WAYSIDE } from '../src/ui/art-list.ts';
 import { markObject, roadTraces, stations, waysides } from '../src/ui/realm.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
@@ -23,6 +23,10 @@ export function artPacks(): Record<string, string[]> {
   const out: Record<string, string[]> = {}, put = (name: string, file: string) => { if (!alone.has(file)) (out[name] ??= []).push(file); };
   // 王國的地面與樹石：一走出城就要用，自成一包
   for (const file of LAND_FILES) put('land', file);
+  for (const file of Object.values(SKILL_ART)) put('skills', resolve(file));
+  for (const file of readdirSync(root + '/battle/spells').sort()) {
+    if (file.endsWith('.webp')) put('spells', root + '/battle/spells/' + file);
+  }
   // 地圖立牌：隊伍一包、好幾個地區都用的一包、其餘跟著地區走
   const party = new Set([...partySheets(), ...suitSheets()]), where = new Map<string, Set<string>>();
   for (const z of zones) {

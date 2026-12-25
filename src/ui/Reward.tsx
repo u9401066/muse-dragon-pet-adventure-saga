@@ -16,7 +16,7 @@ export function useWas(value: number): number {
 }
 
 /** 分包版的圖要先下載；還沒到的先不放，拿到再補上 */
-function useUrls(list: readonly string[]): (string | undefined)[] {
+export function useUrls(list: readonly string[]): (string | undefined)[] {
   const [, redraw] = useState(0), key = list.join();
   useEffect(() => {
     let live = true;

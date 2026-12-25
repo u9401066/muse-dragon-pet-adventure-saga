@@ -39,7 +39,7 @@ function mark(scene: Phaser.Scene, b: Breath): string {
 }
 
 export function stream(scene: Phaser.Scene, particles: readonly { air: Breath; key: string }[], m: number, vigor: number, combo: boolean,
-  endX: number, endY: number, mouth: () => Point): void {
+  endX: number, endY: number, mouth: () => Point, effect?: { step(t: number): void; destroy(): void }): void {
   const first = particles[0];
   if (!first) return;
   const count = (combo ? 15 : 10) + 2 * vigor, gap = (combo ? 540 : 340) / count;
@@ -81,6 +81,7 @@ export function stream(scene: Phaser.Scene, particles: readonly { air: Breath; k
         .setScale(scale * size * (.22 + .83 * arc)).setAlpha(Math.min(1, (1 - t) * 5));
     }
     const t = (clock.ms - FLIGHT) / BURST;
+    effect?.step(t);
     ring.setVisible(t >= 0 && t < 1);
     if (ring.visible) {
       ring.setScale(scale * (2.5 - 1.3 * (1 - t) ** 3)).setAlpha(1 - t * t);
@@ -96,6 +97,7 @@ export function stream(scene: Phaser.Scene, particles: readonly { air: Breath; k
     for (const { used, sprites } of pools) for (let i = used; i < sprites.length; i++) sprites[i]!.setVisible(false);
   }, onComplete: () => {
     for (const { sprites } of pools) for (const p of sprites) p.destroy();
+    effect?.destroy();
     ring.destroy();
   } });
 }

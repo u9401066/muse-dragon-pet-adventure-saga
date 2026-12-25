@@ -6,12 +6,15 @@ import { type Branch, canLearn, gateOf, pointsLeft, type Skill, skillsOf, TREE, 
 import type { GameAction } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
 import { SKILL_ART } from './art-list.ts';
+import { useUrls } from './Reward.tsx';
 import { sound } from './audio.ts';
 import { Face } from './Face.tsx';
 
+const skillIds = Object.keys(SKILL_ART), skillUrls = Object.values(SKILL_ART);
 const NEXT: Record<Who, string> = { sylvie: '每升一級，得到 1 點', dragon: '每升 4 級，得到 1 點' };
 
 export function SkillTree({ head, save, alone, act }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; /** 還沒遇見幼龍 */ alone: boolean; act: (a: GameAction) => { refused?: unknown } }) {
+  const icons = useUrls(skillUrls);
   const [who, setWho] = useState<Who>(alone || canLearn(save, 'sylvie') || !canLearn(save, 'dragon') ? 'sylvie' : 'dragon');
   const [pick, setPick] = useState<string | null>(null), [sure, setSure] = useState(false);
   const name = { sylvie: '希爾薇', dragon: save.dragon.name || '幼龍' }, left = pointsLeft(save, who), have = skillsOf(save, who);
@@ -27,7 +30,7 @@ export function SkillTree({ head, save, alone, act }: { /** 面板的分頁列 *
   const Column = ({ b }: { b: Branch }) => <div className={`limb of-${b.id}`}><h3>{b.name}</h3>
     {[...b.skills].reverse().map((s) => <Node key={s.id} s={s} />)}</div>;
   const Node = ({ s }: { s: Skill }) => {
-    const g = gateOf(save, who, s.id), art = SKILL_ART[s.id];
+    const g = gateOf(save, who, s.id), art = icons[skillIds.indexOf(s.id)];
     return <button type="button" className={`bud ${g}`} aria-pressed={s.id === now.s.id} aria-label={`${s.name}，${g === 'learned' ? '已學會' : g === 'ready' ? '可以學' : '還不能學'}`} onClick={() => { setPick(s.id); setSure(false); }}>
       <i>{art ? <img src={art} alt="" /> : s.name[0]}</i><span>{s.name}</span></button>;
   };
