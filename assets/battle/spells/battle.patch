@@ -1,0 +1,61 @@
+diff --git a/assets/battle/stream.ts b/assets/battle/stream.ts
+index 8782313e..7f86da4e 100644
+--- a/assets/battle/stream.ts
++++ b/assets/battle/stream.ts
+@@ -39,7 +39,7 @@ function mark(scene: Phaser.Scene, b: Breath): string {
+ }
+
+ export function stream(scene: Phaser.Scene, particles: readonly { air: Breath; key: string }[], m: number, vigor: number, combo: boolean,
+-  endX: number, endY: number, mouth: () => Point): void {
++  endX: number, endY: number, mouth: () => Point, effect?: { step(t: number): void; destroy(): void }): void {
+   const first = particles[0];
+   if (!first) return;
+   const count = (combo ? 15 : 10) + 2 * vigor, gap = (combo ? 540 : 340) / count;
+@@ -81,6 +81,7 @@ export function stream(scene: Phaser.Scene, particles: readonly { air: Breath; k
+         .setScale(scale * size * (.22 + .83 * arc)).setAlpha(Math.min(1, (1 - t) * 5));
+     }
+     const t = (clock.ms - FLIGHT) / BURST;
++    effect?.step(t);
+     ring.setVisible(t >= 0 && t < 1);
+     if (ring.visible) {
+       ring.setScale(scale * (2.5 - 1.3 * (1 - t) ** 3)).setAlpha(1 - t * t);
+@@ -96,6 +97,7 @@ export function stream(scene: Phaser.Scene, particles: readonly { air: Breath; k
+     for (const { used, sprites } of pools) for (let i = used; i < sprites.length; i++) sprites[i]!.setVisible(false);
+   }, onComplete: () => {
+     for (const { sprites } of pools) for (const p of sprites) p.destroy();
++    effect?.destroy();
+     ring.destroy();
+   } });
+ }
+diff --git a/src/ui/world/BattleScene.ts b/src/ui/world/BattleScene.ts
+index cc0992a5..1b52663a 100644
+--- a/src/ui/world/BattleScene.ts
++++ b/src/ui/world/BattleScene.ts
+@@ -12,6 +12,7 @@ import { loadImage } from './figures.ts';
+ import { WORN } from '../art-list.ts';
+ import { bladeClip, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, dragonArt, mountOf, type Worn } from '../battle-art.ts';
+ import { canvas, INK, WASH } from './ink.ts';
++import { spell, warmSpells } from '../../../assets/battle/spells/paint.ts';
+ import { stream } from '../../../assets/battle/stream.ts';
+
+ export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; look?: string; /** 龍息旺度 0–5 */ vigor: number }
+@@ -61,6 +62,10 @@ export class BattleScene extends Phaser.Scene {
+     // 大龍後移，前景只稍微拉遠，古龍參戰時孩子仍看得清希爾薇與對手。
+     if (grown(data.stage)) this.m = Math.min(this.m, H * .239, W * .196);
+     this.backdrop(W, H);
++    if (!data.still) {
++      const turn = this.generation;
++      warmSpells(this, () => turn === this.generation && this.sys.isActive());
++    }
+     const floor = H * 0.93;
+     const x = Math.min(W * (small ? .74 : .765), W * .96 - size.widest * this.m);
+     const y = floor - lift * this.m, scale = size.unit * this.m;
+@@ -388,7 +393,7 @@ export class BattleScene extends Phaser.Scene {
+       const dy0 = mouth ? (this.mouth[1] * unit - img.displayOriginY) * img.scaleY : -this.dragon.tall * .76;
+       const c = Math.cos(img.rotation), s = Math.sin(img.rotation);
+       return { x: img.x + dx0 * c - dy0 * s, y: img.y + dy0 * c + dx0 * s };
+-    });
++    }, airs[0] && spell(this, airs[0], this.m, this.w, this.h * .93, this.sylvie.img, { x: this.foe.x, y: this.mid(this.foe) }));
+   }
+   breath(damage: number, onHit: () => void, breath: Breath = breathOf(this.d.foe.kind)): void {
+     this.pose(this.dragon, 'breath', 760, 'idle');

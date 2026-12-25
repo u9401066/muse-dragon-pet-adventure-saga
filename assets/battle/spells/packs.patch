@@ -1,0 +1,66 @@
+diff --git a/scripts/art-packs.ts b/scripts/art-packs.ts
+index b2726b5a..ddb0275c 100644
+--- a/scripts/art-packs.ts
++++ b/scripts/art-packs.ts
+@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
+ import '../src/ui/packs-all.ts';
+ import { roadTales } from '../src/content/catalog.ts';
+ import { traceFiles, itemById, kingdom, quests, zones } from '../src/ui/content.ts';
+-import { STATION, WAYSIDE } from '../src/ui/art-list.ts';
++import { SKILL_ART, STATION, WAYSIDE } from '../src/ui/art-list.ts';
+ import { markObject, roadTraces, stations, waysides } from '../src/ui/realm.ts';
+ import { roadFile, roadKeys } from '../src/ui/road/art.ts';
+ import { LAND_ART } from '../src/ui/world/land-art.ts';
+@@ -23,6 +23,10 @@ export function artPacks(): Record<string, string[]> {
+   const out: Record<string, string[]> = {}, put = (name: string, file: string) => { if (!alone.has(file)) (out[name] ??= []).push(file); };
+   // 王國的地面與樹石：一走出城就要用，自成一包
+   for (const file of LAND_FILES) put('land', file);
++  for (const file of Object.values(SKILL_ART)) put('skills', resolve(file));
++  for (const file of readdirSync(root + '/battle/spells').sort()) {
++    if (file.endsWith('.webp')) put('spells', root + '/battle/spells/' + file);
++  }
+   // 地圖立牌：隊伍一包、好幾個地區都用的一包、其餘跟著地區走
+   const party = new Set([...partySheets(), ...suitSheets()]), where = new Map<string, Set<string>>();
+   for (const z of zones) {
+diff --git a/src/ui/Reward.tsx b/src/ui/Reward.tsx
+index a794373a..044cd119 100644
+--- a/src/ui/Reward.tsx
++++ b/src/ui/Reward.tsx
+@@ -16,7 +16,7 @@ export function useWas(value: number): number {
+ }
+
+ /** 分包版的圖要先下載；還沒到的先不放，拿到再補上 */
+-function useUrls(list: readonly string[]): (string | undefined)[] {
++export function useUrls(list: readonly string[]): (string | undefined)[] {
+   const [, redraw] = useState(0), key = list.join();
+   useEffect(() => {
+     let live = true;
+diff --git a/src/ui/SkillTree.tsx b/src/ui/SkillTree.tsx
+index 8a481640..d2feefa3 100644
+--- a/src/ui/SkillTree.tsx
++++ b/src/ui/SkillTree.tsx
+@@ -6,12 +6,15 @@ import { type Branch, canLearn, gateOf, pointsLeft, type Skill, skillsOf, TREE,
+ import type { GameAction } from '../save/actions.ts';
+ import type { SaveData } from '../save/types.ts';
+ import { SKILL_ART } from './art-list.ts';
++import { useUrls } from './Reward.tsx';
+ import { sound } from './audio.ts';
+ import { Face } from './Face.tsx';
+
++const skillIds = Object.keys(SKILL_ART), skillUrls = Object.values(SKILL_ART);
+ const NEXT: Record<Who, string> = { sylvie: '每升一級，得到 1 點', dragon: '每升 4 級，得到 1 點' };
+
+ export function SkillTree({ head, save, alone, act }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; /** 還沒遇見幼龍 */ alone: boolean; act: (a: GameAction) => { refused?: unknown } }) {
++  const icons = useUrls(skillUrls);
+   const [who, setWho] = useState<Who>(alone || canLearn(save, 'sylvie') || !canLearn(save, 'dragon') ? 'sylvie' : 'dragon');
+   const [pick, setPick] = useState<string | null>(null), [sure, setSure] = useState(false);
+   const name = { sylvie: '希爾薇', dragon: save.dragon.name || '幼龍' }, left = pointsLeft(save, who), have = skillsOf(save, who);
+@@ -27,7 +30,7 @@ export function SkillTree({ head, save, alone, act }: { /** 面板的分頁列 *
+   const Column = ({ b }: { b: Branch }) => <div className={`limb of-${b.id}`}><h3>{b.name}</h3>
+     {[...b.skills].reverse().map((s) => <Node key={s.id} s={s} />)}</div>;
+   const Node = ({ s }: { s: Skill }) => {
+-    const g = gateOf(save, who, s.id), art = SKILL_ART[s.id];
++    const g = gateOf(save, who, s.id), art = icons[skillIds.indexOf(s.id)];
+     return <button type="button" className={`bud ${g}`} aria-pressed={s.id === now.s.id} aria-label={`${s.name}，${g === 'learned' ? '已學會' : g === 'ready' ? '可以學' : '還不能學'}`} onClick={() => { setPick(s.id); setSure(false); }}>
+       <i>{art ? <img src={art} alt="" /> : s.name[0]}</i><span>{s.name}</span></button>;
+   };
