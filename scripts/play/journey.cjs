@@ -37,7 +37,7 @@ return false};
 await p.goto(process.env.GAME);await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(1500);
 
 if(await p.getByRole('button',{name:'翻開新的一本'}).count())await p.getByRole('button',{name:'翻開新的一本'}).click();
-await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'翻開第一頁'}).click();await p.waitForTimeout(3000);
+await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'翻開第一頁'}).click();await p.getByRole('button',{name:'略過'}).click();await p.waitForTimeout(3000);
 let steps=0,follow=0,stuck=0,prev='',t0=Date.now();
 for(;steps<460;steps++){
  if(await p.locator('.sheet.part').count()){await s();const d=await save();console.log('結尾 ✓',await T('.sheet.part .powers'));console.log('幼龍經驗',d.dragon.xp,d.dragon.stage,'希爾薇',d.sylvie.level,'金幣',d.player.coins,'錯題',d.progress.wrongBook.length,'輸過',JSON.stringify(d.progress.losses));

@@ -1,12 +1,17 @@
 /** 書封：選一本存檔繼續，或翻開新的一本 */
 import { useState } from 'react';
-import mapImage from '../../assets/maps/kingdom.webp';
+import cover from '../../assets/opening/cover.webp';
 import { levelOf, STAGE_NAME } from '../engine/growth.ts';
 import type { Backend } from '../save/book.ts';
 import type { SaveData, TimeMode } from '../save/types.ts';
 import { sound } from './audio.ts';
 import { zones } from './content.ts';
 import { GAME } from './game.ts';
+import { Opening, SHOTS, useArt } from './Opening.tsx';
+
+/** 封面暫用三個人走在路上的背影；Codex 的 assets/opening/cover-* 到了就換（docs/opening.md） */
+/** 飄過封面的白紙：左、延遲、大小、秒數 */
+const PAGES = [[8, 0, 26, 15], [34, 6, 18, 19], [62, 2.5, 22, 17], [84, 9, 30, 14], [48, 12, 15, 21]] as const;
 
 /** broken：讀不懂的存檔，原檔保留 */
 export type Slot = { save: SaveData } | { broken: true } | null;
@@ -28,13 +33,19 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onRem
   slots: Slot[] | null; where: Backend['where']; ready: boolean; failed: boolean; error: boolean;
   onOpen: (slot: number) => void; onNew: (slot: number) => void; onRemove: (slot: number) => void; onRetry: () => void;
 }) {
+  /** 開場播完要做什麼：watch 回到封面，new 開新的一本 */
+  const [opening, setOpening] = useState<'watch' | 'new' | null>(null);
+  const jacket = useArt(cover);
+  useArt(SHOTS[0]!.image); // 趁孩子看封面時先把開場的圖拿來
   const [fresh, setFresh] = useState(false);
   const [loud, setLoud] = useState(sound.on);
   const [drop, setDrop] = useState<number | null>(null);
   const empty = slots?.findIndex((s) => s === null) ?? -1, used = slots?.some((s) => s !== null) ?? false;
   const form = fresh || !used;
+  if (opening) return <Opening onDone={() => { const next = opening; setOpening(null); if (next === 'new') onNew(empty); }} />;
   return (
-    <section className="title" style={{ backgroundImage: `linear-gradient(#ecdcb400 30%, #ecdcb4 62%), url(${mapImage})` }}>
+    <section className="title">
+      <div className="jacket" aria-hidden="true">{jacket && <img src={jacket} alt="" />}{PAGES.map(([x, wait, size, secs]) => <i key={x} style={{ left: `${x}%`, width: size, height: size * 1.35, animationDelay: `-${wait}s`, animationDuration: `${secs}s` }} />)}</div>
       <div>
         <h1><span>{GAME.name}<small>{GAME.tagline}</small></span></h1>
         {failed ? <p className="note">這台裝置無法啟動遊戲畫面，請換一個瀏覽器再試。</p>
@@ -43,7 +54,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onRem
           : form ? <>
             <p>王國的字正在一個一個消失。只有你，還看得見。</p>
             <div className="row">{used && <button type="button" className="quiet" onClick={() => setFresh(false)}>回去</button>}
-              <button type="button" className="go" disabled={!ready} onClick={() => onNew(empty)}>{ready ? '翻開第一頁' : '準備中…'}</button></div>
+              <button type="button" className="go" disabled={!ready} onClick={() => setOpening('new')}>{ready ? '翻開第一頁' : '準備中…'}</button></div>
           </> : <>
             {slots.map((s, i) => s && (
               <div key={i} className="book">
@@ -63,6 +74,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onRem
               </div>))}
             {empty >= 0 && <button type="button" className="quiet" onClick={() => setFresh(true)}>翻開新的一本</button>}
           </>}
+        <button type="button" className="quiet" onClick={() => setOpening('watch')}>看開場</button>
         <SoundChoice on={loud} onChange={(on) => { sound.enable(on); setLoud(on); }} />
         <p className="soft">試玩版：石磨鎮、三燈港、岔路旅店、無聲穀窖、雷痕崖、封印書庫{slots && !error && <><br />{KEPT[where]}</>}</p>
       </div>
