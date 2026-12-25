@@ -7,35 +7,19 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 **每個場景有哪些人、物件、觸發什麼、還缺哪張圖，看 [`scene-objects.md`](scene-objects.md)**（程式產生，永遠是最新的）。
 **整部作品要畫什麼，看 [`production-list.md`](production-list.md)**（怪物、塔主、場景、人物四張總表，分七批）。本檔是目前這一批的細節。
 
-## 0.1.0 先畫這些（2026-12-25 主人核准範圍：三、五年級上學期＋寒假）
+## 現在畫這些（2026-12-25 晚）
 
-照這個順序，前一項交完再往下。下學期的岔路旅店、封印書庫先不用畫。
+0.1.0 和 0.2.0 主線要用的插圖、人物、物件、50 個長路地標都已收下並接進遊戲（`landmarks020`、`forestart`、`windart` 等）。接著照這個順序：
 
-1. ✅ 主線插圖第一波 17 張、寒假支線的 13 位人物（含國王退休趴姿）、七地物件、2.5D 大地圖、路上遇敵，全部收下並接進遊戲。路上遇敵預設打開，設定裡可以關（`SPEC.md` §2.11）。
-   ✅ `millstone-rebuild` 七地街景、台灣動植物與探索霧也已收下，`towns.patch` 已套用。
-2. ✅ **主線插圖第二波**：寒假主線全部收下（`winter-pages`）。
-3. 第二波畫完，接著畫下面的「0.2.0 下學期」。
+1. **下學期第七批支線的人物 17 位**：立牌三面＋立繪，另有 2 位只要立繪（`rita`、`heidi`）。名單見 [`scene-objects.md`](scene-objects.md)「要畫的人物」，外觀見 [`npc-list.md`](npc-list.md) 第 8 節。分支 `cast020b`。
+2. **第七批支線的物件 6 件**：見 `scene-objects.md`「要畫的物件」，尺寸見 [`map-art-list.md`](map-art-list.md) 支線表最後 17 列。分支 `objects020b`。
+3. **長路故事的人物**：只要立繪（路邊故事不上地圖），表情見 `npc-list.md` 各人的「立繪」欄。銀脊山脈先畫 `gabor`、`gada`、`jossa`、`yanni`、`bauman`；雅妮看不見，請照設定畫成張開眼睛，不要閉眼或矇布。之後每一條路上線就補五位左右。分支 `cast-roads`。
+4. **長路故事的插圖**：[`scene-list.md`](scene-list.md) 裡 `w` 開頭的，每則 2 張。分支 `pages-roads`。
+5. **答謝小物 15 件**：`src/content/items.json` 最後 15 件（`green-dot` 到 `red-yarn-knot`），畫法照其他見聞小物，檔名 `assets/items/item-<id>.webp`，畫好把 `art` 補進該筆資料。分支 `keepsakes020`。
+6. **岔路旅店、封印書庫的支線插圖 108 張**（`scene-list.md` 裡這兩地的 `q3-`、`q5-`）：從 2026-12-25 起由 Codex 接手，Muse 不畫這兩地。每條先畫第一張。分支 `pages-quests`。
+7. 有空再補石磨鎮第一章的 `ch-g3-millstone-wall`：`n02` `n08` `n12d` `n13d`，以及介面元件第二批（[`ui-kit.md`](ui-kit.md)）。
 
-**這兩包已收下並接進遊戲**：C17 介面元件第一批（`ui-kit`）、十三種材料與九款當地食物（`forge-materials`），圖示分包（`goods-packs`）也已套用。接著可以做 [`ui-kit.md`](ui-kit.md) 第二批。
-
-## 0.2.0 下學期：岔路旅店與封印書庫（2026-12-25 開放）
-
-八幕劇本已定稿，現在用暫代圖。照這個順序畫：
-
-1. ✅ **新人物 12 位**的立繪、表情與立牌全部收下（`semester-cast`）。
-2. ✅ **每幕第一張插圖** 8 張收下（`semester-openings`）：`m3-sign-gone--t01`、`m3-singing-road--t01`、`m3-eighteen-letters--t02`、`m3-what-to-write--d01`、`m5-give-back-my-words--a03`、`m5-thirty-seventh--c03`、`m5-not-one-wrong--t01`、`m5-airing-day--b09`。
-3. ✅ **物件** 20 張收下（`semester-props`）。原清單： [`map-art-list.md`](map-art-list.md) 的「支線與鎮民故事的物件」最後 26 列。最急的是曬字的繩架 `air-rack`（現在借曬魚架，畫面上有魚）、三級矮梯凳 `not-ladder`、告示庫側門 `notice-door`、換馬亭與信格、石頭羊 `m3sing-sheep`。
-4. ✅ 八幕其餘的 33 張插圖收下（`semester-pages`）。
-   **接著畫這個（擋 0.2.0）：下學期第一幕的插圖。** 孩子走進下學期最先讀到的兩章，目前一張圖都沒有。先畫每章的 `t01`、`t03`、`t05`，再補其餘：
-   - `ch-g3-missing-sign`：`t01` `t02` `t03` `t04` `t05` `c01` `m05` `s01` `x01` `y01`
-   - `ch-g5-missing-word`：`t01` `t02` `t03` `t04` `t05` `t06a` `t06b` `c02` `d02` `p02`
-   - 有空再補石磨鎮第一章的 `ch-g3-millstone-wall`：`n02` `n08` `n12d` `n13d`
-5. **下學期支線的新人物 18 位**（立牌與立繪），見 [`npc-list.md`](npc-list.md) 第 8 節最後面。最急的是瓊安 `joan`：她借用的臉和墨婆婆一樣。接著是愛瑪、朵琳、海妲、奇普、康納。
-6. **下學期支線的物件**，見 [`map-art-list.md`](map-art-list.md) 的「支線與鎮民故事的物件」最後 29 列。最急的是書頁色的好運字條攤、兩個木盆 `duck-tubs`。
-
-✅ 山海手札、霧邊與足跡（`island-atlas`）、七地路砧（`road-anvil`）已接進遊戲。
-**五境行旅（`long-roads`、`expedition-scale`）**：試走版、街景切換與各岔路的霧都已收下。接正式版的做法、50 個路口改成故事的提案見 [`map-growth.md`](map-growth.md)，已接進正式遊戲（`src/ui/road/`，直接使用你的 `assets/maps/expedition/`，改那裡遊戲就會跟著變）。
-**路口地標**：50 個路口都會有一則路邊故事，盡頭要有一張地標圖，規格同 `assets/ref/expedition/muse/`，檔名 `r<區>-<路口兩位數>.webp`。要畫什麼看 [`long-roads.md`](long-roads.md)；還沒有圖的路口先用石標代替。Muse 已畫九張，其餘由 Codex 接。城外的格子圖定案前先不要畫。
+人物的姓名、代號以 `npc-list.md` 為準；`src/ui/art-list.ts` 由程式產生，合併時我會重產，不必手動解衝突。
 
 ## 全部工作包
 
@@ -49,7 +33,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | **C10 人物設定圖** | 前 27 人 ✅。第 7 節 33 人的立牌與立繪已先畫好，不必補設定圖。**新增的人**見 [`npc-list.md`](npc-list.md) 第 8 節，可以直接畫立牌與立繪。奧弗只在插圖出現；尼爾、皮貨商人、歐格、諾雅只在對話出現，不必畫立牌 | `assets/ref/npc-*.webp` | 2 |
 | **C6 人物立繪與立牌** | 77 人的三面立牌與平常表情 ✅ 全部收下，圖包與轉身補丁已套用。接著只剩新人物，名單見 [`scene-objects.md`](scene-objects.md)「要畫的人物」 | `assets/portraits/**`、`assets/map/npc-*` | 2 |
 | ~~C7 戰鬥背景~~ | ✅ 12 張已收下，`crossroads-inn` 雨夜版也已換上。其餘等後面章節的劇本 | `assets/battle/*.webp` | 完成 |
-| **C8 劇情插圖** | 只畫**主線**（`ch-`、`m` 開頭），支線（`q`）由 Muse 畫。先畫序章三張與 `ch-g3-millstone-wall--t01`，再畫 `m3-growing-granary--t03`、`m3-line-46--t02`、`m5-snowbound--t03`、`m5-count-together--c08`。有新人物的，等設定圖通過。見 [`scene-list.md`](scene-list.md) | `assets/scenes/ch-*`、`assets/scenes/m*` | 1 |
+| **C8 劇情插圖** | 只畫**主線**（`ch-`、`m` 開頭），支線（`q`）的上學期四地由 Muse 畫。先畫序章三張與 `ch-g3-millstone-wall--t01`，再畫 `m3-growing-granary--t03`、`m3-line-46--t02`、`m5-snowbound--t03`、`m5-count-together--c08`。有新人物的，等設定圖通過。見 [`scene-list.md`](scene-list.md) | `assets/scenes/ch-*`、`assets/scenes/m*` | 1 |
 | **C15 行囊與選單外觀** | ✅ 已接進遊戲：行囊用你的石廳版面（`src/ui/Bag.tsx`、`pack.css`），選單、受擊碎屑、五塔印記照 `gear-room` 分支收下。少年龍用戰鬥掛點。`Dressing.tsx` 沒有另外掛上。**想請你補**：希爾薇立繪的頭盔、鎧甲、手套、靴子、腰帶分層，以及幼龍立繪專用的額飾 | `assets/items/pack/**` | 3 |
 | ~~C16 心石試煉~~ | ✅ 五顆心石、五道門、塔底戰場全部收下，已接進龍巢與戰鬥 | — | 完成 |
 | **C9 裝備與物品（長期）** | `g3-1`、`g3-2` 文字與圖 ✅ 全部通過。接著往下做，一次最多同時交四包。見 [`item-plan.md`](item-plan.md) | `src/content/goods/**`、`assets/items/**`、`src/ui/art-list.ts`（自動產生） | 1 |
