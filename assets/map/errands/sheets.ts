@@ -7,6 +7,19 @@ import thTook from './th-took.webp';
 import mdThorne from './md-thorne.webp';
 import r13Stairs from './r13-stairs.webp';
 import markSign from './mark-sign.webp';
+import strawStones from './straw-stones.webp';
+import strawStonesAfter from './straw-stones-after.webp';
+import strawPile from './straw-pile.webp';
+import strawPileAfter from './straw-pile-after.webp';
+import banditHats from './bandit-hats.webp';
+import banditSign from './bandit-sign.webp';
+import quietSign from './quiet-sign.webp';
+import quietPost from './quiet-post.webp';
+import nowhereTable from './nowhere-table.webp';
+import deskWindow from './desk-window.webp';
+import florySampler from './flory-sampler.webp';
+import bendHole from './bend-hole.webp';
+import wsNotice from './ws-notice.webp';
 
 export const errandSheets: Record<string, Sheet> = {
   'detail-th-joan': { url: thJoan },
@@ -17,4 +30,17 @@ export const errandSheets: Record<string, Sheet> = {
   'detail-md-thorne': { url: mdThorne },
   'detail-r13-stairs': { url: r13Stairs },
   'detail-mark-sign': { url: markSign },
+  'detail-straw-stones': { url: strawStones },
+  'detail-straw-stones-after': { url: strawStonesAfter },
+  'detail-straw-pile': { url: strawPile },
+  'detail-straw-pile-after': { url: strawPileAfter },
+  'detail-bandit-hats': { url: banditHats },
+  'detail-bandit-sign': { url: banditSign },
+  'detail-quiet-sign': { url: quietSign },
+  'detail-quiet-post': { url: quietPost },
+  'detail-nowhere-table': { url: nowhereTable },
+  'detail-desk-window': { url: deskWindow },
+  'detail-flory-sampler': { url: florySampler },
+  'detail-bend-hole': { url: bendHole },
+  'detail-ws-notice': { url: wsNotice },
 };
