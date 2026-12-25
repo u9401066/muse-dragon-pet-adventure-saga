@@ -322,6 +322,8 @@
 | `foes/cairn-hound-charge.webp` | 石堆犬蓄力 | 1024×840 WebP，透明背景 | 146546 | `400a7a9a53e3dabe5aeb1c2332be6007600d2edacf042b7d7697c49b5fc3cd2b` | ImageGen、ImageMagick，中古奇幻圖鑑，石堆犬向左，前腳壓低，背上石片豎起，左上光、手繪墨線 |
 | `foes/cairn-hound-restored.webp` | 石堆犬復名 | 1024×840 WebP，透明背景 | 93652 | `ebdf141c47780eb7e63f367241ff8f2ee99e7f2c491e06b9d66761fd3f3be919` | ImageGen、ImageMagick，中古奇幻圖鑑，石堆犬向左，石片歸位，端坐頂著一顆小石子，左上光、手繪墨線 |
 | `items/item-sack-grip-gloves.webp` | 扛麥手套 | 256×256 WebP，透明背景 | 11922 | `dde29d108c9301d400f1aac07306906e48cb4d567b65557a3472a9d5418f13b7` | ImageGen、ImageMagick，石磨鎮物品圖示，掌心有麻布壓痕的粗皮補片 |
+| `items/item-grain-share-ring.webp` | 分穀戒 | 256×256 WebP，透明背景 | 21006 | `76c08e239a9b6e4bb616ac60707e2cd0f91a479a932f5b584fd1f17c7a77e9d6` | ImageGen、ImageMagick，麥穗浮雕金戒，褐色琺瑯 |
+| `items/item-ridge-wayfinder.webp` | 稜線引路墜 | 256×256 WebP，透明背景 | 18836 | `5707ee369b3696ebce9f5ae5acc0ca45f4e14c14317ce85e185dbbfe2cb22dad` | ImageGen、ImageMagick，青銅指北墜，琺瑯嵌入臺灣高山稜線 |
 | `items/item-millstone-ring.webp` | 小磨盤銅戒 | 256×256 WebP，透明背景 | 11242 | `336b179c72ea47ea6e451fa2fa3a000e73bddbaf174ec7ebc4f8f65283acff63` | ImageGen、ImageMagick，石磨鎮物品圖示，銅戒上兩層磨盤共用一根軸 |
 | `items/item-loft-key-belt.webp` | 閣樓鑰匙帶 | 256×256 WebP，透明背景 | 12692 | `046fd39d9df1feac6dca6a55d233edfca2fd775bc0c815996b57065cc25b10e1` | ImageGen、ImageMagick，石磨鎮物品圖示，紅布包住鑰匙環的舊皮帶 |
 | `items/item-rain-brim-helm.webp` | 旅人擋雨盔 | 256×256 WebP，透明背景 | 9796 | `0d714288151687b8802c5fe6c4fff4345c1a03e79145edb429c5d24c23921c69` | ImageGen、ImageMagick，石磨鎮物品圖示，盔沿兩旁的導水溝與下巴扣帶 |

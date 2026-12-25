@@ -69,6 +69,7 @@ import chainedTome_restored from '../../assets/foes/chained-tome-restored.webp';
 import type { Perks } from '../engine/gear.ts';
 import { itemFileSchema, type Gear } from '../content/schema.ts';
 import gearFile from '../content/gear.json';
+import itemFile from '../content/items.json';
 import { type DragonStage, type SaveData, type Slot } from '../save/types.ts';
 import { files as goods } from '../content/goods/index.ts';
 import { BACKDROP, ITEM, LOOK, WORN } from './art-list.ts';
@@ -183,7 +184,7 @@ export type BattleEquipment = Partial<SaveData['equipment']>;
 const fittedSlots = new Set<Slot>(['weapon', 'shield', 'charm', 'cape', 'bell']);
 const roadHelm = 'rain-brim-helm', roadCoat = 'wayfarer-quilted-coat';
 const bodyParts = new Set([roadHelm, roadCoat]);
-export const wardrobe = [gearFile, ...goods].flatMap(file => itemFileSchema.parse(file).items)
+export const wardrobe = [gearFile, itemFile, ...goods].flatMap(file => itemFileSchema.parse(file).items)
   .filter((g): g is Gear => g.kind === 'gear' && (fittedSlots.has(g.slot) || bodyParts.has(g.id)) && !!ITEM[g.id])
   .map(g => ({ ...g, url: ITEM[g.id]! }));
 export type Worn = typeof wardrobe[number];
