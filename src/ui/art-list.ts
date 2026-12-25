@@ -1,4 +1,34 @@
 /** 自動產生，請勿手改：bun run content */
+import skill_art0 from '../../assets/ui/skills/breathe-together.webp';
+import skill_art1 from '../../assets/ui/skills/count-beats.webp';
+import skill_art2 from '../../assets/ui/skills/dawn-drill.webp';
+import skill_art3 from '../../assets/ui/skills/earth-1.webp';
+import skill_art4 from '../../assets/ui/skills/earth-2.webp';
+import skill_art5 from '../../assets/ui/skills/earth-3.webp';
+import skill_art6 from '../../assets/ui/skills/far-gaze.webp';
+import skill_art7 from '../../assets/ui/skills/fire-1.webp';
+import skill_art8 from '../../assets/ui/skills/fire-2.webp';
+import skill_art9 from '../../assets/ui/skills/fire-3.webp';
+import skill_art10 from '../../assets/ui/skills/first-step.webp';
+import skill_art11 from '../../assets/ui/skills/full-moon.webp';
+import skill_art12 from '../../assets/ui/skills/ice-1.webp';
+import skill_art13 from '../../assets/ui/skills/ice-2.webp';
+import skill_art14 from '../../assets/ui/skills/ice-3.webp';
+import skill_art15 from '../../assets/ui/skills/lead-way.webp';
+import skill_art16 from '../../assets/ui/skills/look-first.webp';
+import skill_art17 from '../../assets/ui/skills/look-twice.webp';
+import skill_art18 from '../../assets/ui/skills/no-retreat.webp';
+import skill_art19 from '../../assets/ui/skills/sharp-eyes.webp';
+import skill_art20 from '../../assets/ui/skills/shield-wall.webp';
+import skill_art21 from '../../assets/ui/skills/slant-moon.webp';
+import skill_art22 from '../../assets/ui/skills/stand-firm.webp';
+import skill_art23 from '../../assets/ui/skills/try-again.webp';
+import skill_art24 from '../../assets/ui/skills/wind-1.webp';
+import skill_art25 from '../../assets/ui/skills/wind-2.webp';
+import skill_art26 from '../../assets/ui/skills/wind-3.webp';
+import skill_art27 from '../../assets/ui/skills/wood-1.webp';
+import skill_art28 from '../../assets/ui/skills/wood-2.webp';
+import skill_art29 from '../../assets/ui/skills/wood-3.webp';
 import trace0 from '../../assets/map/traces/bird-nest.webp';
 import trace1 from '../../assets/map/traces/bread-basket.webp';
 import trace2 from '../../assets/map/traces/bunting.webp';
@@ -1924,6 +1954,36 @@ import look12 from '../../assets/battle/looks/rock-breath.webp';
 import look13 from '../../assets/battle/looks/rock-hurt.webp';
 import look14 from '../../assets/battle/looks/rock-idle.webp';
 export const SKILL_ART: Readonly<Record<string, string>> = {
+  'breathe-together': skill_art0,
+  'count-beats': skill_art1,
+  'dawn-drill': skill_art2,
+  'earth-1': skill_art3,
+  'earth-2': skill_art4,
+  'earth-3': skill_art5,
+  'far-gaze': skill_art6,
+  'fire-1': skill_art7,
+  'fire-2': skill_art8,
+  'fire-3': skill_art9,
+  'first-step': skill_art10,
+  'full-moon': skill_art11,
+  'ice-1': skill_art12,
+  'ice-2': skill_art13,
+  'ice-3': skill_art14,
+  'lead-way': skill_art15,
+  'look-first': skill_art16,
+  'look-twice': skill_art17,
+  'no-retreat': skill_art18,
+  'sharp-eyes': skill_art19,
+  'shield-wall': skill_art20,
+  'slant-moon': skill_art21,
+  'stand-firm': skill_art22,
+  'try-again': skill_art23,
+  'wind-1': skill_art24,
+  'wind-2': skill_art25,
+  'wind-3': skill_art26,
+  'wood-1': skill_art27,
+  'wood-2': skill_art28,
+  'wood-3': skill_art29,
 };
 export const TRACE: Readonly<Record<string, string>> = {
   'bird-nest': trace0,
