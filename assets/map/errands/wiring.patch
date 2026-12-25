@@ -7,8 +7,8 @@
  import { towns } from '../../../assets/map/millstone/scenery.ts';
  import { finishFloor } from '../../../assets/map/millstone/streets.ts';
  import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
-@@ -204,6 +205,11 @@
- 
+@@ -204,10 +205,15 @@
+
    private place(o: ZoneObject, lights: Lights): void {
      const [w, h] = o.size ?? [1, 1], x = (o.at[0] + w / 2) * TILE, y = (o.at[1] + h) * TILE;
 +    const stand = stands[o.id], behind = 'detail-' + o.id;
@@ -19,3 +19,33 @@
      if (o.kind === 'foe' || o.kind === 'npc') { this.cast(o, x, y); return; }
      // 站在路邊當線索的失名者（守彎道的石像鬼）：用戰鬥原圖，照牠真正的身高縮小
      const was = /^(.+)-(?:blank|restored)$/.exec(o.sprite), foe = was && foes.find((f) => f.id === was[1]);
+-    if (foe) {
++    if (foe && !this.textures.exists(detailOf(o, this.d.completed) ?? '')) {
+       const img = this.stand(o.sprite, x, y - 3, 0.13, 0.95, 0);
+       void foeOnMap(this.textures, foe.id, o.sprite.endsWith('blank') ? 'blank' : 'restored').then((key) => { if (key && img.active) img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(o.height ?? foe.height)); });
+       return;
+@@ -246,7 +252,7 @@
+       if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+       const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) }, was = /^(.+)-(blank|restored)$/.exec(o.sprite);
+       // 以失名者模樣站在地圖上的角色（信使馬、酒杯小妖）用戰鬥的正式圖
+-      const foe = was && foes.find((f) => f.id === was[1]); if (foe) this.dressFoe(actor, foe, was[2] as 'blank' | 'restored', true);
++      const foe = was && foes.find((f) => f.id === was[1]); if (foe && !(body.startsWith('detail-') && this.textures.exists(body))) this.dressFoe(actor, foe, was[2] as 'blank' | 'restored', true);
+       if (SHEETS[body]) actor.shade = footShade(this, 22).setPosition(x, img.y).setDepth(img.depth - 1);
+       this.actors.push(actor);
+       return;
+--- a/src/ui/art.ts
++++ b/src/ui/art.ts
+@@ -1,5 +1,6 @@
+ /** 對話立繪與小說頁插圖。圖放進資料夾後執行 bun run content 就會登記；沒有半身立繪的人物改用專屬小圖 */
+ export { avatarOf } from './avatars.ts';
++import bootReveal from '../../assets/map/errands/boot-armor-missing.webp';
+ import { PORTRAIT, SCENE } from './art-list.ts';
+
+ /** 劇本用通用小人登場的人物（cast），在這裡對到他自己的立繪代號。清單見 docs/portrait-list.md */
+@@ -44,4 +45,5 @@
+ export const faceOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => { if (/-(blank|restored)$/.test(speaker)) return speaker; /* 失名者用自己戰鬥前後的圖 */ const name = cast?.[speaker]; return name ? PEOPLE[name] ?? '' : speaker; };
+
+ /** 劇情插圖：assets/scenes/<章節編號>--<節點>.webp。小說頁、閱讀、旁白與台詞都能放，沒有圖就只顯示文字 */
+-export const taleArt = (chapter: string, node: string): string | undefined => SCENE[`${chapter}--${node}`];
++export const taleArt = (chapter: string, node: string): string | undefined =>
++  SCENE[`${chapter}--${node}`] ?? (chapter === 'q3-left-boot-guest' && node === 'c07' ? bootReveal : undefined);

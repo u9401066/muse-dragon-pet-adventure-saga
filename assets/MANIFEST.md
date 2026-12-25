@@ -1574,3 +1574,8 @@
 | `map/errands/flory-sampler.webp` | 芙莉的線板 | 84×110 WebP，透明背景 | 5044 | `84fc801ce9c7992b9cbe98e6184f640c5c2405a8c08951dedd68886c69e36fdc` | ImageGen 原創、Sharp 製版。左起為麻線、藍棉線與灰線，三條線尾都垂在板外。 |
 | `map/errands/bend-hole.webp` | 一個很大的坑 | 187×105 WebP，透明背景 | 10270 | `41b8b3185034dd9b808bfbe022e0708aaa58ce8d06f85f18e17e691da8f426ff` | ImageGen 原創、Sharp 製版。溼土翻起，圍著空空的樹坑，不露斷根。 |
 | `map/errands/ws-notice.webp` | 五個紅印子 | 83×114 WebP，透明背景 | 5874 | `417f0c370076b4088add456a61326c42a7957de089a6cc2063ca35a7061be344` | ImageGen 原創、Sharp 製版。自製向量圖，兩圓、兩六角、一三角與五種立體印章的側影。 |
+| `map/errands/duck-treant.webp` | 抱著菜葉的老樹人 | 217×300 WebP，透明背景 | 40592 | `f6c12b33b3cf5e36c6990c31c69f215f13d3903424fc1a54c8b06da6b9b47ee1` | ImageGen 原創、Sharp 製版。沿用專案老樹人設定，光禿枝頭，懷抱軟爛的菜葉，根間浮著水紋。 |
+| `map/errands/duck-treant-awake.webp` | 池邊的老樹人 | 222×300 WebP，透明背景 | 36360 | `67f3ca9caca2b2bf33d10aebd24f4458856089924936144e20ff450f81874ac2` | ImageGen 原創、Sharp 製版。沿用專案老樹人設定，張開雙手，枝頭留下綠芽和一片蘿蔔葉。 |
+| `map/errands/boot-armor.webp` | 門邊的空盔甲 | 173×259 WebP，透明背景 | 19156 | `31309417f5c13c8c96affcf0255d1cac01332e2c2ff80a8c10efd2955f043927` | ImageGen 原創、Sharp 製版。沿用專案空盔甲設定，旅店門口的靴子堆掩住雙腳。 |
+| `map/errands/boot-armor-missing.webp` | 搬開靴子後的空盔甲 | 720×480 WebP，透明背景 | 60592 | `42147dcac8dd6b58b770960eed727a1a8feed19a82bd167c7bf3df56600b8e00` | ImageGen 原創、Sharp 製版。沿用專案空盔甲設定，右腳穿著鐵靴，左腳露出空接頭，揭曉時使用。 |
+| `map/errands/boot-armor-after.webp` | 穿回左靴的空盔甲 | 164×259 WebP，透明背景 | 17006 | `8d2d921b16d88c34ae700718a42a80b451db5769ff4967c2022dbe7e2b366d34` | ImageGen 原創、Sharp 製版。沿用專案空盔甲設定，重新穿好配對的兩隻鐵靴。 |

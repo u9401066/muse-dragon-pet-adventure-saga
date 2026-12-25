@@ -362,16 +362,18 @@ export const details: Readonly<Record<string, Sheet>> = {
 // 同一物件取物前後或任務前後的造型都放在同一區，切換時不發新請求。
 const after: Record<string, readonly [string, string]> = {
   post: ['m3-sign-gone', 'hung'],
+  'boot-armor': ['q3-left-boot-guest', 'after'],
   'straw-stones': ['q3-straw-toll', 'after'],
   'straw-pile': ['q3-straw-toll', 'after'],
   'toll-sign': ['q5-already-paid', 'fixed'],
   'tiny-ox': ['q3-ox-day-off', 'hat'],
   'old-millstone': ['q3-not-flour', 'cross'],
 };
-export const normalKey = (key: string): string => key.replace(/^detail-(toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile)-(fixed|hat|cross|open|hung|after)$/, 'detail-$1');
+export const normalKey = (key: string): string => key.replace(/^detail-(toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile|boot-armor)-(fixed|hat|cross|open|hung|after|missing)$/, 'detail-$1');
 
 export function detailOf(o: ZoneObject, done: readonly string[] = []): string | undefined {
-  if (o.kind === 'npc' || o.kind === 'foe') return;
+  if (o.kind === 'foe') return;
+  if (o.kind === 'npc' && o.id !== 'duck-treant' && o.id !== 'duck-treant-awake') return;
   const key = 'detail-' + o.id;
   if (!details[key]) return;
   const pair = after[o.id];

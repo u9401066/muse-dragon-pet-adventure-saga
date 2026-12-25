@@ -20,6 +20,11 @@ import deskWindow from './desk-window.webp';
 import florySampler from './flory-sampler.webp';
 import bendHole from './bend-hole.webp';
 import wsNotice from './ws-notice.webp';
+import duckTreant from './duck-treant.webp';
+import duckTreantAwake from './duck-treant-awake.webp';
+import bootArmor from './boot-armor.webp';
+import bootArmorMissing from './boot-armor-missing.webp';
+import bootArmorAfter from './boot-armor-after.webp';
 
 export const errandSheets: Record<string, Sheet> = {
   'detail-th-joan': { url: thJoan },
@@ -43,4 +48,9 @@ export const errandSheets: Record<string, Sheet> = {
   'detail-flory-sampler': { url: florySampler },
   'detail-bend-hole': { url: bendHole },
   'detail-ws-notice': { url: wsNotice },
+  'detail-duck-treant': { url: duckTreant },
+  'detail-duck-treant-awake': { url: duckTreantAwake },
+  'detail-boot-armor': { url: bootArmor },
+  'detail-boot-armor-missing': { url: bootArmorMissing },
+  'detail-boot-armor-after': { url: bootArmorAfter },
 };
