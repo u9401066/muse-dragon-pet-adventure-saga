@@ -2111,3 +2111,6 @@
 | `foes/stele-turtle-blank.webp` | 雁歸驛・背錯碑的石龜（失名） | 1024×1024 WebP | 148098 | `ade6b6f2abe564c9f989a29035a4b2ff2f5a89ef0fdbd116f4e686c17f13bd5f` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。石龜背上立著直碑，碑面有一行只剩刮痕，後腳是墨線 |
 | `foes/stele-turtle-charge.webp` | 雁歸驛・背錯碑的石龜（蓄力） | 1024×1024 WebP | 149558 | `b5fb9bcd00e58d9827fa49a31451c58f0fff5f9c9e7ed6fc6d998495558683b0` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。四腳撐高，石碑向前傾 |
 | `foes/stele-turtle-restored.webp` | 雁歸驛・背錯碑的石龜（復名） | 1024×1024 WebP | 148182 | `6aa88400b5259704dbc4a57b0f8c9448ef6102625d3074b34b9d10dd5c5e078f` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。安穩趴著，碑面完整，一隻銅雁停在碑頂 |
+| `foes/ink-carp-blank.webp` | 雁歸驛・游出畫的墨鯉（失名） | 1024×1024 WebP | 138002 | `35fcc2e1138ccd6db0948dbfa9c05efb52f652dc528df7f0fa7278a516396c96` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。水墨鯉魚懸在半空，尾巴暈開成墨線，拖著一截捲軸 |
+| `foes/ink-carp-charge.webp` | 雁歸驛・游出畫的墨鯉（蓄力） | 1024×1024 WebP | 134154 | `dee8ba6ee9b6d8ce90315fda79f4a392d6d674cad8adfacd6dfaeebca918d3cc` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。身體彎成滿月，墨色濃到發亮 |
+| `foes/ink-carp-restored.webp` | 雁歸驛・游出畫的墨鯉（復名） | 1024×1024 WebP | 131578 | `7272c43b26404c1d6ffb0d09a3a87cb282d9a82f021a0aa498bd1aac7d8a5a36` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。游回捲軸裡，眼睛點上了，水面有一圈漣漪 |
