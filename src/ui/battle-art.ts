@@ -7,6 +7,9 @@ import halfThunderbird_restored from '../../assets/foes/half-thunderbird-restore
 import bridgeColossus_blank from '../../assets/foes/bridge-colossus-blank.webp';
 import bridgeColossus_charge from '../../assets/foes/bridge-colossus-charge.webp';
 import bridgeColossus_restored from '../../assets/foes/bridge-colossus-restored.webp';
+import barnacleKnight_blank from '../../assets/foes/barnacle-knight-blank.webp';
+import barnacleKnight_charge from '../../assets/foes/barnacle-knight-charge.webp';
+import barnacleKnight_restored from '../../assets/foes/barnacle-knight-restored.webp';
 import juvenileHurt from '../../assets/battle/actors/juvenile-hurt.webp';
 import juvenileBreath from '../../assets/battle/actors/juvenile-breath.webp';
 import dragonHurt from '../../assets/battle/actors/dragon-hurt.webp';
@@ -119,6 +122,7 @@ export const juvenileArt = dragonArt;
 export const FOES: Record<string, { blank: string; charge: string; restored: string }> = {
   'half-thunderbird': { blank: halfThunderbird_blank, charge: halfThunderbird_charge, restored: halfThunderbird_restored },
   'bridge-colossus': { blank: bridgeColossus_blank, charge: bridgeColossus_charge, restored: bridgeColossus_restored },
+  'barnacle-knight': { blank: barnacleKnight_blank, charge: barnacleKnight_charge, restored: barnacleKnight_restored },
   'stone-ox': { blank: stoneOx_blank, charge: stoneOx_charge, restored: stoneOx_restored },
   'parchment-wyvern': { blank: parchmentWyvern_blank, charge: parchmentWyvern_charge, restored: parchmentWyvern_restored },
   'gate-gargoyle': { blank: gateGargoyle_blank, charge: gateGargoyle_charge, restored: gateGargoyle_restored },
@@ -160,6 +164,7 @@ export const FOE_FRAMES: Readonly<Record<string, Frame>> = {
   'ink-wraith': [938, 926, 926, 362, 401],
   'half-thunderbird': [1018, 1010, 1010, 504, 504],
   'bridge-colossus': [824, 785, 793, 404, 405],
+  'barnacle-knight': [886, 855, 861, 267, 279],
   'net-crab': [713, 669, 669, 492, 496],
   'bookworm': [1018, 873, 873, 298, 361],
   'chained-tome': [1018, 793, 958, 397, 486],
