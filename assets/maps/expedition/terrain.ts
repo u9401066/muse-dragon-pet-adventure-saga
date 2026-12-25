@@ -1,5 +1,7 @@
 /** 沿途地貌。以世界座標分塊，區塊外的樹冠、水線和光影也參與繪製，平移時不會跳動。 */
 import { roadY, branches, WIDTH } from './route.ts';
+import { frame, drizzle, soar, butterflies, type Detail } from './eco/air.ts';
+import { afloat, parr } from './eco/water.ts';
 
 type Paint = CanvasRenderingContext2D;
 type Art = Record<string, HTMLImageElement>;
@@ -114,11 +116,11 @@ function rockFace(g:Paint,images:Art,snow:boolean,cx:number,cy:number) {
   g.restore();
 }
 
-function cascade(g:Paint,cx:number,cy:number,t:number){
+function cascade(g:Paint,cx:number,cy:number,t:number,low:boolean){
   g.save();g.translate(cx,cy-LIP);
   // 以加速曲線帶動瀑絲，石隙間留下暗部。
   g.strokeStyle='#f5ffff';g.lineCap='round';
-  for(let i=0;i<48;i++){
+  for(let i=0;i<(low?16:48);i++){
     const f=(sample(i,1,93)+t*(1.06+sample(i,7,34)*.7))%1;
     const x=(sample(i,8,81)-.5)*77;
     const y=DROP*(.22*f+.78*f*f);
@@ -135,7 +137,7 @@ function cascade(g:Paint,cx:number,cy:number,t:number){
     g.beginPath();g.ellipse(0,a*16,31+a*17,7+a*8,0,.43+a*.5,2.93-a*.68);g.stroke();
   }
   // 外側的泡沫朝潭口散開。細珠的拋物線在潭面結束。
-  for(let i=0;i<42;i++){
+  for(let i=0;i<(low?12:42);i++){
     const a=sample(i,1,13),f=(sample(i,0,22)+t*(1.1+a))%1;
     const u=(sample(i,3,33)-.5)*90, v=sample(i,6,47)*12-6;
     g.globalAlpha=.74-.42*f;
@@ -143,8 +145,8 @@ function cascade(g:Paint,cx:number,cy:number,t:number){
     ellipse(g,u*(1+f*.33),v-(45+61*a)*f*(1-f),1,1.45,'#ffffff');
   }
   g.globalAlpha=1;
-  for(let i=0;i<7;i++){
-    const f=(i/7+t*.47)%1;
+  for(let i=0;i<(low?2:7);i++){
+    const f=(i/(low?2:7)+t*.47)%1;
     const x=(i-3)*12+sin(t*1.7+i)*7,y=2-f*37;
     const mist=g.createRadialGradient(x,y,0,x,y,19+17*f);
     mist.addColorStop(0,'#f7ffff');mist.addColorStop(1,'#ecfdff00');
@@ -154,14 +156,18 @@ function cascade(g:Paint,cx:number,cy:number,t:number){
 }
 
 // 隨流而下的短線落在同一條河心曲線上，避開橋面及岩岸。
-function current(g:Paint,r:number,cx:number,Y:number,h:number,t:number){
+function current(g:Paint,r:number,cx:number,Y:number,h:number,t:number,low:boolean){
   const cy=roadY(r,cx),fall=hasFalls(r,cx),d=r===3?-1:1, f=(y:number)=>channel(r,cx,y);
   const slope=(roadY(r,cx+50)-roadY(r,cx-50))/100;
   const angle=Math.atan(slope);
   const gap=54/Math.cos(angle);
   const delta=coastAt(r,cx);
+  if(r===0 && cx>4800 && cy+145>Y && cy+90<Y+h){
+    parr(g,f(cy+125)-4,cy+125,t+cx,low);
+    if(!low)parr(g,f(cy+113)+14,cy+113,t+2+cx,false);
+  }
   g.strokeStyle='#d9ffff';g.lineCap='round';
-  for(let i=0;i<6;i++){
+  for(let i=0;i<6;i+=low?2:1){
     const speed=28+sample(i,r,34)*24;
     const move=t*speed*d+sample(i,1,87)*47;
     for(let k=floor((Y-move-32)/50);k<=(Y+h-move+32)/50;k++){
@@ -194,7 +200,7 @@ function current(g:Paint,r:number,cx:number,Y:number,h:number,t:number){
       }
     }
     g.restore();
-    if(fall) cascade(g,cx,cy,t);
+    if(fall) cascade(g,cx,cy,t,low);
   }
 }
 
@@ -221,12 +227,12 @@ function shoreline(g:Paint,r:number,X:number,Y:number,w:number,h:number,t:number
   g.strokeStyle='#dbfff6a6';g.lineWidth=1.4;g.stroke(foam);
 }
 
-function flow(g:Paint,r:number,x:number,y:number,w:number,h:number,t:number) {
+function flow(g:Paint,r:number,x:number,y:number,w:number,h:number,t:number,low:boolean) {
   const rivers=crossings(r,x-152,x+w+152);
   if(r<3 && !rivers.length)return;
   g.save();
   if(r>=3) shoreline(g,r,x,y,w,h,t,rivers);
-  for(const cx of rivers) current(g,r,cx,y,h,t);
+  for(const cx of rivers) current(g,r,cx,y,h,t,low);
   g.restore();
 }
 
@@ -372,13 +378,6 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
       if (bridges.some(cx=>abs(u-stream(cx,y))<50)) continue;
       if (sample(x,r,77) < (coast ? .38 : .83)) stamp(coast?'tideline':sample(x,r,15)>.5?'bank-b':'bank-a',u,y+9,84,23,sample(x,r,32)>.5);
     }
-    grid(246,100,(x,y,t)=>{
-      if(!sea || (y-bank(x))*side<75 || t(3)<.48) return;
-      const n=coast&&t(4)>.73?'whale':t(4)>.42?'boat-side':'otter';
-      const w=n==='boat-side'?138:n==='whale'?172:35;
-      wash(x,y,w*.8,9,'#ebfffaad'); wash(x,y,w*.55,7,'#0b2633df');
-      stamp(n,x,y,w,w*images[n]!.height/images[n]!.width,t(5)>.5);
-    });
   }
   // 泥路與輪跡。先畫所有路肩再覆路面，讓交叉口沒有封口線。
   const primary=path(false,startX-90,endX+90,7,x=>road(x)+sample(x,r,174)*2);
@@ -483,11 +482,10 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
 }
 
 // 風向不因鏡頭改變。用世界座標循環，玩家暫停時不建立背景計時器。
-function atmosphere(g:Paint,r:number,x:number,y:number,w:number,h:number){
-  const time=performance.now()/1000;
+function atmosphere(g:Paint,r:number,x:number,y:number,w:number,h:number,time:number,low:boolean){
   const wind=[12,8,98,41,23][r]!,fall=[31,-2,8,11,12][r]!;
   const color=['#fff','#f7f6a1','#ffebbf','#dfa346','#f8f4df'][r]!;
-  const count=Math.min(54,ceil(w*h/(r===0?8200:19000)));
+  const count=Math.min(low?12:54,ceil(w*h/(r===0?8200:19000)));
   const travel=(v:number,base:number,size:number)=>v-floor((v-base+8)/(size+16))*(size+16);
   g.save();g.fillStyle=color;
   for(let i=0;i<count;i++){
@@ -505,6 +503,10 @@ function atmosphere(g:Paint,r:number,x:number,y:number,w:number,h:number){
 
 const pages=new Map<string,HTMLCanvasElement>();
 let active:Art|undefined;
+/** 離開長路時只清除對應圖集，舊場景延後卸載也不會清到新區。 */
+export function releaseTerrain(images:Art):void {
+  if(active===images){ pages.clear(); active=undefined; }
+}
 const label=(r:number,i:number,j:number)=>r+':'+i+':'+j;
 function tileAt(region:number,i:number,j:number,images:Art) {
   const k=label(region,i,j);
@@ -540,13 +542,20 @@ function preload(region:number,x:number,y:number,w:number,h:number,images:Art) {
 }
 
 /** 每幀只貼合可見區塊。保留約二十 MiB 以便回頭，換素材時不沿用舊圖。 */
-export function drawTerrain(g:Paint,region:number,x:number,y:number,w:number,h:number,images:Art,still=false):void {
+export function drawTerrain(g:Paint,region:number,x:number,y:number,w:number,h:number,images:Art,still=false,detail:Detail='auto'):void {
   if (images!==active) { pages.clear(); active=images; }
   for (let i=floor(x/SIZE);i<ceil((x+w)/SIZE);i++) for(let j=floor(y/SIZE);j<ceil((y+h)/SIZE);j++) {
     const tile=tileAt(region,i,j,images);
     g.drawImage(tile,PAD,PAD,SIZE,SIZE,i*SIZE,j*SIZE,SIZE,SIZE);
   }
-  flow(g,region,x,y,w,h,still?0:performance.now()/1000);
-  if (!still) atmosphere(g,region,x,y,w,h);
+  const { time, low } = frame(g, still, detail);
+  flow(g,region,x,y,w,h,time,low);
+  afloat(g,region,x,y,w,h,images,sample,coastAt,time,low);
+  if(region===1) butterflies(g,x,w,time,low);
+  if(region===2) soar(g,x,w,time,low);
+  if (!still) {
+    atmosphere(g,region,x,y,w,h,time,low);
+    drizzle(g,region,x,y,w,h,time,low);
+  }
   preload(region,x,y,w,h,images);
 }
