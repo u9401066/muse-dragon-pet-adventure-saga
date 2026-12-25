@@ -7,7 +7,7 @@ import { objectsOf } from '../src/engine/map.ts';
 import { apply, countOf, priceFor, stockOf } from '../src/save/actions.ts';
 import { defaultSave } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
-import { content, foes, itemById, quests, zones } from '../src/ui/content.ts';
+import { content, foes, itemById, quests, tales, zones } from '../src/ui/content.ts';
 
 const finds = findFileSchema.parse(findJson), { shops } = shopFileSchema.parse(shopJson), now = new Date('2026-12-25T04:00:00Z');
 
@@ -46,4 +46,20 @@ test('仔細看、復名、結局與買東西，都真的放進行囊，而且�
   save.player.coins = price;
   save = apply(save, { type: 'buy', shop: 'finn', item: 'lobster-shield' }, now, content).save;
   expect([countOf(save, 'lobster-shield'), save.player.coins]).toEqual([1, 0]);
+});
+
+test('31 篇小站故事，每個結局都送一件當地裝備，31 件各不相同，重讀不會再拿一次', () => {
+  const stops = tales.filter((t) => t.station), given: string[] = [];
+  for (const t of stops) {
+    const ends = Object.values(t.nodes).flatMap((n) => (n.type === 'ending' ? [n.endingId] : []));
+    // 不管走到哪個結局，拿到的都是同一件
+    const gifts = ends.map((e) => (content.ending(t.taleId, e)?.items ?? []).filter((id) => itemById(id)?.kind === 'gear'));
+    expect([t.taleId, gifts.map((g) => g.length), new Set(gifts.flat()).size]).toEqual([t.taleId, ends.map(() => 1), 1]);
+    const id = gifts[0]![0]!;
+    let save = defaultSave('測試');
+    for (const ending of [...ends, ends[0]!]) save = apply(save, { type: 'ending', chapter: t.taleId, ending }, now, content).save;
+    expect([id, countOf(save, id)]).toEqual([id, 1]);
+    given.push(id);
+  }
+  expect([stops.length, new Set(given).size]).toEqual([31, 31]);
 });

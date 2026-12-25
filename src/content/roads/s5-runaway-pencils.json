@@ -308,6 +308,10 @@
         {
           "kind": "coins",
           "amount": 13
+        },
+        {
+          "kind": "item",
+          "id": "green-pencil-sword"
         }
       ]
     }

@@ -277,6 +277,10 @@
         {
           "kind": "coins",
           "amount": 9
+        },
+        {
+          "kind": "item",
+          "id": "fog-rope-cape"
         }
       ]
     }

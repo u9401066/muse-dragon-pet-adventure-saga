@@ -292,6 +292,10 @@
         {
           "kind": "coins",
           "amount": 9
+        },
+        {
+          "kind": "item",
+          "id": "cleanest-shield"
         }
       ]
     }

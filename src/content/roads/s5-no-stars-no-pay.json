@@ -338,6 +338,10 @@
         {
           "kind": "coins",
           "amount": 13
+        },
+        {
+          "kind": "item",
+          "id": "lamp-hat-charm"
         }
       ]
     }

@@ -286,6 +286,10 @@
         {
           "kind": "coins",
           "amount": 12
+        },
+        {
+          "kind": "item",
+          "id": "hollow-bamboo-sword"
         }
       ]
     }

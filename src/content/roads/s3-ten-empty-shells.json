@@ -351,6 +351,10 @@
         {
           "kind": "coins",
           "amount": 8
+        },
+        {
+          "kind": "item",
+          "id": "little-dot-ring"
         }
       ]
     }

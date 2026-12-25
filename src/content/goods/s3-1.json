@@ -1,0 +1,212 @@
+{
+  "items": [
+    {
+      "plan": "s3-1-01",
+      "id": "mud-scraper-gloves",
+      "name": "刮泥手套",
+      "kind": "gear",
+      "slot": "gloves",
+      "price": null,
+      "text": "年輕人刮牆縫的時候戴的，掌心的泥怎麼洗都洗不掉。用它摸一摸石牆，手心溼了，就知道下面的田也有水喝。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.04
+      }
+    },
+    {
+      "plan": "s3-1-02",
+      "id": "half-beat-boots",
+      "name": "慢半拍的靴子",
+      "kind": "gear",
+      "slot": "boots",
+      "price": null,
+      "text": "左腳鞋底墊了軟木，踩下去會慢半拍。鼓號隊八個人墊的厚度都不一樣，走吊橋的時候，腳步才不會又變整齊。",
+      "perk": {
+        "kind": "pace",
+        "amount": 0.05
+      }
+    },
+    {
+      "plan": "s3-1-03",
+      "id": "fog-rope-cape",
+      "name": "霧天小雨披",
+      "kind": "gear",
+      "slot": "cape",
+      "price": null,
+      "text": "艾伯特用自己的舊雨披改的，下襬縫了一條長繩子。起霧的時候，幼龍走前面，後面的人抓著繩子，就不會走散。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.03
+      }
+    },
+    {
+      "plan": "s3-1-04",
+      "id": "second-wagon-bell",
+      "name": "第二輛車的鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": null,
+      "text": "篷車晚上才搬家，梅爾文就在車尾掛了鈴。信使在黑黑的路上聽見叮噹聲，就知道自己追對方向了。",
+      "perk": {
+        "kind": "berry",
+        "amount": 1
+      }
+    },
+    {
+      "plan": "s3-1-05",
+      "id": "cleanest-shield",
+      "name": "最乾淨的盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": null,
+      "text": "小徒弟用這個木盆接了一整夜的水珠。水太乾淨，做不成涼凍，他就把空盆子裝上把手，改成了盾牌。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.05
+      }
+    },
+    {
+      "plan": "s3-1-06",
+      "id": "bread-tin-helm",
+      "name": "麵包烤模盔",
+      "kind": "gear",
+      "slot": "helm",
+      "price": null,
+      "text": "麵包店往裡面退了兩步，這個大烤模就沒地方放了。麵包師塞進一圈軟布，改成頭盔，戴著還聞得到麵包香。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.03
+      }
+    },
+    {
+      "plan": "s3-1-07",
+      "id": "turned-pocket-belt",
+      "name": "翻口袋腰帶",
+      "kind": "gear",
+      "slot": "belt",
+      "price": null,
+      "text": "兩個小口袋故意縫成翻在外面的樣子。收柿子的商人送的，他說，這樣大家一看就知道你沒有偷東西。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.04
+      }
+    },
+    {
+      "plan": "s3-1-08",
+      "id": "tomorrow-bud-crest",
+      "name": "明天的花額飾",
+      "kind": "gear",
+      "slot": "crest",
+      "price": null,
+      "text": "瑪歌用黃布縫的花苞，嘴巴閉得緊緊的。幼龍每天早上都跑去照水缸，看它今天開了沒有。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.04
+      }
+    },
+    {
+      "plan": "s3-1-09",
+      "id": "stand-in-bean",
+      "name": "代替小兵的黃豆",
+      "kind": "gear",
+      "slot": "charm",
+      "price": null,
+      "text": "棋盤上少了一個小兵，這顆黃豆就上去站了一個早上。小兵回來以後，大叔替黃豆穿上紅線，讓它也出門走走。",
+      "perk": {
+        "kind": "hint",
+        "amount": 1
+      }
+    },
+    {
+      "plan": "s3-1-10",
+      "id": "melon-vine-blade",
+      "name": "割瓜藤短劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": null,
+      "text": "劍鞘上刻了三道線，是今年被大水淹掉的三壟瓜。約拿刻完還留了好多空白，他說，河以後還會再來。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.06
+      }
+    },
+    {
+      "plan": "s3-1-11",
+      "id": "spare-hand-gloves",
+      "name": "多出來的手套",
+      "kind": "gear",
+      "slot": "gloves",
+      "price": null,
+      "text": "老水手只有一隻手臂，每買一雙手套就多出一隻。他把兩隻多的湊成一雙，有一隻要翻過來戴，縫線露在外面。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.03
+      }
+    },
+    {
+      "plan": "s3-1-12",
+      "id": "little-dot-ring",
+      "name": "小圓點蚵殼戒",
+      "kind": "gear",
+      "slot": "ring",
+      "price": null,
+      "text": "用舊蚵殼磨成的戒指，上面有個小蚵住過的圓印子。葛倫拿起刷子想把它刷掉，忽然縮手，先看清楚再說。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.04
+      }
+    },
+    {
+      "plan": "s3-1-13",
+      "id": "spoonbill-crest",
+      "name": "湯匙鳥額飾",
+      "kind": "gear",
+      "slot": "crest",
+      "price": null,
+      "text": "木片削成湯匙的樣子，黑黑長長的。幼龍戴著它往小洞外面看，菈菈數鳥的時候，就多數了一隻。",
+      "perk": {
+        "kind": "sight",
+        "amount": 0.07
+      }
+    },
+    {
+      "plan": "s3-1-14",
+      "id": "no-hiding-cape",
+      "name": "不用躲的披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": null,
+      "text": "尼克在船上躲了一路的毯子。回到家不必再躲了，他就剪下一塊，用做帽子的紅布縫好邊，送給幼龍。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.04
+      }
+    },
+    {
+      "plan": "s3-1-15",
+      "id": "too-shiny-ring",
+      "name": "擦得太亮的戒指",
+      "kind": "gear",
+      "slot": "ring",
+      "price": null,
+      "text": "本來是馬具上的小銅環。有人問茶是誰煮的，傑克就低下頭一直擦馬，連這個環也擦得亮晶晶。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.03
+      }
+    },
+    {
+      "plan": "s3-1-16",
+      "id": "night-market-cap",
+      "name": "夜市檢查帽",
+      "kind": "gear",
+      "slot": "helm",
+      "price": null,
+      "text": "檢查的人晚上戴的帽子，小燈掛在帽沿下面，專門照地上。只要找到一根木籤，全部的人就要再掃一次。",
+      "perk": {
+        "kind": "sight",
+        "amount": 0.07
+      }
+    }
+  ]
+}

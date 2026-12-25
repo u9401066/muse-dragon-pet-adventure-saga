@@ -289,6 +289,10 @@
         {
           "kind": "coins",
           "amount": 14
+        },
+        {
+          "kind": "item",
+          "id": "wide-margin-book"
         }
       ]
     }

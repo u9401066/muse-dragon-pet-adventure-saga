@@ -299,6 +299,10 @@
         {
           "kind": "coins",
           "amount": 8
+        },
+        {
+          "kind": "item",
+          "id": "too-shiny-ring"
         }
       ]
     }
