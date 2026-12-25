@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "plan": "g5-3-10",
+      "id": "book-duster",
+      "name": "書縫小刷",
+      "kind": "material",
+      "price": null,
+      "from": "paper",
+      "text": "書蠹拖來一把小刷子，示範怎麼把書縫裡的灰掃成一小堆。然後牠坐下來，開飯了。"
+    },
+    {
+      "plan": "g5-3-11",
+      "id": "ribbon-link",
+      "name": "繫帶舊鏈環",
+      "kind": "material",
+      "price": null,
+      "from": "paper",
+      "text": "鎖鏈書卸下的最後一個鐵環。紅帶子穿過磨薄的那一側，夾在上回讀到的地方。"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "plan": "g3-3-10",
+      "id": "satchel-buckle",
+      "name": "信袋舊銅扣",
+      "kind": "material",
+      "price": null,
+      "from": "relic",
+      "text": "皮帶上有兩個孔。信少的日子扣裡頭，到了新年，外頭那個孔也快扣不上了。"
+    },
+    {
+      "plan": "g3-3-11",
+      "id": "cup-curl",
+      "name": "杯口錫捲",
+      "kind": "material",
+      "price": null,
+      "from": "relic",
+      "text": "補杯子的師傅削下一捲薄錫。小妖拿來當耳朵，隔了三張桌子也聽得到誰要添果汁。"
+    }
+  ]
+}

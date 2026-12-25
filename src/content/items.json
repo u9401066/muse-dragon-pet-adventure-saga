@@ -152,6 +152,13 @@
     {"id": "plum-braid", "name": "李子辮子酥", "price": 18, "text": "燭匠街的姊妹輪流編頭髮。輪到做點心，也給酥皮編了條辮子。", "art": "items/item-plum-braid.webp", "kind": "food", "effect": {"hunger": 29, "mood": 15}},
     {"id": "candle-swan", "name": "白蠟天鵝", "price": 80, "text": "燭匠把滴在盤裡的白蠟收起來，捏成一隻天鵝。背上還留著一小截燭芯。", "art": "items/item-candle-swan.webp", "kind": "decor"},
     {"id": "oak-lectern", "name": "橡木讀書架", "price": 160, "text": "抄寫士把架子鋸矮一截。幼龍趴著，也能把書看到最後一行。", "art": "items/item-oak-lectern.webp", "kind": "decor"},
-    {"id": "gate-wax", "name": "城門火漆印", "price": 20, "text": "長明城的信使出門前，總留半枚火漆在門房。捏碎手裡這一半，兩半就會在城門重合。", "art": "items/item-gate-wax.webp", "kind": "tool", "use": "home"}
+    {"id": "gate-wax", "name": "城門火漆印", "price": 20, "text": "長明城的信使出門前，總留半枚火漆在門房。捏碎手裡這一半，兩半就會在城門重合。", "art": "items/item-gate-wax.webp", "kind": "tool", "use": "home"},
+    {"id": "gate-gutter", "name": "城門滴水石", "kind": "material", "price": null, "from": "stone", "text": "石像鬼指給你看，這道深溝原本只是一條淺線。城門上三百年的雨，全從這裡走過。"},
+    {"id": "cornflower-corner", "name": "藍花書角", "kind": "material", "price": null, "from": "paper", "text": "書頁飛回去的時候，掉了一角。把兩朵藍花湊到書邊，剛好接上那根金色的藤。"},
+    {"id": "spare-keyplate", "name": "舊鎖片", "kind": "material", "price": null, "from": "relic", "text": "寶箱怪換下來的銅片。鑰匙孔旁磨得特別亮。小主人個子還矮，總得踮起腳尖試好幾回。"},
+    {"id": "siren-wave", "name": "船頭木浪花", "kind": "material", "price": null, "from": "sea", "text": "船首像腳邊掉下的小浪花。藍漆剝了三層，最底下還有一層金。"},
+    {"id": "visor-pin", "name": "面甲圓釘", "kind": "material", "price": null, "from": "relic", "text": "空盔甲換下這顆釘子以後，點頭終於不再吱吱響。牠連點了好幾下給你看。"},
+    {"id": "gilt-ink", "name": "星點乾墨", "kind": "material", "price": null, "from": "paper", "text": "墨漬鬼影收好最後一筆，留下這小塊乾墨。轉個方向，裡頭的金粉就亮成另一片夜空。"},
+    {"id": "net-shuttle", "name": "補網紅線梭", "kind": "material", "price": null, "from": "sea", "text": "補網蟹把最後一截紅線繞在木梭上。牠攤開兩隻鉗子，這回一隻也沒縫進去。"}
   ]
 }

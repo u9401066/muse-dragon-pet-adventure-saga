@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "plan": "g5-2-10",
+      "id": "trail-slate",
+      "name": "白線路石",
+      "kind": "material",
+      "price": null,
+      "from": "stone",
+      "text": "石堆犬把這片扁石推到你腳邊。順著白線望過去，正好看見下山的第一個轉彎。"
+    },
+    {
+      "plan": "g5-2-11",
+      "id": "thunder-plume",
+      "name": "候雷羽",
+      "kind": "material",
+      "price": null,
+      "from": "wild",
+      "text": "雷鳥換下的飛羽。指尖拂過亮邊，隔一會兒，掌心才傳來輕輕的一陣顫動。"
+    }
+  ]
+}
