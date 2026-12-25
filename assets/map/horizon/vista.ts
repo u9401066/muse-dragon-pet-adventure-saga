@@ -46,7 +46,7 @@ function soften(img: HTMLImageElement) {
   return el;
 }
 
-export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: Props) {
+export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: Props, depth = 95001) {
   const view = vistas[zone.id];
   if (!view) return;
   const [,focus] = view, key='vista-'+zone.id, cam=scene.cameras.main;
@@ -58,7 +58,7 @@ export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: 
     props.make(key,()=>soften(scene.textures.get(source).getSourceImage() as HTMLImageElement));
   }
   if (scene.textures.exists(source)) scene.textures.remove(source);
-  const img=scene.add.image(0,0,key).setDepth(95001).setOrigin(0).setScrollFactor(0);
+  const img=scene.add.image(0,0,key).setDepth(depth).setOrigin(0).setScrollFactor(0);
   const update=()=>{
     const w=scene.scale.width/dpr, h=scene.scale.height/dpr;
     // 越接近外沿，越能看見遠方。走回街內，遠景隨鏡頭退到任務欄後。
@@ -74,4 +74,5 @@ export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: 
   update();
   scene.events.on('postupdate',update);
   scene.events.once('shutdown',()=>scene.events.off('postupdate',update));
+  return img;
 }
