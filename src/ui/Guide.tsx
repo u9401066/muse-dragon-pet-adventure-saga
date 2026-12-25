@@ -4,6 +4,7 @@ import { levelOf, STAGE_NAME, xpAt } from '../engine/growth.ts';
 import { objectsOf } from '../engine/map.ts';
 import type { SaveData } from '../save/types.ts';
 import { PEOPLE, portraitOf } from './art.ts';
+import { Face } from './Face.tsx';
 import { Lineage } from './Lineage.tsx';
 import { homeZone, itemById, sets, zones } from './content.ts';
 
@@ -24,7 +25,7 @@ export function Companions({ save }: { save: SaveData }) {
     <h3>裝備帶來的力量</h3>
     {powers.length === 0 ? <p className="soft">還沒有穿戴裝備。打開行囊，就能替希爾薇和幼龍換上。</p> : <ul className="powers">{powers.map(([name, n, show]) => <li key={name}><span>{name}</span><b>{(show as (n: number) => string)(n)}</b></li>)}</ul>}
     {met.length > 0 && <h3>路上認識的人</h3>}
-    {met.map(({ z, who }) => <article key={z.id}><p><b>{z.name}</b></p><div className="faces">{who.map((name) => { const art = portraitOf(PEOPLE[name] ?? ''); return <figure key={name}>{art ? <img src={art} alt="" /> : <i aria-hidden="true">{[...name][0]}</i>}<figcaption>{name}</figcaption></figure>; })}</div></article>)}
+    {met.map(({ z, who }) => <article key={z.id}><p><b>{z.name}</b></p><div className="faces">{who.map(name => <figure key={name}><Face code={PEOPLE[name] ?? ''} name={name} /><figcaption>{name}</figcaption></figure>)}</div></article>)}
   </>;
 }
 

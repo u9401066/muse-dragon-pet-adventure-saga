@@ -325,7 +325,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           }} /></Speech.Provider>}
       {o?.kind === 'dictation' && save && <Dictation script={scriptOf(o.script)} grade={grade} seen={save.progress.seen} onAnswer={(id, text) => cheer(act({ type: 'dictate', id, text }).gains)} onDone={() => { voice.stop(); setOverlay(null); }} />}
       {o?.kind === 'settings' && save && <Settings save={save} state={book.current!.state} onSave={() => { marker.current(); return book.current!.saveNow(); }} act={act} onClose={() => setOverlay(null)} />}
-      {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} art={o.o.kind === 'npc' ? o.o.sprite : undefined} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? o.o.sprite : undefined} text={words(o.o)[o.line]!}
+      {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} compact face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={words(o.o)[o.line]!}
         onNext={() => setOverlay(o.line + 1 < words(o.o).length ? { ...o, line: o.line + 1 } : o.o.shop ? { kind: 'shop', id: o.o.shop } : null)} />}
       {o?.kind === 'ask' && foe && (
         <section className="sheet low">
