@@ -1828,3 +1828,18 @@
 | `portraits/percy-neutral.webp` | 珀西對話立繪 | 850×1024 WebP | 133924 | `5e3ef24847eeadff1387bc26aa82153eb97b37b07d56cce97623274fa77fe8bd` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md percy 的年齡外貌、服飾及比例，寫實中古奇幻，珀西對話立繪，透明去背 |
 | `portraits/phoebe-neutral.webp` | 菲比對話立繪 | 502×1024 WebP | 92708 | `a5b541c1a6c504836f0e32687453992051c99e2ef53d96ca58aae2825195da19` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md phoebe 的年齡外貌、服飾及比例，寫實中古奇幻，菲比對話立繪，透明去背 |
 | `portraits/rhoda-neutral.webp` | 蘿達對話立繪 | 947×1024 WebP | 138252 | `2b154968d95aed62fb30a7f0a2433a83d0fa0dd91d916bf6b94d28b386398b1e` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md rhoda 的年齡外貌、服飾及比例，寫實中古奇幻，蘿達對話立繪，透明去背 |
+| `items/item-green-dot.webp` | 見聞・袖口的綠圓點 | 256×256 WebP，透明背景 | 23672 | `a763cc375d8ed1e61ac6f4154eb8c0903ae510307345c339216fec5a6bcdfce0` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，綠圓布縫在麻布袖口，針腳清晰 |
+| `items/item-hoof-buckle.webp` | 見聞・馬蹄銅扣 | 256×256 WebP，透明背景 | 18890 | `360d39c134c4f6a4d08f4cde9974b93c864fec79acffb5d3f47aa5f5f979e3c4` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，舊信袋銅扣，馬蹄浮雕與老皮革 |
+| `items/item-reed-pipe.webp` | 見聞・傑洛的蘆葦笛 | 256×256 WebP，透明背景 | 6904 | `d47401686d91b1e0d7e3b6812a674746f151caa7c005d666a4d8a2b52e7f1cec` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，五孔蘆葦笛，細麻線纏邊 |
+| `items/item-jon-knot.webp` | 見聞・喬恩的繩結 | 256×256 WebP，透明背景 | 11122 | `4266725a5603d8deba42b958fe24612cb2dc6154630d835d0f8ebd03cb7afc0e` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，一段收緊打結的舊麻繩 |
+| `items/item-short-charcoal.webp` | 見聞・短炭筆 | 256×256 WebP，透明背景 | 11444 | `47dfe7f118acf9dbd12aa1bef1c9011b358f112e33bac8e0ea4a202d089ce5ad` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，指節長的炭筆，握處纏布 |
+| `items/item-blue-edge-hanky.webp` | 見聞・藍邊白手帕 | 256×256 WebP，透明背景 | 16916 | `1b81022356fafdf8e0443c6f9084d1786f9cd526a973c63540391de89c8910de` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，白麻手帕，舊藍線鎖邊 |
+| `items/item-true-bean.webp` | 見聞・刻字的乾豆子 | 256×256 WebP，透明背景 | 17262 | `f9a5a00a8265e4924ecb1f954c0b830da0925f47508b0314ffd056e3a778e032` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，紅棕乾豆，見未刻字的一面 |
+| `items/item-a-cup.webp` | 見聞・刻字的小錫杯 | 256×256 WebP，透明背景 | 18688 | `1f0b3cb60eb591d5247c0533df5295a76612f7d873e3a2f98a69bfedb9a94c21` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，旅店用錫杯，杯底朝下 |
+| `items/item-wool-earmuff.webp` | 見聞・白羊毛耳罩 | 256×256 WebP，透明背景 | 22672 | `75223a63e9596060bb0c2796b42a50f66e53ee4cdf0c2111b5eb992f710c7874` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，白羊毛織成厚實一圈 |
+| `items/item-pebble-polish.webp` | 見聞・紅石子鞋油 | 256×256 WebP，透明背景 | 19684 | `b1413d8ab4406059e3c762011c9430f721cb451ca6f576301ba75bfc01f0e935` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，鞋油罐，蓋內的紅石子 |
+| `items/item-half-half-bowl.webp` | 見聞・一半一半的碗 | 256×256 WebP，透明背景 | 23294 | `6718c1c780475a8b32c8ae9ce609b7f3aaf9a07f2e5eabf184ae6657ede4c306` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，一半畫洋蔥，另一半畫豆子 |
+| `items/item-cheese-carving.webp` | 見聞・起司小木雕 | 256×256 WebP，透明背景 | 16664 | `b41e06daee437dee93118744384a8784d134e9164ebbfcacc2293fd1700bde50` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，有三個孔的起司形木雕，木紋清楚 |
+| `items/item-slant-ribbon.webp` | 見聞・菲比的書籤帶 | 256×256 WebP，透明背景 | 13168 | `56b30275d593b11eb4316405658dde92e0d3b6b6de7ac2543ada6bd04a21c663` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，灰藍帶布書籤，排列斜針 |
+| `items/item-two-sided-bookmark.webp` | 見聞・兩面書籤 | 256×256 WebP，透明背景 | 13842 | `b6a59f3947b9c03dcf75dad2e1e4381be986190fb3b720bdfd08ec92b53f2272` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，羊皮紙上的手繪蝸牛 |
+| `items/item-red-yarn-knot.webp` | 見聞・紅毛線結 | 256×256 WebP，透明背景 | 12618 | `97827de444584e58b42cf6a6ed6872c0a63143b1c1dcac84a20bdaffc8446b0c` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，粗羊毛線打結，深紅色 |
