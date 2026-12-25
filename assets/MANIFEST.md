@@ -375,6 +375,37 @@
 | `items/item-yellow-oar-pennant.webp` | 槳上的黃旗 | 256×256 WebP，透明背景 | 8770 | `39ceab3454b48e862c624e28c57ef9b98f714df44ceb423a363bb80ad9da69eb` | ImageGen、ImageMagick，三燈港物品圖示，小木槳綁著有鹽漬的黃旗，花邊與袖套相同 |
 | `items/item-pocket-sheep.webp` | 船上的木羊 | 256×256 WebP，透明背景 | 12124 | `c07374e88a7b83ebc1114bca4379847e91694b2a7b35f92b3a791cc589820893` | ImageGen、ImageMagick，三燈港物品圖示，白木小羊，蹄下沾著炭灰 |
 | `items/item-split-homecoming-shell.webp` | 對半的貝殼 | 256×256 WebP，透明背景 | 12510 | `297bc947c50e0bf54c87de93e8947734a19ec9794bd741ec2c599f751003bba5` | ImageGen、ImageMagick，三燈港物品圖示，兩片碎殼上的淡紅紋路可以合在一起 |
+| `foes/chained-tome-blank.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 112452 | `b67bd4bef60c7d1be9ba8f8fc97f482cee63980ca555317469bbcf87307242e6` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
+| `foes/chained-tome-charge.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 119330 | `7f02ffc2bb9d5dccac5dd8de3e43d5b2804c934353d2277a9c1562801b5461c8` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
+| `foes/chained-tome-restored.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 125914 | `f0aebfe00fe5dddc34e534c0b5af9d988b35851b176dde9ba8e3bc9a674717a3` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
+| `items/item-snow-rim-helm.webp` | 羊皮沿盔 | 256x256 WebP | 11930 | `63694e7926b0ff5e70bf9c59a12c423d32295031b3a59916ffcac1e2e6743f87` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-carter-belt.webp` | 趕車人的腰帶 | 256x256 WebP | 13738 | `e9b5cdc8b4b49da903bd53324a2d98c732c3df458d2032d975f6a2cce0c9a9e6` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-snow-road-bell.webp` | 雪道鈴 | 512x512 WebP | 19624 | `f1ec1f97748463b39db775db9ab23fd9fc5d9e7d75793bf877de403b1641e76b` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-threshing-hat.webp` | 曬麥草帽 | 256x256 WebP | 14364 | `0ca043c3a57c42335f7bf6aa32f738e27474ac71dd01a6cd82ae6992d12d9b43` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-granary-watch-blade.webp` | 穀窖守衛劍 | 512x512 WebP | 18442 | `89cadf739d43a67042ef2eebaa8cb7a7f218ed185e0e7abf53dc4241aab559c9` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-snowpass-mittens.webp` | 雪嶺補皮手套 | 256x256 WebP | 16570 | `ebfdbbe5eee56ebbe5cf47416c24888203b3ac9ec7af26fd4595ee0ec6d604e7` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-granary-wheat-signet.webp` | 穀窖麥穗戒 | 512x512 WebP | 38134 | `37235b4d683999c4a5e122f60c893e15c41aec58686cebf3ebb01cf769991baa` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-debt-sword.webp` | 討債的劍 | 512x512 WebP | 21520 | `70384da86cd5b48eaa0669e6d70003a103e0757a9544d060ea2f93ecc2b6aadb` | ImageGen、ImageMagick，解咒裝備，寫實靜物，透明背景 |
+| `items/item-clinging-ring.webp` | 不肯放手的戒指 | 512x512 WebP | 36346 | `53db91da5ff7f16040628b36c34e4765112602a76efa59b6b225e395c4d4dd8b` | ImageGen、ImageMagick，解咒裝備，寫實靜物，透明背景 |
+| `items/item-watch-straw.webp` | 站崗的稻草 | 256x256 WebP | 16036 | `dc70538de5d3cca0738add253ec48808d99d61e94539e8e6f10e2fe09a604b20` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-bushel-rim.webp` | 量麥斗的石沿 | 256x256 WebP | 14186 | `cfb409d917a7843604d2aab1939fe26b78c66ad4a137b77520356b81dda2cec0` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-gatebook-twine.webp` | 簿子的舊麻繩 | 256x256 WebP | 17790 | `5378daccf57a2441c2ecc8cf365697ec1805ba1144c7fc33f01fbe5ac1f36142` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-carters-onion-cakes.webp` | 車伕的洋蔥餅 | 256x256 WebP | 13994 | `b1f3ebb33edf031ac2410ae62163632b887d95533592c5d4d3df7af14287e7ac` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-bart-barley-broth.webp` | 巴特的麥粒湯 | 256x256 WebP | 15272 | `8650565032fd8b127bc15532a4a091251af8735a5caca5fc23ba9e7c56fd5ec6` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-snowline-apples.webp` | 雪線蜜蘋果 | 256x256 WebP | 13410 | `c6e02c774a9500887f49315841612ca7567426b830e250da5aa5e030fc5f89a2` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-straw-round.webp` | 綠線草墊 | 256x256 WebP | 17260 | `ff784cc34c550a490feb3c60bf983110d315a9767e3a6f992a79c027f46d4dcd` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-hearth-bench.webp` | 爐邊短凳 | 256x256 WebP | 11474 | `a8197f9ade47b5a2eaaedf6f29b6bea492145bb1b9315be6cc637c8c1435c89a` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-snowpost-lamp.webp` | 雪哨小燈 | 256x256 WebP | 11684 | `bb5187e081b3452e91299777bf5b935a9fa36eff6ebbd9859922e213b899de78` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-pierced-ladle.webp` | 穿孔的湯勺 | 256x256 WebP | 6766 | `a28ff79d129e392183eaaaf8e2d7807294ab3d4d8089a5d81c04afa90c5e2bc5` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-one-ear-cup.webp` | 獨耳木碗 | 256x256 WebP | 9564 | `69b332b382e03db629dd02c89b0f3a1da13c57dc06948dc2b655c6c4f6891f70` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-blue-axle-pin.webp` | 藍布車銷 | 256x256 WebP | 9210 | `9b80c1ce192d6bed251a33037cf1d79aa39c7a36ba207fcb7668931e04841534` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-pocket-grain-cart.webp` | 掌心糧車 | 256x256 WebP | 13274 | `015a93408dacf14ae3dc2402db030ddfa1e609abbad45716c06a17bf9de296e6` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-headwater-pebble.webp` | 冰時獸彩石 | 256x256 WebP | 14786 | `75e5c7ccc765733f78d37c341de7f2175d1cd4eabd734e6710613e00971c4391` | ImageGen、ImageMagick，無聲穀窖，冰時獸取材自台灣的山椒魚，見台灣題材查證筆記 A03，寫實靜物，透明背景 |
+| `items/item-upland-trout.webp` | 木刻的鮭 | 256x256 WebP | 7906 | `f38766b3d232f35675985eb0bd7184f9f7e0727dd4615900f67360e5cf471892` | ImageGen、ImageMagick，無聲穀窖，冷溪的鮭取材自櫻花鉤吻鮭，見台灣題材查證筆記 A04，寫實靜物，透明背景 |
+| `items/item-tally-charcoal.webp` | 纏布的木炭 | 256x256 WebP | 9610 | `4758473d907c181fc92f4ce64e87fc59923ce81b495a28789d475fc38a98da5d` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `items/item-worn-thimble.webp` | 穿了洞的頂針 | 256x256 WebP | 15446 | `c0176f8cf1608e9e51ad61737caec1ab1d0c59d3cc50d4a3bb5aa4c5405fcf2c` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `scenes/ch-g3-harbor-bowl--g01.webp` | C8 第五只碗・漢克的燈 | 1080x720 WebP | 213502 | `ecd30841c54f1d01a16561942ee219a02bf4d57aa62e059401ed7642280df148` | ImageGen，手抄本墨線淡彩、羊皮紙暈邊、霧藍與琥珀光，漢克提燈看半白霧鐘，回家掛燈照亮旅店門把 |
+| `scenes/ch-g3-harbor-bowl--x01.webp` | C8 第五只碗・漢克的燈 | 1080x720 WebP | 192770 | `d8f8cc4a141a7ac0f66a49f20031b670954410e4f9a4ef7d39c50b0b582cdf54` | ImageGen，手抄本墨線淡彩、羊皮紙暈邊、霧藍與琥珀光，漢克提燈看半白霧鐘，回家掛燈照亮旅店門把 |
 | `maps/stamps/mountain-1.webp` | C12 大地圖・山脊 | 880x1040 WebP | 81790 | `51a05e4f758b44a227d44b29e7625ce19aaee0755904fa346a44c2570c636506` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
 | `maps/stamps/mountain-2.webp` | C12 大地圖・山脊 | 880x1040 WebP | 85798 | `e0f8bfc6e011ae6c0ed56c136e0c9624be196bb7a690248d1b84065ae2fe1f11` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
 | `maps/stamps/mountain-3.webp` | C12 大地圖・山脊 | 720x832 WebP | 63600 | `aefb9af2601b674d7ad12ee2e9a161112a98e923f7c870ccaf477ec32890a43a` | ImageGen，中古羊皮紙淡彩地圖，高山折稜、背風積雪、雙峰、碎石、腰雲、低峰與山松，深褐疏排線，山腳淡出無底線 |
@@ -444,37 +475,6 @@
 | `map/npc-shipwright.webp` | 三燈港地圖立牌，歐文，正面站姿 | 512x768 WebP | 11444 | `e2d4d73051984d16848e8e4a26623e114a32ea573f81070ca235b599b27be8af` | ImageGen、ImageMagick，依 npc-shipwright 設定稿，中古寫實，禿頂白鬍、帆布工具圍裙，舉起一根鐵釘，正面站姿，墨線輪廓、透明底、無投影 |
 | `map/npc-shipwright-side.webp` | 三燈港地圖立牌，歐文，向右走 | 512x768 WebP | 10956 | `828899a37ee8c0144d474d2b80d5ddb0ada60a7e42298302bc83e3a8eb716ef0` | ImageGen、ImageMagick，依 npc-shipwright 設定稿，中古寫實，禿頂白鬍、帆布工具圍裙，舉起一根鐵釘，向右走，墨線輪廓、透明底、無投影 |
 | `map/npc-shipwright-back.webp` | 三燈港地圖立牌，歐文，背面站姿 | 512x768 WebP | 9768 | `21a5e80310830128328bf727d6de2e2d3624b66ebed5ad7907a491d1e12e7e38` | ImageGen、ImageMagick，依 npc-shipwright 設定稿，中古寫實，禿頂白鬍、帆布工具圍裙，舉起一根鐵釘，背面站姿，墨線輪廓、透明底、無投影 |
-| `foes/chained-tome-blank.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 112452 | `b67bd4bef60c7d1be9ba8f8fc97f482cee63980ca555317469bbcf87307242e6` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
-| `foes/chained-tome-charge.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 119330 | `7f02ffc2bb9d5dccac5dd8de3e43d5b2804c934353d2277a9c1562801b5461c8` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
-| `foes/chained-tome-restored.webp` | C2 封印書庫・鎖鏈書三態 | 1024x1024 WebP | 125914 | `f0aebfe00fe5dddc34e534c0b5af9d988b35851b176dde9ba8e3bc9a674717a3` | ImageGen，西方中古手抄本淡彩、皮革詩冊與蕨葉銅扣，斷鏈露齒、拱脊繃鏈、解鎖攤上木架垂紅書帶，無字透明 |
-| `scenes/ch-g3-harbor-bowl--g01.webp` | C8 第五只碗・漢克的燈 | 1080x720 WebP | 213502 | `ecd30841c54f1d01a16561942ee219a02bf4d57aa62e059401ed7642280df148` | ImageGen，手抄本墨線淡彩、羊皮紙暈邊、霧藍與琥珀光，漢克提燈看半白霧鐘，回家掛燈照亮旅店門把 |
-| `scenes/ch-g3-harbor-bowl--x01.webp` | C8 第五只碗・漢克的燈 | 1080x720 WebP | 192770 | `d8f8cc4a141a7ac0f66a49f20031b670954410e4f9a4ef7d39c50b0b582cdf54` | ImageGen，手抄本墨線淡彩、羊皮紙暈邊、霧藍與琥珀光，漢克提燈看半白霧鐘，回家掛燈照亮旅店門把 |
-| `items/item-snow-rim-helm.webp` | 羊皮沿盔 | 256x256 WebP | 11930 | `63694e7926b0ff5e70bf9c59a12c423d32295031b3a59916ffcac1e2e6743f87` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-carter-belt.webp` | 趕車人的腰帶 | 256x256 WebP | 13738 | `e9b5cdc8b4b49da903bd53324a2d98c732c3df458d2032d975f6a2cce0c9a9e6` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-snow-road-bell.webp` | 雪道鈴 | 512x512 WebP | 19624 | `f1ec1f97748463b39db775db9ab23fd9fc5d9e7d75793bf877de403b1641e76b` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-threshing-hat.webp` | 曬麥草帽 | 256x256 WebP | 14364 | `0ca043c3a57c42335f7bf6aa32f738e27474ac71dd01a6cd82ae6992d12d9b43` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-granary-watch-blade.webp` | 穀窖守衛劍 | 512x512 WebP | 18442 | `89cadf739d43a67042ef2eebaa8cb7a7f218ed185e0e7abf53dc4241aab559c9` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-snowpass-mittens.webp` | 雪嶺補皮手套 | 256x256 WebP | 16570 | `ebfdbbe5eee56ebbe5cf47416c24888203b3ac9ec7af26fd4595ee0ec6d604e7` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-granary-wheat-signet.webp` | 穀窖麥穗戒 | 512x512 WebP | 38134 | `37235b4d683999c4a5e122f60c893e15c41aec58686cebf3ebb01cf769991baa` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-debt-sword.webp` | 討債的劍 | 512x512 WebP | 21520 | `70384da86cd5b48eaa0669e6d70003a103e0757a9544d060ea2f93ecc2b6aadb` | ImageGen、ImageMagick，解咒裝備，寫實靜物，透明背景 |
-| `items/item-clinging-ring.webp` | 不肯放手的戒指 | 512x512 WebP | 36346 | `53db91da5ff7f16040628b36c34e4765112602a76efa59b6b225e395c4d4dd8b` | ImageGen、ImageMagick，解咒裝備，寫實靜物，透明背景 |
-| `items/item-watch-straw.webp` | 站崗的稻草 | 256x256 WebP | 16036 | `dc70538de5d3cca0738add253ec48808d99d61e94539e8e6f10e2fe09a604b20` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-bushel-rim.webp` | 量麥斗的石沿 | 256x256 WebP | 14186 | `cfb409d917a7843604d2aab1939fe26b78c66ad4a137b77520356b81dda2cec0` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-gatebook-twine.webp` | 簿子的舊麻繩 | 256x256 WebP | 17790 | `5378daccf57a2441c2ecc8cf365697ec1805ba1144c7fc33f01fbe5ac1f36142` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-carters-onion-cakes.webp` | 車伕的洋蔥餅 | 256x256 WebP | 13994 | `b1f3ebb33edf031ac2410ae62163632b887d95533592c5d4d3df7af14287e7ac` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-bart-barley-broth.webp` | 巴特的麥粒湯 | 256x256 WebP | 15272 | `8650565032fd8b127bc15532a4a091251af8735a5caca5fc23ba9e7c56fd5ec6` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-snowline-apples.webp` | 雪線蜜蘋果 | 256x256 WebP | 13410 | `c6e02c774a9500887f49315841612ca7567426b830e250da5aa5e030fc5f89a2` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-straw-round.webp` | 綠線草墊 | 256x256 WebP | 17260 | `ff784cc34c550a490feb3c60bf983110d315a9767e3a6f992a79c027f46d4dcd` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-hearth-bench.webp` | 爐邊短凳 | 256x256 WebP | 11474 | `a8197f9ade47b5a2eaaedf6f29b6bea492145bb1b9315be6cc637c8c1435c89a` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-snowpost-lamp.webp` | 雪哨小燈 | 256x256 WebP | 11684 | `bb5187e081b3452e91299777bf5b935a9fa36eff6ebbd9859922e213b899de78` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-pierced-ladle.webp` | 穿孔的湯勺 | 256x256 WebP | 6766 | `a28ff79d129e392183eaaaf8e2d7807294ab3d4d8089a5d81c04afa90c5e2bc5` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-one-ear-cup.webp` | 獨耳木碗 | 256x256 WebP | 9564 | `69b332b382e03db629dd02c89b0f3a1da13c57dc06948dc2b655c6c4f6891f70` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-blue-axle-pin.webp` | 藍布車銷 | 256x256 WebP | 9210 | `9b80c1ce192d6bed251a33037cf1d79aa39c7a36ba207fcb7668931e04841534` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-pocket-grain-cart.webp` | 掌心糧車 | 256x256 WebP | 13274 | `015a93408dacf14ae3dc2402db030ddfa1e609abbad45716c06a17bf9de296e6` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-headwater-pebble.webp` | 冰時獸彩石 | 256x256 WebP | 14786 | `75e5c7ccc765733f78d37c341de7f2175d1cd4eabd734e6710613e00971c4391` | ImageGen、ImageMagick，無聲穀窖，冰時獸取材自台灣的山椒魚，見台灣題材查證筆記 A03，寫實靜物，透明背景 |
-| `items/item-upland-trout.webp` | 木刻的鮭 | 256x256 WebP | 7906 | `f38766b3d232f35675985eb0bd7184f9f7e0727dd4615900f67360e5cf471892` | ImageGen、ImageMagick，無聲穀窖，冷溪的鮭取材自櫻花鉤吻鮭，見台灣題材查證筆記 A04，寫實靜物，透明背景 |
-| `items/item-tally-charcoal.webp` | 纏布的木炭 | 256x256 WebP | 9610 | `4758473d907c181fc92f4ce64e87fc59923ce81b495a28789d475fc38a98da5d` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
-| `items/item-worn-thimble.webp` | 穿了洞的頂針 | 256x256 WebP | 15446 | `c0176f8cf1608e9e51ad61737caec1ab1d0c59d3cc50d4a3bb5aa4c5405fcf2c` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
 | `dragon/forms/aurora.webp` | 進化圖鑑小卡 | 240×240 WebP | 14906 | `f6a6a24a5e110261817e267e860790f8305463165292b82261c6b8be09544596` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
 | `dragon/forms/banyan.webp` | 進化圖鑑小卡 | 240×240 WebP | 12936 | `1a9f4a10bc8e04568d5b8b600f580779f09be5d0e156b27ddefb8ccc2b1fd136` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
 | `dragon/forms/blizzard.webp` | 進化圖鑑小卡 | 240×240 WebP | 11952 | `fdc66729e58959cc44a27cff79d5e6ba3abf87190dafc603f10518aa25bca12b` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
@@ -499,3 +499,29 @@
 | `dragon/forms/stage-young.webp` | 進化圖鑑小卡 | 240×240 WebP | 6496 | `7d1a986f3a5c3e73022547d85ca4b1a62f8563b0ff36341739a86f57137eb2c0` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
 | `dragon/forms/starry.webp` | 進化圖鑑小卡 | 240×240 WebP | 15018 | `c26bfc6e69cdbb0165493fe064d3c587c44d6db15d7ccd03cf5938ce6685e457` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
 | `dragon/forms/thunder.webp` | 進化圖鑑小卡 | 240×240 WebP | 12084 | `585444033567f43bd18a72c2f37763ccdd6dd478074763d9ac046390f4f63e0d` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `maps/stamps/scale-tower.webp` | 衡塔圖章 | 448×672 WebP，透明背景 | 59574 | `1665675920d15c16cd039db3577451da8b499b2003f64f82fc47e871f56500ef` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，城垛上方立著金色大天平 |
+| `maps/stamps/book-tower.webp` | 書塔圖章 | 448×672 WebP，透明背景 | 37042 | `9388ad577d469b125cc9d113553ce379a33a312084d48a6e50d752a9d7d4ed9f` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，狹長紅頂塔，拱窗內滿是藏書 |
+| `maps/stamps/star-tower.webp` | 星塔圖章 | 448×672 WebP，透明背景 | 68244 | `b83eac0dbb3fdf4e64514a5c44eb9532407d86f32d16514cec847b0d06b09727` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，觀星臺上的銅星盤，中央一顆金星 |
+| `maps/stamps/road-tower.webp` | 路塔圖章 | 448×672 WebP，透明背景 | 53512 | `5dbbddc3c853b6b7a5fc04116152be8ba031ed3c82c2c45ae28dced38fd6af83` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，各地不同顏色的里程石嵌在塔身上 |
+| `maps/stamps/tide-tower.webp` | 潮塔圖章 | 448×672 WebP，透明背景 | 44972 | `1132a16d86f7ea183460eafe28ac1910fc88738d012a9f345168d217395f6741` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，燈塔立在海蝕岩上，塔腳有兩道潮線 |
+| `maps/stamps/hill-1.webp` | 草丘圖章 | 448×240 WebP，透明背景 | 18990 | `aac07a547b77ecf96568fed39ee68663324c686c09934bbdab675d902161bac9` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，緩坡上兩撮短草，山腳淡出 |
+| `maps/stamps/hill-2.webp` | 山徑圖章 | 448×240 WebP，透明背景 | 19140 | `ead397031f11f95efb1f6ec9d7456e5714e71425266fe4afe40e42b373374a78` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，一條小徑蜿蜒翻過丘頂，山腳淡出 |
+| `maps/stamps/hill-3.webp` | 石堆丘圖章 | 448×240 WebP，透明背景 | 23474 | `f0858ebd61374831b14618f209a359400e0fe747e9667f911130d659358208c5` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，緩丘上疊著四塊圓石，山腳淡出 |
+| `maps/stamps/oak-2.webp` | 老橡圖章 | 240×272 WebP，透明背景 | 12284 | `5ddb7bfdaaedabcd563cc22e7e31fcfdf446b49b8d6a10c3ad2d94321162227b` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，老橡樹幹扭轉向東，樹冠向東傾 |
+| `maps/stamps/oak-3.webp` | 雙橡圖章 | 240×272 WebP，透明背景 | 13554 | `21fe02249724b2130836b18569e0b03dc484367dcf38fcaa515fcf2c0fe9d30f` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，兩棵高低相靠的闊葉樹 |
+| `maps/stamps/pine-1.webp` | 高松圖章 | 192×288 WebP，透明背景 | 8134 | `557523b1839f128ab94fc4123a6740bb58beb26eeb68e7f0c9cf9406657519ee` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，深綠樹冠分三層的高松 |
+| `maps/stamps/pine-2.webp` | 雙松圖章 | 192×288 WebP，透明背景 | 10054 | `9f7206cb9c53e1551040c559f2770b5ca1faa8c8e01c2db7e3513336771e47aa` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，一高一矮兩棵相依的松樹 |
+| `maps/stamps/ruin-1.webp` | 斷柱圖章 | 320×288 WebP，透明背景 | 22342 | `d4228b9f65d90a4b15191c544df938d188a28b022b2a06daec668342b7ad44bc` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，石柱僅餘半截門楣 |
+| `maps/stamps/ruin-2.webp` | 屋基圖章 | 320×288 WebP，透明背景 | 16816 | `f203512425c72b1a36c8ce6f8ba70197307ead168bb735a48edc456cdafdb577` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，舊屋牆角的石縫長出枯草 |
+| `maps/stamps/grass-1.webp` | 枯草圖章 | 256×160 WebP，透明背景 | 11448 | `c53381b2bcf8e4dbc95149d6b338a3d91af297c5ed1a55727f2e3aca7b1159da` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，三叢枯黃野草 |
+| `maps/stamps/grass-2.webp` | 里程石圖章 | 256×160 WebP，透明背景 | 11002 | `6f561839c0bb35e5af1f6528efd18e2446d332a80ae9097c5c6a1b02d8c50077` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，枯草間一塊風化的里程石 |
+| `maps/stamps/ship-1.webp` | 雙桅商船圖章 | 672×704 WebP，透明背景 | 96072 | `36e1f21093fccca6509d2742c1286de8a3b10f5fb6e1c9104991906544422faa` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，紅旗向西飄，商船滿帆東行 |
+| `maps/stamps/ship-2.webp` | 西行漁船圖章 | 672×704 WebP，透明背景 | 70090 | `a9196d1cd603a7d01e558da48e1fd6714b43cafbb73175dac53fc9594be58f12` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，單桅三角帆，船尾拖網 |
+| `maps/stamps/serpent.webp` | 瞌睡海蛇圖章 | 1520×592 WebP，透明背景 | 118266 | `7ce693fdb6754c007533643e6914e3c3f5a869766198274b90d9d981e2312f5c` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，長角海蛇閉目打盹，三處拱背露出水面 |
+| `maps/stamps/cloud-1.webp` | 吹風雲圖章 | 1040×448 WebP，透明背景 | 82348 | `8b5f48f1c4f5ce0952b8a44cd5835ea221c976a93c33886200c723c0427d108d` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，鼓起腮幫的雲朝右吹出三道風 |
+| `maps/stamps/compass.webp` | 羅盤花圖章 | 1520×1520 WebP，透明背景 | 99120 | `25cae721dea45bbe026ddb37107ad3b2e4e6aa876e7f071514329f909d6ec7a2` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，舊金中心的十六方位羅盤，北向上方留字距 |
+| `maps/stamps/title.webp` | 標題捲軸圖章 | 4480×960 WebP，透明背景 | 97396 | `2316af0c8ae0c7b96df7331c0aa2a6a7a6afa8ec2125ae9e2a8a260ff545b751` | ImageGen、ImageMagick，中古手繪地圖，褐墨淡彩，兩端向內捲起，中央留白給王國名稱與年代 |
+| `scenes/ch-g3-harbor-bowl--t02.webp` | 第五只碗・鐘聲穿霧 | 1080x720 WebP | 211164 | `b0e3fc19f38d1f03942cbe33add5b6b9a1026753bb8935894bbf57ac5c9ca0c7` | ImageGen、ImageMagick，依三燈港章回與人物設定稿，三盞燈亮起，漢克靠著鐘架，歐文披毯拈釘傾聽，山海間星空倒映，墨線水彩淡入羊皮紙 |
+| `scenes/ch-g3-harbor-bowl--y01.webp` | 第五只碗・棧橋的熱湯 | 1080x720 WebP | 219100 | `dfb5d9c93af89c6b717fd3bb041ae29ab0227ae7c6904b5ec91308cba7372327` | ImageGen、ImageMagick，依三燈港章回與人物設定稿，希爾薇與安諾抬湯鍋，蒂莉捧五碗隨漢克和瑪莎走向木箱，海上一點船燈，墨線水彩淡入羊皮紙 |
+| `scenes/ch-g3-harbor-bowl--n05.webp` | 第五只碗・靠門的空凳 | 1080x720 WebP | 196956 | `c535a896711518ade7bdc9c800c642fd2d4aaed485bbcf1b6e13225ed8c1750f` | ImageGen、ImageMagick，依三燈港章回與人物設定稿，瑪莎、蒂莉、漢克和安諾各吃一碗湯，靠門空凳前的第五只碗還冒熱氣，墨線水彩淡入羊皮紙 |
+| `scenes/ch-g3-harbor-bowl--t03.webp` | 第五只碗・遲來的帆布信 | 1080x720 WebP | 199464 | `c0eddc91ae147cb86cd56be9c1dbf53024bb650bc499729c7c56b2e88c96f508` | ImageGen、ImageMagick，依三燈港章回與人物設定稿，瑪莎指尖觸到帆布的鹽漬，芬恩低頭站在門口，蒂莉比著辮子，安諾扶椅，墨線水彩淡入羊皮紙 |

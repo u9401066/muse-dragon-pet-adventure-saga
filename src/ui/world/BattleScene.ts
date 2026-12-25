@@ -318,7 +318,7 @@ export class BattleScene extends Phaser.Scene {
     this.ward = g;
     if (!this.d.still) this.tweens.add({ targets: g, scale: { from: 0.5, to: 1 }, alpha: { from: 0, to: 1 }, duration: 260, ease: 'Back.out' });
   }
-  /** 三燈港與雷痕崖。大招和原本的 140ms 命中點同步，擋下時停在護盾上。 */
+  /** 大招和原本的 140ms 命中點同步，擋下時停在護盾上。 */
   private heavyEffect(blocked: boolean): void {
     if (this.d.still) return;
     const id = this.d.foe.id, x = this.w * (blocked ? .42 : .255), y = this.mid(this.sylvie);
@@ -363,6 +363,56 @@ export class BattleScene extends Phaser.Scene {
             y + m * (fall * fall * .9 - Math.sin(Math.min(1, t) * Math.PI) * (.25 + i * .065) + (i - 3) * .09));
           stone.setRotation(i + t * 3).setAlpha(1 - fall);
         }, onComplete: () => stone.destroy() });
+      }
+    } else if (id === 'chained-tome') {
+      // 兩片燙金書角沿同一條書脊闔起，鎖鏈停在護盾外側。
+      for (const side of [-1, 1]) {
+        const jaw = this.add.graphics({ x: start, y: this.mid(this.foe) }).setDepth(6);
+        const reach = m * .69;
+        jaw.lineStyle(7, 0x562718).lineBetween(0, 0, -reach, 0);
+        jaw.lineStyle(2, 0xffcb68).lineBetween(0, 0, -reach, 0);
+        for (let j = 0; j < 3; j++) {
+          const dx = -reach + m * (.04 + .15 * j);
+          jaw.fillStyle(0xfce0a1).fillTriangle(dx, 0, dx + .1 * m, 0, dx + .04 * m, -side * .11 * m);
+        }
+        jaw.lineStyle(2, 0xe3c291);
+        for (let j = 0; j < 5; j++) jaw.strokeEllipse(.13 * m * j, 0, .17 * m, .08 * m);
+        jaw.angle = -side * 48;
+        this.tweens.add({ targets: jaw, x: x + reach + 4, y: y + side * m * .07, angle: 0,
+          duration: 140, ease: 'Quad.in', yoyo: true, hold: 42, onComplete: () => jaw.destroy() });
+      }
+    } else if (id === 'lost-courier-horse') {
+      // 三道旋牌的飄帶，前端跟著衝撞，依序收短。
+      for (let i = -1; i <= 1; i++) {
+        const ribbon = this.add.graphics({ x: start, y: this.mid(this.foe) }).setDepth(6);
+        const len = m * (i ? .62 : .86);
+        ribbon.fillStyle(i ? 0xffd684 : 0xa13321, .95).fillTriangle(0, 0, len, -m * .08, len * .8, m * .06);
+        ribbon.lineStyle(1.5, 0xfce8b5).lineBetween(0, 0, len, -m * .08);
+        this.tweens.add({ targets: ribbon, x: x + Math.abs(i) * .18 * m, y: y + i * m * .18, duration: 140 });
+        this.tweens.add({ targets: ribbon, scaleX: 0, alpha: 0, delay: 140, duration: 128, onComplete: () => ribbon.destroy() });
+      }
+    } else if (id === 'bookworm' || id === 'tankard-imp') {
+      const rain = id === 'bookworm';
+      // 書蠹吐出發光的筆畫，錫杯則潑出三道蘋果汁。命中後碎片向外散落。
+      for (let i = 0; i < 12; i++) {
+        const lane = i % 3 - 1;
+        const mote = this.add.graphics({ x: start, y: this.mid(this.foe) }).setDepth(6);
+        const r = m * (rain ? .067 : .04);
+        if (rain) {
+          mote.lineStyle(4, 0x79431c).lineBetween(-r, r, 0, -r).lineBetween(0, -r, r, 0);
+          mote.lineStyle(2, 0xffed9d).lineBetween(-r, r, 0, -r).lineBetween(0, -r, r, 0);
+        } else {
+          mote.fillStyle(0xcd6720).fillEllipse(0, 0, r * 3, r * 2);
+          mote.fillStyle(0xffdd89).fillCircle(-r * .4, -r * .25, r * .68);
+        }
+        const flight = { t: 0 }, end = x + m * (blocked ? .09 : (i % 4 - 1.5) * .12);
+        const height = m * (rain ? .65 + .12 * lane : .35 + .19 * lane);
+        this.tweens.add({ targets: flight, t: 2, duration: 280, delay: i * 4, onUpdate: () => {
+          const t = Math.min(flight.t, 1), fall = flight.t - t;
+          mote.setPosition(start + (end - start) * t + m * fall * (blocked ? .36 : .23 * lane),
+            y + (this.mid(this.foe) - y) * (1 - t) - height * 4 * t * (1 - t) + m * (.5 * fall * fall + lane * .15 * t));
+          mote.setRotation((rain ? i : -.6) + flight.t * (rain ? 3 : 1)).setAlpha(1 - fall);
+        }, onComplete: () => mote.destroy() });
       }
     }
   }
