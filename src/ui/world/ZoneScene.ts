@@ -11,7 +11,8 @@ import { drawGround, drawRoom } from './ground.ts';
 import { INK } from './ink.ts';
 import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
 import { bodyOf, Props, spriteOf } from './props.ts';
-import { Blank, face, Party, stature } from './walker.ts';
+import { frameAt } from './gait.ts';
+import { Blank, CYCLE, face, Pace, Party, stature } from './walker.ts';
 
 export interface ZoneInit {
   zone: Zone; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; /** 還沒有幼龍 */ alone: boolean; at: [number, number] | null; big: number; dpr: number; still: boolean;
@@ -27,7 +28,7 @@ export interface Pin { id: string; kind: 'main' | 'taken' | 'open'; /** 要自�
 /** 主線是火漆印，支線是藍灰信紙；還沒接下的支線多一個問號 */
 const PIN = { main: ['！', '#8f2d1b', 'icon-pin-main'], taken: ['！', '#2f5d7c', 'icon-pin-quest'], open: ['？', '#2f5d7c', 'icon-pin-quest'] } as const;
 /** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
-interface Actor { o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
+interface Actor { o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; /** 走過的距離，用來推進步伐 */ went?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
 /** 人走到後面會變半透明的立牌 */
 interface Cover { img: Phaser.GameObjects.Image; l: number; r: number; t: number; b: number; hide: boolean }
 
@@ -68,6 +69,7 @@ export class ZoneScene extends Phaser.Scene {
   private tick = 0;
   /** 走了多遠，夠一步就出聲 */
   private stride = 0;
+  private pace = new Pace();
   /** 開門的暗場進行中 */
   private busy = false;
   private passing = false;
@@ -333,8 +335,10 @@ export class ZoneScene extends Phaser.Scene {
     if (d < 3) { a.leg = (a.leg + 1) % a.stops.length; a.rest = 1800 + ((a.leg * 977 + time) % 2600); img.setRotation(0); face(img, bodyOf(a.o), 0, 1); return; }
     const v = Math.min(d, dt * 0.036), q = step(this.map, cx, cy, (ex / d) * v, (ey / d) * v);
     if (Math.hypot(q.x - cx, q.y - cy) < v * 0.2) { a.leg = (a.leg + 1) % a.stops.length; return; }
-    face(img, bodyOf(a.o), ex, ey);
-    img.setPosition(q.x, q.y + 20).setDepth(q.y + 20).setRotation(this.d.still ? 0 : Math.sin(time / 130) * 0.04);
+    a.went = (a.went ?? 0) + Math.hypot(q.x - cx, q.y - cy);
+    face(img, bodyOf(a.o), ex, ey, this.d.still ? undefined : frameAt(a.went, CYCLE.folk));
+    // 還沒有步伐的人，照舊輕輕左右晃
+    img.setPosition(q.x, q.y + 20).setDepth(q.y + 20).setRotation(this.d.still || img.texture.key.endsWith('~walk') ? 0 : Math.sin(time / 130) * 0.04);
   }
   /** 失名者：在原地附近徘徊 */
   private roam(a: Actor, dt: number): void {
@@ -377,9 +381,10 @@ export class ZoneScene extends Phaser.Scene {
     emit('guiding', true);
   }
 
-  private movement(distance: number, held: boolean): [number, number] {
+  private movement(distance: number, held: boolean, dt: number): [number, number] {
     if (held || stick.x || stick.y) this.stopWalk();
-    if (!this.walk) return [stick.x * distance, stick.y * distance];
+    if (held) this.pace.stop();
+    if (!this.walk) { const { x, y } = this.d.still ? stick : this.pace.toward(stick.x, stick.y, dt); return [x * distance, y * distance]; }
     const { steps } = this.walk;
     while (steps.length) {
       const [x, y] = steps[0]!, dx = x - this.party.x, dy = y - this.party.y;
@@ -409,7 +414,7 @@ export class ZoneScene extends Phaser.Scene {
 
   override update(time: number, delta: number): void {
     const dt = Math.min(delta, 50), { map, party } = this, held = hold.on || this.busy, v = held ? 0 : (136 * (1 + boots.pace) * dt) / 1000;
-    const [dx, dy] = this.movement(v, held);
+    const [dx, dy] = this.movement(v, held, dt);
     const p = step(map, party.x, party.y, dx, dy);
     // 鎮民見人就停下來，剛好站在窄路上會永遠擋著：先試著貼身繞過，推半秒就讓路
     if ((dx || dy) && this.crowded(p.x, p.y)) {
@@ -421,7 +426,7 @@ export class ZoneScene extends Phaser.Scene {
       }
     } else if (this.nudge && !this.crowded(p.x, p.y)) this.nudge = 0;
     this.stride += Math.hypot(p.x - party.x, p.y - party.y);
-    if (this.stride > 44) { this.stride = 0; emit('step', this.sole(p.x, p.y)); }
+    if (this.stride > CYCLE.hero / 2) { this.stride = 0; emit('step', this.sole(p.x, p.y)); }
     party.moveTo(p.x, p.y, dt);
     this.torch?.setPosition(p.x, p.y - 26);
     if (this.blank?.image.alpha) this.blank.wipe(p.x, p.y, 230 * (1 + boots.sight));

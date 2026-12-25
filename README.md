@@ -84,6 +84,7 @@
 - [ARCHITECTURE.md](ARCHITECTURE.md) — TS 全棧架構、遊戲 DB schema、內容管線、備份與 dev 存檔
 - [ROADMAP.md](ROADMAP.md) — 里程碑 M1–M11 佈局與實作順序
 - [AGENTS.md](AGENTS.md) — 多 agent 協作規範與 Muse 執行環境限制（**coding agent 必讀**）
+- [CREDITS.md](CREDITS.md) — 配音、字型、音樂、美術與題庫的來源
 - [REFERENCES.md](REFERENCES.md) / [data/SOURCES.md](data/SOURCES.md) — 教材與資料集來源（授權標記）
 - [data/curriculum.json](data/curriculum.json) / [data/question-schema.json](data/question-schema.json) — 課綱學科資料庫骨架與題庫 schema；`data/questions/` 為 3/5 年級數學/國語/英文題庫（共 1631 題：自編 90、匯入 1541，涵蓋 3 年級到國一的國英數社自；授權見 [data/licenses](data/licenses)）、`data/examples/` 範例題
 - `assets/ref/` — 美術參考圖（王國地圖樣板、希爾薇、幼龍龍巢、騎士團出征，見上）

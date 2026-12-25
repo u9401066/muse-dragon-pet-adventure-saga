@@ -2,6 +2,7 @@
 import { expect, test } from 'bun:test';
 import { clips } from '../assets/voice/clips.ts';
 import { heardIn, scriptOf } from '../src/ui/content.ts';
+import '../src/ui/packs-all.ts';
 
 test('石磨鎮每句英文都能找到原聲，聽寫只選已配音台詞', () => {
   const script = scriptOf('ch-g3-millstone-wall');

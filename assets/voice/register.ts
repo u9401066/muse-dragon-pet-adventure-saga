@@ -21,7 +21,7 @@ for (const [i, row] of recorded.entries()) {
   const audio = streams[0];
   if (streams.length !== 1 || audio.codec_name !== 'mp3' || audio.channels !== 1 || !(+audio.bit_rate <= 48000)
     || !(+format.duration > 0) || !(+format.size <= 80000)) throw Error('格式或大小超出規格：' + file);
-  imports.push(`import clip${i} from './${file}' with { type: 'dataurl' };`);
+  imports.push(`import clip${i} from './${file}';`);
   entries.push(`  '${file.slice(0,-4)}': { src: clip${i}, speaker: ${JSON.stringify(speaker)}, en: ${JSON.stringify(en)} },`);
 }
 if (files.size) throw Error('尚未登記：' + [...files].join('、'));
