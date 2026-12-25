@@ -6,15 +6,17 @@ import { beatOf, evidenceOf, stateOf } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
 import { chapterTitle, heardIn, journey, lookup, quests, readings, scriptOf, scripts, zoneById } from './content.ts';
 import { Companions, Guide } from './Guide.tsx';
+import { type Keeping, Record } from './Record.tsx';
 import { Page, Reading } from './StoryPanel.tsx';
 import { voice } from './voice.ts';
 
 const GENRE: Record<Text['genre'], string> = { tale: '傳說', letter: '書信', record: '紀錄', guide: '須知', notice: '告示', ballad: '歌謠', bestiary: '生靈志', debate: '爭論' };
 
-const TABS = [['road', '旅途'], ['found', '拾來的文字'], ['proof', '證物'], ['missed', '寫錯的題'], ['party', '旅伴'], ['help', '怎麼玩']] as const;
+const TABS = [['road', '旅途'], ['found', '拾來的文字'], ['proof', '證物'], ['missed', '寫錯的題'], ['party', '旅伴'], ['record', '存檔'], ['help', '怎麼玩']] as const;
 
-export function Journal({ save, onAnswer, onDictate, onClose }: { save: SaveData; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onClose: () => void }) {
-  const [tab, setTab] = useState<(typeof TABS)[number][0]>('road');
+export type JournalTab = (typeof TABS)[number][0];
+export function Journal({ save, first = 'road', keep, onAnswer, onDictate, onClose }: { save: SaveData; first?: JournalTab | undefined; keep: Keeping; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onClose: () => void }) {
+  const [tab, setTab] = useState<JournalTab>(first);
   const [proof, setProof] = useState<ReturnType<typeof evidenceOf>[number] | null>(null);
   const [open, setOpen] = useState<Text | null>(null);
   const { progress } = save;
@@ -61,7 +63,7 @@ export function Journal({ save, onAnswer, onDictate, onClose }: { save: SaveData
           <p className="soft">{fresh.length > 0 ? '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
           {fresh.map(row)}
           {read.length > 0 && <><h3>讀過的</h3>{read.map(row)}</>}
-        </> : tab === 'party' ? <Companions save={save} /> : tab === 'help' ? <Guide /> : missed.length === 0 ? <p>第一頁寫著：「錯了，就寫下來。」後面的羊皮紙還是空白的。</p> : <>
+        </> : tab === 'party' ? <Companions save={save} /> : tab === 'record' ? <Record save={save} keep={keep} /> : tab === 'help' ? <Guide /> : missed.length === 0 ? <p>第一頁寫著：「錯了，就寫下來。」後面的羊皮紙還是空白的。</p> : <>
           <p className="soft">再遇到同一題並答對，這一條就會劃掉。</p>
           {missed.map((q) => <article key={q.id}><p>{q.prompt}</p><p><b>{q.right}</b></p><p className="soft">{q.explanation}</p></article>)}</>}
       </div>

@@ -37,3 +37,5 @@
 .battle .warn.hot small { color: #fff1b4; }
 /* 剛進城就找夥伴練習，也不要讓地名蓋住戰鬥角色。 */
 .phone:has(.battle) .arrive { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .bar > i b { transition: none; } }
