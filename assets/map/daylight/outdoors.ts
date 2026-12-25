@@ -9,7 +9,7 @@ type Position = { x: number; y: number };
 const relief: Record<string, readonly [number, number][]> = {
   // 以立牌中心為橫軸原點，屋腳往上為正，單位是圖幅的比例。
   'relief-lantern': [[.14,.44]],
-  'relief-castle': [[0,.83]],
+  'relief-castle': [[0,.91],[-.074,.195],[.074,.195]],
   'relief-millstone': [[-.1,.57]],
   'relief-crossroads-inn': [[-.1,.29],[.27,.29],[.26,.61]],
 };
@@ -85,7 +85,7 @@ export class Outdoors {
     // 讓隊伍周圍保有原圖對比。鏡頭跟上後，走路也不重畫這張小圖。
     const w = cam.width / cam.zoom, h = cam.height / cam.zoom, view = cam.worldView;
     const x = party.x - view.x, y = party.y - view.y - 19;
-    if (fresh || (night > 0 && (w !== this.last.w || h !== this.last.h ||
+    if (fresh || (night > 0 && (this.stations?.moved(view.x, view.y) || w !== this.last.w || h !== this.last.h ||
         Math.abs(x - this.last.x) > 8 || Math.abs(y - this.last.y) > 8))) {
       this.last = { x, y, w, h };
       const g = this.frame.getContext('2d')!, size = this.frame.width;
@@ -96,7 +96,9 @@ export class Outdoors {
         const glow = g.createRadialGradient(x,y,16,x,y,149);
         glow.addColorStop(0, '#000c'); glow.addColorStop(.53, '#0006'); glow.addColorStop(1, '#0000');
         g.globalCompositeOperation = 'destination-out'; g.fillStyle = glow;
-        g.fillRect(0,0,w,h); g.restore();
+        g.fillRect(0,0,w,h);
+        this.stations?.pools(g, view.x, view.y);
+        g.restore();
       }
       this.texture.refresh();
     }

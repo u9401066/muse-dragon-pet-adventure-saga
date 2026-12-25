@@ -17,6 +17,17 @@ export class StationLayer {
   private readonly nearby = new Map<Image, Sheet | null>();
   private readonly life = new StationLife();
   private elapsed = 0;
+  private lastX = Infinity;
+  private lastY = Infinity;
+  private lit = 0;
+  /** 鏡頭跟著走時隊伍相對位置不變，窗光仍須跟著屋子走。 */
+  moved(x: number, y: number) {
+    let count = 0;
+    for (const sheet of this.nearby.values()) if (sheet?.img.visible && locations[sheet.id]!.lights.length) count++;
+    if (this.lit === count && (!count || Math.hypot(x - this.lastX, y - this.lastY) < 3)) return false;
+    this.lastX = x; this.lastY = y; this.lit = count;
+    return true;
+  }
 
   constructor(private scene: Phaser.Scene, private still: boolean) {
     const added = (owner: Image) => {
@@ -49,6 +60,23 @@ export class StationLayer {
     const sheet = { id, texture, img, pad, painted: false, hour: -1 };
     this.nearby.set(owner, sheet);
     return sheet;
+  }
+
+  /** 夜幕在窗格與提燈附近變薄，保留主景筆觸。和隊伍的火光合繪在同一張低解析色層。 */
+  pools(g: CanvasRenderingContext2D, left: number, top: number) {
+    for (const [owner, sheet] of this.nearby) {
+      if (!sheet?.img.visible || !owner.visible || !owner.alpha) continue;
+      for (const [, u, v, extent] of locations[sheet.id]!.lights) {
+        const x = owner.x + (u / 100 - owner.originX) * owner.displayWidth - left;
+        const y = owner.y + (v / 100 - owner.originY) * owner.displayHeight - top;
+        const radius = Math.max(18, Math.min(64, extent * owner.displayWidth / 82));
+        const pool = g.createRadialGradient(x, y, 0, x, y, radius);
+        pool.addColorStop(0, '#000e'); pool.addColorStop(.35, '#0008'); pool.addColorStop(1, '#0000');
+        g.globalAlpha = owner.alpha;
+        g.fillStyle = pool;
+        g.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
+      }
+    }
   }
 
   update(hour: number, ms: number, paused: boolean) {
