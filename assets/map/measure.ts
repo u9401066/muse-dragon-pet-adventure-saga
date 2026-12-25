@@ -12,6 +12,7 @@ for (const [, id, height] of list.matchAll(/^### .+? `([a-z-]+)`\r?\n\r?\n[^\n]*
 heights['npc-cobbler'] = 1.20;
 // 露薏奶奶在蘿絲家坐矮凳，依坐姿實高核對。
 heights['npc-luyi'] = 1.12;
+heights['npc-ida'] = 1.12;
 heights['npc-goose'] = 0.85;
 const files = readdirSync('assets/map').filter(name => /^(?:npc-.+|(?:player|sylvie|dragon|juvenile)(?:-back|-side)?)\.webp$/.test(name));
 const result = Bun.spawnSync(['magick', ...files.map(f => 'assets/map/' + f), '-alpha', 'extract', '-threshold', '12%', '-format', '%f %w %h %@\n', 'info:']);
