@@ -4005,3 +4005,38 @@
 - 關係：媽媽是大船的船長，爸爸是廚子；溫蒂的老朋友
 - 地圖：不出現（只在劇情裡）
 - 外觀：`a cheerful tall sea-folk sailor of twenty-six, man, long round face, dark skin, eyes that crinkle shut when he laughs, short black curly hair bleached light brown at the sides, tight dark blue wool jumper, off-white canvas trousers, barefoot, a cloth sack over one shoulder, a worn folded letter in his hand, storybook style`
+## 五年級原創支線的新人物（4 人）
+### 敏蒂 `mindy`
+〈一包也沒少〉。藥草師傅的學徒，第一次自己出來巡藥包。十四歲，女，1.56 公尺。
+- 臉與髮：長臉，雀斑，兩道會跳的眉毛，淺棕色頭髮剪到耳下，後面翹起一撮
+- 衣著：芥末黃的短斗篷，深綠裙子，軟布帽，靴子上都是乾泥
+- 隨身物：比肩膀還寬的木藥箱，一打開有好多小抽屜；摺了角的簿子
+- 姿態與脾氣：嗓門大，走路快，怕冷場，一安靜下來就講笑話
+- 地圖：正面立牌一張（先借用 `girl`）
+- 外觀：`a talkative medieval herbalist's apprentice girl of fourteen, long freckled face, lively eyebrows, light brown hair cut below the ears with one tuft sticking up, mustard short cape, dark green skirt, soft cloth cap, muddy boots, a wooden medicine chest wider than her shoulders on her back, a dog-eared notebook in hand`
+### 彼得 `peter`
+〈一包也沒少〉。河邊第一家最小的孩子。六歲，男，1.12 公尺。
+- 臉與髮：小圓臉，大耳朵，黑色直髮睡得翹起來
+- 衣著：藍格子襯衫，褲管短一截，光腳
+- 隨身物：一對曬衣服的木夾子
+- 姿態與脾氣：話少，看人看很久；說悄悄話很大聲
+- 地圖：正面立牌一張（先借用 `boy`）
+- 外觀：`a quiet medieval village boy of six, small round face with big ears, black straight bed-hair, blue checked shirt, trousers too short, bare feet, a wooden clothes peg clipped on one finger`
+### 晾衣繩後的男孩 `peter`
+就是彼得，還沒說出名字以前的稱呼。同一套圖，不必另畫。
+### 約瑟 `joseph`
+〈對面好〉。對門村單號那一排的老人，走三天來領麥子。六十多歲，男，1.72 公尺。
+- 臉與髮：瘦長臉，深眼窩，灰白短鬍子，頭頂禿了一圈
+- 衣著：舊羊皮背心，深藍粗布衫，膝蓋補過的褲子
+- 隨身物：一袋小木牌；巴特的斧頭
+- 姿態與脾氣：話少，坐得很直；不想談的事一來，就去找柴劈
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`a lean medieval mountain villager in his sixties, long narrow face with deep-set eyes, short grey beard, balding crown, worn sheepskin vest over dark blue rough shirt, patched knees, a cloth bag of small wooden tags at his belt, sitting very upright`
+### 蘇菲 `sophie`
+〈對面好〉。對門村雙號那一排的女孩，第一次一個人出遠門。十七歲，女，1.62 公尺。
+- 臉與髮：方圓臉，紅通通的鼻頭，深褐色長髮鬆鬆編一條辮子
+- 衣著：灰綠長外套，磚紅圍巾繞三圈，厚手套掛在脖子上
+- 隨身物：一袋小木牌，裡面有一塊是十三號
+- 姿態與脾氣：愛笑，手停不下來；聽不懂就直接問
+- 地圖：正面立牌一張（先借用 `girl`）
+- 外觀：`a cheerful medieval village girl of seventeen, squarish round face with a cold-red nose, dark brown loose braid, grey-green long coat, brick-red scarf wrapped three times, mittens on a string around her neck, a cloth bag of small wooden tags in her arms`

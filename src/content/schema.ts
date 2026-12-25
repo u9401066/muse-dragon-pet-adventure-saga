@@ -554,9 +554,10 @@ export type ZoneObject = Zone['objects'][number] & { /** 遊戲中才加上：�
 
 // ── 託付：支線（docs/story-format.md）──────────────────────────
 
-/** 一條一檔 JSON（src/content/quests/<questId>.json）；劇本節點與主線相同 */
 /** 手札小註：用現在的話說出這個故事在臺灣的真實原型。sources 給審稿看，不顯示給孩子 */
-export const remarkSchema = z.object({ title: z.string().min(1).max(16), text: z.string().min(60).max(420), sources: z.array(z.string().url()).min(1) });
+const remarkSchema = z.object({ title: z.string().min(1).max(16), text: z.string().min(60).max(420), sources: z.array(z.string().url()).min(1) });
+
+/** 一條一檔 JSON（src/content/quests/<questId>.json）；劇本節點與主線相同 */
 
 export const questSchema = z
   .object({

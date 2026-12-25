@@ -9,7 +9,8 @@ import { roadTaleSchema } from '../src/content/schema.ts';
 import { apply } from '../src/save/actions.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { defaultSave } from '../src/save/types.ts';
-import { content, kingdom, scriptOf, tales } from '../src/ui/content.ts';
+import { nextTale } from '../src/engine/quest.ts';
+import { content, kingdom, scriptOf, tales, talesAt } from '../src/ui/content.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
 import { atEnd, endOf, lastStation, regionOf, roadId, seen, stationAt, stationOf, stationX, trekOn, walk } from '../src/ui/road/walk.ts';
 
@@ -77,14 +78,24 @@ describe('路邊故事', () => {
     expect(why({ station: 'free-tea' })).toBe(true); expect(why({ taleId: 's3-sample' })).toBe(true);
   });
   test('沒有殘卷的故事不收', () => { expect(roadTaleSchema.safeParse(base).success).toBe(false); });
-  test('一個路口只有一則，讀完有獎勵', () => {
+  test('一個路口只有一則；小站可以再來，回訪的要接在前面聽過的故事後面', () => {
     for (const t of tales) if (t.station) { const s = stations.find((x) => x.id === t.station); expect({ id: t.taleId, region: s?.region, grade: s?.grade }).toEqual({ id: t.taleId, region: t.region, grade: t.grade }); }
-    const spots = tales.map((t) => `${t.region}/${t.stop ?? t.station}`); expect(new Set(spots).size).toBe(spots.length);
+    const spots = tales.filter((t) => t.stop || !t.needs?.length).map((t) => `${t.region}/${t.stop ?? t.station}`); expect(new Set(spots).size).toBe(spots.length);
+    for (const t of tales) if (t.station && t.needs?.length) expect(t.needs.some((f) => tales.some((e) => e.station === t.station && f === `done:${e.taleId}`)), t.taleId).toBe(true);
     for (const t of tales) {
       expect(scriptOf(t.taleId).beats[0]!.at).toBe(t.startNode);
       for (const n of Object.values(t.nodes)) if (n.type === 'ending') expect(content.ending(t.taleId, n.endingId)?.quest).toBe(true);
     }
   });
+});
+
+test('小站的回訪：第一則聽完才輪到下一則，都聽完就只歇腳', () => {
+  const p = defaultSave().progress, tell = (id: string) => { p.story[id] = { beat: 0, at: null, ending: 'end', turns: [] }; };
+  const list = [{ id: 'later', needs: ['done:first'] }, { id: 'first' }];
+  expect(nextTale(list, p)?.id).toBe('first'); tell('first'); expect(nextTale(list, p)?.id).toBe('later'); tell('later'); expect(nextTale(list, p)).toBeNull();
+  // 目錄裡要帶著條件，還沒下載故事也知道輪到誰
+  for (const t of tales) if (t.station) expect(talesAt(t.station).find((e) => e.id === t.taleId)?.needs).toEqual(t.needs);
+  expect(nextTale(talesAt('hundred-ponds'), defaultSave().progress)?.id).toBe('s5-what-a-coincidence');
 });
 
 test('長路小說頁會從劇情節點找到原圖', () => {

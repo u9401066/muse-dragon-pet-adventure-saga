@@ -22,6 +22,7 @@ import s5GoatsAteMyHouse from './s5-goats-ate-my-house.json';
 import s5NoStarsNoPay from './s5-no-stars-no-pay.json';
 import s5OneAtATime from './s5-one-at-a-time.json';
 import s5PaidForHollow from './s5-paid-for-hollow.json';
+import s5RainStaysForDinner from './s5-rain-stays-for-dinner.json';
 import s5RunawayPencils from './s5-runaway-pencils.json';
 import s5TheNoseThatQuit from './s5-the-nose-that-quit.json';
 import s5TheyComeTonight from './s5-they-come-tonight.json';
@@ -103,6 +104,7 @@ export const files: readonly unknown[] = [
   s5NoStarsNoPay,
   s5OneAtATime,
   s5PaidForHollow,
+  s5RainStaysForDinner,
   s5RunawayPencils,
   s5TheNoseThatQuit,
   s5TheyComeTonight,

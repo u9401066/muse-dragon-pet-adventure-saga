@@ -61,8 +61,8 @@
       "sprite": "lost-courier-horse-restored",
       "name": "比司吉",
       "at": [
-        11,
-        17
+        9,
+        16
       ],
       "when": "after",
       "talk": [
