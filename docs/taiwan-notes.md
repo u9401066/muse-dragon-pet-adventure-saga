@@ -178,6 +178,7 @@
 - **適合**：三年級｜自 INe-II-1、INd-II-6；社 Da-II-2
 - **注意**：護蟹由受過訓練的人做；故事裡別讓孩子半夜自己上馬路抱螃蟹。
 - **來源**：[公路局：護蟹](https://thbu3.thb.gov.tw/cp.aspx?n=4949)、[海生館](https://www.nmmba.gov.tw/News_Content.aspx?n=FF40572369107C6E&s=B96D30D4D2543F81)、[環境資訊中心（報導）](https://www.e-info.org.tw/node/238457)
+- **補充**：[2026 年墾丁護蟹交管（報導）](https://udn.com/news/story/7327/9647006)，三波各三晚，封十分鐘、開十分鐘；[台江處 115 年護蟹志工計畫書](https://www.taiwan.nps.gov.tw/upload/cmNormalFile/2026-04-23/30de60fc-3610-4463-a0b3-a4663dca93bd/115%E5%B9%B4%E8%AD%B7%E8%9F%B9%E5%BF%97%E5%B7%A5%E6%8B%9B%E5%8B%9F%E6%9A%A8%E5%9F%B9%E8%A8%93%E8%A8%88%E7%95%AB%E6%9B%B8.pdf)，每年 6–11 月新月與滿月過後，志工須滿十八歲並受訓；[Zoological Studies 2023](https://zoolstud.sinica.edu.tw/Journals/62/62-22.html)，兇狠圓軸蟹跟著新月和滿月，另一種跟著滿月，都在前半夜釋幼，所以不要寫「一定在滿潮時」。原卡的公路局頁面這次打開是空的。
 
 #### A18 台灣旱招潮〔特有種〕
 - **事實**：舊名台灣招潮蟹。雄蟹有一支白色大螯，上下揮動：有時是趕走對手，有時是請雌蟹來看房子。牠會在洞口用泥堆出一根「煙囪」。住在西部較高的泥灘。
@@ -287,6 +288,7 @@
 - **適合**：五年級｜自 INd-III-9；國 Bc-III-3；數學的長度與折線圖
 - **注意**：不可摸、不可爬。常見的「四千歲」是推估，研究者認為露出來的時間可能更短，不寫死。預測「還剩幾年」都不寫。
 - **來源**：[野柳地質公園](https://www.ylgeopark.org.tw/YehliuKnowledgeView/PuntoDiablos)、[歷年量測（報導）](https://news.ltn.com.tw/news/life/breakingnews/4523708)
+- **補充（量測）**：頸圍 2008 年 138.27、2015 年 127.88、2017 年 125.01、2023 年 118.3 公分（[報導](https://news.ltn.com.tw/news/life/breakingnews/4523708)）；2024 年 10 月 116.59 公分（[報導](https://newtalk.tw/news/view/2025-07-19/982665)）。
 
 #### C03 龜山島
 - **事實**：宜蘭外海的火山島，近七千年內至少噴發過四次，海底現在還冒熱泉，把附近海水染成牛奶色。從不同的地方看，烏龜的頭會轉到不同邊。
@@ -490,7 +492,7 @@
 - **來源**：[蘭陽博物館](https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/de47138c-3b59-11eb-90c7-2760f1289ae7/)
 - **補充**：挪移界碑、在契約上動手腳，見[蘭陽博物館電子報](https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/Page1760000765523/)；「結」的由來見[宜蘭縣政府](https://www.e-land.gov.tw/cp.aspx?n=14747)，「二結」說法不一，見[五結鄉公所](https://ilwct.e-land.gov.tw/cp.aspx?n=6502)；族名意思與遷移見[原住民族委員會](https://www.cip.gov.tw/zh-tw/tribe/grid-list/7088C08FB51F3383D0636733C6861689/info.html?cumid=D0636733C6861689)
 
-### F　食物與作物（6 則）
+### F　食物與作物（7 則）
 
 #### F01 愛玉〔特有變種〕
 - **事實**：愛玉子曬乾、刮下，放進清水裡搓一搓，不用火，靜置十幾分鐘就結凍。種子外的果膠和水裡的鈣手拉手，所以太「乾淨」的蒸餾水反而做不成。它只靠一種很小的愛玉小蜂授粉。
@@ -516,6 +518,7 @@
 - **適合**：三、五年級｜自 INd-II-3；健 Ea-III-4；國 Ab-II-1（「信」字的意思）
 - **注意**：近年數量與時間會變，寫「多半在冬至前後」。「信」是準時，不是信件，正好出一題。
 - **來源**：[水產試驗所](https://www.tfrin.gov.tw/News_Content.aspx?n=310&s=34277)、[農業知識入口網](https://kmweb.moa.gov.tw/subject/subject.php?id=50059)、[TaiCOL](https://taicol.tw/zh-hant/taxon/t0028112)
+- **補充**：[水試所電子報 84 期（2023）](https://kmweb.moa.gov.tw/redirect_files.php?id=264700)，2010 年最低約 2.2 萬尾、上游攔截、海鮮指南列紅燈、「回頭烏」；[農業部](https://www.moa.gov.tw/ws.php?id=2502215)，19–21℃ 等溫線、1976–1980 年平均近 200 萬尾；[烏魚洄游](https://kmweb.moa.gov.tw/subject/subject.php?id=3281)。原卡的水試所網址這次回 503。
 
 #### F04 虱目魚名字的官司
 - **事實**：最有名的說法是一位將軍上岸問「什麼魚？」，大家就當成魚名。但荷蘭人在的時候，南台灣很可能已有養魚的塭；清代書上寫「麻虱目」。學者還提出西班牙語、原住民族語等不同來源，沒有定論。
@@ -542,7 +545,15 @@
 - **來源**：[新竹市政府](https://www.hccg.gov.tw/ch/home.jsp?id=48&parentpath=&mcustomize=municipalnews_view.jsp&toolsflag=Y&dataserno=202010250003&t=MunicipalNews&mserno=201601300178)、[教育部台語辭典：九降風](https://sutian.moe.edu.tw/zh-hant/su/27498/)
 - **補充**：[關鍵評論網（書摘）](https://www.thenewslens.com/article/91401)，「三分日曬，七分風乾」與一天要移架子好幾次的「移風」。原卡的新竹市政府網址這次回 403，打不開。
 
-### G　老行業與生活（12 則）
+#### F07 三只大碗〔分食與壞血病〕
+- **事實**：疾病管制署提醒，和別人共食應使用公筷母匙。國民健康署「每日飲食指南」把食物分成六類：全穀雜糧類、豆魚蛋肉類、蔬菜類、水果類、乳品類、油脂與堅果種子類（107 年新聞稿寫「油脂及堅果種子類」）。長期缺少維生素C會得壞血病：疲倦、腿痠、牙齦流血；從前的水手長途航海常得這種病，補回維生素C就會好。
+- **有戲**：三只碗，四個客人，人人搶著說不餓。原來碗不是一人一只，是一種食物一只。
+- **放法**：一，三燈灣路邊的飯桌。
+- **適合**：三年級｜健 Ea-II-1；數 N-3-4；英 Ac-II-3
+- **注意**：發病的時間各家說法不同，故事寫七十天沒吃到蔬果。三只碗是船上的規矩，不等於六大類都吃到了，小註要說清楚。
+- **來源**：[衛福部轉疾管署](https://www.mohw.gov.tw/fp-3790-39408-1.html)、[衛福部：107 年版每日飲食指南](https://www.mohw.gov.tw/fp-3792-40152-1.html)、[NHS：Scurvy](https://www.nhs.uk/conditions/scurvy/)、[英國國家海事博物館：What is scurvy?](https://www.rmg.co.uk/stories/maritime-history/what-scurvy)
+
+### G　老行業與生活（13 則）
 
 #### G01 碎瓦鋪的鹽田
 - **事實**：台南北門井仔腳的鹽田，把破瓦片一塊塊拼在池底，引海水進來曬。瓦片讓鹽不沾泥，也比泥土容易晒熱，水乾得快。1818 年遷到現在的位置，是現存最老的瓦盤鹽田。冬春雨少，最好曬鹽。
@@ -560,6 +571,8 @@
 - **適合**：三、五年級｜自 INd-II-6、INc-II-1；社 Bc-III-1、Ad-II-1
 - **注意**：別人的石滬不能進去拿魚，也不能踩。
 - **來源**：[文化資產局：澎湖石滬群](https://twh.boch.gov.tw/taiwan/intro.aspx?id=13&lang=zh_tw)、[科博館館訊](https://libknowledge.nmns.edu.tw/nmns/lib/PDF/99/267/a-2.pdf)
+- **補充（滬門，請小心引用）**：「於海坪潮漲所及處，周圍築土岸，高一、二尺，留缺為門，兩旁豎木柱、掛小網」這段，查到的原文在黃叔璥[《臺海使槎錄》卷一](https://zh.wikisource.org/wiki/%E8%87%BA%E6%B5%B7%E4%BD%BF%E6%A7%8E%E9%8C%84/%E5%8D%B71)，寫的是「土岸」，講的是一般的滬，不是專指澎湖石滬；[文化資產局](https://twh.boch.gov.tw/taiwan/intro.aspx?id=13&lang=zh_tw)引《澎湖廳志》時寫成「石岸」，廳志原文沒有核對到。不要拿「留缺為門」當石滬的古書證據，小註已經拿掉。石滬有「滬門」這件事，改用吉貝研究作來源。
+- **補充（輪流）**：吉貝的石滬由股份人立「滬簿」，每年抽籤排次序，一天由一股獨享巡滬權；滬門約兩公尺寬，底下有石碇留水（[吉貝石滬研究](https://penghu.info/08_PDF/20/07/c8739bcb780439bbf19750a43099c32c.pdf)、[石滬資訊網](https://stoneweir.info/List?M=CAT005&P=1&S=SUB026)）。沒有查到「用大網眼放走小魚」的傳統，那是故事編的。
 
 #### G03 牽罟
 - **事實**：海邊的人吹螺通知大家，小船撒下大網，岸上的人分兩邊拉繩。「倚繩分魚」：手有搭到繩子的，都分得到魚，連路過的也算。
@@ -644,6 +657,14 @@
 - **適合**：五年級｜國 Bc-III-3、Bd-III-1；數 D-5-1
 - **注意**：真實的例子裡，橋確實有影響，不要寫成「橋都是無辜的」。
 - **來源**：[國家文化記憶庫：八里渡船頭](https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=592105)、[關渡大橋](https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=592103)、[聯合新聞網](https://udn.com/news/story/7266/9567695)、[報導者](https://www.twreporter.org/a/photo-danjiang-bridge-opening)
+
+#### G13 塞船縫〔木造船〕
+- **事實**：木船由木板拼成，板與板之間要塞緊才不漏水。丹麥維京船博物館依古法造船，在龍骨與船首的接合處夾一層沾了焦油的羊毛，再用鐵鉚釘和一根柳木釘固定。基隆八斗子的罾子船，復造時的三大工序是打造船架、封板、製作桐油灰填補船縫。蘭嶼達悟族（雅美族）的拼板舟用多種木材拼成，不用鐵釘。
+- **有戲**：船匠要木頭，幼龍聽成羊毛。結果那條縫太細，只有羊毛塞得進去。
+- **放法**：一，三燈灣船匠棚。
+- **適合**：三年級｜自 INa-II-3；英 Ac-II-2
+- **注意**：拼板舟塞縫的材料這次沒有查到可靠來源，不寫。拼板舟的意義與儀式不當題材。
+- **來源**：[維京船博物館](https://vikingeskibsmuseet.dk/en/professions/boatyard/building-projects/gislingeboat-2016/the-hull/keel-and-stem)、[海科館罾子船下水（報導）](https://vocus.cc/article/6870b2e1fd89780001d059e3)、[中央社：八斗子罾子船](https://www.cna.com.tw/news/aloc/202408040131.aspx)、[中央社：達悟族拼板舟](https://cna.com.tw/news/aloc/202606150161.aspx)
 
 ### H　歷史上的信件與旅人（6 則）
 
@@ -791,14 +812,17 @@
 - **適合**：三、五年級｜自 INe-II-10、INa-III-3；國 Be-II-4（四年級可接自 INe-II-5 聲音）
 - **注意**：聲音在霧裡不一定比較遠，寫「看不見時還能聽」。
 - **來源**：[航港局：東湧燈塔](https://www.motcmpb.gov.tw/Lighthouse/Detail/67a66835-7a0c-4708-8427-d6a974fd5149?SiteId=1&NodeId=50091)、[航港局：富貴角燈塔](https://www.motcmpb.gov.tw/Lighthouse/Detail/5a18876c-1af2-4829-b171-a7143063eec2?SiteId=1&NodeId=50091)
+- **補充（霧笛）**：航港局記富貴角燈塔「附設當時全臺首見之霧笛」（[航港局](https://www.motcmpb.gov.tw/Lighthouse/Detail/5a18876c-1af2-4829-b171-a7143063eec2?SiteId=1&NodeId=50091)）。東引霧砲在燈塔最低的平臺，已退役（[東引鄉公所](https://www.dongyin.gov.tw/chhtml/Detail/6100?mcid=97384)）。霧砲多久響一次，各家寫得不同，不要寫數字。
+- **補充（聽聲辨位）**：霧號靠音色和響幾下、停多久辨認；聲音大小不能判斷遠近；靠浪搖的鈴沒有固定節奏，風平浪靜時可能不響（[美國聯邦法規 33 CFR 62.47](https://www.law.cornell.edu/cfr/text/33/62.47)）。
 
 #### J03 救人之後才有的燈（綠島）
 - **事實**：1937 年一艘大客輪在綠島外海觸礁，航港局記載船上的人都被島民救起。美國紅十字會為了道謝而捐款，1939 年燈塔完工。
 - **有戲**：回頭礁上沒有燈，因為上一個被救的人說「我會回來蓋一座」。五十年後，一艘船載著石頭來了。
 - **放法**：一，回頭礁。
 - **適合**：三、五年級｜國 Ba-II-1、Bb-III-2；綜 Ca-III-1
-- **注意**：獲救人數有八百多、一千多兩種寫法，不寫。救援的細節（怎麼划船、給什麼吃）沒查到可靠紀錄，故事裡自編就好，小註不要當真事寫。不出現船名與國名。
+- **注意**：獲救人數有八百多、一千多兩種寫法，不寫。救援的細節只有維基引當時報導與船員口述（見補充），小註只寫個大概。不出現船名與國名。
 - **來源**：[航港局：綠島燈塔](https://www.motcmpb.gov.tw/Lighthouse/Detail/0f7fc388-46d2-41d0-a1c5-44a561e7fdf7?SiteId=1&NodeId=50091)、[東部海岸國家風景區](https://www.eastcoast-nsa.gov.tw/zh-tw/attractions/detail/105/)
+- **補充（船難經過，原卡「沒查到可靠紀錄」可以更新）**：1937 年 12 月 11 日凌晨觸礁；當天下午退潮時，船員放下救生艇，中寮村民也開漁船來，兩邊一起接人，花了 36 小時；沒有人死亡，旅客分住學校和村民家（[英文維基，引當時報導與船員口述](https://en.wikipedia.org/wiki/SS_President_Hoover)）。航港局與東部海岸風景區的頁面只寫「被綠島居民救起」。燈塔在二戰時被炸壞，1948 年修復（[中文維基](https://zh.wikipedia.org/zh-tw/%E7%B6%A0%E5%B3%B6%E7%87%88%E5%A1%94)，官方頁面沒有提）；現在燈質是白聯閃光二次、二十秒（[航港局](https://www.motcmpb.gov.tw/Lighthouse/Detail/0f7fc388-46d2-41d0-a1c5-44a561e7fdf7?SiteId=1&NodeId=50091)）。
 
 #### J04 黑水溝
 - **事實**：從前坐船到台灣，要過澎湖附近一段水色很深、流得很急的海，叫「黑水溝」，很多人在這裡暈船害怕。那是黑潮的支流經過。
@@ -807,6 +831,7 @@
 - **適合**：五年級｜國 Bb-III-1、Ba-III-1；社 Ab-III-2；自 INd-III-9
 - **注意**：古書說的位置不只一處。不寫渡海偷渡的慘狀。
 - **來源**：[臺灣歷史博物館：臺南學](https://tainanstudy.nmth.gov.tw/article/detail/129/read)、[中研院人社中心](https://www.rchss.sinica.edu.tw/9/archives/62bb0911674bdfef.pdf)
+- **補充（海吼）**：古書記遇「海吼浪湧」不可停泊，當回澎湖；澎湖與臺灣之間的小洋不可下錨；船過時船工「屏息惴惴」（[臺灣歷史博物館：臺南學](https://tainanstudy.nmth.gov.tw/article/detail/129/read)）。
 
 #### J05 會發光的海（馬祖藍眼淚）
 - **事實**：每年大約四到六月，馬祖的夜海被船或浪碰到就發出藍光。發光的是很小的夜光蟲，要碰到才亮；大量出現和河水帶來的養分、海水溫度有關。
@@ -833,6 +858,7 @@
 - **適合**：三年級｜自 INe-II-11、INb-II-7；國 Be-II-4；社 Da-II-2
 - **注意**：也不要買貝殼去「送」牠們。不養寄居蟹。
 - **來源**：[內政部法規：墾丁國家公園禁止事項](https://glrs.moi.gov.tw/LawContent.aspx?id=FL032687)、[環境資訊中心（報導）](https://e-info.org.tw/node/95731)
+- **補充**：[Jagiello 等 2024 研究的介紹](https://www.phys.org/news/2024-01-tropical-coasts-hermit-crabs-homes.pdf)，386 隻、84.5% 是塑膠蓋；這是網路照片的統計，塑膠比較顯眼、也比較常被拍，不能說成「八成的寄居蟹都背塑膠」；[墾丁國家公園禁止事項](https://www.nps.gov.tw/uploads/files/a8ca8cfccea16ad8cd21adf5d09c8c49f19b870e47b7b2850382f7137d6a039d.pdf)，第二點禁止撿拾貝殼；[墾管處的呼籲（報導）](https://udn.com/news/story/7470/9651695)；淨灘要戴手套、用夾子：[荒野保護協會會刊](https://www.sow.org.tw/sites/sow/files/sow_288_p07-09.pdf)。
 
 #### K03 看不見的牆（窗殺）
 - **事實**：鳥看不出玻璃，會把倒映的樹當成真的，一頭撞上去。只貼一兩張老鷹貼紙沒有用；要在玻璃外面每隔約 5 公分乘 10 公分（更好是 5 乘 5）就有一個記號。

@@ -2842,3 +2842,113 @@
 - 姿態與脾氣：嗓門大，來得快，懂得也快；被問倒時會很認真地想
 - 立繪：需要，四種表情（平常、氣呼呼、驚訝、不好意思）
 - 外觀：`a huge 54-year-old medieval ferryman, big round face, red nose, bushy ginger beard, bald patch, blue-and-white striped shirt, faded navy short coat, rolled-up trousers, cloth wrapped around one knee, holding a very long oar, loud but honest, storybook style`
+
+### 安格斯 `angus`
+
+只說海語的船匠，整天躺在船底下，看得見的只有靴子和一隻手。五十歲，男，1.80 公尺。
+
+- 臉與髮：大方臉，鼻子圓圓的，紅褐色捲髮和大鬍子裡都是木屑
+- 衣著：洗到發白的靛藍粗布衫，袖子捲到手肘，皮圍裙沾著一塊一塊松脂，厚底舊靴
+- 隨身物：木槌；圍裙口袋裡一把木釘
+- 姿態與脾氣：手勢清楚，從不催人；別人拿錯東西，他先看東西，再看船，看很久
+- 立繪：neutral、surprised、smile
+- 外觀：`a patient good-humored medieval shipwright, man of fifty, broad square face with a round nose, reddish-brown curly hair and big beard full of wood shavings, faded indigo work shirt with rolled sleeves, leather apron stained with pine resin, a handful of wooden pegs in the apron pocket, thick old boots, wooden mallet in hand`
+
+### 艾德娜 `edna`
+
+在船上煮了三十年飯的老廚娘，在路邊擺一張桌子，桌上永遠三只大碗。六十九歲，女，1.35 公尺。
+
+- 臉與髮：小小的圓臉，曬成深褐色，缺一顆門牙，雪白短髮塞在藍白條紋頭巾裡
+- 衣著：芥黃色厚布裙，寬大的白圍裙，深藍短外套，木底鞋
+- 隨身物：長柄湯勺；圍裙口袋裡一本油油的小簿子
+- 姿態與脾氣：站得很直，說話短又大聲，愛用手指頭比數字；感動的時候就去擦已經很乾淨的鍋子
+- 立繪：neutral、smile、surprised
+- 外觀：`a very short lively retired ship's cook, medieval seafolk woman of sixty-nine, small round deeply tanned face, one missing front tooth, short snow-white hair under a blue-and-white striped headscarf, mustard yellow thick skirt, oversized white apron with a greasy little notebook in the pocket, dark navy short jacket, wooden clogs, long soup ladle, holding up three fingers`
+
+### 蒙提 `monty`
+
+自稱房東，替寄居蟹管空屋，沒有一間是他的。四十歲，男，1.88 公尺。
+
+- 臉與髮：長臉，細長的鼻子，黑髮中分，梳得服服貼貼，兩道彎彎的眉毛
+- 衣著：剪裁很好的黑外套，酒紅領巾打得整齊，褲管捲到膝蓋，光腳，腳背上都是沙
+- 隨身物：一把小木尺、幾塊手掌大的木牌；結局時一塊比人還高的大木板
+- 姿態與脾氣：對誰都像對貴客，連幼龍的房子也認真登記；一緊張，領巾就歪
+- 立繪：neutral、surprised、smile
+- 外觀：`a very tall thin overly formal medieval house agent on a beach, man of forty, long face with a slender nose, neatly combed center-parted black hair, arched eyebrows, well-cut black coat, tidy wine-red neckcloth, trousers rolled to the knees, bare sandy feet, little wooden ruler in hand, a few palm-sized blank wooden signs under one arm`
+
+### 狄倫 `dylan`
+
+全港口最會說「明天」的年輕人，欠了三家的錢，被派去等一種每年都會來的魚。二十七歲，男，1.75 公尺。
+
+- 臉與髮：曬紅的瘦臉，下巴有短短的鬍碴，沙金色亂髮蓋到眉毛，眼睛總是半睜著
+- 衣著：太大的灰綠毛線衣，手肘破了兩個洞，深棕寬邊帽，褲子打著補丁
+- 隨身物：那頂用來蓋臉的帽子；後來手心裡有三枚銅幣
+- 姿態與脾氣：能躺就不坐，嘴巴快；心虛的時候眼睛往旁邊飄
+- 立繪：neutral、sleepy、surprised、smile
+- 外觀：`a lazy charming medieval harbor youth, man of twenty-seven, thin sunburnt face with light stubble, messy sandy-blond hair falling to his eyebrows, half-open eyes, oversized grey-green knitted sweater with holes at the elbows, wide-brimmed dark brown hat, patched trousers, slouching posture`
+
+### 歐黛 `odette`
+
+月圓夜拉起紅繩子的守路人。四十六歲，女，1.68 公尺。
+
+- 臉與髮：寬額頭，臉頰上有幾顆痣，黑髮夾著幾絲灰，編成一條粗辮子繞在頭上
+- 衣著：深藍長外衣，紅色羊毛肩巾，軟底皮鞋（怕踩到螃蟹）
+- 隨身物：木框沙漏；一盞有罩子、光只照地上的矮提燈；守路的簿子
+- 姿態與脾氣：說話小聲，走路先看地上；規矩記得牢，遇到急事也轉得快
+- 立繪：neutral、smile、surprised、gentle
+- 外觀：`a calm medieval night road-keeper, woman of forty-six, broad forehead, a few moles on her cheek, black hair with grey strands braided and wound around her head, deep blue long coat, red wool shawl, soft-soled leather shoes, wooden-framed hourglass in one hand, low shaded lantern in the other, warm moonlight`
+
+### 維克 `vick`
+
+〈替魚留的門〉。城裡來的麵包師傅，繼承了六分之一道石牆，花三天把魚的門補好了。三十八歲，男，1.74 公尺。
+
+- 臉與髮：圓臉，臉頰紅，下巴有一點麵粉似的淺鬍渣；沙金色短捲髮，鬢角捲得最厲害
+- 衣著：米白亞麻襯衫，袖子捲到手肘，褲管捲到膝蓋，外面還圍著烤麵包的棕色長圍裙，赤腳
+- 隨身物：一條擦手的格子布，插在圍裙口袋
+- 姿態與脾氣：做事快，做完要退兩步欣賞；熱心，不先問人；糗了會從耳朵紅到脖子
+- 立繪：neutral、smile、excited、surprised
+- 外觀：`a cheerful 38-year-old medieval village baker, man, round face with ruddy cheeks, short curly sandy-blond hair, light stubble, cream linen shirt with sleeves rolled to the elbows, long brown baking apron, trousers rolled to the knees, barefoot, checked cloth tucked in the apron pocket, eager and a little too confident, storybook style`
+
+### 露比 `ruby`
+
+〈在霧裡數數〉。霧裡的聲音。爺爺聽不見，她就是爺爺的耳朵。六歲，女，1.14 公尺。只說海語。
+
+- 臉與髮：小小的尖下巴，鼻頭凍得紅紅的，缺一顆門牙，眼睛深棕色；深棕色頭髮剪到耳朵下面，給霧氣黏在臉頰上
+- 衣著：太大的深藍羊毛短外套，袖子摺了三摺，灰色厚裙，短皮靴，脖子圍著芥末黃的粗毛巾
+- 隨身物：沒有；一隻手習慣放在爺爺肩膀上
+- 姿態與脾氣：坐得直直的，聽聲音時歪著頭；不怕大聲問，也不怕說自己不會
+- 立繪：neutral、surprised、smile、excited
+- 外觀：`a brave 6-year-old medieval fisher girl, small pointed chin, one missing front tooth, cold red nose, dark brown eyes, chin-length dark brown hair damp from fog, oversized navy wool jacket with folded sleeves, thick grey skirt, short leather boots, mustard yellow scarf, head tilted as if listening, storybook style`
+
+### 桑德 `sander`
+
+〈量女王的脖子〉。壯得像門板的漁夫，織了四十個晚上，織出一條三公尺的紅圍巾。四十四歲，男，1.92 公尺。
+
+- 臉與髮：寬臉，曬得很黑，淡藍色眼睛，鼻梁斷過；紅棕色短髮和短短的大鬍子
+- 衣著：自己織的灰綠色高領毛衣，手肘補了兩塊不同顏色的毛線，深色油布長褲，高筒皮靴
+- 隨身物：一條三公尺長的紅色粗毛線圍巾（抱在懷裡或拖在地上），兩根木棒針插在腰帶上
+- 姿態與脾氣：個子大，動作輕；生氣也快，認錯也快；話不多，摸東西靠指尖
+- 立繪：neutral、determined、sad、gentle
+- 外觀：`a huge gentle 44-year-old medieval fisherman who knits, man, broad sun-darkened face, once-broken nose, pale blue eyes, short auburn hair and short full beard, hand-knitted grey-green high-collar sweater with mismatched elbow patches, dark oilcloth trousers, tall boots, two wooden knitting needles in his belt, holding a very long chunky red wool scarf, stubborn and soft-hearted, storybook style`
+
+### 愛琳 `aileen`
+
+〈敲鐘之前〉。第一天當船長，船是外婆傳下來的。二十三歲，女，1.68 公尺。
+
+- 臉與髮：瘦長臉，雀斑，灰綠色眼睛，咬嘴唇的習慣；黑色長髮編成一條粗辮子，塞進外套領子裡
+- 衣著：外婆留下的深藍船長外套，肩膀太寬，銅扣子磨得發亮，袖口放過邊；白襯衫，棕色長褲，軟皮靴
+- 隨身物：一截炭筆，夾在耳朵上；一張摺得很舊的紙
+- 姿態與脾氣：緊張時站得特別直；下決定以前會停一下，決定了就自己動手
+- 立繪：neutral、determined、sad、surprised
+- 外觀：`a young 23-year-old medieval ship captain on her first day, woman, lean freckled face, grey-green eyes, thick black braid tucked into her collar, her grandmother's navy blue captain coat slightly too wide at the shoulders with worn brass buttons, white shirt, brown trousers, soft leather boots, a stick of charcoal behind her ear, nervous but steady, storybook style`
+
+### 伊迪絲 `edith`
+
+〈欠了五十年的燈〉。點燈的人，十一歲一個人搭上那艘觸礁的船，被村裡一戶人家收留。六十一歲，女，1.60 公尺。
+
+- 臉與髮：瘦臉，顴骨高，眼角很多細紋，淺灰眼睛；灰白長髮在腦後隨手挽成一個髻
+- 衣著：褪色的藍灰粗布長裙，深色羊毛背心，沾了油漬的帆布圍裙，軟底布鞋
+- 隨身物：一只小油壺，一塊擦玻璃的布
+- 姿態與脾氣：上樓梯不看腳下；話很短，不算舊帳，笑起來像想到別的事
+- 立繪：neutral、smile、gentle
+- 外觀：`a calm 61-year-old medieval lighthouse keeper, woman, thin face with high cheekbones and fine wrinkles around pale grey eyes, grey-white hair in a loose bun, faded blue-grey rough linen dress, dark wool vest, oil-stained canvas apron, soft cloth shoes, small oil can and a polishing cloth in her hands, quiet dry humour, storybook style`

@@ -10,11 +10,18 @@ import { parseSave } from '../src/save/schema.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { content, kingdom, scriptOf, tales } from '../src/ui/content.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
-import { atEnd, lastStation, regionOf, roadId, seen, stationAt, stationOf, stationX, trekOn, walk } from '../src/ui/road/walk.ts';
+import { atEnd, endOf, lastStation, regionOf, roadId, seen, stationAt, stationOf, stationX, trekOn, walk } from '../src/ui/road/walk.ts';
 
 const IDLE = { x: 0, y: 0 }, five = kingdom.regions.map((_, i) => i);
 
 describe('走長路', () => {
+  test('要靠水的故事在水邊，乾地的故事不靠水', () => {
+    // 舊河原的主河在北（-1），三燈灣的海在南（1）
+    const side = (region: number, stop: number) => Math.sign(endOf(trekOn(region, undefined), stop - 1));
+    for (const stop of [3, 6, 10]) expect(side(3, stop), `舊河原 ${stop}`).toBe(-1);
+    for (const stop of [4, 9]) expect(side(3, stop), `舊河原 ${stop}`).toBe(1);
+    for (const stop of [2, 4, 5, 6, 7, 8, 10]) expect(side(4, stop), `三燈灣 ${stop}`).toBe(1);
+  });
   test('沿路走約五分鐘，從頭走到尾', () => {
     for (const r of five) {
       const t = trekOn(r, undefined); t.target = 'ahead';
