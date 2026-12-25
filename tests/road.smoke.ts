@@ -1,6 +1,7 @@
 /** 長路（docs/long-roads.md）：走得完、進得去、出得來，存檔只增不減 */
 import { describe, expect, test } from 'bun:test';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
+import { taleArt } from '../src/ui/art.ts';
 import '../src/ui/packs-all.ts';
 import { branches, WIDTH } from '../assets/maps/expedition/route.ts';
 import { roadTaleSchema } from '../src/content/schema.ts';
@@ -70,4 +71,16 @@ describe('路邊故事', () => {
       for (const n of Object.values(t.nodes)) if (n.type === 'ending') expect(content.ending(t.taleId, n.endingId)?.quest).toBe(true);
     }
   });
+});
+
+test('長路小說頁會從劇情節點找到原圖', () => {
+  const folder = `${import.meta.dir}/../assets/scenes`;
+  const files = readdirSync(folder).filter((f) => /^w[35]-.*--.*\.webp$/.test(f));
+  expect(files.length).toBeGreaterThan(0);
+  for (const file of files) {
+    const [tale, node] = file.slice(0, -5).split('--');
+    const story = scriptOf(tale!);
+    expect(story.nodes[node!], file).toBeDefined();
+    expect(taleArt(story.id, node!), file).toEndWith('/' + file);
+  }
 });

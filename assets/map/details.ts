@@ -364,12 +364,15 @@ const after: Record<string, readonly [string, string]> = {
   post: ['m3-sign-gone', 'hung'],
   'boot-armor': ['q3-left-boot-guest', 'after'],
   'straw-stones': ['q3-straw-toll', 'after'],
+  'roof-mound': ['q3-roof-whistle', 'after'],
+  'glow-grass': ['q3-afraid-of-dark', 'after'],
+  'lm-cover': ['q5-letter-moves-in', 'after'],
   'straw-pile': ['q3-straw-toll', 'after'],
   'toll-sign': ['q5-already-paid', 'fixed'],
   'tiny-ox': ['q3-ox-day-off', 'hat'],
   'old-millstone': ['q3-not-flour', 'cross'],
 };
-export const normalKey = (key: string): string => key.replace(/^detail-(toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile|boot-armor)-(fixed|hat|cross|open|hung|after|missing)$/, 'detail-$1');
+export const normalKey = (key: string): string => key.replace(/^detail-(toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile|boot-armor|roof-mound|glow-grass|lm-cover)-(fixed|hat|cross|open|hung|after|missing)$/, 'detail-$1');
 
 export function detailOf(o: ZoneObject, done: readonly string[] = []): string | undefined {
   if (o.kind === 'foe') return;

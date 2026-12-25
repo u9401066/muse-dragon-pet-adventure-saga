@@ -24,6 +24,14 @@ import duckTreant from './duck-treant.webp';
 import duckTreantAwake from './duck-treant-awake.webp';
 import bootArmor from './boot-armor.webp';
 import bootArmorAfter from './boot-armor-after.webp';
+import roofMound from './roof-mound.webp';
+import roofMoundAfter from './roof-mound-after.webp';
+import keeperBook from './keeper-book.webp';
+import glowGrass from './glow-grass.webp';
+import glowGrassAfter from './glow-grass-after.webp';
+import snailBooks from './snail-books.webp';
+import lmCover from './lm-cover.webp';
+import writesSheets from './writes-sheets.webp';
 
 export const errandSheets: Record<string, Sheet> = {
   'detail-th-joan': { url: thJoan },
@@ -51,4 +59,13 @@ export const errandSheets: Record<string, Sheet> = {
   'detail-duck-treant-awake': { url: duckTreantAwake },
   'detail-boot-armor': { url: bootArmor },
   'detail-boot-armor-after': { url: bootArmorAfter },
+  'detail-roof-mound': { url: roofMound },
+  'detail-roof-mound-after': { url: roofMoundAfter },
+  'detail-keeper-book': { url: keeperBook },
+  'detail-glow-grass': { url: glowGrass },
+  'detail-glow-grass-after': { url: glowGrassAfter },
+  'detail-snail-books': { url: snailBooks },
+  'detail-lm-cover': { url: lmCover },
+  'detail-writes-sheets': { url: writesSheets },
+  'detail-lm-cover-after': { url: lmCover, words: { text: '不', x: 26, y: 14, size: 16 } },
 };
