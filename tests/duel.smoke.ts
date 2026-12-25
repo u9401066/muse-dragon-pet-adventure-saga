@@ -1,4 +1,5 @@
 /** Smoke／edge：回合規則、抽題、打亂選項、測繪題 */
+import { response } from '../assets/battle/recoil.ts';
 import { stream } from '../assets/battle/stream.ts';
 import { dragonFrame, scaleColors } from '../assets/dragon/battle.ts';
 import { dragonProfile } from '../assets/dragon/growth.ts';
@@ -134,6 +135,28 @@ test('smoke：護盾隨戰場縮放，命中點在幼龍前方，盾尖不伸入
         expect(shield.x).toBeLessThan(w * .54);
         expect(shield.y + 216 * shield.scale).toBeLessThanOrEqual(h);
         expect(shield.y - 216 * shield.scale).toBeGreaterThanOrEqual(0);
+      }
+    }
+  }
+});
+
+test('受擊：手機兩種站位都留得下末劍，懸空者不揚塵，下一招前能回穩', () => {
+  const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
+  for (const foe of foes) {
+    const fit = foeMeasure(foe.id, foe.height, 1024, 1024);
+    for (const [w, h] of [[320, 256], [390, 380], [812, 180]] as const) for (const small of [true, false]) {
+      const m = battleScale(w, h, small, fit, foe.lift);
+      const x = Math.min(w * (small ? .74 : .765), w * .96 - fit.widest * m);
+      const room = (w * .99 - x) / m - fit.widest;
+      let last = 0;
+      for (const [hit, limit] of [['singe', 235], ['cut', 150], ['slash', 245], ['breath', 400], ['finish', 490]] as const) {
+        const motion = response(hit, foe, room, fit.height);
+        const extent = motion.shift + motion.lean * fit.height * 1.018;
+        expect(extent).toBeGreaterThan(last);
+        expect(extent).toBeLessThanOrEqual(room + 1e-6);
+        expect(motion.hold + motion.duration).toBeLessThanOrEqual(limit);
+        if (foe.lift || hit === 'cut' || hit === 'singe') expect(motion.dust).toBe(0);
+        last = extent;
       }
     }
   }
