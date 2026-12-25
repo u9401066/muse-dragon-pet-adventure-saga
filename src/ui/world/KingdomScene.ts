@@ -1,4 +1,5 @@
 /** 王國：五個大區、海岸與王畿連成一片，每區從這頭走到那頭約五分鐘（docs/world-map.md） */
+import { Halo } from './halo.ts';
 import Phaser from 'phaser';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { lens } from '../../../assets/maps/expedition/scale.ts';
@@ -30,6 +31,8 @@ export class KingdomScene extends Phaser.Scene {
   private near: PlaceMark | null = null;
   private spot = -1;
   private mark: string | null = null;
+  /** 能進去、能停下來看的地方 */
+  private halos: { at: readonly [number, number]; halo: Halo }[] = [];
   private tick = 0;
   private stuck = 0;
   private stepped = 0;
@@ -50,6 +53,7 @@ export class KingdomScene extends Phaser.Scene {
     this.shimmer = this.add.graphics().setDepth(-8);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.3).setVisible(false);
+    this.halos = [...data.places.flatMap((q) => [q.at, ...(q.isle ? [q.isle] : [])].map((at) => ({ at, wide: 92, kind: 'door' as const }))), ...realm.spots.map((s) => ({ at: s.at, wide: 64, kind: 'folk' as const })), ...data.marks.map((m) => ({ at: m.at, wide: 56, kind: 'folk' as const }))].map(({ at, wide, kind }) => ({ at, halo: new Halo(this, kind, wide, still) }));
     this.blank = new Blank(this, 'kingdom-blank', W * S, H * S, FOG, 0.62);
     this.blank.image.setDepth(89990);
     // 舊存檔的足跡隔得比較開，讀檔時擦大一點，走過的路才連得起來
@@ -64,7 +68,9 @@ export class KingdomScene extends Phaser.Scene {
   private compose(first: boolean) {
     const cam = this.cameras.main, { dpr } = this.d;
     const { x, y } = this.party;
-    const { zoom, dx, dy } = this.country.camera(x, y, cam.width / dpr, cam.height / dpr);
+    const w = cam.width / dpr, h = cam.height / dpr, { zoom, dx, dy: down } = this.country.camera(x, y, w, h);
+    // 左下是旅伴框、右下是行動鈕：主角不可以被它們蓋住
+    const dy = Math.min(down, ((w / 2 + dx * zoom < 180 ? h - 350 : h - 235) - h / 2) / zoom);
     if (dpr * zoom < cam.zoom - .015) this.tick = 999;
     cam.setZoom(dpr * zoom).setFollowOffset(dx, dy);
     if (first) cam.centerOn(x - dx, y - dy);
@@ -126,6 +132,7 @@ export class KingdomScene extends Phaser.Scene {
     this.boat.setVisible(sea).setPosition(this.party.x, this.party.y + 16 + roll).setRotation(roll * 0.016).setDepth(this.party.y - 1);
     this.party.dragon.setAlpha(sea ? 0 : 1); this.party.guide.setAlpha(sea ? 0 : 1);
     this.country.update(time, this.party.x);
+    for (const { at: [a, b], halo } of this.halos) { const far = Math.hypot(a - p.x, b - p.y); halo.update(a * S, b * S, b * S - 40, far < 2, far < 90, time); }
     this.blank.wipe(this.party.x, this.party.y, 11 * S * (1 + boots.sight));
     if (!still && !hold.on) this.breathe(time);
     if ((this.tick += dt) < 140) return;

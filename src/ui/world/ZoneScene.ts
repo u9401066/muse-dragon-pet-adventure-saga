@@ -76,6 +76,8 @@ export class ZoneScene extends Phaser.Scene {
   private chests = new Map<string, Phaser.GameObjects.Image>();
   private near: Near | null = null;
   private halos: { o: ZoneObject; a: Actor | undefined; halo: Halo }[] = [];
+  /** 門口與出入口 */
+  private sills: { g: Gate; halo: Halo }[] = [];
   private marks: { pin: Pin; text: Phaser.GameObjects.Container }[] = [];
   private pins: Pin[] = [];
   /** 目標物件：不走動，也比較容易碰到 */
@@ -102,7 +104,7 @@ export class ZoneScene extends Phaser.Scene {
     const room = data.room ?? null;
     this.inspection.clear();
     this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
-    this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.marks = []; this.halos = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
+    this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.marks = []; this.halos = []; this.sills = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
     this.sight.length = 0;
     this.props ??= new Props(this.textures);
     this.props.make('air', drawAir); frameAir(this.textures);
@@ -362,13 +364,17 @@ export class ZoneScene extends Phaser.Scene {
       return [{ pin, text: this.add.container(0, 0, parts).setDepth(95000) }];
     });
   }
-  /** 人物與任務目標腳下的光環。房屋不畫；要靠自己找的線索也不畫，免得洩漏位置 */
+  /** 每個能互動的點都有光環，門口另外畫。要靠自己找的線索和別的東西一樣淡，免得洩漏位置；埋著的不畫 */
   private ring(): void {
-    for (const h of this.halos) h.halo.destroy();
+    for (const h of [...this.halos, ...this.sills]) h.halo.destroy();
+    this.sills = this.gates.map((g) => ({ g, halo: new Halo(this, 'door', 56, this.d.still) }));
     this.halos = this.map.objects.flatMap((o) => {
       const pin = this.pins.find((p) => p.id === o.id);
-      if (o.kind === 'building' || pin?.shy || this.underground(o) || (!pin && o.kind !== 'npc')) return [];
-      return [{ o, a: this.actors.find((e) => e.o === o), halo: new Halo(this, pin?.kind ?? 'folk', Math.max(pin ? 60 : 46, Math.min(120, (o.size?.[0] ?? 1) * TILE * 0.95)), this.d.still) }];
+      if (this.underground(o) || (o.kind === 'foe' && this.d.calmed.includes(o.id) && !pin)) return [];
+      // 進得去的房屋只亮門口；其他房屋亮在牆腳
+      if (o.kind === 'building' && this.gates.some((g) => g.id === o.door?.to || g.id === o.id)) return [];
+      const kind = pin && !pin.shy ? pin.kind : o.kind === 'foe' ? 'foe' : 'folk';
+      return [{ o, a: this.actors.find((e) => e.o === o), halo: new Halo(this, kind, o.kind === 'building' ? 60 : Math.max(pin ? 60 : 46, Math.min(120, (o.size?.[0] ?? 1) * TILE * 0.95)), this.d.still) }];
     });
   }
   private glow(time: number): void {
@@ -376,6 +382,7 @@ export class ZoneScene extends Phaser.Scene {
       const [w, h] = o.size ?? [1, 1], x = a ? a.img.x : (o.at[0] + w / 2) * TILE, y = a ? a.img.y - 1 : (o.at[1] + h) * TILE - 5;
       halo.update(x, y, (a ? a.img.depth : y) - 2, this.near?.id === o.id, a ? a.img.visible : true, time);
     }
+    for (const { g, halo } of this.sills) halo.update(g.x, g.y, g.y - 30, this.near?.id === g.id, true, time);
   }
   private spotOf(id: string): [number, number] | null {
     const top = (o: ZoneObject): [number, number] => [(o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, o.at[1] * TILE - 2];
