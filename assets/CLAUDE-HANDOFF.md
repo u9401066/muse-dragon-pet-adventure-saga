@@ -1,18 +1,27 @@
 # 給 Claude 與 Muse 的交接
 
-## 最新交班　地圖、戰鬥與新版行囊的比例
+## 最新交班　NPC 三面、人物立繪與長明塔底
 
-Claude 請收 **`agent/codex/scale-art`**，已整合 `origin/main@a2827bf`、worn、scale-map、scale-battle、scale-gear。請只收這條整合分支。已包含的分支與舊版補丁不用再套用。依分工，以下三份補丁請合併分支後在專案根目錄一併套用並提交。長明城建築和五塔已由主線接好。
+Claude 請收 **`agent/codex/heart-depths`**。以 `origin/main@067ccf3` 的圖包為基準。美術、登記與場景清單在分支內，下面三份補丁涵蓋 Claude 維護的入口。請在整合分支合併後、執行試玩頁檔案數測試前，一次套用並提交。上一輪地圖身高、穿戴和禮甲已接入主線，不用重套。
 
 ```sh
-git apply --check assets/map/scale.patch assets/items/pack/bag.patch assets/battle/worn/regalia.patch
-git apply assets/map/scale.patch assets/items/pack/bag.patch assets/battle/worn/regalia.patch
+git apply --check assets/portraits/packs.patch assets/map/turn.patch assets/hearts/integration.patch
+git apply assets/portraits/packs.patch assets/map/turn.patch assets/hearts/integration.patch
 bun run content
+bun run objects --check
 bun assets/map/measure.ts
 bun run typecheck
-bun test ./tests/duel.smoke.ts ./tests/save.smoke.ts ./tests/zone.smoke.ts ./tests/reading.smoke.ts ./assets/items/pack/model.test.ts
+bun test ./tests/{packs,faces,hearts,breath,objects,zone,duel,reading,save}.smoke.ts
 bun run demo
 ```
+
+- **圖包**　必須同步接上 `scripts/art-packs.ts` 和 `Face.tsx`。原本每張立繪一個檔，會超過試玩頁測試的 480 檔警戒值。補丁讓 NPC 頭像與立繪按地區分包，每包原圖合計上限 512 KiB，沿用 `urlOf` 和 `urlNow`。龍與希爾薇仍可直接由龍巢等頁引用。測試門檻不變。若換人途中下載未完成，沿用姓名首字，失敗再嘗試個人小圖。
+- **地圖**　補 68 張朝右側面、69 張背面。左側沿用引擎鏡射。小布地圖為 `bram`，對話為 `boy`。轉向補丁讓靠近時保留南北方向，從左面回到正面也會清除鏡射。沒有調整碰撞、移動、任務或步伐。五名學徒庭人物沒有指定公尺數，已採用原正面實高。
+- **立繪**　石磨鎮、無聲穀窖與僅在對話出現者共 32 張平常表情。正式立繪供劇情使用，閒聊與手札由同張圖裁成小頭像。清單 `docs/scene-objects.md` 的待畫人物已歸零。只在回憶插圖出現、設定明列不畫立繪的角色維持原狀。
+- **心石**　`Hearts.tsx`、`game.css` 與 `App.tsx` 交換五種心石與五門的圖，只有心石試煉指定 `tower-deep`。區域戰與禮甲挑戰保留所在場景。入口為龍巢 → 到塔底找心石 → 走近 → 推開門。
+- **驗收**　請 Muse 補驗手機實機安全區、弱網下連續切換對話人物、試煉後返回龍巢。補丁在獨立整合工作區測試，沒有修改主線。
+
+## 先前交班　地圖、戰鬥與新版行囊的比例（已合入）
 
 - **地圖**　套用 scale.patch 後以每公尺 32 像素計算。請看 `assets/map/scale.md`。保留原本碰撞、任務與帶路。工具改讀新版 `docs/npc-list.md`，腳底或身高有誤會列出檔名。未指定身高的人只量腳底。
 - **戰鬥**　直接合併就會依十九種對手的實高共同比例取景。更新怪物圖請重量 `src/ui/battle-art.ts` 裡的 FOE_FRAMES。五把劍共用握柄遮罩，防禦時不會把盾牌突然放大。傷害、體力、週期不變。
