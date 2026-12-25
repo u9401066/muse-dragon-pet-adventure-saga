@@ -4,8 +4,8 @@ import { grown } from '../../assets/dragon/battle.ts';
 import { useState } from 'react';
 import type { Foe } from '../content/schema.ts';
 import { awakened, BREATH, breathOf, BREATHS, idlest, vigor, type Breath } from '../engine/breath.ts';
-import { formOf, formsOf, heartsFor } from '../engine/hearts.ts';
-import { levelOf, nextStage, STAGE_NAME } from '../engine/growth.ts';
+import { deepEnough, formOf, formsOf, heartsFor } from '../engine/hearts.ts';
+import { AIR_AT, levelOf, nextStage, STAGE_NAME } from '../engine/growth.ts';
 import { berries, type GameAction, type Refusal, type Result } from '../save/actions.ts';
 import type { BookState } from '../save/book.ts';
 import type { DragonNeeds, DragonStage, SaveData } from '../save/types.ts';
@@ -15,7 +15,7 @@ import { ACTOR_ART, dragonActor } from './battle-art.ts';
 import { heartOf, itemById } from './content.ts';
 import { Purse, Stone } from './Hearts.tsx';
 import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
-import { Lineage } from './Lineage.tsx';
+import { bornText, Lineage } from './Lineage.tsx';
 import { DragonXP, useWas } from './Reward.tsx';
 
 export const dragonImage = (stage: DragonStage, expr = 'neutral', look = 'silver'): string =>
@@ -75,14 +75,14 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onDoors,
           <button type="button" className="quiet" onClick={onDoors}>到塔底找心石</button>
           {next.ready && (() => { const want = heartsFor(next.stage), form = chosen.length === want ? formOf(chosen) : undefined; return <>
             <p className="soft">選 {want} 顆{want > 1 ? '不同的' : ''}心石給牠。吃下哪一種，就長成哪一種樣子。</p>
-            <div className="friends">{BREATHS.filter((b) => dragon.hearts[b]).map((b) => <button key={b} type="button" className="quiet pickstone" aria-pressed={chosen.includes(b)} onClick={() => setChosen(chosen.includes(b) ? chosen.filter((x) => x !== b) : [...chosen, b].slice(-want))}><Stone breath={b} />{heartOf(b).stone}</button>)}</div>
-            {form && <p className="note">牠會長成{form.name}龍。以後還能用別的心石換樣子，不用怕選錯。</p>}
+            <div className="friends">{BREATHS.filter((b) => dragon.hearts[b] && deepEnough(save, next.stage, [b])).map((b) => <button key={b} type="button" className="quiet pickstone" aria-pressed={chosen.includes(b)} onClick={() => setChosen(chosen.includes(b) ? chosen.filter((x) => x !== b) : [...chosen, b].slice(-want))}><Stone breath={b} />{heartOf(b).stone}</button>)}</div>
+            {form && <p className="note">牠會長成{form.name}龍，{bornText(form)}以後還能用別的心石換樣子，不用怕選錯。</p>}
             <button type="button" className="go" disabled={!form} onClick={() => onEvolve(chosen)}>陪牠長大</button></>; })()}</div>}
         {!next && <button type="button" className="quiet" onClick={onDoors}>到塔底找心石</button>}
         <div className="grow"><h3>牠的五種氣息</h3>
-          <ul className="airs">{BREATHS.map((b) => { const { name, subject, color, wakes } = BREATH[b], v = vigor(save.progress.subjects[subject].mastery);
-            return <li key={b}><b style={{ color }}>{name}</b><span>喚醒{wakes}</span><i role="meter" aria-label={`${name}旺度`} aria-valuenow={v} aria-valuemin={0} aria-valuemax={5} style={{ color }}>{[1, 2, 3, 4, 5].map((n) => <u key={n} className={n <= v ? 'on' : ''} />)}</i></li>; })}</ul>
-          <p className="soft">{awake.length ? `牠已經記住了${awake.map((b) => BREATH[b].name).join('、')}。` : '多替失名者喚名，氣息就會越來越旺。'}{mate && `牠好久沒用${BREATH[breathOf(mate.kind)].name}了，找${mate.friend}練一場，會多得 1 顆星莓。`}</p>
+          <ul className="airs">{BREATHS.map((b) => { const { name, color, wakes } = BREATH[b], v = vigor(save, b), n = dragon.essence[b] ?? 0, to = AIR_AT[v];
+            return <li key={b}><b style={{ color }}>{name}</b><span>喚醒{wakes}</span><i role="meter" aria-label={`${name}等級`} aria-valuenow={v} aria-valuemin={0} aria-valuemax={5} style={{ color }}>{[1, 2, 3, 4, 5].map((n) => <u key={n} className={n <= v ? 'on' : ''} />)}</i><small>{to ? `${n}／${to}` : '練滿了'}</small></li>; })}</ul>
+          <p className="soft">打贏哪一種失名者，就練到哪一種氣息。{awake.length ? `牠已經記住了${awake.map((b) => BREATH[b].name).join('、')}。` : '練到 1 級，牠就會記住，塔底的門也會打開。'}{mate && `牠好久沒用${BREATH[breathOf(mate.kind)].name}了，找${mate.friend}練一場，會多得 1 顆星莓。`}</p>
           {looks.length > 1 && <div className="friends">{looks.map((l) => <button key={l.id} type="button" className="quiet" aria-pressed={l.id === dragon.look} onClick={() => act({ type: 'look', look: l.id })}>{l.name}</button>)}</div>}</div>
         {friends.length > 0 && <div className="grow"><h3>找夥伴練習</h3>
           <p className="soft">每位夥伴每天第一次練習贏了，會送你 1 顆星莓。</p>

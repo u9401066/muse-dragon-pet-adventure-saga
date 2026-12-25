@@ -1,11 +1,11 @@
 /** 技能樹（docs/growth.md）：希爾薇三條、幼龍五條。升級得到技能點，隨時可以全部收回重點 */
 import type { Perk } from '../content/schema.ts';
 import type { SaveData } from '../save/types.ts';
-import { awakened, BREATH, BREATHS, type Breath } from './breath.ts';
-import { levelOf } from './growth.ts';
+import { BREATH, BREATHS, type Breath } from './breath.ts';
+import { airOf, levelOf } from './growth.ts';
 
 export type Who = 'sylvie' | 'dragon';
-export interface Skill { id: string; name: string; /** 要幾點 */ cost: number; /** 做得到什麼 */ does: string; /** 是什麼樣子 */ text: string; perk?: Perk; /** 要先喚起這種氣息 */ breath?: Breath }
+export interface Skill { id: string; name: string; /** 要幾點 */ cost: number; /** 做得到什麼 */ does: string; /** 是什麼樣子 */ text: string; perk?: Perk; /** 哪一種氣息的法術 */ breath?: Breath; /** 那種氣息要先練到幾級 */ air?: number }
 export interface Branch { id: string; name: string; skills: readonly Skill[] }
 
 const of = (id: string, name: string, cost: number, kind: Perk['kind'], amount: number, does: string, text: string): Skill => ({ id, name, cost, does, text, perk: { kind, amount } });
@@ -34,19 +34,22 @@ export const SYLVIE: readonly Branch[] = [
     art('try-again', '錯了再想', 3, '每場第一次答錯，連續答對不會中斷', '「錯了，就寫下來。」她說，「然後再想一次。」'),
   ] },
 ];
-/** 第二、三格讓那種氣息的本事更強；第一格是牠本來就會的 */
-const pair = (b: Breath, one: [string, string, string], two: [string, string, string]): Branch => ({ id: b, name: BREATH[b].name, skills: [{ ...art(`${b}-1`, one[0], 1, one[1], one[2]), breath: b }, { ...art(`${b}-2`, two[0], 1, two[1], two[2]), breath: b }] });
+/** 五種法術。第一格學會以後，對哪一種對手都能放；第二、三格要那種氣息練得夠深 */
+export const SPELL: Record<Breath, string> = { fire: '燎原', wood: '回春', ice: '霜鎖', wind: '疾風', earth: '山壁' };
+/** 第三格要那種氣息練到幾級；第二格要 1 級 */
+export const DEEP = 3;
+const grow = (b: Breath, ...three: readonly [string, string, string][]): Branch => ({ id: b, name: BREATH[b].name, skills: three.map(([name, does, text], i) => ({ ...art(`${b}-${i + 1}`, name, i === 2 ? 2 : 1, does, text), breath: b, air: [0, 1, DEEP][i]! })) });
 export const DRAGON: readonly Branch[] = [
-  pair('fire', ['添柴', '火息多打一成五', '肚子裡的火，要慢慢加柴才會旺。'], ['爐心', '火息多打兩成', '牠學會把火聚在一起，不讓熱氣散掉。']),
-  pair('wood', ['發芽', '木息回復 9 點體力', '吐出來的風裡，有新葉子的味道。'], ['成蔭', '木息回復 12 點體力', '大樹下的影子，剛好夠兩個人休息。']),
-  pair('ice', ['結霜', '對手下一擊少四成力氣', '牠先在對手腳邊吐一層薄薄的霜。'], ['封河', '對手下一擊少五成力氣', '整條河都安靜下來，浪也停在半空中。']),
-  pair('wind', ['順風', '還回 1 顆星，連續答對多算 1 次', '風從背後推你一把。'], ['乘風', '還回 1 顆星，連續答對多算 2 次', '牠張開翅膀，讓風帶著大家往前。']),
-  pair('earth', ['落石', '立起土盾，再打 4 點', '盾牌立起來的時候，會掉幾顆小石頭。'], ['山牆', '立起土盾，再打 8 點', '牠用尾巴拍一下地，一整面牆就站起來了。']),
+  grow('fire', [SPELL.fire, '對誰都能放火息，之後兩題各再燒 6 點', '火落在地上不會馬上熄，還會沿著草尖往前跑。'], ['添柴', '之後兩題各再燒 9 點', '肚子裡的火，要慢慢加柴才會旺。'], ['爐心', '之後兩題各再燒 12 點', '牠學會把火聚在一起，不讓熱氣散掉。']),
+  grow('wood', [SPELL.wood, '對誰都能放木息，回復 10 點體力', '吐出來的風裡，有新葉子的味道。'], ['發芽', '木息回復 14 點體力', '石頭縫裡也冒出一點綠色。'], ['成蔭', '木息回復 20 點體力', '大樹下的影子，剛好夠兩個人休息。']),
+  grow('ice', [SPELL.ice, '對誰都能放冰息，對手下一擊少四成力氣', '牠先在對手腳邊吐一層薄薄的霜。'], ['結冰', '對手下一擊少五成力氣', '霜越結越厚，踩上去會喀喀響。'], ['封河', '對手下一擊少六成五力氣', '整條河都安靜下來，浪也停在半空中。']),
+  grow('wind', [SPELL.wind, '對誰都能放風息，還回 1 顆星，連續答對多算 1 次', '風從背後推你一把。'], ['乘風', '還回 1 顆星，連續答對多算 2 次', '牠張開翅膀，讓風帶著大家往前。'], ['滿帆', '還回 2 顆星，連續答對多算 2 次', '風把披風鼓得滿滿的，像一張帆。']),
+  grow('earth', [SPELL.earth, '對誰都能放土息，立起土盾，再打 4 點', '盾牌立起來的時候，會掉幾顆小石頭。'], ['落石', '立起土盾，再打 8 點', '牠用尾巴拍一下地，石頭就跳起來。'], ['山牆', '立起土盾，再打 14 點', '一整面牆從地底站起來，擋在你們前面。']),
 ];
 export const TREE: Record<Who, readonly Branch[]> = { sylvie: SYLVIE, dragon: DRAGON };
 
-/** 希爾薇從第 2 級起，每升一級得 1 點；幼龍每 5 級得 1 點 */
-export const earned = (who: Who, level: number): number => (who === 'sylvie' ? Math.max(0, level - 1) : Math.min(10, Math.floor(level / 5)));
+/** 希爾薇從第 2 級起，每升一級得 1 點；幼龍每 4 級得 1 點 */
+export const earned = (who: Who, level: number): number => (who === 'sylvie' ? Math.max(0, level - 1) : Math.min(20, Math.floor(level / 4)));
 
 /** 真正算數的技能：前一格要先學會，點數也要夠。舊存檔對不上的不算，點數自動還回來 */
 export function learned(who: Who, level: number, have: readonly string[]): Skill[] {
@@ -63,22 +66,27 @@ const stateOf = (save: SaveData, who: Who) => (who === 'sylvie' ? { level: save.
 export const skillsOf = (save: SaveData, who: Who): Skill[] => { const { level, have } = stateOf(save, who); return learned(who, level, have); };
 export const pointsLeft = (save: SaveData, who: Who): number => earned(who, stateOf(save, who).level) - skillsOf(save, who).reduce((n, s) => n + s.cost, 0);
 
-export type Gate = 'learned' | 'ready' | /** 要先學前一格 */ 'before' | /** 要先喚起氣息 */ 'breath' | /** 點數不夠 */ 'points';
+export type Gate = 'learned' | 'ready' | /** 要先學前一格 */ 'before' | /** 氣息還不夠熟 */ 'breath' | /** 點數不夠 */ 'points';
 export function gateOf(save: SaveData, who: Who, id: string): Gate | null {
   const have = new Set(skillsOf(save, who).map((s) => s.id)), branch = TREE[who].find((b) => b.skills.some((s) => s.id === id));
   if (!branch) return null;
   if (have.has(id)) return 'learned';
   const i = branch.skills.findIndex((s) => s.id === id), skill = branch.skills[i]!;
   if (i > 0 && !have.has(branch.skills[i - 1]!.id)) return 'before';
-  // 第二格要孩子真的答好那一類對手的題目，才打得開
-  if (skill.breath && i > 0 && !awakened(save).includes(skill.breath)) return 'breath';
+  // 後面兩格要真的常替那一種失名者喚名，才打得開
+  if (skill.breath && airOf(save.dragon.essence, skill.breath) < (skill.air ?? 0)) return 'breath';
   return skill.cost > pointsLeft(save, who) ? 'points' : 'ready';
 }
 /** 有點數，而且真的有東西可以學 */
 export const canLearn = (save: SaveData, who: Who): boolean => TREE[who].some((b) => b.skills.some((s) => gateOf(save, who, s.id) === 'ready'));
 
-/** 吐息以後另外發生的事：每種氣息各有一種，看學到第幾格 */
-export const GIFTS = { fire: [1.1, 1.15, 1.2], wood: [6, 9, 12], ice: [0.7, 0.6, 0.5], wind: [0, 1, 2], earth: [0, 4, 8] } as const satisfies Record<Breath, readonly [number, number, number]>;
-export const rankOf = (arts: readonly string[] | undefined, b: Breath): 0 | 1 | 2 => (arts?.includes(`${b}-2`) ? 2 : arts?.includes(`${b}-1`) ? 1 : 0);
-export const giftText = (arts: readonly string[] | undefined, b: Breath): string => { const r = rankOf(arts, b); return r === 0 ? BASE[b] : DRAGON[BREATHS.indexOf(b)]!.skills[r - 1]!.does; };
-const BASE: Record<Breath, string> = { fire: '火息多打一成', wood: '木息回復 6 點體力', ice: '對手下一擊少三成力氣', wind: '還回 1 顆星', earth: '立起一面土盾' };
+/** 吐息以後另外發生的事：火是之後每題再燒幾點，木是回復體力，冰是對手剩下的力氣，風是連續答對多算幾次，土是再打幾點 */
+export const GIFTS = { fire: [4, 6, 9, 12], wood: [6, 10, 14, 20], ice: [0.7, 0.6, 0.5, 0.35], wind: [0, 1, 2, 2], earth: [0, 4, 8, 14] } as const satisfies Record<Breath, readonly [number, number, number, number]>;
+/** 餘火燒幾題 */
+export const BURN = 2;
+export const rankOf = (arts: readonly string[] | undefined, b: Breath): 0 | 1 | 2 | 3 => { let n = 0; while (n < 3 && arts?.includes(`${b}-${n + 1}`)) n++; return n as 0 | 1 | 2 | 3; };
+/** 這一口龍息會發生什麼事，戰鬥中寫在法術下面 */
+export function giftText(arts: readonly string[] | undefined, b: Breath): string {
+  const r = rankOf(arts, b);
+  return { fire: `之後兩題各再燒 ${GIFTS.fire[r]} 點`, wood: `回復 ${GIFTS.wood[r]} 點體力`, ice: `對手下一擊少${['三成', '四成', '五成', '六成五'][r]}力氣`, wind: `還回 ${r === 3 ? 2 : 1} 顆星${GIFTS.wind[r] ? `，連續答對多算 ${GIFTS.wind[r]} 次` : ''}`, earth: `立起土盾${GIFTS.earth[r] ? `，再打 ${GIFTS.earth[r]} 點` : ''}` }[b];
+}

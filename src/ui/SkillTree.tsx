@@ -1,6 +1,6 @@
 /** 技能樹：獨立一頁，左右換人。點一格看說明，點「學會」用掉技能點；隨時可以全部重點（docs/growth.md） */
 import { useLayoutEffect, useRef, useState } from 'react';
-import { awakened, BREATH } from '../engine/breath.ts';
+import { BREATH } from '../engine/breath.ts';
 import { levelOf } from '../engine/growth.ts';
 import { type Branch, canLearn, gateOf, pointsLeft, type Skill, skillsOf, TREE, type Who } from '../engine/skilltree.ts';
 import type { GameAction } from '../save/actions.ts';
@@ -9,7 +9,7 @@ import { SKILL_ART } from './art-list.ts';
 import { sound } from './audio.ts';
 import { Face } from './Face.tsx';
 
-const NEXT: Record<Who, string> = { sylvie: '每升一級，得到 1 點', dragon: '每升 5 級，得到 1 點' };
+const NEXT: Record<Who, string> = { sylvie: '每升一級，得到 1 點', dragon: '每升 4 級，得到 1 點' };
 
 export function SkillTree({ save, alone, act, onClose }: { save: SaveData; /** 還沒遇見幼龍 */ alone: boolean; act: (a: GameAction) => { refused?: unknown }; onClose: () => void }) {
   const [who, setWho] = useState<Who>(alone || canLearn(save, 'sylvie') || !canLearn(save, 'dragon') ? 'sylvie' : 'dragon');
@@ -18,7 +18,7 @@ export function SkillTree({ save, alone, act, onClose }: { save: SaveData; /** �
   const branches = TREE[who], open = branches.flatMap((b) => b.skills.map((s, i) => ({ s, b, i })));
   const now = open.find((o) => o.s.id === pick) ?? open.find((o) => gateOf(save, who, o.s.id) === 'ready') ?? open[0]!;
   const gate = gateOf(save, who, now.s.id);
-  const why = { learned: '已經學會了。', ready: '', before: `要先學會「${now.b.skills[now.i - 1]?.name ?? ''}」。`, breath: now.s.breath ? `要先喚起${BREATH[now.s.breath].name}。多答對${BREATH[now.s.breath].wakes}失名者的題目，就會喚起。` : '', points: `還差 ${now.s.cost - left} 點。` };
+  const why = { learned: '已經學會了。', ready: '', before: `要先學會「${now.b.skills[now.i - 1]?.name ?? ''}」。`, breath: now.s.breath ? `${BREATH[now.s.breath].name}要先練到 ${now.s.air} 級。多替${BREATH[now.s.breath].wakes}失名者找回名字。` : '', points: `還差 ${now.s.cost - left} 點。` };
   /** 樹從下面往上長，畫面放不下時先看樹根 */
   const trunk = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => { if (trunk.current) trunk.current.scrollTop = trunk.current.scrollHeight; }, [who]);
@@ -42,6 +42,5 @@ export function SkillTree({ save, alone, act, onClose }: { save: SaveData; /** �
       ? <button type="button" className="quiet" onClick={() => { act({ type: 'unlearn', who }); setSure(false); setPick(null); }}>確定，全部重點</button>
       : <button type="button" className="quiet" onClick={() => setSure(true)}>重新點過</button>)}
       <button type="button" className="quiet" onClick={onClose}>闔上</button></div>
-    {who === 'dragon' && awakened(save).length === 0 && <p className="soft">第二格要先喚起氣息，才學得會。</p>}
   </section>;
 }

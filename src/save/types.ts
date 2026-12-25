@@ -97,6 +97,8 @@ export type TextSize = (typeof TEXT_SIZES)[number];
 /** 一條長路上的位置：x 沿著大路、off 是離開大路多遠、max 走過最遠處、depths 十條岔路各走到多深 */
 export interface RoadMark { x: number; off: number; max: number; depths: number[] }
 export type Heartstones = Partial<Record<Breath, number>>;
+/** 各種氣息的累計經驗 */
+export type Essence = Partial<Record<Breath, number>>;
 /** 一道門的進度：過了幾層（0–2）、總共拿過幾顆、上次拿到的日期 */
 export interface Trial { layer: number; won: number; last: string }
 export interface SaveData {
@@ -107,8 +109,10 @@ export interface SaveData {
     stage: DragonStage;
     /** 目前的外觀（engine/breath.ts 的 LOOKS） */
     look: string;
-    /** 已喚起的氣息，決定能換哪些外觀 */
+    /** 舊存檔已經喚起的氣息，門一直開著 */
     breaths: Breath[];
+    /** 每種氣息的經驗：替那一種失名者找回名字得來（growth.ts 的 AIR_AT） */
+    essence: Essence;
     /** 手上的心石，進化或換樣子時用掉 */
     hearts: Heartstones;
     /** 已經換過、可以隨時換回來的外觀；銀白不用記 */
@@ -218,7 +222,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
       name: '小傢伙',
       stage: 'hatchling',
       look: 'silver',
-      breaths: [], hearts: {}, forms: [], arts: [],
+      breaths: [], essence: {}, hearts: {}, forms: [], arts: [],
       needs: { hunger: 80, energy: 80, mood: 70, bond: 10 },
       xp: 0,
       location: 'long-chao',

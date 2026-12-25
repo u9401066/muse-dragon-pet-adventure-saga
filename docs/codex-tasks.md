@@ -153,3 +153,23 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 - 緋紅披巾要保留。不要畫吐出來的火或冰，由程式加。
 - 進戰鬥時依 `save.dragon.look` 換圖，沒有圖就用銀白本色；`BattleInit` 需要多傳一個外觀欄位。
 
+## C16 技能圖示與五種法術（C15 留給走路畫面）
+
+規則見 [`growth.md`](growth.md)。遊戲現在用文字方塊和程式畫的粒子，圖放進去就會換上。
+
+**一、技能圖示 30 張**：`assets/ui/skills/<代號>.webp`，128 × 128，透明底，墨線加淡彩，像羊皮紙上的木刻章。縮到 32 像素仍要認得出來。圖裡不要有字和數字。放好後執行 `bun run content` 就會登記。
+
+| 代號 | 畫什麼 |
+|---|---|
+| `fire-1`、`fire-2`、`fire-3` | 草尖上往前跑的火；添進火裡的木柴；整片天邊的火光 |
+| `wood-1`、`wood-2`、`wood-3` | 風裡的一片新葉；石縫冒出的芽；一棵大樹的樹蔭 |
+| `ice-1`、`ice-2`、`ice-3` | 腳邊的一圈霜；冰上的裂紋；封起來的河面 |
+| `wind-1`、`wind-2`、`wind-3` | 推著人的一陣風；張開的龍翼；捲成一圈的羽毛 |
+| `earth-1`、`earth-2`、`earth-3` | 立起的石壁；落下的小石頭；連成一線的山 |
+| `dawn-drill`、`first-step`、`slant-moon`、`breathe-together`、`full-moon` | 晨光裡的劍；往前跨的一步；斜斜一道月牙劍光；劍與龍的吐息；劍光畫成的圓月 |
+| `stand-firm`、`look-first`、`no-retreat`、`look-twice`、`shield-wall` | 站穩的靴子；一隻眼睛；插在地上的盾；回頭看的兩隻眼睛；並排的盾 |
+| `lead-way`、`count-beats`、`sharp-eyes`、`far-gaze`、`try-again` | 指路的手；打拍子的木棒；葉子後的莓果；高處遠望的人；擦掉重寫的一行 |
+
+**二、五種法術的特效**：`assets/battle/spells/<fire|wood|ice|wind|earth>.webp`，一排六格，每格 256 × 256，透明底。火＝貼地燒過去；木＝嫩葉繞著主角一圈；冰＝從對手腳邊結起來；風＝弧形的風帶著羽毛；土＝石塊從地面立起。先交 `fire` 一張確認方向，接線由 Claude 做。
+
+不要照抄其他遊戲的技能圖示。

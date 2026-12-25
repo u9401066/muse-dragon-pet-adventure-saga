@@ -47,9 +47,9 @@ export function Hearts({ save, today, at, won, onAt, onEnter, onClose }: {
     <div className="scroll"><h2>塔底的五道門</h2>
       <p>長明塔底下，龍蛋睡過的地方，有五道門。每道門往下三層，最底下結著一顆心石。希爾薇說，以前的龍想長大，都得自己走下去拿。</p>
       <Purse hearts={save.dragon.hearts} />
-      <ul className="doors">{BREATHS.map((b) => { const h = heartOf(b), { name, color, wakes } = BREATH[b], door = doorOf(save, b, today), t = trialOf(save, b), p = save.progress.subjects[BREATH[b].subject];
+      <ul className="doors">{BREATHS.map((b) => { const h = heartOf(b), { name, color, wakes } = BREATH[b], door = doorOf(save, b, today), t = trialOf(save, b);
         return <li key={b}><img className="gate" src={DOORS[b]} alt="" /><div><b style={{ color }}>{h.door}</b>
-          <span>{door === 'shut' ? (p.answered < 30 ? `幼龍還沒記住${name}。再幫${wakes}失名者答 ${30 - p.answered} 題` : `幼龍還沒記住${name}。答對率到六成，門就會開`) : door === 'open' ? (t.layer ? `停在${DEPTH[t.layer]}` : t.won ? '又結出一顆新的心石' : '門開了一條縫') : WAIT[door]}</span></div>
+          <span>{door === 'shut' ? `幼龍還沒記住${name}。去替${wakes}失名者找回名字，${name}練到 1 級，門就會開` : door === 'open' ? (t.layer ? `停在${DEPTH[t.layer]}` : t.won ? '又結出一顆新的心石' : '門開了一條縫') : WAIT[door]}</span></div>
           <button type="button" className="quiet" disabled={door === 'shut'} onClick={() => onAt(b)}>走近</button></li>; })}</ul>
       <p className="soft">每道門一天最多拿一顆。拿過的門，下次會再難一點。</p></div>
     <button type="button" className="go" onClick={onClose}>回龍巢</button></section>;

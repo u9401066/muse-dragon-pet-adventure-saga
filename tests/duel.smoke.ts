@@ -6,14 +6,16 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
-import { answer, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, NEW_TEAM, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
+import { answer, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, NEW_TEAM, newDuel, shuffleChoices, spellPower, spellsOf, type Team, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
 import { bladeClip, ACTOR_ART, HEIGHT, FOES, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS, perksOf } from '../src/engine/gear.ts';
 import { canLearn, earned, gateOf, learned, pointsLeft, TREE } from '../src/engine/skilltree.ts';
-import { breathBase } from '../src/engine/battle.ts';
+import { BREATH_BASE, breathBase, slashDamage } from '../src/engine/battle.ts';
 import { bareSlots, defaultSave } from '../src/save/types.ts';
 import type { Foe } from '../src/content/schema.ts';
+import { BREATHS, breathOf, type Breath } from '../src/engine/breath.ts';
+import { GROWN } from '../src/ui/flow.ts';
 import { FOE_ART } from '../src/ui/world/figures.ts';
 import { HIT_MATERIALS } from '../assets/battle/impact.ts';
 import { FINALE, GATE, GUARD, REGALIA, regaliaGuard, regaliaState } from '../assets/battle/worn/regalia.ts';
@@ -225,7 +227,7 @@ test('edge：少年龍第三題放龍息，羊皮飛龍和帳頁仍有下一回�
   const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
   for (const foe of foes.filter((f) => ['parchment-wyvern', 'loose-page'].includes(f.id))) {
     const perks = { ...NO_PERKS, slash: .15, breath: .15 };
-    let duel = newDuel(foe.hp, { stage: 'juvenile', mastery: 100, hunger: 100, sylvieLevel: 3, perks });
+    let duel = newDuel(foe.hp, { stage: 'juvenile', mastery: 60, hunger: 100, sylvieLevel: 3, perks });
     for (let i = 0; i < 3; i++) duel = answer(duel, true, { difficulty: 1 }, foe, .5).next;
     const fire = cast(duel, 'breath', foe);
     expect(fire.dealt).toBeGreaterThan(50);
@@ -402,14 +404,15 @@ test('同一階段裡每升一級，龍息都長一點；進化仍然跳得最�
   expect(breathBase('hatchling', 1)).toBe(15);
   for (let l = 2; l <= 10; l++) expect(breathBase('hatchling', l)).toBeGreaterThan(breathBase('hatchling', l - 1));
   // 還沒進化就停在差距的四成
-  expect(breathBase('hatchling', 30)).toBe(21);
+  expect(breathBase('hatchling', 30)).toBeCloseTo(22.6);
   expect(breathBase('juvenile', 10) - breathBase('hatchling', 10)).toBeGreaterThan(breathBase('hatchling', 10) - breathBase('hatchling', 1));
-  expect(breathBase('ancient', 99)).toBe(140);
+  expect(breathBase('ancient', 99)).toBe(BREATH_BASE.ancient);
 });
 
 test('五種氣息各有一種餘威', () => {
   const d = { ...newDuel(500), hp: 50, stars: 3 }, use = (kind: Foe['kind']) => cast(d, 'breath', { period: 3, kind });
-  expect(use('stone').dealt).toBeGreaterThan(use('paper').dealt);
+  const burning = use('stone').next, once = answer(burning, false, { difficulty: 1 }, { period: 3, power: 1 }, 0), twice = answer(once.next, false, { difficulty: 1 }, { period: 3, power: 1 }, 0);
+  expect([burning.burn, once.burnt, twice.burnt, twice.next.burn, burning.foeHp - twice.next.foeHp]).toEqual([2, 4, 4, 0, 8]);
   expect(use('paper').next.hp).toBe(56);
   expect(use('wild').next.stars).toBe(1);
   expect(use('relic').next.shield).toBe(true);
@@ -420,14 +423,14 @@ test('五種氣息各有一種餘威', () => {
 test('技能樹：一格一格往上學，點數不夠或前一格沒學都不行，可以全部重點', () => {
   const save = defaultSave('小米', 3);
   save.sylvie.level = 5; save.dragon.xp = xpAt(10);
-  expect([earned('sylvie', 1), earned('sylvie', 5), earned('dragon', 4), earned('dragon', 10), earned('dragon', 99)]).toEqual([0, 4, 0, 2, 10]);
+  expect([earned('sylvie', 1), earned('sylvie', 5), earned('dragon', 3), earned('dragon', 10), earned('dragon', 99)]).toEqual([0, 4, 0, 2, 20]);
   expect(gateOf(save, 'sylvie', 'first-step')).toBe('before');
   save.sylvie.skills = ['dawn-drill', 'first-step', 'slant-moon'];
   expect([pointsLeft(save, 'sylvie'), gateOf(save, 'sylvie', 'breathe-together'), gateOf(save, 'sylvie', 'stand-firm')]).toEqual([0, 'points', 'points']);
-  // 龍的第二格要先答好那一類對手的題目
+  // 龍的第二、三格要先把那種氣息練熟
   save.dragon.arts = ['ice-1'];
   expect(gateOf(save, 'dragon', 'ice-2')).toBe('breath');
-  save.dragon.breaths = ['ice'];
+  save.dragon.essence = { ice: 60 };
   expect([gateOf(save, 'dragon', 'ice-2'), canLearn(save, 'dragon'), gateOf(save, 'dragon', 'nothing')]).toEqual(['ready', true, null]);
   // 舊存檔跳著學的不算，點數自動還回來
   expect(learned('sylvie', 15, ['slant-moon', 'stand-firm']).map((s) => s.id)).toEqual(['stand-firm']);
@@ -444,9 +447,48 @@ test('技能樹學到的本事，戰鬥裡真的有用', () => {
   const slip = (arts: string[]) => { const d = answer({ ...newDuel(500, team(...arts)), streak: 4, answered: 4, correct: 4 }, false, q, foe, 0).next; return [d.streak, answer({ ...d, turn: 0 }, false, q, foe, 0).next.streak]; };
   expect([slip([]), slip(['try-again'])]).toEqual([[0, 0], [4, 0]]);
   const gift = (kind: Foe['kind'], ...arts: string[]) => cast({ ...newDuel(500, team(...arts)), hp: 50, stars: 3 }, 'breath', { period: 3, kind });
-  expect(gift('paper', 'wood-1', 'wood-2').next.hp).toBe(62);
+  expect(gift('paper', 'wood-1', 'wood-2').next.hp).toBe(64);
   expect(gift('wild', 'wind-1').next.streak).toBe(1);
   expect(gift('relic', 'earth-1').dealt).toBe(gift('relic').dealt + 4);
   expect(timeout(gift('sea', 'ice-1', 'ice-2').next, foe).taken).toBe(5);
-  expect(gift('stone', 'fire-1', 'fire-2').dealt).toBeGreaterThan(gift('stone').dealt);
+  expect(answer(gift('stone', 'fire-1', 'fire-2').next, true, q, foe, 0).burnt).toBe(9);
+  expect(gateOf({ ...defaultSave('小米', 3), dragon: { ...defaultSave('小米', 3).dragon, xp: xpAt(40), arts: ['fire-1', 'fire-2'], essence: { fire: 299 } } }, 'dragon', 'fire-3')).toBe('breath');
+});
+
+describe('龍的法術', () => {
+  const at = (team: Partial<Team>, stars = 5) => ({ ...newDuel(900, { ...NEW_TEAM, stage: 'juvenile', mastery: 40, ...team }), hp: 40, stars }), ox = { period: 3, power: 10, kind: 'stone' as const };
+  test('沒學法術只吐得出牠缺的氣息；學會以後可以自己選，但牠缺的那種打得最重', () => {
+    expect(cast(at({}), 'breath', ox, 'wood').next.stars).toBe(5);
+    const d = at({ arts: ['wood-1'] }), heal = cast(d, 'breath', ox, 'wood'), born = cast(d, 'breath', ox);
+    expect([spellsOf(d.team, 'fire'), heal.next.hp, born.next.burn]).toEqual([['fire', 'wood'], 50, 2]);
+    expect(born.dealt).toBeGreaterThan(heal.dealt);
+  });
+  test('每種氣息看自己的力道；冷門的氣息練得深，打得就重', () => {
+    const team = { ...NEW_TEAM, arts: ['ice-1'], force: { fire: 0, ice: 100 } };
+    expect(spellPower(team, 'ice', undefined)).toBe(30); expect(spellPower(team, 'fire', undefined)).toBe(15);
+  });
+  test('進化值得：同樣等級，單氣息比銀白強，雙氣息合擊多一種本事', () => {
+    const hit = (attuned: readonly Breath[]) => cast(at({ attuned }), 'combo', ox), plain = hit([]), one = hit(['fire']), two = hit(['fire', 'earth']);
+    expect(one.dealt).toBeGreaterThan(plain.dealt * 1.1);
+    expect([plain.next.burn, one.next.burn, one.next.shield, two.next.burn, two.next.shield]).toEqual([0, 2, false, 2, true]);
+  });
+  test('龍的一口比希爾薇一劍重；越長大差得越多', () => {
+    const ratio = (stage: Team['stage'], sylvieLevel: number) => spellPower({ ...NEW_TEAM, stage, mastery: 50 }, 'fire', 'fire') / slashDamage({ difficulty: 2, sylvieLevel, streak: 0 });
+    const all = [ratio('hatchling', 1), ratio('juvenile', 6), ratio('young', 12), ratio('adult', 20), ratio('ancient', 30)];
+    expect(all[0]).toBeGreaterThan(1.3); for (let i = 1; i < all.length; i++) expect(all[i]!).toBeGreaterThan(all[i - 1]!);
+  });
+});
+
+test('對手跟著龍長：第一次遇到長得慢，再來練習長得快；普通孩子每個階段都好打，也不會一口結束', () => {
+  const foes = foeFileSchema.parse(JSON.parse(readFileSync(`${import.meta.dir}/../src/content/foes.json`, 'utf8'))).foes, kid = KIDS[1]!;
+  const at = { juvenile: [16, 6, 1], young: [32, 11, 2], adult: [62, 17, 3], ancient: [85, 22, 5] } as const;
+  for (const [stage, [level, sylvieLevel, kinds]] of Object.entries(at)) {
+    const s = stage as keyof typeof at, go = (perks: typeof NO_PERKS) => foes.map((f) => {
+      const own = [breathOf(f.kind), ...BREATHS.filter((b) => b !== breathOf(f.kind))].slice(0, kinds);
+      return measure({ ...f, hp: Math.round(f.hp * GROWN[s][1]) }, { ...NEW_TEAM, stage: s, level, sylvieLevel, mastery: 60, attuned: own, arts: BREATHS.map((b) => `${b}-1`), perks }, kid, 40);
+    }), runs = go({ ...NO_PERKS, slash: 0.15, breath: 0.08, stars: 1 }), bare = go(NO_PERKS);
+    const mean = (k: 'win' | 'asked') => runs.reduce((n, r) => n + r[k], 0) / runs.length;
+    expect(mean('win')).toBeGreaterThan(0.9); expect(bare.reduce((n, r) => n + r.win, 0) / bare.length).toBeGreaterThan(0.75); expect(mean('asked')).toBeGreaterThan(4.5); expect(mean('asked')).toBeLessThan(10);
+    expect(GROWN[s][0]).toBeLessThan(GROWN[s][1]);
+  }
 });

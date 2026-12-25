@@ -371,7 +371,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           setOverlay(o.o.shop ? { kind: 'shop', id: o.o.shop } : o.o.forge ? { kind: 'forge' } : null);
         }} />}
       {o?.kind === 'road' && save && world && <RoadEncounter encounter={o.encounter} world={world} save={save}
-        height={Math.round(stage.current!.clientHeight * 0.45)} team={teamFor(save, o.encounter.foe.id)} onAnswer={(q, choice) => act({ type: 'answer', id: q.id, choice }).gains} onLeave={(lost) => { setOverlay(null); if (lost) battle.retreat(); }} />}
+        height={Math.round(stage.current!.clientHeight * 0.45)} team={teamFor(save, o.encounter.foe.id)} onAnswer={(q, choice) => act({ type: 'answer', id: q.id, choice }).gains} onWin={() => act({ type: 'win', foe: o.encounter.foe.id, road: true }).gains} onLeave={(lost) => { setOverlay(null); if (lost) battle.retreat(); }} />}
       {o?.kind === 'ask' && foe && (
         <section className="sheet low">
           <h2>{foe.name}</h2><Challenge foe={foe} hard={isTooHard(foe.level, grade)} /><p>{foe.intro}</p>

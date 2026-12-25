@@ -1,7 +1,9 @@
 /** 存檔驗證與遷移。舊版逐版升級；讀不懂的存檔一律保留原檔、不覆寫 */
 import { z } from 'zod';
-import { lightsOf } from '../engine/growth.ts';
-import { BREATHS, looksFor } from '../engine/breath.ts';
+import met from '../content/foes.json' with { type: 'json' };
+import { AIR_AT, AIR_XP, lightsOf } from '../engine/growth.ts';
+import { BREATH, breathOf, BREATHS, looksFor } from '../engine/breath.ts';
+import type { Foe } from '../content/schema.ts';
 import { defaultSave, SLOTS, SUBJECTS, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
 
 const count = z.number().int().nonnegative();
@@ -17,7 +19,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
   dragon: z.object({
     name: z.string().min(1),
     stage: z.enum(['egg', 'hatchling', 'juvenile', 'young', 'adult', 'ancient']),
-    look: z.string().default('silver'), breaths: z.array(z.enum(BREATHS)).default([]), hearts: z.record(z.enum(BREATHS), count).default({}), forms: z.array(z.string()).default([]), arts: z.array(z.string()).default([]),
+    look: z.string().default('silver'), breaths: z.array(z.enum(BREATHS)).default([]), essence: z.record(z.enum(BREATHS), count).default({}), hearts: z.record(z.enum(BREATHS), count).default({}), forms: z.array(z.string()).default([]), arts: z.array(z.string()).default([]),
     needs: z.object({ hunger: pct, energy: pct, mood: pct, bond: pct }),
     xp: count,
     location: z.enum(['zong-he-kong-jian', 'cheng-bao-shu-fang', 'yi-shi-ting', 'zhuang-bei-jian', 'mo-fa-ta', 'ai-kou', 'jiao-yi-ting', 'long-chao', 'mou-xian-di-tu']),
@@ -98,6 +100,15 @@ export function parseSave(raw: unknown): SaveData {
   if (!('lampBase' in obj(data.progress)) && save.progress.lighthouses > 0)
     save.progress.lampBase = { grade: save.player.grade, count: Math.min(5, save.progress.lighthouses) };
   save.progress.lighthouses = lightsOf(save);
+  // 氣息經驗之前的存檔：照找回過的名字與平常答題的成績換算，已經開的門、練出來的旺度都不會少
+  if (!('essence' in obj(data.dragon))) {
+    const old = save.dragon.breaths = BREATHS.filter((b) => { const p = save.progress.subjects[BREATH[b].subject]; return save.dragon.breaths.includes(b) || (p.answered >= 30 && p.correct / p.answered >= 0.6); });
+    for (const b of BREATHS) {
+      const names = met.foes.filter((f) => save.progress.restored.includes(f.id) && breathOf(f.kind as Foe['kind']) === b).length * AIR_XP.first, deep = Math.min(5, Math.floor(save.progress.subjects[BREATH[b].subject].mastery / 20));
+      const n = Math.max(names, deep ? AIR_AT[deep - 1]! : 0, old.includes(b) ? AIR_AT[0] : 0);
+      if (n) save.dragon.essence[b] = n;
+    }
+  }
   // 心石之前的存檔：當時記住氣息就能換的樣子，全部留給孩子
   if (!('forms' in obj(data.dragon))) save.dragon.forms = looksFor(save).flatMap((l) => (l.id === 'silver' ? [] : [l.id]));
   return save;

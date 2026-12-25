@@ -2,7 +2,7 @@
 import type { Foe } from '../content/schema.ts';
 import type { DragonStage, SaveData, Subject } from '../save/types.ts';
 import { KIND_SUBJECT } from './foe.ts';
-import { passed, STAGES } from './growth.ts';
+import { airOf, STAGES } from './growth.ts';
 
 export const BREATHS = ['fire', 'wood', 'ice', 'wind', 'earth'] as const;
 export type Breath = (typeof BREATHS)[number];
@@ -16,11 +16,12 @@ export const BREATH: Record<Breath, BreathInfo> = {
 };
 export const breathOf = (kind: Foe['kind']): Breath => BREATHS.find((b) => BREATH[b].subject === KIND_SUBJECT[kind])!;
 
-/** 旺度 0–5：熟練度每 20 一級，只給畫面用；傷害照 breathDamage 連續計算 */
-export const vigor = (mastery: number): number => Math.min(5, Math.max(0, Math.floor(mastery / 20)));
-
-/** 已喚起的氣息。喚起過就一直算數，之後答對率下降也不收回 */
-export const awakened = (save: SaveData): Breath[] => BREATHS.filter((b) => save.dragon.breaths.includes(b) || passed(save.progress.subjects[BREATH[b].subject]));
+/** 旺度 0–5 就是那種氣息的等級 */
+export const vigor = (save: SaveData, b: Breath): number => airOf(save.dragon.essence, b);
+/** 已喚起的氣息：練到 1 級，塔底的門就會開 */
+export const awakened = (save: SaveData): Breath[] => BREATHS.filter((b) => save.dragon.breaths.includes(b) || airOf(save.dragon.essence, b) >= 1);
+/** 龍息的力道 0–100：一半看平常答得好不好，一半看這種氣息練到幾級 */
+export const forceOf = (save: SaveData, b: Breath): number => save.progress.subjects[BREATH[b].subject].mastery / 2 + vigor(save, b) * 10;
 
 /** 最久沒用的氣息；全都一樣久時沒有 */
 export function idlest(breathed: SaveData['progress']['breathed']): Breath[] {
@@ -31,7 +32,7 @@ export function idlest(breathed: SaveData['progress']['breathed']): Breath[] {
 export interface Look { id: string; name: string; from: DragonStage; /** 指定的氣息；數字表示任意幾種 */ needs: readonly Breath[] | number }
 const one = (id: string, name: string, b: Breath): Look => ({ id, name, from: 'juvenile', needs: [b] });
 const two = (id: string, name: string, a: Breath, b: Breath): Look => ({ id, name, from: 'young', needs: [a, b] });
-/** 外觀只供收藏，不影響強弱。名稱沿用 Codex 的進化圖（assets/ref/dragon-subject-lineages.webp） */
+/** 樣子決定本命氣息（attuned）：那幾種氣息的法術更強，合擊時一起發動。名稱沿用 Codex 的進化圖（assets/ref/dragon-subject-lineages.webp） */
 export const LOOKS: readonly Look[] = [
   { id: 'silver', name: '銀白', from: 'egg', needs: 0 },
   one('frost', '霜晶', 'ice'), one('rock', '磐岩', 'earth'), one('flame', '赤焰', 'fire'), one('cloud', '流雲', 'wind'), one('branch', '森枝', 'wood'),
@@ -39,6 +40,11 @@ export const LOOKS: readonly Look[] = [
   two('sandstorm', '飛砂', 'earth', 'wind'), two('banyan', '古榕', 'earth', 'wood'), two('thunder', '雷霆', 'fire', 'wind'), two('maple', '丹楓', 'fire', 'wood'), two('blossom', '櫻風', 'wind', 'wood'),
   { id: 'starry', name: '星紋', from: 'adult', needs: 3 }, { id: 'aurora', name: '極光', from: 'adult', needs: 4 }, { id: 'myriad', name: '萬象', from: 'adult', needs: 5 },
 ];
+/** 本命氣息。星紋以上不指定種類，就用練得最深的那幾種 */
+export function attuned(save: SaveData): Breath[] {
+  const needs = LOOKS.find((l) => l.id === save.dragon.look)?.needs ?? 0;
+  return typeof needs !== 'number' ? [...needs] : [...BREATHS].sort((a, b) => (save.dragon.essence[b] ?? 0) - (save.dragon.essence[a] ?? 0)).slice(0, needs);
+}
 /** 心石之前的舊規則：記住氣息就能換。只用來轉換舊存檔，現在的規則在 hearts.ts */
 export function looksFor(save: SaveData): Look[] {
   const have = awakened(save), stage = STAGES.indexOf(save.dragon.stage);

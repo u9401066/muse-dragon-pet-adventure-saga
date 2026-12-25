@@ -4,7 +4,7 @@ import { dragonProfile } from '../../../assets/dragon/growth.ts';
 import { scatter } from '../../../assets/battle/impact.ts';
 import Phaser from 'phaser';
 import type { Foe } from '../../content/schema.ts';
-import { BREATH, breathOf, type Breath } from '../../engine/breath.ts';
+import { BREATH, breathOf, LOOKS, type Breath } from '../../engine/breath.ts';
 import type { Intent } from '../../engine/duel.ts';
 import type { DragonStage } from '../../save/types.ts';
 import { loadImage } from './figures.ts';
@@ -376,9 +376,9 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** 先自龍口射出，再在對手身前散開。旺度增加密度，不延後命中或下一題。 */
-  private exhale(combo = false): void {
+  private exhale(airs: readonly Breath[], combo = false): void {
     if (this.d.still) return;
-    const b = breathOf(this.d.foe.kind), key = this.mote(b);
+    const keys = airs.map((a) => this.mote(a));
     const img = this.dragon.img, unit = this.dragon.art.endsWith('-glaze') ? .5 : 1;
     const count = (combo ? 15 : 10) + 2 * this.d.vigor;
     const endX = this.foe.x, endY = this.mid(this.foe);
@@ -391,7 +391,7 @@ export class BattleScene extends Phaser.Scene {
       const x = img.x + dx0 * c - dy0 * s, y = img.y + dy0 * c + dx0 * s;
       const dx = endX - x, dy = endY - y;
       const lane = Math.sin(i * 2.4), angle = Math.atan2(dy, dx);
-      const p = this.add.image(x, y, key).setDepth(6).setScale(.04).setRotation(angle);
+      const b = airs[i % airs.length]!, p = this.add.image(x, y, keys[i % airs.length]!).setDepth(6).setScale(.04).setRotation(angle);
       const flight = { t: 0 };
       this.tweens.add({ targets: flight, t: 1, duration: 380, onUpdate: () => {
         const t = flight.t, arc = Math.sin(t * Math.PI);
@@ -411,7 +411,7 @@ export class BattleScene extends Phaser.Scene {
     this.time.delayedCall(375, () => {
       for (let i = 0; i < 10; i++) {
         const a = i * Math.PI / 5, r = this.m * (.4 + i % 3 * .14);
-        const p = this.add.image(endX, endY, key).setDepth(7).setScale(scale * .48);
+        const b = airs[i % airs.length]!, p = this.add.image(endX, endY, keys[i % airs.length]!).setDepth(7).setScale(scale * .48);
         const hit = { t: 0 };
         this.tweens.add({ targets: hit, t: 1, duration: 410, onUpdate: () => {
           const t = hit.t, angle = a + (b === 'wind' ? 3 * t : 0);
@@ -423,31 +423,37 @@ export class BattleScene extends Phaser.Scene {
       }
     });
   }
-  breath(damage: number, onHit: () => void): void {
+  breath(damage: number, onHit: () => void, breath: Breath = breathOf(this.d.foe.kind)): void {
     this.pose(this.dragon, 'breath', 760, 'idle');
     this.dash(this.dragon, this.dragonDash, 420);
-    this.exhale();
+    this.exhale([breath]);
     this.time.delayedCall(this.d.still ? 0 : 380, () => {
       onHit();
-      const air = BREATH[breathOf(this.d.foe.kind)];
+      const air = BREATH[breath];
       if (!this.d.still) scatter(this, this.d.foe, this.foe.img.x, this.mid(this.foe), this.m, this.h * .93, 'breath');
       this.hurt(this.foe, 1, 60, .22);
       this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), air.color, 38);
     });
   }
-  /** 緋紅龍息斬：變暗、屬性吐息、三連斬 */
-  combo(damage: number, onHit: () => void): void {
+  /** 餘火：對手身上再燒一下 */
+  singe(damage: number): void {
+    this.hurt(this.foe, 1, 18, .08);
+    this.label(this.foe.x + 26, this.mid(this.foe) + 14, String(damage), BREATH.fire.color, 24);
+  }
+  /** 合擊：變暗、本命氣息一起吐出、三連斬。銀白龍叫緋紅龍息斬，長大以後用自己樣子的名字 */
+  combo(damage: number, onHit: () => void, airs: readonly Breath[] = []): void {
+    const own = LOOKS.find((l) => l.id === this.d.look && l.needs !== 0), title = own ? `${own.name}龍息斬` : '緋紅龍息斬';
     if (this.d.still) {
       onHit();
       this.pose(this.dragon, 'breath', 600, 'idle');
       this.pose(this.sylvie, 'attack', 600, 'idle');
-      this.label(this.w / 2, this.h * .56, '緋紅龍息斬 ' + damage, '#8f2d1b', 28);
+      this.label(this.w / 2, this.h * .56, title + ' ' + damage, '#8f2d1b', 28);
       return;
     }
     const dim = this.add.rectangle(-20, -20, this.w + 40, this.h + 40, 0x1c0d08, 0.62).setOrigin(0).setDepth(1.5);
-    this.label(this.w / 2, this.h * 0.42, '緋紅龍息斬', '#8f2d1b', 34);
+    this.label(this.w / 2, this.h * 0.42, title, '#8f2d1b', 34);
     this.pose(this.dragon, 'breath', 1000, 'idle'); this.pose(this.sylvie, 'windup', 520, 'idle');
-    this.exhale(true);
+    this.exhale(airs.length ? airs : [breathOf(this.d.foe.kind)], true);
     this.time.delayedCall(420, () => this.dash(this.sylvie, this.swordStep(), 420));
     [36, -42, 17].forEach((angle, i) => this.time.delayedCall(560 + i * 150, () => {
       const finish = i === 2;
