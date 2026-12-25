@@ -1,0 +1,32 @@
+/** 讀取 Claude 共用製作表。只產出參考資料，不更動正式地圖。 */
+import { readFileSync } from 'node:fs';
+import kingdom from '../../../src/content/maps/kingdom.json';
+
+export const districts = [...kingdom.regions, kingdom.center];
+const doc = import.meta.dir + '/../../../docs/stations.md';
+export function survey() {
+  const lines = readFileSync(doc, 'utf8').split('\n');
+  const rows = lines.filter(s => s.startsWith('| ')).map(s => s.split('|').slice(1,-1).map(c => c.trim()));
+  const cards = new Map(rows.filter(s => s.length === 3).map(row => [row[0], row]));
+  return lines.filter(s => s.startsWith('| `')).map(line => {
+    const [key, name, xy, school, inspiration, scene, width, items, resident] = line.split('|').slice(1,-1).map(c => c.trim());
+    const heading = lines.slice(0, lines.indexOf(line)).reverse().find(s => s.startsWith('### '));
+    const regionIndex = districts.findIndex(d => heading?.startsWith('### ' + (d.id === 'castle' ? '王畿' : d.name)));
+    const card = cards.get(name);
+    if (!card?.[1] || !card[2] || !name || !inspiration || !scene || !resident || regionIndex < 0 ||
+        !key || !xy || !items || !width || (school !== '三' && school !== '五')) throw Error(line);
+    return {
+      id: key.slice(1,-1), name, region: districts[regionIndex]!.id, regionIndex, at: xy.split(',').map(Number),
+      grade: school === '三' ? 3 : 5, inspiration, scene, width: parseInt(width, 10),
+      props: items.split('；'), resident, topic: card[1], note: card[2],
+    };
+  });
+}
+
+if (import.meta.main) {
+  const data = survey();
+  if (data.length !== 30) throw Error('站數異動，請重新核對規格');
+  const rows = data.map(row => '  ' + JSON.stringify(row)).join(',\n');
+  await Bun.write(import.meta.dir + '/stations.ts', '/** 由 survey.ts 讀取 docs/stations.md 產生。 */\nexport default [\n' + rows + ',\n];\n');
+  if (process.argv[2]) await Bun.write(process.argv[2], JSON.stringify(data, null, 2) + '\n');
+}
