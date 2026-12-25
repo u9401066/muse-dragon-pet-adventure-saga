@@ -14,6 +14,11 @@
 | `maps/depth/signpost.webp` | 王國行走圖，岔路木牌 | 178×228 WebP，透明背景 | 15554 | `59117f5fa3255c6018c70d31b596aad09d32e95769509d29511b4967a925e193` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，岔路木牌 |
 | `maps/depth/waystone.webp` | 王國行走圖，羅盤指路石 | 172×228 WebP，透明背景 | 15686 | `eec87e9bbaaed140f49cd95150b5bb7d006f301dd89fb8407ead8b6c05f6da54` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，羅盤指路石 |
 | `maps/depth/cairn.webp` | 王國行走圖，紅旗石堆 | 194×228 WebP，透明背景 | 14914 | `9a3e00236693e5869c05410c45dd25e118955f751069be8e297f321613ef941e` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，紅旗石堆 |
+| `maps/stations/flower-carts.webp` | 王國小站，低語林，花車營地主景 | 512×347 WebP，透明背景 | 75494 | `b895959c5d3b6d929c2cfb6a8788f0d77349352691f6a65db5666a0b5e8797d4` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
+| `maps/stations/jelly-well.webp` | 王國小站，低語林，涼凍井主景 | 448×402 WebP，透明背景 | 80336 | `b890bd3f5e35ade302a5f9570253201e6788c2024167a0cf349f05328269c965` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
+| `maps/stations/green-bamboo.webp` | 王國小站，低語林，青竹渡主景 | 512×491 WebP，透明背景 | 83910 | `8ec4c388bf42dd3299743dda0db354773c5addd0c07c3364f612bba4c79bc6c7` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
+| `maps/stations/oldest-tree.webp` | 王國小站，低語林，杉王驛主景 | 640×606 WebP，透明背景 | 89212 | `5a81e0249c4c9718a648fe5dac636e18fc96826b0de3a663ff86591664cc6b4f` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
+| `maps/stations/covered-walk.webp` | 王國小站，低語林，雨廊街主景 | 704×581 WebP，透明背景 | 85824 | `4b585cd40e553ed040acfe4b1456e842ddd8c41d120f6d11b022c435e28bed7b` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/depth/lantern.webp` | 王國行走圖，驛路油燈 | 160×228 WebP，透明背景 | 15830 | `7a66aa896df62d39e88bbf88b9f4978f76c69489e8dc2e50b3a28576e65f650e` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，驛路油燈 |
 | `maps/depth/shelter.webp` | 王國行走圖，歇腳亭 | 222×206 WebP，透明背景 | 21170 | `a37053fc37bb0a232642c6b90a8e3c9dfb99ee5e1f8b0033a03c467f3f17fb59` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，歇腳亭 |
 | `maps/depth/arrow.webp` | 王國行走圖，百合指路石 | 174×228 WebP，透明背景 | 16570 | `a015fcbdc6f3e6344041861a4e471d46068dad468af5eb22a8d11941f4484978` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，百合指路石 |
