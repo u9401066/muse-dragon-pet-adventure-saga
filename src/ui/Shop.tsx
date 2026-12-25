@@ -1,7 +1,7 @@
 /** 商店：買、賣、和芬恩議價（docs/items.md） */
 import { useState } from 'react';
 import type { Shop as ShopData } from '../content/schema.ts';
-import { countOf, priceFor, resale, taipeiDate, type GameAction, type Refusal, type Result } from '../save/actions.ts';
+import { countOf, priceFor, resale, stockOf, taipeiDate, type GameAction, type Refusal, type Result } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
 import { ItemCard } from './Bag.tsx';
 import { content, itemById, nameOf } from './content.ts';
@@ -10,7 +10,7 @@ import { Face } from './Face.tsx';
 
 const NO: Partial<Record<Refusal, string>> = { poor: '金幣還不夠。喚名、測繪和找夥伴練習都能賺到金幣。', owned: '這件正在使用，先脫下或收起來才能賣。' };
 
-export function Shop({ shop, save, act, onClose }: { shop: ShopData; save: SaveData; act: (a: GameAction) => Result; onClose: () => void }) {
+export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone: string; save: SaveData; act: (a: GameAction) => Result; onClose: () => void }) {
   const [tab, setTab] = useState<'buy' | 'sell'>('buy');
   const [say, setSay] = useState(shop.greeting);
   const [deal, setDeal] = useState(false);
@@ -18,7 +18,7 @@ export function Shop({ shop, save, act, onClose }: { shop: ShopData; save: SaveD
   const now = new Date(), today = taipeiDate(now);
   const haggled = save.daily.date === today ? save.daily.haggled : null;
   const q = content.haggle(today, save.player.grade), s = useShuffled(q.id, q.choices, q.answer);
-  const stock = shop.stock.flatMap((id) => { const i = itemById(id); return i ? [i] : []; });
+  const stock = stockOf(shop, zone).flatMap((id) => { const i = itemById(id); return i ? [i] : []; });
   const mine = save.inventory.flatMap(({ item, count }) => { const i = itemById(item); return i?.price && count > 0 ? [{ i, count }] : []; });
   const run = (a: GameAction, done: string) => { const { refused } = act(a); setSay(refused ? NO[refused] ?? '這個現在不行。' : done); };
   if (deal) return (

@@ -51,6 +51,14 @@ import inTally from '../../../assets/map/in-tally.webp';
 import inSpindle from '../../../assets/map/in-spindle.webp';
 import inBrushes from '../../../assets/map/in-brushes.webp';
 import inMeasureBox from '../../../assets/map/in-measure-box.webp';
+import propBrazier from '../../../assets/map/prop-brazier.webp';
+import propCart from '../../../assets/map/prop-cart.webp';
+import propGravestone from '../../../assets/map/prop-gravestone.webp';
+import propHaystack from '../../../assets/map/prop-haystack.webp';
+import propNoticeboard from '../../../assets/map/prop-noticeboard.webp';
+import propStall from '../../../assets/map/prop-stall.webp';
+import smithy from '../../../assets/map/smithy.webp';
+import groundSnow from '../../../assets/map/ground-snow.webp';
 import player from '../../../assets/map/player.webp';
 import playerSide from '../../../assets/map/player-side.webp';
 import playerBack from '../../../assets/map/player-back.webp';
@@ -91,6 +99,8 @@ export const SHEETS: Partial<Record<string, Sheet>> = {
   lamp: { url: propLamp }, 'lamp-lit': { url: propLampLit, fire: [0, 64, 110] },
   hearth: { url: inHearth, fire: [0, 30, 190] }, bookshelf: { url: inBookshelf }, desk: { url: inDesk }, bed: { url: inBed }, table: { url: inTable }, ladder: { url: inLadder }, sacks: { url: inSacks },
   crate: { url: propCrate }, bin: { url: propBin }, 'stone-wall': { url: propStoneWall }, 'dead-tree': { url: propDeadTree }, 'boat-hull': { url: propBoatHull }, net: { url: propNet }, fishrack: { url: propFishrack }, anchor: { url: propAnchor }, shelf: { url: inShelfJars }, 'table-bread': { url: inTableBread, fire: [-30, 53, 90] }, candles: { url: inCandles, fire: [0, 64, 130] }, tally: { url: inTally }, spindle: { url: inSpindle }, brushes: { url: inBrushes }, 'measure-box': { url: inMeasureBox },
+  brazier: { url: propBrazier, fire: [0, 34, 130] }, cart: { url: propCart }, gravestone: { url: propGravestone }, haystack: { url: propHaystack }, noticeboard: { url: propNoticeboard }, stall: { url: propStall }, smithy: { url: smithy, foot: 0.966 },
+  'ground-snow': { url: groundSnow },
   'player': person(player),
   'player-side': person(playerSide),
   'player-back': person(playerBack),
@@ -132,9 +142,10 @@ const base = (key: string): string => key.replace(/-(side|back|open|lit)$/, '');
 const PARTY = ['player', 'sylvie', 'dragon', 'juvenile'];
 export const partySheets = (): string[] => Object.keys(SHEETS).filter((k) => PARTY.includes(base(k)));
 /** 進這個地區要用的圖：地面、樹石、房屋共用；人物只載入會出場的 */
+const RARE = ['ground-snow', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy'];
 export function zoneSheets(sprites: readonly string[]): string[] {
   const here = new Set(sprites.map(base));
-  return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && (s.foot !== PERSON_FOOT || here.has(base(k))) ? [k] : []));
+  return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && ((s.foot !== PERSON_FOOT && !RARE.includes(k)) || here.has(base(k))) ? [k] : []));
 }
 
 export const DRAWN_NAMES: readonly string[] = [...new Set([...Object.keys(DRAWN), ...Object.keys(SHEETS)])];

@@ -1,0 +1,49 @@
+import { expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import findJson from '../src/content/finds.json';
+import shopJson from '../src/content/shops.json';
+import { findFileSchema, itemFileSchema, shopFileSchema } from '../src/content/schema.ts';
+import { objectsOf } from '../src/engine/map.ts';
+import { apply, countOf, priceFor, stockOf } from '../src/save/actions.ts';
+import { defaultSave } from '../src/save/types.ts';
+import '../src/ui/packs-all.ts';
+import { content, foes, itemById, quests, zones } from '../src/ui/content.ts';
+
+const finds = findFileSchema.parse(findJson), { shops } = shopFileSchema.parse(shopJson), now = new Date('2026-12-25T04:00:00Z');
+
+test('已經排好來源的物品包，每一件都拿得到，而且只有一個來源', () => {
+  const spots = Object.values(finds.spots).flatMap((z) => Object.values(z)), locals = shops.flatMap((s) => Object.values(s.local ?? {}).flat());
+  const from = [...Object.values(finds.foes), ...Object.values(finds.endings).flat(), ...spots, ...locals];
+  expect(from.filter((id, i) => from.indexOf(id) !== i)).toEqual([]);
+  expect(from.filter((id) => !itemById(id))).toEqual([]);
+  for (const f of finds.placed) for (const i of itemFileSchema.parse(JSON.parse(readFileSync(`src/content/goods/${f}.json`, 'utf-8'))).items) expect([i.id, from.includes(i.id)]).toEqual([i.id, true]);
+  for (const id of [...locals, ...shops.flatMap((s) => s.stock)]) expect([id, typeof itemById(id)?.price]).toEqual([id, 'number']);
+});
+
+test('來源提到的對手、劇本、地區與物件都存在，物件要能調查', () => {
+  expect(Object.keys(finds.foes).filter((id) => !foes.some((f) => f.id === id))).toEqual([]);
+  expect(Object.keys(finds.endings).filter((id) => !quests.some((q) => q.questId === id) && !zones.some((z) => z.story === id))).toEqual([]);
+  for (const s of shops) expect(Object.keys(s.local ?? {}).filter((id) => !zones.some((z) => z.id === id))).toEqual([]);
+  for (const [zone, spots] of Object.entries(finds.spots)) {
+    const all = objectsOf(zones.find((z) => z.id === zone)!);
+    // 沒有話可說的東西，畫面上不會出現「看看」按鈕
+    expect(Object.keys(spots).filter((id) => !all.some((o) => o.id === id && o.talk && o.kind !== 'chest' && o.kind !== 'foe'))).toEqual([]);
+  }
+});
+
+test('仔細看、復名、結局與買東西，都真的放進行囊，而且不會重複拿', () => {
+  let save = defaultSave('測試');
+  save = apply(save, { type: 'open', zone: 'millstone', object: 'hall-ladder' }, now, content).save;
+  expect(countOf(save, 'seventh-rung-wedge')).toBe(1);
+  expect(apply(save, { type: 'open', zone: 'millstone', object: 'hall-ladder' }, now, content).refused).toBe('unknown');
+  const win = { type: 'win', foe: 'stone-ox' } as const;
+  for (const n of [1, 2, 2]) { save = apply(save, win, now, content).save; expect(countOf(save, 'ox-hoof-flint')).toBe(n); }
+  save = apply(save, { type: 'ending', chapter: 'q3-ink-trap', ending: 'slow' }, now, content).save;
+  expect(countOf(save, 'first-flight-bell')).toBe(1);
+  const finn = shops.find((s) => s.id === 'finn')!, price = priceFor(save, finn, itemById('lobster-shield')!, now);
+  expect(stockOf(finn, 'three-lamps-harbor')).toContain('lobster-shield');
+  expect(stockOf(finn, 'millstone')).not.toContain('lobster-shield');
+  save.player.coins = price;
+  save = apply(save, { type: 'buy', shop: 'finn', item: 'lobster-shield' }, now, content).save;
+  expect([countOf(save, 'lobster-shield'), save.player.coins]).toEqual([1, 0]);
+});

@@ -146,6 +146,12 @@
       "text": "長明塔石階上磨落的小石子，刻著一枚「歸」的符文。握緊它，就會想起回家的路。",
       "use": "home",
       "art": "items/item-homing-stone.webp"
-    }
+    },
+    {"id": "court-carrots", "name": "學徒庭甜胡蘿蔔", "price": 5, "text": "學徒庭的菜園裡，兩根胡蘿蔔抱在一起長。孩子捨不得分開，連葉子一起綁。", "art": "items/item-court-carrots.webp", "kind": "food", "effect": {"hunger": 18, "mood": 4}},
+    {"id": "oven-onion", "name": "爐烤起司洋蔥", "price": 11, "text": "麵包出爐後，師傅把挖空的紫洋蔥塞滿起司，送進還熱的爐子。", "art": "items/item-oven-onion.webp", "kind": "food", "effect": {"hunger": 39, "mood": 6}},
+    {"id": "plum-braid", "name": "李子辮子酥", "price": 18, "text": "燭匠街的姊妹輪流編頭髮。輪到做點心，也給酥皮編了條辮子。", "art": "items/item-plum-braid.webp", "kind": "food", "effect": {"hunger": 29, "mood": 15}},
+    {"id": "candle-swan", "name": "白蠟天鵝", "price": 80, "text": "燭匠把滴在盤裡的白蠟收起來，捏成一隻天鵝。背上還留著一小截燭芯。", "art": "items/item-candle-swan.webp", "kind": "decor"},
+    {"id": "oak-lectern", "name": "橡木讀書架", "price": 160, "text": "抄寫士把架子鋸矮一截。幼龍趴著，也能把書看到最後一行。", "art": "items/item-oak-lectern.webp", "kind": "decor"},
+    {"id": "gate-wax", "name": "城門火漆印", "price": 20, "text": "長明城的信使出門前，總留半枚火漆在門房。捏碎手裡這一半，兩半就會在城門重合。", "art": "items/item-gate-wax.webp", "kind": "tool", "use": "home"}
   ]
 }

@@ -153,7 +153,7 @@
     {
       "id": "board",
       "kind": "clue",
-      "sprite": "sign",
+      "sprite": "noticeboard",
       "name": "布告板",
       "at": [
         11,

@@ -4,7 +4,7 @@ import { groundAt, TILE, tileAt } from '../../engine/map.ts';
 import { canvas, Ink, INK, type Pt } from './ink.ts';
 
 const T = TILE;
-export type Material = 'grass' | 'dirt' | 'cobble' | 'flag' | 'water' | 'plank';
+export type Material = 'snow' | 'grass' | 'dirt' | 'cobble' | 'flag' | 'water' | 'plank';
 /** 材質圖；unit 為每一個邏輯像素對應的圖片像素 */
 export interface Tile { img: CanvasImageSource; unit: number }
 export type Tiles = (kind: Material) => Tile;
@@ -15,7 +15,7 @@ export const drawMaterial = (kind: Material) => canvas(128, 128, 2, (ink) => {
   const wrap = (x: number, y: number, r: number, fn: (x: number, y: number) => void) => {
     for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) if (x + dx > -r && x + dx < S + r && y + dy > -r && y + dy < S + r) fn(x + dx, y + dy);
   };
-  const base = { grass: '#979f5f', dirt: '#c2a06b', cobble: '#7d7461', flag: '#6f685a', water: '#7ea3a0', plank: '#6a4a2c' }[kind];
+  const base = { snow: '#e4e9ee', grass: '#979f5f', dirt: '#c2a06b', cobble: '#7d7461', flag: '#6f685a', water: '#7ea3a0', plank: '#6a4a2c' }[kind];
   g.fillStyle = base; g.fillRect(0, 0, S, S);
   const spots = (colors: string[], n: number, r: number, a: number) => { for (let i = 0; i < n; i++) { const c = colors[i % colors.length]!, rr = ink.rnd(r * 0.6, r); wrap(ink.rnd(0, S), ink.rnd(0, S), rr, (x, y) => ink.blot(x, y, rr, c, a)); } };
   const stones = (rows: number, wide: number, tones: string[], round: number) => {
@@ -29,7 +29,8 @@ export const drawMaterial = (kind: Material) => canvas(128, 128, 2, (ink) => {
       });
     }
   };
-  if (kind === 'grass') {
+  if (kind === 'snow') spots(['#f6f8fa', '#cfd8e2', '#eef2f5'], 20, 34, 0.4);
+  else if (kind === 'grass') {
     spots(['#848f4c', '#a9ab6d', '#8c9856'], 18, 34, 0.35);
     for (let i = 0; i < 230; i++) { const x = ink.rnd(0, S), y = ink.rnd(0, S), l = ink.rnd(3, 6), lean = ink.rnd(-1.6, 1.6), c = i % 3 ? '#6f7b3d' : '#bfbf7d', a = ink.rnd(0.25, 0.55); wrap(x, y, 8, (p, q) => ink.line([[p, q], [p + lean, q - l]], 1, c, a, 0)); }
   } else if (kind === 'dirt') {
@@ -128,8 +129,9 @@ export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles
   const cell = (c: number, r: number) => tileAt(zone, Math.min(Math.max(c, 0), cols - 1), Math.min(Math.max(r, 0), zone.rows.length - 1));
   return canvas(W, H, scale, (ink) => {
     const g = ink.g, each = (has: Has, fn: (x: number, y: number, c: number, r: number) => void) => { for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (has(c, r)) fn(c * T, r * T, c, r); };
-    lay(ink, W, H, scale, tiles('grass'), (i) => i.g.fillRect(0, 0, W, H), '', 0);
-    for (let i = 0; i < 60; i++) ink.blot(ink.rnd(0, W), ink.rnd(0, H), ink.rnd(50, 130), i % 2 ? '#6f7d3f' : '#cdbf7f', ink.rnd(0.08, 0.2)); // 打散重複感
+    const snowy = zone.ground === 'snow';
+    lay(ink, W, H, scale, tiles(snowy ? 'snow' : 'grass'), (i) => i.g.fillRect(0, 0, W, H), '', 0);
+    for (let i = 0; i < 60; i++) ink.blot(ink.rnd(0, W), ink.rnd(0, H), ink.rnd(50, 130), snowy ? '#9fb0c4' : i % 2 ? '#6f7d3f' : '#cdbf7f', ink.rnd(0.08, 0.2)); // 打散重複感
     lay(ink, W, H, scale, '#85795f', (i) => region(i, cols, rows, is('rock'), 4, 9), '#3a2817aa', 7);
     if (zone.rows.some((r) => r.includes('~'))) {
       lay(ink, W, H, scale, '#947c52', (i) => region(i, cols, rows, is('water'), 9, 8), '#4b3a1e88', 5);
@@ -168,6 +170,7 @@ export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles
     const road = is('dirt', 'cobble');
     each(is('grass'), (x, y, c, r) => {
       if (cell(c, r) === 'H') return;
+      if (snowy) { if (ink.rnd() < 0.16) tuft(ink, x + ink.rnd(8, T - 8), y + ink.rnd(12, T - 6), ink.rnd(0.6, 0.9)); return; }
       for (const [dc, dr] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) if (road(c + dc, r + dr)) for (let i = 0; i < 2; i++) { const k = ink.rnd(4, T - 4), e = ink.rnd(-1, 6); tuft(ink, dc ? x + (dc > 0 ? T - e : e) : x + k, dr ? y + (dr > 0 ? T - e : e + 5) : y + k, ink.rnd(0.7, 1)); }
       const p = ink.rnd(), a = x + ink.rnd(8, T - 8), b = y + ink.rnd(12, T - 6);
       if (p < 0.34) tuft(ink, a, b, ink.rnd(0.8, 1.25));

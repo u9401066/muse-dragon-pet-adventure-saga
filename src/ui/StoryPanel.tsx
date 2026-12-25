@@ -7,6 +7,11 @@ import { nameOf, type Script } from './content.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { voice } from './voice.ts';
 import { Face } from './Face.tsx';
+import glennStand from '../../assets/battle/masters/glenn-stand.webp';
+import glennYield from '../../assets/battle/masters/glenn-yield.webp';
+
+/** 對證時的全身立繪：還在堅持，以及被說服 */
+const STANCE: Record<string, { stand: string; yield: string } | undefined> = { glenn: { stand: glennStand, yield: glennYield } };
 
 type Passage = Extract<StoryNode, { type: 'passage' }>;
 
@@ -103,6 +108,7 @@ function Testimony({ node, cast, onDone }: { node: Testify; cast: Script['cast']
   const [solved, setSolved] = useState<number[]>([]);
   const [says, setSays] = useState<string | null>(null);
   const left = node.claims.filter((c, i) => c.evidence && !solved.includes(i)).length, name = nameOf(node.speaker, cast);
+  const stance = STANCE[node.speaker];
   const witness = <Face code={faceOf(node.speaker, cast)} name={name} />;
   if (claim !== null) return (
     <section className="sheet">
@@ -120,12 +126,13 @@ function Testimony({ node, cast, onDone }: { node: Testify; cast: Script['cast']
   );
   return (
     <section className="sheet">
-      <div className="witness">{witness}<p className="count">{name}的證詞{left > 0 && `　還有 ${left} 句站不住腳`}</p></div>
+      {stance && <img className="stance" src={left === 0 ? stance.yield : stance.stand} alt="" />}
+      <div className="witness">{!stance && witness}<p className="count">{name}的證詞{left > 0 && `　還有 ${left} 句站不住腳`}</p></div>
       <h2 className="ask">{node.prompt}</h2>
       <div className="scroll choices">{node.claims.map((c, i) => (
         <button key={i} type="button" className={solved.includes(i) ? 'choice right' : 'choice'} disabled={left === 0 || solved.includes(i)} onClick={() => { setSays(null); setClaim(i); }}>{c.text}{solved.includes(i) && <b>已經對證</b>}</button>))}</div>
       {says && <p className="why" role="status">{says}</p>}
-      {left === 0 && <button type="button" className="go" onClick={onDone}>他沒有再說話</button>}
+      {left === 0 && <button type="button" className="go" onClick={onDone}>{name}沒有再說話</button>}
     </section>
   );
 }
