@@ -1,0 +1,106 @@
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index bdfc2da..a236dc1 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -93,7 +93,7 @@ export class Country {
+       const height = h * width / w;
+       const [mx, my] = big?.[0] === 'castle' ? [x, y - 96] : setback(realm, x, y, width, height, sea);
+       const gate = { at: { x, y }, x: mx, y: my, width, height };
+-      if (!sea) this.ground.entries.push({ x, y, doorX: mx + (block?.dx ?? (key === 'relief-millstone' ? -6 : 0)), doorY: my + (block?.dy ?? -4) });
++      if (!sea) this.ground.entries.push({ x, y, base: { x: mx, y: my, width }, doorX: mx + (block?.dx ?? (key === 'relief-millstone' ? -6 : 0)), doorY: my + (block?.dy ?? -4) });
+       taken.push([mx, my, width / 2]);
+       this.fixtures.push({ key, url: block ? RELIEF[block.id]! : big ? RELIEF[big[0]]! : roadFile(key), x: mx, y: my, width, label: () => s.name, main: true, gate });
+       // 新聚落圖已包含工坊、木料與樹叢，避免把同一棵樹或攤車再畫到入口。
+@@ -181,7 +181,10 @@ export class Country {
+       if (!scene.textures.exists(id)) { const img = await loadImage(f.url); if (!this.gone && !scene.textures.exists(id)) scene.textures.addImage(id, img); }
+       if (this.gone) return;
+       const img = scene.add.image(f.x, f.y, id).setOrigin(0.5, f.sheet ? f.sheet.foot ?? 0.97 : f.resident ? PERSON_FOOT : 0.97).setDepth(f.y), scale = f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? SHEET_SCALE : f.width ? f.width / img.width : objectScale(f.key, img.height), parts: Phaser.GameObjects.GameObject[] = [img];
+-      img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight)); parts.push(footShade(scene, f.resident ? 24 : img.displayWidth * 0.94).setPosition(f.x, f.y - 4).setDepth(-5));
++      img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight));
++      // 有地基的建築已把接地陰影畫進地面，避免再疊一層放大的腳影。
++      const grounded = f.gate && this.ground.entries.some(e => e.base?.x === f.x && e.base.y === f.y);
++      if (!grounded) parts.push(footShade(scene, f.resident ? 24 : img.displayWidth * 0.94).setPosition(f.x, f.y - 4).setDepth(-5));
+       const text = f.label?.();
+       if (text) parts.push(scene.add.text(f.x, f.y + (f.gate ? -img.displayHeight - 32 : 4), text, { fontFamily: 'Iansui, serif', fontSize: f.main ? '21px' : '15px', color: f.main ? '#3a2817' : '#5b3a1c', stroke: '#f6ebcd', strokeThickness: f.main ? 6 : 4, resolution: Math.max(this.density, scene.cameras.main.zoom) }).setOrigin(0.5, 0).setDepth(90000));
+       this.built.set(f, { parts, img });
+diff --git a/src/ui/world/land.ts b/src/ui/world/land.ts
+index e3c5aae..69b524e 100644
+--- a/src/ui/world/land.ts
++++ b/src/ui/world/land.ts
+@@ -2,6 +2,7 @@
+  * 王國的地面：依真實地形一塊一塊畫出來。筆法沿用 Codex 的長路（assets/maps/expedition/terrain.ts），
+  * 五區的色調依位置慢慢交融，沒有接縫。只畫貼著地面的東西；會擋到人的樹石由 scatter 列出，交給場景依前後排好。
+  */
++import { slopes, footing } from '../../../assets/maps/grounding/soil.ts';
+ import { court, jetty, type Entrance } from '../../../assets/maps/station-fit/court.ts';
+ import { HALF, sample, SCALE, type Lines, type Pt, type Realm } from '../../engine/realm.ts';
+
+@@ -53,6 +54,19 @@ export class Ground {
+   scatter(i: number, j: number): Growth[] {
+     const X = i * TILE, Y = j * TILE, out: Growth[] = [], put = (key: string, x: number, y: number, h: number, flip: boolean) => { const img = this.art[key]; if (img?.naturalWidth) out.push({ key, x, y, h, w: (h * img.width) / img.height, flip }); };
+     const mine = (x: number, y: number) => x >= X && x < X + TILE && y >= Y && y < Y + TILE;
++    // 屋後的防風林或岩坡用當地樹種。樹腳必須在屋後，樹冠仍交給道路淨空檢查。
++    for (const { base } of this.entries) {
++      if (!base || Math.abs(base.x - X - TILE / 2) > TILE / 2 + base.width + 60 || Math.abs(base.y - Y - TILE / 2) > TILE / 2 + 220) continue;
++      for (const side of [-1, 1]) for (let n = 0; n < 3; ++n) {
++        const t = (k: number) => sample(Math.round(base.x) + side, Math.round(base.y) + n, k);
++        const x = base.x + side * (base.width * .43 + (n - 1) * 66 + 32 * t(1));
++        const y = base.y - 66 - 95 * t(2);
++        if (!mine(x, y) || !this.realm.dryLand(x / S, y / S, 1.2)) continue;
++        const look = LOOK[this.realm.biomeAt(x / S, y / S, .5)]!;
++        const key = look.trees[Math.floor(t(3) * look.trees.length)]!;
++        put(key, x, y, /rock|basalt|crag/.test(key) ? 72 + t(4) * 64 : 110 + t(4) * 115, side < 0);
++      }
++    }
+     this.grid(X, Y, 88, 90, (x, y, t) => {
+       if (!mine(x, y)) return;
+       const u = x / S, v = y / S, g = this.realm.ground(u, v);
+@@ -121,6 +135,8 @@ export class Ground {
+     // 山腳的碎石坡，往山裡越來越深
+     this.grid(X, Y, 46, 110, (x, y, t) => { if (realm.massif(x / S, y / S) > 0.3 + t(3) * 0.2) wash(x, y, 56 + t(4) * 40, 40 + t(5) * 22, at(x, y)[0]! > 0.4 ? '#5c6c80' : '#5a5346', 0.4); });
+
++    slopes(g, this.mask, X, Y, TILE);
++
+     // ── 水 ──
+     const cx = (X + TILE / 2) / S, cy = (Y + TILE / 2) / S, coast = realm.coast.near(cx, cy, 14), wet = coast || !realm.isLand(cx, cy), water = here.water;
+     const deep = LOOK[4]!.water;
+@@ -169,17 +185,23 @@ export class Ground {
+       // 航線不是路：海面上不畫泥土
+       if (coast && this.shore) g.clip(this.shore);
+       const road = strokes(realm.roads, X, Y, 110), trail = strokes(realm.trails, X, Y, 110), wide = HALF.road * S * 2, thin = HALF.trail * S * 2, soil = texture('ground-dirt', '#c39a6d'), lanes = [[road, wide], [trail, thin]] as const;
+-      for (const [p, w] of lanes) { line(p, here.edge + '34', w + 15); line(p, here.edge + '74', w + 5); }
++      for (const [p, w] of lanes) { for (const extra of [32, 22, 14, 8, 3]) line(p, here.edge + '1c', w + extra); }
+       for (const [p, w] of lanes) line(p, soil, w);
+-      for (const [p, w] of lanes) { line(p, here.road + '58', w); line(p, here.dust + '24', w * 0.58); }
++      for (const [p, w] of lanes) { line(p, here.road + '44', w); line(p, here.dust + '20', w * .8); }
+       this.along(realm.roads, X, Y, 12, (x, y, n, a) => {
+         for (const d of [-1, 1]) {
+           const k = sample(n, d, 83), u = x - sin(a) * d * (wide / 2 + 7 * k), v = y + cos(a) * d * (wide / 2 + 7 * k), l = lookAt(u, v, sample(n, d, 9));
+           if (realm.verge(u / S, v / S, 1) < -0.12) continue;
+-          if (k < 0.33 && realm.dryLand(u / S, v / S)) { const w = 9 + sample(n, d, 45) * 16; stamp(l.low[floor(sample(n, d, 551) * l.low.length)]!, u, v + w * 0.33, w, w * 0.73, d === 1); }
++          // 碎土、低矮草叢沿路肩聚散，保留大道中心的通行寬度。
++          const bank = sample(floor(n / 7), d, 19);
++          if (k < .7) wash(u, v, 10 + bank * 16, 5 + k * 9, k < .45 ? l.dust : l.shade, .19 + .16 * bank);
++          if (k < .1 + .57 * bank && realm.dryLand(u / S, v / S)) {
++            const w = 7 + sample(n, d, 45) * 19;
++            stamp(l.low[floor(sample(n, d, 551) * l.low.length)]!, u, v + w * .33, w, w * .73, d === 1);
++          }
+           if (k > 0.72) wash(u, v, 19, 8, l.edge, 0.4);
+           // 車輪壓出的兩道淺溝
+-          const q = x - sin(a) * d * 16, r = y + cos(a) * d * 16; wash(q, r, 11, 5, l.edge, 0.17);
++          const q = x - sin(a) * d * 16, r = y + cos(a) * d * 16; wash(q, r, 14, 10, l.edge, .25);
+         }
+       });
+       this.grid(X, Y, 11, 8, (x, y, t) => {
+@@ -188,7 +210,10 @@ export class Ground {
+       });
+       g.restore();
+     }
+-    for (const entry of this.entries) if (abs(entry.x / S - cx) < 16 && abs(entry.y / S - cy) < 16) court(g, entry, realm);
++    for (const entry of this.entries) if (abs(entry.x / S - cx) < 24 && abs(entry.y / S - cy) < 24) {
++      court(g, entry, realm);
++      footing(entry, realm, LOOK[realm.biomeAt(entry.x / S, entry.y / S, .5)]!, wash, stamp);
++    }
+     if (land && (realm.isLake(cx, cy) || realm.rivers.near(cx, cy, 10))) this.along(realm.roads, X, Y, 12, (x, y, n, a) => {
+       if (realm.isLake(x / S, y / S)) jetty(g, x, y, n, a);
+     });
