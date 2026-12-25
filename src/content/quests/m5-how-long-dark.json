@@ -19,7 +19,7 @@
   ],
   "cast": {
     "captain": "船長",
-    "dora": "朵兒",
+    "dorrie": "朵兒",
     "bill": "比爾",
     "hella": "海菈",
     "leo": "里歐"
@@ -136,7 +136,7 @@
       ]
     },
     {
-      "object": "dora",
+      "object": "dorrie",
       "talk": [
         "昨天晚上我打了 “Good night.” 給西岸，船長回我 “Good night, Dora.” 他多打了我的名字！",
         "停石還不知道牠的名字是兩句話。我想，等牠老一點再告訴牠。……牠已經很老了。",
@@ -357,7 +357,7 @@
     },
     "b03": {
       "type": "line",
-      "speaker": "dora",
+      "speaker": "dorrie",
       "text": "因為你每背一條，就停下來吃一次點心！",
       "en": "That is because you stopped for a snack after every rule!",
       "next": "b04"
@@ -470,7 +470,7 @@
     },
     "b06": {
       "type": "line",
-      "speaker": "dora",
+      "speaker": "dorrie",
       "text": "先不要告訴停石。牠很喜歡自己的名字。",
       "en": "Please do not tell the dog yet. He likes his name.",
       "next": "b07"
@@ -639,7 +639,7 @@
     },
     "c08": {
       "type": "line",
-      "speaker": "dora",
+      "speaker": "dorrie",
       "text": "要是有人打給我看，我會不會也看錯？",
       "en": "What if someone sends it to me? Will I get it wrong, too?",
       "listen": "wrong",
@@ -828,7 +828,7 @@
     },
     "f03": {
       "type": "line",
-      "speaker": "dora",
+      "speaker": "dorrie",
       "text": "那就把它改過來！我有炭筆！",
       "en": "Then let us change it! I have charcoal!",
       "next": "f04"

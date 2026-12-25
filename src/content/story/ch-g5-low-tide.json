@@ -16,7 +16,7 @@
   },
   "cast": {
     "captain": "船長",
-    "dora": "朵兒",
+    "dorrie": "朵兒",
     "bill": "比爾",
     "hella": "海菈"
   },
@@ -67,7 +67,7 @@
     },
     "a06": {
       "type": "line",
-      "speaker": "dora",
+      "speaker": "dorrie",
       "expr": "excited",
       "text": "歡迎來到停石！石頭的石，停下來的停！",
       "en": "Welcome to Stop Rocks! That is the name of our village!",
@@ -107,7 +107,7 @@
     },
     "a12": {
       "type": "line",
-      "speaker": "dora",
+      "speaker": "dorrie",
       "text": "船長每次念這塊牌子，中間也會停一下。Stop……Rocks。我們都以為他是年紀大了，要喘口氣。",
       "en": "The captain always stops in the middle. We think he is just tired.",
       "next": "a13"
@@ -119,7 +119,7 @@
     },
     "a14": {
       "type": "line",
-      "speaker": "dora",
+      "speaker": "dorrie",
       "text": "他每天都來看海。今天來得特別早，因為今天是大退潮！",
       "en": "He comes to look at the sea every day. Today the tide will be very low!",
       "listen": "tide",
