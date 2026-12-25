@@ -1,11 +1,13 @@
 /** 地區地圖與室內：小鎮、礦場、森林、推門走進的房間。內容全由 src/content/maps/<地區>.json 決定 */
 import Phaser from 'phaser';
+import { mountTraces } from '../../../assets/map/memory/props.ts';
 import { stands } from '../../../assets/map/errands/stands.ts';
 import { towns } from '../../../assets/map/millstone/scenery.ts';
 import { finishFloor } from '../../../assets/map/millstone/streets.ts';
 import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
 import { NORTH, SIDE, outskirts, outcrop } from '../../../assets/map/horizon/terrain.ts';
 import { mountVista } from '../../../assets/map/horizon/vista.ts';
+import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { mountRoom } from '../../../assets/map/verge/room.ts';
 import { SIGHT } from '../../engine/chart.ts';
 import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
@@ -58,6 +60,7 @@ export class ZoneScene extends Phaser.Scene {
   party!: Party;
   private props!: Props;
   private air!: Air;
+  private daylight: Outdoors | null = null;
   private motion: StreetMotion | null = null;
   private blank: Blank | null = null;
   private actors: Actor[] = [];
@@ -91,6 +94,7 @@ export class ZoneScene extends Phaser.Scene {
 
   create(data: ZoneInit): void {
     const room = data.room ?? null;
+    this.inspection.clear();
     this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
     this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.marks = []; this.halos = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
     this.props ??= new Props(this.textures);
@@ -110,6 +114,7 @@ export class ZoneScene extends Phaser.Scene {
     this.motion = room || data.still ? null : new StreetMotion(this, map);
     if (!room) { this.tinted.push(ground); this.wilds(); this.light(data.zone.lamp, lights); }
     for (const o of map.objects) this.place(o, lights);
+    if (!room) mountTraces(this, map);
 
     const at = safePosition(map, data.at);
     this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
@@ -128,9 +133,10 @@ export class ZoneScene extends Phaser.Scene {
       this.tone(data.restored ? 1 : 0);
     }
     this.air = new Air(this, data.still, data.restored, !!room, lights, this.gates, W, H);
+    this.daylight = room ? null : new Outdoors(this, data.still, this.party, lights);
     this.frame(W, H, !!room);
     if (room) mountRoom(this, map, room, dpr, HUD_TOP, HUD_BOTTOM);
-    else mountVista(this, map, dpr, props);
+    else if (this.daylight) this.daylight.setHorizon(mountVista(this, map, dpr, props));
     this.cameras.main.startFollow(this.party, true, 0.14, 0.14, 0, north * 7);
     this.cameras.main.centerOn(at[0], at[1]);
     if (!data.still && (room || data.back) && !data.quiet) this.cameras.main.fadeIn(260, 18, 11, 6);
@@ -372,8 +378,17 @@ export class ZoneScene extends Phaser.Scene {
     this.tweens.add({
       targets: run, r: 1900, k: 1, duration: this.d.still ? 1 : 2600, ease: 'Quad.in',
       onUpdate: () => { this.blank?.wipe(x, y, run.r, true); this.tone(run.k); },
-      onComplete: () => { this.blank?.image.setAlpha(0); this.tone(1); this.lamp?.setTexture(this.props.look('lamp-lit').key); then?.(); },
+      onComplete: () => { this.blank?.image.setAlpha(0); this.tone(1); this.ignite(); then?.(); },
     });
+  }
+
+  private ignite(): void {
+    if (!this.lamp) return;
+    const lit = this.props.look('lamp-lit');
+    this.lamp.setTexture(lit.key);
+    if (!lit.spots.fire) return;
+    const [dx, up, radius] = lit.spots.fire;
+    this.daylight?.lamp(this.lamp.x + dx, this.lamp.y - up, radius * .54);
   }
 
   /** 墨線圖先頂著，正式圖縮好就換上；名牌跟著身高移動 */
@@ -444,6 +459,8 @@ export class ZoneScene extends Phaser.Scene {
   /** 目標還沒擺上地圖（墨線正在長回來）時先記住，畫面換好再出發 */
   private wanted: string | null = null;
   /** wanted 是從地圖點的 */
+  // 從手札或城鎮地圖明確點的物件，停在旁邊時別讓整棟建築搶走按鈕。
+  private inspection = new Set<string>();
   private any = false;
   stopWalk(): void {
     this.wanted = null;
@@ -456,6 +473,7 @@ export class ZoneScene extends Phaser.Scene {
   /** 帶路。any：從城鎮地圖點的地方，不必是任務目標，也可以是出口 */
   guideTo(id: string, any = false): void {
     if (!this.ready || this.busy || hold.on || !(any || this.pins.some(p => p.id === id && p.kind !== 'open' && !p.shy))) return;
+    this.inspection.clear();
     this.any = any;
     const object = this.map.objects.find(o => o.id === id);
     const room = this.d.zone.rooms?.find(r => r.objects.some(o => o.id === id));
@@ -466,6 +484,7 @@ export class ZoneScene extends Phaser.Scene {
     // 人在屋裡、要去的地方在外面：先出門再走
     if (any && gate && this.d.room) { this.wanted = id; return this.pass(gate); }
     if (!object && !gate) { this.wanted = id; return emit('hint', '墨線還在長回來，長好了就出發。'); }
+    if (any && object && !gate && (object.kind === 'clue' || object.kind === 'npc')) this.inspection.add(id);
     const goals: [number, number][] = [];
     const way = gate && approach(this.map, gate);
     if (way) goals.push(way.tile);
@@ -477,7 +496,7 @@ export class ZoneScene extends Phaser.Scene {
       goals.push(...(clear.some(([c, r]) => !isBlocked(this.map, c, r)) ? clear : spots));
     }
     const steps = routeTo(this.map, this.party.x, this.party.y, goals);
-    if (!steps.length) return emit('hint', '這裡走不過去，換個地方再試試。');
+    if (!steps.length) { this.inspection.clear(); return emit('hint', '這裡走不過去，換個地方再試試。'); }
     if (gate && gate.to === 'kingdom' && way) steps.push(way.end);
     this.walk = { target: gate ? gate.id : id, steps };
     emit('guiding', true);
@@ -485,6 +504,7 @@ export class ZoneScene extends Phaser.Scene {
 
   private movement(distance: number, held: boolean, dt: number): [number, number] {
     // 開門的暗場裡不能忘了要去哪裡
+    if (stick.x || stick.y) this.inspection.clear();
     if ((held && !this.busy) || stick.x || stick.y) this.stopWalk();
     if (held) this.pace.stop();
     if (!this.walk) { const { x, y } = this.d.still ? stick : this.pace.toward(stick.x, stick.y, dt); return [x * distance, y * distance]; }
@@ -545,7 +565,7 @@ export class ZoneScene extends Phaser.Scene {
       const goal = c.hide ? c.faded : 1, now = c.img.alpha;
       if (now !== goal) c.img.setAlpha(this.d.still || Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * Math.min(1, dt * 0.009));
     }
-    this.air.update(time, dt);
+    this.air.update(time, dt, this.daylight?.update(delta, party, held));
     this.motion?.update(time, dt, p.x, p.y, this.d.restored);
     if (this.busy) return;
     // 走到房間門口的最外緣，直接走出去
@@ -578,7 +598,7 @@ export class ZoneScene extends Phaser.Scene {
 
   /** 手邊最近、可以互動的東西；站在門口時門優先。安撫過的失名者平常不必理，但任務要找牠時仍要能互動 */
   private closest(x: number, y: number): Near | null {
-    return nearest(this.map.objects, this.gates, x, y, this.targets,
+    return nearest(this.map.objects, this.gates, x, y, this.inspection.size ? this.inspection : this.targets,
       (o) => (o.kind === 'foe' && this.d.calmed.includes(o.id) && !this.targets.has(o.id)) || (this.underground(o) && o !== this.scent?.o),
       (o) => { const a = this.actors.find((e) => e.o === o); return a && { x: a.img.x, y: a.img.y - 20 }; });
   }

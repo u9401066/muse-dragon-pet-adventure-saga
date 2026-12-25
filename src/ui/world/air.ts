@@ -59,10 +59,13 @@ export class Air {
     a.img.setPosition(g.x + (g.dir === 'west' ? d : g.dir === 'east' ? -d : 0), g.y + (g.dir === 'north' ? d : g.dir === 'south' ? -d : 0));
   }
 
-  update(time: number, dt: number): void {
-    if (this.still) return;
+  update(time: number, dt: number, dusk?: number): void {
     const t = time / 1000, view = this.scene.cameras.main.worldView;
-    for (const l of this.lights) l.img.setAlpha(l.base * (0.88 + 0.08 * Math.sin(t * 5.3 + l.seed) + 0.05 * Math.sin(t * 11.7 + l.seed * 2)));
+    for (const l of this.lights) {
+      const shine = dusk === undefined ? 1 : (l.img.depth < 90000 ? .16 + dusk * .84 : .64 + dusk * .36);
+      l.img.setAlpha(l.base * shine * (this.still ? 1 : 0.88 + 0.08 * Math.sin(t * 5.3 + l.seed) + 0.05 * Math.sin(t * 11.7 + l.seed * 2)));
+    }
+    if (this.still) return;
     for (const a of this.arrows) this.bob(a, Math.sin(t * 3) * 3);
     for (const m of this.leaves) {
       m.x -= dt * 0.013 * (1 + Math.sin(m.seed)); m.y += dt * 0.021;

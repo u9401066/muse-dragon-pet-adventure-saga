@@ -10,6 +10,7 @@ import { boots, emit, hold, stick } from '../world/link.ts';
 import type { Zone } from '../../content/schema.ts';
 import { roadSuit, type Art } from './art.ts';
 import { suitOf, wornItems } from '../battle-art.ts';
+import { RoadLight } from '../../../assets/map/daylight/road.ts';
 import { paintRoad, type Look, type Sign } from './paint.ts';
 import { atEnd, forkNear, SHOULDER, stationAt, stationX, walk, type Trek } from './walk.ts';
 
@@ -32,6 +33,7 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
   useEffect(() => {
     if (hidden) return;
     const el = canvas.current!, g = el.getContext('2d', { alpha: false })!, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || save.settings.reducedMotion;
+    const light = new RoadLight();
     const look: Look = { face: '-side', flip: false, gone: 0, walking: false, pet, suit, still };
     const view = { width: 0, height: 0, dpr: Math.min(2, window.devicePixelRatio || 1) };
     let frame = 0, last = 0, step = 0, key = '', drawn = false, beat = 0, from = 0;
@@ -52,7 +54,8 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
         if (got.face !== null) { look.face = got.face; if (got.face === '-side') look.flip = got.flip; }
         if ((step += got.dist) > 30) { step = 0; emit('step', trek.region === 0 && trek.x > 5000 ? 'stone' : 'grass'); }
       }
-      if (view.width && view.height) { paintRoad(g, trek, art, view, look, latest.current); drawn = true; }
+      light.step(dt * 1000, still, hold.on);
+      if (view.width && view.height) { paintRoad(g, trek, art, view, look, latest.current, light); drawn = true; }
       if (where.current) where.current.style.left = `${(100 * trek.x) / WIDTH}%`;
       if (reached.current) reached.current.style.width = `${(100 * trek.max) / WIDTH}%`;
       const now2 = nearOf(trek), k = JSON.stringify(now2);

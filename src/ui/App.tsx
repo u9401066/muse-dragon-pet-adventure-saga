@@ -1,5 +1,6 @@
 /** 遊戲主畫面：書封 → 大地圖 → 各地區。進度由 src/save 結算與保存 */
 import { watchMedia } from '../../assets/runtime/monitor.ts';
+import { sun } from '../../assets/map/daylight/sun.ts';
 import { releaseTerrain } from '../../assets/maps/expedition/terrain.ts';
 import { roadImages } from '../../assets/runtime/road.ts';
 import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
@@ -35,6 +36,7 @@ import { Dictation } from './Dictation.tsx';
 import { against, gainText, gateOf, home, rite, rival, START, stopOf, type Overlay } from './flow.ts';
 import { Forge } from './Forge.tsx';
 import { Hearts } from './Hearts.tsx';
+import { echoes, remember } from '../../assets/map/memory/echoes.ts';
 import { Journal } from './Journal.tsx';
 import { Evolve, Nest } from './Nest.tsx';
 import { Choices } from './Quiz.tsx';
@@ -166,7 +168,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     world!.kingdom({ kingdom, terrain, at: at.current, walked: walked.current, places, big: big() });
     setNear(null); setOverlay(null); setWhere('kingdom');
   };
-  const view = (z: Zone) => viewOf(z, book.current!.save.progress), completed = () => completedOf(book.current!.save.progress);
+  const view = (z: Zone) => remember(viewOf(z, book.current!.save.progress), book.current!.save.progress), completed = () => completedOf(book.current!.save.progress);
   const looks = (z: Zone) => objectsOf(view(z)).map((e) => e.id).join() + '/' + completed().join();
   const shown = useRef('');
   /** 劇情走完一段後，把新出現或消失的東西換上 */
@@ -208,6 +210,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const open = (slot: number, data: Extract<Slot, { save: unknown }>['save'], begin = false) => {
     shelf.open(slot, data);
     road.current = new RoadWatch();
+    sun.open(data.settings.reducedMotion);
     walked.current = data.progress.walked.map((p) => [...p]);
     const pos = data.player.mapPos, long = regionOf(pos?.zone), stay = zones.find((z) => z.id === pos?.zone);
     if (pos?.zone === 'kingdom') at.current = pos.at;
@@ -278,6 +281,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const tune = overlay?.kind === 'battle' || overlay?.kind === 'road' ? 'battle' : reading || overlay?.kind === 'dictation' || overlay?.kind === 'nest' || overlay?.kind === 'shop' ? 'quiet' : where === 'zone' ? 'town' : 'road';
   useEffect(() => sound.music(tune), [tune]);
   const o = overlay, grade = save?.player.grade ?? 3;
+  // 先走完原有任務與對話，讀完新增的最後一句才留下足跡。
+  const echo = o?.kind === 'talk' && save ? echoes(zone, save.progress).find(e => !e.read && e.object === o.o.id) : undefined;
+  const lines = o?.kind === 'talk' ? [...words(o.o), ...(echo ? [echo.text] : [])] : [];
   const foe = o?.kind === 'ask' ? foeById(o.o.foe!) : null;
   const wants = save && (save.dragon.needs.hunger < 30 || nextStage(save)?.ready);
   const dress = save && where !== 'title' ? { stage: save.dragon.stage, look: save.dragon.look, gear: save.equipment } : null;
@@ -356,8 +362,12 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           }} /></Speech.Provider>}
       {o?.kind === 'dictation' && save && <Dictation script={scriptOf(o.script)} grade={grade} seen={save.progress.seen} onAnswer={(id, text) => cheer(act({ type: 'dictate', id, text }).gains)} onDone={() => { voice.stop(); setOverlay(null); }} />}
       {o?.kind === 'settings' && save && <Settings save={save} state={book.current!.state} onSave={() => { marker.current(); return book.current!.saveNow(); }} act={act} onGrade={regrade} onClose={() => setOverlay(null)} />}
-      {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} compact face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={words(o.o)[o.line]!}
-        onNext={() => setOverlay(o.line + 1 < words(o.o).length ? { ...o, line: o.line + 1 } : o.o.shop ? { kind: 'shop', id: o.o.shop } : o.o.forge ? { kind: 'forge' } : null)} />}
+      {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} compact face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={lines[o.line]!}
+        onNext={() => {
+          if (o.line + 1 < lines.length) return setOverlay({ ...o, line: o.line + 1 });
+          if (echo) act({ type: 'flag', flag: echo.flag });
+          setOverlay(o.o.shop ? { kind: 'shop', id: o.o.shop } : o.o.forge ? { kind: 'forge' } : null);
+        }} />}
       {o?.kind === 'road' && save && world && <RoadEncounter encounter={o.encounter} world={world} save={save}
         height={Math.round(stage.current!.clientHeight * 0.45)} team={teamFor(save, o.encounter.foe.id)} onAnswer={(q, choice) => act({ type: 'answer', id: q.id, choice }).gains} onLeave={(lost) => { setOverlay(null); if (lost) battle.retreat(); }} />}
       {o?.kind === 'ask' && foe && (
@@ -404,7 +414,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         onSettings={() => setOverlay({ kind: 'settings' })} onClose={() => setOverlay(null)} />}
       {o?.kind === 'hearts' && save && <Hearts save={save} today={taipeiDate(new Date())} at={o.at} won={o.won} onAt={(at) => setOverlay({ kind: 'hearts', at, won: false })} onEnter={battle.descend} onClose={() => setOverlay({ kind: 'nest' })} />}
       {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} look={o.look} heart={o.heart} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else if (where === 'road') setOverlay(null); else goKingdom(); }} />}
-      {o?.kind === 'book' && save && <Journal save={save} first={o.tab} onTrack={(quest) => { act({ type: 'track', quest }); setOverlay(null); }} keep={{ where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt, onSave: () => { marker.current(); return book.current!.saveNow(); }, onLeave: backToTitle }} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script })} onClose={() => setOverlay(null)} />}
+      {o?.kind === 'book' && save && <Journal save={save} here={where === 'zone' ? zone.id : ''} onGo={(id) => { errand.current = id; setOverlay(null); }} first={o.tab} onTrack={(quest) => { act({ type: 'track', quest }); setOverlay(null); }} keep={{ where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt, onSave: () => { marker.current(); return book.current!.saveNow(); }, onLeave: backToTitle }} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script })} onClose={() => setOverlay(null)} />}
       {o?.kind === 'part' && save && <PartEnd part={o.part} next={nextStop(journey(save.player.grade), quests, { ...save.progress, flags: [...save.progress.flags, o.part.flag] }, save.player.grade)?.name} save={save} onClose={() => { act({ type: 'flag', flag: o.part.flag }); setOverlay(null); }} />}
       {o?.kind === 'closed' && <section className="sheet low"><h2>{o.zone.name}</h2><p>路口拉著一條麻繩，繩子上掛著一塊木牌：</p><blockquote>{o.zone.closed}</blockquote>
         <button type="button" className="go" onClick={() => setOverlay(null)}>往回走</button></section>}

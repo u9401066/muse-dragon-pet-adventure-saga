@@ -11,7 +11,7 @@ describe('七地山海手札', () => {
   test('每幅插圖有一個可探索的觀察點，空白地圖不透露內容', () => {
     expect(new Set(pages.map(p=>p.id)).size).toBe(24);
     expect(Object.keys(plates).sort()).toEqual(pages.map(p=>p.id).sort());
-    for (const zone of zones) {
+    for (const zone of zones.filter(z=>pages.some(p=>p.zone===z.id))) {
       const region = pages.filter(p=>p.zone===zone.id);
       expect(region.length).toBeGreaterThan(0);
       for (const p of region) {

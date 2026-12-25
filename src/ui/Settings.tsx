@@ -8,6 +8,7 @@ import type { SaveData, Subject, Subtitle } from '../save/types.ts';
 import { readingLevels } from './content.ts';
 import { SIZES } from './desk.ts';
 import { SoundChoice, TimeChoice } from './Title.tsx';
+import { SkyChoice } from '../../assets/map/daylight/SkyChoice.tsx';
 import { voice } from './voice.ts';
 
 const NAME: Partial<Record<Subject, string>> = { chinese: '國語', math: '數學', english: '英語', science: '自然', social: '社會' };
@@ -47,6 +48,7 @@ export function Settings({ save, state, onSave, act, onGrade, onClose }: { save:
           <label key={v}><input type="radio" name="length" checked={(save.player.grade < 5 ? 3 : 5) === v} onChange={() => onGrade(v)} />{t}</label>))}</fieldset>
         <p className="soft">短一點約是國小三、四年級的份量，長一點約是五年級以上。改了以後，手札會先指向適合的地方；走過的路和學會的東西都留著。</p>
         <TimeChoice value={settings.time} onChange={(mode) => act({ type: 'time', mode })} />
+        <SkyChoice />
         <SoundChoice on={settings.sound} onChange={(on) => act({ type: 'sound', on })} />
         <fieldset><legend>英文配音</legend>{([[true, '開啟'], [false, '關閉']] as const).map(([v, t]) => (
           <label key={t}><input type="radio" name="voice" checked={settings.voice === v} onChange={() => act({ type: 'voice', on: v })} />{t}</label>))}</fieldset>

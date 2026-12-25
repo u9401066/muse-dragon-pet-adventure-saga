@@ -1,4 +1,5 @@
 /** 長路的一格畫面：地貌、驛站、路口、霧與隊伍。純繪圖，不改進度 */
+import type { RoadLight } from '../../../assets/map/daylight/road.ts';
 import { travellers, foot } from '../../../assets/map/party/appearance.ts';
 import { dragonProfile } from '../../../assets/dragon/growth.ts';
 import { PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
@@ -23,7 +24,7 @@ function shade(g: Paint, x: number, y: number, r: number): void {
   g.fillStyle = v; g.fillRect(-1, -1, 2, 2); g.restore();
 }
 
-export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; height: number; dpr: number }, look: Look, signs: readonly (Sign | undefined)[]): void {
+export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; height: number; dpr: number }, look: Look, signs: readonly (Sign | undefined)[], light: RoadLight): void {
   const { region: r, x, off } = t, zoom = lens(view.width, view.height), w = view.width / zoom, h = view.height / zoom, y = roadY(r, x) + off, places = kingdom.regions[r]!.stops;
   // 塔樓和書庫前稍稍抬高視線
   const tall = max(clamp((x - WIDTH + 430) / 320, 0, 1), r === 1 ? clamp((430 - abs(x - (WIDTH * 2) / 3)) / 320, 0, 1) : 0);
@@ -35,9 +36,14 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
     if (!a?.naturalWidth) return 0;
     const s = own ? 128 / a.height : objectScale(id, a.height), dw = s * a.width, dh = s * a.height, foot = own || id === 'mill' ? 0.94 : 0.978;
     shade(g, u, v, dw * 0.65); g.drawImage(a, u - dw / 2, v - dh * foot, dw, dh);
+    light.light(g, id, u, v, dw, dh);
     return dh * foot;
   };
+  const labels: [string, number, number][] = [];
   const label = (name: string, u: number, v: number) => {
+    labels.push([name,u,v]);
+  };
+  const drawLabel = ([name,u,v]: [string, number, number]) => {
     g.save(); g.font = `bold 16px 'Kai Game', serif`; g.textAlign = 'center';
     const n = g.measureText(name).width * 0.5 + 17;
     // 牌子留在畫面裡，不被邊緣切掉
@@ -83,6 +89,8 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
   for (const at of [0, 0.125, 0.8, 1]) edge.addColorStop(at, at === 0 || at === 1 ? '#f1ebd598' : '#f1ebd500');
   g.fillStyle = edge; g.fillRect(left, top, w, h);
 
+  light.wash(g, left, top, w, h, x, y);
+  labels.forEach(drawLabel);
   const team = travellers.current, shape = team && dragonProfile(team.stage);
   const extra = max(0,(shape?.mapScale ?? 1) - 1);
   const near = look.pet === 'juvenile' ? 40 + 19 * extra : 28, level = look.face === '-side', suit = art[look.suit + look.face] ? look.suit : 'sylvie';

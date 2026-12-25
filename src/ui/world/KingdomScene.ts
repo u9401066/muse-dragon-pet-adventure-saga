@@ -1,6 +1,7 @@
 /** 大地圖：在手繪古地圖上走動。圖塊隨鏡頭載入，離開就釋放 */
 import { Trail } from '../../../assets/map/atlas/Trail.ts';
 import { Landmarks } from '../../../assets/maps/depth/Landmarks.ts';
+import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import Phaser from 'phaser';
 import type { Kingdom, Terrain } from '../../content/schema.ts';
 import { latLon, paceAt, terrainAt, travel } from '../../engine/map.ts';
@@ -19,6 +20,7 @@ export class KingdomScene extends Phaser.Scene {
   private d!: KingdomInit;
   private party!: Party;
   private landmarks!: Landmarks;
+  private daylight!: Outdoors;
   private trail: Trail | null = null;
   private pace = new Pace();
   private boat!: Phaser.GameObjects.Image;
@@ -40,11 +42,13 @@ export class KingdomScene extends Phaser.Scene {
     this.trail = data.still ? null : new Trail(this, this.party.x, this.party.y, CYCLE.hero / 2);
     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.26).setVisible(false);
     this.blank = new Blank(this, 'kingdom-blank', k.size[0] * s, k.size[1] * s, 20, 0.48);
+    this.blank.image.setDepth(89990); // 霧也染上天色，地名維持明亮
     for (const p of data.places) this.add.text(p.at[0] * s, (p.at[1] + 13) * s, p.name, { fontFamily: 'Iansui, serif', fontSize: p.name === k.center.name ? '20px' : '16px', color: p.name === k.center.name ? '#8f2d1b' : '#3a2817', stroke: '#f3e6c4', strokeThickness: 5, resolution: dpr }).setOrigin(0.5, 0).setDepth(90000);
     for (const [x, y] of data.walked) this.blank.wipe(x * s, y * s, 300, true, false);
     this.blank.wipe(this.party.x, this.party.y, 300, true);
     this.cameras.main.startFollow(this.party, true, 0.14, 0.14);
     this.cameras.main.centerOn(this.party.x, this.party.y);
+    this.daylight = new Outdoors(this, data.still, this.party);
     this.stir();
     this.stream();
     this.events.once('shutdown', () => { this.landmarks.destroy(); for (const key of [...this.tiles.keys()]) this.drop(key); });
@@ -119,13 +123,16 @@ export class KingdomScene extends Phaser.Scene {
     this.feel(dt, v, p);
     this.party.moveTo(p.x * s, p.y * s, dt);
     this.landmarks.update(this.party, dt);
+    this.daylight.update(delta, this.party, hold.on);
     const ground = terrainAt(terrain, p.x, p.y), sea = ground === 'b';
     this.trail?.update(this.party.x, this.party.y, ground, dt);
-    if (sea && Math.hypot(stick.x, stick.y) > 0.1) {
+    // 在航線讀檔時，搖桿還沒動也要換上正式圖。停下時保留原方向。
+    if (sea && (this.boat.texture.key === 'boat' || Math.hypot(stick.x, stick.y) > 0.1)) {
       const side = Math.abs(stick.x) >= Math.abs(stick.y), art = `life-boat-${side ? 'side' : stick.y > 0 ? 'front' : 'back'}`;
       if (this.textures.exists(art)) { this.boat.setTexture(art).setFlipX(side && stick.x < 0); this.boat.setScale(70 / this.boat.width); }
     }
-    this.boat.setVisible(sea).setPosition(this.party.x, this.party.y + 12).setDepth(this.party.y - 1);
+    const roll = sea && !this.d.still ? Math.sin(time * .0022) : 0;
+    this.boat.setVisible(sea).setPosition(this.party.x, this.party.y + 12 + roll).setRotation(roll * .016).setDepth(this.party.y - 1);
     this.party.dragon.setAlpha(sea ? 0 : 1); this.party.guide.setAlpha(sea ? 0 : 1);
     this.blank.wipe(this.party.x, this.party.y, 300 * (1 + boots.sight));
     if ((this.tick += dt) < 140) return;

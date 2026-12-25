@@ -4,6 +4,7 @@ import type { Item } from '../content/schema.ts';
 import { cursed, FORGE, forged, perksOf, perkText, setsWorn, sideText, type Perks } from '../engine/gear.ts';
 import type { GameAction, Result } from '../save/actions.ts';
 import { DRAGON_SLOTS, type SaveData, type Slot } from '../save/types.ts';
+import { Practice } from '../../assets/items/learning/Practice.tsx';
 import { Figure } from '../../assets/items/pack/Dressing.tsx';
 import { GUARD, REGALIA, TRUE_NAME, regaliaState } from '../../assets/battle/worn/regalia.ts';
 import { itemById, sets } from './content.ts';
@@ -86,7 +87,7 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
     if (!i) return null;
     const gear = i.kind === 'gear' ? i : null, on = worn(i.id), old = gear && !on ? wearing(gear.slot) : undefined, bound = cursed(i, lifted);
     const placed = save.nest.includes(i.id), fits = gear && on ? own.filter((o) => o.i.kind === 'gear' && o.i.slot === gear.slot && o.i.id !== i.id).length : 0;
-    return <>
+    return <Practice key={i.id} item={i} grade={save.player.grade}>
       <div className="focus"><ItemIcon className={bound ? 'bound' : ''} item={i} alt="" /><div>
         <small>{gear ? `${DRAGON_SLOTS.includes(gear.slot) ? dragon.name : '希爾薇'}的${SLOT_NAME[gear.slot]}${on ? '　穿戴中' : ''}${tempered[i.id] ? `　已${FORGE[tempered[i.id]! - 1]!.name}` : ''}` : `有 ${count} 個`}</small>
         <h2>{titleOf(i, lifted)}</h2>{i.kind !== 'keepsake' && <strong>{describe(i)}</strong>}</div></div>
@@ -103,7 +104,7 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
         {i.kind === 'decor' && <button type="button" className="slab red" disabled={!placed && save.nest.length >= 3} onClick={() => run({ type: 'place', item: i.id })}>{placed ? '從龍巢收起' : save.nest.length >= 3 ? '龍巢擺滿了' : '擺進龍巢'}</button>}
         {i.kind === 'food' && <button type="button" className="slab red" onClick={() => run({ type: 'feed', item: i.id })}>餵{dragon.name}</button>}
         {i.kind === 'tool' && i.use === 'home' && <button type="button" className="slab red" onClick={() => onHome(i.id)}>使用</button>}
-      </div></>;
+      </div></Practice>;
   };
 
   return (

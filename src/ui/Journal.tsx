@@ -1,10 +1,11 @@
 /** 旅人手札：旅途與託付、拾來的文字（書庫短篇，docs/reading.md）、證物、寫錯的題 */
+import { EchoBook } from '../../assets/map/memory/Book.tsx';
 import { useState } from 'react';
 import type { Reading as Text } from '../content/schema.ts';
 import { finished, shelf } from '../engine/library.ts';
 import { beatOf, closedTo, evidenceOf, stateOf, trackedOf } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
-import { chapterTitle, heardIn, journey, lookup, quests, readings, scriptOf, scripts, tales, zoneById } from './content.ts';
+import { chapterTitle, heardIn, journey, lookup, quests, readings, scriptOf, scripts, tales, zoneById, zones } from './content.ts';
 import { Companions, Guide } from './Guide.tsx';
 import { type Keeping, Record } from './Record.tsx';
 import { retell } from '../engine/retell.ts';
@@ -18,7 +19,7 @@ const GENRE: Record<Text['genre'], string> = { tale: '傳說', letter: '書信',
 const TABS = [['road', '旅途'], ['found', '拾來的文字'], ['proof', '證物'], ['missed', '寫錯的題'], ['party', '旅伴'], ['record', '存檔'], ['help', '怎麼玩']] as const;
 
 export type JournalTab = (typeof TABS)[number][0];
-export function Journal({ save, first = 'road', keep, onTrack, onAnswer, onDictate, onClose }: { onTrack: (quest: string | null) => void; save: SaveData; first?: JournalTab | undefined; keep: Keeping; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onClose: () => void }) {
+export function Journal({ here, onGo, save, first = 'road', keep, onTrack, onAnswer, onDictate, onClose }: { here: string; onGo: (id: string) => void; onTrack: (quest: string | null) => void; save: SaveData; first?: JournalTab | undefined; keep: Keeping; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onClose: () => void }) {
   const [tab, setTab] = useState<JournalTab>(first);
   const [proof, setProof] = useState<ReturnType<typeof evidenceOf>[number] | null>(null);
   const [open, setOpen] = useState<Text | null>(null);
@@ -54,6 +55,7 @@ export function Journal({ save, first = 'road', keep, onTrack, onAnswer, onDicta
       </div>
       <div className="scroll">
         {tab === 'road' ? <>
+          <EchoBook progress={progress} zones={zones} here={here} onGo={onGo} />
           {chapters.filter((c) => !c.end).map((c) => <article key={c.z.id}><p><b>{c.title}</b>　{c.z.name}</p><p className="soft">{closedTo(c.z, progress) ? (c.z.term === 'summer' ? '夏天才走得到' : '雪還沒化，春天才走得到') : c.begun ? c.now : `還沒去過${c.z.name}`}</p>{reread(c.z.story)}</article>)}
           {acts.filter((a) => a.state === 'open' || a.state === 'taken').map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{ACT[x.act!]}</p><p>{x.note}</p><p className="soft">{beatOf(x, progress)?.objective}</p>{reread(x.questId)}</article>)}
           {following && <button type="button" className="quiet small" onClick={() => onTrack(null)}>先走主線</button>}
