@@ -6,7 +6,12 @@ import type { GameAction, Result } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
 import { itemById } from './content.ts';
 import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
-import { iconOf } from './item-art.ts';
+import { AnvilWork, ItemFrame } from '../../assets/ui/kit.tsx';
+import { urlNow } from './bundle.ts';
+import { SHEETS } from './world/props.ts';
+
+/** 外框看得出做到哪一步：平常方框、打磨削角、刻銘盾尖 */
+const FINISH = ['plain', 'polished', 'engraved'] as const;
 
 export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAction) => Result; onClose: () => void }) {
   const [id, setId] = useState<string | null>(null);
@@ -17,13 +22,16 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
   const gear = own.flatMap(({ i }) => (forgeable(i) && !cursed(i, lifted) ? [i] : [])), stuff = own.filter(({ i }) => i.kind === 'material');
   const total = stuff.reduce((n, s) => n + s.count, 0), nameOf = (g: Gear) => (g.curse ? g.curse.trueName : g.name);
   const one = gear.find((g) => g.id === id), times = one ? tempered[one.id] ?? 0 : 0, need = FORGE[times];
+  // 圖還沒下載好就不演，文字和叮叮聲照樣有
+  const anvil = done ? urlNow(SHEETS['detail-road-anvil']!.url) : undefined;
   const back = () => { setId(null); setTray([]); setDone(null); };
 
   if (one) return (
     <section className="sheet bag forge">
       <div className="top"><h2>{nameOf(one)}</h2><span className="coins">{save.player.coins} 金幣</span></div>
       <div className="scroll">
-        <article className="item"><img src={iconOf(one)} alt="" /><div><b>{perkText(forged(one, tempered))}</b>
+        {done && anvil && <p className="hammer"><AnvilWork action={times === 1 ? 'polish' : 'engrave'} anvil={anvil} /></p>}
+        <article className="item"><ItemFrame state={FINISH[times]!} name={nameOf(one)}><ItemIcon item={one} /></ItemFrame><div><b>{perkText(forged(one, tempered))}</b>
           <p className="soft">{done ?? (times === 0 ? '還沒有打磨過。' : times === 1 ? '打磨過一次，還可以刻銘。' : '刻過銘了。這是能做到最好的樣子。')}</p></div></article>
         {need && !done && <>
           <p>{need.name}之後：<b>{perkText(forged(one, { [one.id]: times + 1 }))}</b></p>
@@ -49,7 +57,7 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
       <div className="scroll">
         {gear.length === 0 && <p className="soft">行囊裡還沒有可以打磨的裝備。</p>}
         {gear.map((g) => { const n = tempered[g.id] ?? 0; return (
-          <article className="item" key={g.id}><img src={iconOf(g)} alt="" /><div><b>{nameOf(g)}{Object.values(save.equipment).includes(g.id) && <small>穿戴中</small>}</b><p>{perkText(forged(g, tempered))}</p></div>
+          <article className="item" key={g.id}><ItemFrame state={FINISH[n]!} name={nameOf(g)}><ItemIcon item={g} /></ItemFrame><div><b>{nameOf(g)}{Object.values(save.equipment).includes(g.id) && <small>穿戴中</small>}</b><p>{perkText(forged(g, tempered))}</p></div>
             <div className="do"><button type="button" className="quiet" aria-label={`${nameOf(g)}，${n === 2 ? '已刻銘' : FORGE[n]!.name}`} disabled={n === 2} onClick={() => setId(g.id)}>{n === 2 ? '已刻銘' : FORGE[n]!.name}</button></div></article>); })}
       </div>
       <button type="button" className="go" onClick={onClose}>離開</button>

@@ -236,3 +236,150 @@
   :is(.c17-liquid,.c17-trail,.c17-up,.c17-quest,.c17-item,.c17-sockets > span,.c17-pen,.c17-stroke),
   .c17-well::after { animation: none !important; }
 }
+
+/* C17 第二批。外框預設對準行囊與商店的 44px 圖欄，可由欄位覆寫尺寸。 */
+.c17-frame {
+  display: inline-grid; width: var(--c17-item-size,44px); max-width: 100%; aspect-ratio: 1;
+  padding: 3px; box-sizing: border-box; vertical-align: middle; isolation: isolate;
+  background: linear-gradient(132deg,#674224,#d29f59 26%,#fce3a1 38%,#a36532 66%,#61371a);
+  box-shadow: inset 0 0 0 1px #53301b; border-radius: 4px;
+}
+.c17-setting {
+  position: relative; min-width: 0; min-height: 0; border-radius: 2px; clip-path: inherit;
+  background: radial-gradient(ellipse,#f5d999,#b98951); box-shadow: inset 0 1px 4px #4b240eaa;
+}
+.phone .item .c17-setting img:not(.bound),.c17-setting img {
+  position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; padding: 2px;
+  border: none; background: none; object-fit: contain; filter: drop-shadow(1px 2px 1px #35190675);
+}
+/* 平常為方框。打磨削角、刻銘盾尖、詛咒棘齒、當地圓徽。 */
+.c17-frame[data-finish="polished"] {
+  clip-path: polygon(20% 0,80% 0,100% 20%,100% 80%,80% 100%,20% 100%,0 80%,0 20%);
+  background: linear-gradient(135deg,#3c4645,#fefce7 21%,#596a68 38%,#fefce7 60%,#536462);
+}
+.c17-frame[data-finish="engraved"] {
+  clip-path: polygon(0 0,100% 0,100% 66%,87% 81%,50% 100%,13% 81%,0 66%);
+  background: linear-gradient(105deg,#663008,#e5a03d,#fff0ac 50%,#c78222,#633515);
+}
+.c17-frame[data-finish="engraved"] .c17-setting { background: radial-gradient(#719688,#1f3c37); }
+.c17-frame[data-finish="cursed"] {
+  clip-path: polygon(0 0,25% 9%,50% 0,75% 9%,100% 0,92% 29%,100% 50%,92% 71%,100% 100%,75% 91%,50% 100%,25% 91%,0 100%,8% 71%,0 50%,8% 29%);
+  background: linear-gradient(120deg,#411514,#dd6b41,#7c1210 60%,#411514);
+}
+.c17-frame[data-finish="cursed"] .c17-setting { background: radial-gradient(#c38865,#521716); }
+.c17-frame[data-finish="local"],.c17-frame[data-finish="local"] .c17-setting { border-radius: 50%; }
+.c17-frame[data-finish="local"] .c17-setting { background: radial-gradient(#f1eccf,#a8b88e); }
+.c17-setting::after {
+  content: ''; position: absolute; right: 5%; bottom: 5%; width: 23%; aspect-ratio: 1;
+  filter: drop-shadow(0 1px 1px #512c13); background: #fff1a9; display: none;
+}
+[data-finish="engraved"] .c17-setting::after {
+  display: block; left: 39%; bottom: 0; background: #fbd26b;
+  clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%,50% 0,50% 25%,25% 50%,50% 75%,75% 50%,50% 25%);
+}
+[data-finish="polished"] .c17-setting::after {
+  display: block; top: 4%; right: 10%; clip-path: polygon(50% 0,62% 35%,100% 50%,62% 65%,50% 100%,38% 65%,0 50%,38% 35%);
+}
+.c17-compare {
+  display: inline-flex; align-items: center; vertical-align: middle; gap: 3px;
+  color: #67472c; font: bold 14px/1.3 var(--sans,sans-serif); white-space: nowrap;
+}
+.c17-compare svg { width: 17px; height: 17px; }
+.c17-compare[data-change="better"] { color: #375617; }
+.c17-compare[data-change="worse"] { color: #8a2315; }
+.c17-buff {
+  display: inline-grid; place-items: center; box-sizing: border-box;
+  width: 32px; height: 32px; flex: none; border-radius: 50%; vertical-align: middle;
+  color: #ffe8ae; background: radial-gradient(at 42% 30%,#fff0aa44,transparent 70%),var(--ground);
+  box-shadow: inset 0 0 0 1px #442415,inset 0 0 0 2px #f9cc76,inset 0 0 0 3px #946132,inset 0 -2px 5px #1a0c09;
+}
+.c17-buff svg { width: 21px; height: 21px; filter: drop-shadow(0 1px 1px #251207); }
+.c17-buff[data-buff="ember"] { --ground: #872905; color: #ffda76; }
+.c17-buff[data-buff="friend"] { --ground: #23485d; }
+.c17-buff[data-buff="hungry"] { --ground: #63422b; }
+.c17-buff[data-buff="full"] { --ground: #3e5822; }
+.c17-buff[data-buff="curse"] { --ground: #4e172a; }
+
+/* 只佔戰場上半部，保留下方題目和選項的觸控區。 */
+.c17-combo {
+  display: inline-flex; align-items: baseline; gap: 4px; width: max-content;
+  padding: 3px 11px; box-sizing: border-box; border-radius: 4px;
+  color: #ffe5a5; background: linear-gradient(#785033,#482612); box-shadow: var(--brass,0 1px 3px #3e2114);
+  font: bold 15px/1.2 var(--kai,serif); text-shadow: 0 1px 2px #28130c;
+  animation: c17-streak .32s ease-out; pointer-events: none;
+}
+.c17-combo strong { font-size: 22px; }
+.c17-combo[data-count="3"] { color: #fff1a5; background: linear-gradient(#814223,#6c2b11); }
+.c17-combo[data-count="5"] { color: #fff0ba; background: linear-gradient(#bd4d25,#731807); }
+.battle > .c17-combo { position: absolute; inset: 32% 0 auto; margin-inline: auto; }
+@keyframes c17-streak { 0% { opacity: 0; transform: scale(.8); } 64% { transform: scale(1.04); } }
+
+/* 槌頭開始時已打在砧上。兩次舉起落下後收槌，第三次火花從 640ms 開始。 */
+.c17-work {
+  display: inline-grid; justify-items: center; width: 156px; max-width: 100%;
+  border-radius: 6px; padding: 7px; box-sizing: border-box; color: #fff1c8;
+  background: radial-gradient(ellipse,#965332 0%,#462014 72%); box-shadow: var(--brass);
+  font: bold 17px/1.4 var(--kai,serif);
+}
+.c17-work[data-work="engrave"] { background: radial-gradient(ellipse,#715239,#261816 78%); }
+.c17-work svg { width: 100%; }
+.c17-hammer {
+  transform-origin: 144px 39px; transform: rotate(18deg);
+  animation: c17-strike .32s ease-in-out 2, c17-lift .2s .64s ease-out forwards;
+}
+.c17-sparks { opacity: 0; transform-origin: 68px 50px; animation: c17-scatter .32s ease-out 3; }
+.c17-glyph { animation: c17-engrave .34s ease-out .64s backwards; }
+@keyframes c17-strike { 0%,100% { transform: rotate(0); } 62% { transform: rotate(22deg); } }
+@keyframes c17-lift { from { transform: rotate(0); } to { transform: rotate(18deg); } }
+@keyframes c17-scatter {
+  0% { opacity: 1; transform: scale(.65); }
+  55% { opacity: .95; } 85%,100% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes c17-engrave { from { opacity: 0; } }
+
+/* 整頁排在宿主提供的空白版心裡。 */
+.c17-chapter,.c17-loading {
+  width: 100%; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere;
+  text-align: center; color: #512b16; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px; line-height: 1.4;
+}
+.c17-chapter {
+  height: 100%; min-height: 0; padding: clamp(12px,5vmin,30px); overflow-y: auto;
+  background: var(--studs),var(--vellum); box-shadow: var(--brass);
+  font-family: var(--kai,serif); justify-content: safe center;
+}
+.c17-chapter img {
+  width: min(85%,310px); height: min(38dvh,220px); min-height: 70px; object-fit: contain;
+  filter: brightness(.34) sepia(1); opacity: .9; animation: c17-ink .65s ease;
+}
+.c17-chapter span { font-size: clamp(16px,4.5vmin,22px); letter-spacing: .14em; }
+.c17-chapter strong {
+  display: block; font-size: clamp(23px,7vmin,38px); color: #792f18;
+  padding: .4em .3em .2em; border-top: 3px double #966134;
+  animation: c17-ink .52s .18s ease-out backwards;
+}
+@keyframes c17-ink { from { opacity: 0; transform: translateY(5px); } }
+.c17-loading { gap: 5px; }
+.c17-loading > svg { width: min(100%,320px); }
+.c17-loading strong { color: #752c16; font: bold 18px/1.35 var(--kai,serif); }
+.c17-loading span { font-size: 15px; text-wrap: balance; }
+.c17-trailwalk { transform: translate(24px,106px); animation: c17-wander 10s linear infinite; }
+.c17-step { animation: c17-stride .32s ease-in-out infinite; transform-origin: 18px 41px; }
+@keyframes c17-stride { 50% { transform: translateY(-2.5px) rotate(2deg); } }
+@keyframes c17-wander {
+  0% { transform: translate(12px,109px); }
+  32% { transform: translate(246px,109px); }
+  48% { transform: translate(246px,1px); }
+  50% { transform: translate(282px,1px) scaleX(-1); }
+  82% { transform: translate(38px,1px) scaleX(-1); }
+  98% { transform: translate(38px,109px) scaleX(-1); }
+  100% { transform: translate(12px,109px); }
+}
+.c17-still :is(.c17-combo,.c17-hammer,.c17-sparks,.c17-glyph,.c17-chapter img,.c17-chapter strong,.c17-trailwalk,.c17-step) {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.c17-combo,.c17-hammer,.c17-sparks,.c17-glyph,.c17-chapter img,.c17-chapter strong,.c17-trailwalk,.c17-step) {
+    animation: none !important;
+  }
+}
