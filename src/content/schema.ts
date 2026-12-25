@@ -499,7 +499,8 @@ export const questSchema = z
     /** 這條支線才有的物件；room 省略時擺在戶外，when 以這條支線是否完成為準 */
     adds: z.array(zoneObjectSchema.extend({ room: z.string().optional() })).optional(),
     /** 完成之後，某個物件或人改說這些話 */
-    changes: z.array(z.object({ object: z.string().min(1), talk: z.array(z.string().min(1)).min(1) })).min(1),
+    /** 做完以後誰的話變了。寫 ending 就只在那個結局出現；沒寫的是共用版 */
+    changes: z.array(z.object({ object: z.string().min(1), ending: z.string().min(1).optional(), talk: z.array(z.string().min(1)).min(1) })).min(1),
     /** 想起家鄉的人，寫進手札「想起來的人」 */
     remembers: z.object({ name: z.string().min(1), note: z.string().min(1) }).optional(),
     nodes: z.record(z.string(), storyNodeSchema),

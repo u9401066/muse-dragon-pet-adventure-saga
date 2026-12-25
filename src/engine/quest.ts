@@ -69,7 +69,11 @@ export function dress(zone: Zone, quests: readonly Quest[], p: Progress): Zone {
 
 /** 完成支線之後，這個人改說什麼；後完成的蓋過先完成的 */
 export const changedTalk = (quests: readonly Quest[], zone: string, object: string, p: Progress): string[] | undefined =>
-  quests.filter((q) => q.zone === zone && stateOf(q, p) === 'done').flatMap((q) => q.changes.filter((c) => c.object === object)).at(-1)?.talk;
+  quests.filter((q) => q.zone === zone && stateOf(q, p) === 'done').flatMap((q) => {
+    // 指定結局的優先，沒有才用共用版
+    const mine = q.changes.filter((c) => c.object === object), got = p.story[q.questId]!.ending;
+    return mine.find((c) => c.ending === got) ?? mine.find((c) => !c.ending) ?? [];
+  }).at(-1)?.talk;
 
 type Passage = Extract<StoryNode, { type: 'passage' }>;
 /** 證物：每一題都答過的殘卷 */

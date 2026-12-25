@@ -14,7 +14,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | **C3 小地圖補件** | **現在最急。** [`map-art-list.md`](map-art-list.md)「第二幕以後的物件」32 件，先畫鵝的木盆、果餅架、布巾、驢車、草袋牆；接著是「支線與鎮民故事的物件」（2026-12-25 新增）。缺哪些以 [`scene-objects.md`](scene-objects.md) 為準 | `assets/map/**` | **1** |
 | **C4 戰鬥手感與換裝** | 營火夜談 ✅ 由 Claude 完成。**接著做兩件事**，見 C4 小節：①四種新怪的破綻與大招 ✅ ②把換裝補齊（討債的劍、穀窖守衛劍 ✅）。**血量、傷害、週期改由 Muse 調**，請不要動 | `src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/battle-art.ts`、`src/ui/world/BattleScene.ts`、`tests/duel.smoke.ts`、`assets/battle/worn/**` | 1 |
 | ~~C5 裝備與用品圖~~ | ✅ 12 件已收下並接進遊戲。只剩重畫 2 件，見 C5 小節 | `assets/items/**` | 3 |
-| **C10 人物設定圖** | 前 60 人 ✅。**新增 12 人**見 [`npc-list.md`](npc-list.md) 第 8 節。奧弗只在插圖出現；尼爾、皮貨商人、歐格、諾雅只在對話出現，不必畫立牌 | `assets/ref/npc-*.webp` | 2 |
+| **C10 人物設定圖** | 前 27 人 ✅。第 7 節 33 人的立牌與立繪已先畫好，不必補設定圖。**新增的人**見 [`npc-list.md`](npc-list.md) 第 8 節，可以直接畫立牌與立繪。奧弗只在插圖出現；尼爾、皮貨商人、歐格、諾雅只在對話出現，不必畫立牌 | `assets/ref/npc-*.webp` | 2 |
 | **C6 人物立繪與立牌** | 77 人的三面立牌與平常表情 ✅ 全部收下，圖包與轉身補丁已套用。接著只剩新人物，名單見 [`scene-objects.md`](scene-objects.md)「要畫的人物」 | `assets/portraits/**`、`assets/map/npc-*` | 2 |
 | ~~C7 戰鬥背景~~ | ✅ 12 張已收下，`crossroads-inn` 雨夜版也已換上。其餘等後面章節的劇本 | `assets/battle/*.webp` | 完成 |
 | **C8 劇情插圖** | 只畫**主線**（`ch-`、`m` 開頭），支線（`q`）由 Muse 畫。先畫序章三張與 `ch-g3-millstone-wall--t01`，再畫 `m3-growing-granary--t03`、`m3-line-46--t02`、`m5-snowbound--t03`、`m5-count-together--c08`。有新人物的，等設定圖通過。見 [`scene-list.md`](scene-list.md) | `assets/scenes/ch-*`、`assets/scenes/m*` | 1 |

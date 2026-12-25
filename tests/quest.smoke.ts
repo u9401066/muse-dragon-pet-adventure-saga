@@ -57,6 +57,8 @@ for (const q of quests) describe(`smoke：支線 ${q.questId}`, () => {
     expect(ids.filter((x, i) => ids.indexOf(x) !== i)).toEqual([]);
     for (const b of q.beats) expect(ids).toContain(b.object);
     for (const c of q.changes) expect([...ids, ...(q.adds ?? []).map((a) => a.id)]).toContain(c.object);
+    const ends = Object.values(q.nodes).flatMap((n) => (n.type === 'ending' ? [n.endingId] : []));
+    for (const c of q.changes) if (c.ending) expect(ends).toContain(c.ending);
     for (const [i, b] of q.beats.entries()) { expect(b.until).toBe(q.beats[i + 1]?.at); expect(walk(q.nodes, b.at).has(b.until ?? b.at)).toBe(true); }
     // 新擺上去的東西不擋路，也都碰得到
     const seen = reachable(full);
@@ -113,6 +115,11 @@ describe('smoke：支線進度', () => {
     p.story['q3-demo'] = { beat: 2, at: null, ending: 'kept' };
     expect([stateOf(quest, p), changedTalk([quest], 'millstone', 'a', p)]).toEqual(['done', ['謝謝']]);
     expect(dress(bare, [quest], p).objects.map((o) => o.id)).toEqual(['cup', 'gone']);
+    // 依結局說不同的話；別的結局退回共用版
+    const two = { ...quest, changes: [{ object: 'a', talk: ['共用'] }, { object: 'a', ending: p.story['q3-demo']!.ending!, talk: ['只有這個結局'] }] };
+    expect(changedTalk([two], 'millstone', 'a', p)).toEqual(['只有這個結局']);
+    p.story['q3-demo']!.ending = '別的';
+    expect(changedTalk([two], 'millstone', 'a', p)).toEqual(['共用']);
   });
   test('主線的下一幕最優先，做完才換下一幕', () => {
     const { progress: p } = defaultSave(), act = (n: number, needs: string) => ({ ...quest, questId: `m3-${n}`, thread: 'main', act: n, needs: [needs] }) as unknown as Quest;
