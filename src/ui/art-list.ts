@@ -849,6 +849,16 @@ import scene295 from '../../assets/scenes/q5-window-desk--t01.webp';
 import scene296 from '../../assets/scenes/q5-worm-hiccups--f03a.webp';
 import scene297 from '../../assets/scenes/q5-worm-hiccups--t01.webp';
 import scene298 from '../../assets/scenes/q5-worm-hiccups--t02.webp';
+import scene299 from '../../assets/scenes/w3-extra-bowl--a01.webp';
+import scene300 from '../../assets/scenes/w3-extra-bowl--b08.webp';
+import scene301 from '../../assets/scenes/w3-names-under-bridge--a04.webp';
+import scene302 from '../../assets/scenes/w3-names-under-bridge--b06.webp';
+import scene303 from '../../assets/scenes/w3-rain-on-the-other-side--b04.webp';
+import scene304 from '../../assets/scenes/w3-rain-on-the-other-side--e02.webp';
+import scene305 from '../../assets/scenes/w3-red-rope-in-fog--b06.webp';
+import scene306 from '../../assets/scenes/w3-red-rope-in-fog--b14.webp';
+import scene307 from '../../assets/scenes/w3-uphill-water--b03.webp';
+import scene308 from '../../assets/scenes/w3-uphill-water--e02.webp';
 import npc0 from '../../assets/map/npc-aaron-back.webp';
 import npc1 from '../../assets/map/npc-aaron-side.webp';
 import npc2 from '../../assets/map/npc-aaron.webp';
@@ -2253,6 +2263,16 @@ export const SCENE: Readonly<Record<string, string>> = {
   'q5-worm-hiccups--f03a': scene296,
   'q5-worm-hiccups--t01': scene297,
   'q5-worm-hiccups--t02': scene298,
+  'w3-extra-bowl--a01': scene299,
+  'w3-extra-bowl--b08': scene300,
+  'w3-names-under-bridge--a04': scene301,
+  'w3-names-under-bridge--b06': scene302,
+  'w3-rain-on-the-other-side--b04': scene303,
+  'w3-rain-on-the-other-side--e02': scene304,
+  'w3-red-rope-in-fog--b06': scene305,
+  'w3-red-rope-in-fog--b14': scene306,
+  'w3-uphill-water--b03': scene307,
+  'w3-uphill-water--e02': scene308,
 };
 export const NPC: Readonly<Record<string, string>> = {
   'aaron-back': npc0,
