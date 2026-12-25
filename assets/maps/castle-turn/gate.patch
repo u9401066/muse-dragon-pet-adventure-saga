@@ -1,0 +1,21 @@
+diff --git a/src/engine/realm.ts b/src/engine/realm.ts
+index 41c9e20..1d34600 100644
+--- a/src/engine/realm.ts
++++ b/src/engine/realm.ts
+@@ -1 +1,2 @@
++import { aroundGate } from '../../assets/maps/castle-turn/avenue.ts';
+ /**
+@@ -129,3 +130,3 @@ export class Realm {
+     const shoreline: Pt[] = [[harbor[0], harbor[1]], [548, 1120], [503, 1158], [452, 1205], [396, 1236], [340, 1252], [290, 1218], [266, 1180], [258, 1146], [266, 1116], [292, 1096], [glass[0], glass[1]]];
+-    const lines = [...shape.roads.map((r, i) => wind(leave(r.pts), i * 2.1 + 1, 1, still)), ...shape.lanes.map((l, i) => wind(l, i * 1.7 + 8, 0.9, still)), wind(shoreline, 4.4, 0.8, still)];
++    const lines = [...shape.roads.map((r, i) => aroundGate(wind(leave(r.pts), i * 2.1 + 1, 1, still), center, r.id)), ...shape.lanes.map((l, i) => wind(l, i * 1.7 + 8, 0.9, still)), wind(shoreline, 4.4, 0.8, still)];
+     this.shore = lines.length - 1;
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index c806f0a..4d5925a 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -72,3 +72,3 @@ export class Country {
+       const spot = (list: readonly (readonly [number, number])[], half: number): [number, number] => { const best = list.map(([dx, dy], i) => ({ dx, dy, v: Math.min(1.1, roomy(x + dx, y + dy, half)) - i * 0.05 })).sort((a, b) => b.v - a.v)[0]!; taken.push([x + best.dx, y + best.dy, half]); return [x + best.dx, y + best.dy]; };
+-      const width = big?.[1] ?? 250, off = width / 2 + 58, [mx, my] = sea ? [x, y - 60] : spot([[0, -78], [-off, -12], [off, -12], [-off, -96], [off, -96], [0, -150]], width * 0.36);
++      const width = big?.[1] ?? 250, off = width / 2 + 58, [mx, my] = big?.[0] === 'castle' ? [x, y - 96] : sea ? [x, y - 60] : spot([[0, -78], [-off, -12], [off, -12], [-off, -96], [off, -96], [0, -150]], width * 0.36);
+       this.fixtures.push(big ? { key: `relief-${big[0]}`, url: RELIEF[big[0]]!, x: mx, y: my, width, label: () => s.name, main: true } : { key: town![0], url: roadFile(town![0]), x: mx, y: my, label: () => s.name, main: true });
