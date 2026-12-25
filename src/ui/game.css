@@ -65,6 +65,13 @@ article { padding: 12px 0; border-bottom: 1px solid #3a281755; } .sheet.map { pa
 .arrive { position: absolute; left: 0; right: 0; top: 27%; z-index: 3; pointer-events: none; text-align: center; padding: 34px 24px 36px; background: radial-gradient(closest-side, #f5ead0f5 45%, #f5ead000); animation: arrive 2.8s ease-in-out both; } .arrive h2 { font-size: 42px; letter-spacing: .14em; text-indent: .14em; } .arrive p { font: 19px/1.7 var(--kai); color: var(--ink); text-wrap: balance; }
 .arrive i { position: relative; display: block; width: 170px; height: 13px; margin: 6px auto 10px; background: linear-gradient(90deg, #0000, var(--red) 25% 42%, #0000 42% 58%, var(--red) 58% 75%, #0000) 50% 50% / 100% 1.5px no-repeat; } .arrive i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; background: var(--red); transform: rotate(45deg); }
 .arrive.room { background: none; } .arrive.room h2 { font-size: 32px; color: #fbf0d0; text-shadow: 0 2px 6px #000, 0 0 18px #000; } .arrive.room i { --red: #e2b84f; margin-bottom: 0; }
+/* 城鎮入口的題辭靠近任務欄，讓出角色與右邊小地圖。 */
+.arrive:not(.room) { top: 16%; right: 100px; padding: 10px 5px 14px; animation-duration: 1.6s; }
+.arrive:not(.room) h2 { font-size: 26px; }
+.arrive:not(.room) i { margin: 1px auto; width: 112px; }
+.arrive:not(.room) p { font-size: 15px; line-height: 1.35; margin: 0 12px; text-shadow: 0 0 3px #fff6da, 0 0 4px #fff6da; }
+@media (max-height: 680px) { .arrive:not(.room) { top: 20%; } .arrive:not(.room) p, .arrive:not(.room) i { display: none; } }
+@media (max-height: 470px) { .arrive:not(.room) { display: none; } }
 @keyframes arrive { 0% { opacity: 0; transform: translateY(8px); } 16%, 74% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

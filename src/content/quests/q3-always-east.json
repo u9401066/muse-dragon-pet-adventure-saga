@@ -331,6 +331,14 @@
         "flag": "sixth-sign-up"
       },
       "then": "d05a",
+      "else": "d04b"
+    },
+    "d04b": {
+      "type": "branch",
+      "if": {
+        "flag": "done:m3-sign-gone"
+      },
+      "then": "d05a",
       "else": "d05b"
     },
     "d05a": {

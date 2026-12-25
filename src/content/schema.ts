@@ -401,8 +401,8 @@ const zoneObjectSchema = z.object({
   loot: z.object({ coins: z.number().int().positive().optional(), items: z.array(z.string()).optional() }).optional(),
   /** 只給 chest：埋在地下，看不見也不擋路；幼龍靠近時會聞到，挖開才出現 */
   buried: z.boolean().optional(),
-  /** 建築的門：at 是建築最下排的一格，to 是 rooms 裡的 id，label 是按鈕文字 */
-  door: z.object({ at: pointSchema, to: z.string().min(1), label: z.string().min(1).optional() }).optional(),
+  /** 建築的門：at 是建築最下排的一格，to 是 rooms 裡的 id，label 是按鈕文字；needs（done:…）沒達成前門打不開，只能讀 talk */
+  door: z.object({ at: pointSchema, to: z.string().min(1), label: z.string().min(1).optional(), needs: z.string().regex(/^done:/).optional() }).optional(),
   /** 鎮民依序走過的點，走完回到 at 再開始 */
   path: z.array(pointSchema).min(1).max(3).optional(),
 });
@@ -442,7 +442,7 @@ export const zoneSchema = z
     epigraph: z.string().min(1).max(30).optional(),
     /** 一字一格：# 山壁 T 樹 ~ 水 H 建築（皆不可走） . 草地 = 路 : 石板 B 橋；W _ D 只用在室內 */
     rows: z.array(z.string().regex(/^[#T~H.=:BW_D]+$/)).min(1),
-    /** 故事還沒寫完、暫時走不進去的地方：路口木牌上的字。已經走過的存檔不受影響 */
+    /** 季節還沒到、暫時走不進去的地方：路口木牌上的字。第一部走完就開；已經走過的存檔不受影響 */
     closed: z.string().min(1).max(60).optional(),
     /** 戶外的地面；不寫就是草地 */
     ground: z.literal('snow').optional(),

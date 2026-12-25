@@ -36,9 +36,10 @@ export class KingdomScene extends Phaser.Scene {
     this.party = new Party(this, data.at[0] * s, data.at[1] * s, 62, data.still, data.big);
     this.landmarks = new Landmarks(this, data.places, s, data.still);
     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.26).setVisible(false);
-    this.blank = new Blank(this, 'kingdom-blank', k.size[0] * s, k.size[1] * s, 20, 0.62);
+    this.blank = new Blank(this, 'kingdom-blank', k.size[0] * s, k.size[1] * s, 20, 0.48);
     for (const p of data.places) this.add.text(p.at[0] * s, (p.at[1] + 13) * s, p.name, { fontFamily: 'Iansui, serif', fontSize: p.name === k.center.name ? '20px' : '16px', color: p.name === k.center.name ? '#8f2d1b' : '#3a2817', stroke: '#f3e6c4', strokeThickness: 5, resolution: dpr }).setOrigin(0.5, 0).setDepth(90000);
-    for (const [x, y] of data.walked) this.blank.wipe(x * s, y * s, 300, true);
+    for (const [x, y] of data.walked) this.blank.wipe(x * s, y * s, 300, true, false);
+    this.blank.wipe(this.party.x, this.party.y, 300, true);
     this.cameras.main.startFollow(this.party, true, 0.14, 0.14);
     this.cameras.main.centerOn(this.party.x, this.party.y);
     this.stir();

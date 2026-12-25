@@ -24,6 +24,8 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   大徒弟: 'net-apprentice', 賣碗的客人: 'bowl-seller',
   費羅: 'faro', 巴肯: 'barken', 國王: 'king-dog',
   雷鳥: 'half-thunderbird-restored',
+  馬提: 'matty', 露卡: 'luca', 盧登: 'ludden', 林妮: 'linnie', 芙莉: 'flory', 安瑟: 'ansel', 漢娜: 'hannah', 歐洛: 'orlo', 馬汀: 'martin', 希達: 'hilda', 雷蒙: 'raymond', 伯蘭: 'berland',
+  疊歪的舊錫杯: 'tankard-imp-blank', 數人頭的小妖: 'tankard-imp-restored', 橫在路上的老樹人: 'old-treant-blank', 讓路的老樹人: 'old-treant-restored', 守信的木箱: 'chest-mimic-blank', 守信箱: 'chest-mimic-restored',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
 /** 沒有這個表情時，依序改用相近的 */

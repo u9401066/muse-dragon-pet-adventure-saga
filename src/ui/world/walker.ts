@@ -131,15 +131,15 @@ export class Blank {
     this.tex.refresh();
     this.image = scene.add.image(0, 0, key).setOrigin(0).setDisplaySize(this.tex.width * cell, this.tex.height * cell).setDepth(90000).setAlpha(alpha);
   }
-  wipe(x: number, y: number, r: number, force = false): void {
+  wipe(x: number, y: number, r: number, force = false, refresh = true): void {
     if (!force && Math.hypot(x - this.last.x, y - this.last.y) < this.cell * 0.8) return;
     this.last = { x, y };
-    const [cx, cy, cr] = [x / this.cell, y / this.cell, r / this.cell];
+    const [cx, cy, cr] = [x / this.cell, (y - this.image.y) / this.cell, r / this.cell];
     const grad = this.g.createRadialGradient(cx, cy, cr * 0.45, cx, cy, cr);
     grad.addColorStop(0, 'rgba(0,0,0,1)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
     this.g.globalCompositeOperation = 'destination-out';
     this.g.fillStyle = grad;
     this.g.fillRect(cx - cr, cy - cr, cr * 2, cr * 2);
-    this.tex.refresh();
+    if (refresh) this.tex.refresh();
   }
 }
