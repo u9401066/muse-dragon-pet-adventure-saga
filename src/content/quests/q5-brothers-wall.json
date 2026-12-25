@@ -65,7 +65,7 @@
       ],
       "when": "after",
       "talk": [
-        "這裡從前是老是倒掉的牆，現在是一道矮木門，兩邊都推得開，沒有裝門閂。底下有一條小水溝，泉水從哥哥那邊流到弟弟那邊。",
+        "從前老是倒掉的那一段牆，現在換成了一道矮木門，兩邊都推得開，沒有裝門閂。底下有一條小水溝，泉水從哥哥那邊流到弟弟那邊。",
         "門柱上貼著父親的小紙條。撕開的兩半拼在一起，用樹脂黏得很牢。"
       ]
     }
@@ -98,7 +98,7 @@
     "r01": {
       "type": "line",
       "speaker": "ruben",
-      "text": "每年春天，這道牆都倒在同一個地方。今年天氣暖得早，它也倒得早。我砌牆的手藝很好，不應該會這樣。",
+      "text": "每年春天，這道牆都倒在同一個地方。今年天氣暖得早，它也倒得早。我砌牆的手藝很好，照理說不會這樣。",
       "en": "Every spring, this wall falls down in the same place. This year it was warm early, so it fell early.",
       "next": "r02"
     },
@@ -112,7 +112,7 @@
     "r03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你懷疑是弟弟推的呀？那你有沒有去問過他？",
+      "text": "你懷疑是弟弟推的？那你有沒有去問過他？",
       "en": "Did you ask your brother on the other side?",
       "next": "r04"
     },
@@ -286,6 +286,12 @@
       "type": "ending",
       "endingId": "gate-between",
       "title": "沒有門閂的門",
+      "thought": {
+        "saw": "牆每年春天都倒在同一個地方，石頭兩邊都有。",
+        "guessed": "哥哥猜是弟弟推的，弟弟猜是哥哥推的。",
+        "but": "可是最底下的石頭是從地下被抬高的，縫裡還結著冰。",
+        "so": "原來是泉水結冰把牆拱倒的。爸爸早就寫了，他們各看到一半。"
+      },
       "rewards": [
         {
           "kind": "coins",
