@@ -8,6 +8,16 @@
 |---|---|---|---|---|---|
 | `ui/travel-kit.webp` | 龍巢、行囊、手札、指南針、出口、地圖、守護、龍息、合擊、金幣、設定、商店 | 480×360 WebP，透明背景 | 100468 | `8dc9a87432c16cc6ea084a7fa66f87e70b45f71e6dda77d8366e6b9a8109e32e` | ImageGen 原創，四欄三列，ImageMagick 縮放轉檔 |
 | `items/item-star-berry.webp` | 星莓 | 512×512 WebP，透明背景 | 39382 | `deccf20b155b0eda029cea1b022345ebe5cef4cc28de1b3a78cc486cd6ae37ae` | ImageGen、ImageMagick，中古歐洲寫實靜物，星莓，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `maps/wayside/amber-spring.webp` | 五境行旅，琥珀凍泉 | 768×640 WebP，透明背景 | 158148 | `e4c0ac1fbf72377c71d8c5eb6d267835ab7f72ec9f895a021f71385c19a3e609` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
+| `maps/wayside/snow-marker.webp` | 五境行旅，雪線界樁 | 768×640 WebP，透明背景 | 141260 | `8d4fb37cd8f03934e68ab3730cdc5799123397445c55fba6596f1707fd86a3ff` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
+| `maps/wayside/winter-wings.webp` | 五境行旅，越冬蝶谷 | 768×640 WebP，透明背景 | 110438 | `c5ffe10613c47c16859c6efdacd6bf5ec612c38e45a1d243c6126c0c8bb78c36` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
+| `maps/wayside/bamboo-frog.webp` | 五境行旅，竹林蛙棚 | 768×640 WebP，透明背景 | 133902 | `e5ce8663577cb38e5a584229190e41ecfbb56117dbde8bb0c241c66e1dfbbb73` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
+| `maps/wayside/rain-gauge.webp` | 五境行旅，陣雨量台 | 768×640 WebP，透明背景 | 102424 | `6d57cb0cacf573718c50fb622dd3ab9e5131ebda8e5b98aeedd89b34df8ce600` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
+| `maps/wayside/honey-wagon.webp` | 五境行旅，追花蜂車 | 768×640 WebP，透明背景 | 113196 | `81e9fbb2123fa973d943525dafa9da0c3c364bab7335dccfc87fd79c4860d3f4` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
+| `maps/wayside/gravel-refuge.webp` | 五境行旅，砂礫護卵灘 | 768×640 WebP，透明背景 | 98916 | `24ec84d35b7ae344d11d33730169279f18902cbf71f9f062d0740f80588fb788` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
+| `maps/wayside/estuary-sketch.webp` | 五境行旅，河口圖亭 | 768×640 WebP，透明背景 | 117664 | `8b76f612eaefe8078e49adf6f179b1882d8fdf3e5f6a84ac53525613ff2aff72` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
+| `maps/wayside/white-claw.webp` | 五境行旅，白鉗潮坪 | 768×640 WebP，透明背景 | 93590 | `a5e130d6c7129ac16006a64de923f0f1c3c420092fc432f9ae33bcf2acfbca9c` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
+| `maps/wayside/turtle-lookout.webp` | 五境行旅，龜背望台 | 768×640 WebP，透明背景 | 97750 | `575fb254981a4e0855ad1b2ad90bb851aab406b7407fd3f7011398cc148f7e4b` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/kingdom.webp` | 洛恩王國全圖 | 1800×2520 WebP | 451504 | `b434c3acc61a7d7585f60a3a6b342b18f4cf8e8c29abd6678d0f6c66bd0267f8` | 王國大地圖，依原地形路線用 Canvas 與微縮景製作，見 assets/maps/depth/README.md |
 | `maps/depth/signpost.webp` | 王國行走圖，岔路木牌 | 178×228 WebP，透明背景 | 15554 | `59117f5fa3255c6018c70d31b596aad09d32e95769509d29511b4967a925e193` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，岔路木牌 |
 | `maps/depth/waystone.webp` | 王國行走圖，羅盤指路石 | 172×228 WebP，透明背景 | 15686 | `eec87e9bbaaed140f49cd95150b5bb7d006f301dd89fb8407ead8b6c05f6da54` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，羅盤指路石 |
