@@ -31,6 +31,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   珮娜: 'pena', 甘特: 'gant', 梅寶: 'maybel', 歐德: 'oddo', 塔比: 'tabby', 布洛: 'brolo', 傑洛: 'jarro', 尤恩: 'ewan', 海蒂: 'heidi', 杜恩: 'duen', 芮塔: 'rita', 艾德溫: 'edwin', 珀西: 'percy', 赫伯: 'herbert', 諾曼: 'norman', 菲比: 'phoebe', 蘿達: 'rhoda', 柯琳: 'colleen',
   樹林邊的老太太: 'rita', 掉了字的飛龍: 'parchment-wyvern-blank', 送信的飛龍: 'parchment-wyvern-restored', 蓋著紅布的獎盃: 'tankard-imp-blank', 獎盃小妖: 'tankard-imp-restored',
   蓋柏: 'gabor', 嘉黛: 'gada', 裘莎: 'jossa', 雅妮: 'yanni', 包曼: 'bauman',
+  巴斯汀: 'bastin', 伊爾莎: 'ilsa', 歐登: 'odden', 塔維: 'tavi', 葛溫: 'gwen',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
 /** 沒有這個表情時，依序改用相近的 */
