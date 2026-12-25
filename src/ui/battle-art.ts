@@ -82,7 +82,7 @@ import type { Perks } from '../engine/gear.ts';
 import { itemFileSchema, type Gear } from '../content/schema.ts';
 import gearFile from '../content/gear.json';
 import itemFile from '../content/items.json';
-import { type DragonStage, type SaveData, type Slot } from '../save/types.ts';
+import { DRAGON_SLOTS, type DragonStage, type SaveData, type Slot } from '../save/types.ts';
 import { files as goods } from '../content/goods/index.ts';
 import { BACKDROP, ITEM, LOOK, WORN } from './art-list.ts';
 import dragonIdle from '../../assets/battle/actors/dragon-idle.webp';
@@ -201,12 +201,14 @@ export const SCENES: Record<string, string> = { ...BACKDROP, millstone: BACKDROP
 
 export type BattleEquipment = Partial<SaveData['equipment']>;
 // 行囊和試穿使用同一份圖表。只有已量好穿戴座標的部位才出現在戰鬥中。
-const fittedSlots = new Set<Slot>(['weapon', 'shield', 'charm', 'cape', 'bell']);
+const fittedSlots = new Set<Slot>(['weapon', 'shield', 'charm', ...DRAGON_SLOTS]);
 const roadHelm = 'rain-brim-helm', roadCoat = 'wayfarer-quilted-coat';
 const bodyParts = new Set([roadHelm, roadCoat]);
+// 頭盔的行囊圖有內襯和下巴扣，穿戴改用留出臉部的側面圖。
+const fittedArt = (id: string) => WORN['detail-' + id];
 export const wardrobe = [gearFile, itemFile, ...goods].flatMap(file => itemFileSchema.parse(file).items)
-  .filter((g): g is Gear => g.kind === 'gear' && (fittedSlots.has(g.slot) || bodyParts.has(g.id)) && !!ITEM[g.id])
-  .map(g => ({ ...g, url: ITEM[g.id]! }));
+  .filter((g): g is Gear => g.kind === 'gear' && (fittedSlots.has(g.slot) || bodyParts.has(g.id) || (g.slot === 'helm' && !!fittedArt(g.id))) && !!ITEM[g.id])
+  .map(g => ({ ...g, url: fittedArt(g.id) ?? ITEM[g.id]! }));
 export type Worn = typeof wardrobe[number];
 
 export const bodyPiece = (item: Worn) => bodyParts.has(item.id);
@@ -239,6 +241,10 @@ export function outfitFromPerks(perks: Perks): BattleEquipment {
 
 // 每張姿勢共用 1200 × 1024 畫布。座標量到劍鍔、劍尖、胸針、盾心或頸扣。
 type Mount = { x: number; y: number; width: number; angle: number; originX: number; originY: number };
+// 額心和帽沿在每個姿勢分別量測，不能跟著胸針或龍頸平移。
+function brim(x: number, y: number, angle: number): Mount {
+  return { x, y, angle, width: 216, originX: .5, originY: .64 };
+}
 function knight(x: number, y: number, tx: number, ty: number, cx: number, cy: number, sx: number, sy: number, raised = false) {
   return {
     weapon: { x, y, width: Math.hypot(tx-x, ty-y) + 8, angle: Math.atan2(ty-y, tx-x), originX: 0, originY: .5 },
@@ -246,19 +252,20 @@ function knight(x: number, y: number, tx: number, ty: number, cx: number, cy: nu
     shield: { x: sx, y: sy, width: 234, angle: raised ? .16 : -.24, originX: .5, originY: .5 },
   };
 }
-function neck(x: number, y: number, angle: number) {
+function neck(x: number, y: number, angle: number, browX: number, browY: number, tilt: number) {
   return {
-    cape: { x, y, width: 344, angle, originX: .746, originY: .173 },
+    crest: { x: browX, y: browY, width: 105, angle: tilt, originX: .5, originY: .55 },
+    cape: { x: x + 20, y, width: 393, angle: angle - .10, originX: .885, originY: .4 },
     scarf: { x: x - 16, y: y - 24, width: 292, angle, originX: .64, originY: .32 },
     bell: { x: x + 21, y: y + 25, width: 115, angle: 0, originX: .5, originY: .12 },
   };
 }
 const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
-  'road-3-coat-idle': knight(585,535,933,674,510,357,421,459),
-  'road-3-coat-windup': knight(464,151,87,322,568,401,448,254),
-  'road-3-coat-attack': knight(765,630,1022,866,615,445,691,508),
-  'road-3-coat-guard': knight(438,408,749,289,518,412,743,405,true),
-  'road-3-coat-hurt': knight(610,644,886,838,563,456,504,559),
+  'road-3-coat-idle': { ...knight(585,535,933,674,510,357,421,459), helm: brim(474,205,0.14) },
+  'road-3-coat-windup': { ...knight(464,151,87,322,568,401,448,254), helm: brim(575,287,0.36) },
+  'road-3-coat-attack': { ...knight(765,630,1022,866,615,445,691,508), helm: brim(649,319,0.36) },
+  'road-3-coat-guard': { ...knight(438,408,749,289,518,412,743,405,true), helm: brim(513,279,0.24) },
+  'road-3-coat-hurt': { ...knight(610,644,886,838,563,456,504,559), helm: brim(550,319,0.21) },
   'road-3-idle': knight(583,553,916,699,502,371,419,465),
   'road-3-windup': knight(444,157,79,325,560,405,436,258),
   'road-3-attack': knight(746,645,994,871,588,469,675,532),
@@ -269,26 +276,26 @@ const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
   'road-3-helm-attack': knight(765,661,992,892,591,452,662,549),
   'road-3-helm-guard': knight(408,452,743,315,526,438,732,428,true),
   'road-3-helm-hurt': knight(631,664,874,856,535,473,486,565),
-  'sylvie-idle': knight(599,525,1004,666,498,348,410,473),
-  'sylvie-windup': knight(416,171,79,362,580,445,440,248),
-  'sylvie-attack': knight(759,658,994,862,562,464,533,506),
-  'sylvie-guard': knight(395,404,766,262,490,414,742,378,true),
-  'sylvie-hurt': knight(650,653,918,822,535,450,443,565),
-  'dragon-idle': neck(548,640,.04),
-  'dragon-breath': neck(596,714,.20),
-  'dragon-hurt': neck(554,740,-.06),
-  'juvenile-idle': neck(748,488,-.06),
-  'juvenile-breath': neck(743,624,.39),
-  'juvenile-hurt': neck(652,710,.2),
-  'young-idle': neck(966,507,.05),
-  'young-breath': neck(882,630,.35),
-  'young-hurt': neck(858,516,.28),
-  'adult-idle': neck(972,531,.09),
-  'adult-breath': neck(879,666,.38),
-  'adult-hurt': neck(861,639,.25),
-  'ancient-idle': neck(927,585,.11),
-  'ancient-breath': neck(888,636,.38),
-  'ancient-hurt': neck(852,588,.37),
+  'sylvie-idle': { ...knight(599,525,1004,666,498,348,410,473), helm: brim(471,205,0.14) },
+  'sylvie-windup': { ...knight(416,171,79,362,580,445,440,248), helm: brim(550,308,0.33) },
+  'sylvie-attack': { ...knight(759,658,994,862,562,464,533,506), helm: brim(606,325,0.33) },
+  'sylvie-guard': { ...knight(395,404,766,262,490,414,742,378,true), helm: brim(489,265,0.21) },
+  'sylvie-hurt': { ...knight(650,653,918,822,535,450,443,565), helm: brim(513,304,0.03) },
+  'dragon-idle': neck(548,640,.04,649,350,0.25),
+  'dragon-breath': neck(596,714,.20,814,442,-0.13),
+  'dragon-hurt': neck(554,740,-.06,807,542,0.92),
+  'juvenile-idle': neck(748,488,-.06,754,218,0.29),
+  'juvenile-breath': neck(743,624,.39,892,363,-0.18),
+  'juvenile-hurt': neck(652,710,.2,815,482,0.87),
+  'young-idle': neck(966,507,.05,920,232,0.31),
+  'young-breath': neck(882,630,.35,1040,280,-0.16),
+  'young-hurt': neck(858,516,.28,1125,421,1.03),
+  'adult-idle': neck(972,531,.09,915,229,0.27),
+  'adult-breath': neck(879,666,.38,1057,306,-0.22),
+  'adult-hurt': neck(861,639,.25,1115,493,0.99),
+  'ancient-idle': neck(927,585,.11,914,260,0.25),
+  'ancient-breath': neck(888,636,.38,1059,330,-0.17),
+  'ancient-hurt': neck(852,588,.37,1066,471,1.17),
 };
 // 以商品圖的 512 × 512 參考座標記下劍鍔中心、劍尖。
 const blades: Readonly<Record<string, [number, number, number, number]>> = {
@@ -315,6 +322,7 @@ export function bladeClip(item: Worn): readonly (readonly [number, number])[] | 
 }
 
 export function mountOf(texture: string, item: Worn): Mount | undefined {
+  if (bodyPiece(item)) return undefined;
   const slot = item.id === 'guard-scarf' ? 'scarf' : item.slot;
   const mount = mounts[texture.replace(/^actor-/, '').replace(/^(juvenile|young|adult|ancient)-[a-z]+-/, '$1-')]?.[slot];
   // 戰鬥中的大龍著色圖以原尺寸一半合成，位置與配件大小跟著換算。
