@@ -67,7 +67,7 @@ export function Figure({ save, dragon }: { save: SaveData; dragon: boolean }) {
   const actor = dragon ? dragonActor(stage) : 'sylvie';
   const base = ACTOR_ART[actor]!.poses.idle;
   const items = wornItems(save.equipment);
-  const suit = dragon ? actor : suitOf(items);
+  const suit = dragon ? (stage === 'hatchling' ? actor : stage) : suitOf(items);
   const skin = dragon ? lookTextures(stage, look)[0]?.[1] : WORN[suit + '-idle'];
   const [failed, setFailed] = useState<string>();
   const shown = skin && failed !== skin ? suit : actor;

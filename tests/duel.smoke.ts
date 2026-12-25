@@ -244,7 +244,7 @@ test('smoke：每件裝備都有對應的姿勢，對手有蓄力和復名圖', 
     for (const pose of Object.keys(poses)) {
       for (const item of wardrobe) {
         const mount = mountOf(`actor-${actor}-${pose}`, item);
-        if (bodyPiece(item) || (actor === 'sylvie') === (item.slot === 'cape' || item.slot === 'bell')) {
+        if (bodyPiece(item) || (actor === 'sylvie') === (item.slot === 'cape' || item.slot === 'bell' || item.slot === 'crest')) {
           expect(mount).toBeUndefined();
           continue;
         }
@@ -649,5 +649,29 @@ test('邊界：五種龍息和合擊跳幀時不補發舊粒子，收招不留�
     run.onUpdate();
     run.onComplete();
     expect(live.size).toBe(0);
+  }
+});
+
+test('試穿用側面帽沿和短披風，額飾隨龍的三個姿勢移動，龍蛋不配戴', () => {
+  const hats = wardrobe.filter(i => i.slot === 'helm' && !bodyPiece(i));
+  const capes = wardrobe.filter(i => i.slot === 'cape' && i.id !== 'guard-scarf');
+  const crests = wardrobe.filter(i => i.slot === 'crest');
+  expect(hats.length).toBeGreaterThanOrEqual(8);
+  expect(capes.length).toBeGreaterThanOrEqual(9);
+  expect(crests.length).toBeGreaterThanOrEqual(9);
+  for (const item of [...hats, ...capes]) {
+    expect(item.url).toEndWith('/detail-' + item.id + '.webp');
+    expect(existsSync(item.url)).toBe(true);
+  }
+  for (const hat of hats) for (const pose of suitPoses) {
+    expect(mountOf('actor-road-3-coat-' + pose, hat)).toBeDefined();
+    expect(mountOf('actor-road-3-helm-' + pose, hat)).toBeUndefined();
+  }
+  for (const crest of crests) {
+    expect(mountOf('actor-egg-idle', crest)).toBeUndefined();
+    for (const form of ['dragon', 'juvenile-flame', 'young', 'adult', 'ancient']) {
+      const points = ['idle', 'breath', 'hurt'].map(pose => mountOf('actor-' + form + '-' + pose, crest)!.x);
+      expect(new Set(points).size).toBe(3);
+    }
   }
 });

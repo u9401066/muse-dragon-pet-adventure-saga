@@ -9,7 +9,7 @@ import type { Foe } from '../../content/schema.ts';
 import { BREATH, breathOf, LOOKS, type Breath } from '../../engine/breath.ts';
 import { recoil, response, type Blow } from '../../../assets/battle/recoil.ts';
 import type { Intent } from '../../engine/duel.ts';
-import type { DragonStage } from '../../save/types.ts';
+import { DRAGON_SLOTS, type DragonStage } from '../../save/types.ts';
 import { loadImage } from './figures.ts';
 import { WORN } from '../art-list.ts';
 import { bladeClip, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, dragonArt, mountOf, type Worn } from '../battle-art.ts';
@@ -154,7 +154,7 @@ export class BattleScene extends Phaser.Scene {
       const item = this.wearing.get(id);
       if (!item) continue;
       const slot = item.slot;
-      const actor = slot === 'cape' || slot === 'bell' ? this.dragon : this.sylvie;
+      const actor = DRAGON_SLOTS.includes(slot) ? this.dragon : this.sylvie;
       const img = actor.img, mount = mountOf(img.texture.key, item);
       if (!mount) { layer.setVisible(false); continue; }
       if (!this.d.still && (slot === 'weapon' || slot === 'shield') && reflects(id)) {
