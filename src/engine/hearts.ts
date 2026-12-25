@@ -2,7 +2,7 @@
 import type { Difficulty } from './battle.ts';
 import { awakened, BREATHS, LOOKS, type Breath, type Look } from './breath.ts';
 import type { DragonStage, Heartstones, SaveData, Trial } from '../save/types.ts';
-import { RULES, STAGES } from './growth.ts';
+import { airOf, RULES, STAGES } from './growth.ts';
 
 export const LAYERS = 3;
 /** 同一種心石最多帶幾顆，免得一直囤著不用 */
@@ -38,6 +38,8 @@ export const spend = (h: Heartstones, gems: readonly Breath[]): Heartstones => O
 
 /** 進化到這個階段要吃下幾顆不同的心石 */
 export const heartsFor = (stage: DragonStage): number => RULES[stage]?.hearts ?? 0;
+/** 這幾種氣息都練得夠深，長得成這個階段（或這種樣子） */
+export const deepEnough = (save: SaveData, stage: DragonStage, gems: readonly Breath[]): boolean => gems.every((b) => airOf(save.dragon.essence, b) >= (RULES[stage]?.air ?? 0));
 /** 已經長到能換這種樣子 */
 export const grownFor = (l: Look, stage: DragonStage): boolean => STAGES.indexOf(stage) >= STAGES.indexOf(l.from);
 /** 隨時可以換上的外觀 */

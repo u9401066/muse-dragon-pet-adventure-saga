@@ -22,7 +22,7 @@ function Leaf({entry}: {entry: Note}) {
   }, [entry.id, attempt]);
   return <div className="leaf scroll">
     <h2>{entry.title}</h2><p className="soft">{entry.hint}</p>
-    {failed ? <button className="quiet" type="button" onClick={()=>{setPicture('');retry(attempt+1);}}>再載入圖畫</button>
+    {failed ? <button className="quiet" type="button" onClick={()=>{setPicture('');retry(attempt+1);}}>重新載入圖畫</button>
       : picture ? <div className="print"><img src={picture} alt={entry.title} style={{top: (-plate.offset * 100) + "%",height: (plate.count * 100) + "%"}} onError={()=>setFailed(true)} /></div> : <p>正在翻頁…</p>}
     <p>{entry.look}</p>
     {open ? <p className="answer" ref={el => el?.scrollIntoView({block: "nearest"})}><strong>手札小註</strong>{entry.note}</p>
@@ -42,7 +42,7 @@ export function FieldBook({zone, points, name, back}: Area & { name: string; bac
         const found = seen(p, points);
         return <button key={p.id} type="button" disabled={!found} onClick={()=>choose(p)}>
           <i aria-hidden="true">{found ? '✦' : '◇'}</i><span>{found ? p.title : p.hint}
-          <small>{found ? p.hint : '尚待探訪'}</small></span>{found && <b>›</b>}
+          <small>{found ? p.hint : '還沒找到'}</small></span>{found && <b>›</b>}
         </button>;
       })}
     </div>}

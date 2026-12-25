@@ -1,0 +1,469 @@
+{
+  "questId": "q3-big-bear",
+  "title": "船上有一隻熊",
+  "grade": 3,
+  "curriculum": [
+    "英 Aa-II-2",
+    "英 Ab-II-4"
+  ],
+  "thread": "companion",
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "蒂莉",
+  "note": "托比在路牌上釘了一張紙條，說船上有一隻 big bear。小船出海去了，下午三點才會回來。全鎮的人忙著準備救人。",
+  "needs": [
+    "done:q3-light-box"
+  ],
+  "cast": {
+    "girl": "蒂莉",
+    "innkeeper": "瑪莎",
+    "fisher": "漢克",
+    "man": "丹尼",
+    "toby": "托比",
+    "malu": "瑪露"
+  },
+  "beats": [
+    {
+      "object": "harbor-sign",
+      "at": "a01",
+      "until": "b01",
+      "objective": "路牌上多了一張紙條，蒂莉看完就大叫一聲。去看看上面寫什麼"
+    },
+    {
+      "object": "martha",
+      "at": "b01",
+      "until": "c01",
+      "objective": "大家都到旅店去了，說要準備救人。進去看看"
+    },
+    {
+      "object": "anchor",
+      "at": "c01",
+      "objective": "三點快到了，小船要回來了。到大鐵錨那邊等"
+    }
+  ],
+  "changes": [
+    {
+      "object": "harbor-sign",
+      "talk": [
+        "托比的紙條還釘在路牌旁邊。bear 的 b 被改成了 p，旁邊多了一顆黃色的大梨子，是蒂莉畫的。",
+        "紙條最底下多了一行新的字：“I can write pear now. pear, pear, pear.” 三個都寫對了。"
+      ]
+    },
+    {
+      "object": "inn-table",
+      "talk": [
+        "桌上排著十個盤子，每個盤子裡放著一顆梨子的種子。大家說好了，春天一起種。",
+        "盤子旁邊有一個鍋蓋，凹了一塊。那是漢克戴著它撞到門留下的。瑪莎說不用修，看到就想笑。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一大早，路牌旁邊多了一張紙條，字歪歪的，是托比寫的。托比家的小船天還沒亮就開走了，要帶寶寶去給對面島上的外婆看。蒂莉拿著她的海語筆記，念到一半，忽然大叫一聲。",
+      "en": "There is a note by the sign. It is from Toby. His boat is out at sea. Tilly reads the note. Oh no!",
+      "listen": "sea",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "surprised",
+      "text": "Bear！我會這個字，是熊！托比的船上有一隻熊！",
+      "en": "Bear! I know this word! There is a bear on the boat!",
+      "listen": "bear",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "熊有什麼好怕的？我是龍耶。……牠很大嗎？",
+      "en": "I am a dragon. I am not scared. Is it big?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "Big bear，大熊。",
+      "en": "A big bear.",
+      "listen": "big",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "幼龍馬上躲到希爾薇的披風後面，只露出一根尾巴。大家請你把整張紙條看一遍，看看托比還說了什麼。",
+      "en": "The dragon hides behind Sylvie. You read the note.",
+      "listen": "behind",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "托比的紙條",
+      "text": "Dear friends,\n\nThank you for the light box!\nWe have a big bear on our boat.\nIt is yellow and sweet.\nIt is for you!\n\nPlease come to the boat at three.\nBring ten plates.\nMom cuts it. You eat first!\n\nToby",
+      "glossary": [
+        {
+          "word": "bear",
+          "meaning": "熊"
+        },
+        {
+          "word": "sweet",
+          "meaning": "甜甜的"
+        },
+        {
+          "word": "plates",
+          "meaning": "盤子"
+        },
+        {
+          "word": "cuts",
+          "meaning": "切開"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-big-bear-p01-1",
+          "level": "retrieve",
+          "prompt": "托比請大家什麼時候到船邊？",
+          "choices": [
+            "天還沒亮的時候",
+            "下午三點",
+            "十點",
+            "吃晚餐的時候"
+          ],
+          "answer": 1,
+          "explanation": "紙條寫著 “Please come to the boat at three.”，三點到船邊來。ten 是十，說的是十個盤子，不是十點。"
+        },
+        {
+          "id": "q3-big-bear-p01-2",
+          "level": "retrieve",
+          "prompt": "托比說，去的時候要帶什麼？",
+          "choices": [
+            "十個盤子",
+            "三條繩子",
+            "一箱燈",
+            "一把刀"
+          ],
+          "answer": 0,
+          "explanation": "“Bring ten plates.” 就是帶十個盤子來。light box 是上次大家幫忙送的，紙條只是在說謝謝。"
+        },
+        {
+          "id": "q3-big-bear-p01-3",
+          "level": "infer",
+          "prompt": "哪一句最不像在說一隻真的熊？",
+          "choices": [
+            "We have a big bear on our boat.",
+            "Please come to the boat at three.",
+            "It is yellow and sweet.",
+            "Thank you for the light box!"
+          ],
+          "answer": 2,
+          "explanation": "“It is yellow and sweet.” 是說牠黃黃的、甜甜的。熊可以很大，也可以在船上，可是誰會說一隻熊是甜的？這一句怪怪的，要記住。"
+        },
+        {
+          "id": "q3-big-bear-p01-4",
+          "level": "infer",
+          "prompt": "從整張紙條看來，托比寫的時候是什麼心情？",
+          "choices": [
+            "很害怕，要大家快來救他",
+            "很生氣，怪大家沒有幫忙",
+            "很難過，因為要離開港口了",
+            "很高興，想請大家吃東西"
+          ],
+          "answer": 3,
+          "explanation": "他先說謝謝，又說 “It is for you!”，是給你們的，最後說 “You eat first!”，你們先吃。害怕的人不會這樣寫。"
+        }
+      ],
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "黃黃的，甜甜的……托比有沒有寫錯？",
+      "en": "Yellow and sweet? That is funny.",
+      "listen": "yellow",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "man",
+      "text": "一定是熊偷吃了蜂蜜！蜂蜜又黃又甜，滴得牠滿身都是！",
+      "en": "The bear ate honey! Honey is yellow and sweet!",
+      "listen": "honey",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "這個說法好有道理，連希爾薇都點頭了。那麼 “You eat first!” 呢？漢克臉都白了：「你們先吃……意思是，熊會排在我們後面吃！」大家轉身就往旅店跑。",
+      "en": "You eat first! Then who eats next? The bear! Everyone runs to the inn.",
+      "listen": "next",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "旅店裡鬧哄哄的。瑪莎把鍋蓋發給大人當頭盔，漢克戴上去，一轉身就撞到門，咚！丹尼拿著漁網，不小心先網住了自己。希爾薇在桌上排盤子，臉色很認真。",
+      "en": "Martha gives them pot lids. They wear them like hats. Hank hits the door. Danny is in his net!",
+      "listen": "hats",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "托比要十個盤子，一定有他的道理。盤子很硬，可以當盾牌，擋在身體前面。一人一個，拿好。",
+      "en": "Toby wants ten plates. We can use them. One for you, one for me.",
+      "listen": "plates",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我負責……我負責在最後面看有沒有別的熊。",
+      "en": "I will stand at the back.",
+      "listen": "back",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "可是托比還說要切。Mom cuts it，瑪露一個人要切一隻熊？她的寶寶才剛出生呢。",
+      "en": "Mom cuts it. Malu cuts a bear? No, no!",
+      "next": "b04b"
+    },
+    "b04b": {
+      "type": "narration",
+      "text": "瑪莎這一問，大家都安靜下來。丹尼搔搔鍋蓋，因為他搔不到頭。他說：「也許我們看錯了，cuts 是別的意思。」蒂莉翻開筆記，搖搖頭。cuts 真的就是切。",
+      "en": "Does she cut it? Yes. Tilly looks in her book. That is the right word.",
+      "listen": "cut",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "大家愈想愈怪，可是也愈想愈怕。托比、瑪露和小寶寶都在船上呢。漢克說，熊要是真的來了，大人站前面，小孩一律站到大鐵錨後面去。",
+      "en": "It is a little strange. But Toby and the baby are on that boat! Hank says, children, stand behind the anchor.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "三點鐘的碼頭",
+      "text": "下午快三點，碼頭上站著一支奇怪的隊伍。\n\n五個大人戴著鍋蓋，一隻手拿盤子，另一隻手扶著鍋蓋，因為風一直想把它吹走。鍋蓋碰到鍋蓋，叮，叮，叮。丹尼的漁網拖在地上，已經網到一隻靴子和一把掃帚。\n\n蒂莉抱著筆記，站在大鐵錨後面。幼龍也站在那裡。牠說牠是來保護大鐵錨的。\n\n三點整，小船從海面上慢慢靠過來了，船頭是黃色的。\n\n船的中間，蓋著一條咖啡色的大毯子。毯子底下，有一個圓圓的、很大的東西，比托比還要胖。\n\n船往左邊一搖，那個東西也往左邊滾一下。船往右邊一搖，它也往右邊滾一下。\n\n「牠在翻身！」丹尼小聲說。\n\n「牠睡著了。」漢克說，「大家輕一點。」\n\n這時候，托比從船艙裡跑出來。他的嗓子已經好了，一看見大家就笑得好大聲。他跑到毯子旁邊，伸出手，在那個圓圓的東西上面，用力拍了兩下。\n\n砰，砰。\n\n漢克的鍋蓋掉下來了。",
+      "glossary": [
+        {
+          "word": "保護",
+          "meaning": "不讓人或東西受傷"
+        }
+      ],
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "沒有吼叫聲，也沒有熊跳出來。毯子底下的東西動也不動。風從小船那邊吹過來，幼龍從大鐵錨後面伸出鼻子，聞了一下，又聞了一下。",
+      "en": "There is no noise. It does not wake up. The wind blows. The dragon smells something.",
+      "listen": "smells",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "好香，甜甜的，有一點像蘋果。熊聞起來會是這樣嗎？",
+      "en": "It smells sweet! It smells like apples.",
+      "listen": "sweet",
+      "next": "c02b"
+    },
+    "c02b": {
+      "type": "narration",
+      "text": "還有一件怪事。驢子比司吉就站在最前面，離那個東西最近。牠嚼著蘿蔔，耳朵軟軟地垂著，一點也不怕。船上要是真的有熊，牠早就跑到山上去了。",
+      "en": "Biscuit the donkey is by the boat. It eats and eats. It is not scared of the bear.",
+      "listen": "scared",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "toby",
+      "text": "“Hello, friends! You have ten plates! Come and eat!”",
+      "en": "Hello, friends! You have ten plates! Come and eat!",
+      "listen": "eat",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "fisher",
+      "expr": "surprised",
+      "text": "他叫我們去吃熊！那隻熊真可憐，牠還在睡覺呢！",
+      "en": "Eat the bear? But it is sleeping!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "蒂莉沒有動。她把托比的紙條拿出來再看一次。風一吹，紙條飛起來，掉在水桶旁邊，水面上照出一排倒過來的字。蒂莉低頭一看，忽然不說話了。",
+      "en": "Tilly looks at the note again. The wind takes it! It falls by a bucket. She sees the words in the water.",
+      "listen": "water",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "你們看水裡的 b。圓圓的肚子本來在下面，倒過來，肚子就跑到上面去了！",
+      "en": "Look at the b in the water. It is upside down!",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "我剛學寫字的時候，也常常把它們寫反。托比會不會也寫反了一個字母？",
+      "en": "Maybe Toby wrote one letter wrong.",
+      "listen": "letter",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "蒂莉翻開她的海語筆記。有一頁是她自己畫的圖，每個圖旁邊都有一個字，長得好像：hear，畫著一隻耳朵；pear，畫著一顆梨子；wear，畫著一頂帽子。",
+      "en": "Tilly opens her book. There are three words. Hear, pear, wear. They look like bear!",
+      "listen": "book",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "choice",
+      "prompt": "托比寫的 “big bear”，又黃又甜，還可以切來吃。他本來想寫哪一個字？",
+      "options": [
+        {
+          "text": "hear",
+          "next": "c10a"
+        },
+        {
+          "text": "wear",
+          "next": "c10c"
+        },
+        {
+          "text": "pear",
+          "next": "c10b"
+        }
+      ]
+    },
+    "c10a": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "Hear 是聽。聽不能切，也不能吃。……水裡的 b 倒過來像 p。是 pear，梨子！",
+      "en": "Hear? You can't eat that. It is p, pear!",
+      "next": "c11"
+    },
+    "c10b": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "Pear，梨子！b 倒過來就是 p。黃黃的，甜甜的，全都對了！",
+      "en": "Pear! It is p, not b! It is yellow and sweet!",
+      "next": "c11"
+    },
+    "c10c": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "Wear 是穿戴。可以戴鍋蓋，不能吃鍋蓋。……水裡的 b 倒過來像 p。是 pear，梨子！",
+      "en": "Wear? You can't eat that. It is p, pear!",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "托比聽見 pear，用力點頭，把毯子一掀。毯子底下，是一顆黃澄澄的大梨子，比洗衣盆還大，要兩個大人才抱得住。那是外婆的樹上長的，那座島上的梨子都這麼大。",
+      "en": "Yes, pear! says Toby. He takes off the blanket. It is a big, yellow pear!",
+      "listen": "pear",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我戴著鍋蓋，拿著漁網，來抓一顆梨子。",
+      "en": "I have a net and a hat. For a pear!",
+      "next": "c12b"
+    },
+    "c12b": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "我還替那隻熊擔心了一個早上，怕牠在船上會冷。",
+      "en": "I was sad for the bear. Is it cold? Is it hungry?",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "漢克笑到坐在地上，瑪莎笑到擦眼淚。托比看看大家頭上的鍋蓋，又看看自己寫的紙條，臉慢慢紅了。他把紙條拿回去，不想給人看。",
+      "en": "Hank laughs and laughs. Toby looks at his note. His face is red.",
+      "listen": "red",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "蒂莉走過去，翻開筆記的第一頁給他看。上面畫著一隻羊，旁邊寫著 ship。船和羊，她也弄錯過，而且叫全鎮的人找了一整天的羊。托比看懂了，噗的一聲笑出來。",
+      "en": "Tilly opens her book. There is a sheep, but the word is ship! That was her mistake. Now Toby laughs, too.",
+      "listen": "sheep",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "來，我們一起把紙條改好。改好了，你念給大家聽！",
+      "en": "Let's fix the note. Then you can read it to us!",
+      "listen": "read",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "托比把 b 改成 p 了。把每一句海語，跟它的意思放在一起，幫他念給大家聽。",
+      "title": "改好的紙條",
+      "cols": 2,
+      "pieces": [
+        "We have a big pear.",
+        "我們有一顆大梨子。",
+        "It is yellow and sweet.",
+        "它黃黃的，甜甜的。",
+        "Bring ten plates.",
+        "帶十個盤子來。",
+        "You eat first!",
+        "你們先吃！"
+      ],
+      "explanation": "pear 是梨子，yellow and sweet 是又黃又甜，ten plates 是十個盤子，eat first 是先吃。改了一個字母，每一句就都說得通了。",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "瑪露切梨子，一刀下去，脆脆的，汁都流出來了。她切了十大片，十個盤子剛剛好。原來要十個盤子，是因為那天晚上，碼頭上有十個人幫忙提燈。",
+      "en": "Malu cuts the pear. One, two, three… ten! Ten plates for ten friends.",
+      "listen": "friends",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "toby",
+      "expr": "smile",
+      "text": "“You eat first!”",
+      "en": "You eat first!",
+      "listen": "first",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "大家坐在碼頭上吃梨子，鍋蓋放在旁邊，正好裝梨子核。幼龍吃了一片又一片，說牠從頭到尾都不怕。蒂莉指指牠的尾巴，尾巴還纏在大鐵錨上，忘了放開。",
+      "en": "They sit and eat the pear. I was not scared, says the dragon. But look at its tail! It is still on the anchor.",
+      "listen": "tail",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "one-letter-pear",
+      "title": "又黃又甜的大熊",
+      "thought": {
+        "saw": "紙條上說，船上有一隻 big bear。",
+        "guessed": "全鎮以為托比被熊困住，要去救他。",
+        "but": "可是紙條又說牠黃黃的，甜甜的，可以切。",
+        "so": "原來托比把 p 寫成 b。船上的不是 bear，是 pear，一顆大梨子。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    }
+  }
+}

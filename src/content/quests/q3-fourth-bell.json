@@ -11,7 +11,7 @@
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "漢克",
-  "note": "起霧，敲三響。霧鐘最近卻會自己多響一聲，好小聲。漢克給牠圍圍巾、熬薑湯，怕牠又要啞掉。",
+  "note": "起霧要敲三響。最近霧鐘卻會自己多響一聲，好小聲。漢克怕牠生病，又要啞掉，就給牠圍圍巾、熬薑湯。",
   "needs": [
     "done:m3-ship-that-waits"
   ],
@@ -26,7 +26,7 @@
       "object": "hank",
       "at": "a01",
       "until": "b01",
-      "objective": "漢克在棧橋上，端著一碗薑湯跟霧鐘說話，去看看怎麼了"
+      "objective": "漢克在棧橋上，端著一碗薑湯跟霧鐘說話。去看看怎麼了"
     },
     {
       "object": "bell-frame",
@@ -38,7 +38,7 @@
       "object": "driftwood",
       "at": "c01",
       "until": "d00",
-      "objective": "第四聲往西邊去了。跟在漢克後面，走到西邊沙洲的漂流木旁邊",
+      "objective": "第四聲往西邊傳去了。跟在漢克後面，走到西邊沙洲的漂流木旁邊",
       "trail": {
         "mark": "bell",
         "way": [
@@ -74,52 +74,52 @@
       "object": "harbor-sign",
       "talk": [
         "「一、起霧不出港。二、出港要跟岸上的人說。三、第一串烤魚，留給等船的人。四、船走正路。四響，更要繞。有人在睡覺。」",
-        "第四條刻得最淺。漢克說，刻太大力，怕牠們聽見。"
+        "第四條刻得最淺。漢克說，他怕刻得太用力，會把湯匙鳥吵醒。"
       ]
     },
     {
       "object": "driftwood",
       "talk": [
-        "漂流木後面的沙子上，有幾個淺淺的凹洞，剛好一個人蹲一個。漢克帶，才能來。漲潮以前一定要回頭。",
-        "淺水的另一頭有一條白。那不是浪花。別出聲。"
+        "漂流木後面的沙子上，有幾個淺淺的凹洞，那是大家蹲著看鳥的地方。要漢克帶才能來，漲潮以前一定要回去。",
+        "淺水的另一頭有一條白白的線。那不是浪花，是湯匙鳥在睡覺，不要出聲。"
       ]
     },
     {
       "object": "bell-frame",
       "talk": [
         "銅鐘圍著紅圍巾，結打得整整齊齊。鐘身上有八個字：「霧起三響引船歸港」。",
-        "第八個字的旁邊，有人用炭筆添了很小的一行：「四響，是別的事。」"
+        "第八個字的旁邊，有人用炭筆添了一行小字：「四響，是別的事。」"
       ]
     },
     {
       "object": "hank",
       "talk": [
-        "起霧，敲三響。第四聲不歸我管，那是牠自己要說的。",
-        "鳥簿，我也開始寫了。今天，六十隻。昨天，六十隻。明天我再去數。",
-        "天黑以後，牠們要在淺灘找魚，也別走西邊。"
+        "起霧，我敲三響。第四聲不是我敲的，是鐘自己在提醒大家。",
+        "我也開始寫鳥簿了。昨天，六十隻。今天，六十隻。明天我再去數。",
+        "天黑以後，湯匙鳥要在淺灘找魚吃，所以晚上也不要走西邊。"
       ]
     },
     {
       "object": "martha",
       "ending": "bell-soup",
       "talk": [
-        "爐邊那只小鍋是給繞路的人的。你剛才是走過來的，不算。",
-        "第四聲一響，我就知道今天要多煮半條魚。漢克說，鐘從來沒有這麼會做生意。"
+        "爐邊那個小鍋，是留給划船繞遠路的人喝的。你剛才是走路來的，不算。",
+        "第四聲一響，我就知道今天有人會繞遠路，要多煮半條魚。漢克說，這口鐘真會替我做生意。"
       ]
     },
     {
       "object": "arno",
       "ending": "bell-barrels",
       "talk": [
-        "六只紅桶，我漆的。師傅說漆得比他勻，說完就走開了。",
-        "有一只桶子上老是停著一隻海鷗，我們就叫牠桶長。"
+        "那六個紅桶是我漆的。師傅說我漆得比他勻，說完就不好意思地走開了。",
+        "有一個紅桶上，老是停著同一隻海鷗，我們就叫牠桶長。"
       ]
     }
   ],
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "霧鐘圍著一條紅色的羊毛圍巾，繞了兩圈，結打得整整齊齊。漢克站在鐘底下，手裡端著一碗薑湯，正在研究要從哪裡餵進去。",
+      "text": "棧橋盡頭掛著一口大銅鐘，起霧的時候，漢克就敲鐘替船帶路。今天，鐘上竟然圍著一條紅色的羊毛圍巾！漢克站在鐘底下，手裡端著一碗薑湯，正在想要怎麼餵牠喝。",
       "en": "The fog bell has a red scarf! Hank has a bowl of hot tea. He wants to give it to the bell.",
       "listen": "scarf",
       "next": "a02"
@@ -127,7 +127,7 @@
     "a02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "牠沒有嘴巴。",
+      "text": "鐘又沒有嘴巴，怎麼喝湯？",
       "en": "It has no mouth.",
       "listen": "mouth",
       "next": "a03"
@@ -135,7 +135,7 @@
     "a03": {
       "type": "line",
       "speaker": "sailor",
-      "text": "有，在底下，朝著地上。倒進去就漏出來了。",
+      "text": "有啊，牠的嘴巴在底下，朝著地上。只是薑湯一倒進去，馬上就漏出來了。",
       "en": "It has one. But the tea comes out.",
       "next": "a04"
     },
@@ -143,14 +143,14 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "sad",
-      "text": "牠病了。我敲三響，牠自己又多一聲。嗡。好小聲，跟咳嗽一樣。",
+      "text": "我想牠是病了。起霧我敲三響，敲完了，牠自己又多響一聲。嗡，好小聲，好像在咳嗽。",
       "en": "It is sick. I ring three times. Then it makes one more sound.",
       "listen": "sick",
       "next": "a05"
     },
     "a05": {
       "type": "narration",
-      "text": "他把這幾句話說得很輕，怕鐘聽見。上一次，這口鐘在一夜之間啞掉，一啞就是十六年，今年冬天才又響起來。漢克伸手把圍巾拉緊了一點，又摸摸結有沒有鬆。",
+      "text": "漢克說得很小聲，怕鐘聽見。這口鐘以前啞過，一啞就是十六年，今年冬天才又響起來。漢克怕牠再啞一次，伸手把圍巾拉緊了一點。",
       "en": "Hank talks very softly. The bell lost its voice for sixteen years. He does not want that again.",
       "listen": "voice",
       "next": "a06"
@@ -158,14 +158,14 @@
     "a06": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "每一次敲完，牠都會多響嗎？",
+      "text": "你每一次敲完，牠都會多響一聲嗎？",
       "en": "Does it do that every time?",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "sailor",
-      "text": "有時候會，有時候不會。我都記下來了，你念給我聽聽。",
+      "text": "不一定，有時候會，有時候不會。每一次我都記下來了，你念給我聽聽，看看是什麼病。",
       "en": "Not every time. I wrote it all down.",
       "next": "p01"
     },
@@ -246,14 +246,14 @@
     "a08": {
       "type": "line",
       "speaker": "sailor",
-      "text": "婆婆一定是聽漏了。牠就是病了！",
+      "text": "婆婆說牠沒病？她一定是聽漏了。牠就是病了！我說給你們聽。",
       "en": "She is wrong. The bell is sick!",
       "next": "v01"
     },
     "v01": {
       "type": "testify",
       "speaker": "sailor",
-      "prompt": "漢克說出他的理由。哪幾句話，和他自己寫的紀錄對不上？",
+      "prompt": "漢克說出他覺得鐘生病的理由。哪幾句話，和他自己寫的紀錄對不上？",
       "claims": [
         {
           "text": "起霧，敲三響。那三響是我敲的，一次也沒有少。"
@@ -298,7 +298,7 @@
     },
     "a09": {
       "type": "choice",
-      "prompt": "把八次放在一起看。什麼時候，才會有第四聲？",
+      "prompt": "把八次紀錄放在一起看。什麼時候，才會有第四聲？",
       "options": [
         {
           "text": "只要有船走西邊近路",
@@ -321,28 +321,28 @@
     "a10a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "第四次和第七次也走西邊，都是三聲。那兩次是夜裡。要兩樣都有才行。",
+      "text": "可是第四次和第七次，船也走西邊，卻都是三聲。那兩次是夜裡。所以要白天，又有船走西邊才行。",
       "en": "Not at night. It must be day, too.",
       "next": "a11"
     },
     "a10b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "第三次和第五次也是白天，都是三聲。那兩次沒有船走西邊。要兩樣都有才行。",
+      "text": "可是第三次和第五次也是白天，卻都是三聲。那兩次沒有船走西邊。所以要白天，又有船走西邊才行。",
       "en": "Not every day. A boat must come from the west, too.",
       "next": "a11"
     },
     "a10d": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "第六次是下午，第八次是兩條漁船，也都四聲。要白天，又有船走西邊才行。",
+      "text": "可是第六次是下午，第八次是兩條漁船，不是老漁夫，也都有四聲。所以是白天，又有船走西邊才對。",
       "en": "Look again. It must be day. A boat must come from the west.",
       "next": "a11"
     },
     "a10c": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "對，兩樣都有，牠才響。少了一樣，就只有三聲。",
+      "text": "對！要白天，又有船走西邊，兩樣都有，牠才會響第四聲。少了一樣，就只有三聲。",
       "en": "Yes. We need two things. Daytime, and a boat from the west.",
       "listen": "boat",
       "next": "a11"
@@ -350,7 +350,7 @@
     "a11": {
       "type": "line",
       "speaker": "dragon",
-      "text": "咳嗽不會挑時候。這一聲會。",
+      "text": "如果是咳嗽，什麼時候都會咳啊。可是第四聲只有那個時候才響，好奇怪。",
       "en": "A cough can come any time. This sound does not.",
       "next": "a12"
     },
@@ -358,45 +358,45 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "surprised",
-      "text": "不是咳嗽……那牠是想說什麼？明天早上會起霧，你們來聽。",
+      "text": "所以牠不是咳嗽，也沒有生病？那牠是想告訴我們什麼呢？明天早上會起霧，你們來一起聽。",
       "en": "Then what does it want to say? Come tomorrow morning.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "隔天一早，霧還在很遠的海上。平常起了霧，誰也不准走到棧橋盡頭。今天漢克趁著看得清楚，先帶你們走過去，替每個人扣好軟木背心，讓你們背靠著鐘架坐下。",
+      "text": "隔天一早，霧還在很遠的海上。平常起了霧，誰也不准走到棧橋盡頭，漢克就趁現在還看得清楚，先帶你們走過去。他替每個人扣好軟木背心，讓你們背靠著鐘架坐下。",
       "en": "It is morning. The fog is still far away. Hank walks with you to the bell. “Sit down here,” he says.",
       "next": "b01b"
     },
     "b01b": {
       "type": "narration",
-      "text": "「霧一來，誰都不准站起來。要等我說好。」他等大家都點了頭，才去解鐘繩。霧來得很快。先是礁石不見了，再來是海，最後連你自己的鞋子都糊成一團。",
+      "text": "「等一下霧來了，誰都不准站起來，要等我說好。」漢克看大家都點了頭，才去解鐘繩。霧來得很快，礁石不見了，海也不見了，最後連自己的鞋子都看不清楚。",
       "en": "The fog comes fast. You cannot see the sea. You cannot see your shoes!",
       "listen": "fog",
       "next": "b02"
     },
     "b02": {
       "type": "narration",
-      "text": "噹。噹。噹。三響走過海面，越走越遠。大家豎起耳朵。過了一會兒，西邊的霧裡有水聲，嘩，嘩，有人划著槳，慢慢靠過來。",
+      "text": "噹。噹。噹。漢克敲了三響。大家豎起耳朵等著。過了一會兒，西邊的霧裡傳來嘩嘩的水聲，是有人划著船，慢慢靠過來了。",
       "en": "The bell rings three times. Then you hear a boat. It comes from the west.",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
-      "text": "沒有人碰鐘繩，圍巾的尾巴卻動了一下。嗡。第四聲來了，低低的，你的腳底先感覺到，耳朵才聽見。",
+      "text": "漢克的手已經離開鐘繩了，圍巾的尾巴卻抖了一下。嗡。第四聲來了！聲音低低的，你的腳底先感覺到震動，耳朵才聽見。",
       "en": "Nobody touches the bell. But it makes one more sound. It is very low and soft.",
       "listen": "soft",
       "next": "b04"
     },
     "b04": {
       "type": "narration",
-      "text": "緊接著，霧的那一邊啪啪啪啪，一大片聲音響了起來，好多好多手在拍。拍了一陣子，越來越散，最後又靜了。漢克伸長脖子，什麼也看不見。",
+      "text": "緊接著，霧裡傳來啪啪啪啪的聲音，好像有好多好多人在拍手。過了一陣子，拍手聲越來越小，又安靜了。漢克伸長脖子看，可是霧太濃，什麼也看不見。",
       "en": "Then you hear a big noise. Clap, clap, clap! What is that?",
       "next": "b05"
     },
     "b05": {
       "type": "narration",
-      "text": "一條小船從霧裡鑽出來，靠在棧橋旁邊。老漁夫坐在船上，一手扶著槳，一手抓著帽子，滿臉都是笑。",
+      "text": "一條小船從霧裡划出來，停在棧橋旁邊。船上是老漁夫，他滿臉都是笑，一手扶著槳，一手抓著帽子。",
       "en": "A small boat comes out of the fog. It is the old fisherman. He is very happy.",
       "next": "b06"
     },
@@ -404,21 +404,21 @@
       "type": "line",
       "speaker": "old-courier",
       "expr": "smile",
-      "text": "聽見沒有？又在替我拍手了！",
+      "text": "你們聽見沒有？剛才又有人替我拍手了！",
       "en": "Did you hear that? They clap for me!",
       "next": "b07"
     },
     "b07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "是誰在拍手？",
+      "text": "我們聽見了。可是，是誰在替您拍手呢？",
       "en": "Who claps for you?",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "不知道！我每次白天從西邊回來，都有人拍手。我就揮揮帽子，謝謝他們。",
+      "text": "我也不知道！每次我白天從西邊回來，都有人拍手，我就揮揮帽子謝謝他們。",
       "en": "I do not know! They always clap. So I wave my hat.",
       "listen": "hat",
       "next": "b09"
@@ -426,13 +426,13 @@
     "b09": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "客氣得很，從來不肯出來見我。",
+      "text": "他們很客氣，每次都躲在霧裡，從來不肯出來見我。",
       "en": "They are very shy.",
       "next": "b10"
     },
     "b10": {
       "type": "narration",
-      "text": "他高高興興地提著魚上岸去了。霧慢慢變薄，看得見橋板了。漢克的手早就離開了鐘繩，可是第四聲還沒有散。它貼著水面往西邊走，在那裡輕輕地響。",
+      "text": "老漁夫高高興興地提著魚上岸去了。霧慢慢變薄，看得見橋板了。可是第四聲還沒有停，它貼著水面往西邊傳過去，在那裡輕輕地響。",
       "en": "The old man goes home. The fog is thin now. But you still hear the low sound. It goes west.",
       "listen": "west",
       "next": "b11"
@@ -440,7 +440,7 @@
     "b11": {
       "type": "line",
       "speaker": "dragon",
-      "text": "前面三聲，叫船回家。這一聲，去找別人。",
+      "text": "前面三聲，是叫船回家。這一聲往西邊去，是要說給誰聽啊？",
       "en": "Three rings call the boats. This one goes to someone else.",
       "next": "b12"
     },
@@ -448,27 +448,27 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "determined",
-      "text": "好，可以站起來了。跟著它走。我在前面，你們踩我踩過的橋板。",
+      "text": "我們去看看就知道了。好，現在可以站起來了。我走在前面，你們踩著我踩過的橋板走。",
       "en": "You can stand up now. Walk behind me.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "那一聲停在漂流木這裡，嗡，嗡，越來越輕，最後聽不見了。沙洲邊上的溼泥，潮水剛剛退走，滿滿都是印子。「站在乾沙上看。」漢克說，「水一碰到木頭，我們就回頭。」",
+      "text": "你們跟著那一聲，走到西邊沙洲的漂流木旁邊，它才慢慢停了。潮水剛退，溼泥上滿滿都是印子。「站在乾沙上看就好。」漢克說，「等水漲到這根木頭，我們就要回去。」",
       "en": "The sound stops here. The sand is wet. There are many footprints. Look!",
       "listen": "footprints",
       "next": "c01b"
     },
     "c01b": {
       "type": "narration",
-      "text": "有腳印，三根長長的腳趾向前張開，後面還有一個小點。一步跨得比幼龍還遠。兩行腳印中間，還畫著一道一道彎彎的線，左邊一道，右邊一道，左邊一道，右邊一道。",
+      "text": "溼泥上有好多大腳印，三根長長的腳趾向前張開，後面還有一個小點。兩行腳印中間，畫著一道一道彎彎的線，左邊一道，右邊一道，左邊一道，右邊一道。",
       "en": "You see big footprints with three long toes. You see lines, too. They go left and right, left and right.",
       "listen": "left",
       "next": "c01c"
     },
     "c01c": {
       "type": "choice",
-      "prompt": "彎彎的線跟著腳印，一起往前走。這些線是怎麼來的？",
+      "prompt": "彎彎的線一直跟著腳印往前走。這些線是怎麼來的？",
       "options": [
         {
           "text": "小船卡在沙上，船底磨出來的",
@@ -487,27 +487,27 @@
     "c01d": {
       "type": "line",
       "speaker": "sailor",
-      "text": "船底只會磨出一條直溝，不會左一道、右一道。",
+      "text": "不會。船底只會磨出一條直直的溝，不會左一道、右一道。",
       "en": "A boat makes one long line. This is not a boat.",
       "next": "c01g"
     },
     "c01e": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "海浪會連腳印也一起沖掉。這些線是跟著腳走的。",
+      "text": "不會。如果是海浪，會連腳印也一起沖掉。這些線是跟著腳印走的。",
       "en": "No. The water takes the footprints away, too.",
       "next": "c01g"
     },
     "c01f": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "對。每走一步，就換一邊。牠在水裡找東西。",
+      "text": "對。牠每走一步，就換一邊掃。我猜，牠是在水裡找吃的。",
       "en": "Yes. It walks and looks for something in the water.",
       "next": "c01g"
     },
     "c01g": {
       "type": "narration",
-      "text": "腳印旁邊落著一根羽毛，雪白的，比漢克的手掌還長。漢克撿起來，夾在帽子上。「不是海鷗。」他說。霧正在散，淺水的另一頭，慢慢露出一長條白。",
+      "text": "腳印旁邊有一根雪白的羽毛，比漢克的手掌還長。「這不是海鷗的。」漢克撿起來，夾在帽子上。這時候霧快散了，淺水的另一頭，慢慢露出一長條白白的東西。",
       "en": "Hank finds a long white feather. He puts it on his hat. Now you see something white, far away.",
       "listen": "feather",
       "next": "c02"
@@ -515,7 +515,7 @@
     "c02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "是浪花。……浪花有腳。",
+      "text": "那是浪花吧？……不對，浪花怎麼會有腳！",
       "en": "White water. No, it has legs!",
       "listen": "legs",
       "next": "c03"
@@ -523,14 +523,14 @@
     "c03": {
       "type": "line",
       "speaker": "sailor",
-      "text": "蹲下。躲在木頭後面，誰也別出聲。",
+      "text": "快蹲下，躲到木頭後面。大家都不要出聲，會嚇到牠們。",
       "en": "Get down. Be very quiet.",
       "listen": "quiet",
       "next": "c04"
     },
     "c04": {
       "type": "narration",
-      "text": "漢克從懷裡掏出一支銅鏡筒，朝著西邊放在漂流木上，用手壓穩。「太陽在我們背後。這東西，什麼時候都不准對著太陽看。」你趴下來，把一隻眼睛湊上去。",
+      "text": "漢克從懷裡掏出一支銅鏡筒，用它可以看清楚很遠的地方。他把鏡筒朝著西邊，在漂流木上放穩。「太陽在我們背後，可以看。記住，絕對不可以用它看太陽，眼睛會受傷。」你趴下來，湊上去看。",
       "en": "Hank has a long glass. You can see far with it. “Never look at the sun,” he says.",
       "listen": "sun",
       "next": "t01"
@@ -549,27 +549,27 @@
     },
     "c05": {
       "type": "narration",
-      "text": "你十隻十隻地數，數了六次，剛剛好數完。其中有二十二隻，翅膀尖有一點黑，站得比較歪，睡一睡就要換腳。",
+      "text": "原來那一長條白，全是睡覺的大白鳥！你十隻十隻地數，數了六次，剛好數完。其中有二十二隻，翅膀尖有一點黑，站得比較不穩，睡一睡就要換腳。",
       "en": "You count the birds. There are sixty. Twenty-two have a little black on their wings.",
       "listen": "birds",
       "next": "c06"
     },
     "c06": {
       "type": "narration",
-      "text": "有歌聲從碼頭那邊過來。霧散了，老漁夫送完魚，又划著空船出來收網。他哼著歌，走的還是西邊的近路，離鳥還有好遠好遠。",
+      "text": "碼頭那邊傳來歌聲。霧散了，老漁夫送完魚，又划著船出來收網。他一邊划一邊唱歌，走的還是西邊的近路。船離鳥還很遠。",
       "en": "The old fisherman comes back in his boat. He sings. He is still far away.",
       "listen": "sings",
       "next": "c07"
     },
     "c07": {
       "type": "narration",
-      "text": "槳碰到船邊。叩。六十張嘴一起從翅膀裡抽出來，六十個頭一起抬高。沒有一隻飛，也沒有一隻再睡，全都看著同一個方向。",
+      "text": "叩。老漁夫的槳碰到船邊。六十隻鳥一起把嘴從翅膀裡抽出來，頭抬得高高的，全都看著船的方向，沒有一隻再睡。",
       "en": "Knock! The birds wake up. They all look the same way.",
       "next": "c08"
     },
     "c08": {
       "type": "choice",
-      "prompt": "風一直在吹，浪也一直在打。為什麼到了這時候，鳥才全部醒來？",
+      "prompt": "風一直在吹，浪也一直在打，牠們都沒醒。為什麼到了這時候，鳥才全部醒來？",
       "options": [
         {
           "text": "風把牠們吹冷了",
@@ -588,34 +588,34 @@
     "c09a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "風早就在吹，牠們一動也沒動。剛剛多出來的，是那一聲「叩」。",
+      "text": "可是風早就在吹了，牠們一動也沒動。剛剛多出來的，是槳碰到船的那一聲「叩」。",
       "en": "No. The wind was here before. The new sound was the boat.",
       "next": "c10"
     },
     "c09b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "對。風和浪吵不醒牠們。那一聲「叩」，是有東西要靠近了。",
+      "text": "對。牠們聽慣了風和浪，不會被吵醒。可是聽見「叩」的一聲，就知道有船要靠近了。",
       "en": "Yes. The wind does not wake them. The boat does.",
       "next": "c10"
     },
     "c09c": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "天早就亮了，牠們還在睡。剛剛多出來的，是那一聲「叩」。",
+      "text": "可是天早就亮了，牠們一直在睡。剛剛多出來的，是槳碰到船的那一聲「叩」。",
       "en": "No. The sun was up before. The new sound was the boat.",
       "next": "c10"
     },
     "c10": {
       "type": "narration",
-      "text": "船越來越近。最前面的一隻往前跑兩步，張開翅膀，然後全部一起，啪啪啪啪！霧裡那一大片拍手聲，原來在這裡。白鳥在天上繞了一圈，又一圈，找不到地方下來。",
+      "text": "船越來越近。最前面的一隻鳥跑了兩步，張開翅膀，全部的鳥就跟著飛起來，啪啪啪啪！原來霧裡的拍手聲，就是牠們拍翅膀的聲音。牠們在天上繞了一圈又一圈，不敢下來。",
       "en": "The boat comes near. All the birds fly up. Clap, clap, clap! It was their wings!",
       "listen": "wings",
       "next": "c11"
     },
     "c11": {
       "type": "narration",
-      "text": "老漁夫抬起頭，笑得好開心。他摘下帽子，朝天上用力地揮，一直揮，一直揮，一直揮到划過了淺灘。",
+      "text": "老漁夫聽見啪啪的聲音，抬起頭，笑得好開心。他摘下帽子，朝天上用力地揮，一直揮到船划過淺灘。",
       "en": "The old man looks up. He smiles and waves his hat.",
       "next": "c12"
     },
@@ -623,20 +623,20 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "sad",
-      "text": "那不是拍手。牠們是怕他。",
+      "text": "牠們不是在拍手。牠們是怕他，才嚇得飛走的。",
       "en": "They do not clap. They are afraid of him.",
       "next": "c13"
     },
     "c13": {
       "type": "narration",
-      "text": "鳥繞了七圈，才一隻一隻落到更遠的水邊。一隻翅膀尖黑黑的小鳥，腳一碰到水就軟了，晃了好幾下才站穩。牠把湯匙插回背上。沒過多久，牠又抬起頭來，聽。",
+      "text": "船走遠了，鳥繞了七圈，才一隻一隻落到更遠的水邊。有一隻小鳥累得站不穩，晃了好幾下，才把嘴插回背上睡覺。可是沒過多久，牠又害怕得抬起頭來聽。",
       "en": "At last the birds come down. A young bird is very tired. It wants to sleep. But it listens again.",
       "next": "c14"
     },
     "c14": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "白天，又有船從西邊過，牠們就睡不成。跟第四聲一模一樣。",
+      "text": "你們有沒有發現？白天，又有船從西邊過，牠們就會被吵醒。這跟鐘響第四聲的時候一模一樣。",
       "en": "Daytime, and a boat from the west. It is the same!",
       "next": "c15"
     },
@@ -644,7 +644,7 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "surprised",
-      "text": "……鐘沒有病。牠是在叫船小聲一點！",
+      "text": "我懂了！鐘沒有生病，牠是在提醒西邊的船，要小聲一點，不要吵到鳥！",
       "en": "The bell is not sick. It asks the boats to be quiet!",
       "listen": "boats",
       "next": "c16"
@@ -652,7 +652,7 @@
     "c16": {
       "type": "line",
       "speaker": "dragon",
-      "text": "牠自己也說得很小聲。怕吵醒牠們。",
+      "text": "難怪第四聲那麼小聲，牠也怕把鳥吵醒。",
       "en": "It is quiet, too. It does not want to wake them.",
       "next": "c16b"
     },
@@ -660,7 +660,7 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "gentle",
-      "text": "啞了十六年，今年冬天才又開口。一開口，就替牠們說話。",
+      "text": "牠啞了十六年，今年冬天好不容易才又能響。沒想到，牠第一個想幫的是這些鳥。",
       "en": "It has its voice again this winter. And it speaks for the birds.",
       "listen": "winter",
       "next": "c17"
@@ -668,14 +668,14 @@
     "c17": {
       "type": "line",
       "speaker": "sailor",
-      "text": "這是什麼鳥？從哪裡來的？我一個字也沒有寫過。",
+      "text": "可是這到底是什麼鳥？是從哪裡來的？我管鐘三十年，從來沒有寫過牠們。",
       "en": "What birds are they? Where are they from?",
       "next": "c17b"
     },
     "c17b": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你敲的三響那麼大聲，牠們怎麼不怕？",
+      "text": "漢克，你敲的那三響好大聲，牠們怎麼就不怕？",
       "en": "Your three rings are loud. Why are they not afraid?",
       "listen": "loud",
       "next": "c17c"
@@ -683,7 +683,7 @@
     "c17c": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "那三響每次都在同一個地方，牠們聽慣了。船會越靠越近。",
+      "text": "因為鐘聲每次都從同一個地方來，牠們聽慣了。船卻會越靠越近，所以牠們才怕。",
       "en": "The three rings stay in one place. But the boat comes near.",
       "next": "c18"
     },
@@ -699,7 +699,7 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "surprised",
-      "text": "等等……黑黑的湯匙嘴？我船上有一本簿子！",
+      "text": "等等……黑黑的、湯匙一樣的嘴？我船上有一本簿子，裡面就畫著這種鳥！",
       "en": "Wait! A black spoon? I have a book on my boat!",
       "listen": "book",
       "next": "d00"
@@ -707,7 +707,7 @@
     "c18s": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "這種鳥從哪裡來？去問海民。船長什麼都寫在簿子裡。",
+      "text": "我們可以去問海民。他們的船到過好多地方，船長看到什麼，都會寫在簿子裡。",
       "en": "The sea people may know. The captain writes many books.",
       "next": "d00"
     },
@@ -721,7 +721,7 @@
     },
     "d01s": {
       "type": "narration",
-      "text": "霧全散了，海面平平的。漢克朝岸上的安諾喊了一聲，說清楚去哪裡、什麼時候回來。他替每個人扣好軟木背心，才往礁石外划。這一次走的是正路，遠遠繞開淺灘。",
+      "text": "霧全散了，海面很平靜，漢克要划船帶你們去找海民的大船。他先告訴岸上的安諾要去哪裡、什麼時候回來，再替每個人扣好軟木背心。這一次他走正路，遠遠繞開淺灘。",
       "en": "The sea is calm now. You all go to the big ship. Hank does not take the west way.",
       "listen": "ship",
       "next": "d02s"
@@ -729,14 +729,14 @@
     "d02s": {
       "type": "line",
       "speaker": "woman",
-      "text": "“White birds? Black face?”",
+      "text": "“White birds? Black face?” 你們說，是白色的鳥，黑色的臉？",
       "en": "White birds? Black face?",
       "listen": "face",
       "next": "d03s"
     },
     "d03s": {
       "type": "narration",
-      "text": "白色的鳥，黑色的臉？你點點頭，又用手比出一張湯匙嘴巴。圖莉的眼睛亮了。她往船尾跑，跟白頭髮的船長說了幾句話，抱回來一本厚簿子，封面畫著一隻鳥。",
+      "text": "說話的是船上的水手圖莉。你點點頭，又用手比出一張湯匙嘴巴。圖莉一看就懂了，跑去跟白頭髮的船長海莉說了幾句話，抱回來一本厚簿子，封面畫著一隻鳥。",
       "en": "You make a spoon with your hand. Tully smiles. She runs to the captain. She brings a big book.",
       "next": "d04s"
     },
@@ -744,14 +744,14 @@
       "type": "line",
       "speaker": "woman",
       "expr": "smile",
-      "text": "“Spoon birds! The captain knows them.”",
+      "text": "“Spoon birds! The captain knows them.” 那是湯匙鳥！我們船長認識牠們。",
       "en": "Spoon birds! The captain knows them.",
       "listen": "captain",
       "next": "d05"
     },
     "d01g": {
       "type": "narration",
-      "text": "海民的大船已經往南走了。漢克打開小船尾巴的木箱，拿出一包用油布裹好的東西，是一本厚簿子，封面畫著一隻鳥。「船長的鳥簿。開船前，圖莉說借我看到明年冬天。」",
+      "text": "海民的大船已經往南走了。漢克打開小船尾巴的木箱，拿出一本用油布包好的厚簿子，封面畫著一隻鳥。「這是海莉船長的鳥簿。她的水手圖莉說，可以借我看到明年冬天。」",
       "en": "The big ship is gone. But Hank has a book. It is the captain's bird book.",
       "listen": "book",
       "next": "d02g"
@@ -759,13 +759,13 @@
     "d02g": {
       "type": "line",
       "speaker": "sailor",
-      "text": "我只看過圖，字全是海語。我還說呢，誰會用湯匙畫鳥嘴！",
+      "text": "裡面的字全是海語，我只看得懂圖。我那時候還想，誰會把鳥嘴畫成湯匙！原來真的有。",
       "en": "I only looked at the pictures. That mouth is a spoon!",
       "next": "d05"
     },
     "d05": {
       "type": "narration",
-      "text": "你翻開簿子。鳥站著，鳥睡著，鳥張開翅膀。海莉船長寫的是海語，你一行一行念成洛恩話。圖底下的短句最簡單，漢克自告奮勇，要自己念。",
+      "text": "你翻開簿子，裡面畫著站著的鳥、睡著的鳥，還有張開翅膀的鳥。海莉船長寫的是海語，你一行一行翻成洛恩話念給大家聽。圖底下的短句最簡單，漢克說他要自己念。",
       "en": "You open the book. You read it for Hank. He wants to read the short lines.",
       "listen": "read",
       "next": "p02"
@@ -846,7 +846,7 @@
     },
     "d06": {
       "type": "choice",
-      "prompt": "船長數到大的三十八隻，小的二十二隻。早上你在淺灘數到六十隻。路上少了幾隻？",
+      "prompt": "秋天的時候，船長數到大的三十八隻，小的二十二隻。早上你在淺灘數到六十隻。路上少了幾隻？",
       "options": [
         {
           "text": "一隻也沒有少",
@@ -886,7 +886,7 @@
     },
     "d08": {
       "type": "narration",
-      "text": "湯匙缺了一角的那隻，你也看見了。二十二隻翅膀尖黑黑的小鳥，你也數過了。漢克伸出粗粗的手指頭，把圖上那一長排鳥，從頭一隻點到最後一隻。",
+      "text": "船長寫的那隻 Chip，湯匙嘴缺了一角，你早上也看見了。翅膀尖黑黑的小鳥，也剛好是二十二隻。就是同一群鳥！漢克伸出手指頭，把圖上那一長排鳥，從第一隻點到最後一隻。",
       "en": "You saw Chip this morning. You saw the young birds, too. They are the same birds!",
       "next": "d09"
     },
@@ -894,14 +894,14 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "gentle",
-      "text": "飛那麼遠……都到了。",
+      "text": "飛了那麼遠……六十隻全都平安到了，真是太好了。",
       "en": "It was a long way. They all came.",
       "next": "d10"
     },
     "d10": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "船長寫了夏天和秋天。冬天的這一半，在我們這裡。",
+      "text": "船長寫了夏天和秋天，可是她不知道冬天牠們在哪裡。我們知道，可以替她寫上去。",
       "en": "She wrote about summer. We can write about winter.",
       "listen": "winter",
       "next": "o01"
@@ -923,14 +923,14 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "中間那一格，她空了好多年。我們有。",
+      "text": "船長問過那麼多港口，都沒有人知道牠們冬天在哪裡。原來就睡在我們這裡！",
       "en": "She did not know this part. We do!",
       "listen": "part",
       "next": "d11"
     },
     "d11": {
       "type": "choice",
-      "prompt": "簿子最後一頁是空的。要告訴船長，六十隻鳥都到了。你要寫哪一句？",
+      "prompt": "簿子最後一頁是空的。你要用海語告訴船長，六十隻鳥都到了。要寫哪一句？",
       "options": [
         {
           "text": "“Sixteen birds are here.”",
@@ -949,7 +949,7 @@
     "d12a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "sixteen 是十六，船長會嚇一大跳。六十是 sixty。",
+      "text": "要小心，sixteen 是十六，船長看到會嚇一大跳。六十是 sixty。",
       "en": "Sixteen is too small. It is sixty.",
       "next": "d13"
     },
@@ -957,7 +957,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "smile",
-      "text": "here，就是這裡。這是她最想知道的那個字。",
+      "text": "對！here 就是這裡。船長最想知道的，就是牠們到了沒有。",
       "en": "Here. That is the word she wants.",
       "listen": "here",
       "next": "d13"
@@ -965,13 +965,13 @@
     "d12c": {
       "type": "line",
       "speaker": "dragon",
-      "text": "牠們是很睏。可是她想知道的是，到了沒有。要寫 here。",
+      "text": "牠們是很想睡沒錯，可是船長想知道的是，牠們到了沒有。要寫 here。",
       "en": "They are sleepy. But she asks, are they here?",
       "next": "d13"
     },
     "d13": {
       "type": "narration",
-      "text": "你寫好了：“Sixty birds are here.” 漢克抓抓鬍子，請你在底下再加一句。你替他把話換成海語：“They sleep by my bell.” 他拿著看了好久，叫你把 my 改成 our。",
+      "text": "你寫好了：“Sixty birds are here.” 漢克請你再加一句：“They sleep by my bell.” 他看了好久，又叫你把 my 改成 our，因為這是大家的鐘。",
       "en": "You write, “Sixty birds are here. They sleep by our bell.”",
       "listen": "our",
       "next": "d14"
@@ -986,25 +986,25 @@
     },
     "d15s": {
       "type": "narration",
-      "text": "圖莉把那一頁拿給船長看。海莉沒有說話。她從第一個字看到最後一個字，然後面向西邊，把一根手指頭放在嘴唇上。甲板上十幾個水手，馬上連走路都踮起腳來。",
+      "text": "圖莉把那一頁拿給船長看。海莉從第一個字看到最後一個字，高興得眼睛都溼了。她轉向西邊，把一根手指頭放在嘴唇上。甲板上的水手看見了，馬上踮起腳走路，怕吵醒鳥。",
       "en": "The captain reads your page. She looks west. “Shh!” Now all the sailors walk softly.",
       "next": "e01"
     },
     "d15g": {
       "type": "narration",
-      "text": "漢克把簿子重新包進油布，綁了兩圈繩子，又解開。他拿下帽子上的白羽毛，夾在你寫的那一頁，再綁好。「明年冬天她一來，我就翻到這裡給她看。」",
+      "text": "漢克拿下帽子上的白羽毛，夾在你寫的那一頁，再把簿子用油布包好，綁了兩圈繩子。「明年冬天船長一來，」他說，「我就翻到這一頁給她看。」",
       "en": "Hank puts a white feather in the book. The captain will read it next winter.",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
-      "text": "老漁夫坐在碼頭的規矩牌旁邊，幾個年輕漁夫圍著他。「今天拍得比昨天還久！」他舉起帽子，學給大家看，「我這樣一揮，他們就拍得更大聲。你們走西邊，也會有人拍！」",
+      "text": "你們去碼頭找老漁夫。他坐在規矩牌旁邊，正在跟幾個年輕漁夫說話。「今天他們拍得比昨天還久！」他舉起帽子學給大家看，「我這樣一揮，他們就拍得更大聲。你們走西邊，也會有人拍！」",
       "en": "The old man talks to the young men. “They clap for me,” he says. “Go west! They will clap for you, too.”",
       "next": "e02"
     },
     "e02": {
       "type": "choice",
-      "prompt": "他說得好高興。你要怎麼告訴他？",
+      "prompt": "老漁夫說得好高興，還不知道那是鳥。你要怎麼告訴他？",
       "options": [
         {
           "text": "現在就告訴他，那是鳥，牠們怕船",
@@ -1019,13 +1019,13 @@
     "e03a": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那是翅膀的聲音。你一靠近，牠們就嚇得飛起來。",
+      "text": "那是鳥拍翅膀的聲音。牠們在睡覺，你的船一靠近，牠們就嚇得飛起來。",
       "en": "That is the sound of wings. They are afraid of your boat.",
       "next": "e04a"
     },
     "e04a": {
       "type": "narration",
-      "text": "老漁夫的帽子還舉在頭頂上。他慢慢放下來，放在膝蓋上，用手掌把它壓平，壓了又壓。幾個年輕漁夫都不說話了。「牠們……每一次都是嚇著的？」",
+      "text": "老漁夫的帽子還舉在頭頂上，臉上的笑容不見了。他慢慢把帽子放到膝蓋上，用手掌壓了又壓。「所以牠們……每一次都是被我嚇到的？」",
       "en": "The old man puts down his hat. He is not smiling now. “Every time?” he asks.",
       "next": "e05a"
     },
@@ -1033,14 +1033,14 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "gentle",
-      "text": "我也不知道，我還以為鐘病了。明天早上，一起去看看吧。",
+      "text": "你又不是故意的。我也弄錯了，還以為是鐘病了呢。明天早上，我們一起去看看牠們吧。",
       "en": "I did not know. Come and see them tomorrow.",
       "next": "t02"
     },
     "e03b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "明天早上，我們帶您去見他們。只是要很安靜。",
+      "text": "明天早上，我們帶您去看是誰在拍手。不過要很安靜，不能嚇到他們。",
       "en": "Come with us tomorrow. But be very quiet.",
       "next": "e04b"
     },
@@ -1048,14 +1048,14 @@
       "type": "line",
       "speaker": "old-courier",
       "expr": "excited",
-      "text": "真的？那我得穿那件好的外套！",
+      "text": "真的？終於可以見到他們了！那我要穿那件最好的外套！",
       "en": "Really? I must wear my good coat!",
       "listen": "coat",
       "next": "e04c"
     },
     "e04c": {
       "type": "narration",
-      "text": "漢克把老漁夫拉到旁邊，小聲說了幾句話。拍手的不是人，是一大群鳥，一有船靠近，就嚇得飛起來。老漁夫張著嘴，過了好久才說：「……那件外套，我還是要穿。」",
+      "text": "漢克覺得還是先告訴他比較好，就把他拉到旁邊，小聲說：「拍手的不是人，是一大群鳥。船一靠近，牠們就嚇得飛起來。」老漁夫愣了好久才說：「……那件外套，我還是要穿。」",
       "en": "Hank talks softly to the old man. “They are birds,” he says. “They are afraid of the boat.”",
       "listen": "afraid",
       "next": "t02"
@@ -1063,7 +1063,7 @@
     "t02": {
       "type": "tale",
       "title": "沒有人拍手的早上",
-      "text": "第二天早上，老漁夫把船留在碼頭，跟你們走到漂流木旁邊。他穿著過年才穿的外套，每一步都放得像貓一樣輕。\n\n漢克把鏡筒交給他。\n\n他看了很久，久到潮水又退了一截。\n\n「臉黑黑的。」他用氣音說，「那一隻，湯匙缺了一角。」\n\n「嗯。」漢克說。\n\n「牠們在睡覺。」\n\n「嗯。」\n\n風吹過去。沒有船，沒有人拍手。\n\n一隻小鳥醒了。牠一邊走，一邊用湯匙掃水，左邊，右邊，左邊，右邊，掃著掃著，往這邊來了，近得不用鏡筒也看得見翅膀尖那一點黑。你們一動也不動。幼龍把尾巴壓在肚子底下。\n\n小鳥站住了，歪著頭，看著漂流木。\n\n老漁夫的手慢慢伸向帽子，伸到一半，又慢慢縮回來，放在膝蓋上。\n\n小鳥把湯匙張開，又合起來，大概是打了一個呵欠。牠縮起一隻腳，把嘴插進背上，就在那裡睡著了。\n\n一直等到走回棧橋上，老漁夫才開口。\n\n「我揮了一個冬天的帽子。」他說，「牠們就飛了一個冬天。」\n\n他走了幾步，又停下來。\n\n「可是今天，」他說，「牠沒有飛走。」",
+      "text": "第二天早上，老漁夫把船留在碼頭，跟你們走到漂流木旁邊。他穿著過年才穿的外套，每一步都放得像貓一樣輕。\n\n漢克把鏡筒交給他。\n\n他看了很久，久到潮水又退了一截。\n\n「臉黑黑的。」他用氣音說，「那一隻，湯匙缺了一角。」\n\n「嗯。」漢克說。\n\n「牠們在睡覺。」\n\n「嗯。」\n\n風吹過去。沒有船，沒有人拍手。\n\n一隻小鳥醒了。牠一邊走，一邊用湯匙掃水，左邊，右邊，左邊，右邊，掃著掃著，往這邊來了，近到不用鏡筒也看得見翅膀尖那一點黑。你們一動也不動。幼龍把尾巴壓在肚子底下。\n\n小鳥站住了，歪著頭，看著漂流木。\n\n老漁夫的手慢慢伸向帽子，伸到一半，又慢慢縮回來，放在膝蓋上。\n\n小鳥把湯匙張開，又合起來，大概是打了一個呵欠。牠縮起一隻腳，把嘴插進背上，就在那裡睡著了。\n\n一直等到走回棧橋上，老漁夫才開口。\n\n「我揮了一個冬天的帽子。」他說，「牠們就飛了一個冬天。」\n\n他走了幾步，又停下來。\n\n「可是今天，」他說，「牠沒有飛走。」",
       "glossary": [
         {
           "word": "氣音",
@@ -1079,14 +1079,14 @@
     "f00": {
       "type": "line",
       "speaker": "dragon",
-      "text": "牠們飛得那麼累。我們每天送一桶魚去，好不好？",
+      "text": "牠們被嚇了好多次，飛得那麼累，一定餓了。我們每天送一桶魚去，好不好？",
       "en": "They are so tired. Can we give them fish?",
       "listen": "fish",
       "next": "f00b"
     },
     "f00b": {
       "type": "choice",
-      "prompt": "幼龍已經去找桶子了。你覺得該怎麼照顧湯匙鳥？",
+      "prompt": "幼龍已經跑去找桶子了。你覺得該怎麼照顧湯匙鳥？",
       "options": [
         {
           "text": "每天送魚，放在牠們腳邊",
@@ -1105,21 +1105,21 @@
     "f00c": {
       "type": "line",
       "speaker": "sailor",
-      "text": "提著桶子走過去，又要嚇飛一次。淺灘裡有魚，牠們自己會找。",
+      "text": "不行，我們提著桶子走過去，又會把牠們嚇飛一次。淺灘裡有魚，牠們自己會找。",
       "en": "No. They will fly away again. They can find fish.",
       "next": "f01"
     },
     "f00d": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "我們一靠近，牠們最先怕的就是我們。離遠一點吧。",
+      "text": "可是我們一靠近，牠們最先怕的就是我們，不是海鷗。還是離遠一點吧。",
       "en": "No. They will be afraid of us, too.",
       "next": "f01"
     },
     "f00e": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "對。牠們會自己找魚。牠們缺的，是沒有人吵的白天。",
+      "text": "對。淺灘裡有魚，牠們自己會找。牠們最需要的，是白天沒有人去吵牠們。",
       "en": "Yes. They can find fish. They need a quiet day.",
       "next": "f01"
     },
@@ -1127,21 +1127,21 @@
       "type": "line",
       "speaker": "old-courier",
       "expr": "determined",
-      "text": "正路要多划兩百下。划吧！從今天起，我都走正路。",
+      "text": "那我們的船就不要走西邊！走正路要多划兩百下，沒關係。從今天起，我都走正路。",
       "en": "It is a long way. But I will take it.",
       "listen": "long",
       "next": "f02"
     },
     "f02": {
       "type": "narration",
-      "text": "幾個年輕漁夫你看我，我看你。繞遠路，回到家，湯就涼了。冬天的湯，涼得特別快。沒有人說不好，可是也沒有人先點頭。",
+      "text": "幾個年輕漁夫你看我，我看你。他們也不想吵到鳥，可是冬天那麼冷，繞遠路回到家，湯都涼了。沒有人說不好，也沒有人先點頭。",
       "en": "The young men look at each other. It is a long way home. Their soup will be cold.",
       "listen": "cold",
       "next": "f03"
     },
     "f03": {
       "type": "choice",
-      "prompt": "鳥要睡覺，漁夫也想早點回家。替繞遠路的人做什麼好呢？",
+      "prompt": "鳥要睡覺，漁夫也想早點回家喝熱湯。可以替繞遠路的人做什麼呢？",
       "options": [
         {
           "text": "請旅店替他們留一鍋熱湯",
@@ -1169,14 +1169,14 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "smile",
-      "text": "繞遠路的人？當然要留一碗熱的。鍋子我現在就去挑！",
+      "text": "他們是為了不吵到鳥，才繞遠路的？那當然要留熱湯。我現在就去挑一個鍋子！",
       "en": "The long way? I will keep some hot soup for them!",
       "listen": "hot",
       "next": "g01"
     },
     "y01": {
       "type": "narration",
-      "text": "歐文找來六只空木桶，安諾把它們漆成紅的，綁好石頭。漢克划船出去，從老牙外面一路放到棧橋口。船跟著紅桶走，不必東彎西彎。老漁夫一邊划一邊數，只多划了一百二十下。",
+      "text": "歐文找來六個空木桶，安諾把它們漆成紅的，綁上石頭。漢克划船出去，把紅桶一個一個排在正路上。船跟著紅桶走，不會繞來繞去。老漁夫試划了一次，只比近路多了一百二十下。",
       "en": "Six red barrels are on the water now. They show the way. The boats can go straight.",
       "listen": "red",
       "next": "y02"
@@ -1185,13 +1185,13 @@
       "type": "line",
       "speaker": "old-courier",
       "expr": "smile",
-      "text": "少了八十下！剛好夠我跟太太多說幾句話。",
+      "text": "本來要多划兩百下，現在少了八十下！我可以早一點回家，跟太太多說幾句話了。",
       "en": "That is much better! I can go home soon.",
       "next": "g01"
     },
     "g01": {
       "type": "narration",
-      "text": "漢克拿出刻刀，蹲在碼頭的規矩牌前面，在最底下添了一條。他刻得很慢，也刻得很淺：「四、船走正路。四響，更要繞。有人在睡覺。」刻完，他把木屑吹掉，連吹都吹得很小聲。",
+      "text": "漢克蹲在碼頭的規矩牌前面，在最底下刻了一條新規矩：「四、船走正路。四響，更要繞。有人在睡覺。」他刻得很慢，也刻得很淺，連吹木屑都吹得很小聲。",
       "en": "Hank cuts a new rule. “Four rings? Go the long way. Someone is sleeping.”",
       "listen": "sleeping",
       "next": "g02"
@@ -1199,7 +1199,7 @@
     "g02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "歌也要多一句。歌裡只有三響。",
+      "text": "鐘的那首歌也要多一句。歌裡只有三響，可是現在有四響了！",
       "en": "The song needs one more line.",
       "next": "g03"
     },
@@ -1212,7 +1212,7 @@
     },
     "g04": {
       "type": "narration",
-      "text": "下午又起霧了。噹，噹，噹。全港的人都停下手裡的事，等著。嗡。西邊的霧裡，槳聲停了一下，轉了個彎，慢慢往正路划過去了。沒有拍手聲。漢克的肩膀放了下來。",
+      "text": "下午又起霧了。噹，噹，噹。嗡。這次，全港的人都知道第四聲是什麼意思。西邊的霧裡，槳聲停了一下，轉了個彎，往正路划過去了。沒有鳥被嚇飛，漢克終於放心了。",
       "en": "The fog comes back. Three rings, then one. You listen. A boat turns. No birds fly.",
       "listen": "listen",
       "next": "g05"
@@ -1221,13 +1221,13 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "smile",
-      "text": "牠沒有病，圍巾可以拿下來了。",
+      "text": "鐘沒有生病，這條圍巾可以拿下來了。",
       "en": "It is not sick. You can take off the scarf now.",
       "next": "g06"
     },
     "g06": {
       "type": "narration",
-      "text": "漢克把圍巾解下來，摺好，夾在手臂底下，走了三步。他又走回去，把圍巾重新圍上，繞兩圈，打好結。「不是看病。」他對著鐘說，「冬天還長著呢。」",
+      "text": "漢克把圍巾解下來，摺好，走了三步。想一想，他又走回去，把圍巾重新替鐘圍上，繞兩圈，打好結。「這不是給你看病。」他對著鐘說，「是冬天還很長，怕你冷。」",
       "en": "Hank takes off the scarf. Then he puts it back. “It is still winter,” he tells the bell.",
       "next": "g07"
     },
@@ -1241,7 +1241,7 @@
     },
     "x01": {
       "type": "narration",
-      "text": "傍晚，旅店的爐邊多掛了一只小鍋，鍋蓋上寫著「繞路的」。第四聲一響，瑪莎就往鍋裡多加半條魚。老漁夫推開門，他的碗已經擺在桌上，還冒著煙。",
+      "text": "傍晚，旅店的爐邊多掛了一個小鍋，鍋蓋上寫著「繞路的」。第四聲一響，瑪莎就往鍋裡多加半條魚。老漁夫划遠路回來，推開門，他的湯已經擺在桌上，還冒著煙。",
       "en": "Martha has one more pot. It is for the boats on the long way. The soup is hot!",
       "listen": "pot",
       "next": "x02"
@@ -1250,7 +1250,7 @@
       "type": "line",
       "speaker": "old-courier",
       "expr": "smile",
-      "text": "早知道有湯，入冬第一天我就繞了。",
+      "text": "早知道繞路有熱湯喝，入冬第一天我就繞了！",
       "en": "Soup? I like the long way now!",
       "next": "end1"
     },
@@ -1258,6 +1258,12 @@
       "type": "ending",
       "endingId": "bell-soup",
       "title": "鍋蓋上寫著「繞路的」",
+      "thought": {
+        "saw": "漢克只敲三響，霧鐘卻自己多響了一聲。",
+        "guessed": "鐘生病了，那一聲是在咳嗽。",
+        "but": "可是只有白天、又有船走西邊近路的時候，牠才會多響。",
+        "so": "牠是在提醒船，西邊有鳥在睡覺。漁夫繞了遠路，回家有熱湯喝。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -1272,7 +1278,13 @@
     "end2": {
       "type": "ending",
       "endingId": "bell-barrels",
-      "title": "六只紅桶",
+      "title": "六個紅桶",
+      "thought": {
+        "saw": "老漁夫從西邊回來，霧裡總有人替他拍手。",
+        "guessed": "一定是有人喜歡他，又不好意思出來。",
+        "but": "可是用鏡筒一看，那裡沒有人，只有被槳聲吵醒的鳥。",
+        "so": "那是鳥嚇得飛起來的聲音。現在船跟著紅桶走，牠們就可以好好睡了。"
+      },
       "rewards": [
         {
           "kind": "coins",

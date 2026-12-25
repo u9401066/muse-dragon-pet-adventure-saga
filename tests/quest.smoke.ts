@@ -294,3 +294,9 @@ test('選項的位置打散：同一題每次一樣，正解不會老是落在�
   for (let i = 0; i < 900; i++) spot[steady(`story-${i}/c01`, 3).indexOf(2)]!++;
   for (const n of spot) expect(n).toBeGreaterThan(240);
 });
+
+test('支線也可以有手札小註：有來源、讀完看得到，來源都是 https', () => {
+  const noted = quests.map((q) => questSchema.parse(q)).filter((q) => q.remark);
+  expect(noted.map((q) => q.questId)).toContain('q5-across-the-street');
+  for (const q of noted) for (const u of q.remark!.sources) expect(`${q.questId} ${u.startsWith('https://')}`).toBe(`${q.questId} true`);
+});

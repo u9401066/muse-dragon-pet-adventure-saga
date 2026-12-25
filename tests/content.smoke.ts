@@ -1,7 +1,9 @@
 /** Smoke：題庫 JSON 可載入並通過 Zod schema（只驗範例檔，增量原則） */
+import { SCENE } from '../src/ui/art-list.ts';
 import { voiceLines } from '../scripts/list-voice.ts';
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { timeLimit } from '../src/engine/foe.ts';
 import { gradeSchema, haggleFileSchema, itemFileSchema, publishedQuestions, questionFileSchema, setFileSchema, shopFileSchema, storyChapterSchema } from '../src/content/schema.ts';
 
 describe('smoke：題庫載入', () => {
@@ -71,6 +73,26 @@ describe('smoke：題庫整體', () => {
   });
 });
 
+describe('smoke：英語短文、對話與告示', () => {
+  const words = (s: string) => s.match(/[A-Za-z][A-Za-z']*/g)?.length ?? 0;
+  /** 題幹英文字數上限；每分鐘最多要讀幾個字才來得及作答（含選項與思考） */
+  const LIMIT: Record<number, [prompt: number, perMinute: number]> = { 3: [30, 35], 4: [45, 40], 5: [80, 45], 6: [80, 55] };
+  for (const [grade, [most, pace]] of Object.entries(LIMIT)) test(`${grade} 年級：題幹夠短、選項不重複、每個位置都有正解，標準限時讀得完`, () => {
+    const { questions } = questionFileSchema.parse(JSON.parse(readFileSync(`data/questions/english-grade${grade}-reading.json`, 'utf-8')));
+    const spots = [0, 0, 0, 0];
+    for (const q of questions) {
+      const choices = q.choices!, seconds = timeLimit(q.difficulty, q.prompt.length + choices.join('').length, Number(grade))!;
+      spots[q.answer as number]!++;
+      expect(new Set(choices).size, q.id).toBe(4);
+      expect(words(q.prompt), q.id).toBeLessThanOrEqual(most);
+      expect((words(q.prompt) + words(choices.join(' '))) / seconds * 60, q.id).toBeLessThanOrEqual(pace);
+    }
+    expect(Math.min(...spots)).toBeGreaterThanOrEqual(questions.length / 5);
+    const longest = questions.filter((q) => q.choices!.every((c, i) => i === q.answer || c.length < q.choices![q.answer as number]!.length));
+    expect(longest.length / questions.length).toBeLessThan(0.35);
+  });
+});
+
 describe('smoke：商品', () => {
   const load = (f: string): unknown => JSON.parse(readFileSync(`src/content/${f}.json`, 'utf-8'));
   const goods = () => readdirSync('src/content/goods').filter((f) => f.endsWith('.json')).flatMap((f) => itemFileSchema.parse(load(`goods/${f.slice(0, -5)}`)).items.map((i) => ({ ...i, file: f.slice(0, -5) })));
@@ -104,7 +126,7 @@ test('錄音清單與劇本一致（bun run voice）', () => expect(readFileSync
 
 test('插圖清單列出的節點都在劇本裡，小說頁沒有漏掉', () => {
   const list = readFileSync(`${import.meta.dir}/../docs/scene-list.md`, 'utf8');
-  const wanted = new Set([...list.matchAll(/^\| `((?:ch|q|m|w)[a-z0-9-]+--[a-z0-9]+)`/gm)].map((m) => m[1]!));
+  const wanted = new Set([...list.matchAll(/^\| `((?:ch|q|m|w|s[0-9]-)[a-z0-9-]+--[a-z0-9]+)`/gm)].map((m) => m[1]!));
   const nodes = new Map<string, string>();
   for (const dir of ['story', 'quests', 'roads']) for (const f of readdirSync(`${import.meta.dir}/../src/content/${dir}`).filter((x) => x.endsWith('.json'))) {
     const script = JSON.parse(readFileSync(`${import.meta.dir}/../src/content/${dir}/${f}`, 'utf8')) as { nodes: Record<string, { type: string }> };
@@ -112,4 +134,9 @@ test('插圖清單列出的節點都在劇本裡，小說頁沒有漏掉', () =>
   }
   expect([...wanted].filter((k) => !nodes.has(k))).toEqual([]);
   expect([...nodes].filter(([k, type]) => type === 'tale' && !wanted.has(k)).map(([k]) => k)).toEqual([]);
+});
+
+test('小站已交的插圖要在場景清單找得到', () => {
+  const files = readdirSync(`${import.meta.dir}/../assets/scenes`).filter((f) => /^s[0-9]-.*--.*\.webp$/.test(f));
+  expect(files.filter((f) => !SCENE[f.slice(0, -5)])).toEqual([]);
 });

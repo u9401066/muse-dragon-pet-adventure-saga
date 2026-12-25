@@ -1,0 +1,41 @@
+diff --git a/scripts/list-content.ts b/scripts/list-content.ts
+index f993f5c..6e48803 100644
+--- a/scripts/list-content.ts
++++ b/scripts/list-content.ts
+@@ -51,7 +51,7 @@ export const packsOf = (): Record<string, Pack> => {
+   return packs;
+ };
+ /** 圖放進資料夾就會自動登記：物品 item-<id>、立繪 <人物>-<表情>、頭像 avatars/<人物>、戰鬥背景 battle/<地圖編號>、劇情插圖 scenes/<章節編號>--<節點>、地圖立牌 map/npc-<代號>[-side|-back]、龍的外觀 battle/looks/<外觀>-<姿勢>、任務留下的東西 map/traces/<代號> */
+-const ART = [['TRACE', 'map/traces', /^([a-z0-9-]+)\.webp$/], ['ROAD', 'ref/expedition', /^([a-z0-9-]+)\.webp$/], ['LANDMARK', 'ref/expedition/muse', /^(r\d-\d\d)\.webp$/], ['STATION', 'maps/stations', /^([a-z0-9-]+)\.webp$/], ['AVATARS', 'avatars', /^([a-z0-9-]+)\.webp$/], ['ITEM', 'items', /^item-([a-z0-9-]+)\.webp$/], ['PORTRAIT', 'portraits', /^([a-z0-9-]+-[a-z0-9]+)\.webp$/], ['BACKDROP', 'battle', /^([a-z0-9-]+)\.webp$/], ['SCENE', 'scenes', /^((?:ch|q|m|w)[a-z0-9-]+--[a-z0-9]+)\.webp$/], ['NPC', 'map', /^npc-([a-z0-9-]+)\.webp$/], ['FORM', 'dragon/forms', /^([a-z-]+)\.webp$/], ['ICON', 'icons', /^([a-z-]+)\.webp$/], ['LIFE', 'maps/life', /^([a-z0-9-]+)\.webp$/], ['WORN', 'battle/worn', /^([a-z0-9-]+)\.webp$/], ['LOOK', 'battle/looks', /^([a-z]+-(?:idle|breath|hurt))\.webp$/]] as const;
++const ART = [['TRACE', 'map/traces', /^([a-z0-9-]+)\.webp$/], ['ROAD', 'ref/expedition', /^([a-z0-9-]+)\.webp$/], ['LANDMARK', 'ref/expedition/muse', /^(r\d-\d\d)\.webp$/], ['STATION', 'maps/stations', /^([a-z0-9-]+)\.webp$/], ['AVATARS', 'avatars', /^([a-z0-9-]+)\.webp$/], ['ITEM', 'items', /^item-([a-z0-9-]+)\.webp$/], ['PORTRAIT', 'portraits', /^([a-z0-9-]+-[a-z0-9]+)\.webp$/], ['BACKDROP', 'battle', /^([a-z0-9-]+)\.webp$/], ['SCENE', 'scenes', /^((?:ch|q|m|w|s[0-9]-)[a-z0-9-]+--[a-z0-9]+)\.webp$/], ['NPC', 'map', /^npc-([a-z0-9-]+)\.webp$/], ['FORM', 'dragon/forms', /^([a-z-]+)\.webp$/], ['ICON', 'icons', /^([a-z-]+)\.webp$/], ['LIFE', 'maps/life', /^([a-z0-9-]+)\.webp$/], ['WORN', 'battle/worn', /^([a-z0-9-]+)\.webp$/], ['LOOK', 'battle/looks', /^([a-z]+-(?:idle|breath|hurt))\.webp$/]] as const;
+ export const artIndex = (): string => {
+   const lists = ART.map(([name, dir, re]) => ({ name, dir, files: (existsSync(`${root}/assets/${dir}`) ? readdirSync(`${root}/assets/${dir}`) : []).flatMap((f) => { const key = re.exec(f)?.[1]; return key ? [{ f, key }] : []; }).sort((a, b) => (a.f < b.f ? -1 : 1)) }));
+   const imports = lists.flatMap((l) => l.files.map(({ f }, i) => `import ${l.name.toLowerCase()}${i} from '../../assets/${l.dir}/${f}';\n`)).join('');
+diff --git a/tests/content.smoke.ts b/tests/content.smoke.ts
+index 1db60d9..6b61e29 100644
+--- a/tests/content.smoke.ts
++++ b/tests/content.smoke.ts
+@@ -1,4 +1,5 @@
+ /** Smoke：題庫 JSON 可載入並通過 Zod schema（只驗範例檔，增量原則） */
++import { SCENE } from '../src/ui/art-list.ts';
+ import { voiceLines } from '../scripts/list-voice.ts';
+ import { describe, expect, test } from 'bun:test';
+ import { existsSync, readdirSync, readFileSync } from 'node:fs';
+@@ -104,7 +105,7 @@ test('錄音清單與劇本一致（bun run voice）', () => expect(readFileSync
+
+ test('插圖清單列出的節點都在劇本裡，小說頁沒有漏掉', () => {
+   const list = readFileSync(`${import.meta.dir}/../docs/scene-list.md`, 'utf8');
+-  const wanted = new Set([...list.matchAll(/^\| `((?:ch|q|m|w)[a-z0-9-]+--[a-z0-9]+)`/gm)].map((m) => m[1]!));
++  const wanted = new Set([...list.matchAll(/^\| `((?:ch|q|m|w|s[0-9]-)[a-z0-9-]+--[a-z0-9]+)`/gm)].map((m) => m[1]!));
+   const nodes = new Map<string, string>();
+   for (const dir of ['story', 'quests', 'roads']) for (const f of readdirSync(`${import.meta.dir}/../src/content/${dir}`).filter((x) => x.endsWith('.json'))) {
+     const script = JSON.parse(readFileSync(`${import.meta.dir}/../src/content/${dir}/${f}`, 'utf8')) as { nodes: Record<string, { type: string }> };
+@@ -113,3 +114,8 @@ test('插圖清單列出的節點都在劇本裡，小說頁沒有漏掉', () =>
+   expect([...wanted].filter((k) => !nodes.has(k))).toEqual([]);
+   expect([...nodes].filter(([k, type]) => type === 'tale' && !wanted.has(k)).map(([k]) => k)).toEqual([]);
+ });
++
++test('小站已交的插圖要在場景清單找得到', () => {
++  const files = readdirSync(`${import.meta.dir}/../assets/scenes`).filter((f) => /^s[0-9]-.*--.*\.webp$/.test(f));
++  expect(files.filter((f) => !SCENE[f.slice(0, -5)])).toEqual([]);
++});

@@ -2,7 +2,7 @@
 import { describe, expect, test } from 'bun:test';
 import { BREATH, BREATHS, LOOKS, type Breath } from '../src/engine/breath.ts';
 import { doorOf, formOf, formsOf, guardOf, HEART_MAX, LAYERS, levelsOf, trialOf } from '../src/engine/hearts.ts';
-import { nextStage, xpAt } from '../src/engine/growth.ts';
+import { AIR_AT, AIR_XP, nextStage, xpAt } from '../src/engine/growth.ts';
 import { lamps } from '../src/content/catalog.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { apply, taipeiDate, type Content, type GameAction } from '../src/save/actions.ts';
@@ -13,7 +13,8 @@ import { content as world, heartFoe, heartQuestions } from '../src/ui/content.ts
 
 const T0 = new Date('2026-12-25T04:00:00Z'), day = (n: number) => new Date(T0.getTime() + n * 86400_000);
 const content: Content = { question: () => undefined, foe: () => undefined, ending: () => undefined, item: () => undefined, shop: () => undefined, chest: () => undefined, haggle: () => { throw new Error('沒有'); } };
-const awake = (...bs: Breath[]): SaveData => { const s = defaultSave('測試', 3, T0); for (const b of bs) s.progress.subjects[BREATH[b].subject] = { answered: 30, correct: 18, mastery: 40, unitsDone: [] }; return s; };
+/** 這幾種氣息都練滿了 */
+const awake = (...bs: Breath[]): SaveData => { const s = defaultSave('測試', 3, T0); for (const b of bs) s.dragon.essence[b] = AIR_AT[4]; return s; };
 const run = (s: SaveData, now: Date, ...as: GameAction[]) => as.reduce((x, a) => { const r = apply(x, a, now, content); expect(r.refused).toBeNull(); return r.save; }, s);
 const down = (breath: Breath): GameAction[] => Array.from({ length: LAYERS }, () => ({ type: 'layer', breath }));
 
@@ -142,27 +143,28 @@ describe('主線點燈與五門', () => {
     s.progress.lighthouses = 5;
     expect(parseSave(s).progress.lighthouses).toBe(1);
   });
-  test('舊檔剛好達標，第一題答錯不收回開過的門', () => {
-    const s = awake('ice');
+  test('舊檔已經開過的門，搬過來照樣開著；答錯題也不會關', () => {
+    const { essence: _, ...dragon } = defaultSave('測試', 3, T0).dragon, old = defaultSave('測試', 3, T0);
+    old.progress.subjects.english = { answered: 30, correct: 18, mastery: 0, unitsDone: [] };
     const bank: Content = { ...content, question: () => ({ subject: 'english', answer: 0, difficulty: 1 }) };
-    const after = apply(parseSave(s), { type: 'answer', id: 'old', choice: 1 }, T0, bank);
-    expect(after.refused).toBeNull();
+    const after = apply(parseSave({ ...old, dragon }), { type: 'answer', id: 'old', choice: 1 }, T0, bank);
     expect(doorOf(after.save, 'ice', taipeiDate(T0))).toBe('open');
   });
-  test('五門各在第三十題達六成時記住，答錯不關門，第三層才記一次', () => {
-    let s = awake();
+  test('氣息練到 1 級門才開；第三層才拿得到心石', () => {
     for (const b of BREATHS) {
-      const subject = BREATH[b].subject;
-      s.progress.subjects[subject] = { answered: 29, correct: 17, mastery: 40, unitsDone: [] };
+      let s = defaultSave('測試', 3, T0); s.dragon.essence[b] = AIR_AT[0] - 1;
       expect(doorOf(s, b, taipeiDate(T0))).toBe('shut');
-      const bank: Content = { ...content, question: () => ({ subject, answer: 0, difficulty: 1 }) };
-      for (const choice of [0, 1]) s = apply(s, { type: 'answer', id: b + choice, choice }, T0, bank).save;
-      expect(s.dragon.breaths).toContain(b);
-      expect(doorOf(s, b, taipeiDate(T0))).toBe('open');
+      s.dragon.essence[b] = AIR_AT[0];
       s = run(s, T0, ...down(b));
-      expect(trialOf(s, b)).toEqual({ layer: 0, won: 1, last: taipeiDate(T0) });
-      expect(s.dragon.hearts[b]).toBe(1);
-      expect(doorOf(s, b, taipeiDate(T0))).toBe('rest');
+      expect([trialOf(s, b), s.dragon.hearts[b], doorOf(s, b, taipeiDate(T0))]).toEqual([{ layer: 0, won: 1, last: taipeiDate(T0) }, 1, 'rest']);
+      expect(s.dragon.essence[b]).toBe(AIR_AT[0] + 3 * AIR_XP.layer);
     }
+  });
+  test('有心石還不夠：每一種氣息都要練得夠深，雙氣息少一種也不行', () => {
+    const s = awake('fire'); s.dragon.stage = 'juvenile'; s.dragon.xp = xpAt(25); s.progress.lampBase = { grade: 3, count: 1 }; s.dragon.hearts = { fire: 1, ice: 1 }; s.dragon.essence.ice = AIR_AT[1] - 1;
+    expect(nextStage(s)?.needs.map((n) => n.ok)).toEqual([true, false, false, true]);
+    expect(apply(s, { type: 'evolve', hearts: ['fire', 'ice'] }, T0, content).refused).toBe('not-ready');
+    s.dragon.essence.ice = AIR_AT[1];
+    expect(run(s, T0, { type: 'evolve', hearts: ['fire', 'ice'] }).dragon.look).toBe('frostflame');
   });
 });

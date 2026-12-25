@@ -29,7 +29,7 @@
       "object": "martha",
       "at": "a01",
       "until": "b01",
-      "objective": "瑪莎把船牌從門邊拿下來了，到旅店看看她"
+      "objective": "瑪莎把門邊的船牌拿下來了，到旅店看看她怎麼了"
     },
     {
       "object": "m3blank-ida",
@@ -52,7 +52,7 @@
     {
       "object": "m3blank-fisher",
       "at": "e01",
-      "objective": "走出船匠棚，跟著靴印走；別跟到蹄印和貓的爪痕",
+      "objective": "走出船匠棚，跟著靴印走；不要跟到蹄印和貓的爪痕",
       "trail": {
         "mark": "boot",
         "way": [
@@ -168,7 +168,7 @@
       ],
       "room": "shed-hall",
       "talk": [
-        "箱子積了厚厚一層灰。蓋子自己動了一下，喀。先別把手伸過去。"
+        "箱子積了厚厚一層灰。蓋子自己動了一下，喀。先不要把手伸過去。"
       ]
     },
     {
@@ -190,9 +190,9 @@
     {
       "object": "m3blank-ida",
       "talk": [
-        "第一行，先刻。",
-        "老漁夫天天來，說那隻鴨。今天，鴨又多追了半條街。",
-        "手沒老。"
+        "第一行，要先刻。",
+        "老漁夫天天來，說那隻鴨。今天的故事裡，鴨子又多追了半條街。",
+        "我的手沒有老。"
       ]
     },
     {
@@ -235,14 +235,14 @@
       "object": "hank",
       "talk": [
         "三個泊位，我數了一輩子。昨天晚上，我又數了四遍。",
-        "老漁夫和我比過靴子了，一樣的三道水波。他說他的比較舊，得意得很。"
+        "老漁夫和我比過靴子了，一樣的三道水波。他說他的比較舊，說得好得意。"
       ]
     }
   ],
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "旅店門邊的釘子空著。船牌擺在桌上，瑪莎拿著一塊布，擦了又擦。桌腳旁邊立著漢克的一雙舊靴子，剛上過油，鞋跟朝外，烤火的地方留給它們。",
+      "text": "第二天早上，你們走進三燈港的旅店。門邊的釘子空著，珂拉的船牌被拿下來了。瑪莎坐在桌子旁邊，拿著一塊布，把船牌擦了又擦。桌腳旁邊立著漢克的舊靴子，剛上過油。",
       "en": "The boat tag is on the table. Martha cleans it. Old boots stand by the table.",
       "next": "a02"
     },
@@ -250,34 +250,34 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "sad",
-      "text": "昨天在棧橋上，話都到嘴邊了。我從……後面就沒有了。",
+      "text": "昨天在棧橋上，我對海民說「我從……」，後面就說不下去了。我想了一整夜，還是想不起自己是從哪個渡口來的。",
       "en": "I am from… where? I still cannot say it.",
       "next": "a03"
     },
     "a03": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "珂拉這塊牌子也一樣。哪一天到、幾個人、誰來接，都有，就少了從哪裡來。",
+      "text": "珂拉坐船來，也是從那個渡口出發的。你們看她的船牌，哪一天到、幾個人來、誰去接，全都有寫，就是沒寫從哪裡來。",
       "en": "The tag has a day. It has my name. But where is the boat from?",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "girl",
-      "text": "會不會是刻的人偷懶？",
+      "text": "會不會是刻牌子的人偷懶，忘了刻啊？",
       "en": "Was the maker lazy?",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "刻牌的是伊妲。她刻錯一筆，晚上就睡不著。",
+      "text": "不會的。港口的船牌都是伊妲刻的，她做事最認真了。只要刻錯一筆，她晚上就睡不著覺。",
       "en": "No. Ida makes the tags. She is never lazy.",
       "next": "a06"
     },
     "a06": {
       "type": "narration",
-      "text": "蒂莉套上爸爸的靴子，在地上啪嗒啪嗒地走，學伊妲板著臉。靴子上的油在木地板印出一串腳印，每個後跟中間，都有三道小小的水波。",
+      "text": "蒂莉覺得好無聊，套上爸爸的靴子，在地上啪嗒啪嗒地走。靴子上的油在地板印出一串腳印，每個後跟的中間，都有三道小小的水波。",
       "en": "Tilly puts on her dad's boots. The boots make marks. Look! Three little waves.",
       "listen": "waves",
       "next": "a07"
@@ -285,14 +285,14 @@
     "a07": {
       "type": "line",
       "speaker": "dragon",
-      "text": "水波。你們的腳印沒有。",
+      "text": "這個腳印好漂亮，裡面有水波！我的腳印就沒有。",
       "en": "Waves! My feet have no waves.",
       "next": "a08"
     },
     "a08": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "那是我爹送的。我嫁過來那年，他叫我帶給漢克，說走遠路，腳要暖。",
+      "text": "這雙靴子是我爸爸送給漢克的。我嫁過來那年，他叫我帶來，說走遠路的人，腳要暖。",
       "en": "My father gave these boots to Hank. They were for our wedding.",
       "listen": "boots",
       "next": "a09"
@@ -300,40 +300,40 @@
     "a09": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "後跟這塊鐵片，是我家鄉的鞋匠打的。鞋底換過好幾次，鐵片沒有換過。",
+      "text": "後跟上有一塊鐵片，三道水波就刻在上面。那是我家鄉的鞋匠做的記號，別的地方沒有。鞋底換過好幾次了，鐵片一直沒有換。",
       "en": "The shoemaker is from my old town. This is his mark.",
       "listen": "mark",
       "next": "a10"
     },
     "a10": {
       "type": "narration",
-      "text": "她蹲下去擦地板，擦到最後一個腳印，手停了一下，繞過去沒有擦。蒂莉把靴子脫下來，兩隻並排擺好，鞋跟朝外，擺得跟剛才一模一樣。",
+      "text": "瑪莎蹲下去擦地板，擦到最後一個水波腳印，卻捨不得擦掉，繞了過去。她只記得家鄉的這個記號，別的都想不起來了。",
       "en": "Martha cleans the floor. She does not clean the last mark.",
       "next": "a11"
     },
     "a11": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "去問伊妲吧。牌子是她刻的，她的手應該記得。",
+      "text": "我們去問伊妲吧。牌子是她刻的，她可能還記得第一行原本寫什麼。",
       "en": "Let us ask Ida. She made this tag.",
       "next": "a12"
     },
     "a12": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "她在船匠棚最裡面。話很少，別怕，她對誰都那樣。",
+      "text": "她在船匠棚最裡面。她話很少，一次只說幾個字，你們不要怕，她對誰都這樣。",
       "en": "She is in the boat shed. She does not talk much.",
       "next": "a13"
     },
     "a13": {
       "type": "narration",
-      "text": "瑪莎用乾淨的布把船牌包好，放在你手上。她的手又伸回來，在布上按了一下，才收回去。「早點帶它回來。」她說，「風大的晚上，我聽慣它敲門了。」",
+      "text": "瑪莎用乾淨的布把船牌包好，放在你手上，又捨不得地摸了一下。「早點帶它回來喔。」她說，「風大的晚上，它會叩叩叩地敲門，我已經聽習慣了。」",
       "en": "Martha gives you the tag. Please bring it back, she says.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "船匠棚最裡面的角落，木屑特別細。一位老婦人坐在矮檯子後面，白頭髮用一枝舊刻刀的木柄別住。她沒有抬頭，刀尖在木牌上走，沙，沙，沙。",
+      "text": "你們走進船匠棚。最裡面的角落，一位老婦人坐在矮檯子後面刻木牌，白頭髮用一枝舊刻刀的木柄別住。她就是伊妲。她聽見腳步聲，沒有抬頭，刀子還在沙沙地刻。",
       "en": "An old woman sits in the corner. She cuts words into wood.",
       "next": "b02"
     },
@@ -346,47 +346,47 @@
     },
     "b03": {
       "type": "narration",
-      "text": "大家就站著等。她刻完一筆，吹掉木屑，再刻一筆。幼龍怕吹亂木屑，一直憋著氣，憋得兩頰圓滾滾的。等到牠快要受不了，她才把刀放下。",
+      "text": "大家只好站著等。她刻完一筆，吹掉木屑，再刻一筆。幼龍怕把木屑吹亂，一直憋著氣，憋得兩頰圓滾滾的。牠快要受不了的時候，伊妲終於把刀放下。",
       "en": "You wait. She cuts one more line. The dragon does not breathe.",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "elder",
-      "text": "說。",
+      "text": "好了。說吧。",
       "en": "Now, talk.",
       "next": "b05"
     },
     "b05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "這塊船牌，是您刻的嗎？",
+      "text": "伊妲師傅，這是瑪莎家的船牌，少了「從哪裡來」那一行。請問，這塊牌子是您刻的嗎？",
       "en": "Did you make this tag?",
       "next": "b06"
     },
     "b06": {
       "type": "narration",
-      "text": "伊妲打開布，用大拇指從最下面一行往上摸：接船的，坐船的，到，往。摸到最上面那一行，拇指停住了。她一點也不驚訝，只吐出一口長長的氣。",
+      "text": "伊妲打開布，用大拇指從最下面一行往上摸：接船的，坐船的，到，往。摸到最上面那一行，拇指停住了。她一點也不驚訝，只是嘆了一口長長的氣。",
       "en": "She touches the tag. One line, two lines… The top line is empty.",
       "next": "b07"
     },
     "b07": {
       "type": "line",
       "speaker": "elder",
-      "text": "又一塊。",
+      "text": "唉，又是一塊這樣的。",
       "en": "One more.",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "還有別塊也這樣？你忘記刻了？",
+      "text": "還有別的牌子也沒有那一行嗎？是妳忘記刻了嗎？",
       "en": "There are more? Did you forget to cut them?",
       "next": "b09"
     },
     "b09": {
       "type": "narration",
-      "text": "棚子裡只剩歐文鉋木頭的聲音。伊妲把那隻拇指收進手心，握起來。這雙手刻了一輩子的牌子，指節又粗又硬，現在卻在桌子底下輕輕地抖。",
+      "text": "伊妲沒有回答，把手藏到桌子底下。這雙手刻了一輩子的牌子，現在卻在輕輕地發抖。原來她也很擔心，是自己老了，忘了刻。",
       "en": "Ida does not answer. She hides her hand. It is not still.",
       "next": "b10"
     },
@@ -394,48 +394,48 @@
       "type": "line",
       "speaker": "elder",
       "expr": "sad",
-      "text": "……也許。我老了。",
+      "text": "也許是我忘了刻。我老了。",
       "en": "Maybe. I am old.",
       "next": "b11"
     },
     "b11": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "她才沒有老！她昨天還罵我字寫得醜！",
-      "en": "She is not old! She is very strong!",
+      "text": "我在旁邊都聽見了！妳才沒有老！妳昨天還罵我字寫得醜！",
+      "en": "I can hear you! You are not old! Yesterday you said my writing is ugly!",
       "next": "b12"
     },
     "b12": {
       "type": "line",
       "speaker": "elder",
-      "text": "看簿子。",
+      "text": "想知道的話，看簿子。",
       "en": "Look at the book.",
       "next": "b13"
     },
     "b13": {
       "type": "narration",
-      "text": "她指指旁邊的木箱，上面擺著厚厚的底冊。每刻一副船牌，她就往底冊裡抄一格：哪一天，從哪個渡口來。從秋天抄到夏天，一年一本，已經抄了四十五本。",
+      "text": "她指指旁邊的木箱，上面疊著厚厚的簿子，叫作底冊。每刻一副船牌，她就在底冊裡抄一格：哪一天來的，從哪個渡口來。一年抄一本，已經抄了四十五本。",
       "en": "Ida has a big book. She writes every tag in it. She has forty-five books.",
       "listen": "book",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "船牌上是一月八日，十六年前的冬天。伊妲翻開那一年的底冊，手指滑到一月八日。日期旁邊畫著一個圈：牌子刻了，人沒有到。渡口那一格是白的，連你也看不見一點筆畫。",
+      "text": "珂拉的船牌上，寫的是十六年前的一月八日。伊妲翻開那一年的底冊，找到那一天。旁邊畫著一個圈，表示人沒有到。可是「從哪個渡口來」那一格是白的，連你也看不見字。",
       "en": "You look for January the eighth. There is a circle. She never came. The place is white.",
       "listen": "white",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
-      "text": "往上翻，隔幾行，又是一格白。再往上，又是一格。別的渡口，字都好好的，一筆也沒有少。白掉的只有這一種。",
+      "text": "你往上翻，隔幾行，又是一格白的。再往上，又是一格。河口、南灣這些渡口，字都還在，一筆也沒有少。不見的，好像都是同一個渡口。",
       "en": "You see more white lines. Only one place is white. The other places are fine.",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "elder",
-      "text": "冬天亂。看秋天。",
+      "text": "冬天的船，不準時，難看懂。看秋天的。",
       "en": "Winter is hard to read. Look at autumn.",
       "next": "p01"
     },
@@ -511,7 +511,7 @@
     },
     "c04": {
       "type": "choice",
-      "prompt": "九十天，來了三十艘。差不多幾天來一艘？",
+      "prompt": "秋天一共九十天，那個沒有名字的渡口，來了三十艘船。差不多幾天來一艘？",
       "options": [
         {
           "text": "每三天一艘",
@@ -530,14 +530,14 @@
     "c05b": {
       "type": "line",
       "speaker": "dragon",
-      "text": "十天一艘，九十天才九艘。那是遠燈島。這一格有三十艘呢！",
+      "text": "十天一艘的話，九十天只有九艘，那是遠燈島的船。這個渡口有三十艘，要再多一點！",
       "en": "That is only nine boats. But there are thirty!",
       "next": "c05a"
     },
     "c05c": {
       "type": "line",
       "speaker": "dragon",
-      "text": "三十天一艘，九十天才三艘。把九十分成三十份，再算一次。",
+      "text": "三十天一艘的話，九十天只有三艘，太少了。把九十天分成三十份，再算一次看看。",
       "en": "That is only three boats. But there are thirty!",
       "next": "c05a"
     },
@@ -545,21 +545,21 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "九十分成三十份，一份三天。每三天一艘！",
+      "text": "把九十天分成三十份，一份是三天。所以每三天就有一艘船來！",
       "en": "One boat every three days!",
       "listen": "three",
       "next": "c06"
     },
     "c06": {
       "type": "narration",
-      "text": "希爾薇拿起炭筆，在木屑堆旁邊的廢木板上寫：河口，每五天。南灣，每六天。遠燈島，每十天。最上面她寫了「三天」，前面空著，不知道該寫誰。",
+      "text": "希爾薇拿起炭筆，在一塊廢木板上寫：河口，每五天一艘。南灣，每六天一艘。遠燈島，每十天一艘。最上面她寫了「每三天一艘」，前面空著，因為不知道那個渡口叫什麼。",
       "en": "Sylvie writes on some old wood. Three days, five days, six days, ten days.",
       "next": "c07"
     },
     "c07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "來得最勤的，是說不出名字的那一個。",
+      "text": "真奇怪。來得最多的船，偏偏是大家說不出名字的那一個渡口。",
       "en": "This boat comes most often. But it has no name.",
       "listen": "most",
       "next": "c08"
@@ -567,35 +567,35 @@
     "c08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "三天就來一次。那是鄰居。",
+      "text": "三天就來一次，那就像隔壁鄰居一樣嘛！怎麼會有人忘記自己的鄰居？",
       "en": "Every three days! That is a neighbor.",
       "listen": "neighbor",
       "next": "c09"
     },
     "c09": {
       "type": "narration",
-      "text": "歐文放下鉋子走過來，兩手撐在膝蓋上，把那一欄從頭看到尾。「每三天一艘？」他說，「我在這裡住了一輩子，我怎麼會不知道？」",
+      "text": "歐文放下鉋子走過來，把那一欄從頭看到尾。「每三天就有一艘？」他說，「我在這裡住了一輩子，天天看船進港，我怎麼一點也不記得？」",
       "en": "Owen looks at the book. I live here, he says. Why do I not know this?",
       "next": "c10"
     },
     "c10": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "會不會是學徒抄漏了？伊妲，你收過幾個學徒的。",
+      "text": "會不會是學徒抄漏了？伊妲，妳收過好幾個學徒，說不定是他們偷懶。",
       "en": "Maybe a student forgot to write it.",
       "next": "c11"
     },
     "c11": {
       "type": "line",
       "speaker": "elder",
-      "text": "我自己抄的。……看牆。",
+      "text": "不是。底冊是我自己抄的。……看牆上。",
       "en": "No. I wrote it. Look at the wall.",
       "listen": "wall",
       "next": "c12"
     },
     "c12": {
       "type": "narration",
-      "text": "牆上有七根釘子。學徒刻壞的牌子，她一塊也沒有丟，全掛著給下一個學徒看。每一塊旁邊，都刻著她的批註。刻壞牌子的這位，名叫安諾。",
+      "text": "牆上有七根釘子，掛著學徒刻壞的牌子。伊妲一塊也沒有丟，留著給下一個學徒看，旁邊還刻著她寫的評語。這些牌子的主人，就是瑪莎的大兒子安諾。",
       "en": "There are old tags on the wall. Arno made them. They are all wrong!",
       "next": "p02"
     },
@@ -675,14 +675,14 @@
     },
     "c13": {
       "type": "narration",
-      "text": "你把瑪莎的船牌放回伊妲面前，指給她看。往，到，坐船的，接船的，底下四行一行也沒有少。再指指牆上第五天的批註。伊妲看看牌子，看看牆。",
+      "text": "你把珂拉的船牌放回伊妲面前。往，到，坐船的，接船的，底下四行一行也沒有少。你再指指牆上第五天的評語。伊妲看看牌子，看看牆，眼睛慢慢睜大了。",
       "en": "You show Ida her tag. Four lines are here. Then you point to the wall.",
       "next": "c14"
     },
     "c14": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "第一行空著，底下不准動刀。所以……您沒有忘記。",
+      "text": "您的規矩是，第一行沒有刻好，就不准刻下面。這塊牌子下面四行都有，表示第一行您早就刻好了。您沒有忘記！",
       "en": "You always cut the top line first. So you did not forget.",
       "next": "c15"
     },
@@ -690,59 +690,59 @@
       "type": "line",
       "speaker": "elder",
       "expr": "surprised",
-      "text": "……刻過。我刻過。",
+      "text": "我刻過……我真的刻過！",
       "en": "I cut it. I did cut it!",
       "next": "c16"
     },
     "c16": {
       "type": "narration",
-      "text": "她把桌子底下那隻手拿出來，攤開，翻過來，又翻過去，跟看一件剛還回來的東西一樣。然後她用那隻手，把桌上的木屑撥得乾乾淨淨。",
+      "text": "她把桌子底下那隻手拿出來，翻過來看看，又翻過去看看。手已經不抖了。她坐得直直的，用那隻手把桌上的木屑撥得乾乾淨淨。",
       "en": "Ida looks at her hands. They are good hands. She smiles a little.",
       "next": "t04"
     },
     "t04": {
       "type": "tale",
       "title": "一天一片",
-      "text": "「你們看這個。」歐文從自己的工作檯底下，拖出一只大木桶。\n\n桶子裡全是薄薄的小木片。他抓起一把，攤在手上。每一片都刻著同樣的兩個字：啟航。\n\n這是船牌第一行最前面的兩個字。後面都空著，什麼也沒有刻。\n\n「她每天收工，就刻一片，刻完丟進我的桶子。」歐文說，「刻了十六年。我還以為她跟我客氣，特地送我生火的。我天天帶回家烤魚！」\n\n伊妲把臉轉過去。\n\n「練習。」她說。\n\n「你刻了四十五年，還練習？」\n\n「怕忘。」\n\n歐文手裡的木片，嘩啦啦掉回桶子裡。他張了張嘴，第一次說不出話。\n\n那兩個字，每一片都刻得又直又深，一筆也沒有少。一個怕自己會忘記的人，每天晚上坐在這裡，把同一行字的開頭，再刻一遍。\n\n幼龍走過去，把鼻子靠在伊妲的手背上。\n\n「你的手記得很清楚。」牠說，「我聞得出來。」\n\n伊妲沒有把手抽回去。\n\n「歐文。」她說。\n\n歐文趕快站直，等著挨罵。\n\n「魚。下次分我。」",
+      "text": "「原來是這樣！你們看這個。」歐文從自己的工作檯底下，拖出一個大木桶。\n\n桶子裡全是薄薄的小木片。他抓起一把，攤在手上。每一片都刻著同樣的兩個字：啟航。\n\n這是船牌第一行最前面的兩個字。後面本來要接渡口的名字，可是都空著。\n\n「她每天收工，就刻一片，刻完丟進我的桶子。」歐文說，「刻了十六年。我還以為她特地送我生火用的，天天帶回家烤魚！」\n\n伊妲把臉轉過去。\n\n「我在練習。」她說。\n\n「妳刻了四十五年，還要練習？」\n\n「我怕忘了怎麼刻。」\n\n歐文聽了，手裡的木片嘩啦啦掉回桶子裡。他一直跟伊妲開玩笑，從來不知道她心裡這麼害怕。\n\n這十六年來，她看見一塊一塊牌子少了第一行，以為都是自己的錯。所以她每天晚上坐在這裡，把那一行的開頭再刻一遍。\n\n幼龍走過去，把鼻子靠在伊妲的手背上。\n\n「妳沒有忘記。」牠說，「每一片都刻得又直又深，好漂亮。」\n\n伊妲沒有把手抽回去。\n\n「歐文。」她說。\n\n歐文趕快站直，等著挨罵。\n\n「你烤的魚。下次分我。」",
       "next": "c17"
     },
     "c17": {
       "type": "line",
       "speaker": "dragon",
-      "text": "十六年，你都以為是自己忘了？",
+      "text": "原來不是妳忘記，是字自己不見的，跟書上的字一樣！妳這十六年，都白難過了。",
       "en": "You did not forget. Something took the words.",
       "next": "c18"
     },
     "c18": {
       "type": "line",
       "speaker": "elder",
-      "text": "十六年。……架子底下，還有一箱。",
+      "text": "十六年。……架子底下，還有一箱這樣的牌子。",
       "en": "Sixteen years. Look under the shelf. There is a box.",
       "next": "t01"
     },
     "t01": {
       "type": "tale",
       "title": "沒有人領的船牌",
-      "text": "那一箱的事，伊妲不肯多說。剩下的，是歐文替她說的。\n\n「客人到了，兩塊牌子合成一副，掛在伊妲這裡。」歐文說，「每年春天，她把去年的全部拿出來，各家來領各家的，拿回去掛在門口。風一吹，誰家門口響得最熱鬧，誰家的客人就最多。\n\n有一年春天，好多人圍著看，就是不動手。\n\n妲雅拿起一塊，翻過來，翻過去，又掛回去。\n\n『上面有我的名字。』她說，『可是，我接過誰呀？』\n\n伊妲的規矩只有一條：說得出客人從哪裡來，才能領走。\n\n那一天，那些牌子前面，一個人也說不出來。\n\n我也去了。我看見自己的名字，就笑伊妲，說你也有刻錯的一天。」\n\n歐文說到這裡，摸摸鼻子，往旁邊看。\n\n「她沒有回嘴。她從來不會不回嘴的。\n\n天黑了，她把那些牌子收進一只箱子，推到架子底下。我聽見她拍拍箱蓋，說了那年春天最長的一句話。」\n\n「她說什麼？」幼龍問。\n\n歐文看看伊妲。伊妲正在磨刀，頭也沒有抬。\n\n「她說：『看好它們。等主人來領，才准開。』」歐文說，「那只箱子就把蓋子闔上了。喀，好大一聲。」",
+      "text": "那一箱牌子的事，伊妲不肯多說，歐文就替她說。\n\n「客人坐船來，牌子有兩塊，坐船的一塊，接船的一塊。人到了，兩塊就合成一副，先掛在伊妲這裡。」歐文說，「每年春天，她把去年的全部拿出來，各家來領各家的，拿回去掛在門口。誰家門口的牌子最多，就表示誰家的客人最多。\n\n十六年前的春天，好多人圍著看，卻沒有人動手拿。\n\n妲雅拿起一塊，翻過來，翻過去，又掛回去。\n\n『上面有我的名字。』她說，『可是，我接過誰啊？』\n\n伊妲有一條規矩：要說得出客人從哪裡來，才能把牌子領走。\n\n那一天，有一大批牌子，誰也說不出客人是從哪裡來的。\n\n我也去了。我看見自己的名字，就笑伊妲，說妳也有刻錯的一天。」\n\n歐文說到這裡，不好意思地摸摸鼻子。\n\n「她沒有回嘴。平常我說她一句，她一定罵我三句的。\n\n天黑了，她把那些牌子收進一個箱子，推到架子底下。我聽見她拍拍箱蓋，跟箱子說話。」\n\n「她說什麼？」幼龍問。\n\n歐文看看伊妲。伊妲正在磨刀，頭也沒有抬。\n\n「她說：『看好它們。等主人來領，才准開。』」歐文說，「那個箱子就把蓋子闔上了。喀，好大一聲。」",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "text": "箱子塞在架子最底下，灰積得厚厚的。伊妲蹲下去，手才伸到一半，箱蓋喀地咬過來，咬走她袖口一顆釦子。那只箱子半邊是木頭，半邊白得沒有一點木紋。",
+      "text": "箱子塞在架子最底下，灰積得厚厚的。伊妲蹲下去，手才伸到一半，箱蓋喀地咬過來，咬走她袖口一顆釦子。這個箱子有半邊已經變白了，名字也只剩一半。",
       "en": "The box is very old. Ida puts out her hand. Snap! It bites!",
       "next": "d02"
     },
     "d02": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "牠咬你？十六年前，是你把牠放在那裡的！",
+      "text": "牠怎麼連妳也咬？十六年前，是妳把牠放在那裡的啊！",
       "en": "It bites you? You put it there!",
       "next": "d03"
     },
     "d03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "牠答應過要等主人。可是牠忘了主人是誰，只好誰來都咬。",
+      "text": "牠答應過要等主人來領。可是牠忘了自己是誰，也忘了主人是誰，只好誰來都咬。",
       "en": "It waits for someone. But it forgot who.",
       "next": "d04"
     },
@@ -750,7 +750,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "退後一步。牙齒交給我，名字交給你。",
+      "text": "大家退後一步。補頁人，請你把牠的名字念出來。我用盾牌擋住牠的牙齒。",
       "en": "Step back. I will stop its teeth. You read its name.",
       "next": "d05"
     },
@@ -761,35 +761,35 @@
     },
     "d06": {
       "type": "narration",
-      "text": "喀。箱子闔上蓋子，自己把自己鎖好，很有禮貌地轉了半圈，把鎖頭朝向伊妲。鑰匙就掛在鎖頭旁邊，叮叮噹噹。伊妲瞪著那把鑰匙，鑰匙晃得更開心了。",
+      "text": "箱子想起自己的名字了。牠把蓋子闔好，很有禮貌地轉了半圈，把鎖頭朝向伊妲。鑰匙就掛在鎖頭旁邊，叮叮噹噹地響。伊妲瞪著那把鑰匙。",
       "en": "The box is quiet now. The key is on the box!",
       "next": "d07"
     },
     "d07": {
       "type": "line",
       "speaker": "elder",
-      "text": "我找了十六年。",
+      "text": "這把鑰匙，我找了十六年！",
       "en": "I looked for that key for sixteen years.",
       "listen": "key",
       "next": "d08"
     },
     "d08": {
       "type": "narration",
-      "text": "箱蓋開了。寶箱怪先把釦子還給伊妲，再把船牌一捆一捆推出來。綁著乾楓葉的，是秋天那一捆。牠把那一捆排在地上，一行十副，排滿了，換一行，一共三行。",
+      "text": "箱蓋開了。寶箱怪先把釦子還給伊妲，再把船牌一捆一捆推出來，每一捆是一個季節。綁著乾楓葉的，是秋天那一捆。牠把那一捆排在地上，一行十副，一共排了三行。",
       "en": "The box opens. It puts the tags on the floor. Ten tags, ten tags, ten tags.",
       "next": "d08b"
     },
     "d08b": {
       "type": "line",
       "speaker": "elder",
-      "text": "今天，先解秋天這一捆。",
+      "text": "太多了。今天，先看秋天這一捆。",
       "en": "Today, only the autumn tags.",
       "next": "d09"
     },
     "d09": {
       "type": "line",
       "speaker": "dragon",
-      "text": "十，二十，三十。三十副！",
+      "text": "一行十副，三行就是十，二十，三十。一共三十副！",
       "en": "Ten, twenty, thirty!",
       "listen": "thirty",
       "next": "d10"
@@ -797,13 +797,13 @@
     "d10": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "底冊上空著三十格。這裡有三十副沒人領的牌子。",
+      "text": "底冊上，秋天有三十艘船沒寫渡口。這裡剛好有三十副沒人領的牌子。會不會是同一批船？",
       "en": "Thirty white lines. Thirty tags on the floor.",
       "next": "d11"
     },
     "d11": {
       "type": "narration",
-      "text": "你蹲下來看。往，三燈港。到，是哪一天。坐船的是誰，接船的是誰，字都刻得很深。三十副牌子，每一塊的第一行都只剩「啟航」，後面光溜溜的，什麼也沒有。",
+      "text": "你蹲下來看。哪一天到、坐船的是誰、接船的是誰，字都刻得很深。可是三十副牌子的第一行，都只剩下「啟航」兩個字，渡口的名字全不見了。",
       "en": "You read the tags. The day is here. The names are here. But no place is on the top line.",
       "next": "o01"
     },
@@ -824,27 +824,27 @@
     "d12": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "日子對得上。這三十副，就是那三十艘船。",
+      "text": "日子和底冊上的一樣，都是隔三天。沒錯，這三十副牌子，就是從那個渡口坐船來的客人。",
       "en": "The days are the same. These are the thirty boats.",
       "next": "d13"
     },
     "d13": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "我有個姨丈？還扛木頭來送我？他人真好！",
+      "text": "等一下，第一副寫著我的名字！我有個姨丈？他還扛木頭來送我？他人真好！",
       "en": "I have an uncle? He gave me wood? How nice!",
       "next": "d14"
     },
     "d14": {
       "type": "narration",
-      "text": "歐文笑著笑著，不笑了。他把那塊牌子拿起來，在圍裙上擦了擦。旁邊，伊妲正在看第五副。她的拇指停在最後兩個字上，沒有念出來。歐文替她念了：「伊妲。」",
+      "text": "歐文笑著笑著，忽然不笑了。他竟然把姨丈忘了十六年。他把那塊牌子拿起來，在圍裙上擦了擦。旁邊，伊妲盯著第五副，一句話也不說。歐文探頭一看，接船的人，寫著「伊妲」。",
       "en": "Owen stops smiling. Ida looks at tag number five. It has her name.",
       "next": "d15"
     },
     "d15": {
       "type": "line",
       "speaker": "elder",
-      "text": "……我收過一個，從那裡來的。他刻得好不好？",
+      "text": "我收過一個學徒，是從那裡來的。……他刻得好不好？我不記得了。",
       "en": "I had a student from there. Was he good?",
       "listen": "student",
       "next": "d16"
@@ -852,14 +852,14 @@
     "d16": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "我以為那是瑪莎一個人的家鄉。原來大家在那裡都有親人。",
+      "text": "我本來以為，那只是瑪莎一個人的家鄉。原來港口有好多人，在那裡都有親人和朋友。",
       "en": "I thought it was only Martha's town. But you all had family there.",
       "next": "t02"
     },
     "t02": {
       "type": "tale",
       "title": "問遍碼頭",
-      "text": "你們把三十副牌子上的名字抄下來，從碼頭這一頭，問到那一頭。\n\n「每三天一艘的船？知道，知道！」綁纜繩的大叔說，「不就是去……」他的手往海上一指，手指頭從左邊移到右邊，又移回來。\n\n晒魚的老太太說：「那艘船好啊，買東西最方便。」\n\n「您坐過？」希爾薇問。\n\n老太太把手裡的籃子舉起來給你們看。籃子編得又密又好，提把上有一朵小小的蘆花。\n\n「這個我用了好久。」她說，「奇怪，我是在哪裡買的？」\n\n妲雅把那塊牌子讀了三遍。「表姊，一籃蛋。」她說，「難怪我每次買蛋都多買一籃，吃也吃不完。」\n\n漢克看見「岳父」兩個字，坐了下來，把帽子放在膝蓋上。\n\n「他來過。」漢克說，「他睡我的床，嫌我打呼。我怎麼連這個都忘了？」\n\n你們一直問到下午。每個人都說：「熟得很！」再問一句，就換成搔頭。只有老漁夫沒找著，不知道躲到哪裡去了。\n\n幼龍坐在第三根燈柱底下，把大家的話排來排去，排成短短一句。\n\n「他們都說很熟，」牠說，「沒有一個人記得去過。」",
+      "text": "你們把三十副牌子上的名字抄下來，從碼頭這一頭，問到那一頭：有一艘每三天來一次的船，是從哪裡來的？\n\n「每三天一艘的船？知道，知道！」綁纜繩的大叔說，「不就是去……」他的手往海上一指，手指頭從左邊移到右邊，又移回來。他說不出來。\n\n晒魚的老奶奶說：「那艘船好啊，坐船去買東西最方便。」\n\n「您坐過？」希爾薇問。\n\n老奶奶把手裡的籃子舉起來給你們看。籃子編得又密又好，提把上有一朵小小的蘆花。\n\n「這個籃子就是在那裡買的，我用了好久。」她說，「奇怪，那裡是哪裡？」\n\n妲雅把那塊牌子讀了三遍。「表姊，一籃蛋。」她說，「難怪我每次買蛋都多買一籃，總覺得要替誰留著，結果吃也吃不完。」\n\n漢克看見「岳父」兩個字，坐了下來。岳父，就是瑪莎的爸爸。\n\n「他來過。」漢克說，「他睡我的床，嫌我打呼。我怎麼連這個都忘了？」\n\n你們一直問到下午。每個人都說：「那裡我很熟！」再問一句，就開始抓頭。只有老漁夫沒有找到，不知道躲到哪裡去了。\n\n幼龍坐在第三根燈柱底下，搖搖頭。\n\n「好奇怪喔。」牠說，「大家都說很熟，可是沒有一個人說得出那是哪裡。」",
       "glossary": [
         {
           "word": "纜繩",
@@ -870,55 +870,55 @@
     },
     "d17": {
       "type": "narration",
-      "text": "你們走回船匠棚。門口多了一串新的靴印，沾著溼木屑，走到門檻前面，轉了一圈，又走了。幼龍低頭去看。每一個後跟中間，都有三道小小的水波。",
+      "text": "你們走回船匠棚。門口多了一串新的靴印，沾著溼木屑。那個人走到門檻前面，轉了一圈，又走掉了。幼龍低頭去看，每一個後跟中間，都有三道小小的水波。",
       "en": "You come back to the shed. There are new marks at the door. Look! Three little waves!",
       "next": "d18"
     },
     "d18": {
       "type": "line",
       "speaker": "dragon",
-      "text": "漢克的靴子！",
+      "text": "三道水波！這是漢克的靴子！",
       "en": "Hank's boots!",
       "next": "d19"
     },
     "d19": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "漢克的靴子在旅店，剛上過油，沒有沾木屑。這是另外一雙。",
+      "text": "不對，漢克的靴子還放在旅店裡，剛上過油，不會沾到木屑。另外有一個人，也有一雙那個家鄉做的靴子。我們跟著腳印去找他！",
       "en": "No. Hank's boots are at the inn. Whose boots are these?",
       "listen": "whose",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
-      "text": "靴印走過棧橋的岔路，停在漂流木旁邊。老漁夫坐在那裡補魚簍，帽子壓得低低的。他看見你們，先把兩隻腳縮到木頭後面，再抬起頭來笑。",
+      "text": "靴印走過棧橋的岔路，停在一根漂流木旁邊。老漁夫坐在那裡補魚簍，帽子壓得低低的。他看見你們，趕快把兩隻腳縮到木頭後面，才抬起頭來笑。",
       "en": "An old fisherman sits here. He sees you. He hides his feet.",
       "next": "e02"
     },
     "e02": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "我只是路過船匠棚。今天的木屑……味道不錯。",
+      "text": "我……我只是剛好路過船匠棚。今天的木屑，味道不錯。",
       "en": "I only walked by. It smells good there.",
       "next": "e03"
     },
     "e03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你走到門口，轉了一圈，又走了。靴子說的。",
+      "text": "你才不是路過。你的腳印走到門口，轉了一圈，又走掉了，我們都看見了。",
       "en": "You came to the door. Then you went away. Your boots say so.",
       "next": "e04"
     },
     "e04": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "聽說你們在念牌子上的名字。我怕念到我，又怕沒有念到我。",
+      "text": "唉，被你們發現了。聽說你們在念牌子上的名字。我怕上面有我，我卻想不起來是誰來看過我。我又怕上面沒有我。",
       "en": "You read the names. Is my name there? I am afraid to ask.",
       "next": "e05"
     },
     "e05": {
       "type": "narration",
-      "text": "你把九月七日那一塊遞過去：坐船的，岳母，一隻鴨。接船的，老漁夫。他把牌子拿得遠遠的，瞇著眼睛讀。讀到鴨子，他的眉毛動了一下。",
+      "text": "你把九月七日那一塊遞過去：坐船的，岳母，一隻鴨。接船的，老漁夫。岳母，就是他太太的媽媽。他把牌子拿得遠遠的，瞇著眼睛讀。讀到鴨子，他的眉毛動了一下。",
       "en": "You give him a tag. One woman and one duck. The old fisherman will meet them.",
       "listen": "duck",
       "next": "e06"
@@ -926,34 +926,34 @@
     "e06": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "我三十歲，大家就叫我老漁夫了。是我沒錯。可是我不認得這隻鴨。",
+      "text": "我三十歲的時候，大家就叫我老漁夫了，所以這一定是我。可是，我不記得有這隻鴨啊。",
       "en": "Old Fisherman. That is me. But I do not know this duck.",
       "next": "e07"
     },
     "e07": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "河口、南灣、遠燈島，我都去過。別的渡口，我一次也沒去過。",
+      "text": "河口、南灣、遠燈島，這三個渡口我都去過。別的渡口，我一次也沒去過。",
       "en": "I know three places. I never went to any other place.",
       "next": "e08"
     },
     "e08": {
       "type": "narration",
-      "text": "靴印從你的腳邊，一路排到漂流木後面。希爾薇蹲下去，看著那雙縮起來的舊靴子，問得很客氣：「這雙靴子，您是在哪裡買的？」",
+      "text": "希爾薇蹲下去，看著他縮起來的那雙舊靴子。靴子的後跟上，有三道水波。她很客氣地問：「老師傅，這雙靴子，您是在哪裡買的？」",
       "en": "Sylvie looks at his old boots. Where did you buy these?",
       "next": "e09"
     },
     "e09": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "買？這是人家送的，娶親那年就有了。港口有句老話——",
+      "text": "買？這不是買的，是我結婚那年人家送的。送靴子有它的意思，我們港口有四行老話，我念給你們聽。",
       "en": "I did not buy them. They were a gift. We have an old song.",
       "listen": "gift",
       "next": "e10"
     },
     "e10": {
       "type": "narration",
-      "text": "他用補魚簍的木針敲著簍子，一下一下打拍子，念出四行老話：\n「遠客來，送頂帽；\n鄰居來，送包鹽；\n女婿來，送雙靴——\n叫他常常走幾遍。」",
+      "text": "他用補魚簍的木針敲著簍子，一下一下打拍子：\n「遠客來，送頂帽；\n鄰居來，送包鹽；\n女婿來，送雙靴——\n叫他常常走幾遍。」",
       "en": "A hat for a guest. Salt for a friend. Boots for my daughter's husband. Please come again!",
       "next": "e11"
     },
@@ -970,7 +970,7 @@
           "next": "e12b"
         },
         {
-          "text": "他太太的爹娘",
+          "text": "他太太的父母",
           "next": "e12a"
         }
       ]
@@ -978,7 +978,7 @@
     "e12b": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那是帽子，還有鹽。靴子在第三行：送給女婿。女婿，就是女兒的丈夫。",
+      "text": "那些人送的是帽子和鹽。靴子在第三行，是送給女婿的。女婿就是女兒的丈夫，所以……是他太太的父母送的！",
       "en": "That is a hat, or salt. Boots are for a daughter's husband.",
       "next": "e12a"
     },
@@ -986,27 +986,27 @@
       "type": "line",
       "speaker": "old-courier",
       "expr": "surprised",
-      "text": "我老伴的爹娘？……對，坐船來的，也是岳母。",
+      "text": "是我太太的父母送的？……對喔！那個坐船來的岳母，就是我太太的媽媽！",
       "en": "My wife's mother and father? She came on that boat, too.",
       "next": "e13"
     },
     "e13": {
       "type": "narration",
-      "text": "他把腳從木頭後面伸出來，脫下一隻靴子，翻過來看。鞋底補過四次，後跟那塊鐵片磨得薄薄的，三道水波淺得快要摸不到了。他用拇指慢慢地擦。",
+      "text": "他把腳從木頭後面伸出來，脫下一隻靴子，翻過來看。鞋底補過四次，後跟那塊鐵片磨得薄薄的，三道水波快要看不見了。他用拇指慢慢地擦。",
       "en": "He takes off one boot. He looks at the mark. Three little waves.",
       "next": "e14"
     },
     "e14": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "我一定去過。這雙靴子上的鞋匠記號，港口沒有人用。",
+      "text": "港口沒有鞋匠用這種記號。這雙靴子一定是從外地來的，那我一定也去過那裡，不然人家怎麼送我靴子？",
       "en": "I went there. I know it now. Nobody here makes this mark.",
       "next": "e15"
     },
     "e15": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "漢克也有一雙，是瑪莎的爹送的。一樣的三道水波。",
+      "text": "漢克也有一雙，是瑪莎的爸爸送的，後跟也有三道水波，跟您的一樣。",
       "en": "Hank has the same mark. His boots are from Martha's father.",
       "listen": "same",
       "next": "e16"
@@ -1014,21 +1014,21 @@
     "e16": {
       "type": "line",
       "speaker": "dragon",
-      "text": "同一個鞋匠。同一個地方。",
+      "text": "那就是同一個鞋匠做的，也是從同一個地方來的！",
       "en": "One shoemaker. One town.",
       "next": "e17"
     },
     "e17": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "那我老伴……是從哪裡嫁過來的？",
+      "text": "瑪莎的家鄉……這麼說，我太太也是從那裡嫁過來的？我怎麼從來沒有問過她！",
       "en": "Then where is my wife from?",
       "next": "t03"
     },
     "t03": {
       "type": "tale",
       "title": "你現在才問",
-      "text": "老漁夫套上靴子就往家裡跑，一路喀喀喀地響。你們跟在後面，幼龍差點追不上。\n\n他的太太坐在門口，正用一片大貝殼刮魚鱗。\n\n「你從哪裡來的？」老漁夫一開口就問。\n\n老太太看了他一眼。「廚房。」\n\n「我是說，嫁給我以前！」\n\n「嫁給你四十年，你現在才問？」她把魚翻了個面，「我從……」\n\n貝殼停住了。\n\n她看看魚，看看丈夫，又看看門外的海，眉頭越皺越緊。\n\n「有一條河。」她說得很小聲，「很寬。我娘在河邊晒衣服，風大的時候，要用石頭壓。」\n\n「河叫什麼？」\n\n「河就叫河呀。」\n\n老漁夫在她旁邊坐下，把靴子脫下來，一隻放在她腳邊，一隻抱在懷裡。\n\n「你娘，」他把船牌放在她膝蓋上，「是不是養鴨？」\n\n老太太愣了一下，忽然笑出來，笑得圍裙都在抖。\n\n「有一隻很兇的！」她說，「你第一次上門，牠追著你跑了半條街。這一隻，一定是牠的孫子。那天你跑得連靴子都……」\n\n她又停住了。這一次，兩個人一起停住。\n\n過了好久，老漁夫才開口。他把靴子舉起來，給老太太看那三道水波。\n\n「你看，」他說，「我就說我一定去過。」",
+      "text": "老漁夫套上靴子就往家裡跑，一路喀喀喀地響。你們跟在後面，幼龍差點追不上。\n\n他的太太坐在門口，正用一片大貝殼刮魚鱗。\n\n「妳從哪裡來的？」老漁夫一開口就問。\n\n老奶奶看了他一眼。「廚房。」\n\n「我是說，嫁給我以前！」\n\n「嫁給你四十年，你現在才問？」她把魚翻了個面，「我從……」\n\n貝殼停住了。\n\n她看看魚，看看丈夫，又看看門外的海，眉頭越皺越緊。她也想不起來。\n\n「有一條河。」她說得很小聲，「很寬很寬。我媽媽在河邊晒衣服，風大的時候，要用石頭壓住。」\n\n「河叫什麼名字？」\n\n「河就叫河啊。」\n\n老漁夫在她旁邊坐下，把船牌放在她膝蓋上。\n\n「妳媽媽，」他說，「是不是養鴨？」\n\n老奶奶愣了一下，忽然笑出來，笑得圍裙都在抖。\n\n「養過一隻很兇的！」她說，「你第一次上門，牠追著你跑了半條街。你怕得連靴子都跑掉了一隻，還是我爸爸撿回來給你的！」\n\n老漁夫也想起來了，兩個人笑成一團。笑完了，他們又一起安靜下來。他們想起了鴨子，也想起了河，可是那個地方叫什麼名字，還是誰也不知道。\n\n老漁夫把靴子舉起來，給老奶奶看那三道水波。\n\n「你看，」他說，「我就說我一定去過。」",
       "glossary": [
         {
           "word": "刮",
@@ -1039,20 +1039,20 @@
     },
     "f01": {
       "type": "narration",
-      "text": "傍晚，伊妲點起一盞燈。船牌還排在船匠棚的地上，寶箱怪守在旁邊，誰的腳靠得太近，牠就咳一聲。老漁夫牽著太太走進來，把九月七日那一塊放回伊妲面前。",
+      "text": "傍晚，伊妲在船匠棚點起一盞燈。船牌還排在地上，寶箱怪守在旁邊，誰的腳靠得太近，牠就咳一聲。老漁夫牽著太太走進來，把九月七日那一塊放回伊妲面前。",
       "en": "It is evening. The old fisherman comes back. His wife is here, too.",
       "next": "f02"
     },
     "f02": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "她娘養鴨，很兇。河很寬。地方叫什麼，說不出來。照規矩，牌子還你。",
+      "text": "我想起來了，是我岳母。她養了一隻很兇的鴨，她家旁邊有一條很寬的河。可是地方叫什麼，我們說不出來。照妳的規矩，這塊牌子我不能領，還妳。",
       "en": "Her mother had a duck. The river was wide. But we do not know the name.",
       "next": "f03"
     },
     "f03": {
       "type": "narration",
-      "text": "伊妲看看牌子，又看看那雙靴子。她把另外半塊也拿起來，兩塊合成一副，用新繩子綁好，推到老太太手裡，拉著她的手指，讓她握緊。",
+      "text": "伊妲看看牌子，又看看那雙靴子。她把另外半塊也拿起來，兩塊合成一副，用新繩子綁好，放進老奶奶手裡，拉著她的手指，讓她握緊。",
       "en": "Ida looks at the tag. She puts it in the old woman's hand.",
       "next": "f04"
     },
@@ -1067,14 +1067,14 @@
     "f06": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "她四十五年沒改過規矩！",
+      "text": "我有沒有聽錯？她四十五年沒改過規矩耶！",
       "en": "Forty-five years! She never changed a rule!",
       "next": "f07"
     },
     "f07": {
       "type": "line",
       "speaker": "elder",
-      "text": "今天改。……秋天的，還有二十九副。孩子，放哪裡等？",
+      "text": "今天改。秋天的牌子，還有二十九副。孩子，你說，放哪裡等主人？",
       "en": "I do it today. We have twenty-nine more. Where can they wait?",
       "next": "f05"
     },
@@ -1106,45 +1106,45 @@
     },
     "g01": {
       "type": "narration",
-      "text": "安諾拉起一條長繩，從第一根燈柱牽到第二根，二十九副船牌全掛了上去。天一黑就起風，叩，叩，叩，叩。全港的人都放下湯匙跑去開門，以為有客人來了。",
+      "text": "安諾拉起一條長繩，從第一根燈柱牽到第二根，把二十九副船牌全掛了上去。天一黑就起風，牌子叩，叩，叩地響。全港的人都放下湯匙跑去開門，以為有客人來了。",
       "en": "They put the tags on the quay. The wind blows. Knock, knock, knock!",
       "next": "g02"
     },
     "g02": {
       "type": "narration",
-      "text": "湯還沒有涼，妲雅第一個跑來找伊妲。「我表姊走路很快，籃子裡的蛋從來不破。」她把牌子領回去，掛在招領處門口，底下放了一籃蛋。",
+      "text": "湯還沒有涼，妲雅第一個跑來找伊妲。「我想起來了！我表姊走路很快，籃子裡的蛋卻從來不破。」她把牌子領回去掛在門口，底下放了一籃蛋，要留給表姊。",
       "en": "Daya comes first. She knows her cousin now. She takes one tag home.",
       "next": "g03"
     },
     "g03": {
       "type": "line",
       "speaker": "elder",
-      "text": "二十八。",
+      "text": "剩二十八副。",
       "en": "Twenty-eight.",
       "next": "i01"
     },
     "h01": {
       "type": "narration",
-      "text": "寶箱怪把二十九副船牌一副一副收好，這一次，蓋子沒有上鎖，留著一條縫。伊妲搬來一張凳子，放在箱子旁邊，又拿布把凳子擦了一遍。",
+      "text": "寶箱怪把二十九副船牌一副一副收好。這一次，牠沒有鎖上蓋子，留著一條縫。伊妲搬來一張凳子放在旁邊，誰想起來了，都可以坐下來慢慢說。",
       "en": "The box keeps the tags. It does not lock the lid. Ida puts a chair by the box.",
       "next": "h02"
     },
     "h02": {
       "type": "narration",
-      "text": "第一個來坐的是妲雅。她坐到燈油加了兩次，才開口說：「我表姊走路很快，籃子裡的蛋從來不破。」寶箱怪掀開蓋子，把九月四日那一副推到她的膝蓋上。",
+      "text": "第一個來坐的是妲雅。她坐了好久，燈油都加了兩次，才開口說：「我想起來了！我表姊走路很快，籃子裡的蛋卻從來不破。」寶箱怪馬上把那一副牌子推到她的膝蓋上。",
       "en": "Daya sits there for a long time. The box gives her a tag. She takes it home.",
       "next": "h03"
     },
     "h03": {
       "type": "line",
       "speaker": "elder",
-      "text": "二十八。",
+      "text": "剩二十八副。",
       "en": "Twenty-eight.",
       "next": "i01"
     },
     "i01": {
       "type": "narration",
-      "text": "晚上，你把瑪莎的船牌帶回旅店。她聽完底冊、靴子和那隻很兇的鴨，笑了，又用圍裙角擦了擦眼睛。她把牌子掛回門邊，這一次，空著的那一行朝外面。",
+      "text": "晚上，你把珂拉的船牌帶回旅店。瑪莎聽完底冊、靴子和那隻很兇的鴨，笑了，又用圍裙角擦了擦眼睛。她把牌子掛回門邊，這一次，她讓空著的那一行朝外面。",
       "en": "It is night. You give Martha her tag. She hears the story. She laughs and cries.",
       "next": "i02"
     },
@@ -1152,14 +1152,14 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "gentle",
-      "text": "我還以為，只有我一個人想不起來。",
+      "text": "我還以為，只有我一個人想不起來，一直覺得是自己不好。原來有這麼多人跟我一樣。",
       "en": "So it is not only me.",
       "next": "i02b"
     },
     "i02b": {
       "type": "line",
       "speaker": "sailor",
-      "text": "九月十日那一副，坐船的是你爹。他睡我們的床，還嫌我打呼。",
+      "text": "對了，九月十日那一副牌子，坐船的是妳爸爸。我想起來了，他睡我們的床，還嫌我打呼。",
       "en": "One tag has your father. He slept in our bed. He said I was too loud!",
       "next": "i02c"
     },
@@ -1167,34 +1167,34 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "gentle",
-      "text": "他自己打得更大聲！……明天，我們一起去領他回來。",
+      "text": "他自己打得更大聲！……明天，我們一起去把他的牌子領回來。",
       "en": "He was louder! Tomorrow, we will go and take his tag.",
       "next": "i03"
     },
     "i03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "每三天一艘。那些船，停在哪裡？",
+      "text": "那個渡口每三天就來一艘船，算起來是最多的。那些船來了，都停在哪裡啊？",
       "en": "One boat every three days. Where did it stop?",
       "next": "i04"
     },
     "i04": {
       "type": "line",
       "speaker": "sailor",
-      "text": "載客的泊位有三個。一個給河口，一個給南灣，一個給遠燈島。",
+      "text": "載客的船，港口有三個地方可以停。一個給河口的船，一個給南灣，一個給遠燈島。",
       "en": "We have three places for boats. One, two, three.",
       "next": "i05"
     },
     "i05": {
       "type": "narration",
-      "text": "漢克扳著手指頭，扳到第三根，後面沒有了。他提起燈走出門去。燈光照到碼頭那塊繫船石，石頭上一圈一圈都是繩痕，他從來沒有數過。",
+      "text": "漢克扳著手指頭，扳到第三根，忽然愣住了。他提起燈走出門去，照著碼頭那塊綁船的石頭。石頭上一圈一圈都是繩子磨出來的痕跡，他從來沒有仔細數過。",
       "en": "Hank looks at his three fingers. He takes his lamp. He goes out to the quay.",
       "next": "i06"
     },
     "i06": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "四個渡口，三個泊位。來得最勤的那一艘，停在哪裡？",
+      "text": "四個渡口的船，卻只有三個地方可以停。來得最多的那一艘，到底停在哪裡呢？",
       "en": "Four towns, but three places. Where did boat number four stop?",
       "listen": "four",
       "next": "i07"
@@ -1211,6 +1211,12 @@
       "type": "ending",
       "endingId": "tags-on-quay",
       "title": "繩子上的敲門聲",
+      "thought": {
+        "saw": "瑪莎的船牌，偏偏少了「從哪裡來」那一行。",
+        "guessed": "一定是刻牌子的伊妲老了，忘了刻。",
+        "but": "可是她一定先刻第一行才刻別行，底下四行都刻好了。",
+        "so": "原來她沒有忘記，是字自己不見的。不見的都是同一個渡口。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -1226,6 +1232,12 @@
       "type": "ending",
       "endingId": "tags-in-box",
       "title": "箱子旁邊的凳子",
+      "thought": {
+        "saw": "三十副船牌沒有人領，誰也說不出客人從哪裡來。",
+        "guessed": "瑪莎以為，想不起家鄉的只有她一個人。",
+        "but": "可是老漁夫的靴子後跟，也有一樣的三道水波。",
+        "so": "原來好多人都有親人從那個渡口來，只是大家一起忘了。"
+      },
       "rewards": [
         {
           "kind": "coins",

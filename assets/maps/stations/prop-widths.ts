@@ -31,7 +31,7 @@ export default {
   'oldest-tree-a': 3.30, 'oldest-tree-b': 1.10, // 杉王驛
   'covered-walk-a': 1.80, 'covered-walk-b': 1.65, // 雨廊街
   // 風切高原
-  'persimmon-racks-a': 0.82, 'persimmon-racks-b': 0.68, // 曬柿場
+  'persimmon-racks-a': 0.82, 'persimmon-racks-b': 0.68, // 晒柿場
   'walled-garden-a': 1.35, 'walled-garden-b': 0.74, // 牆裡的菜園
   'gold-lily-slope-a': 1.45, 'gold-lily-slope-b': 0.55, // 金針坡
   'marble-gorge-a': 0.69, 'marble-gorge-b': 1.55, // 白紋峽

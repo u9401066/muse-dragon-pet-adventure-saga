@@ -38,26 +38,26 @@ function mark(scene: Phaser.Scene, b: Breath): string {
   return key;
 }
 
-export function stream(scene: Phaser.Scene, b: Breath, key: string, m: number, vigor: number, combo: boolean,
+export function stream(scene: Phaser.Scene, particles: readonly { air: Breath; key: string }[], m: number, vigor: number, combo: boolean,
   endX: number, endY: number, mouth: () => Point): void {
+  const first = particles[0];
+  if (!first) return;
   const count = (combo ? 15 : 10) + 2 * vigor, gap = (combo ? 540 : 340) / count;
   const duration = FLIGHT + Math.max(BURST, (count - 1) * gap);
   const scale = m / 320 * (combo ? 1.2 : 1);
-  const ring = scene.add.image(endX, endY, mark(scene, b)).setDepth(6.5).setVisible(false);
+  const ring = scene.add.image(endX, endY, mark(scene, first.air)).setDepth(6.5).setVisible(false);
   const shots: (Point & { angle: number; lane: number })[] = [];
-  const sprites: Phaser.GameObjects.Image[] = [];
-  let used = 0;
-  // 同一招共用圖層，飛完的筆觸可直接拿來畫飛屑。只在圖層變更時重排深度。
-  function take(depth: number) {
-    const p = sprites[used] ??= scene.add.image(0, 0, key);
-    used++;
+  // 合擊的每種本命氣息各自重用飛屑，沿用同一條時間軸和總粒子數。
+  const pools = particles.map(({ air, key }) => ({ air, key, sprites: [] as Phaser.GameObjects.Image[], used: 0 }));
+  function take(pool: typeof pools[number], depth: number) {
+    const p = pool.sprites[pool.used++] ??= scene.add.image(0, 0, pool.key);
     if (p.depth !== depth) p.setDepth(depth);
     return p.setVisible(true);
   }
   // 共用一條時間軸，慢幀直接跳過已消散的粒子，不補發一整排延遲事件。
   const clock = { ms: 0 };
   scene.tweens.add({ targets: clock, ms: duration, duration, onUpdate: () => {
-    used = 0;
+    for (const pool of pools) pool.used = 0;
     for (let i = 0; i < count; i++) {
       const t = (clock.ms - i * gap) / FLIGHT;
       if (t < 0) break;
@@ -69,31 +69,33 @@ export function stream(scene: Phaser.Scene, b: Breath, key: string, m: number, v
       const { x, y, angle, lane } = shots[i]!;
       const arc = Math.sin(t * Math.PI);
       let lift = 0, spin = 0, size = 1;
-      switch (b) {
+      const pool = pools[i % pools.length]!;
+      switch (pool.air) {
         case 'fire': lift = .19 * lane * t - .08 * t * t; size = 1.4; break;
         case 'ice': lift = .25 * lane * t; spin = lane * .18; break;
         case 'wood': lift = .29 * Math.sin(6 * t + i) * arc; spin = lane * 4 * t; size = .76; break;
         case 'wind': lift = .34 * Math.sin(7 * t + i % 2 * Math.PI) * arc; spin = .55 * Math.cos(t * 7 + i % 2 * Math.PI); size = 1.4; break;
         case 'earth': lift = -(.36 + lane * .18) * arc; spin = lane * t * 6; size = .72; break;
       }
-      take(6).setPosition(x + (endX - x) * t, y + (endY - y) * t + lift * m).setRotation(angle + spin)
+      take(pool, 6).setPosition(x + (endX - x) * t, y + (endY - y) * t + lift * m).setRotation(angle + spin)
         .setScale(scale * size * (.22 + .83 * arc)).setAlpha(Math.min(1, (1 - t) * 5));
     }
     const t = (clock.ms - FLIGHT) / BURST;
     ring.setVisible(t >= 0 && t < 1);
     if (ring.visible) {
       ring.setScale(scale * (2.5 - 1.3 * (1 - t) ** 3)).setAlpha(1 - t * t);
-      const dy = b === 'earth' ? t * t : b === 'fire' ? -t : b === 'wood' ? .45 * t * t : 0;
       for (let i = 0; i < 10; i++) {
+        const pool = pools[i % pools.length]!, b = pool.air;
+        const dy = b === 'earth' ? t * t : b === 'fire' ? -t : b === 'wood' ? .45 * t * t : 0;
         const angle = i * Math.PI / 5 + (b === 'wind' ? 3 * t : 0);
         const d = m * (.4 + i % 3 * .14) * t * (2 - t);
-        take(7).setPosition(endX + Math.cos(angle) * d, endY + Math.sin(angle) * d + dy * m)
+        take(pool, 7).setPosition(endX + Math.cos(angle) * d, endY + Math.sin(angle) * d + dy * m)
           .setScale(scale * .48).setRotation(angle + (b === 'ice' ? 0 : b === 'wind' ? Math.PI / 2 : t * 3)).setAlpha(1 - t * t);
       }
     }
-    for (let i = used; i < sprites.length; i++) sprites[i]!.setVisible(false);
+    for (const { used, sprites } of pools) for (let i = used; i < sprites.length; i++) sprites[i]!.setVisible(false);
   }, onComplete: () => {
-    for (const p of sprites) p.destroy();
+    for (const { sprites } of pools) for (const p of sprites) p.destroy();
     ring.destroy();
   } });
 }

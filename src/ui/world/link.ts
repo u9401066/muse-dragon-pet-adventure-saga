@@ -41,6 +41,10 @@ export interface LinkEvents {
 
 /** -1–1；搖桿與鍵盤都寫進這裡 */
 export const stick = { x: 0, y: 0 };
+/** 底部列佔去的高度（含手機下緣的安全區）；鏡頭用它把主角留在看得見的地方 */
+export const deck = { height: 66 };
+/** 行動按鈕、它和底部列的空隙，再加上主角腳下的光環 */
+export const ABOVE_DECK = 84;
 /** 對話或面板開啟時為 true，世界暫停接受移動 */
 export const hold = { on: false };
 /** 裝備對走路的加成，例如 0.15 為快 15% */

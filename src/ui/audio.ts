@@ -15,7 +15,7 @@ const HUSH = 0.55;
 const AHEAD = 0.9, TICK = 200, FADE = 1.4;
 const KEY = 'dragon-sound';
 
-/** 一個 AudioContext 上的混音台與音色快取 */
+/** 一個 AudioContext 上的混音臺與音色快取 */
 export interface Desk {
   ctx: BaseAudioContext; music: GainNode; sfx: GainNode;
   cache: Map<string, AudioBuffer>; waves: Record<'flute' | 'organ', PeriodicWave>;
@@ -212,7 +212,7 @@ class Sound {
   private left = new Map<SongName, number>();
   private last = new Map<Sfx, number>();
   private quiet = false;
-  /** 這台裝置選過的開關；null 為沒選過 */
+  /** 這臺裝置選過的開關；null 為沒選過 */
   chosen: boolean | null = null;
   on = true;
 
@@ -225,7 +225,7 @@ class Sound {
     if (!this.on) return;
     if (!this.desk) {
       if (typeof AudioContext === 'undefined') return;
-      try { this.desk = openDesk(new AudioContext()) as Desk & { ctx: AudioContext }; } catch (e) { console.warn('這台裝置放不出聲音', e); return; }
+      try { this.desk = openDesk(new AudioContext()) as Desk & { ctx: AudioContext }; } catch (e) { console.warn('這臺裝置放不出聲音', e); return; }
       if (this.quiet) this.hush(true);
       document.addEventListener('visibilitychange', () => this.wake());
     }

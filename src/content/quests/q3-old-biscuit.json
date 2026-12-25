@@ -1,0 +1,897 @@
+{
+  "questId": "q3-old-biscuit",
+  "title": "一步也不肯走",
+  "grade": 3,
+  "curriculum": [
+    "英 Ac-II-2",
+    "英 B-II-1"
+  ],
+  "thread": "companion",
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "丹尼",
+  "note": "一頭老驢子橫著站在水井前面，誰也打不到水。大家推牠、拉牠、對著牠大喊，牠都不動。是不是聽不見？",
+  "needs": [
+    "done:m3-ship-that-waits"
+  ],
+  "cast": {
+    "man": "丹尼",
+    "girl": "蒂莉",
+    "arno": "安諾",
+    "toby": "托比",
+    "malu": "瑪露"
+  },
+  "beats": [
+    {
+      "object": "biscuit-well",
+      "at": "a01",
+      "until": "c01",
+      "objective": "一頭驢子擋在水井前面，後面排了好長的隊。去看看牠為什麼不走"
+    },
+    {
+      "object": "lamp-two",
+      "at": "c01",
+      "until": "d01",
+      "objective": "跟著驢子到碼頭，找托比說的那一根燈柱"
+    },
+    {
+      "object": "anchor",
+      "at": "d01",
+      "objective": "驢子要在托比說的地方停下來。去和牠會合"
+    }
+  ],
+  "adds": [
+    {
+      "id": "biscuit-well",
+      "kind": "npc",
+      "sprite": "lost-courier-horse-restored",
+      "name": "不肯走的驢子",
+      "at": [
+        7,
+        11
+      ],
+      "when": "before",
+      "talk": [
+        "一頭咖啡色的老驢子，橫著站在水井前面。牠的背上架著兩個空水桶，脖子上掛著一塊小木牌。"
+      ]
+    },
+    {
+      "id": "biscuit-quay",
+      "kind": "npc",
+      "sprite": "lost-courier-horse-restored",
+      "name": "比司吉",
+      "at": [
+        9,
+        16
+      ],
+      "when": "after",
+      "talk": [
+        "你走到牠前面，說：“Hello, Biscuit!” 牠把耳朵轉過來，低下頭，讓你看牠脖子上的木牌。",
+        "牠背上的兩桶水裝得滿滿的。沒有人推牠，也沒有人拉牠，牠自己慢慢走過來，一滴都沒有灑出來。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "well",
+      "talk": [
+        "井邊的牆上，有人用炭筆畫了三個圖：一隻揮著的手、一塊餅乾、兩隻往前走的腳。底下寫著：“Hello! Biscuit! Walk, please.”"
+      ]
+    },
+    {
+      "object": "anchor",
+      "ending": "soup-word",
+      "talk": [
+        "大鐵錨旁邊放著一個矮矮的木盆。旅店一喊「喝湯」，驢子就走到這裡等，比誰都早。",
+        "木盆裡裝的是切碎的蘿蔔。盆子邊上寫著：“Soup for Biscuit.”"
+      ]
+    },
+    {
+      "object": "anchor",
+      "ending": "go-word",
+      "talk": [
+        "大鐵錨旁邊的地上，有一圈驢子的蹄印，還有一排丹尼的鞋印。他只要說一聲「走吧」，驢子就跟著他走。",
+        "蹄印跟著鞋印，繞過鐵錨，繞過木箱，一直繞到丹尼的家門口，又繞回來。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "早上，水井前面排了好長的隊，大家手上都提著空水桶。隊伍的最前面站著一頭咖啡色的老驢子。牠橫著站，剛好把水井擋住，誰也打不到水。",
+      "en": "Many people want water today. But an old donkey stands at the well. It stands there and does not move.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我請牠讓一讓，請了十次，牠一步也不肯走！我站在這裡，鬍子都要變長了。",
+      "en": "I said please ten times. It does not walk!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "安諾是大人，力氣又大。他抓著繩子在前面拉，驢子把四隻腳撐得直直的，繩子繃得好緊，牠一動也不動。安諾手一鬆，自己往後退了三步，坐進蒂莉的空水桶裡。",
+      "en": "Arno pulls the rope. The donkey does not move. Arno falls back. Now he sits in a bucket!",
+      "listen": "rope",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "arno",
+      "text": "……我當過衛兵，擋過馬車，沒有輸給驢子過。",
+      "en": "I can stop a cart. I can't move a donkey.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "丹尼換了一個辦法。他站在驢子旁邊，用肩膀輕輕推牠的肚子。驢子覺得很舒服，就把身體靠過來。丹尼被牠靠得一直彎腰，最後跪在地上。",
+      "en": "Danny pushes the donkey. The donkey likes it. It leans on Danny. Danny goes down, down, down.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "讓我來。驢子，早安。我是騎士希爾薇。請您往旁邊走三步，謝謝。",
+      "en": "Good morning, Donkey. I am Sylvie. Please walk three steps.",
+      "listen": "steps",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "希爾薇還行了一個禮。驢子看著她，慢慢眨了一下眼睛。丹尼又把手圈在嘴邊，對著牠大喊：「讓——開——！」碼頭上的海鳥全飛起來了，驢子卻連耳朵都沒有動。",
+      "en": "The donkey looks at Sylvie. Danny shouts, Move! All the birds fly away. The donkey does nothing.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我知道了，牠年紀這麼大，一定是耳朵聾了，什麼都聽不見！",
+      "en": "It is very old. It can't hear us!",
+      "listen": "hear",
+      "next": "a08b"
+    },
+    "a08b": {
+      "type": "narration",
+      "text": "大家都覺得有道理。既然聽不見，那就用看的。丹尼走到驢子前面，大步大步地走給牠看，走過去，又走回來。蒂莉也走，安諾也走。驢子看著三個人在牠面前走來走去，打了一個大呵欠。",
+      "en": "Danny walks for the donkey. Look, like this! Tilly walks, too. The donkey looks at them. It is sleepy.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "幼龍站在隊伍後面，等得肚子餓了，打開牠的餅乾袋，拿出一塊，掰成兩半。啪。",
+      "en": "The dragon is hungry. It has a biscuit in its bag. Snap!",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "驢子的兩隻耳朵一起轉過來，直直地對著幼龍。",
+      "en": "Two long ears turn to the dragon.",
+      "listen": "ears",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "choice",
+      "prompt": "丹尼喊得那麼大聲，牠不理。掰餅乾的聲音那麼小，牠卻轉過來了。這表示什麼？",
+      "options": [
+        {
+          "text": "牠的耳朵聽得見",
+          "next": "a12a"
+        },
+        {
+          "text": "牠喜歡幼龍，討厭丹尼",
+          "next": "a12b"
+        },
+        {
+          "text": "牠真的聾了，只是剛好轉頭",
+          "next": "a12c"
+        }
+      ]
+    },
+    "a12a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "對，這麼小的聲音牠都聽得見。那我們剛才說的話，牠也都聽到了。",
+      "en": "Yes. It can hear a biscuit. It can hear us, too.",
+      "next": "a13"
+    },
+    "a12b": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我又沒有惹牠！……不過你看，牠轉的是耳朵。耳朵沒有聾！",
+      "en": "I am nice! But look, it can hear.",
+      "next": "a13"
+    },
+    "a12c": {
+      "type": "narration",
+      "text": "幼龍又掰了一次。啪。兩隻耳朵又轉過來。再掰一次，再轉一次。連續三次，就不是剛好了。丹尼摸摸鼻子說：「好吧，牠聽得見。」",
+      "en": "Snap! The ears turn. Snap! They turn again. One, two, three times! It can hear.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那牠為什麼不理我們？牠在生氣嗎？",
+      "en": "It can hear. So why does it not walk?",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "這時候，一個男孩從碼頭跑上來。他大概七、八歲，圍著一條很長的藍圍巾，跑得滿臉通紅。他指著驢子，嘴巴張得好大，卻只發出沙沙的聲音，像風吹過門縫。",
+      "en": "A boy runs up to the well. He has a long blue scarf. He opens his mouth. He has no voice!",
+      "listen": "voice",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "toby",
+      "text": "“Biscuit! Biscuit!”",
+      "en": "Biscuit! Biscuit!",
+      "listen": "biscuit",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "是海語！這個我會，biscuit 就是餅乾。他說餅乾，他餓了！",
+      "en": "I know that word! He wants a biscuit!",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "幼龍很大方，把半塊餅乾放進男孩手裡。男孩搖搖頭，指著驢子，又說：“Biscuit!” 幼龍恍然大悟：「喔，是驢子要吃！」牠把另外半塊餵給驢子。驢子吃完了，還是不走。",
+      "en": "The dragon gives him a biscuit. He says no. He points at the donkey. So the dragon gives the donkey a biscuit. It eats. It does not walk.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "“Biscuit!” 幼龍再拿一塊。“Biscuit!” 又一塊。男孩急得一直跳，幼龍也急得一直掏。最後餅乾袋翻過來，連一粒餅乾屑都沒有了。",
+      "en": "Biscuit! One more. Biscuit! One more. Now the bag is empty.",
+      "listen": "more",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "五塊全部吃完了，他還在喊餅乾。海民的小孩，到底要吃幾塊？",
+      "en": "Five biscuits! He still says biscuit!",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我們會不會猜錯了？你看，他每次說 biscuit，手都指著同一個地方。",
+      "en": "Look at his hand. He says it and points.",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "narration",
+      "text": "男孩用力點頭。他走到驢子前面，把牠脖子上的小木牌翻過來，舉給大家看。木牌的背面刻滿了海語，字很大，一句一行，像是專門寫給陌生人看的。",
+      "en": "The boy turns the wooden card. There are words on the back. They are big and easy.",
+      "listen": "card",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "字好多。可是每一句都短短的，我們一人猜一句，應該看得懂。",
+      "en": "The words are short. We can read it together!",
+      "listen": "read",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "驢子脖子上的木牌",
+      "text": "HELLO!\n\nMy name is Biscuit.\nI am an old donkey.\nI work on a boat. I carry water.\nI know sea words.\n\nFirst, say hello to me.\nThen, say my name.\nLast, say, “Walk, please.”\n\nDo not push me.\nDo not pull my rope.\nI do not like it.\n\nThank you!",
+      "glossary": [
+        {
+          "word": "donkey",
+          "meaning": "驢子"
+        },
+        {
+          "word": "carry",
+          "meaning": "背著、提著東西走"
+        },
+        {
+          "word": "push",
+          "meaning": "推"
+        },
+        {
+          "word": "pull",
+          "meaning": "拉"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-old-biscuit-p01-1",
+          "level": "retrieve",
+          "prompt": "男孩一直喊 “Biscuit!”，到底是什麼意思？",
+          "choices": [
+            "他肚子很餓，想吃餅乾",
+            "他要大家給驢子吃餅乾",
+            "他在叫驢子的名字",
+            "他的船叫做餅乾號"
+          ],
+          "answer": 2,
+          "explanation": "木牌第一句就說 “My name is Biscuit.”，我的名字叫比司吉。biscuit 本來是餅乾，在這裡是驢子的名字。幼龍的五塊餅乾，都是猜錯了才送出去的。"
+        },
+        {
+          "id": "q3-old-biscuit-p01-2",
+          "level": "retrieve",
+          "prompt": "照木牌說的，要請驢子走，最先要做什麼？",
+          "choices": [
+            "跟牠說一聲 “Hello!”",
+            "叫牠的名字",
+            "說 “Walk, please.”",
+            "拉一拉牠的繩子"
+          ],
+          "answer": 0,
+          "explanation": "“First, say hello to me.” first 是最先。叫名字前面寫的是 Then，“Walk, please.” 前面寫的是 Last，都在後面。"
+        },
+        {
+          "id": "q3-old-biscuit-p01-3",
+          "level": "infer",
+          "prompt": "早上，安諾做的事不合木牌上的哪一句？",
+          "choices": [
+            "Then, say my name.",
+            "First, say hello to me.",
+            "Do not push me.",
+            "Do not pull my rope."
+          ],
+          "answer": 3,
+          "explanation": "安諾抓著繩子往前拉，所以是 “Do not pull my rope.”，不要拉我的繩子。用肩膀推的是丹尼，他不合的是 “Do not push me.”。"
+        },
+        {
+          "id": "q3-old-biscuit-p01-4",
+          "level": "infer",
+          "prompt": "牠聽得見，為什麼丹尼請了十次，牠都不走？",
+          "choices": [
+            "丹尼說話的聲音太小了",
+            "牠只聽得懂海語，丹尼說的不是",
+            "牠在水井旁邊等人給牠餅乾",
+            "牠的年紀太大，已經走不動了"
+          ],
+          "answer": 1,
+          "explanation": "木牌說 “I know sea words.”，牠懂的是海語。丹尼和希爾薇說的都是港口的話。牠聽見了，卻聽不懂。牠每天背水，所以還走得動。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "line",
+      "speaker": "man",
+      "text": "原來牠聽得懂話，聽不懂的是我說的話！那我從頭來一次，用海語說。",
+      "en": "It knows sea words. I will use sea words!",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "prompt": "丹尼站到驢子前面，深呼吸，然後轉頭小聲問你：「第一句是什麼？」",
+      "options": [
+        {
+          "text": "“Walk, please.”",
+          "next": "b03a"
+        },
+        {
+          "text": "“Hello!”",
+          "next": "b03b"
+        },
+        {
+          "text": "“Thank you!”",
+          "next": "b03c"
+        }
+      ]
+    },
+    "b03a": {
+      "type": "narration",
+      "text": "丹尼照著說了。驢子把頭轉到另一邊去，看都不看他。男孩笑了，舉起手，揮了揮，好像在說：你還沒有打招呼呢。",
+      "en": "Danny says it. The donkey looks away. The boy puts up his hand and waves. Say hello first!",
+      "next": "b04"
+    },
+    "b03b": {
+      "type": "narration",
+      "text": "丹尼說：“Hello!” 驢子的耳朵馬上轉過來，頭也低下來了，好像在說：早安，終於有人會說話了。",
+      "en": "Hello! says Danny. The ears turn. The head comes down. Good morning, man!",
+      "next": "b04"
+    },
+    "b03c": {
+      "type": "narration",
+      "text": "丹尼照著說了。驢子眨眨眼睛，不知道他在謝什麼。男孩笑了，舉起手，揮了揮，好像在說：你還沒有打招呼呢。",
+      "en": "Danny says thank you. Thank you for what? The boy puts up his hand and waves. Say hello first!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "man",
+      "text": "“Hello, Biscuit! Work, please.”",
+      "en": "Hello, Biscuit! Work, please.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "驢子聽了，乖乖站好，把背挺直，等人把水桶裝滿。牠還是沒有走。丹尼急得抓頭：「我明明照著說了呀！」蒂莉笑得蹲在地上。",
+      "en": "The donkey stands up straight. It waits for the water. But it does not walk. What did Danny say?",
+      "listen": "straight",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "choice",
+      "prompt": "丹尼說的是 “Work, please.”，木牌上寫的是 “Walk, please.”。他把「走路」說成什麼了？",
+      "options": [
+        {
+          "text": "等一下",
+          "next": "b07a"
+        },
+        {
+          "text": "工作",
+          "next": "b07b"
+        },
+        {
+          "text": "喝水",
+          "next": "b07c"
+        }
+      ]
+    },
+    "b07a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "等一下是 wait。你看木牌，“I work on a boat.”，我在船上工作。你是在叫牠工作！",
+      "en": "I work on a boat. You told it to work!",
+      "next": "b08"
+    },
+    "b07b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "對，“I work on a boat.”，我在船上工作。你叫牠工作，牠就站好，等著背水。",
+      "en": "I work on a boat. You told it to work!",
+      "next": "b08"
+    },
+    "b07c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "喝水是 drink water。你看木牌，“I work on a boat.”，我在船上工作。你是在叫牠工作！",
+      "en": "I work on a boat. You told it to work!",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "男孩把兩根手指頭放在手心上，一前一後地走，嘴巴張得大大的：“Walk.” 大家跟著他說：“Walk. Walk. Walk.” 一整排人站在井邊張嘴巴，好像一排金魚。",
+      "en": "The boy opens his mouth. Walk. They all say it. Walk, walk, walk!",
+      "listen": "walk",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "man",
+      "text": "“Hello, Biscuit! Walk, please.”",
+      "en": "Hello, Biscuit! Walk, please.",
+      "listen": "please",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "驢子抬起一隻腳，又抬起一隻腳。牠真的走了！排隊的人全都拍手。蒂莉和瑪莎趕快打水，安諾把驢子背上的兩個水桶也裝滿。",
+      "en": "One foot. Two feet. Biscuit walks! They all clap their hands. Now they can get water.",
+      "listen": "clap",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "停不下來的隊伍",
+      "text": "水桶裝滿了，驢子還在走。\n\n牠繞著水井走了一圈，又走了一圈。安諾牽著繩子走在牠旁邊，丹尼走在另一邊，喊著：“Walk, please!” 他學會這句話，太高興了，所以每走幾步就要說一次。驢子每聽一次，就走得更認真。\n\n「可以了，可以停了！」丹尼喘著氣說。驢子聽不懂，繼續走。\n\n隊伍越來越長。蒂莉提著水桶，隔得遠遠地跟上來。兩個漁夫不知道發生什麼事，也跟上來。漁夫後面跟著一隻狗，狗後面跟著三個小孩。每個人都以為，前面一定有好玩的事。\n\n走到第六圈，丹尼的臉紅得像蘋果。“Walk, please”這句話，木牌上有寫。可是怎麼請牠停，木牌上沒有寫。\n\n戴藍圍巾的男孩本來坐在井邊，笑得肩膀一直抖。他站起來，走到驢子前面，伸出一隻手，手心朝外。他的聲音沙沙的，小小的，只說了一個字：\n\n“Stop.”\n\n驢子停了。丹尼也停了。後面的人沒有聽見，漁夫撞到蒂莉，狗撞到漁夫，小孩撞到狗。",
+      "glossary": [
+        {
+          "word": "喘著氣",
+          "meaning": "跑累了，一口接一口地呼吸"
+        }
+      ],
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "Stop，就是停！這個字太重要了，要先學！",
+      "en": "Stop! That is a good word!",
+      "listen": "stop",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "男孩把手放在自己的胸口，說：“Toby.” 他叫托比。昨天海上起大霧，他在船頭喊了一整天，讓別的船知道他們在哪裡，喊到嗓子都啞了。他是指著船、指著霧、又指著喉嚨，慢慢比給大家看的。",
+      "en": "My name is Toby, he says. There was fog. He shouted all day. Now he has no voice.",
+      "listen": "fog",
+      "next": "b12b"
+    },
+    "b12b": {
+      "type": "narration",
+      "text": "瑪莎聽懂了，跑回旅店，端來一碗溫溫的蜂蜜水。托比捧著碗，一小口一小口地喝。他喝完，指著空碗，又指著瑪莎，把手放在胸口上，低下了頭。不用說話，大家也知道那是謝謝。",
+      "en": "Martha gives Toby warm honey water. He drinks it. He can't say thank you, but they all know.",
+      "next": "b12c"
+    },
+    "b12c": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "對不起喔，托比。你一直說同一個字，我一直聽錯，還以為你很愛吃。",
+      "en": "I am sorry, Toby. You said one word, and I got it wrong.",
+      "next": "b12d"
+    },
+    "b12d": {
+      "type": "narration",
+      "text": "托比笑了，拍拍幼龍的頭，又拍拍比司吉。驢子一個早上聽了好多話，一句也不懂。托比一個早上說了好多次，也沒有人懂。這兩個，剛才的心情大概是一樣的。",
+      "en": "No one knew Toby's words. And Biscuit did not know your words. It was a hard morning for them.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "托比，你好好休息。驢子背著水要去哪裡？你說一次，我們幫你送。",
+      "en": "You rest, Toby. Where does the water go?",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "托比點點頭，豎起三根手指頭，表示他有三句話。他先指一指碼頭，再一句一句慢慢說。聲音很小，大家都把頭靠過去聽。",
+      "en": "Toby puts up three fingers. He has three things to say. Listen!",
+      "listen": "listen",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "toby",
+      "text": "“Go to the second lamp.”",
+      "en": "Go to the second lamp.",
+      "listen": "second",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "toby",
+      "text": "“Turn left. Do not go to the net.”",
+      "en": "Turn left. Do not go to the net.",
+      "listen": "left",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "toby",
+      "text": "“Stop at the anchor.”",
+      "en": "Stop at the anchor.",
+      "listen": "anchor",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "托比說完，咳了兩聲，趕快把圍巾拉高。你不想讓他再說一次了。安諾牽著驢子，大家都轉過頭來看你：剛才那三句話，是怎麼說的？",
+      "en": "He can't say it again. They all look at you. What did Toby say?",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "照托比說的順序，把三句話排好，驢子才走得到船邊。",
+      "items": [
+        "Go to the second lamp.",
+        "Turn left.",
+        "Stop at the anchor."
+      ],
+      "hint": "先想想，水井在這頭，船在那頭",
+      "explanation": "托比先說 “Go to the second lamp.”，到第二根燈柱；再說 “Turn left.”，向左轉；最後說 “Stop at the anchor.”，在船錨那裡停下來。先走到燈柱，才知道要在哪裡轉彎。",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "line",
+      "speaker": "arno",
+      "text": "好，我牽繩子，繩子放鬆，不拉牠。你帶路。",
+      "en": "I hold the rope. I do not pull. You go first.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "“Hello, Biscuit! Walk, please.” 驢子背著兩桶水，踏著慢慢的步子走下石階。碼頭上有三根燈柱，由西到東排成一排。從水井這邊走過來，最先看到的是第一根。",
+      "en": "Biscuit walks to the quay. There are three lamps here. One, two, three.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "choice",
+      "prompt": "托比說的是 “Go to the second lamp.”。要帶驢子到哪一根燈柱？",
+      "options": [
+        {
+          "text": "第一根，刻著「給出門的人」",
+          "next": "c03a"
+        },
+        {
+          "text": "第二根，中間的那一根",
+          "next": "c03b"
+        },
+        {
+          "text": "第三根，最靠近沙灘的那一根",
+          "next": "c03c"
+        }
+      ]
+    },
+    "c03a": {
+      "type": "narration",
+      "text": "驢子走到第一根就停住，回頭看後面的托比。托比搖搖頭，伸出兩根手指。Second，是第二。大家只好再往前走一段。",
+      "en": "Biscuit stops and looks at Toby. No, says Toby. He puts up two fingers. Second! They walk on.",
+      "next": "c04"
+    },
+    "c03b": {
+      "type": "narration",
+      "text": "驢子走到中間那一根，自己就慢下來了。托比跟在後面，伸出兩根手指，再豎起大拇指。Second，第二，你聽對了。",
+      "en": "Biscuit walks to lamp two. Toby puts up two fingers. Second! You are right.",
+      "next": "c04"
+    },
+    "c03c": {
+      "type": "narration",
+      "text": "大家走過了頭。托比拉拉你的袖子，伸出兩根手指。Second，是第二。大家轉過身，又走回中間那一根。水灑了幾滴，還好不多。",
+      "en": "You walk too far. Toby puts up two fingers. Second! You all walk back.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "第二根燈柱到了。站在這裡，面對著大海，左手邊有一個黑黑的大鐵錨，右手邊的地上攤著一張很大的漁網。網子上卡著幾片海草，驢子一直往那邊聞。",
+      "en": "You look at the sea. The big black anchor is on your left. The net is on your right.",
+      "listen": "black",
+      "next": "c04b"
+    },
+    "c04b": {
+      "type": "narration",
+      "text": "兩個補網的人正坐在漁網旁邊。他們看見驢子，馬上把自己的午餐藏到背後，又把網子往裡面拉了一點。看起來，比司吉不是第一次來這裡了。",
+      "en": "Two men sit by the net. They see Biscuit. They hide their lunch!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "man",
+      "text": "下一句我記得！“Turn……” Turn 什麼呢？一邊是左，一邊是右，我只記得他有轉。",
+      "en": "I know this one! Turn… Turn what?",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "choice",
+      "prompt": "驢子在等。你要對牠說哪一句？",
+      "options": [
+        {
+          "text": "“Turn right.”",
+          "next": "c07a"
+        },
+        {
+          "text": "“Turn left.”",
+          "next": "c07b"
+        },
+        {
+          "text": "“Turn back.”",
+          "next": "c07c"
+        }
+      ]
+    },
+    "c07a": {
+      "type": "narration",
+      "text": "驢子聽話地轉到右手邊，把鼻子伸進漁網，大口大口地吃起海草來。托比抱著頭。他明明說過 “Do not go to the net.”，就是怕這個。安諾哄了好久，才把牠帶回來。",
+      "en": "Biscuit turns right. It finds the net. It eats and eats! Oh no. Turn left, Biscuit!",
+      "next": "c08"
+    },
+    "c07b": {
+      "type": "narration",
+      "text": "驢子看了漁網一眼，吞了一下口水，還是乖乖轉到左手邊去了。托比鬆了一口氣。上次有人叫牠轉右邊，牠把整張網子上的海草都吃光了。",
+      "en": "Biscuit looks at the net. But it turns left. Good boy, Biscuit!",
+      "next": "c08"
+    },
+    "c07c": {
+      "type": "narration",
+      "text": "驢子真的轉過身，要走回水井去。後面那一長排人趕快讓開，水桶撞水桶，鏘鏘鏘響成一片。托比伸出左手，用力揮了好幾下。",
+      "en": "Biscuit turns back to the well. No, no! Toby puts up his left hand. Turn left!",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "左手邊只有那個大鐵錨。最後一句是停，對不對？我去前面等牠！",
+      "en": "The anchor is there. I will wait there!",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "大鐵錨比幼龍還大。它的旁邊綁著一艘小船，只有一根桅杆，船頭漆成黃色。船艙的小門開著，裡面有人輕輕地哼歌。驢子一步一步走過來，眼看就要走過頭了。",
+      "en": "Here is the big anchor. Here is a little boat. Biscuit walks and walks. Say it now!",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "choice",
+      "prompt": "只要一個字，驢子就會停在大鐵錨旁邊。要說什麼？",
+      "options": [
+        {
+          "text": "“Walk!”",
+          "next": "d03a"
+        },
+        {
+          "text": "“Hello!”",
+          "next": "d03b"
+        },
+        {
+          "text": "“Stop!”",
+          "next": "d03c"
+        }
+      ]
+    },
+    "d03a": {
+      "type": "narration",
+      "text": "驢子走得更認真了，直直地走過大鐵錨。跟在旁邊的托比趕快伸出手，手心朝外：“Stop.” 牠才停下來，倒退三步，站得剛剛好。",
+      "en": "Biscuit walks on and on. Toby puts up his hand. Stop! Now it stops.",
+      "next": "d04"
+    },
+    "d03b": {
+      "type": "narration",
+      "text": "驢子有禮貌地對你點點頭，腳可沒有停。跟在旁邊的托比趕快伸出手，手心朝外：“Stop.” 牠才停下來，倒退三步，站得剛剛好。",
+      "en": "Biscuit looks at you. Hello! But it still walks. Toby puts up his hand. Stop! Now it stops.",
+      "next": "d04"
+    },
+    "d03c": {
+      "type": "narration",
+      "text": "驢子停下來了，剛剛好停在大鐵錨旁邊，四隻腳站得整整齊齊。兩桶水晃了晃，一滴也沒有灑。",
+      "en": "Biscuit stops at the anchor. The water does not fall. Good boy!",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "malu",
+      "text": "“Good boy, Biscuit! Good boy, Toby! And thank you, friends!”",
+      "en": "Good boy, Biscuit! Good boy, Toby! And thank you, friends!",
+      "listen": "friends",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "一個女人扶著船艙的門走出來，肚子又大又圓。她是托比的媽媽，叫瑪露。她拍拍肚子，豎起一根手指頭，再把兩隻手臂合起來搖一搖，笑了。",
+      "en": "This is Malu. She is Toby's mom. She has a baby in her belly. It will come soon!",
+      "listen": "baby",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "她肚子裡有小寶寶，快要生了！所以才讓托比一個人去打水。",
+      "en": "The baby will come soon! So Toby gets the water.",
+      "next": "d06b"
+    },
+    "d06b": {
+      "type": "narration",
+      "text": "瑪露摸摸驢子的頭，慢慢地說，一邊說一邊比。比司吉在船上住了十二年。牠還小的時候，船上只有海民，沒有人對牠說過港口的話。所以她刻了那塊木牌，掛在牠的脖子上。",
+      "en": "Biscuit is twelve years old. It lives on the boat with sea people. So it only knows sea words. Malu made the card.",
+      "next": "d06c"
+    },
+    "d06c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我第一次到長明城的時候，也有很多話聽不懂。有人願意慢慢說，我就不怕了。",
+      "en": "I did not know many words, too. Someone talked slowly, and I was not scared.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "sad",
+      "text": "那我早上還那樣推他們家的驢子……托比，對不起。比司吉，對不起。“I am sorry.”",
+      "en": "Toby, Biscuit, I am sorry.",
+      "listen": "sorry",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "托比對丹尼搖搖手，表示沒關係。他忽然想到一件事，指著驢子的耳朵，又指著你的嘴巴，然後兩手一攤。牠只會海語。要是他嗓子又啞了，港口的人要怎麼叫牠呢？",
+      "en": "It is OK, says Toby. But Biscuit only knows sea words. Can you give it one new word?",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "我們今天學了牠的話。現在換牠學一句我們的話，一句就好。",
+      "en": "We know its words now. It can learn one of our words.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "choice",
+      "prompt": "你想教比司吉哪一句港口的話？",
+      "options": [
+        {
+          "text": "「喝湯」",
+          "next": "e01"
+        },
+        {
+          "text": "「走吧」",
+          "next": "f01"
+        }
+      ]
+    },
+    "e01": {
+      "type": "narration",
+      "text": "你對牠說「喝湯」，瑪莎就端出一盆切碎的蘿蔔。說一次，吃一口。說到第五次，瑪莎站在旅店門口，像平常那樣大喊：「喝湯了——！」驢子的耳朵一轉，自己從碼頭走了上來。",
+      "en": "Soup! says Martha. Biscuit's ears turn. It walks up from the quay. It wants soup, too!",
+      "listen": "soup",
+      "next": "e01b"
+    },
+    "e01b": {
+      "type": "narration",
+      "text": "從這一天起，水井旁邊多了一頭會排隊的驢子。有人打水打得慢，牠也不催，只是把鼻子伸進那個人的水桶裡看一看。隊伍前進一步，牠就跟著走一步。",
+      "en": "Now a donkey waits with the people at the well. One step, one step. It is very good at it.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "牠排第一個！平常都是我排第一個的！",
+      "en": "It is first! I am always first!",
+      "listen": "first",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "ending",
+      "endingId": "soup-word",
+      "title": "喝湯了，比司吉",
+      "thought": {
+        "saw": "驢子擋住水井，推也不走，拉也不走。",
+        "guessed": "丹尼說牠聾了，所以聽不見我們喊。",
+        "but": "可是餅乾一掰，牠的耳朵馬上轉過來。",
+        "so": "原來牠聽得見，只是不懂港口的話。用海語說，牠就走了。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 14
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "text": "你對牠說「走吧」，然後陪牠走一步。再說一次，再走一步。說到第五次，丹尼正好要回家，他拍拍褲子，隨口說：「好，走吧。」驢子的耳朵一轉，跟著他走了。",
+      "en": "Let's go, says Danny. Biscuit's ears turn. It walks home with Danny!",
+      "listen": "home",
+      "next": "f01b"
+    },
+    "f01b": {
+      "type": "narration",
+      "text": "丹尼走快，牠也走快。丹尼走慢，牠也走慢。丹尼繞過木箱，躲到晒衣繩後面，六條褲子底下，露出四隻驢子的腳。蒂莉笑得把水桶都放下了。",
+      "en": "Danny walks fast. Biscuit walks fast. Danny hides, but Biscuit is there, too!",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "surprised",
+      "text": "不是，我是在跟自己說！……牠跟到我家門口了，牠要跟我進門嗎？",
+      "en": "I said it to me, not to you! It is at my door!",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "ending",
+      "endingId": "go-word",
+      "title": "走吧，比司吉",
+      "thought": {
+        "saw": "驢子擋住水井，推也不走，拉也不走。",
+        "guessed": "丹尼說牠聾了，所以聽不見我們喊。",
+        "but": "可是餅乾一掰，牠的耳朵馬上轉過來。",
+        "so": "原來牠聽得見，只是不懂港口的話。用海語說，牠就走了。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 14
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    }
+  }
+}

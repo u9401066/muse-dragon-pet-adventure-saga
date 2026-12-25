@@ -10,7 +10,7 @@
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "蒂莉",
-  "note": "蒂莉向希爾薇下了戰書：各蓋一座沙城，下午三點漲潮的時候，還站著的算贏。",
+  "note": "蒂莉向希爾薇挑戰：兩個人各蓋一座沙城，下午三點漲潮的時候，城還站著的人算贏。",
   "needs": [
     "done:ch-g3-harbor-bowl"
   ],
@@ -24,7 +24,7 @@
       "object": "q310-tilly",
       "at": "p01",
       "until": "b01",
-      "objective": "碼頭東邊的沙灘上插著一張紙，寫著希爾薇的名字。去看看"
+      "objective": "碼頭東邊的沙灘上插著一張紙，寫著希爾薇的名字。去看看是誰寫的"
     },
     {
       "object": "q310-sylvie",
@@ -50,7 +50,7 @@
       ],
       "when": "before",
       "talk": [
-        "一排圓圓的沙堡，頂上都插著一根海草。每一座都是用湯碗倒扣出來的。"
+        "一排圓圓的沙堡，頂上都插著一根海草。每一座都是蒂莉用湯碗倒扣出來的。"
       ]
     },
     {
@@ -64,7 +64,7 @@
       ],
       "when": "before",
       "talk": [
-        "沙地上用樹枝畫了一個大方框，四個角都是直的。旁邊放著一塊上過蠟的帆布。"
+        "希爾薇還沒開始蓋，只先用樹枝在沙地上畫了一個大方框，四個角畫得很直。旁邊放著一塊上過蠟的帆布。"
       ]
     },
     {
@@ -79,8 +79,8 @@
       ],
       "when": "after",
       "talk": [
-        "沙堆上坐著一隻補網蟹，頭上頂著一只湯碗，背上用繩子綁著一塊木牌：「退房時間：中午。」有人用鉗子在後面刮了一行：“Which noon?”",
-        "“Good morning! Take off your shoes, please.” 牠請你進去坐。裡面沒有裡面。"
+        "沙堆上坐著一隻補網蟹，頭上頂著一個湯碗，背上綁著希爾薇寫的木牌：「退房時間：中午。」牠用鉗子在後面刮了一行：“Which noon?” 意思是，哪一天的中午？",
+        "“Good morning! Take off your shoes, please.” 牠請你脫鞋子，進牠的房子坐坐。可是那只是一座沙堆，沒有門可以進去。"
       ]
     }
   ],
@@ -88,15 +88,15 @@
     {
       "object": "tilly",
       "talk": [
-        "「你的城真好看。」我每天都練習說。說給螃蟹聽，牠會把碗舉起來。",
-        "我的城是圓的，希爾薇的是方的。下次我們要一起蓋，圓的站在方的上面。"
+        "「你的城真好看。」我每天都練習說這句話。說給螃蟹聽，牠會把頭上的碗舉起來。",
+        "我的城是圓的，希爾薇的是方的。下次我們要一起蓋，圓的放在方的上面！"
       ]
     },
     {
       "object": "arno",
       "talk": [
-        "裁判我當過一次了，夠了。那隻螃蟹到現在還要我把判決寫給牠。",
-        "我把那塊蠟布還回船匠棚，師傅看了半天，說，這個盒子一根釘子也不用。"
+        "我當過一次裁判就夠了。那隻螃蟹到現在還一直要我寫一張紙，說牠贏了。",
+        "我把那塊蠟布還給船匠棚，歐文師傅看了半天，說這個盒子做得真好，一根釘子也不用。"
       ]
     }
   ],
@@ -104,7 +104,7 @@
     "p01": {
       "type": "passage",
       "title": "沙城決鬥書",
-      "text": "給騎士希爾薇：\n\n我是蒂莉，九歲。三燈港最會蓋沙城的人就是我。（哥哥說的。）\n聽說騎士很會守城。我要跟你決鬥！不用劍，用沙子。今天中午，在這裡比。\n\n一、一個人蓋一座城。沙子不用錢，要多少有多少。\n\n二、只能用沙子、水和海草，另外可以帶一樣東西。我帶的是媽媽的舊湯碗。\n\n三、下午三點，潮水漲到最高。那時候還站著的城，算贏。兩座都倒了，算平手。\n\n四、裁判是安諾。他看著潮水簿，也看著我們。水一碰到綁紅布的木樁，他就喊「上來」。所有人馬上走上石階，蓋到一半也要放下。城倒了可以再蓋。\n\n五、輸的人要對贏的人說：「你的城真好看。」要說得很真心。\n\n你的龍可以幫忙。可是，牠不可以坐在我的城上。\n\n蒂莉\n\n又：我已經先蓋了一座。你怕了嗎？",
+      "text": "給騎士希爾薇：\n\n我是蒂莉，九歲。三燈港最會蓋沙城的人就是我。（哥哥說的。）\n聽說騎士很會守城。我要跟妳決鬥！不用劍，用沙子。今天中午，在這裡比。\n\n一、一個人蓋一座城。沙子不用錢，要多少有多少。\n\n二、只能用沙子、水和海草，另外可以帶一樣東西。我帶的是媽媽的舊湯碗。\n\n三、下午三點，潮水漲到最高。那時候還站著的城，算贏。兩座都倒了，算平手。\n\n四、裁判是安諾。他看著潮水簿，也看著我們。水一碰到綁紅布的木樁，他就喊「上來」。所有人馬上走上石階，蓋到一半也要放下。城倒了可以再蓋。\n\n五、輸的人要對贏的人說：「你的城真好看。」要說得很真心。\n\n妳的龍可以幫忙。可是，牠不可以坐在我的城上。\n\n蒂莉\n\n還有，我已經先蓋了一座。妳怕了嗎？",
       "glossary": [
         {
           "word": "決鬥",
@@ -150,7 +150,7 @@
             "倒掉的城一定要重蓋",
             "沙子很多，不怕用完",
             "輸了的人可以再比一次",
-            "人的安全比城更要緊"
+            "人的安全比城更重要"
           ],
           "answer": 3,
           "explanation": "這一句接在「馬上走上石階，蓋到一半也要放下」後面。城沒了可以再蓋，所以不要為了城留在水邊。"
@@ -173,7 +173,7 @@
     },
     "a01": {
       "type": "narration",
-      "text": "希爾薇讀完，把決鬥書摺好，收進胸甲裡。然後她對著蒂莉那排圓圓的沙堡，舉起右手，行了一個騎士的禮，連腳跟都併攏了。",
+      "text": "希爾薇讀完蒂莉寫的決鬥書，很小心地摺好，收進胸甲裡。然後她站得直直的，對著蒂莉那排圓圓的沙堡舉起右手，行了一個騎士的禮。",
       "en": "Sylvie reads the letter. She stands up straight. She puts up her hand. Hello, sand castle!",
       "listen": "castle",
       "next": "a02"
@@ -182,28 +182,28 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "我接受。",
+      "text": "蒂莉，妳的挑戰，我接受了！",
       "en": "I will do it.",
       "next": "a03"
     },
     "a03": {
       "type": "line",
       "speaker": "girl",
-      "text": "……她是認真的嗎？",
+      "text": "我只是要玩沙子耶。……她是認真的嗎？",
       "en": "Does she mean it?",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "她每次都是認真的。",
+      "text": "她是認真的。她不管做什麼，都很認真。",
       "en": "Yes. She always does.",
       "listen": "always",
       "next": "a05"
     },
     "a05": {
       "type": "narration",
-      "text": "蒂莉對著凍紅的手呵一口氣，舊湯碗一扣，一掀，又是一座。她的城牆圓圓胖胖，每個圓頂上插一根海草，遠遠看，是一排戴著帽子的圓麵包。",
+      "text": "蒂莉馬上又開始蓋。她對著凍紅的手呵一口氣，把沙子裝進舊湯碗，倒扣，掀開，又是一座圓圓胖胖的沙堡。每個圓頂上都插一根海草，看起來像一排戴帽子的圓麵包。",
       "en": "Tilly's hands are cold. She uses a bowl. She makes round towers. She puts seaweed on top.",
       "listen": "round",
       "next": "a06"
@@ -211,14 +211,14 @@
     "a06": {
       "type": "line",
       "speaker": "man",
-      "text": "木樁在那裡，紅布綁好了。水還很遠，開始吧！",
+      "text": "我是裁判。綁紅布的木樁插在那裡，等水碰到紅布，大家就要上來。現在水還很遠，開始吧！",
       "en": "Look at the red cloth. The water is far away. Start!",
       "listen": "far",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "希爾薇帶來的東西，是一塊上過蠟的帆布，硬硬的，摺得起來。「要守城，先要有方磚。」她說，「我要把它摺成一個沒有蓋子的方盒子。」",
+      "text": "希爾薇走到沙灘的另一邊。照規矩可以帶一樣東西，她帶的是一塊上過蠟的硬帆布。「我的城要用方磚來蓋。」她說，「所以我要先把帆布摺成一個方盒子，不要蓋子。」",
       "en": "Sylvie has a piece of hard cloth. I need a box, she says. A box with no top.",
       "listen": "box",
       "next": "b02"
@@ -226,14 +226,14 @@
     "b02": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "裝滿溼沙，倒過來，就是一塊磚。先用紙摺摺看。你說，我畫。",
+      "text": "把溼沙裝滿盒子，倒過來，就是一塊方磚了。我們先用紙試試怎麼摺。你告訴我怎麼畫，我來畫。",
       "en": "Fill it with sand. Turn it over. That is a brick! Let's use paper first.",
       "listen": "sand",
       "next": "b03"
     },
     "b03": {
       "type": "choice",
-      "prompt": "沒有蓋子的方盒子，要用五個一樣大的方格。怎麼連在一起，才摺得起來？",
+      "prompt": "沒有蓋子的方盒子，要用五個一樣大的方格。這五格怎麼連在一起，才摺得起來？",
       "options": [
         {
           "text": "五個排成一長條",
@@ -251,34 +251,34 @@
     },
     "b04a": {
       "type": "narration",
-      "text": "長條摺起來，四面牆都有了，第五格卻蓋在第一格外面。盒子兩頭都是空的。沙子從上面倒進去，嘩，從底下全漏在幼龍的腳上。",
+      "text": "你們照著摺，四面牆都有了，第五格卻疊在第一格外面，盒子沒有底。沙子從上面倒進去，嘩的一聲，全從底下漏到幼龍的腳上。",
       "en": "You make a long line. It has four walls, but no floor! The sand falls on the dragon.",
       "listen": "walls",
       "next": "b05"
     },
     "b04b": {
       "type": "narration",
-      "text": "中間那一格不動，四邊往上一摺，四面牆同時站了起來。希爾薇照樣摺好帆布，用海草繞一圈綁牢。沙子裝進去，一粒也沒有漏。",
+      "text": "摺對了！中間那一格當底，四邊往上一摺，就是四面牆。希爾薇照樣把帆布摺好，用海草綁牢。沙子裝進去，一粒也沒有漏。",
       "en": "One in the middle. Four walls go up. It is a box! No sand falls out.",
       "next": "b06"
     },
     "b04c": {
       "type": "narration",
-      "text": "四格擠在一起，怎麼摺都皺成一團，沙子一倒就滑到外面。幼龍把那一團紙戴在頭上，問大家好不好看。",
+      "text": "四格擠在一起，怎麼摺都皺成一團，沙子一倒就滑出去。幼龍把那團紙戴在頭上當帽子，問大家好不好看。",
       "en": "Four in a square? It does not fold. The dragon puts it on its head.",
       "next": "b05"
     },
     "b05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "底只要一格。四面牆，圍在它的四邊。重畫一次。",
+      "text": "我想想看。盒子的底只要一格，四面牆要圍在底的四邊。我們重畫一次。",
       "en": "One floor in the middle. Four walls around it. Try again.",
       "listen": "floor",
       "next": "b06"
     },
     "b06": {
       "type": "narration",
-      "text": "方磚一塊接一塊，邊對著邊，角對著角。希爾薇蓋了四面城牆、兩座城門，外面挖一圈一個手掌深的護城河，再挖一條排水溝，通到低的地方。",
+      "text": "希爾薇做了好多方磚，一塊一塊疊得整整齊齊，蓋出四面城牆和兩座城門。她還在城外挖了一圈護城河，再挖一條排水溝，通到比較低的地方。",
       "en": "Sylvie makes many bricks. She makes four walls and two gates. She makes a little river.",
       "listen": "river",
       "next": "b07"
@@ -286,28 +286,28 @@
     "b07": {
       "type": "line",
       "speaker": "girl",
-      "text": "城就城，為什麼要挖溝？",
+      "text": "我們是在蓋城，妳為什麼要挖溝啊？",
       "en": "Why do you need a river?",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "水來了擋不住。給它一條路走，它就不必撞我的牆。",
+      "text": "等一下潮水會來，我擋不住它。我挖一條溝讓水流走，它就不會一直撞我的城牆。",
       "en": "I can't stop the water. So I give it a road.",
       "listen": "road",
       "next": "b09"
     },
     "b09": {
       "type": "narration",
-      "text": "最後，她挑了一顆小石子，端端正正放在城門口。「衛兵。」她小聲交代那顆石子，「看到敵人，先問他的名字。」",
+      "text": "城蓋好了。希爾薇挑了一顆小石子，端端正正放在城門口。「你是衛兵。」她很認真地對小石子說，「要是有敵人來，先問他叫什麼名字。」",
       "en": "She puts a little stone at the gate. You are the guard, she tells it.",
       "listen": "guard",
       "next": "b10"
     },
     "b10": {
       "type": "narration",
-      "text": "才剛說完，護城河的沙子就動了。一把大鉗子伸出來，接著是一支木梭，一團舊繩子。一隻補網蟹爬上岸，繞著城走了一圈，點點頭，坐了進去。",
+      "text": "她才剛說完，護城河的沙子就動了。沙子裡伸出一把大鉗子，接著是一支木梭和一團舊繩子。原來是一隻補網蟹！牠繞著城走了一圈，點點頭，就坐了進去。",
       "en": "The sand moves. A big crab comes out! It walks around the castle. It sits down in it.",
       "listen": "crab",
       "next": "b11"
@@ -315,14 +315,14 @@
     "b11": {
       "type": "line",
       "speaker": "net-crab",
-      "text": "“Nice house. I will take it.”",
+      "text": "“Nice house. I will take it.” 這房子不錯，我要住下來！",
       "en": "Nice house. I will take it.",
       "listen": "house",
       "next": "b12"
     },
     "b12": {
       "type": "narration",
-      "text": "牠說這房子不錯，牠要了。說完，牠就開始布置，繩子一圈一圈往外拉，把東牆綁在西牆上，把城門綁在自己腳上，連衛兵也綁進去了。",
+      "text": "補網蟹把沙城當成自己的家，馬上開始布置。牠把繩子一圈一圈往外拉，綁住東牆，綁住西牆，綁住城門，又綁住自己的腳，連當衛兵的小石子也綁進去了。",
       "en": "It ties a rope to the wall. It ties a rope to the gate. It ties a rope to its own leg!",
       "listen": "rope",
       "next": "b13"
@@ -330,14 +330,14 @@
     "b13": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "這位客人。這是我的城。",
+      "text": "這位客人，對不起，這是我的城，不是給人住的。",
       "en": "Excuse me. This is my castle.",
       "next": "b14"
     },
     "b14": {
       "type": "line",
       "speaker": "net-crab",
-      "text": "“I can’t get up. My house is hugging me.”",
+      "text": "“I can’t get up. My house is hugging me.” 我起不來了，房子把我抱住了！",
       "en": "I can't get up. My house is hugging me.",
       "listen": "up",
       "next": "b14b"
@@ -345,7 +345,7 @@
     "b14b": {
       "type": "line",
       "speaker": "dragon",
-      "text": "牠說牠起不來，因為牠的房子抱著牠。",
+      "text": "牠被自己的繩子綁住了，還以為是房子在抱牠！",
       "en": "Its house is hugging it! That is a lot of love.",
       "listen": "love",
       "next": "b15"
@@ -353,7 +353,7 @@
     "b15": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "牠把自己綁住了，忘了怎麼解。補頁人，這一次，你也幫我守城。",
+      "text": "牠本來最會打結和解結，現在忘了自己的真名，才會把自己綁住，解不開。補頁人，把牠的真名念出來，幫幫牠。",
       "en": "It can't open its own ropes. Help me. Read its name!",
       "next": "b16"
     },
@@ -364,7 +364,7 @@
     },
     "b17": {
       "type": "narration",
-      "text": "「一結一扣，補好漁網。」結一個一個鬆開，補網蟹把腳伸直，把繩子捲得整整齊齊。牠很有禮貌地道了謝，然後坐回城中央，一動也不動。",
+      "text": "「一結一扣，補好漁網。」你念完牠的真名，牠就想起來怎麼解繩子了，結一個一個鬆開。補網蟹很有禮貌地說了謝謝，然後……又坐回城的正中央，一動也不動。",
       "en": "The ropes are open now. Thank you, says the crab. Then it sits down again.",
       "listen": "thank",
       "next": "b18"
@@ -372,7 +372,7 @@
     "b18": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "那麼，請您退房。",
+      "text": "不客氣。不過，這是我的城，請您退房，好嗎？",
       "en": "Now, please leave.",
       "listen": "please",
       "next": "b19"
@@ -380,27 +380,27 @@
     "b19": {
       "type": "line",
       "speaker": "net-crab",
-      "text": "“No, thank you.”",
+      "text": "“No, thank you.” 不用了，謝謝。",
       "en": "No, thank you.",
       "next": "b20"
     },
     "b20": {
       "type": "line",
       "speaker": "girl",
-      "text": "牠有說謝謝耶。",
+      "text": "牠不肯走，可是牠有說謝謝耶。",
       "en": "It said thank you!",
       "next": "b21"
     },
     "b21": {
       "type": "narration",
-      "text": "水聲變大了。剛才那一陣繩子亂拉，把城弄壞了好幾個地方。安諾舉起手，張開五根手指頭：水離紅布，只剩五步。",
+      "text": "水聲變大了，潮水快要漲到這裡來了。剛才補網蟹亂拉繩子，把城弄壞了好幾個地方。安諾舉起手，張開五根手指頭：「水離紅布只剩五步！」",
       "en": "The water is near. The castle is broken here and there. Five more steps, says Arno.",
       "listen": "near",
       "next": "b22"
     },
     "b22": {
       "type": "choice",
-      "prompt": "來得及修一個地方。先修哪裡？",
+      "prompt": "時間只夠修一個地方。要先修哪裡？",
       "options": [
         {
           "text": "把塌掉的排水溝挖通",
@@ -418,46 +418,46 @@
     },
     "b23a": {
       "type": "narration",
-      "text": "溝通了。第一道淺淺的水流進護城河，繞著城轉了一圈，又乖乖從溝裡流出去。補網蟹把腳縮起來，讓水先過，還跟它點點頭。",
+      "text": "溝挖通了！水流進護城河，繞著城轉了一圈，又從溝裡流出去，沒有撞到城牆。補網蟹把腳縮起來讓水先過，還跟水點點頭。",
       "en": "You open the little river. The water comes in. It goes around. It goes out!",
       "next": "b24"
     },
     "b23b": {
       "type": "narration",
-      "text": "城牆高了一截，好神氣。可是溝塌了，流進來的水出不去，在牆腳邊轉圈圈。最底下那一排方磚，顏色越來越深。",
+      "text": "城牆變高了，好神氣。可是排水溝塌了，水流進來就出不去，在牆腳邊轉圈圈。最底下那一排方磚都泡溼了。",
       "en": "The wall is high now. But the water can't go out. The bricks get wet.",
       "next": "b24"
     },
     "b23c": {
       "type": "narration",
-      "text": "衛兵站得筆直。水從兩邊繞過去，它一步也沒有退。希爾薇看著那顆小石子，認真地說：「盡責。」",
+      "text": "小石子又站好了，水從它兩邊流過去，它一步也沒有退。希爾薇認真地說：「好衛兵！」可是城牆的缺角和塌掉的溝，都來不及修了。",
       "en": "The little guard stands up. The water comes. It does not run away.",
       "next": "b24"
     },
     "b24": {
       "type": "narration",
-      "text": "水舔到了紅布。「上來！」安諾喊。蒂莉手上還捧著一碗沙，她看了城一眼，連碗一起放下。希爾薇也放下手裡的方磚，走在最後面。",
+      "text": "水碰到紅布了。「大家上來！」安諾喊。蒂莉手上還捧著一碗沙，很捨不得，可是規矩是她自己定的，她就把碗放下了。希爾薇也放下手裡的方磚，走在最後面。",
       "en": "The water is on the red cloth. Come up! says Arno. You stop. You all go up.",
       "listen": "stop",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "大家站在石階最上面往下看。沙灘上只剩兩座城，一只湯碗，一隻不怕水的螃蟹。安諾先數人，再數龍，都到齊了，才翻開潮水簿。",
+      "text": "大家走上石階往下看。安諾先數人，再數龍，都到齊了。沙灘上只剩兩座城、一個湯碗，和一隻不怕水的補網蟹。「希爾薇的城有牆又有溝，一定不會倒！」幼龍說。",
       "en": "You look down from the steps. Arno counts. Everyone is here.",
       "listen": "everyone",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
-      "text": "第一個浪，帶走蒂莉的三座圓頂。第二個浪，又帶走三座，一口一座，跟吃點心一樣快。蒂莉咬著嘴唇，沒有出聲。",
+      "text": "第一個浪打上來，沖走了蒂莉的三座圓頂。第二個浪又沖走了三座。蒂莉的城一下子就沒了。她咬著嘴唇，有一點難過。",
       "en": "One wave comes. Three round towers are gone. Two waves. Three more!",
       "listen": "wave",
       "next": "c03"
     },
     "c03": {
       "type": "narration",
-      "text": "方的城多站了一下子。水先走進護城河，走完了才碰到牆。第三個浪沒有找門，直接從牆頂上過去。方磚軟了，一塊靠著一塊，慢慢坐下來。",
+      "text": "希爾薇的方城多站了一下子，因為水先流進護城河，沒有直接撞到牆。可是第三個浪好大，直接從牆頂蓋過去。方磚泡軟了，一塊一塊倒下來。",
       "en": "The square castle stands a little longer. Then a big wave comes. The walls sit down.",
       "listen": "square",
       "next": "c04"
@@ -466,7 +466,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "sad",
-      "text": "……城沒有守住。衛兵很盡責。",
+      "text": "我的城也沒有守住。不過，小石子衛兵很勇敢，它一直站到最後。",
       "en": "We lost the castle. But the guard was good.",
       "listen": "lost",
       "next": "c05"
@@ -474,21 +474,21 @@
     "c05": {
       "type": "line",
       "speaker": "girl",
-      "text": "都倒了！平手！",
+      "text": "兩座城都倒了！那就是平手！",
       "en": "They both fell! Nobody wins!",
       "next": "c06"
     },
     "c06": {
       "type": "line",
       "speaker": "man",
-      "text": "等一下，現在才三點整。那裡……還有一個。",
+      "text": "等一下，現在才剛好三點整。你們看那裡……還有一個沒有倒。",
       "en": "Wait. It is three o'clock now. Look over there!",
       "listen": "three",
       "next": "c07"
     },
     "c07": {
       "type": "narration",
-      "text": "浪退下去，沙灘上平平的，城沒有了。補網蟹坐在正中間，動也沒有動過。牠頭上頂著蒂莉的湯碗，慢慢舉起兩把大鉗子。",
+      "text": "浪退下去，兩座城都不見了，沙灘上平平的。只有補網蟹還坐在正中間，動也沒有動過。牠頭上頂著蒂莉的湯碗，得意地舉起兩把大鉗子。",
       "en": "The water goes back. There is no castle. But the crab is still there! It has a bowl on its head.",
       "listen": "still",
       "next": "c08"
@@ -496,28 +496,28 @@
     "c08": {
       "type": "line",
       "speaker": "net-crab",
-      "text": "“Good house. Very big window.”",
+      "text": "“Good house. Very big window.” 我的房子很好，窗戶特別大！",
       "en": "Good house. Very big window.",
       "next": "c08b"
     },
     "c08b": {
       "type": "line",
       "speaker": "girl",
-      "text": "牠說房子很好，窗戶好大。……牆都沒有了，當然大！",
+      "text": "牠說窗戶好大。……牆都被沖掉了，當然大啊！",
       "en": "No walls! That is a very big window!",
       "next": "c09"
     },
     "c09": {
       "type": "line",
       "speaker": "man",
-      "text": "決鬥書上寫：「還站著的城，算贏。」螃蟹……算不算城？",
+      "text": "決鬥書上寫：「那時候還站著的城，算贏。」現在還沒倒的，只有那隻螃蟹。牠……算不算一座城？",
       "en": "The letter says, the castle must stand. Is a crab a castle?",
       "listen": "stand",
       "next": "c10"
     },
     "c10": {
       "type": "choice",
-      "prompt": "安諾翻了三遍決鬥書，最後把它遞給你：「你說，誰贏？」",
+      "prompt": "安諾把決鬥書翻了三遍，還是不知道該怎麼判，就拿給你看：「你說，是誰贏了？」",
       "options": [
         {
           "text": "補網蟹贏。牠一步也沒有退",
@@ -531,27 +531,27 @@
     },
     "c11a": {
       "type": "narration",
-      "text": "蒂莉和希爾薇互相看了一眼，一起對著沙灘喊：「你的城真好看！」補網蟹把湯碗摘下來，鞠了一個躬，又戴回去。",
+      "text": "規矩說，輸的人要稱讚贏的人。蒂莉和希爾薇互相看了一眼，一起對著沙灘喊：「你的城真好看！」補網蟹把湯碗摘下來，鞠了一個躬，又戴回去。",
       "en": "Tilly and Sylvie look at the crab. Your castle is so pretty! they say.",
       "listen": "pretty",
       "next": "c12"
     },
     "c11b": {
       "type": "narration",
-      "text": "「你的城真好看。」蒂莉說。「你的也是。」希爾薇說。兩個人都說得很真心，因為都是真的。補網蟹在底下等了半天，沒有人誇牠，牠就自己說了一遍。",
+      "text": "「妳的城真好看。」蒂莉說。「妳的也是。」希爾薇說。兩個人都是真心的。補網蟹在底下等了半天，都沒有人稱讚牠，牠就自己稱讚自己。",
       "en": "Your castle is pretty, says Tilly. Yours, too, says Sylvie. My house is pretty, says the crab.",
       "next": "c12"
     },
     "c12": {
       "type": "narration",
-      "text": "傍晚，水退遠了，安諾帶大家下去。補網蟹一鉗一鉗，已經把沙子堆回一座小沙堆。希爾薇在旁邊立了一塊木牌，字寫得很正：「退房時間：中午。」",
+      "text": "傍晚水退了，安諾才帶大家下去。補網蟹又堆了一座小沙堆，舒舒服服地坐在上面，一點也不想走。希爾薇就在旁邊立了一塊木牌，寫得端端正正：「退房時間：中午。」",
       "en": "The water goes away. The crab makes a new house. Sylvie makes a sign. Please leave at noon, it says.",
       "listen": "noon",
       "next": "c13"
     },
     "c13": {
       "type": "narration",
-      "text": "第二天中午，安諾又帶大家去看。夜裡水來過，沙堆是新堆的。木牌、湯碗和小石子衛兵，牠全用繩子綁在身上，一樣也沒丟。木牌上多了一行鉗子刮的字：“Which noon?”",
+      "text": "第二天中午，安諾帶大家再去看，補網蟹還在！牠把木牌、湯碗和小石子衛兵，全用繩子綁在自己身上，一樣也沒有被水沖走。木牌上多了一行鉗子刮的字：“Which noon?”",
       "en": "It is noon. The crab is still there. The sign is on its back. Look, new words! Which noon?",
       "listen": "which",
       "next": "c14"
@@ -559,7 +559,7 @@
     "c14": {
       "type": "line",
       "speaker": "dragon",
-      "text": "牠問，是哪一天的中午。",
+      "text": "牠問，妳寫的「中午」，是哪一天的中午？",
       "en": "It wants to know. Which day?",
       "next": "end"
     },
@@ -567,6 +567,12 @@
       "type": "ending",
       "endingId": "which-noon",
       "title": "哪一天的中午",
+      "thought": {
+        "saw": "圓的沙城和方的沙城，誰可以站到最後？",
+        "guessed": "希爾薇的城有牆又有溝，應該不會倒。",
+        "but": "可是第三個浪好大，直接從牆頂蓋過去，兩座都倒了。",
+        "so": "留到最後的是補網蟹。牠一直坐著不動，連浪也拿牠沒辦法。"
+      },
       "rewards": [
         {
           "kind": "coins",

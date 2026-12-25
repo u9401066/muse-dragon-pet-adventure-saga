@@ -1,0 +1,3226 @@
+{
+  "subject": "english",
+  "grade": 5,
+  "questions": [
+    {
+      "id": "english-g5-text-001",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Nell lost her goat yesterday. She looked behind the barn and by the river, but it was not there. Then she heard a small bell. The goat was in the kitchen! It was eating the bread on the table. Nell was not angry. She laughed and gave it a hug.\nWhere did Nell find the goat?",
+      "choices": [
+        "Under a tree.",
+        "Behind the barn.",
+        "In the kitchen.",
+        "By the river."
+      ],
+      "answer": 2,
+      "explanation": "The goat was in the kitchen，羊在廚房裡。穀倉後面和河邊都找過，可是 it was not there（不在那裡）。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-002",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Nell lost her goat yesterday. She looked behind the barn and by the river, but it was not there. Then she heard a small bell. The goat was in the kitchen! It was eating the bread on the table. Nell was not angry. She laughed and gave it a hug.\nWhat helped Nell find the goat?",
+      "choices": [
+        "The smell of bread.",
+        "A call from the river.",
+        "A mark on the barn.",
+        "The sound of a bell."
+      ],
+      "answer": 3,
+      "explanation": "Then she heard a small bell，她聽見小鈴鐺的聲音，才找到羊。麵包是羊正在吃的東西，文中沒有說 Nell 聞到香味。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-003",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Mr. Reed is a baker. He gets up at three every morning because the bread must be ready at six. He never works on Sundays. On Sundays, he sleeps until nine and then goes fishing with his son. He says, \"Fish don't need an oven, but I do!\"（oven：烤爐）\nWhy does Mr. Reed get up at three?",
+      "choices": [
+        "To go fishing.",
+        "To make bread.",
+        "To buy an oven.",
+        "To wake his son."
+      ],
+      "answer": 1,
+      "explanation": "because the bread must be ready at six，麵包六點要準備好，所以三點就要起床做。釣魚是星期日的事。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-004",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Mr. Reed is a baker. He gets up at three every morning because the bread must be ready at six. He never works on Sundays. On Sundays, he sleeps until nine and then goes fishing with his son. He says, \"Fish don't need an oven, but I do!\"（oven：烤爐）\nWhat does Mr. Reed do on Sunday morning?",
+      "choices": [
+        "He sells bread at six.",
+        "He gets up before his son.",
+        "He goes fishing after nine.",
+        "He bakes bread at three."
+      ],
+      "answer": 2,
+      "explanation": "On Sundays, he sleeps until nine and then goes fishing，睡到九點再去釣魚。He never works on Sundays，所以星期日不烤麵包也不賣麵包。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-005",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "The wind was strong last night, and the big lamp in the harbor went out. Will saw it from his window. He ran to the harbor with a small lamp and stood on the wall. He held the lamp up all night. In the morning, three boats came home.\nWhy did Will take a lamp to the harbor?",
+      "choices": [
+        "To look for his lost boat.",
+        "To say goodbye to the boats.",
+        "To read a book on the wall.",
+        "To show the boats the way."
+      ],
+      "answer": 3,
+      "explanation": "港口的大燈 went out（熄了），船看不見路，所以 Will 整夜舉著小燈。早上有三艘船 came home，表示船靠著光回來了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-006",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "The wind was strong last night, and the big lamp in the harbor went out. Will saw it from his window. He ran to the harbor with a small lamp and stood on the wall. He held the lamp up all night. In the morning, three boats came home.\nWhen did the boats come home?",
+      "choices": [
+        "In the afternoon.",
+        "In the morning.",
+        "In the evening.",
+        "At midnight."
+      ],
+      "answer": 1,
+      "explanation": "In the morning, three boats came home，船是早上回來的。整個晚上（all night）是 Will 舉著燈的時間。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-007",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Dear Mom,\nWe are on a small island now. Our ship is broken, but don't worry. Everyone is safe. The people here are kind, and they are helping us. They eat fish and yellow rice every day. I can come home in ten days. Please keep my bed warm!\nLove, Hugh\nWhat is wrong?",
+      "choices": [
+        "The ship is broken.",
+        "There is no food.",
+        "The people are not kind.",
+        "Hugh is sick."
+      ],
+      "answer": 0,
+      "explanation": "Our ship is broken 是「我們的船壞了」。信裡說 Everyone is safe（大家平安），島上的人很好，也有魚和飯可以吃。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-008",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Dear Mom,\nWe are on a small island now. Our ship is broken, but don't worry. Everyone is safe. The people here are kind, and they are helping us. They eat fish and yellow rice every day. I can come home in ten days. Please keep my bed warm!\nLove, Hugh\nWhich is true about Hugh?",
+      "choices": [
+        "He is making his bed.",
+        "He is home now.",
+        "He is waiting to go home.",
+        "He is alone on the island."
+      ],
+      "answer": 2,
+      "explanation": "I can come home in ten days，十天後才能回家，所以他還在等。信裡用 we 和 everyone，表示他不是一個人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-009",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "It was my first day at the mill. I carried ten bags of flour, and my arms hurt. Then I fell, and one bag opened. I was white from head to foot! Mr. Stone looked at me and said, \"Good morning, little ghost!\" We laughed together. I want to go back tomorrow.（flour：麵粉）\nWhy did Mr. Stone say \"little ghost\"?",
+      "choices": [
+        "The child was all white.",
+        "The child was afraid.",
+        "The child was very quiet.",
+        "The child came at night."
+      ],
+      "answer": 0,
+      "explanation": "袋子破了，麵粉撒在身上，I was white from head to foot（從頭到腳都是白的），看起來像鬼，所以老闆開玩笑。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-010",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "It was my first day at the mill. I carried ten bags of flour, and my arms hurt. Then I fell, and one bag opened. I was white from head to foot! Mr. Stone looked at me and said, \"Good morning, little ghost!\" We laughed together. I want to go back tomorrow.（flour：麵粉）\nHow did the writer feel at the end?",
+      "choices": [
+        "Bored.",
+        "Happy.",
+        "Angry.",
+        "Afraid."
+      ],
+      "answer": 1,
+      "explanation": "We laughed together，又說 I want to go back tomorrow（明天還想再去），表示很開心。手臂痛、跌倒，都沒有讓他討厭這個工作。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-011",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Ember is a young dragon. She can fly very high, but she is afraid of water. One day, a little duck fell into a deep well. Ember looked at the dark water. She closed her eyes, took a deep breath, and put her long tail into the well. The duck climbed up her tail.\nWhat is Ember afraid of?",
+      "choices": [
+        "Flying.",
+        "The dark.",
+        "Ducks.",
+        "Water."
+      ],
+      "answer": 3,
+      "explanation": "she is afraid of water 是「牠怕水」。她飛得很高，不怕飛；dark 是在說水很黑，不是說牠怕黑。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-012",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Ember is a young dragon. She can fly very high, but she is afraid of water. One day, a little duck fell into a deep well. Ember looked at the dark water. She closed her eyes, took a deep breath, and put her long tail into the well. The duck climbed up her tail.\nWhat does this story tell us about Ember?",
+      "choices": [
+        "She is brave when a friend needs help.",
+        "She likes to swim with ducks.",
+        "She is not afraid of water any more.",
+        "She does not look before she acts."
+      ],
+      "answer": 0,
+      "explanation": "Ember 怕水，還是把尾巴放進井裡救小鴨，這就是勇敢。她要 closed her eyes 才敢做，表示心裡仍然怕水，不是不怕了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-013",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Kate sells honey at the market. Last Saturday, she took twenty jars with her. In the morning, she sold only five because it was raining. Then the sun came out, and many people came. At four, Kate had no more honey. She bought a new hat and went home.（jar：罐子）\nHow many jars did Kate sell after the sun came out?",
+      "choices": [
+        "Twenty-five.",
+        "Five.",
+        "Twenty.",
+        "Fifteen."
+      ],
+      "answer": 3,
+      "explanation": "一共帶了 twenty jars，早上賣掉五罐，四點時 no more honey（全賣完了），20－5＝15。二十罐是全部的數量。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-014",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Kate sells honey at the market. Last Saturday, she took twenty jars with her. In the morning, she sold only five because it was raining. Then the sun came out, and many people came. At four, Kate had no more honey. She bought a new hat and went home.（jar：罐子）\nWhy did Kate sell only a few jars in the morning?",
+      "choices": [
+        "It was raining.",
+        "It was too hot.",
+        "She came late.",
+        "The honey was not good."
+      ],
+      "answer": 0,
+      "explanation": "she sold only five because it was raining，because 後面就是原因：下雨。太陽是後來才出來的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-015",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Every Monday is washing day at our house. My sister gets the water, I wash the clothes, and Dad puts them on the line. Last Monday, a strong wind took Dad's shirt away. We looked for it for an hour. Then we saw it. The shirt was on our cow!\nWho washes the clothes?",
+      "choices": [
+        "The writer's sister.",
+        "The writer.",
+        "Dad.",
+        "The cow."
+      ],
+      "answer": 1,
+      "explanation": "I wash the clothes 的 I 就是寫文章的人。sister 負責提水，Dad 負責把衣服掛到繩子上。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-016",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Every Monday is washing day at our house. My sister gets the water, I wash the clothes, and Dad puts them on the line. Last Monday, a strong wind took Dad's shirt away. We looked for it for an hour. Then we saw it. The shirt was on our cow!\nWhat happened to Dad's shirt?",
+      "choices": [
+        "The cow ate it.",
+        "Dad gave it to his cow.",
+        "It fell into the water.",
+        "The wind blew it onto the cow."
+      ],
+      "answer": 3,
+      "explanation": "a strong wind took Dad's shirt away，風把襯衫吹走，最後在牛身上找到。文中沒有說牛吃掉它，也不是爸爸故意給牛穿。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-017",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Ben wanted to go to Green Island. At the harbor, he saw a big boat with a green flag. He got on and fell asleep. When he woke up, the captain said, \"Welcome to Long Bay!\" Ben looked at his ticket again. It said, \"Green Island: RED flag.\"（flag：旗子）\nWhat did Ben do wrong?",
+      "choices": [
+        "He took the wrong boat.",
+        "He lost his ticket.",
+        "He came to the harbor late.",
+        "He forgot to buy a ticket."
+      ],
+      "answer": 0,
+      "explanation": "票上寫 Green Island: RED flag，要坐紅旗的船，Ben 卻上了綠旗的船，所以到了 Long Bay。他有票，也沒有遲到，是沒看清楚旗子的顏色。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-018",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Ben wanted to go to Green Island. At the harbor, he saw a big boat with a green flag. He got on and fell asleep. When he woke up, the captain said, \"Welcome to Long Bay!\" Ben looked at his ticket again. It said, \"Green Island: RED flag.\"（flag：旗子）\nWhy did Ben probably get on that boat?",
+      "choices": [
+        "He wanted to see Long Bay.",
+        "His ticket said \"green flag.\"",
+        "The flag and the island were both \"green.\"",
+        "The captain told him to get on."
+      ],
+      "answer": 2,
+      "explanation": "他要去 Green Island，看到 green flag，就以為是那艘船。票上寫的是 RED flag，他上船前沒有看清楚；船長是到了以後才跟他說話的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-019",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "The old bridge in our village was not safe. Last spring, everyone helped to make a new one. The men cut the wood, the women made strong ropes, and the children brought water and bread. It took thirty days. Now carts can cross the river again, and we have a party there every year.（rope：繩子）\nWhat did the children bring?",
+      "choices": [
+        "Water and bread.",
+        "Ropes.",
+        "Carts.",
+        "Wood."
+      ],
+      "answer": 0,
+      "explanation": "the children brought water and bread，小孩送水和麵包。wood 是男人砍的，ropes 是女人做的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-020",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "The old bridge in our village was not safe. Last spring, everyone helped to make a new one. The men cut the wood, the women made strong ropes, and the children brought water and bread. It took thirty days. Now carts can cross the river again, and we have a party there every year.（rope：繩子）\nWhat is this story mostly about?",
+      "choices": [
+        "People working together.",
+        "A dangerous river.",
+        "A party for children.",
+        "A man and his cart."
+      ],
+      "answer": 0,
+      "explanation": "整篇在說 everyone helped to make a new one，全村一起蓋橋。慶祝會和車子都只在最後提到一下。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-021",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "My grandma's soup is the best in town. People often ask her, \"What do you put in it?\" She only smiles. Yesterday, I watched her in the kitchen. She put in onions, carrots, and fish. Then she closed her eyes and sang to the pot. Now I know the secret!（secret：祕密）\nWhat does the writer think the secret is?",
+      "choices": [
+        "The onions.",
+        "Grandma's song.",
+        "A bigger pot.",
+        "The fish."
+      ],
+      "answer": 1,
+      "explanation": "放完材料以後，奶奶 sang to the pot（對著鍋子唱歌），作者才說 Now I know the secret。洋蔥和魚很多人都會放，不是祕密。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-022",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "My grandma's soup is the best in town. People often ask her, \"What do you put in it?\" She only smiles. Yesterday, I watched her in the kitchen. She put in onions, carrots, and fish. Then she closed her eyes and sang to the pot. Now I know the secret!（secret：祕密）\nWhat does Grandma do when people ask about her soup?",
+      "choices": [
+        "She closes the door.",
+        "She sings to them.",
+        "She tells them everything.",
+        "She smiles."
+      ],
+      "answer": 3,
+      "explanation": "She only smiles 是「她只是笑一笑」，only 表示她沒有說出來。唱歌是在廚房對著鍋子唱，不是唱給別人聽。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-023",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Our horse, Storm, didn't eat anything yesterday morning. Dad looked at his eyes and his feet, but they were fine. Then my little brother said, \"I gave him apples last night.\" \"How many?\" asked Dad. My brother looked at the floor. \"All of them,\" he said.\nWhy didn't Storm eat in the morning?",
+      "choices": [
+        "His feet hurt.",
+        "He had bad eyes.",
+        "He didn't like apples.",
+        "He was too full."
+      ],
+      "answer": 3,
+      "explanation": "弟弟前一晚給牠吃了 All of them（全部的蘋果），馬吃太飽了。爸爸檢查過眼睛和腳，they were fine（都沒問題）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-024",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Our horse, Storm, didn't eat anything yesterday morning. Dad looked at his eyes and his feet, but they were fine. Then my little brother said, \"I gave him apples last night.\" \"How many?\" asked Dad. My brother looked at the floor. \"All of them,\" he said.\nWhy did the little brother look at the floor?",
+      "choices": [
+        "He wanted to look at Storm's feet.",
+        "He knew he did something wrong.",
+        "He could not hear his dad.",
+        "He saw an apple on the floor."
+      ],
+      "answer": 1,
+      "explanation": "爸爸問給了幾顆，他低頭看地板才說 All of them，表示他知道自己做錯了，不好意思。文中沒有說地上有蘋果。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-025",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Tim had an old bucket with a small hole in it. Every day, he carried water home, and half of it fell on the road. One day, his mother showed him the road. There were flowers on one side of it! \"Your bucket did this,\" she said. Tim still uses the old bucket.（bucket：水桶）\nWhy were there flowers on one side of the road?",
+      "choices": [
+        "Tim put the bucket there.",
+        "Tim's mother planted them.",
+        "It rained on that side.",
+        "Water fell there every day."
+      ],
+      "answer": 3,
+      "explanation": "水桶有洞，half of it fell on the road，每天漏出來的水澆在路邊，花就長出來了。媽媽只是帶他去看，不是她種的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-026",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Tim had an old bucket with a small hole in it. Every day, he carried water home, and half of it fell on the road. One day, his mother showed him the road. There were flowers on one side of it! \"Your bucket did this,\" she said. Tim still uses the old bucket.（bucket：水桶）\nWhy does Tim still use the old bucket?",
+      "choices": [
+        "His mother doesn't like flowers.",
+        "He can't find a new one.",
+        "He wants to carry more water.",
+        "He likes what it does for the flowers."
+      ],
+      "answer": 3,
+      "explanation": "媽媽說 Your bucket did this，Tim 知道漏水讓花長大，所以繼續用。漏水的桶子帶回家的水比較少，不是比較多。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-027",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "A baby seal came into the harbor last week. It was thin, and it cried all night. The fishermen gave it small fish every morning. Today, the seal is fat and strong. It doesn't want to leave! It sleeps on Tom's boat, and Tom has to sleep on the beach.（seal：海豹）\nWhat did the fishermen give the seal?",
+      "choices": [
+        "Small fish.",
+        "Warm milk.",
+        "A new boat.",
+        "A blanket."
+      ],
+      "answer": 0,
+      "explanation": "The fishermen gave it small fish every morning，每天早上給牠小魚。文中沒有提到牛奶或毯子。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-028",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "A baby seal came into the harbor last week. It was thin, and it cried all night. The fishermen gave it small fish every morning. Today, the seal is fat and strong. It doesn't want to leave! It sleeps on Tom's boat, and Tom has to sleep on the beach.（seal：海豹）\nWhy does Tom sleep on the beach?",
+      "choices": [
+        "He is waiting for the fishermen.",
+        "The seal is using his boat.",
+        "He likes to look at the stars.",
+        "His boat is broken."
+      ],
+      "answer": 1,
+      "explanation": "It sleeps on Tom's boat，海豹睡在 Tom 的船上，他只好睡沙灘。has to 是「不得不」，不是他喜歡。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-029",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "The sea goes up and down two times every day. When the water is low, you can walk to Bird Rock and pick up shells. But don't stay too long! The water comes back in six hours. Two summers ago, a boy fell asleep there. He had to wait on the rock until midnight.（shell：貝殼）\nWhen can you walk to Bird Rock?",
+      "choices": [
+        "When the water is high.",
+        "Only at midnight.",
+        "When the water is low.",
+        "Only in summer."
+      ],
+      "answer": 2,
+      "explanation": "When the water is low, you can walk to Bird Rock，水位低的時候才能走過去。midnight 是那個男孩等到的時間。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-030",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "The sea goes up and down two times every day. When the water is low, you can walk to Bird Rock and pick up shells. But don't stay too long! The water comes back in six hours. Two summers ago, a boy fell asleep there. He had to wait on the rock until midnight.（shell：貝殼）\nWhy did the boy have to wait on the rock?",
+      "choices": [
+        "His friends told him to stay there.",
+        "He was looking for more shells.",
+        "The rock was too dark to see.",
+        "The water was too high to walk back."
+      ],
+      "answer": 3,
+      "explanation": "他睡著了，The water comes back，水漲回來把路蓋住，所以要等到水又退下去才能走。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-031",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Oscar is a night guard. He walks around the town and says, \"Ten o'clock, and all is well!\" One night, he saw a man at the window of a house. \"Stop!\" said Oscar. The man turned around. \"Please help me,\" he said. \"This is my house, and I can't find my key.\"\nWhy was the man at the window?",
+      "choices": [
+        "He was selling keys.",
+        "He wanted to get into his own house.",
+        "He wanted to steal something.",
+        "He was a night guard, too."
+      ],
+      "answer": 1,
+      "explanation": "男人說 This is my house, and I can't find my key，他沒鑰匙，才想從窗戶進自己的家。Oscar 一開始以為他是小偷，其實不是。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-032",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Oscar is a night guard. He walks around the town and says, \"Ten o'clock, and all is well!\" One night, he saw a man at the window of a house. \"Stop!\" said Oscar. The man turned around. \"Please help me,\" he said. \"This is my house, and I can't find my key.\"\nWhat does Oscar do?",
+      "choices": [
+        "He makes keys.",
+        "He sells windows.",
+        "He guards the town at night.",
+        "He cleans the streets."
+      ],
+      "answer": 2,
+      "explanation": "Oscar is a night guard，guard 是守衛，晚上在城裡巡邏。鑰匙是那個男人找不到的東西。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-033",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Sir Paul has the biggest boots in the castle. One cold morning, he couldn't put his left foot into the boot. He looked inside. A mouse and five babies were sleeping there. Sir Paul put the boot by the fire, and he went to see the king with only one boot on.\nWhat was in the boot?",
+      "choices": [
+        "Some snow.",
+        "A mouse family.",
+        "A sock.",
+        "A letter from the king."
+      ],
+      "answer": 1,
+      "explanation": "A mouse and five babies were sleeping there，老鼠媽媽和五隻寶寶睡在裡面。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-034",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Sir Paul has the biggest boots in the castle. One cold morning, he couldn't put his left foot into the boot. He looked inside. A mouse and five babies were sleeping there. Sir Paul put the boot by the fire, and he went to see the king with only one boot on.\nWhat kind of person is Sir Paul?",
+      "choices": [
+        "Kind.",
+        "Lazy.",
+        "Angry.",
+        "Afraid of mice."
+      ],
+      "answer": 0,
+      "explanation": "他沒有把老鼠趕走，還 put the boot by the fire（把靴子放在火邊）讓牠們溫暖，自己只穿一隻靴子出門，很體貼。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-035",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Every morning, Meg finds six eggs in the hen house. But this week, she found only three each day. On Friday, she got up before the sun and hid behind the door. The dog came in quietly. It took three eggs in its mouth, one by one, and put them in its bed. It wanted to be a mother!\nWhat did Meg want to know?",
+      "choices": [
+        "Who took the eggs.",
+        "When the sun came up.",
+        "Where the hens slept.",
+        "How old the dog was."
+      ],
+      "answer": 0,
+      "explanation": "蛋少了一半，Meg 提早起床躲在門後，就是想看誰拿走了蛋。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-036",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Every morning, Meg finds six eggs in the hen house. But this week, she found only three each day. On Friday, she got up before the sun and hid behind the door. The dog came in quietly. It took three eggs in its mouth, one by one, and put them in its bed. It wanted to be a mother!\nWhat did the dog want to do with the eggs?",
+      "choices": [
+        "Give them to Meg.",
+        "Eat them.",
+        "Keep them warm.",
+        "Play ball with them."
+      ],
+      "answer": 2,
+      "explanation": "牠把蛋放到自己的床上，It wanted to be a mother（想當媽媽），是想像母雞一樣把蛋保暖。用嘴巴叼，不代表要吃。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-037",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "I found a bottle on the beach this morning. There was a letter in it. It said, \"Hello! My name is Nora. I live on an island. I have seven cats but no friends. Do you like cats? Please write back.\" I don't have a boat, but I have a pen and an empty bottle!\nWhat will the writer probably do next?",
+      "choices": [
+        "Look for a cat.",
+        "Write a letter to Nora.",
+        "Give the bottle to a friend.",
+        "Buy a boat."
+      ],
+      "answer": 1,
+      "explanation": "Nora 說 Please write back（請回信），作者說自己有 a pen and an empty bottle（筆和空瓶子），就是準備寫信放進瓶子裡。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-038",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "I found a bottle on the beach this morning. There was a letter in it. It said, \"Hello! My name is Nora. I live on an island. I have seven cats but no friends. Do you like cats? Please write back.\" I don't have a boat, but I have a pen and an empty bottle!\nWhat does Nora want?",
+      "choices": [
+        "A pen.",
+        "Another cat.",
+        "A bottle.",
+        "A friend."
+      ],
+      "answer": 3,
+      "explanation": "I have seven cats but no friends，她有七隻貓，但是沒有朋友。pen 和 bottle 是撿到信的人有的東西。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-039",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "There are four children in the Hill family. Ann washes the dishes, Jack sweeps the floor, and Lily feeds the ducks. Little Max is only two, so he just sings. Today, Jack is sick in bed. Ann is sweeping the floor for him, and Lily is washing the dishes.（sweep：掃）\nWho usually washes the dishes?",
+      "choices": [
+        "Jack.",
+        "Max.",
+        "Ann.",
+        "Lily."
+      ],
+      "answer": 2,
+      "explanation": "usually 是「平常」，Ann washes the dishes 用現在式，表示平常是她洗。Lily is washing 是今天才幫忙的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-040",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "There are four children in the Hill family. Ann washes the dishes, Jack sweeps the floor, and Lily feeds the ducks. Little Max is only two, so he just sings. Today, Jack is sick in bed. Ann is sweeping the floor for him, and Lily is washing the dishes.（sweep：掃）\nWhy is Ann sweeping the floor today?",
+      "choices": [
+        "It is her job every day.",
+        "She doesn't like the dishes.",
+        "Lily asked her to do it.",
+        "Her brother is not well."
+      ],
+      "answer": 3,
+      "explanation": "Jack is sick in bed，平常掃地的 Jack 生病了，所以 Ann is sweeping the floor for him（替他掃）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-041",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "My uncle lives in the mountains with eighty sheep. In winter, there is snow everywhere, and the sheep can't find grass. So every autumn, he walks them down to the green valley. It takes five days. In spring, they walk up again. \"My sheep have two homes,\" he says.（valley：山谷）\nWhere are the sheep in winter?",
+      "choices": [
+        "In the mountains.",
+        "In the valley.",
+        "On a boat.",
+        "In the town."
+      ],
+      "answer": 1,
+      "explanation": "每年秋天，he walks them down to the green valley，所以冬天羊在山谷。山上冬天都是雪，沒有草吃。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-042",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "My uncle lives in the mountains with eighty sheep. In winter, there is snow everywhere, and the sheep can't find grass. So every autumn, he walks them down to the green valley. It takes five days. In spring, they walk up again. \"My sheep have two homes,\" he says.（valley：山谷）\nWhat does \"two homes\" mean?",
+      "choices": [
+        "The sheep are lost every spring.",
+        "The uncle has two houses in town.",
+        "The sheep live in two places in a year.",
+        "Forty sheep live in each house."
+      ],
+      "answer": 2,
+      "explanation": "羊春夏在山上，秋天走到山谷過冬，一年住兩個地方。不是把羊分成兩半，也不是真的有兩間房子。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-043",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Sam wanted to learn to make fishing nets. On the first day, his net looked like a bird's nest, and he threw it on the floor. Old Peter picked it up. \"My first net caught only my own foot,\" he said. Sam laughed and sat down again. Now his nets are strong.（net：漁網）\nWhy did Old Peter talk about his first net?",
+      "choices": [
+        "To show that nets are not useful.",
+        "To sell his net to Sam.",
+        "To say that Sam was too young.",
+        "To make Sam feel better."
+      ],
+      "answer": 3,
+      "explanation": "Sam 很生氣，把網子丟到地上，Peter 說自己第一張網只網到自己的腳，讓他知道大家一開始都做不好，Sam 就笑了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-044",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Sam wanted to learn to make fishing nets. On the first day, his net looked like a bird's nest, and he threw it on the floor. Old Peter picked it up. \"My first net caught only my own foot,\" he said. Sam laughed and sat down again. Now his nets are strong.（net：漁網）\nWhat happened to Sam at last?",
+      "choices": [
+        "He went home and never came back.",
+        "He caught a bird.",
+        "He hurt his foot.",
+        "He learned to make good nets."
+      ],
+      "answer": 3,
+      "explanation": "Now his nets are strong，現在他做的網子很堅固，表示學會了。只網到腳的是 Peter 的第一張網。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-045",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Mr. Gray keeps the lamp on the tower. He has a white cat, and its name is Moon. On clear nights, Moon sleeps on the bed. But when fog comes, Moon runs up the stairs and cries. Then Mr. Gray lights the lamp. \"She is better than a bell,\" he says.（fog：霧）\nWhat does Moon do when fog comes?",
+      "choices": [
+        "She lights the lamp.",
+        "She sleeps on the bed.",
+        "She rings a bell.",
+        "She runs up and cries."
+      ],
+      "answer": 3,
+      "explanation": "when fog comes, Moon runs up the stairs and cries，霧來時牠會跑上樓叫。睡在床上是天氣晴朗的晚上，點燈的是 Mr. Gray。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-046",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Mr. Gray keeps the lamp on the tower. He has a white cat, and its name is Moon. On clear nights, Moon sleeps on the bed. But when fog comes, Moon runs up the stairs and cries. Then Mr. Gray lights the lamp. \"She is better than a bell,\" he says.（fog：霧）\nWhy is Moon \"better than a bell\"?",
+      "choices": [
+        "She is louder than a real bell.",
+        "She looks like the moon.",
+        "She tells Mr. Gray about the fog.",
+        "She sleeps more than Mr. Gray."
+      ],
+      "answer": 2,
+      "explanation": "霧一來，Moon 就叫，提醒 Mr. Gray 點燈，像會自己響的警鈴。這句是在稱讚牠有用，不是說牠的聲音比鈴還大。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-047",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Making bread is easy, but you have to wait. First, put flour, water, and salt in a bowl. Next, push it with your hands for ten minutes. Then cover it and leave it in a warm place for two hours. It gets bigger! Last, bake it until it is brown.（flour：麵粉；bake：烤）\nWhat do you do right after you push it with your hands?",
+      "choices": [
+        "Cover it.",
+        "Bake it.",
+        "Eat it.",
+        "Put in salt."
+      ],
+      "answer": 0,
+      "explanation": "用手揉十分鐘以後，Then cover it，接著要蓋起來。加鹽是第一步，烤是最後一步（Last）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-048",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Making bread is easy, but you have to wait. First, put flour, water, and salt in a bowl. Next, push it with your hands for ten minutes. Then cover it and leave it in a warm place for two hours. It gets bigger! Last, bake it until it is brown.（flour：麵粉；bake：烤）\nWhy do you wait for two hours?",
+      "choices": [
+        "The bowl is too hot.",
+        "The bread needs time to get bigger.",
+        "Your hands need to rest.",
+        "The salt needs time to get wet."
+      ],
+      "answer": 1,
+      "explanation": "放在溫暖的地方兩小時，It gets bigger，讓它變大。文中沒有說是因為手痠或碗太燙。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-049",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "The king was coming to our village! We cleaned the streets, washed the windows, and painted the gate. At noon, a tired man on a brown horse asked for water. We gave him some and said, \"Please go away. The king is coming.\" The man smiled. \"He is here,\" he said.\nWho was the man on the horse?",
+      "choices": [
+        "A painter.",
+        "A farmer from the village.",
+        "The king's cook.",
+        "The king."
+      ],
+      "answer": 3,
+      "explanation": "大家說國王要來了，男人笑著說 He is here（他就在這裡），意思是「我就是」。村民看他又累，又騎普通的棕色馬，才沒認出來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-050",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "The king was coming to our village! We cleaned the streets, washed the windows, and painted the gate. At noon, a tired man on a brown horse asked for water. We gave him some and said, \"Please go away. The king is coming.\" The man smiled. \"He is here,\" he said.\nWhy did the people ask him to go away?",
+      "choices": [
+        "They didn't know who he was.",
+        "They had no water for him.",
+        "They wanted to paint the gate again.",
+        "They were afraid of his horse."
+      ],
+      "answer": 0,
+      "explanation": "他們說 The king is coming，還在等國王，根本不知道他就是國王。水已經給他喝了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-051",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Old sailors look at the sky every day. \"When the evening sky is red, the next day is good,\" they say. \"When the morning sky is red, stay home.\" This morning, the sky was as red as an apple. All the boats are still in the harbor, and it is starting to rain.\nWhy are all the boats still in the harbor?",
+      "choices": [
+        "The evening sky was red.",
+        "The boats are too old.",
+        "The morning sky was red.",
+        "The sailors are sick."
+      ],
+      "answer": 2,
+      "explanation": "今天早上天空很紅，When the morning sky is red, stay home，早上天紅就不出海。傍晚天紅，隔天才是好天氣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-052",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Old sailors look at the sky every day. \"When the evening sky is red, the next day is good,\" they say. \"When the morning sky is red, stay home.\" This morning, the sky was as red as an apple. All the boats are still in the harbor, and it is starting to rain.\nThe sky is red this evening. What do old sailors say about tomorrow?",
+      "choices": [
+        "It will be rainy.",
+        "It will be the same as today.",
+        "It will be good.",
+        "It will be snowy."
+      ],
+      "answer": 2,
+      "explanation": "When the evening sky is red, the next day is good，傍晚的天空紅，隔天天氣好。要分清楚 evening 和 morning。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-053",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Theo never talks much. At the harbor party, everyone was singing, but Theo sat in the corner with a box between his knees. Then the music stopped because the drummer was sick. Theo began to hit the box with his hands. Soon everyone was dancing. \"Who is that boy?\" they asked.（drummer：鼓手）\nWhat did Theo use the box for?",
+      "choices": [
+        "A bag.",
+        "A drum.",
+        "A chair.",
+        "A table."
+      ],
+      "answer": 1,
+      "explanation": "鼓手生病了，Theo began to hit the box with his hands，用手打箱子，把它當成鼓。箱子夾在兩膝中間，他不是坐在上面。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-054",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Theo never talks much. At the harbor party, everyone was singing, but Theo sat in the corner with a box between his knees. Then the music stopped because the drummer was sick. Theo began to hit the box with his hands. Soon everyone was dancing. \"Who is that boy?\" they asked.（drummer：鼓手）\nWhy did the music stop?",
+      "choices": [
+        "Everyone went home.",
+        "Theo was singing.",
+        "The drummer was sick.",
+        "The box was broken."
+      ],
+      "answer": 2,
+      "explanation": "the music stopped because the drummer was sick，because 後面說了原因。Theo 是音樂停了以後才開始打的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-055",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Emma has many apples, but she has no eggs. Mr. Finch has many hens, but he has no apples. Today, Emma took ten apples to Mr. Finch and came home with five eggs. \"No coins, no problem!\" she told her mother. Tonight, they are going to make an apple cake.\nHow many apples did Emma give for one egg?",
+      "choices": [
+        "Two.",
+        "Five.",
+        "Ten.",
+        "One."
+      ],
+      "answer": 0,
+      "explanation": "ten apples 換 five eggs，10÷5＝2，兩顆蘋果換一顆蛋。十是全部的蘋果，五是全部的蛋。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-056",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Emma has many apples, but she has no eggs. Mr. Finch has many hens, but he has no apples. Today, Emma took ten apples to Mr. Finch and came home with five eggs. \"No coins, no problem!\" she told her mother. Tonight, they are going to make an apple cake.\nWhat did Emma bring home?",
+      "choices": [
+        "Apples.",
+        "Coins.",
+        "Eggs.",
+        "Hens."
+      ],
+      "answer": 2,
+      "explanation": "came home with five eggs，帶回家的是五顆蛋。蘋果是她拿去換的，No coins 表示沒有用到錢。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-057",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "There was a boat race in the harbor on Sunday. The red team was first from the start. Near the end, the green team's boy fell into the water. The red team stopped and pulled him up. The blue team passed them and won. But everybody clapped the loudest for the red team.（clap：鼓掌）\nWhich team won the race?",
+      "choices": [
+        "The red team.",
+        "The white team.",
+        "The blue team.",
+        "The green team."
+      ],
+      "answer": 2,
+      "explanation": "The blue team passed them and won，得第一名的是藍隊。紅隊一開始領先，但是停下來救人。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-058",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "There was a boat race in the harbor on Sunday. The red team was first from the start. Near the end, the green team's boy fell into the water. The red team stopped and pulled him up. The blue team passed them and won. But everybody clapped the loudest for the red team.（clap：鼓掌）\nWhy did everybody clap the loudest for the red team?",
+      "choices": [
+        "They were the fastest at the end.",
+        "They fell into the water.",
+        "They helped a boy and lost the race.",
+        "They had the best boat."
+      ],
+      "answer": 2,
+      "explanation": "紅隊本來領先，卻 stopped and pulled him up，為了救人輸掉比賽，大家很佩服。掉進水裡的是綠隊的男孩。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-059",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Rabbits came into Dad's garden every night and ate his carrots. First, he built a fence, but they went under it. Next, he put a dog there, but the dog played with them. Last week, he made a small garden just for the rabbits. Now they don't come to his.（fence：圍籬）\nWhich idea worked?",
+      "choices": [
+        "A fence.",
+        "A garden for the rabbits.",
+        "A dog.",
+        "A bigger garden for Dad."
+      ],
+      "answer": 1,
+      "explanation": "最後做了 a small garden just for the rabbits，Now they don't come to his，兔子就不來了。圍籬被鑽過去，狗跟兔子玩了起來，都沒有用。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-text-060",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Rabbits came into Dad's garden every night and ate his carrots. First, he built a fence, but they went under it. Next, he put a dog there, but the dog played with them. Last week, he made a small garden just for the rabbits. Now they don't come to his.（fence：圍籬）\nWhat was wrong with the fence?",
+      "choices": [
+        "The dog broke it.",
+        "The rabbits went under it.",
+        "It was too far away.",
+        "The rabbits ate it."
+      ],
+      "answer": 1,
+      "explanation": "he built a fence, but they went under it，兔子從下面鑽過去。兔子吃的是紅蘿蔔，不是圍籬。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ae-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-talk-001",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Captain: The wind is too strong today. We can't go out.\nWill: When can we go?\nCaptain: ___",
+      "choices": [
+        "To the next island.",
+        "With my old crew.",
+        "Maybe tomorrow morning.",
+        "It is a big ship."
+      ],
+      "answer": 2,
+      "explanation": "Will 用 When 問時間，所以要回答 Maybe tomorrow morning（也許明天早上）。To the next island 是回答 Where，With my old crew 是回答 Who。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-002",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Woman: Excuse me. Where is the fish market?\nBoy: ___\nWoman: Thank you. I can see it now.",
+      "choices": [
+        "It's next to the harbor gate.",
+        "It has a lot of fish.",
+        "It opens at five.",
+        "I go there every day."
+      ],
+      "answer": 0,
+      "explanation": "Where 問地點，next to the harbor gate（在港口大門旁邊）才是地點。It opens at five 說的是時間。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-003",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Nell: How was your trip to the mountains?\nJack: ___\nNell: That sounds great!",
+      "choices": [
+        "It was fun. I saw a lot of snow.",
+        "It was too long and boring.",
+        "I was sick and stayed in bed.",
+        "I will go there next month."
+      ],
+      "answer": 0,
+      "explanation": "How was your trip 問過去的旅行好不好玩，Nell 最後說 That sounds great，所以是好玩的事。I will go 是還沒去；生病和 boring（無聊）都不會讓人說 great。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-004",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Dad: Did you feed the ducks?\nMeg: Yes, I did.\nDad: What did you give them?\nMeg: ___",
+      "choices": [
+        "They were hungry.",
+        "At seven.",
+        "Some old bread.",
+        "In the pond."
+      ],
+      "answer": 2,
+      "explanation": "What did you give them 問「給牠們什麼」，回答 Some old bread（一些舊麵包）。In the pond 是地方，At seven 是時間。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-005",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Shopkeeper: Can I help you?\nKate: Yes. I'm looking for a warm hat.\nShopkeeper: ___\nKate: Oh, it's nice. I'll take it.",
+      "choices": [
+        "How about this one?",
+        "How are you today?",
+        "I'm looking for one, too.",
+        "Where is your hat?"
+      ],
+      "answer": 0,
+      "explanation": "Kate 後來說 it's nice, I'll take it，表示老闆拿了一頂帽子給她看，說 How about this one（這頂怎麼樣）。How are you 只是問好。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-006",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Ann: What does your father do?\nTim: ___\nAnn: Wow! Can he make a table for me?",
+      "choices": [
+        "He's making dinner.",
+        "He's in the house.",
+        "He's a sailor.（水手）",
+        "He's a carpenter.（木匠）"
+      ],
+      "answer": 3,
+      "explanation": "What does your father do 問職業。Ann 接著請他做桌子，所以是木匠。In the house 是地方，making dinner 是現在在做的事。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-007",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Sam: I can't open this box. It's too hard.\nLily: ___\nSam: Thanks! You're so strong.",
+      "choices": [
+        "Let me sit down.",
+        "Let me try.",
+        "Let me go home.",
+        "Let me close it."
+      ],
+      "answer": 1,
+      "explanation": "Sam 打不開盒子，後來說 You're so strong（你好有力氣），表示 Lily 說 Let me try（讓我試試看），而且打開了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-008",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Mom: Don't forget your coat. It's snowing.\nBen: ___\nMom: Good. And put on your boots, too.",
+      "choices": [
+        "OK. I forgot it.",
+        "Yes, I like snow.",
+        "OK. I have it here.",
+        "No, it isn't."
+      ],
+      "answer": 2,
+      "explanation": "媽媽說 Good，表示 Ben 有帶外套，所以他說 I have it here。I forgot it 是忘了帶，媽媽就不會說 Good 了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-009",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Guard: Whose cart is this?\nFarmer: ___\nGuard: Please move it. It's in front of the gate.",
+      "choices": [
+        "It's mine.",
+        "It's a cart.",
+        "It's full of hay.",
+        "It's me."
+      ],
+      "answer": 0,
+      "explanation": "Whose 問「誰的」，回答 It's mine（是我的）。It's me 是「是我」，用來回答 Who is it。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-010",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Ann: Why are you so wet?\nTom: I fell into the river.\nAnn: Are you OK?\nTom: Yes, but my shoes are gone.\nWhat happened to Tom's shoes?",
+      "choices": [
+        "He gave them to Ann.",
+        "He lost them in the river.",
+        "He put them by the fire.",
+        "He left them at home."
+      ],
+      "answer": 1,
+      "explanation": "Tom 說 I fell into the river，又說 my shoes are gone（不見了），所以鞋子掉在河裡。gone 不是送人，也不是忘在家裡。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-011",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Baker: Two loaves of bread. That's six coins.\nMeg: I only have five.\nBaker: That's OK. Bring me one tomorrow.\nWhat does Meg have to bring tomorrow?（loaf：一條麵包）",
+      "choices": [
+        "One coin.",
+        "Six coins.",
+        "Five coins.",
+        "One loaf of bread."
+      ],
+      "answer": 0,
+      "explanation": "麵包要六枚硬幣，Meg 只有五枚，還差一枚，所以 Bring me one 的 one 是一枚硬幣，不是一條麵包。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-012",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Kit: Is Oscar at home?\nMrs. Hill: No, he's not. He went to the mill.\nKit: When will he be back?\nMrs. Hill: Before dinner.\nWhat can we know?",
+      "choices": [
+        "Mrs. Hill works at the mill.",
+        "Kit went to the mill.",
+        "Oscar is eating dinner.",
+        "Oscar is not at home now."
+      ],
+      "answer": 3,
+      "explanation": "Mrs. Hill 說 No, he's not. He went to the mill，Oscar 去了磨坊，晚餐前才會回來。去磨坊的不是 Kit。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-013",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Will: Let's swim to that rock!\nKate: The sky is getting dark, and the waves are big.\nWill: You're right. ___",
+      "choices": [
+        "Let's swim faster.",
+        "Let's go home.",
+        "Let's go now, then.",
+        "Let's wait on the rock."
+      ],
+      "answer": 1,
+      "explanation": "Kate 說天變黑、浪很大，意思是很危險。Will 說 You're right 表示同意，所以會說 Let's go home，不會再下水。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-014",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Lily: Do you want fish or chicken?\nHugh: ___\nLily: Sorry, there is no more chicken.\nHugh: Then I'll have fish, please.",
+      "choices": [
+        "Yes, please.",
+        "Fish, please.",
+        "Chicken, please.",
+        "No, thank you."
+      ],
+      "answer": 2,
+      "explanation": "Lily 說 there is no more chicken（雞肉沒有了），表示 Hugh 先選了雞肉。or 的問題要選一個，不能只說 Yes。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-015",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Old Peter: How often do you clean your boat?\nTim: ___\nOld Peter: Only once? You should clean it every week.",
+      "choices": [
+        "Two hours.",
+        "Every week.",
+        "Once a month.",
+        "Last Friday."
+      ],
+      "answer": 2,
+      "explanation": "How often 問多久一次。Peter 說 Only once（只有一次）又說應該每週洗，所以答案是 Once a month（一個月一次）。Two hours 是回答 How long。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-016",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Girl: How much are these pears?\nMan: Two coins each.\nGirl: I want four, please.\nHow much does the girl have to pay?（each：每一個）",
+      "choices": [
+        "Eight coins.",
+        "Six coins.",
+        "Four coins.",
+        "Two coins."
+      ],
+      "answer": 0,
+      "explanation": "Two coins each 是一顆兩枚硬幣，I want four 是四顆，2×4＝8。四是梨子的數量，不是價錢；六是把 2 和 4 加起來。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-017",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Ann: I called you, but you didn't answer.\nBen: Sorry! ___\nAnn: Oh, the hammer is very loud.（hammer：鐵鎚）",
+      "choices": [
+        "I was on the hill.",
+        "I was making a chair.",
+        "I was reading a book.",
+        "I was sleeping."
+      ],
+      "answer": 1,
+      "explanation": "Ann 說 the hammer is very loud（鐵鎚很大聲），所以 Ben 正在敲敲打打做椅子，才沒聽到。睡覺和看書都不會用到鐵鎚。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-018",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Dad: Who broke the window?\nJack: It wasn't me. I was at the market.\nLily: It wasn't me. I was with Jack.\nSam: I'm sorry, Dad.\nWho probably broke the window?",
+      "choices": [
+        "Lily.",
+        "Sam.",
+        "Dad.",
+        "Jack."
+      ],
+      "answer": 1,
+      "explanation": "Jack 和 Lily 都說 It wasn't me，而且兩個人都在市集。只有 Sam 說 I'm sorry，所以最可能是他。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-019",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Nell: This soup is cold.\nCook: I'm sorry. ___\nNell: Thank you. That's much better!",
+      "choices": [
+        "I'll give you some ice.",
+        "I'll make it hot for you.",
+        "I like cold soup, too.",
+        "You can go home now."
+      ],
+      "answer": 1,
+      "explanation": "Nell 嫌湯是冷的，後來說 That's much better（好多了），所以廚師幫她重新熱湯。加冰會更冷。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-020",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Kate: I have a letter for Mr. Stone. Is he here?\nBoy: He just went out. ___\nKate: Thank you. It's very important.",
+      "choices": [
+        "He wrote a letter.",
+        "I can give it to you.",
+        "He is Mr. Stone.",
+        "I can give it to him."
+      ],
+      "answer": 3,
+      "explanation": "Mr. Stone 不在，男孩可以幫忙轉交：I can give it to him。信是 Kate 拿來的，不用再給 Kate（you）。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-021",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Tim: My bird can say \"hello.\"\nMeg: Really? Bird, hello!\nBird: Goodbye! Goodbye!\nTim: ___",
+      "choices": [
+        "Birds can never talk.",
+        "Oh no! It said the wrong word.",
+        "See? It said hello.",
+        "Yes, it can swim, too."
+      ],
+      "answer": 1,
+      "explanation": "Tim 說鳥會說 hello，鳥卻說 Goodbye，所以是說錯了（the wrong word）。鳥明明會說話，Birds can never talk 也不對。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-022",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Hugh: May I use your boat tomorrow?\nOld Peter: Can you be back before four?\nHugh: Yes, I can.\nOld Peter: ___",
+      "choices": [
+        "OK. You can use it.",
+        "Yes, I was back at four.",
+        "OK. I'll use your boat.",
+        "No, you can't be late."
+      ],
+      "answer": 0,
+      "explanation": "Peter 只問能不能四點前回來，Hugh 說可以，所以 Peter 答應借他：You can use it。船是 Peter 的，不是 Hugh 的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-023",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Emma: Is that your sister on the wall?\nJack: No. My sister has short hair.\nEmma: Then who is she?\nJack: ___\nEmma: Oh, I want to meet her!",
+      "choices": [
+        "She has long hair.",
+        "She's on the wall.",
+        "She's my little sister.",
+        "She's my cousin Ella."
+      ],
+      "answer": 3,
+      "explanation": "Emma 問 who is she，要回答她是誰。Jack 前面說不是 sister，所以只有 my cousin Ella 對。She has long hair 沒有說出她是誰。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-024",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Man: Can I get to Green Island today?\nSailor: The last boat left at five.\nMan: Oh no! What time is it now?\nSailor: It's five thirty.\nWhat does the man have to do?",
+      "choices": [
+        "Wait thirty minutes.",
+        "Run to the last boat.",
+        "Wait until tomorrow.",
+        "Buy a new clock."
+      ],
+      "answer": 2,
+      "explanation": "最後一班船五點已經 left（開走了），現在五點半，今天沒有船了，只好等明天。thirty 是現在的時間，不是還要等三十分鐘。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-025",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Ann: ___\nBen: I hurt my leg last week.\nAnn: Is it better now?\nBen: Yes, but I still can't run.\nAnn 先問了什麼？",
+      "choices": [
+        "Why didn't you come to the race?",
+        "When is the race?",
+        "Why did you run so fast?",
+        "How did you win the race?"
+      ],
+      "answer": 0,
+      "explanation": "Ben 說上星期腳受傷，現在還不能跑，這是「沒有來比賽」的原因。腳受傷不會是跑得快或贏了的原因。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-026",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Mom: It's your turn to wash the dishes, Will.\nWill: I washed them yesterday.\nMom: Yesterday was Lily's turn.\nWill: I know. She was tired.\nWhat did Will do yesterday?（turn：輪到）",
+      "choices": [
+        "He asked Lily to help him.",
+        "He forgot to wash the dishes.",
+        "He was too tired to work.",
+        "He did Lily's job."
+      ],
+      "answer": 3,
+      "explanation": "昨天輪到 Lily，可是 Will 說 I washed them yesterday，因為 She was tired，所以他幫 Lily 洗。累的是 Lily，不是 Will。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-027",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Guard: You can't bring that dog in.\nWoman: He's not a dog.\nGuard: What is he, then?\nWoman: He's a very small bear.\nGuard: ___",
+      "choices": [
+        "Bears can't come in, either!",
+        "OK. Dogs can come in.",
+        "He is a very big dog.",
+        "I like your dog, too."
+      ],
+      "answer": 0,
+      "explanation": "守衛說狗不能進去，換成熊當然更不行。either 用在否定句，表示「也不」。說狗可以進來，就和第一句相反了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-028",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Sam: I want to buy the red cup.\nKate: But you have only four coins. It's seven.\nSam: Then I'll take the blue one. It's three.\nHow many coins will Sam have after he buys the blue cup?",
+      "choices": [
+        "Three.",
+        "One.",
+        "Four.",
+        "Seven."
+      ],
+      "answer": 1,
+      "explanation": "Sam 有 four coins，藍杯子要 three，4－3＝1，剩一枚。三是藍杯子的價錢，七是紅杯子的價錢。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-029",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Lily: Look! My cake is black.\nTom: Did you watch the fire?\nLily: No, I was talking with Ann.\nTom: Well, the birds will like it.\nWhat does Tom mean?",
+      "choices": [
+        "The cake is good for lunch.",
+        "Ann ate the cake.",
+        "The birds made the cake.",
+        "The cake is not good to eat."
+      ],
+      "answer": 3,
+      "explanation": "蛋糕 black 是烤焦了，Lily 沒有顧著火。the birds will like it 是開玩笑說只有鳥會想吃，意思是人不能吃了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-talk-030",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Oscar: Can you meet me on Tuesday?\nNell: Sorry, I work on Tuesdays and Thursdays.\nOscar: How about Wednesday?\nNell: I have to see my grandma. The day after that… no, wait. Friday is good.\nWhy can't Nell meet Oscar on Thursday?",
+      "choices": [
+        "She doesn't like Thursdays.",
+        "She will meet him on Friday.",
+        "She has to work.",
+        "She has to see her grandma."
+      ],
+      "answer": 2,
+      "explanation": "Nell 說 I work on Tuesdays and Thursdays，星期四要工作。看奶奶是星期三的事，兩天的原因不一樣。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-3",
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g5-chart-001",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "BOATS TODAY\nBird Island: 7:00\nGreen Island: 9:00\nLong Bay: 10:30\nGreen Island: 3:00\nWhat time is the first boat to Green Island?",
+      "choices": [
+        "At 7:00.",
+        "At 10:30.",
+        "At 3:00.",
+        "At 9:00."
+      ],
+      "answer": 3,
+      "explanation": "Green Island 有兩班，9:00 和 3:00，早上的 9:00 比較早。7:00 雖然是最早的船，去的卻是 Bird Island。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-002",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "BOATS TODAY\nBird Island: 7:00\nGreen Island: 9:00\nLong Bay: 10:30\nGreen Island: 3:00\nIt is 9:30 in the morning now. You want to go to Green Island today. What should you do?",
+      "choices": [
+        "Take the 3:00 boat.",
+        "Take the 9:00 boat.",
+        "Come back tomorrow.",
+        "Take the 10:30 boat."
+      ],
+      "answer": 0,
+      "explanation": "現在 9:30，9:00 的船已經開走了，要等 3:00 那一班。10:30 的船去的是 Long Bay，不是 Green Island。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-003",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "WEATHER THIS WEEK\nMonday: sunny\nTuesday: windy\nWednesday: rainy\nThursday: sunny\nFriday: snowy\nHow is the weather on Tuesday?",
+      "choices": [
+        "It's windy.",
+        "It's sunny.",
+        "It's rainy.",
+        "It's snowy."
+      ],
+      "answer": 0,
+      "explanation": "找到 Tuesday（星期二）那一行，是 windy（風大）。Tuesday 和 Thursday 長得像，Thursday 才是 sunny。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-004",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "WEATHER THIS WEEK\nMonday: sunny\nTuesday: windy\nWednesday: rainy\nThursday: sunny\nFriday: snowy\nMom needs two sunny days to dry the fish. Which days can she use?",
+      "choices": [
+        "Monday and Thursday.",
+        "Monday and Tuesday.",
+        "Wednesday and Friday.",
+        "Tuesday and Thursday."
+      ],
+      "answer": 0,
+      "explanation": "sunny 的只有 Monday 和 Thursday 兩天。Tuesday 是 windy，和 Thursday 拼法很像，不要看錯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-005",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "WEATHER THIS WEEK\nMonday: sunny\nTuesday: windy\nWednesday: rainy\nThursday: sunny\nFriday: snowy\nBen says, \"It was rainy yesterday. I hope it's sunny tomorrow.\" What day is it, if he is talking on a day this week?",
+      "choices": [
+        "Thursday.",
+        "Tuesday.",
+        "Wednesday.",
+        "Friday."
+      ],
+      "answer": 0,
+      "explanation": "星期三下雨，Ben 說「昨天下雨」，所以今天是星期四。說「昨天」時要往後推一天，不是下雨的那一天。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-006",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "SHIP \"WHITE BIRD\"\nSalt: 12 bags\nRice: 20 bags\nApples: 8 boxes\nOil: 5 jars\nHow many bags are there?",
+      "choices": [
+        "20.",
+        "45.",
+        "32.",
+        "40."
+      ],
+      "answer": 2,
+      "explanation": "用 bags（袋）裝的有 Salt 12 袋和 Rice 20 袋，一共 32 袋。蘋果是 boxes（箱），油是 jars（罐），不能算進去。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-007",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "The list says: Eggs 30, Cups 12, Hats 6.\nWill opens the box and finds 30 eggs, 10 cups, and 6 hats.\nWhat is missing?（missing：不見的）",
+      "choices": [
+        "Ten cups.",
+        "Nothing.",
+        "Two cups.",
+        "Two hats."
+      ],
+      "answer": 2,
+      "explanation": "清單寫 Cups 12，箱子裡只有 10 個，少了兩個杯子。蛋和帽子的數量都和清單一樣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-008",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "HARBOR RULES\n1. Don't run on the dock.\n2. Don't throw things into the water.\n3. Tie your boat well.\nWho is following the rules?（dock：碼頭；tie：綁）",
+      "choices": [
+        "Kit throws old bread into the water.",
+        "Ben runs to his boat on the dock.",
+        "Lily leaves her boat and doesn't tie it.",
+        "Ann ties her boat with a strong rope."
+      ],
+      "answer": 3,
+      "explanation": "第三條是 Tie your boat well，Ann 把船綁好了。Ben 在碼頭跑、Kit 丟東西到水裡、Lily 沒綁船，都違反規定。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-009",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "JOBS AT THE FARM\nMorning: feed the cows, get the eggs\nAfternoon: wash the horse, cut the grass\nEvening: close the gate, light the lamps\nIt is getting dark. Which job should you do?",
+      "choices": [
+        "Wash the horse.",
+        "Cut the grass.",
+        "Light the lamps.",
+        "Get the eggs."
+      ],
+      "answer": 2,
+      "explanation": "getting dark 是天快黑了，要做 Evening（傍晚）的工作：關門和點燈。拿雞蛋是早上，洗馬和割草是下午。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-010",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "LOST!\nA brown bag with a red star on it.\nThere is a silver key in it.\nPlease take it to Mrs. Hill at the inn.（inn：旅店）\nWhat is in the bag?",
+      "choices": [
+        "A letter to Mrs. Hill.",
+        "A silver key.",
+        "A red star.",
+        "A brown key."
+      ],
+      "answer": 1,
+      "explanation": "There is a silver key in it，袋子裡有一把銀鑰匙。red star 是在袋子「上面」（on it）的圖案，brown 是袋子的顏色。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-011",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "LOST!\nA brown bag with a red star on it.\nThere is a silver key in it.\nPlease take it to Mrs. Hill at the inn.（inn：旅店）\nWhat should you do if you find the bag?",
+      "choices": [
+        "Go to the inn.",
+        "Open the inn door with the key.",
+        "Write a new notice.",
+        "Wait for Mrs. Hill at the market."
+      ],
+      "answer": 0,
+      "explanation": "take it to Mrs. Hill at the inn，要把袋子拿去旅店交給 Mrs. Hill。鑰匙是別人的，不是要你拿去開門。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-012",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "MENU\nFish soup: 5 coins\nBean soup: 3 coins\nBread: 1 coin\nHot milk: 2 coins\nWhat is the cheapest thing on the menu?（cheapest：最便宜的）",
+      "choices": [
+        "Bean soup.",
+        "Bread.",
+        "Fish soup.",
+        "Hot milk."
+      ],
+      "answer": 1,
+      "explanation": "Bread 只要 1 枚硬幣，是最便宜的。Hot milk 要 2 枚，Fish soup 5 枚是最貴的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-013",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "MENU\nFish soup: 5 coins\nBean soup: 3 coins\nBread: 1 coin\nHot milk: 2 coins\nMeg doesn't eat fish. She has five coins and wants soup and a drink. What can she buy?",
+      "choices": [
+        "Fish soup and hot milk.",
+        "Fish soup.",
+        "Bean soup and hot milk.",
+        "Bean soup and bread."
+      ],
+      "answer": 2,
+      "explanation": "她不吃魚，要點 Bean soup（3 枚），再加飲料 Hot milk（2 枚），剛好五枚。Bread 不是飲料。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-014",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "SWIMMING CLASS\nWhen: every Saturday, 2:00 to 3:00\nWhere: the small beach\nWho: children over eight\nBring: a dry shirt\nWho can go to the class?（over eight：超過八歲）",
+      "choices": [
+        "Tim, ten, is free every Saturday.",
+        "Mr. Reed, forty, wants to swim.",
+        "Sam, nine, works on Saturdays from one to four.",
+        "Lily, six, lives by the small beach."
+      ],
+      "answer": 0,
+      "explanation": "要是小孩、超過八歲，星期六兩點有空，Tim 三個都符合。Lily 太小，Sam 那時要工作，Mr. Reed 是大人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-015",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "BOAT TICKETS\nAdults: 6 coins\nChildren: 3 coins\nCarts: 10 coins\nDogs: free\nMr. Hill, his two children, and their dog want to take the boat. They have no cart. How much do they pay?（adult：大人）",
+      "choices": [
+        "12 coins.",
+        "9 coins.",
+        "22 coins.",
+        "15 coins."
+      ],
+      "answer": 0,
+      "explanation": "大人 6 枚，兩個小孩 3＋3＝6 枚，狗免費，一共 12 枚。9 是只算一個小孩，22 是把車子也算進去了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-016",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "BREAD SHOP\nOpen: 6:00 to 2:00\nClosed on Mondays\nMonday is also market day!\nWhen can you buy bread at the shop?",
+      "choices": [
+        "Wednesday at 3:00 in the afternoon.",
+        "Monday at 7:00 in the morning.",
+        "Tuesday at 5:00 in the morning.",
+        "Tuesday at 1:00 in the afternoon."
+      ],
+      "answer": 3,
+      "explanation": "店從早上六點開到下午兩點，星期一休息。星期二下午一點有開；早上五點還沒開，下午三點已經關了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-017",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "DANGER!\nThe ice on the lake is thin.\nPlease use the bridge.\nWhat does this sign want people to do?",
+      "choices": [
+        "Walk over the bridge.",
+        "Swim in the lake.",
+        "Walk over the ice.",
+        "Bring some ice home."
+      ],
+      "answer": 0,
+      "explanation": "ice is thin 是冰很薄，會破掉，所以 use the bridge（走橋）。DANGER 是危險的意思。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-018",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "CLASS JOBS\nAnn: clean the tables (Mon., Wed.)\nBen: clean the tables (Tue., Thu.)\nKit: sweep the floor (every day)\nWhat happens on Wednesday?（sweep：掃）",
+      "choices": [
+        "Only Ann works.",
+        "Ben cleans, and Kit sweeps.",
+        "Ann and Ben clean the tables.",
+        "Ann cleans, and Kit sweeps."
+      ],
+      "answer": 3,
+      "explanation": "Wed. 是星期三，Ann 擦桌子，而 Kit 是 every day（每天）掃地，所以兩個人都要做事。Ben 是星期二和星期四。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-019",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "CLASS JOBS\nAnn: clean the tables (Mon., Wed.)\nBen: clean the tables (Tue., Thu.)\nKit: sweep the floor (every day)\nThe floor is clean today, but the tables are not, because Ann is sick at home. What day can it be?（sweep：掃）",
+      "choices": [
+        "Monday.",
+        "Saturday.",
+        "Tuesday.",
+        "Thursday."
+      ],
+      "answer": 0,
+      "explanation": "because Ann is sick 說出桌子沒擦的原因：該擦的人是 Ann，所以是她負責的星期一或星期三，選項裡只有 Monday。星期二和星期四是 Ben 擦，星期六沒有輪到 Ann。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-020",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "BIG RACE!\nDay: Sunday, May 5\nTime: 10:00\nPlace: Harbor Gate\nBring: your own boat\nWhere is the race?",
+      "choices": [
+        "On Sunday.",
+        "On your own boat.",
+        "At 10:00.",
+        "At Harbor Gate."
+      ],
+      "answer": 3,
+      "explanation": "Where 問地方，看 Place 這一行：Harbor Gate。10:00 是時間，Sunday 是日期。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-021",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "BIG RACE!\nDay: Sunday, May 5\nTime: 10:00\nPlace: Harbor Gate\nBring: your own boat\nToday is Friday, May 3. When is the race?",
+      "choices": [
+        "Tomorrow.",
+        "In two days.",
+        "In five days.",
+        "Next Friday."
+      ],
+      "answer": 1,
+      "explanation": "今天是五月三日，比賽在五月五日，還有兩天，所以是 In two days。May 5 的 5 是日期，不是還要等五天。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-022",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "FROM: Mr. Finch\nTO: Miss Wood, Lamp Street\nIN THE BOX: 6 glass cups\nKEEP DRY. DON'T DROP!\nWho will get the box?（drop：掉）",
+      "choices": [
+        "A cup maker.",
+        "Mr. Finch.",
+        "A lamp shop.",
+        "Miss Wood."
+      ],
+      "answer": 3,
+      "explanation": "TO 後面是收件的人，所以 Miss Wood 會收到。FROM 後面的 Mr. Finch 是寄的人；Lamp Street 是街名，不是店。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-023",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "FROM: Mr. Finch\nTO: Miss Wood, Lamp Street\nIN THE BOX: 6 glass cups\nKEEP DRY. DON'T DROP!\nWhich is the best way to carry the box?（drop：掉）",
+      "choices": [
+        "Put it in the water behind the boat.",
+        "Put a heavy bag on top of it.",
+        "Hold it with two hands and cover it in the rain.",
+        "Throw it up to your friend on the boat."
+      ],
+      "answer": 2,
+      "explanation": "KEEP DRY 是不要弄溼，DON'T DROP 是不要掉到地上，裡面又是 glass（玻璃），所以要雙手拿好、下雨時蓋起來。用丟的、壓重物都會破。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-024",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "SNOW ON THE NORTH ROAD.\nTAKE THE SOUTH ROAD.\nWhich road is open?",
+      "choices": [
+        "No road.",
+        "The south road.",
+        "The north road.",
+        "Both roads."
+      ],
+      "answer": 1,
+      "explanation": "TAKE THE SOUTH ROAD 是「請走南邊的路」。北邊的路有 SNOW（雪），不能走。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-chart-025",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "HEN HOUSE\nMonday: 9 eggs\nTuesday: 7 eggs\nWednesday: 0 eggs\nThursday: 8 eggs\nWhen hens are afraid, they don't give eggs. One day, a fox came near them. Which day was it, probably?（fox：狐狸）",
+      "choices": [
+        "Tuesday.",
+        "Monday.",
+        "Wednesday.",
+        "Thursday."
+      ],
+      "answer": 2,
+      "explanation": "母雞害怕時 don't give eggs（不下蛋），星期三是 0 eggs，所以狐狸最可能是那天來的。Tuesday 只少了兩顆，差別不大。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-III-1",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-001",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "哪一個順序最合理？\n① Then I washed my face.\n② Last, I ate breakfast.\n③ First, I got out of bed.",
+      "choices": [
+        "② → ① → ③",
+        "③ → ② → ①",
+        "① → ③ → ②",
+        "③ → ① → ②"
+      ],
+      "answer": 3,
+      "explanation": "First（首先）、Then（然後）、Last（最後）說出了順序，所以是起床、洗臉、吃早餐。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-002",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "哪一個順序最合理？\n① We ate it for dinner.\n② Dad caught a big fish.\n③ Mom cooked it.",
+      "choices": [
+        "② → ③ → ①",
+        "② → ① → ③",
+        "① → ③ → ②",
+        "③ → ② → ①"
+      ],
+      "answer": 0,
+      "explanation": "it 指的是那條大魚，要先 caught（抓到），才能 cooked（煮），最後才 ate（吃）。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-003",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "買東西的對話，哪一個順序最合理？\n① Here you are. Thank you!\n② It's two coins.\n③ How much is the candle?（蠟燭）",
+      "choices": [
+        "③ → ① → ②",
+        "② → ③ → ①",
+        "① → ② → ③",
+        "③ → ② → ①"
+      ],
+      "answer": 3,
+      "explanation": "先問 How much（多少錢），對方說 two coins，最後付錢，說 Here you are。還沒聽到價錢，不會先付錢。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-004",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "The baby bird is hungry. ___ Now it is sleeping.\n空格要放哪一句？",
+      "choices": [
+        "It can't find its mother.",
+        "It is a sunny day.",
+        "Its mother gives it a worm.",
+        "It doesn't like its nest."
+      ],
+      "answer": 2,
+      "explanation": "小鳥本來餓，後來睡著了，中間應該是吃到東西：媽媽給牠 worm（蟲）。找不到媽媽，就不會安心睡覺。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-005",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "It is very cold today. ___ He looks like a big bear!\n空格要放哪一句？",
+      "choices": [
+        "Dad likes honey and fish.",
+        "Dad is swimming in the sea.",
+        "Dad is wearing three coats.",
+        "Dad has a little brother."
+      ],
+      "answer": 2,
+      "explanation": "天氣很冷，穿 three coats（三件外套）看起來胖胖的，才像一隻大熊。吃蜂蜜和冷天沒有關係。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-006",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "種東西的步驟，哪一個順序最合理？\n① A green leaf came up.\n② I gave it water every day.\n③ I put a bean in the ground.",
+      "choices": [
+        "② → ③ → ①",
+        "③ → ② → ①",
+        "① → ② → ③",
+        "③ → ① → ②"
+      ],
+      "answer": 1,
+      "explanation": "先把豆子種下去，it 指的就是那顆豆子，然後每天澆水，最後長出葉子。還沒種，就沒有東西可以澆水。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-007",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Kate has a new kitten. ___ So she calls it Snow.\n空格要放哪一句？（kitten：小貓）",
+      "choices": [
+        "It is under the bed.",
+        "It is very fast.",
+        "It is all white.",
+        "It likes milk."
+      ],
+      "answer": 2,
+      "explanation": "So（所以）前面要放原因。小貓全身白，才會叫 Snow（雪）。牛奶也是白的，但是「喜歡喝牛奶」不能解釋這個名字。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-008",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "哪一個順序最合理？\n① He opened the door, but nobody was there.\n② Someone knocked on the door.\n③ \"Who is it?\" asked Hugh from his bed.\n④ Then he heard a cat at his feet.（knock：敲）",
+      "choices": [
+        "① → ② → ③ → ④",
+        "③ → ② → ④ → ①",
+        "② → ① → ③ → ④",
+        "② → ③ → ① → ④"
+      ],
+      "answer": 3,
+      "explanation": "有人敲門，Hugh 問是誰，開門卻沒看到人，最後才聽見腳邊的貓。③ 的 Hugh 還在床上，所以要放在開門以前。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-009",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "哪一個順序最合理？\n① She fell asleep on the grass.\n② It was hot, so Lily sat under a tree.\n③ When she woke up, it was dark.\n④ She ran home as fast as she could.",
+      "choices": [
+        "② → ① → ③ → ④",
+        "② → ③ → ① → ④",
+        "② → ① → ④ → ③",
+        "① → ② → ③ → ④"
+      ],
+      "answer": 0,
+      "explanation": "先坐到樹下，睡著，醒來發現天黑了，才跑回家。① 的 She 前面要先出現 Lily；要先 fell asleep 才會 woke up。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-010",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "哪一個順序最合理？\n① The old man thanked him and gave him an apple.\n② An old man dropped his bag on the road.\n③ Will picked it up for him.",
+      "choices": [
+        "② → ① → ③",
+        "② → ③ → ①",
+        "① → ③ → ②",
+        "③ → ② → ①"
+      ],
+      "answer": 1,
+      "explanation": "it 指的是 bag，要先掉下來，才能撿起來。The old man 用 The，表示前面已經出現過 An old man；得到幫忙以後才道謝。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-011",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "哪一個順序最合理？\n① But the boat did not move.\n② \"You forgot to untie it!\" said his sister.\n③ Sam sat in the boat and pulled the oars.（untie：解開；oar：船槳）",
+      "choices": [
+        "② → ③ → ①",
+        "③ → ② → ①",
+        "① → ③ → ②",
+        "③ → ① → ②"
+      ],
+      "answer": 3,
+      "explanation": "Sam 開始划船，But（可是）船沒有動，這時姊妹才說出原因：忘了解開繩子。你要先知道船不動，她的話才有意思。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-012",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "哪一個順序最合理？\n① So she made a new one from an old shirt.\n② Nell's doll had no dress.\n③ Now the doll and Nell's brother look the same!\n④ The shirt was her brother's.（doll：娃娃）",
+      "choices": [
+        "② → ① → ④ → ③",
+        "② → ④ → ① → ③",
+        "② → ③ → ① → ④",
+        "① → ② → ③ → ④"
+      ],
+      "answer": 0,
+      "explanation": "娃娃沒有衣服，So 她用舊襯衫做了一件。The shirt was her brother's 說明那件襯衫是誰的，所以最後娃娃和哥哥看起來一樣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-013",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Tom planted a tree when he was five. ___ Now it is taller than the house.\n空格要放哪一句？",
+      "choices": [
+        "It was near the river last year.",
+        "It got bigger every year.",
+        "He was afraid of tall trees.",
+        "He cut it down the next day."
+      ],
+      "answer": 1,
+      "explanation": "從種下去到比房子還高，中間應該是 It got bigger every year（每年都長大）。隔天就砍掉，樹就不會長高了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-014",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "We wanted to have lunch on the beach. ___ So we ate in the boat house.\n空格要放哪一句？",
+      "choices": [
+        "We were not hungry.",
+        "But it started to rain.",
+        "The beach was very beautiful.",
+        "And the sun was warm."
+      ],
+      "answer": 1,
+      "explanation": "本來要在沙灘吃，後來改到船屋裡，中間要有改變的原因：But it started to rain（可是下雨了）。不餓的話，就不會吃了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-015",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "The letter was very short. It said only, \"Come home.\" ___ She put on her coat and left at once.\n空格要放哪一句？",
+      "choices": [
+        "Ann was at home with Mom.",
+        "Ann read it two times.",
+        "Ann wrote a long letter.",
+        "Ann didn't open it."
+      ],
+      "answer": 1,
+      "explanation": "後面的 She 需要先有名字，而且看了信才會馬上出門，所以是 Ann read it two times（讀了兩遍）。沒打開信，就不知道要回家。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-016",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Ben gets up early on market days. ___ After that, he puts the vegetables on the cart.\n空格要放哪一句？",
+      "choices": [
+        "Last, he goes to bed.",
+        "He sleeps until noon.",
+        "First, he feeds the horse.",
+        "Then, he sells all the vegetables."
+      ],
+      "answer": 2,
+      "explanation": "After that（在那之後）前面要放先做的事，所以是 First, he feeds the horse。菜還沒放上車，不可能先賣完。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-017",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Grandpa can't hear well. ___ \"No, I don't want any bread,\" he said.\n放哪一句，才看得出爺爺聽錯了？",
+      "choices": [
+        "I asked, \"Do you want bread?\"",
+        "I gave him some milk.",
+        "I said, \"Good night, Grandpa.\"",
+        "I asked, \"Can I go to bed?\""
+      ],
+      "answer": 3,
+      "explanation": "Grandpa 耳朵不好，把 bed（床）聽成 bread（麵包）了。如果真的問他要不要麵包，他的回答就很正常，沒有聽錯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-018",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "哪一個順序最合理？\nA: Can I help you?\n① Yes, we do. Here you are.\n② Yes. Do you have any blue cups?\n③ They're beautiful! I'll take two.",
+      "choices": [
+        "② → ③ → ①",
+        "② → ① → ③",
+        "③ → ② → ①",
+        "① → ② → ③"
+      ],
+      "answer": 1,
+      "explanation": "客人先問有沒有藍杯子（Do you have…?），店員回答 Yes, we do 並拿給他看，客人看了才說漂亮、要買兩個。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-019",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "哪一句「不應該」放在這段話裡？\n① Our cow is named Daisy. ② She gives us milk every morning. ③ The harbor is far from here. ④ We make cheese from her milk.",
+      "choices": [
+        "①",
+        "②",
+        "③",
+        "④"
+      ],
+      "answer": 2,
+      "explanation": "①②④ 都在說母牛 Daisy 和牠的牛奶，③ 突然說港口很遠，和其他句子沒有關係。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-020",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "This is how we find the way at night. ___ Then we look for the brightest star above it. That star is always in the north.\n空格要放哪一句？（brightest：最亮的）",
+      "choices": [
+        "We can't see any stars at night.",
+        "First, we find the top of the hill.",
+        "Last, we go to sleep on the hill.",
+        "The sun comes up in the east."
+      ],
+      "answer": 1,
+      "explanation": "Then 前面應該是 First，而且 above it（在它上面）的 it 要有東西可以指，就是 the top of the hill（山頂）。看不到星星，就沒辦法用這個方法了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-021",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "哪一個順序最合理？\n① \"It isn't a stone,\" she said. \"It has legs!\"\n② Meg sat down on a big stone by the sea.\n③ The stone began to walk.\n④ She jumped up and looked at it again.（stone：石頭）",
+      "choices": [
+        "② → ④ → ① → ③",
+        "② → ① → ③ → ④",
+        "② → ③ → ④ → ①",
+        "③ → ② → ④ → ①"
+      ],
+      "answer": 2,
+      "explanation": "Meg 先坐下，「石頭」動了起來，她才跳起來再看一次，最後發現它有腳。④ 的 again 表示前面已經看過，① 是看清楚以後說的話。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-022",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "哪一個順序最合理？\n① The next morning, there were small feet marks in it.\n② That night, it snowed.\n③ We followed them to the barn and found a baby fox.\n④ We heard a strange cry before we went to bed.（strange：奇怪的）",
+      "choices": [
+        "④ → ① → ② → ③",
+        "① → ③ → ④ → ②",
+        "② → ④ → ③ → ①",
+        "④ → ② → ① → ③"
+      ],
+      "answer": 3,
+      "explanation": "睡前聽到叫聲，That night 下雪，The next morning 雪裡有腳印（in it 的 it 是雪），跟著腳印（them）走才找到小狐狸。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-023",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Everyone in town says Mr. Black is not friendly. He never says hello. ___ Now I know he just can't hear us.\n空格要放哪一句？",
+      "choices": [
+        "Yesterday, I wrote \"hello\" on paper, and he smiled.",
+        "Yesterday, he said hello to all of us.",
+        "He has a big black dog in his garden.",
+        "People in town don't like his house."
+      ],
+      "answer": 0,
+      "explanation": "後面說「現在我知道他只是聽不見」，所以中間要有發現的經過：寫字給他看，他就笑了。如果他昨天跟大家打招呼，就和 never says hello 相反。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-024",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "哪一句「不應該」放在這段話裡？\n① Tim's boat had a hole in it. ② Water came in very fast. ③ He put his hat in the hole. ④ He sold the boat last year. ⑤ Then he rowed back to the harbor.（row：划船）",
+      "choices": [
+        "③",
+        "⑤",
+        "②",
+        "④"
+      ],
+      "answer": 3,
+      "explanation": "其他句子說的是同一天船破洞、進水、塞住洞、划回港口。④ 說船去年就賣掉了，他就不可能再划這艘船。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g5-order-025",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "I thought the bread was for me, so I ate it. ___ \"That was for the ducks,\" she said. \"It was five days old!\"\n空格要放哪一句？",
+      "choices": [
+        "Then the ducks came in.",
+        "Then Grandma came in and laughed.",
+        "I gave the bread to Grandma.",
+        "I was still hungry after that."
+      ],
+      "answer": 1,
+      "explanation": "後面的 she said 需要一個會說話的女生，所以是 Grandma came in。麵包已經吃掉了，不能再給 Grandma；鴨子不會說話。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "D-III-2",
+        "D-III-3"
+      ]
+    }
+  ]
+}

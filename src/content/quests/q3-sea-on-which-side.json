@@ -7,7 +7,7 @@
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "瑪莎",
-  "note": "瑪莎想去找妹妹。她記得海在左手邊，漢克記得海在右手邊。回家的路，到底怎麼走？",
+  "note": "瑪莎想去找妹妹珂拉。她記得海在左手邊，丈夫漢克卻記得海在右手邊。到底誰說得對？路又該怎麼走？",
   "needs": [
     "done:ch-g3-harbor-bowl"
   ],
@@ -21,18 +21,18 @@
       "object": "martha",
       "at": "a01",
       "until": "b01",
-      "objective": "瑪莎收好了一個布包，聽聽她要去哪裡"
+      "objective": "瑪莎收好了一個布包，去問她要去哪裡"
     },
     {
       "object": "hank",
       "at": "b01",
       "until": "c01",
-      "objective": "到棧橋問漢克，海到底在哪一邊"
+      "objective": "到棧橋問漢克，走那條路的時候，海到底在哪一邊"
     },
     {
       "object": "bare-sign",
       "at": "c01",
-      "objective": "瑪莎往東邊的路口去了，跟上去"
+      "objective": "瑪莎自己往東邊的路口去了，快跟上去"
     }
   ],
   "adds": [
@@ -47,7 +47,7 @@
       ],
       "when": "before",
       "talk": [
-        "木牌立在往東的路口，一個字也沒有。木頭還很新，像是有人立好了，才發現不知道該寫什麼。"
+        "木牌立在往東的路口，木頭還很新，上面一個字也沒有。立牌子的人還不知道該寫什麼。"
       ]
     },
     {
@@ -61,9 +61,9 @@
       ],
       "when": "after",
       "talk": [
-        "正面：「往東，有蘆花的（　　）渡口。海在右手邊。」空著的地方，等想起來再刻。",
+        "正面寫著：「往東，有蘆花的（　　）渡口。海在右手邊。」空著的地方，等瑪莎想起渡口的名字，再刻上去。",
         "背面：“Cora, keep the sea on your left.”",
-        "木牌腳下壓著一雙厚襪子，用油布包得好好的。"
+        "木牌底下放著一雙厚襪子，用油布包得好好的。那是瑪莎留給珂拉的。"
       ]
     }
   ],
@@ -71,16 +71,16 @@
     {
       "object": "martha",
       "talk": [
-        "布包拆開了，碗擺回靠門的位子。襪子我留在路牌那裡，走遠路的人用得到。",
-        "左手邊，右手邊，我和漢克都沒記錯。你看，兩個人都對，也會吵一整天。",
-        "哪天你們往東邊去，記得來敲門。靴子我沒有收。"
+        "布包我拆開了，珂拉的碗擺回靠門的位子。襪子我留在路牌底下，走遠路的人用得到。",
+        "我說左手邊，漢克說右手邊，結果兩個人都沒記錯。你看，兩個人都對，也可以吵一整天。",
+        "哪天路通了，你們要往東邊去，記得來敲門叫我。我的靴子一直擺在外面，沒有收。"
       ]
     },
     {
       "object": "hank",
       "talk": [
-        "每天敲完鐘，我就走到東邊路口，把路牌上的鹽擦掉。海風一吹，字就糊了。",
-        "那天在渡口，她妹妹說我遲到。現在換她遲到了。沒關係，我等過更久的船。"
+        "每天敲完鐘，我就走到東邊路口，把路牌上的鹽擦掉。海風帶著鹽，擦慢了，字就看不清楚。",
+        "那天我去渡口接瑪莎，珂拉說我遲到。現在換她遲到了。沒關係，我會等她。"
       ]
     }
   ],
@@ -91,7 +91,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "瑪莎把一只布包放在桌上，解開，又綁好。裡頭有一雙厚襪子、一條魚乾，還有刻著「四」的那只碗。桌邊的凳子上，擺著她出遠門才穿的靴子。",
+      "text": "旅店的桌上放著一個布包，瑪莎把它解開，又重新綁好。裡面有一雙厚襪子、一條魚乾，還有妹妹珂拉的那個碗。凳子旁邊擺著她出遠門才穿的靴子。",
       "en": "Martha has a small bag. There are socks and dried fish in it. Her sister's bowl is there, too.",
       "listen": "bag",
       "next": "a02"
@@ -99,7 +99,7 @@
     "a02": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "我想去找珂拉。布包三天前就收好了，每天早上，我都走到門口。",
+      "text": "我想起妹妹珂拉以後，就一直想去找她。布包三天前就收好了，每天早上我都走到門口，又走回來。",
       "en": "I want to find Cora. Every morning, I walk to the door.",
       "listen": "find",
       "next": "a03"
@@ -107,7 +107,7 @@
     "a03": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "可是往哪裡走呢？我只記得離開家的那幾天，海一直在我左手邊。",
+      "text": "因為我不知道該往哪裡走。我和珂拉老家的那個渡口，名字不見了。我只記得嫁過來的那幾天，海一直在我的左手邊。",
       "en": "But which way? I only remember this. The sea was on my left.",
       "listen": "left",
       "next": "a04"
@@ -115,7 +115,7 @@
     "a04": {
       "type": "line",
       "speaker": "girl",
-      "text": "爸爸說是右手邊！他們昨天說這件事，說到湯都忘了放鹽。",
+      "text": "可是爸爸說，海在右手邊！他們昨天為了這件事吵了好久，連湯都忘了放鹽。",
       "en": "Dad says no. Not on the left. On the right! They forgot the salt.",
       "listen": "right",
       "next": "a05"
@@ -123,34 +123,34 @@
     "a05": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "我看了三天的海，怎麼會記錯？去問漢克，叫他想清楚再說。",
+      "text": "我坐在驢車上，看了三天的海，怎麼會記錯？你們去問問漢克，叫他想清楚再說。",
       "en": "I looked at the sea for three days. Go and ask Hank again.",
       "next": "b01"
     },
     "b01": {
       "type": "line",
       "speaker": "sailor",
-      "text": "右手邊。左邊是山坡，右邊是海，每一步都是。我記得清清楚楚。",
+      "text": "你們說去渡口的那條路啊？海在右手邊，左邊是山坡，走到哪裡都是這樣。我記得清清楚楚，不會錯的！",
       "en": "It was on the right. I am very sure. I remember it well.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "左邊，右邊。有一個人說錯了？",
+      "text": "瑪莎說左邊，你說右邊。那一定有一個人說錯了，對不對？",
       "en": "Left or right? Is one of them wrong?",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
-      "text": "漢克沒有回答。他掏出一本更舊的簿子，翻到四百零五年，安諾出生的前一年。這幾頁的字本來也白了，那晚鐘響過才回來。只剩渡口的名字，還空著小小一塊。",
+      "text": "漢克也想弄明白。他拿出一本很舊的簿子，翻到四百零五年，就是他去接瑪莎的那一年。這幾頁的字本來都變白了，那天晚上鐘聲響過，字才回來。只有渡口的名字，還是空白的。",
       "en": "Hank opens a very old book. The words were gone. The bell brought them back. Only one name is still gone.",
       "next": "p01"
     },
     "p01": {
       "type": "passage",
       "title": "接瑪莎的那幾天",
-      "text": "四百零五年，十月二日\n請了七天假，去渡口接瑪莎。等她來了，我們就結婚。歐文笑我，兩隻鞋子穿反了。\n出了港口，一直往東走。左邊是山坡，右邊是海。晚上住在牧羊人的草棚裡，聽了一整夜的浪。\n\n十月三日\n還是往東。海還在右邊，跟著它走，怎麼走都走不丟。中午坐在石頭上吃魚乾，海鷗分走了一半。\n\n十月四日\n中午走到渡口。兩岸都是蘆花，白得像下過雪。瑪莎的妹妹坐在木樁上等我。她八歲，綁著辮子，拿一根蘆花當旗子揮。\n她說：「你遲到了。」\n我說：「信上寫中午，現在就是中午。」\n她說：「我姊姊天一亮就站在門口了。」\n\n十月六日\n回家。瑪莎坐在驢車上，我牽著驢子，走原來那條路。她妹妹跟著車子跑了好遠，一路唱歌。她唱得好慢，驢車都轉彎了，她才唱完一句。\n瑪莎說，海風一直吹著她同一邊的臉，那一邊都吹紅了。\n\n十月八日\n中午到家。瑪莎放下行李，頭一件事就是在門邊擺一張凳子。她說：「我妹妹以後會常來。她總是晚到，坐那裡最好。」",
+      "text": "四百零五年，十月二日\n請了七天假，去渡口接瑪莎。等她來了，我們就結婚。歐文笑我，兩隻鞋子穿反了。\n出了港口，一直往東走。左邊是山坡，右邊是海。晚上住在牧羊人的草棚裡，聽了一整夜的浪。\n\n十月三日\n還是往東。海還在右邊，跟著海走，怎麼走都不會迷路。中午坐在石頭上吃魚乾，海鷗分走了一半。\n\n十月四日\n中午走到渡口。兩岸都是蘆花，白得像下過雪。瑪莎的妹妹坐在木樁上等我。她八歲，綁著辮子，拿一根蘆花當旗子揮。\n她說：「你遲到了。」\n我說：「信上寫中午，現在就是中午。」\n她說：「我姊姊天一亮就站在門口了。」\n\n十月六日\n回家。瑪莎坐在驢車上，我牽著驢子，走原來那條路。她妹妹跟著車子跑了好遠，一路唱歌。她唱得好慢，驢車都轉彎了，她才唱完一句。\n瑪莎說，海風一直吹著她同一邊的臉，那一邊都吹紅了。\n\n十月八日\n中午到家。瑪莎放下行李，第一件事就是在門邊擺一張凳子。她說：「我妹妹以後會常來。她總是晚到，坐那裡最好。」",
       "glossary": [
         {
           "word": "渡口",
@@ -218,7 +218,7 @@
     },
     "b04": {
       "type": "narration",
-      "text": "漢克站起來，臉朝著東，伸出右手，摸到了海風。然後他慢慢轉過身，臉朝著西。海風換到了他的左手上。",
+      "text": "漢克想試試看。他站起來，臉朝著東邊，海風吹在他的右手上。接著他轉過身，臉朝著西邊，海風就換到他的左手上了。",
       "en": "Hank looks east. The sea is on his right. He turns around. Now the sea is on his left.",
       "listen": "sea",
       "next": "b05"
@@ -227,21 +227,21 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "surprised",
-      "text": "我是去，她是來。我們走的，本來就是同一條路。",
+      "text": "我懂了！我記得的是往東去接她的時候，她記得的是往西嫁過來的時候。我們走的是同一條路，只是方向相反！",
       "en": "I was going there. She was coming here. It was the same road.",
       "listen": "same",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "往東的路口有一塊沒有字的木牌。瑪莎已經站在那裡，背著布包，臉朝著東，海在她的右手邊。漢克追上來，手裡抓著她忘了帶的圍巾。",
+      "text": "你們趕到往東的路口，那裡立著一塊沒有字的木牌。瑪莎已經背著布包站在那裡，臉朝著東邊，海在她的右手邊。漢克也跑來了，手裡抓著她忘了帶的圍巾。",
       "en": "Martha stands by the road. The sea is on her right. Hank runs to her. He has her scarf.",
       "next": "c02"
     },
     "c02": {
       "type": "line",
       "speaker": "finn",
-      "text": "“Wait!” 我走過這條路。走了兩天，後面就沒有路了，全是白的。",
+      "text": "“Wait!” 先不要走！我找珂拉的時候，走過這條路。走了兩天，前面就沒有路了，山和海都不見了，全是一片白。",
       "en": "Wait! I walked on this road for two days. Then I saw only white.",
       "listen": "road",
       "next": "c03"
@@ -250,13 +250,13 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "總有一天會有路的。到了那一天，我陪你走。",
+      "text": "瑪莎，現在過不去，可是我們會想辦法把路找回來。等路通了，我陪妳一起走。",
       "en": "One day there will be a road. I will walk with you.",
       "next": "c04"
     },
     "c04": {
       "type": "narration",
-      "text": "瑪莎望著東邊，站了很久，才把布包放下來。她說一句，你就用炭筆在木牌上寫一句，芬恩照著刻：「往東，有蘆花的渡口。海在右手邊。」渡口的名字，先空著。",
+      "text": "瑪莎望著東邊，過了好一會兒，才把布包放下來。她決定先做一塊路牌。她說一句，你用炭筆寫一句，賣貨的芬恩再照著刻：「往東，有蘆花的渡口。海在右手邊。」渡口的名字先空著。",
       "en": "Martha puts down her bag. You write on the sign. Finn cuts the words. Go east. Keep the sea on your right.",
       "listen": "sign",
       "next": "c05"
@@ -264,13 +264,13 @@
     "c05": {
       "type": "line",
       "speaker": "finn",
-      "text": "背面給從東邊來的人看。珂拉走過來的時候，該寫哪一邊？",
+      "text": "正面是給往東走的人看的。背面要給珂拉看，她會從東邊走過來。那背面該寫，海在哪一邊？",
       "en": "The back is for Cora. She will come from the east. What do I write?",
       "next": "c06"
     },
     "c06": {
       "type": "choice",
-      "prompt": "芬恩拿著刻刀，等你先用炭筆寫好背面的字。你要寫……",
+      "prompt": "芬恩拿著刻刀，等你先用炭筆在背面寫好字。珂拉從東邊走來，要讓她看懂，你要寫……",
       "options": [
         {
           "text": "Keep the sea on your left.",
@@ -286,20 +286,20 @@
       "type": "line",
       "speaker": "finn",
       "expr": "smile",
-      "text": "“Yes, on your left!” 瑪莎就是這樣走來的，她一點也沒記錯。",
+      "text": "“Yes, on your left!” 對，從東邊走過來，海就在左手邊。瑪莎當年就是這樣走來的，她一點也沒記錯！",
       "en": "Yes, on your left! Martha was right.",
       "next": "c08"
     },
     "c07b": {
       "type": "line",
       "speaker": "finn",
-      "text": "那她會轉身，又走回東邊去。她是從東邊來的，臉朝著西……是 left。",
+      "text": "等一下，這樣她會轉過身，又走回東邊去！她從東邊來，臉朝著西邊，海在左手邊。所以要寫 left。",
       "en": "Oh no, she will walk back east! Turn around. It is left.",
       "next": "c08"
     },
     "c08": {
       "type": "narration",
-      "text": "木牌兩面都有字了。芬恩說，等春天一到，他就往北賣貨，在每個鎮上問同一句話。只是這一次，他知道要找的人叫什麼名字。",
+      "text": "木牌的兩面都有字了。芬恩說，等春天一到，他就往北邊去賣貨，每到一個鎮，都會問有沒有人見過珂拉。以前他不知道女孩叫什麼，這一次，他知道名字了。",
       "en": "Now the sign has words on both sides. Finn will ask in every town. This time, he knows her name.",
       "next": "e01"
     },
@@ -307,6 +307,12 @@
       "type": "ending",
       "endingId": "two-sided-sign",
       "title": "兩面都有字的路牌",
+      "thought": {
+        "saw": "同一條路，瑪莎說海在左手邊，漢克說在右手邊。",
+        "guessed": "一定有一個人記錯了。",
+        "but": "可是漢克的簿子寫著，去的時候往東走，回來走的是原路。",
+        "so": "原來兩個人都對。一個記得去，一個記得回，方向剛好相反。"
+      },
       "rewards": [
         {
           "kind": "coins",

@@ -11,7 +11,7 @@
     {"id": "green-bamboo", "name": "青竹渡", "region": "whisperwood", "grade": 5, "at": [307, 708]},
     {"id": "oldest-tree", "name": "杉王驛", "region": "whisperwood", "grade": 5, "at": [260, 765]},
     {"id": "covered-walk", "name": "雨廊街", "region": "whisperwood", "grade": 3, "at": [205, 835]},
-    {"id": "persimmon-racks", "name": "曬柿場", "region": "windcut", "grade": 3, "at": [809, 663]},
+    {"id": "persimmon-racks", "name": "晒柿場", "region": "windcut", "grade": 3, "at": [809, 663]},
     {"id": "walled-garden", "name": "牆裡的菜園", "region": "windcut", "grade": 5, "at": [840, 642]},
     {"id": "gold-lily-slope", "name": "金針坡", "region": "windcut", "grade": 3, "at": [945, 601]},
     {"id": "marble-gorge", "name": "白紋峽", "region": "windcut", "grade": 5, "at": [1024, 551]},

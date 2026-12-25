@@ -1,10 +1,11 @@
 /** 等身戰鬥演出（docs/battle.md）：左右對戰、同一條地面線、依公尺縮放。勝負由 src/engine/duel.ts 決定 */
 import { actions, dragonFrame, grown, muzzle, paintScales, scaleColors } from '../../../assets/dragon/battle.ts';
 import { dragonProfile } from '../../../assets/dragon/growth.ts';
+import { lowerWard, raiseWard, wardFrame, type Ward } from '../../../assets/battle/ward.ts';
 import { scatter } from '../../../assets/battle/impact.ts';
 import Phaser from 'phaser';
 import type { Foe } from '../../content/schema.ts';
-import { BREATH, breathOf, type Breath } from '../../engine/breath.ts';
+import { BREATH, breathOf, LOOKS, type Breath } from '../../engine/breath.ts';
 import type { Intent } from '../../engine/duel.ts';
 import type { DragonStage } from '../../save/types.ts';
 import { loadImage } from './figures.ts';
@@ -30,7 +31,7 @@ export class BattleScene extends Phaser.Scene {
   private mouth: readonly [number, number] = muzzle.dragon;
   private foe!: Actor;
   private measure!: ReturnType<typeof foeMeasure>;
-  private ward: Phaser.GameObjects.Graphics | null = null;
+  private ward: Ward | null = null;
   private aura: Phaser.Tweens.Tween | null = null;
   private layers = new Map<string, Phaser.GameObjects.Image>();
   private wearing = new Map<string, Worn>();
@@ -377,11 +378,11 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** 先自龍口射出，再在對手身前散開。旺度增加密度，不延後命中或下一題。 */
-  private exhale(combo = false): void {
+  private exhale(airs: readonly Breath[], combo = false): void {
     if (this.d.still) return;
-    const b = breathOf(this.d.foe.kind), key = this.mote(b);
+    const particles = airs.map(air => ({ air, key: this.mote(air) }));
     const img = this.dragon.img, unit = this.dragon.art.endsWith('-glaze') ? .5 : 1;
-    stream(this, b, key, this.m, this.d.vigor, combo, this.foe.x, this.mid(this.foe), () => {
+    stream(this, particles, this.m, this.d.vigor, combo, this.foe.x, this.mid(this.foe), () => {
       const mouth = img.texture.key.endsWith('-breath');
       const dx0 = mouth ? (this.mouth[0] * unit - img.displayOriginX) * img.scaleX : 0;
       const dy0 = mouth ? (this.mouth[1] * unit - img.displayOriginY) * img.scaleY : -this.dragon.tall * .76;
@@ -389,31 +390,37 @@ export class BattleScene extends Phaser.Scene {
       return { x: img.x + dx0 * c - dy0 * s, y: img.y + dy0 * c + dx0 * s };
     });
   }
-  breath(damage: number, onHit: () => void): void {
+  breath(damage: number, onHit: () => void, breath: Breath = breathOf(this.d.foe.kind)): void {
     this.pose(this.dragon, 'breath', 760, 'idle');
     this.dash(this.dragon, this.dragonDash, 420);
-    this.exhale();
+    this.exhale([breath]);
     this.time.delayedCall(this.d.still ? 0 : 380, () => {
       onHit();
-      const air = BREATH[breathOf(this.d.foe.kind)];
+      const air = BREATH[breath];
       if (!this.d.still) scatter(this, this.d.foe, this.foe.img.x, this.mid(this.foe), this.m, this.h * .93, 'breath');
       this.hurt(this.foe, 1, 60, .22);
       this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), air.color, 38);
     });
   }
-  /** 緋紅龍息斬：變暗、屬性吐息、三連斬 */
-  combo(damage: number, onHit: () => void): void {
+  /** 餘火：對手身上再燒一下 */
+  singe(damage: number): void {
+    this.hurt(this.foe, 1, 18, .08);
+    this.label(this.foe.x + 26, this.mid(this.foe) + 14, String(damage), BREATH.fire.color, 24);
+  }
+  /** 合擊：變暗、本命氣息一起吐出、三連斬。銀白龍叫緋紅龍息斬，長大以後用自己樣子的名字 */
+  combo(damage: number, onHit: () => void, airs: readonly Breath[] = []): void {
+    const own = LOOKS.find((l) => l.id === this.d.look && l.needs !== 0), title = own ? `${own.name}龍息斬` : '緋紅龍息斬';
     if (this.d.still) {
       onHit();
       this.pose(this.dragon, 'breath', 600, 'idle');
       this.pose(this.sylvie, 'attack', 600, 'idle');
-      this.label(this.w / 2, this.h * .56, '緋紅龍息斬 ' + damage, '#8f2d1b', 28);
+      this.label(this.w / 2, this.h * .56, title + ' ' + damage, '#8f2d1b', 28);
       return;
     }
     const dim = this.add.rectangle(-20, -20, this.w + 40, this.h + 40, 0x1c0d08, 0.62).setOrigin(0).setDepth(1.5);
-    this.label(this.w / 2, this.h * 0.42, '緋紅龍息斬', '#8f2d1b', 34);
+    this.label(this.w / 2, this.h * 0.42, title, '#8f2d1b', 34);
     this.pose(this.dragon, 'breath', 1000, 'idle'); this.pose(this.sylvie, 'windup', 520, 'idle');
-    this.exhale(true);
+    this.exhale(airs.length ? airs : [breathOf(this.d.foe.kind)], true);
     this.time.delayedCall(420, () => this.dash(this.sylvie, this.swordStep(), 420));
     [36, -42, 17].forEach((angle, i) => this.time.delayedCall(560 + i * 150, () => {
       const finish = i === 2;
@@ -431,14 +438,14 @@ export class BattleScene extends Phaser.Scene {
   /** 護盾掛在隊伍前方，直到擋下一次行動 */
   guard(): void {
     this.pose(this.sylvie, 'guard', 700, 'idle');
-    this.ward?.destroy();
-    const g = this.add.graphics({ x: this.w * 0.27, y: this.sylvie.y - this.m * 0.8 }).setDepth(5);
-    g.fillStyle(0xf3d98a, 0.2).fillEllipse(0, 0, this.m * 1.5, this.m * 1.95);
-    g.lineStyle(3, 0xd9a83a, 0.95).strokeEllipse(0, 0, this.m * 1.5, this.m * 1.95);
-    this.ward = g;
-    if (!this.d.still) this.tweens.add({ targets: g, scale: { from: 0.5, to: 1 }, alpha: { from: 0, to: 1 }, duration: 260, ease: 'Back.out' });
+    this.syncWard(true);
   }
-  private shieldEdge(): number { return this.w * .27 + this.m * .75; }
+  /** 夥伴開場保護與土息也會授盾，但不應搶走龍息或揮劍的姿勢。 */
+  syncWard(active: boolean): void {
+    if (active && !this.ward) this.ward = raiseWard(this, wardFrame(this.w, this.h, this.m, this.dragon), this.d.still);
+    if (!active && this.ward) { lowerWard(this, this.ward, false); this.ward = null; }
+  }
+  private shieldEdge(): number { return wardFrame(this.w, this.h, this.m, this.dragon).x; }
   /** 大招和原本的 140ms 命中點同步，擋下時停在護盾上。 */
   private heavyEffect(blocked: boolean): void {
     if (this.d.still) return;
@@ -548,12 +555,10 @@ export class BattleScene extends Phaser.Scene {
         if (blocked) {
           this.pose(this.sylvie, 'guard', 500, 'idle');
           this.sparks(this.shieldEdge(), this.mid(this.sylvie), 1, 0xffc348, 1.25);
-          this.label(this.w * 0.27, this.mid(this.sylvie) - 40, '擋下了', '#8a6310', 30);
+          this.label(this.sylvie.x, this.sylvie.y - this.sylvie.tall - 16, '擋下了', '#8a6310', 25);
           const shield = this.ward;
           this.ward = null;
-          if (shield && !this.d.still) {
-            this.tweens.add({ targets: shield, alpha: 0, scaleX: .90, duration: 155, onComplete: () => shield.destroy() });
-          } else shield?.destroy();
+          if (shield) lowerWard(this, shield, !this.d.still);
           return;
         }
         this.pose(this.sylvie, 'hurt', 480, 'idle'); this.pose(this.dragon, 'hurt', 480, 'idle');
