@@ -7,6 +7,14 @@ main{margin:auto;max-width:1200px;background:radial-gradient(ellipse at 68% 30%,
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:19px 3%;border-bottom:3px double #a3783f}
 h1,h2,p{margin:0}
 h1{font-size:28px;letter-spacing:.08em}
+#caption{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#stamp{width:48px;height:48px;object-fit:contain}
+#time{color:#205349;font-size:14px;padding:5px 0}
+#journeys{margin:0 3% 1%;border-top:3px double #a27748;padding-top:12px}
+#journeys p{font-size:14px}
+table{border-collapse:collapse;width:100%;margin:8px auto;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border-bottom:1px solid #b59565;padding:6px 4px;text-align:right}
+th:first-child,td:first-child{text-align:left}
 h2{color:#813a21;font-size:31px;letter-spacing:.08em}
 small,footer{color:#765733;font-size:14px}
 button,select{background:#fff8e173;color:inherit;border:1px solid #9a713e;cursor:pointer;border-radius:4px;min-height:42px;padding:5px 10px;font:inherit}
@@ -107,8 +115,7 @@ h2{font-size:24px}
 <div aria-live="polite">
 <div id="meta">
 </div>
-<h2>
-</h2>
+<div id="caption"><h2></h2><img id="stamp" hidden alt=""></div>
 </div>
 <button id="art" aria-label="放大主景">
 <img alt="">
@@ -119,6 +126,7 @@ h2{font-size:24px}
 </p>
 <p id="proto">
 </p>
+<p id="time"></p>
 <p id="note">
 </p>
 <a id="source" target="_blank" rel="noreferrer">查閱原型資料 ↗</a>
@@ -130,18 +138,23 @@ h2{font-size:24px}
 </div>
 </article>
 </section>
+<details id="journeys"><summary>查看五境與海岸腳程</summary>
+<table><thead><tr><th>路段</th><th>走完全程</th><th>最長間隔</th></tr></thead><tbody></tbody></table>
+<p>按王國路線逐步模擬。最長間隔指經過相鄰地點或小路口之間的最長時間。未計靴子加速和停下來閱讀的時間。</p></details>
 <details id="index">
 <summary>展開三十張主景圖鑑</summary>
 <div id="tiles">
 </div>
 </details>
-<footer>製作對照圖 · 依王國小站製作表和全圖座標標示，底圖沿用王國圖。小站圖是獨立主景，大小按版面縮放。遊戲實際遮擋、互動範圍與步行時間須以新版引擎測試。台灣原型供查考，遊戲中的真實地名留在手札。</footer>
+<footer>製作對照圖 · 站名上方是登記座標，地圖標記對齊實際路面。底圖沿用王國全圖。主景依版面縮放，位置以遊戲互動點為準。臺灣原型供製作團隊查考，真實地名只在旅人手札出現。</footer>
 </main>
 <dialog><img alt=""><button>關閉</button></dialog>
 <script>
-const {list,map,old}=__MAP__, $=s=>document.querySelector(s), sheet=$('#paper'),box=$('#map'),select=$('select'),art=$('#art'),areas=['銀脊山脈','低語林','風切高原','舊河原','三燈灣','王畿','備選'],group=p=>p.priority?6:p.regionIndex;
+const {list,map,old,journeys}=__MAP__, $=s=>document.querySelector(s), sheet=$('#paper'),box=$('#map'),select=$('select'),art=$('#art'),areas=['銀脊山脈','低語林','風切高原','舊河原','三燈灣','王畿','備選'],group=p=>p.priority?6:p.regionIndex;
 const create=(e,tag,t)=>{const n=document.createElement(tag);if(t)n.textContent=t;e.append(n);return n},mark=(n,f)=>n.setAttribute('aria-pressed',String(f)),num=i=>i<30?String(i+1).padStart(2,'0'):'＋'+(i-29)
-const locationOf=(el,p)=>{el.style.left=p.at[0]/12+'%';el.style.top=p.at[1]/16.8+'%';el.title=p.name}
+const at=p=>p.snappedAt??p.at, duration=x=>Math.floor(Math.round(x)/60)+' 分 '+String(Math.round(x)%60).padStart(2,'0')+' 秒'
+for(const j of journeys){const row=create($('tbody'),'tr');create(row,'td',j.from+' → '+j.to);create(row,'td',duration(j.seconds));create(row,'td',Math.round(j.longest)+' 秒')}
+const locationOf=(el,p)=>{el.style.left=at(p)[0]/12+'%';el.style.top=at(p)[1]/16.8+'%';el.title=p.name}
 let pos=0,large=false,active=-1
 sheet.style.backgroundImage='url('+map+')'
 for(const p of old)locationOf(create(sheet,'span'),p)
@@ -154,7 +167,7 @@ list.forEach((p,i)=>{
 })
 function focusMap(){
  const p=list[pos];sheet.classList.toggle("magnified",large);sheet.style.width=(large?Math.max(1350,box.clientWidth*2.4):Math.max(box.clientWidth,box.clientHeight/1.4))+'px'
- box.scrollLeft=sheet.offsetWidth*p.at[0]/1200-box.clientWidth/2;box.scrollTop=sheet.offsetHeight*p.at[1]/1680-box.clientHeight/2
+ box.scrollLeft=sheet.offsetWidth*at(p)[0]/1200-box.clientWidth/2;box.scrollTop=sheet.offsetHeight*at(p)[1]/1680-box.clientHeight/2
  $('#zoom').textContent=large?'縮小地圖':'放大地圖'
 }
 function show(i){
@@ -163,11 +176,14 @@ function show(i){
  document.querySelectorAll('[data-i]').forEach(el=>mark(el,+el.dataset.i===pos))
  document.querySelectorAll('nav button').forEach(el=>mark(el,+el.dataset.area===a))
  ;[...$('#tiles').children].forEach((el,k)=>mark(el,k===pos))
- $('#meta').textContent=[num(pos),areas[p.regionIndex],p.grade+' 年級',p.width?p.width+' 公尺寬':'優先序 '+p.priority,'('+p.at.join(', ')+')'].join('　')
+ $('#meta').textContent=[num(pos),areas[p.regionIndex],p.grade+' 年級',p.width?p.width+' 公尺寬':'第 '+p.priority+' 組','('+p.at.join(', ')+')'].join('　')
  $('h2').textContent=p.name;art.hidden=!p.url;$('#source').hidden=!p.priority
- if(p.url){$('#art img').src=p.url;$('#art img').alt=p.name;$('#line').textContent=p.scene+'。';$('#idea').textContent=''+p.topic+'？';$('#note').textContent='規劃住民　'+p.resident+'。'+(p.near.clearance<34?'與'+p.near.nearest+'相距 '+p.near.clearance+' 單位，待驗互動提示。':'')}
+ const stamp=$('#stamp');stamp.hidden=!p.stamp
+ if(p.stamp){stamp.src=p.stamp;stamp.alt=p.name+'旅行木章'}
+ $('#time').textContent=p.url?'從長明城出發約 '+duration(p.near.fromCastle)+(p.isle?' · 航線小島':'')+'｜路面 ('+at(p).map(x=>+x.toFixed(2)).join(', ')+')':'原路段約 '+duration(p.route.seconds)+'，在此停留可分為 '+p.route.split.map(x=>Math.round(x)+' 秒').join(' 和 ')+'。'
+ if(p.url){$('#art img').src=p.url;$('#art img').alt=p.name;$('#line').textContent=p.scene+'。';$('#idea').textContent=''+p.topic+'？';$('#note').textContent='規劃住民　'+p.resident+'。'+(p.near.clearance<4.7?'與〈'+p.near.nearest+'〉的小路口只隔 '+p.near.clearance+' 單位，請檢查兩個提示是否同時出現。':'')}
  else{$('#line').textContent=p.between.join(' → ')+'，建議沿路觀察。';$('#idea').textContent=p.activity;$('#note').textContent=p.avoid;$('#source').href=p.source}
- $('#proto').textContent='台灣原型　'+p.inspiration;focusMap()
+ $('#proto').textContent='臺灣原型　'+p.inspiration;focusMap()
 }
 $('#zoom').onclick=()=>{large=!large;focusMap()};window.onresize=focusMap;select.onchange=()=>show(+select.value)
 $('#prev').onclick=()=>show(pos-1);$('#next').onclick=()=>show(pos+1);const d=$('dialog');art.onclick=()=>{$('dialog img').src=list[pos].url;d.showModal()};d.onclick=()=>d.close()

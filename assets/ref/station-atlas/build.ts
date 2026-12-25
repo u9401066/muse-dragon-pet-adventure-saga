@@ -13,18 +13,28 @@ const readImage = async (name: string) => {
 };
 
 if (JSON.stringify(survey()) !== JSON.stringify(stations)) throw Error('小站表已改，請先同步 station-audit');
+const withStamps = (await Promise.all(stations.map(p =>
+  Bun.file(join(import.meta.dir, '../../maps/stations', p.id + '-stamp.webp')).exists()
+))).every(Boolean);
 const places = await Promise.all(stations.map(async p => ({
   ...p,
   // 不能把「曾煮沸」當成無法凝凍的充分條件。見核對表的 F01。
   topic: p.id === 'jelly-well' ? '不用火也能凝成果凍，水裡的礦物質有什麼作用' : p.topic,
   near: sheet.planned.find(s => s.id === p.id),
+  stamp: withStamps ? await readImage('stations/' + p.id + '-stamp') : null,
   url: await readImage('stations/' + p.id),
 })));
 
 const data = {
   map: await readImage('kingdom'),
   old: sheet.existing,
-  list: [...places.filter(p => p.region === 'castle'), ...places.filter(p => p.region !== 'castle'), ...proposals],
+  journeys: sheet.journeys.map(j => ({
+    from: j.stops[0]!.name, to: j.stops.at(-1)!.name, seconds: j.seconds,
+    longest: Math.max(...j.stops.map(s => s.gap)),
+  })),
+  list: [...places.filter(p => p.region === 'crown'), ...places.filter(p => p.region !== 'crown'), ...proposals.map(p => ({
+    ...p, route: sheet.proposed.find(s => s.id === p.id),
+  }))],
 };
 const page = await Bun.file(join(import.meta.dir, 'template.html')).text();
 const output = process.argv[2] ?? 'dist/kingdom-atlas.html';
