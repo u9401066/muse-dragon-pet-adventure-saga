@@ -1317,6 +1317,10 @@
 | `map/millstone/tea.webp` | 茶叢 | 170×136 WebP | 14146 | `a01f52f878da60d57d9d6a08e439963744aa09a8d556014af3fcb3f1c279568f` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，深綠山茶 |
 | `map/millstone/tideline.webp` | 海堤 | 512×81 WebP | 21796 | `0effbb6381a7c165ffd14c164fb7e8072a9aa594630800373ef1d6845aa4bbf7` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，玄武岩與藻類 |
 | `map/millstone/vacant.webp` | 空屋 | 576×632 WebP | 71738 | `11a131946c4a870fc81ca009d48b25bc101ca8992ee607155eb784a5dd0d5abe` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，木窗閉合，冷色石牆 |
+| `map/verge/port.webp` | 三燈港紅瓦與海堤棧橋 | 1254×1254 WebP | 413768 | `0ed562f42e8795b50f4a96f3d3effff5d5436a547ae9eb658952d146af98ee09` | ImageGen 原創，雙幅場景，ImageMagick 轉檔 |
+| `map/verge/snow.webp` | 高山雪瓦與冷杉石階 | 1254×1254 WebP | 361582 | `ef9ec761c61b6a1a7b4e4fbd5d33293c86a25b36d9113c9c542fbc6d46f3cf83` | ImageGen 原創，雙幅場景，ImageMagick 轉檔 |
+| `map/verge/vault.webp` | 地窖券頂與燈火石梯 | 1254×1254 WebP | 206132 | `a7c4062e46c9bf63fc8d2bc3d74a9770de2fe2a685ad10d92aca5b2edc504cc9` | ImageGen 原創，雙幅場景，ImageMagick 轉檔 |
+| `map/verge/wood.webp` | 蕨林石板瓦與庭院 | 1254×1254 WebP | 375640 | `49c4ff87763911538bcbd58fff564883cfd9f6c4bf67af161775304948b730eb` | ImageGen 原創，雙幅場景，ImageMagick 轉檔 |
 | `scenes/m3-black-white--d03.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 121732 | `c74fbfc2f274d117a2bb3ee20494a86bd03413ef71b4850797476dfa82737128` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。長凳底下抽出裂成六片的薄木板，幼龍趴著看（字只畫局部刻痕） |
 | `scenes/m3-black-white--f04.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 119658 | `a23fd7a0ba4ae571144fb0537feac597516f90ce39d863001e2ce9ce6052923a` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。學舍門口，鎮民排隊把白麥粒放進陶罐，波頓空著手站在貝嬸旁邊 |
 | `scenes/m3-black-white--g05.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 98712 | `c10dd06e92a3361e5d3bf2e3d87f0f87eb385cb08782658468840fbaab876660` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。葛羅兩手叉在胸前擋住學舍的門，回頭眨眼 |

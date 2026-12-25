@@ -3,6 +3,7 @@ import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE as T } from '../../../src/engine/map.ts';
 import { towns } from './scenery.ts';
+import { masonry } from '../verge/masonry.ts';
 
 type Mark = [key: string, col: number, row: number, width: number];
 // 座標是物件底邊中央，用小數落在路肩或牆腳。野生動物只作遠景。
@@ -48,6 +49,7 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
 
   // 門內保留家具與通行空間。在入口放一條窄織毯，石窖沿用石階。
   if (room) {
+    masonry(g, zone, textures);
     const [sx,sy] = zone.spawn, x = (sx + .5)*T;
     const dye = ({millstone:'#8c4224', everlight:'#813022', 'three-lamps-harbor':'#245666',
       'thunder-cliff':'#904433', 'sealed-library':'#3e5147'} as Record<string,string>)[zone.id] ?? '#74512c';
