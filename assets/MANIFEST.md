@@ -604,3 +604,6 @@
 | `portraits/cyrus-weary.webp` | C6 封印書庫・賽勒斯・疲倦 | 893x1024 WebP，透明背景 | 156154 | `ce7baea00b27ca7c34c60f6aae38c169bf69098804e65a94bbb1d96a82e669fb` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
 | `portraits/cyrus-exposed.webp` | C6 封印書庫・賽勒斯・被問倒 | 893x1024 WebP，透明背景 | 145626 | `d46bfd80ef392b04c9ec613578f0c70ec67d0553481348aba298ceb607e98aae` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
 | `portraits/granny-ink-sad.webp` | C6 封印書庫・墨婆婆・難過 | 873x1024 WebP，透明背景 | 145342 | `2b05af760d8827c5734f9a5931e7c346f6f27f2e0822960e08d7d02458228c39` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
+| `map/prop-tower.webp` | C3 長明城・長明塔 | 720×990 WebP，透明背景 | 107566 | `af91baf2ec4b26be4e29577f1540d4460747c06322b638f204728b7112ae3c65` | ImageGen，依小地圖既有建築繪製，石砌塔身、塔頂明火、正門透出暗縫，正面無影 |
+| `map/prop-bell.webp` | C3 長明城・早課鐘架 | 256×368 WebP，透明背景 | 34346 | `1be872dcf4ed1f4c391b3d64e9dac26956b0f705706fea22ef55e534d216eecf` | ImageGen，依小地圖既有建築繪製，紅瓦木架、青銅鐘與麻繩，正面無影 |
+| `map/bldg-school.webp` | C3 長明城・學徒庭 | 576×640 WebP，透明背景 | 99816 | `d42afc0c49d7f8d1e459698a8219e3b7d0e5750250755094222c972e39e46fee` | ImageGen，依小地圖既有建築繪製，尖拱窗、門上無字木書牌，正面無影 |
