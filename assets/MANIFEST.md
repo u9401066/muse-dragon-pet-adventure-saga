@@ -706,3 +706,14 @@
 | `scenes/q5-returned-poem--h01.webp` | 支線插圖：閱覽架上的厚書用鐵鍊捆住自己，鎖扣像牙齒，一角紅紙露在外面；蓓卡伸手又縮回來 | 1080×720 WebP | 83074 | `17bf772bd294354a915486073eae4f246f50ec3d6fa3685a2738e237f02797d7` | Muse ImageGen，參考 npc/avatars 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |
 | `scenes/q5-returned-poem--w03.webp` | 支線插圖：一張紙翻到一半，正面一片片紅，背面淡淡的紫（字不可讀）；幼龍湊過去聞，旁邊一碟醋 | 1080×720 WebP | 84194 | `49be061ea0abd27ec5bc37c2be86c8aae3dd4d57b7957201ee0eed6e4ff27be3` | Muse ImageGen，參考 npc/avatars 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |
 | `scenes/q5-steady-shepherd--k09.webp` | 支線插圖：傍晚石屋門口，洛伊拿著洗過的鞋墊；葛妲把椅子往外拉，桌上一碗新倒的羊奶 | 1080×720 WebP | 81944 | `b9f100594ecb7961607aabcf772636e7d09710192ff5237c0d3660f869c03c17` | Muse ImageGen，參考 npc/avatars 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |
+| `battle/tower-deep.webp` | 長明塔底，心石試煉 | 1600×900 WebP | 284482 | `589d45dd9f56b0fccb0247234004de104000bd4c9a8396bcdfbd870cdac10638` | Codex ImageGen，中古世紀寫實奇幻，長明塔地底圓廳，石砌拱頂與青銅燈，天光落在龍蛋座，前景留出完整石板戰場 |
+| `hearts/door-fire.webp` | 爐膛門 | 768×768 WebP | 138410 | `74eec942146b784c4dfb2e49b6ee9de462f775da2c5f8201d7029e8c5e90a857` | Codex ImageGen，中古世紀寫實奇幻，玄武岩、黑鐵與暗紅餘燼。正視石拱與門檻，獨立剪影，透明底 |
+| `hearts/stone-fire.webp` | 火心石 | 512×512 WebP | 60342 | `151156205394c210a2680a589182935dc722ea1523c7ce531a8e8a1fba3c5a41` | Codex ImageGen，中古世紀寫實奇幻，玄武岩、黑鐵與暗紅餘燼。天然切面，元素封在晶體內，透明底 |
+| `hearts/door-earth.webp` | 腳印門 | 768×768 WebP | 164330 | `31dc9ed1070c63cb8fba97e065f039f7823bc303a113db07512d251a2e77ec7d` | Codex ImageGen，中古世紀寫實奇幻，金褐色礦脈與龍爪足跡。正視石拱與門檻，獨立剪影，透明底 |
+| `hearts/door-ice.webp` | 潮聲門 | 768×768 WebP | 153794 | `9ae09f83126e98eacc82d47f7766545034197177c1850d71446316b75f23b51b` | Codex ImageGen，中古世紀寫實奇幻，藍色浪花與結霜的銅飾。正視石拱與門檻，獨立剪影，透明底 |
+| `hearts/door-wind.webp` | 羽毛門 | 768×768 WebP | 133306 | `3d3cc2a7bd35a489b5436dbaa57308d639bd62ecb0691ec1f513ea7b4048d47c` | Codex ImageGen，中古世紀寫實奇幻，紫水晶與帝雉羽簾。正視石拱與門檻，獨立剪影，透明底 |
+| `hearts/door-wood.webp` | 年輪門 | 768×768 WebP | 171054 | `39a115c7e6efaa0b843d076e31fd5fa8683348b8b21848f8c4528f64cfebfa79` | Codex ImageGen，中古世紀寫實奇幻，翠綠嫩葉、紅檜的年輪與山蘇。正視石拱與門檻，獨立剪影，透明底 |
+| `hearts/stone-earth.webp` | 土心石 | 512×512 WebP | 71142 | `d632ace05dbc062d41bdcb9023edfef253e6d5620711fab0a57f4678c082b430` | Codex ImageGen，中古世紀寫實奇幻，金褐色礦脈與龍爪足跡。天然切面，元素封在晶體內，透明底 |
+| `hearts/stone-ice.webp` | 冰心石 | 512×512 WebP | 84938 | `14d304493574afeeab0dcc202996e2bd432da3412f69dc73edf9c8bb25f59855` | Codex ImageGen，中古世紀寫實奇幻，藍色浪花與結霜的銅飾。天然切面，元素封在晶體內，透明底 |
+| `hearts/stone-wind.webp` | 風心石 | 512×512 WebP | 61698 | `085aca46fc3fe084187727867e897f755e5767d7965692f8cd2e41891c6592ab` | Codex ImageGen，中古世紀寫實奇幻，紫水晶與帝雉羽簾。天然切面，元素封在晶體內，透明底 |
+| `hearts/stone-wood.webp` | 木心石 | 512×512 WebP | 63466 | `adb78104dc2ad3514055a9f95d25f47ea2288cf9d0007fe28849851993298a8a` | Codex ImageGen，中古世紀寫實奇幻，翠綠嫩葉、紅檜的年輪與山蘇。天然切面，元素封在晶體內，透明底 |

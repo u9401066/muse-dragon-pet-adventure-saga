@@ -127,6 +127,14 @@ details.grow summary { cursor: pointer; font: 700 18px var(--kai); min-height: 3
 .grow .row + .note { margin-top: 12px; }
 .record dl { margin: 8px 0 0; } .record dl div { display: flex; gap: 12px; padding: 5px 0; border-top: 1px solid #0002; } .record dt { flex: 0 0 104px; color: var(--soft); } .record dd { flex: 1; margin: 0; }
 /* 心石試煉 */
+img.stone { object-fit: contain; }
+.hearts .doors .gate { flex: none; width: clamp(54px, 17vw, 72px); }
+.hearts .doors li { gap: 8px; }
+.hearts .doors .quiet { padding-inline: 12px; }
+.hearts .doors li:has(:disabled) .gate { filter: grayscale(.7); opacity: .7; }
+.hearts .threshold { display: grid; justify-items: center; gap: 6px; margin-bottom: 12px; }
+.hearts .threshold img { width: min(40vw, 23dvh, 180px); filter: drop-shadow(0 3px 3px #4932144d); }
+.hearts .gem { align-content: safe center; }
 .stone { width: 48px; height: 54px; flex: none; } .stone.dim { filter: grayscale(1); opacity: .38; }
 .purse { display: flex; justify-content: space-between; gap: 6px; margin: 10px 0; padding: 0; list-style: none; } .purse li, .grow .purse li { display: grid; justify-items: center; gap: 2px; padding: 0; border: 0; font: 700 18px var(--kai); } .purse .stone { width: 40px; height: 46px; }
 .doors { margin: 0; padding: 0; list-style: none; } .doors li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgb(59 42 24 / .2); } .doors li > div { flex: 1; display: grid; gap: 2px; } .doors b { font: 700 20px var(--kai); } .doors span { font-size: 15px; line-height: 1.5; } .doors .quiet { flex: none; width: auto; }

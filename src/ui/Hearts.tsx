@@ -3,16 +3,23 @@ import { BREATH, BREATHS, type Breath } from '../engine/breath.ts';
 import { doorOf, LAYERS, trialOf, type Door } from '../engine/hearts.ts';
 import type { Heartstones, SaveData } from '../save/types.ts';
 import { heartOf } from './content.ts';
+import fireStone from '../../assets/hearts/stone-fire.webp';
+import woodStone from '../../assets/hearts/stone-wood.webp';
+import iceStone from '../../assets/hearts/stone-ice.webp';
+import windStone from '../../assets/hearts/stone-wind.webp';
+import earthStone from '../../assets/hearts/stone-earth.webp';
+import fireDoor from '../../assets/hearts/door-fire.webp';
+import woodDoor from '../../assets/hearts/door-wood.webp';
+import iceDoor from '../../assets/hearts/door-ice.webp';
+import windDoor from '../../assets/hearts/door-wind.webp';
+import earthDoor from '../../assets/hearts/door-earth.webp';
 
-/** 正式圖交件前的墨線心石 */
-export const Stone = ({ breath, dim = false }: { breath: Breath; dim?: boolean }) => {
-  const [light, pale, mid, deep] = BREATH[breath].glow;
-  return <svg className={dim ? 'stone dim' : 'stone'} viewBox="0 0 64 72" role="img" aria-label={heartOf(breath).stone}>
-    <path d="M32 4 56 24 48 58 32 68 16 58 8 24Z" fill={mid} stroke="#3a2412" strokeWidth="3" strokeLinejoin="round" />
-    <path d="M32 4 24 28 8 24Z" fill={pale} /><path d="M32 4 40 28 56 24Z" fill={mid} /><path d="M24 28h16L32 4Z" fill={light} /><path d="M24 28 16 58 8 24Z" fill={mid} /><path d="M40 28 48 58 56 24Z" fill={deep} /><path d="M24 28h16l-8 40Z" fill={pale} /><path d="M24 28 32 68 16 58Z" fill={mid} /><path d="M40 28 32 68 48 58Z" fill={deep} />
-    <path d="M32 4 56 24 48 58 32 68 16 58 8 24ZM8 24l16 4h16l16-4M32 4l-8 24 8 40 8-40Z" fill="none" stroke="#3a2412" strokeWidth="1.6" strokeLinejoin="round" />
-  </svg>;
-};
+const STONES = { fire: fireStone, wood: woodStone, ice: iceStone, wind: windStone, earth: earthStone } satisfies Record<Breath, string>;
+const DOORS = { fire: fireDoor, wood: woodDoor, ice: iceDoor, wind: windDoor, earth: earthDoor } satisfies Record<Breath, string>;
+
+export const Stone = ({ breath, dim = false }: { breath: Breath; dim?: boolean }) =>
+  <img className={dim ? 'stone dim' : 'stone'} src={STONES[breath]} alt={heartOf(breath).stone} />;
+
 export const Purse = ({ hearts }: { hearts: Heartstones }) => <ul className="purse">{BREATHS.map((b) => <li key={b}><Stone breath={b} dim={!hearts[b]} /><span>{hearts[b] ?? 0}</span></li>)}</ul>;
 
 const DEPTH = ['第一層', '第二層', '第三層'];
@@ -28,7 +35,8 @@ export function Hearts({ save, today, at, won, onAt, onEnter, onClose }: {
   if (at) {
     const h = heartOf(at), t = trialOf(save, at), door = doorOf(save, at, today);
     return <section className="sheet hearts">
-      <div className="scroll"><h2>{h.door}</h2>
+      <div className="scroll">
+        <div className="threshold"><img src={DOORS[at]} alt="" /><h2>{h.door}</h2></div>
         <ol className="steps">{h.layers.map((l, i) => <li key={l.name} className={i < t.layer ? 'got' : ''} aria-current={i === t.layer ? 'step' : undefined}><b>{DEPTH[i]}</b><span>{i < t.layer ? '走過了' : i === t.layer ? '現在在這裡' : '還看不見'}</span></li>)}</ol>
         <p>{t.layer ? h.layers[t.layer - 1]!.passed : h.before}</p>
         <p className="soft">{t.layer === LAYERS - 1 ? '最底下最難，只有難題，也只剩一步。' : '越往下，問題越難。'}輸了也留在原來那一層，不用從頭走。</p>
@@ -40,7 +48,7 @@ export function Hearts({ save, today, at, won, onAt, onEnter, onClose }: {
       <p>長明塔底下，龍蛋睡過的地方，有五道門。每道門往下三層，最底下結著一顆心石。希爾薇說，從前的龍想長大，都得自己走下去拿。</p>
       <Purse hearts={save.dragon.hearts} />
       <ul className="doors">{BREATHS.map((b) => { const h = heartOf(b), { name, color, wakes } = BREATH[b], door = doorOf(save, b, today), t = trialOf(save, b), p = save.progress.subjects[BREATH[b].subject];
-        return <li key={b}><Stone breath={b} dim={door === 'shut'} /><div><b style={{ color }}>{h.door}</b>
+        return <li key={b}><img className="gate" src={DOORS[b]} alt="" /><div><b style={{ color }}>{h.door}</b>
           <span>{door === 'shut' ? (p.answered < 30 ? `幼龍還沒記住${name}。再幫${wakes}失名者答 ${30 - p.answered} 題` : `幼龍還沒記住${name}。答對率到六成，門就會開`) : door === 'open' ? (t.layer ? `停在${DEPTH[t.layer]}` : t.won ? '又結出一顆新的心石' : '門開了一條縫') : WAIT[door]}</span></div>
           <button type="button" className="quiet" disabled={door === 'shut'} onClick={() => onAt(b)}>走近</button></li>; })}</ul>
       <p className="soft">每道門一天最多拿一顆。拿過的門，下次會再難一點。</p></div>
