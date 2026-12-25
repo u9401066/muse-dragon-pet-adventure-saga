@@ -1,0 +1,34 @@
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 7d53c43..c8b96b9 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -21,2 +21,3 @@ import { INK } from './ink.ts';
+ import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
++import { sheltered } from '../../../assets/map/sightline/view.ts';
+ import { detailOf, openedKey } from '../../../assets/map/details.ts';
+@@ -64,2 +65,3 @@ export class ZoneScene extends Phaser.Scene {
+   private covers: Cover[] = [];
++  private sight: Phaser.GameObjects.Image[] = [];
+   private gates: Gate[] = [];
+@@ -95,2 +97,3 @@ export class ZoneScene extends Phaser.Scene {
+     this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.marks = []; this.halos = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
++    this.sight.length = 0;
+     this.props ??= new Props(this.textures);
+@@ -193,3 +196,3 @@ export class ZoneScene extends Phaser.Scene {
+     const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale).setDepth(y - under), w = img.displayWidth, h = img.displayHeight;
+-    if (h > 90 || wild) this.covers.push({ img, l: x - w / 2 + 14, r: x + w / 2 - 14, t: y - h * foot + 16, b: y - under, hide: false, faded: wild ? .18 : .38 });
++    if (h > 90 || wild || (!this.d.room && under > 0 && h > 48)) this.covers.push({ img, l: x - w / 2 + 14, r: x + w / 2 - 14, t: y - h * foot + 16, b: y - under, hide: false, faded: wild ? .18 : .38 });
+     this.tinted.push(img);
+@@ -222,2 +225,3 @@ export class ZoneScene extends Phaser.Scene {
+     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
++    if (!big && !this.d.room) this.sight.push(img);
+     if (key === 'town-mill') this.motion?.mill(this, this.props, img);
+@@ -556,3 +560,3 @@ export class ZoneScene extends Phaser.Scene {
+     for (const c of this.covers) {
+-      const covers = (x:number,y:number) => y < c.b && y > c.t && x + 12 > c.l && x - 12 < c.r;
++      const covers = (x:number,y:number) => y < c.b && y > c.t - (this.d.room ? 0 : 12) && x + 12 > c.l && x - 12 < c.r;
+       c.hide = covers(p.x,p.y) || [party.dragon, party.guide].some((e) => e.visible && covers(e.x, e.y));
+@@ -560,2 +564,3 @@ export class ZoneScene extends Phaser.Scene {
+       c.img.visible = c.r > view.x - 70 && c.l < view.right + 70 && c.b > view.y - 60 && c.t < view.bottom + 60;
++      if (!this.d.room && !c.hide && c.img.visible) c.hide = sheltered(c, party, this.actors, this.sight);
+     }

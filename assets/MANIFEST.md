@@ -1355,6 +1355,7 @@
 | `map/horizon/pine.webp` | 玉山圓柏與碎石坡 | 348×193 WebP | 30968 | `12e3d3c7e1eac3150bb088022c980899c0a8e6d5cb21fd6ff0ce4b9dbdd42315` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/horizon/marble.webp` | 蕨根與大理岩壁 | 348×193 WebP | 33316 | `9d3275ce931d088147619027139af5f991077b0a3fd3a6e68f8a7271cf064311` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/horizon/basalt.webp` | 地衣與藤壺礁岩 | 348×193 WebP | 31072 | `4d06709609aa27c1e66eaaad80ee473eea4b55a6bb8d9a17d4bc9b0e575bd607` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `ref/town-sightlines.jpg` | 封印書庫與東境哨站的前景遮擋修正前後對照 | 1576×848 JPEG | 579374 | `89f0a8bdaef2edd77d95e6860e342da9896182eeed04d43eeb22ed82a9e39ac1` | 本作街景手機截圖，供交班檢查 |
 | `ref/town-horizons.jpg` | 城鎮遠景手機畫面，石磨鎮、三燈港、西岸與雷痕崖 | 1464×786 JPEG | 462383 | `67d25f009318cf52021c3f4caabb11d8f88dadf6a0ca3a5766482fce513ed2ec` | 本作試玩版截圖，供交班檢查 |
 | `ref/town-edges.jpg` | 石磨鎮西岸與三燈港南端更動前後 | 1488×798 JPEG | 356206 | `c1a2e8daf3f2baf6ecc7d0f13b64883b3e007846b2b67a7f8b8445388f5d4523` | 本作場景截圖，供交班檢查 |
 | `scenes/m3-black-white--d03.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 121732 | `c74fbfc2f274d117a2bb3ee20494a86bd03413ef71b4850797476dfa82737128` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。長凳底下抽出裂成六片的薄木板，幼龍趴著看（字只畫局部刻痕） |
