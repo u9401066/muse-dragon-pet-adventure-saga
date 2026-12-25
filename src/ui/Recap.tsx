@@ -1,0 +1,22 @@
+/** 上次說到……：隔了一段時間再打開，先用幾句話接上故事（docs/small-map.md） */
+import { lastRead, lastWords } from '../engine/chart.ts';
+import { retell } from '../engine/retell.ts';
+import type { SaveData } from '../save/types.ts';
+import { nameOf, quests, scriptOf } from './content.ts';
+
+export function Recap({ save, place, next, onClose }: { save: SaveData; /** 你們現在在哪裡 */ place: string; /** 接下來要做的事 */ next: string; onClose: () => void }) {
+  const id = lastRead(quests, save.progress), script = id ? scriptOf(id) : null, state = id ? save.progress.story[id] : undefined;
+  const words = script && !state!.ending ? lastWords(retell(script, state)) : null, end = script && state!.ending ? Object.values(script.nodes).find((n) => n.type === 'ending' && n.endingId === state!.ending) : null;
+  return (
+    <section className="sheet low recap">
+      <h2>上次說到……</h2>
+      <div className="scroll">
+        <p>你們停在{place}。</p>
+        {script && <p>{state!.ending ? `〈${script.title}〉已經寫完了${end?.type === 'ending' ? `，最後一行是「${end.title}」` : ''}。` : `〈${script.title}〉還沒說完。`}</p>}
+        {words && <blockquote>{words.who && <b>{nameOf(words.who, script!.cast)}　</b>}{words.text}</blockquote>}
+        <p><b>接下來：</b>{next}</p>
+      </div>
+      <button type="button" className="go" onClick={onClose}>接著走</button>
+    </section>
+  );
+}

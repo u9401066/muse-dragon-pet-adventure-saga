@@ -23,7 +23,7 @@ export function Journal({ save, first = 'road', keep, onTrack, onAnswer, onDicta
   const [open, setOpen] = useState<Text | null>(null);
   const [again, setAgain] = useState<string | null>(null);
   const { progress } = save;
-  if (open) return <Reading key={open.readingId} node={open} found={open.found} onAnswer={onAnswer} onLeave={() => setOpen(null)} onDone={() => setOpen(null)} />;
+  if (open) return <Reading key={open.readingId} keep={open.readingId} node={open} found={open.found} onAnswer={onAnswer} onLeave={() => setOpen(null)} onDone={() => setOpen(null)} />;
 
   if (again) return <Retelling story={scriptOf(again)} told={retell(scriptOf(again), progress.story[again])} done="闔上這一篇" onClose={() => setAgain(null)} />;
   if (proof) return <Page node={proof} done="夾回去" onDone={() => setProof(null)} />;
@@ -41,7 +41,7 @@ export function Journal({ save, first = 'road', keep, onTrack, onAnswer, onDicta
   const reread = (id: string) => progress.story[id] && retell(scriptOf(id), progress.story[id]).length > 0 && <button type="button" className="quiet small" onClick={() => setAgain(id)}>從頭重讀</button>;
   const row = (r: Text) => (
     <button key={r.readingId} type="button" className="found" onClick={() => setOpen(r)}>
-      <span><b>{r.title}</b><small>{GENRE[r.genre]}{finished(r, progress) && '　讀過了'}</small></span><span>{r.found}</span>
+      <span><b>{r.title}</b><small>{GENRE[r.genre]}{progress.marks[r.readingId] ? '　讀到一半' : finished(r, progress) && '　讀過了'}</small></span><span>{r.found}</span>
     </button>
   );
   return (

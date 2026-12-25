@@ -9,6 +9,7 @@ import { Retelling } from './Retelling.tsx';
 import { type Told, turnOf } from '../engine/retell.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { voice } from './voice.ts';
+import { DeskContext, SIZES } from './desk.ts';
 import { Face } from './Face.tsx';
 import { ProofSeal } from '../../assets/battle/masters/ProofSeal.tsx';
 import glennStand from '../../assets/battle/masters/glenn-stand.webp';
@@ -60,13 +61,29 @@ function Prose({ text, terms, onWord }: { text: string; terms: readonly Term[]; 
   ))}</>;
 }
 
-export function Page({ node, found, art, tale, done, onDone, onLeave }: { found?: string | undefined; onLeave?: (() => void) | undefined; node: { title: string; text: string; glossary?: Term[] | undefined }; art?: string | undefined; tale?: boolean; done: string; onDone: () => void }) {
+/** 書籤與字的大小。keep：記住讀到哪一段的代號；q：正在答第幾題 */
+export function Page({ node, found, art, tale, done, keep, q = 0, onDone, onLeave }: { keep?: string | undefined; q?: number; found?: string | undefined; onLeave?: (() => void) | undefined; node: { title: string; text: string; glossary?: Term[] | undefined }; art?: string | undefined; tale?: boolean; done: string; onDone: () => void }) {
   const [word, setWord] = useState<Term | null>(null);
+  const desk = useContext(DeskContext), box = useRef<HTMLDivElement>(null), [from] = useState(() => (keep && desk.markOf(keep)?.y) || 0);
+  const paras = () => [...box.current!.querySelectorAll<HTMLElement>('p')], touched = useRef(false), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  /** 回到上次讀到的那一段；插圖晚到會把字往下推，所以載入後再對一次 */
+  const back = () => { const p = from && !touched.current ? paras()[from] : undefined; if (p) box.current!.scrollTop = p.offsetTop - box.current!.offsetTop; };
+  useEffect(() => { back(); return () => clearTimeout(timer.current); }, []);
+  const note = () => {
+    if (!keep) return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      const el = box.current; if (!el) return;
+      const y = Math.max(0, paras().findIndex((p) => p.offsetTop - el.offsetTop + p.offsetHeight > el.scrollTop + 8)), old = desk.markOf(keep);
+      if (y !== (old?.y ?? 0)) desk.mark(keep, { q: Math.max(q, old?.q ?? 0), y });
+    }, 600);
+  };
   return (
     <section className={tale ? 'sheet letter tale' : 'sheet letter'}>
-      <h2>{node.title}</h2>
+      <div className="heading"><h2>{node.title}</h2><button type="button" className="size" aria-label={`字的大小：${SIZES.find(([s]) => s === desk.size)![1]}。按一下換一種`} onClick={() => desk.resize(SIZES[(SIZES.findIndex(([s]) => s === desk.size) + 1) % SIZES.length]![0])}>字<small>{SIZES.find(([s]) => s === desk.size)![1]}</small></button></div>
+      {from > 0 && <p className="soft">接著上次讀到的地方。往上捲，可以從頭看。</p>}
       {found && <p className="soft">{found}</p>}
-      <div className="scroll">
+      <div className="scroll" ref={box} onScroll={note} onLoadCapture={back} onPointerDown={() => { touched.current = true; }} onWheel={() => { touched.current = true; }}>
         {art && <Plate src={art} />}
         <Prose text={node.text} terms={node.glossary ?? []} onWord={setWord} />
       </div>
@@ -78,13 +95,16 @@ export function Page({ node, found, art, tale, done, onDone, onLeave }: { found?
 }
 
 /** 一篇文字與它的題目。found、onLeave 只有手札裡的短篇會用到 */
-export function Reading({ node, art, found, onDone, onLeave, onAnswer }: { art?: string | undefined; node: Pick<Passage, 'title' | 'text' | 'glossary' | 'questions'>; found?: string; onLeave?: () => void; onDone: () => void; onAnswer: (id: string, choice: number) => void }) {
-  const [index, setIndex] = useState(-1);
+export function Reading({ node, art, found, keep, onDone, onLeave, onAnswer }: { /** 書籤的代號 */ keep: string; art?: string | undefined; node: Pick<Passage, 'title' | 'text' | 'glossary' | 'questions'>; found?: string; onLeave?: () => void; onDone: () => void; onAnswer: (id: string, choice: number) => void }) {
+  const desk = useContext(DeskContext), [start] = useState(() => Math.min(desk.markOf(keep)?.q ?? 0, node.questions.length));
+  const [index, setIndex] = useState(start - 1);
+  /** 第 n 題（從 1 起算），0 是還在讀 */
+  const mark = (n: number) => desk.mark(keep, { q: n, y: desk.markOf(keep)?.y ?? 0 });
   const [picked, setPicked] = useState<number[]>([]);
-  const [letter, setLetter] = useState(true);
+  const [letter, setLetter] = useState(start === 0);
   const q = node.questions[Math.max(0, index)]!;
   const s = useShuffled(q.id, q.choices, q.answer);
-  if (letter) return <Page node={node} art={art} found={found} onLeave={onLeave} done="我讀完了" onDone={() => { setLetter(false); setIndex((i) => Math.max(0, i)); }} />;
+  if (letter) return <Page node={node} art={art} found={found} onLeave={onLeave} keep={keep} q={index + 1} done={index < 0 ? '我讀完了' : '回到題目'} onDone={() => { setLetter(false); if (index < 0) { setIndex(0); mark(1); } }} />;
   const done = picked.includes(s.answer);
   return (
     <section className="sheet">
@@ -99,8 +119,8 @@ export function Reading({ node, art, found, onDone, onLeave, onAnswer }: { art?:
       <div className="row">
         <button type="button" className="quiet" onClick={() => setLetter(true)}>回頭再讀</button>
         {done && <button type="button" className="go" onClick={() => {
-          if (index + 1 >= node.questions.length) return onDone();
-          setIndex(index + 1); setPicked([]);
+          if (index + 1 >= node.questions.length) { desk.mark(keep, null); return onDone(); }
+          setIndex(index + 1); setPicked([]); mark(index + 2);
         }}>{index + 1 < node.questions.length ? '下一題' : '讀完了'}</button>}
       </div>
     </section>
@@ -241,7 +261,7 @@ export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswe
   /** 分岔不會停留，直接走到成立的那一邊 */
   const land = (to: string): string => { let n = story.nodes[to]!; while (to !== until && n.type === 'branch') { to = holds(n.if.flag) ? n.then : n.else; turns.current.push(turnOf(to)); n = story.nodes[to]!; } return to; };
   const [id, setId] = useState(() => { turns.current = []; return land(at); });
-  const node = story.nodes[id]!;
+  const node = story.nodes[id]!, desk = useContext(DeskContext);
   useEffect(() => { if (node.type === 'battle') onBattle(node.foe, node.next, spend()); else onAt(id, spend()); }, [id]);
   const go = (next: string, option?: number) => { if (option !== undefined) turns.current.push(turnOf(next, option)); const to = land(next); if (to === until) onStop(spend()); else setId(to); };
   // 剛開口的第一句沒有前文可看
@@ -254,8 +274,8 @@ export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswe
   switch (node.type) {
     case 'narration': return <Bubble key={id} onBack={onBack} plate={taleArt(story.id, id)} text={node.text} spoken={spoken('narrator', node.en)} onNext={() => go(node.next)} />;
     case 'line': return <Bubble key={id} onBack={onBack} plate={taleArt(story.id, id)} who={nameOf(node.speaker, story.cast)} face={faceOf(node.speaker, story.cast)} expr={node.expr} text={node.text} spoken={spoken(node.speaker, node.en)} onNext={() => go(node.next)} />;
-    case 'tale': return <Page key={id} tale node={node} art={taleArt(story.id, id)} done="翻到下一頁" onDone={() => go(node.next)} />;
-    case 'passage': return <Reading key={id} node={node} art={taleArt(story.id, id)} onAnswer={onAnswer} onDone={() => go(node.next)} />;
+    case 'tale': return <Page key={id} tale node={node} art={taleArt(story.id, id)} done="翻到下一頁" keep={`${story.id}/${id}`} onDone={() => { desk.mark(`${story.id}/${id}`, null); go(node.next); }} />;
+    case 'passage': return <Reading key={id} keep={`${story.id}/${id}`} node={node} art={taleArt(story.id, id)} onAnswer={onAnswer} onDone={() => go(node.next)} />;
     case 'testify': return <Testimony key={id} back={back} node={node} cast={story.cast} onDone={() => go(node.next)} />;
     case 'mend': return <Mend key={id} node={node} onDone={() => go(node.next)} />;
     case 'order': return <Order key={id} back={back} node={node} onDone={() => go(node.next)} />;

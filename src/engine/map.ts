@@ -66,6 +66,13 @@ export function atGate(g: Gate, x: number, y: number): boolean {
   return g.dir === 'north' || g.dir === 'south' ? dy < 22 && dx < TILE : dx < 22 && dy < TILE;
 }
 
+/** 帶路到通道：先走到哪一格，再走到哪一點。邊緣出口的感應點壓在地圖邊上，只站在格子中央碰不到 */
+export function approach(zone: Zone, g: Gate): { tile: [number, number]; end: [number, number] } {
+  const inside = (v: number, n: number, pad: number) => Math.min(Math.max(v, pad), n * TILE - pad), W = zone.rows[0]!.length, H = zone.rows.length;
+  const end: [number, number] = [inside(g.x, W, 12), inside(g.y, H, 12)];
+  return { tile: [Math.floor(end[0] / TILE), Math.floor(end[1] / TILE)], end };
+}
+
 /** 站在這裡，按鈕該給誰。at 給會走動的人目前的位置；skip 是看不到或已安撫的物件 */
 export function nearest(objects: readonly ZoneObject[], gates: readonly Gate[], x: number, y: number, targets: ReadonlySet<string>, skip: (o: ZoneObject) => boolean = () => false, at: (o: ZoneObject) => { x: number; y: number } | undefined = () => undefined): ZoneObject | Gate | null {
   let best: ZoneObject | Gate | null = null, bestD = 54, goal: ZoneObject | null = null, goalD = 60, door: Gate | null = null, doorD = 0;
