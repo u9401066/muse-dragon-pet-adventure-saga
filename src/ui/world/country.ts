@@ -136,6 +136,9 @@ export class Country {
   }
   /** 樹梢隨風輕擺；擋在隊伍前面的樹和屋簷變淡 */
   update(time: number, dt: number, x: number, y: number): void {
+    // 地標露出一角時，名字貼著畫面邊緣，不會被切掉
+    const view = this.scene.cameras.main.worldView;
+    for (const [f, { parts }] of this.built) for (const t of parts) if (f.main && t.type === 'Text') { const name = t as Phaser.GameObjects.Text, half = name.displayWidth / 2 + 10; if (Math.abs(f.x - x) < view.width) name.x = Math.max(view.x + half, Math.min(view.right - half, f.x)); }
     const veil = (o: Image) => {
       const hides = o.depth > y && o.y - o.displayHeight * 0.92 < y - 6 && Math.abs(o.x - x) < o.displayWidth * 0.42 + 14, to = hides ? 0.38 : 1;
       if (o.alpha !== to) o.setAlpha(Math.abs(o.alpha - to) < 0.03 ? to : o.alpha + (to - o.alpha) * Math.min(1, dt / 120));
