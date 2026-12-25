@@ -13,6 +13,7 @@ import { isTooHard } from '../engine/foe.ts';
 import { nextStage, levelOf } from '../engine/growth.ts';
 import { beenAway } from '../engine/chart.ts';
 import { bearing, objectsOf, terrainAt } from '../engine/map.ts';
+import { signature, travellers } from '../../assets/map/party/appearance.ts';
 import { suitOf, wornItems } from './battle-art.ts';
 import { retell } from '../engine/retell.ts';
 import { changedTalk, has, onOffer, questAt, closedTo, nextStop } from '../engine/quest.ts';
@@ -278,6 +279,11 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const o = overlay, grade = save?.player.grade ?? 3;
   const foe = o?.kind === 'ask' ? foeById(o.o.foe!) : null;
   const wants = save && (save.dragon.needs.hunger < 30 || nextStage(save)?.ready);
+  const dress = save && where !== 'title' ? { stage: save.dragon.stage, look: save.dragon.look, gear: save.equipment } : null;
+  useEffect(() => {
+    void travellers.change(dress);
+  }, [dress && signature(dress)]);
+  useEffect(() => () => { void travellers.change(null); }, []);
   const perks = save && perksIn(save);
   /** 希爾薇在路上穿的行裝，跟戰鬥裡同一套 */
   const suit = save ? suitOf(wornItems(save.equipment)) : 'sylvie';

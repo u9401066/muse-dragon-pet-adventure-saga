@@ -16,7 +16,7 @@ import { atEnd, forkNear, SHOULDER, stationAt, stationX, walk, type Trek } from 
 type Tale = NonNullable<ReturnType<typeof talesOn>[number]>;
 /** 腳邊的事：畫面只在這些改變時重畫按鈕，不必每一格都重算 */
 interface Near { stop: number | null; fork: number; end: boolean; off: boolean; target: Trek['target']; left: number; done: boolean }
-const nearOf = (t: Trek): Near => { const fork = forkNear(t); return { stop: stationAt(t.x), fork, end: atEnd(t, fork), off: Math.abs(t.off) > SHOULDER, target: t.target, left: Math.ceil((WIDTH - t.x) / SPEED / 5) * 5, done: t.x >= WIDTH }; };
+const nearOf = (t: Trek): Near => { const fork = forkNear(t); return { stop: stationAt(t.x), fork, end: atEnd(t, fork), off: Math.abs(t.off) > SHOULDER, target: t.target, left: Math.ceil((WIDTH - t.x) / (SPEED * (1 + boots.pace)) / 5) * 5, done: t.x >= WIDTH }; };
 
 export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPosts }: { trek: Trek; art: Art; save: SaveData; free: boolean; /** 戰鬥時讓出畫面 */ hidden: boolean; onTown: (z: Zone) => void; onTale: (t: Tale) => void; onPosts: () => void }) {
   const canvas = useRef<HTMLCanvasElement>(null), [near, setNear] = useState(() => nearOf(trek)), where = useRef<HTMLElement>(null), reached = useRef<HTMLDivElement>(null);
@@ -74,7 +74,7 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
   return (<>
     <canvas ref={canvas} className="road" hidden={hidden} aria-label={`${region.name}的長路`} />
     {free && <header className="hud long">
-      <p><b>{region.name}</b><span>{near.done ? `走到${next.name}了` : `往${next.name}　這條路還要走 ${minutes}`}</span></p>
+      <p><b>{region.name}</b><span>{near.done ? `走到${next.name}了` : `往${next.name}　距終點約 ${minutes}`}</span></p>
       <div className="rail" aria-hidden="true"><div ref={reached} />{branches(trek.region).map((p, i) => <s key={p.x} className={signs[i]?.done ? 'read' : ''} style={{ left: `${(100 * p.x) / WIDTH}%` }} />)}{[0, 1, 2, 3].map((i) => <u key={i} style={{ left: `${(100 * i) / 3}%` }} />)}<i ref={where} /></div>
       <div className="row"><button type="button" className="quiet small" onClick={onPosts}>驛站</button>
         <button type="button" className="guide-walk" onClick={() => { trek.target = busy ? null : near.off ? 'back' : near.done ? null : 'ahead'; if (near.done && !busy && !near.off) onPosts(); }}>{busy ? '停下' : near.off ? '走回大路' : near.done ? '往回走' : '沿路走'}</button></div>

@@ -1,4 +1,6 @@
 /** 長路的一格畫面：地貌、驛站、路口、霧與隊伍。純繪圖，不改進度 */
+import { travellers, foot } from '../../../assets/map/party/appearance.ts';
+import { dragonProfile } from '../../../assets/dragon/growth.ts';
 import { PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
 import { mist } from '../../../assets/maps/expedition/mist.ts';
 import { branches, roadY, WIDTH } from '../../../assets/maps/expedition/route.ts';
@@ -25,7 +27,9 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
   const { region: r, x, off } = t, zoom = lens(view.width, view.height), w = view.width / zoom, h = view.height / zoom, y = roadY(r, x) + off, places = kingdom.regions[r]!.stops;
   // 塔樓和書庫前稍稍抬高視線
   const tall = max(clamp((x - WIDTH + 430) / 320, 0, 1), r === 1 ? clamp((430 - abs(x - (WIDTH * 2) / 3)) / 320, 0, 1) : 0);
-  const left = x - w * 0.48, top = y - h * (view.height < 520 ? 0.66 : 0.59 + 0.097 * tall);
+  // 短螢幕上為左下旅伴欄和斜坡留空間。
+  const floor = max(view.height * .45, view.height - 345);
+  const left = x - w * .5, top = y - min(floor / zoom, h * (.59 + .097 * tall));
   const stamp = (id: string, u: number, v: number, own = false): number => {
     const a = art[id];
     if (!a?.naturalWidth) return 0;
@@ -79,17 +83,24 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
   for (const at of [0, 0.125, 0.8, 1]) edge.addColorStop(at, at === 0 || at === 1 ? '#f1ebd598' : '#f1ebd500');
   g.fillStyle = edge; g.fillRect(left, top, w, h);
 
-  const near = look.pet === 'juvenile' ? 40 : 28, level = look.face === '-side', suit = art[look.suit + look.face] ? look.suit : 'sylvie';
+  const team = travellers.current, shape = team && dragonProfile(team.stage);
+  const extra = max(0,(shape?.mapScale ?? 1) - 1);
+  const near = look.pet === 'juvenile' ? 40 + 19 * extra : 28, level = look.face === '-side', suit = art[look.suit + look.face] ? look.suit : 'sylvie';
   /** 依序是孩子、幼龍、希爾薇：橫著走時一個接一個，走小路時幼龍和希爾薇在兩旁 */
   const walker = (who: string, back: number, aside: number) => {
     const hero = !back, pet = who === look.pet, gap = look.flip ? back : -back;
     const u = x + (hero ? 0 : level ? gap : aside), v = y + (hero ? 0 : level ? roadY(r, x + gap) - roadY(r, x) : look.face === '-back' ? 24 : -20);
-    const step = look.walking && !look.still ? sin(look.gone * 0.19 + back / 28) : 0, img = art[who + look.face]!;
+    const advance = look.walking && !look.still;
+    const step = advance ? sin(look.gone * .19 * (pet ? shape?.stride ?? 1 : 1) + back / 28) : 0;
+    const geared = !hero && team, base = geared ? foot : PERSON_FOOT;
+    const img = geared ? (pet ? geared.pet : geared.knight)[look.face] : art[who + look.face]!;
+    const scale = SHEET_SCALE * (pet ? shape?.mapScale ?? 1 : 1);
+    const glide = pet && advance && shape ? shape.flight * (9 + step * 4) : 0;
     shade(g, u, v, !pet ? 13 : look.pet === 'juvenile' ? 17 : 9);
-    g.save(); g.translate(u, v - abs(step) * (pet ? 4 : 2)); g.scale(look.flip && level ? -1 : 1, 1); g.rotate(step * (pet ? 0.045 : 0.032));
-    g.drawImage(img, (-img.width * SHEET_SCALE) / 2, -img.height * SHEET_SCALE * PERSON_FOOT, img.width * SHEET_SCALE, img.height * SHEET_SCALE); g.restore();
+    g.save(); g.translate(u, v - glide - abs(step) * (pet ? 4 : 2)); g.scale(look.flip && level ? -1 : 1, 1); g.rotate(step * (pet ? 0.045 : 0.032));
+    g.drawImage(img, (-img.width * scale) / 2, -img.height * scale * base, img.width * scale, img.height * scale); g.restore();
   };
-  const rest = () => { walker(suit, near + 26, 25); walker(look.pet, near, -24); };
+  const rest = () => { walker(suit, near + 35 + 20 * extra, 25); walker(look.pet, near, -24); };
   if (look.face === '-back') { walker('player', 0, 0); rest(); } else { rest(); walker('player', 0, 0); }
   g.restore();
 }

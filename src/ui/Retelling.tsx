@@ -8,10 +8,11 @@ import { Plate } from './Plate.tsx';
 const paras = (text: string) => text.split('\n\n').map((p, i) => <p key={i} className={p.includes('\n') ? 'verse' : undefined}>{p}</p>);
 
 function One({ t: { id, node, chosen }, story }: { t: Told; story: Script }) {
+  const art = taleArt(story.id, id);
   switch (node.type) {
-    case 'narration': return <p>{node.text}</p>;
-    case 'line': return <p><b>{nameOf(node.speaker, story.cast)}</b>　{node.text}</p>;
-    case 'tale': case 'passage': { const art = taleArt(story.id, id); return <article><h3>{node.title}</h3>{art && <Plate src={art} />}{paras(node.text)}</article>; }
+    case 'narration': return <>{art && <Plate src={art} />}<p>{node.text}</p></>;
+    case 'line': return <>{art && <Plate src={art} />}<p><b>{nameOf(node.speaker, story.cast)}</b>　{node.text}</p></>;
+    case 'tale': case 'passage': return <article><h3>{node.title}</h3>{art && <Plate src={art} />}{paras(node.text)}</article>;
     case 'choice': return <p className="soft">{node.prompt}{chosen && <><br />你選了：{chosen}</>}</p>;
     case 'testify': return <article><p className="soft">{node.prompt}</p>{node.claims.map((c) => <p key={c.text}><b>{nameOf(node.speaker, story.cast)}</b>　{c.text}</p>)}</article>;
     case 'order': return <p className="soft">{node.prompt}</p>;

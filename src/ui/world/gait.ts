@@ -44,6 +44,7 @@ export const frameAt = (distance: number, cycle: number): number => Math.floor((
 
 interface Box { x: number; y: number; w: number; h: number }
 const boxes = new Map<string, Box>();
+export const forgetBounds = (key: string) => { boxes.delete(key); };
 function boxOf(key: string, img: CanvasImageSource, w: number, h: number): Box {
   const kept = boxes.get(key); if (kept) return kept;
   const el = document.createElement('canvas'); el.width = w; el.height = h;
@@ -58,9 +59,10 @@ const PAD = 14;
 export function strides(textures: Phaser.Textures.TextureManager, key: string): string | null {
   const name = `${key}~walk`;
   if (textures.exists(name)) return name;
-  if (!canStride(key.replace(/-(side|back)$/, '')) || !textures.exists(key)) return null;
+  const actor = key.replace(/^party-.*-(dragon|juvenile|sylvie)(?=-side$|-back$|$)/, '$1').replace(/-(side|back)$/, '');
+  if (!canStride(actor) || !textures.exists(key)) return null;
   const src = textures.get(key).getSourceImage() as HTMLImageElement, W = src.width, H = src.height, side = key.endsWith('-side');
-  const b = boxOf(key, src, W, H), fw = b.w + PAD * 2, fh = b.h + PAD, build = buildOf(key.replace(/-(side|back)$/, ''));
+  const b = boxOf(key, src, W, H), fw = b.w + PAD * 2, fh = b.h + PAD, build = buildOf(actor);
   const el = document.createElement('canvas'); el.width = fw * FRAMES; el.height = fh;
   const g = el.getContext('2d')!; g.imageSmoothingQuality = 'high';
   for (let i = 0; i < FRAMES; i++) {

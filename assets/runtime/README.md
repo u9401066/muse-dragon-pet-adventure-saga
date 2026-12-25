@@ -2,7 +2,9 @@
 
 ## 交給 Claude
 
-第一份補丁接分包版、長路與行走畫面。主線只需接一次。若也已收下 `agent/codex/eco020` 的 `releaseTerrain`，再套第二份，離開長路時一併放掉繪過的地圖區塊。
+**主線 769e757 已收下下列兩份補丁。** 後續只需在整合分支執行 `git apply --check assets/runtime/travel.patch` 和 `git apply assets/runtime/travel.patch`。這份差異補上同行掛件、成長外觀、小螢幕鏡頭、旅程估時、結局共用和手札插圖。
+
+下列指令僅供未接線的舊版本查閱。
 
 ```sh
 git apply --check assets/runtime/wiring.patch
