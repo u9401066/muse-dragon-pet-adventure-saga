@@ -5,6 +5,7 @@ import q37Line from './prop-q37-line.webp';
 import bigSoupBowl from './prop-big-soup-bowl.webp';
 import q310Tilly from './prop-q310-tilly.webp';
 import q310Sylvie from './prop-q310-sylvie.webp';
+import { errandSheets } from './errands/sheets.ts';
 import { scenerySheets } from './millstone/scenery.ts';
 import noticeboard from './prop-noticeboard.webp';
 import artBakery from './bld-bakery.webp';
@@ -179,6 +180,7 @@ import airRack from './semester/air-rack.webp';
 
 export const details: Readonly<Record<string, Sheet>> = {
   ...scenerySheets,
+  ...errandSheets,
   'detail-road-anvil': { url: roadAnvil },
   // 岔路旅店和封印書庫的支線道具。鎖鏈書、酒杯小妖和老樹人沿用失名者圖，書架與燭台沿用室內圖。
   'detail-post': { url: post },

@@ -1553,3 +1553,11 @@
 | `scenes/m5-thirty-seventh--e11.webp` | 章回插圖，第三十七封 | 1080×720 WebP | 117588 | `6b351854c6d11182cda210e100c7e0c5b6e9ce43ae69e3f268e16afb4586a2f9` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。藍色的清晨，沙盒掉在地上，細沙散開；芙莉臉色發白望著踮腳的蓓卡；諾拉的手指停在兩張紙上 |
 | `scenes/m5-thirty-seventh--t01.webp` | 章回插圖，九支蠟燭 | 1080×720 WebP | 83790 | `d15a11968739f1c156ffed458d7770a33358cab7d2a0399994d6e2b93d0beeea` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。一圈燭光照著兩張併攏的桌子，四隻手在光裡；罩著鐵網的蠟燭只剩一指高；諾拉用左手扳開握筆的右手，芙莉站在光圈邊端著沙盒，蓓卡坐在門邊，孩子抱著一疊信站在桌旁，離燭火一臂以上 |
 | `scenes/m5-thirty-seventh--t02.webp` | 章回插圖，撒沙的孩子 | 1080×720 WebP | 122982 | `2252ee14ce067f2d291331dc8b184f35bf4243c200b1713fd7982eaf415f6d88` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。裝訂坊裡，拆開書脊的薄簿子旁攤著三張小紙條，灰線垂在桌邊；芙莉側過臉摸索袖子上的針，諾拉站在她旁邊；安瑟坐在一疊舊書旁，兩手交握 |
+| `map/errands/th-joan.webp` | 瓊安的好運字條攤 | 246×272 WebP，透明背景 | 26418 | `c9b2166789a58d8fc95872b5a89110149faf75ebf238b1d65427d8396db76635` | ImageGen 原創、Sharp 製版。書頁色補丁油布下，木箱蓋上整齊排著字條與墨水。 |
+| `map/errands/duck-tubs.webp` | 兩個木盆 | 162×52 WebP，透明背景 | 4636 | `0eae55f8e6d0331a3b7160ad933698a0ceb4686061e6dad9f819ddcd28171530` | ImageGen 原創、Sharp 製版。井邊倒扣晾著的同尺寸淺木盆，盆底朝上。 |
+| `map/errands/duck-pail.webp` | 剩菜桶 | 85×98 WebP，透明背景 | 5188 | `a13f64deb89ec31a72515465f08d7131054a4358fcbf65b19d3d91bdc98b110b` | ImageGen 原創、Sharp 製版。刷洗一新的提桶，提把後面留一張信紙。 |
+| `map/errands/duck-pails-after.webp` | 兩只有蓋子的桶子 | 162×98 WebP，透明背景 | 8532 | `9bdf73ebc341d8cbcc278be628747d94e2fda6a81d6755b8a2e33a13be24a725` | ImageGen 原創、Sharp 製版。自製向量記號，左桶畫豬，右桶畫草。 |
+| `map/errands/th-took.webp` | 圖克的灰馬 | 357×336 WebP，透明背景 | 57340 | `b35c81a36efbacae6e9b71c9e4275e87cc4e319cc81cd1c87209b9ebd1d3c57d` | ImageGen 原創、Sharp 製版。樟樹下繫著一匹斑灰馬，韁繩垂在樹身旁。 |
+| `map/errands/md-thorne.webp` | 索恩的小墨車 | 218×204 WebP，透明背景 | 23602 | `69cc55ef774afbf4eea3885ff31f77ddf18d513a269d251124d08750bd9735a3` | ImageGen 原創、Sharp 製版。木輪車上掛著深淺不同的墨水瓶。 |
+| `map/errands/r13-stairs.webp` | 上樓的樓梯 | 154×300 WebP，透明背景 | 19552 | `5d34fc76a1bf19bb338af48fcd612f9584ce058153f8b791f74bdcaa42f476fa` | ImageGen 原創、Sharp 製版。窄木梯底下藏一扇小門，最下一階貼著紙條。 |
+| `map/errands/mark-sign.webp` | 吃了一半的草堆 | 98×69 WebP，透明背景 | 4300 | `b02c127b8c23e609a259bb110121c7683f422845c3d1c4ae74fb9e8050ed640b` | ImageGen 原創、Sharp 製版。吃剩的乾草旁留著馬蹄印，木牌還沒現身。 |

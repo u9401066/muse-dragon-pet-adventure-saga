@@ -1,0 +1,21 @@
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -1,5 +1,6 @@
+ /** 地區地圖與室內：小鎮、礦場、森林、推門走進的房間。內容全由 src/content/maps/<地區>.json 決定 */
+ import Phaser from 'phaser';
++import { stands } from '../../../assets/map/errands/stands.ts';
+ import { towns } from '../../../assets/map/millstone/scenery.ts';
+ import { finishFloor } from '../../../assets/map/millstone/streets.ts';
+ import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
+@@ -204,6 +205,11 @@
+ 
+   private place(o: ZoneObject, lights: Lights): void {
+     const [w, h] = o.size ?? [1, 1], x = (o.at[0] + w / 2) * TILE, y = (o.at[1] + h) * TILE;
++    const stand = stands[o.id], behind = 'detail-' + o.id;
++    if (stand && this.textures.exists(behind)) {
++      const look = this.props.look(behind);
++      this.stand(behind, x + stand.x, y + stand.y, look.scale, look.foot, 6);
++    }
+     if (o.kind === 'foe' || o.kind === 'npc') { this.cast(o, x, y); return; }
+     // 站在路邊當線索的失名者（守彎道的石像鬼）：用戰鬥原圖，照牠真正的身高縮小
+     const was = /^(.+)-(?:blank|restored)$/.exec(o.sprite), foe = was && foes.find((f) => f.id === was[1]);
