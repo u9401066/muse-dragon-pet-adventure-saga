@@ -1,16 +1,20 @@
 /** 自動產生，請勿手改：bun run content */
 import chG0LastLine from './ch-g0-last-line.json';
+import chG3EleventhChime from './ch-g3-eleventh-chime.json';
 import chG3HarborBowl from './ch-g3-harbor-bowl.json';
 import chG3MillstoneWall from './ch-g3-millstone-wall.json';
 import chG3MissingSign from './ch-g3-missing-sign.json';
+import chG3NeverOut from './ch-g3-never-out.json';
 import chG5CliffLine from './ch-g5-cliff-line.json';
 import chG5MissingWord from './ch-g5-missing-word.json';
 import chG5SilentGranary from './ch-g5-silent-granary.json';
 export const files: readonly unknown[] = [
   chG0LastLine,
+  chG3EleventhChime,
   chG3HarborBowl,
   chG3MillstoneWall,
   chG3MissingSign,
+  chG3NeverOut,
   chG5CliffLine,
   chG5MissingWord,
   chG5SilentGranary,
