@@ -1,0 +1,89 @@
+import type Phaser from 'phaser';
+import type { Zone } from '../../../src/content/schema.ts';
+import { TILE } from '../../../src/engine/map.ts';
+import { SIDE } from '../horizon/terrain.ts';
+import { Brushes } from './brush.ts';
+
+type Mark = { kind: 'grass' | 'mist' | 'snow' | 'sea' | 'stream' | 'pool'; x: number; y: number; seed: number; bank: number };
+const { sin, PI } = Math;
+
+// 橋板、棧橋和陸地不產生水紋。鏡頭能看到的兩側與下方延伸也沿同一地形。
+export function shore(zone: Zone) {
+  const rows = zone.rows, h = rows.length, w = rows[0]!.length;
+  const tile = (c: number, r: number) => rows[Math.min(h-1, Math.max(0,r))]![Math.min(w-1, Math.max(0,c))]!;
+  const marks: Mark[] = [];
+  const occupied = new Set(zone.objects.map(o => o.at.join(',')));
+  let seed = 8527;
+  const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  for (let r = 0; r < h + 5; r++) for (let c = -SIDE; c < w + SIDE; c++) {
+    const cell = tile(c,r), x = (c+.5)*TILE, y = (r+.5)*TILE;
+    const add = (kind: Mark['kind'], dx = 0, dy = 0, bank = 0) => {
+      marks.push({kind, x: x+dx, y: y+dy, seed: rand(), bank});
+    };
+    if (cell === '~') {
+      if (zone.water === 'mist') {
+        if ((c+r*2)%4 === 0 || (tile(c-1,r) !== '~' && r%2 === 0)) add('mist',rand()*20-10,rand()*22-11);
+        continue;
+      }
+      // 三燈港石滬外的浪不可跨過石堤，棧橋入口另有外伸的木樁。
+      if (zone.id === 'three-lamps-harbor' && r === 19 && c >= 4 && c <= 7) continue;
+      if (zone.water === 'sea') {
+        const bank = tile(c,r-1) !== '~' ? -1 : tile(c,r+1) !== '~' ? 1 : 0;
+        const dx = tile(c-1,r) === '~' && tile(c+1,r) === '~' ? 14 : 3;
+        if (bank || rand() < .46) add('sea',(rand()*2-1)*dx,(rand()-.5)*(bank ? 6 : 19),bank);
+      } else if (zone.id === 'millstone') {
+        for (let i = 0; i < 2; i++) add('stream',0,(tile(c,r-1) === '~' ? -6 : 9) + i*14 - 7 + rand()*9 - 4);
+      } else add('pool', rand()*8-4, rand()*11-2);
+    } else if (cell === '.' && r < h && c >= 0 && c < w && !occupied.has(c+','+r)) {
+      if (zone.ground === 'snow') {
+        if (rand() < .23) add('snow');
+      } else if (rand() < .16) add('grass',rand()*22 - 11,rand()*16+3);
+    }
+  }
+  return marks;
+}
+
+export class ShoreMotion {
+  private marks: Mark[];
+  private brush: Brushes;
+  constructor(private scene: Phaser.Scene, zone: Zone) {
+    this.marks = shore(zone);
+    this.brush = new Brushes(scene);
+  }
+
+  update(dt: number) {
+    const b = this.brush, t = b.begin(dt);
+    if (t === undefined) return;
+    const v = this.scene.cameras.main.worldView;
+    for (const {kind,x,y,seed,bank} of this.marks) {
+      const margin = kind === 'mist' ? 118 : 38;
+      if (x < v.left-margin || x > v.right+margin || y < v.top-margin || y > v.bottom+margin) continue;
+      const phase = seed*2*PI;
+      if (kind === 'grass') {
+        const gust = sin(2.2*t + x/78 - y/219);
+        b.put('reed',x,y,20+seed*13,13+seed*13,.86,-.11+.14*gust+.046*sin(t*5+phase));
+      } else if (kind === 'mist') {
+        b.put('mist',x+25*sin(.49*t+phase),y+14*sin(.33*t+phase),176,119,.36+.18*sin(.73*t+phase));
+      } else if (kind === 'snow') {
+        const p = (t*.28 + seed)%1;
+        b.put('mist',x+25-50*p,y-4*sin(PI*p),78,13,.66*sin(PI*p),.04);
+      } else if (kind === 'stream') {
+        // 石磨鎮向東流，兩岸蘆葦及橋頭各留一段空隙。
+        const p = (t*(.66+seed*.19)+seed)%1;
+        b.put('streak',x-10+20*p,y+sin(phase+t),18+4*seed,5,.72*sin(PI*p));
+      } else if (kind === 'pool') {
+        const p = (t*.39+seed)%1;
+        b.put('ring',x,y,7+p*28,3+p*10,.48*sin(PI*p));
+      } else {
+        // 浪從南方入灣，沿岸分段接近，再順斜坡回退。留出北岸土壁和防波堤。
+        const wave = sin(t*2.1-x/65+y/58);
+        const pulse = (t*.49+seed)%1;
+        const breaking = seed < (bank ? .72 : .32);
+        b.put(breaking ? 'crest' : 'streak',x,y+4+wave*5+bank*2,
+          19+16*sin(phase+1)**2,breaking ? 8+seed*8 : 6,
+          (.05+.57*sin(PI*pulse))*(bank ? 1 : .73),.09*sin(phase+t));
+      }
+    }
+    b.end();
+  }
+}
