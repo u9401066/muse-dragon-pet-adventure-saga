@@ -1,4 +1,20 @@
 /** 自動產生，請勿手改：bun run content */
+import trace0 from '../../assets/map/traces/bird-nest.webp';
+import trace1 from '../../assets/map/traces/bread-basket.webp';
+import trace2 from '../../assets/map/traces/bunting.webp';
+import trace3 from '../../assets/map/traces/chalk-game.webp';
+import trace4 from '../../assets/map/traces/chime-free.webp';
+import trace5 from '../../assets/map/traces/evening-bench.webp';
+import trace6 from '../../assets/map/traces/flower-pots.webp';
+import trace7 from '../../assets/map/traces/flower-sill.webp';
+import trace8 from '../../assets/map/traces/hanging-lantern-iron.webp';
+import trace9 from '../../assets/map/traces/market-stall.webp';
+import trace10 from '../../assets/map/traces/paper-pinned.webp';
+import trace11 from '../../assets/map/traces/shoe-row.webp';
+import trace12 from '../../assets/map/traces/stool.webp';
+import trace13 from '../../assets/map/traces/sword-hung.webp';
+import trace14 from '../../assets/map/traces/two-pots.webp';
+import trace15 from '../../assets/map/traces/warm-bowl.webp';
 import road0 from '../../assets/ref/expedition/mine.webp';
 import road1 from '../../assets/ref/expedition/r1-01.webp';
 import road2 from '../../assets/ref/expedition/r1-02.webp';
@@ -1847,6 +1863,22 @@ import look12 from '../../assets/battle/looks/rock-breath.webp';
 import look13 from '../../assets/battle/looks/rock-hurt.webp';
 import look14 from '../../assets/battle/looks/rock-idle.webp';
 export const TRACE: Readonly<Record<string, string>> = {
+  'bird-nest': trace0,
+  'bread-basket': trace1,
+  'bunting': trace2,
+  'chalk-game': trace3,
+  'chime-free': trace4,
+  'evening-bench': trace5,
+  'flower-pots': trace6,
+  'flower-sill': trace7,
+  'hanging-lantern-iron': trace8,
+  'market-stall': trace9,
+  'paper-pinned': trace10,
+  'shoe-row': trace11,
+  'stool': trace12,
+  'sword-hung': trace13,
+  'two-pots': trace14,
+  'warm-bowl': trace15,
 };
 export const ROAD: Readonly<Record<string, string>> = {
   'mine': road0,
