@@ -181,6 +181,30 @@ import npc19 from '../../assets/map/npc-thomas.webp';
 import npc20 from '../../assets/map/npc-tilly-back.webp';
 import npc21 from '../../assets/map/npc-tilly-side.webp';
 import npc22 from '../../assets/map/npc-tilly.webp';
+import form0 from '../../assets/dragon/forms/aurora.webp';
+import form1 from '../../assets/dragon/forms/banyan.webp';
+import form2 from '../../assets/dragon/forms/blizzard.webp';
+import form3 from '../../assets/dragon/forms/blossom.webp';
+import form4 from '../../assets/dragon/forms/branch.webp';
+import form5 from '../../assets/dragon/forms/cloud.webp';
+import form6 from '../../assets/dragon/forms/flame.webp';
+import form7 from '../../assets/dragon/forms/frost.webp';
+import form8 from '../../assets/dragon/forms/frostflame.webp';
+import form9 from '../../assets/dragon/forms/frostrock.webp';
+import form10 from '../../assets/dragon/forms/frostwood.webp';
+import form11 from '../../assets/dragon/forms/magma.webp';
+import form12 from '../../assets/dragon/forms/maple.webp';
+import form13 from '../../assets/dragon/forms/myriad.webp';
+import form14 from '../../assets/dragon/forms/rock.webp';
+import form15 from '../../assets/dragon/forms/sandstorm.webp';
+import form16 from '../../assets/dragon/forms/stage-adult.webp';
+import form17 from '../../assets/dragon/forms/stage-ancient.webp';
+import form18 from '../../assets/dragon/forms/stage-egg.webp';
+import form19 from '../../assets/dragon/forms/stage-hatchling.webp';
+import form20 from '../../assets/dragon/forms/stage-juvenile.webp';
+import form21 from '../../assets/dragon/forms/stage-young.webp';
+import form22 from '../../assets/dragon/forms/starry.webp';
+import form23 from '../../assets/dragon/forms/thunder.webp';
 import icon0 from '../../assets/icons/exit-map.webp';
 import icon1 from '../../assets/icons/pin-foe.webp';
 import icon2 from '../../assets/icons/pin-friend.webp';
@@ -417,6 +441,32 @@ export const NPC: Readonly<Record<string, string>> = {
   'tilly-back': npc20,
   'tilly-side': npc21,
   'tilly': npc22,
+};
+export const FORM: Readonly<Record<string, string>> = {
+  'aurora': form0,
+  'banyan': form1,
+  'blizzard': form2,
+  'blossom': form3,
+  'branch': form4,
+  'cloud': form5,
+  'flame': form6,
+  'frost': form7,
+  'frostflame': form8,
+  'frostrock': form9,
+  'frostwood': form10,
+  'magma': form11,
+  'maple': form12,
+  'myriad': form13,
+  'rock': form14,
+  'sandstorm': form15,
+  'stage-adult': form16,
+  'stage-ancient': form17,
+  'stage-egg': form18,
+  'stage-hatchling': form19,
+  'stage-juvenile': form20,
+  'stage-young': form21,
+  'starry': form22,
+  'thunder': form23,
 };
 export const ICON: Readonly<Record<string, string>> = {
   'exit-map': icon0,

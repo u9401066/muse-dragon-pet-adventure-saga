@@ -11,6 +11,7 @@ import { LOOK } from './art-list.ts';
 import { ACTOR_ART, dragonActor } from './battle-art.ts';
 import { itemById } from './content.ts';
 import { iconOf } from './item-art.ts';
+import { Lineage } from './Lineage.tsx';
 
 export const dragonImage = (stage: DragonStage, expr = 'neutral', look = 'silver'): string =>
   LOOK[`${look}-idle`] ?? (dragonActor(stage) === 'dragon' ? portraitOf('dragon', expr) : undefined) ?? ACTOR_ART[dragonActor(stage)]!.poses.idle;
@@ -30,6 +31,7 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onSettin
 }) {
   const [say, setSay] = useState<[string, string] | null>(null);
   const [n, setN] = useState(0);
+  const [chart, setChart] = useState(false);
   const { dragon } = save, level = levelOf(dragon.xp), next = nextStage(save), food = berries(save);
   const [expr, line] = say ?? mood(dragon.needs, dragon.sleeping);
   const awake = awakened(save), idle = idlest(save.progress.breathed), mate = save.daily.rested ? undefined : friends.find((f) => idle.includes(breathOf(f.kind)));
@@ -40,6 +42,7 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onSettin
     setSay(refused ? ['neutral', NO[refused] ?? '牠歪著頭看你。'] : [type === 'sleep' || dragon.sleeping ? 'neutral' : 'excited', done]);
     setN((v) => v + 1);
   };
+  if (chart) return <section className="sheet nest"><div className="scroll"><Lineage save={save} onLook={(look) => act({ type: 'look', look })} /></div><button type="button" className="go" onClick={() => setChart(false)}>回到龍巢</button></section>;
   return (
     <section className="sheet nest">
       <div className="scroll">
@@ -58,6 +61,7 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onSettin
             : <button type="button" className="quiet" onClick={() => care('sleep', '牠轉了三圈，蜷成一團睡著了。')}>讓牠睡</button>}
         </div>
         {food < 1 && <p className="soft">星莓吃完了。替失名者喚名、測繪新地方，都能找到星莓，燭火商鋪也買得到。</p>}
+        <button type="button" className="quiet" onClick={() => setChart(true)}>看進化圖鑑</button>
         {next && <div className="grow"><h3>{next.ready ? `牠準備好長成${STAGE_NAME[next.stage]}了` : `長成${STAGE_NAME[next.stage]}需要`}</h3>
           <ul>{next.needs.map((r) => <li key={r.label} className={r.ok ? 'ok' : ''}><span>{r.label}</span><b>{r.have} / {r.want}</b></li>)}</ul>
           {next.ready && <button type="button" className="go" onClick={onEvolve}>陪牠長大</button>}</div>}

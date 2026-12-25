@@ -4,6 +4,7 @@ import { levelOf, STAGE_NAME, xpAt } from '../engine/growth.ts';
 import { objectsOf } from '../engine/map.ts';
 import type { SaveData } from '../save/types.ts';
 import { PEOPLE, portraitOf } from './art.ts';
+import { Lineage } from './Lineage.tsx';
 import { homeZone, itemById, sets, zones } from './content.ts';
 
 const percent = (n: number) => `+${Math.round(n * 100)}%`;
@@ -18,6 +19,7 @@ export function Companions({ save }: { save: SaveData }) {
   return <>
     {card('sylvie', '希爾薇', [`騎士 ${sylvie.level} 級`, '長劍與盾。她的等級隨著贏得的喚名戰提升，劍技會更有力。'])}
     {!alone && card('dragon', dragon.name || '幼龍', [`${STAGE_NAME[dragon.stage]}　${level} 級`, `再 ${Math.max(0, xpAt(level + 1) - dragon.xp)} 點經驗升級`, '答題、照顧與故事都會讓牠長大。'])}
+    {!alone && <details className="grow"><summary>幼龍的進化圖鑑</summary><Lineage save={save} /></details>}
     <article><p><b>你</b>　補頁人</p><p>讀得到別人看不見的字。你每答對一題，兩位旅伴就更強一點。</p></article>
     <h3>裝備帶來的力量</h3>
     {powers.length === 0 ? <p className="soft">還沒有穿戴裝備。打開行囊，就能替希爾薇和幼龍換上。</p> : <ul className="powers">{powers.map(([name, n, show]) => <li key={name}><span>{name}</span><b>{(show as (n: number) => string)(n)}</b></li>)}</ul>}
@@ -32,7 +34,7 @@ const PAGES: readonly [string, readonly string[]][] = [
   ['喚名', ['失名者忘了自己是誰。答對一題，牠的真名就亮回幾個字，全部亮起來就贏了。', '答對得到星星，連續答對得更多。2 顆星立盾，3 顆星吐龍息，5 顆星合擊。', '牠頭上會預告下一步。看到牠蓄力，先把盾準備好。', '沙漏流完，牠會先動手；題目還在，可以慢慢想。']],
   ['輸了怎麼辦', ['不會失去任何東西。希爾薇會陪你在營火邊看懂一題。', '看懂了會得到餘燼，下一場開場帶 2 顆星。', '牠也記得你：念回來的真名，會留下三分之一。']],
   ['讀信和故事', ['有虛線的詞，點一下就看得到意思。', '回答問題時，可以翻回去再讀一次。', '答錯的題會寫進「寫錯的題」，下次答對就劃掉。']],
-  ['照顧幼龍', ['打開龍巢，可以餵牠、陪牠玩、讓牠睡覺。', '牠吃飽了，龍息才有力氣。', '答對哪一種失名者的題，哪一種氣息就會變旺。']],
+  ['照顧幼龍', ['打開龍巢，可以餵牠、陪牠玩、讓牠睡覺。', '牠吃飽了，龍息才有力氣。', '答對哪一種失名者的題，哪一種氣息就會變旺。', '龍巢裡的「進化圖鑑」，看得到牠能長成哪些樣子、還差什麼。']],
   ['裝備與詛咒', ['在行囊裡穿上裝備。商鋪、箱子和故事裡都找得到。', '有些東西被詛咒了，穿上就脫不下來。贏過一場只有難題的戰鬥，才能解開。']],
   ['存檔', ['進度會自動存。右下的「手札」和「龍巢」隨時都能打開。', '想自己存一次，到龍巢的設定裡按「立即存檔」。']],
 ];

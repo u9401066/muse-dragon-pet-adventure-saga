@@ -96,3 +96,11 @@ blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--red); f
 .mate { display: flex; gap: 12px; align-items: center; } .mate img { width: 104px; flex: none; } .powers { margin: 0; padding: 0; list-style: none; } .powers li { display: flex; justify-content: space-between; padding: 6px 2px; border-bottom: 1px solid #cdb98f; }
 .faces { display: flex; flex-wrap: wrap; gap: 10px; } .faces figure { margin: 0; width: 72px; text-align: center; font-size: 14px; } .faces img, .faces i { display: block; width: 72px; height: 72px; object-fit: cover; object-position: 50% 0; border: 1.5px solid #8b6a3e; border-radius: 6px; background: #efe0bd; } .faces i { font: 700 32px/70px var(--kai); color: var(--soft); }
 .grow ul { margin: 4px 0 0; padding-left: 1.2em; line-height: 1.7; }
+
+/* 進化圖鑑 */
+.lineage { display: grid; gap: 10px; } .lineage h2, .lineage h3 { margin: 6px 0 0; } .lineage ul, .lineage ol { margin: 0; padding: 0; list-style: none; }
+.lineage img { border-radius: 6px; filter: grayscale(1) brightness(.62); } .lineage .got img { filter: none; }
+.stages { display: grid; gap: 8px; } .stages li { display: flex; align-items: center; gap: 12px; } .stages img { width: 72px; height: 72px; } .stages span { display: block; line-height: 1.5; } .stages em { margin-left: 8px; padding: 1px 8px; border-radius: 4px; background: var(--ink); color: #fbf4dc; font: 700 14px var(--kai); }
+.lineage .airs-left li { display: flex; justify-content: flex-start; gap: 12px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid rgb(59 42 24 / .18); } .airs-left b { flex: 0 0 44px; font: 700 18px var(--kai); }
+.lineage .forms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 8px; } .lineage .forms li { display: grid; gap: 4px; align-content: start; justify-items: center; justify-content: stretch; text-align: center; border: 0; padding: 0; } .forms img { width: 100%; aspect-ratio: 1; } .forms b { font: 700 19px var(--kai); } .forms small { line-height: 1.45; } .need-air { display: flex; justify-content: center; gap: 8px; } .need-air i { font: 700 16px var(--kai); }
+details.grow summary { cursor: pointer; font: 700 18px var(--kai); min-height: 32px; }

@@ -475,3 +475,27 @@
 | `items/item-upland-trout.webp` | 木刻的鮭 | 256x256 WebP | 7906 | `f38766b3d232f35675985eb0bd7184f9f7e0727dd4615900f67360e5cf471892` | ImageGen、ImageMagick，無聲穀窖，冷溪的鮭取材自櫻花鉤吻鮭，見台灣題材查證筆記 A04，寫實靜物，透明背景 |
 | `items/item-tally-charcoal.webp` | 纏布的木炭 | 256x256 WebP | 9610 | `4758473d907c181fc92f4ce64e87fc59923ce81b495a28789d475fc38a98da5d` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
 | `items/item-worn-thimble.webp` | 穿了洞的頂針 | 256x256 WebP | 15446 | `c0176f8cf1608e9e51ad61737caec1ab1d0c59d3cc50d4a3bb5aa4c5405fcf2c` | ImageGen、ImageMagick，無聲穀窖，寫實靜物，透明背景 |
+| `dragon/forms/aurora.webp` | 進化圖鑑小卡 | 240×240 WebP | 14906 | `f6a6a24a5e110261817e267e860790f8305463165292b82261c6b8be09544596` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/banyan.webp` | 進化圖鑑小卡 | 240×240 WebP | 12936 | `1a9f4a10bc8e04568d5b8b600f580779f09be5d0e156b27ddefb8ccc2b1fd136` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/blizzard.webp` | 進化圖鑑小卡 | 240×240 WebP | 11952 | `fdc66729e58959cc44a27cff79d5e6ba3abf87190dafc603f10518aa25bca12b` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/blossom.webp` | 進化圖鑑小卡 | 240×240 WebP | 12384 | `5a4ca40406e1e5ce404ec86ffb29798ec8697d5e5bd6e69d39298636d31e2a49` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/branch.webp` | 進化圖鑑小卡 | 240×240 WebP | 12010 | `77d5094f88bcd58c3f0b10ede3e1dc0fb072cf3f1fa37fbcf2cd92e0c6dcfd8b` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/cloud.webp` | 進化圖鑑小卡 | 240×240 WebP | 11290 | `220d9b8701321874b7b4ee69fd8d57b9cc9ccb2d1ba29825e85e6edd7ce1c5d5` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/flame.webp` | 進化圖鑑小卡 | 240×240 WebP | 11504 | `ab016606ff7f77f729deb8de43d27cef6ce67edfd986262bbfa36ba7f8a5fec5` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/frost.webp` | 進化圖鑑小卡 | 240×240 WebP | 11804 | `b42679c60a33573ee3e1d058afcd2aa1a619150dc0242472395380f54903a838` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/frostflame.webp` | 進化圖鑑小卡 | 240×240 WebP | 12960 | `493dd3efc19818def8f3210096ee5a00efc73ff4d17082a9d600a45dde8c07b6` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/frostrock.webp` | 進化圖鑑小卡 | 240×240 WebP | 13202 | `ba56ae7ec0601dae8b0d535ce1fcf856d3877900e31e6a4701d41821ff7c103a` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/frostwood.webp` | 進化圖鑑小卡 | 240×240 WebP | 11784 | `576fac0048552ad0dfed7171a1b0e6fd537f5e80b55aecc408bf18029213a010` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/magma.webp` | 進化圖鑑小卡 | 240×240 WebP | 13006 | `00c164841ff8e9c814c5d0f29761eaf3bd871cf175072ba0de1435e4b37f01fb` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/maple.webp` | 進化圖鑑小卡 | 240×240 WebP | 12480 | `b1c378e52e9136e432968b4663fd86d438e58bfe38b5ef0faf27f0698044ca92` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/myriad.webp` | 進化圖鑑小卡 | 240×240 WebP | 15020 | `703445cd04500b6f664ed2a317f6787092e94ebb4baec38e5fe2d859f2862616` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/rock.webp` | 進化圖鑑小卡 | 240×240 WebP | 12698 | `34122ecf1f172ebffc4da93b56b74408923b9f3b54befdfe1a33fc6914a1eccc` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/sandstorm.webp` | 進化圖鑑小卡 | 240×240 WebP | 12316 | `7d37d0fef43ce23e5b1d932702cca01f68afc36c784622da7d059e88bcf327ca` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/stage-adult.webp` | 進化圖鑑小卡 | 240×240 WebP | 8264 | `88172ef85ecd094a4dddd7fda6901fc4d045cebf826973f3146c9e881912e7bb` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/stage-ancient.webp` | 進化圖鑑小卡 | 240×240 WebP | 10278 | `6908ce4cf08ef38c7bca18bb6b51a42406acbc4804e57e15d4311b3632c1579c` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/stage-egg.webp` | 進化圖鑑小卡 | 240×240 WebP | 2128 | `fc20c0257cb25e14fa9cb81984d1ce149730c33db7cc00bb16a460595614dec7` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/stage-hatchling.webp` | 進化圖鑑小卡 | 240×240 WebP | 4748 | `7e695727ebf7dcbfc54e21f75367429c0bd1a2ece5f7ae2bf4917b2bd94adaff` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/stage-juvenile.webp` | 進化圖鑑小卡 | 240×240 WebP | 6628 | `644dce6ee230b97dcb32b1cecae2c6be8f44dd6cf763ff133c10ba5807b69eb4` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/stage-young.webp` | 進化圖鑑小卡 | 240×240 WebP | 6496 | `7d1a986f3a5c3e73022547d85ca4b1a62f8563b0ff36341739a86f57137eb2c0` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/starry.webp` | 進化圖鑑小卡 | 240×240 WebP | 15018 | `c26bfc6e69cdbb0165493fe064d3c587c44d6db15d7ccd03cf5938ce6685e457` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |
+| `dragon/forms/thunder.webp` | 進化圖鑑小卡 | 240×240 WebP | 12084 | `585444033567f43bd18a72c2f37763ccdd6dd478074763d9ac046390f4f63e0d` | 由 Codex 的 `ref/dragon-subject-lineages.webp` 裁切 |

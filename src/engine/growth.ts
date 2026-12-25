@@ -17,7 +17,7 @@ export const PASS = { answered: 30, rate: 0.6 };
 export const passed = (p: { answered: number; correct: number }): boolean => p.answered >= PASS.answered && p.correct / p.answered >= PASS.rate;
 
 export interface Need { label: string; have: number; want: number; ok: boolean }
-const RULES: Partial<Record<DragonStage, { level: number; subjects: number; lights: number; bond: number }>> = {
+export const RULES: Partial<Record<DragonStage, { level: number; subjects: number; lights: number; bond: number }>> = {
   juvenile: { level: 10, subjects: 1, lights: 0, bond: 0 },
   young: { level: 25, subjects: 3, lights: 1, bond: 0 },
   adult: { level: 50, subjects: 5, lights: 3, bond: 0 },
@@ -33,9 +33,9 @@ export function nextStage(save: SaveData): { stage: DragonStage; needs: Need[]; 
   if (rule.subjects === 1 && done === 0) {
     // 第一次進化：把最接近的一科拆開說明，讓孩子知道還差什麼
     const best = all.reduce((a, b) => (Math.min(b.answered, PASS.answered) * (b.correct + 1) > Math.min(a.answered, PASS.answered) * (a.correct + 1) ? b : a));
-    needs.push({ label: '同一科作答題數', have: best.answered, want: PASS.answered, ok: false },
-      { label: '那一科的答對率（%）', have: best.answered ? Math.floor((best.correct / best.answered) * 100) : 0, want: PASS.rate * 100, ok: false });
-  } else needs.push({ label: '達標的學科', have: done, want: rule.subjects, ok: false });
+    needs.push({ label: '同一種氣息的題數', have: best.answered, want: PASS.answered, ok: false },
+      { label: '那一種的答對率（%）', have: best.answered ? Math.floor((best.correct / best.answered) * 100) : 0, want: PASS.rate * 100, ok: false });
+  } else needs.push({ label: '記住的氣息', have: done, want: rule.subjects, ok: false });
   if (rule.lights) needs.push({ label: '點亮的燈塔', have: save.progress.lighthouses, want: rule.lights, ok: false });
   if (rule.bond) needs.push({ label: '親密', have: Math.floor(save.dragon.needs.bond), want: rule.bond, ok: false });
   for (const n of needs) n.ok = n.have >= n.want;
