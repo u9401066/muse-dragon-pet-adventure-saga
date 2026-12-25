@@ -11,6 +11,11 @@
 | `maps/kingdom.webp` | 洛恩王國全圖 | 1800×2520 WebP | 451504 | `b434c3acc61a7d7585f60a3a6b342b18f4cf8e8c29abd6678d0f6c66bd0267f8` | 王國大地圖，依原地形路線用 Canvas 與微縮景製作，見 assets/maps/depth/README.md |
 | `maps/depth/signpost.webp` | 王國行走圖，岔路木牌 | 178×228 WebP，透明背景 | 15554 | `59117f5fa3255c6018c70d31b596aad09d32e95769509d29511b4967a925e193` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，岔路木牌 |
 | `maps/depth/waystone.webp` | 王國行走圖，羅盤指路石 | 172×228 WebP，透明背景 | 15686 | `eec87e9bbaaed140f49cd95150b5bb7d006f301dd89fb8407ead8b6c05f6da54` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，羅盤指路石 |
+| `maps/stations/persimmon-racks.webp` | 王國小站，曬柿場 | 576×253 WebP，透明背景 | 78634 | `b61d79bc2ea8d71b2a7f086a295f38bbed8185f0e3d031f881a5537a3c593611` | ImageGen、ImageMagick，中古寫實微俯視，左上光，三層木架與滿鋪橘紅柿果的圓竹篩 |
+| `maps/stations/walled-garden.webp` | 王國小站，牆裡的菜園 | 576×294 WebP，透明背景 | 76860 | `f81652059e1c825c09085b2595d126439f122ca17812ed68e523a9e543755445` | ImageGen、ImageMagick，中古寫實微俯視，左上光，多孔石牆圍成蜂窩格，葉菜和豆架各占一格 |
+| `maps/stations/gold-lily-slope.webp` | 王國小站，金針坡 | 576×295 WebP，透明背景 | 76606 | `6a981aff0e6bafe409af799581feec6a37744a38602450289535bee0180b5964` | ImageGen、ImageMagick，中古寫實微俯視，左上光，橙黃金針花海與掛著花束的木屋 |
+| `maps/stations/marble-gorge.webp` | 王國小站，白紋峽 | 640×599 WebP，透明背景 | 88212 | `e3f2ba53b400c475c67c15ea954ac4609668ee968ae1687a1425cd57dd81c494` | ImageGen、ImageMagick，中古寫實微俯視，左上光，白紋大理岩夾溪與半山鑿出的護欄步道 |
+| `maps/stations/lights-out-hill.webp` | 王國小站，熄燈坡 | 512×273 WebP，透明背景 | 60206 | `907cca71849e47002b6a3e9cf41f1b6a68c4a7d2dd74a7d325a808fba6edb6fb` | ImageGen、ImageMagick，中古寫實微俯視，左上光，木板闔窗的矮石屋與木架觀星筒 |
 | `maps/depth/cairn.webp` | 王國行走圖，紅旗石堆 | 194×228 WebP，透明背景 | 14914 | `9a3e00236693e5869c05410c45dd25e118955f751069be8e297f321613ef941e` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，紅旗石堆 |
 | `maps/depth/lantern.webp` | 王國行走圖，驛路油燈 | 160×228 WebP，透明背景 | 15830 | `7a66aa896df62d39e88bbf88b9f4978f76c69489e8dc2e50b3a28576e65f650e` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，驛路油燈 |
 | `maps/depth/shelter.webp` | 王國行走圖，歇腳亭 | 222×206 WebP，透明背景 | 21170 | `a37053fc37bb0a232642c6b90a8e3c9dfb99ee5e1f8b0033a03c467f3f17fb59` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，歇腳亭 |
