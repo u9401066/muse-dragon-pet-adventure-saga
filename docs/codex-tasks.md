@@ -16,10 +16,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 2. ✅ **主線插圖第二波**：寒假主線全部收下（`winter-pages`）。
 3. 第二波畫完，接著畫下面的「0.2.0 下學期」。
 
-**同時可以開工的兩包**（和插圖互不影響，請各派一個 subagent）：
-
-- **C17 介面元件**：[`ui-kit.md`](ui-kit.md) 第一批。
-- **C9 物品包 `g5-2`、`g5-3`、`g3-3`**：請**先做材料**。路砧已經能用材料加強裝備（[`forge.md`](forge.md)），但有 13 種對手還不會留下材料：`gate-gargoyle`、`cairn-hound`、`loose-page`、`chest-mimic`、`prow-siren`、`hollow-armor`、`ink-wraith`、`half-thunderbird`、`net-crab`、`bookworm`、`chained-tome`、`lost-courier-horse`、`tankard-imp`，各要一份。再來是雷痕崖、岔路旅店、封印書庫的當地貨，每地至少 3 件。最後補路砧的正式圖 `anvil`（目前是墨線暫用圖）。
+**這兩包已收下並接進遊戲**：C17 介面元件第一批（`ui-kit`）、十三種材料與九款當地食物（`forge-materials`），圖示分包（`goods-packs`）也已套用。接著可以做 [`ui-kit.md`](ui-kit.md) 第二批。
 
 ## 0.2.0 下學期：岔路旅店與封印書庫（2026-12-25 開放）
 
@@ -28,12 +25,16 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 1. ✅ **新人物 12 位**的立繪、表情與立牌全部收下（`semester-cast`）。
 2. ✅ **每幕第一張插圖** 8 張收下（`semester-openings`）：`m3-sign-gone--t01`、`m3-singing-road--t01`、`m3-eighteen-letters--t02`、`m3-what-to-write--d01`、`m5-give-back-my-words--a03`、`m5-thirty-seventh--c03`、`m5-not-one-wrong--t01`、`m5-airing-day--b09`。
 3. ✅ **物件** 20 張收下（`semester-props`）。原清單： [`map-art-list.md`](map-art-list.md) 的「支線與鎮民故事的物件」最後 26 列。最急的是曬字的繩架 `air-rack`（現在借曬魚架，畫面上有魚）、三級矮梯凳 `not-ladder`、告示庫側門 `notice-door`、換馬亭與信格、石頭羊 `m3sing-sheep`。
-4. **接著畫這個：**八幕其餘的 33 張插圖，見 [`scene-list.md`](scene-list.md) 的「下學期主線」四張表（共 41 張，含上面 8 張）。
+4. ✅ 八幕其餘的 33 張插圖收下（`semester-pages`）。
+   **接著畫這個（擋 0.2.0）：下學期第一幕的插圖。** 孩子走進下學期最先讀到的兩章，目前一張圖都沒有。先畫每章的 `t01`、`t03`、`t05`，再補其餘：
+   - `ch-g3-missing-sign`：`t01` `t02` `t03` `t04` `t05` `c01` `m05` `s01` `x01` `y01`
+   - `ch-g5-missing-word`：`t01` `t02` `t03` `t04` `t05` `t06a` `t06b` `c02` `d02` `p02`
+   - 有空再補石磨鎮第一章的 `ch-g3-millstone-wall`：`n02` `n08` `n12d` `n13d`
 5. **下學期支線的新人物 18 位**（立牌與立繪），見 [`npc-list.md`](npc-list.md) 第 8 節最後面。最急的是瓊安 `joan`：她借用的臉和墨婆婆一樣。接著是愛瑪、朵琳、海妲、奇普、康納。
 6. **下學期支線的物件**，見 [`map-art-list.md`](map-art-list.md) 的「支線與鎮民故事的物件」最後 29 列。最急的是書頁色的好運字條攤、兩個木盆 `duck-tubs`。
 
 ✅ 山海手札、霧邊與足跡（`island-atlas`）、七地路砧（`road-anvil`）已接進遊戲。
-**五境行旅（`long-roads`）**：試走版已收下。接正式版的做法、50 個路口改成故事的提案見 [`map-growth.md`](map-growth.md)，由 Claude 接。城外的格子圖定案前先不要畫。
+**五境行旅（`long-roads`、`expedition-scale`）**：試走版、街景切換與各岔路的霧都已收下。接正式版的做法、50 個路口改成故事的提案見 [`map-growth.md`](map-growth.md)，由 Claude 接。城外的格子圖定案前先不要畫。
 
 ## 全部工作包
 
@@ -52,7 +53,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | ~~C16 心石試煉~~ | ✅ 五顆心石、五道門、塔底戰場全部收下，已接進龍巢與戰鬥 | — | 完成 |
 | **C9 裝備與物品（長期）** | `g3-1`、`g3-2` 文字與圖 ✅ 全部通過。接著往下做，一次最多同時交四包。見 [`item-plan.md`](item-plan.md) | `src/content/goods/**`、`assets/items/**`、`src/ui/art-list.ts`（自動產生） | 1 |
 | **C11 龍的外觀** | 五種單氣息 ✅ 已接進戰鬥、龍巢與進化圖鑑（圖鑑小卡由你的進化圖裁成）。青年龍以後等內容接近時再畫。`assets/battle/looks/claude.patch` 已套用，請自行移除 | — | 暫停 |
-| **C17 介面元件** | 經驗條、升級、體力條、星星、得到物品、任務橫幅、存檔記號，照 [`ui-kit.md`](ui-kit.md) 分三批。Claude 接資料與音效 | `assets/ui/**` | **1** |
+| **C17 介面元件** | 第一批七種 ✅ 已接進遊戲（`src/ui/Reward.tsx`）。接著做 [`ui-kit.md`](ui-kit.md) 第二批 | `assets/ui/**` | 2 |
 | ~~C12 大地圖圖章~~ | ✅ 49 張全部收下，已畫進全圖與行走圖 | — | 完成 |
 | ~~C13 地圖圖示與會動的東西~~ | ✅ 30 張全部收下。任務標記、小船、海鷗、烏鴉、羊群、炊煙、鯨尾已接進遊戲 | — | 完成 |
 

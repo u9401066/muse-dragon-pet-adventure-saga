@@ -26,6 +26,8 @@ const backend = { where: 'cloud', read: readSave, send: sendSave, remove: remove
 <iframe ref={(el) => { if (el && !el.src) { (el as any).gameBackend = backend; el.src = '/game/index.html'; } }} />
 ```
 
+   Muse 實裝時發現兩處不同（2026-12-25）：space 只服務 `assets/` 路徑，所以要裝在 `./assets/game/index.html`；space 的打包只允許一個 JS 檔，`game-*.js` 要改名成 `.bin`，由 `index.html` 讀進來執行。每次換版都要重做這一步。
+
 4. 每次更新 `main` 後重新打包，**先清空再換上整個資料夾**（檔名帶有版本碼，舊檔不會自己消失）。
 
 請用真的手機回報：
