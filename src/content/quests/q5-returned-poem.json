@@ -34,7 +34,7 @@
     {
       "id": "tome-shut",
       "kind": "clue",
-      "sprite": "page",
+      "sprite": "ledger",
       "name": "鎖起來的詩冊",
       "at": [
         2,

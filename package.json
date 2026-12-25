@@ -28,6 +28,7 @@
     "content": "bun run scripts/list-content.ts",
     "balance": "bun run scripts/balance.ts",
     "volume": "bun run scripts/volume.ts",
+    "objects": "bun run scripts/scene-objects.ts",
     "voice": "bun run scripts/list-voice.ts",
     "demo": "bun run scripts/build-demo.ts"
   },
