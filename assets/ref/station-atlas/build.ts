@@ -16,10 +16,17 @@ if (JSON.stringify(survey()) !== JSON.stringify(stations)) throw Error('小站�
 const withStamps = (await Promise.all(stations.map(p =>
   Bun.file(join(import.meta.dir, '../../maps/stations', p.id + '-stamp.webp')).exists()
 ))).every(Boolean);
+// 製作表原始構圖保留於 station-audit。這裡採用查證後的景物。
+const scenes: Record<string, string> = {
+  'gold-lily-slope': '滿坡花苞間開著幾朵金針花，屋前的竹蓆上曬著剛採的花苞',
+  'seashell-pass': '山口的岩層露出一枚枚圓扁的石錢，崖下有座避風石屋',
+  'smoking-vale': '岩縫裡冒出白煙，繩欄外的棚子四面通風，鐵鍋下另生了火',
+  'lantern-market': '兩排攤車沿街排開，天一暗，街上的鐵框風燈就亮了',
+  'seven-storey-light': '小岩島上立著七層石塔，塔頂的玻璃燈室裡點著油燈',
+};
 const places = await Promise.all(stations.map(async p => ({
   ...p,
-  // 不能把「曾煮沸」當成無法凝凍的充分條件。見核對表的 F01。
-  topic: p.id === 'jelly-well' ? '不用火也能凝成果凍，水裡的礦物質有什麼作用' : p.topic,
+  scene: scenes[p.id] ?? p.scene,
   near: sheet.planned.find(s => s.id === p.id),
   stamp: withStamps ? await readImage('stations/' + p.id + '-stamp') : null,
   url: await readImage('stations/' + p.id),

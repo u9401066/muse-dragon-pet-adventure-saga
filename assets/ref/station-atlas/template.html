@@ -181,7 +181,7 @@ function show(i){
  const stamp=$('#stamp');stamp.hidden=!p.stamp
  if(p.stamp){stamp.src=p.stamp;stamp.alt=p.name+'旅行木章'}
  $('#time').textContent=p.url?'從長明城出發約 '+duration(p.near.fromCastle)+(p.isle?' · 航線小島':'')+'｜路面 ('+at(p).map(x=>+x.toFixed(2)).join(', ')+')':'原路段約 '+duration(p.route.seconds)+'，在此停留可分為 '+p.route.split.map(x=>Math.round(x)+' 秒').join(' 和 ')+'。'
- if(p.url){$('#art img').src=p.url;$('#art img').alt=p.name;$('#line').textContent=p.scene+'。';$('#idea').textContent=''+p.topic+'？';$('#note').textContent='規劃住民　'+p.resident+'。'+(p.near.clearance<4.7?'與〈'+p.near.nearest+'〉的小路口只隔 '+p.near.clearance+' 單位，請檢查兩個提示是否同時出現。':'')}
+ if(p.url){$('#art img').src=p.url;$('#art img').alt=p.name;$('#line').textContent=p.scene+'。';$('#idea').textContent=p.topic;$('#note').textContent='題材卡 '+p.note+'　規劃住民　'+p.resident+'。'+(p.near.clearance<4.7?'與〈'+p.near.nearest+'〉的小路口只隔 '+p.near.clearance+' 單位，請檢查兩個提示是否同時出現。':'')}
  else{$('#line').textContent=p.between.join(' → ')+'，建議沿路觀察。';$('#idea').textContent=p.activity;$('#note').textContent=p.avoid;$('#source').href=p.source}
  $('#proto').textContent='臺灣原型　'+p.inspiration;focusMap()
 }

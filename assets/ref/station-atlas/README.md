@@ -1,6 +1,6 @@
 # 洛恩王國小站對照圖
 
-這是給 Claude、美術和試玩同伴核對位置與圖檔的離線工具。先合入[站點核對表 #45](https://github.com/u9401066/muse-dragon-pet-adventure-saga/pull/45) 的新版 `6f3490d` 或更新版本。主景已隨王國引擎進入 main。若[木章 #53](https://github.com/u9401066/muse-dragon-pet-adventure-saga/pull/53) 三十枚都齊，也會嵌入對應的 48 像素印記。專案根目錄執行以下指令。
+這是給 Claude、美術和試玩同伴核對位置與圖檔的離線工具。先合入[站點核對表 #45](https://github.com/u9401066/muse-dragon-pet-adventure-saga/pull/45) 的新版 `79cffbe` 或更新版本。請一併合入[主景校正 #58](https://github.com/u9401066/muse-dragon-pet-adventure-saga/pull/58)，以對齊提燈夜市、金針坡、冒煙谷與貝殼山口。若[木章 #53](https://github.com/u9401066/muse-dragon-pet-adventure-saga/pull/53) 三十枚都齊，也會嵌入對應的 48 像素印記。專案根目錄執行以下指令。
 
 ```sh
 bun assets/ref/station-atlas/build.ts
@@ -12,4 +12,4 @@ bun assets/ref/station-atlas/build.ts
 - [手機畫面](mobile.jpg) 的站名上方列登記座標，地圖標記與路面座標採用王國引擎對齊後的位置。底圖仍用王國全圖。標記相鄰時可放大或改用列表。
 - 腳程來自 [逐步模擬](../station-audit/README.md)。不計加速、掉幀與停留。懸筆林與〈守信用的魚〉小路口僅隔 1.58 單位，請驗收停留、走近與折返的提示。
 - 八處備選按通村、城外、航線分組。每處列出原路段時間與候選位置前後的腳程，不擴大木章收集範圍。
-- 涼凍井以水中礦物質的作用提問，避免把煮沸當成不能凝凍的充分條件。待查的故事與題目由 Claude 核實。
+- 三十站的題目和題材卡取自最新製作表，題材卡號列在規劃住民旁。主景說明依查證調整，保留原表的故事題目。
