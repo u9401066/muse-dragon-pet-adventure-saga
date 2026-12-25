@@ -20,9 +20,20 @@
 .dressing .rack .vacant img { opacity: .53; filter: sepia(.9) grayscale(.6) brightness(1.5); }
 .dressing .rack .equipped { background-color: #753518; border-color: #f4cd78; box-shadow: inset 0 0 7px #ffc251; }
 .dressing .rack [aria-pressed=true] { outline: 2px solid #ffdf83; outline-offset: 0; box-shadow: inset 0 0 12px #ffbb48; }
-.dressing .dressed { position: absolute; width: min(100%,305px); aspect-ratio: 1200 / 1024; left: 47%; bottom: 4%; transform: translateX(-50%); pointer-events: none; filter: drop-shadow(0 3px 3px #160c07b3); }
-.dressing .dragon,.dressing .juvenile { left: 49%; bottom: 9%; width: min(86%,260px); }
+/* 兩側預留按鈕與選取框，待機圖的可見寬度約佔畫布 68%。三種角色均以腳底 y=992 對地。 */
+.dressing .dressed {
+  --figure-width: min(305px, calc((100% - 116px) * 1.46));
+  position: absolute; aspect-ratio: 1200 / 1024; left: 50%; top: 94%; transform: translate(-50%, -96.875%);
+  pointer-events: none; filter: drop-shadow(0 3px 3px #160c07b3);
+}
+.dressing .juvenile { transform: translate(-37%, -96.875%); }
+.dressing .dragon { transform: translate(-34%, -96.875%); }
 .dressing .dressed img { position: absolute; max-width: none; }
+.dressing .dressed::before {
+  content: ""; position: absolute; left: 15%; width: 50%; height: 7%; bottom: 0;
+  background: radial-gradient(ellipse, #160d09ad, transparent 70%);
+}
+.dressing .body.booted { clip-path: inset(0 0 8%); }
 .dressing .body { width: 100%; inset: 0; }
 .dressing :is(.weapon,.bell) { z-index: 1; }
 .phone .fittings { padding: 8px; gap: 5px; }
@@ -32,8 +43,6 @@
 .phone .bag:has(.dressing) { gap: 6px; padding-block: 12px; }
 .phone .bag:has(.dressing) .tabs { grid-template-columns: repeat(6,minmax(0,1fr)); }
 @media (max-width: 355px) {
-  .dressing .sylvie { left: 48%; width: 91%; bottom: 9%; }
-  .dressing .dragon,.dressing .juvenile { left: 50%; width: 80%; bottom: 14%; }
   .phone .bag:has(.dressing) .tabs { gap: 1px; }
   .phone .bag:has(.dressing) .tabs button { font-size: 13px; }
 }

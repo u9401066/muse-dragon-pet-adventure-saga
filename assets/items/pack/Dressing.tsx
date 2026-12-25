@@ -12,6 +12,7 @@ import gloves from './art/gloves.webp';
 import boots from './art/boots.webp';
 import belt from './art/belt.webp';
 import ring from './art/ring.webp';
+import ropeFront from './art/quay-rope-front.webp';
 import crest from './art/crest.webp';
 import { ITEM, WORN } from '../../../src/ui/art-list.ts';
 
@@ -25,29 +26,37 @@ export const dragonSide = (focus: Focus) => focus === 'dragon' || (focus !== 'sy
 export const matchesSlot = (focus: Focus, slot: Slot) => focus === 'sylvie' || focus === 'dragon'
   ? dragonSide(focus) === DRAGON_SLOTS.includes(slot) : slot === focus;
 
-/** 行囊特寫。依待機圖量腰、雙手與兩腳的中心，單位與劍盾掛點相同。 */
-type Box = readonly [number, number, number, number];
-const detailFit: Record<string, readonly [Box, Box, Box, Box, Box]> = {
-  sylvie: [[478,462,161,126], [533,498,77,75], [483,480,86,80], [311,901,127,212], [640,886,166,201]],
-  'road-3-helm': [[485,465,167,126], [544,518,77,75], [491,494,86,80], [331,902,127,212], [664,890,170,204]],
-  'road-3-coat': [[487,462,181,135], [543,511,80,82], [495,496,88,86], [361,899,126,210], [642,888,177,203]],
-  'road-3': [[485,477,181,135], [539,534,80,82], [492,516,88,86], [363,899,126,210], [643,888,177,203]],
+/** 原圖座標。腰帶、手套以中心定位，靴子以鞋底定位，長短靴共用同一條地面。 */
+type Point = readonly [number, number];
+type Fit = { belt: Point; farHand: Point; nearHand: Point; frontFoot: Point; sideFoot: Point };
+const detailFit: Record<string, Fit> = {
+  sylvie: { belt: [478,445], farHand: [536,497], nearHand: [483,475], frontFoot: [311,995], sideFoot: [646,974] },
+  'road-3-helm': { belt: [485,453], farHand: [544,518], nearHand: [491,492], frontFoot: [331,995], sideFoot: [666,975] },
+  'road-3-coat': { belt: [493,458], farHand: [543,511], nearHand: [495,494], frontFoot: [361,995], sideFoot: [644,978] },
+  'road-3': { belt: [496,468], farHand: [539,534], nearHand: [492,515], frontFoot: [363,995], sideFoot: [643,978] },
 };
 
 function Details({ suit, equipment }: { suit: string; equipment: SaveData['equipment'] }) {
   const fit = detailFit[suit];
   if (!fit) return null;
   const { belt, gloves, boots } = equipment;
-  return <>{[belt, gloves, gloves, boots === 'stamping-boots' ? 'stamping-front' : boots, boots].map((id, i) => {
-    const src = id && WORN['detail-' + id];
-    if (!src) return null;
-    const [x, y, w, h] = fit[i]!;
-    const cy = i === 0 ? .41 : i === 3 || i === 4 ? .55 : .52;
-    return <img key={i} className="detail" alt="" src={src} style={{
-      left: (x - w / 2) / 12 + '%', top: (y - h * cy) / 10.24 + '%',
-      width: w / 12 + '%', height: h / 10.24 + '%',
+  const detail = (id: string | null) => id ? WORN['detail-' + id] : undefined;
+  // 每張圖都是方形，以單一倍率縮放。短靴、長靴的鞋底在各自圖上的高度不同。
+  const layer = (src: string | undefined, [x, y]: Point, size: number, anchorY: number, angle = 0) =>
+    src && <img className="detail" alt="" src={src} style={{
+      left: (x - size / 2) / 12 + '%', top: (y - size * anchorY / 256) / 10.24 + '%',
+      width: size / 12 + '%', transformOrigin: '50% ' + anchorY / 2.56 + '%',
+      transform: 'rotate(' + angle + 'deg)',
     }}/>;
-  })}</>;
+  const short = boots === 'quay-rope-boots';
+  const front = short ? ropeFront : boots === 'stamping-boots' ? detail('stamping-front') : undefined;
+  return <>
+    {layer(detail(belt), fit.belt, 155, 111)}
+    {layer(detail(gloves), fit.farHand, 73, 137, 68)}
+    {layer(detail(gloves), fit.nearHand, 85, 137, 12)}
+    {layer(front, fit.frontFoot, short ? 184 : 200, short ? 221 : 239, 6)}
+    {layer(detail(boots), fit.sideFoot, short ? 177 : 202, short ? 233 : 238, -4)}
+  </>;
 }
 
 /** 底圖與裝備均在戰鬥的 1200 × 1024 畫布定位，套用相同原點和角度。 */
@@ -60,8 +69,12 @@ function Figure({ save, dragon }: { save: SaveData; dragon: boolean }) {
   const skin = dragon ? lookTextures(stage, look)[0]?.[1] : WORN[suit + '-idle'];
   const [failed, setFailed] = useState<string>();
   const shown = skin && failed !== skin ? suit : actor;
-  return <div className={'dressed ' + actor} aria-hidden="true">
-    <img className="body" alt="" src={skin !== failed ? skin ?? base : base} onError={() => setFailed(skin)} />
+  // 穿靴時隱藏底裝的鞋尖，避免鞋底穿出新靴子。保留兩腳之間的衣襬。
+  const { boots } = save.equipment;
+  const coverFeet = !dragon && (boots === 'quay-rope-boots' || boots === 'stamping-boots');
+  const scale = ACTOR_ART.sylvie!.perMeter / ACTOR_ART[actor]!.perMeter;
+  return <div className={'dressed ' + actor} aria-hidden="true" style={{ width: 'calc(var(--figure-width) * ' + scale + ')' }}>
+    <img className={coverFeet ? 'body booted' : 'body'} alt="" src={skin !== failed ? skin ?? base : base} onError={() => setFailed(skin)} />
     {!dragon && <Details suit={shown} equipment={save.equipment}/>}
     {items.map(item => {
       const m = mountOf(shown + '-idle', item);

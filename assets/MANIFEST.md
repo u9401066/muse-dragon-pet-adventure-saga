@@ -635,3 +635,4 @@
 | `battle/worn/detail-quay-rope-boots.webp` | 行囊穿戴・繩底短靴 | 256×256 WebP，透明背景 | 19266 | `f8fdc7ec6b5646406061e674c0f41df2091e7c7242e23dd001cd8cc626f79ff4` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
 | `battle/worn/detail-stamping-boots.webp` | 行囊穿戴・愛跺腳的靴子 | 256×256 WebP，透明背景 | 17300 | `595b782bfe52fbcce0bc6dcf03b6afa5cafacb53206cefaa5a1861f0551f5e99` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
 | `battle/worn/detail-stamping-front.webp` | 行囊穿戴・愛跺腳的靴子正面 | 256×256 WebP，透明背景 | 12690 | `02aa7e23ee063be17fb6e10f9a3c781fcf22ba1b9df3c883b5e7b74f6d62533a` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `items/pack/art/quay-rope-front.webp` | 行囊穿戴・繩底短靴正面 | 256×256 WebP，透明背景 | 9324 | `202e153366583230d7a43b4d08ad859ab86acba1d2bdc387e66ea00ad83313ca` | ImageGen 原創，依繩底短靴商品圖與穿戴側面製作 |
