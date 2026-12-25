@@ -1,0 +1,52 @@
+diff --git a/scripts/art-packs.ts b/scripts/art-packs.ts
+index 8775ed4..f8e3fa9 100644
+--- a/scripts/art-packs.ts
++++ b/scripts/art-packs.ts
+@@ -1,2 +1,3 @@
++import { blocks } from '../assets/maps/boroughs/streets.ts';
+ import { pages } from '../assets/map/atlas/index.ts';
+ /** 分包版的圖包與聲音包：哪些檔案放在一起（docs/packs.md）。只收走 loadImage 或 voice 載入的檔案 */
+@@ -54,6 +55,7 @@ export function artPacks(): Record<string, string[]> {
+     }
+   }
+-  // 大地圖的地標：一定會一起出現。腳下的大圖塊（walk）走到才載，保留獨立檔
+-  readdirSync(`${root}/maps/depth`).filter((x) => x.endsWith('.webp')).sort().filter((f) => !LAND_FILES.includes(`${root}/maps/depth/${f}`)).forEach((f, i) => put(`map-realm-${1 + (i % 2)}`, `${root}/maps/depth/${f}`));
++  // 新聚落隨附近城鎮取圖。沿用原圖包名稱和數量，避免只進王城就下載各境的屋群。
++  const towns = new Map(blocks.map(b => [b.id + '.webp', 'map-' + b.pack]));
++  readdirSync(`${root}/maps/depth`).filter((x) => x.endsWith('.webp')).sort().filter((f) => !LAND_FILES.includes(`${root}/maps/depth/${f}`)).forEach((f, i) => put(towns.get(f) ?? `map-realm-${1 + (i % 2)}`, `${root}/maps/depth/${f}`));
+   // 失名者：每一種的所有姿勢一包
+   for (const f of readdirSync(`${root}/foes`).filter((x) => x.endsWith('.webp')).sort()) put(`foe-${f.replace(/-[a-z]+\.webp$/, '')}`, `${root}/foes/${f}`);
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index a54765e..3bac3f4 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -1,4 +1,5 @@
+ /** 鏡頭附近的王國：地面一塊塊畫好再掛上，樹石、房屋與故事地標依前後排序，走遠就收掉 */
+ import { Sight, sill } from '../../../assets/maps/station-fit/sight.ts';
++import { boroughs } from '../../../assets/maps/boroughs/index.ts';
+ import type Phaser from 'phaser';
+ import { objectScale, stops as TOWNS } from '../../../assets/maps/expedition/scale.ts';
+@@ -81,16 +82,17 @@ export class Country {
+     const { realm } = this, street = new Map(realm.k.regions.flatMap((r, i) => r.stops.map((s, j) => [s.name, TOWNS[i]![j]!] as const)));
+     for (const s of realm.stops) {
+-      const [x, y] = [s.at[0] * S, s.at[1] * S], taken: [number, number, number][] = [], big = LANDMARKS[s.name], town = street.get(s.name), sea = !realm.isLand(s.at[0], s.at[1]);
++      const [x, y] = [s.at[0] * S, s.at[1] * S], taken: [number, number, number][] = [], block = boroughs[s.name], big = LANDMARKS[s.name], town = street.get(s.name), sea = !realm.isLand(s.at[0], s.at[1]);
+       const roomy = (px: number, py: number, half: number) => Math.min(...[-half, 0, half].map((d) => realm.verge((px + d) / S, py / S, 5))) - (taken.some(([a, b, h]) => Math.abs(a - px) < h + half && Math.abs(b - py) < 52) ? 9 : 0);
+       const spot = (list: readonly (readonly [number, number])[], half: number): [number, number] => { const best = list.map(([dx, dy], i) => ({ dx, dy, v: Math.min(1.1, roomy(x + dx, y + dy, half)) - i * 0.05 })).sort((a, b) => b.v - a.v)[0]!; taken.push([x + best.dx, y + best.dy, half]); return [x + best.dx, y + best.dy]; };
+-      const key = big ? `relief-${big[0]}` : town![0];
+-      const [w, h] = sizes[key] ?? [250, 250], width = big?.[1] ?? w * objectScale(key, h);
++      const key = block?.key ?? (big ? `relief-${big[0]}` : town![0]);
++      const [w, h] = sizes[key] ?? [250, 250], width = block?.width ?? big?.[1] ?? w * objectScale(key, h);
+       const height = h * width / w;
+       const [mx, my] = big?.[0] === 'castle' ? [x, y - 96] : setback(realm, x, y, width, height, sea);
+       const gate = { at: { x, y }, x: mx, y: my, width, height };
+-      if (!sea) this.ground.entries.push({ x, y, doorX: mx - (key === 'relief-millstone' ? 6 : 0), doorY: my - 4 });
++      if (!sea) this.ground.entries.push({ x, y, doorX: mx + (block?.dx ?? (key === 'relief-millstone' ? -6 : 0)), doorY: my + (block?.dy ?? -4) });
+       taken.push([mx, my, width / 2]);
+-      this.fixtures.push({ key, url: big ? RELIEF[big[0]]! : roadFile(key), x: mx, y: my, width, label: () => s.name, main: true, gate });
+-      if (sea || !town) continue;
++      this.fixtures.push({ key, url: block ? RELIEF[block.id]! : big ? RELIEF[big[0]]! : roadFile(key), x: mx, y: my, width, label: () => s.name, main: true, gate });
++      // 新聚落圖已包含工坊、木料與樹叢，避免把同一棵樹或攤車再畫到入口。
++      if (block || sea || !town) continue;
+       for (const [i, key] of town.slice(1).entries()) {
+         const back = i === 2, [px, py] = spot(back ? [[mx - x - 120, my - y - 66], [mx - x + 120, my - y - 66], [-240, -120], [240, -120]] : [[i ? 178 : -178, -34], [i ? 190 : -190, 66], [i ? -150 : 150, 78], [i ? 250 : -250, -70], [0, 110]], 34);

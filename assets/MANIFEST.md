@@ -82,15 +82,15 @@
 | `maps/depth/rope-bridge.webp` | 王國行走圖，繩欄木橋 | 306×136 WebP，透明背景 | 17482 | `c768bae66e264f64519ff3fde26d2053d45d6b2b40ba01fe3297be1345dfd7fb` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，繩欄木橋 |
 | `maps/depth/arch-bridge.webp` | 王國行走圖，石拱橋 | 302×314 WebP，透明背景 | 21554 | `8da252d6c54cc9d374f973256334d8c215073c4516731e8c3f5e32133d3ad5e7` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，石拱橋 |
 | `maps/depth/plank-bridge.webp` | 王國行走圖，斜木橋 | 298×314 WebP，透明背景 | 21278 | `3aca40a982697d2de921c0f4900ad9f98cb8321483f46baf96b8f2fb8b9f435f` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，斜木橋 |
-| `maps/depth/seven-wells.webp` | 王國行走圖，七井礦場 | 356×364 WebP，透明背景 | 45320 | `2d11d0be86a3a486c6a48ed7e8534f845188d98048861dc657f4422ec3688c0f` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，七井礦場 |
+| `maps/depth/seven-wells.webp` | 王國行走圖，七井礦場 | 1536×1024 WebP，透明背景 | 445206 | `c1f006b7a2fc4644679dd9480d8c55489ee117009305ed25b8e326429146fcab` | ImageGen 原創，WebP 透明街廓。七井礦場，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/parchment-mill.webp` | 王國行走圖，羊皮紙坊 | 356×312 WebP，透明背景 | 46080 | `a25fd6bdf9369450c4f0108aa519b05eba206450b6c74fda215377d018256613` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，羊皮紙坊 |
-| `maps/depth/chime-watch.webp` | 王國行走圖，風鈴哨塔 | 332×366 WebP，透明背景 | 40888 | `666cbab2f634d75813cdb0832b080c42aa1865126242a77a090502594dca235a` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，風鈴哨塔 |
-| `maps/depth/cloud-pasture.webp` | 王國行走圖，雲上牧場 | 350×366 WebP，透明背景 | 55654 | `31d4f66d9274fd0fe35eb5e3ce87de018fc68d4a4fc2c47a33358334db635353` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，雲上牧場 |
-| `maps/depth/east-post.webp` | 王國行走圖，東境哨站 | 356×344 WebP，透明背景 | 41252 | `0750bbd96c35db7425dc7fdf792696dce54e159275e64537c6f60166e46093ab` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，東境哨站 |
-| `maps/depth/old-ferry.webp` | 王國行走圖，舊渡口 | 356×314 WebP，透明背景 | 45386 | `9200e1bf82aa61e725b5d654281cf75ee66091823b4f9c1ff0a26d7dad1c0124` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，舊渡口 |
+| `maps/depth/chime-watch.webp` | 王國行走圖，風鈴哨塔 | 1320×921 WebP，透明背景 | 385766 | `aac062d7ee5a8b0cbc21ef51e11b0056ce542cfa760254184f3710078805ee4d` | ImageGen 原創，WebP 透明街廓。風鈴哨塔，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
+| `maps/depth/cloud-pasture.webp` | 王國行走圖，雲上牧場 | 1320×866 WebP，透明背景 | 423732 | `54bdf66d74fe790e8867cd901c62920037faa9bd214875193e8d21c6b7d4ff9f` | ImageGen 原創，WebP 透明街廓。雲上牧場，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
+| `maps/depth/east-post.webp` | 王國行走圖，東境哨站 | 1320×866 WebP，透明背景 | 404976 | `9c74c3201239731bca7c0e8022fd2691f8e2faf4b89a5c602ffdb0824c12cea5` | ImageGen 原創，WebP 透明街廓。東境哨站，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
+| `maps/depth/old-ferry.webp` | 王國行走圖，舊渡口 | 1320×827 WebP，透明背景 | 401638 | `a8ef81606cde4e4e52e09c7dfa3b1d695098a52f142eb4032190eb952b58d48f` | ImageGen 原創，WebP 透明街廓。舊渡口，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/east-bridge.webp` | 王國行走圖，東橋遺址 | 356×312 WebP，透明背景 | 48566 | `97009de5550267f9b9924994a394d692cb009782b2d269bfb546f701835ffe1d` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，東橋遺址 |
-| `maps/depth/glass-lake.webp` | 王國行走圖，玻璃匠村 | 356×354 WebP，透明背景 | 50268 | `e7f427e0c8d865bd498fb7c17520d21b5a80861b2b35e94f65fd7d2271acf7ec` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，玻璃匠村 |
-| `maps/depth/knights.webp` | 王國行走圖，騎士校場 | 356×350 WebP，透明背景 | 47556 | `237d2bb38a04d44bd7ff6d6f11171af3099fe05259493d9adb9ef903d620b4fd` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，騎士校場 |
+| `maps/depth/glass-lake.webp` | 王國行走圖，玻璃匠村 | 1200×768 WebP，透明背景 | 405246 | `08fd6a518cc56c2686247798f6338fd2ebf43dc2eb738b153f9f3352a35dab0b` | ImageGen 原創，WebP 透明街廓。玻璃匠村，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
+| `maps/depth/knights.webp` | 王國行走圖，騎士校場 | 1376×902 WebP，透明背景 | 434072 | `e22811b63fe9f715eeedf2351b0d7d1c628f465e5be9a86542f7f18ae889b989` | ImageGen 原創，WebP 透明街廓。騎士校場，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/book-tower.webp` | 王國行走圖，書塔 | 348×386 WebP，透明背景 | 63808 | `37fb7f5678a84cc6a91cfcbceedcfafd56ba9a8f3d82578cea23ceb2cc79b6e6` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，書塔 |
 | `maps/depth/scale-tower.webp` | 王國行走圖，衡塔 | 362×386 WebP，透明背景 | 43724 | `c6a25dd3df48383db185edd633aef701fc285e9ded166bd83f03aeb9047fe7bf` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，衡塔 |
 | `maps/depth/star-tower.webp` | 王國行走圖，星塔 | 330×386 WebP，透明背景 | 37034 | `43bdc8ef5aefc093a3e48177631c947c2199a617c59d87d8a3e6599aa377a173` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，星塔 |
@@ -156,18 +156,18 @@
 | `maps/stations/lights-out-hill-a.webp` | 王國小站，熄燈坡，罩著紅布的提燈 | 253×400 WebP，透明背景 | 33322 | `1676e63a481b8ca622eb1c66845c58a4fdbcfe36030e0fb6bc73677a747a3b31` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/lights-out-hill-b.webp` | 王國小站，熄燈坡，刻方位的石盤 | 304×290 WebP，透明背景 | 34076 | `382de2a74274c564f861dcfecd04e257a88854e6c231a97674553699f5b08ba8` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/depth/tide-tower.webp` | 王國行走圖，潮塔 | 356×386 WebP，透明背景 | 38612 | `f4669dd78a125f487b6e774cdd47bdeaea772e2950d6798a731147869d3d301f` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，潮塔 |
-| `maps/depth/lantern-street.webp` | 王國行走圖，燭匠街 | 370×386 WebP，透明背景 | 47590 | `83b1ea4efc51b88d6e6459ea49476cb1ac09e3f62f3677d7127422819e5c836e` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，燭匠街 |
+| `maps/depth/lantern-street.webp` | 王國行走圖，燭匠街 | 1280×839 WebP，透明背景 | 429068 | `5a7e1894e0abaa6aadbe1859f2e6da94356a1512ad6d24efc891537bd726291b` | ImageGen 原創，WebP 透明街廓。燭匠街，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/evening-bell.webp` | 王國行走圖，晚鐘號 | 332×386 WebP，透明背景 | 54752 | `bae3429f5059fd42a1c4b33e6f1f95ca80f9b34e2c97a0d115c94ef3959eacbd` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，晚鐘號 |
 | `maps/depth/turnback-reef.webp` | 王國行走圖，回頭礁 | 376×386 WebP，透明背景 | 46672 | `22b4882cf751afdfd74446baaad7aaf36b82451f17409e45b8e4e07f1e6dd839` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，回頭礁 |
 | `maps/depth/summit.webp` | 王國行走圖，銀脊群峰 | 376×382 WebP，透明背景 | 47144 | `2031ed076a79d0654b21d1b6986d2ee1b18860b1f75b821772d9e13b021ca111` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，銀脊群峰 |
 | `maps/depth/castle.webp` | 大地圖行走・長明城 | 1463×1075 WebP，透明背景 | 440800 | `c5a567146ac6d2d142a5227d43cc7a9737b800b09c83900bd29f04d8864edfb3` | ImageGen 參照既有城堡重繪、ImageMagick 轉檔。保留五座紅頂塔、長明塔火與城門，石砌拱門、樟樹與山蘇，底端錨點 0.97 |
 | `maps/depth/millstone.webp` | 大地圖行走・石磨鎮 | 1536×1024 WebP，透明背景 | 492382 | `b3f43d54e4d4fcf01060dc505bc019413b4afb46e7b36dddff1a03eb868abcf0` | ImageGen 參照鎮內磨坊外觀繪製，ImageMagick 轉檔。木輪、糧倉、民居、鐘樓與樟樹，門高約 270 像素，底端錨點 0.97 |
-| `maps/depth/crossroads-inn.webp` | 大地圖行走・岔路旅店 | 480×364 WebP，透明背景 | 71244 | `604dc0836a89f569fe42c2daf92c4bad4e9720c6b29c6b7921768a55124983ff` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，雙層木樓、六孔路標與門燈，左上光，底端錨點 0.97 |
-| `maps/depth/three-lamps-harbor.webp` | 大地圖行走・三燈港 | 480×320 WebP，透明背景 | 51790 | `dde878da315bf08ca0dc30e4ae22c5f4b4a33c6e5f508b380b6f1e1b1db7a38d` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，棧橋三燈兩亮一暗、漁網與繫舟，左上光，底端錨點 0.97 |
-| `maps/depth/silent-granary.webp` | 大地圖行走・無聲穀窖 | 480×316 WebP，透明背景 | 58440 | `39e9f6b2b19a899c03c053dfead2e61324025837c582df14854152384efbbf93` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，山腹石拱、閉合的雙門和麻袋，左上光，底端錨點 0.97 |
+| `maps/depth/crossroads-inn.webp` | 大地圖行走・岔路旅店 | 1280×853 WebP，透明背景 | 377166 | `c5227cffe8b59f33dcfe690bad10fee3fdd817a1b5e0517e6f6fabc090179411` | ImageGen 原創，WebP 透明街廓。岔路旅店，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
+| `maps/depth/three-lamps-harbor.webp` | 大地圖行走・三燈港 | 1320×858 WebP，透明背景 | 400382 | `6261c22128b6ad30e1f9fb5eb263b9d27d78b9ff497d63844727b3a46d411f94` | ImageGen 原創，WebP 透明街廓。三燈港，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
+| `maps/depth/silent-granary.webp` | 大地圖行走・無聲穀窖 | 1536×1024 WebP，透明背景 | 443124 | `db53206bab50383d54ac16ea9d0922aff15512ce93f4420608a43a5c699b5b2e` | ImageGen 原創，WebP 透明街廓。無聲穀窖，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/thunder-cliff.webp` | 大地圖行走・雷痕崖 | 480×360 WebP，透明背景 | 62096 | `320f50b77bd897934b82fefbc0e40855114afb580bebf1475dc8a305f718a8ee` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，雪崖、白色雷痕與劈裂枯樹，左上光，底端錨點 0.97 |
 | `maps/depth/sealed-library.webp` | 大地圖行走・封印書庫 | 480×380 WebP，透明背景 | 70248 | `b0523ff0374b4fc84c292d55a41b406aaa05cff9b8c7bcf5cd0e74d2a38eb33c` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，尖拱石造書庫與交叉門鍊，左上光，底端錨點 0.97 |
-| `maps/depth/practice.webp` | 大地圖行走・學徒庭 | 400×300 WebP，透明背景 | 44186 | `b2f1af5b54c31848ae036968a715c457c912a24a1691a1ec74772e3aebeaaec1` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，圍欄草靶與紅旗，左上光，底端錨點 0.97 |
+| `maps/depth/practice.webp` | 大地圖行走・學徒庭 | 1280×836 WebP，透明背景 | 433926 | `ba293a3be562786b3c99ed4bacc95f7807f65f16444615267251bbe46d6b7dd7` | ImageGen 原創，WebP 透明街廓。學徒庭，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/walk/00.webp` | 立體行走底圖第 1 列第 1 欄 | 1200×1680 WebP | 49308 | `19c882dfec8fece833d8e50302b1009ef20b24bbbb9445767b813baef4e49e42` | 王國大地圖，依原地形路線用 Canvas 與微縮景製作，見 assets/maps/depth/README.md |
 | `maps/depth/walk/01.webp` | 立體行走底圖第 1 列第 2 欄 | 1200×1680 WebP | 196030 | `fd45b8623f594f2490d33884d39e196b1fc765c26410e55921a46177b1595061` | 王國大地圖，依原地形路線用 Canvas 與微縮景製作，見 assets/maps/depth/README.md |
 | `maps/depth/walk/02.webp` | 立體行走底圖第 1 列第 3 欄 | 1200×1680 WebP | 197038 | `b8bf0c592743559b3ccabd7c1100d3a73b6f178d5cd08c1e6d293a4114b83aa9` | 王國大地圖，依原地形路線用 Canvas 與微縮景製作，見 assets/maps/depth/README.md |
