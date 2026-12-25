@@ -1,4 +1,7 @@
 /** 遊戲主畫面：書封 → 大地圖 → 各地區。進度由 src/save 結算與保存 */
+import { watchMedia } from '../../assets/runtime/monitor.ts';
+import { releaseTerrain } from '../../assets/maps/expedition/terrain.ts';
+import { roadImages } from '../../assets/runtime/road.ts';
 import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
 import { RoadWatch } from '../../assets/battle/encounters/road.ts';
 import { QuestBanner, SaveMark } from '../../assets/ui/kit.tsx';
@@ -10,6 +13,7 @@ import { isTooHard } from '../engine/foe.ts';
 import { nextStage, levelOf } from '../engine/growth.ts';
 import { beenAway } from '../engine/chart.ts';
 import { bearing, objectsOf, terrainAt } from '../engine/map.ts';
+import { suitOf, wornItems } from './battle-art.ts';
 import { retell } from '../engine/retell.ts';
 import { changedTalk, has, onOffer, questAt, closedTo, nextStop } from '../engine/quest.ts';
 import { surveyQuestion } from '../engine/survey.ts';
@@ -88,6 +92,13 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const errand = useRef<string | null>(null);
   /** 正在走的長路，以及那一區的圖 */
   const trek = useRef<Trek | null>(null), roadPics = useRef<Art>({});
+  useEffect(() => watchMedia(fps), [fps]);
+  useEffect(() => {
+    if (where === 'road') return;
+    releaseTerrain(roadPics.current);
+    roadImages.leave(roadPics.current);
+    roadPics.current = {};
+  }, [where]);
   const spot = useRef<'title' | 'kingdom' | 'zone' | 'road'>('title');
   spot.current = where;
   const inside = useRef(zone);
@@ -268,6 +279,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const foe = o?.kind === 'ask' ? foeById(o.o.foe!) : null;
   const wants = save && (save.dragon.needs.hunger < 30 || nextStage(save)?.ready);
   const perks = save && perksIn(save);
+  /** 希爾薇在路上穿的行裝，跟戰鬥裡同一套 */
+  const suit = save ? suitOf(wornItems(save.equipment)) : 'sylvie';
+  useEffect(() => { void world?.dress(suit); }, [world, suit]);
   boots.pace = perks?.pace ?? 0; boots.sight = perks?.sight ?? 0;
   /** 大地圖上的下一步 */
   const route = aims ? wayTo(aims, way?.dir) : undefined;

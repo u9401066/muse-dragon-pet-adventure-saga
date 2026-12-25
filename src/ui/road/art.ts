@@ -2,7 +2,8 @@
 import { sites, stops } from '../../../assets/maps/expedition/scale.ts';
 import { LANDMARK, ROAD } from '../art-list.ts';
 import { loadImage } from '../world/figures.ts';
-import { SHEETS } from '../world/props.ts';
+import { roadImages } from '../../../assets/runtime/road.ts';
+import { SHEETS, suitSheets } from '../world/props.ts';
 import basalt from '../../../assets/maps/depth/basalt.webp';
 import fir from '../../../assets/maps/depth/fir.webp';
 import stoneBridge from '../../../assets/maps/depth/stone-bridge.webp';
@@ -89,13 +90,17 @@ export const roadKeys = (region: number): string[] => [...new Set(['ground-dirt'
 export const roadFile = (key: string): string => FILES[key]!;
 
 export type Art = Record<string, HTMLImageElement>;
-const PARTY = ['player', 'dragon', 'juvenile'].flatMap((k) => ['', '-side', '-back'].map((v) => k + v));
-let held: { region: number; art: Art } | null = null;
-/** 一次只留一條路的圖。任何一張讀不到都算失敗，由畫面請孩子再試一次 */
+const PARTY = ['player', 'sylvie', 'dragon', 'juvenile'].flatMap((k) => ['', '-side', '-back'].map((v) => k + v));
+/** 希爾薇換上的行裝；讀不到時沿用平常的盔甲 */
+export async function roadSuit(suit: string, art: Art): Promise<void> {
+  await Promise.all(suitSheets(suit).filter((k) => !art[k]).map(async (k) => { const img = await loadImage(SHEETS[k]!.url).catch(() => null); if (img) art[k] = img; }));
+}
+/** 地面、驛站本體、路標、十個故事地標與隊伍要齊，花草等配景可以稍後再試。 */
 export async function roadArt(region: number): Promise<Art> {
-  if (held?.region === region) return held.art;
-  const art: Art = {};
-  await Promise.all([...roadKeys(region).map((k) => [k, roadFile(k)] as const), ...PARTY.map((k) => [k, SHEETS[k]!.url] as const)].map(async ([k, url]) => { art[k] = await loadImage(url); }));
-  held = { region, art };
-  return art;
+  const required = new Set(['ground-dirt', 'ground-cobble', 'prop-signpost', ...PARTY,
+    ...stops[region]!.map(([station]) => station), ...sites[region]!.map((_, i) => landmarkOf(region, i))]);
+  return roadImages.enter(region, [
+    ...roadKeys(region).map(k => [k, roadFile(k)] as const),
+    ...PARTY.map(k => [k, SHEETS[k]!.url] as const),
+  ], required, loadImage);
 }

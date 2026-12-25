@@ -1,4 +1,6 @@
 /** 龍巢：餵食、陪伴、成長條件、和復名的夥伴練習（SPEC §2.1、§2.2） */
+import { NestDragon } from '../../assets/dragon/NestDragon.tsx';
+import { grown } from '../../assets/dragon/battle.ts';
 import { useState } from 'react';
 import type { Foe } from '../content/schema.ts';
 import { awakened, BREATH, breathOf, BREATHS, idlest, vigor, type Breath } from '../engine/breath.ts';
@@ -40,7 +42,7 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onDoors,
   const { dragon } = save, level = levelOf(dragon.xp), before = useWas(dragon.xp), next = nextStage(save), food = berries(save);
   const [expr, line] = say ?? mood(dragon.needs, dragon.sleeping);
   const awake = awakened(save), idle = idlest(save.progress.breathed), mate = save.daily.rested ? undefined : friends.find((f) => idle.includes(breathOf(f.kind)));
-  const looks = formsOf(save).filter((l) => l.id === 'silver' || LOOK[`${l.id}-idle`]);
+  const looks = formsOf(save).filter((l) => l.id === 'silver' || grown(dragon.stage) || LOOK[`${l.id}-idle`]);
   const foods = save.inventory.flatMap(({ item, count }) => { const i = itemById(item); return i?.kind === 'food' && (count > 0 || item === 'star-berry') ? [{ i, count }] : []; });
   const care = (type: 'feed' | 'pet' | 'play' | 'sleep' | 'wake', done: string, item?: string) => {
     const { refused } = act(type === 'feed' ? { type, item } : { type });
@@ -51,7 +53,7 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onDoors,
   return (
     <section className="sheet nest">
       <div className="scroll">
-        <div className="den"><img key={n} className={n ? 'hop' : ''} src={dragonImage(dragon.stage, expr, dragon.look)} alt={STAGE_NAME[dragon.stage]} />{save.nest.length > 0 && <div className="decor">{save.nest.map((id) => { const i = itemById(id); return i && <ItemIcon key={id} item={i} alt={i.name} />; })}</div>}<p role="status">{line}</p></div>
+        <div className="den"><NestDragon stage={dragon.stage} look={dragon.look} key={n} className={n ? 'hop' : ''} fallback={dragonImage(dragon.stage, expr, dragon.look)} alt={STAGE_NAME[dragon.stage]} />{save.nest.length > 0 && <div className="decor">{save.nest.map((id) => { const i = itemById(id); return i && <ItemIcon key={id} item={i} alt={i.name} />; })}</div>}<p role="status">{line}</p></div>
         <h2>{STAGE_NAME[dragon.stage]}<small>{level} 級</small></h2>
         <DragonXP size="companion" xp={dragon.xp} before={before} />
         <Bar label="飽食" value={dragon.needs.hunger} warn /><Bar label="精力" value={dragon.needs.energy} warn /><Bar label="心情" value={dragon.needs.mood} warn /><Bar label="親密" value={dragon.needs.bond} />
@@ -96,7 +98,7 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onDoors,
 export function Evolve({ from, to, look, heart, onDone }: { from: DragonStage; to: DragonStage; look: string; heart: Breath; onDone: () => void }) {
   return (
     <section className="evolve">
-      <div className="shift"><img className="old" src={dragonImage(from, 'excited')} alt="" /><img className="new" src={dragonImage(to, 'neutral', look)} alt={STAGE_NAME[to]} /></div>
+      <div className="shift"><NestDragon stage={from} className="old" fallback={dragonImage(from, 'excited')} alt="" /><NestDragon stage={to} look={look} className="new" fallback={dragonImage(to, 'neutral', look)} alt={STAGE_NAME[to]} /></div>
       <h2>{STAGE_NAME[to]}</h2>
       <p>{heartOf(heart).swallow}</p>
       <p><b>希爾薇</b>「昨天過橋的時候，牠還要我抱著。」</p>

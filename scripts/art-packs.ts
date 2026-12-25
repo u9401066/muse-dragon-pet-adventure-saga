@@ -8,7 +8,7 @@ import { roadTales } from '../src/content/catalog.ts';
 import { itemById, kingdom, quests, zones } from '../src/ui/content.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
-import { bodyOf, partySheets, SHEETS, zoneSheets } from '../src/ui/world/props.ts';
+import { bodyOf, partySheets, SHEETS, suitSheets, zoneSheets } from '../src/ui/world/props.ts';
 
 const root = resolve(import.meta.dir, '..', 'assets');
 export function artPacks(): Record<string, string[]> {
@@ -16,7 +16,7 @@ export function artPacks(): Record<string, string[]> {
   const alone = new Set(Object.values(COMPANIONS).map((f) => resolve(f)));
   const out: Record<string, string[]> = {}, put = (name: string, file: string) => { if (!alone.has(file)) (out[name] ??= []).push(file); };
   // 地圖立牌：隊伍一包、好幾個地區都用的一包、其餘跟著地區走
-  const party = new Set(partySheets()), where = new Map<string, Set<string>>();
+  const party = new Set([...partySheets(), ...suitSheets()]), where = new Map<string, Set<string>>();
   for (const z of zones) {
     const objects = [...z.objects, ...(z.rooms ?? []).flatMap((r) => r.objects), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])];
     for (const key of zoneSheets([...sceneryKeys(z.id), ...objects.flatMap((o) => [o.sprite, bodyOf(o)])])) where.set(key, (where.get(key) ?? new Set()).add(z.id));

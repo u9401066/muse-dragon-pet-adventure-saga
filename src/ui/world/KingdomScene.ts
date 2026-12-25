@@ -126,7 +126,7 @@ export class KingdomScene extends Phaser.Scene {
       if (this.textures.exists(art)) { this.boat.setTexture(art).setFlipX(side && stick.x < 0); this.boat.setScale(70 / this.boat.width); }
     }
     this.boat.setVisible(sea).setPosition(this.party.x, this.party.y + 12).setDepth(this.party.y - 1);
-    this.party.dragon.setAlpha(sea ? 0 : 1);
+    this.party.dragon.setAlpha(sea ? 0 : 1); this.party.guide.setAlpha(sea ? 0 : 1);
     this.blank.wipe(this.party.x, this.party.y, 300 * (1 + boots.sight));
     if ((this.tick += dt) < 140) return;
     this.tick = 0;
