@@ -21,7 +21,8 @@ src/
 ├── content/    # 內容 JSON（劇本、支線、地圖、物品、對手、書庫）與 Zod schema
 ├── save/       # 存檔型別、升級、動作結算（actions）、寫入與衝突（book）、伺服器驗證（server）
 ├── ui/         # React 介面；content.ts 把內容接給畫面，packs.ts 走到哪下載哪
-│   └── world/  # Phaser 場景：大地圖、城鎮、戰鬥。只有這裡能用 Phaser
+│   ├── world/  # Phaser 場景：大地圖、城鎮、戰鬥。只有這裡能用 Phaser
+│   └── road/   # 長路：普通 canvas 繪圖，不用 Phaser。走法在 walk.ts（純函式）、畫面在 paint.ts
 └── host/       # 接進 Muse space 的部分（Muse 維護）
 assets/         # 美術與 Codex 交付的介面零件；登記在 MANIFEST.md
 data/           # 題庫、課綱對照
@@ -37,6 +38,8 @@ tests/          # 規則與內容測試
 - 上面幾條由 `tests/architecture.smoke.ts` 檢查，違反就擋提交。
 
 **一個動作怎麼走：** 畫面送出 `GameAction` → `save/actions.ts` 結算出新存檔（拒絕會附理由）→ `Book` 排隊寫入。Muse space 用同一份 `actions.ts` 在伺服器重算，所以畫面不能自己加金幣。
+
+**長路與路邊故事：** 故事檔在 `content/roads/`，格式是 `roadTaleSchema`；路線、霧、比例尺與地形沿用 Codex 的 `assets/maps/expedition/`。位置代號是 `road/<大區>`，存在 `progress.roads`；故事進度和支線一樣存在 `progress.story`。細節見 [`docs/long-roads.md`](docs/long-roads.md)。
 
 **主畫面的分工：** `App.tsx` 只管走動、進出地區與擺出面板。存檔與書架在 `useShelf.ts`，戰鬥前後（開戰前存檔、用品、落敗去哪裡）在 `useBattle.ts`，「現在該做什麼」在 `aims.ts`（只從存檔推算，不碰畫面），面板種類與一場戰鬥的來歷在 `flow.ts`。新增面板時先改 `flow.ts` 的 `Overlay`。
 

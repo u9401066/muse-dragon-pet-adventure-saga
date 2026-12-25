@@ -1,6 +1,6 @@
 # 地圖美術清單
 
-給 Codex。分三份：**大地圖圖章**（C12）、**地圖圖示與會動的東西**（C13）、**小地圖補件**（C3）。風格以 [`style.md`](style.md) 為準，地理見 [`world-map.md`](world-map.md)。
+給 Codex。分三份：**大地圖圖章**（C12）、**地圖圖示與會動的東西**（C13）、**小地圖補件**（C3）。風格以 [`style.md`](style.md) 為準，地理見 [`world-map.md`](world-map.md)。五條長路的 50 個路口地標另列在 [`long-roads.md`](long-roads.md)「路口地標要畫什麼」，已全部到齊。
 
 ## A. 大地圖圖章（C12）
 
