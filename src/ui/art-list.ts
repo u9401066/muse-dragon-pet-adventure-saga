@@ -55,14 +55,19 @@ import landmark5 from '../../assets/ref/expedition/muse/r4-03.webp';
 import landmark6 from '../../assets/ref/expedition/muse/r4-08.webp';
 import landmark7 from '../../assets/ref/expedition/muse/r5-03.webp';
 import landmark8 from '../../assets/ref/expedition/muse/r5-08.webp';
-import station0 from '../../assets/maps/stations/cloud-sea-hut.webp';
-import station1 from '../../assets/maps/stations/free-tea.webp';
-import station2 from '../../assets/maps/stations/lantern-market.webp';
-import station3 from '../../assets/maps/stations/seashell-pass.webp';
-import station4 from '../../assets/maps/stations/smoking-vale.webp';
-import station5 from '../../assets/maps/stations/swaying-bridge.webp';
-import station6 from '../../assets/maps/stations/switchback.webp';
-import station7 from '../../assets/maps/stations/thousand-steps.webp';
+import station0 from '../../assets/maps/stations/banyan-market.webp';
+import station1 from '../../assets/maps/stations/cloud-sea-hut.webp';
+import station2 from '../../assets/maps/stations/free-tea.webp';
+import station3 from '../../assets/maps/stations/hundred-ponds.webp';
+import station4 from '../../assets/maps/stations/lantern-market.webp';
+import station5 from '../../assets/maps/stations/melon-sandbar.webp';
+import station6 from '../../assets/maps/stations/moon-gullies.webp';
+import station7 from '../../assets/maps/stations/ox-sugar-mill.webp';
+import station8 from '../../assets/maps/stations/seashell-pass.webp';
+import station9 from '../../assets/maps/stations/smoking-vale.webp';
+import station10 from '../../assets/maps/stations/swaying-bridge.webp';
+import station11 from '../../assets/maps/stations/switchback.webp';
+import station12 from '../../assets/maps/stations/thousand-steps.webp';
 import avatars0 from '../../assets/avatars/ada.webp';
 import avatars1 from '../../assets/avatars/anno.webp';
 import avatars2 from '../../assets/avatars/apprentice.webp';
@@ -1735,14 +1740,19 @@ export const LANDMARK: Readonly<Record<string, string>> = {
   'r5-08': landmark8,
 };
 export const STATION: Readonly<Record<string, string>> = {
-  'cloud-sea-hut': station0,
-  'free-tea': station1,
-  'lantern-market': station2,
-  'seashell-pass': station3,
-  'smoking-vale': station4,
-  'swaying-bridge': station5,
-  'switchback': station6,
-  'thousand-steps': station7,
+  'banyan-market': station0,
+  'cloud-sea-hut': station1,
+  'free-tea': station2,
+  'hundred-ponds': station3,
+  'lantern-market': station4,
+  'melon-sandbar': station5,
+  'moon-gullies': station6,
+  'ox-sugar-mill': station7,
+  'seashell-pass': station8,
+  'smoking-vale': station9,
+  'swaying-bridge': station10,
+  'switchback': station11,
+  'thousand-steps': station12,
 };
 export const AVATARS: Readonly<Record<string, string>> = {
   'ada': avatars0,

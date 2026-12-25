@@ -18,6 +18,11 @@
 | `maps/depth/shelter.webp` | 王國行走圖，歇腳亭 | 222×206 WebP，透明背景 | 21170 | `a37053fc37bb0a232642c6b90a8e3c9dfb99ee5e1f8b0033a03c467f3f17fb59` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，歇腳亭 |
 | `maps/depth/arrow.webp` | 王國行走圖，百合指路石 | 174×228 WebP，透明背景 | 16570 | `a015fcbdc6f3e6344041861a4e471d46068dad468af5eb22a8d11941f4484978` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，百合指路石 |
 | `maps/depth/cypress.webp` | 王國行走圖，臺灣紅檜 | 222×224 WebP，透明背景 | 27624 | `bbc2abff47b5b26edbd2055937976401afd1b6c0f281f3355c8d1d76bd83dad3` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，臺灣紅檜 |
+| `maps/stations/banyan-market.webp` | 王國小站，大榕集市 | 768×465 WebP，透明背景 | 88738 | `f8730fb32f730b01c87d1deb4ac9f07a1a340aa2a99635c5515f8bbb6d74202d` | ImageGen、ImageMagick，中古寫實微俯視，左上光，老榕氣根下三座彩布棚攤位 |
+| `maps/stations/hundred-ponds.webp` | 王國小站，百塘田 | 576×382 WebP，透明背景 | 88840 | `7d52c8d5cd658168d6f1245baa8744208f7ff727589a766042a51e0bd406403a` | ImageGen、ImageMagick，中古寫實微俯視，左上光，石砌埤塘、手搖閘與木石閘屋 |
+| `maps/stations/melon-sandbar.webp` | 王國小站，沙洲瓜田 | 512×583 WebP，透明背景 | 89472 | `898274bf5eccf0e545e1d8ee532e7e4b7e557e17d74870e726c94b7116b02126` | ImageGen、ImageMagick，中古寫實微俯視，左上光，瓜藤間的高腳草頂瓜寮與木梯 |
+| `maps/stations/ox-sugar-mill.webp` | 王國小站，牛磨糖坊 | 704×409 WebP，透明背景 | 89666 | `a682522d3e76590969f5bc2771bd7f8c18c9c9af6359f3d2311d2a7d771d784c` | ImageGen、ImageMagick，中古寫實微俯視，左上光，錐形茅棚下的牛力雙石磨和三口糖鍋 |
+| `maps/stations/moon-gullies.webp` | 王國小站，月牙荒地 | 640×467 WebP，透明背景 | 87402 | `98a1fcaf16774e7c0b5bca53aeb90bfece1b29a524038e4bd6662da8d9dc2483` | ImageGen、ImageMagick，中古寫實微俯視，左上光，泥岩尖脊與深溝下的泥磚屋及刺竹 |
 | `maps/depth/basalt.webp` | 王國行走圖，六角玄武岩 | 214×228 WebP，透明背景 | 20494 | `4c68adc16ac4588e0ee233cb6feda1786a7b7246348f8b1d87972f3291154436` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，六角玄武岩 |
 | `maps/stations/thousand-steps.webp` | 王國小站，銀脊山脈，千階田主景 | 576×612 WebP，透明背景 | 88946 | `3726d6d1425bb49da65d937e8a17382a1153772dbd5e1851097c73060120dbab` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/stations/switchback.webp` | 王國小站，銀脊山脈，之字坡主景 | 512×507 WebP，透明背景 | 83674 | `074262daecd8b7ab0d9e44b824f60d571bca8429ad283e0eb48130bbfaa33c35` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
