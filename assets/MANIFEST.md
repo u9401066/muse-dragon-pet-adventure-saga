@@ -2538,6 +2538,9 @@
 | `foes/barnacle-knight-blank.webp` | 回頭礁・藤壺騎士（失名） | 640×896 WebP，透明背景 | 145762 | `c1a9b461e4877b2695218e50c2f2740719f1f36a3703ccef986779d482ae3a6b` | ImageGen 原創，ImageMagick 製版。朝左，基線 y=886。藤壺與海藻爬滿盔甲，左臂褪成墨線，面甲內透出海水的微光 |
 | `foes/barnacle-knight-charge.webp` | 回頭礁・藤壺騎士（蓄力） | 640×896 WebP，透明背景 | 149448 | `a8eba6cd97b30918ced2feaefb47b83856a597cdd5e62b68903b5b1d3bab9d8e` | ImageGen 原創，ImageMagick 製版。朝左，基線 y=886。雙手壓住鏽劍，水從盔甲的縫隙噴出 |
 | `foes/barnacle-knight-restored.webp` | 回頭礁・藤壺騎士（復名） | 640×896 WebP，透明背景 | 148236 | `aee688c94a0c7f9dbca2125c74f7e32e89f3c82b55e3895ea7b31366ad14d455` | ImageGen 原創，ImageMagick 製版。朝左，基線 y=886。柳木桿撐起盔甲，左肩留下一圈藤壺，家燕在甲領築巢 |
+| `foes/torn-banner-blank.webp` | 東境哨站・沒有軍隊的戰旗（失名） | 1184×912 WebP，透明背景 | 92304 | `0d204a266f17a70e2b6135fc31414ac2af0512bb192e5e98cbb160b97b7be1e0` | ImageGen 原創，ImageMagick 製版。朝左，基線 y=902。旗面褪色，空白的徽記垂在破布間，衣角只剩墨線 |
+| `foes/torn-banner-charge.webp` | 東境哨站・沒有軍隊的戰旗（蓄力） | 1184×912 WebP，透明背景 | 132616 | `3d2b500f94e9b5582b3ba9ba713a37de4205a68f8b2b53fdc659306de2840ca9` | ImageGen 原創，ImageMagick 製版。朝左，基線 y=902。破舊旗面迎風鼓起，像點名前吸了一大口氣 |
+| `foes/torn-banner-restored.webp` | 東境哨站・沒有軍隊的戰旗（復名） | 1184×912 WebP，透明背景 | 104146 | `6d1f59a456826800559c4d3afcd2a235db2c093d8c8a0025eaed1d9e3c8dbae3` | ImageGen 原創，ImageMagick 製版。朝左，基線 y=902。紅旗補好，旗桿挺直，針腳留在金邊旁 |
 | `foes/stele-turtle-blank.webp` | 雁歸驛・背錯碑的石龜（失名） | 1024×1024 WebP | 148098 | `ade6b6f2abe564c9f989a29035a4b2ff2f5a89ef0fdbd116f4e686c17f13bd5f` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。石龜背上立著直碑，碑面有一行只剩刮痕，後腳是墨線 |
 | `foes/stele-turtle-charge.webp` | 雁歸驛・背錯碑的石龜（蓄力） | 1024×1024 WebP | 149558 | `b5fb9bcd00e58d9827fa49a31451c58f0fff5f9c9e7ed6fc6d998495558683b0` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。四腳撐高，石碑向前傾 |
 | `foes/stele-turtle-restored.webp` | 雁歸驛・背錯碑的石龜（復名） | 1024×1024 WebP | 148182 | `6aa88400b5259704dbc4a57b0f8c9448ef6102625d3074b34b9d10dd5c5e078f` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。安穩趴著，碑面完整，一隻銅雁停在碑頂 |
