@@ -160,7 +160,7 @@
     "a09": {
       "type": "line",
       "speaker": "girl",
-      "text": "他們每次都說，替我綁辮子只是順便。可是你看簿子，順便的人會這樣嗎？你們替我去問問他們！",
+      "text": "他們每次都說，替我綁辮子只是順便。可是你看簿子，順便的人會這樣嗎？你們幫我去問問他們！",
       "en": "They say it is nothing. Go and ask them!",
       "listen": "ask",
       "next": "b01"
@@ -351,7 +351,7 @@
     "c10": {
       "type": "line",
       "speaker": "sailor",
-      "text": "你那邊綁得太鬆了，風一吹就會散掉。",
+      "text": "妳那邊綁得太鬆了，風一吹就會散掉。",
       "en": "Your side is not good. The wind will open it.",
       "next": "c11"
     },
@@ -373,7 +373,7 @@
       "type": "line",
       "speaker": "girl",
       "expr": "smile",
-      "text": "兩邊都綁得不對！明天再來替我綁一次。",
+      "text": "兩邊都綁得不對！明天再來幫我綁一次。",
       "en": "No, no. Do it again tomorrow.",
       "listen": "again",
       "next": "end"

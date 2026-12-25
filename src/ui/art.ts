@@ -34,7 +34,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   愛瑪: 'emma', 朵琳: 'doreen', 康拉: 'conrad', 喬恩: 'jorn', 裴利: 'perry', 海妲: 'haida', 魯伯: 'rupert', 米洛: 'milo', 康納: 'conner', 安芙: 'anfe', 奇普: 'chip', 瓊安: 'joan', 艾利: 'eli', 圖克: 'took', 西蒙: 'simon', 索恩: 'thorne', 帕克: 'parker', 華特: 'walter',
   抱著菜葉的老樹人: 'old-treant-blank', 蹲在水邊的老樹人: 'old-treant-blank', 老樹人: 'old-treant-restored', 空盔甲: 'hollow-armor-restored', 池邊的老樹人: 'old-treant-restored', 守著椅子的空盔甲: 'hollow-armor-blank', 習字帖的書頁: 'loose-page-restored', 印章盒: 'chest-mimic-restored',
   珮娜: 'pena', 甘特: 'gant', 梅寶: 'maybel', 歐德: 'oddo', 塔比: 'tabby', 布洛: 'brolo', 傑洛: 'jarro', 尤恩: 'ewan', 海蒂: 'heidi', 杜恩: 'duen', 芮塔: 'rita', 艾德溫: 'edwin', 珀西: 'percy', 赫伯: 'herbert', 諾曼: 'norman', 菲比: 'phoebe', 蘿達: 'rhoda', 柯琳: 'colleen',
-  樹林邊的老太太: 'rita', 掉了字的飛龍: 'parchment-wyvern-blank', 送信的飛龍: 'parchment-wyvern-restored', 蓋著紅布的獎盃: 'tankard-imp-blank', 獎盃小妖: 'tankard-imp-restored',
+  樹林邊的老奶奶: 'rita', 掉了字的飛龍: 'parchment-wyvern-blank', 送信的飛龍: 'parchment-wyvern-restored', 蓋著紅布的獎盃: 'tankard-imp-blank', 獎盃小妖: 'tankard-imp-restored',
   蓋柏: 'gabor', 嘉黛: 'gada', 裘莎: 'jossa', 雅妮: 'yanni', 包曼: 'bauman',
   巴斯汀: 'bastin', 伊爾莎: 'ilsa', 歐登: 'odden', 塔維: 'tavi', 葛溫: 'gwen',
   荷塔: 'hetta', 阿爾多: 'aldo', 麥隆: 'myron', 埃米爾: 'emil', 瑟琳: 'serin', 雷米: 'remy', 碧翠: 'beatrix', 荷莉: 'holly', 哈康: 'haakon', 法比安: 'fabian',

@@ -443,7 +443,7 @@
     "c13": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你存了這麼多派，怎麼都不吃呢？",
+      "text": "妳存了這麼多派，怎麼都不吃呢？",
       "en": "You have so much pie. Why don't you eat it?",
       "next": "c14"
     },

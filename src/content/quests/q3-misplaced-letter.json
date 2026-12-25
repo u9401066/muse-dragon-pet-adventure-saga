@@ -55,7 +55,7 @@
       "room": "inn-hall",
       "when": "before",
       "talk": [
-        "「一杯，兩杯，九杯，三杯！」三隻錫杯越數越急，越疊越歪。"
+        "「一杯，兩杯，九杯，三杯！」三個錫杯越數越急，越疊越歪。"
       ]
     },
     {
@@ -162,7 +162,7 @@
     "a05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "信上寫的是「長」這個字，它有兩種念法。說不定您看錯了意思。讓我們從頭再讀一次，好嗎？",
+      "text": "信上寫的是「長」這個字，它有兩種念法。說不定你看錯了意思。讓我們從頭再讀一次，好嗎？",
       "en": "That word has two sounds. Can we read it again, please?",
       "listen": "read",
       "next": "p01"
@@ -271,7 +271,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "你們走到櫃檯。三隻錫杯自己疊成一個小人，這是旅店裡的酒杯小妖。牠扳著杯耳，大聲數：「一杯，兩杯，十二杯，兩杯！」數錯了，牠就氣得跳起來，把自己也弄倒了。",
+      "text": "你們走到櫃檯。三個錫杯自己疊成一個小人，這是旅店裡的酒杯小妖。牠扳著杯耳，大聲數：「一杯，兩杯，十二杯，兩杯！」數錯了，牠就氣得跳起來，把自己也弄倒了。",
       "en": "Three cups stand up like a small man. One, two, twelve, two! It counts and counts. Then it falls down.",
       "next": "b02"
     },
@@ -430,7 +430,7 @@
     "d03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "哈洛、潔米，還有我們三個……另外還有三隻杯子。",
+      "text": "哈洛、潔米，還有我們三個……另外還有三個杯子。",
       "en": "Harold, Jamie, and the three of us. And three cups.",
       "next": "d04"
     },

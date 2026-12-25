@@ -1007,7 +1007,7 @@
     "d13": {
       "type": "line",
       "speaker": "finn",
-      "text": "你們替我帶句話給船長吧。就說我會暈船，去不了。",
+      "text": "你們幫我帶句話給船長吧。就說我會暈船，去不了。",
       "en": "Please tell her. I am sick. I cannot go.",
       "next": "d14"
     },

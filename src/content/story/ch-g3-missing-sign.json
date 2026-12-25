@@ -237,7 +237,7 @@
     "s11": {
       "type": "line",
       "speaker": "girl",
-      "text": "你們看，這裡有蹄印！有一匹馬繞著柱子走過。不是我們家的灰馬，牠那天晚上鎖在馬廄裡。去問老信使，他最懂馬了！",
+      "text": "你們看，這裡有蹄印！有一匹馬繞著柱子走過。不是我們家的灰馬，牠那天晚上被關在馬廄裡，門還鎖著。去問老信使，他最懂馬了！",
       "en": "Look at this! A horse walked around the post. Go and ask the old courier. He knows horses.",
       "listen": "horse",
       "next": "c01"

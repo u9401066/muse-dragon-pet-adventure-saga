@@ -97,7 +97,7 @@
     "p01": {
       "type": "passage",
       "title": "朵兒的數數歌",
-      "text": "One, two, tie your shoe.（一二，鞋帶綁好。）\nThree, four, see the shore.（三四，看見岸了。）\nFive, six, count your ships.（五六，數數船。）\nFive, six, I would like a very big bowl of fish.（五六，我想要好大一碗魚。比爾加的。）\nSeven, eight, do not wait.（七八，不要等。）\nNine, ten, home again!（九十，又到家了！）\n\n【怎麼唱，朵兒寫的】\n一、每一句拍四下手。拍在重的字上面：ONE，TWO，TIE，SHOE。\n二、your、the 這些小字很輕，一下子就滑過去，不要拍。\n三、尾巴很重要。話說完了，尾巴往下掉。問人家是不是，尾巴往上翹。\n　　Home again. 往下掉，是「到家了。」\n　　Home again? 往上翹，是「到家了嗎？」\n　　字一模一樣，意思差好多。\n四、唱給船聽的，尾巴一定要往下掉。船最怕聽不出來你是在說，還是在問。\n五、歌從礁石那邊來。船聽見歌，就知道礁石在哪一邊，要繞開。",
+      "text": "One, two, tie your shoe.（一二，鞋帶綁好。）\nThree, four, see the shore.（三四，看見岸了。）\nFive, six, count your ships.（五六，數數船。）\nFive, six, I would like a very big bowl of fish.（五六，我想要好大一碗魚。比爾加的。）\nSeven, eight, do not wait.（七八，不要等。）\nNine, ten, home again!（九十，又到家了！）\n\n【怎麼唱，朵兒寫的】\n一、每一句拍四下手。拍在重的字上面：ONE，TWO，TIE，SHOE。\n二、your、the 這些小字很輕，一下子就滑過去，不要拍。\n三、每一句的最後一個音，我叫它「尾巴」。尾巴很重要。話說完了，尾巴往下掉。問人家是不是，尾巴往上翹。\n　　Home again. 往下掉，是「到家了。」\n　　Home again? 往上翹，是「到家了嗎？」\n　　字一模一樣，意思差好多。\n四、唱給船聽的，尾巴一定要往下掉。船最怕聽不出來你是在說，還是在問。\n五、歌從礁石那邊來。船聽見歌，就知道礁石在哪一邊，要繞開。",
       "questions": [
         {
           "id": "q5-tie-your-shoe-p01-1",
@@ -179,7 +179,7 @@
     },
     "b06": {
       "type": "narration",
-      "text": "可是還有一個地方怪怪的。最後一句 “home again”，她的尾音總是往上翹。外面正好有一條小漁船經過，船上的人聽了，停下槳，朝這邊喊：“Are you asking me?” 你是在問我嗎？",
+      "text": "可是還有一個地方怪怪的。最後一句 “home again”，她的尾音總是往上翹。外面正好有一條小漁船經過，船上的人聽了，停下槳，朝這邊喊：“Are you asking me?” 妳是在問我嗎？",
       "next": "b07"
     },
     "b07": {
@@ -196,15 +196,15 @@
       "prompt": "朵兒不知道該怎麼教，用眼睛向你求救。最後那一句 “home again”，你想請船首像怎麼唱？",
       "options": [
         {
-          "text": "尾巴再翹高一點，聽起來比較開心。",
+          "text": "尾音再翹高一點，聽起來比較開心。",
           "next": "b08a"
         },
         {
-          "text": "尾巴往下掉，唱得穩穩的，像在告訴人家一件事。",
+          "text": "尾音往下掉，唱得穩穩的，像在告訴人家一件事。",
           "next": "b09"
         },
         {
-          "text": "不要尾巴，唱到 home 就停住。",
+          "text": "不要尾音，唱到 home 就停住。",
           "next": "b08b"
         }
       ]
@@ -216,7 +216,7 @@
     },
     "b08b": {
       "type": "narration",
-      "text": "她照做了。“Nine, ten, home.” 四下只拍了三下，里歐的靴子抬在那裡，不知道該不該踩下來。話沒有說完，船也聽不懂。你翻開歌本，再看一次第三條。",
+      "text": "她照做了。“Nine, ten, home.” 一句要拍四下，這次只拍了三下。里歐抬著腳，不知道該不該踩下去。話沒有說完，船也聽不懂。你翻開歌本，再看一次第三條。",
       "next": "ch01"
     },
     "b09": {
@@ -272,7 +272,7 @@
       "thought": {
         "saw": "船首像唱到最後一句，尾音總是往上翹。",
         "guessed": "我們以為，只要字都沒有唱錯，漁夫就聽得懂。",
-        "but": "可是漁夫停下槳來問她：「你是在問我嗎？」",
+        "but": "可是漁夫停下槳來問她：「妳是在問我嗎？」",
         "so": "原來字一樣，尾音往下掉才是在告訴人家：到家了。"
       },
       "rewards": [

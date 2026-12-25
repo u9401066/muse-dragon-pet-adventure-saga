@@ -114,7 +114,7 @@
         {"id": "cabin-hook", "kind": "clue", "sprite": "lamp", "name": "空空的燈鉤", "at": [2, 5], "talk": ["這裡以前掛著一盞燈，木頭都被煙燻黑了。燈手就是在燈底下寫簿子的。"]},
         {"id": "cabin-bunk", "kind": "clue", "sprite": "bed", "name": "靠牆的窄床", "at": [8, 3], "size": [1, 2], "talk": ["床邊釘著一塊擋板，船再怎麼搖，睡著的人也不會滾下來。枕頭旁邊刻著一行海語，是跟大海說晚安：“Good night, sea.”"]},
         {"id": "three-tubs", "kind": "clue", "sprite": "barrel", "name": "三個封緊的木桶", "at": [6, 2], "talk": ["三個桶，桶蓋都用蠟封著。標籤是海語，第一張寫著 Salt，是鹽；第二張寫著 Smoke，是煙；第三張爛掉了一半，只剩 Do not，叫人不要做什麼呢？"]},
-        {"id": "cabin-shelf", "kind": "clue", "sprite": "shelf", "name": "還擺著杯子的架子", "at": [4, 2], "talk": ["五只錫杯還掛在鉤子上，把手全都朝同一邊。船撞成這樣，杯子居然一只也沒有掉。"]},
+        {"id": "cabin-shelf", "kind": "clue", "sprite": "shelf", "name": "還擺著杯子的架子", "at": [4, 2], "talk": ["五個錫杯還掛在鉤子上，把手全都朝同一邊。船撞成這樣，杯子居然一個也沒有掉。"]},
         {"id": "chest-cabin", "kind": "chest", "sprite": "chest", "name": "床底下的小木匣", "at": [9, 6], "talk": ["木匣已經空了，裡面鋪著一層乾海草。"], "loot": {"coins": 20, "items": ["proof-slip"]}}
       ]
     },
@@ -135,9 +135,9 @@
       "spawn": [5, 7],
       "door": [5, 8],
       "objects": [
-        {"id": "captain-table", "kind": "clue", "sprite": "desk", "name": "靠窗的桌子", "at": [4, 3], "talk": ["桌上有一只鐵盒，縫隙都塞了油布，水氣進不去。船長從書庫借來的燈語簿就放在裡面，保護得很好。"]},
+        {"id": "captain-table", "kind": "clue", "sprite": "desk", "name": "靠窗的桌子", "at": [4, 3], "talk": ["桌上有一個鐵盒，縫隙都塞了油布，水氣進不去。船長從書庫借來的燈語簿就放在裡面，保護得很好。"]},
         {"id": "captain-bed", "kind": "clue", "sprite": "bed", "name": "鋪得很平的床", "at": [9, 2], "size": [1, 2], "talk": ["被子摺得整整齊齊，像一塊磚頭。枕頭特別高，底下露出一個硬硬的角，好像是書。這是別人的東西，你沒有去碰。"]},
-        {"id": "captain-hearth", "kind": "clue", "sprite": "hearth", "name": "爐子", "at": [6, 2], "size": [2, 1], "talk": ["爐子上煮著一鍋鹹魚粥。船長一個人住，旁邊卻多擺了兩只新的碗，應該是替客人準備的。"]},
+        {"id": "captain-hearth", "kind": "clue", "sprite": "hearth", "name": "爐子", "at": [6, 2], "size": [2, 1], "talk": ["爐子上煮著一鍋鹹魚粥。船長一個人住，旁邊卻多擺了兩個新的碗，應該是替客人準備的。"]},
         {"id": "captain-shelf", "kind": "clue", "sprite": "shelf", "name": "貝殼架子", "at": [2, 2], "talk": ["船長每年在架子上放一個貝殼，船壞了幾年，就有幾個。一共十六個，旁邊還空著一格。"]},
         {"id": "captain-mop", "kind": "clue", "sprite": "barrel", "name": "水桶和刷子", "at": [2, 6], "talk": ["水桶、刷子、兩條抹布，都洗得乾乾淨淨，排在門邊。船長每天都打掃，跟以前在船上一樣。"]}
       ]

@@ -182,7 +182,7 @@
     },
     "a02a": {
       "type": "narration",
-      "text": "你們坐在船長家裡喝粥。他只有三只碗，全讓給你們，自己拿鍋蓋吃。從沉船拿回來的簿子攤在窗邊，紙已經乾了一半，掀起來會沙沙響。",
+      "text": "你們坐在船長家裡喝粥。他只有三個碗，全讓給你們，自己拿鍋蓋吃。從沉船拿回來的簿子攤在窗邊，紙已經乾了一半，掀起來會沙沙響。",
       "next": "a03"
     },
     "a02b": {
@@ -502,7 +502,7 @@
       "type": "line",
       "speaker": "captain",
       "expr": "sad",
-      "text": "“Count them for me.” 請你們替我數，No 的後面有幾個點。那一夜我數過，可是後來，我不敢相信自己了。",
+      "text": "“Count them for me.” 請你們幫我數，No 的後面有幾個點。那一夜我數過，可是後來，我不敢相信自己了。",
       "en": "Count them for me. I counted that night, but then I stopped believing myself.",
       "listen": "count",
       "next": "c03"
@@ -927,7 +927,7 @@
     "k03": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "我們想去看看那個岸，弄清楚後來怎麼了。該往哪裡走？",
+      "text": "我們想去看看那年打燈求救的地方，弄清楚後來怎麼了。該往哪裡走？",
       "en": "We want to see that shore. Which way should we go?",
       "next": "k04"
     },

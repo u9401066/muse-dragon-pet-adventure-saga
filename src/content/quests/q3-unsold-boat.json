@@ -149,7 +149,7 @@
     "a05": {
       "type": "line",
       "speaker": "man",
-      "text": "你們可以替我進去問問他嗎？每次我一開口，他就叫我去掃木屑，什麼也不肯說。",
+      "text": "你們可以幫我進去問問他嗎？每次我一開口，他就叫我去掃木屑，什麼也不肯說。",
       "en": "Please ask him for me. He always tells me to clean the floor.",
       "listen": "clean",
       "next": "b01"

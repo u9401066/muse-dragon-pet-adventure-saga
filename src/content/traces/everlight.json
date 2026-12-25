@@ -14,8 +14,8 @@
   {"id": "tr-cloaks-dry", "from": "stage:2", "kind": "prop", "sprite": "detail-m3gone-cloaks", "name": "晾著的斗篷", "at": [10, 19], "size": [1, 1], "on": "gate-wall-b", "talk": ["五件斗篷晾在城牆上，沾著五種顏色的泥巴。住在五個不同地方的人，今天都到長明城來了。"], "art": null},
   {"id": "tr-bread-queue", "from": "stage:2", "kind": "npc", "sprite": "woman", "name": "葛溫妮", "at": [5, 13], "size": [1, 1], "talk": ["「天還沒亮，我就聞到麵包香了。」她抱著空籃子，「我家在城的另一頭，一路聞一路走過來，肚子好餓。」"], "art": null},
   {"id": "tr-carter-jo", "from": "stage:2", "kind": "npc", "sprite": "man", "name": "喬斯林", "at": [11, 18], "size": [1, 1], "talk": ["「我從石磨鎮來的！」他每遇到一個人，都要說一次，「前一陣子我忘了鎮的名字，人家問我，我只能指一指說，從那邊來的。」"], "art": null},
-  {"id": "tr-square-bench", "from": "stage:3", "kind": "prop", "sprite": "detail-door-bench", "name": "廣場的長凳", "at": [12, 14], "size": [2, 1], "talk": ["從五個鎮來的人都坐在這裡休息，聊聊自己那邊發生了什麼事。長凳快要不夠坐了。"], "art": "evening-bench：靠牆的木長凳，上面放一個坐墊和一只喝到一半的木杯（2×1 格）"},
+  {"id": "tr-square-bench", "from": "stage:3", "kind": "prop", "sprite": "detail-door-bench", "name": "廣場的長凳", "at": [12, 14], "size": [2, 1], "talk": ["從五個鎮來的人都坐在這裡休息，聊聊自己那邊發生了什麼事。長凳快要不夠坐了。"], "art": "evening-bench：靠牆的木長凳，上面放一個坐墊和一個喝到一半的木杯（2×1 格）"},
   {"id": "tr-academy-flags", "from": "stage:3", "kind": "prop", "sprite": "detail-air-rack", "name": "學徒庭的彩旗", "at": [2, 7], "size": [2, 1], "on": "school", "talk": ["旗子是學徒庭的孩子自己縫的，每一面都不一樣大。最歪的那一面是年紀最小的孩子縫的，老師把它掛在正中間。"], "art": "bunting：一條繩子拉著七、八面三角小布旗，緋紅、深藍、舊金相間，微微飄動（2×1 格）"},
-  {"id": "tr-herb-pots", "from": "stage:3", "kind": "prop", "sprite": "detail-window-pot", "name": "一路的花盆", "at": [12, 12], "size": [1, 1], "on": "herb-house", "talk": ["每一盆都插著小木片，寫著藥草的名字。茉莉以前忘了好多，現在她一盆一盆念過去，全部都念對了。"], "art": "flower-pots：兩只陶盆，一高一矮，開著小黃花（1×1 格）"}
+  {"id": "tr-herb-pots", "from": "stage:3", "kind": "prop", "sprite": "detail-window-pot", "name": "一路的花盆", "at": [12, 12], "size": [1, 1], "on": "herb-house", "talk": ["每一盆都插著小木片，寫著藥草的名字。茉莉以前忘了好多，現在她一盆一盆念過去，全部都念對了。"], "art": "flower-pots：兩個陶盆，一高一矮，開著小黃花（1×1 格）"}
  ]
 }
