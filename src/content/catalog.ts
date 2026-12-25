@@ -168,4 +168,9 @@ export const questZones: readonly { id: string; zone: string }[] = [
 ];
 /** 長路上的路邊故事：在哪一條路的第幾個路口 */
 export const roadTales: readonly { id: string; title: string; region: string; stop: number; grade: number; note: string }[] = [
+  {"id":"w3-extra-bowl","title":"多出來的那只碗","region":"silver-ridge","stop":3,"grade":3,"note":"避風棚裡有七個礦工，桌上卻擺了八只碗。第八只是誰的？"},
+  {"id":"w3-names-under-bridge","title":"橋板下的名字","region":"silver-ridge","stop":2,"grade":3,"note":"木匠鋪橋鋪到一半，坐在橋上不動了。橋底下，有什麼東西一直在跳。"},
+  {"id":"w3-rain-on-the-other-side","title":"山那邊在下雨","region":"silver-ridge","stop":9,"grade":3,"note":"兩座鐘樓隔著一道山脊，一邊老是記「雨」，一邊老是記「晴」。到底誰在亂寫？"},
+  {"id":"w3-red-rope-in-fog","title":"霧裡的紅繩","region":"silver-ridge","stop":5,"grade":3,"note":"霧裡每隔一段路，就有一條紅繩，長短都不一樣。綁繩子的人說，她自己用不著。"},
+  {"id":"w3-uphill-water","title":"會爬坡的水","region":"silver-ridge","stop":1,"grade":3,"note":"路邊有一條水溝，大家都說水是往坡上流的。磨坊主人已經在想，賺來的錢要怎麼花了。"},
 ];

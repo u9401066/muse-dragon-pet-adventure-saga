@@ -2419,3 +2419,59 @@
 
 ### 樹林邊的老太太（就是芮塔）
 玩家還不知道名字時的稱呼，立牌與頭像都用芮塔的。
+
+### 蓋柏 `gabor`
+
+路邊磨坊的主人，相信自己的眼睛勝過一切。五十二歲，男，1.66 公尺。
+
+- 臉與髮：圓臉，紅鼻頭，兩道會跳的粗眉毛，淺棕捲髮只剩耳朵上面一圈，小鬍子沾著麵粉
+- 衣著：米白寬袖襯衫、苔綠背心扣不攏、磚紅寬褲，膝蓋上兩塊圓圓的泥印，有一隻鞋是溼的
+- 隨身物：一張摺了八摺的計畫紙；裝午餐的大陶碗；一把樹葉
+- 姿態與脾氣：想到什麼就馬上去做，愛聽別人說「好厲害」，難過不超過一會兒
+- 關係：太太很會提醒他，只在紙上出現
+- 立繪：neutral、excited、sad、smile
+- 外觀：`a cheerful impulsive medieval miller, man of fifty-two, very round belly, round face with red nose, lively thick eyebrows, ring of light brown curls around a bald head, small moustache dusted with flour, cream wide-sleeved shirt, moss-green vest that will not button, brick-red baggy trousers with two muddy knee marks, one wet shoe, a much-folded sheet of paper in his hand, a large earthenware bowl`
+
+### 嘉黛 `gada`
+
+從小跟著爸爸托德修橋、後來接下工作的木匠，在橋板背面記溪裡的魚。五十五歲，女，1.70 公尺。
+
+- 臉與髮：瘦長的臉，曬成棕色，眼角很多細紋，灰黑直髮在頸後綁成一束
+- 衣著：深藍粗布上衣，袖子捲到手肘，皮圍裙，灰色寬邊氈帽，厚底皮靴
+- 隨身物：腰帶上一把刻刀、一把木槌；肩膀上常扛著一塊木板
+- 姿態與脾氣：話很少，一句話不超過十個字；坐得住，會聽水聲
+- 立繪：neutral、sad、surprised、gentle
+- 外觀：`a quiet medieval bridge carpenter, woman of fifty-five, lean sun-browned face with fine lines around the eyes, straight grey-black hair tied at the nape, dark blue coarse shirt with rolled sleeves, leather apron, wide-brimmed grey felt hat, heavy boots, carving knife and wooden mallet at her belt, a fresh plank under one arm`
+
+### 裘莎 `jossa`
+
+避風棚煮飯的大嬸，八只碗的規矩由她管。六十歲，女，1.58 公尺。
+
+- 臉與髮：寬臉，被爐火烘得紅紅的雙頰，銀灰短捲髮塞在頭巾裡，左邊笑起來有一個酒窩
+- 衣著：芥末黃頭巾、深酒紅羊毛長裙、外面罩一件補了很多次的白圍裙、羊毛襪
+- 隨身物：長柄湯勺，一把很長的夾子
+- 姿態與脾氣：嗓門大，先罵再笑；說起奶奶的事會放低聲音
+- 立繪：neutral、smile、excited、determined
+- 外觀：`a loud warm-hearted medieval cook in a mountain storm shelter, woman of sixty, broad face with fire-reddened cheeks, one dimple, silver-grey short curls under a mustard-yellow headscarf, dark wine-red wool dress, much-patched white apron that shakes when she laughs, thick wool socks, long-handled ladle, long iron tongs`
+
+### 雅妮 `yanni`
+
+替走霧路的人綁紅繩的姑娘，眼睛看不見，從小走這條路。二十六歲，女，1.62 公尺。
+
+- 臉與髮：鵝蛋臉，被風吹得粉粉的，深栗色長辮子垂在一邊肩上；眼睛是很淡的灰色，張開著，視線不落在人身上（不要畫成閉眼，也不要矇布）
+- 衣著：暖灰羊毛斗篷，淺藍長衫，厚裙子，靴底很薄（她要用腳底認路）
+- 隨身物：一根磨亮的木杖；一籃子長長短短的紅繩，和一捲還沒剪開的；手腕上繞著一把小木尺
+- 姿態與脾氣：站得很穩，頭微微偏著聽；說話輕，愛開小玩笑；不需要別人攙扶
+- 立繪：neutral、gentle、smile、surprised
+- 外觀：`a calm young blind medieval path-keeper, woman of twenty-six, oval wind-pinked face, long dark chestnut braid over one shoulder, open pale grey unfocused eyes, warm grey wool cloak, light blue tunic, thick skirt, thin-soled boots, polished wooden staff, basket of red cords of different lengths, small wooden ruler on a string at her wrist, confident posture, head slightly tilted listening`
+
+### 包曼 `bauman`
+
+西坡鐘樓的守鐘人，和東坡那一位隔著山脊天天吵架。五十八歲，男，1.82 公尺。
+
+- 臉與髮：瘦長臉，高鼻子，眉頭皺成一個結，灰白短髮被風吹得全往後倒，下巴一撮山羊鬍
+- 衣著：褪色的深棕長外套，領子豎起來，帽子常被風吹掉；身上很乾，衣角積著灰
+- 隨身物：抱在懷裡的皮面簿子；一大串鑰匙
+- 姿態與脾氣：站著就叉腰，一急就跑；罵完人會去看看對方回了沒有
+- 立繪：neutral、determined、surprised、smile
+- 外觀：`a tall thin grumpy medieval bell keeper, man of fifty-eight, long face with a high nose and knotted brows, short grey-white hair blown straight back, small goatee, faded dark brown long coat with raised collar and dusty hem, leather-bound logbook hugged to his chest, a big ring of iron keys at his belt`

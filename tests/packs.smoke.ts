@@ -20,7 +20,7 @@ describe('分包下載', () => {
   });
   test('每個地區都有自己的包，合起來就是全部劇本', () => {
     for (const z of zones) for (const id of zonePacks(z.id)) expect(packs[id]).toBeDefined();
-    expect(Object.values(packs).reduce((n, p) => n + p.stories.length + p.quests.length, 0)).toBe(scripts.length);
+    expect(Object.values(packs).reduce((n, p) => n + p.stories.length + p.quests.length + p.tales.length, 0)).toBe(scripts.length);
     for (const f of foes) expect(packs[`grade-${f.level}`]?.banks.length).toBeGreaterThan(0);
   });
   test('翻開存檔會帶上自己年級、走過的地區與錯題本的題庫', () => {

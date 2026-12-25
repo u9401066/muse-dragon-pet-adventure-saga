@@ -1651,7 +1651,7 @@
 | `map/errands/bandit-sign.webp` | 新掛的木牌 | 90×136 WebP，透明背景 | 5628 | `a00827ffd7a8183c69e2405d4456acea1b4bc4a5a1a91d5c39d74f2915aea532` | ImageGen 原創、Sharp 製版。自製向量圖，帽子打叉，旁邊站著長尾藍鳥，取材自臺灣藍鵲。 |
 | `map/errands/bend-hole.webp` | 一個很大的坑 | 187×105 WebP，透明背景 | 10270 | `41b8b3185034dd9b808bfbe022e0708aaa58ce8d06f85f18e17e691da8f426ff` | ImageGen 原創、Sharp 製版。溼土翻起，圍著空空的樹坑，不露斷根。 |
 | `map/errands/boot-armor-after.webp` | 穿回左靴的空盔甲 | 164×259 WebP，透明背景 | 17006 | `8d2d921b16d88c34ae700718a42a80b451db5769ff4967c2022dbe7e2b366d34` | ImageGen 原創、Sharp 製版。沿用專案空盔甲設定，重新穿好配對的兩隻鐵靴。 |
-| `map/errands/boot-armor-missing.webp` | 搬開靴子後的空盔甲 | 720×480 WebP，透明背景 | 60592 | `42147dcac8dd6b58b770960eed727a1a8feed19a82bd167c7bf3df56600b8e00` | ImageGen 原創、Sharp 製版。沿用專案空盔甲設定，右腳穿著鐵靴，左腳露出空接頭，揭曉時使用。 |
+| `scenes/q3-left-boot-guest--c07.webp` | 搬開靴子後的空盔甲 | 720×480 WebP，透明背景 | 60592 | `42147dcac8dd6b58b770960eed727a1a8feed19a82bd167c7bf3df56600b8e00` | ImageGen 原創、Sharp 製版。沿用專案空盔甲設定，右腳穿著鐵靴，左腳露出空接頭，揭曉時使用。 |
 | `map/errands/boot-armor.webp` | 門邊的空盔甲 | 173×259 WebP，透明背景 | 19156 | `31309417f5c13c8c96affcf0255d1cac01332e2c2ff80a8c10efd2955f043927` | ImageGen 原創、Sharp 製版。沿用專案空盔甲設定，旅店門口的靴子堆掩住雙腳。 |
 | `map/errands/desk-window.webp` | 靠窗的桌子 | 149×147 WebP，透明背景 | 9226 | `7663729d4b2455a8679a86ca88bb5f6cfeca8fd91cc93d8ebdc49207bed5e8ad` | ImageGen 原創、Sharp 製版。桌腳刻著小船，桌面上一枝鵝毛筆。 |
 | `map/errands/duck-pail.webp` | 剩菜桶 | 85×98 WebP，透明背景 | 5188 | `a13f64deb89ec31a72515465f08d7131054a4358fcbf65b19d3d91bdc98b110b` | ImageGen 原創、Sharp 製版。刷洗一新的提桶，提把後面留一張信紙。 |

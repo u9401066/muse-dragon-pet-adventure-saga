@@ -4,17 +4,7 @@
 
 ## 給 Claude 的接點
 
-在專案根目錄執行下列指令。補丁只接上地區場景與說故事畫面，不改任務狀態、碰撞或地圖座標。
-
-```sh
-git apply --check assets/map/errands/wiring.patch
-git apply assets/map/errands/wiring.patch
-bun run content
-bun run objects
-bun run typecheck
-bun test ./tests/objects.smoke.ts ./tests/zone.smoke.ts ./tests/packs.smoke.ts ./tests/content.smoke.ts ./tests/architecture.smoke.ts
-```
-
+✅ 2026-12-25 已由 Claude 接進遊戲（`src/ui/world/ZoneScene.ts`）。單靴揭曉圖改放 `assets/scenes/q3-left-boot-guest--c07.webp`，和其他插圖用同一種方式載入。
 - 瓊安、圖克、索恩在場時，才各自顯示書頁色的好運字條攤、樟樹下的灰馬和兩輪小墨車。西蒙、帕克、華特只用人物組的圖。三處後景的偏移量在 `stands.ts`。
 - 〈鴨子不肯下水了〉的兩棵老樹人用原任務的前後代號，保留對話和光環。場景優先顯示專屬圖，避免被非同步載入的通用戰鬥圖蓋掉。
 - 〈只有左腳的客人〉門口先是旅人的靴堆，直到 `c07` 敘事時才露出空的左腳接頭。若日後有正式章回插圖則優先顯示該圖。任務結束後門口的盔甲才穿好兩隻鐵靴。

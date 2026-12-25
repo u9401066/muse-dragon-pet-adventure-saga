@@ -1,5 +1,6 @@
 /** 地區地圖與室內：小鎮、礦場、森林、推門走進的房間。內容全由 src/content/maps/<地區>.json 決定 */
 import Phaser from 'phaser';
+import { stands } from '../../../assets/map/errands/stands.ts';
 import { towns } from '../../../assets/map/millstone/scenery.ts';
 import { finishFloor } from '../../../assets/map/millstone/streets.ts';
 import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
@@ -204,10 +205,15 @@ export class ZoneScene extends Phaser.Scene {
 
   private place(o: ZoneObject, lights: Lights): void {
     const [w, h] = o.size ?? [1, 1], x = (o.at[0] + w / 2) * TILE, y = (o.at[1] + h) * TILE;
+    const stand = stands[o.id], behind = 'detail-' + o.id;
+    if (stand && this.textures.exists(behind)) {
+      const look = this.props.look(behind);
+      this.stand(behind, x + stand.x, y + stand.y, look.scale, look.foot, 6);
+    }
     if (o.kind === 'foe' || o.kind === 'npc') { this.cast(o, x, y); return; }
     // 站在路邊當線索的失名者（守彎道的石像鬼）：用戰鬥原圖，照牠真正的身高縮小
     const was = /^(.+)-(?:blank|restored)$/.exec(o.sprite), foe = was && foes.find((f) => f.id === was[1]);
-    if (foe) {
+    if (foe && !this.textures.exists(detailOf(o, this.d.completed) ?? '')) {
       const img = this.stand(o.sprite, x, y - 3, 0.13, 0.95, 0);
       void foeOnMap(this.textures, foe.id, o.sprite.endsWith('blank') ? 'blank' : 'restored').then((key) => { if (key && img.active) img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(o.height ?? foe.height)); });
       return;
@@ -246,7 +252,7 @@ export class ZoneScene extends Phaser.Scene {
       if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) }, was = /^(.+)-(blank|restored)$/.exec(o.sprite);
       // 以失名者模樣站在地圖上的角色（信使馬、酒杯小妖）用戰鬥的正式圖
-      const foe = was && foes.find((f) => f.id === was[1]); if (foe) this.dressFoe(actor, foe, was[2] as 'blank' | 'restored', true);
+      const foe = was && foes.find((f) => f.id === was[1]); if (foe && !(body.startsWith('detail-') && this.textures.exists(body))) this.dressFoe(actor, foe, was[2] as 'blank' | 'restored', true);
       if (SHEETS[body]) actor.shade = footShade(this, 22).setPosition(x, img.y).setDepth(img.depth - 1);
       this.actors.push(actor);
       return;

@@ -23,7 +23,6 @@ import wsNotice from './ws-notice.webp';
 import duckTreant from './duck-treant.webp';
 import duckTreantAwake from './duck-treant-awake.webp';
 import bootArmor from './boot-armor.webp';
-import bootArmorMissing from './boot-armor-missing.webp';
 import bootArmorAfter from './boot-armor-after.webp';
 
 export const errandSheets: Record<string, Sheet> = {
@@ -51,6 +50,5 @@ export const errandSheets: Record<string, Sheet> = {
   'detail-duck-treant': { url: duckTreant },
   'detail-duck-treant-awake': { url: duckTreantAwake },
   'detail-boot-armor': { url: bootArmor },
-  'detail-boot-armor-missing': { url: bootArmorMissing },
   'detail-boot-armor-after': { url: bootArmorAfter },
 };

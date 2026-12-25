@@ -69,13 +69,14 @@ export function checkFlow({ zones, stories, quests }: World): Problem[] {
 /** 課綱：每份任務都要有條目，條目要存在，而且和大綱寫的一樣 */
 export function checkCurriculum(): Problem[] {
   const known = new Set(entries.map((e) => e.code)), plan = new Map<string, ReturnType<typeof outlines>[number]>([3, 5].flatMap((g) => outlines(g).map((o) => [`${g}${o.title}`, o] as const)));
-  // 路邊故事的課綱由它自己的格式檢查，大綱在 docs/long-roads.md
+  // 路邊故事的大綱在 docs/long-roads.md
+  const roads = readFileSync(new URL('../docs/long-roads.md', import.meta.url), 'utf-8');
   return written.filter((s) => idOf(s) !== 'ch-g0-last-line').flatMap((s): Problem[] => {
     const where = idOf(s), mine = s.curriculum ?? [], o = plan.get(`${/\d/.exec(where)![0]}${s.title}`), miss = o?.codes.filter((c) => !mine.includes(c)) ?? [];
     return [
       ...(mine.length ? [] : [{ where, what: '沒有寫課綱條目' }]),
       ...mine.filter((c) => !known.has(codeOf(c))).map((c) => ({ where, what: `課綱條目 ${c} 不在 data/curriculum-map.json` })),
-      ...(o ? miss.map((c) => ({ where, what: `大綱排了 ${c}，任務沒有寫` })) : [{ where, what: `docs/quests-g*.md 沒有〈${s.title}〉的大綱` }]),
+      ...('taleId' in s ? (roads.includes(`| \`${where}\` | ${s.title} |`) ? [] : [{ where, what: `docs/long-roads.md 沒有〈${s.title}〉的大綱` }]) : o ? miss.map((c) => ({ where, what: `大綱排了 ${c}，任務沒有寫` })) : [{ where, what: `docs/quests-g*.md 沒有〈${s.title}〉的大綱` }]),
     ];
   });
 }
