@@ -1,0 +1,215 @@
+diff --git a/src/ui/App.tsx b/src/ui/App.tsx
+index 95aae7c..3a8bae2 100644
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -14,4 +14,5 @@ import { nextStage, levelOf } from '../engine/growth.ts';
+ import { beenAway } from '../engine/chart.ts';
+ import { bearing, objectsOf, terrainAt } from '../engine/map.ts';
++import { signature, travellers } from '../../assets/map/party/appearance.ts';
+ import { suitOf, wornItems } from './battle-art.ts';
+ import { retell } from '../engine/retell.ts';
+@@ -279,4 +280,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+   const foe = o?.kind === 'ask' ? foeById(o.o.foe!) : null;
+   const wants = save && (save.dragon.needs.hunger < 30 || nextStage(save)?.ready);
++  const dress = save && where !== 'title' ? { stage: save.dragon.stage, look: save.dragon.look, gear: save.equipment } : null;
++  useEffect(() => {
++    void travellers.change(dress);
++  }, [dress && signature(dress)]);
++  useEffect(() => () => { void travellers.change(null); }, []);
+   const perks = save && perksIn(save);
+   /** 希爾薇在路上穿的行裝，跟戰鬥裡同一套 */
+diff --git a/src/ui/Retelling.tsx b/src/ui/Retelling.tsx
+index 6746546..4c4fcac 100644
+--- a/src/ui/Retelling.tsx
++++ b/src/ui/Retelling.tsx
+@@ -9,8 +9,9 @@ const paras = (text: string) => text.split('\n\n').map((p, i) => <p key={i} clas
+
+ function One({ t: { id, node, chosen }, story }: { t: Told; story: Script }) {
++  const art = taleArt(story.id, id);
+   switch (node.type) {
+-    case 'narration': return <p>{node.text}</p>;
+-    case 'line': return <p><b>{nameOf(node.speaker, story.cast)}</b>　{node.text}</p>;
+-    case 'tale': case 'passage': { const art = taleArt(story.id, id); return <article><h3>{node.title}</h3>{art && <Plate src={art} />}{paras(node.text)}</article>; }
++    case 'narration': return <>{art && <Plate src={art} />}<p>{node.text}</p></>;
++    case 'line': return <>{art && <Plate src={art} />}<p><b>{nameOf(node.speaker, story.cast)}</b>　{node.text}</p></>;
++    case 'tale': case 'passage': return <article><h3>{node.title}</h3>{art && <Plate src={art} />}{paras(node.text)}</article>;
+     case 'choice': return <p className="soft">{node.prompt}{chosen && <><br />你選了：{chosen}</>}</p>;
+     case 'testify': return <article><p className="soft">{node.prompt}</p>{node.claims.map((c) => <p key={c.text}><b>{nameOf(node.speaker, story.cast)}</b>　{c.text}</p>)}</article>;
+diff --git a/src/ui/art.ts b/src/ui/art.ts
+index f520b49..0e84691 100644
+--- a/src/ui/art.ts
++++ b/src/ui/art.ts
+@@ -56,3 +56,14 @@ export const faceOf = (speaker: string, cast?: Readonly<Record<string, string |
+
+ /** 劇情插圖：assets/scenes/<章節編號>--<節點>.webp。小說頁、閱讀、旁白與台詞都能放，沒有圖就只顯示文字 */
+-export const taleArt = (chapter: string, node: string): string | undefined => SCENE[`${chapter}--${node}`];
++/** 分支結尾共用構圖，將來有單獨插圖時優先使用。 */
++const shared: Record<string, string> = {
++  'w3-roots-at-the-door--t3': 'w3-roots-at-the-door--h3',
++  'w3-roots-at-the-door--k3': 'w3-roots-at-the-door--h3',
++  'w5-shells-on-the-ridge--h02': 'w5-shells-on-the-ridge--h01',
++  'w5-both-shorter--g04': 'w5-both-shorter--f03',
++  'w5-three-names-one-peak--g03': 'w5-three-names-one-peak--f02',
++};
++export const taleArt = (chapter: string, node: string): string | undefined => {
++  const key = `${chapter}--${node}`, other = shared[key];
++  return SCENE[key] ?? (other ? SCENE[other] : undefined);
++};
+diff --git a/src/ui/road/LongRoad.tsx b/src/ui/road/LongRoad.tsx
+index e977e37..5b8fa63 100644
+--- a/src/ui/road/LongRoad.tsx
++++ b/src/ui/road/LongRoad.tsx
+@@ -17,5 +17,5 @@ type Tale = NonNullable<ReturnType<typeof talesOn>[number]>;
+ /** 腳邊的事：畫面只在這些改變時重畫按鈕，不必每一格都重算 */
+ interface Near { stop: number | null; fork: number; end: boolean; off: boolean; target: Trek['target']; left: number; done: boolean }
+-const nearOf = (t: Trek): Near => { const fork = forkNear(t); return { stop: stationAt(t.x), fork, end: atEnd(t, fork), off: Math.abs(t.off) > SHOULDER, target: t.target, left: Math.ceil((WIDTH - t.x) / SPEED / 5) * 5, done: t.x >= WIDTH }; };
++const nearOf = (t: Trek): Near => { const fork = forkNear(t); return { stop: stationAt(t.x), fork, end: atEnd(t, fork), off: Math.abs(t.off) > SHOULDER, target: t.target, left: Math.ceil((WIDTH - t.x) / (SPEED * (1 + boots.pace)) / 5) * 5, done: t.x >= WIDTH }; };
+
+ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPosts }: { trek: Trek; art: Art; save: SaveData; free: boolean; /** 戰鬥時讓出畫面 */ hidden: boolean; onTown: (z: Zone) => void; onTale: (t: Tale) => void; onPosts: () => void }) {
+@@ -75,5 +75,5 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
+     <canvas ref={canvas} className="road" hidden={hidden} aria-label={`${region.name}的長路`} />
+     {free && <header className="hud long">
+-      <p><b>{region.name}</b><span>{near.done ? `走到${next.name}了` : `往${next.name}　這條路還要走 ${minutes}`}</span></p>
++      <p><b>{region.name}</b><span>{near.done ? `走到${next.name}了` : `往${next.name}　距終點約 ${minutes}`}</span></p>
+       <div className="rail" aria-hidden="true"><div ref={reached} />{branches(trek.region).map((p, i) => <s key={p.x} className={signs[i]?.done ? 'read' : ''} style={{ left: `${(100 * p.x) / WIDTH}%` }} />)}{[0, 1, 2, 3].map((i) => <u key={i} style={{ left: `${(100 * i) / 3}%` }} />)}<i ref={where} /></div>
+       <div className="row"><button type="button" className="quiet small" onClick={onPosts}>驛站</button>
+diff --git a/src/ui/road/paint.ts b/src/ui/road/paint.ts
+index 2479bc0..33c3d1e 100644
+--- a/src/ui/road/paint.ts
++++ b/src/ui/road/paint.ts
+@@ -1,3 +1,5 @@
+ /** 長路的一格畫面：地貌、驛站、路口、霧與隊伍。純繪圖，不改進度 */
++import { travellers, foot } from '../../../assets/map/party/appearance.ts';
++import { dragonProfile } from '../../../assets/dragon/growth.ts';
+ import { PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
+ import { mist } from '../../../assets/maps/expedition/mist.ts';
+@@ -26,5 +28,7 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+   // 塔樓和書庫前稍稍抬高視線
+   const tall = max(clamp((x - WIDTH + 430) / 320, 0, 1), r === 1 ? clamp((430 - abs(x - (WIDTH * 2) / 3)) / 320, 0, 1) : 0);
+-  const left = x - w * 0.48, top = y - h * (view.height < 520 ? 0.66 : 0.59 + 0.097 * tall);
++  // 短螢幕上為左下旅伴欄和斜坡留空間。
++  const floor = max(view.height * .45, view.height - 345);
++  const left = x - w * .5, top = y - min(floor / zoom, h * (.59 + .097 * tall));
+   const stamp = (id: string, u: number, v: number, own = false): number => {
+     const a = art[id];
+@@ -80,15 +84,22 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+   g.fillStyle = edge; g.fillRect(left, top, w, h);
+
+-  const near = look.pet === 'juvenile' ? 40 : 28, level = look.face === '-side', suit = art[look.suit + look.face] ? look.suit : 'sylvie';
++  const team = travellers.current, shape = team && dragonProfile(team.stage);
++  const extra = max(0,(shape?.mapScale ?? 1) - 1);
++  const near = look.pet === 'juvenile' ? 40 + 19 * extra : 28, level = look.face === '-side', suit = art[look.suit + look.face] ? look.suit : 'sylvie';
+   /** 依序是孩子、幼龍、希爾薇：橫著走時一個接一個，走小路時幼龍和希爾薇在兩旁 */
+   const walker = (who: string, back: number, aside: number) => {
+     const hero = !back, pet = who === look.pet, gap = look.flip ? back : -back;
+     const u = x + (hero ? 0 : level ? gap : aside), v = y + (hero ? 0 : level ? roadY(r, x + gap) - roadY(r, x) : look.face === '-back' ? 24 : -20);
+-    const step = look.walking && !look.still ? sin(look.gone * 0.19 + back / 28) : 0, img = art[who + look.face]!;
++    const advance = look.walking && !look.still;
++    const step = advance ? sin(look.gone * .19 * (pet ? shape?.stride ?? 1 : 1) + back / 28) : 0;
++    const geared = !hero && team, base = geared ? foot : PERSON_FOOT;
++    const img = geared ? (pet ? geared.pet : geared.knight)[look.face] : art[who + look.face]!;
++    const scale = SHEET_SCALE * (pet ? shape?.mapScale ?? 1 : 1);
++    const glide = pet && advance && shape ? shape.flight * (9 + step * 4) : 0;
+     shade(g, u, v, !pet ? 13 : look.pet === 'juvenile' ? 17 : 9);
+-    g.save(); g.translate(u, v - abs(step) * (pet ? 4 : 2)); g.scale(look.flip && level ? -1 : 1, 1); g.rotate(step * (pet ? 0.045 : 0.032));
+-    g.drawImage(img, (-img.width * SHEET_SCALE) / 2, -img.height * SHEET_SCALE * PERSON_FOOT, img.width * SHEET_SCALE, img.height * SHEET_SCALE); g.restore();
++    g.save(); g.translate(u, v - glide - abs(step) * (pet ? 4 : 2)); g.scale(look.flip && level ? -1 : 1, 1); g.rotate(step * (pet ? 0.045 : 0.032));
++    g.drawImage(img, (-img.width * scale) / 2, -img.height * scale * base, img.width * scale, img.height * scale); g.restore();
+   };
+-  const rest = () => { walker(suit, near + 26, 25); walker(look.pet, near, -24); };
++  const rest = () => { walker(suit, near + 35 + 20 * extra, 25); walker(look.pet, near, -24); };
+   if (look.face === '-back') { walker('player', 0, 0); rest(); } else { rest(); walker('player', 0, 0); }
+   g.restore();
+diff --git a/src/ui/world/gait.ts b/src/ui/world/gait.ts
+index d751be7..f36a774 100644
+--- a/src/ui/world/gait.ts
++++ b/src/ui/world/gait.ts
+@@ -45,4 +45,5 @@ export const frameAt = (distance: number, cycle: number): number => Math.floor((
+ interface Box { x: number; y: number; w: number; h: number }
+ const boxes = new Map<string, Box>();
++export const forgetBounds = (key: string) => { boxes.delete(key); };
+ function boxOf(key: string, img: CanvasImageSource, w: number, h: number): Box {
+   const kept = boxes.get(key); if (kept) return kept;
+@@ -59,7 +60,8 @@ export function strides(textures: Phaser.Textures.TextureManager, key: string):
+   const name = `${key}~walk`;
+   if (textures.exists(name)) return name;
+-  if (!canStride(key.replace(/-(side|back)$/, '')) || !textures.exists(key)) return null;
++  const actor = key.replace(/^party-.*-(dragon|juvenile|sylvie)(?=-side$|-back$|$)/, '$1').replace(/-(side|back)$/, '');
++  if (!canStride(actor) || !textures.exists(key)) return null;
+   const src = textures.get(key).getSourceImage() as HTMLImageElement, W = src.width, H = src.height, side = key.endsWith('-side');
+-  const b = boxOf(key, src, W, H), fw = b.w + PAD * 2, fh = b.h + PAD, build = buildOf(key.replace(/-(side|back)$/, ''));
++  const b = boxOf(key, src, W, H), fw = b.w + PAD * 2, fh = b.h + PAD, build = buildOf(actor);
+   const el = document.createElement('canvas'); el.width = fw * FRAMES; el.height = fh;
+   const g = el.getContext('2d')!; g.imageSmoothingQuality = 'high';
+diff --git a/src/ui/world/walker.ts b/src/ui/world/walker.ts
+index bdf7b66..662f927 100644
+--- a/src/ui/world/walker.ts
++++ b/src/ui/world/walker.ts
+@@ -3,5 +3,6 @@ import { Mist } from '../../../assets/map/atlas/Mist.ts';
+ import { figureScale, PERSON_FOOT } from '../../../assets/map/scale.ts';
+ import type Phaser from 'phaser';
+-import { frameAt, stepTo } from './gait.ts';
++import { Skins } from '../../../assets/map/party/skins.ts';
++import { frameAt, stepTo, forgetBounds } from './gait.ts';
+ import { attire } from './link.ts';
+ import { SHEETS } from './props.ts';
+@@ -57,4 +58,5 @@ export class Party {
+   private readonly guideSize: number;
+   private guideWent = 0;
++  private readonly skins: Skins;
+   private trail: { x: number; y: number }[] = [];
+   private went = 0;
+@@ -79,4 +81,5 @@ export class Party {
+     this.separation = this.pet === 'juvenile' ? 36 : 24;
+     this.dragon = scene.add.image(x - this.separation, y + 6, SHEETS[this.pet] ? `${this.pet}-side` : 'dragon').setOrigin(0.5, PERSON_FOOT).setScale(this.petSize);
++    this.skins = new Skins(scene, forgetBounds);
+     this.guide = scene.add.image(x + 26, y + 2, 'sylvie').setOrigin(0.5, PERSON_FOOT);
+     this.guideSize = stature(this.guide, 'sylvie', size);
+@@ -87,4 +90,7 @@ export class Party {
+   look(dy: number): void { this.toward = [0, dy]; face(this.hero, 'player', 0, dy); }
+   moveTo(x: number, y: number, dt: number): void {
++    this.skins.sync(this.guide, this.dragon, this.pet);
++    const pet = this.skins.pet || this.pet, shape = this.skins.shape, stride = shape?.stride ?? 1;
++    const extra = Math.round(Math.max(0, (shape?.mapScale ?? 1) - 1) * 5);
+     const dx = x - this.x, dy = y - this.y, moved = Math.hypot(dx, dy);
+     this.x = x; this.y = y;
+@@ -94,5 +100,5 @@ export class Party {
+       const last = this.trail.at(-1);
+       if (!last || Math.hypot(last.x - x, last.y - y) > 4) this.trail.push({ x, y });
+-      if (this.trail.length > 15) this.trail.shift();
++      if (this.trail.length > 17 + extra * 2) this.trail.shift();
+     } else if (this.rest < 60) {
+       // 剛停下來：等一下才收腳，轉彎時不會一直閃回站姿
+@@ -103,5 +109,5 @@ export class Party {
+     this.hero.scaleY = this.heroSize * (this.still || moved > 0.05 ? 1 : 1 + Math.sin(this.rest / 420) * 0.008);
+     this.shades[0]!.setPosition(x, y + 1).setDepth(y - 1).setAlpha(this.hero.alpha).setVisible(this.hero.visible);
+-    const goal = this.lure ?? this.trail.at(-9) ?? this.trail[0] ?? { x: x - this.separation, y: y + 6 };
++    const goal = this.lure ?? this.trail.at(-9 - extra) ?? this.trail[0] ?? { x: x - this.separation, y: y + 6 };
+     const far = Math.hypot(goal.x - this.dragon.x, goal.y - this.dragon.y), from = { x: this.dragon.x, y: this.dragon.y }, way = [goal.x - from.x, goal.y - from.y] as const;
+     let ran = 0;
+@@ -112,19 +118,20 @@ export class Party {
+       ran = Math.hypot(this.dragon.x - from.x, this.dragon.y - from.y);
+       this.dragonWent += ran;
+-      if (SHEETS[this.pet]) face(this.dragon, this.pet, ...way, ran > 0.15 && !this.still ? frameAt(this.dragonWent, CYCLE.dragon) : undefined);
++      if (SHEETS[this.pet]) face(this.dragon, pet, ...way, ran > 0.15 && !this.still && stride ? frameAt(this.dragonWent * stride, CYCLE.dragon) : undefined);
+       else if (Math.abs(way[0]) > 1) this.dragon.setFlipX(way[0] > 0); // 墨線幼龍原圖朝左
+-    } else if (SHEETS[this.pet] && this.dragon.texture.key.endsWith('~walk')) face(this.dragon, this.pet, x - from.x, y - from.y);
++    } else if (SHEETS[this.pet] && this.dragon.texture.key.endsWith('~walk')) face(this.dragon, pet, x - from.x, y - from.y);
+     // 站久了，幼龍會轉頭看你
+-    if (this.rest > 2600 && this.rest - dt <= 2600 && SHEETS[this.pet] && !this.lure) face(this.dragon, this.pet, x - from.x, 0);
++    if (this.rest > 2600 && this.rest - dt <= 2600 && SHEETS[this.pet] && !this.lure) face(this.dragon, pet, x - from.x, 0);
+     // 到了就低頭刨土
+     this.dragon.setRotation(this.lure && far < 12 && !this.still ? Math.sin(this.scene.time.now / 70) * 0.09 : 0);
+     this.dragon.setDepth(this.dragon.y - 0.5);
+     this.shades[1]!.setPosition(this.dragon.x, this.dragon.y + 1).setDepth(this.dragon.y - 1.5).setAlpha(this.dragon.alpha).setVisible(this.dragon.visible);
+-    this.dragon.scaleY = this.petSize * (this.still ? 1 : 1 + Math.sin(this.scene.time.now / 260) * 0.02);
++    this.dragon.scaleX = shape ? this.guideSize * shape.mapScale : this.petSize;
++    this.dragon.scaleY = this.dragon.scaleX * (this.still ? 1 : 1 + Math.sin(this.scene.time.now / 260) * 0.02);
+     this.follow(dt);
+   }
+   /** 希爾薇踩著走過的路跟上來，停在一步之外；離得近時不擠到孩子身上 */
+   private follow(dt: number): void {
+-    const { guide } = this, who = guide.scene.textures.exists(attire.suit) ? attire.suit : 'sylvie';
++    const { guide } = this, who = this.skins.guide || (guide.scene.textures.exists(attire.suit) ? attire.suit : 'sylvie');
+     const goal = this.trail[0] ?? { x: this.x + 26, y: this.y + 2 }, dx = goal.x - guide.x, dy = goal.y - guide.y;
+     let ran = 0;

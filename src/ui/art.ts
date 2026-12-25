@@ -55,4 +55,15 @@ export const portraitOf = (code: string, expr = 'neutral'): string | undefined =
 export const faceOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => { if (/-(blank|restored)$/.test(speaker)) return speaker; /* 失名者用自己戰鬥前後的圖 */ const name = cast?.[speaker]; return name ? PEOPLE[name] ?? '' : speaker; };
 
 /** 劇情插圖：assets/scenes/<章節編號>--<節點>.webp。小說頁、閱讀、旁白與台詞都能放，沒有圖就只顯示文字 */
-export const taleArt = (chapter: string, node: string): string | undefined => SCENE[`${chapter}--${node}`];
+/** 分支結尾共用構圖，將來有單獨插圖時優先使用。 */
+const shared: Record<string, string> = {
+  'w3-roots-at-the-door--t3': 'w3-roots-at-the-door--h3',
+  'w3-roots-at-the-door--k3': 'w3-roots-at-the-door--h3',
+  'w5-shells-on-the-ridge--h02': 'w5-shells-on-the-ridge--h01',
+  'w5-both-shorter--g04': 'w5-both-shorter--f03',
+  'w5-three-names-one-peak--g03': 'w5-three-names-one-peak--f02',
+};
+export const taleArt = (chapter: string, node: string): string | undefined => {
+  const key = `${chapter}--${node}`, other = shared[key];
+  return SCENE[key] ?? (other ? SCENE[other] : undefined);
+};

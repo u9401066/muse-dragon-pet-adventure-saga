@@ -3,7 +3,7 @@ import type { Backend } from '../save/book.ts';
 
 interface Snap { exists: boolean; data(): Record<string, unknown> | undefined; metadata: { fromCache: boolean } }
 interface Doc { get(): Promise<Snap>; set(d: Record<string, unknown>): Promise<void>; delete(): Promise<void> }
-interface Host { use(name: 'db'): Promise<{ doc(path: string): Doc } | null>; use(name: 'user'): Promise<{ id(): Promise<string | null> } | null> }
+interface Host { use(name: 'db'): Promise<{ doc(path: string): Doc } | null>; use(name: 'user'): Promise<{ id(): Promise<string | null>; can?(what: 'data.write'): Promise<boolean | null> } | null> }
 
 export const SLOTS = 3;
 const key = (slot: number) => `dragon-book-${slot + 1}`;
@@ -13,6 +13,13 @@ async function cloud(host: Host): Promise<Backend | null> {
   const [db, user] = await Promise.all([host.use('db'), host.use('user')]);
   const id = await user?.id();
   if (!db || !id) return null;
+  // 用公開連結進來的人登入後也有編號，卻不能寫入：這時改存在裝置上，不能假裝存好了
+  const may = await user?.can?.('data.write').catch(() => null) ?? null;
+  if (may === false) return null;
+  if (may === null) {
+    try { await db.doc(`data/users/${id}/write-check`).set({ ok: true }); }
+    catch (e) { if ((e as { code?: string }).code === 'invalid_argument') return null; }
+  }
   const doc = (slot: number) => db.doc(`data/users/${id}/${key(slot)}`);
   return {
     where: 'cloud',

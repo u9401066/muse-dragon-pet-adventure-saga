@@ -16,6 +16,8 @@ export interface Draft {
   u?: string;
   /** 複名數、時刻等特別的寫法 */
   f?: (n: number) => string;
+  /** 附圖：SVG 原始碼，規則同題庫的 figure */
+  figure?: string;
 }
 /** 數字湊不出合理的題目時回傳 null，換一組數字再出 */
 export type Make = (r: Rng) => Draft | null;
