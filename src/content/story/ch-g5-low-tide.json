@@ -1,0 +1,876 @@
+{
+  "chapterId": "ch-g5-low-tide",
+  "title": "退潮以後",
+  "curriculum": [
+    "英 Ac-III-1",
+    "英 Ab-III-5",
+    "英 Ad-III-1"
+  ],
+  "status": "published",
+  "gradeBand": [
+    5,
+    6
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "cast": {
+    "captain": "船長",
+    "dorrie": "朵兒",
+    "bill": "比爾",
+    "hella": "海菈"
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "branch",
+      "if": {
+        "flag": "done:m5-airing-day"
+      },
+      "then": "a02a",
+      "else": "a02b"
+    },
+    "a02a": {
+      "type": "narration",
+      "text": "離開低語林以後，你們往海邊走了九天。諾拉給的油布還摺在行囊最上面，方方正正，角落繡著一隻蝸牛。路一天比一天白，風一天比一天鹹。第九天早上，幼龍忽然停下來，把鼻子抬得高高的。",
+      "en": "We walked to the sea for nine days. Today the wind is salty.",
+      "listen": "salty",
+      "next": "a03"
+    },
+    "a02b": {
+      "type": "narration",
+      "text": "你們沿著靠海的大路走了好幾天。希爾薇說，封印書庫有一本燈語簿，十六年前上了船，一直沒有送到。借走它的是運書船的船長，他就住在回頭礁旁邊。風越來越鹹，幼龍忽然停下來，把鼻子抬得高高的。",
+      "en": "A captain borrowed a book sixteen years ago. We came to the sea to find him.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "前面有好大一碗湯。沒有人要喝嗎？",
+      "en": "That is a very big bowl of soup. Is anyone going to drink it?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "那是海。先說好，到了海邊，要聽當地人的話。",
+      "en": "That is the sea. Here, we listen to the people who live by it.",
+      "listen": "listen",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "路口立著一塊木牌，漆著兩個海語的字：“Stop Rocks”。木牌後面是個小村子，十幾戶人家，晒著魚，也晒著網。一個綁著歪辮子的女孩坐在木牌底下，一看見你們就跳起來。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dorrie",
+      "expr": "excited",
+      "text": "歡迎來到停石！石頭的石，停下來的停！",
+      "en": "Welcome to Stop Rocks! That is the name of our village!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "她叫朵兒，八歲，爸爸是守燈人。她帶著你們一路走，一路指：倒扣在沙灘上的是停石號，冒著熱氣的是停石湯。水邊坐著一隻老狗，她喊一聲「停石」，牠也動了動尾巴。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "為什麼要叫石頭停下來？石頭本來就不會走。",
+      "en": "Why do you tell the rocks to stop? Rocks never walk.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "bill",
+      "text": "因為牌子有用啊！你看，沒有一塊在動吧？",
+      "en": "Because the sign works! Look, not one of them is moving.",
+      "listen": "sign",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "晒魚架後面探出一個男孩的頭，嘴裡還咬著半條魚乾。他叫比爾，十歲，說起話來很有把握。幼龍盯著那些石頭，盯了好久，一塊也不肯漏掉，免得哪一塊趁牠眨眼的時候偷跑。",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "這兩個字的中間，空得很開。",
+      "en": "There is a wide space between these two words.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "dorrie",
+      "text": "船長每次念這塊牌子，中間也會停一下。Stop……Rocks。我們都以為他是年紀大了，要喘口氣。",
+      "en": "The captain always stops in the middle. We think he is just tired.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "「哪一位船長？」希爾薇問。朵兒伸手一指。棧橋旁邊立著一根很高的旗桿，旗桿底下站著一個人。地面一動也不動，他的兩隻腳卻分得開開的，像站在搖晃的甲板上。",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "dorrie",
+      "text": "他每天都來看海。今天來得特別早，因為今天是大退潮！",
+      "en": "He comes to look at the sea every day. Today the tide will be very low!",
+      "listen": "tide",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "老人轉過頭來。他六十歲上下，灰白的短捲髮，一邊眉毛斷成兩截，舊大衣的銅扣子少了一顆，腋下夾著兩本厚厚的簿子。他先看希爾薇，再看你，最後看見幼龍，還按了按帽沿，跟牠打招呼。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“Good morning.” 早。你們走了很遠的路。",
+      "en": "Good morning. You have come a long way.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "branch",
+      "if": {
+        "flag": "done:m5-airing-day"
+      },
+      "then": "b04a",
+      "else": "b04b"
+    },
+    "b04a": {
+      "type": "narration",
+      "text": "你把那塊油布拿出來，攤在手上。「書庫請我們來問一聲，」你說，「那本燈語簿。」船長彎下腰，看著角落那隻走得很慢的蝸牛，好一會兒沒有直起身子。",
+      "next": "b05"
+    },
+    "b04b": {
+      "type": "narration",
+      "text": "「書庫有一本燈語簿，」你說，「借書條上沒有寫名字，只畫了一個小小的船錨。」船長低下頭，看著自己大衣上的銅扣子。每一顆扣子上，都有一個小小的船錨。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "captain",
+      "expr": "sad",
+      "text": "“It is late.” 晚了十六年。……簿子在我家，乾的，好好的。明天拿給你們看。",
+      "en": "The book is sixteen years late. It is at home, and it is dry. You can see it tomorrow.",
+      "listen": "dry",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "為什麼不是今天？",
+      "en": "Why not today?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“There is another book.” 還有一本。要先讀過那一本，才讀得懂我欠的這一本。",
+      "en": "There is another book. You must read that one first.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "他抬起下巴，朝海上一指。水退下去了，露出一大片灰色的石頭平臺，平臺盡頭斜斜插著半截船，船頭朝天。「那是我的船。那本簿子是船上燈手寫的，在抽屜裡，十六年沒有出來過。」",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "您每天都看得到它，為什麼沒有進去拿？",
+      "en": "You can see the ship every day. Why did you never go and get it?",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "captain",
+      "expr": "sad",
+      "text": "“I know where it is.” 我知道它在哪裡。知道在哪裡，跟敢不敢去拿，是兩件事。",
+      "en": "I know where it is. But I was not brave enough to open the drawer.",
+      "listen": "brave",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "他說著，往礁石上踏了一步。一隻晒得很黑的手從旁邊伸過來，一把抓住他的後領。抓住他的是一位矮矮的老婆婆，脖子上掛著銅哨子，另一隻手還拿著粉筆。",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "船長也一樣。先看牌，再下海。",
+      "en": "Captain or not, read the board first. Then you may go.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "她是比爾的奶奶海菈，看了六十年的潮水。村裡的人幾點下海，都聽她的。船長被她拎回來，乖乖站好。她把你推到潮汐牌前面：「你來念。念大聲一點，後面那一位也要聽懂。」幼龍收好尾巴，坐直了。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "停石村的潮汐牌",
+      "text": "【刻在木頭上的字，每天都一樣】\n\n一、海水一天漲兩次，退兩次。從退到最低，到漲到最高，大約六小時。\n\n二、退潮的時間，每天都比前一天晚將近一小時。昨天的時間，今天不能用。\n\n三、月亮最圓的那幾天，和看不見月亮的那幾天，退得最遠，也漲得最高。退得最遠的日子，水回來得也最快。\n\n四、不看牌，不下礁石。沒有懂潮水的大人帶著，不下礁石。\n\n五、哨聲一響，手上不管拿著什麼，都往旗桿走。不回頭撿東西。\n\n六、潮池是螃蟹和海葵的房間。看可以，伸手不可以，搬走更不可以。\n\n七、下去幾個人，回來就要幾個人。帶路的人，下去以前先數一次。\n\n【用粉筆寫的字，早晚各改一次】\n\n今天，大退潮。\n退到最低：正午十二點。\n可以下礁石：上午十一點起。\n吹哨：中午十二點半。\n水淹到蕈狀石的脖子：下午一點半。\n\n從旗桿走到沉船，大人要二十分鐘，帶著孩子要三十分鐘。走回來，也一樣。\n\n看牌的人：海菈\n今天帶路的人：船長\n下去的人數：三個人，一條龍\n\n【最底下，有人用指甲刻的一行小字】\n\n他說，只差幾步。",
+      "glossary": [
+        {
+          "word": "礁石",
+          "meaning": "海邊露出水面，或藏在水面下的岩石"
+        },
+        {
+          "word": "蕈狀石",
+          "meaning": "上面寬、下面細，樣子像香菇的石頭"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ch-g5-low-tide-p01-1",
+          "level": "retrieve",
+          "prompt": "照牌子上寫的，聽見哨聲的時候，應該怎麼做？",
+          "choices": [
+            "停下腳步，先等大人過來數人數",
+            "不管手上拿著什麼，往旗桿走",
+            "把手上的事做完，再往旗桿走",
+            "爬到最高的石頭上，等水退掉"
+          ],
+          "answer": 1,
+          "explanation": "第五條寫著：「哨聲一響，手上不管拿著什麼，都往旗桿走。」要做完才走、停下來等，水都不會等你。"
+        },
+        {
+          "id": "ch-g5-low-tide-p01-2",
+          "level": "infer",
+          "prompt": "明天中午前後的那次退潮，退到最低的時間最接近幾點？",
+          "choices": [
+            "上午十一點",
+            "正午十二點",
+            "下午一點",
+            "下午兩點"
+          ],
+          "answer": 2,
+          "explanation": "粉筆寫著今天是「正午十二點」，第二條又說，退潮「每天都比前一天晚將近一小時」。十二點再晚將近一小時，最接近下午一點。"
+        },
+        {
+          "id": "ch-g5-low-tide-p01-3",
+          "level": "interpret",
+          "prompt": "第三條把「退得最遠」和「水回來得也最快」寫在一起，最想提醒人什麼？",
+          "choices": [
+            "看起來最好走的日子，反而要更小心",
+            "退得最遠的日子，海水比平常還要少",
+            "想走得遠，就要挑月亮最圓的那幾天",
+            "看不見月亮的晚上，不要到海邊散步"
+          ],
+          "answer": 0,
+          "explanation": "水退得遠，露出來的石頭多，看起來最好走。可是同樣大約六小時，水要從更遠的地方漲回更高的地方，所以回來得最快。牌子說的是潮水，沒有說海水變少。"
+        },
+        {
+          "id": "ch-g5-low-tide-p01-4",
+          "level": "evaluate",
+          "prompt": "比爾說：「十二點半水還很低，奶奶吹哨吹得太早了。」用牌子上的哪一點回答他，最有道理？",
+          "choices": [
+            "海菈看了那麼多年，她吹的一定不會錯",
+            "十一點就下礁石，十二點半已經玩夠了",
+            "粉筆字早晚都會改，要照最新的時間走",
+            "帶孩子走回來要三十分鐘，水不會等人"
+          ],
+          "answer": 3,
+          "explanation": "從沉船走回旗桿，「帶著孩子要三十分鐘」，十二點半動身，一點才到；一點半，水就淹到蕈狀石的脖子了。這樣算起來，哨聲並沒有太早。相信海菈也可以，可是這個答案沒有說出理由。"
+        },
+        {
+          "id": "ch-g5-low-tide-p01-5",
+          "level": "interpret",
+          "prompt": "最底下那行小字「他說，只差幾步。」留在牌子上，對讀牌子的人有什麼作用？",
+          "choices": [
+            "讓人知道，沉船其實離旗桿很近",
+            "讓人想到，有人差幾步沒有趕上",
+            "讓人放心，跑快一點就一定來得及",
+            "讓人好奇，刻字的人叫什麼名字"
+          ],
+          "answer": 1,
+          "explanation": "前面第五條才說「不回頭撿東西」，底下就有人刻著「只差幾步」。刻字的人沒有說完，讀的人會想到，有人以為自己來得及，結果沒有。"
+        }
+      ],
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "十二點半，我吹哨。哨子一響就走。答應我。",
+      "en": "I will blow the whistle at half past twelve. Then you walk back. Promise me.",
+      "listen": "whistle",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "你答應了，希爾薇答應了，幼龍也答應了，還舉起一隻爪子。船長答應得最慢。海菈抓著他的領子等，一直等到他說出 “I promise.”，才把手放開，替他把領子拍平。",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“Step where I step.” 我踩哪裡，你們踩哪裡。綠色的石頭會滑。",
+      "en": "Step where I step. The green rocks are wet, and you may fall.",
+      "listen": "green",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "tale",
+      "title": "走在海的地板上",
+      "text": "中午以前，海把地板借給你們。\n\n說是地板，一點也不誇張。灰色的石頭又平又寬，從旗桿一路鋪到海裡，比書庫的大廳還大。朵兒留在岸上，隔著老遠大喊，把每一塊石頭的名字告訴你們。\n\n「那個叫豆腐！」\n\n石頭上有一道一道的裂縫，橫的，直的，把地面分成整整齊齊的方塊。幼龍一格一格跳著走，跳到第七格，被希爾薇拎起來，放回船長的靴印裡。\n\n「這是誰切的？」你問。\n\n「沒有人。」船長說，「石頭自己先裂了縫。海水天天來，順著縫，一點一點磨。它沒有刀，它有時間。」\n\n再往前走，石頭站起來了。一根一根，上面寬，下面細，像長在海邊的大香菇。船長從旁邊走過去，側著身子，連衣角都沒有碰到。\n\n「上面硬，下面軟。」他說，「風也磨，浪也磨，鹽也磨。我第一次上船那年，它的脖子有這麼粗。」他用兩隻手圈了一個圓，又把圓圈縮小一點，「現在，這樣。」\n\n「會斷嗎？」\n\n「總有一天。」他說，「所以不要摸。你摸一下，他摸一下，那一天就來得快一點。」\n\n低的地方還留著水，一窪一窪的。水底有海葵，有小蝦，還有一顆會走路的貝殼。牠們都在等潮水回來，一點也不著急。\n\n你低頭找船長的靴印，發現旁邊還有另一排。\n\n那排印子很大，前頭方方的，是鐵靴子踩出來的。每一個印子裡都積著水，水還在晃。它們從海裡來，朝著岸上去，走到平臺中央的一堆石頭旁邊，就沒有了。\n\n你找了一圈，沒有找到走回去的。\n\n「十六年了。」船長的腳步沒有停，「每次大退潮，他都走一遍。從海裡走上來，走到一半，水就回來了。」\n\n「他是誰？」\n\n船長沒有回答。他走到沉船旁邊，把手平平地放在船身上，就像你有時候摸幼龍的頭。\n\n“Hello, old friend,” 他說。",
+      "glossary": [
+        {
+          "word": "海葵",
+          "meaning": "長在水底石頭上、樣子像花的動物"
+        },
+        {
+          "word": "積著",
+          "meaning": "水留在低的地方，流不走"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "太陽快到頭頂了。船邊靠著一道繩梯，木條很舊，繩子卻是新的，連一點鹽花也沒有。你回頭看，海菈坐在旗桿底下，手裡握著哨子，一直望著你們這邊。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "船壞了十六年，繩子是誰換的？",
+      "en": "The ship has been broken for sixteen years. Who changed the rope?",
+      "listen": "rope",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“Every summer.” 每年夏天，我來換一次。換好，我就回去。",
+      "en": "Every summer I come and change it. Then I go home.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "換了十六次繩子，一次也沒有進去？",
+      "en": "You changed the rope sixteen times, but you never went inside?",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "船長拉了拉繩子，拉了三下，算是回答。繩梯只有三格，剛好跨過船邊。他先過去，伸手扶你，希爾薇走在最後面。船艙的門歪了，要把頭低下來，再側到一邊，才走得進去。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "船艙裡整個是斜的。桌子是斜的，架子是斜的，連太陽都從斜斜的窗洞照進來。五只錫杯還掛在鉤子上，十六年的浪，沒有把一只晃下來。你站得直直的，反而覺得歪的是自己。",
+      "next": "d01a"
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "船長的帽子差一點碰到橫梁，可是他沒有抬頭，自己就先彎了腰。架子底下有一本翻開的食譜，字早就泡掉了，只剩一張畫得很用心的魚。燈鉤下面，木頭被燻黑了一大圈，圓圓的，像月亮的影子。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "地板壞掉了，一邊高，一邊低。",
+      "en": "The floor is broken. One side is high, and one side is low.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“She is sleeping on her side.” 她只是側著睡。",
+      "en": "The ship is not broken. She is sleeping on her side.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "他往最裡面走，走得很熟，腳自己會避開鬆掉的木板。靠牆有一張釘在地上的小桌子，抽屜外面橫著一根木閂。他把手放在木閂上，就不動了。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "captain",
+      "expr": "sad",
+      "text": "“That night, the lamp on the shore…” 那天晚上，岸上的燈……",
+      "en": "That night, I saw a lamp on the shore, and then...",
+      "listen": "shore",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "你們等他說下去。船外頭，水從石頭縫裡流過，咕嘟，咕嘟。桌角有一圈一圈燻黑的痕跡，是燈座壓出來的。船長把手收回來，戴上帽子，又把帽沿拉低了一點。",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "我去看潮水。“Open it for me, please.” 請你們替我打開。",
+      "en": "I will go and check the tide. Open it for me, please.",
+      "listen": "check",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "他出去了。潮水有海菈看著，看得比誰都準，用不著他。希爾薇望著他的背影，沒有喊他。她把木閂往上一推，先試過抽屜邊上有沒有翹起來的釘子，才讓開身子，換你來拉。",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "抽屜裡躺著一本簿子，又厚又軟，像泡過水的麵包。你把它捧到桌上，輕輕翻開。只有前面幾頁寫了字，後面全是白的。其中一頁從中間裂開，碎成好幾片，黏在一起。",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "慢慢來。鋪一塊布，一片一片分開。",
+      "en": "Slowly. Put it on a cloth, and take the pieces apart one by one.",
+      "listen": "pieces",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "這一頁裂成了左右兩半，左邊的碎片上有號碼。把四句海語接回去。有些字母被水泡掉了，先別管它，看得懂意思就行。",
+      "title": "一月七日那一頁",
+      "cols": 2,
+      "pieces": [
+        "1. A big",
+        "st_rm.",
+        "2. The sail",
+        "is broken.",
+        "3. We h_lp",
+        "each other.",
+        "4. No one",
+        "sleeps."
+      ],
+      "explanation": "一場很大的風暴，船帆破了，大家互相幫忙，沒有人睡。each other 是「互相」，要接在幫忙的後面；會睡覺的是人，不是船帆。",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "有幾個字母游走了。",
+      "en": "Some of the letters swam away.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "「念出來看看。」希爾薇說，「少了一個字母，聲音還在。」你小聲地念，念到缺口的地方，舌頭自己就找到了那個音。你把剩下的幾頁也攤平，從封面開始，一頁一頁往下讀。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "沉船裡的燈語簿",
+      "text": "【封面】\n\nLAMP BOOK\nThis book lives on the ship. Do not take it home.\n（燈語簿。這本簿子住在船上，請不要帶回家。）\n\n【第一頁　一月五日】\n\nWe●●●leave●●●the●●●harbor●●●●●●●\nWe●●●carry●●●food●●●●●●●\n（字的旁邊，都有用筆尖點出來的小黑點。）\n\n【第二頁　一月七日】\n\nA●●●big●●●st_rm●●●●●●●\nThe●●●sail●●●is●●●broken●●●●●●●\nWe●●●h_lp●●●each●●●other●●●●●●●\nNo●●●one●●●sleeps●●●●●●●\n\n【第三頁　一月八日，夜】\n\n停船的地方：（白的。有兩個字的位置，什麼也沒有。）\n霧開了一下。岸上有一盞燈。\n\n船問：Can●●●we●●●l_nd●●●●●●●\n岸答：No（好大一塊水漬）Help（又是一塊水漬）\n\n【第四頁】\n\n（空白。紙是平的，沒有寫過的痕跡。從這一頁到最後一頁，全都一樣。）",
+      "glossary": [
+        {
+          "word": "水漬",
+          "meaning": "水乾了以後留下的印子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ch-g5-low-tide-p02-1",
+          "level": "infer",
+          "prompt": "st_rm、h_lp、l_nd 都被水泡掉一個字母。照著念出來的聲音，再看看整句話的意思，依序應該補上什麼？",
+          "choices": [
+            "a、i、o",
+            "e、o、a",
+            "o、e、a",
+            "o、a、e"
+          ],
+          "answer": 2,
+          "explanation": "storm 是風暴，help 是幫忙，land 是靠岸。船帆會破，是因為 A big storm；第三頁船問的是能不能靠岸，所以是 land。第三頁的 Help 沒有缺字，也可以拿來對照。"
+        },
+        {
+          "id": "ch-g5-low-tide-p02-2",
+          "level": "infer",
+          "prompt": "比較第一頁和第二頁的小黑點，可以發現什麼規則？",
+          "choices": [
+            "字和字的中間點三點，一句話的最後點七點",
+            "一個字有幾個字母，旁邊就會點幾個小黑點",
+            "句子越長，寫在最後面的小黑點就越多",
+            "重要的字旁邊點七點，其他的字點三點"
+          ],
+          "answer": 0,
+          "explanation": "We●●●leave●●●the●●●harbor●●●●●●●，每個字後面都是三點，只有句尾是七點。We 只有兩個字母，也是三點；A●●●big●●●st_rm 這句比較短，最後一樣是七點。"
+        },
+        {
+          "id": "ch-g5-low-tide-p02-3",
+          "level": "infer",
+          "prompt": "船長說「還有一本」。哪一個線索，最能說明這本不是書庫在等的那一本？",
+          "choices": [
+            "紙張又厚又軟，顯然泡過海水",
+            "從一月五日寫起，寫到一月八日",
+            "第三頁有好大一塊水漬蓋住了字",
+            "封面說它住在船上，不能帶回家"
+          ],
+          "answer": 3,
+          "explanation": "封面上寫著：“This book lives on the ship. Do not take it home.” 船上的人本來就沒有要把它送走。泡過水、有水漬，只能說明它後來怎麼了，不能說明它是誰的。"
+        },
+        {
+          "id": "ch-g5-low-tide-p02-4",
+          "level": "interpret",
+          "prompt": "這艘船一直到四月才擱在礁石上，簿子卻從一月八日以後全是空白。讀到這裡，最容易讓人猜想什麼？",
+          "choices": [
+            "一月八日那天晚上，船就沉進海裡了",
+            "那一夜以後，燈手不願意再往下寫了",
+            "這本簿子太薄，已經沒有地方可以寫",
+            "後面本來寫滿了字，全被海水洗掉了"
+          ],
+          "answer": 1,
+          "explanation": "船後來又航行了三個月，簿子也還有很多空白頁，紙上「沒有寫過的痕跡」，所以字不是被洗掉的。每天寫的人忽然停下來，會讓人猜想那一夜發生了什麼。"
+        },
+        {
+          "id": "ch-g5-low-tide-p02-5",
+          "level": "evaluate",
+          "prompt": "有人讀完第三頁，說：「岸上的人回答，不用幫忙。」只憑這幾頁，可以這樣斷定嗎？",
+          "choices": [
+            "可以，No 和 Help 兩個字都清清楚楚",
+            "可以，要幫忙的人不會先說 No",
+            "不可以，兩個字中間還有東西沒看見",
+            "不可以，岸上的人不一定會說海語"
+          ],
+          "answer": 2,
+          "explanation": "No 和 Help 中間隔著「好大一塊水漬」。底下可能有別的字，也可能有小黑點，還沒有看到，就不能斷定兩個字應該連在一起念。"
+        }
+      ],
+      "next": "d12a"
+    },
+    "d12a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "寫字的人，手好像很急。那個 Help，筆尖把紙劃破了。",
+      "en": "The writer was in a hurry. The pen cut the paper at the word Help.",
+      "next": "d12b"
+    },
+    "d12b": {
+      "type": "narration",
+      "text": "你用指尖碰了碰那道口子。前面幾頁的字圓圓的，站得很整齊，一個小黑點也不馬虎。到了第三頁，字越來越歪，越來越大，好像寫的人眼睛沒有看著紙，一直在看別的地方。",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "你把第三頁拿到窗洞底下，對著光看。No 和 Help 中間那塊水漬裡，隱隱約約有幾個小黑點，糊在一起，數不出來。希爾薇把簿子輕輕闔上。「紙還太溼，再掀就破了。」她說，「晾乾了再數。」",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "所以，岸上的人到底說了什麼？",
+      "en": "So what did the people on the shore really say?",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我們有開頭，也有結尾。中間還沒有。",
+      "en": "We have the beginning and the end. We do not have the middle yet.",
+      "listen": "beginning",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "就在這時候，船外面傳來一個聲音。咚。嘩啦。咚。嘩啦。船長的靴子是皮的，踩在石頭上不會這樣響。這是很重的鐵，一步，一步，踩進水裡。",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "外面的光亮得刺眼。正午剛過，水退到了最低的地方。隔著一道潮溝，露出一排你們沒見過的石頭，又黑又亮。船長站在繩梯旁邊，看著那排石頭，手按在大衣口袋上。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "一陣風從船身後面轉過來，把簿子裡一張鬆掉的紙捲走了。紙貼著地面滑出去，滑過潮溝，停在那排黑石頭上。是一張空白頁。你的腳往前動了一下。",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "不要追。",
+      "en": "Do not chase it. It is only paper.",
+      "listen": "chase",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是哨子還沒響！跑過去，撿起來，再跑回來！",
+      "en": "But there is no whistle yet! We can run there and run back!",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "你也這樣想。看起來那麼近，十幾步就到了。這時候，潮溝裡的水站了起來。水從一副盔甲的縫裡往下流，藤壺從頭盔長到鐵靴。頭盔裡沒有臉，只有一點綠綠的水光。牠舉起鏽劍，橫在你和海的中間。",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "captain",
+      "expr": "surprised",
+      "text": "“Stay back!” 退後！十六年了，牠從來沒有擋過誰。",
+      "en": "Stay back! In sixteen years, he has never stopped anyone.",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "盔甲往前走一步，你們往後退一步。牠不看希爾薇的劍，也不看船長，牠只對著你的腳。你往左，牠也往左；你往右，牠也往右。鏽劍一直橫著，劍尖沒有指向任何人。",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠不讓我們過去。……牠是在生氣，還是在害怕？",
+      "en": "He will not let us pass. Is he angry, or is he afraid?",
+      "listen": "afraid",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "牠忘了自己是誰，只記得要攔人。站到我後面，離水遠一點，幫牠想起來。",
+      "en": "He forgot who he is. Stay behind me, away from the water, and help him remember.",
+      "listen": "behind",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "battle",
+      "foe": "barnacle-knight",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "劍尖落下來，輕輕抵在石頭上。盔甲裡的海水嘩啦啦流了一地，頭盔慢慢轉向岸邊，好像聽見很遠的地方有人在叫牠。過了一會兒，牠抬起一隻鐵手套，指著你的腳下。",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "narration",
+      "text": "你低頭一看。剛才還是乾的石頭，現在蓋著薄薄一層水，亮亮的，正從潮溝裡漫出來。你再往外看，那排黑石頭不見了，紙也不見了。從頭到尾，海一點聲音也沒有。",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "……剛才那裡還有路。",
+      "en": "There was a path a minute ago.",
+      "next": "e14"
+    },
+    "e14": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“He was late once.” 牠遲到過一次，所以知道那條路多快會不見。牠怕你也來不及。我們走，現在就走，不要等哨子。",
+      "en": "He was late once. He knows how fast the path goes away. He was afraid for you.",
+      "listen": "fast",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "narration",
+      "text": "你把簿子抱緊，沒有再看那排石頭在哪裡，轉身就走。才走了兩步，岸上傳來哨子聲。一聲，長長的，把海鷗都嚇得飛起來。十二點半。水來得比哨子還要早一點點。",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "tale",
+      "title": "多走了一半",
+      "text": "回去的路，跟來的時候是同一條，看起來卻不一樣了。\n\n豆腐石的縫裡有了水，一條一條亮起來，像有人拿著筆，沿著格子慢慢描。船長走在最前面，沒有跑。\n\n「不要跑。」他說，「跑的人會摔。走，一直走，不要停。」\n\n你們就一直走。船長，你，幼龍，希爾薇。\n\n走在最後面的，是那副盔甲。\n\n咚。嘩啦。咚。嘩啦。\n\n牠走得很慢。水追在鐵靴後面，一下子碰到了，一下子又落後一點。牠每走一步，身上就掉下一片藤壺。\n\n走到平臺中央那堆石頭旁邊，後面的聲音停了。\n\n那些鐵靴印，就是走到這裡不見的。十六年來，每一次大退潮，牠都從海裡站起來，走到這裡，然後水就回來了。石頭上深深的腳印，一層疊著一層，全是牠自己的。\n\n牠站在那裡，頭盔低低的。再過去是什麼，牠不知道。牠沒有去過。\n\n「不要停！」幼龍回頭大喊。\n\n岸上的哨子又響了。海菈站在旗桿底下，吹完一口氣，又吹一口，臉都吹紅了。朵兒站在她旁邊，把兩隻手圈在嘴邊。\n\n「潮——退——了——」她喊。\n\n這是騙牠的。潮明明在漲。\n\n盔甲抬起頭。\n\n鐵靴舉起來，在石頭堆的另一邊，踩了下去。\n\n咚。\n\n海菈後來說，她在岸上聽見了，哨子差一點掉進沙裡。她看了十六年，石頭堆的這一邊，從來沒有這樣響過。\n\n你們踩上沙灘的時候，是下午一點。又過了半個鐘頭，蕈狀石的脖子就看不見了。\n\n海很平，很亮，什麼也沒有。要是有人這時候才來，一定會說：這裡哪有路？",
+      "glossary": [
+        {
+          "word": "描",
+          "meaning": "照著原來的線再畫一次"
+        },
+        {
+          "word": "落後",
+          "meaning": "走在別人後面，跟不上"
+        }
+      ],
+      "next": "f02"
+    },
+    "f02": {
+      "type": "narration",
+      "text": "盔甲坐在旗桿旁邊的木箱上，水從鐵靴裡滴滴答答流出來。村裡的人叫牠藤壺騎士，因為沒有人問過牠的名字。牠的胸甲內側縫著一小截線，結滿了鹽，看不清楚是字還是花。海菈拿來乾毛巾，先替牠擦肩膀。",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "你們差一點去撿的那張紙，上面寫了什麼？",
+      "en": "That paper you wanted to get, what was on it?",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "narration",
+      "text": "「什麼也沒有。」你說，「是空白的。」海菈點點頭，把哨子掛回鉤子上。「海最會挑這種東西，」她說，「放在遠一點的地方，給你看。」",
+      "next": "f04a"
+    },
+    "f04a": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "下去四個，回來五個。我吹了一輩子哨子，頭一次多出一個來。",
+      "en": "Four went down, and five came back. That has never happened before.",
+      "next": "f04b"
+    },
+    "f04b": {
+      "type": "narration",
+      "text": "她拿起粉筆，在牌子上把「三個人，一條龍」擦掉，重新寫了一行：「三個人，一條龍，一副盔甲。都回來了。」寫到最後一個字，粉筆斷了。她彎腰找那半截粉筆，找了很久，才直起身子來。",
+      "next": "f04c"
+    },
+    "f04c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠每次走到一半，有沒有人在岸上叫牠？",
+      "en": "When he walked up before, did anyone call him?",
+      "next": "f04d"
+    },
+    "f04d": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "沒有。我只會吹哨子，叫村裡的人回來。我從來沒有想過，牠也在聽。",
+      "en": "No. I only called our own people back. I never thought that he was listening, too.",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "line",
+      "speaker": "bill",
+      "text": "我以前都說奶奶吹得太早。今天……剛剛好。",
+      "en": "I always say Grandma blows it too early. Today it was just right.",
+      "listen": "early",
+      "next": "f05a"
+    },
+    "f05a": {
+      "type": "narration",
+      "text": "比爾把自己的魚乾分了半條給幼龍，又走到盔甲旁邊，把另外半條放在牠的鐵手套裡。盔甲低頭看著那半條魚乾，沒有動。過了好一會兒，牠把手指一根一根收起來，小心地握住了。",
+      "next": "f06"
+    },
+    "f06": {
+      "type": "narration",
+      "text": "傍晚，船長走到旗桿旁邊，解開繩子，把頂端那一小條布慢慢放下來。朵兒說，他每天這個時候都要把它放下來，拍掉鹽，再升回去。「那是我們村的旗子，」她說，「只是小了一點。」",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "旗桿上的東西",
+      "text": "布降到一半，被風吹開了。\n\n那是一條緞帶。晒了十六年的太陽，淋了十六年的雨，顏色幾乎都走光了，只剩一點點粉。可是打結的那一小段藏在裡面，沒有晒到。\n\n那一小段，是紅的。\n\n緞帶從你眼前飄過去，你看見了它的邊。\n\n普通的緞帶，邊是直的。這一條的邊上有很細很細的織紋，三條線往左，一條線往右，再三條往左，一條往右。織的人好像在跟自己玩一個遊戲，只有自己知道規則。\n\n你看過這個織紋。\n\n你每天都看。你走在她後面，看了一整年。\n\n你轉過頭。希爾薇站在幾步以外，手放在自己的頭髮上，手指繞著那條紅緞帶，繞了一圈，就沒有再動。\n\n船長正在拍布上的鹽。一下，兩下。他抬起頭，看見她的手，又看見她手指底下的那條紅色。第三下，他沒有拍下去。\n\n“Good evening, miss,” 他說。\n\n他本來好像要說別的。\n\n希爾薇把緞帶解下來，握在手裡。海風一下子就把她的頭髮吹亂了。她看著船長手上那一條，看了很久，久到幼龍坐了下來。然後她低下頭，把自己的這一條重新綁好。她打結打得很慢，三條往左，一條往右，轉到背後，看不見了。\n\n「天快黑了。」她說。聲音和平常一樣。「該去吃飯了。」\n\n幼龍抬頭看你，嘴巴張開，又閉上。\n\n牠難得沒有問為什麼。",
+      "glossary": [
+        {
+          "word": "織紋",
+          "meaning": "織布的時候，線一上一下排出來的花樣"
+        }
+      ],
+      "next": "f07"
+    },
+    "f07": {
+      "type": "narration",
+      "text": "船長把緞帶升回旗桿頂端，繩子繞了三圈，綁緊，才走到你面前。燈手的簿子包在布裡，就在你懷中，溼溼的，有一點重。他看著它，兩隻手垂在大衣旁邊，沒有伸出來。",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "他等了十六年，卻沒有開口跟你要。你要……",
+      "options": [
+        {
+          "text": "把簿子放到他手上：「這是你船上的。」",
+          "next": "g01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "reef-book-given"
+            }
+          ]
+        },
+        {
+          "text": "先替他抱著：「你想聽的時候，再跟我們說。」",
+          "next": "h01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "reef-book-held"
+            }
+          ]
+        }
+      ]
+    },
+    "g01": {
+      "type": "narration",
+      "text": "船長用兩隻手接住，像接一個睡著的孩子。他沒有打開。那天晚上，你們睡在小燈台裡，從窗口看得見他的家。他桌上的燈一直亮著，照著一個方方的影子。他就坐在影子對面。",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“I did not open it.” 我沒有打開。可是我跟它，在同一張桌子旁邊坐了一夜。",
+      "en": "I did not open it. But we sat at the same table all night.",
+      "listen": "table",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "narration",
+      "text": "那是第二天早上的事。他煮了一鍋粥，擺了三只碗，朵兒說他平常只擺一只。簿子躺在窗邊的乾布上，晾了一夜，紙的邊角捲了起來。有一張捲得特別高，露出底下一排小小的黑點。",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "sat-all-night",
+      "title": "坐了一夜",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    },
+    "h01": {
+      "type": "narration",
+      "text": "船長的肩膀鬆了下來。他點點頭，走了。那天晚上，你們睡在小燈台裡，把簿子攤在窗邊晾。半夜，樓下有人敲門，叩，叩，敲得很輕，好像希望沒有人聽見。",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“Read it to me, please.” 我的眼睛還好。可是我想用聽的。",
+      "en": "Read it to me, please. My eyes are fine, but I want to hear it.",
+      "listen": "hear",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "narration",
+      "text": "你坐在窗邊，從第一頁念起。船長閉著眼睛聽。念到第二頁，他的嘴唇跟著動。念到 “Can we land?”，他把手抬起來。「先到這裡。」他說，「剩下的，明天到我家來。」",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "narration",
+      "text": "他走的時候，把手上的燈留在窗邊，正好照著那一頁。紙乾了一點，邊角慢慢捲起來。No 的旁邊，露出一排小小的黑點，一個挨著一個，像有人在黑暗裡數數。",
+      "next": "end-b"
+    },
+    "end-b": {
+      "type": "ending",
+      "endingId": "read-it-to-me",
+      "title": "請念給我聽",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

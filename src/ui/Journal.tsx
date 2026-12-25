@@ -54,7 +54,7 @@ export function Journal({ save, first = 'road', keep, onTrack, onAnswer, onDicta
       </div>
       <div className="scroll">
         {tab === 'road' ? <>
-          {chapters.filter((c) => !c.end).map((c) => <article key={c.z.id}><p><b>{c.title}</b>　{c.z.name}</p><p className="soft">{closedTo(c.z, progress) ? '雪還沒化，春天才走得到' : c.begun ? c.now : `還沒去過${c.z.name}`}</p>{reread(c.z.story)}</article>)}
+          {chapters.filter((c) => !c.end).map((c) => <article key={c.z.id}><p><b>{c.title}</b>　{c.z.name}</p><p className="soft">{closedTo(c.z, progress) ? (c.z.term === 'summer' ? '夏天才走得到' : '雪還沒化，春天才走得到') : c.begun ? c.now : `還沒去過${c.z.name}`}</p>{reread(c.z.story)}</article>)}
           {acts.filter((a) => a.state === 'open' || a.state === 'taken').map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{ACT[x.act!]}</p><p>{x.note}</p><p className="soft">{beatOf(x, progress)?.objective}</p>{reread(x.questId)}</article>)}
           {following && <button type="button" className="quiet small" onClick={() => onTrack(null)}>先走主線</button>}
           {taken.length > 0 && <h3>答應過的事</h3>}

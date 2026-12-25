@@ -601,7 +601,9 @@
 - 立繪：neutral
 - 外觀：`a woman of forty in a grey hooded cloak, one early-white lock of hair, a basket of cloth ribbons, quiet and guarded`
 
-### 返航的船長 `captain`
+### 船長 `captain`
+
+返航的運書船船長，回頭礁兩幕的核心人物。
 
 海民船長。六十歲，男，1.75 公尺。
 
@@ -3085,3 +3087,157 @@
 - 姿態與脾氣：站在鍋子前面兩腳前後分開，身體跟著槳搖，和划船一樣，自己沒發現
 - 立繪：neutral、surprised、smile
 - 外觀：`a stout strong-armed medieval garrison cook of forty-eight, man, thick neck, cropped dark brown hair, sweaty forehead, loose blue-and-white striped shirt, apron made from a flour sack, wooden clogs, stirring a huge pot with a real old wooden boat oar stained dark by soup, standing with feet apart as if rowing, storybook style`
+
+## 10. 第八批：回頭礁與東橋遺址（五年級暑假，11 人）
+
+返航的船長 `captain`、芬恩沿用既有設定。朵兒的代號是 `dorrie`，不是 `dora`（那是過路站的朵拉）。
+
+### 朵兒 `dorrie`
+漁村小燈台守燈人的女兒，八歲，女，1.24 公尺。
+- 臉與髮：圓臉，深褐色皮膚，兩頰曬得紅紅的，黑色捲髮綁成一高一低兩束，門牙缺一顆。
+- 衣著：褪色的黃色短外衣，膝蓋補了兩塊藍布的長褲，捲起褲腳，草編鞋。
+- 隨身物：一塊中間有小門的木頭擋板；口袋裡塞滿晒魚的夾子。
+- 姿態與脾氣：站在高的地方就張開雙手；講話快，數數很慢很準。
+- 關係：里歐的女兒；每天跟旗桿旁的盔甲說話。
+- 立繪：需要，三種表情（平常、興奮、難過）。
+- 地圖：現用 `girl`，輪廓是兩束一高一低的頭髮，主色黃。
+- 外觀(英文)：`a lively eight-year-old medieval fishing-village girl, round face, deep brown skin, sun-flushed cheeks, black curly hair in two uneven pigtails, missing front tooth, faded yellow short jacket, rolled trousers with blue knee patches, woven straw shoes, holding a wooden lamp shutter board with a small door in it, storybook style`
+
+### 比爾 `bill`
+海菈的孫子，十歲，男，1.38 公尺。看燈會看到睡著。
+- 臉與髮：長臉，淺褐色皮膚，沙褐色亂髮，總有一撮翹起來；眼皮有點重。
+- 衣著：灰綠色粗布上衣，袖子太長，腰上綁一條魚網繩。
+- 隨身物：一塊寫字的木板和一截炭筆。
+- 姿態與脾氣：走路拖著腳，一聽到吃的就跑起來；很容易靠著東西睡著。
+- 關係：海菈的孫子，朵兒的玩伴。
+- 立繪：需要，兩種表情（平常、驚訝）。
+- 地圖：現用 `boy`，輪廓是過長的袖子和腋下一塊木板，主色灰綠。
+- 外觀(英文)：`a sleepy ten-year-old medieval fishing-village boy, long face, light brown skin, messy sandy hair with one tuft sticking up, heavy eyelids, grey-green rough tunic with sleeves too long, fishing-net rope belt, a wooden writing board and a stub of charcoal, storybook style`
+
+### 海菈 `hella`
+管潮汐牌和哨子的老婆婆，看潮水看了六十年。七十一歲，女，1.45 公尺。
+- 臉與髮：小方臉，皮膚曬得很深，皺紋像乾掉的泥灘，白髮緊緊包在深藍頭巾裡。
+- 衣著：深藍粗布短外衣，防水的油布圍裙，赤腳穿厚底木鞋。
+- 隨身物：頸上一只銅哨子，手上一截粉筆，指頭全是白的。
+- 姿態與脾氣：矮，站得很穩；聲音不大，沒有人敢不聽；抓人只抓後領。
+- 關係：比爾的奶奶；船長下礁石也要先問她。
+- 立繪：需要，三種表情（平常、堅定、溫柔）。
+- 地圖：現用 `elder`，輪廓是矮小身體配頭巾，主色深藍，頸上一點銅色。
+- 外觀(英文)：`a tiny sturdy 71-year-old medieval tide keeper woman, small square face, deeply tanned wrinkled skin, white hair under a tight dark-blue headscarf, dark-blue rough jacket, oilcloth apron, thick-soled wooden shoes, brass whistle on a cord around her neck, chalk-white fingers holding a piece of chalk, storybook style`
+
+### 里歐 `leo`
+漁村小燈台的守燈人，朵兒的爸爸。三十八歲，男，1.80 公尺。
+- 臉與髮：深褐色皮膚，寬額頭，黑色短捲髮，鬍子只留下巴一小撮，眼睛常瞇著。
+- 衣著：米色襯衫，袖口全是燈油印子，深褐色皮背心，膝蓋磨白的長褲。
+- 隨身物：一塊抹布、一只長嘴油壺。
+- 姿態與脾氣：燈台太窄，習慣低著頭走路；話溫和，講到規矩就很認真。
+- 關係：四代守燈；L5-4-3 的託付人。
+- 立繪：需要，三種表情（平常、驚訝、難過）。
+- 地圖：現用 `man`，輪廓是高個子微微低頭、手提油壺，主色米色配深褐。
+- 外觀(英文)：`a tall gentle 38-year-old medieval lamp keeper, deep brown skin, broad forehead, short black curls, small chin beard, squinting kind eyes, cream shirt with oil-stained cuffs, dark brown leather vest, worn trousers, long-spouted oil can and a rag, slightly stooped, storybook style`
+
+### 愛爾莎 `elsa`
+東橋客棧的主人，年輕時是軍中斥候。五十六歲，女，1.72 公尺。
+- 臉與髮：瘦長臉，淺褐色皮膚，灰褐色頭髮編成一條貼頭的辮子，眼睛很亮，左耳總微微側向前。
+- 衣著：暗紅色羊毛長衣，袖子紮緊，灰圍裙；腳上是軟底靴，走路沒有聲音。
+- 隨身物：腰上一把很小的櫃子鑰匙，手上一條抹布。
+- 姿態與脾氣：動作慢而準，說話短；有人靠近那個櫃子，她會先到。
+- 關係：L5 第四章的見證人之一；寇爾路口的燈由她添油。
+- 立繪：需要，三種表情（平常、堅定、難過）。
+- 地圖：現用 `innkeeper`，輪廓是高瘦、長辮子，主色暗紅。
+- 外觀(英文)：`a tall lean 56-year-old medieval innkeeper and former army scout, narrow face, light brown skin, grey-brown hair in one tight braid, bright watchful eyes, head slightly tilted as if listening, dark red wool dress with bound sleeves, grey apron, soft-soled boots, tiny cabinet key at her belt, storybook style`
+
+### 柯莉 `corly`
+東橋西岸的老奶奶，搖籃曲最後一句往上收。六十八歲，女，1.52 公尺。
+- 臉與髮：圓臉，雪白短捲髮，嘴角往上。
+- 衣著：蘆葦綠長裙，米白披肩，披肩邊上有小小的波浪織紋。
+- 隨身物：搖籃布做的小包。
+- 姿態與脾氣：愛哼歌，哼到一半就停下來等；嘴硬。
+- 關係：和對岸另一個唱搖籃曲的人吵了三十年。
+- 立繪：需要，兩種表情（平常、溫柔）。
+- 地圖：現用 `elder`，輪廓是圓身體加大披肩，主色蘆葦綠。
+- 外觀(英文)：`a plump 68-year-old medieval grandmother, round face, short snow-white curls, upturned mouth, reed-green long dress, cream shawl with a small wave pattern along the edge, cradle-cloth pouch, storybook style`
+
+### 擺渡人 `ferryman`
+守著乾河床等水回來的船夫，五十歲，男，1.70 公尺。
+- 臉與髮：方臉，曬紅的鼻子，灰色短鬍，寬邊草帽。
+- 衣著：白底藍條上衣，外面綁了一圈又一圈的軟木浮子。
+- 隨身物：一根從來沒溼過的長槳。
+- 姿態與脾氣：站得像船還在晃；說大話，一談到游泳就換話題。
+- 關係：每天跟會打嗝的泥說話。
+- 立繪：需要，兩種表情（平常、驚訝）。
+- 地圖：現用 `sailor`，輪廓是胸前一圈軟木和一根長槳，主色藍白。
+- 外觀(英文)：`a proud 50-year-old medieval ferryman on a dry riverbed, square face, sunburned nose, short grey beard, wide straw hat, white and blue striped shirt wrapped with rows of cork floats, holding a long oar, storybook style`
+
+### 哈爾 `hal`
+想在斷橋旁修一座小橋的石匠，四十四歲，男，1.76 公尺。L5-4-2 的託付人。
+- 臉與髮：寬臉，沾著石粉的深色短髮，濃眉。
+- 衣著：灰白色厚布衣，皮護腕，皮圍裙。
+- 隨身物：石槌、粉筆、一條打結的量繩。
+- 姿態與脾氣：肩膀很寬，看見石頭就伸手估重量；樂觀，總想多搬一塊。
+- 關係：羅恩、席拉的鄰居。
+- 立繪：需要，兩種表情（平常、興奮）。
+- 地圖：現用 `smith`，輪廓是寬肩加一把石槌，主色灰白。
+- 外觀(英文)：`a broad-shouldered 44-year-old medieval stonemason, wide face, short dark hair dusted with stone powder, thick eyebrows, grey-white heavy tunic, leather bracers and apron, stone hammer, knotted measuring cord, chalk behind his ear, storybook style`
+
+### 羅恩 `ron`
+西岸的農夫，田界一直算到河邊。四十九歲，男，1.68 公尺。
+- 臉與髮：國字臉，曬成紅褐色，稀疏的棕髮。
+- 衣著：土黃色上衣，寬褲，草繩腰帶。
+- 隨身物：口袋裡裝滿河床撿來的圓石頭。
+- 姿態與脾氣：愛計較，算完又覺得不好意思。
+- 關係：和對岸的席拉共用一塊走錯位置的界石。
+- 立繪：需要，兩種表情（平常、驚訝）。
+- 地圖：現用 `man`，輪廓是兩個鼓鼓的口袋，主色土黃。
+- 外觀(英文)：`a sturdy 49-year-old medieval farmer, square sunburned face, thinning brown hair, ochre tunic, wide trousers, straw rope belt, pockets bulging with round river stones, storybook style`
+
+### 席拉 `sheila`
+東岸種麥子的人，三十九歲，女，1.66 公尺。
+- 臉與髮：鵝蛋臉，深色皮膚，黑髮用麥稈色的布包起來。
+- 衣著：橘褐色短衣，長裙塞進腰帶，露出長靴。
+- 隨身物：腰後一把割麥子的彎刀，用布套包好；頭巾上插一根麥穗。
+- 姿態與脾氣：俐落，說話帶笑。
+- 關係：羅恩的對岸鄰居；她的田中央立著繫船樁。
+- 立繪：需要，兩種表情（平常、驚訝）。
+- 地圖：現用 `woman`，輪廓是包頭巾和長靴，主色橘褐。
+- 外觀(英文)：`a brisk 39-year-old medieval wheat farmer woman, oval face, dark skin, black hair wrapped in a straw-coloured cloth with one wheat ear tucked in, orange-brown short tunic, long skirt tucked into her belt, tall boots, sheathed sickle, storybook style`
+
+### 老狗 `old-dog`
+回頭礁的老狗，名字也叫停石。十四歲，公，肩高約 0.5 公尺。
+- 臉與髮：灰褐長毛，嘴邊全白，一隻耳朵垂下來。
+- 衣著：脖子上一圈舊繩子，沒有鈴鐺。
+- 隨身物：無。
+- 姿態與脾氣：走得很慢，坐在水邊等；漲潮時會自己先往後退。
+- 關係：全村一起養的，朵兒最疼牠。
+- 立繪：不需要。
+- 地圖：現用 `sheepdog`，輪廓是坐著、一耳垂下的老狗，主色灰褐。
+- 外觀(英文)：`an old grey-brown shaggy village dog, white muzzle, one drooping ear, worn rope collar, sitting calmly, storybook style`
+
+### 這兩地要換掉的暫代物件
+
+| id | 名稱 | 現在的 sprite | 應該畫什麼與尺寸 |
+|---|---|---|---|
+| `lighthouse` | 小燈台 | `tower` | 矮矮的圓形石頭燈台，白灰牆，頂上一圈窗；3 格寬，高約 6 公尺 |
+| `wreck` | 半截沉船 | `boat-hull` | 斷成一半的大木船，斜靠在礁石上，船身有藤壺，側面破口當門；高約 5 公尺 |
+| `tide-board` | 潮汐牌 | `noticeboard` | 比大人高的木牌，上半刻字，下半粉筆字，旁邊掛哨子；1 格，高約 2 公尺 |
+| `flagpole` | 旗桿 | `lamp` | 高木桿，頂端沒有旗，桿腰綁著褪成淡粉色的緞帶；1 格，高約 5 公尺 |
+| `west-lamp` | 西岸的舊燈架 | `lamp` | 三腳木架，中間一盞燈，前面有帶小門的擋板；1 格，高約 2 公尺 |
+| `mushroom-rock` | 蕈狀石 | `stone` | 上寬下細的黃褐色岩石，脖子上有水線；1 格，高約 2 公尺 |
+| `tofu-rock` | 豆腐石 | `stone-wall` | 被裂縫切成整齊方塊的平坦岩面；2 格，高約 0.3 公尺 |
+| `tide-pool` | 潮池 | `stone` | 石頭凹槽裡一汪清水，有海葵和小螃蟹；1 格 |
+| `stop-boat` | 停石號 | `boat-hull` | 倒扣的小木船，船底寫著歪歪的船名；2 格，高約 0.8 公尺 |
+| `rule-wall` | 漆在牆上的規則 | `tally` | 圓牆上漆滿短線、長線與小字，不畫成可讀的字；1 格 |
+| `hl-two-books` | 並排的兩本簿子 | `ledger` | 左邊泛黃歪斜、右邊潔白工整的兩本簿子攤在桌上；1 格 |
+| `hl-rope` | 收好的長繩子 | `net` | 盤好的粗繩，上面夾著五張小紙條，第二、三張中間空很大；2 格，高約 0.4 公尺 |
+| `pier-words` | 刻滿字的橋墩 | `stone` | 長滿青苔的方石橋墩，外側刻滿字痕；1 格，高約 2 公尺 |
+| `kneeling-pier` | 長著肩膀的橋墩 | `stone-wall` | 石巨人單膝跪在橋拱外側，肩上扛著半截橋，遠看像橋墩；2 格以上，高約 5 公尺 |
+| `road-boards` | 路口的十六塊木牌 | `sign` | 一整排十六塊木牌，由舊到新，最舊的發白；2 格，高約 1.6 公尺 |
+| `mooring-post` | 麥田中央的木樁 | `stone` | 粗木樁，上頭有一圈圈繩子磨出來的凹痕；1 格，高約 1.2 公尺 |
+| `willow-row` | 一排一樣高的柳樹 | `tree-birch-2` | 垂柳，枝條都垂向同一邊；高約 5 公尺 |
+| `round-stones` | 河床上的圓石頭 | `stone` | 一片大小圓石，朝同一方向斜斜疊著；1 格，高約 0.4 公尺 |
+| `mud-wall` | 一層一層的泥牆 | `stone-wall` | 露出五層深淺泥土的河岸，前面一圈繩子；2 格，高約 1.5 公尺 |
+| `burping-mud` | 會打嗝的泥 | `cairn` | 灰色小泥丘，頂上一個泡泡，外面一圈石頭；1 格，高約 0.8 公尺 |
+| `dry-ferry` | 沒有水的渡船 | `boat-hull` | 擦得很亮的平底渡船停在石頭上，槳架好了；3 格，高約 1 公尺 |
+| `long-table`、`long-table-west` | 客棧的長桌 | `table-bread`、`table` | 坐得下三十人的長木桌，東頭有碗，西頭空著；共 4 格寬 |
+| `map-cabinet` | 上了鎖的櫃子 | `shelf` | 深色木櫃，小銅鎖，門縫露出一角撕破的厚紙；1 格，高約 1.8 公尺 |
+| （地面） | 麥田 | 草地 | 目前沒有麥田材質，繫船樁周圍暫時是草地；需要一種成熟麥子的地面 |

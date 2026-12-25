@@ -239,6 +239,9 @@ describe('smoke：任務指引', () => {
     p.story[next.story] = { beat: 9, at: null, ending: 'x', turns: [] };
     for (let i = 0; i < 4; i++) { expect(partsDone(route(3), quests, p, 3)).toHaveLength(1); p.story[actOf(quests, next.id, p)!.questId] = { beat: 9, at: null, ending: 'x', turns: [] }; }
     expect(partsDone(route(3), quests, p, 3).map((x) => x.id)).toEqual(['one', 'two']);
+    // 夏天的路，看過第二部的結尾頁才開
+    const tower = zones.find((z) => z.id === 'chime-watch');
+    if (tower) { expect(closedTo(tower, p)).toBe(true); expect(nextStop(route(3), quests, p, 3)).toBeUndefined(); p.flags.push('part-two-read'); expect(nextStop(route(3), quests, p, 3)?.id).toBe('chime-watch'); }
     delete p.story['ch-g3-millstone-wall'];
     expect(partsDone(route(3), quests, p, 3)).toEqual([]);
   });

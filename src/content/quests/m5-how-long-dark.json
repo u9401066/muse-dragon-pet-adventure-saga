@@ -1,0 +1,983 @@
+{
+  "questId": "m5-how-long-dark",
+  "title": "燈停了多久",
+  "curriculum": [
+    "英 Ad-III-1",
+    "英 D-III-3",
+    "英 D-III-2",
+    "國 Ac-III-1"
+  ],
+  "grade": 5,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "turnback-reef",
+  "giver": "船長",
+  "note": "兩本簿子記著同一夜，同一盞燈。字一樣，意思卻不一樣。差別在燈黑掉的時候。",
+  "needs": [
+    "done:ch-g5-low-tide"
+  ],
+  "cast": {
+    "captain": "船長",
+    "dorrie": "朵兒",
+    "bill": "比爾",
+    "hella": "海菈",
+    "leo": "里歐"
+  },
+  "beats": [
+    {
+      "object": "captain-table",
+      "at": "a01",
+      "until": "b01",
+      "objective": "船長在家裡等你們。到靠窗的桌子旁邊，看他欠的那一本"
+    },
+    {
+      "object": "rule-wall",
+      "at": "b01",
+      "until": "c01",
+      "objective": "小黑點是什麼意思？到小燈台，看漆在牆上的規則"
+    },
+    {
+      "object": "hl-two-books",
+      "at": "c01",
+      "until": "d01",
+      "objective": "簿子晾乾了。在小燈台裡，把兩本放在一起比"
+    },
+    {
+      "object": "west-lamp",
+      "at": "d01",
+      "until": "e01",
+      "objective": "傍晚，到西岸的舊燈架，和大家一起準備"
+    },
+    {
+      "object": "flagpole",
+      "at": "e01",
+      "until": "f01",
+      "objective": "天黑了。站到旗桿旁邊的繩子後面，看兩座燈說話"
+    },
+    {
+      "object": "captain",
+      "at": "f01",
+      "objective": "天亮了，船長在旗桿旁邊等。書該還了"
+    }
+  ],
+  "adds": [
+    {
+      "id": "hl-two-books",
+      "kind": "clue",
+      "sprite": "ledger",
+      "name": "並排的兩本簿子",
+      "at": [
+        5,
+        3
+      ],
+      "room": "lamp-room",
+      "when": "before",
+      "talk": [
+        "兩本簿子靠在一起。一本工整得像印出來的，一本歪歪扭扭，還帶著鹽的味道。"
+      ]
+    },
+    {
+      "id": "hl-rope",
+      "kind": "clue",
+      "sprite": "net",
+      "name": "收好的長繩子",
+      "at": [
+        21,
+        16
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "when": "after",
+      "talk": [
+        "看燈那一夜用的繩子，海菈把它盤得整整齊齊。上面還夾著五張紙條，第二張和第三張的中間，空了好大一段。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "captain",
+      "ending": "signed-his-name",
+      "talk": [
+        "“People came to ask me.” 昨天有人來問我那一夜的事。我說了。說完，晚飯吃了兩碗。",
+        "扣子縫回去了。海菈縫的，她說我綁繩子綁得很好，縫扣子不行。",
+        "你問我腋下這兩本？“Not today.” ……今天不說。可是我會說。"
+      ]
+    },
+    {
+      "object": "captain",
+      "ending": "count-it-yourself",
+      "talk": [
+        "“They all count.” 來的人都自己數。數完了，就轉過來看我，什麼也不用我解釋。",
+        "扣子縫回去了。海菈縫的，她說我綁繩子綁得很好，縫扣子不行。",
+        "你問我腋下這兩本？“Not today.” ……今天不說。可是我會說。"
+      ]
+    },
+    {
+      "object": "captain-table",
+      "talk": [
+        "鐵盒開著，裡面放著針線和一小卷藍線。旁邊有一張單子：「往書庫，要帶：刷子、水桶、抹布兩條、膽子。」"
+      ]
+    },
+    {
+      "object": "west-lamp",
+      "talk": [
+        "舊燈架上又掛著一盞燈了。晚上，它會跟東邊的小燈台說話，說的多半是「吃飽了沒有」。"
+      ]
+    },
+    {
+      "object": "leo",
+      "talk": [
+        "我現在關燈的時候，也會數到七才走開。不數，總覺得話還沒有說完。",
+        "船長昨天上來坐了一會兒。他沒有說話，把擋板擦了一遍才走。",
+        "牆上的第八條，我用油漆描過一遍了。粉筆會掉，油漆不會。"
+      ]
+    },
+    {
+      "object": "dorrie",
+      "talk": [
+        "昨天晚上我打了 “Good night.” 給西岸，船長回我 “Good night, Dorrie.” 他多打了我的名字！",
+        "停石還不知道牠的名字是兩句話。我想，等牠老一點再告訴牠。……牠已經很老了。",
+        "我以後要是看不清楚，就打 AGAIN。打一百次。"
+      ]
+    },
+    {
+      "object": "bill",
+      "talk": [
+        "我現在會停了。你聽，Fish。（他閉上眼睛數了很久。）Net。",
+        "那天晚上我沒有睡著！木板可以作證，上面有三十三個點。"
+      ]
+    },
+    {
+      "object": "hella",
+      "talk": [
+        "那天晚上起了浪，我把繩子往後拉了三次。聽故事的人都忘了退，浪可沒有忘。",
+        "今天的粉筆字改過了。先看牌子，再去玩。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "branch",
+      "if": {
+        "flag": "reef-book-given"
+      },
+      "then": "a02a",
+      "else": "a02b"
+    },
+    "a02a": {
+      "type": "narration",
+      "text": "粥還是熱的。三只碗，你一只，希爾薇一只，幼龍一只，船長自己拿鍋蓋吃。窗邊的乾布上攤著燈手的簿子，紙已經乾了一半，摸起來硬硬的，掀起來會沙沙響。",
+      "next": "a03"
+    },
+    "a02b": {
+      "type": "narration",
+      "text": "船長在桌上擺了三只碗，爐子上煨著一鍋粥。你把燈手的簿子放到窗邊，攤開來晾。他昨晚沒有睡好，眼睛紅紅的，可是大衣扣得整整齊齊。少了扣子的地方，用一截細繩綁著。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“This one is late.” 這一本，才是我欠的。",
+      "en": "This is the one I borrowed. It is sixteen years late.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "他打開桌上的鐵盒。盒子邊緣塞著一圈油布條，蓋子掀開，連一點海水的味道都沒有。裡面躺著一本乾乾淨淨的簿子，封面畫著一道小小的浪花。書庫等了十六年的，就是它。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "它一次也沒有泡過水。你把它照顧得好好的。",
+      "en": "It never got wet. You took good care of it.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "captain",
+      "expr": "sad",
+      "text": "“Too well.” 收得太好了。好到除了我，沒有人讀過。",
+      "en": "I kept it too well. No one else could read it.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "他翻到夾著一根海鳥羽毛的那一頁。那一頁的字很工整，一筆也沒有塗改。紙邊卻被手指摸得又黃又薄，快要透光了。別的頁都還硬挺挺的，這十六年，他只翻這一頁。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "書庫在等的那一本",
+      "text": "【封面】\n燈語簿　四百一十三年一月　潮塔\n\n【一月五日】\n船隊自三燈港啟航。船燈皆亮，一問一答，無誤。\n\n【一月六日】\n風止。海面如鏡，帆皆垂下。\n\n【一月七日】\n暴風。海上不見一燈。\n\n【一月八日，夜】\n（本頁為抄件，照原簿抄錄。）\n\n停船的地方：（白的。有兩個字的位置，什麼也沒有。）\n船問：Can we land?\n岸答：No help.\n意思是：不用幫忙。\n決定：岸上不需援助，命船隊返航。\n\n【一月十一日】\n船隊陸續回港。無事。\n\n【一月八日那一頁的紙邊，有人用炭筆寫了小字，筆跡和簿子上的不一樣】\n\n四月十日，看一遍。\n\n四月十一日，看三遍。\n\n四月十二日，（沒有寫字。只有一條歪掉的線，從紙邊畫出去，畫到紙外面。）\n\n再往下，沒有日期，只有一排小勾。每個小勾的旁邊都寫著同樣幾個字：「一月八日，又看一遍。」小勾一共有十六個，最上面的已經快要磨掉了，最下面的還很黑。\n\n最後一個小勾旁邊，多了一句海語：\n“The lamp was in a hurry.”\n（那盞燈很急。）",
+      "glossary": [
+        {
+          "word": "啟航",
+          "meaning": "船出發"
+        },
+        {
+          "word": "抄件",
+          "meaning": "照著原來的紙，另外再寫的一份"
+        },
+        {
+          "word": "援助",
+          "meaning": "幫忙、救助"
+        },
+        {
+          "word": "陸續",
+          "meaning": "一個接著一個，前後不斷"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-how-long-dark-p01-1",
+          "level": "retrieve",
+          "prompt": "照這份抄件的說法，船隊為什麼會回去？",
+          "choices": [
+            "岸上回答，那裡不需要幫忙",
+            "海上起暴風，看不見別的燈",
+            "船隊的燈壞了，問話沒人懂",
+            "岸上的人說，船太大不能停"
+          ],
+          "answer": 0,
+          "explanation": "抄件上寫著：「岸答：No help. 意思是：不用幫忙。」接著是決定：「岸上不需援助，命船隊返航。」暴風是前一天，一月七日的事。"
+        },
+        {
+          "id": "m5-how-long-dark-p01-2",
+          "level": "infer",
+          "prompt": "書庫的箱單上寫著：「四月十二日，船擱在回頭礁。」四月十二日那條歪掉的線，最可能是怎麼來的？",
+          "choices": [
+            "他很生氣，想把那一頁整個劃掉",
+            "他正拿著筆，船忽然撞上了礁石",
+            "他怕忘記，畫一條線當成記號",
+            "他覺得抄件寫錯，把錯字劃掉了"
+          ],
+          "answer": 1,
+          "explanation": "那條線沒有劃在字上，是從紙邊一直「畫到紙外面」，像是手忽然被晃了出去。船正好在同一天擱在礁石上，兩件事放在一起，就說得通了。"
+        },
+        {
+          "id": "m5-how-long-dark-p01-3",
+          "level": "interpret",
+          "prompt": "那一排小勾，最能看出船長是什麼樣的心情？",
+          "choices": [
+            "怕忘了還書，每年都要提醒自己",
+            "把一月八日當成節日，年年慶祝",
+            "覺得這一頁寫得好，捨不得還人",
+            "那一夜的事，他年年都放不下"
+          ],
+          "answer": 3,
+          "explanation": "每個小勾旁邊都寫著「一月八日，又看一遍」，一連十六年都在同一天。最後他還寫下「那盞燈很急」，可見他看的是那一夜，心裡一直覺得有哪裡對不上。"
+        },
+        {
+          "id": "m5-how-long-dark-p01-4",
+          "level": "evaluate",
+          "prompt": "有人說：「這一頁最工整，一筆也沒有塗改，所以一定記得最正確。」這樣說站得住腳嗎？",
+          "choices": [
+            "站得住腳，寫得這麼用心就不會出錯",
+            "站得住腳，潮塔的簿子比船上的重要",
+            "站不住腳，工整只能說明抄得很仔細",
+            "站不住腳，字寫得漂亮的人比較粗心"
+          ],
+          "answer": 2,
+          "explanation": "這一頁寫明是「照原簿抄錄」。抄得再工整，也只能保證和原簿一樣；要是原簿就記漏了，抄件也會跟著漏。對不對，要拿別的紀錄來比。"
+        }
+      ],
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "上面寫，不用幫忙。那盞燈為什麼要急？",
+      "en": "It says they did not need help. So why was the lamp in a hurry?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“Fast. Fast. Fast.” 我看見的燈，亮得好急。不用幫忙的人，不會那樣打燈。",
+      "en": "The light I saw was fast, fast, fast. People who are safe do not send it like that.",
+      "listen": "safe",
+      "next": "a09a"
+    },
+    "a09a": {
+      "type": "narration",
+      "text": "他說這句話的時候，用手指在桌面上敲了起來，短短的，密密的，敲得碗裡的粥都晃了。敲完，他自己好像也嚇了一跳，把手收到桌子底下，過了一會兒才拿出來。",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "那天晚上，您跟別人說過嗎？",
+      "en": "Did you tell anyone that night?",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "船長把粥鍋端起來，又放回爐子上。他說，那一夜有很多條船，每條船都有燈手。看燈，是燈手的事。要不要靠岸，是潮塔的事。「船長的事，」他把鍋蓋蓋好，「是照著做。」",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "你把兩本簿子放在一起。一本工整，一本歪歪扭扭。它們記的是同一夜，同一盞燈。可是歪的那一本上面有一種東西，工整的這一本，你從第一頁找到最後一頁，一個也沒有找到。",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "小黑點！",
+      "en": "The little black dots!",
+      "listen": "dots",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "那就去問一個每天晚上都在看燈的人。",
+      "en": "Then let us ask a man who watches a lamp every night.",
+      "listen": "watches",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "小燈台裡又窄又圓，十一級樓梯貼著牆轉上去。昨晚睡在樓上的時候，你只看過守燈人里歐的背影。他是朵兒的爸爸，袖口全是燈油的印子。他把你們領到牆邊，提起燈一照，整面牆都是字，漆得密密麻麻。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "leo",
+      "text": "我們家四代人都背過。我背了三年，朵兒只背了三天。",
+      "en": "Everyone in my family learned these rules. I needed three years. Dora needed three days.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dorrie",
+      "text": "因為你每背一條，就停下來吃一次點心！",
+      "en": "That is because you stopped for a snack after every rule!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "朵兒搬來一塊擋板，板子中間有一扇小門，拉一下就開，放手就關。「燈在裡面一直亮著。門開了，遠的地方才看得見。」她把擋板對著窗，太陽光就在牆上跳了兩下。「火是爸爸點的，我只管門。」",
+      "next": "b04a"
+    },
+    "b04a": {
+      "type": "narration",
+      "text": "幼龍也想試。牠用鼻子去推那扇小門，推得太用力，卡住了，一塊光就留在牆上，動也不動。朵兒說，這是一個很長很長的「長」，長到沒有人知道你要說什麼。",
+      "next": "b04b"
+    },
+    "b04b": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "我是要說，我餓了。",
+      "en": "I wanted to say that I am hungry.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "漆在牆上的燈語規則",
+      "text": "海上的船，岸上的燈，都照這一套。\n（山上的人另有一套辦法，不要混在一起。）\n\n第一條　打開小門，數到一就關，叫做「短」。數到三才關，叫做「長」。\n\n第二條　長和短排在一起，就是一個字母。先記住這六個：\nE　短\nH　短短短短\nL　短長短短\nN　長短\nO　長長長\nP　短長長短\n\n第三條　同一個字母裡的長和短，一個緊接著一個。字母和字母中間，停一下。字和字中間，停三下。一句話說完，停七下。停的時候燈是黑的，心裡要數。\n　　例：GO（停三下）HOME（停七下）。這是一句話，叫人回家。\n\n第四條　對方還沒有停滿七下，不可以回答。搶著回答，答的是半句話。\n\n第五條　燈說不出句點，也說不出驚嘆號。要緊的話，就多說幾次。\n\n第六條　收話要兩個人。一個只看，一個只寫。看的人不准低頭，寫的人不准抬頭。對方停幾下，就在字的旁邊點幾點。\n\n第七條　沒有看懂，就打 AGAIN，請對方再說一次。問一百次也不丟臉。\n\n【牆腳還有一行粉筆字，寫得很低】\n\n第八條　手痠可以換人。換人的時候也要數。　朵兒",
+      "glossary": [
+        {
+          "word": "搶著",
+          "meaning": "急著要比別人先做"
+        },
+        {
+          "word": "要緊",
+          "meaning": "重要，而且很急"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-how-long-dark-p02-1",
+          "level": "infer",
+          "prompt": "有一盞燈這樣亮：長短，停一下，長長長，停七下。它說的是什麼？",
+          "choices": [
+            "ON",
+            "NO",
+            "HE",
+            "PEN"
+          ],
+          "answer": 1,
+          "explanation": "第二條寫著 N 是「長短」，O 是「長長長」，兩個字母中間停一下，合起來是 NO。順序不能倒過來，倒過來就變成 ON 了。最後停七下，表示這句話說完了。"
+        },
+        {
+          "id": "m5-how-long-dark-p02-2",
+          "level": "infer",
+          "prompt": "村口木牌上的字，其實是兩句話：Stop. Rocks.（停船。這裡有礁石。）用燈來打，該怎麼停？",
+          "choices": [
+            "STOP 停三下，ROCKS 停三下",
+            "STOP 停三下，ROCKS 停七下",
+            "STOP 停七下，ROCKS 停七下",
+            "STOP 停七下，ROCKS 停三下"
+          ],
+          "answer": 2,
+          "explanation": "第三條寫著：「一句話說完，停七下。」Stop. 是一句，Rocks. 又是一句，所以兩個字後面都要停七下。中間只停三下，就成了同一句話裡的兩個字。"
+        },
+        {
+          "id": "m5-how-long-dark-p02-3",
+          "level": "interpret",
+          "prompt": "第六條為什麼規定，看的人「不准低頭」，寫的人「不准抬頭」？",
+          "choices": [
+            "兩個人都做一樣的事，才能互相比較",
+            "看的人比較要緊，寫的人只要聽他的",
+            "兩個人各看各的，就不會聊天分心了",
+            "各顧一件事，亮和黑才都不會漏掉"
+          ],
+          "answer": 3,
+          "explanation": "一個人又看又寫，低頭寫字的時候，燈就沒有人看了。下一句又說，對方停幾下，寫的人就要點幾點，所以連燈黑掉的時候，也要有人一直看著。"
+        },
+        {
+          "id": "m5-how-long-dark-p02-4",
+          "level": "interpret",
+          "prompt": "第四條說「答的是半句話」，意思最接近哪一個？",
+          "choices": [
+            "只收到一部分，就當成全部來回答",
+            "回答的人太急，只把話說了一半",
+            "兩個人輪流說，一個人說半句話",
+            "燈光太暗了，只看得見半邊的字"
+          ],
+          "answer": 0,
+          "explanation": "沒有停滿七下，表示對方還沒說完。這時候就回答，等於只聽了前半句，後面可能還有更要緊的話。"
+        },
+        {
+          "id": "m5-how-long-dark-p02-5",
+          "level": "evaluate",
+          "prompt": "收話的人看到一半，不確定燈黑了幾下。照規則，哪一個做法最妥當？",
+          "choices": [
+            "照自己猜的數目，把小黑點補上",
+            "先問別條船的人，大多數人看到幾下",
+            "馬上請對方，把剛才的話再打一次",
+            "不要寫下來，免得記錯了害到別人"
+          ],
+          "answer": 2,
+          "explanation": "第七條寫著：「沒有看懂，就打 AGAIN，請對方再說一次。」只有打燈的人知道自己停了幾下。猜的、別人說的，都可能一起錯；不寫下來，後來的人就更不知道了。"
+        }
+      ],
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "「Stop，停三下，Rocks，就是停石。」你小聲說，「Stop，停七下，Rocks……」朵兒的嘴巴張得圓圓的。她跑到窗口，望著路口那塊木牌，又望著坐在水邊的老狗，好久好久才回過頭來。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dorrie",
+      "text": "先不要告訴停石。牠很喜歡自己的名字。",
+      "en": "Please do not tell the dog yet. He likes his name.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "門外傳來腳步聲，很慢，走幾步，停一下。船長來了。他把兩本簿子抱在懷裡，外面包著自己的大衣。海風那麼大，他身上只剩一件舊毛衣，卻說一點也不冷。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "里歐把看燈的書桌清出來，讓兩本簿子並排攤開。左邊那一頁全乾了，水漬淡成一片黃黃的雲。雲的底下，小黑點一個一個露了出來。船長站得遠遠的，沒有靠過來。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "captain",
+      "expr": "sad",
+      "text": "“Count them for me.” 替我數。那一夜我數過，後來，我不敢相信自己了。",
+      "en": "Count them for me. I counted that night, but then I stopped believing myself.",
+      "listen": "count",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你數了一遍，希爾薇數了一遍，朵兒用小指頭點著，也數了一遍。三個人都一樣。只有幼龍說是八。朵兒湊過去，輕輕吹了一口氣，有一個黑點長出六隻腳，走掉了。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "……七。牠站得太像一個點了。",
+      "en": "Seven. That bug was standing very still.",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "同一夜，兩本簿子",
+      "text": "（兩本都翻到四百一十三年，一月八日，夜。）\n\n【左邊：沉船的燈語簿，晾乾以後】\n\n船問：Can●●●we●●●land●●●●●●●\n岸答：No●●●●●●●Help●●●Help●●●Help●●●●●●●\n\n【右邊：潮塔燈語簿，抄件】\n\n船問：Can we land?\n岸答：No help.\n意思是：不用幫忙。\n\n【朵兒的筆記】\n（爸爸說，看見什麼就寫什麼。猜的，要寫「猜」。）\n\n一、兩本都有 No，也都有 Help。\n\n二、左邊的 Help 有三個，右邊只有一個。\n\n三、左邊的 No 後面有七點。右邊從頭到尾，一個點也沒有。\n\n四、右邊是抄件。原來那一本上面有沒有點，我們不知道。\n\n五、左邊第三個 Help 寫得最用力，筆尖把紙劃破了。右邊每個字都一樣輕，一樣漂亮。\n\n六、猜：打燈的人很急。寫字的人看見了，也跟著急。\n\n七、猜：右邊的人不急。可是，是他沒有看見，還是他覺得不用寫，猜不出來。\n\n八、停船的地方，兩本都是白的。\n\n（第七條的旁邊，有人用大人的字補了一句：「猜不出來，就寫猜不出來。很好。里歐」）",
+      "glossary": [
+        {
+          "word": "劃破",
+          "meaning": "被尖的東西割開"
+        },
+        {
+          "word": "抄件",
+          "meaning": "照著原來的紙，另外再寫的一份"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-how-long-dark-p03-1",
+          "level": "infer",
+          "prompt": "照〈燈語規則〉來看，左邊岸上的回答，標點應該怎麼加？",
+          "choices": [
+            "No help, help, help!",
+            "No help. Help, help!",
+            "No. Help, help, help!",
+            "No, help, help. Help!"
+          ],
+          "answer": 2,
+          "explanation": "No 後面有七點，一句話說完了，要加句點。三個 Help 中間各停三下，是同一句話裡的字，到最後才又停七下。這是兩句話：No. 和 Help, help, help!"
+        },
+        {
+          "id": "m5-how-long-dark-p03-2",
+          "level": "interpret",
+          "prompt": "標點加對以後，岸上的 No，是在回答哪一個問題？",
+          "choices": [
+            "你們需要我們幫忙嗎？",
+            "我們可以在這裡靠岸嗎？",
+            "你們看得見我們的燈嗎？",
+            "我們現在應該回去嗎？"
+          ],
+          "answer": 1,
+          "explanation": "船問的是 “Can we land?”，問能不能靠岸，No 就是「不能」。船從頭到尾沒有問過要不要幫忙，所以把 No 和 Help 連成「不用幫忙」，連問題都換掉了。"
+        },
+        {
+          "id": "m5-how-long-dark-p03-3",
+          "level": "infer",
+          "prompt": "岸上的人把 Help 連打了三次。最可能的原因是什麼？",
+          "choices": [
+            "事情很要緊，怕船上的人沒有看見",
+            "打燈的人忘了，自己已經打過這個字",
+            "規則說每個字都要打三次才算數",
+            "船隊有很多條船，每條船各打一次"
+          ],
+          "answer": 0,
+          "explanation": "〈燈語規則〉第五條寫著：「燈說不出句點，也說不出驚嘆號。要緊的話，就多說幾次。」連打三次，等於在大喊。No、land 都只有打一次，可見不是每個字都要三次。"
+        },
+        {
+          "id": "m5-how-long-dark-p03-4",
+          "level": "evaluate",
+          "prompt": "朵兒想再加一條筆記，不寫「猜」字。哪一句可以寫？",
+          "choices": [
+            "潮塔的人看見了七下，卻故意沒有寫",
+            "抄的人太累了，才漏掉小黑點",
+            "船上的燈手，比潮塔的人更會看燈",
+            "右邊比左邊少了停頓，和兩個 Help"
+          ],
+          "answer": 3,
+          "explanation": "少了停頓，少了兩個 Help，把兩頁放在一起，誰都看得出來。至於是故意、是太累，還是誰比較會看燈，紙上都沒有寫，朵兒自己也說「猜不出來」。"
+        }
+      ],
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你把岸上的回答念出來。第一句很短。“No.” 然後你在心裡數，一直數到七。屋子裡靜得聽見燈油滴進桶子，答，答。然後才是第二句。“Help, help, help!” 你念完，自己的手心都是汗。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "不能靠岸。……快來救我們。",
+      "en": "You cannot land here. Please help us!",
+      "listen": "cannot",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "testify",
+      "speaker": "leo",
+      "prompt": "里歐管了二十年的燈，不願意相信潮塔會漏掉這麼要緊的事。他替抄件想了幾個理由。哪些話，和你們手上的紀錄對不起來？",
+      "claims": [
+        {
+          "text": "前一天有暴風，那一夜又起霧，本來就不容易看燈。"
+        },
+        {
+          "text": "No 後面黑了七下，說不定只是打燈的人手痠，歇一歇。",
+          "evidence": "rule",
+          "reply": "……手痠，中間也只能停三下。七下，就是一句話說完了。這一條，還是我自己教朵兒的。"
+        },
+        {
+          "text": "抄件是照著原來那一本抄的，抄的人也許沒有做錯什麼。"
+        },
+        {
+          "text": "岸上只打了一次 Help，抄件並沒有少抄什麼，兩本說的是同一件事。",
+          "evidence": "ship",
+          "reply": "……三次。真的是三次。一本說「不用來」，一本說「快來」。字一個也沒有換，意思全倒過來了。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "rule",
+          "title": "燈語規則　第三條",
+          "quote": "一句話說完，停七下。"
+        },
+        {
+          "id": "ship",
+          "title": "沉船的燈語簿",
+          "quote": "No●●●●●●●Help●●●Help●●●Help●●●●●●●"
+        },
+        {
+          "id": "copy",
+          "title": "潮塔的抄件",
+          "quote": "意思是：不用幫忙。"
+        },
+        {
+          "id": "note",
+          "title": "朵兒的筆記　第四條",
+          "quote": "原來那一本上面有沒有點，我們不知道。"
+        }
+      ],
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dorrie",
+      "text": "要是有人打給我看，我會不會也看錯？",
+      "en": "What if someone sends it to me? Will I get it wrong, too?",
+      "listen": "wrong",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "沒有人回答得出來。朵兒的手還握著擋板的把手，一開，一關，太陽光在牆上一下亮，一下暗。船長看著那塊光，看了很久。然後他把帽子戴上，戴得很正。",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "captain",
+      "expr": "determined",
+      "text": "“Send it again.” 今天晚上，再打一次。一樣的字，一樣長的黑。",
+      "en": "Let us send it again tonight. The same words, and the same long dark.",
+      "listen": "again",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "leo",
+      "text": "兩座燈，一東一西。火由我們兩個大人點，孩子在岸上念。",
+      "en": "Two lamps, one on each side. Only the grown-ups will touch the fire.",
+      "listen": "touch",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "傍晚，船長把西岸的舊燈架擦乾淨，掛上自己家門口的那盞燈。擋板十六年沒有用過，一推就開，連一點聲音也沒有。朵兒小聲告訴你，每個月都有人來替它上油，她一直以為是爸爸。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "全村的人都來了。海菈先看過潮汐牌，才在沙灘高的地方拉起一條長繩子。天黑前後，水會漲到最高，也只到繩子前面十步。「看燈的，站到繩子後面。」她說，「你在看燈的時候，海也在走路。」",
+      "next": "d02a"
+    },
+    "d02a": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "下水要看牌子，看燈也要看牌子。站好了沒有？我要數人頭了。",
+      "en": "Read the board first, even when you only watch the lamps. Now, let me count you.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "bill",
+      "text": "我來念！這個我最會！Can-we-land-no-help-help-help！",
+      "en": "I will read it! I am good at this! Can-we-land-no-help-help-help!",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "他一口氣念完，臉都漲紅了。朵兒說他沒有停，他說有，他停在心裡。換朵兒念，每一下都數得很準，也數得很慢。數到第二個七下，比爾已經靠著老狗睡著了，還打了一個小小的呼。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "燈黑掉的時候，要想什麼？",
+      "en": "What should I think about when the lamp is dark?",
+      "listen": "dark",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "想燈後面的那個人。他也在黑裡面，等你數完。",
+      "en": "Think about the person behind the lamp. He is waiting in the dark, too.",
+      "listen": "waiting",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "朵兒怕念錯，把那一夜的燈寫成五張紙條，壓在石頭底下。一陣風來，紙條全飛了。最遠的一張往水邊滾，比爾拔腿就追。海菈的哨子響了一聲，他馬上站住。最後，是老狗懶懶地伸出一隻腳，踩住了它。",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "五張紙條都撿回來了，順序卻亂了。把它們照那一夜的先後排好。",
+      "hint": "先問，後答，再走",
+      "items": [
+        "海上打：CAN WE LAND，停七下",
+        "岸上打：NO，停七下",
+        "岸上打：HELP，連打三次",
+        "領頭的船打：GO HOME",
+        "船隊的燈，一盞接一盞轉向"
+      ],
+      "explanation": "船先問能不能靠岸，岸上才回答。沉船的簿子上，No 寫在前面，隔了七點才是三個 Help。領頭的船把它當成「不用幫忙」，打了 GO HOME，別的船才跟著轉向。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "每個字都對。可是接錯了，就變成另外一句話。",
+      "en": "Every word is right. But if you join them wrong, they say something else.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "朵兒用晒魚的夾子，把五張紙條夾在繩子上，由左到右。夾到第二張和第三張的中間，她停下來，把兩張拉開，留了好大一段空空的繩子。「這裡也要有。」她說。",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "tale",
+      "title": "兩座燈",
+      "text": "天全黑了以後，里歐在東邊點了燈，船長在西邊點了燈。\n\n兩點光，隔著一片黑黑的海灣，誰也不動。\n\n村裡的人站在繩子後面，有人抱著孩子，有人端著停石湯。比爾拿著木板，負責寫。朵兒坐在倒扣的停石號上，負責看。她說過了，看的人不准低頭，要打噴嚏也得等。\n\n西邊先亮。\n\n長短長短。短長。長短。\n\n“Can,” 朵兒念。\n\n黑了三下。\n\n“we”\n\n黑了三下。\n\n“land?”\n\n然後是長長的黑。比爾的炭筆跟著點，一，二，三，四，五，六，七。海浪在繩子外面翻了一個身。\n\n「他問完了。」朵兒說。\n\n現在輪到東邊。\n\n大家都知道接下來是什麼。紙條就夾在繩子上，每一張都讀過了。可是沒有人說話。湯在碗裡，慢慢地不冒煙了。\n\n長短。長長長。\n\n“No.”\n\n燈關上了。\n\n一。\n\n「沒有了嗎？」有個很小的孩子問。他媽媽把手放在他的肩膀上。\n\n二。三。\n\n真的好黑。你從來不知道，七下有這麼長。\n\n四。\n\n要是在這時候轉過身去，也可以跟自己說，話已經說完了，人家說不要。要是在這時候低頭寫字，再抬起頭來，就什麼都接不上了。\n\n五。六。\n\n朵兒的眼睛睜得好大，風把眼淚都吹出來了，她也不眨。\n\n七。\n\n東邊的燈亮了。\n\n亮得又快又急，像有人在用力拍門。短短短短，短，短長短短，短長長短。黑了三下，又來一次。黑了三下，又來一次。\n\n“Help,” 朵兒念。念第二次的時候，不只她一個人。念第三次的時候，整個沙灘都在念。\n\n“Help!”\n\n聲音傳到海上去。海上沒有船。\n\n燈關上了。大家站在那裡，又等了七下。沒有人叫他們等。\n\n比爾低頭看自己的木板。他一次也沒有打瞌睡，每一個點都在。\n\n「他們說了。」比爾說，「他們真的說了。」",
+      "glossary": [
+        {
+          "word": "海灣",
+          "meaning": "海水彎進陸地裡的地方"
+        }
+      ],
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "照紙條，接下來該輪到西邊那盞燈了。可是擋板沒有再打開。過了好一會兒，黑暗裡傳來靴子踩沙的聲音。船長走過來，帽子拿在手上，走到繩子旁邊就停住，沒有跨過來。",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "captain",
+      "expr": "sad",
+      "text": "“I saw the long dark. I said nothing.” 那段長長的黑，我看見了。我什麼也沒有說。",
+      "en": "I saw the long dark. I said nothing.",
+      "listen": "nothing",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "長長的黑",
+      "text": "「那一夜，我站在自己的船上。」船長說。\n\n他一急，就只說得出海語。朵兒站在他旁邊，一句一句，替他說給大家聽。\n\n「我的燈手一個看，一個寫。岸上打完 No，就黑了。我也在數。在海上久了，燈一黑，心裡自己會數。」\n\n「七下。我知道七下是什麼意思。後來它又亮了，亮得那麼急，我的燈手連筆都拿不穩。」\n\n朵兒停了一下，等他說下去。\n\n「就在那時候，領頭的船打了燈。Go home.」\n\n「左邊的船轉向了。右邊的船也轉向了。沒有一條船打 Again.」\n\n「我想，也許是我數錯了。也許他們看得比我清楚。看燈，有燈手。決定，有潮塔。那麼多人在那裡，一定有一個人，比我更應該說話。」\n\n海浪翻了一個身。\n\n「我常常想，左邊那條船的船長，那時候是不是也在想同一件事。」\n\n沒有人接得下去。你問他，後來為什麼要借走那本簿子。\n\n「四月，我替書塔運一個箱子，上面寫著燈語簿。我想，潮塔一定記得清清楚楚。我看一眼，就可以放心了。」\n\n他用大拇指摸著帽沿。\n\n「我看了一眼。沒有長長的黑，也沒有三次。那一頁那麼漂亮，好像我看見的東西，從來沒有發生過。」\n\n「所以你又看了一遍。」幼龍說。\n\n「又看一遍，再看一遍。看到第三天，我在看那一頁，沒有在看海。」\n\n你想起紙邊上，那條一直畫到紙外面的線。\n\n沉船就在黑暗裡，看不見。可是大家都轉過頭，望著它在的地方。\n\n「船上的人，是這個村子一個一個接上岸的，全都平安。」船長說，「只有簿子留在抽屜裡。我知道，把它拿出來，兩本放在一起，就什麼都明白了。就是因為會明白，我才一直沒有去拿。」\n\n沒有人罵他。也沒有人說沒關係。\n\n海菈彎下腰，把那條長繩子往後拉了一步。\n\n「都往後站，起浪了。」她說，「話可以接著說。」",
+      "glossary": [
+        {
+          "word": "轉向",
+          "meaning": "改變前進的方向"
+        }
+      ],
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那岸上的人呢？後來有人去幫他們嗎？",
+      "en": "What about the people on the shore? Did anyone go and help them?",
+      "listen": "anyone",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "船長張開嘴，又閉上。他腋下那兩本航海簿滑了一下，他把手臂夾緊。「那是另外一本的事。」他說，「今天晚上，先說完這一本。」海菈看了那兩本簿子一眼，沒有再問。",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "亮燈的那個岸，叫什麼名字？",
+      "en": "What is the name of the place where the lamp was?",
+      "listen": "place",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "船長想回答。他的嘴唇已經做好了第一個音的樣子，聲音卻沒有出來。朵兒把兩本簿子都翻開，湊到燈底下。停船的地方，左邊是白的，右邊也是白的，一樣是兩個字那麼寬。",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "那天晚上，沒有人急著回家。里歐把東邊的燈留著，沒有打字，只是讓它亮著。朵兒問他，沒有話要說，為什麼不關燈。他想了想，說：「萬一有人想問呢。」",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "第二天早上，潮汐牌換了新的粉筆字。船長還是站在旗桿旁邊的老地方，可是今天，他的臉朝著村子。潮塔那本簿子放在木箱上，藤壺騎士坐在旁邊，伸出一根鐵手指替他壓著，免得被風翻過去。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“Time to return it.” 書該還了。可是這一頁，會讓後來的人再弄錯一次。",
+      "en": "It is time to return the book. But this page will make people get it wrong again.",
+      "listen": "return",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "line",
+      "speaker": "dorrie",
+      "text": "那就把它改過來！我有炭筆！",
+      "en": "Then let us change it! I have charcoal!",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "原來的字，留著。我們在旁邊加一張，寫清楚是誰、什麼時候加的。",
+      "en": "Leave the old words. We can put a new page beside them, with a name on it.",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "narration",
+      "text": "里歐拿來一張最好的紙，海菈用手掌把它壓平。紙只有巴掌大，夾進簿子裡剛剛好，寫不下太多話。大家圍著那張小小的紙，想了半天，最後都轉過來看你。",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "往後翻到這一頁的人，會先看見這張紙。你想……",
+      "options": [
+        {
+          "text": "請船長來寫。那一夜，他就在那裡。",
+          "next": "g01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "dark-captain-wrote"
+            }
+          ]
+        },
+        {
+          "text": "把那一夜的燈照樣畫下來，讓後來的人自己數。",
+          "next": "h01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "dark-dots-copied"
+            }
+          ]
+        }
+      ]
+    },
+    "g01": {
+      "type": "narration",
+      "text": "船長的手拉慣了繩子，拿起筆反而會抖。他寫壞了兩張，第三張才留下來。三行海語，歪歪的：“I saw the long dark. I counted seven. I am saying it now.” 最底下，他沒有畫船錨。這一回，他寫了自己的名字。",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“Now they can ask me.” 有名字，他們就知道該來問誰了。",
+      "en": "My name is on the paper. Now they can come and ask me.",
+      "listen": "paper",
+      "next": "k01"
+    },
+    "h01": {
+      "type": "narration",
+      "text": "你們排成一排，輪流動手。朵兒寫 No。你點那七個點，一個一個，離得一樣遠。Help 要寫三次，寫到第三次，船長把筆接過去，寫得很用力，紙差一點又破了。最底下寫著：「請自己數。」",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“They can count.” 這樣，就算不相信我的人，也可以自己數。",
+      "en": "They do not have to believe me. They can count it.",
+      "listen": "believe",
+      "next": "k01"
+    },
+    "k01": {
+      "type": "narration",
+      "text": "油布只有一塊，簿子有兩本。你把兩本疊在一起，中間隔著乾布，剛剛好包得起來。船長把空了的鐵盒闔上，搖了搖，油布條底下掉出一顆銅鈕扣，上面有個小小的船錨。他找了那顆鈕扣很多年。",
+      "next": "k02"
+    },
+    "k02": {
+      "type": "line",
+      "speaker": "captain",
+      "expr": "smile",
+      "text": "“I will wash the stairs.” 書，我自己送回去。書庫門口有四十二級樓梯，晚還的人要擦。我擦兩遍。",
+      "en": "I will take the book back. And I will wash the stairs. All of them, two times.",
+      "listen": "stairs",
+      "next": "k03"
+    },
+    "k03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我們想去看看那個岸。該往哪裡走？",
+      "en": "We want to see that shore. Which way should we go?",
+      "next": "k04"
+    },
+    "k04": {
+      "type": "narration",
+      "text": "船長沒有指海，他轉過身，指著陸地。「從前，那裡有一條大河，船可以一直開進去。」他說，「那年以後，水就不走那邊了。你們要找那個岸，得用走的。往東，沿著乾掉的河，走到一座斷掉的橋。」",
+      "next": "k05"
+    },
+    "k05": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“If it rains, get out of the river.” 只要下雨，馬上離開河床，不要等。山上下雨也一樣。",
+      "en": "Follow the dry river to the broken bridge. If it rains, get out of the river.",
+      "listen": "bridge",
+      "next": "k06"
+    },
+    "k06": {
+      "type": "narration",
+      "text": "那天你們走得晚。走到路口，天已經暗了，小燈台亮了起來，一下，又一下。朵兒大概踮著腳，拉著那扇小門。你站在寫著 “Stop Rocks” 的木牌旁邊，抬起頭，一個字母一個字母地認。",
+      "next": "k07"
+    },
+    "k07": {
+      "type": "narration",
+      "text": "“Good” 黑了三下。“Night.” 幼龍已經要往前走了，你拉住牠的尾巴。還沒有完。一，二，三，四，五，六，七。你數完了，才向著那盞燈，用力揮了揮手。",
+      "next": "k08"
+    },
+    "k08": {
+      "type": "branch",
+      "if": {
+        "flag": "dark-captain-wrote"
+      },
+      "then": "end-a",
+      "else": "end-b"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "signed-his-name",
+      "title": "寫上名字",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    },
+    "end-b": {
+      "type": "ending",
+      "endingId": "count-it-yourself",
+      "title": "請自己數",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

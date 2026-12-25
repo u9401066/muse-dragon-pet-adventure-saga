@@ -5,6 +5,7 @@ export const chapters: readonly { id: string; title: string }[] = [
   {"id":"ch-g3-millstone-wall","title":"牆上的數字"},
   {"id":"ch-g3-missing-sign","title":"少一支的路標"},
   {"id":"ch-g5-cliff-line","title":"刮掉的一行"},
+  {"id":"ch-g5-low-tide","title":"退潮以後"},
   {"id":"ch-g5-missing-word","title":"少了一個字"},
   {"id":"ch-g5-silent-granary","title":"第四十一頁"},
 ];
@@ -27,6 +28,7 @@ export const questZones: readonly { id: string; zone: string }[] = [
   {"id":"m5-count-together","zone":"silent-granary"},
   {"id":"m5-eight-bells","zone":"thunder-cliff"},
   {"id":"m5-give-back-my-words","zone":"sealed-library"},
+  {"id":"m5-how-long-dark","zone":"turnback-reef"},
   {"id":"m5-looks-full","zone":"silent-granary"},
   {"id":"m5-not-one-wrong","zone":"sealed-library"},
   {"id":"m5-our-own-lamp","zone":"thunder-cliff"},

@@ -10,7 +10,7 @@ import { kingdom, places, quests, terrain, zones } from './content.ts';
 const stopOf = (z: Zone) => (z.home ? kingdom.center.at : kingdom.regions.flatMap((r) => r.stops).find((s) => s.name === z.name)!.at);
 const WHY: Record<Exclude<Ride, 'ok'>, string> = {
   here: '你現在就在這裡。', unknown: '還沒去過。第一次要自己走，走到了，驛馬才認得路。',
-  closed: '雪還沒化，路口封著。', wild: '這裡沒有大道，驛馬走不進來。先走回大道上，再叫牠。',
+  closed: '時候還沒到，路口封著。', wild: '這裡沒有大道，驛馬走不進來。先走回大道上，再叫牠。',
 };
 
 export function RealmMap({ save, at, zone, target, onRide, onTown, onClose }: { save: SaveData; at: readonly [number, number]; /** 人在城鎮裡時，是哪一座 */ zone: Zone | null; target: Zone | undefined; onRide: (z: Zone) => void; onTown?: (() => void) | undefined; onClose: () => void }) {
