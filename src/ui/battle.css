@@ -39,3 +39,16 @@
 .phone:has(.battle) .arrive { display: none; }
 
 @media (prefers-reduced-motion: reduce) { .bar > i b { transition: none; } }
+
+/* 塔主的對證印記只佔回話的右側，未選對證物時不出現。 */
+.proof-seal { float: right; margin: 0 0 3px 8px; color: #f0c77c; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .proof-seal .tilt { transform-origin: 32px 22px; animation: weigh .74s ease-out both; }
+  .proof-seal .trace { stroke-dasharray: 130; animation: reveal-route 1s ease-out both; }
+  .proof-seal .page { transform-origin: 32px 42px; animation: unfold .72s ease-out; }
+  .proof-seal .light { animation: relight .8s ease-out; }
+  @keyframes weigh { from { transform: rotate(0); } 70% { transform: rotate(15deg); } to { transform: rotate(10deg); } }
+  @keyframes reveal-route { from { stroke-dashoffset: 130; } to { stroke-dashoffset: 0; } }
+  @keyframes unfold { from { transform: scaleX(.08); } 65% { transform: scaleX(1.09); } }
+  @keyframes relight { from { opacity: .05; } to { opacity: 1; } }
+}

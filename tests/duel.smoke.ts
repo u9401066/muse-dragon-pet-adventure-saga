@@ -8,6 +8,8 @@ import { surveyQuestion } from '../src/engine/survey.ts';
 import { ACTOR_ART, HEIGHT, FOES, lookTextures, juvenileArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS } from '../src/engine/gear.ts';
 import { FOE_ART } from '../src/ui/world/figures.ts';
+import { HIT_MATERIALS } from '../assets/battle/impact.ts';
+import { ProofSeal } from '../assets/battle/masters/ProofSeal.tsx';
 
 const json = (path: string): unknown => JSON.parse(readFileSync(path, 'utf-8'));
 const pool = questionFileSchema.parse(json('data/questions/math-grade3-hub.json')).questions;
@@ -237,4 +239,26 @@ test('數值表是最新的，而且每種對手普通孩子都打得贏', () =>
   const foes = foeFileSchema.parse(JSON.parse(readFileSync(`${import.meta.dir}/../src/content/foes.json`, 'utf8'))).foes;
   expect(readFileSync(`${import.meta.dir}/../docs/balance.md`, 'utf8')).toBe(table(foes));
   for (const f of foes) expect(measure(f, TEAMS[0]!.team, KIDS[1]).win).toBeGreaterThan(0.6);
+});
+
+test('喚名戰：每個登場對手和製作總表上的可交戰對手都有主材與伴隨物', () => {
+  const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
+  const plan = readFileSync('docs/production-list.md', 'utf8').split('## 2. 塔主')[0]!;
+  const planned = plan.split('\n').filter(row => /^\| \d+ \|/.test(row) && !row.includes('不戰鬥'))
+    .flatMap(row => [...row.split('|')[2]!.matchAll(/`([\w-]+)`/g)].map(m => m[1]!));
+  expect(planned).toContain('stone-ox');
+  for (const id of new Set([...foes.map(f => f.id), ...Object.keys(FOES), ...planned])) {
+    const pair = HIT_MATERIALS[id];
+    expect([id, pair?.length]).toEqual([id, 2]);
+    expect(pair![0]).not.toBe(pair![1]);
+  }
+  expect(HIT_MATERIALS['nameless-crowd']).toBeUndefined();
+});
+
+test('五塔的對證印記只給塔主，普通證人沒有印記', () => {
+  for (const speaker of ['glenn', 'elaine', 'cyrus', 'maree', 'rhodes']) {
+    expect(ProofSeal({ speaker })).not.toBeNull();
+    expect(HIT_MATERIALS[speaker]).toBeUndefined();
+  }
+  expect(ProofSeal({ speaker: 'bart' })).toBeNull();
 });
