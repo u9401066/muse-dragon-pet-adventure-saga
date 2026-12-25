@@ -1069,8 +1069,8 @@
     },
     "i07": {
       "type": "narration",
-      "text": "你打開手札，把船牌最上面那一行照樣抄下來：「啟航，（　　）。」再寫上今晚的問題：為什麼全港的人，都說不出這個鄰居的名字？",
-      "en": "You write in your notebook. Where did the boat come from? Why does nobody know the name?",
+      "text": "你打開手札，把船牌最上面那一行照樣抄下來：「啟航，（　　）。」再寫上今晚的問題：為什麼全港的人，都說不出這個鄰居的名字？漢克說，岔路旅店的路口有全王國最大的路標。春天雪融了，可以去那裡找一找。",
+      "en": "You write in your notebook. Where did the boat come from? Why does nobody know the name? Hank says, \"Try the big signpost in spring.\"",
       "next": "i08"
     },
     "i08": {
