@@ -3,10 +3,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { isLost } from '../engine/made.ts';
 import type { Foe, Question } from '../content/schema.ts';
 import { BREATH, breathOf, type Breath } from '../engine/breath.ts';
-import { giftText, rankOf, SPELL } from '../engine/skilltree.ts';
+import { forecast } from '../../assets/battle/trials/forecast.ts';
+import { SKILL_ART } from './art-list.ts';
 import { airText } from './flow.ts';
 import { Challenge } from '../../assets/battle/encounters/Challenge.tsx';
-import { hintChoice, equippedTime, spellPower, spellsOf, callName, canCall, tilesOf, mixedDraw, lostDue, trialGrade, gradeLabel, difficultyLabel, difficultyRange, heal, answer, clueOf, opening, canUse, cast, costOf, draw, inscriptionOf, intentOf, NAME_ROW, rowsOf, steady, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
+import { hintChoice, equippedTime, spellsOf, callName, canCall, tilesOf, mixedDraw, lostDue, trialGrade, gradeLabel, difficultyLabel, difficultyRange, heal, answer, clueOf, opening, canUse, cast, costOf, draw, inscriptionOf, intentOf, NAME_ROW, rowsOf, steady, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
 import { speedBonus, timeLimit } from '../engine/foe.ts';
 import { BERRY, type Gains, type GameAction, type Result } from '../save/actions.ts';
 import type { SaveData, TimeMode } from '../save/types.ts';
@@ -17,10 +18,27 @@ import { Fitting, racks } from './Fitting.tsx';
 import { NameCall } from './NameCall.tsx';
 import { Ask } from './Ask.tsx';
 import { Choices, useShuffled } from './Quiz.tsx';
-import { DragonXP, Grown, Loot, useWas } from './Reward.tsx';
+import { DragonXP, Grown, Loot, useUrls, useWas } from './Reward.tsx';
 import { StarRow, VitalBar } from '../../assets/ui/kit.tsx';
 import { dataUri } from './world/figures.ts';
 import type { World } from './world/index.ts';
+
+function SpellBook({ duel, rules, spells, lacks, paused, choose, close }: {
+  duel: Duel; rules: Parameters<typeof cast>[2]; spells: Breath[]; lacks: Breath; paused: boolean;
+  choose: (air: Breath) => void; close: () => void;
+}) {
+  const rows = spells.map(air => ({ air, ...forecast(duel, rules, air) }));
+  const icons = useUrls(rows.map(row => SKILL_ART[row.icon]!));
+  return <div className="spellbook" role="group" aria-label="選一種龍息" onKeyDown={e => { if (e.key === 'Escape') close(); }}>
+    <div className="spell-head">選一種龍息 {paused && <small>沙漏暫停</small>}<button type="button" onClick={close}>收起</button></div>
+    {rows.map(({ air, name, dealt, effect }, i) => <button className="spell-choice" key={air} type="button"
+      style={{ borderLeftColor: BREATH[air].color }} onClick={() => choose(air)}>
+      <i aria-hidden="true">{icons[i] ? <img src={icons[i]} alt="" /> : BREATH[air].name[0]}</i>
+      <b>{name}{air === lacks && <em>牠缺的</em>}{duel.team.attuned?.includes(air) && <em>本命</em>}</b>
+      <strong>{dealt} 點</strong><span>{effect}</span>
+    </button>)}
+  </div>;
+}
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
@@ -126,13 +144,14 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
     breath: '龍息多打 ' + chance.amount + ' 點',
     combo: '合擊多打 ' + chance.amount + ' 點',
   })[chance.effect];
-  const warning = duel.acted ? '牠喘了口氣' : intent === 'attack' ? `準備${attack}` : intent === 'charge' ? `${charge}，下回合${heavy}` : duel.shield ? `${heavy}！護盾已立好` : `${heavy}！只有守護擋得住`;
+  const threat = timeout(duel, rules);
+  const warning = duel.acted ? '牠喘了口氣' : intent === 'attack' ? `準備${attack}` : intent === 'charge' ? `${charge}，下回合${heavy}` : duel.shield ? `${heavy}！護盾已立好` : `${heavy}！會扣 ${threat.taken} 點體力`;
 
   useEffect(() => { setLeft(limit ?? 0); }, [q.id, limit]);
   useEffect(() => { if (!intro && !over && !playing) scene.stance(duel.acted ? 'attack' : intent); }, [intro, over, live, intent, duel.acted, playing]);
   useEffect(() => { if (picked !== null) why.current?.scrollIntoView({ block: 'nearest' }); }, [picked]);
   useEffect(() => {
-    if (playing || !live || limit === null || late) return;
+    if (casting || playing || !live || limit === null || late) return;
     let last = performance.now();
     const t = setInterval(() => {
       const now = performance.now();
@@ -140,9 +159,10 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
       last = now;
     }, 100);
     return () => clearInterval(t);
-  }, [live, limit, late, q.id, playing]);
+  }, [live, limit, late, q.id, playing, casting]);
   useEffect(() => {
     if (!late || !live) return;
+    setCasting(false);
     const r = timeout(duel, rules);
     if (r.taken || r.blocked) {
       const show = play(520);
@@ -156,7 +176,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
   useEffect(() => { if (over === 'won') { gain(onWin()); const t = setTimeout(() => scene.restore(), playing ? 1380 : 200); return () => clearTimeout(t); } return undefined; }, [over]);
 
   const pick = (i: number) => {
-    if (playing || picked !== null) return;
+    if (casting || playing || picked !== null) return;
     const right = i === s.answer, r = answer(duel, right, q, rules, late ? 0 : speedBonus(left, limit));
     if (!right) missed.current.push(q);
     setCasting(false);
@@ -180,6 +200,12 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
     setLeft(limit ?? 0); setPicked(null); setStruck([]); setNote(''); setCasting(false); setQ(next(duel));
   };
   const lacks = breathOf(foe.kind), spells = spellsOf(duel.team, lacks);
+  const short = (id: Skill) => {
+    if (id === 'guard' && duel.shield) return '盾已立好';
+    const cost = '★' + costOf(duel.team, id);
+    if (!canUse(duel, id) || id === 'guard' || (id === 'breath' && spells.length > 1)) return cost;
+    return cost + ' · ' + cast(duel, id, rules).dealt + '點';
+  };
   const use = (skill: Skill, air: Breath = lacks) => {
     setCasting(false);
     if (playing) return;
@@ -188,8 +214,22 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
     const show = play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460);
     setDuel(r.next); sound.play(skill);
     if (skill === 'guard') { scene.guard(); show(r.next); setNote('希爾薇舉盾護住龍，能擋下一次攻擊。'); }
-    else if (skill === 'breath') { scene.breath(r.dealt, () => show(r.next), air); setNote(`${pet}深吸一口氣，吐出${BREATH[air].name}${air === lacks ? '，正好是牠缺的' : ''}。${giftText(duel.team.arts, air)}！`); }
-    else { const airs = duel.team.attuned ?? []; scene.combo(r.dealt, () => show(r.next), airs); setNote(`長劍裹上${(airs.length ? airs : [lacks]).map((b) => BREATH[b].name).join('和')}，希爾薇與${pet}一起出手！`); }
+    else {
+      const hit = () => {
+        show(r.next);
+        const recovered = r.next.hp - duel.hp;
+        if (recovered > 0) scene.recover(recovered);
+      };
+      if (skill === 'breath') {
+        const preview = forecast(duel, rules, air);
+        scene.breath(r.dealt, hit, air);
+        setNote(`${preview.name}打了 ${r.dealt} 點。${preview.effect}。`);
+      } else {
+        const airs = duel.team.attuned ?? [];
+        scene.combo(r.dealt, hit, airs);
+        setNote(`希爾薇和${pet}使出合擊，打了 ${r.dealt} 點！` + (airs.length ? airs.map(b => BREATH[b].name).join('、') + '一起發動。' : ''));
+      }
+    }
     if (r.next.foeHp <= 0) setOver('won');
   };
   const strike = () => {
@@ -204,10 +244,11 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
     const after = heal(duel);
     if (after === duel || !onUse('heal')) return;
     setDuel(after);
+    scene.recover(after.hp - duel.hp);
     setNote(`喝下熱湯，恢復 ${after.hp - duel.hp} 點體力。`);
   };
   const hints = free + tools.hint;
-  const nameable = !rite && live && !playing && canCall(duel, foe.hp);
+  const nameable = !casting && !rite && live && !playing && canCall(duel, foe.hp);
   // 混進去的字整場不變，重開幾次也比對不出來
   const openName = () => setCalling(tilesOf(foe.inscription, duel.foeHp, foe.hp, foes.filter((f) => f.id !== foe.id).map((f) => f.inscription), steady(luck)));
   const shout = (said: string) => {
@@ -231,7 +272,8 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
             {text.map((c, i) => <b key={i} className={c.known ? 'known' : ''}>{c.known ? c.char : ''}</b>)}{nameable && <em>點空格，喊出真名</em>}</button>
           <VitalBar compact state="true" value={foe.hp - bars.foeHp} before={foe.hp - foeWas} max={foe.hp} /></div>
       </div>
-      {!intro && !over && !playing && <p key={warning} className={intent === 'attack' || duel.acted ? 'warn' : 'warn hot'} role="status">{warning}{bonus && <small>{bonus}</small>}</p>}
+      {!intro && !over && !playing && <p key={warning} className={intent === 'attack' || duel.acted ? 'warn' : 'warn hot'} role="status">{warning}{bonus && <small>{bonus}</small>}
+        {(bars.burn > 0 || bars.chill > 0) && <small className="lingering">{[bars.burn ? '餘火 ' + bars.burn + ' 題' : '', bars.chill ? '冰霜減傷 ' + bars.chill + ' 次' : ''].filter(Boolean).join(' · ')}</small>}</p>}
       {!over && <small className="exam">{gradeLabel(exam)}</small>}
       <section className="desk">
         {intro ? (
@@ -276,24 +318,21 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
                 ? <span className={late ? 'clock late' : 'clock'} role="timer"><i style={{ width: `${(left / limit) * 100}%` }} /><em>{late ? '時間到' : `${Math.ceil(left)} 秒`}</em></span>
                 : <span className="soft">不限時</span>}
             </div>
-            <div className="scroll" ref={sheet} onScroll={(e) => { if (e.currentTarget.scrollTop > 8) setSlid(q.id); }}>
+            <div className="scroll" ref={sheet} inert={casting} onScroll={(e) => { if (e.currentTarget.scrollTop > 8) setSlid(q.id); }}>
               {note && <p className="note" role="status">{note}</p>}
               {live && ((hints > 0 && struck.length === 0 && s.choices.length > 2) || (tools.heal > 0 && duel.hp < PLAYER_HP)) && <div className="kit" inert={playing}>
                 {hints > 0 && struck.length === 0 && s.choices.length > 2 && <button type="button" onClick={strike}>劃掉一個<small>{free > 0 ? `免費剩 ${free} 次` : `木籤剩 ${hints} 支`}</small></button>}
-                {tools.heal > 0 && duel.hp < PLAYER_HP && <button type="button" onClick={drink}>喝熱湯<small>剩 {tools.heal}</small></button>}</div>}
+                {tools.heal > 0 && duel.hp < PLAYER_HP && <button type="button" onClick={drink}>喝熱湯<small>回 {heal(duel).hp - duel.hp} 點 · 剩 {tools.heal}</small></button>}</div>}
               <div className="question-text"><span className="question-rank">{difficultyLabel[q.difficulty]}</span>{isLost(q.id) && <span className="question-rank lost">{picked === s.answer ? '回來了' : '有東西消失了'}</span>}<Ask q={q} on={voice} done={picked !== null} className="prompt" /></div>
               {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" onLoad={() => setDrawn(q.id)} />}
               <div inert={playing} className={s.choices.every(c => c.length <= 14) ? 'brief-options' : undefined}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>
               {picked !== null && <p className="why" ref={why}>{q.explanation}{told && <><br /><b>這件事，你在〈{told}〉裡讀過。</b></>}</p>}
             </div>
-            {live && more && slid !== q.id && <p className="more" role="status">往下滑，還有選項</p>}
-            {casting && canUse(duel, 'breath') && !playing && <div className="spellbook" role="group" aria-label="選一種龍息">
-              {spells.map((b) => <button key={b} type="button" style={{ borderColor: BREATH[b].color }} onClick={() => use('breath', b)}>
-                <b style={{ color: BREATH[b].color }}>{rankOf(duel.team.arts, b) ? SPELL[b] : BREATH[b].name}{b === lacks && <em>牠缺的</em>}{duel.team.attuned?.includes(b) && <em>本命</em>}</b>
-                <span>打 {spellPower(duel.team, b, lacks)} 點，{giftText(duel.team.arts, b)}</span></button>)}</div>}
+            {live && !casting && more && slid !== q.id && <p className="more" role="status">往下滑，還有選項</p>}
+            {casting && canUse(duel, 'breath') && !playing && <SpellBook duel={duel} rules={rules} spells={spells} lacks={lacks} paused={live && !late && limit !== null} choose={b => use('breath', b)} close={() => setCasting(false)} />}
             <div className={picked === null ? 'skills' : 'skills next'}>
               {SKILLS.map((k) => (
-                <button key={k.id} type="button" className={`skill ${k.id}`} disabled={playing || !canUse(duel, k.id)} aria-expanded={k.id === 'breath' && spells.length > 1 ? casting : undefined} onClick={() => (k.id === 'breath' && spells.length > 1 ? setCasting(!casting) : use(k.id))}>{k.name}<small>★{costOf(duel.team, k.id)}</small></button>
+                <button key={k.id} type="button" className={`skill ${k.id}`} disabled={playing || !canUse(duel, k.id)} aria-expanded={k.id === 'breath' && spells.length > 1 ? casting : undefined} onClick={() => (k.id === 'breath' && spells.length > 1 ? setCasting(!casting) : use(k.id))}>{casting && k.id === 'breath' ? '收起' : k.name}<small>{short(k.id)}</small></button>
               ))}
               {picked !== null && <button type="button" className="go" disabled={playing} onClick={forward}>{duel.foeHp <= 0 || duel.hp <= 0 ? '繼續' : '下一題'}</button>}
             </div>

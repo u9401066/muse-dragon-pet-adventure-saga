@@ -388,17 +388,23 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** 先自龍口射出，再在對手身前散開。旺度增加密度，不延後命中或下一題。 */
-  private exhale(airs: readonly Breath[], combo = false): void {
+  private exhale(airs: readonly Breath[], combo = false, gifts = true): void {
     if (this.d.still) return;
     const particles = airs.map(air => ({ air, key: this.mote(air) }));
     const img = this.dragon.img, unit = this.dragon.art.endsWith('-glaze') ? .5 : 1;
+    // 只有本命合擊才附帶法術。主氣息畫在對手身邊，副氣息若有回春，另在我方冒芽。
+    const layers = (gifts ? airs : []).filter((air, i) => i === 0 || air === 'wood')
+      .map(air => spell(this, air, this.m, this.w, this.h * .93, this.sylvie.img, { x: this.foe.x, y: this.mid(this.foe) }));
     stream(this, particles, this.m, this.d.vigor, combo, this.foe.x, this.mid(this.foe), () => {
       const mouth = img.texture.key.endsWith('-breath');
       const dx0 = mouth ? (this.mouth[0] * unit - img.displayOriginX) * img.scaleX : 0;
       const dy0 = mouth ? (this.mouth[1] * unit - img.displayOriginY) * img.scaleY : -this.dragon.tall * .76;
       const c = Math.cos(img.rotation), s = Math.sin(img.rotation);
       return { x: img.x + dx0 * c - dy0 * s, y: img.y + dy0 * c + dx0 * s };
-    }, airs[0] && spell(this, airs[0], this.m, this.w, this.h * .93, this.sylvie.img, { x: this.foe.x, y: this.mid(this.foe) }));
+    }, {
+      step: t => { for (const layer of layers) layer?.step(t); },
+      destroy: () => { for (const layer of layers) layer?.destroy(); },
+    });
   }
   breath(damage: number, onHit: () => void, breath: Breath = breathOf(this.d.foe.kind)): void {
     this.pose(this.dragon, 'breath', 760, 'idle');
@@ -411,6 +417,10 @@ export class BattleScene extends Phaser.Scene {
       this.hurt(this.foe, 'breath');
       this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), air.color, 38);
     });
+  }
+  /** 只標出這次真的補回的體力，與攻擊數字分列兩側。 */
+  recover(points: number): void {
+    if (points > 0) this.label(Math.max(48, this.sylvie.img.x), this.mid(this.sylvie), '+' + points, '#316622', 28);
   }
   /** 餘火：對手身上再燒一下 */
   singe(damage: number): void {
@@ -430,7 +440,7 @@ export class BattleScene extends Phaser.Scene {
     const dim = this.add.rectangle(-20, -20, this.w + 40, this.h + 40, 0x1c0d08, 0.62).setOrigin(0).setDepth(1.5);
     this.label(this.w / 2, this.h * 0.42, title, '#8f2d1b', 34);
     this.pose(this.dragon, 'breath', 1000, 'idle'); this.pose(this.sylvie, 'windup', 520, 'idle');
-    this.exhale(airs.length ? airs : [breathOf(this.d.foe.kind)], true);
+    this.exhale(airs.length ? airs : [breathOf(this.d.foe.kind)], true, airs.length > 0);
     this.time.delayedCall(420, () => this.dash(this.sylvie, this.swordStep(), 420));
     [36, -42, 17].forEach((angle, i) => this.time.delayedCall(560 + i * 150, () => {
       const finish = i === 2;

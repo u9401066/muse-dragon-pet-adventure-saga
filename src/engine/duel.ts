@@ -97,7 +97,7 @@ const traits: Readonly<Record<string, Trait>> = {
   'prow-siren': { clue: '跟上塞壬的歌。若前兩題都答對，大招傷害減半。', effect: 'weaken', amount: 50, when: (d, i) => i === 'heavy' && d.streak >= 2 },
   'hollow-armor': { clue: '盔甲舉劍時，胸前露出空隙。牠蓄力或劈下時，合擊多打 10 點。', effect: 'combo', amount: 10, when: (_, i) => i !== 'attack' },
   'ink-wraith': { clue: '墨漬怕字連成句。從連對第三題起，每劍多打 3 點。', effect: 'slash', amount: 3, when: d => d.streak >= 2 },
-  'net-crab': { clue: '網一撒開，繩結就露出來了。這時用冰息，多打 9 點。', effect: 'breath', amount: 9, when: heavy },
+  'net-crab': { clue: '網一撒開，繩結就露出來了。這時用龍息，多打 9 點。', effect: 'breath', amount: 9, when: heavy },
   'cairn-hound': { clue: '石堆犬一口氣衝下山，回頭要數三顆石子。牠每次衝完，下一題答對多打 6 點。', effect: 'slash', amount: 6, when: after },
   'half-thunderbird': { clue: '雷鳥先閃光才打雷。蓄力那題答對，雷聲就會弱三成。', effect: 'weaken', amount: 30, when: (d, i) => i === 'heavy' && d.streak >= 1 },
   'bookworm': { clue: '書蠹吞字時肚子會亮。趁牠蓄力答對，多打 4 點。', effect: 'slash', amount: 4, when: charging },
