@@ -1960,3 +1960,247 @@
 - 立繪：neutral、smile（劇本目前只用 neutral）
 - 地圖：書庫大廳樓梯邊，站在希達旁邊
 - 外觀：`a tall shy man of fifty-three, slightly stooped broad shoulders, short sandy hair, reddened ears, grey-blue coarse coat with patched knees on his trousers, old scars of cracked skin on his hands, turning a soft cap in his fingers`
+
+### 愛瑪 `emma`
+
+走遍各地替人修燭台的人。三十六歲，女，1.63 公尺。
+
+- 臉與髮：鵝蛋臉，栗色長髮編成一條粗辮子放在左肩，鬢邊有一點蠟油；眼睛亮，眼角微微往下，看起來剛睡醒
+- 衣著：蠟黃色粗布長裙，深棕皮圍裙，藍灰色羊毛披肩；手指被蠟煙染黑，指甲剪得很短
+- 隨身物：一個磨亮的黃銅燭台，一塊擦布，腰間裝蠟油的小布袋；口袋裡一把鐵鑰匙，綁著小木牌
+- 姿態與脾氣：動作輕，說話帶笑，手閒不下來；白天記性好，晚上睡著了會走路
+- 關係：小時候住在河邊一家旅店的屋頂底下，父母開旅店；哈洛的老客人
+- 立繪：neutral、smile、surprised、gentle
+- 地圖：旅店大廳爐邊，站著。輪廓是披肩的三角形，主色蠟黃配藍灰，手上一點銅光
+- 外觀：`a gentle travelling candlestick mender, woman of thirty-six, oval face, slightly sleepy bright eyes, thick chestnut braid over her left shoulder, wax-yellow coarse linen long dress, dark brown leather apron, blue-grey wool shawl, soot-stained fingers, holding a polished brass candlestick and a cloth, small pouch at her belt`
+
+插圖 `q3-thirteenth-room--t02` 她光著腳、睜著眼睛睡著走路，表情安穩，不要畫得可怕。
+
+### 朵琳 `doreen`
+
+做了五十年買賣的老行商。七十二歲，女，1.50 公尺。
+
+- 臉與髮：小圓臉，皺紋很深，銀白短捲髮包在暗紅頭巾裡；眼睛又小又精明，眼下有很久沒睡好的影子
+- 衣著：苔綠色厚呢長外套，前面四顆銀扣，深灰長裙，棕色舊雨靴
+- 隨身物：橡木拐杖，杖頭磨得發亮；一只小包袱
+- 姿態與脾氣：身體微微往右傾，手指愛在桌上按東西；嘴快，什麼都要出價，說「謝謝」反而很慢
+- 關係：小時候和隔壁的女孩一起做枕頭，彼此只叫「隔壁的」
+- 立繪：neutral、gentle、sad、surprised
+- 地圖：旅店大廳櫃檯右邊，站著。輪廓又矮又圓，主色苔綠配暗紅頭巾
+- 外觀：`a tiny shrewd old travelling merchant woman of seventy-two, small round deeply wrinkled face, short silver curls under a dark red headscarf, tired but clever little eyes, moss-green heavy wool long coat with exactly four silver buttons, dark grey skirt, old brown rain boots, leaning on an oak walking stick, a small cloth bundle`
+
+### 康拉 `conrad`
+
+做事一板一眼的旅行抄寫士，字怎麼寫就怎麼做。二十八歲，男，1.66 公尺。（和 `summer-scribe`、書塔的抄寫士都不是同一個人。）
+
+- 臉與髮：瘦長臉，淡金色直髮剪到耳下，鼻子凍得紅紅的
+- 衣著：深紫灰短罩袍，白襯衫領子扣到最上面，袖口有墨點，少了一顆木扣子；身上裹兩條灰毯子
+- 隨身物：一捲紙、一枝炭筆
+- 姿態與脾氣：坐得很直，鞋尖對齊；常打噴嚏，看見句子沒有標點就難過
+- 關係：和多恩吵了一個早上；和灰馬變成朋友
+- 立繪：neutral、surprised、excited
+- 地圖：馬廄門口左邊，坐著或站著。輪廓是裹毯子的圓柱，主色紫灰
+- 外觀：`a thin earnest travelling scribe, man of twenty-eight, narrow face, chin-length straight pale blond hair, red cold nose, dark purple-grey short tunic with ink spots on the cuffs and one missing wooden button, white shirt buttoned to the top, two grey blankets wrapped around his shoulders, a roll of paper and a charcoal stick in his arms`
+
+### 喬恩 `jorn`
+
+旅店馬廄的馬夫，和灰馬互相看不順眼，其實很疼牠。二十歲，男，1.74 公尺。大綱第三章人物表已有的人，〈屋頂上的哨子〉〈和灰馬講條件〉也會用到。
+
+- 臉與髮：方臉，雀斑，紅棕亂髮裡夾著乾草
+- 衣著：芥末黃粗布襯衫捲起袖子，棕色吊帶長褲，褲管溼到膝蓋，厚皮靴
+- 隨身物：一條斷掉的韁繩，肩上搭著刷馬的布
+- 姿態與脾氣：老在喘氣，抓頭；說話直，做了傻事自己不知道
+- 關係：照顧灰馬；和潔米一起做事
+- 立繪：neutral、surprised
+- 地圖：這一批沒有放上地圖，只在馬廄門口的劇情裡說話
+- 外觀：`a freckled young stable hand of twenty, square face, messy red-brown hair with bits of straw, mustard-yellow coarse shirt with rolled sleeves, brown trousers with suspenders wet up to the knees, thick leather boots, holding a snapped horse rein, a grooming cloth over his shoulder`
+
+### 裴利 `perry`
+
+天沒亮就去敲窗子、叫別人起床的人。四十二歲，男，1.90 公尺。
+
+- 臉與髮：長臉，大耳朵，黑短髮梳得很平，下巴剛刮過；眼睛很有精神
+- 衣著：深青色長斗篷，長到把兩隻腳都蓋住；米色襯衫，黑長褲。右腳咖啡色皮靴，左腳一隻發亮的鐵靴（結尾換回兩隻皮靴）
+- 隨身物：一根敲窗子的細長竹竿，一只包袱
+- 姿態與脾氣：站得高高的，說話不急，最會忍笑；走路「叩，鏘」
+- 關係：一年前住過旅店；鐵靴是門邊的空盔甲借他的
+- 立繪：neutral、smile
+- 地圖：旅店大廳右下方，站著。全場最高的深青色長條
+- 外觀：`a very tall cheerful knocker-up of forty-two who wakes people before dawn, long face, big ears, neat short black hair, alert eyes, floor-length dark teal cloak, cream shirt, black trousers, a brown leather boot on his right foot and a shiny plate-armour iron boot on his left foot, a long thin window-tapping pole, a travelling bundle`
+
+### 海妲 `haida`
+
+下游養鴨子的老太太，寫信永遠只有一句話。六十六歲，女，1.60 公尺。
+
+- 臉與髮：瘦長臉，顴骨高，灰白短髮用藍布條往後綁，皮膚晒得很深，嘴角平平的
+- 衣著：灰綠色粗布長衫，褲腳捲到小腿，木底鞋，腰上掛一只裝麥子的小布袋
+- 隨身物：一根從來不用的長竹竿；身後跟著十四隻白鴨，帶頭的那隻頭頂有一撮翹起的白毛
+- 姿態與脾氣：話極少，每句五個字上下；站得直，不催人也不催鴨子；用看的，不用問的
+- 關係：佩拉的老朋友，兩人的信一長一短；相信鴨子比人懂水
+- 立繪：neutral、smile（只有嘴角動一點）、sad
+- 地圖：完成後站在池塘東邊的路旁，腳邊兩三隻鴨子。輪廓是瘦高的人加一根長竿，主色灰綠
+- 外觀：`a lean tall medieval duck keeper woman of sixty-six, long weathered tanned face, high cheekbones, short grey-white hair tied back with a blue cloth strip, calm flat mouth, grey-green rough linen tunic, trousers rolled up to the calves, wooden-soled shoes, small grain pouch on her belt, holding a long bamboo pole, white ducks at her feet`
+
+### 魯伯 `rupert`
+
+坐在溪邊收麥稈的人，過溪一次收一根，為的是讓人把手伸出來。五十五歲，男，1.72 公尺。忘了家鄉渡口的名字，記起小時候幫爹扶客人下船。
+
+- 臉與髮：方臉，晒得黑紅，眼角很多笑紋，花白短鬍子，頭髮剪得很短
+- 衣著：褪色的靛藍粗布短褂，袖口常黏著一小截麥稈，寬草帽，長褲捲到膝蓋，草鞋
+- 隨身物：一張矮凳，一只插滿麥稈的籃子，一本邊角捲起的過溪簿
+- 姿態與脾氣：坐著等人，先伸出一隻手，手心朝上；話短、正經，不覺得自己做了什麼好事；膝蓋不好，不肯讓人扶
+- 關係：羅文勸不動他；和希爾薇互相牽過一次手
+- 立繪：neutral、surprised、sad、smile
+- 地圖：池塘東岸 `[7,19]`，坐在矮凳上，一隻手伸出來。輪廓是戴寬草帽坐著的人，主色靛藍配麥稈黃
+- 外觀：`a sturdy medieval man of fifty-five sitting on a low stool by a stream, square sun-browned face, deep laugh lines, short salt-and-pepper beard, wide straw hat, faded indigo short work jacket, trousers rolled to the knees, straw sandals, one open palm held out, a basket full of straw stalks beside him`
+
+### 米洛 `milo`
+
+佩拉廚房的新學徒，才來八天，抱著鹽袋看青蛙，把整袋鹽打翻在溪邊沙地上。十三歲，男，1.48 公尺。
+
+- 臉與髮：瘦臉，大耳朵，鼻尖沾沙，亂亂的紅棕色捲髮，門牙有一條小縫
+- 衣著：太大的廚房白圍裙，帶子在腰上繞了兩圈，米色襯衫袖子捲起，棕色短靴
+- 隨身物：圍裙口袋裡一張皺皺的紙，一只空碗
+- 姿態與脾氣：嘴快、愛數數，慌的時候會大喊「快好了」；做錯了自己寫下來，自己去說
+- 關係：佩拉的學徒；把最後一粒沙取名叫「一千零四」
+- 立繪：neutral、surprised、sad、excited
+- 地圖：先趴在池塘西北邊的沙地 `[3,18]`，完成後站在大廳靠廚房一側 `[10,6]`。輪廓是瘦小的人穿一件過大的圍裙，主色白配紅棕
+- 外觀：`a skinny medieval kitchen apprentice boy of thirteen, thin face, big ears, messy reddish-brown curls, small gap between his front teeth, sand on the tip of his nose, oversized white kitchen apron wrapped twice around his waist, cream shirt with rolled sleeves, short brown boots, holding an empty bowl`
+
+### 康納 `conner`
+書庫查地名的小吏，四十一歲，男，1.72 公尺。〈查無此地〉的託付人。
+- 臉與髮：長臉，深棕色短髮分得很直，鬢角剛有幾根白的；眼睛因為常看小字而微微瞇著。
+- 衣著：洗得很乾淨的灰綠色長袍，袖口套著棕色布袖套；領口扣到最上面一顆。
+- 隨身物：腰帶上掛三枚木頭印章，第三枚磨得又圓又滑；一塊擦印章的軟布。
+- 姿態與脾氣：背規矩背得很順，說到自己就停下來。查東西極認真，怕說「不知道」。
+- 關係：查了十五年寇爾的信，見過他本人一天，沒有問他是誰。
+- 立繪：需要，三種表情（平常、難過、驚訝）。
+- 地圖：現用 `clerk`，可直接沿用。
+- 外觀：a lean 41-year-old medieval archive clerk, long face, neat side-parted dark brown hair greying at the temples, slightly squinting eyes, clean grey-green robe buttoned to the collar, brown sleeve covers, three wooden stamps hanging from his belt, one worn smooth, careful upright posture, storybook style
+
+### 安芙 `anfe`
+書庫的廚娘，三十八歲，女，1.60 公尺。〈靠窗的那張桌子〉。
+- 臉與髮：圓臉，栗色頭髮用藍布巾包起來，額頭常沾麵粉；眼睛亮，眼角有細紋。
+- 衣著：米色襯衫捲到手肘，藏青色裙子，白色大圍裙，口袋很深。
+- 隨身物：圍裙口袋裡一把小刀，刀柄纏藍線。
+- 姿態與脾氣：手一直在忙，話說到要緊的地方就去關窗子、擺齊東西。
+- 關係：萊斯的妹妹。記得哥哥和家裡的樣子，不記得家在哪裡。
+- 立繪：需要，三種表情（平常、溫柔、驚訝）。
+- 地圖：現用 `innkeeper`，應改成藍頭巾白圍裙的廚娘。
+- 外觀：a sturdy 38-year-old medieval kitchen cook, round face, chestnut hair under a blue headscarf, flour on her forehead, cream shirt rolled to the elbows, navy skirt, large white apron with deep pockets, small knife with blue-thread handle in the pocket, storybook style
+
+### 奇普 `chip`
+跑遍王國的信使，三十二歲，男，1.76 公尺。〈從第二個彎數起〉的託付人。
+- 臉與髮：瘦臉，曬得很黑，亂翹的黑色短髮，笑起來露出一顆歪牙。
+- 衣著：芥末黃短斗篷，灰色長褲，靴子一隻新一隻舊；軟帽裡藏著地址簿。
+- 隨身物：鼓鼓的皮信袋，一本給汗水泡皺的小簿子。
+- 姿態與脾氣：站著也在原地走來走去，嗓門大，嘴硬，笑得快。
+- 關係：不知道自己從哪裡來，只記得一個沒有街名的地址。
+- 立繪：需要，三種表情（平常、興奮、驚訝）。
+- 地圖：現在借用 `messenger` 立牌；正式立牌請用 `chip`。
+- 外觀：a wiry sun-tanned 32-year-old medieval messenger, messy short black hair, crooked-tooth grin, mustard yellow short cape, grey trousers, mismatched boots, soft cap, bulging leather satchel, small wrinkled notebook in hand, restless pose, storybook style
+
+### 瓊安 `joan`
+
+（劇本借用 `elder`，會和墨婆婆的立繪撞臉）
+
+從前替書塔倒字紙簍，現在擺攤賣好運字條。六十六歲，女，1.48 公尺。大綱裡叫珮拉。
+
+- 臉與髮：小圓臉，皺紋往上翹，眼睛很亮；灰白短髮用一條藍布巾包起來
+- 衣著：深褐色粗布裙，補過的灰披肩；右手袖口有一圈墨漬
+- 隨身物：腰間的小錢袋、一把壓字條的小石子
+- 姿態與脾氣：背挺得很直，嘴快，心裡有事就擦東西
+- 關係：孫子艾利；大書記不認識她
+- 立繪：neutral、surprised、sad、smile
+- 地圖：水井左邊的油布底下，站在木箱後面。矮小、藍頭巾
+- 外觀：`a tiny upright old woman of sixty-six, round wrinkled face with bright eyes, short grey hair wrapped in a blue kerchief, dark brown homespun dress, patched grey shawl, ink stain around her right cuff, small coin pouch at her belt`
+
+### 艾利 `eli`
+
+（借用 `boy`）
+
+瓊安的孫子，來考抄寫行會的學徒試。十四歲，男，1.62 公尺。
+
+- 臉與髮：瘦臉，黑色捲髮壓在帽子底下，眉頭常皺著
+- 衣著：短了一截的灰外套，褐色軟帽，帽子裡貼著一張小字條
+- 隨身物：一支筆、一小瓶墨
+- 姿態與脾氣：手會發抖；話少，說出來很好笑
+- 關係：奶奶瓊安
+- 立繪：neutral、smile
+- 地圖：不在地圖上
+- 外觀：`a lanky fourteen-year-old boy with curly black hair under a soft brown cap, thin face, slightly furrowed brows, grey jacket too short at the wrists, ink-stained fingers`
+
+### 圖克 `took`
+
+（借用 `man`）
+
+車夫，開一間小車行。四十歲，男，1.85 公尺。
+
+- 臉與髮：寬臉，曬紅的鼻子，褐色短鬍子
+- 衣著：皮背心，捲起袖子的麻布衫，高筒靴
+- 隨身物：馬刷、木桶；旁邊一匹灰馬，耳朵常往後倒
+- 姿態與脾氣：愛吹口哨，什麼都相信；肯認錯
+- 關係：下個月有個十五歲的新夥計
+- 立繪：neutral、surprised
+- 地圖：石板路南端。高大、皮背心，灰馬可畫在身後
+- 外觀：`a big cheerful carter of forty, broad sunburnt face, short brown beard, leather waistcoat over a rolled-sleeve linen shirt, tall boots, holding a horse brush`
+
+### 西蒙 `simon`
+
+（借用 `boy`）
+
+諾拉隔壁桌的學徒。十二歲，男，1.45 公尺。第四幕課卷裡已經有他的名字。
+
+- 臉與髮：尖下巴，淺棕色瀏海蓋住半邊眉毛；一緊張耳朵就通紅
+- 衣著：書庫學徒的綠袍子，袖子太長
+- 隨身物：一張溼溼的紙、一支很細的筆（醋瓶留在書桌上）
+- 姿態與脾氣：肩膀縮著，不敢當面說話；觀察很細
+- 關係：和諾拉坐了兩年隔壁；討厭洋蔥
+- 立繪：neutral、surprised、smile
+- 地圖：菜圃左邊，蹲在紫甘藍後面
+- 外觀：`a shy twelve-year-old apprentice boy, pointed chin, light brown fringe covering one eyebrow, bright red ears, green scribe apprentice robe with sleeves too long, hiding a damp slip of paper behind his back`
+
+### 索恩 `thorne`
+
+（借用 `smith`）
+
+賣墨的行商。五十歲，男，1.75 公尺。
+
+- 臉與髮：方臉，濃黑的八字鬍，兩端沾著墨
+- 衣著：紫褐色長背心，口袋插滿小瓶子
+- 隨身物：兩個樣品瓶，一灰一黑
+- 姿態與脾氣：嗓門極大，好面子；聽到「賠」字就裝忙
+- 關係：徒弟帕克、吉兒
+- 立繪：neutral、surprised、smile
+- 地圖：菜圃右邊，墨車旁。大鬍子、滿口袋瓶子
+- 外觀：`a loud ink pedlar of fifty, square face, thick black moustache with ink-dipped tips, plum-brown long waistcoat with small bottles in every pocket, holding one grey and one black ink bottle`
+
+### 帕克 `parker`
+
+（借用 `boy`）
+
+索恩的徒弟。十五歲，男，1.60 公尺。
+
+- 臉與髮：圓臉，亂翹的紅褐色短髮，眼睛底下兩團黑眼圈
+- 衣著：沾滿煙粉的灰圍裙
+- 隨身物：圍裙口袋裡幾張摺皺的紀錄
+- 姿態與脾氣：老實，一直打呵欠
+- 關係：師妹吉兒（十三歲，沒有立繪，只在旁白出現：黑色短辮、灰圍裙）
+- 立繪：neutral、sleepy
+- 地圖：墨車車輪旁，蹲著
+- 外觀：`an honest fifteen-year-old ink-maker's apprentice, round face, messy reddish-brown hair, dark circles under his eyes, grey apron smudged with soot powder, yawning`
+
+### 華特 `walter`
+
+（借用 `shipwright`）
+
+做秤的老師傅，後來改做湯匙。七十四歲，男，1.66 公尺。
+
+- 臉與髮：長臉，灰白的濃眉，稀疏白髮
+- 衣著：乾淨的舊皮圍裙，深綠外套，手上捏著一頂扁帽
+- 隨身物：背架，上面掛著木湯匙；右手拇指中央有一個硬繭
+- 姿態與脾氣：很客氣，先懷疑自己；說話以前會先練習
+- 關係：書庫廚房那桿秤是他做的
+- 立繪：neutral、sad、smile
+- 地圖：大門臺階左邊，對著石柱。扁帽、背架
+- 外觀：`a courteous old scale-maker of seventy-four, long face, bushy grey eyebrows, thin white hair, dark green coat over a clean worn leather apron, flat cap held in both hands, pack frame with wooden spoons`

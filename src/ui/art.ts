@@ -26,6 +26,8 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   雷鳥: 'half-thunderbird-restored',
   馬提: 'matty', 露卡: 'luca', 盧登: 'ludden', 林妮: 'linnie', 芙莉: 'flory', 安瑟: 'ansel', 漢娜: 'hannah', 歐洛: 'orlo', 馬汀: 'martin', 希達: 'hilda', 雷蒙: 'raymond', 伯蘭: 'berland',
   疊歪的舊錫杯: 'tankard-imp-blank', 數人頭的小妖: 'tankard-imp-restored', 橫在路上的老樹人: 'old-treant-blank', 讓路的老樹人: 'old-treant-restored', 守信的木箱: 'chest-mimic-blank', 守信箱: 'chest-mimic-restored',
+  愛瑪: 'emma', 朵琳: 'doreen', 康拉: 'conrad', 喬恩: 'jorn', 裴利: 'perry', 海妲: 'haida', 魯伯: 'rupert', 米洛: 'milo', 康納: 'conner', 安芙: 'anfe', 奇普: 'chip', 瓊安: 'joan', 艾利: 'eli', 圖克: 'took', 西蒙: 'simon', 索恩: 'thorne', 帕克: 'parker', 華特: 'walter',
+  抱著菜葉的老樹人: 'old-treant-blank', 蹲在水邊的老樹人: 'old-treant-blank', 老樹人: 'old-treant-restored', 空盔甲: 'hollow-armor-restored', 池邊的老樹人: 'old-treant-restored', 守著椅子的空盔甲: 'hollow-armor-blank', 習字帖的書頁: 'loose-page-restored', 印章盒: 'chest-mimic-restored',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
 /** 沒有這個表情時，依序改用相近的 */

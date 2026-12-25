@@ -10,6 +10,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { questSchema, storyChapterSchema, zoneSchema, type Quest, type StoryNode, type Zone, type ZoneObject } from '../src/content/schema.ts';
 import { gatesOf, nearest, present, reachable, roomZone, standTiles, tileAt, TILE } from '../src/engine/map.ts';
+import { printsAlong } from '../src/engine/trail.ts';
 import { codeOf, entries, idOf, outlines, scripts as written } from './quest-progress.ts';
 import { dress, stateOf } from '../src/engine/quest.ts';
 import { defaultSave } from '../src/save/types.ts';
@@ -106,7 +107,11 @@ function checkScene(zone: Zone, active: readonly Quest[], owner: (id: string) =>
       const spots = standTiles(o).filter((c) => way.has(c.join(',')));
       if (spots.length && !spots.some(([c, r]) => nearest(map.objects, gates, (c + 0.5) * TILE, (r + 0.5) * TILE, new Set([o.id])) === o)) out.push({ where: name, what: `站在「${o.name}」旁邊，按鈕卻不是它（任務目標）`, ...tag(o) });
     }
-    if (!room) for (const q of active) for (const b of q.beats) if (b.trail) for (const c of b.trail.way) if (!way.has(c.join(','))) out.push({ where: name, what: `〈${q.title}〉的線索經過 [${c}]，那裡被擋住了`, quest: q.questId });
+    // 轉折點與中間的每一個腳印都要踩得到
+    if (!room) for (const q of active) for (const b of q.beats) if (b.trail) {
+      const steps = [...b.trail.way, ...printsAlong(b.trail.way).map((p) => [Math.floor(p.x / TILE), Math.floor(p.y / TILE)] as const)].map((c) => c.join(','));
+      for (const c of new Set(steps)) if (!way.has(c)) out.push({ where: name, what: `〈${q.title}〉的線索經過 [${c}]，那裡被擋住了`, quest: q.questId });
+    }
     const people = map.objects.filter((o) => o.kind === 'npc');
     for (const [i, o] of people.entries()) if (people.findIndex((e) => e.name === o.name) !== i) out.push({ where: name, what: `「${o.name}」同時出現兩次`, ...tag(o) });
     return { way, taken };
