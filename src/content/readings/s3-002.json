@@ -1,0 +1,89 @@
+{
+  "readingId": "s3-002",
+  "grade": 3,
+  "genre": "notice",
+  "title": "Who Is Taking My Fish?",
+  "found": "三燈港晒魚架後面的牆上，四個角都用魚骨頭釘著",
+  "source": {
+    "kind": "original"
+  },
+  "text": "To all ships in the harbor:\n\nEvery night, ten fish are on ten hooks.\nEvery morning, I see nine.\n\nIt is not my dad. He does not like fish.\nIt is not the bird. The bird sleeps at night.\nLook! Small wet footprints!\nOne, two, three, four feet!\n\nDear thief, please stay home tonight.\nTomorrow is my mom's birthday.\nI need ten fish for her pie!\n\nNell, the Fish House",
+  "translation": "給港口裡所有的船：\n\n每天晚上，十條魚掛在十個鉤子上。\n每天早上，我只看到九條。\n\n不是我爸爸。他不喜歡吃魚。\n不是那隻鳥。鳥晚上要睡覺。\n你看！有溼溼的小腳印！\n一、二、三、四，四隻腳！\n\n親愛的小偷，今天晚上請待在家裡。\n明天是我媽媽的生日。\n我要用十條魚做派給她！\n\n晒魚屋的妮兒",
+  "glossary": [
+    {
+      "word": "harbor",
+      "meaning": "港口，船停下來的地方"
+    },
+    {
+      "word": "hooks",
+      "meaning": "掛東西用的鉤子"
+    },
+    {
+      "word": "footprints",
+      "meaning": "腳印"
+    },
+    {
+      "word": "thief",
+      "meaning": "小偷"
+    },
+    {
+      "word": "pie",
+      "meaning": "派，把餡料包起來的點心"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s3-002-1",
+      "level": "retrieve",
+      "prompt": "每天早上，Nell 的魚有什麼變化？",
+      "choices": [
+        "十條都不見了",
+        "九條不見了",
+        "多了一條",
+        "少了一條"
+      ],
+      "answer": 3,
+      "explanation": "晚上是 “ten fish are on ten hooks”，早上是 “I see nine”。十條變成九條，就是少了一條。nine 是「剩下九條」，不是「不見了九條」。"
+    },
+    {
+      "id": "read-s3-002-2",
+      "level": "retrieve",
+      "prompt": "Nell 怎麼知道不是爸爸拿的？",
+      "choices": [
+        "He sleeps at night.",
+        "He does not like fish.",
+        "He has four feet.",
+        "He is not in the harbor."
+      ],
+      "answer": 1,
+      "explanation": "她寫著 “It is not my dad. He does not like fish.”。晚上要睡覺的是鳥，那是另外一句：“The bird sleeps at night.”。"
+    },
+    {
+      "id": "read-s3-002-3",
+      "level": "infer",
+      "prompt": "照著腳印來看，小偷最可能是誰？",
+      "choices": [
+        "一隻四腳的小動物",
+        "四個人一起來",
+        "一隻溼掉的鳥",
+        "沒穿鞋的爸爸"
+      ],
+      "answer": 0,
+      "explanation": "腳印是 “Small wet footprints!”，數一數有 “four feet”。又小、又有四隻腳，最像一隻小動物。要是四個人，會有八隻腳，也不會那麼小；鳥只有兩隻腳。"
+    },
+    {
+      "id": "read-s3-002-4",
+      "level": "interpret",
+      "prompt": "Nell 寫這張紙，最希望小偷做什麼？",
+      "choices": [
+        "把九條魚都還給她",
+        "來和媽媽一起吃派",
+        "今天晚上先不要來",
+        "幫她多抓幾條魚"
+      ],
+      "answer": 2,
+      "explanation": "她說 “please stay home tonight”，因為 “I need ten fish for her pie!”，今天晚上不能再少一條。九條是還在架子上的魚，不是被拿走的魚。"
+    }
+  ],
+  "status": "verified"
+}

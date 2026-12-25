@@ -1,6 +1,6 @@
 /** 天色只管光影，與答題限時、存檔、失名事件各自獨立。 */
 export const skies = [
-  ['auto', '隨旅程'], ['dawn', '清晨'], ['day', '白晝'], ['dusk', '黃昏'], ['night', '夜晚'],
+  ['auto', '跟著旅程變'], ['dawn', '清晨'], ['day', '白天'], ['dusk', '黃昏'], ['night', '夜晚'],
 ] as const;
 export type Sky = typeof skies[number][0];
 const hours = { dawn: 6.5, day: 12, dusk: 17.75, night: 23 };

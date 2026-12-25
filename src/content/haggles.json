@@ -20,11 +20,11 @@
       "prompt": "芬恩要你做什麼？",
       "choices": [
         "打開窗戶",
-        "穿上外衣",
+        "穿上外套",
         "打一桶水"
       ],
       "answer": 1,
-      "explanation": "Put on 是「穿上」，coat 是「外衣」。"
+      "explanation": "Put on 是「穿上」，coat 是「外套」。"
     },
     {
       "id": "haggle-low-03",

@@ -9,3 +9,5 @@
    - 長路的路邊故事（可一次給好幾則）：`GAME=http://localhost:4180/ node <repo>/scripts/play/tale.cjs <故事 id>…`
 
 需要 Playwright 與 Chromium。輸出出現 `ERR`、`✗`、`卡住` 就是有問題。同時跑超過兩個，畫面會慢到誤判。
+
+腳本靠這些名稱找東西，改介面時要一起改：行動按鈕 `.act`、任務列 `.hud`、小地圖 `.mini`、旅伴 `.pals`、面板右上的「闔上」，以及「帶路」「停下」「手札」「離開」。

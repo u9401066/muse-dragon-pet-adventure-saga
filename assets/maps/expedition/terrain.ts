@@ -36,7 +36,7 @@ const { sin, cos, abs, floor, ceil } = Math;
 
 // 河心、潮線、橋頭共用同一套座標。山區在崖口上游收束，下游再舒展。
 // 舊河原北流入主河，三燈灣南流入海，其他小溪順坡向南。
-function crossings(r:number, left:number, right:number) {
+export function crossings(r:number, left:number, right:number) {
   const list:number[]=[];
   for (let n=floor(left/2400); n<=floor(right/2400); n++) {
     const cx = n*2400 + 1570 + 645*sample(n,r,111);

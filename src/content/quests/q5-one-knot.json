@@ -1,0 +1,896 @@
+{
+  "questId": "q5-one-knot",
+  "title": "半夜誰划船",
+  "curriculum": [
+    "英 Ac-III-4",
+    "英 Ad-III-2",
+    "英 D-III-1",
+    "英 D-III-3",
+    "自 INe-III-1"
+  ],
+  "grade": 5,
+  "thread": "daily",
+  "status": "published",
+  "zone": "turnback-reef",
+  "giver": "海菈",
+  "note": "芬恩和洛可同住一艘小船。兩個人都說自己半夜沒有划船，可是船每隔幾天就自己跑到海灣另一邊，海上還留著一條藍光。",
+  "needs": [
+    "done:m5-how-long-dark"
+  ],
+  "cast": {
+    "hella": "海菈",
+    "finn": "芬恩",
+    "rocco": "洛可",
+    "leo": "里歐",
+    "bill": "比爾",
+    "dorrie": "朵兒"
+  },
+  "beats": [
+    {
+      "object": "hella",
+      "at": "a01",
+      "until": "b01",
+      "objective": "碼頭那邊有兩個人用海語大吵。去問問海菈，他們在吵什麼"
+    },
+    {
+      "object": "leo",
+      "at": "b01",
+      "until": "e01",
+      "objective": "里歐在燈臺上看過海面的藍光，還留了紀錄。上小燈臺去問他"
+    },
+    {
+      "object": "ok-boat",
+      "at": "e01",
+      "until": "c01",
+      "objective": "從燈臺下來，先去看那艘小船。趁現在退潮，船就停在碼頭左邊的石頭上"
+    },
+    {
+      "object": "ok-rocco",
+      "at": "c01",
+      "until": "d01",
+      "objective": "船上還有一本每晚都寫的簿子。到碼頭北邊找洛可，請他借你看"
+    },
+    {
+      "object": "flagpole",
+      "at": "d01",
+      "objective": "天黑了，大家要用一艘空船試試看。到旗桿旁邊，站在繩子後面看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ok-rocco",
+      "kind": "npc",
+      "sprite": "sailor",
+      "name": "洛可",
+      "at": [
+        21,
+        18
+      ]
+    },
+    {
+      "id": "ok-boat",
+      "kind": "clue",
+      "sprite": "boat-hull",
+      "name": "芬恩和洛可的小船",
+      "at": [
+        14,
+        20
+      ],
+      "talk": [
+        "船桅上釘著一張規矩，用海語寫的。第一條寫得最大：“Always tie the boat with two knots.”",
+        "船裡兩張小床，一張鋪得很整齊，一張上面全是帽子。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "ok-rocco",
+      "ending": "one-each",
+      "talk": [
+        "「我綁一個，他綁一個。」這樣就永遠都是兩個結。要是我只綁一個就跑，那剛剛好！",
+        "芬恩昨天睡得好熟，還說夢話，說他的魚一條賣兩枚銅幣。我在夢裡聽到有人殺價。"
+      ]
+    },
+    {
+      "object": "ok-rocco",
+      "ending": "soup-by-boat",
+      "talk": [
+        "海菈的湯，現在用桶子提到碼頭來。她說要先看見兩個結，才肯掀蓋子。",
+        "“Always, always, always.” 我每天綁繩子的時候念三遍。念得比我的帽子還要多。"
+      ]
+    },
+    {
+      "object": "tide-board",
+      "talk": [
+        "粉筆字的最底下多了一行：「我問你有沒有做，不要回答『通常有』。」旁邊畫著兩個結。",
+        "海菈婆婆說，星子水再過幾天就沒有了。今年來得晚，也走得晚。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "碼頭邊有兩個人在大吵，一個是芬恩，一個是洛可。洛可是賣帽子的海民，頭上疊著六頂帽子，每吼一句，最上面那頂就晃一下。這個夏天，他們合租了一艘小船，白天做生意，晚上一起睡在船上。",
+      "en": "Finn and Rocco are shouting. They share a small boat this summer.",
+      "listen": "share",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "rocco",
+      "expr": "determined",
+      "text": "“You always row at night! Always!”",
+      "en": "You always row at night! Always!",
+      "listen": "always",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "determined",
+      "text": "“I never row at night! You always do!”",
+      "en": "I never row at night! You always do!",
+      "listen": "never",
+      "next": "a03b"
+    },
+    "a03b": {
+      "type": "line",
+      "speaker": "rocco",
+      "text": "“You row, and then you sleep like a baby! Look at my eyes! I am tired!”",
+      "en": "You row, and then you sleep like a baby! Look at my eyes!",
+      "listen": "baby",
+      "next": "a03c"
+    },
+    "a03c": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Your eyes? Look at MY eyes!”",
+      "en": "Your eyes? Look at my eyes!",
+      "listen": "eyes",
+      "next": "a03d"
+    },
+    "a03d": {
+      "type": "narration",
+      "text": "兩個人的臉越靠越近，近到帽子掉下來一頂，誰也沒有去撿。補網的人、賣海帶餅的人都停下來看。沒有人聽得懂他們在說什麼，可是每個人都看得出來，再這樣下去，今天的魚沒有人賣了。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "平常他們都說我們的話，一生氣就只會說海語。我一句也聽不懂，只聽得出來，兩個人都在罵對方。你聽得懂嗎？",
+      "en": "They speak their own language when they are angry. Can you understand them?",
+      "listen": "understand",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "你告訴海菈，兩個人都說是對方半夜把船划出去。海菈的臉色馬上變了。村子裡的規矩是天黑以後誰都不准下水，因為晚上看不見礁石，船一撞就破。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "hella",
+      "expr": "determined",
+      "text": "那不是吵架的小事，會出大事的。他們來了二十天，有三個早上，我都看到綁船的繩子整條是溼的。要是查不出是誰，明天中午漲潮，兩個人都得把船開走。",
+      "en": "No one may row at night. It is too dangerous. If we cannot find out who did it, they must both leave tomorrow.",
+      "listen": "dangerous",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是他們兩個都說不是自己。其中一定有一個人在說謊！",
+      "en": "They both say no. So one of them is lying!",
+      "listen": "lying",
+      "next": "a07b"
+    },
+    "a07b": {
+      "type": "line",
+      "speaker": "dorrie",
+      "text": "說不定是礁石那邊的船首像！她晚上唱歌，船聽到了，就自己跑過去！",
+      "en": "Maybe the boat heard a song and went there by itself!",
+      "listen": "song",
+      "next": "a07c"
+    },
+    "a07c": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "她要是真的叫得動船，第一艘走掉的，會是里歐那艘漏水的。不要亂猜，先看他們自己怎麼說。",
+      "en": "Do not guess. Let us see what they said.",
+      "listen": "guess",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "比爾抱著他的木板跑過來。昨天，他跟著奶奶去問過話，芬恩和洛可用海語回答，他聽不太懂意思，可是海語的字母他都會拼，就一個字一個字記下來，又把船桅上釘的規矩也抄了一份。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "船上的規矩",
+      "text": "【RULES OF OUR BOAT】 Finn and Rocco\n1. Always tie the boat with two knots. One knot is never enough.\n2. We take turns. One man ties the boat and writes the night book. The next night, the other man does it.\n3. We usually sleep on the boat. We sometimes sleep on the beach when it is hot.\n4. We never row at night.\n5. Finn usually cooks. Rocco sometimes cooks, and then we are both sad.\n\n【HELLA ASKED THREE QUESTIONS】\n“Do you row at night?”\nFinn: “Never.”　Rocco: “Never!”\n“Do you sleep on the boat?”\nFinn: “Usually.”　Rocco: “Usually.”\n“Do you tie two knots?”\nFinn: “Always.”　Rocco: “Usually.”\n\n（奶奶問我，他們怎麼說。芬恩大叔幫忙翻譯，他說：「兩個人都說有。」　比爾）",
+      "glossary": [
+        {
+          "word": "tie",
+          "meaning": "綁"
+        },
+        {
+          "word": "knots",
+          "meaning": "繩子打的結"
+        },
+        {
+          "word": "take turns",
+          "meaning": "輪流"
+        },
+        {
+          "word": "enough",
+          "meaning": "足夠"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-one-knot-p01-1",
+          "level": "retrieve",
+          "prompt": "Who ties the boat at night?",
+          "choices": [
+            "Finn does it every night.",
+            "Rocco does it every night.",
+            "They take turns, one night each.",
+            "Hella does it for them."
+          ],
+          "answer": 2,
+          "explanation": "第二條寫著：“We take turns.” 後面說，一個人今天綁船、寫簿子，“The next night, the other man does it.” 第二天換另一個人。"
+        },
+        {
+          "id": "q5-one-knot-p01-2",
+          "level": "infer",
+          "prompt": "How often do they sleep on the beach?",
+          "choices": [
+            "Every night, because the boat is small.",
+            "On some nights, when it is hot.",
+            "On most nights, when it is hot.",
+            "Never, because of the rules."
+          ],
+          "answer": 1,
+          "explanation": "“We sometimes sleep on the beach when it is hot.” sometimes 是有時候，不是每次，也不是從來沒有。大部分的晚上他們睡在船上，那一句用的是 usually。"
+        },
+        {
+          "id": "q5-one-knot-p01-3",
+          "level": "interpret",
+          "prompt": "第五條說，洛可煮飯的時候 “we are both sad”。寫這一條的人是什麼意思？",
+          "choices": [
+            "洛可煮飯的時候會想家",
+            "兩個人都不喜歡吃魚",
+            "船上沒有東西可以煮",
+            "洛可煮的東西很難吃"
+          ],
+          "answer": 3,
+          "explanation": "平常是芬恩煮，洛可只是有時候煮，一煮兩個人都難過，連洛可自己也在內。這是在開玩笑，說他煮得不好吃。"
+        },
+        {
+          "id": "q5-one-knot-p01-4",
+          "level": "evaluate",
+          "prompt": "芬恩告訴海菈：「兩個人都說有。」拿木板上的三個回答比一比，這句翻譯哪裡不夠清楚？",
+          "choices": [
+            "有一題，兩個人的回答其實不一樣",
+            "有一題，洛可根本沒有回答",
+            "三題裡面，沒有一題兩個人說得一樣",
+            "芬恩把自己的回答和洛可的對調了"
+          ],
+          "answer": 0,
+          "explanation": "前兩題，兩個人回答的字一樣。第三題問有沒有綁兩個結，芬恩說 “Always.”，洛可說 “Usually.”，都翻成「有」，這個差別就不見了。"
+        }
+      ],
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "我是照實翻的啊，always 是有，usually 也是有，差不多嘛。反正我從來沒有在晚上划船，他半夜划船才是大事！",
+      "en": "“Always” or “usually,” it is almost the same. But I did not row at night!",
+      "listen": "almost",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "bill",
+      "text": "里歐叔叔晚上在燈臺上，海灣他全都看得到。他說這幾天晚上，海面上有一條藍色的光，從碼頭一直畫到外面去。",
+      "en": "Leo watches the sea at night. He saw a blue line on the water.",
+      "listen": "line",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "小燈臺的燈室裡，里歐正在擦玻璃。他攤開一本厚簿子，用沾了油的手指翻到最後幾頁，比爾畫的圖也夾在裡面。窗戶外面就是整個海灣，芬恩他們的小船看起來只有指甲那麼大。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "leo",
+      "text": "這幾天晚上有星子水，今年來得比較晚。海水裡有很小很小的東西，小到眼睛看不見。水不動，它們就不亮；水一被碰到，它們就亮一下，藍藍的。",
+      "en": "At night, the sea is full of very small living things. When something touches the water, they shine blue.",
+      "listen": "touches",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "所以星星掉到海裡了！可以撈一桶回家放在床邊嗎？",
+      "en": "Can I take some home in a bucket?",
+      "listen": "bucket",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "leo",
+      "expr": "smile",
+      "text": "不要撈，牠們離開海就活不成了。站在岸上看就好。你記得一件事，不去碰，水就不會亮。所以晚上海上有藍光，就是有東西在動。",
+      "en": "No, they cannot live in a bucket. Just watch. If you see blue light, something is moving.",
+      "listen": "moving",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "里歐的燈房簿子",
+      "text": "【第十三夜到第十五夜】海面全黑，沒有船，也沒有風。\n\n【第十六夜】半夜退潮，海上出現一條藍線，從碼頭慢慢往外畫，到蘑菇石附近停住。藍線前面有一個黑影，像是芬恩他們的小船。船上沒有點燈。\n天快亮的時候開始漲潮，藍線又慢慢往回走。早上，小船好好地靠在碼頭邊。\n\n【第十七夜】海面全黑。\n\n【第十八夜】又有藍線，也是半夜退潮的時候出去，漲潮的時候回來。比爾陪我看燈，看到一半睡著了，我把他叫起來畫圖。\n\n【第十九夜】海面全黑。\n\n【第二十夜】昨天晚上，第三次。\n這次我還看到一個漁夫在岸邊洗槳。槳往水裡一放，藍光就啪地亮起一團，拿起來就沒有了。他洗了五下，亮了五團。\n\n【比爾畫的圖】藍線只有一條，細細長長的，中間沒有斷，兩旁什麼也沒有。\n（我想把它畫得漂亮一點，里歐叔叔說不行，看到什麼就畫什麼。）",
+      "glossary": [
+        {
+          "word": "蘑菇石",
+          "meaning": "海灣裡一塊像蘑菇的礁石"
+        },
+        {
+          "word": "漲潮",
+          "meaning": "海水慢慢升高"
+        },
+        {
+          "word": "退潮",
+          "meaning": "海水慢慢退下去"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-one-knot-p02-1",
+          "level": "retrieve",
+          "prompt": "哪幾個晚上出現藍線？",
+          "choices": [
+            "第十三、十四、十五夜",
+            "第十六、十八、二十夜",
+            "第十六、十七、十八夜",
+            "第十七、十九、二十夜"
+          ],
+          "answer": 1,
+          "explanation": "簿子寫著第十六夜有一條藍線，第十八夜「又有藍線」，第二十夜是「第三次」。中間的第十七夜和第十九夜，都是「海面全黑」。"
+        },
+        {
+          "id": "q5-one-knot-p02-2",
+          "level": "infer",
+          "prompt": "小船往外走和回來的時間，跟什麼一樣？",
+          "choices": [
+            "跟燈臺點燈和熄燈的時間一樣",
+            "跟芬恩起床和睡覺的時間一樣",
+            "跟海水退潮和漲潮的時間一樣",
+            "跟比爾醒來和睡著的時間一樣"
+          ],
+          "answer": 2,
+          "explanation": "藍線是「半夜退潮的時候出去，漲潮的時候回來」。海水往外流，船就往外；海水往回流，船就往回。"
+        },
+        {
+          "id": "q5-one-knot-p02-3",
+          "level": "infer",
+          "prompt": "如果有人用槳划那艘船，比爾的圖上應該還會多出什麼？",
+          "choices": [
+            "船旁邊一團一團的亮點",
+            "船後面更粗的一條黑影",
+            "碼頭上的一盞燈",
+            "第二艘小船的影子"
+          ],
+          "answer": 0,
+          "explanation": "槳每碰一次水，就會「啪地亮起一團」，洗五下就亮五團。要是有人划船，細線旁邊應該會有一團一團的光。可是圖上「兩旁什麼也沒有」。"
+        }
+      ],
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "bill",
+      "text": "我畫的時候就覺得哪裡怪怪的。別人划船回來，兩邊都會有一團一團的光，好像船長了很多腳。這一條沒有腳。",
+      "en": "When people row, there are blue spots on both sides. This line has no spots.",
+      "listen": "spots",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那我們去看看槳。晚上用過的槳，白天總會留下一點痕跡。",
+      "en": "Let us look at the oars. If someone used them last night, we will see.",
+      "listen": "used",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "海水退下去了，小船歪歪地坐在溼溼的石頭上。兩支槳靠著船邊，槳上晾著洛可的兩隻長襪子。陽光很大，襪子晒得硬邦邦的，拿起來像兩片餅乾。",
+      "en": "The small boat is on the rocks. Rocco's socks are on the oars.",
+      "listen": "socks",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "choice",
+      "prompt": "時間不多，海菈還在等回音。你想先檢查哪一樣？",
+      "options": [
+        {
+          "text": "先看槳",
+          "next": "e03"
+        },
+        {
+          "text": "先看綁船的繩子",
+          "next": "e04"
+        }
+      ]
+    },
+    "e03": {
+      "type": "narration",
+      "text": "槳是乾的，槳面上結了一層白白的鹽，兩支槳中間還有一張小小的蜘蛛網，蜘蛛就坐在正中央。你再去摸繩子，繩子卻整條都是溼的，連最後面那一段也溼透了。",
+      "en": "The oars are dry, and there is a spider web on them. But the rope is wet.",
+      "listen": "dry",
+      "next": "e05"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "繩子整條都是溼的，連最後面那一段也溼透了。尾巴上打了一個大疙瘩，剛好卡在碼頭的鐵環上，船才沒有漂得更遠。你再去看槳，槳卻是乾的，兩支中間還結了一張小小的蜘蛛網。",
+      "en": "The rope is wet. But the oars are dry, and there is a spider web on them.",
+      "listen": "wet",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "蜘蛛網沒有破，所以昨天晚上沒有人拿過槳！可是船真的出去了……船上有鬼！",
+      "en": "No one used the oars, but the boat moved. A ghost!",
+      "listen": "ghost",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "bill",
+      "text": "鬼也不會半夜退潮就出門，漲潮就回家吧？那個鬼也太守規矩了。",
+      "en": "A ghost that goes out and comes home with the tide?",
+      "listen": "tide",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "船是跟著海水走的。那我就想知道，那三個晚上，繩子到底有沒有綁好。船上不是有一本夜班簿嗎？",
+      "en": "The boat moves with the water. Did they tie it well on those nights? Let us read their night book.",
+      "listen": "well",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "洛可坐在碼頭北邊的木箱上，六頂帽子全歪了。他和芬恩一人抓著簿子的一邊，誰也不肯放手。兩個人的眼睛都紅紅的，下面掛著黑眼圈，好像很久沒有睡好。",
+      "en": "Rocco and Finn both look very tired. They have dark circles under their eyes.",
+      "listen": "tired",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "rocco",
+      "text": "好，給你看！第十六夜，我半夜醒來，小燈臺跑到船的另外一邊去了！燈臺不會走路，那就是船在走。船上除了我，就只有他！",
+      "en": "The lighthouse was on the wrong side! Lighthouses do not walk, so our boat was moving!",
+      "listen": "wrong",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "我醒來也是這樣啊！我一直以為是你划的！你自己看，我是哪一天寫的！",
+      "en": "I saw the same thing! I thought it was you!",
+      "listen": "thought",
+      "next": "t00"
+    },
+    "t00": {
+      "type": "tale",
+      "title": "不睡覺的方法",
+      "text": "原來，他們兩個已經三個晚上沒有好好睡覺了，而且都不知道對方也沒有睡。\n\n芬恩的方法是數魚。別人數羊會睡著，他數魚不會，因為他每數一條就想到一條賣多少錢，越算越清醒。數到兩百條的時候，他發現自己在夢裡虧了一大筆，氣得坐起來。\n\n洛可的方法比較複雜。他在自己的腳趾頭上綁了一根線，另一頭綁在芬恩的棉被角上。「他只要一起床，我的腳就會痛，我就醒了。」\n\n「那根線是你綁的？」芬恩叫起來，「我以為是蜘蛛！我拆了三次！」\n\n「難怪我的腳都不痛！」\n\n幼龍聽得很認真，還請洛可再說一次線要怎麼綁。希爾薇問牠想做什麼，牠說沒有，只是想知道晚上誰會偷偷起來吃東西。\n\n第三天晚上，也就是昨天，他們決定誰都不要裝睡了。兩個人各自坐在自己的床上，隔著一盞沒有點的燈，從天黑坐到半夜。\n\n「你怎麼不睡？」洛可問。\n\n「你怎麼不睡？」芬恩問。\n\n可是魚湯喝下去，肚子暖暖的，棉被也暖暖的。先是洛可的頭往下點，接著芬恩的頭也往下點。等兩個人同時驚醒，岸邊的燈火已經變得好小好小。他們伸出手指頭，指著對方的鼻子。\n\n「是你！」\n\n「是你！」\n\n就這樣，從半夜吵到今天早上。\n\n「結果呢？」幼龍的尾巴緊緊捲起來，「到底是誰？」\n\n洛可沒有回答，只把簿子往你手裡一塞。\n\n「最近五天的，我們都寫在裡面。」他說，「你來看。看完拜託告訴我，我是不是有睡著划船的毛病。」",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "夜班簿",
+      "text": "（Nights 1 to 15: The one on duty tied the boat. All quiet.）\n\nNight 16. Rocco. Hella made fish soup! I tied the boat and ran. Later, I woke up in the dark. The lighthouse was on the wrong side. Finn, why did you row?\n\nNight 17. Finn. I tied the boat. Quiet night.\n\nNight 18. Rocco. Fish soup again! I tied the boat with one hand, because my other hand was holding my hats. Before sunrise, we were far from the beach. Finn was in his bed. He is very fast!\n\nNight 19. Finn. I tied the boat. I stayed awake until sunrise. The rocks are dangerous at night. If Rocco goes out again, I don't want him to go alone.\n\nNight 20. Rocco. More fish soup! I ran. I tried to watch Finn all night, but I fell asleep. When I woke up, we were far from the beach. Finn said, “You again!”",
+      "glossary": [
+        {
+          "word": "on duty",
+          "meaning": "輪到值班"
+        },
+        {
+          "word": "awake",
+          "meaning": "醒著"
+        },
+        {
+          "word": "sunrise",
+          "meaning": "日出"
+        },
+        {
+          "word": "alone",
+          "meaning": "自己一個人"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-one-knot-p03-1",
+          "level": "retrieve",
+          "prompt": "What happened on Nights 16, 18 and 20?",
+          "choices": [
+            "Finn cooked dinner, and Rocco was sad.",
+            "Finn tied the boat, and he stayed awake.",
+            "They slept on the beach together.",
+            "Hella made fish soup, and Rocco was on duty."
+          ],
+          "answer": 3,
+          "explanation": "第十六夜 “Hella made fish soup!”，第十八夜 “Fish soup again!”，第二十夜 “More fish soup!”，三天都是洛可值班。"
+        },
+        {
+          "id": "q5-one-knot-p03-2",
+          "level": "infer",
+          "prompt": "Why did Rocco tie the boat with one hand on Night 18?",
+          "choices": [
+            "His other hand was holding hats.",
+            "His other hand was hurt.",
+            "He was carrying the soup home.",
+            "Finn was holding his hand."
+          ],
+          "answer": 0,
+          "explanation": "because 後面就是原因：“because my other hand was holding my hats.” 他一隻手抱著帽子，只剩另一隻手可以綁繩子。"
+        },
+        {
+          "id": "q5-one-knot-p03-3",
+          "level": "infer",
+          "prompt": "On Night 20, why did Finn say, “You again!”?",
+          "choices": [
+            "He was happy to see Rocco again.",
+            "He wanted Rocco to cook again.",
+            "He thought Rocco was rowing the boat again.",
+            "He saw Rocco running to the soup again."
+          ],
+          "answer": 2,
+          "explanation": "他醒來，發現船已經離岸很遠，“we were far from the beach”。他看見洛可也醒著，就以為又是洛可把船划出來的。其實洛可也才剛醒。"
+        },
+        {
+          "id": "q5-one-knot-p03-4",
+          "level": "interpret",
+          "prompt": "第十九夜，芬恩一直醒著到天亮。他最主要是為了什麼？",
+          "choices": [
+            "抓到洛可划船，好去告訴海菈",
+            "怕洛可一個人出去，會遇到危險",
+            "擔心洛可把船賣掉，不還他錢",
+            "想看星子水，不想錯過藍光"
+          ],
+          "answer": 1,
+          "explanation": "他寫：“If Rocco goes out again, I don't want him to go alone.” 礁石晚上很危險，他不想讓洛可自己一個人去。嘴巴上在吵架，心裡卻在擔心。"
+        },
+        {
+          "id": "q5-one-knot-p03-5",
+          "level": "evaluate",
+          "prompt": "洛可說自己 “usually” 綁兩個結。把三份紀錄排在一起，最需要再問他哪一句？",
+          "choices": [
+            "「你為什麼要戴六頂帽子？」",
+            "「你喜歡海菈煮的魚湯嗎？」",
+            "「你半夜醒來的時候，有沒有叫芬恩？」",
+            "「跑去喝湯的那三天，你綁了幾個結？」"
+          ],
+          "answer": 3,
+          "explanation": "usually 是「通常」，表示有幾次不是。藍線出現的三個晚上，剛好都是他值班，又都急著去喝湯。要知道那三次是不是例外，就要問他那三天綁了幾個。"
+        }
+      ],
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你把那個問題拿去問洛可。他舉起手，正要回答，忽然停住了。他低頭看看自己的手，又看看懷裡的帽子，一根一根慢慢把手指頭收起來，最後只剩下一根。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "rocco",
+      "expr": "surprised",
+      "text": "“One.” ……一個。湯要趁熱喝嘛。可是我沒有說謊，我說的是 “usually” 啊！平常我真的都綁兩個！",
+      "en": "One. The soup was hot, so I ran. But I did not lie! I said “usually”!",
+      "listen": "lie",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "testify",
+      "speaker": "hella",
+      "prompt": "海菈把大家這幾天說的話，用粉筆寫在碼頭的木板上。哪幾句不對？找出紀錄給她看，她才肯擦掉。",
+      "claims": [
+        {
+          "text": "藍線出現的三個晚上，都是洛可值班。"
+        },
+        {
+          "text": "有人半夜坐在船上划槳，船才會跑。",
+          "evidence": "nooar",
+          "reply": "槳一碰水就會亮一大團，圖上一團也沒有。原來真的沒有人划，是我罵錯人了。"
+        },
+        {
+          "text": "小船出去是退潮，回來是漲潮。"
+        },
+        {
+          "text": "洛可說，他每天都綁兩個結。",
+          "evidence": "usually",
+          "reply": "他說的是「通常」。芬恩，你翻給我聽的時候，可沒有這兩個字。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "turns",
+          "title": "船上的規矩",
+          "quote": "We take turns."
+        },
+        {
+          "id": "usually",
+          "title": "船上的規矩",
+          "quote": "Finn: “Always.”　Rocco: “Usually.”"
+        },
+        {
+          "id": "nooar",
+          "title": "里歐的燈房簿子",
+          "quote": "藍線只有一條，細細長長的，中間沒有斷，兩旁什麼也沒有。"
+        },
+        {
+          "id": "night",
+          "title": "船上的規矩",
+          "quote": "We never row at night."
+        }
+      ],
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "sad",
+      "text": "……是我少翻了一個字。我那時候太生氣了，只想趕快說他划船的事。",
+      "en": "I left out one word. I was too angry to be careful.",
+      "listen": "careful",
+      "next": "c07b"
+    },
+    "c07b": {
+      "type": "line",
+      "speaker": "rocco",
+      "text": "你平常話那麼多，賣一條魚可以講半個鐘頭，偏偏這一次少講一個字！",
+      "en": "You talk all day long! This time, you left out one word!",
+      "listen": "word",
+      "next": "c07c"
+    },
+    "c07c": {
+      "type": "narration",
+      "text": "芬恩的臉紅到脖子上。他轉過身，對著海菈把那句話重新翻了一遍，這次一個字也沒有漏：「洛可說，他通常會綁兩個結。通常，就是有時候沒有。」說完，他自己先嘆了一口氣。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "話說得通，還不算數。繩子拿來，我們先拉拉看。",
+      "en": "That sounds right. But let us try it with a rope first.",
+      "listen": "try",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "拉三十下",
+      "text": "海菈把一根粗繩子繞在旗桿上，請洛可照那三天的樣子，綁一個結。\n\n「海浪不是一下子把繩子扯開的，」她說，「它是輕輕拉一下，放鬆，再拉一下。拉一整個晚上。你們就當海浪，不准用力。」\n\n第一個當海浪的是朵兒。她兩手抓著繩子，拉一下，放一下，比爾在旁邊數。數到十，結還在。數到二十，結還在，朵兒的臉有點失望。\n\n「再拉。」海菈說。\n\n數到二十六，那個結像打呵欠一樣，慢慢張開了嘴。數到三十，繩子從旗桿上滑下來，掉在幼龍的頭上。\n\n「沒有人扯它，」比爾摸摸那段繩子，「它自己就鬆了。」\n\n第二次綁兩個結。這次大家輪流當海浪。朵兒拉三十下，比爾拉三十下，你也拉了三十下。幼龍用嘴巴咬著繩子，拉了三十下，又多拉了十二下，因為牠數錯了。\n\n兩個結動也不動，反而越拉越緊。\n\n洛可一直蹲在旁邊看，手指頭跟著空空地繞圈，好像在重新學怎麼打結。\n\n「三十下就鬆了。」他小聲說，「一個晚上，海要拉幾下啊？」\n\n沒有人算得出來。\n\n芬恩看著海灣外面那一整排黑黑的礁石，看了很久。他們的船在那裡漂了三個晚上，船上睡著兩個人，一次也沒有撞到。他把洛可掉在地上的帽子撿起來，拍掉沙子，放回他的頭上。\n\n「運氣真好。」他說。聲音有一點啞。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "hella",
+      "expr": "determined",
+      "text": "旗桿是旗桿，海是海。今天晚上退潮，就用那艘船再試一次，要讓全村都看見。船上一個人都不准有。",
+      "en": "Tonight, we will try it with the real boat. The boat must be empty.",
+      "listen": "empty",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "天黑了。大人先在船尾綁好一條很長的保險繩，另一頭繞在旗桿的底座上，免得船真的漂走。小孩全部站在岸上的繩子後面，里歐數了一遍人頭，又數了一遍。",
+      "en": "The children stood behind the rope. The boat was empty.",
+      "listen": "behind",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "洛可照那天的樣子，一隻手抱著帽子，一隻手綁船，只綁了一個結。然後他聞到海菈鍋子裡的味道，真的就跑起來了。芬恩在後面喊：「今天不用學得那麼像！」",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "好黑喔，海都不見了，船也沒有動。是不是我們猜錯了？",
+      "en": "It is so dark. The boat is not moving. Were we wrong?",
+      "listen": "dark",
+      "next": "d03b"
+    },
+    "d03b": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "還早。海不會因為你們在看，就走快一點。站好，把手放在繩子上，摸得到前面的人，也摸得到後面的人。",
+      "en": "It is still early. The sea will not hurry for us.",
+      "listen": "hurry",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "一條藍線",
+      "text": "等了很久。久到比爾已經靠著老狗睡著了。\n\n一開始只有聲音。水輕輕推著小船，船又輕輕拉著繩子，咿呀，咿呀。每拉一下，那個結就鬆開一點點，沒有人看得見。\n\n「開始退了。」海菈說。她站在黑暗裡，連潮汐牌也不用看，光聽水聲就知道。\n\n然後，咚的一聲，很小，像有人把書闔上。\n\n船頭旁邊亮起一點藍色。\n\n那一點藍光慢慢拉長，變成一條線。沒有槳聲，沒有人影，小船自己離開了碼頭，像在睡夢中翻了個身。船頭把水分開，碰到哪裡，哪裡就亮；船走過去了，光就在後面慢慢暗下來。保險繩也跟著滑進水裡，繩子碰過的地方，又多了一條更細的藍線。\n\n沒有人說話。朵兒把兩隻手都張開了，好像這樣可以裝得多一點。\n\n一條小魚從旁邊游過去，在黑漆漆的水裡畫了一個彎彎的勾。幼龍倒吸一口氣。\n\n「原來海裡面這麼忙，」牠小聲說，「平常都不告訴我們。」\n\n洛可看著自己的船越走越遠。前幾次他都坐在船上，氣呼呼地瞪著芬恩，根本沒有低頭看過水。這是他第一次站在岸上看。\n\n「我一直在等你拿起槳，」他對芬恩說。這次他說的是我們的話，不是海語。「等到了，我就可以說，被我抓到了吧。」\n\n「我也是。」芬恩說。\n\n「可是我又想，抓到以後，我要跟你一起去。那邊都是石頭。」\n\n芬恩轉過頭看他。\n\n「我也是這樣想的。」芬恩說，「而且我會帶一盞燈，你一定會忘記帶。」\n\n「我會忘記帶。」洛可承認了。\n\n兩個人一起打了一個大呵欠。\n\n海菈沒有回頭，不過大家都聽見她哼了一聲。她用力拉了拉旗桿底下的保險繩，確定綁得很緊。是兩個結。",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "里歐和幾個大人拉著保險繩，把空船一步一步拉了回來。拉繩子的手每動一下，水面就亮一下。船靠好以後，洛可蹲下去，綁了一個結，想起來，又綁了一個。",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "比爾要把這件事記在木板上。always、usually、sometimes、never，四句各配得上一個。請你照次數，從每一次排到一次也沒有。",
+      "items": [
+        "Finn ties two knots: 10 of his 10 nights.",
+        "Rocco ties two knots: 7 of his 10 nights.",
+        "The boat goes out: 3 nights out of 20.",
+        "Finn and Rocco row at night: 0 nights."
+      ],
+      "hint": "芬恩和洛可各值班十個晚上。先看是幾個晚上裡面的幾個。",
+      "explanation": "十次都有，是 always；十次有七次，是 usually；二十夜只有三夜，是 sometimes；一次也沒有，是 never。洛可說的 usually 沒有錯，只是大家沒有聽見剩下的那三次。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "bill",
+      "text": "所以他們兩個從頭到尾都沒有說謊。芬恩說 never 是真的，洛可說 usually 也是真的，是我們聽的時候沒有注意！",
+      "en": "So they both told the truth! “Never” was true, and “usually” was true, too!",
+      "listen": "truth",
+      "next": "d05b"
+    },
+    "d05b": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "我還說他每天都在晚上划船。二十個晚上，我說成了每一個晚上。“Always” 這個字，不可以生氣的時候拿來用。",
+      "en": "I said, “You always row at night!” But he never did. I am sorry, Rocco.",
+      "listen": "sorry",
+      "next": "d05c"
+    },
+    "d05c": {
+      "type": "line",
+      "speaker": "rocco",
+      "text": "我也說了 “always”。那我們扯平了。你的襪子可不可以借我？我的晒在槳上，現在都是鹽。",
+      "en": "I said it, too. Can I use your socks? Mine are full of salt.",
+      "listen": "full",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "明天中午的船，不用開走了。不過規矩要改。洛可值班的時候，要是又有魚湯，怎麼辦？",
+      "en": "You may stay. But what will you do when there is fish soup again?",
+      "listen": "stay",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "洛可很老實地想了很久，說他不敢保證，因為那個湯真的很香。芬恩嘆了一口氣。兩個人都轉過頭來，看著你。",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "船桅上的第一條規矩，要怎麼改？",
+      "options": [
+        {
+          "text": "每天晚上，一個人綁一個結。加起來，永遠是兩個。",
+          "next": "f01"
+        },
+        {
+          "text": "請海菈把湯提到碼頭來。看見兩個結，才可以掀蓋子。",
+          "next": "g01"
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "text": "芬恩把舊的第一條劃掉，在上面寫：“Finn always ties one knot. Rocco always ties one knot.” 洛可數了一遍，一個加一個，剛好兩個。",
+      "en": "Finn always ties one knot, and Rocco always ties one knot. That makes two.",
+      "listen": "makes",
+      "next": "f01b"
+    },
+    "f01b": {
+      "type": "narration",
+      "text": "他又把六頂帽子拿下來，掛在桅桿的釘子上，這樣綁船的時候，兩隻手就都空出來了。掛到最後一頂，他想了想，放在芬恩的頭上，大小剛剛好。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "rocco",
+      "expr": "smile",
+      "text": "這樣我們每天晚上都要一起綁船，就不能吵架吵到不見面了。……這條規矩很麻煩，我喜歡。",
+      "en": "So we must meet every night, even when we are angry. I like it.",
+      "listen": "meet",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "narration",
+      "text": "兩個人終於可以好好睡覺了。輪到洛可值班的第二十二夜，里歐在簿子上寫：「海面全黑。」半夜退潮的時候，小船輕輕搖著，哪裡也沒有去。船上傳來兩個人打呼的聲音，一高一低，連燈臺上都聽得見。",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "one-each",
+      "title": "一人一個結",
+      "thought": {
+        "saw": "船半夜出去，兩個人都說自己沒有划。",
+        "guessed": "我們以為，一定有一個人在說謊。",
+        "but": "可是藍線旁邊沒有槳打的光，洛可說的是 usually，不是 always。",
+        "so": "原來少掉的那個結，藏在一個字裡。兩個人說的都是真話。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    },
+    "g01": {
+      "type": "narration",
+      "text": "海菈竟然答應了。芬恩在第一條後面加了幾個字：“Always tie the boat with two knots. Then eat soup.” 洛可把 Then 圈起來，圈了兩圈。",
+      "en": "First, tie the boat with two knots. Then eat soup.",
+      "listen": "soup",
+      "next": "g01b"
+    },
+    "g01b": {
+      "type": "line",
+      "speaker": "rocco",
+      "text": "“First” 是綁船，“Then” 才是喝湯。好，我記住了。可是湯會不會先涼掉？我可不可以綁快一點？",
+      "en": "First the boat, then the soup. Can I tie it very fast?",
+      "listen": "fast",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "hella",
+      "expr": "smile",
+      "text": "我每天本來就要走到碼頭看潮水，多提一桶湯而已。先說好，我看繩子，不看人。少一個結，湯我就自己喝完。",
+      "en": "I walk to the dock every evening. I will bring the soup. One knot, no soup!",
+      "listen": "evening",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "narration",
+      "text": "第二十二夜又輪到洛可值班，里歐在簿子上寫：「海面全黑。」碼頭上卻很熱鬧，芬恩、洛可、海菈和比爾坐成一排喝湯，腳下的繩子打了兩個結。比爾喝到一半就睡著了，湯匙還含在嘴裡。",
+      "next": "z02"
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "soup-by-boat",
+      "title": "先綁好再喝湯",
+      "thought": {
+        "saw": "藍線出現的那三個晚上，都有魚湯。",
+        "guessed": "芬恩和洛可都猜，是對方半夜把船划走。",
+        "but": "可是槳上結著蜘蛛網，船還是跟著潮水出去了。",
+        "so": "原來洛可急著喝湯，只綁了一個結。他說「通常」，就表示有幾次不是。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

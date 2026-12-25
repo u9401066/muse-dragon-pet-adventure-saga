@@ -15,7 +15,7 @@
     "t01": {
       "type": "tale",
       "title": "出城",
-      "text": "出了城門，路上的東西一樣一樣變白。\n\n不是下雪，也不是被太陽曬的。路標上的字淡了，橋頭的石碑空了。有個賣蘋果的人坐在推車旁邊，想不起自己要去哪一個市集。\n\n「書裡的字不見了，外面的東西也跟著忘了自己。」希爾薇說。\n\n你走到石碑前面，把那座橋的名字念出來。石碑亮了一下，像有人在裡面點了燈。賣蘋果的人站起來，拍了拍褲子：「對了，過了橋往左！」他送給你們三顆蘋果，幼龍一口氣吃掉兩顆。\n\n「要走很遠嗎？」幼龍從你身後探出頭來，嘴邊還沾著果皮。\n\n「不知道。」希爾薇說，「先走到第一個忘得最多的地方吧。」\n\n你們沿著河往北走。河邊的水車本來應該吱呀吱呀地轉，現在一動也不動。山腳下有一座小鎮，屋頂上沒有炊煙。\n\n天還沒亮，鎮上卻已經有人起床了。",
+      "text": "出了城門，路上的東西一樣一樣變白。\n\n不是下雪，也不是被太陽晒的。路標上的字淡了，橋頭的石碑空了。有個賣蘋果的人坐在推車旁邊，想不起自己要去哪一個市集。\n\n「書裡的字不見了，外面的東西也跟著忘了自己。」希爾薇說。\n\n你走到石碑前面，把那座橋的名字念出來。石碑亮了一下，像有人在裡面點了燈。賣蘋果的人站起來，拍了拍褲子：「對了，過了橋往左！」他送給你們三顆蘋果，幼龍一口氣吃掉兩顆。\n\n「要走很遠嗎？」幼龍從你身後探出頭來，嘴邊還沾著果皮。\n\n「不知道。」希爾薇說，「先走到第一個忘得最多的地方吧。」\n\n你們沿著河往北走。河邊的水車本來應該吱呀吱呀地轉，現在一動也不動。山腳下有一座小鎮，屋頂上沒有炊煙。\n\n天還沒亮，鎮上卻已經有人起床了。",
       "glossary": [
         {
           "word": "炊煙",
@@ -57,6 +57,18 @@
       "speaker": "thomas",
       "text": "沒有人拜託我。可是有一天我睡過頭，沒有來描，整個上午心裡都很慌，好像忘了一件對不起別人的事。",
       "en": "Nobody. But one day I got up late. All morning, my heart felt heavy.",
+      "next": "n03c"
+    },
+    "n03c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我知道了！一定是再過一百二十天就要過節，你們在數日子，看還要等多久！",
+      "next": "n03d"
+    },
+    "n03d": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "如果是在數日子，昨天寫一百二十，今天就應該改成一百一十九。可是老師傅每天描的，都是同一個數字。",
       "next": "n04"
     },
     "n04": {
@@ -207,6 +219,18 @@
       "expr": "gentle",
       "text": "三遍……對，我想起來了。這封信是我寫的。那天晚上，我坐在那張凳子上算了三遍，算到兩根蠟燭都燒完了。",
       "en": "Three times. Yes, I counted three times. I sat on that chair all night.",
+      "next": "n07p"
+    },
+    "n07p": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你算出來的，跟牆上寫的不一樣。那就是葛蘭大人算錯了嘛！",
+      "next": "n07q"
+    },
+    "n07q": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "先不要急著怪他。你再想想信上寫的，葛蘭大人在牆上寫字的那天，北邊的人逃來了沒有？",
       "next": "n07a"
     },
     "n07a": {
@@ -263,7 +287,7 @@
     "n07f": {
       "type": "line",
       "speaker": "thomas",
-      "text": "不可能呀。那頭石牛在這裡推磨，推得比我爺爺的年紀還久。牠只會乖乖繞圈，從來不撞門的。",
+      "text": "不可能啊！我爺爺還沒出生，那頭石牛就在這裡推磨了。牠一向都是乖乖繞圈，從來沒有撞過門。",
       "en": "No, no. That stone ox is very old. It never hits the door.",
       "next": "n08"
     },
@@ -277,7 +301,7 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "gentle",
-      "text": "真的是牠！騎士大人，請別傷了牠。牠替鎮上推了一輩子的磨，不是故意要撞人的。",
+      "text": "真的是牠！騎士大人，請不要傷到牠。牠替鎮上推了一輩子的磨，不是故意要撞人的。",
       "en": "It is our ox. It worked for us all its life. Please do not hurt it.",
       "listen": "hurt",
       "next": "n09"
@@ -286,7 +310,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "您放心，我不會傷牠。補頁人，牠不是在生氣，牠是忘了自己的名字，心裡害怕。牠肩膀上還剩半個名字，你把它念出來，牠就會想起來。我用盾牌擋在你前面。",
+      "text": "您放心，我不會傷害牠。補頁人，牠不是在生氣，牠是忘了自己的名字，心裡害怕。牠肩膀上還剩半個名字，你把它念出來，牠就會想起來。我用盾牌擋在你前面。",
       "en": "I promise. It is afraid. Half of its name is still there. You read. I will stand by you.",
       "listen": "afraid",
       "next": "b01"
@@ -324,7 +348,7 @@
     },
     "n10c": {
       "type": "narration",
-      "text": "「月亮下河，洗她的銀梳，\n蘆花點頭，替船引路。\n撐船的人哪，燈別吹熄——」\n歌還沒有唱完，她卻停住了，好像忘了下一句。",
+      "text": "「月亮下河，洗她的銀梳，\n蘆花點頭，替船引路。\n撐船的人啊，燈不要吹熄——」\n歌還沒有唱完，她卻停住了，好像忘了下一句。",
       "en": "The moon goes down to the river. The boats go home. Do not put out the light. Then the song stops.",
       "next": "n10d"
     },
@@ -337,7 +361,7 @@
     "n10d2": {
       "type": "line",
       "speaker": "boy",
-      "text": "那是我娘在唱歌。每年冬天她都唱這一首，每次都只唱三句。我問她後面怎麼唱，她說她也想不起來了。",
+      "text": "那是我媽媽在唱歌。每年冬天她都唱這一首，每次都只唱三句。我問她後面怎麼唱，她說她也想不起來了。",
       "en": "That is my mom. She sings it every winter. She only knows three lines. She lost the last one.",
       "next": "n10e"
     },
@@ -427,7 +451,7 @@
     "n12e": {
       "type": "line",
       "speaker": "thomas",
-      "text": "我還有一件事想拜託你們。以後要是見到葛蘭大人，請替我問一聲，我寄給他的第一封信，他到底收到了沒有？",
+      "text": "我還有一件事想拜託你們。以後如果見到葛蘭大人，請幫我問一聲，我寄給他的第一封信，他到底有沒有收到？",
       "en": "Please ask Lord Glenn for me. Did he get my first letter?",
       "next": "n12f"
     },
@@ -458,7 +482,7 @@
     "n13a": {
       "type": "line",
       "speaker": "dragon",
-      "text": "他以前算了三遍，今天是第四遍，每一遍都是七十六。這下子，再也不用懷疑啦！",
+      "text": "他以前算了三遍，今天是第四遍，每一遍都是七十六。這樣就不用再懷疑自己了！",
       "en": "He counted three times before. Now it is four. It is always seventy-six!",
       "next": "n13b"
     },
@@ -485,6 +509,12 @@
       "type": "ending",
       "endingId": "seventy-six",
       "title": "七十六日",
+      "thought": {
+        "saw": "牆上寫著糧食夠吃一百二十天，信裡算出來卻是七十六天。",
+        "guessed": "一定有人算錯了，不是葛蘭大人，就是湯瑪。",
+        "but": "可是照著信一步一步算，兩個人的數字都對得起來。",
+        "so": "原來沒有人算錯。是後來住進來的人變多，糧食就吃得比較快。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -496,6 +526,12 @@
       "type": "ending",
       "endingId": "fourth-count",
       "title": "第四遍",
+      "thought": {
+        "saw": "牆上寫著糧食夠吃一百二十天，信裡算出來卻是七十六天。",
+        "guessed": "一定有人算錯了，不是葛蘭大人，就是湯瑪。",
+        "but": "可是照著信一步一步算，兩個人的數字都對得起來。",
+        "so": "原來沒有人算錯。湯瑪一直懷疑自己，是因為沒有人回他的信。"
+      },
       "rewards": [
         {
           "kind": "coins",

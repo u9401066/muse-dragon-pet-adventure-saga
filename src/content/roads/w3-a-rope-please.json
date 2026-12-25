@@ -10,7 +10,7 @@
     "自 INa-II-3"
   ],
   "status": "published",
-  "note": "船底下只看得見一雙靴子和一隻手。那隻手，一直在跟你要東西。",
+  "note": "路邊有人躺在舊船底下修船，只看得見一雙靴子和一隻手。那隻手，一直在跟你要東西。",
   "cast": {
     "angus": "安格斯"
   },
@@ -18,7 +18,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "木架子上架著一艘舊船，船頭掛著好大一捲繩子。船底下伸出一雙靴子。叩，叩，叩。聲音停了，一隻手從船邊伸出來，張得開開的。",
+      "text": "路邊的木架子上，架著一艘舊船。船底下伸出一雙靴子，有人躺在裡面修船，叩，叩，叩。敲打的聲音停了，一隻手從船邊伸出來，張得開開的，好像在跟你要東西。",
       "en": "There is an old boat. Two boots are under it. Knock, knock, knock! Then a hand comes out.",
       "listen": "hand",
       "next": "a02"
@@ -33,7 +33,7 @@
     },
     "a03": {
       "type": "narration",
-      "text": "另一隻手也伸出來了。兩隻手往兩邊慢慢拉開，好像拉著一條長長的東西。“A rope, please.”",
+      "text": "你沒聽清楚。另一隻手也伸出來了，兩隻手往兩邊慢慢拉開，好像拉著一條長長的東西。“A rope, please.”",
       "en": "You look at him. His two hands show something long. A rope, please.",
       "listen": "long",
       "next": "c01"
@@ -58,32 +58,32 @@
     },
     "x1": {
       "type": "narration",
-      "text": "你去拿繩子。可是繩子好大一捲，幼龍跑得比較快。「soap！是肥皂！」牠把一塊肥皂放進那隻手裡，尾巴翹得高高的。",
+      "text": "對，是繩子！你跑去拿，可是繩子好大一捲，幼龍跑得比較快。「soap！他說的是肥皂！」牠把一塊肥皂放進那隻手裡，得意得尾巴翹得高高的。",
       "en": "You go to get the rope. But the dragon is fast. It puts soap in his hand!",
       "next": "a04"
     },
     "x2": {
       "type": "narration",
-      "text": "你把肥皂放進那隻手裡。幼龍在旁邊一直點頭：「對，soap！我也聽到 soap！」",
+      "text": "你把肥皂放進那隻手裡。幼龍在旁邊一直點頭：「對，soap！我也聽到他說 soap！」可是他要的其實是 rope，繩子。",
       "en": "You put soap in his hand. Yes, soap! says the dragon.",
       "next": "a04"
     },
     "x3": {
       "type": "narration",
-      "text": "那隻手摸摸木槌，把它還給你，又拉了一次長長的東西。「我知道了，soap！」幼龍搶著把一塊肥皂放上去。",
+      "text": "那隻手摸摸木槌，把它還給你，又做了一次拉長長東西的樣子。「我知道了，他說 soap！是肥皂！」幼龍搶著把一塊肥皂放上去。",
       "en": "He does not want that. The dragon puts soap in his hand!",
       "next": "a04"
     },
     "a04": {
       "type": "narration",
-      "text": "那隻手捏了捏肥皂。一個滿頭木屑的大叔從船底下滑出來。他叫安格斯。他看看肥皂，看看船，看了好久好久。",
+      "text": "那隻手捏了捏肥皂，覺得很奇怪。一個滿頭木屑的大叔從船底下滑出來，他叫安格斯。他看看肥皂，看看船，想了好久。",
       "en": "This is Angus. He looks at the soap. He looks at the boat. He looks for a long time.",
       "listen": "soap",
       "next": "a05"
     },
     "a05": {
       "type": "narration",
-      "text": "船邊有一根木釘，敲到一半就卡住了。安格斯把它拔出來，用肥皂抹一圈，放回洞裡，舉起木槌。咚！木釘乖乖地滑進去，一點也沒有露出來。",
+      "text": "船邊有一根木釘，敲到一半就卡住了。安格斯把它拔出來，抹上滑滑的肥皂，放回洞裡，舉起木槌。咚！這一次，木釘一下子就進去了。",
       "en": "One wooden nail will not go in. He puts soap on it. Knock! Now it goes in.",
       "next": "a06"
     },
@@ -100,7 +100,7 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "你看，我沒有聽錯！",
+      "text": "你看，他說謝謝！我沒有聽錯！",
       "en": "See? I was right!",
       "listen": "right",
       "next": "a08"
@@ -108,14 +108,14 @@
     "a08": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "他要的是 rope，繩子。……下一次換我來聽。",
+      "text": "他要的是 rope，繩子。你聽成 soap，肥皂了。……下一次換我來聽。",
       "en": "No. He wants a rope. Next time, I will listen.",
       "listen": "next",
       "next": "a09"
     },
     "a09": {
       "type": "narration",
-      "text": "你把繩子也送過去。棚子的柱子上釘著一塊木板，是大叔的學徒留下來的。字很大，歪歪的，寫給每一個路過的人。",
+      "text": "你把繩子也送過去。船棚的柱子上釘著一塊木板，是大叔的學徒留下來的，要給路過幫忙的人看。",
       "en": "You give him the rope, too. Look! There is a note for you.",
       "listen": "note",
       "next": "p01"
@@ -123,7 +123,7 @@
     "p01": {
       "type": "passage",
       "title": "給今天路過的人",
-      "text": "我去港口買木釘，天黑以前回來。誰路過，請幫一下我師傅。\n\n師傅只說海語。我學了一年，有一半還是用猜的。你別只用耳朵聽，要看他的手。兩隻手往兩邊拉開，就是要長長的東西。拳頭在空中敲兩下，就是要釘東西。手掌平平地摸過去，那是要補船板。\n\n要是還聽不懂，千萬別點頭。上次我點了頭，他就坐在那裡等，等到湯都涼了。你可以說 “Again, please.” 他會再說一次。說三次也可以，他不嫌煩。\n\n萬一拿錯了呢？先別急著收回來。有一次他要 fish，魚。我拿了 dish，盤子。他看看盤子，又看看船，看了好久，就用那只盤子把船底的積水舀乾了。放心，晚上我們還是吃了魚。\n\n對了，師傅說 “Thank you.”，就是真的謝謝你。這一句不用猜。\n\n（學徒留）",
+      "text": "我去港口買木釘，天黑以前回來。誰路過，請幫一下我師傅。\n\n師傅只說海語。我學了一年，有一半還是用猜的。你不要只用耳朵聽，要看他的手。兩隻手往兩邊拉開，就是要長長的東西。拳頭在空中敲兩下，就是要釘東西。手掌平平地摸過去，那是要補船板。\n\n要是還聽不懂，千萬不要點頭。上次我點了頭，他就坐在那裡等，等到湯都涼了。你可以說 “Again, please.” 他會再說一次。說三次也可以，他不嫌煩。\n\n萬一拿錯了呢？先不要急著收回來。有一次他要 fish，魚。我拿了 dish，盤子。他看看盤子，又看看船，看了好久，就用那個盤子把船底的積水舀乾了。放心，晚上我們還是吃了魚。\n\n對了，師傅說 “Thank you.”，就是真的謝謝你。這一句不用猜。\n\n（學徒留）",
       "glossary": [
         {
           "word": "學徒",
@@ -136,7 +136,7 @@
           "level": "infer",
           "prompt": "師傅握起拳頭，在空中敲了兩下。照木板上說的，他最可能要哪一樣？",
           "choices": [
-            "一只盤子",
+            "一個盤子",
             "一條繩子",
             "一根木釘",
             "一碗熱湯"
@@ -152,7 +152,7 @@
             "師傅一直等，湯都涼了",
             "師傅把話又說了三次",
             "師傅自己去港口買東西",
-            "師傅氣得不肯吃晚飯"
+            "師傅氣得不肯吃晚餐"
           ],
           "answer": 0,
           "explanation": "「上次我點了頭，他就坐在那裡等，等到湯都涼了。」點了頭，師傅就以為學徒聽懂了。"
@@ -175,7 +175,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "安格斯又鑽回船底下。過了一會兒，那隻手伸出來，握成拳頭，在空中敲了兩下。“A nail, please.”",
+      "text": "安格斯又鑽回船底下。過了一會兒，那隻手又伸出來，握成拳頭，在空中敲了兩下。“A nail, please.”",
       "en": "The hand comes out again. It goes knock, knock. A nail, please.",
       "listen": "nail",
       "next": "c02"
@@ -200,35 +200,35 @@
     },
     "x4": {
       "type": "narration",
-      "text": "地上只剩最後一根木釘。你撿起來，放進那隻手裡。這時候，希爾薇提著一桶水跑回來，臉上好認真。「pail，水桶！我聽得很清楚。」",
+      "text": "對，是木釘。地上只剩最後一根，你撿起來，放進那隻手裡。這時候，希爾薇提著一桶水跑回來，臉上好認真。「他說 pail，水桶！我聽得很清楚。」",
       "en": "You give him a nail. Good! Then Sylvie comes back. She has a pail of water.",
       "listen": "pail",
       "next": "b03"
     },
     "x5": {
       "type": "narration",
-      "text": "希爾薇也聽成 pail，水桶。你們一起抬來一桶水。那隻手摸到溼溼的桶子，嚇了一跳，又敲了兩下。你趕快撿起地上最後一根木釘，放進他手裡。",
+      "text": "希爾薇也聽成 pail，水桶。你們一起抬來一桶水。那隻手摸到溼溼的桶子，嚇了一跳，又在空中敲了兩下。原來是要釘子！你趕快撿起地上最後一根木釘，放進他手裡。",
       "en": "You and Sylvie bring a pail of water. Oh no! He wants a nail.",
       "listen": "pail",
       "next": "b03"
     },
     "x6": {
       "type": "narration",
-      "text": "“A nail, please.” 他說得好慢，拳頭又敲了兩下。你聽清楚了，遞上最後一根木釘。可是希爾薇沒有等，已經提著一桶水回來了。",
+      "text": "“A nail, please.” 他慢慢地再說一次，拳頭又敲了兩下。你聽清楚了，是木釘，就把最後一根拿給他。可是希爾薇沒有等，她聽成 pail，水桶，已經提著一桶水回來了。",
       "en": "A nail, please, he says again. You give him a nail. But Sylvie has a pail of water.",
       "listen": "pail",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
-      "text": "她把水桶擱在船邊上。幼龍湊過來看，尾巴一掃。嘩！整桶水全倒進船裡。你們三個一動也不敢動。",
+      "text": "她把水桶放在船邊上。幼龍靠過來看，尾巴一掃，嘩！整桶水全倒進船裡。你們三個嚇得一動也不敢動。",
       "en": "The dragon turns around. Its tail hits the pail. Splash! The water goes into the boat.",
       "listen": "water",
       "next": "b04"
     },
     "b04": {
       "type": "narration",
-      "text": "滴。滴。滴。安格斯摸摸溼掉的鼻子，抬起頭。兩塊船板中間有一條比頭髮粗一點的縫，水就從那裡滴下來。不倒水，誰也看不見。",
+      "text": "滴，滴，滴，水滴到安格斯的鼻子上。他抬起頭一看，兩塊船板中間有一條細細的縫，水就是從那裡漏下來的。要不是水倒進船裡，誰也不會發現！",
       "en": "Drip, drip, drip. Water falls on his nose. There is a small hole in the boat!",
       "next": "b05"
     },
@@ -250,7 +250,7 @@
     },
     "b07": {
       "type": "narration",
-      "text": "安格斯的手掌在那條縫上，平平地摸過去。“Wood, please.”",
+      "text": "要把那條縫補起來才行。安格斯的手掌在船板上，平平地摸過去。“Wood, please.”",
       "en": "He puts his hand on the hole. Wood, please.",
       "listen": "wood",
       "next": "c03"
@@ -275,49 +275,49 @@
     },
     "x7": {
       "type": "narration",
-      "text": "你遞上一片木頭。沒有錯，他要的就是木頭。可是縫太細，木頭太厚，怎麼塞都塞不進去。幼龍捧著一團羊毛擠過來：「是 wool 啦！」",
+      "text": "你遞上一片木頭。沒有錯，他要的就是木頭。可是縫太細，木頭太厚，怎麼塞都塞不進去。這時候，幼龍捧著一團羊毛跑過來：「你聽錯了，是 wool，羊毛啦！」",
       "en": "You give him wood. That is right. But the wood is too big! The dragon has some wool.",
       "listen": "wool",
       "next": "b08"
     },
     "x8": {
       "type": "narration",
-      "text": "你捧來一團軟軟的羊毛。他指指羊毛：“Wool.” 再指指旁邊的木頭：“Wood.” 差一點點。他拿起木頭比了比。縫太細，木頭太厚，塞不進去。",
+      "text": "你捧來一團軟軟的羊毛。他指指羊毛：“Wool.” 再指指旁邊的木頭：“Wood.” 原來他要的是木頭，兩個字好像。他拿起木頭試了試，可是縫太細，木頭太厚，塞不進去。",
       "en": "You bring wool. But he wants wood. Then he tries the wood. It is too big!",
       "listen": "wool",
       "next": "b08"
     },
     "x9": {
       "type": "narration",
-      "text": "“Wood, please.” 他又摸了一次船板。你聽懂了，是木頭！可是縫太細，木頭太厚，塞不進去。旁邊的幼龍早就捧好一團羊毛：「是 wool 啦！」",
+      "text": "“Wood, please.” 他又摸了一次船板。你聽懂了，是木頭！可是縫太細，木頭太厚，塞不進去。幼龍早就捧好一團羊毛：「你聽錯了，是 wool，羊毛啦！」",
       "en": "Wood, please, he says again. You give him wood. But it is too big! The dragon has some wool.",
       "listen": "wool",
       "next": "b08"
     },
     "b08": {
       "type": "narration",
-      "text": "安格斯看看羊毛，看看那條縫。這一次，他只看了一下下。他讓羊毛沾滿黏黏的松脂，搓成細細長長的一條，塞進縫裡，再用木槌輕輕敲緊。",
+      "text": "安格斯看看羊毛，看看那條縫，馬上想到一個好辦法。他讓羊毛沾滿黏黏的松脂，搓成細細長長的一條，塞進縫裡，再用木槌輕輕敲緊。",
       "en": "He looks at the wool. He makes it long and thin. He puts it in the hole.",
       "listen": "thin",
       "next": "b09"
     },
     "b09": {
       "type": "narration",
-      "text": "希爾薇又提來一桶水，慢慢倒進船裡。大家蹲在旁邊等。你看著那條縫，數到二十。一滴也沒有。",
+      "text": "希爾薇又提來一桶水，慢慢倒進船裡，看看還會不會漏。大家蹲在旁邊等，你看著那條縫，數到二十。一滴也沒有漏，船修好了！",
       "en": "Sylvie puts more water in the boat. You wait. You count to twenty. No drip!",
       "listen": "twenty",
       "next": "b10"
     },
     "b10": {
       "type": "narration",
-      "text": "學徒背著一袋木釘回來，看見船，嘴巴張得好大。安格斯又笑又說，說得飛快，她只聽懂三個字：“Soap! Pail! Wool!”",
+      "text": "學徒背著一袋木釘回來，看見船修好了，嚇了一大跳。安格斯高興得一邊笑一邊說，說得好快，她只聽懂三個字：“Soap! Pail! Wool!” 肥皂！水桶！羊毛！",
       "en": "His helper is back. What happened? she asks. Soap! Pail! Wool! says Angus.",
       "listen": "asks",
       "next": "o01"
     },
     "o01": {
       "type": "order",
-      "prompt": "學徒轉過頭來問你：「到底是怎麼修好的？」從頭說給她聽吧。",
+      "prompt": "學徒聽得糊里糊塗，轉過頭來問你：「到底是怎麼修好的？」從頭說給她聽吧。",
       "items": [
         "木釘抹了肥皂，滑進洞裡",
         "一桶水打翻在船裡",
@@ -330,7 +330,7 @@
     },
     "e01": {
       "type": "narration",
-      "text": "地上到處都是木屑。安格斯對著大家說：“A rake, please.” 學徒伸手去拿耙子。幼龍的耳朵卻一下子豎起來。",
+      "text": "地上到處都是木屑，要掃一掃了。安格斯對著大家說：“A rake, please.” 學徒知道他要耙子，伸手去拿。幼龍卻高興得跳起來。",
       "en": "There is wood all over the ground. A rake, please, says Angus.",
       "listen": "rake",
       "next": "e02"
@@ -346,7 +346,7 @@
     },
     "e03": {
       "type": "narration",
-      "text": "安格斯看看耙子，看看幼龍，看了好久。然後他走進棚子，拿起一個大蛋糕，拍掉上面的木屑，端了出來。",
+      "text": "安格斯看看耙子，又看看幼龍，想了好久。然後他走進棚子，端出一個大蛋糕，請大家一起吃。",
       "en": "He looks at the rake. He looks at the dragon. Then he comes back with a big cake.",
       "next": "e04"
     },
@@ -363,6 +363,12 @@
       "type": "ending",
       "endingId": "cake-is-good-too",
       "title": "蛋糕也很好",
+      "thought": {
+        "saw": "船底下伸出一隻手，一直跟我們要東西。",
+        "guessed": "幼龍聽成 soap，希爾薇聽成 pail，都拿錯了。",
+        "but": "可是肥皂讓木釘滑進去，打翻的水又讓大家看見那條縫。",
+        "so": "聽不清楚，就請他再說一次。拿錯了，也先想想能不能用。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -373,7 +379,7 @@
   },
   "remark": {
     "title": "船最怕的那條縫",
-    "text": "安格斯和他的蛋糕是編出來的，塞船縫卻是真的本事。木船是一塊一塊木板拼起來的，板子中間的縫沒有塞好，水就會跑進來。丹麥的維京船博物館照老方法造船，會在木頭相接的地方夾一層沾了焦油的羊毛。臺灣的師傅有別的辦法：造基隆八斗子的木頭漁船「罾（ㄗㄥ）子船」，是用桐油灰把縫填滿。蘭嶼的達悟族（也叫雅美族）用許多木板拼成拼板舟，不用鐵釘。下次跟大人去漁港，數數看，還有幾艘船是木頭做的？",
+    "text": "安格斯和他的蛋糕是編出來的，塞船縫卻是真的功夫。木船是一塊一塊木板拼起來的，板子中間的縫沒有塞好，水就會跑進來。丹麥的維京船博物館照老方法造船，會在木頭相接的地方夾一層沾了焦油的羊毛。臺灣的師傅有別的辦法：造基隆八斗子的木頭漁船「罾（ㄗㄥ）子船」，是用桐油灰把縫填滿。蘭嶼的達悟族（也叫雅美族）用許多木板拼成拼板舟，不用鐵釘。下次跟大人去漁港，數數看，還有幾艘船是木頭做的？",
     "sources": [
       "https://vikingeskibsmuseet.dk/en/professions/boatyard/building-projects/gislingeboat-2016/the-hull/keel-and-stem",
       "https://vocus.cc/article/6870b2e1fd89780001d059e3",

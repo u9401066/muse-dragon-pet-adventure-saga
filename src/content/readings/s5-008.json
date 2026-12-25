@@ -1,0 +1,110 @@
+{
+  "readingId": "s5-008",
+  "grade": 5,
+  "genre": "notice",
+  "title": "Please Wait for the Mothers",
+  "found": "三燈港外海邊大路的路口，告示牌掛得很低，低到膝蓋的高度",
+  "source": {
+    "kind": "original"
+  },
+  "text": "TO EVERYONE ON THE BEACH ROAD\n\nOn some summer nights around the full moon, this road is closed after sunset. Please stop your cart and wait. Shouting will not help. They do not walk faster when you shout.\n\nWho are they? They have hard shells, and they walk sideways. Most of the year, they live in the woods. Tonight, each mother is carrying many, many eggs under her body. She is going to the sea to put her babies in the water. Then she will walk all the way home again.\n\nOur road goes right across her path. Her path is much older than our road.\n\nLast year, a driver got angry. “I cannot wait!” he said. “I am carrying four hundred eggs to the market!” The guard looked down at the road. “She is carrying more,” she said.\n\nThe driver put out his lantern and waited. He now calls it the best hour of the year.\n\nOnly the guards may help the mothers. Everyone else, please watch from your cart.",
+  "translation": "給走海邊大路的每一個人\n\n夏天有幾個晚上，在滿月前後，太陽下山以後，這條路就不能走了。請把車停下來等一等。大叫沒有用。你大叫，她們也不會走得比較快。\n\n她們是誰？她們有硬硬的殼，走路是橫著走的。一年裡大部分的時間，她們住在樹林裡。今天晚上，每一位媽媽的身體底下，都帶著好多好多的卵。她要走到海邊，把寶寶放進水裡。然後，她還要再一路走回家。\n\n我們的路，正好橫過她走的路。她的路，比我們的路老多了。\n\n去年，有一個趕車的人生氣了。他說：「我不能等！我載了四百顆蛋，要去市場！」守路的人低頭看看路面，說：「她帶的更多。」\n\n趕車的人熄了提燈，在那裡等。現在他說，那是一年裡最棒的一個小時。\n\n只有守路的人可以幫忙這些媽媽。其他的人，請坐在車上看就好。",
+  "glossary": [
+    {
+      "word": "sunset",
+      "meaning": "太陽下山"
+    },
+    {
+      "word": "cart",
+      "meaning": "拉貨的車"
+    },
+    {
+      "word": "shells",
+      "meaning": "硬殼"
+    },
+    {
+      "word": "path",
+      "meaning": "走的路"
+    },
+    {
+      "word": "guard",
+      "meaning": "看守的人"
+    },
+    {
+      "word": "lantern",
+      "meaning": "提燈"
+    },
+    {
+      "word": "sideways",
+      "meaning": "橫著、往旁邊"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s5-008-1",
+      "level": "retrieve",
+      "prompt": "Where do these animals live most of the year?",
+      "choices": [
+        "In the woods",
+        "In the sea",
+        "Under the road",
+        "On the beach"
+      ],
+      "answer": 0,
+      "explanation": "告示寫著 “Most of the year, they live in the woods.”。海是她們今天晚上要去的地方：“She is going to the sea”，去把寶寶放進水裡，然後還要回家。"
+    },
+    {
+      "id": "read-s5-008-2",
+      "level": "infer",
+      "prompt": "告示從頭到尾沒有寫出牠們的名字。牠們是什麼？",
+      "choices": [
+        "海龜",
+        "母雞",
+        "螃蟹",
+        "蝸牛"
+      ],
+      "answer": 2,
+      "explanation": "“They have hard shells, and they walk sideways.” 有硬殼又橫著走的是螃蟹。海龜和蝸牛也有殼，可是不會橫著走；雞蛋是趕車的人載的。"
+    },
+    {
+      "id": "read-s5-008-3",
+      "level": "infer",
+      "prompt": "What did the guard mean by “She is carrying more”?",
+      "choices": [
+        "The driver has too many eggs.",
+        "The mother has more eggs than the driver.",
+        "The guard has more work than the driver.",
+        "The mother is bigger than the cart."
+      ],
+      "answer": 1,
+      "explanation": "趕車的人說他載了 “four hundred eggs”，守路的人低頭看著路面才回答，說的是路上的媽媽，她身上的卵比四百顆還多。"
+    },
+    {
+      "id": "read-s5-008-4",
+      "level": "interpret",
+      "prompt": "Why does the sign say, “Her path is much older than our road”?",
+      "choices": [
+        "The road is too old and must be closed.",
+        "The mothers are very old animals.",
+        "The path is hard to find in the dark.",
+        "We should wait, because they were here first."
+      ],
+      "answer": 3,
+      "explanation": "前一句是 “Our road goes right across her path.”。是人把路蓋在牠們走的路上，所以該等一等的是人。這句話不是在說路太舊、不能用。"
+    },
+    {
+      "id": "read-s5-008-5",
+      "level": "evaluate",
+      "prompt": "趕車的人後來真的改變了想法。哪一句最能證明？",
+      "choices": [
+        "“Last year, a driver got angry.”",
+        "“The guard looked down at the road.”",
+        "“He now calls it the best hour of the year.”",
+        "“Please stop your cart and wait.”"
+      ],
+      "answer": 2,
+      "explanation": "本來他說 “I cannot wait!”，後來卻把等待的時間叫做「最棒的一個小時」，這是他自己說的心情。第一句是他改變以前的樣子，另外兩句說的不是他的想法。"
+    }
+  ],
+  "status": "verified"
+}

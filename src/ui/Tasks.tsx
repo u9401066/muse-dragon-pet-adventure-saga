@@ -16,7 +16,7 @@ export function Tasks({ save, here, onLead, reread, listen }: { save: SaveData; 
   const where = (t: Task) => `${t.zone === here ? '就在這裡' : t.place}${t.giver ? `，${t.giver}` : ''}`;
   return <>
     {now ? <article className="task following">
-      <p className="over">現在跟著這件事</p>
+      <p className="over">現在正在做</p>
       <h3><Tag t={now} />{now.title}</h3>
       <p className="soft">{where(now)}</p>
       {now.next && <p className="next"><b>下一步</b>{now.next}</p>}
@@ -24,17 +24,17 @@ export function Tasks({ save, here, onLead, reread, listen }: { save: SaveData; 
       <div className="row"><button type="button" className="go small" onClick={() => lead(now)}>{now.zone !== here ? `往${now.place}走` : now.object ? '帶我去' : '自己去找'}</button></div>
       {now.zone === here && !now.object && <p className="soft">這一步要靠自己找線索，地圖上不會標出來。</p>}
       {reread(now.id)}
-    </article> : <p>自己程度的主線都走完了。下面還有人在等你。</p>}
+    </article> : <p>適合你程度的主線都走完了。下面還有人在等你。</p>}
 
     {b.following && main && <article className="task"><h3><Tag t={main} />{main.title}</h3><p className="soft">{where(main)}</p><p>{main.next}</p>
-      <button type="button" className="quiet small" onClick={() => onLead(main, null)}>改跟著主線</button></article>}
+      <button type="button" className="quiet small" onClick={() => onLead(main, null)}>先做主線</button></article>}
     {b.halfway.map((t) => <article key={t.id} className="task"><h3><Tag t={t} />{t.title}</h3><p className="soft">{where(t)}，走到一半</p><p>{t.next}</p>{reread(t.id)}</article>)}
 
     <h3 className="head">{b.following ? '其他答應過的事' : '答應過的事'}<small>{b.taken.length} 件</small></h3>
-    {b.taken.length === 0 && <p className="soft">{b.following ? '除了正在跟著的，沒有別的了。' : '還沒有答應誰。頭上有藍色記號的人，正想找人幫忙。'}</p>}
+    {b.taken.length === 0 && <p className="soft">{b.following ? '除了正在做的這件，沒有別的了。' : '還沒有答應過誰。頭上有藍色記號的人，正想找人幫忙。'}</p>}
     {b.taken.map((t) => <article key={t.id} className="task"><h3><Tag t={t} />{t.title}</h3><p className="soft">{where(t)}</p>
       <p>{t.note}</p>{t.next && <p className="next"><b>下一步</b>{t.next}</p>}<Steps t={t} />
-      <button type="button" className="quiet small" onClick={() => lead(t)}>改跟著這件事</button> {reread(t.id)}</article>)}
+      <button type="button" className="quiet small" onClick={() => lead(t)}>先做這件事</button> {reread(t.id)}</article>)}
 
     <h3 className="head">有人想找你幫忙<small>{b.open.length} 件</small></h3>
     {b.open.length === 0 && <p className="soft">去過的地方，現在沒有人在等。</p>}

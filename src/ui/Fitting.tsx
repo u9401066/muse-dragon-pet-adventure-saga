@@ -20,7 +20,7 @@ export function Fitting({ save, act, onDone }: { save: SaveData; act: (a: GameAc
     <p className="soft" role="status">{power.length ? `現在的力量：${power.join('、')}` : '身上還沒有裝備加成。點一件穿上。'}</p>
     <div className="wearing">{racks(save).map(({ slot, items }) => {
       const stuck = cursed(find(equipment[slot] ?? ''), lifted);
-      return <section key={slot}><h3>{SLOT_NAME[slot]}{stuck && <small>被詛咒鎖住，要先解咒</small>}</h3>
+      return <section key={slot}><h3>{SLOT_NAME[slot]}{stuck && <small>被詛咒鎖住，要先解開詛咒</small>}</h3>
         {items.map((i) => <button type="button" key={i.id} aria-pressed={equipment[slot] === i.id} disabled={stuck} onClick={() => act({ type: 'equip', item: i.id })}>
           <ItemIcon item={i} alt="" /><span>{titleOf(i, lifted)}<small>{describe(i)}</small></span><em>{equipment[slot] === i.id ? '穿著' : '換上'}</em></button>)}</section>;
     })}</div>

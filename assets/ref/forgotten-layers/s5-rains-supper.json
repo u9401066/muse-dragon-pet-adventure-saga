@@ -1,0 +1,278 @@
+{
+  "taleId": "s5-rains-supper",
+  "title": "雨的那份飯",
+  "grade": 5,
+  "region": "old-riverbed",
+  "station": "hundred-ponds",
+  "curriculum": [
+    "社 Aa-III-2",
+    "國 Bc-III-3"
+  ],
+  "status": "draft",
+  "note": "下塘昨晚沒下雨，水卻漲了半尺。崔佛說要請送水的人吃飯。",
+  "cast": {
+    "st-hundred-ponds": "崔佛"
+  },
+  "startNode": "a1",
+  "nodes": {
+    "a1": {
+      "type": "narration",
+      "text": "崔佛在鍋蓋上壓了一張紙。紙上寫著「替下塘送水的人，留飯一份」。",
+      "next": "a2"
+    },
+    "a2": {
+      "type": "narration",
+      "text": "幼龍把爪子舉起來。「我去提。要提幾桶？」",
+      "next": "a3"
+    },
+    "a3": {
+      "type": "line",
+      "text": "已經送到啦。下塘昨晚一滴雨也沒下，今天水卻漲了半尺。我要請送水的人吃飯。你們有看見誰嗎？",
+      "next": "a4",
+      "speaker": "st-hundred-ponds"
+    },
+    "a4": {
+      "type": "narration",
+      "text": "希爾薇挪了挪，讓你坐在她旁邊。從橋上的欄杆往外看，兩口塘一高一低，中間隔著一排樹。",
+      "next": "where"
+    },
+    "where": {
+      "type": "choice",
+      "prompt": "你想先看哪裡？",
+      "options": [
+        {
+          "text": "問問閘屋裡的老婆婆，昨晚哪裡下雨了。",
+          "next": "rain1"
+        },
+        {
+          "text": "從橋上看看樹底下。",
+          "next": "leaf1"
+        }
+      ]
+    },
+    "rain1": {
+      "type": "narration",
+      "text": "老婆婆在閘屋裡擰斗篷。水滴進桶子，答、答、答。",
+      "next": "rain2"
+    },
+    "rain2": {
+      "type": "narration",
+      "text": "「我昨晚在上塘守了一夜。雨大得很，天快亮時，水就漫過那道矮矮的石坎了。」",
+      "next": "rain3"
+    },
+    "rain3": {
+      "type": "narration",
+      "text": "她伸手摸了摸崔佛掛在旁邊的斗篷。「你在下塘倒好，整晚都用不著穿斗篷。」",
+      "next": "afterrain1"
+    },
+    "afterrain1": {
+      "type": "narration",
+      "text": "兩棵柳樹中間露出一小段石溝。溝的高處接著上塘的石坎，低處通到下塘。",
+      "next": "afterrain2"
+    },
+    "afterrain2": {
+      "type": "narration",
+      "text": "一片黃葉從石坎上滑下來，鑽進樹影裡。過了一會兒，下塘的溝口也漂出一片黃葉。",
+      "next": "afterrain3"
+    },
+    "afterrain3": {
+      "type": "narration",
+      "text": "「我看見了！」幼龍說，「我還以為要一桶一桶提呢。」",
+      "next": "water"
+    },
+    "leaf1": {
+      "type": "narration",
+      "text": "兩棵柳樹中間露出一小段石溝。溝的高處接著上塘的石坎，低處通到下塘。",
+      "next": "leaf2"
+    },
+    "leaf2": {
+      "type": "narration",
+      "text": "一片黃葉從石坎上滑下來，鑽進樹影裡。過了一會兒，下塘的溝口也漂出一片黃葉。",
+      "next": "leaf3"
+    },
+    "leaf3": {
+      "type": "narration",
+      "text": "「我看見了！」幼龍說，「我還以為要一桶一桶提呢。」",
+      "next": "afterleaf1"
+    },
+    "afterleaf1": {
+      "type": "narration",
+      "text": "老婆婆在閘屋裡擰斗篷。水滴進桶子，答、答、答。",
+      "next": "afterleaf2"
+    },
+    "afterleaf2": {
+      "type": "narration",
+      "text": "「我昨晚在上塘守了一夜。雨大得很，天快亮時，水就漫過那道矮矮的石坎了。」",
+      "next": "afterleaf3"
+    },
+    "afterleaf3": {
+      "type": "narration",
+      "text": "她伸手摸了摸崔佛掛在旁邊的斗篷。「你在下塘倒好，整晚都用不著穿斗篷。」",
+      "next": "water"
+    },
+    "water": {
+      "type": "choice",
+      "prompt": "崔佛拿起湯杓。「你們看出來了嗎？下塘多出來的水從哪裡來的？」",
+      "options": [
+        {
+          "text": "上塘下了大雨。雨水漫過石坎，沿著石溝流下來了。",
+          "next": "food1"
+        },
+        {
+          "text": "也許下塘半夜也下過大雨，崔佛睡著了。",
+          "next": "hint1"
+        }
+      ]
+    },
+    "hint1": {
+      "type": "narration",
+      "text": "希爾薇指著石坎。「就算下塘也落了幾滴雨，你看，現在還有水從上頭流下來。昨晚，上塘的水漲到哪裡了？」",
+      "next": "hint2"
+    },
+    "hint2": {
+      "type": "narration",
+      "text": "老婆婆拿湯杓比給你看。「這是石坎。水一高過這兒，就從這邊流出去。」",
+      "next": "hint3"
+    },
+    "hint3": {
+      "type": "line",
+      "text": "我知道了！上塘裝不下的雨水，順著石溝跑到下塘了。",
+      "next": "food1",
+      "speaker": "dragon"
+    },
+    "food1": {
+      "type": "narration",
+      "text": "「好，原來要請雨吃飯。」崔佛把碗往窗外一擺。",
+      "next": "food2"
+    },
+    "food2": {
+      "type": "narration",
+      "text": "老婆婆把碗端回來。「你去翻翻去年這個月的帳。先看看那條溝是誰清的。」",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "閘屋裡的舊帳",
+      "text": "【閘屋的留飯簿】\n\n前年，清柳溝，三天。旁邊畫了三把鋤頭。\n去年，清柳溝，兩天。旁邊也畫了三把鋤頭。\n兩行的末尾都寫著「留飯」。紙沿著摺痕裂開了，原本寫名字的那一整欄都不見了。\n\n【老婆婆夾在裡面的一張紙】\n\n今年我從石橋出發，沿著柳溝往上走。我把柳樹底下的落葉耙起來，裝了滿滿兩大籃。走到石坎那頭，溝裡已經乾乾淨淨。石縫裡卡著一根木耙齒，顏色比我的淺。我把自己的耙子翻過來數了兩遍，一根也沒少。\n要是有人來找這根木齒，就在放湯杓的抽屜裡。別再拿去生火了。",
+      "glossary": [
+        {
+          "word": "木耙齒",
+          "meaning": "木耙前端一根根排在一起的小木棍，用來把落葉或稻草攏在一起。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "s5-rains-supper-p01-1",
+          "level": "retrieve",
+          "prompt": "老婆婆把撿到的木耙齒放在哪裡？",
+          "choices": [
+            "柳樹底下的籃子裡",
+            "石橋旁的石縫裡",
+            "放湯杓的抽屜裡",
+            "留飯簿的兩頁紙中間"
+          ],
+          "answer": 2,
+          "explanation": "老婆婆把撿到的木齒放在湯杓旁邊，還特地交代大家別把它拿去生火。"
+        },
+        {
+          "id": "s5-rains-supper-p01-2",
+          "level": "infer",
+          "prompt": "老婆婆為什麼把自己的木耙翻過來數了兩遍？",
+          "choices": [
+            "她怕木齒是從自己的耙子掉下來的",
+            "她要算今年得留幾份飯",
+            "她想算兩籃葉子有多重",
+            "她想替崔佛做一支湯杓"
+          ],
+          "answer": 0,
+          "explanation": "撿到的木齒顏色比較淺。老婆婆還是數了兩遍，確定自己那把耙子一根齒也沒少。"
+        },
+        {
+          "id": "s5-rains-supper-p01-3",
+          "level": "interpret",
+          "prompt": "把這兩份記錄放在一起看，最能說明哪件事？",
+          "choices": [
+            "同一批人連續三年清同一段溝",
+            "今年清溝比去年多花一天",
+            "前年清溝的人今年都沒來",
+            "這三年都有人清柳溝"
+          ],
+          "answer": 3,
+          "explanation": "留飯簿寫了前年和去年的事，老婆婆又寫下今年清溝的經過。三年都有人清溝。光看畫了幾把鋤頭，還不知道是誰來清的。"
+        },
+        {
+          "id": "s5-rains-supper-p01-4",
+          "level": "evaluate",
+          "prompt": "崔佛想在留飯簿裡補上去年的名字。哪一樣最值得找來核對？",
+          "choices": [
+            "畫了三把鋤頭的另一張紙",
+            "去年寫有清溝人姓名和日期的工錢簿",
+            "今年從石縫撿到的木耙齒",
+            "閘屋裡現有的飯碗"
+          ],
+          "answer": 1,
+          "explanation": "要查去年有哪些人來清溝，得找到那一年、那件工作的姓名記錄。木耙齒和飯碗都沒寫名字。"
+        }
+      ],
+      "next": "meal1"
+    },
+    "meal1": {
+      "type": "line",
+      "text": "一根木齒也要留著呀？",
+      "next": "meal2",
+      "speaker": "dragon"
+    },
+    "meal2": {
+      "type": "narration",
+      "text": "「萬一有人回來找呢？」老婆婆捲起袖口，抖落一塊乾泥。「我清了樹下那一段。等我走到石坎旁邊，那裡早就清好了。」",
+      "next": "meal3"
+    },
+    "meal3": {
+      "type": "narration",
+      "text": "崔佛把碗推到她面前，又去拿了一只。你翻開手札。除了老婆婆，還有誰來幫忙呢？",
+      "next": "decision"
+    },
+    "decision": {
+      "type": "choice",
+      "prompt": "還有誰來清過柳溝？你想怎麼找？",
+      "options": [
+        {
+          "text": "在橋頭掛張紙條，請大家來吃飯。",
+          "next": "bowls1"
+        },
+        {
+          "text": "畫一張圖，請大家補上自己清過的地方。",
+          "next": "map1"
+        }
+      ]
+    },
+    "bowls1": {
+      "type": "narration",
+      "text": "你在紙上寫「今年清過柳溝的人，來閘屋吃飯。帶上你的碗。」",
+      "next": "endb"
+    },
+    "map1": {
+      "type": "narration",
+      "text": "你在圖上畫了三棵樹，每棵都垂著長長的柳枝。老婆婆在中間那棵樹底下按了個指印。",
+      "next": "endm"
+    },
+    "endb": {
+      "type": "ending",
+      "endingId": "bring-a-bowl",
+      "title": "請帶上你的碗"
+    },
+    "endm": {
+      "type": "ending",
+      "endingId": "draw-the-ditch",
+      "title": "柳樹還是梨樹"
+    }
+  },
+  "remark": {
+    "title": "高處的水送到低處",
+    "text": "臺灣桃園的台地上有許多埤塘。人們挖塘把雨水存起來，等田裡需要水時再用。有些地方，高處的塘還能把多出來的水送到低處的塘。柳溝、留飯的規矩和缺了齒的木耙是故事裡的事。想看埤塘，請跟大人一起走步道，遠遠地看。",
+    "sources": [
+      "https://www.ia.gov.tw/zh-TW/media/StoryContent?a=109&id=479&p=1&listid=109",
+      "https://wetland-tw.nps.gov.tw/upload/file/20190611114647848.pdf"
+    ]
+  }
+}

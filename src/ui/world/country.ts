@@ -1,5 +1,6 @@
 /** 鏡頭附近的王國：地面一塊塊畫好再掛上，樹石、房屋與故事地標依前後排序，走遠就收掉 */
 import { Sight, sill } from '../../../assets/maps/station-fit/sight.ts';
+import { boroughs } from '../../../assets/maps/boroughs/index.ts';
 import type Phaser from 'phaser';
 import { objectScale, stops as TOWNS } from '../../../assets/maps/expedition/scale.ts';
 import { textures as RELIEF } from '../../../assets/maps/depth/textures.ts';
@@ -8,6 +9,8 @@ import { PER_METER, PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.t
 import { arrange, framing, widthOf, type Gate } from '../../../assets/maps/station-fit/frame.ts';
 import { sizes } from '../../../assets/maps/station-fit/sizes.ts';
 import { setback } from '../../../assets/maps/station-fit/verge.ts';
+import type { Party } from './walker.ts';
+import { BOARD, boardOf } from '../../../assets/maps/wayside/board.ts';
 import scaleTable from '../../../assets/maps/stations/prop-widths.ts';
 import { NPC, STATION } from '../art-list.ts';
 import { landmarkOf, roadFile } from '../road/art.ts';
@@ -21,9 +24,9 @@ type Image = Phaser.GameObjects.Image;
 const S = SCALE, widths: Readonly<Record<string, number>> = scaleTable;
 /** 路邊故事的牌子 */
 export interface Tale { region: number; fork: number; title: string; done: boolean }
-/** 大道旁的痕跡：代號、位置、立牌 */
-export interface Mark { id: string; at: readonly [number, number]; sprite: string }
-interface Fixture { /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate }
+/** 大道旁走近就能讀的東西。痕跡用 sprite（立牌）；觀察牌用 view，圖擺在路外，at 仍是路上讀得到的位置 */
+export interface Mark { id: string; at: readonly [number, number]; sprite?: string; view?: { url: string; at: readonly [number, number]; tall: number | null } }
+interface Fixture { /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌：幾公尺高，null 是裱在木牌上。前面的樹要讓開 */ tall?: number | null }
 interface Tile { img: Image; growth: Image[] }
 
 let held: Art | null = null;
@@ -57,6 +60,16 @@ function roomyWithoutRoad(realm: Realm, x: number, y: number, w: number, h: numb
   return true;
 }
 
+/** 名字的上緣：地標寫在屋頂上方，路口故事寫在圖的下緣 */
+const nameTop = (f: Fixture, img: Phaser.GameObjects.Image): number => f.y + (f.gate ? -img.displayHeight - 32 : 4);
+/** 立牌的圖框大多透明，照看得見的身形算：[半寬, 身高]。margin 讓名字不會在邊緣來回跳 */
+const BODY = { hero: [12, 46], guide: [15, 53], dragon: [26, 49], juvenile: [58, 104] } as const;
+function covers({ hero, guide, dragon }: Party, name: Phaser.GameObjects.Text, top: number, margin: number): boolean {
+  const hit = (who: Phaser.GameObjects.Image, [half, tall]: readonly [number, number]) => who.visible && who.alpha > 0.1 && Math.abs(name.x - who.x) < name.displayWidth / 2 + half + margin
+    && who.y + 3 + margin > top && who.y - tall - margin < top + name.displayHeight;
+  return hit(hero, BODY.hero) || hit(guide, BODY.guide) || hit(dragon, dragon.texture.key.startsWith('juvenile') ? BODY.juvenile : BODY.dragon);
+}
+
 export class Country {
   private sight: Sight;
   private ground: Ground;
@@ -76,7 +89,8 @@ export class Country {
       this.fixtures.push({ key, url: roadFile(key), x: s.at[0] * S, y: s.at[1] * S - 26, ...(/^r\d-/.test(key) ? { width: 168 } : {}), label: () => { const t = tale(); return t ? `${t.done ? '✓ ' : ''}${t.title}` : ''; } });
     }
     this.pitch();
-    for (const m of marks) { const sheet = SHEETS[m.sprite]; if (sheet) this.fixtures.push({ key: `mark-${m.sprite}`, url: sheet.url, x: m.at[0] * S, y: m.at[1] * S, sheet }); }
+    for (const m of marks) if (m.view) this.fixtures.push({ key: `way-${m.id}`, url: m.view.url, x: m.view.at[0] * S, y: m.view.at[1] * S, tall: m.view.tall });
+    for (const m of marks) { const sheet = m.sprite && SHEETS[m.sprite]; if (sheet) this.fixtures.push({ key: `mark-${m.sprite}`, url: sheet.url, x: m.at[0] * S, y: m.at[1] * S, sheet }); }
     scene.events.once('shutdown', () => this.destroy());
   }
 
@@ -84,18 +98,19 @@ export class Country {
   private settle(): void {
     const { realm } = this, street = new Map(realm.k.regions.flatMap((r, i) => r.stops.map((s, j) => [s.name, TOWNS[i]![j]!] as const)));
     for (const s of realm.stops) {
-      const [x, y] = [s.at[0] * S, s.at[1] * S], taken: [number, number, number][] = [], big = LANDMARKS[s.name], town = street.get(s.name), sea = !realm.isLand(s.at[0], s.at[1]);
+      const [x, y] = [s.at[0] * S, s.at[1] * S], taken: [number, number, number][] = [], block = boroughs[s.name], big = LANDMARKS[s.name], town = street.get(s.name), sea = !realm.isLand(s.at[0], s.at[1]);
       const roomy = (px: number, py: number, half: number) => Math.min(...[-half, 0, half].map((d) => realm.verge((px + d) / S, py / S, 5))) - (taken.some(([a, b, h]) => Math.abs(a - px) < h + half && Math.abs(b - py) < 52) ? 9 : 0);
       const spot = (list: readonly (readonly [number, number])[], half: number): [number, number] => { const best = list.map(([dx, dy], i) => ({ dx, dy, v: Math.min(1.1, roomy(x + dx, y + dy, half)) - i * 0.05 })).sort((a, b) => b.v - a.v)[0]!; taken.push([x + best.dx, y + best.dy, half]); return [x + best.dx, y + best.dy]; };
-      const key = big ? `relief-${big[0]}` : town![0];
-      const [w, h] = sizes[key] ?? [250, 250], width = big?.[1] ?? w * objectScale(key, h);
+      const key = block?.key ?? (big ? `relief-${big[0]}` : town![0]);
+      const [w, h] = sizes[key] ?? [250, 250], width = block?.width ?? big?.[1] ?? w * objectScale(key, h);
       const height = h * width / w;
       const [mx, my] = big?.[0] === 'castle' ? [x, y - 96] : setback(realm, x, y, width, height, sea);
       const gate = { at: { x, y }, x: mx, y: my, width, height };
-      if (!sea) this.ground.entries.push({ x, y, doorX: mx - (key === 'relief-millstone' ? 6 : 0), doorY: my - 4 });
+      if (!sea) this.ground.entries.push({ x, y, base: { x: mx, y: my, width }, doorX: mx + (block?.dx ?? (key === 'relief-millstone' ? -6 : 0)), doorY: my + (block?.dy ?? -4) });
       taken.push([mx, my, width / 2]);
-      this.fixtures.push({ key, url: big ? RELIEF[big[0]]! : roadFile(key), x: mx, y: my, width, label: () => s.name, main: true, gate });
-      if (sea || !town) continue;
+      this.fixtures.push({ key, url: block ? RELIEF[block.id]! : big ? RELIEF[big[0]]! : roadFile(key), x: mx, y: my, width, label: () => s.name, main: true, gate });
+      // 新聚落圖已包含工坊、木料與樹叢，避免把同一棵樹或攤車再畫到入口。
+      if (block || sea || !town) continue;
       for (const [i, key] of town.slice(1).entries()) {
         const back = i === 2, [px, py] = spot(back ? [[mx - x - 120, my - y - 66], [mx - x + 120, my - y - 66], [-240, -120], [240, -120]] : [[i ? 178 : -178, -34], [i ? 190 : -190, 66], [i ? -150 : 150, 78], [i ? 250 : -250, -70], [0, 110]], 34);
         if (roomyWithoutRoad(realm, px, py, 68, back ? 155 : 76)) this.fixtures.push({ key, url: roadFile(key), x: px, y: py });
@@ -144,6 +159,8 @@ export class Country {
       // 一棵大樹也可能把棚口和住民整排蓋住，腳下和樹冠一併檢查。
       if (this.fixtures.some(f => f.gate && g.y >= f.y - 12 &&
         Math.abs(g.x - f.x) < (f.gate.width + g.w) / 2 + 12 && g.y - g.h < f.y + 52)) return false;
+      // 觀察牌很小，前面一叢樹就看不到了
+      if (this.fixtures.some(f => f.tall !== undefined && g.y >= f.y - 12 && Math.abs(g.x - f.x) < g.w / 2 + 62 && g.y - g.h < f.y + 8)) return false;
       return roomyWithoutRoad(this.realm, g.x, g.y, g.w * .86, g.h * .92);
     }).map((g) => {
       const tree = scene.add.image(g.x, g.y, `land-${g.key}`).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
@@ -176,17 +193,21 @@ export class Country {
     const { scene } = this, id = f.key.startsWith('relief-') ? f.key : `land-${f.key}`;
     this.pending.add(f);
     try {
-      if (!scene.textures.exists(id)) { const img = await loadImage(f.url); if (!this.gone && !scene.textures.exists(id)) scene.textures.addImage(id, img); }
+      if (!scene.textures.exists(id)) { const img = await loadImage(f.url); if (!this.gone && !scene.textures.exists(id)) { if (f.tall === null) scene.textures.addCanvas(id, boardOf(img)); else scene.textures.addImage(id, img); } }
       if (this.gone) return;
-      const img = scene.add.image(f.x, f.y, id).setOrigin(0.5, f.sheet ? f.sheet.foot ?? 0.97 : f.resident ? PERSON_FOOT : 0.97).setDepth(f.y), scale = f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? SHEET_SCALE : f.width ? f.width / img.width : objectScale(f.key, img.height), parts: Phaser.GameObjects.GameObject[] = [img];
-      img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight)); parts.push(footShade(scene, f.resident ? 24 : img.displayWidth * 0.94).setPosition(f.x, f.y - 4).setDepth(-5));
+      const img = scene.add.image(f.x, f.y, id).setOrigin(0.5, f.sheet ? f.sheet.foot ?? 0.97 : f.resident || f.tall ? PERSON_FOOT : 0.97).setDepth(f.y), scale = f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? SHEET_SCALE : f.tall !== undefined ? (f.tall ?? BOARD) * PER_METER / img.height : f.width ? f.width / img.width : objectScale(f.key, img.height), parts: Phaser.GameObjects.GameObject[] = [img];
+      img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight));
+      // 有地基的建築已把接地陰影畫進地面，避免再疊一層放大的腳影。
+      const grounded = f.gate && this.ground.entries.some((e) => e.base?.x === f.x && e.base.y === f.y);
+      if (!grounded) parts.push(footShade(scene, f.resident ? 24 : img.displayWidth * 0.94).setPosition(f.x, f.y - 4).setDepth(-5));
       const text = f.label?.();
-      if (text) parts.push(scene.add.text(f.x, f.y + (f.gate ? -img.displayHeight - 32 : 4), text, { fontFamily: 'Iansui, serif', fontSize: f.main ? '21px' : '15px', color: f.main ? '#3a2817' : '#5b3a1c', stroke: '#f6ebcd', strokeThickness: f.main ? 6 : 4, resolution: Math.max(this.density, scene.cameras.main.zoom) }).setOrigin(0.5, 0).setDepth(90000));
+      if (text) parts.push(scene.add.text(f.x, nameTop(f, img), text, { fontFamily: 'Iansui, serif', fontSize: f.main ? '21px' : '15px', color: f.main ? '#3a2817' : '#5b3a1c', stroke: '#f6ebcd', strokeThickness: f.main ? 6 : 4, resolution: Math.max(this.density, scene.cameras.main.zoom) }).setOrigin(0.5, 0).setDepth(90000));
       this.built.set(f, { parts, img });
     } catch (e) { console.warn('地標稍後再畫', f.key, e); } finally { setTimeout(() => this.pending.delete(f), this.built.has(f) ? 0 : 5000); }
   }
   /** 樹梢隨風輕擺；遮擋只淡化在人物輪廓內 */
-  update(time: number, x: number): void {
+  update(time: number, party: Party): void {
+    const { x } = party;
     // 地標露出一角時，名字貼著畫面邊緣，不會被切掉
     const view = this.scene.cameras.main.worldView;
     for (const [f, { parts }] of this.built) for (const t of parts) if (f.main && t.type === 'Text') {
@@ -195,6 +216,11 @@ export class Country {
       name.setScale(Math.max(1, 0.75 / (zoom / this.density)));
       const half = name.displayWidth / 2 + 10;
       if (Math.abs(f.x - x) < view.width) name.x = Math.max(view.x + half, Math.min(view.right - half, f.x));
+    }
+    // 走到跟前時名字讓開，不蓋在人和龍身上：路口故事移到圖的上緣，地標往上挪
+    for (const [f, { parts, img }] of this.built) for (const t of parts) if (t.type === 'Text' && Math.abs(f.y - party.y) < 700) {
+      const name = t as Phaser.GameObjects.Text, home = nameTop(f, img);
+      name.y = !covers(party, name, home, name.y === home ? 0 : 6) ? home : f.gate ? home - 96 : f.y - img.displayHeight - name.displayHeight;
     }
     for (const t of this.tiles.values()) for (const g of t.growth) {
       if (g.depth < 0) continue;

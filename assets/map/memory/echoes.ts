@@ -23,26 +23,26 @@ export const routes: Rule[] = [
   }},
   { id:'road', from:'ch-g3-missing-sign', to:'chime-watch', object:'post-stone', endings:{
     'sixth-sign':['sign','旅店寄來第六支路標的拓本。哨兵照著它，刻了一支指回旅店的。'],
-    'sign-by-window':['letters','窗邊木牌上的字，給人抄在紙上，一路帶上了山。'],
+    'sign-by-window':['letters','窗邊木牌上的字，被人抄在紙上，一路帶上了山。'],
   }},
   { id:'chime', from:'ch-g3-eleventh-chime', to:'crossroads-inn', object:'post', endings:{
-    'tap-for-eleven':['bell','趕車人學了哨塔的規矩。數到十一，拿指節輕敲車鈴。'],
-    'cup-and-note':['letters','有人把哨塔的紙條抄了一份，也拿倒扣的杯子壓著。'],
+    'tap-for-eleven':['bell','趕車人學了哨塔的規矩。數到十一，就用指節輕輕敲車鈴。'],
+    'cup-and-note':['letters','有人把哨塔的紙條抄了一份，也用倒扣的杯子壓著。'],
   }},
   { id:'guest', from:'ch-g3-never-out', to:'everlight', object:'city-well', endings:{
-    'tea-first':['light','城門換了夜班，爐火還留著。東境來的人說，水得一直燒著。'],
+    'tea-first':['light','城門換了夜班，爐火還留著。東境來的人說，水要一直燒著。'],
     'griffin-first':['grain','一袋麥子旁，多了一大盤肉。東境送來的名冊上，獅鷲也算一個。'],
   }},
   { id:'share', from:'q3-eight-homes', to:'crossroads-inn', object:'window-bench', endings:{
     'count-them-in':['bread','石磨鎮送來的餅，連今晚還沒到的客人也算進去了。'],
-    'just-knocking':['boots','窗下有一排沾著麥粉的腳印。送餅的人挨間敲門，先問一聲。'],
+    'just-knocking':['boots','窗下有一排沾著麥粉的腳印。送餅的人一間一間敲門，先問問看。'],
   }},
   { id:'return-basket', after:'share', from:'q3-eight-homes', to:'millstone', object:'thomas', endings:{
-    'count-them-in':['letters','昨晚最後來的客人吃到了餅。瞧，他在籃底寫了自己的名字。'],
+    'count-them-in':['letters','昨晚最後來的客人吃到了餅。你看，他在籃底寫了自己的名字。'],
     'just-knocking':['bread','剛才有人敲門。我開門一看，旅店把籃子送回來了，裝滿了熱餅！'],
   }},
   { id:'fourth', from:'q3-fourth-bell', to:'east-post', object:'stone-table', endings:{
-    'bell-soup':['soup','第四聲鐘響的時候，哨兵也學港邊的人，替繞遠路的留了一碗。'],
+    'bell-soup':['soup','第四聲鐘響的時候，哨兵也學港邊的人，替繞遠路的人留了一碗。'],
     'bell-barrels':['rope','從港口運來的紅桶都到了。這捆繩子，剛好打了六個結。'],
   }},
   { id:'horse', from:'q3-first-errand', to:'three-lamps-harbor', object:'hank', endings:{
@@ -60,7 +60,7 @@ export const routes: Rule[] = [
   }},
   { id:'cuts', from:'ch-g5-silent-granary', to:'thunder-cliff', object:'cliff-seat', endings:{
     'five-cuts':['grain','穀窖送上山的糧袋，封口別著一片木頭。摸得到五道刀痕。'],
-    'cold-soup':['soup','送糧人把湯盅裹了三層羊毛。這一回，爬到崖上還冒著煙。'],
+    'cold-soup':['soup','送糧人把湯盅裹了三層羊毛。這一次，爬到崖上還冒著熱氣。'],
   }},
   { id:'slip', from:'ch-g5-cliff-line', to:'silent-granary', object:'door-book', endings:{
     'empty-box':['book','崖上的天氣抄進了倉門簿。看不準的那一天，框還空著。'],
@@ -68,7 +68,7 @@ export const routes: Rule[] = [
   }},
   { id:'words', from:'ch-g5-missing-word', to:'turnback-reef', object:'west-lamp', endings:{
     'held-lamp':['light','書庫送來一盞提燈。燈柄磨亮了，夜裡有人提著它走到礁石邊。'],
-    'waste-basket':['book','燈下的小冊子，用書庫字紙簍裡撿回的紙縫成。背面寫滿了潮水的時辰。'],
+    'waste-basket':['book','燈下的小冊子，用書庫字紙簍裡撿回的紙縫成。背面寫滿了漲潮和退潮的時間。'],
   }},
   { id:'tide', from:'ch-g5-low-tide', to:'sealed-library', object:'reading-tree', endings:{
     'sat-all-night':['light','礁邊人送來一盞長明燈。樹下有人讀了一夜，天亮才把書闔上。'],
@@ -124,4 +124,17 @@ export function echoes(z: Zone, p: Progress): Echo[] {
   return result;
 }
 
-export const remember = (z: Zone, p: Progress) => ({ ...z, traces: echoes(z,p) });
+// 只替換畫面上的外觀。任務完成清單無法區分同一幕的不同結局，直接讀取已存下的結局。
+function facades(z: Zone, p: Progress): Zone['objects'] {
+  if (z.id !== 'chime-watch' && z.id !== 'east-bridge') return z.objects;
+  const bell = p.story['m3-eleventh-ring']?.ending;
+  const sign = p.story['q5-three-inn-signs']?.ending;
+  const variant = z.id === 'chime-watch'
+    ? bell === 'ribbon-loosened' ? 'soft' : bell === 'ribbon-cut' || bell === 'ribbon-untied' ? 'free' : null
+    : sign === 'sign-turned-over' ? 'turned' : null;
+  if (!variant) return z.objects;
+  const id = z.id === 'chime-watch' ? 'watch-tower' : 'bridge-inn';
+  return z.objects.map(o => o.id === id ? { ...o, sprite: `detail-${id}-${variant}` } : o);
+}
+
+export const remember = (z: Zone, p: Progress) => ({ ...z, objects: facades(z,p), traces: echoes(z,p) });

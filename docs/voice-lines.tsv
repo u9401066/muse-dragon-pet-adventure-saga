@@ -2,6 +2,7 @@ file	speaker	english
 ch-g0-last-line/a01.mp3	narrator	The classroom is full, but nobody speaks. There are thirty books on the desks. Every page is white.
 ch-g0-last-line/a02.mp3	teacher	The books were fine yesterday. I wrote the first line on the board. What was it?
 ch-g0-last-line/a03.mp3	pip	Teacher, is this the wrong book? It is all white!
+ch-g0-last-line/a03b.mp3	teacher	Look at the other desks. All thirty books are white. You did not take the wrong one.
 ch-g0-last-line/a04.mp3	narrator	You look at your book. You can still see the words. But they are going away, one by one.
 ch-g0-last-line/a05.mp3	pip	What are you looking at? Your book is white, too.
 ch-g0-last-line/a07a.mp3	narrator	You read it out loud. The words stop for a moment. Then they go away again. Now there is only the last line.
@@ -17,6 +18,7 @@ ch-g0-last-line/b05.mp3	sylvie	I watch this tower every day. That egg never move
 ch-g0-last-line/b06.mp3	narrator	You show her the last line. She looks at it for a long time. Then she shakes her head.
 ch-g0-last-line/b07.mp3	sylvie	I only see white paper. Outside the city, the signs are empty, too. People forget the names of their own streets.
 ch-g0-last-line/b08.mp3	dragon	I can see the words, too. But I cannot read yet.
+ch-g0-last-line/b08b.mp3	sylvie	I see white paper. You two see words. So the words are still there. Most of us just cannot see them.
 ch-g0-last-line/b09.mp3	sylvie	Old books tell of people like you. They can read words that nobody else can see.
 ch-g0-last-line/b11a.mp3	sylvie	Then we will learn on the way. I will walk slowly.
 ch-g0-last-line/b11b.mp3	sylvie	When it shakes that egg off its head, we will go.
@@ -276,6 +278,8 @@ ch-g3-missing-sign/y01.mp3	narrator	The sixth sign stands by the east window. Th
 ch-g3-missing-sign/y02.mp3	girl	The man by the window cleaned the sign. He cleaned it two times.
 ch-g3-missing-sign/y03.mp3	old-courier	Good. We will need a clean sign.
 ch-g3-missing-sign/y04.mp3	narrator	Nobody comes back lost today. The small lamp is on. Harold asks, "Where will you go tomorrow?"
+ch-g3-never-out/a01c.mp3	sylvie	The baby griffin waits for bell eleven. It can't fly yet.
+ch-g3-never-out/a01d.mp3	dragon	Look! The cloth and the flag are the same!
 ch-g3-never-out/a03.mp3	hagen	This bean is bad. It is too round.
 ch-g3-never-out/a04.mp3	dragon	It fell from your sleeve! I saw it!
 ch-g3-never-out/a05.mp3	hagen	My sleeve is bad, too. I am Hagen, the oldest soldier here. Ten men went home.
@@ -389,7 +393,7 @@ ch-g5-cliff-line/e01.mp3	copyist	All right. Ask her to sit down first. She alway
 ch-g5-cliff-line/e02.mp3	copyist	All the letters from that month are gone. They are locked in the library in the west.
 ch-g5-cliff-line/f01.mp3	shepherd	Put it up high. Sheep eat paper.
 ch-g5-cliff-line/f02.mp3	copyist	I want to post the letters from that month, too. But they are locked in the library in the west.
-ch-g5-low-tide/a02a.mp3	narrator	We walked to the sea for nine days. Today the wind is salty.
+ch-g5-low-tide/a02a.mp3	narrator	We walked to the sea for nine days to find the old captain. Today the wind is salty.
 ch-g5-low-tide/a02b.mp3	narrator	A captain borrowed a book sixteen years ago. We came to the sea to find him.
 ch-g5-low-tide/a03.mp3	dragon	That is a very big bowl of soup. Is anyone going to drink it?
 ch-g5-low-tide/a04.mp3	sylvie	That is the sea. Here, we listen to the people who live by it.
@@ -425,7 +429,7 @@ ch-g5-low-tide/e04.mp3	dragon	But there is no whistle yet! We can run there and 
 ch-g5-low-tide/e06.mp3	captain	Stay back! In sixteen years, he has never stopped anyone.
 ch-g5-low-tide/e08.mp3	dragon	He will not let us pass. Is he angry, or is he afraid?
 ch-g5-low-tide/e09.mp3	sylvie	He forgot who he is. Stay behind me, away from the water, and help him remember.
-ch-g5-low-tide/e13.mp3	dragon	There was a path a minute ago.
+ch-g5-low-tide/e13.mp3	dragon	There was a path a minute ago! We could not come back if we went there.
 ch-g5-low-tide/e14.mp3	captain	He was late once. He knows how fast the path goes away. He was afraid for you.
 ch-g5-low-tide/f03.mp3	hella	That paper you wanted to get, what was on it?
 ch-g5-low-tide/f04a.mp3	hella	Four went down, and five came back. That has never happened before.
@@ -433,26 +437,26 @@ ch-g5-low-tide/f04c.mp3	dragon	When he walked up before, did anyone call him?
 ch-g5-low-tide/f04d.mp3	hella	No. I only called our own people back. I never thought that he was listening, too.
 ch-g5-low-tide/f05.mp3	bill	I always say Grandma blows it too early. Today it was just right.
 ch-g5-low-tide/g02.mp3	captain	I did not open it. But we sat at the same table all night.
-ch-g5-low-tide/h02.mp3	captain	Read it to me, please. My eyes are fine, but I want to hear it.
+ch-g5-low-tide/h02.mp3	captain	Read it to me, please. My eyes are fine, but I am afraid. I want to hear it.
 ch-g5-missing-word/a01.mp3	woman	Wash your hands and roll up your sleeves. The books here are older than my pots.
 ch-g5-missing-word/a02.mp3	narrator	Everyone had to write a name in the book. The last line was written in charcoal yesterday.
-ch-g5-missing-word/a03.mp3	narrator	A man named Cole wanted to know how to spell a place name. Nobody could find it.
+ch-g5-missing-word/a03.mp3	narrator	It was Cole, the old soldier. He wanted to know how to spell a place name. Nobody could find it.
 ch-g5-missing-word/a04.mp3	woman	He could not say the name, but he once knew it. We looked at maps all day.
 ch-g5-missing-word/a05.mp3	woman	He did not want a bed. He stood at the door all night because he was used to it.
 ch-g5-missing-word/a07a.mp3	dragon	It is Cole! Bart still keeps the soup hot for him. Where did he go?
-ch-g5-missing-word/a07b.mp3	sylvie	A man who stands all night is waiting for something. Where did he go?
+ch-g5-missing-word/a07b.mp3	sylvie	He is looking for a place, and we never catch up with him. Where did he go?
 ch-g5-missing-word/a08.mp3	woman	He took the forest path before sunrise. He was still here yesterday.
-ch-g5-missing-word/a09.mp3	woman	If you want to help, find Nora. She was crying last night, but she never stopped writing.
+ch-g5-missing-word/a09.mp3	woman	Do you want to find the old letters? Ask Nora. She was crying last night, but she never stopped writing.
 ch-g5-missing-word/b01.mp3	narrator	A girl in a green robe was writing. She wrote every page twice, and the two pages looked the same.
 ch-g5-missing-word/b02.mp3	apprentice	Do not touch those! I write the second one to check the first one.
 ch-g5-missing-word/b03.mp3	dragon	Then who checks the second one?
 ch-g5-missing-word/b04.mp3	narrator	Her pen stopped. Nobody had ever asked her that. A drop of ink fell on her nose.
 ch-g5-missing-word/b05.mp3	apprentice	I am Nora. I am counting the old papers, and one word is missing.
-ch-g5-missing-word/b06.mp3	sylvie	Which word is missing?
-ch-g5-missing-word/b07.mp3	apprentice	If I knew the word, it would not be missing.
-ch-g5-missing-word/b08.mp3	apprentice	My teacher is here. He will read my report tomorrow morning.
+ch-g5-missing-word/b06.mp3	sylvie	Which word is missing? Can you find it?
+ch-g5-missing-word/b07.mp3	apprentice	I only know the number is wrong. If I knew the word, it would not be missing.
+ch-g5-missing-word/b08.mp3	apprentice	My teacher Cyrus is here. He will read my report tomorrow morning.
 ch-g5-missing-word/b09.mp3	apprentice	I must get the word back before the sun comes up.
-ch-g5-missing-word/b10.mp3	sylvie	Where is the worm?
+ch-g5-missing-word/b10.mp3	sylvie	Where is the worm? We will go with you.
 ch-g5-missing-word/b11.mp3	apprentice	On the top floor. I am afraid of high places and worms, but mistakes are worse.
 ch-g5-missing-word/c01.mp3	narrator	The stairs went up to the top floor. Bess said, "Do not step on the books."
 ch-g5-missing-word/c02.mp3	narrator	It was a giant bookworm, and it was longer than you. Small words were shining inside its body.
@@ -470,9 +474,9 @@ ch-g5-missing-word/d03.mp3	dragon	That little quill is on every page of your not
 ch-g5-missing-word/d04.mp3	apprentice	It is my teacher's mark. He copied this page himself.
 ch-g5-missing-word/d05.mp3	apprentice	He did count the words. So why did he write eight?
 ch-g5-missing-word/e01.mp3	narrator	An old man sat by the well. His white hair was very neat, and he was reading an old page.
-ch-g5-missing-word/e02.mp3	apprentice	Teacher, how should I write the last line of my report?
+ch-g5-missing-word/e02.mp3	apprentice	Teacher, I saw everything. How should I write the last line of my report?
 ch-g5-missing-word/e03.mp3	cyrus	Write what you saw.
-ch-g5-missing-word/e04.mp3	narrator	He said it slowly. The words were as heavy as a stone.
+ch-g5-missing-word/e04.mp3	narrator	He said it slowly. It was a heavy thing to say.
 ch-g5-missing-word/e05.mp3	apprentice	One more book is missing from the box. It never arrived, because the ship hit the rocks.
 ch-g5-missing-word/e06.mp3	cyrus	We have waited sixteen years for that book. This letter is very old and thin now. Let me take it home.
 ch-g5-missing-word/f01.mp3	cyrus	Good. Give me the lamp, and I will hold it. You need both hands.
@@ -481,17 +485,17 @@ ch-g5-river-moved/a03.mp3	dragon	The bridge is here, but the river is gone.
 ch-g5-river-moved/a05.mp3	sylvie	Someone stands here every day, and always in the same place.
 ch-g5-river-moved/a07.mp3	elsa	You cannot cross. The bridge is broken. Come and eat first.
 ch-g5-river-moved/a08.mp3	dragon	Why do your feet make no sound?
-ch-g5-river-moved/a09.mp3	elsa	I had to learn that a long time ago.
-ch-g5-river-moved/a11.mp3	sylvie	We are looking for a shore. Someone sent a light from there sixteen years ago.
+ch-g5-river-moved/a09.mp3	elsa	I had to learn that a long time ago. A noise was dangerous then.
+ch-g5-river-moved/a11.mp3	sylvie	We are looking for a shore. Sixteen years ago, someone there sent a light and asked for help.
 ch-g5-river-moved/a13.mp3	elsa	Come and eat first.
 ch-g5-river-moved/b02.mp3	elsa	The road needs the bridge, and people need the road. Now there is only me and this table.
 ch-g5-river-moved/b03.mp3	dragon	Then why did you stay here?
-ch-g5-river-moved/b06.mp3	sylvie	There is a river on that piece of paper.
-ch-g5-river-moved/b08.mp3	elsa	That map led us the wrong way, so I tore it into nine pieces.
-ch-g5-river-moved/b11.mp3	dragon	The map is right, the map is right. Who were they talking to?
+ch-g5-river-moved/b06.mp3	sylvie	There is a river on that piece of paper. Is it a map?
+ch-g5-river-moved/b08.mp3	elsa	That map led us the wrong way, and we were too late. So I tore it into nine pieces.
+ch-g5-river-moved/b11.mp3	dragon	Nora showed us that order! It lost the word "not." Why do they write that the map is right?
 ch-g5-river-moved/b12.mp3	elsa	The map showed a ferry. We walked for three days, but we never found it.
 ch-g5-river-moved/b13.mp3	sylvie	Tomorrow we will look for it. Then we will know.
-ch-g5-river-moved/c03.mp3	ron	We built our house again three times, but we always kept this old door. It is good at numbers.
+ch-g5-river-moved/c03.mp3	ron	We built our house again three times, but we always kept this old door. It tells you where the river was.
 ch-g5-river-moved/c05.mp3	dragon	A river has no feet. How can it walk?
 ch-g5-river-moved/c06.mp3	ron	I will show you. Bring some water. It is safe to go down today.
 ch-g5-river-moved/d02.mp3	ron	When I shout, run to the nearest side. Do not stop for a shoe.
@@ -503,10 +507,10 @@ ch-g5-river-moved/e04.mp3	sylvie	It is the year 429. Go back twenty-seven years.
 ch-g5-river-moved/e08.mp3	sheila	There is an old post in the middle of my field. No one can pull it out.
 ch-g5-river-moved/f02.mp3	dragon	What about your soup pot?
 ch-g5-river-moved/f03.mp3	elsa	Finn is watching it. I took the back road. I always knew this post was here.
-ch-g5-river-moved/f06.mp3	sylvie	The hills did not move, and the well did not move. Only the river did.
-ch-g5-river-moved/g03.mp3	elsa	I did find the ferry. I found it on the very first morning.
-ch-g5-river-moved/g05.mp3	dragon	I smell paper in your boot. It smells like the map.
-ch-g5-river-moved/h03.mp3	dragon	I cannot hear the river.
+ch-g5-river-moved/f06.mp3	sylvie	The hills did not move, and the well did not move. Only the river did. The map is not wrong. It is old.
+ch-g5-river-moved/g03.mp3	elsa	I did find the ferry. I found it on the very first morning, but I did not know.
+ch-g5-river-moved/g05.mp3	dragon	I smell paper in your boot. It smells like the map. Is it the last piece?
+ch-g5-river-moved/h03.mp3	dragon	I cannot hear the river. Where is it?
 ch-g5-river-moved/h04.mp3	elsa	It is too far away now. Wait, I hear someone.
 ch-g5-river-moved/k02.mp3	elsa	You see? He is always on time. Let him eat first. You can meet him tomorrow.
 ch-g5-silent-granary/a01.mp3	narrator	There was no castle, only a tall stone door in the mountain. An old man was cooking soup in front of it.
@@ -516,7 +520,7 @@ ch-g5-silent-granary/a03.mp3	sylvie	Do you come here every day, sir?
 ch-g5-silent-granary/a04.mp3	bart	Every day, for sixteen years. I leave the soup by the door, and he drinks it. But he never opens the door.
 ch-g5-silent-granary/a04b.mp3	narrator	A thin line of light came through the door. It went from top to bottom, and nothing blocked it.
 ch-g5-silent-granary/a04c.mp3	dragon	The door is not locked.
-ch-g5-silent-granary/a04d.mp3	bart	I know.
+ch-g5-silent-granary/a04d.mp3	bart	I know. But he never asked me to come in, so I never pushed it.
 ch-g5-silent-granary/a05.mp3	bart	I asked him once that winter, only once. I should have asked again. Well, the soup is getting cold.
 ch-g5-silent-granary/a06.mp3	narrator	An old book hung beside the door. Rain and snow had ruined its cover, but the rope was new.
 ch-g5-silent-granary/b01.mp3	narrator	The book was full of numbers. But that winter, the writer added some words, and he pressed very hard.
@@ -535,18 +539,18 @@ ch-g5-silent-granary/c07.mp3	dragon	But there is nothing left in here.
 ch-g5-silent-granary/c08.mp3	sylvie	There is still someone. Look, there is a light at the very end.
 ch-g5-silent-granary/n01.mp3	narrator	There was a desk at the end of the hall. It had a warm lamp, a clean bowl and a thick book.
 ch-g5-silent-granary/n02.mp3	sylvie	There is a chain around the book, and the lock faces his chair. He is not afraid of us. He is afraid to open it again.
-ch-g5-silent-granary/n03.mp3	dragon	But the lamp is warm. He opens the book every day.
+ch-g5-silent-granary/n03.mp3	dragon	But the lamp is warm. I think he opens the book every day.
 ch-g5-silent-granary/n03b.mp3	narrator	The lock was not closed. One part of the chain was shiny, because his fingers held it every day.
 ch-g5-silent-granary/n04.mp3	narrator	Someone picked up the soup behind you. It was Lord Glenn. He did not look surprised, only tired.
 ch-g5-silent-granary/n04b.mp3	glenn	The mountain road is hard. Please sit down. There is nothing to see here, but the soup is very good.
 ch-g5-silent-granary/n04c.mp3	narrator	He closed the book and put the chain back. It fell from his hand, and he tried twice to pick it up.
 ch-g5-silent-granary/n04d.mp3	glenn	There is music in the town tonight. I can get you a cart. You will be in time for the first song.
-ch-g5-silent-granary/n04e.mp3	dragon	He is shaking, too.
-ch-g5-silent-granary/n04f.mp3	narrator	Lord Glenn hid his hands in his sleeves. He looked at the closed book, and he did not write the note.
+ch-g5-silent-granary/n04e.mp3	dragon	Does he want us to leave? Look, his hands are shaking, too.
+ch-g5-silent-granary/n04f.mp3	narrator	Lord Glenn hid his hands in his sleeves. He did not write the note. He looked at the closed book and sat down.
 ch-g5-silent-granary/n05.mp3	glenn	You have read my book. Then you know this. When you say a number, someone must answer for it.
 ch-g5-silent-granary/n06.mp3	sylvie	Greyferry... I think I have heard that name before.
 ch-g5-silent-granary/n08.mp3	glenn	It was not one person. There were five of us, and each of us made one cut.
-ch-g5-silent-granary/n08b.mp3	glenn	The lightest cut was mine.
+ch-g5-silent-granary/n08b.mp3	glenn	The lightest cut was mine. I knew it was wrong, but I did not stop.
 ch-g5-silent-granary/n09.mp3	glenn	Many years ago, a child asked me if the food was there yet. I said, "Soon."
 ch-g5-silent-granary/n09b.mp3	glenn	The soup is cold now. I will go and warm up another bowl.
 ch-g5-silent-granary/x08.mp3	narrator	Lord Glenn pushed both doors open. The ice fell, and you could read the last line. Bart dropped his spoon into the pot.
@@ -669,7 +673,7 @@ m3-blank-column/b07.mp3	elder	One more.
 m3-blank-column/b08.mp3	dragon	There are more? Did you forget to cut them?
 m3-blank-column/b09.mp3	narrator	Ida does not answer. She hides her hand. It is not still.
 m3-blank-column/b10.mp3	elder	Maybe. I am old.
-m3-blank-column/b11.mp3	shipwright	She is not old! She is very strong!
+m3-blank-column/b11.mp3	shipwright	I can hear you! You are not old! Yesterday you said my writing is ugly!
 m3-blank-column/b12.mp3	elder	Look at the book.
 m3-blank-column/b13.mp3	narrator	Ida has a big book. She writes every tag in it. She has forty-five books.
 m3-blank-column/c01.mp3	narrator	You look for January the eighth. There is a circle. She never came. The place is white.
@@ -1239,6 +1243,10 @@ m3-rider-north/b03c.mp3	messenger	There is a question in it, right? They can wri
 m3-rider-north/b03d.mp3	narrator	Miss Dayan gives her a small bag. There are four white grains and four names. "Tell them this," she says. "The door is always open."
 m3-rider-north/b03e.mp3	messenger	Four grains. Four names. I will put them in their hands.
 m3-rider-north/b03f.mp3	narrator	Boton writes the name of the village. He writes it very fast. He knows it well. Then they talk about Thomas's letter. Everyone talks at the same time!
+m3-rider-north/b03g.mp3	dragon	You did not look it up! Do you go to that village a lot?
+m3-rider-north/b03h.mp3	ruben	Ahem. I never went there. They left a note when they went home. It told us the way. I read it a few times.
+m3-rider-north/b03i.mp3	dragon	You read it a few times, and you still know it? Sixteen years is a long time!
+m3-rider-north/b03k.mp3	narrator	He does not answer. His hand goes back into his pocket. Now everyone talks about the first letter. Did it get there?
 m3-rider-north/b04.mp3	rose	The first letter? It fell in the snow. The snow was so deep that year!
 m3-rider-north/b05.mp3	shipwright	I think that rider went the wrong way. He went to the sea!
 m3-rider-north/b06.mp3	boy	I think a sheep ate it! Sheep eat everything!
@@ -1918,24 +1926,24 @@ m3-what-to-write/g03.mp3	narrator	A woman stops first. She gives Harold some che
 m3-what-to-write/h01.mp3	apprentice	I will ask about number five again. This time, I will not stop at one question.
 m3-what-to-write/h02.mp3	narrator	Linnie gives you one bottle of ink. Now she has four. She walks west. Then she runs back. She fixes the word "salty" again!
 m3-what-to-write/h03.mp3	narrator	You draw the signpost in your book. You draw a line from the sixth sign. It goes southeast, to the end of the paper. There is nothing there. Does someone still live there?
-m5-airing-day/a04.mp3	dragon	There are words in this water.
+m5-airing-day/a04.mp3	dragon	I can smell ink. The words from the books are in this water!
 m5-airing-day/a08.mp3	cyrus	Otis, tell us how to move the books. I can carry one corner.
 m5-airing-day/b04.mp3	man	Take off the chains first! Rust will bite the paper, and it will never leave.
-m5-airing-day/b07.mp3	apprentice	We need more people.
+m5-airing-day/b07.mp3	apprentice	We cannot finish this alone. We need more people.
 m5-airing-day/b11.mp3	finn	Do you need hands? I brought the whole village, and a very big cloth!
 m5-airing-day/c03.mp3	dragon	Your place is up on the west roof! The water is going inside!
 m5-airing-day/c05.mp3	sylvie	There are two big doors in the front. Did you not see them?
 m5-airing-day/c07.mp3	sylvie	Come back to the trees. It forgot what a door looks like. You read, and I will guard you.
-m5-airing-day/c10.mp3	gate-gargoyle-restored	So it does open.
-m5-airing-day/c12.mp3	dragon	Well done!
+m5-airing-day/c10.mp3	gate-gargoyle-restored	So this is the door, and it does open. I was in the right place.
+m5-airing-day/c12.mp3	dragon	Wow, that is so far! Well done!
 m5-airing-day/d07.mp3	girl	I know who wrote the one on the right.
-m5-airing-day/f02.mp3	cyrus	Give me one day, too. A rainy day will be fine.
+m5-airing-day/f02.mp3	cyrus	Give me one day, too. A rainy day will be fine, because nobody wants to come then.
 m5-airing-day/g02.mp3	cyrus	People should know what is behind a locked door. I will write the list.
 m5-airing-day/e02.mp3	apprentice	The list says forty-seven, but we only have forty-six. The lamp book is still missing.
-m5-airing-day/e05.mp3	cyrus	He wanted to read one page again. After sixteen years, it must be a hard page.
+m5-airing-day/e05.mp3	cyrus	He wanted to read one page again. After sixteen years, he still has it. What is on that page?
 m5-airing-day/e06.mp3	woman	He is sixteen years late! When he comes, he can wash all the stairs twice.
 m5-airing-day/e07.mp3	finn	The old captain? I know him! He lives near the reef and looks at the sea every night.
-m5-airing-day/e08.mp3	sylvie	Then we go to the sea. Someone should ask him about the book.
+m5-airing-day/e08.mp3	sylvie	Then we go to the sea. Someone should ask him about the book, and we will.
 m5-average-sixteen/a03.mp3	apprentice	You can do numbers, right? Please help us! My sister and I have been fighting about this all morning.
 m5-average-sixteen/a04.mp3	apprentice	The stones must be as heavy as the basket. It said twelve bags, so I put on twelve bags.
 m5-average-sixteen/a05.mp3	woman	It did not move.
@@ -1943,7 +1951,7 @@ m5-average-sixteen/a06.mp3	apprentice	Then it said twenty. I put on twenty bags,
 m5-average-sixteen/a07.mp3	woman	I told you to use sixteen. It is right in the middle of twelve and twenty.
 m5-average-sixteen/a09.mp3	sylvie	Step back, everyone. Never stand under something that is hanging.
 m5-average-sixteen/a11.mp3	grain-measure	You did not bring it, either.
-m5-average-sixteen/a12.mp3	dragon	Bring what?
+m5-average-sixteen/a12.mp3	dragon	What do you want? Is it something to eat?
 m5-average-sixteen/a13.mp3	grain-measure	The average! Someone told me to measure an average. I tried for sixteen years, but I have never seen one.
 m5-average-sixteen/a14.mp3	grain-measure	Go and find an average, and put it in my belly. When I have measured it, I will come down.
 m5-average-sixteen/b02.mp3	mira	The average contest is over! I was the writer, and I wrote down every word. Look.
@@ -1959,7 +1967,7 @@ m5-average-sixteen/c09.mp3	apprentice	Wait! So how heavy are you? I need to know
 m5-average-sixteen/c10.mp3	grain-measure	Fourteen bags and three scoops. I have always been the same.
 m5-average-sixteen/d02.mp3	elder	This is the one. The man read it in a very loud voice. I stood in the last row, and I heard every word.
 m5-average-sixteen/d03.mp3	dragon	The mouse went away by itself, and he wrote that down, too.
-m5-average-sixteen/d04.mp3	sylvie	He was so careful. It is a little strange.
+m5-average-sixteen/d04.mp3	sylvie	He was so careful about a mouse. It is a little strange. I feel that something is missing.
 m5-average-sixteen/d06.mp3	grain-measure	I will be the man who said, "No need to look closely." Listen to me, and tell me if I am right.
 m5-average-sixteen/d08.mp3	grain-measure	Now I see. Every number is true, but people will get the wrong idea.
 m5-average-sixteen/d10.mp3	glenn	That was very good. But that man was a little thinner than you.
@@ -1968,13 +1976,13 @@ m5-average-sixteen/e02.mp3	glenn	My words make people feel safe too easily. Plea
 m5-average-sixteen/e03.mp3	dragon	First it was twelve, and then it was twenty. But why did it change?
 m5-average-sixteen/e04.mp3	elder	You should ask me about that. But first, help me down.
 m5-average-sixteen/e05.mp3	glenn	I said, "We have enough," but I did not count again. That was my mistake.
-m5-average-sixteen/e07.mp3	elder	But that bowl of soup was hot. Both things are true, so remember them both. Do not mix them together.
+m5-average-sixteen/e07.mp3	elder	You did not count, and that is true. But the gate opened, and my soup was hot. That is true, too. Remember both. Do not mix them together.
 m5-average-sixteen/h02.mp3	grain-measure	My lord, I have measured everything up here. What about the bags below?
-m5-average-sixteen/h03.mp3	glenn	Below?
+m5-average-sixteen/h03.mp3	glenn	Below? Do you mean the lower room?
 m5-average-sixteen/h04.mp3	grain-measure	In the lower room, there is a whole wall of wheat bags. That year, you told me not to measure them.
 m5-average-sixteen/h05.mp3	mira	There is more wheat down there?
 m5-average-sixteen/h06.mp3	narrator	Everyone jumped up and cheered. Only Mori did not stand up. His bowl fell, and he did not pick it up.
-m5-back-of-the-slip/a03.mp3	cairn-man	Listen. It is in the east.
+m5-back-of-the-slip/a03.mp3	cairn-man	Everyone, be quiet and listen. There is a sound in the east.
 m5-back-of-the-slip/a05.mp3	nisha	Three whistles! Someone is lost in the fog!
 m5-back-of-the-slip/a06.mp3	shepherd	Lost people run around. This one is waiting for us in one place. He had a good teacher.
 m5-back-of-the-slip/a07.mp3	dragon	Then let us run to him!
@@ -1983,12 +1991,12 @@ m5-back-of-the-slip/a09.mp3	cairn-man	We follow the sign on the back of the boar
 m5-back-of-the-slip/a12.mp3	nisha	I know the way, too! Why do I have to stay here?
 m5-back-of-the-slip/a13.mp3	shepherd	We need someone who knows the way to ring the bell. If the bell is in the wrong place, how can they come home?
 m5-back-of-the-slip/b02.mp3	apprentice	I did not move. After the third circle, I stayed here.
-m5-back-of-the-slip/b04.mp3	copyist	How many students are there in the star tower now?
+m5-back-of-the-slip/b04.mp3	copyist	Are you from the star tower? How many students are there now?
 m5-back-of-the-slip/b05.mp3	apprentice	One. My teacher says that one is enough. Do you know our tower? Be careful, your sleeve is going to touch the milk.
 m5-back-of-the-slip/b07.mp3	apprentice	I followed the rules! But I always came back to this hill.
 m5-back-of-the-slip/b08.mp3	dragon	How do you know it was the same hill?
 m5-back-of-the-slip/b10.mp3	dragon	The trees did not turn. You walked in a circle, again and again.
-m5-back-of-the-slip/b11.mp3	apprentice	But I followed the stones. I went where they went. If I was not wrong...
+m5-back-of-the-slip/b11.mp3	apprentice	But I followed the stones. I went where they went. If I was not wrong, then were the stones wrong?
 m5-back-of-the-slip/b13.mp3	cairn-man	An old pile of stones has mud under it, not new snow. This pile came here in the last two days.
 m5-back-of-the-slip/b14.mp3	cairn-man	I know these stones. This is the eighth pile from the main road, and I made it. It cannot walk here by itself.
 m5-back-of-the-slip/b15.mp3	copyist	Are the piles closer together now, too? We will not know until we measure.
@@ -2008,32 +2016,32 @@ m5-back-of-the-slip/c15.mp3	cairn-hound	Where the roads meet? Can I see the peop
 m5-back-of-the-slip/c16.mp3	cairn-man	You can see every one of them.
 m5-back-of-the-slip/d03.mp3	nisha	"Sunny tomorrow, wind as usual." "Sunny tomorrow, wind as usual." All ten are the same! Nobody can tell which side is up.
 m5-back-of-the-slip/d05.mp3	dragon	I can only see white skin. What are you looking at?
-m5-back-of-the-slip/d07.mp3	copyist	"The fourth night. Clear sky. Three falling stars." I saw them, too.
+m5-back-of-the-slip/d07.mp3	copyist	"The fourth night. Clear sky. Three falling stars." This is true! I saw three falling stars, too.
 m5-back-of-the-slip/d10.mp3	sylvie	Nobody wants you to say bad things about her. Locke, who scraped these words off?
-m5-back-of-the-slip/d11.mp3	apprentice	It was me.
+m5-back-of-the-slip/d11.mp3	apprentice	It was me. I scraped them off myself.
 m5-back-of-the-slip/d12b.mp3	dragon	At the end of last month, the wind stopped once. Does your teacher know?
-m5-back-of-the-slip/d12d.mp3	apprentice	I did not scrape this one. That morning, the knife was not on my desk.
+m5-back-of-the-slip/d12d.mp3	apprentice	This is from the day the wind stopped. I did not scrape it. That morning, the knife was not on my desk. My teacher had it.
 m5-back-of-the-slip/d13.mp3	dragon	She sees everything at night. So why does she say it is sunny?
 m5-back-of-the-slip/d14.mp3	copyist	The notes do not say why. For now, we only know that she knows.
 m5-back-of-the-slip/d15.mp3	narrator	The fog was gone. One after another, the piles of stones went all the way to the sky.
-m5-back-of-the-slip/e02.mp3	apprentice	My job is to put up the notes with the front side out. But now I do not know which side is the front.
-m5-back-of-the-slip/e03.mp3	copyist	Do not look at me. After sixteen years, I still have only half of the answer.
-m5-back-of-the-slip/f02.mp3	copyist	Both of them.
+m5-back-of-the-slip/e02.mp3	apprentice	My job is to put up the notes with the front side out. But the true words are on the back. Which side should people see?
+m5-back-of-the-slip/e03.mp3	copyist	Do not ask me. Lady Elaine was my teacher, too. After sixteen years, I still have only half of the answer.
+m5-back-of-the-slip/f02.mp3	copyist	Both of them. One is for you to read. The other is what she really saw.
 m5-back-of-the-slip/g02.mp3	nisha	"The moon is almost full. There is fog in the valley." That was the night before last!
 m5-back-of-the-slip/h02.mp3	copyist	When you get back, she may ask you about the road. What will you say?
 m5-back-of-the-slip/h03.mp3	apprentice	I will tell her the truth. There was a lot of fog, and the notes got wet. If she asks about the other things, I will tell her, too.
-m5-back-of-the-slip/h04.mp3	copyist	Do not be like me. I waited for someone to ask me. I waited for sixteen years.
+m5-back-of-the-slip/h04.mp3	copyist	Do not wait for her to ask you. I waited for someone to ask me, and I waited for sixteen years.
 m5-back-of-the-slip/h06.mp3	copyist	Give this to her. Tell her that she does not have to scrape this one.
-m5-back-of-the-slip/h08.mp3	dragon	If the wind stops again, what will she write?
+m5-back-of-the-slip/h08.mp3	dragon	The wind stopped last month, and she scraped every word away. If it stops again, what will she write?
 m5-count-together/a03.mp3	bart	The pot has ice on it before the water is hot. My fire pot never goes inside, but tonight it can. Do you have any charcoal left?
 m5-count-together/a04.mp3	smith	We still have two baskets. Charcoal is good. It makes no smoke.
 m5-count-together/a05.mp3	mira	Lord Glenn, can I fill this last crack, too?
 m5-count-together/a06.mp3	glenn	Yes. Everyone is cold.
-m5-count-together/b03.mp3	glenn	I count twenty-three.
+m5-count-together/b03.mp3	glenn	I count only twenty-three. There should be twenty-four of us.
 m5-count-together/b04.mp3	smith	Say your numbers! One after another, nice and loud!
-m5-count-together/b06.mp3	mira	Where is Ona?
+m5-count-together/b06.mp3	mira	Where is Ona? She ran out with us!
 m5-count-together/b08.mp3	woman	The seeds are still inside! That is the last bag in our village!
-m5-count-together/b09.mp3	sylvie	Wheat does not need to breathe. You do.
+m5-count-together/b09.mp3	sylvie	Wheat does not need to breathe, but you do! The air in there is still bad.
 m5-count-together/b10.mp3	narrator	Ona looked at the dark door for a long time. Then she said in a small voice, "Twenty-four."
 m5-count-together/b11.mp3	sylvie	Does your head hurt? Do you feel sick? Are your legs weak? Put up your hand, and do not try to be brave.
 m5-count-together/b12b.mp3	sylvie	You feel better in the wind, but you are not well yet. When the road opens, you must all go and see the healer.
@@ -2041,13 +2049,13 @@ m5-count-together/b13.mp3	smith	I put in the charcoal. The big fireplace has a c
 m5-count-together/b15.mp3	smith	We were lucky, because the lamp got low tonight. Some nights, the lamp looks fine, and people still fall asleep.
 m5-count-together/b15b.mp3	smith	You were awake because you slept by the door. A little air came in there. The people at the back could not know.
 m5-count-together/b16.mp3	messenger	I saw it. The flame got shorter, but I thought it was my eyes. Everyone was sleeping so well, and I did not want to wake them.
-m5-count-together/b18.mp3	glenn	Long ago, another man saw something wrong. He told me, too, but I did not listen.
+m5-count-together/b18.mp3	glenn	Long ago, the gatekeeper saw something wrong. A friend came to tell me, but I did not listen.
 m5-count-together/b19.mp3	glenn	Next time, just shout. If you are wrong, I will go with you and say sorry to everyone.
 m5-count-together/b20.mp3	sylvie	The burning charcoal is still inside. Children, stay away from the door. If you put up your hand, you stay away, too.
 m5-count-together/b20c.mp3	smith	We did this only because nobody else was here. In a city, you wait outside for the firefighters. Never go in yourself.
 m5-count-together/b21.mp3	smith	That is strange. The dust by the door is moving, but not the dust at the back. The air hole must be blocked.
 m5-count-together/b23.mp3	sylvie	Does your head hurt? Tell me the truth. Good. Then walk beside me, and Vera will walk behind us.
-m5-count-together/c03.mp3	dragon	Why are you sitting here?
+m5-count-together/c03.mp3	dragon	Why are you sitting on this hole? We could not breathe down there!
 m5-count-together/c05.mp3	sylvie	You two stay at the bottom of the steps, away from the hole. Just read in a loud voice. I will go up.
 m5-count-together/c09.mp3	sylvie	It is Cole again. He even thought of this.
 m5-count-together/c10.mp3	dragon	But the sign stood here for sixteen years, and nobody came up to look.
@@ -2080,25 +2088,25 @@ m5-eight-bells/b03.mp3	man	Sit down, sit down. But remember, you must listen to 
 m5-eight-bells/b06.mp3	copyist	From tomorrow, we count every day before sunrise. We use the same hourglass. We do not move the bells, and we do not oil them.
 m5-eight-bells/b07.mp3	ruben	We cannot change this, and we cannot change that. So what can we change?
 m5-eight-bells/b08.mp3	copyist	The wind. Only the wind can change. Then, if the number is different, we will know why.
-m5-eight-bells/c04.mp3	narrator	When you closed your eyes, the roof became bigger. Then you felt that one corner of it was missing.
+m5-eight-bells/c04.mp3	narrator	You closed your eyes and heard every bell clearly. But then you felt that one sound was missing.
 m5-eight-bells/c06.mp3	nisha	The north bell, zero. I was not asleep, and I did not count wrong. It did not ring at all.
 m5-eight-bells/c07.mp3	man	It is broken! What did I tell you? One bell today, and two bells tomorrow!
 m5-eight-bells/c10.mp3	shipwright	Stop fighting. Today does not count. Take this page out, and we can start again tomorrow. It is only one page.
-m5-eight-bells/c12.mp3	copyist	Do not take it out!
-m5-eight-bells/c14.mp3	sylvie	Get under the table! One page is gone, so the others forgot their numbers. You read, and I will guard you.
+m5-eight-bells/c12.mp3	copyist	Do not take it out! We must keep that page, too!
+m5-eight-bells/c14.mp3	sylvie	Get under the table! One page is gone, so the others forgot who they are. You read, and I will guard you.
 m5-eight-bells/c17.mp3	copyist	For sixteen years, I kept a book with a missing line. I do not want to make another one.
 m5-eight-bells/c19.mp3	nisha	Then let us find out! The blacksmith said that we should push it!
 m5-eight-bells/c21.mp3	man	Is that wool?
 m5-eight-bells/c22.mp3	nisha	The bell is not broken. Someone did not want it to ring.
-m5-eight-bells/d02.mp3	boy	It is too loud.
+m5-eight-bells/d02.mp3	boy	I put the wool in the bell. It is too loud, and I do not want to hear it.
 m5-eight-bells/d04.mp3	dragon	The big one in the west is the loudest. It makes my teeth shake. Why did you not stop that one?
-m5-eight-bells/d07.mp3	innkeeper	It is the same for me. Every time it rings, I wake up.
+m5-eight-bells/d07.mp3	innkeeper	It is the same for me. Every time it rings, I wake up and think of your father.
 m5-eight-bells/d08.mp3	innkeeper	I did not move. I did not want you to know that I was waiting, too. I thought you were asleep.
 m5-eight-bells/d10.mp3	copyist	If we give his bell back, we will have only seven. Then we must start again from day one. But...
 m5-eight-bells/d11.mp3	boy	You do not have to give it back. Just do not break it.
 m5-eight-bells/d12.mp3	boy	I can count to one hundred. After one hundred, I can count a little more.
 m5-eight-bells/d14.mp3	shipwright	Cover all eight? I am not climbing up there every day. Wait, I know! We can pull the covers with long ropes.
-m5-eight-bells/e07.mp3	boy	Mom, there is no wind now. This time it is not Dad, and it is not the wind. Let us hurry and close the door.
+m5-eight-bells/e07.mp3	boy	Mom, there is no wind now, so the bells are quiet. A storm is coming. Let us hurry and close the door!
 m5-eight-bells/e09.mp3	shepherd	It was the same for me that year. The quiet woke me up. Come and help me with the sheep.
 m5-eight-bells/e11.mp3	shepherd	I always said...
 m5-eight-bells/e12.mp3	nisha	Grandma! The seventh day is not over yet!
@@ -2107,14 +2115,14 @@ m5-eight-bells/f04.mp3	shepherd	No, I will not say it. If I do, they will be too
 m5-eight-bells/f05.mp3	dragon	What about Elaine? Did she know that day, or not?
 m5-eight-bells/f06.mp3	copyist	This paper can only talk about bells. It does not say when she scraped the page, or why.
 m5-eight-bells/f07.mp3	nisha	I drew boxes, too. The wind stopped yesterday before sunrise. Now it has been a day and a half.
-m5-eight-bells/f12.mp3	sylvie	Is there a fire on the north hill?
+m5-eight-bells/f12.mp3	sylvie	When a storm comes, someone must light a fire on the hill. Is there a fire on the north hill?
 m5-eight-bells/f14.mp3	nisha	"If it stops, come and tell me." Did anyone go and tell Tovi?
 m5-eight-bells/f15.mp3	shepherd	I thought Sean went.
 m5-eight-bells/f16.mp3	copyist	I thought she would know. She lives right there on the hill.
 m5-eight-bells/f17.mp3	sylvie	I saw this bell, too. I thought you all had a plan.
 m5-eight-bells/f18.mp3	narrator	Everyone had seen the bell. And everyone had thought that someone else would go.
 m5-eight-bells/f19.mp3	copyist	When I was fourteen, I knew something, but I did not tell anyone. Now I am thirty, and I did it again.
-m5-eight-bells/f20.mp3	shepherd	If we go out now, we will get lost, too. We leave when the sun comes up. I know the way.
+m5-eight-bells/f20.mp3	shepherd	There is thunder outside, so we cannot go now. We leave when the sun comes up. I know the way.
 m5-give-back-my-words/a01.mp3	narrator	People heard that the library was giving words back. On the twelfth morning, there was a long line at the door.
 m5-give-back-my-words/a02.mp3	woman	Nineteen people! We do not see three in a whole month.
 m5-give-back-my-words/a04.mp3	hannah	My "not" came back, and my aunt's "miss" came back, too. What about my mother's recipe? It should be next.
@@ -2123,8 +2131,8 @@ m5-give-back-my-words/a09.mp3	woman	I read it three times. Did he say yes, or di
 m5-give-back-my-words/a10.mp3	sylvie	He wants the person on duty to decide. Bess, who is on duty today?
 m5-give-back-my-words/a12.mp3	woman	There are no names on the papers. You must find out who wrote them.
 m5-give-back-my-words/b02.mp3	narrator	A thick book sat by the door. Its three chains were locked to the door rings.
-m5-give-back-my-words/b03.mp3	apprentice	That book teaches people how to write letters. Long ago, anyone could borrow it. Now nobody can touch it.
-m5-give-back-my-words/b04.mp3	dragon	It does not look at faces. It only looks at what you have in your hands.
+m5-give-back-my-words/b03.mp3	apprentice	That book teaches people how to write letters. Someone cut out one of its pages. Now nobody can touch it.
+m5-give-back-my-words/b04.mp3	dragon	It does not look at faces. It only looks at your hands. I think it is looking for something.
 m5-give-back-my-words/b05.mp3	apprentice	You read the papers, and I will read what the people said. Then we can match them.
 m5-give-back-my-words/b07.mp3	hannah	For sixteen years, I blamed the flour, the oven and my husband!
 m5-give-back-my-words/b09.mp3	woman	I wrote it. I had to fill in the box before I could go home.
@@ -2132,7 +2140,7 @@ m5-give-back-my-words/b12.mp3	narrator	The book jumped up and caught the corner 
 m5-give-back-my-words/b13.mp3	sylvie	Nobody pull! The paper will tear, and the book will be more afraid.
 m5-give-back-my-words/c02.mp3	orlo	Three sheep! You promised to return them the next year, but not one came back!
 m5-give-back-my-words/c03.mp3	martin	Now, Orlo, that is not fair. Where is the paper? Show it to me, and we will do what it says.
-m5-give-back-my-words/c06.mp3	sylvie	He only lent them. Why did he write that he gave them away?
+m5-give-back-my-words/c06.mp3	sylvie	Orlo, you only lent him the sheep. Why did you write that you gave them away?
 m5-give-back-my-words/c09.mp3	orlo	You pick them. But I will pick the little one.
 m5-give-back-my-words/d02.mp3	hilda	He wrote this to me thirty years ago. There is only one wrong word, but it is in the most important place!
 m5-give-back-my-words/d03.mp3	raymond	It was not a mistake.
@@ -2140,47 +2148,47 @@ m5-give-back-my-words/d05.mp3	hilda	Please read it for us. You do not know us, s
 m5-give-back-my-words/d06.mp3	dragon	The note says, "Friend or enemy? We cannot tell." Can we tell now?
 m5-give-back-my-words/d07.mp3	hilda	There is no hurry. I will watch him for thirty more years.
 m5-give-back-my-words/e02.mp3	apprentice	One person is missing. It must be the old man at the end of the line.
-m5-give-back-my-words/f02.mp3	dragon	This is the page it has been waiting for! It has smelled every old paper for sixteen years.
+m5-give-back-my-words/f02.mp3	dragon	I understand now! This is its lost page! The book has been waiting for it for sixteen years.
 m5-give-back-my-words/f03.mp3	sylvie	But the last person with its page also had a knife. Stay behind me and read. Then open your hands and show it.
 m5-give-back-my-words/f06.mp3	apprentice	This page does not belong to the old man. It belongs to the book.
 m5-give-back-my-words/f09.mp3	dragon	You did not cut all of the thread.
 m5-give-back-my-words/f10.mp3	flory	Leave the thread there. It will help the next person who opens this book.
 m5-give-back-my-words/g01.mp3	narrator	The door was open at last. The book lifted its cover to say goodbye to each person.
-m5-give-back-my-words/g03.mp3	apprentice	But someone wrote these words, too.
+m5-give-back-my-words/g03.mp3	apprentice	But someone wrote these words, too. If we burn them, nobody will know what we did.
 m5-give-back-my-words/g06.mp3	woman	It is getting dark. Please go and find him, but do not rush him.
 m5-give-back-my-words/h02.mp3	dragon	Which paper did you come for today?
 m5-give-back-my-words/h03.mp3	ansel	I have no paper here. I only want to see my old handwriting.
-m5-give-back-my-words/h04.mp3	sylvie	Where is your old handwriting?
+m5-give-back-my-words/h04.mp3	sylvie	Where is your old handwriting? We can help you find it.
 m5-give-back-my-words/h06.mp3	ansel	It is in a book of letters. I copied that book, and I hear that it bites people now.
 m5-give-back-my-words/h07.mp3	dragon	It stopped biting this afternoon. Now it even says goodbye.
 m5-give-back-my-words/i03.mp3	apprentice	Everyone makes mistakes. People say my teacher never does. So how did he lose a word?
-m5-give-back-my-words/i04.mp3	apprentice	I want to know what it was like in the writing room that night.
+m5-give-back-my-words/i04.mp3	apprentice	What happened in the writing room that night, sixteen years ago? I want to know.
 m5-how-long-dark/a03.mp3	captain	This is the one I borrowed. It is sixteen years late.
 m5-how-long-dark/a05.mp3	dragon	It never got wet. You took good care of it.
-m5-how-long-dark/a06.mp3	captain	I kept it too well. No one else could read it.
+m5-how-long-dark/a06.mp3	captain	I kept it too well. No one else could read it. And I only read one page.
 m5-how-long-dark/a08.mp3	dragon	It says they did not need help. So why was the lamp in a hurry?
-m5-how-long-dark/a09.mp3	captain	The light I saw was fast, fast, fast. People who are safe do not send it like that.
-m5-how-long-dark/a10.mp3	sylvie	Did you tell anyone that night?
-m5-how-long-dark/a13.mp3	dragon	The little black dots!
+m5-how-long-dark/a09.mp3	captain	The light I saw was fast, fast, fast. Do people who are safe hurry like that?
+m5-how-long-dark/a10.mp3	sylvie	You thought it was wrong. Did you tell anyone that night?
+m5-how-long-dark/a13.mp3	dragon	I know! It is the little black dots!
 m5-how-long-dark/a14.mp3	sylvie	Then let us ask a man who watches a lamp every night.
-m5-how-long-dark/b02.mp3	leo	Everyone in my family learned these rules. I needed three years. Dora needed three days.
+m5-how-long-dark/b02.mp3	leo	These are the lamp rules. Everyone in my family learned them. I needed three years. Dorrie needed three days.
 m5-how-long-dark/b03.mp3	dorrie	That is because you stopped for a snack after every rule!
 m5-how-long-dark/b04b.mp3	dragon	I wanted to say that I am hungry.
 m5-how-long-dark/b06.mp3	dorrie	Please do not tell the dog yet. He likes his name.
 m5-how-long-dark/c02.mp3	captain	Count them for me. I counted that night, but then I stopped believing myself.
 m5-how-long-dark/c04.mp3	dragon	Seven. That bug was standing very still.
-m5-how-long-dark/c06.mp3	dragon	You cannot land here. Please help us!
-m5-how-long-dark/c08.mp3	dorrie	What if someone sends it to me? Will I get it wrong, too?
+m5-how-long-dark/c06.mp3	dragon	"No" means "You cannot land here." Then they said, "Please help us!"
+m5-how-long-dark/c08.mp3	dorrie	What if I was there that night? Will I get it wrong, too?
 m5-how-long-dark/c10.mp3	captain	Let us send it again tonight. The same words, and the same long dark.
 m5-how-long-dark/c11.mp3	leo	Two lamps, one on each side. Only the grown-ups will touch the fire.
 m5-how-long-dark/d02a.mp3	hella	Read the board first, even when you only watch the lamps. Now, let me count you.
 m5-how-long-dark/d03.mp3	bill	I will read it! I am good at this! Can-we-land-no-help-help-help!
 m5-how-long-dark/d05.mp3	dragon	What should I think about when the lamp is dark?
 m5-how-long-dark/d06.mp3	sylvie	Think about the person behind the lamp. He is waiting in the dark, too.
-m5-how-long-dark/d08.mp3	dragon	Every word is right. But if you join them wrong, they say something else.
+m5-how-long-dark/d08.mp3	dragon	If the lamp does not stop here, these two will stick together and say one thing!
 m5-how-long-dark/e03.mp3	captain	I saw the long dark. I said nothing.
 m5-how-long-dark/e04.mp3	dragon	What about the people on the shore? Did anyone go and help them?
-m5-how-long-dark/e06.mp3	sylvie	What is the name of the place where the lamp was?
+m5-how-long-dark/e06.mp3	sylvie	What is the name of the place where the lamp was? The people there needed help.
 m5-how-long-dark/f02.mp3	captain	It is time to return the book. But this page will make people get it wrong again.
 m5-how-long-dark/f03.mp3	dorrie	Then let us change it! I have charcoal!
 m5-how-long-dark/f04.mp3	sylvie	Leave the old words. We can put a new page beside them, with a name on it.
@@ -2188,7 +2196,7 @@ m5-how-long-dark/g02.mp3	captain	My name is on the paper. Now they can come and 
 m5-how-long-dark/h02.mp3	captain	They do not have to believe me. They can count it.
 m5-how-long-dark/k02.mp3	captain	I will take the book back. And I will wash the stairs. All of them, two times.
 m5-how-long-dark/k03.mp3	sylvie	We want to see that shore. Which way should we go?
-m5-how-long-dark/k05.mp3	captain	Follow the dry river to the broken bridge. If it rains, get out of the river.
+m5-how-long-dark/k05.mp3	captain	Follow the dry river to the broken bridge. If it rains, get out of the river. The water comes fast.
 m5-looks-full/a03.mp3	mira	I found it! The floor under the first shelf is hollow. I put my ear on it, and there is wind down there!
 m5-looks-full/a04.mp3	sylvie	Did you go down there alone?
 m5-looks-full/a05.mp3	mira	No. I only took one look. Well, two looks.
@@ -2196,16 +2204,16 @@ m5-looks-full/a07.mp3	narrator	Behind the cloth was a wall of wheat bags. He lif
 m5-looks-full/a08.mp3	smith	Ten bags long, six bags high, and eight bags deep. That is four hundred and eighty bags!
 m5-looks-full/a09.mp3	finn	There are ninety scoops in a bag, and we eat two scoops a day. Nine hundred days! We can eat for nine hundred days!
 m5-looks-full/a12.mp3	dragon	He is not laughing.
-m5-looks-full/a13.mp3	sylvie	Lord Glenn?
-m5-looks-full/a14.mp3	dragon	Two. There are two people here who are not laughing.
-m5-looks-full/a16.mp3	mira	It is so light!
+m5-looks-full/a13.mp3	sylvie	Lord Glenn? Is something wrong with this wall?
+m5-looks-full/a14.mp3	dragon	There are two. Two people here are not laughing.
+m5-looks-full/a16.mp3	mira	This bag is so light! I can hold it with one hand!
 m5-looks-full/a17.mp3	narrator	The bag opened, and straw fell out. Dirk opened another one, and then one more. They were all straw.
-m5-looks-full/a18.mp3	sylvie	Get back!
+m5-looks-full/a18.mp3	sylvie	The wall is falling! Get back!
 m5-looks-full/a20.mp3	narrator	A suit of armor stood in the hole and held up the boards. "It is full," it said. "It is full in here."
 m5-looks-full/a21.mp3	mira	But inside, it is all empty...
 m5-looks-full/a23.mp3	sylvie	It does not want to hurt us. It just cannot let go. You read, and I will stop the falling bags.
 m5-looks-full/a26.mp3	dragon	It is not fighting now. But it is still waiting for someone to say, "You can let go."
-m5-looks-full/a27.mp3	sylvie	Who is it waiting for?
+m5-looks-full/a27.mp3	sylvie	Who told you to stand here? Where is that person now?
 m5-looks-full/b02.mp3	smith	I cannot read, so please read it to me. I want to know who played this trick on us.
 m5-looks-full/b03b.mp3	elder	I knew the man with no street. He came back and opened his hand. We looked at those two words all night.
 m5-looks-full/b03c.mp3	elder	Do not hide it from the people upstairs. Last time, I was the one who did not know.
@@ -2215,7 +2223,7 @@ m5-looks-full/c03.mp3	sylvie	So every bag they still had was in this wall.
 m5-looks-full/d02.mp3	shipwright	I came up here both times. For sixteen years, I told everyone that I saw it with my own eyes.
 m5-looks-full/d05.mp3	shipwright	Who was it? Who made me say those words?
 m5-looks-full/d07.mp3	glenn	It was me. I told them to build...
-m5-looks-full/d08.mp3	man	No.
+m5-looks-full/d08.mp3	man	No, it was not you. Do not say that for me.
 m5-looks-full/d10.mp3	man	My lord, now you are saying something nice again, but it is not true.
 m5-looks-full/d11.mp3	man	I built the wall. Nobody told me to do it.
 m5-looks-full/d13.mp3	glenn	There is one more part, and I should tell it.
@@ -2223,42 +2231,42 @@ m5-looks-full/d16.mp3	man	All right. Just walk beside me. Do not walk in front o
 m5-looks-full/d17.mp3	glenn	That year, I kept them outside the door. Today, I will ask them to come in.
 m5-looks-full/e03.mp3	woman	The straw is dry, and there are more than two hundred bags. Put it on the floor, and everyone can sleep warm.
 m5-looks-full/e05.mp3	smith	It will get even colder. Tomorrow we will put straw in every crack, and no wind will come in.
-m5-looks-full/e06.mp3	dragon	If the wind cannot come in, where will it go?
+m5-looks-full/e06.mp3	dragon	If no wind can come in, how will the old air go out?
 m5-not-one-wrong/a02.mp3	girl	I followed the notice! It said slowly, so I was slower than a snail!
 m5-not-one-wrong/a04.mp3	apprentice	My teacher wrote this. Every letter is perfect, and nothing is wrong.
-m5-not-one-wrong/a05.mp3	dragon	Then why did the ladder break?
+m5-not-one-wrong/a05.mp3	dragon	It has no mistakes, and Becca did what it says. Then why did the ladder break?
 m5-not-one-wrong/a07.mp3	cyrus	Does it hurt? Good. I will buy you new shoes, but I did write about the ladder.
-m5-not-one-wrong/a08.mp3	girl	You only wrote that we should go slowly.
+m5-not-one-wrong/a08.mp3	girl	You only wrote that we should go slowly. You did not write that the ladder was broken.
 m5-not-one-wrong/a09.mp3	cyrus	That is right. If you go slowly, you hear the third step, and then you come down.
-m5-not-one-wrong/a11b.mp3	apprentice	Do you know about Flory's question? The answer said that you are never wrong.
+m5-not-one-wrong/a11b.mp3	apprentice	Sixteen years ago, Flory wrote a note about your order. Do you know about it? The answer said that you are never wrong.
 m5-not-one-wrong/a12.mp3	cyrus	Someone else wrote that line about me. People should check if it is true.
 m5-not-one-wrong/a14.mp3	dragon	Is there a prize if we win?
 m5-not-one-wrong/a15.mp3	cyrus	Yes, there is. Nora will have my pen.
 m5-not-one-wrong/a17.mp3	apprentice	I hope that we do not find any.
-m5-not-one-wrong/a18.mp3	cyrus	Do you? I am not sure what I hope for.
-m5-not-one-wrong/b02.mp3	apprentice	I will count the words. You check the lines, and the dragon can smell the ink.
+m5-not-one-wrong/a18.mp3	cyrus	Do you? I am not sure what I hope for. Maybe I want you to find one.
+m5-not-one-wrong/b02.mp3	apprentice	We each do one thing. I will count the words. You check the lines. The dragon can smell the ink.
 m5-not-one-wrong/b03.mp3	sylvie	I guarded doors for many years, so I will read them like a guard.
 m5-not-one-wrong/c03.mp3	woman	I put his up for three days. People loved it, and then they folded the pages.
 m5-not-one-wrong/c04.mp3	woman	On the fourth day I put mine back, and nobody folded a page.
-m5-not-one-wrong/c05.mp3	sylvie	They say the same thing, so what is the difference?
+m5-not-one-wrong/c05.mp3	sylvie	They say the same thing, but only one of them works. What is the difference?
 m5-not-one-wrong/c08.mp3	apprentice	He often changes my papers like this. I have kept them for four years.
-m5-not-one-wrong/c09.mp3	sylvie	Yesterday we looked for wrong words. Today let us look in another way.
+m5-not-one-wrong/c09.mp3	sylvie	Yesterday we looked for wrong words. Today let us look for another thing. What does he always take away?
 m5-not-one-wrong/d04.mp3	apprentice	He used many other words, but he never wrote this one in sixteen years.
 m5-not-one-wrong/d05.mp3	dragon	But he can say it. He said it yesterday, when he looked at her foot.
-m5-not-one-wrong/d05y.mp3	sylvie	They are different, because people stop when they hear the second one.
+m5-not-one-wrong/d05y.mp3	sylvie	They are different. When people hear the first one, they take two more steps. When they hear the second one, they stop.
 m5-not-one-wrong/d08.mp3	sylvie	You must think about a word every day if you want to hide it.
 m5-not-one-wrong/d09.mp3	girl	So when did it start?
 m5-not-one-wrong/d13.mp3	dragon	Who said that you are dirty?
 m5-not-one-wrong/e04.mp3	sylvie	Step back to the road, away from the water. You read, and I will guard you.
 m5-not-one-wrong/e07.mp3	dragon	Not.
 m5-not-one-wrong/f03.mp3	dragon	I understand this one. My feet do not want to go near it.
-m5-not-one-wrong/f04.mp3	apprentice	I want to show this to my teacher. But what about my notebook?
-m5-not-one-wrong/z03.mp3	dragon	The notice says the stone beast is a little slow. How slow is it?
+m5-not-one-wrong/f04.mp3	apprentice	I want to show this to my teacher. But what about my notebook? It says that he never writes "not."
+m5-not-one-wrong/z03.mp3	dragon	The notice says the stone beast is a little slow. It is not slow. It is broken!
 m5-our-own-lamp/a03.mp3	shepherd	It stopped before sunrise. Put out your hand and feel it.
 m5-our-own-lamp/a05.mp3	nisha	Sixteen years ago, the storm came after a day and a half. Last month, it was a day and a half, too! It is all on my wall!
 m5-our-own-lamp/a06.mp3	sylvie	It stopped before sunrise, so the storm may come tomorrow night.
 m5-our-own-lamp/a06b.mp3	shepherd	Do not be too sure. When I was little, the thunder once came in less than a day.
-m5-our-own-lamp/a07.mp3	dragon	What does today's weather note say?
+m5-our-own-lamp/a07.mp3	dragon	What does the star tower say? Does today's note tell us to be careful?
 m5-our-own-lamp/a09.mp3	shepherd	My sheep have a stone wall. The other hills only have wooden fences.
 m5-our-own-lamp/b03.mp3	shepherd	Then do not hold it alone. That year, I stood at my door alone, too.
 m5-our-own-lamp/b04.mp3	ruben	Let us take the sheep down to the valley tonight! The big stone ring at the farm can hold them all.
@@ -2267,34 +2275,35 @@ m5-our-own-lamp/b07.mp3	copyist	One person at a time.
 m5-our-own-lamp/b08.mp3	narrator	Sean hit the board with his notebook. "One person at a time!" he shouted. Everyone was quiet, and his ears turned red.
 m5-our-own-lamp/b10.mp3	ike	Why do you not write down the names?
 m5-our-own-lamp/b11.mp3	copyist	If I write names, people will look at the person. They will not look at the reason.
-m5-our-own-lamp/b13b.mp3	man	Once I walked for nothing, and I was angry for twenty-one years. Tonight, I will still go.
-m5-our-own-lamp/d03.mp3	dragon	I like rule five. Can I be wrong once, just to try?
-m5-our-own-lamp/d04.mp3	shepherd	No.
+m5-our-own-lamp/b13b.mp3	man	Twenty-one years ago, I walked for nothing, and I was angry. But tonight, I will still go.
+m5-our-own-lamp/d03.mp3	dragon	Rule five says that nobody will be angry with me. Can I be wrong once, just to try?
+m5-our-own-lamp/d04.mp3	shepherd	No. The lamps are there to save people.
 m5-our-own-lamp/d06.mp3	sylvie	How will the message get there, and how will it come back?
 m5-our-own-lamp/d09.mp3	shepherd	You three, go inside. You have the most important job tonight. You will write down the time.
-m5-our-own-lamp/d10.mp3	nisha	We always have to stay inside.
+m5-our-own-lamp/d10.mp3	nisha	It is always like this! We always have to stay inside.
 m5-our-own-lamp/d11.mp3	shepherd	The people outside can only see their own feet. Only you will know what happened all night.
 m5-our-own-lamp/r03a.mp3	ruben	Remember rule five! You can only complain until this time tomorrow.
 m5-our-own-lamp/r04a.mp3	ike	One day is not enough. Then I have to talk faster.
-m5-our-own-lamp/r02b.mp3	ike	Twenty-four.
+m5-our-own-lamp/r02b.mp3	ike	One, two, three... twenty-four!
 m5-our-own-lamp/r03b.mp3	ruben	Twenty-three went in. How can twenty-four come out? You could never count, even when you were little.
-m5-our-own-lamp/g03.mp3	apprentice	The road is all mud, so my teacher made me wait two days. Every pile of stones is still there. I counted them.
+m5-our-own-lamp/g03.mp3	apprentice	It is me. I have the new notes. The road is all mud, so my teacher made me wait two days. Every pile of stones is still there.
 m5-our-own-lamp/g05.mp3	narrator	Then he put down the tenth note. There was nothing on the front, and there was nothing on the back.
-m5-our-own-lamp/g06.mp3	nisha	Did you forget to bring one?
-m5-our-own-lamp/g07.mp3	apprentice	I did not forget one. She gave it to me like this.
+m5-our-own-lamp/g06.mp3	nisha	Why is this one empty? Did you take the wrong one?
+m5-our-own-lamp/g07.mp3	apprentice	I did not forget anything. It was empty when she gave it to me.
 m5-our-own-lamp/h02.mp3	apprentice	She looked at it for a long time. She did not tell me to scrape it. She put it under her star map.
 m5-our-own-lamp/h04.mp3	nisha	Windy. Windy. Windy. The ninth one is different! "Clear. Many stars. The bells are silent." There is nothing after that.
 m5-our-own-lamp/h05.mp3	dragon	She did not write the word "windy."
 m5-our-own-lamp/h07.mp3	shepherd	Write the word "guess" in bigger letters.
 m5-our-own-lamp/h08.mp3	copyist	All right. I will write it bigger.
-m5-our-own-lamp/h10.mp3	dragon	Tovi's page had two empty spaces at the end. The bird showed us many lamps by the river in the south. Did anyone go and tell them that year?
-m5-our-own-lamp/h12.mp3	copyist	Someone wrote a letter that month, I am sure. But all those letters are locked in the library in the west.
-m5-our-own-lamp/h13.mp3	sylvie	Then we go west. We leave when we can see the next stones.
+m5-our-own-lamp/h10.mp3	dragon	Tovi's page had two empty spaces. The bird showed us many lamps by the river in the south. Did anyone go and tell those people that year?
+m5-our-own-lamp/h12.mp3	copyist	Someone wrote a letter that month, I am sure. But all those letters are locked in the library in the west. Nobody can read them.
+m5-our-own-lamp/h13.mp3	sylvie	Then we will go west and find those letters. We leave when we can see the next stones.
 m5-our-own-lamp/h15.mp3	narrator	Three windows had a light that night. They were all looking at the same sky.
+m5-same-winter/a01b.mp3	dragon	I remember! The captain saw a light, but the ships turned back. Elsa went to help, but she got there very late.
 m5-same-winter/a02.mp3	captain	January eighth. Your book has the same day in it.
 m5-same-winter/a04.mp3	elsa	I was right here on this road that night. I did not know that someone was calling.
 m5-same-winter/a05.mp3	captain	We were at sea, and we turned back. I did not know that anyone was walking.
-m5-same-winter/a07.mp3	dragon	Are there any other books with January eighth?
+m5-same-winter/a07.mp3	dragon	These two books have the same day! Are there any other books with January eighth?
 m5-same-winter/a09.mp3	sylvie	I wish we could put all of them on this table.
 m5-same-winter/b02.mp3	finn	You never asked me if I had any mail!
 m5-same-winter/b05.mp3	mori	Wait! I have something, too! I almost forgot it!
@@ -2302,11 +2311,11 @@ m5-same-winter/b08.mp3	ona	The ferryman is still on his boat. I called him, but 
 m5-same-winter/c02.mp3	dragon	Come up here! You cannot stay down there when it rains!
 m5-same-winter/c08.mp3	hal	The water took all three of my stands. I am glad it never used them.
 m5-same-winter/d04.mp3	finn	It was all one winter.
-m5-same-winter/d06.mp3	dragon	They are all the same place.
+m5-same-winter/d06.mp3	dragon	The white took a word from every book! Wait. They are all place names. Is it the same place?
 m5-same-winter/g02.mp3	mori	For sixteen years, I told people that no one knew. It made everyone feel better.
 m5-same-winter/f02.mp3	sylvie	A different part of the name is left in each one.
 m5-same-winter/f04a.mp3	dragon	Last autumn, we could still read the name. I even said it out loud.
-m5-same-winter/f05.mp3	kober	What did you say?
+m5-same-winter/f05.mp3	kober	Really? What did you say?
 m5-same-winter/f04b.mp3	kober	There was a name here. I do not know many words, but I knew those two.
 m5-same-winter/f05b.mp3	dragon	What were they?
 m5-same-winter/h02.mp3	kober	I do not know if the help reached them in time. That is all I want to ask.
@@ -2348,7 +2357,7 @@ m5-snowbound/d15.mp3	smith	That is good. You do not have to bring it to us. We c
 m5-snowbound/d17.mp3	sylvie	Did he lie? First we must know when he wrote it. Put the last two days in order, from the beginning.
 m5-snowbound/d19.mp3	finn	He did not lie. A number is like bread. If you leave it for a day, it gets hard.
 m5-snowbound/d21.mp3	bart	My lord, the water is hot. How many scoops?
-m5-snowbound/d23.mp3	bart	I can make soup with one scoop each. But I will use more water, so it will be thin. I am telling you that now.
+m5-snowbound/d23.mp3	bart	I can make soup with one scoop each. But I will use more water, so it will be thin. I did not tell people last time. Today I will.
 m5-snowbound/d25.mp3	messenger	Last night, that bag... I was the one who opened it.
 m5-snowbound/d26.mp3	messenger	Niall was hungry. I had some wheat in my hand. Then I remembered the note. It said, "Wake me up first."
 m5-snowbound/d27.mp3	messenger	I stood by her bed for a long time, but I could not speak. I put the wheat back and tied the bag with Niall's shoelace. I am sorry.
@@ -2365,15 +2374,15 @@ m5-snowbound/g02.mp3	woman	On the sixth night, I will open it myself. Until then
 m5-snowbound/g03.mp3	innkeeper	I sleep better when we have one more way out. I will watch it. I will watch it very closely.
 m5-still-holding/a03.mp3	kober	There is no road ahead. Please turn back.
 m5-still-holding/a05.mp3	dragon	We do not want to cross the bridge. We came to find you.
-m5-still-holding/a06b0.mp3	sylvie	These letters stand so straight. I saw the same writing in the granary book.
-m5-still-holding/a06b.mp3	dragon	You are Cole! You guarded the stone door!
-m5-still-holding/a07.mp3	kober	Is there a letter for me?
+m5-still-holding/a06b0.mp3	sylvie	I know these letters. I saw the same writing in the granary book.
+m5-still-holding/a06b.mp3	dragon	You are Cole! You guarded the stone door! We were always one step behind you!
+m5-still-holding/a07.mp3	kober	You come from the mountain. Is there a letter for me?
 m5-still-holding/a13.mp3	sylvie	You walked all day and stood here all night. You need to sleep.
-m5-still-holding/a14.mp3	kober	No one has come to take my place.
+m5-still-holding/a14.mp3	kober	I cannot go. No one has come to take my place.
 m5-still-holding/a15.mp3	dragon	I will! I can stand here for you!
 m5-still-holding/a17.mp3	kober	You stood very well. But at night, a child cannot stop a horse.
 m5-still-holding/a18.mp3	sylvie	What if you build a stone wall across the road?
-m5-still-holding/a19.mp3	kober	I built one the first year. A wall cannot say why, so people went around it.
+m5-still-holding/a19.mp3	kober	I built one the first year. A wall cannot say why, so people went around it. Someone must tell them.
 m5-still-holding/b02.mp3	dragon	Did anyone come after you wrote number twelve?
 m5-still-holding/b04.mp3	sylvie	That is not part of the bridge, is it?
 m5-still-holding/b06.mp3	kober	It was already here when I came. It held up half of the bridge that night.
@@ -2386,7 +2395,7 @@ m5-still-holding/b15.mp3	sylvie	First, we must find out who called. Did that per
 m5-still-holding/c05.mp3	dragon	She got across! They both got across!
 m5-still-holding/c07.mp3	kober	I see her every day, but I never asked her.
 m5-still-holding/c08.mp3	hal	I will get her! Do not go down there. No one stands under the bridge.
-m5-still-holding/d02.mp3	sheila	Why did you not ask me? I live just over there!
+m5-still-holding/d02.mp3	sheila	Why did you not ask me? I live just over there, and I was the one who called!
 m5-still-holding/d03.mp3	kober	You were busy with the wheat. I did not want to trouble you.
 m5-still-holding/d05.mp3	bridge-colossus-blank	People. Walk slowly. Wait, someone is still coming.
 m5-still-holding/d07.mp3	hal	Step back! Everyone, get back to the road!
@@ -2396,55 +2405,55 @@ m5-still-holding/g02.mp3	kober	Yes, I am cold.
 m5-still-holding/h02.mp3	mori	What does number twelve say? I cannot read it, so please tell me.
 m5-still-holding/i05.mp3	elsa	Cole. What would you like to eat tomorrow, Cole?
 m5-still-holding/i09.mp3	sylvie	Captain! Weren't you going to the library first?
-m5-still-holding/i10.mp3	captain	It is sixteen years late. A few more days are fine. I want to show you something.
+m5-still-holding/i10.mp3	captain	It is sixteen years late. A few more days are fine. I must show you something first.
 m5-thirty-seventh/a01.mp3	narrator	Nora had one question on her paper: how many people were in the room that night?
-m5-thirty-seventh/a02.mp3	apprentice	My teacher has taught thirty-eight students. Nobody has ever seen him lose a word.
+m5-thirty-seventh/a02.mp3	apprentice	My teacher has taught thirty-eight students. Nobody has ever seen him lose a word. So why did it happen that time?
 m5-thirty-seventh/a03.mp3	apprentice	I have thought of many reasons, but they are all guesses. I cannot put guesses in my report.
 m5-thirty-seventh/a04.mp3	sylvie	Then let us find something from that time. Someone always writes down who was there and who was not.
 m5-thirty-seventh/a06.mp3	dragon	Why do we want the thinnest one?
 m5-thirty-seventh/a07.mp3	elder	Busy people have no time to write thick books.
-m5-thirty-seventh/b04.mp3	apprentice	Four letters, then nine, then eighteen. The quill was there every night.
-m5-thirty-seventh/b06.mp3	sylvie	We have seen that leaf before.
-m5-thirty-seventh/b08.mp3	ansel	The leaf is my mark. I sat beside him that night.
+m5-thirty-seventh/b04.mp3	apprentice	Four letters, then nine, then eighteen. The quill was there every night. The quill is my teacher.
+m5-thirty-seventh/b06.mp3	sylvie	There was one more person that night. We have seen that leaf before.
+m5-thirty-seventh/b08.mp3	ansel	The leaf is my mark. I sat beside Cyrus that night, and we copied letters.
 m5-thirty-seventh/b09.mp3	ansel	When the candle went out, I put my head down and slept. I did not see the letter that came in the morning.
-m5-thirty-seventh/b10.mp3	ansel	If you want to ask our old desk, it is here, too. It is in the writing room.
+m5-thirty-seventh/b10.mp3	ansel	Our old desk is here, too. It is in the writing room, and I can help you find it.
 m5-thirty-seventh/c02.mp3	narrator	There were nine half circles of old wax on one desk. Another desk had nine more.
 m5-thirty-seventh/c07.mp3	copyist	Then I cannot explain it. He had many letters, long nights and tired days before, too.
 m5-thirty-seventh/c08.mp3	apprentice	Then let us try it. We need the same desks, the same letters and nine candles.
 m5-thirty-seventh/s01.mp3	narrator	The box was empty now. This was the last candle, and it was getting shorter and shorter.
-m5-thirty-seventh/s03.mp3	ansel	It was right here. This is when I put my head down.
-m5-thirty-seventh/s05.mp3	woman	The last letter is here. Go and get it, but do not open it on the way.
+m5-thirty-seventh/s03.mp3	ansel	It was right here. I put my head down and slept. He was the only one still awake.
+m5-thirty-seventh/s05.mp3	woman	The last letter is here. Go and get it, but do not open it on the way. It is a secret.
 m5-thirty-seventh/d02.mp3	hannah	This is urgent! Please hurry, because my husband is watching the oven.
 m5-thirty-seventh/d03.mp3	dragon	What kind of pie is in the basket? No, wait. What does the paper say?
 m5-thirty-seventh/d04.mp3	hannah	Bess says that nobody can know yet. You were writing all night. Did you get any good news?
 m5-thirty-seventh/e05.mp3	apprentice	Right, the pie is coming today. What is wrong?
 m5-thirty-seventh/e06.mp3	girl	Nora, these two parts seem to fight. If they bring the pie, why must we go and get it?
-m5-thirty-seventh/e09.mp3	apprentice	I saw the word "pie," and I wanted it to be good news.
-m5-thirty-seventh/e10.mp3	apprentice	With all the other letters, I counted the first page before I wrote. This time, I forgot.
-m5-thirty-seventh/e12.mp3	girl	I said that the two parts seem to fight.
-m5-thirty-seventh/e13.mp3	flory	I wrote those same words when I was fifteen.
+m5-thirty-seventh/e09.mp3	apprentice	I lost the "not." I saw the word "pie." I wanted it to be good news.
+m5-thirty-seventh/e10.mp3	apprentice	With all the other letters, I counted the first page before I wrote. This time, I forgot. Maybe my teacher did the same thing.
+m5-thirty-seventh/e12.mp3	girl	I said that the two parts seem to fight. Was I wrong?
+m5-thirty-seventh/e13.mp3	flory	You are right. I wrote those same words when I was fifteen, after I read the order.
 m5-thirty-seventh/e14.mp3	ansel	You are the girl with the sand!
 m5-thirty-seventh/e16.mp3	dragon	Nora said it was a bookmark!
 m5-thirty-seventh/f02.mp3	man	You worked here for twelve years, and you never said a word about it.
 m5-thirty-seventh/f03.mp3	flory	You never asked me why I leave the thread long.
 m5-thirty-seventh/j01.mp3	narrator	"I do not bring pies," Hannah said. "Please come and get one." So everybody did.
 m5-thirty-seventh/j04.mp3	girl	The youngest person in the room? Do you mean me?
-m5-thirty-seventh/k01.mp3	apprentice	This is not my teacher's handwriting. Did he ever know about her question?
-m5-thirty-seventh/k02.mp3	sylvie	Did anyone ever tell him?
+m5-thirty-seventh/k01.mp3	apprentice	This is not my teacher's handwriting. Flory saw the mistake that day. Did he ever know about it?
+m5-thirty-seventh/k02.mp3	sylvie	Maybe nobody ever told him. Will you ask him?
 m5-thirty-seventh/k03.mp3	apprentice	A guess is not enough. When he comes again, I will ask him myself.
 m5-thirty-seventh/k04.mp3	dragon	What if he says it, too? What if he says that he is never wrong?
 m5-unlit-hill/a03.mp3	woman	Do not step on the right side. That grass is dry.
 m5-unlit-hill/a04.mp3	nisha	Tovi! Are you all right? Did you get hurt last night?
-m5-unlit-hill/a05.mp3	woman	The grass got hurt. It is all wet, and I have to change every bit of it.
+m5-unlit-hill/a05.mp3	woman	I am fine, but the grass is not. It is all wet, and I have to change every bit of it.
 m5-unlit-hill/a07.mp3	copyist	The bell stopped the day before yesterday. We promised to come and tell you, but nobody came. I am sorry.
 m5-unlit-hill/a08.mp3	woman	I knew it. My hill is higher than yours. When the wind goes away, I am the first to know.
 m5-unlit-hill/a09.mp3	woman	I thought you would come, so I made more soup. I warmed it up yesterday, and again this morning.
 m5-unlit-hill/a11.mp3	man	You knew? Then why did you not light the fire?
-m5-unlit-hill/a13.mp3	woman	There was no fire on the tower.
+m5-unlit-hill/a13.mp3	woman	Because there was no fire on the tower. I must not light mine first.
 m5-unlit-hill/a15.mp3	dragon	What if the people in the tower forgot?
 m5-unlit-hill/a16.mp3	woman	The rules do not say anything about that.
 m5-unlit-hill/a18.mp3	woman	Do not be afraid. It only guards the steps. When I carry grass, it lets me pass. Once I had a fire stone in my hand, and it stopped me.
-m5-unlit-hill/a19.mp3	dragon	When was that?
+m5-unlit-hill/a19.mp3	dragon	Did you want to light the fire? When was that?
 m5-unlit-hill/b02.mp3	nisha	That year, the wind stopped on the sixth, before sunrise. Grandma counted the thunder on the seventh, after dark.
 m5-unlit-hill/b03.mp3	copyist	One day, one night, and one more day. That is about thirty-six hours.
 m5-unlit-hill/b05.mp3	dragon	There was time on the sixth, in the morning and at night. There was still time the next morning.
@@ -2457,7 +2466,7 @@ m5-unlit-hill/c04.mp3	copyist	I know the handwriting. But the paper does not say
 m5-unlit-hill/d02.mp3	narrator	You turned the yellow pages one by one. There was not one bug hole in the whole book.
 m5-unlit-hill/d03.mp3	nisha	On the eighth, everything was wet! How can it all get wet on a sunny day?
 m5-unlit-hill/d09.mp3	sylvie	When they see the fire, they will pull their boats up first. Then they will wake up the people next door.
-m5-unlit-hill/d10.mp3	dragon	Who?
+m5-unlit-hill/d10.mp3	dragon	Who are they? There are no boats up here. Where do they live?
 m5-unlit-hill/e02.mp3	woman	Let me go up. I will not light the fire today. I only want to put this stone up there.
 m5-unlit-hill/e04.mp3	sylvie	It cannot hear us. It has only that one sentence left. Stand by the wall and read. I will hold it back.
 m5-unlit-hill/e07.mp3	dragon	I counted. Seven people came back, and he was one of them. Nobody was lost.
@@ -2531,6 +2540,41 @@ q3-backward-knot/c07.mp3	narrator	A student ties Ted's shoes. Ted goes home. He 
 q3-backward-knot/c08.mp3	narrator	He comes back in the morning. I slept in my shoes, he says.
 q3-backward-knot/c09.mp3	dragon	One teacher, six students. Now seven people do it.
 q3-backward-knot/c10.mp3	woman	Soon we will have a street, too.
+q3-big-bear/a01.mp3	narrator	There is a note by the sign. It is from Toby. His boat is out at sea. Tilly reads the note. Oh no!
+q3-big-bear/a02.mp3	girl	Bear! I know this word! There is a bear on the boat!
+q3-big-bear/a03.mp3	dragon	I am a dragon. I am not scared. Is it big?
+q3-big-bear/a04.mp3	girl	A big bear.
+q3-big-bear/a05.mp3	narrator	The dragon hides behind Sylvie. You read the note.
+q3-big-bear/a06.mp3	girl	Yellow and sweet? That is funny.
+q3-big-bear/a07.mp3	man	The bear ate honey! Honey is yellow and sweet!
+q3-big-bear/a08.mp3	narrator	You eat first! Then who eats next? The bear! Everyone runs to the inn.
+q3-big-bear/b01.mp3	narrator	Martha gives them pot lids. They wear them like hats. Hank hits the door. Danny is in his net!
+q3-big-bear/b02.mp3	sylvie	Toby wants ten plates. We can use them. One for you, one for me.
+q3-big-bear/b03.mp3	dragon	I will stand at the back.
+q3-big-bear/b04.mp3	innkeeper	Mom cuts it. Malu cuts a bear? No, no!
+q3-big-bear/b04b.mp3	narrator	Does she cut it? Yes. Tilly looks in her book. That is the right word.
+q3-big-bear/b05.mp3	narrator	It is a little strange. But Toby and the baby are on that boat! Hank says, children, stand behind the anchor.
+q3-big-bear/c01.mp3	narrator	There is no noise. It does not wake up. The wind blows. The dragon smells something.
+q3-big-bear/c02.mp3	dragon	It smells sweet! It smells like apples.
+q3-big-bear/c02b.mp3	narrator	Biscuit the donkey is by the boat. It eats and eats. It is not scared of the bear.
+q3-big-bear/c03.mp3	toby	Hello, friends! You have ten plates! Come and eat!
+q3-big-bear/c04.mp3	fisher	Eat the bear? But it is sleeping!
+q3-big-bear/c05.mp3	narrator	Tilly looks at the note again. The wind takes it! It falls by a bucket. She sees the words in the water.
+q3-big-bear/c06.mp3	girl	Look at the b in the water. It is upside down!
+q3-big-bear/c07.mp3	sylvie	Maybe Toby wrote one letter wrong.
+q3-big-bear/c08.mp3	narrator	Tilly opens her book. There are three words. Hear, pear, wear. They look like bear!
+q3-big-bear/c10a.mp3	girl	Hear? You can't eat that. It is p, pear!
+q3-big-bear/c10b.mp3	girl	Pear! It is p, not b! It is yellow and sweet!
+q3-big-bear/c10c.mp3	girl	Wear? You can't eat that. It is p, pear!
+q3-big-bear/c11.mp3	narrator	Yes, pear! says Toby. He takes off the blanket. It is a big, yellow pear!
+q3-big-bear/c12.mp3	man	I have a net and a hat. For a pear!
+q3-big-bear/c12b.mp3	innkeeper	I was sad for the bear. Is it cold? Is it hungry?
+q3-big-bear/c13.mp3	narrator	Hank laughs and laughs. Toby looks at his note. His face is red.
+q3-big-bear/c14.mp3	narrator	Tilly opens her book. There is a sheep, but the word is ship! That was her mistake. Now Toby laughs, too.
+q3-big-bear/c15.mp3	girl	Let's fix the note. Then you can read it to us!
+q3-big-bear/c16.mp3	narrator	Malu cuts the pear. One, two, three… ten! Ten plates for ten friends.
+q3-big-bear/c17.mp3	toby	You eat first!
+q3-big-bear/c18.mp3	narrator	They sit and eat the pear. I was not scared, says the dragon. But look at its tail! It is still on the anchor.
 q3-cheap-rope/a01.mp3	narrator	Six pairs of pants are up in the air. The wind blows. They kick! Left, right, left, right!
 q3-cheap-rope/a02.mp3	dragon	There's nobody in them.
 q3-cheap-rope/a03.mp3	man	Don't look! They are ours. Even Grandpa's!
@@ -2579,6 +2623,38 @@ q3-cheap-rope/c04.mp3	finn	Yes! That's a real yes!
 q3-cheap-rope/c05.mp3	narrator	Danny's wife is here. Did you wash the pots? she asks. Danny smiles.
 q3-cheap-rope/c06.mp3	man	Yes, yes, yes.
 q3-cheap-rope/c07.mp3	woman	That is not an answer. Where are the pots?
+q3-cough-song/a02.mp3	dragon	Look! The barrel has feet!
+q3-cough-song/a03.mp3	theo	Shh! I am a barrel.
+q3-cough-song/a05.mp3	theo	Can you see them? The people with buckets?
+q3-cough-song/a07.mp3	dragon	I know! Your song is very bad!
+q3-cough-song/a08.mp3	theo	I think so, too. I made that song.
+q3-cough-song/a09.mp3	sylvie	Did they hit you?
+q3-cough-song/a13.mp3	dragon	Are they all sick?
+q3-cough-song/a17a.mp3	sylvie	No. They like it! They wait for the car.
+q3-cough-song/a17b.mp3	sylvie	Yes. No cart, only Theo!
+q3-cough-song/a17c.mp3	sylvie	No. They wait for the cart.
+q3-cough-song/a19.mp3	theo	Wait. It is my song! How do they know it?
+q3-cough-song/b02.mp3	theo	That is my song!
+q3-cough-song/b03.mp3	innkeeper	Yours? No! We sing it every day!
+q3-cough-song/b05.mp3	innkeeper	You are wrong! No cough!
+q3-cough-song/b06.mp3	theo	My song has no cough!
+q3-cough-song/b07.mp3	innkeeper	Then it is not this song!
+q3-cough-song/b09.mp3	sylvie	Who heard this song? Think again.
+q3-cough-song/b12a.mp3	sylvie	No. Find the day he was sick.
+q3-cough-song/b12b.mp3	dragon	Yes! They learned the cough, too!
+q3-cough-song/b12c.mp3	sylvie	No. He was not sick yesterday.
+q3-cough-song/b13.mp3	theo	But they were all sleeping!
+q3-cough-song/b14.mp3	innkeeper	Ask Rowan! I learned it from him.
+q3-cough-song/c02.mp3	smith	I can sing it. It is easy for me.
+q3-cough-song/c04.mp3	theo	Who taught you this song?
+q3-cough-song/c05.mp3	smith	The old man with the cart.
+q3-cough-song/d04.mp3	dragon	She was not asleep! She heard you!
+q3-cough-song/d07.mp3	theo	I want to play in the big city. Not for old leaves!
+q3-cough-song/d08.mp3	dragon	They sing it every day here.
+q3-cough-song/d12.mp3	theo	You are big now! You and Grandma heard me.
+q3-cough-song/e02.mp3	innkeeper	Do we keep the cough? You tell us!
+q3-cough-song/i01.mp3	theo	I keep my flute! I will play in every town.
+q3-cough-song/j01.mp3	theo	I keep my flute! I will play in every town.
 q3-crab-school/a01.mp3	narrator	Six seats! A, B, C, D, E, F. The crab is the teacher.
 q3-crab-school/a02.mp3	net-crab	Good morning! Sit down, please.
 q3-crab-school/a03.mp3	narrator	B, please.
@@ -3187,6 +3263,108 @@ q3-leaf-says/d02.mp3	elder	You both lose! Now wash!
 q3-leaf-says/d04.mp3	dragon	One, two, three… Twenty-three lines!
 q3-leaf-says/d06.mp3	hagen	So… do you want to bet?
 q3-leaf-says/d07.mp3	elder	Wash it again!
+q3-light-box/a01.mp3	narrator	It is cold, and the sky is dark. Malu has a new baby girl! Everyone walks quietly by the boat.
+q3-light-box/a01b.mp3	narrator	The boat is very small. The baby sleeps in a fish basket. Tilly waits by the boat all day. She wants to say hello.
+q3-light-box/a02.mp3	malu	The light box, please! It is in the shed!
+q3-light-box/a03.mp3	narrator	The baby cries. Malu closes the door. The people on the quay smile. Light! They all know this word!
+q3-light-box/a04.mp3	fisher	Light! I say this word in my sleep.
+q3-light-box/a05.mp3	girl	A box. In the shed. A box of lights!
+q3-light-box/a06.mp3	dragon	It is dark in the boat. She wants to see the baby!
+q3-light-box/a07.mp3	narrator	Finn is not here today. Toby still has no voice. So you go to the shed.
+q3-light-box/a08.mp3	sylvie	Lamps can break. We must walk slowly.
+q3-light-box/a08b.mp3	innkeeper	The baby is one day old. Please be quiet. I will make soup for Malu.
+q3-light-box/a08c.mp3	narrator	They walk on their toes. Light, says Hank. Light, says Danny. They are so happy to know this word.
+q3-light-box/b01.mp3	narrator	There are two boxes in the shed. They look the same. There are no words on them.
+q3-light-box/b02.mp3	shipwright	This is not our box. Do not open it. But you can look in here.
+q3-light-box/b03.mp3	narrator	You look in one box. Something is yellow and round. Lamps! In the other box, you see something white. Owen pushes it away with one hand.
+q3-light-box/b04.mp3	girl	This is it! This is the light box!
+q3-light-box/b05.mp3	narrator	Hank can't lift the box. Danny helps. Owen helps. Arno and Martha help, too. One, two, three! Up it goes.
+q3-light-box/b06.mp3	man	So many lamps! Does she want to light up the sea?
+q3-light-box/b06b.mp3	sylvie	It is so heavy. How can Malu move it?
+q3-light-box/b06c.mp3	man	That is why we help her!
+q3-light-box/c01.mp3	narrator	They put the box on the boat. The boat goes down, down! Malu runs out. She waves her hands.
+q3-light-box/c02.mp3	malu	No, no! Not this box! I want the light box!
+q3-light-box/c03.mp3	narrator	They take the box off the boat. Hank points at a lamp. Light! Light! he says.
+q3-light-box/c04.mp3	malu	Yes, those are lights. But that is not the light box!
+q3-light-box/c05.mp3	fisher	Yes, but no? My head!
+q3-light-box/c05b.mp3	narrator	Danny cleans a lamp. Is it good now? Arno holds up his lamp. Is this good?
+q3-light-box/c05c.mp3	malu	It is a very nice light. But I need the light box!
+q3-light-box/c05d.mp3	narrator	Hank says it loudly. Malu says it slowly. They all try, but they still do not understand.
+q3-light-box/c06.mp3	narrator	Malu shows you. This one is hard to lift. No, no. This one goes up, up, up. Yes, yes!
+q3-light-box/c07.mp3	dragon	I know! She wants a light that can fly!
+q3-light-box/c07b.mp3	narrator	The dragon puts a lamp on Hank's fishing rod. Up, up it goes! Malu laughs. That is good. But no.
+q3-light-box/c09a.mp3	sylvie	She does not point at her eyes. She lifts something.
+q3-light-box/c09b.mp3	sylvie	She lifts two things. One is hard. One is easy.
+q3-light-box/c09c.mp3	sylvie	She lifts two things. One is hard. One is easy.
+q3-light-box/c10.mp3	narrator	The baby cries again. Malu goes in. Toby comes out with a note. He is very cold.
+q3-light-box/c11.mp3	narrator	Hank sits on the box of lamps. He has four things to say.
+q3-light-box/c12.mp3	narrator	One word, two meanings! They all go back to the shed. This time, they do not need five people.
+q3-light-box/d01.mp3	narrator	You are in the shed again. Toby looks at you. Which box is it?
+q3-light-box/d03a.mp3	narrator	It is a small box, but it is heavy! Toby walks to the big box.
+q3-light-box/d03b.mp3	narrator	Yes! It is big, but Owen pushed it with one hand. Toby walks to the big box.
+q3-light-box/d03c.mp3	narrator	That is Owen's box. It is full of wood. Toby walks to the big box.
+q3-light-box/d04.mp3	narrator	Toby lifts the big box. Up it goes! It is light! he says. The five people look at him.
+q3-light-box/d04b.mp3	shipwright	I pushed it with one hand. I knew it was light! Why did I not say it?
+q3-light-box/d05.mp3	man	Five people! And he can do it with two hands.
+q3-light-box/d06.mp3	narrator	The box is on the boat. The boat does not go down. Malu opens the box. A little blanket! A little hat! The baby is warm now.
+q3-light-box/d06b.mp3	narrator	Toby walked on the beach every morning. He picked up feathers for one year. This is for his little sister.
+q3-light-box/d06c.mp3	innkeeper	He made this for her. Good boy!
+q3-light-box/d07.mp3	dragon	Light! Not heavy! It is a box of feathers!
+q3-light-box/d08.mp3	sylvie	One word can mean two things. Next time, we will listen first.
+q3-light-box/d08b.mp3	narrator	Toby has a game. A feather is light. The anchor is heavy! They all want to play.
+q3-light-box/d08c.mp3	fisher	My back is heavy now.
+q3-light-box/d08d.mp3	narrator	Malu looks at Arno's lamp. The light is too bright. My baby can't sleep.
+q3-light-box/d08f.mp3	narrator	The baby can't open her eyes. It is the lamp! Hank takes it away.
+q3-light-box/d08g.mp3	narrator	Arno takes the lamp away. Now the baby can sleep. Thank you, says Malu.
+q3-light-box/d08h.mp3	narrator	The baby can't open her eyes. It is the lamp! Arno takes it away.
+q3-light-box/d08i.mp3	girl	One word, two lines in my book!
+q3-light-box/d09.mp3	narrator	But what about the heavy box? No one wants to lift it again. Malu opens it. She gives Hank a lamp.
+q3-light-box/d10.mp3	malu	One for you. One for you. One for you, too!
+q3-light-box/d11.mp3	narrator	Finn is back! Ten friends take ten lamps. Now the heavy box is empty. The quay is full of light!
+q3-light-box/d13.mp3	malu	My baby is so light. And she is our little light.
+q3-light-box/e01.mp3	narrator	Little Feather! That is a good name. The baby is as light as a feather.
+q3-light-box/f01.mp3	narrator	Little Lantern! That is a good name. The baby opens her eyes. She sees ten lights.
+q3-loose-ropes/a02.mp3	dragon	A man is in the water! Where is his head?
+q3-loose-ropes/a04.mp3	ted	Who did this? This is not my rope!
+q3-loose-ropes/a06.mp3	dragon	It is a thief! He wants the boats!
+q3-loose-ropes/a09.mp3	sylvie	This knot is very good. Is he a thief?
+q3-loose-ropes/a11.mp3	ted	Dolly! Help us! Make them tight!
+q3-loose-ropes/a12.mp3	dolly	I... I must go now.
+q3-loose-ropes/a14.mp3	hank	I saw a light. Read this.
+q3-loose-ropes/b01.mp3	dragon	He says sorry. A thief never says sorry.
+q3-loose-ropes/b04a.mp3	sylvie	Yes. This is her string.
+q3-loose-ropes/b04b.mp3	sylvie	No. He only counts the boats.
+q3-loose-ropes/b04c.mp3	sylvie	No. His knots are bad.
+q3-loose-ropes/b05.mp3	dragon	Dolly? But why?
+q3-loose-ropes/b07.mp3	hank	Go to the stone. Look at line two.
+q3-loose-ropes/c02.mp3	girl	Hello! This is an old book. Hank says, read it.
+q3-loose-ropes/c04.mp3	dragon	The loose boats are OK. The tight boat is not!
+q3-loose-ropes/c05.mp3	girl	They say it was a bad boat.
+q3-loose-ropes/c07.mp3	sylvie	Maybe not. Do you have a toy boat?
+q3-loose-ropes/c08.mp3	girl	I have two! And a big tub!
+q3-loose-ropes/d04a.mp3	girl	I say the long rope! Let us see.
+q3-loose-ropes/d04b.mp3	girl	Me, too! Let us see.
+q3-loose-ropes/d04c.mp3	dragon	I hope so. Slowly, please!
+q3-loose-ropes/d07.mp3	dragon	My cookie!
+q3-loose-ropes/d08.mp3	girl	The rope is good. But the boat is down!
+q3-loose-ropes/d10a.mp3	sylvie	This boat has no hole. Look at the rope.
+q3-loose-ropes/d10b.mp3	sylvie	Yes. The water goes up. The boat cannot.
+q3-loose-ropes/d10c.mp3	sylvie	We have no waves here. Look at the rope.
+q3-loose-ropes/d12.mp3	dragon	That is why! Socks and pants!
+q3-loose-ropes/d14.mp3	sylvie	This is bad. We must find Dolly now.
+q3-loose-ropes/e02.mp3	dolly	You know. It is a big pillow. I made it wrong.
+q3-loose-ropes/e03.mp3	dragon	You are good! Why do you hide?
+q3-loose-ropes/e06.mp3	dolly	I must tell them now. Who is first?
+q3-loose-ropes/f02.mp3	dolly	Make the ropes long! The old boat was good. My rope was too short.
+q3-loose-ropes/f04.mp3	old-courier	So it was not my work?
+q3-loose-ropes/g03.mp3	old-courier	For thirty years, I said, my work is bad.
+q3-loose-ropes/g05.mp3	old-courier	Listen to Dolly. She knows.
+q3-loose-ropes/h01.mp3	dolly	Your boat had no hole. It was a good boat.
+q3-loose-ropes/h06.mp3	hank	I count the boats. Eleven!
+q3-loose-ropes/i01.mp3	ted	We need a new rule!
+q3-loose-ropes/i03.mp3	dolly	Tonight I sleep. Good night!
+q3-loose-ropes/j02.mp3	old-courier	I want a boat again. Please help me tie it.
+q3-loose-ropes/j03.mp3	dolly	Yes! I will give you a long rope.
 q3-mill-scale/a01.mp3	narrator	There is flour on Rose's apron. She is not happy today. She looks at the corner of her house.
 q3-mill-scale/a02.mp3	rose	I sold twenty pounds of flour to Dugan. Now he says one pound is missing!
 q3-mill-scale/a03.mp3	sylvie	Did it fall out on the road?
@@ -3201,7 +3379,7 @@ q3-mill-scale/b05.mp3	narrator	You look at the bag. There is no hole. There is n
 q3-mill-scale/b06.mp3	man	She moved the big scale two days ago. I was not there. She writes everything down in her house.
 q3-mill-scale/c01.mp3	narrator	You find the writing in Rose's house. It is about the last three days.
 q3-mill-scale/c02.mp3	dragon	One cake is missing. One pound is missing. That is the same!
-q3-mill-scale/c03.mp3	sylvie	The pans were on that table, too. Let us look at the big scale. Take everything off first.
+q3-mill-scale/c03.mp3	sylvie	What else was on that table? Let us look at the big scale. Take everything off first.
 q3-mill-scale/d01.mp3	narrator	You take everything off the scale. Both sides are empty. But the right side goes down.
 q3-mill-scale/d02.mp3	sylvie	It is empty, but it is not flat! Look under the pan.
 q3-mill-scale/d03.mp3	narrator	There is dough under the pan! It is dry and hard. There is a thumb mark in the middle.
@@ -3322,7 +3500,7 @@ q3-next-borrower/c11.mp3	narrator	Owen makes three piles. Forty-one coins are fo
 q3-next-borrower/c12.mp3	shipwright	Number twenty-two… is me.
 q3-next-borrower/c13.mp3	dragon	They learned it from you.
 q3-next-borrower/c14.mp3	shipwright	But I never told them!
-q3-next-borrower/c15.mp3	sylvie	They never told you.
+q3-next-borrower/c15.mp3	sylvie	They never told you. You did the same thing at twenty.
 q3-next-borrower/c16.mp3	narrator	Owen looks at the wall for a long time. This time, he has no hammer.
 q3-next-borrower/d01.mp3	shipwright	This old note is mine. Where do I put it?
 q3-next-borrower/ea1.mp3	narrator	Owen puts his note in the jar. It goes to the bottom. One day, someone will find it.
@@ -3346,6 +3524,83 @@ q3-oar-soup/b04.mp3	gowen	I will get the brush. Children, stay back.
 q3-oar-soup/c06.mp3	gowen	I c-can't drink this one!
 q3-oar-soup/c07.mp3	dom	Right! Get a spoon!
 q3-oar-soup/c10.mp3	dragon	Did the sheep pay?
+q3-old-biscuit/a01.mp3	narrator	Many people want water today. But an old donkey stands at the well. It stands there and does not move.
+q3-old-biscuit/a02.mp3	man	I said please ten times. It does not walk!
+q3-old-biscuit/a03.mp3	narrator	Arno pulls the rope. The donkey does not move. Arno falls back. Now he sits in a bucket!
+q3-old-biscuit/a04.mp3	arno	I can stop a cart. I can't move a donkey.
+q3-old-biscuit/a05.mp3	narrator	Danny pushes the donkey. The donkey likes it. It leans on Danny. Danny goes down, down, down.
+q3-old-biscuit/a06.mp3	sylvie	Good morning, Donkey. I am Sylvie. Please walk three steps.
+q3-old-biscuit/a07.mp3	narrator	The donkey looks at Sylvie. Danny shouts, Move! All the birds fly away. The donkey does nothing.
+q3-old-biscuit/a08.mp3	man	It is very old. It can't hear us!
+q3-old-biscuit/a08b.mp3	narrator	Danny walks for the donkey. Look, like this! Tilly walks, too. The donkey looks at them. It is sleepy.
+q3-old-biscuit/a09.mp3	narrator	The dragon is hungry. It has a biscuit in its bag. Snap!
+q3-old-biscuit/a10.mp3	narrator	Two long ears turn to the dragon.
+q3-old-biscuit/a12a.mp3	sylvie	Yes. It can hear a biscuit. It can hear us, too.
+q3-old-biscuit/a12b.mp3	man	I am nice! But look, it can hear.
+q3-old-biscuit/a12c.mp3	narrator	Snap! The ears turn. Snap! They turn again. One, two, three times! It can hear.
+q3-old-biscuit/a13.mp3	girl	It can hear. So why does it not walk?
+q3-old-biscuit/a14.mp3	narrator	A boy runs up to the well. He has a long blue scarf. He opens his mouth. He has no voice!
+q3-old-biscuit/a15.mp3	toby	Biscuit! Biscuit!
+q3-old-biscuit/a16.mp3	dragon	I know that word! He wants a biscuit!
+q3-old-biscuit/a17.mp3	narrator	The dragon gives him a biscuit. He says no. He points at the donkey. So the dragon gives the donkey a biscuit. It eats. It does not walk.
+q3-old-biscuit/a18.mp3	narrator	Biscuit! One more. Biscuit! One more. Now the bag is empty.
+q3-old-biscuit/a19.mp3	dragon	Five biscuits! He still says biscuit!
+q3-old-biscuit/a20.mp3	sylvie	Look at his hand. He says it and points.
+q3-old-biscuit/a21.mp3	narrator	The boy turns the wooden card. There are words on the back. They are big and easy.
+q3-old-biscuit/a22.mp3	dragon	The words are short. We can read it together!
+q3-old-biscuit/b01.mp3	man	It knows sea words. I will use sea words!
+q3-old-biscuit/b03a.mp3	narrator	Danny says it. The donkey looks away. The boy puts up his hand and waves. Say hello first!
+q3-old-biscuit/b03b.mp3	narrator	Hello! says Danny. The ears turn. The head comes down. Good morning, man!
+q3-old-biscuit/b03c.mp3	narrator	Danny says thank you. Thank you for what? The boy puts up his hand and waves. Say hello first!
+q3-old-biscuit/b04.mp3	man	Hello, Biscuit! Work, please.
+q3-old-biscuit/b05.mp3	narrator	The donkey stands up straight. It waits for the water. But it does not walk. What did Danny say?
+q3-old-biscuit/b07a.mp3	sylvie	I work on a boat. You told it to work!
+q3-old-biscuit/b07b.mp3	sylvie	I work on a boat. You told it to work!
+q3-old-biscuit/b07c.mp3	sylvie	I work on a boat. You told it to work!
+q3-old-biscuit/b08.mp3	narrator	The boy opens his mouth. Walk. They all say it. Walk, walk, walk!
+q3-old-biscuit/b09.mp3	man	Hello, Biscuit! Walk, please.
+q3-old-biscuit/b10.mp3	narrator	One foot. Two feet. Biscuit walks! They all clap their hands. Now they can get water.
+q3-old-biscuit/b11.mp3	dragon	Stop! That is a good word!
+q3-old-biscuit/b12.mp3	narrator	My name is Toby, he says. There was fog. He shouted all day. Now he has no voice.
+q3-old-biscuit/b12b.mp3	narrator	Martha gives Toby warm honey water. He drinks it. He can't say thank you, but they all know.
+q3-old-biscuit/b12c.mp3	dragon	I am sorry, Toby. You said one word, and I got it wrong.
+q3-old-biscuit/b12d.mp3	narrator	No one knew Toby's words. And Biscuit did not know your words. It was a hard morning for them.
+q3-old-biscuit/b13.mp3	sylvie	You rest, Toby. Where does the water go?
+q3-old-biscuit/b14.mp3	narrator	Toby puts up three fingers. He has three things to say. Listen!
+q3-old-biscuit/b15.mp3	toby	Go to the second lamp.
+q3-old-biscuit/b16.mp3	toby	Turn left. Do not go to the net.
+q3-old-biscuit/b17.mp3	toby	Stop at the anchor.
+q3-old-biscuit/b18.mp3	narrator	He can't say it again. They all look at you. What did Toby say?
+q3-old-biscuit/b19.mp3	arno	I hold the rope. I do not pull. You go first.
+q3-old-biscuit/c01.mp3	narrator	Biscuit walks to the quay. There are three lamps here. One, two, three.
+q3-old-biscuit/c03a.mp3	narrator	Biscuit stops and looks at Toby. No, says Toby. He puts up two fingers. Second! They walk on.
+q3-old-biscuit/c03b.mp3	narrator	Biscuit walks to lamp two. Toby puts up two fingers. Second! You are right.
+q3-old-biscuit/c03c.mp3	narrator	You walk too far. Toby puts up two fingers. Second! You all walk back.
+q3-old-biscuit/c04.mp3	narrator	You look at the sea. The big black anchor is on your left. The net is on your right.
+q3-old-biscuit/c04b.mp3	narrator	Two men sit by the net. They see Biscuit. They hide their lunch!
+q3-old-biscuit/c05.mp3	man	I know this one! Turn… Turn what?
+q3-old-biscuit/c07a.mp3	narrator	Biscuit turns right. It finds the net. It eats and eats! Oh no. Turn left, Biscuit!
+q3-old-biscuit/c07b.mp3	narrator	Biscuit looks at the net. But it turns left. Good boy, Biscuit!
+q3-old-biscuit/c07c.mp3	narrator	Biscuit turns back to the well. No, no! Toby puts up his left hand. Turn left!
+q3-old-biscuit/c08.mp3	dragon	The anchor is there. I will wait there!
+q3-old-biscuit/d01.mp3	narrator	Here is the big anchor. Here is a little boat. Biscuit walks and walks. Say it now!
+q3-old-biscuit/d03a.mp3	narrator	Biscuit walks on and on. Toby puts up his hand. Stop! Now it stops.
+q3-old-biscuit/d03b.mp3	narrator	Biscuit looks at you. Hello! But it still walks. Toby puts up his hand. Stop! Now it stops.
+q3-old-biscuit/d03c.mp3	narrator	Biscuit stops at the anchor. The water does not fall. Good boy!
+q3-old-biscuit/d04.mp3	malu	Good boy, Biscuit! Good boy, Toby! And thank you, friends!
+q3-old-biscuit/d05.mp3	narrator	This is Malu. She is Toby's mom. She has a baby in her belly. It will come soon!
+q3-old-biscuit/d06.mp3	girl	The baby will come soon! So Toby gets the water.
+q3-old-biscuit/d06b.mp3	narrator	Biscuit is twelve years old. It lives on the boat with sea people. So it only knows sea words. Malu made the card.
+q3-old-biscuit/d06c.mp3	sylvie	I did not know many words, too. Someone talked slowly, and I was not scared.
+q3-old-biscuit/d07.mp3	man	Toby, Biscuit, I am sorry.
+q3-old-biscuit/d08.mp3	narrator	It is OK, says Toby. But Biscuit only knows sea words. Can you give it one new word?
+q3-old-biscuit/d09.mp3	sylvie	We know its words now. It can learn one of our words.
+q3-old-biscuit/e01.mp3	narrator	Soup! says Martha. Biscuit's ears turn. It walks up from the quay. It wants soup, too!
+q3-old-biscuit/e01b.mp3	narrator	Now a donkey waits with the people at the well. One step, one step. It is very good at it.
+q3-old-biscuit/e02.mp3	dragon	It is first! I am always first!
+q3-old-biscuit/f01.mp3	narrator	Let's go, says Danny. Biscuit's ears turn. It walks home with Danny!
+q3-old-biscuit/f01b.mp3	narrator	Danny walks fast. Biscuit walks fast. Danny hides, but Biscuit is there, too!
+q3-old-biscuit/f02.mp3	man	I said it to me, not to you! It is at my door!
 q3-one-fat-letter/a02.mp3	hagen	Who wrote this fat letter?
 q3-one-fat-letter/a04.mp3	liz	My shoe broke. It took my job for one day. One day!
 q3-one-fat-letter/a07.mp3	sylvie	It can't read its own name. Stand behind me. Read it!
@@ -3412,7 +3667,7 @@ q3-ravens-friend/c08.mp3	euan	I put wheat on the wall before.
 q3-ravens-friend/c09.mp3	girl	Birds can find food. If you feed them, they stop looking.
 q3-ravens-friend/c10.mp3	euan	One day I forgot. It still came.
 q3-ravens-friend/c12.mp3	sylvie	Mill, river, mountain, stone, post. We have the road!
-q3-ravens-friend/c13.mp3	dragon	But where is the middle?
+q3-ravens-friend/c13.mp3	dragon	Two places here, two places there. The mountain is the middle!
 q3-ravens-friend/d02.mp3	man	Names are not enough. How long is each part?
 q3-ravens-friend/d06.mp3	man	Look at the two numbers. Which place is closer to the middle?
 q3-ravens-friend/d09.mp3	euan-mother	You can see the tower from there. There is hot water. It is a good place.
@@ -3652,7 +3907,7 @@ q3-shell-queue/a16.mp3	girl	His light shakes a lot. I want to ask Hank.
 q3-shell-queue/b01.mp3	sailor	Hermit crabs? I watched them one day. I was seven.
 q3-shell-queue/b02.mp3	narrator	Hank opens his book. There is an old page in it. He wrote it when he was a boy.
 q3-shell-queue/b03.mp3	girl	So now they wait. How long?
-q3-shell-queue/b04.mp3	sailor	They wait for a shell. I walk there every day. I did not see it.
+q3-shell-queue/b04.mp3	sailor	They wait for a big shell. Where did the shells go? Oh! We took them all.
 q3-shell-queue/b05.mp3	narrator	The girl counts on her fingers. One day Dad lost his hat. One day it rained. One day he had an ugly fish!
 q3-shell-queue/b06.mp3	dragon	You know them all. You did not look at the shells.
 q3-shell-queue/b07.mp3	narrator	She counts again. Nine! OK, she says. You can take them. But then the stones look sad.
@@ -3694,7 +3949,7 @@ q3-slip-soup/a02.mp3	innkeeper	Tomorrow is the winter market. I need two pots of
 q3-slip-soup/a03.mp3	innkeeper	They told me how to make soup. Now they are fighting.
 q3-slip-soup/a04.mp3	man	Keep the bread out of the soup!
 q3-slip-soup/a05.mp3	woman	No, no, no! You must put it in the soup!
-q3-slip-soup/a06.mp3	dragon	So, in the soup? Or not?
+q3-slip-soup/a06.mp3	dragon	In the soup? Not in the soup? One of you is wrong!
 q3-slip-soup/a07.mp3	innkeeper	Pearl gave me her biscuits. I made two pots. No one wants a second bite.
 q3-slip-soup/a08.mp3	girl	I had one bite. Now I need a rest.
 q3-slip-soup/a09.mp3	narrator	Martha has two pieces of paper. Bigg wants you to read his. Pearl wants you to read hers.
@@ -3752,6 +4007,50 @@ q3-slip-soup/fa3.mp3	girl	You do not need four pieces!
 q3-slip-soup/fb1.mp3	narrator	Martha puts the bread in the soup. Then she shouts, Oops! Soon she has no voice. Pearl helps her.
 q3-slip-soup/fb2.mp3	sailor	I can hear it from the pier. I thought the bowls were broken!
 q3-slip-soup/fb3.mp3	dragon	Say it again. Then I will eat again.
+q3-soup-soap/a01.mp3	narrator	White bubbles come out of the door. The soup pot is full of bubbles, too. Martha can't stop them.
+q3-soup-soap/a02.mp3	dragon	The soup has bubbles! Is this a new soup?
+q3-soup-soap/a03.mp3	innkeeper	No! I put a soup block in hot water. Now look at this!
+q3-soup-soap/a04.mp3	narrator	Sea people make soup blocks. Put one in hot water, and you have soup. Martha has a new box today.
+q3-soup-soap/a05.mp3	sylvie	Do not drink it. Please take the pot off the fire.
+q3-soup-soap/a05b.mp3	innkeeper	OK. Can you open the window for me?
+q3-soup-soap/a05c.mp3	narrator	You open the window. The bubbles fly away. Tilly runs after them. But Martha does not smile.
+q3-soup-soap/a06.mp3	innkeeper	Twelve men come at noon. Oh, the fish is bad!
+q3-soup-soap/a07.mp3	dragon	Bad fish smells bad. This smells like flowers.
+q3-soup-soap/a08.mp3	narrator	It is true. The soup smells like flowers. Then a man shouts outside. Go away! Not my pants!
+q3-soup-soap/b01.mp3	narrator	Six pairs of pants are on the line. Five cats sit under them. The fat cat licks the pants!
+q3-soup-soap/b02.mp3	man	They are clean! I washed them with new soap!
+q3-soup-soap/b03.mp3	dragon	Your pants smell good. They smell like fish soup.
+q3-soup-soap/b04.mp3	man	No bubbles! And the water was yellow!
+q3-soup-soap/b05.mp3	sylvie	The soap has no bubbles. The soup has too many.
+q3-soup-soap/b07a.mp3	sylvie	We drank the water, too. It is fine.
+q3-soup-soap/b07b.mp3	sylvie	I think so, too. They are both brown.
+q3-soup-soap/b07c.mp3	man	Cats can't carry a box!
+q3-soup-soap/b08.mp3	man	I read the tag. S, O, A, P. Soap! I took the red box.
+q3-soup-soap/b09.mp3	narrator	Martha has the blue box. Her tag says S, O, U, P. Soup! They both read it right. So what is wrong?
+q3-soup-soap/b10.mp3	dragon	It was me. The tags fell off in the rain. I put them back.
+q3-soup-soap/b11.mp3	dragon	They both start with S. I thought they were the same.
+q3-soup-soap/b12.mp3	sylvie	They look the same to me, too. Let's find the list.
+q3-soup-soap/c01.mp3	narrator	There were four boxes here. Red, blue, green, and yellow. Bruno has the yellow one. Owen has the green one.
+q3-soup-soap/c02.mp3	dragon	I put four tags on. Are they all wrong?
+q3-soup-soap/c03.mp3	sylvie	Thank you for telling us. Look, here is the list!
+q3-soup-soap/c04.mp3	narrator	The list is in sea words. Sylvie knows the colors. Danny knows water and fish. You read it together.
+q3-soup-soap/c06.mp3	dragon	The yellow box is sand! But my tag says salt. Bruno has forty fish!
+q3-soup-soap/c07.mp3	narrator	You run to Bruno. He has forty fish. His hand is full. The dragon jumps in front of him!
+q3-soup-soap/c08.mp3	ruben	What is it? The tag says salt. Is it salt?
+q3-soup-soap/c10a.mp3	narrator	He puts it on one fish. Oh no. It is yellow. It is sand! Stop, stop!
+q3-soup-soap/c10b.mp3	ruben	Soap? No, this is not soap. Oh! It is sand!
+q3-soup-soap/c10c.mp3	ruben	Sand! Thank you! Nobody wants sand on fish.
+q3-soup-soap/c11.mp3	narrator	Owen has the green box. He cleans his boat. But the sand is gone! It was salt. You change the two boxes.
+q3-soup-soap/c11b.mp3	dragon	All four boxes are right now!
+q3-soup-soap/c12.mp3	narrator	Martha cleans the pot three times. Now she has the soup. But the two words look the same. What can she do?
+q3-soup-soap/c14a.mp3	dragon	They both start with S. That was my mistake! Look at number three.
+q3-soup-soap/c14b.mp3	sylvie	Yes. Soup has a U. Soap has an A.
+q3-soup-soap/c14c.mp3	man	They both end with P. Look at number three!
+q3-soup-soap/c15.mp3	narrator	The dragon looks at the U. It draws three lines on top. Now the U is a hot bowl!
+q3-soup-soap/c16.mp3	dragon	U is a bowl. The soup is in the bowl!
+q3-soup-soap/c17.mp3	innkeeper	Now I can remember. I know bowls very well.
+q3-soup-soap/c18.mp3	narrator	At noon, twelve men have good fish soup. Danny washes his pants again. The cats smell them and walk away.
+q3-soup-soap/c19.mp3	man	My pants smell like flowers now. But the cats don't like me!
 q3-sylvie-rests/a02.mp3	man	All checks. Not one little bed.
 q3-sylvie-rests/a03.mp3	sylvie	I am not tired.
 q3-sylvie-rests/a04.mp3	man	No empty boxes! You never took a day off.
@@ -3768,6 +4067,7 @@ q3-sylvie-rests/b09a.mp3	sylvie	The door is… good.
 q3-sylvie-rests/b10a.mp3	shepherd	Yes. Sometimes doors get better.
 q3-sylvie-rests/b09b.mp3	shepherd	I am looking at the clouds.
 q3-sylvie-rests/b10b.mp3	sylvie	Can you see them better up there?
+q3-sylvie-rests/b13.mp3	dragon	The door is good. The roof is good. Now she can rest!
 q3-sylvie-rests/c02.mp3	sylvie	I tried. When I stand, it is quiet inside. When I sit, it is loud.
 q3-sylvie-rests/c03.mp3	dragon	What does it say?
 q3-sylvie-rests/c04.mp3	sylvie	"Is the door closed? Where is the bucket? Is one sheep gone?"
@@ -3854,7 +4154,7 @@ q3-three-lines/c02.mp3	dragon	She had four lines. She lost the last one here.
 q3-three-lines/c03.mp3	sylvie	Gray mud, a river, and a rope. Let us go to the stone by the river.
 q3-three-lines/d01.mp3	narrator	Ada and Bram are by the river. She touches the knot. It opens in her hand.
 q3-three-lines/d02.mp3	boy	It is a boat song! Four lines, and the boat is there!
-q3-three-lines/d03.mp3	woman	Yes. My boat is still on the water. So the song stops here.
+q3-three-lines/d03.mp3	woman	Yes! I still need line four. But today I remember my father.
 q3-three-lines/d04.mp3	dragon	Sylvie, you pulled four times, too. Who taught you?
 q3-three-lines/d05.mp3	narrator	"Nobody taught me," says Sylvie. She looks at her hands. "I want to know, too."
 q3-three-lines/d06.mp3	narrator	Bram puts a new board on the sign. He does not know the name. So he paints a river and a boat.
@@ -4003,7 +4303,7 @@ q3-well-rope/a04.mp3	dragon	Half a bucket? What about the soup?
 q3-well-rope/a06.mp3	dom	Who saw this rope?
 q3-well-rope/a08.mp3	hagen	You all saw it? Then why is it still here?
 q3-well-rope/a10.mp3	hagen	This sign is no good.
-q3-well-rope/a11.mp3	euan-mother	The sign is fine. We are not.
+q3-well-rope/a11.mp3	euan-mother	The sign is fine. We all wait for others.
 q3-well-rope/a12.mp3	sylvie	We still have time. Let's find a rope first.
 q3-well-rope/b03a.mp3	gowen	The bucket is heavy. This rope is too thin.
 q3-well-rope/b03b.mp3	gowen	Nine steps? It is too short.
@@ -4132,6 +4432,28 @@ q3-wind-names/b10b.mp3	elder	Little Sneeze! I will stand far away.
 q3-wind-names/b12.mp3	elder	Come back.
 q3-wind-names/b14.mp3	dragon	It is here now. Why do you say that?
 q3-wind-names/b17.mp3	elder	Not you! But stay. There is too much soup.
+q5-across-the-street/a02.mp3	joseph	Good day to you, over there.
+q5-across-the-street/a04.mp3	dragon	Who are you talking to? I see no one.
+q5-across-the-street/a08.mp3	dragon	Where is number two? You lost half of them!
+q5-across-the-street/a12.mp3	sylvie	Number thirteen is missing. He knows, but he did not tell us.
+q5-across-the-street/b02.mp3	sophie	Good day to you, over there.
+q5-across-the-street/b05.mp3	dragon	But the man from that village is outside!
+q5-across-the-street/b06.mp3	sophie	No. I know every house, and I don't know him.
+q5-across-the-street/b08.mp3	sophie	That is old Thirteen's. He will not change it.
+q5-across-the-street/b14.mp3	mira	Maybe one of them has false tags.
+q5-across-the-street/c06.mp3	dragon	I know! They had a fight!
+q5-across-the-street/s03.mp3	dragon	It was me! I learned it!
+q5-across-the-street/d01.mp3	dragon	They never had a fight!
+q5-across-the-street/d04.mp3	sophie	People told us our village was nice. We always said thank you!
+q5-across-the-street/d06.mp3	glenn	I didn't even ask them. Let's go down.
+q5-across-the-street/e09.mp3	sophie	He is very slow. He walks slower than anyone.
+q5-across-the-street/e09b.mp3	joseph	He once walked behind a snail. He didn't want to pass it.
+q5-across-the-street/r02.mp3	joseph	Does the dog at number two still steal socks?
+q5-across-the-street/r07.mp3	joseph	You were so small. You cried for my bread.
+q5-across-the-street/k02.mp3	joseph	Four and a half days. The street is a little wide.
+q5-across-the-street/k12.mp3	dragon	Now they are having a fight!
+q5-across-the-street/h04.mp3	dragon	So hot! There is fire in my mouth!
+q5-across-the-street/h06.mp3	joseph	I will plant this one. Next year, I will bring it to you.
 q5-armor-goes-home/a02.mp3	ferryman	I have had this boat for years. No passenger ever came before me.
 q5-armor-goes-home/a03.mp3	ferryman	I asked him to get out. I told him there was no water. He didn't move!
 q5-armor-goes-home/a04.mp3	dragon	It's not the one by the field! It's the Barnacle Knight from the reef! How did he walk so far?
@@ -4294,8 +4616,8 @@ q5-kole-went-east/c04.mp3	dragon	Whose sleeve?
 q5-kole-went-east/c05.mp3	sylvie	Only one guard has stood here for him. Let's go back inside.
 q5-kole-went-east/d01.mp3	narrator	The straw knight slowly lifted his left arm. Inside the sleeve, there were sixteen notes. Cole had written one every year.
 q5-kole-went-east/d02.mp3	dragon	He remembers now. One night every year, two cold hands touched his sleeve.
-q5-kole-went-east/d03.mp3	sylvie	Bart thought Cole was angry. Cole thought Bart was hiding. They both waited for sixteen years.
-q5-kole-went-east/d04.mp3	sylvie	Let's take the notes to the fire. This time, someone has to finish the story.
+q5-kole-went-east/d03.mp3	sylvie	Bart said he never came back. But here are sixteen notes, one for each year. What went wrong?
+q5-kole-went-east/d04.mp3	sylvie	Let's take the notes to the fire. We will read them to Bart and hear his side.
 q5-kole-went-east/e01.mp3	narrator	Bart saw the notes in your hands, but he did not take them. "Wait," he said. "Let me remember that winter first."
 q5-kole-went-east/e03.mp3	bart	If you meet him in the east, please tell him this for me. The soup is salty enough now.
 q5-kole-went-east/e04.mp3	sylvie	I will tell him. I will also tell him that someone is at the door tonight.
@@ -4337,8 +4659,8 @@ q5-no-such-place/c12.mp3	finn	Go, quickly! And if you find nothing, tell him tha
 q5-no-such-place/h01.mp3	narrator	You will go east one day. Then you carry it.
 q5-no-such-place/h02.mp3	finn	He will ask, any letter for me? And you can say, yes.
 q5-nobody-crosses/a02.mp3	hal	Three hundred steps! With a small bridge, it takes three.
-q5-nobody-crosses/a04.mp3	hal	They all say that nobody crosses. Then who are these people?
-q5-nobody-crosses/a05.mp3	sylvie	All five said "nobody". And all five forgot themselves.
+q5-nobody-crosses/a04.mp3	hal	They all say that nobody crosses. But they all look across the river!
+q5-nobody-crosses/a05.mp3	sylvie	All five said "nobody". Did they count themselves?
 q5-nobody-crosses/b02.mp3	brie	The cart and the stones weigh 1,650 kilograms. You may pass.
 q5-nobody-crosses/b03.mp3	hal	Wait! Just one more stone. The long one, 400 kilograms.
 q5-nobody-crosses/b08.mp3	deb	My first trip, and I dropped nothing! May I stay for the meeting?
@@ -4367,7 +4689,7 @@ q5-not-for-sale/a04.mp3	finn	A clay whistle.
 q5-not-for-sale/a05.mp3	narrator	Not today.
 q5-not-for-sale/a06.mp3	trader	Three times!
 q5-not-for-sale/a07.mp3	narrator	Not today.
-q5-not-for-sale/a09.mp3	sylvie	He did not say no. He did not say never.
+q5-not-for-sale/a09.mp3	sylvie	But he did not say never. He only said not today. So which day is he waiting for?
 q5-not-for-sale/b02.mp3	narrator	Ask me, he said.
 q5-not-for-sale/b04a.mp3	finn	It is not for sale. I did not pay for it.
 q5-not-for-sale/b04b.mp3	finn	No. It is not broken. I don't blow it. Not today.
@@ -4377,6 +4699,83 @@ q5-not-for-sale/c02.mp3	trader	How about today?
 q5-not-for-sale/c04a.mp3	narrator	Not today.
 q5-not-for-sale/c04b.mp3	narrator	It is not for sale.
 q5-not-for-sale/c07.mp3	narrator	Not today.
+q5-not-one-missing/a02.mp3	mindy	It is still wrong! Oh, hello! Do you want to hear a joke?
+q5-not-one-missing/a05.mp3	mindy	Can you help me? These two houses look strange.
+q5-not-one-missing/a07.mp3	dragon	No one there got sick for half a year!
+q5-not-one-missing/a10.mp3	mindy	He has no children! Maybe he sells the medicine.
+q5-not-one-missing/a12.mp3	mindy	Don't worry. I never tell.
+q5-not-one-missing/b02.mp3	mindy	Ten packets again! Did you eat them all?
+q5-not-one-missing/b04.mp3	dragon	A bed and a cloud? Is it for dreams?
+q5-not-one-missing/b07.mp3	dragon	But the river is dry now.
+q5-not-one-missing/b08.mp3	ferryman	See? The medicine works!
+q5-not-one-missing/b11.mp3	dragon	Why is your quilt so short?
+q5-not-one-missing/b12.mp3	ferryman	My feet are always hot.
+q5-not-one-missing/b14.mp3	mindy	Did you hear that? He wants their medicine, too!
+q5-not-one-missing/c03.mp3	mindy	Little River? What a pretty name!
+q5-not-one-missing/c05.mp3	rope-boy	Don't take it! We didn't use it. Don't write it down!
+q5-not-one-missing/c07.mp3	rope-boy	Dad gets it at night.
+q5-not-one-missing/c11.mp3	dragon	Can the bag talk? What did it say?
+q5-not-one-missing/c12.mp3	rope-boy	It tells people what we take. It told them last winter.
+q5-not-one-missing/c15.mp3	rope-boy	I will tell you a secret. The ferryman wets his bed, too.
+q5-not-one-missing/c17.mp3	mindy	Tell me where it talked last winter.
+q5-not-one-missing/c18.mp3	rope-boy	At the inn. Everyone laughed.
+q5-not-one-missing/d01b.mp3	mindy	Someone read my book! That person must say sorry!
+q5-not-one-missing/d03.mp3	mindy	My joke is on that wall, too! It is very funny!
+q5-not-one-missing/d06.mp3	elsa	There is only one first house. I didn't think, either.
+q5-not-one-missing/d08.mp3	dragon	So he shouted on purpose? He wanted people to laugh at him?
+q5-not-one-missing/i02.mp3	mindy	You don't wet your bed. Why did you say so?
+q5-not-one-missing/e02.mp3	mindy	It was not the bag. It was me.
+q5-not-one-missing/e04.mp3	mindy	I was wrong. I will say sorry in front of everyone!
+q5-not-one-missing/e05.mp3	rope-boy	No. Then they will think about it again.
+q5-not-one-missing/e08.mp3	rope-boy	My name is not Little River. I am Peter.
+q5-not-one-missing/g01b.mp3	mindy	A donkey! I told him everything three times.
+q5-not-one-missing/h02.mp3	dragon	Forgot what?
+q5-not-one-missing/h05.mp3	peter	Are you better now?
+q5-not-one-missing/h06.mp3	ferryman	Not yet. But soon.
+q5-not-one-missing/h07.mp3	peter	Keep the quilt. Take your time.
+q5-one-knot/a01.mp3	narrator	Finn and Rocco are shouting. They share a small boat this summer.
+q5-one-knot/a02.mp3	rocco	You always row at night! Always!
+q5-one-knot/a03.mp3	finn	I never row at night! You always do!
+q5-one-knot/a03b.mp3	rocco	You row, and then you sleep like a baby! Look at my eyes!
+q5-one-knot/a03c.mp3	finn	Your eyes? Look at my eyes!
+q5-one-knot/a04.mp3	hella	They speak their own language when they are angry. Can you understand them?
+q5-one-knot/a06.mp3	hella	No one may row at night. It is too dangerous. If we cannot find out who did it, they must both leave tomorrow.
+q5-one-knot/a07.mp3	dragon	They both say no. So one of them is lying!
+q5-one-knot/a07b.mp3	dorrie	Maybe the boat heard a song and went there by itself!
+q5-one-knot/a07c.mp3	hella	Do not guess. Let us see what they said.
+q5-one-knot/a09.mp3	finn	“Always” or “usually,” it is almost the same. But I did not row at night!
+q5-one-knot/a10.mp3	bill	Leo watches the sea at night. He saw a blue line on the water.
+q5-one-knot/b02.mp3	leo	At night, the sea is full of very small living things. When something touches the water, they shine blue.
+q5-one-knot/b03.mp3	dragon	Can I take some home in a bucket?
+q5-one-knot/b04.mp3	leo	No, they cannot live in a bucket. Just watch. If you see blue light, something is moving.
+q5-one-knot/b05.mp3	bill	When people row, there are blue spots on both sides. This line has no spots.
+q5-one-knot/b06.mp3	sylvie	Let us look at the oars. If someone used them last night, we will see.
+q5-one-knot/e01.mp3	narrator	The small boat is on the rocks. Rocco's socks are on the oars.
+q5-one-knot/e03.mp3	narrator	The oars are dry, and there is a spider web on them. But the rope is wet.
+q5-one-knot/e04.mp3	narrator	The rope is wet. But the oars are dry, and there is a spider web on them.
+q5-one-knot/e05.mp3	dragon	No one used the oars, but the boat moved. A ghost!
+q5-one-knot/e06.mp3	bill	A ghost that goes out and comes home with the tide?
+q5-one-knot/e07.mp3	sylvie	The boat moves with the water. Did they tie it well on those nights? Let us read their night book.
+q5-one-knot/c01.mp3	narrator	Rocco and Finn both look very tired. They have dark circles under their eyes.
+q5-one-knot/c02.mp3	rocco	The lighthouse was on the wrong side! Lighthouses do not walk, so our boat was moving!
+q5-one-knot/c03.mp3	finn	I saw the same thing! I thought it was you!
+q5-one-knot/c05.mp3	rocco	One. The soup was hot, so I ran. But I did not lie! I said “usually”!
+q5-one-knot/c07.mp3	finn	I left out one word. I was too angry to be careful.
+q5-one-knot/c07b.mp3	rocco	You talk all day long! This time, you left out one word!
+q5-one-knot/c08.mp3	hella	That sounds right. But let us try it with a rope first.
+q5-one-knot/c09.mp3	hella	Tonight, we will try it with the real boat. The boat must be empty.
+q5-one-knot/d01.mp3	narrator	The children stood behind the rope. The boat was empty.
+q5-one-knot/d03.mp3	dragon	It is so dark. The boat is not moving. Were we wrong?
+q5-one-knot/d03b.mp3	hella	It is still early. The sea will not hurry for us.
+q5-one-knot/d05.mp3	bill	So they both told the truth! “Never” was true, and “usually” was true, too!
+q5-one-knot/d05b.mp3	finn	I said, “You always row at night!” But he never did. I am sorry, Rocco.
+q5-one-knot/d05c.mp3	rocco	I said it, too. Can I use your socks? Mine are full of salt.
+q5-one-knot/d06.mp3	hella	You may stay. But what will you do when there is fish soup again?
+q5-one-knot/f01.mp3	narrator	Finn always ties one knot, and Rocco always ties one knot. That makes two.
+q5-one-knot/f02.mp3	rocco	So we must meet every night, even when we are angry. I like it.
+q5-one-knot/g01.mp3	narrator	First, tie the boat with two knots. Then eat soup.
+q5-one-knot/g01b.mp3	rocco	First the boat, then the soup. Can I tie it very fast?
+q5-one-knot/g02.mp3	hella	I walk to the dock every evening. I will bring the soup. One knot, no soup!
 q5-one-more-handful/a02.mp3	laney	Other families only use reed shoots. We always add sour leaves. Why?
 q5-one-more-handful/a03.mp3	dragon	Sour leaves? Do they taste good?
 q5-one-more-handful/a05.mp3	laney	Dad is going out to pick some now. Follow him, but don't let him see you!
@@ -4486,17 +4885,51 @@ q5-sixteen-years-wages/f06.mp3	bart	I sent you a message. I said the soup was sa
 q5-sixteen-years-wages/f07.mp3	kober	I got it. You said enough. You didn't say too much.
 q5-sixteen-years-wages/f08.mp3	bart	For nine years you wanted more salt! Now it is too much!
 q5-sixteen-years-wages/f09.mp3	kober	It had no taste for nine years. Today it's salty. Both are true.
+q5-sleepy-joe/a01.mp3	narrator	Becca is singing a song in the garden. It is very funny to her.
+q5-sleepy-joe/a02.mp3	becca	But Sleepy Bess is still in bed!
+q5-sleepy-joe/a03.mp3	dragon	Bess? Is this song about our Bess?
+q5-sleepy-joe/a04.mp3	becca	It was “Sleepy Joe.” I changed the name. Bess sleeps by the door every day at noon!
+q5-sleepy-joe/a06.mp3	becca	Finn asked me, “Where is part three?” But that page is torn!
+q5-sleepy-joe/a07.mp3	finn	I heard it only once. I forgot the words. After part three, my dad covered someone with a blanket.
+q5-sleepy-joe/a08.mp3	sylvie	Let us read the whole song. The book is in the hall.
+q5-sleepy-joe/b01b.mp3	finn	Sailors sing when they pull a rope. They all pull on the last word of the line.
+q5-sleepy-joe/b02.mp3	becca	I can write a new part three! It only has to rhyme.
+q5-sleepy-joe/b03.mp3	dragon	I want to write one, too! About cake!
+q5-sleepy-joe/b04.mp3	narrator	They wrote three new parts. Now you must choose.
+q5-sleepy-joe/b04b.mp3	dragon	My part is the best! Joe must be hungry on the ship!
+q5-sleepy-joe/b04c.mp3	becca	Mine is funny, but it does not fit part four.
+q5-sleepy-joe/b05.mp3	finn	Yes! At night, he was looking for something. But my last line is not right.
+q5-sleepy-joe/b06.mp3	sylvie	Someone tore the page. Maybe the piece is still inside the book. Let us ask Otis.
+q5-sleepy-joe/c01.mp3	narrator	Otis opened the back of the book. He found a small ball of paper inside.
+q5-sleepy-joe/c02.mp3	otis	The paper is in eight pieces. Put the words in order, and I will fix it.
+q5-sleepy-joe/c03b.mp3	otis	People often tear out bad words. But these are kind words. Who tore them out?
+q5-sleepy-joe/c04.mp3	becca	So he was working all night. When they started to work, he was just going to bed.
+q5-sleepy-joe/c05.mp3	otis	Wait. Do not fix it yet. There are words on the back, too. Please read them to us.
+q5-sleepy-joe/c06.mp3	dragon	We have the whole song now! Let us sing it to Bess!
+q5-sleepy-joe/d01.mp3	narrator	Bess is sleeping by the door. Her keys are on her knees.
+q5-sleepy-joe/d01b.mp3	dragon	She caught the keys with her eyes closed!
+q5-sleepy-joe/d03.mp3	becca	Eleven, one, three, five... She writes it down every night.
+q5-sleepy-joe/d05.mp3	narrator	Becca walked on her toes. Then the singing stopped.
+q5-sleepy-joe/d06.mp3	bess	I was not sleeping. Who put this blanket on me? Did you wash your hands?
+q5-sleepy-joe/d07.mp3	becca	Yes! I am sorry, Bess. I put your name in a song, and I sang only half of it.
+q5-sleepy-joe/d08.mp3	bess	Do not all stand there and look at me. I just need a little sleep at noon.
+q5-sleepy-joe/f01.mp3	narrator	The sign says, “Please close the door slowly.”
+q5-sleepy-joe/f01b.mp3	becca	I tried it three times. If you lift the door, it makes no sound.
+q5-sleepy-joe/f02.mp3	finn	Sing the last part softly. Then you can hear Joe sleeping.
+q5-sleepy-joe/g01.mp3	narrator	That night, Becca walked with Bess. She held a small lamp.
+q5-sleepy-joe/g01b.mp3	becca	It is so dark up here. Do you come here alone every night?
+q5-sleepy-joe/g02.mp3	bess	Walk slowly, and keep the lamp away from the books. How does part three go?
 q5-sorry-donkey/a02.mp3	sailor	I am salty, my dear donkey. I am very, very salty.
 q5-sorry-donkey/a04.mp3	dragon	The donkey believes every word you said.
 q5-sorry-donkey/a05.mp3	sailor	What does it believe? I said sorry, and I read it from this book.
 q5-sorry-donkey/a06.mp3	sylvie	You did not say sorry. You said that you taste like salt.
 q5-sorry-donkey/a08.mp3	sailor	I called it stupid for sixteen years, and I never gave it a name.
 q5-sorry-donkey/a09.mp3	sailor	It always stops at this bend. It waits until some stones fall down, and then it walks.
-q5-sorry-donkey/a09b.mp3	sailor	I clapped and sang songs, and I gave it carrots. It ate them all, but it did not walk.
+q5-sorry-donkey/a09b.mp3	sailor	I sang songs and gave it carrots, but it did not walk. I think it is still angry with me.
 q5-sorry-donkey/b02.mp3	finn	My poor book! He only read two pages, and he missed the best part.
 q5-sorry-donkey/b04.mp3	finn	He talks all day, but he never asks a question.
 q5-sorry-donkey/c02.mp3	sailor	What is the matter? What are you looking at?
-q5-sorry-donkey/c04.mp3	sailor	Each time, it stops and waits for that thing to finish jumping.
+q5-sorry-donkey/c04.mp3	sailor	It was never angry. Each time, it stops and waits for that thing to finish jumping.
 q5-sorry-donkey/d02.mp3	sylvie	It thinks this bend is a gate. Everyone, stay behind me.
 q5-sorry-donkey/d05.mp3	dragon	It is saying sorry, too. It is using its wings.
 q5-steady-shepherd/s01.mp3	shepherd	They believe me about the thunder now. But they still do not believe me about the messenger.
@@ -4541,6 +4974,38 @@ q5-three-inn-signs/b02.mp3	elsa	I have cleaned it for sixteen years. I never loo
 q5-three-inn-signs/b04.mp3	dragon	"Sorry. I pulled it out last time." Pulled what out?
 q5-three-inn-signs/c01.mp3	elsa	He cleaned that sign every day. He never knew about the words on the back.
 q5-three-inn-signs/c03.mp3	dragon	If you hang it this way, nobody will see the back.
+q5-three-rings/a01.mp3	narrator	Finn is sitting on a box. There is a white cloth over his eyes. He is talking to a stone.
+q5-three-rings/a02.mp3	dragon	Finn, that is a stone! What happened to your eyes?
+q5-three-rings/a03.mp3	finn	I walked on the bright snow all day, and my eyes hurt. I must cover them for two days.
+q5-three-rings/a05.mp3	finn	I remember three things. Something warm was near my face. A bell rang three times. Then someone carried me in.
+q5-three-rings/a07.mp3	finn	I want to give this salt to the person who saved me. But there were three people. Who was it?
+q5-three-rings/a08.mp3	sylvie	Guests always leave a note on the board. Let us go and look.
+q5-three-rings/a09.mp3	finn	Read it to me, please! I think it was the tall man. He carried me in.
+q5-three-rings/b02.mp3	shepherd	I cannot read them. But one man used all my onions. The soup was good, so I am not angry.
+q5-three-rings/b03.mp3	finn	One man carried me, the woman warmed my hands, and the cook made soup. But who rang the bell?
+q5-three-rings/b03b.mp3	dragon	Maybe the wind rang the bell on the door?
+q5-three-rings/b04.mp3	shepherd	It was not my bell. My bell is big and low, and I took it with me that night.
+q5-three-rings/b05.mp3	narrator	The note says “a small, high bell.” You look at the snow near the door.
+q5-three-rings/b06.mp3	dragon	Big marks and small marks! The small ones have two toes. Let us find them!
+q5-three-rings/b07.mp3	shepherd	Follow the marks, but do not run. There is ice under the snow.
+q5-three-rings/b08.mp3	narrator	The small marks go around the step many times. Then they go to the west.
+q5-three-rings/c01.mp3	narrator	The marks stop near a small gray sheep. It has a little bell on its neck.
+q5-three-rings/c02.mp3	finn	That is it! That is the bell!
+q5-three-rings/c03.mp3	nisha	It was Little Gray! The wind opened the gate that night. I was angry with her in the morning.
+q5-three-rings/c04.mp3	dragon	Little Gray saw Finn, so she ran to the door and rang the bell for help!
+q5-three-rings/c06.mp3	finn	Now I don't know. She only wanted my salt. Did she save me, or not?
+q5-three-rings/c07.mp3	shepherd	A sheep is a sheep. She was thinking about salt. But she was warm, and she stood between you and the wind.
+q5-three-rings/c08.mp3	nisha	She smells like a sheep. Didn't you know?
+q5-three-rings/c09.mp3	finn	I thought the hero needed a bath. I was too polite to say it.
+q5-three-rings/c10.mp3	narrator	Finn touched the sheep. It was thick and warm, just like that night.
+q5-three-rings/d01.mp3	narrator	Finn made three big bags of salt for the guests, and one small bag for Little Gray.
+q5-three-rings/d01b.mp3	dragon	One bag is now four bags! I will not do that with my cake.
+q5-three-rings/d02.mp3	finn	I will write a letter, too. Who opened the door? Where are my papers?
+q5-three-rings/d05.mp3	shepherd	Next time, there may be no sheep. I must change something about my door.
+q5-three-rings/f01.mp3	narrator	The sign says, “Please ring. Any time.”
+q5-three-rings/f02.mp3	finn	Any time. At night, or in the snow. Any time is fine.
+q5-three-rings/g01.mp3	narrator	Little Gray came for the salt, and both bells rang.
+q5-three-rings/g02.mp3	nisha	Grandma will open the door every time. She will not ask who it is first.
 q5-three-tubs/a02.mp3	bill	Three tubs of fish! I even skipped my breakfast for this.
 q5-three-tubs/a04.mp3	bill	The third label is broken. It only says, do not.
 q5-three-tubs/a06.mp3	hella	I don't care what it says, because nobody eats sixteen-year-old food.
@@ -4622,6 +5087,50 @@ q5-two-logbooks/t02b.mp3	dragon	He kept your words under his pillow for sixteen 
 q5-two-logbooks/e08.mp3	girl	He asked us to decide. No more books under the pillow, please.
 q5-two-logbooks/f02.mp3	girl	If Grandpa says next time, I will tell him this time.
 q5-two-logbooks/g02.mp3	girl	I put the baby next to its mother. That baby is sixteen now.
+q5-upside-down-boat/a01.mp3	narrator	A small barrel came in from the sea. Dorrie found it on the beach. There is a tag on it.
+q5-upside-down-boat/a02.mp3	dorrie	One comes every summer! Last year, there was a brush in it!
+q5-upside-down-boat/a04.mp3	dragon	There is orange peel, but no orange. Who packed this paint so well?
+q5-upside-down-boat/a05.mp3	hella	For ten years, one barrel has come every summer. We thought they fell from a ship.
+q5-upside-down-boat/a07.mp3	dragon	It is for a boat! But everyone here has a boat. Whose boat is it?
+q5-upside-down-boat/a10.mp3	hella	Only one boat here was made by two people. It is Wendy's boat. Please be gentle when you ask.
+q5-upside-down-boat/b01.mp3	narrator	Wendy fixes boats for the whole village. But she never lets anyone touch this one.
+q5-upside-down-boat/b02.mp3	woman	Paint? My boat does not need paint. It is not going anywhere.
+q5-upside-down-boat/b03.mp3	dragon	But your boat is so clean. The boxes have spider webs, and the boat has none.
+q5-upside-down-boat/b05.mp3	woman	Sam made the left half. I was making the right half. He finished his half, and then he left.
+q5-upside-down-boat/b07.mp3	woman	He taught me forty words. I looked up every word I knew. Everyone said I was right.
+q5-upside-down-boat/b09.mp3	woman	All the grown-ups looked at it and nodded. You don't know the story yet. You read it.
+q5-upside-down-boat/b10.mp3	woman	“Do not come alone.” He wanted me to bring Hella. I read it as two sentences!
+q5-upside-down-boat/b11.mp3	dragon	Then he was not angry! He even said sorry!
+q5-upside-down-boat/b12.mp3	woman	Wait. Look at the last line. “Can't” and “wait.” I looked them up twenty times.
+q5-upside-down-boat/b14.mp3	finn	I know! I know this one! He means... mmph!
+q5-upside-down-boat/b16.mp3	sylvie	Maybe Sam used the same words in another place. Let us look at the other tags.
+q5-upside-down-boat/c01.mp3	narrator	Everyone brought the things from the barrels. Six of the ten tags were still good.
+q5-upside-down-boat/c02.mp3	hella	The first barrel had nails in it. I used three of them for my door. I will give them back.
+q5-upside-down-boat/c02c.mp3	dorrie	I used the brush on the old dog. He likes it very much!
+q5-upside-down-boat/c03.mp3	dragon	I looked in the cup. It is empty. Ten years, and no food!
+q5-upside-down-boat/c06.mp3	dragon	The first tag says, “You wrote.” Did you write to him, too?
+q5-upside-down-boat/d02.mp3	woman	I was so angry. I wrote back to him, in his language. It was only one line.
+q5-upside-down-boat/d04.mp3	woman	I wanted to say, “Go away. I will not wait for you.”
+q5-upside-down-boat/d07.mp3	dragon	He was happy for ten years. You were angry for ten years. And you both wrote the same words?
+q5-upside-down-boat/d08.mp3	narrator	They had only eight days to finish the boat. They started that evening.
+q5-upside-down-boat/d09.mp3	woman	We said we would paint it together. So the paint has to wait for him.
+q5-upside-down-boat/d10.mp3	sylvie	There is one problem. His mother never stops on the way south. We need a big sign.
+q5-upside-down-boat/d11b.mp3	dragon	No, no! He will think you mean “Stop! Do not come!”
+q5-upside-down-boat/d11c.mp3	woman	“I will wait.” No! Then he will say, “Good. I will come next year.”
+q5-upside-down-boat/e01.mp3	narrator	On the ninth day, the sea was quiet. Hella and Wendy sat in the little boat and waited.
+q5-upside-down-boat/e02.mp3	hella	Children, stay behind the rope. We will be back in one hour.
+q5-upside-down-boat/e03b.mp3	dorrie	There it is! Can they read our sign from there?
+q5-upside-down-boat/e04.mp3	dragon	It is not stopping! She never stops!
+q5-upside-down-boat/e04b.mp3	sylvie	Wait a little. The sailors have to read it first.
+q5-upside-down-boat/e06.mp3	narrator	The bell rang. The big sail came down. The ship stopped!
+q5-upside-down-boat/e07.mp3	sailor	I can't wait! I can't wait!
+q5-upside-down-boat/e09.mp3	sailor	My mother never stops on the way south. Today was the first time.
+q5-upside-down-boat/e09b.mp3	hella	I have watched ships for years. That was the worst stop I ever saw. Please thank your mother for me.
+q5-upside-down-boat/f01.mp3	narrator	Sam did not go back to the ship. He could not wait until the end of summer.
+q5-upside-down-boat/f01c.mp3	woman	There were oranges in the third barrel? We found only some seeds!
+q5-upside-down-boat/f02.mp3	woman	You can live next door. We have three boats to fix, and we start tomorrow morning.
+q5-upside-down-boat/g01.mp3	narrator	Sam went back to the ship for the rest of the summer. This time, they both waved.
+q5-upside-down-boat/g02.mp3	woman	He will be back in the fall. He will write to me first.
 q5-water-looks-back/a04.mp3	sylvie	The water is calm today. Do you want to put your feet in?
 q5-water-looks-back/a05.mp3	dragon	I am not afraid of water. I just do not like it looking at me.
 q5-water-looks-back/a08.mp3	sylvie	If you want to know, go and see. But first, read the tide board.
@@ -4630,6 +5139,7 @@ q5-water-looks-back/f02.mp3	dragon	It is very crowded down there today.
 q5-water-looks-back/f04.mp3	captain	Your tail is wet.
 q5-water-looks-back/f05.mp3	dragon	The wave moved first!
 q5-water-looks-back/f10.mp3	captain	Now there are two.
+q5-who-is-missing/b08b.mp3	dragon	Maybe a strange sheep came in, and one of ours is gone. That still makes forty!
 q5-you-are-late/a01.mp3	black-coat	You are LATE.
 q5-you-are-late/a03.mp3	hella	I did not shout, and I did not blow the whistle. Why are you all running?
 q5-you-are-late/a05.mp3	bill	That bird again! It knows only one sentence, but it says it in different ways!
@@ -4738,6 +5248,13 @@ s3-two-hands/b10.mp3	pot-seller	Six hands!
 s3-two-hands/b11.mp3	st-long-net-beach	Six good hands! Pull!
 s3-two-hands/e01.mp3	narrator	You eat hot fish soup with his family. The little boy puts up his hands. "Two hands!" he says.
 s3-two-hands/e02.mp3	narrator	His father smiles. "No," he says. "You are one."
+s5-rain-stays-for-dinner/a02.mp3	dragon	I will carry the water! How many buckets?
+s5-rain-stays-for-dinner/a03.mp3	st-hundred-ponds	The low pond was dry. Now it is half a foot deep! Who brought the water?
+s5-rain-stays-for-dinner/l03.mp3	dragon	I saw it! I thought someone used buckets.
+s5-rain-stays-for-dinner/e01.mp3	st-hundred-ponds	So I must ask the rain to dinner.
+s5-rain-stays-for-dinner/e03.mp3	dragon	They cleaned it that year, too! But there are no names.
+s5-rain-stays-for-dinner/f04.mp3	dragon	Did you bring your own bowl, too?
+s5-rain-stays-for-dinner/m04.mp3	dragon	What day does autumn start?
 s5-runaway-pencils/a03.mp3	st-hanging-pencils	Walk in the middle. The edge is slippery.
 s5-runaway-pencils/a05.mp3	dragon	Do they all have names?
 s5-runaway-pencils/a06.mp3	st-hanging-pencils	Only the ones that fall. The others still belong to their mother.
@@ -4860,6 +5377,7 @@ w5-counting-in-the-fog/b01.mp3	narrator	You understood. She had to count, so you
 w5-counting-in-the-fog/b02.mp3	ruby	I am Ruby! Grandpa can row, but he cannot hear!
 w5-counting-in-the-fog/b03.mp3	narrator	Grandpa could not hear, so Ruby was his ears. She touched his left shoulder or his right shoulder, and he rowed that way.
 w5-counting-in-the-fog/b04.mp3	ruby	I hear a bell. It rings two times. Then it stops.
+w5-counting-in-the-fog/b04b.mp3	dragon	Her voice is so small. The boat must be far away!
 w5-counting-in-the-fog/x1.mp3	narrator	"It is loud!" said Ruby. "No, now it is quiet!" The wind was playing with the sound.
 w5-counting-in-the-fog/x2.mp3	narrator	"I cannot see my own nose!" said Ruby. That was a good answer.
 w5-counting-in-the-fog/b05.mp3	ruby	Yes! But I can only count to twenty. I am six.
@@ -4867,16 +5385,17 @@ w5-counting-in-the-fog/b06.mp3	narrator	She counted in a small voice. "Eighteen,
 w5-counting-in-the-fog/x3.mp3	narrator	"But she counted two times," said the little dragon. "There was a twenty before the ten."
 w5-counting-in-the-fog/x4.mp3	narrator	She counted to twenty, but the bell did not ring. The horn house has a horn. It has no bell.
 w5-counting-in-the-fog/b07.mp3	narrator	Twenty and ten more. It was this bell! The woman nodded at you, but she did not stop counting.
-w5-counting-in-the-fog/b08.mp3	ruby	The bell is on my left. I hear a horn, too. It is on my right!
+w5-counting-in-the-fog/b08.mp3	ruby	The bell is on my left!
+w5-counting-in-the-fog/b08b.mp3	narrator	Sylvie was the boat, and a barrel was the tower. It was on her right. Then she turned, and it was on her left. Now she was looking at the sea.
 w5-counting-in-the-fog/x5.mp3	narrator	"Keep going straight?" said Ruby. The woman pulled your sleeve. She held up her right hand and looked at the paper.
 w5-counting-in-the-fog/x6.mp3	narrator	"Turn left?" said Ruby. "But the bell is on my left!" There were rocks under the tower.
 w5-counting-in-the-fog/b09.mp3	narrator	"Turn around!" said Ruby. Grandpa was rowing out to sea! Slowly, the boat turned around.
 w5-counting-in-the-fog/b10.mp3	ruby	Now the bell is on my right!
 w5-counting-in-the-fog/b11.mp3	narrator	You smiled, but then Ruby called again. She sounded afraid.
 w5-counting-in-the-fog/b12.mp3	ruby	I hear another bell! One, three, two. It is in front of me!
-w5-counting-in-the-fog/x7.mp3	narrator	"Stop. Then go left?" said Ruby. "But the horn is on my left." You looked at the paper again. Where was the tower now?
+w5-counting-in-the-fog/x7.mp3	narrator	"Stop. Then go left?" said Ruby. "But the tower is on my right." You looked at the paper again. Go to the tower!
 w5-counting-in-the-fog/x8.mp3	narrator	"Go faster?" Her voice was shaking. The woman held up her hand. Stop! You must stop first.
-w5-counting-in-the-fog/d01.mp3	narrator	"Stop. Then go right," said Ruby. The boat moved very slowly. The wild bell was on her left. Then it was behind her.
+w5-counting-in-the-fog/d01.mp3	narrator	"Stop. Then go right," said Ruby. The boat moved very slowly. "The wild bell is behind me now!"
 w5-counting-in-the-fog/d02.mp3	narrator	"Nineteen, twenty, twenty-one." The woman was very tired, but she counted as slowly as before.
 w5-counting-in-the-fog/d03.mp3	narrator	Someone in the fog was counting, too. "Twenty-two. Twenty-three." There were two voices, and then they became one. "Thirty!" The bell rang.
 w5-counting-in-the-fog/d04.mp3	sylvie	She can hear the counting. She is too close!

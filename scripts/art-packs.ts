@@ -1,3 +1,4 @@
+import { blocks } from '../assets/maps/boroughs/streets.ts';
 import { pages } from '../assets/map/atlas/index.ts';
 /** 分包版的圖包與聲音包：哪些檔案放在一起（docs/packs.md）。只收走 loadImage 或 voice 載入的檔案 */
 import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
@@ -6,8 +7,8 @@ import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
 import { roadTales } from '../src/content/catalog.ts';
 import { traceFiles, itemById, kingdom, quests, zones } from '../src/ui/content.ts';
-import { STATION } from '../src/ui/art-list.ts';
-import { markObject, roadTraces, stations } from '../src/ui/realm.ts';
+import { STATION, WAYSIDE } from '../src/ui/art-list.ts';
+import { markObject, roadTraces, stations, waysides } from '../src/ui/realm.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
@@ -55,8 +56,9 @@ export function artPacks(): Record<string, string[]> {
       faces.set(group, batch);
     }
   }
-  // 大地圖的地標：一定會一起出現。腳下的大圖塊（walk）走到才載，保留獨立檔
-  readdirSync(`${root}/maps/depth`).filter((x) => x.endsWith('.webp')).sort().filter((f) => !LAND_FILES.includes(`${root}/maps/depth/${f}`)).forEach((f, i) => put(`map-realm-${1 + (i % 2)}`, `${root}/maps/depth/${f}`));
+  // 新聚落隨附近城鎮取圖。沿用原圖包名稱和數量，避免只進王城就下載各境的屋群。
+  const towns = new Map(blocks.map(b => [b.id + '.webp', 'map-' + b.pack]));
+  readdirSync(`${root}/maps/depth`).filter((x) => x.endsWith('.webp')).sort().filter((f) => !LAND_FILES.includes(`${root}/maps/depth/${f}`)).forEach((f, i) => put(towns.get(f) ?? `map-realm-${1 + (i % 2)}`, `${root}/maps/depth/${f}`));
   // 失名者：每一種的所有姿勢一包
   for (const f of readdirSync(`${root}/foes`).filter((x) => x.endsWith('.webp')).sort()) put(`foe-${f.replace(/-[a-z]+\.webp$/, '')}`, `${root}/foes/${f}`);
   // 封面一包先到，開場動畫另一包
@@ -89,6 +91,8 @@ export function artPacks(): Record<string, string[]> {
     const file = STATION[s.id + suffix];
     if (file) put(suffix === '-stamp' ? 'wood-stamps' : 'stations-' + s.region, resolve(file));
   }
+  // 觀察牌：十張不大，跟著同一區的大道走，不必下載整區小站
+  for (const w of waysides) put('wayside-' + w.region, resolve(WAYSIDE[w.id]!));
   // 長路：沒有被別的包收走的圖，只有一條路用的跟著那條路，其餘放一包
   const packed = new Set(Object.values(out).flat()), treks = new Map<string, Set<string>>();
   kingdom.regions.forEach((r, i) => { for (const key of roadKeys(i)) { const file = resolve(roadFile(key)); if (!packed.has(file) && !alone.has(file)) treks.set(file, (treks.get(file) ?? new Set()).add(r.id)); } });

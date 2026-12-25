@@ -11,7 +11,7 @@ export default {
   'st-green-bamboo': 1.74, // 青竹渡・竹編匠
   'st-oldest-tree': 1.81, // 杉王驛・守林人
   'st-covered-walk': 1.64, // 雨廊街・信差
-  'st-persimmon-racks': 1.72, // 曬柿場・曬柿人家
+  'st-persimmon-racks': 1.72, // 晒柿場・晒柿人家
   'st-walled-garden': 1.68, // 牆裡的菜園・種菜人
   'st-gold-lily-slope': 1.61, // 金針坡・採金針花的姊妹
   'st-marble-gorge': 1.78, // 白紋峽・刻字匠

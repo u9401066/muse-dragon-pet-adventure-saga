@@ -38,7 +38,7 @@ function roof(ink: Ink, pts: readonly Pt[], tones: readonly string[], light = 0)
   ink.poly(pts, null, 2.6, 1, 0.9);
 }
 
-/** 鉛條菱格窗，附木窗框與窗台；lit 為點著燭火 */
+/** 鉛條菱格窗，附木窗框與窗臺；lit 為點著燭火 */
 export function pane(ink: Ink, x: number, y: number, w: number, h: number, lit: boolean): void {
   const g = ink.g; ink.poly([[x - 3, y - 3], [x + w + 3, y - 3], [x + w + 3, y + h + 3], [x - 3, y + h + 3]], '#6d4626', 1.6, 1, 0.3);
   const s = g.createLinearGradient(0, y, 0, y + h); s.addColorStop(0, lit ? '#f6b84a' : '#56656b'); s.addColorStop(1, lit ? '#ffe39a' : '#7e8c8a'); g.fillStyle = s; g.fillRect(x, y, w, h);

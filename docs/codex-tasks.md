@@ -35,16 +35,16 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 | 分支 | 內容 | 清單在哪裡 |
 |---|---|---|
-| `summer-foes` | 四種失名者各三態：`windless-griffin`（不肯起飛的獅鷲）、`barnacle-knight`（潮水裡的藤壺騎士）、`torn-banner`（沒有軍隊的戰旗）、`bridge-colossus`（守橋石巨人）。石巨人最急：牠長著青苔，跪在河床上用肩膀扛著半截橋十六年，是整個暑假最大的畫面，復名後坐在岸邊曬腳 | [`monster-list.md`](monster-list.md)、[`bestiary.md`](bestiary.md) |
+| `summer-foes` | 四種失名者各三態：`windless-griffin`（不肯起飛的獅鷲）、`barnacle-knight`（潮水裡的藤壺騎士）、`torn-banner`（沒有軍隊的戰旗）、`bridge-colossus`（守橋石巨人）。石巨人最急：牠長著青苔，跪在河床上用肩膀扛著半截橋十六年，是整個暑假最大的畫面，復名後坐在岸邊晒腳 | [`monster-list.md`](monster-list.md)、[`bestiary.md`](bestiary.md) |
 | `summer-cast` | 風鈴哨塔、東境哨站、回頭礁、東橋的人物：先交設定圖，再交立牌三面與頭像 | [`npc-list.md`](npc-list.md) 第 9、10 節 |
 | `summer-objects` | 兩張新地圖的建築與物件。最急的五件：哨塔本體、半截沉船「停石號」、潮汐牌、亮著燈的客棧、長著肩膀的橋墩。東境哨站的軍旗與食堂、東橋的舊門板、木樁、警告牌、牆上的大紙接著畫 | [`scene-objects.md`](scene-objects.md) 的「要畫的物件」，出現在風鈴哨塔、回頭礁的 |
 | `summer-pages` | 十幕主線插圖，檔名以 `ch-g3-eleventh-chime`、`m3-walking-griffin`、`ch-g3-never-out`、`m3-eleventh-ring`、`m3-four-small-things`、`ch-g5-low-tide`、`m5-how-long-dark`、`ch-g5-river-moved`、`m5-still-holding`、`m5-same-winter` 開頭。先畫每一幕的章回頁（`t01` 到 `t03`），再畫轉折 | [`scene-list.md`](scene-list.md) |
 
    - **地面**：回頭礁需要退潮的石頭平臺（裂縫把地面分成整齊的方塊）與潮池邊；風鈴哨塔需要高處的短草坡，草全朝同一個方向倒。放在 `summer-objects`。
-   - 風鈴哨塔的正中央是**十二只大小不一的銅風鈴**，沿塔頂的高石牆圍成一圈，第十一只的鈴舌纏著褪色的斜紋布條。這是整章的記憶點。
+   - 風鈴哨塔的正中央是**十二個大小不一的銅風鈴**，沿塔頂的高石牆圍成一圈，第十一個的鈴舌纏著褪色的斜紋布條。這是整章的記憶點。
    - 東橋的寇爾還沒有小地圖立牌（頭像已有），請一起補三面。
    - 暑假的支線正在寫，寫好後人物與插圖會自動加進清單。
-10. 介面元件第二批（[`ui-kit.md`](ui-kit.md)）。
+10. 介面元件第三批（[`ui-kit.md`](ui-kit.md)）。第二批已交件。
 
 人物的姓名、代號以 `npc-list.md` 為準；`src/ui/art-list.ts` 由程式產生，合併時我會重產，不必手動解衝突。
 
@@ -62,10 +62,11 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | ~~C7 戰鬥背景~~ | ✅ 12 張已收下，`crossroads-inn` 雨夜版也已換上。其餘等後面章節的劇本 | `assets/battle/*.webp` | 完成 |
 | **C8 劇情插圖** | 只畫**主線**（`ch-`、`m` 開頭），支線（`q`）的上學期四地由 Muse 畫。先畫序章三張與 `ch-g3-millstone-wall--t01`，再畫 `m3-growing-granary--t03`、`m3-line-46--t02`、`m5-snowbound--t03`、`m5-count-together--c08`。有新人物的，等設定圖通過。見 [`scene-list.md`](scene-list.md) | `assets/scenes/ch-*`、`assets/scenes/m*` | 1 |
 | **C15 行囊與選單外觀** | ✅ 已接進遊戲：行囊用你的石廳版面（`src/ui/Bag.tsx`、`pack.css`），選單、受擊碎屑、五塔印記照 `gear-room` 分支收下。少年龍用戰鬥掛點。`Dressing.tsx` 沒有另外掛上。**想請你補**：希爾薇立繪的頭盔、鎧甲、手套、靴子、腰帶分層，以及幼龍立繪專用的額飾 | `assets/items/pack/**` | 3 |
+| **C18 走路介面** | 底部列、旅伴頭像框、浮動搖桿、圖示、分頁標籤、紅點換皮，見下面 C18 小節 | `assets/ui/walk/**`、`assets/ui/controls.css` | 1 |
 | ~~C16 心石試煉~~ | ✅ 五顆心石、五道門、塔底戰場全部收下，已接進龍巢與戰鬥 | — | 完成 |
 | **C9 裝備與物品（長期）** | `g3-1`、`g3-2` 文字與圖 ✅ 全部通過。接著往下做，一次最多同時交四包。見 [`item-plan.md`](item-plan.md) | `src/content/goods/**`、`assets/items/**`、`src/ui/art-list.ts`（自動產生） | 1 |
 | **C11 龍的外觀** | 五種單氣息 ✅ 已接進戰鬥、龍巢與進化圖鑑（圖鑑小卡由你的進化圖裁成）。青年龍以後等內容接近時再畫。`assets/battle/looks/claude.patch` 已套用，請自行移除 | — | 暫停 |
-| **C17 介面元件** | 第一批七種 ✅ 已接進遊戲（`src/ui/Reward.tsx`）。接著做 [`ui-kit.md`](ui-kit.md) 第二批 | `assets/ui/**` | 2 |
+| **C17 介面元件** | 第一批七種 ✅ 已接進遊戲（`src/ui/Reward.tsx`）。第二批七種 ✅ 已收進元件庫，路砧的外框與槌子動畫已接上（`src/ui/Forge.tsx`）；比較箭頭、狀態小圖、連對、章節卡、等待畫面由 Claude 之後接 | `assets/ui/**` | 2 |
 | ~~C12 大地圖圖章~~ | ✅ 49 張全部收下，已畫進全圖與行走圖 | — | 完成 |
 | ~~C13 地圖圖示與會動的東西~~ | ✅ 30 張全部收下。任務標記、小船、海鷗、烏鴉、羊群、炊煙、鯨尾已接進遊戲 | — | 完成 |
 
@@ -110,7 +111,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | 檔名（`assets/map/`） | 內容 |
 |---|---|
 | `prop-bin.webp`、`prop-stone-wall.webp`、`prop-dead-tree.webp` | 穀窖的大糧倉（圓木桶形，約 4.5 公尺寬）、乾砌石牆一段（3 公尺寬）、枯樹 |
-| `prop-boat-hull.webp`、`prop-net.webp`、`prop-fishrack.webp`、`prop-anchor.webp` | 港口：架在木墩上的小船、晾著的漁網、曬魚架、舊船錨 |
+| `prop-boat-hull.webp`、`prop-net.webp`、`prop-fishrack.webp`、`prop-anchor.webp` | 港口：架在木墩上的小船、晾著的漁網、晒魚架、舊船錨 |
 | `in-shelf-jars.webp`、`in-table-bread.webp`、`in-candles.webp`、`in-tally.webp`、`in-spindle.webp`、`in-brushes.webp`、`in-measure-box.webp` | 室內：陶罐架、擺了麵包和蠟燭的矮桌、三叉燭臺、刻滿記號的石板（**不可有可讀的字**）、紡錘、一罐刷子、量糧的方斗 |
 | `npc-<代號>.webp` | 三燈港、雷痕崖的鎮民，等 C10 設定圖通過後畫；另交湯瑪、蘿絲、小布的 `-side`、`-back`（**改看 C14 的逐人清單**） |
 
@@ -141,6 +142,36 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 - 新增兩件詛咒物品圖，都要能看出「好像有點不對勁，但不可怕」：`item-clinging-ring.webp`（舊銀戒，內側有刮痕，一縷墨纏在上面）、`item-debt-sword.webp`（劍柄纏滿欠條的長劍，朝向與構圖照 `item-mill-blade.webp`）。
 - 新對手「墨影」目前借用 `ink-wraith`，不必另外畫。
 
+## C18 走路介面
+
+主人要求：搖桿不固定在角落，狀態列移到最底下，選單減少層數。程式已經做好可以玩的版本，用現有的圖暫代。**版面座標已定，這一包只換皮。** 位置與大小在 `src/ui/walk.css`，請不要改；顏色、材質、圖示位置在 `assets/ui/controls.css`，可以改。畫面上有什麼、點了會去哪，見 [`ui-kit.md`](ui-kit.md)「走路介面」。
+
+圖都放在新資料夾 `assets/ui/walk/`。尺寸是 @2x 的像素，畫面上顯示一半大。
+
+| 檔名 | 內容 | @2x 尺寸 | 現在用什麼暫代 |
+|---|---|---|---|
+| `dock-frame.webp` | 底部列外框，九宮格：左右各 48、上 24、下 16 不伸縮，中間可以左右拉長。羊皮紙底、黃銅上緣，兩端有收邊。螢幕寬 320–430 時都要好看，橫拿時會拉到 900 | 384×132 | `controls.css` 的漸層與鉚釘 |
+| `pal-ring.webp` | 旅伴頭像框，中間透明，右下有一塊放等級的小牌。牌面留空，「21 級」由程式寫字 | 124×88：圓框直徑 84、靠左上置中；等級牌 72×32、右下 | 一圈細線與紅棕色小底 |
+| `stick-base.webp` | 浮動搖桿底盤，半透明。深淺兩圈邊線，雪地、草地、夜路上都看得清楚，也看得到腳下的路 | 232×232 | CSS 漸層圓圈 |
+| `stick-knob.webp` | 搖桿握把，不透明度約九成 | 100×100 | CSS 漸層皮革圓鈕 |
+| `icons.webp` | 五個圖示橫排，順序：行囊、手札、地圖、離開、齒輪。縮到 34 px 仍分得出來，外形差異要大 | 480×96，每格 96×96，物件留 6 px 空 | `travel-kit.webp` 的行囊、手札、地圖、門、齒輪格 |
+| `tab.webp` | 分頁標籤，九宮格四邊各 16。左右排列兩格：沒選、選中。選中的要像翻開的那一頁，不能只差顏色 | 256×88，每格 128×88 | CSS 漸層按鈕 |
+| `heed.webp` | 提醒小紅點，火漆印的樣子。左右兩格：小圓點、放得下「餓」或數字的大圓。字由程式寫 | 80×40，每格 40×40 | CSS 紅色圓點 |
+
+做法：
+
+1. 只改 `assets/ui/controls.css` 裡走路介面的規則：`.dock`、`.pal`、`.heed`、`.cog`、`.gem-*`、`.ribbon`、`.stick`。引用新圖以後，舊的漸層要一起刪掉。
+2. 圖網址照 `assets/ui/controls.ts` 的寫法接進來，開場就要用到，整包不超過 150 KB。登記在 `assets/MANIFEST.md`。
+3. 圖上不可以有字。圖示下的小字、等級、紅點裡的字都由程式寫。
+4. 皮革、黃銅、羊皮紙的做法照現有選單。不要亮色塑膠感，也不要現代手機圖示。
+
+驗收：
+
+- 360×640、390×760、412×915 三種直拿與 812×375 橫拿各截一張：石磨鎮、王國大道、搖桿拖動中、旅伴面板。底部列仍是 66 px 高加安全區，按鈕沒有移位，字沒有被圖蓋住。
+- 搖桿放在白天的雪地、黃昏的草地、夜裡的港口，三處都看得清楚外圈與握把。
+- 關掉圖片時，按鈕名稱仍然讀得到。
+- 按下、開著面板、紅點亮起三種狀態都看得出差別，而且不只靠顏色。
+
 ## C8 劇情插圖
 
 **還缺的張數與逐張的畫面、出場人物與規格見 [`scene-list.md`](scene-list.md) 第 2 節。**
@@ -153,3 +184,23 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 - 緋紅披巾要保留。不要畫吐出來的火或冰，由程式加。
 - 進戰鬥時依 `save.dragon.look` 換圖，沒有圖就用銀白本色；`BattleInit` 需要多傳一個外觀欄位。
 
+## C16 技能圖示與五種法術
+
+規則見 [`growth.md`](growth.md)。遊戲現在用文字方塊和程式畫的粒子，圖放進去就會換上。
+
+**一、技能圖示 30 張**：`assets/ui/skills/<代號>.webp`，128 × 128，透明底，墨線加淡彩，像羊皮紙上的木刻章。縮到 32 像素仍要認得出來。圖裡不要有字和數字。放好後執行 `bun run content` 就會登記。
+
+| 代號 | 畫什麼 |
+|---|---|
+| `fire-1`、`fire-2`、`fire-3` | 草尖上往前跑的火；添進火裡的木柴；整片天邊的火光 |
+| `wood-1`、`wood-2`、`wood-3` | 風裡的一片新葉；石縫冒出的芽；一棵大樹的樹蔭 |
+| `ice-1`、`ice-2`、`ice-3` | 腳邊的一圈霜；冰上的裂紋；封起來的河面 |
+| `wind-1`、`wind-2`、`wind-3` | 推著人的一陣風；張開的龍翼；捲成一圈的羽毛 |
+| `earth-1`、`earth-2`、`earth-3` | 立起的石壁；落下的小石頭；連成一線的山 |
+| `dawn-drill`、`first-step`、`slant-moon`、`breathe-together`、`full-moon` | 晨光裡的劍；往前跨的一步；斜斜一道月牙劍光；劍與龍的吐息；劍光畫成的圓月 |
+| `stand-firm`、`look-first`、`no-retreat`、`look-twice`、`shield-wall` | 站穩的靴子；一隻眼睛；插在地上的盾；回頭看的兩隻眼睛；並排的盾 |
+| `lead-way`、`count-beats`、`sharp-eyes`、`far-gaze`、`try-again` | 指路的手；打拍子的木棒；葉子後的莓果；高處遠望的人；擦掉重寫的一行 |
+
+**二、五種法術的特效**：`assets/battle/spells/<fire|wood|ice|wind|earth>.webp`，一排六格，每格 256 × 256，透明底。火＝貼地燒過去；木＝嫩葉繞著主角一圈；冰＝從對手腳邊結起來；風＝弧形的風帶著羽毛；土＝石塊從地面立起。先交 `fire` 一張確認方向，接線由 Claude 做。
+
+不要照抄其他遊戲的技能圖示。

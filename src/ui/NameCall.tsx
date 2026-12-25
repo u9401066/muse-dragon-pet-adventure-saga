@@ -28,7 +28,7 @@ export function NameCall({ name, text, foeHp, max, clue, tiles, onCall, onBack }
     <div className="tiles">{tiles.map((char, tile) => <button type="button" key={tile} disabled={used.has(tile)} onClick={() => fill([{ char, tile }])}>{char}</button>)}</div>
     <form className="typed" onSubmit={(e) => { e.preventDefault(); type(); }}><input value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="自己打字" placeholder="也可以自己打字" autoComplete="off" maxLength={NAME_ROW * 2} />
       <button type="submit" className="quiet" disabled={!typed}>填進去</button></form>
-    <p className="soft risk">要全部填對。喊錯了，牠會立刻攻擊。</p>
+    <p className="soft risk">要全部填對才行。喊錯了，牠會馬上攻擊。</p>
     <div className="row last"><button type="button" className="quiet" onClick={onBack}>先不要</button>
       <button type="button" className="go" disabled={!ready} onClick={() => onCall(slots.map((c, i) => (c.known ? c.char : put[i]!.char)).join(''))}>大聲喊出來</button></div>
   </>;

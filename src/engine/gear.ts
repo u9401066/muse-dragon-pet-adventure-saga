@@ -2,7 +2,7 @@
 import { regaliaGuard } from '../../assets/battle/worn/regalia.ts';
 import type { Curse, Gear, GearSet, Item, Perk } from '../content/schema.ts';
 import { SLOTS, type SaveData } from '../save/types.ts';
-import { formsIn } from './swordbook.ts';
+import { sylvieSkills } from './skilltree.ts';
 
 export type Perks = Record<Perk['kind'], number>;
 export const NO_PERKS: Perks = { slash: 0, breath: 0, guard: 0, time: 0, pace: 0, sight: 0, stars: 0, hint: 0, berry: 0 };
@@ -10,7 +10,7 @@ export const NO_PERKS: Perks = { slash: 0, breath: 0, guard: 0, time: 0, pace: 0
 /** 全身加總的上限（docs/item-plan.md） */
 export const CAP: Perks = { slash: 0.4, breath: 0.4, guard: 0.35, time: 0.4, pace: 0.35, sight: 0.5, stars: 2, hint: 2, berry: 2 };
 
-export function perksOf(equipment: SaveData['equipment'], item: (id: string) => Item | undefined, lifted: readonly string[] = [], sets: readonly GearSet[] = [], /** 希爾薇的劍譜也一起加總 */ sylvie?: Pick<SaveData['sylvie'], 'level' | 'skills'>): Perks {
+export function perksOf(equipment: SaveData['equipment'], item: (id: string) => Item | undefined, lifted: readonly string[] = [], sets: readonly GearSet[] = [], /** 希爾薇技能樹學到的也一起加總 */ sylvie?: Pick<SaveData['sylvie'], 'level' | 'skills'>): Perks {
   const sum = { ...NO_PERKS }, worn = new Map<string, number>();
   sum.guard += regaliaGuard(equipment.armor, lifted);
   for (const slot of SLOTS) {
@@ -21,7 +21,7 @@ export function perksOf(equipment: SaveData['equipment'], item: (id: string) => 
     if (cursed(g, lifted)) sum[g.curse!.side.kind] -= g.curse!.side.amount;
   }
   for (const s of sets) for (const b of s.bonus) if ((worn.get(s.id) ?? 0) >= b.pieces) sum[b.perk.kind] += b.perk.amount;
-  if (sylvie) for (const f of formsIn(sylvie)) sum[f.perk.kind] += f.perk.amount;
+  if (sylvie) for (const s of sylvieSkills(sylvie)) if (s.perk) sum[s.perk.kind] += s.perk.amount;
   // 裝備再齊全也不能取代答題
   for (const k of Object.keys(CAP) as (keyof Perks)[]) sum[k] = Math.min(CAP[k], sum[k]);
   return sum;

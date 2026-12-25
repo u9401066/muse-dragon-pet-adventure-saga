@@ -18,17 +18,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; cursor: poin
 fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 6px; } legend { font-size: 14px; color: var(--soft); padding: 0 0 2px; }
 fieldset label { flex: 1; text-align: center; border: 1.5px solid var(--ink); border-radius: 6px; padding: 8px 2px; min-height: 46px; background: var(--paper); } fieldset input { position: absolute; opacity: 0; } fieldset label:has(:checked) { background: var(--ink); color: #fbf4dc; } fieldset label:has(:focus-visible) { outline: 3px solid #2f6a8c; outline-offset: 2px; }
 
-.hud { position: absolute; top: calc(10px + env(safe-area-inset-top)); left: 12px; right: 12px; padding: 8px 14px; background: #f5ead0ee; border: var(--line); border-radius: 6px; z-index: 2; }
-.objective { display: flex; align-items: center; gap: 10px; }
-.objective p { flex: 1; }
-.guide-walk { flex: none; padding: 4px 10px; min-height: 44px; color: #fff6e0; background: var(--red); border: 2px solid #5a1a0e; border-radius: 6px; font-size: 16px; font-weight: 700; }
 .hud p { display: flex; flex-wrap: wrap; column-gap: 10px; align-items: baseline; line-height: 1.5; } .hud b { font-family: var(--kai); font-size: 19px; } .hud span { font-size: 15px; } .hud small { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
-.tools { position: absolute; right: 12px; bottom: calc(24px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; z-index: 2; } .tools button { min-height: 52px; padding: 4px 8px; min-width: 82px; background: #f5ead0ee; border: var(--line); border-radius: 6px; font-size: 15px; } .tools b { margin-left: 6px; color: var(--red); }
-.stick { position: absolute; left: 18px; bottom: calc(24px + env(safe-area-inset-bottom)); width: 124px; height: 124px; border-radius: 50%; border: 2px solid #3a281799; background: #f5ead099; touch-action: none; z-index: 2; } .stick[hidden] { display: none; }
-.stick i { position: absolute; left: 36px; top: 36px; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); opacity: .82; }
-.act { position: absolute; left: 50%; bottom: calc(160px + env(safe-area-inset-bottom)); transform: translateX(-50%); min-height: 52px; padding: 8px 24px; background: var(--red); color: #fff6e0; border: 2px solid #5a1a0e; border-radius: 6px; font-weight: 700; white-space: nowrap; z-index: 2; } .act:active { transform: translate(-50%, 1px); }
-.fps .c17-save { font-size: 12px; } .fps .c17-save svg { width: 20px; }
-.fps { white-space: nowrap; position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(4px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
 
 .bubble { position: absolute; left: 12px; right: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; gap: 12px; text-align: left; min-height: 132px; padding: 16px 18px 26px; background: var(--paper); border: var(--line); border-radius: 6px; z-index: 4; }
 .bubble .words { flex: 1; white-space: pre-line; font-family: var(--kai); font-size: calc(20px * var(--t)); line-height: 1.75; } .bubble .words b { display: block; color: var(--red); font-size: 18px; line-height: 1.4; }
@@ -84,6 +74,10 @@ article { padding: 12px 0; border-bottom: 1px solid #3a281755; } .sheet.map { pa
 .tale p:first-of-type { text-indent: 0; } .tale p:first-of-type::first-letter { float: left; font-size: 2.5em; line-height: 1; padding: 6px 8px 0 0; color: var(--red); }
 .found { font: inherit; color: inherit; display: block; width: 100%; padding: 12px 2px; border: 0; border-bottom: 1px solid #3a281744; background: none; text-align: left; line-height: 1.5; } .found > span { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .found b { font-family: var(--kai); font-size: 20px; } .found > span + span { color: var(--soft); font-size: 15px; } .found small { flex: none; }
 
+/* 海語讀物 */
+.letter.sea h2, .sea .scroll p[lang=en] { font-family: Georgia, 'Noto Serif', 'Droid Serif', 'Times New Roman', serif; } .sea .scroll p[lang=en] { line-height: 1.75; } .sea .scroll p.verse { margin-left: 0; padding-left: 0; border-left: 0; } .sea .scroll .zh { font-size: calc(17px * var(--t)); line-height: 1.75; margin: -6px 0 1.3em; padding-left: 10px; border-left: 3px solid #c9b68a; color: #4d3a20; }
+.aids { display: flex; flex-wrap: wrap; gap: 6px; } .aids:empty { display: none; } .aids .quiet { flex: 1 0 auto; width: auto; margin: 0; padding: 4px 10px; } .phone .aids .quiet.on { background: var(--ink); color: #fbf4dc; }
+
 /* 配音、對證、排序、聽寫 */
 .plate.wait { aspect-ratio: 3 / 2; background: #d9c79a; }
 .talk { position: absolute; left: 12px; right: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 4; } .talk .plate { margin-bottom: 10px; border: var(--line); background: var(--paper); } .talk .bubble { position: relative; left: 0; right: 0; bottom: 0; width: 100%; }
@@ -101,7 +95,7 @@ blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--red); f
 .item .against { color: var(--soft); border-left: 3px solid var(--line-soft, #c9b68a); padding-left: 8px; }
 .picks { display: flex; gap: 6px; overflow-x: auto; } .picks button { flex: 1 0 auto; min-width: 56px; min-height: 44px; padding: 4px 10px; font-size: 15px; border: var(--line); border-radius: 999px; background: none; } .picks [aria-pressed=true] { background: var(--ink); color: #fbf4dc; }
 .cover { position: absolute; inset: 0; z-index: 30; background: rgb(40 28 16 / .75); } .cover .sheet { inset: auto 16px; top: 28%; }
-.forge .row { margin-top: auto; }
+.forge .row { margin-top: auto; } .forge .hammer { text-align: center; }
 .item .do { display: grid; gap: 6px; } .item .do .quiet { min-width: 64px; padding: 6px 10px; }
 
 .grow .airs li { align-items: center; gap: 10px; } .airs li > b { flex: 0 0 44px; font: 700 18px var(--kai); } .airs span { flex: 1; } .airs i { display: flex; gap: 4px; } .airs u { width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 50%; } .airs u.on { background: currentColor; } .friends [aria-pressed=true] { outline: 2px solid var(--ink); }
@@ -135,11 +129,6 @@ details.grow summary { cursor: pointer; font: 700 18px var(--kai); min-height: 3
 .mend .loose { display: grid; gap: 4px; margin-top: 12px; } .mend .loose button { padding: 0; border: 0; background: transparent; min-height: 54px; filter: drop-shadow(0 2px 2px #3a281766); } .mend .loose .held { filter: drop-shadow(0 0 0 var(--red)) drop-shadow(0 0 3px var(--red)); transform: translateX(8px); }
 .mend .set .scrap { background: #e4ecc8; } .mend .whole .set .scrap { background: #fbf4dc; }
 
-/* 旅伴狀態：走在地圖上隨時看得到 */
-.party { position: absolute; left: 12px; bottom: calc(160px + env(safe-area-inset-bottom)); display: grid; gap: 4px; padding: 7px 10px 8px 6px; min-width: 112px; background: #f5ead0ee; border: var(--line); border-radius: 6px; z-index: 2; text-align: left; font: inherit; color: inherit; }
-.party .who { display: flex; gap: 7px; align-items: center; } .party .who > span:last-child { flex: 1; } .party .face { width: 38px; height: 38px; }
-.party small { display: block; font-size: 13px; line-height: 1.2; } .party b { font-size: 14px; line-height: 1.2; }
-.party i { display: block; height: 5px; margin-top: 3px; border-radius: 3px; background: #cdb98a; overflow: hidden; } .party i b { display: block; height: 100%; } .party i b { background: var(--green); } .party i.low b { background: var(--red); }
 .grow .row + .note { margin-top: 12px; }
 .record dl { margin: 8px 0 0; } .record dl div { display: flex; gap: 12px; padding: 5px 0; border-top: 1px solid #0002; } .record dt { flex: 0 0 104px; color: var(--soft); } .record dd { flex: 1; margin: 0; }
 /* 心石試煉 */
@@ -166,7 +155,6 @@ img.stone { object-fit: contain; }
 .letter > .soft { font: 15px/1.6 var(--sans); margin: 0; } .sample { font-family: var(--kai); font-size: calc(20px * var(--t)); }
 .heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .size { flex: none; min-width: 52px; min-height: 44px; padding: 2px 10px; border: 1.5px solid var(--ink); border-radius: 6px; background: #fffaea; font: 700 19px var(--kai); } .size small { margin-left: 3px; font: 13px var(--sans); }
 /* 城鎮地圖與王國全圖 */
-.mini { position: absolute; right: 0; top: calc(100% + 10px); width: 98px; height: 98px; padding: 0; background: #ecdcb4; border: 2px solid var(--ink); border-radius: 6px; box-shadow: 0 2px 6px #0004; overflow: hidden; z-index: 2; } .mini canvas { display: block; width: 100%; height: 100%; }
 .sheet.town, .sheet.map { gap: 8px; padding: 12px; }
 .townmap { position: relative; width: 100%; background: #ecdcb4; border: 1.5px solid #3a281766; border-radius: 4px; overflow: hidden; } .townmap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .townmap > span { position: absolute; transform: translate(-50%, -50%); padding: 0 4px; background: #f7eed6d9; border-radius: 3px; font-size: 13px; line-height: 1.35; white-space: nowrap; pointer-events: none; } .townmap .exit { background: var(--ink); color: #fbf4dc; }
@@ -177,6 +165,7 @@ img.stone { object-fit: contain; }
 @media (max-width: 360px) { .picked { flex-wrap: wrap; } .picked p { flex: 1 0 100%; } .picked :is(button, .go) { flex: 1; white-space: nowrap; } }
 .stop { position: absolute; width: 44px; height: 44px; margin: -22px; padding: 0; border: 0; background: none; } .stop::before { content: ''; position: absolute; inset: 13px; border: 3px solid var(--ink); border-radius: 50%; background: #fff6e0aa; } .stop.been::before { background: #fff6e0; box-shadow: 0 0 0 2px #fff6e0; } .stop.on::before { border-color: var(--red); inset: 9px; } .stop > b { left: 50%; top: 2px; } .sheetmap i { pointer-events: none; }
 /* 手札小註：讀完路邊故事後，另外夾進來的一張紙條 */
+.looking { background: radial-gradient(#fffaf0, #ecdcb0); border: 1px solid #a47237; border-radius: 4px; margin-bottom: 12px; } .looking .plate { width: auto; max-width: 100%; height: min(230px, 30vh); object-fit: contain; margin: 0 auto; border: 0; } .looking.short .plate { height: 104px; } .looking .plate.wait { aspect-ratio: 6 / 5; background: none; }
 .remark { margin: 10px 0 14px; padding: 12px 14px; background: #fffaf0; border: 1px solid #d9c391; border-left: 4px solid #6f8a5b; border-radius: 4px; text-align: left; }
 .remark b { color: #4c6340; }
 .remark p { margin: 6px 0 0; line-height: 1.8; }
@@ -212,16 +201,26 @@ img.stone { object-fit: contain; }
 .sheet h3.head { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; } h3.head small { font: 600 15px var(--kai); color: #5b4425; }
 .ask-for { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px dotted rgba(75,52,22,.4); } .ask-for small { margin-left: 10px; opacity: .8; }
 details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-height: 44px; padding: .55em 0; } details.done details { margin-left: 12px; }
-.objective .aim { flex: 1; min-width: 0; padding: 0; font: inherit; line-height: 1.35; color: inherit; text-align: left; background: none; border: 0; } .objective .aim b { display: block; } .objective .aim .tag { margin: 0 0 0 8px; font-size: 13px; }
 
 /* 學科練習 */
 .practice .pick { display: grid; grid-template-columns: 3em 1fr; align-items: center; gap: 8px; margin: 10px 0; } .practice .pick > div { display: flex; flex-wrap: wrap; gap: 6px; } .practice .pick button { min-height: 44px; padding: 4px 10px; font-size: 16px; }
 .phone .practice .pick button[aria-pressed=true] { color: #fff6e0; background: #4b2413; border-color: #2c1409; } .practice select { min-height: 46px; width: 100%; padding: 4px 8px; font: 600 17px var(--kai); color: inherit; background: #fffaea; border: 1.5px solid #81562a; border-radius: 6px; }
-.practice .ask-text { font-size: calc(20px * var(--t)); line-height: 1.7; white-space: pre-line; } .practice .figure { display: block; width: 100%; max-height: 260px; object-fit: contain; margin: 8px 0; } .practice .why { margin: 10px 0; padding: 10px 12px; line-height: 1.7; background: #fff8e4; border-left: 4px solid var(--red); } .serial { display: block; margin: 10px 0 4px; font-size: 13px; opacity: .65; overflow-wrap: anywhere; }
+.practice .row.hear { margin: 4px 0 12px; } .practice .ask-text { font-size: calc(20px * var(--t)); line-height: 1.7; white-space: pre-line; } .practice .figure { display: block; width: 100%; max-height: 260px; object-fit: contain; margin: 8px 0; } .practice .why { margin: 10px 0; padding: 10px 12px; line-height: 1.7; background: #fff8e4; border-left: 4px solid var(--red); } .serial { display: block; margin: 10px 0 4px; font-size: 13px; opacity: .65; overflow-wrap: anywhere; }
 .sheet.practice { z-index: 40; }
 
-/* 希爾薇的劍譜（旅伴頁） */
-.swordbook .page { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; } .swordbook .page > small { grid-column: 1 / -1; } .swordbook .page > small b { color: var(--red); }
-.swordbook button { display: grid; gap: 1px; align-content: start; padding: 8px 10px; text-align: left; color: var(--ink); background: #fffaea; border: 1.5px solid #a47237; border-radius: 6px; } .swordbook button strong { font: 700 18px/1.4 var(--kai); } .swordbook button em { font-style: normal; font-weight: 700; font-size: 15px; } .swordbook button span { font-size: 14px; line-height: 1.5; }
-.swordbook button[aria-pressed=true] { background: #f3dfa6; border: 2.5px solid var(--red); padding: 7px 9px; } .swordbook button[aria-pressed=true] strong::after { content: '　使用中'; font-size: 13px; color: var(--red); }
-.gifts { list-style: none; margin: 6px 0 0; padding: 0; } .gifts li { padding: 2px 0; } .gifts b { margin-right: 10px; } .party .who small.new { color: var(--red); font-weight: 700; }
+.gifts { list-style: none; margin: 6px 0 0; padding: 0; } .gifts li { padding: 2px 0; } .gifts b { margin-right: 10px; }
+.thought { margin: 14px 0; padding: 4px 0 4px 14px; border-left: 2px dashed #a47237; text-align: left; } .thought > div { display: grid; grid-template-columns: 3em 1fr; padding: 4px 0; } .thought dt { font: 700 calc(17px * var(--t))/1.6 var(--kai); color: var(--red); } .thought dd { margin: 0; font-size: calc(17px * var(--t)); line-height: 1.6; }
+/* 技能樹 */
+.skilltree { gap: 8px; } .skilltree .tabs { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); } .skilltree .tabs button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; } .skilltree .tabs .face { width: 36px; height: 36px; } .skilltree .dot { min-width: 22px; padding: 0 5px; font: 700 14px/22px var(--sans); color: #fff6dc; background: var(--red); border-radius: 11px; }
+.skilltree .points { margin: 0; text-align: center; } .skilltree .points b { font-size: 1.3em; color: var(--red); } .skilltree .points small { font-size: 13px; }
+.tree { display: grid; min-height: 180px; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; padding: 4px 0 8px; background: radial-gradient(ellipse 60% 26% at 50% 100%, #8a5f2b33, transparent 70%); }
+.limb { display: grid; justify-items: center; gap: 10px; --leaf: #8c2516; } .limb.of-shield { --leaf: #2d5a86; } .limb.of-road { --leaf: #4d7033; } .limb.of-fire { --leaf: #c4561f; } .limb.of-wood { --leaf: #4d7f33; } .limb.of-ice { --leaf: #2f7fb0; } .limb.of-wind { --leaf: #7c6aa8; } .limb.of-earth { --leaf: #8a5f2b; }
+.limb h3 { order: 9; margin: 0; color: var(--leaf); }
+.bud { position: relative; display: grid; justify-items: center; gap: 2px; padding: 0; background: none; border: 0; color: var(--ink); font: 700 13px/1.25 var(--sans); }
+.bud i { display: grid; place-items: center; width: 44px; height: 44px; overflow: hidden; font: 700 24px/1 var(--kai); color: #8a7550; background: #efe2c0; border: 2px solid #b79a66; border-radius: 50%; } .bud img { width: 100%; height: 100%; object-fit: cover; } .bud.before img, .bud.breath img, .bud.points img { filter: grayscale(1) opacity(.5); }
+.bud:not(:last-of-type)::after { content: ''; position: absolute; top: 100%; left: calc(50% - 2px); width: 4px; height: 10px; background: #c9b27e; }
+.bud.ready i { color: var(--leaf); background: #fff8e2; border-color: var(--leaf); box-shadow: 0 0 0 3px #f0c85a99; } .bud.learned i { color: #fff6dc; background: var(--leaf); border-color: #e6bd62; } .bud.learned:not(:last-of-type)::after { background: #e0b24f; }
+.bud[aria-pressed=true] span { color: #fff6dc; background: #5a3417; border-radius: 4px; padding: 0 5px; } .bud.before span, .bud.points span, .bud.breath span { color: #6d5834; }
+.tree.by-dragon .limb { gap: 22px; } .tree.by-dragon .bud:not(:last-of-type)::after { height: 22px; } .tree.by-dragon { align-content: center; }
+.leaf { padding: 10px 14px; background: #fff8e4; border: 1.5px solid #a47237; border-radius: 8px; } .leaf p { margin: 0; } .leaf strong { font: 700 21px var(--kai); color: var(--red); } .leaf em { font-style: normal; font-weight: 700; } .leaf { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; min-height: 132px; } .leaf .go { min-width: 84px; padding: 8px 10px; } .leaf .go small { display: block; font-size: 13px; } .leaf .note { max-width: 9.5em; }
+.sheet:has(.bud) > .row { display: flex; gap: 10px; } .sheet:has(.bud) > .row button { flex: 1; }
