@@ -34,6 +34,8 @@ export const endOf = (t: Trek, fork: number): number => { const p = branches(t.r
 /** 旁邊的岔路；沒有時為 -1 */
 export const forkNear = (t: Trek): number => branches(t.region).findIndex((p) => abs(p.x - t.x) <= 240);
 export const atEnd = (t: Trek, fork: number): boolean => fork >= 0 && abs(t.off - endOf(t, fork)) < 28 && abs(t.x - branches(t.region)[fork]!.x) < 40;
+/** 手札用：走過的長路，走到哪一站、十條小路看過幾條 */
+export const walked = (roads: Readonly<Record<string, RoadMark>>) => kingdom.regions.flatMap((r, i) => { const m = roads[r.id]; if (!m) return []; const t = trekOn(i, m); return [{ id: r.id, name: r.name, far: r.stops[lastStation(m.max)]!.name, end: m.max >= WIDTH, forks: t.depths.filter((_, k) => seen(t, k)).length }]; });
 export const seen = (t: Trek, fork: number): boolean => t.depths[fork]! >= abs(endOf(t, fork)) - 1;
 
 /** 走一小段。手動時依搖桿方向；arrived 是剛走到盡頭的岔路 */

@@ -34,7 +34,8 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 6. **下學期支線的物件**，見 [`map-art-list.md`](map-art-list.md) 的「支線與鎮民故事的物件」最後 29 列。最急的是書頁色的好運字條攤、兩個木盆 `duck-tubs`。
 
 ✅ 山海手札、霧邊與足跡（`island-atlas`）、七地路砧（`road-anvil`）已接進遊戲。
-**五境行旅（`long-roads`、`expedition-scale`）**：試走版、街景切換與各岔路的霧都已收下。接正式版的做法、50 個路口改成故事的提案見 [`map-growth.md`](map-growth.md)，由 Claude 接。城外的格子圖定案前先不要畫。
+**五境行旅（`long-roads`、`expedition-scale`）**：試走版、街景切換與各岔路的霧都已收下。接正式版的做法、50 個路口改成故事的提案見 [`map-growth.md`](map-growth.md)，已接進正式遊戲（`src/ui/road/`，直接使用你的 `assets/maps/expedition/`，改那裡遊戲就會跟著變）。
+**路口地標**：50 個路口都會有一則路邊故事，盡頭要有一張地標圖，規格同 `assets/ref/expedition/muse/`，檔名 `r<區>-<路口兩位數>.webp`。要畫什麼看 [`long-roads.md`](long-roads.md)；還沒有圖的路口先用石標代替。Muse 已畫九張，其餘由 Codex 接。城外的格子圖定案前先不要畫。
 
 ## 全部工作包
 
