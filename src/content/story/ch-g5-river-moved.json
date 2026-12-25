@@ -272,7 +272,7 @@
     "b11": {
       "type": "line",
       "speaker": "dragon",
-      "text": "「橋可行請走北岸」！就是諾拉找到的那道命令，少了「不」字的那一張！他們真的走到斷橋來了。……可是圖明明對不起來，他們為什麼一直寫「圖無誤」？",
+      "text": "「橋可行請走北岸」！就是諾拉在封印書庫找到的那道命令，少了「不」字的那一張！他們真的走到斷橋來了。……可是圖明明對不起來，他們為什麼一直寫「圖無誤」？",
       "en": "Nora showed us that order! It lost the word \"not.\" Why do they write that the map is right?",
       "next": "b12"
     },

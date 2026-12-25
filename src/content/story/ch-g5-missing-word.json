@@ -53,8 +53,8 @@
     },
     "a03": {
       "type": "narration",
-      "text": "上面寫著：「寇爾。想查一個地名怎麼寫。」這就是一直走在你們前面的那位老兵！旁邊那一欄，貝絲替他填了四個字：「查無此名。」",
-      "en": "It was Cole, the old soldier. He wanted to know how to spell a place name. Nobody could find it.",
+      "text": "上面寫著：「寇爾。想查一個地名怎麼寫。」這就是穀窖從前的看門人，一直走在你們前面！旁邊那一欄，貝絲替他填了四個字：「查無此名。」",
+      "en": "It was Cole, the old gatekeeper. He wanted to know how to spell a place name. Nobody could find it.",
       "next": "a04"
     },
     "a04": {
