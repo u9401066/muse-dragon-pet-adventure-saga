@@ -1,4 +1,5 @@
 @import "../../assets/ui/controls.css";
+@import "../../assets/items/pack/dressing.css";
 /* 喚名戰畫面（docs/battle.md）。共用變數與按鈕在 game.css */
 .battle { position: absolute; inset: 0; z-index: 4; } .bars { position: absolute; top: calc(8px + env(safe-area-inset-top)); left: 10px; right: 10px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; align-items: start; }
 .bar { padding: 4px 9px 8px; background: #f5ead0f2; border: 1.5px solid var(--ink); border-radius: 5px; font-size: 14px; font-weight: 700; line-height: 1.5; } .bar em { margin-left: 8px; padding: 0 5px; font-style: normal; font-size: 13px; background: #f0d27c; border-radius: 3px; }
