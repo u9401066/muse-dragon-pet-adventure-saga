@@ -8,6 +8,7 @@ import q3MisplacedLetter from './q3-misplaced-letter.json';
 import q3SeaOnWhichSide from './q3-sea-on-which-side.json';
 import q3ThreeLines from './q3-three-lines.json';
 import q3UnsoldBoat from './q3-unsold-boat.json';
+import q3WindCakes from './q3-wind-cakes.json';
 import q5BrothersWall from './q5-brothers-wall.json';
 import q5EndlessList from './q5-endless-list.json';
 import q5KoleWentEast from './q5-kole-went-east.json';
@@ -24,6 +25,7 @@ export const files: readonly unknown[] = [
   q3SeaOnWhichSide,
   q3ThreeLines,
   q3UnsoldBoat,
+  q3WindCakes,
   q5BrothersWall,
   q5EndlessList,
   q5KoleWentEast,
