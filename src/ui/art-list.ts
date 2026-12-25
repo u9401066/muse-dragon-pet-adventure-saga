@@ -55,6 +55,8 @@ import landmark5 from '../../assets/ref/expedition/muse/r4-03.webp';
 import landmark6 from '../../assets/ref/expedition/muse/r4-08.webp';
 import landmark7 from '../../assets/ref/expedition/muse/r5-03.webp';
 import landmark8 from '../../assets/ref/expedition/muse/r5-08.webp';
+import station0 from '../../assets/maps/stations/free-tea.webp';
+import station1 from '../../assets/maps/stations/lantern-market.webp';
 import avatars0 from '../../assets/avatars/ada.webp';
 import avatars1 from '../../assets/avatars/anno.webp';
 import avatars2 from '../../assets/avatars/apprentice.webp';
@@ -1727,6 +1729,8 @@ export const LANDMARK: Readonly<Record<string, string>> = {
   'r5-08': landmark8,
 };
 export const STATION: Readonly<Record<string, string>> = {
+  'free-tea': station0,
+  'lantern-market': station1,
 };
 export const AVATARS: Readonly<Record<string, string>> = {
   'ada': avatars0,
