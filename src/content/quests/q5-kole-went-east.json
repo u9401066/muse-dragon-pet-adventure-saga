@@ -7,7 +7,7 @@
   "status": "published",
   "zone": "silent-granary",
   "giver": "巴特",
-  "note": "巴特說，看門的寇爾十六年來一次也沒有回來過。他到底去了哪裡？",
+  "note": "巴特說，看門的寇爾離開以後，十六年來一次也沒有回來過。寇爾到底去了哪裡？",
   "needs": [
     "done:ch-g5-silent-granary"
   ],
@@ -16,30 +16,30 @@
       "object": "bart",
       "at": "a01",
       "until": "b01",
-      "objective": "巴特多擺了一只碗，問問他那是誰的"
+      "objective": "巴特在爐子邊多擺了一只碗，卻沒有人用。去問問他，那是誰的碗"
     },
     {
       "object": "keeper-seat",
       "at": "b01",
       "until": "c01",
-      "objective": "看門人的石墩靠在門裡的牆邊，去看一看"
+      "objective": "寇爾從前看門的時候，都坐在門裡的石墩上。去看一看"
     },
     {
       "object": "nameless-road",
       "at": "c01",
       "until": "d01",
-      "objective": "腳印往院子東邊的岩縫去了，跟過去"
+      "objective": "每年下第一場雪，都有個老爺爺來過。他的腳印往院子東邊的岩縫去了，跟過去"
     },
     {
       "object": "guard",
       "at": "d01",
       "until": "e01",
-      "objective": "「在它的左袖子裡。」回去找第一排的稻草騎士"
+      "objective": "寇爾留了話，說在「它的左袖子裡」。回去找第一排的稻草騎士"
     },
     {
       "object": "bart",
       "at": "e01",
-      "objective": "把那疊紙帶到爐子邊，念給巴特聽"
+      "objective": "寇爾寫了十六張紙。把那疊紙帶到爐子邊，念給巴特聽"
     }
   ],
   "adds": [
@@ -53,7 +53,7 @@
         20
       ],
       "talk": [
-        "七塊石頭疊得筆直。風這麼大，竟然一塊也沒有倒。"
+        "七塊石頭疊得筆直。這裡風這麼大，竟然一塊也沒有倒。"
       ]
     },
     {
@@ -67,7 +67,7 @@
       ],
       "when": "before",
       "talk": [
-        "兩面都沒有字。不是被雨洗掉的，是從來沒有人寫過的那種乾淨。"
+        "兩面都沒有字，乾乾淨淨的，好像從來沒有人在上面寫過什麼。"
       ]
     },
     {
@@ -96,7 +96,7 @@
       ],
       "when": "after",
       "talk": [
-        "桶身用粉筆寫著：「夠用兩個冬天。明年第一場雪，不下山。」"
+        "桶身用粉筆寫著：「夠用兩個冬天。明年下第一場雪，我不下山，在這裡等。」"
       ]
     }
   ],
@@ -104,28 +104,28 @@
     {
       "object": "bart",
       "talk": [
-        "明年下第一場雪，我哪裡也不去。鹽已經搬夠了。",
-        "他要是回來，先讓他坐下。話可以慢慢說，湯涼了就不好喝了。"
+        "明年下第一場雪，我哪裡也不去，就在這裡等寇爾。鹽已經搬夠了。",
+        "他要是回來，先讓他坐下喝湯。話可以慢慢說，湯涼了就不好喝了。"
       ]
     },
     {
       "object": "keeper-seat",
       "talk": [
-        "石墩是溫的，上面鋪了一塊舊毛毯。",
-        "十六道記號旁邊，有人用木炭畫了新的一道，很短，很直，像是剛開始學著畫的。"
+        "石墩是溫的，上面鋪了一塊舊毛毯。昨天夜裡有人坐在這裡看門。",
+        "十六道記號旁邊，有人用木炭畫了新的一道。昨晚看門的人，也學寇爾記下了自己的一夜。"
       ]
     },
     {
       "object": "guard",
       "talk": [
-        "稻草騎士的左袖子裡，多了一張新的紙：「給寇爾：今晚有人。」",
-        "它把那隻手抬得高高的，生怕別人看不見。"
+        "稻草騎士的左袖子裡，多了一張新的紙：「給寇爾：今天晚上，有人看門。」",
+        "它把那隻手抬得高高的，生怕寇爾回來的時候看不見。"
       ]
     },
     {
       "object": "nameless-road",
       "talk": [
-        "七塊石頭還在。最上面多了一顆小的，壓著一片麵包皮。"
+        "七塊石頭還在。最上面多了一顆小的，壓著一片麵包皮，是留給寇爾的。"
       ]
     }
   ],
@@ -136,14 +136,14 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "巴特在爐邊擺了三只碗。一只是司庫葛蘭的，一只是他自己的，第三只倒扣著，碗底積了一圈灰。他把灰擦掉，又把碗照原樣倒扣回去。",
+      "text": "巴特在爐邊擺了三只碗。一只是葛蘭的，一只是他自己的。第三只倒扣著，碗上有一層灰，很久沒有人用了。他把灰擦乾淨，又把碗照原樣倒扣回去。",
       "en": "Bart put three bowls by the fire. The third one was upside down, and it was covered with dust. He cleaned it and put it back.",
       "next": "a02"
     },
     "a02": {
       "type": "line",
       "speaker": "bart",
-      "text": "這是寇爾的。他嫌我的湯淡，嫌了整整九年。最後一袋麥出門，他就往東邊去了。",
+      "text": "這是寇爾的。他在這裡看了九年的門，天天嫌我的湯太淡。十六年前，最後一袋麥子運出去，他就往東邊走了。",
       "en": "That is Cole's bowl. He guarded this door for nine years. When the last bag left, he went east.",
       "listen": "guarded",
       "next": "a03"
@@ -159,27 +159,27 @@
     "a04": {
       "type": "line",
       "speaker": "bart",
-      "text": "沒有。十六年來，他一次也沒有回來過。大概還在氣我。",
+      "text": "沒有。十六年來，他一次也沒有回來過。我想，他大概還在生我的氣。",
       "en": "No. He never came back in sixteen years. I think he is still angry with me.",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "bart",
-      "text": "每年下第一場雪，我照例下山搬鹽，逢人就問，誰也沒見過他。你們眼睛好，替我找找。",
+      "text": "每年下第一場雪，我都要下山搬鹽，路上遇到人就問，誰也沒見過他。你們眼睛好，替我找找看。",
       "en": "Every year, I go down for salt when the first snow falls. I ask everyone, but nobody has seen him.",
       "listen": "falls",
       "next": "a06"
     },
     "a06": {
       "type": "narration",
-      "text": "他用勺柄往門裡指了指。看門人的石墩還在老地方，靠著牆，中間凹下去一塊。巴特說，十六年了，那裡沒有人坐過。",
+      "text": "他用勺柄往門裡指了指。看門人坐的石墩還在老地方，靠著牆，中間都坐凹了一塊。巴特說，寇爾走了以後，十六年來沒有人坐過。",
       "en": "He pointed at an old stone seat inside the gate. He said that nobody had used it for sixteen years.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "石墩上沒有灰。有人用石子在石墩側面劃了一排記號，一共十六道。十五道已經發黑，最後一道還是白的，底下落著一點細細的石粉。",
+      "text": "奇怪，石墩上一點灰也沒有。石墩側面有一排用石子劃的記號，一共十六道。十五道已經發黑，最後一道還是白的，底下落著一點石粉，是剛劃不久的。",
       "en": "There was no dust on the seat. Someone had made sixteen marks on its side. Fifteen were dark, but the last one was still white.",
       "listen": "marks",
       "next": "b02"
@@ -195,14 +195,14 @@
     "b03": {
       "type": "line",
       "speaker": "mira",
-      "text": "那是一個過路的老爺爺劃的，我不知道他是誰。他都在下第一場雪的晚上來，我見過三次。我跟巴特爺爺說過，他說大概是問路的。",
+      "text": "是一個老爺爺劃的，我不知道他是誰。他都在下第一場雪的晚上來，我見過三次。我跟巴特爺爺說過，他說大概是來問路的。",
       "en": "An old man made them, but I do not know his name. He comes on the night of the first snow.",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "mira",
-      "text": "他問我：「換班的人來了沒有？」我說沒有。他就說：「那我再回去站一會兒。」",
+      "text": "老爺爺問我：「換班的人來了沒有？」我說沒有。他就說：「那我再回去站一會兒。」",
       "en": "He asked me, \"Is the next guard here?\" I said no. He said, \"Then I will stand a little longer.\"",
       "listen": "longer",
       "next": "b04b"
@@ -210,40 +210,40 @@
     "b04b": {
       "type": "line",
       "speaker": "mira",
-      "text": "我站得遠遠的。葛蘭大人就在裡面，燈亮著，我一喊他就聽得見。",
+      "text": "你們放心，我沒有走近他。葛蘭大人就在裡面，燈亮著，我一喊他就聽得見。",
       "en": "I did not go near him. Lord Glenn was inside with his lamp, and he could hear me.",
       "next": "b05"
     },
     "b05": {
       "type": "line",
       "speaker": "dragon",
-      "text": "巴特說一次也沒有。你說有三次。你們兩個都沒有說謊。",
+      "text": "巴特說他一次也沒有回來，妳說妳看過三次。你們兩個都沒有說謊，那是怎麼回事？",
       "en": "Bart said never, but you saw him three times. And you are both telling the truth.",
       "next": "b06"
     },
     "b06": {
       "type": "line",
       "speaker": "mira",
-      "text": "下第一場雪，巴特爺爺都下山搬鹽去了嘛。你們看，腳印還凍在地上，往東邊的岩縫去了。",
+      "text": "因為下第一場雪那天，巴特爺爺都下山搬鹽去了，所以沒有看見嘛。你們看，他的腳印還凍在地上，往東邊的岩縫去了。",
       "en": "Bart always goes down for salt on that day. Look, the footprints are still in the ice. They go east.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "腳印穿過院子，走到東邊的岩縫口，停了。再過去是一條窄路，被風刮得只剩石頭，留不住雪。路邊立著一塊木牌，兩面都是空的。",
+      "text": "腳印穿過院子，走到東邊的岩縫口，就看不見了。前面是一條窄路，風太大，雪都被吹走，留不下腳印。路邊立著一塊木牌，兩面都是空的，沒有寫這條路通到哪裡。",
       "en": "The footprints stopped at a narrow road. The wind was so strong that no snow stayed there. The sign had no words on it.",
       "next": "c02"
     },
     "c02": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "這條路，地圖上沒有畫。也沒有人替它取過名字。",
+      "text": "這條路，地圖上沒有畫，也沒有名字。",
       "en": "This road is not on any map. Nobody gave it a name.",
       "next": "c03"
     },
     "c03": {
       "type": "narration",
-      "text": "木牌下堆著七塊石頭，疊得筆直。最上面壓著一截麻布，用木炭寫著：「追到這裡就好。要說的話，在它的左袖子裡。」",
+      "text": "木牌底下有七塊石頭，疊得筆直。最上面壓著一小塊麻布，用木炭寫著：「追到這裡就好。要說的話，在它的左袖子裡。」",
       "en": "There was a note under seven stones. It said, \"Do not follow me. My words are in his left sleeve.\"",
       "listen": "follow",
       "next": "c04"
@@ -251,7 +251,7 @@
     "c04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "「它」是誰？",
+      "text": "「它」是誰？誰的左袖子？",
       "en": "Whose sleeve?",
       "next": "c05"
     },
@@ -259,20 +259,20 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "替寇爾站著的，一直只有一個。走，回第一排穀格去。",
+      "text": "寇爾走了以後，替他站在門口的，一直只有稻草騎士。走，我們回第一排穀格去。",
       "en": "Only one guard has stood here for him. Let's go back inside.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "text": "稻草騎士看見你們，慢慢抬起左手，好像等了很久，等人來翻它的袖子。稻草裡塞著一疊紙、麻布和樹皮，一年一張，按先後疊得整整齊齊。",
+      "text": "稻草騎士看見你們，慢慢抬起左手，好像等了很久，等人來翻它的袖子。袖子裡塞著一疊紙、麻布和樹皮，一年一張，一共十六張，疊得整整齊齊，都是寇爾寫的。",
       "en": "The straw knight slowly lifted his left arm. Inside the sleeve, there were sixteen notes. Cole had written one every year.",
       "next": "d02"
     },
     "d02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "它想起來了。每年有一個晚上，會有一雙很冷的手，來碰它的袖子。",
+      "text": "稻草騎士想起來了。它說，每年有一個晚上，會有一雙很冷的手，來碰它的袖子。",
       "en": "He remembers now. One night every year, two cold hands touched his sleeve.",
       "next": "p01"
     },
@@ -371,27 +371,27 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "sad",
-      "text": "巴特以為寇爾在生氣，寇爾以為巴特在躲他。就這樣過了十六年。",
+      "text": "寇爾回來找巴特，巴特剛好不在，寇爾就以為巴特在躲他。巴特呢，以為寇爾還在生氣，不肯回來。兩個人就這樣等了十六年。",
       "en": "Bart thought Cole was angry. Cole thought Bart was hiding. They both waited for sixteen years.",
       "next": "d04"
     },
     "d04": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "把這疊紙帶去爐子邊。這一次，要把話說完。",
+      "text": "把這疊紙帶去爐子邊，念給巴特聽。這一次，要把話說清楚。",
       "en": "Let's take the notes to the fire. This time, someone has to finish the story.",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
-      "text": "巴特看見你們手裡那疊紙，把手在圍裙上擦了又擦，沒有伸手來拿。「先等一等，」他說，「我想想那年是怎麼回事。」",
+      "text": "巴特看見你們手裡那疊紙，知道是寇爾寫的，把手在圍裙上擦了又擦，卻不敢拿。「先等一等，」他說，「我先想想，那年是怎麼回事。」",
       "en": "Bart saw the notes in your hands, but he did not take them. \"Wait,\" he said. \"Let me remember that winter first.\"",
       "next": "e02"
     },
     "e02": {
       "type": "testify",
       "speaker": "bart",
-      "prompt": "巴特把寇爾的事從頭說了一遍。裡面不只一句話和寇爾寫的對不起來。先挑出一句，再拿出證物。",
+      "prompt": "巴特把寇爾的事從頭說了一遍。有兩句話和寇爾寫的對不起來。先挑出一句，再拿出證物。",
       "claims": [
         {
           "text": "最後一袋麥出門那天，他把鑰匙放在我的砧板上，就往東邊去了。"
@@ -455,7 +455,7 @@
       "type": "line",
       "speaker": "bart",
       "expr": "gentle",
-      "text": "你們往東走，要是見到他，替我帶一句話：湯夠鹹了。",
+      "text": "你們往東走，要是見到寇爾，替我帶一句話，就說湯夠鹹了，叫他回來喝。",
       "en": "If you meet him in the east, please tell him this for me. The soup is salty enough now.",
       "listen": "enough",
       "next": "e04"
@@ -464,13 +464,13 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "我會告訴他。我也會告訴他，今天晚上，門口有人。",
+      "text": "我會告訴他。我也會告訴他，今天晚上有人替他看門，他可以放心了。",
       "en": "I will tell him. I will also tell him that someone is at the door tonight.",
       "next": "e05"
     },
     "e05": {
       "type": "narration",
-      "text": "天亮以後，巴特走到岩縫口，在那塊空木牌上刻了一行字：「寇爾：爐子是熱的。先喝湯，再換班。」刻完，他把倒扣的碗翻過來，擺在爐子邊最暖的地方。",
+      "text": "天亮以後，巴特走到岩縫口，在那塊空木牌上刻了一行字：「寇爾：爐子是熱的。先喝湯，再換班。」刻完，他把寇爾那只倒扣的碗翻過來，擺在爐子邊最暖的地方，等他回來用。",
       "en": "In the morning, Bart cut some words into the empty sign. \"Cole, the fire is hot. Eat first, and then change the guard.\"",
       "next": "end"
     },
