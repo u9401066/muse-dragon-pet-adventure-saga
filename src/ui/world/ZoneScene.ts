@@ -24,7 +24,8 @@ import { INK } from './ink.ts';
 import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
 import { sheltered } from '../../../assets/map/sightline/view.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
-import { bodyOf, isDrawn, Props, SHEETS, spriteOf } from './props.ts';
+import { bodyOf, isDrawn, Props, settle, SHEETS, spriteOf } from './props.ts';
+import { artOf } from '../../engine/trace.ts';
 import { gestureFrame } from '../../../assets/map/gestures/index.ts';
 import { frameAt } from './gait.ts';
 import { Blank, CYCLE, face, footShade, Pace, Party, stature } from './walker.ts';
@@ -36,6 +37,8 @@ export interface ZoneInit {
   room?: string | null;
   /** 剛從門走出來：不再顯示地名 */
   back?: boolean;
+  /** 還沒看過的痕跡：這些物件上會閃一下光 */
+  fresh?: string[];
   /** 原地換上新的物件（支線開始或結束），不暗場 */
   quiet?: boolean;
 }
@@ -117,7 +120,8 @@ export class ZoneScene extends Phaser.Scene {
     })).setOrigin(0).setScale(1/scale).setDepth(-10);
     this.motion = room || data.still ? null : new StreetMotion(this, map);
     if (!room) { this.tinted.push(ground); this.wilds(); this.light(data.zone.lamp, lights); }
-    for (const o of map.objects) this.place(o, lights);
+    this.glints.clear();
+    for (const o of map.objects) { this.place(o, lights); this.lay(o); }
     if (!room) mountTraces(this, map);
 
     const at = safePosition(map, data.at);
@@ -205,6 +209,25 @@ export class ZoneScene extends Phaser.Scene {
     this.tinted.push(img);
     return img;
   }
+  /** 任務留下的小東西疊在這個物件上；還沒看過的閃著光 */
+  private lay(o: ZoneObject): void {
+    const [w, h] = o.size ?? [1, 1], bottom = (o.at[1] + h) * TILE, big = o.kind === 'building';
+    for (const t of o.left ?? []) {
+      if (!t.sprite) continue;
+      const look = this.props.look(settle(artOf(t))), x = ((t.at?.[0] ?? o.at[0]) + 0.5) * TILE, y = big ? bottom + 2 : bottom - 18;
+      // 靠牆擺在建築前面；疊在桌上、櫃上的縮小一點，才看得見底下的東西
+      const img = this.add.image(x, y, look.key).setOrigin(0.5, look.foot).setScale(look.scale).setDepth(bottom + (big ? 1 : 0.2)), room = TILE * (big ? 1 : 0.72);
+      if (img.displayWidth > room) img.setScale(look.scale * room / img.displayWidth);
+      this.tinted.push(img);
+    }
+    if (!this.d.fresh?.includes(o.id)) return;
+    const x = (o.at[0] + w / 2) * TILE, star = this.add.star(x, bottom - Math.min(h, 2) * TILE - 6, 4, 2.4, 9, 0xfff3c4).setStrokeStyle(1.4, 0x6b4a14).setDepth(94000);
+    if (!this.d.still) this.tweens.add({ targets: star, scale: { from: 0.55, to: 1.15 }, angle: 45, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+    this.glints.set(o.id, star);
+  }
+  private glints = new Map<string, Phaser.GameObjects.Star>();
+  /** 看過了，不再閃 */
+  dim(id: string): void { this.glints.get(id)?.destroy(); this.glints.delete(id); }
   private light([c, r]: readonly [number, number], lights: Lights): void {
     this.props.look('lamp'); const lit = this.props.look('lamp-lit'), look = this.d.restored ? lit : this.props.look('lamp'), x = (c + 0.5) * TILE, y = (r + 1) * TILE - 4;
     this.lamp = this.stand(look.key, x, y, look.scale, look.foot, 0);
@@ -228,7 +251,7 @@ export class ZoneScene extends Phaser.Scene {
     }
     const facade = !this.d.room && o.kind === 'building' && towns[this.map.id]?.houses[o.id];
     const key = facade && this.textures.exists('town-'+facade) ? 'town-'+facade : o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : detailOf(o, this.d.completed) ?? spriteOf(o);
-    const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key), big = o.kind === 'building';
+    const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key, o.wall), big = o.kind === 'building';
     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
     if (!big && !this.d.room) this.sight.push(img);
     if (key === 'town-mill') this.motion?.mill(this, this.props, img);
@@ -367,10 +390,10 @@ export class ZoneScene extends Phaser.Scene {
   }
 
   /** 換上新的物件清單，人留在原地 */
-  refresh(zone: Zone, completed = this.d.completed ?? []): void {
+  refresh(zone: Zone, completed = this.d.completed ?? [], fresh: string[] = []): void {
     if (!this.ready || this.busy) return;
     this.passing = true;
-    this.scene.restart({ ...this.d, zone, completed, back: true, quiet: true, at: [this.party.x, this.party.y] } satisfies ZoneInit);
+    this.scene.restart({ ...this.d, zone, completed, fresh, back: true, quiet: true, at: [this.party.x, this.party.y] } satisfies ZoneInit);
   }
 
   /** 幼龍從這一刻起跟著走 */

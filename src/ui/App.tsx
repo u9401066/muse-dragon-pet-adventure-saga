@@ -21,14 +21,14 @@ import { surveyQuestion } from '../engine/survey.ts';
 import { taipeiDate, type Gains } from '../save/actions.ts';
 import { type Backend } from '../save/book.ts';
 import { defaultSave } from '../save/types.ts';
-import { aimsOf, completedOf, viewOf, wayTo } from './aims.ts';
+import { aimsOf, completedOf, freshIn, sawFlags, townOf, viewOf, wayTo } from './aims.ts';
 import { Arrive } from './Arrive.tsx';
 import { PEOPLE } from './art.ts';
 import { sound } from './audio.ts';
 import { Bag } from './Bag.tsx';
 import { Campfire } from './Campfire.tsx';
 import { BattlePanel } from './BattlePanel.tsx';
-import { taleIn, content, foeById, foundAt, hardQuestions, heartQuestions, foes, homeZone, heardIn, journey, kingdom, places, quests, scriptOf, zoneNamed, zones } from './content.ts';
+import { taleIn, content, foeById, foundAt, hardQuestions, heartQuestions, foes, homeZone, heardIn, journey, kingdom, places, quests, scriptOf, traceFiles, zoneNamed, zones } from './content.ts';
 import { DeskContext, type Desk } from './desk.ts';
 import { Dictation } from './Dictation.tsx';
 import { against, gainText, gateOf, home, rite, rival, START, stopOf, type Overlay } from './flow.ts';
@@ -60,7 +60,8 @@ import { World } from './world/index.ts';
 import { landArt } from './world/country.ts';
 import type { Art } from './world/land.ts';
 import { boots, hold, on, type Near, type PlaceMark, type SpotMark, type Travel } from './world/link.ts';
-import { bodyOf } from './world/props.ts';
+import { bodyOf, settle } from './world/props.ts';
+import { artOf } from '../engine/trace.ts';
 
 const WALLED: Record<string, string> = { '^': '山壁太陡，翻不過去。沿著大道找路口吧。', '~': '前面是水，走不過去。找一座橋，或到三燈港沿著航線走。', '?': '前面白茫茫的，什麼也沒有。幼龍咬住你的衣角，不讓你再往前。' };
 const regionName = (id: string | undefined) => kingdom.regions.find((r) => r.id === id)?.name;
@@ -162,16 +163,16 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     setNear(null); setBeside(null); setPlace(null); setOverlay(null); setWhere('kingdom');
   };
   const view = (z: Zone) => remember(viewOf(z, book.current!.save.progress), book.current!.save.progress), completed = () => completedOf(book.current!.save.progress);
-  const looks = (z: Zone) => objectsOf(view(z)).map((e) => e.id).join() + '/' + completed().join();
+  const looks = (z: Zone) => objectsOf(view(z)).map((e) => `${e.id}${e.sprite}${e.at}${e.left?.map((t) => t.id) ?? ''}`).join() + '/' + completed().join();
   const shown = useRef('');
   /** 劇情走完一段後，把新出現或消失的東西換上 */
-  const redress = () => { const now = looks(inside.current); if (spot.current === 'zone' && now !== shown.current) { shown.current = now; world!.zoneScene.refresh(view(inside.current), completed()); } };
+  const redress = () => { const now = looks(inside.current); if (spot.current === 'zone' && now !== shown.current) { shown.current = now; const v = view(inside.current); world!.zoneScene.refresh(v, completed(), freshIn(v, book.current!.save.progress)); } };
   const goZone = (z: Zone, from: [number, number] | null = null) => {
     const { progress, player } = book.current!.save, solved = !!progress.story[z.story]?.ending;
     const calmed = objectsOf(view(z)).flatMap((o) => (o.foe && progress.restored.includes(o.foe) ? [o.id] : []));
     const opened = objectsOf(view(z)).flatMap((o) => (progress.opened.includes(`${z.id}/${o.id}`) ? [o.id] : []));
     shown.current = looks(z);
-    world!.zone({ zone: view(z), explored: progress.explored[z.id] ?? [], completed: completed(), foes, childGrade: player.grade, restored: solved || !!z.home, alone: early(z), calmed, opened, at: from, big: big() });
+    world!.zone({ zone: { ...view(z), ...((town) => (town?.stage ? { epigraph: town.text } : {}))(townOf(z, progress)) }, explored: progress.explored[z.id] ?? [], completed: completed(), fresh: freshIn(view(z), progress), foes, childGrade: player.grade, restored: solved || !!z.home, alone: early(z), calmed, opened, at: from, big: big() });
     explored.current = [...progress.explored[z.id] ?? []];
     inside.current = z; setZone(z); setPlace(null); setOverlay(null); setWhere('zone');
   };
@@ -180,7 +181,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     const slow = setTimeout(() => setWait({ retry: null }), 180);
     void job().then(() => { clearTimeout(slow); setWait(null); then(); }, (e: unknown) => { clearTimeout(slow); console.error('內容下載失敗', e); setWait({ retry: () => { setWait({ retry: null }); ready(job, then); } }); });
   };
-  const spritesOf = (z: Zone) => [...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []), ...[...objectsOf(z), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o))];
+  const spritesOf = (z: Zone) => [...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []), ...[...objectsOf(z), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o)), ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).flatMap((t) => (t.sprite ? [settle(artOf(t))] : []))];
   const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); };
   const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
   /** 搭驛馬到去過的地方 */
@@ -245,11 +246,11 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     if (near.kind === 'foe') return setOverlay({ kind: 'ask', o: near });
     // 第一次仔細看，可能會發現小東西
     if (foundAt(zone.id, near.id) && !save!.progress.opened.includes(`${zone.id}/${near.id}`)) cheer(act({ type: 'open', zone: zone.id, object: near.id }).gains);
-    if (!shut && near.talk) setOverlay({ kind: 'talk', o: near, line: 0 });
+    if (!shut && (near.talk || near.left)) setOverlay({ kind: 'talk', o: near, line: 0 });
   };
 
   /** 故事解開之後，鎮民會說不同的話 */
-  const words = (e: ZoneObject) => (save && changedTalk(quests, zone.id, e.id, save.progress)) || (restored && e.later) || e.talk!;
+  const words = (e: ZoneObject) => (e.changed && e.talk) || (save && changedTalk(quests, zone.id, e.id, save.progress)) || (restored && e.later) || e.talk || [];
   useEffect(() => () => world?.zoneScene.stopWalk(), [world, where, guide, overlay]);
   const free = overlay === null && where !== 'title';
   /** 沿著大道自動走過去；搖桿一推就停 */
@@ -267,7 +268,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const o = overlay, grade = save?.player.grade ?? 3;
   // 先走完原有任務與對話，讀完新增的最後一句才留下足跡。
   const echo = o?.kind === 'talk' && save ? echoes(zone, save.progress).find(e => !e.read && e.object === o.o.id) : undefined;
-  const lines = o?.kind === 'talk' ? [...words(o.o), ...(echo ? [echo.text] : [])] : [];
+  const lines = o?.kind === 'talk' ? [...words(o.o), ...(o.o.left ?? []).flatMap((t) => t.talk ?? []), ...(echo ? [echo.text] : [])] : [];
   const foe = o?.kind === 'ask' ? foeById(o.o.foe!) : null;
   const wants = save && (save.dragon.needs.hunger < 30 || nextStage(save)?.ready);
   const dress = save && where !== 'title' ? { stage: save.dragon.stage, look: save.dragon.look, gear: save.equipment } : null;
@@ -346,7 +347,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           onStop={(turns) => { const { quest } = scriptOf(o.script); if (quest) tell(quest.title, stand(o.script).beat === 0 ? 'accepted' : 'progress'); keep(o.script, null, stand(o.script).beat + 1, turns); if (quest && quest.thread !== 'main') act({ type: 'track', quest: o.script }); setOverlay(null); redress(); }}
           onEnding={(ending) => {
             const script = scriptOf(o.script), test = save.settings.voice && heardIn(script).some((h) => voice.canSay(h.key));
-            const { gains } = act({ type: 'ending', chapter: o.script, ending });
+            const before = townOf(zone, save.progress), { gains } = act({ type: 'ending', chapter: o.script, ending }), after = townOf(zone, book.current!.save.progress);
+            const left = after?.traces.filter((t) => t.name && !before?.traces.includes(t)) ?? [];
+            if (left.length) setTimeout(() => tell(after!.stage > before!.stage ? after!.text : `${zone.name}有些地方不一樣了，會閃的就是`), 3600);
             if (script.quest || script.tale) tell(`${script.title}　${gainText(gains)}`, 'completed'); else cheer(gains);
             if (script.tale?.station) act({ type: 'flag', flag: stampOf(script.tale.station) });
             if (script.tale) world!.kingdomScene.relabel(); // 路邊故事不改變城鎮，只換上讀過的記號
@@ -359,6 +362,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         onNext={() => {
           if (o.line + 1 < lines.length) return setOverlay({ ...o, line: o.line + 1 });
           if (echo) act({ type: 'flag', flag: echo.flag });
+          for (const flag of sawFlags(o.o, save!.progress)) act({ type: 'flag', flag });
+          world!.zoneScene.dim(o.o.id);
           setOverlay(o.o.shop ? { kind: 'shop', id: o.o.shop } : o.o.forge ? { kind: 'forge' } : null);
         }} />}
       {o?.kind === 'road' && save && world && <RoadEncounter encounter={o.encounter} world={world} save={save}

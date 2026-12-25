@@ -122,6 +122,9 @@ blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--red); f
 .stages { display: grid; gap: 8px; } .stages li { display: flex; align-items: center; gap: 12px; } .stages img { width: 72px; height: 72px; } .stages span { display: block; line-height: 1.5; } .stages em { margin-left: 8px; padding: 1px 8px; border-radius: 4px; background: var(--ink); color: #fbf4dc; font: 700 14px var(--kai); }
 .lineage .airs-left li { display: flex; justify-content: flex-start; gap: 12px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid rgb(59 42 24 / .18); } .airs-left b { flex: 0 0 44px; font: 700 18px var(--kai); }
 .lineage .forms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 8px; } .lineage .forms li { display: grid; gap: 4px; align-content: start; justify-items: center; justify-content: stretch; text-align: center; border: 0; padding: 0; } .forms img { width: 100%; aspect-ratio: 1; } .forms b { font: 700 19px var(--kai); } .forms small { line-height: 1.45; } .need-air { display: flex; justify-content: center; gap: 8px; } .need-air i { font: 700 16px var(--kai); }
+details.changes { border-bottom: 1px dashed rgba(75,52,22,.45); padding-bottom: 8px; }
+details.changes .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px dotted rgba(75,52,22,.35); margin: 0; } details.changes .row span { flex: 1; } details.changes .row small { display: block; } details.changes .row button { flex: none; width: auto; margin: 0; }
+details.changes summary { cursor: pointer; padding: .7em 0; }
 details.grow summary { cursor: pointer; font: 700 18px var(--kai); min-height: 32px; }
 
 /* 拼回撕碎的信 */

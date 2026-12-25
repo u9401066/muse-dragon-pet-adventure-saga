@@ -8,15 +8,16 @@
  * 擺放有問題時會建議最近的空位；加 --fix 直接改進任務檔。
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { questSchema, storyChapterSchema, zoneSchema, type Quest, type StoryNode, type Zone, type ZoneObject } from '../src/content/schema.ts';
-import { gatesOf, nearest, present, reachable, roomZone, standTiles, tileAt, TILE } from '../src/engine/map.ts';
+import { questSchema, storyChapterSchema, traceFileSchema, zoneSchema, type TraceFile, type Quest, type StoryNode, type Zone, type ZoneObject } from '../src/content/schema.ts';
+import { gatesOf, nearest, objectsOf, present, reachable, roomZone, standTiles, tileAt, TILE } from '../src/engine/map.ts';
 import { printsAlong } from '../src/engine/trail.ts';
 import { codeOf, entries, idOf, outlines, scripts as written } from './quest-progress.ts';
 import { dress, stateOf } from '../src/engine/quest.ts';
+import { activeTraces, leaveTraces, shareOf, stageOf } from '../src/engine/trace.ts';
 import { defaultSave } from '../src/save/types.ts';
 
 export interface Problem { where: string; what: string; quest?: string; object?: string }
-interface World { zones: Zone[]; stories: { id: string; nodes: Record<string, StoryNode>; start: string }[]; quests: Quest[] }
+interface World { zones: Zone[]; stories: { id: string; nodes: Record<string, StoryNode>; start: string }[]; quests: Quest[]; traces?: TraceFile[] }
 
 const root = new URL('../src/content/', import.meta.url).pathname;
 const files = (dir: string) => readdirSync(root + dir).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).sort().map((f) => `${root}${dir}/${f}`);
@@ -25,6 +26,7 @@ export const loadWorld = (): World => ({
   zones: files('maps').map((f) => zoneSchema.parse(read(f))),
   stories: files('story').map((f) => storyChapterSchema.parse(read(f))).map((s) => ({ id: s.chapterId, nodes: s.nodes, start: s.startNode })),
   quests: files('quests').map((f) => questSchema.parse(read(f))),
+  traces: files('traces').map((f) => traceFileSchema.parse(read(f))),
 });
 
 const nextOf = (n: StoryNode): string[] => [...('next' in n ? [n.next] : []), ...(n.type === 'choice' ? n.options.map((o) => o.next) : []), ...(n.type === 'branch' ? [n.then, n.else] : [])];
@@ -85,13 +87,18 @@ const cells = (o: ZoneObject): string[] => Array.from({ length: (o.size?.[0] ?? 
 const solid = (o: ZoneObject) => (o.kind === 'clue' || o.kind === 'npc' || o.kind === 'chest') && !o.buried;
 
 /** 這個地點在一種進度下的樣子；done 是已完成的任務 */
-function sceneOf(zone: Zone, quests: readonly Quest[], done: ReadonlySet<string>): { zone: Zone; active: Quest[] } {
+function sceneOf(zone: Zone, quests: readonly Quest[], done: ReadonlySet<string>, file?: TraceFile, ends?: ReadonlyMap<string, string[]>, turn = 0): { zone: Zone; active: Quest[]; missing: string[] } {
   const p = defaultSave().progress;
-  for (const id of done) p.story[id] = { beat: 9, at: null, ending: 'x', turns: [] };
+  // 有不同結局的，輪流走每一種，兩邊留下的東西都要擺得好
+  for (const id of done) { const list = ends?.get(id); p.story[id] = { beat: 9, at: null, ending: list?.[turn % list.length] ?? 'x', turns: [] }; }
   // 指定結局與旗標的前置條件，一律當成有走過那一邊，才不會漏看
   for (const q of quests) for (const f of q.needs ?? []) { const [, id, ending] = f.split(':'); if (!f.startsWith('done:')) p.flags.push(f); else if (ending && done.has(id!)) p.story[id!]!.ending = ending; }
   const here = quests.filter((q) => q.zone === zone.id);
-  return { zone: dress(present(zone, done.has(zone.story)), here, p), active: here.filter((q) => ['open', 'taken'].includes(stateOf(q, p))) };
+  const active = here.filter((q) => ['open', 'taken'].includes(stateOf(q, p))), town = dress(present(zone, done.has(zone.story)), here, p);
+  if (!file) return { zone: town, active, missing: [] };
+  const wanted = activeTraces(file, p, stageOf(file, shareOf(zone, quests, p))), after = leaveTraces(town, wanted, new Set(active.flatMap((q) => q.beats.map((b) => b.object))));
+  const there = new Set(objectsOf(after).flatMap((o) => [o.id, ...(o.left ?? []).map((t) => t.id)]));
+  return { zone: after, active, missing: wanted.filter((t) => !there.has(t.kind === 'swap' || t.kind === 'move' ? t.replaces! : t.id)).map((t) => t.id) };
 }
 
 function checkScene(zone: Zone, active: readonly Quest[], owner: (id: string) => string | undefined): Problem[] {
@@ -144,12 +151,21 @@ function* timelines(zone: Zone, quests: readonly Quest[]): Generator<Set<string>
   }
 }
 
-export function checkPlaces({ zones, quests }: World, only?: string): { problems: Problem[]; scenes: number } {
+export function checkPlaces({ zones, quests, stories, traces }: World, only?: string): { problems: Problem[]; scenes: number } {
   const found = new Map<string, Problem>(), owners = new Map(quests.flatMap((q) => (q.adds ?? []).map((a) => [a.id, q.questId] as const)));
+  const ends = new Map([...stories.map((s) => [s.id, endingsOf(s.nodes)] as const), ...quests.map((q) => [q.questId, endingsOf(q.nodes)] as const)]);
   let scenes = 0;
   for (const zone of zones) if (!only || zone.id === only) for (const done of timelines(zone, quests)) {
-    const s = sceneOf(zone, quests, done); scenes++;
+    const file = traces?.find((t) => t.zone === zone.id), s = sceneOf(zone, quests, done, file, ends, scenes); scenes++;
     for (const p of checkScene(s.zone, s.active, (id) => owners.get(id))) found.set(`${p.where} ${p.what}`, p);
+  }
+  // 全部做完的時候，每一件痕跡都要真的擺得出來
+  for (const file of traces ?? []) if (!only || file.zone === only) {
+    const zone = zones.find((z) => z.id === file.zone), all = new Set([...stories.map((s) => s.id), ...quests.map((q) => q.questId)]);
+    if (!zone) { found.set(file.zone, { where: file.zone, what: '痕跡檔寫了不存在的地方' }); continue; }
+    for (const t of file.traces) if (t.from.startsWith('done:')) { const list = ends.get(t.from.slice(5)); if (!list || (t.ending && !list.includes(t.ending))) found.set(t.id, { where: zone.name, what: `痕跡 ${t.id} 的來源 ${t.from}${t.ending ? `（${t.ending}）` : ''} 不存在` }); }
+    for (const q of [zone.story, ...quests.filter((e) => e.zone === zone.id).map((e) => e.questId)]) if (!file.traces.some((t) => t.from === `done:${q}`)) found.set(q, { where: zone.name, what: `${q} 做完以後，沒有留下任何看得見的東西` });
+    for (const turn of [0, 1, 2]) { const s = sceneOf(zone, quests, all, file, ends, turn); for (const id of s.missing) found.set(id, { where: zone.name, what: `痕跡 ${id} 擺不出來：位置被佔、在門口，或 on／replaces 的物件不在` }); }
   }
   return { problems: [...found.values()], scenes };
 }

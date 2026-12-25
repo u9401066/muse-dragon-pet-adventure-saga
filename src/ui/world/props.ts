@@ -80,7 +80,7 @@ import type { ZoneObject } from '../../content/schema.ts';
 import { PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
 import { PEOPLE } from '../art.ts';
 import { includeGestures } from '../../../assets/map/gestures/index.ts';
-import { NPC } from '../art-list.ts';
+import { NPC, TRACE } from '../art-list.ts';
 import { drawMaterial, type Material, type Tile, type Tiles } from './ground.ts';
 import { INDOORS } from './indoors.ts';
 import { drawBin, drawGranary, drawHouse, drawMill, drawProp, drawRock, drawTree, OUTDOORS, PROPS } from './town.ts';
@@ -126,6 +126,11 @@ export const SHEETS: Partial<Record<string, Sheet>> = {
   ...Object.fromEntries(Object.entries(NPC).map(([k, url]) => [`npc-${k}`, person(url)])),
 };
 
+/** 任務留下的東西：圖放進 assets/map/traces/<代號>.webp 就會自動登記 */
+for (const [k, url] of Object.entries(TRACE)) SHEETS[`trace-${k}`] = { url };
+/** 「trace-<代號>|<代用圖>」：新圖交件了用新圖，還沒有就用代用圖 */
+export const settle = (sprite: string): string => { const [mine, spare] = sprite.split('|'); return spare === undefined || SHEETS[mine!] ? mine! : spare; };
+
 interface Drawn extends Spots { make: () => HTMLCanvasElement }
 const DRAWN: Record<string, Drawn> = {
   granary: { make: () => drawGranary('一百二十日'), windows: [[-98, 38], [-46, 38], [90, 38], [0, 178]] },
@@ -157,19 +162,19 @@ export const suitSheets = (suit?: string): string[] => Object.keys(suits).filter
 /** 進這個地區要用的圖：地面、樹石、房屋共用；人物只載入會出場的 */
 const RARE = ['ground-snow', 'tower', 'bell', 'school', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy'];
 export function zoneSheets(sprites: readonly string[]): string[] {
-  const here = new Set(sprites.map(base));
+  const here = new Set(sprites.map((s) => base(settle(s))));
   includeGestures(here);
   if (here.has('npc-king-dog')) here.add('npc-king-dog-rest');
-  return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && !(base(k) in suits) && ((s.foot !== PERSON_FOOT && !RARE.includes(k) && !details[k]) || here.has(base(normalKey(k)))) ? [k] : []));
+  return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && !(base(k) in suits) && ((s.foot !== PERSON_FOOT && !RARE.includes(k) && !details[k]) && !k.startsWith('trace-') || here.has(base(normalKey(k)))) ? [k] : []));
 }
 
 export const isDrawn = (name: string): boolean => name in DRAWN;
 export const DRAWN_NAMES: readonly string[] = [...new Set([...Object.keys(DRAWN), ...Object.keys(SHEETS)])];
 /** 鎮民的立牌：依名字找正式圖，還沒有圖的先用劇本指定的墨線小人 */
-export const bodyOf = (o: ZoneObject): string => { const id = PEOPLE[o.name] ?? o.sprite, own = `npc-${id === 'boy' ? 'bram' : id}`; return o.kind === 'npc' && SHEETS[own] ? own : detailOf(o) ?? o.sprite; };
+export const bodyOf = (o: ZoneObject): string => { const id = PEOPLE[o.name] ?? settle(o.sprite), own = `npc-${id === 'boy' ? 'bram' : id}`; return o.kind === 'npc' && SHEETS[own] ? own : (o.changed ? undefined : detailOf(o)) ?? settle(o.sprite); };
 /** 有燈火的房子才點窗、才有炊煙；同一種立牌依 id 換樣子 */
 export const spriteOf = (o: ZoneObject): string =>
-  detailOf(o) ?? (o.sprite === 'house' ? `house-${(o.id.charCodeAt(o.id.length - 1) % 2) + 1}${o.door ? '-lit' : ''}` : o.sprite);
+  o.sprite.includes('|') ? settle(o.sprite) : detailOf(o) ?? (o.sprite === 'house' ? `house-${(o.id.charCodeAt(o.id.length - 1) % 2) + 1}${o.door ? '-lit' : ''}` : o.sprite);
 
 export interface Look { key: string; scale: number; foot: number; spots: Spots }
 /** 場景用的圖庫：第一次用到才畫，離開地區時整批清掉 */
@@ -177,20 +182,26 @@ export class Props {
   private made = new Set<string>();
   constructor(private textures: Phaser.Textures.TextureManager) {}
   /** 找不到同名的點燈版正式圖時，退回一般版 */
-  look(name: string): Look {
+  look(name: string, anew?: ZoneObject['wall']): Look {
     const key = SHEETS[name] ? name : SHEETS[name.replace(/-lit$/, '')] ? name.replace(/-lit$/, '') : name, sheet = SHEETS[key];
-    if (sheet && this.textures.exists(key)) return { key: sheet.words ? this.write(key, sheet.words) : key, scale: sheet.scale ?? SHEET_SCALE, foot: sheet.foot ?? 0.97, spots: sheet };
+    if (sheet && this.textures.exists(key)) return { key: sheet.words ? this.write(key, sheet.words, anew) : key, scale: sheet.scale ?? SHEET_SCALE, foot: sheet.foot ?? 0.97, spots: sheet };
     const drawn = DRAWN[name];
     if (!drawn) return { key: name, scale: 0.5, foot: 1, spots: {} };
     return { key: this.make(name, drawn.make), scale: 0.5, foot: 1, spots: drawn };
   }
   /** 把劇情要的字寫在空白的牆上；字用字型畫，不請繪圖模型寫 */
-  private write(key: string, w: NonNullable<Sheet['words']>): string {
+  private write(key: string, w: NonNullable<Sheet['words']>, anew?: ZoneObject['wall']): string {
     const img = this.textures.get(key).getSourceImage() as HTMLImageElement;
-    return this.make(`${key}-${w.text}`, () => {
+    return this.make(`${key}-${w.text}${anew ? `-${anew.text}` : ''}`, () => {
       const el = document.createElement('canvas'); el.width = img.width; el.height = img.height;
       const g = el.getContext('2d')!; g.drawImage(img, 0, 0);
-      g.font = `700 ${w.size}px 'Kai Game','BiauKai','DFKai-SB',serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1f140a'; g.fillText(w.text, w.x, w.y);
+      const put = (text: string, y: number, size: number, ink: string) => { g.font = `700 ${size}px 'Kai Game','BiauKai','DFKai-SB',serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.fillText(text, w.x, y); };
+      if (!anew) { put(w.text, w.y, w.size, '#1f140a'); return el; }
+      // 舊字往上挪一點，騰出位置給新寫的
+      const old = w.size * 0.8, y = w.y - w.size * 0.55;
+      put(w.text, y, old, anew.strike ? 'rgba(31,20,10,.6)' : '#1f140a');
+      if (anew.strike) { g.strokeStyle = '#1f140a'; g.lineWidth = w.size * 0.09; g.lineCap = 'round'; const half = w.text.length * old * 0.53; g.beginPath(); g.moveTo(w.x - half, y + 5); g.lineTo(w.x + half, y - 5); g.stroke(); }
+      put(anew.text, w.y + w.size * 0.62, anew.strike ? w.size * 1.12 : w.size * 0.44, anew.strike ? '#120b05' : '#3b342c');
       return el;
     });
   }

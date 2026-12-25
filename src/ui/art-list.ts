@@ -1696,6 +1696,8 @@ import look11 from '../../assets/battle/looks/frost-idle.webp';
 import look12 from '../../assets/battle/looks/rock-breath.webp';
 import look13 from '../../assets/battle/looks/rock-hurt.webp';
 import look14 from '../../assets/battle/looks/rock-idle.webp';
+export const TRACE: Readonly<Record<string, string>> = {
+};
 export const ROAD: Readonly<Record<string, string>> = {
   'mine': road0,
   'r1-01': road1,

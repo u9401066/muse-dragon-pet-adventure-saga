@@ -1,5 +1,6 @@
 /** 旅人手札：旅途與託付、拾來的文字（書庫短篇，docs/reading.md）、證物、寫錯的題 */
 import { EchoBook } from '../../assets/map/memory/Book.tsx';
+import { Changes } from './Changes.tsx';
 import { useState } from 'react';
 import { stampOf, stations } from './realm.ts';
 import type { Reading as Text } from '../content/schema.ts';
@@ -57,6 +58,7 @@ export function Journal({ here, onGo, save, first = 'road', keep, onTrack, onAns
       </div>
       <div className="scroll">
         {tab === 'road' ? <>
+          <Changes progress={progress} here={here} onGo={onGo} />
           <EchoBook progress={progress} zones={zones} here={here} onGo={onGo} />
           {chapters.filter((c) => !c.end).map((c) => <article key={c.z.id}><p><b>{c.title}</b>　{c.z.name}</p><p className="soft">{closedTo(c.z, progress) ? (c.z.term === 'summer' ? '夏天才走得到' : '雪還沒化，春天才走得到') : c.begun ? c.now : `還沒去過${c.z.name}`}</p>{reread(c.z.story)}</article>)}
           {acts.filter((a) => a.state === 'open' || a.state === 'taken').map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{ACT[x.act!]}</p><p>{x.note}</p><p className="soft">{beatOf(x, progress)?.objective}</p>{reread(x.questId)}</article>)}

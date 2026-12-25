@@ -1,0 +1,55 @@
+/** 世界的痕跡：做完的事要留在畫面上（docs/traces.md） */
+import { describe, expect, test } from 'bun:test';
+import { traceFileSchema, type TraceFile, type Zone, type ZoneObject } from '../src/content/schema.ts';
+import { activeTraces, leaveTraces, shareOf, stageOf } from '../src/engine/trace.ts';
+import { defaultSave } from '../src/save/types.ts';
+import { objectsOf } from '../src/engine/map.ts';
+import { freshIn, sawFlags, townOf, viewOf } from '../src/ui/aims.ts';
+import { quests, traceFiles, zones } from '../src/ui/content.ts';
+import '../src/ui/packs-all.ts';
+import { checkPlaces, loadWorld } from '../scripts/check-quests.ts';
+
+const file = (traces: object[]): TraceFile => traceFileSchema.parse({ zone: 'town', stages: [0, 0.34, 0.67, 1].map((share) => ({ share, text: '一句話', see: ['一件事'] })), traces });
+const prop = { id: 'tr-pot', from: 'done:q3-pot', kind: 'prop', sprite: 'barrel', name: '鍋子', at: [2, 2], talk: ['還是熱的。'] };
+const town = { id: 'town', story: 'ch-town', spawn: [1, 1], rows: ['....', '....', '....', '....'], beats: [], objects: [{ id: 'desk', kind: 'clue', sprite: 'desk', name: '桌子', at: [3, 3], talk: ['一張桌子。'] }, { id: 'ann', kind: 'npc', sprite: 'woman', name: '安', at: [0, 3], talk: ['你好。'] }] } as unknown as Zone;
+const progress = (...done: string[]) => { const p = defaultSave().progress; for (const d of done) { const [id, ending] = d.split(':'); p.story[id!] = { beat: 1, at: null, ending: ending ?? 'end', turns: [] }; } return p; };
+
+describe('世界的痕跡', () => {
+  test('做完才出現；不同的結局留下不同的東西', () => {
+    const f = file([prop, { ...prop, id: 'tr-a', ending: 'a' }, { ...prop, id: 'tr-b', ending: 'b' }]);
+    expect(activeTraces(f, progress(), 0)).toEqual([]);
+    expect(activeTraces(f, progress('q3-pot:b'), 0).map((t) => t.id)).toEqual(['tr-pot', 'tr-b']);
+  });
+  test('鎮子的樣子照完成的比例一階一階往上', () => {
+    const own = ['a', 'b'].map((questId) => ({ questId, zone: 'town' })), f = file([prop]);
+    expect([progress(), progress('a'), progress('a', 'b'), progress('a', 'b', 'ch-town')].map((p) => stageOf(f, shareOf(town, own, p)))).toEqual([0, 0, 1, 3]);
+  });
+  test('疊在桌上的不佔格子；任務優先，被佔的格子不擺', () => {
+    const f = file([{ ...prop, on: 'desk' }, { ...prop, id: 'tr-late', at: [0, 3] }, { id: 'tr-go', from: 'done:q3-pot', kind: 'move', replaces: 'ann', at: [2, 0] }]);
+    const p = progress('q3-pot'), after = leaveTraces(town, activeTraces(f, p, 0));
+    expect(after.objects.map((o) => o.id)).toEqual(['desk', 'ann']);
+    expect((after.objects[0] as ZoneObject).left?.map((t) => t.id)).toEqual(['tr-pot']);
+    expect(after.objects[1]!.at).toEqual([2, 0]);
+    // 安正要跟你說話，就留在原地；原來的地圖資料不能被改到
+    expect(leaveTraces(town, activeTraces(f, p, 0), new Set(['ann'])).objects[1]!.at).toEqual([0, 3]);
+    expect((town.objects[0] as ZoneObject).left).toBeUndefined();
+  });
+  test('糧倉的大字照孩子選的結局改寫', () => {
+    const z = zones.find((e) => e.id === 'millstone')!, wall = (ending: string) => objectsOf(viewOf(z, progress(`ch-g3-millstone-wall:${ending}`))).find((o) => o.id === 'granary')!.wall;
+    expect(wall('seventy-six')).toEqual({ text: '七十六', strike: true });
+    expect(wall('fourth-count')?.strike).toBeUndefined();
+  });
+  test('看過的痕跡不再閃光', () => {
+    const z = zones.find((e) => e.id === 'millstone')!, p = progress('ch-g3-millstone-wall:seventy-six', 'q3-ahoy-downstream'), shown = viewOf(z, p), fresh = freshIn(shown, p);
+    expect(fresh.length).toBeGreaterThan(0);
+    const o = objectsOf(shown).find((e) => e.id === fresh[0])!;
+    p.flags.push(...sawFlags(o, p));
+    expect(freshIn(viewOf(z, p), p)).not.toContain(o.id);
+  });
+  test('每個寫好的地方，每一件任務都留下看得見的東西，而且真的擺得出來', () => {
+    const world = loadWorld();
+    expect(checkPlaces({ ...world, quests: [...world.quests] }, 'millstone').problems).toEqual([]);
+    for (const f of traceFiles) expect(townOf(zones.find((z) => z.id === f.zone)!, defaultSave().progress)?.stage).toBe(0);
+    expect(quests.length).toBeGreaterThan(0);
+  });
+});

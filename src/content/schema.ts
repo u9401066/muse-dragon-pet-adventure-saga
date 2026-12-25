@@ -493,7 +493,7 @@ export const zoneSchema = z
     }
   });
 export type Zone = z.infer<typeof zoneSchema>;
-export type ZoneObject = Zone['objects'][number];
+export type ZoneObject = Zone['objects'][number] & { /** 遊戲中才加上：疊在這裡的痕跡 */ left?: readonly Trace[]; /** 遊戲中才加上：樣子換過了，先讀新的字 */ changed?: boolean; /** 遊戲中才加上：牆上改寫的字 */ wall?: Trace['wall'] };
 
 // ── 託付：支線（docs/story-format.md）──────────────────────────
 
@@ -540,6 +540,50 @@ export const questSchema = z
     q.beats.forEach((b, i) => { for (const n of [b.at, b.until]) if (n && !q.nodes[n]) bad(`找不到節點 ${n}`, 'beats', i); });
   });
 export type Quest = z.infer<typeof questSchema>;
+
+// ── 世界的痕跡（docs/traces.md）──────────────────────────────
+
+const traceSchema = z.object({
+  id: z.string().regex(/^tr-[a-z0-9-]+$/),
+  /** 哪件事留下的：done:<劇本代號>，或 stage:<第幾階> */
+  from: z.string().regex(/^(done:[a-z0-9-]+|stage:[1-3])$/),
+  /** 只在這個結局出現 */
+  ending: z.string().min(1).optional(),
+  /** prop 多一件東西、npc 多一個人、swap 換一個樣子、move 換一個位置 */
+  kind: z.enum(['prop', 'npc', 'swap', 'move']),
+  sprite: z.string().min(1).optional(),
+  name: z.string().min(1).max(10).optional(),
+  at: pointSchema.optional(),
+  size: pointSchema.optional(),
+  room: z.string().min(1).optional(),
+  replaces: z.string().min(1).optional(),
+  /** 小東西疊在這個物件上（窗臺、桌上、牆邊）：不佔格子，走近那個物件時接著讀 */
+  on: z.string().min(1).optional(),
+  talk: z.array(z.string().min(1).max(120)).min(1).max(3).optional(),
+  /** 牆上寫著大字的建築，改寫成什麼：strike 是把原來的字劃掉、旁邊寫新的；沒有 strike 是在底下添一行小炭字 */
+  wall: z.object({ text: z.string().min(1).max(12), strike: z.boolean().optional() }).optional(),
+  /** 新圖：「代號：要畫什麼」，圖放 assets/map/traces/<代號>.webp，還沒畫好前先用 sprite。現成的圖合用就寫 null */
+  art: z.string().regex(/^[a-z0-9-]+：./).nullable().optional(),
+}).superRefine((t, ctx) => {
+  const bad = (message: string) => ctx.addIssue({ code: 'custom', path: ['id'], message: `${t.id}：${message}` });
+  if ((t.kind === 'prop' || t.kind === 'npc') && !(t.sprite && t.name && t.at && t.talk)) bad('要寫 sprite、name、at 與 talk');
+  if ((t.kind === 'swap' || t.kind === 'move') && !t.replaces) bad('要寫 replaces');
+  if (t.kind === 'move' && !t.at) bad('要寫新的位置 at');
+  if (t.kind === 'swap' && !t.sprite && !t.talk) bad('至少要換圖或換話');
+  if (t.wall && t.kind !== 'swap') bad('只有 swap 可以改牆上的字');
+  if (t.ending && t.from.startsWith('stage:')) bad('階段沒有結局');
+});
+export type Trace = z.infer<typeof traceSchema>;
+/** 一個地方四階的樣子，與每件事留下的痕跡 */
+export const traceFileSchema = z.object({
+  zone: z.string().min(1),
+  stages: z.array(z.object({ share: z.number().min(0).max(1), text: z.string().min(1).max(80), see: z.array(z.string().min(1)).min(1) })).length(4),
+  traces: z.array(traceSchema).min(1),
+}).superRefine((f, ctx) => {
+  f.stages.forEach((s, i) => { if (i ? s.share <= f.stages[i - 1]!.share : s.share !== 0) ctx.addIssue({ code: 'custom', path: ['stages', i], message: '門檻要從 0 開始，一階比一階高' }); });
+  const seen = new Set<string>(); for (const t of f.traces) { if (seen.has(t.id)) ctx.addIssue({ code: 'custom', path: ['traces'], message: `痕跡代號重複：${t.id}` }); seen.add(t.id); }
+});
+export type TraceFile = z.infer<typeof traceFileSchema>;
 
 // ── 長路上的路邊故事（docs/long-roads.md）──────────────────────
 

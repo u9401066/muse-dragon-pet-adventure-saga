@@ -1,0 +1,21 @@
+{
+ "zone": "everlight",
+ "stages": [
+  {"share": 0, "text": "城裡比平常安靜。招牌還掛著，上面的字卻淡得看不見了。", "see": ["布告板上是一張一張的白紙", "店門半開，夥計站在門口認招牌", "孩子坐在學徒庭的臺階上，書攤在腿上", "塔頂的燈亮著"]},
+  {"share": 0.34, "text": "有人拿著炭筆，把自己那條街的名字重新描了一遍。", "see": ["燭火商鋪的招牌補了半邊", "水井旁邊排著提桶的人", "孩子拿石子在地上寫自己的名字", "早課的鐘照常響"]},
+  {"share": 0.67, "text": "城門口來了外地的車。趕車的人說得出自己是從哪裡來的。", "see": ["城牆上晾著一排洗好的斗篷", "布告板釘了三層紙", "麵包店天沒亮就有香味", "孩子圍著趕車的人問路上的事", "塔窗多亮了兩扇"]},
+  {"share": 1, "text": "天黑了，城門還沒關。守門的人說，再等一下，後面還有人。", "see": ["每一塊招牌都看得見字", "廣場上擺了長凳，坐著五個鎮來的人", "花盆從藥草鋪一路排到水井", "孩子在燈下念布告給老人聽", "塔窗一扇一扇，全亮著"]}
+ ],
+ "traces": [
+  {"id": "tr-eggshell", "from": "done:ch-g0-last-line", "kind": "prop", "sprite": "stone", "name": "門縫下的蛋殼", "at": [7, 4], "size": [1, 1], "on": "tower", "talk": ["一小片蛋殼，用石子圍了一圈，免得有人踩到。", "「它好小。」幼龍把一隻腳放進去比一比，放不下了。"], "art": "eggshell：一小片銀白的龍蛋殼，巴掌大，內側泛著微光，旁邊用小石子圍了一圈（1×1 格）"},
+  {"id": "tr-name-roll", "from": "done:ch-g0-last-line", "kind": "prop", "sprite": "detail-name-list", "name": "寫滿名字的長紙", "at": [4, 1], "size": [1, 1], "room": "classroom", "talk": ["紙上全是名字：井的、街的、奶奶的、一隻貓的。", "最底下捲起來，還沒有寫。老師說，紙不夠長，再接就是了。"], "art": "name-roll：從牆上垂下來的長羊皮紙，一行一行都是不同筆跡的短墨線，紙尾還捲著（1×1 格）"},
+  {"id": "tr-chalk-names", "from": "stage:1", "kind": "prop", "sprite": "tally", "name": "地上的名字", "at": [7, 14], "size": [1, 1], "talk": ["石板上寫滿孩子的名字，一人一塊石板。下雨就沒有了。雨停了，再寫一次。"], "art": "chalk-game：石板地上用粉筆畫的跳格子，旁邊放一顆扁石頭（貼地，不擋視線）（1×1 格）"},
+  {"id": "tr-shop-lamp", "from": "stage:1", "kind": "prop", "sprite": "lamp-lit", "name": "商鋪的提燈", "at": [14, 8], "size": [1, 1], "on": "shop-house", "talk": ["燭匠把一盞提燈掛在屋簷下。「還沒天黑，」他說，「先讓它練習練習。」"], "art": "hanging-lantern-iron：鐵框提燈掛在牆上伸出的鐵鉤上，裡面一截燭火（西式，不是紙燈籠）（1×1 格）"},
+  {"id": "tr-cloaks-dry", "from": "stage:2", "kind": "prop", "sprite": "fishrack", "name": "晾著的斗篷", "at": [10, 19], "size": [1, 1], "on": "gate-wall-b", "talk": ["五件斗篷晾在城牆上，沾著五種顏色的泥。燕子從最大的那一件底下飛過去。"], "art": "laundry-line：兩根木樁拉一條麻繩，夾著床單和襪子，衣角往右飄（1×1 格）"},
+  {"id": "tr-bread-queue", "from": "stage:2", "kind": "npc", "sprite": "woman", "name": "葛溫妮", "at": [5, 13], "size": [1, 1], "talk": ["「天沒亮就聞到了。」她抱著空籃子，「我家在城的另一頭，鼻子比腳先到。」"], "art": null},
+  {"id": "tr-carter-jo", "from": "stage:2", "kind": "npc", "sprite": "man", "name": "喬斯林", "at": [11, 18], "size": [1, 1], "talk": ["「從石磨鎮來的。」他每遇到一個人，都要說一遍，「以前有人問，我只能說，從那邊。」"], "art": null},
+  {"id": "tr-square-bench", "from": "stage:3", "kind": "prop", "sprite": "detail-door-bench", "name": "廣場的長凳", "at": [12, 14], "size": [2, 1], "talk": ["長凳上坐過五個鎮的人，坐出五個不一樣的凹痕。"], "art": "evening-bench：靠牆的木長凳，上面放一個坐墊和一只喝到一半的木杯（2×1 格）"},
+  {"id": "tr-academy-flags", "from": "stage:3", "kind": "prop", "sprite": "detail-pass-cloth", "name": "學徒庭的彩旗", "at": [2, 7], "size": [2, 1], "on": "school", "talk": ["旗子是孩子們自己縫的，沒有兩面一樣大。最歪的那一面，掛在正中間。"], "art": "bunting：一條繩子拉著七、八面三角小布旗，緋紅、深藍、舊金相間，微微飄動（2×1 格）"},
+  {"id": "tr-herb-pots", "from": "stage:3", "kind": "prop", "sprite": "detail-window-pot", "name": "一路的花盆", "at": [12, 12], "size": [1, 1], "on": "herb-house", "talk": ["每一盆都插著一塊小木片，寫著草的名字。茉莉走過去，一盆一盆念，一個也沒有停下來想。"], "art": "flower-pots：兩只陶盆，一高一矮，開著小黃花（1×1 格）"}
+ ]
+}

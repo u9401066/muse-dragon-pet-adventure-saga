@@ -1,14 +1,34 @@
 /** 現在該做什麼：目標、標記、線索與下一站。只從存檔推算，不碰畫面 */
-import type { Zone } from '../content/schema.ts';
+import type { Zone, ZoneObject } from '../content/schema.ts';
 import { objectsOf, present } from '../engine/map.ts';
+import { activeTraces, leaveTraces, shareOf, stageOf } from '../engine/trace.ts';
+import { questZones } from '../content/catalog.ts';
 import { actOf, beatOf, dress, nextStop, onOffer, partsDone, stateOf, trackedOf } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
-import { journey, quests, zoneById } from './content.ts';
+import { journey, quests, traceFiles, zoneById } from './content.ts';
 import type { Pin } from './world/ZoneScene.ts';
 
 type Progress = SaveData['progress'];
 /** 這個地區現在該擺出來的東西：主線解開前後不同，支線也會添上人和物件 */
-export const viewOf = (z: Zone, p: Progress): Zone => dress(present(z, !!p.story[z.story]?.ending), onOffer(quests, p), p);
+export const viewOf = (z: Zone, p: Progress): Zone => {
+  const offer = onOffer(quests, p), goal = z.beats[p.story[z.story]?.beat ?? 0];
+  const busy = new Set([...(goal ? [goal.object] : []), ...offer.filter((q) => q.zone === z.id && stateOf(q, p) !== 'done').flatMap((q) => { const b = beatOf(q, p); return b ? [b.object] : []; })]);
+  return leaveTraces(dress(present(z, !!p.story[z.story]?.ending), offer, p), townOf(z, p)?.traces ?? [], busy);
+};
+const TOWN_QUESTS = questZones.map((q) => ({ questId: q.id, zone: q.zone }));
+const SAW = (id: string) => `saw:${id}`;
+/** 還沒走近看過的痕跡，依擺著它的物件分 */
+export const freshIn = (shown: Zone, p: Progress): string[] => objectsOf(shown).filter((o) => tracesAt(o).some((id) => !p.flags.includes(SAW(id)))).map((o) => o.id);
+/** 這個物件身上的痕跡 */
+export const tracesAt = (o: ZoneObject): string[] => [...(o.id.startsWith('tr-') ? [o.id] : []), ...(o.changed ? [`${o.id}~${o.sprite}`] : []), ...(o.left ?? []).map((t) => t.id)];
+export const sawFlags = (o: ZoneObject, p: Progress): string[] => tracesAt(o).map(SAW).filter((f) => !p.flags.includes(f));
+/** 這個地方現在第幾階、留下了哪些痕跡；還沒下載或還沒寫的是 undefined */
+export const townOf = (z: Zone, p: Progress) => {
+  const file = traceFiles.find((t) => t.zone === z.id);
+  if (!file) return undefined;
+  const stage = stageOf(file, shareOf(z, TOWN_QUESTS, p));
+  return { stage, text: file.stages[stage]!.text, traces: activeTraces(file, p, stage) };
+};
 export const completedOf = (p: Progress) => Object.keys(p.story).filter((id) => p.story[id]?.ending);
 
 export function aimsOf(save: SaveData, zone: Zone) {

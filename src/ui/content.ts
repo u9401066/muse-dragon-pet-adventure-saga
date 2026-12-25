@@ -12,7 +12,7 @@ import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import { files as zoneFiles } from '../content/maps/index.ts';
 import type { Pack } from '../content/pack.ts';
-import { findFileSchema, foeFileSchema, haggleFileSchema, heartFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema, type Foe, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type RoadTale, type StoryChapter, type StoryNode, type Zone } from '../content/schema.ts';
+import { findFileSchema, foeFileSchema, haggleFileSchema, heartFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Foe, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
 import setJson from '../content/sets.json';
 import shopJson from '../content/shops.json';
 import type { Difficulty } from '../engine/battle.ts';
@@ -39,6 +39,8 @@ export const quests: Quest[] = [];
 export const scripts: (StoryChapter | Quest | RoadTale)[] = [];
 /** 長路上的路邊故事 */
 export const tales: RoadTale[] = [];
+/** 每個地方四階的樣子，與每件事留下的痕跡 */
+export const traceFiles: TraceFile[] = [];
 /** 一條長路的十個路口：第幾個路口是哪個故事，還沒寫的是 undefined */
 /** 小站的故事；還沒寫的是 undefined */
 export const taleIn = (station: string) => roadTales.find((t) => t.station === station);
@@ -156,7 +158,8 @@ export function addPack(raw: Pack): void {
   const b = raw.banks.map((e) => questionFileSchema.parse(e)).filter((e) => !banks.some((o) => o.grade === e.grade && o.subject === e.subject && o.questions[0]?.id === e.questions[0]?.id)).map((e) => ({ ...e, questions: e.questions.filter((x) => x.status === 'published') }));
   const r = raw.readings.map((e) => readingSchema.parse(e)).filter((e) => e.status === 'verified' && !readings.some((o) => o.readingId === e.readingId));
   const w = raw.tales.map((e) => roadTaleSchema.parse(e)).filter((e) => e.status === 'published' && !tales.some((o) => o.taleId === e.taleId));
-  stories.push(...s); quests.push(...q); tales.push(...w); scripts.push(...s, ...q, ...w); banks.push(...b); readings.push(...r);
+  const m = raw.traces.map((e) => traceFileSchema.parse(e)).filter((e) => !traceFiles.some((o) => o.zone === e.zone));
+  traceFiles.push(...m); stories.push(...s); quests.push(...q); tales.push(...w); scripts.push(...s, ...q, ...w); banks.push(...b); readings.push(...r);
   b.forEach(indexBank); r.forEach(indexReading);
   for (const e of [...s, ...q, ...w]) { indexScript(e); indexHeard(e); }
 }

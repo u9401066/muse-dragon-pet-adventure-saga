@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import type { Pack } from '../src/content/pack.ts';
 
 const root = resolve(import.meta.dir, '..');
-export const LISTS = ['readings', 'story', 'quests', 'maps', 'goods', 'roads'] as const;
+export const LISTS = ['readings', 'story', 'quests', 'maps', 'goods', 'roads', 'traces'] as const;
 export const indexOf = (dir: (typeof LISTS)[number]): string => {
   const files = readdirSync(`${root}/src/content/${dir}`).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).sort();
   const name = (f: string) => f.replace('.json', '').replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
@@ -40,17 +40,18 @@ export const catalogIndex = (): string => {
 };
 /** 分包：每個地區一包（主線＋支線），每個年級一包（題庫＋書庫） */
 export const packsOf = (): Record<string, Pack> => {
-  const packs: Record<string, Pack> = {}, at = (id: string) => (packs[id] ??= { stories: [], quests: [], banks: [], readings: [], tales: [] });
+  const packs: Record<string, Pack> = {}, at = (id: string) => (packs[id] ??= { stories: [], quests: [], banks: [], readings: [], tales: [], traces: [] });
   const zones = jsons('src/content/maps'), live = (x: Loose) => x.status === 'published';
   for (const s of jsons('src/content/story').filter(live)) { const z = zones.find((e) => e.story === s.chapterId); if (z) at(z.id!).stories.push(s); }
   for (const q of jsons('src/content/quests').filter(live)) if (packs[q.zone!]) at(q.zone!).quests.push(q);
+  for (const t of jsons('src/content/traces')) if (packs[t.zone!]) at(t.zone!).traces.push(t);
   for (const b of jsons('data/questions')) at(`grade-${b.grade}`).banks.push(b);
   for (const r of jsons('src/content/readings')) if (r.status === 'verified') at(`grade-${r.grade}`).readings.push(r);
   for (const t of jsons('src/content/roads').filter(live)) at(`road-${t.region}`).tales.push(t);
   return packs;
 };
-/** 圖放進資料夾就會自動登記：物品 item-<id>、立繪 <人物>-<表情>、頭像 avatars/<人物>、戰鬥背景 battle/<地圖編號>、劇情插圖 scenes/<章節編號>--<節點>、地圖立牌 map/npc-<代號>[-side|-back]、龍的外觀 battle/looks/<外觀>-<姿勢> */
-const ART = [['ROAD', 'ref/expedition', /^([a-z0-9-]+)\.webp$/], ['LANDMARK', 'ref/expedition/muse', /^(r\d-\d\d)\.webp$/], ['STATION', 'maps/stations', /^([a-z0-9-]+)\.webp$/], ['AVATARS', 'avatars', /^([a-z0-9-]+)\.webp$/], ['ITEM', 'items', /^item-([a-z0-9-]+)\.webp$/], ['PORTRAIT', 'portraits', /^([a-z0-9-]+-[a-z0-9]+)\.webp$/], ['BACKDROP', 'battle', /^([a-z0-9-]+)\.webp$/], ['SCENE', 'scenes', /^((?:ch|q|m|w)[a-z0-9-]+--[a-z0-9]+)\.webp$/], ['NPC', 'map', /^npc-([a-z0-9-]+)\.webp$/], ['FORM', 'dragon/forms', /^([a-z-]+)\.webp$/], ['ICON', 'icons', /^([a-z-]+)\.webp$/], ['LIFE', 'maps/life', /^([a-z0-9-]+)\.webp$/], ['WORN', 'battle/worn', /^([a-z0-9-]+)\.webp$/], ['LOOK', 'battle/looks', /^([a-z]+-(?:idle|breath|hurt))\.webp$/]] as const;
+/** 圖放進資料夾就會自動登記：物品 item-<id>、立繪 <人物>-<表情>、頭像 avatars/<人物>、戰鬥背景 battle/<地圖編號>、劇情插圖 scenes/<章節編號>--<節點>、地圖立牌 map/npc-<代號>[-side|-back]、龍的外觀 battle/looks/<外觀>-<姿勢>、任務留下的東西 map/traces/<代號> */
+const ART = [['TRACE', 'map/traces', /^([a-z0-9-]+)\.webp$/], ['ROAD', 'ref/expedition', /^([a-z0-9-]+)\.webp$/], ['LANDMARK', 'ref/expedition/muse', /^(r\d-\d\d)\.webp$/], ['STATION', 'maps/stations', /^([a-z0-9-]+)\.webp$/], ['AVATARS', 'avatars', /^([a-z0-9-]+)\.webp$/], ['ITEM', 'items', /^item-([a-z0-9-]+)\.webp$/], ['PORTRAIT', 'portraits', /^([a-z0-9-]+-[a-z0-9]+)\.webp$/], ['BACKDROP', 'battle', /^([a-z0-9-]+)\.webp$/], ['SCENE', 'scenes', /^((?:ch|q|m|w)[a-z0-9-]+--[a-z0-9]+)\.webp$/], ['NPC', 'map', /^npc-([a-z0-9-]+)\.webp$/], ['FORM', 'dragon/forms', /^([a-z-]+)\.webp$/], ['ICON', 'icons', /^([a-z-]+)\.webp$/], ['LIFE', 'maps/life', /^([a-z0-9-]+)\.webp$/], ['WORN', 'battle/worn', /^([a-z0-9-]+)\.webp$/], ['LOOK', 'battle/looks', /^([a-z]+-(?:idle|breath|hurt))\.webp$/]] as const;
 export const artIndex = (): string => {
   const lists = ART.map(([name, dir, re]) => ({ name, dir, files: (existsSync(`${root}/assets/${dir}`) ? readdirSync(`${root}/assets/${dir}`) : []).flatMap((f) => { const key = re.exec(f)?.[1]; return key ? [{ f, key }] : []; }).sort((a, b) => (a.f < b.f ? -1 : 1)) }));
   const imports = lists.flatMap((l) => l.files.map(({ f }, i) => `import ${l.name.toLowerCase()}${i} from '../../assets/${l.dir}/${f}';\n`)).join('');

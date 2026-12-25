@@ -62,6 +62,7 @@
 - [docs/small-map.md](docs/small-map.md) — 小地圖設計：怎麼讓城鎮有 RPG 感
 - [docs/items.md](docs/items.md) — 物品、裝備與商店規則
 - [docs/world-map.md](docs/world-map.md) — 大地圖設計與王國全圖
+- [docs/traces.md](docs/traces.md)：做完一件事，世界留下什麼看得見的東西
 - [docs/packs.md](docs/packs.md)：分包下載，走到哪一區才下載哪一區
 - [docs/balance.md](docs/balance.md)：戰鬥數值表，`bun run balance` 產生
 - [docs/play-ideas.md](docs/play-ideas.md)：玩法提案，以及挑戰失敗之後怎麼辦

@@ -5,13 +5,14 @@ import { readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
 import { roadTales } from '../src/content/catalog.ts';
-import { itemById, kingdom, quests, zones } from '../src/ui/content.ts';
+import { traceFiles, itemById, kingdom, quests, zones } from '../src/ui/content.ts';
 import { STATION } from '../src/ui/art-list.ts';
 import { stations } from '../src/ui/realm.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
-import { bodyOf, partySheets, SHEETS, suitSheets, zoneSheets } from '../src/ui/world/props.ts';
+import { artOf } from '../src/engine/trace.ts';
+import { bodyOf, partySheets, settle, SHEETS, suitSheets, zoneSheets } from '../src/ui/world/props.ts';
 
 const root = resolve(import.meta.dir, '..', 'assets');
 const LAND_FILES = LAND_ART.map((k) => resolve(roadFile(k)));
@@ -25,7 +26,7 @@ export function artPacks(): Record<string, string[]> {
   const party = new Set([...partySheets(), ...suitSheets()]), where = new Map<string, Set<string>>();
   for (const z of zones) {
     const objects = [...z.objects, ...(z.rooms ?? []).flatMap((r) => r.objects), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])];
-    for (const key of zoneSheets([...sceneryKeys(z.id), ...objects.flatMap((o) => [o.sprite, bodyOf(o)])])) where.set(key, (where.get(key) ?? new Set()).add(z.id));
+    for (const key of zoneSheets([...sceneryKeys(z.id), ...objects.flatMap((o) => [o.sprite, bodyOf(o)]), ...(traceFiles.find((f) => f.zone === z.id)?.traces ?? []).flatMap((x) => (x.sprite ? [settle(artOf(x))] : []))])) where.set(key, (where.get(key) ?? new Set()).add(z.id));
   }
   const pack = new Map<string, string>();
   for (const [key, s] of Object.entries(SHEETS)) {
