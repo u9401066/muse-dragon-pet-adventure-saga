@@ -917,3 +917,42 @@
 | `portraits/dugan-neutral.webp` | C6 杜根・平常半身立繪 | 958×1024 WebP，透明背景 | 143544 | `3e4b84c8df0f4147dc5fbf01beb17e7a543dd17486382e70fc6c9497302051c8` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，光頭黑鬚、皮圍裙與馬蹄鐵，左上暖光 |
 | `portraits/finn-neutral.webp` | C6 芬恩・平常半身立繪 | 1024×1005 WebP，透明背景 | 181572 | `1f528b715d48b0eec68830bfde40e2c605bca9d452c61d238b04be87952338e7` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，橘紅頭巾、銅耳環、靛藍衣與木貨架，左上暖光 |
 | `portraits/hunter-neutral.webp` | C6 沃恩・平常半身立繪 | 954×1024 WebP，透明背景 | 156172 | `43a37dcf7c5276ec3635d41d8b8efe8ace53beaa1ed7c6d76c8d00176108c50f` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，灰白短鬍、綠色斗篷與軟布寬帽，左上暖光 |
+| `maps/depth/signpost.webp` | 王國行走圖，岔路木牌 | 178×228 WebP，透明背景 | 15554 | `59117f5fa3255c6018c70d31b596aad09d32e95769509d29511b4967a925e193` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，岔路木牌 |
+| `maps/depth/waystone.webp` | 王國行走圖，羅盤指路石 | 172×228 WebP，透明背景 | 15686 | `eec87e9bbaaed140f49cd95150b5bb7d006f301dd89fb8407ead8b6c05f6da54` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，羅盤指路石 |
+| `maps/depth/cairn.webp` | 王國行走圖，紅旗石堆 | 194×228 WebP，透明背景 | 14914 | `9a3e00236693e5869c05410c45dd25e118955f751069be8e297f321613ef941e` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，紅旗石堆 |
+| `maps/depth/lantern.webp` | 王國行走圖，驛路油燈 | 160×228 WebP，透明背景 | 15830 | `7a66aa896df62d39e88bbf88b9f4978f76c69489e8dc2e50b3a28576e65f650e` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，驛路油燈 |
+| `maps/depth/shelter.webp` | 王國行走圖，歇腳亭 | 222×206 WebP，透明背景 | 21170 | `a37053fc37bb0a232642c6b90a8e3c9dfb99ee5e1f8b0033a03c467f3f17fb59` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，歇腳亭 |
+| `maps/depth/arrow.webp` | 王國行走圖，百合指路石 | 174×228 WebP，透明背景 | 16570 | `a015fcbdc6f3e6344041861a4e471d46068dad468af5eb22a8d11941f4484978` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，百合指路石 |
+| `maps/depth/cypress.webp` | 王國行走圖，臺灣紅檜 | 222×224 WebP，透明背景 | 27624 | `bbc2abff47b5b26edbd2055937976401afd1b6c0f281f3355c8d1d76bd83dad3` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，臺灣紅檜 |
+| `maps/depth/basalt.webp` | 王國行走圖，六角玄武岩 | 214×228 WebP，透明背景 | 20494 | `4c68adc16ac4588e0ee233cb6feda1786a7b7246348f8b1d87972f3291154436` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，六角玄武岩 |
+| `maps/depth/fir.webp` | 王國行走圖，高山冷杉 | 208×228 WebP，透明背景 | 24432 | `4e539e60e360c570c6070c02f0721662016506dee0538f5454fe049afdccd8dd` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，高山冷杉 |
+| `maps/depth/stone-bridge.webp` | 王國行走圖，青苔石橋 | 306×136 WebP，透明背景 | 18598 | `127830dce11a6c01711cb84f0e594d131eb15a565472377b48e11e614c5b880b` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，青苔石橋 |
+| `maps/depth/rope-bridge.webp` | 王國行走圖，繩欄木橋 | 306×136 WebP，透明背景 | 17482 | `c768bae66e264f64519ff3fde26d2053d45d6b2b40ba01fe3297be1345dfd7fb` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，繩欄木橋 |
+| `maps/depth/arch-bridge.webp` | 王國行走圖，石拱橋 | 302×314 WebP，透明背景 | 21554 | `8da252d6c54cc9d374f973256334d8c215073c4516731e8c3f5e32133d3ad5e7` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，石拱橋 |
+| `maps/depth/plank-bridge.webp` | 王國行走圖，斜木橋 | 298×314 WebP，透明背景 | 21278 | `3aca40a982697d2de921c0f4900ad9f98cb8321483f46baf96b8f2fb8b9f435f` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，斜木橋 |
+| `maps/depth/seven-wells.webp` | 王國行走圖，七井礦場 | 356×364 WebP，透明背景 | 45320 | `2d11d0be86a3a486c6a48ed7e8534f845188d98048861dc657f4422ec3688c0f` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，七井礦場 |
+| `maps/depth/parchment-mill.webp` | 王國行走圖，羊皮紙坊 | 356×312 WebP，透明背景 | 46080 | `a25fd6bdf9369450c4f0108aa519b05eba206450b6c74fda215377d018256613` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，羊皮紙坊 |
+| `maps/depth/chime-watch.webp` | 王國行走圖，風鈴哨塔 | 332×366 WebP，透明背景 | 40888 | `666cbab2f634d75813cdb0832b080c42aa1865126242a77a090502594dca235a` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，風鈴哨塔 |
+| `maps/depth/cloud-pasture.webp` | 王國行走圖，雲上牧場 | 350×366 WebP，透明背景 | 55654 | `31d4f66d9274fd0fe35eb5e3ce87de018fc68d4a4fc2c47a33358334db635353` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，雲上牧場 |
+| `maps/depth/east-post.webp` | 王國行走圖，東境哨站 | 356×344 WebP，透明背景 | 41252 | `0750bbd96c35db7425dc7fdf792696dce54e159275e64537c6f60166e46093ab` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，東境哨站 |
+| `maps/depth/old-ferry.webp` | 王國行走圖，舊渡口 | 356×314 WebP，透明背景 | 45386 | `9200e1bf82aa61e725b5d654281cf75ee66091823b4f9c1ff0a26d7dad1c0124` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，舊渡口 |
+| `maps/depth/east-bridge.webp` | 王國行走圖，東橋遺址 | 356×312 WebP，透明背景 | 48566 | `97009de5550267f9b9924994a394d692cb009782b2d269bfb546f701835ffe1d` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，東橋遺址 |
+| `maps/depth/glass-lake.webp` | 王國行走圖，玻璃匠村 | 356×354 WebP，透明背景 | 50268 | `e7f427e0c8d865bd498fb7c17520d21b5a80861b2b35e94f65fd7d2271acf7ec` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，玻璃匠村 |
+| `maps/depth/knights.webp` | 王國行走圖，騎士校場 | 356×350 WebP，透明背景 | 47556 | `237d2bb38a04d44bd7ff6d6f11171af3099fe05259493d9adb9ef903d620b4fd` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，騎士校場 |
+| `maps/depth/book-tower.webp` | 王國行走圖，書塔 | 348×386 WebP，透明背景 | 63808 | `37fb7f5678a84cc6a91cfcbceedcfafd56ba9a8f3d82578cea23ceb2cc79b6e6` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，書塔 |
+| `maps/depth/scale-tower.webp` | 王國行走圖，衡塔 | 362×386 WebP，透明背景 | 43724 | `c6a25dd3df48383db185edd633aef701fc285e9ded166bd83f03aeb9047fe7bf` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，衡塔 |
+| `maps/depth/star-tower.webp` | 王國行走圖，星塔 | 330×386 WebP，透明背景 | 37034 | `43bdc8ef5aefc093a3e48177631c947c2199a617c59d87d8a3e6599aa377a173` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，星塔 |
+| `maps/depth/road-tower.webp` | 王國行走圖，路塔 | 316×386 WebP，透明背景 | 40494 | `c6c8cb2f5dfdb858adabb8bb0c9e7a27cc38b28beae79ad00756c3d540226669` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，路塔 |
+| `maps/depth/tide-tower.webp` | 王國行走圖，潮塔 | 356×386 WebP，透明背景 | 38612 | `f4669dd78a125f487b6e774cdd47bdeaea772e2950d6798a731147869d3d301f` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，潮塔 |
+| `maps/depth/lantern-street.webp` | 王國行走圖，燭匠街 | 370×386 WebP，透明背景 | 47590 | `83b1ea4efc51b88d6e6459ea49476cb1ac09e3f62f3677d7127422819e5c836e` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，燭匠街 |
+| `maps/depth/evening-bell.webp` | 王國行走圖，晚鐘號 | 332×386 WebP，透明背景 | 54752 | `bae3429f5059fd42a1c4b33e6f1f95ca80f9b34e2c97a0d115c94ef3959eacbd` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，晚鐘號 |
+| `maps/depth/turnback-reef.webp` | 王國行走圖，回頭礁 | 376×386 WebP，透明背景 | 46672 | `22b4882cf751afdfd74446baaad7aaf36b82451f17409e45b8e4e07f1e6dd839` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，回頭礁 |
+| `maps/depth/summit.webp` | 王國行走圖，銀脊群峰 | 376×382 WebP，透明背景 | 47144 | `2031ed076a79d0654b21d1b6986d2ee1b18860b1f75b821772d9e13b021ca111` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，銀脊群峰 |
+| `maps/depth/castle.webp` | 大地圖行走・長明城 | 512×376 WebP，透明背景 | 71454 | `75e9cfc0288d7db59f797c703eeb71e5efa88ae3ca050a14042e1068c99926f9` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，五座紅頂塔、長明塔火與城牆，左上光，底端錨點 0.97 |
+| `maps/depth/millstone.webp` | 大地圖行走・石磨鎮 | 480×348 WebP，透明背景 | 63560 | `2773ba891a21f28bf28f7d0aacbcca6f92cdd6bba5831691a86422094a584c80` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，木桁磨坊、大水輪與圓頂糧倉，左上光，底端錨點 0.97 |
+| `maps/depth/crossroads-inn.webp` | 大地圖行走・岔路旅店 | 480×364 WebP，透明背景 | 71244 | `604dc0836a89f569fe42c2daf92c4bad4e9720c6b29c6b7921768a55124983ff` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，雙層木樓、六孔路標與門燈，左上光，底端錨點 0.97 |
+| `maps/depth/three-lamps-harbor.webp` | 大地圖行走・三燈港 | 480×320 WebP，透明背景 | 51790 | `dde878da315bf08ca0dc30e4ae22c5f4b4a33c6e5f508b380b6f1e1b1db7a38d` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，棧橋三燈兩亮一暗、漁網與繫舟，左上光，底端錨點 0.97 |
+| `maps/depth/silent-granary.webp` | 大地圖行走・無聲穀窖 | 480×316 WebP，透明背景 | 58440 | `39e9f6b2b19a899c03c053dfead2e61324025837c582df14854152384efbbf93` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，山腹石拱、閉合的雙門和麻袋，左上光，底端錨點 0.97 |
+| `maps/depth/thunder-cliff.webp` | 大地圖行走・雷痕崖 | 480×360 WebP，透明背景 | 62096 | `320f50b77bd897934b82fefbc0e40855114afb580bebf1475dc8a305f718a8ee` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，雪崖、白色雷痕與劈裂枯樹，左上光，底端錨點 0.97 |
+| `maps/depth/sealed-library.webp` | 大地圖行走・封印書庫 | 480×380 WebP，透明背景 | 70248 | `b0523ff0374b4fc84c292d55a41b406aaa05cff9b8c7bcf5cd0e74d2a38eb33c` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，尖拱石造書庫與交叉門鍊，左上光，底端錨點 0.97 |
+| `maps/depth/practice.webp` | 大地圖行走・學徒庭 | 400×300 WebP，透明背景 | 44186 | `b2f1af5b54c31848ae036968a715c457c912a24a1691a1ec74772e3aebeaaec1` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，圍欄草靶與紅旗，左上光，底端錨點 0.97 |
