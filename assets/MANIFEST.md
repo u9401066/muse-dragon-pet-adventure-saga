@@ -1999,3 +1999,7 @@
 | `portraits/odden-surprised.webp` | 歐登對話立繪，驚訝 | 983×1024 WebP | 121882 | `bfe547eb0ecd4c52c752eb59c4df580dd86faf61777e2723e612e0ab72c6f438` | ImageGen 原創、ImageMagick 製版。依 npc-list.md 的 odden 衣著、年紀與隨身物，歐登對話立繪，驚訝，中古奇幻寫實油彩，左上光、透明背景 |
 | `portraits/tavi-determined.webp` | 塔維對話立繪，堅定 | 983×1024 WebP | 124648 | `b94f052b27c84c470b76bfc9546bb669b957984019baad92761b7470fd616f79` | ImageGen 原創、ImageMagick 製版。依 npc-list.md 的 tavi 衣著、年紀與隨身物，塔維對話立繪，堅定，中古奇幻寫實油彩，左上光、透明背景 |
 | `portraits/tavi-neutral.webp` | 塔維對話立繪，平常 | 983×1024 WebP | 121174 | `ec6a05104df258b58bc9453b6b33cda19e419987ab4d51fd266c88b688c146a3` | ImageGen 原創、ImageMagick 製版。依 npc-list.md 的 tavi 衣著、年紀與隨身物，塔維對話立繪，平常，中古奇幻寫實油彩，左上光、透明背景 |
+| `scenes/ch-g3-millstone-wall--n02.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 219780 | `458ccc59657418b01c551005125b483bd5ebfb19e0efd8d845032929d68b1815` | ImageGen 原創、Sharp 製版。破曉前，湯瑪攀木梯在石牆上描一筆，墨沿石縫下淌 |
+| `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
+| `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
+| `scenes/ch-g3-millstone-wall--n13d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 214056 | `280665203045061b3a1ad2f6617449ff191b4a5a84795a520c8655c343975905` | ImageGen 原創、Sharp 製版。夜裡湯瑪在燭光下準備再寫一封信，窗外水車映月 |
