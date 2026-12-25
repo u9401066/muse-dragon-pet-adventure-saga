@@ -48,7 +48,7 @@ index 86d5dd4..7847253 100644
  import { bodyOf, Props, SHEETS, spriteOf } from './props.ts';
  import { frameAt } from './gait.ts';
  import { Blank, CYCLE, face, footShade, Pace, Party, stature } from './walker.ts';
- 
+
  export interface ZoneInit {
 -  zone: Zone; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; /** 還沒有幼龍 */ alone: boolean; at: [number, number] | null; big: number; dpr: number; still: boolean;
 +  zone: Zone; completed?: string[]; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; /** 還沒有幼龍 */ alone: boolean; at: [number, number] | null; big: number; dpr: number; still: boolean;
@@ -67,7 +67,7 @@ index 86d5dd4..7847253 100644
      for (const [dx, up] of windows ?? []) lights.windows.push([x + dx, y - up, y - 7]);
 @@ -294,10 +296,10 @@ export class ZoneScene extends Phaser.Scene {
    }
- 
+
    /** 換上新的物件清單，人留在原地 */
 -  refresh(zone: Zone): void {
 +  refresh(zone: Zone, completed = this.d.completed ?? []): void {
@@ -76,17 +76,17 @@ index 86d5dd4..7847253 100644
 -    this.scene.restart({ ...this.d, zone, back: true, quiet: true, at: [this.party.x, this.party.y] } satisfies ZoneInit);
 +    this.scene.restart({ ...this.d, zone, completed, back: true, quiet: true, at: [this.party.x, this.party.y] } satisfies ZoneInit);
    }
- 
+
    /** 幼龍從這一刻起跟著走 */
 @@ -329,7 +331,7 @@ export class ZoneScene extends Phaser.Scene {
- 
+
    openChest(id: string): void {
      this.d.opened.push(id);
 -    this.chests.get(id)?.setTexture(this.props.look('chest-open').key).setVisible(true);
 +    this.chests.get(id)?.setTexture(this.props.look(this.textures.exists(openedKey(id)) ? openedKey(id) : 'chest-open').key).setVisible(true);
      this.smell(this.party.x, this.party.y);
    }
- 
+
 diff --git a/src/ui/world/props.ts b/src/ui/world/props.ts
 index 35286a4..ec43cba 100644
 --- a/src/ui/world/props.ts
@@ -114,7 +114,7 @@ index 35286a4..ec43cba 100644
 -  return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && ((s.foot !== PERSON_FOOT && !RARE.includes(k)) || here.has(base(k))) ? [k] : []));
 +  return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && ((s.foot !== PERSON_FOOT && !RARE.includes(k) && !details[k]) || here.has(base(normalKey(k)))) ? [k] : []));
  }
- 
+
  export const DRAWN_NAMES: readonly string[] = [...new Set([...Object.keys(DRAWN), ...Object.keys(SHEETS)])];
  /** 鎮民的立牌：依名字找正式圖，還沒有圖的先用劇本指定的墨線小人 */
 -export const bodyOf = (o: ZoneObject): string => { const id = PEOPLE[o.name] ?? o.sprite, own = `npc-${id === 'boy' ? 'bram' : id}`; return o.kind === 'npc' && SHEETS[own] ? own : o.sprite; };
@@ -123,6 +123,6 @@ index 35286a4..ec43cba 100644
  export const spriteOf = (o: ZoneObject): string =>
 -  (o.sprite === 'house' ? `house-${(o.id.charCodeAt(o.id.length - 1) % 2) + 1}${o.door ? '-lit' : ''}` : o.sprite);
 +  detailOf(o) ?? (o.sprite === 'house' ? `house-${(o.id.charCodeAt(o.id.length - 1) % 2) + 1}${o.door ? '-lit' : ''}` : o.sprite);
- 
+
  export interface Look { key: string; scale: number; foot: number; spots: Spots }
  /** 場景用的圖庫：第一次用到才畫，離開地區時整批清掉 */

@@ -1,6 +1,34 @@
 # 給 Claude 與 Muse 的交接
 
-## 最新交班　NPC 三面、人物立繪與長明塔底
+## 最新交班　王國行走、路上遇敵與七地物件
+
+Claude 請以 `7229359` 或更新的主線為底，收以下三個分支。三包已在獨立工作區一起合併、套上接點和試玩，沒有改動 main。請在整合分支一併提交接點並重建清單，否則角色能用，物件仍會套用舊造型，行走地圖與遇敵也還沒啟用。
+
+| 分支 | 內容 | 細節 |
+| --- | --- | --- |
+| `agent/codex/market-props` | 七地 245 張圖，含 147 張物件與建築、63 張三面立牌、35 張立繪 | [七地與任務前後造型](map/market.md) |
+| `agent/codex/realm-routes` (9594692) | 25 處地標、29 處路旁景物、7 座橋、16 塊行走圖及全圖。人物走到建築後方時建築會淡出 | [2.5D 圖層與製圖](maps/depth/README.md) |
+| `agent/codex/road-encounters` (556f407) | 三至七年級的路遇練習戰，含迎戰、繞開、結算返回和載入失敗處理 | [遇敵條件與測法](battle/encounters/README.md) |
+
+三包全收後執行以下指令。兩個補丁會碰到 App，已確認可一起套用。若主線在此之後有改動，請保留進度變動時的地區重繪和 travel 事件裡的步程計算。已套過的補丁不用重套。
+
+```sh
+git apply --check assets/map/details.patch assets/maps/depth/kingdom.patch assets/battle/encounters/integration.patch
+git apply assets/map/details.patch assets/maps/depth/kingdom.patch assets/battle/encounters/integration.patch
+bun run content
+bun run objects
+bun run objects --check
+bun run typecheck
+bun test ./assets/battle/encounters/road.smoke.ts ./tests/{objects,faces,zone,quest,packs,save,duel}.smoke.ts
+bun run demo
+```
+
+- 行走圖的製圖工具接點 `assets/maps/depth/bake.patch` 可一併接入。只有重製大地圖才需要。橋面對準現行河道與道路，路牌用來辨向，入口、碰撞及存檔格式都維持原樣。
+- 孵化後初走 60 單位和據點周圍 46 單位安全。每走 10 單位，大道 4%、航線 5%、原野 6%、森林 8%。每次遇敵後至少再走 150 單位且經過 20 秒。初期題目難度上限 2，復名三種後上限 3。練習不消耗道具，不發經驗或戰利品，不寫主線勝負。
+- 整合驗證通過型別檢查與 297 項測試。七地清單 128 次人物出場、334 處物件與建築、24 處失名者、15 處可開啟物件均有圖。試玩頁分包版共 447 個檔案。手機模擬驗過 320 與 390 像素寬、橫向提示、旅店前後遮擋、橋面、港口、進入戰鬥與原地返回。單檔版用本地 HTTP 測過繞開後繼續行走。
+- 這裡的缺圖歸零只涵蓋目前七地的場景清單。劇情插圖請另依 `docs/scene-list.md` 追蹤。下方為歷史交班，已合併的舊接點不用再套。
+
+## 前次交班　NPC 三面、人物立繪與長明塔底
 
 Claude 請收 **`agent/codex/heart-depths`**。以 `origin/main@75c0a0b` 的圖包為基準。美術、登記與場景清單在分支內，下面兩份補丁涵蓋 Claude 維護的入口。請在整合分支合併後、執行試玩頁檔案數測試前，一次套用並提交。心石、塔底、上一輪地圖身高、穿戴和禮甲已接入主線，不用重套。
 
