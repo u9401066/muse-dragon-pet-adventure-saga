@@ -1726,3 +1726,11 @@
 | `ref/expedition/r2-09.webp` | 低語林・樹皮裡的紙 | 768×640 WebP | 104472 | `ac1a80784f036e365373686275b2cf60b0bf0304cc7a8bca3dc2b9b94c4a8b46` | ImageGen 原創、ImageMagick 製版。`w3-paper-from-bark`，中古奇幻半俯視地標，左上光，腳點 (384, 602)，透明去背 |
 | `ref/expedition/r2-10.webp` | 低語林・替字蓋的小塔 | 768×640 WebP | 71754 | `627e39e15ee4b2b19b35392bdfb3e790dd9b7360eb080d79158e9fc55b8f1897` | ImageGen 原創、ImageMagick 製版。`w5-the-little-tower-of-words`，中古奇幻半俯視地標，左上光，腳點 (384, 602)，透明去背 |
 | `ref/expedition/r2-02.webp` | 低語林・點滿白點的窗 | 768×640 WebP | 108980 | `81ee6fc5baa42d13358ad86517f66c497bba9ba6908ee7ba9a831e3da21cc546` | ImageGen 原創、ImageMagick 製版。`w3-dots-on-the-window`，中古奇幻半俯視地標，左上光，腳點 (384, 602)，透明去背 |
+| `map/errands/roof-mound.webp` | 東北角的小土坡 | 136×68 WebP，透明背景 | 5840 | `9d1819756f013fef37b6b7bfcdca2c3fa0a1fe5596e8e6078fe7c89607213eec` | ImageGen 原創、Sharp 製版。中古奇幻寫實微縮圖，半俯視、左上光，矮矮的赤土坡，草葉與蕨類 |
+| `map/errands/roof-mound-after.webp` | 土坡前的木樁 | 136×68 WebP，透明背景 | 5674 | `65080580c43dbb002c8208be1ee35ad82bbbde96ab32dda0a432ff5cdbcad859` | ImageGen 原創、Sharp 製版。中古奇幻寫實微縮圖，半俯視、左上光，同一土坡，前方多了低矮的木樁 |
+| `map/errands/keeper-book.webp` | 小妖的新帳本 | 74×123 WebP，透明背景 | 4222 | `500b757376c261992b300a743fb25b3b3364a0f00bd71309de45985b7d04f7e5` | ImageGen 原創、Sharp 製版。中古奇幻寫實微縮圖，半俯視、左上光，小木架上攤開的羊皮紙帳本，短墨線與書籤 |
+| `map/errands/glow-grass.webp` | 藏著綠光的草叢 | 136×81 WebP，透明背景 | 7314 | `30959fefa5f6c28a77d9e595d7108cddc34670c7a0346aecd65eed0fd98d0819` | ImageGen 原創、Sharp 製版。中古奇幻寫實微縮圖，半俯視、左上光，長草末端彎下，掛著水滴，草間有幾點綠光 |
+| `map/errands/glow-grass-after.webp` | 留燈在路邊 | 136×81 WebP，透明背景 | 7328 | `e0c7a7366c2e1771a246231b9dda43d37ac0bf93aff8b113ae0f2cbfbfeab6c5` | ImageGen 原創、Sharp 製版。中古奇幻寫實微縮圖，半俯視、左上光，同一草叢前有一塊矮木牌，上面七個黑點 |
+| `map/errands/snail-books.webp` | 《四季草木抄》 | 200×136 WebP，透明背景 | 11748 | `5bf957c3f0ec5968da1f690d2c1909ec3d91f003d03882157fde903de3b7de7b` | ImageGen 原創、Sharp 製版。中古奇幻寫實微縮圖，半俯視、左上光，長木桌上十一冊攤開的書，另一冊夾在木板裡 |
+| `map/errands/lm-cover.webp` | 等名字的封面 | 82×68 WebP，透明背景 | 2528 | `90a5161611cce348461237cdfe913f2e07edda980a9743d62216a1729c7118a2` | ImageGen 原創、Sharp 製版。中古奇幻寫實微縮圖，半俯視、左上光，矮木架上一冊新書，米白封面留白，字由程式依任務進度寫上 |
+| `map/errands/writes-sheets.webp` | 幼龍的練習紙 | 136×86 WebP，透明背景 | 6074 | `2a1e5762b6d220c540447db59b0189cea5caba5ecf1a91080b6379f62a056f43` | ImageGen 原創、Sharp 製版。中古奇幻寫實微縮圖，半俯視、左上光，戳破的紙疊在一起，最上面半個墨爪印 |
