@@ -15,8 +15,8 @@
 
 | # | 代號 | 名稱 | 格數 | 畫什麼 | 用在哪裡 | 現在借用 |
 |---|---|---|---|---|---|---|
-| 1 | `paper-pinned` | 釘著的字條 | 1×1 | 一張邊角捲起的羊皮紙，用木釘釘住；紙上只畫墨線，不寫字 | `q3-eight-homes`、`q3-next-borrower`、`q3-taste-of-fish`、`m3-eighteen-letters`、`q3-three-sheep`、`q3-dry-cloth`、`q5-purple-words`、`q5-playing-glenn`、`ch-g5-cliff-line`、`q5-king-retires`、`q5-sixteen-years-wages`、`q3-oar-soup`（大道）、`q5-missing-wool`（大道） | `detail-relay-roster`、`detail-notice-new`、`detail-note-stack` |
-| 2 | `hanging-lantern-iron` | 屋簷的鐵提燈 | 1×1 | 鐵框提燈掛在牆上伸出的鐵鉤上，裡面一截燭火（西式，不是紙燈籠） | 三燈港第 3 階、岔路旅店第 3 階、風鈴哨塔第 3 階、東境哨站第 3 階、長明城第 1 階、封印書庫第 3 階、無聲穀窖第 2 階、雷痕崖第 1 階、回頭礁第 3 階、東橋遺址第 2 階、`ch-g3-harbor-bowl`（大道）、`q5-lamp-on-the-cairn`（大道）、`m5-how-long-dark`（大道） | `detail-hanging-lamp`、`detail-lamp-stand` |
+| 1 | `paper-pinned` | 釘著的字條 | 1×1 | 一張邊角捲起的羊皮紙，用木釘釘住；紙上只畫墨線，不寫字 | `q3-eight-homes`、`q3-next-borrower`、`q3-taste-of-fish`、`m3-eighteen-letters`、`q3-three-sheep`、`q3-dry-cloth`、`q5-purple-words`、`q5-playing-glenn`、`ch-g5-cliff-line`、`q5-king-retires`、`q5-sixteen-years-wages`、`q3-soup-soap`、`q3-old-biscuit`、`q3-oar-soup`（大道）、`q5-missing-wool`（大道） | `detail-relay-roster`、`detail-notice-new`、`detail-note-stack` |
+| 2 | `hanging-lantern-iron` | 屋簷的鐵提燈 | 1×1 | 鐵框提燈掛在牆上伸出的鐵鉤上，裡面一截燭火（西式，不是紙燈籠） | 三燈港第 3 階、岔路旅店第 3 階、風鈴哨塔第 3 階、東境哨站第 3 階、長明城第 1 階、封印書庫第 3 階、無聲穀窖第 2 階、雷痕崖第 1 階、回頭礁第 3 階、東橋遺址第 2 階、`q3-light-box`、`ch-g3-harbor-bowl`（大道）、`q5-lamp-on-the-cairn`（大道）、`m5-how-long-dark`（大道） | `detail-hanging-lamp`、`detail-lamp-stand` |
 | 3 | `bunting` | 拉起來的彩旗 | 2×1 | 一條繩子拉著七、八面三角小布旗，緋紅、深藍、舊金相間，微微飄動 | 石磨鎮第 3 階、三燈港第 2 階、岔路旅店第 3 階、風鈴哨塔第 3 階、東境哨站第 3 階、長明城第 3 階、封印書庫第 3 階、無聲穀窖第 3 階、雷痕崖第 3 階、回頭礁第 3 階、東橋遺址第 3 階 | `detail-air-rack` |
 | 4 | `stool` | 三腳矮凳 | 1×1 | 圓面三腳的木凳，坐面磨亮，旁邊不畫人 | `m3-rider-north`、`q3-not-flour`、`q3-red-cheek`、`q3-forge-stays`、`q5-no-such-place`、`q5-armor-fitting`、`q5-rope-cutter`、`q5-tie-your-shoe`、`q5-good-morning-giant` | `detail-door-bench`、`detail-sill-bench` |
 | 5 | `evening-bench` | 乘涼的長凳 | 2×1 | 靠牆的木長凳，上面放一個坐墊和一個喝到一半的木杯 | 石磨鎮第 2 階、三燈港第 3 階、長明城第 3 階、雷痕崖第 3 階、`q5-you-are-late`、東橋遺址第 2 階 | `detail-door-bench` |
