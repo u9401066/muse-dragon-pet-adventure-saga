@@ -8,8 +8,8 @@
     "################",
     "################",
     "####...HHHHHH.##",
-    "##.....HHHHHH..#",
-    "#......HHHHHH..#",
+    "##HHH..HHHHHH..#",
+    "#.HHH..HHHHHH..#",
     "#...========...#",
     "#.T....==.....T#",
     "#......==......#",
@@ -381,6 +381,58 @@
         20
       ],
       "foe": "old-treant"
+    },
+    {
+      "id": "mill-door",
+      "kind": "building",
+      "sprite": "sign",
+      "name": "磨坊側門",
+      "at": [
+        4,
+        12
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "when": "after",
+      "talk": [
+        "側門旁邊釘著一塊小木牌，是蘿絲的字：「大門還在修。推這裡，用力一點。」"
+      ],
+      "door": {
+        "at": [
+          4,
+          12
+        ],
+        "to": "mill-hall",
+        "label": "從側門走進磨坊"
+      }
+    },
+    {
+      "id": "school",
+      "kind": "building",
+      "sprite": "house",
+      "name": "修院學舍",
+      "at": [
+        2,
+        3
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "門楣上刻著四行老話：「風來，關窗。人來，開門。先問冷不冷，再問哪裡人。」",
+        "每一個字都被孩子的手指摸得發亮。"
+      ],
+      "door": {
+        "at": [
+          3,
+          4
+        ],
+        "to": "schoolroom",
+        "label": "走進修院學舍"
+      }
     }
   ],
   "beats": [
@@ -672,6 +724,242 @@
           ],
           "talk": [
             "輪子還在輕輕地轉。剛才一定有人坐在這裡哼歌。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mill-hall",
+      "name": "磨坊",
+      "rows": [
+        "WWWWWWWWWW",
+        "WWWWWWWWWW",
+        "W________W",
+        "W________W",
+        "W________W",
+        "W::::::::W",
+        "W::::::::W",
+        "WWWWDWWWWW"
+      ],
+      "spawn": [
+        4,
+        6
+      ],
+      "door": [
+        4,
+        7
+      ],
+      "objects": [
+        {
+          "id": "mill-flour",
+          "kind": "clue",
+          "sprite": "sacks",
+          "name": "麵粉袋",
+          "at": [
+            1,
+            2
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "talk": [
+            "袋口縫得密密的，上面用炭筆寫著各家的名字。"
+          ]
+        },
+        {
+          "id": "mill-wheel-stone",
+          "kind": "clue",
+          "sprite": "stone",
+          "name": "停住的大磨盤",
+          "at": [
+            4,
+            3
+          ],
+          "talk": [
+            "磨盤中間的洞還溫溫的。石牛來推的時候，整間屋子都會輕輕抖。"
+          ]
+        },
+        {
+          "id": "garo",
+          "kind": "npc",
+          "sprite": "shipwright",
+          "name": "葛羅",
+          "at": [
+            5,
+            3
+          ],
+          "talk": [
+            "我是蘿絲的爹。這座磨坊，我管了四十年。",
+            "石牛磨的，不算麵粉。……餅拿過來，我再試一塊。"
+          ]
+        },
+        {
+          "id": "mill-chair",
+          "kind": "clue",
+          "sprite": "spindle",
+          "name": "窗下的紡車",
+          "at": [
+            7,
+            2
+          ],
+          "talk": [
+            "紡車很久沒有人用了，卻一點灰塵也沒有。",
+            "旁邊放著一張小椅子，椅墊是用舊圍裙布縫的。"
+          ]
+        },
+        {
+          "id": "mill-ladder",
+          "kind": "clue",
+          "sprite": "ladder",
+          "name": "通往閣樓的木梯",
+          "at": [
+            8,
+            2
+          ],
+          "talk": [
+            "最下面三級拆掉了。樓上的地板老了，誰也不准上去。"
+          ]
+        },
+        {
+          "id": "mill-barrel",
+          "kind": "clue",
+          "sprite": "barrel",
+          "name": "接水的木桶",
+          "at": [
+            8,
+            5
+          ],
+          "talk": [
+            "屋頂漏了一小滴。滴答。過了很久，又是一滴。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schoolroom",
+      "name": "修院學舍",
+      "rows": [
+        "WWWWWWWWWWW",
+        "WWWWWWWWWWW",
+        "W_________W",
+        "W_________W",
+        "W_________W",
+        "W_________W",
+        "W_________W",
+        "WWWWWDWWWWW"
+      ],
+      "spawn": [
+        5,
+        6
+      ],
+      "door": [
+        5,
+        7
+      ],
+      "objects": [
+        {
+          "id": "school-shelf",
+          "kind": "clue",
+          "sprite": "bookshelf",
+          "name": "書架",
+          "at": [
+            1,
+            2
+          ],
+          "talk": [
+            "每一本書的書背上，都有好多個小小的手指印。最上層擺得最整齊，因為沒有人搆得到。"
+          ]
+        },
+        {
+          "id": "error-wall",
+          "kind": "clue",
+          "sprite": "tally",
+          "name": "寫滿字的牆",
+          "at": [
+            3,
+            2
+          ],
+          "talk": [
+            "一整面牆，寫滿歪歪的句子。最上面有一行大字：「寫錯的，請到這裡來。」"
+          ]
+        },
+        {
+          "id": "school-desk",
+          "kind": "clue",
+          "sprite": "desk",
+          "name": "老師的桌子",
+          "at": [
+            5,
+            2
+          ],
+          "talk": [
+            "桌上有石板、刀子和三支鵝毛筆。粉筆盒是空的。"
+          ]
+        },
+        {
+          "id": "dayan",
+          "kind": "npc",
+          "sprite": "woman",
+          "name": "黛恩",
+          "at": [
+            6,
+            3
+          ],
+          "talk": [
+            "進來坐。別怕寫錯，我這裡的錯字，比屋頂上的麻雀還多。",
+            "你有沒有看見我的粉筆？剛才還在我手上。"
+          ]
+        },
+        {
+          "id": "school-hearth",
+          "kind": "clue",
+          "sprite": "hearth",
+          "name": "爐子",
+          "at": [
+            8,
+            2
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "talk": [
+            "爐邊拉了一條繩子，晾著六隻襪子。沒有兩隻是一樣的。"
+          ]
+        },
+        {
+          "id": "school-table",
+          "kind": "clue",
+          "sprite": "table",
+          "name": "長桌",
+          "at": [
+            2,
+            4
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "talk": [
+            "桌面刻著好多名字。有一個刻到一半就停了，後面是一條長長的線，大概是被老師看見了。"
+          ]
+        },
+        {
+          "id": "door-bench",
+          "kind": "clue",
+          "sprite": "table",
+          "name": "靠門的長凳",
+          "at": [
+            7,
+            5
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "talk": [
+            "又矮又窄的長凳，坐上去會搖。底下好像墊了一塊木片。"
           ]
         }
       ]
