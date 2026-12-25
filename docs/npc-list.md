@@ -2475,3 +2475,52 @@
 - 姿態與脾氣：站著就叉腰，一急就跑；罵完人會去看看對方回了沒有
 - 立繪：neutral、determined、surprised、smile
 - 外觀：`a tall thin grumpy medieval bell keeper, man of fifty-eight, long face with a high nose and knotted brows, short grey-white hair blown straight back, small goatee, faded dark brown long coat with raised collar and dusty hem, leather-bound logbook hugged to his chest, a big ring of iron keys at his belt`
+
+### 巴斯汀 `bastin`
+〈三號吊籃〉。挖了五十年礦的老礦工，七十一歲，男，1.64 公尺。
+- 臉與髮：窄長臉，頭髮與短鬍子像礦粉一樣白，皺紋裡洗不掉一點灰，眼睛淺灰。
+- 衣著：深棕皮背心，灰藍粗布衫，膝蓋上縫著兩塊厚皮，舊皮帽掛在背後。
+- 隨身物：一盞提燈，口袋裡鼓鼓的小石頭。
+- 姿態與脾氣：背有點駝，走得慢，兩個膝蓋輪流響；話少，說到太太會停很久。
+- 關係：太太是三燈灣的人，腿走不遠，住在山下，不露臉。
+- 立繪：需要，兩種表情（平常、難過）。
+- 外觀：`a stooped 71-year-old medieval silver miner, narrow weathered face, white hair and short white beard dusted with ore powder, pale grey eyes, dark brown leather vest, grey-blue rough shirt, thick leather knee patches, holding a small lantern, gentle and reserved, storybook style`
+
+### 伊爾莎 `ilsa`
+〈沒有羊的羊圈〉。不養羊、改看樹的牧人，五十六歲，女，1.67 公尺。
+- 臉與髮：方臉，曬成蜜色，鼻梁上有雀斑，灰棕粗辮子，沾著草籽。
+- 衣著：苔綠長外衣，米色圍裙，寬邊草帽，帽上全是草籽；高筒舊皮靴。
+- 隨身物：半根蘿蔔，一根刻滿刻度的木棍（量樹用）。
+- 姿態與脾氣：常蹲著，站起來先看腳邊；回答乾脆，說到鹿就變慢。
+- 立繪：需要，兩種表情（平常、難過）。
+- 外觀：`a sturdy 56-year-old medieval shepherdess turned tree-watcher, square honey-tanned freckled face, thick grey-brown braid with grass seeds, wide straw hat covered in seeds, moss green coat, cream apron, tall worn boots, holding a notched measuring stick, dry-humored and patient, storybook style`
+
+### 歐登 `odden`
+〈只進不出的腳印〉。路邊糧棚的守夜人，二十歲，男，1.78 公尺。
+- 臉與髮：瘦長臉，大耳朵，淺金亂髮，黑眼圈，容易臉紅。
+- 衣著：太大的灰羊毛外套，暗紅圍巾繞三圈，厚手套；頭上倒扣一只銅鍋，鍋柄朝後。
+- 隨身物：一張摺得很小的紙，一截炭筆。
+- 姿態與脾氣：膽小但老實，寫錯就劃掉重寫；緊張的時候張開兩隻手臂。
+- 立繪：需要，兩種表情（平常、驚訝）。
+- 外觀：`a lanky nervous 20-year-old medieval night watchman, long thin face, big ears, messy pale blond hair, dark circles under his eyes, oversized grey wool coat, dark red scarf, mittens, an upside-down copper cooking pot worn as a helmet with the handle pointing back, endearing and honest, storybook style`
+
+### 塔維 `tavi`
+〈兩個人都說自己近〉。專走山脊的信差，二十六歲，女，1.62 公尺。
+- 臉與髮：小臉，兩頰給風吹得通紅，黑色短捲髮，眉毛挑得高。
+- 衣著：深綠毛邊斗篷，毛邊上鉤滿細枝碎葉；棕色短衣，綁腿，釘底皮靴。
+- 隨身物：斜背信袋，半塊用紙包的起司。
+- 姿態與脾氣：站著也像要出發，嗓門大，不服輸；急的時候說真話。
+- 關係：和紅帽子信差天天較勁。
+- 立繪：需要，兩種表情（平常、不服氣）。
+- 外觀：`a spirited 26-year-old medieval mountain messenger woman, small wind-reddened face, short curly black hair, raised eyebrows, dark green fur-trimmed cloak with twigs and needles caught in the trim, brown tunic, leg wraps, hobnailed boots, crossbody letter bag, competitive grin, storybook style`
+
+紅帽子（不必立繪，插圖用）：三十歲上下，男，高瘦，紅色尖帽，米色短斗篷，鞋底磨得很薄。
+
+### 葛溫 `gwen`
+〈一座山，三個名字〉。等了九十天的刻碑石匠，四十八歲，女，1.70 公尺。
+- 臉與髮：寬臉，下巴方，深棕頭髮用布巾包住，睫毛和眉毛沾著石粉。
+- 衣著：灰白粗布工作衣，捲袖，厚皮圍裙，前臂結實；脖子上掛著擋石屑的皮面罩。
+- 隨身物：磨到只剩拇指長的鑿子，木槌，一截炭筆。
+- 姿態與脾氣：嘴上不耐煩，手上很周到；想事情會繞著石頭走圈。
+- 立繪：需要，三種表情（平常、下定決心、微笑）。
+- 外觀：`a strong 48-year-old medieval woman stonecarver, broad face, square jaw, dark brown hair under a cloth wrap, stone dust on her eyebrows, pale grey work shirt with rolled sleeves, thick leather apron, leather face guard hanging at her neck, holding a very short worn chisel, gruff but kind, storybook style`

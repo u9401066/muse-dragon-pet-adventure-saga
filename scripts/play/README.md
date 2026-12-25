@@ -6,5 +6,6 @@
 2. 在一個空資料夾裡執行（截圖會存在目前的資料夾）：
    - 單一任務：`GAME=http://localhost:4180/ node <repo>/scripts/play/quest.cjs <任務 id>`
    - 整趟旅程：`GAME=http://localhost:4180/ node <repo>/scripts/play/journey.cjs <年級>`
+   - 長路的路邊故事（可一次給好幾則）：`GAME=http://localhost:4180/ node <repo>/scripts/play/tale.cjs <故事 id>…`
 
 需要 Playwright 與 Chromium。輸出出現 `ERR`、`✗`、`卡住` 就是有問題。同時跑超過兩個，畫面會慢到誤判。
