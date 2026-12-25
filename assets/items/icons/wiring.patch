@@ -1,0 +1,130 @@
+diff --git a/scripts/art-packs.ts b/scripts/art-packs.ts
+index af36f3a..19b09f5 100644
+--- a/scripts/art-packs.ts
++++ b/scripts/art-packs.ts
+@@ -4,7 +4,7 @@ import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
+ import { readdirSync, statSync } from 'node:fs';
+ import { resolve } from 'node:path';
+ import '../src/ui/packs-all.ts';
+-import { quests, zones } from '../src/ui/content.ts';
++import { itemById, quests, zones } from '../src/ui/content.ts';
+ import { COMPANIONS } from '../src/ui/avatars.ts';
+ import { bodyOf, partySheets, SHEETS, zoneSheets } from '../src/ui/world/props.ts';
+
+@@ -55,6 +55,19 @@ export function artPacks(): Record<string, string[]> {
+   }
+   // 山海手札按地區下載，每區最多六幅。
+   for (const zone of new Set(pages.map(p => p.zone))) put('atlas-' + zone, root + '/map/atlas/' + zone + '.webp');
++  // 戰鬥和試衣間直接讀裝備圖；其餘道具依用途小包下載。
++  const goods = new Map<string, { part: number; bytes: number }>();
++  for (const f of readdirSync(root + '/items').sort()) {
++    const id = /^item-([a-z0-9-]+)\.webp$/.exec(f)?.[1];
++    const item = id && itemById(id);
++    if (!item || item.kind === 'gear') continue;
++    const file = root + '/items/' + f, bytes = statSync(file).size;
++    const batch = goods.get(item.kind) ?? { part: 1, bytes: 0 };
++    if (batch.bytes && batch.bytes + bytes > 384 * 1024) { batch.part++; batch.bytes = 0; }
++    put('goods-' + item.kind + '-' + batch.part, file);
++    batch.bytes += bytes;
++    goods.set(item.kind, batch);
++  }
+   // 配音：每章一包
+   for (const d of readdirSync(`${root}/voice`, { withFileTypes: true }).filter((x) => x.isDirectory())) for (const f of readdirSync(`${root}/voice/${d.name}`).filter((x) => x.endsWith('.mp3'))) put(`voice-${d.name}`, `${root}/voice/${d.name}/${f}`);
+   return out;
+diff --git a/src/ui/Bag.tsx b/src/ui/Bag.tsx
+index a663aec..c0ee96f 100644
+--- a/src/ui/Bag.tsx
++++ b/src/ui/Bag.tsx
+@@ -7,6 +7,7 @@ import { DRAGON_SLOTS, type SaveData, type Slot } from '../save/types.ts';
+ import { Figure } from '../../assets/items/pack/Dressing.tsx';
+ import { GUARD, REGALIA, TRUE_NAME, regaliaState } from '../../assets/battle/worn/regalia.ts';
+ import { itemById, sets } from './content.ts';
++import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
+ import { iconOf, slotIcon } from './item-art.ts';
+ import bagArt from '../../assets/items/pack/art/bag.webp';
+ import coins from '../../assets/items/pack/art/coins.webp';
+@@ -35,7 +36,7 @@ export function describe(item: Item): string {
+ const titleOf = (item: Item, lifted: readonly string[]): string => (item.kind === 'gear' && item.curse && !cursed(item, lifted) ? item.curse.trueName : item.name);
+ /** 商店的一列 */
+ export function ItemCard({ item, note, tag, against, children }: { item: Item; note?: string | undefined; /** 名字後面的小字 */ tag?: string | undefined; /** 和身上那件比 */ against?: string | null; children: React.ReactNode }) {
+-  return <article className="item"><img src={iconOf(item)} alt="" /><div><b>{item.name}{note && <small>{note}</small>}{tag && <small>{tag}</small>}</b><p>{describe(item)}</p>{against && <p className="against">{against}</p>}<p className="soft">{item.text}</p></div><div className="do">{children}</div></article>;
++  return <article className="item"><ItemIcon item={item} alt="" /><div><b>{item.name}{note && <small>{note}</small>}{tag && <small>{tag}</small>}</b><p>{describe(item)}</p>{against && <p className="against">{against}</p>}<p className="soft">{item.text}</p></div><div className="do">{children}</div></article>;
+ }
+
+ type Panel = { item: string } | { slot: Slot } | 'stats';
+@@ -79,14 +80,14 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
+     if ('slot' in p) {
+       const fits = own.filter(({ i }) => i.kind === 'gear' && i.slot === p.slot);
+       return <><h2>{SLOT_NAME[p.slot]}</h2>{p.slot === 'armor' && regalia}{fits.length === 0 ? p.slot === 'armor' ? null : <p>行囊裡還沒有合適的{SLOT_NAME[p.slot]}。</p> : fits.map(({ i }) => (
+-        <button key={i.id} type="button" className="pick" onClick={() => setPanel({ item: i.id })}><img src={iconOf(i)} alt="" /><span>{titleOf(i, lifted)}<small>{describe(i)}</small></span></button>))}</>;
++        <button key={i.id} type="button" className="pick" onClick={() => setPanel({ item: i.id })}><ItemIcon item={i} alt="" /><span>{titleOf(i, lifted)}<small>{describe(i)}</small></span></button>))}</>;
+     }
+     const i = find(p.item), count = own.find((o) => o.i.id === p.item)?.count ?? 0;
+     if (!i) return null;
+     const gear = i.kind === 'gear' ? i : null, on = worn(i.id), old = gear && !on ? wearing(gear.slot) : undefined, bound = cursed(i, lifted);
+     const placed = save.nest.includes(i.id), fits = gear && on ? own.filter((o) => o.i.kind === 'gear' && o.i.slot === gear.slot && o.i.id !== i.id).length : 0;
+     return <>
+-      <div className="focus"><img className={bound ? 'bound' : ''} src={iconOf(i)} alt="" /><div>
++      <div className="focus"><ItemIcon className={bound ? 'bound' : ''} item={i} alt="" /><div>
+         <small>{gear ? `${DRAGON_SLOTS.includes(gear.slot) ? dragon.name : '希爾薇'}的${SLOT_NAME[gear.slot]}${on ? '　穿戴中' : ''}${tempered[i.id] ? `　已${FORGE[tempered[i.id]! - 1]!.name}` : ''}` : `有 ${count} 個`}</small>
+         <h2>{titleOf(i, lifted)}</h2>{i.kind !== 'keepsake' && <strong>{describe(i)}</strong>}</div></div>
+       <p>{gear?.curse && !bound ? gear.curse.restored : i.text}</p>
+@@ -118,7 +119,7 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
+       <div className="grid" ref={grid}>
+         {list.length === 0 && <p>{EMPTY[tab]}</p>}
+         {list.map(({ i, count }) => <button key={i.id} type="button" className="tile" aria-label={`${titleOf(i, lifted)}${count > 1 ? `，${count} 個` : ''}`} onClick={() => setPanel({ item: i.id })}>
+-          <img className={cursed(i, lifted) ? 'bound' : ''} src={iconOf(i)} alt="" />{count > 1 && <span>{count}</span>}{save.nest.includes(i.id) && <em>已擺出</em>}</button>)}
++          <ItemIcon className={cursed(i, lifted) ? 'bound' : ''} item={i} alt="" />{count > 1 && <span>{count}</span>}{save.nest.includes(i.id) && <em>已擺出</em>}</button>)}
+       </div>
+       <footer><button type="button" className="slab red" onClick={onClose}>收好行囊</button></footer>
+       {panel && <div className="veil" onClick={(e) => { if (e.target === e.currentTarget) setPanel(null); }}><div className="board" role="dialog" aria-modal="true">{body(panel)}<button type="button" className="close" aria-label="關閉" autoFocus onClick={() => setPanel(null)}>×</button></div></div>}
+diff --git a/src/ui/Forge.tsx b/src/ui/Forge.tsx
+index 270225f..4b917df 100644
+--- a/src/ui/Forge.tsx
++++ b/src/ui/Forge.tsx
+@@ -5,6 +5,7 @@ import { cursed, FORGE, forgeable, forged, perkText } from '../engine/gear.ts';
+ import type { GameAction, Result } from '../save/actions.ts';
+ import type { SaveData } from '../save/types.ts';
+ import { itemById } from './content.ts';
++import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
+ import { iconOf } from './item-art.ts';
+
+ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAction) => Result; onClose: () => void }) {
+@@ -28,7 +29,7 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
+           <p>{need.name}之後：<b>{perkText(forged(one, { [one.id]: times + 1 }))}</b></p>
+           <p className="soft">挑 {need.materials} 份材料放上鐵砧（{tray.length}／{need.materials}），另外要 {need.coins} 金幣。用掉的材料拿不回來。</p>
+           {stuff.map(({ i, count }) => { const used = tray.filter((x) => x === i.id).length; return (
+-            <article className="item" key={i.id}><img src={iconOf(i)} alt="" /><div><b>{i.name}<small>還有 {count - used} 份</small></b><p className="soft">{i.text}</p></div>
++            <article className="item" key={i.id}><ItemIcon item={i} alt="" /><div><b>{i.name}<small>還有 {count - used} 份</small></b><p className="soft">{i.text}</p></div>
+               <div className="do"><button type="button" className="quiet" aria-label={`放上${i.name}`} disabled={used >= count || tray.length >= need.materials} onClick={() => setTray([...tray, i.id])}>放上{used > 0 && ` ×${used}`}</button>
+                 {used > 0 && <button type="button" className="quiet" aria-label={`拿回${i.name}`} onClick={() => { const n = tray.lastIndexOf(i.id); setTray(tray.filter((_, k) => k !== n)); }}>拿回</button>}</div></article>); })}
+           {total < need.materials && <p className="note">材料還不夠。想起名字的對手會留下一份，每天第一次找牠練習，也會再給一份。</p>}
+diff --git a/src/ui/Nest.tsx b/src/ui/Nest.tsx
+index 57a4047..8e38fc3 100644
+--- a/src/ui/Nest.tsx
++++ b/src/ui/Nest.tsx
+@@ -12,7 +12,7 @@ import { LOOK } from './art-list.ts';
+ import { ACTOR_ART, dragonActor } from './battle-art.ts';
+ import { heartOf, itemById } from './content.ts';
+ import { Purse, Stone } from './Hearts.tsx';
+-import { iconOf } from './item-art.ts';
++import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
+ import { Lineage } from './Lineage.tsx';
+
+ export const dragonImage = (stage: DragonStage, expr = 'neutral', look = 'silver'): string =>
+@@ -50,13 +50,13 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onDoors,
+   return (
+     <section className="sheet nest">
+       <div className="scroll">
+-        <div className="den"><img key={n} className={n ? 'hop' : ''} src={dragonImage(dragon.stage, expr, dragon.look)} alt={STAGE_NAME[dragon.stage]} />{save.nest.length > 0 && <div className="decor">{save.nest.map((id) => { const i = itemById(id); return i && <img key={id} src={iconOf(i)} alt={i.name} />; })}</div>}<p role="status">{line}</p></div>
++        <div className="den"><img key={n} className={n ? 'hop' : ''} src={dragonImage(dragon.stage, expr, dragon.look)} alt={STAGE_NAME[dragon.stage]} />{save.nest.length > 0 && <div className="decor">{save.nest.map((id) => { const i = itemById(id); return i && <ItemIcon key={id} item={i} alt={i.name} />; })}</div>}<p role="status">{line}</p></div>
+         <h2>{STAGE_NAME[dragon.stage]}<small>{level} 級</small></h2>
+         <Bar label="經驗" value={dragon.xp - xpAt(level)} max={xpAt(level + 1) - xpAt(level)} text={`還差 ${xpAt(level + 1) - dragon.xp}`} />
+         <Bar label="飽食" value={dragon.needs.hunger} warn /><Bar label="精力" value={dragon.needs.energy} warn /><Bar label="心情" value={dragon.needs.mood} warn /><Bar label="親密" value={dragon.needs.bond} />
+         {dragon.needs.hunger < 50 && <p className="note">牠餓著肚子，龍息會變弱。</p>}
+         <div className="row">
+-          {foods.map(({ i, count }) => <button key={i.id} type="button" className="quiet feed" disabled={count < 1} onClick={() => care('feed', '牠小口小口地吃，還抬頭看了你一眼。', i.id)}><img src={iconOf(i)} alt="" />餵{i.name}<small>剩 {count}</small></button>)}
++          {foods.map(({ i, count }) => <button key={i.id} type="button" className="quiet feed" disabled={count < 1} onClick={() => care('feed', '牠小口小口地吃，還抬頭看了你一眼。', i.id)}><ItemIcon item={i} alt="" />餵{i.name}<small>剩 {count}</small></button>)}
+         </div>
+         <div className="row">
+           <button type="button" className="quiet" onClick={() => care('pet', dragon.sleeping ? '牠在夢裡動了動翅膀。' : '牠閉上眼睛，尾巴輕輕拍著地。')}>摸摸牠</button>
