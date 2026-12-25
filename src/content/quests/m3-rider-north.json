@@ -112,8 +112,8 @@
     {
       "object": "thomas",
       "talk": [
-        "這一次，我看著信走的。從扣披肩開始，到聽不見馬蹄聲為止，一眼也沒有少看。",
-        "回條和第二封信，一起收在我胸前的口袋裡。飛龍每天早上都來看一次，看它還在不在。"
+        "這一次，我看著信上路的。莉芙騎上馬，過了橋，一直到聽不見馬蹄聲，我才回去喝湯。",
+        "回條和第二封信，一起收在我胸前的口袋裡。飛龍每天早上都飛來看一次，看它們還在不在。"
       ]
     },
     {
@@ -140,7 +140,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "屋簷下的木桌上，七張羊皮紙排成一排，每一張都壓著東西：一塊麵包、一顆石頭、半根蠟燭、一只碗。湯瑪坐在矮凳上，咬著鵝毛筆，下巴沾了一塊墨。",
+      "text": "你們又來到石磨鎮的糧倉前面。屋簷下的木桌上，七張羊皮紙排成一排，各用東西壓著：一塊麵包、一顆石頭、半根蠟燭、一個碗……湯瑪坐在矮凳上，咬著鵝毛筆，下巴沾了一塊墨。",
       "en": "There are seven papers on the table. There is something on each one. Bread, a stone, a bowl. Thomas bites his pen. He has ink on his face.",
       "listen": "ink",
       "next": "a02"
@@ -156,41 +156,41 @@
     "a03y": {
       "type": "line",
       "speaker": "thomas",
-      "text": "重算完的那天晚上，我就開始寫第三封信了。到今天，還沒有寫完第一行。",
+      "text": "那天我重新算完七十六天，晚上就開始寫第三封信給葛蘭大人。寫到今天，還是只寫了第一行。",
       "en": "I started my third letter that night. Now look! I still cannot write one line.",
       "next": "a04"
     },
     "a03n": {
       "type": "line",
       "speaker": "thomas",
-      "text": "你們答應過，要替我當面問葛蘭大人。我想了想，自己的問題，還是得自己寫。",
+      "text": "你們答應過，要替我當面問葛蘭大人收到信了沒有。我想了想，這是我自己的問題，應該由我自己寫信問他。",
       "en": "You said, \"We will ask Lord Glenn for you.\" Thank you. But it is my question. I must write it.",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "thomas",
-      "text": "我寫了七遍，七遍都停在「葛蘭大人」。",
+      "text": "我一共寫了七張，每一張都只寫好「葛蘭大人」四個字，後面就寫不下去了。",
       "en": "I tried seven times. I stopped seven times. It only says \"Lord Glenn.\"",
       "next": "a04b"
     },
     "a04b": {
       "type": "line",
       "speaker": "thomas",
-      "text": "第二封我收在胸前的口袋。大雪封了路，它一步也沒有出過鎮。",
+      "text": "以前我寫過兩封。第二封沒有寄出去，大雪封了路，它一直留在鎮上。第一封倒是交給信使了，可是葛蘭大人從來沒有回信。",
       "en": "My second letter is in my pocket. The snow was too deep. It never left town.",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "dragon",
-      "text": "七張都一樣。",
+      "text": "七張紙看起來都一樣，都只有「葛蘭大人」。你怎麼寫了七次一樣的呀？",
       "en": "All seven are the same.",
       "next": "a06"
     },
     "a06": {
       "type": "narration",
-      "text": "在別人眼裡，七張紙上都只有四個字，底下的羊皮被小刀刮過，毛毛的。可是你看得見：四個字的下面，本來都還有字。寫了，又刮掉了。",
+      "text": "在別人眼裡，七張紙上都只有四個字，底下的羊皮被小刀刮過，毛毛的。可是你看得見：四個字的下面，本來都還有別的話。湯瑪寫了，又把它刮掉了。",
       "en": "Other people see only two words. But you can see more. There were more words under them. He wrote them. Then he cut them out.",
       "next": "a07"
     },
@@ -198,7 +198,7 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "surprised",
-      "text": "你看得見？……那就別念出聲音。你自己看，看完放回去就好。",
+      "text": "你看得見刮掉的字？那……請別念出來，我會不好意思。你自己看，看完放回去就好。",
       "en": "You can see them? Then please do not read them out loud. Read them by yourself. Then put them back.",
       "next": "p01"
     },
@@ -274,35 +274,35 @@
     },
     "a08": {
       "type": "narration",
-      "text": "你把七張紙放回原來的位置，麵包壓麵包的那張，碗壓碗的那張。最後，你指了指第七張下面空白的地方。",
+      "text": "你把七張紙放回原來的位置，用麵包、石頭和碗一一壓好。最後，你指了指第七張上面空白的第二行。湯瑪嘆了一口氣。",
       "en": "You put the papers back. The bread goes on this one. The bowl goes on that one. Then you point at the last paper. The next line is empty.",
       "next": "a09"
     },
     "a09": {
       "type": "line",
       "speaker": "thomas",
-      "text": "對，就是第二行。第一行是叫他，第三行是跟他說話。第二行，得先知道他聽見了沒有。",
+      "text": "對，我就是卡在第二行。我不知道他有沒有收到第一封信。收到了，寫法是一種；沒收到，寫法又是另一種。",
       "en": "Yes, line two. Line one is his name. In line three, I talk to him. But first I must know. Did he hear me?",
       "next": "a10"
     },
     "a10": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "第一封信，您是交給誰的？",
+      "text": "湯瑪師傅，您的第一封信，當年是交給誰送的？",
       "en": "Who took your first letter?",
       "next": "a11"
     },
     "a11": {
       "type": "line",
       "speaker": "thomas",
-      "text": "一位趕路的信使。那天倉裡忙，我把信交給他，就轉身回去算帳了。我沒有看他上馬。",
+      "text": "交給一位趕路的信使。那天糧倉很忙，我把信塞給他，就轉身回去算帳了。我連他有沒有騎上馬都沒看見。唉，要是多看一眼就好了。",
       "en": "A rider. I was very busy that day. I gave him the letter. Then I went back inside. I did not see him go.",
       "listen": "rider",
       "next": "a12"
     },
     "a12": {
       "type": "narration",
-      "text": "橋那邊傳來一串馬鈴聲，又急又清楚。街上的門一扇一扇打開，有人喊：「信使來了！下雪以前，往北的最後一趟！」",
+      "text": "這時候，橋那邊傳來一串馬鈴聲。街上的門一扇一扇打開，有人大喊：「信使來了！下雪以前，往北邊送信，這是最後一趟！」",
       "en": "You hear little bells from the bridge. The doors open. \"The rider is here!\" someone shouts. \"The last trip north before the snow!\"",
       "next": "a13"
     },
@@ -310,13 +310,13 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "surprised",
-      "text": "最後一趟？可是我的第二行……我還沒有第二行！",
+      "text": "最後一趟？衡塔就在北邊啊！可是我的信才寫了一行，怎麼來得及？你們快去橋頭，請信使等我一下！",
       "en": "The last trip? But I do not have a line two!",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "信使是個二十幾歲的姑娘，頭髮剪得短短的，紅褐色的披肩在肩上扣得緊緊的。她一手牽馬，一手拿著蘿絲給的餅。那匹馬叫「慢慢」，跑起來比誰都快。",
+      "text": "你們跑到橋頭。信使是個二十幾歲的姑娘，頭髮剪得短短的，披著紅褐色的披肩。她一手牽馬，一手拿著蘿絲給的餅。那匹馬的名字叫「慢慢」，跑起來卻比誰都快。",
       "en": "The rider is a young woman. She has short hair and a red-brown cape. Her horse is called Slow. But Slow is very, very fast!",
       "next": "b02"
     },
@@ -324,13 +324,13 @@
       "type": "line",
       "speaker": "messenger",
       "expr": "smile",
-      "text": "我叫莉芙。中午以前走，雪就追不上我。石磨鎮有幾封信？",
+      "text": "我叫莉芙。你們放心，我可以等到中午，中午以前出發，就不會被大雪追上。石磨鎮有幾封信要寄？",
       "en": "I am Liv. I must go before noon. Then the snow cannot catch me. How many letters do you have?",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
-      "text": "有人託她帶一雙襪子，有人託她帶一句話，杜根託她帶一塊馬蹄鐵。信袋越來越鼓。「慢慢」回過頭，看看信袋，又看看自己的背，重重地嘆了一口氣。",
+      "text": "大家都圍過來。有人託她帶一雙襪子，有人託她帶一句話，杜根託她帶一塊馬蹄鐵。信袋越來越鼓。「慢慢」回過頭看看信袋，重重地嘆了一口氣。",
       "en": "One man gives her socks. One woman gives her a message. The bag gets bigger and bigger. Slow looks at the bag. Slow is not happy.",
       "next": "b03a"
     },
@@ -344,48 +344,48 @@
     },
     "b03b": {
       "type": "narration",
-      "text": "波頓也交給她一封信。信封上有四個名字：尼爾、蒂絲、歐本、小豆。「小豆」寫得特別大，因為那年，他還不會寫自己的名字。",
+      "text": "波頓也交給她一封信，就是你們寫給北邊那四個孩子的。信封上有四個名字：尼爾、蒂絲、歐本、小豆。「小豆」寫得特別大，因為那年他還不會寫自己的名字。",
       "en": "Boton gives her a letter. There are four names on it. Niall, Tess, Oben, and Bean. \"Bean\" is very big. That year, he could not write his name.",
       "next": "b03c"
     },
     "b03c": {
       "type": "line",
       "speaker": "messenger",
-      "text": "信上問了一個問題，對不對？等他們寫好回答，春天我就帶回來。",
+      "text": "這封信上問了一個問題，對不對？等他們寫好回答，明年春天我就幫你們帶回來。",
       "en": "There is a question in it, right? They can write their answer. I will bring it back in spring.",
       "listen": "spring",
       "next": "b03f"
     },
     "b03d": {
       "type": "narration",
-      "text": "黛恩老師交給她一個小布袋。裡面是四粒白麥子，還有一張紙，寫著四個名字：尼爾、蒂絲、歐本、小豆。老師說：「告訴他們，門一直開著。」",
+      "text": "黛恩老師交給她一個小布袋，要送給北邊那四個孩子。裡面有四粒白麥子，還有四個名字：尼爾、蒂絲、歐本、小豆。老師說：「請告訴他們，我們的門一直開著。」",
       "en": "Miss Dayan gives her a small bag. There are four white grains and four names. \"Tell them this,\" she says. \"The door is always open.\"",
       "next": "b03e"
     },
     "b03e": {
       "type": "line",
       "speaker": "messenger",
-      "text": "四粒麥子，四個名字。我會交到他們手裡，一粒也不會少。",
+      "text": "四粒麥子，四個名字。我一定親手交給他們，一粒也不會少。",
       "en": "Four grains. Four names. I will put them in their hands.",
       "next": "b03f"
     },
     "b03f": {
       "type": "narration",
-      "text": "村子的名字是波頓寫的。他寫得很快，想都沒有想，好像早就背熟了。說到湯瑪的信，大家忽然安靜了一下，然後全部一起開口。",
+      "text": "波頓替莉芙寫下村子的名字。他寫得很快，好像早就背熟了。接著，大家說起湯瑪的第一封信。信到底送到了沒有？每個人都搶著說自己的猜想。",
       "en": "Boton writes the name of the village. He writes it very fast. He knows it well. Then they talk about Thomas's letter. Everyone talks at the same time!",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "rose",
-      "text": "第一封啊，一定是掉進雪裡了。那年的雪，埋得下一匹馬。",
+      "text": "我猜一定是掉進雪裡了。那年的雪好深，連馬都會陷進去。",
       "en": "The first letter? It fell in the snow. The snow was so deep that year!",
       "next": "b05"
     },
     "b05": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "我看是那個信使走錯路，一路走到海邊去了。",
+      "text": "我看哪，是那個信使走錯路，一路走到海邊去了。",
       "en": "I think that rider went the wrong way. He went to the sea!",
       "next": "b06"
     },
@@ -401,20 +401,20 @@
       "type": "line",
       "speaker": "rose",
       "expr": "gentle",
-      "text": "丟了，就不是誰的錯。湯瑪，寫一封新的，別提舊的那封，好不好？",
+      "text": "湯瑪，信丟了就丟了，不是誰的錯。你寫一封新的，別再提舊的那封，心裡也比較輕鬆，好不好？",
       "en": "It is lost. So it is nobody's fault. Thomas, write a new one. Do not talk about the old one, OK?",
       "next": "b08"
     },
     "b08": {
       "type": "narration",
-      "text": "湯瑪沒有回答。他抱著那張只有四個字的羊皮紙，站在人群外面。鎮長波頓也站在人群外面，抬頭看著天空，一句話也沒有說。",
+      "text": "湯瑪沒有回答。他抱著那張只有四個字的羊皮紙，站在人群外面。鎮長波頓也站在人群外面，抬頭看著天空。平常最愛說話的他，今天一句話也沒有說。",
       "en": "Thomas does not answer. He stands alone with his paper. Mayor Boton stands alone, too. He looks up at the sky. He does not say a word.",
       "next": "b09"
     },
     "b09": {
       "type": "line",
       "speaker": "messenger",
-      "text": "你們都說信丟了。誰看見的？",
+      "text": "等一下。你們都說信丟了，有誰親眼看見嗎？",
       "en": "You all say the letter is lost. Who saw it?",
       "next": "b10"
     },
@@ -427,7 +427,7 @@
     "b11": {
       "type": "line",
       "speaker": "messenger",
-      "text": "衡塔的規矩最嚴。收一封信，就開一張回條，送回寄信的人手裡。你們沒有收過回條嗎？",
+      "text": "信使沒那麼容易把信弄丟。而且衡塔的規矩最嚴，每收到一封信，就會開一張回條，寫著「收到了」，再送回來給寄信的人。湯瑪師傅，您沒有拿到回條嗎？",
       "en": "Lord Glenn has a rule. He gets a letter. Then he sends a note back. \"I have it.\" Did you not get a note?",
       "listen": "note",
       "next": "b12"
@@ -435,19 +435,19 @@
     "b12": {
       "type": "line",
       "speaker": "thomas",
-      "text": "回條？……沒有。什麼都沒有。",
+      "text": "回條？我從來沒聽說過。沒有人拿給我呀。",
       "en": "A note? No. Nothing.",
       "next": "b13"
     },
     "b13": {
       "type": "narration",
-      "text": "「咳。」有人清了一次喉嚨。過了一會兒，又一次。湯瑪轉過頭去，波頓已經把臉轉開了，好像天空上寫著什麼很重要的字。",
+      "text": "「咳。」有人清了一次喉嚨。過了一會兒，又咳了一次。湯瑪轉過頭去，看見波頓趕快把臉轉開，盯著天空一直看。可是天空什麼也沒有。",
       "en": "Someone coughs. \"Ahem.\" He coughs again. Thomas turns around. Boton looks at the sky very hard.",
       "next": "b14"
     },
     "b14": {
       "type": "narration",
-      "text": "天空真的暗了一下。一片大大的紙翅膀掠過屋頂，字像落葉一樣飄下來。羊皮飛龍一頭撞進莉芙懷裡，叼走信袋，歪歪斜斜地飛過了橋。",
+      "text": "忽然，天空真的暗了一下。一對大大的紙翅膀從屋頂上飛過，翅膀上的字一個一個掉下來。原來是一隻羊皮飛龍！牠一頭撞進莉芙懷裡，叼走信袋，歪歪斜斜地飛過了橋。",
       "en": "The sky turns dark. Two big paper wings! Words fall down like leaves. A paper dragon takes the bag. It flies over the bridge.",
       "next": "b15"
     },
@@ -455,14 +455,14 @@
       "type": "line",
       "speaker": "messenger",
       "expr": "surprised",
-      "text": "我的信袋！全鎮的信都在裡面！",
+      "text": "我的信袋！全鎮的信都在裡面，快攔住牠！",
       "en": "My bag! All your letters are in it!",
       "next": "b16"
     },
     "b16": {
       "type": "line",
       "speaker": "dragon",
-      "text": "牠的爪子裡，本來就抓著一張紙。",
+      "text": "牠的爪子抓著一張紙！那張紙不是從信袋裡拿的，牠飛來的時候就抓著了。",
       "en": "It already had a paper in its foot.",
       "next": "b17"
     },
@@ -470,19 +470,19 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "翅膀上的字快掉光了，牠飛不遠。過橋，往西南邊找。",
+      "text": "翅膀上的字快掉光了，牠一定是個失名者，連自己是誰都忘了。這樣飛不遠的。我們過橋，往西南邊找！",
       "en": "It is losing its words. It cannot fly far. Go over the bridge. Then go southwest!",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "信袋躺在草地上。羊皮飛龍蹲在上面，像母雞蹲在蛋上。牠的左爪握得緊緊的，爪縫裡露出一點點紙邊，黃黃的，磨得起了毛。",
+      "text": "你們過了橋，在草地上找到信袋。羊皮飛龍蹲在上面，像母雞在孵蛋。牠的左爪握得緊緊的，爪縫裡露出一點點黃黃的紙邊。",
       "en": "The bag is on the grass. The paper dragon sits on it like a hen. It holds something in its left foot. You can see a little yellow paper.",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
-      "text": "莉芙伸手去拿信袋，飛龍一口咬下來，咬走了她的手套。杜根伸手，牠咬掉他袖子上的釦子。誰碰就咬誰，可是袋子裡的信，牠一封也沒有弄皺。",
+      "text": "莉芙伸手去拿信袋，飛龍一口咬走了她的手套。杜根伸手，袖子上的釦子也被咬掉了。誰碰信袋牠就咬誰，可是袋子裡的信，牠一封也沒有弄皺。",
       "en": "Liv puts out her hand. Snap! There goes her glove. It bites everyone. But the letters are all fine.",
       "listen": "glove",
       "next": "c03"
@@ -490,20 +490,20 @@
     "c03": {
       "type": "line",
       "speaker": "messenger",
-      "text": "等一下。你們看牠怎麼護著信，先擋風，再擋人。……牠跟我一樣，是送信的。",
+      "text": "等一下，大家先別動。你們看，牠用翅膀替信袋擋風，怕信被吹走。我每天也是這樣做的。牠跟我一樣，是送信的！",
       "en": "Wait. Look at it. It keeps the wind away from the letters. Then it stops people. It brings letters, just like me.",
       "next": "c04"
     },
     "c04": {
       "type": "line",
       "speaker": "boy",
-      "text": "送信的，為什麼要搶信？",
+      "text": "牠也是送信的？那牠為什麼要搶我們的信？",
       "en": "It brings letters? Then why did it take ours?",
       "next": "c05"
     },
     "c05": {
       "type": "narration",
-      "text": "莉芙想了一下，把披肩翻過來。披肩的裡面縫著一塊舊布，布上繡滿了小字。每個信使上路的第一天，都會收到這樣一塊布。",
+      "text": "莉芙想了一下，把披肩翻過來。裡面縫著一塊舊布，布上繡滿了小字。她說，這是信使的規矩，每個信使第一天上路都會收到一塊。答案說不定就在裡面。",
       "en": "Liv turns her cape over. There is an old cloth inside. It is full of small words. Every new rider gets one.",
       "next": "p03"
     },
@@ -579,14 +579,14 @@
     },
     "c06": {
       "type": "narration",
-      "text": "飛龍的翅膀一抖，又有兩個字掉進草裡。牠急著要去撿，可是左爪抓著紙，不敢放；右爪按著信袋，也不敢放。牠只好在原地轉圈，轉了一圈，又轉一圈。",
+      "text": "飛龍的翅膀一抖，又有兩個字掉進草裡。牠急著去撿，可是左爪抓著紙，不敢放；右爪按著信袋，也不敢放。牠只好在原地轉圈，轉了一圈，又轉一圈。",
       "en": "Two more words fall on the grass. The paper dragon wants to get them. But its feet are full! It goes around and around.",
       "next": "c06a"
     },
     "c06a": {
       "type": "line",
       "speaker": "dragon",
-      "text": "第五條，還有第六條。牠的那一張還沒有送完，別人不可以先走。",
+      "text": "我懂了，是第五條和第六條！牠手上有一張回條還沒有送到，所以不讓別的信使先走。",
       "en": "Rule five and rule six! It is not done yet. So nobody can go first.",
       "next": "c07"
     },
@@ -594,7 +594,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "那隻左爪，誰都別去碰。補頁人，牠忘了自己是誰，你念給牠聽。我守著。",
+      "text": "那張回條就在牠的左爪裡，大家都別去搶，會嚇到牠。補頁人，牠忘了自己的名字，請你念給牠聽。我用盾牌擋在你前面。",
       "en": "Do not touch its left foot. It forgot its name. Read it out loud. I will stand by you.",
       "next": "c08"
     },
@@ -605,7 +605,7 @@
     },
     "c09": {
       "type": "narration",
-      "text": "草裡的字一個一個飛起來，回到翅膀上，排得整整齊齊：「乘風送信，不遺一字。」真的一個字也沒有少。飛龍低頭看了看自己，慢慢張開左爪。那張紙被牠捏了太久，已經碎成五片。",
+      "text": "飛龍想起自己的名字了。草裡的字一個一個飛回翅膀上，排成兩句話：「乘風送信，不遺一字。」牠低頭看了看自己，慢慢張開左爪。那張紙被捏了太久，已經碎成五片。",
       "en": "The words fly back to its wings. Every word is there. It opens its left foot slowly. The old paper is in five pieces.",
       "listen": "pieces",
       "next": "m01"
@@ -627,27 +627,27 @@
     },
     "c10": {
       "type": "narration",
-      "text": "最底下蓋著一枚火漆印，印著一座小小的天平。銀脊山上的衡塔，用的就是這個印。莉芙只看了一眼，就把帽子摘了下來。",
+      "text": "回條最底下蓋著一枚火漆印，印著一座小小的天平。那是葛蘭大人的衡塔才有的印。莉芙一看，就把帽子摘了下來。",
       "en": "There is a red seal at the bottom. It is from Lord Glenn's tower. Liv looks at it. She takes off her hat.",
       "next": "c11"
     },
     "c11": {
       "type": "line",
       "speaker": "messenger",
-      "text": "是真的回條。第一封信，送到了。",
+      "text": "是真的回條，十六年前開的！湯瑪師傅的第一封信，早就送到衡塔了。",
       "en": "This is a real note. Your first letter got there.",
       "next": "c12"
     },
     "c12": {
       "type": "line",
       "speaker": "boy",
-      "text": "沒有被羊吃掉！",
+      "text": "耶！沒有被羊吃掉！",
       "en": "The sheep did not eat it!",
       "next": "c13"
     },
     "c13": {
       "type": "narration",
-      "text": "湯瑪最後一個走過橋。飛龍先看見他。牠叼起拼好的回條，從大家中間走過去，走到湯瑪面前，把紙放進他手裡，然後挺直脖子，站得像一個終於可以交班的士兵。",
+      "text": "湯瑪最後一個走過橋。飛龍一看見他，就叼起拼好的回條，從大家中間走過去，把紙放進他手裡。然後牠挺直脖子站好，好像在說：我終於送到了。",
       "en": "Thomas comes over the bridge. The paper dragon sees him. It walks past everyone. It puts the note in his hand. It stands up very tall.",
       "listen": "hand",
       "next": "c14"
@@ -655,53 +655,53 @@
     "c14": {
       "type": "line",
       "speaker": "thomas",
-      "text": "「石磨鎮來信一封，已收。」……收到了。他收到了。",
+      "text": "「石磨鎮來信一封，已收。」……收到了。他收到了！我的信沒有丟！",
       "en": "\"One letter from Millstone. We have it.\" He got it. He got my letter!",
       "next": "c15"
     },
     "c15": {
       "type": "line",
       "speaker": "messenger",
-      "text": "一張回條，要送十六年？上面明明寫著，一定要讓寄信的人親手接過去。",
+      "text": "可是，怎麼一張回條要送十六年？上面明明寫著，要讓寄信的人親手接過去。飛龍，你為什麼一直沒有交給湯瑪？",
       "en": "One note took sixteen years? It says, \"Give it to the writer.\" It says so right here!",
       "next": "c16"
     },
     "c16": {
       "type": "narration",
-      "text": "飛龍歪著頭。從前牠會問路，也會答話。字掉光以後，牠只剩下學來的一句話，天天背，怕忘記。牠張開嘴，是一個人的聲音，連咳嗽都一模一樣：「咳，咳。先別給他。」",
+      "text": "飛龍歪著頭想。牠忘記自己是誰的時候，還牢牢記得別人交代牠的一句話。牠張開嘴，學那個人的聲音說了出來，連咳嗽都一模一樣：「咳，咳。先別給他。」",
       "en": "The paper dragon can say only one thing now. It says it every day. It has a man's voice. \"Ahem, ahem. Do not give it to him yet.\"",
       "next": "c17"
     },
     "c17": {
       "type": "narration",
-      "text": "草地上沒有人說話。沒有人回頭去看是誰，也不必看。橋的那一頭，有一個人慢慢轉過身，往糧倉走回去了。",
+      "text": "全鎮只有一個人這樣咳嗽。大家都聽出來了，卻沒有人開口。橋的那一頭，鎮長波頓慢慢轉過身，一個人往糧倉走回去了。",
       "en": "Nobody talks. Nobody looks back. They do not need to. Over the bridge, a man turns around. He walks slowly to the grain house.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "text": "鎮長波頓站在石牆前面，仰頭看著「一百二十」和「七十六」。他七十多歲了，背還是挺得很直。聽見腳步聲，他清了一次喉嚨，沒有說話。又清了一次，還是沒有說話。",
+      "text": "你們跟著走回糧倉。鎮長波頓站在石牆前面，抬頭看著「一百二十」和「七十六」。他聽見腳步聲，清了一次喉嚨，沒有說出話來。又清了一次，還是說不出來。",
       "en": "Mayor Boton stands by the wall. He looks up at the two numbers. He hears your feet. He coughs. He coughs again.",
       "next": "d02"
     },
     "d02": {
       "type": "line",
       "speaker": "ruben",
-      "text": "咳。……是我說的。回條十六年前就到了。",
+      "text": "咳。你們沒有聽錯，那句話是我說的。回條十六年前就送到鎮上了，是我叫飛龍不要交給湯瑪。",
       "en": "Ahem. It was me. The note came here sixteen years ago.",
       "next": "d03"
     },
     "d03": {
       "type": "line",
       "speaker": "ruben",
-      "text": "讓我從頭說。說完，要罵就罵。",
+      "text": "讓我從頭說給你們聽。湯瑪，等我說完，你要罵就罵吧。",
       "en": "Let me tell you everything. Then you can be angry.",
       "next": "t01"
     },
     "t01": {
       "type": "tale",
       "title": "先別給他",
-      "text": "「那年十二月，雪剛剛封了路。有一天夜裡，有人敲我的窗子。\n\n我打開一看，是一隻紙做的飛龍，翅膀上全是雪。牠問我，寄信的守倉人住哪裡。全鎮只剩兩盞燈還亮著，一盞是我的。\n\n我就著燈光，看了牠爪子裡的紙。石磨鎮來信一封，已收。\n\n紙上還寫著，不可以請別人轉交，一定要他親手接過去。那一行，我看見了，我裝作沒看見。\n\n我把紙翻過來，背面是空的。我又翻回來。\n\n湯瑪寫了那麼長的一封信，人家只回他『已收』。\n\n我往外看。另外一盞燈，是糧倉的小窗。他又在算了。我想，他要是看見這張紙，今天晚上怎麼睡？\n\n我就跟飛龍說，先別給他。等過幾天，真正的回信來了，再一起給他。\n\n過了幾天，沒有回信。\n\n雪融了，也沒有回信。\n\n後來，他天天去描牆上的字。有一天我走到他背後，話都到嘴邊了。他回過頭，對我笑了一下。我說，咳，天氣不錯。\n\n第二年，更難開口。第三年，比第二年還難。\n\n飛龍每天早上停在我的窗臺上，看著我，等我說『可以給了』。後來，牠翅膀上的字一個一個掉了，連牠自己也忘了在等什麼。\n\n我沒有忘。我天天都跟湯瑪說，天氣不錯。」",
+      "text": "「那年十二月，雪剛剛封了路。有一天夜裡，有人敲我的窗子。\n\n我打開一看，是一隻紙做的飛龍，翅膀上全是雪。牠問我，寄信的守倉人住哪裡。\n\n我就著燈光，看了牠爪子裡的紙。上面寫著，石磨鎮來信一封，已收。還寫著，不可以請別人轉交，一定要他親手接過去。那一行我看見了，卻裝作沒看見。\n\n我把紙翻過來，背面什麼也沒有寫。湯瑪寫了那麼長的一封信，人家只回他『已收』兩個字。\n\n我往外看。糧倉的小窗還亮著，湯瑪又在算麥子了。我想，他天天等葛蘭大人回信來幫忙，要是看見這張紙，一定很失望，今天晚上怎麼睡得著？\n\n我就跟飛龍說，先別給他。等過幾天，真正的回信來了，再一起給他。\n\n過了幾天，沒有回信。\n\n雪融了，也沒有回信。\n\n後來，湯瑪天天去描牆上的字。有一天我走到他背後，想告訴他，話都到嘴邊了。他回過頭，對我笑了一下，我就不敢說了。我說，咳，天氣不錯。\n\n第二年，更難開口。第三年，比第二年還難。\n\n飛龍每天早上停在我的窗臺上，看著我，等我說『可以給了』。後來，牠翅膀上的字一個一個掉了，連牠自己也忘了在等什麼。\n\n我沒有忘。我天天都想說，可是一開口，又只會說天氣不錯。」",
       "glossary": [
         {
           "word": "封了路",
@@ -712,14 +712,14 @@
     },
     "d04": {
       "type": "narration",
-      "text": "石牆前面很安靜。幼龍想說話，希爾薇把手輕輕放在牠頭上。湯瑪把回條看了一遍，翻過去，又翻回來。跟波頓那天晚上做的，一模一樣。",
+      "text": "大家都看著湯瑪，不知道他會不會生氣。幼龍想說話，希爾薇把手輕輕放在牠頭上。湯瑪把回條看了一遍，翻過去，背面真的什麼也沒有，又翻回來。",
       "en": "It is quiet by the wall. Sylvie puts her hand on the dragon's head. Thomas reads the note. He turns it over. He turns it back.",
       "next": "d05"
     },
     "d05": {
       "type": "line",
       "speaker": "ruben",
-      "text": "我怕你難過一個晚上，結果讓你難過了十六年。對不起。",
+      "text": "我怕你看了會難過一個晚上，結果害你難過了十六年。湯瑪，對不起。",
       "en": "I was afraid of one sad night for you. But I gave you sixteen sad years. I am sorry.",
       "listen": "sorry",
       "next": "d06"
@@ -727,14 +727,14 @@
     "d06": {
       "type": "line",
       "speaker": "thomas",
-      "text": "你這個人。……這十六年，你睡得好嗎？",
+      "text": "你這個人啊……我也有話要問你。這十六年，你瞞著這件事，晚上睡得好嗎？",
       "en": "Oh, you. These sixteen years, did you sleep well?",
       "next": "d07"
     },
     "d07": {
       "type": "line",
       "speaker": "ruben",
-      "text": "不好。",
+      "text": "不好。我天天都睡不好。",
       "en": "No.",
       "next": "d08"
     },
@@ -742,53 +742,53 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "gentle",
-      "text": "我也不好。我們兩家離得這麼近，早知道就一起不睡，還可以下盤棋。",
+      "text": "我也睡不好。我們兩家離得這麼近，早知道就一起不睡，還可以下盤棋！",
       "en": "Me neither! You live so near me. We could stay up and play a game together!",
       "next": "d09"
     },
     "d09": {
       "type": "narration",
-      "text": "波頓想清一清喉嚨，清出來的卻是一聲笑。笑到一半，他拿袖子去擦眼睛，擦了又擦。飛龍飛過來，停在他旁邊的石階上，沒有看他，也沒有飛走。",
+      "text": "波頓本來想咳一聲，卻笑了出來。笑到一半，他拿袖子去擦眼睛，擦了又擦。飛龍飛過來，停在他旁邊的石階上陪他。牠也沒有生他的氣。",
       "en": "Boton wants to cough. But he laughs! Then he cleans his eyes. The paper dragon sits next to him. It does not fly away.",
       "next": "d09a"
     },
     "d09a": {
       "type": "line",
       "speaker": "boy",
-      "text": "信使的第二條規矩，鎮長一定沒有背過。",
+      "text": "信使的第二條規矩說，好消息、壞消息，都要讓收信的人自己讀。鎮長一定沒有背過！",
       "en": "The mayor did not learn rider rule number two!",
       "next": "d09b"
     },
     "d09b": {
       "type": "line",
       "speaker": "ruben",
-      "text": "……我今天晚上就背。",
+      "text": "咳。你說得對。我今天晚上就背。",
       "en": "I will learn it tonight.",
       "next": "d10"
     },
     "d10": {
       "type": "narration",
-      "text": "湯瑪在木桌前坐下來，把第七張草稿攤平，蘸了墨。他沒有停，也沒有把筆咬在嘴裡。「我知道您收到了。」七個字，一口氣寫完。",
+      "text": "湯瑪走到木桌前坐下來，把第七張草稿攤平，蘸了墨。這一次，他知道第二行該怎麼寫了。「我知道您收到了。」七個字，一口氣寫完。",
       "en": "Thomas sits down. He takes the last paper. He does not stop. He does not bite his pen. He writes, \"I know you got my letter.\"",
       "next": "d11"
     },
     "d11": {
       "type": "line",
       "speaker": "dragon",
-      "text": "第二行！",
+      "text": "哇，寫到第二行了！",
       "en": "Line two!",
       "next": "d12"
     },
     "d12": {
       "type": "line",
       "speaker": "thomas",
-      "text": "第二行有了，第三行有兩種寫法。兩種都是真心話，一張紙只放得下一種。",
+      "text": "可是第三行有兩種寫法，我都想寫，紙卻不夠大，只能選一種。我可以問他為什麼不回信，也可以告訴他，鎮上後來發生了什麼事。",
       "en": "Now for line three. I can write it in two ways. They are both true. But I only have one paper.",
       "next": "x01"
     },
     "x01": {
       "type": "choice",
-      "prompt": "湯瑪的筆停在第三行上面。他看著你，等你開口。",
+      "prompt": "湯瑪的筆停在第三行上面。他看著你，想聽你的意見。",
       "options": [
         {
           "text": "「請問您，為什麼沒有回信？」",
@@ -815,7 +815,7 @@
     "y01": {
       "type": "line",
       "speaker": "thomas",
-      "text": "對，問吧。這句話卡在我這裡十六年，再不問，就要換我清喉嚨了。",
+      "text": "對，應該問他。這句話放在我心裡十六年了，再不問，我就要變得跟波頓一樣，一天到晚咳嗽了。",
       "en": "Yes, I will ask him. I had this question for sixteen years. I must ask now. Or I will start to cough, too!",
       "next": "p02a"
     },
@@ -892,7 +892,7 @@
     "z01": {
       "type": "line",
       "speaker": "thomas",
-      "text": "對。他騎馬走的那天，只看見前面一半。後面一半，得有人說給他聽。",
+      "text": "對，應該告訴他。他寫下「一百二十日」就騎馬走了，後來雪崩、省麥子、找貓的事，他一定都不知道。",
       "en": "Yes. He rode away that day. He only saw the first half. Someone must tell him the other half.",
       "next": "p02b"
     },
@@ -968,7 +968,7 @@
     },
     "d20": {
       "type": "narration",
-      "text": "湯瑪把信摺成三摺，滴上紅色的封蠟，蓋上守倉人的印。他吹了吹，又吹了吹。這一次，桌上沒有剩下半張草稿。",
+      "text": "湯瑪把信摺成三摺，滴上紅色的封蠟，蓋上守倉人的印。他怕封蠟還沒乾，吹了吹，又吹了吹。寫了八次，信終於寫好了。",
       "en": "Thomas folds the letter. He puts a red seal on it. He blows on it. He blows again. There are no old papers on the table now.",
       "listen": "seal",
       "next": "d21"
@@ -976,7 +976,7 @@
     "d21": {
       "type": "line",
       "speaker": "messenger",
-      "text": "雪要來了！再不寫完，我的餅都要吃完了！",
+      "text": "雪要來了！湯瑪師傅，信寫好了沒有？再不寫完，我的餅都要吃完了！",
       "en": "The snow is coming! Write faster! My cake is almost gone!",
       "next": "e01"
     },
@@ -990,20 +990,20 @@
     },
     "e02a": {
       "type": "narration",
-      "text": "糧倉前面的長桌，這幾天本來就擺著。今天，每一家又搬來一張，一張接著一張，從石階一直接到橋頭。湯瑪說，寄信是大事，要吃飽了才能送。",
+      "text": "你們帶著信走出來。糧倉前面本來就有一張長桌，今天每一家又搬來一張，一張接著一張，一直接到橋頭。湯瑪說，寄信是大事，要請大家吃飽了再送。",
       "en": "The long table is already here. Today, every family brings one more. The tables go all the way to the bridge. \"First we eat,\" says Thomas. \"Then we send it.\"",
       "next": "t02"
     },
     "e02b": {
       "type": "narration",
-      "text": "貓洞旁邊的桶子還在原來的地方。它的前面，蘿絲搬來自己家的桌子，杜根搬來打鐵的桌子，一張接著一張，從石階一直接到橋頭。湯瑪說，寄信是大事。",
+      "text": "你們帶著信走出來。糧倉前面，蘿絲搬來自己家的桌子，杜根搬來打鐵的桌子，一張接著一張，一直接到橋頭。湯瑪說，寄信是大事，要請大家吃飽了再送。",
       "en": "The bucket is still by the little hole. Rose brings her table. Every family brings one. The tables go all the way to the bridge. It is a big day!",
       "next": "t02"
     },
     "t02": {
       "type": "tale",
       "title": "看著信使上馬",
-      "text": "第一片雪，落在湯瑪的碗裡。\n\n「開桶！」蘿絲喊。\n\n糧倉裡那桶醃蕪菁，要等第一場雪才准打開。杜根用力一掀，酸味衝出來，半條街的人都打了噴嚏，連「慢慢」也打了一個。\n\n湯是照第一週的食譜煮的，湯匙站得住。葛羅坐在最邊邊，說他只是路過。波頓坐在湯瑪旁邊，添了兩次湯，沒有說天氣。\n\n湯瑪沒有喝湯。他站起來，走過整條長桌，把信放進莉芙手裡。放下去，又拿回來，吹一吹封蠟，再放下去。\n\n「往北，銀脊山，衡塔。」他說，「雪要是太深，就停下來等。信不急，人要緊。」\n\n「我記住了。」莉芙扣上信袋，踩著馬鐙，一翻身就坐上了馬。\n\n第一封信出門的那天，湯瑪轉身回去算帳了。後來他常常想，那時候要是多看一眼就好了。\n\n這一次，他一眼也沒有少看。他看著莉芙拉緊披肩，看著「慢慢」甩了甩尾巴，看著馬蹄踏上橋，咚，咚，咚，過了橋，在路標前面轉彎，沿著山腳，往北去了。\n\n路上什麼也看不見了，他還站著。\n\n小布拉拉他的袖子：「湯冷掉了。」\n\n「再等一下。」湯瑪說，「我還聽得見。」",
+      "text": "第一片雪，落在湯瑪的碗裡。\n\n「開桶！」蘿絲喊。\n\n糧倉裡那桶醃蕪菁，要等第一場雪才准打開。杜根用力一掀，酸味衝出來，半條街的人都打了噴嚏，連「慢慢」也打了一個。\n\n今天的湯煮得很濃，湯匙插進去都站得住。葛羅坐在最邊邊，說他只是路過。波頓坐在湯瑪旁邊，替他添了兩次湯，一次也沒有提到天氣。\n\n湯瑪沒有喝湯。他站起來，走過整條長桌，把信放進莉芙手裡。放下去，又拿回來，吹一吹封蠟，再放下去。\n\n「往北，銀脊山，衡塔。」他說，「雪要是太深，就停下來等。信不急，人要緊。」\n\n「我記住了。」莉芙扣上信袋，踩著馬鐙，一翻身就坐上了馬。\n\n第一封信出門的那天，湯瑪轉身回去算帳了。後來他常常想，那時候要是多看一眼就好了。\n\n這一次，他從頭看到尾。他看著莉芙拉緊披肩，看著「慢慢」甩了甩尾巴，看著馬蹄踏上橋，咚，咚，咚，過了橋，在路標前面轉彎，沿著山腳，往北去了。\n\n等到連馬的影子都看不見了，他還站著。\n\n小布拉拉他的袖子：「湯冷掉了。」\n\n「再等一下。」湯瑪說，「我還聽得見馬蹄聲。」",
       "glossary": [
         {
           "word": "醃",
@@ -1019,47 +1019,47 @@
     "e03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "葛蘭大人會回信嗎？",
+      "text": "湯瑪爺爺，你覺得葛蘭大人會回信嗎？",
       "en": "Will Lord Glenn write back?",
       "next": "e04"
     },
     "e04": {
       "type": "line",
       "speaker": "thomas",
-      "text": "不知道。可是回條到了，會有人拿給我。",
+      "text": "我不知道。不過這次衡塔要是再開回條，一定會有人拿給我。",
       "en": "I do not know. But a note will come. And someone will give it to me.",
       "next": "e05"
     },
     "e05": {
       "type": "line",
       "speaker": "ruben",
-      "text": "馬上給。一刻也不等。",
+      "text": "咳。馬上給你，我一刻也不等！",
       "en": "Right away! I will not wait one minute.",
       "next": "e06"
     },
     "e06": {
       "type": "narration",
-      "text": "飛龍蹲在湯瑪旁邊的凳子上，兩隻爪子空空的，一會兒張開，一會兒握起來，好像還不太習慣。小布給牠半塊餅。牠接過去，抓得很輕。",
+      "text": "飛龍蹲在湯瑪旁邊的凳子上。牠抓了十六年的紙，現在兩隻爪子空空的，一會兒張開，一會兒握起來，好像還不太習慣。小布給牠半塊餅，牠很小心地接過去。",
       "en": "The paper dragon sits next to Thomas. Its feet are empty now. The boy gives it some cake. It holds the cake very softly.",
       "next": "e07"
     },
     "e07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "信十六年前就到了。葛蘭大人收到了，卻沒有回。我本來以為，丟掉的是信。",
+      "text": "有一件事很奇怪。我本來以為葛蘭大人沒有回信，是因為信在路上丟了。現在才知道，他十六年前就收到了，卻一直沒有回。",
       "en": "Your letter got there sixteen years ago. Lord Glenn did not write back. I thought the letter was lost.",
       "next": "e08"
     },
     "e08": {
       "type": "line",
       "speaker": "thomas",
-      "text": "我也是。他對每個人都那麼好，怎麼會不回呢？……等他自己說吧。",
+      "text": "我也想不通。他記得每個孩子的名字，對每個人都那麼好，怎麼會不回信呢？……等他自己告訴我們吧。",
       "en": "Me, too. He is so kind to everyone. Why did he not write back? Let him tell us.",
       "next": "f01"
     },
     "f01": {
       "type": "narration",
-      "text": "雪停了一下。大家順著馬蹄印走過橋，蹄印在路標前面拐了一個彎。薄薄的雪貼在木牌上，把凹下去的地方都填白了，字看得比平常還清楚：「石磨鎮。往南半日，長明城。」",
+      "text": "吃過飯，雪停了一下。大家順著馬蹄印走過橋，來到路標前面。薄薄的雪把木牌上凹下去的字都填白了，看得比平常還清楚：「石磨鎮。往南半日，長明城。」",
       "en": "You follow the horse over the bridge. There is snow on the signs. Now the words are easy to read. \"Millstone. Everlight, half a day south.\"",
       "next": "f01b"
     },
@@ -1073,13 +1073,13 @@
     },
     "f02a": {
       "type": "narration",
-      "text": "木牌的東側，釘著小布畫的那塊木板：一條河，一條繩子，一艘很寬的船。木板只用掉兩個釘孔。旁邊還有幾個更舊的，也被雪填得白白的，一個一個，排得很整齊。",
+      "text": "木牌的東側，釘著小布畫的那塊木板，上面有一條河、一條繩子和一艘很寬的船。他只用了兩個釘孔。可是旁邊還有好幾個更舊的釘孔，排得整整齊齊的。",
       "en": "The boy's board is on the east side. A river, a rope, a very wide boat. But look. There are some old holes next to it. They are full of snow.",
       "next": "f03"
     },
     "f02b": {
       "type": "narration",
-      "text": "木牌的東側，有幾個圓圓的小洞，也被雪填得白白的，一個一個，排得很整齊。那是舊釘孔。從前，這裡還釘過另外一塊牌子。",
+      "text": "木牌的東側，有好幾個圓圓的小洞，也被雪填得白白的，排得整整齊齊。那是舊的釘孔。從前，這裡一定還釘過另外一塊牌子。",
       "en": "Look at the east side of the post. There are some small, round holes. They are full of snow. There was one more sign here before.",
       "listen": "holes",
       "next": "f03"
@@ -1087,81 +1087,81 @@
     "f03": {
       "type": "line",
       "speaker": "boy",
-      "text": "那裡本來掛著什麼？",
+      "text": "這些洞是誰釘的？這裡本來掛著什麼牌子？",
       "en": "What was here before?",
       "next": "f04"
     },
     "f04": {
       "type": "line",
       "speaker": "thomas",
-      "text": "我天天過橋，過了一輩子……想不起來。",
+      "text": "奇怪，我天天過橋，走了一輩子，應該看過才對……可是我怎麼想也想不起來。",
       "en": "I walk by here every day. All my life! I cannot remember.",
       "next": "f05"
     },
     "f05": {
       "type": "narration",
-      "text": "大家都走過來看。蘿絲說是麵包鋪的招牌，貝嬸說是「小心有鵝」，杜根說根本沒有東西。每個人都說得很有把握，可是沒有兩個人說得一樣。最後，大家都看著波頓。",
+      "text": "大家都走過來看。蘿絲說是麵包鋪的招牌，貝嬸說是「小心有鵝」，杜根說根本沒有東西。每個人說的都不一樣。最後，大家都轉頭看著波頓，看他是不是又瞞著什麼。",
       "en": "Rose says it was a bread sign. Beth says it was about a goose. Everyone says something different. Then they all look at Boton.",
       "next": "f06"
     },
     "f06": {
       "type": "line",
       "speaker": "ruben",
-      "text": "咳。這一次，我是真的不知道。",
+      "text": "咳。別看我，這一次我是真的不知道。",
       "en": "Ahem. This time, I really do not know.",
       "next": "f07"
     },
     "f07": {
       "type": "narration",
-      "text": "幼龍踮起腳，把鼻子貼在釘孔上，聞了又聞。雪化在牠的鼻尖上，牠也沒有眨眼睛。小布也把鼻子湊過去，只聞到雪。",
+      "text": "幼龍踮起腳，把鼻子貼在釘孔上，聞了又聞，連鼻尖沾到雪也不管。小布也把鼻子湊過去，什麼味道都沒有，只覺得好冰。",
       "en": "The dragon puts its nose on the holes. It smells them again and again. The boy tries, too. He only smells snow.",
       "next": "f08"
     },
     "f08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "聞起來像河。",
+      "text": "這幾個洞裡，有河水的味道。",
       "en": "It smells like a river.",
       "next": "f09"
     },
     "f09": {
       "type": "line",
       "speaker": "boy",
-      "text": "河就在橋底下呀。",
+      "text": "那當然啊，河就在橋底下呀。",
       "en": "But the river is under the bridge!",
       "next": "f10"
     },
     "f10": {
       "type": "line",
       "speaker": "dragon",
-      "text": "不是這一條。",
+      "text": "不一樣，不是橋底下這一條河。我也說不出是哪一條，可是我好像認得這個味道。",
       "en": "Not this river.",
       "next": "f11"
     },
     "f11": {
       "type": "narration",
-      "text": "釘孔的那一邊朝著東方。東邊只有一條沒有路牌的小徑，草長得比膝蓋還高，雪落在上面，沒有一個腳印。希爾薇望著那裡，紅緞帶被風吹到臉上，她也沒有撥開。",
+      "text": "有釘孔的那一邊朝著東方。東邊只有一條小路，草長得比膝蓋還高，雪地上連一個腳印也沒有。希爾薇望著那條小路，看了好久，紅緞帶被風吹到臉上，她也沒有發現。",
       "en": "The holes look east. There is only a small path that way. The grass is very tall. There are no footprints. Sylvie looks and looks.",
       "next": "f12"
     },
     "f12": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "這裡少了一塊牌子，別的地方說不定也少了。",
+      "text": "路標上少了一塊牌子，卻沒有人記得上面寫什麼。這跟白蝕很像。我擔心，別的地方也有東西不見了。",
       "en": "One sign is missing here. Maybe more are missing in other places.",
       "next": "f13"
     },
     "f13": {
       "type": "line",
       "speaker": "rose",
-      "text": "要問路標的事，就去岔路旅店。那裡的路標是全王國最大的一根。",
+      "text": "要問路標的事，就去岔路旅店吧。那裡有全王國最大的一根路標，路過的人也最多。",
       "en": "Go to the inn at the crossroads. It has the biggest signpost of all!",
       "next": "f14"
     },
     "f14": {
       "type": "line",
       "speaker": "rose",
-      "text": "等春天再去吧。下雪天，先往海邊走，三燈港的海不會結冰。",
+      "text": "不過岔路旅店要等春天再去，現在下雪，路不好走。你們可以先往海邊走，三燈港的海不會結冰。",
       "en": "But wait for spring. Now it is snowing. Go to the sea first. The sea at Three Lamps Harbor does not freeze.",
       "listen": "sea",
       "next": "f15"
@@ -1169,13 +1169,13 @@
     "f15": {
       "type": "line",
       "speaker": "dragon",
-      "text": "海裡有魚。",
+      "text": "海邊？太好了，海裡有魚！",
       "en": "There are fish in the sea.",
       "next": "f16"
     },
     "f16": {
       "type": "narration",
-      "text": "你翻開手札，畫下那塊木牌，在東側點了幾個小小的圓點，旁邊寫：「這裡掛過什麼？」上面一行，是更早寫下來的：「他收到了，為什麼不回？」兩個問題底下，都還空著。",
+      "text": "你翻開手札，畫下那根路標，在東側點了幾個小圓點，旁邊寫：「這裡掛過什麼？」上面還有一行，是你剛才寫的：「葛蘭大人收到了信，為什麼不回？」這兩個問題，現在都還沒有答案。",
       "en": "You draw the post in your book. You put little dots on the east side. \"What was here?\" And over it, \"He got it. Why did he not write back?\"",
       "next": "f17"
     },
@@ -1189,7 +1189,7 @@
     },
     "g01": {
       "type": "narration",
-      "text": "馬鈴聲早就聽不見了。北邊的山路上，雪一片一片落在信袋上。袋裡有一封信，信裡有一個問題，等了十六年，現在終於上路了。",
+      "text": "馬鈴聲早就聽不見了。北邊的山路上，雪一片一片落在莉芙的信袋上。湯瑪的信就在袋子裡。他想問了十六年的問題，現在終於上路了。",
       "en": "You cannot hear the bells now. Snow falls on the rider's bag. There is a letter in it. There is a question in the letter. Now it is on its way.",
       "next": "end1"
     },
@@ -1203,13 +1203,13 @@
     },
     "g02a": {
       "type": "narration",
-      "text": "天快黑了，借來的桌子一張一張搬回家，糧倉門口又只剩那塊舊門板，旁邊多了一張凳子。小布要去搬，湯瑪搖搖頭，用袖子把凳子上的雪擦乾淨。",
+      "text": "天快黑了，借來的桌子一張一張搬回家，只有那張舊長桌還留在糧倉門口，旁邊多了一張凳子。小布要去搬，湯瑪搖搖頭，用袖子把凳子上的雪擦乾淨。那是留給葛蘭大人的。",
       "en": "It is almost dark. The tables go home, one by one. But one more chair stays here. The boy wants to take it. Thomas cleans the snow off it.",
       "next": "end2"
     },
     "g02b": {
       "type": "narration",
-      "text": "天快黑了，桌子一張一張搬回家，貓洞旁邊又只剩那只木桶，桶邊多了一張凳子。小布要去搬，湯瑪搖搖頭，用袖子把凳子上的雪擦乾淨。",
+      "text": "天快黑了，桌子一張一張搬回家，貓洞旁邊只剩下那個木桶，桶邊多了一張凳子。小布要去搬，湯瑪搖搖頭，用袖子把凳子上的雪擦乾淨。那是留給葛蘭大人的。",
       "en": "It is almost dark. The tables go home, one by one. A chair stays by the bucket. The boy wants to take it. Thomas cleans the snow off it.",
       "next": "end2"
     },

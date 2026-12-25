@@ -28,7 +28,7 @@
       "object": "m3ship-sheep",
       "at": "t01",
       "until": "b01",
-      "objective": "全港的人都擠在棧橋盡頭，蒂莉還牽了一隻羊，去看看"
+      "objective": "礁石外面停了一艘大船，蒂莉還牽了一隻羊來，到棧橋盡頭去看看"
     },
     {
       "object": "bell-frame",
@@ -108,7 +108,7 @@
       "object": "hank",
       "talk": [
         "大船照規矩等燈，小船照樣來往。我一天划兩趟，手臂比敲鐘還痠。",
-        "圖莉教我拍胸口，我教她點頭。昨天我們兩個同時做，撞在一起了。",
+        "圖莉教我拍胸口打招呼，我教她點頭。昨天我們兩個同時做，頭撞在一起了。",
         "塔燈要是肯答一聲「進來」就好了。我每天晚上都往南邊看。"
       ]
     },
@@ -125,7 +125,7 @@
       "object": "finn",
       "ending": "one-word-reply",
       "talk": [
-        "“Good.” 才一個字，我讀到現在還沒有讀完。",
+        "“Good.” 船長只回了我一個字。我一天拿出來看好幾遍。",
         "貨架最裡面那一格又有東西了。“Not for sale.” 不賣。",
         "劃掉的那兩行，你真的看不出來？……沒關係，我只是問問。"
       ]
@@ -142,7 +142,7 @@
     "t01": {
       "type": "tale",
       "title": "第四天早上",
-      "text": "霧鐘掛回木架以後，三燈港連著三個晚上起霧。\n\n起霧，敲三響。漢克每晚都去敲。他敲得很輕，銅鐘自己會把聲音送得很遠。\n\n第三天晚上，鐘聲停了以後，海上有東西回答。\n\n先是一聲木頭的吱呀，再來是帆布啪啪地拍了兩下，後來就安靜了。漢克提著燈站到半夜，什麼也沒看見。\n\n「有客人。」他回到旅店，只說了這一句。瑪莎就起來，多切了三根白蘿蔔。\n\n第四天早上，蒂莉第一個跑出門，一轉眼又跑回來，鞋子只剩一隻。\n\n「有船！」她喊，「好大一艘！」\n\n全港的人都擠到棧橋上去看。\n\n礁石外面，停著一艘三根桅杆的大船。帆是深藍色的，補過好多次，藍得一塊深、一塊淺。海面要是能走，從棧橋盡頭走過去，還不到一百步。\n\n可是它不動。錨放下去了，帆也捲好了，船頭正對著港口。走到別人家門口，手都舉起來了，就是不敲門，便是那個樣子。\n\n「進來呀！」漢克揮著帽子喊。\n\n船上有人把兩隻手圈在嘴邊，也朝這邊喊。風把那句話吹得東倒西歪。\n\n蒂莉聽完，眼睛一亮，轉身就往岸上跑。",
+      "text": "霧鐘找回自己的名字，回到木架上以後，三燈港連著三個晚上起霧。\n\n一起霧，漢克就去敲三響，替海上的船帶路。鐘聲傳得好遠好遠。\n\n第三天晚上，鐘聲停了以後，海上傳來回答。\n\n先是一聲木頭的吱呀，再來是帆布啪啪地拍了兩下，後來就安靜了。漢克提著燈站到半夜，霧太濃，什麼也沒看見。\n\n「有客人來了。」他回到旅店說。瑪莎就起來，多切了三根白蘿蔔，準備煮湯。\n\n第四天早上，蒂莉第一個跑出門，一轉眼又跑回來，鞋子只剩一隻。\n\n「有船！」她喊，「好大一艘！」\n\n你們跟著全港的人，擠到棧橋上去看。\n\n礁石外面，停著一艘三根桅杆的大船。帆是深藍色的，補過好多次，藍得一塊深、一塊淺。那是海民的船。海民一輩子住在船上，說的話叫作海語。他們的船，已經好多年沒有來過三燈港了。\n\n船離棧橋不到一百步，可是它停在那裡，不進來。錨放下去了，帆也捲好了，就像一個客人走到門口，手都舉起來了，卻不敢敲門。\n\n「進來呀！」漢克揮著帽子喊。\n\n船上有人把兩隻手圈在嘴邊，也朝這邊喊了三個字。可是風太大，誰也沒聽清楚。\n\n蒂莉聽完，眼睛一亮，轉身就往岸上跑。",
       "glossary": [
         {
           "word": "桅杆",
@@ -157,14 +157,14 @@
     },
     "a01": {
       "type": "narration",
-      "text": "蒂莉回來了，牽著一隻羊。羊的脖子上綁著藍布條，蹄子踩在棧橋上，咚，咚，咚，走得比誰都神氣。大人們往兩邊讓開，讓出一條路給牠。",
+      "text": "過了一會兒，蒂莉回來了，還牽著一隻羊。羊的脖子上綁著藍布條，蹄子踩在棧橋上，咚，咚，咚，走得好神氣。大人們都往兩邊讓開，不知道她想做什麼。",
       "en": "Tilly comes back. She has a sheep! It has a blue ribbon.",
       "next": "a02"
     },
     "a02": {
       "type": "line",
       "speaker": "girl",
-      "text": "海上的人在找羊！我聽見了，他們喊的是 “Sheep!”",
+      "text": "我聽懂了！海上的人在找羊！他們剛才喊的是 “Sheep!”，就是羊的意思，所以我把羊牽來了。",
       "en": "They want a sheep! I can hear it. Sheep!",
       "listen": "sheep",
       "next": "a03"
@@ -173,27 +173,27 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "hungry",
-      "text": "羊。是午飯嗎？",
+      "text": "有羊！是要煮來當午飯嗎？",
       "en": "A sheep! Is it lunch?",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "girl",
-      "text": "不可以！牠是客人。海上的人把牠弄丟了，在等牠回家。",
+      "text": "不可以吃！一定是海上的人把牠弄丟了，他們的船才不肯走，要等牠回家。",
       "en": "No! The sheep is a guest. It wants to go home.",
       "next": "a05"
     },
     "a05": {
       "type": "narration",
-      "text": "船上又喊了一次。三個字，中間那個被風咬掉一半。船匠棚的歐文說聽見這樣，安諾說聽見那樣。漢克拉起一條繩子，叫大家退到繩子後面，這才把帽子戴回去：「一個一個說！」",
+      "text": "船上又喊了一次。一共三個字，中間那個被風吹掉一半。大家搶著說自己聽見什麼，每個人說的都不一樣。漢克拉起一條繩子，叫大家退到繩子後面，才說：「別吵，一個一個說！」",
       "en": "The ship calls again. There are three words. The wind eats one. Hank says, Step back, please.",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "girl",
-      "text": "我都問過了，寫在這裡。爸爸教我的，別人怎麼說，就怎麼寫。",
+      "text": "不用再說一遍，我早就問過大家了，全部寫在這本筆記裡。爸爸教過我，別人怎麼說，就要怎麼寫。你幫我看看。",
       "en": "I asked everyone. Please read my notes.",
       "next": "p01"
     },
@@ -270,54 +270,54 @@
     "a07": {
       "type": "line",
       "speaker": "sailor",
-      "text": "字要是那麼短，恐怕就不是羊了。",
+      "text": "蒂莉，歐文說中間那個字很短。要是那麼短，恐怕就不是羊了。",
       "en": "The word is short. Maybe it is not a sheep.",
       "next": "a08"
     },
     "a08": {
       "type": "narration",
-      "text": "蒂莉摀住羊的耳朵，叫爸爸說小聲一點。羊把她的手甩開，往前走了兩步，對著大船「咩」了一聲。船上的人全跑到船邊來看，擠得帽子碰帽子。",
+      "text": "蒂莉趕快摀住羊的耳朵，怕牠聽了難過。羊把她的手甩開，往前走了兩步，對著大船「咩」了一聲。船上的人全跑到船邊來看，擠得帽子碰帽子。",
       "en": "Tilly covers the ears of the sheep. The sheep looks at the ship. Baa!",
       "next": "a09"
     },
     "a09": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "他們為什麼不划小船過來說呢？",
+      "text": "船離我們這麼近，他們為什麼不划小船過來，把話說清楚呢？",
       "en": "They have small boats. Why don't they come?",
       "next": "a10"
     },
     "a10": {
       "type": "line",
       "speaker": "sailor",
-      "text": "海民有海民的規矩。從前他們常來，後來就不進港了。冬天的海上，只剩漁船的燈。",
+      "text": "我也不懂。從前海民的船常常來，後來不知道為什麼，就不肯進港了。每年冬天，我只看得見遠遠的海上有一盞漁船的燈。",
       "en": "Sea people came here before. Now they never come in. In winter, I only see a fishing boat.",
       "next": "a11"
     },
     "a11": {
       "type": "narration",
-      "text": "鐘架那邊有人大叫。一團白白的東西從浪裡衝上來，溼答答地撲到一個漁夫臉上，又撲向下一個。帽子飛了三頂，連羊也往後退了一步。",
+      "text": "這時候，鐘架那邊有人大叫。一團白白的東西從浪裡衝上來，溼答答地撲到一個漁夫臉上，又撲向下一個人。三頂帽子都被撞飛了，連羊也嚇得往後退。",
       "en": "Something white comes out of the sea! It is very wet. It jumps on a man!",
       "listen": "wet",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "是一隻羊皮飛龍。翅膀溼得黏在一起，每拍一下就掉一個字。牠撲到人的身上，把臉湊近看一看，又急急忙忙撲向另一個，嘴裡緊緊咬著一張小紙條。",
+      "text": "你們跑過去一看，是一隻羊皮飛龍，牠是替人送信的。牠的翅膀溼得黏在一起，每拍一下就掉一個字。牠嘴裡咬著一張小紙條，撲到人的身上，把臉湊近看一看，又急急忙忙撲向另一個。",
       "en": "It is a paper dragon. Its wings are wet. It has a small note in its mouth.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "牠沒有要咬人。牠在找人。",
+      "text": "牠不是要咬人。牠把每個人的臉都看一遍，我覺得牠是在找人。",
       "en": "It does not want to bite. It wants to find someone.",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "sailor",
-      "text": "難怪！昨天半夜，水裡一直啪答、啪答。我還以為是魚在跳。",
+      "text": "難怪！昨天半夜，水裡一直有啪答、啪答的聲音，我還以為是魚在跳。原來是牠掉進水裡了。",
       "en": "I heard it last night! The waves hit it again and again.",
       "next": "b04"
     },
@@ -325,7 +325,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "牠忘了信要交給誰。站到我後面來，念牠的名字。",
+      "text": "對，牠是要送信。可是牠身上的字快掉光了，連自己的名字都忘了，也忘了信要交給誰。站到我後面來，把牠的名字念給牠聽吧。",
       "en": "It forgot its job. Stand behind me. Read its name.",
       "next": "b05"
     },
@@ -336,13 +336,13 @@
     },
     "b06": {
       "type": "narration",
-      "text": "掉在棧橋上的字全飛起來，回到翅膀上，排成一行：「乘風送信，不遺一字。」飛龍用力一甩，甩了大家一臉海水，然後端端正正坐好，把紙條放進你的手心。",
+      "text": "飛龍想起自己的名字了。掉在棧橋上的字全飛回翅膀上，排成兩句話：「乘風送信，不遺一字。」牠用力一甩，甩了大家一臉海水，然後坐好，把紙條放進你的手心。",
       "en": "The words fly back to its wings. It sits down. It gives you the note.",
       "next": "b07"
     },
     "b07": {
       "type": "narration",
-      "text": "紙條泡得軟軟的，寫著四行海語：\n“Our sh_p waits.\nWe hear your bell.\nWe see three lamps.\nWho will come?”\n第一行中間破了一個小洞，剛好少一個字母。",
+      "text": "這是船上的人寫的信。紙條泡得軟軟的，上面有四行海語：\n“Our sh_p waits.\nWe hear your bell.\nWe see three lamps.\nWho will come?”\n第一行中間破了一個小洞，剛好少一個字母。",
       "en": "The note has four lines. We hear your bell. We see three lamps. Who will come?",
       "listen": "bell",
       "next": "b08"
@@ -351,20 +351,20 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "excited",
-      "text": "bell，這個我懂，是鐘！他們聽見我的鐘了！",
+      "text": "第二行有 bell，這個我懂，就是鐘！他們聽見我敲的鐘了，所以才會來！",
       "en": "Bell! I know that word! They hear my bell!",
       "next": "b08b"
     },
     "b08b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "lamps 是燈。三盞燈，就是碼頭那三根燈柱。第三根剛亮，他們就看見了。",
+      "text": "第三行的 lamps 是燈，三盞燈，就是碼頭那三根燈柱。第三根燈柱前幾天才亮，他們馬上就看見了。",
       "en": "Lamps are lights. Three lamps! They can see our quay.",
       "next": "b09"
     },
     "b09": {
       "type": "narration",
-      "text": "「不遺一字。」飛龍念著自己翅膀上的字，越念越小聲，「……可是我掉了一個字母。」牠把鼻子塞進木板縫裡找，找到一根魚刺，看了看，搖搖頭。",
+      "text": "「不遺一字，就是一個字也不會丟。」飛龍念著自己翅膀上的話，越念越小聲，「可是我弄丟了一個字母……」牠把鼻子伸進木板縫裡找，只找到一根魚刺，難過地搖搖頭。",
       "en": "The paper dragon is sad. It lost one letter. It looks and looks.",
       "listen": "letter",
       "next": "t05"
@@ -372,12 +372,12 @@
     "t05": {
       "type": "tale",
       "title": "送了五次",
-      "text": "「昨天夜裡，船一停好，就有人把紙條放進我嘴裡。」飛龍說，「不到一百步。翅膀還沒有暖好，就該送到了。\n\n第一次，飛到一半，浪跳起來，打溼了我的左邊。\n\n第二次，打溼了右邊。\n\n第三次，我學聰明了。我貼著水面飛，浪就看不見我。浪是看不見我，我也看不見浪。\n\n第四次，我數著步子飛。一步，兩步，三步，數到八十九。鐘架就在前面，有一個人提著燈站在那裡。我張開嘴，要喊他——」\n\n牠低頭找自己的爪子。\n\n「一張開嘴，紙條就掉了。」\n\n棧橋上有人笑出來，又趕快把嘴摀住。\n\n「我潛下去撿。撿到的時候，紙條破了一個洞，我身上的字也掉光了。我不知道自己是誰，也不知道要送給誰，只知道嘴裡有一張紙，很要緊。所以看見人，我就撲過去，把臉湊近，看他認不認得我。」\n\n「那盞燈，」漢克小聲說，「是我。」\n\n「我知道。」飛龍說，「我認得你的燈，所以每一次都往你那邊掉。」\n\n牠挺起胸口。\n\n「第五次，天亮了，送到了。」",
+      "text": "「昨天夜裡，船一停好，就有人把紙條放進我嘴裡，叫我送到岸上來。」飛龍說，「不到一百步，我想一下子就飛到了。\n\n第一次，飛到一半，浪跳起來，打溼了我左邊的翅膀。\n\n第二次，打溼了右邊。\n\n第三次，我學聰明了，貼著水面飛，浪就打不到我。可是霧那麼濃，我也看不見路，就撞上了一塊礁石。\n\n第四次，我數著步子飛。一步，兩步，三步，數到八十九。鐘架就在前面，有一個人提著燈站在那裡。我張開嘴，要喊他——」\n\n牠低頭看著自己的爪子。\n\n「一張開嘴，紙條就掉進水裡了。」\n\n棧橋上有人笑出來，又趕快把嘴摀住。\n\n「我潛下去撿。撿到的時候，紙條破了一個洞，我身上的字也掉光了。我不知道自己是誰，也不知道信要送給誰，只知道嘴裡這張紙很重要。所以我看見人就撲過去，把臉湊近，看他認不認得我。」\n\n「昨天晚上提著燈的那個人，」漢克小聲說，「就是我。」\n\n「我知道。」飛龍說，「我認得你的燈，所以我每次都朝著它飛。」\n\n牠挺起胸口。\n\n「第五次，天亮了，我終於送到了。」",
       "next": "b10"
     },
     "b10": {
       "type": "narration",
-      "text": "蒂莉從口袋裡掏出三片貝殼，上面刮著她剛學會的字母：e、i、o。「洞只有一點點大，」她說，「一片就滿了。」",
+      "text": "紙條上少了一個字母，要補上去才讀得懂。蒂莉從口袋裡掏出三片貝殼，上面刮著她剛學會的字母：e、i、o。「洞只有一點點大，」她說，「只放得下一片。」",
       "en": "Tilly has three shells. E, I, O. Only one shell can go in.",
       "next": "b11"
     },
@@ -402,20 +402,20 @@
     "b12e": {
       "type": "line",
       "speaker": "girl",
-      "text": "羊的 sheep 要兩個 e，還要拉長，咩——。一個 e 不夠，兩個又放不下。",
+      "text": "不對耶。羊的 sheep 要兩個 e，還要拉長念，咩——。一個 e 不夠，兩個又放不下。",
       "en": "Sheep has two E's. It is a long word. This word is short.",
       "next": "b13"
     },
     "b12o": {
       "type": "line",
       "speaker": "dragon",
-      "text": "shop 是店。店開在海上，誰去買東西？再聽一次。",
+      "text": "shop 是商店。可是誰會把店開在海上呀？我們再聽一次。",
       "en": "A shop? A shop is not in the sea. Listen again.",
       "next": "b13"
     },
     "b13": {
       "type": "narration",
-      "text": "風剛好停了。船上又喊了一次，這一回，三個字清清楚楚：“Our ship waits!” 中間那個短短的，一下就收住。飛龍把 i 那片貝殼啪地貼上去，原地轉了三圈。",
+      "text": "風剛好停了，船上又喊了一次。這一回，三個字清清楚楚：“Our ship waits!” 中間那個字短短的，一下就念完了。飛龍把 i 那片貝殼貼上去，剛剛好！牠高興得原地轉了三圈。",
       "en": "The wind stops. Now you can hear it. Our ship waits!",
       "listen": "ship",
       "next": "b14"
@@ -424,59 +424,59 @@
       "type": "line",
       "speaker": "girl",
       "expr": "surprised",
-      "text": "是船！……不是羊。",
+      "text": "ship 是船！他們說的是「我們的船在等」……原來不是羊，我聽錯了。",
       "en": "It is a ship. It is not a sheep.",
       "next": "b15"
     },
     "b15": {
       "type": "narration",
-      "text": "整條棧橋的人都轉過頭去看那隻羊。羊以為大家在誇獎牠，把下巴抬得更高了。蒂莉蹲下來，把藍布條重新綁好：「沒關係，你來都來了。」",
+      "text": "棧橋上的人都轉過頭去看那隻羊。羊以為大家在誇獎牠，把下巴抬得更高了。蒂莉蹲下來，把藍布條重新綁好，對牠說：「沒關係，你來都來了，就留下來玩吧。」",
       "en": "Everyone looks at the sheep. The sheep is very happy.",
       "next": "b16"
     },
     "b16": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "「我們的船在等。」等什麼呢？最後一行還問，誰會來。",
+      "text": "「我們的船在等。」他們在等什麼呢？最後一行 “Who will come?” 是問誰會來。看來，他們希望有人過去。",
       "en": "Our ship waits. But why? And who will come?",
       "next": "b17"
     },
     "b17": {
       "type": "line",
       "speaker": "sailor",
-      "text": "我去。霧全散了才准下水，人人先穿好軟木背心。這兩條，誰也不能少。",
+      "text": "那我划小船帶你們過去問。不過有兩件事要先說好：等霧全部散了才出發，每個人都要穿軟木背心。",
       "en": "I will go. First, no fog. Then, a cork vest for everyone.",
       "next": "b18"
     },
     "b18": {
       "type": "narration",
-      "text": "港口的規矩：出港要跟岸上的人說。漢克叫蒂莉去告訴瑪莎，誰去、去哪裡、什麼時候回來。蒂莉一路跑一路念：「三個人，一條龍，礁石外面，中午喝湯以前！」",
+      "text": "港口的規矩，出海以前要先告訴岸上的人。漢克叫蒂莉去跟瑪莎說，誰要去、去哪裡、什麼時候回來。蒂莉一路跑一路念：「三個人，一條龍，礁石外面，中午喝湯以前回來！」",
       "en": "Tilly runs to tell Martha. Three people and one dragon. They will be back for lunch.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "霧散得乾乾淨淨，海面平平的，連雲都映在上面。漢克拿出幾件軟木背心，大的小的都有，替每個人把扣子扣好，再拉一拉。「掉進水裡，它會把你托起來。」",
+      "text": "霧散得乾乾淨淨，海面平平的。你們走到棧橋西邊的小船旁邊，漢克拿出軟木背心，替每個人把扣子扣好，再拉一拉。「要是掉進水裡，它會讓你浮起來。」他說。",
       "en": "The sea is quiet now. Hank gives everyone a cork vest. It can float.",
       "next": "c02"
     },
     "c02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "我會飛。",
+      "text": "我不用穿吧？我會飛呀。",
       "en": "I can fly.",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "sailor",
-      "text": "會飛的也要穿。我掌鐘三十年，也穿。",
+      "text": "會飛的也要穿，剛才那隻飛龍不就掉進水裡了？我在這裡三十年，每次出海都穿。",
       "en": "You need one, too. Look, I have one.",
       "next": "c04"
     },
     "c04": {
       "type": "narration",
-      "text": "船尾刻著六個字：「先扣好，再坐好。」希爾薇坐船頭，你和幼龍坐中間，划船的只有漢克一個人。「手放膝蓋上，」他說，「看見什麼好看的，都不准站起來。」",
+      "text": "船尾刻著六個字：「先扣好，再坐好。」希爾薇坐船頭，你和幼龍坐中間，漢克坐在後面划船。「手放膝蓋上，」他說，「看見什麼好看的，都不准站起來。」",
       "en": "Hank rows the boat. You sit down. Do not stand up!",
       "listen": "sit",
       "next": "t02"
@@ -484,7 +484,7 @@
     "t02": {
       "type": "tale",
       "title": "不到一百步",
-      "text": "不到一百步的海，划起來比走路遠得多。\n\n漢克一槳一槳地划，又穩又慢。每划十下，他就回頭看一眼礁石。\n\n「左邊那塊叫老牙，右邊那塊叫小牙。」他說，「船從中間過，貼著誰都不行。我爹第一次帶我出海，就叫我背這一句。」\n\n水從船底流過去，咕嚕，咕嚕。離了岸，三燈港一下子變小了：旅店只有一塊麵包大，棧橋只有一根湯匙長。鐘架底下有個小白點，是那隻羊。牠還在看你們。\n\n大船卻越來越高。船身上一塊新木頭，一塊舊木頭，補過的地方都磨得很平。船邊站著一排人，沒有一個說話，也沒有一個揮手。\n\n「他們在生氣嗎？」幼龍小聲問。\n\n「不知道。」漢克也小聲說，「從前他們的船常常進港，卸了貨，喝一碗湯就走，話也沒說過幾句。他們嫌我們的麵包太硬，我們嫌他們的魚湯太腥。」\n\n「那現在呢？」\n\n漢克收起槳，讓小船自己靠過去。\n\n「現在我想問清楚，」他說，「他們到底在等什麼。」\n\n一道有扶手的木階從船邊放下來。上頭一個水手，底下一個水手，都把手伸得長長的，等著接你們。",
+      "text": "不到一百步的海，划起來比走路遠得多。\n\n漢克一槳一槳地划，又穩又慢。每划十下，他就回頭看一眼礁石。\n\n「左邊那塊叫老牙，右邊那塊叫小牙。」他說，「船要從正中間過，靠哪一邊都會撞上。我爹第一次帶我出海，就叫我背這一句。」\n\n水從船底流過去，咕嚕，咕嚕。離了岸，三燈港一下子變小了：旅店只有一塊麵包大，棧橋只有一根湯匙長。鐘架底下有個小白點，是那隻羊。牠還在看你們。\n\n大船卻越來越高。船身上一塊新木頭，一塊舊木頭，補過的地方都磨得很平。船邊站著一排人，沒有一個說話，也沒有一個揮手。\n\n「他們在生氣嗎？」幼龍小聲問。\n\n「我不知道。」漢克也小聲說，「從前他們的船常常進港，賣了魚，喝一碗湯就走，話也沒說過幾句。他們嫌我們的麵包太硬，我們嫌他們的魚湯太腥。」\n\n「後來他們不來了，你沒有問過為什麼嗎？」\n\n漢克搖搖頭，有點不好意思。\n\n「所以今天我想問清楚。」他說。\n\n一道有扶手的木階從船邊放下來。上頭一個水手，底下一個水手，都把手伸得長長的，等著接你們。",
       "glossary": [
         {
           "word": "槳",
@@ -499,7 +499,7 @@
     },
     "c05": {
       "type": "narration",
-      "text": "甲板上站著十幾個海民，頭巾有紅有黃。帶頭的女人很高大，兩條粗辮子，袖子捲到手肘。她抱著手臂，一句話也不說，只朝旁邊的木板抬了抬下巴。",
+      "text": "你們爬上大船。甲板上站著十幾個海民，包著紅的、黃的頭巾。帶頭的女人很高大，綁著兩條粗辮子。她抱著手臂，一句話也不說，只用下巴指了指旁邊的木板，要你先讀。",
       "en": "The sea people say nothing. A tall woman looks at you. She points to a board.",
       "next": "p02"
     },
@@ -575,7 +575,7 @@
     },
     "c06": {
       "type": "choice",
-      "prompt": "十幾雙眼睛都看著你。第一件事，你要怎麼做？",
+      "prompt": "十幾個海民都看著你。你要先做哪一件事？",
       "options": [
         {
           "text": "問他們：「你們在等什麼？」",
@@ -589,40 +589,40 @@
     },
     "c07a": {
       "type": "narration",
-      "text": "沒有人回答。十幾個人一起抬起頭看天空，看得很認真，有一個還吹起了口哨。幼龍跟著抬頭找了半天，小聲告訴你：「什麼也沒有。」你趕快把斗篷的帽子拉下來。",
+      "text": "沒有人回答。十幾個人一起抬起頭看天空，有一個還吹起了口哨。幼龍也跟著抬頭找，小聲告訴你：「天上什麼也沒有呀。」你想起木板上的規矩，趕快把斗篷的帽子拉下來。",
       "en": "Nobody answers. They all look at the sky. Oh! Your hat! You take it off.",
       "listen": "sky",
       "next": "c08"
     },
     "c07b": {
       "type": "narration",
-      "text": "帶頭的女人把抱著的手臂放下來了。旁邊有個水手用手肘碰碰另一個，下巴朝你點了點，意思很清楚：你看，這個會看木板。",
+      "text": "帶頭的女人放下抱著的手臂，對你點點頭。旁邊有個水手碰碰另一個，好像在說：你看，這個孩子有讀木板上的規矩。",
       "en": "The tall woman smiles a little. You read the board. Good!",
       "next": "c08"
     },
     "c08": {
       "type": "narration",
-      "text": "漢克把舊氈帽抱在胸口，頭髮被風吹得站了起來。幼龍沒有帽子，也沒有頭髮，就用爪子摸了摸自己的頭頂。船上有人噗哧一聲笑出來，又趕快忍住。",
+      "text": "漢克也摘下舊氈帽，抱在胸口，頭髮被風吹得站了起來。幼龍沒有帽子，也沒有頭髮，就用爪子摸了摸自己的頭頂。船上有人噗哧一聲笑出來，又趕快忍住。",
       "en": "Hank takes off his hat. The dragon has no hat. It touches its head.",
       "next": "c09"
     },
     "c09": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "“I am Sylvie. I am from Everlight.” 我從長明城來。",
+      "text": "第二條規矩，要報上名字。“I am Sylvie. I am from Everlight.” 我是希爾薇，我從長明城來。",
       "en": "I am Sylvie. I am from Everlight.",
       "next": "c10"
     },
     "c10": {
       "type": "line",
       "speaker": "sailor",
-      "text": "“Hank!” 從那裡來。看見沒有？冒煙的那根煙囪。",
+      "text": "“Hank!” 我是漢克！我從那裡來。你們看見沒有？冒煙的那根煙囪，就是我家。",
       "en": "I am Hank! I am from that house over there.",
       "next": "c11"
     },
     "c11": {
       "type": "narration",
-      "text": "你也把自己的名字喊出來，喊得比風還大聲。輪到幼龍了，牠一路上都在練習。牠挺起胸口，吸一口氣，喊出這輩子第一句海語。",
+      "text": "你也把自己的名字喊出來，喊得比風還大聲。輪到幼龍了。牠在小船上偷偷練習了好久，這是牠第一次說海語。牠挺起胸口，深深吸了一口氣。",
       "en": "You say your name. You say it well. Now it is the dragon's turn.",
       "listen": "name",
       "next": "c12"
@@ -631,19 +631,19 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "“I am Dragon! I am from an egg!”",
+      "text": "“I am Dragon! I am from an egg!” 我是龍！我從蛋裡來！",
       "en": "I am Dragon! I am from an egg!",
       "next": "c13"
     },
     "c13": {
       "type": "narration",
-      "text": "這一下，誰也忍不住了，連桅杆上的人都在笑。笑完了，十幾個海民站直，右手往胸口一拍，啪，整齊得只有一聲：“Ahoy!”",
+      "text": "這一下，誰也忍不住了，連桅杆上的人都在笑。笑完了，十幾個海民站直，右手往胸口一拍，一起喊：“Ahoy!” 這是海民打招呼的話。",
       "en": "Everyone laughs. Then they stand up tall. They touch their hearts. Ahoy!",
       "next": "c14"
     },
     "c14": {
       "type": "choice",
-      "prompt": "海民拍著胸口跟你們打招呼。你要怎麼回他們？",
+      "prompt": "海民拍著胸口跟你們打招呼。你要怎麼回答他們？",
       "options": [
         {
           "text": "學他們，拍拍胸口：“Ahoy!”",
@@ -657,74 +657,74 @@
     },
     "c15a": {
       "type": "narration",
-      "text": "啪。你拍得太用力，咳了兩聲。漢克也拍了，拍完還多點了一個頭。海民看了看他，也跟著點頭。從此兩邊都不知道該先做哪一個，就兩個都做。",
+      "text": "你也用力拍了一下胸口，拍得太大力，還咳了兩聲。漢克拍完胸口，又照港口的習慣點了點頭。海民看了，也跟著點頭。後來兩邊都不知道該做哪一個，就兩個都做。",
       "en": "You touch your heart, too. Ahoy! Hank says hello with his head.",
       "next": "c16"
     },
     "c15b": {
       "type": "narration",
-      "text": "海民互相看了看，學著你點點頭，把那句話跟著念了一遍：「喝——過——湯——了——嗎？」漢克笑彎了腰，也拍拍自己的胸口，回了一聲“Ahoy!”",
+      "text": "海民互相看了看，學著你點點頭，把那句話跟著念了一遍：「喝——過——湯——了——嗎？」漢克聽了哈哈大笑，也學他們拍拍胸口，喊了一聲 “Ahoy!”",
       "en": "They say hello in your way. You say hello in their way. Ahoy!",
       "next": "c16"
     },
     "c16": {
       "type": "line",
       "speaker": "woman",
-      "text": "“I am Tully. I am the first mate. Now we talk!”",
+      "text": "“I am Tully. I am the first mate. Now we talk!” 我叫圖莉，是船上的大副。好，現在可以談事情了！",
       "en": "I am Tully. I am the first mate. Now we talk!",
       "listen": "talk",
       "next": "c17"
     },
     "c17": {
       "type": "narration",
-      "text": "圖莉是船上的大副，管所有的繩子，也管最大的嗓門。早上在船邊喊話的就是她。她指指岸上那個小白點，兩條眉毛擠在一起。",
+      "text": "圖莉說話好大聲，早上在船邊喊話的就是她。她管船上所有的繩子，也管所有的水手。她指指岸上那個小白點，兩條眉毛擠在一起，好像有一件事想不通。",
       "en": "Tully has a very big voice. She points to the white thing on land.",
       "next": "c18"
     },
     "c18": {
       "type": "line",
       "speaker": "woman",
-      "text": "“Why is there a sheep?”",
+      "text": "“Why is there a sheep?” 那裡為什麼有一隻羊？",
       "en": "Why is there a sheep?",
       "next": "c19"
     },
     "c19": {
       "type": "narration",
-      "text": "希爾薇看看漢克。漢克抬起頭，看著天空。希爾薇只好清清喉嚨，把蒂莉的筆記從頭說了一遍。圖莉聽完，笑得抱住桅杆，眼淚都掉下來了。",
+      "text": "希爾薇看看漢克。漢克不好意思說，學海民抬起頭看天空。希爾薇只好把蒂莉聽錯的事從頭說了一遍：ship 是船，sheep 是羊。圖莉聽完，笑得抱住桅杆，眼淚都掉下來了。",
       "en": "Sylvie tells the story. Ship, sheep. Tully laughs and laughs.",
       "next": "c20"
     },
     "c20": {
       "type": "line",
       "speaker": "woman",
-      "text": "“Good morning, sheep!”",
+      "text": "“Good morning, sheep!” 早安，羊！",
       "en": "Good morning, sheep!",
       "listen": "morning",
       "next": "c21"
     },
     "c21": {
       "type": "narration",
-      "text": "她這一喊，十幾個海民全擠到船邊，一個接一個向羊問早。岸上那個小白點跳了起來，一下，兩下，三下。牠從來沒有被這麼多人歡迎過。",
+      "text": "她這一喊，十幾個海民全擠到船邊，一個接一個向羊問早。岸上那個小白點跳了起來，一下，兩下，三下，看起來好高興。",
       "en": "They all say good morning to the sheep. The sheep jumps. One, two, three!",
       "next": "c22"
     },
     "c22": {
       "type": "line",
       "speaker": "sailor",
-      "text": "路你們認得，碼頭是空的，湯是熱的。怎麼不進港呢？",
+      "text": "圖莉，你們認得路，碼頭是空的，我家的湯也是熱的。你們怎麼不進港呢？",
       "en": "Please come in! We have room. We have hot soup.",
       "next": "c23"
     },
     "c23": {
       "type": "narration",
-      "text": "圖莉不笑了。她轉過身，指著南邊的海。大海的盡頭有一座遠燈島，島上有一座很高的塔。從前晴天的夜裡，站在桅杆上看得見塔頂那一點光。",
+      "text": "圖莉不笑了。她轉過身，指著南邊的海。那邊很遠的地方有一座遠燈島，島上有一座很高的塔，叫作潮塔。從前晴天的夜裡，站在桅杆上就看得見塔頂的燈。",
       "en": "Tully points to the south. There is an island. It has a tall tower.",
       "next": "c24"
     },
     "c24": {
       "type": "line",
       "speaker": "woman",
-      "text": "“We wait for the light.”",
+      "text": "“We wait for the light.” 我們在等塔上的燈。",
       "en": "We wait for the light.",
       "listen": "light",
       "next": "c24b"
@@ -732,33 +732,33 @@
     "c24b": {
       "type": "line",
       "speaker": "woman",
-      "text": "“It says, ‘Come in.’ Then we come in.”",
+      "text": "“It says, ‘Come in.’ Then we come in.” 燈說「進來」，我們才可以進港。",
       "en": "It says, Come in. Then we come in.",
       "next": "c25"
     },
     "c25": {
       "type": "line",
       "speaker": "dragon",
-      "text": "燈會說話？",
+      "text": "燈又沒有嘴巴，怎麼說話？",
       "en": "Can a light talk?",
       "next": "c26"
     },
     "c26": {
       "type": "narration",
-      "text": "圖莉拿起一盞有蓋子的船燈，蓋上，打開，蓋上，打開。亮一下長的，兩下短的，那就是一句話。海民在夜裡，都是這樣說話的。",
+      "text": "圖莉拿起一盞有蓋子的船燈，把蓋子蓋上，打開，再蓋上，再打開。燈就一亮一暗，有時候長，有時候短。她說，每一種亮法都是一個字。夜裡看不見人，海民就這樣說話。",
       "en": "Tully has a lamp. Long, short, short. That is how lamps talk.",
       "next": "c27"
     },
     "c27": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "那座塔，有多久沒有答話了？",
+      "text": "原來是這樣。那麼，那座塔上的燈，有多久沒有回答你們了？",
       "en": "How long have you waited?",
       "next": "c28"
     },
     "c28": {
       "type": "narration",
-      "text": "圖莉伸出十根手指頭，握起來，又伸出六根。甲板上，只剩下繩子碰著桅杆的聲音，叩，叩，叩。",
+      "text": "圖莉伸出十根手指頭，握起來，又伸出六根。甲板上忽然變得好安靜，只聽見繩子碰著桅杆的聲音，叩，叩，叩。",
       "en": "Tully holds up ten fingers. Then she holds up six.",
       "next": "c29"
     },
@@ -773,101 +773,101 @@
     "t03": {
       "type": "tale",
       "title": "兩邊都在等",
-      "text": "「我們以為，」漢克把氈帽轉了一圈，又轉了一圈，「你們不喜歡我們了。」\n\n希爾薇把這句話說成海語。圖莉的眉毛抬得好高。她說一句，希爾薇就替她說一句給大家聽。\n\n第一個冬天，塔燈沒有亮。海民想，一定是自己哪裡做錯了。他們把船洗了三遍，把帆補好，還練習說「謝謝你的湯」。燈還是沒有亮。\n\n「我們也等。」漢克說，「替你們留了十桶鹽魚，一直留到春天。有人說，一定是嫌我們的麵包太硬。」\n\n第二個冬天，海民不敢靠近，怕惹港口的人生氣。\n\n「第二年，瑪莎把麵包烤軟了一點。」漢克說，「你們還是沒有來。大家就說，算了，別再提了。」\n\n從此兩邊都不提了。可是每年冬天，海民還是來，在很遠的海上點一盞燈，停一夜，天亮就走。\n\n「那是你們？」漢克瞪大眼睛，「我年年看見，還以為是漁船！」\n\n希爾薇看看左邊，又看看右邊。左邊的人捏著帽子，右邊的人也捏著帽子。\n\n「其實，」漢克咳了一聲，「你們的魚湯，也沒有那麼腥。」\n\n圖莉聽完，低頭看著自己的靴子，回了一句。\n\n「她說，」希爾薇忍著笑，「你們的麵包，拿來泡湯，剛剛好。」",
+      "text": "「十六年？」漢克手裡的氈帽轉了一圈，又轉了一圈，「我們還以為，你們不喜歡我們了。」\n\n希爾薇把這句話說成海語。圖莉吃了一驚，連忙搖手。她說一句，希爾薇就替她說一句給大家聽。\n\n第一個冬天，塔燈沒有亮。海民想，一定是自己哪裡做錯了。他們把船洗了三遍，把帆補好，還練習說「謝謝你的湯」。燈還是沒有亮。\n\n「我們也在等你們。」漢克說，「我們替你們留了十桶鹽魚，一直留到春天。有人說，你們一定是嫌我們的麵包太硬。」\n\n第二個冬天，海民不敢靠近，怕惹港口的人生氣。\n\n「第二年，瑪莎把麵包烤軟了一點。」漢克說，「你們還是沒有來。大家就說，算了，別再提了。」\n\n可是每年冬天，海民還是會來。他們在很遠的海上點一盞燈，停一夜，天亮就走。\n\n「那是你們？」漢克瞪大眼睛，「我每年都看見，還以為是漁船！」\n\n原來兩邊都在等，也都以為是對方在生氣，結果誰也沒有開口問。\n\n「其實，」漢克咳了一聲，「你們的魚湯，也沒有那麼腥。」\n\n圖莉聽完，低頭看著自己的靴子，回了一句。\n\n「她說，」希爾薇忍著笑，「你們的麵包，拿來泡湯，剛剛好。」",
       "next": "c29b"
     },
     "c29b": {
       "type": "line",
       "speaker": "woman",
-      "text": "“We hear your bell. So we wait here.”",
+      "text": "“We hear your bell. So we wait here.” 今年我們聽見你們的鐘，所以才靠得這麼近，在這裡等。",
       "en": "We hear your bell. So we wait here.",
       "next": "c30"
     },
     "c30": {
       "type": "line",
       "speaker": "dragon",
-      "text": "聽見鐘，今年才停得這麼近！可是你們等他們，他們等燈。燈在等誰？",
+      "text": "我有點聽不懂了。漢克在等船，船在等塔上的燈。那塔上的燈為什麼不亮，它又在等什麼？",
       "en": "You are close this year! They wait for the light. Who does the light wait for?",
       "next": "c31"
     },
     "c31": {
       "type": "line",
       "speaker": "sailor",
-      "text": "不等了！我是掌鐘的，我替塔說：進來！",
+      "text": "別等那盞燈了！我是掌鐘的人，我替塔說：進來！",
       "en": "I will say it for the tower. Come in!",
       "next": "c32"
     },
     "c32": {
       "type": "line",
       "speaker": "woman",
-      "text": "“You are the bell. You are not the light.”",
+      "text": "“You are the bell. You are not the light.” 不行，你是管鐘的，不是管燈的。",
       "en": "You are the bell. You are not the light.",
       "next": "c33"
     },
     "c33": {
       "type": "narration",
-      "text": "漢克是鐘，不是燈，鐘不能替燈答話。他的肩膀垮了下來。圖莉指指大船，再指指旁邊的小船，把兩根手指頭併在一起，比了一個很小很小的樣子，眼睛瞇了起來。",
+      "text": "規矩說要等燈回答，鐘回答不算。漢克的肩膀垮了下來。圖莉也捨不得他難過。她指指大船，再指指旁邊的小船，忽然有了主意。",
       "en": "Hank is sad. Tully looks at his small boat. She has an idea!",
       "next": "c34"
     },
     "c34": {
       "type": "line",
       "speaker": "woman",
-      "text": "“Big ship, no. Small boats, yes!”",
+      "text": "“Big ship, no. Small boats, yes!” 大船不行，小船可以！",
       "en": "Big ship, no. Small boats, yes!",
       "listen": "small",
       "next": "c35"
     },
     "c35": {
       "type": "narration",
-      "text": "大船照海民的規矩，留在外面等燈。小船照港口的規矩，跟岸上說一聲就能走。兩邊的規矩都沒有破，湯也送得過去了。漢克高興得把帽子戴反。",
+      "text": "大船照海民的規矩，留在外面等燈。小船照港口的規矩，跟岸上說一聲就能來去。這樣誰也沒有破壞規矩，湯也送得過來了。漢克高興得把帽子戴反了。",
       "en": "The big ship waits here. Small boats can come and go. Everyone is happy.",
       "next": "c36"
     },
     "c36": {
       "type": "narration",
-      "text": "圖莉忽然站得直直的。船尾最高的地方站著一個人，離你們很遠，白頭髮剪得很短。風那麼大，她的帽子卻拿在手上。她只說了一句話。",
+      "text": "圖莉忽然站得直直的，看著船尾。船尾最高的地方站著一個人，白頭髮剪得很短。風那麼大，她卻把帽子拿在手上，沒有戴。她遠遠地對圖莉說了一句話。",
       "en": "Someone stands far away. Her hair is white. Her hat is in her hand.",
       "next": "c37"
     },
     "c37": {
       "type": "line",
       "speaker": "woman",
-      "text": "“Captain Hailey asks: Is Finn here?”",
+      "text": "“Captain Hailey asks: Is Finn here?” 海莉船長問：芬恩在這裡嗎？",
       "en": "Captain Hailey asks: Is Finn here?",
       "listen": "captain",
       "next": "c38"
     },
     "c38": {
       "type": "narration",
-      "text": "船長海莉想知道，賣貨的芬恩在不在。她問完也沒有走過來，一直看著碼頭，從第一根燈柱看到第三根燈柱，又從第三根看回去。",
+      "text": "芬恩就是在碼頭賣貨的那個人。船長問完，沒有走過來，只是一直看著碼頭，從第一根燈柱看到第三根燈柱，又從第三根看回去，好像在找他。",
       "en": "The captain wants to know about Finn. She looks at the land. She does not look at you.",
       "next": "c39"
     },
     "c39": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "我們回去替您問他。",
+      "text": "芬恩今天沒有到棧橋上來。請告訴船長，我們回去就替她問。",
       "en": "We will ask him for you.",
       "next": "c40"
     },
     "c40": {
       "type": "line",
       "speaker": "dragon",
-      "text": "她的帽子早就摘好了。她要跟誰說話？",
+      "text": "木板上說，要先摘帽子才能說話。船長的帽子早就摘好了，她一定有話想跟芬恩說！",
       "en": "Her hat is off. Who does she want to talk to?",
       "next": "c41"
     },
     "c41": {
       "type": "narration",
-      "text": "回程，漢克還是划得很慢。水聲咕嚕咕嚕。你低頭看自己的腳，發現船底的木板上刻著字。漢克彎腰看了半天，只看見木頭。",
+      "text": "你們坐上小船回去。漢克還是划得很慢，水聲咕嚕咕嚕。你低頭看自己的腳，發現船底的木板上刻著字。漢克彎腰看了半天，只看見木頭，一個字也沒有。",
       "en": "You go back in the small boat. You look down. There are words on the wood!",
       "next": "c42"
     },
     "c42": {
       "type": "line",
       "speaker": "sailor",
-      "text": "這幾塊？好多年前從棧橋柱子上掉下來的，上面什麼也沒有，我就拿來補船底。",
+      "text": "這幾塊板子有字？它們是好多年前從棧橋柱子上掉下來的。我看上面什麼也沒寫，就撿來補船底了。",
       "en": "This is old wood. I see no words. I used it to fix my boat.",
       "next": "m01"
     },
@@ -889,7 +889,7 @@
     "c43": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "四百一十三年的春天。告示一直都在，只是上面的字白了，誰也讀不到。",
+      "text": "四百一十三年，就是十六年前的春天。原來塔早就告訴大家，燈在修理，請先在外面等。可是告示上的字變白了，誰也讀不到。",
       "en": "This sign is almost sixteen years old. The words went white. Nobody could read it.",
       "next": "c44"
     },
@@ -897,67 +897,67 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "sad",
-      "text": "我坐在它上面，坐了十幾年……還天天奇怪，他們怎麼不來。",
+      "text": "唉，我天天奇怪他們為什麼不來。結果答案就在我的船底，我還坐在上面，坐了十幾年！",
       "en": "I sat on it for years! I sat on the answer.",
       "next": "c45"
     },
     "c45": {
       "type": "line",
       "speaker": "dragon",
-      "text": "一盞燈，要修這麼久嗎？",
+      "text": "可是，修一盞燈要修十六年嗎？也太久了吧。",
       "en": "So many years for one lamp?",
       "next": "c45b"
     },
     "c45b": {
       "type": "line",
       "speaker": "sailor",
-      "text": "遠燈島的船，也是那年就不來了。那裡太遠，小船划不到，誰也沒去問過。",
+      "text": "對呀，我也覺得怪。從前遠燈島常常有船來，也是從那年開始就不來了。那裡太遠，小船划不到，所以沒有人去問過。",
       "en": "The boat from the island stopped, too. It is too far for my small boat.",
       "next": "c46"
     },
     "c46": {
       "type": "narration",
-      "text": "漢克的槳停了一下，又划下去。你回頭往南邊看，海的盡頭灰灰的一片，看不見島，也看不見塔。",
+      "text": "漢克停下槳，和你們一起回頭往南邊看。海的盡頭灰灰的一片，看不見島，也看不見塔。塔上的燈為什麼不亮，現在還沒有人知道。",
       "en": "You look to the south. There is no light.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "text": "芬恩背對著海，正在整理貨架。他把魚乾放進裝羅盤的格子，把羅盤塞進鹽袋，全部拿出來，又放錯一次。橘紅色的頭巾歪到一邊，他也沒有發現。",
+      "text": "你們回到碼頭找芬恩。他背對著海，正在整理貨架。他把魚乾放進裝羅盤的格子，又把羅盤塞進鹽袋，全部拿出來重放，還是放錯了。他好像有心事。",
       "en": "Finn is at his shop. He puts the fish in the wrong place. He does it again.",
       "next": "d02"
     },
     "d02": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "芬恩，船上有人問你在不在。",
+      "text": "芬恩，海民那艘大船上，有人問你在不在。",
       "en": "Finn, someone asks for you.",
       "next": "d03"
     },
     "d03": {
       "type": "line",
       "speaker": "finn",
-      "text": "“For me?” 一定是要買東西。要鹽，要羅盤，還是要襪子？",
+      "text": "“For me?” 找我？一定是要買東西。要鹽，要羅盤，還是要襪子？",
       "en": "For me? What do they want to buy? Salt? Socks?",
       "next": "d04"
     },
     "d04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "是船長。海莉船長。",
+      "text": "不是要買東西。是海莉船長在找你。",
       "en": "It is the captain. Captain Hailey.",
       "next": "d05"
     },
     "d05": {
       "type": "narration",
-      "text": "銅鏡筒從芬恩手裡滑下去，正好砸在他的腳背上。他沒有喊痛，彎著腰，好一會兒沒有站起來。「她……」他對著自己的鞋子問，「頭髮白了嗎？」",
+      "text": "芬恩手一滑，銅鏡筒掉下去，正好砸在他的腳背上。他沒有喊痛，彎著腰，好一會兒沒有站起來。他對著自己的鞋子小聲問：「她……她的頭髮白了嗎？」",
       "en": "Finn drops something on his foot. He looks at his shoes. Is her hair white now?",
       "next": "d06"
     },
     "d06": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "白了，剪得很短。",
+      "text": "已經白了，剪得很短。芬恩，你認識她？",
       "en": "Yes. It is white and very short.",
       "next": "d07"
     },
@@ -965,21 +965,21 @@
       "type": "line",
       "speaker": "finn",
       "expr": "sad",
-      "text": "“I see.” 短一點好，海上風大。",
+      "text": "“I see.” 這樣啊。剪短一點好，海上風大，才不會吹到眼睛。",
       "en": "I see. Short is good. The wind is strong.",
       "next": "d08"
     },
     "d08": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "漢克的小船還沒收，我們可以陪你去。",
+      "text": "她一直望著碼頭，好像很想見你。漢克的小船還沒收，我們可以陪你一起去。",
       "en": "The small boat is ready. We can go with you.",
       "next": "d09"
     },
     "d09": {
       "type": "line",
       "speaker": "finn",
-      "text": "不去，不去。“Boats make me sick.” 我會暈船！",
+      "text": "不去，不去。“Boats make me sick.” 我一坐船就會暈船！",
       "en": "No, no. Boats make me sick!",
       "listen": "sick",
       "next": "d10"
@@ -987,33 +987,33 @@
     "d10": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你是海民的孩子。",
+      "text": "可是你是海民的孩子，海民不是都住在船上嗎？",
       "en": "You are from the sea people.",
       "next": "d11"
     },
     "d11": {
       "type": "line",
       "speaker": "finn",
-      "text": "所以我從小就暈，暈得比誰都有經驗。",
+      "text": "所以我從小就暈船呀，暈了好多年，比誰都有經驗。",
       "en": "Yes. So I got sick very young.",
       "next": "d12"
     },
     "d12": {
       "type": "narration",
-      "text": "他說完就笑了，笑得比平常慢。大船在礁石外面一左一右地晃，芬恩站在石板上，身體也跟著一左一右，晃得一樣快，一次也沒有錯。",
+      "text": "他說完笑了一下，看起來卻不太開心。大船在礁石外面左右搖晃，芬恩站在石板上，身體也跟著左右搖晃，晃得一樣快。真的會暈船的人，怎麼會這樣呢？",
       "en": "He smiles. The ship moves left and right. Finn moves left and right, too.",
       "next": "d13"
     },
     "d13": {
       "type": "line",
       "speaker": "finn",
-      "text": "你們替我帶句話吧。就說我暈船，去不了。",
+      "text": "你們替我帶句話給船長吧。就說我會暈船，去不了。",
       "en": "Please tell her. I am sick. I cannot go.",
       "next": "d14"
     },
     "d14": {
       "type": "narration",
-      "text": "羊皮飛龍早就蹲在貨架頂上，翅膀曬得乾乾爽爽。牠把一張新的小紙條推到你面前。芬恩遞給你一枝筆，自己轉過身去數羅盤。他一共只有兩個羅盤，數了好久。",
+      "text": "羊皮飛龍早就蹲在貨架頂上，翅膀曬得乾乾的，等著再送一次信。牠把一張新的小紙條推到你面前。芬恩給你一枝筆，自己轉過身去數羅盤。羅盤只有兩個，他卻數了好久。",
       "en": "The paper dragon has a new note. Finn gives you a pen. What will you write?",
       "next": "d15"
     },
@@ -1046,32 +1046,32 @@
     "d16a": {
       "type": "line",
       "speaker": "finn",
-      "text": "對，就這樣。“Thank you.” 一個字也別多寫。",
+      "text": "對，這樣寫就好。“Thank you.” 謝謝你，一個字也別多寫。",
       "en": "Yes. That is good. Thank you.",
       "next": "d17"
     },
     "d16b": {
       "type": "line",
       "speaker": "finn",
-      "text": "……“That is true.” 我是在這裡。這句話，她不會生氣吧？",
+      "text": "“That is true.” 沒錯，我是在這裡。可是……她看了這句話，不會生氣吧？",
       "en": "That is true. I am here. Is she angry?",
       "next": "d17"
     },
     "d17": {
       "type": "narration",
-      "text": "飛龍低頭檢查紙條，一個字母也沒有少，這才叼好。芬恩跟著牠走了五步，走到棧橋口，停住了。他說，他得看著貨架。",
+      "text": "飛龍低頭檢查紙條，確定一個字母也沒有少，才把它叼好。芬恩跟著牠走了五步，走到棧橋口又停住了。他說他得回去看著貨架，可是他的眼睛一直看著大船。",
       "en": "The paper dragon takes the note. Finn walks five steps. Then he stops.",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
-      "text": "羊還站在棧橋盡頭，面對著大船，誰叫牠也不走。每隔一陣子，船上就有人朝牠揮手，牠就跳一下。蒂莉說她拉過三次，那四隻腳在木板上生了根。",
+      "text": "你們帶著飛龍回到棧橋盡頭。羊還站在那裡，面對著大船，誰叫牠也不走。每隔一陣子，船上就有人朝牠揮手，牠就跳一下。蒂莉說，她拉了三次都拉不動。",
       "en": "The sheep is still here. It likes the ship. It does not want to go home.",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
-      "text": "羊皮飛龍張開翅膀。這一次牠飛得高高的，浪再怎麼跳也搆不到。牠從老牙和小牙的頭頂飛過去，穩穩地落在圖莉的肩膀上。",
+      "text": "羊皮飛龍張開翅膀。這一次牠飛得高高的，浪再怎麼跳也碰不到牠。牠從老牙和小牙的頭頂飛過去，穩穩地落在圖莉的肩膀上。紙條一點也沒有溼。",
       "en": "The paper dragon flies high. The waves cannot get it. It finds Tully.",
       "listen": "high",
       "next": "e03"
@@ -1086,13 +1086,13 @@
     },
     "x01": {
       "type": "narration",
-      "text": "圖莉大聲念出紙條，全船笑成一團。海民的孩子會暈船？那魚也會怕水了！只有船尾那個人沒有笑。她走過來把紙條拿去，低著頭讀。",
+      "text": "圖莉大聲念出紙條，全船的人都笑了。海民的孩子會暈船？那魚也會怕水囉！只有船尾的海莉船長沒有笑。她走過來把紙條拿去，低著頭讀了好幾遍。",
       "en": "Tully reads the note. Everyone laughs. But the captain does not laugh.",
       "next": "x02"
     },
     "x02": {
       "type": "narration",
-      "text": "飛龍帶回一張新紙條，字寫得很急，墨水還沒有乾：\n“Drink water. Sit down.\nLook far away.”\n喝水，坐下來，看遠的地方。旁邊還塞了一小塊乾薑。",
+      "text": "飛龍帶回一張新紙條，字寫得很急，墨水還沒有乾：\n“Drink water. Sit down.\nLook far away.”\n意思是：喝水，坐下來，看遠的地方。旁邊還塞了一小塊治暈船的乾薑。",
       "en": "The captain sends a note. Drink water. Sit down. Look far away.",
       "listen": "water",
       "next": "x03"
@@ -1100,25 +1100,25 @@
     "x03": {
       "type": "line",
       "speaker": "girl",
-      "text": "船長還要管別人暈不暈船呀？",
+      "text": "船長那麼忙，還要管別人暈不暈船呀？她對芬恩好好喔。",
       "en": "Is a captain a doctor, too?",
       "next": "x04"
     },
     "x04": {
       "type": "narration",
-      "text": "蒂莉把紙條和乾薑送去碼頭。芬恩讀完，摺好，放進貨架最裡面那一格。那一格，自從帆布信送出去以後就一直空著。然後他真的坐下來，看著很遠的地方。",
+      "text": "蒂莉把紙條和乾薑送去碼頭。芬恩讀完，小心地摺好，放進貨架最裡面那一格。從前，那裡放的是珂拉的信。然後他照著紙條上寫的，坐下來，看著遠遠的那艘大船。",
       "en": "Finn reads the note. He keeps it. Then he sits down. He looks far away.",
       "next": "t04"
     },
     "y01": {
       "type": "narration",
-      "text": "圖莉念出紙條上的三個字，念得比平常小聲。船尾那個人走過來把紙條拿去，湊到眼睛前面看一遍，又拿得遠遠的，再看一遍。",
+      "text": "圖莉念出紙條上的三個字，念得比平常小聲。船尾的海莉船長走過來，把紙條拿去，湊到眼睛前面看一遍，又拿得遠遠的，再看一遍。",
       "en": "Tully reads the note. Finn is here. The captain reads it, too. She reads it again.",
       "next": "y02"
     },
     "y02": {
       "type": "narration",
-      "text": "飛龍帶回一張新紙條。上面有兩行字被劃掉了，劃得又黑又重，連你也認不出來。最底下只剩一個字：“Good.” 很好。",
+      "text": "飛龍帶回一張新紙條。上面有兩行字被劃掉了，劃得又黑又重，連你也認不出來。船長好像想說很多話，最後卻只留下一個字：“Good.” 很好。",
       "en": "The captain sends a note. It has only one word. Good.",
       "listen": "word",
       "next": "y03"
@@ -1126,41 +1126,41 @@
     "y03": {
       "type": "line",
       "speaker": "girl",
-      "text": "就一個字？我寫給爸爸的都比這個長！",
+      "text": "只有一個字？我寫給爸爸的紙條都比這個長！",
       "en": "Only one word? My notes are long!",
       "next": "y04"
     },
     "y04": {
       "type": "narration",
-      "text": "蒂莉把紙條送去碼頭。芬恩看著那個字，看著看著，把歪掉的頭巾扶正了。他把紙條放進貨架最裡面那一格。那一格，自從帆布信送出去以後就一直空著。",
+      "text": "蒂莉把紙條送去碼頭。芬恩看著那個字，看了好久，把歪掉的頭巾扶正。他把紙條摺好，放進貨架最裡面那一格。從前，那裡放的是珂拉的信。",
       "en": "Finn reads the word. He keeps the note. He looks at the ship.",
       "next": "t04"
     },
     "t04": {
       "type": "tale",
       "title": "看天空的人",
-      "text": "中午，瑪莎和安諾抬著湯鍋來了。\n\n蒂莉把海民的規矩念給她聽，她就解下頭巾，把手擦乾淨。\n\n「我會說幾句海語。」她說，「讓我自己來。」\n\n她走到棧橋盡頭，羊往旁邊讓了一步。瑪莎拍拍胸口，喊得全港都聽得見：\n\n“Ahoy! I am Martha!”\n\n“Ahoy, Martha!” 船上十幾個人一起喊回來。\n\n她笑了。她把兩隻手圈在嘴邊，接著喊下一句。說完名字，要說從哪裡來。\n\n“I am from——”\n\n風吹過來，鐘繩碰了一下木架。\n\n瑪莎的嘴還張著。她往東邊看了一眼，又低頭看自己的手心，那個名字應該就在那裡的。\n\n「我是從……」她換成自己的話再說一次，「有風，有蘆花，有渡口。我從那裡來。可是它叫什麼？」\n\n棧橋上，誰也接不下去。\n\n蒂莉拉拉你的袖子，指著海上。\n\n船上的人，一個接一個抬起頭，看著天空。圖莉也是，船尾的船長也是。沒有人催，也沒有人笑。\n\n「他們在等媽媽想起來。」蒂莉小聲說。\n\n那天的天空很藍，一朵雲也沒有，實在沒有什麼好看的。他們看了好久好久。",
+      "text": "中午，瑪莎和安諾抬著湯鍋來了。\n\n蒂莉把海民的三條規矩念給她聽，她就解下頭巾，把手擦乾淨。\n\n「我會說幾句海語。」她說，「讓我自己跟他們說。」\n\n她走到棧橋盡頭，羊往旁邊讓了一步。瑪莎拍拍胸口，喊得全港都聽得見：\n\n“Ahoy! I am Martha!”\n\n“Ahoy, Martha!” 船上十幾個人一起喊回來。\n\n她笑了。她把兩隻手圈在嘴邊，接著喊下一句。照海民的規矩，說完名字，還要說從哪裡來。\n\n“I am from——”\n\n她停住了。\n\n瑪莎的嘴還張著。她往東邊看了一眼，又低頭看自己的手心，急得臉都紅了。\n\n「我是從……」她換成自己的話再說一次，「那裡風很大，河邊開滿蘆花，還有一個渡口。我從那裡來。可是它叫什麼名字？」\n\n棧橋上，沒有人能幫她回答。\n\n蒂莉拉拉你的袖子，指著海上。\n\n船上的人，一個接一個抬起頭，看著天空。圖莉也是，船尾的船長也是。沒有人催，也沒有人笑。\n\n「他們在等媽媽想起來。」蒂莉小聲說。\n\n那天的天空很藍，一朵雲也沒有。他們就這樣陪著她，看了好久好久。",
       "next": "e04"
     },
     "e04": {
       "type": "line",
       "speaker": "innkeeper",
       "expr": "sad",
-      "text": "每艘船都說得出從哪裡來。為什麼只有我那塊船牌，偏偏少了那一行？",
+      "text": "每個人都說得出自己從哪裡來，只有我說不出來。珂拉的船牌上，偏偏也是少了那一行。這到底是為什麼？",
       "en": "Every ship is from somewhere. Why is that line empty on my tag?",
       "listen": "empty",
       "next": "e05"
     },
     "e05": {
       "type": "narration",
-      "text": "湯鍋跟著漢克的小船送出去了。蒂莉打開找羊筆記，把「羊」字劃掉，改成「船」。她停了停，又補上一行：「羊是來玩的。明天還要來。」",
+      "text": "漢克的小船把湯鍋送到大船上去了。蒂莉打開找羊筆記，把「羊」字劃掉，改成「船」。她想了想，又補上一行：「羊是來玩的。明天還要來。」",
       "en": "Hank takes the soup to the ship. Tilly changes her notes. Sheep? No. Ship!",
       "next": "e06"
     },
     "e06": {
       "type": "line",
       "speaker": "dragon",
-      "text": "有一盞燈不肯說話。有一塊牌子也不肯說話。",
+      "text": "塔上的燈不亮，船牌上的字也不見了。兩件事我都好想知道為什麼喔！",
       "en": "The light does not talk. The tag does not talk.",
       "next": "e07"
     },
