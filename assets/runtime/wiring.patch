@@ -1,3 +1,24 @@
+diff --git a/src/ui/App.tsx b/src/ui/App.tsx
+index 6c4deb9..d27723d 100644
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -1,3 +1,5 @@
+ /** 遊戲主畫面：書封 → 大地圖 → 各地區。進度由 src/save 結算與保存 */
++import { watchMedia } from '../../assets/runtime/monitor.ts';
++import { roadImages } from '../../assets/runtime/road.ts';
+ import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
+ import { RoadWatch } from '../../assets/battle/encounters/road.ts';
+@@ -89,4 +91,10 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+   /** 正在走的長路，以及那一區的圖 */
+   const trek = useRef<Trek | null>(null), roadPics = useRef<Art>({});
++  useEffect(() => watchMedia(fps), [fps]);
++  useEffect(() => {
++    if (where === 'road') return;
++    roadImages.leave(roadPics.current);
++    roadPics.current = {};
++  }, [where]);
+   const spot = useRef<'title' | 'kingdom' | 'zone' | 'road'>('title');
+   spot.current = where;
 diff --git a/src/ui/bundle.ts b/src/ui/bundle.ts
 index 06e0bc0..490e426 100644
 --- a/src/ui/bundle.ts
@@ -11,7 +32,7 @@ index 06e0bc0..490e426 100644
 -const TYPE: Record<string, string> = { webp: 'image/webp', mp3: 'audio/mpeg' };
 +/** 圖片與語音分開管理。試玩單檔與普通網址沿用原值。 */
 +import { media } from '../../assets/runtime/media.ts';
- 
+
 -function open(name: string): Promise<Record<string, string>> {
 -  let job = packs.get(name);
 -  // 失敗的不留著，下次可以再試
@@ -31,3 +52,71 @@ index 06e0bc0..490e426 100644
 -}
 +export const urlNow = (src: string): string | undefined => media.urlNow(src);
 +export const urlOf = (src: string): Promise<string> => media.urlOf(src);
+diff --git a/src/ui/road/LongRoad.tsx b/src/ui/road/LongRoad.tsx
+index ec9d0f6..2b94400 100644
+--- a/src/ui/road/LongRoad.tsx
++++ b/src/ui/road/LongRoad.tsx
+@@ -2,7 +2,9 @@
+ import { useEffect, useRef, useState } from 'react';
+ import { SPEED, WIDTH, branches } from '../../../assets/maps/expedition/route.ts';
++import { media } from '../../../assets/runtime/media.ts';
++import { taleArt } from '../art.ts';
+ import { closedTo } from '../../engine/quest.ts';
+ import type { SaveData } from '../../save/types.ts';
+-import { kingdom, talesOn, zoneNamed } from '../content.ts';
++import { kingdom, scriptOf, talesOn, zoneNamed } from '../content.ts';
+ import { boots, emit, hold, stick } from '../world/link.ts';
+ import type { Zone } from '../../content/schema.ts';
+@@ -59,4 +61,10 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
+   const next = region.stops[Math.min(3, 1 + Math.floor((trek.x * 3) / WIDTH))]!, town = near.stop === null || near.off ? undefined : zoneNamed(region.stops[near.stop]!.name);
+   const tale = near.fork >= 0 ? tales[near.fork] : undefined, told = tale && progress.story[tale.id], busy = near.target !== null, headed = busy && near.target !== 'ahead';
++  // 走進小路才預取故事裡最先出現的插圖，經過路口不下載。
++  useEffect(() => {
++    if (!free || hidden || !near.off || !tale || told?.ending) return;
++    const preview = Object.keys(scriptOf(tale.id).nodes).map(id => taleArt(tale.id, id)).find(Boolean);
++    if (preview) void media.warm(preview);
++  }, [free, hidden, near.off, tale, told?.ending]);
+   const minutes = near.left >= 60 ? `${Math.round(near.left / 60)} 分鐘` : `${near.left} 秒`;
+   return (<>
+diff --git a/src/ui/road/art.ts b/src/ui/road/art.ts
+index 43477ef..bce841d 100644
+--- a/src/ui/road/art.ts
++++ b/src/ui/road/art.ts
+@@ -3,4 +3,5 @@ import { sites, stops } from '../../../assets/maps/expedition/scale.ts';
+ import { LANDMARK, ROAD } from '../art-list.ts';
+ import { loadImage } from '../world/figures.ts';
++import { roadImages } from '../../../assets/runtime/road.ts';
+ import { SHEETS } from '../world/props.ts';
+ import basalt from '../../../assets/maps/depth/basalt.webp';
+@@ -91,11 +92,11 @@ export const roadFile = (key: string): string => FILES[key]!;
+ export type Art = Record<string, HTMLImageElement>;
+ const PARTY = ['player', 'dragon', 'juvenile'].flatMap((k) => ['', '-side', '-back'].map((v) => k + v));
+-let held: { region: number; art: Art } | null = null;
+-/** 一次只留一條路的圖。任何一張讀不到都算失敗，由畫面請孩子再試一次 */
++/** 地面、驛站本體、路標、十個故事地標與隊伍要齊，花草等配景可以稍後再試。 */
+ export async function roadArt(region: number): Promise<Art> {
+-  if (held?.region === region) return held.art;
+-  const art: Art = {};
+-  await Promise.all([...roadKeys(region).map((k) => [k, roadFile(k)] as const), ...PARTY.map((k) => [k, SHEETS[k]!.url] as const)].map(async ([k, url]) => { art[k] = await loadImage(url); }));
+-  held = { region, art };
+-  return art;
++  const required = new Set(['ground-dirt', 'ground-cobble', 'prop-signpost', ...PARTY,
++    ...stops[region]!.map(([station]) => station), ...sites[region]!.map((_, i) => landmarkOf(region, i))]);
++  return roadImages.enter(region, [
++    ...roadKeys(region).map(k => [k, roadFile(k)] as const),
++    ...PARTY.map(k => [k, SHEETS[k]!.url] as const),
++  ], required, loadImage);
+ }
+diff --git a/src/ui/road/paint.ts b/src/ui/road/paint.ts
+index 72f1f16..ba1d3fa 100644
+--- a/src/ui/road/paint.ts
++++ b/src/ui/road/paint.ts
+@@ -28,5 +28,7 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+   const left = x - w * 0.48, top = y - h * (view.height < 520 ? 0.66 : 0.59 + 0.097 * tall);
+   const stamp = (id: string, u: number, v: number, own = false): number => {
+-    const a = art[id]!, s = own ? 128 / a.height : objectScale(id, a.height), dw = s * a.width, dh = s * a.height, foot = own || id === 'mill' ? 0.94 : 0.978;
++    const a = art[id];
++    if (!a?.naturalWidth) return 0;
++    const s = own ? 128 / a.height : objectScale(id, a.height), dw = s * a.width, dh = s * a.height, foot = own || id === 'mill' ? 0.94 : 0.978;
+     shade(g, u, v, dw * 0.65); g.drawImage(a, u - dw / 2, v - dh * foot, dw, dh);
+     return dh * foot;
