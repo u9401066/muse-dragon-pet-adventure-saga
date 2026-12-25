@@ -1,0 +1,42 @@
+diff --git a/scripts/art-packs.ts b/scripts/art-packs.ts
+index b2726b5a..f7951ffb 100644
+--- a/scripts/art-packs.ts
++++ b/scripts/art-packs.ts
+@@ -73,12 +73,13 @@ export function artPacks(): Record<string, string[]> {
+   }
+   // 山海手札按地區下載，每區最多六幅。
+   for (const zone of new Set(pages.map(p => p.zone))) put('atlas-' + zone, root + '/map/atlas/' + zone + '.webp');
+-  // 戰鬥和試衣間直接讀裝備圖；其餘道具依用途小包下載。
++  // 戰場與地圖需要的裝備圖留在原處，行囊的其餘裝備和用品按種類分包。
++  const direct = new Set(['weapon', 'shield', 'charm', 'cape', 'bell', 'crest']);
+   const goods = new Map<string, { part: number; bytes: number }>();
+   for (const f of readdirSync(root + '/items').sort()) {
+     const id = /^item-([a-z0-9-]+)\.webp$/.exec(f)?.[1];
+     const item = id && itemById(id);
+-    if (!item || item.kind === 'gear') continue;
++    if (!item || (item.kind === 'gear' && (direct.has(item.slot) || id === 'rain-brim-helm' || id === 'wayfarer-quilted-coat'))) continue;
+     const file = root + '/items/' + f, bytes = statSync(file).size;
+     const batch = goods.get(item.kind) ?? { part: 1, bytes: 0 };
+     if (batch.bytes && batch.bytes + bytes > 384 * 1024) { batch.part++; batch.bytes = 0; }
+diff --git a/src/ui/Bag.tsx b/src/ui/Bag.tsx
+index 81fa76f4..782bf658 100644
+--- a/src/ui/Bag.tsx
++++ b/src/ui/Bag.tsx
+@@ -11,7 +11,7 @@ import { Figure } from '../../assets/items/pack/Dressing.tsx';
+ import { GUARD, REGALIA, TRUE_NAME, regaliaState } from '../../assets/battle/worn/regalia.ts';
+ import { itemById, sets } from './content.ts';
+ import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
+-import { iconOf, slotIcon } from './item-art.ts';
++import { slotIcon } from './item-art.ts';
+ import bagArt from '../../assets/items/pack/art/bag.webp';
+ import coins from '../../assets/items/pack/art/coins.webp';
+ import corner from '../../assets/items/pack/art/corner.webp';
+@@ -63,7 +63,7 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save:
+     const g = wearing(s), base = s === 'armor' && !g, ready = s === 'armor' && state === 'ready';
+     return <button key={s} type="button" className={`socket${g || base ? '' : ' empty'}${ready ? ' regalia-ready' : ''}`}
+       aria-label={`${SLOT_NAME[s]}，${g ? titleOf(g, lifted) : base ? title : '沒有穿戴'}${ready ? '，可挑戰取回真名' : ''}`} onClick={() => setPanel(g ? { item: g.id } : { slot: s })}>
+-      <img className={cursed(g, lifted) ? 'bound' : ''} src={g ? iconOf(g) : base ? armor : slotIcon(s)} alt="" />{!g && !base && <span>{SLOT_NAME[s]}</span>}
++      {g ? <ItemIcon item={g} className={cursed(g, lifted) ? 'bound' : ''} /> : <img src={base ? armor : slotIcon(s)} alt="" />}{!g && !base && <span>{SLOT_NAME[s]}</span>}
+     </button>;
+   };
+   const regalia = <div className="compare">

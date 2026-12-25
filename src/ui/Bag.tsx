@@ -9,7 +9,7 @@ import { Figure } from '../../assets/items/pack/Dressing.tsx';
 import { GUARD, REGALIA, TRUE_NAME, regaliaState } from '../../assets/battle/worn/regalia.ts';
 import { itemById, sets } from './content.ts';
 import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
-import { iconOf, slotIcon } from './item-art.ts';
+import { slotIcon } from './item-art.ts';
 import bagArt from '../../assets/items/pack/art/bag.webp';
 import coins from '../../assets/items/pack/art/coins.webp';
 import corner from '../../assets/items/pack/art/corner.webp';
@@ -61,7 +61,7 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
     const g = wearing(s), base = s === 'armor' && !g, ready = s === 'armor' && state === 'ready';
     return <button key={s} type="button" className={`socket${g || base ? '' : ' empty'}${ready ? ' regalia-ready' : ''}`}
       aria-label={`${SLOT_NAME[s]}，${g ? titleOf(g, lifted) : base ? title : '沒有穿戴'}${ready ? '，可挑戰取回真名' : ''}`} onClick={() => setPanel(g ? { item: g.id } : { slot: s })}>
-      <img className={cursed(g, lifted) ? 'bound' : ''} src={g ? iconOf(g) : base ? armor : slotIcon(s)} alt="" />{!g && !base && <span>{SLOT_NAME[s]}</span>}
+      {g ? <ItemIcon item={g} className={cursed(g, lifted) ? 'bound' : ''} /> : <img src={base ? armor : slotIcon(s)} alt="" />}{!g && !base && <span>{SLOT_NAME[s]}</span>}
     </button>;
   };
   const regalia = <div className="compare">

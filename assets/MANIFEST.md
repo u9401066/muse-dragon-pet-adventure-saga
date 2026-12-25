@@ -2637,3 +2637,8 @@
 | `portraits/wind-granny-gentle.webp` | 守塔的老奶奶對話立繪（wind-granny-gentle） | 1024×1024 WebP | 127688 | `41f61dbb81c2b5c356c8bfa8d5c6932c789a9ceabb3d4e51336242091bba3d5c` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md 風鈴哨塔人物設定，褪色藍長衫、白眉，或紅格頭巾、木夾與藤籃。中古奇幻寫實筆觸 |
 | `portraits/wind-granny-sad.webp` | 守塔的老奶奶對話立繪（wind-granny-sad） | 1024×1024 WebP | 126900 | `28dea6f8e752651688a9b146919113b75d3fdbea6bd56f89e69feb04ea6e5a87` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md 風鈴哨塔人物設定，褪色藍長衫、白眉，或紅格頭巾、木夾與藤籃。中古奇幻寫實筆觸 |
 | `portraits/wind-granny-smile.webp` | 守塔的老奶奶對話立繪（wind-granny-smile） | 1024×1024 WebP | 126888 | `f4f3f809b679c67909f6e2b8df6c902a3a1cbe4dda2a7199b6cc7d891811ef8e` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md 風鈴哨塔人物設定，褪色藍長衫、白眉，或紅格頭巾、木夾與藤籃。中古奇幻寫實筆觸 |
+| `items/item-mill-watch-blade.webp` | 守夜短劍 | 512×512 WebP | 18720 | `7e89904d151703ba3db7763be4276e5c58573ec272200a6e89330e932022576f` | ImageGen 原創，ImageMagick 製版。中古寫實，透明底，鋼製直刃、麥穗黃銅護手、棕皮握柄，劍尖朝右上 |
+| `items/item-mill-watch-ring.webp` | 磨輪戒指 | 256×256 WebP | 21000 | `291059bba268bd2920bcc06d2832139438068074ca0983d865660f3143fb652a` | ImageGen 原創，ImageMagick 製版。中古寫實，透明底，銀戒托住小水車，八根輪輻與黃銅輪軸 |
+| `items/item-granary-watch-shield.webp` | 穀窖守衛盾 | 512×512 WebP | 47544 | `09fd6e091764fb47e719d4ef56e64e5c69165880af59eacbd9b12404112b8752` | ImageGen 原創，ImageMagick 製版。中古寫實，透明底，藍灰木盾、舊鐵護邊與金色麥束 |
+| `items/item-snowpass-boots.webp` | 雪嶺釘靴 | 256×256 WebP | 21312 | `e05c12a4d69fa74a85bc03660dae81aa2fbc1163fbbc9646d569532a432a6d76` | ImageGen 原創，ImageMagick 製版。中古寫實，透明底，深褐色皮靴、白色羊毛與鞋底短釘 |
+| `items/item-snowpass-helm.webp` | 雪嶺護耳盔 | 256×256 WebP | 19390 | `29fd07ec2494dcee3e56c316cf5358a854b7c4ed0121d09ad7967d688fef3bfa` | ImageGen 原創，ImageMagick 製版。中古寫實，透明底，鐵盔、銅肋、羊皮護耳與繫帶 |

@@ -73,12 +73,13 @@ export function artPacks(): Record<string, string[]> {
   }
   // 山海手札按地區下載，每區最多六幅。
   for (const zone of new Set(pages.map(p => p.zone))) put('atlas-' + zone, root + '/map/atlas/' + zone + '.webp');
-  // 戰鬥和試衣間直接讀裝備圖；其餘道具依用途小包下載。
+  // 戰場與地圖需要的裝備圖留在原處，行囊的其餘裝備和用品按種類分包。
+  const direct = new Set(['weapon', 'shield', 'charm', 'cape', 'bell', 'crest']);
   const goods = new Map<string, { part: number; bytes: number }>();
   for (const f of readdirSync(root + '/items').sort()) {
     const id = /^item-([a-z0-9-]+)\.webp$/.exec(f)?.[1];
     const item = id && itemById(id);
-    if (!item || item.kind === 'gear') continue;
+    if (!item || (item.kind === 'gear' && (direct.has(item.slot) || id === 'rain-brim-helm' || id === 'wayfarer-quilted-coat'))) continue;
     const file = root + '/items/' + f, bytes = statSync(file).size;
     const batch = goods.get(item.kind) ?? { part: 1, bytes: 0 };
     if (batch.bytes && batch.bytes + bytes > 384 * 1024) { batch.part++; batch.bytes = 0; }

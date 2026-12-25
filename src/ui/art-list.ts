@@ -294,124 +294,129 @@ import item29 from '../../assets/items/item-gatebook-twine.webp';
 import item30 from '../../assets/items/item-gilt-ink.webp';
 import item31 from '../../assets/items/item-grain-share-ring.webp';
 import item32 from '../../assets/items/item-granary-watch-blade.webp';
-import item33 from '../../assets/items/item-granary-wheat-signet.webp';
-import item34 from '../../assets/items/item-green-dot.webp';
-import item35 from '../../assets/items/item-grove-honey.webp';
-import item36 from '../../assets/items/item-guard-scarf.webp';
-import item37 from '../../assets/items/item-guest-quilt-square.webp';
-import item38 from '../../assets/items/item-guest-thumbcake.webp';
-import item39 from '../../assets/items/item-half-half-bowl.webp';
-import item40 from '../../assets/items/item-harbor-fish-soup.webp';
-import item41 from '../../assets/items/item-harbor-fish.webp';
-import item42 from '../../assets/items/item-harvest-rocker.webp';
-import item43 from '../../assets/items/item-headwater-pebble.webp';
-import item44 from '../../assets/items/item-hearth-bean-stew.webp';
-import item45 from '../../assets/items/item-hearth-bench.webp';
-import item46 from '../../assets/items/item-homing-stone.webp';
-import item47 from '../../assets/items/item-honeycomb-wafer.webp';
-import item48 from '../../assets/items/item-hoof-buckle.webp';
-import item49 from '../../assets/items/item-jon-knot.webp';
-import item50 from '../../assets/items/item-kelp-twists.webp';
-import item51 from '../../assets/items/item-knotted-soup-ladle.webp';
-import item52 from '../../assets/items/item-leaf-biscuit.webp';
-import item53 from '../../assets/items/item-lobster-shield.webp';
-import item54 from '../../assets/items/item-loft-key-belt.webp';
-import item55 from '../../assets/items/item-lookout-glass.webp';
-import item56 from '../../assets/items/item-mill-blade.webp';
-import item57 from '../../assets/items/item-mill-fish-head.webp';
-import item58 from '../../assets/items/item-mill-fish-tail.webp';
-import item59 from '../../assets/items/item-mill-loaf.webp';
-import item60 from '../../assets/items/item-mill-watch-brooch.webp';
-import item61 from '../../assets/items/item-mill-wheel.webp';
-import item62 from '../../assets/items/item-mill-window-box.webp';
-import item63 from '../../assets/items/item-millstone-ring.webp';
-import item64 from '../../assets/items/item-mistbell-patina.webp';
-import item65 from '../../assets/items/item-net-menders-mitts.webp';
-import item66 from '../../assets/items/item-net-shuttle.webp';
-import item67 from '../../assets/items/item-oak-lectern.webp';
-import item68 from '../../assets/items/item-oar-leather-vest.webp';
-import item69 from '../../assets/items/item-old-compass.webp';
-import item70 from '../../assets/items/item-one-ear-cup.webp';
-import item71 from '../../assets/items/item-open-house-knocker.webp';
-import item72 from '../../assets/items/item-oven-onion.webp';
-import item73 from '../../assets/items/item-ox-hoof-flint.webp';
-import item74 from '../../assets/items/item-pebble-polish.webp';
-import item75 from '../../assets/items/item-peras-soup.webp';
-import item76 from '../../assets/items/item-pierced-ladle.webp';
-import item77 from '../../assets/items/item-pitch-shaving.webp';
-import item78 from '../../assets/items/item-plum-braid.webp';
-import item79 from '../../assets/items/item-pocket-grain-cart.webp';
-import item80 from '../../assets/items/item-pocket-sheep.webp';
-import item81 from '../../assets/items/item-proof-slip.webp';
-import item82 from '../../assets/items/item-quay-net-hammock.webp';
-import item83 from '../../assets/items/item-quay-rope-boots.webp';
-import item84 from '../../assets/items/item-rain-brim-helm.webp';
-import item85 from '../../assets/items/item-red-sail.webp';
-import item86 from '../../assets/items/item-red-yarn-knot.webp';
-import item87 from '../../assets/items/item-reed-pipe.webp';
-import item88 from '../../assets/items/item-ribbon-link.webp';
-import item89 from '../../assets/items/item-ridge-pear.webp';
-import item90 from '../../assets/items/item-ridge-pine.webp';
-import item91 from '../../assets/items/item-ridge-sword.webp';
-import item92 from '../../assets/items/item-ridge-wayfinder.webp';
-import item93 from '../../assets/items/item-road-map.webp';
-import item94 from '../../assets/items/item-sack-grip-gloves.webp';
-import item95 from '../../assets/items/item-sail-cape.webp';
-import item96 from '../../assets/items/item-sailor-pear.webp';
-import item97 from '../../assets/items/item-satchel-buckle.webp';
-import item98 from '../../assets/items/item-seventh-rung-wedge.webp';
-import item99 from '../../assets/items/item-sheep-bell.webp';
-import item100 from '../../assets/items/item-ship-bell.webp';
-import item101 from '../../assets/items/item-shipwright-half-rule.webp';
-import item102 from '../../assets/items/item-short-charcoal.webp';
-import item103 from '../../assets/items/item-sill-tapping-spoon.webp';
-import item104 from '../../assets/items/item-siren-wave.webp';
-import item105 from '../../assets/items/item-slant-ribbon.webp';
-import item106 from '../../assets/items/item-snow-rim-helm.webp';
-import item107 from '../../assets/items/item-snow-road-bell.webp';
-import item108 from '../../assets/items/item-snowline-apples.webp';
-import item109 from '../../assets/items/item-snowpass-mittens.webp';
-import item110 from '../../assets/items/item-snowpost-lamp.webp';
-import item111 from '../../assets/items/item-soup-jar.webp';
-import item112 from '../../assets/items/item-spare-keyplate.webp';
-import item113 from '../../assets/items/item-split-homecoming-shell.webp';
-import item114 from '../../assets/items/item-stamping-boots.webp';
-import item115 from '../../assets/items/item-star-berry.webp';
-import item116 from '../../assets/items/item-star-tart.webp';
-import item117 from '../../assets/items/item-straw-round.webp';
-import item118 from '../../assets/items/item-tally-charcoal.webp';
-import item119 from '../../assets/items/item-three-light-beacon.webp';
-import item120 from '../../assets/items/item-threshing-hat.webp';
-import item121 from '../../assets/items/item-thunder-plume.webp';
-import item122 from '../../assets/items/item-tide-hourglass.webp';
-import item123 from '../../assets/items/item-tide-shell-rosette.webp';
-import item124 from '../../assets/items/item-tower-lamp.webp';
-import item125 from '../../assets/items/item-trail-slate.webp';
-import item126 from '../../assets/items/item-treant-bud-scales.webp';
-import item127 from '../../assets/items/item-true-bean.webp';
-import item128 from '../../assets/items/item-turnip-loaf.webp';
-import item129 from '../../assets/items/item-two-sided-bookmark.webp';
-import item130 from '../../assets/items/item-upland-trout.webp';
-import item131 from '../../assets/items/item-visor-pin.webp';
-import item132 from '../../assets/items/item-waiting-cat-skewer.webp';
-import item133 from '../../assets/items/item-watch-straw.webp';
-import item134 from '../../assets/items/item-waterwheel-pin.webp';
-import item135 from '../../assets/items/item-wayfarer-belt.webp';
-import item136 from '../../assets/items/item-wayfarer-quilted-coat.webp';
-import item137 from '../../assets/items/item-weir-shield.webp';
-import item138 from '../../assets/items/item-well-jelly.webp';
-import item139 from '../../assets/items/item-wheat-knot.webp';
-import item140 from '../../assets/items/item-wheat-nest.webp';
-import item141 from '../../assets/items/item-wheat-swallow.webp';
-import item142 from '../../assets/items/item-wind-chime.webp';
-import item143 from '../../assets/items/item-wind-curd.webp';
-import item144 from '../../assets/items/item-wind-threads.webp';
-import item145 from '../../assets/items/item-wool-cape.webp';
-import item146 from '../../assets/items/item-wool-earmuff.webp';
-import item147 from '../../assets/items/item-worn-thimble.webp';
-import item148 from '../../assets/items/item-wyvern-wing-trim.webp';
-import item149 from '../../assets/items/item-yellow-oar-pennant.webp';
-import item150 from '../../assets/items/item-yellow-waving-sleeve.webp';
+import item33 from '../../assets/items/item-granary-watch-shield.webp';
+import item34 from '../../assets/items/item-granary-wheat-signet.webp';
+import item35 from '../../assets/items/item-green-dot.webp';
+import item36 from '../../assets/items/item-grove-honey.webp';
+import item37 from '../../assets/items/item-guard-scarf.webp';
+import item38 from '../../assets/items/item-guest-quilt-square.webp';
+import item39 from '../../assets/items/item-guest-thumbcake.webp';
+import item40 from '../../assets/items/item-half-half-bowl.webp';
+import item41 from '../../assets/items/item-harbor-fish-soup.webp';
+import item42 from '../../assets/items/item-harbor-fish.webp';
+import item43 from '../../assets/items/item-harvest-rocker.webp';
+import item44 from '../../assets/items/item-headwater-pebble.webp';
+import item45 from '../../assets/items/item-hearth-bean-stew.webp';
+import item46 from '../../assets/items/item-hearth-bench.webp';
+import item47 from '../../assets/items/item-homing-stone.webp';
+import item48 from '../../assets/items/item-honeycomb-wafer.webp';
+import item49 from '../../assets/items/item-hoof-buckle.webp';
+import item50 from '../../assets/items/item-jon-knot.webp';
+import item51 from '../../assets/items/item-kelp-twists.webp';
+import item52 from '../../assets/items/item-knotted-soup-ladle.webp';
+import item53 from '../../assets/items/item-leaf-biscuit.webp';
+import item54 from '../../assets/items/item-lobster-shield.webp';
+import item55 from '../../assets/items/item-loft-key-belt.webp';
+import item56 from '../../assets/items/item-lookout-glass.webp';
+import item57 from '../../assets/items/item-mill-blade.webp';
+import item58 from '../../assets/items/item-mill-fish-head.webp';
+import item59 from '../../assets/items/item-mill-fish-tail.webp';
+import item60 from '../../assets/items/item-mill-loaf.webp';
+import item61 from '../../assets/items/item-mill-watch-blade.webp';
+import item62 from '../../assets/items/item-mill-watch-brooch.webp';
+import item63 from '../../assets/items/item-mill-watch-ring.webp';
+import item64 from '../../assets/items/item-mill-wheel.webp';
+import item65 from '../../assets/items/item-mill-window-box.webp';
+import item66 from '../../assets/items/item-millstone-ring.webp';
+import item67 from '../../assets/items/item-mistbell-patina.webp';
+import item68 from '../../assets/items/item-net-menders-mitts.webp';
+import item69 from '../../assets/items/item-net-shuttle.webp';
+import item70 from '../../assets/items/item-oak-lectern.webp';
+import item71 from '../../assets/items/item-oar-leather-vest.webp';
+import item72 from '../../assets/items/item-old-compass.webp';
+import item73 from '../../assets/items/item-one-ear-cup.webp';
+import item74 from '../../assets/items/item-open-house-knocker.webp';
+import item75 from '../../assets/items/item-oven-onion.webp';
+import item76 from '../../assets/items/item-ox-hoof-flint.webp';
+import item77 from '../../assets/items/item-pebble-polish.webp';
+import item78 from '../../assets/items/item-peras-soup.webp';
+import item79 from '../../assets/items/item-pierced-ladle.webp';
+import item80 from '../../assets/items/item-pitch-shaving.webp';
+import item81 from '../../assets/items/item-plum-braid.webp';
+import item82 from '../../assets/items/item-pocket-grain-cart.webp';
+import item83 from '../../assets/items/item-pocket-sheep.webp';
+import item84 from '../../assets/items/item-proof-slip.webp';
+import item85 from '../../assets/items/item-quay-net-hammock.webp';
+import item86 from '../../assets/items/item-quay-rope-boots.webp';
+import item87 from '../../assets/items/item-rain-brim-helm.webp';
+import item88 from '../../assets/items/item-red-sail.webp';
+import item89 from '../../assets/items/item-red-yarn-knot.webp';
+import item90 from '../../assets/items/item-reed-pipe.webp';
+import item91 from '../../assets/items/item-ribbon-link.webp';
+import item92 from '../../assets/items/item-ridge-pear.webp';
+import item93 from '../../assets/items/item-ridge-pine.webp';
+import item94 from '../../assets/items/item-ridge-sword.webp';
+import item95 from '../../assets/items/item-ridge-wayfinder.webp';
+import item96 from '../../assets/items/item-road-map.webp';
+import item97 from '../../assets/items/item-sack-grip-gloves.webp';
+import item98 from '../../assets/items/item-sail-cape.webp';
+import item99 from '../../assets/items/item-sailor-pear.webp';
+import item100 from '../../assets/items/item-satchel-buckle.webp';
+import item101 from '../../assets/items/item-seventh-rung-wedge.webp';
+import item102 from '../../assets/items/item-sheep-bell.webp';
+import item103 from '../../assets/items/item-ship-bell.webp';
+import item104 from '../../assets/items/item-shipwright-half-rule.webp';
+import item105 from '../../assets/items/item-short-charcoal.webp';
+import item106 from '../../assets/items/item-sill-tapping-spoon.webp';
+import item107 from '../../assets/items/item-siren-wave.webp';
+import item108 from '../../assets/items/item-slant-ribbon.webp';
+import item109 from '../../assets/items/item-snow-rim-helm.webp';
+import item110 from '../../assets/items/item-snow-road-bell.webp';
+import item111 from '../../assets/items/item-snowline-apples.webp';
+import item112 from '../../assets/items/item-snowpass-boots.webp';
+import item113 from '../../assets/items/item-snowpass-helm.webp';
+import item114 from '../../assets/items/item-snowpass-mittens.webp';
+import item115 from '../../assets/items/item-snowpost-lamp.webp';
+import item116 from '../../assets/items/item-soup-jar.webp';
+import item117 from '../../assets/items/item-spare-keyplate.webp';
+import item118 from '../../assets/items/item-split-homecoming-shell.webp';
+import item119 from '../../assets/items/item-stamping-boots.webp';
+import item120 from '../../assets/items/item-star-berry.webp';
+import item121 from '../../assets/items/item-star-tart.webp';
+import item122 from '../../assets/items/item-straw-round.webp';
+import item123 from '../../assets/items/item-tally-charcoal.webp';
+import item124 from '../../assets/items/item-three-light-beacon.webp';
+import item125 from '../../assets/items/item-threshing-hat.webp';
+import item126 from '../../assets/items/item-thunder-plume.webp';
+import item127 from '../../assets/items/item-tide-hourglass.webp';
+import item128 from '../../assets/items/item-tide-shell-rosette.webp';
+import item129 from '../../assets/items/item-tower-lamp.webp';
+import item130 from '../../assets/items/item-trail-slate.webp';
+import item131 from '../../assets/items/item-treant-bud-scales.webp';
+import item132 from '../../assets/items/item-true-bean.webp';
+import item133 from '../../assets/items/item-turnip-loaf.webp';
+import item134 from '../../assets/items/item-two-sided-bookmark.webp';
+import item135 from '../../assets/items/item-upland-trout.webp';
+import item136 from '../../assets/items/item-visor-pin.webp';
+import item137 from '../../assets/items/item-waiting-cat-skewer.webp';
+import item138 from '../../assets/items/item-watch-straw.webp';
+import item139 from '../../assets/items/item-waterwheel-pin.webp';
+import item140 from '../../assets/items/item-wayfarer-belt.webp';
+import item141 from '../../assets/items/item-wayfarer-quilted-coat.webp';
+import item142 from '../../assets/items/item-weir-shield.webp';
+import item143 from '../../assets/items/item-well-jelly.webp';
+import item144 from '../../assets/items/item-wheat-knot.webp';
+import item145 from '../../assets/items/item-wheat-nest.webp';
+import item146 from '../../assets/items/item-wheat-swallow.webp';
+import item147 from '../../assets/items/item-wind-chime.webp';
+import item148 from '../../assets/items/item-wind-curd.webp';
+import item149 from '../../assets/items/item-wind-threads.webp';
+import item150 from '../../assets/items/item-wool-cape.webp';
+import item151 from '../../assets/items/item-wool-earmuff.webp';
+import item152 from '../../assets/items/item-worn-thimble.webp';
+import item153 from '../../assets/items/item-wyvern-wing-trim.webp';
+import item154 from '../../assets/items/item-yellow-oar-pennant.webp';
+import item155 from '../../assets/items/item-yellow-waving-sleeve.webp';
 import portrait0 from '../../assets/portraits/aaron-neutral.webp';
 import portrait1 from '../../assets/portraits/ada-neutral.webp';
 import portrait2 from '../../assets/portraits/aileen-determined.webp';
@@ -2228,124 +2233,129 @@ export const ITEM: Readonly<Record<string, string>> = {
   'gilt-ink': item30,
   'grain-share-ring': item31,
   'granary-watch-blade': item32,
-  'granary-wheat-signet': item33,
-  'green-dot': item34,
-  'grove-honey': item35,
-  'guard-scarf': item36,
-  'guest-quilt-square': item37,
-  'guest-thumbcake': item38,
-  'half-half-bowl': item39,
-  'harbor-fish-soup': item40,
-  'harbor-fish': item41,
-  'harvest-rocker': item42,
-  'headwater-pebble': item43,
-  'hearth-bean-stew': item44,
-  'hearth-bench': item45,
-  'homing-stone': item46,
-  'honeycomb-wafer': item47,
-  'hoof-buckle': item48,
-  'jon-knot': item49,
-  'kelp-twists': item50,
-  'knotted-soup-ladle': item51,
-  'leaf-biscuit': item52,
-  'lobster-shield': item53,
-  'loft-key-belt': item54,
-  'lookout-glass': item55,
-  'mill-blade': item56,
-  'mill-fish-head': item57,
-  'mill-fish-tail': item58,
-  'mill-loaf': item59,
-  'mill-watch-brooch': item60,
-  'mill-wheel': item61,
-  'mill-window-box': item62,
-  'millstone-ring': item63,
-  'mistbell-patina': item64,
-  'net-menders-mitts': item65,
-  'net-shuttle': item66,
-  'oak-lectern': item67,
-  'oar-leather-vest': item68,
-  'old-compass': item69,
-  'one-ear-cup': item70,
-  'open-house-knocker': item71,
-  'oven-onion': item72,
-  'ox-hoof-flint': item73,
-  'pebble-polish': item74,
-  'peras-soup': item75,
-  'pierced-ladle': item76,
-  'pitch-shaving': item77,
-  'plum-braid': item78,
-  'pocket-grain-cart': item79,
-  'pocket-sheep': item80,
-  'proof-slip': item81,
-  'quay-net-hammock': item82,
-  'quay-rope-boots': item83,
-  'rain-brim-helm': item84,
-  'red-sail': item85,
-  'red-yarn-knot': item86,
-  'reed-pipe': item87,
-  'ribbon-link': item88,
-  'ridge-pear': item89,
-  'ridge-pine': item90,
-  'ridge-sword': item91,
-  'ridge-wayfinder': item92,
-  'road-map': item93,
-  'sack-grip-gloves': item94,
-  'sail-cape': item95,
-  'sailor-pear': item96,
-  'satchel-buckle': item97,
-  'seventh-rung-wedge': item98,
-  'sheep-bell': item99,
-  'ship-bell': item100,
-  'shipwright-half-rule': item101,
-  'short-charcoal': item102,
-  'sill-tapping-spoon': item103,
-  'siren-wave': item104,
-  'slant-ribbon': item105,
-  'snow-rim-helm': item106,
-  'snow-road-bell': item107,
-  'snowline-apples': item108,
-  'snowpass-mittens': item109,
-  'snowpost-lamp': item110,
-  'soup-jar': item111,
-  'spare-keyplate': item112,
-  'split-homecoming-shell': item113,
-  'stamping-boots': item114,
-  'star-berry': item115,
-  'star-tart': item116,
-  'straw-round': item117,
-  'tally-charcoal': item118,
-  'three-light-beacon': item119,
-  'threshing-hat': item120,
-  'thunder-plume': item121,
-  'tide-hourglass': item122,
-  'tide-shell-rosette': item123,
-  'tower-lamp': item124,
-  'trail-slate': item125,
-  'treant-bud-scales': item126,
-  'true-bean': item127,
-  'turnip-loaf': item128,
-  'two-sided-bookmark': item129,
-  'upland-trout': item130,
-  'visor-pin': item131,
-  'waiting-cat-skewer': item132,
-  'watch-straw': item133,
-  'waterwheel-pin': item134,
-  'wayfarer-belt': item135,
-  'wayfarer-quilted-coat': item136,
-  'weir-shield': item137,
-  'well-jelly': item138,
-  'wheat-knot': item139,
-  'wheat-nest': item140,
-  'wheat-swallow': item141,
-  'wind-chime': item142,
-  'wind-curd': item143,
-  'wind-threads': item144,
-  'wool-cape': item145,
-  'wool-earmuff': item146,
-  'worn-thimble': item147,
-  'wyvern-wing-trim': item148,
-  'yellow-oar-pennant': item149,
-  'yellow-waving-sleeve': item150,
+  'granary-watch-shield': item33,
+  'granary-wheat-signet': item34,
+  'green-dot': item35,
+  'grove-honey': item36,
+  'guard-scarf': item37,
+  'guest-quilt-square': item38,
+  'guest-thumbcake': item39,
+  'half-half-bowl': item40,
+  'harbor-fish-soup': item41,
+  'harbor-fish': item42,
+  'harvest-rocker': item43,
+  'headwater-pebble': item44,
+  'hearth-bean-stew': item45,
+  'hearth-bench': item46,
+  'homing-stone': item47,
+  'honeycomb-wafer': item48,
+  'hoof-buckle': item49,
+  'jon-knot': item50,
+  'kelp-twists': item51,
+  'knotted-soup-ladle': item52,
+  'leaf-biscuit': item53,
+  'lobster-shield': item54,
+  'loft-key-belt': item55,
+  'lookout-glass': item56,
+  'mill-blade': item57,
+  'mill-fish-head': item58,
+  'mill-fish-tail': item59,
+  'mill-loaf': item60,
+  'mill-watch-blade': item61,
+  'mill-watch-brooch': item62,
+  'mill-watch-ring': item63,
+  'mill-wheel': item64,
+  'mill-window-box': item65,
+  'millstone-ring': item66,
+  'mistbell-patina': item67,
+  'net-menders-mitts': item68,
+  'net-shuttle': item69,
+  'oak-lectern': item70,
+  'oar-leather-vest': item71,
+  'old-compass': item72,
+  'one-ear-cup': item73,
+  'open-house-knocker': item74,
+  'oven-onion': item75,
+  'ox-hoof-flint': item76,
+  'pebble-polish': item77,
+  'peras-soup': item78,
+  'pierced-ladle': item79,
+  'pitch-shaving': item80,
+  'plum-braid': item81,
+  'pocket-grain-cart': item82,
+  'pocket-sheep': item83,
+  'proof-slip': item84,
+  'quay-net-hammock': item85,
+  'quay-rope-boots': item86,
+  'rain-brim-helm': item87,
+  'red-sail': item88,
+  'red-yarn-knot': item89,
+  'reed-pipe': item90,
+  'ribbon-link': item91,
+  'ridge-pear': item92,
+  'ridge-pine': item93,
+  'ridge-sword': item94,
+  'ridge-wayfinder': item95,
+  'road-map': item96,
+  'sack-grip-gloves': item97,
+  'sail-cape': item98,
+  'sailor-pear': item99,
+  'satchel-buckle': item100,
+  'seventh-rung-wedge': item101,
+  'sheep-bell': item102,
+  'ship-bell': item103,
+  'shipwright-half-rule': item104,
+  'short-charcoal': item105,
+  'sill-tapping-spoon': item106,
+  'siren-wave': item107,
+  'slant-ribbon': item108,
+  'snow-rim-helm': item109,
+  'snow-road-bell': item110,
+  'snowline-apples': item111,
+  'snowpass-boots': item112,
+  'snowpass-helm': item113,
+  'snowpass-mittens': item114,
+  'snowpost-lamp': item115,
+  'soup-jar': item116,
+  'spare-keyplate': item117,
+  'split-homecoming-shell': item118,
+  'stamping-boots': item119,
+  'star-berry': item120,
+  'star-tart': item121,
+  'straw-round': item122,
+  'tally-charcoal': item123,
+  'three-light-beacon': item124,
+  'threshing-hat': item125,
+  'thunder-plume': item126,
+  'tide-hourglass': item127,
+  'tide-shell-rosette': item128,
+  'tower-lamp': item129,
+  'trail-slate': item130,
+  'treant-bud-scales': item131,
+  'true-bean': item132,
+  'turnip-loaf': item133,
+  'two-sided-bookmark': item134,
+  'upland-trout': item135,
+  'visor-pin': item136,
+  'waiting-cat-skewer': item137,
+  'watch-straw': item138,
+  'waterwheel-pin': item139,
+  'wayfarer-belt': item140,
+  'wayfarer-quilted-coat': item141,
+  'weir-shield': item142,
+  'well-jelly': item143,
+  'wheat-knot': item144,
+  'wheat-nest': item145,
+  'wheat-swallow': item146,
+  'wind-chime': item147,
+  'wind-curd': item148,
+  'wind-threads': item149,
+  'wool-cape': item150,
+  'wool-earmuff': item151,
+  'worn-thimble': item152,
+  'wyvern-wing-trim': item153,
+  'yellow-oar-pennant': item154,
+  'yellow-waving-sleeve': item155,
 };
 export const PORTRAIT: Readonly<Record<string, string>> = {
   'aaron-neutral': portrait0,

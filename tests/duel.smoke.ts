@@ -7,11 +7,12 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
-import { answer, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, NEW_TEAM, newDuel, shuffleChoices, spellPower, spellsOf, type Team, timeout } from '../src/engine/duel.ts';
+import { answer, heal, equippedTime, hintChoice, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, NEW_TEAM, newDuel, shuffleChoices, spellPower, spellsOf, type Team, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
 import { bladeClip, ACTOR_ART, HEIGHT, FOES, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS, perksOf } from '../src/engine/gear.ts';
 import { canLearn, earned, gateOf, learned, pointsLeft, TREE } from '../src/engine/skilltree.ts';
+import { files as goodsFiles } from '../src/content/goods/index.ts';
 import { BREATH_BASE, breathBase, slashDamage } from '../src/engine/battle.ts';
 import { bareSlots, defaultSave } from '../src/save/types.ts';
 import type { Foe } from '../src/content/schema.ts';
@@ -345,6 +346,72 @@ test('少年龍外觀，讀圖不全或切回銀白時三種動作一起還原',
     expect(base).toBeDefined();
     expect(mountOf(key, bell)).toEqual(base);
   }
+});
+
+describe('逐件試穿戰鬥裝備，以實際結算和空手比較', () => {
+  const all = [json('src/content/items.json'), json('src/content/gear.json'), ...goodsFiles]
+    .flatMap(f => itemFileSchema.parse(f).items);
+  const foe = { period: 3, power: 14 };
+  const bare = { ...newDuel(9999), stars: 5 };
+  const strike = (d: typeof bare) => answer(d, true, { difficulty: 1 }, foe, 0).dealt;
+  for (const item of all) {
+    if (item.kind !== 'gear' || ['pace', 'sight', 'berry'].includes(item.perk.kind)) continue;
+    test(item.name, () => {
+      const perks = perksOf({ ...bareSlots(), [item.slot]: item.id }, id => all.find(i => i.id === id), [item.id]);
+      const d = newDuel(9999, { ...NEW_TEAM, perks }), ready = { ...d, stars: 5 };
+      switch (item.perk.kind) {
+        case 'slash':
+          expect(strike(d)).toBeGreaterThan(strike(bare));
+          expect(cast(ready, 'combo').dealt).toBeGreaterThan(cast(bare, 'combo').dealt);
+          break;
+        case 'breath':
+          for (const air of BREATHS) expect(spellPower(d.team, air, air)).toBeGreaterThan(spellPower(bare.team, air, air));
+          for (const skill of ['breath', 'combo'] as const) expect(cast(ready, skill).dealt).toBeGreaterThan(cast(bare, skill).dealt);
+          break;
+        case 'guard':
+          expect(answer(d, false, { difficulty: 1 }, foe, 0).taken).toBeLessThan(14);
+          expect(timeout(d, foe).taken).toBeLessThan(14);
+          expect(timeout({ ...d, turn: 2 }, foe).taken).toBeLessThan(21);
+          expect(callName(d, '錯', '對', foe).taken).toBeLessThan(14);
+          break;
+        case 'time':
+          expect(equippedTime(20, perks.time)).toBeGreaterThan(20);
+          expect(equippedTime(null, perks.time)).toBeNull();
+          break;
+        case 'stars': expect(d.stars).toBe(item.perk.amount); break;
+        case 'hint':
+          expect(d.team.perks.hint).toBe(item.perk.amount);
+          for (let right = 0; right < 4; right++) {
+            const wrong = [0, .5, .999].map(x => hintChoice(4, right, () => x));
+            expect(wrong).toEqual([0, 1, 2, 3].filter(n => n !== right));
+          }
+          break;
+        default: throw Error(item.id);
+      }
+    });
+  }
+
+  test('小額減傷與劍技的零頭跨回合結算，護盾不浪費，下一場重新算', () => {
+    const team = { ...NEW_TEAM, perks: { ...NO_PERKS, guard: .03, slash: .04 } };
+    let d = newDuel(9999, team), saved = 0, bonus = 0;
+    expect(timeout({ ...d, shield: true }, foe).taken).toBe(0);
+    for (let i = 0; i < 50; i++) {
+      const h = callName({ ...d, hp: 100 }, '錯', '對', foe);
+      const hit = answer({ ...h.next, turn: 0, streak: 0 }, true, { difficulty: 1 }, foe, 0);
+      saved += 14 - h.taken; bonus += hit.dealt - 10;
+      d = hit.next;
+    }
+    expect([saved, bonus]).toEqual([21, 20]);
+    expect(timeout(newDuel(9999, team), foe).taken).toBe(13);
+    expect(timeout(newDuel(9999, { ...NEW_TEAM, perks: { ...NO_PERKS, guard: -.03 } }), foe).taken).toBe(15);
+  });
+
+  test('不在滿血或勝負已定時喝湯，提示不代答', () => {
+    for (const end of [bare, { ...bare, hp: 0 }, { ...bare, hp: 1, foeHp: 0 }]) expect(heal(end)).toBe(end);
+    expect(heal({ ...bare, hp: 40 }).hp).toBe(80);
+    expect(heal({ ...bare, hp: 93 }).hp).toBe(100);
+    expect(hintChoice(2, 0, () => 0)).toBeNull();
+  });
 });
 
 test('數值表是最新的，而且每種對手普通孩子都打得贏', () => {
