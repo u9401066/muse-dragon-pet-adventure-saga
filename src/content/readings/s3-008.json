@@ -1,0 +1,89 @@
+{
+  "readingId": "s3-008",
+  "grade": 3,
+  "genre": "letter",
+  "title": "A Letter in a Bottle",
+  "found": "三燈港的棧橋底下，一個綠色瓶子，塞子塞得很緊",
+  "source": {
+    "kind": "original"
+  },
+  "text": "Hello!\nI am Gus. I live on a very small island.\nIt has one tree and one goat.\n\nThe goat comes every day.\nI think she eats hats.\nMy hats are all gone!\nThen she goes away. Where? How?\nHer feet are always dry!\n\nI have no boat. I have no hat.\nI can see a house over the water.\nIt has a red door.\nIs it your house?\nPlease send me a hat!\n\nGus",
+  "translation": "你好！\n我是阿古。我住在一座很小的島上。\n島上有一棵樹和一隻羊。\n\n那隻羊每天都來。\n我想牠會吃帽子。\n我的帽子全都不見了！\n然後牠就走了。去哪裡？怎麼走的？\n牠的腳每次都是乾的！\n\n我沒有船，也沒有帽子。\n我看得到水的對面有一間房子。\n它有一扇紅色的門。\n那是你家嗎？\n請寄一頂帽子給我！\n\n阿古",
+  "glossary": [
+    {
+      "word": "island",
+      "meaning": "島，四面都是水的地方"
+    },
+    {
+      "word": "goat",
+      "meaning": "山羊"
+    },
+    {
+      "word": "gone",
+      "meaning": "不見了"
+    },
+    {
+      "word": "dry",
+      "meaning": "乾的，沒有溼"
+    },
+    {
+      "word": "over the water",
+      "meaning": "在水的對面"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s3-008-1",
+      "level": "retrieve",
+      "prompt": "Gus 想請人寄什麼給他？",
+      "choices": [
+        "a boat",
+        "a goat",
+        "a tree",
+        "a hat"
+      ],
+      "answer": 3,
+      "explanation": "信的最後說 “Please send me a hat!”。他也沒有船，可是他只寫了 “I have no boat.”，沒有請人寄船。"
+    },
+    {
+      "id": "read-s3-008-2",
+      "level": "retrieve",
+      "prompt": "Gus 看得到什麼？",
+      "choices": [
+        "一條紅色的船",
+        "一間紅門的房子",
+        "很多頂帽子",
+        "羊睡覺的地方"
+      ],
+      "answer": 1,
+      "explanation": "他寫著 “I can see a house over the water. It has a red door.”。紅色的是門，不是船。"
+    },
+    {
+      "id": "read-s3-008-3",
+      "level": "infer",
+      "prompt": "羊是怎麼到島上來的？哪一個猜想最合得上？",
+      "choices": [
+        "有乾的路可以走過來",
+        "從對面游泳過來",
+        "坐 Gus 的船過來",
+        "一直住在樹下，沒離開過"
+      ],
+      "answer": 0,
+      "explanation": "“Her feet are always dry!” 游泳的話，腳一定會溼。Gus 沒有船，羊也會離開：“Then she goes away.”。所以最可能有一條乾的路，只是 Gus 還不知道。"
+    },
+    {
+      "id": "read-s3-008-4",
+      "level": "interpret",
+      "prompt": "「羊會吃帽子」這件事，信裡是怎麼說的？",
+      "choices": [
+        "Gus 親眼看到羊吃帽子",
+        "紅門房子的人告訴他的",
+        "這是 Gus 自己的猜想",
+        "羊的嘴上還留著帽子"
+      ],
+      "answer": 2,
+      "explanation": "他說 “I think she eats hats.”。I think 是「我想、我猜」。他只知道帽子不見了，沒有看到羊吃下去。"
+    }
+  ],
+  "status": "draft"
+}

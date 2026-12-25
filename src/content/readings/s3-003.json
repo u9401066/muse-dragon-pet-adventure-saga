@@ -1,0 +1,89 @@
+{
+  "readingId": "s3-003",
+  "grade": 3,
+  "genre": "notice",
+  "title": "House Wanted",
+  "found": "三燈港的沙灘上，一塊漂來的木板，字寫得又小又斜",
+  "source": {
+    "kind": "original"
+  },
+  "text": "HOUSE WANTED\n\nI am a small crab.\nI carry my house on my back.\nI am growing, but my house is not!\nNow it is too small.\n\nI want an empty shell.\nIt must be big and round.\nNo holes, please. The rain comes in.\nNo cups, please. My friends laugh at me.\n\nAre you going to the beach?\nPlease leave the shells there.\nOne of them is my new house!\n\nYour neighbor, Pinch",
+  "translation": "徵求房子\n\n我是一隻小螃蟹。\n我把房子背在背上。\n我一直長大，我的房子卻不會！\n現在它太小了。\n\n我想要一個空的貝殼。\n要大，要圓。\n請不要有洞的，雨會跑進來。\n請不要拿杯子來，我的朋友會笑我。\n\n你要去海邊嗎？\n請把貝殼留在那裡。\n裡面有一個是我的新家！\n\n你的鄰居　阿夾",
+  "glossary": [
+    {
+      "word": "crab",
+      "meaning": "螃蟹；這裡是背著殼的寄居蟹"
+    },
+    {
+      "word": "empty",
+      "meaning": "空的，裡面沒有東西"
+    },
+    {
+      "word": "shell",
+      "meaning": "貝殼"
+    },
+    {
+      "word": "holes",
+      "meaning": "破洞"
+    },
+    {
+      "word": "neighbor",
+      "meaning": "鄰居"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s3-003-1",
+      "level": "retrieve",
+      "prompt": "Pinch 不要什麼樣的房子？",
+      "choices": [
+        "big and round",
+        "with holes",
+        "empty and big",
+        "very round"
+      ],
+      "answer": 1,
+      "explanation": "他寫著 “No holes, please. The rain comes in.”，有洞會漏雨。big、round 和 empty 都是他想要的：“It must be big and round.”。"
+    },
+    {
+      "id": "read-s3-003-2",
+      "level": "infer",
+      "prompt": "Pinch 說的「房子」，其實是什麼？",
+      "choices": [
+        "沙灘上的一個洞",
+        "他背上的貝殼",
+        "一個漂來的杯子",
+        "岸邊的小木屋"
+      ],
+      "answer": 1,
+      "explanation": "他說 “I carry my house on my back.”，又說想找 “an empty shell”。背在背上、可以換的房子就是貝殼。杯子是他說不要的東西。"
+    },
+    {
+      "id": "read-s3-003-3",
+      "level": "infer",
+      "prompt": "Pinch 為什麼要換房子？",
+      "choices": [
+        "他長大了，舊的裝不下",
+        "舊房子被雨淋壞了",
+        "朋友笑他的房子太圓",
+        "他想搬去別的沙灘"
+      ],
+      "answer": 0,
+      "explanation": "“I am growing, but my house is not!” 他一直長大，殼不會跟著長，所以 “Now it is too small.”。雨跑進來、朋友會笑，說的都是他不想要的新房子，不是現在這一間。"
+    },
+    {
+      "id": "read-s3-003-4",
+      "level": "interpret",
+      "prompt": "他為什麼請大家把貝殼留在海邊？",
+      "choices": [
+        "貝殼很重，不好帶走",
+        "貝殼是他一個一個慢慢做的",
+        "他要把貝殼送給他的朋友們",
+        "貝殼少了，他找不到新家"
+      ],
+      "answer": 3,
+      "explanation": "他說 “Please leave the shells there.”，下一句馬上說 “One of them is my new house!”。那些空殼裡，可能就有他的下一個家。"
+    }
+  ],
+  "status": "draft"
+}

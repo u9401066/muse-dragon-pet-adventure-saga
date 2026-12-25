@@ -31,6 +31,30 @@ import r5009 from './r5-009.json';
 import r5010 from './r5-010.json';
 import r5011 from './r5-011.json';
 import r5012 from './r5-012.json';
+import s3001 from './s3-001.json';
+import s3002 from './s3-002.json';
+import s3003 from './s3-003.json';
+import s3004 from './s3-004.json';
+import s3005 from './s3-005.json';
+import s3006 from './s3-006.json';
+import s3007 from './s3-007.json';
+import s3008 from './s3-008.json';
+import s3009 from './s3-009.json';
+import s3010 from './s3-010.json';
+import s3011 from './s3-011.json';
+import s3012 from './s3-012.json';
+import s5001 from './s5-001.json';
+import s5002 from './s5-002.json';
+import s5003 from './s5-003.json';
+import s5004 from './s5-004.json';
+import s5005 from './s5-005.json';
+import s5006 from './s5-006.json';
+import s5007 from './s5-007.json';
+import s5008 from './s5-008.json';
+import s5009 from './s5-009.json';
+import s5010 from './s5-010.json';
+import s5011 from './s5-011.json';
+import s5012 from './s5-012.json';
 export const files: readonly unknown[] = [
   e3001,
   e3002,
@@ -64,4 +88,28 @@ export const files: readonly unknown[] = [
   r5010,
   r5011,
   r5012,
+  s3001,
+  s3002,
+  s3003,
+  s3004,
+  s3005,
+  s3006,
+  s3007,
+  s3008,
+  s3009,
+  s3010,
+  s3011,
+  s3012,
+  s5001,
+  s5002,
+  s5003,
+  s5004,
+  s5005,
+  s5006,
+  s5007,
+  s5008,
+  s5009,
+  s5010,
+  s5011,
+  s5012,
 ];

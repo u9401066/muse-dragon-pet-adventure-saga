@@ -1,0 +1,102 @@
+{
+  "readingId": "s5-003",
+  "grade": 5,
+  "genre": "notice",
+  "title": "Thank You, Whoever You Are",
+  "found": "三燈港的繩樁上，告示的角落沾著一點起司",
+  "source": {
+    "kind": "original"
+  },
+  "text": "TO THE PERSON WITH THE LIGHT\n\nOn the night of the thick fog, someone stood on Goat Hill with a light. The light gave us a signal, and we turned in time. We never saw a face.\n\nWe want to say thank you. Our gifts are:\na cheese as big as a table,\na free trip on the Slow Duck,\nand a new song by our cook. He is practicing now. We are sorry.\n\nEleven people came yesterday. They all said, “It was me!” So we asked them, “What did your light do?”\n\nFour people said it went around in a circle. Six people said it went left and right. One man said, “What light?”\n\nNobody has the cheese yet, and it is starting to smell.\n\nIf it was really you, please come before we leave at the full moon. You do not have to bring your light. Just tell us what it did.\n\nCaptain Moss, the Slow Duck",
+  "translation": "給拿著那盞燈的人\n\n起大霧的那天晚上，有人拿著一盞燈，站在山羊坡上。那盞燈給了我們一個信號，我們才來得及轉彎。我們一直沒有看到那個人的臉。\n\n我們想說謝謝。禮物有：\n一塊像桌子那麼大的起司、\n免費搭慢鴨號出海一次，\n還有我們廚師寫的一首新歌。他現在正在練習。真是抱歉。\n\n昨天來了十一個人。每個人都說：「是我！」我們就問他們：「你的燈做了什麼？」\n\n四個人說，燈繞了一個圈。六個人說，燈左右搖。有一個人說：「什麼燈？」\n\n起司還沒有人領走，而且開始有味道了。\n\n如果真的是你，請在滿月我們開船以前過來。不必帶燈，只要告訴我們，它做了什麼。\n\n慢鴨號　莫斯船長",
+  "glossary": [
+    {
+      "word": "thick fog",
+      "meaning": "大霧、濃霧"
+    },
+    {
+      "word": "signal",
+      "meaning": "信號，用動作或燈光傳的話"
+    },
+    {
+      "word": "in time",
+      "meaning": "來得及"
+    },
+    {
+      "word": "practicing",
+      "meaning": "練習"
+    },
+    {
+      "word": "full moon",
+      "meaning": "滿月"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s5-003-1",
+      "level": "retrieve",
+      "prompt": "What did six people say about the light?",
+      "choices": [
+        "It went left and right.",
+        "It went around in a circle.",
+        "It gave the ship a signal.",
+        "They did not see any light."
+      ],
+      "answer": 0,
+      "explanation": "告示寫著 “Six people said it went left and right.”。繞圈圈的是那四個人說的，要看清楚是 four 還是 six。"
+    },
+    {
+      "id": "read-s5-003-2",
+      "level": "infer",
+      "prompt": "Why did the captain ask, “What did your light do?”",
+      "choices": [
+        "He wanted to buy a light just like that one.",
+        "He could not remember anything about that night.",
+        "He wanted his cook to write a song about it.",
+        "He wanted to know who was really there."
+      ],
+      "answer": 3,
+      "explanation": "十一個人都說 “It was me!”，不可能每個都是真的。只有當時拿著燈的人才知道燈怎麼動，所以他用這個問題來分辨，最後也說 “Just tell us what it did.”。"
+    },
+    {
+      "id": "read-s5-003-3",
+      "level": "infer",
+      "prompt": "說 “What light?” 的那個人，最可能是怎麼一回事？",
+      "choices": [
+        "他那天晚上忘了把燈點亮",
+        "他眼睛不好，看不清楚燈光",
+        "他什麼都不知道，只想要禮物",
+        "他才是真正拿燈的人，只是害羞"
+      ],
+      "answer": 2,
+      "explanation": "他先跟大家一樣說 “It was me!”，一被問到燈，卻反問 “What light?”。連燈都不知道，表示他沒有做這件事，只是聽說有禮物就來了。"
+    },
+    {
+      "id": "read-s5-003-4",
+      "level": "interpret",
+      "prompt": "Why does the captain say “We are sorry” after the cook's song?",
+      "choices": [
+        "The song will take a very long time.",
+        "The cook does not sing very well.",
+        "The cook does not want to sing.",
+        "The song is not finished yet."
+      ],
+      "answer": 1,
+      "explanation": "前面說 “He is practicing now.”，接著就道歉。廚師的歌是「禮物」，船長卻先說抱歉，是開玩笑說歌不好聽。要是歌還沒寫完，只要等一等，不必道歉。"
+    },
+    {
+      "id": "read-s5-003-5",
+      "level": "evaluate",
+      "prompt": "真正拿燈的人如果來了，怎樣最能證明是自己？",
+      "choices": [
+        "說出那天燈是怎麼動的",
+        "帶一盞又大又亮的燈來",
+        "說自己就住在山羊坡上",
+        "請十個朋友一起來作證"
+      ],
+      "answer": 0,
+      "explanation": "告示說 “You do not have to bring your light. Just tell us what it did.”。燈怎麼動沒有寫在告示上，說得對才算數。帶燈、說住在哪裡，誰都做得到；朋友也可能跟著說錯。"
+    }
+  ],
+  "status": "draft"
+}

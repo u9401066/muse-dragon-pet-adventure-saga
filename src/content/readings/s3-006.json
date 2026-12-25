@@ -1,0 +1,85 @@
+{
+  "readingId": "s3-006",
+  "grade": 3,
+  "genre": "debate",
+  "title": "Two Notes on One Door",
+  "found": "岔路旅店二樓的門板上，兩張紙貼在一起，黏了好多年",
+  "source": {
+    "kind": "original"
+  },
+  "text": "Kit,\nYou have my blue sock!\nI can see it. It is on your left foot.\nGive it back!\nLou\n\nLou,\nYes, I have one blue sock.\nI have one red sock, too. The red one is mine.\nNow look at your feet.\nWhat do you see?\nOne blue sock and one red sock!\nI give you one. You give me one. OK?\nKit\n\nP.S. It is very dark in the morning.\nPlease open the window first!",
+  "translation": "基特：\n你穿了我的藍襪子！\n我看到了，就在你的左腳上。\n還給我！\n小路\n\n小路：\n對，我有一隻藍襪子。\n我還有一隻紅襪子。紅的才是我的。\n現在你看看自己的腳。\n你看到什麼？\n一隻藍襪子，一隻紅襪子！\n我給你一隻，你給我一隻，好嗎？\n基特\n\n又：早上這裡很暗。\n請先打開窗戶！",
+  "glossary": [
+    {
+      "word": "sock",
+      "meaning": "一隻襪子"
+    },
+    {
+      "word": "left",
+      "meaning": "左邊的"
+    },
+    {
+      "word": "give it back",
+      "meaning": "還回來"
+    },
+    {
+      "word": "dark",
+      "meaning": "很暗，看不清楚"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s3-006-1",
+      "level": "retrieve",
+      "prompt": "Lou 一開始要 Kit 還什麼？",
+      "choices": [
+        "a red sock",
+        "a blue sock",
+        "two socks",
+        "a left shoe"
+      ],
+      "answer": 1,
+      "explanation": "第一張紙寫著 “You have my blue sock!”，Lou 要的是藍襪子。left foot 是說襪子穿在左腳上，不是要一隻鞋子。"
+    },
+    {
+      "id": "read-s3-006-2",
+      "level": "retrieve",
+      "prompt": "寫紙條的時候，Lou 自己腳上穿著什麼？",
+      "choices": [
+        "兩隻藍襪子",
+        "兩隻紅襪子",
+        "一隻襪子也沒有",
+        "一隻藍的，一隻紅的"
+      ],
+      "answer": 3,
+      "explanation": "Kit 叫 Lou 看看自己的腳：“One blue sock and one red sock!”。Lou 只看到 Kit 穿錯，沒有發現自己也穿錯了。"
+    },
+    {
+      "id": "read-s3-006-3",
+      "level": "infer",
+      "prompt": "兩個人為什麼都穿錯了？",
+      "choices": [
+        "早上太暗，看不清楚",
+        "襪子洗過以後變色了",
+        "Kit 故意跟 Lou 開玩笑",
+        "他們的腳一樣大"
+      ],
+      "answer": 0,
+      "explanation": "最後寫著 “It is very dark in the morning.”，還請對方先開窗戶。看不清楚顏色，兩個人才會各拿一隻紅的、一隻藍的。沒有人是故意的。"
+    },
+    {
+      "id": "read-s3-006-4",
+      "level": "interpret",
+      "prompt": "Kit 想用什麼方法讓兩個人不再吵架？",
+      "choices": [
+        "把四隻襪子都丟掉",
+        "再買一雙新的藍襪子",
+        "兩個人各換一隻襪子",
+        "以後都不穿襪子"
+      ],
+      "answer": 2,
+      "explanation": "Kit 說 “I give you one. You give me one.”，一人換一隻，兩個人就都有一雙同樣顏色的襪子了。"
+    }
+  ],
+  "status": "draft"
+}

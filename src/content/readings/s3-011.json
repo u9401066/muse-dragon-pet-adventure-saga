@@ -1,0 +1,89 @@
+{
+  "readingId": "s3-011",
+  "grade": 3,
+  "genre": "letter",
+  "title": "Dear Gus",
+  "found": "回頭礁潮汐牌的背面，用繩子綁著，紙上有一個羊的牙印",
+  "source": {
+    "kind": "original"
+  },
+  "text": "Dear Gus,\n\nThe red door is my door.\nThe goat is my goat. Her name is Daisy.\nShe does not eat hats.\nShe takes them home! I have ten hats here.\n\nYou do not need a boat.\nThe sea goes out two times a day.\nThen you can see a road of sand.\nDaisy walks on it.\n\nThe sea comes back fast!\nPlease wait for us.\nMy dad and I are coming with your hats!\n\nAna",
+  "translation": "親愛的阿古：\n\n那扇紅色的門就是我家的門。\n那隻羊是我的羊。牠叫黛西。\n牠不吃帽子。\n牠把帽子帶回家！我這裡有十頂。\n\n你不需要船。\n海水一天會退兩次。\n那時候就看得到一條沙子路。\n黛西就是走那條路。\n\n海水很快就會回來！\n請等我們。\n我和爸爸會帶著你的帽子過去！\n\n安娜",
+  "glossary": [
+    {
+      "word": "goat",
+      "meaning": "山羊"
+    },
+    {
+      "word": "need",
+      "meaning": "需要"
+    },
+    {
+      "word": "goes out",
+      "meaning": "（海水）退下去"
+    },
+    {
+      "word": "two times",
+      "meaning": "兩次"
+    },
+    {
+      "word": "sand",
+      "meaning": "沙子"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s3-011-1",
+      "level": "retrieve",
+      "prompt": "Gus 的帽子到哪裡去了？",
+      "choices": [
+        "被羊吃掉了",
+        "掉進海裡了",
+        "被羊帶回家了",
+        "被 Ana 的爸爸戴走了"
+      ],
+      "answer": 2,
+      "explanation": "Ana 說 “She does not eat hats. She takes them home!”，十頂都在她家。does not 是「不會」，羊沒有吃帽子。"
+    },
+    {
+      "id": "read-s3-011-2",
+      "level": "infer",
+      "prompt": "羊的腳為什麼都是乾的？",
+      "choices": [
+        "牠坐船過去",
+        "牠走退潮時的沙子路",
+        "Ana 每天幫牠擦腳",
+        "牠從樹上跳過去"
+      ],
+      "answer": 1,
+      "explanation": "海水退下去的時候，“Then you can see a road of sand. Daisy walks on it.”。牠走在沙子路上，不必游泳。"
+    },
+    {
+      "id": "read-s3-011-3",
+      "level": "infer",
+      "prompt": "哪一個時候，才看得到那條路？",
+      "choices": [
+        "海水退下去的時候",
+        "海水漲上來的時候",
+        "只有晚上",
+        "Ana 開門的時候"
+      ],
+      "answer": 0,
+      "explanation": "“The sea goes out two times a day. Then you can see a road of sand.” goes out 是退下去，一天有兩次。海水 comes back 的時候，路就不見了。"
+    },
+    {
+      "id": "read-s3-011-4",
+      "level": "interpret",
+      "prompt": "Ana 為什麼叫 Gus 等他們，不要自己走？",
+      "choices": [
+        "她怕 Gus 找不到紅門",
+        "她想自己把帽子留下來",
+        "那條路是羊專用的",
+        "海水很快就回來，自己走很危險"
+      ],
+      "answer": 3,
+      "explanation": "她先說 “The sea comes back fast!”，接著才說 “Please wait for us.”。走到一半海水就回來，會很危險。她還要帶帽子過去，不是想自己留著。"
+    }
+  ],
+  "status": "draft"
+}

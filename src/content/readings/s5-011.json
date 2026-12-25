@@ -1,0 +1,110 @@
+{
+  "readingId": "s5-011",
+  "grade": 5,
+  "genre": "tale",
+  "title": "The Night We Put Out the Lamps",
+  "found": "三燈港招領處，夾在一本燈油帳本裡，那一天的油錢是零",
+  "source": {
+    "kind": "original"
+  },
+  "text": "My grandfather looks after the small lamps along the beach. One summer night, he did something strange. He put them all out.\n\n“Is there no more oil?” I asked.\n“There is a lot of oil,” he said. “But tonight, we have guests.”\n\nWe sat far away in the dark. For a long time, nothing happened. Then the sand moved. A baby turtle came out. It was as small as a cookie. Then there were ten. Then there were too many to count.\n\n“They go to the bright place,” Grandfather said softly. “At night, that should be the sea. Last summer, they saw our lamps. We found them in front of the inn.”\n\nI wanted to pick one up and help it. Grandfather held my hand. “They know the way now,” he said.\n\nThe big lighthouse was still shining, because the ships needed it. But the beach stayed dark all night.\n\nAt sunrise, I saw hundreds of little lines in the sand. All of them went to the sea.",
+  "translation": "我爺爺負責看管沙灘旁邊的那些小燈。有一年夏天的晚上，他做了一件奇怪的事。他把燈全部熄掉了。\n\n「沒有油了嗎？」我問。\n「油還很多。」他說，「可是今天晚上，我們有客人。」\n\n我們坐在很遠的暗處。過了很久，什麼事也沒有。然後，沙子動了。一隻小海龜鑽出來，像一塊餅乾那麼小。接著有十隻。接著多到數不清。\n\n「牠們會往亮的地方走。」爺爺小聲說，「晚上最亮的，應該是海。去年夏天，牠們看到我們的燈，結果我們在旅店門口找到牠們。」\n\n我想抱起一隻，幫牠一下。爺爺握住我的手。「現在牠們知道路了。」他說。\n\n大燈塔還亮著，因為船需要它。可是沙灘整個晚上都是暗的。\n\n太陽出來的時候，我看到沙上有好幾百條細細的線。每一條都通到海裡。",
+  "glossary": [
+    {
+      "word": "looks after",
+      "meaning": "照顧、看管"
+    },
+    {
+      "word": "put them all out",
+      "meaning": "把它們全部熄掉"
+    },
+    {
+      "word": "guests",
+      "meaning": "客人"
+    },
+    {
+      "word": "turtle",
+      "meaning": "烏龜；這裡是海龜"
+    },
+    {
+      "word": "bright",
+      "meaning": "明亮的"
+    },
+    {
+      "word": "lighthouse",
+      "meaning": "燈塔"
+    },
+    {
+      "word": "sunrise",
+      "meaning": "太陽出來"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s5-011-1",
+      "level": "retrieve",
+      "prompt": "What did Grandfather do with the small lamps that night?",
+      "choices": [
+        "He put them out.",
+        "He sold them.",
+        "He put more oil in them.",
+        "He took them to the inn."
+      ],
+      "answer": 0,
+      "explanation": "第一段寫著 “He put them all out.”，put out 是熄掉。他說油還很多，沒有加油，也沒有搬走。"
+    },
+    {
+      "id": "read-s5-011-2",
+      "level": "infer",
+      "prompt": "爺爺說的 “guests” 是誰？",
+      "choices": [
+        "旅店的客人",
+        "海上的水手",
+        "剛出生的小海龜",
+        "來買燈油的人"
+      ],
+      "answer": 2,
+      "explanation": "爺爺說 “tonight, we have guests”，後來等到的是 “A baby turtle came out.”，接著越來越多。旅店是小海龜去年走錯的地方。"
+    },
+    {
+      "id": "read-s5-011-3",
+      "level": "infer",
+      "prompt": "Why were the baby turtles in front of the inn last summer?",
+      "choices": [
+        "They were looking for something to eat.",
+        "They followed the light of the lamps.",
+        "Grandfather carried them to the inn.",
+        "The water in the sea was too cold."
+      ],
+      "answer": 1,
+      "explanation": "“They go to the bright place”，牠們會往亮的地方走。去年 “they saw our lamps”，跟著燈光走，就走到旅店門口，離海越來越遠了。"
+    },
+    {
+      "id": "read-s5-011-4",
+      "level": "interpret",
+      "prompt": "Why did Grandfather hold the child's hand?",
+      "choices": [
+        "He was afraid of the dark.",
+        "He wanted to go home early.",
+        "The child was going to fall down.",
+        "The turtles did not need any help."
+      ],
+      "answer": 3,
+      "explanation": "孩子想 “pick one up and help it”，爺爺卻握住他的手說 “They know the way now”。燈熄了，牠們自己找得到海，不必去碰牠們。"
+    },
+    {
+      "id": "read-s5-011-5",
+      "level": "evaluate",
+      "prompt": "熄燈真的有用嗎？哪一句是最好的證據？",
+      "choices": [
+        "“There is a lot of oil”",
+        "“All of them went to the sea.”",
+        "“The big lighthouse was still shining”",
+        "“For a long time, nothing happened.”"
+      ],
+      "answer": 1,
+      "explanation": "天亮以後，沙上好幾百條腳印的線，“All of them went to the sea.”，沒有一條走到旅店，和去年不一樣。油很多、燈塔還亮著，都沒辦法說明小海龜有沒有走對。"
+    }
+  ],
+  "status": "draft"
+}

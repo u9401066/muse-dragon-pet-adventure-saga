@@ -263,18 +263,41 @@ export const READING_RULES: Record<number, { min: number; max: number; questions
   6: { min: 700, max: 1300, questions: 5 },
   7: { min: 800, max: 1600, questions: 5 },
 };
+/** 海語讀物（編號 s 開頭）的篇幅以英文字數計 */
+export const SEA_RULES: Record<number, { min: number; max: number; questions: number }> = { 3: { min: 45, max: 80, questions: 4 }, 5: { min: 100, max: 180, questions: 5 } };
+export const isSea = (r: { readingId: string }): boolean => r.readingId.startsWith('s');
+export const englishWords = (s: string): number => s.match(/[A-Za-z0-9]+(?:['’][A-Za-z]+)*/g)?.length ?? 0;
+const HAN = /[\u3400-\u9fff]/;
 const OUT_OF_WORLD = ['學科', '年級', '單元', '關卡', 'Boss', '小朋友', '同學們', '手機', '電腦', '火車', '電燈', '警察', '先生', '燈籠', '竹簡', '毛筆', '玉米', '馬鈴薯', '番茄', '辣椒', '上帝', '教堂', '聖誕'];
 
 /** 只有東方書信可以用的詞 */
 const EAST_ONLY = new Set(['先生', '燈籠', '竹簡', '毛筆']);
 
+type Bad = (message: string, ...path: (string | number)[]) => void;
+/** 海語讀物多出來的規矩（docs/reading.md「海語讀物」） */
+function checkSea(r: { grade: number; text: string; translation?: string | undefined; glossary: readonly unknown[]; questions: readonly ReadingQuestion[] }, bad: Bad): void {
+  const flat = (s: string) => s.replace(/\s+/g, ' ').toLowerCase(), text = flat(r.text);
+  if (HAN.test(r.text)) bad('海語讀物的正文只寫英文', 'text');
+  if (r.glossary.length < 4) bad('海語讀物的釋義至少 4 個', 'glossary');
+  if (r.translation && r.translation.split('\n\n').length !== r.text.split('\n\n').length) bad('中文對照的段落數要和英文一樣', 'translation');
+  const asked = r.questions.filter((q) => !HAN.test(q.prompt)).length;
+  if (r.grade === 3 ? asked > 0 : asked * 2 < r.questions.length) bad(r.grade === 3 ? '三年級的題目用中文問' : '五年級至少一半的題目用英文問', 'questions');
+  r.questions.forEach((q, i) => {
+    if (!HAN.test(q.explanation)) bad('解說用中文寫', 'questions', i, 'explanation');
+    const quoted = [...q.explanation.matchAll(/“([^”]*[A-Za-z][^”]*)”/g)].map((m) => flat(m[1]!));
+    if (!quoted.length) bad('解說要引用英文原句，用 “ ” 括起來', 'questions', i, 'explanation');
+    for (const s of quoted) if (!text.includes(s) && !text.includes(s.replace(/[.,!?]$/, ''))) bad(`解說引用的句子不在文章裡：${s}`, 'questions', i, 'explanation');
+  });
+}
+
 export const readingSchema = z
   .object({
-    /** r＝洛恩的文字；e＝雁歸驛的東方書信（docs/east-letters.md） */
-    readingId: z.string().regex(/^[re][3-7]-\d{3}$/),
+    /** r＝洛恩的文字；e＝雁歸驛的東方書信（docs/east-letters.md）；s＝海民的海語 */
+    readingId: z.string().regex(/^[res][3-7]-\d{3}$/),
     grade: z.number().int().min(3).max(7),
     genre: z.enum(['tale', 'letter', 'record', 'guide', 'notice', 'ballad', 'bestiary', 'debate']),
-    title: z.string().min(1).max(16),
+    /** 中文最多 16 字；海語最多 32 個字母 */
+    title: z.string().min(1).max(32),
     /** 在哪裡找到它：給玩家看的一句話 */
     found: z.string().min(1).max(40),
     source: z.discriminatedUnion('kind', [
@@ -282,6 +305,8 @@ export const readingSchema = z
       z.object({ kind: z.literal('public-domain'), work: z.string().min(1), author: z.string().min(1), note: z.string().min(1) }),
     ]),
     text: z.string().min(1),
+    /** 海語讀物的中文對照，段落和 text 一一對應。答完題目才看得到 */
+    translation: z.string().min(1).optional(),
     glossary: z.array(z.object({ word: z.string().min(1), meaning: z.string().min(1) })).min(2).max(8),
     questions: z.array(readingQuestionSchema),
     /** draft 只存在 repo；verified 才會進遊戲 */
@@ -289,17 +314,21 @@ export const readingSchema = z
   })
   .superRefine((r, ctx) => {
     const bad = (message: string, ...path: (string | number)[]) => ctx.addIssue({ code: 'custom', path, message });
-    const rule = READING_RULES[r.grade]!, size = r.text.replace(/\s/g, '').length;
+    const sea = isSea(r), rule = (sea ? SEA_RULES : READING_RULES)[r.grade], size = sea ? englishWords(r.text) : r.text.replace(/\s/g, '').length;
+    if (!rule) return bad('海語讀物目前只有三年級和五年級', 'grade');
     if (r.readingId[1] !== String(r.grade)) bad('編號的年級與 grade 不符', 'readingId');
     if (size < rule.min || size > rule.max) bad(`${r.grade} 年級篇幅應為 ${rule.min}–${rule.max} 字，目前 ${size} 字`, 'text');
     if (r.questions.length !== rule.questions) bad(`${r.grade} 年級應有 ${rule.questions} 題`, 'questions');
     for (const w of OUT_OF_WORLD) if (!(r.readingId.startsWith('e') && EAST_ONLY.has(w)) && (r.text.includes(w) || r.title.includes(w))) bad(`出現不合世界觀的詞「${w}」`, 'text');
-    for (const g of r.glossary) if (!r.text.includes(g.word)) bad(`釋義詞「${g.word}」不在文本中`, 'glossary');
+    for (const g of r.glossary) if (!(sea ? new RegExp(`\\b${g.word}\\b`, 'i').test(r.text) : r.text.includes(g.word))) bad(`釋義詞「${g.word}」不在文本中`, 'glossary');
     const levels = r.questions.map((q) => q.level), need = r.grade >= 5 ? ['infer', 'interpret', 'evaluate'] : ['retrieve', 'infer', 'interpret'];
     for (const l of need) if (!levels.includes(l as (typeof levels)[number])) bad(`缺少 ${l} 層次的題目`, 'questions');
     r.questions.forEach((q, i) => { if (q.id !== `read-${r.readingId}-${i + 1}`) bad(`題號應為 read-${r.readingId}-${i + 1}`, 'questions', i, 'id'); });
-    // 正解明顯最長會被猜到：全篇最多一題
-    const obvious = r.questions.filter((q) => { const n = q.choices.map((c) => c.length), own = n[q.answer]!; return n.every((x, i) => i === q.answer || own >= x + 4); });
+    if (!sea && r.title.length > 16) bad('標題最多 16 字', 'title');
+    if (sea !== !!r.translation) bad('海語讀物要有中文對照，其他讀物不用', 'translation');
+    if (sea) checkSea(r, bad);
+    // 正解明顯最長會被猜到：全篇最多一題。英文選項一個字母窄，差到 12 個才算
+    const obvious = r.questions.filter((q) => { const gap = q.choices.every((c) => !HAN.test(c)) ? 12 : 4, n = q.choices.map((c) => c.length), own = n[q.answer]!; return n.every((x, i) => i === q.answer || own >= x + gap); });
     if (obvious.length > 1) bad('太多題的正解明顯比其他選項長，容易猜中', 'questions');
   });
 export type Reading = z.infer<typeof readingSchema>;

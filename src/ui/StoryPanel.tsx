@@ -2,7 +2,7 @@
 import { steady } from '../engine/steady.ts';
 import { Plate } from './Plate.tsx';
 import { Thought } from './Thought.tsx';
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, Fragment, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { StoryNode } from '../content/schema.ts';
 import type { Subtitle } from '../save/types.ts';
 import { faceOf, taleArt } from './art.ts';
@@ -55,21 +55,34 @@ export function Bubble({ who, compact, face, expr, plate, text, spoken, onBack, 
 type Term = { word: string; meaning: string };
 
 /** 可點生難詞的長文 */
-function Prose({ text, terms, onWord }: { text: string; terms: readonly Term[]; onWord: (t: Term) => void }) {
-  const split = terms.length ? new RegExp(`(${terms.map((g) => g.word).join('|')})`) : null;
+function Prose({ text, terms, zh, en, onWord }: { text: string; terms: readonly Term[]; /** 海語讀物，和每一段底下的中文 */ en: boolean; zh?: readonly string[] | undefined; onWord: (t: Term) => void }) {
+  // 英文要整個字才算，大小寫不分；長的先比，give it back 才不會只比到 give
+  const words = terms.map((g) => (/^[\x00-\x7f]+$/.test(g.word) ? `\\b${g.word}\\b` : g.word)).sort((a, b) => b.length - a.length), split = words.length ? new RegExp(`(${words.join('|')})`, 'i') : null;
   return <>{text.split('\n\n').map((p, i) => (
-    <p key={i} className={p.includes('\n') ? 'verse' : undefined}>{split ? p.split(split).map((s, k) => {
-      const g = terms.find((t) => t.word === s);
+    <Fragment key={i}><p lang={en ? 'en' : undefined} className={p.includes('\n') ? 'verse' : undefined}>{split ? p.split(split).map((s, k) => {
+      const g = terms.find((t) => t.word.toLowerCase() === s.toLowerCase());
       return g ? <button key={k} type="button" className="term" onClick={() => onWord(g)}>{s}</button> : s;
-    }) : p}</p>
+    }) : p}</p>{zh?.[i] && <p className="zh">{zh[i]}</p>}</Fragment>
   ))}</>;
 }
 
+/** 海語讀物：中文對照與念出聲音。zh 只在答完題目之後才給 */
+export interface Sea { key: string; zh?: string | undefined; /** 一打開就把中文放在旁邊 */ open?: boolean }
+/** 按了才念；裝置不能念英文，或設定關掉配音時不顯示 */
+function ReadAloud({ id, text }: { id: string; text: string }) {
+  const { on } = useContext(Speech);
+  useEffect(() => () => voice.stop(), []);
+  if (!on || !voice.canSay(id)) return null;
+  const line = { key: id, en: text, speaker: 'narrator' };
+  return <><button type="button" className="quiet small" onClick={() => voice.say(line)}>念給我聽</button><button type="button" className="quiet small" onClick={() => voice.say(line, true)}>慢慢念</button><button type="button" className="quiet small" onClick={() => voice.stop()}>停</button></>;
+}
+
 /** 書籤與字的大小。keep：記住讀到哪一段的代號；q：正在答第幾題 */
-export function Page({ node, found, art, tale, done, keep, q = 0, onDone, onLeave }: { keep?: string | undefined; q?: number; found?: string | undefined; onLeave?: (() => void) | undefined; node: { title: string; text: string; glossary?: Term[] | undefined }; art?: string | undefined; tale?: boolean; done: string; onDone: () => void }) {
+export function Page({ node, found, art, tale, sea, done, keep, q = 0, onDone, onLeave }: { keep?: string | undefined; q?: number; found?: string | undefined; onLeave?: (() => void) | undefined; node: { title: string; text: string; glossary?: Term[] | undefined }; art?: string | undefined; tale?: boolean; sea?: Sea | undefined; done: string; onDone: () => void }) {
+  const [beside, setBeside] = useState(!!sea?.open), zh = beside ? sea?.zh?.split('\n\n') : undefined;
   const [word, setWord] = useState<Term | null>(null);
   const desk = useContext(DeskContext), box = useRef<HTMLDivElement>(null), [from] = useState(() => (keep && desk.markOf(keep)?.y) || 0);
-  const paras = () => [...box.current!.querySelectorAll<HTMLElement>('p')], touched = useRef(false), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const paras = () => [...box.current!.querySelectorAll<HTMLElement>('p:not(.zh)')], touched = useRef(false), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   /** 回到上次讀到的那一段；插圖晚到會把字往下推，所以載入後再對一次 */
   const back = () => { const p = from && !touched.current ? paras()[from] : undefined; if (p) box.current!.scrollTop = p.offsetTop - box.current!.offsetTop; };
   useEffect(() => { back(); return () => clearTimeout(timer.current); }, []);
@@ -83,13 +96,14 @@ export function Page({ node, found, art, tale, done, keep, q = 0, onDone, onLeav
     }, 600);
   };
   return (
-    <section className={tale ? 'sheet letter tale' : 'sheet letter'}>
+    <section className={`sheet letter${tale ? ' tale' : ''}${sea ? ' sea' : ''}`}>
       <div className="heading"><h2>{node.title}</h2><button type="button" className="size" aria-label={`字的大小：${SIZES.find(([s]) => s === desk.size)![1]}。按一下換一種`} onClick={() => desk.resize(SIZES[(SIZES.findIndex(([s]) => s === desk.size) + 1) % SIZES.length]![0])}>字<small>{SIZES.find(([s]) => s === desk.size)![1]}</small></button></div>
       {from > 0 && <p className="soft">接著上次讀到的地方。往上捲，可以從頭看。</p>}
       {found && <p className="soft">{found}</p>}
+      {sea && <div className="aids"><ReadAloud id={sea.key} text={node.text} />{sea.zh && <button type="button" className={beside ? 'quiet small on' : 'quiet small'} aria-pressed={beside} onClick={() => setBeside(!beside)}>中文對照</button>}</div>}
       <div className="scroll" ref={box} onScroll={note} onLoadCapture={back} onPointerDown={() => { touched.current = true; }} onWheel={() => { touched.current = true; }}>
         {art && <Plate src={art} />}
-        <Prose text={node.text} terms={node.glossary ?? []} onWord={setWord} />
+        <Prose text={node.text} terms={node.glossary ?? []} onWord={setWord} zh={zh} en={!!sea} />
       </div>
       {word && <p className="gloss" role="status"><b>{word.word}</b>　{word.meaning}</p>}
       {onLeave ? <div className="row"><button type="button" className="quiet" onClick={onLeave}>先夾回去</button><button type="button" className="go" onClick={onDone}>{done}</button></div>
@@ -99,16 +113,18 @@ export function Page({ node, found, art, tale, done, keep, q = 0, onDone, onLeav
 }
 
 /** 一篇文字與它的題目。found、onLeave 只有手札裡的短篇會用到 */
-export function Reading({ node, art, found, keep, onDone, onLeave, onAnswer }: { /** 書籤的代號 */ keep: string; art?: string | undefined; node: Pick<Passage, 'title' | 'text' | 'glossary' | 'questions'>; found?: string; onLeave?: () => void; onDone: () => void; onAnswer: (id: string, choice: number) => void }) {
+export function Reading({ node, art, found, keep, translation, known, onDone, onLeave, onAnswer }: { /** 海語讀物的中文對照，答完才給看 */ translation?: string | undefined; /** 以前就讀完過 */ known?: boolean; /** 書籤的代號 */ keep: string; art?: string | undefined; node: Pick<Passage, 'title' | 'text' | 'glossary' | 'questions'>; found?: string; onLeave?: () => void; onDone: () => void; onAnswer: (id: string, choice: number) => void }) {
   const desk = useContext(DeskContext), [start] = useState(() => Math.min(desk.markOf(keep)?.q ?? 0, node.questions.length));
   const [index, setIndex] = useState(start - 1);
   /** 第 n 題（從 1 起算），0 是還在讀 */
   const mark = (n: number) => desk.mark(keep, { q: n, y: desk.markOf(keep)?.y ?? 0 });
   const [picked, setPicked] = useState<number[]>([]);
-  const [letter, setLetter] = useState(start === 0);
+  const [letter, setLetter] = useState(start === 0), [over, setOver] = useState(false), [before] = useState(!!known);
   const q = node.questions[Math.max(0, index)]!;
   const s = useShuffled(q.id, q.choices, q.answer);
-  if (letter) return <Page node={node} art={art} found={found} onLeave={onLeave} keep={keep} q={index + 1} done={index < 0 ? '我讀完了' : '回到題目'} onDone={() => { setLetter(false); if (index < 0) { setIndex(0); mark(1); } }} />;
+  const sea = translation === undefined ? undefined : { key: `readings/${keep}`, zh: before || over ? translation : undefined };
+  if (over) return <Page key="over" node={node} sea={{ ...sea!, open: true }} done="夾回手札" onDone={onDone} />;
+  if (letter) return <Page node={node} art={art} found={found} sea={sea} onLeave={onLeave} keep={keep} q={index + 1} done={index < 0 ? '我讀完了' : '回到題目'} onDone={() => { setLetter(false); if (index < 0) { setIndex(0); mark(1); } }} />;
   const done = picked.includes(s.answer);
   return (
     <section className="sheet">
@@ -123,9 +139,9 @@ export function Reading({ node, art, found, keep, onDone, onLeave, onAnswer }: {
       <div className="row">
         <button type="button" className="quiet" onClick={() => setLetter(true)}>回頭再讀</button>
         {done && <button type="button" className="go" onClick={() => {
-          if (index + 1 >= node.questions.length) { desk.mark(keep, null); return onDone(); }
+          if (index + 1 >= node.questions.length) { desk.mark(keep, null); return sea ? setOver(true) : onDone(); }
           setIndex(index + 1); setPicked([]); mark(index + 2);
-        }}>{index + 1 < node.questions.length ? '下一題' : '讀完了'}</button>}
+        }}>{index + 1 < node.questions.length ? '下一題' : sea ? '看中文對照' : '讀完了'}</button>}
       </div>
     </section>
   );

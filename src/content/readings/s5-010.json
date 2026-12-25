@@ -1,0 +1,110 @@
+{
+  "readingId": "s5-010",
+  "grade": 5,
+  "genre": "ballad",
+  "title": "The Sea Borrows Things",
+  "found": "回頭礁晒魚架的木竿上，用小刀刻了開頭，後面寫在紙上",
+  "source": {
+    "kind": "original"
+  },
+  "text": "The sea came up and took my shoe.\nI said, “That was not meant for you!”\nThe sea said, “Shhh,” and ran away.\nIt kept my shoe that summer day.\n\nIt took my brother's wooden boat.\nIt took a button from my coat.\nIt took the castle that we made,\nAnd both our names, and then our spade.\n\nI wrote a letter in the sand:\n“Dear Sea, please try to understand.\nYou cannot take my things and go.”\nThe sea came up. It read it. No,\n\nIt did not say a word to me.\nIt took the letter. That's the sea.\n\nThis morning, on the quiet shore,\nI found one shoe. I looked for more.\nIt was not mine. It was too wide.\nA small, surprised crab sat inside.\n\nSo far away, across the bay,\nSomeone may find my shoe today,\nAnd smile, and put it on, and say,\n“Oh, thank you, Sea! You made my day.”",
+  "translation": "海水漲上來，拿走我的鞋。\n我說：「那又不是要給你的！」\n海水說：「噓──」就跑掉了。\n那個夏天，它把我的鞋留著了。\n\n它拿走我弟弟的木頭小船。\n它拿走我大衣上的一顆鈕扣。\n它拿走我們蓋的沙堡，\n還有我們兩個的名字，再來是鏟子。\n\n我在沙灘上寫了一封信：\n「親愛的海，請你聽一聽。\n你不可以拿了我的東西就走。」\n海水漲上來，讀了一遍。可是\n\n它一句話也沒有對我說。\n它把信也拿走了。海就是這樣。\n\n今天早上，在安靜的岸邊，\n我撿到一隻鞋，又到處找了找。\n不是我的，它太寬了。\n裡面坐著一隻嚇一跳的小螃蟹。\n\n所以，在很遠的地方，海灣的那一邊，\n說不定今天有人撿到我的鞋，\n笑一笑，把它穿上，說：\n「哇，謝謝你，海！我今天好開心。」",
+  "glossary": [
+    {
+      "word": "meant for",
+      "meaning": "要給……的"
+    },
+    {
+      "word": "castle",
+      "meaning": "城堡；這裡是用沙堆的"
+    },
+    {
+      "word": "spade",
+      "meaning": "鏟子"
+    },
+    {
+      "word": "shore",
+      "meaning": "岸邊"
+    },
+    {
+      "word": "wide",
+      "meaning": "寬的"
+    },
+    {
+      "word": "bay",
+      "meaning": "海灣"
+    },
+    {
+      "word": "made my day",
+      "meaning": "讓我一整天都開心"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s5-010-1",
+      "level": "retrieve",
+      "prompt": "What did the sea take from the writer's brother?",
+      "choices": [
+        "A shoe",
+        "A wooden boat",
+        "A button",
+        "A small crab"
+      ],
+      "answer": 1,
+      "explanation": "詩裡說 “It took my brother's wooden boat.”。鞋子是寫詩的人的，鈕扣是從 my coat 上掉的，都不是弟弟的。"
+    },
+    {
+      "id": "read-s5-010-2",
+      "level": "infer",
+      "prompt": "What happened to the letter in the sand?",
+      "choices": [
+        "The waves washed it away.",
+        "The brother read it.",
+        "The writer put it in a bottle.",
+        "The crab walked on it."
+      ],
+      "answer": 0,
+      "explanation": "信是寫在沙子上的：“I wrote a letter in the sand”。後來 “The sea came up.”、“It took the letter.”，海水一沖，字就不見了。"
+    },
+    {
+      "id": "read-s5-010-3",
+      "level": "infer",
+      "prompt": "海水拿走了 “both our names”。這是怎麼一回事？",
+      "choices": [
+        "兩個人從此忘了自己的名字",
+        "兩個人把名字刻在船上",
+        "寫在沙上的名字被沖掉了",
+        "有人替他們改了名字"
+      ],
+      "answer": 2,
+      "explanation": "前一句是 “It took the castle that we made”，後面是鏟子，說的都是在沙灘上玩的東西。名字和沙堡一樣留在沙灘上，海水漲上來就沖平了。"
+    },
+    {
+      "id": "read-s5-010-4",
+      "level": "interpret",
+      "prompt": "How does the writer's feeling change from the first part to the last part?",
+      "choices": [
+        "From happy to very sad",
+        "From sleepy to afraid",
+        "From quiet to very angry",
+        "From angry to almost thankful"
+      ],
+      "answer": 3,
+      "explanation": "一開始對海說 “That was not meant for you!”，還寫信去罵它；撿到別人的鞋以後，卻想到自己的鞋也許會讓別人說 “Oh, thank you, Sea!”。從生氣變成有點高興。"
+    },
+    {
+      "id": "read-s5-010-5",
+      "level": "evaluate",
+      "prompt": "哪一句是寫詩的人想像的，不是真的看到的？",
+      "choices": [
+        "“I found one shoe.”",
+        "“It took my brother's wooden boat.”",
+        "“Someone may find my shoe today”",
+        "“It was too wide.”"
+      ],
+      "answer": 2,
+      "explanation": "may 是「也許、說不定」。那個人在 “across the bay”，在很遠的地方，寫詩的人看不到，只是在想像。其他三句都是發生過的事。"
+    }
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,110 @@
+{
+  "readingId": "s5-002",
+  "grade": 5,
+  "genre": "guide",
+  "title": "The Wall with No Door",
+  "found": "三燈港外的小海灣，木牌釘在一道石頭矮牆旁邊",
+  "source": {
+    "kind": "original"
+  },
+  "text": "TO OUR VISITORS\n\nYes, this is a wall in the sea. No, we did not build it in the wrong place.\n\nTwice a day, the sea comes up and covers the wall. The fish swim in over the stones. Then the sea goes down, and the fish cannot get out. They have to stay in the pool. That is when we go fishing.\n\nLast winter, a man came at night to take our fish. He brought a key, a hammer, and a big bag. He looked for the door for hours. There is no door! The moon moves the sea, and the sea locks the wall. Then the water came up again. The man went home with wet pants and an empty bag.\n\nThis wall belongs to eight families, and we take turns. Today is not your turn.\n\nPlease do not walk on the stones. There is no glue between them. Our grandparents needed ten years to put them there.",
+  "translation": "給來看這道牆的客人\n\n對，這是一道蓋在海裡的牆。不，我們沒有蓋錯地方。\n\n海水一天會漲上來兩次，把牆蓋住。魚就從石頭上面游進來。然後海水退下去，魚出不去了，只好留在水池裡。我們就在那個時候捕魚。\n\n去年冬天，有一個人半夜來拿我們的魚。他帶了一把鑰匙、一把鐵鎚，還有一個大袋子。他找門找了好幾個小時。根本沒有門！月亮拉動海水，海水鎖上這道牆。後來海水又漲上來了。那個人帶著溼褲子和空袋子回家。\n\n這道牆是八戶人家的，我們輪流用。今天還沒有輪到你。\n\n請不要踩在石頭上。石頭中間沒有黏東西。我們的爺爺奶奶花了十年，才把它們一塊一塊擺好。",
+  "glossary": [
+    {
+      "word": "covers",
+      "meaning": "蓋住"
+    },
+    {
+      "word": "pool",
+      "meaning": "水池"
+    },
+    {
+      "word": "hammer",
+      "meaning": "鐵鎚"
+    },
+    {
+      "word": "locks",
+      "meaning": "鎖上"
+    },
+    {
+      "word": "belongs to",
+      "meaning": "屬於，是……的"
+    },
+    {
+      "word": "take turns",
+      "meaning": "輪流"
+    },
+    {
+      "word": "glue",
+      "meaning": "黏東西的膠"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s5-002-1",
+      "level": "retrieve",
+      "prompt": "When do the families catch the fish?",
+      "choices": [
+        "When the sea covers the wall",
+        "When the sea goes down",
+        "When the moon is full",
+        "When a visitor comes"
+      ],
+      "answer": 1,
+      "explanation": "先是 “Then the sea goes down, and the fish cannot get out.”，然後說 “That is when we go fishing.”，指的就是海水退下去的時候。海水蓋住牆的時候，魚還可以游進游出。"
+    },
+    {
+      "id": "read-s5-002-2",
+      "level": "infer",
+      "prompt": "Why did the man go home with an empty bag?",
+      "choices": [
+        "He dropped all the fish back into the sea.",
+        "His key was much too big for the door.",
+        "One of the eight families stopped him.",
+        "He looked for a door for too long."
+      ],
+      "answer": 3,
+      "explanation": "“He looked for the door for hours. There is no door!” 他一直找門，等到 “Then the water came up again.”，機會就過了。沒有寫他抓到過魚，也沒有人來攔他。"
+    },
+    {
+      "id": "read-s5-002-3",
+      "level": "interpret",
+      "prompt": "“The sea locks the wall” 是什麼意思？",
+      "choices": [
+        "海水退下去，牆就把魚關在裡面",
+        "海水太冷，沒有人敢走過去",
+        "海水把牆的門沖壞了",
+        "海水漲上來，魚就全部游走了"
+      ],
+      "answer": 0,
+      "explanation": "牆沒有門也沒有鎖。海水退下去以後，“the fish cannot get out”，就像有人把門鎖上一樣。這是打比方，不是真的有鎖。"
+    },
+    {
+      "id": "read-s5-002-4",
+      "level": "interpret",
+      "prompt": "What are the families really saying with “Today is not your turn”?",
+      "choices": [
+        "Come back and help us tomorrow.",
+        "You are standing in the wrong place.",
+        "Please do not take our fish.",
+        "You can fish here after dinner."
+      ],
+      "answer": 2,
+      "explanation": "前一句說 “This wall belongs to eight families, and we take turns.”。牆是八戶人家的，客人根本不在輪流的名單裡，所以這是客氣又好笑的說法，意思是「不要拿我們的魚」。"
+    },
+    {
+      "id": "read-s5-002-5",
+      "level": "evaluate",
+      "prompt": "為什麼不要踩那些石頭？哪一個理由在文章裡最有根據？",
+      "choices": [
+        "晚上會有小偷躲在石頭後面",
+        "石頭沒有黏住，很難再擺好",
+        "石頭是花很多錢買來的",
+        "有魚正在石頭底下睡覺"
+      ],
+      "answer": 1,
+      "explanation": "文章寫著 “There is no glue between them.”，還有 “Our grandparents needed ten years to put them there.”。沒有黏住，踩了就可能鬆掉，又要很久才能補好。其他三個理由，文章裡都沒有寫。"
+    }
+  ],
+  "status": "draft"
+}

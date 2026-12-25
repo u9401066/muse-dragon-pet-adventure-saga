@@ -1,0 +1,102 @@
+{
+  "readingId": "s5-009",
+  "grade": 5,
+  "genre": "record",
+  "title": "One Very Small Apple",
+  "found": "回頭礁的船長家，舊登記簿的第十二頁，頁邊有一個蘋果的印子",
+  "source": {
+    "kind": "original"
+  },
+  "text": "LOST AND FOUND BOOK, PAGE 12\n\nFound on Tuesday morning: one bag, on the beach. We put up a sign. It said, “Found: one bag.” We did not write the color or the day.\n\nFirst, Mr. Finch came in. “That is my bag!” he said. “I lost it on Wednesday.” I asked him to think again. “Did I say Wednesday? I was talking about my hat,” he said. He was wearing his hat. I asked him to go home.\n\nThen a boy came in. “Is it red?” he asked. “Is there a hole in it? That is how I lost my lunch. First, the bread fell out. Then an apple rolled away. I ran after the apple, and I forgot the bag.”\n\nI gave him the bag. He looked inside. “There were two apples,” he said. “Where is the other one?”\n\nNobody said a word. Everyone looked at me.\n\nI want to write this down, too. It was a very small apple.",
+  "translation": "失物登記簿　第十二頁\n\n星期二早上撿到：袋子一個，在沙灘上。我們貼了一張告示，寫著：「撿到：袋子一個。」顏色和日期，我們都沒有寫。\n\n第一個進來的是芬奇先生。「那是我的袋子！」他說，「我是星期三弄丟的。」我請他再想一想。「我說星期三嗎？我說的是我的帽子。」他說。他的帽子就戴在頭上。我請他回家去。\n\n接著進來一個男孩。「是紅色的嗎？」他問，「上面有一個洞嗎？我的午餐就是這樣不見的。先是麵包掉出來，然後有一顆蘋果滾走了。我去追蘋果，就忘了袋子。」\n\n我把袋子交給他。他往裡面看。「本來有兩顆蘋果。」他說，「另外一顆呢？」\n\n沒有人說話。大家都看著我。\n\n這件事我也要寫下來。那是一顆很小很小的蘋果。",
+  "glossary": [
+    {
+      "word": "lost and found",
+      "meaning": "失物招領，等人來認的東西"
+    },
+    {
+      "word": "Tuesday",
+      "meaning": "星期二"
+    },
+    {
+      "word": "Wednesday",
+      "meaning": "星期三"
+    },
+    {
+      "word": "hole",
+      "meaning": "破洞"
+    },
+    {
+      "word": "rolled away",
+      "meaning": "滾走了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s5-009-1",
+      "level": "retrieve",
+      "prompt": "When was the bag found?",
+      "choices": [
+        "On Wednesday morning",
+        "On Tuesday night",
+        "On Wednesday night",
+        "On Tuesday morning"
+      ],
+      "answer": 3,
+      "explanation": "第一行就寫著 “Found on Tuesday morning”。Wednesday 是 Mr. Finch 說的，不是登記簿寫的日子。"
+    },
+    {
+      "id": "read-s5-009-2",
+      "level": "infer",
+      "prompt": "How did the writer know that the bag was not Mr. Finch's?",
+      "choices": [
+        "He gave the wrong day.",
+        "He did not know where the beach was.",
+        "He said that the bag was red.",
+        "He came in before the boy did."
+      ],
+      "answer": 0,
+      "explanation": "袋子星期二早上就撿到了，他卻說 “I lost it on Wednesday.”。星期三才弄丟的東西，不可能星期二就在這裡。他從頭到尾沒有說出顏色。"
+    },
+    {
+      "id": "read-s5-009-3",
+      "level": "infer",
+      "prompt": "告示為什麼不寫出顏色和日期？",
+      "choices": [
+        "寫告示的人忘記了",
+        "紙太小，寫不下",
+        "用來分辨誰是真正的主人",
+        "怕袋子的顏色不好看"
+      ],
+      "answer": 2,
+      "explanation": "登記簿特別記下 “We did not write the color or the day.”，是故意留著不說。後來 Mr. Finch 說錯日子，男孩說對顏色和破洞，就分出來了。"
+    },
+    {
+      "id": "read-s5-009-4",
+      "level": "evaluate",
+      "prompt": "哪一個證據最能說明，袋子真的是男孩的？",
+      "choices": [
+        "他比 Mr. Finch 更有禮貌",
+        "他說對了告示上沒寫的顏色和破洞",
+        "他說他的午餐不見了",
+        "他比 Mr. Finch 晚一點進來"
+      ],
+      "answer": 1,
+      "explanation": "告示只寫 “Found: one bag.”，男孩卻問 “Is it red?”、“Is there a hole in it?”，沒有看過袋子的人不會知道。午餐不見誰都可以說，不能當證據。"
+    },
+    {
+      "id": "read-s5-009-5",
+      "level": "interpret",
+      "prompt": "What is the writer telling us in the last sentence?",
+      "choices": [
+        "The boy ate both of the apples.",
+        "Mr. Finch took the apple home.",
+        "The apple fell out of the hole.",
+        "The writer ate the other apple."
+      ],
+      "answer": 3,
+      "explanation": "男孩問另外一顆蘋果在哪裡，“Everyone looked at me.”，寫的人才說 “It was a very small apple.”。知道蘋果有多小，又急著說它很小，等於承認是自己吃掉的。"
+    }
+  ],
+  "status": "draft"
+}

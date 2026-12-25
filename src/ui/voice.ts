@@ -10,6 +10,9 @@ import { clips } from '../../assets/voice/clips.ts';
 const TONE: Record<string, [pitch: number, rate: number]> = { narrator: [1, 0.92], sylvie: [1.15, 0.95], dragon: [1.7, 1], thomas: [0.65, 0.82], bart: [0.7, 0.88], glenn: [0.8, 0.88], elder: [0.85, 0.82], boy: [1.45, 0.95], girl: [1.5, 0.95], rose: [1.2, 0.95], mira: [1.1, 0.95], finn: [0.95, 1] };
 const synth = typeof window === 'undefined' ? undefined : window.speechSynthesis;
 
+/** 有些瀏覽器念太長會自己停掉，整篇文章要一句一句排隊念 */
+export const spoken = (en: string): string[] => (en.length <= 200 ? [en] : en.split(/\n+|(?<=[.!?]”?)\s+/).map((s) => s.trim()).filter((s) => /[A-Za-z0-9]/.test(s)));
+
 class Voice {
   on = true;
   private clip: HTMLAudioElement | null = null;
@@ -44,10 +47,15 @@ class Voice {
     }
     const voice = this.english;
     if (!voice || !synth) return;
-    const u = new SpeechSynthesisUtterance(line.en), [pitch, rate] = TONE[line.speaker] ?? [1, 0.92];
-    u.voice = voice; u.lang = voice.lang; u.pitch = pitch; u.rate = rate * (slow ? 0.75 : 1); u.onend = done; u.onerror = done;
+    const [pitch, rate] = TONE[line.speaker] ?? [1, 0.92], parts = spoken(line.en);
     sound.hush(true);
-    synth.speak(u);
+    parts.forEach((part, i) => {
+      const u = new SpeechSynthesisUtterance(part);
+      u.voice = voice; u.lang = voice.lang; u.pitch = pitch; u.rate = rate * (slow ? 0.75 : 1);
+      if (i === parts.length - 1) u.onend = done;
+      u.onerror = done;
+      synth.speak(u);
+    });
   }
   stop(): void {
     this.turn++;

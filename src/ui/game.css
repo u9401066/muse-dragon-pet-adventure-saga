@@ -84,6 +84,10 @@ article { padding: 12px 0; border-bottom: 1px solid #3a281755; } .sheet.map { pa
 .tale p:first-of-type { text-indent: 0; } .tale p:first-of-type::first-letter { float: left; font-size: 2.5em; line-height: 1; padding: 6px 8px 0 0; color: var(--red); }
 .found { font: inherit; color: inherit; display: block; width: 100%; padding: 12px 2px; border: 0; border-bottom: 1px solid #3a281744; background: none; text-align: left; line-height: 1.5; } .found > span { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .found b { font-family: var(--kai); font-size: 20px; } .found > span + span { color: var(--soft); font-size: 15px; } .found small { flex: none; }
 
+/* 海語讀物 */
+.letter.sea h2, .sea .scroll p[lang=en] { font-family: Georgia, 'Noto Serif', 'Droid Serif', 'Times New Roman', serif; } .sea .scroll p[lang=en] { line-height: 1.75; } .sea .scroll p.verse { margin-left: 0; padding-left: 0; border-left: 0; } .sea .scroll .zh { font-size: calc(17px * var(--t)); line-height: 1.75; margin: -6px 0 1.3em; padding-left: 10px; border-left: 3px solid #c9b68a; color: #4d3a20; }
+.aids { display: flex; flex-wrap: wrap; gap: 6px; } .aids:empty { display: none; } .aids .quiet { flex: 1 0 auto; width: auto; margin: 0; padding: 4px 10px; } .phone .aids .quiet.on { background: var(--ink); color: #fbf4dc; }
+
 /* 配音、對證、排序、聽寫 */
 .plate.wait { aspect-ratio: 3 / 2; background: #d9c79a; }
 .talk { position: absolute; left: 12px; right: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 4; } .talk .plate { margin-bottom: 10px; border: var(--line); background: var(--paper); } .talk .bubble { position: relative; left: 0; right: 0; bottom: 0; width: 100%; }

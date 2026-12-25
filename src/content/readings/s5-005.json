@@ -1,0 +1,110 @@
+{
+  "readingId": "s5-005",
+  "grade": 5,
+  "genre": "letter",
+  "title": "A Secret for Bibi",
+  "found": "雷痕崖的石縫裡，信紙摺成很小很小一塊，外面寫著「不要給奶奶看」",
+  "source": {
+    "kind": "original"
+  },
+  "text": "Dear Bibi,\n\nDo not tell Grandma about this letter!\n\nOn the foggy night, Pepper did not come home. You know that goat. She can open any door. So I took the lantern and put on Grandma's boots. I went up the hill behind our house.\n\nI held the light high and walked slowly along the wall. Then I heard her bell! I was so happy that I jumped. One, two, three! The light jumped, too.\n\nPepper was sitting on the wall. She was eating my scarf.\n\nNow the whole town is talking about “the hero of Goat Hill.” They say I saved a ship. Bibi, I did not even see a ship! But there is a cheese. It is as big as a table.\n\nIf I say nothing, I will never get the cheese. If I tell the truth, Grandma will know who put mud in her boots. I was supposed to be in bed!\n\nWhat should I do?\n\nLove,\nLotte",
+  "translation": "親愛的碧碧：\n\n這封信的事，不可以告訴奶奶！\n\n起霧的那天晚上，胡椒沒有回家。妳也知道那隻羊，什麼門她都會開。所以我拿了提燈，穿上奶奶的靴子。我走到我們家後面的山坡上。\n\n我把燈舉得高高的，沿著牆慢慢走。然後我聽到她的鈴鐺！我高興得跳起來。一下、兩下、三下！燈也跟著跳。\n\n胡椒就坐在牆上，正在吃我的圍巾。\n\n現在全鎮的人都在說「山羊坡的英雄」。他們說我救了一艘船。碧碧，我連一艘船都沒看到！可是有一塊起司，跟桌子一樣大。\n\n如果我什麼都不說，就永遠拿不到起司。如果我說實話，奶奶就會知道是誰把泥巴弄進她的靴子裡。我那時候應該在床上睡覺的！\n\n我該怎麼辦？\n\n愛妳的\n樂蒂",
+  "glossary": [
+    {
+      "word": "foggy",
+      "meaning": "起霧的"
+    },
+    {
+      "word": "lantern",
+      "meaning": "提燈"
+    },
+    {
+      "word": "scarf",
+      "meaning": "圍巾"
+    },
+    {
+      "word": "hero",
+      "meaning": "英雄"
+    },
+    {
+      "word": "truth",
+      "meaning": "實話、真相"
+    },
+    {
+      "word": "mud",
+      "meaning": "泥巴"
+    },
+    {
+      "word": "supposed to",
+      "meaning": "應該要"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s5-005-1",
+      "level": "retrieve",
+      "prompt": "Why did Lotte go up the hill that night?",
+      "choices": [
+        "To save a ship in the fog",
+        "To look for her goat",
+        "To clean the boots",
+        "To meet her sister"
+      ],
+      "answer": 1,
+      "explanation": "信裡寫著 “Pepper did not come home.”，Pepper 是羊，所以 Lotte 才拿著燈出去找。救船是鎮上的人後來說的，她自己並不知道。"
+    },
+    {
+      "id": "read-s5-005-2",
+      "level": "infer",
+      "prompt": "Why did the light go up and down?",
+      "choices": [
+        "Lotte wanted to call the ship.",
+        "Lotte was cold and afraid.",
+        "The wall was not flat.",
+        "Lotte jumped for joy."
+      ],
+      "answer": 3,
+      "explanation": "她聽到羊的鈴鐺，“I was so happy that I jumped.”，跳了三下，“The light jumped, too.”。燈在她手上，人跳，燈就跟著跳。她連船都沒有看到，不可能是在叫船。"
+    },
+    {
+      "id": "read-s5-005-3",
+      "level": "infer",
+      "prompt": "Lotte 為什麼不敢把事情說出來？",
+      "choices": [
+        "奶奶會知道她半夜跑出去",
+        "鎮上的人會來把羊帶走",
+        "她怕那塊起司其實不好吃",
+        "碧碧會生氣，跟她搶起司"
+      ],
+      "answer": 0,
+      "explanation": "她說 “If I tell the truth, Grandma will know who put mud in her boots.”，還說 “I was supposed to be in bed!”。該睡覺的時候跑出門，又弄髒靴子，她怕奶奶知道。"
+    },
+    {
+      "id": "read-s5-005-4",
+      "level": "evaluate",
+      "prompt": "鎮上的人叫她英雄。照這封信來看，哪一個說法最公平？",
+      "choices": [
+        "她是假的，那天晚上沒有出門",
+        "她很勇敢，早就知道船有危險",
+        "船得救了，可是她不是故意去救的",
+        "救船的是羊，跟她完全沒有關係"
+      ],
+      "answer": 2,
+      "explanation": "她真的拿著燈上了山坡，所以不是假的；可是 “I did not even see a ship!”，她不知道有船，也不是要救船。燈在她手上，也不能說跟她沒有關係。"
+    },
+    {
+      "id": "read-s5-005-5",
+      "level": "interpret",
+      "prompt": "After “I did not even see a ship!” Lotte writes, “But there is a cheese.” What does this tell us?",
+      "choices": [
+        "She does not like the captain.",
+        "She wants the cheese very much.",
+        "She thinks the ship is very big.",
+        "She has already eaten the cheese."
+      ],
+      "answer": 1,
+      "explanation": "說完「我沒看到船」，她馬上用 But 接到起司，還說 “It is as big as a table.”，後面又擔心 “I will never get the cheese”。她想要起司，又怕被奶奶知道，才會這麼為難。"
+    }
+  ],
+  "status": "draft"
+}

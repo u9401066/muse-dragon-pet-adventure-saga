@@ -1,0 +1,89 @@
+{
+  "readingId": "s3-004",
+  "grade": 3,
+  "genre": "record",
+  "title": "Captain Jo's Log",
+  "found": "夾在三燈港旅店的菜單裡，聞起來還有一點魚的味道",
+  "source": {
+    "kind": "original"
+  },
+  "text": "The Lucky Bean\n\nDay 1. We are at Three Lamps Harbor. Mop goes out at night.\n\nDay 2. There is a fish on my bed! Thank you, Mop.\n\nDay 3. One more fish! It has a small hole in its mouth.\n\nDay 4. One more fish, one more hole! The fish here are strange.\n\nDay 5. We are at sea again. There is no fish on my bed. Mop is sad. Why?",
+  "translation": "幸運豆號\n\n第一天。我們到了三燈港。抹布晚上跑出去。\n\n第二天。我的床上有一條魚！謝謝你，抹布。\n\n第三天。又一條魚！牠的嘴巴上有一個小洞。\n\n第四天。又一條魚，又一個洞！這裡的魚真奇怪。\n\n第五天。我們又出海了。我的床上沒有魚。抹布很難過。為什麼呢？",
+  "glossary": [
+    {
+      "word": "mouth",
+      "meaning": "嘴巴"
+    },
+    {
+      "word": "harbor",
+      "meaning": "港口，船停下來的地方"
+    },
+    {
+      "word": "hole",
+      "meaning": "小洞"
+    },
+    {
+      "word": "strange",
+      "meaning": "奇怪"
+    },
+    {
+      "word": "at sea",
+      "meaning": "在海上"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s3-004-1",
+      "level": "retrieve",
+      "prompt": "第三天的魚，哪裡怪怪的？",
+      "choices": [
+        "It is very big.",
+        "It has a small hole.",
+        "It is on the ship.",
+        "It is not a fish."
+      ],
+      "answer": 1,
+      "explanation": "第三天寫著 “It has a small hole in its mouth.”，嘴巴上有一個小洞。strange 是第四天才說的，說的也是這些有洞的魚。"
+    },
+    {
+      "id": "read-s3-004-2",
+      "level": "infer",
+      "prompt": "是誰把魚放在船長床上的？",
+      "choices": [
+        "港口的漁夫",
+        "船長自己",
+        "船上的 Mop",
+        "不知道是誰"
+      ],
+      "answer": 2,
+      "explanation": "船長看到魚就說 “Thank you, Mop.”，而且 “Mop goes out at night.”，第二天早上就有魚了。最後 Mop 沒有魚可以送，還很難過。"
+    },
+    {
+      "id": "read-s3-004-3",
+      "level": "infer",
+      "prompt": "第五天為什麼沒有魚？",
+      "choices": [
+        "船離開港口了",
+        "Mop 把魚吃掉了",
+        "船長說不想要了",
+        "魚從小洞跑掉了"
+      ],
+      "answer": 0,
+      "explanation": "第五天寫著 “We are at sea again.”，船又到海上了，Mop 不能再到岸上去拿魚。日誌裡沒有寫 Mop 吃掉魚，船長也沒有說不要。"
+    },
+    {
+      "id": "read-s3-004-4",
+      "level": "interpret",
+      "prompt": "有一件事，船長一直沒有想到。是哪一件？",
+      "choices": [
+        "Mop 晚上會跑出去",
+        "魚的嘴上都有洞",
+        "船已經又出海了",
+        "那些魚本來是別人的"
+      ],
+      "answer": 3,
+      "explanation": "他只說 “The fish here are strange.”，還問 “Why?”，沒有去想：每條魚的嘴上都有洞，是因為有人把魚掛起來。其他三件事都是他自己寫下來的，他早就知道了。"
+    }
+  ],
+  "status": "draft"
+}

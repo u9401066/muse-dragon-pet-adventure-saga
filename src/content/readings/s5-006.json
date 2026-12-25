@@ -1,0 +1,106 @@
+{
+  "readingId": "s5-006",
+  "grade": 5,
+  "genre": "debate",
+  "title": "Two Captains and One Wind",
+  "found": "岔路旅店的大廳，同一張紙上有兩種字，掛了很多個冬天",
+  "source": {
+    "kind": "original"
+  },
+  "text": "CAPTAIN REED WROTE:\n\nThe winter wind is a sailor's best friend. Last winter, it pushed my ship south in only two days. I slept, I ate, and I sang. Everyone should sail in winter!\n\nCAPTAIN FLINT WROTE UNDER IT:\n\nMy friend is telling you half of the story. In winter, the wind here comes from the northeast, day after day. It is cold and strong. Of course it was easy to go south! But ask him how he came home.\n\nHe tried to sail north for nine days. Every morning, he saw the same tree. In the end, he stayed in the south until spring, when the wind changed. His wife sent him a warm coat and a very short letter.\n\nMy rule is simple. Before you go with the wind, think about the way back.\n\nCAPTAIN REED WROTE AGAIN, IN VERY SMALL LETTERS:\n\nIt was a very nice tree.",
+  "translation": "里德船長寫道：\n\n冬天的風是水手最好的朋友。去年冬天，它只花兩天，就把我的船推到南邊去了。我睡覺、吃飯、唱歌。每個人都應該在冬天出海！\n\n弗林船長寫在下面：\n\n我這位朋友只告訴你一半的故事。冬天，這裡的風從東北邊吹來，一天接著一天，又冷又強。往南走當然容易！可是你問問他，他是怎麼回家的。\n\n他往北走，試了九天。每天早上，他看到的都是同一棵樹。最後他只好留在南方，一直等到春天，風向變了才走。他太太寄給他一件暖和的大衣，還有一封很短的信。\n\n我的規矩很簡單。順著風出發以前，先想想回來的路。\n\n里德船長又寫了一行，字非常小：\n\n那棵樹很漂亮。",
+  "glossary": [
+    {
+      "word": "sailor",
+      "meaning": "水手"
+    },
+    {
+      "word": "pushed",
+      "meaning": "推"
+    },
+    {
+      "word": "northeast",
+      "meaning": "東北邊"
+    },
+    {
+      "word": "day after day",
+      "meaning": "一天接著一天"
+    },
+    {
+      "word": "in the end",
+      "meaning": "最後"
+    },
+    {
+      "word": "the way back",
+      "meaning": "回來的路"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s5-006-1",
+      "level": "retrieve",
+      "prompt": "Where does the winter wind come from?",
+      "choices": [
+        "The south",
+        "The northwest",
+        "The northeast",
+        "The southeast"
+      ],
+      "answer": 2,
+      "explanation": "Captain Flint 寫著 “the wind here comes from the northeast”。south 是船被推過去的方向，不是風吹來的方向。"
+    },
+    {
+      "id": "read-s5-006-2",
+      "level": "infer",
+      "prompt": "Why did Captain Reed see the same tree every morning?",
+      "choices": [
+        "His ship could not move forward.",
+        "He painted the tree on his ship.",
+        "He got up at the same time.",
+        "He liked to sit under it."
+      ],
+      "answer": 0,
+      "explanation": "“He tried to sail north for nine days.” 風從東北吹來，他要往北走就頂著風，走了九天還在原來的地方，所以看到的都是同一棵樹。"
+    },
+    {
+      "id": "read-s5-006-3",
+      "level": "interpret",
+      "prompt": "Captain Flint 說對方只講了「一半的故事」。另外一半是什麼？",
+      "choices": [
+        "往南走只要兩天就到了",
+        "冬天的風又冷又強，還很鹹",
+        "回家頂著風，走了很久",
+        "船上的人每天都在唱歌"
+      ],
+      "answer": 2,
+      "explanation": "Reed 只說往南很快，Flint 說 “But ask him how he came home.”，接著說他試了九天，最後留在南方等到春天。沒說的那一半，就是回家的路。"
+    },
+    {
+      "id": "read-s5-006-4",
+      "level": "infer",
+      "prompt": "What does Captain Reed's last sentence show?",
+      "choices": [
+        "He wants to go back to the south.",
+        "He knows that Captain Flint is right.",
+        "He did not read Captain Flint's words.",
+        "He is still very angry with the wind."
+      ],
+      "answer": 1,
+      "explanation": "他這次把字寫得很小，只說 “It was a very nice tree.”。他沒有說 Flint 講錯了，反而承認真的有那棵樹，只好挑一句好聽的話來說。"
+    },
+    {
+      "id": "read-s5-006-5",
+      "level": "evaluate",
+      "prompt": "哪一句是一個人的看法，不是發生過的事？",
+      "choices": [
+        "“it pushed my ship south in only two days”",
+        "“Every morning, he saw the same tree.”",
+        "“His wife sent him a warm coat”",
+        "“The winter wind is a sailor's best friend.”"
+      ],
+      "answer": 3,
+      "explanation": "“a sailor's best friend”（水手最好的朋友）是 Captain Reed 自己的感覺，Captain Flint 就不這樣想。船走了兩天、看到同一棵樹、太太寄來大衣，都是發生過的事。"
+    }
+  ],
+  "status": "draft"
+}

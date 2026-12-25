@@ -1,0 +1,89 @@
+{
+  "readingId": "s3-007",
+  "grade": 3,
+  "genre": "guide",
+  "title": "A Boat for Lunch",
+  "found": "雁歸驛廚房的櫃子裡，海民留下的紙，邊邊有麵包屑",
+  "source": {
+    "kind": "original"
+  },
+  "text": "You need a long bread roll, some cheese, and a cucumber.\n\n1. Wash your hands.\n2. Ask a big person to cut the bread and the cucumber.\n3. Put the cucumber in the bread.\n4. Put the cheese on top. This is your sail!\n5. Say, “Good morning, Captain!”\n6. Eat the boat.\n\nDo not put your boat in the water!\nMy brother does that every day.\nThe fish are very happy.\nMy brother is very hungry.",
+  "translation": "你需要一條長麵包、一些起司，還有一條小黃瓜。\n\n一、洗手。\n二、請大人來切麵包和小黃瓜。\n三、把小黃瓜放進麵包裡。\n四、把起司放在最上面。這就是你的船帆！\n五、說：「早安，船長！」\n六、把船吃掉。\n\n不要把你的船放進水裡！\n我弟弟每天都這樣做。\n魚很高興。\n我弟弟很餓。",
+  "glossary": [
+    {
+      "word": "cheese",
+      "meaning": "起司"
+    },
+    {
+      "word": "cucumber",
+      "meaning": "小黃瓜"
+    },
+    {
+      "word": "on top",
+      "meaning": "在最上面"
+    },
+    {
+      "word": "sail",
+      "meaning": "船帆，船靠它吃風前進"
+    },
+    {
+      "word": "hungry",
+      "meaning": "肚子餓"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s3-007-1",
+      "level": "retrieve",
+      "prompt": "誰來切麵包和小黃瓜？",
+      "choices": [
+        "a big person",
+        "the captain",
+        "the brother",
+        "the fish"
+      ],
+      "answer": 0,
+      "explanation": "第二步寫著 “Ask a big person to cut the bread and the cucumber.”，刀子要請大人來用。captain 是第五步打招呼時叫自己的。"
+    },
+    {
+      "id": "read-s3-007-2",
+      "level": "retrieve",
+      "prompt": "小黃瓜放進麵包以後，接著要做什麼？",
+      "choices": [
+        "洗手",
+        "把船吃掉",
+        "放上起司當船帆",
+        "把麵包放進水裡"
+      ],
+      "answer": 2,
+      "explanation": "第三步放小黃瓜，第四步是 “Put the cheese on top. This is your sail!”。吃掉是最後一步，洗手是第一步。"
+    },
+    {
+      "id": "read-s3-007-3",
+      "level": "infer",
+      "prompt": "弟弟為什麼會很餓？",
+      "choices": [
+        "他不喜歡吃起司",
+        "他的麵包給魚吃掉了",
+        "他每天都要開船",
+        "他把麵包給了船長"
+      ],
+      "answer": 1,
+      "explanation": "弟弟每天都把麵包船放進水裡，結果 “The fish are very happy.”，魚吃得很高興，他自己就沒有午餐了。"
+    },
+    {
+      "id": "read-s3-007-4",
+      "level": "interpret",
+      "prompt": "這張紙真正在教什麼？",
+      "choices": [
+        "怎麼抓魚",
+        "怎麼造一條木船",
+        "怎麼當一位船長",
+        "怎麼做一份午餐"
+      ],
+      "answer": 3,
+      "explanation": "要準備的是麵包、起司和小黃瓜，最後一步是 “Eat the boat.”。船和船帆是好玩的說法，做出來的是可以吃的午餐，不是真的船。"
+    }
+  ],
+  "status": "draft"
+}

@@ -12,7 +12,7 @@ import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import { files as zoneFiles } from '../content/maps/index.ts';
 import type { Pack } from '../content/pack.ts';
-import { findFileSchema, foeFileSchema, haggleFileSchema, heartFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Foe, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
+import { findFileSchema, foeFileSchema, haggleFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Foe, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
 import setJson from '../content/sets.json';
 import shopJson from '../content/shops.json';
 import type { Difficulty } from '../engine/battle.ts';
@@ -148,10 +148,10 @@ const indexBank = (b: QuestionFile) => { for (const q of b.questions)
 /** 殘卷閱讀題算國語；提取與推論為中等，詮釋與評鑑為困難 */
 const indexScript = (s: StoryChapter | Quest | RoadTale) => { for (const n of Object.values(s.nodes)) if (n.type === 'passage') for (const q of n.questions)
   index.set(q.id, { subject: 'chinese', level: q.level, difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${n.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation }); };
-/** 書庫短篇：通過盲測的才進遊戲 */
+/** 書庫短篇：通過盲測的才進遊戲。海語讀物算英語，不混進國語閱讀的四個層次 */
 export const readings: Reading[] = [];
 const indexReading = (r: Reading) => { for (const q of r.questions)
-  index.set(q.id, { subject: 'chinese', level: q.level, difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${r.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation }); };
+  index.set(q.id, { ...(isSea(r) ? { subject: 'english' } : { subject: 'chinese', level: q.level }), difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${r.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation }); };
 /** 聽寫字：一份劇本裡標了 listen 的句子 */
 export interface Heard { id: string; key: string; speaker: string; /** 說話的人；旁白為 null */ who: string | null; en: string; word: string; zh: string }
 export const heardIn = (script: Script): Heard[] => Object.entries(script.nodes).flatMap(([node, n]) =>
