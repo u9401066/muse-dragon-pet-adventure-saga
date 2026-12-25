@@ -2,9 +2,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { isLost } from '../engine/made.ts';
 import type { Foe, Question } from '../content/schema.ts';
-import { BREATH, breathOf, GIFT } from '../engine/breath.ts';
+import { BREATH, breathOf } from '../engine/breath.ts';
+import { giftText } from '../engine/skilltree.ts';
 import { Challenge } from '../../assets/battle/encounters/Challenge.tsx';
-import { callName, canCall, tilesOf, mixedDraw, lostDue, trialGrade, gradeLabel, difficultyLabel, difficultyRange, heal, answer, clueOf, opening, canUse, cast, COST, draw, inscriptionOf, intentOf, NAME_ROW, rowsOf, steady, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
+import { callName, canCall, tilesOf, mixedDraw, lostDue, trialGrade, gradeLabel, difficultyLabel, difficultyRange, heal, answer, clueOf, opening, canUse, cast, costOf, draw, inscriptionOf, intentOf, NAME_ROW, rowsOf, steady, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
 import { speedBonus, timeLimit } from '../engine/foe.ts';
 import { BERRY, type Gains, type GameAction, type Result } from '../save/actions.ts';
 import type { SaveData, TimeMode } from '../save/types.ts';
@@ -179,7 +180,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
     const show = play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460);
     setDuel(r.next); sound.play(skill);
     if (skill === 'guard') { scene.guard(); show(r.next); setNote('希爾薇舉盾護住龍，能擋下一次攻擊。'); }
-    else if (skill === 'breath') { scene.breath(r.dealt, () => show(r.next)); setNote(`${pet}深吸一口氣，吐出${air}，${GIFT[breathOf(foe.kind)]}！`); }
+    else if (skill === 'breath') { scene.breath(r.dealt, () => show(r.next)); setNote(`${pet}深吸一口氣，吐出${air}，${giftText(duel.team.arts, breathOf(foe.kind))}！`); }
     else { scene.combo(r.dealt, () => show(r.next)); setNote(`長劍裹上${air}，希爾薇與${pet}一起出手！`); }
     if (r.next.foeHp <= 0) setOver('won');
   };
@@ -272,7 +273,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
             {live && more && slid !== q.id && <p className="more" role="status">往下滑，還有選項</p>}
             <div className={picked === null ? 'skills' : 'skills next'}>
               {SKILLS.map((k) => (
-                <button key={k.id} type="button" className={`skill ${k.id}`} disabled={playing || !canUse(duel, k.id)} onClick={() => use(k.id)}>{k.name}<small>★{COST[k.id]}</small></button>
+                <button key={k.id} type="button" className={`skill ${k.id}`} disabled={playing || !canUse(duel, k.id)} onClick={() => use(k.id)}>{k.name}<small>★{costOf(duel.team, k.id)}</small></button>
               ))}
               {picked !== null && <button type="button" className="go" disabled={playing} onClick={forward}>{duel.foeHp <= 0 || duel.hp <= 0 ? '繼續' : '下一題'}</button>}
             </div>

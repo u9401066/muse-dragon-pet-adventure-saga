@@ -23,7 +23,7 @@ export type Overlay =
   | { kind: 'evolve'; from: DragonStage; to: DragonStage; look: string; heart: Breath }
   | { kind: 'hearts'; at: Breath | null; won: boolean }
   | { kind: 'part'; part: Part } | { kind: 'closed'; zone: Zone }
-  | { kind: 'shop'; id: string } | { kind: 'forge' } | { kind: 'dictation'; script: string } | { kind: 'settings' } | { kind: 'bag' } | { kind: 'nest' } | { kind: 'book'; tab?: JournalTab } | { kind: 'map' } | { kind: 'town' } | { kind: 'recap' } | { kind: 'practice' } | { kind: 'posts' } | { kind: 'again'; script: string };
+  | { kind: 'shop'; id: string } | { kind: 'forge' } | { kind: 'dictation'; script: string } | { kind: 'settings' } | { kind: 'bag' } | { kind: 'nest' } | { kind: 'book'; tab?: JournalTab } | { kind: 'map' } | { kind: 'skills' } | { kind: 'town' } | { kind: 'recap' } | { kind: 'practice' } | { kind: 'posts' } | { kind: 'again'; script: string };
 
 /** 找回名字的對手再來練習，會跟著龍一起變壯；第一次遇到的不變 */
 export const GROWN: Record<DragonStage, number> = { egg: 1, hatchling: 1, juvenile: 1.25, young: 1.6, adult: 2.1, ancient: 2.8 };

@@ -113,6 +113,8 @@ export interface SaveData {
     hearts: Heartstones;
     /** 已經換過、可以隨時換回來的外觀；銀白不用記 */
     forms: string[];
+    /** 技能樹上點過的（skilltree.ts） */
+    arts: string[];
     needs: DragonNeeds;
     xp: number;
     location: RoomSlug;
@@ -216,7 +218,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
       name: '小傢伙',
       stage: 'hatchling',
       look: 'silver',
-      breaths: [], hearts: {}, forms: [],
+      breaths: [], hearts: {}, forms: [], arts: [],
       needs: { hunger: 80, energy: 80, mood: 70, bond: 10 },
       xp: 0,
       location: 'long-chao',

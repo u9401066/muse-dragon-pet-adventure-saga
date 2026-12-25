@@ -3,6 +3,7 @@ import type { Foe, Question } from '../content/schema.ts';
 import type { DragonStage, SaveData, Subject } from '../save/types.ts';
 import { breathOf, type Breath } from './breath.ts';
 import { NO_PERKS, type Perks } from './gear.ts';
+import { GIFTS, rankOf } from './skilltree.ts';
 import { adjustDifficulty, breathDamage, comboDamage, slashDamage, type Difficulty } from './battle.ts';
 
 /** HP 是希爾薇與龍共用的體力。孩子在場外念字、選技能。 */
@@ -23,11 +24,13 @@ export const MAX_STARS = 5;
 /** 技能需要的星星 */
 export const COST = { guard: 2, breath: 3, combo: 5 } as const;
 export type Skill = keyof typeof COST;
+/** 學會「滿月」以後，合擊少用一顆星 */
+export const costOf = (team: Pick<Team, 'arts'>, skill: Skill): number => COST[skill] - (skill === 'combo' && team.arts?.includes('full-moon') ? 1 : 0);
 export type Intent = 'attack' | 'charge' | 'heavy';
 type Rules = Pick<Foe, 'power' | 'period'> & Partial<Pick<Foe, 'id' | 'kind'>>;
 
 /** 養成帶進戰鬥的實力；mastery 為這場對應學科的熟練度 */
-export interface Team { stage: DragonStage; mastery: number; hunger: number; sylvieLevel: number; /** 龍的等級，讓龍息每一級都長一點 */ level?: number; /** 裝備加成（gear.ts） */ perks: Perks; equipment?: SaveData['equipment'] }
+export interface Team { stage: DragonStage; mastery: number; hunger: number; sylvieLevel: number; /** 龍的等級，讓龍息每一級都長一點 */ level?: number; /** 裝備與技能的加成（gear.ts） */ perks: Perks; /** 技能樹上學會的，兩個人的放在一起 */ arts?: readonly string[]; equipment?: SaveData['equipment'] }
 export const NEW_TEAM: Team = { stage: 'hatchling', mastery: 0, hunger: 100, sylvieLevel: 1, perks: NO_PERKS };
 
 export interface Duel {
@@ -111,16 +114,18 @@ export function opening(d: Duel, foe: Pick<Rules, 'id' | 'period'>): Trait | und
 export const clueOf = (id: string) => traits[id]?.clue;
 
 /** 凍住以後剩下的力氣 */
-const CHILL = 0.7;
+const cold = (d: Duel): number => (d.chill ? GIFTS.ice[rankOf(d.team.arts, 'ice')] : 1);
+/** 盾擋掉一擊；學會「守住大家」會還回一顆星 */
+const blocked = (d: Duel): Duel => ({ ...d, shield: false, stars: Math.min(MAX_STARS, d.stars + (d.team.arts?.includes('shield-wall') ? 1 : 0)) });
 /** 對手行動；護盾抵擋一次。蓄力回合不攻擊，也不消耗護盾 */
 function foeActs(d: Duel, foe: Rules, chance: Trait | undefined): { next: Duel; taken: number; blocked: boolean } {
   const intent = intentOf(d.turn, foe.period);
   if (intent === 'charge' || d.acted) return { next: d, taken: 0, blocked: false };
   if (d.shield) {
     const hp = chance?.effect === 'block' ? Math.min(PLAYER_HP, d.hp + chance.amount) : d.hp;
-    return { next: { ...d, hp, shield: false, acted: true }, taken: 0, blocked: true };
+    return { next: { ...blocked(d), hp, acted: true }, taken: 0, blocked: true };
   }
-  const scale = (chance?.effect === 'weaken' ? 1 - chance.amount / 100 : 1) * (d.chill ? CHILL : 1);
+  const scale = (chance?.effect === 'weaken' ? 1 - chance.amount / 100 : 1) * cold(d);
   const taken = Math.min(d.hp, Math.ceil((intent === 'heavy' ? Math.ceil(foe.power * 1.5) : foe.power) * scale * (1 - d.team.perks.guard)));
   return { next: { ...d, hp: d.hp - taken, acted: true, chill: false }, taken, blocked: false };
 }
@@ -145,7 +150,9 @@ export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>,
     };
   } else {
     const wrongStreak = d.wrongStreak + 1, difficulty = adjustDifficulty(d.difficulty, 0, wrongStreak);
-    mid = { ...d, answered, streak: 0, wrongStreak: difficulty === d.difficulty ? wrongStreak : 0, difficulty, stars: Math.max(0, d.stars - 1) };
+    // 「錯了再想」：每場第一次答錯，連續答對不中斷
+    const kept = d.answered === d.correct && d.team.arts?.includes('try-again');
+    mid = { ...d, answered, streak: kept ? d.streak : 0, wrongStreak: difficulty === d.difficulty ? wrongStreak : 0, difficulty, stars: Math.max(0, d.stars - 1) };
   }
   const hit = mid.foeHp > 0 && (!right || intent === 'heavy') ? foeActs(mid, foe, chance) : { next: mid, taken: 0, blocked: false };
   return { dealt, taken: hit.taken, blocked: hit.blocked, next: { ...hit.next, turn: d.turn + 1, acted: false } };
@@ -156,25 +163,26 @@ export function timeout(d: Duel, foe: Rules): Outcome {
   return { dealt: 0, ...foeActs(d, foe, opening(d, foe)) };
 }
 
-export const canUse = (d: Duel, skill: Skill): boolean => d.foeHp > 0 && d.hp > 0 && d.stars >= COST[skill] && !(skill === 'guard' && d.shield);
+export const canUse = (d: Duel, skill: Skill): boolean => d.foeHp > 0 && d.hp > 0 && d.stars >= costOf(d.team, skill) && !(skill === 'guard' && d.shield);
 
 /** 放技能：不佔回合、不必作答。龍息看進化階段、學科熟練度與飽食 */
 export function cast(d: Duel, skill: Skill, foe?: Pick<Rules, 'id' | 'period' | 'kind'>): { next: Duel; dealt: number } {
   if (!canUse(d, skill)) return { next: d, dealt: 0 };
-  const paid = { ...d, stars: d.stars - COST[skill] };
+  const paid = { ...d, stars: d.stars - costOf(d.team, skill) };
   if (skill === 'guard') return { next: { ...paid, shield: true }, dealt: 0 };
   const fire = Math.round(breathDamage(d.team) * (1 + d.team.perks.breath));
-  const power = skill === 'breath' ? Math.round(fire * (foe?.kind && breathOf(foe.kind) === 'fire' ? 1.1 : 1)) : comboDamage(slashDamage({ difficulty: d.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak }), fire);
+  const power = skill === 'breath' ? Math.round(fire * (foe?.kind && breathOf(foe.kind) === 'fire' ? GIFTS.fire[rankOf(d.team.arts, 'fire')] : 1)) : comboDamage(slashDamage({ difficulty: d.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak }), fire);
   const chance = foe && opening(d, foe);
-  const dealt = Math.min(d.foeHp, power + (power > 0 && chance?.effect === skill ? chance.amount : 0));
+  const dealt = Math.min(d.foeHp, power + (power > 0 && chance?.effect === skill ? chance.amount : 0) + (skill === 'breath' && foe?.kind && breathOf(foe.kind) === 'earth' ? GIFTS.earth[rankOf(d.team.arts, 'earth')] : 0));
   const next = { ...paid, foeHp: d.foeHp - dealt };
   return { next: skill === 'breath' && foe?.kind ? gifted(next, breathOf(foe.kind)) : next, dealt };
 }
 /** 五種氣息各自的餘威；火息直接算在傷害裡 */
 function gifted(d: Duel, breath: Breath): Duel {
-  if (breath === 'wood') return { ...d, hp: Math.min(PLAYER_HP, d.hp + 6) };
+  const rank = rankOf(d.team.arts, breath);
+  if (breath === 'wood') return { ...d, hp: Math.min(PLAYER_HP, d.hp + GIFTS.wood[rank]) };
   if (breath === 'ice') return { ...d, chill: true };
-  if (breath === 'wind') return { ...d, stars: Math.min(MAX_STARS, d.stars + 1) };
+  if (breath === 'wind') return { ...d, stars: Math.min(MAX_STARS, d.stars + 1), streak: d.streak + GIFTS.wind[rank] };
   return breath === 'earth' ? { ...d, shield: true } : d;
 }
 
@@ -208,8 +216,8 @@ export function tilesOf(text: string, foeHp: number, max: number, others: readon
 /** 全部喊對，牠立刻想起自己是誰；錯一個字就直接挨一擊，只有立好的護盾擋得住 */
 export function callName(d: Duel, said: string, text: string, foe: Pick<Rules, 'power'>): Outcome & { right: boolean } {
   if (said === text) return { right: true, next: { ...d, foeHp: 0 }, dealt: d.foeHp, taken: 0, blocked: false };
-  if (d.shield) return { right: false, next: { ...d, shield: false }, dealt: 0, taken: 0, blocked: true };
-  const taken = Math.min(d.hp, Math.ceil(foe.power * (d.chill ? CHILL : 1) * (1 - d.team.perks.guard)));
+  if (d.shield) return { right: false, next: blocked(d), dealt: 0, taken: 0, blocked: true };
+  const taken = Math.min(d.hp, Math.ceil(foe.power * cold(d) * (1 - d.team.perks.guard)));
   return { right: false, next: { ...d, hp: d.hp - taken, chill: false }, dealt: 0, taken, blocked: false };
 }
 

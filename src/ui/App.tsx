@@ -35,6 +35,7 @@ import { against, gainText, gateOf, home, rite, rival, START, stopOf, type Overl
 import { Forge } from './Forge.tsx';
 import { Hearts } from './Hearts.tsx';
 import { echoes, remember } from '../../assets/map/memory/echoes.ts';
+import { SkillTree } from './SkillTree.tsx';
 import { Journal } from './Journal.tsx';
 import { Practice } from './Practice.tsx';
 import { Evolve, Nest } from './Nest.tsx';
@@ -315,7 +316,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           {where === 'zone' ? !early(zone) && <button type="button" onClick={goKingdom}>離開</button> : <button type="button" onClick={() => setOverlay({ kind: 'map' })}>地圖</button>}
         </nav>
       )}
-      {free && save && <Status save={save} alone={aloneIn(save)} onOpen={() => setOverlay({ kind: 'book', tab: 'party' })} />}
+      {free && save && <Status save={save} alone={aloneIn(save)} onOpen={() => setOverlay({ kind: 'book', tab: 'party' })} onSkills={() => setOverlay({ kind: 'skills' })} />}
       <Stick hidden={!free} />
       <Arrive show={where === 'zone' && overlay?.kind !== 'battle'} />
       {free && where === 'zone' && !guiding && near && (
@@ -415,7 +416,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         onSettings={() => setOverlay({ kind: 'settings' })} onClose={() => setOverlay(null)} />}
       {o?.kind === 'hearts' && save && <Hearts save={save} today={taipeiDate(new Date())} at={o.at} won={o.won} onAt={(at) => setOverlay({ kind: 'hearts', at, won: false })} onEnter={battle.descend} onClose={() => setOverlay({ kind: 'nest' })} />}
       {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} look={o.look} heart={o.heart} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else goKingdom(); }} />}
-      {o?.kind === 'book' && save && <Journal onForm={(form) => { act({ type: 'form', form }); sound.play('page'); }} save={save} here={where === 'zone' ? zone.id : ''} onGo={(id) => { errand.current = id; setOverlay(null); }} first={o.tab} onPractice={() => setOverlay({ kind: 'practice' })} onLead={(t, quest) => { act({ type: 'track', quest }); if (where === 'kingdom') bound.current = stopOf(zoneById(t.zone)).at; else if (t.zone === zone.id) errand.current = t.object ?? null; else tell(`按「離開」走上大道，往${t.place}去`); setOverlay(null); }} keep={{ where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt, onSave: () => { marker.current(); return book.current!.saveNow(); }, onLeave: backToTitle }} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script })} onClose={() => setOverlay(null)} />}
+      {o?.kind === 'skills' && save && <SkillTree save={save} alone={aloneIn(save)} act={act} onClose={() => setOverlay(null)} />}
+      {o?.kind === 'book' && save && <Journal onSkills={() => setOverlay({ kind: 'skills' })} save={save} here={where === 'zone' ? zone.id : ''} onGo={(id) => { errand.current = id; setOverlay(null); }} first={o.tab} onPractice={() => setOverlay({ kind: 'practice' })} onLead={(t, quest) => { act({ type: 'track', quest }); if (where === 'kingdom') bound.current = stopOf(zoneById(t.zone)).at; else if (t.zone === zone.id) errand.current = t.object ?? null; else tell(`按「離開」走上大道，往${t.place}去`); setOverlay(null); }} keep={{ where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt, onSave: () => { marker.current(); return book.current!.saveNow(); }, onLeave: backToTitle }} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script })} onClose={() => setOverlay(null)} />}
       {o?.kind === 'part' && save && <PartEnd part={o.part} next={nextStop(journey(save.player.grade), quests, { ...save.progress, flags: [...save.progress.flags, o.part.flag] }, save.player.grade)?.name} save={save} onClose={() => { act({ type: 'flag', flag: o.part.flag }); setOverlay(null); }} />}
       {o?.kind === 'closed' && <section className="sheet low"><h2>{o.zone.name}</h2><p>路口拉著一條麻繩，繩子上掛著一塊木牌：</p><blockquote>{o.zone.closed}</blockquote>
         <button type="button" className="go" onClick={() => setOverlay(null)}>往回走</button></section>}

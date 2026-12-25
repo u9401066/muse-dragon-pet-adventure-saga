@@ -7,7 +7,7 @@ import { REGALIA, regaliaState } from '../../assets/battle/worn/regalia.ts';
 import type { Foe, GearSet, Haggle, Item, Shop } from '../content/schema.ts';
 import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';
-import { choose } from '../engine/swordbook.ts';
+import { gateOf, skillsOf, type Who } from '../engine/skilltree.ts';
 import { awakened, breathOf, BREATHS, idlest, LOOKS, type Breath } from '../engine/breath.ts';
 import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } from '../engine/dragon.ts';
 import { doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
@@ -47,8 +47,9 @@ export type GameAction =
   | { type: 'haggle'; choice: number }
   /** 穿上；已經穿著就脫下 */
   | { type: 'equip'; item: string }
-  /** 希爾薇劍譜換一招 */
-  | { type: 'form'; form: string }
+  /** 技能樹：學一格；全部收回重點 */
+  | { type: 'learn'; who: Who; skill: string }
+  | { type: 'unlearn'; who: Who }
   /** 換上已解鎖的外觀 */
   | { type: 'look'; look: string }
   /** 贏了解咒戰，解開詛咒 */
@@ -190,7 +191,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       if (!foe) return refuse('unknown');
       delete progress.losses[action.foe];
       const { level } = foe, breath = breathOf(foe.kind), rested = !save.daily.rested && idlest(progress.breathed).includes(breath);
-      const bonus = perksOf(save.equipment, content.item, progress.lifted, content.sets).berry;
+      const bonus = perksOf(save.equipment, content.item, progress.lifted, content.sets, save.sylvie).berry;
       if (add(progress.restored, action.foe)) {
         gains.xp = REWARD.winPerLevel * level;
         gains.berries = REWARD.winBerries + bonus;
@@ -296,12 +297,17 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       save.equipment[item.slot] = save.equipment[item.slot] === item.id ? null : item.id;
       break;
     }
-    case 'form': {
-      const skills = choose(save.sylvie, action.form);
-      if (!skills) return refuse('unknown');
-      save.sylvie.skills = skills;
+    case 'learn': {
+      const gate = gateOf(save, action.who, action.skill);
+      if (gate !== 'ready') return refuse(gate === null ? 'unknown' : 'not-ready');
+      // 順便把舊存檔裡已經不算數的清掉
+      const now = [...skillsOf(save, action.who).map((s) => s.id), action.skill];
+      if (action.who === 'sylvie') save.sylvie.skills = now; else save.dragon.arts = now;
       break;
     }
+    case 'unlearn':
+      if (action.who === 'sylvie') save.sylvie.skills = []; else save.dragon.arts = [];
+      break;
     case 'look':
       if (!formsOf(save).some((l) => l.id === action.look)) return refuse('unknown');
       dragon.look = action.look;

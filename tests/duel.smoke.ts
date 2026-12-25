@@ -1,18 +1,18 @@
 /** Smoke／edge：回合規則、抽題、打亂選項、測繪題 */
 import { dragonFrame, scaleColors } from '../assets/dragon/battle.ts';
 import { dragonProfile } from '../assets/dragon/growth.ts';
-import { STAGES } from '../src/engine/growth.ts';
+import { STAGES, xpAt } from '../src/engine/growth.ts';
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
-import { answer, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
+import { answer, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, NEW_TEAM, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
 import { bladeClip, ACTOR_ART, HEIGHT, FOES, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS, perksOf } from '../src/engine/gear.ts';
-import { choose, SWORDBOOK, unread } from '../src/engine/swordbook.ts';
+import { canLearn, earned, gateOf, learned, pointsLeft, TREE } from '../src/engine/skilltree.ts';
 import { breathBase } from '../src/engine/battle.ts';
-import { bareSlots } from '../src/save/types.ts';
+import { bareSlots, defaultSave } from '../src/save/types.ts';
 import type { Foe } from '../src/content/schema.ts';
 import { FOE_ART } from '../src/ui/world/figures.ts';
 import { HIT_MATERIALS } from '../assets/battle/impact.ts';
@@ -417,13 +417,36 @@ test('五種氣息各有一種餘威', () => {
   expect([cold.chill, hit.taken, hit.next.chill]).toEqual([true, 7, false]);
 });
 
-test('劍譜：級數到了才能選，同一頁只算一招，也受裝備上限管', () => {
-  const at = (level: number, skills: string[] = []) => ({ level, skills });
-  expect(choose(at(2), 'dawn-drill')).toBeNull();
-  expect(choose(at(3), 'dawn-drill')).toEqual(['dawn-drill']);
-  expect(choose(at(3, ['dawn-drill']), 'stand-firm')).toEqual(['stand-firm']);
-  expect(unread(at(6, ['dawn-drill'])).map((p) => p.level)).toEqual([6]);
-  const bare = bareSlots(), all = SWORDBOOK.map((p) => p.forms[0].id);
-  expect(perksOf(bare, () => undefined, [], [], at(15, all))).toMatchObject({ slash: 0.05, time: 0.08, hint: 1, breath: 0.08, guard: 0.08 });
-  expect(perksOf(bare, () => undefined, [], [], at(1, all))).toEqual(perksOf(bare, () => undefined));
+test('技能樹：一格一格往上學，點數不夠或前一格沒學都不行，可以全部重點', () => {
+  const save = defaultSave('小米', 3);
+  save.sylvie.level = 5; save.dragon.xp = xpAt(10);
+  expect([earned('sylvie', 1), earned('sylvie', 5), earned('dragon', 4), earned('dragon', 10), earned('dragon', 99)]).toEqual([0, 4, 0, 2, 10]);
+  expect(gateOf(save, 'sylvie', 'first-step')).toBe('before');
+  save.sylvie.skills = ['dawn-drill', 'first-step', 'slant-moon'];
+  expect([pointsLeft(save, 'sylvie'), gateOf(save, 'sylvie', 'breathe-together'), gateOf(save, 'sylvie', 'stand-firm')]).toEqual([0, 'points', 'points']);
+  // 龍的第二格要先答好那一類對手的題目
+  save.dragon.arts = ['ice-1'];
+  expect(gateOf(save, 'dragon', 'ice-2')).toBe('breath');
+  save.dragon.breaths = ['ice'];
+  expect([gateOf(save, 'dragon', 'ice-2'), canLearn(save, 'dragon'), gateOf(save, 'dragon', 'nothing')]).toEqual(['ready', true, null]);
+  // 舊存檔跳著學的不算，點數自動還回來
+  expect(learned('sylvie', 15, ['slant-moon', 'stand-firm']).map((s) => s.id)).toEqual(['stand-firm']);
+  const ids = Object.values(TREE).flat().flatMap((b) => b.skills.map((s) => s.id));
+  expect(new Set(ids).size).toBe(ids.length);
+});
+
+test('技能樹學到的本事，戰鬥裡真的有用', () => {
+  const foe = { period: 3, power: 10 }, team = (...arts: string[]) => ({ ...NEW_TEAM, arts }), q = { difficulty: 1 as const };
+  const combo = (arts: string[]) => canUse({ ...newDuel(500, team(...arts)), stars: 4 }, 'combo');
+  expect([combo([]), combo(['full-moon'])]).toEqual([false, true]);
+  const guard = { ...newDuel(500, team('shield-wall')), shield: true };
+  expect([timeout(guard, foe).next.stars, callName(guard, '錯', '對', foe).next.stars]).toEqual([1, 1]);
+  const slip = (arts: string[]) => { const d = answer({ ...newDuel(500, team(...arts)), streak: 4, answered: 4, correct: 4 }, false, q, foe, 0).next; return [d.streak, answer({ ...d, turn: 0 }, false, q, foe, 0).next.streak]; };
+  expect([slip([]), slip(['try-again'])]).toEqual([[0, 0], [4, 0]]);
+  const gift = (kind: Foe['kind'], ...arts: string[]) => cast({ ...newDuel(500, team(...arts)), hp: 50, stars: 3 }, 'breath', { period: 3, kind });
+  expect(gift('paper', 'wood-1', 'wood-2').next.hp).toBe(62);
+  expect(gift('wild', 'wind-1').next.streak).toBe(1);
+  expect(gift('relic', 'earth-1').dealt).toBe(gift('relic').dealt + 4);
+  expect(timeout(gift('sea', 'ice-1', 'ice-2').next, foe).taken).toBe(5);
+  expect(gift('stone', 'fire-1', 'fire-2').dealt).toBeGreaterThan(gift('stone').dealt);
 });

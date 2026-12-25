@@ -34,7 +34,7 @@ const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('buy'), shop: text, item: text }), z.object({ type: z.literal('sell'), item: text }), z.object({ type: z.literal('haggle'), choice: z.number().int().min(0).max(9) }),
   z.object({ type: z.literal('equip'), item: text }), z.object({ type: z.literal('lift'), item: text }), z.object({ type: z.literal('temper'), item: text, with: z.array(text).max(4) }), z.object({ type: z.literal('place'), item: text }), z.object({ type: z.literal('use'), item: text }), z.object({ type: z.literal('open'), zone: text, object: text }),
   bare('pet'), bare('play'), bare('train'), bare('sleep'), bare('wake'), bare('tick'),
-  z.object({ type: z.literal('layer'), breath }), z.object({ type: z.literal('evolve'), hearts: z.array(breath).max(5) }), z.object({ type: z.literal('reshape'), look: text, hearts: z.array(breath).max(5) }),
+  z.object({ type: z.literal('learn'), who: z.enum(['sylvie', 'dragon']), skill: text }), z.object({ type: z.literal('unlearn'), who: z.enum(['sylvie', 'dragon']) }), z.object({ type: z.literal('layer'), breath }), z.object({ type: z.literal('evolve'), hearts: z.array(breath).max(5) }), z.object({ type: z.literal('reshape'), look: text, hearts: z.array(breath).max(5) }),
 ]);
 /** id 每批唯一：網路逾時後重送同一批，不會重複給獎勵。fresh：這個位置還沒有存檔時用來開新檔 */
 export const batchSchema = z.object({

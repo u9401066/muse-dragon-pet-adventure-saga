@@ -17,7 +17,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
   dragon: z.object({
     name: z.string().min(1),
     stage: z.enum(['egg', 'hatchling', 'juvenile', 'young', 'adult', 'ancient']),
-    look: z.string().default('silver'), breaths: z.array(z.enum(BREATHS)).default([]), hearts: z.record(z.enum(BREATHS), count).default({}), forms: z.array(z.string()).default([]),
+    look: z.string().default('silver'), breaths: z.array(z.enum(BREATHS)).default([]), hearts: z.record(z.enum(BREATHS), count).default({}), forms: z.array(z.string()).default([]), arts: z.array(z.string()).default([]),
     needs: z.object({ hunger: pct, energy: pct, mood: pct, bond: pct }),
     xp: count,
     location: z.enum(['zong-he-kong-jian', 'cheng-bao-shu-fang', 'yi-shi-ting', 'zhuang-bei-jian', 'mo-fa-ta', 'ai-kou', 'jiao-yi-ting', 'long-chao', 'mou-xian-di-tu']),

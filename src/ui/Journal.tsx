@@ -24,7 +24,7 @@ const GENRE: Record<Text['genre'], string> = { tale: '傳說', letter: '書信',
 const TABS = [['tasks', '任務'], ['road', '見聞'], ['found', '拾來的文字'], ['proof', '證物'], ['missed', '練習'], ['party', '旅伴'], ['record', '存檔'], ['help', '怎麼玩']] as const;
 
 export type JournalTab = (typeof TABS)[number][0];
-export function Journal({ here, onGo, save, first = 'tasks', keep, onLead, onPractice, onAnswer, onDictate, onForm, onClose }: { /** 劍譜換一招 */ onForm: (id: string) => void; here: string; onGo: (id: string) => void; onLead: Lead; onPractice: () => void; save: SaveData; first?: JournalTab | undefined; keep: Keeping; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onClose: () => void }) {
+export function Journal({ here, onGo, save, first = 'tasks', keep, onLead, onPractice, onAnswer, onDictate, onSkills, onClose }: { /** 打開技能樹 */ onSkills: () => void; here: string; onGo: (id: string) => void; onLead: Lead; onPractice: () => void; save: SaveData; first?: JournalTab | undefined; keep: Keeping; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onClose: () => void }) {
   const [tab, setTab] = useState<JournalTab>(first);
   const [proof, setProof] = useState<ReturnType<typeof evidenceOf>[number] | null>(null);
   const [open, setOpen] = useState<Text | null>(null);
@@ -74,7 +74,7 @@ export function Journal({ here, onGo, save, first = 'tasks', keep, onLead, onPra
           <p className="soft">{fresh.length > 0 ? '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
           {fresh.map(row)}
           {read.length > 0 && <><h3>讀過的</h3>{read.map(row)}</>}
-        </> : tab === 'party' ? <Companions save={save} onForm={onForm} /> : tab === 'record' ? <Record save={save} keep={keep} /> : tab === 'help' ? <Guide /> : <><p className="soft">想多練一點，自己挑科目和單元，不計時。</p><button type="button" className="go small" onClick={onPractice}>開始學科練習</button><h3>寫錯的題</h3>
+        </> : tab === 'party' ? <Companions save={save} onSkills={onSkills} /> : tab === 'record' ? <Record save={save} keep={keep} /> : tab === 'help' ? <Guide /> : <><p className="soft">想多練一點，自己挑科目和單元，不計時。</p><button type="button" className="go small" onClick={onPractice}>開始學科練習</button><h3>寫錯的題</h3>
           {missed.length === 0 ? <p>第一頁寫著：「錯了，就寫下來。」後面的羊皮紙還是空白的。</p> : <>
           <p className="soft">再遇到同一題並答對，這一條就會劃掉。</p>
           {missed.map((q) => <article key={q.id}><p>{q.prompt}</p><p><b>{q.right}</b></p><p className="soft">{q.explanation}</p></article>)}</>}</>}
