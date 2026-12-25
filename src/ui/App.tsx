@@ -16,7 +16,7 @@ import { bearing, objectsOf } from '../engine/map.ts';
 import { signature, travellers } from '../../assets/map/party/appearance.ts';
 import { suitOf, wornItems } from './battle-art.ts';
 import { retell } from '../engine/retell.ts';
-import { changedTalk, has, onOffer, questAt, closedTo, nextStop } from '../engine/quest.ts';
+import { changedTalk, has, nextTale, onOffer, questAt, closedTo, nextStop } from '../engine/quest.ts';
 import { surveyQuestion } from '../engine/survey.ts';
 import { taipeiDate, type Gains } from '../save/actions.ts';
 import { type Backend } from '../save/book.ts';
@@ -28,7 +28,7 @@ import { sound } from './audio.ts';
 import { Bag } from './Bag.tsx';
 import { Campfire } from './Campfire.tsx';
 import { BattlePanel } from './BattlePanel.tsx';
-import { zoneById, taleIn, content, foeById, foundAt, hardQuestions, heartQuestions, foes, homeZone, heardIn, journey, kingdom, places, quests, scriptOf, traceFiles, zoneNamed, zones } from './content.ts';
+import { zoneById, talesAt, content, foeById, foundAt, hardQuestions, heartQuestions, foes, homeZone, heardIn, journey, kingdom, places, quests, scriptOf, traceFiles, zoneNamed, zones } from './content.ts';
 import { DeskContext, type Desk } from './desk.ts';
 import { Dictation } from './Dictation.tsx';
 import { against, gainText, gateOf, home, rite, rival, START, stopOf, type Overlay } from './flow.ts';
@@ -85,6 +85,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const [guiding, setGuiding] = useState(false);
   const [near, setNear] = useState<Near | null>(null);
   const [place, setPlace] = useState<PlaceMark | null>(null);
+  const [heard, setHeard] = useState<string | null>(null);
   const [travel, setTravel] = useState<Travel | null>(null);
   const [fps, setFps] = useState(0);
   /** 正在下載的內容；失敗時留下重試的動作 */
@@ -264,7 +265,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const unread = aims?.unread;
   useEffect(() => { if (free && unread) setOverlay({ kind: 'part', part: unread }); }, [free, unread]);
   const way = travel ? bearing(kingdom.geo, travel.at, stopOf(heading ?? zones[0]!).at) : null;
-  const here = zoneNamed(place?.name), camp = place && stations.find((s) => s.name === place.name), campTale = camp && taleIn(camp.id), campTold = campTale && save?.progress.story[campTale.id]?.ending;
+  const here = zoneNamed(place?.name), camp = place && stations.find((s) => s.name === place.name), campTale = camp && save && heard !== camp.name ? nextTale(talesAt(camp.id), save.progress) : null;
+  // 剛聽完一則，先離開這一站，下次再來才會遇到回訪的故事
+  useEffect(() => { if (heard && place?.name !== heard) setHeard(null); }, [heard, place?.name]);
   const reading = overlay?.kind === 'story' && scriptOf(overlay.script).nodes[stand(overlay.script).at ?? overlay.at]?.type === 'passage';
   const tune = overlay?.kind === 'battle' || overlay?.kind === 'road' ? 'battle' : reading || overlay?.kind === 'dictation' || overlay?.kind === 'nest' || overlay?.kind === 'shop' ? 'quiet' : where === 'zone' ? 'town' : 'road';
   useEffect(() => sound.music(tune), [tune]);
@@ -323,8 +326,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         <button type="button" className="act" onClick={touch}>{near.kind === 'gate' ? near.label : near.kind === 'npc' ? `和${near.name}說話` : near.kind === 'foe' ? `靠近${near.name}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${near.name}`}</button>
       )}
       {free && where === 'kingdom' && !guiding && wayside && (() => { const t = roadTraces.find((e) => e.id === wayside)!; return <button type="button" className="act" onClick={() => { sound.play('page'); setOverlay({ kind: 'talk', o: markObject(t), line: 0 }); }}>{t.kind === 'npc' ? `和${t.name}說話` : `看看${t.name}`}</button>; })()}
-      {free && where === 'kingdom' && !(wayside && !guiding) && camp && campTale && !campTold && save && <button type="button" className="act" onClick={() => ready(() => needPacks(roadPacks(camp.region)), () => { marker.current(); setOverlay(resume(campTale.id)); })}>{save.progress.story[campTale.id]?.at ? '接著往下看' : '過去看看'}</button>}
-      {free && where === 'kingdom' && !(wayside && !guiding) && camp && (!campTale || campTold) && save && <button type="button" className="act" onClick={() => {
+      {free && where === 'kingdom' && !(wayside && !guiding) && camp && campTale && save && <button type="button" className="act" onClick={() => ready(() => needPacks(roadPacks(camp.region)), () => { marker.current(); setOverlay(resume(campTale.id)); })}>{save.progress.story[campTale.id]?.at ? '接著往下看' : '過去看看'}</button>}
+      {free && where === 'kingdom' && !(wayside && !guiding) && camp && !campTale && save && <button type="button" className="act" onClick={() => {
         const got = save.progress.flags.includes(stampOf(camp.id)), all = stations.filter((s) => s.region === camp.region);
         marker.current(); if (!got) act({ type: 'flag', flag: stampOf(camp.id) }); act({ type: 'tick' }); void book.current!.saveNow();
         tell(got ? `在${camp.name}歇了一會兒，進度存好了` : `手札上多了${camp.name}的木章。這一帶已經收了 ${all.filter((s) => book.current!.save.progress.flags.includes(stampOf(s.id))).length} 枚，一共 ${all.length} 枚`);
@@ -355,7 +358,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             const left = after?.traces.filter((t) => t.name && !before?.traces.includes(t)) ?? [];
             if (left.length) setTimeout(() => tell(after!.stage > before!.stage ? after!.text : `${zone.name}有些地方不一樣了，會閃的就是`), 3600);
             if (script.quest || script.tale) tell(`${script.title}　${gainText(gains)}`, 'completed'); else cheer(gains);
-            if (script.tale?.station) act({ type: 'flag', flag: stampOf(script.tale.station) });
+            if (script.tale?.station) { const { station } = script.tale; act({ type: 'flag', flag: stampOf(station) }); setHeard(stations.find((s) => s.id === station)?.name ?? null); }
             if (script.tale) world!.kingdomScene.relabel(); // 路邊故事不改變城鎮，只換上讀過的記號
              else if (script.quest) redress(); else if (zone.home) { world!.zoneScene.befriend(); redress(); } else world!.zoneScene.restore(redress);
             setOverlay(test ? { kind: 'dictation', script: o.script } : null);

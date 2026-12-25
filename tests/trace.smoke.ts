@@ -55,6 +55,10 @@ describe('世界的痕跡', () => {
     for (const f of traceFiles) expect(townOf(zones.find((z) => z.id === f.zone)!, defaultSave().progress)?.stage).toBe(0);
     expect(quests.length).toBeGreaterThan(0);
   });
+  test('鎮上多出來的小物件（detail-）都有圖，不會變成黑色方框', () => {
+    const blank = traceFiles.flatMap((f) => f.traces).filter((t) => t.kind === 'prop' || t.kind === 'swap').map((t) => ({ id: t.id, key: t.sprite ?? '' })).filter((t) => t.key.startsWith('detail-') && !SHEETS[t.key]);
+    expect(blank).toEqual([]);
+  });
   test('大道旁的痕跡：故事真的存在、圖拿得到、擺在走得到的地方，做完才出現', () => {
     const boats = new Set(['tr-r-both-wave', 'tr-r-slow-boats', 'tr-r-either-end']); // 停在水上的船
     expect(new Set(roadTraces.map((t) => t.id)).size).toBe(roadTraces.length);

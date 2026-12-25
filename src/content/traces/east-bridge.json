@@ -34,6 +34,8 @@
   {"id": "tr-willow-seat", "from": "stage:2", "kind": "prop", "sprite": "detail-door-bench", "name": "柳木長凳", "at": [24, 6], "size": [2, 1], "talk": ["長凳是用倒下來的柳木做的，一頭高一頭低。坐久了，兩個人會慢慢靠到一起。"], "art": "evening-bench：靠牆的木長凳，上面放一個坐墊和一只喝到一半的木杯（2×1 格）"},
   {"id": "tr-walk-grandma", "from": "stage:2", "kind": "npc", "sprite": "elder", "name": "海寧", "at": [26, 16], "size": [1, 1], "talk": ["「我四十年沒有到過這一邊了。」她踩了踩腳底下的土，「比我記得的，近很多。」"], "art": null},
   {"id": "tr-bridge-flags", "from": "stage:3", "kind": "prop", "sprite": "detail-air-rack", "name": "柯莉家的彩旗", "at": [9, 21], "size": [2, 1], "on": "corly-house", "talk": ["旗子有兩種縫法，一半是這岸的，一半是那岸的。掛起來以後，誰也沒有再去分。"], "art": "bunting：一條繩子拉著七、八面三角小布旗，緋紅、深藍、舊金相間，微微飄動（2×1 格）"},
-  {"id": "tr-trade-stall", "from": "stage:3", "kind": "prop", "sprite": "stall", "name": "兩岸的攤子", "at": [23, 15], "size": [2, 1], "talk": ["一張攤子，兩家人輪流顧。一家賣蘿蔔，一家賣蘆芽。沒有客人的時候，他們就互相買。"], "art": "market-stall：單柱小布棚，下面一張矮桌擺著籃子，籃裡是蔬果或麵包（2×1 格）"}
+  {"id": "tr-trade-stall", "from": "stage:3", "kind": "prop", "sprite": "stall", "name": "兩岸的攤子", "at": [23, 15], "size": [2, 1], "talk": ["一張攤子，兩家人輪流顧。一家賣蘿蔔，一家賣蘆芽。沒有客人的時候，他們就互相買。"], "art": "market-stall：單柱小布棚，下面一張矮桌擺著籃子，籃裡是蔬果或麵包（2×1 格）"},
+  {"id": "tr-peters-square", "from": "done:q5-not-one-missing", "ending": "his-name-is-peter", "kind": "prop", "sprite": "detail-floor-marks", "name": "泥地上的格子", "at": [26, 13], "size": [1, 1], "talk": ["乾泥地上畫著跳格子，一格寫一個名字。「彼得」那一格，給人踩得最模糊。"], "art": null},
+  {"id": "tr-donkey-clinic", "from": "done:q5-not-one-missing", "ending": "the-donkey-laughed", "kind": "prop", "sprite": "detail-donkey-rail", "name": "釘在柱子上的木板", "at": [10, 11], "size": [1, 1], "talk": ["木板上寫著：「驢子大夫看診處」。底下放了半根紅蘿蔔，牌子上說，那是看病的錢。"], "art": "donkey-clinic：路邊拴驢子的矮木柱，釘一塊空白小木板，地上半根紅蘿蔔（不畫字，1×1 格）"}
  ]
 }

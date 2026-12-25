@@ -42,8 +42,8 @@ export const tales: RoadTale[] = [];
 /** 每個地方四階的樣子，與每件事留下的痕跡 */
 export const traceFiles: TraceFile[] = [];
 /** 一條長路的十個路口：第幾個路口是哪個故事，還沒寫的是 undefined */
-/** 小站的故事；還沒寫的是 undefined */
-export const taleIn = (station: string) => roadTales.find((t) => t.station === station);
+/** 小站的故事。一站可以有好幾則：第一則隨時聽得到，回訪的寫 needs，接在前一則後面 */
+export const talesAt = (station: string) => roadTales.filter((t) => t.station === station);
 export const talesOn = (region: string) => Array.from({ length: ROAD_STOPS }, (_, i) => roadTales.find((t) => t.region === region && t.stop === i + 1));
 /** 章名在目錄裡，不必先下載整章 */
 export const chapterTitle = (id: string): string => need(listed.find((c) => c.id === id), `章節 ${id}`).title;

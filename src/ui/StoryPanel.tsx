@@ -265,7 +265,7 @@ export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswe
   /** 分岔不會停留，直接走到成立的那一邊 */
   const land = (to: string): string => { let n = story.nodes[to]!; while (to !== until && n.type === 'branch') { to = holds(n.if.flag) ? n.then : n.else; turns.current.push(turnOf(to)); n = story.nodes[to]!; } return to; };
   const [id, setId] = useState(() => { turns.current = []; return land(at); });
-  const node = story.nodes[id]!, desk = useContext(DeskContext);
+  const node = story.nodes[id]!, desk = useContext(DeskContext), remark = (story.tale ?? story.quest)?.remark;
   useEffect(() => { if (node.type === 'battle') onBattle(node.foe, node.next, spend()); else onAt(id, spend()); }, [id]);
   const go = (next: string, option?: number) => { if (option !== undefined) turns.current.push(turnOf(next, option)); const to = land(next); if (to === until) onStop(spend()); else setId(to); };
   // 剛開口的第一句沒有前文可看
@@ -298,7 +298,7 @@ export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswe
     }
     case 'ending': return (
       <section className="sheet low ending"><p className="count">{story.quest || story.tale ? story.title : '寫回了這一頁'}</p><h2>{node.title}</h2>
-        {story.tale && <Remark of={story.tale.remark} />}
+        {remark && <Remark of={remark} />}
         {node.thought && <Thought of={node.thought} />}
         {story.quest?.remembers && <p><b>想起來的人：{story.quest.remembers.name}</b><br />{story.quest.remembers.note}</p>}
         <button type="button" className="go" onClick={() => onEnding(node.endingId)}>{story.quest || story.tale ? '記進手札' : `看看${place}`}</button></section>

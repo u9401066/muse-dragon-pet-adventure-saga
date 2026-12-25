@@ -117,6 +117,7 @@ import q3WetPrints from './q3-wet-prints.json';
 import q3WhoGoesFirst from './q3-who-goes-first.json';
 import q3WindCakes from './q3-wind-cakes.json';
 import q3WindNames from './q3-wind-names.json';
+import q5AcrossTheStreet from './q5-across-the-street.json';
 import q5AlreadyPaid from './q5-already-paid.json';
 import q5ArmorFitting from './q5-armor-fitting.json';
 import q5ArmorGoesHome from './q5-armor-goes-home.json';
@@ -158,6 +159,7 @@ import q5NoBirthday from './q5-no-birthday.json';
 import q5NoSuchPlace from './q5-no-such-place.json';
 import q5NobodyCrosses from './q5-nobody-crosses.json';
 import q5NotForSale from './q5-not-for-sale.json';
+import q5NotOneMissing from './q5-not-one-missing.json';
 import q5OneMoreHandful from './q5-one-more-handful.json';
 import q5OneSmallDot from './q5-one-small-dot.json';
 import q5OneStepLate from './q5-one-step-late.json';
@@ -324,6 +326,7 @@ export const files: readonly unknown[] = [
   q3WhoGoesFirst,
   q3WindCakes,
   q3WindNames,
+  q5AcrossTheStreet,
   q5AlreadyPaid,
   q5ArmorFitting,
   q5ArmorGoesHome,
@@ -365,6 +368,7 @@ export const files: readonly unknown[] = [
   q5NoSuchPlace,
   q5NobodyCrosses,
   q5NotForSale,
+  q5NotOneMissing,
   q5OneMoreHandful,
   q5OneSmallDot,
   q5OneStepLate,

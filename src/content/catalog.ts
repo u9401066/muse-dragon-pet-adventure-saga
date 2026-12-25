@@ -143,6 +143,7 @@ export const questZones: readonly { id: string; zone: string }[] = [
   {"id":"q3-who-goes-first","zone":"east-post"},
   {"id":"q3-wind-cakes","zone":"millstone"},
   {"id":"q3-wind-names","zone":"chime-watch"},
+  {"id":"q5-across-the-street","zone":"silent-granary"},
   {"id":"q5-already-paid","zone":"silent-granary"},
   {"id":"q5-armor-fitting","zone":"silent-granary"},
   {"id":"q5-armor-goes-home","zone":"east-bridge"},
@@ -184,6 +185,7 @@ export const questZones: readonly { id: string; zone: string }[] = [
   {"id":"q5-no-such-place","zone":"sealed-library"},
   {"id":"q5-nobody-crosses","zone":"east-bridge"},
   {"id":"q5-not-for-sale","zone":"silent-granary"},
+  {"id":"q5-not-one-missing","zone":"east-bridge"},
   {"id":"q5-one-more-handful","zone":"east-bridge"},
   {"id":"q5-one-small-dot","zone":"turnback-reef"},
   {"id":"q5-one-step-late","zone":"thunder-cliff"},
@@ -233,7 +235,7 @@ export const questZones: readonly { id: string; zone: string }[] = [
   {"id":"q5-you-are-late","zone":"turnback-reef"},
 ];
 /** 長路上的路邊故事：在哪一條路的第幾個路口 */
-export const roadTales: readonly { id: string; title: string; region: string; stop?: number; station?: string; grade: number; note: string }[] = [
+export const roadTales: readonly { id: string; title: string; region: string; stop?: number; station?: string; grade: number; note: string; needs?: readonly string[] }[] = [
   {"id":"s3-borrowed-street","title":"借來的街","region":"crown","station":"lantern-market","grade":3,"note":"昨天晚上，幼龍在夜市欠了烤肉攤一枚銅幣。天亮了要去還錢，整條街的攤子都不見了。"},
   {"id":"s3-cleanest-bowl","title":"最乾淨的那一碗","region":"whisperwood","station":"jelly-well","grade":3,"note":"茶棚的小徒弟用全村最乾淨的水，偷偷做了一盆點心。等了一個早上，水還是水，沒有凝起來。"},
   {"id":"s3-eleventh-key","title":"第十一把鑰匙","region":"old-riverbed","station":"banyan-market","grade":3,"note":"棋盤擺好了，天天來下棋的老西奧今天沒有來，只請人送來他那一大串鑰匙。"},
@@ -257,6 +259,7 @@ export const roadTales: readonly { id: string; title: string; region: string; st
   {"id":"s5-no-stars-no-pay","title":"看不到，退錢","region":"windcut","station":"lights-out-hill","grade":5,"note":"歐嘉帶客人看星星，收一枚銅幣，看不到就退錢。她說天上滿滿都是星星，好多客人卻只數到十二顆。"},
   {"id":"s5-one-at-a-time","title":"一個一個進來","region":"windcut","station":"walled-garden","grade":5,"note":"石牆圍起來的菜園裡，有個男孩躲在甘藍後面。旁邊那一格，菜倒了一大片。"},
   {"id":"s5-paid-for-hollow","title":"你賣我一根空的","region":"whisperwood","station":"green-bamboo","grade":5,"note":"有個客人抱著竹子來退錢，說竹子中間是空的，一定是壞的。編竹籃的威瑪卻先問他吃飽了沒有。"},
+  {"id":"s5-rain-stays-for-dinner","title":"雨的那份飯","region":"old-riverbed","station":"hundred-ponds","grade":5,"note":"下塘沒有下雨，水卻漲了半尺。崔佛煮了一大鍋飯，要請替他送水的人來吃，可是誰也沒有看見那個人。","needs":["done:s5-what-a-coincidence"]},
   {"id":"s5-runaway-pencils","title":"離家出走的筆","region":"three-lamps","station":"hanging-pencils","grade":5,"note":"溫斯頓幫每一枝從樹上掉下來的「筆」取名字。去年有七枝不見了，他生氣地寫：「離家出走」。"},
   {"id":"s5-the-nose-that-quit","title":"最不怕臭的人","region":"silver-ridge","station":"smoking-vale","grade":5,"note":"採礦的庫伯說，谷裡早就不臭了，要讓客人走近一點看黃結晶。他的女兒卻氣得摔麵包。"},
   {"id":"s5-they-come-tonight","title":"他們今晚會來","region":"three-lamps","station":"dark-beach","grade":5,"note":"天快黑了，沙丘後面趴著一整排人，手上拿著鍋子和掃把。他們說，有壞人今晚會從海上來。"},
