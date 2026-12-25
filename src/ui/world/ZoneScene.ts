@@ -112,7 +112,9 @@ export class ZoneScene extends Phaser.Scene {
     const resize = () => this.frame(W, H, !!room);
     this.scale.on('resize', resize);
     this.events.once('shutdown', () => {
+      const { wanted } = this;
       this.stopWalk();
+      this.wanted = wanted;
       this.ready = false;
       this.scale.off('resize', resize);
       // 進出房間時留著已經畫好的圖；真的離開這個地區才全部清掉
@@ -125,6 +127,9 @@ export class ZoneScene extends Phaser.Scene {
     this.point(this.pins);
     this.follow(this.trail);
     emit('near', null);
+    const { wanted } = this;
+    this.wanted = null;
+    if (wanted) this.time.delayedCall(80, () => this.guideTo(wanted));
     if (data.quiet) return;
     if (!data.back) emit('arrive', { name: data.zone.name, line: data.zone.epigraph ?? '' });
     else if (room) emit('arrive', { name: map.name, line: '' });
@@ -373,7 +378,10 @@ export class ZoneScene extends Phaser.Scene {
   /** 只走到公開主線的互動範圍，對話、開門和開戰仍由玩家決定。 */
   private walk: { target: string; steps: [number, number][] } | null = null;
 
+  /** 目標還沒擺上地圖（墨線正在長回來）時先記住，畫面換好再出發 */
+  private wanted: string | null = null;
   stopWalk(): void {
+    this.wanted = null;
     if (!this.walk) return;
     this.walk = null;
     this.nudge = 0;
@@ -386,12 +394,15 @@ export class ZoneScene extends Phaser.Scene {
     const room = this.d.zone.rooms?.find(r => r.objects.some(o => o.id === id));
     // 跨房間一次只到門口，進出後依眼前的地圖重新計算。
     const gate = !object && this.gates.find(g => this.d.room ? g.to === 'town' : g.to === 'room' && g.id === room?.id);
+    if (!object && !gate) { this.wanted = id; return emit('hint', '墨線還在長回來，長好了就出發。'); }
     const goals: [number, number][] = [];
     if (gate) goals.push([Math.floor(gate.x / TILE), Math.floor(gate.y / TILE)]);
     if (object) {
       const actor = this.actors.find(a => a.o === object);
       const at: [number, number] = actor ? [Math.floor(actor.img.x / TILE), Math.floor((actor.img.y - 20) / TILE)] : object.at;
-      goals.push(...standTiles({ ...object, at }));
+      // 有些位置剛好在門口，按鈕會變成「走進屋裡」；優先帶到手邊就是目標的那幾格
+      const spots = standTiles({ ...object, at }), clear = spots.filter(([c, r]) => this.closest((c + 0.5) * TILE, (r + 0.5) * TILE) === object);
+      goals.push(...(clear.some(([c, r]) => !isBlocked(this.map, c, r)) ? clear : spots));
     }
     const steps = routeTo(this.map, this.party.x, this.party.y, goals);
     if (!steps.length) return emit('hint', '這裡走不過去，換個地方再試試。');

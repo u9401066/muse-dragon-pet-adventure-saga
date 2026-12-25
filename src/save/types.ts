@@ -87,6 +87,8 @@ export interface StoryProgress {
   beat: number;
   at: string | null;
   ending: string | null;
+  /** 走過的岔路，往回看時照著重現（src/engine/retell.ts） */
+  turns: string[];
 }
 
 export type Heartstones = Partial<Record<Breath, number>>;

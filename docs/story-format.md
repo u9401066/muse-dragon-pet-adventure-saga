@@ -89,6 +89,12 @@
 
 **拼回去**：`mend` 的每一片都要**斷在句子中間**，靠語意才接得起來。寫完把每一片互換試試看，若有第二種也通順的排法就重寫。`explanation` 用文中的話說明為什麼這樣接。
 
+## 往回看與重讀
+
+- 對話、選擇、排順序與對證的畫面都有「往回看」，會翻出這份劇本到目前為止讀過的內容。手札「旅途」裡每一篇都有「從頭重讀」，沒讀完的只到讀過的地方。
+- 不必為它多寫任何東西。存檔的 `progress.story[id].turns` 只記岔路，內容由 `src/engine/retell.ts` 照 `nodes` 重新排出來。
+- **已經出版的劇本，節點代號和選項順序不要改**，改了舊存檔的重讀會停在那個岔路口。改錯字、改句子沒有關係。
+
 ## 立牌與人物代號
 
 - 人物：`hunter`（石磨鎮獵人沃恩）、`thomas`、`rose`、`boy`、`glenn`、`mira`、`bart`、`finn`、`clerk`，以及通用外貌 `innkeeper`（旅店老闆娘）、`shipwright`（船匠）、`sailor`、`shepherd`、`elder`（老婦）、`man`、`woman`、`girl`、`messenger`。雷痕崖另有 `copyist`（席恩）、`ruben`（魯本）、`ike`（艾克）、`nisha`（妮莎）、`cairn-man`（阿石），葛妲用 `shepherd`。

@@ -30,7 +30,7 @@ const walk = (nodes: Record<string, StoryNode>, from: string): Set<string> => {
 
 /** 前置任務整條鏈，加上自己：目標可能是前面的任務擺上去的人 */
 const chain = (q: Quest): Quest[] => [...new Set([...(q.needs ?? []).flatMap((f) => quests.filter((x) => f.split(':')[1] === x.questId).flatMap(chain)), q])];
-const played = (q: Quest) => { const p = defaultSave().progress; for (const x of chain(q)) for (const f of x.needs ?? []) { const [, id, end] = f.split(':'); if (f.startsWith('done:')) p.story[id!] = { beat: 9, at: null, ending: end ?? 'x' }; else p.flags.push(f); } return p; };
+const played = (q: Quest) => { const p = defaultSave().progress; for (const x of chain(q)) for (const f of x.needs ?? []) { const [, id, end] = f.split(':'); if (f.startsWith('done:')) p.story[id!] = { beat: 9, at: null, ending: end ?? 'x', turns: [] }; else p.flags.push(f); } return p; };
 
 describe('smoke：劇本', () => {
   for (const s of [...stories.map((c) => ({ id: c.chapterId, start: c.startNode, nodes: c.nodes })), ...quests.map((q) => ({ id: q.questId, start: q.beats[0]!.at, nodes: q.nodes }))])
@@ -103,16 +103,16 @@ describe('smoke：支線進度', () => {
   test('條件到了才出現，做完之後物件與台詞改變', () => {
     const { progress: p } = defaultSave();
     expect(stateOf(quest, p)).toBe('hidden');
-    p.story.ch = { beat: 1, at: null, ending: 'bad' };
+    p.story.ch = { beat: 1, at: null, ending: 'bad', turns: [] };
     expect([has(p, 'done:ch'), has(p, 'done:ch:good'), stateOf(quest, p)]).toEqual([true, false, 'hidden']);
-    p.story.ch = { beat: 1, at: null, ending: 'good' };
+    p.story.ch = { beat: 1, at: null, ending: 'good', turns: [] };
     expect(stateOf(quest, p)).toBe('open');
     expect(questAt([quest], 'millstone', 'a', p)?.questId).toBe('q3-demo');
     expect(dress(bare, [quest], p).objects.map((o) => o.id)).toEqual(['cup']);
-    p.story['q3-demo'] = { beat: 1, at: null, ending: null };
+    p.story['q3-demo'] = { beat: 1, at: null, ending: null, turns: [] };
     expect([stateOf(quest, p), questAt([quest], 'millstone', 'a', p), questAt([quest], 'millstone', 'b', p)?.questId]).toEqual(['taken', undefined, 'q3-demo']);
     expect(changedTalk([quest], 'millstone', 'a', p)).toBeUndefined();
-    p.story['q3-demo'] = { beat: 2, at: null, ending: 'kept' };
+    p.story['q3-demo'] = { beat: 2, at: null, ending: 'kept', turns: [] };
     expect([stateOf(quest, p), changedTalk([quest], 'millstone', 'a', p)]).toEqual(['done', ['謝謝']]);
     expect(dress(bare, [quest], p).objects.map((o) => o.id)).toEqual(['cup', 'gone']);
     // 依結局說不同的話；別的結局退回共用版
@@ -125,9 +125,9 @@ describe('smoke：支線進度', () => {
     const { progress: p } = defaultSave(), act = (n: number, needs: string) => ({ ...quest, questId: `m3-${n}`, thread: 'main', act: n, needs: [needs] }) as unknown as Quest;
     const list = [{ ...quest, questId: 'q3-side', needs: [] } as unknown as Quest, act(3, 'done:m3-2'), act(2, 'done:ch')];
     expect(actOf(list, 'millstone', p)).toBeUndefined();
-    p.story.ch = { beat: 1, at: null, ending: 'x' }; p.story['q3-side'] = { beat: 0, at: 'n1', ending: null };
+    p.story.ch = { beat: 1, at: null, ending: 'x', turns: [] }; p.story['q3-side'] = { beat: 0, at: 'n1', ending: null, turns: [] };
     expect([actOf(list, 'millstone', p)?.questId, questAt(list, 'millstone', 'a', p)?.questId]).toEqual(['m3-2', 'm3-2']);
-    p.story['m3-2'] = { beat: 2, at: null, ending: 'x' };
+    p.story['m3-2'] = { beat: 2, at: null, ending: 'x', turns: [] };
     expect(actOf(list, 'millstone', p)?.questId).toBe('m3-3');
   });
   test('每一題都答過的殘卷才算證物，答錯也算讀過', () => {
@@ -173,7 +173,7 @@ describe('石磨鎮開場尋路', () => {
 });
 
 test('同一個地方最多四條支線、一人一件事；出現過的不會被擠掉，最後每一條都輪得到', () => {
-  const p = defaultSave().progress, side = quests.filter((q) => q.thread !== 'main'), finish = (id: string) => { p.story[id] = { beat: 9, at: null, ending: 'x' }; };
+  const p = defaultSave().progress, side = quests.filter((q) => q.thread !== 'main'), finish = (id: string) => { p.story[id] = { beat: 9, at: null, ending: 'x', turns: [] }; };
   const open = () => onOffer(quests, p).filter((q) => q.thread !== 'main' && ['open', 'taken'].includes(stateOf(q, p)));
   const seen = new Set<string>(); let before: string[] = [];
   const look = (ended?: string) => {
@@ -192,7 +192,7 @@ test('同一個地方最多四條支線、一人一件事；出現過的不會�
   for (const q of quests.filter((x) => x.thread === 'main').sort((a, b) => a.act! - b.act!)) { finish(q.questId); look(); }
   for (let i = 0; i < side.length && open().length; i++) {
     const q = open()[0]!;
-    p.story[q.questId] = { beat: 1, at: null, ending: null }; look();
+    p.story[q.questId] = { beat: 1, at: null, ending: null, turns: [] }; look();
     finish(q.questId); look(q.questId);
   }
   expect(side.map((q) => q.questId).filter((id) => !seen.has(id))).toEqual([]);
@@ -207,7 +207,7 @@ describe('smoke：任務指引', () => {
         const z = nextStop(route(grade), quests, p, grade)!;
         expect(z?.id).toBeDefined();
         stops.push(z.id);
-        p.story[p.story[z.story]?.ending ? actOf(quests, z.id, p)!.questId : z.story] = { beat: 9, at: null, ending: 'x' };
+        p.story[p.story[z.story]?.ending ? actOf(quests, z.id, p)!.questId : z.story] = { beat: 9, at: null, ending: 'x', turns: [] };
       }
       expect([...new Set(stops)]).toEqual(['everlight', first, last]);
       expect(stops.length).toBe(1 + 5 + 5);
@@ -215,14 +215,14 @@ describe('smoke：任務指引', () => {
   test('沒寫完的地方走不進去，已經走過的存檔照常', () => {
     const inn = zones.find((z) => z.id === 'crossroads-inn')!, p = defaultSave().progress;
     expect(closedTo(inn, p)).toBe(true);
-    p.story[inn.story] = { beat: 1, at: null, ending: null };
+    p.story[inn.story] = { beat: 1, at: null, ending: null, turns: [] };
     expect(closedTo(inn, p)).toBe(false);
     for (const z of zones) expect(!!z.closed).toBe(z.term === 'second' || z.term === 'summer');
   });
   test('第一部走完的存檔，等春天的章節開放就接著往下走', () => {
     const p = defaultSave('測', 3).progress;
-    for (const z of zones) if (!z.closed) p.story[z.story] = { beat: 9, at: null, ending: 'x' };
-    for (const q of quests) if (q.thread === 'main') p.story[q.questId] = { beat: 9, at: null, ending: 'x' };
+    for (const z of zones) if (!z.closed) p.story[z.story] = { beat: 9, at: null, ending: 'x', turns: [] };
+    for (const q of quests) if (q.thread === 'main') p.story[q.questId] = { beat: 9, at: null, ending: 'x', turns: [] };
     expect(partDone(route(3), quests, p, 3)).toBe(true);
     expect(nextStop(route(3), quests, p, 3)).toBeUndefined();
     const open = route(3).map(({ closed: _, ...z }) => z);
@@ -232,9 +232,9 @@ describe('smoke：任務指引', () => {
   test('跟著的支線做完就放開', () => {
     const q = quests.find((x) => x.thread !== 'main' && x.beats.length > 1)!, p = { ...defaultSave().progress, tracked: q.questId };
     expect(trackedOf(quests, p)).toBeUndefined();
-    p.story[q.questId] = { beat: 1, at: null, ending: null };
+    p.story[q.questId] = { beat: 1, at: null, ending: null, turns: [] };
     expect(trackedOf(quests, p)).toBe(q);
-    p.story[q.questId] = { beat: 2, at: null, ending: 'x' };
+    p.story[q.questId] = { beat: 2, at: null, ending: 'x', turns: [] };
     expect(trackedOf(quests, p)).toBeUndefined();
   });
 });

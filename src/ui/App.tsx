@@ -9,6 +9,7 @@ import { perksOf } from '../engine/gear.ts';
 import { vigor, type Breath } from '../engine/breath.ts';
 import { nextStage, levelOf, STAGE_NAME } from '../engine/growth.ts';
 import { bearing, objectsOf, present } from '../engine/map.ts';
+import { retell } from '../engine/retell.ts';
 import { beatOf, changedTalk, dress, has, onOffer, questAt, stateOf, actOf, closedTo, nextStop, partDone, trackedOf } from '../engine/quest.ts';
 import { surveyQuestion, type SurveyQuestion } from '../engine/survey.ts';
 import { taipeiDate, type Gains, type GameAction, type Result } from '../save/actions.ts';
@@ -45,7 +46,7 @@ import { bodyOf } from './world/props.ts';
 import type { Pin } from './world/ZoneScene.ts';
 
 /** object：鎮上的對手；next：劇情戰勝利後的節點；script：正在走的主線或支線 */
-type Fight = { foe: string; object: string | null; next: string | null; script: string | null; /** 正在解咒的物品 */ curse?: string; /** 心石試煉的哪一層；開戰時就定下來 */ heart?: { breath: Breath; layer: number; won: number } };
+type Fight = { /** 開戰前走過、還沒存的岔路；贏了才記 */ turns?: readonly string[]; foe: string; object: string | null; next: string | null; script: string | null; /** 正在解咒的物品 */ curse?: string; /** 心石試煉的哪一層；開戰時就定下來 */ heart?: { breath: Breath; layer: number; won: number } };
 type Overlay =
   | { kind: 'story'; script: string; at: string; until?: string | undefined }
   | { kind: 'talk'; o: ZoneObject; line: number }
@@ -217,7 +218,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   useEffect(() => { if (world && where === 'zone') world.zoneScene.point(pins); }, [world, where, zone, JSON.stringify(pins)]);
   useEffect(() => { if (world && where === 'zone') world.zoneScene.follow(trail); }, [world, where, zone, trail]);
   const stand = (id: string) => book.current!.save.progress.story[id] ?? { beat: 0, at: null };
-  const keep = (id: string, next: string | null, beat = stand(id).beat) => act({ type: 'story', chapter: id, beat, at: next });
+  const keep = (id: string, next: string | null, beat = stand(id).beat, turns?: readonly string[]) => act({ type: 'story', chapter: id, beat, at: next, turns });
   /** 從上次停下的地方接著走這份劇本的目前一段 */
   const resume = (id: string, at?: string): Overlay | null => { const s = stand(id), b = scriptOf(id).beats[s.beat]; return b ? { kind: 'story', script: id, at: at ?? s.at ?? b.at, until: b.until } : null; };
 
@@ -338,9 +339,10 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
 
       {o?.kind === 'story' && save && <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}>
         <StoryPanel key={`${o.script}/${o.at}`} story={scriptOf(o.script)} place={zone.name} at={o.at} until={o.until} holds={(flag) => has(book.current!.save.progress, flag)}
-          onAt={(id) => keep(o.script, id)} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)}
-          onBattle={(f, next) => fight({ foe: f, object: null, next, script: o.script })} onFlag={(flag) => act({ type: 'flag', flag })}
-          onStop={() => { const { quest } = scriptOf(o.script); keep(o.script, null, stand(o.script).beat + 1); if (quest && quest.thread !== 'main') act({ type: 'track', quest: o.script }); setOverlay(null); redress(); }}
+          told={() => retell(scriptOf(o.script), book.current!.save.progress.story[o.script])}
+          onAt={(id, turns) => keep(o.script, id, undefined, turns)} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)}
+          onBattle={(f, next, turns) => fight({ foe: f, object: null, next, script: o.script, turns })} onFlag={(flag) => act({ type: 'flag', flag })}
+          onStop={(turns) => { const { quest } = scriptOf(o.script); keep(o.script, null, stand(o.script).beat + 1, turns); if (quest && quest.thread !== 'main') act({ type: 'track', quest: o.script }); setOverlay(null); redress(); }}
           onEnding={(ending) => {
             const script = scriptOf(o.script), test = save.settings.voice && heardIn(script).some((h) => voice.canSay(h.key));
             cheer(act({ type: 'ending', chapter: o.script, ending }).gains);
@@ -362,7 +364,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {o?.kind === 'battle' && world && save && <BattlePanel regalia={o.fight.curse === REGALIA} foe={rival(o.fight)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
         team={teamFor(o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} friend={!rite(o.fight) && save.progress.restored.includes(o.fight.foe)}
         onAnswer={(q: Question, choice) => act({ type: 'answer', id: q.id, choice }).gains}
-        onWin={() => { const { gains } = act(o.fight.heart ? { type: 'layer', breath: o.fight.heart.breath } : o.fight.curse ? { type: 'lift', item: o.fight.curse } : { type: 'win', foe: o.fight.foe }); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next); return gains; }}
+        onWin={() => { const { gains } = act(o.fight.heart ? { type: 'layer', breath: o.fight.heart.breath } : o.fight.curse ? { type: 'lift', item: o.fight.curse } : { type: 'win', foe: o.fight.foe }); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next, undefined, o.fight.turns); return gains; }}
         start={o.start} onEnd={(won, back, missed) => finish(o.fight, o.start, won, back, missed)}
         tools={{ hint: carried('hint').reduce((n, i) => n + i.count, 0), heal: carried('heal').reduce((n, i) => n + i.count, 0) }}
         onUse={(use) => { const i = carried(use)[0]; return !!i && !act({ type: 'use', item: i.item }).refused; }} />}

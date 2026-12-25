@@ -7,6 +7,8 @@ import type { SaveData } from '../save/types.ts';
 import { chapterTitle, heardIn, journey, lookup, quests, readings, scriptOf, scripts, zoneById } from './content.ts';
 import { Companions, Guide } from './Guide.tsx';
 import { type Keeping, Record } from './Record.tsx';
+import { retell } from '../engine/retell.ts';
+import { Retelling } from './Retelling.tsx';
 import { Page, Reading } from './StoryPanel.tsx';
 import { voice } from './voice.ts';
 
@@ -19,9 +21,11 @@ export function Journal({ save, first = 'road', keep, onTrack, onAnswer, onDicta
   const [tab, setTab] = useState<JournalTab>(first);
   const [proof, setProof] = useState<ReturnType<typeof evidenceOf>[number] | null>(null);
   const [open, setOpen] = useState<Text | null>(null);
+  const [again, setAgain] = useState<string | null>(null);
   const { progress } = save;
   if (open) return <Reading key={open.readingId} node={open} found={open.found} onAnswer={onAnswer} onLeave={() => setOpen(null)} onDone={() => setOpen(null)} />;
 
+  if (again) return <Retelling story={scriptOf(again)} told={retell(scriptOf(again), progress.story[again])} done="闔上這一篇" onClose={() => setAgain(null)} />;
   if (proof) return <Page node={proof} done="夾回去" onDone={() => setProof(null)} />;
 
   const { fresh, read } = shelf(readings, save.player.grade, progress);
@@ -33,6 +37,8 @@ export function Journal({ save, first = 'road', keep, onTrack, onAnswer, onDicta
   /** 主線第二幕以後 */
   const acts = quests.filter((x) => x.thread === 'main').sort((a, b) => a.act! - b.act!).map((x) => ({ x, state: stateOf(x, progress) })), ACT = ['', '', '第二幕', '第三幕', '第四幕', '第五幕', '第六幕'];
   const listen = (id: string) => heardIn(scriptOf(id)).some((h) => voice.canSay(h.key)) && <button type="button" className="quiet small" onClick={() => onDictate(id)}>和希爾薇練聽寫</button>;
+  /** 已經讀過的部分，可以從頭再讀 */
+  const reread = (id: string) => progress.story[id] && retell(scriptOf(id), progress.story[id]).length > 0 && <button type="button" className="quiet small" onClick={() => setAgain(id)}>從頭重讀</button>;
   const row = (r: Text) => (
     <button key={r.readingId} type="button" className="found" onClick={() => setOpen(r)}>
       <span><b>{r.title}</b><small>{GENRE[r.genre]}{finished(r, progress) && '　讀過了'}</small></span><span>{r.found}</span>
@@ -46,18 +52,18 @@ export function Journal({ save, first = 'road', keep, onTrack, onAnswer, onDicta
       </div>
       <div className="scroll">
         {tab === 'road' ? <>
-          {chapters.filter((c) => !c.end).map((c) => <article key={c.z.id}><p><b>{c.title}</b>　{c.z.name}</p><p className="soft">{closedTo(c.z, progress) ? '雪還沒化，春天才走得到' : c.begun ? c.now : `還沒去過${c.z.name}`}</p></article>)}
-          {acts.filter((a) => a.state === 'open' || a.state === 'taken').map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{ACT[x.act!]}</p><p>{x.note}</p><p className="soft">{beatOf(x, progress)?.objective}</p></article>)}
+          {chapters.filter((c) => !c.end).map((c) => <article key={c.z.id}><p><b>{c.title}</b>　{c.z.name}</p><p className="soft">{closedTo(c.z, progress) ? '雪還沒化，春天才走得到' : c.begun ? c.now : `還沒去過${c.z.name}`}</p>{reread(c.z.story)}</article>)}
+          {acts.filter((a) => a.state === 'open' || a.state === 'taken').map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{ACT[x.act!]}</p><p>{x.note}</p><p className="soft">{beatOf(x, progress)?.objective}</p>{reread(x.questId)}</article>)}
           {following && <button type="button" className="quiet small" onClick={() => onTrack(null)}>先走主線</button>}
           {taken.length > 0 && <h3>答應過的事</h3>}
           {taken.map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{x.giver}</p><p>{x.note}</p><p className="soft">接下來：{beatOf(x, progress)?.objective}</p>
-            {following === x.questId ? <p className="soft">現在就跟著這件事走</p> : <button type="button" className="quiet small" onClick={() => onTrack(x.questId)}>先做這件事</button>}</article>)}
+            {following === x.questId ? <p className="soft">現在就跟著這件事走</p> : <button type="button" className="quiet small" onClick={() => onTrack(x.questId)}>先做這件事</button>} {reread(x.questId)}</article>)}
           {people.length > 0 && <h3>想起來的人</h3>}
           {people.map((p) => <article key={p.name}><p><b>{p.name}</b></p><p>{p.note}</p></article>)}
           {(closed.length > 0 || chapters.some((c) => c.end)) && <h3>寫回書裡的事</h3>}
-          {chapters.filter((c) => c.end).map((c) => <article key={c.z.id}><p><b>{c.title}</b>　{c.z.name}</p>{listen(c.z.story)}</article>)}
-          {acts.filter((a) => a.state === 'done').map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{ACT[x.act!]}</p></article>)}
-          {closed.map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{x.giver}</p>{listen(x.questId)}</article>)}
+          {chapters.filter((c) => c.end).map((c) => <article key={c.z.id}><p><b>{c.title}</b>　{c.z.name}</p>{reread(c.z.story)} {listen(c.z.story)}</article>)}
+          {acts.filter((a) => a.state === 'done').map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{ACT[x.act!]}</p>{reread(x.questId)}</article>)}
+          {closed.map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{x.giver}</p>{reread(x.questId)} {listen(x.questId)}</article>)}
         </> : tab === 'proof' ? <>
           <p className="soft">{proofs.length > 0 ? '讀過的信、帳本和抄件都收在這裡。有人說的話和它對不上的時候，再拿出來看。' : '還沒有證物。讀過的信和帳本會收在這裡。'}</p>
           {proofs.map((n) => <button key={n.title} type="button" className="found" onClick={() => setProof(n)}><span><b>{n.title}</b></span><span>{n.text.replaceAll('\n', ' ').slice(0, 34)}……</span></button>)}

@@ -142,3 +142,6 @@ img.stone { object-fit: contain; }
 .gem { display: grid; align-content: center; justify-items: center; text-align: center; gap: 8px; } .gem .stone { width: 150px; height: 170px; filter: drop-shadow(0 0 18px rgb(255 222 130 / .9)); }
 .pickstone { display: inline-flex; white-space: nowrap; align-items: center; gap: 8px; } .pickstone .stone { width: 26px; height: 30px; }
 .credits li { gap: 14px; } .credits li b { flex: 0 0 64px; } .credits li span { flex: 1; }
+
+/* 往回看 */
+.sheet.retell { z-index: 12; } .retell .told + .told { margin-top: 10px; } .retell .told.next { border-top: 1px solid var(--soft); padding-top: 14px; margin-top: 18px; } .retell .told p { margin: 0 0 8px; } .retell article { border: 0; padding: 0; }

@@ -26,7 +26,7 @@ export type GameAction =
   /** 在營火邊看懂了，得到餘燼；帶進下一場就用掉 */
   | { type: 'ember' } | { type: 'kindle' }
   | { type: 'survey'; place: string }
-  | { type: 'story'; chapter: string; beat: number; at: string | null }
+  | { type: 'story'; chapter: string; beat: number; at: string | null; /** 上次存檔之後走過的岔路 */ turns?: readonly string[] | undefined }
   | { type: 'flag'; flag: string }
   /** 跟著哪一條支線走；null 回到主線 */
   | { type: 'track'; quest: string | null }
@@ -203,15 +203,15 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       if (add(progress.surveyed, action.place)) { gains.xp = REWARD.surveyXp; gains.berries = REWARD.surveyBerries; gains.coins = REWARD.surveyCoins; }
       break;
     case 'story':
-      progress.story[action.chapter] = { beat: action.beat, at: action.at, ending: progress.story[action.chapter]?.ending ?? null };
+      progress.story[action.chapter] = { beat: action.beat, at: action.at, ending: progress.story[action.chapter]?.ending ?? null, turns: [...(progress.story[action.chapter]?.turns ?? []), ...(action.turns ?? [])] };
       break;
     case 'flag': add(progress.flags, action.flag); break;
     case 'track': progress.tracked = action.quest; break;
     case 'ending': {
       const reward = content.ending(action.chapter, action.ending);
       if (!reward) return refuse('unknown');
-      const beat = progress.story[action.chapter]?.beat ?? 0;
-      progress.story[action.chapter] = { beat: beat + 1, at: null, ending: action.ending };
+      const { beat = 0, turns = [] } = progress.story[action.chapter] ?? {};
+      progress.story[action.chapter] = { beat: beat + 1, at: null, ending: action.ending, turns };
       if (add(progress.questsDone, action.chapter)) { gains.xp = reward.quest ? REWARD.questXp : REWARD.endingXp; gains.berries = reward.quest ? REWARD.questBerries : REWARD.endingBerries; loot(reward); }
       break;
     }

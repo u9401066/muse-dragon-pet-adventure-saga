@@ -84,7 +84,7 @@ const solid = (o: ZoneObject) => (o.kind === 'clue' || o.kind === 'npc' || o.kin
 /** 這個地點在一種進度下的樣子；done 是已完成的任務 */
 function sceneOf(zone: Zone, quests: readonly Quest[], done: ReadonlySet<string>): { zone: Zone; active: Quest[] } {
   const p = defaultSave().progress;
-  for (const id of done) p.story[id] = { beat: 9, at: null, ending: 'x' };
+  for (const id of done) p.story[id] = { beat: 9, at: null, ending: 'x', turns: [] };
   // 指定結局與旗標的前置條件，一律當成有走過那一邊，才不會漏看
   for (const q of quests) for (const f of q.needs ?? []) { const [, id, ending] = f.split(':'); if (!f.startsWith('done:')) p.flags.push(f); else if (ending && done.has(id!)) p.story[id!]!.ending = ending; }
   const here = quests.filter((q) => q.zone === zone.id);
