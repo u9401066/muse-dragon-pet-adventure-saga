@@ -1,4 +1,6 @@
 /** 自動產生，請勿手改：bun run content */
+import m3BlackWhite from './m3-black-white.json';
+import m3Line46 from './m3-line-46.json';
 import q3AlwaysEast from './q3-always-east.json';
 import q3InkTrap from './q3-ink-trap.json';
 import q3MillScale from './q3-mill-scale.json';
@@ -13,6 +15,8 @@ import q5MirasLamp from './q5-miras-lamp.json';
 import q5ReturnedPoem from './q5-returned-poem.json';
 import q5SteadyShepherd from './q5-steady-shepherd.json';
 export const files: readonly unknown[] = [
+  m3BlackWhite,
+  m3Line46,
   q3AlwaysEast,
   q3InkTrap,
   q3MillScale,
