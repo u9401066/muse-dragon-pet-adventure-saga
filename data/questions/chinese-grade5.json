@@ -272,7 +272,7 @@
       "type": "choice",
       "prompt": "下列哪一句沒有語病？",
       "answer": 1,
-      "explanation": "「大約」與「整整」「左右」不可同時使用，第二句正確。",
+      "explanation": "「大約」與「整整」「左右」不可同時使用，所以只有「他等了大約三小時」正確。",
       "difficulty": 3,
       "status": "published",
       "author": "muse",
