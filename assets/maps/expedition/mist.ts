@@ -32,8 +32,10 @@ function bank(){
   veil=tile;return tile;
 }
 
-export function mist(g:CanvasRenderingContext2D,r:number,left:number,top:number,w:number,h:number,max:number,depths:number[]){
-  const ahead=g.createLinearGradient(max+84,0,max+273,0);
+export function mist(g:CanvasRenderingContext2D,r:number,left:number,top:number,w:number,h:number,max:number,depths:number[],sight=0){
+  // 望遠只推開霧邊，不把還沒走過的路寫進手札。
+  const reach=1+sight;
+  const ahead=g.createLinearGradient(max+84*reach,0,max+273*reach,0);
   ahead.addColorStop(0,'#f5e9c900');ahead.addColorStop(1,'#ede3c9f5');
   g.fillStyle=ahead;g.fillRect(left,top,w,h);
   branches(r).forEach((p,i)=>{
@@ -43,7 +45,7 @@ export function mist(g:CanvasRenderingContext2D,r:number,left:number,top:number,
     if(distance>=end)return;
     g.save();g.translate(p.x,y);g.scale(1,dir);
     g.globalAlpha=Math.min(1,(end-distance)/85);
-    g.drawImage(bank(),-256,distance,512,920);
+    g.drawImage(bank(),-256,distance,512,920*reach);
     g.restore();
   });
 }

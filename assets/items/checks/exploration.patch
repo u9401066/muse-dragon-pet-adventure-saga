@@ -1,0 +1,219 @@
+diff --git a/src/engine/chart.ts b/src/engine/chart.ts
+index cd9e49cd..ae1e43fb 100644
+--- a/src/engine/chart.ts
++++ b/src/engine/chart.ts
+@@ -16,16 +16,16 @@ export function trace(points: readonly Tile[], x: number, y: number): [number, n
+   const c = Math.floor(x / TILE), r = Math.floor(y / TILE);
+   return points.some((p) => Math.hypot(p[0] - c, p[1] - r) < STRIDE) ? null : [...points.map(([a, b]): [number, number] => [a, b]), [c, r]];
+ }
+-export const charted = (points: readonly Tile[], c: number, r: number): boolean => points.some((p) => Math.hypot(p[0] - c, p[1] - r) <= SIGHT);
++export const charted = (points: readonly Tile[], c: number, r: number, sight = 0): boolean => points.some((p) => Math.hypot(p[0] - c, p[1] - r) <= SIGHT * (1 + sight));
+
+ /** 城鎮地圖上可以點的地方。c、r 是格座標，可以有小數 */
+ export interface Landmark { id: string; name: string; kind: 'npc' | 'building' | 'exit'; c: number; r: number }
+ /** 只列走過、看得到的人、房屋與出口；箱子和線索要自己去找 */
+-export function landmarks(zone: Zone, points: readonly Tile[]): Landmark[] {
++export function landmarks(zone: Zone, points: readonly Tile[], sight = 0): Landmark[] {
+   const mid = (o: ZoneObject) => [o.at[0] + (o.size?.[0] ?? 1) / 2, o.at[1] + (o.size?.[1] ?? 1) / 2] as const;
+   const things = zone.objects.filter((o) => o.kind === 'npc' || (o.kind === 'building' && (o.door || o.talk))).map((o): Landmark => { const [c, r] = mid(o); return { id: o.id, name: o.name, kind: o.kind as 'npc' | 'building', c, r }; });
+   const exits = gatesOf(zone, null).filter((g) => g.to === 'kingdom').map((g): Landmark => ({ id: g.id, name: g.label, kind: 'exit', c: g.x / TILE, r: g.y / TILE }));
+-  return [...things, ...exits].filter((l) => charted(points, Math.floor(l.c), Math.floor(l.r)));
++  return [...things, ...exits].filter((l) => charted(points, Math.floor(l.c), Math.floor(l.r), sight));
+ }
+ /** 目標在地圖上的位置；在屋裡就標在門口 */
+ export function spotOn(zone: Zone, id: string): [number, number] | null {
+diff --git a/src/save/actions.ts b/src/save/actions.ts
+index 90d2a8eb..bbb920f0 100644
+--- a/src/save/actions.ts
++++ b/src/save/actions.ts
+@@ -198,15 +198,14 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+       if (action.road) { breathe(breath, AIR_XP.road); break; }
+       delete progress.losses[action.foe];
+       const { level } = foe, rested = !save.daily.rested && idlest(progress.breathed).includes(breath);
+-      const bonus = perksOf(save.equipment, content.item, progress.lifted, content.sets, save.sylvie).berry;
+       if (add(progress.restored, action.foe)) {
+         breathe(breath, AIR_XP.first * big);
+         gains.xp = REWARD.winPerLevel * level;
+-        gains.berries = REWARD.winBerries + bonus;
++        gains.berries = REWARD.winBerries;
+         gains.coins = REWARD.winCoinsPerLevel * level;
+         save.sylvie.battleXp += gains.xp;
+         save.sylvie.level = sylvieLevel(save.sylvie.knightXp, save.sylvie.battleXp);
+-      } else if (add(save.daily.practiced, action.foe)) { gains.berries = REWARD.practiceBerries + bonus; gains.coins = REWARD.practiceCoins; breathe(breath, AIR_XP.practice * big); }
++      } else if (add(save.daily.practiced, action.foe)) { gains.berries = REWARD.practiceBerries; gains.coins = REWARD.practiceCoins; breathe(breath, AIR_XP.practice * big); }
+       else breathe(breath, AIR_XP.again);
+       // 第一次復名，以及每天第一次練習，都會留下一份材料
+       if (gains.coins > 0) { const left = content.leaves?.(action.foe); if (left) loot({ coins: 0, items: [left] }); }
+@@ -436,6 +435,10 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+   dragon.xp += gains.xp;
+   if (levelOf(dragon.xp) > level) gains.level = levelOf(dragon.xp);
+   save.player.coins += gains.coins;
+-  if (gains.berries) give(BERRY, gains.berries);
++  // 同一次獎勵可能同時有固定星莓與物品欄裡的星莓，只加一次。買賣不經過獎勵欄。
++  if (gains.berries > 0 || gains.items.includes(BERRY)) {
++    gains.berries += perksOf(save.equipment, content.item, progress.lifted, content.sets, save.sylvie).berry;
++    if (gains.berries) give(BERRY, gains.berries);
++  }
+   return { save, gains, refused: null };
+ }
+diff --git a/src/ui/TownMap.tsx b/src/ui/TownMap.tsx
+index 02f163c1..bf13d024 100644
+--- a/src/ui/TownMap.tsx
++++ b/src/ui/TownMap.tsx
+@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+ import type { Zone } from '../content/schema.ts';
+ import { landmarks, spotOn, trace, SIGHT, type Landmark } from '../engine/chart.ts';
+ import { groundAt, tileAt, TILE, type Ground } from '../engine/map.ts';
+-import { on } from './world/link.ts';
++import { boots, on } from './world/link.ts';
+ import type { Pin } from './world/ZoneScene.ts';
+
+ type Points = readonly (readonly [number, number])[];
+@@ -14,7 +14,7 @@ const WASH: Record<Ground, string> = { grass: '#e6d8a8', dirt: '#cfae78', cobble
+ const DOT = { main: '#8f2d1b', taken: '#2f5d7c', open: '#2f5d7c' } as const, SIGN = { main: '！', taken: '！', open: '？' } as const;
+
+ /** 把整張圖畫成墨線羊皮紙，再依足跡擦出看得見的部分。k 是一格幾個像素 */
+-function draw(zone: Zone, points: Points, k: number): HTMLCanvasElement {
++function draw(zone: Zone, points: Points, k: number, sight: number): HTMLCanvasElement {
+   const W = zone.rows[0]!.length, H = zone.rows.length, el = document.createElement('canvas');
+   el.width = W * k; el.height = H * k;
+   const g = el.getContext('2d')!, line = Math.max(1, k * 0.09);
+@@ -47,8 +47,9 @@ function draw(zone: Zone, points: Points, k: number): HTMLCanvasElement {
+   // 沒走過的地方留白，邊緣像墨還沒長到
+   const veil = document.createElement('canvas'); veil.width = el.width; veil.height = el.height;
+   const v = veil.getContext('2d')!;
++  const reach = SIGHT * k * (1 + sight);
+   for (const [c, r] of points) {
+-    const x = (c + 0.5) * k, y = (r + 0.5) * k, s = v.createRadialGradient(x, y, SIGHT * k * 0.72, x, y, SIGHT * k * 1.15);
++    const x = (c + 0.5) * k, y = (r + 0.5) * k, s = v.createRadialGradient(x, y, reach * 0.72, x, y, reach * 1.15);
+     s.addColorStop(0, '#000'); s.addColorStop(1, '#0000'); v.fillStyle = s; v.fillRect(0, 0, veil.width, veil.height);
+   }
+   g.globalCompositeOperation = 'destination-in'; g.drawImage(veil, 0, 0);
+@@ -61,7 +62,8 @@ const signOf = (zone: Zone, points: Points) => `${zone.id}/${points.length}/${zo
+ const VIEW = 92, STEP = 8;
+ export function MiniMap({ zone, points, pins, onTrace, onOpen }: { zone: Zone; points: Points; pins: readonly Pin[]; /** 走到新的地方 */ onTrace: (points: [number, number][]) => void; onOpen: () => void }) {
+   const box = useRef<HTMLCanvasElement>(null), at = useRef<[number, number] | null>(null);
+-  const sheet = useMemo(() => draw(zone, points, STEP * 2), [signOf(zone, points)]);
++  const { sight } = boots;
++  const sheet = useMemo(() => draw(zone, points, STEP * 2, sight), [signOf(zone, points), sight]);
+   const paint = () => {
+     const g = box.current?.getContext('2d'), k = STEP * 2, size = VIEW * 2;
+     if (!g || !at.current) return;
+@@ -71,7 +73,7 @@ export function MiniMap({ zone, points, pins, onTrace, onOpen }: { zone: Zone; p
+     // 目標在畫面外時，貼在邊上指出方向
+     const dot = (cx: number, cy: number, r: number, color: string) => { g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fillStyle = color; g.fill(); g.lineWidth = 4; g.strokeStyle = '#fff6e0'; g.stroke(); };
+     const stay = (v: number) => Math.min(Math.max(v, 16), size - 16);
+-    for (const pin of [...pins].reverse()) { const p = !pin.shy && spotOn(zone, pin.id); if (p && (pin.kind !== 'open' || points.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) <= SIGHT))) dot(stay(p[0] * k - left), stay(p[1] * k - top), 10, DOT[pin.kind]); }
++    for (const pin of [...pins].reverse()) { const p = !pin.shy && spotOn(zone, pin.id); if (p && (pin.kind !== 'open' || points.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) <= SIGHT * (1 + sight)))) dot(stay(p[0] * k - left), stay(p[1] * k - top), 10, DOT[pin.kind]); }
+     g.beginPath(); g.arc(x - left, y - top, 9, 0, 7); g.fillStyle = '#fff6e0'; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
+   };
+   const live = useRef({ paint, points, onTrace }); live.current = { paint, points, onTrace };
+@@ -93,14 +95,15 @@ export function TownMap({ head, zone, points, pins, here, onGo }: { /** 面板
+   const [pick, setPick] = useState<Landmark | null>(null);
+   const [book, setBook] = useState(false);
+   const { all, count } = finds({zone: zone.id, points});
+-  const marks = useMemo(() => landmarks(zone, points), [signOf(zone, points)]);
++  const { sight } = boots;
++  const marks = useMemo(() => landmarks(zone, points, sight), [signOf(zone, points), sight]);
+   const goals = pins.flatMap((pin) => { const p = !pin.shy && spotOn(zone, pin.id); return p && (pin.kind !== 'open' || marks.some((m) => Math.hypot(m.c - p[0], m.r - p[1]) < 3)) ? [{ pin, p }] : []; });
+   useEffect(() => {
+     if (book) return;
+-    const el = draw(zone, points, 40), host = box.current!; el.setAttribute('aria-hidden', 'true');
++    const el = draw(zone, points, 40, sight), host = box.current!; el.setAttribute('aria-hidden', 'true');
+     host.prepend(el);
+     return () => el.remove();
+-  }, [book]);
++  }, [book, sight]);
+   const place = ([c, r]: readonly [number, number]) => ({ left: `${(c / W) * 100}%`, top: `${(r / H) * 100}%` });
+   /** 邊緣的字往內收，不被裁掉 */
+   const tucked = (at: readonly [number, number]) => { const { left, top } = place(at); return { left: `clamp(20px, ${left}, calc(100% - 20px))`, top: `clamp(11px, ${top}, calc(100% - 11px))` }; };
+diff --git a/src/ui/road/LongRoad.tsx b/src/ui/road/LongRoad.tsx
+index 5b0a728f..1d6109ec 100644
+--- a/src/ui/road/LongRoad.tsx
++++ b/src/ui/road/LongRoad.tsx
+@@ -55,7 +55,7 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
+         if ((step += got.dist) > 30) { step = 0; emit('step', trek.region === 0 && trek.x > 5000 ? 'stone' : 'grass'); }
+       }
+       light.step(dt * 1000, still, hold.on);
+-      if (view.width && view.height) { paintRoad(g, trek, art, view, look, latest.current, light); drawn = true; }
++      if (view.width && view.height) { paintRoad(g, trek, art, view, look, latest.current, light, boots.sight); drawn = true; }
+       if (where.current) where.current.style.left = `${(100 * trek.x) / WIDTH}%`;
+       if (reached.current) reached.current.style.width = `${(100 * trek.max) / WIDTH}%`;
+       const now2 = nearOf(trek), k = JSON.stringify(now2);
+diff --git a/src/ui/road/paint.ts b/src/ui/road/paint.ts
+index 487f337a..3358b9fa 100644
+--- a/src/ui/road/paint.ts
++++ b/src/ui/road/paint.ts
+@@ -24,7 +24,7 @@ function shade(g: Paint, x: number, y: number, r: number): void {
+   g.fillStyle = v; g.fillRect(-1, -1, 2, 2); g.restore();
+ }
+
+-export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; height: number; dpr: number }, look: Look, signs: readonly (Sign | undefined)[], light: RoadLight): void {
++export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; height: number; dpr: number }, look: Look, signs: readonly (Sign | undefined)[], light: RoadLight, sight = 0): void {
+   const { region: r, x, off } = t, zoom = lens(view.width, view.height), w = view.width / zoom, h = view.height / zoom, y = roadY(r, x) + off, places = kingdom.regions[r]!.stops;
+   // 塔樓和書庫前稍稍抬高視線
+   const tall = max(clamp((x - WIDTH + 430) / 320, 0, 1), r === 1 ? clamp((430 - abs(x - (WIDTH * 2) / 3)) / 320, 0, 1) : 0);
+@@ -84,7 +84,7 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+     if (atEnd(t, i)) label(name, p.x, max(top + 155 / zoom, p.y - tallest - 73));
+     else if (abs(off) <= SHOULDER + 14) label((side === 1 ? '↓ ' : '↑ ') + name, p.x, mouth + side * 104);
+   });
+-  mist(g, r, left, top, w, h, t.max, t.depths);
++  mist(g, r, left, top, w, h, t.max, t.depths, sight);
+   const edge = g.createLinearGradient(0, y - 505, 0, y + 380);
+   for (const at of [0, 0.125, 0.8, 1]) edge.addColorStop(at, at === 0 || at === 1 ? '#f1ebd598' : '#f1ebd500');
+   g.fillStyle = edge; g.fillRect(left, top, w, h);
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index b2e16793..99d03c59 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -60,8 +60,8 @@ export class KingdomScene extends Phaser.Scene {
+     this.blank = new Blank(this, 'kingdom-blank', W * S, H * S, FOG, 0.62);
+     this.blank.image.setDepth(89990);
+     // 舊存檔的足跡隔得比較開，讀檔時擦大一點，走過的路才連得起來
+-    for (const [a, b] of data.walked) this.blank.wipe(a * S, b * S, 14 * S, true, false);
+-    this.blank.wipe(x * S, y * S, 11 * S, true);
++    for (const [a, b] of data.walked) this.blank.wipe(a * S, b * S, 14 * S * (1 + boots.sight), true, false);
++    this.blank.wipe(x * S, y * S, 11 * S * (1 + boots.sight), true);
+     emit('guiding', false);
+     cam.startFollow(this.party, true, 0.14, 0.14, 0, 24); this.compose(true);
+     this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index f1c983c1..e0b7d9ec 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -142,9 +142,9 @@ export class ZoneScene extends Phaser.Scene {
+       this.blank = new Blank(this, blankKey, W + side * TILE * 2, H + (SOUTH+north) * TILE, 8, data.restored ? 0 : 0.48, true);
+       this.blank.image.setPosition(-side * TILE, -north * TILE);
+       if (!resume && !data.restored) for (const [c,r] of data.explored ?? []) {
+-        this.blank.wipe((c+.5)*TILE, (r+.5)*TILE, SIGHT*TILE, true, false);
++        this.blank.wipe((c+.5)*TILE, (r+.5)*TILE, SIGHT*TILE*(1 + boots.sight), true, false);
+       }
+-      this.blank.wipe(at[0], at[1], 230, true);
++      this.blank.wipe(at[0], at[1], 230 * (1 + boots.sight), true);
+       this.tinted.push(this.party.hero, this.party.dragon, this.party.guide);
+       this.tone(data.restored ? 1 : 0);
+     }
+diff --git a/src/ui/world/walker.ts b/src/ui/world/walker.ts
+index d9711578..3d386a78 100644
+--- a/src/ui/world/walker.ts
++++ b/src/ui/world/walker.ts
+@@ -158,7 +158,7 @@ export class Blank {
+   private dirty = false;
+   private tex: Phaser.Textures.CanvasTexture;
+   readonly image: Phaser.GameObjects.Image;
+-  private last = { x: -999, y: -999 };
++  private last = { x: -999, y: -999, r: 0 };
+
+   constructor(scene: Phaser.Scene, key: string, w: number, h: number, private cell: number, alpha: number, /** 沿用已經擦開的同一張 */ keep = false) {
+     const kept = keep && scene.textures.exists(key);
+@@ -171,8 +171,8 @@ export class Blank {
+     this.image = scene.add.image(0, 0, key).setOrigin(0).setDisplaySize(this.tex.width * cell, this.tex.height * cell).setDepth(90000).setAlpha(alpha);
+   }
+   wipe(x: number, y: number, r: number, force = false, refresh = true): void {
+-    if (!force && Math.hypot(x - this.last.x, y - this.last.y) < this.cell * 0.8) return;
+-    this.last = { x, y };
++    if (!force && r === this.last.r && Math.hypot(x - this.last.x, y - this.last.y) < this.cell * 0.8) return;
++    this.last = { x, y, r };
+     const [cx, cy, cr] = [(x - this.image.x) / this.cell, (y - this.image.y) / this.cell, r / this.cell];
+     if (this.mist.clear(cx, cy, cr)) this.dirty = true;
+     if (refresh && this.dirty) {
