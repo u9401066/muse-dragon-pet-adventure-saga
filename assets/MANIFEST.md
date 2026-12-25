@@ -71,7 +71,7 @@
 | `maps/depth/turnback-reef.webp` | 王國行走圖，回頭礁 | 376×386 WebP，透明背景 | 46672 | `22b4882cf751afdfd74446baaad7aaf36b82451f17409e45b8e4e07f1e6dd839` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，回頭礁 |
 | `maps/depth/summit.webp` | 王國行走圖，銀脊群峰 | 376×382 WebP，透明背景 | 47144 | `2031ed076a79d0654b21d1b6986d2ee1b18860b1f75b821772d9e13b021ca111` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，銀脊群峰 |
 | `maps/depth/castle.webp` | 大地圖行走・長明城 | 512×376 WebP，透明背景 | 71454 | `75e9cfc0288d7db59f797c703eeb71e5efa88ae3ca050a14042e1068c99926f9` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，五座紅頂塔、長明塔火與城牆，左上光，底端錨點 0.97 |
-| `maps/depth/millstone.webp` | 大地圖行走・石磨鎮 | 480×348 WebP，透明背景 | 63560 | `2773ba891a21f28bf28f7d0aacbcca6f92cdd6bba5831691a86422094a584c80` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，木桁磨坊、大水輪與圓頂糧倉，左上光，底端錨點 0.97 |
+| `maps/depth/millstone.webp` | 大地圖行走・石磨鎮 | 1536×1024 WebP，透明背景 | 699730 | `9d8bdd59bb3808bdb2b691a3a7d4d2496292cec231319ceadbd9fe01a7be91aa` | ImageGen 參照鎮內磨坊外觀繪製，ImageMagick 轉檔。木輪、糧倉、民居、鐘樓與樟樹，門高約 270 像素，底端錨點 0.97 |
 | `maps/depth/crossroads-inn.webp` | 大地圖行走・岔路旅店 | 480×364 WebP，透明背景 | 71244 | `604dc0836a89f569fe42c2daf92c4bad4e9720c6b29c6b7921768a55124983ff` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，雙層木樓、六孔路標與門燈，左上光，底端錨點 0.97 |
 | `maps/depth/three-lamps-harbor.webp` | 大地圖行走・三燈港 | 480×320 WebP，透明背景 | 51790 | `dde878da315bf08ca0dc30e4ae22c5f4b4a33c6e5f508b380b6f1e1b1db7a38d` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，棧橋三燈兩亮一暗、漁網與繫舟，左上光，底端錨點 0.97 |
 | `maps/depth/silent-granary.webp` | 大地圖行走・無聲穀窖 | 480×316 WebP，透明背景 | 58440 | `39e9f6b2b19a899c03c053dfead2e61324025837c582df14854152384efbbf93` | ImageGen、ImageMagick，依既有圖章繪製寫實立體微縮景，山腹石拱、閉合的雙門和麻袋，左上光，底端錨點 0.97 |

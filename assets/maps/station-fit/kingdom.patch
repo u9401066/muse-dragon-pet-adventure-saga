@@ -1,0 +1,281 @@
+diff --git a/scripts/art-packs.ts b/scripts/art-packs.ts
+index e725577..b931e15 100644
+--- a/scripts/art-packs.ts
++++ b/scripts/art-packs.ts
+@@ -28,7 +28,8 @@ export function artPacks(): Record<string, string[]> {
+     for (const key of zoneSheets([...sceneryKeys(z.id), ...objects.flatMap((o) => [o.sprite, bodyOf(o)])])) where.set(key, (where.get(key) ?? new Set()).add(z.id));
+   }
++  const camps = new Map(stations.map(s => ['st-' + s.id, 'stations-' + s.region]));
+   const pack = new Map<string, string>();
+   for (const [key, s] of Object.entries(SHEETS)) {
+-    const file = resolve(s!.url), used = where.get(key), name = party.has(key) ? 'map-party' : used?.size === 1 ? `map-${[...used][0]}` : used ? 'map-common' : 'map-rest';
++    const file = resolve(s!.url), used = where.get(key), name = camps.get(key.replace(/^npc-/, '')) ?? (party.has(key) ? 'map-party' : used?.size === 1 ? `map-${[...used][0]}` : used ? 'map-common' : 'map-rest');
+     if (file.startsWith(`${root}/map/`) && !(pack.has(file) && pack.get(file) !== 'map-rest')) pack.set(file, name);
+   }
+@@ -40,4 +41,6 @@ export function artPacks(): Record<string, string[]> {
+       if (!f.endsWith('.webp') || /^(?:sylvie|dragon)(?:-|\.)/.test(f)) continue;
+       const id = f.replace(folder === 'portraits' ? /-[^-]+\.webp$/ : /\.webp$/, '');
++      const camp = camps.get(id);
++      if (camp) { put(camp, `${root}/${folder}/${f}`); continue; }
+       const used = where.get(`npc-${id === 'boy' ? 'bram' : id}`);
+       const group = used?.size === 1 ? [...used][0]! : 'common';
+@@ -79,6 +82,9 @@ export function artPacks(): Record<string, string[]> {
+     goods.set(item.kind, batch);
+   }
+-  // 小站的主景跟著大區
+-  for (const s of stations) for (const f of [STATION[s.id]].filter((x) => x !== undefined)) put(`stations-${s.region}`, resolve(f));
++  // 同區的主景與物件一起讀取。木章集中一包，打開手札不用取回整個地區。
++  for (const s of stations) for (const suffix of ['', '-a', '-b', '-stamp']) {
++    const file = STATION[s.id + suffix];
++    if (file) put(suffix === '-stamp' ? 'wood-stamps' : 'stations-' + s.region, resolve(file));
++  }
+   // 長路：沒有被別的包收走的圖，只有一條路用的跟著那條路，其餘放一包
+   const packed = new Set(Object.values(out).flat()), treks = new Map<string, Set<string>>();
+diff --git a/src/ui/Journal.tsx b/src/ui/Journal.tsx
+index 6582111..d21e304 100644
+--- a/src/ui/Journal.tsx
++++ b/src/ui/Journal.tsx
+@@ -1,3 +1,5 @@
+ /** 旅人手札：旅途與託付、拾來的文字（書庫短篇，docs/reading.md）、證物、寫錯的題 */
++import { StationAlbum } from '../../assets/maps/station-fit/Album.tsx';
++import { STATION, PORTRAIT } from './art-list.ts';
+ import { EchoBook } from '../../assets/map/memory/Book.tsx';
+ import { useState } from 'react';
+@@ -65,5 +67,5 @@ export function Journal({ here, onGo, save, first = 'road', keep, onTrack, onAns
+           {taken.map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{x.giver}</p><p>{x.note}</p><p className="soft">接下來：{beatOf(x, progress)?.objective}</p>
+             {following === x.questId ? <p className="soft">現在就跟著這件事走</p> : <button type="button" className="quiet small" onClick={() => onTrack(x.questId)}>先做這件事</button>} {reread(x.questId)}</article>)}
+-          {stamps.length > 0 && <><h3>旅行木章</h3><div className="stamps">{stamps.map((s) => <span key={s.id}>{s.name}</span>)}</div><p className="soft">收了 {stamps.length} 枚。王國的大道旁，一共有 {stations.length} 個小站。</p>
++          {stamps.length > 0 && <><h3>旅行木章</h3><StationAlbum stamps={stamps} art={STATION} portraits={PORTRAIT} /><p className="soft">收了 {stamps.length} 枚。王國的大道旁，一共有 {stations.length} 個小站。</p>
+             {tales.filter((t) => t.station && progress.story[t.taleId]).map((t) => <p key={t.taleId}>〈{t.title}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</>}
+           {roads.length > 0 && <h3>走過的大道</h3>}
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index d71e4b6..bfae302 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -46,5 +46,5 @@ export class KingdomScene extends Phaser.Scene {
+     this.party = new Party(this, x * S, y * S, 64, still, data.big);
+     this.daylight = new Outdoors(this, still, this.party);
+-    this.country = new Country(this, realm, data.art, data.tales, still, this.party);
++    this.country = new Country(this, realm, data.art, data.tales, still, data.dpr, this.party);
+     this.shimmer = this.add.graphics().setDepth(-8);
+     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
+@@ -56,9 +56,18 @@ export class KingdomScene extends Phaser.Scene {
+     this.blank.wipe(x * S, y * S, 11 * S, true);
+     emit('guiding', false);
+-    cam.startFollow(this.party, true, 0.14, 0.14, 0, 24); cam.centerOn(this.party.x, this.party.y);
+-    this.country.stream(this.party.x, this.party.y, cam.width / cam.zoom, cam.height / cam.zoom);
++    cam.startFollow(this.party, true, 0.14, 0.14, 0, 24); this.compose(true);
++    this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);
+     this.party.moveTo(this.party.x, this.party.y, 16);
+   }
+
++  private compose(first: boolean) {
++    const cam = this.cameras.main, { dpr } = this.d;
++    const { x, y } = this.party;
++    const { zoom, dx, dy } = this.country.camera(x, y, cam.width / dpr, cam.height / dpr);
++    if (dpr * zoom < cam.zoom - .015) this.tick = 999;
++    cam.setZoom(dpr * zoom).setFollowOffset(dx, dy);
++    if (first) cam.centerOn(x - dx, y - dy);
++  }
++
+   /** 沿著路走到一個地方；搖桿一推就取消 */
+   walkTo(to: Pt): boolean {
+@@ -105,4 +114,5 @@ export class KingdomScene extends Phaser.Scene {
+     if (this.path.length && !hold.on && went < v * 0.05) { if ((this.stuck += dt) > 900) { this.stuck = 0; this.halt(); } }
+     this.party.moveTo(p.x * S, p.y * S, dt);
++    this.compose(false);
+     this.daylight.update(delta, this.party, hold.on);
+     const ground = realm.ground(p.x, p.y), sea = ground === 'b';
+@@ -121,5 +131,5 @@ export class KingdomScene extends Phaser.Scene {
+     this.tick = 0;
+     const cam = this.cameras.main;
+-    this.country.stream(this.party.x, this.party.y, cam.width / cam.zoom, cam.height / cam.zoom);
++    this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);
+     this.biome = realm.biomeAt(p.x, p.y, 0.5);
+     let found: PlaceMark | null = null, best = 3.6;
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index 4d5925a..a54765e 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -5,5 +5,10 @@ import { objectScale, stops as TOWNS } from '../../../assets/maps/expedition/sca
+ import { textures as RELIEF } from '../../../assets/maps/depth/textures.ts';
+ import { sample, SCALE, type Realm } from '../../engine/realm.ts';
+-import { STATION } from '../art-list.ts';
++import { PER_METER, PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
++import { arrange, framing, widthOf, type Gate } from '../../../assets/maps/station-fit/frame.ts';
++import { sizes } from '../../../assets/maps/station-fit/sizes.ts';
++import { setback } from '../../../assets/maps/station-fit/verge.ts';
++import scaleTable from '../../../assets/maps/stations/prop-widths.ts';
++import { NPC, STATION } from '../art-list.ts';
+ import { landmarkOf, roadFile } from '../road/art.ts';
+ import { loadImage } from './figures.ts';
+@@ -13,8 +18,8 @@ import { footShade } from './walker.ts';
+
+ type Image = Phaser.GameObjects.Image;
+-const S = SCALE;
++const S = SCALE, widths: Readonly<Record<string, number>> = scaleTable;
+ /** 路邊故事的牌子 */
+ export interface Tale { region: number; fork: number; title: string; done: boolean }
+-interface Fixture { key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; /** 以每公尺 64 像素交件，縮一半 */ half?: boolean; label?: () => string; main?: boolean }
++interface Fixture { key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate }
+ interface Tile { img: Image; growth: Image[] }
+
+@@ -30,5 +35,5 @@ export async function landArt(): Promise<Art> {
+
+ /** 沒有街景可用的地方，直接用全圖上的那座建築 */
+-const LANDMARKS: Readonly<Record<string, readonly [key: string, width: number]>> = { 長明城: ['castle', 620], 學徒庭: ['practice', 380], 玻璃匠村: ['glass-lake', 372], 騎士校場: ['knights', 380], 燭匠街: ['lantern-street', 352], 晚鐘號: ['evening-bell', 348], 回頭礁: ['turnback-reef', 390], 東橋遺址: ['east-bridge', 372], 雷痕崖: ['thunder-cliff', 430] };
++const LANDMARKS: Readonly<Record<string, readonly [key: string, width: number]>> = { 石磨鎮: ['millstone', 362], 長明城: ['castle', 620], 學徒庭: ['practice', 380], 玻璃匠村: ['glass-lake', 372], 騎士校場: ['knights', 380], 燭匠街: ['lantern-street', 352], 晚鐘號: ['evening-bell', 348], 回頭礁: ['turnback-reef', 390], 東橋遺址: ['east-bridge', 372], 雷痕崖: ['thunder-cliff', 430] };
+
+ /** 小站的主景還沒畫好時，先借現成的建築 */
+@@ -42,4 +47,12 @@ const STAND_IN: Readonly<Record<string, string>> = {
+ };
+
++/** 樹冠、路邊物件及路肩之間保留空隙。 */
++function roomyWithoutRoad(realm: Realm, x: number, y: number, w: number, h: number) {
++  for (const dx of [0, -.5, .5]) for (const dy of [0, -.5, -1]) {
++    if (realm.verge((x + dx * w) / S, (y + dy * h) / S, 2) < .21) return false;
++  }
++  return true;
++}
++
+ export class Country {
+   private sight: Sight;
+@@ -51,5 +64,5 @@ export class Country {
+   private gone = false;
+
+-  constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], private still: boolean, party: ConstructorParameters<typeof Sight>[1]) {
++  constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1]) {
+     this.sight = new Sight(scene, party);
+     this.ground = new Ground(realm, art);
+@@ -71,10 +84,16 @@ export class Country {
+       const roomy = (px: number, py: number, half: number) => Math.min(...[-half, 0, half].map((d) => realm.verge((px + d) / S, py / S, 5))) - (taken.some(([a, b, h]) => Math.abs(a - px) < h + half && Math.abs(b - py) < 52) ? 9 : 0);
+       const spot = (list: readonly (readonly [number, number])[], half: number): [number, number] => { const best = list.map(([dx, dy], i) => ({ dx, dy, v: Math.min(1.1, roomy(x + dx, y + dy, half)) - i * 0.05 })).sort((a, b) => b.v - a.v)[0]!; taken.push([x + best.dx, y + best.dy, half]); return [x + best.dx, y + best.dy]; };
+-      const width = big?.[1] ?? 250, off = width / 2 + 58, [mx, my] = big?.[0] === 'castle' ? [x, y - 96] : sea ? [x, y - 60] : spot([[0, -78], [-off, -12], [off, -12], [-off, -96], [off, -96], [0, -150]], width * 0.36);
+-      this.fixtures.push(big ? { key: `relief-${big[0]}`, url: RELIEF[big[0]]!, x: mx, y: my, width, label: () => s.name, main: true } : { key: town![0], url: roadFile(town![0]), x: mx, y: my, label: () => s.name, main: true });
++      const key = big ? `relief-${big[0]}` : town![0];
++      const [w, h] = sizes[key] ?? [250, 250], width = big?.[1] ?? w * objectScale(key, h);
++      const height = h * width / w;
++      const [mx, my] = big?.[0] === 'castle' ? [x, y - 96] : setback(realm, x, y, width, height, sea);
++      const gate = { at: { x, y }, x: mx, y: my, width, height };
++      if (!sea) this.ground.entries.push({ x, y, doorX: mx - (key === 'relief-millstone' ? 6 : 0), doorY: my - 4 });
++      taken.push([mx, my, width / 2]);
++      this.fixtures.push({ key, url: big ? RELIEF[big[0]]! : roadFile(key), x: mx, y: my, width, label: () => s.name, main: true, gate });
+       if (sea || !town) continue;
+       for (const [i, key] of town.slice(1).entries()) {
+         const back = i === 2, [px, py] = spot(back ? [[mx - x - 120, my - y - 66], [mx - x + 120, my - y - 66], [-240, -120], [240, -120]] : [[i ? 178 : -178, -34], [i ? 190 : -190, 66], [i ? -150 : 150, 78], [i ? 250 : -250, -70], [0, 110]], 34);
+-        this.fixtures.push({ key, url: roadFile(key), x: px, y: py });
++        if (roomyWithoutRoad(realm, px, py, 68, back ? 155 : 76)) this.fixtures.push({ key, url: roadFile(key), x: px, y: py });
+       }
+     }
+@@ -85,8 +104,28 @@ export class Country {
+     for (const s of this.realm.stations) {
+       const key = STATION[s.id] ? `st-${s.id}` : STAND_IN[s.id] ?? 'stores', url = STATION[s.id] ?? roadFile(key), [x, y] = [s.at[0] * S, s.at[1] * S];
+-      const [px, py] = s.isle ? [s.isle[0] * S, s.isle[1] * S + 60] : ([[0, -78], [-120, -112], [120, -112], [0, -150], [-176, -40], [176, -40], [-176, 24], [176, 24], [0, 214]] as const).map(([dx, dy], i) => ({ p: [x + dx, y + dy] as const, v: Math.min(1, ...[-90, 0, 90].map((d) => this.realm.verge((x + dx + d) / S, (y + dy) / S, 5))) - i * 0.035 - (this.realm.dryLand((x + dx) / S, (y + dy) / S, 0.8) ? 0 : 5) })).reduce((a, b) => (b.v > a.v ? b : a)).p;
+-      this.fixtures.push({ key, url, x: px, y: py, ...(STATION[s.id] ? { half: true } : {}), label: () => s.name, main: true });
++      const [w, h] = sizes[key] ?? [256, 190], width = widthOf(s.id), height = h * width / w;
++      const [px, py] = s.isle ? [s.isle[0] * S, s.isle[1] * S + 60] : setback(this.realm, x, y, width, height, false);
++      const gate = { at: { x, y }, x: px, y: py, width, height };
++      this.fixtures.push({ key, url, x: px, y: py, ...(STATION[s.id] ? { width } : {}), label: () => s.name, main: true, gate });
++      const items = [s.id + '-a', s.id + '-b'], spans = items.map(id => (widths[id] ?? 1) * PER_METER);
++      const seats = arrange(gate.at, gate, width, [26, ...spans], (a, b) =>
++        this.realm.dryLand(a / S, b / S, .14) && this.realm.verge(a / S, b / S, 2) > .13);
++      const person = NPC['st-' + s.id];
++      if (person && s.id !== 'free-tea') this.fixtures.push({ key: 'npc-st-' + s.id, url: person, ...seats[0]!, resident: true });
++      items.forEach((id, i) => {
++        const art = STATION[id];
++        if (art) this.fixtures.push({ key: 'obj-' + id, url: art, ...seats[i + 1]!, width: spans[i]! });
++      });
+     }
+   }
++
++  camera(x: number, y: number, w: number, h: number) {
++    let gate: Gate | undefined, dist = 440;
++    for (const f of this.fixtures) if (f.gate) {
++      const d = Math.hypot(f.gate.at.x - x, f.gate.at.y - y);
++      if (d < dist) { gate = f.gate; dist = d; }
++    }
++    return framing(x, y, w, h, gate);
++  }
+   private want(x: number, y: number, w: number, h: number, pad: number): string[] {
+     const out: [string, number][] = [];
+@@ -98,5 +137,10 @@ export class Country {
+     if (!scene.textures.exists(id)) scene.textures.addCanvas(id, this.ground.tile(i, j));
+     const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setDepth(-10);
+-    const growth = this.ground.scatter(i, j).map((g) => {
++    const growth = this.ground.scatter(i, j).filter(g => {
++      // 一棵大樹也可能把棚口和住民整排蓋住，腳下和樹冠一併檢查。
++      if (this.fixtures.some(f => f.gate && g.y >= f.y - 12 &&
++        Math.abs(g.x - f.x) < (f.gate.width + g.w) / 2 + 12 && g.y - g.h < f.y + 52)) return false;
++      return roomyWithoutRoad(this.realm, g.x, g.y, g.w * .86, g.h * .92);
++    }).map((g) => {
+       const tree = scene.add.image(g.x, g.y, `land-${g.key}`).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
+       tree.setData('sway', /camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
+@@ -131,8 +175,8 @@ export class Country {
+       if (!scene.textures.exists(id)) { const img = await loadImage(f.url); if (!this.gone && !scene.textures.exists(id)) scene.textures.addImage(id, img); }
+       if (this.gone) return;
+-      const img = scene.add.image(f.x, f.y, id).setOrigin(0.5, 0.97).setDepth(f.y), scale = f.half ? 0.5 : f.width ? f.width / img.width : objectScale(f.key, img.height), parts: Phaser.GameObjects.GameObject[] = [img];
+-      img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight)); parts.push(footShade(scene, img.displayWidth * 0.94).setPosition(f.x, f.y - 4).setDepth(-5));
++      const img = scene.add.image(f.x, f.y, id).setOrigin(0.5, f.resident ? PERSON_FOOT : 0.97).setDepth(f.y), scale = f.resident ? SHEET_SCALE : f.width ? f.width / img.width : objectScale(f.key, img.height), parts: Phaser.GameObjects.GameObject[] = [img];
++      img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight)); parts.push(footShade(scene, f.resident ? 24 : img.displayWidth * 0.94).setPosition(f.x, f.y - 4).setDepth(-5));
+       const text = f.label?.();
+-      if (text) parts.push(scene.add.text(f.x, f.y + (f.main ? 8 : 4), text, { fontFamily: 'Iansui, serif', fontSize: f.main ? '21px' : '15px', color: f.main ? '#3a2817' : '#5b3a1c', stroke: '#f6ebcd', strokeThickness: f.main ? 6 : 4, resolution: scene.cameras.main.zoom }).setOrigin(0.5, 0).setDepth(90000));
++      if (text) parts.push(scene.add.text(f.x, f.y + (f.gate ? -img.displayHeight - 32 : 4), text, { fontFamily: 'Iansui, serif', fontSize: f.main ? '21px' : '15px', color: f.main ? '#3a2817' : '#5b3a1c', stroke: '#f6ebcd', strokeThickness: f.main ? 6 : 4, resolution: Math.max(this.density, scene.cameras.main.zoom) }).setOrigin(0.5, 0).setDepth(90000));
+       this.built.set(f, { parts, img });
+     } catch (e) { console.warn('地標稍後再畫', f.key, e); } finally { setTimeout(() => this.pending.delete(f), this.built.has(f) ? 0 : 5000); }
+@@ -142,5 +186,11 @@ export class Country {
+     // 地標露出一角時，名字貼著畫面邊緣，不會被切掉
+     const view = this.scene.cameras.main.worldView;
+-    for (const [f, { parts }] of this.built) for (const t of parts) if (f.main && t.type === 'Text') { const name = t as Phaser.GameObjects.Text, half = name.displayWidth / 2 + 10; if (Math.abs(f.x - x) < view.width) name.x = Math.max(view.x + half, Math.min(view.right - half, f.x)); }
++    for (const [f, { parts }] of this.built) for (const t of parts) if (f.main && t.type === 'Text') {
++      const name = t as Phaser.GameObjects.Text;
++      const zoom = this.scene.cameras.main.zoom;
++      name.setScale(Math.max(1, 0.75 / (zoom / this.density)));
++      const half = name.displayWidth / 2 + 10;
++      if (Math.abs(f.x - x) < view.width) name.x = Math.max(view.x + half, Math.min(view.right - half, f.x));
++    }
+     for (const t of this.tiles.values()) for (const g of t.growth) {
+       if (g.depth < 0) continue;
+diff --git a/src/ui/world/land.ts b/src/ui/world/land.ts
+index e98c95e..e3c5aae 100644
+--- a/src/ui/world/land.ts
++++ b/src/ui/world/land.ts
+@@ -3,4 +3,5 @@
+  * 五區的色調依位置慢慢交融，沒有接縫。只畫貼著地面的東西；會擋到人的樹石由 scatter 列出，交給場景依前後排好。
+  */
++import { court, jetty, type Entrance } from '../../../assets/maps/station-fit/court.ts';
+ import { HALF, sample, SCALE, type Lines, type Pt, type Realm } from '../../engine/realm.ts';
+
+@@ -35,4 +36,5 @@ export class Ground {
+   private mask = document.createElement('canvas');
+   private layer = document.createElement('canvas');
++  readonly entries: Entrance[] = [];
+   constructor(readonly realm: Realm, private art: Art) { this.layer.width = this.layer.height = TILE + PAD * 2; }
+
+@@ -162,5 +164,4 @@ export class Ground {
+
+     // ── 路 ──
+-    for (const s of realm.stops) if (abs(s.at[0] - cx) < 12 && abs(s.at[1] - cy) < 12 && realm.isLand(s.at[0], s.at[1])) this.plaza(g, s.at, texture('ground-cobble', '#b9a27c'), wash);
+     const land = realm.roads.near(cx, cy, 9) || realm.trails.near(cx, cy, 9);
+     if (land && !(wet && !coast)) {
+@@ -188,4 +189,8 @@ export class Ground {
+       g.restore();
+     }
++    for (const entry of this.entries) if (abs(entry.x / S - cx) < 16 && abs(entry.y / S - cy) < 16) court(g, entry, realm);
++    if (land && (realm.isLake(cx, cy) || realm.rivers.near(cx, cy, 10))) this.along(realm.roads, X, Y, 12, (x, y, n, a) => {
++      if (realm.isLake(x / S, y / S)) jetty(g, x, y, n, a);
++    });
+     for (const b of realm.bridges) if (abs(b.at[0] - cx) < 9 && abs(b.at[1] - cy) < 9) this.bridge(g, b.at[0] * S, b.at[1] * S, b.angle);
+
+@@ -227,12 +232,4 @@ export class Ground {
+     });
+   }
+-  /** 城鎮前的石板廣場：邊緣一塊塊鬆開，沒入草地 */
+-  private plaza(g: Paint, at: Pt, stone: string | CanvasPattern, wash: (x: number, y: number, a: number, b: number, color: string, alpha: number) => void): void {
+-    const [x, y] = [at[0] * S, at[1] * S];
+-    wash(x, y, 250, 130, '#5c4426', 0.4);
+-    g.save(); g.beginPath();
+-    for (let i = 0; i <= 60; i++) { const a = (i / 60) * PI * 2, r = 1 + 0.07 * sin(a * 7 + at[0]) + 0.05 * sin(a * 13 + at[1]); g.lineTo(x + cos(a) * 190 * r, y + sin(a) * 84 * r); }
+-    g.closePath(); g.fillStyle = stone; g.fill(); g.lineWidth = 5; g.strokeStyle = '#4a37223d'; g.stroke(); g.clip(); wash(x, y - 20, 190, 90, '#ffe9b8', 0.24); g.restore();
+-  }
+   private bridge(g: Paint, x: number, y: number, angle: number): void {
+     const long = 2 * (HALF.river * S + 50); let a = angle; while (a > PI / 2) a -= PI; while (a < -PI / 2) a += PI;

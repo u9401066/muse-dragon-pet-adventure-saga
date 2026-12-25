@@ -1,0 +1,33 @@
+/** 每公尺 64 像素是主景的交稿寬度。依可通行的門洞、推車和農具校正投影，兩處離島為遠景。 */
+export const stops: Readonly<Record<string, { width: number; items: [string, string]; resident: string }>> = {
+  'free-tea': { width: 6, items: ['大陶壺與杯架', '寫著「請自己倒」的木牌'], resident: '從沒有人見過的燒水人' }, // 亭內淨高 68 × 1
+  'lantern-market': { width: 6.5, items: ['串烤小車', '撈金魚一樣的撈光點攤'], resident: '同一個攤位賣了三代的一家' }, // 車棚淨高 129 × 0.5
+  'thousand-steps': { width: 9.54, items: ['竹管引水槽', '插著木牌的田埂'], resident: '只肯倒著插秧的老農' }, // 門洞 63 × 1.06
+  'switchback': { width: 13.2, items: ['停在折點的礦車', '手扳轉轍器'], resident: '每天倒著開車的駕車人' }, // 轉轍屋淨高 39 × 1.65
+  'smoking-vale': { width: 8, items: ['黃結晶採集筐', '「請站在繩外」的告示'], resident: '鼻子已經聞不到臭味的採礦人' }, // 爐棚淨高 69 × 1
+  'swaying-bridge': { width: 8.46, items: ['一次能過幾人的木牌', '橋索上的小鈴'], resident: '替每個過橋的人記步數的孩子' }, // 門洞 72 × 0.94
+  'seashell-pass': { width: 8, items: ['放化石拓印的木桌', '鑿痕旁的「不要敲」木牌'], resident: '堅持這裡以前是海的石匠' }, // 門洞 62 × 1
+  'cloud-sea-hut': { width: 8, items: ['門口的登記簿架', '一排晾著的雨披'], resident: '每天下午準時把客人叫進屋的看守人' }, // 門洞 66 × 1
+  'flower-carts': { width: 5.6, items: ['蜂箱兩只', '掛著面罩與煙罐的木架'], resident: '地址寫不完的養蜂人' }, // 篷車輪徑 62 × 0.7
+  'jelly-well': { width: 6.58, items: ['搓籽的布袋與木盆', '切成方塊的涼凍一盤'], resident: '堅持不用火也能煮東西的老婆婆' }, // 棚內淨高 72 × 0.94
+  'green-bamboo': { width: 6.32, items: ['編到一半的大籃', '竹筏一張'], resident: '能用一根竹子做完一頓飯的編匠' }, // 門洞 86 × 0.79
+  'oldest-tree': { width: 14, items: ['繞樹的木棧道一段', '年輪圓盤'], resident: '替樹寫日記的守林人' }, // 門洞 48 × 1.4
+  'covered-walk': { width: 12.1, items: ['掛在廊下的一排雨傘', '磨得發亮的石階'], resident: '從街頭走到街尾不淋溼的信差' }, // 門洞 60 × 1.1
+  'persimmon-racks': { width: 4.5, items: ['單層柿篩', '削皮的長凳'], resident: '聽風決定今天翻不翻面的一家人' }, // 晾架全高 126 × 0.5
+  'walled-garden': { width: 9, items: ['堆石牆的石頭堆', '牆角的水甕'], resident: '把風關在外面的種菜人' }, // 石牆 29 × 1
+  'gold-lily-slope': { width: 13.77, items: ['曬花的竹蓆', '背簍'], resident: '天沒亮就要採花的姊妹' }, // 門洞 46 × 1.53
+  'marble-gorge': { width: 10, items: ['有花紋的圓石', '掛安全盔的木架'], resident: '從石頭花紋讀故事的刻字匠' }, // 近端護欄 31 × 1
+  'lights-out-hill': { width: 11.44, items: ['罩著紅布的提燈', '刻方位的石盤'], resident: '要求旅客把燈蓋起來的守夜人' }, // 門洞 47 × 1.43
+  'banyan-market': { width: 18.6, items: ['垂鬚間的長凳', '秤與菜籃'], resident: '替大家保管鑰匙的下棋老人' }, // 棚內淨高 42 × 1.55
+  'hundred-ponds': { width: 12.06, items: ['木閘門', '塘邊的水鳥'], resident: '輪流開水的閘長' }, // 門洞 50 × 1.34
+  'melon-sandbar': { width: 9.84, items: ['大西瓜一堆', '用草蓋瓜的竹籤'], resident: '相信大水會回來的瓜農' }, // 瓜寮淨高 54 × 1.23
+  'ox-sugar-mill': { width: 9.13, items: ['甘蔗堆', '倒在木盤裡的黑糖塊'], resident: '只用鼻子就知道何時起鍋的師傅' }, // 牛肩高 56 × 0.83
+  'moon-gullies': { width: 10.6, items: ['刺竹', '裂成片的泥地路牌'], resident: '在沒有草的地方養羊的人' }, // 門洞 63 × 1.06
+  'long-net-beach': { width: 7.47, items: ['繩圈', '敲來叫人的木梆'], resident: '聽見木梆就分得到魚的一整個村子' }, // 船身側高 39 × 0.83
+  'oyster-racks': { width: 11.4, items: ['一串蚵殼', '剝蚵的矮凳與木盆'], resident: '邊剝蚵邊講古的婆婆們' }, // 棚內淨高 59 × 1.14
+  'hanging-pencils': { width: 13.5, items: ['插在泥裡的小苗', '舉著大螯的招潮蟹'], resident: '替小樹取名字的看灘人' }, // 觀察棚淨高 44 × 1.5
+  'dark-beach': { width: 8, items: ['圍起龜巢的木樁', '沙上的龜爬痕'], resident: '晚上只准用腳摸路的守灘人' }, // 矮棚開口 40 × 1
+  'spoonbill-marsh': { width: 8.1, items: ['有觀察孔的蘆葦牆', '數鳥的木珠架'], resident: '每年冬天點名的數鳥人' }, // 琵鷺體高 35 × 0.9
+  'turtle-back-isle': { width: 14, items: ['小碼頭', '冒泡的海水'], resident: '每天看島「抬頭」沒有的渡船人' }, // 島嶼示意 遠景 × 1
+  'seven-storey-light': { width: 8, items: ['油桶與捐油名冊', '繫船石'], resident: '輪班添油的三個人' }, // 塔身層距 20 × 1
+};
