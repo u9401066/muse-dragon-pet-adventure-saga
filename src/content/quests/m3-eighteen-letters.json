@@ -172,41 +172,49 @@
     "a01": {
       "type": "narration",
       "text": "老信使坐在馬廄門口，用一塊油布擦他的信袋。皮袋擦好了，他又擦扣子。信使馬站在旁邊，已經自己低下頭，等著他來套韁繩。牠等得很有耐心，只踏了三下腳。",
+      "en": "The old courier sits by the stable. He cleans his bag. His horse stands next to him. It puts its head down. It is ready to go.",
       "next": "a02"
     },
     "a02": {
       "type": "line",
       "speaker": "old-courier",
       "text": "那天在里程石旁邊，你們看見遠遠的那片屋頂了吧？塌了一角的那片。",
+      "en": "Do you remember that day, by the big stone? You saw a roof far away. One corner was broken.",
+      "listen": "roof",
       "next": "a03"
     },
     "a03": {
       "type": "line",
       "speaker": "old-courier",
       "text": "石頭上寫的那間換馬亭，我想起來了。走遠路的馬，在那裡喝水、換班。",
+      "en": "I remember it now. It is the horse house. Horses drink there. They rest there.",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "girl",
       "text": "裡面還有東西嗎？",
+      "en": "Is there anything in it?",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "old-courier",
       "text": "有一面牆的信格。六條路，六排。信放對了格子，才到得了對的人手上。",
+      "en": "There is a wall of letter boxes. Six roads, six rows. Put a letter in the right box. Then it goes to the right person.",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "dragon",
       "text": "第六條路也有一排？",
+      "en": "Is there a row for the sixth road, too?",
       "next": "a07"
     },
     "a07": {
       "type": "narration",
       "text": "老信使的手停了一下。他伸出手指往前點，一排、兩排、三排……點到第六排，他的手自己伸進信袋，拿出一樣看不見的東西，輕輕往前一放。袋子裡什麼也沒有。",
+      "en": "The old courier points at the air. One row, two rows, three rows. At row six, his hand goes into his bag. He takes out something. But there is nothing in his hand.",
       "next": "a08"
     },
     "a08": {
@@ -214,6 +222,7 @@
       "speaker": "old-courier",
       "expr": "sad",
       "text": "我的手還記得，我放過信在那裡。可是後來，誰來拿走的呢？",
+      "en": "My hand remembers. I put letters there. But then who took them?",
       "next": "a09"
     },
     "a09": {
@@ -221,34 +230,41 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "屋頂塌過的房子，不能說進去就進去。我走第一個，我說可以，你們再跟上。",
+      "en": "The roof is broken. We cannot just walk in. I go first. I say OK. Then you come.",
       "next": "a10"
     },
     "a10": {
       "type": "narration",
       "text": "老信使從口訣本後面撕下一張空白的紙，放在你手上。「從前看亭子的人，每天開門以前，都要先做一件事。」他說，「看看柱子站得直不直。」",
+      "en": "The old courier gives you a piece of paper. \"Someone took care of that house,\" he says. \"Every morning, he did one thing first. He looked at the posts. Were they straight?\"",
       "next": "a11"
     },
     "a11": {
       "type": "line",
       "speaker": "old-courier",
       "text": "紙先對摺一次。再摺一次，讓摺痕疊著摺痕。好，看中間那個尖尖的角。",
+      "en": "First, fold the paper. Now fold it again. Good. Look at that corner in the middle.",
+      "listen": "fold",
       "next": "a12"
     },
     "a12": {
       "type": "narration",
       "text": "你把紙角放到門框的角落，剛好貼滿，一點縫也沒有。放到窗子的角落，也貼滿了。幼龍要你量牠的耳朵。耳朵太尖，紙角怎麼放都太大。",
+      "en": "You put the corner on the door. It fits! You put it on the window. It fits, too! But it does not fit the dragon's ear.",
       "next": "a13"
     },
     "a13": {
       "type": "line",
       "speaker": "old-courier",
       "text": "柱子和橫樑也要這樣，紙角一放就貼滿。貼不滿的那一根，別站在它底下。",
+      "en": "Now try it on the posts in that house. One corner may not fit. Do not stand under that one.",
       "next": "a13b"
     },
     "a13b": {
       "type": "line",
       "speaker": "sylvie",
       "text": "貼滿了，也只是第一步。還要懂房子的大人敲過柱子、看過屋頂，才能進去。",
+      "en": "That is only the first step. A grown-up must look at everything, too. Then we can go in.",
       "next": "a14"
     },
     "a14": {
@@ -256,27 +272,32 @@
       "speaker": "girl",
       "expr": "smile",
       "text": "繩子給你們，還有紅布。危險的那一邊圍起來，誰都看得見！",
+      "en": "Here is a rope. And here is some red cloth. Put them on the bad side. Then everyone can see it!",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
       "text": "過了里程石，大家一起唱，一起走，誰也沒有忘記要去哪裡。翻過草坡，林子邊上有一間矮矮的石頭房子，屋頂右邊塌了一角。左邊還站著，門板上刻著一匹低頭喝水的馬。",
+      "en": "You sing and walk together. Nobody forgets. Then you see a small stone house. One corner of the roof is broken. There is a horse on the door.",
       "next": "b02"
     },
     "b02": {
       "type": "narration",
       "text": "希爾薇用劍鞘在地上畫了一條線。「站在線外面。」她一個人走進去。你聽見她敲木頭的聲音，叩，叩，叩。敲到右邊，聲音忽然變悶了。",
+      "en": "Sylvie draws a line on the ground. \"Stand behind this,\" she says. She goes in alone. Knock, knock, knock. Then one knock sounds different.",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "sylvie",
       "text": "三根柱子我都敲過了。牆破了一塊，你從線外面看，用紙角替我比一比。",
+      "en": "I knocked on all three posts. There is a hole in the wall. Look through it. Use your paper corner to help me.",
       "next": "b04"
     },
     "b04": {
       "type": "narration",
       "text": "你把紙角舉到眼前，閉上一隻眼睛，對準柱子和橫樑張開的那個角。從左邊開始，一根一根比過去。幼龍也閉上一隻眼睛，然後兩隻都閉上了。",
+      "en": "You hold up the paper. You close one eye. You look at the posts, one by one. The dragon closes one eye, too. Then it closes both eyes.",
       "next": "b05"
     },
     "b05": {
@@ -301,33 +322,40 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "對。我敲到那一根，聲音也是悶的。柱腳往外滑開了，撐不住屋頂。",
+      "en": "Yes. That one sounded bad, too. The post moved. It cannot hold up the roof.",
       "next": "b07"
     },
     "b06b": {
       "type": "line",
       "speaker": "sylvie",
       "text": "紙角貼滿的站得直。你看右邊，角張得比紙角大，柱腳往外滑開了。",
+      "en": "A good post fits your paper. Now look at the post on the right. The corner is too big. That post moved.",
       "next": "b07"
     },
     "b07": {
       "type": "narration",
       "text": "她把繩子從中間的柱子拉到石牆邊，繫上三條紅布。紅布這一邊可以走，那一邊只能用眼睛看。信使馬留在門外，望著亭子後面。那裡的草，越遠越白。",
+      "en": "Sylvie ties a rope and three red cloths. This side is safe. That side is not. The horse waits outside. Far away, the grass turns white.",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "sylvie",
       "text": "可以進來了，跟著我的腳印走。沒有懂房子的大人先看過，這種房子一步也別進。",
+      "en": "You can come in now. Walk in my steps. A grown-up must always look first. Never go into an old house alone.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
       "text": "屋裡有舊乾草的味道，還有一點點蠟的味道。光從屋頂的破洞照進來，正好照在一整面牆上。牆上釘著六排木格子，每一排的最前面，都刻著一條路。",
+      "en": "It smells like old hay. Light comes in from the roof. It falls on the wall. There are six rows of wood boxes. There is a road on each row.",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
       "text": "你一排一排念過去。七井礦場、石磨鎮、長明城、三燈港、封印書庫，五排都空了，格子裡只有灰塵，和一個空空的小鳥巢。第六排的最前面，沒有刻字。",
+      "en": "You read the rows. Five rows are empty. There is only dust, and one little bird's nest. Row six has no name.",
+      "listen": "nest",
       "next": "c03"
     },
     "c03": {
@@ -335,34 +363,41 @@
       "speaker": "dragon",
       "expr": "excited",
       "text": "第六排有信！塞得滿滿的！",
+      "en": "There are letters in row six! It is full!",
       "next": "c04"
     },
     "c04": {
       "type": "line",
       "speaker": "old-courier",
       "text": "從那邊來的信，分到前面五排。要往那邊去的，就放在這一排。",
+      "en": "These five rows are for our towns. Row six is for that place.",
       "next": "c05"
     },
     "c05": {
       "type": "line",
       "speaker": "sylvie",
       "text": "別的格子都積了厚厚一層灰。你們看，這一排的信，一點灰也沒有。",
+      "en": "The other boxes are full of dust. Look at these letters. They are very clean.",
+      "listen": "clean",
       "next": "c06"
     },
     "c06": {
       "type": "line",
       "speaker": "dragon",
       "text": "誰來擦的？",
+      "en": "Who cleaned them?",
       "next": "c07"
     },
     "c07": {
       "type": "narration",
       "text": "老信使拿著油布，往第六排伸過手去。指尖還沒有碰到信，背後忽然「啪」的一聲，比關門還響。他低頭一看，油布不見了。",
+      "en": "The old courier puts out his hand. He has a cloth in it. Snap! He looks down. The cloth is gone!",
       "next": "c08"
     },
     "c08": {
       "type": "narration",
       "text": "牆角有一只大木箱，箱蓋的邊上長著一排裂開的木牙齒。牠嚼了兩下，呸，把油布吐出來。然後牠拖著身體，一寸一寸挪到第六排前面，擋住。",
+      "en": "It is a big box with wood teeth. It bites the cloth. It does not like it. Then it moves slowly. It stands in front of row six.",
       "next": "c09"
     },
     "c09": {
@@ -370,23 +405,27 @@
       "speaker": "old-courier",
       "expr": "surprised",
       "text": "這是裝信的箱子！從前牠很安靜，一整天只會「喀」一聲。",
+      "en": "This is the letter box! It was so quiet before. It only said \"click,\" one time a day.",
       "next": "c10"
     },
     "c10": {
       "type": "line",
       "speaker": "dragon",
       "text": "馬廄裡也有一只會咬人的！",
+      "en": "There is a box in our stable, too. It bites!",
       "next": "c11"
     },
     "c11": {
       "type": "line",
       "speaker": "old-courier",
       "text": "那一只裝馬梳，咬的是梳子。這一只裝的是信，脾氣認真多了。",
+      "en": "That one keeps brushes. This one keeps letters. So this one is much more careful.",
       "next": "c12"
     },
     "c12": {
       "type": "narration",
       "text": "你往左走一步，木箱往左挪一步。幼龍往右跳一步，木箱往右挪一步。誰靠近，牠就對誰掀開蓋子。可是牠的背一直輕輕靠著那排信，一封也沒有壓皺。",
+      "en": "You go left. The box goes left. The dragon jumps right. The box goes right. But it does not hurt one letter.",
       "next": "c13"
     },
     "c13": {
@@ -394,17 +433,20 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "灰塵是牠擦掉的。那是別人的信，牠沒有做錯。",
+      "en": "So the box cleaned them. They are not our letters. It did nothing wrong.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
       "text": "木箱正面釘著一塊銅牌，上面的字只剩下一個。箱蓋一開一合，牠想說話，來來回回也只有那個字：「鑰……鑰……」",
+      "en": "There were words on the box. Now only one is left. The box opens and closes. It wants to talk. \"Key... key...\"",
       "next": "d02"
     },
     "d02": {
       "type": "line",
       "speaker": "old-courier",
       "text": "鑰匙？我手上從來沒有過。管鑰匙的，是看亭子的人。",
+      "en": "The key? I never had it. Another man had the key. He took care of this house.",
       "next": "d02a"
     },
     "d02a": {
@@ -428,22 +470,26 @@
     "d02b": {
       "type": "narration",
       "text": "木釘上掛著一副小小的馬鞍，灰塵有一根手指那麼厚。沒有鑰匙。可是木釘旁邊的木牌歪了，你伸手把它扶正，牌子後面掉下一張捲起來的紙。",
+      "en": "You find a very small seat for a horse. There is no key. You fix the sign next to it. A piece of paper falls out!",
       "next": "d02e"
     },
     "d02c": {
       "type": "narration",
       "text": "牌子上寫著換班的馬。你把牌子翻過來，背面沒有鑰匙，倒是夾著一張捲起來的紙。紙邊被小蟲咬過，裡面的字還在。",
+      "en": "There are horse names on the sign. You turn it over. There is no key. But there is a piece of paper! You can still read it.",
       "next": "d02e"
     },
     "d02d": {
       "type": "narration",
       "text": "水桶是乾的，裡面睡著一隻壁虎。你們沒有吵牠，踮著腳走開。幼龍的尾巴掃到旁邊的木牌，牌子後面掉下一張捲起來的紙。",
+      "en": "The bucket is dry. A little animal is asleep in it. You walk away softly. The dragon's tail hits a sign. A piece of paper falls out!",
       "next": "d02e"
     },
     "d02e": {
       "type": "line",
       "speaker": "sylvie",
       "text": "紙上有字嗎？我看過去，只有一片白。",
+      "en": "Are there words on it? I only see a white paper.",
       "next": "p03"
     },
     "p03": {
@@ -520,6 +566,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "鑰匙交給牠自己保管？那牠為什麼還在找？",
+      "en": "The box keeps its own key? Then why is it looking for it?",
       "next": "d02g"
     },
     "d02g": {
@@ -527,6 +574,7 @@
       "speaker": "old-courier",
       "expr": "sad",
       "text": "新來的人……我從來沒有看過什麼新來的人。牠就這樣看著家，看到現在。",
+      "en": "A new man? I never saw a new man. So the box did it all alone. It still keeps this house.",
       "next": "d03"
     },
     "d03": {
@@ -534,6 +582,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "牠忘了鑰匙在哪裡，也忘了自己是誰。別搶牠的信。念牠的名字，我守著。",
+      "en": "It forgot the key. It forgot its own name. Do not take its letters. Read its name. I will stand by you.",
       "next": "d04"
     },
     "d04": {
@@ -544,6 +593,7 @@
     "d05": {
       "type": "narration",
       "text": "箱蓋「喀」的一聲，輕輕合上了。銅牌上的字全亮起來：「唯持鑰者可啟此蓋。」意思是，拿著鑰匙的人，才可以打開這個蓋子。你這才看見，鎖頭旁邊有一條細鍊子，掛著一把小鑰匙。",
+      "en": "Click. The box closes softly. Now you can read all the words on it. \"Only the one with the key can open me.\" Then you see a little key on it.",
       "next": "d06"
     },
     "d06": {
@@ -551,11 +601,14 @@
       "speaker": "dragon",
       "expr": "excited",
       "text": "鑰匙一直掛在你自己身上！",
+      "en": "The key was on you all the time!",
+      "listen": "key",
       "next": "d07"
     },
     "d07": {
       "type": "narration",
       "text": "幼龍笑得滾了一圈。木箱沒有笑。過了一會兒，蓋子縫裡傳出很低的聲音：「我看不見自己的脖子。」",
+      "en": "The dragon laughs and laughs. The box does not laugh. Then it talks, very low. \"I cannot see my own neck.\"",
       "next": "d08"
     },
     "d08": {
@@ -563,16 +616,19 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "我們不拆信，只想知道它們要給誰。可以讓我們看看外面嗎？",
+      "en": "We will not open them. We only want to know their names. Can we look at the outside?",
       "next": "d09"
     },
     "d09": {
       "type": "narration",
       "text": "「外面，可以。」木箱說，「裡面，不可以。」牠用蓋子把信一封一封含下來，排在乾淨的木板上，排一封，數一聲。數到十八，牠又從頭檢查了一遍。",
+      "en": "\"Outside, yes,\" says the box. \"Inside, no.\" It takes out the letters, one by one. Eighteen. Then it looks at them all again.",
       "next": "d10"
     },
     "d10": {
       "type": "narration",
       "text": "老信使彎著腰看了半天，直起來，搖搖頭。在他眼裡，信封上只剩下火漆印，字全都白了。大家一起轉過頭來看你。",
+      "en": "The old courier looks for a long time. He cannot see any words. They are all white. Everyone turns around. They all look at you.",
       "next": "p01"
     },
     "p01": {
@@ -657,12 +713,14 @@
       "type": "line",
       "speaker": "dragon",
       "text": "這五封的字，一樣歪！",
+      "en": "These five are the same. The words are not straight!",
       "next": "d12"
     },
     "d12": {
       "type": "line",
       "speaker": "sylvie",
       "text": "同一個孩子寄的。日期看不見了，背面還有字。",
+      "en": "One child sent all five. We cannot read the days. But there is more on the back.",
       "next": "o01"
     },
     "o01": {
@@ -682,6 +740,8 @@
     "d13": {
       "type": "narration",
       "text": "五個信封排成一排。一顆牙，兩顆牙，一粒米，半顆新牙。從秋天的開頭，一路排到秋天的末尾。老信使低下頭，看著那五枚歪歪的麥穗印。",
+      "en": "Now five letters are in a line. One tooth, two teeth, then a new tooth. The old courier looks at the five red seals.",
+      "listen": "tooth",
       "next": "d14"
     },
     "d14": {
@@ -689,6 +749,7 @@
       "speaker": "old-courier",
       "expr": "surprised",
       "text": "這個印……我認得。蓋得這麼歪的，只有那一家。",
+      "en": "I know this seal. It is never straight. Only one family does it like this!",
       "next": "t02"
     },
     "t02": {
@@ -711,28 +772,33 @@
       "type": "line",
       "speaker": "dragon",
       "text": "信沒有丟，是還沒有人來拿。",
+      "en": "The letters are not lost. Nobody came to get them yet.",
       "next": "d15"
     },
     "d15": {
       "type": "line",
       "speaker": "dragon",
       "text": "新年以前，車子沒有來接嗎？",
+      "en": "Did the cart not come before New Year?",
       "next": "d16"
     },
     "d16": {
       "type": "narration",
       "text": "沒有人答得出來。木箱的蓋子動了一下，又動了一下。「沒有來。」牠說，「我等。我擦灰塵。」",
+      "en": "Nobody can answer. The box moves a little. \"It did not come,\" it says. \"I wait. I clean.\"",
       "next": "d17"
     },
     "d17": {
       "type": "narration",
       "text": "牠把蓋子整個打開。「還有一封。這一封不去那裡，是從那裡來的。」箱底躺著一封信，封口壓著一朵乾掉的白色蘆花。你念出信封上的字：「岔路旅店，哈洛收。」",
+      "en": "The box opens wide. \"One more,\" it says. \"It came from that place.\" There is a dry white flower on it. \"To Harold, at the inn.\"",
       "next": "d18"
     },
     "d18": {
       "type": "line",
       "speaker": "old-courier",
       "text": "給旅店的，等我下一趟來拿。……新來的人沒有到，我也沒有到。",
+      "en": "It was for the inn. It waited for my next trip. The new man did not come. And I did not come.",
       "next": "d19"
     },
     "d19": {
@@ -740,27 +806,33 @@
       "speaker": "old-courier",
       "expr": "sad",
       "text": "我的下一趟，走到里程石就斷了。",
+      "en": "My next trip stopped at the big stone.",
       "next": "d20"
     },
     "d20": {
       "type": "narration",
       "text": "木箱用蓋子把鍊子扯下來，將鑰匙推到老信使腳邊。「拿鑰匙的人。」牠說，「信交給你。十八，加一。數好。」",
+      "en": "The box gives its key to the old courier. \"You have the key now,\" it says. \"Take the letters. Eighteen and one. Count them well.\"",
       "next": "d21"
     },
     "d21": {
       "type": "narration",
       "text": "老信使數了兩遍。十八，加一。他把信放進信袋，扣上扣子，又摸了一下扣子。早上出門的時候，這只袋子還是空的。「現在，」他對你說，「換我們當送信的人了。」",
+      "en": "He counts them two times. Eighteen and one. He puts them in his bag. This morning, the bag was empty. \"Now we take the letters,\" he tells you.",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
       "text": "哈洛把手在紅背心上擦了三次，才接過那封信。他看不見上面的字。他用拇指摸著那朵乾掉的蘆花，摸了一會兒。「怪了，」他說，「這朵花，我每天都看得到。在哪裡呢？」",
+      "en": "Harold cleans his hands. He cannot see the words. He touches the dry flower on the letter. \"I see this every day. But where?\"",
+      "listen": "flower",
       "next": "e02"
     },
     "e02": {
       "type": "line",
       "speaker": "harold",
       "text": "這是寫給我的，我說可以拆。……你念，念慢一點。",
+      "en": "It is my letter. We can open it. Please read it to me. Read it slowly.",
       "next": "p02"
     },
     "p02": {
@@ -840,6 +912,7 @@
     "e03": {
       "type": "narration",
       "text": "信念完了，沒有人說話。有一位客人的湯匙掉在地上，滾到桌子底下去了，他也沒有彎腰去撿。",
+      "en": "You finish the letter. Nobody talks. Someone's spoon falls on the floor. He does not pick it up.",
       "next": "e04"
     },
     "e04": {
@@ -847,12 +920,15 @@
       "speaker": "harold",
       "expr": "sad",
       "text": "枕頭……我們的枕頭，一直是蘆花的。我從來沒想過是誰送的。",
+      "en": "Our pillows! They are full of these soft white flowers. I never asked who made them.",
+      "listen": "pillows",
       "next": "e05"
     },
     "e05": {
       "type": "line",
       "speaker": "innkeeper",
       "text": "每年晒枕頭的是我，我也沒有問過。二十年，一次也沒有。",
+      "en": "I wash them every year. I never asked, either. Twenty years! Not one time.",
       "next": "e05a"
     },
     "e05a": {
@@ -868,6 +944,7 @@
       "speaker": "shipwright",
       "expr": "surprised",
       "text": "松木真的怕雨。……是我叫她寫的。她就住在我家隔壁。",
+      "en": "That wood does not like rain. It is true. I asked her to write that. She lives next door to me.",
       "next": "e06c"
     },
     "e06c": {
@@ -875,11 +952,14 @@
       "speaker": "harold",
       "expr": "surprised",
       "text": "隔壁？班諾，那你家在哪裡？",
+      "en": "Next door? Benno, where is your home?",
       "next": "e06d"
     },
     "e06d": {
       "type": "narration",
       "text": "老客人放下湯匙。「我家的窗子朝西。推開來，就是她晒蘆花的院子。鴨子老是鑽進去，出來的時候，一身都是白的。」他越說越快，說到一半，忽然停住了。",
+      "en": "\"My window looks west. I can see her garden. The ducks go in. They come out all white!\" Then he stops.",
+      "listen": "ducks",
       "next": "e06e"
     },
     "e06e": {
@@ -887,6 +967,7 @@
       "speaker": "shipwright",
       "expr": "sad",
       "text": "那個地方叫……名字到了嘴邊，我說不出來。",
+      "en": "The name of that place is... I almost have it. But I cannot say it.",
       "next": "e06f"
     },
     "e06f": {
@@ -894,17 +975,20 @@
       "speaker": "harold",
       "expr": "gentle",
       "text": "不急。說得出鴨子，已經很多了。先喝湯。",
+      "en": "Take your time. You remembered the ducks. That is a lot! Eat your soup first.",
       "next": "e07"
     },
     "e06b": {
       "type": "narration",
       "text": "念到蚯蚓的時候，窗邊的老客人笑了一聲。笑完，他自己也愣住了，低頭看著自己的手。「松木真的怕雨。」他小聲說。",
+      "en": "You read, \"My words look like worms.\" The old man by the window laughs. Then he looks at his hands. \"That wood does not like rain,\" he says softly.",
       "next": "e07"
     },
     "e07": {
       "type": "line",
       "speaker": "harold",
       "text": "一個枕頭我睡了那麼久，底下是誰的手，我卻不知道。",
+      "en": "I sleep on that pillow every night. But I do not know who made it.",
       "next": "t01"
     },
     "t01": {
@@ -941,6 +1025,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "書上還縫了字！……太小了，我看不清楚。上面說不定寫著我。",
+      "en": "There are words in the book, too! They are too small. Maybe they are about me!",
       "next": "h03"
     },
     "h02b": {
@@ -948,6 +1033,7 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "燈旁邊留了一圈白線，是縫出來的光。真好看。",
+      "en": "Look at the white line around the lamp. It is the light. It is so pretty.",
       "next": "h03"
     },
     "h02c": {
@@ -955,11 +1041,13 @@
       "speaker": "dragon",
       "expr": "surprised",
       "text": "是我！……做枕頭的時候，我還是一顆蛋呢。",
+      "en": "It is me! But I was still an egg then!",
       "next": "h03"
     },
     "h03": {
       "type": "narration",
       "text": "等大家都回房睡了，樓下還有一盞燈。哈洛把那封信攤在桌上，明明看不見，還是低頭看著。佩拉在旁邊刷鍋子，刷了很久。",
+      "en": "Everyone goes back to bed. One lamp is still on. Harold looks at the letter. He cannot see the words. Pella cleans a pot for a very long time.",
       "next": "h04"
     },
     "h04": {
@@ -967,12 +1055,14 @@
       "speaker": "harold",
       "expr": "sad",
       "text": "她說新年以前會來。我那時候，有沒有到門口等呢？",
+      "en": "She said, \"We will come before New Year.\" Did I wait for them at the door?",
       "next": "h05"
     },
     "h05": {
       "type": "line",
       "speaker": "innkeeper",
       "text": "有。那年新年，我多煮了一鍋湯，熱了又熱，熱了三天，沒有人來喝。",
+      "en": "Yes. I made more soup that New Year. I made it hot again and again. Three days. Nobody came.",
       "next": "h06"
     },
     "h06": {
@@ -980,27 +1070,34 @@
       "speaker": "innkeeper",
       "expr": "gentle",
       "text": "你在門口站了三天，回來跟我說，路上一定是雪太大了。",
+      "en": "You stood at the door for three days. Then you said, \"There is too much snow.\"",
+      "listen": "snow",
       "next": "h07"
     },
     "h07": {
       "type": "narration",
       "text": "哈洛抬起頭。「我真的等過？」「真的。」佩拉說，「第三天晚上，你自己把那鍋湯喝完了，一口也沒有剩。」哈洛笑了一聲，又拿袖子擦了擦臉。桌上的燈照著信，那朵蘆花的影子，比花還要大。",
+      "en": "\"Did I really wait?\" asks Harold. \"You did,\" says Pella. \"On night three, you ate all that soup.\" Harold laughs and cleans his face.",
       "next": "f01"
     },
     "f01": {
       "type": "narration",
       "text": "天一亮，哈洛扛著一塊新木板，站在掛鑰匙的牆邊。他把木板的一邊靠著牆，釘了兩根釘子，退後三步看一看，又走回來。",
+      "en": "The sun is up. Harold wants to make a shelf. He puts a board on the wall. He uses two nails. He steps back and looks at it.",
+      "listen": "shelf",
       "next": "f02"
     },
     "f02": {
       "type": "line",
       "speaker": "harold",
       "text": "十八封信，不能再塞在黑黑的格子裡。架子歪不歪，你替我看。",
+      "en": "These eighteen letters need a good, bright place. Look at my shelf. Is it straight?",
       "next": "f03"
     },
     "f03": {
       "type": "narration",
       "text": "你拿出那張摺過兩次的紙，把紙角塞到木板底下，一邊貼著牆，一邊要貼著木板。可是木板往下垂，紙角被它壓彎了，怎麼塞也塞不進去。",
+      "en": "You take out your paper corner. You put it under the board. But the board is falling down. The paper does not fit.",
       "next": "f04"
     },
     "f04": {
@@ -1022,6 +1119,7 @@
       "speaker": "dragon",
       "expr": "excited",
       "text": "再高一點，再一點……停！貼滿了，一條縫也沒有！",
+      "en": "Up a little more. A little more. Stop! It fits!",
       "next": "f06"
     },
     "f05b": {
@@ -1029,39 +1127,46 @@
       "speaker": "harold",
       "expr": "surprised",
       "text": "往下……哎呀！信全滑到我鞋子上了。往上，往上！",
+      "en": "Down... Oh no! The letters fell on my shoes. Up, up!",
       "next": "f05c"
     },
     "f05c": {
       "type": "narration",
       "text": "哈洛把木板的外頭慢慢抬高，抬到紙角貼滿了牆，也貼滿了木板。幼龍把十八封信從他的鞋子旁邊撿回來，一封一封吹乾淨。",
+      "en": "Harold lifts the board slowly. Now the paper fits the wall. It fits the board, too. The dragon picks up the letters. It blows on every one.",
       "next": "f06"
     },
     "f06": {
       "type": "narration",
       "text": "別人看不見信封上的字，你就替每一封寫一塊小木牌：從哪裡來，要給誰。潔米用紅線一塊一塊綁好。只有「住在哪裡」那一格，十八塊都空著。",
+      "en": "Other people cannot see the words. So you make a small sign for each letter. Jamie ties them with red string. But one part is empty. Where do they live?",
       "next": "f07"
     },
     "f07": {
       "type": "narration",
       "text": "老信使把信排上架子，十八封，一封也沒有少。哈洛的那一封不在上面。他把它放進背心最裡面的口袋，拍了兩下。",
+      "en": "The old courier puts up the letters. Eighteen. Harold's letter is not there. It is in his pocket, near his heart.",
       "next": "f08"
     },
     "f08": {
       "type": "line",
       "speaker": "innkeeper",
       "text": "寄信的人等了那麼久，總該告訴他們，信沒有丟吧？",
+      "en": "The writers waited so long. We must tell them. Their letters are not lost.",
       "next": "f09"
     },
     "f09": {
       "type": "line",
       "speaker": "girl",
       "text": "那收信的人呢？他們要是真的來了，第六排是空的，會嚇一跳！",
+      "en": "But who are the letters for? Maybe they will really come! Then they will see an empty row!",
       "next": "f10"
     },
     "f10": {
       "type": "line",
       "speaker": "old-courier",
       "text": "兩件事都該做。可是天黑以前，只來得及做一件。先做哪一件，你來說。",
+      "en": "We must do both. But it will be dark soon. We can only do one today. Which one is first? You tell us.",
       "next": "x01"
     },
     "x01": {
@@ -1093,34 +1198,41 @@
     "y01": {
       "type": "narration",
       "text": "五封是同一個孩子寫的，所以卡片只要十四張。你寫得很小心：「您從前寫的信沒有送到，也沒有丟，沒有人拆開過。要拿回去，還是再等一等，都請告訴我們。岔路旅店敬上。」",
+      "en": "You write fourteen cards very carefully. \"Your old letter is not lost. Nobody opened it. Do you want it back? Please tell us.\"",
       "next": "y01b"
     },
     "y01b": {
       "type": "line",
       "speaker": "dragon",
       "text": "信封上沒有寄信人的名字。卡片要交給誰？",
+      "en": "There are no writers' names. Who do we give the cards to?",
       "next": "y02"
     },
     "y02": {
       "type": "line",
       "speaker": "old-courier",
       "text": "印子說得出是哪個地方。到了那裡，請當地的人看一看印，幫忙問。",
+      "en": "The seal tells us the town. Go there. Show them the seal. Ask for help.",
       "next": "y02b"
     },
     "y02b": {
       "type": "line",
       "speaker": "old-courier",
       "text": "十四張，六個地方。先往石磨鎮，那個換牙的孩子問了最多次。",
+      "en": "Fourteen cards, six towns. Millstone is first. That child asked me again and again.",
       "next": "y03"
     },
     "y03": {
       "type": "narration",
       "text": "多恩把往石磨鎮的卡片收進外衣，今天就出車。別的卡片，交給順路的客人，一人帶幾張。車輪咕嚕咕嚕往東北去了，老信使站在路口，聽到聽不見為止。",
+      "en": "Dorn puts the Millstone cards in his coat. Other guests take the other cards. The cart goes away. The old courier listens until he cannot hear it.",
       "next": "g01"
     },
     "z01": {
       "type": "narration",
       "text": "下午，你們又走了一趟換馬亭，把一張大紙條貼在第六排最前面：「這裡的十八封信，搬到岔路旅店了，一封也沒有少。請進來坐，湯是熱的。」木箱要你從頭到尾念給牠聽，才點了點蓋子。",
+      "en": "You go back to the horse house. You put up a big note. \"Your eighteen letters are at the inn. Please come in. The soup is hot.\"",
+      "listen": "note",
       "next": "z02"
     },
     "z02": {
@@ -1128,33 +1240,39 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "你不跟我們回去嗎？",
+      "en": "Will you come home with us?",
       "next": "z03"
     },
     "z03": {
       "type": "narration",
       "text": "「還會有信。」木箱說。牠挪回牆角，挑了一個照得到太陽、又離紅布最遠的地方。走遠了，你還聽見牠在背那張紙條：「湯是熱的……湯是熱的……」",
+      "en": "\"More letters will come,\" says the box. It finds a sunny corner. You walk away. You can still hear it. \"The soup is hot...\"",
       "next": "g01"
     },
     "g01": {
       "type": "narration",
       "text": "傍晚，哈洛走到路標底下，抬頭看那塊小牌：「還沒走通，請先進來問。」風一吹，小牌轉了半圈，又轉回來。",
+      "en": "It is evening. Harold looks up at the small sign. \"This road is not open yet. Come in and ask.\" The wind turns it around.",
       "next": "g02"
     },
     "g02": {
       "type": "line",
       "speaker": "harold",
       "text": "那時候我們一步也沒走過，才這樣寫。現在知道了，那邊有人給我寫過信。",
+      "en": "We did not know that road then. So we wrote this. Now I know something. Someone there wrote to me.",
       "next": "g03"
     },
     "g03": {
       "type": "line",
       "speaker": "girl",
       "text": "那小牌要換成什麼字？",
+      "en": "So what do we write on the sign now?",
       "next": "g04"
     },
     "g04": {
       "type": "narration",
       "text": "哈洛抓抓鬍子，沒有馬上回答。從前，送枕頭的奶奶住在那裡，等著換牙的孩子也住在那裡。可是「那裡」叫什麼，沒有人說得出來。小牌又轉了半圈，背面朝著大家，一個字也沒有。",
+      "en": "Harold does not answer yet. The pillow maker lived there. The child's friend lived there, too. But what is that place called? Nobody can say.",
       "next": "g05"
     },
     "g05": {

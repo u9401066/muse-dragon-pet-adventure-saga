@@ -263,12 +263,15 @@
       "type": "line",
       "speaker": "man",
       "text": "「八只鈴不會一起壞」？誰說的！我窖裡有三只桶，同一天漏！",
+      "en": "\"Eight bells cannot break together\"? Who says so? Three of my barrels broke on the same day!",
+      "listen": "barrels",
       "next": "a03"
     },
     "a03": {
       "type": "line",
       "speaker": "nisha",
       "text": "那是同一天買的桶！塔上的鈴又不是！",
+      "en": "You bought those barrels on the same day! The tower bells are different!",
       "next": "a04"
     },
     "a04": {
@@ -280,18 +283,22 @@
       "type": "line",
       "speaker": "man",
       "text": "星塔說鈴壞了，就是鈴壞了。八只碰巧一起壞，也不是不可能嘛！",
+      "en": "The tower says the bells broke, so they broke. All eight at once? Well, it is not impossible!",
       "next": "a05b"
     },
     "a05b": {
       "type": "line",
       "speaker": "nisha",
       "text": "席恩哥推過！一推就響！紙上寫得清清楚楚！",
+      "en": "Sean pushed them, and they rang! It says so right here!",
+      "listen": "pushed",
       "next": "a05c"
     },
     "a05c": {
       "type": "line",
       "speaker": "man",
       "text": "他那時候才十四歲，嚇都嚇傻了。推過，算數嗎？",
+      "en": "He was only fourteen, and he was very scared. Can we believe that?",
       "next": "a06"
     },
     "a06": {
@@ -303,18 +310,22 @@
       "type": "line",
       "speaker": "dragon",
       "text": "「不是不可能」，和「就是這樣」，中間差多遠？",
+      "en": "How far is it from \"not impossible\" to \"true\"?",
       "next": "a08"
     },
     "a08": {
       "type": "line",
       "speaker": "nisha",
       "text": "差八只鈴！我們也掛八只上去，等風停，看它們會不會一起不響！",
+      "en": "It is eight bells away! We can hang eight bells, too. When the wind stops, will they all be quiet together?",
+      "listen": "quiet",
       "next": "a09"
     },
     "a09": {
       "type": "line",
       "speaker": "copyist",
       "text": "塔上的八個方位，我都記得。小屋的屋頂可以掛。……可是，鈴呢？",
+      "en": "I remember where the eight bells were. We can hang them on the roof of my hut. But where can we get eight bells?",
       "next": "a10"
     },
     "a10": {
@@ -326,18 +337,22 @@
       "type": "line",
       "speaker": "man",
       "text": "要掛，就掛我的！我那只最大，最響！壞給你們看！",
+      "en": "Use mine! It is the biggest and the loudest! Let us see if it breaks!",
+      "listen": "loudest",
       "next": "a12"
     },
     "a12": {
       "type": "line",
       "speaker": "shepherd",
       "text": "它要是真的壞了，你就贏了。鈴也沒了。",
+      "en": "If it really breaks, you win. But then you have no bell.",
       "next": "a13"
     },
     "a13": {
       "type": "line",
       "speaker": "man",
       "text": "……贏了就好！",
+      "en": "Well, I still win!",
       "next": "a14"
     },
     "a14": {
@@ -345,12 +360,15 @@
       "speaker": "sylvie",
       "expr": "smile",
       "text": "那就一家一家去借。拿走別人家的鈴，總要替人家做一件事。",
+      "en": "Then we will go from house to house. If we borrow a bell, we should do something for that family.",
+      "listen": "borrow",
       "next": "a15"
     },
     "a15": {
       "type": "line",
       "speaker": "nisha",
       "text": "我再寫一封信，問山下的鐵匠！鈴是怎麼壞的，他一定最清楚！",
+      "en": "I will write to the blacksmith, too! He must know how bells break!",
       "next": "a16"
     },
     "a16": {
@@ -473,12 +491,15 @@
       "type": "line",
       "speaker": "dragon",
       "text": "所以，要讓八只鈴掛上屋頂，得先聽一個乳酪的故事。",
+      "en": "So first, before we hang the bells, we must hear a story about cheese.",
+      "listen": "cheese",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "man",
       "text": "坐，坐。先說好，聽到最後一句才算數。",
+      "en": "Sit down, sit down. But remember, you must listen to the very last word.",
       "next": "t01"
     },
     "t01": {
@@ -511,18 +532,22 @@
       "type": "line",
       "speaker": "copyist",
       "text": "從明天起，每天天亮以前數一次。同一只沙漏，鈴不換地方，不上油。",
+      "en": "From tomorrow, we count every day before sunrise. We use the same hourglass. We do not move the bells, and we do not oil them.",
       "next": "b07"
     },
     "b07": {
       "type": "line",
       "speaker": "ruben",
       "text": "這個不能換，那個不能換，到底什麼可以換？",
+      "en": "We cannot change this, and we cannot change that. So what can we change?",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "copyist",
       "text": "風。只有風可以換。這樣數目變了，我們才知道是誰做的。",
+      "en": "The wind. Only the wind can change. Then, if the number is different, we will know why.",
+      "listen": "change",
       "next": "b09"
     },
     "b09": {
@@ -622,6 +647,7 @@
     "c04": {
       "type": "narration",
       "text": "閉上眼，屋頂就變大了。西邊那只嗡的一聲，尾巴拖得老長。東邊叩叩兩下，乾乾脆脆。兩兄弟的門鈴一前一後，誰也不讓誰。你守南邊的銀鈴，它細得一不留神就會漏掉。數到一半，你覺得屋頂上少了一個角。",
+      "en": "When you closed your eyes, the roof became bigger. Then you felt that one corner of it was missing.",
       "next": "c05"
     },
     "c05": {
@@ -633,12 +659,15 @@
       "type": "line",
       "speaker": "nisha",
       "text": "北邊，零。我沒有睡著，也沒有數錯。它一聲都沒有響。",
+      "en": "The north bell, zero. I was not asleep, and I did not count wrong. It did not ring at all.",
+      "listen": "zero",
       "next": "c07"
     },
     "c07": {
       "type": "line",
       "speaker": "man",
       "text": "壞了！我說什麼來著！今天壞一只，明天壞兩只！",
+      "en": "It is broken! What did I tell you? One bell today, and two bells tomorrow!",
       "next": "c08"
     },
     "c08": {
@@ -693,6 +722,7 @@
       "type": "line",
       "speaker": "shipwright",
       "text": "別吵了。今天不算，這張抽掉，明天重來就好。一張紙嘛。",
+      "en": "Stop fighting. Today does not count. Take this page out, and we can start again tomorrow. It is only one page.",
       "next": "c11"
     },
     "c11": {
@@ -704,6 +734,7 @@
       "type": "line",
       "speaker": "copyist",
       "text": "不要抽！",
+      "en": "Do not take it out!",
       "next": "c13"
     },
     "c13": {
@@ -716,6 +747,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "到桌子底下去！抽掉一頁，剩下的就忘了自己是第幾。你念，我來擋。",
+      "en": "Get under the table! One page is gone, so the others forgot their numbers. You read, and I will guard you.",
       "next": "c15"
     },
     "c15": {
@@ -745,6 +777,7 @@
       "type": "line",
       "speaker": "copyist",
       "text": "有一本刮掉一行的簿子，我守了十六年。我不想再做一本。",
+      "en": "For sixteen years, I kept a book with a missing line. I do not want to make another one.",
       "next": "c18"
     },
     "c18": {
@@ -756,6 +789,7 @@
       "type": "line",
       "speaker": "nisha",
       "text": "那就去知道啊！鐵匠說的，伸手推它！",
+      "en": "Then let us find out! The blacksmith said that we should push it!",
       "next": "c20"
     },
     "c20": {
@@ -767,12 +801,15 @@
       "type": "line",
       "speaker": "man",
       "text": "……羊毛？",
+      "en": "Is that wool?",
+      "listen": "wool",
       "next": "c22"
     },
     "c22": {
       "type": "line",
       "speaker": "nisha",
       "text": "鈴沒有壞。是有人不想讓它響。",
+      "en": "The bell is not broken. Someone did not want it to ring.",
       "next": "c23"
     },
     "c23": {
@@ -789,6 +826,7 @@
       "type": "line",
       "speaker": "boy",
       "text": "太吵了。",
+      "en": "It is too loud.",
       "next": "d03"
     },
     "d03": {
@@ -800,6 +838,8 @@
       "type": "line",
       "speaker": "dragon",
       "text": "最吵的是西邊那只大的，我聽了牙齒都在抖。你怎麼不塞那一只？",
+      "en": "The big one in the west is the loudest. It makes my teeth shake. Why did you not stop that one?",
+      "listen": "teeth",
       "next": "d05"
     },
     "d05": {
@@ -822,12 +862,15 @@
       "type": "line",
       "speaker": "innkeeper",
       "text": "我也是。每一次響，我都醒。",
+      "en": "It is the same for me. Every time it rings, I wake up.",
       "next": "d08"
     },
     "d08": {
       "type": "line",
       "speaker": "innkeeper",
       "text": "我躺著不敢動，怕你知道我也在等。我以為你睡著了。",
+      "en": "I did not move. I did not want you to know that I was waiting, too. I thought you were asleep.",
+      "listen": "waiting",
       "next": "d09"
     },
     "d09": {
@@ -839,12 +882,14 @@
       "type": "line",
       "speaker": "copyist",
       "text": "鈴要是還給他，就少了一只，前面五天都得重來。可是……",
+      "en": "If we give his bell back, we will have only seven. Then we must start again from day one. But...",
       "next": "d11"
     },
     "d11": {
       "type": "line",
       "speaker": "boy",
       "text": "不用還。不要弄壞就好。",
+      "en": "You do not have to give it back. Just do not break it.",
       "next": "ch01"
     },
     "ch01": {
@@ -877,6 +922,7 @@
       "type": "line",
       "speaker": "boy",
       "text": "我會數到一百。一百以後，也會一點點。",
+      "en": "I can count to one hundred. After one hundred, I can count a little more.",
       "next": "d13"
     },
     "d13": {
@@ -888,6 +934,7 @@
       "type": "line",
       "speaker": "shipwright",
       "text": "八只都包？我可不天天爬梯子。……有了，布套縫上長繩，站在地上拉就好。",
+      "en": "Cover all eight? I am not climbing up there every day. Wait, I know! We can pull the covers with long ropes.",
       "next": "d15"
     },
     "d15": {
@@ -951,6 +998,7 @@
       "type": "line",
       "speaker": "boy",
       "text": "媽媽，沒有風了。這次不是爸爸，也不是風。我們快點去關門。",
+      "en": "Mom, there is no wind now. This time it is not Dad, and it is not the wind. Let us hurry and close the door.",
       "next": "e10"
     },
     "e08": {
@@ -962,6 +1010,7 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "我那年也是。被安靜吵醒的。……來，幫我趕羊。",
+      "en": "It was the same for me that year. The quiet woke me up. Come and help me with the sheep.",
       "next": "e10"
     },
     "e10": {
@@ -973,12 +1022,14 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "我早就——",
+      "en": "I always said...",
       "next": "e12"
     },
     "e12": {
       "type": "line",
       "speaker": "nisha",
       "text": "奶奶！第七天還沒過完！",
+      "en": "Grandma! The seventh day is not over yet!",
       "next": "f01"
     },
     "f01": {
@@ -1082,30 +1133,35 @@
       "type": "line",
       "speaker": "dragon",
       "text": "葛妲，七天過完了。那句話，妳可以說了。",
+      "en": "Greta, the seven days are over. You can say it now.",
       "next": "f04"
     },
     "f04": {
       "type": "line",
       "speaker": "shepherd",
       "text": "……不說了。說了，下次他們就不好意思來問我。",
+      "en": "No, I will not say it. If I do, they will be too shy to ask me next time.",
       "next": "f05"
     },
     "f05": {
       "type": "line",
       "speaker": "dragon",
       "text": "那伊蓮呢？她那天到底知不知道？",
+      "en": "What about Elaine? Did she know that day, or not?",
       "next": "f06"
     },
     "f06": {
       "type": "line",
       "speaker": "copyist",
       "text": "這張表只會講鈴的事。哪一天刮的，為什麼刮，它一個字也沒有提。",
+      "en": "This paper can only talk about bells. It does not say when she scraped the page, or why.",
       "next": "f07"
     },
     "f07": {
       "type": "line",
       "speaker": "nisha",
       "text": "我還畫了格子。昨天天沒亮風就停了，到現在，過了一天半。",
+      "en": "I drew boxes, too. The wind stopped yesterday before sunrise. Now it has been a day and a half.",
       "next": "f08"
     },
     "f08": {
@@ -1135,6 +1191,7 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "北邊的山頭上，有火嗎？",
+      "en": "Is there a fire on the north hill?",
       "next": "f13"
     },
     "f13": {
@@ -1146,18 +1203,21 @@
       "type": "line",
       "speaker": "nisha",
       "text": "「要是它停了，來告訴我一聲。」……有人去告訴托維了嗎？",
+      "en": "\"If it stops, come and tell me.\" Did anyone go and tell Tovi?",
       "next": "f15"
     },
     "f15": {
       "type": "line",
       "speaker": "shepherd",
       "text": "我以為席恩去了。",
+      "en": "I thought Sean went.",
       "next": "f16"
     },
     "f16": {
       "type": "line",
       "speaker": "copyist",
       "text": "我以為……她就在山頭上，自己會知道。",
+      "en": "I thought she would know. She lives right there on the hill.",
       "next": "f17"
     },
     "f17": {
@@ -1165,23 +1225,28 @@
       "speaker": "sylvie",
       "expr": "sad",
       "text": "我看見這只鈴了。我以為你們都安排好了。",
+      "en": "I saw this bell, too. I thought you all had a plan.",
+      "listen": "plan",
       "next": "f18"
     },
     "f18": {
       "type": "narration",
       "text": "每個人都看見了，每個人都以為有別人會去。席恩把字據拿起來。那一行是他親手寫的，一個字也沒有漏。",
+      "en": "Everyone had seen the bell. And everyone had thought that someone else would go.",
       "next": "f19"
     },
     "f19": {
       "type": "line",
       "speaker": "copyist",
       "text": "十四歲那年，我知道一件事，沒有說。今年我三十歲，又做了一次。",
+      "en": "When I was fourteen, I knew something, but I did not tell anyone. Now I am thirty, and I did it again.",
       "next": "f20"
     },
     "f20": {
       "type": "line",
       "speaker": "shepherd",
       "text": "現在出去，只會多一個要人找的。天一亮就走，我帶路。",
+      "en": "If we go out now, we will get lost, too. We leave when the sun comes up. I know the way.",
       "next": "f21"
     },
     "f21": {
