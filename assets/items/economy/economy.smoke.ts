@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import { countOf, resale } from '../../../src/save/actions.ts';
 import { settleBatch } from '../../../src/save/server.ts';
 import { content, foes } from '../../../src/ui/content.ts';
+import { example, purse } from './advice.ts';
 import { base, cases, compare, duel, patterns, withItem } from './duels.ts';
 import { catalog, day, discount, start, stories } from './ledger.ts';
 
@@ -44,4 +45,28 @@ test('換一件裝備可少挨打，熱湯只在缺體力時喝', () => {
     expect(r.losses).toBe(0);
     expect(r.wins).toBe(r.both + r.saves);
   }
+});
+
+test('買之前按當前裝備試算，已穿上或關掉計時就不重複提示', () => {
+  const s = start();
+  const preview = (id: string) => {
+    const i = content.item(id);
+    if (i?.kind !== 'gear') throw Error(id);
+    return example(s, i);
+  };
+  expect(purse(50, 12, 1)).toBe('有 1 個，買後剩 38 枚');
+  expect(purse(20, 20, 0)).toBe('買後剩 0 枚');
+  expect(purse(50, 90, 0)).toBe('還差 40 枚');
+  const old = structuredClone(s);
+  expect(preview('door-shield')).toContain('從 20 變成 18 點');
+  expect(preview('ship-bell')).toContain('從 3 變成 2 題');
+  expect(preview('mill-blade')).toContain('三劍合計');
+  expect(preview('wool-cape')).toContain('火息');
+  expect(preview('millstone-ring')).toContain('秒');
+  expect(s).toEqual(old);
+  s.settings.time = 'off';
+  s.equipment.shield = 'door-shield';
+  expect(preview('millstone-ring')).toBe('');
+  expect(preview('door-shield')).toBe('');
+  expect(preview('weir-shield')).toContain('從 18 變成 16 點');
 });
