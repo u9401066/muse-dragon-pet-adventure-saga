@@ -330,6 +330,7 @@
       "type": "line",
       "speaker": "hannah",
       "text": "我的「不」回來了，我姨媽的「想」也回來了。那我媽媽的食譜呢？也該輪到它了吧。",
+      "en": "My \"not\" came back, and my aunt's \"miss\" came back, too. What about my mother's recipe? It should be next.",
       "next": "a05"
     },
     "a05": {
@@ -359,6 +360,7 @@
       "type": "line",
       "speaker": "woman",
       "text": "我念了三遍。他到底是答應，還是沒有答應？",
+      "en": "I read it three times. Did he say yes, or did he say no?",
       "next": "a10"
     },
     "a10": {
@@ -399,12 +401,14 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "那是《百家書信帖》，教人怎麼寫信的。從前誰都可以借，現在誰也別想碰。",
+      "en": "That book teaches people how to write letters. Long ago, anyone could borrow it. Now nobody can touch it.",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "dragon",
       "text": "牠不看人的臉。牠只看手上拿著什麼。",
+      "en": "It does not look at faces. It only looks at what you have in your hands.",
       "next": "b05"
     },
     "b05": {
@@ -569,6 +573,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "都別拉。紙會破，牠也會更怕。",
+      "en": "Nobody pull! The paper will tear, and the book will be more afraid.",
       "next": "b14"
     },
     "b14": {
@@ -585,12 +590,14 @@
       "type": "line",
       "speaker": "orlo",
       "text": "三隻羊！說好隔年還，一隻也沒有回來！",
+      "en": "Three sheep! You promised to return them the next year, but not one came back!",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "martin",
       "text": "歐洛啊，話不能這樣說。字據在哪裡？拿得出來，我們就照字據。",
+      "en": "Now, Orlo, that is not fair. Where is the paper? Show it to me, and we will do what it says.",
       "next": "c04"
     },
     "c04": {
@@ -667,6 +674,7 @@
       "type": "line",
       "speaker": "orlo",
       "text": "你挑。……小的那一隻，我來挑。",
+      "en": "You pick them. But I will pick the little one.",
       "next": "c10"
     },
     "c10": {
@@ -683,6 +691,7 @@
       "type": "line",
       "speaker": "hilda",
       "text": "三十年前他寫給我的。從頭到尾只錯一個字，偏偏錯在最要緊的地方！",
+      "en": "He wrote this to me thirty years ago. There is only one wrong word, but it is in the most important place!",
       "next": "d03"
     },
     "d03": {
@@ -702,6 +711,7 @@
       "type": "line",
       "speaker": "hilda",
       "text": "補頁人，你來念。你不認識我們，最公平。",
+      "en": "Please read it for us. You do not know us, so you will be fair.",
       "next": "p02"
     },
     "p02": {
@@ -798,6 +808,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "單子上寫「是友是敵，無從判斷」。現在可以判斷了嗎？",
+      "en": "The note says, \"Friend or enemy? We cannot tell.\" Can we tell now?",
       "next": "d07"
     },
     "d07": {
@@ -845,6 +856,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "可是上次拿著牠這一頁的人，手裡還有一把刀。你在我後面念。念完，把手張開給牠看。",
+      "en": "But the last person with its page also had a knife. Stay behind me and read. Then open your hands and show it.",
       "next": "f04"
     },
     "f04": {
@@ -879,6 +891,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "線沒有剪乾淨。",
+      "en": "You did not cut all of the thread.",
       "next": "f10"
     },
     "f10": {
@@ -988,6 +1001,7 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "可是這也是有人寫下來的字。",
+      "en": "But someone wrote these words, too.",
       "next": "ch01"
     },
     "ch01": {
@@ -1048,6 +1062,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "您今天要領的，是哪一張？",
+      "en": "Which paper did you come for today?",
       "next": "h03"
     },
     "h03": {
@@ -1063,6 +1078,7 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "您從前的字，寫在哪裡？",
+      "en": "Where is your old handwriting?",
       "next": "h05"
     },
     "h05": {
@@ -1074,6 +1090,7 @@
       "type": "line",
       "speaker": "ansel",
       "text": "那本書叫《百家書信帖》。我聽說，它現在會咬人。",
+      "en": "It is in a book of letters. I copied that book, and I hear that it bites people now.",
       "next": "h07"
     },
     "h07": {
@@ -1123,6 +1140,7 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "我想知道，那一夜，抄寫廳裡到底是什麼樣子。",
+      "en": "I want to know what it was like in the writing room that night.",
       "next": "i05"
     },
     "i05": {
