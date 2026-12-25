@@ -14,6 +14,7 @@ import { foes, lookup, questionsFor, recalled, toldIn } from './content.ts';
 import { outfitFromPerks, wornItems } from './battle-art.ts';
 import { Fitting, racks } from './Fitting.tsx';
 import { NameCall } from './NameCall.tsx';
+import { Ask } from './Ask.tsx';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { DragonXP, Grown, Loot, useWas } from './Reward.tsx';
 import { StarRow, VitalBar } from '../../assets/ui/kit.tsx';
@@ -22,9 +23,9 @@ import type { World } from './world/index.ts';
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ dress, road, growth, foe, grade, time, world, team, tools, seen, wrong, story = {}, friend, rite, regalia, deck, start, onEnd, onAnswer, onWin, onUse }: {
+export function BattlePanel({ dress, road, growth, foe, grade, time, world, team, tools, seen, wrong, story = {}, friend, rite, regalia, deck, start, voice = false, onEnd, onAnswer, onWin, onUse }: {
   /** 戰前換裝直接穿在存檔裡；路上的殘影不換 */ dress?: { save: SaveData; act: (a: GameAction) => Result };
-  /** 旅途上的殘影，只在本場練習。 */ road?: boolean; /** 幼龍的名字與目前累計經驗 */ growth: { name: string; xp: number };
+  /** 設定裡開著英文配音 */ voice?: boolean; /** 旅途上的殘影，只在本場練習。 */ road?: boolean; /** 幼龍的名字與目前累計經驗 */ growth: { name: string; xp: number };
   foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[]; /** 讀過的故事 */ story?: Readonly<Record<string, { ending: string | null }>>;
   /** 已經復名、只是來練習的夥伴 */
   /** 替禮甲喚名（Codex：regalia.ts） */ regalia?: boolean; friend: boolean; /** 解咒戰或心石試煉 */ rite?: 'curse' | 'heart' | undefined; /** 這兩種戰鬥自己準備題目 */ deck?: (() => Question[]) | undefined; /** 餘燼、保留的真名、來幫忙的夥伴 */ start: Start;
@@ -33,12 +34,12 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
   tools: { hint: number; heal: number }; onUse: (kind: 'hint' | 'heal') => boolean;
 }) {
   const pool = useRef<Question[] | null>(null);
-  pool.current ??= deck?.() ?? questionsFor(foe, seen, wrong);
+  pool.current ??= deck?.() ?? questionsFor(foe, seen, wrong, story);
   const known = useRef(friend).current; // 勝利後 friend 會變，本場以開戰時為準
   const used = useRef(new Set<string>()), missed = useRef<Question[]>([]);
   const opened = useRef(start).current;
   const lostTurn = useRef(Math.floor(Math.random() * 3)).current;
-  /** 讀過的路邊故事：大約兩場遇到一題，和消失題錯開 */
+  /** 讀過的路邊故事，或聽過的海語：大約兩場遇到一題，和消失題錯開 */
   const recallTurn = useRef(Math.random() < 0.5 ? 3 : -1).current, memory = useRef<Question[] | null>(null);
   memory.current ??= rite || deck ? [] : recalled(foe, story);
   const mixed = useRef<ReturnType<typeof mixedDraw> | null>(null);
@@ -265,7 +266,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
               {live && ((hints > 0 && struck.length === 0 && s.choices.length > 2) || (tools.heal > 0 && duel.hp < PLAYER_HP)) && <div className="kit" inert={playing}>
                 {hints > 0 && struck.length === 0 && s.choices.length > 2 && <button type="button" onClick={strike}>劃掉一個<small>剩 {hints}</small></button>}
                 {tools.heal > 0 && duel.hp < PLAYER_HP && <button type="button" onClick={drink}>喝熱湯<small>剩 {tools.heal}</small></button>}</div>}
-              <div className="question-text"><span className="question-rank">{difficultyLabel[q.difficulty]}</span>{isLost(q.id) && <span className="question-rank lost">{picked === s.answer ? '回來了' : '有東西消失了'}</span>}<p className="prompt">{q.prompt}</p></div>
+              <div className="question-text"><span className="question-rank">{difficultyLabel[q.difficulty]}</span>{isLost(q.id) && <span className="question-rank lost">{picked === s.answer ? '回來了' : '有東西消失了'}</span>}<Ask q={q} on={voice} done={picked !== null} className="prompt" /></div>
               {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" onLoad={() => setDrawn(q.id)} />}
               <div inert={playing} className={s.choices.every(c => c.length <= 14) ? 'brief-options' : undefined}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>
               {picked !== null && <p className="why" ref={why}>{q.explanation}{told && <><br /><b>這件事，你在〈{told}〉裡讀過。</b></>}</p>}

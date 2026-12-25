@@ -337,7 +337,80 @@ const spell: Rule[] = [
 ];
 const pairing: Rule[] = [by(/^A: (.+)\nB: ___$/, ([, q]) => (c) => pairs(q!, c)), by(/^A: ___\nB: (.+)$/, ([, a]) => (c) => pairs(c, a!))];
 
+// ── 招牌、便條、短文、告示、接話：另外寫一份讀法 ─────────────────
+
+/** 招牌 → 中文意思裡一定有的字、看懂的人不會做的事裡一定有的字 */
+const SIGN: Record<string, [RegExp, RegExp?]> = {
+  'No Fishing': [/不.*釣魚/, /釣魚/], 'No Swimming': [/不.*游泳/, /游泳/], 'No Running': [/不.*跑/, /跑/], 'No Food or Drinks': [/不.*吃.*喝/, /吃/], 'Hot! Do Not Touch': [/燙.*不.*摸/, /摸/], 'Quiet, Please': [/安靜/, /大聲|跑/], 'Wash Your Hands': [/洗手/, /手.*沒.*洗/],
+  'Close the Door': [/把門關/, /門一直開/], 'Do Not Open': [/不.*打開/, /打開/], 'Take Off Your Shoes': [/脫鞋/, /穿著鞋/], 'Wet Paint': [/油漆.*沒乾/, /坐上去|摸/], 'Sorry, We Are Closed': [/沒有開門/], 'For Sale': [/要賣/], 'One at a Time': [/一次.*一個/, /一起擠/], 'Do Not Feed the Birds': [/不.*餵鳥/, /餵鳥/],
+  'Put Trash Here': [/垃圾/], 'Do Not Drink the Water': [/水不可以喝/, /喝.*水/], 'No Dogs': [/不.*狗/, /狗/], 'Watch Your Head': [/撞到頭/], 'Wet Floor': [/地板溼/], 'Turn Off the Lights': [/燈關/, /燈一直亮/], 'Line Up Here': [/排隊/, /不排隊/], 'No Climbing': [/不.*爬/, /爬/], 'Write Your Name Here': [/寫名字/],
+};
+/** 便條和短文裡的字；同一個字在不同句子裡的說法用 | 隔開 */
+const SAID = table('on the table=在桌子上,under the bed=在床底下,in the box=在箱子裡,by the door=在門旁邊,in the bag=在袋子裡,on the chair=在椅子上,red=紅色,blue=藍色,yellow=黃色,green=綠色,white=白色,black=黑色,brown=咖啡色,gray=灰色,rice=飯,bread=麵包,cake=蛋糕,fish=魚,park=公園,library=圖書館,farm=農場,shop=商店,beach=海邊,cups=杯子,plates=盤子,bowls=碗,spoons=湯匙,forks=叉子,apples=蘋果,bananas=香蕉,lemons=檸檬,cookies=餅乾,peaches=桃子,mangoes=芒果,pencil=鉛筆,ruler=尺,notebook=筆記本,eraser=橡皮擦,book=書,hat=帽子,glove=手套,umbrella=雨傘,scarf=圍巾,watch=手錶,wallet=皮夾,sunny=出太陽,cloudy=陰陰的,rainy=下雨,windy=風很大,foggy=起霧,fish shop=魚店,post office=郵局,clock tower=鐘塔,hotel=旅館,shirt=襯衫,towel=毛巾,kite=風箏,corn=玉米,dumplings=水餃,noodles=麵,swim=游泳,cook=煮飯,sing=唱歌,draw=畫畫,dance=跳舞,skate=溜冰,guitar=吉他,violin=小提琴,flute=長笛,drums=鼓,piano=鋼琴');
+const HAN = '零一兩三四五六七八九十'; const han = (n: number): string => (n === 11 ? '十一' : HAN[n]!);
+/** 一個英文說法，在中文裡可以寫成什麼 */
+const spoken = (en: string): string[] => {
+  const n = num(en), h = /^(\w+)( thirty| o'clock)?$/.exec(en), hour = h ? num(h[1]!) : NaN;
+  return [SAID[en], DAY.includes(en) ? `星期${WEEK[DAY.indexOf(en)]}` : undefined, NAME.includes(en) ? en : undefined, ...(Number.isNaN(n) ? [] : [`${n}`, `${n} 隻`, `${han(n)}歲`]), ...(hour > 0 && hour < 12 ? [`${han(hour)}點${h![2] === ' thirty' ? '半' : ''}`] : [])].filter((x): x is string => !!x);
+};
+/** 文章的樣子（前兩個括號是兩件事）、問第一件事、問第二件事、把兩件事說成一句；推想題再加問題、答案、英文線索 */
+type Piece = [RegExp, RegExp, RegExp, RegExp, [RegExp, RegExp, RegExp]?];
+const PIECES3: Piece[] = [
+  [/Your hat is (.+?)\. My hat is (.+?)\./, /^Ben 的帽子在/, /^爸爸的帽子在/, /^Ben 的帽子(.+)，爸爸的帽子(.+)。$/], [/^The (\w+) boat is old\. .*Use the (\w+) boat/m, /^舊了/, /^Nina 要用/, /^(.+)的船不能用，要用(.+)的船。$/],
+  [/^The (\w+) is hot\. .*Eat the (\w+) first/m, /很燙/, /先吃/, /^(.+)很燙，先吃(.+)。$/], [/to the boat at (\w+)\. We go home at (\w+)\./, /到船上/, /回家/, /^(.+)到船上，(.+)回家。$/],
+  [/I am (\w+)\. My brother is (\w+)\./, /^Kate 幾歲/, /弟弟幾歲/, /^Kate (.+)，弟弟(.+)。$/], [/buy (\w+) eggs and (\w+) fish/, /幾顆蛋/, /幾條魚/, /^要買 (.+) 顆蛋、(.+) 條魚。$/],
+  [/My cat is (\w+)\. My dog is (\w+)\./, /的貓/, /的狗/, /^貓是(.+)的，狗是(.+)的。$/], [/I am at the (\w+)\. Mom is at the (\w+)\./, /^Helen 在哪/, /^媽媽在哪/, /^Helen 在(.+)，媽媽在(.+)。$/],
+  [/wash the (\w+)\. Don't touch the (\w+)\./, /要洗什麼/, /不可以碰/, /^要洗(.+)，不要碰(.+)。$/], [/Thank you for the (\w+)\. .*These (\w+) are for you/, /^Hans 送了/, /^Nina 要送/, /^Hans 送了(.+)，Nina 要送(.+)。$/],
+  [/I can fish on (\w+)\. I can't fish on (\w+)\./, /可以釣魚/, /不能釣魚/, /^Peter (.+)可以釣魚，(.+)不行。$/], [/Bring your (\w+)\. Don't bring your (\w+)\./, /今天要帶/, /今天不要帶/, /^要帶(.+)，不要帶(.+)。$/],
+  [/The key is (.+?)\. .*Your lunch is (.+?)\./, /鑰匙在/, /午餐在/, /^鑰匙(.+)，午餐(.+)。$/], [/^(\w+) can cook\. (\w+) can swim\./m, /會煮飯/, /會游泳/, /^(\w+) 會煮飯，(\w+) 會游泳。$/],
+];
+const PIECES5: Piece[] = [
+  [/In the morning it was (\w+), but in the afternoon it was (\w+)\./, /早上的天氣/, /下午的天氣/, /^早上(.+)，下午(.+)。$/, [/過得怎麼樣/, /開心/, /tired, but he smiled/]], [/in front of the (.+?) and .+ behind the (.+?)\./, /早上，貓/, /中午，貓/, /^貓早上在(.+)前面，中午在(.+)後面。$/, [/對這隻貓/, /照顧/, /everybody gives it food/]],
+  [/gets up at (.+?) and .+ make lunch at (.+?)\./, /起床/, /做午餐/, /^叔叔(.+)起床，(.+)開始做午餐。$/, [/再來一碗/, /湯很好喝/, /in his soup, and everyone always asks for more/]], [/^I lost my (\w+) .+ found an old (\w+)\./, /弄丟了什麼/, /找到什麼/, /^他弄丟了(.+)，找到舊的(.+)。$/, [/謝謝水手/, /撿到/, /He was holding my/]],
+  [/She wanted (\w+), but I wanted (\w+)\./, /^姊姊想/, /^寫這段話的人想/, /^姊姊想要(.+)，寫的人想要(.+)。$/, [/兩艘船/, /兩邊顏色不一樣/, /one side is (\w+), and the other side is (?!\1)/]], [/lighthouse on (\w+)\. .+ again on (\w+),/, /去參觀燈塔/, /再來/, /^他們(.+)去參觀，(.+)可以再來。$/, [/樓梯有幾階/, /自己.*數/, /so I counted them/]],
+  [/my (\w+) was up in a tree, and my brother's (\w+) was on the roof/, /樹上有/, /屋頂上有/, /^(.+)在樹上，(.+)在屋頂上。$/, [/為什麼會跑到/, /風吹/, /wind was so loud/]], [/In summer Grandma sells (\w+) .+ she sells (\w+)\./, /夏天賣/, /冬天賣/, /^奶奶夏天賣(.+)，冬天賣(.+)。$/, [/對小男孩/, /沒有收錢/, /no money\. Grandma smiled, filled a bag/]],
+  [/When I was (\w+), I was scared .+ When I was (\w+), I swam/, /怕海/, /紅色的船/, /^他(.+)時怕海，(.+)時游到紅色的船。$/, [/現在他怎麼樣/, /教別人游/, /Now I teach/]], [/I saw (\w+) dolphins this morning and (\w+) after lunch/, /早上看到/, /午餐後看到/, /^早上看到 (.+)，午餐後看到 (.+)。$/, [/在船上過得/, /很好/, /I sleep very well/]],
+  [/always opens at (.+?)\. .+ opened at (.+?)\./, /平常/, /昨天幾點/, /^平常(.+)開門，昨天(.+)才開。$/, [/為什麼晚開門/, /時鐘停/, /My clock stopped/]], [/She can (\w+) very well, but she can't (\w+)\./, /很會做/, /不會做/, /^Kate 會(.+)，不會(.+)。$/, [/可能怎麼樣/, /好朋友/, /we walked home together/]],
+  [/sailor played the (\w+), and a little girl played the (\w+)\./, /^水手/, /^小女孩/, /^水手演奏(.+)，小女孩演奏(.+)。$/, [/不想上船/, /玩得很開心/, /singing and laughing/]],
+];
+const pieces = (list: Piece[]): Rule[] => list.map(([re, one, two, both, guess]) => by(/^([^]+)\n(.+？)$/, ([, text, ask]) => {
+  const m = re.exec(text!);
+  if (!m) return null as never;
+  if (/寫的一樣/.test(ask!)) return (c) => { const x = both.exec(c); return !!x && spoken(m[1]!).includes(x[1]!) && spoken(m[2]!).includes(x[2]!); };
+  if (guess?.[0].test(ask!)) return (c) => guess[2].test(text!) && guess[1].test(c);
+  return one.test(ask!) === two.test(ask!) ? () => false : (c) => spoken(m[one.test(ask!) ? 1 : 2]!).includes(c);
+}));
+const TOWN: [RegExp, RegExp, RegExp][] = [[/燈塔/, /touch the big lamp/, /摸大燈/], [/貝殼/, /No dogs/, /狗/], [/港口博物館/, /take pictures/, /拍照/], [/老船/, /climb the ropes/, /爬繩子/], [/游泳池/, /No running/, /跑/], [/木偶/, /No food/, /吃/], [/船長的家/, /Take off your shoes/, /脫鞋/], [/遊船/, /stand up/, /站/]];
+const noon = (t: string): number => { const [x, half] = t.split(' '); return clock(x!) + (half === 'p.m.' ? 720 : 0); };
+const board = (p: string) => ({ from: noon(/Open: (.+?) to/.exec(p)![1]!), to: noon(/ to (.+)/.exec(p)![1]!), off: /Closed: (\w+)s/.exec(p)![1]!, adult: Number(/Adults: (\d+)/.exec(p)![1]), child: Number(/Children: (\d+)/.exec(p)![1]) });
+const slots = (p: string): [string, number][] => [...p.matchAll(/^([^:\n]+): (\d+:\d\d)$/gm)].map((m) => [m[1]!, clock(m[2]!)]);
+const NOTICES: Rule[] = [
+  by(/哪一天去.+沒有開門？$/, (_, p) => (c) => c === board(p).off), by(/去(.+)要記得什麼？$/, ([, at], p) => (c) => TOWN.some(([zh, en, rule]) => zh.test(at!) && en.test(p) && rule.test(c))),
+  by(/(\d) 個大人和 (\d) 個小孩/, ([, a, b], p) => (c) => c === `${Number(a) * board(p).adult + Number(b) * board(p).child} coins`),
+  by(/剛好有開門？$/, (_, p) => (c) => { const [d, t] = c.split(', ') as [string, string], b = board(p); return d !== b.off && noon(t) >= b.from && noon(t) < b.to; }),
+  by(/It's (.+) now\. What is next\?$/, ([, t], p) => (c) => slots(p).filter(([, x]) => x > clock(t!)).sort((a, b) => a[1] - b[1])[0]![0] === c),
+  by(/現在是 (\S+)。(.+)還有多久/, ([, t, what], p) => (c) => { const row = slots(p).find(([x]) => what!.includes(x))!; return c === `${row[1] - clock(t!)} minutes`; }),
+  by(/What time does (.+) (?:leave|start|come in)\?$/, ([, what], p) => (c) => slots(p).some(([x, t]) => what!.toLowerCase().includes(x.toLowerCase()) && t === clock(c))),
+];
+/** 對話的樣子，和接得上的那一句；答案要用前面說過的人、時間、價錢時，由對話算出來 */
+const exact = (want: string): Fits => (c) => c.toLowerCase() === want.toLowerCase();
+const FOLLOW: Rule[] = [
+  by(/How much do you want\?/, () => (c) => /^\w+ bags/.test(c)), by(/I can't find my .+(?:deck|boat|ferry)\.\nB/s, () => (c) => /look for it there/.test(c)), by(/Is it far from here\?/, () => (c) => /walk there in/.test(c)), by(/Can I help you\?\nB: ___/, () => (c) => /^Sure\. Please/.test(c)),
+  by(/Why did you get up/, () => (c) => /went fishing/.test(c)), by(/No, it isn't\.\nA: Whose is it/, () => (c) => { const w = /^It's (\w+)'s\.$/.exec(c); return !!w && NAME.includes(w[1]!); }), by(/Where is the (?:soap|towel)\?/, () => (c) => /^It's in the/.test(c)),
+  by(/raining hard.+leaves in/s, () => (c) => /umbrella and run/.test(c)), by(/cold and windy.+leaves in/s, () => (c) => /coat and run/.test(c)),
+  by(/It's (\S+) coins\.\nA: Oh no! I only have (\S+)\./, ([, a, b]) => (c) => { const m = /^Then you need (\S+) more/.exec(c); return !!m && num(m[1]!) === num(a!) - num(b!); }),
+  by(/B: At (.+)\. What time is it now\?\nA: It's (.+)\./, ([, a, b]) => (c) => { const left = clock(a!) - clock(b!), m = /still have (\S+) minutes/.exec(c); return left < 0 ? /missed/.test(c) : !!m && num(m[1]!) === left; }),
+  by(/on (\w+)\?\nB: Sorry, I can't.+How about (\w+)\?/s, ([, , b]) => exact(`${b} is fine. See you then!`)), by(/feed the .+ either!/s, () => (c) => /Let's feed it now/.test(c)),
+  by(/A: (He|She) has a /, ([, he]) => exact(`${he} should see a doctor.`)), by(/there are \w+ in it\./, () => (c) => /slowly/.test(c)),
+  by(/today, (\w+), (\w+), or (\w+)\?\nB: We take turns\. (\w+) .+, and (\w+) /, ([, a, b, d, x, y]) => exact(`So it's ${[a, b, d].find((n) => n !== x && n !== y)}'s turn.`)),
+  by(/The (\w+) one is (\S+) coins\. The (\w+) one is (\S+)\.\nA: I have only (\S+) coins/, ([, a, x, b, y, h]) => { const ok = [[a, x], [b, y]].filter(([, n]) => num(n!) <= num(h!)), both = num(x!) + num(y!) <= num(h!); return (c) => (/both/.test(c) ? both : /can't/.test(c) ? ok.length === 0 : ok.some(([n]) => c.includes(` ${n} one`))); }),
+  by(/The (\w+) isn't running today\.\nA: Then how/, ([, x]) => (c) => /driving me/.test(c) || (/ by /.test(c) && !c.includes(x!))), by(/don't .+ here\..+is sleeping\./s, () => (c) => /^Oh, sorry\. We can .+ outside/.test(c)),
+  by(/There are (\w+) pages\.\nA: Oh! I only did (\w+) pages?\./, ([, a, b]) => (c) => { const m = /^Then you have (\w+) pages? left/.exec(c); return !!m && num(m[1]!) === num(a!) - num(b!); }),
+];
+
 const RULES: Record<string, Rule[]> = {
+  '3/sign': [by(/寫著：\n(.+)\n這塊/, ([, s]) => (c) => SIGN[s!]![0].test(c)), by(/告訴大家「(.+)」/, ([, zh]) => (c) => SIGN[c]![0].test(zh!)), by(/寫著：\n(.+)\n(?:看懂|哪一件事)/, ([, s]) => (c) => SIGN[s!]![1]!.test(c))],
+  '3/note': pieces(PIECES3), '5/passage': pieces(PIECES5), '5/notice': NOTICES, '5/next': FOLLOW,
   '3/word': [...word, by(/^「一(.+)」是哪一個？$/, ([, zh]) => (c) => { const a = amount(c); return a !== null && plain(a) === plain(`一${zh}`); })],
   '3/group': group, '5/group': group, '3/spell': spell, '5/spell': spell, '3/lost': lost, '5/lost': lost,
   '3/number': [

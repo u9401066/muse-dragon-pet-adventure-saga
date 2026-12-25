@@ -58,6 +58,29 @@ export const questionFileSchema = z.object({
 
 export type QuestionFile = z.infer<typeof questionFileSchema>;
 
+const heardWord = z.union([z.tuple([z.string().min(1), z.string().min(1)]), z.tuple([z.string().min(1), z.string().min(1), z.string().min(1)])]);
+/** 聽過的海語（src/content/heard）：從劇本裡挑出來、逐句看過的英文句子，一個年級一檔 */
+export const heardFileSchema = z.object({
+  grade: z.union([z.literal(3), z.literal(5)]),
+  lines: z.array(z.object({
+    /** 編號寫進題號，定了就不改；刪掉的號碼不再用 */
+    n: z.number().int().min(1).max(9999),
+    /** 出處：劇本/節點 */
+    at: z.string().regex(/^[a-z0-9-]+\/\w+$/),
+    en: z.string().min(1),
+    zh: z.string().min(1),
+    /** 考的字：英文、字義；這一句的中文說法和字義不同時，再寫第三欄 */
+    w: heardWord,
+    /** 三個誘答字，寫法相同；換進句子裡也要通順 */
+    x: z.array(heardWord).length(3),
+    /** 三種排錯的字序：錯的種類、放錯的是第幾個字，接著是字序（36 進位） */
+    o: z.array(z.string().regex(/^[apdntqvsb][0-9a-z]+$/)).length(3).optional(),
+  })).min(1),
+});
+export type HeardFile = z.infer<typeof heardFileSchema>;
+export type HeardLine = HeardFile['lines'][number];
+export type HeardWord = HeardLine['w'];
+
 /** 只取 published 題進遊戲（draft 排除） */
 export function publishedQuestions(file: QuestionFile): Question[] {
   return file.questions.filter((q) => q.status === 'published');

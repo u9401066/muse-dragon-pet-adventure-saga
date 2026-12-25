@@ -22,6 +22,9 @@ class Voice {
   }
   canSay(key: string): boolean { return (typeof Audio !== 'undefined' && Object.hasOwn(clips, key)) || !!this.english; }
 
+  /** 剛好這一句念得出來：有同一句的錄音，或裝置有英文語音。錄音是整格一起錄的，只取其中一句時不能拿來播 */
+  reads(line: { key: string; en: string; speaker: string }): boolean { const c = clips[line.key]; return (typeof Audio !== 'undefined' && c?.en === line.en && c.speaker === line.speaker) || !!this.english; }
+
   say(line: { key: string; en: string; speaker: string }, slow = false): void {
     this.stop();
     const mine = ++this.turn, done = () => { if (mine === this.turn) sound.hush(false); }, recording = clips[line.key];
