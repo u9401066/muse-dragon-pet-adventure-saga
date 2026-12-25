@@ -54,3 +54,9 @@
   @keyframes unfold { from { transform: scaleX(.08); } 65% { transform: scaleX(1.09); } }
   @keyframes relight { from { opacity: .05; } to { opacity: 1; } }
 }
+
+/* 路遇的圖跟隨腳下地形。矮螢幕留給段落與兩個選擇。 */
+.road-encounter .road-view { flex: none; height: clamp(82px, 23dvh, 200px); border: 1px solid #745333; border-radius: 5px; background: #594128 center 64% / cover; text-align: center; overflow: hidden; }
+.road-encounter .road-view img { width: 88%; height: 100%; object-fit: contain; filter: drop-shadow(0 5px 4px #1d10078c); }
+.road-encounter .row button { min-width: 0; padding-inline: 6px; }
+@media (max-height: 500px) { .road-encounter .road-view { display: none; } }
