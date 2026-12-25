@@ -230,7 +230,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     const { losses, ember, restored: back } = book.current!.save.progress, past = losses[against(f)];
     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
     const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !rite(f) && back.includes(f.foe) ? null : helper.current };
-    ready(() => needPacks([bankOf(rival(f).level), ...(rite(f) ? [bankOf(3), bankOf(5)] : [])]), () => void world!.battle({ foe: rival(f), scene: zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: save!.dragon.stage, look: save!.dragon.look, vigor: vigor(save!.progress.subjects[KIND_SUBJECT[rival(f).kind]].mastery) })
+    ready(() => needPacks([bankOf(rival(f).level), ...(rite(f) ? [bankOf(3), bankOf(5)] : [])]), () => void world!.battle({ foe: rival(f), scene: f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: save!.dragon.stage, look: save!.dragon.look, vigor: vigor(save!.progress.subjects[KIND_SUBJECT[rival(f).kind]].mastery) })
       .then(() => setOverlay({ kind: 'battle', fight: f, start })));
   };
   const endFight = (f: Fight, won: boolean) => {
