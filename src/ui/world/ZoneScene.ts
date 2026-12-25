@@ -18,6 +18,7 @@ import { INK } from './ink.ts';
 import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
 import { bodyOf, isDrawn, Props, SHEETS, spriteOf } from './props.ts';
+import { gestureFrame } from '../../../assets/map/gestures/index.ts';
 import { frameAt } from './gait.ts';
 import { Blank, CYCLE, face, footShade, Pace, Party, stature } from './walker.ts';
 
@@ -247,7 +248,8 @@ export class ZoneScene extends Phaser.Scene {
     if (o.kind === 'npc') {
       // 還沒有正式圖、只用程式畫的動物（牧羊犬）要先畫出來
       const resting = o.id === 'king-dog' && this.d.completed?.includes('q5-king-retires') && this.textures.exists('npc-king-dog-rest');
-      const body = resting ? 'npc-king-dog-rest' : bodyOf(o), drawn = !this.textures.exists(body) && isDrawn(body) ? this.props.look(body) : null, img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
+      const pose = !o.path && gestureFrame(o.id, false, this.time.now, this.d.still, this.d.completed);
+      const body = resting ? 'npc-king-dog-rest' : pose && this.textures.exists(pose) ? pose : bodyOf(o), drawn = !this.textures.exists(body) && isDrawn(body) ? this.props.look(body) : null, img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
       img.setScale(drawn ? drawn.scale : stature(img, body, 64)); this.tinted.push(img);
       if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) }, was = /^(.+)-(blank|restored)$/.exec(o.sprite);
@@ -409,7 +411,13 @@ export class ZoneScene extends Phaser.Scene {
   private stroll(a: Actor, dt: number, time: number): void {
     const { img } = a, dx = this.party.x - img.x, dy = this.party.y - (img.y - 20);
     if (img.texture.key === 'npc-king-dog-rest') { img.setFlipX(dx < 0); return; }
-    if (Math.hypot(dx, dy) < 70) { face(img, bodyOf(a.o), dx, dy); if (a.o.path) img.setRotation(0); return; }
+    const near = Math.hypot(dx, dy) < 70;
+    const pose = !a.o.path && gestureFrame(a.o.id, near, time, this.d.still, this.d.completed);
+    if (pose && this.textures.exists(pose)) {
+      if (img.texture.key !== pose) img.setTexture(pose);
+      return;
+    }
+    if (near) { face(img, bodyOf(a.o), dx, dy); if (a.o.path) img.setRotation(0); return; }
     if (!a.o.path || this.targets.has(a.o.id)) return;
     if (a.rest > 0) { a.rest -= dt; return; }
     const to = a.stops[a.leg]!, cx = img.x, cy = img.y - 20, ex = to.x - cx, ey = to.y - cy, d = Math.hypot(ex, ey);

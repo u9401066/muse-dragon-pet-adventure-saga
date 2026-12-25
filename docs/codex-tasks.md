@@ -11,11 +11,11 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 0.1.0 和 0.2.0 主線要用的插圖、人物、物件、50 個長路地標都已收下並接進遊戲（`landmarks020`、`forestart`、`windart` 等）。接著照這個順序：
 
-1. **下學期第七批支線的人物 17 位**：立牌三面＋立繪，另有 2 位只要立繪（`rita`、`heidi`）。名單見 [`scene-objects.md`](scene-objects.md)「要畫的人物」，外觀見 [`npc-list.md`](npc-list.md) 第 8 節。分支 `cast020b`。
-2. **第七批支線的物件 6 件**：見 `scene-objects.md`「要畫的物件」，尺寸見 [`map-art-list.md`](map-art-list.md) 支線表最後 17 列。分支 `objects020b`。
-3. **長路故事的人物**：只要立繪（路邊故事不上地圖），表情見 `npc-list.md` 各人的「立繪」欄。銀脊山脈先畫 `gabor`、`gada`、`jossa`、`yanni`、`bauman`；雅妮看不見，請照設定畫成張開眼睛，不要閉眼或矇布。之後每一條路上線就補五位左右。分支 `cast-roads`。
+1. ✅ 下學期第七批支線的人物（`cast020b`），還多交了五位鎮民的動作（`assets/map/gestures/`），已接進遊戲。
+2. **第七批支線的物件**：見 [`scene-objects.md`](scene-objects.md)「要畫的物件」，尺寸見 [`map-art-list.md`](map-art-list.md) 支線表最後 17 列。分支 `objects020b`。
+3. **長路故事的人物**：只要立繪（路邊故事不上地圖），表情見 `npc-list.md` 各人的「立繪」欄。銀脊三年級五位 ✅；接著畫五年級的 `bastin`、`ilsa`、`odden`、`tavi`、`gwen`。之後每一條路上線就補十位左右。分支 `cast-roads2`。
 4. **長路故事的插圖**：[`scene-list.md`](scene-list.md) 裡 `w` 開頭的，每則 2 張。分支 `pages-roads`。
-5. **答謝小物 15 件**：`src/content/items.json` 最後 15 件（`green-dot` 到 `red-yarn-knot`），畫法照其他見聞小物，檔名 `assets/items/item-<id>.webp`，畫好把 `art` 補進該筆資料。分支 `keepsakes020`。
+5. ✅ 答謝小物 15 件（`keepsakes020`）。
 6. **岔路旅店、封印書庫的支線插圖 108 張**（`scene-list.md` 裡這兩地的 `q3-`、`q5-`）：從 2026-12-25 起由 Codex 接手，Muse 不畫這兩地。每條先畫第一張。分支 `pages-quests`。
 7. 有空再補石磨鎮第一章的 `ch-g3-millstone-wall`：`n02` `n08` `n12d` `n13d`，以及介面元件第二批（[`ui-kit.md`](ui-kit.md)）。
 
