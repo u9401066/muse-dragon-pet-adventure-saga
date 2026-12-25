@@ -10,12 +10,17 @@ export const chapters: readonly { id: string; title: string }[] = [
 ];
 export const questZones: readonly { id: string; zone: string }[] = [
   {"id":"q3-always-east","zone":"crossroads-inn"},
+  {"id":"q3-ferry-goose","zone":"millstone"},
+  {"id":"q3-first-loaf","zone":"millstone"},
+  {"id":"q3-half-boat","zone":"millstone"},
+  {"id":"q3-high-sill","zone":"millstone"},
   {"id":"q3-ink-trap","zone":"millstone"},
   {"id":"q3-mill-scale","zone":"millstone"},
   {"id":"q3-misplaced-letter","zone":"crossroads-inn"},
   {"id":"q3-sea-on-which-side","zone":"three-lamps-harbor"},
   {"id":"q3-three-lines","zone":"millstone"},
   {"id":"q3-unsold-boat","zone":"three-lamps-harbor"},
+  {"id":"q3-wind-cakes","zone":"millstone"},
   {"id":"q5-brothers-wall","zone":"thunder-cliff"},
   {"id":"q5-endless-list","zone":"sealed-library"},
   {"id":"q5-kole-went-east","zone":"silent-granary"},
