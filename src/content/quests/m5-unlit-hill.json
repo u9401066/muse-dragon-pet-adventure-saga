@@ -216,18 +216,22 @@
       "type": "line",
       "speaker": "woman",
       "text": "別踩右邊，右邊是乾的。",
+      "en": "Do not step on the right side. That grass is dry.",
+      "listen": "dry",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "nisha",
       "text": "托維！昨天晚上……妳沒有受傷吧？",
+      "en": "Tovi! Are you all right? Did you get hurt last night?",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "woman",
       "text": "草受傷了。整堆溼透，全得換過。",
+      "en": "The grass got hurt. It is all wet, and I have to change every bit of it.",
       "next": "a06"
     },
     "a06": {
@@ -239,18 +243,23 @@
       "type": "line",
       "speaker": "copyist",
       "text": "前天早上，它停了。我們說好要來告訴妳。沒有人來。對不起。",
+      "en": "The bell stopped the day before yesterday. We promised to come and tell you, but nobody came. I am sorry.",
+      "listen": "promised",
       "next": "a08"
     },
     "a08": {
       "type": "line",
       "speaker": "woman",
       "text": "我曉得它停了。山頭比你們高，風不見了，我第一個知道。",
+      "en": "I knew it. My hill is higher than yours. When the wind goes away, I am the first to know.",
+      "listen": "higher",
       "next": "a09"
     },
     "a09": {
       "type": "line",
       "speaker": "woman",
       "text": "我想你們會來，湯就多煮了一碗。昨天熱過，今天早上又熱過。",
+      "en": "I thought you would come, so I made more soup. I warmed it up yesterday, and again this morning.",
       "next": "a10"
     },
     "a10": {
@@ -262,6 +271,7 @@
       "type": "line",
       "speaker": "man",
       "text": "妳知道？知道怎麼不點火！",
+      "en": "You knew? Then why did you not light the fire?",
       "next": "a12"
     },
     "a12": {
@@ -273,6 +283,7 @@
       "type": "line",
       "speaker": "woman",
       "text": "塔上沒有火。",
+      "en": "There was no fire on the tower.",
       "next": "a14"
     },
     "a14": {
@@ -284,12 +295,15 @@
       "type": "line",
       "speaker": "dragon",
       "text": "要是塔上的人忘了呢？",
+      "en": "What if the people in the tower forgot?",
       "next": "a16"
     },
     "a16": {
       "type": "line",
       "speaker": "woman",
       "text": "這個，規約上沒有寫。",
+      "en": "The rules do not say anything about that.",
+      "listen": "rules",
       "next": "a17"
     },
     "a17": {
@@ -301,12 +315,14 @@
       "type": "line",
       "speaker": "woman",
       "text": "別怕，牠守台階而已。我抱乾草上去，牠讓路。有一回我手裡拿著打火石，牠就不讓了。",
+      "en": "Do not be afraid. It only guards the steps. When I carry grass, it lets me pass. Once I had a fire stone in my hand, and it stopped me.",
       "next": "a19"
     },
     "a19": {
       "type": "line",
       "speaker": "dragon",
       "text": "哪一回？",
+      "en": "When was that?",
       "next": "a20"
     },
     "a20": {
@@ -410,12 +426,15 @@
       "type": "line",
       "speaker": "nisha",
       "text": "那年風停，是六日天還沒亮。奶奶數雷，是七日天黑以後。",
+      "en": "That year, the wind stopped on the sixth, before sunrise. Grandma counted the thunder on the seventh, after dark.",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "copyist",
       "text": "一個白天，一個晚上，再一個白天。三十六個小時上下。",
+      "en": "One day, one night, and one more day. That is about thirty-six hours.",
+      "listen": "hours",
       "next": "b04"
     },
     "b04": {
@@ -427,24 +446,29 @@
       "type": "line",
       "speaker": "dragon",
       "text": "六日早上可以點。六日晚上可以點。七日早上，還可以點。",
+      "en": "There was time on the sixth, in the morning and at night. There was still time the next morning.",
       "next": "b06"
     },
     "b06": {
       "type": "line",
       "speaker": "sylvie",
       "text": "三次。頭一天沒有看懂，第二天早上看懂了，也還來得及。",
+      "en": "Three chances. If you missed the first day, you still had time on the second.",
+      "listen": "chances",
       "next": "b07"
     },
     "b07": {
       "type": "line",
       "speaker": "nisha",
       "text": "那以後風停了，我們就算三十六個小時！",
+      "en": "Then next time the wind stops, we will have thirty-six hours!",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "shepherd",
       "text": "別這樣算。我小時候有一回，風停不到一天就打雷了。天又沒有讀過規約。",
+      "en": "Do not count on that. When I was little, the thunder once came in less than a day. The sky has never read our rules.",
       "next": "b09"
     },
     "b09": {
@@ -456,6 +480,8 @@
       "type": "line",
       "speaker": "woman",
       "text": "塔那麼高，又有人整夜不睡。它不點，一定有它的道理。……我一直是這麼想的。",
+      "en": "The tower is so high, and someone is awake there all night. If there is no fire, there must be a reason. That is what I always thought.",
+      "listen": "reason",
       "next": "c01"
     },
     "c01": {
@@ -472,12 +498,14 @@
       "type": "line",
       "speaker": "dragon",
       "text": "你認得那個人的字？",
+      "en": "Do you know that person's handwriting?",
       "next": "c04"
     },
     "c04": {
       "type": "line",
       "speaker": "copyist",
       "text": "我認得字。寫字的人那時候在想什麼，紙上沒有。",
+      "en": "I know the handwriting. But the paper does not say what the writer was thinking.",
       "next": "p02"
     },
     "p02": {
@@ -591,6 +619,7 @@
     "d02": {
       "type": "narration",
       "text": "你一頁一頁翻過去。紙很黃，邊角磨圓了。整本簿子，一個蟲洞也沒有。",
+      "en": "You turned the yellow pages one by one. There was not one bug hole in the whole book.",
       "next": "p03"
     },
     "p03": {
@@ -680,6 +709,8 @@
       "type": "line",
       "speaker": "nisha",
       "text": "八日全溼透了！晴天怎麼會溼透？",
+      "en": "On the eighth, everything was wet! How can it all get wet on a sunny day?",
+      "listen": "sunny",
       "next": "d05"
     },
     "d05": {
@@ -719,12 +750,15 @@
       "speaker": "sylvie",
       "expr": "sad",
       "text": "看見火，他們會先把船拉上岸。……再去叫醒隔壁的人。",
+      "en": "When they see the fire, they will pull their boats up first. Then they will wake up the people next door.",
+      "listen": "boats",
       "next": "d10"
     },
     "d10": {
       "type": "line",
       "speaker": "dragon",
       "text": "誰？",
+      "en": "Who?",
       "next": "d11"
     },
     "d11": {
@@ -747,6 +781,7 @@
       "type": "line",
       "speaker": "woman",
       "text": "讓我上去。我今天不點火。我只要把它放在上面。",
+      "en": "Let me go up. I will not light the fire today. I only want to put this stone up there.",
       "next": "e03"
     },
     "e03": {
@@ -759,6 +794,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "牠聽不進別的話，牠只剩下這一句了。退到牆邊去念，我擋著牠。",
+      "en": "It cannot hear us. It has only that one sentence left. Stand by the wall and read. I will hold it back.",
       "next": "e05"
     },
     "e05": {
@@ -791,6 +827,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "我數了。回來七個，連他自己。一個都沒有少。",
+      "en": "I counted. Seven people came back, and he was one of them. Nobody was lost.",
       "next": "e08"
     },
     "e08": {
@@ -802,11 +839,13 @@
       "type": "line",
       "speaker": "woman",
       "text": "他們回來了。七個都回來了。你守到了，可以讓開了。",
+      "en": "They came back. All seven of them came back. You did your job, and now you can let us pass.",
       "next": "e10"
     },
     "e10": {
       "type": "narration",
       "text": "鐵和鐵磨出很長的一聲。盔甲往旁邊退了一步，讓出整道石階。牠沒有走，牠轉過身，換了一個方向站：從前牠看著火台，現在牠看著山路。",
+      "en": "The armor stepped back and opened the way. But it did not leave. Now it turned to watch the mountain road.",
       "next": "e11"
     },
     "e11": {
@@ -818,12 +857,15 @@
       "type": "line",
       "speaker": "woman",
       "text": "從盒子走到這裡，二十步。這二十步，我走了十六年。",
+      "en": "From the box to this place, it is twenty steps. Those twenty steps took me sixteen years.",
+      "listen": "steps",
       "next": "e13"
     },
     "e13": {
       "type": "line",
       "speaker": "dragon",
       "text": "那下一次呢？風又停了，塔上又沒有火呢？",
+      "en": "What about next time? What if the wind stops, and there is no fire on the tower again?",
       "next": "e14"
     },
     "e14": {
@@ -835,6 +877,7 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "字是人刻上去的。沒有刻到的地方，就是還沒有人想好。",
+      "en": "People cut those rules into the stone. If something is not there, nobody has thought of it yet.",
       "next": "e16"
     },
     "e16": {
@@ -846,6 +889,7 @@
       "type": "line",
       "speaker": "woman",
       "text": "我不想再把它們壓在箱子底了。補頁人，你說，該放在哪裡？",
+      "en": "I do not want to hide these letters in a box anymore. You can read lost words. Where should I put them?",
       "next": "ch01"
     },
     "ch01": {
@@ -898,6 +942,7 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "替我寫：下回看見火，我走。……好了，就這幾個字。手印我自己按。",
+      "en": "Write this for me. \"Next time I see the fire, I will go.\" That is all. I will make the handprint myself.",
       "next": "g06"
     },
     "g06": {
@@ -914,24 +959,29 @@
       "type": "line",
       "speaker": "copyist",
       "text": "新籤十天送一回。照日子算，送籤的人今天傍晚該到了。",
+      "en": "New weather notes come every ten days. The man with the notes should be here this evening.",
       "next": "h03"
     },
     "h03": {
       "type": "line",
       "speaker": "shepherd",
       "text": "這種霧，他最好找塊石頭坐下，一步也別走。我們也一樣，看不見石堆就不能去找。",
+      "en": "In this fog, he should sit down by the stones and wait. We cannot go and look for him, because we cannot see the stones, either.",
+      "listen": "fog",
       "next": "h03b"
     },
     "h03b": {
       "type": "line",
       "speaker": "woman",
       "text": "那就讓他聽得見。今天晚上，我隔一會兒敲一次鈴，敲到天亮。",
+      "en": "Then let him hear us. Tonight I will ring the bell again and again, until the sun comes up.",
       "next": "h04"
     },
     "h04": {
       "type": "line",
       "speaker": "dragon",
       "text": "我想問送籤的人一件事。風停過，塔上的人到底知不知道？",
+      "en": "I want to ask that man one thing. The wind stopped once. Did the people in the tower know, or not?",
       "next": "h05"
     },
     "h05": {

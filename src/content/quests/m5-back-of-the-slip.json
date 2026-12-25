@@ -220,6 +220,7 @@
       "type": "line",
       "speaker": "cairn-man",
       "text": "聽。東邊。",
+      "en": "Listen. It is in the east.",
       "next": "a04"
     },
     "a04": {
@@ -231,18 +232,22 @@
       "type": "line",
       "speaker": "nisha",
       "text": "三聲！有人在霧裡迷路了！",
+      "en": "Three whistles! Someone is lost in the fog!",
+      "listen": "whistles",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "shepherd",
       "text": "迷路的人會到處跑。這個人停在原地，等人去接他。教他的人教得不錯。",
+      "en": "Lost people run around. This one is waiting for us in one place. He had a good teacher.",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "dragon",
       "text": "那我們快跑過去！",
+      "en": "Then let us run to him!",
       "next": "a08"
     },
     "a08": {
@@ -258,6 +263,7 @@
       "type": "line",
       "speaker": "cairn-man",
       "text": "照牌子走。牌子釘在木板後面，字是好幾個人補的。念一遍再出門，每次都要念。",
+      "en": "We follow the sign on the back of the board. Many people added words to it. We read it every time before we go.",
       "next": "a10"
     },
     "a10": {
@@ -349,12 +355,14 @@
       "type": "line",
       "speaker": "nisha",
       "text": "我也認得路！為什麼我要留下來？",
+      "en": "I know the way, too! Why do I have to stay here?",
       "next": "a13"
     },
     "a13": {
       "type": "line",
       "speaker": "shepherd",
       "text": "認得路的人才要留下來搖鈴。鈴要是搖錯了邊，他們回哪裡去？",
+      "en": "We need someone who knows the way to ring the bell. If the bell is in the wrong place, how can they come home?",
       "next": "a14"
     },
     "a14": {
@@ -406,12 +414,14 @@
       "speaker": "copyist",
       "expr": "surprised",
       "text": "星塔現在有幾個學徒？",
+      "en": "How many students are there in the star tower now?",
       "next": "b05"
     },
     "b05": {
       "type": "line",
       "speaker": "apprentice",
       "text": "一個。師父說，一個就夠了。……您怎麼知道我們的墨水瓶要朝左邊放？您這樣拿碗，袖子會沾到。",
+      "en": "One. My teacher says that one is enough. Do you know our tower? Be careful, your sleeve is going to touch the milk.",
       "next": "b06"
     },
     "b06": {
@@ -431,6 +441,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "你怎麼知道是同一座？",
+      "en": "How do you know it was the same hill?",
       "next": "b09"
     },
     "b09": {
@@ -533,6 +544,7 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "可是我跟著石堆走。石堆往哪裡，我就往哪裡。要是我沒有走錯……",
+      "en": "But I followed the stones. I went where they went. If I was not wrong...",
       "next": "b12"
     },
     "b12": {
@@ -544,18 +556,22 @@
       "type": "line",
       "speaker": "cairn-man",
       "text": "疊了好幾年的石堆，底下只有泥，不會有新雪。這一堆，是這兩天才來的。",
+      "en": "An old pile of stones has mud under it, not new snow. This pile came here in the last two days.",
+      "listen": "mud",
       "next": "b14"
     },
     "b14": {
       "type": "line",
       "speaker": "cairn-man",
       "text": "石頭我認得。這是大路上的第八堆，我疊的。它自己走不到這裡。",
+      "en": "I know these stones. This is the eighth pile from the main road, and I made it. It cannot walk here by itself.",
       "next": "b15"
     },
     "b15": {
       "type": "line",
       "speaker": "copyist",
       "text": "那一堆比一堆，是不是也變近了？要量過，才算知道。",
+      "en": "Are the piles closer together now, too? We will not know until we measure.",
       "next": "b16"
     },
     "b16": {
@@ -606,12 +622,15 @@
       "speaker": "apprentice",
       "expr": "determined",
       "text": "繩子沒有換，拉的人也沒有換，只換了地方。所以，是石堆被搬動過了。",
+      "en": "We used the same rope and the same people. Only the place was different. So someone has moved the stones.",
+      "listen": "moved",
       "next": "b20"
     },
     "b20": {
       "type": "line",
       "speaker": "dragon",
       "text": "誰會半夜搬石頭，還排得這麼整齊？",
+      "en": "Who moves stones at night and puts them in such a nice line?",
       "next": "b21"
     },
     "b21": {
@@ -624,6 +643,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "看得見前面三堆了。洛克坐騾子，席恩牽著走最後。看不見就停。",
+      "en": "I can see the next three piles. Locke, ride the mule. Sean, walk last. If you cannot see, stop.",
       "next": "c01"
     },
     "c01": {
@@ -635,24 +655,28 @@
       "type": "line",
       "speaker": "cairn-hound",
       "text": "十二堆，排好了。別動，我數了很久。",
+      "en": "Twelve piles, all in place. Do not touch them. I counted for a long time.",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "dragon",
       "text": "你為什麼要把路上的石頭搬走？",
+      "en": "Why did you take the stones away from the road?",
       "next": "c04"
     },
     "c04": {
       "type": "line",
       "speaker": "cairn-hound",
       "text": "山上還有人，沒有下來。我聽見過鈴聲。我記得要等他，可是忘了要在哪座山頭等。",
+      "en": "Someone is still on the mountain. I heard a bell. I have to wait for him, but I forgot which hill.",
       "next": "c05"
     },
     "c05": {
       "type": "line",
       "speaker": "cairn-hound",
       "text": "所以我把石頭排成一圈。不管他走到哪裡，都會走回來。走得回來，就不會丟掉。",
+      "en": "So I put the stones in a circle. He will always come back here, and he will never be lost.",
       "next": "c06"
     },
     "c06": {
@@ -664,6 +688,7 @@
       "type": "line",
       "speaker": "copyist",
       "text": "可是一直走回來的人，也一直到不了家。",
+      "en": "But if you always come back here, you will never get home.",
       "next": "c08"
     },
     "c08": {
@@ -676,6 +701,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "席恩，把騾子牽遠。你退到那塊大岩石後面念，我擋在這裡。",
+      "en": "Sean, take the mule away. You, read from behind that big rock. I will stand here.",
       "next": "c10"
     },
     "c10": {
@@ -692,11 +718,13 @@
       "type": "line",
       "speaker": "cairn-hound",
       "text": "引人，下山。……我只記得「人」，忘了「下山」。",
+      "en": "Bring people down the mountain. I remembered the people, but I forgot \"down the mountain.\"",
       "next": "c13"
     },
     "c13": {
       "type": "narration",
       "text": "阿石蹲下來，從地上撿起一顆小石子，放到你手裡，朝牠的頭頂點了點下巴。你踮起腳，把石子放上去。石堆犬一動也不敢動，過了好久才問：「還在嗎？」你說還在。",
+      "en": "You put one small stone on its head. It did not move. \"Is it still there?\" it asked. \"Yes,\" you said.",
       "next": "c14"
     },
     "c14": {
@@ -704,18 +732,21 @@
       "speaker": "cairn-man",
       "expr": "gentle",
       "text": "十二堆，一堆一堆搬回去。我認位置，你出力氣。搬完了，你就坐在岔路口。",
+      "en": "Take the twelve piles back, one by one. I know the places, and you are strong. After that, you can sit where the roads meet.",
       "next": "c15"
     },
     "c15": {
       "type": "line",
       "speaker": "cairn-hound",
       "text": "岔路口，看得見下山的人嗎？",
+      "en": "Where the roads meet? Can I see the people who come down?",
       "next": "c16"
     },
     "c16": {
       "type": "line",
       "speaker": "cairn-man",
       "text": "每一個都看得見。",
+      "en": "You can see every one of them.",
       "next": "c17"
     },
     "c17": {
@@ -737,6 +768,7 @@
       "type": "line",
       "speaker": "nisha",
       "text": "明日晴，風如常。明日晴，風如常。……十張都一樣，掛反了也看不出來。",
+      "en": "\"Sunny tomorrow, wind as usual.\" \"Sunny tomorrow, wind as usual.\" All ten are the same! Nobody can tell which side is up.",
       "next": "d04"
     },
     "d04": {
@@ -748,6 +780,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "我只看見白白的皮。你在看什麼？",
+      "en": "I can only see white skin. What are you looking at?",
       "next": "d06"
     },
     "d06": {
@@ -760,6 +793,8 @@
       "speaker": "copyist",
       "expr": "surprised",
       "text": "「四日夜。晴。流星三顆。」……我也看見了。",
+      "en": "\"The fourth night. Clear sky. Three falling stars.\" I saw them, too.",
+      "listen": "stars",
       "next": "d08"
     },
     "d08": {
@@ -906,6 +941,7 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "沒有人要你說她不好。洛克，這些字，是誰刮掉的？",
+      "en": "Nobody wants you to say bad things about her. Locke, who scraped these words off?",
       "next": "d11"
     },
     "d11": {
@@ -913,6 +949,7 @@
       "speaker": "apprentice",
       "expr": "sad",
       "text": "……是我。",
+      "en": "It was me.",
       "next": "t02"
     },
     "t02": {
@@ -940,6 +977,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "上個月底，風停過一次。你師父知道嗎？",
+      "en": "At the end of last month, the wind stopped once. Does your teacher know?",
       "next": "d12c"
     },
     "d12c": {
@@ -952,6 +990,8 @@
       "speaker": "apprentice",
       "expr": "sad",
       "text": "這一張不是我刮的。那天早上，我桌上沒有小刀。",
+      "en": "I did not scrape this one. That morning, the knife was not on my desk.",
+      "listen": "knife",
       "next": "d13"
     },
     "d13": {
@@ -966,11 +1006,13 @@
       "type": "line",
       "speaker": "copyist",
       "text": "這個，籤上沒有寫。我們現在只知道，她知道。",
+      "en": "The notes do not say why. For now, we only know that she knows.",
       "next": "d15"
     },
     "d15": {
       "type": "narration",
       "text": "席恩把這句話寫進小簿子。寫完，他把「只」字描粗了一點。窗外忽然亮起來，妮莎推開窗板。霧散了。大路上的石堆一個接一個，從崖頂一直排到天邊。",
+      "en": "The fog was gone. One after another, the piles of stones went all the way to the sky.",
       "next": "e01"
     },
     "e01": {
@@ -982,12 +1024,15 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "我的差事是把籤送到，夾好，正面朝外。可是我現在不知道，哪一面才是正面。",
+      "en": "My job is to put up the notes with the front side out. But now I do not know which side is the front.",
+      "listen": "front",
       "next": "e03"
     },
     "e03": {
       "type": "line",
       "speaker": "copyist",
       "text": "別看我。這種事，我想了十六年才想出一半。",
+      "en": "Do not look at me. After sixteen years, I still have only half of the answer.",
       "next": "e04"
     },
     "e04": {
@@ -1030,6 +1075,7 @@
       "type": "line",
       "speaker": "copyist",
       "text": "兩個都是。",
+      "en": "Both of them.",
       "next": "f03"
     },
     "f03": {
@@ -1046,6 +1092,7 @@
       "type": "line",
       "speaker": "nisha",
       "text": "「月亮快圓了。谷底起霧。」這是前天晚上！",
+      "en": "\"The moon is almost full. There is fog in the valley.\" That was the night before last!",
       "next": "g03"
     },
     "g03": {
@@ -1062,18 +1109,21 @@
       "type": "line",
       "speaker": "copyist",
       "text": "回去以後，她要是問起路上的事呢？",
+      "en": "When you get back, she may ask you about the road. What will you say?",
       "next": "h03"
     },
     "h03": {
       "type": "line",
       "speaker": "apprentice",
       "text": "我照實說。霧很大，籤溼了，晾過才送到。別的，等她問我，我再說。",
+      "en": "I will tell her the truth. There was a lot of fog, and the notes got wet. If she asks about the other things, I will tell her, too.",
       "next": "h04"
     },
     "h04": {
       "type": "line",
       "speaker": "copyist",
       "text": "別學我。我就是等人來問，等了十六年。",
+      "en": "Do not be like me. I waited for someone to ask me. I waited for sixteen years.",
       "next": "h05"
     },
     "h05": {
@@ -1086,6 +1136,7 @@
       "speaker": "copyist",
       "expr": "gentle",
       "text": "這個給她。跟她說，這一張不用刮。",
+      "en": "Give this to her. Tell her that she does not have to scrape this one.",
       "next": "h07"
     },
     "h07": {
