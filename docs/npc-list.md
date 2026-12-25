@@ -2952,3 +2952,136 @@
 - 姿態與脾氣：上樓梯不看腳下；話很短，不算舊帳，笑起來像想到別的事
 - 立繪：neutral、smile、gentle
 - 外觀：`a calm 61-year-old medieval lighthouse keeper, woman, thin face with high cheekbones and fine wrinkles around pale grey eyes, grey-white hair in a loose bun, faded blue-grey rough linen dress, dark wool vest, oil-stained canvas apron, soft cloth shoes, small oil can and a polishing cloth in her hands, quiet dry humour, storybook style`
+
+## 9. 第七批：風鈴哨塔與東境哨站（三年級暑假，10 人）
+
+劇本：`ch-g3-eleventh-chime`、`m3-walking-griffin` 與兩張地圖 `chime-watch`、`east-post`。綁布條的女人 `ribbon-woman` 在第 6 節。
+
+### 奧登 `auden`
+
+（借用 `man`）風鈴哨塔的守塔人，說話以前一定先抬頭看旗子。六十五歲，男，1.80 公尺。
+
+- 臉與髮：瘦長臉，曬成淺褐色，眼角皺紋很深，淺灰眼睛；眉毛又白又長，往兩邊翹；稀疏的白短髮
+- 衣著：洗得褪色的藍布長外套，袖口縫過邊；膝蓋補了兩塊的深灰長褲；軟底皮靴
+- 隨身物：外套口袋裡一張摺到快斷的厚紙；腰上掛一塊擦鈴的軟布
+- 姿態與脾氣：動作慢，站得直，先看旗子再開口；答應過的事不會改；不肯承認自己會忘記
+- 關係：爸爸也是守塔人；和曬衣場的老奶奶天天鬥嘴
+- 立繪：neutral、smile、sad、determined、surprised
+- 地圖：哨塔門口，站著，仰頭。輪廓是細長的一條，主色褪色藍，頭上兩撇白眉
+- 外觀：`a tall thin medieval watchtower keeper of sixty-five, man, long lean sun-browned face, deep crow's feet, pale grey eyes, very long white eyebrows sweeping outward, sparse short white hair, faded blue long cloth coat with mended cuffs, dark grey trousers patched at both knees, soft leather boots, a polishing cloth hanging from his belt, head tilted up to look at a flag, slow and dignified, dry humour, storybook style`
+
+### 守塔的老奶奶 `wind-granny`
+
+（借用 `elder`）在哨塔洗衣服的人，替每一種風取名字。灰渡的人，自己不知道。七十二歲，女，1.50 公尺。
+
+- 臉與髮：圓臉，笑起來皺紋全擠在一起，深棕眼睛；灰白頭髮包在綁了兩個結的紅格子頭巾裡
+- 衣著：米白粗布上衣，袖子捲到手肘；深綠長裙；很大的灰圍裙，口袋鼓鼓的全是木夾子
+- 隨身物：嘴裡或手裡總有木頭曬衣夾；一只磨得發亮的藤編洗衣籃
+- 姿態與脾氣：手腳快，嗓門大，嘴上愛罵，心很細；數數會數到一半斷掉
+- 關係：奧登的老鄰居；每年春天故意掛一條破床單
+- 立繪：neutral、smile、sad、gentle、excited
+- 地圖：曬衣場兩條床單中間。輪廓又圓又矮，主色紅格子配灰
+- 外觀：`a short round medieval laundress grandmother of seventy-two, round face full of laugh wrinkles, dark brown eyes, grey-white hair under a red checked headscarf tied with two knots, cream coarse linen blouse with rolled sleeves, dark green long skirt, large grey apron with pockets bulging with wooden clothes pegs, holding a worn wicker laundry basket, lively and sharp-tongued but kind, storybook style`
+
+### 安塞 `anse`
+
+（借用 `shepherd`）替人看羊的人，逢人就說「不是我的」。灰渡的人，自己不知道。五十二歲，男，1.84 公尺。
+
+- 臉與髮：瘦，長下巴，鬍碴，曬得很黑；深褐色頭髮夾著灰，綁在脖子後面
+- 衣著：土褐色羊毛背心，寬大的灰白襯衫，綁腿，沾草屑的舊靴子；寬邊草帽掛在背後
+- 隨身物：一支比他高的彎頭木杖，一袋乾餅
+- 姿態與脾氣：話少，動作輕，總是站在風的下邊；羊和小獅鷲都不怕他；識字不多，自己會說出來
+- 關係：在等託他看羊的那個人回來
+- 立繪：neutral、surprised、smile
+- 地圖：草坡，靠著木杖。不要畫成葛妲。輪廓瘦高，主色土褐
+- 外觀：`a tall lanky medieval shepherd of fifty-two, man, long stubbled chin, deeply tanned, dark brown hair streaked with grey tied at the nape, earth-brown wool vest over a loose off-white shirt, leg wrappings, old boots with bits of grass, a wide straw hat hanging on his back, leaning on a tall crook, quiet patient eyes, storybook style`
+
+### 妮妲 `nida`
+
+（借用 `girl`）哨兵的女兒，天天替雨燕點名，畫的雨燕腳特別大（`r5-005`）。十一歲，女，1.42 公尺。
+
+- 臉與髮：尖下巴，曬得紅紅的臉頰，亮亮的褐色眼睛；黑色短髮剪得參差不齊，自己剪的
+- 衣著：爸爸的舊哨兵短外套改小，深藍色，銅扣少一顆；卡其色七分褲，光腳穿草鞋
+- 隨身物：一塊夾著紙的小木板，一支炭筆用繩子掛在脖子上
+- 姿態與脾氣：仰著頭看石縫，說話小聲，會比「噓」
+- 立繪：neutral、excited
+- 外觀：`an eleven-year-old medieval girl who watches swifts, sharp chin, sun-reddened cheeks, bright brown eyes, choppy self-cut short black hair, a sentry's old dark blue short coat cut down to her size with one brass button missing, khaki calf-length trousers, straw sandals, a small drawing board with paper, a charcoal stick on a string around her neck, head tilted up, finger to her lips, storybook style`
+
+### 走路的獅鷲 `windless-griffin`
+
+失名與復名三態見 `monster-list.md` 的「找不到風的獅鷲」。地圖上失名時走在菜園旁邊，頭抬得很高，翅膀拖在草上，假裝自己喜歡散步。年輕、嘴和前爪還帶著一點雛鳥的圓，一點也不可怕。
+
+### 小獅鷲 `windless-griffin`
+
+同一隻，復名以後。站在草坡上迎著風，羽尖金褐色，兩隻耳朵豎著，頭歪向塔頂。
+
+### 哈根 `hagen`
+
+（借用 `sailor`）東境哨站的老兵，愛變戲法，每次失手都怪工具。七十歲，男，1.68 公尺。
+
+- 臉與髮：紅鼻子，大耳朵，缺一顆側牙；光頭，兩側留著一圈白髮；翹翹的白色短鬍子
+- 衣著：褪成灰綠色的舊罩袍，銅扣一顆也沒有少（每一顆縫線的顏色都很整齊）；補過的皮腰帶
+- 隨身物：一根指北針；袖子裡、帽子裡藏著豆子
+- 姿態與脾氣：站歪歪的，手很忙，話多；提到元帥就站直
+- 關係：哨站最老的兵，不算在十二個人裡
+- 立繪：neutral、smile、surprised、sad
+- 地圖：木柵門邊。輪廓矮壯，主色灰綠，胸前一排銅扣
+- 外觀：`a stocky cheerful medieval veteran soldier of seventy, man, red nose, large ears, one side tooth missing, bald with a fringe of white hair, short upturned white beard, faded grey-green tabard with a neat full row of brass buttons, mended leather belt, a pocket compass in one hand and a dried bean between the fingers of the other, amateur magician's flourish, storybook style`
+
+### 佛列 `fred`
+
+（借用 `man`）哨站最後兩個哨兵之一，怕高，不肯說。五十四歲，男，1.88 公尺。
+
+- 臉與髮：又高又瘦，喉結很明顯，下垂的棕色八字鬍，擔心的眉毛
+- 衣著：灰綠罩袍，胸前掉了一顆扣子；護膝；兩隻腳站得很開
+- 隨身物：一盞提燈
+- 姿態與脾氣：站在梯子邊一定扶著；愛說「你先走」
+- 關係：和哥文一起站崗三十年
+- 立繪：neutral、surprised
+- 外觀：`a very tall thin medieval sentry of fifty-four, man, prominent Adam's apple, drooping brown moustache, worried eyebrows, grey-green tabard with one button missing at the chest, knee guards, feet planted wide, one hand gripping a ladder, a lantern in the other hand, storybook style`
+
+### 哥文 `gowen`
+
+（借用 `hunter`）哨站最後兩個哨兵之一，怕黑，不肯說。五十二歲，男，1.64 公尺。
+
+- 臉與髮：矮而結實，方臉，短短的黑捲髮，兩道濃眉
+- 衣著：灰綠罩袍，袖子捲起來；一隻襪子長、一隻襪子短（羅傑送的）
+- 隨身物：腰上掛著三個小油瓶、一把剪燈芯的小剪刀
+- 姿態與脾氣：白天胸挺得很高，太陽一低就去看燈
+- 關係：和佛列一起站崗三十年
+- 立繪：neutral、surprised
+- 外觀：`a short sturdy medieval sentry of fifty-two, man, square face, short curly black hair, thick eyebrows, grey-green tabard with rolled sleeves, one long sock and one short sock, three small oil bottles and a wick trimmer hanging from his belt, proud chest but glancing at the lamps, storybook style`
+
+### 尤安 `euan`
+
+（借用 `boy`）哨站唯一的孩子（`r3-009`），和一隻渡鴉、一個沒見過面的朋友交換木頭玩具。九歲，男，1.32 公尺。
+
+- 臉與髮：缺一顆牙；沙棕色頭髮，頭頂一撮永遠壓不平；臉上沒有雀斑
+- 衣著：士兵的舊衣改的灰綠短衫，長到膝蓋；皮圍裙的一角燒了一個小洞；光腳穿短靴
+- 隨身物：一把小刻刀收在皮套裡，一塊刻到一半的木頭
+- 姿態與脾氣：安靜，手不停；抬頭看天比看人多
+- 關係：母親是哨站的鐵匠
+- 立繪：neutral、smile、sad
+- 外觀：`a nine-year-old medieval boy, one missing tooth, sandy brown hair with one tuft at the crown that never lies flat, no freckles, a grey-green tunic cut down from a soldier's coat reaching his knees, small leather apron with a singed corner, short boots, holding a half-carved wooden horse, a raven feather tucked in his pocket, quiet and curious, storybook style`
+
+### 尤安的母親 `euan-mother`
+
+（借用 `woman`）東境哨站的鐵匠。三十六歲，女，1.74 公尺。
+
+- 臉與髮：寬肩膀，臉頰一抹煤灰，沙棕色長髮編成一條辮子盤在頭上
+- 衣著：無袖厚麻衣，手臂結實；到膝蓋的大皮圍裙；厚手套插在腰帶上
+- 隨身物：一把短柄鎚，柄上刻著三條短線
+- 姿態與脾氣：聲音平平的，愛開玩笑；記得每一件自己打的東西在誰手上
+- 立繪：neutral、smile、sad
+- 外觀：`a strong medieval blacksmith woman of thirty-six, broad shoulders, soot smudge on her cheek, sandy brown braid coiled on her head, sleeveless heavy linen shirt, knee-length leather apron, thick gloves tucked in her belt, a short hammer with three small notches on the handle, calm teasing smile, storybook style`
+
+### 多姆 `dom`
+
+（借用 `sailor`）哨站的廚子，用船槳攪湯。灰渡的人，自己不知道。四十八歲，男，1.72 公尺。
+
+- 臉與髮：圓肚子，粗脖子，手臂很壯；剃短的深棕頭髮，額頭總是冒汗
+- 衣著：寬鬆的藍白條紋襯衫，領口鬆開；麵粉袋改的圍裙；木底鞋
+- 隨身物：一支舊船槳，槳葉給湯染成深褐色
+- 姿態與脾氣：站在鍋子前面兩腳前後分開，身體跟著槳搖，和划船一樣，自己沒發現
+- 立繪：neutral、surprised、smile
+- 外觀：`a stout strong-armed medieval garrison cook of forty-eight, man, thick neck, cropped dark brown hair, sweaty forehead, loose blue-and-white striped shirt, apron made from a flour sack, wooden clogs, stirring a huge pot with a real old wooden boat oar stained dark by soup, standing with feet apart as if rowing, storybook style`

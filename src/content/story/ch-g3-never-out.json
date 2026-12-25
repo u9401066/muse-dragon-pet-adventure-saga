@@ -1,0 +1,36 @@
+{
+  "chapterId": "ch-g3-never-out",
+  "title": "從不寫「出」的人",
+  "curriculum": [
+    "社 Aa-II-2",
+    "國 Ad-II-2",
+    "社 Aa-II-1"
+  ],
+  "status": "draft",
+  "gradeBand": [
+    3,
+    4
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "哨兵屋的桌上攤著一本通行簿。每個從大門走過的人，都要在上面記一行。你翻開第一頁。",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "passbook-opened",
+      "title": "翻開通行簿",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}

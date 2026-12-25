@@ -204,7 +204,7 @@ test('同一個地方最多四條支線、一人一件事；出現過的不會�
 });
 
 describe('smoke：任務指引', () => {
-  const route = (grade: number) => [...zones].sort((a, b) => Number(!!b.home) - Number(!!a.home) || Math.abs(a.grade - grade) - Math.abs(b.grade - grade) || ['first', 'winter', 'second'].indexOf(a.term) - ['first', 'winter', 'second'].indexOf(b.term));
+  const route = (grade: number) => [...zones].sort((a, b) => Number(!!b.home) - Number(!!a.home) || Math.abs(a.grade - grade) - Math.abs(b.grade - grade) || ['first', 'winter', 'second', 'summer'].indexOf(a.term) - ['first', 'winter', 'second', 'summer'].indexOf(b.term));
   for (const [grade, first, last] of [[3, 'millstone', 'three-lamps-harbor'], [5, 'silent-granary', 'thunder-cliff']] as const)
     test(`${grade} 年級：每走完一幕都知道下一站，寒假走完就是第一部結尾`, () => {
       const p = defaultSave('測', grade).progress, stops: string[] = [];
