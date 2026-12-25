@@ -1,5 +1,6 @@
 /** 存檔驗證與遷移。舊版逐版升級；讀不懂的存檔一律保留原檔、不覆寫 */
 import { z } from 'zod';
+import { lightsOf } from '../engine/growth.ts';
 import { BREATHS, looksFor } from '../engine/breath.ts';
 import { defaultSave, SLOTS, SUBJECTS, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
 
@@ -31,7 +32,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
   progress: z.object({
     subjects: z.object(Object.fromEntries(SUBJECTS.map((s) => [s, subject])) as unknown as Record<Subject, z.ZodType<SubjectProgress>>),
     dailyStudy: z.array(z.object({ date: z.string(), answered: count, correct: count })),
-    lighthouses: count,
+    lighthouses: count.default(0), lampBase: z.object({ grade, count: count.max(5) }).nullable().default(null),
     questsDone: z.array(z.string()),
     mapUnlocked: z.array(z.string()),
     wrongBook: z.array(z.string()),
@@ -93,6 +94,10 @@ export function parseSave(raw: unknown): SaveData {
   if (data.version === 1) data = toV2(data);
   if (data.version === 2) data = toV3(data);
   const save = saveSchema.parse(data);
+  // 舊檔只有累計盞數，不可在切換年級後把同一批燈再送一次。
+  if (!('lampBase' in obj(data.progress)) && save.progress.lighthouses > 0)
+    save.progress.lampBase = { grade: save.player.grade, count: Math.min(5, save.progress.lighthouses) };
+  save.progress.lighthouses = lightsOf(save);
   // 心石之前的存檔：當時記住氣息就能換的樣子，全部留給孩子
   if (!('forms' in obj(data.dragon))) save.dragon.forms = looksFor(save).flatMap((l) => (l.id === 'silver' ? [] : [l.id]));
   return save;

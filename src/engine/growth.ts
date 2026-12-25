@@ -1,4 +1,5 @@
 /** 幼龍成長：等級、進化條件（SPEC §2.2）。公式的單一來源，純函式 */
+import { lamps } from '../content/catalog.ts';
 import type { DragonStage, Heartstones, SaveData, Subject } from '../save/types.ts';
 
 /** 除數越小升得越快；20 約為每天 20 題、6 天升到 10 級（待試玩校準） */
@@ -27,13 +28,24 @@ export const RULES: Partial<Record<DragonStage, { level: number; /** 要吃下�
   ancient: { level: 80, hearts: 5, lights: 5, bond: 100 },
 };
 
+/** 每地一盞。依已完結的主線回推，不依賴當下是否已下載該地區。 */
+export function lightsOf({ player, progress }: SaveData): number {
+  const own = lamps.filter((l) => l.grade === player.grade);
+  const lit = own.filter((l) => l.acts.every(({ id, endings }) => {
+    const ending = progress.story[id]?.ending;
+    return !!ending && endings.includes(ending);
+  })).length;
+  const old = progress.lampBase;
+  return Math.min(5, Math.max(lit, old?.grade === player.grade ? old.count : 0));
+}
+
 /** 下一階段與每項條件的進度；已是古龍時為 null */
 export function nextStage(save: SaveData): { stage: DragonStage; needs: Need[]; ready: boolean } | null {
   const stage = STAGES[STAGES.indexOf(save.dragon.stage) + 1], rule = stage && RULES[stage];
   if (!stage || !rule) return null;
   const needs: Need[] = [{ label: '等級', have: levelOf(save.dragon.xp), want: rule.level, ok: false },
     { label: rule.hearts > 1 ? '不同的心石' : '心石', have: kindsOf(save.dragon.hearts), want: rule.hearts, ok: false }];
-  if (rule.lights) needs.push({ label: '點亮的燈塔', have: save.progress.lighthouses, want: rule.lights, ok: false });
+  if (rule.lights) needs.push({ label: '點亮的燈塔', have: lightsOf(save), want: rule.lights, ok: false });
   if (rule.bond) needs.push({ label: '親密', have: Math.floor(save.dragon.needs.bond), want: rule.bond, ok: false });
   for (const n of needs) n.ok = n.have >= n.want;
   return { stage, needs, ready: needs.every((n) => n.ok) };

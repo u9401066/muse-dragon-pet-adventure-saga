@@ -1,0 +1,1110 @@
+{
+  "questId": "m3-eleventh-ring",
+  "title": "從頭數到第十一響",
+  "curriculum": [
+    "健 Fa-II-3",
+    "國 Bb-II-5",
+    "自 INf-II-4"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 4,
+  "status": "published",
+  "zone": "chime-watch",
+  "giver": "補衣服的女人",
+  "note": "綁布條的人找到了。她說她不難過，只是睡不著。塔底下，小獅鷲還在等第十一響。",
+  "needs": [
+    "done:m3-walking-griffin",
+    "done:ch-g3-never-out"
+  ],
+  "cast": {
+    "man": "奧登",
+    "elder": "守塔的老奶奶",
+    "shepherd": "安塞",
+    "mender": "補衣服的女人",
+    "hagen": "哈根"
+  },
+  "beats": [
+    {
+      "object": "auden",
+      "at": "a01",
+      "until": "t01",
+      "objective": "回到風鈴哨塔。黑雲追在後面，先去塔門口找奧登"
+    },
+    {
+      "object": "hall-fire",
+      "at": "t01",
+      "until": "c01",
+      "objective": "風在發脾氣。進塔裡，到爐火邊和大家坐在一起"
+    },
+    {
+      "object": "tea-shelf",
+      "at": "c01",
+      "until": "d01",
+      "objective": "雨停了，風還沒有停。奧登站在茶葉罐前面，去看看他"
+    },
+    {
+      "object": "wind-tree",
+      "at": "d01",
+      "until": "e01",
+      "objective": "天晴了。看羽毛、旗子和老樹，今天傍晚可以上塔嗎"
+    },
+    {
+      "object": "top-table",
+      "at": "e01",
+      "until": "g01",
+      "objective": "走石階上塔頂，到石桌旁邊，陪她坐一會兒"
+    },
+    {
+      "object": "chime-11",
+      "at": "g01",
+      "objective": "風走到第十一只了。去她旁邊"
+    }
+  ],
+  "adds": [
+    {
+      "id": "er-cart",
+      "kind": "clue",
+      "sprite": "cart",
+      "name": "鋪稻草的驢車",
+      "at": [
+        9,
+        6
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "when": "before",
+      "talk": [
+        "車上鋪著厚厚的稻草，中間凹下去一塊，剛好是一個人坐的大小。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "chime-11",
+      "ending": "ribbon-cut",
+      "talk": [
+        "鈴舌空空的，一條布也沒有。風走到這裡，叮的一聲，又高又亮。",
+        "鈴身上平平的那一塊，太陽斜著照，就看得見三道彎彎的線。"
+      ]
+    },
+    {
+      "object": "chime-11",
+      "ending": "ribbon-untied",
+      "talk": [
+        "鈴舌空空的，銅上留著五圈淡淡的印子。風走到這裡，叮的一聲，又高又亮。",
+        "鈴身上平平的那一塊，太陽斜著照，就看得見三道彎彎的線。"
+      ]
+    },
+    {
+      "object": "chime-11",
+      "ending": "ribbon-loosened",
+      "talk": [
+        "鈴舌上包著兩圈布，鬆鬆的。風走到這裡，它就小聲地響一下。叮。",
+        "鈴身上平平的那一塊，太陽斜著照，就看得見三道彎彎的線。"
+      ]
+    },
+    {
+      "object": "auden",
+      "talk": [
+        "（他先抬頭看旗子。）……十二只都會響。這一行，我每天寫，每天都覺得很好寫。",
+        "我現在茶葉只放三片。原來淡一點，才喝得到水的味道。"
+      ]
+    },
+    {
+      "object": "wind-granny",
+      "talk": [
+        "剪刀？什麼剪刀？床單是風剪的。",
+        "數完了！一圈十二聲，一聲也沒有少。以前數到一半就斷，原來不是我老了。"
+      ]
+    },
+    {
+      "object": "griffin-rock",
+      "talk": [
+        "石頭上空空的。牠現在不用等了，想飛就飛。只是還不會停，每次都停在乾草堆裡。"
+      ]
+    },
+    {
+      "object": "hay",
+      "talk": [
+        "乾草堆中間有一個洞，形狀是一隻頭朝下的獅鷲。安塞每天把它填平，每天又有一個新的。"
+      ]
+    },
+    {
+      "object": "sheet-line",
+      "talk": [
+        "床單補好了，針腳又短又齊，全朝同一邊斜。那個洞圓圓的，補丁也圓圓的，像一個月亮。"
+      ]
+    },
+    {
+      "object": "top-table",
+      "talk": [
+        "兩個杯子都正正地擺著，兩個都有茶漬。"
+      ]
+    },
+    {
+      "object": "tea-shelf",
+      "talk": [
+        "小布包還放在茶葉罐旁邊，上面的結換了一個打法。奧登說：「她寄放的。」這一次，他說了是誰。"
+      ]
+    },
+    {
+      "object": "hall-table",
+      "talk": [
+        "兩把椅子都拉開了。有靠背的那一把，墊了一塊軟布。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "驢車趕了一整天，南邊那條黑雲也追了一整天。到了風鈴哨塔，奧登已經站在門口了。他看見車上的人，看見灰斗篷，看見那一撮白頭髮，馬上抬起頭，去看旗子。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "這一次他看得好久，久到驢子都打了一個呵欠。沒有人催他。後來是車上的女人也跟著抬起頭，看了看那面旗子。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "南風。",
+      "en": "It is a south wind.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "man",
+      "text": "……晚上會變大。",
+      "en": "It will get stronger tonight.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "嗯。",
+      "en": "Yes.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "smile",
+      "text": "你們兩個，十六年沒見過面嗎？進來！水都要燒乾了！",
+      "en": "Come in, you two! The hot water is waiting!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "老奶奶一把扶住女人的手，一低頭，看見她裹著布的左腳，罵人的話就停住了。她轉過身，朝著奧登的背後罵：「還站著！去搬椅子，搬有靠背的那一把！」",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "先上塔！剪刀帶來了！一剪開，小獅鷲就會飛了！",
+      "en": "Let's go up now! We have the scissors! Then the griffin can fly!",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "頭頂上，旗子啪啪響。坡上那棵老樹，粗粗的大枝也在點頭。奧登沒有說話，只用手指頭往上一指。口訣你早就會背了。",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "choice",
+      "prompt": "旗子啪啪響，大枝也點頭。現在該怎麼辦？",
+      "options": [
+        {
+          "text": "趁風還沒有變大，快點上去",
+          "next": "a11b"
+        },
+        {
+          "text": "誰也不上塔，等風過去",
+          "next": "a11a"
+        },
+        {
+          "text": "孩子留在下面，大人上去就好",
+          "next": "a11c"
+        }
+      ]
+    },
+    "a11b": {
+      "type": "line",
+      "speaker": "man",
+      "text": "這是風在搬家。塔上的人，全部下來。我爸爸寫的，沒有說可以快一點。",
+      "en": "The big wind is here. Everybody comes down. No, not even fast.",
+      "next": "a12"
+    },
+    "a11c": {
+      "type": "line",
+      "speaker": "man",
+      "text": "規矩寫的是「全部」。我也是，她也是。",
+      "en": "The rule says everybody. Me, too. Her, too.",
+      "next": "a12"
+    },
+    "a11a": {
+      "type": "line",
+      "speaker": "man",
+      "text": "對。它等了這麼久，再等一天。",
+      "en": "Right. We wait one more day.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那小獅鷲呢？外面這麼大的風。",
+      "en": "And the griffin? The wind is so strong.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "安塞開了羊屋，叫羊進去。四十八隻都進去了，牠排在最後面，也進去了。",
+      "en": "Anse opened the sheep house. The sheep went in. It went in, too.",
+      "listen": "sheep",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "雨點打下來了，一顆一顆，跟豆子一樣大。哈根把驢子牽進棚子，回來的時候，帽子裡裝了半帽子的水。奧登關上塔門，放下門閂，又搬來一塊石頭頂住。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "風在發脾氣",
+      "text": "那天晚上，風真的發了脾氣。\n\n它抓著塔搖，搖不動，就去搖窗板。窗板搖不動，它就跑到塔頂上，把塔頂的鈴統統抓起來亂搖。叮叮噹噹，噹噹叮叮，再也分不出誰是第幾只。\n\n所有的人都擠在爐子旁邊。奧登往每一只碗裡倒熱水，倒完一圈，再倒一圈。哈根變豆子給幼龍看，豆子掉進爐火裡，啪，炸開了。\n\n「爐子不好。」哈根說。\n\n女人坐在有靠背的那把椅子上，膝蓋上是那條破了洞的床單。她沒有抬頭，一針，一針，又一針。風再大，她的針腳還是一樣短，一樣齊。\n\n可是你發現了一件事。\n\n每過一會兒，她的針就停一下。上面明明響成一團，她的針停住，等一等，再往下走。過一會兒，又停一下。\n\n幼龍也看見了。牠趴在她沒有受傷的那隻腳上，仰起頭來。\n\n「妳在等第十一只，對不對？」牠問，「我也是！大家都在響，只有那裡沒有。跟掉了一顆牙一樣。」\n\n她低頭看著牠，看了好一會兒。\n\n「你也聽得出來？」她說。\n\n「很明顯呀。」幼龍說。\n\n她把針插在布上，線還連著。\n\n「十六年了，」她說，「我一直以為，只有我聽得見。」",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "您不想說，就不用說。",
+      "en": "You don't have to tell us.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "我想說。我只是不知道怎麼說。……我不是難過，是睡不著。",
+      "en": "I want to tell you. I am not sad. I just can't sleep.",
+      "listen": "sleep",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "到了冬天，夜裡那麼長，大家都睡了，狗也睡了，雪把別的聲音全蓋起來。這時候那只鈴響一聲，隔著這麼遠的路，她也聽得見。聽起來，就是有人在很遠的地方叫她。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "叫妳做什麼？",
+      "en": "What does it want?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "mender",
+      "expr": "sad",
+      "text": "不知道。我坐起來，把靴子穿好，門也打開了。然後我就站在那裡。我不知道要去哪裡。",
+      "en": "I don't know. I put on my boots. I open the door. But where do I go?",
+      "listen": "boots",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "她說，有一年冬天，她連著七天沒有睡，第八天就走來了。她把鈴綁住，回去的路上，坐在一棵樹下就睡著了，還好是大白天。從那以後，她才年年來綁。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "到了春天，您又來剪開。",
+      "en": "And you cut it every spring.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "天氣暖了，有鳥，有人講話，它就不那麼大聲了。也不能老是綁著人家。",
+      "en": "In spring there are birds. People talk. The bell is not so loud then.",
+      "listen": "birds",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "奧登拿著水壺站在旁邊。這件事，他想了十六年，一次也沒有問過。水從壺嘴一滴一滴掉在他的靴子上，他也沒有發現。",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "man",
+      "text": "妳的茶，我都泡得太濃了。睡不著的人，不能喝那麼濃。",
+      "en": "My tea was too strong. That is bad for sleep.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "所以我都沒有喝。",
+      "en": "So I never drank it.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "兩個人都愣了一下。老奶奶第一個笑出來，笑得拍桌子。奧登也笑了，笑完，他去把茶壺裡的茶葉撈出來，撈得只剩三片。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "風鬧了一整夜，又鬧了一個早上。中午過後，雨先停了。旗子還在啪啪響，誰也不能上去。奧登站在茶葉罐前面，搬了一下，又放回去，最後還是把旁邊那個小布包拿了下來。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "man",
+      "text": "妳每年剪下來，就放在石桌上。我不敢丟，也不敢看。都在這裡。",
+      "en": "You left these on the table every year. I kept them. I never looked.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "細繩解開，裡面是一條一條的布，捲得好好的。你數了數，十五條。最上面那幾條還很新，全是斜斜的布紋。壓在最底下的那一條不一樣，布紋是直的，藍色，舊得一碰就散，斷成了四段。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "這一條，不是軍旗的布。",
+      "en": "This one is not from a flag.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "是我的裙子。那時候，我只有那一條裙子。",
+      "en": "It is from my dress. I had only one dress.",
+      "listen": "dress",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "她把布翻過來。裡側有字，是用線縫的，線和布一個顏色，要湊到火邊才看得見。她看了一眼就把它推開，推到你面前。「你念吧，」她說，「我自己念不出聲音來。」",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "舊布斷成四段，每一段都縫著幾個字。把它接回去，看看第一年她縫了什麼。",
+      "title": "最早的那一條",
+      "cols": 1,
+      "pieces": [
+        "別叫了，我聽",
+        "見了，我不",
+        "知道往哪",
+        "裡走。"
+      ],
+      "explanation": "斷開的地方，剛好在一個詞的中間。「聽」接著「見」，「不」接著「知道」，「哪」接著「裡」，四段就接成一句話了。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你念完了。爐子裡，木頭塌了一塊。奧登背對著大家，在找一個不用找的東西。剩下的十四條，你一條一條翻過來，從最舊的，排到去年的。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "布條裡側的字",
+      "text": "每一條，縫一句。從最舊的排到去年的，一共十五條：\n\n第一條　別叫了，我聽見了，我不知道往哪裡走。\n第二條　你叫的是誰？是我嗎？\n第三條　今年走到岔路口，站了半天，又走回來了。\n第四條　我問過三個人。他們都說，沒有聽見你。\n第五條　你叫一聲，我就醒一次。昨天夜裡，一共七次。\n第六條　對不起，我又把你綁起來了。\n第七條　塔上的人又幫我倒茶。他還是沒有問。\n第八條　去年春天，曬衣場有一條破床單，我補了。手有事做，就不會一直想。\n第九條　又破了一條。這個洞圓圓的，邊很齊，是剪刀剪的。\n第十條　我聽見了，不用叫那麼大聲。\n第十一條　今年的雪好大。你在上面，會不會冷？\n第十二條　我聽見了。我還是不知道。\n第十三條　我聽見了，再等我一年。\n第十四條　我聽見了，你也睡吧。\n第十五條　我聽見了，晚安。\n\n第十六條不在這裡。它還綁在塔頂上。",
+      "questions": [
+        {
+          "id": "m3-eleventh-ring-p01-1",
+          "level": "retrieve",
+          "prompt": "縫第五條的前一個晚上，她醒了幾次？",
+          "choices": [
+            "三次",
+            "五次",
+            "七次",
+            "一次也沒睡"
+          ],
+          "answer": 2,
+          "explanation": "第五條寫著：「你叫一聲，我就醒一次。昨天夜裡，一共七次。」"
+        },
+        {
+          "id": "m3-eleventh-ring-p01-2",
+          "level": "infer",
+          "prompt": "第八條說的那條床單，補好它，對她有什麼好處？",
+          "choices": [
+            "可以換到一杯茶",
+            "手裡忙著，心裡就安靜一點",
+            "塔上的人會謝謝她",
+            "可以把鈴的聲音蓋住"
+          ],
+          "answer": 1,
+          "explanation": "她寫的是：「手有事做，就不會一直想。」床單補好了，她自己也好過一點。"
+        },
+        {
+          "id": "m3-eleventh-ring-p01-3",
+          "level": "infer",
+          "prompt": "第九條說的那個洞，最可能是怎麼來的？",
+          "choices": [
+            "風太大，把布撕破了",
+            "小羊把布咬破了",
+            "曬了太久，布自己破了",
+            "有人故意剪給她補"
+          ],
+          "answer": 3,
+          "explanation": "「圓圓的，邊很齊，是剪刀剪的。」風撕的、羊咬的，邊都不會那麼齊。"
+        },
+        {
+          "id": "m3-eleventh-ring-p01-4",
+          "level": "infer",
+          "prompt": "第六條，她為什麼向鈴說對不起？",
+          "choices": [
+            "她知道鈴也想響，心裡過不去",
+            "她把鈴舌弄斷了",
+            "她忘記在春天剪開它",
+            "她綁得太鬆，鈴掉下來了"
+          ],
+          "answer": 0,
+          "explanation": "「我又把你綁起來了。」她要綁住它才睡得著，可是她也知道，這樣鈴就不能響了。"
+        },
+        {
+          "id": "m3-eleventh-ring-p01-5",
+          "level": "interpret",
+          "prompt": "從第一條讀到第十五條，她對鈴說話的口氣，慢慢變成怎樣？",
+          "choices": [
+            "越來越兇，不准它再叫",
+            "越來越客氣，怕它生氣",
+            "從求它別叫，到跟它說晚安",
+            "從頭到尾都一樣害怕"
+          ],
+          "answer": 2,
+          "explanation": "第一條說「別叫了」。後來她問它冷不冷，叫它「你也睡吧」，最後一條是「我聽見了，晚安」。"
+        }
+      ],
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "第九條！床單上的洞是剪刀剪的！老奶奶！",
+      "en": "Number nine! The hole in the sheet! Granny, you cut it!",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "大家都轉過頭去。老奶奶正好有一個夾子掉在地上，蹲下去撿，撿了很久都沒有站起來。「風剪的，」她在桌子底下說，「那一年的風，特別會剪。」",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "mender",
+      "expr": "smile",
+      "text": "我知道。剪得太圓了。",
+      "en": "I know. It was too round.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "她把補好的床單摺起來，放進老奶奶的籃子。這時候，窗板忽然不響了。一道光從縫裡伸進來，照在十五條舊布上。幼龍跑去把耳朵貼在門上。外面有羊叫。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "門一開，外面亮得睜不開眼睛。天藍得一點渣也沒有，草全倒在地上，正在慢慢站起來。菜園少了三顆高麗菜。木桶掛在樹上，奧登的一條長褲，穿在指路石的身上。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "安塞打開羊屋的門。羊走出來，一隻，兩隻，三隻。數到四十八，後面還有一個，低著頭，身上沾滿羊毛。牠抖了抖，把頭抬得高高的，昨天晚上睡在羊中間的，彷彿是別人。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "branch",
+      "if": {
+        "flag": "griffin-told"
+      },
+      "then": "d04a",
+      "else": "d04b"
+    },
+    "d04a": {
+      "type": "narration",
+      "text": "牠看見你，站住了。你站在三十步外，伸出十根手指頭，收起來，再伸出一根。上一次，你把那一根彎了下去。這一次，你讓它直直地站著。牠盯著那根手指頭，耳朵慢慢豎起來。",
+      "next": "d05"
+    },
+    "d04b": {
+      "type": "narration",
+      "text": "石頭旁邊的三張小凳子，全給風吹翻了。牠走過去，用嘴把一張推正，推得很認真，再推下一張。推完三張，牠在旁邊坐下來，看著你，等人來坐。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "今天傍晚，牠一定又會上石頭。我在這裡看著牠。",
+      "en": "It will go up the rock again tonight. I will stay with it.",
+      "listen": "rock",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我們在塔頂。鈴要是響了，一定是風自己碰的，誰也不會去敲。",
+      "en": "We will be up in the tower. Only the wind will ring that bell. I promise.",
+      "next": "d06b"
+    },
+    "d06b": {
+      "type": "narration",
+      "text": "離傍晚還有一會兒。奧登把風的本子抱出來，攤在大門口的石階上曬。封面溼了一角，裡面的字還好好的。他翻到最新的一頁，最後一格空著。「等一下，你幫我看風。」他說。",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "風的本子，大風天另外記的一張",
+      "text": "【昨天】\n中午｜旗子伸平，小枝點頭｜羊在坡上吃草｜照常上塔\n傍晚｜旗子啪啪響，大枝也點頭｜羊進了羊屋｜人全部下塔\n半夜｜看不見旗子，聽見木桶在滾｜羊不出聲｜鈴混在一起響，數不出來\n\n【今天】\n早上｜旗子還是啪啪響，破了一條邊｜羊在屋裡吃乾草｜沒有上塔\n中午過後｜雨停了，窗板不響了｜羊開始叫｜開門，還沒有上塔\n傍晚｜（　　　）\n\n【旁邊的小字】\n半夜，有人問我，塔頂的第一只鈴還在不在。那麼黑，看不見。我想安慰她，本來要寫「在」。後來我寫：「還聽得見。」\n爸爸教過我，沒有看見的事，不可以自己補上去。",
+      "questions": [
+        {
+          "id": "m3-eleventh-ring-p03-1",
+          "level": "retrieve",
+          "prompt": "昨天傍晚，羊在哪裡？",
+          "choices": [
+            "坡上",
+            "菜園裡",
+            "羊屋裡",
+            "老樹底下"
+          ],
+          "answer": 2,
+          "explanation": "「傍晚」那一行寫著：「羊進了羊屋」。"
+        },
+        {
+          "id": "m3-eleventh-ring-p03-2",
+          "level": "infer",
+          "prompt": "半夜那一格，奧登為什麼沒有寫響了幾只鈴？",
+          "choices": [
+            "混在一起響，數不清楚",
+            "鈴給風吹掉了好幾只",
+            "他睡著了，沒有聽見",
+            "他上塔的時候忘了數"
+          ],
+          "answer": 0,
+          "explanation": "本子上寫著：「鈴混在一起響，數不出來。」數不出來，他就照實寫數不出來。"
+        },
+        {
+          "id": "m3-eleventh-ring-p03-3",
+          "level": "infer",
+          "prompt": "從昨天中午到今天中午過後，風是怎麼變的？",
+          "choices": [
+            "越變越小，然後停住",
+            "從頭到尾都一樣大",
+            "先變小，後來又變大",
+            "先變大，後來才變小"
+          ],
+          "answer": 3,
+          "explanation": "旗子先是伸平，後來啪啪響，半夜連木桶都在滾。到了今天中午過後，窗板不響，羊也叫了。"
+        },
+        {
+          "id": "m3-eleventh-ring-p03-4",
+          "level": "interpret",
+          "prompt": "奧登沒有寫「在」，寫的是「還聽得見」。從這裡看，他是怎樣的人？",
+          "choices": [
+            "怕寫錯了，給爸爸罵",
+            "知道多少，就寫多少",
+            "不想理那個問話的人",
+            "不敢把壞消息說出來"
+          ],
+          "answer": 1,
+          "explanation": "那麼黑，他看不見鈴，只聽得見聲音。他想安慰人，還是記得「沒有看見的事，不可以自己補上去」。"
+        }
+      ],
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "到了傍晚，奧登和哈根把繞著塔的石階一階一階擦乾，先走了一遍。她補好的旗子也換上去了。你去看風。桿子上的羽毛拉得直直的。塔頂的旗子，伸得平平的，新補的那一道縫，直直的一條。老樹的小枝在點頭，大枝不動。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "choice",
+      "prompt": "三樣都看過了。今天傍晚，可以上塔嗎？",
+      "options": [
+        {
+          "text": "不可以，羽毛拉得那麼直，風太大了",
+          "next": "d09b"
+        },
+        {
+          "text": "可以，大枝沒有動，今天沒有風",
+          "next": "d09c"
+        },
+        {
+          "text": "可以，風在趕路，大人走外面，孩子走裡面",
+          "next": "d09a"
+        }
+      ]
+    },
+    "d09b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "只看羽毛，什麼風都很大！口訣說的。",
+      "en": "Don't look at only the feather!",
+      "next": "d09a"
+    },
+    "d09c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "旗子明明就伸平了！風在趕路啦。",
+      "en": "But look at the flag! There is some wind.",
+      "next": "d09a"
+    },
+    "d09a": {
+      "type": "narration",
+      "text": "奧登自己也看了一遍，點點頭。希爾薇蹲下來，讓女人趴在她的背上。女人很輕，手裡還抱著三件罩袍，一件都不肯放下。「晚上冷，」她說，「你們又都不帶。」",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "塔頂給雨洗過，石板乾乾淨淨。天很高，西邊還剩一道紅，東邊已經有一顆星星。奧登關好木柵門，希爾薇把女人放在石桌旁邊的椅子上，搬來一個箱子，給她墊腳。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "branch",
+      "if": {
+        "flag": "chime-note"
+      },
+      "then": "e03a",
+      "else": "e03b"
+    },
+    "e03a": {
+      "type": "narration",
+      "text": "倒扣的杯子還在老地方。起風那天奧登收了進去，雨一停，又照原樣放回來。她把它翻過來，底下壓著一封信。等了幾個月，字淡了一點，還是看得清楚：「今年春天，我們在等妳。」下面還有一行，寫得很小：「茶一直都有。」她把信摺好，跟那包茶葉收在一起。",
+      "next": "e04"
+    },
+    "e03b": {
+      "type": "narration",
+      "text": "倒扣的杯子還在老地方，旁邊多了一支木湯匙。「妳沒有來，」奧登解釋，「到第十一只，我就敲一下桌子。這樣比較好睡。」說完他才發現自己說了什麼。女人把湯匙拿起來，看了看，嘴角彎了。",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "奧登倒茶。這一次只放了三片茶葉，淡得看得見杯底。女人喝了一口，又喝了一口。喝到第三口，她抬起頭，看著第十一只風鈴。它就在牆邊，離她只有六步。",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "以前剪完，我就趕快走。走得越遠越好，一次也沒有等它響過。",
+      "en": "I always cut it, and then I ran. I never stayed to hear it.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那妳明天中午剪，剪完先走，傍晚再讓它響！這樣妳就聽不見了！",
+      "en": "Cut it tomorrow. Then go home. The bell rings later. You won't hear it!",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "這個辦法很好。大家想了一圈，找不出哪裡不好。女人也點點頭。她點完頭，卻伸手把披在肩上的罩袍拉緊了一點，腳一動也沒有動。",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "這樣，我又跑掉了。",
+      "en": "Then I run away again.",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "沒有人說話。石頭那邊，小獅鷲還沒有上來。奧登把椅子拉近一點，坐下，從外套裡掏出一張很舊的紙，放在茶壺旁邊。「我小時候也睡不著，」他說，「我爸爸就教我數這個。」",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "數鈴歌",
+      "text": "睡不著的人，從第一只數起。風走到哪一只，就唱哪一句。鈴響不響，都要唱。唱一句，喝一口。\n\n第一只，魚兒游，大海在那頭。\n第二只，蠟燭亮，燭匠在那頭。\n第三只，路標轉，熱湯在那頭。\n第四只，磨盤推，麵包在那頭。\n第五只，十字鎬，礦工在那頭。\n第六只，麥子黃，糧倉在那頭。\n第七只，雪山高，老鷹在那頭。\n第八只，小羊叫，牧場在那頭。\n第九只，閃電跑，雷聲在那頭。\n第十只，白雲飄，天空在那頭。\n第十一只，　　　，　　在那頭。\n第十二只，旗子揚，哨兵在那頭。\n\n紙邊有奧登寫的字：\n第十一句，爸爸會唱，我以前也會唱。有一天早上起來，就不會了。這裡我空著，不是抄漏了。唱到這裡，先閉上嘴巴，等它過去，再唱第十二句。",
+      "questions": [
+        {
+          "id": "m3-eleventh-ring-p02-1",
+          "level": "retrieve",
+          "prompt": "照這首歌，麥子黃的那一頭，有什麼？",
+          "choices": [
+            "牧場",
+            "糧倉",
+            "麵包",
+            "燭匠"
+          ],
+          "answer": 1,
+          "explanation": "第六句唱的是：「麥子黃，糧倉在那頭。」"
+        },
+        {
+          "id": "m3-eleventh-ring-p02-2",
+          "level": "infer",
+          "prompt": "每一句最後都有「在那頭」。「那頭」指的是哪裡？",
+          "choices": [
+            "石階的最下面",
+            "歌唱完的地方",
+            "鈴朝著的遠方",
+            "桌子的另一邊"
+          ],
+          "answer": 2,
+          "explanation": "每只鈴的肚子上都有一幅圖，朝著很遠的地方。歌裡先唱圖，再唱那個方向有什麼。"
+        },
+        {
+          "id": "m3-eleventh-ring-p02-3",
+          "level": "infer",
+          "prompt": "和別的句子比一比，第十一句不見的是什麼？",
+          "choices": [
+            "一個數字和一種天氣",
+            "兩個人的名字",
+            "唱歌的人和唱歌的時間",
+            "一幅圖和那頭的東西"
+          ],
+          "answer": 3,
+          "explanation": "別的句子都是先有一幅圖，再說「什麼在那頭」。第十一句只剩下「第十一只」和「在那頭」。"
+        },
+        {
+          "id": "m3-eleventh-ring-p02-4",
+          "level": "interpret",
+          "prompt": "奧登忘了第十一句，卻還留著它的位置，唱到這裡要等一等。為什麼？",
+          "choices": [
+            "他知道那裡本來有一句",
+            "他想讓大家休息一下",
+            "他怕別人笑他抄錯",
+            "他覺得十二句太多了"
+          ],
+          "answer": 0,
+          "explanation": "他寫得很清楚：「這裡我空著，不是抄漏了。」一跳過去，以後就沒有人知道那裡少了一句。"
+        }
+      ],
+      "next": "e10"
+    },
+    "e10": {
+      "type": "narration",
+      "text": "風從木柵門的縫裡進來了。奧登起頭，哈根跟著，幼龍唱得最大聲。風走一只，大家唱一句，喝一口。叮，第二只。叮，第五只。叮，第八只。唱到第十只，所有的聲音一起停了下來。",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "空的。風貼著牆走過去，沒有人唱，也沒有人喝，連幼龍都閉緊了嘴巴。然後是第十二句。唱完了你才發現，女人也在唱。她的聲音很小，可是一句也沒有漏掉。",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "你們每天晚上，都空著等它？",
+      "en": "You wait for it every night?",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "line",
+      "speaker": "man",
+      "text": "每天。妳綁著的時候等，剪開以後聽。",
+      "en": "Every night. When it is tied, we wait. When it is free, we listen.",
+      "listen": "listen",
+      "next": "e14"
+    },
+    "e14": {
+      "type": "narration",
+      "text": "草坡那邊，安塞舉起了燈，舉了一下，又放下。小獅鷲上石頭了。女人把杯子放回桌上，這一次沒有倒扣。她站起來，一隻手扶著希爾薇，一隻手向你伸過來。剪刀在她的手心裡。",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "以前都是我一個人弄。這一次，你幫我看看，怎麼做好？",
+      "en": "I always did this alone. Help me this time. What should we do?",
+      "listen": "alone",
+      "next": "e16"
+    },
+    "e16": {
+      "type": "choice",
+      "prompt": "剪刀在她手上，布條在鈴舌上。你想陪她怎麼做？",
+      "options": [
+        {
+          "text": "剪一刀，乾乾脆脆",
+          "next": "g01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ribbon-cut"
+            }
+          ]
+        },
+        {
+          "text": "不用剪刀，一圈一圈解開",
+          "next": "g11",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ribbon-untied"
+            }
+          ]
+        },
+        {
+          "text": "先鬆開一點，讓它小聲地響",
+          "next": "g21",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ribbon-loosened"
+            }
+          ]
+        }
+      ]
+    },
+    "g01": {
+      "type": "narration",
+      "text": "你托著布條，她拿剪刀。喀嚓。十六年，她剪過十五次，每一次手都在抖。這一次，剪刀走得很直。布條從鈴舌上鬆下來，落在你的手心，還留著一圈一圈的彎。",
+      "next": "g02"
+    },
+    "g11": {
+      "type": "narration",
+      "text": "那個結藏在最裡面。她用指甲挑了三次，才挑鬆。你拉著布條的一頭，她轉，你退。一圈，兩圈，三圈，四圈，五圈。布條整條落在你的手上，沒有斷，彎彎的，還記得自己繞在哪裡。",
+      "next": "g02"
+    },
+    "g21": {
+      "type": "narration",
+      "text": "她把結推鬆，讓你把布條往外拉。一圈，兩圈，三圈。剩下兩圈，軟軟地包著鈴舌。你用一根手指頭輕輕推了推布，鈴舌動了，動得很慢，剛剛好碰得到鈴。",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "text": "她忽然用兩根手指頭捏住了鈴舌。「等一下，」她說，「我還沒有好。」風進來了，第二只，第五只，第八只。走到她面前，鈴在她的手指間輕輕發抖，沒有響。風過去了。",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "gentle",
+      "text": "我也上來了，誰都不准叫我下去。慢慢來。我等妳補床單，等了一整個春天呢。",
+      "en": "I came up, too. Take your time. I waited all spring for you.",
+      "listen": "spring",
+      "next": "g04"
+    },
+    "g04": {
+      "type": "narration",
+      "text": "第二陣風來了，又過去。她還是捏著。從細縫看出去，小獅鷲站在大石頭上，翅膀張得開開的。牠也沒有叫，也沒有催。牠把頭歪左邊，再歪右邊，等著。",
+      "next": "g05"
+    },
+    "g05": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "牠怕不怕？",
+      "en": "Is it afraid?",
+      "listen": "afraid",
+      "next": "g06"
+    },
+    "g06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "怕呀。牠的爪子抓得好緊。可是牠每天都有來。",
+      "en": "Yes. Look at its feet! But it comes back every day.",
+      "next": "g07"
+    },
+    "g07": {
+      "type": "narration",
+      "text": "她把這句話聽進去了。第三陣風從門口進來，翻了翻她的灰斗篷，轉一個彎，貼著牆跑。奧登閉上眼睛，嘴唇在動，沒有唱出聲音。第一只，第二只。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "慢了半拍",
+      "text": "叮。第二只。\n\n風經過路標，經過磨盤。叮。第五只。\n\n麥子，雪山。\n\n叮。第八只。\n\n閃電。白雲。\n\n風走到她的面前了。你看見布角飄起來，看見她額前那一撮白頭髮往後飛。\n\n她沒有放手。\n\n然後，她放手了。\n\n叮——\n\n慢了半拍。可是那個聲音從石牆裡站起來，一直走到天上去。塔頂上的每一個人，都聽見了。\n\n這陣風特別長，連第十二只也給它吹醒了，低低的一聲。一圈，滿了。\n\n草坡上，小獅鷲全身的羽毛都炸了開來。牠沒有再歪頭，後腳一蹬，往前跳，跳進什麼也沒有的地方。\n\n幼龍抓住你的袖子。\n\n牠往下掉。一下子，牠就掉到石頭底下，看不見了。\n\n那陣又長又穩的風，繞完塔，跑下草坡，跑過大石頭，也跟著牠跳了下去。\n\n一隻翅膀先出來。然後是另一隻。然後是整隻金褐色的小獅鷲，張著嘴巴，直直地往上飛，看起來比誰都吃驚。\n\n牠飛過羊群，飛過菜園，飛過塔頂。你仰著頭，牠肚子上的毛給風吹得一波一波的。牠繞了一圈，又一圈，第三圈的時候，牠終於記得要叫了。\n\n那一聲又大又長，一點也不委屈。\n\n「牠會飛了！」哈根把帽子丟上去，「牠會飛了！帽子不好，飛得沒有牠高！」\n\n牠還不會停。最後牠一頭栽進乾草堆裡，只剩下尾巴露在外面，一搖一搖的。",
+      "next": "g08"
+    },
+    "g08": {
+      "type": "narration",
+      "text": "大家又笑又叫，過了好久，才有人想起要回頭看她。她坐在牆邊的石板上，兩隻手摀著耳朵。布條的裡側翻了出來，露出一行短短的字。那是今年一月縫的，第十六條。",
+      "next": "g09"
+    },
+    "g09": {
+      "type": "narration",
+      "text": "你蹲下來，奧登把燈提近一點。這一條很短。風又進來了。第二只，第五只，第八只。輪到第十一只，叮。鈴聲還沒有完全散掉，你就照著布上的字，一個一個，大聲念了出來：「我聽見了。」",
+      "next": "g10"
+    },
+    "g10": {
+      "type": "narration",
+      "text": "她的手從耳朵上慢慢放下來。沒有人笑，也沒有人說話。底下的草坡上，安塞聽見了，也喊了一聲：「聽見了！」羊跟著叫，乾草堆跟著叫。那只鈴的聲音朝著東南邊，傳出去好遠好遠。",
+      "next": "g12"
+    },
+    "g12": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "原來它只叫一聲。",
+      "en": "It calls only one time.",
+      "next": "g13"
+    },
+    "g13": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "以前一聽見，我就把被子蒙起來。我不知道，後面還有第十二聲。",
+      "en": "I always hid under my blanket. I never heard number twelve.",
+      "listen": "blanket",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "三件罩袍",
+      "text": "星星一顆一顆亮起來，塔頂上的人，誰也沒有說要下去。\n\n奧登又倒了一輪茶。大家從第一只開始數，數一圈，再數一圈。數到第十一句，還是沒有歌詞，大家就停下來，聽那一聲。叮。聽完了，再唱哨兵在那頭。\n\n數到第三圈，她喝得慢了。\n\n數到第五圈，她的杯子歪了。希爾薇伸手接住，輕輕放在桌上。\n\n數到第六圈，風走到第十一只前面，叮。她沒有醒。\n\n哈根把自己那件罩袍拿過來，蓋在她的腳上。又拿佛列的，蓋在她的膝蓋上。最後是哥文的，蓋到肩膀。三件罩袍的裡側都多縫了一顆釦子，是她自己縫的。\n\n「噓。」哈根對第七只鈴說。那是最大的一只，不過它本來就沒有要響。\n\n「她睡了多久？」老奶奶用氣音問。\n\n「剛剛睡。」\n\n「讓她睡。誰敢吵，我就把他夾在繩子上。」\n\n幼龍爬到她的椅子底下，把尾巴捲好。牠說牠要守夜，說完，就睡著了。\n\n奧登沒有坐下。他站在旗子底下那兩個腳印裡，看著風。風要是大起來，他就叫大家下去。該下去寫本子了，每一天，他都是這個時候下去寫的。他看看手上的燈，把火轉小了一點。\n\n今天那一行，他明天早上才寫。四十年來，還是第一次。",
+      "next": "h01"
+    },
+    "h01": {
+      "type": "narration",
+      "text": "第二天，太陽曬到了石桌的腳，她才醒。她坐起來，看著亮亮的天，看了很久，才想起自己在哪裡。奧登已經把本子寫好了，翻開來，讓她看最後一格。",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "branch",
+      "if": {
+        "flag": "ribbon-loosened"
+      },
+      "then": "h03b",
+      "else": "h03a"
+    },
+    "h03a": {
+      "type": "narration",
+      "text": "不會響的鈴：無。這一個字，奧登寫得特別大，寫到格子外面去了。她用手指頭摸了摸，把第十六條布摺起來，跟另外十五條放在一起，自己打了一個結，交給奧登：「還是寄放在你這裡。」",
+      "next": "h04"
+    },
+    "h03b": {
+      "type": "narration",
+      "text": "不會響的鈴：無。旁邊一行小字：「第十一只響得小聲一點，正好。」她把鬆鬆的兩圈布重新包好，包得很服貼。「天冷以前，我再來看看它，」她說，「要不要多鬆一圈，到時候再說。」",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那冬天呢？",
+      "en": "And what about winter?",
+      "next": "h05"
+    },
+    "h05": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "冬天……可能還是睡不著。睡不著，我就來。",
+      "en": "Maybe I still can't sleep in winter. Then I will come here.",
+      "next": "h05b"
+    },
+    "h05b": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "gentle",
+      "text": "那妳出門的時候，敲一下我的門。雪地不好，兩個人走。",
+      "en": "Then knock on my door first. We will walk in the snow together.",
+      "next": "h06"
+    },
+    "h06": {
+      "type": "line",
+      "speaker": "man",
+      "text": "水會燒著。",
+      "en": "The water will be hot.",
+      "next": "h07"
+    },
+    "h07": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "smile",
+      "text": "床單也會破！",
+      "en": "And the sheet will have a hole!",
+      "next": "h08"
+    },
+    "h08": {
+      "type": "narration",
+      "text": "下塔以前，你走到第十一只前面，照著它的方向，再往細縫外面看了一次。太陽斜斜照進來，鈴身上那塊平平的地方，浮出三道彎彎的線。你叫大家來看。雲過來了，線又不見了。",
+      "next": "h09"
+    },
+    "h09": {
+      "type": "narration",
+      "text": "外面，小獅鷲又飛起來了，搖搖晃晃，一路往東南邊飛。飛到很遠的地方，牠忽然轉了一個大彎，自己折回來。安塞說，牠一早試了三次。每一次，都是在同一個地方轉彎。",
+      "next": "h10"
+    },
+    "h10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠看見什麼了？",
+      "en": "What did it see?",
+      "next": "h11"
+    },
+    "h11": {
+      "type": "narration",
+      "text": "沒有人答得出來。哈根站在你背後，看著你手札上那條往東南邊去的線，看了好一會兒。他從懷裡摸出一張舊地圖，摺得四四方方，差一點又要說地圖不好。",
+      "next": "h12"
+    },
+    "h12": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "我們那邊有一張大石桌。這條線，回去畫在大地圖上看看。你說過，還有別的線？",
+      "en": "We have a big stone table. Let's draw your line on my map. Do you have more lines?",
+      "listen": "map",
+      "next": "h13"
+    },
+    "h13": {
+      "type": "branch",
+      "if": {
+        "flag": "ribbon-cut"
+      },
+      "then": "z01",
+      "else": "h14"
+    },
+    "h14": {
+      "type": "branch",
+      "if": {
+        "flag": "ribbon-untied"
+      },
+      "then": "z02",
+      "else": "z03"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "ribbon-cut",
+      "title": "喀嚓一聲",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "ribbon-untied",
+      "title": "五圈",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    },
+    "z03": {
+      "type": "ending",
+      "endingId": "ribbon-loosened",
+      "title": "小聲一點，正好",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

@@ -5,7 +5,7 @@ import { PORTRAIT, SCENE } from './art-list.ts';
 /** 劇本用通用小人登場的人物（cast），在這裡對到他自己的立繪代號。清單見 docs/portrait-list.md */
 export const PEOPLE: Readonly<Record<string, string>> = {
   畢格: 'bigg', 珀兒: 'pearl', 泰德: 'ted', 布魯諾: 'bruno', 埃文: 'evan-carver', 圖莉: 'tully', 伊妲: 'ida', 老漁夫: 'old-fisher', 海莉: 'hailey', 托維: 'tovi', 庫諾: 'kuno', 伊沃: 'ivo', 梅格: 'meg', 培林: 'perrin', 烏拉婆婆: 'ulla', 洛克: 'locke', 石堆犬: 'cairn-hound-restored', 守台階的空盔甲: 'hollow-armor-blank', 守山路的空盔甲: 'hollow-armor-restored', 溼溼的石頭: 'gate-gargoyle-blank', 小石像鬼: 'gate-gargoyle-restored', 麗莎: 'lisa', 里昂: 'leon', 泰德的女兒: 'ted-girl',
-  奧登: 'auden', 守塔的老奶奶: 'wind-granny', 安塞: 'anse', 妮妲: 'nida', 哈根: 'hagen', 佛列: 'fred', 哥文: 'gowen', 尤安: 'euan', 尤安的母親: 'euan-mother', 多姆: 'dom', 船長: 'captain', 朵兒: 'dorrie', 比爾: 'bill', 海菈: 'hella', 里歐: 'leo', 愛爾莎: 'elsa', 柯莉: 'corly', 擺渡人: 'ferryman', 哈爾: 'hal', 羅恩: 'ron', 席拉: 'sheila', 老狗: 'old-dog',
+  奧登: 'auden', 守塔的老奶奶: 'wind-granny', 安塞: 'anse', 妮妲: 'nida', 哈根: 'hagen', 佛列: 'fred', 哥文: 'gowen', 尤安: 'euan', 尤安的母親: 'euan-mother', 多姆: 'dom', 補衣服的女人: 'ribbon-woman', 船長: 'captain', 朵兒: 'dorrie', 比爾: 'bill', 海菈: 'hella', 里歐: 'leo', 愛爾莎: 'elsa', 柯莉: 'corly', 擺渡人: 'ferryman', 哈爾: 'hal', 羅恩: 'ron', 席拉: 'sheila', 老狗: 'old-dog',
   鹽販: 'salt-peddler', 亞倫: 'aaron', 巴洛: 'barlow', 黛絲: 'daisy', 威利: 'willy',
   湯瑪: 'thomas', 葛蘭: 'glenn', 巴特: 'bart', 芬恩: 'finn', 燭匠: 'clerk', 蘿絲: 'rose', 小布: 'boy', 米菈: 'mira',
   抱著書的女孩: 'book-girl', 坐窗邊的男孩: 'window-boy', 綁辮子的女孩: 'braid-girl',

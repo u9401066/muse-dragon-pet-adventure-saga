@@ -93,7 +93,9 @@ const traits: Readonly<Record<string, Trait>> = {
   'chained-tome': { clue: '書要咬人時，鎖扣會彈開。趁牠出大招用合擊，多打 12 點。', effect: 'combo', amount: 12, when: heavy },
   'lost-courier-horse': { clue: '信使馬一見盾牌就認得路。擋住旋牌衝撞，回復 9 點體力。', effect: 'block', amount: 9, when: heavy },
   'windless-griffin': { clue: '獅鷲張開翅膀時，會停下來聽風。趁牠蓄力答對，多打 4 點。', effect: 'slash', amount: 4, when: charging },
+  'torn-banner': { clue: '戰旗大喊一聲以後，旗面會癟下去。下一題用龍息，多打 7 點。', effect: 'breath', amount: 7, when: after },
   'barnacle-knight': { clue: '大潮推過以後，盔甲裡的水會流掉一半。牠每次放完大招，下一題用龍息，多打 8 點。', effect: 'breath', amount: 8, when: after },
+  'bridge-colossus': { clue: '牠怕橋掉下來，橫掃以前要先把橋扛穩。蓄力那題答對，橫掃只剩六成力氣。', effect: 'weaken', amount: 40, when: (d, i) => i === 'heavy' && d.streak >= 1 },
   'tankard-imp': { clue: '三隻杯子疊不穩。牠搖晃時答對，下一招只剩一半力氣。', effect: 'weaken', amount: 50, when: (d, i) => i === 'heavy' && d.streak >= 1 },
 };
 

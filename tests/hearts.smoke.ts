@@ -2,12 +2,14 @@
 import { describe, expect, test } from 'bun:test';
 import { BREATH, BREATHS, LOOKS, type Breath } from '../src/engine/breath.ts';
 import { doorOf, formOf, formsOf, guardOf, HEART_MAX, LAYERS, levelsOf, trialOf } from '../src/engine/hearts.ts';
-import { xpAt } from '../src/engine/growth.ts';
+import { nextStage, xpAt } from '../src/engine/growth.ts';
+import { lamps } from '../src/content/catalog.ts';
+import { parseSave } from '../src/save/schema.ts';
 import { apply, taipeiDate, type Content, type GameAction } from '../src/save/actions.ts';
 import { settleBatch } from '../src/save/server.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
-import { heartFoe, heartQuestions } from '../src/ui/content.ts';
+import { content as world, heartFoe, heartQuestions } from '../src/ui/content.ts';
 
 const T0 = new Date('2026-12-25T04:00:00Z'), day = (n: number) => new Date(T0.getTime() + n * 86400_000);
 const content: Content = { question: () => undefined, foe: () => undefined, ending: () => undefined, item: () => undefined, shop: () => undefined, chest: () => undefined, haggle: () => { throw new Error('沒有'); } };
@@ -28,7 +30,7 @@ describe('smoke：心石', () => {
   });
   test('一路長到古龍：每次都用掉心石，樣子跟著心石走', () => {
     let s = awake(...BREATHS);
-    s.dragon.xp = xpAt(80); s.progress.lighthouses = 5; s.dragon.needs.bond = 100;
+    s.dragon.xp = xpAt(80); s.progress.lampBase = { grade: 3, count: 5 }; s.dragon.needs.bond = 100;
     s.dragon.hearts = { fire: 3, wood: 2, ice: 3, wind: 2, earth: 1 };
     const seen: string[] = [];
     for (const hearts of [['fire'], ['ice', 'fire'], ['ice', 'wood', 'wind'], [...BREATHS]] as Breath[][]) { s = run(s, T0, { type: 'evolve', hearts }); seen.push(`${s.dragon.stage}:${s.dragon.look}`); }
@@ -66,7 +68,7 @@ describe('edge：心石', () => {
     expect(doorOf(full, 'fire', '2026-12-25')).toBe('full');
   });
   test('數量不對、重複、沒有的心石都不能進化，也不會被扣', () => {
-    const s = awake('fire', 'ice'); s.dragon.stage = 'juvenile'; s.dragon.xp = xpAt(25); s.progress.lighthouses = 1; s.dragon.hearts = { fire: 2, ice: 1 };
+    const s = awake('fire', 'ice'); s.dragon.stage = 'juvenile'; s.dragon.xp = xpAt(25); s.progress.lampBase = { grade: 3, count: 1 }; s.dragon.hearts = { fire: 2, ice: 1 };
     for (const hearts of [['fire'], ['fire', 'fire'], ['fire', 'wood'], []] as Breath[][]) { const r = apply(s, { type: 'evolve', hearts }, T0, content); expect([r.refused, r.save.dragon.hearts]).toEqual(['not-ready', { fire: 2, ice: 1 }]); }
     expect(apply(s, { type: 'reshape', look: 'magma', hearts: ['fire', 'earth'] }, T0, content).refused).toBe('unknown');
     expect(apply(s, { type: 'reshape', look: 'frost', hearts: ['fire'] }, T0, content).refused).toBe('unknown');
@@ -82,5 +84,85 @@ describe('edge：心石', () => {
     const batch = (actions: unknown[]) => ({ id: 'b1', actions });
     expect(settleBatch(awake('fire'), batch(down('fire')), T0, content).save.dragon.hearts.fire).toBe(1);
     expect(() => settleBatch(awake('fire'), batch([{ type: 'evolve', hearts: ['gold'] }]), T0, content)).toThrow();
+  });
+});
+
+describe('主線點燈與五門', () => {
+  const finish = (s: SaveData, a: { id: string; endings: string[] }, choice = 0) => {
+    const r = apply(s, { type: 'ending', chapter: a.id, ending: a.endings[choice]! }, T0, world);
+    expect(r.refused).toBeNull();
+    return r.save;
+  };
+  test('本級每地五幕一盞，重玩另一結局不多算，換程度後只看當級', () => {
+    let s = awake(...BREATHS);
+    const own = lamps.filter(l => l.grade === 3), other = lamps.find(l => l.grade === 5)!;
+    expect(own.map(l => l.zone)).toContain('millstone');
+    expect(own).toHaveLength(5); expect(lamps.filter((l) => l.grade === 5)).toHaveLength(5); // 每個年級五個地點，走完全部就是「全燈塔」
+    expect(new Set(own.flatMap((l) => l.acts.map((a) => a.id))).size).toBe(20);
+    s = finish(s, { id: 'ch-g0-last-line', endings: ['first-page'] });
+    const last = other.acts.at(-1)!;
+    // 只交最後一幕，切到該級也沒有燈。
+    s = finish(s, last);
+    expect(run(s, T0, { type: 'grade', grade: 5 }).progress.lighthouses).toBe(0);
+    expect(s.progress.lighthouses).toBe(0);
+    for (const a of other.acts.slice(0, -1)) s = finish(s, a);
+    expect(s.progress.lighthouses).toBe(0);
+    for (const [i, l] of own.slice(0, 3).entries()) {
+      for (const a of l.acts.slice(0, -1)) s = finish(s, a);
+      expect(s.progress.lighthouses).toBe(i);
+      s = finish(s, l.acts.at(-1)!);
+      expect(s.progress.lighthouses).toBe(i + 1);
+      s = finish(s, l.acts.at(-1)!, 1);
+      expect(s.progress.lighthouses).toBe(i + 1);
+    }
+    const { lampBase, ...old } = s.progress;
+    s = parseSave({ ...s, progress: { ...old, lighthouses: 0 } });
+    expect(s.progress.lighthouses).toBe(3);
+    s = run(s, T0, { type: 'grade', grade: 5 });
+    expect(s.progress.lighthouses).toBe(1);
+    s = run(parseSave(s), T0, { type: 'grade', grade: 3 });
+    expect(s.progress.lighthouses).toBe(3);
+    s.dragon.stage = 'juvenile'; s.dragon.xp = xpAt(80); s.dragon.needs.bond = 100;
+    s.dragon.hearts = { fire: 3, ice: 3, wood: 2, wind: 1, earth: 1 };
+    s = run(s, T0, { type: 'evolve', hearts: ['fire', 'ice'] }, { type: 'evolve', hearts: ['fire', 'ice', 'wood'] });
+    expect(s.dragon.stage).toBe('adult');
+    expect(nextStage(s)?.ready).toBe(false);
+    const blocked = apply(s, { type: 'evolve', hearts: [...BREATHS] }, T0, content);
+    expect(blocked.refused).toBe('not-ready');
+    expect(blocked.save.dragon.hearts).toEqual({ fire: 1, ice: 1, wood: 1, wind: 1, earth: 1 });
+  });
+  test('舊檔只有總數，留在原年級，不和同一地點重加。新檔不採信舊快取', () => {
+    let s = awake('fire');
+    const { lampBase, ...old } = s.progress;
+    s = parseSave({ ...s, progress: { ...old, lighthouses: 1 } });
+    expect(s.progress.lighthouses).toBe(1);
+    for (const a of lamps.find(l => l.grade === 3)!.acts) s = finish(s, a);
+    expect(s.progress.lighthouses).toBe(1);
+    expect(run(parseSave(s), T0, { type: 'grade', grade: 5 }).progress.lighthouses).toBe(0);
+    s.progress.lighthouses = 5;
+    expect(parseSave(s).progress.lighthouses).toBe(1);
+  });
+  test('舊檔剛好達標，第一題答錯不收回開過的門', () => {
+    const s = awake('ice');
+    const bank: Content = { ...content, question: () => ({ subject: 'english', answer: 0, difficulty: 1 }) };
+    const after = apply(parseSave(s), { type: 'answer', id: 'old', choice: 1 }, T0, bank);
+    expect(after.refused).toBeNull();
+    expect(doorOf(after.save, 'ice', taipeiDate(T0))).toBe('open');
+  });
+  test('五門各在第三十題達六成時記住，答錯不關門，第三層才記一次', () => {
+    let s = awake();
+    for (const b of BREATHS) {
+      const subject = BREATH[b].subject;
+      s.progress.subjects[subject] = { answered: 29, correct: 17, mastery: 40, unitsDone: [] };
+      expect(doorOf(s, b, taipeiDate(T0))).toBe('shut');
+      const bank: Content = { ...content, question: () => ({ subject, answer: 0, difficulty: 1 }) };
+      for (const choice of [0, 1]) s = apply(s, { type: 'answer', id: b + choice, choice }, T0, bank).save;
+      expect(s.dragon.breaths).toContain(b);
+      expect(doorOf(s, b, taipeiDate(T0))).toBe('open');
+      s = run(s, T0, ...down(b));
+      expect(trialOf(s, b)).toEqual({ layer: 0, won: 1, last: taipeiDate(T0) });
+      expect(s.dragon.hearts[b]).toBe(1);
+      expect(doorOf(s, b, taipeiDate(T0))).toBe('rest');
+    }
   });
 });

@@ -230,24 +230,29 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "不是我的。",
+      "en": "They are not mine.",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "sylvie",
       "text": "什麼不是您的？",
+      "en": "What is not yours?",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "shepherd",
       "text": "羊。大家一來就問，這麼多羊都是你的？不是，我替人看的。",
+      "en": "The sheep. Everybody asks. I only watch them for someone.",
+      "listen": "sheep",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "dragon",
       "text": "那一隻呢？那一隻最大。",
+      "en": "What about that one? It is the biggest!",
       "next": "a07"
     },
     "a07": {
@@ -259,6 +264,7 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "那個也不是我的。",
+      "en": "That one is not mine, either.",
       "next": "t01"
     },
     "t01": {
@@ -271,24 +277,29 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "牠大得很，也野得很。離牠三十步，不追，不餵，不摸。",
+      "en": "It is big, and it is wild. Stay thirty steps away. Don't run, don't feed, don't touch.",
       "next": "a10"
     },
     "a10": {
       "type": "line",
       "speaker": "shepherd",
       "text": "牠要是往這邊走，我們就往後退。牠不凶，可是牠不知道自己多重。",
+      "en": "It walks to us, we walk back. It is not mean. But it is very heavy.",
       "next": "a11"
     },
     "a11": {
       "type": "line",
       "speaker": "sylvie",
       "text": "有翅膀，怎麼不飛呢？",
+      "en": "It has wings. Why doesn't it fly?",
+      "listen": "wings",
       "next": "a12"
     },
     "a12": {
       "type": "line",
       "speaker": "shepherd",
       "text": "往年的都飛了，就這一隻不飛。奧登那本簿子裡都寫著。",
+      "en": "The others all fly. Only this one walks. It is in Auden's book.",
       "next": "p01"
     },
     "p01": {
@@ -361,18 +372,21 @@
       "type": "line",
       "speaker": "dragon",
       "text": "南風早就來了。牠到底在等什麼？牠媽媽呢？",
+      "en": "The south wind is here! What is it waiting for? Where is its mother?",
       "next": "a13b"
     },
     "a13b": {
       "type": "line",
       "speaker": "shepherd",
       "text": "入夏就上山去了。獅鷲都這樣，教完就走，在雲上等牠自己飛過來。",
+      "en": "She is up in the mountains. She teaches, and then she goes. She waits in the clouds.",
       "next": "a14"
     },
     "a14": {
       "type": "line",
       "speaker": "sylvie",
       "text": "問牠，牠不會說。那就跟著牠，看牠這一整天做些什麼。",
+      "en": "It can't tell us. So let's follow it. What does it do all day?",
       "next": "a15"
     },
     "a15": {
@@ -389,12 +403,14 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "兩瓣的是羊。靴子印是我，我每天都繞一圈。剩下的那一種，你們自己認。",
+      "en": "This one is a sheep. This one is my boot. Now you find the other one.",
       "next": "a17"
     },
     "a17": {
       "type": "line",
       "speaker": "shepherd",
       "text": "慢慢跟，走在我看得見的地方。看到牠，就在草叢後面蹲下來。",
+      "en": "Go slowly. Stay where I can see you. When you see it, sit down in the grass.",
       "next": "b01"
     },
     "b01": {
@@ -429,12 +445,15 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "一跑，牠就記住這裡有人了。下次牠會躲得更遠。蹲好。",
+      "en": "Don't run! It will hide from us next time. Stay down.",
+      "listen": "hide",
       "next": "b02b"
     },
     "b02d": {
       "type": "line",
       "speaker": "shepherd",
       "text": "不行。吃慣了人給的東西，牠以後就不會自己找了。蹲好。",
+      "en": "No food! It must find its own food. Stay down.",
       "next": "b02b"
     },
     "b02b": {
@@ -446,6 +465,7 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "記住，躲的時候，要讓風從牠那邊吹過來。",
+      "en": "Remember this. The wind must come from it to you.",
       "next": "b02g"
     },
     "b02g": {
@@ -457,12 +477,15 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "有個人要趕路。他說，下午就回來，叫我先看一下。",
+      "en": "A man had to go. \"I will be back this afternoon,\" he said.",
+      "listen": "afternoon",
       "next": "b02i"
     },
     "b02i": {
       "type": "line",
       "speaker": "dragon",
       "text": "哪一天的下午？",
+      "en": "Which afternoon?",
       "next": "b02j"
     },
     "b02j": {
@@ -474,12 +497,14 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "您沒有去找過他嗎？",
+      "en": "Did you ever look for him?",
       "next": "b02l"
     },
     "b02l": {
       "type": "line",
       "speaker": "shepherd",
       "text": "我走開了，他剛好回來，找不到羊，怎麼辦？",
+      "en": "What if he comes back? He must find his sheep here.",
       "next": "b02m"
     },
     "b02m": {
@@ -609,18 +634,22 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "不是懶，不是怕高，也不是等風。牠在等一個聲音。",
+      "en": "It is not lazy. It is not afraid. It is waiting for a sound.",
+      "listen": "sound",
       "next": "b06"
     },
     "b06": {
       "type": "line",
       "speaker": "dragon",
       "text": "塔上的聲音！可是塔上響了三聲呀，三聲還不夠嗎？",
+      "en": "A sound from the tower! But there were three sounds. Is that not enough?",
       "next": "b07"
     },
     "b07": {
       "type": "line",
       "speaker": "shepherd",
       "text": "塔裡有一本老書，畫著獅鷲。我不認得幾個字，你們去翻翻看。",
+      "en": "There is an old book in the tower. It has a griffin in it. I can't read much. You go.",
       "next": "c01"
     },
     "c01": {
@@ -721,6 +750,7 @@
       "type": "line",
       "speaker": "man",
       "text": "我爸爸說，哪有這種事。我就再也沒有問了。",
+      "en": "My father said, \"That never happens.\" So I never asked again.",
       "next": "c05"
     },
     "c05": {
@@ -745,12 +775,14 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "第三聲是第八只響的，牠聽見了，耳朵也動了。再看看黑色的字。",
+      "en": "It heard the third sound. That was bell number eight. Read the black words again.",
       "next": "c06a"
     },
     "c06c": {
       "type": "line",
       "speaker": "sylvie",
       "text": "第十二只沒有人綁它，風大的時候就會響。再看看黑色的字。",
+      "en": "Nobody tied number twelve. It can ring. Read the black words again.",
       "next": "c06a"
     },
     "c06a": {
@@ -770,18 +802,22 @@
       "type": "line",
       "speaker": "dragon",
       "text": "可是你昨天敲了桌子呀！",
+      "en": "But you hit the table yesterday!",
+      "listen": "table",
       "next": "c09"
     },
     "c09": {
       "type": "line",
       "speaker": "man",
       "text": "桌子是桌子。牠媽媽教牠的，是鈴。",
+      "en": "A table is a table. Its mother taught it a bell.",
       "next": "c12"
     },
     "c10": {
       "type": "line",
       "speaker": "dragon",
       "text": "我去替它叫一聲！叮！",
+      "en": "I can be the bell! Ding!",
       "next": "c11"
     },
     "c11": {
@@ -793,6 +829,7 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "剪開布條，牠今天晚上就能飛。可是您答應過她。",
+      "en": "We can cut the cloth. Then it can fly tonight. But you made a promise.",
       "next": "c13"
     },
     "c13": {
@@ -804,6 +841,7 @@
       "type": "line",
       "speaker": "man",
       "text": "明天有大風。風在搬家的那一種。早一點睡。",
+      "en": "A big wind comes tomorrow. Go to bed early.",
       "next": "d01"
     },
     "d01": {
@@ -825,6 +863,7 @@
       "type": "line",
       "speaker": "elder",
       "text": "一、二、三……七、八、九、十！",
+      "en": "One, two, three... seven, eight, nine, ten!",
       "next": "d05"
     },
     "d05": {
@@ -837,6 +876,7 @@
       "speaker": "shepherd",
       "expr": "surprised",
       "text": "牠下來了！往這邊！",
+      "en": "It is coming down! It is coming here!",
       "next": "d07"
     },
     "d07": {
@@ -844,6 +884,8 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "大家都退到牆後面！床單不要了！",
+      "en": "Get behind the wall! Leave the sheets!",
+      "listen": "wall",
       "next": "t02"
     },
     "t02": {
@@ -863,6 +905,8 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "牠連自己是誰都快忘了。把牠的名字叫回來！",
+      "en": "It is forgetting who it is. Call its name!",
+      "listen": "name",
       "next": "d09"
     },
     "d09": {
@@ -885,6 +929,7 @@
       "speaker": "elder",
       "expr": "smile",
       "text": "哎喲，還知道要還。",
+      "en": "Oh! It gives it back. Good!",
       "next": "d13"
     },
     "d13": {
@@ -896,12 +941,14 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "剛才什麼事也沒有。大家都沒有看見。",
+      "en": "Nothing happened. Nobody saw it.",
       "next": "d15"
     },
     "d15": {
       "type": "line",
       "speaker": "dragon",
       "text": "對，我只看見一條很大的床單。",
+      "en": "Right! I only saw a very big sheet.",
       "next": "x01"
     },
     "x01": {
@@ -913,6 +960,7 @@
       "type": "line",
       "speaker": "man",
       "text": "四只小的，聲音一只比一只高一點點。第十一只的聲音最高，最亮。",
+      "en": "The four small bells go up, up, up. Number eleven is the highest.",
       "next": "x03"
     },
     "x03": {
@@ -920,6 +968,8 @@
       "speaker": "finn",
       "expr": "excited",
       "text": "“Listen! My ship bell is loud and clear!” 霧再大都聽得見！",
+      "en": "Listen! My ship bell is loud and clear!",
+      "listen": "clear",
       "next": "t03"
     },
     "t03": {
@@ -955,12 +1005,15 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "牠不怕這個聲音，牠很喜歡。就是因為喜歡，才危險。",
+      "en": "It is not scared. It loves this sound. That is the danger.",
       "next": "x06a"
     },
     "x06c": {
       "type": "line",
       "speaker": "finn",
       "text": "No, no! 敲壞沒關係。可是……你們看那根羽毛。",
+      "en": "No, no! You can't break it. But look at that feather.",
+      "listen": "feather",
       "next": "x06a"
     },
     "x06a": {
@@ -972,6 +1025,7 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "鈴不是在叫牠跳。鈴是在告訴牠，風來了。",
+      "en": "The bell does not say \"jump\". It says, \"The wind is here.\"",
       "next": "x08"
     },
     "x08": {
@@ -979,6 +1033,7 @@
       "speaker": "dragon",
       "expr": "sad",
       "text": "那……那我們的鐘，就是在騙牠。",
+      "en": "Then our bell tells a lie.",
       "next": "x09"
     },
     "x09": {
@@ -990,12 +1045,14 @@
       "type": "line",
       "speaker": "dragon",
       "text": "那等風真的跑到第十一只的時候，我們再敲，不就好了？",
+      "en": "Wait for the wind. Then we ring it. Is that good?",
       "next": "x10"
     },
     "x10": {
       "type": "line",
       "speaker": "man",
       "text": "鈴是風自己碰響的。人敲，只能用猜的。猜錯一次，牠就掉下去了。……只有那一只，別的都不行。",
+      "en": "The wind rings the bell. We can only guess. One bad guess, and it falls. Only that bell will do.",
       "next": "e01"
     },
     "e01": {
@@ -1007,6 +1064,8 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "坐好，手放在膝蓋上，不要摸。今天是牠要看你，讓牠看。",
+      "en": "Sit down. Hands on your knees. Don't touch it. Today it looks at you.",
+      "listen": "hands",
       "next": "e03"
     },
     "e03": {
@@ -1023,6 +1082,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "牠在問我們。",
+      "en": "It is asking us.",
       "next": "e06"
     },
     "e06": {
@@ -1070,6 +1130,7 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "牠今天走得不一樣。前幾天是在等，今天是在等你們。",
+      "en": "It walks in a new way today. Now it is waiting for you.",
       "next": "g01"
     },
     "f11": {
@@ -1087,6 +1148,7 @@
       "speaker": "elder",
       "expr": "gentle",
       "text": "少一聲就少一聲。一個人等，跟一群人等，差很多呢。",
+      "en": "One sound is missing. That is all right. We can wait together.",
       "next": "g01"
     },
     "g01": {
@@ -1098,6 +1160,7 @@
       "type": "line",
       "speaker": "elder",
       "text": "這個我補不來。你看這布紋，斜的。要送回織它的地方去補。",
+      "en": "I can't fix this one. Look at the cloth. Take it back to the people who made it.",
       "next": "g03"
     },
     "g03": {
@@ -1109,12 +1172,14 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "這面旗子，是哪裡來的？",
+      "en": "Where does this flag come from?",
       "next": "g05"
     },
     "g05": {
       "type": "line",
       "speaker": "man",
       "text": "東境哨站。他們自己織的布，自己縫的旗，別的地方買不到。",
+      "en": "East Border Post. They make the cloth. They make the flags. Nobody else does.",
       "next": "g06"
     },
     "g06": {
@@ -1127,6 +1192,7 @@
       "speaker": "man",
       "expr": "surprised",
       "text": "我沒有問。她也沒有說。",
+      "en": "I did not ask. She did not tell.",
       "next": "g08"
     },
     "g08": {
@@ -1134,6 +1200,7 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "您沒有失約。是旗子說的。",
+      "en": "You kept your promise. The flag told us.",
       "next": "g09"
     },
     "g09": {
@@ -1145,12 +1212,15 @@
       "type": "line",
       "speaker": "man",
       "text": "旗子請他們補。茶葉……要是遇見她，就說水一直都燒著。",
+      "en": "Ask them to fix the flag. And if you see her, give her this tea. Say the water is hot.",
+      "listen": "water",
       "next": "g11"
     },
     "g11": {
       "type": "line",
       "speaker": "elder",
       "text": "哨站守著王國的東邊，可是從這裡去，要往南走。跟雪地上那些腳印，是同一個方向。",
+      "en": "The post is in the south from here. The footprints in the snow went that way, too.",
       "next": "g12"
     },
     "g12": {

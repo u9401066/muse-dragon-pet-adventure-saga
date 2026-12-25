@@ -60,8 +60,8 @@ export const nextStop = (route: readonly Zone[], quests: readonly Quest[], p: Pr
   const home = route.find((z) => z.home), begun = Object.keys(p.story).some((id) => id !== home?.story);
   return route.find((z) => z.grade <= grade && !closedTo(z, p) && !(z.home && begun) && unfinished(z, quests, p));
 };
-/** 故事分部：第一部是上學期與寒假，第二部是下學期。旗標記住結尾頁看過了沒 */
-export const PARTS = [{ id: 'one', terms: ['first', 'winter'], flag: 'part-one-read' }, { id: 'two', terms: ['second'], flag: 'part-two-read' }] as const;
+/** 故事分部：第一部是上學期與寒假，第二部是下學期，第三部是暑假。旗標記住結尾頁看過了沒 */
+export const PARTS = [{ id: 'one', terms: ['first', 'winter'], flag: 'part-one-read' }, { id: 'two', terms: ['second'], flag: 'part-two-read' }, { id: 'three', terms: ['summer'], flag: 'part-three-read' }] as const;
 export type Part = (typeof PARTS)[number];
 /** 自己程度的主線走完了哪幾部。前一部沒走完，後一部不算；還封著的地方也不算 */
 export const partsDone = (route: readonly Zone[], quests: readonly Quest[], p: Progress, grade: number): Part[] => {

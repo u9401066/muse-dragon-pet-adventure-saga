@@ -11,7 +11,7 @@ import { awakened, breathOf, BREATHS, idlest, LOOKS, type Breath } from '../engi
 import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } from '../engine/dragon.ts';
 import { doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
 import { cursed, FORGE, forgeable, perksOf } from '../engine/gear.ts';
-import { levelOf, nextStage } from '../engine/growth.ts';
+import { levelOf, lightsOf, nextStage } from '../engine/growth.ts';
 import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
 import { ROOMS, type DragonStage, type RoomSlug, type SaveData, type Subject, type Subtitle, type TextSize, type TimeMode } from './types.ts';
 
@@ -162,6 +162,8 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       if (!q || (q.word !== undefined) !== (action.type === 'dictate')) return refuse('unknown');
       dragon.sleeping = false; // 要出門就會醒來
       const right = action.type === 'dictate' ? spelled(action.text) === spelled(q.word!) : action.choice === q.answer, times = progress.seen[action.id] ?? 0, missed = progress.wrongBook.indexOf(action.id);
+      // 舊檔可能已達標卻還沒記下氣息。先保留已開的門，免得第一題答錯就收回。
+      dragon.breaths = awakened(save);
       progress.subjects[q.subject] = applyAnswer(progress.subjects[q.subject], right, q.difficulty, { wrongBookRetry: missed >= 0 });
       dragon.breaths = awakened(save);
       let day = progress.dailyStudy.find((d) => d.date === today);
@@ -222,6 +224,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       // 第一次走完就移到最後面：story 的順序等於完成的先後，鎮民才會說起最近這件事（quest.ts「changedTalk」）
       if (ending === null) delete progress.story[action.chapter];
       progress.story[action.chapter] = { beat: beat + 1, at: null, ending: action.ending, turns };
+      progress.lighthouses = lightsOf(save);
       if (add(progress.questsDone, action.chapter)) { gains.xp = reward.quest ? REWARD.questXp : REWARD.endingXp; gains.berries = reward.quest ? REWARD.questBerries : REWARD.endingBerries; loot(reward);
         // 一起走完的路，希爾薇也會成長；工作線（knightXp）是另外加的
         save.sylvie.battleXp += gains.xp;
@@ -364,10 +367,11 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'evolve': {
       const next = nextStage(save);
       if (!next?.ready || action.hearts.length !== heartsFor(next.stage) || !holds(dragon.hearts, action.hearts)) return refuse('not-ready');
+      const look = formOf(action.hearts);
+      if (!look || !grownFor(look, next.stage)) return refuse('not-ready');
       dragon.hearts = spend(dragon.hearts, action.hearts);
       dragon.stage = gains.stage = next.stage;
-      const look = formOf(action.hearts);
-      if (look) { add(dragon.forms, look.id); dragon.look = look.id; }
+      add(dragon.forms, look.id); dragon.look = look.id;
       break;
     }
     case 'reshape': {
@@ -391,7 +395,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       break;
     }
     case 'time': save.settings.time = action.mode; break;
-    case 'grade': save.player.grade = action.grade; break;
+    case 'grade': save.player.grade = action.grade; progress.lighthouses = lightsOf(save); break;
     case 'voice': save.settings.voice = action.on; break;
     case 'encounters': save.settings.encounters = action.on; break;
     case 'text': save.settings.text = action.size; break;

@@ -2,6 +2,8 @@
 import m3BlackWhite from './m3-black-white.json';
 import m3BlankColumn from './m3-blank-column.json';
 import m3EighteenLetters from './m3-eighteen-letters.json';
+import m3EleventhRing from './m3-eleventh-ring.json';
+import m3FourSmallThings from './m3-four-small-things.json';
 import m3FourthPost from './m3-fourth-post.json';
 import m3GrowingGranary from './m3-growing-granary.json';
 import m3Line46 from './m3-line-46.json';
@@ -22,7 +24,9 @@ import m5HowLongDark from './m5-how-long-dark.json';
 import m5LooksFull from './m5-looks-full.json';
 import m5NotOneWrong from './m5-not-one-wrong.json';
 import m5OurOwnLamp from './m5-our-own-lamp.json';
+import m5SameWinter from './m5-same-winter.json';
 import m5Snowbound from './m5-snowbound.json';
+import m5StillHolding from './m5-still-holding.json';
 import m5ThirtySeventh from './m5-thirty-seventh.json';
 import m5UnlitHill from './m5-unlit-hill.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
@@ -161,6 +165,8 @@ export const files: readonly unknown[] = [
   m3BlackWhite,
   m3BlankColumn,
   m3EighteenLetters,
+  m3EleventhRing,
+  m3FourSmallThings,
   m3FourthPost,
   m3GrowingGranary,
   m3Line46,
@@ -181,7 +187,9 @@ export const files: readonly unknown[] = [
   m5LooksFull,
   m5NotOneWrong,
   m5OurOwnLamp,
+  m5SameWinter,
   m5Snowbound,
+  m5StillHolding,
   m5ThirtySeventh,
   m5UnlitHill,
   q3AfraidOfDark,

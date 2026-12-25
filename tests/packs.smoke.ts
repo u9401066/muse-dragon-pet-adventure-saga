@@ -52,7 +52,7 @@ describe('圖包與聲音包', () => {
   });
   // ref 是參考圖，maps/stamps 已經畫進大地圖，都不會上傳
   test('檔案總數在試玩頁上限 512 以內，留有餘裕', () => {
-    const packed = new Set(all), files = [...new Bun.Glob('**/*.{webp,mp3}').scanSync(`${import.meta.dir}/../assets`)].filter((f) => !/^(ref|maps\/stamps)\//.test(f) && !packed.has(resolve(import.meta.dir, '../assets', f)));
+    const packed = new Set(all), files = [...new Bun.Glob('**/*.{webp,mp3}').scanSync(`${import.meta.dir}/../assets`)].filter((f) => !/^(ref|maps\/(stamps|kingdom))\//.test(f) && !packed.has(resolve(import.meta.dir, '../assets', f)));
     expect(files.length + Object.keys(art).length + Object.keys(packs).length).toBeLessThan(480);
   });
   test('普通網址原樣使用；包裡的圖只下載一次，失敗後可以再試', async () => {

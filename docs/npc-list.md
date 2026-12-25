@@ -3202,6 +3202,15 @@
 - 地圖：現用 `woman`，輪廓是包頭巾和長靴，主色橘褐。
 - 外觀(英文)：`a brisk 39-year-old medieval wheat farmer woman, oval face, dark skin, black hair wrapped in a straw-coloured cloth with one wheat ear tucked in, orange-brown short tunic, long skirt tucked into her belt, tall boots, sheathed sickle, storybook style`
 
+### 石巨人 `bridge-colossus`
+東橋的守橋石巨人（失名者，會說話）。石頭做的，沒有年齡與性別，稱「牠」，3.2 公尺。
+- 臉與身體：長滿青苔的河石砌成，臉給水磨得很平，看起來很有耐心；失名時一條手臂只剩墨線，雙肩扛著半座拱橋。
+- 姿態與脾氣：動作很慢，說話很短，聲音很低；守著橋規第四條，有人喊「等一等」就一直等。
+- 關係：寇爾每晚跟牠說話；席拉是十六年前喊「等一等」的人。
+- 立繪：用戰鬥圖 `bridge-colossus-blank`、`-charge`、`-restored`（未畫，地圖與戰鬥暫借石像鬼）。
+- 地圖：復名前跪在斷橋下，復名後坐在河邊，肩膀空空的。
+- 外觀(英文)：見 `docs/monster-list.md` 的 `bridge-colossus`
+
 ### 老狗 `old-dog`
 回頭礁的老狗，名字也叫停石。十四歲，公，肩高約 0.5 公尺。
 - 臉與髮：灰褐長毛，嘴邊全白，一隻耳朵垂下來。
@@ -3227,6 +3236,7 @@
 | `tide-pool` | 潮池 | `stone` | 石頭凹槽裡一汪清水，有海葵和小螃蟹；1 格 |
 | `stop-boat` | 停石號 | `boat-hull` | 倒扣的小木船，船底寫著歪歪的船名；2 格，高約 0.8 公尺 |
 | `rule-wall` | 漆在牆上的規則 | `tally` | 圓牆上漆滿短線、長線與小字，不畫成可讀的字；1 格 |
+| `hl-captain` | 船長（第二幕） | `sailor` | 同 `captain`；第二幕做完就去書庫，地圖上不再出現，第四幕結尾到東橋 |
 | `hl-two-books` | 並排的兩本簿子 | `ledger` | 左邊泛黃歪斜、右邊潔白工整的兩本簿子攤在桌上；1 格 |
 | `hl-rope` | 收好的長繩子 | `net` | 盤好的粗繩，上面夾著五張小紙條，第二、三張中間空很大；2 格，高約 0.4 公尺 |
 | `pier-words` | 刻滿字的橋墩 | `stone` | 長滿青苔的方石橋墩，外側刻滿字痕；1 格，高約 2 公尺 |
@@ -3240,4 +3250,20 @@
 | `dry-ferry` | 沒有水的渡船 | `boat-hull` | 擦得很亮的平底渡船停在石頭上，槳架好了；3 格，高約 1 公尺 |
 | `long-table`、`long-table-west` | 客棧的長桌 | `table-bread`、`table` | 坐得下三十人的長木桌，東頭有碗，西頭空著；共 4 格寬 |
 | `map-cabinet` | 上了鎖的櫃子 | `shelf` | 深色木櫃，小銅鎖，門縫露出一角撕破的厚紙；1 格，高約 1.8 公尺 |
+| `ron-door` | 羅恩家的舊門板 | `noticeboard` | 靠在石牆邊的舊木門板，刻滿深淺不一的字和數目；1 格，高約 1.9 公尺 |
+| `willow-stump` | 倒下來的第八棵柳樹 | `dead-tree` | 鋸成幾段的柳樹幹，最粗的一段立著當凳子，切面有年輪；1 格，高約 0.5 公尺 |
+| `sw-big-sheet` | 掛在牆上的大紙 | `page` | 半張桌子大的紙，上面有好幾種筆跡，最後一段是一個巨大的石頭指印；掛在牆上，高約 1.2 公尺 |
+| `sh-kober` | 寇爾的地圖立牌 | `man` | 照 `kober` 設定：瘦長、及肩灰髮、洗白襯衣、舊皮帶，左手握繩右手提燈，站得很直 |
 | （地面） | 麥田 | 草地 | 目前沒有麥田材質，繫船樁周圍暫時是草地；需要一種成熟麥子的地面 |
+
+### 補衣服的女人 `ribbon-woman`
+
+（地圖上借用 `woman`）就是第 6 節「綁布條的女人」，設定圖畫同一個人。東境哨站的人這樣叫她，沒有人記得問過她的名字。四十歲，女，1.67 公尺。
+
+- 臉與髮：瘦，眼睛底下有一點黑；深褐色頭髮在腦後挽起來，額前一撮早白
+- 衣著：灰斗篷（在屋裡掛在椅背上）；洗到發軟的灰綠長裙，袖口別著兩根針；左腳踝裹著厚布，擱在小凳子上
+- 隨身物：針線籃、一把用布包著的小剪刀
+- 姿態與脾氣：手不停，話少，聲音很小；先看見別人掉了釦子，才想到自己
+- 立繪：neutral、smile、sad
+- 地圖：洗衣房裡，坐在衣服堆中間縫東西。輪廓是灰色的一小團，額前一點白
+- 外觀：`a quiet medieval seamstress of forty, thin, faint dark circles under her eyes, dark brown hair pinned up with one early-white lock at the front, soft worn grey-green long dress with two needles pinned to the cuff, left ankle wrapped in thick cloth and resting on a small stool, sewing a button on a tabard, piles of folded clothes around her, storybook style`
