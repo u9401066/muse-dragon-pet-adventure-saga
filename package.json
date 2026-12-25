@@ -29,6 +29,7 @@
     "content": "bun run scripts/list-content.ts",
     "balance": "bun run scripts/balance.ts",
     "volume": "bun run scripts/volume.ts",
+    "stats": "bun run scripts/stats.ts",
     "objects": "bun run scripts/scene-objects.ts",
     "lines": "bun run scripts/check-lines.ts",
     "quests": "bun run scripts/check-quests.ts",
