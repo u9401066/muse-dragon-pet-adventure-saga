@@ -37,6 +37,7 @@ import { Hearts } from './Hearts.tsx';
 import { echoes, remember } from '../../assets/map/memory/echoes.ts';
 import { canLearn } from '../engine/skilltree.ts';
 import { SkillTree } from './SkillTree.tsx';
+import { BUILD, VERSION } from './version.ts';
 import { Dock, type DockKey } from './Dock.tsx';
 import { Journal, Missed } from './Journal.tsx';
 import { Lineage } from './Lineage.tsx';
@@ -468,6 +469,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           <div className="row"><button type="button" className="quiet" onClick={() => void book.current!.keepMine()}>用這裡的</button>
             <button type="button" className="go" onClick={backToTitle}>用另一份</button></div></section>
       )}
+      <small className="stamp" aria-hidden="true">{VERSION}・{BUILD}</small>
     </main></DeskContext.Provider>
   );
 }
