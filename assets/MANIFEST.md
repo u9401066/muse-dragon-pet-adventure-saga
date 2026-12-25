@@ -649,3 +649,12 @@
 | `scenes/q3-unsold-boat--c06.webp` | 支線插圖：瑪莎釘新船最後一根釘子 | 1080×720 WebP | 83072 | `bc8161d8a16d00f1fbd9580638bcb161cd24efd2171b058a4526924b0c1b9d0e` | Muse ImageGen，參考 npc-martha/shipwright/anno 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |
 | `scenes/q5-miras-lamp--t01.webp` | 支線插圖：雪夜米菈提燈走向路標 | 1080×720 WebP | 86600 | `06d3a2e17d6a036d045b11551869167b0fa71256e5520fe17062dd9cd497b34c` | Muse ImageGen，參考 npc-mira/torben 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |
 | `items/pack/art/quay-rope-front.webp` | 行囊穿戴・繩底短靴正面 | 256×256 WebP，透明背景 | 9324 | `202e153366583230d7a43b4d08ad859ab86acba1d2bdc387e66ea00ad83313ca` | ImageGen 原創，依繩底短靴商品圖與穿戴側面製作 |
+| `map/npc-dirk.webp` | C14 正面立牌・達克 | 512×768 WebP，透明背景 | 17150 | `03368102ee8284a06affd22e38b6f7995d1cc6f5a8b34caa4b7cd0c4e776a12d` | ImageGen 原創，依人物表與劇本製作中古奇幻寫實全身，身高 185 公分，每公尺 128 像素，腳底 94% |
+| `map/npc-dora.webp` | C14 正面立牌・朵拉 | 512×768 WebP，透明背景 | 10320 | `8c2f66e56e71c68dda11c1889f971ededf2f817aac8e13307fd35ed3d062b8ce` | ImageGen 原創，依人物表與劇本製作中古奇幻寫實全身，身高 146 公分，每公尺 128 像素，腳底 94% |
+| `map/npc-hunt.webp` | C14 正面立牌・杭特 | 512×768 WebP，透明背景 | 15016 | `cd5a91e33f7af4566790f054249d8b076a3126a67680abeffe69ab1b0364a723` | ImageGen 原創，依人物表與劇本製作中古奇幻寫實全身，身高 176 公分，每公尺 128 像素，腳底 94% |
+| `map/npc-tir.webp` | C14 正面立牌・提爾 | 512×768 WebP，透明背景 | 15772 | `4fc43f5f8df2e6806b425ac8301e5757bb18093e042549c65bc778db91942d49` | ImageGen 原創，依人物表與劇本製作中古奇幻寫實全身，身高 182 公分，每公尺 128 像素，腳底 94% |
+| `map/npc-gus.webp` | C14 正面立牌・古斯 | 512×768 WebP，透明背景 | 13846 | `7276c329fb77f438edeeda7cc3124999f6b38a473beddc6e2d14a813d2234c84` | ImageGen 原創，依人物表與劇本製作中古奇幻寫實全身，身高 186 公分，每公尺 128 像素，腳底 94% |
+| `map/npc-nina.webp` | C14 正面立牌・妮娜 | 512×768 WebP，透明背景 | 10746 | `1e56769cd44b74ddc564866b3808d903742a154a56bd89a61488bbbc7f807bb9` | ImageGen 原創，依人物表與劇本製作中古奇幻寫實全身，身高 144 公分，每公尺 128 像素，腳底 94% |
+| `map/npc-tilda.webp` | C14 正面立牌・蒂爾達 | 512×768 WebP，透明背景 | 14790 | `484d1be77dd65fef887b371ec31c320b0d56fb73bc1608b7055628223a7b61df` | ImageGen 原創，依人物表與劇本製作中古奇幻寫實全身，身高 168 公分，每公尺 128 像素，腳底 94% |
+| `map/npc-peggy.webp` | C14 正面立牌・佩姬 | 512×768 WebP，透明背景 | 11050 | `d0d64c09b7ac24ece8cc08e49fdb0e1086f38b6237a929246427a39fb3fc44c4` | ImageGen 原創，依人物表與劇本製作中古奇幻寫實全身，身高 162 公分，每公尺 128 像素，腳底 94% |
+| `map/npc-hugo.webp` | C14 正面立牌・胡戈 | 512×768 WebP，透明背景 | 14838 | `79289b654a7790a72c6b82c273af736f9d663779cad40a48aa1a2f1d959d76dc` | ImageGen 原創，依人物表與劇本製作中古奇幻寫實全身，身高 174 公分，每公尺 128 像素，腳底 94% |
