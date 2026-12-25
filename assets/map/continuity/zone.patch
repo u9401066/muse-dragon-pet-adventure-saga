@@ -1,5 +1,5 @@
 diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
-index 6d7b578..4fbe4b7 100644
+index 6d7b578..87045b1 100644
 --- a/src/ui/world/ZoneScene.ts
 +++ b/src/ui/world/ZoneScene.ts
 @@ -1,4 +1,5 @@
@@ -42,7 +42,16 @@ index 6d7b578..4fbe4b7 100644
 +      this.street = new StreetSet();
        this.scale.off('resize', resize);
        // 進出房間時留著已經畫好的圖；真的離開這個地區才全部清掉
-@@ -390,9 +399,55 @@ export class ZoneScene extends Phaser.Scene {
+@@ -381,4 +390,8 @@ export class ZoneScene extends Phaser.Scene {
+     const top = (o: ZoneObject): [number, number] => [(o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, o.at[1] * TILE - 2];
+     const o = this.map.objects.find((e) => e.id === id), a = this.actors.find((e) => e.o === o);
++    // 湯瑪在糧倉字牆前，火漆印放到門邊，讓兩種結局的末字都能讀完。
++    if (a && !this.d.room && this.map.id === 'millstone' && id === 'thomas' && this.map.objects.some(e => e.id === 'granary' && 'wall' in e && e.wall)) {
++      return [a.img.x + 33, a.img.y - 58];
++    }
+     if (o) return a ? [a.img.x, a.img.y - (a.rise ?? (a.shade ? 62 : 66))] : top(o);
+     if (this.d.room) return stepPin(this.gates[0]!);
+@@ -390,9 +403,55 @@ export class ZoneScene extends Phaser.Scene {
    }
 
 -  /** 換上新的物件清單，人留在原地 */
@@ -102,7 +111,7 @@ index 6d7b578..4fbe4b7 100644
 +    this.tick = 100;
    }
 
-@@ -401,5 +456,7 @@ export class ZoneScene extends Phaser.Scene {
+@@ -401,5 +460,7 @@ export class ZoneScene extends Phaser.Scene {
 
    /** 事件解開：墨線從這裡長回整座鎮 */
 -  restore(then?: () => void): void {
@@ -111,7 +120,7 @@ index 6d7b578..4fbe4b7 100644
 +    if (!this.d.room) redress?.();
      this.d.restored = true;
      const { x, y } = this.party, run = { r: 180, k: 0 };
-@@ -408,5 +465,5 @@ export class ZoneScene extends Phaser.Scene {
+@@ -408,5 +469,5 @@ export class ZoneScene extends Phaser.Scene {
        targets: run, r: 1900, k: 1, duration: this.d.still ? 1 : 2600, ease: 'Quad.in',
        onUpdate: () => { this.blank?.wipe(x, y, run.r, true); this.tone(run.k); },
 -      onComplete: () => { this.blank?.image.setAlpha(0); this.tone(1); this.ignite(); then?.(); },
