@@ -1,3 +1,4 @@
+import { StationLayer } from '../../maps/station-life/layer.ts';
 import type Phaser from 'phaser';
 import type { Lights } from '../../../src/ui/world/air.ts';
 import { plate, radiance, SkyPlate } from './sky.ts';
@@ -15,6 +16,7 @@ const relief: Record<string, readonly [number, number][]> = {
 
 /** 遠景與霧仍由地圖自行繪製。色層只佔一個螢幕，任務標記與名牌在上層。 */
 export class Outdoors {
+  private stations?: StationLayer;
   private horizon: Image | undefined;
   private sky = new SkyPlate();
   private frame = plate();
@@ -35,6 +37,7 @@ export class Outdoors {
       for (const [x,y] of lights.windows) this.lamp(x, y, 28);
       for (const [x,y,r] of lights.fires) this.lamp(x, y, r * .54);
     } else {
+      this.stations = new StationLayer(scene, still);
       // 路燈、旅店隨地圖圖塊進出；圖尚未載入時不會有浮在空中的光。
       const seen = (img: Image) => {
         const points = relief[img.texture?.key];
@@ -71,6 +74,7 @@ export class Outdoors {
 
   update(dt: number, party: Position, held: boolean) {
     const hour = sun.step(dt, this.still, held || document.hidden);
+    this.stations?.update(hour, dt, held || document.hidden);
     const cam = this.scene.cameras.main;
     const fresh = this.sky.refresh(hour);
     const { lamps, night, dawn, dusk } = this.sky.light;
