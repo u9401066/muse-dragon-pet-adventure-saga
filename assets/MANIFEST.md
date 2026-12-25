@@ -199,7 +199,7 @@
 | `ref/npc-shipwright.webp` | 三燈港人物設定稿：歐文 | 1600×1000 WebP | 169920 | `90c8fd5a97462f54e559e2882786820ad641af7cff27afcb13e67cbb7277fbec` | ImageGen、ImageMagick、SVG，七十歲老船匠，禿頂、長白鬍夾著刨花，多口袋帆布圍裙與摸亮的鐵釘，身高 1.65 公尺，對照希爾薇 1.60 公尺剪影 |
 | `ref/npc-cora.webp` | 三燈港人物設定稿：珂拉 | 1600×1000 WebP | 158524 | `ae2f4444fbe51ae00f167c93e19398d345667b5e40823c0f08baa19285d5633a` | ImageGen、ImageMagick、SVG，回憶中十五歲的少女，唱歌時張著嘴，深棕雙辮、旅行斗篷與布包，身高 1.56 公尺，對照希爾薇 1.60 公尺剪影 |
 | `map/npc-finn.webp` | 芬恩地圖立牌 | 512×768 WebP，透明背景 | 13082 | `6c066bc3438e123b61a1047aae1fece97f52b1e67639df81b37fec57d4ab2129` | ImageGen、ImageMagick，中古歐洲奇幻，海民商人，頭巾、金耳環與比肩膀寬的木背架，正面站姿，依立繪配色，左上光，無地面陰影 |
-| `map/npc-clerk.webp` | 燭匠地圖立牌 | 512×768 WebP，透明背景 | 9742 | `297d877567f019a314ccf1415b409200725d12d843ed1bcc0fbad0b78ea7cf75` | ImageGen、ImageMagick，中古歐洲奇幻，燭火商鋪店主，苔綠衣、沾蠟的圍裙、腰掛蠟燭與銅燭台，正面站姿，依立繪配色，左上光，無地面陰影 |
+| `map/npc-clerk.webp` | C14 燭匠地圖立牌，正面 | 512×768 WebP，透明背景 | 12584 | `90cf1cc816c346694e0e91562a12e634ee9806dad5caf523ee9ff66905551ff2` | ImageGen、ImageMagick，依燭匠設定圖與頭像統一灰金色髮髻、燭芯鑷子、紅裙與芥末黃蠟漬圍裙，手持燭臺，正面，沿用舊圖 217 像素實高與腳底定位 |
 | `map/house-b.webp` | 石磨鎮民宅乙 | 576×640 WebP，透明背景 | 83022 | `ebb725f04cbe6d62ab2aa105776c269817aeac3351e781df0abbfd6533a504cc` | ImageGen、ImageMagick，中古歐洲奇幻，藍灰石板屋頂、苔綠窗板與紫花，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
 | `map/house-c.webp` | 石磨鎮民宅丙 | 576×640 WebP，透明背景 | 83978 | `0235ad82c3acd07cef5075f9d44d63e0743b5953a59564b9965683ff04a6aafb` | ImageGen、ImageMagick，中古歐洲奇幻，金黃茅草屋頂、紅窗板與閣樓，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
 | `map/inn.webp` | 岔路旅店 | 576×696 WebP，透明背景 | 84252 | `55f6d616cafa41b887b1d9d5c16b05aebec05e521e99483b2d50d2f7b1e75762` | ImageGen、ImageMagick，中古歐洲奇幻，雙層紅瓦旅店，木杯招牌與暖窗，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
@@ -717,7 +717,7 @@
 | `hearts/stone-ice.webp` | 冰心石 | 512×512 WebP | 84938 | `14d304493574afeeab0dcc202996e2bd432da3412f69dc73edf9c8bb25f59855` | Codex ImageGen，中古世紀寫實奇幻，藍色浪花與結霜的銅飾。天然切面，元素封在晶體內，透明底 |
 | `hearts/stone-wind.webp` | 風心石 | 512×512 WebP | 61698 | `085aca46fc3fe084187727867e897f755e5767d7965692f8cd2e41891c6592ab` | Codex ImageGen，中古世紀寫實奇幻，紫水晶與帝雉羽簾。天然切面，元素封在晶體內，透明底 |
 | `hearts/stone-wood.webp` | 木心石 | 512×512 WebP | 63466 | `adb78104dc2ad3514055a9f95d25f47ea2288cf9d0007fe28849851993298a8a` | Codex ImageGen，中古世紀寫實奇幻，翠綠嫩葉、紅檜的年輪與山蘇。天然切面，元素封在晶體內，透明底 |
-| `map/npc-clerk-side.webp` | C14 燭匠地圖立牌，向右走 | 512×768 WebP，透明背景 | 13338 | `ec6c6c2498884b709a133fe65ce38d42a6ca1b521211bcb3813d1264b81ea947` | ImageGen、ImageMagick，依 npc-clerk 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
+| `map/npc-clerk-side.webp` | C14 燭匠地圖立牌，向右走 | 512×768 WebP，透明背景 | 13176 | `45cc9ba8a5ff7be7560e1819902f20c2758552fc254fdce0f393ca78637bf7b4` | ImageGen、ImageMagick，依燭匠設定圖與頭像統一灰金色髮髻、燭芯鑷子、紅裙與芥末黃蠟漬圍裙，手持燭臺，向右走，沿用舊圖 217 像素實高與腳底定位 |
 | `map/npc-bran-side.webp` | C14 布蘭地圖立牌，向右走 | 512×768 WebP，透明背景 | 18062 | `9cd96a21b18cfa8990ddaf49e5709f30a046efad73bcb55d78a070363782b55c` | ImageGen、ImageMagick，依 npc-bran 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-molly-side.webp` | C14 茉莉地圖立牌，向右走 | 512×768 WebP，透明背景 | 13734 | `5fc43328156343ff0537c9964c8b70ec35f346a69d47ebd748c6a04570cdc04b` | ImageGen、ImageMagick，依 npc-molly 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-teacher-side.webp` | C14 老師地圖立牌，向右走 | 512×768 WebP，透明背景 | 13986 | `7614562b6f73d04a4d31462ddd06d9b8d74eae20f8ea7a812a2d40684bb44cde` | ImageGen、ImageMagick，依 npc-teacher 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
@@ -727,7 +727,7 @@
 | `map/npc-braid-girl-side.webp` | C14 綁辮子的女孩地圖立牌，向右走 | 512×768 WebP，透明背景 | 8424 | `bc086604154205ea8cb895a0a609c2068f89c375acb119bfab1d750af48a6a34` | ImageGen、ImageMagick，依 npc-braid-girl 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-thomas-side.webp` | C14 湯瑪地圖立牌，向右走 | 512×768 WebP，透明背景 | 11740 | `04503ac26c86fb22cf71db6898c980b8b616d7d22b281e31d37e25b8034f41ee` | ImageGen、ImageMagick，依 npc-thomas 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-rose-side.webp` | C14 蘿絲地圖立牌，向右走 | 512×768 WebP，透明背景 | 11862 | `59f42a4ded18d4b585340a0b5c0c1a310c71f608642e3c7a3dfabaa0bf6b8cb3` | ImageGen、ImageMagick，依 npc-rose 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
-| `map/npc-clerk-back.webp` | C14 燭匠地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 12468 | `bec74b8caf262cbbcc40a694bd71c6b8703c4c9fdfd029c7177e6f7615ce5aee` | ImageGen、ImageMagick，依 npc-clerk 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
+| `map/npc-clerk-back.webp` | C14 燭匠地圖立牌，背面 | 512×768 WebP，透明背景 | 12098 | `5ad30384fd51f9d396ef0a3e31637d35e75b5a208b683f7c43b7943a414c28c6` | ImageGen、ImageMagick，依燭匠設定圖與頭像統一灰金色髮髻、燭芯鑷子、紅裙與芥末黃蠟漬圍裙，手持燭臺，背面，沿用舊圖 217 像素實高與腳底定位 |
 | `map/npc-bran-back.webp` | C14 布蘭地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 17428 | `d27650111b9cf78bc2d6835963c02079a40893adf7ba81ad178ccc4a72a807a5` | ImageGen、ImageMagick，依 npc-bran 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-molly-back.webp` | C14 茉莉地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 12840 | `d370e08cb79edd47c1ce2e04638d455d41b9dbb68eb87783468f013d1006e596` | ImageGen、ImageMagick，依 npc-molly 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-teacher-back.webp` | C14 老師地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 13006 | `3869495e4312443b76f06372f9bb161cf6736e18237f1569181fe44c9e178190` | ImageGen、ImageMagick，依 npc-teacher 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
@@ -886,3 +886,34 @@
 | `portraits/tilda-neutral.webp` | C6 無聲穀窖・蒂爾達・平常 | 1024x995 WebP，透明背景 | 158110 | `fdc77f5d468f57a6221ff2864b404d8203dac2be390ad426ea0e689641435031` | ImageGen、ImageMagick，依本作人物設定、地圖立牌與劇本繪製半身立繪 |
 | `portraits/nina-neutral.webp` | C6 無聲穀窖・妮娜・平常 | 883x1024 WebP，透明背景 | 153554 | `6d4dba3d078f6988fa33cba8f08729ef9f2ef6bb1b51047c50bf9523459bb191` | ImageGen、ImageMagick，依本作人物設定、地圖立牌與劇本繪製半身立繪 |
 | `portraits/peggy-neutral.webp` | C6 無聲穀窖・佩姬・平常 | 900x1024 WebP，透明背景 | 131576 | `e46b1a4c1cd34aa1926bd2ad7c75bfb5b8ae6318adbe7d9f86d4a9f84f88fe8a` | ImageGen、ImageMagick，依本作人物設定、地圖立牌與劇本繪製半身立繪 |
+| `portraits/innkeeper-neutral.webp` | C6 岔路旅店・哈洛・平常 | 942x1024 WebP，透明背景 | 160120 | `ba2269c8d5686798fbe77c2d9b85f66401f6ed699a14996b4e2df22be467acae` | ImageGen、ImageMagick，依本作原有頭像、地圖立牌與劇本繪製半身立繪 |
+| `portraits/old-courier-neutral.webp` | C6 岔路旅店・老信使・平常 | 902x1024 WebP，透明背景 | 154414 | `01d3958d849f881c87c7b34261f58df985e1a729a184ff1b1b046045135c06fe` | ImageGen、ImageMagick，依本作原有頭像、地圖立牌與劇本繪製半身立繪 |
+| `portraits/jamie-neutral.webp` | C6 岔路旅店・潔米・平常 | 883x1024 WebP，透明背景 | 152394 | `463ce7f624665bc913cdca43fed12c50cb7f0ccadca8e1b5fe389b458928aa8d` | ImageGen、ImageMagick，依本作原有頭像、地圖立牌與劇本繪製半身立繪 |
+| `portraits/dorn-neutral.webp` | C6 岔路旅店・多恩・平常 | 980x1024 WebP，透明背景 | 158700 | `bacb07a0449300aaf6bfe541248708c63a4ad5c0e424e01938b71e7fee24de21` | ImageGen、ImageMagick，依本作原有頭像、地圖立牌與劇本繪製半身立繪 |
+| `portraits/pella-neutral.webp` | C6 岔路旅店・佩拉・平常 | 939x1024 WebP，透明背景 | 166454 | `6e8cc402a6b8a2955bd4f85a08b2f58988e23c4b47c5cd7a246cc1bb6eabb44c` | ImageGen、ImageMagick，依本作原有頭像、地圖立牌與劇本繪製半身立繪 |
+| `portraits/rowan-neutral.webp` | C6 岔路旅店・羅文・平常 | 931x1024 WebP，透明背景 | 149616 | `e39d759fe21cea562d6b0e88027fde6c8f19d2556d7ce58dcd16194b4e010eb3` | ImageGen、ImageMagick，依本作原有頭像、地圖立牌與劇本繪製半身立繪 |
+| `portraits/benno-neutral.webp` | C6 岔路旅店・班諾・平常 | 883x1024 WebP，透明背景 | 145128 | `f42b20bdb1c8bac33e32481eb3a2b6425689f0ebecf4b4a06dfe9d89745295b6` | ImageGen、ImageMagick，依本作原有頭像、地圖立牌與劇本繪製半身立繪 |
+| `portraits/marin-neutral.webp` | C6 岔路旅店・瑪琳・平常 | 917x1024 WebP，透明背景 | 173210 | `50de5c92213e9d2ccdb4a2e0f569e56daa426354e688f66510ec85744b9cf906` | ImageGen、ImageMagick，依本作原有頭像、地圖立牌與劇本繪製半身立繪 |
+| `portraits/martha-neutral.webp` | C6 三燈港・瑪莎・平常 | 883x1024 WebP，透明背景 | 182986 | `8653df075766ebf7fa5da6941021d3702a2dcee4619549fe2b0afbe320088135` | ImageGen、ImageMagick，依本作原有頭像、地圖立牌與劇本繪製半身立繪 |
+| `portraits/torben-neutral.webp` | C6 托本・平常 | 971×1024 WebP，透明背景 | 146138 | `3e21cd66d225c4482a5d3eee28d974832b70fe4c1ff8e8502cabbff10bbd4f21` | ImageGen 原創，依頭像、立牌與劇本設定繪製中古寫實半身立繪，礦工帽與額上的白印 |
+| `portraits/shepherd-neutral.webp` | C6 葛妲・平常 | 941×1024 WebP，透明背景 | 157920 | `fc6799156f593b00dfb3fb30dcb3fb8e123f6f1cf95fdcc5006193022fd5ccc6` | ImageGen 原創，依頭像、立牌與劇本設定繪製中古寫實半身立繪，歪帽、彎頭牧杖與羊毛斗篷 |
+| `portraits/cian-neutral.webp` | C6 席恩・平常 | 898×1024 WebP，透明背景 | 137172 | `bfbc9357398df0d0f34d5de57b3740dddd94dd83590abf79088f4920aa3ad19e` | ImageGen 原創，依頭像、立牌與劇本設定繪製中古寫實半身立繪，星芒扣與厚簿子 |
+| `portraits/cairn-man-neutral.webp` | C6 阿石（洛伊）・平常 | 935×1024 WebP，透明背景 | 174002 | `5e6994d185a58392f301327a54d1059987fd096692a0c3217ca6083266e38b05` | ImageGen 原創，依頭像、立牌與劇本設定繪製中古寫實半身立繪，迎風長髮與掌中扁石 |
+| `portraits/becca-neutral.webp` | C6 蓓卡・平常 | 883×1024 WebP，透明背景 | 130104 | `ccc5f04c951fc9fed32a0789e83c47a376b50c846d8d5088d266f7f706274d60` | ImageGen 原創，依頭像、立牌與劇本設定繪製中古寫實半身立繪，鬆辮與紫墨染指 |
+| `portraits/bern-neutral.webp` | C6 柏恩・平常 | 883×1024 WebP，透明背景 | 125174 | `43b9ae4f80871167212e1c15b88ba5986ad672d100a5c2f0a0ed3ec561c2318d` | ImageGen 原創，依頭像、立牌與劇本設定繪製中古寫實半身立繪，緊扣的灰藍袍與破邊舊紙 |
+| `portraits/bess-neutral.webp` | C6 貝絲・平常 | 916×1024 WebP，透明背景 | 145096 | `059f74d52b98ff42967c2c116c65b6c0d70e5c6fe79f59523ae52a2f21f9f0b1` | ImageGen 原創，依頭像、立牌與劇本設定繪製中古寫實半身立繪，腰間鐵鑰匙與乾毛巾 |
+| `portraits/otis-neutral.webp` | C6 奧提斯・平常 | 883×1024 WebP，透明背景 | 146680 | `82cd49ab80dace46c35cbef5f88c31191dfd7ca01adc1ed6c9381d61d46b722b` | ImageGen 原創，依頭像、立牌與劇本設定繪製中古寫實半身立繪，皮圍裙、骨刀、粗針與空籃 |
+| `portraits/anno-neutral.webp` | C6 安諾・平常 | 894×1024 WebP，透明背景 | 172476 | `c902dff8f3bd3ae5f10072d8d6e9fbcb4d3e210d38dfae6930b3595692793a85` | ImageGen 原創，依頭像、立牌與劇本設定繪製中古寫實半身立繪，木屑捲髮與皮套刻刀 |
+| `portraits/shipwright-neutral.webp` | C6 歐文・平常 | 1024×1016 WebP，透明背景 | 179406 | `1ba582bd4520980393bb1cbe7c2f4a252a455c2994783fd920d723db10e83d87` | ImageGen 原創，依頭像、立牌與劇本設定繪製中古寫實半身立繪，白鬍子裡的刨花與手裡的鐵釘 |
+| `portraits/clerk-neutral.webp` | C6 燭匠・平常半身立繪 | 883×1024 WebP，透明背景 | 127016 | `7cba4b54459db74b88ffc9b80e8357f4b50f1b572db78bb5983bf585613a2c38` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，灰金盤髮與燭芯鑷子、芥末黃圍裙、紅裙與燭光，左上暖光 |
+| `portraits/bran-neutral.webp` | C6 布蘭・平常半身立繪 | 927×1024 WebP，透明背景 | 151810 | `1bfdd9590f3431fab85efcd0acba1b36cec2054812a0f0114ea566ab2394e5bb` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，灰白短鬚、舊披肩與盾牌，左上暖光 |
+| `portraits/molly-neutral.webp` | C6 茉莉・平常半身立繪 | 883×1024 WebP，透明背景 | 151514 | `dc10ee0f0b0ece4672e4eeeeb48daecf00502983454ba72aa76d065017820c72` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，蜂蜜色捲髮、綠圍裙與藥草，左上暖光 |
+| `portraits/teacher-neutral.webp` | C6 老師・平常半身立繪 | 954×1024 WebP，透明背景 | 140656 | `fcf54555392dd975979b8ee66fe71cf7577c6f65ea85021f4785351df9378182` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，灰髮、酒紅披肩與皮裝抄本，左上暖光 |
+| `portraits/pip-neutral.webp` | C6 皮普・平常半身立繪 | 894×1024 WebP，透明背景 | 145984 | `04df8b24327072e6c18054a61f295bb29d50f818c5d2717c841294087c367f7e` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，紅色捲髮、雀斑與黃短斗篷，左上暖光 |
+| `portraits/book-girl-neutral.webp` | C6 抱著書的女孩・平常半身立繪 | 883×1024 WebP，透明背景 | 126222 | `90be884854478a0576f171e94a3806250188b2268d59b7bceb3fea6a65c32f6c` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，棕色短髮、白花與綠皮書，左上暖光 |
+| `portraits/window-boy-neutral.webp` | C6 坐窗邊的男孩・平常半身立繪 | 883×1024 WebP，透明背景 | 131380 | `4e8362a7ff5aeb8b8de5e042e44b18ea86c45228c3aefb627cb3b9f3302e839e` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，金色短髮與紅色罩衫，左上暖光 |
+| `portraits/braid-girl-neutral.webp` | C6 綁辮子的女孩・平常半身立繪 | 883×1024 WebP，透明背景 | 147064 | `20a463c1a55efc40226ff90d7cf18adfc10b9b5ef04f643e13243b13d3101e09` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，兩條麻花辮、紅緞帶與深藍衣裙，左上暖光 |
+| `portraits/ada-neutral.webp` | C6 艾妲・平常半身立繪 | 893×1024 WebP，透明背景 | 161318 | `7ff52a0c49273dbe2610f38d14c265152a719df16ae47c44b1e39b6787917ebd` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，淺棕鬆辮、灰藍披肩、紡錘與羊毛線，左上暖光 |
+| `portraits/dugan-neutral.webp` | C6 杜根・平常半身立繪 | 958×1024 WebP，透明背景 | 143544 | `3e4b84c8df0f4147dc5fbf01beb17e7a543dd17486382e70fc6c9497302051c8` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，光頭黑鬚、皮圍裙與馬蹄鐵，左上暖光 |
+| `portraits/finn-neutral.webp` | C6 芬恩・平常半身立繪 | 1024×1005 WebP，透明背景 | 181572 | `1f528b715d48b0eec68830bfde40e2c605bca9d452c61d238b04be87952338e7` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，橘紅頭巾、銅耳環、靛藍衣與木貨架，左上暖光 |
+| `portraits/hunter-neutral.webp` | C6 沃恩・平常半身立繪 | 954×1024 WebP，透明背景 | 156172 | `43a37dcf7c5276ec3635d41d8b8efe8ace53beaa1ed7c6d76c8d00176108c50f` | ImageGen、ImageMagick，依角色頭像與設定繪製中世紀寫實奇幻人物，灰白短鬍、綠色斗篷與軟布寬帽，左上暖光 |
