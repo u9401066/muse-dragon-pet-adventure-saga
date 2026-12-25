@@ -51,6 +51,9 @@
 - [docs/portrait-list.md](docs/portrait-list.md)：還缺的劇情立繪與每人特徵
 - [docs/item-plan.md](docs/item-plan.md)：520 件裝備與物品的長期清單、分工與寫法
 - [docs/style.md](docs/style.md) — **風格準則：中古世紀奇幻文學**，劇本、怪物、美術都以此為準
+- [docs/ui-kit.md](docs/ui-kit.md) — 經驗條等介面元件清單（給 Codex）
+- [docs/forge.md](docs/forge.md) — 路砧：用材料加強裝備
+- [docs/map-growth.md](docs/map-growth.md) — 地圖擴大對任務與文本的影響（提案）
 - [docs/small-map.md](docs/small-map.md) — 小地圖設計：怎麼讓城鎮有 RPG 感
 - [docs/items.md](docs/items.md) — 物品、裝備與商店規則
 - [docs/world-map.md](docs/world-map.md) — 大地圖設計與王國全圖
