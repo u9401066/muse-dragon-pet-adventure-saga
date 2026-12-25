@@ -249,6 +249,12 @@
       "type": "ending",
       "endingId": "names-under-bridge",
       "title": "沒有人低頭看",
+      "thought": {
+        "saw": "一條魚在橋下跳了十一次，都跳不過石檻。",
+        "guessed": "把石檻整個拆掉，魚就可以回家了。",
+        "but": "可是沒有石檻擋石頭，下次大水一來，橋腳又會斷。",
+        "so": "兩邊留著，中間開一個缺口。橋一樣很穩，魚也找得到路回家。"
+      },
       "rewards": [
         {
           "kind": "coins",

@@ -74,7 +74,7 @@
     {
       "object": "q37-line",
       "talk": [
-        "這次繩子綁得比較鬆，褲子伸手就拿得到。旁邊釘著一塊木片，照順序畫著一只水盆、一個太陽、一把剪刀。"
+        "這次繩子綁得比較鬆，褲子伸手就拿得到。旁邊釘著一塊木片，照順序畫著一個水盆、一個太陽、一把剪刀。"
       ]
     },
     {
@@ -119,13 +119,13 @@
     "a03": {
       "type": "line",
       "speaker": "man",
-      "text": "別看了，那是我們家的！全家的褲子都在上面，連我爺爺的也在！太高了，我拿不到！",
+      "text": "不要看啦，那是我們家的！全家的褲子都在上面，連我爺爺的也在！太高了，我拿不到！",
       "en": "Don't look! They are ours. Even Grandpa's!",
       "next": "a04"
     },
     "a04": {
       "type": "narration",
-      "text": "說話的是年輕的漁夫丹尼。他身上圍著一條毯子，底下露出兩截凍紅的小腿。家裡還有五個人，也都圍著毯子。沒有褲子穿，今天誰也出不了門。",
+      "text": "說話的是年輕的漁夫丹尼。他身上圍著一條毯子，底下露出兩截凍紅的小腿。家裡還有五個人，也都圍著毯子。沒有褲子穿，今天誰也不能出門。",
       "en": "This is Danny. He has a blanket on. His family has blankets, too. No pants, no going out!",
       "listen": "blanket",
       "next": "a05"
@@ -267,7 +267,7 @@
     "a18": {
       "type": "line",
       "speaker": "man",
-      "text": "可是我又看不懂海語！我要把繩子退給他。你們陪我去好不好？他一急就講海語，我一句也聽不懂。",
+      "text": "可是我又看不懂海語！便宜的繩子果然不好，我要退給他。你們陪我去好不好？他一急就講海語，我一句也聽不懂。",
       "en": "I want my coins back! Come with me. Please help me.",
       "listen": "help",
       "next": "b01"
@@ -352,7 +352,7 @@
     "b10a": {
       "type": "line",
       "speaker": "finn",
-      "text": "“Six coins.” 六枚呀。多少錢，你早就知道了。你沒問過我的，是它為什麼便宜。",
+      "text": "“Six coins.” 六枚啊。多少錢，你早就知道了。你沒問過我的，是它為什麼便宜。",
       "en": "Six coins. You know that. Ask me why!",
       "next": "b11"
     },
@@ -367,7 +367,7 @@
     "b10c": {
       "type": "line",
       "speaker": "finn",
-      "text": "“Both?” 兩捆都買？你手上這捆都要退了呀！你該問我的，是這一捆為什麼便宜。",
+      "text": "“Both?” 兩捆都買？你手上這捆都要退了耶！你該問我的，是這一捆為什麼便宜。",
       "en": "Both? No, no. Ask me why this one is cheap!",
       "next": "b11"
     },
@@ -559,7 +559,7 @@
     },
     "c02": {
       "type": "narration",
-      "text": "芬恩也來了，在旁邊的木柱上釘了一塊木片，照順序畫了一只水盆、一個太陽、一把剪刀。畫完，他拍拍丹尼的肩膀，要丹尼指著圖，用海語說一遍。",
+      "text": "芬恩也來了，在旁邊的木柱上釘了一塊木片，照順序畫了一個水盆、一個太陽、一把剪刀。畫完，他拍拍丹尼的肩膀，要丹尼指著圖，用海語說一遍。",
       "en": "Finn makes a sign. He draws three pictures. Now you say it, he tells Danny.",
       "listen": "draws",
       "next": "c03"
@@ -597,7 +597,7 @@
     "c07": {
       "type": "line",
       "speaker": "woman",
-      "text": "光說 yes 不算！那你說說看，鍋子現在在哪裡？",
+      "text": "只會說 yes 不算！那你說說看，鍋子現在在哪裡？",
       "en": "That is not an answer. Where are the pots?",
       "listen": "answer",
       "next": "c08"
@@ -614,6 +614,12 @@
       "type": "ending",
       "endingId": "one-coin-back",
       "title": "退回來的一枚",
+      "thought": {
+        "saw": "新繩子晒了一次褲子，就從二十步變成十九步。",
+        "guessed": "便宜的繩子果然不好，丹尼要拿去退。",
+        "but": "可是九枚的那一捆也縮過，只是賣的人先幫忙洗好、晒好了。",
+        "so": "便宜是因為有事要自己做。芬恩說了，丹尼卻沒聽懂，兩個人都有責任。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -629,6 +635,12 @@
       "type": "ending",
       "endingId": "good-rope-now",
       "title": "越洗越好的繩子",
+      "thought": {
+        "saw": "新繩子晒了一次褲子，就從二十步變成十九步。",
+        "guessed": "便宜的繩子果然不好，丹尼要拿去退。",
+        "but": "可是九枚的那一捆也縮過，只是賣的人先幫忙洗好、晒好了。",
+        "so": "丹尼已經自己洗好、晒好了，便宜的繩子就變得跟貴的一樣好用。"
+      },
       "rewards": [
         {
           "kind": "coins",

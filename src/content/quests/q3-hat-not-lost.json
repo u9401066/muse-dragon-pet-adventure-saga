@@ -291,7 +291,7 @@
     "c04a": {
       "type": "line",
       "speaker": "woman",
-      "text": "鵝只有兩隻腳，也不能給人坐呀。是椅子！來，你自己看，後面還有。",
+      "text": "鵝只有兩隻腳，也不能給人坐啊。是椅子！來，你自己看，後面還有。",
       "en": "No. A goose has two legs. It is a chair.",
       "next": "p01"
     },
@@ -306,7 +306,7 @@
     "c04c": {
       "type": "line",
       "speaker": "woman",
-      "text": "誰會去坐桌子呀？是椅子！……這一條我再改清楚一點。來，你自己看，後面還有。",
+      "text": "誰會去坐桌子啊？是椅子！……這一條我再改清楚一點。來，你自己看，後面還有。",
       "en": "Do you sit on a table? It is a chair.",
       "next": "p01"
     },
@@ -440,6 +440,12 @@
       "type": "ending",
       "endingId": "number-thirty-three",
       "title": "三十三號，已尋獲",
+      "thought": {
+        "saw": "妲雅和老船工坐在一起，好久都不說話。",
+        "guessed": "他們一定是吵架了。",
+        "but": "可是老船工躲在燈柱下練習說話，妲雅也寫了又劃掉。",
+        "so": "他們都想聊天，只是不知道第一句怎麼說。換回領東西的樣子，話就來了。"
+      },
       "rewards": [
         {
           "kind": "coins",
