@@ -763,53 +763,83 @@ import portrait394 from '../../assets/portraits/serin-smile.webp';
 import portrait395 from '../../assets/portraits/shepherd-neutral.webp';
 import portrait396 from '../../assets/portraits/shipwright-neutral.webp';
 import portrait397 from '../../assets/portraits/simon-neutral.webp';
-import portrait398 from '../../assets/portraits/suna-neutral.webp';
-import portrait399 from '../../assets/portraits/sunny-neutral.webp';
-import portrait400 from '../../assets/portraits/sylvie-determined.webp';
-import portrait401 from '../../assets/portraits/sylvie-gentle.webp';
-import portrait402 from '../../assets/portraits/sylvie-neutral.webp';
-import portrait403 from '../../assets/portraits/sylvie-sad.webp';
-import portrait404 from '../../assets/portraits/sylvie-surprised.webp';
-import portrait405 from '../../assets/portraits/tabby-determined.webp';
-import portrait406 from '../../assets/portraits/tabby-neutral.webp';
-import portrait407 from '../../assets/portraits/tabby-smile.webp';
-import portrait408 from '../../assets/portraits/tabby-surprised.webp';
-import portrait409 from '../../assets/portraits/tasha-neutral.webp';
-import portrait410 from '../../assets/portraits/tavi-determined.webp';
-import portrait411 from '../../assets/portraits/tavi-neutral.webp';
-import portrait412 from '../../assets/portraits/teacher-neutral.webp';
-import portrait413 from '../../assets/portraits/ted-girl-neutral.webp';
-import portrait414 from '../../assets/portraits/ted-neutral.webp';
-import portrait415 from '../../assets/portraits/thomas-moved.webp';
-import portrait416 from '../../assets/portraits/thomas-neutral.webp';
-import portrait417 from '../../assets/portraits/thorne-neutral.webp';
-import portrait418 from '../../assets/portraits/tilda-neutral.webp';
-import portrait419 from '../../assets/portraits/tilly-neutral.webp';
-import portrait420 from '../../assets/portraits/tir-neutral.webp';
-import portrait421 from '../../assets/portraits/took-neutral.webp';
-import portrait422 from '../../assets/portraits/torben-neutral.webp';
-import portrait423 from '../../assets/portraits/tovi-neutral.webp';
-import portrait424 from '../../assets/portraits/trader-neutral.webp';
-import portrait425 from '../../assets/portraits/tully-neutral.webp';
-import portrait426 from '../../assets/portraits/vera-neutral.webp';
-import portrait427 from '../../assets/portraits/vick-excited.webp';
-import portrait428 from '../../assets/portraits/vick-neutral.webp';
-import portrait429 from '../../assets/portraits/vick-smile.webp';
-import portrait430 from '../../assets/portraits/vick-surprised.webp';
-import portrait431 from '../../assets/portraits/walter-neutral.webp';
-import portrait432 from '../../assets/portraits/warren-gentle.webp';
-import portrait433 from '../../assets/portraits/warren-neutral.webp';
-import portrait434 from '../../assets/portraits/warren-sad.webp';
-import portrait435 from '../../assets/portraits/warren-smile.webp';
-import portrait436 from '../../assets/portraits/willy-neutral.webp';
-import portrait437 from '../../assets/portraits/window-boy-neutral.webp';
-import portrait438 from '../../assets/portraits/yanni-gentle.webp';
-import portrait439 from '../../assets/portraits/yanni-neutral.webp';
-import portrait440 from '../../assets/portraits/yanni-smile.webp';
-import portrait441 from '../../assets/portraits/yanni-surprised.webp';
-import portrait442 from '../../assets/portraits/yuna-determined.webp';
-import portrait443 from '../../assets/portraits/yuna-neutral.webp';
-import portrait444 from '../../assets/portraits/yuna-smile.webp';
+import portrait398 from '../../assets/portraits/st-banyan-market-neutral.webp';
+import portrait399 from '../../assets/portraits/st-cloud-sea-hut-neutral.webp';
+import portrait400 from '../../assets/portraits/st-covered-walk-neutral.webp';
+import portrait401 from '../../assets/portraits/st-dark-beach-neutral.webp';
+import portrait402 from '../../assets/portraits/st-flower-carts-neutral.webp';
+import portrait403 from '../../assets/portraits/st-free-tea-neutral.webp';
+import portrait404 from '../../assets/portraits/st-gold-lily-slope-neutral.webp';
+import portrait405 from '../../assets/portraits/st-green-bamboo-neutral.webp';
+import portrait406 from '../../assets/portraits/st-hanging-pencils-neutral.webp';
+import portrait407 from '../../assets/portraits/st-hundred-ponds-neutral.webp';
+import portrait408 from '../../assets/portraits/st-jelly-well-neutral.webp';
+import portrait409 from '../../assets/portraits/st-lantern-market-neutral.webp';
+import portrait410 from '../../assets/portraits/st-lights-out-hill-neutral.webp';
+import portrait411 from '../../assets/portraits/st-long-net-beach-neutral.webp';
+import portrait412 from '../../assets/portraits/st-marble-gorge-neutral.webp';
+import portrait413 from '../../assets/portraits/st-melon-sandbar-neutral.webp';
+import portrait414 from '../../assets/portraits/st-moon-gullies-neutral.webp';
+import portrait415 from '../../assets/portraits/st-oldest-tree-neutral.webp';
+import portrait416 from '../../assets/portraits/st-ox-sugar-mill-neutral.webp';
+import portrait417 from '../../assets/portraits/st-oyster-racks-neutral.webp';
+import portrait418 from '../../assets/portraits/st-persimmon-racks-neutral.webp';
+import portrait419 from '../../assets/portraits/st-seashell-pass-neutral.webp';
+import portrait420 from '../../assets/portraits/st-seven-storey-light-neutral.webp';
+import portrait421 from '../../assets/portraits/st-smoking-vale-neutral.webp';
+import portrait422 from '../../assets/portraits/st-spoonbill-marsh-neutral.webp';
+import portrait423 from '../../assets/portraits/st-swaying-bridge-neutral.webp';
+import portrait424 from '../../assets/portraits/st-switchback-neutral.webp';
+import portrait425 from '../../assets/portraits/st-thousand-steps-neutral.webp';
+import portrait426 from '../../assets/portraits/st-turtle-back-isle-neutral.webp';
+import portrait427 from '../../assets/portraits/st-walled-garden-neutral.webp';
+import portrait428 from '../../assets/portraits/suna-neutral.webp';
+import portrait429 from '../../assets/portraits/sunny-neutral.webp';
+import portrait430 from '../../assets/portraits/sylvie-determined.webp';
+import portrait431 from '../../assets/portraits/sylvie-gentle.webp';
+import portrait432 from '../../assets/portraits/sylvie-neutral.webp';
+import portrait433 from '../../assets/portraits/sylvie-sad.webp';
+import portrait434 from '../../assets/portraits/sylvie-surprised.webp';
+import portrait435 from '../../assets/portraits/tabby-determined.webp';
+import portrait436 from '../../assets/portraits/tabby-neutral.webp';
+import portrait437 from '../../assets/portraits/tabby-smile.webp';
+import portrait438 from '../../assets/portraits/tabby-surprised.webp';
+import portrait439 from '../../assets/portraits/tasha-neutral.webp';
+import portrait440 from '../../assets/portraits/tavi-determined.webp';
+import portrait441 from '../../assets/portraits/tavi-neutral.webp';
+import portrait442 from '../../assets/portraits/teacher-neutral.webp';
+import portrait443 from '../../assets/portraits/ted-girl-neutral.webp';
+import portrait444 from '../../assets/portraits/ted-neutral.webp';
+import portrait445 from '../../assets/portraits/thomas-moved.webp';
+import portrait446 from '../../assets/portraits/thomas-neutral.webp';
+import portrait447 from '../../assets/portraits/thorne-neutral.webp';
+import portrait448 from '../../assets/portraits/tilda-neutral.webp';
+import portrait449 from '../../assets/portraits/tilly-neutral.webp';
+import portrait450 from '../../assets/portraits/tir-neutral.webp';
+import portrait451 from '../../assets/portraits/took-neutral.webp';
+import portrait452 from '../../assets/portraits/torben-neutral.webp';
+import portrait453 from '../../assets/portraits/tovi-neutral.webp';
+import portrait454 from '../../assets/portraits/trader-neutral.webp';
+import portrait455 from '../../assets/portraits/tully-neutral.webp';
+import portrait456 from '../../assets/portraits/vera-neutral.webp';
+import portrait457 from '../../assets/portraits/vick-excited.webp';
+import portrait458 from '../../assets/portraits/vick-neutral.webp';
+import portrait459 from '../../assets/portraits/vick-smile.webp';
+import portrait460 from '../../assets/portraits/vick-surprised.webp';
+import portrait461 from '../../assets/portraits/walter-neutral.webp';
+import portrait462 from '../../assets/portraits/warren-gentle.webp';
+import portrait463 from '../../assets/portraits/warren-neutral.webp';
+import portrait464 from '../../assets/portraits/warren-sad.webp';
+import portrait465 from '../../assets/portraits/warren-smile.webp';
+import portrait466 from '../../assets/portraits/willy-neutral.webp';
+import portrait467 from '../../assets/portraits/window-boy-neutral.webp';
+import portrait468 from '../../assets/portraits/yanni-gentle.webp';
+import portrait469 from '../../assets/portraits/yanni-neutral.webp';
+import portrait470 from '../../assets/portraits/yanni-smile.webp';
+import portrait471 from '../../assets/portraits/yanni-surprised.webp';
+import portrait472 from '../../assets/portraits/yuna-determined.webp';
+import portrait473 from '../../assets/portraits/yuna-neutral.webp';
+import portrait474 from '../../assets/portraits/yuna-smile.webp';
 import backdrop0 from '../../assets/battle/chime-watch.webp';
 import backdrop1 from '../../assets/battle/crossroads-inn.webp';
 import backdrop2 from '../../assets/battle/east-bridge.webp';
@@ -1642,57 +1672,87 @@ import npc393 from '../../assets/map/npc-simon-hide.webp';
 import npc394 from '../../assets/map/npc-simon-read.webp';
 import npc395 from '../../assets/map/npc-simon-side.webp';
 import npc396 from '../../assets/map/npc-simon.webp';
-import npc397 from '../../assets/map/npc-suna-back.webp';
-import npc398 from '../../assets/map/npc-suna-side.webp';
-import npc399 from '../../assets/map/npc-suna.webp';
-import npc400 from '../../assets/map/npc-sunny-back.webp';
-import npc401 from '../../assets/map/npc-sunny-side.webp';
-import npc402 from '../../assets/map/npc-sunny.webp';
-import npc403 from '../../assets/map/npc-tabby-back.webp';
-import npc404 from '../../assets/map/npc-tabby-side.webp';
-import npc405 from '../../assets/map/npc-tabby.webp';
-import npc406 from '../../assets/map/npc-tasha-back.webp';
-import npc407 from '../../assets/map/npc-tasha-side.webp';
-import npc408 from '../../assets/map/npc-tasha.webp';
-import npc409 from '../../assets/map/npc-teacher-back.webp';
-import npc410 from '../../assets/map/npc-teacher-side.webp';
-import npc411 from '../../assets/map/npc-teacher.webp';
-import npc412 from '../../assets/map/npc-thomas-back.webp';
-import npc413 from '../../assets/map/npc-thomas-side.webp';
-import npc414 from '../../assets/map/npc-thomas.webp';
-import npc415 from '../../assets/map/npc-thorne-back.webp';
-import npc416 from '../../assets/map/npc-thorne-side.webp';
-import npc417 from '../../assets/map/npc-thorne.webp';
-import npc418 from '../../assets/map/npc-tilda-back.webp';
-import npc419 from '../../assets/map/npc-tilda-side.webp';
-import npc420 from '../../assets/map/npc-tilda.webp';
-import npc421 from '../../assets/map/npc-tilly-back.webp';
-import npc422 from '../../assets/map/npc-tilly-side.webp';
-import npc423 from '../../assets/map/npc-tilly.webp';
-import npc424 from '../../assets/map/npc-tir-back.webp';
-import npc425 from '../../assets/map/npc-tir-side.webp';
-import npc426 from '../../assets/map/npc-tir.webp';
-import npc427 from '../../assets/map/npc-took-back.webp';
-import npc428 from '../../assets/map/npc-took-side.webp';
-import npc429 from '../../assets/map/npc-took.webp';
-import npc430 from '../../assets/map/npc-torben-back.webp';
-import npc431 from '../../assets/map/npc-torben-side.webp';
-import npc432 from '../../assets/map/npc-torben.webp';
-import npc433 from '../../assets/map/npc-tovi-back.webp';
-import npc434 from '../../assets/map/npc-tovi-side.webp';
-import npc435 from '../../assets/map/npc-tovi.webp';
-import npc436 from '../../assets/map/npc-vera-back.webp';
-import npc437 from '../../assets/map/npc-vera-side.webp';
-import npc438 from '../../assets/map/npc-vera.webp';
-import npc439 from '../../assets/map/npc-walter-back.webp';
-import npc440 from '../../assets/map/npc-walter-side.webp';
-import npc441 from '../../assets/map/npc-walter.webp';
-import npc442 from '../../assets/map/npc-willy-back.webp';
-import npc443 from '../../assets/map/npc-willy-side.webp';
-import npc444 from '../../assets/map/npc-willy.webp';
-import npc445 from '../../assets/map/npc-window-boy-back.webp';
-import npc446 from '../../assets/map/npc-window-boy-side.webp';
-import npc447 from '../../assets/map/npc-window-boy.webp';
+import npc397 from '../../assets/map/npc-st-banyan-market.webp';
+import npc398 from '../../assets/map/npc-st-cloud-sea-hut.webp';
+import npc399 from '../../assets/map/npc-st-covered-walk.webp';
+import npc400 from '../../assets/map/npc-st-dark-beach.webp';
+import npc401 from '../../assets/map/npc-st-flower-carts.webp';
+import npc402 from '../../assets/map/npc-st-free-tea.webp';
+import npc403 from '../../assets/map/npc-st-gold-lily-slope.webp';
+import npc404 from '../../assets/map/npc-st-green-bamboo.webp';
+import npc405 from '../../assets/map/npc-st-hanging-pencils.webp';
+import npc406 from '../../assets/map/npc-st-hundred-ponds.webp';
+import npc407 from '../../assets/map/npc-st-jelly-well.webp';
+import npc408 from '../../assets/map/npc-st-lantern-market.webp';
+import npc409 from '../../assets/map/npc-st-lights-out-hill.webp';
+import npc410 from '../../assets/map/npc-st-long-net-beach.webp';
+import npc411 from '../../assets/map/npc-st-marble-gorge.webp';
+import npc412 from '../../assets/map/npc-st-melon-sandbar.webp';
+import npc413 from '../../assets/map/npc-st-moon-gullies.webp';
+import npc414 from '../../assets/map/npc-st-oldest-tree.webp';
+import npc415 from '../../assets/map/npc-st-ox-sugar-mill.webp';
+import npc416 from '../../assets/map/npc-st-oyster-racks.webp';
+import npc417 from '../../assets/map/npc-st-persimmon-racks.webp';
+import npc418 from '../../assets/map/npc-st-seashell-pass.webp';
+import npc419 from '../../assets/map/npc-st-seven-storey-light.webp';
+import npc420 from '../../assets/map/npc-st-smoking-vale.webp';
+import npc421 from '../../assets/map/npc-st-spoonbill-marsh.webp';
+import npc422 from '../../assets/map/npc-st-swaying-bridge.webp';
+import npc423 from '../../assets/map/npc-st-switchback.webp';
+import npc424 from '../../assets/map/npc-st-thousand-steps.webp';
+import npc425 from '../../assets/map/npc-st-turtle-back-isle.webp';
+import npc426 from '../../assets/map/npc-st-walled-garden.webp';
+import npc427 from '../../assets/map/npc-suna-back.webp';
+import npc428 from '../../assets/map/npc-suna-side.webp';
+import npc429 from '../../assets/map/npc-suna.webp';
+import npc430 from '../../assets/map/npc-sunny-back.webp';
+import npc431 from '../../assets/map/npc-sunny-side.webp';
+import npc432 from '../../assets/map/npc-sunny.webp';
+import npc433 from '../../assets/map/npc-tabby-back.webp';
+import npc434 from '../../assets/map/npc-tabby-side.webp';
+import npc435 from '../../assets/map/npc-tabby.webp';
+import npc436 from '../../assets/map/npc-tasha-back.webp';
+import npc437 from '../../assets/map/npc-tasha-side.webp';
+import npc438 from '../../assets/map/npc-tasha.webp';
+import npc439 from '../../assets/map/npc-teacher-back.webp';
+import npc440 from '../../assets/map/npc-teacher-side.webp';
+import npc441 from '../../assets/map/npc-teacher.webp';
+import npc442 from '../../assets/map/npc-thomas-back.webp';
+import npc443 from '../../assets/map/npc-thomas-side.webp';
+import npc444 from '../../assets/map/npc-thomas.webp';
+import npc445 from '../../assets/map/npc-thorne-back.webp';
+import npc446 from '../../assets/map/npc-thorne-side.webp';
+import npc447 from '../../assets/map/npc-thorne.webp';
+import npc448 from '../../assets/map/npc-tilda-back.webp';
+import npc449 from '../../assets/map/npc-tilda-side.webp';
+import npc450 from '../../assets/map/npc-tilda.webp';
+import npc451 from '../../assets/map/npc-tilly-back.webp';
+import npc452 from '../../assets/map/npc-tilly-side.webp';
+import npc453 from '../../assets/map/npc-tilly.webp';
+import npc454 from '../../assets/map/npc-tir-back.webp';
+import npc455 from '../../assets/map/npc-tir-side.webp';
+import npc456 from '../../assets/map/npc-tir.webp';
+import npc457 from '../../assets/map/npc-took-back.webp';
+import npc458 from '../../assets/map/npc-took-side.webp';
+import npc459 from '../../assets/map/npc-took.webp';
+import npc460 from '../../assets/map/npc-torben-back.webp';
+import npc461 from '../../assets/map/npc-torben-side.webp';
+import npc462 from '../../assets/map/npc-torben.webp';
+import npc463 from '../../assets/map/npc-tovi-back.webp';
+import npc464 from '../../assets/map/npc-tovi-side.webp';
+import npc465 from '../../assets/map/npc-tovi.webp';
+import npc466 from '../../assets/map/npc-vera-back.webp';
+import npc467 from '../../assets/map/npc-vera-side.webp';
+import npc468 from '../../assets/map/npc-vera.webp';
+import npc469 from '../../assets/map/npc-walter-back.webp';
+import npc470 from '../../assets/map/npc-walter-side.webp';
+import npc471 from '../../assets/map/npc-walter.webp';
+import npc472 from '../../assets/map/npc-willy-back.webp';
+import npc473 from '../../assets/map/npc-willy-side.webp';
+import npc474 from '../../assets/map/npc-willy.webp';
+import npc475 from '../../assets/map/npc-window-boy-back.webp';
+import npc476 from '../../assets/map/npc-window-boy-side.webp';
+import npc477 from '../../assets/map/npc-window-boy.webp';
 import form0 from '../../assets/dragon/forms/aurora.webp';
 import form1 from '../../assets/dragon/forms/banyan.webp';
 import form2 from '../../assets/dragon/forms/blizzard.webp';
@@ -2563,53 +2623,83 @@ export const PORTRAIT: Readonly<Record<string, string>> = {
   'shepherd-neutral': portrait395,
   'shipwright-neutral': portrait396,
   'simon-neutral': portrait397,
-  'suna-neutral': portrait398,
-  'sunny-neutral': portrait399,
-  'sylvie-determined': portrait400,
-  'sylvie-gentle': portrait401,
-  'sylvie-neutral': portrait402,
-  'sylvie-sad': portrait403,
-  'sylvie-surprised': portrait404,
-  'tabby-determined': portrait405,
-  'tabby-neutral': portrait406,
-  'tabby-smile': portrait407,
-  'tabby-surprised': portrait408,
-  'tasha-neutral': portrait409,
-  'tavi-determined': portrait410,
-  'tavi-neutral': portrait411,
-  'teacher-neutral': portrait412,
-  'ted-girl-neutral': portrait413,
-  'ted-neutral': portrait414,
-  'thomas-moved': portrait415,
-  'thomas-neutral': portrait416,
-  'thorne-neutral': portrait417,
-  'tilda-neutral': portrait418,
-  'tilly-neutral': portrait419,
-  'tir-neutral': portrait420,
-  'took-neutral': portrait421,
-  'torben-neutral': portrait422,
-  'tovi-neutral': portrait423,
-  'trader-neutral': portrait424,
-  'tully-neutral': portrait425,
-  'vera-neutral': portrait426,
-  'vick-excited': portrait427,
-  'vick-neutral': portrait428,
-  'vick-smile': portrait429,
-  'vick-surprised': portrait430,
-  'walter-neutral': portrait431,
-  'warren-gentle': portrait432,
-  'warren-neutral': portrait433,
-  'warren-sad': portrait434,
-  'warren-smile': portrait435,
-  'willy-neutral': portrait436,
-  'window-boy-neutral': portrait437,
-  'yanni-gentle': portrait438,
-  'yanni-neutral': portrait439,
-  'yanni-smile': portrait440,
-  'yanni-surprised': portrait441,
-  'yuna-determined': portrait442,
-  'yuna-neutral': portrait443,
-  'yuna-smile': portrait444,
+  'st-banyan-market-neutral': portrait398,
+  'st-cloud-sea-hut-neutral': portrait399,
+  'st-covered-walk-neutral': portrait400,
+  'st-dark-beach-neutral': portrait401,
+  'st-flower-carts-neutral': portrait402,
+  'st-free-tea-neutral': portrait403,
+  'st-gold-lily-slope-neutral': portrait404,
+  'st-green-bamboo-neutral': portrait405,
+  'st-hanging-pencils-neutral': portrait406,
+  'st-hundred-ponds-neutral': portrait407,
+  'st-jelly-well-neutral': portrait408,
+  'st-lantern-market-neutral': portrait409,
+  'st-lights-out-hill-neutral': portrait410,
+  'st-long-net-beach-neutral': portrait411,
+  'st-marble-gorge-neutral': portrait412,
+  'st-melon-sandbar-neutral': portrait413,
+  'st-moon-gullies-neutral': portrait414,
+  'st-oldest-tree-neutral': portrait415,
+  'st-ox-sugar-mill-neutral': portrait416,
+  'st-oyster-racks-neutral': portrait417,
+  'st-persimmon-racks-neutral': portrait418,
+  'st-seashell-pass-neutral': portrait419,
+  'st-seven-storey-light-neutral': portrait420,
+  'st-smoking-vale-neutral': portrait421,
+  'st-spoonbill-marsh-neutral': portrait422,
+  'st-swaying-bridge-neutral': portrait423,
+  'st-switchback-neutral': portrait424,
+  'st-thousand-steps-neutral': portrait425,
+  'st-turtle-back-isle-neutral': portrait426,
+  'st-walled-garden-neutral': portrait427,
+  'suna-neutral': portrait428,
+  'sunny-neutral': portrait429,
+  'sylvie-determined': portrait430,
+  'sylvie-gentle': portrait431,
+  'sylvie-neutral': portrait432,
+  'sylvie-sad': portrait433,
+  'sylvie-surprised': portrait434,
+  'tabby-determined': portrait435,
+  'tabby-neutral': portrait436,
+  'tabby-smile': portrait437,
+  'tabby-surprised': portrait438,
+  'tasha-neutral': portrait439,
+  'tavi-determined': portrait440,
+  'tavi-neutral': portrait441,
+  'teacher-neutral': portrait442,
+  'ted-girl-neutral': portrait443,
+  'ted-neutral': portrait444,
+  'thomas-moved': portrait445,
+  'thomas-neutral': portrait446,
+  'thorne-neutral': portrait447,
+  'tilda-neutral': portrait448,
+  'tilly-neutral': portrait449,
+  'tir-neutral': portrait450,
+  'took-neutral': portrait451,
+  'torben-neutral': portrait452,
+  'tovi-neutral': portrait453,
+  'trader-neutral': portrait454,
+  'tully-neutral': portrait455,
+  'vera-neutral': portrait456,
+  'vick-excited': portrait457,
+  'vick-neutral': portrait458,
+  'vick-smile': portrait459,
+  'vick-surprised': portrait460,
+  'walter-neutral': portrait461,
+  'warren-gentle': portrait462,
+  'warren-neutral': portrait463,
+  'warren-sad': portrait464,
+  'warren-smile': portrait465,
+  'willy-neutral': portrait466,
+  'window-boy-neutral': portrait467,
+  'yanni-gentle': portrait468,
+  'yanni-neutral': portrait469,
+  'yanni-smile': portrait470,
+  'yanni-surprised': portrait471,
+  'yuna-determined': portrait472,
+  'yuna-neutral': portrait473,
+  'yuna-smile': portrait474,
 };
 export const BACKDROP: Readonly<Record<string, string>> = {
   'chime-watch': backdrop0,
@@ -3448,57 +3538,87 @@ export const NPC: Readonly<Record<string, string>> = {
   'simon-read': npc394,
   'simon-side': npc395,
   'simon': npc396,
-  'suna-back': npc397,
-  'suna-side': npc398,
-  'suna': npc399,
-  'sunny-back': npc400,
-  'sunny-side': npc401,
-  'sunny': npc402,
-  'tabby-back': npc403,
-  'tabby-side': npc404,
-  'tabby': npc405,
-  'tasha-back': npc406,
-  'tasha-side': npc407,
-  'tasha': npc408,
-  'teacher-back': npc409,
-  'teacher-side': npc410,
-  'teacher': npc411,
-  'thomas-back': npc412,
-  'thomas-side': npc413,
-  'thomas': npc414,
-  'thorne-back': npc415,
-  'thorne-side': npc416,
-  'thorne': npc417,
-  'tilda-back': npc418,
-  'tilda-side': npc419,
-  'tilda': npc420,
-  'tilly-back': npc421,
-  'tilly-side': npc422,
-  'tilly': npc423,
-  'tir-back': npc424,
-  'tir-side': npc425,
-  'tir': npc426,
-  'took-back': npc427,
-  'took-side': npc428,
-  'took': npc429,
-  'torben-back': npc430,
-  'torben-side': npc431,
-  'torben': npc432,
-  'tovi-back': npc433,
-  'tovi-side': npc434,
-  'tovi': npc435,
-  'vera-back': npc436,
-  'vera-side': npc437,
-  'vera': npc438,
-  'walter-back': npc439,
-  'walter-side': npc440,
-  'walter': npc441,
-  'willy-back': npc442,
-  'willy-side': npc443,
-  'willy': npc444,
-  'window-boy-back': npc445,
-  'window-boy-side': npc446,
-  'window-boy': npc447,
+  'st-banyan-market': npc397,
+  'st-cloud-sea-hut': npc398,
+  'st-covered-walk': npc399,
+  'st-dark-beach': npc400,
+  'st-flower-carts': npc401,
+  'st-free-tea': npc402,
+  'st-gold-lily-slope': npc403,
+  'st-green-bamboo': npc404,
+  'st-hanging-pencils': npc405,
+  'st-hundred-ponds': npc406,
+  'st-jelly-well': npc407,
+  'st-lantern-market': npc408,
+  'st-lights-out-hill': npc409,
+  'st-long-net-beach': npc410,
+  'st-marble-gorge': npc411,
+  'st-melon-sandbar': npc412,
+  'st-moon-gullies': npc413,
+  'st-oldest-tree': npc414,
+  'st-ox-sugar-mill': npc415,
+  'st-oyster-racks': npc416,
+  'st-persimmon-racks': npc417,
+  'st-seashell-pass': npc418,
+  'st-seven-storey-light': npc419,
+  'st-smoking-vale': npc420,
+  'st-spoonbill-marsh': npc421,
+  'st-swaying-bridge': npc422,
+  'st-switchback': npc423,
+  'st-thousand-steps': npc424,
+  'st-turtle-back-isle': npc425,
+  'st-walled-garden': npc426,
+  'suna-back': npc427,
+  'suna-side': npc428,
+  'suna': npc429,
+  'sunny-back': npc430,
+  'sunny-side': npc431,
+  'sunny': npc432,
+  'tabby-back': npc433,
+  'tabby-side': npc434,
+  'tabby': npc435,
+  'tasha-back': npc436,
+  'tasha-side': npc437,
+  'tasha': npc438,
+  'teacher-back': npc439,
+  'teacher-side': npc440,
+  'teacher': npc441,
+  'thomas-back': npc442,
+  'thomas-side': npc443,
+  'thomas': npc444,
+  'thorne-back': npc445,
+  'thorne-side': npc446,
+  'thorne': npc447,
+  'tilda-back': npc448,
+  'tilda-side': npc449,
+  'tilda': npc450,
+  'tilly-back': npc451,
+  'tilly-side': npc452,
+  'tilly': npc453,
+  'tir-back': npc454,
+  'tir-side': npc455,
+  'tir': npc456,
+  'took-back': npc457,
+  'took-side': npc458,
+  'took': npc459,
+  'torben-back': npc460,
+  'torben-side': npc461,
+  'torben': npc462,
+  'tovi-back': npc463,
+  'tovi-side': npc464,
+  'tovi': npc465,
+  'vera-back': npc466,
+  'vera-side': npc467,
+  'vera': npc468,
+  'walter-back': npc469,
+  'walter-side': npc470,
+  'walter': npc471,
+  'willy-back': npc472,
+  'willy-side': npc473,
+  'willy': npc474,
+  'window-boy-back': npc475,
+  'window-boy-side': npc476,
+  'window-boy': npc477,
 };
 export const FORM: Readonly<Record<string, string>> = {
   'aurora': form0,
