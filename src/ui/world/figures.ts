@@ -286,6 +286,7 @@ export const FOE_ART: Record<string, { blank: string; restored: string }> = {
   'barnacle-knight': { blank: armor(false), restored: armor(true) },
   // 還沒有專屬的圖，先借雷鳥的
   'windless-griffin': { blank: thunderbird(false), restored: thunderbird(true) },
+  'torn-banner': { blank: armor(false), restored: armor(true) },
   'lost-courier-horse': { blank: horse(false), restored: horse(true) },
   'tankard-imp': { blank: tankards(false), restored: tankards(true) },
 };

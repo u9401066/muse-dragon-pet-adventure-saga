@@ -401,6 +401,26 @@
       "friend": "小獅鷲"
     },
     {
+      "id": "torn-banner",
+      "name": "沒有軍隊的戰旗",
+      "kind": "relic",
+      "level": 3,
+      "hp": 118,
+      "power": 17,
+      "intro": "每天早上，它自己升起來點名。圈圈都空了，沒有人答，它只好再點一次。",
+      "restored": "墨線一條一條退下去，紅顏色從布的正中間暈開。旗桿站回門邊，影子直直的。它又開始點名，這一次，每一個都有人答。",
+      "height": 1.9,
+      "lift": 0,
+      "inscription": "旗在人在旗倒人扶",
+      "period": 3,
+      "moves": {
+        "attack": "旗桿橫掃",
+        "charge": "旗面鼓起",
+        "heavy": "千軍一喝"
+      },
+      "friend": "軍旗"
+    },
+    {
       "id": "barnacle-knight",
       "name": "潮水裡的藤壺騎士",
       "kind": "sea",
