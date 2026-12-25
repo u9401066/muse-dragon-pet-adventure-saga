@@ -34,7 +34,7 @@
 
 ## 一、題材卡
 
-### A　鳥獸魚蟲（18 則）
+### A　鳥獸魚蟲（19 則）
 
 #### A01 台灣藍鵲〔特有種，保育Ⅲ〕
 - **事實**：牠們是「合作生殖」：一對親鳥孵蛋，去年長大的哥哥姐姐留下來當「巢邊幫手」，一起築巢、餵雛、趕走入侵者。常成小群在低海拔的樹林活動，飛的時候一隻接一隻。
@@ -180,6 +180,14 @@
 - **注意**：退潮的泥灘不可獨自走遠；不挖洞、不帶走。弧邊招潮等其他種也會築煙囪。
 - **來源**：[新竹市香山濕地](https://ssw.hccg.gov.tw/animals/13)、[中興大學研究](https://www2.nchu.edu.tw/news-detail/id/61728)、[TaiCOL](https://taicol.tw/zh-hant/taxon/t0028551)
 
+#### A19 臺灣小黃鼠狼〔特有亞種，保育Ⅲ〕
+- **事實**：又叫高山小黃鼠狼，住在高山。牠和歐洲、亞洲北部、北美洲的小黃鼠狼是同一種，臺灣這一支在 2010 年發表為特有亞種。小黃鼠狼是世界上最小的食肉動物，身體細長，常在鼠類的洞裡進出找獵物。1969 年採到的第一隻標本，起先給當成普通的黃鼠狼。「世界最小」說的是伶鼬整個種，寫的時候主詞要清楚。
+- **有戲**：雪地上一行小腳印走進糧棚，沒有出來。守夜人以為賊還在裡面，其實牠是替大家抓老鼠的，從老鼠的地道走了。
+- **放法**：一，不說破，叫「不知道姓名的幫手」。
+- **適合**：五年級｜自 INe-III-11；國 Bd-III-1、Bd-III-2
+- **注意**：不是「特有種」。食性與足跡的資料多半來自國外的同種，臺灣的研究還很少，不寫臺灣個體的體長、體重。不和一般的黃鼠狼（華南鼬鼠）混在一起。野生動物不餵、不追、不放夾子。
+- **來源**：[TaiCOL](https://taicol.tw/zh-hant/taxon/t0085949)、[科博館標本](https://artsandculture.google.com/asset/lAGlNobEtzAKAA)、[賓州狩獵委員會](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/weasels)
+
 ### B　植物（7 則）
 
 #### B01 台灣欒樹〔特有種〕
@@ -222,7 +230,7 @@
 - **注意**：寫「很可能」「研究顯示」；不把語言、血緣和植物的關係說成定論。
 - **來源**：[中研院研之有物](https://research.sinica.edu.tw/paper-mulberry-dna-austronesian-history-chung-kuo-fang/)、[台灣大學](https://www.ntu.edu.tw/spotlight/2015/639_20151015.html)、[TaiCOL](https://taicol.tw/zh-hant/taxon/t0040466)
 
-#### B06 台灣杉〔特有種〕
+#### B06 臺灣杉〔是否特有，各家說法不同，見 C10〕
 - **事實**：魯凱族人稱它「撞到月亮的樹」。找樹的人爬上樹頂，把皮尺垂到地面，量到大安溪上游一棵 84.1 公尺，是目前台灣與東亞已知最高的樹。
 - **有戲**：怎麼量一棵沒人爬得上去的樹？三年級量影子、五年級放繩子，兩個答案差了三尺，兩人吵了起來。
 - **放法**：一，俗名「撞月樹」，雲上牧場或雷痕崖。
@@ -238,15 +246,15 @@
 - **注意**：野外植物不能自己採來吃。別的多刺植物也有人叫「鳥不踏」，小註要寫學名。
 - **來源**：[農業知識入口網：原住民族農產](https://kmweb.moa.gov.tw/subject/subject.php?id=39506)、[環境資訊中心（報導）](https://www.e-info.org.tw/node/216404)、[TaiCOL](https://taicol.tw/zh-hant/taxon/t0069841)
 
-### C　山川海岸與地質（8 則）
+### C　山川海岸與地質（10 則）
 
 #### C01 玉山和它的三個名字
-- **事實**：清代方志說，遠遠望去都是白石，所以叫玉山；也有人說那是積雪，或岩石反光。布農族稱 Tongku Saveq，和「避難的地方」有關；鄒族稱 Patunkuonu，「八通關」這個地名就是從這個名字來的。
+- **事實**：清代方志說，遠遠望去都是白石，所以叫玉山；也有人說那是積雪，或岩石反光。布農族的郡群稱 Usavih、巒群稱 Saviq（也寫作 Tongku Saveq），和「避難的地方」有關；鄒族稱 Patungkuonu，「八通關」這個地名就是從這個名字來的。族語拼法照玉管處 2024 年《山林族語》的新聞稿。
 - **有戲**：三個旅人說自己見過三座最高的山，形容得都不一樣。畫在同一張地圖上，才發現是同一座。
 - **放法**：二，五年級〈一座山的三個名字〉。
 - **適合**：五年級｜社 Ab-III-1、Ba-III-1；本 原Bb-III-2；國 Ad-III-2
 - **注意**：名字的解釋都寫「有一種說法」。高度 3,952 公尺放小註。三個名字並列，不分正統。
-- **來源**：[玉山國家公園](https://www.ysnp.gov.tw/FAQ/C007000?ID=79799d9d-6164-487f-990c-bde6fcc26c86&PageIndex=6&PageType=1)、[玉管處：神話](https://www.ysnp.gov.tw/StaticPage/Myth)
+- **來源**：[玉山國家公園](https://www.ysnp.gov.tw/FAQ/C007000?ID=79799d9d-6164-487f-990c-bde6fcc26c86&PageIndex=6&PageType=1)、[玉管處：神話](https://www.ysnp.gov.tw/StaticPage/Myth)、[玉管處：《山林族語》](https://www.ysnp.gov.tw/Announcement/C001000?ID=1481d5f4-2ebe-48c3-9f60-481450c9ed8f&PageType=1)
 
 #### C02 蕈狀岩（野柳）
 - **事實**：上層的岩石硬、下層軟，風、浪和鹽慢慢把脖子磨細，就成了一朵朵石頭香菇。最有名的「女王頭」頸圍一年約縮一到兩公分，2008 年量到約 138 公分，2023 年約 118 公分。
@@ -303,6 +311,22 @@
 - **適合**：三、五年級｜自 INd-II-2、INa-II-3；國 Bd-III-2
 - **注意**：不寫磁力或神力，結局一定要量給大家看。
 - **來源**：[東部海岸國家風景區](https://www.eastcoast-nsa.gov.tw/zh-tw/attractions/detail/33/)、[台東觀光旅遊網](https://tour.taitung.gov.tw/zh-tw/attraction/details/319)
+
+#### C09 高山上的海
+- **事實**：臺灣高山的許多岩石，從前是海底的泥和沙，板塊互相推擠，海底慢慢隆起成山。玉山一帶的達見砂岩就是這樣變來的；雪山山脈的砂岩裡，還找得到貨幣石的化石。貨幣石是一種單細胞海洋生物的殼，圓圓扁扁，一圈繞一圈，名字的意思就是「小錢幣」；大小差很多，有的像豆子，有的比銅板大。
+- **有戲**：離海六天路的礦工，天天付運費送一箱「不值錢的東西」下山。箱裡是石頭，石頭裡是銅板樣子的殼。
+- **放法**：一，坑裡的人叫它「石錢」。
+- **適合**：五年級｜自 INd-III-8、INc-III-11
+- **注意**：高山上的扇形雙殼貝沒有查到可靠資料，小註要說明是編的。不寫「大水把貝殼沖上山」，那是故事裡要讓孩子自己推翻的說法。化石與石頭都留在原地，國家公園裡不可撿拾。
+- **來源**：[玉山國家公園](https://www.ysnp.gov.tw/StaticPage/Geology)、[達見與眉溪砂岩的大型有孔蟲](https://www.micropress.org/micropen2/articles/2/3/33643_articles_article_file_2344.pdf)、[加州大學古生物博物館](https://www.ucmp.berkeley.edu/science/fieldnotes/casazza_0711.php)
+
+#### C10 越高越矮的林子
+- **事實**：爬玉山，樹會一種換過一種。1,500–2,500 公尺是櫟林帶，紅檜、扁柏和臺灣杉在這裡；2,500–3,100 是鐵杉、雲杉；3,100–3,600 是冷杉；3,600 以上是玉山圓柏和玉山杜鵑，圓柏在風大的地方貼著地長。
+- **有戲**：兩個信差都說自己的路近，沒有人相信對方翻過山脊。斗篷毛邊上鉤著的枝葉替她作證。
+- **放法**：一，撞月樹、鐵針樹、白骨杉、趴地柏，編成一首爬山歌。
+- **適合**：五年級｜自 INb-III-7、INe-III-1；數 N-5-8
+- **注意**：各帶的高度是玉山一帶的大概範圍，別的山不一定一樣。「每升高 100 公尺降幾度」沒有查到官方說法，不寫。臺灣杉的身分各家不同：TaiCOL 標「臺灣特有」，英國皇家園藝學會與俄勒岡州立大學則列出中國、緬甸、越南也有。小註寫「在臺灣發現、學名用臺灣命名」。
+- **來源**：[玉山國家公園](https://www.ysnp.gov.tw/StaticPage/Plant)、[台灣林業：大安溪倚天劍](https://www.forest.gov.tw/MagazineFile/7143)、[台灣林業：玉山圓柏](https://www.forest.gov.tw/MagazineFile/5697)、[俄勒岡州立大學：臺灣杉](https://landscapeplants.oregonstate.edu/plants/taiwania-cryptomerioides)、[英國皇家園藝學會：臺灣杉](https://www.rhs.org.uk/plants/17970/wd/details)
 
 ### D　天氣（7 則）
 
@@ -757,12 +781,12 @@
 - **來源**：[海洋保育署：白海豚保育計畫](https://www.oca.gov.tw/userfiles/A47020000A/files/%E6%B5%B7%E6%B4%8B%E5%A7%94%E5%93%A1%E6%9C%83%E8%87%BA%E7%81%A3%E7%99%BD%E6%B5%B7%E8%B1%9A%E4%BF%9D%E8%82%B2%E8%A8%88%E7%95%AB.pdf)、[海保署圖鑑](https://www.oca.gov.tw/ch/home.jsp?id=289&parentpath=0%2C5&mcustomize=ocamaritime_view.jsp&dataserno=202103160010)、[環境資訊中心（報導）](https://e-info.org.tw/node/226959)、[TaiCOL](https://taicol.tw/zh-hant/taxon/t0100982)
 
 #### K06 梅花鹿走了又回來〔特有亞種〕
-- **事實**：四百年前平原上有很多鹿。荷蘭人時期大量收購鹿皮，最多一年運出十萬張以上，加上土地開墾，野外的鹿在 1969 年前後消失了。後來用圈養的鹿慢慢繁殖，1994 年起在墾丁放回野外。
+- **事實**：四百年前平原上有很多鹿。荷蘭人時期大量收購鹿皮，最多一年運出十萬張以上，加上土地開墾，野外的鹿在 1969 年前後消失了。後來用圈養的鹿慢慢繁殖，1994 年起在墾丁放回野外。鹿變多以後，附近森林的小樹苗少了很多；研究人員用圍籬隔出鹿進不去的地方，裡外一比，籬內的樹種類和數量都比較好。
 - **有戲**：書庫的帳本上，鹿皮的數字一年比一年大，然後一年比一年小，最後一頁寫著：今年無。
 - **放法**：二，和 H02 那句「千百為群」並讀；一，封印書庫的帳本謎題。
 - **適合**：五年級｜自 INe-III-1；國 Bc-III-3；社 Ab-III-3、Ce-III-1
 - **注意**：是「野外滅絕後復育」，不是種絕跡。不怪罪某一群人。恢復後的鹿也可能吃壞樹苗，保育不是越多越好。
-- **來源**：[科技大觀園](https://scitechvista.nat.gov.tw/Article/C000003/detail?ID=6431a05f-16e9-4a30-afea-cf8679b50c55)、[畜產試驗所](http://deer.tlri.gov.tw/deertw/know/formosa_sika.html)、[TaiCOL](https://taicol.tw/zh-hant/taxon/t0085426)
+- **來源**：[科技大觀園](https://scitechvista.nat.gov.tw/Article/C000003/detail?ID=6431a05f-16e9-4a30-afea-cf8679b50c55)、[畜產試驗所](http://deer.tlri.gov.tw/deertw/know/formosa_sika.html)、[公視：圍籬內外的森林](https://news.pts.org.tw/article/741258)、[TaiCOL](https://taicol.tw/zh-hant/taxon/t0085426)
 
 ### 備用題材
 

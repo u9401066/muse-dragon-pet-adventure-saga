@@ -173,4 +173,9 @@ export const roadTales: readonly { id: string; title: string; region: string; st
   {"id":"w3-rain-on-the-other-side","title":"山那邊在下雨","region":"silver-ridge","stop":9,"grade":3,"note":"兩座鐘樓隔著一道山脊，一邊老是記「雨」，一邊老是記「晴」。到底誰在亂寫？"},
   {"id":"w3-red-rope-in-fog","title":"霧裡的紅繩","region":"silver-ridge","stop":5,"grade":3,"note":"霧裡每隔一段路，就有一條紅繩，長短都不一樣。綁繩子的人說，她自己用不著。"},
   {"id":"w3-uphill-water","title":"會爬坡的水","region":"silver-ridge","stop":1,"grade":3,"note":"路邊有一條水溝，大家都說水是往坡上流的。磨坊主人已經在想，賺來的錢要怎麼花了。"},
+  {"id":"w5-both-shorter","title":"兩個人都說自己近","region":"silver-ridge","stop":8,"grade":5,"note":"兩個信差都說自己那條路近，兩個人都沒有說謊。路牌只有一塊，箭頭該指哪一邊？"},
+  {"id":"w5-empty-fold","title":"沒有羊的羊圈","region":"silver-ridge","stop":6,"grade":5,"note":"路邊圍著一圈木籬，草長到膝蓋，一隻羊也沒有。牌子上寫：門沒有鎖，羊不行。"},
+  {"id":"w5-shells-on-the-ridge","title":"三號吊籃","region":"silver-ridge","stop":4,"grade":5,"note":"吊籃的記錄簿上，每天都有一趟空著沒寫。明天就要查帳，付運費的老礦工只說：不值錢。"},
+  {"id":"w5-three-names-one-peak","title":"一座山，三個名字","region":"silver-ridge","stop":10,"grade":5,"note":"一座山有三個名字，三個高度。石匠等了九十天，石碑上還是一個字也沒有。"},
+  {"id":"w5-tracks-going-in","title":"只進不出的腳印","region":"silver-ridge","stop":7,"grade":5,"note":"雪地上三行小腳印，走進糧棚就沒有出來。守夜人戴著銅鍋說：賊還在裡面。"},
 ];

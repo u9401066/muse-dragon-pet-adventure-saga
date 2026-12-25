@@ -13,7 +13,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 1. **下學期第七批支線的人物 17 位**：立牌三面＋立繪，另有 2 位只要立繪（`rita`、`heidi`）。名單見 [`scene-objects.md`](scene-objects.md)「要畫的人物」，外觀見 [`npc-list.md`](npc-list.md) 第 8 節。分支 `cast020b`。
 2. **第七批支線的物件 6 件**：見 `scene-objects.md`「要畫的物件」，尺寸見 [`map-art-list.md`](map-art-list.md) 支線表最後 17 列。分支 `objects020b`。
-3. **長路故事的人物**：只要立繪（路邊故事不上地圖），表情見 `npc-list.md` 各人的「立繪」欄。銀脊山脈先畫 `gabor`、`gada`、`jossa`、`yanni`、`bauman`；雅妮看不見，請照設定畫成張開眼睛，不要閉眼或矇布。之後每一條路上線就補五位左右。分支 `cast-roads`。
+3. **長路故事的人物**：只要立繪（路邊故事不上地圖），表情見 `npc-list.md` 各人的「立繪」欄。銀脊山脈先畫 `gabor`、`gada`、`jossa`、`yanni`、`bauman`、`bastin`、`ilsa`、`odden`、`tavi`、`gwen`；雅妮看不見，請照設定畫成張開眼睛，不要閉眼或矇布。之後每一條路上線就補五位左右。分支 `cast-roads`。
 4. **長路故事的插圖**：[`scene-list.md`](scene-list.md) 裡 `w` 開頭的，每則 2 張。分支 `pages-roads`。
 5. **答謝小物 15 件**：`src/content/items.json` 最後 15 件（`green-dot` 到 `red-yarn-knot`），畫法照其他見聞小物，檔名 `assets/items/item-<id>.webp`，畫好把 `art` 補進該筆資料。分支 `keepsakes020`。
 6. **岔路旅店、封印書庫的支線插圖 108 張**（`scene-list.md` 裡這兩地的 `q3-`、`q5-`）：從 2026-12-25 起由 Codex 接手，Muse 不畫這兩地。每條先畫第一張。分支 `pages-quests`。
