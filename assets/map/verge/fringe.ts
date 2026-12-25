@@ -6,7 +6,7 @@ type Wash = (x: number, y: number, a: number, b: number, color: string) => void;
 type Stamp = (key: string, x: number, y: number, width: number, foot: number, flip: boolean) => void;
 
 /** 延伸鏡頭邊界，保持原有道路、水面和出口寬度。只在烘製地面時呼叫。 */
-export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, south: number, wash: Wash, stamp: Stamp) {
+export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, south: number, wash: Wash, stamp: Stamp, side=0) {
   const art = towns[zone.id];
   if (!art) return;
   const { rows } = zone, w = rows[0]!.length, h = rows.length;
@@ -53,29 +53,45 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
     }
   }
 
-  // 場外樹冠有的低、有的高。錯開相鄰樹種與岩塊，避開路心，在邊界收暗。
-  for (const [first,end] of [[-north,0],[h,h+south]] as const) {
-    if (end <= first) continue;
-    g.save();
-    // 南緣第一排保留整片樹冠。窄樹與路肩交錯，避免沿地圖邊界齊頭裁斷。
-    const last = first < 0 ? end : end + 2;
-    for (let r=first; r<last; r++) for (let c=0; c<w; c++) {
-      const t = at(c,r), nextToRoad = road(at(c-1,r)) || road(at(c+1,r));
-      if (road(t) || t==='~') continue;
-      if (t==='.' && rnd() < (nextToRoad ? .95 : .29)) continue;
-      const x=(c+.5)*T + (rnd()-.5)*19, y=(r+.88)*T+rnd()*24;
-      const rock = t==='#' && art.rock && rnd()<.66;
-      const key = rock ? art.rock! : pick(art.trees);
-      const near = r === h || r === h+1;
-      const size = near ? 46 + rnd()*26 : (nextToRoad ? 57 : rock ? 91 : 78) + rnd()*(nextToRoad ? 21 : 55);
-      if (r<0) wash(x,y,71,58,snowy?'#65728ab0':'#1f371bd4');
-      stamp(key,x,first<0?Math.min(y,-1):y,size,.96,rnd()<.5);
+  // 以原圖的出入口、河道和崖線往外續畫。錯開林層，讓樹梢跨過原本的硬邊。
+  const cold = zone.water === 'mist';
+  const dark = snowy ? '#233553' : harbour ? '#0b3441' : '#122615';
+  for (let r=-north; r<h+south+2; r++) for (let c=-side; c<w+side; c++) {
+    const flank = c<0 || c>=w;
+    if (!flank && r>=0 && r<h) continue;
+    const col = Math.max(0,Math.min(w-1,c));
+    const t = at(col,r), x = (c+.5)*T, y = (r+.5)*T;
+    if (t==='~') {
+      if (cold) {
+        wash(x+12,y+9,84,59,'#f9fafd9b');
+        wash(x-8,y-11,66,38,'#859aba75');
+      } else {
+        wash(x,y,65,51,harbour?'#1251699e':'#20666587');
+        if (harbour) for(let i=0;i<4;i++) {
+          const u=x+rnd()*46-23,v=y+rnd()*42-21;
+          g.strokeStyle='#e0f8ee70';
+          g.beginPath(); g.moveTo(u,v); g.quadraticCurveTo(u+7,v-3,u+18,v); g.stroke();
+        }
+      }
+      continue;
     }
-    const grad = g.createLinearGradient(0,first*T,0,end*T);
-    const dark = harbour && first>0 ? '#0929379c' : snowy?'#1c2a5080':'#13231080';
-    grad.addColorStop(0,first<0?dark:'transparent');
-    grad.addColorStop(1,first<0?'transparent':dark);
-    g.fillStyle = grad; g.fillRect(0,first*T,w*T,(end-first)*T);
-    g.restore();
+    if (road(t)) continue;
+    const shoulder = flank ? road(at(col,r-1)) || road(at(col,r+1)) : road(at(c-1,r)) || road(at(c+1,r));
+    const near = (flank && (c===-1 || c===w)) || r===h || r===h+1;
+    const px=x+(rnd()-.5)*23, py=y+8+rnd()*24;
+    if (t==='.' && shoulder) continue;
+    wash(px,py,73,59,snowy?'#45547688':'#152c17cf');
+    const stone = t==='#' && art.rock && rnd()<.46;
+    const key = stone ? (art.ledges && rnd()<.75 ? pick(art.ledges) : art.rock!) : pick(art.trees);
+    const size=shoulder ? 42+rnd()*18 : near && !flank ? 49+rnd()*29 : 77+rnd()*61;
+    stamp(key,px,r<0?Math.min(py,0):py,size,.96,rnd()<.5);
+    if (edges.length && rnd()<.51) stamp(pick(edges),px+17,py+3,20+rnd()*18,.94,rnd()<.5);
+  }
+  // 以連續的陰影收邊，不在四角疊上直角圖框。
+  const left=-side*T, right=(w+side)*T, top=-north*T, bottom=(h+south)*T;
+  for (const [x,y,u,v] of [[left-24,0,46,0],[right+24,0,w*T-46,0],[0,top,0,32],[0,bottom,0,h*T-26]] as const) {
+    const grad = g.createLinearGradient(x,y,u,v);
+    grad.addColorStop(0,dark+'9c'); grad.addColorStop(1,dark+'00');
+    g.fillStyle=grad; g.fillRect(left,top,right-left,bottom-top);
   }
 }
