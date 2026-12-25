@@ -1,0 +1,18 @@
+diff --git a/src/ui/Bag.tsx b/src/ui/Bag.tsx
+index c0ee96f..992b126 100644
+--- a/src/ui/Bag.tsx
++++ b/src/ui/Bag.tsx
+@@ -6,2 +6,3 @@ import type { GameAction, Result } from '../save/actions.ts';
+ import { DRAGON_SLOTS, type SaveData, type Slot } from '../save/types.ts';
++import { Practice } from '../../assets/items/learning/Practice.tsx';
+ import { Figure } from '../../assets/items/pack/Dressing.tsx';
+@@ -88,3 +89,3 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
+     const placed = save.nest.includes(i.id), fits = gear && on ? own.filter((o) => o.i.kind === 'gear' && o.i.slot === gear.slot && o.i.id !== i.id).length : 0;
+-    return <>
++    return <Practice key={i.id} item={i} grade={save.player.grade}>
+       <div className="focus"><ItemIcon className={bound ? 'bound' : ''} item={i} alt="" /><div>
+@@ -105,3 +106,3 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
+         {i.kind === 'tool' && i.use === 'home' && <button type="button" className="slab red" onClick={() => onHome(i.id)}>使用</button>}
+-      </div></>;
++      </div></Practice>;
+   };

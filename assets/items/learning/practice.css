@@ -1,0 +1,29 @@
+/* 沿用行囊的羊皮紙與石板。觸控目標不受平分塊數影響。 */
+.pack .board .gear-practice .focus img { width: 20%; max-width: 70px; }
+.pack .gear-practice .slab, .pack .gear-practice .back { width: 100%; min-height: 46px; margin-top: 8px; }
+.pack .gear-practice .back { color: var(--ink); text-shadow: none; text-decoration: underline; margin: 0; }
+.pack .gear-practice .actions button {
+  flex: 1; min-height: 46px; color: #fff2d4; background: linear-gradient(#59432988, #1a130cca), var(--stone) center / 190px;
+  border: 1px solid #cba56c; box-shadow: inset 0 0 0 2px #2d221a;
+}
+.pack .gear-practice input { width: 26cqw; padding: 6px; font: 18px var(--sans); color: #fff1db; background: #190e0a; border: 1px solid #cba56c; }
+.pack .board .gear-practice small { font-size: 16px; }
+.pack .board .gear-practice .compare { min-height: 4.15em; }
+.pack .loaf { display: flex; height: 35px; margin: 4px 0 10px; border: 1px solid #b8905a; border-radius: 9px; overflow: hidden; }
+.pack .loaf i { flex: 1; min-width: 0; background: #221a15; box-shadow: inset 0 0 0 1px #96755a; }
+.pack .loaf .taken { background: linear-gradient(#b4752d, #ffda7f 25%, #eda840 75%, #bd7021); box-shadow: inset 0 0 0 1px #5b310e; }
+.pack .hike { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 1fr); width: min(100%, 37cqh); margin: auto; aspect-ratio: 5 / 4;
+  background: radial-gradient(#efd69d, #d3bc7f 55%, #ba9965); border: 2px solid #e2bc77; color: #4b2916; }
+.pack .hike > div { display: grid; place-items: center; position: relative; box-shadow: inset 0 0 0 1px #724a284d; }
+.pack .hike img { position: absolute; width: 98%; height: 95%; }
+.pack .hike .walked { background: #72a39482; }
+.pack .hike .here { background: #8c3024; color: #fff1c4; }
+.pack .hike .here:after { content: ''; position: absolute; inset: 8%; border: 2px solid #fff3ad; border-radius: 50%; }
+
+@container (max-height: 640px) {
+  .pack .board .gear-practice p { margin-block: 5px; }
+  .pack .board .gear-practice .focus img { width: 15%; }
+  .pack .board .gear-practice .actions { margin-top: 5px; }
+  .pack .board .gear-practice .loaf { height: 24px; margin: 3px 0; }
+  .pack .hike { width: min(92%, 30cqh); }
+}
