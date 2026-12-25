@@ -5,7 +5,8 @@ import { DRAGON_SLOTS, type SaveData, type Slot } from '../../../src/save/types.
 import { STAGE_NAME } from '../../../src/engine/growth.ts';
 import { bladeClip, ACTOR_ART, dragonActor, lookTextures, mountOf, suitOf, wornItems } from '../../../src/ui/battle-art.ts';
 import { itemById } from '../../../src/ui/content.ts';
-import { iconOf, slotIcon } from '../../../src/ui/item-art.ts';
+import { ItemIcon } from '../icons/ItemIcon.tsx';
+import { slotIcon } from '../../../src/ui/item-art.ts';
 import helm from './art/helm.webp';
 import armor from './art/armor.webp';
 import gloves from './art/gloves.webp';
@@ -102,7 +103,7 @@ export function Dressing({ save, focus, select, names, onLift }: {
     const name = item?.kind === 'gear' && item.curse && save.progress.lifted.includes(item.id) ? item.curse.trueName : item?.name;
     return <button key={slot} type="button" aria-pressed={slot === focus} className={item || slot === 'armor' ? 'equipped' : 'vacant'}
       aria-label={names[slot] + '，' + (name ?? (slot === 'armor' ? title : '未穿戴'))} onClick={() => select(slot === focus ? owner : slot)}>
-      <img alt="" src={item ? iconOf(item) : empty[slot] ?? slotIcon(slot)} />
+      {item ? <ItemIcon item={item} /> : <img alt="" src={empty[slot] ?? slotIcon(slot)} />}
       <span>{names[slot]}</span>
     </button>;
   })}</div>;
