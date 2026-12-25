@@ -86,6 +86,8 @@ import artWasteBasket from './in-waste-basket.webp';
 import artWindowPot from './in-window-pot.webp';
 import artBasket from './prop-basket.webp';
 import artBellFrame from './prop-bell-frame.webp';
+import millWeights from './prop-mill-weights.webp';
+import millPans from './prop-mill-pans.webp';
 import artBigScale from './prop-big-scale.webp';
 import artBoatCradle from './prop-boat-cradle.webp';
 import artBowsCrate from './prop-bows-crate.webp';
@@ -118,7 +120,6 @@ import artLintelOath from './prop-lintel-oath.webp';
 import artM3shipSheep from './prop-m3ship-sheep.webp';
 import artMailBag from './prop-mail-bag.webp';
 import artMilestone from './prop-milestone.webp';
-import artMillDoor from './prop-mill-door.webp';
 import artMoriCart from './prop-mori-cart.webp';
 import artNamelessRoad from './prop-nameless-road.webp';
 import artNewReport from './prop-new-report.webp';
@@ -209,7 +210,10 @@ export const details: Readonly<Record<string, Sheet>> = {
   'detail-bats-crack': { url: artBatsCrack },
   'detail-bday-boats': { url: artBdayBoats },
   'detail-bell-frame': { url: artBellFrame },
+  // 書庫的印契仍會借用完整大秤，磨坊門邊只留秤具，查看時由劇情近景接手。
   'detail-big-scale': { url: artBigScale },
+  'detail-mill-scale': { url: millWeights, scale: .19, foot: .94 },
+  'detail-mill-scale-hung': { url: millPans, scale: .19, foot: .94 },
   'detail-boat-cradle': { url: artBoatCradle },
   'detail-boat-tag': { url: artBoatTag },
   'detail-book-pile': { url: artBookPile },
@@ -276,7 +280,8 @@ export const details: Readonly<Record<string, Sheet>> = {
   'detail-m3ship-sheep': { url: artM3shipSheep },
   'detail-mail-bag': { url: artMailBag },
   'detail-milestone': { url: artMilestone },
-  'detail-mill-door': { url: artMillDoor },
+  // 磨坊側門已有建築，門前只留蘿絲釘的指路牌，避免擋到後一格的秤具。
+  'detail-mill-door': { url: post, scale: .15 },
   'detail-mill-wheel-stone': { url: artMillWheelStone },
   'detail-mori-cart': { url: artMoriCart },
   'detail-nail-box': { url: artNailBox },
@@ -363,6 +368,7 @@ export const details: Readonly<Record<string, Sheet>> = {
 const after: Record<string, readonly [string, string]> = {
   post: ['m3-sign-gone', 'hung'],
   'boot-armor': ['q3-left-boot-guest', 'after'],
+  'big-scale': ['q3-mill-scale', 'hung'],
   'straw-stones': ['q3-straw-toll', 'after'],
   'roof-mound': ['q3-roof-whistle', 'after'],
   'glow-grass': ['q3-afraid-of-dark', 'after'],
@@ -372,12 +378,12 @@ const after: Record<string, readonly [string, string]> = {
   'tiny-ox': ['q3-ox-day-off', 'hat'],
   'old-millstone': ['q3-not-flour', 'cross'],
 };
-export const normalKey = (key: string): string => key.replace(/^detail-(toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile|boot-armor|roof-mound|glow-grass|lm-cover)-(fixed|hat|cross|open|hung|after|missing)$/, 'detail-$1');
+export const normalKey = (key: string): string => key.replace(/^detail-(mill-scale|toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile|boot-armor|roof-mound|glow-grass|lm-cover)-(fixed|hat|cross|open|hung|after|missing)$/, 'detail-$1');
 
 export function detailOf(o: ZoneObject, done: readonly string[] = []): string | undefined {
   if (o.kind === 'foe') return;
   if (o.kind === 'npc' && o.id !== 'duck-treant' && o.id !== 'duck-treant-awake') return;
-  const key = 'detail-' + o.id;
+  const key = o.id === 'big-scale' ? 'detail-mill-scale' : 'detail-' + o.id;
   if (!details[key]) return;
   const pair = after[o.id];
   return pair && done.includes(pair[0]) ? key + '-' + pair[1] : key;

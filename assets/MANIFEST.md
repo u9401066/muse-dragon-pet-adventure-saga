@@ -1234,6 +1234,8 @@
 | `map/in-contract-box.webp` | 放舊契約的木匣 | 104×104 WebP，透明背景 | 5852 | `6b140521f1947935a395cb3bc7fa1969a8a60cc5b31a172f3ecaaca618e7c884` | ImageGen、ImageMagick，石磨鎮，中古奇幻寫實地圖，左上光、底部基準 0.97，放舊契約的木匣 |
 | `map/prop-breathing-grass.webp` | 會呼吸的草堆 | 168×152 WebP，透明背景 | 15952 | `27f6bd8f999d7cd3570aa8d9e26ecb3645d8d229246bafe827a1a5775f2a7988` | ImageGen、ImageMagick，石磨鎮，中古奇幻寫實地圖，左上光、底部基準 0.97，會呼吸的草堆 |
 | `map/prop-smith-cart.webp` | 鐵匠的手推車 | 248×224 WebP，透明背景 | 25566 | `f48d5da4c6c15b8a7d4108678abbad2d21c97e814f9eea7a3d410a8d5b94c4ee` | ImageGen、ImageMagick，石磨鎮，中古奇幻寫實地圖，左上光、底部基準 0.97，鐵匠的手推車 |
+| `map/prop-mill-weights.webp` | 石磨鎮磨坊，秤重前的麵粉袋與砝碼 | 192×146 WebP，透明背景 | 13512 | `e0e5de9703743c989346e1caf37c88dc6885421545fbd00c0c2ce80510c8fdd1` | ImageGen 原創、ImageMagick，地圖線索。 |
+| `map/prop-mill-pans.webp` | 石磨鎮磨坊，收起的空銅盤與麵粉袋 | 192×146 WebP，透明背景 | 13812 | `979661657821ec85720be67989f56d24f4e2b39cf1445288f384078f35b2ba80` | ImageGen 原創、ImageMagick，地圖線索。 |
 | `map/prop-big-scale.webp` | 磨坊的大秤 | 240×256 WebP，透明背景 | 24820 | `f0c0332829a9889a498d20e8823ca976e83c032fd21ce3b2ef95e6b39a5e99e5` | ImageGen、ImageMagick，石磨鎮，中古奇幻寫實地圖，左上光、底部基準 0.97，磨坊的大秤 |
 | `map/in-rose-slate.webp` | 蘿絲的石板 | 128×112 WebP，透明背景 | 6214 | `565d06a394ff0374d00db6cf4090edb7d867e1d79857af6aff8be5a42db4f12a` | ImageGen、ImageMagick，石磨鎮，中古奇幻寫實地圖，左上光、底部基準 0.97，蘿絲的石板 |
 | `map/prop-flour-quarry.webp` | 採石場的大石頭 | 352×232 WebP，透明背景 | 36402 | `36e1f1d4e68f41481265c0e8b6e158eec1eb46387925c527f84ea0a53e747afc` | ImageGen、ImageMagick，石磨鎮，中古奇幻寫實地圖，左上光、底部基準 0.97，採石場的大石頭 |
