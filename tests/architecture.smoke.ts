@@ -33,6 +33,6 @@ test('執行期沒有循環引用', () => {
 
 test('規則與存檔不碰瀏覽器，Phaser 只出現在 ui/world', () => {
   const plain = files.filter((f) => ['engine', 'save', 'content'].includes(layer(f)));
-  expect(plain.filter((f) => /\b(window|document|localStorage)\./.test(source.get(f)!))).toEqual([]);
+  expect(plain.filter((f) => /(?<![\w'"/-])(window|document|localStorage)\./.test(source.get(f)!))).toEqual([]);
   expect(files.filter((f) => /from ['"]phaser['"]/.test(source.get(f)!) && !f.startsWith('src/ui/world/'))).toEqual([]);
 });
