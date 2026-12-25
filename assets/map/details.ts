@@ -1,0 +1,320 @@
+/** 物件以任務代號區分，同一個借用圖可能對應許多種道具。 */
+import type { ZoneObject } from '../../src/content/schema.ts';
+import type { Sheet } from '../../src/ui/world/props.ts';
+import noticeboard from './prop-noticeboard.webp';
+import artBakery from './bld-bakery.webp';
+import artLibrary from './bld-library.webp';
+import artLostFound from './bld-lost-found.webp';
+import artOldBeacon from './bld-old-beacon.webp';
+import artScribeHouse from './bld-scribe-house.webp';
+import artStable from './bld-stable.webp';
+import artBatsCrack from './in-bats-crack.webp';
+import artBdayBoats from './in-bday-boats.webp';
+import artBoatTag from './in-boat-tag.webp';
+import artBookPile from './in-book-pile.webp';
+import artBookPress from './in-book-press.webp';
+import artBootsBroom from './in-boots-broom.webp';
+import artBreadBoard from './in-bread-board.webp';
+import artContractBox from './in-contract-box.webp';
+import artDishPrize from './in-dish-prize.webp';
+import artDoorBench from './in-door-bench.webp';
+import artDouBeans from './in-dou-beans.webp';
+import artDouCandles from './in-dou-candles.webp';
+import artDouMat from './in-dou-mat.webp';
+import artDouOil from './in-dou-oil.webp';
+import artDryingRack from './in-drying-rack.webp';
+import artEbHourglass from './in-eb-hourglass.webp';
+import artEbReceipts from './in-eb-receipts.webp';
+import artFairNotes from './in-fair-notes.webp';
+import artFireStraw from './in-fire-straw.webp';
+import artFirstLoaf from './in-first-loaf.webp';
+import artFirstWordLetter from './in-first-word-letter.webp';
+import artFloorMarks from './in-floor-marks.webp';
+import artFloorSprout from './in-floor-sprout.webp';
+import artGuestBoard from './in-guest-board.webp';
+import artGuestBook from './in-guest-book.webp';
+import artHallBench from './in-hall-bench.webp';
+import artHallCounter from './in-hall-counter.webp';
+import artHallShelf from './in-hall-shelf.webp';
+import artHenCage from './in-hen-cage.webp';
+import artHomeShelf from './in-home-shelf.webp';
+import artJarNotes from './in-jar-notes.webp';
+import artLadleBoard from './in-ladle-board.webp';
+import artLoftPebbles from './in-loft-pebbles.webp';
+import artLoftWinch from './in-loft-winch.webp';
+import artLookBook from './in-look-book.webp';
+import artLowerCanvas from './in-lower-canvas.webp';
+import artM3blankLedger from './in-m3blank-ledger.webp';
+import artMillWheelStone from './in-mill-wheel-stone.webp';
+import artNailBox from './in-nail-box.webp';
+import artNameList from './in-name-list.webp';
+import artNoteStack from './in-note-stack.webp';
+import artNoticeNew from './in-notice-new.webp';
+import artNotice from './in-notice.webp';
+import artPaperStacks from './in-paper-stacks.webp';
+import artPotBeans from './in-pot-beans.webp';
+import artRopeEnds from './in-rope-ends.webp';
+import artRoseSlate from './in-rose-slate.webp';
+import artSackWallLeft from './in-sack-wall-left.webp';
+import artSackWallRight from './in-sack-wall-right.webp';
+import artSewingBasket from './in-sewing-basket.webp';
+import artShedBench from './in-shed-bench.webp';
+import artShedRibs from './in-shed-ribs.webp';
+import artShelfA from './in-shelf-a.webp';
+import artShelfB from './in-shelf-b.webp';
+import artShelfC from './in-shelf-c.webp';
+import artSillToolbox from './in-sill-toolbox.webp';
+import artSlotRack from './in-slot-rack.webp';
+import artSpareBoots from './in-spare-boots.webp';
+import artStablePlanks from './in-stable-planks.webp';
+import artThreadRack from './in-thread-rack.webp';
+import artTomeOpen from './in-tome-open.webp';
+import artTomeShut from './in-tome-shut.webp';
+import artUhFireBook from './in-uh-fire-book.webp';
+import artUhLetters from './in-uh-letters.webp';
+import artUhRuleWall from './in-uh-rule-wall.webp';
+import artVisitorBook from './in-visitor-book.webp';
+import artVoteJar from './in-vote-jar.webp';
+import artWashBasin from './in-wash-basin.webp';
+import artWasteBasket from './in-waste-basket.webp';
+import artWindowPot from './in-window-pot.webp';
+import artBasket from './prop-basket.webp';
+import artBellFrame from './prop-bell-frame.webp';
+import artBigScale from './prop-big-scale.webp';
+import artBoatCradle from './prop-boat-cradle.webp';
+import artBowsCrate from './prop-bows-crate.webp';
+import artBreathingGrass from './prop-breathing-grass.webp';
+import artCairnNorth from './prop-cairn-north.webp';
+import artCairnRoad from './prop-cairn-road.webp';
+import artCairn from './prop-cairn.webp';
+import artCharcoalMarks from './prop-charcoal-marks.webp';
+import artDonkeyRail from './prop-donkey-rail.webp';
+import artDoorBook from './prop-door-book.webp';
+import artDornCart from './prop-dorn-cart.webp';
+import artDouBucket from './prop-dou-bucket.webp';
+import artDriftwood from './prop-driftwood.webp';
+import artFlourQuarry from './prop-flour-quarry.webp';
+import artForecastBoard from './prop-forecast-board.webp';
+import artGarden from './prop-garden.webp';
+import artGoods from './prop-goods.webp';
+import artGooseCacheOpen from './prop-goose-cache-open.webp';
+import artGooseCache from './prop-goose-cache.webp';
+import artGuard from './prop-guard.webp';
+import artHangingLamp from './prop-hanging-lamp.webp';
+import artHarborSign from './prop-harbor-sign.webp';
+import artIceBasin from './prop-ice-basin.webp';
+import artLampStand from './prop-lamp-stand.webp';
+import artLampThree from './prop-lamp-three.webp';
+import artLastCairn from './prop-last-cairn.webp';
+import artLastboatStall from './prop-lastboat-stall.webp';
+import artLetterBag from './prop-letter-bag.webp';
+import artLintelOath from './prop-lintel-oath.webp';
+import artM3shipSheep from './prop-m3ship-sheep.webp';
+import artMailBag from './prop-mail-bag.webp';
+import artMilestone from './prop-milestone.webp';
+import artMillDoor from './prop-mill-door.webp';
+import artMoriCart from './prop-mori-cart.webp';
+import artNamelessRoad from './prop-nameless-road.webp';
+import artNewReport from './prop-new-report.webp';
+import artNightBook from './prop-night-book.webp';
+import artOldMillstoneCross from './prop-old-millstone-cross.webp';
+import artOldMillstone from './prop-old-millstone.webp';
+import artOldWheel from './prop-old-wheel.webp';
+import artPassRack from './prop-pass-rack.webp';
+import artPeggyCart from './prop-peggy-cart.webp';
+import artRiverCloth from './prop-river-cloth.webp';
+import artRuts from './prop-ruts.webp';
+import artSaltStone from './prop-salt-stone.webp';
+import artScrapedLetters from './prop-scraped-letters.webp';
+import artSheepGray from './prop-sheep-gray.webp';
+import artSheepOld from './prop-sheep-old.webp';
+import artShellCairn from './prop-shell-cairn.webp';
+import artShiftBoard from './prop-shift-board.webp';
+import artSillBench from './prop-sill-bench.webp';
+import artSlipCairn from './prop-slip-cairn.webp';
+import artSmithCart from './prop-smith-cart.webp';
+import artSoupBoat from './prop-soup-boat.webp';
+import artSoupStall from './prop-soup-stall.webp';
+import artSoupTable from './prop-soup-table.webp';
+import artSproutPot from './prop-sprout-pot.webp';
+import artTinyOxHat from './prop-tiny-ox-hat.webp';
+import artTinyOx from './prop-tiny-ox.webp';
+import artTollSignFixed from './prop-toll-sign-fixed.webp';
+import artTollSign from './prop-toll-sign.webp';
+import artVent from './prop-vent.webp';
+import artWallGate from './prop-wall-gate.webp';
+import artWallLow from './prop-wall-low.webp';
+import artWashTub from './prop-wash-tub.webp';
+import artWaterStone from './prop-water-stone.webp';
+import artWheatUrn from './prop-wheat-urn.webp';
+import artWindSlot from './prop-wind-slot.webp';
+import artYardRack from './prop-yard-rack.webp';
+
+export const details: Readonly<Record<string, Sheet>> = {
+  'detail-bakery': { url: artBakery },
+  'detail-basket': { url: artBasket },
+  'detail-bats-crack': { url: artBatsCrack },
+  'detail-bday-boats': { url: artBdayBoats },
+  'detail-bell-frame': { url: artBellFrame },
+  'detail-big-scale': { url: artBigScale },
+  'detail-boat-cradle': { url: artBoatCradle },
+  'detail-boat-tag': { url: artBoatTag },
+  'detail-book-pile': { url: artBookPile },
+  'detail-boots-broom': { url: artBootsBroom },
+  'detail-bows-crate': { url: artBowsCrate },
+  'detail-bread-board': { url: artBreadBoard },
+  'detail-breathing-grass': { url: artBreathingGrass },
+  'detail-cabbage-patch': { url: artGarden },
+  'detail-cairn': { url: artCairn },
+  'detail-cairn-north': { url: artCairnNorth },
+  'detail-cairn-road': { url: artCairnRoad },
+  'detail-cart': { url: artDornCart },
+  'detail-charcoal-marks': { url: artCharcoalMarks },
+  'detail-contract-box': { url: artContractBox },
+  'detail-dish-prize': { url: artDishPrize },
+  'detail-donkey-rail': { url: artDonkeyRail },
+  'detail-door-bench': { url: artDoorBench },
+  'detail-door-book': { url: artDoorBook },
+  'detail-dou-beans': { url: artDouBeans },
+  'detail-dou-bucket': { url: artDouBucket },
+  'detail-dou-candles': { url: artDouCandles },
+  'detail-dou-mat': { url: artDouMat },
+  'detail-dou-oil': { url: artDouOil },
+  'detail-driftwood': { url: artDriftwood },
+  'detail-eb-hourglass': { url: artEbHourglass },
+  'detail-eb-receipts': { url: artEbReceipts },
+  'detail-fair-notes': { url: artFairNotes },
+  'detail-fire-straw': { url: artFireStraw },
+  'detail-first-loaf': { url: artFirstLoaf },
+  'detail-first-word-letter': { url: artFirstWordLetter },
+  'detail-floor-marks': { url: artFloorMarks },
+  'detail-floor-sprout': { url: artFloorSprout },
+  'detail-flour-quarry': { url: artFlourQuarry },
+  'detail-forecast-board': { url: artForecastBoard },
+  'detail-goods': { url: artGoods },
+  'detail-goose-cache': { url: artGooseCache },
+  'detail-goose-cache-open': { url: artGooseCacheOpen },
+  'detail-guard': { url: artGuard },
+  'detail-guest-board': { url: artGuestBoard },
+  'detail-guest-book': { url: artGuestBook },
+  'detail-hall-bench': { url: artHallBench },
+  'detail-hall-counter': { url: artHallCounter },
+  'detail-hall-shelf': { url: artHallShelf },
+  'detail-hanging-lamp': { url: artHangingLamp },
+  'detail-harbor-sign': { url: artHarborSign },
+  'detail-hen-cage': { url: artHenCage },
+  'detail-home-shelf': { url: artHomeShelf },
+  'detail-ice-basin': { url: artIceBasin },
+  'detail-jar-notes': { url: artJarNotes },
+  'detail-ladle-board': { url: artLadleBoard },
+  'detail-lamp-stand': { url: artLampStand },
+  'detail-lamp-three': { url: artLampThree },
+  'detail-last-cairn': { url: artLastCairn },
+  'detail-lastboat-stall': { url: artLastboatStall },
+  'detail-letter-bag': { url: artLetterBag },
+  'detail-library': { url: artLibrary },
+  'detail-lintel-oath': { url: artLintelOath },
+  'detail-loft-pebbles': { url: artLoftPebbles },
+  'detail-loft-winch': { url: artLoftWinch },
+  'detail-look-book': { url: artLookBook },
+  'detail-lost-found': { url: artLostFound },
+  'detail-lower-canvas': { url: artLowerCanvas },
+  'detail-m3blank-ledger': { url: artM3blankLedger },
+  'detail-m3ship-sheep': { url: artM3shipSheep },
+  'detail-mail-bag': { url: artMailBag },
+  'detail-milestone': { url: artMilestone },
+  'detail-mill-door': { url: artMillDoor },
+  'detail-mill-wheel-stone': { url: artMillWheelStone },
+  'detail-mori-cart': { url: artMoriCart },
+  'detail-nail-box': { url: artNailBox },
+  'detail-name-list': { url: artNameList },
+  'detail-name-slips': { url: artDryingRack },
+  'detail-nameless-road': { url: artNamelessRoad },
+  'detail-new-report': { url: artNewReport },
+  'detail-night-book': { url: artNightBook },
+  'detail-nora-desk': { url: artPaperStacks },
+  'detail-note-stack': { url: artNoteStack },
+  'detail-notice': { url: artNotice },
+  'detail-notice-new': { url: artNoticeNew },
+  'detail-old-beacon': { url: artOldBeacon },
+  'detail-old-millstone': { url: artOldMillstone },
+  'detail-old-millstone-cross': { url: artOldMillstoneCross },
+  'detail-old-wheel': { url: artOldWheel },
+  'detail-pass-rack': { url: artPassRack },
+  'detail-peggy-cart': { url: artPeggyCart },
+  'detail-pot-beans': { url: artPotBeans },
+  'detail-press': { url: artBookPress },
+  'detail-river-cloth': { url: artRiverCloth },
+  'detail-rope-ends': { url: artRopeEnds },
+  'detail-rose-slate': { url: artRoseSlate },
+  'detail-ruts': { url: artRuts },
+  'detail-sack-wall-left': { url: artSackWallLeft },
+  'detail-sack-wall-right': { url: artSackWallRight },
+  'detail-salt-stone': { url: artSaltStone },
+  'detail-scraped-letters': { url: artScrapedLetters },
+  'detail-scribe-house': { url: artScribeHouse },
+  'detail-sewing-basket': { url: artSewingBasket },
+  'detail-shed-bench': { url: artShedBench },
+  'detail-shed-ribs': { url: artShedRibs },
+  'detail-sheep-gray': { url: artSheepGray },
+  'detail-sheep-old': { url: artSheepOld },
+  'detail-shelf-a': { url: artShelfA },
+  'detail-shelf-b': { url: artShelfB },
+  'detail-shelf-c': { url: artShelfC },
+  'detail-shell-cairn': { url: artShellCairn },
+  'detail-shift-board': { url: artShiftBoard },
+  'detail-sill-bench': { url: artSillBench },
+  'detail-sill-toolbox': { url: artSillToolbox },
+  'detail-slip-cairn': { url: artSlipCairn },
+  'detail-slot-rack': { url: artSlotRack },
+  'detail-smith-cart': { url: artSmithCart },
+  'detail-soup-boat': { url: artSoupBoat },
+  'detail-soup-stall': { url: artSoupStall },
+  'detail-soup-table': { url: artSoupTable },
+  'detail-spare-boots': { url: artSpareBoots },
+  'detail-sprout-pot': { url: artSproutPot },
+  'detail-stable': { url: artStable },
+  'detail-stable-planks': { url: artStablePlanks },
+  'detail-thread-shelf': { url: artThreadRack },
+  'detail-tiny-ox': { url: artTinyOx },
+  'detail-tiny-ox-hat': { url: artTinyOxHat },
+  'detail-toll-sign': { url: artTollSign },
+  'detail-toll-sign-fixed': { url: artTollSignFixed },
+  'detail-tome-open': { url: artTomeOpen },
+  'detail-tome-shut': { url: artTomeShut },
+  'detail-uh-fire-book': { url: artUhFireBook },
+  'detail-uh-letters': { url: artUhLetters },
+  'detail-uh-rule-wall': { url: artUhRuleWall },
+  'detail-vent': { url: artVent },
+  'detail-visitor-book': { url: artVisitorBook },
+  'detail-vote-jar': { url: artVoteJar },
+  'detail-wall-gate': { url: artWallGate },
+  'detail-wall-low': { url: artWallLow },
+  'detail-wash-basin': { url: artWashBasin },
+  'detail-wash-tub': { url: artWashTub },
+  'detail-waste-basket': { url: artWasteBasket },
+  'detail-water-stone': { url: artWaterStone },
+  'detail-wheat-urn': { url: artWheatUrn },
+  'detail-wind-slot': { url: artWindSlot },
+  'detail-window-pot': { url: artWindowPot },
+  'detail-yard-rack': { url: artYardRack },
+  'detail-pass-cloth': { url: artRiverCloth },
+  'detail-song-sheet': { url: noticeboard },
+};
+
+// 同一物件取物前後或任務前後的造型都放在同一區，切換時不發新請求。
+const after: Record<string, readonly [string, string]> = {
+  'toll-sign': ['q5-already-paid', 'fixed'],
+  'tiny-ox': ['q3-ox-day-off', 'hat'],
+  'old-millstone': ['q3-not-flour', 'cross'],
+};
+export const normalKey = (key: string): string => key.replace(/^detail-(toll-sign|tiny-ox|old-millstone|goose-cache)-(fixed|hat|cross|open)$/, 'detail-$1');
+
+export function detailOf(o: ZoneObject, done: readonly string[] = []): string | undefined {
+  if (o.kind === 'npc' || o.kind === 'foe') return;
+  const key = 'detail-' + o.id;
+  if (!details[key]) return;
+  const pair = after[o.id];
+  return pair && done.includes(pair[0]) ? key + '-' + pair[1] : key;
+}
+export const openedKey = (id: string) => id === 'goose-cache' ? 'detail-goose-cache-open' : 'chest-open';
