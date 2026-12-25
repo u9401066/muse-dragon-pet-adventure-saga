@@ -1,4 +1,5 @@
 /** Smoke／edge：回合規則、抽題、打亂選項、測繪題 */
+import { stream } from '../assets/battle/stream.ts';
 import { dragonFrame, scaleColors } from '../assets/dragon/battle.ts';
 import { dragonProfile } from '../assets/dragon/growth.ts';
 import { STAGES, xpAt } from '../src/engine/growth.ts';
@@ -510,5 +511,53 @@ test('對手跟著龍長：第一次遇到長得慢，再來練習長得快；�
     const mean = (k: 'win' | 'asked') => runs.reduce((n, r) => n + r[k], 0) / runs.length;
     expect(mean('win')).toBeGreaterThan(0.9); expect(bare.reduce((n, r) => n + r.win, 0) / bare.length).toBeGreaterThan(0.75); expect(mean('asked')).toBeGreaterThan(4.5); expect(mean('asked')).toBeLessThan(10);
     expect(GROWN[s][0]).toBeLessThan(GROWN[s][1]);
+  }
+});
+
+test('邊界：五種龍息和合擊跳幀時不補發舊粒子，收招不留刻紋和飛屑', () => {
+  const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
+  const breaths = new Set(foes.map((foe) => breathOf(foe.kind)));
+  expect(breaths.size).toBe(5);
+  for (const b of breaths) for (const combo of [false, true]) {
+    // 模擬手機第一次繪製後停頓到命中，標記用已快取的紋理。
+    const live = new Set<Sprite>();
+    class Sprite {
+      visible = true;
+      depth = 0;
+      constructor(readonly key: string) { live.add(this); }
+      setVisible(v: boolean) { this.visible = v; return this; }
+      setDepth(d: number) { this.depth = d; return this; }
+      setPosition(x: number, y: number) { expect(Number.isFinite(x + y)).toBe(true); return this; }
+      setScale() { return this; }
+      setRotation() { return this; }
+      setAlpha() { return this; }
+      destroy() { live.delete(this); }
+    }
+    const timelines: { targets: { ms: number }; duration: number; onUpdate(): void; onComplete(): void }[] = [];
+    const scene = {
+      textures: { exists: () => true },
+      add: { image: (_x: number, _y: number, key: string) => new Sprite(key) },
+      tweens: { add: (t: typeof timelines[number]) => timelines.push(t) },
+    };
+    let launches = 0;
+    const airs = combo ? [b, ...[...breaths].filter(a => a !== b)] : [b];
+    stream(scene as unknown as Phaser.Scene, airs.map(air => ({ air, key: 'breath-' + air })), 56, 5, combo, 230, 160, () => ({ x: 120 + launches++, y: 180 }));
+    expect(timelines).toHaveLength(1);
+    const run = timelines[0]!;
+    const visible = () => [...live].filter((s) => s.visible).map((s) => s.key);
+    run.onUpdate();
+    expect(visible()).toEqual(['breath-' + b]);
+    run.targets.ms = 570;
+    run.onUpdate();
+    expect(visible()).toContain('breath-mark-' + b);
+    for (const air of airs) expect(visible()).toContain('breath-' + air);
+    expect(launches).toBeLessThan(combo ? 25 : 20);
+    run.targets.ms = 790;
+    run.onUpdate();
+    expect(visible().length > 0).toBe(combo);
+    run.targets.ms = run.duration;
+    run.onUpdate();
+    run.onComplete();
+    expect(live.size).toBe(0);
   }
 });
