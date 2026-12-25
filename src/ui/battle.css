@@ -22,6 +22,15 @@
 .fittings button[aria-pressed=true]::before { content: '✓'; position: absolute; top: 3px; left: 5px; color: #fff1c9; }
 .fittings img { width: 48px; height: 39px; display: block; object-fit: contain; margin: 0 auto; }
 .desk { overflow-y: auto; }
+/* 長題目：1 縮小行距，2 以上把戰鬥畫面往上推，讓選項都看得到。 */
+.battle:is([data-fit="1"], [data-fit="2"]) .prompt { font-size: 17px; line-height: 1.45; }
+.battle:is([data-fit="1"], [data-fit="2"]) .choices { gap: 6px; }
+.battle:is([data-fit="1"], [data-fit="2"]) .choice { min-height: 46px; padding: 6px 10px; line-height: 1.38; }
+.battle[data-fit="2"] .desk { top: 35%; }
+.battle:is([data-fit="1"], [data-fit="2"]) .figure { max-height: 165px; }
+.phone:has(.battle[data-fit="2"]) .stage { transform: translateY(-7%); }
+.battle:is([data-fit="1"], [data-fit="2"]) .brief-options .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.battle .more { position: absolute; left: 50%; bottom: calc(74px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 2px 14px; white-space: nowrap; font-size: 15px; font-weight: 700; color: var(--red); background: #fffaea; border: 1.5px solid var(--red); border-radius: 14px; pointer-events: none; }
 @media (max-height: 700px) {
   .battle .desk { line-height: 1.4; padding-top: 7px; gap: 6px; }
   .battle .warn { top: 82px; font-size: 13px; }

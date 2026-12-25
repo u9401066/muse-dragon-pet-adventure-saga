@@ -1,5 +1,5 @@
 /** 喚名戰（docs/battle.md）：上方血量與真名，下方星星、計時、題目與技能 */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Foe, Question } from '../content/schema.ts';
 import { BREATH, breathOf } from '../engine/breath.ts';
 import { Challenge } from '../../assets/battle/encounters/Challenge.tsx';
@@ -53,12 +53,27 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
   const [struck, setStruck] = useState<number[]>([]);
   const gain = (g: Gains) => setGot((s) => ({ xp: s.xp + g.xp, berries: s.berries + g.berries, coins: s.coins + g.coins, level: g.level ?? s.level, items: [...s.items, ...g.items] }));
   const why = useRef<HTMLParagraphElement>(null);
+  // 題目太長時：先縮小行距（1），再把戰鬥畫面往上推（2），還放不下才提示往下滑
+  const sheet = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState<{ q: string; step: number }>({ q: q.id, step: 0 });
+  const step = fit.q === q.id ? fit.step : 0;
+  const [slid, setSlid] = useState(''), [more, setMore] = useState(false);
+  /** 附圖載入後高度才確定，要再量一次 */
+  const [, setDrawn] = useState('');
+  // 每一題都從頭讀起，不留在上一題捲到的位置
+  useLayoutEffect(() => { sheet.current?.scrollTo(0, 0); }, [q.id]);
   const s = useShuffled(q.id, q.choices ?? [], q.answer as number);
   const base = timeLimit(q.difficulty, q.prompt.length + (q.choices ?? []).join('').length, grade, time, !!q.figure), limit = base && Math.round(base * (1 + team.perks.time));
   const [left, setLeft] = useState(limit ?? 0);
   const late = limit !== null && left <= 0;
   const live = !intro && !over && picked === null;
   const scene = world.battleScene;
+  useLayoutEffect(() => {
+    const el = sheet.current;
+    if (!el || !live) return;
+    const over = el.scrollHeight > el.clientHeight + 2;
+    if (over && step < 2) setFit({ q: q.id, step: step + 1 }); else setMore(over);
+  });
   const [fitting, setFitting] = useState(false);
   const initial = useRef(team.equipment ?? outfitFromPerks(team.perks)).current;
   const [outfit, setOutfit] = useState<BattleEquipment>(initial);
@@ -165,7 +180,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
   const text = inscriptionOf(foe.inscription, bars.foeHp, foe.hp);
 
   return (
-    <div className="battle">
+    <div className="battle" data-fit={intro || over ? 0 : step}>
       <div className="bars">
         <div className="bar"><span>騎士與龍{bars.shield && <em>盾</em>}</span><VitalBar compact label="希爾薇與龍的體力" state={bars.hp > PLAYER_HP / 2 ? 'safe' : bars.hp > PLAYER_HP / 4 ? 'worn' : 'danger'} value={bars.hp} before={hpWas} max={PLAYER_HP} /></div>
         <div className="bar foe"><span>{foe.name}</span>
@@ -226,16 +241,17 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
                 ? <span className={late ? 'clock late' : 'clock'} role="timer"><i style={{ width: `${(left / limit) * 100}%` }} /><em>{late ? '時間到' : `${Math.ceil(left)} 秒`}</em></span>
                 : <span className="soft">不限時</span>}
             </div>
-            <div className="scroll">
+            <div className="scroll" ref={sheet} onScroll={(e) => { if (e.currentTarget.scrollTop > 8) setSlid(q.id); }}>
               {note && <p className="note" role="status">{note}</p>}
               {live && ((hints > 0 && struck.length === 0 && s.choices.length > 2) || (tools.heal > 0 && duel.hp < PLAYER_HP)) && <div className="kit" inert={playing}>
                 {hints > 0 && struck.length === 0 && s.choices.length > 2 && <button type="button" onClick={strike}>劃掉一個<small>剩 {hints}</small></button>}
                 {tools.heal > 0 && duel.hp < PLAYER_HP && <button type="button" onClick={drink}>喝熱湯<small>剩 {tools.heal}</small></button>}</div>}
               <div className="question-text"><span className="question-rank">{gradeLabel(exam)} · {difficultyLabel[q.difficulty]}</span><p className="prompt">{q.prompt}</p></div>
-              {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" />}
-              <div inert={playing} className={s.choices.every(c => c.length <= 12) ? 'brief-options' : undefined}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>
+              {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" onLoad={() => setDrawn(q.id)} />}
+              <div inert={playing} className={s.choices.every(c => c.length <= 14) ? 'brief-options' : undefined}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>
               {picked !== null && <p className="why" ref={why}>{q.explanation}</p>}
             </div>
+            {live && more && slid !== q.id && <p className="more" role="status">往下滑，還有選項</p>}
             <div className={picked === null ? 'skills' : 'skills next'}>
               {SKILLS.map((k) => (
                 <button key={k.id} type="button" className={`skill ${k.id}`} disabled={playing || !canUse(duel, k.id)} onClick={() => use(k.id)}>{k.name}<small>★{COST[k.id]}</small></button>
