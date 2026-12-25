@@ -30,6 +30,8 @@
   {"id": "tr-salt-woman", "from": "stage:2", "kind": "npc", "sprite": "woman", "name": "梅瑞蒂", "at": [24, 11], "size": [1, 1], "talk": ["「我每年來買一次鹽，買完就走。」她看著海，「今年多住了四天。每天退潮，露出來的石頭都不一樣，怎麼看都看不膩。」"], "art": null},
   {"id": "tr-boat-flags", "from": "stage:3", "kind": "prop", "sprite": "detail-air-rack", "name": "比爾家的小旗", "at": [18, 5], "size": [2, 1], "on": "fisher-house", "talk": ["比爾家用破掉的漁網和舊布做了一排小旗子。看旗子往哪一邊飄，就知道今天吹什麼風，適不適合出海。"], "art": "bunting：一條繩子拉著七、八面三角小布旗，緋紅、深藍、舊金相間，微微飄動（2×1 格）"},
   {"id": "tr-dusk-lantern", "from": "stage:3", "kind": "prop", "sprite": "detail-hanging-lamp", "name": "燈臺門口的提燈", "at": [26, 6], "size": [1, 1], "on": "lighthouse", "talk": ["燈臺的大燈照著海，門口就暗暗的。里歐上次在自己家門口跌倒，所以又掛了這盞小提燈。"], "art": "hanging-lantern-iron：鐵框提燈掛在牆上伸出的鐵鉤上，裡面一截燭火（西式，不是紙燈籠）（1×1 格）"},
-  {"id": "tr-net-boy", "from": "stage:3", "kind": "npc", "sprite": "boy", "name": "安德斯", "at": [4, 12], "size": [1, 1], "talk": ["「我跟我爸來的，本來只要一天。」他把褲管捲得高高的，「我還想再玩一下。哨子吹了沒有？還沒？那再一下下就好！」"], "art": null}
+  {"id": "tr-net-boy", "from": "stage:3", "kind": "npc", "sprite": "boy", "name": "安德斯", "at": [4, 12], "size": [1, 1], "talk": ["「我跟我爸來的，本來只要一天。」他把褲管捲得高高的，「我還想再玩一下。哨子吹了沒有？還沒？那再一下下就好！」"], "art": null},
+  {"id": "tr-tied-door", "from": "done:q5-upside-down-boat", "kind": "prop", "sprite": "detail-rope-ends", "name": "綁著繩子的門", "at": [10, 5], "size": [1, 1], "on": "hella-house", "talk": ["海菈家的門少了三根釘子，用一截舊繩子綁著，一推就往左邊歪。她說不急，等溫蒂有空再說。"], "art": null},
+  {"id": "tr-two-knots", "from": "done:q5-one-knot", "kind": "prop", "sprite": "detail-rope-ends", "name": "兩個結的繩子", "at": [17, 17], "size": [1, 1], "on": "flagpole", "talk": ["旗桿上留著一截粗繩，打了兩個結。經過的小孩都要拉三十下試試看，沒有一次拉得開。"], "art": null}
  ]
 }

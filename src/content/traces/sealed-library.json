@@ -54,6 +54,8 @@
   {"id": "tr-slow-reader", "from": "stage:2", "kind": "npc", "sprite": "man", "name": "賈維", "at": [3, 14], "size": [1, 1], "talk": ["「我認得的字不多，所以看得很慢。」他把書轉正，「以前看到一半，字就不見了。今天看完三行，三行都還在！」"], "art": null},
   {"id": "tr-library-flags", "from": "stage:3", "kind": "prop", "sprite": "detail-air-rack", "name": "門前的彩旗", "at": [12, 4], "size": [2, 1], "on": "library", "talk": ["彩旗中間夾著學徒抄的詩，寫完就掛出來給大家看。蓓卡那一首掛得最低，小小孩也看得到。"], "art": "bunting：一條繩子拉著七、八面三角小布旗，緋紅、深藍、舊金相間，微微飄動（2×1 格）"},
   {"id": "tr-late-lantern", "from": "stage:3", "kind": "prop", "sprite": "detail-hanging-lamp", "name": "裝訂坊的提燈", "at": [17, 9], "size": [1, 1], "on": "bindery", "talk": ["貝絲在門邊掛了一盞燈，讓晚上來還書的人看得見路。她說這不是在催大家還書。過了一會兒又說：「好啦，有一點點。」"], "art": "hanging-lantern-iron：鐵框提燈掛在牆上伸出的鐵鉤上，裡面一截燭火（西式，不是紙燈籠）（1×1 格）"},
-  {"id": "tr-queue-girl", "from": "stage:3", "kind": "npc", "sprite": "girl", "name": "蘇珊娜", "at": [15, 6], "size": [1, 1], "talk": ["「前面還有六個人。」她很小聲地說。說完才想起來，現在在外面排隊可以大聲說話了。「前面還有六個人！」"], "art": null}
+  {"id": "tr-queue-girl", "from": "stage:3", "kind": "npc", "sprite": "girl", "name": "蘇珊娜", "at": [15, 6], "size": [1, 1], "talk": ["「前面還有六個人。」她很小聲地說。說完才想起來，現在在外面排隊可以大聲說話了。「前面還有六個人！」"], "art": null},
+  {"id": "tr-slow-door", "from": "done:q5-sleepy-joe", "ending": "soft-doors", "kind": "prop", "sprite": "detail-notice-new", "name": "慢慢關門的紙", "at": [6, 2], "size": [1, 1], "on": "library", "talk": ["大門上貼著一張紙：“PLEASE CLOSE THE DOOR SLOWLY.” 四個角各有一個紫色的手指印。"], "art": "paper-pinned：一張邊角捲起的羊皮紙，用木釘釘住；紙上只畫墨線，不寫字（1×1 格）"},
+  {"id": "tr-second-lamp", "from": "done:q5-sleepy-joe", "ending": "two-lamps-at-night", "kind": "prop", "sprite": "detail-lamp-stand", "name": "第二盞提燈", "at": [3, 8], "size": [1, 1], "room": "library-hall", "on": "visitor-book", "talk": ["簿子旁邊放著兩盞提燈，一盞很舊，一盞很小。小的那盞，提把上沾著紫色。"], "art": null}
  ]
 }

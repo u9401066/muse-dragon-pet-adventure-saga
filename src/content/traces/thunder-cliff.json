@@ -48,6 +48,8 @@
   {"id": "tr-cheese-stall", "from": "stage:2", "kind": "prop", "sprite": "stall", "name": "乳酪攤子", "at": [12, 11], "size": [2, 1], "talk": ["小攤上排著乳酪。每一塊都插著木片，寫了哪一天做的，那天是什麼天氣。"], "art": "market-stall：單柱小布棚，下面一張矮桌擺著籃子，籃裡是蔬果或麵包（2×1 格）"},
   {"id": "tr-storm-bench", "from": "stage:3", "kind": "prop", "sprite": "detail-door-bench", "name": "看天的長凳", "at": [7, 9], "size": [2, 1], "talk": ["長凳朝著北邊，坐在這裡可以看雲。有人指著一朵黑黑的雲，大家看了看，一起跑回家收衣服。"], "art": "evening-bench：靠牆的木長凳，上面放一個坐墊和一個喝到一半的木杯（2×1 格）"},
   {"id": "tr-ridge-flags", "from": "stage:3", "kind": "prop", "sprite": "detail-air-rack", "name": "石屋的彩旗", "at": [5, 10], "size": [2, 1], "on": "stone-house", "talk": ["彩旗是用舊襪子剪的。葛妲看它往哪一邊飄，就知道風從哪裡來。她說這個比星塔的天氣籤還準。"], "art": "bunting：一條繩子拉著七、八面三角小布旗，緋紅、深藍、舊金相間，微微飄動（2×1 格）"},
-  {"id": "tr-salt-traveler", "from": "stage:3", "kind": "npc", "sprite": "woman", "name": "薩賓娜", "at": [12, 14], "size": [1, 1], "talk": ["「牌子上寫了近路風很大，我偏偏不信。」她把靴子裡的雪倒出來，「結果走三步，退兩步，走了好久才到！」"], "art": null}
+  {"id": "tr-salt-traveler", "from": "stage:3", "kind": "npc", "sprite": "woman", "name": "薩賓娜", "at": [12, 14], "size": [1, 1], "talk": ["「牌子上寫了近路風很大，我偏偏不信。」她把靴子裡的雪倒出來，「結果走三步，退兩步，走了好久才到！」"], "art": null},
+  {"id": "tr-low-bell", "from": "done:q5-three-rings", "ending": "ring-any-time", "kind": "prop", "sprite": "bell", "name": "門邊的矮鈴", "at": [4, 10], "size": [1, 1], "on": "stone-house", "talk": ["一個小銅鈴掛得很低，躺在地上也拉得到繩子。木牌上寫著：“PLEASE RING. ANY TIME.”", "繩子的尾巴有點溼，上面有牙印。不是人的。"], "art": null},
+  {"id": "tr-salt-bell", "from": "done:q5-three-rings", "ending": "salt-by-the-door", "kind": "prop", "sprite": "bell", "name": "裝鹽的小木碗", "at": [4, 10], "size": [1, 1], "on": "stone-house", "talk": ["銅鈴底下釘著一個裝鹽的小木碗。小灰每天傍晚來舔一次，門上的鈴和牠脖子上的鈴就一起響。", "葛妲每一次都會開門看。十次有九次是羊。"], "art": null}
  ]
 }

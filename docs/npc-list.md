@@ -3953,3 +3953,22 @@
 - 立繪：neutral、smile、surprised、sad
 - 地圖：〈船上有一隻熊〉完成後，在碼頭東邊的沙灘旁邊
 - 外觀：`a lively medieval seafaring boy of seven, pointed chin, big ears, brown skin, short curly black hair, one missing front tooth, off-white short jacket made from old sailcloth, a very long blue scarf wrapped twice and hanging to his waist, trousers with orange patches, a stub of charcoal in his hand, a feather sticking out of his pocket`
+### 溫蒂 `wendy`
+回頭礁替全村修船的人，只有自己的那一艘不修。二十六歲，女，1.66 公尺。〈倒扣的船〉。（劇本借用 `woman`）
+- 臉與髮：鵝蛋臉，晒成淺褐色，鼻梁上有幾顆雀斑；栗紅色頭髮編成一條鬆辮子，辮尾用船釘當夾子
+- 衣著：洗淡的紅色短外衣，袖子捲到手肘，厚帆布圍裙，寬褲，厚底鞋（常掉一只）
+- 隨身物：腰上一把刨刀、一枝炭筆；工具箱底下壓著兩張摺得很小的紙
+- 姿態與脾氣：手很穩，嘴硬；生氣的時候手反而更忙；不喜歡別人一起點頭
+- 關係：小時候和山姆合造一艘小船；寄住過她隔壁的山姆教她四十個海語字
+- 立繪：neutral、sad、surprised、determined、smile
+- 地圖：回頭礁西邊沙地，倒扣的小船旁邊。輪廓是帆布圍裙加一條長辮子，主色淡紅
+- 外觀：`a stubborn medieval boat mender, woman of twenty-six, oval face tanned light brown, freckles across the nose, chestnut-red hair in a loose braid held with a boat nail, faded red short jacket with sleeves rolled up, heavy canvas apron, wide trousers, thick-soled shoes, a hand plane at her belt, storybook style`
+### 山姆 `sam`
+大船上長大的海民，十二歲在回頭礁養腿傷，住了四年。二十六歲，男，1.88 公尺。〈倒扣的船〉最後一段才出場。（劇本借用 `sailor`）
+- 臉與髮：長圓臉，深膚色，笑起來眼睛瞇成一條線；黑色短捲髮，耳朵旁邊晒成淺棕色
+- 衣著：深藍粗毛衫，肩膀有點緊，灰白帆布長褲，赤腳
+- 隨身物：懷裡一封快要從摺痕斷掉的信；背後一個布袋，裡面有壓扁的橘子蛋糕
+- 姿態與脾氣：很容易笑，笑完才開始難過；在岸上走路會晃；相信人家寫給他的話
+- 關係：媽媽是大船的船長，爸爸是廚子；溫蒂的老朋友
+- 地圖：不出現（只在劇情裡）
+- 外觀：`a cheerful tall sea-folk sailor of twenty-six, man, long round face, dark skin, eyes that crinkle shut when he laughs, short black curly hair bleached light brown at the sides, tight dark blue wool jumper, off-white canvas trousers, barefoot, a cloth sack over one shoulder, a worn folded letter in his hand, storybook style`
