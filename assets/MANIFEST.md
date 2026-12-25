@@ -1693,3 +1693,11 @@
 | `portraits/milo-surprised.webp` | 米洛對話立繪，surprised | 647×1050 WebP | 87352 | `2630a08f30d4d0b3a469bf3c11bb90efeb0a718473c1cb9f754f5032861a1282` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md milo 的年齡外貌、服飾及比例，寫實中古奇幻，米洛對話立繪，surprised，透明去背 |
 | `portraits/perry-smile.webp` | 裴利對話立繪，smile | 947×1050 WebP | 107050 | `222a8d8e14f79300c147b75b13196ebe81d39a33d7d266fcf19997790f511ae8` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md perry 的年齡外貌、服飾及比例，寫實中古奇幻，裴利對話立繪，smile，透明去背 |
 | `portraits/rupert-sad.webp` | 魯伯對話立繪，sad | 987×1050 WebP | 150070 | `be63aa5446c2290a174336f8584073afb3e18d91bb0216d179d541ebd912eb81` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md rupert 的年齡外貌、服飾及比例，寫實中古奇幻，魯伯對話立繪，sad，透明去背 |
+| `map/npc-rupert-offer.webp` | 魯伯坐在矮凳，伸手收麥稈 | 512×768 WebP | 12388 | `6ba5d43cda8a3b6130b2dd110205094ee9d4f0a644c7f904f47e4fe23f0fb71d` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
+| `map/npc-milo-count.webp` | 米洛趴在沙地，數鹽粒 | 512×768 WebP | 8404 | `7867bb82a9a5487f5865c33c1d14470fd7a7077afc53b259d368da28465852b1` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
+| `map/npc-simon-hide.webp` | 西蒙蹲在紫甘藍旁，藏起紙 | 512×768 WebP | 6588 | `f872573f57f18e144d4329833bcac6f5ae75574fff9c0ce4d3e4be9995202499` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
+| `map/npc-parker-yawn.webp` | 帕克蹲在墨車旁，掩嘴呵欠 | 512×768 WebP | 7570 | `06f38aa9b6e98ef783c2d8e6bce0f8147f2dc4c0f9ab2513a6b3857ddd5548c3` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
+| `map/npc-rupert-wait.webp` | 魯伯坐在矮凳，垂手等候 | 512×768 WebP | 12714 | `6d7ef45d10eb91db2aa94bfe5913f2c0d7fbabd5e504806ea48623501fc06bb0` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
+| `map/npc-milo-look.webp` | 米洛趴在沙地，抬眼望人 | 512×768 WebP | 8316 | `6eaa2cb69af65ee0a439608efe1a080b04e8abab3589aad64862ee0b89e89576` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
+| `map/npc-simon-read.webp` | 西蒙蹲在紫甘藍旁，攤開紙 | 512×768 WebP | 6590 | `3b7f528ce297a6920a0fe38475e0f686a2e6bd986fd0f4d6a6ce2cb274e6d8f2` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
+| `map/npc-parker-study.webp` | 帕克蹲在墨車旁，查看墨方 | 512×768 WebP | 7450 | `daaac74ec95b660cbf6a5ea878b91efe2644f44600aa8131aac7228d2ab0d6c7` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
