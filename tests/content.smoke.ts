@@ -2,6 +2,7 @@
 import { voiceLines } from '../scripts/list-voice.ts';
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { timeLimit } from '../src/engine/foe.ts';
 import { gradeSchema, haggleFileSchema, itemFileSchema, publishedQuestions, questionFileSchema, setFileSchema, shopFileSchema, storyChapterSchema } from '../src/content/schema.ts';
 
 describe('smoke：題庫載入', () => {
@@ -68,6 +69,26 @@ describe('smoke：題庫整體', () => {
         .map((q) => `${q.id} → ${q.unitId}`);
     });
     expect(bad).toEqual([]);
+  });
+});
+
+describe('smoke：英語短文、對話與告示', () => {
+  const words = (s: string) => s.match(/[A-Za-z][A-Za-z']*/g)?.length ?? 0;
+  /** 題幹英文字數上限；每分鐘最多要讀幾個字才來得及作答（含選項與思考） */
+  const LIMIT: Record<number, [prompt: number, perMinute: number]> = { 3: [30, 35], 4: [45, 40], 5: [80, 45], 6: [80, 55] };
+  for (const [grade, [most, pace]] of Object.entries(LIMIT)) test(`${grade} 年級：題幹夠短、選項不重複、每個位置都有正解，標準限時讀得完`, () => {
+    const { questions } = questionFileSchema.parse(JSON.parse(readFileSync(`data/questions/english-grade${grade}-reading.json`, 'utf-8')));
+    const spots = [0, 0, 0, 0];
+    for (const q of questions) {
+      const choices = q.choices!, seconds = timeLimit(q.difficulty, q.prompt.length + choices.join('').length, Number(grade))!;
+      spots[q.answer as number]!++;
+      expect(new Set(choices).size, q.id).toBe(4);
+      expect(words(q.prompt), q.id).toBeLessThanOrEqual(most);
+      expect((words(q.prompt) + words(choices.join(' '))) / seconds * 60, q.id).toBeLessThanOrEqual(pace);
+    }
+    expect(Math.min(...spots)).toBeGreaterThanOrEqual(questions.length / 5);
+    const longest = questions.filter((q) => q.choices!.every((c, i) => i === q.answer || c.length < q.choices![q.answer as number]!.length));
+    expect(longest.length / questions.length).toBeLessThan(0.35);
   });
 });
 
