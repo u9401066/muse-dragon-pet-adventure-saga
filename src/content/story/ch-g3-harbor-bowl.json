@@ -59,7 +59,7 @@
     "n04": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "對不起，靠門的那一只不行。我另外替你拿一個新的，你要大的還是小的？",
+      "text": "對不起，靠門的那一只不行。我另外幫你拿一個新的，你要大的還是小的？",
       "en": "Not that one. I will get you a new one. Big or small?",
       "next": "n05"
     },
@@ -86,7 +86,7 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "sad",
-      "text": "沒有，我們家就四個人。可是每天天一黑，我就會多拿一只碗出來。不擺，我心裡就怪怪的。我也說不出為什麼。你們別告訴鄰居，他們會笑我。",
+      "text": "沒有，我們家就四個人。可是每天天一黑，我就會多拿一只碗出來。不擺，我心裡就怪怪的。我也說不出為什麼。你們不要跟鄰居說喔，他們會笑我。",
       "en": "No. We are a family of four. But every night, I take five bowls. Please do not tell anyone.",
       "listen": "family",
       "next": "n09"
@@ -161,7 +161,7 @@
     "d05b": {
       "type": "line",
       "speaker": "dragon",
-      "text": "我本來也這樣想。可是從六歲長到二十二歲，要過十六年，所以畫已經十六歲了。那時候還沒有蒂莉呀！",
+      "text": "我本來也這樣想。可是從六歲長到二十二歲，要過十六年，所以畫已經十六歲了。那時候蒂莉還沒有出生！",
       "en": "Six to twenty-two is sixteen years. Tilly is nine. The picture is older.",
       "listen": "older",
       "next": "d06"
@@ -212,7 +212,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "surprised",
-      "text": "咦，我不記得學過怎麼解這種結呀。大概是騎士團裡有人教過我，我忘記了。",
+      "text": "咦，我不記得學過怎麼解這種結。大概是騎士團裡有人教過我，我忘記了。",
       "en": "I did not know I could do that. Maybe someone showed me.",
       "next": "k06"
     },
@@ -766,6 +766,12 @@
       "type": "ending",
       "endingId": "lamp-at-door",
       "title": "第四只碗",
+      "thought": {
+        "saw": "瑪莎家只有四個人，每天晚上卻擺了五只碗。",
+        "guessed": "蒂莉說，第五只碗當然是她的，畫裡的女孩也是她。",
+        "but": "可是那只碗的碗底刻著四，畫也是她出生以前畫的。",
+        "so": "原來碗是留給阿姨珂拉的。瑪莎忘了名字，卻一直在等她。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -781,6 +787,12 @@
       "type": "ending",
       "endingId": "dinner-at-pier",
       "title": "鐘底下的晚餐",
+      "thought": {
+        "saw": "漢克寫沒有船進港，芬恩卻說那一晚有船。",
+        "guessed": "兩個人一定有一個記錯了，或是沒有說實話。",
+        "but": "可是那晚霧很濃，燈光照不遠，鐘也敲不響。",
+        "so": "原來船停在霧裡，不敢進港。兩個人看到的都是真的。"
+      },
       "rewards": [
         {
           "kind": "coins",
