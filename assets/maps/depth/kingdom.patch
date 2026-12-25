@@ -1,0 +1,92 @@
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index 9f76196..d3e1cbd 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -1,4 +1,5 @@
+ /** 大地圖：在手繪古地圖上走動。圖塊隨鏡頭載入，離開就釋放 */
++import { Landmarks } from '../../../assets/maps/depth/Landmarks.ts';
+ import Phaser from 'phaser';
+ import type { Kingdom, Terrain } from '../../content/schema.ts';
+ import { latLon, paceAt, terrainAt, travel } from '../../engine/map.ts';
+@@ -16,6 +17,7 @@ export interface KingdomInit { kingdom: Kingdom; terrain: Terrain; at: [number,
+ export class KingdomScene extends Phaser.Scene {
+   private d!: KingdomInit;
+   private party!: Party;
++  private landmarks!: Landmarks;
+   private pace = new Pace();
+   private boat!: Phaser.GameObjects.Image;
+   private blank!: Blank;
+@@ -32,6 +34,7 @@ export class KingdomScene extends Phaser.Scene {
+     const { kingdom: k, dpr } = data, s = VIEW;
+     this.cameras.main.setBackgroundColor('#e3cf9f').setZoom(dpr).setBounds(0, 0, k.size[0] * s, k.size[1] * s);
+     this.party = new Party(this, data.at[0] * s, data.at[1] * s, 62, data.still, data.big);
++    this.landmarks = new Landmarks(this, data.places, s, data.still);
+     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.26).setVisible(false);
+     this.blank = new Blank(this, 'kingdom-blank', k.size[0] * s, k.size[1] * s, 20, 0.62);
+     for (const p of data.places) this.add.text(p.at[0] * s, (p.at[1] + 13) * s, p.name, { fontFamily: 'Iansui, serif', fontSize: p.name === k.center.name ? '20px' : '16px', color: p.name === k.center.name ? '#8f2d1b' : '#3a2817', stroke: '#f3e6c4', strokeThickness: 5, resolution: dpr }).setOrigin(0.5, 0).setDepth(90000);
+@@ -40,7 +43,7 @@ export class KingdomScene extends Phaser.Scene {
+     this.cameras.main.centerOn(this.party.x, this.party.y);
+     this.stir();
+     this.stream();
+-    this.events.once('shutdown', () => { for (const key of [...this.tiles.keys()]) this.drop(key); });
++    this.events.once('shutdown', () => { this.landmarks.destroy(); for (const key of [...this.tiles.keys()]) this.drop(key); });
+   }
+
+   private stir(): void {
+@@ -72,6 +75,7 @@ export class KingdomScene extends Phaser.Scene {
+     if (this.textures.exists(key)) this.textures.remove(key);
+   }
+   private stream(): void {
++    this.landmarks.stream(this.party.x, this.party.y);
+     const cam = this.cameras.main, w = cam.width / cam.zoom, h = cam.height / cam.zoom, pad = 260;
+     const [l, t] = [this.party.x - w / 2 - pad, this.party.y - h / 2 - pad];
+     const want = new Set<string>();
+@@ -110,6 +114,7 @@ export class KingdomScene extends Phaser.Scene {
+     const go = this.d.still ? stick : this.pace.toward(stick.x, stick.y, dt), p = travel(terrain, this.party.x / s, this.party.y / s, go.x * v, go.y * v);
+     this.feel(dt, v, p);
+     this.party.moveTo(p.x * s, p.y * s, dt);
++    this.landmarks.update(this.party, dt);
+     const ground = terrainAt(terrain, p.x, p.y), sea = ground === 'b';
+     if (sea && Math.hypot(stick.x, stick.y) > 0.1) {
+       const side = Math.abs(stick.x) >= Math.abs(stick.y), art = `life-boat-${side ? 'side' : stick.y > 0 ? 'front' : 'back'}`;
+diff --git a/src/ui/world/tiles.ts b/src/ui/world/tiles.ts
+index d38f15f..62fc60d 100644
+--- a/src/ui/world/tiles.ts
++++ b/src/ui/world/tiles.ts
+@@ -1,20 +1,20 @@
+ /** 大地圖 4 × 4 圖塊（docs/world-map.md）；由建置工具打包，不外連 */
+-import t00 from '../../../assets/maps/kingdom/00.webp';
+-import t01 from '../../../assets/maps/kingdom/01.webp';
+-import t02 from '../../../assets/maps/kingdom/02.webp';
+-import t03 from '../../../assets/maps/kingdom/03.webp';
+-import t10 from '../../../assets/maps/kingdom/10.webp';
+-import t11 from '../../../assets/maps/kingdom/11.webp';
+-import t12 from '../../../assets/maps/kingdom/12.webp';
+-import t13 from '../../../assets/maps/kingdom/13.webp';
+-import t20 from '../../../assets/maps/kingdom/20.webp';
+-import t21 from '../../../assets/maps/kingdom/21.webp';
+-import t22 from '../../../assets/maps/kingdom/22.webp';
+-import t23 from '../../../assets/maps/kingdom/23.webp';
+-import t30 from '../../../assets/maps/kingdom/30.webp';
+-import t31 from '../../../assets/maps/kingdom/31.webp';
+-import t32 from '../../../assets/maps/kingdom/32.webp';
+-import t33 from '../../../assets/maps/kingdom/33.webp';
++import t00 from '../../../assets/maps/depth/walk/00.webp';
++import t01 from '../../../assets/maps/depth/walk/01.webp';
++import t02 from '../../../assets/maps/depth/walk/02.webp';
++import t03 from '../../../assets/maps/depth/walk/03.webp';
++import t10 from '../../../assets/maps/depth/walk/10.webp';
++import t11 from '../../../assets/maps/depth/walk/11.webp';
++import t12 from '../../../assets/maps/depth/walk/12.webp';
++import t13 from '../../../assets/maps/depth/walk/13.webp';
++import t20 from '../../../assets/maps/depth/walk/20.webp';
++import t21 from '../../../assets/maps/depth/walk/21.webp';
++import t22 from '../../../assets/maps/depth/walk/22.webp';
++import t23 from '../../../assets/maps/depth/walk/23.webp';
++import t30 from '../../../assets/maps/depth/walk/30.webp';
++import t31 from '../../../assets/maps/depth/walk/31.webp';
++import t32 from '../../../assets/maps/depth/walk/32.webp';
++import t33 from '../../../assets/maps/depth/walk/33.webp';
+
+ export const KINGDOM_TILES: readonly (readonly string[])[] = [
+   [t00, t01, t02, t03], [t10, t11, t12, t13], [t20, t21, t22, t23], [t30, t31, t32, t33],
