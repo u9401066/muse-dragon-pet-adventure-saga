@@ -322,8 +322,8 @@
     "n03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "可是燈還溫溫的，他剛剛一定還坐在這裡看。他每天都說不要看，每天又都忍不住打開！",
-      "en": "But the lamp is warm. He opens the book every day.",
+      "text": "可是燈還溫溫的，他剛剛一定還坐在這裡看。我猜，他每天都說不要看，每天又忍不住打開！",
+      "en": "But the lamp is warm. I think he opens the book every day.",
       "listen": "warm",
       "next": "n03b"
     },
