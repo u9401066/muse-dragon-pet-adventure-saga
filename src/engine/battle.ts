@@ -16,10 +16,10 @@ export const SLASH_BASE: Record<Difficulty, number> = { 1: 10, 2: 18, 3: 30 };
 export const BREATH_BASE: Record<DragonStage, number> = {
   egg: 0,
   hatchling: 15,
-  juvenile: 30,
-  young: 55,
-  adult: 90,
-  ancient: 140,
+  juvenile: 34,
+  young: 62,
+  adult: 100,
+  ancient: 155,
 };
 
 export interface SlashInput {
@@ -45,7 +45,7 @@ export function slashDamage(input: SlashInput): number {
 
 export interface BreathInput {
   stage: DragonStage;
-  /** 當前學科熟練度 0–100 */
+  /** 這種氣息的力道 0–100（breath.ts 的 forceOf） */
   mastery: number;
   hunger: number;
   /** 龍的等級；沒給就用這一階段剛開始的數字 */

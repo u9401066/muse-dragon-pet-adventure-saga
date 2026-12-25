@@ -58,6 +58,29 @@ export const questionFileSchema = z.object({
 
 export type QuestionFile = z.infer<typeof questionFileSchema>;
 
+const heardWord = z.union([z.tuple([z.string().min(1), z.string().min(1)]), z.tuple([z.string().min(1), z.string().min(1), z.string().min(1)])]);
+/** 聽過的海語（src/content/heard）：從劇本裡挑出來、逐句看過的英文句子，一個年級一檔 */
+export const heardFileSchema = z.object({
+  grade: z.union([z.literal(3), z.literal(5)]),
+  lines: z.array(z.object({
+    /** 編號寫進題號，定了就不改；刪掉的號碼不再用 */
+    n: z.number().int().min(1).max(9999),
+    /** 出處：劇本/節點 */
+    at: z.string().regex(/^[a-z0-9-]+\/\w+$/),
+    en: z.string().min(1),
+    zh: z.string().min(1),
+    /** 考的字：英文、字義；這一句的中文說法和字義不同時，再寫第三欄 */
+    w: heardWord,
+    /** 三個誘答字，寫法相同；換進句子裡也要通順 */
+    x: z.array(heardWord).length(3),
+    /** 三種排錯的字序：錯的種類、放錯的是第幾個字，接著是字序（36 進位） */
+    o: z.array(z.string().regex(/^[apdntqvsb][0-9a-z]+$/)).length(3).optional(),
+  })).min(1),
+});
+export type HeardFile = z.infer<typeof heardFileSchema>;
+export type HeardLine = HeardFile['lines'][number];
+export type HeardWord = HeardLine['w'];
+
 /** 只取 published 題進遊戲（draft 排除） */
 export function publishedQuestions(file: QuestionFile): Question[] {
   return file.questions.filter((q) => q.status === 'published');
@@ -95,6 +118,10 @@ export type ReadingQuestion = z.infer<typeof readingQuestionSchema>;
 
 /** 英文配音與聽寫字（docs/english-voice.md） */
 const voiced = { en: z.string().min(1).optional(), listen: z.string().min(1).optional() };
+
+/** 想法的腳印（docs/first-principles.md）：看見什麼、先猜什麼、哪裡對不上、原來怎麼回事 */
+const thoughtSchema = z.object({ saw: z.string().min(6).max(48), guessed: z.string().min(6).max(48), but: z.string().min(6).max(48), so: z.string().min(6).max(48) });
+export type Thought = z.infer<typeof thoughtSchema>;
 
 const storyNodeSchema = z.discriminatedUnion('type', [
   z.object({
@@ -187,6 +214,7 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     type: z.literal('ending'),
     endingId: z.string().min(1),
     title: z.string().min(1),
+    thought: thoughtSchema.optional(),
     rewards: z.array(effectSchema).optional(),
   }),
 ]);
@@ -258,18 +286,41 @@ export const READING_RULES: Record<number, { min: number; max: number; questions
   6: { min: 700, max: 1300, questions: 5 },
   7: { min: 800, max: 1600, questions: 5 },
 };
+/** 海語讀物（編號 s 開頭）的篇幅以英文字數計 */
+export const SEA_RULES: Record<number, { min: number; max: number; questions: number }> = { 3: { min: 45, max: 80, questions: 4 }, 5: { min: 100, max: 180, questions: 5 } };
+export const isSea = (r: { readingId: string }): boolean => r.readingId.startsWith('s');
+export const englishWords = (s: string): number => s.match(/[A-Za-z0-9]+(?:['’][A-Za-z]+)*/g)?.length ?? 0;
+const HAN = /[\u3400-\u9fff]/;
 const OUT_OF_WORLD = ['學科', '年級', '單元', '關卡', 'Boss', '小朋友', '同學們', '手機', '電腦', '火車', '電燈', '警察', '先生', '燈籠', '竹簡', '毛筆', '玉米', '馬鈴薯', '番茄', '辣椒', '上帝', '教堂', '聖誕'];
 
 /** 只有東方書信可以用的詞 */
 const EAST_ONLY = new Set(['先生', '燈籠', '竹簡', '毛筆']);
 
+type Bad = (message: string, ...path: (string | number)[]) => void;
+/** 海語讀物多出來的規矩（docs/reading.md「海語讀物」） */
+function checkSea(r: { grade: number; text: string; translation?: string | undefined; glossary: readonly unknown[]; questions: readonly ReadingQuestion[] }, bad: Bad): void {
+  const flat = (s: string) => s.replace(/\s+/g, ' ').toLowerCase(), text = flat(r.text);
+  if (HAN.test(r.text)) bad('海語讀物的正文只寫英文', 'text');
+  if (r.glossary.length < 4) bad('海語讀物的釋義至少 4 個', 'glossary');
+  if (r.translation && r.translation.split('\n\n').length !== r.text.split('\n\n').length) bad('中文對照的段落數要和英文一樣', 'translation');
+  const asked = r.questions.filter((q) => !HAN.test(q.prompt)).length;
+  if (r.grade === 3 ? asked > 0 : asked * 2 < r.questions.length) bad(r.grade === 3 ? '三年級的題目用中文問' : '五年級至少一半的題目用英文問', 'questions');
+  r.questions.forEach((q, i) => {
+    if (!HAN.test(q.explanation)) bad('解說用中文寫', 'questions', i, 'explanation');
+    const quoted = [...q.explanation.matchAll(/“([^”]*[A-Za-z][^”]*)”/g)].map((m) => flat(m[1]!));
+    if (!quoted.length) bad('解說要引用英文原句，用 “ ” 括起來', 'questions', i, 'explanation');
+    for (const s of quoted) if (!text.includes(s) && !text.includes(s.replace(/[.,!?]$/, ''))) bad(`解說引用的句子不在文章裡：${s}`, 'questions', i, 'explanation');
+  });
+}
+
 export const readingSchema = z
   .object({
-    /** r＝洛恩的文字；e＝雁歸驛的東方書信（docs/east-letters.md） */
-    readingId: z.string().regex(/^[re][3-7]-\d{3}$/),
+    /** r＝洛恩的文字；e＝雁歸驛的東方書信（docs/east-letters.md）；s＝海民的海語 */
+    readingId: z.string().regex(/^[res][3-7]-\d{3}$/),
     grade: z.number().int().min(3).max(7),
     genre: z.enum(['tale', 'letter', 'record', 'guide', 'notice', 'ballad', 'bestiary', 'debate']),
-    title: z.string().min(1).max(16),
+    /** 中文最多 16 字；海語最多 32 個字母 */
+    title: z.string().min(1).max(32),
     /** 在哪裡找到它：給玩家看的一句話 */
     found: z.string().min(1).max(40),
     source: z.discriminatedUnion('kind', [
@@ -277,6 +328,8 @@ export const readingSchema = z
       z.object({ kind: z.literal('public-domain'), work: z.string().min(1), author: z.string().min(1), note: z.string().min(1) }),
     ]),
     text: z.string().min(1),
+    /** 海語讀物的中文對照，段落和 text 一一對應。答完題目才看得到 */
+    translation: z.string().min(1).optional(),
     glossary: z.array(z.object({ word: z.string().min(1), meaning: z.string().min(1) })).min(2).max(8),
     questions: z.array(readingQuestionSchema),
     /** draft 只存在 repo；verified 才會進遊戲 */
@@ -284,17 +337,21 @@ export const readingSchema = z
   })
   .superRefine((r, ctx) => {
     const bad = (message: string, ...path: (string | number)[]) => ctx.addIssue({ code: 'custom', path, message });
-    const rule = READING_RULES[r.grade]!, size = r.text.replace(/\s/g, '').length;
+    const sea = isSea(r), rule = (sea ? SEA_RULES : READING_RULES)[r.grade], size = sea ? englishWords(r.text) : r.text.replace(/\s/g, '').length;
+    if (!rule) return bad('海語讀物目前只有三年級和五年級', 'grade');
     if (r.readingId[1] !== String(r.grade)) bad('編號的年級與 grade 不符', 'readingId');
     if (size < rule.min || size > rule.max) bad(`${r.grade} 年級篇幅應為 ${rule.min}–${rule.max} 字，目前 ${size} 字`, 'text');
     if (r.questions.length !== rule.questions) bad(`${r.grade} 年級應有 ${rule.questions} 題`, 'questions');
     for (const w of OUT_OF_WORLD) if (!(r.readingId.startsWith('e') && EAST_ONLY.has(w)) && (r.text.includes(w) || r.title.includes(w))) bad(`出現不合世界觀的詞「${w}」`, 'text');
-    for (const g of r.glossary) if (!r.text.includes(g.word)) bad(`釋義詞「${g.word}」不在文本中`, 'glossary');
+    for (const g of r.glossary) if (!(sea ? new RegExp(`\\b${g.word}\\b`, 'i').test(r.text) : r.text.includes(g.word))) bad(`釋義詞「${g.word}」不在文本中`, 'glossary');
     const levels = r.questions.map((q) => q.level), need = r.grade >= 5 ? ['infer', 'interpret', 'evaluate'] : ['retrieve', 'infer', 'interpret'];
     for (const l of need) if (!levels.includes(l as (typeof levels)[number])) bad(`缺少 ${l} 層次的題目`, 'questions');
     r.questions.forEach((q, i) => { if (q.id !== `read-${r.readingId}-${i + 1}`) bad(`題號應為 read-${r.readingId}-${i + 1}`, 'questions', i, 'id'); });
-    // 正解明顯最長會被猜到：全篇最多一題
-    const obvious = r.questions.filter((q) => { const n = q.choices.map((c) => c.length), own = n[q.answer]!; return n.every((x, i) => i === q.answer || own >= x + 4); });
+    if (!sea && r.title.length > 16) bad('標題最多 16 字', 'title');
+    if (sea !== !!r.translation) bad('海語讀物要有中文對照，其他讀物不用', 'translation');
+    if (sea) checkSea(r, bad);
+    // 正解明顯最長會被猜到：全篇最多一題。英文選項一個字母窄，差到 12 個才算
+    const obvious = r.questions.filter((q) => { const gap = q.choices.every((c) => !HAN.test(c)) ? 12 : 4, n = q.choices.map((c) => c.length), own = n[q.answer]!; return n.every((x, i) => i === q.answer || own >= x + gap); });
     if (obvious.length > 1) bad('太多題的正解明顯比其他選項長，容易猜中', 'questions');
   });
 export type Reading = z.infer<typeof readingSchema>;
@@ -497,7 +554,11 @@ export type ZoneObject = Zone['objects'][number] & { /** 遊戲中才加上：�
 
 // ── 託付：支線（docs/story-format.md）──────────────────────────
 
+/** 手札小註：用現在的話說出這個故事在臺灣的真實原型。sources 給審稿看，不顯示給孩子 */
+const remarkSchema = z.object({ title: z.string().min(1).max(16), text: z.string().min(60).max(420), sources: z.array(z.string().url()).min(1) });
+
 /** 一條一檔 JSON（src/content/quests/<questId>.json）；劇本節點與主線相同 */
+
 export const questSchema = z
   .object({
     /** q＝支線；m＝主線第二幕以後，同一個地點的故事接著往下走 */
@@ -508,6 +569,8 @@ export const questSchema = z
     curriculum: curriculumSchema.min(1),
     /** main 主線、greywater 灰渡的人、daily 尋常日子、companion 夥伴與龍 */
     thread: z.enum(['main', 'greywater', 'daily', 'companion']),
+    /** 臺灣原型的故事才有 */
+    remark: remarkSchema.optional(),
     /** 主線的第幾幕；第一幕寫在 story/ */
     act: z.number().int().min(2).max(6).optional(),
     status: z.enum(['draft', 'published']),
@@ -595,6 +658,17 @@ export const roadTraceSchema = z.object({
 export const roadTraceFileSchema = z.object({ traces: z.array(roadTraceSchema).min(1) });
 export type RoadTrace = z.infer<typeof roadTraceSchema>;
 
+/** 大道旁的觀察牌（src/content/maps/kingdom-waysides.json）。at 是路上讀得到牌子的位置，art 是圖的落腳點，都是全圖座標 */
+export const waysideFileSchema = z.object({ waysides: z.array(z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/), name: z.string().min(1).max(10), region: z.string().min(1), grade: z.number().int().min(3).max(7),
+  at: z.tuple([z.number(), z.number()]), art: z.tuple([z.number(), z.number()]),
+  /** 圖有幾公尺高；null 是畫在木牌上，小動物才不會畫得跟人一樣大 */
+  tall: z.number().positive().nullable(),
+  /** 走近時讀到的字，不出現臺灣的真實地名；note 是讀完後的手札小註，source 給審稿看 */
+  look: z.string().min(1).max(120), note: z.string().min(1).max(120), source: z.string().url(),
+})).min(1) });
+export type Wayside = z.infer<typeof waysideFileSchema>['waysides'][number];
+
 // ── 長路上的路邊故事（docs/long-roads.md）──────────────────────
 
 /** 一條長路有幾個路口 */
@@ -618,8 +692,7 @@ export const roadTaleSchema = z
     cast: castSchema,
     startNode: z.string().min(1),
     nodes: z.record(z.string(), storyNodeSchema),
-    /** 手札小註：用現在的話說出這個故事在臺灣的真實原型。sources 給審稿看，不顯示給孩子 */
-    remark: z.object({ title: z.string().min(1).max(16), text: z.string().min(60).max(420), sources: z.array(z.string().url()).min(1) }),
+    remark: remarkSchema,
   })
   .superRefine((t, ctx) => {
     checkNodes(t, ctx);

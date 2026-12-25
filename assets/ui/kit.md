@@ -31,8 +31,36 @@ import { XPBar, VitalBar, LevelUp, StarRow, LootCard, QuestBanner, SaveMark } fr
 - 星星放在 `BattlePanel.tsx` 的 `.status` 計時器前。傳入前後顆數及是否有可用的技能 `ready`，費用和出招時機由引擎處理。
 - 升級、掉落放進可捲動的結算區。每次升級換一個事件 `key`。點擊或 1.42 秒後會收起並呼叫一次 `onClose`，保留常駐結算文字方便重讀。物品按清單順序顯示前三件，其餘按清單列數統計。頭像和物品圖都傳已解析的網址。
 - 任務橫幅放在原任務提示的欄位，三種狀態為 `accepted`、`progress`、`completed`。對話期間由宿主暫緩顯示，避免和對話框搶空間。存檔記號放在存檔文字原位，每次寫入換 `key` 可重播。
-- 元件都跟著版面排開。小螢幕保留題目、選項與搖桿原位，戰鬥作答時不插入橫幅。系統開啟「減少動態效果」或外層套用 `c17-still` 時，直接呈現結果。
+- 元件都跟著版面排開。小螢幕保留題目、選項與底部列原位，戰鬥作答時不插入橫幅。系統開啟「減少動態效果」或外層套用 `c17-still` 時，直接呈現結果。
 
 ## 更新展示頁
 
 執行 `bun assets/ui/gallery.tsx` 以同一套元件產出靜態頁，再執行 `bun test ./assets/ui/kit.smoke.ts`。展示圖沿用現有的場景、物品、立繪與字型，金屬槽、蠟封與羽毛筆均由樣式或行內向量繪製。
+
+## 裝備與旅程
+
+第二批同樣從 `kit.tsx` 匯入，樣式包含在已載入的 `kit.css`。展示頁「裝備與旅程」列出所有狀態，連對、路砧與章節可分別重播。圖檔一律傳已解析的網址，元件不會額外要求下載。
+
+```tsx
+import { AnvilWork, BuffIcon, ChapterCard, Combo, CompareMark, ItemFrame, Loading } from '../../assets/ui/kit.tsx'
+
+<ItemFrame state="engraved" name={item.name}><ItemIcon item={item}/></ItemFrame>
+<CompareMark state="better"/>
+<BuffIcon state="ember"/>
+<Combo key={eventId} count={3}/>
+<AnvilWork key={eventId} action="polish" anvil={anvilUrl}/>
+<ChapterCard chapter="岔路旅店" act="第六支路標" landmark={innUrl}/>
+<Loading proverb={proverb} dragonSide={dragonUrl}/>
+```
+
+| 元件 | 接法 |
+|---|---|
+| `ItemFrame` | 放入 `.item` 首欄，包住原有的 `ItemIcon` 或 `img`。平常 `plain` 方框、打磨 `polished` 削角、刻銘 `engraved` 盾尖、詛咒 `cursed` 棘齒、當地 `local` 圓徽。預設 44px，大圖可在父層設定 `--c17-item-size`。 |
+| `CompareMark` | 同欄位裝備比較，由宿主傳入 `better`、`worse`、`same`。空位或無法直接比較時不放。 |
+| `BuffIcon` | 32×32，餘燼 `ember`、夥伴幫忙 `friend`、肚子餓 `hungry`、吃飽 `full`、詛咒 `curse`。在旅伴牌現有圖欄或開戰說明旁使用，不另佔地圖上的操作區。 |
+| `Combo` | 只傳 2、3、5。放在 `.battle` 的直接子層，作答演出時掛上，演出結束時移除。徽章置於戰場內，不攔截觸控。 |
+| `AnvilWork` | `polish` 打磨、`engrave` 刻銘。確認動作成功後與 `clang` 同時開始，三次接觸在 0、320、640 毫秒。使用 `map/prop-road-anvil.webp`，一秒後保留靜態結果，重播時換 `key`。 |
+| `ChapterCard` | 放在有高度的獨立頁內，由宿主負責前進。地標用 `maps/depth/<地點>.webp` 的透明建築圖。 |
+| `Loading` | 使用 `map/dragon-side.webp` 原尺寸與腳底留白。預設畫墨線地圖，有已載入的地圖分塊可傳 `mapTile`。諺語由劇本傳入。 |
+
+兩種整頁內容都在換場時使用，不與作答或搖桿併排。開啟減少動態或加上 `c17-still` 時，章節文字、路砧與幼龍都會直接顯示靜態畫面。元件不播放聲音，存檔、前進與按鈕狀態不依賴動畫結束事件。

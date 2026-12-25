@@ -11,7 +11,7 @@ const paving = [
 ];
 
 /** 城前鋪面順著既有道路收邊。石板和磨損烘進地磚，不增加每幀物件。 */
-export interface Entrance { x: number; y: number; doorX: number; doorY: number }
+export interface Entrance { x: number; y: number; doorX: number; doorY: number; base?: { x: number; y: number; width: number } }
 export function court(g: CanvasRenderingContext2D, { x, y, doorX, doorY }: Entrance, realm: Realm) {
   const dry = (a: number, b: number) => realm.dryLand(a / SCALE, b / SCALE, .24);
   if (!dry(x, y)) return;
@@ -67,25 +67,28 @@ export function court(g: CanvasRenderingContext2D, { x, y, doorX, doorY }: Entra
       earth.addColorStop(0, dirt + '99'); earth.addColorStop(.55, dirt + '56'); earth.addColorStop(1, dirt + '00');
       g.fillStyle = earth; g.fillRect(p.x - 51, p.y - 51, 102, 102);
     }
-    // 10–18 像素一塊，約 31–56 公分。每塊石板的縫隙、磨損、埋進土裡的深度不同。
-    for (let j = 0; j + 1 < path.length; j++) {
-      const t = j / (path.length - 1), p = path[j]!, q = path[j + 1]!;
-      g.save(); g.translate(p.x, p.y); g.rotate(Math.atan2(q.y - p.y, q.x - p.x));
-      for (let i = -3; i <= 3; ++i) {
-        const n = sample(x + i, y + j, 11), wear = sample(i, j, x);
-        const edge = Math.abs(i) / 3;
-        if (wear < edge ** 3 * .79 || t + wear < .31) continue;
-        const u = (n - .5) * 3, v = (i + (j % 2 ? .25 : -.25)) * 14;
-        const long = 11 + wear * 5;
-        g.globalAlpha = Math.min(.94, .45 + n * .51 + t * .3) * (1 - edge * .52) * Math.min(1, .22 + t * 3);
-        g.beginPath(); g.moveTo(u - 4, v + 2); g.lineTo(u - 3, v - 4);
-        g.lineTo(u + 3, v - 5); g.lineTo(u + 5, v + long - 8);
-        g.lineTo(u + 2, v + long - 5); g.lineTo(u - 3, v + long - 6); g.closePath();
-        g.fillStyle = colors[Math.floor(n * colors.length)]!;
-        g.fill(); g.lineWidth = 1; g.strokeStyle = '#4233268a'; g.stroke();
-        g.fillStyle = '#fff6d875'; g.fillRect(u - 2, v - 4, 5, 1);
+    // 依世界座標砌石，不隨轉角放射旋轉。每排錯開半磚，往土路逐漸磨散。
+    const lo = Math.min(0, dx) - 56, hi = Math.max(0, dx) + 56;
+    for (let row = Math.floor((dy - 10) / 8); row <= 6; row++) {
+      for (let col = Math.floor(lo / 15); col * 15 < hi; col++) {
+        const noise = (seed: number) => sample(x + col, y + row, seed);
+        const u = col * 15 + (row & 1) * 7 + noise(1) * 3, v = row * 8 + noise(2) * 2;
+        let best = Infinity, along = 0;
+        for (let j = 0; j < path.length; j++) {
+          const p = path[j]!, d = (p.x - u) ** 2 + (p.y - v) ** 2;
+          if (d < best) { best = d; along = j / Math.max(1, path.length - 1); }
+        }
+        const wear = Math.sqrt(best) / 43 + (1 - along) * .48;
+        if (wear + .52 * noise(3) > 1.12 || !dry(x + u, y + v)) continue;
+        const w = 4.5 + noise(4) * 2.7;
+        g.globalAlpha = Math.min(.97, 1.1 - .76 * wear);
+        g.beginPath(); g.moveTo(u - w, v - 2); g.lineTo(u + w - 2, v - 3);
+        g.lineTo(u + w, v); g.lineTo(u + w - 1, v + 3);
+        g.lineTo(u - w + 2, v + 3); g.lineTo(u - w, v + 1); g.closePath();
+        g.fillStyle = colors[Math.floor(noise(5) * colors.length)]!;
+        g.fill(); g.lineWidth = 1; g.strokeStyle = '#392b20ac'; g.stroke();
+        g.fillStyle = '#fff6d899'; g.fillRect(u - w + 1, v - 2, w * 1.45, 1);
       }
-      g.restore();
     }
   }
   g.restore();

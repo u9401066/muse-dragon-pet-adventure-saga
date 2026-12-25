@@ -8,7 +8,9 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   老西奧: 'st-banyan-market', 朗納: 'st-melon-sandbar', 約拿: 'jonah', 莫伊拉: 'st-long-net-beach', 賣鍋人: 'pot-seller', 奧菲婆婆: 'st-oyster-racks', 葛倫: 'glen', 費南: 'st-spoonbill-marsh', 菈菈: 'lala', 麥斯: 'st-turtle-back-isle', 尼克: 'nick', 傑克: 'st-free-tea', 烤串奶奶: 'st-lantern-market', 凱西: 'casey',
   // 小站的人（docs/stations.md）
   賈斯伯: 'st-thousand-steps', 佐伊: 'st-swaying-bridge', 艾伯特: 'st-cloud-sea-hut', 梅爾文: 'st-flower-carts', 艾格妮婆婆: 'st-jelly-well', 裘德: 'st-covered-walk', 芭芭拉奶奶: 'st-persimmon-racks', 瑪歌: 'st-gold-lily-slope', 亨利: 'st-switchback', 庫伯: 'st-smoking-vale', 史坦: 'st-seashell-pass', 威瑪: 'st-green-bamboo', 凱特: 'st-oldest-tree', 達芙: 'st-walled-garden', 魯道: 'st-marble-gorge', 歐嘉: 'st-lights-out-hill', 崔佛: 'st-hundred-ponds', 寶拉: 'st-ox-sugar-mill', 喬治: 'st-moon-gullies', 溫斯頓: 'st-hanging-pencils', 克萊兒: 'st-dark-beach', 維吉爾: 'st-seven-storey-light',
-  畢格: 'bigg', 珀兒: 'pearl', 泰德: 'ted', 布魯諾: 'bruno', 埃文: 'evan-carver', 圖莉: 'tully', 伊妲: 'ida', 老漁夫: 'old-fisher', 海莉: 'hailey', 托維: 'tovi', 庫諾: 'kuno', 伊沃: 'ivo', 梅格: 'meg', 培林: 'perrin', 烏拉婆婆: 'ulla', 洛克: 'locke', 石堆犬: 'cairn-hound-restored', 守台階的空盔甲: 'hollow-armor-blank', 守山路的空盔甲: 'hollow-armor-restored', 溼溼的石頭: 'gate-gargoyle-blank', 小石像鬼: 'gate-gargoyle-restored', 麗莎: 'lisa', 里昂: 'leon', 泰德的女兒: 'ted-girl',
+  // 三燈港的海民一家（docs/npc-list.md）
+  瑪露: 'malu', 托比: 'toby', 不肯走的驢子: 'lost-courier-horse-restored', 比司吉: 'lost-courier-horse-restored',
+  畢格: 'bigg', 珀兒: 'pearl', 泰德: 'ted', 布魯諾: 'bruno', 埃文: 'evan-carver', 圖莉: 'tully', 伊妲: 'ida', 老漁夫: 'old-fisher', 海莉: 'hailey', 托維: 'tovi', 庫諾: 'kuno', 伊沃: 'ivo', 梅格: 'meg', 培林: 'perrin', 烏拉婆婆: 'ulla', 洛克: 'locke', 石堆犬: 'cairn-hound-restored', 守臺階的空盔甲: 'hollow-armor-blank', 守山路的空盔甲: 'hollow-armor-restored', 溼溼的石頭: 'gate-gargoyle-blank', 小石像鬼: 'gate-gargoyle-restored', 麗莎: 'lisa', 里昂: 'leon', 泰德的女兒: 'ted-girl',
   奧登: 'auden', 守塔的老奶奶: 'wind-granny', 安塞: 'anse', 妮妲: 'nida', 哈根: 'hagen', 佛列: 'fred', 哥文: 'gowen', 尤安: 'euan', 尤安的母親: 'euan-mother', 多姆: 'dom', 補衣服的女人: 'ribbon-woman', 船長: 'captain', 朵兒: 'dorrie', 比爾: 'bill', 海菈: 'hella', 里歐: 'leo', 愛爾莎: 'elsa', 柯莉: 'corly', 擺渡人: 'ferryman', 哈爾: 'hal', 羅恩: 'ron', 席拉: 'sheila', 老狗: 'old-dog',
   鹽販: 'salt-peddler', 亞倫: 'aaron', 巴洛: 'barlow', 黛絲: 'daisy', 威利: 'willy',
   湯瑪: 'thomas', 葛蘭: 'glenn', 巴特: 'bart', 芬恩: 'finn', 燭匠: 'clerk', 蘿絲: 'rose', 小布: 'boy', 米菈: 'mira',
@@ -34,7 +36,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   愛瑪: 'emma', 朵琳: 'doreen', 康拉: 'conrad', 喬恩: 'jorn', 裴利: 'perry', 海妲: 'haida', 魯伯: 'rupert', 米洛: 'milo', 康納: 'conner', 安芙: 'anfe', 奇普: 'chip', 瓊安: 'joan', 艾利: 'eli', 圖克: 'took', 西蒙: 'simon', 索恩: 'thorne', 帕克: 'parker', 華特: 'walter',
   抱著菜葉的老樹人: 'old-treant-blank', 蹲在水邊的老樹人: 'old-treant-blank', 老樹人: 'old-treant-restored', 空盔甲: 'hollow-armor-restored', 池邊的老樹人: 'old-treant-restored', 守著椅子的空盔甲: 'hollow-armor-blank', 習字帖的書頁: 'loose-page-restored', 印章盒: 'chest-mimic-restored',
   珮娜: 'pena', 甘特: 'gant', 梅寶: 'maybel', 歐德: 'oddo', 塔比: 'tabby', 布洛: 'brolo', 傑洛: 'jarro', 尤恩: 'ewan', 海蒂: 'heidi', 杜恩: 'duen', 芮塔: 'rita', 艾德溫: 'edwin', 珀西: 'percy', 赫伯: 'herbert', 諾曼: 'norman', 菲比: 'phoebe', 蘿達: 'rhoda', 柯琳: 'colleen',
-  樹林邊的老太太: 'rita', 掉了字的飛龍: 'parchment-wyvern-blank', 送信的飛龍: 'parchment-wyvern-restored', 蓋著紅布的獎盃: 'tankard-imp-blank', 獎盃小妖: 'tankard-imp-restored',
+  樹林邊的老太太: 'rita', 樹林邊的老奶奶: 'rita', 掉了字的飛龍: 'parchment-wyvern-blank', 送信的飛龍: 'parchment-wyvern-restored', 蓋著紅布的獎盃: 'tankard-imp-blank', 獎盃小妖: 'tankard-imp-restored',
   蓋柏: 'gabor', 嘉黛: 'gada', 裘莎: 'jossa', 雅妮: 'yanni', 包曼: 'bauman',
   巴斯汀: 'bastin', 伊爾莎: 'ilsa', 歐登: 'odden', 塔維: 'tavi', 葛溫: 'gwen',
   荷塔: 'hetta', 阿爾多: 'aldo', 麥隆: 'myron', 埃米爾: 'emil', 瑟琳: 'serin', 雷米: 'remy', 碧翠: 'beatrix', 荷莉: 'holly', 哈康: 'haakon', 法比安: 'fabian',
@@ -46,8 +48,10 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   維克: 'vick', 露比: 'ruby', 桑德: 'sander', 愛琳: 'aileen', 伊迪絲: 'edith',
   黛博: 'deb', 琪拉: 'kira', 看鍋婆婆: 'medi', 小下午: 'little-afternoon', '叫 Wait 的羊': 'little-afternoon',
   頭上有床單的老樹: 'old-treant-blank', 打轉的信使馬: 'lost-courier-horse-blank', 哈根的杯子: 'tankard-imp-blank', 三疊杯: 'tankard-imp-restored', 湯匙上的墨點: 'ink-wraith-blank', 寶箱怪: 'chest-mimic-blank',
-  莉茲: 'liz', 洛可: 'rocco', 卡洛: 'carlo', 萊諾: 'laino', 伊蒂: 'edie', 梅荻: 'medi', 杜克: 'duke', 培里: 'pelly', 歐拉: 'ola', 巴納比: 'barnaby', 黑衣: 'black-coat', 歐茲: 'ozzie', 葛列格: 'greg',
+  莉茲: 'liz', 洛可: 'rocco', 卡洛: 'carlo', 萊諾: 'laino', 伊蒂: 'edie', 梅荻: 'medi', 杜克: 'duke', 培里: 'pelly', 歐拉: 'ola', 巴納比: 'barnaby', 黑衣: 'black-coat', 歐茲: 'ozzie', 葛列格: 'greg', 溫蒂: 'wendy', 山姆: 'sam',
   莎妲: 'sada', 蕾妮: 'laney', 德魯: 'drew', 伊娜: 'ina', 瑟芙: 'seve', 奧本: 'auburn',
+  諾亞: 'noah', 桃樂: 'dolly', 提歐: 'theo',
+  敏蒂: 'mindy', 彼得: 'peter', 晾衣繩後的男孩: 'peter', 約瑟: 'joseph', 蘇菲: 'sophie',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
 /** 沒有這個表情時，依序改用相近的 */
@@ -63,7 +67,7 @@ export const portraitOf = (code: string, expr = 'neutral'): string | undefined =
 /** 劇本裡的說話者 → 立繪代號。用通用小人登場的人一定要查名字，免得兩個人共用一張臉 */
 export const faceOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => { if (/-(blank|restored)$/.test(speaker)) return speaker; /* 失名者用自己戰鬥前後的圖 */ const name = cast?.[speaker]; return name ? PEOPLE[name] ?? '' : speaker; };
 
-/** 劇情插圖：assets/scenes/<章節編號>--<節點>.webp。小說頁、閱讀、旁白與台詞都能放，沒有圖就只顯示文字 */
+/** 劇情插圖：assets/scenes/<章節編號>--<節點>.webp。小說頁、閱讀、旁白與臺詞都能放，沒有圖就只顯示文字 */
 /** 分支結尾共用構圖，將來有單獨插圖時優先使用。 */
 const shared: Record<string, string> = {
   'w3-roots-at-the-door--t3': 'w3-roots-at-the-door--h3',

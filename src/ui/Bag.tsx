@@ -25,7 +25,7 @@ import stone from '../../assets/items/pack/art/stone.webp';
 export const SLOT_NAME: Record<Slot, string> = { weapon: '劍', shield: '盾', helm: '頭盔', armor: '鎧甲', gloves: '手套', boots: '靴子', belt: '腰帶', charm: '飾品', ring: '戒指', cape: '披風', bell: '鈴', crest: '額飾' };
 const TABS = [['gear', '裝備'], ['food', '食物'], ['tool', '用品'], ['decor', '擺設'], ['material', '材料'], ['keepsake', '見聞']] as const;
 const USE = { hint: '喚名時使用，劃掉一個錯誤選項。', heal: '喚名時使用，恢復 40 點體力。', home: '立刻回到長明城。' } as const;
-const EMPTY = { gear: '沒有收著的裝備。商店、箱子和幫助過的人，都可能給你一件。', tool: '行囊裡沒有旅途用品。', food: '乾糧袋是空的。', decor: '還沒有擺設。擺出來的東西會出現在龍巢裡。', material: '還沒有材料。想起名字的對手，會留下一點東西給你。', keepsake: '還沒有撿到什麼。旅途上多翻翻、多看看。' } as const;
+const EMPTY = { gear: '沒有收著的裝備。商店、箱子和幫助過的人，都可能給你一件。', tool: '行囊裡沒有旅途用品。', food: '乾糧袋是空的。', decor: '還沒有擺設。擺出來的東西會出現在龍巢裡。', material: '還沒有材料。想起名字的對手，會留下一點東西給你。', keepsake: '還沒有撿到什麼。在路上多找一找、多看一看。' } as const;
 const RACK: Record<'sylvie' | 'dragon', readonly [readonly Slot[], readonly Slot[]]> = { sylvie: [['helm', 'armor', 'weapon', 'gloves', 'boots'], ['charm', 'ring', 'shield', 'belt']], dragon: [['crest', 'cape'], ['bell']] };
 export const TOTAL: readonly [keyof Perks, string][] = [['slash', '劍技傷害'], ['breath', '龍息傷害'], ['guard', '減少受到的傷害'], ['time', '作答時間'], ['pace', '走路速度'], ['sight', '探路範圍'], ['stars', '開戰的星星'], ['hint', '劃掉錯誤選項'], ['berry', '多得的星莓']];
 const COUNTED: readonly (keyof Perks)[] = ['stars', 'hint', 'berry'];
@@ -94,12 +94,12 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
         <h2>{titleOf(i, lifted)}</h2>{i.kind !== 'keepsake' && <strong>{describe(i)}</strong>}</div></div>
       <p>{gear?.curse && !bound ? gear.curse.restored : i.text}</p>
       {i.kind === 'keepsake' && <p className="memo">{i.story}</p>}
-      {bound && <p className="warn">被詛咒：{sideText(gear!.curse!.side)}，戴上就脫不下來。贏得解咒戰，才會知道它原本是什麼。</p>}
+      {bound && <p className="warn">被詛咒：{sideText(gear!.curse!.side)}，戴上就脫不下來。打贏解咒戰，才會知道它原本是什麼。</p>}
       {gear?.slot === 'armor' && (on || !old) && regalia}
       {old && <p className="compare">現在穿的是{titleOf(old, lifted)}<br />{describe(old)}</p>}
-      {old && gear && stuck(gear.slot) && <p className="warn">{SLOT_NAME[gear.slot]}被詛咒鎖住了，要先解咒才能換。</p>}
+      {old && gear && stuck(gear.slot) && <p className="warn">{SLOT_NAME[gear.slot]}被詛咒鎖住了，要先解開詛咒才能換。</p>}
       <div className="actions">
-        {bound && <button type="button" className="slab red" onClick={() => onLift(i.id)}>解咒</button>}
+        {bound && <button type="button" className="slab red" onClick={() => onLift(i.id)}>解開詛咒</button>}
         {gear && on && fits > 0 && !bound && <button type="button" className="slab" onClick={() => setPanel({ slot: gear.slot })}>換一件</button>}
         {gear && <button type="button" className={bound ? 'slab' : 'slab red'} disabled={stuck(gear.slot)} onClick={() => run({ type: 'equip', item: i.id }, gear.slot)}>{on ? '脫下' : old ? '換上' : '穿上'}</button>}
         {i.kind === 'decor' && <button type="button" className="slab red" disabled={!placed && save.nest.length >= 3} onClick={() => run({ type: 'place', item: i.id })}>{placed ? '從龍巢收起' : save.nest.length >= 3 ? '龍巢擺滿了' : '擺進龍巢'}</button>}

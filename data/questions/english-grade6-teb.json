@@ -114,7 +114,7 @@
       "id": "english-g6-teb-007",
       "unitId": "english-6-mixed",
       "type": "choice",
-      "prompt": "We ___ in Tainan last week.（我們上星期在台南）空格應填入哪一個字？",
+      "prompt": "We ___ in Tainan last week.（我們上星期在臺南）空格應填入哪一個字？",
       "choices": [
         "were",
         "was",
@@ -122,7 +122,7 @@
         "is"
       ],
       "answer": 0,
-      "explanation": "last week（上星期）是過去的時間，主詞 We（我們）的 be 動詞過去式要用 were，寫成 We were in Tainan last week.（我們上星期在台南。）was 是給 I、he、she、it 用的過去式。",
+      "explanation": "last week（上星期）是過去的時間，主詞 We（我們）的 be 動詞過去式要用 were，寫成 We were in Tainan last week.（我們上星期在臺南。）was 是給 I、he、she、it 用的過去式。",
       "difficulty": 1,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -240,7 +240,7 @@
       "id": "english-g6-teb-014",
       "unitId": "english-6-mixed",
       "type": "choice",
-      "prompt": "Look! The birds are ___.（看！鳥兒們正在飛）空格應填入哪一個字？",
+      "prompt": "Look! The birds are ___.（看！那些鳥正在飛）空格應填入哪一個字？",
       "choices": [
         "fly",
         "flys",
@@ -248,7 +248,7 @@
         "flied"
       ],
       "answer": 2,
-      "explanation": "Look!（看！）提示事情正在發生，要用現在進行式，are 後面接 flying，寫成 The birds are flying.（鳥兒們正在飛。）fly 直接加 ing 即可，不用改變字尾。",
+      "explanation": "Look!（看！）提示事情正在發生，要用現在進行式，are 後面接 flying，寫成 The birds are flying.（那些鳥正在飛。）fly 直接加 ing 即可，不用改變字尾。",
       "difficulty": 2,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -456,7 +456,7 @@
       "id": "english-g6-teb-026",
       "unitId": "english-6-mixed",
       "type": "choice",
-      "prompt": "Look at the dark clouds! It ___ rain soon.（看那烏雲！快要下雨了）空格應填入哪一個字？",
+      "prompt": "Look at the dark clouds! It ___ rain soon.（看那些烏雲！快要下雨了）空格應填入哪一個字？",
       "choices": [
         "is going to",
         "are going to",
@@ -518,7 +518,7 @@
         "星期一"
       ],
       "answer": 0,
-      "explanation": "B 說 It's on Wednesday, not Tuesday.（是星期三，不是星期二），所以野餐在星期三。閱讀時看到 not（不是）要特別小心，別把被否定掉的 Tuesday 當成答案。",
+      "explanation": "B 說 It's on Wednesday, not Tuesday.（是星期三，不是星期二），所以野餐在星期三。閱讀時看到 not（不是）要特別小心，不要把被否定的 Tuesday 當成答案。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",

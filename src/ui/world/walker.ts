@@ -4,6 +4,7 @@ import { figureScale, PERSON_FOOT } from '../../../assets/map/scale.ts';
 import type Phaser from 'phaser';
 import { Skins } from '../../../assets/map/party/skins.ts';
 import { frameAt, stepTo, forgetBounds } from './gait.ts';
+import { Halo } from './halo.ts';
 import { attire } from './link.ts';
 import { SHEETS } from './props.ts';
 
@@ -65,6 +66,7 @@ export class Party {
   private rest = 0;
   private toward: [number, number] = [0, 1];
   private shades: Phaser.GameObjects.Image[];
+  private rings: Halo[];
   /** 幼龍聞到東西的地方；有值時牠先跑去那裡 */
   lure: { x: number; y: number } | null = null;
   x: number;
@@ -84,6 +86,7 @@ export class Party {
     this.guide = scene.add.image(x + 26, y + 2, 'sylvie').setOrigin(0.5, PERSON_FOOT);
     this.guideSize = stature(this.guide, 'sylvie', size);
     this.guide.setScale(this.guideSize);
+    this.rings = [52, 42, 44].map((w) => new Halo(scene, 'team', w, still));
     this.shades = [footShade(scene, size * 0.34), footShade(scene, size * 0.33 * big), footShade(scene, size * 0.36)];
   }
   /** 站著時看向上（-1）或下（1） */
@@ -129,6 +132,7 @@ export class Party {
     this.dragon.scaleX = shape ? this.guideSize * shape.mapScale : this.petSize;
     this.dragon.scaleY = this.dragon.scaleX * (this.still ? 1 : 1 + Math.sin(this.scene.time.now / 260) * 0.02);
     this.follow(dt);
+    [this.hero, this.dragon, this.guide].forEach((who, i) => this.rings[i]!.update(who.x, who.y - 1, who.y - 2, i === 0, who.visible && who.alpha > 0.5, 0));
   }
   /** 希爾薇踩著走過的路跟上來，停在一步之外；離得近時不擠到孩子身上 */
   private follow(dt: number): void {

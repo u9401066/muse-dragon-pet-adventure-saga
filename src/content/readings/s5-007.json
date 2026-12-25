@@ -1,0 +1,106 @@
+{
+  "readingId": "s5-007",
+  "grade": 5,
+  "genre": "tale",
+  "title": "Jokes for a Long Night",
+  "found": "三燈港船匠棚的木屑堆裡，紙的背面還沾著洗鍋子的水漬",
+  "source": {
+    "kind": "original"
+  },
+  "text": "THE LUCKY BEAN, NIGHT WATCH\n\nWe tell jokes to stay awake. The rule is simple. The first person who laughs has to wash the pots.\n\nJoke one, from Hob:\nA fish asked a crab, “Why do you always walk sideways?” “I don't,” said the crab. “Everyone else does.”\n\nJoke two, from Dot:\nOld Bo bought a bell. “It will ring when there is fog,” said the shop man. One week later, Old Bo took it back. “This bell never rang,” he said. “Was there any fog?” asked the shop man. “How should I know?” said Old Bo. “I could not see a thing all week!”\n\nJoke three, from the cook:\nSomeone was eating my pudding at night. I put up a sign: “Do not put your fingers in the pudding.” The next morning, there was a new line on the sign: “No problem. I used a spoon.”\n\nNobody laughed. We all looked at the sea and thought about the pots.\n\nThen Mop, our gray cat, sneezed.\n\nFive people are washing the pots now.",
+  "translation": "幸運豆號　夜間守望\n\n我們說笑話，免得睡著。規則很簡單：第一個笑出來的人，要洗鍋子。\n\n第一個笑話，阿霍說的：\n有一條魚問螃蟹：「你為什麼老是橫著走？」螃蟹說：「我沒有啊。是大家都橫著走。」\n\n第二個笑話，小朵說的：\n老波買了一個鈴鐺。店裡的人說：「起霧的時候，它就會響。」一個星期以後，老波把它拿回來。他說：「這個鈴鐺從來沒有響過。」店裡的人問：「這幾天有起霧嗎？」老波說：「我怎麼知道？我整個星期什麼都看不見！」\n\n第三個笑話，廚師說的：\n晚上有人偷吃我的布丁。我立了一塊牌子：「不要把手指伸進布丁裡。」隔天早上，牌子上多了一行字：「沒問題。我用湯匙。」\n\n沒有人笑。我們都看著海，心裡想著那些鍋子。\n\n然後，我們的灰貓抹布打了一個噴嚏。\n\n現在有五個人在洗鍋子。",
+  "glossary": [
+    {
+      "word": "night watch",
+      "meaning": "晚上輪流看守"
+    },
+    {
+      "word": "awake",
+      "meaning": "醒著，沒有睡"
+    },
+    {
+      "word": "sideways",
+      "meaning": "橫著、往旁邊"
+    },
+    {
+      "word": "fog",
+      "meaning": "霧"
+    },
+    {
+      "word": "pudding",
+      "meaning": "布丁"
+    },
+    {
+      "word": "sneezed",
+      "meaning": "打了噴嚏"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s5-007-1",
+      "level": "retrieve",
+      "prompt": "What happens to the first person who laughs?",
+      "choices": [
+        "That person tells the next joke.",
+        "That person washes the pots.",
+        "That person can go to bed.",
+        "That person feeds the cat."
+      ],
+      "answer": 1,
+      "explanation": "規則寫著 “The first person who laughs has to wash the pots.”。has to 是「必須」，先笑的人要洗鍋子。"
+    },
+    {
+      "id": "read-s5-007-2",
+      "level": "infer",
+      "prompt": "In joke two, was there any fog that week?",
+      "choices": [
+        "No. The bell never rang that week.",
+        "No. The shop man did not see any.",
+        "Nobody can tell from the joke.",
+        "Yes. Old Bo could not see."
+      ],
+      "answer": 3,
+      "explanation": "Old Bo 說 “I could not see a thing all week!”，整個星期什麼都看不見，就是因為有霧。鈴鐺沒有響，是鈴鐺的問題，不是沒有霧。"
+    },
+    {
+      "id": "read-s5-007-3",
+      "level": "interpret",
+      "prompt": "第三個笑話裡，那個人的回答為什麼好笑？",
+      "choices": [
+        "他照牌子說的做，卻還是偷吃了",
+        "他看不懂牌子上寫的字是什麼",
+        "他把牌子和布丁一起吃掉了",
+        "他答應以後再也不偷吃布丁"
+      ],
+      "answer": 0,
+      "explanation": "牌子只說 “Do not put your fingers in the pudding.”，他就說 “I used a spoon.”。他真的沒有用手指，可是廚師的意思是「不要偷吃」。"
+    },
+    {
+      "id": "read-s5-007-4",
+      "level": "infer",
+      "prompt": "Why did five people have to wash the pots?",
+      "choices": [
+        "They were tired of the same old jokes.",
+        "They forgot to tell a joke that night.",
+        "They laughed when the cat sneezed.",
+        "They all broke the pots."
+      ],
+      "answer": 2,
+      "explanation": "本來 “Nobody laughed.”，貓一打噴嚏，馬上變成 “Five people are washing the pots now.”。依照規則，洗鍋子的是笑出來的人，所以是五個人一起笑了。"
+    },
+    {
+      "id": "read-s5-007-5",
+      "level": "evaluate",
+      "prompt": "哪一句最能證明，大家不是覺得笑話不好笑，而是在忍著不笑？",
+      "choices": [
+        "“We tell jokes to stay awake. The rule is simple.”",
+        "“We all looked at the sea and thought about the pots.”",
+        "“The next morning, there was a new line on the sign”",
+        "“Then Mop, our gray cat, sneezed.”"
+      ],
+      "answer": 1,
+      "explanation": "笑話說完，大家不敢看別人，只好看著海，心裡 “thought about the pots”，想的是「笑了就要洗鍋子」。要是笑話真的不好笑，根本不用想到鍋子。貓打噴嚏是後來的事，說的不是大家的樣子。"
+    }
+  ],
+  "status": "verified"
+}

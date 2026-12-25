@@ -1,6 +1,7 @@
 /** 五年級英語的出題句型：現在式、進行式、過去式、情境對話與表格閱讀。不出未來式、完成式與比較級 */
 import { draft, G, grouping, misspell, other, rightSpelling, toChinese, toEnglish, unscramble } from './englishgen-core.ts';
 import { LOST5 } from './englishgen-lost.ts';
+import { NEXT5, NOTICE5, PASSAGE5 } from './englishgen-read.ts';
 import { ACTS, ALL_WORDS, an, cap, COUNT3, COUNT5, DAYS, digits, MONTHS, names, nth, oclock, PEOPLE, plural, say, WORDS5, type Act, type Noun, type Subject } from './englishgen-words.ts';
 import type { Make, Rng, Skill } from './mathgen-core.ts';
 
@@ -347,7 +348,7 @@ export const GRADE5: readonly Skill[] = [
     const i = r.n(0, 3), rows = [0, 1, 2, 3].map((j) => ({ day: DAYS[(i + j) % 7]!, sky: r.of(SKY)[0], deg: r.n(12, 34) })), it = r.of(rows), table = rows.map((x) => `${x.day}: ${x.sky}, ${x.deg}°C`).join('\n'), top = r.n(0, 1) === 1, best = [...rows].sort((a, b) => (top ? b.deg - a.deg : a.deg - b.deg))[0]!;
     if (new Set(rows.map((x) => x.deg)).size < 4) return null;
     return r.n(0, 1) ? draft(r, `${table}\n哪一天最${top ? '熱' : '冷'}？`, best.day, rows.map((x) => x.day), `比溫度：${rows.map((x) => x.deg).join('、')}，最${top ? '高' : '低'}的是 ${best.deg} 度，那一天是 ${best.day}。`)
-      : draft(r, `${table}\nHow's the weather on ${it.day}?`, `It's ${it.sky}.`, SKY.map(([x]) => `It's ${x}.`), `找到 ${it.day} 那一行，寫的是 ${it.sky}（${skyZh(it.sky)}）。別看到上下兩行去。`);
+      : draft(r, `${table}\nHow's the weather on ${it.day}?`, `It's ${it.sky}.`, SKY.map(([x]) => `It's ${x}.`), `找到 ${it.day} 那一行，寫的是 ${it.sky}（${skyZh(it.sky)}）。不要看到上下兩行去。`);
   }], [(r) => {
     const i = r.n(0, 6), [plan, z, sky, hot] = r.of(PLANS), rows = [0, 1, 2, 3].map((j) => ({ day: DAYS[(i + j) % 7]!, sky: r.of(SKY)[0], deg: r.of([14, 17, 19, 21, 23, 30, 31, 33, 34]) })), near = rows.filter((x) => x.sky === sky), ok = near.filter((x) => hot === 0 || (hot > 0 ? x.deg > 28 : x.deg < 25));
     if (ok.length !== 1 || (hot !== 0 && near.length < 2)) return null;
@@ -362,7 +363,7 @@ export const GRADE5: readonly Skill[] = [
     return draft(r, `${days.map((d, j) => `${d}: ${rows[j]!.join(', ')}`).join('\n')}\n哪一天有 ${x}，也有 ${y}？`, ok[0]!, days, `${x} 是${zh(x)}，${y} 是${zh(y)}。兩個都要在同一行，只有 ${ok[0]} 符合；只看到其中一個還不夠。`);
   }], [(r) => {
     const k = r.mix(CLASSES).slice(0, 4), start = r.of([480, 520, 530, 540]), n = r.n(0, 3), now = start + n * 50 + r.n(2, 6) * 5;
-    return now % 60 === 5 ? null : draft(r, `${DAYS[r.n(1, 5)]}: ${k.join(', ')}\n第一節從 ${digits(start)} 開始，每節 40 分鐘，下課 10 分鐘。\nIt's ${oclock(now)} now. What class is it?`, k[n]!, k, `四節開始的時刻是 ${[0, 1, 2, 3].map((j) => digits(start + j * 50)).join('、')}。現在是 ${digits(now)}，在第 ${n + 1} 節，上的是 ${k[n]}（${zh(k[n]!)}）。別忘了算下課的時間。`);
+    return now % 60 === 5 ? null : draft(r, `${DAYS[r.n(1, 5)]}: ${k.join(', ')}\n第一節從 ${digits(start)} 開始，每節 40 分鐘，下課 10 分鐘。\nIt's ${oclock(now)} now. What class is it?`, k[n]!, k, `四節開始的時刻是 ${[0, 1, 2, 3].map((j) => digits(start + j * 50)).join('、')}。現在是 ${digits(now)}，在第 ${n + 1} 節，上的是 ${k[n]}（${zh(k[n]!)}）。不要忘了算下課的時間。`);
   }])),
   S('reply', 'dialogue', ['B-III-2', 'Ac-III-3'], '對話的應答', G([(r) => {
     const [x, ...w] = four(r), q = x.q(r);
@@ -428,5 +429,8 @@ export const GRADE5: readonly Skill[] = [
     const [a, b, c, d] = r.mix(ROOM) as [Noun, Noun, Noun, Noun], [w, z] = r.of(INSIDE), has = [`${say(r.n(2, 6))} ${plural(a.en)}`, an(b.en), `${say(r.n(2, 6))} ${plural(c.en)}`], many = r.n(0, 1) === 1, x = r.n(0, 1) ? d : many ? r.of([a, c]) : b, yes = x !== d, be = many ? 'are' : 'is';
     return draft(r, `${z}有：${has.join(', ')}\nA: ${many ? `Are there any ${plural(x.en)}` : `Is there ${an(x.en)}`} ${w}?\nB: ___`, yes ? `Yes, there ${be}.` : `No, there ${be}n't.`, ['Yes, there is.', 'Yes, there are.', "No, there isn't.", "No, there aren't."], `先看有沒有 ${x.en}（${x.zh}）：${yes ? '有' : '沒有'}。問句用 ${cap(be)} there，回答也用 ${yes ? be : `${be}n't`}。`);
   }])),
+  S('passage', 'dialogue', ['Ac-III-4', 'D-III-3'], '讀一段短文', PASSAGE5),
+  S('notice', 'dialogue', ['Ac-III-1', 'D-III-3'], '告示與時刻表', NOTICE5),
+  S('next', 'dialogue', ['B-III-2', 'Ac-III-3'], '接下一句話', NEXT5),
   S('lost', 'tense', ['Ad-III-1', 'Ad-III-2'], '少了什麼', LOST5),
 ];

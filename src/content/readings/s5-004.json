@@ -1,0 +1,110 @@
+{
+  "readingId": "s5-004",
+  "grade": 5,
+  "genre": "guide",
+  "title": "Storm Day Lunch",
+  "found": "雁歸驛廚房的牆縫裡，一張沾了鹽的紙，上面有三個人的字",
+  "source": {
+    "kind": "original"
+  },
+  "text": "FROM THE COOK'S BOOK, THE LUCKY BEAN\n\nWhen the sea is wild, I put out the kitchen fire. Fire and wooden ships are not good friends. So lunch is cold today. Cold does not mean sad!\n\nYou need bread, cheese, cucumbers, oranges, and a little salt. Before the storm comes, ask a grown-up to cut the bread and the cucumbers.\n\n1. Wash your hands well.\n2. Sit down before the ship makes you sit down.\n3. Put some cheese and cucumber between two pieces of bread.\n4. Add a little salt.\n5. Eat the orange last. It makes everyone smile.\n\nNotes from the crew, on the same page:\n\n“A little” salt? The cook's hands are as big as plates! Taste it first. (Dot)\n\nI put my sandwich down for one second. The ship rolled, and my sandwich slid to Dot's side of the table. Dot ate it! (Hob)\n\nIt was my sandwich when I ate it. (Dot)",
+  "translation": "抄自幸運豆號廚師的本子\n\n海浪很大的時候，我就把廚房的火熄掉。火和木頭船不是好朋友。所以今天的午餐是冷的。冷的不一定就讓人難過！\n\n你需要麵包、起司、小黃瓜、橘子，還有一點點鹽。暴風雨來以前，先請大人把麵包和小黃瓜切好。\n\n一、把手洗乾淨。\n二、趕快坐下，不要等船讓你一屁股坐下。\n三、把起司和小黃瓜夾在兩片麵包中間。\n四、加一點點鹽。\n五、橘子最後吃。它會讓每個人都笑出來。\n\n船員寫在同一頁的話：\n\n「一點點」鹽？廚師的手跟盤子一樣大！先嘗嘗看再說。（小朵）\n\n我才把三明治放下一秒鐘，船一歪，三明治就滑到小朵那邊去了。小朵把它吃掉了！（阿霍）\n\n我吃它的時候，它是我的三明治。（小朵）",
+  "glossary": [
+    {
+      "word": "wild",
+      "meaning": "（海）浪很大、很不平靜"
+    },
+    {
+      "word": "put out",
+      "meaning": "把火熄掉"
+    },
+    {
+      "word": "grown-up",
+      "meaning": "大人"
+    },
+    {
+      "word": "crew",
+      "meaning": "全船的船員"
+    },
+    {
+      "word": "taste",
+      "meaning": "嘗嘗味道"
+    },
+    {
+      "word": "rolled",
+      "meaning": "（船）左右搖晃"
+    },
+    {
+      "word": "slid",
+      "meaning": "滑過去（slide 的過去式）"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s5-004-1",
+      "level": "retrieve",
+      "prompt": "Why is lunch cold today?",
+      "choices": [
+        "The crew came to lunch too late.",
+        "The cook does not like hot food.",
+        "The cook put out the fire.",
+        "The oranges were very cold."
+      ],
+      "answer": 2,
+      "explanation": "廚師說 “When the sea is wild, I put out the kitchen fire.”，沒有火，“So lunch is cold today.”。so 前面就是原因：木頭船最怕火。"
+    },
+    {
+      "id": "read-s5-004-2",
+      "level": "infer",
+      "prompt": "What does Dot think about the cook?",
+      "choices": [
+        "He uses too much salt.",
+        "He washes too many plates.",
+        "He eats too fast.",
+        "He makes very small lunches."
+      ],
+      "answer": 0,
+      "explanation": "Dot 寫 “The cook's hands are as big as plates!”，手那麼大，抓一把就不是「一點點」了，所以要大家先嘗嘗看。plates 是用來比手有多大，不是在說洗盤子。"
+    },
+    {
+      "id": "read-s5-004-3",
+      "level": "interpret",
+      "prompt": "“Sit down before the ship makes you sit down” 是在提醒什麼？",
+      "choices": [
+        "開船的時候，椅子會被收走",
+        "先坐的人，可以先吃午餐",
+        "船長不喜歡有人站著吃",
+        "船搖得很厲害，不坐好會跌倒"
+      ],
+      "answer": 3,
+      "explanation": "前面說 “When the sea is wild”，浪很大。「船讓你坐下」就是船一搖，人站不住，跌坐在地上。這是用好笑的話提醒大家小心。"
+    },
+    {
+      "id": "read-s5-004-4",
+      "level": "infer",
+      "prompt": "三明治是怎麼跑到 Dot 那邊去的？",
+      "choices": [
+        "Hob 把它送給 Dot",
+        "船一搖，它自己滑過去",
+        "Dot 伸手去拿過來",
+        "廚師放錯了位置"
+      ],
+      "answer": 1,
+      "explanation": "Hob 寫著 “The ship rolled, and my sandwich slid to Dot's side of the table.”，是船搖的關係。Hob 說的是「放下一秒鐘」，沒有要送人。"
+    },
+    {
+      "id": "read-s5-004-5",
+      "level": "evaluate",
+      "prompt": "Hob and Dot tell the story in different ways. What do they both agree on?",
+      "choices": [
+        "Dot made the sandwich.",
+        "Hob was not very hungry.",
+        "Dot ate the sandwich.",
+        "The sandwich was always Dot's."
+      ],
+      "answer": 2,
+      "explanation": "Hob 說 “Dot ate it!”，Dot 也說 “when I ate it”，兩個人都承認是 Dot 吃掉的。他們吵的是「那時候算誰的」，所以「一直都是 Dot 的」只有 Dot 會這樣說。"
+    }
+  ],
+  "status": "verified"
+}

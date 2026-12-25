@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { foeFileSchema, type Foe } from '../src/content/schema.ts';
 import type { Difficulty } from '../src/engine/battle.ts';
+import { NO_PERKS } from '../src/engine/gear.ts';
 import { answer, canUse, cast, clueOf, intentOf, newDuel, NEW_TEAM, opening, timeout, type Duel, type Team } from '../src/engine/duel.ts';
 
 const FILE = new URL('../docs/balance.md', import.meta.url), ROUNDS = 1500;
@@ -17,7 +18,7 @@ export const KIDS = [
 ] as const;
 export const TEAMS: readonly { name: string; team: Team }[] = [
   { name: '剛出發', team: { ...NEW_TEAM, mastery: 10 } },
-  { name: '養成中', team: { ...NEW_TEAM, stage: 'juvenile', level: 16, mastery: 45, sylvieLevel: 6 } },
+  { name: '養成中', team: { ...NEW_TEAM, stage: 'juvenile', level: 16, mastery: 45, sylvieLevel: 6, arts: ['fire-1', 'wood-1', 'ice-1'], perks: { ...NO_PERKS, slash: 0.13, stars: 1 } } },
 ];
 /** 目標：剛出發的孩子遇到同年級的對手 */
 export const TARGET = { '還在學': [0.2, 0.75], 普通: [0.7, 0.97], 熟練: [0.95, 1] } as const, LENGTH = [4, 12] as const;

@@ -1,6 +1,7 @@
 /** 三年級英語的出題句型：字母、生活字詞、基本問答。不出過去式、進行式、第三人稱單數動詞 */
 import { draft, G, grouping, other, rightSpelling, toChinese, toEnglish, unscramble, vowelGap } from './englishgen-core.ts';
 import { LOST3 } from './englishgen-lost.ts';
+import { NOTE3, SIGN3 } from './englishgen-read.ts';
 import { ALL_WORDS, an, cap, COUNT3, DAYS, digits, names, oclock, odd, PEOPLE, plural, say, WORDS3, type Noun, type Subject, type Word } from './englishgen-words.ts';
 import type { Make, Rng, Skill } from './mathgen-core.ts';
 
@@ -305,5 +306,7 @@ export const GRADE3: readonly Skill[] = [
     },
     (r) => { const t = r.n(8, 11) * 60 + r.of([0, 10, 20, 30]), d = r.of([10, 20, 30, 40, 50]), [zh] = r.of([['上課'], ['吃點心'], ['開始比賽'], ['出發']] as const), e = t + d; return draft(r, `現在是 ${oclock(t)}，再過 ${d} 分鐘要${zh}。那時是幾點？`, `It's ${oclock(e)}.`, [e + 60, e - 60, t - d, e + 10, e - 10].map((x) => `It's ${oclock(x + 720)}.`), `${oclock(t)} 是 ${digits(t)}，再過 ${d} 分鐘是 ${digits(e)}，英文是 ${oclock(e)}。滿 60 分鐘就進成 1 小時。`); },
   ])),
+  S('sign', 'basics', ['Ac-II-3', 'B-II-1'], '招牌與標示', SIGN3),
+  S('note', 'basics', ['Ac-II-3', 'B-II-1'], '看懂短便條', NOTE3),
   S('lost', 'basics', ['Aa-II-2', 'B-II-1'], '少了什麼', LOST3),
 ];

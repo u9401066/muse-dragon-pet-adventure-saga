@@ -1,6 +1,6 @@
 /** 產生可離線直接開啟的靜態展示頁，遊戲只需匯入 kit.tsx。 */
 import { renderToStaticMarkup } from 'react-dom/server'
-import { LevelUp, LootCard, QuestBanner, SaveMark, StarRow, VitalBar, XPBar } from './kit.tsx'
+import { AnvilWork, BuffIcon, ChapterCard, Combo, CompareMark, ItemFrame, Loading, LevelUp, LootCard, QuestBanner, SaveMark, StarRow, VitalBar, XPBar } from './kit.tsx'
 
 const portrait = '../portraits/sylvie-neutral.webp'
 const goods = [
@@ -10,6 +10,11 @@ const goods = [
   { image: '../items/item-clinging-ring.webp', name: '指環', quantity: 1 },
   { image: '../items/item-blue-quill.webp', name: '藍羽筆', quantity: 2 },
 ]
+
+const blade = '../items/item-breakwater-blade.webp'
+const anvil = '../map/prop-road-anvil.webp'
+const frames = [['plain','平常'], ['polished','打磨過'], ['engraved','刻銘過'], ['cursed','詛咒'], ['local','當地才有']] as const
+const effects = [['ember','餘燼'], ['friend','夥伴幫忙'], ['hungry','肚子餓'], ['full','吃飽'], ['curse','詛咒']] as const
 
 function Gallery() {
   return <html lang="zh-Hant-TW">
@@ -28,8 +33,58 @@ function Gallery() {
         <h1>成長與收穫</h1>
         <button id="replay" type="button">重播動態</button>
       </header>
+      <nav aria-label="手札目錄">
+        <a href="#journey">裝備與旅程</a>
+        <a href="#companions">旅伴與收穫</a>
+      </nav>
       <main>
+        <div id="journey">
+          <section>
+            <h2>裝備印記</h2>
+            <div className="examples">
+              {frames.map(([state, label]) => <span key={state}>
+                <ItemFrame name="防波堤長劍" state={state}><img src={blade} alt=""/></ItemFrame>{label}
+              </span>)}
+            </div>
+          </section>
+          <section>
+            <h2>和身上的相比</h2>
+            <div className="pair"><CompareMark state="better"/><CompareMark state="same"/><CompareMark state="worse"/></div>
+          </section>
+          <section>
+            <h2>旅伴狀態</h2>
+            <div className="examples">
+              {effects.map(([state, label]) => <span key={state}><BuffIcon state={state}/>{label}</span>)}
+            </div>
+          </section>
+          <section>
+            <h2>連對題數</h2>
+            <div className="pair ranks"><Combo count={2}/><Combo count={3}/><Combo count={5}/></div>
+            <button type="button" data-repeat="">重播連對</button>
+          </section>
+          <section>
+            <h2>路砧</h2>
+            <div className="pair works">
+              <AnvilWork action="polish" anvil={anvil}/>
+              <AnvilWork action="engrave" anvil={anvil}/>
+            </div>
+            <button type="button" data-repeat="">再敲三下</button>
+          </section>
+        </div>
         <div>
+          <section>
+            <h2>新的一幕</h2>
+            <div className="chapter-example">
+              <ChapterCard chapter="岔路旅店" act="第六支路標" landmark="../maps/depth/crossroads-inn.webp"/>
+            </div>
+            <button type="button" data-repeat="">重播開場</button>
+          </section>
+          <section>
+            <h2>途中</h2>
+            <Loading proverb="有燈的地方，就有人等你回家。" dragonSide="../map/dragon-side.webp" mapTile="../maps/kingdom/11.webp"/>
+          </section>
+        </div>
+        <div id="companions">
           <section>
             <h2>旅伴經驗</h2>
             <div className="pair"><span>旅伴牌</span><XPBar size="party" before={12} value={69} max={100}/></div>
@@ -86,13 +141,18 @@ const replay = `
 const level = document.getElementById('level')
 const content = document.querySelector('main')
 let end
-function show(all) {
-  clearTimeout(end)
-  level.classList.remove('sample')
-  const target = all ? content : level
+function restart(target) {
   target.classList.add("c17-still")
   void target.offsetWidth
   target.classList.remove("c17-still")
+}
+for (const button of content.querySelectorAll("[data-repeat]")) {
+  button.onclick = () => restart(button.closest("section"))
+}
+function show(all) {
+  clearTimeout(end)
+  level.classList.remove('sample')
+  restart(all ? content : level)
   end = setTimeout(() => level.classList.add('sample'), 1420)
 }
 document.getElementById('replay').onclick = () => show(true)

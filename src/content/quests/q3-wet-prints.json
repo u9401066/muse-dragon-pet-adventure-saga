@@ -10,7 +10,7 @@
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "蒂莉",
-  "note": "晒魚架每晚少一條魚，地上留著一串溼腳印。花貓被罵了三天，蒂莉說牠是冤枉的。",
+  "note": "晒魚架每晚都少一條魚，地上還留著一串溼腳印。花貓被罵了三天，蒂莉說牠是冤枉的。",
   "needs": [
     "done:ch-g3-harbor-bowl"
   ],
@@ -31,7 +31,7 @@
       "object": "fishrack",
       "at": "b01",
       "until": "c01",
-      "objective": "到船匠棚北邊的晒魚架，看看地上那一灘水"
+      "objective": "到船匠棚北邊的晒魚架，看看地上那一灘水是哪裡來的"
     },
     {
       "object": "wet-gargoyle",
@@ -106,7 +106,7 @@
       ],
       "when": "before",
       "talk": [
-        "招領處後面蹲著一塊石頭。天氣明明很乾，它底下卻有一灘水。你一走近，它就不滴了。"
+        "招領處後面蹲著一塊石頭。這兩天沒有下雨，它底下卻有一灘水。你一走近，它就不滴水了。"
       ]
     },
     {
@@ -120,8 +120,8 @@
       ],
       "when": "after",
       "talk": [
-        "下雨的時候，我把水吐到那邊去，一滴也沒有落在魚上。昨天，我還吐出一道彎彎的彩虹。",
-        "我沒有生病。我是在上班。"
+        "下雨的時候，我把水吐得遠遠的，一滴也沒有落在魚上。昨天，我還吐出一道彎彎的彩虹！",
+        "我現在知道了，我會吐水不是生病，是在上班。"
       ]
     }
   ],
@@ -129,36 +129,36 @@
     {
       "object": "tilly",
       "talk": [
-        "我還是相信花貓。牠只是……沒有把話說完。",
-        "溼的東西先找石像鬼，少的東西先找花貓。辦案就是這樣，要一件一件來。"
+        "我還是相信花貓。溼腳印真的不是牠的，牠只是……沒有告訴我，魚是牠吃的。",
+        "溼的東西先找石像鬼，少的東西先找花貓。查事情就是這樣，要一件一件來。"
       ]
     },
     {
       "object": "fishrack",
       "talk": [
-        "架子搭了新的小屋簷，簷角蹲著小石像鬼。底下掛著一塊木板：「晒魚，瑪莎。看架子，花貓。接雨，石像鬼。」",
-        "「看架子」後面多了一行：「薪水，一天一條。自己拿，要留下魚尾巴，才好記帳。」"
+        "晒魚架有了新的小屋簷，簷角蹲著小石像鬼。底下掛著一塊木板：「晒魚，瑪莎。看架子，花貓。接雨，石像鬼。」",
+        "「花貓」後面多了一行：「薪水，一天一條魚。自己拿，要留下魚尾巴，才好記帳。」"
       ]
     },
     {
       "object": "martha",
       "talk": [
-        "我跟貓道過歉了。牠看著我，要我再說一次。",
-        "那隻小石像鬼，不吃魚，不吃麵包，只要有人在下雨天對牠說一聲：「吐得好。」"
+        "我跟花貓道過歉了，說我不該罵牠是小偷。牠看著我，要我再說一次。",
+        "那隻小石像鬼不吃魚，也不吃麵包，只要有人在下雨天對牠說一聲「吐得好」，牠就很高興。"
       ]
     }
   ],
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "蒂莉站得直直的，兩隻手抱著肚子。她的圍裙鼓出一大塊，那一大塊動了一下，從旁邊伸出一條花花的尾巴。",
+      "text": "蒂莉站得直直的，兩隻手抱著肚子，圍裙鼓出好大一塊。那一塊忽然動了一下，從旁邊伸出一條花花的尾巴。",
       "en": "Tilly has something under her apron. It moves. You see a tail.",
       "next": "a02"
     },
     "a02": {
       "type": "line",
       "speaker": "girl",
-      "text": "這裡沒有貓。",
+      "text": "沒有，我沒有藏東西！這裡沒有貓。",
       "en": "There is no cat here.",
       "listen": "cat",
       "next": "a03"
@@ -166,21 +166,21 @@
     "a03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "有一條尾巴。",
+      "text": "可是我看到一條貓尾巴。",
       "en": "I see a tail.",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "girl",
-      "text": "……有一半的貓。媽媽罵牠三天了，說牠偷魚。牠是冤枉的！",
+      "text": "好啦，是花貓。我怕媽媽又罵牠，才把牠藏起來。媽媽說牠偷魚，罵了牠三天。牠是冤枉的！",
       "en": "Mom says the cat takes our fish. It is not true!",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "魚才晒了三天，一晚少一條，少了三條。不是牠，難道魚自己走回海裡？",
+      "text": "晒魚架上的魚，一個晚上少一條，三個晚上就少了三條。不是花貓拿的，難道魚會自己走回海裡？",
       "en": "Three nights. Three fish are gone. Fish cannot walk!",
       "listen": "walk",
       "next": "a06"
@@ -188,14 +188,14 @@
     "a06": {
       "type": "line",
       "speaker": "girl",
-      "text": "現場有溼腳印！你看，我都寫下來了。",
+      "text": "可是架子底下有一串溼腳印，不是花貓的！我都查過了，你看，我全部寫下來了。",
       "en": "There are wet footprints! I have it all here.",
       "next": "p01"
     },
     "p01": {
       "type": "passage",
       "title": "替花貓說話",
-      "text": "給媽媽：\n\n我要替花貓說話，因為牠自己不肯說。\n\n一、今天早上，晒魚架底下又有一串溼腳印，還有一大灘水。可是昨天晚上沒有下雨，前天也沒有。\n\n二、溼腳印的前面有尖尖的爪痕。花貓走路的時候，會把爪子收起來，腳印圓圓的，沒有爪痕。我叫牠走過麵粉，試了三次。（麵粉的事，等一下再罵我。）\n\n三、花貓最怕水。上個月牠掉進雨水桶，我用乾布把牠包起來，再把布擰乾，一共擰出一百五十毫升的水。那已經是牠最溼最溼的樣子了。\n\n四、花貓的臉看起來很老實。\n\n所以，溼腳印不是花貓的。\n\n又：我問牠有沒有吃魚。牠把臉轉開，開始洗腳。我想牠是太傷心了。\n\n蒂莉",
+      "text": "給媽媽：\n\n我要替花貓說話，因為牠自己不肯說。\n\n一、今天早上，晒魚架底下又有一串溼腳印，還有一大灘水。可是昨天晚上沒有下雨，前天也沒有。\n\n二、溼腳印的前面有尖尖的爪痕。花貓走路的時候，會把爪子收起來，腳印圓圓的，沒有爪痕。我叫牠走過麵粉，試了三次。（麵粉的事，等一下再罵我。）\n\n三、花貓最怕水。上個月牠掉進雨水桶，我用乾布把牠包起來，再把布擰乾，一共擰出一百五十毫升的水。那已經是牠最溼最溼的樣子了。\n\n四、花貓的臉看起來很老實。\n\n所以，溼腳印不是花貓的。\n\n還有，我問牠有沒有吃魚。牠把臉轉開，開始洗腳。我想牠是太傷心了。\n\n蒂莉",
       "glossary": [
         {
           "word": "爪痕",
@@ -231,7 +231,7 @@
             "說明那灘水不是雨水"
           ],
           "answer": 3,
-          "explanation": "地上有一大灘水，又沒有下雨，水一定是誰帶來的。這樣才會想到要去找那個溼答答的傢伙。"
+          "explanation": "地上有一大灘水，又沒有下雨，水一定是誰帶來的。這樣才會想到要去找那個全身溼答答的「人」。"
         },
         {
           "id": "q3-wet-prints-p01-3",
@@ -252,27 +252,27 @@
     "a07": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "……你讓牠走過我的麵粉？",
+      "text": "……等一下，妳讓花貓走過我的麵粉？",
       "en": "You put the cat in my flour?",
       "next": "a08"
     },
     "a08": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "先去看腳印吧。快一點。",
+      "text": "瑪莎，溼腳印的事比較急，我們先去看看吧！走，快一點。",
       "en": "Let us go and look. Quickly!",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "晒魚架底下果然有一灘水，四周的石板都是乾的。希爾薇把乾布鋪上去，等布吸飽了水，再擰進量杯。裝滿一公升，倒掉，再擰，又裝了四百毫升。",
+      "text": "晒魚架底下真的有一灘水，四周的石板卻都是乾的。希爾薇用乾布把水吸起來，擰進量杯裡，看看有多少。裝滿了一公升，倒掉，再擰一次，又裝了四百毫升。",
       "en": "There is water under the fish. The road is dry. Sylvie puts all the water in a cup.",
       "listen": "water",
       "next": "b02"
     },
     "b02": {
       "type": "choice",
-      "prompt": "滿滿一公升，又四百毫升。這灘水一共有多少？",
+      "prompt": "量杯先裝滿一公升，後來又裝了四百毫升。這灘水一共有多少？",
       "options": [
         {
           "text": "五百毫升",
@@ -291,14 +291,14 @@
     "b03a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "量杯裝滿，就是一千毫升了。再加四百，是一千四百毫升。",
+      "text": "要再想一下。量杯裝滿一公升，就是一千毫升了。再加四百，一共是一千四百毫升。",
       "en": "One full cup is one thousand. Four hundred more!",
       "next": "b04"
     },
     "b03b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "一公升是一千，後面是四百，不是四十。一千四百毫升。",
+      "text": "要再看一下。一公升是一千毫升，後來裝的是四百，不是四十。一共是一千四百毫升。",
       "en": "It is four hundred, not forty.",
       "next": "b04"
     },
@@ -311,40 +311,40 @@
     },
     "b04": {
       "type": "narration",
-      "text": "花貓最溼最溼的時候，只有一百五十毫升。蒂莉用手指頭算了好久，抬起頭來，眼睛發亮：「牠要掉進雨水桶十次才夠！」圍裙底下的花貓，聽得抖了一下。",
+      "text": "花貓上次掉進水桶，全身溼透，也才擰出一百五十毫升。蒂莉用手指頭算了好久，眼睛發亮：「所以不是牠！要這麼多水，牠要掉進水桶十次才夠！」圍裙底下的花貓，聽得抖了一下。",
       "en": "The cat was never so wet. It must fall in the water ten times! The cat does not like that.",
       "next": "b05"
     },
     "b05": {
       "type": "line",
       "speaker": "sailor",
-      "text": "今晚我陪你們守。說好了，只看，不追。",
+      "text": "那到底是誰留下的水？今晚我陪你們躲起來看。說好了，我們只看，不追。",
       "en": "I will stay with you tonight. We only look.",
       "next": "b06"
     },
     "b06": {
       "type": "narration",
-      "text": "天黑了。漢克帶著你們躲在船匠棚的門後，只留一條縫。量杯放在晒魚架底下，正對著早上那灘水的地方。花貓蹲在架子上，尾巴垂下來，一動也不動。",
+      "text": "天黑了。漢克帶著你們躲在船匠棚的門後，從門縫往外看。量杯就放在晒魚架底下，早上有水的地方。花貓蹲在架子上，一動也不動。",
       "en": "It is dark. We hide behind a door with Hank. We put the cup under the fish.",
       "listen": "dark",
       "next": "b07"
     },
     "b07": {
       "type": "narration",
-      "text": "過了很久。滴。蒂莉抓住你的手。答。聲音從路的那一頭過來，走幾步，停一下。滴，答。滴，答。有個東西過來了，大小跟一隻狗差不多，背上收著一對小翅膀。",
+      "text": "等了好久，忽然聽見「滴」一聲。蒂莉抓住你的手。滴，答，滴，答，水聲從路的那一頭慢慢過來了。那是一隻小怪獸，跟狗差不多大，背上收著一對小翅膀。",
       "en": "Drip. Drop. Something is coming. It is as big as a dog. It has small wings.",
       "next": "b08"
     },
     "b08": {
       "type": "narration",
-      "text": "牠走到晒魚架底下，抬起頭，看的不是魚，是架子頂上那塊遮陽的木板。牠踮起腳去摸，摸不到，嘴角又漏出水來。叮，叮，叮，全滴進了量杯。",
+      "text": "牠走到晒魚架底下，抬起頭。牠看的不是魚，是架子頂上那塊遮太陽的木板。牠踮起腳想摸，可是摸不到，嘴角又漏出水來。叮，叮，叮，水全滴進了量杯。",
       "en": "It does not look at the fish. It looks at the little roof. Water comes from its mouth.",
       "listen": "roof",
       "next": "b09"
     },
     "b09": {
       "type": "narration",
-      "text": "量杯越滿，聲音越悶。咚。滿了，水流出來了。那個東西嚇得兩手摀住嘴巴，臉頰鼓得圓圓的，轉身就跑，一路跑，一路漏。架子上的魚，一條也沒有少。",
+      "text": "量杯滿了，水流得到處都是。小怪獸嚇得用兩隻手摀住嘴巴，臉頰鼓得圓圓的，轉身就跑，一路跑，一路漏水。架子上的魚，牠一條也沒有拿。",
       "en": "The cup is full! The little thing covers its mouth. It runs away. It did not take any fish.",
       "next": "b10"
     },
@@ -352,20 +352,20 @@
       "type": "line",
       "speaker": "girl",
       "expr": "excited",
-      "text": "有爪痕！腳印有爪痕！",
+      "text": "你們看，牠的腳印前面有爪痕！跟我寫的一樣！",
       "en": "Look! The footprints have claws!",
       "next": "b11"
     },
     "b11": {
       "type": "line",
       "speaker": "sailor",
-      "text": "牠跑不遠的。我提燈走前面，你們走我後面，慢慢來。",
+      "text": "牠不像壞東西，看起來比我們還害怕。沿著水跡走，一定找得到。我提燈走前面，你們走我後面，慢慢來。",
       "en": "I have the lamp. Walk behind me. Slowly.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "招領處後面的牆角，蹲著一塊石頭，兩隻手摀著嘴。你們一停下來，它就不滴了。過了一會兒，石頭的眼睛從左邊看到右邊，臉越來越紅，臉頰越來越鼓。",
+      "text": "水跡到招領處後面就停了。牆角蹲著一塊石頭，兩隻手摀著嘴。你們停下來看它，它就不敢滴水了。可是它憋得臉越來越紅，臉頰越來越鼓，眼睛偷偷地從左邊看到右邊。",
       "en": "A small stone sits by the wall. It has two hands on its mouth. Its cheeks are big and round.",
       "listen": "stone",
       "next": "c02"
@@ -374,13 +374,13 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "gentle",
-      "text": "想吐，就吐出來吧。沒有人會罵你。",
+      "text": "嘴巴裡有水，憋著很難受吧？想吐就吐出來，沒有人會罵你。",
       "en": "It is okay. You can let it out.",
       "next": "c03"
     },
     "c03": {
       "type": "narration",
-      "text": "嘩——！水從牠的嘴裡沖出來，沖過了牆角，沖走了漢克的帽子。等水停了，一隻小石像鬼坐在水裡，低著頭，不敢看人。",
+      "text": "嘩——！好多水從牠的嘴裡沖出來，連漢克的帽子都沖走了。等水停了，大家才看清楚，那是一隻小石像鬼，就是蹲在屋頂上的那種石雕。牠坐在水裡，低著頭，不敢看人。",
       "en": "Whoosh! So much water! The water takes Hank's hat. A little stone animal sits there.",
       "next": "c04"
     },
@@ -388,26 +388,26 @@
       "type": "line",
       "speaker": "gate-gargoyle",
       "expr": "sad",
-      "text": "對不起。我生病了。三天前下大雨，我就一直漏，一直漏。",
+      "text": "對不起，把地上弄溼了。我生病了。三天前下大雨，雨水跑進我肚子裡，我就一直漏，怎麼都停不了。",
       "en": "I am sorry. I am sick. The rain came in. Now it comes out.",
       "next": "c05"
     },
     "c05": {
       "type": "line",
       "speaker": "gate-gargoyle",
-      "text": "下雨的時候，我應該在一個高高的地方。可是我忘了是哪裡。",
+      "text": "我記得下雨的時候，我應該待在一個高高的地方。可是我忘了是哪裡，找了三個晚上都找不到。",
       "en": "I had a high place. I forgot where it is.",
       "next": "c06"
     },
     "c06": {
       "type": "narration",
-      "text": "漢克把燈移近一點。牠的肚子上刻著一行字，中間白了一格：「雨水從我（　　）中落地」。別人看不清楚，你看得見，還剩下淡淡一個框，四四方方的。",
+      "text": "漢克把燈移近一點。小石像鬼的肚子上刻著一行字，那是牠的真名，中間卻少了一個字：「雨水從我（　　）中落地」。名字不完整，牠才會忘了自己是誰。少掉的那一格，只有你還看得見一點點，四四方方的。",
       "en": "There are words on the gargoyle. One word is almost gone. Only you can see it.",
       "next": "c07"
     },
     "c07": {
       "type": "choice",
-      "prompt": "雨水從我（　　）中落地。空著的是哪一個字？",
+      "prompt": "「雨水從我（　　）中落地。」空著的是哪一個字？",
       "options": [
         {
           "text": "手",
@@ -425,26 +425,26 @@
     },
     "c08a": {
       "type": "narration",
-      "text": "「手……」小石像鬼把手張開，接了半天，一滴水也沒有。然後牠打了一個嗝，嘴角漏出一點水來。蒂莉指著牠：「水是從嘴巴出來的！嘴巴就是口！」",
+      "text": "你念：「手。」小石像鬼把手張開，等了半天，一滴水也沒有。這時候牠打了一個嗝，嘴角漏出一點水來。蒂莉指著牠：「水是從嘴巴出來的！嘴巴就是口！」",
       "en": "My hands? No water comes from its hands. Tilly points to its mouth.",
       "next": "c09"
     },
     "c08b": {
       "type": "line",
       "speaker": "girl",
-      "text": "口！就是嘴巴！水都是從那裡出來的！",
+      "text": "對，是口！口就是嘴巴，水都是從嘴巴出來的！",
       "en": "Mouth! It is your mouth!",
       "next": "c09"
     },
     "c08c": {
       "type": "narration",
-      "text": "「目……」小石像鬼把眼睛睜得大大的，瞪了半天，一滴水也沒有。然後牠打了一個嗝，嘴角漏出一點水來。蒂莉指著牠：「水是從嘴巴出來的！嘴巴就是口！」",
+      "text": "你念：「目。」小石像鬼把眼睛睜得大大的，等了半天，一滴水也沒有。這時候牠打了一個嗝，嘴角漏出一點水來。蒂莉指著牠：「水是從嘴巴出來的！嘴巴就是口！」",
       "en": "My eyes? No water comes from its eyes. Tilly points to its mouth.",
       "next": "c09"
     },
     "c09": {
       "type": "narration",
-      "text": "「雨水從我口中落地。」你念完，那個「口」字從石頭裡浮了出來，一筆一筆變深。小石像鬼摸摸肚子，再摸摸自己的嘴巴，坐直了身體。",
+      "text": "「雨水從我口中落地。」你把整句話念完，那個「口」字就從石頭裡浮出來，一筆一筆變清楚了。小石像鬼摸摸嘴巴，忽然坐得直直的。牠想起來了！",
       "en": "You read the words. Now they are dark and clear. The little animal sits up.",
       "next": "c10"
     },
@@ -452,7 +452,7 @@
       "type": "line",
       "speaker": "gate-gargoyle",
       "expr": "excited",
-      "text": "我住在屋簷上！雨落在屋頂，我就把它吐得遠遠的！",
+      "text": "我是住在屋簷上的石像鬼！雨落在屋頂上，我就用嘴巴接住，再吐得遠遠的，房子才不會溼！",
       "en": "I live on a roof! I take the rain and spit it far away!",
       "listen": "rain",
       "next": "c11"
@@ -461,7 +461,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "smile",
-      "text": "你沒有生病。那是你的工作。",
+      "text": "所以你沒有生病，吐水本來就是你的工作，而且是很重要的工作。",
       "en": "You are not sick. This is your job.",
       "listen": "job",
       "next": "c12"
@@ -469,33 +469,33 @@
     "c12": {
       "type": "line",
       "speaker": "dragon",
-      "text": "吐水也可以是工作。我好羨慕。",
+      "text": "吐水也可以當工作？我好羨慕喔！",
       "en": "You can spit for a job? I want that job.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "text": "天亮了。小石像鬼站在晒魚架底下，抬頭看那塊木板。「太小了，不過是個屋簷。」牠很小聲地問，「我可以在這裡上班嗎？」瑪莎剛走過來，還沒回答，就看見架子上空了一格。",
+      "text": "天亮了，你們帶小石像鬼回到晒魚架。牠抬頭看那塊遮太陽的木板。「雖然有點小，不過也是屋簷。」牠很小聲地問，「我可以在這裡上班嗎？」瑪莎剛走過來，還沒回答，就看見架子上又空了一格。",
       "en": "It is morning. The little animal wants to work here. Then Martha looks at the fish. One more is gone!",
       "next": "d02"
     },
     "d02": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "又少了一條！",
+      "text": "怎麼又少了一條魚！到底是誰拿的？",
       "en": "One more fish is gone!",
       "next": "d03"
     },
     "d03": {
       "type": "line",
       "speaker": "gate-gargoyle",
-      "text": "我不吃魚。我只喝雨。",
+      "text": "不是我。我不吃魚，我只喝雨水。",
       "en": "I do not eat fish. I only drink rain.",
       "next": "d04"
     },
     "d04": {
       "type": "narration",
-      "text": "大家慢慢轉過頭。花貓坐在架子上，正在洗臉。牠的鬍子上，黏著一小片亮晶晶的魚鱗。蒂莉張大了嘴巴，一句話也說不出來。",
+      "text": "大家慢慢轉過頭，看著花貓。花貓坐在架子上洗臉，鬍子上黏著一小片亮晶晶的魚鱗。蒂莉張大了嘴巴，一句話也說不出來。",
       "en": "We all look at the cat. It is washing its face. There is fish on its face!",
       "listen": "washing",
       "next": "d05"
@@ -504,39 +504,39 @@
       "type": "line",
       "speaker": "girl",
       "expr": "surprised",
-      "text": "你……你怎麼可以！我替你寫了四條！",
+      "text": "原來魚真的是你吃的！你怎麼可以這樣！我還替你寫了四條理由！",
       "en": "Oh, no! I wrote all that for you!",
       "next": "d06"
     },
     "d06": {
       "type": "narration",
-      "text": "花貓喵了很長一段。幼龍歪著頭聽，聽完，替牠說：「牠說，不是偷。是薪水。一晚一條。魚三天前才開始晒，牠就從三天前開始上班。海鳥牠趕的，老鼠牠抓的。」",
+      "text": "花貓喵了好長一段，幼龍聽得懂，就替牠說：「牠說，那不是偷，是薪水，一晚一條。晒魚架擺出來三天，牠就守了三個晚上。海鳥是牠趕走的，老鼠也是牠抓的。」",
       "en": "The dragon tells us what the cat says. This is my pay. One night, one fish. I work all night.",
       "next": "d07"
     },
     "d07": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "誰……誰答應牠的？",
+      "text": "我又沒有答應要付牠薪水！是誰答應的？",
       "en": "Who said yes to that?",
       "next": "d08"
     },
     "d08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "牠說，你說過：「在我家，做事的人就有飯吃。」",
+      "text": "牠說就是妳啊！妳說過：「在我家，做事的人就有飯吃。」",
       "en": "You did! You said, If you work, you eat.",
       "next": "d09"
     },
     "d09": {
       "type": "narration",
-      "text": "瑪莎張開嘴，又閉起來。漢克咳了一聲，看著天空。蒂莉翻到她那封信的背面，拿起炭筆。「那以前沒有寫清楚，」她說，「現在寫清楚就好了。」",
+      "text": "瑪莎張開嘴，又閉起來，因為這句話她真的天天說。漢克趕快轉頭去看天空，假裝沒聽見。蒂莉把她那封信翻到背面，拿起炭筆：「以前沒有寫清楚，現在寫清楚就好了。」",
       "en": "Martha cannot say no. Hank looks at the sky. Tilly takes her pen. Now we write it down, she says.",
       "next": "d10"
     },
     "d10": {
       "type": "choice",
-      "prompt": "木板上要寫每個人的工作。小石像鬼該做什麼？",
+      "prompt": "蒂莉要做一塊木板，寫上每個人的工作。小石像鬼該做什麼？",
       "options": [
         {
           "text": "下雨時，把水吐到遠遠的地方",
@@ -551,40 +551,40 @@
     "d11a": {
       "type": "line",
       "speaker": "gate-gargoyle",
-      "text": "一滴也不會落在魚上！我保證。",
+      "text": "這個我會！我保證，一滴雨也不會落在魚上！",
       "en": "No rain on the fish! You will see.",
       "next": "d12"
     },
     "d11b": {
       "type": "line",
       "speaker": "gate-gargoyle",
-      "text": "老鼠……有腳耶。我怕。我還是吐水好了。",
+      "text": "老鼠……有好多腳耶，我會怕。我還是做吐水的工作好了。",
       "en": "Mice? Oh, no. I am afraid. I will take the rain.",
       "next": "d12"
     },
     "d12": {
       "type": "narration",
-      "text": "歐文來了，替架子加了一道真正的屋簷。那天下午剛好下起雨。小石像鬼蹲在簷角，張開嘴，水畫出一道彎彎的線，落在三步以外的地方。架子上的魚，一條也沒有溼。",
+      "text": "老船匠歐文來了，替晒魚架加了一道真正的屋簷。那天下午剛好下雨，小石像鬼蹲在簷角，把雨水全吐到三步以外的地方。架子上的魚，一條也沒有溼。",
       "en": "Owen makes a real roof. It starts to rain. It opens its mouth. All the fish are dry!",
       "next": "d13"
     },
     "d13": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "晒魚的，看架子的，接雨的。原來少了誰，都吃不到一條乾魚。",
+      "text": "我晒魚，花貓看架子，小石像鬼接雨水。原來少了誰，我們都吃不到好吃的魚乾！",
       "en": "One dries the fish. One looks after them. One takes the rain. Good!",
       "next": "d14"
     },
     "d14": {
       "type": "narration",
-      "text": "晚上，瑪莎端著一盤魚走到架子底下，恭恭敬敬放好。花貓聞了聞，把盤子推開一點，跳上架子，自己挑了一條。",
+      "text": "晚上，瑪莎端著一盤魚走到架子底下，恭恭敬敬地放好，這是花貓的薪水。花貓聞了聞，卻把盤子推開，跳上架子，自己挑了一條。",
       "en": "At night, Martha brings a fish for the cat. The cat looks at it. It takes a different one.",
       "next": "d15"
     },
     "d15": {
       "type": "line",
       "speaker": "dragon",
-      "text": "牠說，薪水要自己挑。",
+      "text": "牠說，謝謝，不過薪水牠要自己挑。",
       "en": "It says, I pick my own pay.",
       "next": "end"
     },
@@ -592,6 +592,12 @@
       "type": "ending",
       "endingId": "night-shift",
       "title": "上夜班的",
+      "thought": {
+        "saw": "魚每天少一條，地上還有一串溼腳印。",
+        "guessed": "留下腳印的，一定就是偷魚的。",
+        "but": "可是小石像鬼只會漏水，魚看都不看；花貓的鬍子上卻有魚鱗。",
+        "so": "原來溼腳印和少掉的魚，是兩件事，不是同一個人做的。"
+      },
       "rewards": [
         {
           "kind": "coins",

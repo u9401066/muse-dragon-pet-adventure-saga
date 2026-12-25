@@ -1,0 +1,93 @@
+{
+  "readingId": "s3-005",
+  "grade": 3,
+  "genre": "bestiary",
+  "title": "The Spoon Bird",
+  "found": "湯匙鳥澤旁邊的小木架上，畫著一隻鳥和半碗湯",
+  "source": {
+    "kind": "original"
+  },
+  "text": "Look at this bird!\nIt is big and white.\nIts legs are long and black.\nIts bill is long and black, too.\nIt looks like a spoon!\n\nThe bird walks in the water.\nIt moves its spoon left and right.\nDoes it touch a fish?\nLeft, right, left, right. Snap!\nDinner time!\n\nThe bird comes here in fall.\nIt goes north in spring.\n\nIt is not a cook.\nPlease do not ask it for soup.",
+  "translation": "你看這隻鳥！\n牠又大又白。\n牠的腳又長又黑。\n牠的嘴也是又長又黑。\n看起來就像一支湯匙！\n\n這隻鳥在水裡走路。\n牠把湯匙左右掃一掃。\n碰到魚了嗎？\n左、右、左、右。啪！\n吃晚餐囉！\n\n這隻鳥秋天來到這裡。\n春天牠就往北飛。\n\n牠不是廚師。\n請不要跟牠要湯喝。",
+  "glossary": [
+    {
+      "word": "bill",
+      "meaning": "鳥的嘴"
+    },
+    {
+      "word": "spoon",
+      "meaning": "湯匙"
+    },
+    {
+      "word": "touch",
+      "meaning": "碰到"
+    },
+    {
+      "word": "fall",
+      "meaning": "秋天"
+    },
+    {
+      "word": "north",
+      "meaning": "北方"
+    },
+    {
+      "word": "cook",
+      "meaning": "廚師，煮菜的人"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s3-005-1",
+      "level": "retrieve",
+      "prompt": "這隻鳥的什麼地方像湯匙？",
+      "choices": [
+        "its legs",
+        "its feet",
+        "its back",
+        "its bill"
+      ],
+      "answer": 3,
+      "explanation": "“Its bill is long and black, too.” 後面接著說 “It looks like a spoon!”，像湯匙的是牠的嘴 bill。腳也是又長又黑，可是文章沒有說腳像湯匙。"
+    },
+    {
+      "id": "read-s3-005-2",
+      "level": "retrieve",
+      "prompt": "牠在水裡怎麼找魚？",
+      "choices": [
+        "站著不動，等魚游過來",
+        "用嘴左右掃，碰到就夾住",
+        "飛到天上，再衝進水裡",
+        "用腳把魚踢到岸上"
+      ],
+      "answer": 1,
+      "explanation": "“It moves its spoon left and right” 是用嘴左右掃，“Does it touch a fish?” 是問碰到魚了沒有，最後 “Snap!” 就是碰到、夾住了。牠一邊走一邊掃，不是站著等。"
+    },
+    {
+      "id": "read-s3-005-3",
+      "level": "infer",
+      "prompt": "哪一個季節，從頭到尾都看得到牠？",
+      "choices": [
+        "春天",
+        "夏天",
+        "冬天",
+        "秋天"
+      ],
+      "answer": 2,
+      "explanation": "“The bird comes here in fall. It goes north in spring.” 秋天才剛來，春天就要走，只有中間的冬天，牠一直都在這裡。夏天牠已經在北方了。"
+    },
+    {
+      "id": "read-s3-005-4",
+      "level": "interpret",
+      "prompt": "最後為什麼說不要跟牠要湯喝？",
+      "choices": [
+        "寫的人在開湯匙的玩笑",
+        "牠煮的湯加了太多鹽",
+        "牠只煮湯給別的鳥喝",
+        "牠會把別人的湯全部喝光"
+      ],
+      "answer": 0,
+      "explanation": "前面說牠的嘴 “looks like a spoon”，最後才說 “It is not a cook.”。有湯匙不一定會煮湯，這是逗人笑的話，不是真的有人喝過牠煮的湯。"
+    }
+  ],
+  "status": "verified"
+}

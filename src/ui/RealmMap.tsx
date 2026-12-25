@@ -1,5 +1,5 @@
 /** 王國全圖：去過的地方、故事與委託在哪裡，以及驛馬（docs/world-map.md） */
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import mapImage from '../../assets/maps/kingdom.webp';
 import type { Zone } from '../content/schema.ts';
 import { rideTo, visited, type Ride } from '../engine/chart.ts';
@@ -14,7 +14,7 @@ const WHY: Record<Exclude<Ride, 'ok'>, string> = {
   closed: '時候還沒到，路口封著。', wild: '這裡沒有大道，驛馬走不進來。先走回大道上，再叫牠。',
 };
 
-export function RealmMap({ save, at, zone, target, onRide, onWalk, onTown, onClose }: { save: SaveData; at: readonly [number, number]; /** 人在城鎮裡時，是哪一座 */ zone: Zone | null; target: Zone | undefined; onRide: (z: Zone) => void; /** 沿著大道自己走過去；人在城鎮裡時沒有 */ onWalk?: ((z: Zone) => void) | undefined; onTown?: (() => void) | undefined; onClose: () => void }) {
+export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; at: readonly [number, number]; /** 人在城鎮裡時，是哪一座 */ zone: Zone | null; target: Zone | undefined; onRide: (z: Zone) => void; /** 沿著大道自己走過去；人在城鎮裡時沒有 */ onWalk?: ((z: Zone) => void) | undefined }) {
   const box = useRef<HTMLDivElement>(null), [pick, setPick] = useState<Zone | null>(null), { progress } = save, [W, H] = kingdom.size;
   const me = zone ? stopOf(zone) : at;
   // 打開時把自己放在畫面中央
@@ -29,7 +29,7 @@ export function RealmMap({ save, at, zone, target, onRide, onWalk, onTown, onClo
   const info = pick && spots.find((s) => s.z.id === pick.id)!, ride = pick && rideTo(pick, zone?.id ?? null, road, progress), following = trackedOf(quests, progress);
   const css = ([x, y]: readonly [number, number]) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
   return (
-    <section className="sheet map">
+    <section className="sheet map">{head}
       <div className="scroll" ref={box}><div className="sheetmap"><img src={mapImage} alt="洛恩王國全圖" />
         {spots.map((s) => <button key={s.z.id} type="button" className={`stop ${s.been ? 'been' : ''} ${pick === s.z ? 'on' : ''}`} style={css(stopOf(s.z))} aria-label={s.z.name} onClick={() => setPick(s.z)}>
           {s.goal ? <b className="main">！</b> : s.taken ? <b className="taken">！</b> : s.open ? <b className="open">？</b> : null}</button>)}
@@ -42,7 +42,6 @@ export function RealmMap({ save, at, zone, target, onRide, onWalk, onTown, onClo
           {onWalk && ride !== 'here' && ride !== 'closed' && <button type="button" className="quiet" onClick={() => onWalk(info.z)}>沿路走</button>}
           {ride === 'ok' && <button type="button" className="go" onClick={() => onRide(info.z)}>搭驛馬</button>}</div>
         : <p className="soft">點一座去過的城鎮，可以搭驛馬直接到，也可以沿著大道走過去。</p>}
-      <div className="row">{onTown && <button type="button" className="quiet" onClick={onTown}>看這座城鎮</button>}<button type="button" className="go" onClick={onClose}>收起地圖</button></div>
     </section>
   );
 }

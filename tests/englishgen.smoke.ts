@@ -10,6 +10,8 @@ const spread = (i: number): number => (i * 3331 + 17) % 1_000_000;
 /** 題幹長度：中文一個字算 1，英文一個單字算 2，標點與數字不算 */
 const size = (text: string): number => (text.match(/[\u4e00-\u9fff]/g)?.length ?? 0) + 2 * (text.match(/[A-Za-z][A-Za-z'-]*/g)?.length ?? 0);
 const LIMIT: Record<number, number> = { 3: 60, 5: 100 };
+/** 要讀一段文章的題目另外算：便條、短文（40–70 個字）、告示 */
+const LONGER: Record<string, number> = { '3/note': 80, '5/passage': 160, '5/notice': 120 };
 
 const units = (JSON.parse(readFileSync('data/curriculum.json', 'utf-8')) as { subjects: { id: string; units: { id: string; grades: number[] }[] }[] }).subjects.find((s) => s.id === 'english')!.units;
 const codes = (JSON.parse(readFileSync('data/curriculum-map.json', 'utf-8')) as { subject: string; grade: number; code: string }[]).filter((e) => e.subject === '英語文');
@@ -50,7 +52,7 @@ for (const grade of [3, 5]) {
           if (q.choices!.length !== 4 || new Set(q.choices).size !== 4) bad.push(`選項重複：${q.choices!.join('|')}`);
           if (BANNED.test(all)) bad.push(`用詞不對：${BANNED.exec(all)![0]}：${all}`);
           if (s.id === 'lost' && /stop|help|bridge|river|boat|ship|lamp|橋|河|船|燈|救/i.test(all)) bad.push(`碰到主線的情境：${all}`);
-          if (size(q.prompt) > (data && grade === 5 ? 120 : LIMIT[grade]!)) bad.push(`太長 ${size(q.prompt)}：${q.prompt}`);
+          if (size(q.prompt) > (LONGER[`${grade}/${s.id}`] ?? (data && grade === 5 ? 120 : LIMIT[grade]!))) bad.push(`太長 ${size(q.prompt)}：${q.prompt}`);
           if (/ {2}|[\u4e00-\u9fff][A-Za-z0-9]|[A-Za-z0-9][\u4e00-\u9fff]|。。|\.。|在在/.test(all)) bad.push(`空格或標點不對：${all}`);
           if (!questionSchema.safeParse(q).success || !idPattern.test(q.id)) bad.push(`格式不合：${q.id}`);
         }
@@ -61,6 +63,29 @@ for (const grade of [3, 5]) {
     }
   });
 }
+
+describe('招牌、便條、短文、告示、接話', () => {
+  /** 換掉會變的人名、數字和字，同一種情境看成一樣 */
+  const scene: Record<string, (q: string) => string> = {
+    '3/sign': (q) => /寫著：\n(.+)/.exec(q)?.[1] ?? '', '3/note': (q) => q.replace(/^.+\n(?=.+\n)/, '').split(' ').slice(0, 2).join(' ').replace(/^\w+ can$/, 'can'), '5/passage': (q) => q.split(' ').slice(0, 3).join(' '), '5/notice': (q) => q.split('\n')[0]!, '5/next': (q) => q.split('\n')[2]!.replace(/(ferry|bus|train|boat|glasses|eggs|plates|cups|deck|umbrella)|\b[A-Z][a-z]+day\b/g, '').split(' ').slice(0, 4).join(' '),
+  };
+  const drawn = (grade: number, skill: string) => ([1, 2, 3] as const).flatMap((d) => Array.from({ length: SEEDS }, (_, i) => englishQuestion(grade, skill, d, spread(i))));
+  test('每一種至少十二個情境，解說都引用原文', () => {
+    for (const [key, name] of Object.entries(scene)) {
+      const [grade, skill] = key.split('/') as [string, string], all = drawn(Number(grade), skill);
+      expect([key, new Set(all.map((q) => name(q.prompt)).filter(Boolean)).size >= 12]).toEqual([key, true]);
+      expect(all.filter((q) => !/[A-Za-z]{2,}|\d:\d\d/.test(q.explanation)).map((q) => q.prompt)).toEqual([]);
+    }
+  });
+  test('便條兩到四句、每句不超過八個字；短文四十到七十個字', () => {
+    const count = (text: string) => text.match(/[A-Za-z][A-Za-z'-]*/g)?.length ?? 0;
+    for (const q of drawn(3, 'note')) {
+      const list = q.prompt.split('\n').slice(0, -2).filter((l) => !l.endsWith(',')).join(' ').match(/[^.!?]+[.!?]/g)!;
+      expect([q.prompt, list.length >= 2 && list.length <= 4 && list.every((s) => count(s) <= 8)]).toEqual([q.prompt, true]);
+    }
+    for (const q of drawn(5, 'passage')) { const n = count(q.prompt.split('\n').slice(0, -1).join(' ')); expect([q.prompt, n >= 40 && n <= 70]).toEqual([q.prompt, true]); }
+  });
+});
 
 describe('edge：題號還原與不存在的題目', () => {
   test('同一個種子永遠同一題，由題號可以還原整題', () => {

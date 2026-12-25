@@ -1,8 +1,9 @@
 /** 喚名（戰鬥）回合規則：純函式，畫面只負責演出。設計見 docs/battle.md，傷害公式見 battle.ts */
 import type { Foe, Question } from '../content/schema.ts';
 import type { DragonStage, SaveData, Subject } from '../save/types.ts';
-import { breathOf, type Breath } from './breath.ts';
+import { BREATHS, breathOf, type Breath } from './breath.ts';
 import { NO_PERKS, type Perks } from './gear.ts';
+import { BURN, GIFTS, rankOf } from './skilltree.ts';
 import { adjustDifficulty, breathDamage, comboDamage, slashDamage, type Difficulty } from './battle.ts';
 
 /** HP 是希爾薇與龍共用的體力。孩子在場外念字、選技能。 */
@@ -23,11 +24,13 @@ export const MAX_STARS = 5;
 /** 技能需要的星星 */
 export const COST = { guard: 2, breath: 3, combo: 5 } as const;
 export type Skill = keyof typeof COST;
+/** 學會「滿月」以後，合擊少用一顆星 */
+export const costOf = (team: Pick<Team, 'arts'>, skill: Skill): number => COST[skill] - (skill === 'combo' && team.arts?.includes('full-moon') ? 1 : 0);
 export type Intent = 'attack' | 'charge' | 'heavy';
 type Rules = Pick<Foe, 'power' | 'period'> & Partial<Pick<Foe, 'id' | 'kind'>>;
 
-/** 養成帶進戰鬥的實力；mastery 為這場對應學科的熟練度 */
-export interface Team { stage: DragonStage; mastery: number; hunger: number; sylvieLevel: number; /** 龍的等級，讓龍息每一級都長一點 */ level?: number; /** 裝備加成（gear.ts） */ perks: Perks; equipment?: SaveData['equipment'] }
+/** 養成帶進戰鬥的實力；mastery 為對手缺的那種氣息的力道 */
+export interface Team { /** 每種氣息的力道 0–100；沒給就都用 mastery */ force?: Partial<Record<Breath, number>>; /** 本命氣息：法術更強，合擊時一起發動 */ attuned?: readonly Breath[]; stage: DragonStage; mastery: number; hunger: number; sylvieLevel: number; /** 龍的等級，讓龍息每一級都長一點 */ level?: number; /** 裝備與技能的加成（gear.ts） */ perks: Perks; /** 技能樹上學會的，兩個人的放在一起 */ arts?: readonly string[]; equipment?: SaveData['equipment'] }
 export const NEW_TEAM: Team = { stage: 'hatchling', mastery: 0, hunger: 100, sylvieLevel: 1, perks: NO_PERKS };
 
 export interface Duel {
@@ -39,8 +42,10 @@ export interface Duel {
   /** 對手本回合已因逾時行動過 */
   acted: boolean;
   shield: boolean;
-  /** 被冰息凍住，下一次出手少三成力氣 */
+  /** 被冰息凍住，下一次出手力氣變小 */
   chill: boolean;
+  /** 餘火：還會燒幾題 */
+  burn: number;
   stars: number;
   streak: number;
   wrongStreak: number;
@@ -55,7 +60,7 @@ export const FRESH: Start = { ember: false, kept: 0, ally: null, times: 0 };
 export const EMBER_STARS = 2;
 
 export const newDuel = (foeHp: number, team: Team = NEW_TEAM, start: Start = FRESH): Duel => ({
-  team, foeHp: Math.max(1, Math.round(foeHp * (1 - start.kept))), hp: PLAYER_HP, turn: 0, acted: false, shield: start.ally !== null, chill: false, stars: Math.min(MAX_STARS, team.perks.stars + (start.ember ? EMBER_STARS : 0)), streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
+  team, foeHp: Math.max(1, Math.round(foeHp * (1 - start.kept))), hp: PLAYER_HP, turn: 0, acted: false, shield: start.ally !== null, chill: false, burn: 0, stars: Math.min(MAX_STARS, team.perks.stars + (start.ember ? EMBER_STARS : 0)), streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
 });
 
 /** 對手預告：普通攻擊……蓄力、大招，依 period 循環 */
@@ -90,7 +95,7 @@ const traits: Readonly<Record<string, Trait>> = {
   'hollow-armor': { clue: '盔甲舉劍時，胸前露出空隙。牠蓄力或劈下時，合擊多打 10 點。', effect: 'combo', amount: 10, when: (_, i) => i !== 'attack' },
   'ink-wraith': { clue: '墨漬怕字連成句。從連對第三題起，每劍多打 3 點。', effect: 'slash', amount: 3, when: d => d.streak >= 2 },
   'net-crab': { clue: '網一撒開，繩結就露出來了。這時用冰息，多打 9 點。', effect: 'breath', amount: 9, when: heavy },
-  'cairn-hound': { clue: '石堆犬一口氣衝下山，回頭得數三顆石子。牠每次衝完，下一題答對多打 6 點。', effect: 'slash', amount: 6, when: after },
+  'cairn-hound': { clue: '石堆犬一口氣衝下山，回頭要數三顆石子。牠每次衝完，下一題答對多打 6 點。', effect: 'slash', amount: 6, when: after },
   'half-thunderbird': { clue: '雷鳥先閃光才打雷。蓄力那題答對，雷聲就會弱三成。', effect: 'weaken', amount: 30, when: (d, i) => i === 'heavy' && d.streak >= 1 },
   'bookworm': { clue: '書蠹吞字時肚子會亮。趁牠蓄力答對，多打 4 點。', effect: 'slash', amount: 4, when: charging },
   'chained-tome': { clue: '書要咬人時，鎖扣會彈開。趁牠出大招用合擊，多打 12 點。', effect: 'combo', amount: 12, when: heavy },
@@ -99,7 +104,7 @@ const traits: Readonly<Record<string, Trait>> = {
   'torn-banner': { clue: '戰旗大喊一聲以後，旗面會癟下去。下一題用龍息，多打 7 點。', effect: 'breath', amount: 7, when: after },
   'barnacle-knight': { clue: '大潮推過以後，盔甲裡的水會流掉一半。牠每次放完大招，下一題用龍息，多打 8 點。', effect: 'breath', amount: 8, when: after },
   'bridge-colossus': { clue: '牠怕橋掉下來，橫掃以前要先把橋扛穩。蓄力那題答對，橫掃只剩六成力氣。', effect: 'weaken', amount: 40, when: (d, i) => i === 'heavy' && d.streak >= 1 },
-  'tankard-imp': { clue: '三隻杯子疊不穩。牠搖晃時答對，下一招只剩一半力氣。', effect: 'weaken', amount: 50, when: (d, i) => i === 'heavy' && d.streak >= 1 },
+  'tankard-imp': { clue: '三個杯子疊不穩。牠搖晃時答對，下一招只剩一半力氣。', effect: 'weaken', amount: 50, when: (d, i) => i === 'heavy' && d.streak >= 1 },
 };
 
 export function opening(d: Duel, foe: Pick<Rules, 'id' | 'period'>): Trait | undefined {
@@ -111,21 +116,23 @@ export function opening(d: Duel, foe: Pick<Rules, 'id' | 'period'>): Trait | und
 export const clueOf = (id: string) => traits[id]?.clue;
 
 /** 凍住以後剩下的力氣 */
-const CHILL = 0.7;
+const cold = (d: Duel): number => (d.chill ? GIFTS.ice[rankOf(d.team.arts, 'ice')] : 1);
+/** 盾擋掉一擊；學會「守住大家」會還回一顆星 */
+const blocked = (d: Duel): Duel => ({ ...d, shield: false, stars: Math.min(MAX_STARS, d.stars + (d.team.arts?.includes('shield-wall') ? 1 : 0)) });
 /** 對手行動；護盾抵擋一次。蓄力回合不攻擊，也不消耗護盾 */
 function foeActs(d: Duel, foe: Rules, chance: Trait | undefined): { next: Duel; taken: number; blocked: boolean } {
   const intent = intentOf(d.turn, foe.period);
   if (intent === 'charge' || d.acted) return { next: d, taken: 0, blocked: false };
   if (d.shield) {
     const hp = chance?.effect === 'block' ? Math.min(PLAYER_HP, d.hp + chance.amount) : d.hp;
-    return { next: { ...d, hp, shield: false, acted: true }, taken: 0, blocked: true };
+    return { next: { ...blocked(d), hp, acted: true }, taken: 0, blocked: true };
   }
-  const scale = (chance?.effect === 'weaken' ? 1 - chance.amount / 100 : 1) * (d.chill ? CHILL : 1);
+  const scale = (chance?.effect === 'weaken' ? 1 - chance.amount / 100 : 1) * cold(d);
   const taken = Math.min(d.hp, Math.ceil((intent === 'heavy' ? Math.ceil(foe.power * 1.5) : foe.power) * scale * (1 - d.team.perks.guard)));
   return { next: { ...d, hp: d.hp - taken, acted: true, chill: false }, taken, blocked: false };
 }
 
-export interface Outcome { next: Duel; dealt: number; taken: number; blocked: boolean }
+export interface Outcome { next: Duel; dealt: number; taken: number; blocked: boolean; /** 餘火燒掉的 */ burnt?: number }
 
 /** 作答結束一回合：答對出劍；答錯或遇上大招時對手行動 */
 export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>, foe: Rules, speed: number): Outcome {
@@ -145,10 +152,15 @@ export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>,
     };
   } else {
     const wrongStreak = d.wrongStreak + 1, difficulty = adjustDifficulty(d.difficulty, 0, wrongStreak);
-    mid = { ...d, answered, streak: 0, wrongStreak: difficulty === d.difficulty ? wrongStreak : 0, difficulty, stars: Math.max(0, d.stars - 1) };
+    // 「錯了再想」：每場第一次答錯，連續答對不中斷
+    const kept = d.answered === d.correct && d.team.arts?.includes('try-again');
+    mid = { ...d, answered, streak: kept ? d.streak : 0, wrongStreak: difficulty === d.difficulty ? wrongStreak : 0, difficulty, stars: Math.max(0, d.stars - 1) };
   }
+  // 餘火不管答對答錯都會燒，燒完最後一點，對手就來不及出手
+  const burnt = d.burn > 0 ? Math.min(mid.foeHp, GIFTS.fire[rankOf(d.team.arts, 'fire')]) : 0;
+  if (d.burn > 0) mid = { ...mid, foeHp: mid.foeHp - burnt, burn: d.burn - 1 };
   const hit = mid.foeHp > 0 && (!right || intent === 'heavy') ? foeActs(mid, foe, chance) : { next: mid, taken: 0, blocked: false };
-  return { dealt, taken: hit.taken, blocked: hit.blocked, next: { ...hit.next, turn: d.turn + 1, acted: false } };
+  return { dealt, burnt, taken: hit.taken, blocked: hit.blocked, next: { ...hit.next, turn: d.turn + 1, acted: false } };
 }
 
 /** 逾時：對手照預告先行動一次，不算答錯、不影響連對與星星 */
@@ -156,26 +168,42 @@ export function timeout(d: Duel, foe: Rules): Outcome {
   return { dealt: 0, ...foeActs(d, foe, opening(d, foe)) };
 }
 
-export const canUse = (d: Duel, skill: Skill): boolean => d.foeHp > 0 && d.hp > 0 && d.stars >= COST[skill] && !(skill === 'guard' && d.shield);
+export const canUse = (d: Duel, skill: Skill): boolean => d.foeHp > 0 && d.hp > 0 && d.stars >= costOf(d.team, skill) && !(skill === 'guard' && d.shield);
 
-/** 放技能：不佔回合、不必作答。龍息看進化階段、學科熟練度與飽食 */
-export function cast(d: Duel, skill: Skill, foe?: Pick<Rules, 'id' | 'period' | 'kind'>): { next: Duel; dealt: number } {
-  if (!canUse(d, skill)) return { next: d, dealt: 0 };
-  const paid = { ...d, stars: d.stars - COST[skill] };
-  if (skill === 'guard') return { next: { ...paid, shield: true }, dealt: 0 };
-  const fire = Math.round(breathDamage(d.team) * (1 + d.team.perks.breath));
-  const power = skill === 'breath' ? Math.round(fire * (foe?.kind && breathOf(foe.kind) === 'fire' ? 1.1 : 1)) : comboDamage(slashDamage({ difficulty: d.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak }), fire);
-  const chance = foe && opening(d, foe);
-  const dealt = Math.min(d.foeHp, power + (power > 0 && chance?.effect === skill ? chance.amount : 0));
-  const next = { ...paid, foeHp: d.foeHp - dealt };
-  return { next: skill === 'breath' && foe?.kind ? gifted(next, breathOf(foe.kind)) : next, dealt };
+/** 對手缺的那種氣息，龍天生就吐得出來；學會法術以後，別的氣息也能用 */
+export const spellsOf = (team: Pick<Team, 'arts'>, lacks: Breath): Breath[] => [lacks, ...BREATHS.filter((b) => b !== lacks && rankOf(team.arts, b) > 0)];
+/** 共鳴：吐出牠缺的氣息；本命：龍的樣子就是這種氣息。兩個都有就相乘 */
+export const RESONANCE = 1.2, ATTUNED = 1.3;
+/** 這一口龍息打幾點，還沒算星星與破綻 */
+export function spellPower(team: Team, air: Breath, lacks: Breath | undefined): number {
+  const born = breathDamage({ ...team, mastery: team.force?.[air] ?? team.mastery });
+  return Math.round(born * (1 + team.perks.breath) * (air === lacks ? RESONANCE : 1) * (team.attuned?.includes(air) ? ATTUNED : 1));
 }
-/** 五種氣息各自的餘威；火息直接算在傷害裡 */
+
+/** 放技能：不佔回合、不必作答。air 是選的法術，沒選就吐出對手缺的氣息 */
+export function cast(d: Duel, skill: Skill, foe?: Pick<Rules, 'id' | 'period' | 'kind'>, air?: Breath): { next: Duel; dealt: number } {
+  const lacks = foe?.kind && breathOf(foe.kind);
+  if (!canUse(d, skill) || (air && lacks && !spellsOf(d.team, lacks).includes(air))) return { next: d, dealt: 0 };
+  const paid = { ...d, stars: d.stars - costOf(d.team, skill) };
+  if (skill === 'guard') return { next: { ...paid, shield: true }, dealt: 0 };
+  const breath = air ?? lacks, chance = foe && opening(d, foe);
+  // 合擊帶著龍的本命氣息：有幾種，就一起發動幾種
+  const airs = skill === 'combo' ? d.team.attuned ?? [] : breath ? [breath] : [];
+  const fire = breath ? spellPower(d.team, breath, lacks) : Math.round(breathDamage(d.team) * (1 + d.team.perks.breath));
+  const power = skill === 'breath' ? fire : comboDamage(slashDamage({ difficulty: d.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak }), fire);
+  const dealt = Math.min(d.foeHp, power + (power > 0 && chance?.effect === skill ? chance.amount : 0) + (airs.includes('earth') ? GIFTS.earth[rankOf(d.team.arts, 'earth')] : 0));
+  return { next: airs.reduce(gifted, { ...paid, foeHp: d.foeHp - dealt }), dealt };
+}
+/** 五種氣息各自的餘威；土息多打的直接算在傷害裡 */
 function gifted(d: Duel, breath: Breath): Duel {
-  if (breath === 'wood') return { ...d, hp: Math.min(PLAYER_HP, d.hp + 6) };
-  if (breath === 'ice') return { ...d, chill: true };
-  if (breath === 'wind') return { ...d, stars: Math.min(MAX_STARS, d.stars + 1) };
-  return breath === 'earth' ? { ...d, shield: true } : d;
+  const rank = rankOf(d.team.arts, breath);
+  switch (breath) {
+    case 'fire': return { ...d, burn: BURN };
+    case 'wood': return { ...d, hp: Math.min(PLAYER_HP, d.hp + GIFTS.wood[rank]) };
+    case 'ice': return { ...d, chill: true };
+    case 'wind': return { ...d, stars: Math.min(MAX_STARS, d.stars + (rank === 3 ? 2 : 1)), streak: d.streak + GIFTS.wind[rank] };
+    case 'earth': return { ...d, shield: true };
+  }
 }
 
 /** 喝下熱湯：恢復體力，不佔回合 */
@@ -208,8 +236,8 @@ export function tilesOf(text: string, foeHp: number, max: number, others: readon
 /** 全部喊對，牠立刻想起自己是誰；錯一個字就直接挨一擊，只有立好的護盾擋得住 */
 export function callName(d: Duel, said: string, text: string, foe: Pick<Rules, 'power'>): Outcome & { right: boolean } {
   if (said === text) return { right: true, next: { ...d, foeHp: 0 }, dealt: d.foeHp, taken: 0, blocked: false };
-  if (d.shield) return { right: false, next: { ...d, shield: false }, dealt: 0, taken: 0, blocked: true };
-  const taken = Math.min(d.hp, Math.ceil(foe.power * (d.chill ? CHILL : 1) * (1 - d.team.perks.guard)));
+  if (d.shield) return { right: false, next: blocked(d), dealt: 0, taken: 0, blocked: true };
+  const taken = Math.min(d.hp, Math.ceil(foe.power * cold(d) * (1 - d.team.perks.guard)));
   return { right: false, next: { ...d, hp: d.hp - taken, chill: false }, dealt: 0, taken, blocked: false };
 }
 

@@ -63,7 +63,7 @@ $('zone').onclick=()=>{
     const b=button(z.name+' · '+objectives[i],()=>{r=i;state=records[i]!;face='-side';flip=false;modal.close();save();});
     const info=document.createElement('small');info.textContent=total(records[i]!)+' / 10';b.append(info);
   });
-  paragraph(transient?'瀏覽器無法保存，下次開啟會重新開始。':'每區各自記住上次的位置。拖曳地圖或用方向鍵移動。');
+  paragraph(transient?'瀏覽器無法存檔，下次開啟會重新開始。':'每區各自記住上次的位置。拖曳地圖或用方向鍵移動。');
 };
 $('rides').onclick=()=>{
   sheet('驛馬回程');

@@ -2,9 +2,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { isLost } from '../engine/made.ts';
 import type { Foe, Question } from '../content/schema.ts';
-import { BREATH, breathOf, GIFT } from '../engine/breath.ts';
+import { BREATH, breathOf, type Breath } from '../engine/breath.ts';
+import { giftText, rankOf, SPELL } from '../engine/skilltree.ts';
+import { airText } from './flow.ts';
 import { Challenge } from '../../assets/battle/encounters/Challenge.tsx';
-import { callName, canCall, tilesOf, mixedDraw, lostDue, trialGrade, gradeLabel, difficultyLabel, difficultyRange, heal, answer, clueOf, opening, canUse, cast, COST, draw, inscriptionOf, intentOf, NAME_ROW, rowsOf, steady, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
+import { spellPower, spellsOf, callName, canCall, tilesOf, mixedDraw, lostDue, trialGrade, gradeLabel, difficultyLabel, difficultyRange, heal, answer, clueOf, opening, canUse, cast, costOf, draw, inscriptionOf, intentOf, NAME_ROW, rowsOf, steady, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
 import { speedBonus, timeLimit } from '../engine/foe.ts';
 import { BERRY, type Gains, type GameAction, type Result } from '../save/actions.ts';
 import type { SaveData, TimeMode } from '../save/types.ts';
@@ -13,6 +15,7 @@ import { foes, lookup, questionsFor, recalled, toldIn } from './content.ts';
 import { outfitFromPerks, wornItems } from './battle-art.ts';
 import { Fitting, racks } from './Fitting.tsx';
 import { NameCall } from './NameCall.tsx';
+import { Ask } from './Ask.tsx';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { DragonXP, Grown, Loot, useWas } from './Reward.tsx';
 import { StarRow, VitalBar } from '../../assets/ui/kit.tsx';
@@ -21,9 +24,9 @@ import type { World } from './world/index.ts';
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ dress, road, growth, foe, grade, time, world, team, tools, seen, wrong, story = {}, friend, rite, regalia, deck, start, onEnd, onAnswer, onWin, onUse }: {
+export function BattlePanel({ dress, road, growth, foe, grade, time, world, team, tools, seen, wrong, story = {}, friend, rite, regalia, deck, start, voice = false, onEnd, onAnswer, onWin, onUse }: {
   /** 戰前換裝直接穿在存檔裡；路上的殘影不換 */ dress?: { save: SaveData; act: (a: GameAction) => Result };
-  /** 旅途上的殘影，只在本場練習。 */ road?: boolean; /** 幼龍的名字與目前累計經驗 */ growth: { name: string; xp: number };
+  /** 設定裡開著英文配音 */ voice?: boolean; /** 旅途上的殘影，只在本場練習。 */ road?: boolean; /** 幼龍的名字與目前累計經驗 */ growth: { name: string; xp: number };
   foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[]; /** 讀過的故事 */ story?: Readonly<Record<string, { ending: string | null }>>;
   /** 已經復名、只是來練習的夥伴 */
   /** 替禮甲喚名（Codex：regalia.ts） */ regalia?: boolean; friend: boolean; /** 解咒戰或心石試煉 */ rite?: 'curse' | 'heart' | undefined; /** 這兩種戰鬥自己準備題目 */ deck?: (() => Question[]) | undefined; /** 餘燼、保留的真名、來幫忙的夥伴 */ start: Start;
@@ -32,12 +35,12 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
   tools: { hint: number; heal: number }; onUse: (kind: 'hint' | 'heal') => boolean;
 }) {
   const pool = useRef<Question[] | null>(null);
-  pool.current ??= deck?.() ?? questionsFor(foe, seen, wrong);
+  pool.current ??= deck?.() ?? questionsFor(foe, seen, wrong, story);
   const known = useRef(friend).current; // 勝利後 friend 會變，本場以開戰時為準
   const used = useRef(new Set<string>()), missed = useRef<Question[]>([]);
   const opened = useRef(start).current;
   const lostTurn = useRef(Math.floor(Math.random() * 3)).current;
-  /** 讀過的路邊故事：大約兩場遇到一題，和消失題錯開 */
+  /** 讀過的路邊故事，或聽過的海語：大約兩場遇到一題，和消失題錯開 */
   const recallTurn = useRef(Math.random() < 0.5 ? 3 : -1).current, memory = useRef<Question[] | null>(null);
   memory.current ??= rite || deck ? [] : recalled(foe, story);
   const mixed = useRef<ReturnType<typeof mixedDraw> | null>(null);
@@ -57,10 +60,12 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
   const [intro, setIntro] = useState(!road);
   const [over, setOver] = useState<'won' | 'lost' | null>(null);
   const [note, setNote] = useState('');
-  const [got, setGot] = useState({ xp: 0, berries: 0, coins: 0, level: 0, items: [] as string[] });
+  const [got, setGot] = useState({ xp: 0, berries: 0, coins: 0, level: 0, items: [] as string[], air: undefined as Gains['air'] });
   const [free, setFree] = useState(team.perks.hint);
   const [struck, setStruck] = useState<number[]>([]);
-  const gain = (g: Gains) => setGot((s) => ({ xp: s.xp + g.xp, berries: s.berries + g.berries, coins: s.coins + g.coins, level: g.level ?? s.level, items: [...s.items, ...g.items] }));
+  /** 正在挑要吐哪一種氣息 */
+  const [casting, setCasting] = useState(false);
+  const gain = (g: Gains) => setGot((s) => ({ xp: s.xp + g.xp, berries: s.berries + g.berries, coins: s.coins + g.coins, level: g.level ?? s.level, items: [...s.items, ...g.items], air: g.air ?? s.air }));
   const why = useRef<HTMLParagraphElement>(null);
   // 題目太長時：先縮小行距（1），再把戰鬥畫面往上推（2），還放不下才提示往下滑
   const sheet = useRef<HTMLDivElement>(null);
@@ -95,6 +100,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
   // 引擎立即結算。上方銘文與體力等到命中才改，若同回合反擊則分兩次顯示。
   const [shown, setShown] = useState(duel);
   const bars = playing ? shown : duel;
+  useEffect(() => { scene.syncWard(bars.shield && !intro && !over); }, [scene, bars.shield, intro, over]);
   const hpWas = useWas(bars.hp), foeWas = useWas(bars.foeHp), starsWas = useWas(duel.stars);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -144,7 +150,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
       sound.play(r.blocked ? 'guard' : 'hurt', 0.14);
     }
     setDuel(r.next);
-    setNote(intent === 'charge' ? '沙漏流盡了，牠還在蓄力。題目還在，慢慢想。' : '沙漏流盡，牠搶先動了。題目還在，慢慢想。');
+    setNote(intent === 'charge' ? '沙漏漏完了，牠還在蓄力。題目還在，慢慢想。' : '沙漏漏完了，牠搶先出手。題目還在，慢慢想。');
     if (r.next.hp <= 0) setOver('lost');
   }, [late]);
   useEffect(() => { if (over === 'won') { gain(onWin()); const t = setTimeout(() => scene.restore(), playing ? 1380 : 200); return () => clearTimeout(t); } return undefined; }, [over]);
@@ -153,6 +159,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
     if (playing || picked !== null) return;
     const right = i === s.answer, r = answer(duel, right, q, rules, late ? 0 : speedBonus(left, limit));
     if (!right) missed.current.push(q);
+    setCasting(false);
     setPicked(i); setDuel(r.next); setNote('');
     gain(onAnswer(q, q.choices!.indexOf(s.choices[i]!)));
     const counter = r.taken || r.blocked;
@@ -165,22 +172,24 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
       scene.strike(r.taken, r.blocked, intent === 'heavy', () => show(r.next), right ? 700 : 0);
       sound.play(r.blocked ? 'guard' : 'hurt', right ? 0.84 : 0.14);
     }
+    if (r.burnt) { scene.singe(r.burnt); if (!right) show(r.next); }
   };
   const forward = () => {
     if (duel.foeHp <= 0) return setOver('won');
     if (duel.hp <= 0) return setOver('lost');
-    setPicked(null); setStruck([]); setNote(''); setQ(next(duel));
+    setPicked(null); setStruck([]); setNote(''); setCasting(false); setQ(next(duel));
   };
-  const air = BREATH[breathOf(foe.kind)].name;
-  const use = (skill: Skill) => {
+  const lacks = breathOf(foe.kind), spells = spellsOf(duel.team, lacks);
+  const use = (skill: Skill, air: Breath = lacks) => {
+    setCasting(false);
     if (playing) return;
-    const r = cast(duel, skill, rules);
+    const r = cast(duel, skill, rules, skill === 'breath' ? air : undefined);
     if (r.next === duel) return;
     const show = play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460);
     setDuel(r.next); sound.play(skill);
     if (skill === 'guard') { scene.guard(); show(r.next); setNote('希爾薇舉盾護住龍，能擋下一次攻擊。'); }
-    else if (skill === 'breath') { scene.breath(r.dealt, () => show(r.next)); setNote(`${pet}深吸一口氣，吐出${air}，${GIFT[breathOf(foe.kind)]}！`); }
-    else { scene.combo(r.dealt, () => show(r.next)); setNote(`長劍裹上${air}，希爾薇與${pet}一起出手！`); }
+    else if (skill === 'breath') { scene.breath(r.dealt, () => show(r.next), air); setNote(`${pet}深吸一口氣，吐出${BREATH[air].name}${air === lacks ? '，正好是牠缺的' : ''}。${giftText(duel.team.arts, air)}！`); }
+    else { const airs = duel.team.attuned ?? []; scene.combo(r.dealt, () => show(r.next), airs); setNote(`長劍裹上${(airs.length ? airs : [lacks]).map((b) => BREATH[b].name).join('和')}，希爾薇與${pet}一起出手！`); }
     if (r.next.foeHp <= 0) setOver('won');
   };
   const strike = () => {
@@ -188,7 +197,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
     const wrong = s.choices.map((_, i) => i).filter((i) => i !== s.answer);
     setStruck([wrong[Math.floor(Math.random() * wrong.length)]!]);
   };
-  const drink = () => { if (onUse('heal')) { setDuel(heal(duel)); setNote('熱湯下肚，力氣回來了。'); } };
+  const drink = () => { if (onUse('heal')) { setDuel(heal(duel)); setNote('喝完熱湯，力氣又回來了。'); } };
   const hints = free + tools.hint;
   const nameable = !rite && live && !playing && canCall(duel, foe.hp);
   // 混進去的字整場不變，重開幾次也比對不出來
@@ -220,31 +229,31 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
         {intro ? (
           fitting && dress ? <Fitting {...dress} onDone={() => setFitting(false)} /> : <><h2>{foe.name}</h2>
             <Challenge foe={foe} difficulty={difficultyRange(pool.current)} mixed={rite === 'curse'} />
-            <p>{known ? `${foe.friend}想陪你練習。輸贏都沒關係。` : opened.times > 0 ? `牠停下來，看了你一眼。牠記得你${opened.kept > 0 ? '，也記得你念回來的那幾個字' : ''}。` : foe.intro}</p>
-            {opened.ally && <p className="note">{opened.ally}趕來支援：「第一下，我替你們擋。」</p>}
-            {opened.ember && <p className="note">掌心的餘燼還溫著。開場就帶 2 顆星。</p>}
+            <p>{known ? `${foe.friend}想陪你練習。輸贏都沒關係。` : opened.times > 0 ? `牠停下來，看了你一眼。牠記得你${opened.kept > 0 ? '，也記得你幫牠找回的那幾個字' : ''}。` : foe.intro}</p>
+            {opened.ally && <p className="note">{opened.ally}趕來支援：「第一下我幫你們擋。」</p>}
+            {opened.ember && <p className="note">掌心的餘燼還溫著。開場多 2 顆星，最多 5 顆。</p>}
             {clue && <p className="foe-clue">{clue}</p>}
-            {team.hunger < 50 && <p className="note">{pet}餓著肚子，龍息會變弱。先餵牠會比較好。</p>}
-            <p className="soft">{rite === 'heart' ? '每答對一題，石壁上的字就亮起幾個。整句亮完，這一層就過了。' : rite ? '這裡只有難題。每答對一題，被刮掉的字就浮回幾個。輸了也不會失去任何東西，可以再試。' : '你在後方念出答案，希爾薇和龍在前方迎戰。答對就有星星，存起來可以指揮合擊。'}</p>
+            {team.hunger < 50 && <p className="note">{pet}餓著肚子，龍息會變弱。先餵飽牠會比較好。</p>}
+            <p className="soft">{rite === 'heart' ? '每答對一題，石壁上的字就會亮起幾個。整句亮完，這一層就過了。' : rite ? '這裡只有難題。每答對一題，被刮掉的字就會浮現幾個。輸了也不會少掉任何東西，可以再試一次。' : '你在後方念出答案，希爾薇和龍在前方迎戰。答對就有星星，存起來可以指揮合擊。'}</p>
             <div className="row outfit-row">
               {dress && racks(dress.save).length > 0 && <button type="button" className="quiet" onClick={() => setFitting(true)}>換裝備</button>}
-              <button type="button" className="go" onClick={() => setIntro(false)}>{regalia ? '替禮甲喚名' : rite === 'heart' ? '開始試煉' : rite ? '開始解咒' : '開始喚名'}</button>
+              <button type="button" className="go" onClick={() => setIntro(false)}>{regalia ? '替禮甲喚名' : rite === 'heart' ? '開始試煉' : rite ? '開始解開詛咒' : '開始喚名'}</button>
             </div></>
         ) : road && over && !playing ? (
           <>
             <h2>{over === 'won' ? '影子想起了名字' : '影子退回霧裡'}</h2>
             {over === 'won' && <p className="whole">{rowsOf(foe.inscription).map((r) => <span key={r}>{r}</span>)}</p>}
-            <p>{over === 'won' ? `路又亮了。${pet}拍了拍翅膀，等你跟上來。` : '希爾薇收劍，帶著龍回到你身邊。「歇一口氣。下回遇見牠，我們再一起念。」'}</p>
-            <p className="soft">練習 {duel.answered} 題，答對 {duel.correct} 題{got.xp > 0 && `　經驗 +${got.xp}`}</p>
-            <button type="button" className="go" onClick={() => onEnd(over === 'won', 0, missed.current)}>{over === 'won' ? '繼續趕路' : '回城鎮歇息'}</button>
+            <p>{over === 'won' ? `路又亮了。${pet}拍了拍翅膀，等你跟上來。` : '希爾薇收劍，帶著龍回到你身邊。「先喘口氣。下次遇到牠，我們再一起念。」'}</p>
+            <p className="soft">練習 {duel.answered} 題，答對 {duel.correct} 題{got.xp > 0 && `　經驗 +${got.xp}`}{got.air && `　${airText(got.air)}`}</p>
+            <button type="button" className="go" onClick={() => onEnd(over === 'won', 0, missed.current)}>{over === 'won' ? '繼續趕路' : '回城鎮休息'}</button>
           </>
         ) : over && !playing ? (
-          <><div className="after"><h2>{over === 'won' ? (regalia ? '禮甲想起了自己的名字' : rite === 'heart' ? '這一層走過了' : rite ? '詛咒解開了' : known ? '練習完成' : '牠想起自己的名字了') : '先回營火邊'}</h2>
+          <><div className="after"><h2>{over === 'won' ? (regalia ? '禮甲想起了自己的名字' : rite === 'heart' ? '這一層過關了' : rite ? '詛咒解開了' : known ? '練習完成' : '牠想起自己的名字了') : '先回營火邊'}</h2>
             {over === 'won' && <p className="whole">{rowsOf(foe.inscription).map((r) => <span key={r}>{r}</span>)}</p>}
-            <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : `希爾薇收劍，帶著龍回到你身邊。「先歇一會兒，${rite === 'heart' ? '門還開著' : rite ? '那些字跑不掉的' : '牠的名字還在那裡'}。」你什麼都沒有失去。`}</p>
+            <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : `希爾薇收劍，帶著龍回到你身邊。「先休息一下，${rite === 'heart' ? '門還開著' : rite ? '那些字不會跑掉' : '牠的名字還在那裡'}。」你的東西一樣都沒有少。`}</p>
             {named && <p className="note">你想出了剩下的字，大聲喊出牠的真名，牠立刻停了下來。</p>}
             <p className="soft">作答 {duel.answered} 題，答對 {duel.correct} 題</p>
-            <p className="got">經驗 +{got.xp}{got.coins > 0 && `　金幣 +${got.coins}`}{got.level > 0 && `　${growth.name}升到 ${got.level} 級`}</p>
+            <p className="got">經驗 +{got.xp}{got.air && `　${airText(got.air)}`}{got.coins > 0 && `　金幣 +${got.coins}`}{got.level > 0 && `　${growth.name}升到 ${got.level} 級`}</p>
             {got.level > 0 && <Grown name={growth.name} stage={team.stage} level={got.level} />}
             <DragonXP size="result" xp={growth.xp} before={growth.xp - got.xp} />
             <Loot items={[...Array.from({ length: got.berries }, () => BERRY), ...got.items]} /></div>
@@ -264,15 +273,19 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
               {live && ((hints > 0 && struck.length === 0 && s.choices.length > 2) || (tools.heal > 0 && duel.hp < PLAYER_HP)) && <div className="kit" inert={playing}>
                 {hints > 0 && struck.length === 0 && s.choices.length > 2 && <button type="button" onClick={strike}>劃掉一個<small>剩 {hints}</small></button>}
                 {tools.heal > 0 && duel.hp < PLAYER_HP && <button type="button" onClick={drink}>喝熱湯<small>剩 {tools.heal}</small></button>}</div>}
-              <div className="question-text"><span className="question-rank">{difficultyLabel[q.difficulty]}</span>{isLost(q.id) && <span className="question-rank lost">{picked === s.answer ? '回來了' : '有東西消失了'}</span>}<p className="prompt">{q.prompt}</p></div>
+              <div className="question-text"><span className="question-rank">{difficultyLabel[q.difficulty]}</span>{isLost(q.id) && <span className="question-rank lost">{picked === s.answer ? '回來了' : '有東西消失了'}</span>}<Ask q={q} on={voice} done={picked !== null} className="prompt" /></div>
               {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" onLoad={() => setDrawn(q.id)} />}
               <div inert={playing} className={s.choices.every(c => c.length <= 14) ? 'brief-options' : undefined}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>
               {picked !== null && <p className="why" ref={why}>{q.explanation}{told && <><br /><b>這件事，你在〈{told}〉裡讀過。</b></>}</p>}
             </div>
             {live && more && slid !== q.id && <p className="more" role="status">往下滑，還有選項</p>}
+            {casting && canUse(duel, 'breath') && !playing && <div className="spellbook" role="group" aria-label="選一種龍息">
+              {spells.map((b) => <button key={b} type="button" style={{ borderColor: BREATH[b].color }} onClick={() => use('breath', b)}>
+                <b style={{ color: BREATH[b].color }}>{rankOf(duel.team.arts, b) ? SPELL[b] : BREATH[b].name}{b === lacks && <em>牠缺的</em>}{duel.team.attuned?.includes(b) && <em>本命</em>}</b>
+                <span>打 {spellPower(duel.team, b, lacks)} 點，{giftText(duel.team.arts, b)}</span></button>)}</div>}
             <div className={picked === null ? 'skills' : 'skills next'}>
               {SKILLS.map((k) => (
-                <button key={k.id} type="button" className={`skill ${k.id}`} disabled={playing || !canUse(duel, k.id)} onClick={() => use(k.id)}>{k.name}<small>★{COST[k.id]}</small></button>
+                <button key={k.id} type="button" className={`skill ${k.id}`} disabled={playing || !canUse(duel, k.id)} aria-expanded={k.id === 'breath' && spells.length > 1 ? casting : undefined} onClick={() => (k.id === 'breath' && spells.length > 1 ? setCasting(!casting) : use(k.id))}>{k.name}<small>★{costOf(duel.team, k.id)}</small></button>
               ))}
               {picked !== null && <button type="button" className="go" disabled={playing} onClick={forward}>{duel.foeHp <= 0 || duel.hp <= 0 ? '繼續' : '下一題'}</button>}
             </div>

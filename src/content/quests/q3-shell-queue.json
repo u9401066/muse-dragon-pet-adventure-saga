@@ -10,7 +10,7 @@
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "幼龍",
-  "note": "小沙灘上有一只會走路的破杯子，裡面住著一隻寄居蟹。這裡是海邊，牠怎麼會找不到貝殼？",
+  "note": "小沙灘上有一個會走路的破杯子，裡面住著一隻寄居蟹。這裡是海邊，牠怎麼會找不到貝殼呢？",
   "needs": [
     "done:ch-g3-harbor-bowl"
   ],
@@ -23,33 +23,33 @@
       "object": "shell-cairn",
       "at": "a01",
       "until": "b01",
-      "objective": "棧橋西邊的小沙灘上，幼龍在貝殼堆旁邊笑個不停。去看牠在笑什麼"
+      "objective": "幼龍在棧橋西邊的小沙灘上笑個不停。去看牠在笑什麼"
     },
     {
       "object": "hank",
       "at": "b01",
       "until": "c01",
-      "objective": "和泰德的女兒一起，到棧橋找掌鐘的漢克，問寄居蟹怎麼搬家"
+      "objective": "和泰德的女兒一起到棧橋，問掌鐘的漢克：寄居蟹是怎麼搬家的？"
     },
     {
       "object": "driftwood",
       "at": "c01",
-      "objective": "漢克帶大家回小沙灘。跟他一起躲到漂流木後面，只看不出聲"
+      "objective": "漢克帶大家回小沙灘。跟他一起躲到漂流木後面，只能看，不能出聲"
     }
   ],
   "changes": [
     {
       "object": "shell-cairn",
       "talk": [
-        "石縫裡塞的是小石子，每一顆都畫著一艘船。最新的那一顆，船上有一盞抖來抖去的燈。",
-        "最底下還有幾個舊貝殼，已經和石頭長在一起了。它們不搬家。"
+        "石縫裡現在塞的是小石子，每一顆都畫著一艘平安回來的船。最新的那一顆，船上有一盞抖來抖去的燈。",
+        "最底下還有幾個舊貝殼，已經和石頭黏在一起，拿不下來了。"
       ]
     },
     {
       "object": "hank",
       "talk": [
-        "籃子裡的貝殼，我隔幾天放一個。放好了，我就走開，讓牠們自己排隊。",
-        "有人問我，什麼時候可以去看寄居蟹。我說，先練習當石頭。他練了三下，就笑出來了。"
+        "籃子裡的貝殼，我隔幾天就去沙灘放一個。放好了，我就走開，讓寄居蟹自己排隊搬家。",
+        "有人問我，什麼時候可以去看寄居蟹。我叫他先練習當石頭，不動也不出聲。他練了一下下，就笑出來了。"
       ]
     }
   ],
@@ -57,14 +57,14 @@
     "a01": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你看你看！那個杯子在走路！",
+      "text": "你看你看！那個杯子自己在走路！",
       "en": "Look, look! That cup can walk!",
       "listen": "cup",
       "next": "a02"
     },
     "a02": {
       "type": "narration",
-      "text": "沙灘上有一只破陶杯，把手斷了，一歪一歪地往前走。杯子底下伸出幾隻細細的腳，兩根眼睛，一把小鉗子。走三步，杯子就倒一次。",
+      "text": "棧橋西邊的小沙灘上，有一個沒有把手的破陶杯，一歪一歪地往前走。杯子底下伸出幾隻細細的腳、兩根眼睛和一把小鉗子。每走三步，杯子就倒一次。",
       "en": "A cup walks on the sand. It has little legs. It has two eyes. It falls down.",
       "listen": "legs",
       "next": "a03"
@@ -72,27 +72,27 @@
     "a03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "哈哈哈！牠把杯子穿在身上！",
+      "text": "哈哈哈！裡面有一隻小蟹，牠把杯子當衣服穿！",
       "en": "Ha ha ha! It wears a cup!",
       "next": "a04"
     },
     "a04": {
       "type": "narration",
-      "text": "杯子又倒了。這一次，牠翻了好多下都翻不回來，露出軟軟的、粉紅色的肚子。海鳥的影子從沙上滑過去，牠拚命往杯子裡縮，還是有一截縮不進去。",
+      "text": "杯子又倒了。這一次，牠怎麼翻都翻不回來，露出軟軟的、粉紅色的肚子。一隻海鳥從上面飛過去，牠嚇得拚命往杯子裡縮，可是還有一截身體塞不進去。",
       "en": "The cup falls again. Now you can see its soft body. A bird flies over. It wants to hide, but it is too big.",
       "listen": "bird",
       "next": "a05"
     },
     "a05": {
       "type": "narration",
-      "text": "幼龍的笑聲停了。牠往前走了一步，又停下來，看看你。那隻小東西終於把杯子頂正，喘了一下，繼續走。走三步，又倒了。",
+      "text": "幼龍不笑了。牠往前走了一步，又停下來看看你，不知道該不該幫忙。那隻小蟹終於把杯子頂正，繼續往前走。走了三步，又倒了。",
       "en": "The dragon stops laughing. The little animal stands up. It walks again. It falls again.",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "dragon",
-      "text": "……我不笑了。牠住在裡面，會不會怕？",
+      "text": "我不笑牠了。杯子那麼小，又一直倒，牠住在裡面一定很害怕。",
       "en": "I am not laughing now. Is it afraid?",
       "listen": "afraid",
       "next": "a07"
@@ -100,7 +100,7 @@
     "a07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "那是寄居蟹。牠的肚子很軟，要背著空貝殼才安全。",
+      "text": "那是寄居蟹。牠的肚子很軟，海鳥會來咬，所以牠要背著一個空貝殼，躲在裡面才安全。",
       "en": "It is a hermit crab. It needs a shell to be safe.",
       "listen": "shell",
       "next": "a08"
@@ -108,13 +108,13 @@
     "a08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "這裡是海邊耶。去撿一個就好了呀。",
+      "text": "那牠怎麼背著杯子？這裡是海邊耶，去撿一個貝殼就好了啊！",
       "en": "But this is a beach! Just find one!",
       "next": "a09"
     },
     "a09": {
       "type": "narration",
-      "text": "你們往沙灘上看。石頭，海草，碎木片，一個空貝殼也沒有。幼龍慢慢轉過頭。身後那座石堆，縫裡塞得滿滿的，大的，小的，白的，花的，全是貝殼。",
+      "text": "你們往沙灘上找，只有石頭、海草和碎木片，一個空貝殼也沒有。幼龍一轉頭，看見身後有一座石堆，石縫裡塞得滿滿的，全是貝殼！",
       "en": "You look on the beach. No shells. Then you look behind you. There they are!",
       "listen": "behind",
       "next": "a10"
@@ -122,20 +122,20 @@
     "a10": {
       "type": "line",
       "speaker": "girl",
-      "text": "不可以拿！",
+      "text": "那些貝殼不可以拿！",
       "en": "No! Don't take them!",
       "next": "a11"
     },
     "a11": {
       "type": "narration",
-      "text": "一個小女孩跑過來，張開兩隻手，擋在石堆前面。你認得她，她是漁夫泰德的女兒。她喘得話都斷成好幾截。",
+      "text": "一個小女孩跑過來，張開兩隻手，擋在石堆前面。你認得她，她是漁夫泰德的女兒。她跑得太急，喘了好久才能說話。",
       "en": "A little girl runs to you. She is Ted's daughter. She stands in front of the shells.",
       "next": "a12"
     },
     "a12": {
       "type": "line",
       "speaker": "girl",
-      "text": "一艘船平安回來，就塞一個。這裡面有九個，是我爸爸的。",
+      "text": "港口的船平安回來一次，家裡的人就塞一個貝殼在這裡。這裡面有九個，是我替爸爸塞的。",
       "en": "One boat comes home, one shell. Nine shells are for my dad.",
       "listen": "nine",
       "next": "a13"
@@ -143,14 +143,14 @@
     "a13": {
       "type": "line",
       "speaker": "dragon",
-      "text": "可是牠沒有家。",
+      "text": "可是妳看那隻寄居蟹，牠沒有貝殼可以住，好可憐。",
       "en": "But it has no home.",
       "listen": "home",
       "next": "a14"
     },
     "a14": {
       "type": "narration",
-      "text": "女孩看看那只歪歪的杯子，又看看海。「爸爸昨天又出去了。」她小聲說，「貝殼要是不見了，他還會回來嗎？」",
+      "text": "女孩看看那個歪歪的杯子，又看看海。「爸爸昨天又出海了。」她小聲說，「如果把貝殼拿走，他還會平安回來嗎？」",
       "en": "She looks at the sea. Dad is out there now, she says. No shells... will he come home?",
       "listen": "sea",
       "next": "a15"
@@ -158,7 +158,7 @@
     "a15": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "送他回來的，是船上的燈、他的手，還有漢克的鐘。",
+      "text": "會，他會回來的。妳爸爸有船上的燈照路，有漢克的鐘帶路，他自己也很會划船。帶他回來的是這些，不是貝殼。",
       "en": "He has his light and his hands. And he has the bell.",
       "listen": "light",
       "next": "a16"
@@ -166,21 +166,21 @@
     "a16": {
       "type": "line",
       "speaker": "girl",
-      "text": "爸爸的燈，老是抖來抖去……我要去問漢克。他說了才算。",
+      "text": "可是爸爸的燈，老是抖來抖去……我還是有點擔心。我要去問漢克，他說可以拿，我才答應。",
       "en": "His light shakes a lot. I want to ask Hank.",
       "next": "b01"
     },
     "b01": {
       "type": "line",
       "speaker": "sailor",
-      "text": "寄居蟹？我七歲那年，看了牠們一整個下午。",
+      "text": "妳爸爸的船聽得見我的鐘，少幾個貝殼不要緊。說到寄居蟹，我七歲那年，看牠們搬家看了一整個下午呢。",
       "en": "Hermit crabs? I watched them one day. I was seven.",
       "listen": "seven",
       "next": "b02"
     },
     "b02": {
       "type": "narration",
-      "text": "漢克請安諾替他顧一下鐘，翻開潮水簿的最後面。那裡夾著一張小孩子寫的紙，字又大又圓，邊上還畫著一排螃蟹，一隻比一隻小。",
+      "text": "漢克請安諾替他顧一下鐘，翻開潮水簿的最後面。那裡夾著一張他七歲時寫的紙，字又大又圓，邊上還畫著一排螃蟹，一隻比一隻小。",
       "en": "Hank opens his book. There is an old page in it. He wrote it when he was a boy.",
       "listen": "old",
       "next": "p01"
@@ -188,7 +188,7 @@
     "p01": {
       "type": "passage",
       "title": "當石頭的下午",
-      "text": "漢克，七歲。爹叫我把看見的都寫下來。\n\n中午，潮水開始往外退。爹在溼沙上放了一個空貝殼，大得可以裝下我的拳頭。我們躲到石頭後面。\n\n第一隻寄居蟹來了。牠爬進去，太大，又爬出來。我以為牠會走掉。牠沒有走，就在旁邊等。\n\n第二隻、第三隻也來了，都太小，也都在等。我說，牠們好笨，換別的地方找就好了嘛。爹叫我再看。\n\n下午，牠們自己排好了隊，大的在前面，小的在後面。\n\n太陽快下山，來了一隻好大的。牠搬進空貝殼，剛剛好！牠的舊殼就空了。第二大的馬上搬進舊殼，牠的又空了，再換第三隻。一個接一個，一下子全換完了。最後剩下一個最小的殼，留在沙上。\n\n原來牠們不笨。身體會長大，殼不會長大。大的不搬，小的就沒有房子住。\n\n我也做錯一件事。中午我太高興，跑過去看，牠們全縮進殼裡，好久都不出來。\n\n爹說：「看的人，要當石頭。」",
+      "text": "漢克，七歲。爸爸叫我把看見的都寫下來。\n\n中午，潮水開始往外退。爸爸在溼沙上放了一個空貝殼，大到可以裝下我的拳頭。我們躲到石頭後面。\n\n第一隻寄居蟹來了。牠爬進去，太大，又爬出來。我以為牠會走掉。牠沒有走，就在旁邊等。\n\n第二隻、第三隻也來了，都太小，也都在等。我說，牠們好笨，換別的地方找就好了嘛。爸爸叫我再看。\n\n下午，牠們自己排好了隊，大的在前面，小的在後面。\n\n太陽快下山，來了一隻好大的。牠搬進空貝殼，剛剛好！牠的舊殼就空了。第二大的馬上搬進舊殼，牠的又空了，再換第三隻。一個接一個，一下子全換完了。最後剩下一個最小的殼，留在沙上。\n\n原來牠們不笨。身體會長大，殼不會長大。大的不搬，小的就沒有房子住。\n\n我也做錯一件事。中午我太高興，跑過去看，牠們全縮進殼裡，好久都不出來。\n\n爸爸說：「看的人，要當石頭。」",
       "glossary": [
         {
           "word": "潮水",
@@ -219,7 +219,7 @@
           "prompt": "第一隻寄居蟹覺得貝殼太大，為什麼還要留下來等？",
           "choices": [
             "牠想等身體再長大一點",
-            "牠要替爹看好那個貝殼",
+            "牠要替爸爸看好那個貝殼",
             "牠等更大的來，好接舊殼",
             "牠走得太累，要睡一下"
           ],
@@ -258,7 +258,7 @@
     "b03": {
       "type": "line",
       "speaker": "girl",
-      "text": "那牠們現在排好了隊，要等多久？",
+      "text": "那隻背杯子的寄居蟹，也在等別人搬家嗎？牠還要等多久？",
       "en": "So now they wait. How long?",
       "listen": "long",
       "next": "b04"
@@ -266,13 +266,13 @@
     "b04": {
       "type": "line",
       "speaker": "sailor",
-      "text": "等到有空貝殼。……我每天走過那座石堆，怎麼沒想到呢？",
-      "en": "They wait for a shell. I walk there every day. I did not see it.",
+      "text": "要等一個大的空貝殼出現。奇怪，我小時候沙灘上到處都是，現在怎麼一個也沒有……啊，都被我們撿去塞石縫了！",
+      "en": "They wait for a big shell. Where did the shells go? Oh! We took them all.",
       "next": "b05"
     },
     "b05": {
       "type": "narration",
-      "text": "女孩把手伸進口袋，一根一根數手指頭。「第一次，爸爸的帽子不見了。」她說，「第三次下大雨。第七次，他帶了一條好醜的魚回來。」",
+      "text": "女孩聽了，開始數手指頭，想她爸爸每一次回來的樣子。「第一次，爸爸的帽子不見了。第三次下大雨。第七次，他帶了一條好醜的魚回來！」",
       "en": "The girl counts on her fingers. One day Dad lost his hat. One day it rained. One day he had an ugly fish!",
       "listen": "rained",
       "next": "b06"
@@ -280,19 +280,19 @@
     "b06": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你都記得。你沒有看貝殼。",
+      "text": "妳沒有看貝殼，可是每一次都記得好清楚！",
       "en": "You know them all. You did not look at the shells.",
       "next": "b07"
     },
     "b07": {
       "type": "narration",
-      "text": "她愣了一下，把手指頭又數一遍。九次，一次也沒有少。「……那可以拿。」她說，「可是石頭縫空空的，不好看。」",
+      "text": "她愣了一下，又從頭數了一遍。九次，一次也沒有忘。「那貝殼可以給寄居蟹。」她說，「可是石縫空空的，不好看，要塞別的東西才行。」",
       "en": "She counts again. Nine! OK, she says. You can take them. But then the stones look sad.",
       "next": "b08"
     },
     "b08": {
       "type": "choice",
-      "prompt": "以後船平安回來，石縫裡要塞什麼才好？",
+      "prompt": "貝殼要還給寄居蟹。以後船平安回來，石縫裡改塞什麼才好？",
       "options": [
         {
           "text": "塞小石子，畫上那艘船",
@@ -307,7 +307,7 @@
     "b09a": {
       "type": "line",
       "speaker": "girl",
-      "text": "我會畫！爸爸的船，要畫那盞抖抖的燈。",
+      "text": "這個我會！我爸爸的船，要畫上那盞抖來抖去的燈，一看就知道是他。",
       "en": "I can draw! Dad's boat has a funny light.",
       "listen": "draw",
       "next": "b10"
@@ -315,14 +315,14 @@
     "b09b": {
       "type": "line",
       "speaker": "girl",
-      "text": "一顆寫不下「好醜的魚」。……我用畫的好了。",
+      "text": "石子太小了，寫不下「帶了一條好醜的魚回來」。……我還是用畫的好了。",
       "en": "The stone is too small for words. I'll draw a boat!",
       "next": "b10"
     },
     "b10": {
       "type": "line",
       "speaker": "sailor",
-      "text": "好。沙灘的規矩先說。今天水正在往外退，天黑才會漲回來。",
+      "text": "好主意。不過去沙灘以前，要先說好幾個規矩。現在水正在往外退，天黑才會漲回來。",
       "en": "Good. Now, my rules. The water is going out. It comes back at night.",
       "listen": "rules",
       "next": "b11"
@@ -330,7 +330,7 @@
     "b11": {
       "type": "line",
       "speaker": "sailor",
-      "text": "我走最前面。你們不准走過那條海草線。貝殼我來放。",
+      "text": "沙灘很溼滑，所以我走最前面，貝殼也由我來放。你們留在海草線後面，不准再往前走。",
       "en": "I go first. You stay behind the seaweed. I put the shells down.",
       "listen": "first",
       "next": "b12"
@@ -338,7 +338,7 @@
     "b12": {
       "type": "line",
       "speaker": "sailor",
-      "text": "寄居蟹只用眼睛看。不摸，不抓，也不帶回家。",
+      "text": "寄居蟹很膽小，我們只用眼睛看。不可以摸，不可以抓，也不可以帶回家。",
       "en": "Look with your eyes. Don't touch. Don't take them home.",
       "listen": "touch",
       "next": "b13"
@@ -346,77 +346,77 @@
     "b13": {
       "type": "line",
       "speaker": "sailor",
-      "text": "我說走，就走。看到一半也要走。",
+      "text": "還有，我說走，大家就要走。就算還沒看完，也要走，因為水漲起來很快。",
       "en": "When I say go, we go.",
       "next": "b14"
     },
     "b14": {
       "type": "line",
       "speaker": "girl",
-      "text": "排到一半也要走嗎？……好。",
+      "text": "看到一半也要走嗎？……好，我答應你。",
       "en": "All right. When you say go, we go.",
       "next": "b15"
     },
     "b15": {
       "type": "line",
       "speaker": "sailor",
-      "text": "別家也塞過貝殼。我們沿路問一問，人家說好才拿。",
+      "text": "石堆裡的貝殼，有些是別人家塞的。我們沿路去問一問，人家答應了才可以拿。",
       "en": "Some shells are not from your family. We ask first.",
       "listen": "ask",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "沿路問過的人家都說好。大家挑了一籃貝殼，漢克一個一個倒過來看，確定裡面沒有住著誰。「今天只放最大的這一個，看得清楚。其他的，我以後慢慢放。」",
+      "text": "問過的人家都答應了。大家挑了一籃貝殼，漢克把每一個都倒過來看，確定裡面沒有住著誰。「今天只放最大的這一個，才看得清楚。」他說，「其他的，我以後慢慢放。」",
       "en": "They all say yes. Hank looks in every shell. Nobody lives in them. Today, only the big one, he says.",
       "listen": "only",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
-      "text": "漢克自己走到溼沙上，把那一個大貝殼輕輕放下。那裡離水邊還有二十幾步。他走回來，踩的是自己剛才的腳印。",
+      "text": "你們停在海草線後面。漢克自己走到溼沙上，把那個大貝殼輕輕放下，那裡離水邊還有二十幾步。放好了，他踩著自己剛才的腳印走回來。",
       "en": "Hank puts the big shell on the wet sand. He walks back. You all wait.",
       "listen": "wet",
       "next": "c03"
     },
     "c03": {
       "type": "narration",
-      "text": "漂流木後面擠著四個人，一條龍。漢克指指自己的嘴巴，再指指石頭。從現在起，大家都是石頭。",
+      "text": "你們四個人和一條龍，全部擠在漂流木後面。漢克指指嘴巴，再指指石頭。你懂了，從現在起要像石頭一樣，不動，也不出聲。",
       "en": "You hide behind the big wood. Shh! Now you are all stones.",
       "listen": "stones",
       "next": "c04"
     },
     "c04": {
       "type": "choice",
-      "prompt": "等了好久，沙灘上什麼也沒有。幼龍用氣音問：「我可以去叫牠們嗎？」",
+      "prompt": "等了好久，寄居蟹還是沒有來。幼龍急了，小小聲地問：「我可以去叫牠們嗎？」",
       "options": [
         {
           "text": "搖搖頭，再等一下",
           "next": "c05a"
         },
         {
-          "text": "只往前爬一步看看",
+          "text": "讓牠往前爬一步看看",
           "next": "c05b"
         }
       ]
     },
     "c05a": {
       "type": "narration",
-      "text": "幼龍把下巴放回沙上。牠數自己的爪子，數了八遍。數到第九遍，牠的鼻子前面，有一顆「石頭」伸出了兩根眼睛。",
+      "text": "幼龍把下巴放回沙上，數自己的爪子打發時間，數了八遍。數到第九遍，牠鼻子前面的一顆「石頭」伸出了兩根眼睛。那不是石頭，是寄居蟹！",
       "en": "The dragon waits. It counts its toes. Then a little stone opens its eyes!",
       "listen": "eyes",
       "next": "c06"
     },
     "c05b": {
       "type": "narration",
-      "text": "幼龍才爬了一步，沙子沙的一響。前面有好幾顆「石頭」忽然縮了一下，不動了。原來早就來了！牠低著頭退回來，又等了好久好久。",
+      "text": "幼龍才爬了一步，沙子就沙沙響。前面有好幾顆「石頭」馬上縮起來，不動了。原來那些就是寄居蟹，牠們早就來了！幼龍低著頭退回來，大家又等了好久。",
       "en": "The dragon moves. Oh no! The little stones hide. They were crabs! Now you wait again.",
       "listen": "again",
       "next": "c06"
     },
     "c06": {
       "type": "narration",
-      "text": "來了。一隻，兩隻，三隻。牠們在那個空貝殼旁邊碰碰彼此的殼，慢慢排成一排，從大排到小。背破杯子的那一隻走得最慢，排在最後面。",
+      "text": "寄居蟹來了，一隻，兩隻，三隻。牠們圍著那個空貝殼，用自己的殼互相碰一碰，慢慢排成一排，大的在前，小的在後。背破杯子的那一隻最小，排在最後面。",
       "en": "Here they come! One, two, three. They make a line. Big ones first. The cup is last.",
       "listen": "line",
       "next": "o01"
@@ -437,20 +437,20 @@
     "t01": {
       "type": "tale",
       "title": "搬家",
-      "text": "最大的那一隻把鉗子伸進空貝殼，摸了一圈。\n\n沒有人出聲。女孩抓著你的袖子，抓得好緊。\n\n牠退出來一點點，又摸了一圈。然後，咻，牠從舊殼裡抽出身體，倒著鑽進新殼。快得你差點沒看見。\n\n牠抖了抖，新殼穩穩的，沒有倒。\n\n牠才走開一步，第二隻就動了。咻。接著是第三隻。\n\n破杯子在沙上晃了兩下。那隻背了好久杯子的寄居蟹，露出軟軟的肚子，往前爬，往前爬，鑽進別人剛剛脫下來的殼裡。\n\n那個殼是咖啡色的，上面有一圈白線，不算漂亮。\n\n牠慢慢站起來。走一步。走兩步。走三步。\n\n女孩閉上眼睛。\n\n沒有倒。\n\n牠又走了第四步。牠好像也嚇了一跳，停下來，把兩根眼睛伸得長長的，看看左邊，看看右邊。\n\n幼龍把臉埋進前腳裡，肩膀抖個不停。這一次，牠不是在笑。",
+      "text": "最大的那一隻把鉗子伸進空貝殼，摸了一圈。\n\n沒有人出聲。女孩抓著你的袖子，抓得好緊。\n\n牠退出來一點點，又摸了一圈。然後，咻，牠從舊殼裡抽出身體，倒著鑽進新殼。快到你差點沒看見。\n\n牠抖了抖，新殼穩穩的，沒有倒。\n\n牠才走開一步，第二隻就動了。咻。接著是第三隻。\n\n破杯子在沙上晃了兩下。那隻背了好久杯子的寄居蟹，露出軟軟的肚子，往前爬，往前爬，鑽進別人剛剛脫下來的殼裡。\n\n那個殼是咖啡色的，上面有一圈白線，不算漂亮。\n\n牠慢慢站起來。走一步。走兩步。走三步。\n\n女孩閉上眼睛。\n\n沒有倒。\n\n牠又走了第四步。牠好像也嚇了一跳，停下來，把兩根眼睛伸得長長的，看看左邊，看看右邊。\n\n幼龍把臉埋進前腳裡，肩膀抖個不停。這一次，牠不是在笑。",
       "next": "c07"
     },
     "c07": {
       "type": "line",
       "speaker": "dragon",
-      "text": "牠走了四步。",
+      "text": "牠走了四步都沒有倒！牠有新家了！",
       "en": "It walks four steps. It doesn't fall!",
       "listen": "four",
       "next": "c08"
     },
     "c08": {
       "type": "narration",
-      "text": "隊伍散了，沙上只剩下那只破杯子。漢克看看天色，自己過去把杯子撿起來。缺口很利，會割到人，也免得又有誰住錯房子。",
+      "text": "寄居蟹都走開了，沙上只剩下那個破杯子。漢克過去把杯子撿起來帶走。杯子的缺口很利，會割到人，而且他不想讓別的寄居蟹又住進去。",
       "en": "The crabs go away. Only the cup is here. Hank takes it. It is not a safe home.",
       "listen": "safe",
       "next": "c09"
@@ -458,14 +458,14 @@
     "c09": {
       "type": "line",
       "speaker": "sailor",
-      "text": "水要轉身了。石頭們，走。",
+      "text": "水快要漲回來了。各位石頭，我們該走囉。",
       "en": "The water is coming. Stones, let us go.",
       "listen": "water",
       "next": "c10"
     },
     "c10": {
       "type": "narration",
-      "text": "沒有人多看一眼，大家跟著漢克走上棧橋。太陽已經碰到海面了。海上亮起幾盞燈，左邊有一盞，抖得特別厲害。",
+      "text": "大家記得規矩，馬上跟著漢克走上棧橋。太陽快下山了，海上亮起幾盞燈，是船要回來了。左邊有一盞，抖得特別厲害。",
       "en": "You all go with Hank. The sun goes down. There are lights on the sea.",
       "listen": "sun",
       "next": "c11"
@@ -473,21 +473,21 @@
     "c11": {
       "type": "line",
       "speaker": "girl",
-      "text": "那是我爸爸！第十次！",
+      "text": "抖抖的燈，那是我爸爸！他第十次平安回來了！",
       "en": "That's my dad! Number ten!",
       "listen": "ten",
       "next": "c12"
     },
     "c12": {
       "type": "narration",
-      "text": "她的手伸進口袋，摸到的不是貝殼，是剛才在路上撿的一顆小石子，圓圓的，被她握得溫溫的。她蹲在燈底下，馬上開始畫。",
+      "text": "她把手伸進口袋，這次拿出來的不是貝殼，是剛才在路上撿的一顆圓圓的小石子。她蹲在燈底下，馬上開始畫爸爸的船。",
       "en": "She has a small stone in her hand. She sits by the lamp. She draws a boat.",
       "next": "c13"
     },
     "c13": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那你有沒有看見？剛剛那個殼，牠穿起來好好看。",
+      "text": "那隻小蟹穿新的殼，比穿杯子好看多了！等妳爸爸上岸，我要說給他聽。",
       "en": "Did you see the crab? It looks so good in its new shell.",
       "listen": "new",
       "next": "end"
@@ -496,6 +496,12 @@
       "type": "ending",
       "endingId": "number-ten",
       "title": "第十次",
+      "thought": {
+        "saw": "寄居蟹沒有背貝殼，背著一個一直倒的破杯子。",
+        "guessed": "海邊到處都有貝殼，牠再去撿一個就好了。",
+        "but": "可是找遍沙灘，一個空貝殼也沒有，石縫裡卻塞得滿滿的。",
+        "so": "貝殼被大家撿光了。只要還一個大的，後面排隊的就都有新家。"
+      },
       "rewards": [
         {
           "kind": "coins",

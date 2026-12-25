@@ -8,7 +8,7 @@
   "thread": "companion",
   "zone": "three-lamps-harbor",
   "giver": "漢克",
-  "note": "漢克請幼龍保管一條魚乾，保管到天亮。半夜裡，龍不見了，魚也不見了。",
+  "note": "漢克請幼龍保管一條魚乾，要保管到天亮。沒想到半夜裡，幼龍不見了，魚乾也不見了。",
   "needs": [
     "done:ch-g3-harbor-bowl"
   ],
@@ -20,13 +20,13 @@
       "object": "hank",
       "at": "a01",
       "until": "b01",
-      "objective": "漢克在棧橋上等幼龍，他有一件東西要請牠保管。帶幼龍過去"
+      "objective": "漢克在棧橋上等幼龍，想請牠保管一件東西。帶幼龍過去"
     },
     {
       "object": "fishrack",
       "at": "b01",
       "until": "c01",
-      "objective": "天還沒亮，幼龍不見了。跟希爾薇一起，沿著小小的爪印，找到晒魚架",
+      "objective": "天還沒亮，幼龍不見了。跟希爾薇一起，沿著牠的小爪印去找",
       "trail": {
         "mark": "paw",
         "way": [[5, 16], [5, 15], [9, 15], [9, 10], [15, 10]],
@@ -80,22 +80,22 @@
     {
       "object": "hank",
       "talk": [
-        "那條魚乾，全港沒有第二條。我是說味道。",
-        "下次換保管鹽。……不行，鹽碰到口水會不見。"
+        "被龍保管過的魚乾，全港只有那一條。我是說，那個味道也只有那一條才有。",
+        "下次我想請牠保管鹽。……不行，牠一流口水，鹽就化掉了。"
       ]
     },
     {
       "object": "fishrack",
       "talk": [
-        "架子上的魚乾排得整整齊齊。最旁邊空著一格，掛了一張小紙條：「這一格，龍用過。」",
-        "花貓趴在架子底下，一隻眼睛睡覺，一隻眼睛上班。"
+        "架子上的魚乾排得整整齊齊，只有最旁邊空著一格，掛了一張小紙條：「這一格，龍用過。」",
+        "花貓趴在架子底下看守魚乾，一隻眼睛睡覺，一隻眼睛上班。"
       ]
     }
   ],
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "漢克從懷裡拿出一條魚乾，金黃色的，從頭到尾都沒有缺一角。幼龍的鼻子先到，眼睛再到，最後整個身體都到了，差一點把漢克撞倒。",
+      "text": "漢克在棧橋上等你們。他從懷裡拿出一條金黃色的魚乾，又大又完整。幼龍一聞到香味就衝過去，差一點把漢克撞倒。",
       "en": "Hank has a dry fish. The dragon runs to it.",
       "listen": "fish",
       "next": "a02"
@@ -103,7 +103,7 @@
     "a02": {
       "type": "line",
       "speaker": "sailor",
-      "text": "不是給你吃的。請你保管，到天亮。",
+      "text": "等一下，這不是給你吃的！我今晚要守鐘，想請你幫我保管這條魚乾，保管到天亮。",
       "en": "It is not for you. Keep it until morning.",
       "listen": "keep",
       "next": "a03"
@@ -111,34 +111,34 @@
     "a03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "保管，是不可以咬嗎？",
+      "text": "保管是什麼意思？是不可以咬嗎？",
       "en": "Can I eat a little?",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "sailor",
-      "text": "不可以咬。連邊邊也不可以。",
+      "text": "對，就是幫我看好它。不可以咬，連邊邊也不可以。",
       "en": "No. Not even a little.",
       "next": "a05"
     },
     "a05": {
       "type": "narration",
-      "text": "幼龍看看魚乾，看看漢克，再看看自己的肚子。牠把背挺得直直的，用兩隻前爪接了過來。「交給我。」牠說，說得很大聲，整條棧橋都聽見了。",
+      "text": "幼龍看看魚乾，又看看自己的肚子，用力吞了一口口水。牠把背挺得直直的，用兩隻前爪接過魚乾。「交給我！」牠說得好大聲，整條棧橋都聽見了。",
       "en": "The dragon takes the fish. I can do it! it says.",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "你先回旅店睡。今晚我陪牠，再寫信告訴漢克。",
+      "text": "補頁人，你先回旅店睡吧。今晚我陪著牠，順便寫封信，讓漢克知道魚乾過得怎麼樣。",
       "en": "Go to bed. I will stay with the dragon.",
       "listen": "stay",
       "next": "a07"
     },
     "a07": {
       "type": "narration",
-      "text": "你睡到一半，有人輕輕敲門。窗外還是黑的。希爾薇提著燈站在門口，披風上沾著一根稻草，手裡抓著一封還沒寫完的信。「龍不見了，」她說，「魚也是。」",
+      "text": "你睡到一半，有人輕輕敲門，窗外還是黑的。希爾薇提著燈站在門口，披風上沾著一根稻草，手裡抓著一封還沒寫完的信。「幼龍不見了，」她說，「魚乾也不見了。」",
       "en": "It is still dark. The dragon is gone, says Sylvie. The fish, too!",
       "listen": "dark",
       "next": "p01"
@@ -193,35 +193,35 @@
     "a08": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "有很多魚的地方……漁網旁邊有牠的爪印。走吧，跟著我的燈。",
+      "text": "有很多魚的地方……我知道了，是晒魚架！你看，漁網旁邊有牠的爪印。跟著我的燈，我們走吧。",
       "en": "A place with many fish. Look, the dragon walked here!",
       "listen": "many",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "晒魚架下面蹲著一團黑影，兩隻眼睛睜得圓圓的，在燈光裡一眨也不眨。花貓睡在牠旁邊，肚子朝天，睡得很香。",
+      "text": "晒魚架底下蹲著一團黑影，原來是幼龍，眼睛睜得圓圓的，一眨也不眨。看守魚架的花貓就睡在牠旁邊，肚子朝天，睡得很香。",
       "en": "The dragon is here. Its eyes are very big. The cat is asleep.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "噓。我把它掛在上面，跟大家一起。沒有人猜得到。",
+      "text": "噓，小聲一點。我把漢克的魚乾掛在架子上，跟別的魚乾混在一起。這樣就沒有人猜得到了！",
       "en": "Shh. My fish is up there. Nobody will know.",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "很聰明。是哪一條？",
+      "text": "你真聰明。那麼，哪一條是漢克的魚乾呢？",
       "en": "Very smart. Which one is it?",
       "listen": "one",
       "next": "b04"
     },
     "b04": {
       "type": "narration",
-      "text": "幼龍抬起頭。架子上掛著四排魚乾，每一條都是金黃色，每一條都一樣長。牠的耳朵垂下來，一點聲音也沒有，尾巴一圈一圈把自己捲了起來。",
+      "text": "幼龍抬起頭。架子上掛著四排魚乾，每一條都是金黃色，每一條都一樣長。牠找過來又找過去，耳朵慢慢垂下來，尾巴把自己捲成一團。",
       "en": "So many fish! They all look the same. The dragon does not know.",
       "listen": "look",
       "next": "b05"
@@ -230,73 +230,73 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "sad",
-      "text": "……我檢查了十次。十次看的，都不是同一條。",
+      "text": "我認不出來了……我剛剛檢查了十次，可是十次看的都不是同一條！漢克的魚乾被我弄丟了，怎麼辦？",
       "en": "I looked ten times. It was not the same fish!",
       "next": "b06"
     },
     "b06": {
       "type": "line",
       "speaker": "dragon",
-      "text": "胸口又在跑了。跑得好快。",
+      "text": "我的胸口又有東西在跑了，跑得好快好快。",
       "en": "My heart is going so fast.",
       "listen": "heart",
       "next": "b07"
     },
     "b07": {
       "type": "choice",
-      "prompt": "幼龍縮成一團，眼睛都溼了。你先做什麼？",
+      "prompt": "幼龍擔心得縮成一團，眼睛都溼了。你先做什麼？",
       "options": [
         {
           "text": "坐到牠旁邊，一起數浪",
           "next": "b08a"
         },
         {
-          "text": "問牠：那個東西跑多快？",
+          "text": "問牠：胸口那個東西跑多快？",
           "next": "b08b"
         },
         {
-          "text": "趕快替牠去翻魚架",
+          "text": "馬上替牠去翻魚架",
           "next": "b08c"
         }
       ]
     },
     "b08a": {
       "type": "narration",
-      "text": "一個浪，兩個浪。牠跟著數，數得太快，浪還沒有到，牠已經數到九。你陪牠重來，浪到了才准數。數到第二十個，牠的尾巴鬆開了一圈。",
+      "text": "你們一起數浪。幼龍太急了，第二個浪還沒有到，牠已經數到九。你陪牠重來，浪到了才可以數。數到第二十個浪，牠不抖了，尾巴也鬆開了一圈。",
       "en": "One wave, two waves. You count with the dragon. Slowly, slowly.",
       "listen": "waves",
       "next": "b09"
     },
     "b08b": {
       "type": "narration",
-      "text": "「比羊快，」牠說，「比花貓慢一點。」你又問，現在呢？牠把爪子放在胸口聽。「比羊慢。……現在用走的了。」牠的尾巴鬆開了一圈。",
+      "text": "「比羊還快，」牠說，「比花貓慢一點。」過了一會兒，你又問，現在呢？牠把爪子放在胸口。「比羊慢了……啊，現在用走的了。」牠的尾巴鬆開了一圈。",
       "en": "The dragon says, Faster than a sheep! Now it is slow. Now it walks.",
       "next": "b09"
     },
     "b08c": {
       "type": "narration",
-      "text": "你一伸手，花貓睜開一隻眼睛。希爾薇輕輕拉住你：「先陪牠。魚不會跑，牠現在比較急。」你坐下來，牠靠過來，抖了一會兒，尾巴鬆開了一圈。",
+      "text": "你一伸手，花貓就睜開一隻眼睛。希爾薇輕輕拉住你：「魚不會跑掉，我們先陪陪牠。」你坐下來，幼龍靠在你身上，抖了一會兒，尾巴才鬆開一圈。",
       "en": "Wait, says Sylvie. The fish can wait. You sit by the dragon.",
       "next": "b09"
     },
     "b09": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "擔心還在，沒關係。我們帶著它一起想。你對那條魚做過什麼？",
+      "text": "還是會擔心，對不對？沒關係，我們一邊擔心，一邊想辦法。你想想看，今晚你對那條魚乾做過什麼？",
       "en": "It is OK to worry. We can think together.",
       "next": "b10"
     },
     "b10": {
       "type": "line",
       "speaker": "dragon",
-      "text": "抱著。搬來搬去。用鼻子頂它，頂了好多好多次。",
+      "text": "我抱著它，把它搬來搬去。我還用鼻子頂它，看看它在不在，頂了好多好多次。",
       "en": "I held it. I touched it with my nose.",
       "listen": "nose",
       "next": "b11"
     },
     "b11": {
       "type": "choice",
-      "prompt": "四排魚乾，每一條看起來都一樣。怎麼找出那一條？",
+      "prompt": "四排魚乾，每一條看起來都一樣。要怎麼找出漢克的那一條？",
       "options": [
         {
           "text": "挑最長的那一條",
@@ -314,19 +314,19 @@
     },
     "b12a": {
       "type": "narration",
-      "text": "你們拿尾巴量，拿手量，每一條都剛好一樣長。漁夫晒魚的時候，早就挑過了。幼龍洩了氣，鼻子垂下來，碰到一條魚。牠忽然抬起頭。",
+      "text": "你們用尾巴量，用手量，每一條都一樣長，因為漁夫晒魚的時候就挑過了。幼龍好失望，頭垂下來，鼻子剛好碰到一條魚。牠聞了聞，馬上抬起頭。",
       "en": "They are all the same size. Then the dragon smells one.",
       "next": "b13"
     },
     "b12b": {
       "type": "narration",
-      "text": "幼龍從第一排開始聞。海的味道，海的味道，還是海的味道。聞到第三排中間，牠停下來，又退回去一條，鼻子皺了起來。",
+      "text": "幼龍從第一排開始聞。第一條是海的味道，第二條是海的味道，下一條還是海的味道。聞到第三排中間，牠停下來，又退回去聞了一次，鼻子皺了起來。",
       "en": "Sea, sea, sea. Then the dragon stops. It smells one again.",
       "next": "b13"
     },
     "b12c": {
       "type": "narration",
-      "text": "花貓打了一個呵欠，走過去，挨著魚架聞了一排。聞到第三排，牠往後跳了一大步，鬍鬚全皺在一起，瞪著其中一條。",
+      "text": "花貓打了一個呵欠，沿著魚架一條一條聞過去。聞到第三排，牠往後跳了一大步，鬍鬚全皺在一起，瞪著其中一條。幼龍趕快湊過去聞。",
       "en": "The cat smells the fish. It jumps back!",
       "next": "b13"
     },
@@ -334,26 +334,26 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "這一條，聞起來像我！",
+      "text": "找到了，就是這一條！我抱了它一個晚上，它聞起來像我！",
       "en": "This one smells like me!",
       "listen": "smells",
       "next": "b14"
     },
     "b14": {
       "type": "narration",
-      "text": "牠把魚乾抱回懷裡，抱得緊緊的。花貓早就睡回去了。牠守這個架子四年，天天睡得這麼香。幼龍看了牠好一會兒，小小聲地問了一個問題。",
+      "text": "幼龍把魚乾緊緊抱回懷裡。花貓早就又睡著了，牠看守這個架子四年，天天都睡得這麼香。幼龍看了牠好一會兒，覺得很奇怪，就小聲問希爾薇。",
       "en": "The cat goes back to sleep. The dragon asks a question.",
       "next": "t01"
     },
     "t01": {
       "type": "tale",
       "title": "貓為什麼睡得著",
-      "text": "「牠怎麼不擔心？」幼龍問，「這裡有四排耶。我只有一條。」\n\n希爾薇把燈放在地上，在你們旁邊坐下來。\n\n「牠第一天上班的時候，」她說，「漢克說，牠也是一整夜沒有睡。第二天也是。牠把每一條魚都舔了一遍。」\n\n「漢克沒有生氣？」\n\n「他把那些魚收下來，自己吃掉了。」\n\n幼龍想像了一下，肚子咕嚕叫了一聲。牠低頭聽，這一次，是真的餓。\n\n「後來呢？」\n\n「後來牠就知道了。睡著了，魚還在。醒來，魚也還在。擔心跑累了，自己會坐下來。」\n\n幼龍看著懷裡的魚乾。\n\n「你也會嗎？」牠問希爾薇，「胸口有東西在跑？」\n\n「會。」希爾薇說，「第一次一個人守夜，我把門閂檢查了十四次。」\n\n「哪一次以後就不跑了？」\n\n「還是會跑。」她把披風拉過來，蓋住牠的背，「只是我認得它了。它一來，我就說，喔，是你啊。」\n\n幼龍把下巴擱在魚乾上。\n\n「喔，」牠對自己的胸口說，「是你啊。」\n\n沒多久，牠就睡著了，睡得跟花貓一樣香。",
+      "text": "「牠怎麼不擔心？」幼龍問，「這裡有四排耶。我只有一條。」\n\n希爾薇把燈放在地上，在你們旁邊坐下來。\n\n「牠第一天上班的時候，」她說，「漢克說，牠也是一整夜沒有睡。第二天也是。牠把每一條魚都舔了一遍。」\n\n「漢克沒有生氣？」\n\n「他把那些魚收下來，自己吃掉了。」\n\n幼龍想像了一下，肚子咕嚕叫了一聲。牠低頭聽，這一次，是真的餓。\n\n「後來呢？」\n\n「後來牠就知道了。睡著了，魚還在。醒來，魚也還在。擔心跑累了，自己會坐下來。」\n\n幼龍看著懷裡的魚乾。\n\n「妳也會嗎？」牠問希爾薇，「胸口有東西在跑？」\n\n「會。」希爾薇說，「第一次一個人守夜，我把門閂檢查了十四次。」\n\n「哪一次以後就不跑了？」\n\n「還是會跑。」她把披風拉過來，蓋住牠的背，「只是我認得它了。它一來，我就說，喔，是你啊。」\n\n幼龍把下巴放在魚乾上。\n\n「喔，」牠對自己的胸口說，「是你啊。」\n\n沒多久，牠就睡著了，睡得跟花貓一樣香。",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "太陽從海上露出一小塊。漢克守完夜，坐在鐘架底下捶腿。幼龍抬頭挺胸走過去，兩隻前爪捧著魚乾，每一步都走得很小心。",
+      "text": "太陽從海上升起來了。漢克守完夜，坐在鐘架底下捶腿。幼龍抬頭挺胸走過去，兩隻前爪捧著魚乾，每一步都走得很小心。",
       "en": "The sun is up. The dragon gives the fish to Hank.",
       "listen": "sun",
       "next": "c02"
@@ -361,7 +361,7 @@
     "c02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "還給你。藏了三個地方，每個地方檢查十次。",
+      "text": "漢克，魚乾還給你！我換了三個地方藏它，每個地方都檢查了十次。",
       "en": "Here it is. Three places. Ten times each!",
       "listen": "ten",
       "next": "c03"
@@ -369,13 +369,13 @@
     "c03": {
       "type": "line",
       "speaker": "sailor",
-      "text": "三個十次，三十次！我守鐘，一個晚上也才看兩次。",
+      "text": "三個十次，那就是三十次！我守鐘守一個晚上，也才去看兩次。",
       "en": "Thirty times! That is a lot.",
       "next": "c04"
     },
     "c04": {
       "type": "narration",
-      "text": "漢克把魚乾拿到太陽底下看。頭在，尾巴在，一個牙印也沒有。只是中間有點溼。他拿到鼻子前面聞了一下，眉毛一起跳了起來。",
+      "text": "漢克把魚乾拿到太陽底下看。頭還在，尾巴還在，一個牙印也沒有，只是中間有點溼。他拿到鼻子前面聞了一下，兩條眉毛都跳了起來。",
       "en": "The fish is all here. But it is wet. And it smells...",
       "listen": "wet",
       "next": "c05"
@@ -383,7 +383,7 @@
     "c05": {
       "type": "line",
       "speaker": "sailor",
-      "text": "聞起來像龍。",
+      "text": "這條魚乾……聞起來像龍！",
       "en": "It smells like a dragon.",
       "next": "c06"
     },
@@ -391,7 +391,7 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "sad",
-      "text": "我睡著了。……是不是弄壞了？",
+      "text": "因為我一直用鼻子頂它，後來還抱著它睡著了。它是不是被我弄壞了？",
       "en": "I went to sleep. Is it bad now?",
       "next": "c07"
     },
@@ -399,13 +399,13 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "smile",
-      "text": "睡得著，才叫會保管。",
+      "text": "沒有壞。你先把它顧好了，才安心睡著的，對不對？這樣就是很會保管。",
       "en": "No. You can sleep now. That is good.",
       "next": "c08"
     },
     "c08": {
       "type": "narration",
-      "text": "漢克說，安諾六歲那年，也替爸爸保管過一條，天亮時只剩下尾巴。蒂莉那條倒是完整的，穿著她的襪子。他把魚乾放回幼龍的爪子上。",
+      "text": "漢克說，安諾六歲那年，也替他保管過一條魚乾，天亮時只剩下尾巴。蒂莉那條倒是完整的，只是穿著她的襪子。說完，他把魚乾放回幼龍的爪子上。",
       "en": "Arno ate his fish. Tilly put a sock on her fish!",
       "listen": "sock",
       "next": "c09"
@@ -413,20 +413,20 @@
     "c09": {
       "type": "line",
       "speaker": "sailor",
-      "text": "天亮了，保管完了。現在，這條是你的。",
+      "text": "天亮了，你保管完了，謝謝你。現在，這條魚乾送給你。",
       "en": "It is morning. Now the fish is yours.",
       "listen": "yours",
       "next": "c10"
     },
     "c10": {
       "type": "narration",
-      "text": "幼龍的肚子咕嚕一聲。牠先不吃，把魚乾撕成小塊，先給你，再給希爾薇，再給漢克。大家都說不餓，說得很整齊。花貓走過來聞一聞，轉身就走。",
+      "text": "幼龍的肚子咕嚕一聲。可是牠先把魚乾撕成小塊，要分給你、希爾薇和漢克。大家看牠餓成這樣，都說自己不餓。花貓走過來聞一聞，轉身就走。",
       "en": "The dragon wants to share. No, thank you, says everyone.",
       "next": "c11"
     },
     "c11": {
       "type": "narration",
-      "text": "牠只好自己吃。平常一條魚乾，牠一口就沒了。這一條，牠吃到太陽離開海面，每一塊都嚼了很久才吞下去。",
+      "text": "幼龍只好自己吃。平常一條魚乾，牠一口就吞下去了。這一條，牠一小塊一小塊慢慢嚼，吃到太陽升得好高才吃完。",
       "en": "The dragon eats it all. It eats very slowly.",
       "listen": "eats",
       "next": "c12"
@@ -435,7 +435,7 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "smile",
-      "text": "鹹鹹的。後面有一點點擔心的味道。……很好吃。",
+      "text": "鹹鹹的，還有一點點擔心的味道。可是，這是我吃過最好吃的魚乾！",
       "en": "It is salty. It tastes a little worried. It is good!",
       "next": "end"
     },
@@ -443,6 +443,12 @@
       "type": "ending",
       "endingId": "still-there",
       "title": "魚還在",
+      "thought": {
+        "saw": "幼龍把漢克的魚乾混在魚架上，自己也認不出來了。",
+        "guessed": "牠檢查了整整十次，應該不會弄丟吧？",
+        "but": "可是每一條都一樣長、一樣黃，十次看的都不是同一條。",
+        "so": "用鼻子聞就知道了。被幼龍抱了一整晚的那條，聞起來像幼龍。"
+      },
       "rewards": [
         {
           "kind": "coins",

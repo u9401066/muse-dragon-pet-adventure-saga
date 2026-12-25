@@ -46,12 +46,12 @@ for(;steps<460;steps++){
  if(!(await p.locator('.hud').count())){if(!(await talk())){console.log('✗ 對話卡住');break}await p.waitForTimeout(500);continue}
  const hud=(await T('.hud')).replace(/\n/g,' ');if(hud!==prev){console.log(`[${steps}]`,hud);stuck=0;prev=hud}else if(++stuck>9){console.log('✗ 一直停在同一步');await s();break}
  const act=await T('.act:not(.up)');
- // 大地圖：走到旁邊（直接移位），再按「走進」
- if(/公里/.test(hud)||(await p.getByRole('button',{name:'地圖',exact:true}).count())){const name=/找到(.+?) /.exec(hud)?.[1];if(!name){console.log('✗ 大地圖沒有說去哪裡');await s();break}
+ // 大地圖（沒有小地圖）：走到旁邊（直接移位），再按「走進」
+ if(/公里/.test(hud)||!(await p.locator('.mini').count())){const name=/找到(.+?)(?: 約|沿路走|停下|$)/.exec(hud)?.[1];if(!name){console.log('✗ 大地圖沒有說去哪裡');await s();break}
   const st=king.regions.flatMap(r=>r.stops).find(x=>x.name===name);await s();await reopen({zone:'kingdom',at:st.at});const a=await T('.act:not(.up)');if(a!=='走進'+name){console.log('✗ 走不進',name,a);break}await p.locator('.act:not(.up)').click();await p.waitForTimeout(3000);continue}
  if(/按「離開」/.test(hud)){await s();
   // 一章走完：照顧一下幼龍再上路
-  await p.getByRole('button',{name:/龍巢/}).click();await p.waitForTimeout(400);const f=p.locator('.feed:enabled');if(await f.count())await f.first().click();await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'繼續旅程'}).click().catch(()=>{});await p.waitForTimeout(300);
+  await p.locator('.pals').click();await p.waitForTimeout(300);await p.getByRole('tab',{name:'龍巢'}).click();await p.waitForTimeout(400);const f=p.locator('.feed:enabled');if(await f.count())await f.first().click();await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'闔上',exact:true}).click().catch(()=>{});await p.waitForTimeout(300);
   await p.getByRole('button',{name:/手札/}).click();await p.waitForTimeout(400);const rr=p.getByRole('button',{name:'從頭重讀'}),many=await rr.count();let sum=0;for(let i=0;i<many;i++){await rr.nth(i).click();await p.waitForTimeout(150);sum+=(await T('.retell')).length;await p.locator('.retell .go').click();await p.waitForTimeout(100)}await s();console.log('  手札可重讀',many,'篇，共',sum,'字');await p.getByRole('button',{name:'闔上',exact:true}).click();await p.waitForTimeout(300);
   await p.getByRole('button',{name:'離開'}).click();await p.waitForTimeout(2500);continue}
  const g=p.getByRole('button',{name:'帶路'});
