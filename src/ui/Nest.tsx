@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { Foe } from '../content/schema.ts';
 import { awakened, BREATH, breathOf, BREATHS, idlest, vigor, type Breath } from '../engine/breath.ts';
 import { formOf, formsOf, heartsFor } from '../engine/hearts.ts';
-import { levelOf, nextStage, STAGE_NAME, xpAt } from '../engine/growth.ts';
+import { levelOf, nextStage, STAGE_NAME } from '../engine/growth.ts';
 import { berries, type GameAction, type Refusal, type Result } from '../save/actions.ts';
 import type { BookState } from '../save/book.ts';
 import type { DragonNeeds, DragonStage, SaveData } from '../save/types.ts';
@@ -12,8 +12,9 @@ import { LOOK } from './art-list.ts';
 import { ACTOR_ART, dragonActor } from './battle-art.ts';
 import { heartOf, itemById } from './content.ts';
 import { Purse, Stone } from './Hearts.tsx';
-import { iconOf } from './item-art.ts';
+import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
 import { Lineage } from './Lineage.tsx';
+import { DragonXP, useWas } from './Reward.tsx';
 
 export const dragonImage = (stage: DragonStage, expr = 'neutral', look = 'silver'): string =>
   LOOK[`${look}-idle`] ?? (dragonActor(stage) === 'dragon' ? portraitOf('dragon', expr) : undefined) ?? ACTOR_ART[dragonActor(stage)]!.poses.idle;
@@ -36,7 +37,7 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onDoors,
   const [chart, setChart] = useState(false);
   /** 進化時選中的心石 */
   const [chosen, setChosen] = useState<Breath[]>([]);
-  const { dragon } = save, level = levelOf(dragon.xp), next = nextStage(save), food = berries(save);
+  const { dragon } = save, level = levelOf(dragon.xp), before = useWas(dragon.xp), next = nextStage(save), food = berries(save);
   const [expr, line] = say ?? mood(dragon.needs, dragon.sleeping);
   const awake = awakened(save), idle = idlest(save.progress.breathed), mate = save.daily.rested ? undefined : friends.find((f) => idle.includes(breathOf(f.kind)));
   const looks = formsOf(save).filter((l) => l.id === 'silver' || LOOK[`${l.id}-idle`]);
@@ -50,13 +51,13 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onDoors,
   return (
     <section className="sheet nest">
       <div className="scroll">
-        <div className="den"><img key={n} className={n ? 'hop' : ''} src={dragonImage(dragon.stage, expr, dragon.look)} alt={STAGE_NAME[dragon.stage]} />{save.nest.length > 0 && <div className="decor">{save.nest.map((id) => { const i = itemById(id); return i && <img key={id} src={iconOf(i)} alt={i.name} />; })}</div>}<p role="status">{line}</p></div>
+        <div className="den"><img key={n} className={n ? 'hop' : ''} src={dragonImage(dragon.stage, expr, dragon.look)} alt={STAGE_NAME[dragon.stage]} />{save.nest.length > 0 && <div className="decor">{save.nest.map((id) => { const i = itemById(id); return i && <ItemIcon key={id} item={i} alt={i.name} />; })}</div>}<p role="status">{line}</p></div>
         <h2>{STAGE_NAME[dragon.stage]}<small>{level} 級</small></h2>
-        <Bar label="經驗" value={dragon.xp - xpAt(level)} max={xpAt(level + 1) - xpAt(level)} text={`還差 ${xpAt(level + 1) - dragon.xp}`} />
+        <DragonXP size="companion" xp={dragon.xp} before={before} />
         <Bar label="飽食" value={dragon.needs.hunger} warn /><Bar label="精力" value={dragon.needs.energy} warn /><Bar label="心情" value={dragon.needs.mood} warn /><Bar label="親密" value={dragon.needs.bond} />
         {dragon.needs.hunger < 50 && <p className="note">牠餓著肚子，龍息會變弱。</p>}
         <div className="row">
-          {foods.map(({ i, count }) => <button key={i.id} type="button" className="quiet feed" disabled={count < 1} onClick={() => care('feed', '牠小口小口地吃，還抬頭看了你一眼。', i.id)}><img src={iconOf(i)} alt="" />餵{i.name}<small>剩 {count}</small></button>)}
+          {foods.map(({ i, count }) => <button key={i.id} type="button" className="quiet feed" disabled={count < 1} onClick={() => care('feed', '牠小口小口地吃，還抬頭看了你一眼。', i.id)}><ItemIcon item={i} alt="" />餵{i.name}<small>剩 {count}</small></button>)}
         </div>
         <div className="row">
           <button type="button" className="quiet" onClick={() => care('pet', dragon.sleeping ? '牠在夢裡動了動翅膀。' : '牠閉上眼睛，尾巴輕輕拍著地。')}>摸摸牠</button>

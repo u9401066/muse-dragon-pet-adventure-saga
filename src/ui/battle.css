@@ -3,11 +3,11 @@
 /* 喚名戰畫面（docs/battle.md）。共用變數與按鈕在 game.css */
 .battle { position: absolute; inset: 0; z-index: 4; } .bars { position: absolute; top: calc(8px + env(safe-area-inset-top)); left: 10px; right: 10px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; align-items: start; }
 .bar { padding: 4px 9px 8px; background: #f5ead0f2; border: 1.5px solid var(--ink); border-radius: 5px; font-size: 14px; font-weight: 700; line-height: 1.5; } .bar em { margin-left: 8px; padding: 0 5px; font-style: normal; font-size: 13px; background: #f0d27c; border-radius: 3px; }
-.bar > i { display: block; height: 10px; border: 1.5px solid var(--ink); border-radius: 3px; background: #fffaea; overflow: hidden; } .bar > i b { display: block; height: 100%; background: var(--green); transition: width .35s; } .bar.foe > i { height: 5px; border-width: 1px; margin-top: 5px; } .bar.foe > i b { background: #c98a22; }
+.bar .c17-vital[data-compact="true"] .c17-channel { height: 11px; padding: 1px; } .bar.foe .c17-vital[data-compact="true"] .c17-channel { height: 8px; } .battle .c17-loot, .battle .c17-xp { margin: 8px 0; } .battle .c17-item { max-width: 104px; }
 .bar .words { display: flex; gap: 2px; margin: 0; } .bar .words b { flex: 1; max-width: 26px; height: 25px; text-align: center; font: 700 18px/24px var(--kai); border: 1px dashed #3a281799; border-radius: 2px; background: #fffaea; } .bar .words b.known { border-style: solid; background: #ecd9a4; }
 .warn { position: absolute; right: 10px; top: calc(92px + env(safe-area-inset-top)); max-width: 62%; padding: 2px 10px; background: #f5ead0f2; border: 1.5px solid var(--ink); border-radius: 5px; font-size: 14px; font-weight: 700; } .warn.hot { background: var(--red); color: #fff6e0; border-color: #5a1a0e; }
 .desk { position: absolute; left: 0; right: 0; top: 45%; bottom: 0; display: flex; flex-direction: column; gap: 9px; padding: 11px 14px calc(12px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 3px solid var(--ink); } .desk > .go { margin-top: auto; } .whole { font: 700 24px/1.5 var(--kai); color: var(--red); }
-.status { display: flex; align-items: center; gap: 12px; } .stars { display: flex; font-size: 22px; line-height: 1; } .stars i { font-style: normal; color: #cbb88c; } .stars i.on { color: #c07c12; }
+.status { display: flex; align-items: center; gap: 12px; }
 .clock { position: relative; flex: 1; height: 26px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fffaea; overflow: hidden; } .clock i { position: absolute; inset: 0 auto 0 0; background: #dcb765; } .clock em { position: relative; display: block; text-align: center; font: 700 14px/23px var(--sans); font-variant-numeric: tabular-nums; } .clock.late { border-color: var(--red); } .status > .soft { flex: 1; }
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; } .skills.next { grid-template-columns: repeat(3, 1fr) 1.35fr; } .skills .go { padding: 4px; }
 .skill { min-height: 50px; padding: 3px; border: var(--line); border-radius: 6px; background: #f3d98a; font-weight: 700; line-height: 1.25; } .skill small { display: block; font-size: 13px; } .skill.breath:enabled { background: #eda65a; } .skill.combo:enabled { background: var(--red); color: #fff6e0; } .skill:disabled { background: transparent; border: 1.5px dashed #3a281788; color: var(--soft); font-weight: 400; }
@@ -29,7 +29,6 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .words .known { animation: ink-write .42s ease-out; }
-  .stars .on { animation: star-spark .32s ease-out; }
   @keyframes ink-write { from { opacity: 0; transform: translateY(-3px); } }
   @keyframes star-spark { 50% { transform: scale(1.28); } }
 }
@@ -40,7 +39,6 @@
 /* 剛進城就找夥伴練習，也不要讓地名蓋住戰鬥角色。 */
 .phone:has(.battle) .arrive { display: none; }
 
-@media (prefers-reduced-motion: reduce) { .bar > i b { transition: none; } }
 
 /* 塔主的對證印記只佔回話的右側，未選對證物時不出現。 */
 .proof-seal { float: right; margin: 0 0 3px 8px; color: #f0c77c; pointer-events: none; }

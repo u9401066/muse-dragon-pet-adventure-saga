@@ -2,21 +2,23 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Foe, Question } from '../content/schema.ts';
 import { BREATH, breathOf } from '../engine/breath.ts';
-import { heal, answer, clueOf, opening, canUse, cast, COST, draw, inscriptionOf, intentOf, MAX_STARS, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
+import { heal, answer, clueOf, opening, canUse, cast, COST, draw, inscriptionOf, intentOf, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
 import { speedBonus, timeLimit } from '../engine/foe.ts';
-import type { Gains } from '../save/actions.ts';
+import { BERRY, type Gains } from '../save/actions.ts';
 import type { TimeMode } from '../save/types.ts';
 import { sound } from './audio.ts';
 import { questionsFor } from './content.ts';
 import { outfitFromPerks, wardrobe, wornItems, type BattleEquipment } from './battle-art.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
+import { DragonXP, Grown, Loot, useWas } from './Reward.tsx';
+import { StarRow, VitalBar } from '../../assets/ui/kit.tsx';
 import { dataUri } from './world/figures.ts';
 import type { World } from './world/index.ts';
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ road, foe, grade, time, world, team, tools, seen, wrong, friend, rite, regalia, deck, start, onEnd, onAnswer, onWin, onUse }: {
-  /** 旅途上的殘影，只在本場練習。 */ road?: boolean;
+export function BattlePanel({ road, growth, foe, grade, time, world, team, tools, seen, wrong, friend, rite, regalia, deck, start, onEnd, onAnswer, onWin, onUse }: {
+  /** 旅途上的殘影，只在本場練習。 */ road?: boolean; /** 幼龍的名字與目前累計經驗 */ growth: { name: string; xp: number };
   foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[];
   /** 已經復名、只是來練習的夥伴 */
   /** 替禮甲喚名（Codex：regalia.ts） */ regalia?: boolean; friend: boolean; /** 解咒戰或心石試煉 */ rite?: 'curse' | 'heart' | undefined; /** 這兩種戰鬥自己準備題目 */ deck?: (() => Question[]) | undefined; /** 餘燼、保留的真名、來幫忙的夥伴 */ start: Start;
@@ -36,10 +38,10 @@ export function BattlePanel({ road, foe, grade, time, world, team, tools, seen, 
   const [intro, setIntro] = useState(!road);
   const [over, setOver] = useState<'won' | 'lost' | null>(null);
   const [note, setNote] = useState('');
-  const [got, setGot] = useState({ xp: 0, berries: 0, coins: 0, level: 0 });
+  const [got, setGot] = useState({ xp: 0, berries: 0, coins: 0, level: 0, items: [] as string[] });
   const [free, setFree] = useState(team.perks.hint);
   const [struck, setStruck] = useState<number[]>([]);
-  const gain = (g: Gains) => setGot((s) => ({ xp: s.xp + g.xp, berries: s.berries + g.berries, coins: s.coins + g.coins, level: g.level ?? s.level }));
+  const gain = (g: Gains) => setGot((s) => ({ xp: s.xp + g.xp, berries: s.berries + g.berries, coins: s.coins + g.coins, level: g.level ?? s.level, items: [...s.items, ...g.items] }));
   const why = useRef<HTMLParagraphElement>(null);
   const s = useShuffled(q.id, q.choices ?? [], q.answer as number);
   const base = timeLimit(q.difficulty, q.prompt.length + (q.choices ?? []).join('').length, grade, time), limit = base && Math.round(base * (1 + team.perks.time));
@@ -55,6 +57,7 @@ export function BattlePanel({ road, foe, grade, time, world, team, tools, seen, 
   // 引擎立即結算。上方銘文與體力等到命中才改，若同回合反擊則分兩次顯示。
   const [shown, setShown] = useState(duel);
   const bars = playing ? shown : duel;
+  const hpWas = useWas(bars.hp), foeWas = useWas(bars.foeHp), starsWas = useWas(duel.stars);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   const play = (ms: number) => {
@@ -154,10 +157,10 @@ export function BattlePanel({ road, foe, grade, time, world, team, tools, seen, 
   return (
     <div className="battle">
       <div className="bars">
-        <div className="bar"><span>隊伍{bars.shield && <em>護盾</em>}</span><i role="meter" aria-label="隊伍體力" aria-valuenow={bars.hp} aria-valuemin={0} aria-valuemax={PLAYER_HP}><b style={{ width: `${(bars.hp / PLAYER_HP) * 100}%` }} /></i></div>
+        <div className="bar"><span>隊伍{bars.shield && <em>護盾</em>}</span><VitalBar compact label="隊伍體力" state={bars.hp > PLAYER_HP / 2 ? 'safe' : bars.hp > PLAYER_HP / 4 ? 'worn' : 'danger'} value={bars.hp} before={hpWas} max={PLAYER_HP} /></div>
         <div className="bar foe"><span>{foe.name}</span>
           <p className="words" role="img" aria-label={`真名還差 ${text.filter((c) => !c.known).length} 個字`}>{text.map((c, i) => <b key={i} className={c.known ? 'known' : ''}>{c.known ? c.char : ''}</b>)}</p>
-          <i><b style={{ width: `${(1 - bars.foeHp / foe.hp) * 100}%` }} /></i></div>
+          <VitalBar compact state="true" value={foe.hp - bars.foeHp} before={foe.hp - foeWas} max={foe.hp} /></div>
       </div>
       {!intro && !over && !playing && <p key={warning} className={intent === 'attack' || duel.acted ? 'warn' : 'warn hot'} role="status">{warning}{bonus && <small>{bonus}</small>}</p>}
       <section className="desk">
@@ -198,12 +201,15 @@ export function BattlePanel({ road, foe, grade, time, world, team, tools, seen, 
             {over === 'won' && <p className="whole">「{foe.inscription}」</p>}
             <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : `希爾薇扶住你。「先歇一會兒，${rite === 'heart' ? '門還開著' : rite ? '那些字跑不掉的' : '牠的名字還在那裡'}。」你什麼都沒有失去。`}</p>
             <p className="soft">作答 {duel.answered} 題，答對 {duel.correct} 題</p>
-            <p className="got">經驗 +{got.xp}{got.berries > 0 && `　星莓 +${got.berries}`}{got.coins > 0 && `　金幣 +${got.coins}`}{got.level > 0 && `　升到 ${got.level} 級`}</p>
+            {got.level > 0 && <Grown name={growth.name} stage={team.stage} level={got.level} />}
+            <DragonXP size="result" xp={growth.xp} before={growth.xp - got.xp} />
+            <Loot items={[...Array.from({ length: got.berries }, () => BERRY), ...got.items]} />
+            <p className="got">經驗 +{got.xp}{got.coins > 0 && `　金幣 +${got.coins}`}{got.level > 0 && `　${growth.name}升到 ${got.level} 級`}</p>
             <button type="button" className="go" onClick={() => onEnd(over === 'won', 1 - duel.foeHp / foe.hp, missed.current)}>{over === 'won' ? '繼續' : '在火邊坐下'}</button></>
         ) : (
           <>
             <div className="status">
-              <span className="stars" role="img" aria-label={`${duel.stars} 顆星`}>{Array.from({ length: MAX_STARS }, (_, i) => <i key={i} className={i < duel.stars ? 'on' : ''}>★</i>)}</span>
+              <StarRow value={duel.stars} before={Math.min(starsWas, duel.stars)} ready={SKILLS.some((k) => canUse(duel, k.id))} />
               {limit !== null
                 ? <span className={late ? 'clock late' : 'clock'} role="timer"><i style={{ width: `${(left / limit) * 100}%` }} /><em>{late ? '時間到' : `${Math.ceil(left)} 秒`}</em></span>
                 : <span className="soft">不限時</span>}

@@ -3,6 +3,7 @@
     {
       "plan": "g5-2-10",
       "id": "trail-slate",
+      "art": "items/item-trail-slate.webp",
       "name": "白線路石",
       "kind": "material",
       "price": null,
@@ -12,6 +13,7 @@
     {
       "plan": "g5-2-11",
       "id": "thunder-plume",
+      "art": "items/item-thunder-plume.webp",
       "name": "候雷羽",
       "kind": "material",
       "price": null,
@@ -21,6 +23,7 @@
     {
       "plan": "g5-2-13",
       "id": "wind-curd",
+      "art": "items/item-wind-curd.webp",
       "name": "風乾羊乳酪",
       "kind": "food",
       "price": 12,
@@ -33,6 +36,7 @@
     {
       "plan": "g5-2-14",
       "id": "wind-threads",
+      "art": "items/item-wind-threads.webp",
       "name": "迎風米絲湯",
       "kind": "food",
       "price": 18,
@@ -45,6 +49,7 @@
     {
       "plan": "g5-2-15",
       "id": "ember-roots",
+      "art": "items/item-ember-roots.webp",
       "name": "爐灰蜜根",
       "kind": "food",
       "price": 26,

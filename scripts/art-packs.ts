@@ -4,7 +4,7 @@ import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
 import { readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
-import { quests, zones } from '../src/ui/content.ts';
+import { itemById, quests, zones } from '../src/ui/content.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
 import { bodyOf, partySheets, SHEETS, zoneSheets } from '../src/ui/world/props.ts';
 
@@ -55,6 +55,19 @@ export function artPacks(): Record<string, string[]> {
   }
   // 山海手札按地區下載，每區最多六幅。
   for (const zone of new Set(pages.map(p => p.zone))) put('atlas-' + zone, root + '/map/atlas/' + zone + '.webp');
+  // 戰鬥和試衣間直接讀裝備圖；其餘道具依用途小包下載。
+  const goods = new Map<string, { part: number; bytes: number }>();
+  for (const f of readdirSync(root + '/items').sort()) {
+    const id = /^item-([a-z0-9-]+)\.webp$/.exec(f)?.[1];
+    const item = id && itemById(id);
+    if (!item || item.kind === 'gear') continue;
+    const file = root + '/items/' + f, bytes = statSync(file).size;
+    const batch = goods.get(item.kind) ?? { part: 1, bytes: 0 };
+    if (batch.bytes && batch.bytes + bytes > 384 * 1024) { batch.part++; batch.bytes = 0; }
+    put('goods-' + item.kind + '-' + batch.part, file);
+    batch.bytes += bytes;
+    goods.set(item.kind, batch);
+  }
   // 配音：每章一包
   for (const d of readdirSync(`${root}/voice`, { withFileTypes: true }).filter((x) => x.isDirectory())) for (const f of readdirSync(`${root}/voice/${d.name}`).filter((x) => x.endsWith('.mp3'))) put(`voice-${d.name}`, `${root}/voice/${d.name}/${f}`);
   return out;

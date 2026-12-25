@@ -1,6 +1,7 @@
 /** 遊戲主畫面：書封 → 大地圖 → 各地區。進度由 src/save 結算與保存 */
 import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
 import { RoadWatch } from '../../assets/battle/encounters/road.ts';
+import { QuestBanner, SaveMark } from '../../assets/ui/kit.tsx';
 import { RoadEncounter } from '../../assets/battle/encounters/RoadEncounter.tsx';
 import { REGALIA } from '../../assets/battle/worn/regalia.ts';
 import { useEffect, useRef, useState } from 'react';
@@ -52,7 +53,7 @@ import { boots, hold, on, type Near, type PlaceMark, type Travel } from './world
 import { bodyOf } from './world/props.ts';
 
 const WALLED: Record<string, string> = { '^': '山壁太陡，翻不過去。沿著大道找路口吧。', '~': '前面是水，走不過去。找一座橋，或到三燈港沿著航線走。', '?': '前面白茫茫的，什麼也沒有。幼龍咬住你的衣角，不讓你再往前。' };
-const SAVING = { saved: '已存檔', saving: '存檔中…', failed: '還沒存好，會自動再試', conflict: '別的裝置有新進度' } as const;
+const SAVING = { saving: '存檔中…', failed: '還沒存好，會自動再試', conflict: '別的裝置有新進度' } as const;
 const degree = (v: number) => { const m = Math.round(Math.abs(v) * 60); return `${Math.floor(m / 60)}°${String(m % 60).padStart(2, '0')}′`; };
 
 /** backend：由外層提供存檔位置（Muse space）；沒有就自動選帳號或瀏覽器 */
@@ -72,8 +73,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const [fps, setFps] = useState(0);
   /** 正在下載的內容；失敗時留下重試的動作 */
   const [wait, setWait] = useState<{ retry: (() => void) | null } | null>(null);
-  const [toast, setToast] = useState<{ text: string; id: number } | null>(null);
-  const tell = (text: string) => setToast((t) => ({ text, id: (t?.id ?? 0) + 1 }));
+  const [toast, setToast] = useState<{ text: string; id: number; /** 任務的蠟封橫幅 */ quest?: 'accepted' | 'progress' | 'completed' | undefined } | null>(null);
+  const tell = (text: string, quest?: 'accepted' | 'progress' | 'completed') => setToast((t) => ({ text, quest, id: (t?.id ?? 0) + 1 }));
   const at = useRef<[number, number]>(START);
   const road = useRef<RoadWatch | null>(null);
   const walked = useRef<[number, number][]>([]);
@@ -283,18 +284,21 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         : <button type="button" className="act" onClick={() => {
             setOverlay({ kind: 'survey', place: place.name, picked: [], q: surveyQuestion(kingdom, home, place, grade, Math.random) });
           }}>{save!.progress.surveyed.includes(place.name) ? '再量一次' : `測繪${place.name}`}</button>)}
-      {free && <output className="fps">{SAVING[book.current?.state ?? 'saved']}　{fps} FPS</output>}
-      {toast && o?.kind !== 'battle' && o?.kind !== 'road' && <p key={toast.id} className={free ? 'toast under' : 'toast'} role="status">{toast.text}</p>}
+      {free && <output className="fps">{book.current && book.current.state !== 'saved' ? SAVING[book.current.state] : <SaveMark key={book.current?.savedAt} />}　{fps} FPS</output>}
+      {toast && o?.kind !== 'battle' && o?.kind !== 'road' && (toast.quest
+        ? <div key={toast.id} className="sealed"><QuestBanner state={toast.quest} title={toast.text} /></div>
+        : <p key={toast.id} className={free ? 'toast under' : 'toast'} role="status">{toast.text}</p>)}
 
       {o?.kind === 'story' && save && <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}>
         <StoryPanel key={`${o.script}/${o.at}`} story={scriptOf(o.script)} place={zone.name} at={o.at} until={o.until} holds={(flag) => has(book.current!.save.progress, flag)}
           told={() => retell(scriptOf(o.script), book.current!.save.progress.story[o.script])}
           onAt={(id, turns) => keep(o.script, id, undefined, turns)} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)}
           onBattle={(f, next, turns) => fight({ foe: f, object: null, next, script: o.script, turns })} onFlag={(flag) => act({ type: 'flag', flag })} onGrade={regrade}
-          onStop={(turns) => { const { quest } = scriptOf(o.script); keep(o.script, null, stand(o.script).beat + 1, turns); if (quest && quest.thread !== 'main') act({ type: 'track', quest: o.script }); setOverlay(null); redress(); }}
+          onStop={(turns) => { const { quest } = scriptOf(o.script); if (quest) tell(quest.title, stand(o.script).beat === 0 ? 'accepted' : 'progress'); keep(o.script, null, stand(o.script).beat + 1, turns); if (quest && quest.thread !== 'main') act({ type: 'track', quest: o.script }); setOverlay(null); redress(); }}
           onEnding={(ending) => {
             const script = scriptOf(o.script), test = save.settings.voice && heardIn(script).some((h) => voice.canSay(h.key));
-            cheer(act({ type: 'ending', chapter: o.script, ending }).gains);
+            const { gains } = act({ type: 'ending', chapter: o.script, ending });
+            if (script.quest) tell(`${script.quest.title}　${gainText(gains)}`, 'completed'); else cheer(gains);
             if (script.quest) redress(); else if (zone.home) { world!.zoneScene.befriend(); redress(); } else world!.zoneScene.restore(redress);
             setOverlay(test ? { kind: 'dictation', script: o.script } : null);
           }} /></Speech.Provider>}
@@ -312,7 +316,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{isTooHard(foe.level, grade) ? '還是要試' : '替牠喚名'}</button></div>
         </section>
       )}
-      {o?.kind === 'battle' && world && save && <BattlePanel regalia={o.fight.curse === REGALIA} foe={rival(o.fight)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
+      {o?.kind === 'battle' && world && save && <BattlePanel growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={o.fight.curse === REGALIA} foe={rival(o.fight)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
         team={teamFor(save, o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} friend={!rite(o.fight) && save.progress.restored.includes(o.fight.foe)}
         onAnswer={(q: Question, choice) => act({ type: 'answer', id: q.id, choice }).gains}
         onWin={() => { const gains = battle.win(o.fight); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next, undefined, o.fight.turns); return gains; }}

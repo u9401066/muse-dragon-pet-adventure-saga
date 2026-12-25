@@ -1492,3 +1492,25 @@
 | `map/atlas/crossroads-inn.webp` | 山海手札，crossroads-inn | 720×960 WebP | 270222 | `6a7c53c9068f2b737bc619d9243a8ffb531d9719f159cea39a1b6e9928e90c7c` | ImageGen 原創、ImageMagick 製版。臺灣題材寫實水彩，由上而下為a11 讓路日、a05 捲甲獸。 |
 | `map/atlas/sealed-library.webp` | 山海手札，sealed-library | 720×480 WebP | 121566 | `ecc97e3e7d8002f834058d7d5956d540a0d7ce22c8022e4d4854054a56572884` | ImageGen 原創、ImageMagick 製版。臺灣題材寫實水彩，由上而下為a14 霧王雉。 |
 | `map/prop-road-anvil.webp` | 七地路砧 | 132×132 WebP | 5844 | `d99b02554de1a7d57b5d4c242499f65827872dd8128263ca2e816afc00696e5e` | ImageGen 原創、ImageMagick 製版。磨亮的鐵砧架在綁繩木座上，側邊掛一把共用短鎚。 |
+| `items/item-gate-gutter.webp` | 路砧材料，城門滴水石 | 256×256 WebP，透明背景 | 16258 | `969599b8e433f575d11b8a6adc0731fa60fc744339cd8712a7fd1c03fbf65107` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，城門滴水石。 |
+| `items/item-cornflower-corner.webp` | 路砧材料，藍花書角 | 256×256 WebP，透明背景 | 18162 | `28127d2efa3ae58ce12adbd3882be5ebfd755a96c01803f019ce0e0207d02ecd` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，藍花書角。 |
+| `items/item-spare-keyplate.webp` | 路砧材料，舊鎖片 | 256×256 WebP，透明背景 | 16348 | `dd3e0992dec0688be55cd706d4afa7342444a2d6474b01ca526281bed68c7112` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，舊鎖片。 |
+| `items/item-siren-wave.webp` | 路砧材料，船頭木浪花 | 256×256 WebP，透明背景 | 17526 | `ce593ee4b291827bb8fb447808ab6f3c9a3658a0aa84767aee5b35dfccc91fa8` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，船頭木浪花。 |
+| `items/item-visor-pin.webp` | 路砧材料，面甲圓釘 | 256×256 WebP，透明背景 | 13414 | `f1f51dde6b26bf4dd1d27e0fb0909efba423245e041053c8ec88a402f878ea64` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，面甲圓釘。 |
+| `items/item-gilt-ink.webp` | 路砧材料，星點乾墨 | 256×256 WebP，透明背景 | 14812 | `ad01cd749f4d92b837d0dc9695bc6349405e6a189cf7eb5a086f7fb4fd82eeca` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，星點乾墨。 |
+| `items/item-net-shuttle.webp` | 路砧材料，補網紅線梭 | 256×256 WebP，透明背景 | 11526 | `ddd9abd3ed26d5be8e4cdeab2c368c0d10b548b5a51ef9dd928a399c5f9e2f25` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，補網紅線梭。 |
+| `items/item-satchel-buckle.webp` | 路砧材料，信袋舊銅扣 | 256×256 WebP，透明背景 | 14250 | `63bb8766b62d83e4033fac9a1cbf4ea048486fd5cd6e5a004c27edfae152ef2d` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，信袋舊銅扣。 |
+| `items/item-cup-curl.webp` | 路砧材料，杯口錫捲 | 256×256 WebP，透明背景 | 16300 | `a2ad74cb59bbf3753c05518b6363687743d950f721aadd028b416a703241d48d` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，杯口錫捲。 |
+| `items/item-trail-slate.webp` | 路砧材料，白線路石 | 256×256 WebP，透明背景 | 8166 | `178307632890882b0b85b5ad319f493deb2e9c1d3ecfba51563a3c371b6bc612` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，白線路石。 |
+| `items/item-thunder-plume.webp` | 路砧材料，候雷羽 | 256×256 WebP，透明背景 | 13644 | `4c5fe6481bade4bb8da5a61c4621a10f0dab7b6e2f612ef24b710fac242a723a` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，候雷羽。 |
+| `items/item-book-duster.webp` | 路砧材料，書縫小刷 | 256×256 WebP，透明背景 | 11002 | `b9b3f5b0c12197868a1c3a84befb5145f0287b79115bac4449db096b5ec2b06e` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，書縫小刷。 |
+| `items/item-ribbon-link.webp` | 路砧材料，繫帶舊鏈環 | 256×256 WebP，透明背景 | 12626 | `ae50adbe4062a46a61d57edb298b2d319a31c56fbea378632021c4366183fc42` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，繫帶舊鏈環。 |
+| `items/item-fork-roll.webp` | 當地食物，岔路小麵包 | 256×256 WebP，透明背景 | 15620 | `cf5c02e40f8f2ce68b3c8b97aaf04ae8605d26a99165250b1ed1ace8e1d81118` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，岔路小麵包。 |
+| `items/item-peras-soup.webp` | 當地食物，佩拉的淡湯 | 256×256 WebP，透明背景 | 15944 | `93b32bdb6fd7081f1111ec171e44000f7601afe801b9316abef6e73dd8124097` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，佩拉的淡湯。 |
+| `items/item-well-jelly.webp` | 當地食物，井水搓搓凍 | 256×256 WebP，透明背景 | 14342 | `8397ad478bc49f04f55c87bee79bf02b7d3447a41be53253c44a8b6288e9f09d` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，井水搓搓凍。 |
+| `items/item-wind-curd.webp` | 當地食物，風乾羊乳酪 | 256×256 WebP，透明背景 | 21574 | `89457fc9b329b8f53c904466572ad8c2adf9555bc04f3e1911d2ef33c81ef2d2` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，風乾羊乳酪。 |
+| `items/item-wind-threads.webp` | 當地食物，迎風米絲湯 | 256×256 WebP，透明背景 | 17380 | `1671ac79f34c596a8e6a2756d0e49895065479c8102b5277cf89d674d32ad650` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，迎風米絲湯。 |
+| `items/item-ember-roots.webp` | 當地食物，爐灰蜜根 | 256×256 WebP，透明背景 | 16860 | `a473fed8730bcd69d929139944f93bd7dc41eecd0473c22341e36cdc063a1518` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，爐灰蜜根。 |
+| `items/item-leaf-biscuit.webp` | 當地食物，書籤薄餅 | 256×256 WebP，透明背景 | 12452 | `74493a3aeb26909fefe1c5851ab87abc56ab1b4b7be252060fe86771c9b0c1ae` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，書籤薄餅。 |
+| `items/item-turnip-loaf.webp` | 當地食物，桌邊蕪菁包 | 256×256 WebP，透明背景 | 14862 | `df137ccfd284140cc301e8ab22d08f246d8972e750ed8e705c5affd8dc969e07` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，桌邊蕪菁包。 |
+| `items/item-berry-lattice.webp` | 當地食物，紅果格子派 | 256×256 WebP，透明背景 | 20998 | `a81038ca4aff190dd4b4ceab207f9cde730fbf93624c3b44299983f6434b63a8` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，紅果格子派。 |

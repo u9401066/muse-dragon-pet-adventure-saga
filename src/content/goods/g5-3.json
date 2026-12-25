@@ -3,6 +3,7 @@
     {
       "plan": "g5-3-10",
       "id": "book-duster",
+      "art": "items/item-book-duster.webp",
       "name": "書縫小刷",
       "kind": "material",
       "price": null,
@@ -12,6 +13,7 @@
     {
       "plan": "g5-3-11",
       "id": "ribbon-link",
+      "art": "items/item-ribbon-link.webp",
       "name": "繫帶舊鏈環",
       "kind": "material",
       "price": null,
@@ -21,6 +23,7 @@
     {
       "plan": "g5-3-13",
       "id": "leaf-biscuit",
+      "art": "items/item-leaf-biscuit.webp",
       "name": "書籤薄餅",
       "kind": "food",
       "price": 12,
@@ -33,6 +36,7 @@
     {
       "plan": "g5-3-14",
       "id": "turnip-loaf",
+      "art": "items/item-turnip-loaf.webp",
       "name": "桌邊蕪菁包",
       "kind": "food",
       "price": 18,
@@ -45,6 +49,7 @@
     {
       "plan": "g5-3-15",
       "id": "berry-lattice",
+      "art": "items/item-berry-lattice.webp",
       "name": "紅果格子派",
       "kind": "food",
       "price": 26,

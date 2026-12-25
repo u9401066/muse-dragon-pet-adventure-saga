@@ -5,6 +5,7 @@ import { cursed, FORGE, forgeable, forged, perkText } from '../engine/gear.ts';
 import type { GameAction, Result } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
 import { itemById } from './content.ts';
+import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
 import { iconOf } from './item-art.ts';
 
 export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAction) => Result; onClose: () => void }) {
@@ -28,7 +29,7 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
           <p>{need.name}之後：<b>{perkText(forged(one, { [one.id]: times + 1 }))}</b></p>
           <p className="soft">挑 {need.materials} 份材料放上鐵砧（{tray.length}／{need.materials}），另外要 {need.coins} 金幣。用掉的材料拿不回來。</p>
           {stuff.map(({ i, count }) => { const used = tray.filter((x) => x === i.id).length; return (
-            <article className="item" key={i.id}><img src={iconOf(i)} alt="" /><div><b>{i.name}<small>還有 {count - used} 份</small></b><p className="soft">{i.text}</p></div>
+            <article className="item" key={i.id}><ItemIcon item={i} alt="" /><div><b>{i.name}<small>還有 {count - used} 份</small></b><p className="soft">{i.text}</p></div>
               <div className="do"><button type="button" className="quiet" aria-label={`放上${i.name}`} disabled={used >= count || tray.length >= need.materials} onClick={() => setTray([...tray, i.id])}>放上{used > 0 && ` ×${used}`}</button>
                 {used > 0 && <button type="button" className="quiet" aria-label={`拿回${i.name}`} onClick={() => { const n = tray.lastIndexOf(i.id); setTray(tray.filter((_, k) => k !== n)); }}>拿回</button>}</div></article>); })}
           {total < need.materials && <p className="note">材料還不夠。想起名字的對手會留下一份，每天第一次找牠練習，也會再給一份。</p>}

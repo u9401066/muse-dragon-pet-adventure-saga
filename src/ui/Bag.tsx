@@ -7,6 +7,7 @@ import { DRAGON_SLOTS, type SaveData, type Slot } from '../save/types.ts';
 import { Figure } from '../../assets/items/pack/Dressing.tsx';
 import { GUARD, REGALIA, TRUE_NAME, regaliaState } from '../../assets/battle/worn/regalia.ts';
 import { itemById, sets } from './content.ts';
+import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
 import { iconOf, slotIcon } from './item-art.ts';
 import bagArt from '../../assets/items/pack/art/bag.webp';
 import coins from '../../assets/items/pack/art/coins.webp';
@@ -35,7 +36,7 @@ export function describe(item: Item): string {
 const titleOf = (item: Item, lifted: readonly string[]): string => (item.kind === 'gear' && item.curse && !cursed(item, lifted) ? item.curse.trueName : item.name);
 /** 商店的一列 */
 export function ItemCard({ item, note, tag, against, children }: { item: Item; note?: string | undefined; /** 名字後面的小字 */ tag?: string | undefined; /** 和身上那件比 */ against?: string | null; children: React.ReactNode }) {
-  return <article className="item"><img src={iconOf(item)} alt="" /><div><b>{item.name}{note && <small>{note}</small>}{tag && <small>{tag}</small>}</b><p>{describe(item)}</p>{against && <p className="against">{against}</p>}<p className="soft">{item.text}</p></div><div className="do">{children}</div></article>;
+  return <article className="item"><ItemIcon item={item} alt="" /><div><b>{item.name}{note && <small>{note}</small>}{tag && <small>{tag}</small>}</b><p>{describe(item)}</p>{against && <p className="against">{against}</p>}<p className="soft">{item.text}</p></div><div className="do">{children}</div></article>;
 }
 
 type Panel = { item: string } | { slot: Slot } | 'stats';
@@ -79,14 +80,14 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
     if ('slot' in p) {
       const fits = own.filter(({ i }) => i.kind === 'gear' && i.slot === p.slot);
       return <><h2>{SLOT_NAME[p.slot]}</h2>{p.slot === 'armor' && regalia}{fits.length === 0 ? p.slot === 'armor' ? null : <p>行囊裡還沒有合適的{SLOT_NAME[p.slot]}。</p> : fits.map(({ i }) => (
-        <button key={i.id} type="button" className="pick" onClick={() => setPanel({ item: i.id })}><img src={iconOf(i)} alt="" /><span>{titleOf(i, lifted)}<small>{describe(i)}</small></span></button>))}</>;
+        <button key={i.id} type="button" className="pick" onClick={() => setPanel({ item: i.id })}><ItemIcon item={i} alt="" /><span>{titleOf(i, lifted)}<small>{describe(i)}</small></span></button>))}</>;
     }
     const i = find(p.item), count = own.find((o) => o.i.id === p.item)?.count ?? 0;
     if (!i) return null;
     const gear = i.kind === 'gear' ? i : null, on = worn(i.id), old = gear && !on ? wearing(gear.slot) : undefined, bound = cursed(i, lifted);
     const placed = save.nest.includes(i.id), fits = gear && on ? own.filter((o) => o.i.kind === 'gear' && o.i.slot === gear.slot && o.i.id !== i.id).length : 0;
     return <>
-      <div className="focus"><img className={bound ? 'bound' : ''} src={iconOf(i)} alt="" /><div>
+      <div className="focus"><ItemIcon className={bound ? 'bound' : ''} item={i} alt="" /><div>
         <small>{gear ? `${DRAGON_SLOTS.includes(gear.slot) ? dragon.name : '希爾薇'}的${SLOT_NAME[gear.slot]}${on ? '　穿戴中' : ''}${tempered[i.id] ? `　已${FORGE[tempered[i.id]! - 1]!.name}` : ''}` : `有 ${count} 個`}</small>
         <h2>{titleOf(i, lifted)}</h2>{i.kind !== 'keepsake' && <strong>{describe(i)}</strong>}</div></div>
       <p>{gear?.curse && !bound ? gear.curse.restored : i.text}</p>
@@ -118,7 +119,7 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
       <div className="grid" ref={grid}>
         {list.length === 0 && <p>{EMPTY[tab]}</p>}
         {list.map(({ i, count }) => <button key={i.id} type="button" className="tile" aria-label={`${titleOf(i, lifted)}${count > 1 ? `，${count} 個` : ''}`} onClick={() => setPanel({ item: i.id })}>
-          <img className={cursed(i, lifted) ? 'bound' : ''} src={iconOf(i)} alt="" />{count > 1 && <span>{count}</span>}{save.nest.includes(i.id) && <em>已擺出</em>}</button>)}
+          <ItemIcon className={cursed(i, lifted) ? 'bound' : ''} item={i} alt="" />{count > 1 && <span>{count}</span>}{save.nest.includes(i.id) && <em>已擺出</em>}</button>)}
       </div>
       <footer><button type="button" className="slab red" onClick={onClose}>收好行囊</button></footer>
       {panel && <div className="veil" onClick={(e) => { if (e.target === e.currentTarget) setPanel(null); }}><div className="board" role="dialog" aria-modal="true">{body(panel)}<button type="button" className="close" aria-label="關閉" autoFocus onClick={() => setPanel(null)}>×</button></div></div>}

@@ -3,6 +3,7 @@
     {
       "plan": "g3-3-10",
       "id": "satchel-buckle",
+      "art": "items/item-satchel-buckle.webp",
       "name": "信袋舊銅扣",
       "kind": "material",
       "price": null,
@@ -12,6 +13,7 @@
     {
       "plan": "g3-3-11",
       "id": "cup-curl",
+      "art": "items/item-cup-curl.webp",
       "name": "杯口錫捲",
       "kind": "material",
       "price": null,
@@ -21,6 +23,7 @@
     {
       "plan": "g3-3-13",
       "id": "fork-roll",
+      "art": "items/item-fork-roll.webp",
       "name": "岔路小麵包",
       "kind": "food",
       "price": 8,
@@ -33,6 +36,7 @@
     {
       "plan": "g3-3-14",
       "id": "peras-soup",
+      "art": "items/item-peras-soup.webp",
       "name": "佩拉的淡湯",
       "kind": "food",
       "price": 14,
@@ -45,6 +49,7 @@
     {
       "plan": "g3-3-15",
       "id": "well-jelly",
+      "art": "items/item-well-jelly.webp",
       "name": "井水搓搓凍",
       "kind": "food",
       "price": 22,
