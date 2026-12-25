@@ -180,7 +180,7 @@
     },
     "x1": {
       "type": "narration",
-      "text": "“Ring the bell?” 敲鐘？愛琳往名單看了一眼，沒有動。水手說的明明是十九個人。她小聲把三排名字又數了一遍，眉頭愈皺愈緊。",
+      "text": "“Ring the bell?” 敲鐘？愛琳往名單看了一眼，沒有動。水手說的明明是十九個人。她小聲把三排名字又數了一遍，眉頭越皺越緊。",
       "en": "\"Ring the bell?\" said Aileen. She did not move. She looked at the names and counted them again.",
       "listen": "move",
       "next": "c01"
@@ -321,7 +321,7 @@
     },
     "e01": {
       "type": "narration",
-      "text": "天還沒有黑，大風就來了。碼頭上的窗板砰砰響，木架上的鐘也跟著晃，愈晃愈大。愛琳怕鐘自己響起來，別的船聽了會以為可以出海，趕快從木箱裡拖出那塊舊帆布，跑過去包住鐘舌。",
+      "text": "天還沒有黑，大風就來了。碼頭上的窗板砰砰響，木架上的鐘也跟著晃，越晃越大。愛琳怕鐘自己響起來，別的船聽了會以為可以出海，趕快從木箱裡拖出那塊舊帆布，跑過去包住鐘舌。",
       "en": "Before dark, the wind came. The bell began to move. Aileen took the old cloth from the box. She wanted to keep the bell quiet.",
       "listen": "quiet",
       "next": "e02"
@@ -335,7 +335,7 @@
     },
     "e03": {
       "type": "narration",
-      "text": "兩個人打了三個結，才趕快進屋去。那天夜裡，風愈颳愈大，大家擠在屋子裡，躺著也聽得見海在吼。聽了一整夜，沒有人聽見鐘聲，大家都平平安安地在岸上。",
+      "text": "兩個人打了三個結，才趕快進屋去。那天夜裡，風越颳越大，大家擠在屋子裡，躺著也聽得見海在吼。聽了一整夜，沒有人聽見鐘聲，大家都平平安安地在岸上。",
       "en": "They tied the cloth and went inside. That night, everyone lay in bed and heard the sea. Nobody heard the bell.",
       "listen": "inside",
       "next": "end"
