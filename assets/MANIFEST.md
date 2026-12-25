@@ -37,6 +37,13 @@
 | `maps/stations/free-tea-stamp.webp` | 奉茶亭旅行木章 | 256×256 WebP，單色透明背景 | 23648 | `62f7082e0ef7d28fd198f35f9a832f7f22edcc746cbab600156bfdf2a02b607a` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
 | `maps/stations/lantern-market-stamp.webp` | 燈籠夜市旅行木章 | 256×256 WebP，單色透明背景 | 22946 | `9521da969f64ac8af729c849d4c67ed034d784c6d78c2380848314d85dd2f6b8` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
 | `ui/travel-kit.webp` | 龍巢、行囊、手札、指南針、出口、地圖、守護、龍息、合擊、金幣、設定、商店 | 480×360 WebP，透明背景 | 100468 | `8dc9a87432c16cc6ea084a7fa66f87e70b45f71e6dda77d8366e6b9a8109e32e` | ImageGen 原創，四欄三列，ImageMagick 縮放轉檔 |
+| `ui/walk/dock-frame.webp` | 走路底部列羊皮紙與黃銅框 | 384×132 WebP | 9964 | `d2b13367c7cdd10a7d61ee2011f880bd47683fb06f4d4427d028b9cf490fa6cd` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `ui/walk/pal-ring.webp` | 旅伴頭像框與等級牌 | 124×88 WebP | 4056 | `68e713d20b1b1d6f71bab146292db7115984788f13eed22bf78373fe894f0e0d` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `ui/walk/stick-base.webp` | 浮動搖桿半透明黃銅底盤 | 232×232 WebP | 24282 | `c91ba85d5b527a24f77a43b739b4b37cb85c8b6dffb93c499f0cd6e78adbed15` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `ui/walk/stick-knob.webp` | 浮動搖桿皮革握把 | 100×100 WebP | 5932 | `7d9d8f9f20e0a13105a44bce2e652a9651e4222503c930bfdf4a141d006b383e` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `ui/walk/icons.webp` | 行囊、手札、地圖、離開與系統圖示 | 480×96 WebP | 25698 | `a2ed1085f077b664f357723bd31d5ec57b26ad875bb9a18c3ada392d78d968ab` | 沿用本作 travel-kit 的畫風，OpenAI ImageGen 原創，ImageMagick 分格轉檔 |
+| `ui/walk/tab.webp` | 走路面板分頁與翻起的書頁 | 256×88 WebP | 5236 | `e9310bd873cfb5d34c71ada146f84fd1f56d2ae5e23c2351b2c922fdcc305d34` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `ui/walk/heed.webp` | 旅伴與手札火漆提醒印 | 80×40 WebP | 2382 | `e8017dd9898f6c9806210feb6dd8a24607cc42363f98704646a3b18874d4932d` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
 | `items/item-star-berry.webp` | 星莓 | 512×512 WebP，透明背景 | 39382 | `deccf20b155b0eda029cea1b022345ebe5cef4cc28de1b3a78cc486cd6ae37ae` | ImageGen、ImageMagick，中古歐洲寫實靜物，星莓，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
 | `maps/stations/free-tea.webp` | 王國小站，奉茶亭主景 | 384×249 WebP，透明背景 | 32818 | `4896ddd66fa17197f01e5de052744a55f5645ad98b94dfe1c6ea6cd0acab5617` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
 | `maps/stations/lantern-market.webp` | 王國小站，提燈夜市主景 | 832×512 WebP，透明背景 | 88840 | `4185bed702e34aa0aa7a45b142bb2714fa3925dff040117adbb8029163c146e3` | ImageGen 依本專案原圖改繪，Sharp 拆圖轉檔，鐵框風燈與烤物攤車 |
