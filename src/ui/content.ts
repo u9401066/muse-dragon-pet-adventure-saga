@@ -20,7 +20,7 @@ import { BREATH, type Breath } from '../engine/breath.ts';
 import { guardOf, levelsOf } from '../engine/hearts.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
 import { trialGrade } from '../engine/duel.ts';
-import { lostBatch, madeBatch, madeById, SUBJECTS_MADE } from '../engine/made.ts';
+import { lostBatch, madeBatch, madeById, recallBatch, taleOf, SUBJECTS_MADE } from '../engine/made.ts';
 import { objectsOf } from '../engine/map.ts';
 import type { Content } from '../save/actions.ts';
 import type { Subject } from '../save/types.ts';
@@ -82,6 +82,11 @@ export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>, w
   const again = wrong.flatMap((id) => { const m = madeById(id); return m?.subject === subject && m.grade === foe.level ? [m.question] : []; });
   return [...(fresh.length + made.length >= 30 ? fresh : all), ...made, ...again];
 };
+
+/** 讀過的路邊故事，換一個樣子在戰鬥裡回來：和這個對手同科同年級的線索題 */
+export const recalled = (foe: Foe, story: Readonly<Record<string, { ending: string | null }>>): Question[] => recallBatch(KIND_SUBJECT[foe.kind], foe.level, (t) => !!story[t]?.ending, Math.random);
+/** 這一題問的事，孩子在哪一則路邊故事裡讀過；沒讀過就不提 */
+export const toldIn = (q: Question, story: Readonly<Record<string, { ending: string | null }>>): string | undefined => { const id = taleOf(q); return id && story[id]?.ending ? roadTales.find((t) => t.id === id)?.title : undefined; };
 
 /** 解咒戰的對手：借用墨漬鬼影的身形，名字與句子來自物品 */
 export const curseFoe = (item: string): Foe => {
