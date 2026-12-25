@@ -7,8 +7,8 @@
   "source": {
     "kind": "original"
   },
-  "text": "Day 1. We have three things in the box.\nOne hat. It smells like a goat.\nOne left shoe. It is very big.\nOne bag of shells. A boy says, “I want to give them back to the beach.”\n\nDay 2. A man comes in. He has one shoe on. Now he has two!\n\nDay 3. We take the shells to the beach.\n\nDay 4. The shells are walking!\nOne shell has a note: “No holes! Thank you. Pinch”",
-  "translation": "第一天。箱子裡有三樣東西。\n一頂帽子。聞起來有羊的味道。\n一隻左腳的鞋子。非常大。\n一袋貝殼。有個男孩說：「我想把它們還給沙灘。」\n\n第二天。有一個人走進來。他只穿著一隻鞋。現在他有兩隻了！\n\n第三天。我們把貝殼拿到沙灘上。\n\n第四天。貝殼在走路！\n有一個貝殼上貼著紙條：「沒有洞！謝謝你。阿夾」",
+  "text": "Day 1. We have three things.\nOne hat. It smells like a goat.\nOne left shoe. It is very big.\nOne bag of shells. A boy says, “I want to give them back to the beach.”\n\nDay 2. A man comes in. He has one shoe on. Now he has two!\n\nDay 3. We take the shells to the beach.\n\nDay 4. The shells are walking! I see little legs!\nOne shell has a note: “No holes! Thank you. Pinch”",
+  "translation": "第一天。我們有三樣東西。\n一頂帽子。聞起來有羊的味道。\n一隻左腳的鞋子。非常大。\n一袋貝殼。有個男孩說：「我想把它們還給沙灘。」\n\n第二天。有一個人走進來。他只穿著一隻鞋。現在他有兩隻了！\n\n第三天。我們把貝殼拿到沙灘上。\n\n第四天。貝殼在走路！我看到小小的腳！\n有一個貝殼上貼著紙條：「沒有洞！謝謝你。阿夾」",
   "glossary": [
     {
       "word": "smells like",
@@ -29,6 +29,10 @@
     {
       "word": "beach",
       "meaning": "沙灘"
+    },
+    {
+      "word": "legs",
+      "meaning": "腳、腿"
     }
   ],
   "questions": [
@@ -56,7 +60,7 @@
         "小螃蟹住進去了"
       ],
       "answer": 3,
-      "explanation": "空貝殼放回沙灘以後 “The shells are walking!”，紙條還說 “No holes! Thank you.”。會嫌有沒有洞、又會走路的，是搬進新家的小螃蟹。"
+      "explanation": "空貝殼放回沙灘以後 “The shells are walking! I see little legs!”，紙條還說 “No holes! Thank you.”。會嫌有沒有洞、又會走路的，是搬進新家的小螃蟹。"
     },
     {
       "id": "read-s3-012-3",
@@ -85,5 +89,5 @@
       "explanation": "他自己說 “I want to give them back to the beach”。give back 是「還回去」，他知道貝殼應該留在沙灘。"
     }
   ],
-  "status": "draft"
+  "status": "verified"
 }

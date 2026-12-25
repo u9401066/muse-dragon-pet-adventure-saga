@@ -7,8 +7,8 @@
   "source": {
     "kind": "original"
   },
-  "text": "Dear Gus,\n\nThe red door is my door.\nThe goat is my goat. Her name is Daisy.\nShe does not eat hats.\nShe takes them home! I have ten hats here.\n\nYou do not need a boat.\nThe sea goes out two times a day.\nThen you can see a road of sand.\nDaisy walks on it.\n\nThe sea comes back fast!\nPlease wait for us.\nMy dad and I are coming with your hats!\n\nAna",
-  "translation": "親愛的阿古：\n\n那扇紅色的門就是我家的門。\n那隻羊是我的羊。牠叫黛西。\n牠不吃帽子。\n牠把帽子帶回家！我這裡有十頂。\n\n你不需要船。\n海水一天會退兩次。\n那時候就看得到一條沙子路。\n黛西就是走那條路。\n\n海水很快就會回來！\n請等我們。\n我和爸爸會帶著你的帽子過去！\n\n安娜",
+  "text": "Dear Gus,\n\nThe red door is my door.\nThe goat is my goat. Her name is Daisy.\nShe does not eat hats.\nShe takes them home! I have ten hats here.\n\nYou do not need a boat.\nThe sea goes out two times a day.\nThen you can see a road of sand.\nDaisy walks on it.\n\nThe sea comes back fast!\nDo not walk there alone.\nMy dad knows the safe time.\nWe are coming with your hats!\n\nAna",
+  "translation": "親愛的阿古：\n\n那扇紅色的門就是我家的門。\n那隻羊是我的羊。牠叫黛西。\n牠不吃帽子。\n牠把帽子帶回家！我這裡有十頂。\n\n你不需要船。\n海水一天會退兩次。\n那時候就看得到一條沙子路。\n黛西就是走那條路。\n\n海水很快就會回來！\n不要自己一個人走那條路。\n我爸爸知道什麼時候才安全。\n我們會帶著你的帽子過去！\n\n安娜",
   "glossary": [
     {
       "word": "goat",
@@ -29,6 +29,14 @@
     {
       "word": "sand",
       "meaning": "沙子"
+    },
+    {
+      "word": "alone",
+      "meaning": "自己一個人"
+    },
+    {
+      "word": "safe",
+      "meaning": "安全的"
     }
   ],
   "questions": [
@@ -51,7 +59,7 @@
       "prompt": "羊的腳為什麼都是乾的？",
       "choices": [
         "牠坐船過去",
-        "牠走退潮時的沙子路",
+        "牠走露出來的沙路",
         "Ana 每天幫牠擦腳",
         "牠從樹上跳過去"
       ],
@@ -61,7 +69,7 @@
     {
       "id": "read-s3-011-3",
       "level": "infer",
-      "prompt": "哪一個時候，才看得到那條路？",
+      "prompt": "什麼時候才看得到那條路？",
       "choices": [
         "海水退下去的時候",
         "海水漲上來的時候",
@@ -74,16 +82,16 @@
     {
       "id": "read-s3-011-4",
       "level": "interpret",
-      "prompt": "Ana 為什麼叫 Gus 等他們，不要自己走？",
+      "prompt": "Ana 為什麼叫 Gus 不要一個人走那條路？",
       "choices": [
         "她怕 Gus 找不到紅門",
         "她想自己把帽子留下來",
-        "那條路是羊專用的",
-        "海水很快就回來，自己走很危險"
+        "那條路只有羊可以走",
+        "海水很快回來，很危險"
       ],
       "answer": 3,
-      "explanation": "她先說 “The sea comes back fast!”，接著才說 “Please wait for us.”。走到一半海水就回來，會很危險。她還要帶帽子過去，不是想自己留著。"
+      "explanation": "她先說 “The sea comes back fast!”，接著才說 “Do not walk there alone.”。走到一半海水就回來，會很危險，所以要等知道安全時間的大人：“My dad knows the safe time.”。帽子她會帶過去，不是想自己留著。"
     }
   ],
-  "status": "draft"
+  "status": "verified"
 }

@@ -7,8 +7,8 @@
   "source": {
     "kind": "original"
   },
-  "text": "The Lucky Bean\nWho is awake at night?\n\nNight 1: Ben. He is asleep.\nNight 2: Pia. She is asleep, too.\nNight 3: Mop. Mop is not asleep!\nNight 4: Ben. He is asleep again.\nNight 5: Mop. Good job, Mop!\n\nNew rule: Mop works every night.\nMop does not want money.\nMop wants one fish a day.\n\nPlease look down when you walk.\nDo not step on Mop's tail!\n\nCaptain Jo",
-  "translation": "幸運豆號\n晚上誰醒著？\n\n第一晚：班。他睡著了。\n第二晚：琵雅。她也睡著了。\n第三晚：抹布。抹布沒有睡著！\n第四晚：班。他又睡著了。\n第五晚：抹布。做得好，抹布！\n\n新規定：以後每天晚上都由抹布來看守。\n抹布不要錢。\n抹布一天要一條魚。\n\n走路的時候，請看看腳下。\n不要踩到抹布的尾巴！\n\n船長阿喬",
+  "text": "The Lucky Bean\nWho is awake at night?\n\nNight 1: Ben. He is asleep.\nNight 2: Pia. She is asleep, too. She has my hat on her face!\nNight 3: Mop. Mop is not asleep!\nNight 4: Ben. He is asleep again.\nNight 5: Mop. Good job, Mop!\n\nNew rule: Mop works every night.\nMop does not want money.\nMop wants one fish a day.\n\nPlease look down when you walk.\nDo not step on Mop's tail!\n\nCaptain Jo",
+  "translation": "幸運豆號\n晚上誰醒著？\n\n第一晚：班。他睡著了。\n第二晚：琵雅。她也睡著了。她把我的帽子蓋在臉上！\n第三晚：抹布。抹布沒有睡著！\n第四晚：班。他又睡著了。\n第五晚：抹布。做得好，抹布！\n\n新規定：以後每天晚上都由抹布來看守。\n抹布不要錢。\n抹布一天要一條魚。\n\n走路的時候，請看看腳下。\n不要踩到抹布的尾巴！\n\n船長阿喬",
   "glossary": [
     {
       "word": "awake",
@@ -85,5 +85,5 @@
       "explanation": "輪到 Ben 是 “He is asleep.”，輪到 Pia 是 “She is asleep, too.”，只有 Mop 醒著，所以船長才訂了新規定。Mop 並不要錢，Ben 和 Pia 也沒有離開船。"
     }
   ],
-  "status": "draft"
+  "status": "verified"
 }

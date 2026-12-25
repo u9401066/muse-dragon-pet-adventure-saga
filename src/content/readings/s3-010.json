@@ -7,8 +7,8 @@
   "source": {
     "kind": "original"
   },
-  "text": "Dear Nell,\n\nI am the captain of the Lucky Bean.\nWe are back at the harbor. I see your note now.\nMy face is very red!\n\nThe thief lives on my ship.\nShe is gray and small. She has four feet.\nShe puts your fish on my bed!\n\nHere are three coins for three fish.\nAnd here is one more fish for your mom.\n\nMop cannot write, but she is sorry.\nPlease shut the door at night!\n\nCaptain Jo",
-  "translation": "親愛的妮兒：\n\n我是幸運豆號的船長。\n我們又回到港口了。我現在才看到妳的紙條。\n我的臉好紅！\n\n小偷就住在我的船上。\n她灰灰的，小小的，有四隻腳。\n她把妳的魚放在我床上！\n\n這裡有三枚錢幣，賠妳三條魚。\n另外這一條魚，送給妳媽媽。\n\n抹布不會寫字，可是她很抱歉。\n晚上請把門關好！\n\n船長阿喬",
+  "text": "Dear Nell,\n\nI am the captain of the Lucky Bean.\nWe are back at the harbor. I see your note now.\nMy face is very red!\n\nThe thief lives on my ship.\nShe is small and gray. She has four feet.\nShe puts your fish on my bed!\n\nHere are three coins for your three lost fish.\nHere is one more fish for your mom.\n\nMop cannot write, but she is sorry.\nPlease shut the door at night!\n\nCaptain Jo",
+  "translation": "親愛的妮兒：\n\n我是幸運豆號的船長。\n我們又回到港口了。我現在才看到妳的紙條。\n我的臉好紅！\n\n小偷就住在我的船上。\n她小小的，灰灰的，有四隻腳。\n她把妳的魚放在我床上！\n\n這裡有三枚錢幣，賠妳丟掉的三條魚。\n另外這一條魚，送給妳媽媽。\n\n抹布不會寫字，可是她很抱歉。\n晚上請把門關好！\n\n船長阿喬",
   "glossary": [
     {
       "word": "captain",
@@ -29,6 +29,10 @@
     {
       "word": "shut",
       "meaning": "關上"
+    },
+    {
+      "word": "harbor",
+      "meaning": "港口，船停下來的地方"
     }
   ],
   "questions": [
@@ -37,13 +41,13 @@
       "level": "retrieve",
       "prompt": "船長為什麼給三枚錢幣？",
       "choices": [
-        "要買三條新的魚",
+        "請 Nell 買生日蛋糕",
         "賠三條被拿走的魚",
         "送給 Nell 當生日禮物",
         "請 Nell 幫忙修門"
       ],
       "answer": 1,
-      "explanation": "信裡寫著 “Here are three coins for three fish.”，三枚錢幣賠三條魚。送給媽媽的是另外那一條魚：“one more fish for your mom”。"
+      "explanation": "信裡寫著 “Here are three coins for your three lost fish.”，三枚錢幣賠三條魚。送給媽媽的是另外那一條魚：“one more fish for your mom”。"
     },
     {
       "id": "read-s3-010-2",
@@ -85,5 +89,5 @@
       "explanation": "“Mop cannot write, but she is sorry.” 是船長替她說的。下一句馬上就說 “Please shut the door at night!”，因為他也不敢保證 Mop 不會再去。"
     }
   ],
-  "status": "draft"
+  "status": "verified"
 }

@@ -87,10 +87,10 @@
         "From happy to very sad",
         "From sleepy to afraid",
         "From quiet to very angry",
-        "From angry to almost thankful"
+        "From angry to calm and kind"
       ],
       "answer": 3,
-      "explanation": "一開始對海說 “That was not meant for you!”，還寫信去罵它；撿到別人的鞋以後，卻想到自己的鞋也許會讓別人說 “Oh, thank you, Sea!”。從生氣變成有點高興。"
+      "explanation": "一開始對海說 “That was not meant for you!”，還寫信去罵它；撿到別人的鞋以後，卻想到自己的鞋也許會讓別人說 “Oh, thank you, Sea!”。不再生氣，還替撿到鞋子的人高興。"
     },
     {
       "id": "read-s5-010-5",
@@ -106,5 +106,5 @@
       "explanation": "may 是「也許、說不定」。那個人在 “across the bay”，在很遠的地方，寫詩的人看不到，只是在想像。其他三句都是發生過的事。"
     }
   ],
-  "status": "draft"
+  "status": "verified"
 }

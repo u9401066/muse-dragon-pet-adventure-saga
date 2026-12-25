@@ -2,7 +2,7 @@
   "readingId": "s3-002",
   "grade": 3,
   "genre": "notice",
-  "title": "Who Takes My Fish?",
+  "title": "Who Is Taking My Fish?",
   "found": "三燈港晒魚架後面的牆上，四個角都用魚骨頭釘著",
   "source": {
     "kind": "original"
@@ -85,5 +85,5 @@
       "explanation": "她說 “please stay home tonight”，因為 “I need ten fish for her pie!”，今天晚上不能再少一條。九條是還在架子上的魚，不是被拿走的魚。"
     }
   ],
-  "status": "draft"
+  "status": "verified"
 }

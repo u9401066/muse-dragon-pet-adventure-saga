@@ -71,6 +71,9 @@ describe('海語讀物', () => {
     expect(savePacks(save)).toContain('grade-5');
   });
   test('整篇念出來時一句一句排隊，一個字也不少', () => {
+    const poem = spoken(sea.find((r) => r.readingId === 's5-010')!.text);
+    expect(poem).toContain('No, It did not say a word to me.');
+    expect(poem).toContain('This morning, on the quiet shore, I found one shoe.');
     expect(spoken('Hello, my friend! How are you?')).toEqual(['Hello, my friend! How are you?']);
     for (const r of sea) { const parts = spoken(r.text); expect(parts.reduce((n, p) => n + englishWords(p), 0)).toBe(englishWords(r.text)); for (const p of parts) expect(p.length).toBeLessThanOrEqual(200); }
   });

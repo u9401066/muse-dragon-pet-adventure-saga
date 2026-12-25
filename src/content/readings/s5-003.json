@@ -7,8 +7,8 @@
   "source": {
     "kind": "original"
   },
-  "text": "TO THE PERSON WITH THE LIGHT\n\nOn the night of the thick fog, someone stood on Goat Hill with a light. The light gave us a signal, and we turned in time. We never saw a face.\n\nWe want to say thank you. Our gifts are:\na cheese as big as a table,\na free trip on the Slow Duck,\nand a new song by our cook. He is practicing now. We are sorry.\n\nEleven people came yesterday. They all said, “It was me!” So we asked them, “What did your light do?”\n\nFour people said it went around in a circle. Six people said it went left and right. One man said, “What light?”\n\nNobody has the cheese yet, and it is starting to smell.\n\nIf it was really you, please come before we leave at the full moon. You do not have to bring your light. Just tell us what it did.\n\nCaptain Moss, the Slow Duck",
-  "translation": "給拿著那盞燈的人\n\n起大霧的那天晚上，有人拿著一盞燈，站在山羊坡上。那盞燈給了我們一個信號，我們才來得及轉彎。我們一直沒有看到那個人的臉。\n\n我們想說謝謝。禮物有：\n一塊像桌子那麼大的起司、\n免費搭慢鴨號出海一次，\n還有我們廚師寫的一首新歌。他現在正在練習。真是抱歉。\n\n昨天來了十一個人。每個人都說：「是我！」我們就問他們：「你的燈做了什麼？」\n\n四個人說，燈繞了一個圈。六個人說，燈左右搖。有一個人說：「什麼燈？」\n\n起司還沒有人領走，而且開始有味道了。\n\n如果真的是你，請在滿月我們開船以前過來。不必帶燈，只要告訴我們，它做了什麼。\n\n慢鴨號　莫斯船長",
+  "text": "TO THE PERSON WITH THE LIGHT\n\nOn the night of the thick fog, someone stood on Goat Hill with a light. The light gave us a signal, and we turned in time. We never saw a face.\n\nWe want to say thank you. Our gifts are:\na cheese as big as a table,\na free trip on the Slow Duck,\nand a new song by our cook. He is practicing now. We can all hear him. We are sorry.\n\nEleven people came yesterday. They all said, “It was me!” So we asked them, “What did your light do?”\n\nFour people said it went around in a circle. Six people said it went left and right. One man said, “What light?”\n\nNobody has the cheese yet, and it is starting to smell.\n\nIf it was really you, please come before we leave at the full moon. You do not have to bring your light. Just tell us what it did.\n\nCaptain Moss, the Slow Duck",
+  "translation": "給拿著那盞燈的人\n\n起大霧的那天晚上，有人拿著一盞燈，站在山羊坡上。那盞燈給了我們一個信號，我們才來得及轉彎。我們一直沒有看到那個人的臉。\n\n我們想說謝謝。禮物有：\n一塊像桌子那麼大的起司、\n免費搭慢鴨號出海一次，\n還有我們廚師寫的一首新歌。他現在正在練習。我們全都聽得到。真是抱歉。\n\n昨天來了十一個人。每個人都說：「是我！」我們就問他們：「你的燈做了什麼？」\n\n四個人說，燈繞了一個圈。六個人說，燈左右搖。有一個人說：「什麼燈？」\n\n起司還沒有人領走，而且開始有味道了。\n\n如果真的是你，請在滿月我們開船以前過來。不必帶燈，只要告訴我們，它做了什麼。\n\n慢鴨號　莫斯船長",
   "glossary": [
     {
       "word": "thick fog",
@@ -61,7 +61,7 @@
     {
       "id": "read-s5-003-3",
       "level": "infer",
-      "prompt": "說 “What light?” 的那個人，最可能是怎麼一回事？",
+      "prompt": "說 “What light?” 的那個人，最可能是什麼情形？",
       "choices": [
         "他那天晚上忘了把燈點亮",
         "他眼睛不好，看不清楚燈光",
@@ -79,10 +79,10 @@
         "The song will take a very long time.",
         "The cook does not sing very well.",
         "The cook does not want to sing.",
-        "The song is not finished yet."
+        "The cook wants the cheese."
       ],
       "answer": 1,
-      "explanation": "前面說 “He is practicing now.”，接著就道歉。廚師的歌是「禮物」，船長卻先說抱歉，是開玩笑說歌不好聽。要是歌還沒寫完，只要等一等，不必道歉。"
+      "explanation": "前面說 “He is practicing now. We can all hear him.”，接著就道歉。大家聽到了廚師唱歌，船長才先說抱歉，是開玩笑說歌不好聽。歌要唱多久、廚師想不想唱、想不想要起司，告示都沒有寫。"
     },
     {
       "id": "read-s5-003-5",
@@ -98,5 +98,5 @@
       "explanation": "告示說 “You do not have to bring your light. Just tell us what it did.”。燈怎麼動沒有寫在告示上，說得對才算數。帶燈、說住在哪裡，誰都做得到；朋友也可能跟著說錯。"
     }
   ],
-  "status": "draft"
+  "status": "verified"
 }

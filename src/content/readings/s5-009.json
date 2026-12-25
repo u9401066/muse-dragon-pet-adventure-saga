@@ -7,8 +7,8 @@
   "source": {
     "kind": "original"
   },
-  "text": "LOST AND FOUND BOOK, PAGE 12\n\nFound on Tuesday morning: one bag, on the beach. We put up a sign. It said, “Found: one bag.” We did not write the color or the day.\n\nFirst, Mr. Finch came in. “That is my bag!” he said. “I lost it on Wednesday.” I asked him to think again. “Did I say Wednesday? I was talking about my hat,” he said. He was wearing his hat. I asked him to go home.\n\nThen a boy came in. “Is it red?” he asked. “Is there a hole in it? That is how I lost my lunch. First, the bread fell out. Then an apple rolled away. I ran after the apple, and I forgot the bag.”\n\nI gave him the bag. He looked inside. “There were two apples,” he said. “Where is the other one?”\n\nNobody said a word. Everyone looked at me.\n\nI want to write this down, too. It was a very small apple.",
-  "translation": "失物登記簿　第十二頁\n\n星期二早上撿到：袋子一個，在沙灘上。我們貼了一張告示，寫著：「撿到：袋子一個。」顏色和日期，我們都沒有寫。\n\n第一個進來的是芬奇先生。「那是我的袋子！」他說，「我是星期三弄丟的。」我請他再想一想。「我說星期三嗎？我說的是我的帽子。」他說。他的帽子就戴在頭上。我請他回家去。\n\n接著進來一個男孩。「是紅色的嗎？」他問，「上面有一個洞嗎？我的午餐就是這樣不見的。先是麵包掉出來，然後有一顆蘋果滾走了。我去追蘋果，就忘了袋子。」\n\n我把袋子交給他。他往裡面看。「本來有兩顆蘋果。」他說，「另外一顆呢？」\n\n沒有人說話。大家都看著我。\n\n這件事我也要寫下來。那是一顆很小很小的蘋果。",
+  "text": "LOST AND FOUND BOOK, PAGE 12\n\nFound on Tuesday morning: one bag, on the beach. We put up a sign. It said, “Found: one bag.” We did not write the color or the day.\n\nFirst, Mr. Finch came in. “That is my bag!” he said. “I lost it yesterday, on Wednesday.” I asked him to think again. “Did I say Wednesday? I was talking about my hat,” he said. He was wearing his hat. I asked him to go home.\n\nThen a boy came in. “Is it red?” he asked. “Is there a hole in it? That is how my lunch got out. First, the bread fell out. Then an apple rolled away. I ran after the apple, and I forgot the bag.”\n\nI gave him the bag. He looked inside. “There was one more apple in here,” he said. “Where is it?”\n\nNobody said a word. Everyone looked at me.\n\nI want to write this down, too. It was a very small apple.",
+  "translation": "失物登記簿　第十二頁\n\n星期二早上撿到：袋子一個，在沙灘上。我們貼了一張告示，寫著：「撿到：袋子一個。」顏色和日期，我們都沒有寫。\n\n第一個進來的是芬奇先生。「那是我的袋子！」他說，「我昨天弄丟的，星期三。」我請他再想一想。「我說星期三嗎？我說的是我的帽子。」他說。他的帽子就戴在頭上。我請他回家去。\n\n接著進來一個男孩。「是紅色的嗎？」他問，「上面有一個洞嗎？我的午餐就是從那裡跑出來的。先是麵包掉出來，然後有一顆蘋果滾走了。我去追蘋果，就忘了袋子。」\n\n我把袋子交給他。他往裡面看。「這裡面本來還有一顆蘋果。」他說，「到哪裡去了？」\n\n沒有人說話。大家都看著我。\n\n這件事我也要寫下來。那是一顆很小很小的蘋果。",
   "glossary": [
     {
       "word": "lost and found",
@@ -29,6 +29,10 @@
     {
       "word": "rolled away",
       "meaning": "滾走了"
+    },
+    {
+      "word": "got out",
+      "meaning": "跑出來"
     }
   ],
   "questions": [
@@ -56,7 +60,7 @@
         "He came in before the boy did."
       ],
       "answer": 0,
-      "explanation": "袋子星期二早上就撿到了，他卻說 “I lost it on Wednesday.”。星期三才弄丟的東西，不可能星期二就在這裡。他從頭到尾沒有說出顏色。"
+      "explanation": "袋子星期二早上就撿到了，他卻說 “I lost it yesterday, on Wednesday.”。星期三才弄丟的東西，不可能星期二就在這裡。他從頭到尾沒有說出顏色。"
     },
     {
       "id": "read-s5-009-3",
@@ -95,8 +99,8 @@
         "The writer ate the other apple."
       ],
       "answer": 3,
-      "explanation": "男孩問另外一顆蘋果在哪裡，“Everyone looked at me.”，寫的人才說 “It was a very small apple.”。知道蘋果有多小，又急著說它很小，等於承認是自己吃掉的。"
+      "explanation": "男孩問袋子裡的那顆蘋果到哪裡去了，“Everyone looked at me.”，寫的人才說 “It was a very small apple.”。知道蘋果有多小，又急著說它很小，等於承認是自己吃掉的。"
     }
   ],
-  "status": "draft"
+  "status": "verified"
 }

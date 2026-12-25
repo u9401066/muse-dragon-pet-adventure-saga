@@ -7,8 +7,8 @@
   "source": {
     "kind": "original"
   },
-  "text": "Dear Bibi,\n\nDo not tell Grandma about this letter!\n\nOn the foggy night, Pepper did not come home. You know that goat. She can open any door. So I took the lantern and put on Grandma's boots. I went up the hill behind our house.\n\nI held the light high and walked slowly along the wall. Then I heard her bell! I was so happy that I jumped. One, two, three! The light jumped, too.\n\nPepper was sitting on the wall. She was eating my scarf.\n\nNow the whole town is talking about “the hero of Goat Hill.” They say I saved a ship. Bibi, I did not even see a ship! But there is a cheese. It is as big as a table.\n\nIf I say nothing, I will never get the cheese. If I tell the truth, Grandma will know who put mud in her boots. I was supposed to be in bed!\n\nWhat should I do?\n\nLove,\nLotte",
-  "translation": "親愛的碧碧：\n\n這封信的事，不可以告訴奶奶！\n\n起霧的那天晚上，胡椒沒有回家。妳也知道那隻羊，什麼門她都會開。所以我拿了提燈，穿上奶奶的靴子。我走到我們家後面的山坡上。\n\n我把燈舉得高高的，沿著牆慢慢走。然後我聽到她的鈴鐺！我高興得跳起來。一下、兩下、三下！燈也跟著跳。\n\n胡椒就坐在牆上，正在吃我的圍巾。\n\n現在全鎮的人都在說「山羊坡的英雄」。他們說我救了一艘船。碧碧，我連一艘船都沒看到！可是有一塊起司，跟桌子一樣大。\n\n如果我什麼都不說，就永遠拿不到起司。如果我說實話，奶奶就會知道是誰把泥巴弄進她的靴子裡。我那時候應該在床上睡覺的！\n\n我該怎麼辦？\n\n愛妳的\n樂蒂",
+  "text": "Dear Bibi,\n\nDo not tell Grandma about this letter!\n\nOn the foggy night, Pepper did not come home. You know that goat. She can open any door. So I took the lantern and put on Grandma's boots. I went up the hill behind our house.\n\nI held the light high and walked slowly along the wall. Then I heard her bell! I was so happy that I jumped. One, two, three! The light jumped, too.\n\nPepper was sitting on the wall. She was eating my scarf.\n\nNow the whole town is talking about “the hero of Goat Hill.” They say I saved a ship. Bibi, I did not even see a ship! But there is a cheese. It is as big as a table.\n\nIf I say nothing, I will never get the cheese. If I tell the truth, Grandma will know who got mud on her boots. I was supposed to be in bed!\n\nWhat should I do?\n\nLove,\nLotte",
+  "translation": "親愛的碧碧：\n\n這封信的事，不可以告訴奶奶！\n\n起霧的那天晚上，胡椒沒有回家。妳也知道那隻羊，什麼門她都會開。所以我拿了提燈，穿上奶奶的靴子。我走到我們家後面的山坡上。\n\n我把燈舉得高高的，沿著牆慢慢走。然後我聽到她的鈴鐺！我高興得跳起來。一下、兩下、三下！燈也跟著跳。\n\n胡椒就坐在牆上，正在吃我的圍巾。\n\n現在全鎮的人都在說「山羊坡的英雄」。他們說我救了一艘船。碧碧，我連一艘船都沒看到！可是有一塊起司，跟桌子一樣大。\n\n如果我什麼都不說，就永遠拿不到起司。如果我說實話，奶奶就會知道是誰把她的靴子弄得都是泥巴。我那時候應該在床上睡覺的！\n\n我該怎麼辦？\n\n愛妳的\n樂蒂",
   "glossary": [
     {
       "word": "foggy",
@@ -35,8 +35,8 @@
       "meaning": "泥巴"
     },
     {
-      "word": "supposed to",
-      "meaning": "應該要"
+      "word": "was supposed to",
+      "meaning": "本來應該要"
     }
   ],
   "questions": [
@@ -74,10 +74,10 @@
         "奶奶會知道她半夜跑出去",
         "鎮上的人會來把羊帶走",
         "她怕那塊起司其實不好吃",
-        "碧碧會生氣，跟她搶起司"
+        "Bibi 會生氣，跟她搶起司"
       ],
       "answer": 0,
-      "explanation": "她說 “If I tell the truth, Grandma will know who put mud in her boots.”，還說 “I was supposed to be in bed!”。該睡覺的時候跑出門，又弄髒靴子，她怕奶奶知道。"
+      "explanation": "她說 “If I tell the truth, Grandma will know who got mud on her boots.”，還說 “I was supposed to be in bed!”。該睡覺的時候跑出門，又弄髒靴子，她怕奶奶知道。"
     },
     {
       "id": "read-s5-005-4",
@@ -106,5 +106,5 @@
       "explanation": "說完「我沒看到船」，她馬上用 But 接到起司，還說 “It is as big as a table.”，後面又擔心 “I will never get the cheese”。她想要起司，又怕被奶奶知道，才會這麼為難。"
     }
   ],
-  "status": "draft"
+  "status": "verified"
 }

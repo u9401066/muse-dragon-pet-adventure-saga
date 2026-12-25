@@ -7,8 +7,8 @@
   "source": {
     "kind": "original"
   },
-  "text": "Splash! Splash! What is that?\nIt is dark. I hold my hat.\n\nIs it a bird? It has two wings.\nBut it is wet. It never sings.\n\nA big fish comes. It wants to eat.\nThe small fish jumps. It has no feet!\n\nIt flies so fast. It flies so far.\nIt says good night to every star.\n\nSplash! It is back home in the sea.\nBut one fish falls on top of me!",
-  "translation": "嘩啦！嘩啦！那是什麼？\n天好黑，我抓緊帽子。\n\n是鳥嗎？牠有兩片翅膀。\n可是牠溼溼的，從來不唱歌。\n\n一條大魚來了，牠想吃東西。\n小魚跳起來，牠沒有腳！\n\n牠飛得好快，牠飛得好遠。\n牠跟每一顆星星說晚安。\n\n嘩啦！牠又回到海裡的家。\n可是有一條，掉到我頭上來啦！",
+  "text": "Splash! Splash! What is that?\nIt is dark. I hold my hat.\n\nIs it a bird? It has two wings.\nBut it is wet. It never sings.\n\nA big fish comes. It wants to eat.\nThe small fish jumps. It has no feet!\n\nIt flies so fast. It flies so far.\nIt says good night to every star.\n\nSplash! It is back home in the sea.\nBut the next fish lands on top of me!",
+  "translation": "嘩啦！嘩啦！那是什麼？\n天好黑，我抓緊帽子。\n\n是鳥嗎？牠有兩片翅膀。\n可是牠溼溼的，從來不唱歌。\n\n一條大魚來了，牠想吃東西。\n小魚跳起來，牠沒有腳！\n\n牠飛得好快，牠飛得好遠。\n牠跟每一顆星星說晚安。\n\n嘩啦！牠又回到海裡的家。\n可是下一條，落到我頭上來啦！",
   "glossary": [
     {
       "word": "splash",
@@ -23,8 +23,8 @@
       "meaning": "很遠"
     },
     {
-      "word": "falls",
-      "meaning": "掉下來"
+      "word": "lands",
+      "meaning": "落下來"
     },
     {
       "word": "on top of",
@@ -69,7 +69,7 @@
         "一條魚掉到寫詩的人身上"
       ],
       "answer": 3,
-      "explanation": "最後一句是 “But one fish falls on top of me!”。前一句才說魚回到海裡，But 後面說的是不一樣的那一條。"
+      "explanation": "最後一句是 “But the next fish lands on top of me!”。前一句才說魚回到海裡，But 後面說的是不一樣的那一條。"
     },
     {
       "id": "read-s3-009-4",
@@ -85,5 +85,5 @@
       "explanation": "前一句是 “It flies so fast. It flies so far.”。小魚在夜空底下飛了很遠，好像一路在跟星星打招呼。魚沒有真的說話。"
     }
   ],
-  "status": "draft"
+  "status": "verified"
 }

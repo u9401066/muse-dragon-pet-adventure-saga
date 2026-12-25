@@ -7,8 +7,8 @@
   "source": {
     "kind": "original"
   },
-  "text": "Look at this bird!\nIt is big and white.\nIts legs are long and black.\nIts bill is long and black, too.\nIt looks like a spoon!\n\nThe bird walks in the water.\nIt moves its spoon left and right, left and right.\nDoes it touch a fish? Snap!\nDinner time!\n\nThe bird comes here in fall.\nIt goes north in spring.\n\nIt is not a cook.\nPlease do not ask it for soup.",
-  "translation": "你看這隻鳥！\n牠又大又白。\n牠的腳又長又黑。\n牠的嘴也是又長又黑。\n看起來就像一支湯匙！\n\n這隻鳥在水裡走路。\n牠把湯匙左邊掃一掃，右邊掃一掃。\n碰到魚了嗎？啪！\n吃晚餐囉！\n\n這隻鳥秋天來到這裡。\n春天牠就往北飛。\n\n牠不是廚師。\n請不要跟牠要湯喝。",
+  "text": "Look at this bird!\nIt is big and white.\nIts legs are long and black.\nIts bill is long and black, too.\nIt looks like a spoon!\n\nThe bird walks in the water.\nIt moves its spoon left and right.\nDoes it touch a fish?\nLeft, right, left, right. Snap!\nDinner time!\n\nThe bird comes here in fall.\nIt goes north in spring.\n\nIt is not a cook.\nPlease do not ask it for soup.",
+  "translation": "你看這隻鳥！\n牠又大又白。\n牠的腳又長又黑。\n牠的嘴也是又長又黑。\n看起來就像一支湯匙！\n\n這隻鳥在水裡走路。\n牠把湯匙左右掃一掃。\n碰到魚了嗎？\n左、右、左、右。啪！\n吃晚餐囉！\n\n這隻鳥秋天來到這裡。\n春天牠就往北飛。\n\n牠不是廚師。\n請不要跟牠要湯喝。",
   "glossary": [
     {
       "word": "bill",
@@ -60,20 +60,20 @@
         "用腳把魚踢到岸上"
       ],
       "answer": 1,
-      "explanation": "“It moves its spoon left and right” 是用嘴左右掃，“Does it touch a fish? Snap!” 是一碰到就夾住。牠一邊走一邊掃，不是站著等。"
+      "explanation": "“It moves its spoon left and right” 是用嘴左右掃，“Does it touch a fish?” 是問碰到魚了沒有，最後 “Snap!” 就是碰到、夾住了。牠一邊走一邊掃，不是站著等。"
     },
     {
       "id": "read-s3-005-3",
       "level": "infer",
-      "prompt": "哪一個季節，最容易在這裡看到牠？",
+      "prompt": "哪一個季節，從頭到尾都看得到牠？",
       "choices": [
-        "春天剛過的時候",
+        "春天",
         "夏天",
         "冬天",
-        "一整年都看得到"
+        "秋天"
       ],
       "answer": 2,
-      "explanation": "“The bird comes here in fall. It goes north in spring.” 秋天來，春天走，中間的冬天牠都在這裡。夏天牠已經在北方了。"
+      "explanation": "“The bird comes here in fall. It goes north in spring.” 秋天才剛來，春天就要走，只有中間的冬天，牠一直都在這裡。夏天牠已經在北方了。"
     },
     {
       "id": "read-s3-005-4",
@@ -89,5 +89,5 @@
       "explanation": "前面說牠的嘴 “looks like a spoon”，最後才說 “It is not a cook.”。有湯匙不一定會煮湯，這是逗人笑的話，不是真的有人喝過牠煮的湯。"
     }
   ],
-  "status": "draft"
+  "status": "verified"
 }

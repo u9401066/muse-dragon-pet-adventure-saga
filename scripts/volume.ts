@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-/** 份量統計：bun run volume。照 docs/volume-plan.md 的算法，看每一年級離目標還有多遠 */
+/** 份量統計：bun run volume。照 docs/volume-plan.md 的算法，看每一年級離目標還有多遠。書庫的草稿還沒進遊戲，不算 */
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { englishWords } from '../src/content/schema.ts';
@@ -20,7 +20,7 @@ const english = (l: Loose[]): number => l.reduce((n, f) => n + (String(f.file).s
 const gradeOf = (f: Loose): number => Number(f.grade ?? /(?:-g|^q|^m|^r|^e|^s|^w)(\d)/.exec(String(f.file))?.[1] ?? 0);
 
 export function volume(): { grade: number; main: number; side: number; chapters: number; quests: number; readings: number; roads: number; sea: number; words: number }[] {
-  const story = load('story'), maps = load('maps'), quests = load('quests'), readings = load('readings'), roads = load('roads');
+  const story = load('story'), maps = load('maps'), quests = load('quests'), readings = load('readings').filter((r) => r.status === 'verified'), roads = load('roads');
   return [3, 4, 5, 6, 7].map((grade) => {
     const mine = (l: Loose[]) => l.filter((f) => gradeOf(f) === grade), sum = (l: Loose[]) => l.reduce((n, f) => n + zh(f), 0);
     const acts = mine(quests).filter((q) => q.thread === 'main'), sides = mine(quests).filter((q) => q.thread !== 'main');

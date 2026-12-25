@@ -67,7 +67,7 @@
       "level": "interpret",
       "prompt": "第三個笑話裡，那個人的回答為什麼好笑？",
       "choices": [
-        "他照牌子說的做，可是還是偷吃",
+        "他照牌子說的做，卻還是偷吃了",
         "他看不懂牌子上寫的字是什麼",
         "他把牌子和布丁一起吃掉了",
         "他答應以後再也不偷吃布丁"
@@ -93,14 +93,14 @@
       "level": "evaluate",
       "prompt": "哪一句最能證明，大家不是覺得笑話不好笑，而是在忍著不笑？",
       "choices": [
-        "“We tell jokes to stay awake.”",
+        "“We tell jokes to stay awake. The rule is simple.”",
         "“We all looked at the sea and thought about the pots.”",
-        "“Someone was eating my pudding at night.”",
+        "“The next morning, there was a new line on the sign”",
         "“Then Mop, our gray cat, sneezed.”"
       ],
       "answer": 1,
       "explanation": "笑話說完，大家不敢看別人，只好看著海，心裡 “thought about the pots”，想的是「笑了就要洗鍋子」。要是笑話真的不好笑，根本不用想到鍋子。貓打噴嚏是後來的事，說的不是大家的樣子。"
     }
   ],
-  "status": "draft"
+  "status": "verified"
 }

@@ -7,8 +7,8 @@
   "source": {
     "kind": "original"
   },
-  "text": "FROM THE COOK'S BOOK, THE LUCKY BEAN\n\nWhen the sea is wild, I put out the kitchen fire. Fire and wooden ships are not good friends. So lunch is cold today. Cold does not mean sad!\n\nYou need bread, cheese, cucumbers, oranges, and a little salt.\n\n1. Wash your hands. Then sit down before the ship makes you sit down.\n2. Ask a grown-up to cut the bread and the cucumbers.\n3. Put some cheese and cucumber between two pieces of bread.\n4. Add a little salt.\n5. Eat the orange last. It makes everyone smile.\n\nNotes from the crew, on the same page:\n\n“A little” salt? The cook's hands are as big as plates! Taste it first. (Dot)\n\nI put my sandwich down for one second. The ship rolled, and it went to Dot's side of the table. Dot ate it! (Hob)\n\nIt was my sandwich when I ate it. (Dot)",
-  "translation": "抄自幸運豆號廚師的本子\n\n海浪很大的時候，我就把廚房的火熄掉。火和木頭船不是好朋友。所以今天的午餐是冷的。冷的不一定就讓人難過！\n\n你需要麵包、起司、小黃瓜、橘子，還有一點點鹽。\n\n一、洗手。然後趕快坐下，不要等船讓你一屁股坐下。\n二、請大人切麵包和小黃瓜。\n三、把起司和小黃瓜夾在兩片麵包中間。\n四、加一點點鹽。\n五、橘子最後吃。它會讓每個人都笑出來。\n\n船員寫在同一頁的話：\n\n「一點點」鹽？廚師的手跟盤子一樣大！先嘗嘗看再說。（小朵）\n\n我才把三明治放下一秒鐘，船一歪，它就滑到小朵那邊去了。小朵把它吃掉了！（阿霍）\n\n我吃它的時候，它是我的三明治。（小朵）",
+  "text": "FROM THE COOK'S BOOK, THE LUCKY BEAN\n\nWhen the sea is wild, I put out the kitchen fire. Fire and wooden ships are not good friends. So lunch is cold today. Cold does not mean sad!\n\nYou need bread, cheese, cucumbers, oranges, and a little salt. Before the storm comes, ask a grown-up to cut the bread and the cucumbers.\n\n1. Wash your hands well.\n2. Sit down before the ship makes you sit down.\n3. Put some cheese and cucumber between two pieces of bread.\n4. Add a little salt.\n5. Eat the orange last. It makes everyone smile.\n\nNotes from the crew, on the same page:\n\n“A little” salt? The cook's hands are as big as plates! Taste it first. (Dot)\n\nI put my sandwich down for one second. The ship rolled, and my sandwich slid to Dot's side of the table. Dot ate it! (Hob)\n\nIt was my sandwich when I ate it. (Dot)",
+  "translation": "抄自幸運豆號廚師的本子\n\n海浪很大的時候，我就把廚房的火熄掉。火和木頭船不是好朋友。所以今天的午餐是冷的。冷的不一定就讓人難過！\n\n你需要麵包、起司、小黃瓜、橘子，還有一點點鹽。暴風雨來以前，先請大人把麵包和小黃瓜切好。\n\n一、把手洗乾淨。\n二、趕快坐下，不要等船讓你一屁股坐下。\n三、把起司和小黃瓜夾在兩片麵包中間。\n四、加一點點鹽。\n五、橘子最後吃。它會讓每個人都笑出來。\n\n船員寫在同一頁的話：\n\n「一點點」鹽？廚師的手跟盤子一樣大！先嘗嘗看再說。（小朵）\n\n我才把三明治放下一秒鐘，船一歪，三明治就滑到小朵那邊去了。小朵把它吃掉了！（阿霍）\n\n我吃它的時候，它是我的三明治。（小朵）",
   "glossary": [
     {
       "word": "wild",
@@ -33,6 +33,10 @@
     {
       "word": "rolled",
       "meaning": "（船）左右搖晃"
+    },
+    {
+      "word": "slid",
+      "meaning": "滑過去（slide 的過去式）"
     }
   ],
   "questions": [
@@ -86,7 +90,7 @@
         "廚師放錯了位置"
       ],
       "answer": 1,
-      "explanation": "Hob 寫著 “The ship rolled, and it went to Dot's side of the table.”，是船搖的關係。Hob 說的是「放下一秒鐘」，沒有要送人。"
+      "explanation": "Hob 寫著 “The ship rolled, and my sandwich slid to Dot's side of the table.”，是船搖的關係。Hob 說的是「放下一秒鐘」，沒有要送人。"
     },
     {
       "id": "read-s5-004-5",
@@ -102,5 +106,5 @@
       "explanation": "Hob 說 “Dot ate it!”，Dot 也說 “when I ate it”，兩個人都承認是 Dot 吃掉的。他們吵的是「那時候算誰的」，所以「一直都是 Dot 的」只有 Dot 會這樣說。"
     }
   ],
-  "status": "draft"
+  "status": "verified"
 }
