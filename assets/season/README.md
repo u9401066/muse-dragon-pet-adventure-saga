@@ -13,3 +13,5 @@ bun test ./tests/{content,quest,objects,faces,packs}.smoke.ts
 ```
 
 國王的正、右側、背面立牌與半身立繪已登記。另有退休後趴在羊圈門口的造型，請 Claude 套用 `git apply assets/season/retire.patch`，從雷痕崖圖包預載此圖，任務完成後仍准許和牠互動。肩高約 55 公分，眼睛朝羊圈，沒有王冠。
+
+以 e811a54 重新整合。十三位寒假人物共十三張對話立繪、二十一張一般立牌與一張趴姿。三燈港另接大湯碗、丹尼家的晒衣繩與兩座沙城。晒衣繩沿用微垂造型。七地場景清單的物件與人物均無缺圖，非全劇插圖統計。請勿覆蓋 Claude 主線已改用的 settings.encounters。
