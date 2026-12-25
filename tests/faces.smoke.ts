@@ -82,3 +82,7 @@ test('每一位鎮民在地圖上都畫得出來，不會變成黑色方框', ()
   }).map((o) => `${o.name}：${bodyOf(o)}`);
   expect(blank).toEqual([]);
 });
+
+test('升級橫幅與旅伴頁用得到幼龍和希爾薇的臉', () => {
+  for (const [who, expr] of [['dragon', 'excited'], ['sylvie', 'neutral'], ['sylvie', 'gentle']] as const) expect(portraitOf(who, expr)).toContain(who);
+});
