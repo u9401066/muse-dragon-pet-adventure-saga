@@ -1,0 +1,166 @@
+diff --git a/src/content/finds.json b/src/content/finds.json
+index 18f49ce6..1887814a 100644
+--- a/src/content/finds.json
++++ b/src/content/finds.json
+@@ -38,6 +38,9 @@
+     "q5-snail-knight": ["two-sided-bookmark"],
+     "q5-forty-one-keys": ["red-yarn-knot"],"q3-ink-trap": ["first-flight-bell"], "q3-mill-scale": ["loft-key-belt"], "q3-three-lines": ["rain-brim-helm"], "q3-always-east": ["wayfarer-belt"], "ch-g3-millstone-wall": ["mill-watch-brooch"], "ch-g3-harbor-bowl": ["first-flight-crest"], "q3-sea-on-which-side": ["net-menders-mitts"], "q3-unsold-boat": ["oar-leather-vest"], "q3-misplaced-letter": ["wayfarer-quilted-coat"], "ch-g5-silent-granary": ["granary-watch-blade"], "q5-kole-went-east": ["snowpass-mittens"], "q5-miras-lamp": ["threshing-hat"]},
+   "spots": {
++    "crossroads-inn": {"old-wheel": "mill-watch-ring", "cairn": "mill-watch-blade"},
++    "thunder-cliff": {"cairn-road": "snowpass-boots", "charcoal-marks": "granary-watch-shield"},
++    "sealed-library": {"watch-spot": "snowpass-helm"},
+     "millstone": {"mill": "waterwheel-pin", "hall-sacks": "mill-fish-head", "hall-measure": "mill-fish-tail", "hall-ladder": "seventh-rung-wedge", "rope-stone": "finns-wind-pouch", "rose-bed": "guest-quilt-square", "open-door-board": "open-house-knocker", "tiny-ox": "calf-stone-shoe", "count-desk": "sill-tapping-spoon"},
+     "three-lamps-harbor": {"shed-ribs": "pitch-shaving", "inn-barrel": "stamping-boots", "lamp-one": "yellow-waving-sleeve", "shed-bench": "shipwright-half-rule", "well": "bucket-fish-tag", "inn-shelf": "knotted-soup-ladle", "fishrack": "waiting-cat-skewer", "knot-post": "yellow-oar-pennant", "sand-words": "pocket-sheep", "shell-cairn": "split-homecoming-shell"},
+     "silent-granary": {"door-book": "gatebook-twine", "cellar-candle": "granary-wheat-signet", "cellar-barrel": "pierced-ladle", "cellar-shelf": "one-ear-cup", "cart-ruts": "blue-axle-pin", "grain-chute": "pocket-grain-cart", "sign": "headwater-pebble", "keeper-seat": "upland-trout", "cellar-tally": "tally-charcoal", "cellar-sacks": "worn-thimble"}
+diff --git a/src/content/goods/g3-3.json b/src/content/goods/g3-3.json
+index 4ecbade2..1c3d0189 100644
+--- a/src/content/goods/g3-3.json
++++ b/src/content/goods/g3-3.json
+@@ -1,5 +1,35 @@
+ {
+   "items": [
++    {
++      "plan": "g3-3-06",
++      "id": "mill-watch-blade",
++      "art": "items/item-mill-watch-blade.webp",
++      "name": "守夜短劍",
++      "kind": "gear",
++      "slot": "weapon",
++      "price": null,
++      "text": "石磨鎮的人輪流守夜。輪到左手拿劍的人，就把劍柄上的皮條拆下來，往另一邊纏。",
++      "set": "arms-3",
++      "perk": {
++        "kind": "slash",
++        "amount": 0.1
++      }
++    },
++    {
++      "plan": "g3-3-08",
++      "id": "mill-watch-ring",
++      "art": "items/item-mill-watch-ring.webp",
++      "name": "磨輪戒指",
++      "kind": "gear",
++      "slot": "ring",
++      "price": null,
++      "text": "戒指上有個小水車，八根輪輻中間穿了一根銅針。用指尖一撥，能轉好幾圈。",
++      "set": "arms-3",
++      "perk": {
++        "kind": "time",
++        "amount": 0.04
++      }
++    },
+     {
+       "plan": "g3-3-10",
+       "id": "satchel-buckle",
+diff --git a/src/content/goods/g5-2.json b/src/content/goods/g5-2.json
+index e458c237..ceb19541 100644
+--- a/src/content/goods/g5-2.json
++++ b/src/content/goods/g5-2.json
+@@ -1,5 +1,35 @@
+ {
+   "items": [
++    {
++      "plan": "g5-2-06",
++      "id": "granary-watch-shield",
++      "art": "items/item-granary-watch-shield.webp",
++      "name": "穀窖守衛盾",
++      "kind": "gear",
++      "slot": "shield",
++      "price": null,
++      "text": "盾牌背面有一排炭筆畫的短線。守夜的人每走一趟就添一筆，畫到第五筆，正好換班。",
++      "set": "arms-5",
++      "perk": {
++        "kind": "guard",
++        "amount": 0.14
++      }
++    },
++    {
++      "plan": "g5-2-07",
++      "id": "snowpass-boots",
++      "art": "items/item-snowpass-boots.webp",
++      "name": "雪嶺釘靴",
++      "kind": "gear",
++      "slot": "boots",
++      "price": null,
++      "text": "左腳鞋底少了一根釘子。前一個穿靴子的人拔下來，把山口那支倒了的路標釘回去。",
++      "set": "road-5",
++      "perk": {
++        "kind": "pace",
++        "amount": 0.1
++      }
++    },
+     {
+       "plan": "g5-2-10",
+       "id": "trail-slate",
+diff --git a/src/content/goods/g5-3.json b/src/content/goods/g5-3.json
+index 5772439d..1bb5de7a 100644
+--- a/src/content/goods/g5-3.json
++++ b/src/content/goods/g5-3.json
+@@ -1,5 +1,20 @@
+ {
+   "items": [
++    {
++      "plan": "g5-3-06",
++      "id": "snowpass-helm",
++      "art": "items/item-snowpass-helm.webp",
++      "name": "雪嶺護耳盔",
++      "kind": "gear",
++      "slot": "helm",
++      "price": null,
++      "text": "兩邊的護耳都能掀起來。風大的夜裡，守門人只掀起朝著山路的那一邊，怕漏聽了敲門聲。",
++      "set": "road-5",
++      "perk": {
++        "kind": "time",
++        "amount": 0.08
++      }
++    },
+     {
+       "plan": "g5-3-10",
+       "id": "book-duster",
+diff --git a/src/engine/gear.ts b/src/engine/gear.ts
+index 5a322769..a7d528c9 100644
+--- a/src/engine/gear.ts
++++ b/src/engine/gear.ts
+@@ -10,20 +10,26 @@ export const NO_PERKS: Perks = { slash: 0, breath: 0, guard: 0, time: 0, pace: 0
+ /** 全身加總的上限（docs/item-plan.md） */
+ export const CAP: Perks = { slash: 0.4, breath: 0.4, guard: 0.35, time: 0.4, pace: 0.35, sight: 0.5, stars: 2, hint: 2, berry: 2 };
+
++/** 只算對應欄位。讀取舊檔時，同一件裝備即使誤留在另一格，也不能重複計入套裝。 */
++function wornGear(equipment: SaveData['equipment'], item: (id: string) => Item | undefined): Gear[] {
++  return SLOTS.flatMap(slot => {
++    const g = equipment[slot] ? item(equipment[slot]) : undefined;
++    return g?.kind === 'gear' && g.slot === slot ? [g] : [];
++  });
++}
++
+ export function perksOf(equipment: SaveData['equipment'], item: (id: string) => Item | undefined, lifted: readonly string[] = [], sets: readonly GearSet[] = [], /** 希爾薇技能樹學到的也一起加總 */ sylvie?: Pick<SaveData['sylvie'], 'level' | 'skills'>): Perks {
+   const sum = { ...NO_PERKS }, worn = new Map<string, number>();
+   sum.guard += regaliaGuard(equipment.armor, lifted);
+-  for (const slot of SLOTS) {
+-    const g = equipment[slot] ? item(equipment[slot]) : undefined;
+-    if (g?.kind !== 'gear') continue;
++  for (const g of wornGear(equipment, item)) {
+     sum[g.perk.kind] += g.perk.amount;
+     if (g.set) worn.set(g.set, (worn.get(g.set) ?? 0) + 1);
+     if (cursed(g, lifted)) sum[g.curse!.side.kind] -= g.curse!.side.amount;
+   }
+   for (const s of sets) for (const b of s.bonus) if ((worn.get(s.id) ?? 0) >= b.pieces) sum[b.perk.kind] += b.perk.amount;
+   if (sylvie) for (const s of sylvieSkills(sylvie)) if (s.perk) sum[s.perk.kind] += s.perk.amount;
+-  // 裝備再齊全也不能取代答題
+-  for (const k of Object.keys(CAP) as (keyof Perks)[]) sum[k] = Math.min(CAP[k], sum[k]);
++  // 累加百分比後消除浮點尾差，避免正負相抵還顯示一行 +0%。
++  for (const k of Object.keys(CAP) as (keyof Perks)[]) sum[k] = Math.min(CAP[k], Math.round(sum[k] * 1e6) / 1e6);
+   return sum;
+ }
+
+@@ -63,8 +69,9 @@ export function perkText({ perk: { kind, amount } }: Pick<Gear, 'perk'>): string
+
+ /** 身上穿到的套裝：件數，以及已經生效的能力 */
+ export function setsWorn(equipment: SaveData['equipment'], item: (id: string) => Item | undefined, sets: readonly GearSet[]): { name: string; count: number; text: string }[] {
++  const gear = wornGear(equipment, item);
+   return sets.flatMap((s) => {
+-    const count = Object.values(equipment).filter((id) => { const g = id ? item(id) : undefined; return g?.kind === 'gear' && g.set === s.id; }).length;
++    const count = gear.filter(g => g.set === s.id).length;
+     return count > 0 ? [{ name: s.name, count, text: s.bonus.filter((b) => count >= b.pieces).map((b) => perkText(b)).join('、') }] : [];
+   });
+ }
