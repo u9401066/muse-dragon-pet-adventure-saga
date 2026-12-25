@@ -19,6 +19,7 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
+  { pattern: /^(src\/ui\/[Oo]pening|assets\/opening\/|tests\/opening)/, label: '開場動畫', tests: ['./tests/opening.smoke.ts'] },
   { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts', './tests/zone.smoke.ts', './tests/duel.smoke.ts', './tests/save.smoke.ts', './tests/quest.smoke.ts'] },
   { pattern: /^(src\/engine\/(mathgen|gen\.ts)|tests\/mathgen)/, label: '數學出題', tests: ['./tests/mathgen.smoke.ts'] },
   { pattern: /^(src\/engine\/(sciencegen|gen[.-])|tests\/(sciencegen|figure-reader))/, label: '自然出題', tests: ['./tests/sciencegen.smoke.ts'] },
