@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Question } from '../../../src/content/schema.ts';
 import { FRESH, type Team } from '../../../src/engine/duel.ts';
-import { vigor } from '../../../src/engine/breath.ts';
+import { breathOf, vigor } from '../../../src/engine/breath.ts';
 import { isTooHard } from '../../../src/engine/foe.ts';
 import type { SaveData } from '../../../src/save/types.ts';
 import type { Gains } from '../../../src/save/actions.ts';
@@ -15,10 +15,9 @@ import { Challenge } from './Challenge.tsx';
 import type { Encounter } from './road.ts';
 
 /** 路上遇到的是殘影：勝負沒有獎勵，也不耗道具；答題照平常算經驗、記進手札。 */
-const practice = (): Gains => ({ xp: 0, berries: 0, coins: 0, items: [], level: null, stage: null });
 
-export function RoadEncounter({ encounter, world, height, team, save, onAnswer, onLeave }: {
-  encounter: Encounter; world: World; height: number; team: Team; save: SaveData; onAnswer: (q: Question, choice: number) => Gains; /** lost：迎戰後落敗，要回最近的城鎮歇息 */ onLeave: (lost?: boolean) => void;
+export function RoadEncounter({ encounter, world, height, team, save, onAnswer, onWin, onLeave }: {
+  encounter: Encounter; world: World; height: number; team: Team; save: SaveData; onAnswer: (q: Question, choice: number) => Gains; /** 影子不算找回名字，只讓氣息熟一點 */ onWin: () => Gains; /** lost：迎戰後落敗，要回最近的城鎮歇息 */ onLeave: (lost?: boolean) => void;
 }) {
   const { foe, scene, lead, maxDifficulty } = encounter;
   const [image, show] = useState<string>();
@@ -46,7 +45,7 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
       if (pool.length < 10) pool = questionsFor(foe, {}).filter(fits);
       if (!pool.length) throw Error('沒有適合這段旅程的題目');
       setState('starting');
-      await world.battle({ foe, scene, height, stage: team.stage, look: save.dragon.look, vigor: vigor(team.mastery) });
+      await world.battle({ foe, scene, height, stage: team.stage, look: save.dragon.look, vigor: vigor(save, breathOf(foe.kind)) });
       setDeck(pool);
     } catch (error) {
       if (left.current) return;
@@ -57,7 +56,7 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
 
   if (deck) return <BattlePanel road growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} foe={foe} world={world} team={team} grade={save.player.grade} time={save.settings.time}
     start={FRESH} friend={false} deck={() => deck} seen={save.progress.seen} wrong={[]} tools={{ hint: 0, heal: 0 }}
-    onUse={() => false} onAnswer={onAnswer} onWin={practice} onEnd={(won) => { world.endBattle(); onLeave(!won); }} />;
+    onUse={() => false} onAnswer={onAnswer} onWin={onWin} onEnd={(won) => { world.endBattle(); onLeave(!won); }} />;
 
   return <section className="sheet low road-encounter" role="dialog" aria-modal="true" aria-labelledby="road-foe">
     <div className="road-view" style={{ backgroundImage: 'url(' + SCENES[scene] + ')' }}>
@@ -67,7 +66,7 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
     <Challenge foe={foe} hard={isTooHard(foe.level, save.player.grade)} />
     <p>{lead}</p>
     <p className="soft" role="status">{state === 'failed' ? '暫時讀不到題目。可以再試一次，或先繞開。' :
-      '這是失名者的影子。你在後方念出答案，希爾薇和龍迎戰。輸了就回城鎮歇息，行囊裡的東西一樣都不會少。'}</p>
+      '這是失名者的影子。你在後方念出答案，希爾薇和龍迎戰。輸了就回城鎮休息，行囊裡的東西一樣都不會少。'}</p>
     <div className="row">
       <button className="quiet" type="button" disabled={state === 'starting'} onClick={() => { left.current = true; onLeave(); }}>先繞開</button>
       <button className="go" type="button" disabled={busy} onClick={() => void accept()}>{state === 'failed' ? '再試一次' : busy ? '準備中…' : '迎戰'}</button>

@@ -2,7 +2,8 @@
 import shape from '../content/maps/kingdom-shape.json';
 import stationsJson from '../content/maps/kingdom-stations.json';
 import marksJson from '../content/maps/kingdom-traces.json';
-import { type RoadTrace, roadTraceSchema, stationFileSchema, type ZoneObject } from '../content/schema.ts';
+import { type RoadTrace, roadTraceSchema, stationFileSchema, waysideFileSchema, type ZoneObject } from '../content/schema.ts';
+import waysidesJson from '../content/maps/kingdom-waysides.json';
 import { Realm, type Pt, type Shape } from '../engine/realm.ts';
 import { activeTraces, artOf } from '../engine/trace.ts';
 import type { RoadMark, SaveData } from '../save/types.ts';
@@ -13,6 +14,9 @@ import type { Tale } from './world/country.ts';
 import type { SpotMark } from './world/link.ts';
 
 export const stations = stationFileSchema.parse(stationsJson).stations;
+/** 大道旁的觀察牌；看過的記在旗標裡，手札「沿路看見的」翻得到 */
+export const waysides = waysideFileSchema.parse(waysidesJson).waysides;
+export const lookedAt = (id: string) => `saw:way-${id}`;
 let built: Realm | null = null;
 /** 第一次用到時才算，之後共用 */
 export const realm = (): Realm => (built ??= new Realm(kingdom, shape as unknown as Shape, terrain, stations));

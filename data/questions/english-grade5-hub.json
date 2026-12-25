@@ -558,7 +558,7 @@
       "id": "english-g5-hub-026",
       "unitId": "english-III-words",
       "type": "choice",
-      "prompt": "Sunday 的下一天是？",
+      "prompt": "Sunday 的隔天是？",
       "choices": [
         "Saturday",
         "Friday",
@@ -1256,7 +1256,7 @@
         "Four."
       ],
       "answer": 3,
-      "explanation": "three pens 是三支筆，a ruler 是一把尺，3 加 1 等於 4，所以是 Four。別漏算了那把尺。",
+      "explanation": "three pens 是三支筆，a ruler 是一把尺，3 加 1 等於 4，所以是 Four。不要漏算那把尺。",
       "difficulty": 2,
       "status": "published",
       "author": "classroom-hub",

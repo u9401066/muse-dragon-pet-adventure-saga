@@ -99,7 +99,7 @@ const EVENTS = ['夜遊森林', '划船遊湖', '登塔看星', '騎馬越野', 
 const entry: Make = (r) => {
   const ev = r.of(EVENTS), low = r.n(7, 9), mid = low + r.n(3, 4), kg = r.n(3, 6), ask = r.n(0, 1) === 0, bag = (over = false) => `背包 ${over ? kg + r.n(1, 3) : r.n(1, kg)} 公斤`, kid = () => r.n(low, mid - 1), old = () => r.n(mid, mid + 6);
   const ok = r.mix([`${kid()} 歲，和爸爸一起來，${bag()}`, `${old()} 歲，自己一個人來，${bag()}`, `${old()} 歲，和爸爸一起來，${bag()}`]), no = r.mix([`${kid()} 歲，自己一個人來，${bag()}`, `${low - r.n(1, 2)} 歲，和爸爸一起來，${bag()}`, `${old()} 歲，自己一個人來，${bag(true)}`]);
-  return { q: `${ev}：滿 ${low} 歲才能參加，未滿 ${mid} 歲要有大人陪同，背包不能超過 ${kg} 公斤。下面哪一個人${ask ? '可以' : '不可以'}參加？`, a: ask ? ok[0]! : no[0]!, w: ask ? no : ok, s: `先看有沒有滿 ${low} 歲；${low} 歲到 ${mid - 1} 歲還要有大人陪；最後看背包有沒有超過 ${kg} 公斤。三項都合才行。` };
+  return { q: `${ev}：滿 ${low} 歲才能參加，未滿 ${mid} 歲要有大人陪同，背包不能超過 ${kg} 公斤。下面哪一個人${ask ? '可以' : '不可以'}參加？`, a: ask ? ok[0]! : no[0]!, w: ask ? no : ok, s: `先看有沒有滿 ${low} 歲；${low} 歲到 ${mid - 1} 歲還要有大人陪；最後看背包有沒有超過 ${kg} 公斤。三項都要符合才行。` };
 };
 const refund: Make = (r) => {
   const ev = r.of(EVENTS), fee = r.n(3, 9) * 20, full = r.n(5, 8), half = r.n(2, 3), n = r.n(2, 4), out = r.n(1, n - 1), k = r.n(0, 2), day = [r.n(full, full + 5), r.n(half, full - 1), r.n(1, half - 1)][k]!, back = [fee, fee / 2, 0][k]! * out, who = r.who();

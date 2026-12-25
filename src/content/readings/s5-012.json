@@ -1,0 +1,110 @@
+{
+  "readingId": "s5-012",
+  "grade": 5,
+  "genre": "guide",
+  "title": "Written on the Old Map",
+  "found": "回頭礁的船長家，一張舊海圖的邊邊，字越寫越小",
+  "source": {
+    "kind": "original"
+  },
+  "text": "NOTES BESIDE GOAT HILL, ON THE MAP OF THE SLOW DUCK\n\nThere is no lighthouse on this hill. The map is right about that.\n\nStay away from the black rocks below the hill. In fog, you cannot see them until it is too late.\n\nOn foggy nights, look for a small yellow light. A girl and her grandmother take it up the hill together. The girl has her own boots now.\n\nIf the light goes up and down three times, turn right.\nIf it goes up and down many, many times, do nothing. They are only looking for the goat.\n\nDo not try to give them money. They like cheese. But please bring a small one. After two years, they are still eating the first one.\n\n(Added later, in very small letters:)\nDo not worry about the first cheese. It is all gone. The goat opened the door.",
+  "translation": "慢鴨號的海圖上，寫在山羊坡旁邊的字\n\n這座山坡上沒有燈塔。這一點，地圖沒有畫錯。\n\n離山坡下面的黑色礁石遠一點。起霧的時候，等你看見它們，已經來不及了。\n\n起霧的晚上，請找一盞小小的黃燈。有一個女孩和她的奶奶，會一起把燈拿到山坡上。女孩現在有自己的靴子了。\n\n如果燈上下晃三次，請向右轉。\n如果燈上下晃了好多好多次，什麼都不用做。她們只是在找羊。\n\n不要給她們錢。她們喜歡起司。可是請帶小一點的。過了兩年，她們還在吃第一塊。\n\n（後來加上去的，字非常小：）\n第一塊起司不用擔心了。全部吃光了。羊把門打開了。",
+  "glossary": [
+    {
+      "word": "beside",
+      "meaning": "在……旁邊"
+    },
+    {
+      "word": "lighthouse",
+      "meaning": "燈塔"
+    },
+    {
+      "word": "below",
+      "meaning": "在……的下面"
+    },
+    {
+      "word": "foggy",
+      "meaning": "起霧的"
+    },
+    {
+      "word": "until",
+      "meaning": "直到……才"
+    },
+    {
+      "word": "added",
+      "meaning": "加上去的"
+    },
+    {
+      "word": "worry",
+      "meaning": "擔心"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s5-012-1",
+      "level": "retrieve",
+      "prompt": "What should a ship do when the light goes up and down three times?",
+      "choices": [
+        "Do nothing",
+        "Turn right",
+        "Look for the goat",
+        "Stop and wait"
+      ],
+      "answer": 1,
+      "explanation": "說明寫著 “If the light goes up and down three times, turn right.”。Do nothing 是燈晃了 many, many times 的時候，要看清楚是三次還是很多次。"
+    },
+    {
+      "id": "read-s5-012-2",
+      "level": "infer",
+      "prompt": "Why should people bring a small cheese?",
+      "choices": [
+        "The first one was too big to finish.",
+        "Big cheese is bad for goats.",
+        "The hill is too high for a big one.",
+        "The girl does not like cheese."
+      ],
+      "answer": 0,
+      "explanation": "“After two years, they are still eating the first one.” 第一塊大到吃了兩年還沒吃完，所以請大家帶小一點的。前一句才說 “They like cheese.”，不是不喜歡。"
+    },
+    {
+      "id": "read-s5-012-3",
+      "level": "interpret",
+      "prompt": "“The girl has her own boots now.” 這一句讓人知道什麼？",
+      "choices": [
+        "山坡上的泥巴都已經乾掉了",
+        "女孩以後都自己一個人拿燈上山",
+        "船員又送了她很多新禮物",
+        "奶奶已經知道，也贊成了"
+      ],
+      "answer": 3,
+      "explanation": "前一句是 “A girl and her grandmother take it up the hill together.”。奶奶跟她一起上山，不是女孩一個人，她也有了自己的靴子，表示這已經是家裡都贊成的事。文章沒有說靴子是船員送的。"
+    },
+    {
+      "id": "read-s5-012-4",
+      "level": "infer",
+      "prompt": "最後一行 “The goat opened the door.” 是在說發生了什麼事？",
+      "choices": [
+        "羊跑出去，她們又要去找",
+        "有人忘了把門關好",
+        "羊進去，把起司吃掉了",
+        "起司太大，把門擠開了"
+      ],
+      "answer": 2,
+      "explanation": "前面說 “Do not worry about the first cheese.”，吃了兩年都吃不完的起司，忽然 “It is all gone.”，接著就說羊開了門。幾句連起來，是羊把起司吃掉了。"
+    },
+    {
+      "id": "read-s5-012-5",
+      "level": "evaluate",
+      "prompt": "Which sentence is there to make people smile, not to keep a ship safe?",
+      "choices": [
+        "“Stay away from the black rocks below the hill.”",
+        "“If the light goes up and down three times, turn right.”",
+        "“On foggy nights, look for a small yellow light.”",
+        "“After two years, they are still eating the first one.”"
+      ],
+      "answer": 3,
+      "explanation": "前三句都是開船的人要照著做的事，沒做到會有危險。“After two years, they are still eating the first one.” 說的是起司，跟船安不安全沒有關係，是寫來讓人笑一笑的。"
+    }
+  ],
+  "status": "verified"
+}

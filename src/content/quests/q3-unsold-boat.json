@@ -7,7 +7,7 @@
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "安諾",
-  "note": "船早就做好了，歐文師傅卻說還差一根釘子。安諾數了十一遍，一根也沒少。",
+  "note": "安諾訂的新船早就做好了，歐文師傅卻說還差一根釘子，不肯賣給他。安諾數了十一遍，一根也沒少。",
   "cast": {
     "innkeeper": "瑪莎",
     "man": "安諾",
@@ -18,13 +18,13 @@
       "object": "arno",
       "at": "a01",
       "until": "b01",
-      "objective": "安諾蹲在船邊數釘子，去看看怎麼回事"
+      "objective": "安諾蹲在新船旁邊，一直數釘子。過去問他怎麼了"
     },
     {
       "object": "owen",
       "at": "b01",
       "until": "c01",
-      "objective": "走進船匠棚，問歐文師傅少了哪一根釘子"
+      "objective": "走進船匠棚，問歐文師傅到底少了哪一根釘子"
     },
     {
       "object": "new-boat",
@@ -48,8 +48,8 @@
       ],
       "when": "before",
       "talk": [
-        "新船架在木頭上，船底沒沾過沙，聞起來還有木頭的香味。",
-        "船尾掛著一塊牌子：「還差一根釘子。」"
+        "新船架在岸上，還沒有下過水，聞起來有木頭的香味。",
+        "船尾掛著一塊牌子，是歐文師傅寫的：「還差一根釘子。」"
       ]
     },
     {
@@ -67,8 +67,8 @@
       ],
       "when": "after",
       "talk": [
-        "「熱湯號」跟著水輕輕地上下搖。兩盞燈掛得好好的，錨也擦過了。",
-        "船頭裡面有一根釘子是歪的。其他三百根都很直。"
+        "「熱湯號」浮在水上，輕輕地上下搖。兩盞燈都掛好了，錨也擦乾淨了。",
+        "船頭裡面有一根釘子是歪的，那是瑪莎釘的。其他三百根都很直。"
       ]
     },
     {
@@ -86,7 +86,7 @@
       ],
       "when": "after",
       "talk": [
-        "船下水了，只剩兩排木架。地上的木屑掃得很乾淨，這一次沒有人叫安諾掃。"
+        "船下水了，這裡只剩兩排木架。地上的木屑掃得很乾淨，是安諾自己掃的，沒有人叫他。"
       ]
     }
   ],
@@ -94,38 +94,38 @@
     {
       "object": "arno",
       "talk": [
-        "春天才出海。這幾個月，我天天陪老漁夫看雲、看潮水，還要背熟哪裡有礁石。",
-        "我娘每天早上都去摸一下那根釘子。她以為我沒看見。",
-        "師傅說我釘得比他直。我高興得……踩到自己的腳。"
+        "我春天才出海。這幾個月，我天天跟著老漁夫學看雲、看潮水，還要背熟哪裡有礁石。",
+        "我媽媽每天早上都來摸一下她釘的那根釘子。她以為我沒看見。",
+        "師傅說我釘得比他直！我聽了好高興，走路都踩到自己的腳。"
       ]
     },
     {
       "object": "owen",
       "talk": [
-        "第四十一道刻痕，刻完了。第四十二條？先讓我睡個午覺。",
-        "「熱湯號」下水那天晚上，我睡得真好。沒有人在外頭數釘子了。",
-        "口袋空了，手反而不知道要放哪裡。安諾就塞給我一把掃帚。"
+        "牆上的第四十一道刻好了。你問第四十二條船什麼時候做？先讓我睡個午覺吧。",
+        "「熱湯號」下水的那天晚上，我睡得真好，因為沒有人在外面數釘子了。",
+        "那根釘子在我口袋裡放了三個月。現在口袋空了，我的手不知道要放哪裡，安諾就塞給我一把掃帚。"
       ]
     },
     {
       "object": "shed-count",
       "talk": [
-        "每做好一條船，牆上就刻一道。四十一道，都刻滿了。",
-        "第四十一道旁邊有一個小小的點，像釘子的頭。底下寫著：「熱湯號。釘子歪了，很好。」"
+        "歐文每做好一條船，就在牆上刻一道。數一數，一共四十一道。",
+        "第四十一道旁邊刻了一個小點，像釘子的頭。底下寫著：「熱湯號。釘子歪了，很好。」"
       ]
     }
   ],
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "安諾蹲在一條新船旁邊數釘子。數到船頭，他在木板上畫一道，又從船尾開始數。木板上已經畫了十一道。",
+      "text": "船匠棚外面架著一條新船，一個年輕人蹲在旁邊數釘子。他是瑪莎的大兒子安諾，在這裡學造船。他從船尾數到船頭，在木板上畫一道，又從頭數起。木板上已經畫了十一道。",
       "en": "Arno sits by a new boat. He counts the nails. He counts them again and again.",
       "next": "a02"
     },
     "a02": {
       "type": "line",
       "speaker": "man",
-      "text": "三百根，一根也不少。我存了六年的錢，才訂下這條船。",
+      "text": "三百根，一根也沒少啊！這條船是我訂的。為了買它，我存了六年的錢。",
       "en": "Three hundred nails. I saved money for six years. This boat is for me.",
       "listen": "money",
       "next": "a03"
@@ -133,7 +133,7 @@
     "a03": {
       "type": "line",
       "speaker": "man",
-      "text": "船三個月前就做好了。可是師傅說，還差一根釘子，不賣。",
+      "text": "船三個月前就做好了。可是歐文師傅說還差一根釘子，不肯賣給我。我數了又數，還是不知道差在哪裡。",
       "en": "It was ready three months ago. But my teacher says no. One nail is missing.",
       "listen": "teacher",
       "next": "a04"
@@ -142,35 +142,35 @@
       "type": "line",
       "speaker": "man",
       "expr": "sad",
-      "text": "右邊的釘子是我釘的。他一定是嫌我釘得不好，又說不出口。",
+      "text": "右邊的釘子是我釘的。我猜他是嫌我釘得不好，又不好意思說，才一直不讓我把船帶走。",
       "en": "I put in the nails on this side. Maybe they are not good.",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "man",
-      "text": "你們替我進去問問。我一開口，他就叫我去掃木屑。",
+      "text": "你們可以幫我進去問問他嗎？每次我一開口，他就叫我去掃木屑，什麼也不肯說。",
       "en": "Please ask him for me. He always tells me to clean the floor.",
       "listen": "clean",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "老船匠歐文坐在工作檯旁邊，兩根手指捏著一根釘子，轉過來，又轉過去。釘子被摸得發亮。看見有人進來，他把手收進圍裙口袋。",
+      "text": "老船匠歐文坐在工作檯旁邊，手裡捏著一根釘子，轉過來又轉過去，把釘子摸得發亮。看見你們進來，他趕快把釘子收進圍裙口袋。",
       "en": "Old Owen sits at his table. He has one nail in his hand. He puts it in his pocket.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "他數得沒錯，我說的也沒錯。",
+      "text": "是安諾叫你們來的吧？船板上的釘子，他沒有數錯。可是我說還差一根，也沒有騙他。",
       "en": "He is right. I am right, too.",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "你識字？造船簿在檯子上，你自己看。別念出聲，安諾就在外頭。",
+      "text": "你認得字吧？造船簿就在檯子上，你看了就知道。不要念出聲音，安諾在外面，會聽見。",
       "en": "Can you read? My book is on the table. Please do not read out loud.",
       "listen": "table",
       "next": "p01"
@@ -240,20 +240,20 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "gentle",
-      "text": "那我們什麼都不說。只請安諾去摸一摸船頭裡面。",
+      "text": "歐文師傅，我們懂了，這件事不該由我們說。我們只請安諾去摸一摸船頭裡面，讓他自己想通。",
       "en": "We will not tell him. He can look inside the boat.",
       "listen": "inside",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "安諾在船頭裡面摸到一個小小的洞。每條船交給船主前，師傅都把他趕去掃木屑；裡頭咚咚咚三聲，船主的家人就笑著走出來。他蹲了很久，忽然站起來，往旅店跑去。",
+      "text": "安諾摸到船頭裡面有一個空的小洞。他想起來了，每條船交出去以前，師傅都叫他去掃木屑，接著就傳來咚咚咚三聲，船主的家人笑著走出來。原來最後一根釘子是給家人釘的！他站起來，往旅店跑去。",
       "en": "Arno finds a small hole inside the boat. The last nail is not for him. Now he knows. He runs home.",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
-      "text": "瑪莎跟著他走回來，圍裙還沒有解，手上沾著麵粉。安諾說完了：春天，他想到外海捕魚。瑪莎沒有看他，先繞著船走了一圈。",
+      "text": "過了一會兒，瑪莎跟著他來了，圍裙還沒解，手上都是麵粉。安諾已經把話說出來了：春天一到，他想駕這條船去外海捕魚。瑪莎沒有馬上回答，先繞著船走了一圈。",
       "en": "Martha comes with him. Arno wants to go to sea in spring. Martha walks around the boat.",
       "listen": "spring",
       "next": "c03"
@@ -261,7 +261,7 @@
     "c03": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "跟誰去？晚上點幾盞燈？起霧了怎麼辦？",
+      "text": "你要跟誰去？晚上船上點幾盞燈？萬一起霧了，看不見路，你怎麼辦？",
       "en": "Who will go with you? How many lamps do you have? What do you do in fog?",
       "listen": "many",
       "next": "c04"
@@ -269,7 +269,7 @@
     "c04": {
       "type": "line",
       "speaker": "man",
-      "text": "兩個老漁夫帶我，燈有兩盞。起霧就下錨，等霧散了再走。",
+      "text": "有兩個老漁夫會帶著我，船上掛兩盞燈。要是起霧，我就下錨停船，等霧散了再走，不會亂闖。",
       "en": "Two old fishermen will go with me. In fog, we stop and wait.",
       "listen": "wait",
       "next": "c05"
@@ -277,13 +277,13 @@
     "c05": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "……錘子給我。",
+      "text": "好，你都想過了，那我就放心一點。……錘子給我，這根釘子我來釘。",
       "en": "Give me the hammer.",
       "next": "c06"
     },
     "c06": {
       "type": "narration",
-      "text": "咚，咚，咚。釘子進去了，有一點歪。歐文彎下腰看了看，說歪的好，手一摸就認得是誰釘的。安諾用袖子把釘子擦亮，擦了兩遍。",
+      "text": "咚，咚，咚。釘子釘進去了，有一點歪。歐文彎下腰看了看，說歪的才好，安諾在海上用手一摸，就知道是媽媽釘的。安諾用袖子把釘子擦亮，擦了兩遍。",
       "en": "Bang, bang, bang. The nail is in. It is not straight. Owen says it is a good nail.",
       "next": "c07"
     },
@@ -291,14 +291,14 @@
       "type": "line",
       "speaker": "shipwright",
       "expr": "smile",
-      "text": "現在賣了。右邊那一百五十根，釘得比我直。去吧，水漲上來了。",
+      "text": "現在可以賣給你了！還有，右邊那一百五十根，你釘得比我直，我早就該告訴你。去吧，水漲上來了。",
       "en": "Now you can have it. Your nails are better than mine.",
       "listen": "better",
       "next": "c08"
     },
     "c08": {
       "type": "narration",
-      "text": "下午，新船滑下水，穩穩浮在碼頭邊。船尾刻著三個字：「熱湯號」。瑪莎說，哪有人給船取這種名字。她走回旅店，一路回頭看了三次。",
+      "text": "下午，新船滑進水裡，穩穩浮在碼頭邊。安諾在船尾刻了三個字：「熱湯號」。瑪莎說，哪有人給船取這種名字！可是她走回旅店的路上，一共回頭看了三次。",
       "en": "The new boat is on the water. Its name is Hot Soup. Martha looks back three times.",
       "next": "e01"
     },
@@ -306,6 +306,12 @@
       "type": "ending",
       "endingId": "last-nail",
       "title": "最後一根釘子",
+      "thought": {
+        "saw": "船做好了，歐文師傅卻說還差一根釘子。",
+        "guessed": "安諾以為是他釘得不好，師傅才不肯賣。",
+        "but": "可是簿子上寫著，他釘得比師傅還直，三百根也沒有少。",
+        "so": "師傅在等安諾回家說他要出海。最後一根釘子，要由等他的人來釘。"
+      },
       "rewards": [
         {
           "kind": "coins",

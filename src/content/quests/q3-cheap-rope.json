@@ -10,7 +10,7 @@
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "丹尼",
-  "note": "漁夫丹尼買了比較便宜的繩子，才曬過一次，全家的褲子就上了天。他要退貨，芬恩說早就講過了。",
+  "note": "漁夫丹尼買了比較便宜的繩子，才晒過一次衣服，全家的褲子就被拉到半空中。他要退貨，芬恩卻說早就跟他講過了。",
   "needs": [
     "done:ch-g3-harbor-bowl"
   ],
@@ -34,7 +34,7 @@
     {
       "object": "q37-danny",
       "at": "c01",
-      "objective": "回到補網人家的西邊，幫丹尼重新綁晒衣繩"
+      "objective": "回到補網人家的西邊，幫丹尼重新綁好晒衣繩"
     }
   ],
   "adds": [
@@ -52,7 +52,7 @@
         1
       ],
       "talk": [
-        "一條新繩子，繃在兩根木柱中間。你用手指彈一下，它「咚」的一聲，跟琴弦差不多緊。"
+        "一條新繩子綁在兩根木柱中間，繃得好緊。你用手指彈一下，它「咚」的一聲，像琴弦。"
       ]
     },
     {
@@ -65,8 +65,8 @@
         7
       ],
       "talk": [
-        "我會說海語。“Yes.” 你看，會了吧。",
-        "我家一共六口人，六條褲子。今天六口人都在家。"
+        "我會說海語喔。“Yes.” 你看，我會吧！",
+        "我們家一共六口人，六條褲子。褲子都掛在上面，所以今天六口人都在家。"
       ]
     }
   ],
@@ -74,37 +74,37 @@
     {
       "object": "q37-line",
       "talk": [
-        "繩子中間垂下來一點，褲子伸手就拿得到。旁邊釘著一塊木片，畫著一只水盆、一個太陽、一把剪刀，照順序排好。"
+        "這次繩子綁得比較鬆，褲子伸手就拿得到。旁邊釘著一塊木片，照順序畫著一個水盆、一個太陽、一把剪刀。"
       ]
     },
     {
       "object": "q37-danny",
       "talk": [
-        "“First, wash it. Then, dry it. Last, cut it.” 我現在不只會說 “Yes.” 了。",
-        "以後看見便宜的，我會先問一聲：“Why?” 問完了，有時候還是買。"
+        "“First, wash it. Then, dry it. Last, cut it.” 我現在會說好多海語，不只會 “Yes.” 了。",
+        "以後看見便宜的東西，我會先問一聲：“Why?” 問完了，有時候還是會買。"
       ]
     },
     {
       "object": "finn",
       "ending": "one-coin-back",
       "talk": [
-        "“Tell me why it is cheap.” 客人說得出來，我才賣。昨天有人說了三次才說對，我們都很高興。",
-        "那一枚退得好。我母親說過，賣東西的人，耳朵要比嘴巴大。"
+        "“Tell me why it is cheap.” 客人說得出這捆為什麼便宜，我才賣。昨天有人說了三次才說對，我們都很高興。",
+        "我退給丹尼一枚，退得很對。我母親說過，賣東西的人不能只顧著講，還要聽客人懂了沒有。"
       ]
     },
     {
       "object": "finn",
       "ending": "good-rope-now",
       "talk": [
-        "“Tell me why it is cheap.” 客人說得出來，我才賣。昨天有人說了三次才說對，我們都很高興。",
-        "丹尼那條繩子，現在又好又結實。有人出七枚跟他買，他說：“No, no, no.” 原來他也會這一句。"
+        "“Tell me why it is cheap.” 客人說得出這捆為什麼便宜，我才賣。昨天有人說了三次才說對，我們都很高興。",
+        "丹尼那條繩子，現在又好又結實。有人出七枚要跟他買，他說：“No, no, no.” 原來他也會這一句！"
       ]
     }
   ],
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "六條褲子排成一排，在比你頭頂還高的地方踢腿。風一吹，左腳，右腳，左腳，右腳，誰也沒有踢錯。最小的那一條，踢得最用力。",
+      "text": "補網人家的西邊綁著一條晒衣繩，上面晾著六條褲子，比你的頭頂還高。風一吹，褲管就踢來踢去，左腳，右腳，左腳，右腳。最小的那一條踢得最用力。",
       "en": "Six pairs of pants are up in the air. The wind blows. They kick! Left, right, left, right!",
       "listen": "kick",
       "next": "a02"
@@ -112,27 +112,27 @@
     "a02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "裡面沒有人。",
+      "text": "好多褲子在跳舞！可是裡面都沒有人。",
       "en": "There's nobody in them.",
       "next": "a03"
     },
     "a03": {
       "type": "line",
       "speaker": "man",
-      "text": "別看了，那是我家的！全家的！我爺爺的也在上面！",
+      "text": "不要看啦，那是我們家的！全家的褲子都在上面，連我爺爺的也在！太高了，我拿不到！",
       "en": "Don't look! They are ours. Even Grandpa's!",
       "next": "a04"
     },
     "a04": {
       "type": "narration",
-      "text": "說話的年輕漁夫叫丹尼，身上圍著一條毯子，底下露出兩截凍紅的小腿。家裡還有五個人，也是一人圍一條毯子，今天全都出不了門。",
+      "text": "說話的是年輕的漁夫丹尼。他身上圍著一條毯子，底下露出兩截凍紅的小腿。家裡還有五個人，也都圍著毯子。沒有褲子穿，今天誰也不能出門。",
       "en": "This is Danny. He has a blanket on. His family has blankets, too. No pants, no going out!",
       "listen": "blanket",
       "next": "a05"
     },
     "a05": {
       "type": "narration",
-      "text": "希爾薇忍著笑，拿起長長的晒衣竿，一條一條替他挑下來。丹尼躲到木柱後面穿好褲子，走出來的時候，下巴抬高了，聲音也大了。",
+      "text": "希爾薇忍著笑，拿起長長的晒衣竿，把褲子一條一條挑下來。丹尼躲到木柱後面穿好褲子，走出來的時候，說話就大聲多了。",
       "en": "Sylvie takes the pants down with a long stick. Danny puts his pants on. Now he can stand up.",
       "listen": "long",
       "next": "a06"
@@ -140,27 +140,27 @@
     "a06": {
       "type": "line",
       "speaker": "man",
-      "text": "這繩子有鬼！早上掛的時候，伸手就搆得到。",
+      "text": "謝謝你們！都怪這條新繩子！我早上掛褲子的時候，伸手就碰得到它。",
       "en": "This rope is bad! I could touch it this morning.",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "man",
-      "text": "晒著晒著，它自己變短，把褲子全拉上去了！",
+      "text": "沒想到晒著晒著，它自己變短，越繃越高，就把褲子全拉上去了！",
       "en": "It got short! It took our pants up!",
       "next": "a08"
     },
     "a08": {
       "type": "narration",
-      "text": "繩子的兩頭都綁得死緊。丹尼說，買的那天他一步一步量過，剛好二十步。現在他用一樣大的步子，從這一頭再走到那一頭。十七，十八，十九。沒有了。",
+      "text": "繩子的兩頭都綁得緊緊的。丹尼說，剛買來的時候，他沿著繩子走過，剛好二十步。現在他用一樣大的步子再走一次。十七，十八，十九……才十九步就走完了。",
       "en": "The rope was twenty steps long. Danny walks along it again. Seventeen, eighteen, nineteen. No more!",
       "listen": "nineteen",
       "next": "a09"
     },
     "a09": {
       "type": "choice",
-      "prompt": "一樣的腳，一樣的步子，繩子從二十步變成十九步。這中間，它碰到了什麼？",
+      "prompt": "一樣的步子，繩子卻從二十步變成十九步。這中間，它碰到了什麼？",
       "options": [
         {
           "text": "剪刀，被剪掉了一段",
@@ -186,21 +186,21 @@
     "a10b": {
       "type": "line",
       "speaker": "man",
-      "text": "對，褲子剛洗好，還在滴水。可是水又不會咬繩子！",
+      "text": "對，褲子剛洗好，還在滴水，後來就出太陽了。可是水又不會咬繩子，它怎麼會變短呢？",
       "en": "Yes, the pants were wet. But water can't bite a rope!",
       "next": "a11"
     },
     "a10c": {
       "type": "line",
       "speaker": "man",
-      "text": "舊繩子天天吹風，也沒有變短。今天只多掛了溼褲子。",
+      "text": "不會吧，我的舊繩子天天吹風，也沒有變短。跟平常不一樣的，只有今天掛了溼褲子。",
       "en": "My old rope is fine in the wind. But the pants were wet.",
       "next": "a11"
     },
     "a11": {
       "type": "line",
       "speaker": "man",
-      "text": "我跟芬恩買的，六枚。旁邊那一捆要九枚。我還以為我賺到了！",
+      "text": "這條繩子是跟賣貨的芬恩買的，六枚銅幣。旁邊那一捆要九枚，我還以為我賺到了呢！",
       "en": "I got it from Finn. It was cheap. Only six coins!",
       "listen": "cheap",
       "next": "a12"
@@ -208,28 +208,28 @@
     "a12": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "他賣你的時候，說了什麼？",
+      "text": "芬恩賣你繩子的時候，有沒有說要怎麼用？",
       "en": "What did Finn say to you?",
       "next": "a13"
     },
     "a13": {
       "type": "line",
       "speaker": "man",
-      "text": "說了好長一串，全是海語。我聽不懂，就一直點頭。",
+      "text": "他說了好長一串，可是全是海語。我聽不懂，又不好意思問，就一直點頭。",
       "en": "He said a lot. What was it? I just said yes.",
       "next": "a14"
     },
     "a14": {
       "type": "line",
       "speaker": "man",
-      "text": "他還給了我一張標籤，我放在褲子口袋裡……糟了。",
+      "text": "他還給了我一張標籤，我放在褲子口袋裡……糟了，褲子洗過了！",
       "en": "He gave me a paper. It is in my pants. Oh no.",
       "listen": "paper",
       "next": "a15"
     },
     "a15": {
       "type": "narration",
-      "text": "丹尼從口袋裡掏出一團東西。它跟著褲子一起洗過，又一起晒過，現在硬得可以當餅乾。他小心地攤開，羊皮紙裂成了五片，字還在。",
+      "text": "丹尼從口袋裡掏出一團東西。那張標籤跟著褲子一起洗過，又一起晒過，變得跟餅乾一樣硬。他小心地攤開，羊皮紙裂成了五片，還好字都在。",
       "en": "The paper was in the wash! Now it is in five pieces. But you can read it.",
       "listen": "read",
       "next": "m01"
@@ -252,7 +252,7 @@
     "a16": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "溼繩子會變短，要先洗，再晒，最後才能剪。他寫得很清楚。",
+      "text": "標籤上寫，溼繩子會變短。所以新繩子要先洗，再晒乾，最後才能剪。芬恩都寫清楚了。",
       "en": "Wash it, dry it, then cut it. He wrote it here.",
       "listen": "wash",
       "next": "a17"
@@ -260,14 +260,14 @@
     "a17": {
       "type": "line",
       "speaker": "dragon",
-      "text": "寫得很清楚。可是寫在褲子裡。",
+      "text": "他寫得很清楚，可是標籤一直放在褲子裡，沒有人看！",
       "en": "Yes. But it was in the pants.",
       "next": "a18"
     },
     "a18": {
       "type": "line",
       "speaker": "man",
-      "text": "我又看不懂！我要退貨。你們陪我去，他一急就講海語，我聽不來。",
+      "text": "可是我又看不懂海語！便宜的繩子果然不好，我要退給他。你們陪我去好不好？他一急就講海語，我一句也聽不懂。",
       "en": "I want my coins back! Come with me. Please help me.",
       "listen": "help",
       "next": "b01"
@@ -275,21 +275,21 @@
     "b01": {
       "type": "line",
       "speaker": "finn",
-      "text": "“I told him!” 我跟他說過了！五天前就說過了！",
+      "text": "“I told him!” 我跟他說過了！五天前他來買的時候，我就說過了！",
       "en": "I told him! I told him!",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "finn",
-      "text": "“First, wash it. Then, dry it. Last, cut it.” 我還比給他看！",
+      "text": "“First, wash it. Then, dry it. Last, cut it.” 先洗，再晒乾，最後才剪。我還用手比給他看！",
       "en": "First, wash it. Then, dry it. Last, cut it.",
       "listen": "dry",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
-      "text": "芬恩又比了一次。兩隻手搓一搓，抖一抖，兩根手指頭再喀嚓一下。丹尼看著那雙手，嘴巴越張越大，忘了合起來。",
+      "text": "芬恩又比了一次：兩隻手搓一搓，抖一抖，再伸出兩根手指頭，喀嚓一下。丹尼看著那雙手，嘴巴越張越大，好像想起來了。",
       "en": "Finn shows it with his hands. Danny looks at them. Oh, no!",
       "listen": "hands",
       "next": "b04"
@@ -297,7 +297,7 @@
     "b04": {
       "type": "line",
       "speaker": "man",
-      "text": "那個我記得！我以為你叫我回家洗衣服！",
+      "text": "這個我記得！搓一搓，抖一抖……我以為你叫我回家洗衣服！",
       "en": "I thought you said, wash your clothes!",
       "listen": "clothes",
       "next": "b05"
@@ -305,13 +305,13 @@
     "b05": {
       "type": "line",
       "speaker": "man",
-      "text": "我真的回家洗了。等到今天出太陽，六條褲子全洗了。",
+      "text": "所以我真的回家洗了！等到今天出太陽，我就把全家六條褲子都洗了，掛在新繩子上。",
       "en": "So I did. Today I washed six pairs of pants.",
       "next": "b06"
     },
     "b06": {
       "type": "narration",
-      "text": "大家都轉過頭，往北邊看。這麼一來，溼淋淋的褲子掛上新繩子，水滴進繩子裡，太陽再一晒……幼龍摀住嘴巴，笑聲從鼻孔跑了出來。",
+      "text": "這下大家都懂了。褲子溼淋淋的，水滴到新繩子上，太陽再一晒，繩子就變短了。幼龍趕快摀住嘴巴，笑聲還是從鼻孔跑了出來。",
       "en": "Wet pants on a new rope. Then the sun. Now you know! The dragon laughs.",
       "listen": "sun",
       "next": "b07"
@@ -319,21 +319,21 @@
     "b07": {
       "type": "line",
       "speaker": "finn",
-      "text": "“But you said yes!” 那天客人多，我一急全講海語。你也一直說 yes 啊！",
+      "text": "“But you said yes!” 那天客人多，我一急，就全講海語。可是你一直說 yes，我以為你都聽懂了！",
       "en": "But you said yes!",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "man",
-      "text": "我說 yes，是因為我只會這一個字！",
+      "text": "我說 yes，是因為海語我只會這一個字！",
       "en": "I said yes. It is my only word!",
       "listen": "only",
       "next": "b09"
     },
     "b09": {
       "type": "choice",
-      "prompt": "丹尼想問，這兩捆繩子到底差在哪裡。這一次他要自己用海語問。你教他哪一句？",
+      "prompt": "丹尼想知道，便宜的繩子和貴的繩子到底差在哪裡。這一次，他要自己用海語問。你教他哪一句？",
       "options": [
         {
           "text": "“How much is it?”",
@@ -352,14 +352,14 @@
     "b10a": {
       "type": "line",
       "speaker": "finn",
-      "text": "“Six coins.” 多少錢，你早就知道了。你沒問過我的，是為什麼。",
+      "text": "“Six coins.” 六枚啊。多少錢，你早就知道了。你沒問過我的，是它為什麼便宜。",
       "en": "Six coins. You know that. Ask me why!",
       "next": "b11"
     },
     "b10b": {
       "type": "line",
       "speaker": "finn",
-      "text": "“Good question!” 問得好！五天前，你要是這樣問我就好了。",
+      "text": "“Good question!” 問得好！五天前你要是這樣問我，就不會弄錯了。來，我給你看。",
       "en": "Good question! Come and see.",
       "listen": "question",
       "next": "b11"
@@ -367,13 +367,13 @@
     "b10c": {
       "type": "line",
       "speaker": "finn",
-      "text": "“Both?” 兩捆都買？你一捆都要退了。該問的是為什麼。",
+      "text": "“Both?” 兩捆都買？你手上這捆都要退了耶！你該問我的，是這一捆為什麼便宜。",
       "en": "Both? No, no. Ask me why this one is cheap!",
       "next": "b11"
     },
     "b11": {
       "type": "narration",
-      "text": "芬恩翻開帳本。兩捆繩子並排放在貨架上，靠左的一捆摸起來緊緊的，靠右的一捆蓬蓬的，還聞得到草的味道。",
+      "text": "芬恩把兩捆繩子並排放在貨架上，要你們摸摸看。靠左的一捆緊緊的；靠右的一捆蓬蓬的，還聞得到草的味道，丹尼買的就是這種。他又翻開帳本，請你念給大家聽。",
       "en": "Finn opens his book. There are two ropes here. One is hard. One is soft.",
       "listen": "soft",
       "next": "p01"
@@ -450,7 +450,7 @@
     },
     "b12": {
       "type": "narration",
-      "text": "你把帳本念完了。芬恩沒有說話，拿起筆，在「一定是聽懂了」上面畫了一條線。畫完，又描粗了一點。",
+      "text": "你把帳本念完了。芬恩聽到最後一行，臉都紅了。他拿起筆，把「一定是聽懂了」畫掉，畫完又描粗了一點。",
       "en": "You read the book out loud. Finn takes his pen. He puts a line on the last part.",
       "listen": "pen",
       "next": "b13"
@@ -458,7 +458,7 @@
     "b13": {
       "type": "line",
       "speaker": "finn",
-      "text": "“I said it. But he did not get it.” 我說了，他沒聽懂。這樣不算。",
+      "text": "“I said it. But he did not get it.” 我說了，可是他沒聽懂。母親教過我，這樣不算說清楚。是我不對。",
       "en": "I said it. But he did not get it. That's not good.",
       "listen": "said",
       "next": "b14"
@@ -466,7 +466,7 @@
     "b14": {
       "type": "line",
       "speaker": "man",
-      "text": "我也不對。聽不懂還一直點頭。便宜三枚，我也沒問為什麼。",
+      "text": "我也不對。我聽不懂，還一直點頭。繩子便宜三枚，我也沒問為什麼。",
       "en": "I was wrong, too. I didn't ask why.",
       "listen": "why",
       "next": "b15"
@@ -474,31 +474,31 @@
     "b15": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那條繩子，明天會不會變得更短？",
+      "text": "那條繩子，明天會不會又變得更短？",
       "en": "Will the rope get short again?",
       "next": "b16"
     },
     "b16": {
       "type": "line",
       "speaker": "finn",
-      "text": "“Not much.” 差不多就這樣了。洗過，晒過，它現在跟九枚的一樣耐用，只少一步。",
+      "text": "“Not much.” 不太會了。它洗過也晒過，已經縮好了。現在它跟九枚的一樣好用，只是短了一步。",
       "en": "Not much. Now it is a good rope.",
       "listen": "much",
       "next": "b17"
     },
     "b17": {
       "type": "narration",
-      "text": "丹尼聽完，把繩子的事又想了一遍，慢慢伸手護住錢袋。芬恩也看了看那捆九枚的繩子。兩個人都不說話，等著你開口。",
+      "text": "丹尼覺得繩子變好用了，又有點捨不得退。芬恩也在想，該不該退他錢。兩個人你看我，我看你，最後一起轉過頭來問你。",
       "en": "Danny looks at Finn. Finn looks at Danny. They look at you. What is a good price?",
       "listen": "price",
       "next": "b18"
     },
     "b18": {
       "type": "choice",
-      "prompt": "洗過、晒過的繩子變好了，可是短了一步。丹尼該付多少才公道？",
+      "prompt": "繩子洗過、晒過，變好了，可是短了一步。你覺得丹尼該付多少才公道？",
       "options": [
         {
-          "text": "五枚。沒講清楚，短掉的一步退一枚",
+          "text": "五枚。芬恩沒講清楚，短掉的一步退一枚",
           "next": "b19a",
           "effects": [
             {
@@ -522,7 +522,7 @@
     "b19a": {
       "type": "line",
       "speaker": "finn",
-      "text": "“One coin back.” 好，退一枚。這一枚，是我少問的那一句。",
+      "text": "“One coin back.” 好，我退他一枚。那天我應該多問他一句：「你聽懂了嗎？」",
       "en": "One coin back. I am sorry.",
       "listen": "sorry",
       "next": "b20a"
@@ -530,7 +530,7 @@
     "b20a": {
       "type": "line",
       "speaker": "man",
-      "text": "那我也不退貨了。五枚買一條已經縮過的好繩子，公道。",
+      "text": "那我也不退貨了。五枚買一條已經縮好的繩子，很公道。",
       "en": "OK. I'll keep the rope. Five coins is good.",
       "listen": "keep",
       "next": "c01"
@@ -538,28 +538,28 @@
     "b19b": {
       "type": "line",
       "speaker": "man",
-      "text": "六枚就六枚。繩子是我自己洗好的，我捨不得退了。",
+      "text": "好，六枚就六枚。繩子是我自己洗好、晒好的，我也捨不得退了。",
       "en": "Six is fine. I washed it. It's my rope now!",
       "next": "b20b"
     },
     "b20b": {
       "type": "line",
       "speaker": "finn",
-      "text": "“Then I will teach you ten words.” 那我教你十個海語，不收錢。",
+      "text": "“Then I will teach you ten words.” 那我教你十個海語的字，不收錢。下次你就聽得懂了！",
       "en": "Then I will teach you ten words. No coins!",
       "listen": "teach",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "這一次，丹尼把繩子綁得比早上低，中間也不繃那麼緊。他掛上自己的一隻襪子，叫最小的孩子站在地上試試。小手一抬，剛好摸到襪子尖。",
+      "text": "回到晒衣的地方，丹尼把繩子綁得比早上低，中間也鬆一點。他先掛上自己的一隻襪子，叫最小的孩子來試試。孩子一伸手，剛好摸到襪子尖。",
       "en": "Danny puts up the rope again. This time, it is low. He puts a sock on it. His little boy can touch it.",
       "listen": "low",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
-      "text": "芬恩也來了，在旁邊的木柱上釘了一塊木片。他畫了一只水盆、一個太陽、一把剪刀，畫完，拍拍丹尼的肩膀，要他指著圖說一遍。",
+      "text": "芬恩也來了，在旁邊的木柱上釘了一塊木片，照順序畫了一個水盆、一個太陽、一把剪刀。畫完，他拍拍丹尼的肩膀，要丹尼指著圖，用海語說一遍。",
       "en": "Finn makes a sign. He draws three pictures. Now you say it, he tells Danny.",
       "listen": "draws",
       "next": "c03"
@@ -575,14 +575,14 @@
     "c04": {
       "type": "line",
       "speaker": "finn",
-      "text": "“Yes!” 這一個 yes，是真的。",
+      "text": "“Yes!” 說對了！這一次你是真的懂了，不是只會說 yes！",
       "en": "Yes! That's a real yes!",
       "listen": "real",
       "next": "c05"
     },
     "c05": {
       "type": "narration",
-      "text": "坡上有人喊他。丹尼的太太提著籃子走下來，遞給他一籃溼襪子，問他昨天答應要刷的鍋子，刷好了沒有。丹尼笑得好開心，一直點頭。",
+      "text": "坡上有人喊丹尼，是他太太。她提著一籃溼襪子走下來，問丹尼昨天答應要刷的鍋子，刷好了沒有。丹尼不敢說沒有，就笑咪咪地一直點頭。",
       "en": "Danny's wife is here. Did you wash the pots? she asks. Danny smiles.",
       "listen": "wife",
       "next": "c06"
@@ -597,7 +597,7 @@
     "c07": {
       "type": "line",
       "speaker": "woman",
-      "text": "點頭不算。鍋子在哪裡，你自己說一遍。",
+      "text": "只會說 yes 不算！那你說說看，鍋子現在在哪裡？",
       "en": "That is not an answer. Where are the pots?",
       "listen": "answer",
       "next": "c08"
@@ -614,6 +614,12 @@
       "type": "ending",
       "endingId": "one-coin-back",
       "title": "退回來的一枚",
+      "thought": {
+        "saw": "新繩子晒了一次褲子，就從二十步變成十九步。",
+        "guessed": "便宜的繩子果然不好，丹尼要拿去退。",
+        "but": "可是九枚的那一捆也縮過，只是賣的人先幫忙洗好、晒好了。",
+        "so": "便宜是因為有事要自己做。芬恩說了，丹尼卻沒聽懂，兩個人都有責任。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -629,6 +635,12 @@
       "type": "ending",
       "endingId": "good-rope-now",
       "title": "越洗越好的繩子",
+      "thought": {
+        "saw": "新繩子晒了一次褲子，就從二十步變成十九步。",
+        "guessed": "便宜的繩子果然不好，丹尼要拿去退。",
+        "but": "可是九枚的那一捆也縮過，只是賣的人先幫忙洗好、晒好了。",
+        "so": "丹尼已經自己洗好、晒好了，便宜的繩子就變得跟貴的一樣好用。"
+      },
       "rewards": [
         {
           "kind": "coins",

@@ -11,7 +11,7 @@
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "歐文",
-  "note": "歐文每做好一條船，就往罐子裡放一枚銅幣。四十一條船，罐子裡卻有六十三枚。多出來的是誰的？",
+  "note": "歐文每做好一條船，就往罐子裡放一枚銅幣。他做了四十一條船，罐子裡卻有六十三枚。多出來的是誰的？",
   "needs": [
     "done:ch-g3-harbor-bowl"
   ],
@@ -36,7 +36,7 @@
     {
       "object": "owen",
       "at": "c01",
-      "objective": "跟泰德回船匠棚，去找那只罐子"
+      "objective": "泰德還差一枚銅幣。陪他回船匠棚，去找那個罐子"
     }
   ],
   "adds": [
@@ -51,8 +51,8 @@
       ],
       "room": "shed-hall",
       "talk": [
-        "罐子上刻著一行字：「給下一個來借錢的人」。罐口很寬，伸得進一隻大人的手。",
-        "罐子旁邊放著一小截炭筆，和一疊裁好的紙。沒有椅子，也沒有人看著。"
+        "罐子上刻著一行字：「給下一個來借錢的人」。罐口做得很寬，大人的手也伸得進去。",
+        "罐子旁邊放著一小截炭筆，和一疊裁好的紙，是給人寫借條用的。沒有人在旁邊看著。"
       ]
     }
   ],
@@ -60,38 +60,38 @@
     {
       "object": "owen",
       "talk": [
-        "我不數罐子了。有人勸過我，數了會睡不著。他說得對。",
-        "以後放銅幣，我也要咳嗽兩聲。這是規矩。"
+        "我不再數罐子裡的錢了。有張借條上寫，數了會睡不著，他說得對。",
+        "以後我放銅幣進去，也要先咳嗽兩聲。大家都是這樣做的。"
       ]
     },
     {
       "object": "jar-notes",
       "ending": "bottom-of-jar",
       "talk": [
-        "罐子上刻著：「給下一個來借錢的人」。手伸到最底下，會摸到一張折成四折的舊紙，四個角都摸軟了。",
-        "罐子旁邊多了一條紅色的毛線，綁著那截炭筆，免得它滾到地上。那是泰德的女兒綁的。"
+        "罐子上刻著：「給下一個來借錢的人」。手伸到最底下，會摸到一張折成四折的舊紙，那是歐文二十歲寫的借條。",
+        "有人用一條紅色的毛線把炭筆綁在罐子上，免得它滾到地上。那是泰德的女兒綁的。"
       ]
     },
     {
       "object": "jar-notes",
       "ending": "on-the-wall",
       "talk": [
-        "罐子上刻著：「給下一個來借錢的人」。旁邊的牆上貼著一張發黃的借條，字歪歪的。有人在底下用炭筆加了一句：「我的更醜。」",
-        "罐子旁邊多了一條紅色的毛線，綁著那截炭筆，免得它滾到地上。那是泰德的女兒綁的。"
+        "罐子旁邊的牆上貼著一張發黃的借條，是歐文二十歲寫的，字歪歪的。有人在底下用炭筆加了一句：「我的更醜。」",
+        "有人用一條紅色的毛線把炭筆綁在罐子上，免得它滾到地上。那是泰德的女兒綁的。"
       ]
     },
     {
       "object": "finn",
       "talk": [
-        "“Good rope, good price!” 泰德逢人就說，我的繩子中間和外面一樣好。",
-        "“Look inside first.” 現在每個客人都先把繩子拉開來看。我也先拉開來看。"
+        "“Good rope, good price!” 我的繩子又好又公道！泰德現在見到人就說，我的繩子連中間都是好的。",
+        "“Look inside first.” 先看看裡面！現在每個客人都會把繩子拉開來看，我自己也會先檢查。"
       ]
     }
   ],
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "工作檯上，銅幣排成一排一排，一排十枚。歐文數到最後，排好了六排，還剩三枚。他把三枚推進去，又撥出來，全部打亂，從頭再排一次。旁邊的罐子裡，一枚也不剩了。",
+      "text": "老船匠歐文坐在工作檯前面數銅幣，十枚排成一排。他排好了六排，還剩三枚。他皺起眉頭，把銅幣全部打亂，又從頭再排一次。旁邊放著一個空罐子，銅幣都是從裡面倒出來的。",
       "en": "Owen counts his coins. He makes six rows of ten. Three coins are left. He starts again.",
       "listen": "coins",
       "next": "a02"
@@ -100,20 +100,20 @@
       "type": "line",
       "speaker": "shipwright",
       "expr": "sad",
-      "text": "六十三。又是六十三！我從天亮數到現在。",
+      "text": "又是六十三枚！我從天亮數到現在，怎麼數都是六十三枚。",
       "en": "Sixty-three. Sixty-three again! I started this morning.",
       "next": "a03"
     },
     "a03": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "我做好一條船，就往罐子裡放一枚。一條船一枚，從來沒有亂過。",
+      "text": "不對啊。我每做好一條船，才往罐子裡放一枚。有幾條船，就應該有幾枚銅幣。",
       "en": "One boat, one coin. I put it in the jar.",
       "next": "a04"
     },
     "a04": {
       "type": "narration",
-      "text": "你抬頭看牆上的刻痕。一道，就是一條船。你從左邊數到右邊，一共四十一道。工作檯上的銅幣，卻有六十三枚。",
+      "text": "歐文做過幾條船呢？他每做好一條，就在牆上刻一道。你從左邊數到右邊，一共四十一道。可是工作檯上的銅幣，有六十三枚。",
       "en": "You look at the wall. One line is one boat. There are forty-one lines.",
       "listen": "wall",
       "next": "a05"
@@ -139,35 +139,35 @@
     "a06a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "四十一加十八，是五十九，還少一點。再加四，多了二十二枚。",
+      "text": "再算一次看看。四十一加十八，才五十九，還少四枚。所以是多了二十二枚。",
       "en": "Not yet. It is twenty-two.",
       "next": "a07"
     },
     "a06b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "六十三拿走四十一，剩二十二。多了二十二枚。",
+      "text": "對。六十三減掉四十一，剩下二十二。多了二十二枚。",
       "en": "Yes. Twenty-two more.",
       "next": "a07"
     },
     "a06c": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "那是加在一起了。六十三拿走四十一，剩二十二枚。",
+      "text": "你把它們加在一起了，要用減的。六十三減掉四十一，剩下二十二枚。",
       "en": "No. Take away forty-one. It is twenty-two.",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "少了，是有人拿走。多了呢？多了是誰的？",
+      "text": "如果錢變少了，那是有人拿走。可是現在是變多了！多出來的二十二枚，到底是誰的？",
       "en": "Twenty-two more! Whose coins are these?",
       "next": "a08"
     },
     "a08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "我的。",
+      "text": "是我的！",
       "en": "Mine.",
       "next": "a09"
     },
@@ -180,7 +180,7 @@
     },
     "a10": {
       "type": "narration",
-      "text": "幼龍把爪子收回去。罐子的肚子上刻著一行字，被摸得淺淺的：「給下一個來借錢的人」。罐口做得好寬，伸得進一隻大人的手。",
+      "text": "幼龍趕快把爪子收回去。希爾薇看看那個空罐子，罐口做得好寬，大人的手也伸得進去。罐子上刻著一行字：「給下一個來借錢的人」。",
       "en": "There are words on the jar. They say, For the next person who needs money.",
       "listen": "next",
       "next": "a11"
@@ -188,27 +188,27 @@
     "a11": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "有人來借過錢？",
+      "text": "歐文師傅，所以有人會來跟您借這罐子裡的錢？",
       "en": "Do people borrow from this jar?",
       "next": "a12"
     },
     "a12": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "急著用錢的，自己拿，自己寫借條。還的時候，自己放回去。",
+      "text": "對。誰急著用錢，就自己從罐子裡拿，自己寫一張借條。等有錢了，再自己放回去。",
       "en": "They take the money. They write a note. Later, they bring it back.",
       "next": "a13"
     },
     "a13": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "我都背過身去，不看。看了，人家會不好意思。",
+      "text": "他們來拿錢、還錢的時候，我都轉過身去，不看他們。我怕一直看，人家會不好意思。",
       "en": "I never look. I turn around.",
       "next": "a14"
     },
     "a14": {
       "type": "narration",
-      "text": "你往罐子裡看。底下還有一疊紙條，有大有小，有的沾著魚鱗，有的寫在麵粉袋剪下來的布上。你一張一張數，二十一張，每一張都寫著「還了」。",
+      "text": "難怪他不知道錢是誰放的。你往罐子裡看，底下還有一疊借條，有的沾著魚鱗，有的寫在麵粉袋剪下來的布上。你數了數，一共二十一張，每一張都寫著「還了」。",
       "en": "There are notes in the jar, too. You count them. There are twenty-one. Everyone paid it back.",
       "listen": "notes",
       "next": "p01"
@@ -216,7 +216,7 @@
     "p01": {
       "type": "passage",
       "title": "罐子裡的借條",
-      "text": "【第三張】\n借八枚。孩子發燒，要請大夫來看。\n還了，八枚。孩子今天把一整碗放涼的粥打翻在我頭上。他好了。\n\n【第七張】\n借三枚，買釘子。\n還了，三枚。罐子拿起來重了一點點，不關我的事。\n\n【第十二張】\n借二十枚。羊走丟了，要買一頭新的。\n二十枚，沒有用到，放回去了。羊自己回家了，還帶了別人家的羊。\n又：我今天再去了一次船匠棚。不是要借。只是路過。\n\n【第十六張】\n借五枚。過年想送太太一雙手套。\n還了，五枚。歐文師傅，您的罐子太空了，東西放進去，聲音好大。我只好咳嗽了兩聲。您應該沒有聽見吧？\n\n【第二十一張】\n借十五枚。船槳斷了。\n還了，十五枚。\n請不要數罐子裡的錢。數了會睡不著。",
+      "text": "【第三張】\n借八枚。孩子發燒，要請大夫來看。\n還了，八枚。孩子今天把一整碗放涼的粥打翻在我頭上。他好了。\n\n【第七張】\n借三枚，買釘子。\n還了，三枚。罐子拿起來重了一點點，不關我的事。\n\n【第十二張】\n借二十枚。羊走丟了，要買一頭新的。\n二十枚，沒有用到，放回去了。羊自己回家了，還帶了別人家的羊。\n對了，我今天又去了一次船匠棚。不是要借。只是路過。\n\n【第十六張】\n借五枚。過年想送太太一雙手套。\n還了，五枚。歐文師傅，您的罐子太空了，東西放進去，聲音好大。我只好咳嗽了兩聲。您應該沒有聽見吧？\n\n【第二十一張】\n借十五枚。船槳斷了。\n還了，十五枚。\n請不要數罐子裡的錢。數了會睡不著。",
       "glossary": [
         {
           "word": "大夫",
@@ -274,24 +274,24 @@
           "choices": [
             "數錢很累，應該早點睡",
             "罐子裡的錢已經不夠了",
-            "別追問了，多的就收下",
+            "不要再問，多的就收下",
             "數錢的聲音會吵到鄰居"
           ],
           "answer": 2,
-          "explanation": "他知道數了就會發現錢變多，歐文會一直想那是誰的。他請歐文不要數，就是希望別再追問。"
+          "explanation": "他知道數了就會發現錢變多，歐文會一直想那是誰的。他請歐文不要數，就是希望他不要再問了。"
         }
       ],
       "next": "a15"
     },
     "a15": {
       "type": "narration",
-      "text": "歐文把二十一張借條看了一遍，又看了一遍。他拿起圍裙角，擦了擦眼鏡……他沒有戴眼鏡。他擦的是鼻子。「每個人都多放了一枚。」他說，「沒有一個人告訴我。」",
+      "text": "歐文把二十一張借條看了一遍，又看了一遍，鼻子都紅了。「原來他們來還錢的時候，每個人都多放了一枚。」他說，「可是沒有一個人告訴我。」",
       "en": "Owen reads all the notes. Everyone put in one more coin. No one told him.",
       "next": "a16"
     },
     "a16": {
       "type": "choice",
-      "prompt": "二十一張借條，一人多放一枚，就是二十一枚。可是多出來的是二十二枚。這是怎麼回事？",
+      "prompt": "二十一張借條，一個人多放一枚，就是二十一枚。可是多出來的有二十二枚。這是怎麼回事？",
       "options": [
         {
           "text": "還有一個人，借條不在罐子裡",
@@ -310,27 +310,27 @@
     "a17a": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "還有一個人？可是借條全在這裡了，我一張也沒有丟。",
+      "text": "你說還有一個人多放了一枚？可是借條全都在這裡了，我一張也沒有丟。",
       "en": "One more person? But all the notes are here.",
       "next": "a18"
     },
     "a17b": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "我數了七遍，連作夢都在數！……還有一個人，是誰呢？",
+      "text": "不會錯的，我數了七遍，連作夢都在數！……所以是還有一個人？會是誰呢？",
       "en": "I counted seven times! So there is one more person.",
       "next": "a18"
     },
     "a17c": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "也許吧。也可能還有一個人，借條不在這裡。會是誰呢？",
+      "text": "也許吧。不過，也可能還有一個人，他的借條不在這裡。會是誰呢？",
       "en": "Maybe. Or there is one more person. Who is it?",
       "next": "a18"
     },
     "a18": {
       "type": "narration",
-      "text": "碰的一聲，門被推開了。漁夫泰德站在門口喘氣，鞋帶沒有綁，手裡抓著一只扁扁的錢袋。「歐文師傅！我不是來借錢的！」他先說了這一句。",
+      "text": "碰！門被推開了，漁夫泰德衝了進來，喘得好厲害，連鞋帶都沒有綁。他手裡抓著一個錢袋，一進門就先說：「歐文師傅，我不是來借錢的！」",
       "en": "The door opens. It is Ted, a fisherman. I am not here for money, he says.",
       "listen": "door",
       "next": "a19"
@@ -339,7 +339,7 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "excited",
-      "text": "魚群來了！我要買四捆繩子，漲潮就走。誰替我看著芬恩？",
+      "text": "魚群來了！我要跟芬恩買四捆繩子，等一下漲潮就出海。誰可以陪我去？我最不會講價了！",
       "en": "The fish are here! I need rope. I must go tonight.",
       "listen": "rope",
       "next": "a20"
@@ -347,41 +347,41 @@
     "a20": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "你們陪他去。他一急，別人說多少，他就給多少。",
+      "text": "補頁人，你們陪他去吧。他一著急，別人說多少錢，他就給多少錢。",
       "en": "Go with him. He always pays too much.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "太陽離海面只剩兩根手指那麼寬。芬恩的貨架上掛著大船和大漁網才用的長纜繩，一捆放開來，能從碼頭一直拉到燈柱。泰德的兩隻腳換來換去，恨不得現在就跳上船。",
+      "text": "你們陪泰德跑到碼頭，太陽快下山了。芬恩的貨架上掛著大船用的長繩子，一捆放開來，可以從碼頭一直拉到燈柱。泰德急得兩隻腳換來換去，恨不得馬上跳上船。",
       "en": "The sun is low. Finn has big, long ropes. Ted cannot stand still.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "finn",
-      "text": "“One hundred and ten each!” 一捆一百一十枚。",
+      "text": "“One hundred and ten each!” 一捆一百一十枚！",
       "en": "One hundred and ten each!",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "sailor",
-      "text": "好！四捆！我買——",
+      "text": "好！我要四捆！我現在就買——",
       "en": "Okay! Four! I will take—",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "等一下。先看貨。",
+      "text": "等一下，泰德。先看看繩子好不好，再付錢。",
       "en": "Wait. Let us look first.",
       "listen": "look",
       "next": "b05"
     },
     "b05": {
       "type": "choice",
-      "prompt": "四捆繩子擺在你面前，外面都一樣漂亮。你要怎麼看？",
+      "prompt": "四捆繩子擺在你面前，從外面看都一樣漂亮。你要怎麼檢查？",
       "options": [
         {
           "text": "把每一捆拉開，看看中間",
@@ -395,13 +395,13 @@
     },
     "b06a": {
       "type": "narration",
-      "text": "外面那一圈乾乾淨淨。你剛要點頭，幼龍的爪子鉤到第三捆，繩子鬆開了，滾出來一大段毛毛的，有好幾股已經斷了。幼龍趕快把爪子藏到背後。",
+      "text": "外面那一圈乾乾淨淨。你剛要點頭，幼龍的爪子勾到第三捆，繩子鬆開了，中間露出一大段毛毛的，有好幾股已經斷了！幸好牠不小心勾到，不然就買到壞繩子了。",
       "en": "They look good outside. Then the dragon pulls one open. Oh no! It is broken inside.",
       "next": "b07"
     },
     "b06b": {
       "type": "narration",
-      "text": "第一捆，好的。第二捆，好的。拉開第三捆，最裡面有一段毛毛的，好幾股已經斷了。你把那一段舉高，泰德的腳終於不換來換去了。",
+      "text": "第一捆是好的，第二捆也是好的。拉開第三捆，最裡面有一段毛毛的，好幾股已經斷了！你把那一段舉高給泰德看。出海用到斷掉的繩子，很危險的。",
       "en": "The first one is good. The second one is good. The third one is broken inside!",
       "next": "b07"
     },
@@ -409,20 +409,20 @@
       "type": "line",
       "speaker": "finn",
       "expr": "surprised",
-      "text": "“Oh! I did not see it.” 我沒有看到。換一捆，對不起。",
+      "text": "“Oh! I did not see it.” 啊，我沒有看到裡面是壞的，對不起！我馬上換一捆給你。",
       "en": "Oh! I did not see it. I am sorry. Take a new one.",
       "next": "b08"
     },
     "b08": {
       "type": "narration",
-      "text": "芬恩換上一捆新的，自己先裡裡外外摸過一遍，才放在你面前。「“Now, the price.” 出個價吧。」他抱起手臂，眼睛卻在笑。做買賣，他就等著這一刻。",
+      "text": "芬恩換上一捆新的，自己先裡裡外外摸過一遍，才放在你面前。「“Now, the price.” 來，你也出個價吧。」他抱起手臂，眼睛卻在笑，因為他最喜歡跟客人講價了。",
       "en": "Finn checks a new rope. Now, the price, he says. He likes this part.",
       "listen": "price",
       "next": "b09"
     },
     "b09": {
       "type": "choice",
-      "prompt": "芬恩開價，一捆一百一十枚。你要替泰德說多少？",
+      "prompt": "芬恩開價，一捆一百一十枚。你要替泰德說多少才好？",
       "options": [
         {
           "text": "Fifty!（五十）",
@@ -441,28 +441,28 @@
     "b10a": {
       "type": "line",
       "speaker": "finn",
-      "text": "“You break my heart!” 我的心碎了。再說一次！",
+      "text": "“You break my heart!” 太低了，我的心都碎了！你再說一次！",
       "en": "Fifty? You break my heart! Say it again.",
       "next": "b09"
     },
     "b10b": {
       "type": "line",
       "speaker": "finn",
-      "text": "“Ninety is too low.” 九十太低了。九十八，怎麼樣？",
+      "text": "“Ninety is too low.” 九十有點太低了。九十八，怎麼樣？",
       "en": "Ninety is too low. How about ninety-eight?",
       "next": "b11"
     },
     "b10c": {
       "type": "line",
       "speaker": "finn",
-      "text": "“No, no!” 你要先說少一點！我教了你這麼久！",
+      "text": "“No, no!” 哪有人這樣講價的！你要先說少一點，再說一次！",
       "en": "No, no! You must say a lower number!",
       "next": "b09"
     },
     "b11": {
       "type": "line",
       "speaker": "sailor",
-      "text": "九十八加九十八，再加九十八……啊，潮水不等人！",
+      "text": "一捆九十八，兩捆就是九十八加九十八，再加九十八……啊，快漲潮了，我算不完！",
       "en": "Ninety-eight and ninety-eight and… oh, no time!",
       "next": "b12"
     },
@@ -470,21 +470,21 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "sad",
-      "text": "我一共只有四百枚。到底夠不夠？",
+      "text": "我身上一共只有四百枚。要買四捆，到底夠不夠？",
       "en": "I have four hundred coins. Is it enough?",
       "listen": "enough",
       "next": "b13"
     },
     "b13": {
       "type": "choice",
-      "prompt": "一捆九十八枚，要買四捆，身上有四百枚。沒有時間細算了。敢不敢點頭？",
+      "prompt": "一捆九十八枚，要買四捆，泰德身上有四百枚。沒有時間細算了，他可以點頭嗎？",
       "options": [
         {
-          "text": "敢，一定夠",
+          "text": "可以，一定夠",
           "next": "b14a"
         },
         {
-          "text": "不敢，會超過",
+          "text": "不可以，會超過",
           "next": "b14b"
         },
         {
@@ -496,27 +496,27 @@
     "b14a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "九十八不到一百。四個一百才四百，所以一定夠。點頭吧。",
+      "text": "對，一定夠。一捆不到一百枚，四個一百才四百，所以四捆不會超過四百。泰德，點頭吧！",
       "en": "Yes. Four hundred is enough. Say yes!",
       "next": "b15"
     },
     "b14b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "一捆不到一百。四個一百才四百，這裡一定不會超過。",
+      "text": "不會超過的。你想想看，一捆不到一百枚，四個一百才四百，所以四捆一定買得起。",
       "en": "It is less than one hundred. Four is okay.",
       "next": "b15"
     },
     "b14c": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "三捆不夠用。你看，一捆不到一百，四捆就不到四百。",
+      "text": "可是他需要四捆，三捆不夠用。你想想看，一捆不到一百枚，四捆就不到四百枚，他買得起的。",
       "en": "He needs four. It is less than four hundred.",
       "next": "b15"
     },
     "b15": {
       "type": "narration",
-      "text": "泰德用力點頭，把錢袋整個倒在芬恩手上。芬恩一枚一枚數，收下三百九十二枚，把剩下的推回來。八枚，在泰德的手掌上排成一小圈。",
+      "text": "泰德用力點頭，把錢袋裡的銅幣全倒給芬恩。芬恩一枚一枚數，收下三百九十二枚，把剩下的還給他，一共八枚。",
       "en": "Ted says yes. Finn counts the coins. Eight coins are left.",
       "listen": "left",
       "next": "b16"
@@ -525,13 +525,13 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "excited",
-      "text": "還剩八枚！我都忘了口袋裡有剩錢是什麼感覺。",
+      "text": "還剩八枚！以前我買東西，錢袋每次都空空的。",
       "en": "Eight coins! I still have eight coins!",
       "next": "b17"
     },
     "b17": {
       "type": "narration",
-      "text": "他抬頭看貨架，看見兩樣東西。一罐燈油，九枚。一條紅圍巾，八枚。他的手先伸向燈油，又伸向圍巾，最後停在兩樣的中間。",
+      "text": "泰德抬頭看貨架，看見兩樣東西。一罐燈油，要九枚。一條紅圍巾，要八枚。他的手先伸向燈油，又伸向圍巾，停在中間，不知道該買哪一樣。",
       "en": "He sees two things. Lamp oil is nine coins. A red scarf is eight coins.",
       "listen": "red",
       "next": "b18"
@@ -539,14 +539,14 @@
     "b18": {
       "type": "line",
       "speaker": "sailor",
-      "text": "我答應女兒三次了。每次都說，下次回來就買。",
+      "text": "我答應過女兒，要給她買一條紅圍巾。我每次都說下次回來就買，已經說了三次。",
       "en": "I told my girl, Next time. I said it three times.",
       "next": "b19"
     },
     "b19": {
       "type": "line",
       "speaker": "sailor",
-      "text": "可是船上的燈油，只剩薄薄一層了。",
+      "text": "可是船上的燈油快用完了，只剩薄薄一層。夜裡捕魚，沒有燈不行。",
       "en": "But my lamp needs oil.",
       "listen": "lamp",
       "next": "b20"
@@ -571,26 +571,26 @@
     },
     "b21a": {
       "type": "narration",
-      "text": "泰德拿起圍巾，往海上看了一眼。天已經暗了。「她每天晚上都在窗邊找我的燈。」他慢慢把圍巾掛回去，還把縐掉的地方拉平，「燈不亮，她要看什麼？」",
+      "text": "泰德拿起圍巾，又看了看海，天已經快黑了。「可是我女兒每天晚上，都會在窗邊找我船上的燈。」他把圍巾掛回去，「要是燈不亮，她看不到我，一定會很擔心。還是先買燈油。」",
       "en": "Ted looks at the dark sea. My girl looks for my lamp every night. He puts the scarf back.",
       "next": "b22"
     },
     "b21b": {
       "type": "narration",
-      "text": "泰德點點頭，把圍巾掛回去，還把縐掉的地方拉平。「她每天晚上都在窗邊找我的燈。」他說，「先讓她看得到燈，再讓她圍圍巾。」",
+      "text": "泰德點點頭，把圍巾掛回去，還把縐掉的地方拉平。「我女兒每天晚上，都會在窗邊找我船上的燈。」他說，「先讓她看得到我的燈，圍巾下次一定買。」",
       "en": "Ted puts the scarf back. My girl looks for my lamp every night. I will buy the oil first.",
       "next": "b22"
     },
     "b21c": {
       "type": "narration",
-      "text": "「魚群只來這幾天。」泰德看看腳邊的四捆繩子，「不去，家裡這個冬天就難過了。」他把圍巾掛回去，拉平縐掉的地方，「燈油先買。她每晚都在窗邊找我的燈。」",
+      "text": "「不行，魚群只來這幾天。」泰德看著四捆繩子說，「不去捕魚，家裡這個冬天就難過了。」他把圍巾掛回去，「還是先買燈油。我女兒每晚都在窗邊找我船上的燈。」",
       "en": "The fish will not wait. I must go. I need the oil first. My girl looks for my lamp every night.",
       "next": "b22"
     },
     "b22": {
       "type": "line",
       "speaker": "sailor",
-      "text": "九枚，我有八枚。就差一枚！",
+      "text": "可是燈油要九枚，我只有八枚。就差一枚！",
       "en": "Nine coins. I have eight. I need one more!",
       "next": "b23"
     },
@@ -604,45 +604,45 @@
     "b24": {
       "type": "line",
       "speaker": "sailor",
-      "text": "不行！今天少一枚，明天少兩枚，你的買賣還做不做？",
+      "text": "不行，不可以少算我的！今天少收我一枚，明天少收他兩枚，你的生意還要不要做？",
       "en": "No, no! Fair is fair.",
       "next": "b25"
     },
     "b25": {
       "type": "narration",
-      "text": "泰德看看天，看看海，最後看看你。你們兩個同時想到了一只寬口的罐子。他的臉一下子紅了。「我剛剛才說過，我不是來借錢的。」",
+      "text": "泰德著急得看看天，看看海，最後看看你。你們兩個同時想到歐文師傅的罐子。他的臉一下子紅了：「可是我剛剛才說過，我不是來借錢的。」",
       "en": "You and Ted think of the same thing. The jar! His face turns red.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "船匠棚的門開著。泰德站在門口，兩隻手抓著帽子。歐文一句話也沒問，拿起鎚子，轉過身，對著牆壁敲了起來。牆上什麼都沒有，他敲得很認真。",
+      "text": "你們陪泰德回到船匠棚。他站在門口，兩隻手抓著帽子，不敢開口。歐文什麼也沒問，拿起鎚子轉過身，假裝在牆上釘東西。牆上明明什麼都沒有，他卻敲得很認真。",
       "en": "Ted stands at the door. Owen does not ask. He turns around. He hits the wall with his hammer.",
       "listen": "hammer",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
-      "text": "銅幣都放回去了。泰德把手伸進罐子，拿出一枚，攤開手掌給你看，就只有一枚。他寫好紙條，丟進去就跑，跑到門口又跑回來，對著歐文的背鞠了一個躬。",
+      "text": "銅幣都放回罐子裡了。泰德伸手進去，只拿出一枚，還攤開手掌給你看。他寫好借條，丟進罐子，急急忙忙跑出去，又跑回來，對著歐文的背鞠了一個躬。",
       "en": "Ted takes one coin. He writes a note. He runs out. Then he runs back and says thank you.",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "他寫：「借一枚。燈油。泰德。」",
+      "text": "借條上寫：「借一枚。燈油。泰德。」他真的只借了一枚。",
       "en": "He wrote, One coin. Lamp oil. Ted.",
       "next": "c04"
     },
     "c04": {
       "type": "narration",
-      "text": "歐文這才放下鎚子。外頭有人喊漲潮了，兩個老漁夫在碼頭上等著泰德，一起出海。沒多久，海面上多了幾盞燈。",
+      "text": "等泰德走了，歐文才放下鎚子。外面有人喊漲潮了，兩個老漁夫在碼頭上等泰德，跟他一起出海。沒多久，海面上就多了幾盞船燈。",
       "en": "The boat goes out. Two old fishermen go with Ted. You can see his lamp on the sea.",
       "next": "c04a"
     },
     "c04a": {
       "type": "narration",
-      "text": "漢克牽著一個小女孩過來，又趕回去看鐘。她是泰德的女兒，圍著一條太短的舊布巾。她很熟的樣子，自己搬了一塊木頭墊腳，把鼻子貼在窗板的縫上。「這裡看得最清楚。」",
+      "text": "漢克牽著一個小女孩走進來，請歐文照顧她一下。她是泰德的女兒，圍著一條太短的舊布巾。她熟門熟路地搬了一塊木頭墊腳，從窗縫往外看，說：「在這裡，最看得清楚爸爸的船。」",
       "en": "Hank comes in with a little girl. She is Ted's girl. She looks out of the window.",
       "listen": "window",
       "next": "c04b"
@@ -650,21 +650,21 @@
     "c04b": {
       "type": "line",
       "speaker": "girl",
-      "text": "爸爸的燈，是左邊那一盞。我認得，它會抖。",
+      "text": "爸爸的燈，就是左邊那一盞。我認得，因為它老是抖來抖去。",
       "en": "My dad has the lamp on the left. I know it.",
       "next": "c04c"
     },
     "c04c": {
       "type": "line",
       "speaker": "girl",
-      "text": "他說下次回來，就給我買紅圍巾。他說過三次了。",
+      "text": "他說下次回來，就給我買一條紅圍巾。他已經說過三次了。",
       "en": "He says he will buy me a red scarf. He says it every time.",
       "next": "c04d"
     },
     "c04d": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那你生氣嗎？",
+      "text": "他說了三次都沒有買，那妳會不會生氣？",
       "en": "Are you angry?",
       "next": "c04e"
     },
@@ -672,13 +672,13 @@
       "type": "line",
       "speaker": "girl",
       "expr": "smile",
-      "text": "不會。我每次都假裝，是第一次聽到。",
+      "text": "不會啊，我知道他很忙。他每次說，我都假裝是第一次聽到。",
       "en": "No. Every time I say, Oh, really?",
       "next": "c04f"
     },
     "c04f": {
       "type": "narration",
-      "text": "歐文沒有說話。他把自己的凳子搬到窗邊，在上面鋪了兩層舊帆布。小女孩坐上去看了很久，看到燈光小得找不到了，才肯下來。歐文點起燈，送她回家睡覺。",
+      "text": "歐文聽了，把自己的凳子搬到窗邊，在上面鋪了兩層舊帆布，請她坐。小女孩坐在那裡，一直看到爸爸的燈小得找不到了，才肯下來。歐文點起燈，送她回家睡覺。",
       "en": "Owen gives her a chair by the window. She looks at the lamp for a long time. Then he takes her home to sleep.",
       "listen": "sleep",
       "next": "c05"
@@ -686,35 +686,35 @@
     "c05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "師傅，這只罐子，是您自己做的嗎？",
+      "text": "歐文師傅，您怎麼會想到放一個罐子，讓大家來借錢？這罐子是您自己做的嗎？",
       "en": "Did you make this jar, Owen?",
       "next": "c06"
     },
     "c06": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "我師傅給的。那時候我還有頭髮。別的……我忘了。",
+      "text": "不是，是我師傅給我的。那時候我還年輕，還有頭髮呢。他為什麼給我，我想不起來了。",
       "en": "My teacher gave it to me. I had hair then.",
       "next": "c07"
     },
     "c07": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "舊東西都在那只錢箱裡。可是它好多年不肯開了。",
+      "text": "我把舊東西都收在牆角那個錢箱裡，說不定裡面有寫。可是箱子好多年打不開了。",
       "en": "My old things are in that box. It will not open.",
       "listen": "box",
       "next": "c08"
     },
     "c08": {
       "type": "narration",
-      "text": "牆角的箱子聽見「錢」這個字，喀，把蓋子咬得更緊了。歐文朝它走一步，它就往後退一步，木板的裂縫裡露出一排參差不齊的牙。",
+      "text": "牆角的箱子一聽見「錢箱」兩個字，喀的一聲，把蓋子咬得更緊了。歐文朝牠走一步，牠就往後退一步。蓋子的縫裡，竟然露出一排尖尖的牙！",
       "en": "The old box hears us. It shuts its lid. It has teeth!",
       "next": "c09"
     },
     "c09": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "它守著東西，守到忘了是替誰守的。你念，我擋著。",
+      "text": "不要怕。牠本來是替歐文師傅守東西的，後來忘了自己的真名，也忘了是替誰守。補頁人，你把牠的真名念出來，我用盾牌擋在前面。",
       "en": "It forgot its owner. You read. I will stay in front.",
       "next": "b01x"
     },
@@ -725,7 +725,7 @@
     },
     "c10": {
       "type": "narration",
-      "text": "喀。箱子自己開了。裡頭沒有銅幣，也沒有寶石，只有一張折成四折的紙，墊著一塊乾淨的布。歐文把紙拿到燈下，看了第一行，就坐了下來。",
+      "text": "箱子想起來了，喀的一聲，自己打開蓋子。裡面沒有銅幣，也沒有寶石，只有一張折成四折的舊紙。歐文把紙拿到燈下，才看了第一行，就驚訝得坐了下來。",
       "en": "The box opens. There is no money in it. There is only one old note. Owen reads it. He sits down.",
       "listen": "old",
       "next": "p02"
@@ -733,7 +733,7 @@
     "p02": {
       "type": "passage",
       "title": "箱子裡的借條",
-      "text": "【正面】\n我，歐文，二十歲，跟布萊師傅借銅幣十二枚。我的鋸子掉進海裡了，要買一把新的。我一定會還。\n三百七十八年，四月二日\n\n【背面，是另一個人的字】\n四月二日。他說要還，沒有說哪一天。我沒有問。\n\n九月九日。他把錢放在桌上，轉身就跑，跑得比狗還快。我一數，十三枚。\n\n九月十日。我收下十二枚，把多的那一枚還給他。他說，不是他的。我說，也不是我的。我們推來推去，推了一個早上，差一點把桌子推倒。\n\n最後，我找來一只空罐子，把那一枚丟進去。噹。\n\n我說：「這是下一個的。」\n\n他問：「下一個什麼？」\n\n我說：「下一個來借錢的人。」\n\n罐子送給他了。裡頭只有一枚，現在誰也借不了。\n\n他還是學徒，一條船也沒有做過。等他做好第一條船，該往裡頭放什麼，他自己會知道。",
+      "text": "【正面】\n我，歐文，二十歲，跟布萊師傅借銅幣十二枚。我的鋸子掉進海裡了，要買一把新的。我一定會還。\n三百七十八年，四月二日\n\n【背面，是另一個人的字】\n四月二日。他說要還，沒有說哪一天。我沒有問。\n\n九月九日。他把錢放在桌上，轉身就跑，跑得比狗還快。我一數，十三枚。\n\n九月十日。我收下十二枚，把多的那一枚還給他。他說，不是他的。我說，也不是我的。我們推來推去，推了一個早上，差一點把桌子推倒。\n\n最後，我找來一個空罐子，把那一枚丟進去。噹。\n\n我說：「這是下一個的。」\n\n他問：「下一個什麼？」\n\n我說：「下一個來借錢的人。」\n\n罐子送給他了。裡面只有一枚，現在誰也借不了。\n\n他還是學徒，一條船也沒有做過。等他做好第一條船，該往裡面放什麼，他自己會知道。",
       "glossary": [
         {
           "word": "鋸子",
@@ -751,7 +751,7 @@
           "prompt": "歐文當年為什麼要借錢？",
           "choices": [
             "他要買木頭做第一條船",
-            "他要送師傅一只新罐子",
+            "他要送師傅一個新罐子",
             "他的鋸子掉了，要買新的",
             "他生病了，要請人來看病"
           ],
@@ -769,7 +769,7 @@
             "別的學徒借錢時留下的"
           ],
           "answer": 1,
-          "explanation": "歐文借十二枚，還了十三枚。多的那一枚，兩個人都不肯收，師傅才「找來一只空罐子，把那一枚丟進去」。"
+          "explanation": "歐文借十二枚，還了十三枚。多的那一枚，兩個人都不肯收，師傅才「找來一個空罐子，把那一枚丟進去」。"
         },
         {
           "id": "q3-next-borrower-p02-3",
@@ -787,7 +787,7 @@
         {
           "id": "q3-next-borrower-p02-4",
           "level": "interpret",
-          "prompt": "師傅寫：「該往裡頭放什麼，他自己會知道。」他對歐文是怎麼想的？",
+          "prompt": "師傅寫：「該往裡面放什麼，他自己會知道。」他對歐文是怎麼想的？",
           "choices": [
             "擔心他以後還不起錢",
             "氣他弄丟了一把鋸子",
@@ -795,7 +795,7 @@
             "嫌他做船做得太慢了"
           ],
           "answer": 2,
-          "explanation": "師傅沒有交代歐文，只把給「下一個來借錢的人」的罐子送給他。他相信歐文懂得這只罐子是做什麼用的。"
+          "explanation": "師傅沒有交代歐文，只把給「下一個來借錢的人」的罐子送給他。他相信歐文懂得這個罐子是做什麼用的。"
         }
       ],
       "next": "t00"
@@ -803,12 +803,12 @@
     "t00": {
       "type": "tale",
       "title": "掉進海裡的鋸子",
-      "text": "「那年我二十歲。」歐文說，「頭髮多得帽子都戴不住。」\n\n他扛著鋸子走過棧橋，遠遠的，有人對他揮手。他也揮手，用的是扛鋸子的那一隻手。\n\n撲通。\n\n第二天，他對師傅說，今天想練習用斧頭。第三天，他說想練習用鑿子。第四天，他坐在一根比他還粗的木頭前面，手裡拿著切麵包的刀。\n\n布萊師傅走過來，看看木頭，看看那把刀，再看看他。\n\n「切得完嗎？」\n\n「快了。」\n\n師傅沒有笑。他走回自己的桌子，掏出錢袋，往桌上一放，說：「我這個人記性不好，錢袋老是亂放。」說完就轉過身去，對著牆壁敲鎚子。\n\n牆上什麼也沒有。\n\n歐文聽著師傅敲，咚，咚，咚，聽了好久。他忽然覺得，要開口也沒有那麼難了。\n\n「師傅，我想跟您借錢。」\n\n敲牆壁的聲音沒有停。「自己拿，」師傅說，「寫張條子就好。」\n\n歐文說到這裡，低頭看著腳邊的鎚子，看了好一會兒。\n\n「原來敲牆壁，」他說，「也是跟他學的。」",
+      "text": "「那年我二十歲。」歐文說，「頭髮多到帽子都戴不住。」\n\n他扛著鋸子走過棧橋，遠遠的，有人對他揮手。他也揮手，用的是扛鋸子的那一隻手。\n\n撲通。\n\n第二天，他對師傅說，今天想練習用斧頭。第三天，他說想練習用鑿子。第四天，他坐在一根比他還粗的木頭前面，手裡拿著切麵包的刀。\n\n布萊師傅走過來，看看木頭，看看那把刀，再看看他。\n\n「切得完嗎？」\n\n「快了。」\n\n師傅沒有笑。他走回自己的桌子，掏出錢袋，往桌上一放，說：「我這個人記性不好，錢袋老是亂放。」說完就轉過身去，對著牆壁敲鎚子。\n\n牆上什麼也沒有。\n\n歐文聽著師傅敲，咚，咚，咚，聽了好久。他忽然覺得，要開口也沒有那麼難了。\n\n「師傅，我想跟您借錢。」\n\n敲牆壁的聲音沒有停。「自己拿，」師傅說，「寫張條子就好。」\n\n歐文說到這裡，低頭看著腳邊的鎚子，看了好一會兒。\n\n「原來敲牆壁，」他說，「也是跟他學的。」",
       "next": "o01"
     },
     "o01": {
       "type": "order",
-      "prompt": "罐子裡為什麼會有六十三枚？把事情一件一件排好。",
+      "prompt": "現在知道罐子裡為什麼會有六十三枚了。把事情一件一件排好。",
       "items": [
         "歐文的鋸子掉了，跟師傅借十二枚",
         "歐文還了十三枚，轉身就跑",
@@ -817,12 +817,12 @@
         "鎮上的人來借錢，每人多還一枚"
       ],
       "hint": "想一想，罐子裡只有一枚的時候，有沒有人能來借？",
-      "explanation": "罐子送給歐文的時候，「裡頭只有一枚」，誰也借不了，他也還「一條船也沒有做過」。後來他做好船，一枚一枚放進去，別人才借得到。一枚、四十一枚、二十一枚，加起來是六十三枚。",
+      "explanation": "罐子送給歐文的時候，「裡面只有一枚」，誰也借不了，他也還「一條船也沒有做過」。後來他做好船，一枚一枚放進去，別人才借得到。一枚、四十一枚、二十一枚，加起來是六十三枚。",
       "next": "c11"
     },
     "c11": {
       "type": "narration",
-      "text": "歐文把銅幣倒出來，又放上一片木片，代替泰德拿走的那一枚。他分成三堆：四十一條船，四十一枚。二十一張借條，二十一枚。最後只剩一枚，自己一堆。",
+      "text": "歐文把銅幣再倒出來數，又放上一塊小木片，代替泰德借走的那一枚。他分成三堆：四十一條船，是四十一枚。二十一張借條，是二十一枚。最後剩下一枚，自己一堆。",
       "en": "Owen makes three piles. Forty-one coins are for boats. Twenty-one are from the notes. One coin is left.",
       "next": "c12"
     },
@@ -830,34 +830,34 @@
       "type": "line",
       "speaker": "shipwright",
       "expr": "surprised",
-      "text": "第二十二個人……是我。",
+      "text": "多還一枚的第二十二個人……就是我自己！",
       "en": "Number twenty-two… is me.",
       "next": "c13"
     },
     "c13": {
       "type": "line",
       "speaker": "dragon",
-      "text": "他們都跟你學的。",
+      "text": "原來你也多還了一枚。後來的人都跟你一樣，是跟你學的！",
       "en": "They learned it from you.",
       "next": "c14"
     },
     "c14": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "我沒有教過。我連說都沒有說過！",
+      "text": "我沒有教他們啊。多還一枚的事，我連說都沒有說過！",
       "en": "But I never told them!",
       "next": "c15"
     },
     "c15": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "他們也沒有說過。",
-      "en": "They never told you.",
+      "text": "他們多還了一枚，也都沒有跟您說啊。就跟您二十歲那年一樣，錢一放，轉身就跑。",
+      "en": "They never told you. You did the same thing at twenty.",
       "next": "c16"
     },
     "c16": {
       "type": "narration",
-      "text": "歐文轉過身去，面對著牆，很久沒有轉回來。他的肩膀一動一動的。這一次，他忘了拿鎚子。",
+      "text": "歐文聽了，轉過身去，面對著牆。平常他轉身，都會拿鎚子敲敲牆壁。這一次，他連鎚子都忘了拿。大家看見他在擦眼淚，就安安靜靜地等他。",
       "en": "Owen looks at the wall for a long time. This time, he has no hammer.",
       "next": "t01"
     },
@@ -870,14 +870,14 @@
     "d01": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "五十年前那張借條，是我自己寫的。該放哪裡才好？",
+      "text": "五十年前的這張借條，是我自己寫的。你說，我該把它放在哪裡才好？",
       "en": "This old note is mine. Where do I put it?",
       "listen": "where",
       "next": "d02"
     },
     "d02": {
       "type": "choice",
-      "prompt": "歐文把那張發黃的紙攤在掌心裡，等你說話。你覺得，該放在哪裡？",
+      "prompt": "歐文把那張發黃的借條攤在手上，等你說話。你覺得該放在哪裡？",
       "options": [
         {
           "text": "放進罐子，和大家的借條疊在一起",
@@ -903,13 +903,13 @@
     },
     "ea1": {
       "type": "narration",
-      "text": "歐文把紙折回四折，放到罐子的最底下。二十二張，加上這一張，二十三張。「誰的手伸得夠深，」他說，「誰就會摸到。」他說完，又把手伸進去，確定它還在那裡。",
+      "text": "歐文把借條折回四折，放到罐子的最底下，和大家的借條放在一起，一共二十三張。「以後有人伸手進來，就會摸到它，」他說，「就會知道，我也跟人家借過錢。」",
       "en": "Owen puts his note in the jar. It goes to the bottom. One day, someone will find it.",
       "next": "ea2"
     },
     "ea2": {
       "type": "narration",
-      "text": "過了幾天，一個來借錢的年輕人站在罐子前面，站了好久。他摸到最底下那張紙，看完，忽然笑了。他借了六枚，寫字的時候，手也不抖了。",
+      "text": "過了幾天，一個年輕人來借錢，站在罐子前面，好久都不敢伸手。後來他摸到最底下那張借條，看完就笑了。連歐文師傅也借過錢呢！他借了六枚，寫字的時候，手也不抖了。",
       "en": "A young man comes to the jar. He finds the old note. He reads it. Then he smiles.",
       "next": "end-a"
     },
@@ -917,6 +917,12 @@
       "type": "ending",
       "endingId": "bottom-of-jar",
       "title": "罐子的最底下",
+      "thought": {
+        "saw": "歐文做了四十一條船，罐子裡卻有六十三枚銅幣。",
+        "guessed": "是歐文數錯了，還是有人偷偷放錢進去？",
+        "but": "可是二十一張借條都寫「還了」，多出來的錢還差一枚對不上。",
+        "so": "來借的人都多還了一枚。連最早的那一枚，也是歐文自己多還的。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -930,13 +936,13 @@
     },
     "eb1": {
       "type": "narration",
-      "text": "歐文用麵糊把紙貼在罐子旁邊的牆上，正面朝外。貼好以後，他退後兩步看，臉紅了起來。「我二十歲的字，怎麼這麼醜。」可是他沒有把它撕下來。",
+      "text": "歐文用麵糊把借條貼在罐子旁邊的牆上，讓每個人都看得到。貼好以後，他退後兩步看，臉都紅了。「我二十歲寫的字，怎麼這麼醜。」可是他沒有把它撕下來。",
       "en": "Owen puts his note on the wall. Everyone can see it. My writing was so bad, he says.",
       "next": "eb2"
     },
     "eb2": {
       "type": "narration",
-      "text": "過了幾天，一個來借錢的年輕人站在門口，不敢進來。他看見牆上那張紙，走近一步，又走近一步。「師傅，」他小聲問，「您也掉過鋸子啊？」「掉過。」歐文說，「掉了三把。」",
+      "text": "過了幾天，一個年輕人站在門口，想借錢又不敢進來。他看見牆上那張借條，慢慢走近來看。「師傅，」他小聲問，「您以前也跟人家借過錢啊？」「借過。」歐文說，「鋸子掉進海裡，沒辦法啊。」",
       "en": "A young man is at the door. He reads the note on the wall. Owen, did you need help, too? Yes, says Owen.",
       "next": "end-b"
     },
@@ -944,6 +950,12 @@
       "type": "ending",
       "endingId": "on-the-wall",
       "title": "歐文二十歲的字",
+      "thought": {
+        "saw": "歐文做了四十一條船，罐子裡卻有六十三枚銅幣。",
+        "guessed": "來借錢的二十一個人都多還了一枚，應該就對了。",
+        "but": "可是加起來還少一枚，最後一張借條藏在咬緊的箱子裡。",
+        "so": "原來第一個來借錢的人就是歐文。現在大家看了牆上的字，就敢開口了。"
+      },
       "rewards": [
         {
           "kind": "coins",

@@ -1,0 +1,2266 @@
+{
+  "subject": "english",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "english-g3-sign-001",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "碼頭邊的木牌：\nNO SWIMMING\n這塊牌子是什麼意思？",
+      "choices": [
+        "這裡沒有船",
+        "不可以在這裡釣魚",
+        "不可以在這裡游泳",
+        "可以在這裡游泳"
+      ],
+      "answer": 2,
+      "explanation": "NO SWIMMING 是「禁止游泳」。NO 放在前面表示不可以，漏看 NO 意思就相反了；釣魚是 fishing，不是 swimming。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-002",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "麵包店的門關著，門上寫著：\nCLOSED\nCOME BACK TOMORROW\n想買麵包，應該怎麼做？",
+      "choices": [
+        "今天下午再來",
+        "明天再來",
+        "去後門排隊",
+        "推門進去"
+      ],
+      "answer": 1,
+      "explanation": "CLOSED 是「休息中、沒有開」，COME BACK TOMORROW 是「明天再回來」。tomorrow 是明天，不是今天下午（this afternoon）。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-003",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "鐵匠的爐子旁邊寫著：\nHOT! DON'T TOUCH!\n看到它，應該怎麼做？",
+      "choices": [
+        "不要用手去碰",
+        "穿上厚外套",
+        "不要在這裡說話",
+        "用手摸摸看"
+      ],
+      "answer": 0,
+      "explanation": "HOT 是「燙」，DON'T TOUCH 是「不要摸」。touch 是碰、摸，talk 才是說話；要穿厚外套的是 cold（冷）。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-004",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "穀倉的門上寫著 PUSH。\n怎麼做，門才會開？",
+      "choices": [
+        "往前推",
+        "敲三下",
+        "往後拉",
+        "大聲喊"
+      ],
+      "answer": 0,
+      "explanation": "PUSH 是「推」。「拉」是 PULL，兩個字都是 PU 開頭，很容易看錯。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-005",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "小屋的門口寫著：\nQUIET, PLEASE!\nTHE BABY IS SLEEPING.\n經過這裡的時候，要怎麼做？",
+      "choices": [
+        "小聲一點",
+        "走快一點",
+        "唱歌給寶寶聽",
+        "叫寶寶起床"
+      ],
+      "answer": 0,
+      "explanation": "QUIET 是「安靜」，因為 THE BABY IS SLEEPING（寶寶在睡覺）。quick 才是快，和 quiet 長得很像。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-006",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "水井旁邊寫著：\nWASH YOUR HANDS HERE\n這裡是做什麼的地方？",
+      "choices": [
+        "洗腳",
+        "洗衣服",
+        "拍手",
+        "洗手"
+      ],
+      "answer": 3,
+      "explanation": "WASH YOUR HANDS 是「洗你的手」。洗衣服是 wash the clothes，洗腳是 wash your feet，只看到 wash 還不夠，要看後面洗什麼。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-007",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "市集攤子的木牌：\nEGGS: 2 COINS\nBREAD: 3 COINS\nMILK: 5 COINS\nHow much is the bread?",
+      "choices": [
+        "Five coins.",
+        "Three coins.",
+        "Two coins.",
+        "Ten coins."
+      ],
+      "answer": 1,
+      "explanation": "How much 問價錢，bread 是麵包，找到 BREAD: 3 COINS 這一行。2 是蛋的價錢，5 是牛奶的，10 是把三樣全部加起來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-008",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "路口的木牌：\nLEFT: MARKET\nRIGHT: SHIPS\nSTRAIGHT ON: FARM\n想去坐船，要走哪一邊？",
+      "choices": [
+        "右邊",
+        "左邊",
+        "往回走",
+        "直直走"
+      ],
+      "answer": 0,
+      "explanation": "船是 SHIPS，寫在 RIGHT（右邊）的後面。LEFT 是左邊，通往市集；STRAIGHT ON 是直走，通往農場。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-009",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "羊圈外面寫著：\nPLEASE DON'T FEED THE GOATS.\nTHEY ARE FULL.\n為什麼不可以餵羊？",
+      "choices": [
+        "羊生病了",
+        "羊已經吃飽了",
+        "羊正在睡覺",
+        "羊會咬人"
+      ],
+      "answer": 1,
+      "explanation": "THEY ARE FULL 是「牠們吃飽了」，full 是飽、滿的意思。牌子沒有說羊在睡覺、會咬人或生病。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-010",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "老橋的橋頭寫著：\nOLD BRIDGE!\nONE BY ONE, PLEASE.\n你和兩個朋友要過橋，怎麼走才對？",
+      "choices": [
+        "不可以過橋，要往回走",
+        "兩個人先走，一個人後走",
+        "三個人手牽手一起走",
+        "一個走完，下一個再走"
+      ],
+      "answer": 3,
+      "explanation": "ONE BY ONE 是「一個接一個」，橋很老，不能太多人同時走。牌子沒有寫 NO，所以還是可以過橋。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-011",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "果園門口有一籃蘋果，上面寫著：\nFREE APPLES!\nTAKE ONLY ONE.\nBen 可以怎麼做？",
+      "choices": [
+        "拿一顆，不用付錢",
+        "只能看，不能拿",
+        "拿三顆，不用付錢",
+        "付一枚硬幣，拿一顆"
+      ],
+      "answer": 0,
+      "explanation": "FREE 是「免費」，TAKE ONLY ONE 是「只拿一顆」。one 說的是蘋果的數量，不是要付一枚硬幣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-012",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "港口今天的牌子：\nNO FISHING TODAY.\nTHE WAVES ARE BIG.\n今天為什麼不能釣魚？",
+      "choices": [
+        "魚太小",
+        "船壞了",
+        "天太黑",
+        "浪太大"
+      ],
+      "answer": 3,
+      "explanation": "THE WAVES ARE BIG 是「浪很大」，waves 是海浪。big 說的是浪，牌子沒有提到魚的大小、船或天色。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-013",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "碼頭的牌子：\nTHE BOAT GOES AT TEN.\nBE HERE AT NINE.\n要坐這艘船，幾點要到碼頭？",
+      "choices": [
+        "八點",
+        "九點",
+        "十點",
+        "十一點"
+      ],
+      "answer": 1,
+      "explanation": "BE HERE AT NINE 是「九點要到這裡」。十點（ten）是船開走的時間，那時候才到就來不及了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-014",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "市集的牆上貼著：\nLOST CAT\nSMALL AND BLACK. WHITE FEET.\n哪一隻最可能是走丟的貓？",
+      "choices": [
+        "黑色的小貓，腳也是黑的",
+        "白色的小貓，腳是黑的",
+        "黑色的小貓，腳是白的",
+        "黑色的大貓，腳是白的"
+      ],
+      "answer": 2,
+      "explanation": "SMALL AND BLACK 是又小又黑，WHITE FEET 是白色的腳，三個條件都要對。其他三隻都有一個地方不一樣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-015",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "雞舍的門上寫著：\nPLEASE CLOSE THE DOOR.\nTHE CHICKENS CAN GET OUT.\n走進去以後，要先做什麼？",
+      "choices": [
+        "數一數有幾隻雞",
+        "把門關好",
+        "把雞趕出去",
+        "把門打開"
+      ],
+      "answer": 1,
+      "explanation": "CLOSE THE DOOR 是「關門」，因為 THE CHICKENS CAN GET OUT（雞會跑出去）。那是在提醒你，不是叫你把雞趕出去。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-016",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "市集的牌子：\nMARKET: SUNDAY ONLY\nOPEN 8 TO 12\nWhen can you go to the market?",
+      "choices": [
+        "Monday at nine.",
+        "Sunday at two.",
+        "Saturday at ten.",
+        "Sunday at nine."
+      ],
+      "answer": 3,
+      "explanation": "SUNDAY ONLY 是「只有星期日」，OPEN 8 TO 12 是八點開到十二點。星期日兩點已經關了，星期一和星期六沒有市集。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-017",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "塔門邊的牌子：\nRING THE BELL TWO TIMES.\nTHEN WAIT.\n怎麼做才對？",
+      "choices": [
+        "搖鈴兩下，再等一等",
+        "搖鈴一下，再等一等",
+        "搖鈴兩下，馬上進去",
+        "等一等，再搖鈴兩下"
+      ],
+      "answer": 0,
+      "explanation": "RING THE BELL TWO TIMES 是搖鈴兩下，THEN WAIT 是「然後等」。then 後面的事要後做，順序不能顛倒。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-018",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "渡船的價錢：\nMEN AND WOMEN: 2 COINS\nCHILDREN: 1 COIN\nBABIES: FREE\nMom, Dad, a boy and a baby get on. How many coins?",
+      "choices": [
+        "Six.",
+        "Five.",
+        "Three.",
+        "Four."
+      ],
+      "answer": 1,
+      "explanation": "爸爸和媽媽各 2 枚，男孩是 CHILDREN，要 1 枚，寶寶 FREE（免費），2＋2＋1＝5。算成六，是把寶寶也算了 1 枚。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-019",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "水桶上寫著：\nDON'T DRINK THIS WATER.\nIT IS FOR THE HORSES.\n哪一個人做對了？",
+      "choices": [
+        "Ben 口渴，喝了一口",
+        "Tom 不讓馬喝桶裡的水",
+        "Ann 牽馬過來喝水",
+        "Meg 裝了一杯，拿給弟弟喝"
+      ],
+      "answer": 2,
+      "explanation": "DON'T DRINK 是叫人不要喝，IT IS FOR THE HORSES 是「這是給馬的」。所以馬可以喝，人不可以喝，Tom 剛好弄反了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-sign-020",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "麵包店的門口寫著：\nNO DOGS IN THE SHOP.\nYOUR DOG CAN WAIT HERE.\n你帶著狗來買麵包，怎麼做才對？",
+      "choices": [
+        "狗留在門口，自己進去買",
+        "帶著狗一起進去買",
+        "有帶狗，就不能買麵包",
+        "讓狗進去，自己在門口等"
+      ],
+      "answer": 0,
+      "explanation": "NO DOGS IN THE SHOP 是狗不能進店裡，YOUR DOG CAN WAIT HERE 是狗可以在這裡等。不能進去的是狗，人還是可以買麵包。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-001",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "Hello! I am Kit. I am eight. I live on a boat.\nWhere does Kit live?",
+      "choices": [
+        "On a boat.",
+        "In a shop.",
+        "On a farm.",
+        "In a tree."
+      ],
+      "answer": 0,
+      "explanation": "Where 問地方。Kit 說 I live on a boat，live 是「住」，所以他住在船上。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-002",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "My name is Nell. I have a goat. Its name is Snow.\nWhat is Snow?",
+      "choices": [
+        "A goat.",
+        "A girl.",
+        "A cat.",
+        "A boat."
+      ],
+      "answer": 0,
+      "explanation": "I have a goat. Its name is Snow. 所以 Snow 是羊的名字，Nell 才是女孩。goat 是山羊，boat 是船，只差第一個字母。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-003",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "I am Sam. I like fish. I like milk. I don't like eggs.\nSam 不喜歡什麼？",
+      "choices": [
+        "魚",
+        "麵包",
+        "蛋",
+        "牛奶"
+      ],
+      "answer": 2,
+      "explanation": "I don't like eggs 是「我不喜歡蛋」。魚和牛奶前面都是 I like，麵包沒有提到。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-004",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "I am six. This is my big brother, Will. He is ten.\nHow old is Will?",
+      "choices": [
+        "Sixteen.",
+        "Four.",
+        "Ten.",
+        "Six."
+      ],
+      "answer": 2,
+      "explanation": "He is ten 的 He 指的是哥哥 Will，所以是十歲。六歲的是寫這段話的人，不用把兩個數字加起來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-005",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "Dear Mom,\nI am at the market. I have the bread.\nBen\nBen 寫字條的時候在哪裡？",
+      "choices": [
+        "家裡",
+        "麵包店",
+        "市集",
+        "船上"
+      ],
+      "answer": 2,
+      "explanation": "I am at the market 是「我在市集」。bread 是他買到的麵包，不是地方，麵包店是 bakery。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-006",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "The red boat is big. The blue boat is small. The green boat is old.\nWhat color is the big boat?",
+      "choices": [
+        "Green.",
+        "Blue.",
+        "Red.",
+        "Black."
+      ],
+      "answer": 2,
+      "explanation": "The red boat is big，大的船是紅色的。藍色的船 small（小），綠色的船 old（舊）。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-007",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "Dear Ann,\nI am on the hill with the sheep. Your soup is on the table.\nMom\nWhere is the soup?",
+      "choices": [
+        "With Mom.",
+        "With the sheep.",
+        "On the hill.",
+        "On the table."
+      ],
+      "answer": 3,
+      "explanation": "Your soup is on the table，湯在桌上。在山坡上和羊在一起的是媽媽，不是湯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-008",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "My dog is not big. It is brown. It has short legs.\n哪一隻是他的狗？",
+      "choices": [
+        "A brown dog with long legs.",
+        "A small brown dog.",
+        "A small black dog.",
+        "A big brown dog."
+      ],
+      "answer": 1,
+      "explanation": "not big 就是小，顏色是 brown（棕色），腿是 short（短）。只看到 big 沒看到 not，就會選錯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-009",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "Dear Ben,\nDon't give the cat milk. Please give her some water.\nDad\nBen 要給貓什麼？",
+      "choices": [
+        "魚",
+        "水",
+        "什麼都不用給",
+        "牛奶"
+      ],
+      "answer": 1,
+      "explanation": "Don't give the cat milk 是「不要給貓牛奶」，give her some water 是「給牠一些水」。her 指的就是貓。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-010",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "It is Monday. Meg washes the clothes on Monday. She goes to the market on Tuesday.\nWhat does Meg do today?",
+      "choices": [
+        "She washes the clothes.",
+        "She goes to the market.",
+        "She makes new clothes.",
+        "She washes the fish."
+      ],
+      "answer": 0,
+      "explanation": "It is Monday，今天是星期一，所以 Meg 今天洗衣服。去市集是星期二的事。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-011",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "Hi, I'm Jack. I get up at five. I feed the cows. Then I eat breakfast.\nJack 起床以後，先做什麼？",
+      "choices": [
+        "吃早餐",
+        "喝牛奶",
+        "餵牛",
+        "去市集"
+      ],
+      "answer": 2,
+      "explanation": "I feed the cows 是「我餵牛」，Then I eat breakfast 是「然後我吃早餐」。then 後面的事比較晚做。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-012",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "It is raining. We can't go fishing. We can make soup at home. — Dad\nWhat can they do today?",
+      "choices": [
+        "Make soup.",
+        "Play in the rain.",
+        "Buy some fish.",
+        "Go fishing."
+      ],
+      "answer": 0,
+      "explanation": "We can make soup at home，他們可以在家煮湯。釣魚前面是 can't（不能），因為下雨了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-013",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "I can see a ship. It has three lamps. It is not big.\n看到的是哪一艘船？",
+      "choices": [
+        "有兩盞燈的小船",
+        "有三盞燈的小船",
+        "有三盞燈的大船",
+        "沒有燈的小船"
+      ],
+      "answer": 1,
+      "explanation": "three lamps 是三盞燈，not big 是不大，所以是小船。漏看 not，就會以為是大船。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-014",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "I am Max. I am a green dragon. I can't fly, but I can swim.\nWhich is true?",
+      "choices": [
+        "Max is a fish.",
+        "Max can fly.",
+        "Max can't swim.",
+        "Max can swim."
+      ],
+      "answer": 3,
+      "explanation": "I can swim 是「我會游泳」。not 的縮寫 can't 接在 fly 前面，所以 Max 不會的是飛；牠是龍，不是魚。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-015",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "Dear Lily,\nDon't put on your shoes. They are wet. They are by the fire.\nMom\nLily 為什麼不能穿鞋子？",
+      "choices": [
+        "鞋子溼了",
+        "鞋子太小了",
+        "鞋子壞了",
+        "鞋子不見了"
+      ],
+      "answer": 0,
+      "explanation": "They are wet 是「它們溼溼的」。鞋子在 by the fire（火爐旁邊），所以沒有不見，是放在那裡烤乾。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-016",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "I have five eggs. Two are white. Three are brown.\nHow many brown eggs are there?",
+      "choices": [
+        "Five.",
+        "Eight.",
+        "Two.",
+        "Three."
+      ],
+      "answer": 3,
+      "explanation": "問的是 brown eggs（棕色的蛋），Three are brown，所以是三顆。白色的是兩顆，五顆是全部加起來。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-017",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "This is our shop. We have bread and cheese. We don't have milk.\nWhat can you buy here?",
+      "choices": [
+        "Bread and milk.",
+        "Milk and cheese.",
+        "Bread and cheese.",
+        "Only bread."
+      ],
+      "answer": 2,
+      "explanation": "We have bread and cheese，有麵包也有起司。We don't have milk 是沒有牛奶，所以有 milk 的都不對。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-018",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "Dear Grandma,\nI can't come today. The sea is bad. I can come tomorrow.\nTim\nTim 什麼時候會去看奶奶？",
+      "choices": [
+        "明天",
+        "下個星期",
+        "昨天",
+        "今天"
+      ],
+      "answer": 0,
+      "explanation": "I can come tomorrow 是「我明天可以去」。today 前面有 can't，海象不好，今天去不了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-019",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "Ann is in the kitchen. Ben is in the garden. The cat is with Ben.\nWhere is the cat?",
+      "choices": [
+        "With Ann.",
+        "In the kitchen.",
+        "In the garden.",
+        "On the boat."
+      ],
+      "answer": 2,
+      "explanation": "The cat is with Ben，貓和 Ben 在一起，而 Ben is in the garden，所以貓在院子裡。Ann 在的地方才是廚房。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-020",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "I am Hugh. My mother is a cook. My father is a farmer. I want to be a sailor.\nHugh 以後想當什麼？",
+      "choices": [
+        "廚師",
+        "老師",
+        "水手",
+        "農夫"
+      ],
+      "answer": 2,
+      "explanation": "I want to be a sailor 是「我想當水手」。cook 是媽媽的工作，farmer 是爸爸的工作。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-021",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "I have a big dog. His name is Bear. He likes bread.\nWho is Bear?",
+      "choices": [
+        "A baker.",
+        "A big bear.",
+        "A dog.",
+        "A boy."
+      ],
+      "answer": 2,
+      "explanation": "His name is Bear 的 His 說的是那隻大狗，Bear 只是名字，不是真的熊。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-022",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "Dear Tom,\nPlease buy bread and apples. Don't buy cheese.\nMom\nTom 的籃子裡應該有什麼？",
+      "choices": [
+        "bread and cheese",
+        "bread and apples",
+        "only bread",
+        "apples and cheese"
+      ],
+      "answer": 1,
+      "explanation": "buy bread and apples 是買麵包和蘋果，Don't buy cheese 是不要買起司，所以有 cheese 的都不對。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-023",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "My name is Ella. I have two sisters and one brother.\nElla 的爸爸媽媽一共有幾個小孩？",
+      "choices": [
+        "四個",
+        "五個",
+        "三個",
+        "兩個"
+      ],
+      "answer": 0,
+      "explanation": "two sisters 是兩個姊妹，one brother 是一個兄弟，再加上 Ella 自己，2＋1＋1＝4。算成三個，是忘了算 Ella。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-024",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "Dear Sam,\nThe key is in my old hat. My hat is behind the door.\nMom\nSam 要去哪裡找鑰匙？",
+      "choices": [
+        "桌上的帽子裡",
+        "床底下的盒子裡",
+        "門後面的帽子裡",
+        "門前面的地上"
+      ],
+      "answer": 2,
+      "explanation": "The key is in my old hat，鑰匙在舊帽子裡；My hat is behind the door，帽子在門的後面。兩句要合起來看。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-025",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "Will: My boat is blue.\nAnn: My boat is blue, too. It has a white fish on it.\n碼頭有兩艘藍色的船，沒有畫魚的那一艘是誰的？",
+      "choices": [
+        "Will 的",
+        "兩個人一起用的",
+        "Ann 的",
+        "另一個人的"
+      ],
+      "answer": 0,
+      "explanation": "兩艘船都是藍色，不同的是 Ann 的船上有白色的魚。沒有畫魚的，就是 Will 的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-026",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "It is cold today. I have two coats. My sister has no coat. She can wear my red coat.\n寫這段話的人想做什麼？",
+      "choices": [
+        "自己穿兩件外套",
+        "借外套給姊妹穿",
+        "幫姊妹買新外套",
+        "穿姊妹的紅外套"
+      ],
+      "answer": 1,
+      "explanation": "She can wear my red coat 是「她可以穿我的紅外套」。沒有外套的是 sister，外套是寫話的人的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-027",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "I am Meg. I feed the chickens, the goats and the cows. My brother feeds the dog.\nHow many kinds of animals does Meg feed?（kinds：種類）",
+      "choices": [
+        "Four.",
+        "One.",
+        "Three.",
+        "Two."
+      ],
+      "answer": 2,
+      "explanation": "Meg 餵 chickens、goats、cows，一共三種。狗是 brother 餵的，算進去就變成四種了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-028",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "Kit is tall. Ned is not tall. The tall boy has a red hat. The other boy has a black hat.\nWhat color is Ned's hat?",
+      "choices": [
+        "Red.",
+        "Blue.",
+        "Black.",
+        "White."
+      ],
+      "answer": 2,
+      "explanation": "Kit is tall，紅帽子是高個子的，所以是 Kit 的。Ned is not tall，他就是另一個男孩，戴黑帽子。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-029",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "My cat sleeps in the day. At night, she looks for mice.\n現在是晚上，貓最可能在做什麼？",
+      "choices": [
+        "晒太陽",
+        "喝牛奶",
+        "睡覺",
+        "找老鼠"
+      ],
+      "answer": 3,
+      "explanation": "At night, she looks for mice 是「晚上牠會找老鼠」，mice 是 mouse（老鼠）的複數。睡覺是白天（in the day）的事。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-note-030",
+      "unitId": "english-II-reading",
+      "type": "choice",
+      "prompt": "I am Lily. I have two brown sails. I am big, and I live on the sea. I am not a girl.（sails：船帆）\nWhat is Lily?",
+      "choices": [
+        "A ship.",
+        "A girl.",
+        "A bird.",
+        "A fish."
+      ],
+      "answer": 0,
+      "explanation": "Lily 有船帆，又大，又在海上，所以是一艘船。I am not a girl 已經說了 Lily 不是女孩；魚和鳥都沒有船帆。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-3",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-001",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "早上，你走進麵包店。\nBaker: Good morning!\nYou: ___",
+      "choices": [
+        "Goodbye!",
+        "Good night!",
+        "I am eight.",
+        "Good morning!"
+      ],
+      "answer": 3,
+      "explanation": "早上別人說 Good morning，也回 Good morning。Good night 是晚上睡覺前說的，Goodbye 是離開時說的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-002",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "水手請你吃餅乾，你很想吃。\nSailor: Do you want a cookie?\nYou: ___",
+      "choices": [
+        "Yes, please.",
+        "No, thank you.",
+        "Yes, I am.",
+        "You're welcome."
+      ],
+      "answer": 0,
+      "explanation": "想要別人給的東西，說 Yes, please 最有禮貌。No, thank you 是不要；問句用 Do，不能用 Yes, I am 回答。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-003",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "市集人很多，你不小心踩到別人的腳。你應該說什麼？",
+      "choices": [
+        "See you.",
+        "Thank you.",
+        "You're welcome.",
+        "I'm sorry."
+      ],
+      "answer": 3,
+      "explanation": "做錯事或弄痛別人，要說 I'm sorry（對不起）。Thank you 是謝謝，You're welcome 是不客氣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-004",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "天黑了，你要上床睡覺。\nYou: ___\nMom: Good night, dear.",
+      "choices": [
+        "Hello, Mom.",
+        "Good night, Mom.",
+        "Thank you, Mom.",
+        "Good morning, Mom."
+      ],
+      "answer": 1,
+      "explanation": "睡覺前說 Good night（晚安）。Good morning 是早安，早上才用。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-005",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "你幫一位老奶奶提籃子。\nOld woman: Thank you!\nYou: ___",
+      "choices": [
+        "Nice to meet you.",
+        "I'm sorry.",
+        "Yes, please.",
+        "You're welcome."
+      ],
+      "answer": 3,
+      "explanation": "別人說 Thank you，要回答 You're welcome（不客氣）。Nice to meet you 是第一次見面說的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-006",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "朋友坐上船，要回家了。\nFriend: Goodbye!\nYou: ___",
+      "choices": [
+        "Good morning!",
+        "Bye! See you!",
+        "Hello! Come in!",
+        "I'm fine, thank you."
+      ],
+      "answer": 1,
+      "explanation": "對方說 Goodbye（再見），就回 Bye! See you!。Hello 是見面時說的，I'm fine 是回答 How are you。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-007",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "你不喜歡吃魚。\nFisherman: Do you like fish?\nYou: ___",
+      "choices": [
+        "No, I'm not.",
+        "No, I don't.",
+        "Yes, I do.",
+        "No, I can't."
+      ],
+      "answer": 1,
+      "explanation": "用 Do you 開頭的問句，否定要說 No, I don't。I'm not 用來回答 Are you，I can't 用來回答 Can you。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-008",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Old man: What's your name?\nYou: ___",
+      "choices": [
+        "My name is Ben.",
+        "I'm nine.",
+        "He's my brother.",
+        "Your name is Ben."
+      ],
+      "answer": 0,
+      "explanation": "What's your name 問「你」的名字，回答要說 My name is…（我的名字是）。I'm nine 是回答幾歲。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-009",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "你想走過去，但是前面有人擋住了。你應該先說什麼？",
+      "choices": [
+        "Goodbye.",
+        "Good night.",
+        "Excuse me.",
+        "You're welcome."
+      ],
+      "answer": 2,
+      "explanation": "請別人讓一下，或要叫住別人時，先說 Excuse me（不好意思）。You're welcome 是別人道謝以後才說的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-010",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "你會游泳。\nSailor: Can you swim?\nYou: ___",
+      "choices": [
+        "Yes, I am.",
+        "No, I can't.",
+        "Yes, I can.",
+        "Yes, I do."
+      ],
+      "answer": 2,
+      "explanation": "問句用 Can 開頭，回答也用 can，所以是 Yes, I can。Yes, I do 是回答 Do you…?。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-011",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "你旁邊有一隻羊，牠是 Tom 的。\nAnn: Is this your goat?\nYou: ___",
+      "choices": [
+        "No, it's Ann's goat.",
+        "No, it's Tom's goat.",
+        "No, I'm not.",
+        "Yes, it is."
+      ],
+      "answer": 1,
+      "explanation": "羊是 Tom 的，要說 No, it's Tom's goat。Ann 是問話的人，羊不是她的；問句用 Is this，不能回答 I'm not。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-012",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "你肚子很餓。\nCook: Who wants some soup?\nYou: ___",
+      "choices": [
+        "No, thank you.",
+        "I'm full.",
+        "It's hot.",
+        "Me, please!"
+      ],
+      "answer": 3,
+      "explanation": "Who wants 是「誰想要」，想喝就說 Me, please（請給我）。I'm full 是「我飽了」，和很餓相反。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-013",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "你正要出門。\nMom: It's cold today.\nYou: ___",
+      "choices": [
+        "No, it's Monday.",
+        "Good. It's very hot.",
+        "OK. I can swim.",
+        "OK. I have my coat."
+      ],
+      "answer": 3,
+      "explanation": "媽媽說今天很冷，回答「我有帶外套」最合理。It's Monday 說的是星期幾，和天氣沒有關係。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-014",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "你看到貓躲在船的下面。\nBen: Where's the cat?\nYou: ___",
+      "choices": [
+        "She's under the boat.",
+        "She's on the boat.",
+        "Yes, she is.",
+        "She's black and white."
+      ],
+      "answer": 0,
+      "explanation": "Where 問在哪裡，under the boat 是「在船的下面」。on the boat 是在船上；black and white 說的是顏色。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-015",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "你還有很多碗要洗，現在走不開。\nMeg: Let's go to the market!\nYou: ___",
+      "choices": [
+        "OK! Let's go now.",
+        "No, it isn't.",
+        "Yes, I can.",
+        "Sorry, I can't go now."
+      ],
+      "answer": 3,
+      "explanation": "走不開，就說 Sorry, I can't go now（抱歉，我現在不能去）。It isn't 不能用來回答 Let's 的邀請。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-016",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Farmer: How many eggs do you want?\nYou: ___",
+      "choices": [
+        "I'm six.",
+        "Six, please.",
+        "They're brown.",
+        "Six coins."
+      ],
+      "answer": 1,
+      "explanation": "How many eggs 問要幾顆蛋，說數量就好：Six, please。Six coins 是價錢，I'm six 是年紀。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-017",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "You: How much is this fish?\nMan: ___",
+      "choices": [
+        "It's four o'clock.",
+        "I have four fish.",
+        "It's a big fish.",
+        "It's four coins."
+      ],
+      "answer": 3,
+      "explanation": "How much 問價錢，所以回答 four coins（四枚硬幣）。有幾條魚要用 How many，o'clock 說的是時間。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-018",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Tom 在哭。\nAnn: What's wrong, Tom?\nTom: ___",
+      "choices": [
+        "I'm very happy.",
+        "My dog is brown.",
+        "Thank you, Ann.",
+        "I can't find my dog."
+      ],
+      "answer": 3,
+      "explanation": "What's wrong 是「怎麼了」，要說出難過的原因：找不到狗。只說狗是棕色的，沒有回答為什麼哭。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-019",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Kit: Today is my birthday!\nYou: ___",
+      "choices": [
+        "I'm sorry, Kit.",
+        "Good night, Kit!",
+        "Happy New Year!",
+        "Happy birthday, Kit!"
+      ],
+      "answer": 3,
+      "explanation": "birthday 是生日，要說 Happy birthday（生日快樂）。Happy New Year 是新年快樂。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-020",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "你手上拿著五個籃子，快拿不動了。\nBen: Can I help you?\nYou: ___",
+      "choices": [
+        "Yes, I can help you.",
+        "Yes, please. Thank you.",
+        "No, thank you.",
+        "You're welcome."
+      ],
+      "answer": 1,
+      "explanation": "Ben 問「我可以幫你嗎？」，需要幫忙就說 Yes, please。I can help you 變成你要幫 Ben 了；快拿不動了，也不會說 No, thank you。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-021",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Dad: Dinner is ready!\nYou: ___",
+      "choices": [
+        "OK! Good night.",
+        "OK! I'm coming.",
+        "I'm not ready, Mom.",
+        "Good morning, Dad."
+      ],
+      "answer": 1,
+      "explanation": "Dinner is ready 是「晚餐好了」，要過去吃就說 I'm coming（我來了）。說話的是 Dad，不是 Mom。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-022",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Sailor: Be careful! The floor is wet.\nYou: ___",
+      "choices": [
+        "OK. I'll walk slowly.",
+        "Thank you. I like water.",
+        "Good. The floor is dry.",
+        "OK. I'll run fast."
+      ],
+      "answer": 0,
+      "explanation": "Be careful 是「小心」，地板溼溼的很滑，所以要 walk slowly（慢慢走）。跑很快反而危險。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-023",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Old woman: My eyes are bad. I can't read this.\nYou: ___",
+      "choices": [
+        "I can't see you.",
+        "You can read it for me.",
+        "Your eyes are blue.",
+        "I can read it for you."
+      ],
+      "answer": 3,
+      "explanation": "老奶奶看不清楚字，你可以說 I can read it for you（我念給你聽）。you 和 me 對調，就變成請她念給你聽了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-024",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Guard: Stop! Who are you?\nYou: ___",
+      "choices": [
+        "I'm on the road.",
+        "I'm Nell. I live here.",
+        "I'm fine, thank you.",
+        "He's my brother."
+      ],
+      "answer": 1,
+      "explanation": "Who are you 問「你是誰」，要說名字。I'm fine 是回答 How are you，只差一個字，意思不一樣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-025",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Ann: What's in your bag?\nYou: ___",
+      "choices": [
+        "It's on the table.",
+        "It's very big.",
+        "Some bread.",
+        "It's my bag."
+      ],
+      "answer": 2,
+      "explanation": "What's in your bag 問袋子「裡面有什麼」，所以說 Some bread（一些麵包）。其他三個說的都是袋子本身。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-026",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Ann: Where's your brother?\nBen: ___\nAnn: Is the water cold?\nBen: Yes, but he likes it.",
+      "choices": [
+        "He's eight.",
+        "He's in bed.",
+        "He's in the sea.",
+        "He's at the market."
+      ],
+      "answer": 2,
+      "explanation": "Ann 接著問 Is the water cold（水冷嗎），所以 Ben 的兄弟在海裡。Where 問地方，He's eight 是年紀。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-027",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Man: Two coins, please.\nYou: ___\nMan: Thank you. Here's your bread.",
+      "choices": [
+        "How much is it?",
+        "Here you are.",
+        "I have no coins.",
+        "No, thank you."
+      ],
+      "answer": 1,
+      "explanation": "男人最後說 Thank you 又給你麵包，表示你付錢了。把東西交給別人時說 Here you are。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-028",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Tom: Do you have a boat?\nMeg: ___\nTom: Is it red?\nMeg: No, it's blue.",
+      "choices": [
+        "Yes, it's red.",
+        "Yes, I do.",
+        "Yes, it is.",
+        "No, I don't."
+      ],
+      "answer": 1,
+      "explanation": "Tom 接著問船是不是紅色的，表示 Meg 有船，而 Do you 要用 Yes, I do 回答。Meg 後來說船是藍色的，不會先說 red。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-029",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Mom: Are you hungry?\nSam: ___\nMom: OK. Here's some water.",
+      "choices": [
+        "Yes, I'm very hungry.",
+        "No, but I'm thirsty.",
+        "No, but I'm sleepy.",
+        "Yes, I want some bread."
+      ],
+      "answer": 1,
+      "explanation": "媽媽給的是 water（水），所以 Sam 是 thirsty（口渴）。如果他餓了，媽媽會給他吃的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-talk-030",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Ben: Can we play now?\nKate: ___\nBen: OK. I can help you.",
+      "choices": [
+        "Yes, we can play now.",
+        "Yes! Let's play ball.",
+        "No, it isn't.",
+        "No. I'm washing the dishes."
+      ],
+      "answer": 3,
+      "explanation": "Ben 說 I can help you（我可以幫你），表示 Kate 有事要做，她正在洗碗。如果可以玩，Ben 就不用幫忙了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "Ac-II-2",
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-001",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "This is Tom. He has a red hat.\nWho has a red hat?",
+      "choices": [
+        "On the bed.",
+        "A hat.",
+        "Tom.",
+        "Red."
+      ],
+      "answer": 2,
+      "explanation": "Who 問「誰」，要回答人：Tom。A hat 是東西，Red 是顏色，On the bed 是地方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-002",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "There are four ducks in the water.\nHow many ducks are there?",
+      "choices": [
+        "Four.",
+        "Five.",
+        "In the water.",
+        "Ducks."
+      ],
+      "answer": 0,
+      "explanation": "How many 問「有幾個」，要回答數字。句子裡說 four ducks，所以是 Four。In the water 是地方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-003",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "The lamp is on the ship.\nWhere is the lamp?",
+      "choices": [
+        "On the ship.",
+        "On the sheep.",
+        "Under the ship.",
+        "In the shop."
+      ],
+      "answer": 0,
+      "explanation": "Where 問地方，on the ship 是「在船上」。ship（船）、shop（店）、sheep（綿羊）長得很像，要一個字母一個字母看。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-004",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: ___ is she?\nB: She's my mother.\n空格要填什麼？",
+      "choices": [
+        "What color",
+        "Where",
+        "Who",
+        "How many"
+      ],
+      "answer": 2,
+      "explanation": "回答是 my mother（我媽媽），是一個人，所以用 Who（誰）來問。Where 問地方，How many 問數量。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-005",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: ___ is my bag?\nB: It's under the bed.\n空格要填什麼？",
+      "choices": [
+        "How many",
+        "Who",
+        "Where",
+        "What color"
+      ],
+      "answer": 2,
+      "explanation": "回答是 under the bed（在床底下），是地方，所以用 Where（哪裡）來問。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-006",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: ___ cats do you have?\nB: I have two.\n空格要填什麼？",
+      "choices": [
+        "How old",
+        "What color",
+        "How many",
+        "Who"
+      ],
+      "answer": 2,
+      "explanation": "回答是 two（兩隻），是數量，所以用 How many。How old 是問幾歲，後面不能接 cats。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-007",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: ___ is this?\nB: It's a fish.\n空格要填什麼？",
+      "choices": [
+        "How many",
+        "Where",
+        "Who",
+        "What"
+      ],
+      "answer": 3,
+      "explanation": "回答是 a fish（一條魚），是東西，所以用 What（什麼）來問。Who 是問人。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-008",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Ann has a duck. Ben has a goat. Kit has a dog.\nWho has the goat?",
+      "choices": [
+        "The duck.",
+        "Kit.",
+        "Ann.",
+        "Ben."
+      ],
+      "answer": 3,
+      "explanation": "Ben has a goat，羊是 Ben 的。Ann 的是鴨子，Kit 的是狗。Who 問的是人，不是動物。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-009",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Mom is in the kitchen. She is making soup.\nWhat is Mom making?",
+      "choices": [
+        "Soup.",
+        "Bread.",
+        "In the kitchen.",
+        "The kitchen."
+      ],
+      "answer": 0,
+      "explanation": "What is Mom making 問「在做什麼東西」，She is making soup，答案是湯。In the kitchen 是回答 Where。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-010",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Three boys are on the boat. One girl is on the boat, too.\nHow many children are on the boat?",
+      "choices": [
+        "One.",
+        "Two.",
+        "Three.",
+        "Four."
+      ],
+      "answer": 3,
+      "explanation": "children 是小孩，男孩和女孩都算，3＋1＝4。只算男孩，才會變成三個。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-011",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Grandpa is not in the house. He is not on the hill. He is in the boat.\nWhere is Grandpa?",
+      "choices": [
+        "In the house.",
+        "On the hill.",
+        "By the house.",
+        "In the boat."
+      ],
+      "answer": 3,
+      "explanation": "前兩句都有 not，表示不在那裡。He is in the boat 才是他在的地方。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-012",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "B 的回答是：It's in the box.\nA 問了什麼？",
+      "choices": [
+        "Who's that boy?",
+        "Where's the key?",
+        "What's this?",
+        "How old is the box?"
+      ],
+      "answer": 1,
+      "explanation": "in the box 是地方，所以 A 用 Where 問鑰匙在哪裡。問 What's this，要回答東西的名字，例如 It's a key。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-013",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "B 的回答是：He's my uncle.\nA 問了什麼？",
+      "choices": [
+        "Where's that man?",
+        "Who's that man?",
+        "How old is that man?",
+        "Who's that woman?"
+      ],
+      "answer": 1,
+      "explanation": "my uncle 是「我的叔叔或舅舅」，是人，用 Who 問。uncle 是男生，所以是 man，不是 woman。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-014",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "B 的回答是：There are six.\nA 問了什麼？",
+      "choices": [
+        "How many boats are there?",
+        "What time is it?",
+        "Where are the boats?",
+        "How old are you?"
+      ],
+      "answer": 0,
+      "explanation": "There are six 是「有六個」，回答的是數量，所以用 How many。問幾歲要回答 I'm six，問時間要回答 It's six。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-015",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Ann gives a carrot to the white horse.\nWhat does Ann give to the horse?",
+      "choices": [
+        "White.",
+        "Some water.",
+        "A horse.",
+        "A carrot."
+      ],
+      "answer": 3,
+      "explanation": "What 問「什麼東西」，Ann 給馬的是 a carrot（紅蘿蔔）。white 是馬的顏色。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-016",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Lily is at the market with her dad. Her mom is at home.\nWho is at home?",
+      "choices": [
+        "Lily and her dad.",
+        "Lily's dad.",
+        "Lily's mom.",
+        "Lily."
+      ],
+      "answer": 2,
+      "explanation": "Her mom is at home 的 Her 是 Lily 的，所以在家的是 Lily 的媽媽。Lily 和爸爸在市集。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-017",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Five birds are in the tree. Two birds fly away.\nHow many birds are in the tree now?",
+      "choices": [
+        "Seven.",
+        "Three.",
+        "Five.",
+        "Two."
+      ],
+      "answer": 1,
+      "explanation": "fly away 是「飛走」，5－2＝3，樹上還有三隻。兩隻是飛走的，加起來變七隻就錯了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-018",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "A: ___\nB: He's in the garden.\nA: What is he doing there?\nB: He's feeding the ducks.\nA 先問了什麼？",
+      "choices": [
+        "Where's Ben?",
+        "What's Ben doing?",
+        "How old is Ben?",
+        "Who's in the garden?"
+      ],
+      "answer": 0,
+      "explanation": "B 先回答 in the garden，是地方，所以 A 先用 Where 問。What is he doing 是 A 第二次才問的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-019",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "The king has a dog. The dog has a ball. The ball is red.\nWhat color is the dog's ball?",
+      "choices": [
+        "The ball.",
+        "The king.",
+        "Red.",
+        "Brown."
+      ],
+      "answer": 2,
+      "explanation": "What color 問顏色。The dog has a ball，The ball is red，所以狗的球是紅色的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    },
+    {
+      "id": "english-g3-ask-020",
+      "unitId": "english-II-basics",
+      "type": "choice",
+      "prompt": "Ann's cat is white. Ben's cat is black. The white cat is sleeping.\nWhose cat is sleeping?（whose：誰的）",
+      "choices": [
+        "The king's.",
+        "Ben's.",
+        "Ann's and Ben's.",
+        "Ann's."
+      ],
+      "answer": 3,
+      "explanation": "睡覺的是 The white cat（白貓），而 Ann's cat is white，所以是 Ann 的貓。Ben 的貓是黑色的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "zhuyin": false,
+      "curriculumCodes": [
+        "B-II-1"
+      ]
+    }
+  ]
+}

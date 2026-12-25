@@ -6,7 +6,7 @@
       "kind": "gear",
       "slot": "weapon",
       "price": 120,
-      "text": "石磨鎮的鐵匠借水磨磨了三天。他說，急著開鋒的劍容易捲刃。",
+      "text": "石磨鎮的鐵匠用水車推的磨石，慢慢磨了三天才磨好。他說磨得太急，劍很容易就鈍了。",
       "perk": {
         "kind": "slash",
         "amount": 0.08
@@ -32,7 +32,7 @@
       "kind": "gear",
       "slot": "shield",
       "price": 90,
-      "text": "拿舊倉門改的盾。背面還留著一排刻痕，是從前數麥袋時劃下的。",
+      "text": "拿舊倉門改的盾。背面還有一排刻痕，是以前的人數麥袋的時候刻的。",
       "perk": {
         "kind": "guard",
         "amount": 0.1
@@ -45,7 +45,7 @@
       "kind": "gear",
       "slot": "shield",
       "price": 280,
-      "text": "水閘換下來的鐵板，在河裡泡了二十年也沒鏽。鐵匠說，它早就學會怎麼擋了。",
+      "text": "水閘換下來的鐵板，在河裡泡了二十年也沒鏽。鐵匠說，那麼大的水都擋得住，擋一把劍一定沒問題。",
       "perk": {
         "kind": "guard",
         "amount": 0.2
@@ -71,7 +71,7 @@
       "kind": "gear",
       "slot": "charm",
       "price": 150,
-      "text": "長明城的抄寫士把鵝毛染藍，免得拿錯。筆尖削開一道細縫，墨水才肯慢慢走。",
+      "text": "長明城的抄寫士把鵝毛染藍，免得拿錯。筆尖切了一條細縫，墨水才會慢慢流出來。",
       "art": "items/item-blue-quill.webp",
       "perk": {
         "kind": "hint",
@@ -110,7 +110,7 @@
       "kind": "gear",
       "slot": "charm",
       "price": 120,
-      "text": "玻璃匠村磨的水晶片，裝進黃銅筒裡。三燈港的孩子看到紅帆，就跑去叫人開飯。",
+      "text": "玻璃匠村磨的水晶片，裝進黃銅筒裡。三燈港的孩子用它看海，一看到紅色的帆，就知道爸爸要回來吃飯了。",
       "art": "items/item-lookout-glass.webp",
       "perk": {
         "kind": "sight",
@@ -123,7 +123,7 @@
       "kind": "gear",
       "slot": "cape",
       "price": 110,
-      "text": "雲上牧場的羊毛織的，背後留了兩個洞給翅膀。幼龍穿上以後，一整天不肯脫。",
+      "text": "用雲上牧場的羊毛織的，背後留了兩個洞給翅膀。幼龍穿上以後，連睡覺都不肯脫。",
       "perk": {
         "kind": "breath",
         "amount": 0.08
@@ -149,7 +149,7 @@
       "kind": "gear",
       "slot": "bell",
       "price": 160,
-      "text": "雲上牧場的領頭羊戴過的鈴。鈴聲一響，草叢裡的星莓好像比較好找。",
+      "text": "雲上牧場的領頭羊戴過的鈴。幼龍戴上它走過草叢，好像比較容易找到星莓。",
       "perk": {
         "kind": "berry",
         "amount": 1
@@ -162,19 +162,19 @@
       "kind": "gear",
       "slot": "bell",
       "price": 260,
-      "text": "從擱淺的漁船上拆下來的。海民說，它只在有人要回家時才響得好聽。",
+      "text": "從擱淺的漁船上拆下來的。海民說，以前船快到港口的時候都會敲這個鐘，告訴家裡的人：「我們回來了。」",
       "perk": {
         "kind": "stars",
         "amount": 1
       },
       "art": "items/item-ship-bell.webp"
     },
-    {"id": "clinging-ring", "name": "不肯放手的戒指", "kind": "gear", "slot": "ring", "price": null, "text": "戒指內側的字被人刮過。戴上以後，手指變得很沉，怎麼轉也褪不下來。", "perk": {"kind": "time", "amount": 0.2}, "curse": {"side": {"kind": "pace", "amount": 0.15}, "name": "纏住戒指的墨影", "intro": "刮痕裡滲出一縷黑墨，在你的指節上繞了三圈。它好像很怕你走掉。", "inscription": "路遠慢慢走我在橋頭等", "trueName": "等人的戒指", "restored": "刮痕底下的字浮了出來：路遠，慢慢走，我在橋頭等。原來它不是要抓住你，只是怕你走得太急。", "text": "內側刻著：路遠，慢慢走，我在橋頭等。沒有人知道是誰刻的，也不知道後來等到了沒有。"}},
-    {"id": "debt-sword", "name": "討債的劍", "kind": "gear", "slot": "weapon", "price": null, "text": "劍柄纏著一層又一層的欠條。握住它的人，總覺得背後有人要來討錢。", "perk": {"kind": "slash", "amount": 0.2}, "curse": {"side": {"kind": "guard", "amount": 0.15}, "name": "守著舊帳的墨影", "intro": "欠條一張張翻起來，背後伸出一隻墨黑的手。它反覆數著同一個數目，從來沒有數完。", "inscription": "此帳已清劍歸原主兩不相欠", "trueName": "還清的劍", "restored": "最裡面那張不是欠條，是收據：此帳已清，劍歸原主，兩不相欠。錢早就還完了，只是沒有人告訴它。", "text": "劍柄裡收著一張舊收據。它已經不必再數了，揮起來也輕了許多。"}},
-    {"id": "breakwater-blade", "name": "防波堤長劍", "kind": "gear", "slot": "weapon", "price": 190, "text": "三燈港的鐵匠把護手打成兩道浪。劍一舉高，兩道浪就托起一顆藍玻璃珠。", "perk": {"kind": "slash", "amount": 0.11}, "art": "items/item-breakwater-blade.webp"},
+    {"id": "clinging-ring", "name": "不肯放手的戒指", "kind": "gear", "slot": "ring", "price": null, "text": "戒指內側的字被人刮過。戴上以後，手指變得好重，怎麼轉也拿不下來。", "perk": {"kind": "time", "amount": 0.2}, "curse": {"side": {"kind": "pace", "amount": 0.15}, "name": "纏住戒指的墨影", "intro": "刮掉的地方冒出一條黑色的墨，在你的手指上繞了三圈，抓得緊緊的，好像很怕你走掉。", "inscription": "路遠慢慢走我在橋頭等", "trueName": "等人的戒指", "restored": "刮痕底下的字浮了出來：路遠，慢慢走，我在橋頭等。原來它不是要抓住你，只是怕你走得太急。", "text": "內側刻著：路遠，慢慢走，我在橋頭等。沒有人知道是誰刻的，也不知道後來等到了沒有。"}},
+    {"id": "debt-sword", "name": "討債的劍", "kind": "gear", "slot": "weapon", "price": null, "text": "劍柄上包著一層又一層的欠條，就是記著誰欠誰錢的紙。拿起它，總覺得後面有人要來討錢。", "perk": {"kind": "slash", "amount": 0.2}, "curse": {"side": {"kind": "guard", "amount": 0.15}, "name": "守著舊帳的墨影", "intro": "欠條一張一張翻起來，後面伸出一隻黑黑的手。它一直數，數到一半又從頭開始，怎麼數都不放心。", "inscription": "此帳已清劍歸原主兩不相欠", "trueName": "還清的劍", "restored": "最裡面那張不是欠條，是收據：此帳已清，劍歸原主，兩不相欠。意思是錢早就還清，誰也不欠誰了，只是沒有人告訴它。", "text": "劍柄裡收著一張舊收據。錢還清了，它不用再擔心，拿起來也變輕了。"}},
+    {"id": "breakwater-blade", "name": "防波堤長劍", "kind": "gear", "slot": "weapon", "price": 190, "text": "三燈港的鐵匠把護手打成兩道浪。中間鑲著一顆藍色的玻璃珠，像浪花捧著大海。", "perk": {"kind": "slash", "amount": 0.11}, "art": "items/item-breakwater-blade.webp"},
     {"id": "lobster-shield", "name": "龍蝦盾", "kind": "gear", "slot": "shield", "price": 138, "text": "船匠拿造船剩下的木板拼了這面盾。小水手畫的紅龍蝦，兩隻大螯剛好護住盾邊。", "perk": {"kind": "guard", "amount": 0.13}, "art": "items/item-lobster-shield.webp"},
-    {"id": "tide-hourglass", "name": "潮汐沙漏", "kind": "gear", "slot": "charm", "price": 112, "text": "漲潮前，碼頭上的孩子輪流翻沙漏。沙子快漏完，第一艘船就到了。", "perk": {"kind": "time", "amount": 0.12}, "art": "items/item-tide-hourglass.webp"},
-    {"id": "sail-cape", "name": "風帆披風", "kind": "gear", "slot": "cape", "price": 144, "text": "一張舊帆裁了九件披風。幼龍挑了帆角那一件，上頭還有一枚穿繩的銅環。", "perk": {"kind": "breath", "amount": 0.1}, "art": "items/item-sail-cape.webp"},
-    {"id": "conch-bell", "name": "海螺鈴", "kind": "gear", "slot": "bell", "price": 44, "text": "海民把小銅舌掛進空螺殼。幼龍趴著不動的時候，殼裡還聽得見浪。", "perk": {"kind": "pace", "amount": 0.04}, "art": "items/item-conch-bell.webp"}
+    {"id": "tide-hourglass", "name": "潮汐沙漏", "kind": "gear", "slot": "charm", "price": 112, "text": "漲潮前，碼頭上的孩子輪流翻沙漏。沙子快要漏完的時候，海水就夠高了，船可以開進港口。", "perk": {"kind": "time", "amount": 0.12}, "art": "items/item-tide-hourglass.webp"},
+    {"id": "sail-cape", "name": "風帆披風", "kind": "gear", "slot": "cape", "price": 144, "text": "一張舊帆裁了九件披風。幼龍挑了帆角那一件，上面還有一枚穿繩的銅環。", "perk": {"kind": "breath", "amount": 0.1}, "art": "items/item-sail-cape.webp"},
+    {"id": "conch-bell", "name": "海螺鈴", "kind": "gear", "slot": "bell", "price": 44, "text": "海民把小銅舌掛進空螺殼。幼龍跑起來會叮叮響。不動的時候，把耳朵靠近，還聽得到海浪的聲音。", "perk": {"kind": "pace", "amount": 0.04}, "art": "items/item-conch-bell.webp"}
   ]
 }

@@ -11,6 +11,10 @@ export function has(p: Pick<Progress, 'flags' | 'story'>, flag: string): boolean
   return !!got && (!ending || got === ending);
 }
 
+/** 小站上輪到哪一則：還沒聽完、條件也到了的第一則。都聽完了是 null，就在這裡歇腳 */
+export const nextTale = <T extends { id: string; needs?: readonly string[] | undefined }>(list: readonly T[], p: Pick<Progress, 'flags' | 'story'>): T | null =>
+  list.find((t) => !p.story[t.id]?.ending && (t.needs ?? []).every((f) => has(p, f))) ?? null;
+
 export type QuestState = 'hidden' | 'open' | 'taken' | 'done';
 /** open：可以接下，手札還沒有記；taken：走過第一段 */
 export function stateOf(q: Quest, p: Progress): QuestState {

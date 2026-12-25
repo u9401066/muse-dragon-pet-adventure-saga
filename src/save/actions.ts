@@ -7,12 +7,13 @@ import { REGALIA, regaliaState } from '../../assets/battle/worn/regalia.ts';
 import type { Foe, GearSet, Haggle, Item, Shop } from '../content/schema.ts';
 import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';
-import { choose } from '../engine/swordbook.ts';
-import { awakened, breathOf, BREATHS, idlest, LOOKS, type Breath } from '../engine/breath.ts';
+import { gateOf, skillsOf, type Who } from '../engine/skilltree.ts';
+import { breathOf, BREATHS, idlest, LOOKS, type Breath } from '../engine/breath.ts';
 import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } from '../engine/dragon.ts';
-import { doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
+import { deepEnough, doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
 import { cursed, FORGE, forgeable, perksOf } from '../engine/gear.ts';
-import { levelOf, lightsOf, nextStage } from '../engine/growth.ts';
+import { NAME_ROW } from '../engine/duel.ts';
+import { AIR_XP, airOf, levelOf, lightsOf, nextStage } from '../engine/growth.ts';
 import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
 import { ROOMS, type DragonStage, type RoomSlug, type SaveData, type Subject, type Subtitle, type TextSize, type TimeMode } from './types.ts';
 
@@ -22,7 +23,7 @@ export type GameAction =
   | { type: 'answer'; id: string; choice: number; drill?: true }
   /** 聽寫：id 為「listen:<劇本>/<節點>」 */
   | { type: 'dictate'; id: string; text: string }
-  | { type: 'win'; foe: string }
+  | { type: 'win'; foe: string; /** 路上的影子：只長氣息，不算找回名字 */ road?: true | undefined }
   /** 落敗；back 為這一場念回的真名比例，保留三分之一 */
   | { type: 'lose'; foe: string; back: number }
   /** 在營火邊看懂了，得到餘燼；帶進下一場就用掉 */
@@ -47,8 +48,9 @@ export type GameAction =
   | { type: 'haggle'; choice: number }
   /** 穿上；已經穿著就脫下 */
   | { type: 'equip'; item: string }
-  /** 希爾薇劍譜換一招 */
-  | { type: 'form'; form: string }
+  /** 技能樹：學一格；全部收回重點 */
+  | { type: 'learn'; who: Who; skill: string }
+  | { type: 'unlearn'; who: Who }
   /** 換上已解鎖的外觀 */
   | { type: 'look'; look: string }
   /** 贏了解咒戰，解開詛咒 */
@@ -82,7 +84,7 @@ export const SERVER_ONLY: readonly GameAction['type'][] = ['roam', 'work'];
 /** 結算需要查的內容；查不到就不給獎勵 */
 export interface Content {
   question(id: string): { subject: Subject; difficulty: Difficulty; answer: number; /** 聽寫題的答案 */ word?: string | undefined } | undefined;
-  foe(id: string): Pick<Foe, 'level' | 'kind'> | undefined;
+  foe(id: string): (Pick<Foe, 'level' | 'kind'> & Partial<Pick<Foe, 'inscription'>>) | undefined;
   /** 結局的獎勵；不存在的結局回傳 undefined */
   ending(chapter: string, ending: string): (Loot & { quest?: boolean }) | undefined;
   item(id: string): Item | undefined;
@@ -96,7 +98,7 @@ export interface Content {
 }
 export interface Loot { coins: number; items: string[] }
 
-export interface Gains { /** 得到的心石 */ heart?: Breath | undefined; xp: number; berries: number; coins: number; items: string[]; level: number | null; stage: DragonStage | null }
+export interface Gains { /** 得到的心石 */ heart?: Breath | undefined; /** 練到的氣息；level 是剛升到的等級 */ air?: { breath: Breath; xp: number; level: number | null } | undefined; xp: number; berries: number; coins: number; items: string[]; level: number | null; stage: DragonStage | null }
 export type Refusal = 'no-berry' | 'full' | 'sleeping' | 'tired' | 'not-tired' | 'not-here' | 'not-ready' | 'poor' | 'owned' | 'full-nest' | 'cursed' | 'marked' | 'unknown';
 export interface Result { save: SaveData; gains: Gains; refused: Refusal | null }
 
@@ -143,6 +145,13 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
   if (save.daily.date !== today) save.daily = { date: today, careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false };
   const add = (list: string[], v: string): boolean => (list.includes(v) ? false : (list.push(v), true));
 
+  /** 替哪一種失名者喚名，就練到哪一種氣息 */
+  const breathe = (b: Breath, xp: number): void => {
+    const was = airOf(dragon.essence, b);
+    dragon.essence = { ...dragon.essence, [b]: (dragon.essence[b] ?? 0) + xp };
+    const now = airOf(dragon.essence, b);
+    gains.air = { breath: b, xp, level: now > was ? now : null };
+  };
   const give = (item: string, n: number): void => {
     const row = save.inventory.find((i) => i.item === item);
     if (row) row.count += n; else save.inventory.push({ item, count: n });
@@ -166,10 +175,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       if (!q || (q.word !== undefined) !== (action.type === 'dictate')) return refuse('unknown');
       dragon.sleeping = false; // 要出門就會醒來
       const right = action.type === 'dictate' ? spelled(action.text) === spelled(q.word!) : action.choice === q.answer, times = progress.seen[action.id] ?? 0, missed = progress.wrongBook.indexOf(action.id);
-      // 舊檔可能已達標卻還沒記下氣息。先保留已開的門，免得第一題答錯就收回。
-      dragon.breaths = awakened(save);
       progress.subjects[q.subject] = applyAnswer(progress.subjects[q.subject], right, q.difficulty, { wrongBookRetry: missed >= 0 });
-      dragon.breaths = awakened(save);
       let day = progress.dailyStudy.find((d) => d.date === today);
       if (!day) { day = { date: today, answered: 0, correct: 0 }; progress.dailyStudy = [...progress.dailyStudy, day].slice(-7); }
       day.answered++;
@@ -188,16 +194,20 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'win': {
       const foe = content.foe(action.foe);
       if (!foe) return refuse('unknown');
+      const breath = breathOf(foe.kind), big = foe.inscription?.length === NAME_ROW * 2 ? 2 : 1;
+      if (action.road) { breathe(breath, AIR_XP.road); break; }
       delete progress.losses[action.foe];
-      const { level } = foe, breath = breathOf(foe.kind), rested = !save.daily.rested && idlest(progress.breathed).includes(breath);
-      const bonus = perksOf(save.equipment, content.item, progress.lifted, content.sets).berry;
+      const { level } = foe, rested = !save.daily.rested && idlest(progress.breathed).includes(breath);
+      const bonus = perksOf(save.equipment, content.item, progress.lifted, content.sets, save.sylvie).berry;
       if (add(progress.restored, action.foe)) {
+        breathe(breath, AIR_XP.first * big);
         gains.xp = REWARD.winPerLevel * level;
         gains.berries = REWARD.winBerries + bonus;
         gains.coins = REWARD.winCoinsPerLevel * level;
         save.sylvie.battleXp += gains.xp;
         save.sylvie.level = sylvieLevel(save.sylvie.knightXp, save.sylvie.battleXp);
-      } else if (add(save.daily.practiced, action.foe)) { gains.berries = REWARD.practiceBerries + bonus; gains.coins = REWARD.practiceCoins; }
+      } else if (add(save.daily.practiced, action.foe)) { gains.berries = REWARD.practiceBerries + bonus; gains.coins = REWARD.practiceCoins; breathe(breath, AIR_XP.practice * big); }
+      else breathe(breath, AIR_XP.again);
       // 第一次復名，以及每天第一次練習，都會留下一份材料
       if (gains.coins > 0) { const left = content.leaves?.(action.foe); if (left) loot({ coins: 0, items: [left] }); }
       // 請久沒用的氣息回來，不用扣分催孩子練弱科
@@ -296,12 +306,17 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       save.equipment[item.slot] = save.equipment[item.slot] === item.id ? null : item.id;
       break;
     }
-    case 'form': {
-      const skills = choose(save.sylvie, action.form);
-      if (!skills) return refuse('unknown');
-      save.sylvie.skills = skills;
+    case 'learn': {
+      const gate = gateOf(save, action.who, action.skill);
+      if (gate !== 'ready') return refuse(gate === null ? 'unknown' : 'not-ready');
+      // 順便把舊存檔裡已經不算數的清掉
+      const now = [...skillsOf(save, action.who).map((s) => s.id), action.skill];
+      if (action.who === 'sylvie') save.sylvie.skills = now; else save.dragon.arts = now;
       break;
     }
+    case 'unlearn':
+      if (action.who === 'sylvie') save.sylvie.skills = []; else save.dragon.arts = [];
+      break;
     case 'look':
       if (!formsOf(save).some((l) => l.id === action.look)) return refuse('unknown');
       dragon.look = action.look;
@@ -379,7 +394,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       const next = nextStage(save);
       if (!next?.ready || action.hearts.length !== heartsFor(next.stage) || !holds(dragon.hearts, action.hearts)) return refuse('not-ready');
       const look = formOf(action.hearts);
-      if (!look || !grownFor(look, next.stage)) return refuse('not-ready');
+      if (!look || !grownFor(look, next.stage) || !deepEnough(save, next.stage, action.hearts)) return refuse('not-ready');
       dragon.hearts = spend(dragon.hearts, action.hearts);
       dragon.stage = gains.stage = next.stage;
       add(dragon.forms, look.id); dragon.look = look.id;
@@ -388,7 +403,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'reshape': {
       const look = LOOKS.find((l) => l.id === action.look);
       if (!look || formOf(action.hearts) !== look || !grownFor(look, dragon.stage) || dragon.forms.includes(look.id)) return refuse('unknown');
-      if (!holds(dragon.hearts, action.hearts)) return refuse('not-ready');
+      if (!holds(dragon.hearts, action.hearts) || !deepEnough(save, look.from, action.hearts)) return refuse('not-ready');
       dragon.hearts = spend(dragon.hearts, action.hearts);
       dragon.forms.push(look.id); dragon.look = look.id;
       break;
@@ -398,6 +413,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       if (doorOf(save, b, today) !== 'open') return refuse('not-ready');
       delete progress.losses[`heart:${b}`];
       gains.xp = REWARD.layerXp * (trial.layer + 1);
+      breathe(b, AIR_XP.layer);
       progress.breathed[b] = today;
       if (trial.layer + 1 < LAYERS) { progress.trials[b] = { ...trial, layer: trial.layer + 1 }; break; }
       progress.trials[b] = { layer: 0, won: trial.won + 1, last: today };

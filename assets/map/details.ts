@@ -178,12 +178,40 @@ import notDrawer from './semester/not-drawer.webp';
 import notLadder from './semester/not-ladder.webp';
 import notLadderAfter from './semester/not-ladder-after.webp';
 import airRack from './semester/air-rack.webp';
+import watchTower from './bld-watch-tower.webp';
+import watchTowerFree from './bld-watch-tower-free.webp';
+import watchTowerSoft from './bld-watch-tower-soft.webp';
+import wreck from './bld-wreck.webp';
+import bridgeInn from './bld-bridge-inn.webp';
+import bridgeInnTurned from './bld-bridge-inn-turned.webp';
+import stopBoat from './prop-stop-boat.webp';
+import tideBoard from './prop-tide-board.webp';
+import kneelingPier from './prop-kneeling-pier.webp';
+
+const innLights = {
+  windows: [[-40, 38], [40, 38], [-33, 110], [33, 110], [0, 147]],
+  chimney: [39, 188],
+} as const;
 
 export const details: Readonly<Record<string, Sheet>> = {
   ...scenerySheets,
   ...errandSheets,
+  // 回頭礁的沉船可以進船艙，停石號則是沙灘上倒扣的小船。
+  'detail-watch-tower': { url: watchTower },
+  'detail-watch-tower-free': { url: watchTowerFree },
+  'detail-watch-tower-soft': { url: watchTowerSoft },
+  'detail-wreck': { url: wreck },
+  'detail-stop-boat': { url: stopBoat },
+  'detail-tide-board': { url: tideBoard },
+  'detail-bridge-inn': { url: bridgeInn, ...innLights },
+  'detail-bridge-inn-turned': {
+    url: bridgeInnTurned,
+    ...innLights,
+    words: { text: '對不起。上次是我拔的。', x: 304, y: 465, size: 7 },
+  },
+  'detail-kneeling-pier': { url: kneelingPier },
   'detail-road-anvil': { url: roadAnvil },
-  // 岔路旅店和封印書庫的支線道具。鎖鏈書、酒杯小妖和老樹人沿用失名者圖，書架與燭台沿用室內圖。
+  // 岔路旅店和封印書庫的支線道具。鎖鏈書、酒杯小妖和老樹人沿用失名者圖，書架與燭臺沿用室內圖。
   'detail-post': { url: post },
   'detail-m3gone-cloaks': { url: m3goneCloaks },
   'detail-m3sing-sheep': { url: m3singSheep },
@@ -378,13 +406,16 @@ const after: Record<string, readonly [string, string]> = {
   'tiny-ox': ['q3-ox-day-off', 'hat'],
   'old-millstone': ['q3-not-flour', 'cross'],
 };
-export const normalKey = (key: string): string => key.replace(/^detail-(mill-scale|toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile|boot-armor|roof-mound|glow-grass|lm-cover)-(fixed|hat|cross|open|hung|after|missing)$/, 'detail-$1');
+export const normalKey = (key: string): string => key
+  .replace(/^detail-(mill-scale|toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile|boot-armor|roof-mound|glow-grass|lm-cover)-(fixed|hat|cross|open|hung|after|missing)$/, 'detail-$1')
+  .replace(/^detail-(watch-tower|bridge-inn)-(free|soft|turned)$/, 'detail-$1');
 
 export function detailOf(o: ZoneObject, done: readonly string[] = []): string | undefined {
   if (o.kind === 'foe') return;
   if (o.kind === 'npc' && o.id !== 'duck-treant' && o.id !== 'duck-treant-awake') return;
   const key = o.id === 'big-scale' ? 'detail-mill-scale' : 'detail-' + o.id;
   if (!details[key]) return;
+  if (o.kind === 'building' && normalKey(o.sprite) === key && details[o.sprite]) return o.sprite;
   const pair = after[o.id];
   return pair && done.includes(pair[0]) ? key + '-' + pair[1] : key;
 }

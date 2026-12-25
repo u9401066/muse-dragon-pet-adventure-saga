@@ -13,8 +13,8 @@
 
 ## 0. 現況盤點（2026-12-25）
 
-- **0.2.0（下學期主線＋五條長路）**：製作中，逐項狀態看 [`docs/release-0.2.md`](docs/release-0.2.md)。長路與 50 則路邊故事看 [`docs/long-roads.md`](docs/long-roads.md)。
-- **0.2.0 之後的順序**：鎮民日常對話 → 暑假主線與支線 → 三年級自然補課綱 → 書庫與題庫補量 → 四、六年級與國一。
+- **0.3.0（三、五年級完整四章＋新大地圖）**：✅ 2026-12-25 出版，內容併入原本的 0.2.0（下學期主線＋五條長路）。份量與缺口看 [`docs/release-0.3.md`](docs/release-0.3.md)。
+- **0.3.0 之後的順序**：0.3.1 修真機問題、補插圖與配音 → 鎮民日常對話 → 主線補到 40 小時 → 四、六年級與國一。
 - **0.1.0（三、五年級到寒假結束）**：✅ 2026-12-25 標記；標記後要補的真機驗收看 [`docs/release-0.1.md`](docs/release-0.1.md)。
 - **文本份量**：跑 `bun run volume`；每一章的進度看 [`docs/quest-progress.md`](docs/quest-progress.md)，目標與算法看 [`docs/volume-plan.md`](docs/volume-plan.md)。
 - **美術缺口**：[`docs/scene-objects.md`](docs/scene-objects.md)（地圖物件）、[`docs/scene-list.md`](docs/scene-list.md)（劇情插圖）、[`docs/npc-list.md`](docs/npc-list.md)（人物）。

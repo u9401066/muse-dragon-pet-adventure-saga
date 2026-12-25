@@ -12,7 +12,10 @@ import { artPacks } from './art-packs.ts';
 import { GAME } from '../src/ui/game.ts';
 
 process.chdir(resolve(import.meta.dir, '..')); // 從任何目錄執行都找得到字型與圖片
-const define = { 'process.env.NODE_ENV': '"production"' };
+const sha = Bun.spawnSync(['git', 'rev-parse', '--short=7', 'HEAD']).stdout.toString().trim(), dirty = Bun.spawnSync(['git', 'status', '--porcelain', '-uno']).stdout.length > 0;
+const now = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).replace(',', '');
+/** 建置代號會顯示在遊戲裡（src/ui/version.ts）。有還沒提交的改動時加上「＋」 */
+const define = { 'process.env.NODE_ENV': '"production"', __BUILD__: JSON.stringify(`${now}・${sha}${dirty ? '＋' : ''}`) };
 const HEAD = `<!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${GAME.name}：${GAME.tagline}（試玩版）</title><meta name="claude:search" content="直拿手機試玩：在古地圖上旅行，走進石磨鎮、三燈港、無聲穀窖與雷痕崖，閱讀羊皮信、解開託付、限時喚名戰、照顧幼龍">`;

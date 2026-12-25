@@ -1,0 +1,44 @@
+{
+  "traces": [
+    {
+      "id": "tr-r-pond-bowls",
+      "from": "done:s5-rains-supper",
+      "ending": "bring-a-bowl",
+      "kind": "prop",
+      "sprite": "detail-loft-pebbles",
+      "name": "帶來的碗",
+      "at": [
+        843.5,
+        908.5
+      ],
+      "near": "百塘田",
+      "place": "hundred-ponds",
+      "talk": [
+        "橋頭多了一排大大小小的碗。最小的那只裡面，擱著一把缺了齒的木耙。",
+        "崔佛正拿刀削一根小木齒。「這把我認得。我小時候拿它耙過樹葉。」",
+        "幼龍踮起腳尖。「你小時候也要自己帶碗嗎？」"
+      ],
+      "art": "pond-bowls：帶來的碗"
+    },
+    {
+      "id": "tr-r-pond-map",
+      "from": "done:s5-rains-supper",
+      "ending": "draw-the-ditch",
+      "kind": "prop",
+      "sprite": "detail-notice",
+      "name": "柳溝圖",
+      "at": [
+        843.5,
+        908.5
+      ],
+      "near": "百塘田",
+      "place": "hundred-ponds",
+      "talk": [
+        "圖上多了好幾個指印。石坎旁邊，有人畫了一把缺了齒的木耙，還把你畫的第三棵樹圈了起來。",
+        "旁邊寫著「這是梨樹。秋天來吃。」",
+        "幼龍把那行字念了兩遍。「秋天從哪一天開始？」"
+      ],
+      "art": "pond-map：柳溝圖"
+    }
+  ]
+}

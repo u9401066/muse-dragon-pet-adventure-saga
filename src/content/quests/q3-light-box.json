@@ -1,0 +1,772 @@
+{
+  "questId": "q3-light-box",
+  "title": "最亮的那一箱",
+  "grade": 3,
+  "curriculum": [
+    "英 Ac-II-3",
+    "英 B-II-1"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "漢克",
+  "note": "瑪露在船上喊：“The light box, please!” light 就是燈，大家抬了一箱燈給她，她卻搖頭。",
+  "needs": [
+    "done:q3-old-biscuit"
+  ],
+  "cast": {
+    "fisher": "漢克",
+    "man": "丹尼",
+    "girl": "蒂莉",
+    "shipwright": "歐文",
+    "innkeeper": "瑪莎",
+    "toby": "托比",
+    "malu": "瑪露"
+  },
+  "beats": [
+    {
+      "object": "anchor",
+      "at": "a01",
+      "until": "b01",
+      "objective": "瑪露從船艙裡探出頭來，好像在找人幫忙。到大鐵錨那邊看看"
+    },
+    {
+      "object": "shed-bench",
+      "at": "b01",
+      "until": "c01",
+      "objective": "瑪露要的箱子放在船匠棚。進去找找看"
+    },
+    {
+      "object": "anchor",
+      "at": "c01",
+      "until": "d01",
+      "objective": "大家把箱子抬到船邊了。跟過去看看瑪露滿不滿意"
+    },
+    {
+      "object": "shed-bench",
+      "at": "d01",
+      "objective": "回船匠棚，把瑪露真正要的那一箱拿給她"
+    }
+  ],
+  "changes": [
+    {
+      "object": "anchor",
+      "ending": "little-feather",
+      "talk": [
+        "小船的門邊掛著一條小被子，邊上縫了一根白羽毛。那是大家給寶寶取的小名：小羽毛。"
+      ]
+    },
+    {
+      "object": "anchor",
+      "ending": "little-lantern",
+      "talk": [
+        "小船的門邊掛著一盞小小的燈，天一黑就點起來。那是大家給寶寶取的小名：小燈籠。"
+      ]
+    },
+    {
+      "object": "shed-bench",
+      "talk": [
+        "兩個木箱都空了。一個箱子上寫著 LIGHT，旁邊畫了一根羽毛。另一個箱子上寫著 LIGHTS，旁邊畫了一盞燈。",
+        "歐文說，字長得一樣沒關係，旁邊畫個圖，大家就不會抬錯了。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "天快黑了，北風吹得很冷。昨天夜裡，瑪露的寶寶在船上出生了，是個女孩。今天全鎮的人走過碼頭，都會踮起腳尖，怕吵醒她。這時候，船艙的門打開了一條縫。",
+      "en": "It is cold, and the sky is dark. Malu has a new baby girl! Everyone walks quietly by the boat.",
+      "listen": "dark",
+      "next": "a01b"
+    },
+    "a01b": {
+      "type": "narration",
+      "text": "瑪露的小船又小又窄，寶寶睡的搖籃是用一個魚籃做的。蒂莉一整天都抱著她的海語筆記，等在大鐵錨旁邊。她說寶寶一出生就會聽到海語和港口的話，她要當第一個跟寶寶說話的人。",
+      "en": "The boat is very small. The baby sleeps in a fish basket. Tilly waits by the boat all day. She wants to say hello.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "malu",
+      "text": "“The light box, please! It is in the shed!”",
+      "en": "The light box, please! It is in the shed!",
+      "listen": "box",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "瑪露說完，寶寶哭了，她趕快關上門。岸上的人你看我，我看你，然後一起笑了。Light！全三燈港最會的海語，就是這個字。上次為了那艘大船，每個人都學過。",
+      "en": "The baby cries. Malu closes the door. The people on the quay smile. Light! They all know this word!",
+      "listen": "door",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "fisher",
+      "text": "Light 就是燈。這個字我連睡覺都會念。",
+      "en": "Light! I say this word in my sleep.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "excited",
+      "text": "Box 是箱子，shed 是船匠棚。所以她要船匠棚裡的……一箱燈！",
+      "en": "A box. In the shed. A box of lights!",
+      "listen": "shed",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "對！天黑了，船艙裡面黑漆漆的，她要燈照寶寶！",
+      "en": "It is dark in the boat. She wants to see the baby!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "這樣說很有道理。芬恩今天到隔壁村子送貨，要晚上才回來，沒有人可以再問一次。托比的嗓子還沒有好，在船艙裡幫媽媽搖搖籃。大家決定自己去搬。",
+      "en": "Finn is not here today. Toby still has no voice. So you go to the shed.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "燈有玻璃，很容易破。我們走慢一點，兩個人抬一邊。",
+      "en": "Lamps can break. We must walk slowly.",
+      "listen": "slowly",
+      "next": "a08b"
+    },
+    "a08b": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "寶寶才出生一天，你們說話小聲一點。搬完箱子，我煮一鍋熱湯給瑪露送過去。",
+      "en": "The baby is one day old. Please be quiet. I will make soup for Malu.",
+      "listen": "quiet",
+      "next": "a08c"
+    },
+    "a08c": {
+      "type": "narration",
+      "text": "大家踮著腳尖走上石階。走到一半，漢克又小聲念了一次：「Light。」丹尼也小聲接：「Light。」每個人都覺得，會說海語真是一件很棒的事。",
+      "en": "They walk on their toes. Light, says Hank. Light, says Danny. They are so happy to know this word.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "船匠棚裡放著兩個木箱，是托比家寄放的。為了騰出地方給寶寶，他們把東西先搬下船。兩個箱子一樣大，都用繩子綁得緊緊的，上面什麼字也沒有寫。",
+      "en": "There are two boxes in the shed. They look the same. There are no words on them.",
+      "listen": "two",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "不知道哪一箱是燈嗎？箱子是人家的，不可以隨便打開。不過板子有縫，可以看一看。",
+      "en": "This is not our box. Do not open it. But you can look in here.",
+      "listen": "open",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你把眼睛貼近左邊的箱子。縫裡有東西一閃一閃，金黃色的，圓圓的，是銅燈！右邊的箱子只看得到一團白白的東西。歐文嫌它擋路，用一隻手就把它推到牆邊去了。",
+      "en": "You look in one box. Something is yellow and round. Lamps! In the other box, you see something white. Owen pushes it away with one hand.",
+      "listen": "round",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "找到了，就是左邊這一箱！",
+      "en": "This is it! This is the light box!",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "漢克彎下腰，用力一抬。箱子動也不動。丹尼也來幫忙，還是抬不起來。歐文來了，安諾來了，瑪莎也來了。五個大人喊一、二、三，箱子才離開地面，大概有一隻手掌那麼高。",
+      "en": "Hank can't lift the box. Danny helps. Owen helps. Arno and Martha help, too. One, two, three! Up it goes.",
+      "listen": "lift",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "man",
+      "text": "這麼多燈！瑪露是要把整個大海都照亮嗎？",
+      "en": "So many lamps! Does she want to light up the sea?",
+      "next": "b06b"
+    },
+    "b06b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "等一下。一箱這麼重，瑪露一個人在船上，她要怎麼搬進船艙？",
+      "en": "It is so heavy. How can Malu move it?",
+      "listen": "move",
+      "next": "b06c"
+    },
+    "b06c": {
+      "type": "line",
+      "speaker": "man",
+      "text": "所以才叫我們幫忙呀！我們好人做到底，幫她放進船艙裡。",
+      "en": "That is why we help her!",
+      "listen": "help",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "五個人抬一箱燈",
+      "text": "從船匠棚到碼頭，平常走一百步就到了。今天走了好久好久。\n\n漢克和丹尼抬前面，歐文和安諾抬後面，瑪莎扶著中間。希爾薇走在最前面喊口令：「左腳，右腳，左腳，右腳。」幼龍也想幫忙，牠爬到箱子上面，說要幫大家看路。歐文請牠下來，因為牠也有重量。\n\n第一次休息，是在棚子門口。丹尼說他的手變長了，可以摸到膝蓋。\n\n第二次休息，是在水井旁邊。瑪莎擦擦汗，說這一箱比三大袋麵粉還重。\n\n第三次休息，漢克坐在地上，不肯起來了。他說：「我當了三十年漁夫，抓過比這個輕的鯨魚。」蒂莉說鯨魚沒有這麼小的。漢克說：「所以我才放牠走。」\n\n大家笑得沒有力氣，又多休息了一次。\n\n天全黑了，他們終於把箱子抬到大鐵錨旁邊。五個人扶著腰，得意得不得了。最會的那個字，全鎮一起做到了。",
+      "glossary": [
+        {
+          "word": "口令",
+          "meaning": "大家一起做動作時，喊出來的話"
+        }
+      ],
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "箱子一放上小船，船身馬上往下沉了一大截，水差一點就漫到船板上來。瑪露衝出船艙，看見箱子，眼睛睜得好大，兩隻手一直搖。",
+      "en": "They put the box on the boat. The boat goes down, down! Malu runs out. She waves her hands.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "malu",
+      "expr": "surprised",
+      "text": "“No, no! Not this box! I want the light box!”",
+      "en": "No, no! Not this box! I want the light box!",
+      "listen": "want",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "大家趕快把箱子抬回岸上，船又浮起來了。漢克很著急，他從箱子的縫指進去，指著銅燈說：“Light! Light!” 他一個字一個字說得很清楚，怕瑪露沒聽懂。",
+      "en": "They take the box off the boat. Hank points at a lamp. Light! Light! he says.",
+      "listen": "lamp",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "malu",
+      "text": "“Yes, those are lights. But that is not the light box!”",
+      "en": "Yes, those are lights. But that is not the light box!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "fisher",
+      "expr": "sad",
+      "text": "她說是燈，又說不是燈的箱子。我的頭好痛。",
+      "en": "Yes, but no? My head!",
+      "listen": "head",
+      "next": "c05b"
+    },
+    "c05b": {
+      "type": "narration",
+      "text": "丹尼想，會不會是燈太髒了，看起來不夠亮？他從縫裡伸進一根手指頭，把銅燈擦得閃閃發光。蒂莉想，會不會是要先點起來？安諾就點起自己的提燈，舉高給瑪露看。",
+      "en": "Danny cleans a lamp. Is it good now? Arno holds up his lamp. Is this good?",
+      "next": "c05c"
+    },
+    "c05c": {
+      "type": "line",
+      "speaker": "malu",
+      "text": "“It is a very nice light. But I need the light box!”",
+      "en": "It is a very nice light. But I need the light box!",
+      "listen": "nice",
+      "next": "c05d"
+    },
+    "c05d": {
+      "type": "narration",
+      "text": "聽起來更奇怪了。她說燈很好，可是還是要 light box。岸上的人把聲音說得一次比一次大，瑪露也說得一次比一次慢。兩邊都知道對方很努力，可是誰也沒有弄懂。",
+      "en": "Hank says it loudly. Malu says it slowly. They all try, but they still do not understand.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "瑪露想用比的。她彎下腰，假裝抬一個東西，抬得臉都皺起來，然後搖搖頭。她又伸出一根手指頭，把手往上一揚，好像有什麼東西飛走了，然後笑著點點頭。",
+      "en": "Malu shows you. This one is hard to lift. No, no. This one goes up, up, up. Yes, yes!",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "我懂了！她要會飛的燈！",
+      "en": "I know! She wants a light that can fly!",
+      "listen": "fly",
+      "next": "c07b"
+    },
+    "c07b": {
+      "type": "narration",
+      "text": "幼龍馬上去試。牠借了漢克的釣竿，把一盞沒有點火的燈掛在線上，拉得高高的，搖過來，搖過去。瑪露看呆了，然後笑出了眼淚。她豎起大拇指，接著，還是搖搖頭。",
+      "en": "The dragon puts a lamp on Hank's fishing rod. Up, up it goes! Malu laughs. That is good. But no.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "choice",
+      "prompt": "瑪露比的動作，你覺得比較像在說什麼？",
+      "options": [
+        {
+          "text": "她嫌這箱燈不夠亮",
+          "next": "c09a"
+        },
+        {
+          "text": "她要的箱子拿起來不一樣",
+          "next": "c09b"
+        },
+        {
+          "text": "她要能掛在高處的燈",
+          "next": "c09c"
+        }
+      ]
+    },
+    "c09a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "亮不亮，她應該會指著眼睛。可是她比的是抬東西，臉還皺起來。跟力氣有關係。",
+      "en": "She does not point at her eyes. She lifts something.",
+      "next": "c10"
+    },
+    "c09b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我也注意到了，她兩次都在抬東西。一次很吃力，一次好像不用力氣。",
+      "en": "She lifts two things. One is hard. One is easy.",
+      "next": "c10"
+    },
+    "c09c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "掛在高處，手會伸上去掛。可是她是從下面往上抬，抬了兩次，都不一樣。",
+      "en": "She lifts two things. One is hard. One is easy.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "船艙裡的寶寶又哭了，聲音小小的，好像很冷。瑪露趕快跑進去。過了一會兒，托比出來了，手上拿著一張媽媽剛寫好的紙條。他把紙條交給你，牙齒冷得一直打顫。",
+      "en": "The baby cries again. Malu goes in. Toby comes out with a note. He is very cold.",
+      "listen": "note",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "瑪露的紙條",
+      "text": "Dear friends,\n\nI have two boxes in the shed.\nPlease bring me the light box.\nIt is not heavy. Toby can carry it.\nThe other box is too heavy for my boat!\n\nIt is very cold tonight.\nMy baby needs the light box now.\n\nThank you,\nMalu",
+      "glossary": [
+        {
+          "word": "bring",
+          "meaning": "拿過來"
+        },
+        {
+          "word": "heavy",
+          "meaning": "很重"
+        },
+        {
+          "word": "carry",
+          "meaning": "拿著、抱著走"
+        },
+        {
+          "word": "needs",
+          "meaning": "需要"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-light-box-p01-1",
+          "level": "retrieve",
+          "prompt": "瑪露說，誰拿得動 the light box？",
+          "choices": [
+            "漢克",
+            "五個大人一起",
+            "希爾薇",
+            "托比"
+          ],
+          "answer": 3,
+          "explanation": "紙條寫著 “Toby can carry it.”。托比才七、八歲，他一個人就抱得動。五個大人一起抬的，是另外那一箱。"
+        },
+        {
+          "id": "q3-light-box-p01-2",
+          "level": "infer",
+          "prompt": "大家抬來的那箱燈，紙條上是怎麼說的？",
+          "choices": [
+            "It is not heavy.",
+            "Toby can carry it.",
+            "The other box is too heavy for my boat!",
+            "My baby needs the light box now."
+          ],
+          "answer": 2,
+          "explanation": "那箱燈一放上去，船就往下沉，這就是 “too heavy for my boat”，對我的船來說太重了。其他三句說的都是瑪露想要的那一箱。"
+        },
+        {
+          "id": "q3-light-box-p01-3",
+          "level": "infer",
+          "prompt": "在這張紙條裡，“light” 是什麼意思？",
+          "choices": [
+            "很亮的",
+            "很輕的",
+            "裝著燈的",
+            "新買的"
+          ],
+          "answer": 1,
+          "explanation": "“light box” 後面馬上說 “It is not heavy.”，不重，還說小孩子就拿得動。所以這裡的 light 是「輕」。light 也可以是燈，可是裝燈的那一箱很重，跟這一句合不起來。"
+        },
+        {
+          "id": "q3-light-box-p01-4",
+          "level": "infer",
+          "prompt": "從最後兩句來猜，箱子裡最可能是什麼？",
+          "choices": [
+            "保暖的小被子",
+            "釣魚的工具",
+            "給客人的禮物",
+            "明天的早餐"
+          ],
+          "answer": 0,
+          "explanation": "“It is very cold tonight.” 今天晚上很冷，“My baby needs the light box now.” 寶寶現在就需要。寶寶覺得冷，要的應該是保暖的東西。"
+        }
+      ],
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "漢克沒有看紙條。他坐在那箱燈上面，不肯起來，因為他抬得最辛苦。他清清喉嚨，說了四句話。",
+      "en": "Hank sits on the box of lamps. He has four things to say.",
+      "next": "v01"
+    },
+    "v01": {
+      "type": "testify",
+      "speaker": "fisher",
+      "prompt": "漢克說的話，哪幾句和瑪露的紙條合不起來？",
+      "claims": [
+        {
+          "text": "瑪露有兩個箱子，都放在船匠棚。"
+        },
+        {
+          "text": "Light 就是燈！她要的一定是我抬的這一箱，很重的這一箱！",
+          "evidence": "not-heavy",
+          "reply": "不重？……可是這箱重得要命。那 light 就不只是燈了。"
+        },
+        {
+          "text": "船沉下去一點點沒關係，這一箱放在船上剛剛好。",
+          "evidence": "too-heavy",
+          "reply": "對我的船來說太重。好，我不抬了，我的腰也這麼說。"
+        },
+        {
+          "text": "她很急，今天晚上就要用。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "two-boxes",
+          "title": "紙條：箱子在哪裡",
+          "quote": "I have two boxes in the shed."
+        },
+        {
+          "id": "not-heavy",
+          "title": "紙條：是哪一箱",
+          "quote": "It is not heavy. Toby can carry it."
+        },
+        {
+          "id": "too-heavy",
+          "title": "紙條：另外一箱",
+          "quote": "The other box is too heavy for my boat!"
+        },
+        {
+          "id": "tonight",
+          "title": "紙條：為什麼急",
+          "quote": "It is very cold tonight."
+        }
+      ],
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "漢克從箱子上站了起來。一個字，全鎮都會，全鎮都沒有想到它還有別的意思。安諾點起一盞提燈，交給希爾薇：「走，再去一次船匠棚。這次不用五個人。」",
+      "en": "One word, two meanings! They all go back to the shed. This time, they do not need five people.",
+      "listen": "five",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "船匠棚裡，那個白白的箱子還靠在牆邊。旁邊還有歐文自己的幾個箱子，一個裝釘子，一個裝鋸下來的木頭。托比站在門口，等你告訴大家要拿哪一個。",
+      "en": "You are in the shed again. Toby looks at you. Which box is it?",
+      "listen": "which",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "choice",
+      "prompt": "瑪露說：“Please bring me the light box. It is not heavy.” 要拿哪一箱？",
+      "options": [
+        {
+          "text": "裝滿釘子的小木箱",
+          "next": "d03a"
+        },
+        {
+          "text": "歐文用一隻手就推開的大木箱",
+          "next": "d03b"
+        },
+        {
+          "text": "裝著木頭、掛了提燈的箱子",
+          "next": "d03c"
+        }
+      ]
+    },
+    "d03a": {
+      "type": "narration",
+      "text": "箱子小小的，可是你一提，手馬上往下掉。釘子是鐵做的，小箱子也可以很重。托比笑著搖搖頭，走到牆邊，抱住那個大木箱。",
+      "en": "It is a small box, but it is heavy! Toby walks to the big box.",
+      "next": "d04"
+    },
+    "d03b": {
+      "type": "narration",
+      "text": "對，它那麼大，歐文卻只用了一隻手。大家早就看到了，只是沒有想到這就是 light。托比走過去，抱住那個大木箱。",
+      "en": "Yes! It is big, but Owen pushed it with one hand. Toby walks to the big box.",
+      "next": "d04"
+    },
+    "d03c": {
+      "type": "narration",
+      "text": "提燈是剛剛才掛上去的，箱子裡是歐文的木頭，不是瑪露的東西。托比拉拉你的袖子，走到牆邊，抱住那個大木箱。",
+      "en": "That is Owen's box. It is full of wood. Toby walks to the big box.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "托比一個人就把箱子抱起來了，抱得比自己的頭還高。他看著那五個大人，用沙沙的聲音說：“Light!” 五個大人一起扶著腰，說不出話來。",
+      "en": "Toby lifts the big box. Up it goes! It is light! he says. The five people look at him.",
+      "listen": "light",
+      "next": "d04b"
+    },
+    "d04b": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "我剛才只用一隻手，就把它推到牆邊了。那時候我還想，這箱子怎麼這麼輕……我怎麼沒有說出來！",
+      "en": "I pushed it with one hand. I knew it was light! Why did I not say it?",
+      "listen": "hand",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "man",
+      "text": "五個人，抬了一個晚上……他一個人，走三步。",
+      "en": "Five people! And he can do it with two hands.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "箱子送到船上，小船一點都沒有往下沉。瑪露打開箱子，裡面全是羽毛做的小被子、小帽子和小襪子，白白的，鬆鬆的。她把小被子蓋在寶寶身上，寶寶馬上就不哭了。",
+      "en": "The box is on the boat. The boat does not go down. Malu opens the box. A little blanket! A little hat! The baby is warm now.",
+      "listen": "warm",
+      "next": "d06b"
+    },
+    "d06b": {
+      "type": "narration",
+      "text": "托比比給大家看：他每天早上在沙灘上走，撿海鳥掉下來的羽毛，洗乾淨，晒乾，存在袋子裡。他撿了整整一年。媽媽縫被子，他裝羽毛。這是他送給妹妹的第一份禮物。",
+      "en": "Toby walked on the beach every morning. He picked up feathers for one year. This is for his little sister.",
+      "listen": "sister",
+      "next": "d06c"
+    },
+    "d06c": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "難怪他一直搶著要抱這一箱。好孩子。",
+      "en": "He made this for her. Good boy!",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "原來 light 是「輕」！羽毛當然輕啦。",
+      "en": "Light! Not heavy! It is a box of feathers!",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "同一個字，前面後面說的話不一樣，意思就不一樣。下次我們要多聽一句再跑。",
+      "en": "One word can mean two things. Next time, we will listen first.",
+      "next": "d08b"
+    },
+    "d08b": {
+      "type": "narration",
+      "text": "托比的嗓子還沙沙的，可是他想玩。他拿起一根羽毛，說：“Light!” 又指著大鐵錨，彎下腰，皺起臉：“Heavy!” 大家一下子就懂了，搶著找東西來比。",
+      "en": "Toby has a game. A feather is light. The anchor is heavy! They all want to play.",
+      "listen": "game",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "跟托比玩一次。從最 heavy 的排到最 light 的。",
+      "items": [
+        "a big anchor",
+        "a box of lamps",
+        "a bowl of soup",
+        "a feather"
+      ],
+      "hint": "heavy 是重，light 是輕。想想看，哪一個要最多人抬",
+      "explanation": "大鐵錨（anchor）綁得住一艘船，最重。一箱燈（a box of lamps）要五個人抬。一碗湯（a bowl of soup）自己就端得動。羽毛（a feather）吹一口氣就飛走了，最輕。",
+      "next": "d08c"
+    },
+    "d08c": {
+      "type": "line",
+      "speaker": "fisher",
+      "text": "那我的腰現在是 heavy。",
+      "en": "My back is heavy now.",
+      "next": "d08d"
+    },
+    "d08d": {
+      "type": "narration",
+      "text": "瑪露從船艙探出頭來。她看看安諾手上的提燈，又看看皺著臉的寶寶，說：“The light is too bright. My baby can't sleep.”",
+      "en": "Malu looks at Arno's lamp. The light is too bright. My baby can't sleep.",
+      "listen": "sleep",
+      "next": "d08e"
+    },
+    "d08e": {
+      "type": "choice",
+      "prompt": "這一次，瑪露說的 light 是哪一個意思？大家要怎麼做？",
+      "options": [
+        {
+          "text": "是輕，把寶寶抱高一點",
+          "next": "d08f"
+        },
+        {
+          "text": "是燈，把提燈拿遠一點",
+          "next": "d08g"
+        },
+        {
+          "text": "是輕，再拿一箱羽毛來",
+          "next": "d08h"
+        }
+      ]
+    },
+    "d08f": {
+      "type": "narration",
+      "text": "漢克看看寶寶，寶寶的眼睛閉得緊緊的。輕的東西不會刺眼睛。他想了想，走過去把安諾的手往下壓，提燈放低了，寶寶的臉就不皺了。",
+      "en": "The baby can't open her eyes. It is the lamp! Hank takes it away.",
+      "next": "d08i"
+    },
+    "d08g": {
+      "type": "narration",
+      "text": "安諾把提燈拿到大鐵錨後面。寶寶的臉不皺了，瑪露點點頭。能讓人睡不著的 light，是照得很亮的燈。只要多聽後面那一句，就分得出來了。",
+      "en": "Arno takes the lamp away. Now the baby can sleep. Thank you, says Malu.",
+      "next": "d08i"
+    },
+    "d08h": {
+      "type": "narration",
+      "text": "船匠棚裡已經沒有羽毛了。漢克看看寶寶，寶寶的眼睛閉得緊緊的。是燈太亮了！安諾趕快把提燈拿到大鐵錨後面，寶寶的臉就不皺了。",
+      "en": "The baby can't open her eyes. It is the lamp! Arno takes it away.",
+      "next": "d08i"
+    },
+    "d08i": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "一個字，兩個意思。我要在筆記上寫兩行，一行畫燈，一行畫羽毛！",
+      "en": "One word, two lines in my book!",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "那麼，碼頭上那箱很重的燈怎麼辦？五個大人看著箱子，誰也不想再抬一次。瑪露看看他們，又看看天上，一顆星星也沒有。她笑著打開箱子，拿出一盞燈交給漢克。",
+      "en": "But what about the heavy box? No one wants to lift it again. Malu opens it. She gives Hank a lamp.",
+      "listen": "again",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "malu",
+      "text": "“One for you. One for you. One for you, too!”",
+      "en": "One for you. One for you. One for you, too!",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "正好芬恩送貨回來了。瑪莎、漢克、安諾、蒂莉、歐文、丹尼、芬恩、希爾薇、幼龍，還有你，一個人拿一盞，剛好十盞。大人把燈一盞一盞點亮。五個人抬不動的箱子，十個人一拿就空了。",
+      "en": "Finn is back! Ten friends take ten lamps. Now the heavy box is empty. The quay is full of light!",
+      "listen": "ten",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "十個人，十盞燈",
+      "text": "船匠棚離小船，平常走一百步。\n\n瑪莎站在旅店門口，舉著第一盞燈。安諾站在水井旁邊，丹尼站在路牌旁邊，一個人隔著十步，一直排到大鐵錨。天上沒有星星，地上卻有了一排。\n\n有兩艘漁船回來得晚，在外面找不到碼頭在哪裡。他們看見這一排光，慢慢地靠了過來。船上的人問，今天是什麼節日？\n\n「今天不是節日。」漢克說，「今天我們抬錯了箱子。」\n\n他說完，把空箱子舉起來。剛才五個人才抬得起來的箱子，他現在用一隻手舉著，還轉了一圈給大家看。\n\n“Now it is a light box!” 漢克說得好大聲。\n\n這是他今天說得最對的一句海語。瑪露笑彎了腰。她懷裡的寶寶包在羽毛被子裡，只露出一張小臉。寶寶打了一個呵欠，把小手伸出被子，張開，又握起來，好像也想拿一盞。",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "malu",
+      "expr": "gentle",
+      "text": "“My baby is so light. And she is our little light.”",
+      "en": "My baby is so light. And she is our little light.",
+      "listen": "little",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "choice",
+      "prompt": "瑪露抱著寶寶，說了兩次 light。大家想給寶寶取個小名，要聽你的。",
+      "options": [
+        {
+          "text": "她抱起來好輕，叫小羽毛",
+          "next": "e01"
+        },
+        {
+          "text": "她是全家的燈，叫小燈籠",
+          "next": "f01"
+        }
+      ]
+    },
+    "e01": {
+      "type": "narration",
+      "text": "「小羽毛！」大家小聲地叫。瑪露聽芬恩說完意思，把寶寶輕輕往上抱了一下，像抱一根羽毛。寶寶打了一個很小很小的噴嚏，十盞燈的火都沒有動。",
+      "en": "Little Feather! That is a good name. The baby is as light as a feather.",
+      "listen": "feather",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "little-feather",
+      "title": "輕輕的小羽毛",
+      "thought": {
+        "saw": "瑪露要 the light box，大家抬來一箱燈。",
+        "guessed": "light 就是燈，所以她要的是裝燈的那箱。",
+        "but": "可是箱子重得讓船往下沉，紙條卻說不重。",
+        "so": "原來 light 也可以是「輕」。看前後的話，才知道是哪一個。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 14
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "text": "「小燈籠！」大家小聲地叫。瑪露聽芬恩說完意思，把寶寶轉過來，讓她看外面。寶寶睜開眼睛，黑黑的眼睛裡面，有十個小小的光點。",
+      "en": "Little Lantern! That is a good name. The baby opens her eyes. She sees ten lights.",
+      "listen": "eyes",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "ending",
+      "endingId": "little-lantern",
+      "title": "全家的小燈籠",
+      "thought": {
+        "saw": "瑪露要 the light box，大家抬來一箱燈。",
+        "guessed": "light 就是燈，所以她要的是裝燈的那箱。",
+        "but": "可是箱子重得讓船往下沉，紙條卻說不重。",
+        "so": "原來 light 也可以是「輕」。看前後的話，才知道是哪一個。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 14
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    }
+  }
+}

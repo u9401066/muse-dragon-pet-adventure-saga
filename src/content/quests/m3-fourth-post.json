@@ -176,14 +176,14 @@
       "ending": "lamps-lowered",
       "talk": [
         "瑪莎的碗，我還她了。“The soup was hot.” 蓋子上這樣寫，就是這樣。",
-        "“Tomorrow.” 明天是哪一天？……你們別這樣看我。"
+        "“Tomorrow.” 明天是哪一天？……你們不要這樣看我。"
       ]
     },
     {
       "object": "hank",
       "talk": [
         "要看潮水簿？可以，先把手擦乾。",
-        "我爹重編的那只籃子，我們家用了四十七年，提把換過三次。蒂莉送飯就提那一只。",
+        "我爸爸重編的那個籃子，我們家用了四十七年，提把換過三次。蒂莉送飯就提那一個。",
         "牆裡的魚，我們今年一條也沒有拿。第四戶只是還沒有到。"
       ]
     }
@@ -191,7 +191,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "碼頭有三個泊位，停得下三條大船。中間立著一塊繫船石，船來了，繩子就綁在上面。安諾蹲在石頭旁邊，用手指點著上頭的繩痕，一圈一圈地數。",
+      "text": "漢克昨晚說，港口有三個停船的地方，叫作泊位。第二天，安諾蹲在碼頭的繫船石旁邊。船來了，繩子就綁在這塊石頭上，綁久了會磨出痕跡。他用手指點著繩痕，一圈一圈地數。",
       "en": "There are three places for boats. The boats tie up to this stone. Arno looks at the rope marks. He counts them.",
       "next": "a02"
     },
@@ -199,7 +199,7 @@
       "type": "line",
       "speaker": "man",
       "expr": "surprised",
-      "text": "泊位三個，繩痕四種。我數了五遍。",
+      "text": "奇怪，停船的地方只有三個，石頭上卻有四種不一樣的繩痕。我數了五遍，都是四種。",
       "en": "Three places. But four kinds of rope marks. I counted five times.",
       "listen": "four",
       "next": "a03"
@@ -207,33 +207,33 @@
     "a03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "多一個。你們家的碗也是這樣。",
+      "text": "多了一個！跟你們家多出來的那個碗一樣。",
       "en": "One too many. Just like your bowls!",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "man",
-      "text": "別笑。上次多出來的那一個，是我阿姨。",
+      "text": "對啊。上次多出來的那個碗，是我阿姨的。這次多出來的繩痕，會是誰的船呢？",
       "en": "Do not laugh. Last time, the extra one was my aunt.",
       "next": "a04b"
     },
     "a04b": {
       "type": "narration",
-      "text": "旁邊的攤子上，芬恩把手套疊好，又拆開。這幾天，他白天都守著貨架，一到傍晚就早早收攤，說要去看天氣。看哪一邊的天氣，問不出來。",
+      "text": "旁邊的攤子上，芬恩正把手套疊好，又拆開來重疊。這幾天，他一到傍晚就早早收攤，說要去看天氣。安諾問他到哪裡看，他又不肯說。",
       "en": "Finn is at his shop. He closes it every evening. I must look at the weather, he says.",
       "next": "a05"
     },
     "a05": {
       "type": "narration",
-      "text": "他從船匠棚裡抱出一塊木板，上面刻滿了字。老漁夫嫌年輕人老是問他同一件事，乾脆刻下來，誰問，就叫誰自己看。",
+      "text": "安諾從船匠棚裡抱出一塊木板，上面刻滿了字。老漁夫最會看繩痕認船，可是年輕人老是問他，他嫌煩，乾脆把方法刻下來，叫大家自己看。",
       "en": "The old fisherman does not like to talk. So he cut the words into wood. Read it.",
       "next": "p01"
     },
     "p01": {
       "type": "passage",
       "title": "看繩結認船",
-      "text": "船走了，繩子的印子還在。看印子，先比寬，再看結。\n\n比寬，用手指頭。別用手掌。手掌太大，每一種繩子都比它細，比了也分不出來。\n\n四根手指寬，是河口的船。載人也載木頭，重，繩子要粗。\n三根手指寬，是遠燈島的船。那邊風浪大。\n兩根手指寬，有兩種船，要再看結。打一個圈的，是南灣的船。打兩個圈，一大一小，排成魚頭和魚尾巴的，是海民的船。海民的結，從底下一拉就開，因為他們說走就走。\n\n海民不占泊位，從前都綁在棧橋最外頭的柱子上。漁船綁在棧橋兩邊。這塊石頭上，兩種都找不到。\n\n再看乾溼。海水淹不到的地方，繩痕還是溼的，船才剛走。繩痕乾了，上面有一層白白的鹽，船走了好幾天。繩痕長出藤壺，那條船很多年沒有來了。\n\n還有一種，只有一根手指寬，結是反著打的。我小時候天天看見，還跟撐船的人揮過手。是從哪裡來的船呢？話到了嘴邊，就沒有了。",
+      "text": "船走了，繩子的印子還在。看印子，先比寬，再看結。\n\n比寬，用手指頭。不要用手掌。手掌太大，每一種繩子都比它細，比了也分不出來。\n\n四根手指寬，是河口的船。載人也載木頭，重，繩子要粗。\n三根手指寬，是遠燈島的船。那邊風浪大。\n兩根手指寬，有兩種船，要再看結。打一個圈的，是南灣的船。打兩個圈，一大一小，排成魚頭和魚尾巴的，是海民的船。海民的結，從底下一拉就開，因為他們說走就走。\n\n海民不占泊位，從前都綁在棧橋最外面的柱子上。漁船綁在棧橋兩邊。這塊石頭上，兩種都找不到。\n\n再看乾溼。海水淹不到的地方，繩痕還是溼的，船才剛走。繩痕乾了，上面有一層白白的鹽，船走了好幾天。繩痕長出藤壺，那條船很多年沒有來了。\n\n還有一種，只有一根手指寬，結是反著打的。我小時候天天看見，還跟撐船的人揮過手。是從哪裡來的船呢？話到了嘴邊，就沒有了。",
       "glossary": [
         {
           "word": "泊位",
@@ -260,7 +260,7 @@
             "手掌沾了鹽，會弄髒石頭"
           ],
           "answer": 2,
-          "explanation": "木板上寫著：「手掌太大，每一種繩子都比它細，比了也分不出來。」要比小的東西，就得用小一點的來量，所以他用手指頭。"
+          "explanation": "木板上寫著：「手掌太大，每一種繩子都比它細，比了也分不出來。」要比小的東西，就要用小一點的來量，所以他用手指頭。"
         },
         {
           "id": "m3-fourth-post-p01-2",
@@ -306,55 +306,55 @@
     },
     "a06": {
       "type": "narration",
-      "text": "你把手指頭貼上去比。四根，河口的船。兩根，一個圈，南灣的船。三根，遠燈島的船，乾得發白。最後一種在最底下，靠水的那一側，只有一根手指寬，結是反著打的。",
+      "text": "你把手指頭貼上去比。四根，是河口的船。兩根，一個圈，是南灣的船。三根，是遠燈島的船。最後一種在最底下，只有一根手指寬，結是反著打的。老漁夫說的那種船，真的停過這裡！",
       "en": "You use your fingers. Four fingers. Two fingers. Three fingers. The last mark is only one finger wide.",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "靠水這一側，藤壺都長滿了。這種船，很多年沒有來了。",
+      "text": "這種繩痕上長滿了藤壺，就是長在石頭上的小貝殼。木板說，長了藤壺，表示船很多年沒有來了。",
       "en": "Little shells grow on this side. This boat came here long ago.",
       "next": "a08"
     },
     "a08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "別的繩子從上面綁過來。這一條，是從水那邊來的。",
+      "text": "你們看，別的繩子都是從上面綁過來的。只有這一種，是從底下的水裡拉上來的。",
       "en": "The other ropes come from above. This rope comes from the water.",
       "next": "a09"
     },
     "a09": {
       "type": "line",
       "speaker": "man",
-      "text": "水那邊？……我小時候，我爹說過，海底有一根石樁。說完就叫我去睡覺。",
+      "text": "從水裡？我想起來了！小時候我爸爸說過，海底有一根石樁。我想再問，他就叫我去睡覺了。我們去問他！",
       "en": "The water? Dad told me. There is a post under the sea. Then he said, go to bed!",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "漢克蹲在棧橋邊看水。橋柱上刻著一格一格的線，從底下往上數，每一格都一樣高，剛好是他一個手掌的長。現在是下午四點，水淹到第十二格。",
+      "text": "你們到棧橋找漢克。他正蹲著看水。橋柱上刻著一格一格的線，每一格都是他一個手掌的高度，用來看水有多深。現在是下午四點，水淹到第十二格。",
       "en": "It is four o'clock. Hank looks at the water. There are lines on the wood. The water is at line twelve.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "海底下，是不是還有一根石樁？",
+      "text": "漢克，安諾說海底有一根石樁。是真的嗎？",
       "en": "Is there a post under the sea?",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "sailor",
-      "text": "有，第四個泊位的石樁。昨晚你們問我，我想了一夜，才想起我爹帶我去過。",
+      "text": "是真的，那是第四個停船的地方。昨晚你們問我，第四艘船停在哪裡，我想了一整夜，才想起小時候我爸爸帶我去看過。",
       "en": "Yes. It is place number four. You asked me last night. Then I remembered. My dad took me there.",
       "next": "b03a"
     },
     "b03a": {
       "type": "line",
       "speaker": "sailor",
-      "text": "平常只露出一小截，大家都當它是礁石。走得到它腳邊的，只有這幾夜。",
+      "text": "平常它只露出一小截，大家都當它是礁石。一年裡只有這幾夜，海水退得特別遠，才走得到它旁邊。",
       "en": "You can only see the top. We all think it is a rock. But tonight, we can walk to it.",
       "listen": "tonight",
       "next": "b04"
@@ -362,14 +362,14 @@
     "b04": {
       "type": "line",
       "speaker": "sailor",
-      "text": "它在石牆的盡頭。從前是什麼船停那裡，我也說不上來。",
+      "text": "海底有一道石牆，石樁就在石牆的盡頭。從前停在那裡的是什麼船，我也想不起來了。今晚我帶你們去看，不過，你們要先聽我講一件事。",
       "en": "It is at the end of the stone wall. Whose boats were they? I do not know.",
       "next": "t01"
     },
     "t01": {
       "type": "tale",
       "title": "石頭圍起來的海",
-      "text": "「從前冬天風大，小船出不了海。」漢克說，「港口有三戶人家，就在海底疊了一道牆。\n\n不抹泥，一塊石頭卡著一塊石頭，彎彎的，一直伸出去。漲潮的時候，水蓋過牆，魚跟著游進來。退潮了，水從石頭縫裡慢慢流走，魚還在裡面轉圈圈。牆一年只露出幾夜，三戶人家一年輪一戶。」\n\n「石頭會抓魚！」幼龍說。\n\n「石頭只會等。」漢克說，「它等得起，人等不起。」\n\n他低頭看著水。\n\n「我八歲那年，第一次跟我爹下去。他先說好，鐘一響就回頭。我看見一條魚，銀色的，這麼大，就在我腳邊。我的手都伸出去了。\n\n鐘響了。\n\n我說，再一下下。\n\n我爹沒有罵我。他把我的新籃子拿過去，放在沙上，牽著我就走。我一路哭，哭我的籃子。上了岸，我回過頭看。剛才站的地方，全是水。沒有大浪，也沒有聲音，就是滿了。」\n\n海鷗叫了兩聲，飛走了。\n\n「籃子呢？」幼龍小聲問。\n\n「我爹花了一個晚上，又編了一個。」",
+      "text": "「從前冬天風大，小船出不了海，沒有魚吃。」漢克說，「港口有三戶人家，就想出一個辦法，在海底疊了一道石牆。\n\n石牆彎彎的，一直伸到海裡。漲潮的時候，水蓋過牆，魚跟著游進來。退潮了，水從石頭縫裡慢慢流走，魚卻被牆擋住，出不去。這道牆一年只露出幾夜，三戶人家一年輪一戶去拿魚。」\n\n「石頭會抓魚！」幼龍說。\n\n「對。可是人下去拿魚，要很小心。」漢克說，「海水退了，還會再漲回來。」\n\n他低頭看著水。\n\n「我八歲那年，第一次跟我爸爸下去。他先說好，岸上的鐘一響，就要馬上回頭。我看見一條魚，銀色的，這麼大，就在我腳邊。我的手都伸出去了。\n\n鐘響了。\n\n我說，再一下下就好。\n\n我爸爸沒有罵我。他把我的新籃子拿過去，丟在沙上，牽著我就走。我一路哭，哭我的籃子。上了岸，我回過頭看。剛才站的地方，全是水。沒有大浪，也沒有聲音，一下子就淹滿了。」\n\n幼龍往你身邊靠近了一點。\n\n「那籃子呢？」牠小聲問。\n\n「漂走了。」漢克說，「我爸爸花了一個晚上，又編了一個給我。籃子可以再編，人不行。」",
       "glossary": [
         {
           "word": "疊",
@@ -390,7 +390,7 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "determined",
-      "text": "所以規矩只有一條。鐘一響，不管看見什麼，都回頭。",
+      "text": "所以今晚只有一條規矩。鐘一響，不管看見什麼，都要馬上回頭。",
       "en": "So there is one rule. The bell rings. We turn back. Always.",
       "listen": "rule",
       "next": "b06"
@@ -399,34 +399,34 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "hungry",
-      "text": "看見好大的魚呢？",
+      "text": "要是看見好大好大的魚呢？",
       "en": "What if I see a very big fish?",
       "next": "b07"
     },
     "b07": {
       "type": "line",
       "speaker": "sailor",
-      "text": "回頭。",
+      "text": "也要回頭。",
       "en": "Turn back.",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "看見一箱金子呢？",
+      "text": "那要是看見一箱金子呢？",
       "en": "What if I see a box of gold?",
       "next": "b09"
     },
     "b09": {
       "type": "line",
       "speaker": "sailor",
-      "text": "回頭。金子可以等明年，水不會等你。",
+      "text": "還是要回頭。金子可以等到明年，海水不會等你。",
       "en": "Turn back. The gold can wait. The water will not wait.",
       "next": "b10"
     },
     "b10": {
       "type": "narration",
-      "text": "蒂莉提著爸爸的晚飯站在旁邊，已經聽了好久。她小聲地問：「那，看見阿姨呢？」漢克接過籃子，沒有打開。",
+      "text": "蒂莉提著爸爸的晚餐站在旁邊，已經聽了好久。她小聲地問：「那，要是看見珂拉阿姨呢？」漢克接過籃子，愣了一下，蹲下來看著她。",
       "en": "Tilly is here with Hank's dinner. She asks, what if you see Cora? Hank does not open the basket.",
       "next": "b12"
     },
@@ -434,7 +434,7 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "gentle",
-      "text": "喊她一聲，叫她跟我們一起回頭。",
+      "text": "那就喊她一聲，叫她跟我們一起回頭。",
       "en": "Call her name. Then we all turn back. Together.",
       "listen": "together",
       "next": "b13"
@@ -442,20 +442,20 @@
     "b13": {
       "type": "line",
       "speaker": "sailor",
-      "text": "歌裡說，二響才回頭。今晚不等第二響。",
+      "text": "我們的歌裡唱「二響，回頭」，可是今晚要更小心，聽見第一響就回頭。",
       "en": "In the song, we turn back at two bells. Not tonight. Tonight, one bell is enough.",
       "next": "b13a"
     },
     "b13a": {
       "type": "line",
       "speaker": "sailor",
-      "text": "還有。沒有大人，沒有潮水簿，誰都不准下去。我家的孩子也一樣。",
+      "text": "還有，沒有大人陪，或是沒有先看潮水簿，誰都不准下去。我自己的孩子也一樣。",
       "en": "No grown-up? No water book? Then nobody goes down. Not even my children.",
       "next": "b14"
     },
     "b14": {
       "type": "narration",
-      "text": "他從懷裡掏出潮水簿，翻到今天。哪一刻水退到哪一格，什麼時候下去，什麼時候敲鐘，早就寫好了。他要你從頭到尾，念給大家聽。",
+      "text": "漢克從懷裡掏出潮水簿，翻到今天。幾點水會退到哪一格，什麼時候下去，什麼時候敲鐘，他都寫好了。他要你從頭到尾念給大家聽。",
       "en": "Hank has a book about the water. The plan for tonight is in it. He wants you to read it to everyone.",
       "next": "p02"
     },
@@ -546,39 +546,39 @@
     },
     "b15": {
       "type": "narration",
-      "text": "誰去誰留，漢克也分好了。他走最前面，希爾薇走最後面，你和幼龍在中間。安諾守著鐘和沙漏。蒂莉站在第三根燈柱底下，數燈。",
+      "text": "誰要做什麼，漢克也分好了。他走最前面，希爾薇走最後面，你和幼龍在中間。安諾留在岸上，守著鐘和沙漏。蒂莉站在第三根燈柱底下，數大家的燈。",
       "en": "Hank goes first. Sylvie goes last. You are in the middle. Arno has the bell. Tilly counts the lamps.",
       "next": "b16"
     },
     "b16": {
       "type": "line",
       "speaker": "girl",
-      "text": "為什麼我不能下去？",
+      "text": "為什麼我不能下去？我也想看海底的石樁！",
       "en": "Why can't I go?",
       "next": "b17"
     },
     "b17": {
       "type": "line",
       "speaker": "sailor",
-      "text": "岸上要有人記得，下去了幾個。少一個，你就喊。這是最要緊的差事。",
+      "text": "因為岸上要有人記得，下去了幾個人。回來要是少了一個，妳就趕快喊。這是最重要的工作，我只放心交給妳。",
       "en": "Someone must count us. If one is gone, you shout. It is a very big job.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "晚上，再一下子就九點了。月亮底下，海往後退了好遠，露出來的沙地又黑又亮。到處都有水在走，咕嚕，咕嚕，從石頭縫裡往外流。",
+      "text": "快九點了，大家在第三根燈柱底下集合。海水退得好遠好遠，月光下露出一大片又黑又亮的沙地。石頭縫裡還有水往外流，咕嚕，咕嚕。",
       "en": "It is almost nine. The sea is going away. The sand is black and wet. You can hear the water.",
       "next": "c01a"
     },
     "c01a": {
       "type": "narration",
-      "text": "漢克先發軟木背心，一件一件扣好，連會飛的也要穿。再點三盞提燈，罩子蓋緊：他自己一盞，你一盞，希爾薇一盞。蒂莉指著石階底下：「那裡有字！」",
+      "text": "漢克先發軟木背心，一件一件扣好，連幼龍也要穿。再點三盞提燈，他自己一盞，你一盞，希爾薇一盞。忽然，蒂莉指著石階底下喊：「那裡有字！」",
       "en": "First, cork vests for everyone. Then three lamps. One for Hank, one for you, one for Sylvie. Look, words!",
       "next": "c01b"
     },
     "c01b": {
       "type": "narration",
-      "text": "石階最底下一級是塊大石板，平常都泡在水裡，剛剛才露出來。漢克要你站在上面一級，不准下去，他把燈伸得低低的照著。「早就磨光了。」他說。字還在，只空了一個地方。",
+      "text": "石階最底下一級是塊大石板，平常都泡在水裡，剛剛才露出來。漢克要你站在上面一級，把燈伸過去照。「字早就磨光了，讀不到啦。」他說。可是你看得見，只有一個地方是空的。",
       "en": "It is an old stone. It is under the water every day. Hank holds the lamp. He sees no words. You can.",
       "next": "p03"
     },
@@ -660,41 +660,41 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "surprised",
-      "text": "四戶？不對，是三戶。第四年輪空，誰家都不下去。",
+      "text": "四戶人家？不對啊，我爸爸說只有三戶。第四年輪空，誰家都不下去拿魚。",
       "en": "Four families? No. We are three. In year four, nobody goes.",
       "next": "c01d"
     },
     "c01d": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "為什麼要空一年？",
+      "text": "為什麼第四年要空下來？",
       "en": "Why does nobody go?",
       "next": "c01e"
     },
     "c01e": {
       "type": "line",
       "speaker": "sailor",
-      "text": "我以為……是要讓魚休息。",
+      "text": "我一直以為……是要讓魚休息一年。",
       "en": "I thought it was a holiday for the fish.",
       "next": "c01f"
     },
     "c01f": {
       "type": "line",
       "speaker": "dragon",
-      "text": "沒有空一年。那一年，輪到別人。",
+      "text": "不是休息啦！第四年是輪到別人，可是你們把他們忘記了。",
       "en": "No. In year four, it is their turn.",
       "listen": "turn",
       "next": "c01g"
     },
     "c01g": {
       "type": "narration",
-      "text": "漢克扳著手指頭往回算。去年是造船的歐文家，今年正好是第四年。這十六年裡，輪到過他們四次。每一次，牆裡的魚都沒有人動，也沒有人說得出為什麼。",
+      "text": "漢克扳著手指頭算。去年輪到造船的歐文家，今年正好是第四年，輪到那一戶人家。十六年來，輪到過他們四次，他們一次也沒有來。牆裡的魚，大家也一直沒有去拿。",
       "en": "Hank counts the years. This is year four. It is their turn tonight. But nobody knows who they are.",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
-      "text": "九點到了。漢克把提燈伸出去，照著橋柱。下午水淹過的地方還沒有乾，溼印子最高到第十二格。現在，水在第一格。",
+      "text": "九點到了。漢克把提燈伸出去，照著橋柱。下午的水淹到第十二格，柱子上還留著溼溼的印子。現在，水只到第一格。",
       "en": "It is nine. Look at the lines. At four o'clock, the water was at twelve. Now it is at one.",
       "next": "c03"
     },
@@ -720,7 +720,7 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "十一格！從十二往下跳，一格一格，跳十一次才到一。",
+      "text": "十一格！從十二往下跳，一格一格跳，跳十一次才到一。",
       "en": "Eleven! Start at twelve. Jump down to one. That is eleven jumps.",
       "listen": "eleven",
       "next": "c04"
@@ -728,7 +728,7 @@
     "c03b": {
       "type": "line",
       "speaker": "dragon",
-      "text": "我也數錯過。別數線，要數跳了幾次。從十二跳到一，是十一次。",
+      "text": "我剛才也數錯了。不要數有幾條線，要數跳了幾次。從十二跳到一，是十一次，所以是十一格。",
       "en": "Do not count the lines. Count the jumps. From twelve to one, it is eleven jumps.",
       "listen": "eleven",
       "next": "c04"
@@ -736,7 +736,7 @@
     "c04": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "一格一個手掌，十一個手掌……下午這裡的水，會淹過漢克的帽子。",
+      "text": "一格是一個手掌高，十一格就是十一個手掌……下午這裡的水，比漢克戴著帽子還要高。大家千萬要跟緊。",
       "en": "Eleven hands high. That is taller than Hank and his hat!",
       "next": "c06"
     },
@@ -744,26 +744,26 @@
       "type": "line",
       "speaker": "girl",
       "expr": "determined",
-      "text": "下去三盞，回來也要三盞。少了我就喊，我很會喊。",
+      "text": "三盞燈下去，三盞燈都要回來！少了一盞我就喊，我喊得很大聲喔。",
       "en": "Three lamps go out. Three lamps come back. I can shout very well!",
       "next": "c07"
     },
     "c07": {
       "type": "line",
       "speaker": "sailor",
-      "text": "踩我的鞋印。我沒踩過的地方，你們也不要踩。",
+      "text": "你們要踩著我的鞋印走。我沒踩過的地方，誰都不要踩，下面可能是軟的。",
       "en": "Walk in my steps. Do not walk anywhere else.",
       "next": "c08"
     },
     "c08": {
       "type": "narration",
-      "text": "棧橋那頭，安諾舉起燈晃了一下，把沙漏倒過來。沙子開始往下掉。漢克沒有再說話，提著燈，第一個走下沙灘。",
+      "text": "棧橋那頭，安諾舉起燈晃了一下，把沙漏倒過來。二十分鐘開始算了。漢克提著燈，第一個走下沙灘。",
       "en": "Arno turns the sandglass. The sand is falling. Hank walks down to the beach. He goes first.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "text": "石牆只到你的膝蓋，彎彎地伸進黑暗裡。你們靠著牆邊走，沒有人踩上去。走了兩百步，燈光照到一根石樁，又高又黑。",
+      "text": "石牆只到你的膝蓋，彎彎地伸進黑暗裡。你們靠著牆邊走，沒有人踩上去。走了兩百步，燈光照到一根又高又黑的石樁。到了！",
       "en": "The wall is low. You walk next to it, not on it. Two hundred steps. Then you see a tall black post.",
       "next": "d02"
     },
@@ -771,14 +771,14 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "hungry",
-      "text": "牆裡面有魚！好大一條！",
+      "text": "牆裡面真的有魚！好大一條！",
       "en": "Fish! There is a big fish in the wall!",
       "next": "d03"
     },
     "d03": {
       "type": "line",
       "speaker": "sailor",
-      "text": "今年輪到第四戶。那是他們的魚。",
+      "text": "不要動牠。今年輪到第四戶人家，那是他們的魚。",
       "en": "It is their year. So it is their fish.",
       "next": "d03a"
     },
@@ -786,19 +786,19 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "hungry",
-      "text": "……好。我不看牠了。我看你的背。",
+      "text": "……好吧。那我不看牠了，我看你的背，不然我會一直想吃。",
       "en": "OK. I will not look at it. I will look at your back.",
       "next": "d04"
     },
     "d04": {
       "type": "narration",
-      "text": "石樁比漢克高出一截。海水淹得到的地方長滿藤壺，最上面那一段光光的，是乾的。樁腳堆著一團舊纜繩，比你還大，正在發抖。",
+      "text": "石樁比漢克還高。海水淹得到的地方長滿藤壺，只有最上面那一段光光的，是乾的。石樁底下堆著一團舊繩子，比你還大，竟然正在發抖。",
       "en": "The post is taller than Hank. The top is dry. There is a big ball of rope here. It is shaking.",
       "next": "d05"
     },
     "d05": {
       "type": "narration",
-      "text": "繩子裡伸出一把大鉗子，緊緊夾著石樁不放。再靠近一點，還有一支木梭，和好幾隻打了結的腳。是補網蟹。牠補了一輩子的網，把自己補進去了。",
+      "text": "繩子裡伸出一把大鉗子，緊緊夾著石樁不放。你們靠近一看，是一隻補網蟹。牠用舊繩子一直補網、一直打結，結果把自己也綁在裡面，出不來了。",
       "en": "It is a crab! It fixes nets. But now it is in the rope. It cannot get out.",
       "next": "d06"
     },
@@ -806,47 +806,47 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "gentle",
-      "text": "你還好嗎？要不要幫忙？",
+      "text": "你還好嗎？要不要我們幫忙？",
       "en": "Are you OK? Do you need help?",
       "listen": "help",
       "next": "d07"
     },
     "d07": {
       "type": "narration",
-      "text": "“I am fine!” 補網蟹說，“This is my new coat.” 牠想轉過身，讓大家看看背後的樣式，轉到一半就卡住了，三隻腳朝著天。",
+      "text": "“I am fine!” 補網蟹說牠很好。“This is my new coat.” 牠說這是牠的新外套。牠想轉過身，讓大家看看背後，轉到一半就卡住了，三隻腳朝著天。",
       "en": "I am fine! This is my new coat. The crab wants to turn around. It cannot.",
       "next": "d08"
     },
     "d08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那件外套，把牠的腳打了一個結。",
+      "text": "哪裡很好！那件外套把你的腳都打結了，你根本走不動嘛。",
       "en": "The coat is eating its legs!",
       "next": "d09"
     },
     "d09": {
       "type": "narration",
-      "text": "岸上的燈晃了一下。第一次漏完了，安諾正在倒沙漏。漢克回頭望了那盞燈一眼，蹲下來找繩頭。",
+      "text": "岸上的燈晃了一下。二十分鐘過了，安諾正在倒第二次沙漏。漢克回頭看了一眼，蹲下來找繩頭，想把補網蟹放出來。",
       "en": "Arno moves his lamp. He turns the sandglass again. Hank looks at the rope.",
       "next": "d10"
     },
     "d10": {
       "type": "line",
       "speaker": "sailor",
-      "text": "還有二十分鐘。解得開多少，就解多少。",
+      "text": "再過二十分鐘，鐘就要響了。解得開多少，就解多少。",
       "en": "We have twenty minutes. Let's try.",
       "next": "d11"
     },
     "d11": {
       "type": "narration",
-      "text": "他才碰到繩頭，鉗子就夾了過來。他拉開一個結，補網蟹一急，又多打了兩個。再拉開一個，牠再打兩個。",
+      "text": "漢克才碰到繩子，鉗子就夾了過來。他解開一個結，補網蟹一緊張，又多打了兩個。他再解開一個，牠再打兩個，結越來越多。",
       "en": "Hank opens one knot. The crab makes two more! He opens one more. The crab makes two more!",
       "next": "d12"
     },
     "d12": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "牠只記得怎麼打，忘了怎麼解。補頁人，殼上還剩幾個字，你念，我守著。",
+      "text": "牠忘了自己的名字，只記得怎麼打結，忘了怎麼解開。補頁人，牠的殼上還剩幾個字，請你念給牠聽。我用盾牌擋住那把鉗子。",
       "en": "It forgot how to open them. Read its name. I will stand by you.",
       "next": "d13"
     },
@@ -857,13 +857,13 @@
     },
     "d14": {
       "type": "narration",
-      "text": "木梭動了。一挑，一拉，一扣，結一個接一個鬆開，快得看不清楚。最後一圈繩子滑到沙上，補網蟹把腳一隻一隻伸直，抖了抖沙。",
+      "text": "補網蟹想起自己的名字，也想起怎麼解結了。牠拿起木梭，一挑，一拉，結一個接一個鬆開，快得看不清楚。最後一圈繩子掉在沙上，牠把腳一隻一隻伸直，抖了抖沙。",
       "en": "The crab works fast. The knots open one by one. Now all its legs are free.",
       "next": "d15"
     },
     "d15": {
       "type": "narration",
-      "text": "牠看看你，看看希爾薇，再用鉗子擋住嘴巴，說得好小聲：“Help me, please.”",
+      "text": "牠看看你，看看希爾薇，用鉗子擋住嘴巴，不好意思地說：“Help me, please.” 請幫幫我。",
       "en": "The crab says it very softly. Help me, please.",
       "listen": "please",
       "next": "d16"
@@ -871,26 +871,26 @@
     "d16": {
       "type": "line",
       "speaker": "dragon",
-      "text": "已經幫完了。",
+      "text": "可是我們已經幫完了啊。",
       "en": "We already did!",
       "next": "d17"
     },
     "d17": {
       "type": "narration",
-      "text": "“I know,” 補網蟹說，“I am practicing.” 牠說完又練了一次，這一次大聲了一點點。",
+      "text": "“I know,” 補網蟹說，“I am practicing.” 牠說牠知道，牠只是在練習，下次才敢開口。牠說完又練了一次，這一次大聲了一點點。",
       "en": "I know. I am practicing.",
       "next": "d18"
     },
     "d18": {
       "type": "narration",
-      "text": "繩子拿開了，石樁露了出來。跟你胸口一樣高的地方，刻著一個「往」字。後面沒有了，連一點刀痕都沒有，只剩一支箭頭。",
+      "text": "繩子拿開了，石樁露了出來。跟你胸口一樣高的地方，刻著一個「往」字，旁邊有一支箭頭。「往」字後面應該要寫地名，可是那裡空空的，連一點刀痕都沒有。",
       "en": "Now you can see the post. There is one word. To. Then there is nothing. Then there is an arrow.",
       "next": "d19"
     },
     "d19": {
       "type": "line",
       "speaker": "sailor",
-      "text": "箭頭指著東邊。",
+      "text": "箭頭指著東邊。那個停在這裡的船，就是從東邊來的。",
       "en": "It points east.",
       "listen": "east",
       "next": "d20"
@@ -899,52 +899,52 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "sad",
-      "text": "船牌也是這樣。那個地方，走到哪裡都少了名字。",
+      "text": "又少了名字！珂拉的船牌也是這樣，伊妲的底冊也是這樣。一定是同一個地方！",
       "en": "Just like the boat tag. That place has no name.",
       "next": "d21"
     },
     "d21": {
       "type": "narration",
-      "text": "箭頭旁邊有一圈舊繩痕，藤壺都長滿了。你伸手指頭去比：一根，反著打的結。第四個泊位，就在這裡。",
+      "text": "箭頭旁邊有一圈舊繩痕，長滿了藤壺。你伸手指頭去比：一根手指寬，結是反著打的，和繫船石上的一樣。每三天來一次的那艘船，從前就停在這裡。",
       "en": "There is an old mark. It is one finger wide. This was place number four!",
       "next": "d22"
     },
     "d22": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "補網蟹，你為什麼一直夾著石樁不放？",
+      "text": "找到了。對了，補網蟹，你為什麼一直夾著石樁不放呢？",
       "en": "Little crab, why do you hold the post?",
       "next": "d22a"
     },
     "d22a": {
       "type": "narration",
-      "text": "補網蟹伸出鉗子，往石樁頂上指：“His rope is old. I hold it for him.” 有人把船綁在這裡，繩子舊了，牠怕會斷，這幾夜都來幫忙拉著，拉到後來，就把自己也綁進去了。",
+      "text": "補網蟹伸出鉗子，往石樁頂上指：“His rope is old. I hold it for him.” 牠說，有人這幾夜把船綁在這裡。那條繩子舊了，牠怕會斷，才來幫忙拉著。",
       "en": "His rope is old. I hold it for him. The crab comes at night to help.",
       "next": "d22b"
     },
     "d22b": {
       "type": "line",
       "speaker": "dragon",
-      "text": "誰的繩子？",
+      "text": "這幾夜？所以最近有人來過這裡？是誰？",
       "en": "Whose rope?",
       "next": "d22c"
     },
     "d22c": {
       "type": "narration",
-      "text": "“I do not know,” 補網蟹說，“He never says hello.” 牠看起來有一點生氣，不過很快又把那條舊繩子撿起來，捲成一圈，擺得整整齊齊。",
+      "text": "“I do not know,” 補網蟹說牠不知道，“He never says hello.” 那個人從來不跟牠打招呼。牠看起來有一點生氣，不過還是把舊繩子捲好了。",
       "en": "I do not know. He never says hello.",
       "next": "d23"
     },
     "d23": {
       "type": "narration",
-      "text": "漢克把燈舉高。石樁最上面，海水淹不到，整段都是乾的，卻有幾圈新的繩痕疊在一起，最上面那一圈還溼溼的。他踮起腳伸長手去比，兩根手指寬，兩個圈，一大一小。",
+      "text": "漢克把燈舉高。石樁最上面，海水淹不到，應該是乾的，卻有幾圈新的繩痕，最上面那一圈還溼溼的。他踮起腳伸長手去比，兩根手指寬，兩個圈，一大一小。",
       "en": "Hank holds up his lamp. The top is dry. But there are new rope marks. One is still wet.",
       "listen": "wet",
       "next": "d24"
     },
     "d24": {
       "type": "choice",
-      "prompt": "這幾圈是新的，來綁過不只一次。兩根手指寬，兩個圈，還是溼的。這是誰的船？",
+      "prompt": "這幾圈是新的，那個人不只來過一次。兩根手指寬，兩個圈，還是溼的。這是誰的船？",
       "options": [
         {
           "text": "南灣的船，走了好幾天",
@@ -964,27 +964,27 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "surprised",
-      "text": "海民的船！剛剛還在這裡！",
+      "text": "是海民的船！繩痕還溼溼的，他剛剛還在這裡！",
       "en": "A boat of the sea people! It was just here!",
       "next": "d25"
     },
     "d24b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "那塊木板說，海民的結有兩個圈。印子還溼，是剛剛才走。",
+      "text": "老漁夫的木板上說，兩個圈是海民的結。繩痕還是溼的，表示船剛剛才走。",
       "en": "Two loops? That is the sea people. It is wet. The boat was just here.",
       "next": "d25"
     },
     "d25": {
       "type": "line",
       "speaker": "sailor",
-      "text": "出港要跟岸上的人說。今晚，沒有人來跟我說。",
+      "text": "港口的規矩，出海以前要先告訴岸上的人。今晚沒有人來跟我說。黑漆漆的，一個人划船出去，太危險了！",
       "en": "Tell us before you go out. That is the rule. Nobody told me.",
       "next": "d26"
     },
     "d26": {
       "type": "narration",
-      "text": "他把燈舉得更高，朝黑漆漆的海面吸了一大口氣，正要喊。\n噹。\n鐘響了。",
+      "text": "漢克把燈舉得更高，對著黑漆漆的海面吸了一大口氣，正要喊人。\n噹。\n鐘響了。",
       "en": "He wants to shout. Then the bell rings.",
       "listen": "shout",
       "next": "t02"
@@ -992,7 +992,7 @@
     "t02": {
       "type": "tale",
       "title": "回頭",
-      "text": "那一聲「喂」，漢克硬是吞了回去。他轉過身，第一個往回走。\n\n沒有人跑。溼沙底下有軟的地方，一跑就看不見了。漢克走最前面，你踩他的鞋印，幼龍踩你的鞋印，希爾薇在最後面。補網蟹橫著走，走得比誰都快，走一段就停下來等大家，等得有點得意。\n\n走到一半，幼龍的耳朵豎了起來。\n\n「有人在划水。」\n\n礁石那邊，黑黑的水面上有一盞很小的燈，一高一低，正朝著石樁過來。\n\n「漢克，」希爾薇說，「海上有人。」\n\n「看見了。」漢克說。他的腳沒有停。\n\n那個人也看見你們了。划到一半，槳不動了。沙上走著三盞燈，水上停著一盞燈，中間只有風。\n\n你好想停下來，一下下就好，把那個人看清楚。沙子又冷又軟，每一步都咕啾一聲。你抬頭看漢克。他一次也沒有轉過頭去，可是他把帽子抓在手裡，抓得都扁了。\n\n他沒有停。你也沒有停。\n\n踩到乾的沙子，漢克才回過頭。蒂莉跑過來，指著大家的燈，大聲地數：\n\n「一！二！三！都回來了！」\n\n她的手指沒有放下來，又往海上點了一下。\n\n「……四？」",
+      "text": "漢克很想喊那個人，可是鐘響了。他把話吞了回去，轉過身，第一個往回走。\n\n沒有人跑。溼沙底下有軟的地方，一跑就看不清楚了。漢克走最前面，你踩他的鞋印，幼龍踩你的鞋印，希爾薇在最後面。補網蟹橫著走，走得比誰都快，走一段就停下來等大家，一臉得意。\n\n走到一半，幼龍的耳朵豎了起來。\n\n「有人在划水。」\n\n礁石那邊，黑黑的水面上有一盞很小的燈，一高一低，正朝著石樁過來。\n\n「漢克，」希爾薇說，「海上有人。」\n\n「我看見了。」漢克說。他的腳沒有停。\n\n那個人也看見你們了。他划到一半，槳停住了，只遠遠地看著你們。\n\n你好想停下來，一下下就好，看清楚那個人是誰。你抬頭看漢克。他也一定很想看，因為他把帽子抓在手裡，都抓扁了。可是他一次也沒有轉過頭去。\n\n他沒有停，你也沒有停。\n\n踩到乾的沙子，漢克才回過頭。蒂莉跑過來，指著大家的燈，大聲地數：\n\n「一！二！三！都回來了！」\n\n她的手指沒有放下來，又往海上點了一下。\n\n「咦，那裡還有一盞。四？」",
       "glossary": [
         {
           "word": "槳",
@@ -1007,20 +1007,20 @@
     },
     "e01": {
       "type": "narration",
-      "text": "安諾從棧橋那頭跑過來。九點五十分，每個人都踩在乾的沙子上了。再過十分鐘，水就會退到最低，停一下，然後轉身。",
+      "text": "安諾從棧橋那頭跑過來。現在是九點五十分，大家都平安回到乾的沙子上了。再過十分鐘，海水退到最低，就會開始往上漲。",
       "en": "It is nine fifty. Everyone is back. In ten minutes, the sea will turn, too.",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
-      "text": "海上那盞燈還停在原地。划船的人把燈放在腳邊，光從底下照上去，照出他頭上綁的頭巾。橘紅色的。",
+      "text": "海上那盞燈還停在原來的地方。划船的人把燈放在腳邊，光從底下照上去，照出他頭上綁的頭巾，是橘紅色的。",
       "en": "The small boat does not move. You see a man. He has an orange scarf on his head.",
       "listen": "orange",
       "next": "e02a"
     },
     "e02a": {
       "type": "narration",
-      "text": "瑪莎提著湯鍋趕來，先數人頭，再盛湯。每個人手裡都有一碗熱的，她手上還多出一碗。她順著大家的眼睛，往海上看過去。",
+      "text": "瑪莎提著湯鍋趕來，先數一數人有沒有少，再替大家盛湯。每個人都有一碗熱的，她手上還多出一碗。她也順著大家的眼睛，往海上看過去。",
       "en": "Martha comes with hot soup. She counts heads. Everyone has a bowl. She looks at the sea, too.",
       "next": "e03"
     },
@@ -1028,21 +1028,21 @@
       "type": "line",
       "speaker": "girl",
       "expr": "surprised",
-      "text": "芬恩？",
+      "text": "橘紅色的頭巾……那個人是芬恩？",
       "en": "Finn?",
       "next": "e04"
     },
     "e04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "他說他會暈船。會暈船的人，怎麼划得那麼直？",
+      "text": "他不是說他會暈船嗎？會暈船的人，怎麼划得那麼直？",
       "en": "He said boats make him sick. But he rows so well!",
       "next": "e05"
     },
     "e05": {
       "type": "line",
       "speaker": "sailor",
-      "text": "原來他都這樣看天氣。他看見燈，不敢過來。你們說，叫不叫他？",
+      "text": "原來他說去看天氣，就是自己划船出去！他看見我們的燈，不敢過來了。你們說，要不要叫他？",
       "en": "So that is his weather! He sees our lamps. He does not come in. What do we do?",
       "next": "e07"
     },
@@ -1074,19 +1074,19 @@
     },
     "x01": {
       "type": "narration",
-      "text": "漢克先舉，希爾薇跟著舉，再來是你。三盞燈排成一排。過了很久，海上那盞燈也舉了起來，只有一下。",
+      "text": "漢克先把燈舉高，希爾薇跟著舉，再來是你。三盞燈排成一排，告訴芬恩：我們看見你了，你可以回來。過了很久，海上那盞燈也舉了起來。",
       "en": "Three lamps go up. Nobody shouts. Then the small lamp goes up, too. One time.",
       "next": "x02"
     },
     "x02": {
       "type": "narration",
-      "text": "小船慢慢划進來，停在棧橋最外頭，那裡的水還夠深。等大家走過去，船已經綁好，人不見了。繩子上打著兩個圈，一大一小。",
+      "text": "小船慢慢划進來，停在棧橋最外面，那裡的水還夠深。等大家走過去，船已經綁好，芬恩卻不見了。他大概不好意思見大家。繩子上打著兩個圈，一大一小。",
       "en": "The small boat comes in. You walk over to see. The boat is there. The man is gone.",
       "next": "x03"
     },
     "x03": {
       "type": "narration",
-      "text": "碼頭的規矩牌上，第二條底下多了一行炭筆字，是海語：“I went out. I came back. Sorry.”",
+      "text": "碼頭的規矩牌上，第二條底下多了一行炭筆字，是海語：“I went out. I came back. Sorry.” 我出去過，我回來了，對不起。",
       "en": "There are new words on the sign. I went out. I came back. Sorry.",
       "listen": "sorry",
       "next": "x04"
@@ -1094,19 +1094,19 @@
     "x04": {
       "type": "line",
       "speaker": "sailor",
-      "text": "好，他跟岸上說了。人回來了就好。",
+      "text": "好，這樣就算跟岸上說過了。人平安回來就好，不用罵他。",
       "en": "Good. He told us. He is back, and that is enough.",
       "next": "x05"
     },
     "x05": {
       "type": "narration",
-      "text": "瑪莎把多出來的那碗湯放在石階上，蓋好蓋子，又用炭筆在蓋子上寫字，寫的是她最會的那句海語：“The soup is hot.”",
+      "text": "瑪莎把多出來的那碗湯放在石階上，蓋好蓋子，又用炭筆在蓋子上寫了一句海語，要給芬恩看：“The soup is hot.” 湯是熱的。",
       "en": "Martha leaves a bowl on the step. She writes on it. The soup is hot.",
       "next": "z01"
     },
     "y01": {
       "type": "narration",
-      "text": "瑪莎把多出來的那碗湯放在石階上。你們把三盞提燈藏到木箱後面，擠著坐下。燈柱上的三盞照樣亮著，夠他認路。過了很久，有槳聲靠過來，在棧橋最外頭停住了。",
+      "text": "瑪莎把多出來的那碗湯放在石階上。你們怕芬恩不好意思靠岸，就把三盞提燈藏到木箱後面，擠著坐下。燈柱上的三盞照樣亮著，他看得到路。過了很久，有划水的聲音靠過來了。",
       "en": "You hide your lamps. The three big lamps are still on. He can see the way. Then you hear a boat.",
       "next": "y02"
     },
@@ -1122,40 +1122,40 @@
     "y03": {
       "type": "line",
       "speaker": "finn",
-      "text": "“I said that yesterday.” ……昨天，我也是這樣說。",
+      "text": "“I said that yesterday.” 唉……昨天，我也是這樣說。",
       "en": "I said that yesterday.",
       "listen": "yesterday",
       "next": "y04"
     },
     "y04": {
       "type": "narration",
-      "text": "他在石階上坐下，才看見旁邊放著一碗湯，蓋子上有瑪莎寫的字，是她最會的那句海語：“The soup is hot.” 湯早就涼了。他端起來，喝得一滴也不剩。",
+      "text": "芬恩在石階上坐下，才看見旁邊放著一碗湯，蓋子上有瑪莎寫的海語：“The soup is hot.” 湯是熱的。其實湯早就涼了，他還是端起來，喝得一滴也不剩。",
       "en": "There is a bowl on the step. The soup is hot, it says. It is cold now. He drinks it all.",
       "next": "y05"
     },
     "y05": {
       "type": "narration",
-      "text": "腳步聲往碼頭去了。漢克等到聽不見，才把提燈從木箱後面拿出來。石階上，那只碗擦得乾乾淨淨，倒扣著，放得很正。",
+      "text": "芬恩往碼頭走回去了。漢克等到聽不見腳步聲，才把提燈從木箱後面拿出來。石階上，那個碗擦得乾乾淨淨，倒扣著放好。",
       "en": "He goes home. You come out with the lamps. The bowl is clean.",
       "next": "z01"
     },
     "z01": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "他是從礁石那邊回來的。那裡，只停著一艘大船。",
+      "text": "芬恩是從礁石那邊划回來的。礁石外面，只停著海民那一艘大船。他是想去見船上的人吧。",
       "en": "He came from the big ship. There is only one ship out there.",
       "next": "z02"
     },
     "z02": {
       "type": "narration",
-      "text": "你們一起往礁石外看。大船的船尾也掛著燈。這麼晚了，水手應該都睡了，那盞燈還是亮的，正對著港口。",
+      "text": "你們一起往礁石外看。這麼晚了，水手應該都睡了，可是大船的船尾還掛著一盞燈，正對著港口，好像有人也在等他。",
       "en": "The big ship has a lamp, too. It is late. But the lamp is still on.",
       "next": "z03"
     },
     "z03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "他不怕海，也不怕晚上。那他怕什麼？",
+      "text": "他不怕海，也不怕晚上，還會自己划船。可是他每次划到一半就回來，他到底在怕什麼啊？",
       "en": "He is not afraid of the sea. He is not afraid of the night. So what is he afraid of?",
       "listen": "afraid",
       "next": "z04"
@@ -1172,6 +1172,12 @@
       "type": "ending",
       "endingId": "lamps-raised",
       "title": "岸上三盞，海上一盞",
+      "thought": {
+        "saw": "港口只有三個停船的地方，石頭上卻有四種繩痕。",
+        "guessed": "漢克從小聽爸爸說，疊石牆的只有三戶人家。",
+        "but": "可是退潮以後，石板上寫著四戶，第四年輪到別人。",
+        "so": "原來還有一戶鄰居，每三天就從東邊坐船來，大家卻忘了他們。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -1183,6 +1189,12 @@
       "type": "ending",
       "endingId": "lamps-lowered",
       "title": "他說明天",
+      "thought": {
+        "saw": "海底石樁上，有幾圈新的繩痕，還溼溼的。",
+        "guessed": "芬恩說他會暈船，所以大家都沒有想到是他。",
+        "but": "可是綁的是海民的結，海上那艘小船也划得又直又穩。",
+        "so": "原來划船的人就是芬恩。他想去見大船上的人，又不敢過去。"
+      },
       "rewards": [
         {
           "kind": "coins",

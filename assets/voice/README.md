@@ -13,5 +13,6 @@ Muse 的 `agent/muse/voice-ch-g3` 在 `94d7354` 交付 22 個分卷，內容是 
 ## 追加與檢查
 
 1. 錄音交付時保留錄製當下的台詞表，在 `recorded.tsv` 加入已交付的列，音檔放在 `assets/voice/<章節>/<節點>.mp3`。劇本改字或換角色，請找 Muse 重錄，不要直接用新的台詞表覆蓋錄音紀錄。
+   要找還沒錄、或錄完後又改過字的句子，執行 `bun assets/voice/pending.ts`，清單寫到 `dist/voice-pending.tsv`，不會動到錄音紀錄。
 2. 在專案根目錄執行 `bun assets/voice/register.ts`。需有 ffprobe。會檢查角色、台詞、重複、缺檔、多餘音檔、長度與音訊規格。只執行檢查可加 `--check`。編譯遊戲不需要 ffprobe。
 3. 執行 `bun test ./tests/voice.smoke.ts ./tests/reading.smoke.ts ./tests/save.smoke.ts`、`bun run typecheck`、`bun run demo`。石磨鎮須涵蓋 48 句及其中 15 個聽寫節點。瀏覽器模擬可檢查解碼、速度及中斷，無法驗證實機喇叭音量、口音與逐字內容。

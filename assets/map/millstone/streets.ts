@@ -123,6 +123,16 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
     if (!snow) for (const edge of [-1,1]) stamp(art.edges[0]!,x+edge*(a*T*.48),y+5,22,.95,edge===1);
   }
   if(zone.id==='millstone') {
+    // 延伸屋後坡地到林下，遮住糧倉後方露出的矩形地基。只處理不可走的格子。
+    for (let r=0;r<4;r++) for (let c=0;c<w;c++) {
+      if (at(c,r)!=='#') continue;
+      const x=(c+.5)*T, y=(r+1)*T;
+      wash(x,y-14,64,45,'#364726ee');
+      if (at(c,r+1)==='#') continue;
+      wash(x,y+5,60,31,'#58602eed');
+      stamp(c%3===0?'tea':'fern', x-9, y+7, 32+(c*7)%21,.94,c%2===0);
+      stamp('fern',x+14,y+9,26+(c*13)%19,.96,c%3===0);
+    }
     wash(389,731,89,62,'#0e322ee0');
     stamp('bridge',8*T,15*T+2,112,.5);
   }

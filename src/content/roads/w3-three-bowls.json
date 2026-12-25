@@ -1,6 +1,6 @@
 {
   "taleId": "w3-three-bowls",
-  "title": "三只碗，四個客人",
+  "title": "三個碗，四個客人",
   "grade": 3,
   "region": "three-lamps",
   "stop": 3,
@@ -10,7 +10,7 @@
     "健 Ea-II-1"
   ],
   "status": "published",
-  "note": "老奶奶說什麼都只肯擺三只碗。可是，客人有四個。",
+  "note": "路邊的老奶奶說什麼都只肯擺三個碗。可是，客人有四個。",
   "cast": {
     "edna": "艾德娜"
   },
@@ -27,7 +27,7 @@
     },
     "a02": {
       "type": "narration",
-      "text": "說話的老奶奶好矮，桌子都到她的胸口了。路邊的舊木桌上，一鍋湯正冒著熱氣，旁邊疊著大大小小的木碗，還有一圈黃黃的、盤得很整齊的東西。",
+      "text": "說話的老奶奶好矮，桌子都到她的胸口了。她在路邊擺了一張舊木桌，招呼你們坐下來吃飯。桌上有一鍋熱湯，旁邊疊著大大小小的木碗，還有一圈黃黃的東西。",
       "en": "A small, old woman smiles at you. There is hot soup on the table. There are many bowls.",
       "listen": "soup",
       "next": "a03"
@@ -44,7 +44,7 @@
     "a04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那是繩子。妳是不是餓了？",
+      "text": "那是繩子。妳是不是太餓了？",
       "en": "That is a rope. Are you hungry?",
       "listen": "rope",
       "next": "a05"
@@ -59,7 +59,7 @@
     },
     "a06": {
       "type": "narration",
-      "text": "她豎起三根手指頭，又把兩隻手張得開開的，好像抱著一顆大南瓜。",
+      "text": "她豎起三根手指頭，又把兩隻手張得開開的，好像抱著一顆大南瓜。她要請你幫忙拿碗。",
       "en": "She shows you three fingers. Then she shows you something big.",
       "listen": "big",
       "next": "c01"
@@ -69,34 +69,34 @@
       "prompt": "“Three bowls, please. Big ones!” 要拿哪些碗？",
       "options": [
         {
-          "text": "兩只大碗",
+          "text": "兩個大碗",
           "next": "x1"
         },
         {
-          "text": "三只小碗",
+          "text": "三個小碗",
           "next": "x2"
         },
         {
-          "text": "三只大碗",
+          "text": "三個大碗",
           "next": "x3"
         }
       ]
     },
     "x1": {
       "type": "narration",
-      "text": "艾德娜奶奶看看碗，又豎起三根手指頭，在你面前晃了晃。“Three.” 你趕快再添一只大的。",
+      "text": "艾德娜奶奶看看碗，搖搖頭，又豎起三根手指頭。“Three.” 她要三個，你只拿了兩個。你趕快再拿一個大的。",
       "en": "Not two, says Edna. Three, please! You get one more bowl.",
       "next": "b01"
     },
     "x2": {
       "type": "narration",
-      "text": "艾德娜奶奶笑了。她又張開兩隻手，這一次張得更大。“Big ones.” 你把三只小的換成三只大的。",
+      "text": "艾德娜奶奶笑了。她又張開兩隻手，這一次張得更大。“Big ones.” 她要大的。你把三個小的換成三個大的。",
       "en": "These are small. Big ones, please, says Edna. You get three big bowls.",
       "next": "b01"
     },
     "x3": {
       "type": "narration",
-      "text": "你把最大的三只抱過來。碗好大，幼龍的頭可以整個伸進去。“Good!” 艾德娜奶奶說。",
+      "text": "你把最大的三個抱過來。碗好大，幼龍的頭可以整個伸進去。“Good!” 艾德娜奶奶高興地說。",
       "en": "You get three big bowls. Good! says Edna.",
       "next": "b01"
     },
@@ -104,28 +104,28 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "三只碗，我們三個！剛剛好！",
+      "text": "三個碗，我們有三個，剛好一個人一個！",
       "en": "Three bowls! One, two, three of us!",
       "listen": "us",
       "next": "b02"
     },
     "b02": {
       "type": "narration",
-      "text": "牠推一只給你，推一只給希爾薇，最後一只緊緊抱住。這時候，路上走來一個年輕的漁夫，褲腳一路滴著水。他看看桌子，數了數碗，轉身就要走。",
+      "text": "牠推一個給你，推一個給希爾薇，最後一個緊緊抱住。這時候，路上走來一個年輕的漁夫，褲腳溼溼的，一直滴水。他看見桌上只有三個碗，不好意思坐下，轉身就要走。",
       "en": "A young fisherman comes. He is wet. He counts the bowls. One, two, three. He turns to go.",
       "listen": "wet",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
-      "text": "「我不餓。」他說。咕嚕——他的肚子說。「坐我的位子，」希爾薇馬上站起來，「我早上吃得很飽。」咕嚕嚕嚕——這一聲更大，是從她的盔甲裡傳出來的。",
+      "text": "「我不餓。」他說。可是他的肚子咕嚕一聲。「你坐我的位子，」希爾薇馬上站起來，「我早上吃得很飽。」咕嚕嚕嚕！她的肚子叫得更大聲，連盔甲都擋不住。",
       "en": "I am not hungry, he says. But he is! Take my bowl, says Sylvie. She is hungry, too!",
       "listen": "hungry",
       "next": "b04"
     },
     "b04": {
       "type": "narration",
-      "text": "幼龍低頭看看懷裡的碗。牠用鼻子把碗往前推一點，停一下，再推一點。「……我的給你。」牠把眼睛閉得緊緊的，不敢看那鍋湯。",
+      "text": "幼龍低頭看看懷裡的碗，很捨不得。牠用鼻子把碗往前推一點，停一下，再推一點。「……我的給你。」牠說完就把眼睛閉緊，不敢看那鍋湯。",
       "en": "The dragon looks at its bowl. It closes its eyes. You can have my bowl, it says.",
       "listen": "eyes",
       "next": "b05"
@@ -141,7 +141,7 @@
     },
     "b06": {
       "type": "narration",
-      "text": "她把三只碗全部收回去，在桌子正中間排成一排。四個客人都愣住了。她從圍裙裡摸出一本油油的小簿子，塞給漁夫。漁夫讀過一點海語，就念給大家聽。",
+      "text": "她把三個碗全部收回去，在桌子正中間排成一排，大家都看不懂她要做什麼。她拿出一本舊舊的小簿子，塞給漁夫。漁夫讀過一點海語，就念給大家聽。原來老奶奶以前在船上煮飯。",
       "en": "She puts the bowls in a line. She gives the fisherman an old book. He can read it to you.",
       "listen": "read",
       "next": "p01"
@@ -149,7 +149,7 @@
     "p01": {
       "type": "passage",
       "title": "船上廚娘的簿子",
-      "text": "【出海第一天】\n船上一共十二個人。我在桌子中間擺了三只大碗。一只裝海裡來的，有魚有蝦。一只裝田裡來的，有麵包和燕麥。一只裝園子裡來的，有綠葉子和酸果子。大家的手伸過來，伸過去，每一只都吃得到。\n\n【第二十天】\n綠葉子和酸果子都吃完了，第三只碗空了。大家說：「沒關係，還有兩只。」\n\n【第九十天】\n力氣最大的水手，爬不上桅杆了。他說腿好痠，好累。他咬過的麵包上有血，是牙齦流的血。別的水手也開始這樣。\n\n【第九十四天】\n船靠岸了。我第一個跑下船，買了滿滿兩籃綠葉子和酸果子。\n\n【又過了三個星期】\n他爬上桅杆了，還在上面唱歌，唱得很難聽。我請他再唱一首。\n\n【煮了三十年飯，寫在最後一頁】\n開飯前，三只碗都要裝滿，一只也不能空。\n開飯前，還要先數人。有四次，菜分得剛剛好，一個也不多，一個也不少，只有我的盤子是空的。",
+      "text": "【出海第一天】\n船上一共十二個人。我在桌子中間擺了三個大碗。一個裝海裡來的，有魚有蝦。一個裝田裡來的，有麵包和燕麥。一個裝園子裡來的，有綠葉子和酸果子。大家的手伸過來，伸過去，每一個都吃得到。\n\n【第二十天】\n綠葉子和酸果子都吃完了，第三個碗空了。大家說：「沒關係，還有兩個。」\n\n【第九十天】\n力氣最大的水手，爬不上桅杆了。他說腿好痠，好累。他咬過的麵包上有血，是牙齦流的血。別的水手也開始這樣。\n\n【第九十四天】\n船靠岸了。我第一個跑下船，買了滿滿兩籃綠葉子和酸果子。\n\n【又過了三個星期】\n他爬上桅杆了，還在上面唱歌，唱得很難聽。我請他再唱一首。\n\n【煮了三十年飯，寫在最後一頁】\n開飯前，三個碗都要裝滿，一個也不能空。\n開飯前，還要先數人。有四次，菜分得剛剛好，一個也不多，一個也不少，只有我的盤子是空的。",
       "glossary": [
         {
           "word": "桅杆",
@@ -164,15 +164,15 @@
         {
           "id": "w3-three-bowls-p01-1",
           "level": "infer",
-          "prompt": "在船上，那三只大碗是怎麼用的？",
+          "prompt": "在船上，那三個大碗是怎麼用的？",
           "choices": [
-            "先到的三個人，一人拿一只",
+            "先到的三個人，一人拿一個",
             "裝三種不一樣的食物，大家一起吃",
-            "船長、廚娘和水手各用一只",
-            "三只輪流用，一天只洗一只"
+            "船長、廚娘和水手各用一個",
+            "三個輪流用，一天只洗一個"
           ],
           "answer": 1,
-          "explanation": "一只裝海裡來的，一只裝田裡來的，一只裝園子裡來的。船上有十二個人，「大家的手伸過來，伸過去，每一只都吃得到」。"
+          "explanation": "一個裝海裡來的，一個裝田裡來的，一個裝園子裡來的。船上有十二個人，「大家的手伸過來，伸過去，每一個都吃得到」。"
         },
         {
           "id": "w3-three-bowls-p01-2",
@@ -185,7 +185,7 @@
             "他又吃到了綠葉子和酸果子"
           ],
           "answer": 3,
-          "explanation": "第三只碗空了七十天，他才沒有力氣，牙齦也流血。廚娘買回綠葉子和酸果子，過了三個星期，他就好了。"
+          "explanation": "第三個碗空了七十天，他才沒有力氣，牙齦也流血。廚娘買回綠葉子和酸果子，過了三個星期，他就好了。"
         },
         {
           "id": "w3-three-bowls-p01-3",
@@ -207,14 +207,14 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "surprised",
-      "text": "三只碗，沒有一只是我的。……三只，我都可以吃？",
+      "text": "原來三個碗是大家一起吃的，沒有一個是我的。……那三個，我都可以吃？",
       "en": "No bowl is mine. But I can eat from all three?",
       "listen": "all",
       "next": "b08"
     },
     "b08": {
       "type": "narration",
-      "text": "第一只碗，魚丸子。第二只碗，烤得香香的麵包。第三只碗，綠油油的菜，上面擠了酸果子。每只碗插著一支大湯匙。每個人拿到一只小盤子、一支小湯匙，還有一杯熱湯，裝在有把手的小木杯裡。",
+      "text": "第一個碗裝著魚丸子。第二個碗裝著麵包。第三個碗裝著綠綠的菜，上面擠了酸果子。每個碗都插著一支大湯匙。每個人還拿到一個小盤子、一支小湯匙和一杯熱湯。",
       "en": "Bowl one has fish balls. Bowl two has bread. Bowl three has green vegetables. Everyone gets a cup of soup.",
       "listen": "green",
       "next": "b09"
@@ -243,26 +243,26 @@
     },
     "x4": {
       "type": "narration",
-      "text": "你用大湯匙舀了菜，放進自己的盤子，小湯匙先擺在旁邊。幼龍照著做，做得好慢，舌頭都吐出來了。",
+      "text": "對，大湯匙是大家一起用的。你用它舀了菜，放進自己的盤子，再用小湯匙吃。幼龍照著做，做得好慢，舌頭都吐出來了。",
       "en": "You use the big spoon. Now your plate has green vegetables. Good!",
       "next": "b10"
     },
     "x5": {
       "type": "narration",
-      "text": "你的小湯匙才伸出去，就被艾德娜奶奶的湯勺擋住了。「小湯匙要進嘴巴，就不可以進大碗，」漁夫小聲說，「不然一個人生病，整船的人都跟著生病。」你換成大湯匙。",
+      "text": "你的小湯匙才伸出去，就被艾德娜奶奶的湯勺擋住了。「小湯匙放進過嘴巴，就不可以再放進大碗，」漁夫小聲說，「不然一個人生病，整船的人都會跟著生病。」你換成大湯匙。",
       "en": "No, no! That is your spoon. The big spoon, please, says Edna.",
       "next": "b10"
     },
     "b10": {
       "type": "narration",
-      "text": "先別開動，還有魚丸子。艾德娜奶奶把它們舀到長木板上，排得整整齊齊。一排五顆，排了四排。",
+      "text": "還不能開動，魚丸子要先分好。艾德娜奶奶把魚丸子舀到長木板上，一排五顆，排了四排。",
       "en": "Look at the fish balls! Five, ten, fifteen, twenty!",
       "listen": "twenty",
       "next": "b10a"
     },
     "b10a": {
       "type": "narration",
-      "text": "“Twenty fish balls. The same for everyone, please!” 漁夫說，每個人都要一樣多，請你來分。",
+      "text": "“Twenty fish balls. The same for everyone, please!” 漁夫說，奶奶要每個人都分到一樣多，請你來分。",
       "en": "Twenty fish balls. The same for everyone, please!",
       "listen": "same",
       "next": "c03"
@@ -287,42 +287,42 @@
     },
     "x6": {
       "type": "narration",
-      "text": "你發給每個人三顆，連艾德娜奶奶也有。木板上還剩五顆。桌邊有五張嘴巴，你再發一輪，一人一顆。現在，每個盤子都有四顆，木板空了。",
+      "text": "你發給每個人三顆，也沒有忘記艾德娜奶奶。木板上還剩五顆，桌邊剛好有五個人，你再發一輪，一人一顆。現在，每個盤子都有四顆，全分完了。",
       "en": "Three for everyone. There are five more! One more for everyone. Now everyone has four.",
       "listen": "more",
       "next": "e01"
     },
     "x7": {
       "type": "narration",
-      "text": "四個客人，加上艾德娜奶奶，是五個人。五個盤子，每盤四顆。艾德娜奶奶看看自己的盤子，忽然拿起布去擦鍋邊。那個鍋子，她剛剛才擦過。",
+      "text": "四個客人，加上艾德娜奶奶，是五個人。五個盤子，每盤四顆，剛剛好。艾德娜奶奶看看自己的盤子，趕快轉過頭去擦鍋子，不讓你們看見她高興得快哭了。那個鍋子，她剛剛才擦過。",
       "en": "Four for you. Four for Edna, too! She looks at her plate. Then she cleans the pot again.",
       "listen": "plate",
       "next": "e01"
     },
     "x8": {
       "type": "narration",
-      "text": "四個客人，每人五顆，剛剛好分完。大家正要開動，艾德娜奶奶看看自己的盤子，空的。她伸出五根手指頭：“Five times!” 第五次了！",
+      "text": "四個客人，每人五顆，全分完了。大家正要開動，艾德娜奶奶看看自己的盤子，是空的，你忘了算她！她伸出五根手指頭：“Five times!” 以前在船上有四次，這是第五次了！",
       "en": "Five for every guest. But Edna has no fish balls! Five times! she says.",
       "listen": "times",
       "next": "x8a"
     },
     "x8a": {
       "type": "narration",
-      "text": "還好，誰也還沒有吃。你趕快拿起大湯匙，從每個客人那裡舀回一顆，放進奶奶的盤子。現在，每個盤子都有四顆。",
+      "text": "還好，大家都還沒有吃。你趕快拿起大湯匙，從每個客人那裡舀回一顆，放進奶奶的盤子。現在，每個人都有四顆了。",
       "en": "You take one from every guest. You give them to Edna. Now everyone has four.",
       "listen": "four",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
-      "text": "三只大碗都吃空了，艾德娜奶奶又把它們裝得滿滿的。路上走來一個人，背著一個大包袱。他看見桌上只有三只碗，腳步慢了下來。",
+      "text": "三個大碗都吃空了，艾德娜奶奶又把它們裝得滿滿的。路上走來一個人，背著一個大包袱。他看見桌上只有三個碗，以為沒有自己的份，就停下來不敢過來。",
       "en": "Edna puts more food in the three bowls. One more person comes. He sees three bowls. He stops.",
       "listen": "person",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
-      "text": "幼龍跳下椅子就跑。牠沒有去搬碗。牠跑到艾德娜奶奶前面，站得直直的，大聲說了一句海語。",
+      "text": "幼龍馬上跳下椅子，跑到艾德娜奶奶前面。牠已經知道，不用再多拿一個大碗了。牠站得直直的，大聲說了一句海語。",
       "en": "The dragon jumps down. It runs to Edna. It stands up very tall.",
       "listen": "tall",
       "next": "e03"
@@ -340,6 +340,12 @@
       "type": "ending",
       "endingId": "one-small-spoon",
       "title": "再來一支小湯匙",
+      "thought": {
+        "saw": "客人有四個，老奶奶卻說什麼都只擺三個碗。",
+        "guessed": "一人一個碗，一定有人沒得吃，只好讓來讓去。",
+        "but": "可是她的簿子寫著，船上十二個人也只用三個大碗。",
+        "so": "三個碗裝三種菜，大家一起吃。再來一個人，只要多一支小湯匙。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -350,7 +356,7 @@
   },
   "remark": {
     "title": "一桌菜，大家吃",
-    "text": "把菜放在桌子中間，大家一起吃，在臺灣很常見。疾病管制署提醒，和別人一起吃飯，要用公筷母匙，就像故事裡的大湯匙，只管舀，不進嘴巴。水手牙齦流血也是真的：從前的船一出海就是好幾個月，很久吃不到新鮮的蔬菜和水果，缺少維生素C，就會得「壞血病」。艾德娜奶奶只有三只碗，國民健康署把食物分得更細，一共六類：全穀雜糧類、豆魚蛋肉類、蔬菜類、水果類、乳品類，還有油脂與堅果種子類。想一想，今天一整天你吃到了哪幾類，還缺哪一類？",
+    "text": "把菜放在桌子中間，大家一起吃，在臺灣很常見。疾病管制署提醒，和別人一起吃飯，要用公筷母匙，就像故事裡的大湯匙，只管舀，不進嘴巴。水手牙齦流血也是真的：從前的船一出海就是好幾個月，很久吃不到新鮮的蔬菜和水果，缺少維生素C，就會得「壞血病」。艾德娜奶奶只有三個碗，國民健康署把食物分得更細，一共六類：全穀雜糧類、豆魚蛋肉類、蔬菜類、水果類、乳品類，還有油脂與堅果種子類。想一想，今天一整天你吃到了哪幾類，還缺哪一類？",
     "sources": [
       "https://www.mohw.gov.tw/fp-3790-39408-1.html",
       "https://www.mohw.gov.tw/fp-3792-40152-1.html",

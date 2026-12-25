@@ -498,7 +498,7 @@
         "seven"
       ],
       "answer": 2,
-      "explanation": "sugar 的 s 唸成 sh 的音，是比較特別的字。summer、salt、seven 都唸成一般的 s，拼字時別把 sugar 寫成 sh 開頭。",
+      "explanation": "sugar 的 s 唸成 sh 的音，是比較特別的字。summer、salt、seven 都唸成一般的 s，拼字時不要把 sugar 寫成 sh 開頭。",
       "difficulty": 2,
       "status": "published",
       "author": "claude",
@@ -2556,7 +2556,7 @@
         "Speedy does not sleep."
       ],
       "answer": 0,
-      "explanation": "He likes to sit in the sun. 表示牠喜歡曬太陽。牠的名字 Speedy 有「快」的意思，但文中說牠很慢。",
+      "explanation": "He likes to sit in the sun. 表示牠喜歡晒太陽。牠的名字 Speedy 有「快」的意思，但文中說牠很慢。",
       "difficulty": 2,
       "status": "published",
       "author": "claude",

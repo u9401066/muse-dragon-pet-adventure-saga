@@ -171,6 +171,8 @@ describe('edge：結算', () => {
     ready.dragon.xp = xpAt(10);
     expect(nextStage(ready)?.ready).toBe(false);
     ready.dragon.hearts = { fire: 1 };
+    expect(nextStage(ready)?.ready).toBe(false);
+    ready.dragon.essence = { fire: 60 };
     expect(nextStage(ready)?.ready).toBe(true);
     expect(run(ready, T0, { type: 'evolve', hearts: ['fire'] }).dragon.stage).toBe('juvenile');
     ready.dragon.xp--;

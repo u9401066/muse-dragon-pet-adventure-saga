@@ -12,7 +12,7 @@
   "status": "published",
   "zone": "crossroads-inn",
   "giver": "哈洛",
-  "note": "第六支路標一夜之間不見了，大門卻從裡面閂著。是誰拿走的？又是為了什麼？",
+  "note": "第六支路標一夜之間不見了，可是旅店的大門從裡面閂著，外面的人進不來。到底是誰拿走的？他為什麼要拿？",
   "needs": [
     "done:ch-g3-missing-sign"
   ],
@@ -31,36 +31,36 @@
       "object": "pella",
       "at": "a01",
       "until": "b01",
-      "objective": "雨下到第九天了。佩拉在大廳裡喊人，進旅店看看"
+      "objective": "雨下到第九天了。佩拉在旅店裡大聲喊人，快進去看看出了什麼事"
     },
     {
       "object": "post",
       "at": "b01",
       "until": "c01",
-      "objective": "和希爾薇到路口去，看看少了木牌的柱子"
+      "objective": "第六支木牌不見了。和希爾薇到路口的柱子那裡找線索"
     },
     {
       "object": "hall-counter",
       "at": "c01",
       "until": "d01",
-      "objective": "回旅店翻客人簿，看看樓上住了哪些人"
+      "objective": "拿走木牌的人還在旅店裡。回去翻客人簿，看看樓上住了哪些人"
     },
     {
       "object": "pella",
       "at": "d01",
       "until": "e01",
-      "objective": "大家都不肯坐在一起。去找佩拉，幫她把湯分夠"
+      "objective": "大家互相懷疑，都不肯坐在一起。去找佩拉，幫她把湯分給每個人"
     },
     {
       "object": "m3gone-imp",
       "at": "e01",
       "until": "j01",
-      "objective": "爐子邊的角落有人在數人頭，越數越多。去看看是誰"
+      "objective": "爐子邊有個小妖在數客人，越數越多。去看看牠昨晚看見了什麼"
     },
     {
       "object": "post",
       "at": "j01",
-      "objective": "雨小了。到路口去，把第六支路標插回柱子上"
+      "objective": "雨變小了。到路口去，把第六支路標插回柱子上"
     }
   ],
   "adds": [
@@ -91,7 +91,7 @@
       "room": "inn-hall",
       "when": "before",
       "talk": [
-        "「二十五！二十六！不對，從頭來！」三只杯子越疊越歪。"
+        "「二十五！二十六！不對，從頭來！」三個杯子越疊越歪。"
       ]
     },
     {
@@ -106,7 +106,7 @@
       "room": "inn-hall",
       "when": "after",
       "talk": [
-        "「今天的人頭，一個不多，一個不少！」牠把老闆也數進去了。",
+        "「今天的客人，一個不多，一個不少！」牠把老闆也數進去了。",
         "「你今天嘆氣零次！」牠很滿意，在杯底替你記了一筆。"
       ]
     },
@@ -122,7 +122,7 @@
       "room": "inn-hall",
       "when": "before",
       "talk": [
-        "麥餅，賣麥餅。……你別老是聞那個桶子。"
+        "麥餅，賣麥餅。……你不要一直聞那個桶子。"
       ]
     },
     {
@@ -137,7 +137,7 @@
       "room": "inn-hall",
       "when": "before",
       "talk": [
-        "我們礦場的雨都下在外面。這裡的雨，有時候下在裡面。"
+        "在我們礦場，下雨天躲進礦坑就不會淋溼。這間旅店啊，下雨天屋子裡面也會滴水。"
       ]
     },
     {
@@ -160,8 +160,8 @@
     {
       "object": "post",
       "talk": [
-        "六支木牌都站得直直的。第六支底下掛著一塊小牌：「還沒走通，請先進來問。」湊近一點，聞得到醃魚的味道。",
-        "風一吹，小牌輕輕敲著柱子，叩，叩，叩。",
+        "六支木牌都站得直直的。第六支底下多掛了一塊小牌：「還沒走通，請先進來問。」這塊小牌是用醃魚桶的蓋板做的，湊近一點，還聞得到魚味。",
+        "風一吹，小牌就輕輕敲著柱子，叩，叩，叩，好像有人在敲門。",
         "東南邊的細繩重新綁好了，布上寫著：「先進旅店問一聲。」"
       ]
     },
@@ -169,7 +169,7 @@
       "object": "hall-counter",
       "talk": [
         "客人簿最後多了一行：「哈洛，一位。」旁邊蓋著一個圓圓的杯底印。",
-        "抽屜裡還是十一隻手套，多了一包醃魚。上面寫著：「給貓。」"
+        "抽屜裡還是十一隻手套，另外多了一包醃魚。上面寫著：「給貓。」一定是馬提留下來的。"
       ]
     },
     {
@@ -183,16 +183,16 @@
       "object": "harold",
       "ending": "harold-own-words",
       "talk": [
-        "昨晚有人來敲我的門，問我冷不冷。我說不冷，他就回去睡了。三十年來，頭一次有人問我。",
-        "小牌還要掛多久？掛到我們弄清楚那條路為止。"
+        "昨晚有人來敲我的門，問我冷不冷。我說不冷，他就回去睡了。我開店三十年，這是第一次有人這樣問我。",
+        "小牌還要掛多久？要等我們弄清楚那條路通到哪裡，才能拿下來。"
       ]
     },
     {
       "object": "harold",
       "ending": "cup-on-table",
       "talk": [
-        "櫃檯上那只杯子，今天翻過來兩次。一次是貓碰倒的，另一次，我過去坐了好久。",
-        "小牌還要掛多久？掛到我們弄清楚那條路為止。"
+        "櫃檯上那個杯子，今天翻過來兩次。一次是貓碰倒的。另一次真的有客人心裡難過，我就過去陪他坐了好久。",
+        "小牌還要掛多久？要等我們弄清楚那條路通到哪裡，才能拿下來。"
       ]
     }
   ],
@@ -207,19 +207,19 @@
     },
     "a02": {
       "type": "narration",
-      "text": "第六支木牌插回去，釘好四根釘子，第二天就下雨了。這一下，就是八天。溪水淹過石墩，往西、往南都過不去。往北、往東的路全是爛泥，來的人一進門，就不想再出去了。",
+      "text": "東南邊的第六支木牌插好以後，第二天就下雨了，而且一下就是八天。溪水淹過石墩，往西、往南都過不去，別的路全是爛泥。經過路口的人只好住進岔路旅店，等雨停。",
       "en": "The sixth sign is up. The next day, it rains. It rains for eight days! There is water on two roads. The other roads are all mud.",
       "next": "a04"
     },
     "a03": {
       "type": "narration",
-      "text": "第六支木牌本來靠在朝東的窗台上。下雨以前，窗邊的老客人把它插進孔裡，釘好四根釘子。「路上的人也該看看它。」他說。第二天下雨了，一下就是八天。溪水淹過石墩，往西、往南過不去，別的路全是爛泥。",
+      "text": "第六支木牌本來靠在朝東的窗臺上。下雨以前，窗邊的老客人把它插回東南邊的孔裡。「路上的人也該看看它。」他說。第二天就下雨了，一下就是八天。路都不能走，大家只好住進旅店等雨停。",
       "en": "The sixth sign stood by the window. The old man put it back on the post. The next day, it rains. It rains for eight days! Nobody can go out.",
       "next": "a04"
     },
     "a04": {
       "type": "narration",
-      "text": "旅店一天比一天擠。十二間房，每一間都睡了兩位客人，十四號是放棉被的，不算。爐架上掛滿襪子，幼龍說，牠的鼻子已經放棄了。佩拉的湯越煮越大鍋，門外的雨還是不停。",
+      "text": "旅店一天比一天擠。十二間客房，每一間都睡了兩位客人。爐架上掛滿溼襪子，幼龍說太臭了，牠決定今天不用鼻子。佩拉的湯越煮越大鍋，門外的雨還是不停。",
       "en": "The inn is very full. Twelve rooms, and two people in every room. Wet socks hang over the fire. The dragon's nose is not happy.",
       "listen": "socks",
       "next": "t01"
@@ -227,7 +227,7 @@
     "t01": {
       "type": "tale",
       "title": "木板叫了一聲",
-      "text": "第八天晚上，哈洛照老規矩閂門。門閂是一根橡木，粗得一隻手握不住。他推了三次，確定推緊了，才叫大家上樓睡覺。\n\n你和希爾薇睡一號房。雨打在屋頂上，聽久了，分不出是一滴一滴，還是一整片。\n\n半夜，走廊上「嘰」的一聲。\n\n你睜開眼睛。\n\n是那塊會叫的木板，樓上第三塊。這幾天，你每次走過都記得跨大步，希爾薇也是。樓梯口貼著一張紙，寫得很清楚：請跨過去。夜裡聽見它叫一聲，是有人忘了。\n\n「誰忘了？」幼龍小聲問。\n\n希爾薇把手指放在嘴唇上。你們豎起耳朵聽，連腳步聲也沒有，只有雨。你等著它叫第二聲，等著等著，就睡著了。\n\n天亮的時候，大家都在搶爐子旁邊的位子。只有那位老客人站在窗邊，一隻手扶著窗台，望著外面。\n\n「少了一個。」他說。\n\n「少了什麼？」佩拉抱著一疊碗走過來。\n\n老客人指了指路口。雨裡立著那根柱子，北、東北、東、南、西，五支木牌，一支一支滴著水。\n\n東南邊的孔空了。從孔裡看過去，是一小塊灰色的天。",
+      "text": "第八天晚上，哈洛照老規矩閂門。門閂是一根粗粗的橡木，把大門從裡面卡住，外面的人就進不來。他推了三次，確定推緊了，才叫大家上樓睡覺。\n\n你和希爾薇、幼龍睡一號房。屋頂上全是雨聲。\n\n半夜，走廊上「嘰」的一聲。\n\n你睜開眼睛。\n\n那是樓上第三塊木板，只要有人踩到，它就會叫。樓梯口貼著一張紙，請大家跨過去，免得吵醒別人。這幾天，你每次走過都記得跨大步，希爾薇也是。\n\n「誰忘了跨過去？」幼龍小聲問。\n\n希爾薇把手指放在嘴唇上。你們豎起耳朵聽，連腳步聲也沒有，只有雨聲。你聽著聽著，就睡著了。\n\n天亮的時候，大家都在搶爐子旁邊的位子。只有那位老客人站在窗邊，望著外面。\n\n「少了一個。」他說。\n\n「少了什麼？」佩拉抱著一疊碗走過來。\n\n老客人指了指路口的柱子。北、東北、東、南、西，五支木牌都在，一支一支滴著水。\n\n東南邊的孔卻空了。第六支路標不見了！",
       "glossary": [
         {
           "word": "門閂",
@@ -244,33 +244,33 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "surprised",
-      "text": "有小偷！可是，誰會偷一塊木頭？上面連個字都沒有！",
+      "text": "有小偷！可是，誰會偷一塊木牌呢？上面連個字都沒有，又不能賣錢！",
       "en": "A thief! But who would take a piece of wood? There is not one word on it!",
       "listen": "thief",
       "next": "a06"
     },
     "a06": {
       "type": "narration",
-      "text": "哈洛從樓上衝下來，紅背心只扣了一顆釦子，腰上纏著一條捲起來的毛巾。他跑得又快又輕，等他站到你旁邊，你才發現他來了。「誰也不准走！」他喊，「一定要抓到他！」",
+      "text": "哈洛從樓上衝下來，紅背心只扣了一顆釦子，腰上纏著一條毛巾。他跑得又快又輕，等他站到你旁邊，你才發現他來了。「誰也不准走！」他喊，「一定要抓到小偷！」",
       "en": "Harold runs in with a towel around his waist. You do not hear his feet. \"Nobody leaves!\" he says. \"We must catch him!\"",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "昨晚睡覺以後，有誰開過大門？",
+      "text": "大家先不要慌。昨天晚上關門以後，有誰打開過大門嗎？",
       "en": "Last night, everyone went to bed. Who opened the front door after that?",
       "next": "a08"
     },
     "a08": {
       "type": "narration",
-      "text": "誰也不舉手。門閂還好好地卡在門後面，從外頭推，推也推不動。廚房的後門也從裡面閂著，閂子上還掛著佩拉的圍裙。門邊的地板擦得乾乾淨淨，一個泥腳印也沒有。",
+      "text": "誰也沒有舉手。大門從裡面閂得好好的，從外面怎麼推也推不開。廚房的後門也從裡面閂著。門邊的地板擦得乾乾淨淨，一個泥腳印也沒有。",
       "en": "Nobody puts up a hand. The front door is locked from inside. The kitchen door is locked, too. The floor is very clean. There is no mud.",
       "next": "a09"
     },
     "a09": {
       "type": "choice",
-      "prompt": "門從裡面閂得緊緊的。拿走木牌的人，現在在哪裡？",
+      "prompt": "兩扇門都從裡面閂得緊緊的。拿走木牌的人，現在會在哪裡？",
       "options": [
         {
           "text": "早就抱著木牌跑遠了",
@@ -285,54 +285,54 @@
     "a10b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "人要是跑出去了，誰替他從裡面把門閂好？他出去過，又回來了。",
+      "text": "他要是抱著木牌跑遠了，誰替他從裡面把門閂好呢？所以他出去過，後來又回到屋子裡了。",
       "en": "He went far away? Then who locked the door from inside? He went out. Then he came back in.",
       "next": "a11"
     },
     "a10a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "對。人在外面，沒辦法從裡面閂門。他出去過，又回來了。",
+      "text": "對。人在外面，就沒辦法從裡面閂門。所以他出去過，後來又回到屋子裡了。",
       "en": "Yes. You cannot lock this door from outside. He went out. Then he came back in.",
       "next": "a11"
     },
     "a11": {
       "type": "narration",
-      "text": "這句話一說完，大廳裡靜了下來。本來擠在一起烤襪子的人，各自往旁邊挪了一點。有人看看左邊，有人看看右邊，誰也不肯先開口。",
+      "text": "拿走木牌的人，就在這間旅店裡！大家聽了，都不說話了。本來擠在一起烤襪子的人，各自往旁邊挪了一點，偷偷看著別人。",
       "en": "Now the big room is very quiet. People move away from each other. They look left. They look right. Nobody wants to talk first.",
       "next": "a12"
     },
     "a12": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "我睡廚房旁邊。潔米和老信使睡馬廄，門閂著，他們進不來。",
+      "text": "我睡在樓下的廚房旁邊。潔米和老信使睡在馬廄，門閂著，他們進不來。",
       "en": "I sleep next to the kitchen. Jamie and the old courier sleep in the stable. The door was locked. They could not come in.",
       "next": "a13"
     },
     "a13": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "昨晚叫的是樓上的木板，那就是樓上的人。先別急著猜，去柱子底下看看。",
+      "text": "昨晚叫的是樓上那塊木板，所以應該是睡在樓上的人。不過樓上住了二十幾位客人，不能亂猜。我們先去柱子那裡找找線索。",
       "en": "The board upstairs made a noise last night. So it is someone from upstairs. But wait. Let us go and look at the post first.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "路口成了一片大水窪。希爾薇從傘桶裡抽出那根長矛，要你先站在石階上等。她一步一步戳著水底，探出一條淺淺的路，才回來牽你。溪水在遠處轟轟地響，你們誰也不往那邊走。",
+      "text": "雨下了太久，路口積滿了水，看不出哪裡深、哪裡淺。希爾薇拿了一根長矛，要你先站在石階上等。她一步一步戳著水底，找出一條淺淺的路，才回來牽你。",
       "en": "There is a lot of water on the road. \"Wait here,\" says Sylvie. She takes a long stick. She finds a safe way. Then she comes back for you.",
       "next": "b01b"
     },
     "b01b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "看不到底的水，沒有大人先探過，一步也別踩。",
+      "text": "記住喔，看不到底的水，要讓大人先探一探。大人還沒走過，你一步也不要踩下去。",
       "en": "You cannot see the bottom? Then do not step in the water. A grown-up must go first.",
       "listen": "bottom",
       "next": "b02"
     },
     "b02": {
       "type": "narration",
-      "text": "泥地上找不到腳印，雨早就把它們洗掉了。你抬頭看東南邊的孔，裡面塞著一小包東西。希爾薇踮起腳，替你拿了下來。是一塊油布，包著四根釘子。",
+      "text": "泥地上找不到腳印，都被雨洗掉了。你抬頭看東南邊的空孔，裡面塞著一小包東西。希爾薇踮起腳，替你拿了下來。是一塊油布，包著四根釘子，就是釘第六支木牌用的那四根。",
       "en": "You cannot find footprints. The rain washed them away. But something is in the empty hole. Sylvie takes it down. It is a small cloth with four nails.",
       "next": "b03"
     },
@@ -353,34 +353,34 @@
     "b04b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "用力扯，釘子會彎，木頭會裂。可是你看，都好好的。他是慢慢拔的。",
+      "text": "要是用力扯，釘子會彎，木頭也會裂。可是你看，都好好的。所以他是把釘子一根一根慢慢拔出來的。",
       "en": "Look. The nails are straight. The wood is not broken. He did not pull it. He was slow and careful.",
       "next": "b05"
     },
     "b04a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "嗯，他一根一根慢慢拔。下那麼大的雨，他居然不趕時間。",
+      "text": "對。下那麼大的雨，他還把釘子一根一根慢慢拔出來。他怕弄壞木牌。",
       "en": "Yes. He took the nails out slowly, one by one. In that heavy rain! He was not in a hurry.",
       "next": "b05"
     },
     "b05": {
       "type": "line",
       "speaker": "dragon",
-      "text": "小偷替我們把釘子收好了。這個小偷很有禮貌。",
+      "text": "他還替我們把釘子包好了。這個小偷很有禮貌耶。",
       "en": "The thief kept the nails for us. What a nice thief!",
       "next": "b06"
     },
     "b06": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "他怕釘子生鏽，說不定還想著，哪一天要把木牌釘回去。",
+      "text": "用油布包著，釘子才不會生鏽。說不定他想過，哪一天要把木牌釘回去。這就奇怪了，他為什麼要先拿走呢？",
       "en": "He kept the nails dry. Maybe he wants to use them again one day.",
       "next": "b07"
     },
     "b07": {
       "type": "narration",
-      "text": "你低頭看柱子。上面本來有提醒，叫人別自己走那條路。下了八天雨，字只剩下幾個黑點。東南邊路口攔著的細繩也斷了，繩上那塊布泡在泥水裡。",
+      "text": "你抬頭看柱子。上面本來寫著字，提醒大家不要自己走東南邊那條路，因為走進去會忘記事情。可是下了八天雨，字都洗掉了。路口本來攔著一條細繩，繩子也斷了。",
       "en": "You look at the post. It said, \"Do not go alone.\" Now the rain has washed the words away. The rope on the road is broken, too.",
       "listen": "rope",
       "next": "b08"
@@ -388,20 +388,20 @@
     "b08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "沒有字，沒有繩子。昨天，只剩一支牌子，直直地指著那邊。",
+      "text": "沒有字，也沒有繩子。那昨天經過這裡的人，只看得到一支牌子，直直地指著那條路。",
       "en": "No words. No rope. Yesterday, there was only a sign. It pointed that way.",
       "next": "b09"
     },
     "b09": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "遠遠看過來，倒是一條很好走的路。",
+      "text": "是啊。不知道的人看了，還以為那是一條很好走的路呢。",
       "en": "From here, it looks like a very good road.",
       "next": "b10"
     },
     "b10": {
       "type": "narration",
-      "text": "路口的草地上，有兩道淺淺的車轍，還很新。車子重，壓得深，雨才沒有洗掉。它們往東南走進去，歪歪扭扭繞了個圈，又走出來。旁邊的草裡掉著一只小鍋蓋。你把它撿起來，倒掉裡面的水。",
+      "text": "東南邊路口的草地上，有兩道淺淺的車轍，還很新。它們往那條路走進去，歪歪扭扭繞了一個圈，又走出來。旁邊的草裡掉著一個小鍋蓋，你把它撿起來，倒掉裡面的水。",
       "en": "You see two new lines on the grass. A heavy cart went in. It turned around. It came out again. You find a small pot lid in the grass.",
       "listen": "lid",
       "next": "b11"
@@ -409,61 +409,61 @@
     "b11": {
       "type": "line",
       "speaker": "dragon",
-      "text": "鍋子的帽子。它的鍋子一定很冷。",
+      "text": "有人推車走進去過！他的鍋蓋掉了，鍋子沒有帽子戴，一定很冷。",
       "en": "It is a hat for a pot. The pot must be cold.",
       "next": "b12"
     },
     "b12": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "帶回去問問是誰的。也該弄清楚，屋裡到底住了哪些人。",
+      "text": "我們把鍋蓋帶回去，問問是誰的。也該弄清楚，樓上到底住了哪些人。",
       "en": "Let us take it back. Let us ask whose it is. Who is staying at the inn? We must find out.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "大廳裡的人分成好幾堆，每一堆都用眼角看著別堆。烤襪子的把自己的襪子收走了，下棋的不下了，連貓也跳到櫥櫃上，坐得高高的。",
+      "text": "你們回到旅店。大廳裡的人分成好幾堆，每一堆都偷看別堆。烤襪子的把自己的襪子收走了，下棋的也不下了，連貓都跳到櫥櫃上，離大家遠遠的。",
       "en": "The people stay in small groups. They all look at each other. Nobody plays games now. The cat jumps up high. It wants to see everything.",
       "next": "c01b"
     },
     "c01b": {
       "type": "narration",
-      "text": "「你昨天一直盯著那塊木牌！」「我是在看雨！」「那你的鞋子怎麼是溼的？」「這屋子裡，誰的鞋子不是溼的？」你一句，我一句，聲音越來越大，連樓上的窗子都嗡嗡響。",
+      "text": "「你昨天一直盯著那塊木牌！一定是你！」「我是在看雨！」「那你的鞋子怎麼是溼的？」「這屋子裡，誰的鞋子不是溼的？」你一句，我一句，越吵越大聲。",
       "en": "\"You looked at that sign yesterday!\" \"I looked at the rain!\" \"Why are your shoes wet?\" \"Everyone's shoes are wet!\" They get louder and louder.",
       "next": "c01c"
     },
     "c01c": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "再吵下去，雨還沒停，大家就先不跟對方說話了。快點查清楚吧。",
+      "text": "大家都在亂猜，再吵下去，就要變成仇人了。我們快點查清楚吧。",
       "en": "The rain will stop one day. But will they still be friends? Let us be quick.",
       "next": "c02"
     },
     "c02": {
       "type": "line",
       "speaker": "harold",
-      "text": "簿子在這裡。這次我學聰明了，連他們家的門朝哪邊開，都問了！",
+      "text": "你們要查樓上住了誰？客人簿在這裡。以前我只記名字，現在我會問他們從哪裡來，連家裡的門朝哪邊開都問了！",
       "en": "Here is my book. I am smart this time. I asked about their front doors, too! Which way do they open?",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "問門做什麼？",
+      "text": "為什麼要問門朝哪邊開啊？",
       "en": "Why did you ask about doors?",
       "next": "c04"
     },
     "c04": {
       "type": "line",
       "speaker": "harold",
-      "text": "人會忘記自己要去哪裡，家裡的門倒是天天開，誰也忘不了。",
+      "text": "因為走過那條白茫茫的路，人會忘記自己要去哪裡。可是家裡的門天天都要開，誰也忘不了。只要說得出門朝哪邊，我就知道他家在哪裡。",
       "en": "People can forget where they are going. But they open their own door every day. Nobody forgets that.",
       "next": "p01"
     },
     "p01": {
       "type": "passage",
       "title": "雨天的客人簿",
-      "text": "客人進門，我先問兩件事：從哪裡來？家裡的門朝哪邊開？\n\n石磨鎮和七井礦場都在山邊，門朝南開。朝北的話，雪堆起來，一個冬天都推不開。\n三燈港的門背著海風開，鹽才不會吹進屋裡。\n長明城的門對著大街開，誰走過去都看得見。\n\n雨的第一天\n店裡住著十二位。另外還有一條龍。龍不算人，算一盆湯。\n\n雨的第三天\n溪水淹過石墩了。又住進七位，裡頭有馬提，七號房，說是石磨鎮來賣麥餅的。晚上，他的房門口坐了三隻貓。\n\n雨的第六天\n住進四位。礦工露卡和她妹妹，住十二號房，在走廊最裡面。\n\n雨的第八天\n傍晚，賣鍋子的盧登從長明城來，九號房。他說，東南邊那支牌子又新又直，他就推著車走進去了。走到一半，他忘了自己要賣什麼，是鍋子互相撞，才把他叫醒的。\n（這一行寫得特別用力，紙都戳破了。）\n\n十二間房，一間兩位，一共二十四位。門閂好了，爐火蓋好了。樓上第三塊木板還沒修。",
+      "text": "客人進門，我先問兩件事：從哪裡來？家裡的門朝哪邊開？\n\n石磨鎮和七井礦場都在山邊，門朝南開。朝北的話，雪堆起來，一個冬天都推不開。\n三燈港的門背著海風開，鹽才不會吹進屋裡。\n長明城的門對著大街開，誰走過去都看得見。\n\n雨的第一天\n店裡住著十二位。另外還有一條龍。龍不算人，算一盆湯。\n\n雨的第三天\n溪水淹過石墩了。又住進七位，裡面有馬提，七號房，說是石磨鎮來賣麥餅的。晚上，他的房門口坐了三隻貓。\n\n雨的第六天\n住進四位。礦工露卡和她妹妹，住十二號房，在走廊最裡面。\n\n雨的第八天\n傍晚，賣鍋子的盧登從長明城來，九號房。他說，東南邊那支牌子又新又直，他就推著車走進去了。走到一半，他忘了自己要賣什麼，是鍋子互相撞，才把他叫醒的。\n（這一行寫得特別用力，紙都戳破了。）\n\n十二間房，一間兩位，一共二十四位。門閂好了，爐火蓋好了。樓上第三塊木板還沒修。",
       "glossary": [
         {
           "word": "麥餅",
@@ -522,7 +522,7 @@
             "真怕再有人照著牌子走進去",
             "真高興又多了一位賣鍋子的客人",
             "真希望盧登快點搬出去",
-            "真該買一只新的湯鍋了"
+            "真該買一個新的湯鍋了"
           ],
           "answer": 0,
           "explanation": "那一行寫的是盧登照著牌子走，「走到一半，他忘了自己要賣什麼」。這件事很嚇人，寫字的人心裡著急，才會「寫得特別用力」。"
@@ -533,33 +533,33 @@
     "c05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "昨天半夜，雨下得最大。誰出去過，斗篷一定是溼的。",
+      "text": "昨天半夜，雨下得最大。出去拿木牌的人，斗篷一定是溼的。我們去看看架子上的斗篷。",
       "en": "It rained very hard last night. Someone went out. So that person has a wet cape.",
       "listen": "cape",
       "next": "c06"
     },
     "c06": {
       "type": "narration",
-      "text": "櫃檯旁邊有個架子，斗篷一件挨著一件，都夾著號碼牌。你一件一件摸過去。乾的，乾的，有點鹹味，乾的……摸到十二號，一滴水掉在你手背上。",
+      "text": "櫃檯旁邊有個架子，掛著所有客人的斗篷，都夾著房間的號碼牌。你一件一件摸過去。乾的，乾的，有點鹹味，乾的……摸到十二號，一滴水掉在你手背上。",
       "en": "The capes hang by the desk. You touch them one by one. Dry, dry, dry. Then number twelve. Water falls on your hand.",
       "next": "c07"
     },
     "c07": {
       "type": "line",
       "speaker": "dragon",
-      "text": "十二號！是露卡！",
+      "text": "這一件是溼的！十二號房，是露卡！",
       "en": "Number twelve! It is Luca!",
       "next": "c08"
     },
     "c08": {
       "type": "narration",
-      "text": "大家全轉過頭。露卡站在爐子另一邊，個子不高，手臂很粗，礦工帽夾在腋下。她看看那件斗篷，又看看哈洛，把嘴巴閉得緊緊的。",
+      "text": "大家全轉過頭看露卡。她是礦工，個子不高，手臂很粗。她看看自己的斗篷，又看看哈洛，閉著嘴巴不說話。",
       "en": "Everyone looks at Luca. She is small, but her arms are strong. She looks at the cape. She looks at Harold. She does not say a word.",
       "next": "c09"
     },
     "c09": {
       "type": "narration",
-      "text": "你把斗篷攤開來看。正中間溼了一大圈，擰得出水。帽子呢，是乾的。肩膀也是乾的。最下面那一圈，連一點泥巴也沒有。",
+      "text": "先不要急著怪她。你把斗篷攤開來看，正中間溼了一大圈，還擰得出水。可是帽子是乾的，肩膀也是乾的，最下面那一圈，連一點泥巴也沒有。",
       "en": "You open the cape. It is very wet in the middle. But the hat is dry. The shoulders are dry, too. There is no mud on it.",
       "listen": "shoulders",
       "next": "c10"
@@ -573,7 +573,7 @@
           "next": "c11b"
         },
         {
-          "text": "不會，帽子和肩膀該先溼",
+          "text": "不會，帽子和肩膀應該先溼",
           "next": "c11a"
         }
       ]
@@ -581,61 +581,61 @@
     "c11b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "雨從頭上下來，帽子和肩膀會先溼。你再摸摸看，這兩個地方是乾的。",
+      "text": "雨是從頭上下來的，帽子和肩膀會先溼。你再摸摸看，這兩個地方都是乾的。所以這件斗篷沒有到外面淋過雨。",
       "en": "Rain comes from the sky. So the hat gets wet first. Touch it again. The hat and the shoulders are dry.",
       "next": "c12"
     },
     "c11a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "對，雨從頭上下來。這件斗篷沒有走進雨裡，是水滴在它身上。",
+      "text": "對，雨是從頭上下來的。這件斗篷沒有到外面淋過雨，是有水滴在它中間。",
       "en": "Yes. Rain comes from the sky. This cape did not go out in the rain. Water fell on it.",
       "next": "c12"
     },
     "c12": {
       "type": "line",
       "speaker": "woman",
-      "text": "我沒有偷東西。斗篷為什麼溼，我不想說。",
+      "text": "木牌真的不是我拿的。可是斗篷為什麼會溼，我不想說。",
       "en": "I did not take anything. Why is it wet? I do not want to tell you.",
       "next": "c13"
     },
     "c13": {
       "type": "line",
       "speaker": "harold",
-      "text": "露卡不是小偷！這個我敢說！",
+      "text": "露卡不是小偷！我敢保證，絕對不是她！",
       "en": "Luca is not a thief! I am sure of it!",
       "next": "c14"
     },
     "c14": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你怎麼知道？",
+      "text": "咦，你怎麼知道不是她？",
       "en": "How do you know?",
       "next": "c15"
     },
     "c15": {
       "type": "narration",
-      "text": "哈洛張開嘴，又閉上，忽然忙著去撿一隻掉在地上的襪子。後面有人嘀咕：「不是她，那是誰？」長凳空著兩條，誰也不肯坐到別人旁邊。",
+      "text": "哈洛張開嘴，又閉上，忽然忙著去撿一隻掉在地上的襪子。後面有人小聲說：「不是她，那是誰？」大家還是你懷疑我，我懷疑你，誰也不肯坐到別人旁邊。",
       "en": "Harold opens his mouth. Then he closes it. \"So who is it?\" someone asks. Nobody wants to sit together.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "text": "噹，噹，噹！佩拉拿湯勺敲著鍋邊。「吵架的人會餓，被冤枉的人更餓！」她說，「統統給我坐下。一人一碗，喝完了再吵！」",
+      "text": "噹，噹，噹！佩拉拿湯勺敲著鍋邊。「吵架的人會餓，被冤枉的人更餓！」她說，「統統坐下。一人一碗湯，喝完了再說！」",
       "en": "Clang, clang, clang! Pella hits the pot. \"Angry people get hungry! Sit down, all of you! Eat first!\"",
       "next": "d02"
     },
     "d02": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "鍋裡有 5 公升湯，剛好盛二十碗。可是今天有二十四位客人。",
+      "text": "糟糕，湯不夠。鍋裡有 5 公升湯，剛好盛二十碗。可是樓上住滿了，今天有二十四位客人。",
       "en": "I have five liters of soup. That is twenty bowls. But there are twenty-four people today.",
       "next": "d03"
     },
     "d03": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "我這種碗，一碗 250 毫升。這支水瓢，一瓢 500 毫升。你來幫我算。",
+      "text": "只好加水了。我的碗，一碗裝 250 毫升。這支水瓢，一瓢裝 500 毫升。你來幫我算，要加幾瓢。",
       "en": "One bowl is 250 milliliters. One big spoon of water is 500. Please help me count.",
       "next": "d04"
     },
@@ -660,14 +660,14 @@
     "d05b": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "一瓢 500 毫升，只有兩碗。剩下兩個人，只好舔鍋蓋了。再加一瓢！",
+      "text": "一瓢是 500 毫升，只有兩碗。還有兩個人喝不到湯，只好舔鍋蓋了。再加一瓢！",
       "en": "One big spoon is only two bowls. Two people get no soup! They can lick the lid. One more, please!",
       "next": "d06"
     },
     "d05c": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "四瓢是 2000 毫升，有八碗那麼多！湯會淡成洗鍋水。兩瓢就好！",
+      "text": "四瓢是 2000 毫升，有八碗那麼多！湯會淡得像洗鍋水。加兩瓢就好！",
       "en": "Four big spoons? That is eight bowls! My soup will taste like water. Two is enough!",
       "next": "d06"
     },
@@ -675,7 +675,7 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "smile",
-      "text": "對，一瓢兩碗，兩瓢四碗！",
+      "text": "對，一瓢兩碗，兩瓢四碗，剛剛好！",
       "en": "Right! One big spoon is two bowls. Two big spoons are four bowls!",
       "next": "d06"
     },
@@ -688,27 +688,27 @@
     },
     "d07": {
       "type": "narration",
-      "text": "佩拉加進兩瓢水、一把蘿蔔葉和一撮鹽，把湯煮滾，一碗一碗盛出來。每一碗都剛好碰到碗裡那條藍線。二十四碗盛完，鍋底朝天。幼龍的那一盆、馬廄的那兩碗，早就先送去了。她自己的，也在廚房喝過了。",
+      "text": "佩拉加進兩瓢水、一把蘿蔔葉和一撮鹽，把湯煮滾，一碗一碗盛出來，每一碗都剛好碰到碗裡那條藍線。盛完二十四碗，鍋子就空了。幼龍的那一盆、馬廄的那兩碗，早就先送去了。",
       "en": "Pella puts in water, salt, and green leaves. The soup is hot. She fills twenty-four bowls. Now the pot is empty.",
       "next": "d08"
     },
     "d08": {
       "type": "narration",
-      "text": "湯到了手上，人就得找地方坐。二十四個人擠滿長桌，肩膀碰著肩膀，想躲也沒地方躲。只有哈洛沒坐，他端著空盤子走來走去，輕得聽不見一點聲音。",
+      "text": "有了湯，大家總要找地方坐。二十四個人擠滿長桌，肩膀碰著肩膀，想離遠一點也不行。只有哈洛沒坐，他端著空盤子走來走去，安安靜靜的，一點聲音也沒有。",
       "en": "Twenty-four people sit at one long table. They sit very close. Only Harold does not sit. He walks around with a plate. He does not make a sound.",
       "next": "d09"
     },
     "d09": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "湯還燙，慢慢喝。誰昨晚聽見木板叫，或者做了什麼，都說說看。",
+      "text": "湯還燙，大家慢慢喝，順便說說昨天晚上的事。誰聽見木板叫？那時候你們在做什麼？",
       "en": "The soup is hot. Eat slowly. What did you do last night? What did you hear? Please tell us.",
       "next": "d10"
     },
     "d10": {
       "type": "line",
       "speaker": "harold",
-      "text": "家裡的門朝哪邊開，也說！",
+      "text": "還有，家裡的門朝哪邊開，也要說！",
       "en": "And tell us about your front door, too!",
       "next": "p02"
     },
@@ -732,7 +732,7 @@
           "level": "retrieve",
           "prompt": "盧登從門縫裡看見的人，懷裡抱著什麼？",
           "choices": [
-            "一只會漏油的大木頭桶子",
+            "一個會漏油的大木頭桶子",
             "一件溼答答的斗篷",
             "一根包著毯子的長東西",
             "一盞用布蓋住的燈"
@@ -785,7 +785,7 @@
     "d11": {
       "type": "line",
       "speaker": "dragon",
-      "text": "門背著海風開……石磨鎮沒有海。",
+      "text": "等一下，他說他們家的門背著海風開。可是石磨鎮在山上，那裡又沒有海！",
       "en": "His door keeps the sea wind out? But there is no sea in Millstone!",
       "listen": "sea",
       "next": "tm1"
@@ -793,7 +793,7 @@
     "tm1": {
       "type": "testify",
       "speaker": "man",
-      "prompt": "馬提把桶子往長凳底下推了推。聽他說完，哪幾句和前面讀過的對不上？",
+      "prompt": "馬提聽了，把桶子往長凳底下推了推，又說了一遍。聽他說完，哪幾句和前面讀過的對不上？",
       "claims": [
         {
           "text": "我是石磨鎮人，爺爺的爺爺就住在那座山上。",
@@ -831,27 +831,27 @@
     "d12": {
       "type": "line",
       "speaker": "man",
-      "text": "我怕說了是醃魚，老闆就不讓我把桶子帶上樓。這桶魚比我還貴！",
+      "text": "對不起，桶子裡是我要賣的醃魚。我怕說了，老闆嫌魚臭，不讓我把桶子帶上樓。這桶魚比我還貴呢！",
       "en": "They are fish! I was afraid to tell you. I wanted them in my room. These fish cost more than me!",
       "next": "d13"
     },
     "d13": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "難怪我揉了三天的麵，每一團都有海的味道！",
+      "text": "難怪！我揉了三天的麵，每一團都有魚的味道！",
       "en": "So that is why! All my bread smells like the sea!",
       "next": "d14"
     },
     "d14": {
       "type": "narration",
-      "text": "整張桌子都笑了，連露卡也笑了。就在這時候，天花板上「答」的一聲，一滴水掉在她的鼻子上。她抬頭看，全桌的人都跟著抬頭看。上面有一大塊水印。",
+      "text": "整張桌子的人都笑了，連露卡也笑了。就在這時候，「答」的一聲，一滴水從天花板掉在她的鼻子上。大家一起抬頭看，上面溼了一大塊。",
       "en": "Everyone laughs. Luca laughs, too. Then water falls on her nose. Everyone looks up. It is wet up there.",
       "next": "d15"
     },
     "d15": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "那上面，是十二號房。",
+      "text": "那上面，就是露卡住的十二號房。",
       "en": "Room twelve is right over us.",
       "next": "d16"
     },
@@ -859,7 +859,7 @@
       "type": "line",
       "speaker": "woman",
       "expr": "sad",
-      "text": "……屋頂漏了，剛好滴在我床上。我拿斗篷去接，接了三夜。",
+      "text": "好吧，我說。屋頂漏水了，剛好滴在我床上。我拿斗篷去接水，已經接了三個晚上。",
       "en": "There is a hole in the roof. The rain falls on my bed. I put my cape there. Three nights now.",
       "next": "d17"
     },
@@ -867,61 +867,61 @@
       "type": "line",
       "speaker": "harold",
       "expr": "surprised",
-      "text": "漏了三夜？你怎麼不告訴我？",
+      "text": "漏了三個晚上？妳怎麼不告訴我？",
       "en": "Three nights? Why did you not tell me?",
       "next": "d18"
     },
     "d18": {
       "type": "line",
       "speaker": "woman",
-      "text": "你搬柴搬得腰都直不起來，還一間一間問我們冷不冷。",
+      "text": "你每天搬柴，腰都直不起來了，還一間一間來問我們冷不冷。我不想讓你再多一件事。",
       "en": "You work so hard, Harold. Your back hurts. And you still ask us, \"Are you cold?\"",
       "next": "d19"
     },
     "d19": {
       "type": "narration",
-      "text": "哈洛的鬍子動了動，說不出話。他找來一只大木盆，要她放在床上接水，又說要把自己的乾毯子給她。走到樓梯口，他忽然停下來。「我的毯子……也是溼的。」他說。",
+      "text": "哈洛的鬍子動了動，說不出話來。他找來一個大木盆，要她放在床上接水，又說要把自己的乾毯子給她。走到樓梯口，他忽然停下來。「啊，不行。我的毯子……也是溼的。」他說。",
       "en": "Harold finds a big bucket for her bed. \"Take my blanket,\" he says. Then he stops. \"Oh. My blanket is wet, too.\"",
       "listen": "blanket",
       "next": "d20"
     },
     "d20": {
       "type": "narration",
-      "text": "你想起口袋裡的鍋蓋，把它放到桌上。盧登整個人跳起來，抱住鍋蓋。「我昨天掉在那條路上的！」他說，「牌子那麼直，我以為前面就有一個鎮。」",
+      "text": "斗篷的事弄清楚了，還有鍋蓋。你把撿到的鍋蓋放到桌上，賣鍋子的盧登馬上跳起來，抱住鍋蓋。「這是我昨天掉在那條路上的！」他說，「我看牌子那麼直，以為前面有一個鎮。」",
       "en": "You put the pot lid on the table. Ludden jumps up. \"That is mine! I lost it on that road. I thought there was a town.\"",
       "next": "d21"
     },
     "d21": {
       "type": "line",
       "speaker": "ruben",
-      "text": "走著走著，我站住了。我推著一車鍋子，心裡想，這是要做什麼用的？",
+      "text": "結果走到一半，我忽然忘記自己是誰、要做什麼。我看著一整車的鍋子，心裡還想，這些東西是要做什麼用的？後來鍋子撞來撞去，噹的一聲，我才醒過來，趕快回頭。",
       "en": "I walked and walked. Then I stopped. I had a cart full of pots. I thought, \"What are these for?\"",
       "next": "d22"
     },
     "d22": {
       "type": "line",
       "speaker": "harold",
-      "text": "……要是那時候，你的鍋子沒有互相撞呢？",
+      "text": "……要是那時候，你的鍋子沒有互相撞呢？你是不是就走不回來了？",
       "en": "Your pots made a noise. That woke you up. What if they were quiet?",
       "next": "d23"
     },
     "d23": {
       "type": "narration",
-      "text": "盧登答不出來，把鍋蓋抱得更緊了一點。哈洛端著盤子站在那裡，忘了自己是來收碗的，連湯汁滴到鞋子上也不知道。",
+      "text": "盧登答不出來，把鍋蓋抱得更緊了一點。哈洛端著盤子站在那裡，臉色發白，連湯滴到鞋子上也不知道。",
       "en": "Ludden cannot answer. He holds the lid tight. Harold stands there with his plate. Soup falls on his shoe. He does not see it.",
       "next": "d24"
     },
     "d24": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "馬提沒有出去，露卡也沒有。那麼，抱著長東西的人是誰？",
+      "text": "馬提整晚都在搬桶子，露卡在接水，他們都沒有出去。那麼，盧登從門縫裡看見的那個人，到底是誰？",
       "en": "It was not Matty. It was not Luca. So who had that long thing in his arms?",
       "next": "d25"
     },
     "d25": {
       "type": "line",
       "speaker": "ruben",
-      "text": "走廊最裡面有兩扇門。一扇是十二號，另一扇，上面沒有號碼。",
+      "text": "他走到走廊最裡面，門就關上了。那裡有兩扇門，一扇是十二號，另一扇，門上沒有號碼。",
       "en": "There are two doors at the end upstairs. One is room twelve. The other one has no number.",
       "next": "d25b"
     },
@@ -935,52 +935,52 @@
     "d25c": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那住了誰？",
+      "text": "沒有住客人，那住了誰？",
       "en": "Then who sleeps there?",
       "next": "d26"
     },
     "d26": {
       "type": "narration",
-      "text": "哈洛還在找話說，爐子那頭先冒出一個尖尖的聲音，叮叮噹噹地喊：「我知道！我知道！二十五！樓上睡了二十五個！你們少盛一碗！」",
+      "text": "哈洛還沒回答，爐子那邊就冒出一個尖尖的聲音，叮叮噹噹地喊：「我知道！我知道！二十五！樓上睡了二十五個人！你們少盛一碗湯！」",
       "en": "Harold does not know what to say. Then you hear a small, high voice. \"I know! Twenty-five! Twenty-five people sleep upstairs!\"",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
-      "text": "爐子邊的角落，三只舊錫杯疊成一個歪歪的小人，一半是錫，一半白得沒有半點光。客人太多，杯子不夠，這三只是佩拉從櫥櫃最裡面翻出來的。",
+      "text": "爐子邊的角落，三個舊錫杯疊成一個歪歪的小人，有一半變成了白色。客人太多，杯子不夠用，這三個是佩拉從櫥櫃最裡面翻出來的。原來是一個酒杯小妖！",
       "en": "Three old cups stand by the fire. They look like a little man. Half of him is all white. Pella found these cups in the kitchen.",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
-      "text": "「我作證！」小妖跳來跳去，「昨晚的事我都看見了！下樓的有一個！兩個！樓上有二十五個！不對，二十六個！」每數一次，就多出一個人。",
+      "text": "「昨晚的事我都看見了！」小妖跳來跳去，「下樓的有一個！兩個！樓上有二十五個！不對，二十六個！」牠每數一次，就多出一個人。",
       "en": "The cup imp jumps up and down. \"I saw it all! One man came down! No, two! Twenty-six people upstairs!\"",
       "next": "e03"
     },
     "e03": {
       "type": "line",
       "speaker": "man",
-      "text": "二十六？那兩個躲在哪裡？",
+      "text": "二十六個？可是客人只有二十四位啊。另外那兩個躲在哪裡？",
       "en": "Twenty-six? Where are those two hiding?",
       "next": "e04"
     },
     "e04": {
       "type": "narration",
-      "text": "「二十七！」牠指著幼龍。「二十八！」牠指著盧登的鍋蓋。剛剛才坐到一起的人，又開始往旁邊挪了。露卡的妹妹把腳縮到凳子上，不敢看床底下。",
+      "text": "「二十七！」牠指著幼龍。「二十八！」牠指著盧登的鍋蓋。大家聽了好害怕，剛剛才坐到一起，又開始往旁邊挪。露卡的妹妹把腳縮到凳子上，不敢看桌子底下。",
       "en": "\"Twenty-seven!\" It points at the dragon. \"Twenty-eight!\" It points at the lid. The people move away from each other again.",
       "next": "e05"
     },
     "e05": {
       "type": "line",
       "speaker": "dragon",
-      "text": "我不算人。我算一盆湯。",
+      "text": "數錯了啦。我不算人，我算一盆湯。",
       "en": "I am not a person. I am one pot of soup.",
       "next": "e06"
     },
     "e06": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "帳刻在杯底，刻痕不見了，牠只好一直從頭數。幫牠把名字找回來。",
+      "text": "牠把帳刻在自己的杯底，可是牠忘了名字，刻痕也不見了，只好一直從頭數。補頁人，請你念出牠的名字，牠就能告訴我們昨晚的事了。",
       "en": "The numbers were on its cups. Now they are gone. So it counts again and again. Let us help it find its name.",
       "next": "e07"
     },
@@ -991,14 +991,14 @@
     },
     "e08": {
       "type": "narration",
-      "text": "三只杯子疊得筆直。小妖先向佩拉鞠躬，再把自己一只一只倒過來，杯底朝上，排在你面前。上面刻滿了小小的字，要湊得很近才看得見。「昨晚的帳，」牠說，「請過目。」",
+      "text": "三個杯子疊得筆直，白白的地方也亮起來了。小妖先向佩拉鞠躬，再把自己一個一個倒過來，杯底朝上，排在你面前。上面刻滿了小小的字。「昨晚的帳都在這裡，」牠說，「請過目。」",
       "en": "The three cups stand up straight. The imp turns them over, one by one. There are very small words under them. \"Last night,\" it says. \"Please read.\"",
       "next": "p03"
     },
     "p03": {
       "type": "passage",
       "title": "杯底的帳",
-      "text": "第一只杯底\n熄燈。佩拉喝水一杯，回廚房旁邊睡了。大廳裡只剩我和爐火。\n半夜，樓上下來一個人。木板沒有叫，他跨過去了。他把鞋子提在手上，腰上有一團東西，用毛巾纏得緊緊的，怕它響。\n\n第二只杯底\n他喝了零杯。他從牆上拿了燈和鉗子，抬下門閂，出去了。門一開，雨潑進來大約半杯。\n他去了很久，比煮一鍋湯還久。\n他回來了，抱著一根長長的東西。他先拿毯子把它擦乾，包好，然後才擦自己的臉。\n\n第三只杯底\n他閂好門，跪下來擦地板，擦了三遍，一個泥腳印也沒有留下。\n他坐在爐火前面，嘆氣四次。嘆氣不算杯，可是我記下來了。\n他上樓去。手裡抱著東西，看不見自己的腳。木板叫了一聲。\n\n樓上睡著二十四位客人，還有一位，門上沒有號碼。\n一共二十五位。我沒有數錯，是簿子漏了一位。",
+      "text": "第一個杯底\n熄燈。佩拉喝水一杯，回廚房旁邊睡了。大廳裡只剩我和爐火。\n半夜，樓上下來一個人。木板沒有叫，他跨過去了。他把鞋子提在手上，腰上有一團東西，用毛巾纏得緊緊的，怕它響。\n\n第二個杯底\n他喝了零杯。他從牆上拿了燈和鉗子，抬下門閂，出去了。門一開，雨潑進來大約半杯。\n他去了很久，比煮一鍋湯還久。\n他回來了，抱著一根長長的東西。他先拿毯子把它擦乾，包好，然後才擦自己的臉。\n\n第三個杯底\n他閂好門，跪下來擦地板，擦了三遍，一個泥腳印也沒有留下。\n他坐在爐火前面，嘆氣四次。嘆氣不算杯，可是我記下來了。\n他上樓去。手裡抱著東西，看不見自己的腳。木板叫了一聲。\n\n樓上睡著二十四位客人，還有一位，門上沒有號碼。\n一共二十五位。我沒有數錯，是簿子漏了一位。",
       "glossary": [
         {
           "word": "鉗子",
@@ -1021,7 +1021,7 @@
             "擦掉自己臉上的雨水"
           ],
           "answer": 2,
-          "explanation": "第二只杯底寫著：「他先拿毯子把它擦乾，包好，然後才擦自己的臉。」擦地板和嘆氣，是後來的事。"
+          "explanation": "第二個杯底寫著：「他先拿毯子把它擦乾，包好，然後才擦自己的臉。」擦地板和嘆氣，是後來的事。"
         },
         {
           "id": "m3-sign-gone-p03-2",
@@ -1067,7 +1067,7 @@
     },
     "e09": {
       "type": "choice",
-      "prompt": "住在樓上，卻不是客人。腰上掛著會響的東西，今天卻用毛巾纏著。這個人是誰？",
+      "prompt": "這個人住在樓上，卻不是客人。他怕腰上的東西會響，就用毛巾纏起來。他是誰？",
       "options": [
         {
           "text": "老信使",
@@ -1086,40 +1086,40 @@
     "e10b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "老信使睡在馬廄，昨晚進不來。想一想，誰的腰上，平常走一步響一聲？",
+      "text": "老信使睡在馬廄，昨晚大門閂著，他進不來。想一想，誰的腰上掛著東西，平常走一步響一聲？",
       "en": "The old courier was in the stable. He could not come in. Think again. Who makes a noise when he walks?",
       "next": "e11"
     },
     "e10c": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "佩拉睡在樓下。想一想，誰的腰上，平常走一步響一聲？",
+      "text": "佩拉睡在樓下，不是樓上。想一想，誰的腰上掛著東西，平常走一步響一聲？",
       "en": "Pella sleeps downstairs. Think again. Who makes a noise when he walks?",
       "next": "e11"
     },
     "e10a": {
       "type": "line",
       "speaker": "dragon",
-      "text": "鑰匙。哈洛今天走路，一次也沒有響過。",
+      "text": "是哈洛！他腰上掛著鑰匙，平常走一步響一聲。可是今天，一次也沒有響過。",
       "en": "The keys! Harold's keys did not ring today. Not one time.",
       "listen": "keys",
       "next": "e11"
     },
     "e11": {
       "type": "narration",
-      "text": "你往桌子那頭看。哈洛正彎下腰，替人撿湯匙。毛巾鬆開了一點，露出一小圈亮亮的鑰匙。他趕緊用手按住。別人都在看小妖，只有你看見了。",
+      "text": "你往桌子那頭看。哈洛正彎下腰，替人撿湯匙。他腰上的毛巾鬆開了一點，露出一小圈亮亮的鑰匙。他趕快用手按住。別人都在看小妖，只有你看見了。",
       "en": "Harold picks up a spoon. The towel opens a little. You see the keys! He puts his hand over them. Only you saw it.",
       "next": "e12"
     },
     "e12": {
       "type": "narration",
-      "text": "小妖把最後一只杯子推到你手邊，杯底還刻著兩個字，你剛才沒注意到：哈洛。「要大聲報出來嗎？」牠用很小的聲音問，「我報帳，一向很大聲。」",
+      "text": "小妖把最後一個杯子推到你手邊。你這才看見，杯底最下面還刻著兩個字：哈洛。「要我大聲說出來嗎？」牠用很小的聲音問，「我報帳，一向很大聲喔。」",
       "en": "The imp gives you the last cup. A name is under it. Harold. \"Do I say it now? I am very loud.\"",
       "next": "e13"
     },
     "e13": {
       "type": "choice",
-      "prompt": "滿桌的人都在等你開口。你要……",
+      "prompt": "拿走木牌的人是哈洛。滿桌的人都在等你開口。你要……",
       "options": [
         {
           "text": "把杯子蓋起來，過去坐在哈洛旁邊",
@@ -1145,25 +1145,25 @@
     },
     "f01": {
       "type": "narration",
-      "text": "你把杯子倒扣在桌上，端著自己的湯，坐到桌尾，拍拍旁邊的空位。哈洛看了你一眼，坐下來。希爾薇也過來了，幼龍把下巴擱在他的靴子上。你們什麼也沒問，就這樣陪他坐著。",
+      "text": "你想讓哈洛自己說，就把杯子倒扣在桌上，坐到桌尾，拍拍旁邊的空位。哈洛看了你一眼，坐下來。希爾薇和幼龍也過來了。你們什麼也沒問，就這樣陪他坐著。",
       "en": "You turn the cup over. You sit next to Harold. Sylvie comes, too. The dragon puts its head on his foot. You do not ask him anything.",
       "next": "f02"
     },
     "f02": {
       "type": "narration",
-      "text": "哈洛盯著那只倒扣的杯子，把腰上的毛巾一圈一圈解開。叮噹。一大串鑰匙垂下來，整張桌子都聽見了。他站起來，臉從鼻子紅到耳朵。「別找了，」他說，「是我。」",
+      "text": "過了一會兒，哈洛把腰上的毛巾一圈一圈解開。叮噹！一大串鑰匙垂下來，整張桌子都聽見了。他站起來，整張臉都紅了。「不用找了，」他說，「木牌是我拿的。」",
       "en": "Harold takes off the towel. Ring, ring! Everyone hears the keys. He stands up. \"It was me,\" he says.",
       "next": "h01"
     },
     "g01": {
       "type": "narration",
-      "text": "你把杯子放在桌子正中央。二十幾個頭湊過去看，又一起抬起來，看著哈洛。屋裡靜得只聽見水滴進木盆裡，答，答，答。「先聽他說。」幼龍說。",
+      "text": "你把杯子放在桌子正中央。二十幾個人湊過去看，又一起抬起頭，看著哈洛。有人想開口罵他，幼龍趕快說：「先聽他說嘛！」",
       "en": "You put the cup on the table. Everyone looks at it. Then they all look at Harold. The room is very quiet. \"Listen to him first,\" says the dragon.",
       "next": "g02"
     },
     "g02": {
       "type": "narration",
-      "text": "哈洛把盤子放下。毛巾散開了，鑰匙叮叮噹噹響了好一陣才停。他的臉從鼻子紅到耳朵。「是我。」他說，「早上有人喊小偷，我那時候就該說的。」",
+      "text": "哈洛把盤子放下。毛巾散開了，鑰匙叮叮噹噹響了好一陣才停。他的整張臉都紅了。「木牌是我拿的。」他說，「早上佩拉喊有小偷，我那時候就該說的。」",
       "en": "Harold puts down the plate. The towel falls. Ring, ring! His face is red. \"It was me,\" he says.",
       "next": "h01"
     },
@@ -1171,7 +1171,7 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "surprised",
-      "text": "你？抓小偷就屬你喊得最大聲！",
+      "text": "是你？今天早上說要抓小偷，你喊得最大聲耶！",
       "en": "You? You shouted, \"Catch him!\" You were the loudest of all!",
       "next": "h02"
     },
@@ -1179,14 +1179,14 @@
       "type": "line",
       "speaker": "harold",
       "expr": "sad",
-      "text": "我一慌，就喊出來了。路標在我床底下。你們……跟我來。",
+      "text": "我一慌，就跟著喊了。真對不起大家。路標在我床底下，你們……跟我來。",
       "en": "I was afraid. So I shouted. The sign is under my bed. Please come with me.",
       "next": "t02"
     },
     "t02": {
       "type": "tale",
       "title": "床底下",
-      "text": "走廊最裡面，沒有號碼的那扇門打開了。\n\n哈洛的房間很小，床上只剩一條薄床單。他跪下去，從床底下拉出一個長包裹，把毯子一層一層打開。\n\n第六支路標躺在裡面，擦得乾乾的，連一個角也沒有碰壞。\n\n「昨天傍晚，盧登推著車進來。」哈洛說，「我問他，你要往哪裡去？他看著我，張著嘴，一個字也說不出來。喝了兩碗湯，他才慢慢想起來。\n\n「半夜我睡不著。我一直想，柱子上的字洗掉了，繩子也斷了。路不通，牌子卻插得漂漂亮亮，有人照著走怎麼辦？下一個人的車上，要是沒有鍋子呢？」\n\n他用袖子擦了擦木牌的邊。\n\n「我開了三十年旅店，天天叫人放心上路。他們到了沒有，我從來不知道。」\n\n房間裡站滿了人，走廊上也站滿了人。\n\n「所以我把它拆下來。我想等雨停了，再跟大家說。早上聽見有人喊小偷，我就……喊得比誰都大聲。」他把頭低得不能再低，等著挨罵。\n\n沒有人罵他。\n\n後面的人想看清楚，一個一個擠過來。木板嘰，嘰，嘰，叫個不停。這一次，誰也不記得要跨過去。",
+      "text": "走廊最裡面，沒有號碼的那扇門打開了。原來這是哈洛自己的房間。\n\n房間很小，床上只剩一條薄床單。他跪下去，從床底下拉出一個長包裹，把毯子一層一層打開。\n\n第六支路標躺在裡面，擦得乾乾的，連一個角也沒有碰壞。\n\n「昨天傍晚，盧登推著車進來。」哈洛說，「我問他，你要往哪裡去？他看著我，張著嘴，一個字也說不出來。喝了兩碗湯，他才慢慢想起來。\n\n「他是看了我們的牌子，才走進那條路的。我想到這件事，半夜就睡不著。柱子上的字洗掉了，繩子也斷了，要是又有人照著牌子走進去，怎麼辦？下一個人的車上，要是沒有鍋子呢？」\n\n他用袖子擦了擦木牌的邊。\n\n「我開了三十年旅店，天天叫人放心上路。他們有沒有平安走到，我從來不知道。」\n\n房間裡站滿了人，走廊上也站滿了人。\n\n「所以我把它拆下來，想等雨停了，再跟大家說。沒想到早上聽見有人喊小偷，我嚇了一跳，就……跟著喊，還喊得比誰都大聲。」他低下頭，等著挨罵。\n\n沒有人罵他。\n\n後面的人想看清楚，一個一個擠過來。那塊木板嘰，嘰，嘰，叫個不停。這一次，誰也不記得要跨過去。",
       "glossary": [
         {
           "word": "包裹",
@@ -1198,27 +1198,27 @@
     "h03": {
       "type": "line",
       "speaker": "ruben",
-      "text": "是我自己沒問，就走進去的。換成我，說不定我也會拆。",
+      "text": "不要難過。是我自己沒先問人，就走進去的。換成是我，說不定也會把牌子拆掉，才不會又有人走丟。",
       "en": "I did not ask anyone. I just went in. Maybe I would take that sign down, too.",
       "next": "h04"
     },
     "h04": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "可是拆掉了，那邊就真的什麼都沒有了。",
+      "text": "可是牌子拆掉了，就再也沒有人知道，那邊還有一條路了。",
       "en": "But now the sign is gone. So there is nothing there at all.",
       "next": "h05"
     },
     "h05": {
       "type": "narration",
-      "text": "老客人說得很輕，大家卻都聽見了。哈洛抱著木牌，看看窗外，又看看床底下。插回去，他怕有人走丟。不插回去，那個空空的孔又一直看著他。",
+      "text": "老客人說得很輕，大家卻都聽見了。哈洛抱著木牌，不知道該怎麼辦。插回去，他怕有人又走丟。不插回去，大家就會把那條路忘得乾乾淨淨。",
       "en": "Everyone hears the old man. Harold holds the sign. Put it back? Then people can get lost. But the empty hole looks at him, too.",
       "next": "h05b"
     },
     "h05b": {
       "type": "line",
       "speaker": "woman",
-      "text": "我們礦坑要是有一段走不通，會在洞口掛牌子。沒掛牌子的洞，才最可怕。",
+      "text": "我們礦坑要是有一段不能走，會在洞口掛一塊牌子，告訴大家。最可怕的是有危險，卻沒掛牌子的洞。",
       "en": "In our mine, some roads are not safe. We put a sign there. No sign? That is the most dangerous one.",
       "listen": "dangerous",
       "next": "h05c"
@@ -1226,60 +1226,60 @@
     "h05c": {
       "type": "line",
       "speaker": "man",
-      "text": "港口也是。水淺的地方，插一根木竿，綁一塊紅布，船就知道要問一聲。",
+      "text": "港口也是這樣。水淺的地方，會插一根木竿，綁一塊紅布。船看到了，就知道要先問一聲。",
       "en": "It is the same at the harbor. We put a red cloth in the shallow water. Then the boats know. They ask first.",
       "next": "h05d"
     },
     "h05d": {
       "type": "line",
       "speaker": "ruben",
-      "text": "城裡修橋的時候，也會有人站在橋頭。可是這裡天天下雨，誰肯站在那裡？",
+      "text": "我們城裡修橋的時候，會派一個人站在橋頭提醒大家。可是這裡天天下雨，總不能叫人一直站在那裡吧？",
       "en": "Our city had a broken bridge. A man stood next to it. But it rains here every day. Who wants to stand there?",
       "next": "h06"
     },
     "h06": {
       "type": "narration",
-      "text": "門早就開了，潔米扶著老信使，從馬廄過來看熱鬧。老信使的披肩滴著水。他聽了一會兒，用指頭敲敲門框。",
+      "text": "這時候，潔米扶著老信使，從馬廄過來看發生了什麼事。老信使的披肩滴著水。他聽了一會兒，用指頭敲敲門框，大家都轉過頭來。",
       "en": "Jamie and the old courier come in. The old man is wet. He listens for a while. Then he knocks on the door.",
       "next": "h07"
     },
     "h07": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "我的口訣，少了第六句。我沒有亂編，也沒把它藏起來。",
+      "text": "我那首認路的口訣，少了第六句，就是說那條路的。我想不起來，可是我沒有亂編一句，也沒有假裝它本來就只有五句。",
       "en": "I lost line six of my rhyme. I did not make up a new one. I did not hide it.",
       "next": "h08"
     },
     "h08": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "我念到那裡，就停一下。別人一聽，就知道後面還有。",
+      "text": "每次念完第五句，我就停一下。別人聽見我停下來，就知道後面還有一句。",
       "en": "I just stop there. People hear me stop. Then they know there is more.",
       "next": "h09"
     },
     "h09": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那就在木牌底下，也停一下。",
+      "text": "那我們也讓看牌子的人停一下，先不要走進去！",
       "en": "So the sign can stop there, too.",
       "next": "h10"
     },
     "h10": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "掛一塊小牌。大牌子說，這裡有一條路。小牌子說，現在怎麼樣。",
+      "text": "好主意！我們把木牌插回去，再掛一塊小牌子在底下。大木牌告訴大家，這裡有一條路。小牌子告訴大家，這條路現在還不能走。",
       "en": "Put a small sign under it. The big sign says, \"Here is a road.\" The small sign says, \"This is the road now.\"",
       "next": "h11"
     },
     "h11": {
       "type": "narration",
-      "text": "馬提拆下醃魚桶的一塊舊蓋板，露卡拿銼刀把邊磨平，盧登削了一枝炭筆。三個人擠在同一條長凳上。哈洛說他的手還在抖，把炭筆塞給了你。",
+      "text": "大家馬上動手。馬提拆下醃魚桶的一塊舊蓋板，露卡拿銼刀把邊磨平，盧登削了一枝炭筆。哈洛說他的手還在抖，就把炭筆交給你，請你來寫。",
       "en": "Matty has some old wood. Luca makes it smooth. Ludden finds something to write with. Harold's hand is not still. So he asks you to write.",
       "next": "i01"
     },
     "i01": {
       "type": "choice",
-      "prompt": "小牌要給不認識的人看，字不能多。你要寫什麼？",
+      "prompt": "小牌是要給過路的陌生人看的，字不能太多。你要寫什麼？",
       "options": [
         {
           "text": "「此路不通。」",
@@ -1298,27 +1298,27 @@
     "i02": {
       "type": "line",
       "speaker": "woman",
-      "text": "不通？是塌掉了嗎？我有鏟子，我明天就去挖！",
+      "text": "不通？是路塌掉了嗎？要是我看到這塊牌子，明天就會帶鏟子去挖！",
       "en": "You cannot go? Did the road fall down? I can dig! I will go tomorrow!",
       "next": "i04"
     },
     "i03": {
       "type": "line",
       "speaker": "ruben",
-      "text": "有多危險？是有熊，還是有洞？……你越這樣寫，我越想去看一眼。",
+      "text": "有多危險？是有熊，還是有洞？……你這樣寫，我反而更想去看一眼。",
       "en": "Is there a bear? Is there a hole? Now I really want to go and look!",
       "next": "i04"
     },
     "i04": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "牌子要說兩件事：現在怎麼樣，看見的人該怎麼做。再想想？",
+      "text": "這樣寫，別人看了會猜來猜去。牌子要說兩件事：這條路現在怎麼樣，還有看見的人該怎麼做。再想想？",
       "en": "A sign must say two things. How is the road? What do I do now? Try again.",
       "next": "i05"
     },
     "i05": {
       "type": "narration",
-      "text": "你寫下：「還沒走通，請先進來問。」佩拉大聲念了一遍。「現在怎麼樣，有了。該怎麼做，也有了。」她點點頭，「連要找誰都知道，進來找我們就對了。」",
+      "text": "你寫下：「還沒走通，請先進來問。」佩拉大聲念了一遍，點點頭。「路現在怎麼樣，寫了。該怎麼做，也寫了。這下誰都看得懂，進旅店來找我們就對了！」",
       "en": "You write, \"This road is not open yet. Come in and ask.\" Pella reads it out loud. \"Good! Now they know what to do.\"",
       "listen": "ask",
       "next": "t03"
@@ -1326,7 +1326,7 @@
     "t03": {
       "type": "tale",
       "title": "第二十五碗",
-      "text": "大家回到長桌。湯不燙了，剛好可以喝。\n\n哈洛站在桌邊，又要去收盤子。\n\n「二十五！」酒杯小妖敲敲桌面，「少一碗。」\n\n佩拉低頭看鍋子，鍋底朝天。她在這裡煮了二十年湯，天天數客人，從來沒有數過老闆。\n\n「我不餓。」哈洛說。他的肚子咕嚕叫了一聲，比木板還響。\n\n露卡站起來，拿了一只空碗和一支乾淨的湯匙，從自己的碗裡舀出一匙，倒進去，再傳給旁邊的人。馬提舀了一匙。盧登舀了一匙。你和希爾薇也各舀了一匙。那只碗沿著桌子慢慢走，小妖跟在後面數。\n\n「一匙 10 毫升！十匙，100 毫升！二十匙，200 毫升！」\n\n最後一位是窗邊的老客人。他舀得特別小心，一滴也沒有灑出來。\n\n「二十四匙，240 毫升！」小妖說，「一碗 250，還差 10 毫升。」\n\n大家翻翻自己的碗，正要再舀，桌子底下推出來一只盆子。\n\n「牠不算人哪。」哈洛說。\n\n「我算一盆湯。」幼龍說，「湯可以給你一匙。」\n\n那一匙倒進去，剛好碰到碗裡的藍線。\n\n哈洛兩隻手捧著碗，喝了一口。\n\n「鹹不鹹？」佩拉問。\n\n「淡了。」哈洛說。他又喝了一大口，「可是，剛剛好。」",
+      "text": "牌子寫好了，大家回到長桌。湯不燙了，剛好可以喝。\n\n哈洛站在桌邊，又要去收盤子。\n\n「二十五！」酒杯小妖敲敲桌面，「你們少盛一碗啦！」\n\n樓上睡了二十四位客人，還有一位，就是哈洛。佩拉低頭看鍋子，鍋子已經空了。她在這裡煮了二十年湯，天天數客人，從來沒有數過老闆。\n\n「我不餓。」哈洛說。他的肚子卻咕嚕叫了一聲，好大聲。\n\n露卡站起來，拿了一個空碗和一支乾淨的湯匙，從自己的碗裡舀出一匙，倒進去，再傳給旁邊的人。馬提舀了一匙。盧登舀了一匙。你和希爾薇也各舀了一匙。那個碗沿著桌子慢慢傳，小妖跟在後面數。\n\n「一匙 10 毫升！十匙，100 毫升！二十匙，200 毫升！」\n\n最後一位是窗邊的老客人。他舀得特別小心，一滴也沒有灑出來。\n\n「二十四匙，240 毫升！」小妖說，「一碗 250，還差 10 毫升。」\n\n大家正要再舀，桌子底下推出來一個盆子。\n\n「你不是說，你不算人嗎？」哈洛問。\n\n「我算一盆湯。」幼龍說，「湯可以分你一匙。」\n\n那一匙倒進去，剛好碰到碗裡的藍線。\n\n哈洛兩隻手捧著碗，喝了一口。\n\n「鹹不鹹？」佩拉問。\n\n「淡了一點。」哈洛說。他又喝了一大口，「可是很好喝。」",
       "glossary": [
         {
           "word": "毫升",
@@ -1337,7 +1337,7 @@
     },
     "j01": {
       "type": "narration",
-      "text": "雨變細了，看得見對面的樹了。這一次，全旅店的人都走了出來，早上各坐各的那幾堆人，現在分不清誰是誰。多恩爬上梯子，希爾薇扶著，哈洛把四根釘子遞上去。",
+      "text": "雨變小了，看得見對面的樹了。全旅店的人一起走到路口，要把木牌插回去。早上還在吵架的人，現在有說有笑。多恩爬上梯子，希爾薇扶著，哈洛把四根釘子遞上去。",
       "en": "The rain is light now. Everyone goes outside together. Dorn goes up the ladder. Sylvie holds it. Harold gives him the four nails.",
       "next": "j02"
     },
@@ -1349,13 +1349,13 @@
     },
     "j03": {
       "type": "narration",
-      "text": "你把小牌掛在它底下，打了兩個結。風一吹，小牌輕輕碰著柱子。叩，叩，叩，聽起來有人在敲門。",
+      "text": "你把小牌掛在它底下，打了兩個結。風一吹，小牌就輕輕碰著柱子，叩，叩，叩，好像有人在敲門。",
       "en": "You hang the small sign under it. The wind blows. The small sign hits the post. Knock, knock, knock. It sounds like someone at the door.",
       "next": "j03b"
     },
     "j03b": {
       "type": "narration",
-      "text": "潔米把那塊布洗乾淨，又把斷掉的細繩重新綁好，攔回東南邊的路口。布掛回繩子上，字淡了一點，還認得出來：「先進旅店問一聲。」",
+      "text": "路口本來攔著一條細繩，繩上掛著一塊布。潔米把布洗乾淨，又把斷掉的繩子重新綁好。布上的字淡了一點，還認得出來：「先進旅店問一聲。」",
       "en": "Jamie washes the cloth. She ties the rope again. She puts the cloth back on it. You can still read the words. \"Ask at the inn first.\"",
       "next": "j04"
     },
@@ -1363,25 +1363,25 @@
       "type": "line",
       "speaker": "shipwright",
       "expr": "gentle",
-      "text": "這樣好。看得見它，也問得到人。",
+      "text": "這樣好。大家看得見這條路，不懂的也知道要找誰問。",
       "en": "This is good. People can see the sign. And they can ask someone.",
       "next": "j04b"
     },
     "j04b": {
       "type": "narration",
-      "text": "小牌才掛上去半天，就有人敲旅店的門。住在坡上的老婆婆站在門口，牽著剛找回來的驢子。「牠想往那條路走。」她說，「我一看，有塊牌子叫我進來問。那條路，通到哪裡？」",
+      "text": "小牌才掛上去半天，就有人來敲旅店的門了。是住在坡上的老婆婆，牽著她的驢子。「牠想往那條路走。」她說，「我一看，有塊牌子叫我進來問。那條路，通到哪裡？」",
       "en": "Soon, someone knocks on the door. It is an old woman with a donkey. \"Your sign says, come in and ask,\" she says. \"So where does that road go?\"",
       "next": "j04c"
     },
     "j04c": {
       "type": "narration",
-      "text": "大廳裡一下子安靜了。哈洛抓抓鬍子，看看你，又看看窗外的路標。「我還不知道。」他說。這幾個字，他說得很慢，可是說完以後，他的背好像沒有那麼彎了。",
+      "text": "大家都看著哈洛。哈洛抓抓鬍子，看看你，又看看窗外的路標。「我還不知道。」他老老實實地說。說完以後，他站直了，好像鬆了一口氣。",
       "en": "The room is quiet. Harold looks at you. He looks out of the window. \"I do not know yet,\" he says slowly. Now he can stand up straight.",
       "next": "j04d"
     },
     "j04d": {
       "type": "narration",
-      "text": "「不知道就說不知道，很好。」老婆婆說，「你哪天知道了，再告訴我。」她喝完一杯熱茶，牽著驢子回坡上去了。驢子還想往東南邊拐，她指指小牌，念給牠聽，驢子就乖乖跟著走了。",
+      "text": "「不知道就說不知道，很好。」老婆婆說，「你哪天知道了，再告訴我。」她喝完一杯熱茶，牽著驢子回坡上去了。驢子還想往東南邊拐，她就指著小牌，念給牠聽。",
       "en": "\"You do not know, and you say so. Good,\" says the old woman. \"Tell me when you know.\" She has some hot tea. Then she takes her donkey home.",
       "next": "j05"
     },
@@ -1395,38 +1395,38 @@
     },
     "k01": {
       "type": "narration",
-      "text": "哈洛回到樓上，在那扇沒有號碼的門上貼了一張紙：「這一間是哈洛。夜裡睡不著，要找人說話，請敲門。」他退後兩步，把紙角又按了按。",
+      "text": "哈洛回到樓上，在自己那扇沒有號碼的門上貼了一張紙：「這一間是哈洛。夜裡睡不著，要找人說話，請敲門。」以後他有心事，也不想一個人悶著了。",
       "en": "Harold puts a paper on his own door. \"This is Harold's room. You cannot sleep? You want to talk? Please knock.\"",
       "next": "j06"
     },
     "l01": {
       "type": "narration",
-      "text": "哈洛把那只杯子擺在櫃檯正中間，旁邊壓著一張紙條：「有話說不出口的人，請把杯子翻過來。我看見了，就過去坐。」他自己先翻過來，又翻回去，試了一次。",
+      "text": "哈洛把那個杯子擺在櫃檯正中間，旁邊壓著一張紙條：「有話說不出口的人，請把杯子翻過來。我看見了，就過去坐。」他知道，有話不敢說有多難過。",
       "en": "Harold puts the cup on his desk. There is a paper next to it. \"Is it hard to say? Turn the cup over. I will come and sit with you.\"",
       "next": "j06"
     },
     "j06": {
       "type": "narration",
-      "text": "然後他打開客人簿，在最後添了一行：「哈洛，一位。」酒杯小妖站在旁邊看著他寫完，把二十五這個數，又從頭報了一遍。這一次，大家都替牠拍手。",
+      "text": "然後他打開客人簿，在最後添了一行：「哈洛，一位。」酒杯小妖看著他寫完，大聲報了一遍：「二十五！」這一次數對了，大家都替牠拍手。",
       "en": "Then he writes one more line in his book. \"Harold. One.\" Twenty-five! Now the number is right.",
       "next": "j07"
     },
     "j07": {
       "type": "narration",
-      "text": "那天夜裡，整間旅店的人都醒了。木板沒有叫，也聽不見誰在走動。大家躺在黑暗裡聽了半天，才明白少了什麼聲音。雨停了。",
+      "text": "那天夜裡，整間旅店的人都醒了。木板沒有叫，也沒有人走動。大家躺在床上聽了半天，才發現好安靜啊，原來是雨停了。",
       "en": "That night, everyone wakes up. The board does not make a noise. Nobody is walking. But something is missing. The rain has stopped!",
       "next": "j08"
     },
     "j08": {
       "type": "line",
       "speaker": "harold",
-      "text": "想把那塊小牌換掉，就得先弄清楚那條路。",
+      "text": "那塊小牌不能一直掛著。我想弄清楚，那條路到底通到哪裡。你們願意幫我嗎？",
       "en": "I want to change that small sign one day. So first, I must learn about that road.",
       "next": "j09"
     },
     "j09": {
       "type": "narration",
-      "text": "馬廄那邊傳來低低的歌聲，老信使又在念口訣了。一句，兩句，三句，四句，五句。念到第六句，他停下來。你躺著等。過了很久很久，他還是沒有往下念。",
+      "text": "馬廄那邊傳來老信使的聲音，他又在念口訣了。一句，兩句，三句，四句，五句。念到這裡，他停了下來。你躺在床上，也在想：第六句到底是什麼？",
       "en": "The old courier says his rhyme in the stable. One, two, three, four, five. Then he stops. You wait for line six. It does not come.",
       "next": "x01"
     },
@@ -1442,6 +1442,12 @@
       "type": "ending",
       "endingId": "harold-own-words",
       "title": "他自己說的",
+      "thought": {
+        "saw": "第六支路標不見了，旅店的門卻從裡面閂得好好的。",
+        "guessed": "一定有小偷！露卡的斗篷溼了一大圈，最可疑。",
+        "but": "可是她的帽子是乾的，拔下來的釘子也包得整整齊齊。",
+        "so": "原來是哈洛怕有人照著牌子走丟，半夜把它拆了下來。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -1453,6 +1459,12 @@
       "type": "ending",
       "endingId": "cup-on-table",
       "title": "桌子中間的杯子",
+      "thought": {
+        "saw": "盧登看見有人抱著長長的東西，走路一點聲音也沒有。",
+        "guessed": "大家都以為，是二十四位客人裡的哪一位。",
+        "but": "可是小妖數出二十五個人，多的那一個，門上沒有號碼。",
+        "so": "原來是老闆哈洛。他怕鑰匙響，還用毛巾把鑰匙包起來。"
+      },
       "rewards": [
         {
           "kind": "coins",

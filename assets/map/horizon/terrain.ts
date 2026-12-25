@@ -30,6 +30,19 @@ export function outcrop(zone: Zone, c: number, r: number) {
     zone.rows[r]![c-1], zone.rows[r]![c+1]].includes('~')) {
     return { id: 'basalt', width: 66 + hash % 22, x: (c+.5)*TILE, y: (r+1)*TILE-4, flip: !!(hash & 64) };
   }
+  // 石磨鎮的河谷緊貼糧倉。探索霧退去後，屋後是樹籬與零星岩塊，
+  // 北面留出低矮的缺口看水車和橋，東面不再整列堆放同一塊大理石。
+  if (rock && zone.id === 'millstone') {
+    const front = zone.rows[r+1]?.[c] !== '#';
+    const edge = zone.rows[r]?.[c-1] !== '#' || zone.rows[r]?.[c+1] !== '#';
+    const gap = r === 1 && (c === 10 || c === 11);
+    const grove = !gap && (r === 0 || (c + 2*r) % 4 !== 0);
+    const trees = ['camphor', 'rain-tree', 'cypress', 'fern-tree'] as const;
+    const id = grove ? trees[(c + r + (hash >>> 16) % 2) % trees.length]! : gap && c === 11 ? 'tea' : 'marble';
+    const width = (grove ? (front || edge ? 74 : 85) : (gap ? 58 : 73)) + hash % 20;
+    return { id, width, x: (c+.5)*TILE + (hash >>> 8)%13-6,
+      y: (r+1)*TILE - (front ? 4 : 9) - (hash >>> 20)%11, flip: !!(hash & 64) };
+  }
   const grove = Math.sin(.94*c + .54*r) + Math.cos(1.3*r - .3*c) > .88;
   const stone = rock && !grove && art.rock;
   const low = stone && art.ledges && hash % 5 !== 0;

@@ -12,3 +12,7 @@ export function shelf<T extends Shelved>(all: readonly T[], grade: number, p: Re
   const order = [...all].sort((a, b) => Math.abs(a.grade - grade) - Math.abs(b.grade - grade) || a.grade - b.grade || a.readingId.localeCompare(b.readingId));
   return { fresh: order.filter((r) => !finished(r, p)).slice(0, FRESH), read: order.filter((r) => finished(r, p)) };
 }
+
+/** 到過海民會來的地方，才撿得到寫著海語的紙頁。三年級冬天去三燈港，五年級冬天去雷痕崖 */
+const SEA_PLACES = ['three-lamps-harbor', 'thunder-cliff', 'turnback-reef'] as const;
+export const seaOpen = (p: { explored: Readonly<Record<string, unknown>> }): boolean => SEA_PLACES.some((z) => p.explored[z] !== undefined);
