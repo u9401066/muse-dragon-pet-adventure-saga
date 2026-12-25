@@ -15,6 +15,7 @@ import belt from './art/belt.webp';
 import ring from './art/ring.webp';
 import ropeFront from './art/quay-rope-front.webp';
 import crest from './art/crest.webp';
+import { SurfaceImage } from '../icons/SurfaceImage.tsx';
 import { ITEM, WORN } from '../../../src/ui/art-list.ts';
 
 const empty: Partial<Record<Slot,string>> = {
@@ -43,8 +44,8 @@ function Details({ suit, equipment }: { suit: string; equipment: SaveData['equip
   const { belt, gloves, boots } = equipment;
   const detail = (id: string | null) => id ? WORN['detail-' + id] : undefined;
   // 每張圖都是方形，以單一倍率縮放。短靴、長靴的鞋底在各自圖上的高度不同。
-  const layer = (src: string | undefined, [x, y]: Point, size: number, anchorY: number, angle = 0) =>
-    src && <img className="detail" alt="" src={src} style={{
+  const layer = (id: string | null, src: string | undefined, [x, y]: Point, size: number, anchorY: number, angle = 0) =>
+    id && src && <SurfaceImage key={id + x} id={id} className="detail" alt="" src={src} style={{
       left: (x - size / 2) / 12 + '%', top: (y - size * anchorY / 256) / 10.24 + '%',
       width: size / 12 + '%', transformOrigin: '50% ' + anchorY / 2.56 + '%',
       transform: 'rotate(' + angle + 'deg)',
@@ -52,11 +53,11 @@ function Details({ suit, equipment }: { suit: string; equipment: SaveData['equip
   const short = boots === 'quay-rope-boots';
   const front = short ? ropeFront : boots === 'stamping-boots' ? detail('stamping-front') : undefined;
   return <>
-    {layer(detail(belt), fit.belt, 155, 111)}
-    {layer(detail(gloves), fit.farHand, 73, 137, 68)}
-    {layer(detail(gloves), fit.nearHand, 85, 137, 12)}
-    {layer(front, fit.frontFoot, short ? 184 : 200, short ? 221 : 239, 6)}
-    {layer(detail(boots), fit.sideFoot, short ? 177 : 202, short ? 233 : 238, -4)}
+    {layer(belt, detail(belt), fit.belt, 155, 111)}
+    {layer(gloves, detail(gloves), fit.farHand, 73, 137, 68)}
+    {layer(gloves, detail(gloves), fit.nearHand, 85, 137, 12)}
+    {layer(boots, front, fit.frontFoot, short ? 184 : 200, short ? 221 : 239, 6)}
+    {layer(boots, detail(boots), fit.sideFoot, short ? 177 : 202, short ? 233 : 238, -4)}
   </>;
 }
 
@@ -82,7 +83,7 @@ export function Figure({ save, dragon }: { save: SaveData; dragon: boolean }) {
       if (!m) return null;
       const { x, y, width, angle, originX, originY } = m;
       const clip = bladeClip(item);
-      return <img key={item.id} alt="" className={item.slot} src={item.url} style={{
+      return <SurfaceImage key={item.id} id={item.id} alt="" className={item.slot} src={item.url} style={{
         clipPath: clip && 'polygon(' + clip.map(([u, v]) => u * 100 + '% ' + v * 100 + '%').join(',') + ')',
         left: (x - width * originX) / 12 + '%', top: (y - width * originY) / 10.24 + '%',
         width: width / 12 + '%', transformOrigin: originX * 100 + '% ' + originY * 100 + '%',

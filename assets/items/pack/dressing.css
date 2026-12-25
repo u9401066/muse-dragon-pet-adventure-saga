@@ -28,7 +28,7 @@
 }
 :is(.dressing, .pack .stand) .juvenile { transform: translate(-37%, -96.875%); }
 :is(.dressing, .pack .stand) .dragon { transform: translate(-34%, -96.875%); }
-:is(.dressing, .pack .stand) .dressed img { position: absolute; max-width: none; }
+:is(.dressing, .pack .stand) .dressed :is(img, canvas) { position: absolute; max-width: none; }
 :is(.dressing, .pack .stand) .dressed::before {
   content: ""; position: absolute; left: 15%; width: 50%; height: 7%; bottom: 0;
   background: radial-gradient(ellipse, #160d09ad, transparent 70%);
@@ -42,7 +42,7 @@
   --figure-width: min(calc((91cqw - 2 * var(--socket-size) - 8px) * 1.45), calc((clamp(250px, 44cqh, 470px) - 40px) * 1.27));
   top: calc(100% - 38px); z-index: -1;
 }
-.pack .stand .dressed img { height: auto; }
+.pack .stand .dressed :is(img, canvas) { height: auto; }
 .phone .pack .stand { background-size: 100% 100%, cover; background-position: center, center 80%; }
 .phone .pack .coins::before { content: none; }
 .pack .socket.regalia-ready { filter: drop-shadow(0 0 4px #ffd573); }
@@ -85,7 +85,7 @@
 }
 .pack .board .focus { padding-right: 30px; align-items: start; }
 .pack .board .focus h2 { padding: 0; }
-.pack .board .focus img { width: 28%; }
+.pack .board .focus :is(img, canvas) { width: 28%; }
 .pack .board :is(.pick, .close) { text-shadow: none; }
 .pack .board :is(.pick, .close):focus-visible { outline-color: #704625; }
 .pack .board .close { color: var(--rpg-wood, #492819); }
@@ -151,3 +151,15 @@
   .sheet.bag .row button { padding-inline: 6px; }
   .sheet.bag .item { column-gap: 6px; }
 }
+
+/* 大圖的材質貼著原輪廓，格子保留底圖、詛咒和數量標示。 */
+.dressed [hidden], .pack .focus [hidden] { display: none; }
+.pack .focus canvas { flex: none; width: 26%; aspect-ratio: 1; padding: 5px; background: var(--pocket) center / cover; }
+.pack :is(.tile, .socket) img[data-material]:not(.bound) {
+  filter: brightness(1.14) drop-shadow(0 2px 2px #050306) var(--tone, contrast(1.02));
+}
+.pack img[data-material=iron] { --tone: saturate(.78) contrast(1.15); }
+.pack img[data-material=bronze] { --tone: saturate(1.21) contrast(1.09); }
+.pack img[data-material=wood] { --tone: contrast(1.15) saturate(1.16); }
+.pack img[data-material=hide] { --tone: saturate(1.11) sepia(.12); }
+.pack img[data-material=weave] { --tone: contrast(.95) saturate(1.16); }

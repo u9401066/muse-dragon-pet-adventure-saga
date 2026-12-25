@@ -1,4 +1,5 @@
 /** 一般網址與單檔版同步顯示，分包版下載期間或失敗時沿用墨線圖。 */
+import { SurfaceImage } from './SurfaceImage.tsx';
 import { useEffect, useState } from 'react';
 import type { Item } from '../../../src/content/schema.ts';
 import { urlNow, urlOf } from '../../../src/ui/bundle.ts';
@@ -17,6 +18,9 @@ export function ItemIcon({ item, alt = '', className }: { item: Item; alt?: stri
     return () => { live = false; };
   }, [src]);
   const url = urlNow(src) ?? (loaded?.src === src ? loaded.url : ink);
+  if (item.kind === 'gear' && url !== ink) {
+    return <SurfaceImage key={item.id} id={item.id} className={className ?? ''} src={url} alt={alt} fallback={ink} />;
+  }
   return <img className={className} src={url} alt={alt}
     onError={e => { if (e.currentTarget.src !== ink) e.currentTarget.src = ink; }} />;
 }
