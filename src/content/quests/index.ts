@@ -1,12 +1,20 @@
 /** 自動產生，請勿手改：bun run content */
 import m3BlackWhite from './m3-black-white.json';
+import m3BlankColumn from './m3-blank-column.json';
+import m3FourthPost from './m3-fourth-post.json';
 import m3GrowingGranary from './m3-growing-granary.json';
 import m3Line46 from './m3-line-46.json';
 import m3RiderNorth from './m3-rider-north.json';
+import m3ShipThatWaits from './m3-ship-that-waits.json';
+import m3SixteenYearsLate from './m3-sixteen-years-late.json';
 import m5AverageSixteen from './m5-average-sixteen.json';
+import m5BackOfTheSlip from './m5-back-of-the-slip.json';
 import m5CountTogether from './m5-count-together.json';
+import m5EightBells from './m5-eight-bells.json';
 import m5LooksFull from './m5-looks-full.json';
+import m5OurOwnLamp from './m5-our-own-lamp.json';
 import m5Snowbound from './m5-snowbound.json';
+import m5UnlitHill from './m5-unlit-hill.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
 import q3BlackGrain from './q3-black-grain.json';
@@ -71,13 +79,21 @@ import q5WinchSisters from './q5-winch-sisters.json';
 import q5WorstDish from './q5-worst-dish.json';
 export const files: readonly unknown[] = [
   m3BlackWhite,
+  m3BlankColumn,
+  m3FourthPost,
   m3GrowingGranary,
   m3Line46,
   m3RiderNorth,
+  m3ShipThatWaits,
+  m3SixteenYearsLate,
   m5AverageSixteen,
+  m5BackOfTheSlip,
   m5CountTogether,
+  m5EightBells,
   m5LooksFull,
+  m5OurOwnLamp,
   m5Snowbound,
+  m5UnlitHill,
   q3AhoyDownstream,
   q3AlwaysEast,
   q3BlackGrain,
