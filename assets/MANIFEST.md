@@ -12,6 +12,18 @@
 | `maps/stations/swaying-bridge-stamp.webp` | 搖橋村旅行木章 | 256×256 WebP，單色透明背景 | 23790 | `040d90b7b928e299d40d666db08992fe584ac64df0029dfbc592d74628c36c23` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
 | `maps/stations/seashell-pass-stamp.webp` | 貝殼山口旅行木章 | 256×256 WebP，單色透明背景 | 25980 | `ff63be3a4fbffeb4f18366be803ca2adec7fa1fa35abe75d0c54224a3fb3c48b` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
 | `maps/stations/cloud-sea-hut-stamp.webp` | 雲海小屋旅行木章 | 256×256 WebP，單色透明背景 | 24040 | `abfa83c73ee2cb8fa11fe1a5fd747d5202a148ab2fc305f5e65cae1fcaa376cc` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/banyan-market-stamp.webp` | 大榕集市旅行木章 | 256×256 WebP，單色透明背景 | 28720 | `d1b26687f9c980caba7d1e4c96f344a0749a848953007eff033d3ec37ef0ce0f` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/hundred-ponds-stamp.webp` | 百塘田旅行木章 | 256×256 WebP，單色透明背景 | 27818 | `348f535487d1ddc239421799227a2c425c18d5f5bbff85084846210c5514fd3a` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/melon-sandbar-stamp.webp` | 沙洲瓜田旅行木章 | 256×256 WebP，單色透明背景 | 25456 | `7a7fa9f8c0bb83ca0840c0c6541f17ebb8309d028f81bc5baa976e9593ff6fc4` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/ox-sugar-mill-stamp.webp` | 牛磨糖坊旅行木章 | 256×256 WebP，單色透明背景 | 25484 | `093fa213ca1cc18f53a0b091c78bb21127c797275e69a10c54d4a9cf3e37b69e` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/moon-gullies-stamp.webp` | 月牙荒地旅行木章 | 256×256 WebP，單色透明背景 | 27318 | `4d3ecf73aaa00cfff66b6ed2862e47870c0a09ff55a553ba08602d95a4df8244` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/long-net-beach-stamp.webp` | 長繩灘旅行木章 | 256×256 WebP，單色透明背景 | 24574 | `329ce4695797c7b91e57dfdb6478e947366b00b4e24f7383422c4d2609926a0b` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/oyster-racks-stamp.webp` | 蚵棚村旅行木章 | 256×256 WebP，單色透明背景 | 25046 | `de857eb00e2c394020795739b570290c1b39078a4dd9210da5250ffad4ce29dc` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/hanging-pencils-stamp.webp` | 懸筆林旅行木章 | 256×256 WebP，單色透明背景 | 21018 | `cacda6f81fc3c37eb84087461ddd2d19d91457b7b15d643d09d430352c44aa51` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/dark-beach-stamp.webp` | 不點燈的沙灘旅行木章 | 256×256 WebP，單色透明背景 | 25620 | `c469b0e99f6f68177f902c5c0c28f82e24526256080ddd92bc6ea7794821b16e` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/spoonbill-marsh-stamp.webp` | 湯匙鳥澤旅行木章 | 256×256 WebP，單色透明背景 | 20902 | `8f0ea3b8e9983c2a5cd59d7069814fb381acc3560c0cc6ce529a0cef21a8272a` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/turtle-back-isle-stamp.webp` | 龜背島旅行木章 | 256×256 WebP，單色透明背景 | 22430 | `e54b421e8a76f5ffd5356201813bfc7855b38d0369504c24e2b2c345ce803ade` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/seven-storey-light-stamp.webp` | 七層石塔旅行木章 | 256×256 WebP，單色透明背景 | 21882 | `2e51a3a8889076c1e5e72d4003056b4bd72037b8e2839df41afdb25be109ba04` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
 | `maps/stations/free-tea-stamp.webp` | 奉茶亭旅行木章 | 256×256 WebP，單色透明背景 | 23648 | `62f7082e0ef7d28fd198f35f9a832f7f22edcc746cbab600156bfdf2a02b607a` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
 | `maps/stations/lantern-market-stamp.webp` | 燈籠夜市旅行木章 | 256×256 WebP，單色透明背景 | 22946 | `9521da969f64ac8af729c849d4c67ed034d784c6d78c2380848314d85dd2f6b8` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
 | `ui/travel-kit.webp` | 龍巢、行囊、手札、指南針、出口、地圖、守護、龍息、合擊、金幣、設定、商店 | 480×360 WebP，透明背景 | 100468 | `8dc9a87432c16cc6ea084a7fa66f87e70b45f71e6dda77d8366e6b9a8109e32e` | ImageGen 原創，四欄三列，ImageMagick 縮放轉檔 |
