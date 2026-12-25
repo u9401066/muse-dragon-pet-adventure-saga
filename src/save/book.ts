@@ -17,6 +17,8 @@ export type BookState = 'saved' | 'saving' | 'failed' | 'conflict';
 
 export class Book {
   state: BookState = 'saved';
+  /** 上一次真的寫進去的時間 */
+  savedAt: string;
   /** 別台裝置存下的版本，等玩家選擇 */
   other: SaveData | null = null;
   private rev: number;
@@ -31,7 +33,7 @@ export class Book {
 
   constructor(private backend: Backend, readonly slot: number, public save: SaveData, private content: Content,
     private changed: () => void, private clock: () => Date = () => new Date(), private wait = 500) {
-    this.rev = save.sync.rev;
+    this.rev = save.sync.rev; this.savedAt = save.sync.updatedAt;
   }
 
   act(action: GameAction): Result {
@@ -60,7 +62,7 @@ export class Book {
     this.batch ??= { id: crypto.randomUUID(), actions: this.queue.splice(0, 200), ...(this.rev === 0 ? { fresh: { name, grade } } : {}) };
     const stored = parseSave(await send(this.slot, this.batch));
     this.batch = null;
-    this.rev = stored.sync.rev;
+    this.rev = stored.sync.rev; this.savedAt = stored.sync.updatedAt;
     // 以伺服器的結果為準，再補上這段時間新做的動作
     this.save = this.queue.reduce((s, a) => apply(s, a, this.clock(), this.content).save, stored);
     this.dirty = this.queue.length > 0;
@@ -82,7 +84,7 @@ export class Book {
       this.sent = this.clock().toISOString();
       const next = { ...this.save, sync: { ...this.save.sync, rev: this.rev + 1, updatedAt: this.sent } };
       await this.backend.write(this.slot, next);
-      this.rev++;
+      this.rev++; this.savedAt = this.sent;
       this.set('saved');
     } catch (e) {
       console.warn('存檔失敗，稍後重試', e);

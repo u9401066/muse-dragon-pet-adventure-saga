@@ -205,42 +205,57 @@ import npc0 from '../../assets/map/npc-ada.webp';
 import npc1 from '../../assets/map/npc-anno-back.webp';
 import npc2 from '../../assets/map/npc-anno-side.webp';
 import npc3 from '../../assets/map/npc-anno.webp';
-import npc4 from '../../assets/map/npc-bart.webp';
-import npc5 from '../../assets/map/npc-book-girl.webp';
-import npc6 from '../../assets/map/npc-braid-girl.webp';
-import npc7 from '../../assets/map/npc-bram.webp';
-import npc8 from '../../assets/map/npc-bran.webp';
-import npc9 from '../../assets/map/npc-cairn-man.webp';
-import npc10 from '../../assets/map/npc-cian.webp';
-import npc11 from '../../assets/map/npc-clerk.webp';
-import npc12 from '../../assets/map/npc-dugan.webp';
-import npc13 from '../../assets/map/npc-finn.webp';
-import npc14 from '../../assets/map/npc-glenn.webp';
-import npc15 from '../../assets/map/npc-hank-back.webp';
-import npc16 from '../../assets/map/npc-hank-side.webp';
-import npc17 from '../../assets/map/npc-hank.webp';
-import npc18 from '../../assets/map/npc-hunter.webp';
-import npc19 from '../../assets/map/npc-ike.webp';
-import npc20 from '../../assets/map/npc-martha-back.webp';
-import npc21 from '../../assets/map/npc-martha-side.webp';
-import npc22 from '../../assets/map/npc-martha.webp';
-import npc23 from '../../assets/map/npc-mira.webp';
-import npc24 from '../../assets/map/npc-molly.webp';
-import npc25 from '../../assets/map/npc-nisha.webp';
-import npc26 from '../../assets/map/npc-pip.webp';
-import npc27 from '../../assets/map/npc-rose.webp';
-import npc28 from '../../assets/map/npc-ruben.webp';
-import npc29 from '../../assets/map/npc-shepherd.webp';
-import npc30 from '../../assets/map/npc-shipwright-back.webp';
-import npc31 from '../../assets/map/npc-shipwright-side.webp';
-import npc32 from '../../assets/map/npc-shipwright.webp';
-import npc33 from '../../assets/map/npc-teacher.webp';
-import npc34 from '../../assets/map/npc-thomas.webp';
-import npc35 from '../../assets/map/npc-tilly-back.webp';
-import npc36 from '../../assets/map/npc-tilly-side.webp';
-import npc37 from '../../assets/map/npc-tilly.webp';
-import npc38 from '../../assets/map/npc-torben.webp';
-import npc39 from '../../assets/map/npc-window-boy.webp';
+import npc4 from '../../assets/map/npc-apprentice.webp';
+import npc5 from '../../assets/map/npc-bart.webp';
+import npc6 from '../../assets/map/npc-becca.webp';
+import npc7 from '../../assets/map/npc-benno.webp';
+import npc8 from '../../assets/map/npc-bern.webp';
+import npc9 from '../../assets/map/npc-bess.webp';
+import npc10 from '../../assets/map/npc-book-girl.webp';
+import npc11 from '../../assets/map/npc-braid-girl.webp';
+import npc12 from '../../assets/map/npc-bram.webp';
+import npc13 from '../../assets/map/npc-bran.webp';
+import npc14 from '../../assets/map/npc-cairn-man.webp';
+import npc15 from '../../assets/map/npc-cian.webp';
+import npc16 from '../../assets/map/npc-clerk.webp';
+import npc17 from '../../assets/map/npc-cyrus.webp';
+import npc18 from '../../assets/map/npc-dorn.webp';
+import npc19 from '../../assets/map/npc-dugan.webp';
+import npc20 from '../../assets/map/npc-finn.webp';
+import npc21 from '../../assets/map/npc-glenn.webp';
+import npc22 from '../../assets/map/npc-granny-ink.webp';
+import npc23 from '../../assets/map/npc-hank-back.webp';
+import npc24 from '../../assets/map/npc-hank-side.webp';
+import npc25 from '../../assets/map/npc-hank.webp';
+import npc26 from '../../assets/map/npc-hunter.webp';
+import npc27 from '../../assets/map/npc-ike.webp';
+import npc28 from '../../assets/map/npc-innkeeper.webp';
+import npc29 from '../../assets/map/npc-jamie.webp';
+import npc30 from '../../assets/map/npc-marin.webp';
+import npc31 from '../../assets/map/npc-martha-back.webp';
+import npc32 from '../../assets/map/npc-martha-side.webp';
+import npc33 from '../../assets/map/npc-martha.webp';
+import npc34 from '../../assets/map/npc-mira.webp';
+import npc35 from '../../assets/map/npc-molly.webp';
+import npc36 from '../../assets/map/npc-nisha.webp';
+import npc37 from '../../assets/map/npc-old-courier.webp';
+import npc38 from '../../assets/map/npc-otis.webp';
+import npc39 from '../../assets/map/npc-pella.webp';
+import npc40 from '../../assets/map/npc-pip.webp';
+import npc41 from '../../assets/map/npc-rose.webp';
+import npc42 from '../../assets/map/npc-rowan.webp';
+import npc43 from '../../assets/map/npc-ruben.webp';
+import npc44 from '../../assets/map/npc-shepherd.webp';
+import npc45 from '../../assets/map/npc-shipwright-back.webp';
+import npc46 from '../../assets/map/npc-shipwright-side.webp';
+import npc47 from '../../assets/map/npc-shipwright.webp';
+import npc48 from '../../assets/map/npc-teacher.webp';
+import npc49 from '../../assets/map/npc-thomas.webp';
+import npc50 from '../../assets/map/npc-tilly-back.webp';
+import npc51 from '../../assets/map/npc-tilly-side.webp';
+import npc52 from '../../assets/map/npc-tilly.webp';
+import npc53 from '../../assets/map/npc-torben.webp';
+import npc54 from '../../assets/map/npc-window-boy.webp';
 import form0 from '../../assets/dragon/forms/aurora.webp';
 import form1 from '../../assets/dragon/forms/banyan.webp';
 import form2 from '../../assets/dragon/forms/blizzard.webp';
@@ -527,42 +542,57 @@ export const NPC: Readonly<Record<string, string>> = {
   'anno-back': npc1,
   'anno-side': npc2,
   'anno': npc3,
-  'bart': npc4,
-  'book-girl': npc5,
-  'braid-girl': npc6,
-  'bram': npc7,
-  'bran': npc8,
-  'cairn-man': npc9,
-  'cian': npc10,
-  'clerk': npc11,
-  'dugan': npc12,
-  'finn': npc13,
-  'glenn': npc14,
-  'hank-back': npc15,
-  'hank-side': npc16,
-  'hank': npc17,
-  'hunter': npc18,
-  'ike': npc19,
-  'martha-back': npc20,
-  'martha-side': npc21,
-  'martha': npc22,
-  'mira': npc23,
-  'molly': npc24,
-  'nisha': npc25,
-  'pip': npc26,
-  'rose': npc27,
-  'ruben': npc28,
-  'shepherd': npc29,
-  'shipwright-back': npc30,
-  'shipwright-side': npc31,
-  'shipwright': npc32,
-  'teacher': npc33,
-  'thomas': npc34,
-  'tilly-back': npc35,
-  'tilly-side': npc36,
-  'tilly': npc37,
-  'torben': npc38,
-  'window-boy': npc39,
+  'apprentice': npc4,
+  'bart': npc5,
+  'becca': npc6,
+  'benno': npc7,
+  'bern': npc8,
+  'bess': npc9,
+  'book-girl': npc10,
+  'braid-girl': npc11,
+  'bram': npc12,
+  'bran': npc13,
+  'cairn-man': npc14,
+  'cian': npc15,
+  'clerk': npc16,
+  'cyrus': npc17,
+  'dorn': npc18,
+  'dugan': npc19,
+  'finn': npc20,
+  'glenn': npc21,
+  'granny-ink': npc22,
+  'hank-back': npc23,
+  'hank-side': npc24,
+  'hank': npc25,
+  'hunter': npc26,
+  'ike': npc27,
+  'innkeeper': npc28,
+  'jamie': npc29,
+  'marin': npc30,
+  'martha-back': npc31,
+  'martha-side': npc32,
+  'martha': npc33,
+  'mira': npc34,
+  'molly': npc35,
+  'nisha': npc36,
+  'old-courier': npc37,
+  'otis': npc38,
+  'pella': npc39,
+  'pip': npc40,
+  'rose': npc41,
+  'rowan': npc42,
+  'ruben': npc43,
+  'shepherd': npc44,
+  'shipwright-back': npc45,
+  'shipwright-side': npc46,
+  'shipwright': npc47,
+  'teacher': npc48,
+  'thomas': npc49,
+  'tilly-back': npc50,
+  'tilly-side': npc51,
+  'tilly': npc52,
+  'torben': npc53,
+  'window-boy': npc54,
 };
 export const FORM: Readonly<Record<string, string>> = {
   'aurora': form0,
