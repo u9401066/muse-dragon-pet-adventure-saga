@@ -20,6 +20,7 @@ import w3VillageWithTwoStories from './w3-village-with-two-stories.json';
 import w3WalkingPinecone from './w3-walking-pinecone.json';
 import w3WellThatBites from './w3-well-that-bites.json';
 import w5AWordToStopTheWind from './w5-a-word-to-stop-the-wind.json';
+import w5AfterTheBigWind from './w5-after-the-big-wind.json';
 import w5BittenTea from './w5-bitten-tea.json';
 import w5BlueComesLate from './w5-blue-comes-late.json';
 import w5BorrowedRoad from './w5-borrowed-road.json';
@@ -28,12 +29,16 @@ import w5EmptyFold from './w5-empty-fold.json';
 import w5FourCoats from './w5-four-coats.json';
 import w5LettersInTheGrass from './w5-letters-in-the-grass.json';
 import w5NoMasonWasHere from './w5-no-mason-was-here.json';
+import w5NoNameOnTheStone from './w5-no-name-on-the-stone.json';
+import w5NumberedVillages from './w5-numbered-villages.json';
 import w5PeopleWhoLean from './w5-people-who-lean.json';
 import w5ShellsOnTheRidge from './w5-shells-on-the-ridge.json';
 import w5TheBoxThatSmells from './w5-the-box-that-smells.json';
 import w5TheLittleTowerOfWords from './w5-the-little-tower-of-words.json';
+import w5TheSeaMovedOut from './w5-the-sea-moved-out.json';
 import w5ThreeNamesOnePeak from './w5-three-names-one-peak.json';
 import w5TracksGoingIn from './w5-tracks-going-in.json';
+import w5WhoseFaultWasTheBridge from './w5-whose-fault-was-the-bridge.json';
 export const files: readonly unknown[] = [
   w3BrokenTilesWhiteSalt,
   w3DotsOnTheWindow,
@@ -56,6 +61,7 @@ export const files: readonly unknown[] = [
   w3WalkingPinecone,
   w3WellThatBites,
   w5AWordToStopTheWind,
+  w5AfterTheBigWind,
   w5BittenTea,
   w5BlueComesLate,
   w5BorrowedRoad,
@@ -64,10 +70,14 @@ export const files: readonly unknown[] = [
   w5FourCoats,
   w5LettersInTheGrass,
   w5NoMasonWasHere,
+  w5NoNameOnTheStone,
+  w5NumberedVillages,
   w5PeopleWhoLean,
   w5ShellsOnTheRidge,
   w5TheBoxThatSmells,
   w5TheLittleTowerOfWords,
+  w5TheSeaMovedOut,
   w5ThreeNamesOnePeak,
   w5TracksGoingIn,
+  w5WhoseFaultWasTheBridge,
 ];

@@ -2796,3 +2796,49 @@
 - 姿態與脾氣：說話像在變戲法，愛把手指放在嘴唇上；聽懂自己差點闖禍以後，馬上自己去補救
 - 立繪：neutral、excited、surprised、sad
 - 外觀：`a theatrical 50-year-old medieval innkeeper, small round face, bald crown with puffy dark brown curls at the sides, expressive eyebrows, deep purple velvet waistcoat covered in patches, white shirt with frayed cuffs, a string of paper tickets around his neck, a small notebook and a lantern, hopeful showman, storybook style`
+
+### 多格 `doug`
+〈搬走的海〉。麥田中央那座碼頭的主人，四十六歲，男，1.78 公尺。
+- 臉與髮：曬紅的方臉，淺棕色亂髮夾著麥稈，下巴短鬍渣，眉頭常皺著
+- 衣著：米白粗麻襯衫捲到手肘，棕色皮背帶，褐色長褲沾著麥殼，寬邊草帽
+- 隨身物：一把長柄斧頭；帽子裡塞著一張摺得軟軟的羊皮紙
+- 姿態與脾氣：說話像在生氣，常把兩隻手抱在胸前；其實很怕別人笑他家祖先
+- 立繪：需要，四種表情（平常、不服氣、驚訝、大笑）
+- 外觀：`a sturdy 46-year-old medieval wheat farmer, sunburnt square face, messy light brown hair with bits of straw, stubble, cream linen shirt with rolled sleeves, brown leather suspenders, wide-brimmed straw hat with a folded parchment tucked inside, long-handled axe, grumpy but proud, storybook style`
+
+### 奧拉 `orla`
+〈大風走了以後〉。看守河灘、管一口鐘的人，五十一歲，女，1.68 公尺。
+- 臉與髮：瘦長的臉，被風吹得粗粗的，灰黑色頭髮編成一條緊緊的辮子，眼睛總是看著遠方的山頂
+- 衣著：深綠色厚羊毛斗篷，灰色長上衣，高筒皮靴，皮帶上掛一枝筆
+- 隨身物：一條磨得發亮的鐘繩，纏在手腕上；鐘架上拴著一本厚簿子
+- 姿態與脾氣：話少，站得很直，別人催她也不解釋，只叫人去看簿子
+- 立繪：需要，四種表情（平常、下定決心、難過、微微笑）
+- 外觀：`a lean 51-year-old medieval river warden woman, weathered long face, dark grey hair in one tight braid, deep green wool cloak, grey tunic, tall leather boots, a worn bell rope wrapped around her wrist, watchful and steady, storybook style`
+
+### 柏塔 `berta`
+〈石頭上沒有名字〉。編石籠的老人，七十三歲，女，1.50 公尺。
+- 臉與髮：圓圓的臉滿是皺紋，雪白頭髮盤成小髻，眼睛瞇瞇的，看東西要湊得很近
+- 衣著：土黃色長裙，藍灰色圍裙，袖口沾滿藤屑，厚毛線披肩
+- 隨身物：一只還沒編好的藤籠，一把小彎刀
+- 姿態與脾氣：手從來不停；話很短，一開口大家就笑，笑完就安靜
+- 立繪：需要，三種表情（平常、大笑、溫柔）
+- 外觀：`a small 73-year-old medieval basket weaver woman, round deeply wrinkled face, snow-white hair in a small bun, squinting kind eyes, ochre dress, blue-grey apron dusted with wicker bits, thick knitted shawl, half-finished wicker basket in her lap, dry humor, storybook style`
+
+### 娜雅 `naya`
+〈編了號的村子〉。從海邊走了三天，替外婆來看兩棵樹的人，二十七歲，女，1.65 公尺。
+- 臉與髮：深褐色皮膚，鵝蛋臉，黑色長鬈髮用一條海藍色布帶綁在腦後
+- 衣著：沙色旅行長衣，深紅色羊毛背心，海藍色披巾，鞋子上全是灰
+- 隨身物：懷裡一張寫滿字的紙；斜背的小布包
+- 姿態與脾氣：說話輕，問題很短；不罵人，也不替別人把話說完
+- 立繪：需要，四種表情（平常、驚訝、難過、溫柔）
+- 外觀：`a quiet 27-year-old medieval traveler woman, deep brown skin, oval face, long curly black hair tied back with a sea-blue ribbon, sand-colored travel dress, dark red wool vest, sea-blue shawl, dusty shoes, a small cloth satchel and a folded handwritten letter, calm and searching, storybook style`
+- 注意：請畫成一般的中古旅人，不要用任何真實原住民族的服飾或圖紋。
+
+### 霍斯 `horst`
+〈都怪那座橋〉。要告橋的渡船夫，五十四歲，男，1.88 公尺。
+- 臉與髮：大圓臉，紅鼻子，濃密的薑黃色落腮鬍，頭頂禿了一塊
+- 衣著：藍白條紋粗布衫，褪色的深藍短外套，褲管捲到膝蓋，一邊膝蓋綁著布條
+- 隨身物：一支比他還高的船槳
+- 姿態與脾氣：嗓門大，來得快，懂得也快；被問倒時會很認真地想
+- 立繪：需要，四種表情（平常、氣呼呼、驚訝、不好意思）
+- 外觀：`a huge 54-year-old medieval ferryman, big round face, red nose, bushy ginger beard, bald patch, blue-and-white striped shirt, faded navy short coat, rolled-up trousers, cloth wrapped around one knee, holding a very long oar, loud but honest, storybook style`

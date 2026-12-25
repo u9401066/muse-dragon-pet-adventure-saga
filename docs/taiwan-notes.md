@@ -321,6 +321,7 @@
 - **適合**：五年級｜自 INd-III-9、INf-III-5；社 Ab-III-3；國 Bb-III-5
 - **注意**：寫「主要因為」，淤積是長期的事。「青盲蛇」在小註說明是舊時台語稱呼。
 - **來源**：[臺灣地景保育網](https://landscape.forest.gov.tw/Front/LandscapeNews/communication/Periodicals.aspx?id=7KShBTi6PLM%3D&Cn=22&Sn=160)
+- **補充**：淤積早就開始，1823 年曾文溪改道是大量加速，後面還有幾場大風雨，不宜寫成一夜填平。[地景保育網](https://landscape.forest.gov.tw/Front/LandscapeNews/communication/Periodicals.aspx?id=7KShBTi6PLM%3D&Cn=22&Sn=160)、[中研院](https://thcts.sinica.edu.tw/themes/rf04.php)、[臺灣歷史博物館](https://the.nmth.gov.tw/nmth/zh-tw/Special/SpecialDetail/1f317b78-c5dd-4ae3-bf83-65bfd7c585a7)
 
 #### C07 會咬舌頭的泉水（蘇澳冷泉）
 - **事實**：泉水終年約攝氏 22 度，一直冒小泡泡。雨水滲進很深的地下，碰到石灰岩變熱分解出來的二氧化碳，帶著氣一起回到地面。後來有人用它做汽水，用彈珠當瓶塞。
@@ -355,7 +356,7 @@
 - **注意**：各帶的高度是玉山一帶的大概範圍，別的山不一定一樣。「每升高 100 公尺降幾度」沒有查到官方說法，不寫。臺灣杉的身分各家不同：TaiCOL 標「臺灣特有」，英國皇家園藝學會與俄勒岡州立大學則列出中國、緬甸、越南也有。小註寫「在臺灣發現、學名用臺灣命名」。
 - **來源**：[玉山國家公園](https://www.ysnp.gov.tw/StaticPage/Plant)、[台灣林業：大安溪倚天劍](https://www.forest.gov.tw/MagazineFile/7143)、[台灣林業：玉山圓柏](https://www.forest.gov.tw/MagazineFile/5697)、[俄勒岡州立大學：臺灣杉](https://landscapeplants.oregonstate.edu/plants/taiwania-cryptomerioides)、[英國皇家園藝學會：臺灣杉](https://www.rhs.org.uk/plants/17970/wd/details)
 
-### D　天氣（8 則）
+### D　天氣（9 則）
 
 #### D01 颱風
 - **事實**：1911 到 2024 年侵襲台灣的颱風共 378 個，平均一年三到四個，最多七個，也有兩年一個都沒有。來之前，海邊可能先湧來長長的浪，傍晚天空出現放射狀的紅藍光。看「颱風草」摺痕猜次數，沒有科學根據。
@@ -421,6 +422,14 @@
 - **注意**：實驗只在微風的日子做；颱風、強風時留在屋裡。不寫「高的地方一定比較大」，寫「通常」。
 - **來源**：[氣象署數位導覽：風力塔](https://etour.cwa.gov.tw/guide_inpage.php?stn_id=17&floor_id=21&spot_id=34)、[英國氣象局：How we measure wind](https://weather.metoffice.gov.uk/guides/observations/how-we-measure-wind)
 
+#### D09 漂流木，什麼時候可以撿
+- **事實**：大雨造成山坡崩塌，樹跟著土石進溪，所以漂流木常帶著根、樹皮磨掉、斷口撕裂。要等地方政府公告，在公告的區域和期間內，才可以撿沒有標售價值的；有註記、烙印的不行；國有林區域內的屬於國家財產；下一次陸上颱風警報發布，就停止。
+- **有戲**：頭頂出太陽，山上還在下雨。想撿的人很急，守的人不解釋。
+- **放法**：一，舊河原的河灘。
+- **適合**：五年級｜自 INf-III-5、INd-III-9；社 Da-III-1
+- **注意**：各縣市每次公告的區域和日期不同，小註不寫天數。溪水暴漲的前兆要由大人判斷，不寫成「看見前兆再跑就好」。
+- **來源**：[農業部](https://www.moa.gov.tw/ws.php?id=20324)、[林業及自然保育署](https://www.forest.gov.tw/0004546/0076642)、[屏東分署](https://pingtung.forest.gov.tw/0000721/0076734)、[臺大 CASE：臺灣河川特色與治理](https://case.ntu.edu.tw/highscope/%E8%87%BA%E7%81%A3%E6%B2%B3%E5%B7%9D%E7%89%B9%E8%89%B2%E8%88%87%E6%B2%BB%E7%90%86/index.html)（溪短而急、坡降大）、[第十河川分署](https://www.wra.gov.tw/wra10/cl.aspx?n=32951)（淡水河三條支流，山區洪水不到半日就匯流）、[中央社](https://www.cna.com.tw/news/ahel/202209125004.aspx)（溪水暴漲）
+
 ### E　地名由來（7 則，一律「有一種說法」）
 
 #### E01 打狗
@@ -479,6 +488,7 @@
 - **適合**：三、五年級｜社 Cc-III-2、Ab-III-1；數學的數量關係
 - **注意**：兩面都要寫：開墾的人很苦，原本住的人也受了影響。不寫成「開發荒地」。開墾年代晚於旅人，只能放小註。
 - **來源**：[蘭陽博物館](https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/de47138c-3b59-11eb-90c7-2760f1289ae7/)
+- **補充**：挪移界碑、在契約上動手腳，見[蘭陽博物館電子報](https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/Page1760000765523/)；「結」的由來見[宜蘭縣政府](https://www.e-land.gov.tw/cp.aspx?n=14747)，「二結」說法不一，見[五結鄉公所](https://ilwct.e-land.gov.tw/cp.aspx?n=6502)；族名意思與遷移見[原住民族委員會](https://www.cip.gov.tw/zh-tw/tribe/grid-list/7088C08FB51F3383D0636733C6861689/info.html?cumid=D0636733C6861689)
 
 ### F　食物與作物（6 則）
 
@@ -532,7 +542,7 @@
 - **來源**：[新竹市政府](https://www.hccg.gov.tw/ch/home.jsp?id=48&parentpath=&mcustomize=municipalnews_view.jsp&toolsflag=Y&dataserno=202010250003&t=MunicipalNews&mserno=201601300178)、[教育部台語辭典：九降風](https://sutian.moe.edu.tw/zh-hant/su/27498/)
 - **補充**：[關鍵評論網（書摘）](https://www.thenewslens.com/article/91401)，「三分日曬，七分風乾」與一天要移架子好幾次的「移風」。原卡的新竹市政府網址這次回 403，打不開。
 
-### G　老行業與生活（11 則）
+### G　老行業與生活（12 則）
 
 #### G01 碎瓦鋪的鹽田
 - **事實**：台南北門井仔腳的鹽田，把破瓦片一塊塊拼在池底，引海水進來曬。瓦片讓鹽不沾泥，也比泥土容易晒熱，水乾得快。1818 年遷到現在的位置，是現存最老的瓦盤鹽田。冬春雨少，最好曬鹽。
@@ -591,6 +601,7 @@
 - **適合**：五年級（四年級也可）｜社 Cb-III-1；國 Ad-III-2、Bb-III-2；自 INd-III-9
 - **注意**：圳是真的，林先生是**傳說**。完工年代有 1709、1719 等說法。也有人猜他的真實身分，都沒有證據。
 - **來源**：[水利署電子報](https://epaper.wra.gov.tw/Article_Detail.aspx?s=EB9060AFBA9CCB29)、[農業部臺灣農業故事館](https://theme.coa.gov.tw/storyboard.php?type=c&web=C&id=232)、[東海大學圖書館館刊](https://dcollection.lib.thu.edu.tw/wp-content/uploads/2024/12/%E6%9D%B1%E6%B5%B7%E9%A4%A8%E5%88%8A50%E6%9C%9F-33-39%E5%BC%B5%E6%B0%B8%E4%BF%A1.pdf)
+- **補充**：夜裡用繩子串燈看地勢，出自吳德功〈林先生傳〉，見[東海大學圖書館館刊](https://dcollection.lib.thu.edu.tw/wp-content/uploads/2024/12/%E6%9D%B1%E6%B5%B7%E9%A4%A8%E5%88%8A50%E6%9C%9F-33-39%E5%BC%B5%E6%B0%B8%E4%BF%A1.pdf)，該文沒有寫作年代，作者是 1850–1924 年的人，不要寫「清朝末年」；仍屬傳說；藤竹石籠的樣子見[農田水利署](https://www.ia.gov.tw/zh-TW/media/StoryContent?a=109&id=449&p=1&listid=109)
 
 #### G08 敬字亭
 - **事實**：從前的人覺得寫了字的紙不能亂丟，要收起來，送到小塔一樣的爐子裡燒，叫敬字亭或聖蹟亭。桃園龍潭、高雄美濃等客家地區還留著，也還有人把字灰送進河裡，讓它流回大海。
@@ -625,6 +636,14 @@
 - **適合**：三、五年級｜社 Da-II-1、Dc-II-1；數 N-3-17
 - **注意**：「片文」考釋注為「允許通行的公文」，不是「一文錢」，不要寫成「一文錢也不准收」。〈淡水義渡記〉原文有對原住民族的歧視用語，不引用那一段。永濟義渡碑的年代，各資料寫光緒五年，換算的西元年不同（1878／1879），小註沒有寫年份。
 - **來源**：[東海大學圖書館館刊〈淡水義渡記〉考釋](https://dcollection.lib.thu.edu.tw/wp-content/uploads/2024/12/第46期館刊54-63.pdf)、[Spectral Codex：永濟義渡碑](https://spectralcodex.com/zhushan-yongji-ferry-monument/)（實地紀錄，非官方）、[澎湖輪載客船舶安全須知](https://tnc-kao.com.tw/download/澎湖輪_搭乘載客船舶安全須知.pdf)
+
+#### G12 淡水、八里的渡船與橋
+- **事實**：1983 年關渡大橋通車，後來鐵路淡水線停駛，渡船一度沒落；捷運淡水線通車，帶來遊客，又轉型成功。2026 年 5 月 12 日淡江大橋通車。
+- **有戲**：「都是橋害的」聽起來很有道理，可是同一段時間變了好幾件事。
+- **放法**：二，橋和帳都是編的，只借「不只一個原因」。
+- **適合**：五年級｜國 Bc-III-3、Bd-III-1；數 D-5-1
+- **注意**：真實的例子裡，橋確實有影響，不要寫成「橋都是無辜的」。
+- **來源**：[國家文化記憶庫：八里渡船頭](https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=592105)、[關渡大橋](https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=592103)、[聯合新聞網](https://udn.com/news/story/7266/9567695)、[報導者](https://www.twreporter.org/a/photo-danjiang-bridge-opening)
 
 ### H　歷史上的信件與旅人（6 則）
 
