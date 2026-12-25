@@ -191,3 +191,12 @@
   .hearts .steps { gap: 4px; }
   .hearts .steps li { padding-inline: 2px; }
 }
+
+/* 設定也沿用龍巢的紙頁。學習紀錄能有上千題，不能用照料值的兩字窄欄。 */
+.nest .grow .need {
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  margin-top: 8px;
+}
+.nest .grow .need i { grid-column: 1 / -1; grid-row: 2; height: 9px; }
+.nest .grow .need span:last-child { white-space: normal; overflow-wrap: anywhere; }
