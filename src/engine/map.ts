@@ -14,7 +14,7 @@ const covers = (o: ZoneObject, col: number, row: number): boolean => {
 /** 站著人或擺著東西的格子也不能穿過；對手可以靠近，會走動的鎮民由場景處理 */
 export function isBlocked(zone: Zone, col: number, row: number): boolean {
   if (BLOCKED.has(tileAt(zone, col, row))) return true;
-  return zone.objects.some((o) => (o.kind === 'clue' || o.kind === 'chest' || (o.kind === 'npc' && !o.path)) && covers(o, col, row));
+  return zone.objects.some((o) => (o.kind === 'clue' || (o.kind === 'chest' && !o.buried) || (o.kind === 'npc' && !o.path)) && covers(o, col, row));
 }
 
 /** 依故事是否解開，只留下這時候在場的物件（室內也一樣） */

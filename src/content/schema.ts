@@ -158,6 +158,19 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     type: z.literal('order'),
     prompt: z.string().min(1),
     items: z.array(z.string().min(1)).min(3).max(6),
+    /** 取代「依照發生的先後點選」那句說明，例如照圖紙的步驟排 */
+    hint: z.string().min(1).max(40).optional(),
+    explanation: z.string().min(1),
+    next: z.string().min(1),
+  }),
+  /** 拼回去：撕碎的信或破掉的木牌。pieces 依正確位置寫（由左到右、由上到下），畫面會打散 */
+  z.object({
+    type: z.literal('mend'),
+    prompt: z.string().min(1),
+    title: z.string().min(1).max(16),
+    /** 一列幾片：1 為一條一條，2 為左右兩半 */
+    cols: z.number().int().min(1).max(2),
+    pieces: z.array(z.string().min(1).max(28)).min(3).max(8),
     explanation: z.string().min(1),
     next: z.string().min(1),
   }),
@@ -196,6 +209,10 @@ function checkNodes(ch: { nodes: Record<string, StoryNode>; startNode?: string |
       for (const c of wrong) { if (!known.has(c.evidence!)) bad(`找不到證物 ${c.evidence}`, 'nodes', id, 'claims'); if (!c.reply) bad('被指出的那句話需要 reply', 'nodes', id, 'claims'); }
     }
     if (node.type === 'order' && new Set(node.items).size !== node.items.length) bad('排序的項目不可重複', 'nodes', id, 'items');
+    if (node.type === 'mend') {
+      if (new Set(node.pieces).size !== node.pieces.length) bad('碎片的字不可重複', 'nodes', id, 'pieces');
+      if (node.pieces.length % node.cols) bad('碎片的數量排不滿每一列', 'nodes', id, 'pieces');
+    }
   }
   if (!Object.values(ch.nodes).some((n) => n.type === 'ending')) bad('至少需要一個 ending 節點', 'nodes');
 }
@@ -376,6 +393,8 @@ const zoneObjectSchema = z.object({
   shop: z.string().optional(),
   /** 箱子裡的東西，只能拿一次 */
   loot: z.object({ coins: z.number().int().positive().optional(), items: z.array(z.string()).optional() }).optional(),
+  /** 只給 chest：埋在地下，看不見也不擋路；幼龍靠近時會聞到，挖開才出現 */
+  buried: z.boolean().optional(),
   /** 建築的門：at 是建築最下排的一格，to 是 rooms 裡的 id，label 是按鈕文字 */
   door: z.object({ at: pointSchema, to: z.string().min(1), label: z.string().min(1).optional() }).optional(),
   /** 鎮民依序走過的點，走完回到 at 再開始 */
@@ -395,8 +414,14 @@ const roomSchema = z.object({
 });
 export type Room = z.infer<typeof roomSchema>;
 
+/** 線索的樣子：boot 鞋印、hoof 蹄印、paw 有爪痕的獸足、pad 沒有爪痕的圓腳印；bell 只聽得到鐘聲 */
+const markSchema = z.enum(['boot', 'hoof', 'paw', 'pad', 'bell']);
+const waySchema = z.array(pointSchema).min(2).max(10);
+/** 跟著線索找到目標：地圖上不標出位置，走近才看得見腳印。others 是別人留下的，走到底會說一句話 */
+const trailSchema = z.object({ mark: markSchema, way: waySchema, others: z.array(z.object({ mark: markSchema.exclude(['bell']), way: waySchema, note: z.string().min(1).max(40) })).max(3).optional() });
+export type Trail = z.infer<typeof trailSchema>;
 /** 一段劇情：碰到 object 時從節點 at 開始，走到 until 之前停下；object 可以在室內 */
-const beatSchema = z.object({ object: z.string().min(1), at: z.string().min(1), until: z.string().optional(), objective: z.string().min(1) });
+const beatSchema = z.object({ object: z.string().min(1), at: z.string().min(1), until: z.string().optional(), objective: z.string().min(1), /** 目標在戶外時才能用 */ trail: trailSchema.optional() });
 
 export const zoneSchema = z
   .object({
@@ -428,6 +453,7 @@ export const zoneSchema = z
     const all = [...zone.objects, ...rooms.flatMap((r) => r.objects)].map((o) => o.id);
     for (const id of new Set(all.filter((x, i) => all.indexOf(x) !== i))) bad('objects', `物件 id 重複：${id}`);
     const ids = new Set(all);
+    for (const o of [...zone.objects, ...rooms.flatMap((r) => r.objects)]) if (o.buried && (o.kind !== 'chest' || !o.loot)) bad('objects', `${o.id}：只有放了東西的 chest 可以埋起來`);
     for (const b of zone.beats) if (!ids.has(b.object)) bad('beats', `找不到物件 ${b.object}`);
     const doors = zone.objects.flatMap((o) => (o.door ? [o.door.to] : []));
     for (const to of doors) if (!rooms.some((r) => r.id === to)) bad('rooms', `找不到房間 ${to}`);
@@ -444,11 +470,14 @@ export type ZoneObject = Zone['objects'][number];
 /** 一條一檔 JSON（src/content/quests/<questId>.json）；劇本節點與主線相同 */
 export const questSchema = z
   .object({
-    questId: z.string().regex(/^q[3-7]-[a-z0-9-]+$/),
+    /** q＝支線；m＝主線第二幕以後，同一個地點的故事接著往下走 */
+    questId: z.string().regex(/^[qm][3-7]-[a-z0-9-]+$/),
     title: z.string().min(1).max(12),
     grade: gradeSchema,
-    /** greywater 灰渡的人、daily 尋常日子、companion 夥伴與龍 */
-    thread: z.enum(['greywater', 'daily', 'companion']),
+    /** main 主線、greywater 灰渡的人、daily 尋常日子、companion 夥伴與龍 */
+    thread: z.enum(['main', 'greywater', 'daily', 'companion']),
+    /** 主線的第幾幕；第一幕寫在 story/ */
+    act: z.number().int().min(2).max(6).optional(),
     status: z.enum(['draft', 'published']),
     zone: z.string().min(1),
     /** 託付的人，給手札顯示 */
@@ -470,8 +499,11 @@ export const questSchema = z
   .superRefine((q, ctx) => {
     checkNodes(q, ctx);
     const bad = (message: string, ...path: (string | number)[]) => ctx.addIssue({ code: 'custom', path, message });
-    if (!q.questId.startsWith(`q${q.grade}-`)) bad('編號的年級與 grade 不符', 'questId');
+    if (q.questId[1] !== String(q.grade)) bad('編號的年級與 grade 不符', 'questId');
+    if ((q.thread === 'main') !== q.questId.startsWith('m') || (q.thread === 'main') !== (q.act !== undefined)) bad('主線的編號用 m 開頭，並且要寫 act；支線用 q 開頭', 'thread');
+    if (q.thread === 'main' && !q.needs?.some((n) => n.startsWith('done:'))) bad('主線要寫明接在哪一幕之後', 'needs');
     if (q.thread === 'greywater' && !q.remembers) bad('灰渡的人需要 remembers', 'remembers');
+    for (const o of q.adds ?? []) if (o.buried && (o.kind !== 'chest' || !o.loot)) bad(`${o.id}：只有放了東西的 chest 可以埋起來`, 'adds');
     q.beats.forEach((b, i) => { for (const n of [b.at, b.until]) if (n && !q.nodes[n]) bad(`找不到節點 ${n}`, 'beats', i); });
   });
 export type Quest = z.infer<typeof questSchema>;

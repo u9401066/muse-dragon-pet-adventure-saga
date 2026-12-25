@@ -8,6 +8,7 @@
 |---|---|---|
 | 主線一章 | `src/content/story/<chapterId>.json` | `bun run scripts/validate-content.ts <檔>` |
 | 支線一條 | `src/content/quests/<questId>.json` | 同上，另有 `bun test ./tests/quest.smoke.ts` |
+| 主線第二幕以後 | `src/content/quests/<questId>.json`，編號用 `m` 開頭 | 同支線 |
 | 地區地圖 | `src/content/maps/<zoneId>.json`，欄位見 `small-map.md` | `bun test ./tests/zone.smoke.ts` |
 
 新增或刪除檔案後執行 `bun run content`，載入清單會自動更新，**不必改程式**。`status: "draft"` 不會進遊戲。
@@ -24,7 +25,8 @@
 | `choice` | 選擇；`effects` 可以立旗標 `{ "kind": "flag", "flag": "…" }` | `prompt`、`options`（`text`、`next`、`effects?`） |
 | `branch` | 分岔 | `if: { flag }`、`then`、`else` |
 | `testify` | 對證：從證物選出與某句話矛盾的一份 | `speaker`、`prompt`、`claims`、`evidence`、`next` |
-| `order` | 把事情排出先後；`items` 照正確順序寫，畫面會打亂 | `prompt`、`items`（3–6 項）、`explanation`、`next` |
+| `order` | 把事情排出先後；`items` 照正確順序寫，畫面會打亂。`hint` 可換掉「依照發生的先後點選」那句，例如照圖紙的步驟修東西 | `prompt`、`items`（3–6 項）、`hint?`、`explanation`、`next` |
+| `mend` | 把撕碎的信拼回去；`pieces` 照正確位置寫（由左到右、由上到下），畫面會打散 | `prompt`、`title`、`cols`（1 或 2）、`pieces`（3–8 片，每片 28 字內）、`explanation`、`next` |
 | `ending` | 結局，至少一個 | `endingId`、`title`、`rewards?` |
 
 - 旗標還可以寫 `done:<章節或支線 id>`、`done:<id>:<endingId>`，代表那一段已經完成（或以哪個結局完成）。
@@ -59,9 +61,37 @@
 - `changes`：完成後至少改變一個人或物件說的話，要**看得見事情不一樣了**。
 - `greywater` 必填 `remembers`。名字會寫進手札「想起來的人」，國一終章會用到。
 
+### 主線第二幕以後
+
+同一個地點的故事接著往下走時，用支線的格式，差別只有：編號 `m3-…`、`"thread": "main"`、`"act": 2`（到 6），`needs` 寫明接在哪一幕之後（`done:ch-g3-millstone-wall` 或 `done:m3-…`）。
+
+- 標記是紅色火漆印，一解鎖就會指路，手札排在主線那一段；`giver` 寫這一幕的主角，`note` 寫這一幕追的問題。
+- 第一幕結束後，地點已經恢復顏色。新房間、新出口寫進該地點的地圖檔；只在這一幕出現的人與物件寫在 `adds`。
+- 每一幕的 `ending` 要留一個還沒回答的問題，接到下一幕。
+
+## 讓孩子動手：跟線索、挖東西、拼回去
+
+示範：`src/content/quests/q3-ink-trap.json` 三種都有。
+
+**跟著線索走**：在 `beats` 的一段加 `trail`。這一段不會在地圖上標出目標，孩子要自己看腳印找過去；三格半以外看不見。
+
+```json
+"trail": { "mark": "pad", "way": [[10, 17], [9, 18], [9, 20], [10, 22]],
+  "others": [{ "mark": "paw", "way": [[11, 17], [14, 17], [14, 18]], "note": "腳印前面都有小點。鎮長的狗來這裡聞過小石牛。" }] }
+```
+
+- `mark`：`boot` 鞋印、`hoof` 蹄印、`paw` 有爪痕的獸足、`pad` 沒有爪痕的圓腳印、`bell` 鐘聲（越近越響，身邊會朝那個方向畫出聲波，聽不見的孩子也看得到）。
+- `way` 從前一段的物件旁邊開始，**終點離目標兩格以內**；每個點都要能站，目標要在戶外。
+- `others` 是別人留下的假路，最多三條。走到底會說 `note`（40 字內）：要告訴孩子**為什麼不是這一條**，走錯也有收穫，不要只說「找錯了」。
+- 先在一篇文字裡教會分辨的方法，再讓孩子去跟。`objective` 要寫清楚跟哪一種、往哪裡走。
+
+**幼龍聞到東西**：`chest` 加 `"buried": true`，並且一定要有 `loot`。地上看不出來，走近三格半以內，幼龍會跑過去嗅，按鈕變成「跟幼龍一起挖」。可以單獨放在地圖上當祕密，也可以當作一段的 `object`，挖開後直接接著說故事；`objective` 要說出大概的方位。
+
+**拼回去**：`mend` 的每一片都要**斷在句子中間**，靠語意才接得起來。寫完把每一片互換試試看，若有第二種也通順的排法就重寫。`explanation` 用文中的話說明為什麼這樣接。
+
 ## 立牌與人物代號
 
-- 人物：`thomas`、`rose`、`boy`、`glenn`、`mira`、`bart`、`finn`、`clerk`，以及通用外貌 `innkeeper`（旅店老闆娘）、`shipwright`（船匠）、`sailor`、`shepherd`、`elder`（老婦）、`man`、`woman`、`girl`、`messenger`。雷痕崖另有 `copyist`（席恩）、`ruben`（魯本）、`ike`（艾克）、`nisha`（妮莎）、`cairn-man`（阿石），葛妲用 `shepherd`。
+- 人物：`hunter`（石磨鎮獵人沃恩）、`thomas`、`rose`、`boy`、`glenn`、`mira`、`bart`、`finn`、`clerk`，以及通用外貌 `innkeeper`（旅店老闆娘）、`shipwright`（船匠）、`sailor`、`shepherd`、`elder`（老婦）、`man`、`woman`、`girl`、`messenger`。雷痕崖另有 `copyist`（席恩）、`ruben`（魯本）、`ike`（艾克）、`nisha`（妮莎）、`cairn-man`（阿石），葛妲用 `shepherd`。
 - 戶外擺設：`sign`、`stone`、`chest`、`desk`、`ledger`、`boat-hull`（3 格寬）、`net`（2）、`fishrack`（2）、`fence`（2）、`stone-wall`（2）、`crate`、`anchor`、`well`、`cairn`、`sheep`、`dead-tree`、`barrel`。
 - 建築：`house`（3×2）、`mill`、`bin`。`granary` 的牆上寫著「一百二十日」，只給石磨鎮用。
 - 室內：`sacks`、`ladder`、`table`、`table-bread`、`brushes`、`measure-box`、`barrel`、`shelf`、`hearth`、`bed`、`spindle`、`tally`、`candles`。

@@ -151,6 +151,19 @@
 - 出場插圖：`q3-three-lines--t01`
 - 外觀：`a soft-spoken spinner woman of thirty, light brown loose braid, grey-blue shawl, grey yarn wound around her fingers, a faraway look`
 
+### 沃恩 `hunter`
+
+石磨鎮的老獵人，現在只看動物，不打獵。六十二歲，男，1.72 公尺。
+
+- 臉與髮：瘦長臉，灰白短鬍，眼角很多笑紋；軟布寬帽
+- 衣著：跟草一樣綠的長斗篷，邊緣磨得像草葉；軟底靴
+- 隨身物：一把小剪刀、一只裝舊網子的布袋（不背弓箭）
+- 姿態與脾氣：說話很輕，能坐著一整天不動
+- 關係：教小布認腳印
+- 立繪：neutral
+- 出場插圖：`q3-ink-trap--c02`、`q3-ink-trap--t01`
+- 外觀：`a quiet old woodsman, lean face, short grey beard, laugh lines, soft wide-brimmed hat, long moss-green cloak with grass-like frayed hem, soft boots, small shears and a cloth sack, no weapons`
+
 ### 杜根 `dugan`
 
 石磨鎮鐵匠。四十五歲，男，1.83 公尺。

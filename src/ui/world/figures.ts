@@ -35,6 +35,7 @@ const LOOKS: Record<string, Look> = {
   woman: { hair: '#a5703e', hairPath: 'M18 26q-3-18 13-18t12 18l1 12q-5-4-5-18-9 3-15-1-1 12-6 19z', coat: '#5f7a86', under: '#f0e3c0', legs: '#4a4652' },
   girl: { hair: '#5a3a28', hairPath: 'M18 26q-3-18 13-18t12 18l5 10q-7 1-8-10-9 3-15-1 0 11-10 11z', coat: '#a88a4a', under: '#f4ead2', legs: '#6a4a38' },
   messenger: { hair: '#3a2a22', hairPath: short, coat: '#7a3a30', under: '#e8dcc0', legs: '#3e3a38', extra: '<path d="M19 42l24 24" stroke="#4a2f1a" stroke-width="3"/><path d="M38 60h12v11H38z" fill="#a87c4a"/>' },
+  hunter: { hair: '#8d8478', hairPath: short, skin: '#c99a74', coat: '#6b7a48', under: '#d9c9a0', legs: '#4f4a35', extra: '<path d="M14 21q3-17 17-17t17 17q-4-7-17-7t-17 7z" fill="#59683b"/><path d="M15 42q15 8 30 0l5 34q-6 4-9 3l-3-26q-7 3-14 0l-4 26q-6 0-9-4z" fill="#7d8c55"/><path d="M23 33q7 4 15 0 0 8-7.500 9Q23 41 23 33z" fill="#a89f92"/>' },
   // 雷痕崖；葛妲用通用的 shepherd
   copyist: { hair: '#5b4632', hairPath: short, coat: '#4a5a78', under: '#e8dcc0', legs: '#3c4252', extra: '<path d="M15 42q15 7 30 0l2 5q-17 7-34 0z" fill="#7f8ca6"/><path d="M36 52l10-3 4 12-10 3z" fill="#efe2bd" stroke-width="1.400"/><path d="M39 55l7-2M40 59l7-2" stroke-width="1"/>' },
   ruben: { hair: '#a49a8a', hairPath: short, skin: '#d9ae84', coat: '#7d6a4f', under: '#e6d9b6', legs: '#564635', extra: '<path d="M21 31q9 3 19 0 0 13-9.500 14Q21 44 21 31z" fill="#b5ab9b"/><path d="M12 64l3 9 9-1 2-8z" fill="#a9a08d"/>' },

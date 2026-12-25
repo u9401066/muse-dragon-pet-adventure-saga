@@ -21,9 +21,14 @@ export function stateOf(q: Quest, p: Progress): QuestState {
 }
 export const beatOf = (q: Quest, p: Progress) => q.beats[p.story[q.questId]?.beat ?? 0];
 
-/** 碰到這個物件時該說的支線：已接下的優先 */
+/** 這個地方接下來的一幕主線 */
+export const actOf = (quests: readonly Quest[], zone: string, p: Progress): Quest | undefined =>
+  quests.filter((q) => q.thread === 'main' && q.zone === zone && ['open', 'taken'].includes(stateOf(q, p))).sort((a, b) => a.act! - b.act!)[0];
+
+/** 碰到這個物件時該說的事：主線最優先，再來是已接下的支線 */
 export function questAt(quests: readonly Quest[], zone: string, object: string, p: Progress): Quest | undefined {
-  const here = quests.filter((q) => q.zone === zone && beatOf(q, p)?.object === object);
+  const here = quests.filter((q) => q.zone === zone && beatOf(q, p)?.object === object), main = here.find((q) => q.thread === 'main' && ['open', 'taken'].includes(stateOf(q, p)));
+  if (main) return main;
   return here.find((q) => stateOf(q, p) === 'taken') ?? here.find((q) => stateOf(q, p) === 'open');
 }
 

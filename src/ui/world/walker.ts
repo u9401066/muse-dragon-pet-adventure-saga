@@ -24,6 +24,8 @@ export class Party {
   readonly dragon: Phaser.GameObjects.Image;
   private trail: { x: number; y: number }[] = [];
   private t = 0;
+  /** 幼龍聞到東西的地方；有值時牠先跑去那裡 */
+  lure: { x: number; y: number } | null = null;
   x: number;
   y: number;
 
@@ -50,15 +52,17 @@ export class Party {
     const walk = moved > 0.05 && !this.still;
     const hop = walk ? Math.abs(Math.sin(this.t)) * this.size * 0.05 : 0;
     this.hero.setPosition(x, y - hop).setDepth(y).setRotation(walk ? Math.sin(this.t) * 0.045 : 0);
-    const goal = this.trail[0] ?? { x: x - 26, y: y + 6 };
+    const goal = this.lure ?? this.trail[0] ?? { x: x - 26, y: y + 6 };
     const far = Math.hypot(goal.x - this.dragon.x, goal.y - this.dragon.y);
-    if (far > 3 && Math.hypot(x - this.dragon.x, y - this.dragon.y) > this.size * 0.42) {
-      const k = Math.min(1, dt * 0.007);
+    if (far > 3 && (this.lure || Math.hypot(x - this.dragon.x, y - this.dragon.y) > this.size * 0.42)) {
+      const k = Math.min(1, dt * (this.lure ? 0.004 : 0.007));
       if (SHEETS[this.pet]) face(this.dragon, this.pet, goal.x - this.dragon.x, goal.y - this.dragon.y);
       else if (Math.abs(goal.x - this.dragon.x) > 1) this.dragon.setFlipX(goal.x > this.dragon.x); // 墨線幼龍原圖朝左
       this.dragon.x += (goal.x - this.dragon.x) * k;
       this.dragon.y += (goal.y - this.dragon.y) * k;
     }
+    // 到了就低頭刨土
+    this.dragon.setRotation(this.lure && far < 12 && !this.still ? Math.sin(this.scene.time.now / 70) * 0.09 : 0);
     this.dragon.setDepth(this.dragon.y - 0.5);
     this.dragon.scaleY = this.petSize * (this.still ? 1 : 1 + Math.sin(this.scene.time.now / 260) * 0.02);
   }

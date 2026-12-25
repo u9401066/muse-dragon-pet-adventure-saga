@@ -133,7 +133,7 @@ export const content: Content = {
     const quest = quests.find((q) => q.questId === chapter);
     const n = Object.values((quest ?? stories.find((s) => s.chapterId === chapter))?.nodes ?? {}).find((e) => e.type === 'ending' && e.endingId === ending);
     if (n?.type !== 'ending') return undefined;
-    const got = { coins: 0, items: [] as string[], quest: !!quest };
+    const got = { coins: 0, items: [] as string[], quest: !!quest && quest.thread !== 'main' };
     for (const r of n.rewards ?? []) { if (r.kind === 'coins') got.coins += r.amount; if (r.kind === 'item') got.items.push(r.id); }
     return got;
   },
@@ -141,7 +141,7 @@ export const content: Content = {
   sets,
   shop: (id) => shops.find((s) => s.id === id),
   chest(zone, object) {
-    const loot = zones.filter((z) => z.id === zone).flatMap(objectsOf).find((o) => o.id === object)?.loot;
+    const loot = [...zones.filter((z) => z.id === zone).flatMap(objectsOf), ...quests.filter((q) => q.zone === zone).flatMap((q) => q.adds ?? [])].find((o) => o.id === object)?.loot;
     return loot && { coins: loot.coins ?? 0, items: loot.items ?? [] };
   },
   haggle(date, grade) {

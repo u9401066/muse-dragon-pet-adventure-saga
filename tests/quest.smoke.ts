@@ -2,8 +2,9 @@
 import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { itemFileSchema, foeFileSchema, questSchema, storyChapterSchema, zoneSchema, type Quest, type StoryNode } from '../src/content/schema.ts';
-import { objectsOf, reachable, roomZone, standTiles } from '../src/engine/map.ts';
-import { changedTalk, dress, evidenceOf, has, questAt, stateOf } from '../src/engine/quest.ts';
+import { isBlocked, objectsOf, reachable, roomZone, standTiles, TILE } from '../src/engine/map.ts';
+import { atEnd, clarity, loudness, printsAlong } from '../src/engine/trail.ts';
+import { actOf, changedTalk, dress, evidenceOf, has, questAt, stateOf } from '../src/engine/quest.ts';
 import { defaultSave } from '../src/save/types.ts';
 
 const json = (p: string): unknown => JSON.parse(readFileSync(p, 'utf-8'));
@@ -61,6 +62,35 @@ for (const q of quests) describe(`smoke：支線 ${q.questId}`, () => {
   });
 });
 
+describe('smoke：跟著線索走', () => {
+  // 主線與支線都查：腳印踩得到、終點就在目標旁邊、埋著的東西走得上去
+  const all = [...zones.map((z) => ({ id: z.id, zone: z, beats: z.beats })), ...quests.map((q) => { const p = defaultSave().progress; for (const f of q.needs ?? []) if (f.startsWith('done:')) p.story[f.split(':')[1]!] = { beat: 9, at: null, ending: f.split(':')[2] ?? 'x' }; else p.flags.push(f); return { id: q.questId, zone: dress(zones.find((z) => z.id === q.zone)!, [q], p), beats: q.beats }; })];
+  test('每一條線索都走得通，也找得到目標', () => {
+    for (const { id, zone, beats } of all) for (const b of beats) {
+      if (!b.trail) continue;
+      const seen = reachable(zone), target = zone.objects.find((o) => o.id === b.object);
+      expect([id, b.object, !!target]).toEqual([id, b.object, true]);
+      for (const { way } of [b.trail, ...(b.trail.others ?? [])]) for (const p of way) expect([id, p, seen.has(p.join(','))]).toEqual([id, p, true]);
+      for (const p of printsAlong(b.trail.way)) expect([id, 'blocked', isBlocked(zone, Math.floor(p.x / TILE), Math.floor(p.y / TILE))]).toEqual([id, 'blocked', false]);
+      const [c, r] = b.trail.way.at(-1)!;
+      expect([id, Math.hypot(target!.at[0] - c, target!.at[1] - r) <= 2]).toEqual([id, true]);
+    }
+  });
+  test('埋著的東西踩得到，也不擋路', () => {
+    for (const { id, zone } of all) { const seen = reachable(zone); for (const o of zone.objects) if (o.buried) expect([id, o.id, seen.has(o.at.join(','))]).toEqual([id, o.id, true]); }
+  });
+  test('越近越清楚，走遠就看不見；腳印左右交替', () => {
+    expect([clarity(0), clarity(TILE * 9)]).toEqual([1, 0]);
+    expect(clarity(TILE * 3.6, 0.2)).toBeGreaterThan(0);
+    expect(loudness(0)).toBeGreaterThan(loudness(TILE * 5));
+    expect(loudness(TILE * 99)).toBeGreaterThan(0);
+    const prints = printsAlong([[0, 0], [4, 0], [4, 3]]);
+    expect(prints.length).toBeGreaterThan(8);
+    expect(prints.every((p, i) => i === 0 || p.foot !== prints[i - 1]!.foot)).toBe(true);
+    expect([atEnd({ way: [[0, 0], [4, 3]] }, 4.5 * TILE, 3.5 * TILE), atEnd({ way: [[0, 0], [4, 3]] }, 0, 0)]).toEqual([true, false]);
+  });
+});
+
 describe('smoke：支線進度', () => {
   const end: StoryNode = { type: 'ending', endingId: 'kept', title: '收好了' };
   const quest = { questId: 'q3-demo', zone: 'millstone', needs: ['done:ch:good'], beats: [{ object: 'a', at: 'n1', until: 'n2', objective: '一' }, { object: 'b', at: 'n2', objective: '二' }], adds: [{ id: 'cup', kind: 'clue', sprite: 'stone', name: '杯子', at: [1, 1] }, { id: 'gone', kind: 'clue', sprite: 'stone', name: '灰', at: [2, 1], when: 'after' }], changes: [{ object: 'a', talk: ['謝謝'] }], nodes: { n1: { type: 'narration', text: '一', next: 'n2' }, n2: end } } as unknown as Quest;
@@ -80,6 +110,15 @@ describe('smoke：支線進度', () => {
     p.story['q3-demo'] = { beat: 2, at: null, ending: 'kept' };
     expect([stateOf(quest, p), changedTalk([quest], 'millstone', 'a', p)]).toEqual(['done', ['謝謝']]);
     expect(dress(bare, [quest], p).objects.map((o) => o.id)).toEqual(['cup', 'gone']);
+  });
+  test('主線的下一幕最優先，做完才換下一幕', () => {
+    const { progress: p } = defaultSave(), act = (n: number, needs: string) => ({ ...quest, questId: `m3-${n}`, thread: 'main', act: n, needs: [needs] }) as unknown as Quest;
+    const list = [{ ...quest, questId: 'q3-side', needs: [] } as unknown as Quest, act(3, 'done:m3-2'), act(2, 'done:ch')];
+    expect(actOf(list, 'millstone', p)).toBeUndefined();
+    p.story.ch = { beat: 1, at: null, ending: 'x' }; p.story['q3-side'] = { beat: 0, at: 'n1', ending: null };
+    expect([actOf(list, 'millstone', p)?.questId, questAt(list, 'millstone', 'a', p)?.questId]).toEqual(['m3-2', 'm3-2']);
+    p.story['m3-2'] = { beat: 2, at: null, ending: 'x' };
+    expect(actOf(list, 'millstone', p)?.questId).toBe('m3-3');
   });
   test('每一題都答過的殘卷才算證物，答錯也算讀過', () => {
     const { progress: p } = defaultSave(), s = stories.find((c) => c.chapterId === 'ch-g3-millstone-wall')!, first = Object.values(s.nodes).find((n) => n.type === 'passage')!;

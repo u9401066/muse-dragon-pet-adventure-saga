@@ -14,19 +14,20 @@ export const zh = (v: unknown): number => typeof v === 'string' ? (v.match(/[\u4
   : Array.isArray(v) ? v.reduce<number>((n, x) => n + zh(x), 0)
   : v && typeof v === 'object' ? Object.entries(v).reduce((n, [k, x]) => n + (['source', 'tags', 'note', 'cast'].includes(k) ? 0 : zh(x)), 0) : 0;
 const load = (dir: string): Loose[] => readdirSync(`${root}/${dir}`).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).map((f) => ({ file: f, ...JSON.parse(readFileSync(`${root}/${dir}/${f}`, 'utf-8')) as Loose }));
-const gradeOf = (f: Loose): number => Number(f.grade ?? /(?:-g|^q|^r|^e)(\d)/.exec(String(f.file))?.[1] ?? 0);
+const gradeOf = (f: Loose): number => Number(f.grade ?? /(?:-g|^q|^m|^r|^e)(\d)/.exec(String(f.file))?.[1] ?? 0);
 
 export function volume(): { grade: number; main: number; side: number; chapters: number; quests: number; readings: number }[] {
   const story = load('story'), maps = load('maps'), quests = load('quests'), readings = load('readings');
   return [3, 4, 5, 6, 7].map((grade) => {
     const mine = (l: Loose[]) => l.filter((f) => gradeOf(f) === grade), sum = (l: Loose[]) => l.reduce((n, f) => n + zh(f), 0);
-    return { grade, main: sum(mine(story)) + sum(mine(maps)), side: sum(mine(quests)) + sum(mine(readings)), chapters: mine(story).length, quests: mine(quests).length, readings: mine(readings).length };
+    const acts = mine(quests).filter((q) => q.thread === 'main'), sides = mine(quests).filter((q) => q.thread !== 'main');
+    return { grade, main: sum(mine(story)) + sum(mine(maps)) + sum(acts), side: sum(sides) + sum(mine(readings)), chapters: mine(story).length + acts.length, quests: sides.length, readings: mine(readings).length };
   });
 }
 
 if (import.meta.main) {
   const h = (n: number) => (n / CHARS_PER_HOUR).toFixed(1).padStart(5), all = volume();
-  console.log('年級  主線章  主線字數  主線時數/目標   支線  書庫  支線字數  支線時數/目標');
+  console.log('年級  主線幕  主線字數  主線時數/目標   支線  書庫  支線字數  支線時數/目標');
   for (const r of all) console.log(`${r.grade === 7 ? '國一' : `${r.grade} 年`}  ${String(r.chapters).padStart(4)}  ${String(r.main).padStart(8)}  ${h(r.main)} / ${TARGET.main}   ${String(r.quests).padStart(6)}  ${String(r.readings).padStart(4)}  ${String(r.side).padStart(8)}  ${h(r.side)} / ${TARGET.side}`);
   const main = all.reduce((n, r) => n + r.main, 0), side = all.reduce((n, r) => n + r.side, 0);
   console.log(`合計  主線 ${h(main)} / ${TARGET.main * 5} 小時，支線與書庫 ${h(side)} / ${TARGET.side * 5} 小時，還差約 ${Math.round(((TARGET.main + TARGET.side) * 5 * CHARS_PER_HOUR - main - side) / 10000)} 萬字`);

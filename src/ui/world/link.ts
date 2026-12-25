@@ -22,6 +22,10 @@ export interface LinkEvents {
   fps: (fps: number) => void;
   /** 踏出一步：每走約半格由場景發出一次，聲音由 App 播放 */
   step: (ground: Ground) => void;
+  /** 場景要說的一句話：走到別人腳印的盡頭 */
+  hint: (text: string) => void;
+  /** 遠處的鐘響了；0–1 */
+  toll: (loud: number) => void;
 }
 
 /** -1–1；搖桿與鍵盤都寫進這裡 */
@@ -31,7 +35,7 @@ export const hold = { on: false };
 /** 裝備對走路的加成，例如 0.15 為快 15% */
 export const boots = { pace: 0, sight: 0 };
 
-const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { near: new Set(), arrive: new Set(), place: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), step: new Set() };
+const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { near: new Set(), arrive: new Set(), place: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), step: new Set(), hint: new Set(), toll: new Set() };
 
 export function on<K extends keyof LinkEvents>(key: K, fn: LinkEvents[K]): () => void {
   handlers[key].add(fn);

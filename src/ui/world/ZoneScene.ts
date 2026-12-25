@@ -1,11 +1,12 @@
 /** 地區地圖與室內：小鎮、礦場、森林、推門走進的房間。內容全由 src/content/maps/<地區>.json 決定 */
 import Phaser from 'phaser';
-import type { Foe, Zone, ZoneObject } from '../../content/schema.ts';
+import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
 import { foes } from '../content.ts';
 import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
 import { isTooHard } from '../../engine/foe.ts';
 import { atGate, doorstep, gatesOf, groundAt, isBlocked, roomZone, step, TILE, type Gate } from '../../engine/map.ts';
 import { Air, drawAir, frameAir, type Lights } from './air.ts';
+import { Clues } from './clues.ts';
 import { drawGround, drawRoom } from './ground.ts';
 import { INK } from './ink.ts';
 import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
@@ -22,7 +23,7 @@ export interface ZoneInit {
   quiet?: boolean;
 }
 /** 目標標記：主線是紅色驚嘆號；支線是藍色，還沒接的用問號 */
-export interface Pin { id: string; kind: 'main' | 'taken' | 'open' }
+export interface Pin { id: string; kind: 'main' | 'taken' | 'open'; /** 要自己循線索找：走近才標出來 */ shy?: boolean }
 /** 主線是火漆印，支線是藍灰信紙；還沒接下的支線多一個問號 */
 const PIN = { main: ['！', '#8f2d1b', 'icon-pin-main'], taken: ['！', '#2f5d7c', 'icon-pin-quest'], open: ['？', '#2f5d7c', 'icon-pin-quest'] } as const;
 /** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
@@ -57,6 +58,11 @@ export class ZoneScene extends Phaser.Scene {
   private targets = new Set<string>();
   /** 場景已經擺好，可以放標記 */
   private ready = false;
+  private clues!: Clues;
+  private trail: Trail | null = null;
+  /** 幼龍聞到、還埋在地下的東西 */
+  private scent: { o: ZoneObject; x: number; y: number } | null = null;
+  private sniff: Phaser.GameObjects.Text | null = null;
   private lamp: Phaser.GameObjects.Image | null = null;
   private torch: Phaser.GameObjects.Image | null = null;
   private tick = 0;
@@ -70,7 +76,7 @@ export class ZoneScene extends Phaser.Scene {
   create(data: ZoneInit): void {
     const room = data.room ?? null;
     this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
-    this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.marks = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0;
+    this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.marks = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
     this.props ??= new Props(this.textures);
     this.props.make('air', drawAir); frameAir(this.textures);
     const { map, props } = this, { dpr } = data, W = map.rows[0]!.length * TILE, H = map.rows.length * TILE, blankKey = `${data.zone.id}-blank`;
@@ -108,8 +114,10 @@ export class ZoneScene extends Phaser.Scene {
       props.clear();
       if (this.textures.exists(blankKey)) this.textures.remove(blankKey);
     });
+    this.clues = new Clues(this, props, data.still);
     this.ready = true;
     this.point(this.pins);
+    this.follow(this.trail);
     emit('near', null);
     if (data.quiet) return;
     if (!data.back) emit('arrive', { name: data.zone.name, line: data.zone.epigraph ?? '' });
@@ -152,10 +160,23 @@ export class ZoneScene extends Phaser.Scene {
     if (o.kind === 'foe' || o.kind === 'npc') { this.cast(o, x, y); return; }
     const look = this.props.look(o.kind === 'chest' && this.d.opened.includes(o.id) ? 'chest-open' : spriteOf(o)), big = o.kind === 'building';
     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
-    if (o.kind === 'chest') this.chests.set(o.id, img);
+    if (o.kind === 'chest') this.chests.set(o.id, img.setVisible(!this.underground(o)));
     for (const [dx, up] of windows ?? []) lights.windows.push([x + dx, y - up, y - 7]);
     if (chimney) lights.chimneys.push([x + chimney[0], y - chimney[1], y - 7]);
     if (fire) lights.fires.push([x + fire[0], y - fire[1], fire[2]]);
+  }
+  private underground(o: ZoneObject): boolean { return !!o.buried && !this.d.opened.includes(o.id); }
+  /** 循著腳印或聲音去找；線索都在戶外 */
+  follow(trail: Trail | null): void { this.trail = trail; if (this.ready) this.clues.follow(this.d.room ? null : trail); }
+  /** 幼龍聞到附近埋著東西：跑過去嗅，挖開或走遠才回來 */
+  private smell(x: number, y: number): void {
+    const at = (o: ZoneObject) => ({ o, x: (o.at[0] + 0.5) * TILE, y: (o.at[1] + 0.5) * TILE }), reach = TILE * 3.4 * (1 + boots.sight);
+    const found = this.d.alone ? [] : this.map.objects.filter((o) => this.underground(o)).map(at).filter((s) => Math.hypot(s.x - x, s.y - y) < reach);
+    const next = found.sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0] ?? null;
+    if (next?.o === this.scent?.o) return;
+    this.scent = next; this.party.lure = next && { x: next.x - 14, y: next.y + 6 };
+    this.sniff?.destroy(); this.sniff = null;
+    if (next) this.sniff = this.add.text(0, 0, '嗅、嗅……', { fontFamily: "'Kai Game', serif", fontSize: '16px', color: INK, backgroundColor: '#f7eed6', padding: { x: 7, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000);
   }
   /** 人物與對手 */
   private cast(o: ZoneObject, x: number, y: number): void {
@@ -249,7 +270,7 @@ export class ZoneScene extends Phaser.Scene {
     return door ? [(door.at[0] + 0.5) * TILE, door.at[1] * TILE - 4] : null;
   }
   private pin(time: number): void {
-    for (const { pin, text } of this.marks) { const at = this.spotOf(pin.id); if (at) text.setPosition(at[0], at[1] - (this.d.still ? 0 : 4 + Math.sin(time / 200) * 4)); }
+    for (const { pin, text } of this.marks) { const at = this.spotOf(pin.id); if (!at) continue; text.setPosition(at[0], at[1] - (this.d.still ? 0 : 4 + Math.sin(time / 200) * 4)); if (pin.shy) text.setVisible(!!this.d.room || Math.hypot(at[0] - this.party.x, at[1] - this.party.y) < TILE * 2.6); }
   }
 
   /** 換上新的物件清單，人留在原地 */
@@ -287,7 +308,8 @@ export class ZoneScene extends Phaser.Scene {
 
   openChest(id: string): void {
     this.d.opened.push(id);
-    this.chests.get(id)?.setTexture(this.props.look('chest-open').key);
+    this.chests.get(id)?.setTexture(this.props.look('chest-open').key).setVisible(true);
+    this.smell(this.party.x, this.party.y);
   }
 
   calm(id: string): void {
@@ -349,6 +371,8 @@ export class ZoneScene extends Phaser.Scene {
       a.tag?.setPosition(a.img.x, a.img.y - (a.rise ?? 62) + (this.d.still ? 0 : Math.sin(time / 400) * 2));
     }
     this.pin(time);
+    this.clues.hear(p.x, p.y, dt, held);
+    this.sniff?.setPosition(party.dragon.x, party.dragon.y - 44);
     for (const c of this.covers) {
       const goal = c.hide ? 0.38 : 1, now = c.img.alpha;
       if (now !== goal) c.img.setAlpha(this.d.still || Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * Math.min(1, dt * 0.009));
@@ -365,6 +389,7 @@ export class ZoneScene extends Phaser.Scene {
       // 畫面外的房屋與樹不必送去繪製；留一點邊，走路時不會突然冒出來
       c.img.visible = c.r > view.x - 70 && c.l < view.right + 70 && c.b > view.y - 60 && c.t < view.bottom + 60;
     }
+    this.clues.look(p.x, p.y); this.smell(p.x, p.y);
     const best = this.closest(p.x, p.y);
     if (best !== this.near) emit('near', (this.near = best));
     emit('fps', this.game.loop.actualFps);
@@ -385,6 +410,7 @@ export class ZoneScene extends Phaser.Scene {
     for (const g of this.gates) if (atGate(g, x, y)) { atDoor = true; best = g; bestD = g.to === 'kingdom' ? 0 : Math.hypot(x - g.x, y - g.y) - 20; }
     for (const o of this.map.objects) {
       if (o.kind === 'foe' && this.d.calmed.includes(o.id)) continue;
+      if (this.underground(o) && o !== this.scent?.o) continue;
       const a = this.actors.find((e) => e.o === o), [w, h] = o.size ?? [1, 1];
       const l = a ? a.img.x : o.at[0] * TILE + (o.size ? 0 : TILE / 2), t = a ? a.img.y - 20 : o.at[1] * TILE + (o.size ? 0 : TILE / 2);
       const r = o.size ? l + w * TILE : l, b = o.size ? t + h * TILE : t;

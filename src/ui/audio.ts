@@ -6,7 +6,7 @@ import type { GameAction, Result } from '../save/actions.ts';
 import { compile, SCORES, songBeats, type Note, type SongName, type Voice } from './audio-songs.ts';
 
 export type Sfx = 'right' | 'wrong' | 'slash' | 'guard' | 'breath' | 'combo' | 'hurt' | 'naming' | 'chest' | 'coin' | 'page' | 'tap'
-  | 'feed' | 'pet' | 'level' | 'evolve' | 'step-grass' | 'step-stone' | 'step-wood';
+  | 'feed' | 'pet' | 'level' | 'evolve' | 'step-grass' | 'step-stone' | 'step-wood' | 'dig' | 'tear' | 'bell';
 
 const MUSIC = 0.42, SFX = 0.5;
 /** 作答時音樂降到幾成 */
@@ -161,17 +161,21 @@ const EFFECTS: Record<Sfx, (k: Kit) => void> = {
   pet: (k) => { [0, 0.11, 0.22, 0.33].forEach((t) => k.tone(118, 104, t, 0.1, 0.2, 'triangle')); k.tone(600, 780, 0.42, 0.16, 0.09); },
   level: (k) => { [0, 7, 12, 19].forEach((s, i) => { k.note('lute', s, i * 0.12, 0.6, 0.55); k.note('harp', s + 12, i * 0.12, 0.8, 0.45); }); k.note('flute', 24, 0.48, 0.9, 0.42); },
   evolve: (k) => { flame(k, 0.5); k.note('organ', 0, 0.2, 2.6, 0.5); k.note('organ', 7, 0.6, 2.2, 0.4); [0, 7, 12, 14, 19, 21, 24, 26, 31, 33, 36].forEach((s, i) => k.note('harp', s, 0.5 + i * 0.13, 1.2, 0.5)); k.note('flute', 24, 1.9, 1.5, 0.45); },
+  dig: (k) => [0, 0.16, 0.32].forEach((t) => { k.noise('lowpass', 1300, 420, t, 0.1, 0.4, 0.02); k.tone(130, 90, t, 0.06, 0.12, 'triangle'); }),
+  tear: (k) => { k.noise('bandpass', 2600, 4600, 0, 0.09, 0.22, 0.02); k.noise('bandpass', 1500, 2400, 0.07, 0.06, 0.16); },
+  // 遠處的銅鐘：基音加上不成倍數的泛音
+  bell: (k) => { k.tone(523, 521, 0, 1.5, 0.2); k.tone(1250, 1246, 0, 0.8, 0.08); k.tone(1885, 1880, 0, 0.45, 0.04); k.noise('bandpass', 2400, 1800, 0, 0.02, 0.12); },
   'step-grass': (k) => k.noise('lowpass', 1600, 600, 0, 0.09, 0.09, 0.02),
   'step-stone': (k) => { k.noise('bandpass', 2100, 1500, 0, 0.035, 0.12); k.tone(170, 120, 0, 0.05, 0.05); },
   'step-wood': (k) => { k.tone(210, 130, 0, 0.08, 0.09, 'triangle'); k.noise('bandpass', 800, 500, 0, 0.04, 0.08); },
 };
 export const SFX_NAMES = Object.keys(EFFECTS) as Sfx[];
 
-export function strikeUp(d: Desk, name: Sfx, start: number, tonic: number): void {
+export function strikeUp(d: Desk, name: Sfx, start: number, tonic: number, loud = 1): void {
   const { ctx } = d;
   const shape = (at: number, len: number, vol: number, rise: number) => {
     const g = ctx.createGain();
-    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol, at + rise); g.gain.setTargetAtTime(0, at + rise, len / 4); g.gain.linearRampToValueAtTime(0, at + rise + len * 1.4);
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol * loud, at + rise); g.gain.setTargetAtTime(0, at + rise, len / 4); g.gain.linearRampToValueAtTime(0, at + rise + len * 1.4);
     g.connect(d.sfx);
     return g;
   };
@@ -243,7 +247,7 @@ class Sound {
   }
 
   /** delay：幾秒後才響，配合戰鬥動作 */
-  play(name: Sfx, delay = 0): void {
+  play(name: Sfx, delay = 0, loud = 1): void {
     const d = this.desk;
     if (!d || !this.on || d.ctx.state !== 'running') return;
     const t = d.ctx.currentTime;
@@ -251,7 +255,7 @@ class Sound {
     if (t - (this.last.get(name) ?? -1) < 0.05 || d.live.size > 90) return;
     if (name === 'tap' && [...this.last.values()].some((v) => t - v < 0.05)) return;
     this.last.set(name, t);
-    strikeUp(d, name, t + 0.01 + delay, SCORES[this.want ?? 'road'].tonic);
+    strikeUp(d, name, t + 0.01 + delay, SCORES[this.want ?? 'road'].tonic, loud);
   }
   /** 存檔動作的音效 */
   cue(type: GameAction['type'], { gains, refused }: Result): void {

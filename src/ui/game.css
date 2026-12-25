@@ -104,3 +104,11 @@ blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--red); f
 .lineage .airs-left li { display: flex; justify-content: flex-start; gap: 12px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid rgb(59 42 24 / .18); } .airs-left b { flex: 0 0 44px; font: 700 18px var(--kai); }
 .lineage .forms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 8px; } .lineage .forms li { display: grid; gap: 4px; align-content: start; justify-items: center; justify-content: stretch; text-align: center; border: 0; padding: 0; } .forms img { width: 100%; aspect-ratio: 1; } .forms b { font: 700 19px var(--kai); } .forms small { line-height: 1.45; } .need-air { display: flex; justify-content: center; gap: 8px; } .need-air i { font: 700 16px var(--kai); }
 details.grow summary { cursor: pointer; font: 700 18px var(--kai); min-height: 32px; }
+
+/* 拼回撕碎的信 */
+.mend .slots { display: grid; grid-template-columns: 1fr; background: #cdb98a; border: 1.5px solid var(--ink); border-radius: 4px; padding: 6px; } .mend .slots.two-true { grid-template-columns: 1fr 1fr; }
+.mend .slot { min-height: 54px; padding: 0; border: 0; background: transparent; } .mend .slot > i { font: 700 18px var(--kai); color: #3a281780; }
+.mend .slot + .slot { border-top: 1px dashed #3a281755; } .mend .slots.whole { background: #fbf4dc; } .mend .slots.whole .slot { border-top-color: transparent; }
+.scrap { display: grid; align-items: center; width: 100%; min-height: 54px; height: 100%; padding: 10px 12px; background: #fbf4dc; font: 18px/1.45 var(--kai); text-align: left; color: var(--ink); }
+.mend .loose { display: grid; gap: 4px; margin-top: 12px; } .mend .loose button { padding: 0; border: 0; background: transparent; min-height: 54px; filter: drop-shadow(0 2px 2px #3a281766); } .mend .loose .held { filter: drop-shadow(0 0 0 var(--red)) drop-shadow(0 0 3px var(--red)); transform: translateX(8px); }
+.mend .set .scrap { background: #e4ecc8; } .mend .whole .set .scrap { background: #fbf4dc; }

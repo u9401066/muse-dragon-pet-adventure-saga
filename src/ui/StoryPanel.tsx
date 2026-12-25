@@ -143,12 +143,66 @@ function Order({ node, onDone }: { node: Extract<StoryNode, { type: 'order' }>; 
   const good = picked.findIndex((x, i) => x !== node.items[i]), done = checked && good < 0;
   return (
     <section className="sheet">
-      <h2 className="ask">{node.prompt}</h2><p className="soft">依照發生的先後點選，再點一次可以取消。</p>
+      <h2 className="ask">{node.prompt}</h2><p className="soft">{node.hint ?? '依照發生的先後點選，再點一次可以取消。'}</p>
       <div className="scroll choices">{items.map((x) => { const n = picked.indexOf(x); return (
         <button key={x} type="button" className={`choice ranked ${done ? 'right' : ''}`} disabled={done} onClick={() => { setChecked(false); setPicked((p) => (n < 0 ? [...p, x] : p.filter((y) => y !== x))); }}><i>{n < 0 ? '' : n + 1}</i>{x}</button>); })}</div>
       {checked && <p className="why" role="status">{done ? node.explanation : good === 0 ? '第一件就不對。想想看，哪一件事沒發生，後面的都不會發生？' : `前 ${good} 件排對了，從第 ${good + 1} 件開始再想想。`}</p>}
       {done ? <button type="button" className="go" onClick={onDone}>就是這樣</button>
         : <button type="button" className="go" disabled={picked.length < items.length} onClick={() => setChecked(true)}>這樣排</button>}
+    </section>
+  );
+}
+
+const shuffled = (n: number): number[] => {
+  const mixed = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [mixed[i], mixed[k]] = [mixed[k]!, mixed[i]!]; }
+  return mixed;
+};
+/** 每一片的撕痕。相鄰兩片共用同一條邊，拼對了才會密合 */
+function tornEdge(i: number, cols: number, total: number): string {
+  const row = Math.floor(i / cols), col = i % cols, rows = total / cols, jag = (line: number, k: number) => (((line * 53 + k * 37) % 11) - 5) * 1.3;
+  const cut = (line: number) => Array.from({ length: 9 }, (_, k) => [k * 12.5, line === 0 || line === rows ? 0 : jag(line, k)] as const);
+  const side = (line: number) => Array.from({ length: 5 }, (_, k) => [line === 0 || line === cols ? 0 : jag(line + 20 + row * 3, k) * 0.8, k * 25] as const);
+  const pt = (x: string, y: string) => `${x} ${y}`, off = (base: number, d: number, unit: string) => `calc(${base}% + ${d.toFixed(1)}${unit})`;
+  return `polygon(${[
+    ...cut(row).map(([x, d]) => pt(`${x}%`, off(0, d + 7, 'px'))), ...side(col + 1).slice(1, -1).map(([d, y]) => pt(off(100, d - 7, 'px'), `${y}%`)),
+    ...cut(row + 1).reverse().map(([x, d]) => pt(`${x}%`, off(100, d - 7, 'px'))), ...side(col).slice(1, -1).reverse().map(([d, y]) => pt(off(0, d + 7, 'px'), `${y}%`)),
+  ].join(', ')})`;
+}
+/** 把撕碎的信拼回去：點一片，再點它該放的位置。放對的會黏住，放錯的退回來 */
+export function Mend({ node, onDone }: { node: Extract<StoryNode, { type: 'mend' }>; onDone: () => void }) {
+  const { pieces, cols } = node, [order] = useState(() => shuffled(pieces.length));
+  const [placed, setPlaced] = useState<(number | null)[]>(() => pieces.map(() => null));
+  const [fixed, setFixed] = useState<number[]>([]);
+  const [held, setHeld] = useState<number | null>(null);
+  const [says, setSays] = useState<string | null>(null);
+  const loose = order.filter((i) => !placed.includes(i)), done = fixed.length === pieces.length;
+  const put = (slot: number) => {
+    if (fixed.includes(slot)) return;
+    setSays(null);
+    if (held === null) { setHeld(placed[slot]!); setPlaced((p) => p.map((v, i) => (i === slot ? null : v))); return; }
+    setPlaced((p) => p.map((v, i) => (i === slot ? held : v === held ? null : v)));
+    setHeld(null);
+  };
+  const check = () => {
+    const good = placed.flatMap((v, i) => (v === i ? [i] : []));
+    setFixed(good); setPlaced(placed.map((v, i) => (v === i ? v : null)));
+    if (good.length < pieces.length) setSays(good.length ? `有 ${good.length} 片密合了。剩下的再讀讀看，上一片的話接到哪裡去？` : '撕痕都對不上。先找找看，哪一片像是開頭？');
+  };
+  const scrap = (i: number) => <span className="scrap" style={{ clipPath: tornEdge(i, cols, pieces.length) }}>{pieces[i]}</span>;
+  return (
+    <section className="sheet mend">
+      <h2 className="ask">{node.prompt}</h2>
+      {!done && <p className="soft">點一片碎紙，再點它該放的位置。</p>}
+      <div className="scroll">
+        <div className={`slots two-${cols === 2}${done ? ' whole' : ''}`} aria-label={node.title}>{placed.map((v, i) => (
+          <button key={i} type="button" disabled={fixed.includes(i)} className={fixed.includes(i) ? 'slot set' : 'slot'} onClick={() => put(i)} aria-label={v === null ? `第 ${i + 1} 個位置，空的` : `第 ${i + 1} 個位置：${pieces[v]}`}>{v === null ? <i>{i + 1}</i> : scrap(v)}</button>))}</div>
+        {loose.length > 0 && <div className="loose">{loose.map((i) => (
+          <button key={i} type="button" className={held === i ? 'held' : undefined} aria-pressed={held === i} onClick={() => { setSays(null); setHeld(held === i ? null : i); }}>{scrap(i)}</button>))}</div>}
+      </div>
+      {(says || done) && <p className="why" role="status">{done ? node.explanation : says}</p>}
+      {done ? <button type="button" className="go" onClick={onDone}>拼好了</button>
+        : <button type="button" className="go" disabled={placed.includes(null)} onClick={check}>黏上去</button>}
     </section>
   );
 }
@@ -175,6 +229,7 @@ export function StoryPanel({ story, place, at, until, holds, onAt, onAnswer, onB
     case 'tale': return <Page key={id} tale node={node} art={taleArt(story.id, id)} done="翻到下一頁" onDone={() => go(node.next)} />;
     case 'passage': return <Reading key={id} node={node} art={taleArt(story.id, id)} onAnswer={onAnswer} onDone={() => go(node.next)} />;
     case 'testify': return <Testimony key={id} node={node} cast={story.cast} onDone={() => go(node.next)} />;
+    case 'mend': return <Mend key={id} node={node} onDone={() => go(node.next)} />;
     case 'order': return <Order key={id} node={node} onDone={() => go(node.next)} />;
     case 'choice': return (
       <section className="sheet low">
