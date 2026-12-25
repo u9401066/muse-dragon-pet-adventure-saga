@@ -73,15 +73,19 @@ import q5EweForecast from './q5-ewe-forecast.json';
 import q5FirstGrain from './q5-first-grain.json';
 import q5FirstWord from './q5-first-word.json';
 import q5GraysGate from './q5-grays-gate.json';
+import q5HiccupThunder from './q5-hiccup-thunder.json';
 import q5HonestMeasure from './q5-honest-measure.json';
 import q5HoundFindsHome from './q5-hound-finds-home.json';
+import q5KingRetires from './q5-king-retires.json';
 import q5KoleWentEast from './q5-kole-went-east.json';
 import q5LampOnTheCairn from './q5-lamp-on-the-cairn.json';
 import q5MirasLamp from './q5-miras-lamp.json';
+import q5MissingWool from './q5-missing-wool.json';
 import q5MountainSill from './q5-mountain-sill.json';
 import q5NearAndFast from './q5-near-and-fast.json';
 import q5NoBirthday from './q5-no-birthday.json';
 import q5NotForSale from './q5-not-for-sale.json';
+import q5OneStepLate from './q5-one-step-late.json';
 import q5PlayingGlenn from './q5-playing-glenn.json';
 import q5PotOfBeans from './q5-pot-of-beans.json';
 import q5ReturnedPoem from './q5-returned-poem.json';
@@ -178,15 +182,19 @@ export const files: readonly unknown[] = [
   q5FirstGrain,
   q5FirstWord,
   q5GraysGate,
+  q5HiccupThunder,
   q5HonestMeasure,
   q5HoundFindsHome,
+  q5KingRetires,
   q5KoleWentEast,
   q5LampOnTheCairn,
   q5MirasLamp,
+  q5MissingWool,
   q5MountainSill,
   q5NearAndFast,
   q5NoBirthday,
   q5NotForSale,
+  q5OneStepLate,
   q5PlayingGlenn,
   q5PotOfBeans,
   q5ReturnedPoem,

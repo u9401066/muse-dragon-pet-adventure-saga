@@ -22,6 +22,8 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   潘妮: 'penny', 洛伊: 'cairn-man',
   莎賓: 'sabin', 萊納: 'rainer', 老船工: 'rainer',
   大徒弟: 'net-apprentice', 賣碗的客人: 'bowl-seller',
+  費羅: 'faro', 巴肯: 'barken', 國王: 'king-dog',
+  雷鳥: 'half-thunderbird-restored',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
 /** 沒有這個表情時，依序改用相近的 */
@@ -35,7 +37,7 @@ export const portraitOf = (code: string, expr = 'neutral'): string | undefined =
   return undefined;
 };
 /** 劇本裡的說話者 → 立繪代號。用通用小人登場的人一定要查名字，免得兩個人共用一張臉 */
-export const faceOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => { const name = cast?.[speaker]; return name ? PEOPLE[name] ?? '' : speaker; };
+export const faceOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => { if (/-(blank|restored)$/.test(speaker)) return speaker; /* 失名者用自己戰鬥前後的圖 */ const name = cast?.[speaker]; return name ? PEOPLE[name] ?? '' : speaker; };
 
 /** 劇情插圖：assets/scenes/<章節編號>--<節點>.webp。小說頁、閱讀、旁白與台詞都能放，沒有圖就只顯示文字 */
 export const taleArt = (chapter: string, node: string): string | undefined => SCENE[`${chapter}--${node}`];

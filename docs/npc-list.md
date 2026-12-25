@@ -1755,3 +1755,52 @@
 - 衣著：褐色厚斗篷，背著疊滿木碗的背架
 - 姿態與脾氣：眼睛尖，問話直接，發現說錯話就安靜下來
 - 立繪：neutral
+
+### 費羅 `faro`
+
+收羊毛的行商，在燭匠街租樓上的房間放貨。相信秤和帳，知道自己錯了的時候反而特別大聲。四十八歲，男，1.62 公尺。
+
+- 臉與髮：方臉，雙下巴，鼻頭凍得發紅；黑色短髮抹得很平，兩撇往上翹的小鬍子
+- 衣著：芥末色厚呢長外套，袖口磨亮；深褐背心、寬皮帶；帽簷窄窄的褐色氈帽
+- 隨身物：一桿折疊的木桿秤；包鐵的小錢箱（鑰匙掛在胸前）；手指沾著墨水
+- 姿態與脾氣：矮壯，腳跟站得很開，說話快，邊說邊扳手指算錢；心虛的時候看自己的鞋尖
+- 關係：魯本的買主；欠歐芙一句道歉
+- 立繪：neutral、surprised、sad、smile
+- 地圖：葛妲的石屋（目前借用 `man`）。輪廓是矮壯身形加窄簷氈帽，主色芥末黃
+- 外觀：`a short stocky forty-eight-year-old medieval travelling wool merchant, square face with double chin, cold-reddened nose, flat combed black hair, upturned small moustache, narrow-brimmed brown felt hat, mustard yellow thick wool long coat with worn cuffs, dark brown waistcoat, wide leather belt, brass key on a cord around his neck, holding a wooden steelyard balance`
+
+### 巴肯 `barken`
+
+雲上牧場的老牧人，看狗看了六十年，國王當年就是他抱來的。七十四歲，男，1.70 公尺。
+
+- 臉與髮：長臉，皺紋又深又彎；灰白長眉垂到眼角；頭頂戴一頂蓋住耳朵的羊皮帽
+- 衣著：未染色的米灰羊皮襖，毛翻在裡面；苔綠長圍巾；綁腿、舊木底鞋
+- 隨身物：一根沒有刻痕的榛木杖；一只大得可以裝小狗的布袋
+- 姿態與脾氣：說話很慢，催也沒有用；看見的和猜的分得很清楚
+- 關係：葛妲的老朋友；送來小狗「等一下」
+- 立繪：neutral、smile、gentle
+- 地圖：葛妲的石屋（目前借用 `elder`）。輪廓是護耳羊皮帽加長杖，主色米灰配苔綠
+- 外觀：`a slow gentle seventy-four-year-old medieval highland shepherd, long deeply wrinkled face, long drooping grey-white eyebrows, sheepskin cap covering his ears, undyed cream-grey sheepskin coat with wool inside, long moss green scarf, leg wraps, old wooden-soled shoes, plain hazel staff, big empty cloth bag`
+
+### 國王 `king-dog`
+
+葛妲家的老牧羊犬，十三歲。左後腿會抖，被人看見就把腳往雪裡踩深一點。退休後在羊圈門口點名。
+
+- 外形：中大型長毛牧羊犬，肩高約 55 公分，黑白相間；嘴邊、眉毛全白；胸前一片白毛；沒有戴王冠
+- 姿態與脾氣：坐得很直，眼睛只看羊；不耐煩的時候打哈欠或嘆氣
+- 地圖：羊圈的木柵東側（目前用程式畫的墨線 `sheepdog`，需要新圖：站姿一張、趴在門口一張）
+- 外觀：`an old dignified black and white long-haired sheepdog, fully white muzzle and eyebrows, white chest, sitting very upright, calm watchful eyes, slightly weak left hind leg, no collar ornaments, no crown`
+
+### 等一下 `pup`
+
+新來的小牧羊犬，四個月大。因為妮莎一直喊「等一下」，牠以為那就是自己的名字。只出現在文字與插圖裡。
+
+- 外形：肩高約 30 公分，棕白相間，兩隻耳朵一高一低，腳掌太大
+- 外觀：`a clumsy four-month-old brown and white sheepdog puppy, one ear up and one ear flopped, oversized paws, always mid-run or skidding on snow`
+
+### 小嗝 `hiccup`
+
+雷鳥的雛鳥，在蛋裡等了十六年才聽見雷。只出現在文字與插圖裡。
+
+- 外形：一團灰藍色絨毛，約西瓜大，分不清頭和身體；黑亮的小眼睛，短嘴尖，翅膀還只有兩小撮
+- 外觀：`a round fluffy grey-blue thunderbird chick the size of a melon, tiny bright black eyes, small beak tip, stubby wings, a very faint firefly-like glow in its down`
