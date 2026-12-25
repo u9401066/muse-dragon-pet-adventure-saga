@@ -20,6 +20,7 @@ for(let k=0;k<400;k++){
   const kind=st.mend?'mend':st.end?'end':st.battle?'battle':st.letter?'letter':st.bubble?'bubble':/說的話/.test(st.count)?'testify':(await p.locator('.ranked').count())?'order':st.count?'quiz':'choice';
   if(!seen[kind]||['end','letter'].includes(kind)){seen[kind]=1;await p.waitForTimeout(150);await s()}
   if(st.end){end=st.h2;console.log('結局',st.h2);await p.locator('.sheet .go').first().click()}
+  else if(st.go==='開始'){await p.locator('.sheet .go').click()}
   else if(st.h2==='營火夜談'&&st.go){await p.locator('.sheet .go:not([disabled])').last().click({timeout:2500}).catch(()=>{});await p.waitForTimeout(500)}
   else if(st.battle){const bt=p.locator('.choice:enabled');const w=[].concat(bank[st.battle]??[]);const all=await bt.allTextContents();let ix=all.findIndex(x=>w.includes(x));if(ix<0&&all.length)ix=0;if(ix>=0)await bt.nth(ix).click({timeout:2500}).catch(()=>{});await p.waitForTimeout(1100);if(await p.locator('.skills .go').count())await p.locator('.skills .go').click({timeout:2500}).catch(()=>{})}
   else if(st.bubble)await p.locator('.bubble').click({timeout:3000}).catch(()=>{});

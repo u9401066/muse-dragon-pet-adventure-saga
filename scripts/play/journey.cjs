@@ -20,6 +20,7 @@ const talk=async()=>{let seen={};let last='',same=0;
   if(st.h2==='回程的路上'){await p.getByRole('button',{name:'下次再說'}).click();await p.waitForTimeout(300);continue}
   if(kind==='end'){seen[kind]=1;await p.waitForTimeout(150);await s()}
   if(st.end){console.log('結局',st.h2);await p.locator('.sheet .go').first().click()}
+  else if(st.go==='開始'){await p.locator('.sheet .go').click()}
   else if(st.h2==='營火夜談'&&st.go){await p.locator('.sheet .go:not([disabled])').last().click({timeout:2500}).catch(()=>{});await p.waitForTimeout(500)}
   else if(st.battle){const bt=p.locator('.choice:enabled');const w=[].concat(bank[st.battle]??[]);const all=await bt.allTextContents();let ix=all.findIndex(x=>w.includes(x));if(ix<0&&all.length)ix=0;if(ix>=0)await bt.nth(ix).click({timeout:2500}).catch(()=>{});await p.waitForTimeout(1100);if(await p.locator('.skills .go').count())await p.locator('.skills .go').click({timeout:2500}).catch(()=>{})}
   else if(st.bubble)await p.locator('.bubble').click({timeout:3000}).catch(()=>{});
