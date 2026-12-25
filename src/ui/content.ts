@@ -20,7 +20,7 @@ import { BREATH, type Breath } from '../engine/breath.ts';
 import { guardOf, levelsOf } from '../engine/hearts.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
 import { trialGrade } from '../engine/duel.ts';
-import { madeBatch, madeById, SUBJECTS_MADE } from '../engine/made.ts';
+import { lostBatch, madeBatch, madeById, SUBJECTS_MADE } from '../engine/made.ts';
 import { objectsOf } from '../engine/map.ts';
 import type { Content } from '../save/actions.ts';
 import type { Subject } from '../save/types.ts';
@@ -78,7 +78,7 @@ export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>, w
   // 先出沒答對過的；剩太少時才混入舊題
   const fresh = all.filter((q) => !seen[q.id]);
   // 會自己出題的科目另外現出新題；答錯過的現出題要放回來，錯題才劃得掉
-  const subject = KIND_SUBJECT[foe.kind], made = madeBatch(subject, foe.level, 1, Math.random);
+  const subject = KIND_SUBJECT[foe.kind], made = [...madeBatch(subject, foe.level, 1, Math.random), ...lostBatch(subject, foe.level, 20, Math.random)];
   const again = wrong.flatMap((id) => { const m = madeById(id); return m?.subject === subject && m.grade === foe.level ? [m.question] : []; });
   return [...(fresh.length + made.length >= 30 ? fresh : all), ...made, ...again];
 };

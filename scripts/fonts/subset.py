@@ -1,4 +1,4 @@
-"""把芫荽縮成遊戲用得到的字（劇本、地圖、介面、題庫）。新增劇本後要重跑。
+"""把芫荽縮成遊戲用得到的字（劇本、地圖、介面、題庫、出題程式與知識卡）。新增劇本後要重跑。
 
 用法：uv run --no-project --with fonttools --with brotli python scripts/fonts/subset.py <Iansui-Regular.ttf>
 芫荽的字形貼近教育部標準字體，孩子看到的「為、真」和課本一致；不要換回舊字形的字型。
@@ -9,7 +9,7 @@ from pathlib import Path
 
 from fontTools import subset
 
-files = [*Path('src/content').rglob('*.json'), *Path('src/ui').rglob('*.ts*'), *Path('data/questions').glob('*.json'), Path('src/engine/survey.ts')]
+files = [*Path('src/content').rglob('*.json'), *Path('src/ui').rglob('*.ts*'), *Path('src/engine').rglob('*.ts'), *Path('data/questions').glob('*.json'), *Path('data/knowledge').glob('*.json')]
 chars = {c for f in files for c in f.read_text(encoding='utf-8') if c.isprintable()} | {chr(c) for c in range(32, 127)}
 options = subset.Options(flavor='woff2', layout_features=['*'], name_IDs=[0, 13, 14])
 font = subset.load_font(sys.argv[1], options)
@@ -18,4 +18,6 @@ sub.populate(text=''.join(sorted(chars)))
 sub.subset(font)
 out = Path('src/ui/fonts/kai-game.woff2')
 subset.save_font(font, str(out), options)
+# 給 tests/font.smoke.ts 核對有沒有漏字
+Path('src/ui/fonts/chars.txt').write_text(''.join(sorted(chars)) + '\n', encoding='utf-8')
 print(f'{len(chars)} 字，{out.stat().st_size // 1024} KB')
