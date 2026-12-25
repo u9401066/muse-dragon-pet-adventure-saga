@@ -1,3 +1,4 @@
+import { standKeys } from '../errands/stands.ts';
 import academy from './academy.webp';
 import candles from './candles.webp';
 import herbs from './herbs.webp';
@@ -135,7 +136,8 @@ export const towns: Record<string, Town> = {
 
 export function sceneryKeys(id: string): string[] {
   const t = towns[id];
-  return t ? [...new Set([...Object.values(t.houses), ...t.trees, ...t.edges, ...(t.extras ?? []), ...(t.rock ? [t.rock] : [])])].map(k => 'town-' + k) : [];
+  const keys = t ? [...new Set([...Object.values(t.houses), ...t.trees, ...t.edges, ...(t.extras ?? []), ...(t.rock ? [t.rock] : [])])].map(k => 'town-' + k) : [];
+  return id === 'sealed-library' ? [...keys, ...standKeys] : keys;
 }
 const points: Partial<Record<Art, Partial<Sheet>>> = {
   granary: { foot: .954, words: {text:'一百二十日', x:292, y:364, size:84}, windows:[[108,45]] },

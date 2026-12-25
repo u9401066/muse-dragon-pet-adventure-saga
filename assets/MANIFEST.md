@@ -1647,3 +1647,29 @@
 | `ref/expedition/r1-07.webp` | 銀脊山脈・只進不出的腳印 | 768×640 WebP | 91494 | `d7b0a48fbb63eb5a79e7ddf14d2205c7ae2b096d830107e9f389a1b5018d46fa` | ImageGen 原創、ImageMagick 製版。`w5-tracks-going-in`，寫實奇幻半俯視地標，左上光，腳點 (384, 602)，透明去背 |
 | `ref/expedition/r1-09.webp` | 銀脊山脈・山那邊在下雨 | 768×640 WebP | 96302 | `869d7775c08bf880a1ce1e0c6ce592828f40d9c6a6c7471f725e051addcfc559` | ImageGen 原創、ImageMagick 製版。`w3-rain-on-the-other-side`，寫實奇幻半俯視地標，左上光，腳點 (384, 602)，透明去背 |
 | `ref/expedition/r1-10.webp` | 銀脊山脈・一座山，三個名字 | 768×640 WebP | 118054 | `639273c6a74e86988ef3ec4abb235ef02dbfea21eeff7031fae9097dc5e99728` | ImageGen 原創、ImageMagick 製版。`w5-three-names-one-peak`，寫實奇幻半俯視地標，左上光，腳點 (384, 602)，透明去背 |
+| `map/errands/bandit-hats.webp` | 掉在地上的帽子 | 77×56 WebP，透明背景 | 2956 | `8fa9c90a0de76374cc7ba65602cd50eeaaee86bfe02c50cc542d94be7e99c8f6` | ImageGen 原創、Sharp 製版。倒著的草帽下壓著白尾端的藍色長羽。 |
+| `map/errands/bandit-sign.webp` | 新掛的木牌 | 90×136 WebP，透明背景 | 5628 | `a00827ffd7a8183c69e2405d4456acea1b4bc4a5a1a91d5c39d74f2915aea532` | ImageGen 原創、Sharp 製版。自製向量圖，帽子打叉，旁邊站著長尾藍鳥，取材自臺灣藍鵲。 |
+| `map/errands/bend-hole.webp` | 一個很大的坑 | 187×105 WebP，透明背景 | 10270 | `41b8b3185034dd9b808bfbe022e0708aaa58ce8d06f85f18e17e691da8f426ff` | ImageGen 原創、Sharp 製版。溼土翻起，圍著空空的樹坑，不露斷根。 |
+| `map/errands/boot-armor-after.webp` | 穿回左靴的空盔甲 | 164×259 WebP，透明背景 | 17006 | `8d2d921b16d88c34ae700718a42a80b451db5769ff4967c2022dbe7e2b366d34` | ImageGen 原創、Sharp 製版。沿用專案空盔甲設定，重新穿好配對的兩隻鐵靴。 |
+| `map/errands/boot-armor-missing.webp` | 搬開靴子後的空盔甲 | 720×480 WebP，透明背景 | 60592 | `42147dcac8dd6b58b770960eed727a1a8feed19a82bd167c7bf3df56600b8e00` | ImageGen 原創、Sharp 製版。沿用專案空盔甲設定，右腳穿著鐵靴，左腳露出空接頭，揭曉時使用。 |
+| `map/errands/boot-armor.webp` | 門邊的空盔甲 | 173×259 WebP，透明背景 | 19156 | `31309417f5c13c8c96affcf0255d1cac01332e2c2ff80a8c10efd2955f043927` | ImageGen 原創、Sharp 製版。沿用專案空盔甲設定，旅店門口的靴子堆掩住雙腳。 |
+| `map/errands/desk-window.webp` | 靠窗的桌子 | 149×147 WebP，透明背景 | 9226 | `7663729d4b2455a8679a86ca88bb5f6cfeca8fd91cc93d8ebdc49207bed5e8ad` | ImageGen 原創、Sharp 製版。桌腳刻著小船，桌面上一枝鵝毛筆。 |
+| `map/errands/duck-pail.webp` | 剩菜桶 | 85×98 WebP，透明背景 | 5188 | `a13f64deb89ec31a72515465f08d7131054a4358fcbf65b19d3d91bdc98b110b` | ImageGen 原創、Sharp 製版。刷洗一新的提桶，提把後面留一張信紙。 |
+| `map/errands/duck-pails-after.webp` | 兩只有蓋子的桶子 | 162×98 WebP，透明背景 | 8532 | `9bdf73ebc341d8cbcc278be628747d94e2fda6a81d6755b8a2e33a13be24a725` | ImageGen 原創、Sharp 製版。自製向量記號，左桶畫豬，右桶畫草。 |
+| `map/errands/duck-treant-awake.webp` | 池邊的老樹人 | 222×300 WebP，透明背景 | 36360 | `67f3ca9caca2b2bf33d10aebd24f4458856089924936144e20ff450f81874ac2` | ImageGen 原創、Sharp 製版。沿用專案老樹人設定，張開雙手，枝頭留下綠芽和一片蘿蔔葉。 |
+| `map/errands/duck-treant.webp` | 抱著菜葉的老樹人 | 217×300 WebP，透明背景 | 40592 | `f6c12b33b3cf5e36c6990c31c69f215f13d3903424fc1a54c8b06da6b9b47ee1` | ImageGen 原創、Sharp 製版。沿用專案老樹人設定，光禿枝頭，懷抱軟爛的菜葉，根間浮著水紋。 |
+| `map/errands/duck-tubs.webp` | 兩個木盆 | 162×52 WebP，透明背景 | 4636 | `0eae55f8e6d0331a3b7160ad933698a0ceb4686061e6dad9f819ddcd28171530` | ImageGen 原創、Sharp 製版。井邊倒扣晾著的同尺寸淺木盆，盆底朝上。 |
+| `map/errands/flory-sampler.webp` | 芙莉的線板 | 84×110 WebP，透明背景 | 5044 | `84fc801ce9c7992b9cbe98e6184f640c5c2405a8c08951dedd68886c69e36fdc` | ImageGen 原創、Sharp 製版。左起為麻線、藍棉線與灰線，三條線尾都垂在板外。 |
+| `map/errands/mark-sign.webp` | 吃了一半的草堆 | 98×69 WebP，透明背景 | 4300 | `b02c127b8c23e609a259bb110121c7683f422845c3d1c4ae74fb9e8050ed640b` | ImageGen 原創、Sharp 製版。吃剩的乾草旁留著馬蹄印，木牌還沒現身。 |
+| `map/errands/md-thorne.webp` | 索恩的小墨車 | 218×204 WebP，透明背景 | 23602 | `69cc55ef774afbf4eea3885ff31f77ddf18d513a269d251124d08750bd9735a3` | ImageGen 原創、Sharp 製版。木輪車上掛著深淺不同的墨水瓶。 |
+| `map/errands/nowhere-table.webp` | 鋪著大地圖的桌子 | 200×154 WebP，透明背景 | 13608 | `d16d0c8e68bce69da2024bd0e119a37dff31ea3890e2a590f2adbc77fdf046c2` | ImageGen 原創、Sharp 製版。四本書壓住地圖四角，東邊放一口空陶盆。 |
+| `map/errands/quiet-post.webp` | 看鳥的長凳 | 187×83 WebP，透明背景 | 5794 | `fd135eb22a37515a8a7163516b02c08fd567c365bb07359db06aa31a536194c2` | ImageGen 原創、Sharp 製版。無靠背的舊木凳，一頭放著深色寫字板。 |
+| `map/errands/quiet-sign.webp` | 裝訂坊前的牌子 | 129×164 WebP，透明背景 | 8398 | `4c37bf17b828d9d1b1d55a56d4e86bc04f4b9176e91c348ae44b7094c6212f0c` | ImageGen 原創、Sharp 製版。自製向量圖，帽子、長尾藍鳥和一支指往後方的彎箭頭。 |
+| `map/errands/r13-stairs.webp` | 上樓的樓梯 | 154×300 WebP，透明背景 | 19552 | `5d34fc76a1bf19bb338af48fcd612f9584ce058153f8b791f74bdcaa42f476fa` | ImageGen 原創、Sharp 製版。窄木梯底下藏一扇小門，最下一階貼著紙條。 |
+| `map/errands/straw-pile-after.webp` | 空了大半的麥稈棚 | 213×191 WebP，透明背景 | 14532 | `c6801ab34a1d232af0ab9d0d90d554a82f9638b2c5492f3954e02cbc83b7a308` | ImageGen 原創、Sharp 製版。剩四捆舊稈和最右邊一捆新稈，棚架中間留空。 |
+| `map/errands/straw-pile.webp` | 魯伯的麥稈棚 | 213×191 WebP，透明背景 | 15524 | `4036a8618a40fc6ad61b2ce0ed4bac30c87d7b9fc17d882a868066f10c074efc` | ImageGen 原創、Sharp 製版。十六捆麥稈依年份自左向右由灰轉黃，每捆掛著木牌。 |
+| `map/errands/straw-stones-after.webp` | 綁上繩的石墩 | 264×109 WebP，透明背景 | 14014 | `cc0c2b60b591bf08f9b25f2ff6f3c910868bb03b73ccae16cc65720a1d2fddef` | ImageGen 原創、Sharp 製版。自製向量水線與樁，兩岸繫著扭成股的粗草繩。 |
+| `map/errands/straw-stones.webp` | 溪裡的石墩 | 264×109 WebP，透明背景 | 8638 | `2919e1a2c3dc1d774c305ec5ffe3e4423e85879caff9212c00ccab19a27d0a5c` | ImageGen 原創、Sharp 製版。七塊凹心踏石，木樁刻四道水位線。自製向量水線與樁。 |
+| `map/errands/th-joan.webp` | 瓊安的好運字條攤 | 246×272 WebP，透明背景 | 26418 | `c9b2166789a58d8fc95872b5a89110149faf75ebf238b1d65427d8396db76635` | ImageGen 原創、Sharp 製版。書頁色補丁油布下，木箱蓋上整齊排著字條與墨水。 |
+| `map/errands/th-took.webp` | 圖克的灰馬 | 357×336 WebP，透明背景 | 57340 | `b35c81a36efbacae6e9b71c9e4275e87cc4e319cc81cd1c87209b9ebd1d3c57d` | ImageGen 原創、Sharp 製版。樟樹下繫著一匹斑灰馬，韁繩垂在樹身旁。 |
+| `map/errands/ws-notice.webp` | 五個紅印子 | 83×114 WebP，透明背景 | 5874 | `417f0c370076b4088add456a61326c42a7957de089a6cc2063ca35a7061be344` | ImageGen 原創、Sharp 製版。自製向量圖，兩圓、兩六角、一三角與五種立體印章的側影。 |

@@ -5,6 +5,7 @@ import q37Line from './prop-q37-line.webp';
 import bigSoupBowl from './prop-big-soup-bowl.webp';
 import q310Tilly from './prop-q310-tilly.webp';
 import q310Sylvie from './prop-q310-sylvie.webp';
+import { errandSheets } from './errands/sheets.ts';
 import { scenerySheets } from './millstone/scenery.ts';
 import noticeboard from './prop-noticeboard.webp';
 import artBakery from './bld-bakery.webp';
@@ -179,6 +180,7 @@ import airRack from './semester/air-rack.webp';
 
 export const details: Readonly<Record<string, Sheet>> = {
   ...scenerySheets,
+  ...errandSheets,
   'detail-road-anvil': { url: roadAnvil },
   // 岔路旅店和封印書庫的支線道具。鎖鏈書、酒杯小妖和老樹人沿用失名者圖，書架與燭台沿用室內圖。
   'detail-post': { url: post },
@@ -360,14 +362,18 @@ export const details: Readonly<Record<string, Sheet>> = {
 // 同一物件取物前後或任務前後的造型都放在同一區，切換時不發新請求。
 const after: Record<string, readonly [string, string]> = {
   post: ['m3-sign-gone', 'hung'],
+  'boot-armor': ['q3-left-boot-guest', 'after'],
+  'straw-stones': ['q3-straw-toll', 'after'],
+  'straw-pile': ['q3-straw-toll', 'after'],
   'toll-sign': ['q5-already-paid', 'fixed'],
   'tiny-ox': ['q3-ox-day-off', 'hat'],
   'old-millstone': ['q3-not-flour', 'cross'],
 };
-export const normalKey = (key: string): string => key.replace(/^detail-(toll-sign|tiny-ox|old-millstone|goose-cache|post)-(fixed|hat|cross|open|hung)$/, 'detail-$1');
+export const normalKey = (key: string): string => key.replace(/^detail-(toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile|boot-armor)-(fixed|hat|cross|open|hung|after|missing)$/, 'detail-$1');
 
 export function detailOf(o: ZoneObject, done: readonly string[] = []): string | undefined {
-  if (o.kind === 'npc' || o.kind === 'foe') return;
+  if (o.kind === 'foe') return;
+  if (o.kind === 'npc' && o.id !== 'duck-treant' && o.id !== 'duck-treant-awake') return;
   const key = 'detail-' + o.id;
   if (!details[key]) return;
   const pair = after[o.id];
