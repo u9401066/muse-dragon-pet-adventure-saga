@@ -24,9 +24,9 @@ export function SoundChoice({ on, onChange }: { on: boolean; onChange: (on: bool
     <label key={t}><input type="radio" name="sound" checked={on === v} onChange={() => onChange(v)} />{t}</label>))}</fieldset>;
 }
 
-export function Title({ slots, where, ready, failed, error, onOpen, onNew, onRemove, onRetry }: {
+export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPractice, onRemove, onRetry }: {
   slots: Slot[] | null; where: Backend['where']; ready: boolean; failed: boolean; error: boolean;
-  onOpen: (slot: number) => void; onNew: (slot: number) => void; onRemove: (slot: number) => void; onRetry: () => void;
+  onOpen: (slot: number) => void; onNew: (slot: number) => void; onPractice: () => void; onRemove: (slot: number) => void; onRetry: () => void;
 }) {
   /** 開場播完要做什麼：watch 回到封面，new 開新的一本 */
   const [opening, setOpening] = useState<'watch' | 'new' | null>(null);
@@ -70,6 +70,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onRem
             {empty >= 0 && <button type="button" className="quiet" onClick={() => setFresh(true)}>翻開新的一本</button>}
           </>}
         {(failed || error || !slots || used) && replay}
+        <button type="button" className="quiet" onClick={onPractice}>學科練習</button>
         <SoundChoice on={loud} onChange={(on) => { sound.enable(on); setLoud(on); }} />
         <p className="soft">試玩版：石磨鎮、三燈港、岔路旅店、無聲穀窖、雷痕崖、封印書庫、風鈴哨塔、回頭礁、東橋遺址{slots && !error && <><br />{KEPT[where]}</>}</p>
       </div>

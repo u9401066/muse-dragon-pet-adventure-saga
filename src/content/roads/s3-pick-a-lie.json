@@ -1,0 +1,429 @@
+{
+  "taleId": "s3-pick-a-lie",
+  "title": "幫我挑一個謊話",
+  "grade": 3,
+  "region": "three-lamps",
+  "station": "turtle-back-isle",
+  "curriculum": [
+    "國 Bb-II-5",
+    "英 B-II-1",
+    "綜 Ad-II-1"
+  ],
+  "status": "published",
+  "note": "渡船上有一團毯子。毯子說，它準備了三個謊話，不知道用哪一個。",
+  "cast": {
+    "st-turtle-back-isle": "麥斯",
+    "nick": "尼克"
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "line",
+      "speaker": "nick",
+      "text": "你們會說謊嗎？",
+      "en": "Can you tell a lie?",
+      "listen": "tell",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "說話的是一團毯子。小渡船上的客人，除了你們三個，就只有它。毯子底下露出一雙鞋，兩隻排得整整齊齊。",
+      "en": "It is a blanket! There is a boy under it. You can see his shoes.",
+      "listen": "shoes",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "nick",
+      "text": "我準備了三個，不知道哪一個最像真的。幫我挑。",
+      "en": "I have three lies. Help me, please.",
+      "listen": "three",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "毯子說它叫尼克，今年九歲，說好要去大港學做帽子，學一整年。現在才過了三個月，他就坐上回家的船了。",
+      "en": "His name is Nick. He is nine. He makes hats in a big town. But now he is going home.",
+      "listen": "home",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "「第一個：師傅被鵝咬了。」毯子說，「第二個：大港的布用完了。第三個：他們說我學得太好，不用再學了。」",
+      "en": "\"One: a goose bit my teacher,\" he says. \"Two: we have no more cloth. Three: I am too good!\"",
+      "listen": "good",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "choice",
+      "prompt": "你覺得哪一個最像真的？",
+      "options": [
+        {
+          "text": "師傅被鵝咬了",
+          "next": "x1"
+        },
+        {
+          "text": "大港的布用完了",
+          "next": "x2"
+        },
+        {
+          "text": "學得太好，不用再學",
+          "next": "x3"
+        }
+      ]
+    },
+    "x1": {
+      "type": "narration",
+      "text": "「咬哪裡？」幼龍馬上問。「……屁股。」「左邊還是右邊？」「……中間。」毯子安靜了一下，「算了，這個不行。」",
+      "en": "\"Where?\" asks the dragon. \"Left or right?\" Nick does not know. \"No, not that one,\" he says.",
+      "listen": "left",
+      "next": "a06"
+    },
+    "x2": {
+      "type": "narration",
+      "text": "希爾薇看看毯子旁邊的包袱。包袱裡滿出來一大捲新布，紅的藍的都有。「那是什麼？」她問。毯子伸出一隻手，把布塞回去。「算了，這個不行。」",
+      "en": "Sylvie looks at his bag. It is full of cloth! \"No, not that one,\" says Nick.",
+      "listen": "bag",
+      "next": "a06"
+    },
+    "x3": {
+      "type": "narration",
+      "text": "幼龍從包袱上拿起一頂帽子，戴好。帽子一直掉到牠的鼻子底下，只剩下巴露在外面。「好暗。」牠說。毯子嘆了一口氣。「算了，這個不行。」",
+      "en": "The dragon tries on his hat. It is too big. \"It is dark in here!\" says the dragon.",
+      "listen": "hat",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "nick",
+      "text": "到了沒有？",
+      "en": "Are we there yet?",
+      "listen": "there",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "st-turtle-back-isle",
+      "text": "“No. Look at the turtle.”",
+      "en": "No. Look at the turtle.",
+      "listen": "turtle",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "掌船的麥斯只會說海語。他用下巴指指前面。海上有一座島，真的像一隻趴著的大烏龜：尖尖的頭，圓圓的背，還有一條細細長長的尾巴。烏龜的頭，朝著你們剛剛離開的大港。",
+      "en": "There is an island. It looks like a big turtle! It has a head and a long tail. It is looking back.",
+      "listen": "island",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "nick",
+      "text": "我不要看，看了會更久。你們拿這個去對，就知道到哪裡了。",
+      "en": "I do not want to look.",
+      "listen": "look",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "毯子底下遞出一張縐縐的紙，上面抄著一首歌。那是他們村子的人坐船回家的時候唱的。尼克怕弟弟看不懂，每一段都加了註。",
+      "en": "He gives you some paper. It is a song. It is a song about going home.",
+      "listen": "song",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "渡船歌",
+      "text": "【一】\n船離大港天剛亮，\n烏龜的頭朝南方。\n我往北走牠不理，\n問我東西忘哪裡。\n（註：烏龜是石頭做的，不會轉頭。是船在走，看起來才會變。）\n\n【二】\n太陽爬到頭頂上，\n烏龜尾巴在身旁。\n頭躲到了背後去，\n牠說別吵我在想。\n（註：這時候才走了一半。可以吃麵包。）\n\n【三】\n影子拉長風變涼，\n烏龜的頭朝北方。\n牠看哪邊我看哪，\n我們一起看前方。\n（註：看到這裡，就要收包袱了。）\n\n【四】\n船還沒到湯先香，\n岸上有人在張望。\n你去哪裡不用講，\n先把手伸來喝湯。\n（註：每次唱到這一段，奶奶都會擦眼睛。她說是因為洋蔥。）",
+      "glossary": [
+        {
+          "word": "註",
+          "meaning": "加在旁邊的說明。"
+        },
+        {
+          "word": "張望",
+          "meaning": "向遠處看，像在等什麼。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "s3-pick-a-lie-p01-1",
+          "level": "retrieve",
+          "prompt": "照尼克的註，看到哪一個樣子，就要收包袱了？",
+          "choices": [
+            "烏龜的頭朝南方",
+            "只看得到尾巴和背",
+            "烏龜的頭朝北方",
+            "看不見烏龜的時候"
+          ],
+          "answer": 2,
+          "explanation": "第三段寫「烏龜的頭朝北方」，底下的註說：「看到這裡，就要收包袱了。」"
+        },
+        {
+          "id": "s3-pick-a-lie-p01-2",
+          "level": "infer",
+          "prompt": "第二段裡，為什麼看不到烏龜的頭？",
+          "choices": [
+            "烏龜把頭伸進海裡了",
+            "頭被高高的背擋住了",
+            "太陽太大，眼睛睜不開",
+            "霧把整座島遮起來了"
+          ],
+          "answer": 1,
+          "explanation": "歌裡說：「尾巴在身旁」「頭躲到了背後去」。船剛好走到尾巴這一邊，高高的背就把頭擋住了。"
+        },
+        {
+          "id": "s3-pick-a-lie-p01-3",
+          "level": "interpret",
+          "prompt": "「牠看哪邊我看哪，我們一起看前方。」唱這兩句的人，心情可能怎麼樣？",
+          "choices": [
+            "快到家了，有人陪他看",
+            "船走錯了，想趕快回頭",
+            "天快黑了，怕看不見路",
+            "想在烏龜島上住下來"
+          ],
+          "answer": 0,
+          "explanation": "一開始烏龜看著南方，跟他相反。現在烏龜和他看著同一邊，路也快走完了。"
+        },
+        {
+          "id": "s3-pick-a-lie-p01-4",
+          "level": "interpret",
+          "prompt": "奶奶每次都說是因為洋蔥。其實可能是什麼？",
+          "choices": [
+            "她煮的那鍋湯放了太多洋蔥",
+            "她的眼睛一直不太好",
+            "她不喜歡這一首歌",
+            "她想起等人回家的事"
+          ],
+          "answer": 3,
+          "explanation": "歌裡沒有人在切洋蔥。這一段唱的是岸上有人在等，奶奶聽了想哭，又不好意思說。"
+        },
+        {
+          "id": "s3-pick-a-lie-p01-5",
+          "level": "evaluate",
+          "prompt": "有個人第一次坐這條船，最怕不知道還要多久。哪一個註對他最有用？",
+          "choices": [
+            "烏龜是石頭做的，不會轉頭",
+            "每次唱到這一段，奶奶都會擦眼睛",
+            "她說是因為洋蔥",
+            "這時候才走了一半"
+          ],
+          "answer": 3,
+          "explanation": "其他的註也很有趣，可是只有「這時候才走了一半」，直接說出了走到哪裡。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "船一直走。毯子每隔一會兒就問一次：“Are we there yet?” 每一次，麥斯都說 “No.” 問到第十二次，太陽爬到頭頂上了。",
+      "en": "\"Are we there yet?\" \"No.\" \"Are we there yet?\" \"No.\" He asks twelve times!",
+      "listen": "twelve",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "st-turtle-back-isle",
+      "text": "“I see the tail. I see no head.”",
+      "en": "I see the tail. I see no head.",
+      "listen": "tail",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "choice",
+      "prompt": "“I see the tail. I see no head.” 船走到哪裡了？",
+      "options": [
+        {
+          "text": "才剛離開大港",
+          "next": "x4"
+        },
+        {
+          "text": "差不多走了一半",
+          "next": "x5"
+        },
+        {
+          "text": "就要到了",
+          "next": "x6"
+        }
+      ]
+    },
+    "x4": {
+      "type": "narration",
+      "text": "「不對，剛離開的時候，看得見頭。」毯子說，「頭不見了，就是一半。」他唱過好多次了，閉著眼睛也知道。",
+      "en": "\"No,\" says Nick. \"No head? Then we are halfway.\" He knows the song.",
+      "listen": "halfway",
+      "next": "b03"
+    },
+    "x5": {
+      "type": "narration",
+      "text": "「一半。」毯子也這麼說。他唱過好多次了，閉著眼睛也知道。",
+      "en": "\"We are halfway,\" says Nick. He knows the song very well.",
+      "listen": "halfway",
+      "next": "b03"
+    },
+    "x6": {
+      "type": "narration",
+      "text": "「還早呢。」毯子說，「頭不見了，才走一半。要等牠再把頭伸出來。」他唱過好多次了，閉著眼睛也知道。",
+      "en": "\"Not yet,\" says Nick. \"No head? Then we are halfway.\" He knows the song.",
+      "listen": "halfway",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "東邊吹來一陣風，臭臭的，像煮過頭的雞蛋。幼龍趕快說不是牠。「島的那一頭，海底一直在冒泡泡。」毯子說。他用力吸了一口，又吸了一口。沒有人這麼喜歡臭雞蛋的味道。",
+      "en": "What is that smell? Bad eggs! \"It is not me,\" says the dragon. But Nick likes it.",
+      "listen": "eggs",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "吃麵包的時候，毯子開了一條縫，麵包進去了，過了一會兒，聲音出來了。「師傅很好，他說先回去看看也可以。床也很軟。」他說，「可是那個窗子外面，沒有烏龜。」",
+      "en": "You give Nick some bread. \"My teacher is nice,\" he says. \"He lets me go home. But I can't see the turtle there.\"",
+      "listen": "bread",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "nick",
+      "expr": "sad",
+      "text": "第一天，我以為是霧。第二天沒有霧，還是沒有。",
+      "en": "I look for it every day. It is not there.",
+      "listen": "every",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這是第四個謊話嗎？",
+      "en": "Is this a lie, too?",
+      "listen": "lie",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "nick",
+      "text": "……不是。",
+      "en": "No. It is not.",
+      "listen": "not",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "幼龍想了想，把麵包剩下的一半也塞進毯子裡。「這個最好，」牠說，「這個我相信。」毯子沒有回答。過了好久，裡面傳出嚼麵包的聲音。",
+      "en": "\"I like this one,\" says the dragon. \"I think it is the best one.\"",
+      "listen": "best",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "影子越拉越長，風變涼了。麥斯放鬆帆繩，讓船自己滑了一會兒。他看著那座島，笑了起來。“Nick. The turtle looks our way.”",
+      "en": "The sun is going down. The captain looks at the island. \"Nick,\" he says. \"The turtle looks our way.\"",
+      "listen": "our",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "毯子動了一下。先是一撮亂亂的頭髮，再來是額頭，再來是兩隻眼睛。尼克的頭從毯子裡，一點一點伸出來，往島上看。烏龜的頭朝著北方，跟船一樣，跟他一樣。",
+      "en": "The blanket moves. You see his hair. You see his eyes. Nick looks up!",
+      "listen": "hair",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "st-turtle-back-isle",
+      "expr": "smile",
+      "text": "“Now I see two turtles.”",
+      "en": "Now I see two turtles.",
+      "listen": "two",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "天快黑的時候，船靠上一個小碼頭。岸上站著一個女人，手裡還拿著湯勺。尼克跳上岸，深深吸了一口氣。「媽媽，師傅他……他被……」",
+      "en": "The boat stops. A woman is there. It is his mother! \"Mom, my teacher...\" he says.",
+      "listen": "mother",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "湯勺停在半路上，她在等他說完。尼克看看湯勺，又回頭看看烏龜。那隻鵝，他吞了回去。",
+      "en": "She waits. Nick looks at the turtle. He does not say the lie.",
+      "listen": "say",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "nick",
+      "text": "……我想家。",
+      "en": "I miss home.",
+      "listen": "home",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "她把他亂亂的頭髮撥到旁邊。「我們也想你。」她說，「湯還是熱的。」別的，她一句也沒有問。",
+      "en": "\"We love you,\" she says. \"The soup is hot.\"",
+      "listen": "soup",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "她背後鑽出一個更小的男孩，伸手就去翻尼克的包袱。翻出來的帽子太大了，一戴上去，只剩下嘴巴露在外面。「哥哥，這是你做的？」嘴巴說，「好大！」「明年就剛好了。」尼克說。",
+      "en": "His little brother finds a hat. It is very big! \"Did you make this?\" he asks. \"Yes,\" says Nick.",
+      "listen": "brother",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "“Next boat, three days!” 麥斯在船上喊。三天以後，還有一班去大港的船。尼克站住了，抓抓頭。「我先喝湯。」他說，「喝完再想。」",
+      "en": "\"Next boat, three days!\" says the captain. Nick thinks. \"Soup first,\" he says.",
+      "listen": "first",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那三個謊話，你不用了嗎？可以給我嗎？",
+      "en": "Can I have your three lies?",
+      "listen": "have",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "nick",
+      "text": "你要做什麼？",
+      "en": "What for?",
+      "listen": "what",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "下次打破碗的時候用。",
+      "en": "I may break a bowl one day.",
+      "listen": "bowl",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "saved-for-a-bowl",
+      "title": "留給下次打破碗",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 8
+        }
+      ]
+    }
+  },
+  "remark": {
+    "title": "會轉頭的烏龜島",
+    "text": "宜蘭外海的龜山島，真的會「轉頭」。沿著海邊走，從南邊看和從北邊看，烏龜的頭會朝著不同的方向。有一位在頭城長大的作者寫過：坐火車回家，只要看見龜頭轉到和自己前進的同一個方向，就快到站了。尼克和渡船歌是編的，臭雞蛋的味道不是：龜頭附近的海底一直冒出溫泉和氣體，海水變成淡淡的牛奶色，還聞得到硫磺味。從前島上有一個小村子，一九七七年，全村搬到了對岸。你回家的路上，看見什麼就知道快到了？",
+    "sources": [
+      "https://web.arte.gov.tw/uploadfile/ArtCreate/Article/file/2316_%E7%9C%8B%E4%B8%80%E5%BA%A7%E5%B3%B6.pdf",
+      "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/459cc0fc-0d14-11eb-94d3-2760f1289ae7/",
+      "https://news.ltn.com.tw/news/life/breakingnews/3243722",
+      "https://news.pts.org.tw/article/798787"
+    ]
+  }
+}

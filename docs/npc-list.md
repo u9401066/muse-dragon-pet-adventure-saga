@@ -3533,3 +3533,397 @@
 ### 坐在鍋子裡的獅鷲（沿用失名者 `windless-griffin-restored`）
 
 失名者的復原圖交件後自動換上；希望另補一張坐在大鍋子裡、只露出頭和翅膀尖的樣子。
+
+### 賈斯伯 `st-thousand-steps`
+
+千階田最底下那塊田的老農，插秧一定倒著走。七十歲，男，1.62 公尺。〈會流汗的牆〉。
+
+- 臉與髮：曬成深褐色的窄臉，皺紋很深，白眉毛，鬍子短短的，草帽底下露出一圈白髮；一不好意思，整張臉連耳朵都紅
+- 衣著：灰藍色麻布短衣，褲管捲到膝蓋，光腳，腳上都是泥；舊草帽
+- 隨身物：一束綁好的秧苗，掛在腰上的小竹籃
+- 姿態與脾氣：背有點彎，嘴巴張開又閉起來；話留在肚子裡，留到臉紅
+- 立繪：neutral、sad（不好意思）
+- 外觀：`a shy 70-year-old medieval terrace farmer, man, narrow deeply tanned wrinkled face, white eyebrows and short white stubble, worn straw hat, grey-blue linen tunic, trousers rolled to the knees, bare muddy feet, a bundle of rice seedlings in one hand and a small basket at his hip, slightly stooped, blushing, storybook style`
+
+### 佐伊 `st-swaying-bridge`
+
+搖橋村管橋人的女兒，替每個過橋的人數步子。九歲，女，1.28 公尺。〈請各走各的〉。
+
+- 臉與髮：圓額頭，淺褐色皮膚，濃眉毛，深褐色頭髮綁成兩條短辮子，一條高、一條低
+- 衣著：墨綠短外套，赭黃裙子，厚襪子，綁帶皮鞋；耳朵上夾著一枝炭筆
+- 隨身物：掛在脖子上的步數簿，一面小紅旗
+- 姿態與脾氣：站得直，嘴裡一直在數；講話快，看得見別人看不見的小事
+- 立繪：neutral、excited
+- 外觀：`a sharp-eyed 9-year-old medieval girl, bridge keeper's daughter, round forehead, light brown skin, thick eyebrows, dark brown hair in two uneven short braids, moss-green jacket, ochre skirt, thick socks and laced leather shoes, a charcoal stick behind her ear, a small notebook hanging from her neck, holding a little red flag, storybook style`
+
+### 艾伯特 `st-cloud-sea-hut`
+
+雲海小屋的看守人，每天下午準時敲鍋子。五十六歲，男，1.86 公尺。〈少喝一碗湯的人〉。
+
+- 臉與髮：長臉，顴骨高，灰色短髮和灰色短鬍子修得很整齊，眼睛淺灰色，眼角有看遠方看出來的細紋
+- 衣著：深灰厚羊毛背心，米色高領衫，長皮靴；出門時披一件上油的深綠雨披
+- 隨身物：長柄木勺，一只黃銅搖鈴
+- 姿態與脾氣：高高瘦瘦，動作不急；話很少，看人的時候先數人
+- 立繪：neutral、sad、gentle（全身溼透、眉毛滴水的樣子，畫成 gentle）
+- 外觀：`a tall thin quiet 56-year-old medieval mountain hut warden, man, long face, high cheekbones, neat short grey hair and beard, pale grey eyes with fine lines, dark grey wool waistcoat over a cream high-collared shirt, tall leather boots, oiled dark green rain cape, holding a long wooden ladle and a small brass handbell, storybook style`
+
+### 梅爾文 `st-flower-carts`
+
+跟著花搬家的養蜂人，以為沒有人要寫信給他。四十八歲，男，1.74 公尺。〈寄不到的信〉。
+
+- 臉與髮：寬寬軟軟的臉，曬紅的鼻子，蜂蜜色捲髮，下巴一點點鬍碴
+- 衣著：米白長袖工作衫，袖口用繩子綁緊；寬邊草帽，掀起來的細網面紗；褐色背帶褲
+- 隨身物：小煙罐，一把刮蜜的木片
+- 姿態與脾氣：動作慢，怕嚇到蜜蜂；人很熱心，一解釋就停不下來
+- 立繪：neutral、excited
+- 外觀：`a gentle soft-faced 48-year-old medieval travelling beekeeper, man, sun-pink nose, curly honey-blond hair, light stubble, cream long-sleeved work shirt tied at the cuffs, brown trousers with leather braces, wide straw hat with a fine net veil lifted up, small smoker can in one hand, a few bees around him, storybook style`
+
+### 艾格妮婆婆 `st-jelly-well`
+
+涼凍井茶棚的主人，不用火也能煮東西。七十二歲，女，1.5 公尺。〈最乾淨的那一碗〉。
+
+- 臉與髮：小而圓的臉，笑起來眼睛不見了，銀白頭髮盤成小圓髻，插一支細細的木髮簪
+- 衣著：靛藍粗布裙，白圍裙，袖子捲到手肘；沾著泥巴的木鞋
+- 隨身物：滴著水的布袋，一條乾淨的毛巾搭在肩上
+- 姿態與脾氣：腳步輕，什麼都看在眼裡，先不說破；講自己的糗事，臉上一點表情也沒有
+- 立繪：neutral、smile
+- 外觀：`a tiny sly 72-year-old medieval tea-stall keeper, woman, small round face with eyes that vanish when she smiles, silver hair in a small bun with a plain wooden hairpin, indigo coarse linen dress, white apron, rolled sleeves, muddy wooden clogs, a clean towel over her shoulder, holding a dripping cloth bag, storybook style`
+
+### 裘德 `st-covered-walk`
+
+雨廊街的信差，十年沒有帶過傘。三十四歲，男，1.78 公尺。〈溼掉的三步〉。
+
+- 臉與髮：瘦長的臉，八字眉，黑色直髮，溼了就貼在額頭上；左眼下面一顆痣
+- 衣著：褪色的酒紅短斗篷，深藍上衣，磨得發亮的皮鞋
+- 隨身物：大皮信袋，抱在胸前
+- 姿態與脾氣：步子每一步都一樣長；規矩、認真，把每一封信當成自己的
+- 立繪：neutral、sad
+- 外觀：`a lanky earnest 34-year-old medieval town letter carrier, man, long thin face, sloping worried eyebrows, straight black hair, small mole under his left eye, faded wine-red short cape, dark blue tunic, polished worn leather shoes, hugging a big leather mailbag to his chest, storybook style`
+
+### 芭芭拉奶奶 `st-persimmon-racks`
+
+曬柿場的奶奶，削一顆柿子，皮從頭到尾不斷。七十四歲，女，1.52 公尺。〈誰偷了我的重量〉。
+
+- 臉與髮：扁圓的臉，皺紋多得像曬好的柿子，眼睛很亮；灰白頭髮包在橘紅色頭巾裡
+- 衣著：深褐色長裙，暗橘色披肩，兩手指尖染成淡淡的橘褐色
+- 隨身物：一把小削刀，一顆削到一半、皮垂成長長一圈的柿子
+- 姿態與脾氣：坐在長凳上不站起來，用下巴指東西；一句話就夠了，說完等別人自己想通
+- 立繪：neutral、smile
+- 外觀：`a dry-witted 74-year-old medieval persimmon grower, grandmother, flat round face as wrinkled as dried fruit, bright eyes, grey-white hair under an orange-red headscarf, dark brown long dress, burnt-orange shawl, fingertips stained orange-brown, peeling a persimmon with a small knife, the peel hanging in one long unbroken spiral, storybook style`
+
+### 瑪歌 `st-gold-lily-slope`
+
+金針坡採花的妹妹。十歲，女，1.34 公尺。〈明天的花〉。
+
+- 臉與髮：尖下巴，曬黑的臉，鼻子上一排雀斑，栗色長髮編成一條粗辮子塞進衣領
+- 衣著：灰綠色長袖衣褲，手上戴著露出指尖的布手套，寬邊草帽掛在背後
+- 隨身物：跟她差不多寬的背簍，裡面全是閉著的黃綠色花苞
+- 姿態與脾氣：說話短，不拐彎；對花說話比對人說話客氣
+- 立繪：neutral、gentle
+- 外觀：`a plain-spoken 10-year-old medieval mountain girl who picks daylily buds, pointed chin, tanned face, a row of freckles across her nose, thick chestnut braid tucked into her collar, grey-green long-sleeved tunic and trousers, fingerless cloth gloves, straw hat hanging on her back, a large woven back-basket full of closed yellow-green buds, storybook style`
+
+### 亨利 `st-switchback`
+之字坡的駕車人。五十二歲，男，1.78 公尺。〈碰壁三次〉。
+- 臉與髮：長臉，下巴方，深棕色短鬍子夾著幾根白的；眼睛小而安穩，一不好意思耳朵就紅
+- 衣著：深綠色厚羊毛外衣，寬皮帶，厚皮手套（掌心磨得發亮），沾著油漬的長靴
+- 隨身物：一小罐替石牛蹄子上油的油，一塊舊布
+- 姿態與脾氣：站得很直，動作準；大部分時候只說「嗯」
+- 關係：站長（女，戴眼鏡，只在對話與插圖出現）每天替他說話；和石牛搭檔
+- 立繪：neutral、smile（只動一點點）、surprised（耳朵紅）
+- 地圖：之字坡小屋旁，手邊一根鐵扳桿
+- 外觀：`a quiet 52-year-old medieval mine-cart driver, long face with square jaw, short dark brown beard flecked with white, small calm eyes, ears that turn red, dark green thick wool coat, wide leather belt, worn leather gloves, oil-stained tall boots, holding a small oil can and a rag, storybook style`
+
+### 庫伯 `st-smoking-vale`
+冒煙谷的採礦人。四十七歲，男，1.74 公尺。〈最不怕臭的人〉。
+- 臉與髮：寬臉，曬成紅褐色，眉毛被熱氣燻得稀稀的，灰褐色亂髮，鼻子又大又直
+- 衣著：灰白粗麻上衣，袖口和膝蓋染著淡淡的黃，厚皮圍裙，短靴
+- 隨身物：一本厚厚的舊日記；一顆發黑的銅扣子
+- 姿態與脾氣：嗓門大、好客、愛拍胸口；知道錯了以後聲音變得很小
+- 關係：有一個十六歲的女兒（棕色長辮子，圍裙上有麵粉，生氣時背對著人剷麵包；只在插圖出現），太太只被提到
+- 立繪：neutral、smile、sad、gentle
+- 地圖：冒煙谷繩子外面的石棚旁
+- 外觀：`a hearty 47-year-old medieval sulfur miner, broad ruddy sun-browned face, thin singed eyebrows, large straight nose, messy grey-brown hair, off-white coarse linen shirt stained faint yellow at cuffs and knees, thick leather apron, short boots, holding a thick worn diary and a blackened copper button, storybook style`
+
+### 史坦 `st-seashell-pass`
+貝殼山口的石匠。六十八歲，男，1.66 公尺。〈太整齊的石錢〉。
+- 臉與髮：瘦臉，皺紋很深，花白的長鬍子尾端沾著墨；淺灰色眼睛，看東西時瞇起一隻
+- 衣著：褪色的藍灰長外衣，袖子綁起來，皮小帽，手指全是墨
+- 隨身物：耳朵後面夾一截炭筆；裹著布的墨拓包；一疊薄紙
+- 姿態與脾氣：蹲得久，話不快，不拆穿人；聽見別人說真石錢醜，會高興得跳起來
+- 關係：他的師傅見過小販的爺爺。小販（三十出頭，圓臉，紅圍巾，只在插圖出現）
+- 立繪：neutral、excited、gentle
+- 地圖：岩壁下的石桌旁
+- 外觀：`a lean 68-year-old medieval stonemason, deeply lined narrow face, long grizzled beard with ink-stained tip, pale grey eyes one squinting, faded blue-grey long coat with tied-up sleeves, small leather cap, ink-black fingers, a stub of charcoal behind his ear, holding a cloth ink pad and thin paper, storybook style`
+
+### 威瑪 `st-green-bamboo`
+青竹渡的編匠。五十五歲，女，1.58 公尺。〈你賣我一根空的〉。
+- 臉與髮：圓臉，曬得很勻，眼角往下彎；灰黑色頭髮用一條竹皮盤在頭頂
+- 衣著：草綠色短衣，棕色寬褲，厚布圍裙有好多口袋，手指纏著布條
+- 隨身物：嘴裡常咬一條竹皮；編到一半的籃子從不離手；腰上一把短鋸子
+- 姿態與脾氣：手停不下來，不跟人吵，先叫人吃飯；開玩笑的時候最正經
+- 立繪：neutral、smile
+- 地圖：竹屋門口，腳邊一只大籃
+- 外觀：`a brisk 55-year-old medieval bamboo weaver woman, round evenly tanned face, down-curving smiling eyes, grey-black hair pinned up with a strip of bamboo, grass-green short tunic, wide brown trousers, thick apron with many pockets, cloth-wrapped fingers, a short saw at her belt, a strip of bamboo between her teeth and a half-woven basket in her hands, storybook style`
+
+### 凱特 `st-oldest-tree`
+杉王驛的守林人。四十歲，女，1.70 公尺。〈第一頁在最中間〉。
+- 臉與髮：橢圓臉，雀斑很淡，深棕色眼睛；紅棕色長髮鬆鬆綁在背後，常夾著一根針葉
+- 衣著：深苔綠斗篷，灰色長衣，軟底靴
+- 隨身物：一本很厚的日記，一塊舊小木牌（伐木隊留下的，圖上不寫字）
+- 姿態與脾氣：動作慢，說話短，常看窗外的樹皮
+- 立繪：neutral、smile、gentle
+- 地圖：樹腳小驛站門口
+- 外觀：`a calm 40-year-old medieval forest keeper woman, oval lightly freckled face, dark brown eyes, long auburn hair loosely tied back with a conifer needle caught in it, deep moss-green cloak, grey long tunic, soft boots, holding a very thick diary and a small blank wooden tag, quiet and unhurried, storybook style`
+
+### 達芙 `st-walled-garden`
+牆裡的菜園的種菜人。五十歲，女，1.68 公尺。〈一個一個進來〉。
+- 臉與髮：方臉，被風吹得粗粗的紅臉頰，濃眉；黑髮全包在紅頭巾裡
+- 衣著：土黃色厚布長衣，袖子捲到手肘，深藍圍裙，木鞋
+- 隨身物：小鋤頭
+- 姿態與脾氣：肩膀寬，站得穩，先做事再罵人；自己從前也做過一樣的傻事
+- 關係：幫手（十五、六歲男孩，淺褐色亂髮，頭上頂著一片菜葉，鞋上糊滿泥巴，背著包袱；只在插圖出現）
+- 立繪：neutral、smile、determined
+- 地圖：石牆邊
+- 外觀：`a sturdy 50-year-old medieval vegetable grower woman, square wind-chapped red-cheeked face, thick eyebrows, black hair fully wrapped in a red headscarf, ochre heavy cloth dress with sleeves rolled to the elbows, dark blue apron, wooden clogs, holding a small hoe, gruff but kind, storybook style`
+
+### 魯道 `st-marble-gorge`
+白紋峽的刻字匠。六十三歲，男，1.72 公尺。〈被切斷的比較老〉。
+- 臉與髮：長臉，兩道又濃又翹的白眉毛（左邊那一條會自己動），白色短鬍，頭頂光光的
+- 衣著：灰白粗布長衣，皮圍裙，胸前掛著鑿子套；皮盔
+- 隨身物：懷裡一封摺痕磨起毛的舊信
+- 姿態與脾氣：愛考人，藏不住表情；看岩壁的時候很安靜
+- 關係：三個徒弟（大徒弟高、二徒弟壯、小徒弟約十二歲；只在插圖出現）
+- 立繪：neutral、smile（左眉抬起）、gentle
+- 地圖：走道起點的木架旁，架上掛著皮盔
+- 外觀：`a lively 63-year-old medieval letter-carver, long face, bald head, very bushy upswept white eyebrows with the left one raised, short white beard, pale grey coarse tunic, leather apron with a chisel pouch on the chest, leather cap-helmet, holding a much-folded old letter, storybook style`
+
+### 歐嘉 `st-lights-out-hill`
+
+〈看不到，退錢〉。熄燈坡的守夜人，開了一門看星星的生意，因為太老實，錢全退光了。五十八歲，女，1.62 公尺。
+
+- 臉與髮：圓臉，雙眼皮很深，灰褐色眼睛，長年在黑暗裡睜得大大的；灰棕短髮，蓋著一頂深藍色毛線帽
+- 衣著：深藍粗呢長外套，袖口磨白，圍一條炭灰色圍巾，厚羊毛裙，軟皮短靴
+- 隨身物：一盞包了紅布的小提燈，一本翻捲了的退錢簿
+- 姿態與脾氣：講話慢，不和客人爭；動作輕，走夜路不用看腳
+- 立繪：neutral、sad、smile
+- 外觀：`a patient 58-year-old medieval night watcher on a dark hill, woman, round face, wide grey-brown eyes, short grey-brown hair under a dark blue knitted cap, worn dark navy wool coat, charcoal scarf, thick wool skirt, soft leather boots, a small lantern wrapped in red cloth, a dog-eared ledger under her arm, too honest for business, storybook style`
+
+### 崔佛 `st-hundred-ponds`
+
+〈真巧，又是你〉。管大塘西閘的人，相信緣分不能約。五十歲，男，1.72 公尺。
+
+- 臉與髮：長臉，紅鼻頭，笑起來眼角下垂；棕灰捲髮剪得很短，兩邊鬢角沒有剪齊
+- 衣著：苔綠色背心，洗得很乾淨的米色亞麻衫，褲管塞進高筒膠質感的油皮靴（不要畫成現代雨鞋）
+- 隨身物：一只有蓋的銅湯鍋，胸口口袋插著一朵小白花
+- 姿態與脾氣：容易臉紅，心事全寫在臉上；做事照規矩，一條也不敢漏
+- 立繪：neutral、sad、smile
+- 外觀：`a shy 50-year-old medieval sluice keeper, man, long face with a red nose tip, drooping smiling eyes, short curly brown-grey hair, moss green vest, clean cream linen shirt, trousers tucked into tall oiled leather boots, holding a lidded copper soup pot, a tiny white flower in his chest pocket, hopelessly romantic, storybook style`
+
+### 寶拉 `st-ox-sugar-mill`
+
+〈喊得最大聲的人〉。牛磨糖坊的師傅，用鼻子認火候，也用鼻子認人。五十五歲，女，1.66 公尺。
+
+- 臉與髮：方臉，皮膚給灶火烤得微紅，鼻子又直又挺；黑灰色頭髮緊緊包在淺褐頭巾裡
+- 衣著：赭褐色短袖粗布衣，長皮圍裙，前臂有舊燙疤，厚皮手套夾在腰帶上
+- 隨身物：長柄木杓，小灰罐
+- 姿態與脾氣：站得很穩，常閉著眼睛聞；鍋子沒有離火以前，不生氣也不聊天
+- 立繪：neutral、determined、smile
+- 外觀：`a stern 55-year-old medieval sugar maker, woman, square face flushed by fire, strong straight nose, dark grey hair wrapped tightly in a light brown headscarf, ochre rough shirt with short sleeves, long leather apron, old burn scars on her forearms, thick leather gloves tucked in her belt, a long-handled wooden ladle, eyes half closed as if smelling the air, storybook style`
+
+### 喬治 `st-moon-gullies`
+
+〈不要講話〉。在月牙荒地養十一隻山羊的人，從頭到尾沒有機會解釋。六十二歲，男，1.70 公尺。
+
+- 臉與髮：瘦長臉，晒得很黑，鬍子稀疏，像一隻老山羊；白髮蓬蓬的，沾著乾草
+- 衣著：灰白粗布長衫，泥色羊毛披肩，草編寬帽掛在背後，沾滿乾泥的草底鞋
+- 隨身物：一根彎頭牧杖，門檻是他最常坐的位子
+- 姿態與脾氣：脾氣好到讓人生氣，被罵也先把話吞回去；講話很短，很乾
+- 立繪：neutral、sad、smile
+- 外觀：`a mild 62-year-old medieval goat keeper, man, long thin sunburnt face, sparse beard like an old goat, fluffy white hair with bits of hay, pale grey rough tunic, clay-coloured wool shawl, wide straw hat hanging on his back, mud-caked straw shoes, crooked staff, mouth half open as if waiting to be allowed to speak, storybook style`
+
+### 溫斯頓 `st-hanging-pencils`
+
+〈離家出走的筆〉。替落下來的「筆」取名字的看灘人；女兒去年離家。七十一歲，男，1.69 公尺。
+
+- 臉與髮：臉窄，眉毛又長又白，藍灰色眼睛；白髮梳得整整齊齊，沒有鬍子
+- 衣著：褪色的藍綠色厚外套，扣子有一顆顏色不同，灰長褲捲到小腿，木底涼鞋
+- 隨身物：一本薄簿子，一枝羽毛筆插在耳後
+- 姿態與脾氣：話少，常把手邊的東西挪一挪再放好；不承認捨不得
+- 立繪：neutral、gentle、sad
+- 外觀：`a quiet 71-year-old medieval mudflat keeper, man, narrow face, long white eyebrows, blue-grey eyes, neatly combed white hair, clean shaven, faded teal thick coat with one mismatched button, grey trousers rolled to the calves, wooden sandals, a thin notebook in his hand and a quill behind his ear, tender but unwilling to admit it, storybook style`
+
+### 克萊兒 `st-dark-beach`
+
+〈他們今晚會來〉。守海龜沙灘的海民，走夜路不帶燈。三十四歲，女，1.68 公尺。
+
+- 臉與髮：鵝蛋臉，深棕皮膚，黑眼睛很亮；黑色長捲髮編成一條辮子，綁深藍布條
+- 衣著：靛黑色寬袖上衣，及膝麻布裙，赤腳，腳踝沾著沙
+- 隨身物：一只加蓋的藤編淺籃，幾根削尖的木樁揹在背後
+- 姿態與脾氣：動作輕，說話像怕吵醒誰；很會用手勢把意思說清楚
+- 立繪：neutral、gentle、smile
+- 外觀：`a calm 34-year-old medieval beach warden of the sea folk, woman, oval face, deep brown skin, bright black eyes, long curly black hair in a braid tied with dark blue cloth, indigo-black wide-sleeved blouse, knee-length linen skirt, barefoot with sand on her ankles, a shallow lidded wicker basket, wooden stakes on her back, moving very quietly in the dark, no lantern, storybook style`
+
+### 維吉爾 `st-seven-storey-light`
+
+〈多出來的三十罐〉。石塔的管帳人，去年從山裡搬來，不懂海語。四十四歲，男，1.74 公尺。
+
+- 臉與髮：尖下巴，黑眼圈很重，淺棕色眼睛；棕髮中分，抓得亂七八糟
+- 衣著：深灰棕窄袖長袍，扣子全部扣好，墨水沾到的白領子，布鞋（右腳鞋裡塞著一張摺小的紙條）
+- 隨身物：一本厚捐油簿，一把木尺，手指沾墨
+- 姿態與脾氣：一緊張就抱頭；多一點少一點都睡不著；很想有人跟他說話
+- 立繪：neutral、sad、surprised、smile
+- 外觀：`an anxious 44-year-old medieval bookkeeper living in a lighthouse, man, pointed chin, dark circles under light brown eyes, messy brown hair parted in the middle, dark taupe narrow-sleeved robe with every button fastened, white collar stained with ink, cloth shoes, a thick ledger hugged to his chest, a wooden ruler, inky fingers, storybook style`
+
+### 老西奧 `st-banyan-market`
+
+替十戶人家保管鑰匙的下棋老人，誰的事都記得，自己的事不說。七十四歲，男，1.66 公尺。
+
+- 臉與髮：窄長臉，大耳朵，一臉紅就從耳朵紅起；稀疏的白髮往後梳，白色短鬍子
+- 衣著：米色粗布襯衫，深綠背心少一顆釦子，褐色長褲
+- 隨身物：掛滿鑰匙和小木片的大鐵圈；一枚木頭棋子（小兵）
+- 姿態與脾氣：嘴硬，聲音大；要人幫忙的時候聲音才變小；下棋愛反悔
+- 立繪：neutral、surprised、sad、smile
+- 外觀：`a stubborn kindly medieval village elder, man of seventy-four, long narrow face with big ears, thin white hair combed back, short white beard, cream linen shirt, dark green waistcoat with one missing button, brown trousers, a large iron ring full of old keys with small wooden tags, a wooden chess pawn in his fingers`
+
+### 朗納 `st-melon-sandbar`
+
+在乾河床種瓜的人，替河留了一個位子。五十八歲，男，1.60 公尺。
+
+- 臉與髮：方臉，曬得很黑，眼角紋很深，灰色短髮，沒有鬍子
+- 衣著：褪色的土黃短衫，褲管捲到膝蓋，寬邊舊草帽掛在背後，光腳
+- 隨身物：刻字用的小刀；腰間一只小布袋（種子）
+- 姿態與脾氣：話少，先看山再看水；要大家走的時候一個字一句
+- 立繪：neutral、determined、smile
+- 外觀：`a quiet weathered medieval melon farmer, short sturdy man of fifty-eight, square dark-tanned face with deep crow's feet, short grey hair, clean shaven, faded ochre tunic, trousers rolled to the knees, bare feet, old wide straw hat hanging on his back, small carving knife and a little seed pouch at his belt`
+
+### 約拿 `jonah`
+
+朗納的姪子，算數很快，第一年來種瓜。二十歲，男，1.72 公尺。
+
+- 臉與髮：圓臉，鼻子和臉頰曬到脫皮，棕色捲髮從草帽邊緣冒出來
+- 衣著：新的藍襯衫，新草帽，靴子太乾淨
+- 隨身物：一張包瓜的紙（畫了王冠）；三枚銅幣；耳朵上夾一枝短鉛筆
+- 姿態與脾氣：愛出價，愛翻白眼；看到大水以後說話變小聲
+- 立繪：neutral、sad、surprised、smile
+- 外觀：`an eager overconfident medieval farm youth, man of twenty, round sunburnt peeling face, brown curly hair poking out from a brand-new straw hat, clean blue shirt, too-clean leather boots, a crumpled sheet of wrapping paper in one hand, three copper coins on his open palm`
+
+### 莫伊拉 `st-long-net-beach`
+
+敲木梆叫人拉網的船長，只說海語。四十四歲，女，1.76 公尺。
+
+- 臉與髮：寬臉，一笑眼睛就瞇成線，曬成古銅色，黑色粗捲髮用紅布條綁高
+- 衣著：深藍無袖長衫，寬皮帶，褲管塞進防水靴
+- 隨身物：木梆和小木槌；腰上一捲繩子
+- 姿態與脾氣：嗓門大，用手指點人頭；笑起來會蹲到地上
+- 立繪：neutral、excited、smile
+- 外觀：`a loud cheerful medieval fishing captain, tall strong woman of forty-four, broad bronze face with eyes that vanish when she laughs, thick curly black hair tied up high with a red cloth strip, sleeveless navy tunic, wide leather belt with a coil of rope, trousers tucked into sea boots, holding a hollow wooden clapper and a small mallet`
+
+### 賣鍋人 `pot-seller`
+
+上個月才搬到海邊的賣鍋人，第一次拉網，家裡六口人。三十八歲，男，1.70 公尺。
+
+- 臉與髮：瘦長臉，八字眉，兩撇細鬍子，棕髮剪得短短的
+- 衣著：灰棕色長外衣，磨破的手肘補了兩塊布
+- 隨身物：背上一大串叮叮噹噹的銅鍋和鐵鍋
+- 姿態與脾氣：做什麼都很認真，別人笑他也不笑；數東西會數兩遍
+- 立繪：neutral、surprised、smile、excited
+- 外觀：`an earnest medieval pot seller new to the seaside, thin man of thirty-eight, long face with worried slanted eyebrows, two thin moustache tips, short brown hair, grey-brown long coat with patched elbows, a big clanking bundle of copper and iron pots on his back, both palms red from pulling rope`
+
+### 奧菲婆婆 `st-oyster-racks`
+
+蚵棚村剝蚵最快的人，養小蚵分給別的海邊。六十七歲，女，1.52 公尺。
+
+- 臉與髮：小小的尖臉，皺紋很細，灰白短髮用碎花布巾包住
+- 衣著：靛藍布衫，長到腳踝的防水圍裙，厚手套，長靴
+- 隨身物：短短的剝蚵刀；一只當紙鎮的大蚵殼
+- 姿態與脾氣：別人生氣，她先看東西；講話短，手不停
+- 立繪：neutral、smile
+- 外觀：`a brisk calm medieval oyster woman of sixty-seven, small pointed finely wrinkled face, short grey-white hair wrapped in a small-flower patterned headscarf, indigo work shirt, long waterproof apron to the ankles, thick gloves, tall boots, short oyster knife, a string of old oyster shells over one arm`
+
+### 葛倫 `glen`
+
+剛從山上搬到海邊、接手叔叔蚵架的鋸木工。二十六歲，男，1.82 公尺。
+
+- 臉與髮：方下巴，臉上有雀斑，紅棕色直髮蓋住耳朵
+- 衣著：格子厚襯衫，皮背心，褲子上還有木屑，靴子被海水泡得發白
+- 隨身物：一只大籃子，蓋著半乾的溼布
+- 姿態與脾氣：生氣時聲音很大，尾音會抖；難過時把東西藏到背後
+- 立繪：determined、surprised、sad、neutral
+- 外觀：`an upset honest medieval young woodcutter new to the sea, tall man of twenty-six, square jaw, freckles, straight reddish-brown hair over his ears, thick checked shirt, leather vest, sawdust on his trousers, salt-stained boots, carrying a big basket covered with a half-dry wet cloth`
+
+### 費南 `st-spoonbill-marsh`
+
+在蘆葦牆後面數鳥的人，說話只用氣音。五十二歲，男，1.74 公尺。
+
+- 臉與髮：瘦臉，高顴骨，淺棕色頭髮剪得像鳥窩，下巴一小撮鬍子
+- 衣著：和蘆葦一樣的草黃色長衣，軟底布鞋
+- 隨身物：木珠架；數鳥簿；有罩子的提燈
+- 姿態與脾氣：動作很慢很輕；數字一定要看清楚才肯寫
+- 立繪：neutral、gentle、smile
+- 外觀：`a very quiet medieval bird counter, lean man of fifty-two, thin face with high cheekbones, light brown hair messy like a nest, a tiny chin beard, reed-yellow long tunic, soft cloth shoes, a wooden bead counting frame in one hand, a small notebook tucked in his sash`
+
+### 菈菈 `lala`
+
+眼睛很尖的海民小女孩，只說海語。八歲，女，1.22 公尺。
+
+- 臉與髮：圓臉，深褐色皮膚，黑色短捲髮，兩邊各夾一個貝殼
+- 衣著：珊瑚色短外套，深藍褲子，赤腳
+- 隨身物：一張紙、一小截炭筆；口袋裡一塊脆餅
+- 姿態與脾氣：不吵，也不讓；高興的時候用兩隻手摀住嘴
+- 立繪：neutral、excited、sleepy
+- 外觀：`a sharp-eyed medieval seafolk girl of eight, round face, deep brown skin, short curly black hair with a small shell clip on each side, coral short jacket, dark blue trousers, bare feet, a sheet of paper and a stub of charcoal on her knees, both hands over her smiling mouth`
+
+### 麥斯 `st-turtle-back-isle`
+
+每天經過烏龜島的渡船人，只說海語，看島就知道走到哪裡。六十一歲，男，1.73 公尺。
+
+- 臉與髮：寬額頭，光頭，灰色絡腮鬍，左耳一只小銅環
+- 衣著：厚厚的白色毛線衣，深灰背心，油布褲
+- 隨身物：船舵；一個布包著的黑麵包
+- 姿態與脾氣：問什麼都只回一句；愛用下巴指路
+- 立繪：neutral、smile
+- 外觀：`a calm medieval ferryman of sixty-one, broad forehead, bald head, full grey beard, one small copper earring in his left ear, thick cream knitted sweater, dark grey vest, oilcloth trousers, one hand on the tiller of a small sailing ferry, pointing ahead with his chin`
+
+### 尼克 `nick`
+
+躲在毯子裡的帽子學徒，學了三個月就想回家。九歲，男，1.30 公尺。
+
+- 臉與髮：小臉，圓眼睛，淺金色頭髮睡得亂翹
+- 衣著：從頭包到腳的棕綠格子毯子；底下是乾淨的學徒外衣，鞋子排得很整齊
+- 隨身物：一個塞滿新布和大帽子的包袱；抄著渡船歌的紙
+- 姿態與脾氣：先說謊話，再自己收回去；毯子一點一點打開
+- 立繪：neutral（只露眼睛）、sad、surprised、smile（頭全部伸出來）
+- 外觀：`a homesick medieval apprentice boy of nine, small face, round eyes, messy light blond hair, wrapped from head to toe in a brown-green checked blanket like a turtle in its shell, neat little shoes sticking out, a bundle stuffed with new cloth and an oversized felt hat beside him`
+
+### 傑克 `st-free-tea`
+
+常經過奉茶亭的車夫，嘴巴很緊。四十五歲，男，1.78 公尺。
+
+- 臉與髮：國字臉，塌鼻子，濃眉，深棕色長髮在腦後紮一把，兩天沒刮的鬍碴
+- 衣著：磚紅色短外套，皮手套插在腰帶上，沾泥的高筒靴
+- 隨身物：寬帽子（裡面藏一張摺了又摺的紙）；擦馬的布
+- 姿態與脾氣：心虛就去擦馬；想笑就假裝咳嗽
+- 立繪：neutral、smile、surprised
+- 外觀：`a wry medieval cart driver of forty-five, square face with a flat nose and thick eyebrows, dark brown long hair tied back, two-day stubble, brick-red short jacket, leather gloves tucked in his belt, muddy tall boots, a wide hat in one hand with a much-folded paper inside, a horse-wiping cloth over his shoulder`
+
+### 烤串奶奶 `st-lantern-market`
+
+提燈夜市烤串攤的第二代。六十五歲，女，1.58 公尺。
+
+- 臉與髮：紅潤的圓臉，雙下巴，銀灰頭髮梳成高高的髮髻，插一支木籤
+- 衣著：酒紅色布裙，燻黑了邊的圍裙，袖子用帶子綁起來
+- 隨身物：烤肉夾；一支長掃把
+- 姿態與脾氣：愛開玩笑，讓人欠錢也不急；掃地一步也不少
+- 立繪：neutral、smile
+- 外觀：`a jolly medieval night-market grill cook, plump woman of sixty-five, rosy round face with a double chin, silver-grey hair in a high bun held by a wooden skewer, wine-red dress, apron with soot-darkened edges, sleeves tied back with ribbon, iron tongs in one hand, long broom in the other, warm lantern light`
+
+### 凱西 `casey`
+
+烤串攤的小孫女，晚上在街上跳房子。八歲，女，1.25 公尺。
+
+- 臉與髮：心形臉，門牙很大，深紅色辮子一條，辮子上有炭灰
+- 衣著：橄欖綠短裙，過大的圍裙打了兩個結，木底鞋
+- 隨身物：口袋裡一顆藍色扁石頭；一支最短的掃把
+- 姿態與脾氣：發現祕密就壓低聲音；站著也想單腳跳
+- 立繪：neutral、surprised、smile
+- 外觀：`a lively medieval market girl of eight, heart-shaped face, big front teeth, one dark red braid dusted with charcoal, olive green short skirt, oversized apron tied with two knots, wooden clogs, a flat blue stone in her palm, standing on one foot`

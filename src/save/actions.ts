@@ -17,7 +17,8 @@ import { ROOMS, type DragonStage, type RoomSlug, type SaveData, type Subject, ty
 
 export type GameAction =
   /** choice 為題庫原始的選項索引 */
-  | { type: 'answer'; id: string; choice: number }
+  /** drill：學科練習，只記學習紀錄與錯題，不給經驗和金幣 */
+  | { type: 'answer'; id: string; choice: number; drill?: true }
   /** 聽寫：id 為「listen:<劇本>/<節點>」 */
   | { type: 'dictate'; id: string; text: string }
   | { type: 'win'; foe: string }
@@ -176,6 +177,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
         // 現出的數學題每次都不同，記下來只會讓存檔一直變大
         if (!action.id.includes('-gen-')) progress.seen[action.id] = times + 1;
         if (times === 0) { if (action.type === 'dictate') gains.berries = 1; else gains.coins = REWARD.answerCoins; }
+        if (action.type === 'answer' && action.drill) { gains.xp = 0; gains.coins = 0; }
         if (missed >= 0) progress.wrongBook.splice(missed, 1);
       } else if (missed < 0) progress.wrongBook.push(action.id);
       break;

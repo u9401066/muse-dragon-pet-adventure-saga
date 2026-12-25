@@ -20,7 +20,7 @@ test('第七批線索隨地區載入，任務完成原地換圖，封面此時�
     for (const phase of new Set([key, after])) {
       expect(loaded).toContain(phase);
       // 別的地方也用得到的圖（例如世界的痕跡借用），會收進大家共用的包
-      expect([...packs['map-' + q.zone]!, ...packs['map-common']!]).toContain(resolve(SHEETS[phase]!.url));
+      expect([...packs['map-' + q.zone]!, ...packs['map-common']!, ...packs['map-marks']!]).toContain(resolve(SHEETS[phase]!.url));
     }
     if (id === 'lm-cover') {
       expect(SHEETS[key]!.words).toBeUndefined();

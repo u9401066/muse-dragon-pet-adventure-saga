@@ -7,7 +7,7 @@ import '../src/ui/packs-all.ts';
 import { roadTales } from '../src/content/catalog.ts';
 import { traceFiles, itemById, kingdom, quests, zones } from '../src/ui/content.ts';
 import { STATION } from '../src/ui/art-list.ts';
-import { stations } from '../src/ui/realm.ts';
+import { markObject, roadTraces, stations } from '../src/ui/realm.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
@@ -28,10 +28,12 @@ export function artPacks(): Record<string, string[]> {
     const objects = [...z.objects, ...(z.rooms ?? []).flatMap((r) => r.objects), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])];
     for (const key of zoneSheets([...sceneryKeys(z.id), ...objects.flatMap((o) => [o.sprite, bodyOf(o)]), ...(traceFiles.find((f) => f.zone === z.id)?.traces ?? []).flatMap((x) => (x.sprite ? [settle(artOf(x))] : []))])) where.set(key, (where.get(key) ?? new Set()).add(z.id));
   }
+  // 大道旁的痕跡：只有一個鎮用的圖，也收進王國自己的包，走在路上不必下載整個鎮
+  const marks = new Set(zoneSheets(roadTraces.map((t) => bodyOf(markObject(t)))).filter((k) => roadTraces.some((t) => bodyOf(markObject(t)) === k)));
   const camps = new Map(stations.map(s => ['st-' + s.id, 'stations-' + s.region]));
   const pack = new Map<string, string>();
   for (const [key, s] of Object.entries(SHEETS)) {
-    const file = resolve(s!.url), used = where.get(key), name = camps.get(key.replace(/^npc-/, '')) ?? (party.has(key) ? 'map-party' : used?.size === 1 ? `map-${[...used][0]}` : used ? 'map-common' : 'map-rest');
+    const file = resolve(s!.url), used = where.get(key), name = camps.get(key.replace(/^npc-/, '')) ?? (party.has(key) ? 'map-party' : marks.has(key) && (used?.size ?? 0) < 2 ? 'map-marks' : used?.size === 1 ? `map-${[...used][0]}` : used ? 'map-common' : 'map-rest');
     if (file.startsWith(`${root}/map/`) && !(pack.has(file) && pack.get(file) !== 'map-rest')) pack.set(file, name);
   }
   for (const [file, name] of pack) if (!LAND_FILES.includes(file)) put(name, file);
@@ -47,7 +49,7 @@ export function artPacks(): Record<string, string[]> {
       const group = used?.size === 1 ? [...used][0]! : 'common';
       const file = `${root}/${folder}/${f}`, bytes = statSync(file).size;
       const batch = faces.get(group) ?? { part: 1, bytes: 0 };
-      if (batch.bytes + bytes > 1000 * 1024) { batch.part++; batch.bytes = 0; }
+      if (batch.bytes + bytes > 1400 * 1024) { batch.part++; batch.bytes = 0; }
       put(`face-${group}-${batch.part}`, file);
       batch.bytes += bytes;
       faces.set(group, batch);

@@ -202,3 +202,20 @@ img.stone { object-fit: contain; }
 .gauge small { font-variant-numeric: tabular-nums; min-width: 4.4em; text-align: right; }
 .gauges { display: grid; grid-template-columns: 1fr; gap: 0; }
 .powers b small { font-weight: 400; }
+
+/* 手札「任務」：正在跟著的那一件用紅框，其他的收在下面 */
+.tag { flex: none; display: inline-block; margin-right: 8px; padding: 1px 7px; font: 700 14px/1.5 var(--kai); color: #fff6e0; background: var(--red); border-radius: 3px; vertical-align: 2px; } .tag.side { background: #2f5876; }
+.sheet .task { padding: 12px 0; border-bottom: 1px solid #3a281744; } .sheet .task h3 { margin: 0; color: inherit; font-size: 19px; } .task .row { margin-top: 8px; }
+.sheet .task.following { margin-top: 10px; padding: 12px 14px; background: #fff8e4; border: 2px solid var(--red); border-radius: 8px; } .task .over { color: var(--red); font-weight: 700; font-size: 15px; }
+.task .next b { margin-right: 8px; color: var(--red); } .task .go.small { min-height: 46px; padding: 6px 14px; font-size: 18px; }
+.steps { display: flex; align-items: center; gap: 5px; margin: 6px 0; } .steps i { width: 11px; height: 11px; border: 1.5px solid #6b4a26; border-radius: 50%; } .steps i.past { background: #6b4a26; } .steps i.now { background: var(--red); border-color: var(--red); box-shadow: 0 0 0 2px #fff8e4, 0 0 0 3.5px var(--red); } .steps span { margin-left: 6px; font-size: 14px; opacity: .8; }
+.sheet h3.head { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; } h3.head small { font: 600 15px var(--kai); color: #5b4425; }
+.ask-for { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px dotted rgba(75,52,22,.4); } .ask-for small { margin-left: 10px; opacity: .8; }
+details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-height: 44px; padding: .55em 0; } details.done details { margin-left: 12px; }
+.objective .aim { flex: 1; min-width: 0; padding: 0; font: inherit; line-height: 1.35; color: inherit; text-align: left; background: none; border: 0; } .objective .aim b { display: block; } .objective .aim .tag { margin: 0 0 0 8px; font-size: 13px; }
+
+/* 學科練習 */
+.practice .pick { display: grid; grid-template-columns: 3em 1fr; align-items: center; gap: 8px; margin: 10px 0; } .practice .pick > div { display: flex; flex-wrap: wrap; gap: 6px; } .practice .pick button { min-height: 44px; padding: 4px 10px; font-size: 16px; }
+.phone .practice .pick button[aria-pressed=true] { color: #fff6e0; background: #4b2413; border-color: #2c1409; } .practice select { min-height: 46px; width: 100%; padding: 4px 8px; font: 600 17px var(--kai); color: inherit; background: #fffaea; border: 1.5px solid #81562a; border-radius: 6px; }
+.practice .ask-text { font-size: calc(20px * var(--t)); line-height: 1.7; white-space: pre-line; } .practice .figure { display: block; width: 100%; max-height: 260px; object-fit: contain; margin: 8px 0; } .practice .why { margin: 10px 0; padding: 10px 12px; line-height: 1.7; background: #fff8e4; border-left: 4px solid var(--red); } .serial { display: block; margin: 10px 0 4px; font-size: 13px; opacity: .65; overflow-wrap: anywhere; }
+.sheet.practice { z-index: 40; }

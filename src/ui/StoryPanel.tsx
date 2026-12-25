@@ -1,4 +1,5 @@
 /** 劇情：旁白、對話、殘卷與閱讀題、選擇。逐節點走完一段劇本 */
+import { steady } from '../engine/steady.ts';
 import { Plate } from './Plate.tsx';
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { StoryNode } from '../content/schema.ts';
@@ -287,7 +288,7 @@ export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswe
       return (
       <section className="sheet low">
         <h2 className="ask">{node.prompt}</h2>
-        <div className="choices">{node.options.map((o, i) => (
+        <div className="choices">{steady(`${story.id}/${id}`, node.options.length).map((i) => ({ o: node.options[i]!, i })).map(({ o, i }) => (
           <button key={o.text} type="button" className="choice" disabled={tried[i] && !all} onClick={() => { for (const e of o.effects ?? []) { if (e.kind === 'flag') onFlag(e.flag); if (e.kind === 'grade') onGrade(e.grade); } go(o.next, i); }}>{o.text}{tried[i] && !all && <b>試過了</b>}</button>
         ))}</div>
         {back}

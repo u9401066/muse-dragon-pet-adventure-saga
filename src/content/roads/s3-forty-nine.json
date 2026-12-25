@@ -1,0 +1,347 @@
+{
+  "taleId": "s3-forty-nine",
+  "title": "賴床的那一隻",
+  "grade": 3,
+  "region": "three-lamps",
+  "station": "spoonbill-marsh",
+  "curriculum": [
+    "英 Ac-II-3",
+    "數 N-3-7",
+    "自 INb-II-7"
+  ],
+  "status": "published",
+  "note": "蘆葦牆後面，有兩個人在用最小的聲音吵架。",
+  "cast": {
+    "st-spoonbill-marsh": "費南",
+    "lala": "菈菈"
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "你們在蘆葦牆後面坐了好一會兒，才發現旁邊有人。他太安靜了，衣服又和蘆葦一樣黃。他的眼睛貼著牆上的小洞，手指停在一排木珠上。",
+      "en": "You sit behind the tall grass. A man is here, too. He is very quiet.",
+      "listen": "grass",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你也找了一個小洞往外看。淺淺的水裡站滿了白色的大鳥。牠們的嘴又黑又長，前面扁扁的，像一支湯匙。湯匙放進水裡，左邊掃一下，右邊掃一下。",
+      "en": "You look out. You see big white birds in the water. They have long black bills. The bills look like spoons.",
+      "listen": "birds",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "st-spoonbill-marsh",
+      "text": "（很小聲）四十八。",
+      "en": "Forty-eight birds.",
+      "listen": "birds",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "他撥過去一顆木珠，手停住了。再過去一點的小洞前面，坐著一個海民小女孩，膝蓋上放著一張紙。她搖搖頭。“Forty-nine,” 她用氣音說。",
+      "en": "A girl sits next to him. She has some paper. \"No,\" she says. \"Forty-nine.\"",
+      "listen": "paper",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "兩個人又從左邊數到右邊。「四十八。」“Forty-nine.” 再數一次。「四十八。」“Forty-nine.” 這是你聽過最小聲的吵架。",
+      "en": "They count again. \"Forty-eight,\" he says. \"Forty-nine,\" she says. They do not shout.",
+      "listen": "count",
+      "next": "a05b"
+    },
+    "a05b": {
+      "type": "narration",
+      "text": "幼龍也想幫忙。牠把鼻子塞進最低的小洞，看了好一會兒，轉過頭來，用氣音說：「我數到九，然後牠們走來走去，我就忘記誰是誰了。」費南點點頭，好像也有過這種日子。",
+      "en": "The dragon counts, too. One, two, three. But the birds walk and walk. Oh no!",
+      "listen": "walk",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "男人叫費南，女孩叫菈菈。費南指指牆角的提燈：太陽下山以後，海邊每一片沼澤都要用燈光把數字傳出去。一片沼澤，只能傳一個數字。他把簿子推過來，菈菈也把紙推過來。",
+      "en": "The sun is going down. They must send one number. Only one!",
+      "listen": "sun",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "簿子和一張紙",
+      "text": "【費南的數鳥簿】\n規矩一：大家約好同一天，一起數。鳥會飛來飛去，分開來數，有的會數到兩次。\n規矩二：看見湯匙，才撥一顆木珠。\n規矩三：不可以走出蘆葦牆。\n\n第一年　　二十六隻（劃掉）　十五隻\n那年只看顏色。把十一隻白鷺也數進去了。白鷺也是白的，腳也是黑的，嘴卻是尖的。所以才有規矩二。\n第二年　　十九隻\n那年我打了一個噴嚏，鳥全部飛走了，等到半夜才重數。所以才有規矩四：想打噴嚏，咬住袖子。\n第三年　　三十四隻\n有一隻一直看著我這邊。我覺得牠也在數我們。\n\n【菈菈的紙】\nThirty in the water.　（旁邊畫著水波）\nEighteen on the sand.　（旁邊畫著好多小點）\nOne behind the tall grass.　（旁邊畫著三根草）\nIt is sleeping. I can see one black leg.",
+      "glossary": [
+        {
+          "word": "白鷺",
+          "meaning": "一種白色的水鳥，嘴又細又尖。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "s3-forty-nine-p01-1",
+          "level": "retrieve",
+          "prompt": "菈菈在沙地上看見幾隻？",
+          "choices": [
+            "十五隻",
+            "三十隻",
+            "十八隻",
+            "四十八隻"
+          ],
+          "answer": 2,
+          "explanation": "紙上寫著 “Eighteen on the sand.”，沙地上有十八隻。三十隻的是水裡。"
+        },
+        {
+          "id": "s3-forty-nine-p01-2",
+          "level": "infer",
+          "prompt": "費南數的四十八隻，少了菈菈寫的哪一句？",
+          "choices": [
+            "“Thirty in the water.”",
+            "“One behind the tall grass.”",
+            "“Eighteen on the sand.”",
+            "三句都少了一些"
+          ],
+          "answer": 1,
+          "explanation": "水裡三十隻，沙地上十八隻，加起來就是四十八。費南沒有數到的，是高高的草後面那一隻。"
+        },
+        {
+          "id": "s3-forty-nine-p01-3",
+          "level": "infer",
+          "prompt": "第一年的二十六隻，為什麼劃掉了？",
+          "choices": [
+            "裡面有十一隻是白鷺",
+            "那一年的鳥數了兩次",
+            "費南不小心撥錯了木珠",
+            "天氣太冷，鳥都飛走了"
+          ],
+          "answer": 0,
+          "explanation": "簿子上寫：「把十一隻白鷺也數進去了。」二十六減掉十一，正好是十五。"
+        },
+        {
+          "id": "s3-forty-nine-p01-4",
+          "level": "interpret",
+          "prompt": "規矩二本來很好用，今天為什麼不夠用？",
+          "choices": [
+            "今天的鳥比往年多太多",
+            "今天的水太深，看不見嘴",
+            "湯匙鳥今天都躲在水裡",
+            "有一隻把嘴收起來睡覺了"
+          ],
+          "answer": 3,
+          "explanation": "菈菈寫了 “It is sleeping.” 睡著的鳥看不到湯匙，照規矩二，就不能撥木珠。"
+        },
+        {
+          "id": "s3-forty-nine-p01-5",
+          "level": "evaluate",
+          "prompt": "菈菈看見一隻黑色的腳，就算牠是湯匙鳥。這樣夠不夠？",
+          "choices": [
+            "夠，因為湯匙鳥的腳是黑的",
+            "夠，因為菈菈的眼睛比較好",
+            "不夠，因為白鷺的腳也黑",
+            "還不夠，因為牠只有一隻腳"
+          ],
+          "answer": 2,
+          "explanation": "簿子上說，白鷺「也是白的，腳也是黑的」。只看腳分不出來，一定要看見嘴才知道。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你換到最旁邊的小洞。高高的草後面，真的有一團白，圓圓的，像忘了收的枕頭。枕頭底下，只有一隻細細的黑腳。",
+      "en": "You look again. There is something white behind the grass. It has one thin leg.",
+      "listen": "leg",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "lala",
+      "text": "“See? One more.”",
+      "en": "See? One more.",
+      "listen": "more",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "st-spoonbill-marsh",
+      "text": "說不定是白鷺。沒看見湯匙，我不能撥。",
+      "en": "Is it a spoonbill? I can't see a spoon.",
+      "listen": "see",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "choice",
+      "prompt": "天快黑了，數字還沒有定下來。怎麼辦？",
+      "options": [
+        {
+          "text": "丟一顆小石頭，叫牠起來",
+          "next": "x1"
+        },
+        {
+          "text": "悄悄走過去看",
+          "next": "x2"
+        },
+        {
+          "text": "坐在這裡等",
+          "next": "x3"
+        }
+      ]
+    },
+    "x1": {
+      "type": "narration",
+      "text": "你才低下頭找石頭，費南的手掌已經蓋在石頭上。他搖搖頭，指指外面。一隻嚇到了，四十八隻都會飛走。牠們的晚餐才吃到一半。",
+      "en": "He stops you. Be quiet! All the birds will fly away.",
+      "listen": "away",
+      "next": "b04"
+    },
+    "x2": {
+      "type": "narration",
+      "text": "希爾薇按住你的肩膀，指指簿子上的規矩三。蘆葦牆外面，水和泥分不清楚，踩下去不知道有多深。你坐了回來。",
+      "en": "Sylvie stops you. It is not safe out there. You sit down again.",
+      "listen": "stops",
+      "next": "b04"
+    },
+    "x3": {
+      "type": "narration",
+      "text": "你把腿盤好，背靠著牆。費南看了你一眼，把他的坐墊分一半給你。",
+      "en": "You sit and wait. The man gives you half of his seat.",
+      "listen": "wait",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "大家都不說話了。水一圈一圈地盪開。天空從黃色變成粉紅色，白色的鳥也跟著變成粉紅色。風走過蘆葦，沙，停一下，沙。",
+      "en": "You wait. The sky is yellow. Then the sky is pink. The white birds are pink, too.",
+      "listen": "sky",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "菈菈從口袋裡摸出一塊餅，掰成五塊，一人一塊。餅很脆，誰也不敢咬，都含在嘴裡，等它自己變軟。幼龍的下巴靠在你的膝蓋上，眼睛一直沒有離開小洞。",
+      "en": "The girl has a cookie. She makes five pieces. One for you. One for everyone.",
+      "listen": "cookie",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "幼龍的眼皮越來越重，頭一點，一點。菈菈的頭也一點，一點。就在這時候，費南輕輕碰了碰你的手肘。那團白動了一下。",
+      "en": "You are sleepy. The girl is sleepy, too. Look! The white thing moves.",
+      "listen": "moves",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "先伸出另外一隻腳，再抖一抖身體。然後，從翅膀的羽毛底下，慢慢地，慢慢地，抽出一支又黑又長的湯匙。湯匙張開，好像打了一個好大的呵欠。",
+      "en": "One more leg comes out. Then a bill comes out. It is long and black. It is a spoon!",
+      "listen": "comes",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "沒有人歡呼。菈菈用兩隻手摀住嘴巴，眼睛彎彎的。費南的手舉到木珠旁邊，又收回來。他把整個木架輕輕推到菈菈面前。",
+      "en": "The girl is very happy. She does not shout. The man gives her the beads.",
+      "listen": "happy",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "菈菈伸出一根手指，又撥過去一顆。喀。",
+      "en": "She moves one bead. Click!",
+      "listen": "one",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "choice",
+      "prompt": "費南把筆遞給你。四十九後面，還有一小格可以寫字。要寫什麼？",
+      "options": [
+        {
+          "text": "「一隻賴床。」",
+          "next": "x4"
+        },
+        {
+          "text": "“One was sleeping.”",
+          "next": "x5"
+        }
+      ]
+    },
+    "x4": {
+      "type": "narration",
+      "text": "你寫好了。菈菈看不懂「賴床」，你把頭歪到肩膀上，閉起眼睛。她點點頭，在旁邊畫了一個小小的枕頭。",
+      "en": "She cannot read it. You close your eyes. \"Oh!\" She laughs, but not out loud.",
+      "listen": "eyes",
+      "next": "b10"
+    },
+    "x5": {
+      "type": "narration",
+      "text": "你一個字母一個字母寫好。費南念了一遍，想了一下，在旁邊畫了一個小小的枕頭。",
+      "en": "You write it down. The man reads it. He makes a small picture next to it.",
+      "listen": "picture",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "太陽下山了。費南點亮提燈，用木板遮住，放開，再遮住，把數字傳出去。過了一會兒，遠遠的海岸上也有一盞燈亮了，再過去，又一盞。每一盞燈後面，都有人在蘆葦裡坐了一個下午。",
+      "en": "The sun is down. The man lights his lamp. Far away, there is one more lamp. And one more.",
+      "listen": "lamp",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "費南翻回第一頁，在規矩二的後面補了一句：「沒看見，就等一等。」菈菈看著他寫，把剩下的餅屑倒在手心，分給他一半。",
+      "en": "He writes a new rule. \"You can't see the spoon? Then wait.\"",
+      "listen": "new",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "天黑了，你們才站起來。大家的腿都麻了，走路歪歪的，誰也不敢笑出聲音。一直走到大路上，幼龍才拉拉你的衣角。",
+      "en": "It is dark. You walk back to the road. The dragon looks at you.",
+      "listen": "dark",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "現在可以大聲說話了嗎？",
+      "en": "Can I talk now?",
+      "listen": "talk",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "可以了。",
+      "en": "Yes, you can.",
+      "listen": "yes",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "幼龍張開嘴巴，想了好久。「……沒有了。」牠說。",
+      "en": "The dragon opens its mouth. It thinks and thinks. \"No,\" it says.",
+      "listen": "mouth",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "one-sleepyhead",
+      "title": "四十九，一隻賴床",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 8
+        }
+      ]
+    }
+  },
+  "remark": {
+    "title": "數湯匙的日子",
+    "text": "湯匙鳥就是黑面琵鷺。每年秋天，牠們從北方飛來臺灣過冬，隔年春天再飛回去。牠們白天多半站著休息，到了下午四、五點才開始活動，晚上找東西吃。每年冬天，好多地方的人會約好時間，一起數牠們有幾隻：二〇二六年，全世界數到七千七百四十六隻，有四千七百一十九隻在臺灣。費南的燈和木珠是編的，數鳥時不可以嚇到牠們，倒是真的。把嘴塞進羽毛裡休息，是查牠的親戚「皇家琵鷺」查到的。哪一天跟大人去臺南看黑面琵鷺，帶望遠鏡，站遠一點，找找看：有沒有哪一隻，也把湯匙藏起來了？",
+    "sources": [
+      "https://www.bird.org.tw/basicpage/5684",
+      "https://www.taiwan.net.tw/m1.aspx?id=10349&sNo=0001016",
+      "https://nzbirdsonline.org.nz/species/royal-spoonbill",
+      "https://etc.usf.edu/clippix/picture/spoonbill-napping.html"
+    ]
+  }
+}

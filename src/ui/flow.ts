@@ -23,7 +23,7 @@ export type Overlay =
   | { kind: 'evolve'; from: DragonStage; to: DragonStage; look: string; heart: Breath }
   | { kind: 'hearts'; at: Breath | null; won: boolean }
   | { kind: 'part'; part: Part } | { kind: 'closed'; zone: Zone }
-  | { kind: 'shop'; id: string } | { kind: 'forge' } | { kind: 'dictation'; script: string } | { kind: 'settings' } | { kind: 'bag' } | { kind: 'nest' } | { kind: 'book'; tab?: JournalTab } | { kind: 'map' } | { kind: 'town' } | { kind: 'recap' } | { kind: 'posts' } | { kind: 'again'; script: string };
+  | { kind: 'shop'; id: string } | { kind: 'forge' } | { kind: 'dictation'; script: string } | { kind: 'settings' } | { kind: 'bag' } | { kind: 'nest' } | { kind: 'book'; tab?: JournalTab } | { kind: 'map' } | { kind: 'town' } | { kind: 'recap' } | { kind: 'practice' } | { kind: 'posts' } | { kind: 'again'; script: string };
 
 export const rival = (f: Fight) => (f.heart ? heartFoe(f.heart.breath, f.heart.layer, f.heart.won) : f.curse ? curseFoe(f.curse) : foeById(f.foe));
 /** 解咒與試煉：借用失名者的樣子，不算在圖鑑裡 */

@@ -4,7 +4,7 @@ import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { lens } from '../../../assets/maps/expedition/scale.ts';
 import { latLon } from '../../engine/map.ts';
 import { paceOf, sample, SCALE, STROLL, type Pt, type Realm } from '../../engine/realm.ts';
-import { Country, type Tale } from './country.ts';
+import { Country, type Mark, type Tale } from './country.ts';
 import { boots, emit, hold, stick, type PlaceMark, type SpotMark } from './link.ts';
 import type { Art } from './land.ts';
 import { Blank, CYCLE, Pace, Party } from './walker.ts';
@@ -14,7 +14,7 @@ const NAMES: Record<string, string> = { '=': '王國大道', b: '航線', '.': '
 /** 五區與王畿的風：雪、林間的光點、草屑、落葉、海風、花瓣。[顏色, 橫風, 落速, 大小] */
 const AIR: readonly (readonly [number, number, number, number])[] = [[0xffffff, 14, 30, 1.7], [0xf3f28e, 8, -3, 1.4], [0xffebbf, 90, 9, 1.6], [0xdfa346, 40, 13, 1.8], [0xf8f4df, 26, 10, 1.3], [0xfbe3b4, 22, 11, 1.5]];
 
-export interface KingdomInit { realm: Realm; art: Art; at: [number, number]; walked: [number, number][]; places: PlaceMark[]; tales: () => readonly Tale[]; big: number; dpr: number; still: boolean }
+export interface KingdomInit { realm: Realm; art: Art; at: [number, number]; walked: [number, number][]; places: PlaceMark[]; tales: () => readonly Tale[]; /** 大道旁的痕跡 */ marks: readonly Mark[]; big: number; dpr: number; still: boolean }
 
 export class KingdomScene extends Phaser.Scene {
   private d!: KingdomInit;
@@ -29,6 +29,7 @@ export class KingdomScene extends Phaser.Scene {
   private biome = 5;
   private near: PlaceMark | null = null;
   private spot = -1;
+  private mark: string | null = null;
   private tick = 0;
   private stuck = 0;
   private stepped = 0;
@@ -38,14 +39,14 @@ export class KingdomScene extends Phaser.Scene {
   constructor() { super('kingdom'); }
 
   create(data: KingdomInit): void {
-    this.d = data; this.near = null; this.spot = -1; this.path = []; this.greeted.clear(); this.stuck = 0; this.tick = 999;
+    this.d = data; this.near = null; this.spot = -1; this.mark = null; this.path = []; this.greeted.clear(); this.stuck = 0; this.tick = 999;
     const { realm, still } = data, [W, H] = realm.k.size, [x, y] = realm.settle(...data.at), cam = this.cameras.main;
     cam.setBackgroundColor('#22748a').setBounds(0, 0, W * S, H * S);
     const fit = () => cam.setZoom(data.dpr * lens(cam.width / data.dpr, cam.height / data.dpr)); fit();
     this.scale.on('resize', fit); this.events.once('shutdown', () => { this.scale.off('resize', fit); this.path = []; emit('guiding', false); });
     this.party = new Party(this, x * S, y * S, 64, still, data.big);
     this.daylight = new Outdoors(this, still, this.party);
-    this.country = new Country(this, realm, data.art, data.tales, still, data.dpr, this.party);
+    this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party);
     this.shimmer = this.add.graphics().setDepth(-8);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.3).setVisible(false);
@@ -137,6 +138,9 @@ export class KingdomScene extends Phaser.Scene {
     if (found !== this.near) emit('place', (this.near = found));
     const spot = realm.spots.findIndex((s) => Math.hypot(s.at[0] - p.x, s.at[1] - p.y) < 2);
     if (spot !== this.spot) { this.spot = spot; const s = realm.spots[spot]; emit('spot', s ? ({ region: s.region, fork: s.fork } satisfies SpotMark) : null); }
+    let mark: string | null = null, step = 1.5;
+    for (const m of this.d.marks) { const d = Math.hypot(m.at[0] - p.x, m.at[1] - p.y); if (d < step) { step = d; mark = m.id; } }
+    if (mark !== this.mark) emit('mark', (this.mark = mark));
     emit('travel', { ...latLon(realm.k, [p.x, p.y]), terrain: NAMES[ground] ?? '岸邊', at: [p.x, p.y] });
     emit('fps', this.game.loop.actualFps);
   }

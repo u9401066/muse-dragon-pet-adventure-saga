@@ -13,12 +13,15 @@ export function shareOf(zone: Pick<Zone, 'id' | 'story'>, quests: readonly Pick<
   const own = [zone.story, ...quests.filter((q) => q.zone === zone.id).map((q) => q.questId)];
   return own.filter((id) => p.story[id]?.ending).length / own.length;
 }
+/** 全王國的主線走了幾成 */
+export const kingdomShare = (main: readonly string[], p: Progress): number => main.filter((id) => p.story[id]?.ending).length / Math.max(1, main.length);
 /** 第幾階：最後一個達到的門檻。第 0 階是還沒開始 */
 export const stageOf = (file: Pick<TraceFile, 'stages'>, share: number): number => file.stages.reduce((n, s, i) => (share + 1e-9 >= s.share ? i : n), 0);
 
 /** 現在該在場的痕跡，依事情做完的先後排 */
-export function activeTraces(file: TraceFile, p: Progress, stage: number): Trace[] {
-  const order = Object.keys(p.story), when = (t: Trace) => (t.from.startsWith('stage:') ? -1 : order.indexOf(t.from.slice(5)));
+type Mark = Pick<Trace, 'from' | 'ending'>;
+export function activeTraces<T extends Mark>(file: { traces: readonly T[] }, p: Progress, stage: number): T[] {
+  const order = Object.keys(p.story), when = (t: Mark) => (t.from.startsWith('stage:') ? -1 : order.indexOf(t.from.slice(5)));
   return file.traces.filter((t) => (t.from.startsWith('stage:') ? stage >= Number(t.from.slice(6)) : has(p, t.ending ? `${t.from}:${t.ending}` : t.from))).sort((a, b) => when(a) - when(b));
 }
 
