@@ -39,6 +39,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   多格: 'doug', 奧拉: 'orla', 柏塔: 'berta', 娜雅: 'naya', 霍斯: 'horst',
   安格斯: 'angus', 艾德娜: 'edna', 蒙提: 'monty', 狄倫: 'dylan', 歐黛: 'odette',
   維克: 'vick', 露比: 'ruby', 桑德: 'sander', 愛琳: 'aileen', 伊迪絲: 'edith',
+  
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
 /** 沒有這個表情時，依序改用相近的 */
