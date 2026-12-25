@@ -13,14 +13,19 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 1. ✅ 主線插圖第一波 17 張、寒假支線的 13 位人物（含國王退休趴姿）、七地物件、2.5D 大地圖、路上遇敵，全部收下並接進遊戲。路上遇敵預設打開，設定裡可以關（`SPEC.md` §2.11）。
    ✅ `millstone-rebuild` 七地街景、台灣動植物與探索霧也已收下，`towns.patch` 已套用。
-2. **主線插圖第二波**：寒假每一幕剩下的小說頁插圖，照 [`scene-list.md`](scene-list.md) 裡沒有打勾的 `m3-`、`m5-`、`ch-g3-harbor-bowl`、`ch-g5-cliff-line`。同一幕的人物長相、衣服要和已收下的第一張一致。這一波不擋出版，畫好幾張就可以先交。
+2. ✅ **主線插圖第二波**：寒假主線全部收下（`winter-pages`）。
 3. 第二波畫完，接著畫下面的「0.2.0 下學期」。
+
+**同時可以開工的兩包**（和插圖互不影響，請各派一個 subagent）：
+
+- **C17 介面元件**：[`ui-kit.md`](ui-kit.md) 第一批。
+- **C9 物品包 `g5-2`、`g5-3`、`g3-3`**：請**先做材料**。路砧已經能用材料加強裝備（[`forge.md`](forge.md)），但有 13 種對手還不會留下材料：`gate-gargoyle`、`cairn-hound`、`loose-page`、`chest-mimic`、`prow-siren`、`hollow-armor`、`ink-wraith`、`half-thunderbird`、`net-crab`、`bookworm`、`chained-tome`、`lost-courier-horse`、`tankard-imp`，各要一份。再來是雷痕崖、岔路旅店、封印書庫的當地貨，每地至少 3 件。最後補路砧的正式圖 `anvil`（目前是墨線暫用圖）。
 
 ## 0.2.0 下學期：岔路旅店與封印書庫（2026-12-25 開放）
 
 八幕劇本已定稿，現在用暫代圖。照這個順序畫：
 
-1. **新人物 12 位**的立繪與立牌，設定在 [`npc-list.md`](npc-list.md) 第 8 節，搜尋代號：`matty`、`luca`、`ludden`、`linnie`、`flory`、`ansel`、`hannah`、`orlo`、`martin`、`hilda`、`raymond`；`berland` 只在對話出現，不必畫立牌。**`linnie`、`flory`、`ansel` 最先**，戲份最重。
+1. ✅ **新人物 12 位**的立繪、表情與立牌全部收下（`semester-cast`）。
 2. **每幕第一張插圖**，共 8 張：`m3-sign-gone--t01`、`m3-singing-road--t01`、`m3-eighteen-letters--t02`、`m3-what-to-write--d01`、`m5-give-back-my-words--a03`、`m5-thirty-seventh--c03`、`m5-not-one-wrong--t01`、`m5-airing-day--b09`。
 3. **物件**：見 [`map-art-list.md`](map-art-list.md) 的「支線與鎮民故事的物件」最後 26 列。最急的是曬字的繩架 `air-rack`（現在借曬魚架，畫面上有魚）、三級矮梯凳 `not-ladder`、告示庫側門 `notice-door`、換馬亭與信格、石頭羊 `m3sing-sheep`。
 4. 八幕其餘的插圖，見 [`scene-list.md`](scene-list.md) 的「下學期主線」四張表（共 41 張，含上面 8 張）。
@@ -42,6 +47,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | ~~C16 心石試煉~~ | ✅ 五顆心石、五道門、塔底戰場全部收下，已接進龍巢與戰鬥 | — | 完成 |
 | **C9 裝備與物品（長期）** | `g3-1`、`g3-2` 文字與圖 ✅ 全部通過。接著往下做，一次最多同時交四包。見 [`item-plan.md`](item-plan.md) | `src/content/goods/**`、`assets/items/**`、`src/ui/art-list.ts`（自動產生） | 1 |
 | **C11 龍的外觀** | 五種單氣息 ✅ 已接進戰鬥、龍巢與進化圖鑑（圖鑑小卡由你的進化圖裁成）。青年龍以後等內容接近時再畫。`assets/battle/looks/claude.patch` 已套用，請自行移除 | — | 暫停 |
+| **C17 介面元件** | 經驗條、升級、體力條、星星、得到物品、任務橫幅、存檔記號，照 [`ui-kit.md`](ui-kit.md) 分三批。Claude 接資料與音效 | `assets/ui/**` | **1** |
 | ~~C12 大地圖圖章~~ | ✅ 49 張全部收下，已畫進全圖與行走圖 | — | 完成 |
 | ~~C13 地圖圖示與會動的東西~~ | ✅ 30 張全部收下。任務標記、小船、海鷗、烏鴉、羊群、炊煙、鯨尾已接進遊戲 | — | 完成 |
 
