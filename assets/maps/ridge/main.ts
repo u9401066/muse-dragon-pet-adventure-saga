@@ -33,10 +33,8 @@ async function boot() {
   function resize() {
     w = Math.max(1, forest.clientWidth); h = Math.max(1, forest.clientHeight);
     ratio = Math.min(low ? 1 : 1.6, devicePixelRatio, Math.sqrt((low ? 600000 : 1500000) / (w * h)));
-    for (const c of [forest]) {
-      c.width = Math.max(1, Math.round(w * ratio));
-      c.height = Math.max(1, Math.round(h * ratio));
-    }
+    forest.width = Math.max(1, Math.round(w * ratio));
+    forest.height = Math.max(1, Math.round(h * ratio));
     backdrop = new Backdrop(land, surface, low ? .88 : ratio);
     button('quality').textContent = low ? '省電' : '精細';
     request();
@@ -83,7 +81,7 @@ async function boot() {
     }
     last = walking ? now : 0;
     const view = viewpoint(s, w, h, overhead, useFlat);
-    report = { ...backdrop.move(view), images: stage.draw(view, s, dir, walking) };
+    report = { ...backdrop.move(view), images: stage.draw(view, s, dir, walking, low) };
     const p = route.at(s);
     const pct = s / route.length * 1000;
     const m = stageMetres(s), progress = m < 1000 ? m.toFixed(1) + ' 公尺' : (m / 1000).toFixed(2) + ' 公里';
@@ -97,9 +95,10 @@ async function boot() {
     button('back').disabled = endpoint && !walking;
     const action = walking ? '暫停' : !s || s === route.length ? (dir === 1 ? '出發' : '回程') : '繼續走';
     if (button('walk').textContent !== action) button('walk').textContent = action;
+    const seconds = Math.round(route.length / rate / speed);
     if (!stats.hidden) stats.textContent = [
       (useFlat ? '平面後備' : '立體地形') + ' · ' + surface.mode + '　' + (walking && fps ? fps + ' FPS' : walking ? '取樣中' : '已暫停'),
-      '步行全程約 ' + Math.floor(route.length / rate / speed / 60) + ' 分 ' + Math.floor(route.length / rate / speed % 60) + ' 秒',
+      '全程約 ' + (seconds >= 3600 ? Math.floor(seconds / 3600) + ' 小時 ' : '') + Math.floor(seconds / 60 % 60) + ' 分 ' + seconds % 60 + ' 秒',
       '全圖含海域　' + travel.widthKm + ' × ' + travel.heightKm + ' 公里',
       '王國里程　' + mapKm(s).toFixed(2) + ' / ' + travel.roadKm.toFixed(2) + ' 公里',
       '模型距離　' + stageMetres(s).toFixed(1) + ' / ' + travel.roadM.toFixed(1) + ' 公尺',

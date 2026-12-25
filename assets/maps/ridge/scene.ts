@@ -20,8 +20,13 @@ export function viewpoint(s: number, w: number, h: number, overhead: boolean, fl
   return { x, y, z: onMesh(p.x, p.y), w, h, sine, cosine, zoom };
 }
 
-type Instance = Sprite & { z: number };
-function setFoot(p: Sprite): Instance { return { ...p, z: onMesh(p.x, p.y) }; }
+type Instance = Sprite & { z: number; cast: number };
+function setFoot(p: Sprite): Instance {
+  const z = onMesh(p.x, p.y);
+  // 以林冠落影處的坡高修正投影，樹下若為上坡，影子較短。
+  const cast = p.height > 100 ? onMesh(p.x + p.height * .56, p.y + p.height * .34) - z : 0;
+  return { ...p, z, cast };
+}
 function shade() {
   const c = document.createElement('canvas');
   c.width = 128; c.height = 64;
@@ -36,17 +41,29 @@ function shade() {
 /** 角色和景物保留原畫，不隨地面投影壓扁。只有腳點套用高度與鏡頭。 */
 export class Stage {
   private shadow = shade();
+  private masks = new Map<string, HTMLCanvasElement>();
   private cache = new Map<string, Instance[]>();
   private visible: Instance[] = [];
   private last = '';
   constructor(private g: CanvasRenderingContext2D, private images: Images) {
     prepareParty(images);
+    // 低解析樹冠剪影只做一次，不重複讀取畫素或模糊全螢幕。
+    for (const key of ['camphor', 'rainTree', 'cypress', 'fernTree', 'castle', 'millstone']) {
+      const mask = document.createElement('canvas');
+      mask.width = 96; mask.height = 96;
+      const brush = mask.getContext('2d')!;
+      brush.drawImage(images[key]!, 0, 0, 96, 96);
+      brush.globalCompositeOperation = 'source-in';
+      brush.fillStyle = '#181908';
+      brush.fillRect(0, 0, 96, 96);
+      this.masks.set(key, mask);
+    }
   }
 
   private collect(v: View) {
-    const hx = v.w / (2 * v.zoom) + 320, hy = v.h / (2 * v.zoom);
+    const hx = v.w / (2 * v.zoom) + 570, hy = v.h / (2 * v.zoom);
     const l = Math.floor((v.x - hx) / tile), r = Math.floor((v.x + hx) / tile);
-    const t = Math.floor((v.y - (hy + 290) / v.sine) / tile);
+    const t = Math.floor((v.y - (hy + 475) / v.sine) / tile);
     const b = Math.floor((v.y + (hy + 730) / v.sine) / tile);
     const key = [route.expansion, l, r, t, b].join();
     if (this.last === key) return;
@@ -62,16 +79,16 @@ export class Stage {
     this.visible.sort((a, b) => a.y - b.y);
   }
 
-  draw(v: View, s: number, dir: number, walking: boolean) {
+  draw(v: View, s: number, dir: number, walking: boolean, low: boolean) {
     const g = this.g, z = v.zoom, ratio = g.canvas.width / v.w;
     g.setTransform(ratio, 0, 0, g.canvas.height / v.h, 0, 0);
     g.clearRect(0, 0, v.w, v.h);
     this.collect(v);
     const sprites = party(s, dir, walking).map(setFoot);
     for (const p of this.visible) {
-      if (Math.abs(p.x - v.x) > v.w / (2 * z) + p.width / 2) continue;
+      if (Math.abs(p.x - v.x) > v.w / (2 * z) + p.width / 2 + (low ? 0 : p.height * .56)) continue;
       const sy = elevation(v, p.y, p.z);
-      if (sy < -p.height * .07 - 20 || sy > v.h + p.height * z) continue;
+      if (sy < -p.height * (low ? .07 : .45) * z - 20 || sy > v.h + p.height * z) continue;
       sprites.push(p);
     }
     // 依地面南北順序繪製。門檻後退，避免把走在草坡的人當成走進屋裡。
@@ -81,6 +98,16 @@ export class Stage {
       const x = v.w / 2 + (p.x - v.x) * z, y = elevation(v, p.y, p.z), w = p.shadow * z;
       const base = p.key === 'castle' || p.key === 'millstone';
       const h = base ? w * .16 : w * .51;
+      const mask = this.masks.get(p.key);
+      if (mask && !low) {
+        const height = p.height * z;
+        const shadeSlope = Math.max(.065, Math.min(.45, .34 * v.sine - p.cast / p.height * v.cosine));
+        g.save();
+        g.globalAlpha = base ? .18 : .26;
+        g.transform(p.flip ? -1 : 1, 0, -.56, -shadeSlope, x, y);
+        g.drawImage(mask, -p.width * z * .5, -height * .97, p.width * z, height);
+        g.restore();
+      }
       g.drawImage(this.shadow, x - w * .56, y - h * .52, w * 1.15, h);
       if (!base && p.height > 100) {
         g.globalAlpha = .5;
