@@ -2159,7 +2159,7 @@
 - 姿態與脾氣：肩膀縮著，不敢當面說話；觀察很細
 - 關係：和諾拉坐了兩年隔壁；討厭洋蔥
 - 立繪：neutral、surprised、smile
-- 地圖：菜圃左邊，蹲在紫甘藍後面
+- 地圖：菜圃左邊，蹲在紫高麗菜後面
 - 外觀：`a shy twelve-year-old apprentice boy, pointed chin, light brown fringe covering one eyebrow, bright red ears, green scribe apprentice robe with sleeves too long, hiding a damp slip of paper behind his back`
 
 ### 索恩 `thorne`
@@ -2419,7 +2419,7 @@
 - 地圖：現用 `woman`。
 - 外觀：a thin 44-year-old medieval washerwoman, light brown hair loosely tied back with a white strip, a few white strands, pale grey blouse wet to the elbows, dark blue skirt, plain apron, rough red hands, holding a very thin old white cloth, left thumb and forefinger rubbing together, storybook style
 
-### 樹林邊的老太太（就是芮塔）
+### 樹林邊的老奶奶（就是芮塔）
 玩家還不知道名字時的稱呼，立牌與頭像都用芮塔的。
 
 ### 蓋柏 `gabor`
@@ -3467,7 +3467,7 @@
 - 外觀：a soft-spoken 40-year-old medieval woman, oval face, dark brown hair in a loose bun, slightly tired eyes, dusty mauve dress, long white cloth sling, a sleeping two-year-old girl in her arms, storybook style
 
 ### 瑟芙 `seve`
-從三燈灣最外頭（遠燈島對面的沙灘，不是回頭礁）嫁來東岸的女人，五十六歲，女，1.66 公尺。〈送盔甲回家〉。
+從三燈灣最外面（遠燈島對面的沙灘，不是回頭礁）嫁來東岸的女人，五十六歲，女，1.66 公尺。〈送盔甲回家〉。
 - 臉與髮：瘦長的臉，顴骨高，灰了一半的黑髮在腦後紮成一束，眼睛是很淡的灰藍色。
 - 衣著：深藍上衣，袖口繡一道白波浪，灰裙子，圍裙上有湯漬。
 - 隨身物：湯勺；一手抱著一歲的小孫子。

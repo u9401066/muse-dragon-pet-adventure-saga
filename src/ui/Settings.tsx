@@ -39,7 +39,7 @@ export function Settings({ save, state, onSave, act, onGrade, onClose }: { save:
       <h2>設定與學習紀錄</h2>
       <div className="scroll">
         <div className="grow"><h3>存檔</h3><p className="soft">每答一題、每翻一頁都會自動寫進書裡，走路時每 6 秒記一次位置。想放心一點，也可以自己按。</p>
-          <button type="button" className="quiet" disabled={state === 'saving'} onClick={() => void onSave().then((ok) => setDone(ok ? '寫好了。現在關掉也沒關係。' : '還沒存好，會自動再試。請先別關掉。'))}>{state === 'saving' ? '正在寫…' : '立即存檔'}</button>
+          <button type="button" className="quiet" disabled={state === 'saving'} onClick={() => void onSave().then((ok) => setDone(ok ? '寫好了。現在關掉也沒關係。' : '還沒存好，會自動再試。請先不要關掉。'))}>{state === 'saving' ? '正在寫…' : '立即存檔'}</button>
           {done && <p className="note" role="status">{done}</p>}</div>
         <fieldset><legend>字的大小</legend>{SIZES.map(([v, t]) => (
           <label key={v}><input type="radio" name="text" checked={settings.text === v} onChange={() => act({ type: 'text', size: v })} />{t}</label>))}</fieldset>

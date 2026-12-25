@@ -282,7 +282,7 @@
     },
     "c01": {
       "type": "narration",
-      "text": "樓梯一直通到三樓。貝絲把燈交給希爾薇，提醒你們：「上去可以。踩到書的人，明天要替我擦四十二級樓梯。」",
+      "text": "樓梯一直通到三樓。貝絲把燈交給希爾薇，提醒你們：「上去可以。踩到書的人，明天要幫我擦四十二級樓梯。」",
       "en": "The stairs went up to the top floor. Bess said, \"Do not step on the books.\"",
       "next": "t02"
     },
@@ -486,7 +486,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "sad",
-      "text": "少了「不」，意思就完全相反了。信是叫大家別過橋，命令卻變成：橋可以走。收到命令的人，會走上那座危險的橋。",
+      "text": "少了「不」，意思就完全相反了。信是叫大家不要過橋，命令卻變成：橋可以走。收到命令的人，會走上那座危險的橋。",
       "en": "Without \"not,\" it says the bridge is safe. People will walk onto it.",
       "listen": "safe",
       "next": "d03"
@@ -734,7 +734,7 @@
     "g01": {
       "type": "line",
       "speaker": "cyrus",
-      "text": "也好，留在這裡，誰都可以看。……燈別放得太近，舊紙怕熱。",
+      "text": "也好，留在這裡，誰都可以看。……燈不要放得太近，舊紙怕熱。",
       "en": "Good. Do not put the lamp too close. Old paper hates heat.",
       "next": "t06b"
     },

@@ -205,7 +205,7 @@
     "b02": {
       "type": "line",
       "speaker": "hella",
-      "text": "先別打開。比爾，你把每一個桶子都看清楚，寫下來，我們再來比一比。",
+      "text": "先不要打開。比爾，你把每一個桶子都看清楚，寫下來，我們再來比一比。",
       "en": "Don't open them yet. Look carefully, and write it down.",
       "listen": "carefully",
       "next": "b03"
@@ -323,7 +323,7 @@
       "type": "line",
       "speaker": "hella",
       "expr": "determined",
-      "text": "我早上數過，桶子只有三個，所以多出來的第四個就是你。別躲了，出來說清楚。",
+      "text": "我早上數過，桶子只有三個，所以多出來的第四個就是你。不要躲了，出來說清楚。",
       "en": "I counted three this morning, so you must be number four.",
       "listen": "counted",
       "next": "c04"

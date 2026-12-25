@@ -422,7 +422,7 @@
     "c11": {
       "type": "line",
       "speaker": "man",
-      "text": "你們先替我拿上去，我在這裡等。她要是還在生氣，我就把籃子留下，自己回礦場去。",
+      "text": "你們先幫我拿上去，我在這裡等。她要是還在生氣，我就把籃子留下，自己回礦場去。",
       "en": "Please take it to her first. I will wait here. If she is still angry, I will leave the basket and go.",
       "next": "d01"
     },

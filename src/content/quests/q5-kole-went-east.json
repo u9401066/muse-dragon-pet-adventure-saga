@@ -166,7 +166,7 @@
     "a05": {
       "type": "line",
       "speaker": "bart",
-      "text": "每年下第一場雪，我都要下山搬鹽，路上遇到人就問，誰也沒見過他。你們眼睛好，替我找找看。",
+      "text": "每年下第一場雪，我都要下山搬鹽，路上遇到人就問，誰也沒見過他。你們眼睛好，幫我找找看。",
       "en": "Every year, I go down for salt when the first snow falls. I ask everyone, but nobody has seen him.",
       "listen": "falls",
       "next": "a06"
@@ -455,7 +455,7 @@
       "type": "line",
       "speaker": "bart",
       "expr": "gentle",
-      "text": "你們往東走，要是見到寇爾，替我帶一句話，就說湯夠鹹了，叫他回來喝。",
+      "text": "你們往東走，要是見到寇爾，幫我帶一句話，就說湯夠鹹了，叫他回來喝。",
       "en": "If you meet him in the east, please tell him this for me. The soup is salty enough now.",
       "listen": "enough",
       "next": "e04"

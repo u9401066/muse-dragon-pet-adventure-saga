@@ -51,7 +51,7 @@
       "object": "dead-tree",
       "at": "e01",
       "until": "e01i",
-      "objective": "跟著馬的蹄印走，看見石頭羊就向左轉，找到裂開的樹。別跟錯了，旁邊還有靴印和小圓腳印",
+      "objective": "跟著馬的蹄印走，看見石頭羊就向左轉，找到裂開的樹。不要跟錯了，旁邊還有靴印和小圓腳印",
       "trail": {
         "mark": "hoof",
         "way": [
@@ -934,7 +934,7 @@
     },
     "e03": {
       "type": "narration",
-      "text": "「噓。」老樹人說，聲音低低的，要靠近才聽得清楚，「別唱歌，會吵醒它。它才剛睡著。」",
+      "text": "「噓。」老樹人說，聲音低低的，要靠近才聽得清楚，「不要唱歌，會吵醒它。它才剛睡著。」",
       "en": "\"Shh,\" says the old tree. It talks very, very softly. \"Do not sing. It just went to sleep.\"",
       "listen": "sleep",
       "next": "e04"

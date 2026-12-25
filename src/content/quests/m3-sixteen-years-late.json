@@ -700,7 +700,7 @@
     },
     "p02": {
       "type": "passage",
-      "title": "沒有寄的短信",
+      "title": "沒寄出去的那封信",
       "text": "Finn,\nI am not angry.\nYour bed is here.\nLook for our lamp.\nCome when you can.\n\n你一句一句念成洛恩話：芬恩，我沒有生氣。你的床在這裡。找找看我們的燈。能來的時候，就來。\n\n布的背面，還有幾行小字。你也念了出來：\n\n船開走的第三天，我寫了這封信。\n\n七天是送不完的，我早就知道。可是他說七天的時候那麼高興，我就沒有說。\n\n本來要託一條漁船帶進港。打魚的人問，交給誰？我說，交給一個十四歲的男孩。他又問，住在哪一家？我答不出來。\n\n我把布摺好，又打開。「我沒有生氣」這幾個字，他讀了，會不會反而以為我在生氣？寫在布上的話，聽不見聲音，也看不見臉。\n\n那就不寄了。等冬天繞回去，我當面說給他聽。\n\n冬天到了，塔燈沒有亮。沒有人答「進來」，船靠不了岸。",
       "glossary": [
         {
@@ -831,7 +831,7 @@
     "g01": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "請你替我問船長一件事。十六年前那個晚上，有一艘船從東邊來，跟我妹妹說了話，她就急著回家了。船長聽見他們說什麼嗎？",
+      "text": "請你幫我問船長一件事。十六年前那個晚上，有一艘船從東邊來，跟我妹妹說了話，她就急著回家了。船長聽見他們說什麼嗎？",
       "en": "Please ask her. A boat came from the east that night. What did it say to my sister?",
       "next": "g02"
     },
@@ -918,7 +918,7 @@
     },
     "x04": {
       "type": "narration",
-      "text": "他把橘紅色的頭巾綁在床頭，綁的是海民的結，兩個圈，一大一小。“Save my bed.” 替我留著床，我還會回來睡。",
+      "text": "他把橘紅色的頭巾綁在床頭，綁的是海民的結，兩個圈，一大一小。“Save my bed.” 幫我留著床，我還會回來睡。",
       "en": "Finn ties his orange scarf to the bed. Save my bed.",
       "listen": "save",
       "next": "x05"
@@ -1162,7 +1162,7 @@
     "f01": {
       "type": "ending",
       "endingId": "saved-bed",
-      "title": "替我留著床",
+      "title": "幫我留著床",
       "thought": {
         "saw": "芬恩每天晚上划船出去，划到一半又折回來。",
         "guessed": "他遲到了十六年，以為母親一定很生他的氣。",

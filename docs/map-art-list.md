@@ -172,7 +172,7 @@ bun run scripts/maps/draw-kingdom.ts dist/kingdom.svg
 | `prop-ruts` | 384 × 192 | 泥地上的舊車轍 |
 | `prop-wheel` | 256 × 224 | 半埋在土裡的木輪 |
 | `prop-horse` | 512 × 512 | 恢復後的信使馬，背著信袋 |
-| `prop-garden` | 512 × 256 | 紫甘藍菜圃 |
+| `prop-garden` | 512 × 256 | 紫高麗菜菜圃 |
 | `prop-paper-tree` | 512 × 640 | 會漏字的老樹，葉間夾著紙片 |
 | `prop-figurehead` | 256 × 384 | 擱在池邊的船首像 |
 | `in-noticeboard` | 384 × 384 | 掛牆的布告板，釘著紙片，**不寫字** |
@@ -343,7 +343,7 @@ bun run scripts/maps/draw-kingdom.ts dist/kingdom.svg
 | 水邊的老樹人 | `bend-treant`／`bend-treant-awake` | 用現有的圖；若重畫，加上垂到地面的長鬍子（氣根） |
 | 看鳥的長凳 | `quiet-post` | 沒有靠背的木長凳，放一塊寫字板。寬 1.4 公尺 |
 | 裝訂坊前的牌子 | `quiet-sign` | 木牌上畫帽子、長尾巴的藍鳥和繞彎的大箭頭。高 1.2 公尺 |
-| 芙莉的線板 | `flory-sampler` | 掛在牆邊的木線板，纏三種線，線尾全露在外頭。高 0.8 公尺 |
+| 芙莉的線板 | `flory-sampler` | 掛在牆邊的木線板，纏三種線，線尾全露在外面。高 0.8 公尺 |
 | 瓊安 | `th-joan` | 人物；身後一塊補過的油布和一個木箱，箱上排著小字條。人 1.48、油布高 2 公尺 |
 | 圖克 | `th-took` | 人物；身後一匹灰馬拴在樹下。人 1.85 公尺 |
 | 西蒙 | `pw-simon` | 人物，1.45 公尺 |

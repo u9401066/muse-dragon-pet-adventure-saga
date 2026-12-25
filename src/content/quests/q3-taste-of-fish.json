@@ -103,7 +103,7 @@
     "a02": {
       "type": "line",
       "speaker": "sailor",
-      "text": "等一下，這不是給你吃的！我今晚要守鐘，想請你替我保管這條魚乾，保管到天亮。",
+      "text": "等一下，這不是給你吃的！我今晚要守鐘，想請你幫我保管這條魚乾，保管到天亮。",
       "en": "It is not for you. Keep it until morning.",
       "listen": "keep",
       "next": "a03"
@@ -118,7 +118,7 @@
     "a04": {
       "type": "line",
       "speaker": "sailor",
-      "text": "對，就是替我看好它。不可以咬，連邊邊也不可以。",
+      "text": "對，就是幫我看好它。不可以咬，連邊邊也不可以。",
       "en": "No. Not even a little.",
       "next": "a05"
     },

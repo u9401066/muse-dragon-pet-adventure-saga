@@ -573,7 +573,7 @@
     "d13b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "可是您靠風鈴看風，少了一個不會響，不會不方便嗎？",
+      "text": "可是您靠風鈴看風，現在有一個不會響，會不會不方便？",
       "en": "One bell is quiet. Is that hard for you?",
       "next": "d13c"
     },
@@ -1059,7 +1059,7 @@
           ]
         },
         {
-          "text": "寫一張短信，壓在她的杯子底下，等她來看",
+          "text": "寫一張小紙條，壓在她的杯子底下，等她來看",
           "next": "g11",
           "effects": [
             {

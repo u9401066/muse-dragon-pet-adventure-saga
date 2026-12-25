@@ -565,7 +565,7 @@
     "c14": {
       "type": "line",
       "speaker": "finn",
-      "text": "那你們去追那隻鳥，問問牠吧。順便替我跟牠說，The bell is not free! 那顆鈴鐺是要付錢的！",
+      "text": "那你們去追那隻鳥，問問牠吧。順便幫我跟牠說，The bell is not free! 那顆鈴鐺是要付錢的！",
       "next": "d01"
     },
     "d01": {

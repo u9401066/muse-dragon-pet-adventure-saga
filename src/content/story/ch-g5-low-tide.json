@@ -414,7 +414,7 @@
     "d07": {
       "type": "line",
       "speaker": "captain",
-      "text": "我出去看看潮水。“Open it for me, please.” 抽屜……請你們替我打開。",
+      "text": "我出去看看潮水。“Open it for me, please.” 抽屜……請你們幫我打開。",
       "en": "I will go and check the tide. Open it for me, please.",
       "listen": "check",
       "next": "d08"

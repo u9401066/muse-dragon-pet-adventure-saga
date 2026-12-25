@@ -241,7 +241,7 @@
     "c02": {
       "type": "line",
       "speaker": "finn",
-      "text": "“Wait!” 先別走！我找珂拉的時候，走過這條路。走了兩天，前面就沒有路了，山和海都不見了，全是一片白。",
+      "text": "“Wait!” 先不要走！我找珂拉的時候，走過這條路。走了兩天，前面就沒有路了，山和海都不見了，全是一片白。",
       "en": "Wait! I walked on this road for two days. Then I saw only white.",
       "listen": "road",
       "next": "c03"
