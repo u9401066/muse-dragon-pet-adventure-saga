@@ -2744,3 +2744,22 @@
 | `map/traces/paw-card.webp` | 世界的痕跡・大爪印借書證 | 168×170 WebP，透明背景 | 15034 | `617a429e860d9d285b6c84581eef1ba9bac7faba55e220b1a90cd32e3c59347f` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/sheets-in-frame.webp` | 世界的痕跡・十二張紙 | 169×116 WebP，透明背景 | 15612 | `0e6a0800535f072edba7236cc6016f507734bfd1a17dcdb8f184834d8c5e2f1e` | Codex 原創，逐件繪製 SVG 後轉 WebP |
 | `map/traces/thread-tails.webp` | 世界的痕跡・留著線尾的書 | 168×183 WebP，透明背景 | 14466 | `d4b7a928e4a7d3530609ceb7efc376381e5c616b5cbf699d1e05acfd56f65367` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/pen-by-cover.webp` | 世界的痕跡・等在旁邊的筆 | 168×164 WebP，透明背景 | 13868 | `fb562e5627c08881e015decb01b3e50777a80a78e7b2fc7c91e511b20b058339` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/ink-bottles.webp` | 世界的痕跡・重新貼標的墨水 | 168×145 WebP，透明背景 | 14202 | `6c54561474f648a87149d9cbc055a6fd553799d479dc92d87572c7fe96f57b2d` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/box-under-eaves.webp` | 世界的痕跡・屋簷下聽雨的箱子 | 168×167 WebP，透明背景 | 16642 | `95ec2a27934630a65484bcbc9d8f8bbdec30b4d52163fee02f12f0fcf33822c8` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/filled-hole.webp` | 世界的痕跡・填平的樹坑 | 168×167 WebP，透明背景 | 17522 | `bd7633f7f99c6c1fb428b39e49b365326798a00f5b835fd662f417425261ad23` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/jar-open.webp` | 世界的痕跡・沒有蓋子的陶罐 | 168×173 WebP，透明背景 | 12894 | `cbd272d7913b4e7e2069e3464baaa4c314f4a7f2d1e1c209c3c96db9d21c2e59` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/sprout-cup.webp` | 世界的痕跡・杯子裡的麥苗 | 123×201 WebP，透明背景 | 10976 | `44e5a4e7947a8462f5bd9784915095809f59aa95a6ba59d894dc9b6fc6b9d25b` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/hoist-lamp.webp` | 世界的痕跡・掛在絞盤旁的小燈 | 168×165 WebP，透明背景 | 14770 | `eb3b42e3d6c07984d713e88dd19d86a294ef2bb971cac55ad7d61722213ae53a` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/thunder-chick.webp` | 世界的痕跡・小嗝 | 168×194 WebP，透明背景 | 14914 | `42c54fb5fcb93ac759089b332f46d503d5dfe2dc151f80d5b3296ba87f1c499a` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/two-way-sign.webp` | 世界的痕跡・近路和快路 | 168×182 WebP，透明背景 | 11200 | `124756424c85d68e3b4fda3c1807ab7e0227ccb6c7bb6ef39af46ca97cc567cb` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/belly-bag.webp` | 世界的痕跡・圓肚爵士 | 168×137 WebP，透明背景 | 14106 | `42aefe67786135aae338d4f567244d694e4afc151939ba22d99ab5c77e74e15d` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/coin-bowl.webp` | 世界的痕跡・碗裡的銅幣 | 168×135 WebP，透明背景 | 12820 | `85232bba80edcb9cb7f14b9bd5736ef1813cae11e3ff9074e3b1c03662aefaed` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/toy-dragon.webp` | 世界的痕跡・木頭小龍 | 136×201 WebP，透明背景 | 15920 | `3ffc4241c5871ff467fbb2128f2cdee5a7b81b9fc0f9b53bfb6c6fbf72573a39` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/cork-line.webp` | 世界的痕跡・一串軟木 | 326×136 WebP，透明背景 | 22448 | `c073ec8db036f42fb75368f84467d8d4c795ecea9ed77eb791df140b04ca9779` | Codex 原創，逐件繪製 SVG 後轉 WebP |
+| `map/traces/three-spoons.webp` | 世界的痕跡・欄杆上的湯匙 | 168×148 WebP，透明背景 | 12440 | `f4b6dd7b4fb01d24a0e58dd0961cbc2f438ed0559b3e51130b2b328b16513779` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/double-bow-boat.webp` | 世界的痕跡・兩頭都是船頭 | 330×120 WebP，透明背景 | 14994 | `79116d1c2ae22d6b6ce349a6cf3b714030dbab2a4ae6596e671a2a9868ff65b0` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/hat-on-thorn.webp` | 世界的痕跡・抄近路的帽子 | 168×161 WebP，透明背景 | 17162 | `e30e2cc296649aa329a434546fb4e83319fc2a3995a20683a5dc368f764ffa79` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/gloves-nail-single.webp` | 世界的痕跡・掛在牆上的一隻手套 | 122×201 WebP，透明背景 | 10980 | `ba79a30a10c66381347cdbfb0ee4e826ffa5864b85696568b4fa3f9d930c1650` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/iron-pot-drum.webp` | 世界的痕跡・倒扣的鐵鍋和木槌 | 168×136 WebP，透明背景 | 9308 | `dd34221f237782af0428b635815eec1b6a243a4a55113361cc8749f2d2f1f3e1` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/inn-signs-blank.webp` | 世界的痕跡・翻過中間招牌的旅店 | 256×230 WebP，透明背景 | 26282 | `1fd015d471948e1d360efcb83343ff9a35a6799327c047593f47e93d804a154d` | ImageGen 原創，ImageMagick 分切與轉檔 |
