@@ -41,6 +41,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/ui\/(Wayside|realm|world\/country)|src\/engine\/realm|src\/content\/maps\/kingdom|assets\/maps\/wayside\/|tests\/wayside)/, label: '王國大道', tests: ['./tests/wayside.smoke.ts', './tests/realm.smoke.ts'] },
   { pattern: /^src\/ui\/audio/, label: '聲音', tests: ['./tests/audio.smoke.ts'] },
   { pattern: /^data\/[^/]+\.json$/, label: '課綱與 schema', tests: ['./tests/content.smoke.ts'] },
+  { pattern: /^(src\/content\/(narration|story|quests|schema)|src\/ui\/(saga|Tasks|StoryPanel)|tests\/saga)/, label: '主線旁白', tests: ['./tests/saga.smoke.ts'] },
   { pattern: /^(src\/content|assets)\//, label: '內容', tests: ['./tests/content.smoke.ts', './tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts', './tests/reading.smoke.ts'], validateJson: true },
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },

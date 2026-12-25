@@ -229,3 +229,8 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .tree.by-dragon .limb { gap: 22px; } .tree.by-dragon .bud:not(:last-of-type)::after { height: 22px; } .tree.by-dragon { align-content: center; }
 .leaf { padding: 10px 14px; background: #fff8e4; border: 1.5px solid #a47237; border-radius: 8px; } .leaf p { margin: 0; } .leaf strong { font: 700 21px var(--kai); color: var(--red); } .leaf em { font-style: normal; font-weight: 700; } .leaf { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; min-height: 132px; } .leaf .go { min-width: 84px; padding: 8px 10px; } .leaf .go small { display: block; font-size: 13px; } .leaf .note { max-width: 9.5em; }
 .sheet:has(.bud) > .row { display: flex; gap: 10px; } .sheet:has(.bud) > .row button { flex: 1; }
+
+/* 主線旁白 */
+.intro > p:not(.count) { font-size: calc(18px * var(--t)); line-height: 1.75; }
+.still { margin: 10px 0; padding: 10px 12px; border-left: 4px solid var(--red); background: var(--deep); } .still b { display: block; color: var(--red); font-size: 15px; }
+.saga article { padding: 8px 0; border-bottom: 1px solid #3a281722; } .saga h3 { margin: 0; font-size: 17px; }

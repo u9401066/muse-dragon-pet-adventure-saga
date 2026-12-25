@@ -3,7 +3,7 @@ import { watchMedia } from '../../assets/runtime/monitor.ts';
 import { sun } from '../../assets/map/daylight/sun.ts';
 import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
 import { Challenge } from '../../assets/battle/encounters/Challenge.tsx';
-import { RoadWatch } from '../../assets/battle/encounters/road.ts';
+import { type Encounter, RoadWatch } from '../../assets/battle/encounters/road.ts';
 import { QuestBanner, SaveMark } from '../../assets/ui/kit.tsx';
 import { RoadEncounter } from '../../assets/battle/encounters/RoadEncounter.tsx';
 import { REGALIA } from '../../assets/battle/worn/regalia.ts';
@@ -119,6 +119,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   /** 腳邊的路邊故事 */
   const [beside, setBeside] = useState<SpotMark | null>(null);
   const [wayside, setWayside] = useState<string | null>(null);
+  /** 路旁冒出來的影子，要按了才會開始喚名 */
+  const [shadow, setShadow] = useState<Encounter | null>(null), shadowAt = useRef<readonly [number, number] | null>(null);
   /** 在全圖上點的地方：地圖收起來就沿路走過去 */
   const bound = useRef<readonly [number, number] | null>(null);
   useEffect(() => watchMedia(fps), [fps]);
@@ -137,7 +139,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         setTravel(t); at.current = t.at;
         if (spot.current === 'kingdom' && !hold.on && !document.hidden && book.current?.save.settings.encounters) {
           const encounter = road.current?.advance(t.at, realm().ground(...t.at), stops, book.current.save, foes, performance.now());
-          if (encounter) setOverlay(active => active ?? { kind: 'road', encounter });
+          // 只在路旁冒出按鈕，不打斷走路；不理牠，再走一小段就不見了
+          if (encounter) { shadowAt.current = t.at; setShadow(encounter); tell(encounter.lead); }
+          else if (shadowAt.current && Math.hypot(t.at[0] - shadowAt.current[0], t.at[1] - shadowAt.current[1]) > 16) { shadowAt.current = null; setShadow(null); }
         }
         const last = walked.current.at(-1);
         if (last && Math.hypot(last[0] - t.at[0], last[1] - t.at[1]) <= 12) return;
@@ -179,7 +183,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     if (spot.current === 'zone') marker.current();
     road.current?.arrive(at.current);
     world!.kingdom({ realm: realm(), art: land.current, at: at.current, walked: walked.current, places: stops, tales: () => talesIn(book.current!.save.progress), marks: [...marksIn(book.current!.save.progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), ...views], big: big() });
-    setNear(null); setBeside(null); setWayside(null); setPlace(null); setOverlay(null); setWhere('kingdom');
+    setNear(null); setBeside(null); setWayside(null); setShadow(null); setPlace(null); setOverlay(null); setWhere('kingdom');
   };
   const view = (z: Zone) => remember(viewOf(z, book.current!.save.progress), book.current!.save.progress), completed = () => completedOf(book.current!.save.progress);
   const looks = (z: Zone) => objectsOf(view(z)).map((e) => `${e.id}${e.sprite}${e.at}${e.left?.map((t) => t.id) ?? ''}`).join() + '/' + completed().join();
@@ -365,6 +369,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {free && where === 'zone' && !guiding && near && (
         <button type="button" className="act" onClick={touch}>{near.kind === 'gate' ? near.label : near.kind === 'npc' ? `和${near.name}說話` : near.kind === 'foe' ? `靠近${near.name}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${near.name}`}</button>
       )}
+      {free && where === 'kingdom' && shadow && <button type="button" className="act up" onClick={() => { const encounter = shadow; shadowAt.current = null; setShadow(null); setOverlay({ kind: 'road', encounter }); }}>看看{shadow.foe.name}的影子</button>}
       {free && where === 'kingdom' && !guiding && wayside && (() => { const v = waysides.find((e) => e.id === wayside); if (v) return <button type="button" className="act" onClick={() => { sound.play('page'); setOverlay({ kind: 'wayside', id: v.id }); }}>看看{v.name}</button>; const t = roadTraces.find((e) => e.id === wayside)!; return <button type="button" className="act" onClick={() => { sound.play('page'); setOverlay({ kind: 'talk', o: markObject(t), line: 0 }); }}>{t.kind === 'npc' ? `和${t.name}說話` : `看看${t.name}`}</button>; })()}
       {free && where === 'kingdom' && !(wayside && !guiding) && camp && campTale && save && <button type="button" className="act" onClick={() => ready(() => needPacks(roadPacks(camp.region)), () => { marker.current(); setOverlay(resume(campTale.id)); })}>{save.progress.story[campTale.id]?.at ? '接著往下看' : '過去看看'}</button>}
       {free && where === 'kingdom' && !(wayside && !guiding) && camp && !campTale && save && <button type="button" className="act" onClick={() => {
@@ -391,8 +396,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           onAt={(id, turns) => keep(o.script, id, undefined, turns)} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)}
           onBattle={(f, next, turns) => fight({ foe: f, object: null, next, script: o.script, turns })} onFlag={(flag) => act({ type: 'flag', flag })} onGrade={regrade}
           onStop={(turns) => { const { quest } = scriptOf(o.script); if (quest) tell(quest.title, stand(o.script).beat === 0 ? 'accepted' : 'progress'); keep(o.script, null, stand(o.script).beat + 1, turns); if (quest && quest.thread !== 'main') act({ type: 'track', quest: o.script }); setOverlay(null); redress(); }}
-          onEnding={(ending) => {
-            const script = scriptOf(o.script), test = save.settings.voice && heardIn(script).some((h) => voice.canSay(h.key));
+          hear={save.settings.voice && heardIn(scriptOf(o.script)).some((h) => voice.canSay(h.key))}
+          onEnding={(ending, test) => {
+            const script = scriptOf(o.script);
             const before = townOf(zone, save.progress), { gains } = act({ type: 'ending', chapter: o.script, ending }), after = townOf(zone, book.current!.save.progress);
             const left = after?.traces.filter((t) => t.name && !before?.traces.includes(t)) ?? [];
             if (left.length) setTimeout(() => tell(after!.stage > before!.stage ? after!.text : `${zone.name}有些地方不一樣了，會閃的就是`), 3600);

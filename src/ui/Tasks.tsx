@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react';
 import type { SaveData } from '../save/types.ts';
 import { boardOf, type Task } from './aims.ts';
+import { actNote, actTitle, told } from './saga.ts';
 import { chapterTitle, quests } from './content.ts';
 
 /** 帶路：side 是要跟著的委託，null 表示回到主線 */
@@ -11,7 +12,7 @@ const Steps = ({ t }: { t: Task }) => <p className="steps" aria-label={`第 ${t.
 const Tag = ({ t }: { t: Task }) => <span className={t.giver ? 'tag side' : 'tag'}>{t.giver ? '委託' : '主線'}</span>;
 
 export function Tasks({ save, here, onLead, reread, listen }: { save: SaveData; here: string; onLead: Lead; reread: (id: string) => ReactNode; listen: (id: string) => ReactNode }) {
-  const b = boardOf(save, here), { now, main } = b;
+  const b = boardOf(save, here), { now, main } = b, past = told(save.progress);
   const lead = (t: Task) => onLead(t, t.giver ? t.id : null);
   const where = (t: Task) => `${t.zone === here ? '就在這裡' : t.place}${t.giver ? `，${t.giver}` : ''}`;
   return <>
@@ -19,12 +20,17 @@ export function Tasks({ save, here, onLead, reread, listen }: { save: SaveData; 
       <p className="over">現在正在做</p>
       <h3><Tag t={now} />{now.title}</h3>
       <p className="soft">{where(now)}</p>
+      {actNote(now.id)?.before && <p className="why">{actNote(now.id)!.before}</p>}
       {now.next && <p className="next"><b>下一步</b>{now.next}</p>}
       <Steps t={now} />
       <div className="row"><button type="button" className="go small" onClick={() => lead(now)}>{now.zone !== here ? `往${now.place}走` : now.object ? '帶我去' : '自己去找'}</button></div>
       {now.zone === here && !now.object && <p className="soft">這一步要靠自己找線索，地圖上不會標出來。</p>}
       {reread(now.id)}
     </article> : <p>適合你程度的主線都走完了。下面還有人在等你。</p>}
+
+    {past.length > 0 && <details className="done saga"><summary><b>故事說到哪裡了</b>　{past.length} 幕</summary>
+      {past.map((a) => <article key={a.id}><h3>{actTitle(a.id)}</h3><p>{a.after}</p></article>)}
+      <p className="still"><b>還不知道的事</b>{past.at(-1)!.still}</p></details>}
 
     {b.following && main && <article className="task"><h3><Tag t={main} />{main.title}</h3><p className="soft">{where(main)}</p><p>{main.next}</p>
       <button type="button" className="quiet small" onClick={() => onLead(main, null)}>先做主線</button></article>}

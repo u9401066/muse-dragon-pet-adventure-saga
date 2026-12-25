@@ -34,9 +34,9 @@ export const catalogIndex = (): string => {
   const lamps = towns.filter(({ z }) => towns.filter((o) => o.z.grade === z.grade && o.z.term === z.term).reduce((n, o) => n + o.acts.length, 0) === ACTS)
     .map(({ z, acts }) => row({ grade: z.grade, zone: z.id, acts: acts.map((a) => ({ id: a.chapterId ?? a.questId, endings: Object.values(a.nodes ?? {}).filter((n) => n.type === 'ending').map((n) => n.endingId) })) })).join('');
   const chapters = stories.map((s) => row({ id: s.chapterId, title: s.title })).join('');
-  const quests = live.map((q) => row({ id: q.questId, zone: q.zone })).join('');
+  const quests = live.map((q) => row({ id: q.questId, zone: q.zone, ...(q.thread === 'main' ? { title: q.title } : {}) })).join('');
   const tales = jsons('src/content/roads').filter((t) => t.status === 'published').map((t) => row({ id: t.taleId, title: t.title, region: t.region, ...(t.station ? { station: t.station } : { stop: t.stop }), grade: t.grade, note: t.note, ...(t.needs ? { needs: t.needs } : {}) })).join('');
-  return `/** 自動產生，請勿手改：bun run content */\nexport const lamps: readonly { grade: number; zone: string; acts: { id: string; endings: string[] }[] }[] = [\n${lamps}];\nexport const chapters: readonly { id: string; title: string }[] = [\n${chapters}];\nexport const questZones: readonly { id: string; zone: string }[] = [\n${quests}];\n/** 長路上的路邊故事：在哪一條路的第幾個路口 */\nexport const roadTales: readonly { id: string; title: string; region: string; stop?: number; station?: string; grade: number; note: string; needs?: readonly string[] }[] = [\n${tales}];\n`;
+  return `/** 自動產生，請勿手改：bun run content */\nexport const lamps: readonly { grade: number; zone: string; acts: { id: string; endings: string[] }[] }[] = [\n${lamps}];\nexport const chapters: readonly { id: string; title: string }[] = [\n${chapters}];\nexport const questZones: readonly { id: string; zone: string; /** 只有主線 */ title?: string }[] = [\n${quests}];\n/** 長路上的路邊故事：在哪一條路的第幾個路口 */\nexport const roadTales: readonly { id: string; title: string; region: string; stop?: number; station?: string; grade: number; note: string; needs?: readonly string[] }[] = [\n${tales}];\n`;
 };
 /** 分包：每個地區一包（主線＋支線），每個年級一包（題庫＋書庫＋聽過的海語） */
 export const packsOf = (): Record<string, Pack> => {

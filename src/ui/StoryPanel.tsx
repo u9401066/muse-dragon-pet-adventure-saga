@@ -1,4 +1,5 @@
 /** 劇情：旁白、對話、殘卷與閱讀題、選擇。逐節點走完一段劇本 */
+import { actNote, actTitle } from './saga.ts';
 import { steady } from '../engine/steady.ts';
 import { DialogueImages, upcoming } from '../../assets/runtime/dialogue.ts';
 import { Plate } from './Plate.tsx';
@@ -262,8 +263,8 @@ export function Mend({ node, onDone }: { node: Extract<StoryNode, { type: 'mend'
   );
 }
 
-export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswer, onBattle, onFlag, onGrade, onStop, onEnding }: {
-  story: Script; /** 結局按鈕上的地名 */ place: string;
+export function StoryPanel({ story, place, hear, at, until, holds, told, onAt, onAnswer, onBattle, onFlag, onGrade, onStop, onEnding }: {
+  story: Script; /** 結局按鈕上的地名 */ place: string; /** 這一篇有海語可以聽寫 */ hear: boolean;
   at: string; until?: string | undefined;
   /** 旗標是否成立，分岔時查詢 */
   holds: (flag: string) => boolean;
@@ -271,8 +272,10 @@ export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswe
   told: () => Told[];
   /** 走到新的節點，供存檔記住位置；turns 是這一步經過的岔路 */
   onAt: (id: string, turns: readonly string[]) => void; onAnswer: (id: string, choice: number) => void;
-  onBattle: (foe: string, next: string, turns: readonly string[]) => void; onFlag: (flag: string) => void; onGrade: (grade: 3 | 5) => void; onStop: (turns: readonly string[]) => void; onEnding: (id: string) => void;
+  onBattle: (foe: string, next: string, turns: readonly string[]) => void; onFlag: (flag: string) => void; onGrade: (grade: 3 | 5) => void; onStop: (turns: readonly string[]) => void; onEnding: (id: string, dictate: boolean) => void;
 }) {
+  /** 主線每一幕開始前的前情，只在第一次開始時出現 */
+  const act = actNote(story.id), [intro, setIntro] = useState(() => (told().length === 0 ? act?.before : undefined));
   /** 還沒存進存檔的岔路。和位置一起存，中途離開也不會重複記 */
   const turns = useRef<string[]>([]);
   const spend = () => turns.current.splice(0);
@@ -291,6 +294,7 @@ export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswe
   // 剛開口的第一句沒有前文可看
   const onBack = told().length > 1 ? () => { voice.stop(); setPast(told()); } : undefined;
   const back = onBack && <button type="button" className="quiet" onClick={onBack}>往回看</button>;
+  if (intro) return <section className="sheet low intro"><p className="count">說到這裡</p><h2>{actTitle(story.id)}</h2><p>{intro}</p><button type="button" className="go" onClick={() => setIntro(undefined)}>開始</button></section>;
   const page = show();
   return <>{page}{past && <Retelling story={story} told={past} latest done="接著讀" onClose={() => setPast(null)} />}</>;
   function show() {
@@ -321,7 +325,9 @@ export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswe
         {node.thought && <Thought of={node.thought} />}
         {remark && <Remark of={remark} />}
         {story.quest?.remembers && <p><b>想起來的人：{story.quest.remembers.name}</b><br />{story.quest.remembers.note}</p>}
-        <button type="button" className="go" onClick={() => onEnding(node.endingId)}>{story.quest || story.tale ? '記進手札' : `看看${place}`}</button></section>
+        {act && <p className="still"><b>還不知道的事</b>{act.still}</p>}
+        {hear && <button type="button" className="quiet" onClick={() => onEnding(node.endingId, true)}>先聽寫幾句海語</button>}
+        <button type="button" className="go" onClick={() => onEnding(node.endingId, false)}>{story.quest || story.tale ? '記進手札' : `看看${place}`}</button></section>
     );
     default: return null;
   }

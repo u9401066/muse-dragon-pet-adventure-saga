@@ -807,3 +807,8 @@ export const heartFileSchema = z.object({ hearts: z.array(z.object({
   layers: z.tuple([layer, layer, layer]), /** 進化時吃下它 */ swallow: z.string().min(1),
 })).length(5) });
 export type Heart = z.infer<typeof heartFileSchema>['hearts'][number];
+
+/** 主線旁白：每一幕開始前的前情、走完後的摘要、還沒解開的問題（docs/story-plan.md「旁白」）。序章沒有前情 */
+const actNoteSchema = z.object({ before: z.string().min(40).max(140).optional(), after: z.string().min(30).max(140), still: z.string().min(6).max(44) }).strict();
+export const narrationFileSchema = z.object({ acts: z.record(z.string().min(1), actNoteSchema) }).strict();
+export type ActNote = z.infer<typeof actNoteSchema>;
