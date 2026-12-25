@@ -46,7 +46,31 @@ const who = (a: string, b: string, x: number, y: number): (string | number)[] =>
 const SEASON = '日一二三四五六';
 const spot = (p: string, re: RegExp, v: number[], max: RegExp): string => names(p, re)[max.test(p) ? most(v) : least(v)]!;
 
+/** 直式逐位算，不進位也不退位 */
+const column = (a: number, b: number, f: (x: number, y: number) => number): number => {
+  const [x, y] = [a, b].map((n) => [...String(n).padStart(4, '0')].map(Number)) as [number[], number[]];
+  return Number(x.map((d, i) => f(d, y[i]!)).join(''));
+};
+const nought = (n: number): number => Number([...String(n)].filter((c) => c !== '0').join(''));
+/** 同一個量用哪個單位寫才會是這個數 */
+const relabel = (p: string, size: Record<string, number>): string => {
+  const names = Object.keys(size).sort((a, b) => b.length - a.length).join('|'), m = new RegExp(`([\\d.]+) (${names})(?![升尺]).*寫 (\\d+)|([\\d.]+) (${names})，.*刻著 ([\\d.]+)`).exec(p)!;
+  const [n, from, y] = m[1] ? [m[1], m[2]!, m[3]] : [m[4], m[5]!, m[6]], hit = Object.keys(size).filter((u) => same((Number(n) * size[from]!) / size[u]!, Number(y)));
+  expect([p, hit.length]).toEqual([p, 1]);
+  return hit[0]!;
+};
+
 const GRADE3: Record<string, [RegExp, Solve][]> = {
+  lost: [
+    [/「進位」.*會算成/, (n) => column(n.at(-2)!, n.at(-1)!, (x, y) => (x + y) % 10)],
+    [/「進位」.*少多少/, (n) => { const [a, b] = n.slice(-2) as [number, number]; return a + b - column(a, b, (x, y) => (x + y) % 10); }],
+    [/「退位」/, ([a, b]) => column(a!, b!, (x, y) => Math.abs(x - y))],
+    [/會變成多少/, (n) => nought(n[1]!)],
+    [/只剩/, ([, a, b, lo, hi]) => { const hit: number[] = []; for (let v = 1000; v < 10000; v++) if (nought(v) === a! * 10 + b! && v > lo! && v < hi!) hit.push(v); expect(hit).toHaveLength(1); return hit[0]!; }],
+    [/「單位」/, (_, p) => (/重/.test(p) ? relabel(p, { 公斤: 1000, 公克: 1 }) : /羊奶/.test(p) ? relabel(p, { 公升: 1000, 毫升: 1 }) : /長/.test(p) ? relabel(p, { 公尺: 1000, 公分: 10, 毫米: 1 }) : relabel(p, { 天: 86400, 小時: 3600, 分鐘: 60, 秒: 1 }))],
+    [/「餘數」/, ([a, k]) => a! % k!],
+    [/價牌/, ([, p, , k]) => (p! - nought(p!)) * k!],
+  ],
   add: [
     [/^\d+ \+ |合起來是多少|^比 .* 多 |送進|一共用了幾塊|一共走了幾步/, ([a, b]) => a! + b!],
     [/今年醃了/, ([a, b]) => a! + b!],
@@ -215,6 +239,16 @@ const DAY = ['第一天', '第二天', '第三天', '第四天', '第五天'];
 const factorCount = (n: number, ok: (x: number) => boolean = () => true): number => count(1, n, (x) => n % x === 0 && ok(x));
 
 const GRADE5: Record<string, [RegExp, Solve][]> = {
+  lost: [
+    [/變成 .*會算成多少/, (_, p) => calc(/變成 (.*?)，/.exec(p)![1]!)],
+    [/幾倍/, ([a, b, x, y]) => (x! * y!) / (a! * b!)],
+    [/原來的積/, (n) => n.at(-2)! * n.at(-1)!],
+    [/多多少/, (_, p) => { const [, a, b] = /。(.*?) 變成 (.*?)，/.exec(p)!; return calc(b!) - calc(a!); }],
+    [/「單位」/, (_, p) => (/石材/.test(p) ? relabel(p, { 公噸: 1000, 公斤: 1, 公克: 0.001 }) : relabel(p, { 平方公里: 1_000_000, 公頃: 10_000, 公畝: 100, 平方公尺: 1 }))],
+    [/「通分」/, (_, p) => { const [a, b, c, d] = [...p.matchAll(/(\d+)\/(\d+)/g)].flatMap((m) => [Number(m[1]), Number(m[2])]) as [number, number, number, number]; return a / b + c / d - (a + c) / (b + d); }],
+    [/麥子/, ([v, a, k]) => a! * k! - v! * k!],
+    [/括號原來在哪裡/, (n) => `算式:${n.at(-1)}`],
+  ],
   factor: [
     [/哪一個數是/, ([n]) => `因數:${n}`],
     [/因數一共/, ([n]) => factorCount(n!)],
