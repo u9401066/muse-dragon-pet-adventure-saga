@@ -525,3 +525,19 @@
 | `scenes/ch-g3-harbor-bowl--y01.webp` | 第五只碗・棧橋的熱湯 | 1080x720 WebP | 219100 | `dfb5d9c93af89c6b717fd3bb041ae29ab0227ae7c6904b5ec91308cba7372327` | ImageGen、ImageMagick，依三燈港章回與人物設定稿，希爾薇與安諾抬湯鍋，蒂莉捧五碗隨漢克和瑪莎走向木箱，海上一點船燈，墨線水彩淡入羊皮紙 |
 | `scenes/ch-g3-harbor-bowl--n05.webp` | 第五只碗・靠門的空凳 | 1080x720 WebP | 196956 | `c535a896711518ade7bdc9c800c642fd2d4aaed485bbcf1b6e13225ed8c1750f` | ImageGen、ImageMagick，依三燈港章回與人物設定稿，瑪莎、蒂莉、漢克和安諾各吃一碗湯，靠門空凳前的第五只碗還冒熱氣，墨線水彩淡入羊皮紙 |
 | `scenes/ch-g3-harbor-bowl--t03.webp` | 第五只碗・遲來的帆布信 | 1080x720 WebP | 199464 | `c0eddc91ae147cb86cd56be9c1dbf53024bb650bc499729c7c56b2e88c96f508` | ImageGen、ImageMagick，依三燈港章回與人物設定稿，瑪莎指尖觸到帆布的鹽漬，芬恩低頭站在門口，蒂莉比著辮子，安諾扶椅，墨線水彩淡入羊皮紙 |
+| `avatars/ada.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 13240 | `64abe678137029465eb598f59f9426fdd17a6f1c55e86535f669ebf92cb427b0` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/anno.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 13470 | `1db9eed47e12ca4b23e1d9b6f5ee18bbdce95d99847d2d2a70209e5e8c87a60e` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/cairn-man.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 15264 | `843d621ad0e6e6381bed0f4e236a37b101264fd83a442acb94fadf2ab486002b` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/cian-boy.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 12898 | `e1734946c1d95a463bd009ebd27ddded24fed4c8ce1b5dfac312789c8c7957f9` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/cian.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 12200 | `6e026f203ef98a9a4075376265d32c834c2f3a23c36ab8efd9ad7e40e2e892f6` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/clerk.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 16524 | `374648410a7c089b712a8dd6afde05e1065523b63bf2327226a1c3bafeaf8b80` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/cora.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 15286 | `e88a62e3aec31aba29c4cd79566954a957ba2eb37f13110e5ad20f1aa6925cbc` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/dugan.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 13652 | `81e517473b489093155501af7a460b6093256d86784f8538e9e18f8be4672172` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/elaine.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 15808 | `52401f953334a93b4c1e3bdcf46c4ad95de583247d26f33051844820295b3b16` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/finn.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 16846 | `3368d9a7d118d9e82d7957ef92b498ccf3220fae5d89df07e7c691ced2d18b70` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/kober.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 15090 | `b8be3e26a3cbbc643bbefbd14d756a0a7f258ff5df948b068dad1a9a39a86294` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/martha.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 14574 | `c5d797e2e61eb63fadc8bc7567b00a7b685772a72a93f70b920f1c55b86ee4dd` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/salt-peddler.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 15028 | `aeb133a247c7c379c44fcc67bfe30026f06952c1fd7dba8c91376becda2b5087` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/shepherd.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 15712 | `091ef9f488a04ca8756091db5ab0a710f959a8a501eb1f3d16e2bc0f1cf539bf` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/shipwright.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 15384 | `52aea23a2feee9cf1375bc2c48ddc725505341dc66fcfd5d033762d3af6e2225` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
+| `avatars/torben.webp` | 對話頭像・沿用人物設定肖像 | 256x256 WebP | 13952 | `2748847866a2d4ebbbe096b9ba3431c16da949ce0c5ff7c6c669fa352c2b4b5c` | 由同代號的 ImageGen 定稿 assets/ref/npc-*.webp 擷取正方形胸像，保留羊皮紙底與原人物服裝 |
