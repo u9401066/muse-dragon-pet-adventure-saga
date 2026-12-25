@@ -2108,3 +2108,6 @@
 | `foes/lost-goose-blank.webp` | 雁歸驛・忘了送信的銅雁（失名） | 1024×1024 WebP | 141280 | `d468758c465fe8789913e9b23c8104143840c203fb3c57eb7b720ca515892052` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。青銅雁，一翼生綠鏽，一翼只剩墨線，腳上綁著信卷 |
 | `foes/lost-goose-charge.webp` | 雁歸驛・忘了送信的銅雁（蓄力） | 1024×1024 WebP | 145162 | `d5c97ca68024f730a6531fcbbeb948fca8d6fa3f4126f7dfcaf5b2d42f16a6e1` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。雙翼全張，銅羽豎起 |
 | `foes/lost-goose-restored.webp` | 雁歸驛・忘了送信的銅雁（復名） | 1024×1024 WebP | 138550 | `a9c55c1adf0c04012e99a8badae0bffbc368be553f5b450bd482db3ce4dd1a9f` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。展翅朝東，信卷不見了，只剩一截繩子 |
+| `foes/stele-turtle-blank.webp` | 雁歸驛・背錯碑的石龜（失名） | 1024×1024 WebP | 148098 | `ade6b6f2abe564c9f989a29035a4b2ff2f5a89ef0fdbd116f4e686c17f13bd5f` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。石龜背上立著直碑，碑面有一行只剩刮痕，後腳是墨線 |
+| `foes/stele-turtle-charge.webp` | 雁歸驛・背錯碑的石龜（蓄力） | 1024×1024 WebP | 149558 | `b5fb9bcd00e58d9827fa49a31451c58f0fff5f9c9e7ed6fc6d998495558683b0` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。四腳撐高，石碑向前傾 |
+| `foes/stele-turtle-restored.webp` | 雁歸驛・背錯碑的石龜（復名） | 1024×1024 WebP | 148182 | `6aa88400b5259704dbc4a57b0f8c9448ef6102625d3074b34b9d10dd5c5e078f` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。安穩趴著，碑面完整，一隻銅雁停在碑頂 |
