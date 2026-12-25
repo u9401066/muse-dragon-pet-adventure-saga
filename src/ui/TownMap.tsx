@@ -1,3 +1,5 @@
+import { FieldBook, finds } from '../../assets/map/atlas/FieldBook.tsx';
+import '../../assets/map/atlas/field.css';
 /** 城鎮地圖：右上角的羊皮紙小圖，點開看全鎮（docs/small-map.md）。只畫走過的地方 */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Zone } from '../content/schema.ts';
@@ -89,13 +91,16 @@ export function MiniMap({ zone, points, pins, onTrace, onOpen }: { zone: Zone; p
 export function TownMap({ zone, points, pins, here, onGo, onRealm, onClose }: { zone: Zone; points: Points; pins: readonly Pin[]; here: readonly [number, number]; onGo: (id: string) => void; /** 換看王國全圖；序章還不能出城時沒有 */ onRealm?: (() => void) | undefined; onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null), W = zone.rows[0]!.length, H = zone.rows.length;
   const [pick, setPick] = useState<Landmark | null>(null);
+  const [book, setBook] = useState(false);
+  const { all, count } = finds({zone: zone.id, points});
   const marks = useMemo(() => landmarks(zone, points), [signOf(zone, points)]);
   const goals = pins.flatMap((pin) => { const p = !pin.shy && spotOn(zone, pin.id); return p && (pin.kind !== 'open' || marks.some((m) => Math.hypot(m.c - p[0], m.r - p[1]) < 3)) ? [{ pin, p }] : []; });
   useEffect(() => {
+    if (book) return;
     const el = draw(zone, points, 40), host = box.current!; el.setAttribute('aria-hidden', 'true');
     host.prepend(el);
     return () => el.remove();
-  }, []);
+  }, [book]);
   const place = ([c, r]: readonly [number, number]) => ({ left: `${(c / W) * 100}%`, top: `${(r / H) * 100}%` });
   /** 邊緣的字往內收，不被裁掉 */
   const tucked = (at: readonly [number, number]) => { const { left, top } = place(at); return { left: `clamp(20px, ${left}, calc(100% - 20px))`, top: `clamp(11px, ${top}, calc(100% - 11px))` }; };
@@ -105,9 +110,10 @@ export function TownMap({ zone, points, pins, here, onGo, onRealm, onClose }: { 
     const near = marks.map((m) => ({ m, d: Math.hypot(m.c - c, m.r - r) - (m.kind === 'building' ? 0.4 : 0) })).sort((x, y) => x.d - y.d)[0];
     setPick(near && near.d < 2.6 ? near.m : null);
   };
+  if (book) return <FieldBook zone={zone.id} points={points} name={zone.name} back={() => setBook(false)} />;
   return (
     <section className="sheet town">
-      <h2>{zone.name}</h2>
+      <div className="town-name"><h2>{zone.name}</h2>{all.length > 0 && <button className="folio" type="button" onClick={() => setBook(true)}>山海手札 {count}/{all.length}</button>}</div>
       <div className="scroll">
         <div className="townmap" ref={box} style={{ aspectRatio: `${W} / ${H}` }} onClick={touch}>
           {marks.filter((m) => m.kind !== 'npc').map((m) => <span key={m.id} className={m.kind} style={tucked([m.c, m.kind === 'building' ? m.r + 1 : m.r])}>{m.kind === 'exit' ? '出口' : m.name}</span>)}

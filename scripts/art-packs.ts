@@ -1,3 +1,4 @@
+import { pages } from '../assets/map/atlas/index.ts';
 /** 分包版的圖包與聲音包：哪些檔案放在一起（docs/packs.md）。只收走 loadImage 或 voice 載入的檔案 */
 import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
 import { readdirSync, statSync } from 'node:fs';
@@ -52,6 +53,8 @@ export function artPacks(): Record<string, string[]> {
     put(`scene-${zone}-${batch.part}`, file);
     batch.bytes += bytes; plates.set(zone, batch);
   }
+  // 山海手札按地區下載，每區最多六幅。
+  for (const zone of new Set(pages.map(p => p.zone))) put('atlas-' + zone, root + '/map/atlas/' + zone + '.webp');
   // 配音：每章一包
   for (const d of readdirSync(`${root}/voice`, { withFileTypes: true }).filter((x) => x.isDirectory())) for (const f of readdirSync(`${root}/voice/${d.name}`).filter((x) => x.endsWith('.mp3'))) put(`voice-${d.name}`, `${root}/voice/${d.name}/${f}`);
   return out;

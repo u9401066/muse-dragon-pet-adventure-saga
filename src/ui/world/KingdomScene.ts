@@ -1,4 +1,5 @@
 /** 大地圖：在手繪古地圖上走動。圖塊隨鏡頭載入，離開就釋放 */
+import { Trail } from '../../../assets/map/atlas/Trail.ts';
 import { Landmarks } from '../../../assets/maps/depth/Landmarks.ts';
 import Phaser from 'phaser';
 import type { Kingdom, Terrain } from '../../content/schema.ts';
@@ -6,7 +7,7 @@ import { latLon, paceAt, terrainAt, travel } from '../../engine/map.ts';
 import { loadImage } from './figures.ts';
 import { boots, emit, hold, stick, type PlaceMark } from './link.ts';
 import { KINGDOM_TILES } from './tiles.ts';
-import { Blank, Pace, Party } from './walker.ts';
+import { Blank, CYCLE, Pace, Party } from './walker.ts';
 
 /** 行走圖以每單位 4 像素繪製，畫面上縮成 VIEW 像素，城堡與山才不會大得不成比例 */
 const DRAWN = 4, VIEW = 2.2, TILE_W = 1200 * (VIEW / DRAWN), TILE_H = 1680 * (VIEW / DRAWN), SPEED = 74;
@@ -18,6 +19,7 @@ export class KingdomScene extends Phaser.Scene {
   private d!: KingdomInit;
   private party!: Party;
   private landmarks!: Landmarks;
+  private trail: Trail | null = null;
   private pace = new Pace();
   private boat!: Phaser.GameObjects.Image;
   private blank!: Blank;
@@ -35,6 +37,7 @@ export class KingdomScene extends Phaser.Scene {
     this.cameras.main.setBackgroundColor('#e3cf9f').setZoom(dpr).setBounds(0, 0, k.size[0] * s, k.size[1] * s);
     this.party = new Party(this, data.at[0] * s, data.at[1] * s, 62, data.still, data.big);
     this.landmarks = new Landmarks(this, data.places, s, data.still);
+    this.trail = data.still ? null : new Trail(this, this.party.x, this.party.y, CYCLE.hero / 2);
     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.26).setVisible(false);
     this.blank = new Blank(this, 'kingdom-blank', k.size[0] * s, k.size[1] * s, 20, 0.48);
     for (const p of data.places) this.add.text(p.at[0] * s, (p.at[1] + 13) * s, p.name, { fontFamily: 'Iansui, serif', fontSize: p.name === k.center.name ? '20px' : '16px', color: p.name === k.center.name ? '#8f2d1b' : '#3a2817', stroke: '#f3e6c4', strokeThickness: 5, resolution: dpr }).setOrigin(0.5, 0).setDepth(90000);
@@ -117,6 +120,7 @@ export class KingdomScene extends Phaser.Scene {
     this.party.moveTo(p.x * s, p.y * s, dt);
     this.landmarks.update(this.party, dt);
     const ground = terrainAt(terrain, p.x, p.y), sea = ground === 'b';
+    this.trail?.update(this.party.x, this.party.y, ground, dt);
     if (sea && Math.hypot(stick.x, stick.y) > 0.1) {
       const side = Math.abs(stick.x) >= Math.abs(stick.y), art = `life-boat-${side ? 'side' : stick.y > 0 ? 'front' : 'back'}`;
       if (this.textures.exists(art)) { this.boat.setTexture(art).setFlipX(side && stick.x < 0); this.boat.setScale(70 / this.boat.width); }

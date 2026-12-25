@@ -1,3 +1,4 @@
+import { Mist } from '../../../assets/map/atlas/Mist.ts';
 /** 玩家與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
 import { figureScale, PERSON_FOOT } from '../../../assets/map/scale.ts';
 import type Phaser from 'phaser';
@@ -117,7 +118,9 @@ export class Party {
 
 /** 白蝕：蓋在世界上的紙。走過的地方擦開，墨線與顏色長回來 */
 export class Blank {
-  private g: CanvasRenderingContext2D;
+  private mist: Mist;
+  private paper: ImageData;
+  private dirty = false;
   private tex: Phaser.Textures.CanvasTexture;
   readonly image: Phaser.GameObjects.Image;
   private last = { x: -999, y: -999 };
@@ -126,20 +129,21 @@ export class Blank {
     const kept = keep && scene.textures.exists(key);
     if (!kept && scene.textures.exists(key)) scene.textures.remove(key);
     this.tex = kept ? (scene.textures.get(key) as Phaser.Textures.CanvasTexture) : scene.textures.createCanvas(key, Math.ceil(w / cell), Math.ceil(h / cell))!;
-    this.g = this.tex.context;
-    if (!kept) { this.g.fillStyle = '#f3e9cc'; this.g.fillRect(0, 0, this.tex.width, this.tex.height); }
-    this.tex.refresh();
+    const g = this.tex.context;
+    this.paper = kept ? g.getImageData(0,0,this.tex.width,this.tex.height) : g.createImageData(this.tex.width,this.tex.height);
+    this.mist = new Mist(this.paper, kept);
+    this.dirty = !kept;
     this.image = scene.add.image(0, 0, key).setOrigin(0).setDisplaySize(this.tex.width * cell, this.tex.height * cell).setDepth(90000).setAlpha(alpha);
   }
   wipe(x: number, y: number, r: number, force = false, refresh = true): void {
     if (!force && Math.hypot(x - this.last.x, y - this.last.y) < this.cell * 0.8) return;
     this.last = { x, y };
     const [cx, cy, cr] = [x / this.cell, (y - this.image.y) / this.cell, r / this.cell];
-    const grad = this.g.createRadialGradient(cx, cy, cr * 0.45, cx, cy, cr);
-    grad.addColorStop(0, 'rgba(0,0,0,1)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
-    this.g.globalCompositeOperation = 'destination-out';
-    this.g.fillStyle = grad;
-    this.g.fillRect(cx - cr, cy - cr, cr * 2, cr * 2);
-    if (refresh) this.tex.refresh();
+    if (this.mist.clear(cx, cy, cr)) this.dirty = true;
+    if (refresh && this.dirty) {
+      this.tex.context.putImageData(this.paper,0,0);
+      this.tex.refresh();
+      this.dirty = false;
+    }
   }
 }
