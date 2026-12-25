@@ -8,6 +8,9 @@ const list = readFileSync('docs/npc-list.md', 'utf8');
 for (const [, id, height] of list.matchAll(/^### .+? `([a-z-]+)`\r?\n\r?\n[^\n]*?(\d+\.\d+) 公尺/gm)) {
   heights['npc-' + (id === 'boy' ? 'bram' : id)] = Number(height);
 }
+// 柯提坐著補鞋，納入矮凳。伯爵夫人的高度從木盆底算到頭頂。
+heights['npc-cobbler'] = 1.20;
+heights['npc-goose'] = 0.85;
 const files = readdirSync('assets/map').filter(name => /^(?:npc-.+|(?:player|sylvie|dragon|juvenile)(?:-back|-side)?)\.webp$/.test(name));
 const result = Bun.spawnSync(['magick', ...files.map(f => 'assets/map/' + f), '-alpha', 'extract', '-threshold', '12%', '-format', '%f %w %h %@\n', 'info:']);
 if (!result.success) throw Error(result.stderr.toString());
