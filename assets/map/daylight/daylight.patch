@@ -91,7 +91,7 @@ index 33c3d1e..487f337 100644
    const team = travellers.current, shape = team && dragonProfile(team.stage);
    const extra = max(0,(shape?.mapScale ?? 1) - 1);
 diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
-index 5f4c8e6..5be4532 100644
+index 5f4c8e6..264c698 100644
 --- a/src/ui/world/KingdomScene.ts
 +++ b/src/ui/world/KingdomScene.ts
 @@ -2,4 +2,5 @@
@@ -106,20 +106,26 @@ index 5f4c8e6..5be4532 100644
 +  private daylight!: Outdoors;
    private trail: Trail | null = null;
    private pace = new Pace();
-@@ -46,4 +48,5 @@ export class KingdomScene extends Phaser.Scene {
+@@ -41,4 +43,5 @@ export class KingdomScene extends Phaser.Scene {
+     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.26).setVisible(false);
+     this.blank = new Blank(this, 'kingdom-blank', k.size[0] * s, k.size[1] * s, 20, 0.48);
++    this.blank.image.setDepth(89990); // 霧也染上天色，地名維持明亮
+     for (const p of data.places) this.add.text(p.at[0] * s, (p.at[1] + 13) * s, p.name, { fontFamily: 'Iansui, serif', fontSize: p.name === k.center.name ? '20px' : '16px', color: p.name === k.center.name ? '#8f2d1b' : '#3a2817', stroke: '#f3e6c4', strokeThickness: 5, resolution: dpr }).setOrigin(0.5, 0).setDepth(90000);
+     for (const [x, y] of data.walked) this.blank.wipe(x * s, y * s, 300, true, false);
+@@ -46,4 +49,5 @@ export class KingdomScene extends Phaser.Scene {
      this.cameras.main.startFollow(this.party, true, 0.14, 0.14);
      this.cameras.main.centerOn(this.party.x, this.party.y);
 +    this.daylight = new Outdoors(this, data.still, this.party);
      this.stir();
      this.stream();
-@@ -120,4 +123,5 @@ export class KingdomScene extends Phaser.Scene {
+@@ -120,4 +124,5 @@ export class KingdomScene extends Phaser.Scene {
      this.party.moveTo(p.x * s, p.y * s, dt);
      this.landmarks.update(this.party, dt);
 +    this.daylight.update(delta, this.party, hold.on);
      const ground = terrainAt(terrain, p.x, p.y), sea = ground === 'b';
      this.trail?.update(this.party.x, this.party.y, ground, dt);
 diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
-index 7d53c43..87e257a 100644
+index 7d53c43..e1879b1 100644
 --- a/src/ui/world/ZoneScene.ts
 +++ b/src/ui/world/ZoneScene.ts
 @@ -7,4 +7,5 @@ import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
@@ -141,7 +147,7 @@ index 7d53c43..87e257a 100644
      this.frame(W, H, !!room);
      if (room) mountRoom(this, map, room, dpr, HUD_TOP, HUD_BOTTOM);
 -    else mountVista(this, map, dpr, props);
-+    else if (this.daylight) this.daylight.horizon = mountVista(this, map, dpr, props, 90001);
++    else if (this.daylight) this.daylight.setHorizon(mountVista(this, map, dpr, props));
      this.cameras.main.startFollow(this.party, true, 0.14, 0.14, 0, north * 7);
      this.cameras.main.centerOn(at[0], at[1]);
 @@ -373,8 +376,17 @@ export class ZoneScene extends Phaser.Scene {

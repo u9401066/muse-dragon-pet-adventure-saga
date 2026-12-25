@@ -1358,6 +1358,8 @@
 | `map/horizon/basalt.webp` | 地衣與藤壺礁岩 | 348×193 WebP | 31072 | `4d06709609aa27c1e66eaaad80ee473eea4b55a6bb8d9a17d4bc9b0e575bd607` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `ref/town-horizons.jpg` | 城鎮遠景手機畫面，石磨鎮、三燈港、西岸與雷痕崖 | 1464×786 JPEG | 462383 | `67d25f009318cf52021c3f4caabb11d8f88dadf6a0ca3a5766482fce513ed2ec` | 本作試玩版截圖，供交班檢查 |
 | `ref/town-edges.jpg` | 石磨鎮西岸與三燈港南端更動前後 | 1488×798 JPEG | 356206 | `c1a2e8daf3f2baf6ecc7d0f13b64883b3e007846b2b67a7f8b8445388f5d4523` | 本作場景截圖，供交班檢查 |
+| `ref/travel-daylight.jpg` | 石磨鎮由清晨到夜晚的手機畫面 | 1576×848 JPEG | 565651 | `5253d6399cc0c6b5c21048049a452f36ddb93a725fbd3b54c76ada4ca11e315a` | 本作試玩截圖，供交班檢查 |
+| `ref/travel-night.jpg` | 選擇天色、石磨鎮、長明城與長路夜景 | 1576×848 JPEG | 377511 | `c7bc018aabb911dec21ba98273a3d758987a564e9fcfd7ac67deb26781c9152f` | 本作試玩截圖，供交班檢查 |
 | `scenes/m3-black-white--d03.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 121732 | `c74fbfc2f274d117a2bb3ee20494a86bd03413ef71b4850797476dfa82737128` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。長凳底下抽出裂成六片的薄木板，幼龍趴著看（字只畫局部刻痕） |
 | `scenes/m3-black-white--f04.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 119658 | `a23fd7a0ba4ae571144fb0537feac597516f90ce39d863001e2ce9ce6052923a` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。學舍門口，鎮民排隊把白麥粒放進陶罐，波頓空著手站在貝嬸旁邊 |
 | `scenes/m3-black-white--g05.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 98712 | `c10dd06e92a3361e5d3bf2e3d87f0f87eb385cb08782658468840fbaab876660` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。葛羅兩手叉在胸前擋住學舍的門，回頭眨眼 |
