@@ -1,5 +1,6 @@
 /** 自動產生，請勿手改：bun run content */
 import q3AlwaysEast from './q3-always-east.json';
+import q3FerryGoose from './q3-ferry-goose.json';
 import q3FirstLoaf from './q3-first-loaf.json';
 import q3HalfBoat from './q3-half-boat.json';
 import q3HighSill from './q3-high-sill.json';
@@ -18,6 +19,7 @@ import q5ReturnedPoem from './q5-returned-poem.json';
 import q5SteadyShepherd from './q5-steady-shepherd.json';
 export const files: readonly unknown[] = [
   q3AlwaysEast,
+  q3FerryGoose,
   q3FirstLoaf,
   q3HalfBoat,
   q3HighSill,
