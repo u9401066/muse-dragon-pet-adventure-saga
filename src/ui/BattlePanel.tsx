@@ -15,7 +15,8 @@ import type { World } from './world/index.ts';
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong, friend, rite, regalia, deck, start, onEnd, onAnswer, onWin, onUse }: {
+export function BattlePanel({ road, foe, grade, time, world, team, tools, seen, wrong, friend, rite, regalia, deck, start, onEnd, onAnswer, onWin, onUse }: {
+  /** 旅途上的殘影，只在本場練習。 */ road?: boolean;
   foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[];
   /** 已經復名、只是來練習的夥伴 */
   /** 替禮甲喚名（Codex：regalia.ts） */ regalia?: boolean; friend: boolean; /** 解咒戰或心石試煉 */ rite?: 'curse' | 'heart' | undefined; /** 這兩種戰鬥自己準備題目 */ deck?: (() => Question[]) | undefined; /** 餘燼、保留的真名、來幫忙的夥伴 */ start: Start;
@@ -32,7 +33,7 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
   const [duel, setDuel] = useState<Duel>(() => newDuel(foe.hp, team, opened));
   const [q, setQ] = useState<Question>(() => next(newDuel(foe.hp)));
   const [picked, setPicked] = useState<number | null>(null);
-  const [intro, setIntro] = useState(true);
+  const [intro, setIntro] = useState(!road);
   const [over, setOver] = useState<'won' | 'lost' | null>(null);
   const [note, setNote] = useState('');
   const [got, setGot] = useState({ xp: 0, berries: 0, coins: 0, level: 0 });
@@ -184,6 +185,14 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
               <button type="button" className="quiet" onClick={() => setFitting(true)}>試穿裝備</button>
               <button type="button" className="go" onClick={() => setIntro(false)}>{regalia ? '替禮甲喚名' : rite === 'heart' ? '開始試煉' : rite ? '開始解咒' : '開始喚名'}</button>
             </div></>
+        ) : road && over && !playing ? (
+          <>
+            <h2>{over === 'won' ? '影子想起了名字' : '影子退回霧裡'}</h2>
+            {over === 'won' && <p className="whole">「{foe.inscription}」</p>}
+            <p>{over === 'won' ? '路又亮了。幼龍拍了拍翅膀，等你跟上來。' : '希爾薇扶住你。「歇一口氣。下回遇見牠，我們再一起念。」'}</p>
+            <p className="soft">練習 {duel.answered} 題，答對 {duel.correct} 題</p>
+            <button type="button" className="go" onClick={() => onEnd(over === 'won', 0, missed.current)}>繼續趕路</button>
+          </>
         ) : over && !playing ? (
           <><h2>{over === 'won' ? (regalia ? '禮甲想起了自己的名字' : rite === 'heart' ? '這一層走過了' : rite ? '詛咒解開了' : known ? '練習完成' : '牠想起自己的名字了') : '先回營火邊'}</h2>
             {over === 'won' && <p className="whole">「{foe.inscription}」</p>}

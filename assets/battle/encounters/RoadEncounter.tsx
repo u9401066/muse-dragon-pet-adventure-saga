@@ -1,0 +1,73 @@
+import { useEffect, useRef, useState } from 'react';
+import type { Question } from '../../../src/content/schema.ts';
+import { FRESH, type Team } from '../../../src/engine/duel.ts';
+import { vigor } from '../../../src/engine/breath.ts';
+import type { SaveData } from '../../../src/save/types.ts';
+import type { Gains } from '../../../src/save/actions.ts';
+import { BattlePanel } from '../../../src/ui/BattlePanel.tsx';
+import { FOES, SCENES } from '../../../src/ui/battle-art.ts';
+import { urlOf } from '../../../src/ui/bundle.ts';
+import { questionsFor } from '../../../src/ui/content.ts';
+import { bankOf, needPacks } from '../../../src/ui/packs.ts';
+import type { World } from '../../../src/ui/world/index.ts';
+import type { Encounter } from './road.ts';
+
+/** 路上遇到的是殘影。答題、勝負和道具都不送出存檔動作。 */
+const practice = (): Gains => ({ xp: 0, berries: 0, coins: 0, items: [], level: null, stage: null });
+
+export function RoadEncounter({ encounter, world, height, team, save, onLeave }: {
+  encounter: Encounter; world: World; height: number; team: Team; save: SaveData; onLeave: () => void;
+}) {
+  const { foe, scene, lead, maxDifficulty } = encounter;
+  const [image, show] = useState<string>();
+  const [state, setState] = useState<'ask' | 'loading' | 'starting' | 'failed'>('ask');
+  const [deck, setDeck] = useState<Question[]>();
+  useEffect(() => {
+    let live = true;
+    const file = FOES[foe.id]?.blank;
+    if (file) void urlOf(file).then(src => { if (live) show(src); }).catch(() => {});
+    return () => { live = false; };
+  }, [foe.id]);
+
+  const left = useRef(false);
+  const busy = state === 'loading' || state === 'starting';
+  const accept = async () => {
+    if (busy || left.current) return;
+    setState('loading');
+    try {
+      await needPacks([bankOf(foe.level)]);
+      // 下載題庫時仍可繞路，晚到的回應不可把人拉回戰鬥。
+      if (left.current) return;
+      const fits = (q: Question) => q.type === 'choice' && q.status === 'published' && q.difficulty <= maxDifficulty;
+      let pool = questionsFor(foe, save.progress.seen).filter(fits);
+      // 只剩難題沒答過時，複習同年級較容易的舊題。
+      if (pool.length < 10) pool = questionsFor(foe, {}).filter(fits);
+      if (!pool.length) throw Error('沒有適合這段旅程的題目');
+      setState('starting');
+      await world.battle({ foe, scene, height, stage: team.stage, look: save.dragon.look, vigor: vigor(team.mastery) });
+      setDeck(pool);
+    } catch (error) {
+      if (left.current) return;
+      console.warn('路上喚名暫時無法開始', error);
+      setState('failed');
+    }
+  };
+
+  if (deck) return <BattlePanel road foe={foe} world={world} team={team} grade={save.player.grade} time={save.settings.time}
+    start={FRESH} friend={false} deck={() => deck} seen={save.progress.seen} wrong={[]} tools={{ hint: 0, heal: 0 }}
+    onUse={() => false} onAnswer={practice} onWin={practice} onEnd={() => { world.endBattle(); onLeave(); }} />;
+
+  return <section className="sheet low road-encounter" role="dialog" aria-modal="true" aria-labelledby="road-foe">
+    <div className="road-view" style={{ backgroundImage: 'url(' + SCENES[scene] + ')' }}>
+      {image && <img src={image} alt="" />}
+    </div>
+    <h2 id="road-foe">{foe.name}</h2>
+    <p>{lead}</p>
+    <p className="soft" role="status">{state === 'failed' ? '暫時讀不到題目。可以再試一次，或先繞開。' :
+      '這是失名者留下的影子。可以練習喚名，輸贏都不會改變旅程，也不會消耗行囊裡的東西。'}</p>
+    <div className="row">
+      <button className="quiet" type="button" disabled={state === 'starting'} onClick={() => { left.current = true; onLeave(); }}>先繞開</button>
+      <button className="go" type="button" disabled={busy} onClick={() => void accept()}>{state === 'failed' ? '再試一次' : busy ? '準備中…' : '迎戰'}</button>
+    </div>
+  </section>;
+}
