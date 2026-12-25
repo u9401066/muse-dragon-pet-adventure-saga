@@ -241,14 +241,18 @@ export function StoryPanel({ story, place, at, until, holds, onAt, onAnswer, onB
     case 'testify': return <Testimony key={id} node={node} cast={story.cast} onDone={() => go(node.next)} />;
     case 'mend': return <Mend key={id} node={node} onDone={() => go(node.next)} />;
     case 'order': return <Order key={id} node={node} onDone={() => go(node.next)} />;
-    case 'choice': return (
+    case 'choice': {
+      // 「三個辦法都試試」這類會回來的選擇：試過的打勾；全部試過就都能再選，不會卡住
+      const tried = node.options.map((o) => (o.effects ?? []).some((e) => e.kind === 'flag' && holds(e.flag))), all = tried.every(Boolean);
+      return (
       <section className="sheet low">
         <h2 className="ask">{node.prompt}</h2>
-        <div className="choices">{node.options.map((o) => (
-          <button key={o.text} type="button" className="choice" onClick={() => { for (const e of o.effects ?? []) if (e.kind === 'flag') onFlag(e.flag); go(o.next); }}>{o.text}</button>
+        <div className="choices">{node.options.map((o, i) => (
+          <button key={o.text} type="button" className="choice" disabled={tried[i] && !all} onClick={() => { for (const e of o.effects ?? []) if (e.kind === 'flag') onFlag(e.flag); go(o.next); }}>{o.text}{tried[i] && !all && <b>試過了</b>}</button>
         ))}</div>
       </section>
-    );
+      );
+    }
     case 'ending': return (
       <section className="sheet low ending"><p className="count">{story.quest ? story.quest.title : '寫回了這一頁'}</p><h2>{node.title}</h2>
         {story.quest?.remembers && <p><b>想起來的人：{story.quest.remembers.name}</b><br />{story.quest.remembers.note}</p>}
