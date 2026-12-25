@@ -1,0 +1,59 @@
+import { expect, test } from 'bun:test';
+import { dragonArt, lookTextures } from '../../../src/ui/battle-art.ts';
+import { BattleImages } from './battle.ts';
+
+const intro = { stage: 'hatchling', scene: 'silent-granary', foe: { id: 'net-crab' } } as const;
+function setup() {
+  const keys = new Set(['map', 'actor-sylvie-idle']);
+  const store = {
+    exists: (key: string) => keys.has(key),
+    addImage: (key: string) => keys.add(key),
+    remove: (key: string) => keys.delete(key),
+  };
+  const load = async () => ({} as HTMLImageElement);
+  return { keys, store, load, images: new BattleImages() };
+}
+
+test('幼龍不載入少年龍，換場只回收自己的舊圖', async () => {
+  const { keys, store, load, images } = setup();
+  expect(await images.prepare(intro, store, load, true)).toBe(true);
+  expect(keys.has('actor-dragon-breath')).toBe(true);
+  expect(keys.has('actor-juvenile-idle')).toBe(false);
+  await images.prepare({ ...intro, stage: 'adult' }, store, load, false);
+  expect(keys.has('actor-dragon-breath')).toBe(true);
+  await images.prepare({ ...intro, stage: 'adult' }, store, load, true);
+  expect(keys.has('actor-dragon-breath')).toBe(false);
+  expect(keys.has('actor-adult-breath')).toBe(true);
+  expect(keys.has('actor-juvenile-idle')).toBe(false);
+  expect(keys.has('map')).toBe(true);
+  expect(keys.has('actor-sylvie-idle')).toBe(true);
+});
+
+test('特別外觀缺一姿就補銀白三姿，下場能重試', async () => {
+  const { keys, store, load, images } = setup();
+  const data = { ...intro, stage: 'juvenile', look: 'flame' } as const;
+  const special = lookTextures(data.stage, data.look);
+  expect(special).toHaveLength(3);
+  await images.prepare(data, store, async url => {
+    if (url === special[1]![1]) throw Error('斷線');
+    return load();
+  }, true);
+  expect(dragonArt(data.stage, data.look, store.exists)).toBe('actor-juvenile');
+  for (const pose of ['idle', 'hurt', 'breath']) expect(keys.has('actor-juvenile-' + pose)).toBe(true);
+  await images.prepare(data, store, load, true);
+  expect(dragonArt(data.stage, data.look, store.exists)).toBe('actor-juvenile-flame');
+  expect(keys.has('actor-juvenile-idle')).toBe(false);
+});
+
+test('離開或切換戰鬥後，遲到的下載不能開戰或寫入貼圖', async () => {
+  const { keys, store, load, images } = setup();
+  const job = images.prepare(intro, store, load, true);
+  images.cancel();
+  expect(await job).toBe(false);
+  expect(keys.size).toBe(2);
+  const previous = images.prepare(intro, store, load, true);
+  await images.prepare({ ...intro, stage: 'egg' }, store, load, true);
+  expect(await previous).toBe(false);
+  expect(keys.has('actor-egg-idle')).toBe(true);
+  expect(keys.has('actor-dragon-idle')).toBe(false);
+});
