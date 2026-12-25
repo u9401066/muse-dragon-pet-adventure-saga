@@ -19,19 +19,24 @@ import q3HalfBoat from './q3-half-boat.json';
 import q3HeldHand from './q3-held-hand.json';
 import q3HighSill from './q3-high-sill.json';
 import q3InkTrap from './q3-ink-trap.json';
+import q3LastBoat from './q3-last-boat.json';
 import q3LostRing from './q3-lost-ring.json';
 import q3MillScale from './q3-mill-scale.json';
 import q3MisplacedLetter from './q3-misplaced-letter.json';
+import q3NextBorrower from './q3-next-borrower.json';
 import q3NotFlour from './q3-not-flour.json';
 import q3OiledBoots from './q3-oiled-boots.json';
 import q3OxDayOff from './q3-ox-day-off.json';
 import q3SeaOnWhichSide from './q3-sea-on-which-side.json';
 import q3SeventeenthBrush from './q3-seventeenth-brush.json';
 import q3SillGuest from './q3-sill-guest.json';
+import q3SlipSoup from './q3-slip-soup.json';
 import q3TeachingKnots from './q3-teaching-knots.json';
 import q3ThreeLines from './q3-three-lines.json';
 import q3ThreeSpoons from './q3-three-spoons.json';
+import q3TwoBows from './q3-two-bows.json';
 import q3UnsoldBoat from './q3-unsold-boat.json';
+import q3WetPrints from './q3-wet-prints.json';
 import q3WindCakes from './q3-wind-cakes.json';
 import q5AlreadyPaid from './q5-already-paid.json';
 import q5ArmorFitting from './q5-armor-fitting.json';
@@ -85,19 +90,24 @@ export const files: readonly unknown[] = [
   q3HeldHand,
   q3HighSill,
   q3InkTrap,
+  q3LastBoat,
   q3LostRing,
   q3MillScale,
   q3MisplacedLetter,
+  q3NextBorrower,
   q3NotFlour,
   q3OiledBoots,
   q3OxDayOff,
   q3SeaOnWhichSide,
   q3SeventeenthBrush,
   q3SillGuest,
+  q3SlipSoup,
   q3TeachingKnots,
   q3ThreeLines,
   q3ThreeSpoons,
+  q3TwoBows,
   q3UnsoldBoat,
+  q3WetPrints,
   q3WindCakes,
   q5AlreadyPaid,
   q5ArmorFitting,

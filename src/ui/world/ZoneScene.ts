@@ -170,6 +170,13 @@ export class ZoneScene extends Phaser.Scene {
   private place(o: ZoneObject, lights: Lights): void {
     const [w, h] = o.size ?? [1, 1], x = (o.at[0] + w / 2) * TILE, y = (o.at[1] + h) * TILE;
     if (o.kind === 'foe' || o.kind === 'npc') { this.cast(o, x, y); return; }
+    // 站在路邊當線索的失名者（守彎道的石像鬼）：用戰鬥原圖，照牠真正的身高縮小
+    const was = /^(.+)-(?:blank|restored)$/.exec(o.sprite), foe = was && foes.find((f) => f.id === was[1]);
+    if (foe) {
+      const img = this.stand(o.sprite, x, y - 3, 0.13, 0.95, 0);
+      void foeOnMap(this.textures, foe.id, o.sprite.endsWith('blank') ? 'blank' : 'restored').then((key) => { if (key && img.active) img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(o.height ?? foe.height)); });
+      return;
+    }
     const look = this.props.look(o.kind === 'chest' && this.d.opened.includes(o.id) ? 'chest-open' : spriteOf(o)), big = o.kind === 'building';
     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
     if (o.kind === 'chest') this.chests.set(o.id, img.setVisible(!this.underground(o)));
@@ -313,8 +320,9 @@ export class ZoneScene extends Phaser.Scene {
     const { img } = a;
     void foeOnMap(this.textures, foe.id, pose).then((key) => {
       if (!key || !img.active || (!always && this.d.calmed.includes(a.o.id) !== (pose === 'restored'))) return;
-      img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(foe.height));
-      a.rise = foe.height * PER_METER + 8;
+      const tall = a.o.height ?? foe.height;
+      img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(tall));
+      a.rise = tall * PER_METER + 8;
       a.tag?.setY(img.y - a.rise);
     });
   }

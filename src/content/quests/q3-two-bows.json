@@ -1,0 +1,567 @@
+{
+  "questId": "q3-two-bows",
+  "title": "兩頭都是船頭",
+  "curriculum": [
+    "數 N-3-12",
+    "綜 Bb-II-1"
+  ],
+  "grade": 3,
+  "thread": "greywater",
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "埃文",
+  "note": "木雕匠埃文坐船一定背對船頭，吐得臉發青也不轉身。他刻的小船兩頭都是船頭，一條也賣不掉。",
+  "needs": [
+    "done:ch-g3-harbor-bowl"
+  ],
+  "cast": {
+    "man": "埃文",
+    "sailor": "漢克",
+    "girl": "麗莎",
+    "boy": "里昂"
+  },
+  "beats": [
+    {
+      "object": "bows-evan",
+      "at": "a01",
+      "until": "b01",
+      "objective": "船匠棚旁邊坐著一個臉色發青的人，去看看他怎麼了"
+    },
+    {
+      "object": "bows-crate",
+      "at": "b01",
+      "until": "c01",
+      "objective": "到木箱旁邊，照圖紙把散掉的小船量一量"
+    },
+    {
+      "object": "bows-evan",
+      "at": "c01",
+      "objective": "把磨好的木塊拿給埃文，一起拼起來"
+    }
+  ],
+  "adds": [
+    {
+      "id": "bows-evan",
+      "kind": "npc",
+      "sprite": "copyist",
+      "name": "埃文",
+      "at": [
+        15,
+        12
+      ],
+      "talk": [
+        "別叫我看海。我一看，肚子就開始划船。",
+        "這條船？兩頭都是船頭。不，沒有船尾。對，我是故意的。"
+      ]
+    },
+    {
+      "id": "bows-crate",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "擺滿小船的木箱",
+      "at": [
+        14,
+        13
+      ],
+      "talk": [
+        "木箱上擺著一排手掌大的小木船。你把一條船轉過來，又轉回去，怎麼看都一樣。",
+        "箱子邊貼著價錢，五枚銅幣。劃掉，四枚。劃掉，三枚。再劃掉，「拜託」。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "bows-evan",
+      "talk": [
+        "有人訂了七條！全都是家裡有兩個孩子的。",
+        "上船我還是背對船頭坐。漢克現在不勸我了，他多準備了一只桶。",
+        "我刻了一個揮手的小木人，放在岸上那一邊。這樣船走了，也有人看著。"
+      ]
+    },
+    {
+      "object": "bows-crate",
+      "talk": [
+        "木箱上只剩兩條小船。價錢又改回五枚了，字寫得又大又高興。",
+        "旁邊立著一塊牌子：「兩頭都是船頭。不必排隊，不必吵架。」"
+      ]
+    }
+  ],
+  "remembers": {
+    "name": "埃文",
+    "note": "小時候天天坐渡船，去對岸學木工。那種船兩頭都是船頭，不必掉頭，他可以一直看著岸上揮手的人。"
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一個瘦瘦的男人坐在船匠棚旁邊，抱著一只木桶，臉綠得很均勻。他是木雕匠埃文，剛剛坐漢克的小船，從對面的灣口買木頭回來。漢克在旁邊替他拍背。",
+      "en": "Evan sits with a bucket. His face is green. He came here on a small boat.",
+      "listen": "green",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "轉過來，看著前面坐，就不會吐了！我說過幾次了？",
+      "en": "Turn around! Face the front! Then you will be okay.",
+      "listen": "front",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "man",
+      "text": "不行。一轉過去，就看不到岸上了。",
+      "en": "I cannot. I must look at the land.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "岸上有什麼好看的？",
+      "en": "Why? What is there?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "man",
+      "text": "有人在揮手啊！人家還在揮，你就把背給他看？",
+      "en": "People wave to me! I must look at them.",
+      "listen": "wave",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "今天誰在揮手？",
+      "en": "Who was there today?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "sad",
+      "text": "……沒有人。",
+      "en": "No one.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "埃文自己也愣了一下。他抱緊木桶，換了一個話題，指指旁邊的木箱。箱子上擺著一排小木船，手掌那麼大，刻得好精細，連座位都有。",
+      "en": "Evan stops. Then he shows you his little boats. They are very pretty.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "哪一頭是頭？",
+      "en": "Which end is the front?",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "man",
+      "text": "兩頭都是。",
+      "en": "Both ends.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那屁股呢？",
+      "en": "Then where is its tail?",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "man",
+      "text": "沒有屁股。",
+      "en": "It has no tail.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "幼龍繞著木箱走了一圈，想找出屁股。牠找得太認真，忘了自己有尾巴。啪，一條還沒磨、先湊起來看樣子的小船飛了出去，散成六塊。幼龍慢慢坐下，用自己的屁股把尾巴壓住。",
+      "en": "The dragon walks around the box. Its tail hits a boat. Oh no! Now it is in six pieces.",
+      "listen": "six",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "有屁股，比較麻煩。",
+      "en": "A tail is a lot of trouble.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "man",
+      "text": "沒關係，反正還沒磨，正好。我的手在抖，你們照圖紙幫我量一量。",
+      "en": "It is okay. This boat is not ready. We can fix it. Please help me.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "希爾薇按住木塊，幼龍壓住圖紙的角，你拿著埃文的尺。圖紙上寫：「船底，長十四公分五毫米。」你把木塊的頭對準尺上的零，看另一頭。十四公分八毫米。",
+      "en": "Sylvie holds the wood. The dragon holds the paper. You have the ruler. Let us start!",
+      "listen": "paper",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "prompt": "圖紙要十四公分五毫米，木塊是十四公分八毫米。差多少？",
+      "options": [
+        {
+          "text": "長了三公分",
+          "next": "b03a"
+        },
+        {
+          "text": "長了三毫米",
+          "next": "b03b"
+        },
+        {
+          "text": "長了十三毫米",
+          "next": "b03c"
+        }
+      ]
+    },
+    "b03a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "三公分有兩根手指頭寬。你看，只多出一條邊邊，是三毫米。",
+      "en": "That is too much. It is three little lines.",
+      "next": "b04"
+    },
+    "b03b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "對，三毫米。只多一條邊邊。",
+      "en": "Yes. Three little lines. It is too long.",
+      "next": "b04"
+    },
+    "b03c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "十四公分是一樣的，只比後面。八毫米比五毫米，多三毫米。",
+      "en": "No. Look at the end. It is three little lines.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "下一塊是船頭。圖紙上寫：「高四公分八毫米。一共兩塊，一模一樣，不要問我哪一塊是船尾。」你量了量木塊，五公分一毫米。",
+      "en": "Next is the front of the boat. There are two pieces. They are the same.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "prompt": "圖紙要四公分八毫米，木塊是五公分一毫米。這一次差多少？",
+      "options": [
+        {
+          "text": "長了七毫米",
+          "next": "b06a"
+        },
+        {
+          "text": "長了一公分三毫米",
+          "next": "b06b"
+        },
+        {
+          "text": "長了三毫米",
+          "next": "b06c"
+        }
+      ]
+    },
+    "b06a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "五公分一毫米，就是五十一毫米。拿走四十八毫米，剩三毫米。",
+      "en": "It is fifty-one. Take away forty-eight. It is three.",
+      "next": "b07"
+    },
+    "b06b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "再走兩毫米，才到五公分，又多一毫米。加起來是三毫米。",
+      "en": "No. Two and one is three.",
+      "next": "b07"
+    },
+    "b06c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "又是三毫米。",
+      "en": "Three little lines again.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "座位板，圖紙要三公分九毫米，木塊是四公分二毫米。兩片船身，圖紙要十六公分，木塊是十六公分三毫米。幼龍扳著爪子算完，把爪子舉給你看。三根。",
+      "en": "You measure all the pieces. Three, three, and three. The dragon shows you its hand.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "三。三。都是三。",
+      "en": "Three. Three. All three.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "choice",
+      "prompt": "六塊木頭，每一塊都長了三毫米。為什麼呢？",
+      "options": [
+        {
+          "text": "埃文的尺壞了",
+          "next": "b10a"
+        },
+        {
+          "text": "埃文每次都看錯了",
+          "next": "b10b"
+        },
+        {
+          "text": "埃文是故意留長的",
+          "next": "b10c"
+        }
+      ]
+    },
+    "b10a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我們用的就是埃文的尺。他照這把尺鋸，尺壞了，量起來也會剛剛好。",
+      "en": "No. This is his ruler. He used it, too.",
+      "next": "b11"
+    },
+    "b10b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "看錯的人，會有時候多，有時候少。不會每次都剛好三毫米。",
+      "en": "He is too good. He is not wrong six times.",
+      "next": "b11"
+    },
+    "b10c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我也這樣想。錯得這麼整齊，就不是錯了。",
+      "en": "I think so, too. He wants it this way.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你把圖紙翻過來。背面也有字，寫得密密麻麻，邊邊還沾著木屑。最上面寫著：「給自己看的。」下面又補了一行：「你要看也可以。」",
+      "en": "You turn the paper over. There are more words on the back.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "圖紙的背面",
+      "text": "鋸子很急，手不急。所以每一塊木頭，我都鋸長三毫米。那三毫米不是給尺的，是給手的。用粗魚皮包著小木塊，慢慢磨，磨到跟圖紙一樣長。手磨過的邊，拼起來才不會留縫。\n\n客人說的話，我也記在這裡：\n\n第一位說：「師傅，您的船尾刻錯了。」\n\n第二位說：「我兒子會一直問我，船要往哪一邊走。」\n\n第三位問：「這是買一條送一條嗎？」我說，就只有一條。他把船放下了。\n\n第四位是賣魚的。他拿起來，看了好久，說：「這種船好。河不寬，船又長，沒有地方掉頭。去的時候這一頭在前面，回來的時候那一頭在前面。船不用轉身，坐船的人也不用轉身。」\n\n我問他怎麼知道。他沒有回答，只問我今天要不要買魚。\n\n他把船放回去，放得好輕。\n\n那天晚上，我又刻了一條。",
+      "glossary": [
+        {
+          "word": "掉頭",
+          "meaning": "轉過身，換成相反的方向"
+        },
+        {
+          "word": "船尾",
+          "meaning": "船的後面那一頭"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-two-bows-p01-1",
+          "level": "retrieve",
+          "prompt": "埃文為什麼把每一塊木頭都鋸長三毫米？",
+          "choices": [
+            "尺的前面斷了一小截",
+            "要留給手慢慢磨掉",
+            "木頭泡了水會變短",
+            "這樣可以賣貴一點"
+          ],
+          "answer": 1,
+          "explanation": "他寫：「那三毫米不是給尺的，是給手的。」手磨過的邊，拼起來才不會有縫。"
+        },
+        {
+          "id": "q3-two-bows-p01-2",
+          "level": "infer",
+          "prompt": "第三位客人問「買一條送一條嗎」，他把這條船看成了什麼？",
+          "choices": [
+            "一條刻壞了的船",
+            "一條送人的小船",
+            "兩條接在一起的船",
+            "一條翻過來的船"
+          ],
+          "answer": 2,
+          "explanation": "船有兩個船頭，他以為是兩條船，才會問是不是多送一條。埃文回答他「就只有一條」。"
+        },
+        {
+          "id": "q3-two-bows-p01-3",
+          "level": "infer",
+          "prompt": "照第四位客人說的，兩頭都是船頭有什麼好處？",
+          "choices": [
+            "船開得更快，不會晃",
+            "船比較輕，好搬上岸",
+            "可以多坐一倍的人",
+            "不必轉身，就能開回來"
+          ],
+          "answer": 3,
+          "explanation": "他說：「去的時候這一頭在前面，回來的時候那一頭在前面。船不用轉身。」"
+        }
+      ],
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "埃文教你們怎麼磨。你一手拿著包了粗魚皮的木塊，一手按住船底，沙，沙，沙。希爾薇磨船身，幼龍負責吹掉木屑，每吹一次，自己就打一個噴嚏。",
+      "en": "Now we all work together. You rub the wood. Sylvie rubs the wood. The dragon blows. Achoo!",
+      "listen": "work",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "量一量，再磨一磨。船底，十四公分五毫米。船頭，四公分八毫米，兩塊都是。船身和座位板也都對了。六塊木頭排成一排，摸起來滑溜溜的。",
+      "en": "You measure again. Now every piece is just right.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "line",
+      "speaker": "man",
+      "text": "先放船底。兩片船身靠在兩邊，再用兩個船頭夾緊。",
+      "en": "First the bottom. Then the sides. Then the two ends.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "man",
+      "text": "座位板最後放。放早了，船身會卡住。",
+      "en": "The seat goes in last.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "大家的手都準備好了。該照什麼順序拼？",
+      "items": [
+        "把磨好的船底放平",
+        "把兩片船身靠在船底兩邊",
+        "用兩個船頭把前後夾緊",
+        "把座位板放進去"
+      ],
+      "hint": "照埃文說的步驟點選",
+      "explanation": "埃文說，先放船底，再靠上船身，「用兩個船頭夾緊」，座位板要最後放，不然船身會卡住。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "喀。拼好了，一條縫也找不到。埃文從口袋裡拿出一個小木人，放在座位上。他端來一盆水，把船放上去，用手指輕輕一推，小船從你這邊，漂到幼龍那邊。",
+      "en": "Click! The boat is ready. Evan puts a little wood man on the seat. The boat goes to the dragon.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "小木人的臉一直向著你。幼龍用鼻子把船頂回來。船沒有轉身，小木人也沒有轉身。去的時候，他看著你。回來的時候，他還是看著你。",
+      "en": "The wood man looks at you. The boat comes back. It does not turn. He still looks at you.",
+      "listen": "turn",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你對著他揮揮手。埃文忽然不說話了。他盯著那盆水，自己的手也慢慢抬起來，在胸前小小地揮了兩下。",
+      "en": "You wave to the little man. Evan looks at the water. He waves, too.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "surprised",
+      "text": "我小時候，天天坐船過河，去對岸學木工。有人在岸上揮手。",
+      "en": "When I was a boy, I took a boat every day. Someone waved to me.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "man",
+      "text": "船走多遠，她就揮多久。我要是轉過頭，她就看不到我在看她了。",
+      "en": "She waved for a long time. I always looked back.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她在哪裡？我也要對她揮手。",
+      "en": "Where is she? I want to wave, too.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "sad",
+      "text": "我只記得，她的圍巾是黃色的。……原來，我一直在找她。",
+      "en": "I only know her yellow scarf. I still look for her.",
+      "listen": "yellow",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "「我的！」「我先看到的！」兩個聲音衝了過來。一對七歲的雙胞胎，姊姊麗莎，弟弟里昂，四隻手同時抓住了那條小船。大人都知道，他們連過年吃餅，都要搶第一口。",
+      "en": "It is mine! No, it is mine! Two children run to the boat. They are twins. They fight every day.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "“I am the captain!” 我是船長！我要坐船頭！",
+      "en": "I am the captain! I sit at the front!",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "“No! I am the captain!” 我才是船長！我要坐船頭！",
+      "en": "No! I am the captain!",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "他們低頭看船，姊姊摸摸這一頭，弟弟摸摸那一頭。兩個人的嘴巴一起張開，又一起閉上。過了好久，弟弟小聲問：「這條船……有兩個船頭嗎？」",
+      "en": "They look at the boat. She has one end. He has the other end. Does this boat have two fronts?",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "沒有屁股。",
+      "en": "It has no tail.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "姊姊掏出三枚銅幣，弟弟掏出兩枚，剛好五枚。雙胞胎一人抱一頭，走了。走到路口，姊姊要往左，弟弟要往右，兩個船長互相瞪著對方，船停在路中間，哪裡也去不了。",
+      "en": "They buy the boat. She goes left. He goes right. The boat does not move!",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "幾天後，埃文又要坐船去買木頭。這一次，你、希爾薇、幼龍和雙胞胎，全站在棧橋的白線後面，用力揮手。小船越來越小，埃文背對著船頭，臉又綠了，手一直揮，一直揮。",
+      "en": "Evan goes on the boat again. We all stand behind the white line. We wave and wave. He waves back.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "他吐了兩次。兩次都還在揮手。",
+      "en": "He was sick two times. He did not stop waving.",
+      "listen": "stop",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "no-stern",
+      "title": "沒有屁股的船",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}

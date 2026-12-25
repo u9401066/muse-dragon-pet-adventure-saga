@@ -58,7 +58,7 @@
       ]
     },
     {
-      "id": "sorry-donkey",
+      "id": "sorry-donkey", "height": 1.25,
       "kind": "clue",
       "sprite": "lost-courier-horse-restored",
       "name": "鹽販的驢子",

@@ -1331,3 +1331,111 @@
 - 立繪：neutral、excited、sad
 - 地圖：葛妲的石屋，長桌靠裡面那一側，站著；一團灰藍色的大毛衣，翹起來的淺色頭髮
 - 外觀：`a small earnest boy of six, round cheeks pink from cold, tousled flaxen hair sticking up from sleep, one missing front tooth, oversized grey-blue sweater with sleeves rolled three times reaching his knees, thick wool socks with one slipped down, pockets full of bread crumbs`
+
+### 畢格 `bigg`
+
+從山裡趕騾子下來賣貨的騾夫，〈手滑湯〉。四十五歲，男，1.80 公尺。
+
+- 臉與髮：寬臉，曬成紅褐色；捲捲的黑鬍子蓋住半張臉，鬍子裡常卡著豆子皮；頭髮短
+- 衣著：深褐色厚羊毛背心，芥末黃長袖上衣，袖子捲到手肘；厚羊毛綁腿，沾泥的高靴子
+- 隨身物：一頂寬邊氈帽；肩上一條空的騾子繩；手裡一條放硬了的圓長麵包
+- 姿態與脾氣：愛抱著手臂；固執，可是認輸的時候很大方
+- 關係：騾子叫「大石頭」；和珀兒吵架，後來一起喝湯
+- 立繪：neutral、surprised、excited
+- 地圖：旅店裡長桌左邊，站著。輪廓是又高又寬，抱著手臂，主色芥末黃配深褐。現在暫用 `man`
+- 外觀：`a big broad mule driver of forty-five, sun-reddened wide face, thick curly black beard, mustard yellow shirt with sleeves rolled to the elbows, dark brown heavy wool vest, wool leg wraps, muddy tall boots, wide-brimmed felt hat in one hand, arms crossed`
+
+### 珀兒 `pearl`
+
+海民船上的廚娘，替十二個人煮飯，〈手滑湯〉。說海語夾一點洛恩話。三十五歲，女，1.62 公尺。
+
+- 臉與髮：圓臉，曬成棕色，鼻梁上有雀斑；沙色頭髮編成一條粗辮子，盤在頭頂
+- 衣著：褪色的藏青厚外衣，袖口沾麵粉；粗帆布圍裙，口袋很深
+- 隨身物：腰帶插一把長木勺；懷裡一本捲邊的小簿子
+- 姿態與脾氣：說話快，手勢多；嘴巴兇，每個水手的胃口都記得
+- 關係：船上最年輕的水手皮可（十六歲，男，瘦，藍毛帽；只在插圖出現）
+- 立繪：neutral、sad、excited、smile
+- 地圖：旅店裡長桌右邊，站著。輪廓是矮而結實，頭頂一圈辮子，主色藏青。現在暫用 `woman`
+- 外觀：`a sturdy ship's cook of thirty-five, round tanned freckled face, sandy hair in a thick braid wound on top of her head, faded navy wool coat with flour on the cuffs, coarse canvas apron with deep pockets, long wooden ladle in her belt, a small curled notebook`
+
+### 泰德 `ted`
+
+急性子的漁夫，〈給下一個來借錢的人〉。三十二歲，男，1.75 公尺。不上地圖，只有對話與插圖。
+
+- 臉與髮：長臉，被風吹紅的鼻子，亂翹的紅褐色頭髮，下巴一點短鬍渣
+- 衣著：灰綠色粗毛衣，肘部補丁一塊紅一塊藍；鞋帶永遠沒綁好
+- 隨身物：一只扁扁的皮錢袋；一盞會微微晃動的船燈
+- 姿態與脾氣：站不住，兩隻腳換來換去；臉很容易紅
+- 關係：女兒六歲，同樣的紅褐頭髮，圍一條太短的舊布巾，結尾換成紅圍巾
+- 立繪：neutral、sad、excited
+- 外觀：`a restless fisherman of thirty-two, long wind-reddened face, messy auburn hair, short stubble, grey-green rough sweater with mismatched red and blue elbow patches, untied boot laces, flat leather purse, small ship lantern`
+
+### 布魯諾 `bruno`
+
+三燈港賣魚的人，〈海邊哪來的河〉。五十五歲，男，1.76 公尺。**含劇情祕密：灰渡人，從前在渡船上招呼客人。**
+
+- 臉與髮：方臉，皺紋都在眼角；灰白短捲髮，花白短鬍子；眼睛常看著很遠的地方
+- 衣著：洗得發白的藍色長衣，深灰長圍裙摺得很整齊，厚木底鞋
+- 隨身物：一根比人還高的舊木篙，中間有兩隻手握過的光滑痕跡（平常當魚攤的棚柱）；一盞提燈；葉子包的一條魚
+- 姿態與脾氣：站得很穩，兩腳分開；扶人的時候掌心向上
+- 關係：蒂莉和港口的孩子天天去坐他的「船」；他記得一個「辮子先到」的客人，自己說不出是誰
+- 立繪：neutral、sad、surprised、smile
+- 地圖：旅店東邊的路旁，站著。輪廓是方正的身體加一根長木篙，主色淡藍配深灰。現在暫用 `ruben`
+- 外觀：`a square-faced fishmonger of fifty-five, short curly grey hair and short grizzled beard, deep lines at his eyes, faded blue long tunic, neatly folded dark grey apron, thick wooden-soled shoes, one hand resting on a tall old wooden boat pole worn smooth in the middle, a small lantern`
+
+### 埃文 `evan-carver`
+
+木雕匠，〈兩頭都是船頭〉。三十八歲，男，1.78 公尺。**含劇情祕密：灰渡人。** 石磨鎮另有艾文 `evan`，不要混用。
+
+- 臉與髮：瘦長臉，臉色發青；淡褐色長髮用皮繩綁在腦後，髮尾卡著木屑
+- 衣著：米白襯衫，橄欖綠短背心，很多小口袋，口袋裡插著小銼刀
+- 隨身物：懷裡抱著一只木桶；手上有一條兩頭一樣的小木船
+- 姿態與脾氣：說話認真，不知道自己好笑；坐船一定背對船頭
+- 關係：客人是一對七歲的雙胞胎，姊姊麗莎、弟弟里昂，都是黑色短捲髮、一紅一藍的帽子（只在對話與插圖出現）
+- 立繪：neutral、sad、surprised
+- 地圖：船匠棚西邊，坐著或站著都可以。輪廓是瘦高加一只大木桶，主色橄欖綠。現在暫用 `copyist`
+- 外觀：`a thin wood carver of thirty-eight, long pale greenish face, light brown hair tied back with a leather cord, wood shavings in his hair, cream shirt, olive green short vest with many small pockets, hugging a wooden bucket, holding a palm-sized toy boat that has a bow at both ends`
+
+### 小石像鬼 `eave-gargoyle`
+
+找不到屋簷的石像鬼，〈溼腳印〉。石頭刻的幼獸，坐著 0.6 公尺高，大小和一隻中型狗差不多。
+
+- 長相：短角、小蝙蝠翅膀、圓肚子，肚子上刻一行小字（不要畫出可讀的字），嘴巴很大，前腳有尖爪
+- 兩態：失名時身體一部分是墨線、一部分留白，兩手摀嘴、臉頰鼓起、腳下一灘水；復名後蹲在簷角，嘴裡吐出一道彎彎的水
+- 立繪：neutral、sad、excited、smile
+- 地圖：先蹲在招領處後面，完成後在晒魚架東邊。現在暫用 `gate-gargoyle-blank`、`gate-gargoyle-restored`，需要縮小
+- 外觀：`a small young gothic stone gargoyle the size of a medium dog, stubby horns, tiny bat wings, round belly, wide mouth, little front claws, light grey limestone, both hands pressed over its mouth, cheeks puffed out, water dripping`
+
+### 泰德的女兒 `ted-girl`
+
+借錢的漁夫泰德的小女兒。五歲，女，1.05 公尺。
+
+- 臉與髮：圓臉，淺棕短髮翹起一撮，鼻頭紅紅的
+- 衣著：改小的深藍漁夫外套，袖子捲了三折；故事最後多一條紅圍巾
+- 姿態與脾氣：牽著大人的手，另一隻手把貝殼貼在耳邊；聽同一個故事會假裝是第一次
+- 立繪：neutral
+- 地圖：不上地圖，只在船匠棚的對話出現
+- 外觀：`a five-year-old fisher's daughter, round face, short light brown hair with one tuft sticking up, red nose tip, oversized dark blue fisher coat with sleeves rolled three times, holding a seashell to her ear`
+
+### 麗莎 `lisa`
+
+來買小船的雙胞胎姊姊。七歲，女，1.18 公尺。
+
+- 臉與髮：黑色短捲髮，門牙缺一顆
+- 衣著：紅色毛線帽，米白厚毛衣，灰色長褲
+- 姿態與脾氣：說話和弟弟同時開口，手先伸出來
+- 關係：和弟弟里昂臉一樣，只有帽子不同，請兩人一起畫
+- 立繪：neutral
+- 地圖：不上地圖，只在埃文的木箱旁對話出現
+- 外觀：`a seven-year-old twin girl, short curly black hair, one missing front tooth, red knitted cap, thick cream sweater, grey trousers, one hand reaching out`
+
+### 里昂 `leon`
+
+來買小船的雙胞胎弟弟。七歲，男，1.18 公尺。
+
+- 臉與髮：黑色短捲髮，和姊姊一模一樣
+- 衣著：藍色毛線帽，米白厚毛衣，灰色長褲
+- 姿態與脾氣：和姊姊同時開口，說完會看姊姊一眼
+- 立繪：neutral
+- 地圖：不上地圖，只在埃文的木箱旁對話出現
+- 外觀：`a seven-year-old twin boy, short curly black hair, blue knitted cap, thick cream sweater, grey trousers, glancing sideways`
