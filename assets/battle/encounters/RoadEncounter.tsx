@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Question } from '../../../src/content/schema.ts';
 import { FRESH, type Team } from '../../../src/engine/duel.ts';
 import { vigor } from '../../../src/engine/breath.ts';
+import { isTooHard } from '../../../src/engine/foe.ts';
 import type { SaveData } from '../../../src/save/types.ts';
 import type { Gains } from '../../../src/save/actions.ts';
 import { BattlePanel } from '../../../src/ui/BattlePanel.tsx';
@@ -63,7 +64,7 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
       {image && <img src={image} alt="" />}
     </div>
     <h2 id="road-foe">{foe.name}</h2>
-    <Challenge foe={foe} grade={foe.level} difficulty={maxDifficulty === 2 ? '基礎、中等' : '基礎到進階'} />
+    <Challenge foe={foe} hard={isTooHard(foe.level, save.player.grade)} />
     <p>{lead}</p>
     <p className="soft" role="status">{state === 'failed' ? '暫時讀不到題目。可以再試一次，或先繞開。' :
       '這是失名者的影子。你在後方念出答案，希爾薇和龍迎戰。輸了就回城鎮歇息，行囊裡的東西一樣都不會少。'}</p>

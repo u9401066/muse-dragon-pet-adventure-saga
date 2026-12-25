@@ -190,6 +190,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
           <VitalBar compact state="true" value={foe.hp - bars.foeHp} before={foe.hp - foeWas} max={foe.hp} /></div>
       </div>
       {!intro && !over && !playing && <p key={warning} className={intent === 'attack' || duel.acted ? 'warn' : 'warn hot'} role="status">{warning}{bonus && <small>{bonus}</small>}</p>}
+      {!over && <small className="exam">{gradeLabel(exam)}</small>}
       <section className="desk">
         {intro ? (
           fitting ? <>
@@ -206,7 +207,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
               <button type="button" className="go" onClick={() => setFitting(false)}>穿好了</button>
             </div>
           </> : <><h2>{foe.name}</h2>
-            <Challenge foe={foe} grade={exam} difficulty={difficultyRange(pool.current)} mixed={rite === 'curse'} />
+            <Challenge foe={foe} difficulty={difficultyRange(pool.current)} mixed={rite === 'curse'} />
             <p>{known ? `${foe.friend}想陪你練習。輸贏都沒關係。` : opened.times > 0 ? `牠停下來，看了你一眼。牠記得你${opened.kept > 0 ? '，也記得你念回來的那幾個字' : ''}。` : foe.intro}</p>
             {opened.ally && <p className="note">{opened.ally}趕來支援：「第一下，我替你們擋。」</p>}
             {opened.ember && <p className="note">掌心的餘燼還溫著。開場就帶 2 顆星。</p>}
@@ -248,7 +249,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
               {live && ((hints > 0 && struck.length === 0 && s.choices.length > 2) || (tools.heal > 0 && duel.hp < PLAYER_HP)) && <div className="kit" inert={playing}>
                 {hints > 0 && struck.length === 0 && s.choices.length > 2 && <button type="button" onClick={strike}>劃掉一個<small>剩 {hints}</small></button>}
                 {tools.heal > 0 && duel.hp < PLAYER_HP && <button type="button" onClick={drink}>喝熱湯<small>剩 {tools.heal}</small></button>}</div>}
-              <div className="question-text"><span className="question-rank">{gradeLabel(exam)} · {difficultyLabel[q.difficulty]}</span>{isLost(q.id) && <span className="question-rank lost">{picked === s.answer ? '回來了' : '有東西消失了'}</span>}<p className="prompt">{q.prompt}</p></div>
+              <div className="question-text"><span className="question-rank">{difficultyLabel[q.difficulty]}</span>{isLost(q.id) && <span className="question-rank lost">{picked === s.answer ? '回來了' : '有東西消失了'}</span>}<p className="prompt">{q.prompt}</p></div>
               {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" onLoad={() => setDrawn(q.id)} />}
               <div inert={playing} className={s.choices.every(c => c.length <= 14) ? 'brief-options' : undefined}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>
               {picked !== null && <p className="why" ref={why}>{q.explanation}</p>}

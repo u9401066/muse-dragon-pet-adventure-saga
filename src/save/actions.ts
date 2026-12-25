@@ -62,7 +62,7 @@ export type GameAction =
   | { type: 'roam'; room: RoomSlug; line: string }
   | { type: 'work'; source: string; events: WorkEvent[] }
   | { type: 'time'; mode: TimeMode }
-  /** 讀的篇幅：短一點（3）或長一點（5）。決定先走哪條路、哪些對手標「太難」 */
+  /** 讀的篇幅：短一點（3）或長一點（5）。決定先走哪條路、哪些對手標「困難」 */
   | { type: 'grade'; grade: 3 | 5 }
   | { type: 'sound'; on: boolean }
   | { type: 'voice'; on: boolean }

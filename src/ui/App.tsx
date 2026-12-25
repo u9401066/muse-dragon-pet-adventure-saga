@@ -362,8 +362,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         height={Math.round(stage.current!.clientHeight * 0.45)} team={teamFor(save, o.encounter.foe.id)} onAnswer={(q, choice) => act({ type: 'answer', id: q.id, choice }).gains} onLeave={(lost) => { setOverlay(null); if (lost) battle.retreat(); }} />}
       {o?.kind === 'ask' && foe && (
         <section className="sheet low">
-          <h2>{foe.name}</h2><Challenge foe={foe} grade={foe.level} /><p>{foe.intro}</p>
-          {isTooHard(foe.level, grade) && <p className="note"><b>太難</b>　這裡的題目比較深。希爾薇和龍會迎戰，你可以在後方幫忙念字。</p>}
+          <h2>{foe.name}</h2><Challenge foe={foe} hard={isTooHard(foe.level, grade)} /><p>{foe.intro}</p>
+          {isTooHard(foe.level, grade) && <p className="note">這裡的題目比較深。希爾薇和龍會迎戰，你可以在後方幫忙念字。</p>}
           <div className="row"><button type="button" className="quiet" onClick={() => setOverlay(null)}>先繞開</button>
             <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{isTooHard(foe.level, grade) ? '還是要試' : '替牠喚名'}</button></div>
         </section>

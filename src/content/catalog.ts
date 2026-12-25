@@ -1,6 +1,7 @@
 /** 自動產生，請勿手改：bun run content */
 export const chapters: readonly { id: string; title: string }[] = [
   {"id":"ch-g0-last-line","title":"最後一行"},
+  {"id":"ch-g3-eleventh-chime","title":"第十一只風鈴"},
   {"id":"ch-g3-harbor-bowl","title":"第五只碗"},
   {"id":"ch-g3-millstone-wall","title":"牆上的數字"},
   {"id":"ch-g3-missing-sign","title":"少一支的路標"},
@@ -21,6 +22,7 @@ export const questZones: readonly { id: string; zone: string }[] = [
   {"id":"m3-sign-gone","zone":"crossroads-inn"},
   {"id":"m3-singing-road","zone":"crossroads-inn"},
   {"id":"m3-sixteen-years-late","zone":"three-lamps-harbor"},
+  {"id":"m3-walking-griffin","zone":"chime-watch"},
   {"id":"m3-what-to-write","zone":"crossroads-inn"},
   {"id":"m5-airing-day","zone":"sealed-library"},
   {"id":"m5-average-sixteen","zone":"silent-granary"},

@@ -74,7 +74,9 @@
 .road-encounter .row button { min-width: 0; padding-inline: 6px; }
 @media (max-height: 500px) { .road-encounter .road-view { display: none; } }
 
-/* 題庫年級獨立於角色等級，戰前才顯示整條。 */
+/* 題庫年級給想知道的人看，寫在戰場的角落，不搶題目。 */
+.battle .exam { position: absolute; right: 8px; top: calc(45% - 21px); padding: 0 6px; font-size: 12px; line-height: 17px; color: #f7eed6; background: #2b1a0e8c; border-radius: 3px; pointer-events: none; }
+.battle[data-fit="2"] .exam { top: calc(35% - 21px); }
 .phone .battle .desk { background: var(--rpg-paper, var(--vellum)); }
 .phone .battle .bar { background: var(--rpg-paper, var(--vellum)); border-color: var(--rpg-wood, #492819); }
 .battle .bar em { margin-left: 4px; padding-inline: 3px; }

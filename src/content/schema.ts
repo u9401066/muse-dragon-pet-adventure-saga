@@ -361,7 +361,7 @@ export const foeFileSchema = z.object({
       id: z.string().min(1),
       name: z.string().min(1),
       kind: foeKindSchema,
-      /** 程度＝年級；大於小孩檔案年級時顯示「太難」 */
+      /** 程度＝年級；大於小孩檔案年級時顯示「困難」 */
       level: gradeSchema,
       hp: z.number().int().positive(),
       power: z.number().int().positive(),

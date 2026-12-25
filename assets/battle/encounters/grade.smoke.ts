@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
 import { files } from '../../../src/content/banks.ts';
 import { questionFileSchema } from '../../../src/content/schema.ts';
 import { BREATH, breathOf } from '../../../src/engine/breath.ts';
@@ -53,4 +54,13 @@ test('解咒每輪五科不重複，跨輪不連抽同科，整副用完前不�
     }
     expect(subjectOf(next(1).id)).not.toBe(subjects.at(-1));
   }
+});
+
+test('戰鬥外不寫年級，只有「困難」；年級進了戰鬥才看得到', () => {
+  for (const file of ['src/ui/world/ZoneScene.ts', 'src/ui/App.tsx', 'assets/battle/encounters/Challenge.tsx', 'assets/battle/encounters/RoadEncounter.tsx']) {
+    const code = readFileSync(file, 'utf-8');
+    expect(code.includes('gradeLabel'), file).toBe(false);
+    expect(code.includes('太難'), file).toBe(false);
+  }
+  expect(readFileSync('src/ui/BattlePanel.tsx', 'utf-8')).toContain('className="exam"');
 });
