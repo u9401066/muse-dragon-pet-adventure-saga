@@ -1,7 +1,7 @@
 /** 城鎮地圖、驛馬與「上次說到」的規則：純函式，不碰畫面（docs/small-map.md） */
-import type { Quest, Terrain, Zone, ZoneObject } from '../content/schema.ts';
+import type { Quest, Zone, ZoneObject } from '../content/schema.ts';
 import type { SaveData } from '../save/types.ts';
-import { gatesOf, TILE, terrainAt } from './map.ts';
+import { gatesOf, TILE } from './map.ts';
 import { closedTo, trackedOf } from './quest.ts';
 import type { Told } from './retell.ts';
 
@@ -39,9 +39,6 @@ export function spotOn(zone: Zone, id: string): [number, number] | null {
 
 /** 去過的地方：記過足跡，或那裡的故事已經開始（更新前的存檔沒有足跡） */
 export const visited = (z: Zone, p: SaveData['progress']): boolean => !!p.explored[z.id]?.length || !!p.story[z.story];
-/** 驛馬只走大道：要站在路上、橋上，或城鎮旁邊才叫得到 */
-export const onRoad = (g: Terrain, at: Tile, stops: readonly Tile[]): boolean =>
-  '=b'.includes(terrainAt(g, at[0], at[1])) || stops.some((s) => Math.hypot(s[0] - at[0], s[1] - at[1]) < 46);
 export type Ride = 'ok' | 'here' | 'unknown' | 'closed' | 'wild';
 export function rideTo(z: Zone, here: string | null, road: boolean, p: SaveData['progress']): Ride {
   if (closedTo(z, p)) return 'closed';

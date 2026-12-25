@@ -1,0 +1,19 @@
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 7d53c43..fc24b5a 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -9,2 +9,3 @@ import { mountVista } from '../../../assets/map/horizon/vista.ts';
+ import { mountRoom } from '../../../assets/map/verge/room.ts';
++import { borrowedScale, stepPin } from '../../../assets/map/verge/sizing.ts';
+ import { SIGHT } from '../../engine/chart.ts';
+@@ -249,3 +250,4 @@ export class ZoneScene extends Phaser.Scene {
+       const body = resting ? 'npc-king-dog-rest' : pose && this.textures.exists(pose) ? pose : bodyOf(o), drawn = !this.textures.exists(body) && isDrawn(body) ? this.props.look(body) : null, img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
+-      img.setScale(drawn ? drawn.scale : stature(img, body, 64)); this.tinted.push(img);
++      const borrowed = SHEETS[body] ? undefined : borrowedScale(o.name, body, img.height);
++      img.setScale(borrowed ?? drawn?.scale ?? stature(img, body, 64)); this.tinted.push(img);
+       if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+@@ -348,3 +350,3 @@ export class ZoneScene extends Phaser.Scene {
+     if (o) return a ? [a.img.x, a.img.y - (a.rise ?? (a.shade ? 62 : 66))] : top(o);
+-    if (this.d.room) return [this.gates[0]!.x, this.gates[0]!.y - TILE];
++    if (this.d.room) return stepPin(this.gates[0]!);
+     const room = this.d.zone.rooms?.find((r) => r.objects.some((e) => e.id === id)), door = room && this.map.objects.find((e) => e.door?.to === room.id)?.door;

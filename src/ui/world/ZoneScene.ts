@@ -9,6 +9,7 @@ import { NORTH, SIDE, outskirts, outcrop } from '../../../assets/map/horizon/ter
 import { mountVista } from '../../../assets/map/horizon/vista.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { mountRoom } from '../../../assets/map/verge/room.ts';
+import { borrowedScale, stepPin } from '../../../assets/map/verge/sizing.ts';
 import { SIGHT } from '../../engine/chart.ts';
 import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
 import { foes } from '../content.ts';
@@ -21,6 +22,7 @@ import { Clues } from './clues.ts';
 import { drawGround, drawRoom } from './ground.ts';
 import { INK } from './ink.ts';
 import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
+import { sheltered } from '../../../assets/map/sightline/view.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
 import { bodyOf, isDrawn, Props, SHEETS, spriteOf } from './props.ts';
 import { gestureFrame } from '../../../assets/map/gestures/index.ts';
@@ -65,6 +67,7 @@ export class ZoneScene extends Phaser.Scene {
   private blank: Blank | null = null;
   private actors: Actor[] = [];
   private covers: Cover[] = [];
+  private sight: Phaser.GameObjects.Image[] = [];
   private gates: Gate[] = [];
   private tinted: (Phaser.GameObjects.Image)[] = [];
   private chests = new Map<string, Phaser.GameObjects.Image>();
@@ -97,6 +100,7 @@ export class ZoneScene extends Phaser.Scene {
     this.inspection.clear();
     this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
     this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.marks = []; this.halos = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
+    this.sight.length = 0;
     this.props ??= new Props(this.textures);
     this.props.make('air', drawAir); frameAir(this.textures);
     const { map, props } = this, { dpr } = data, W = map.rows[0]!.length * TILE, H = map.rows.length * TILE, blankKey = `${data.zone.id}-blank`;
@@ -197,7 +201,7 @@ export class ZoneScene extends Phaser.Scene {
   /** 立起一張圖，並登記色調與遮擋 */
   private stand(key: string, x: number, y: number, scale: number, foot: number, under: number, wild = false): Phaser.GameObjects.Image {
     const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale).setDepth(y - under), w = img.displayWidth, h = img.displayHeight;
-    if (h > 90 || wild) this.covers.push({ img, l: x - w / 2 + 14, r: x + w / 2 - 14, t: y - h * foot + 16, b: y - under, hide: false, faded: wild ? .18 : .38 });
+    if (h > 90 || wild || (!this.d.room && under > 0 && h > 48)) this.covers.push({ img, l: x - w / 2 + 14, r: x + w / 2 - 14, t: y - h * foot + 16, b: y - under, hide: false, faded: wild ? .18 : .38 });
     this.tinted.push(img);
     return img;
   }
@@ -226,6 +230,7 @@ export class ZoneScene extends Phaser.Scene {
     const key = facade && this.textures.exists('town-'+facade) ? 'town-'+facade : o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : detailOf(o, this.d.completed) ?? spriteOf(o);
     const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key), big = o.kind === 'building';
     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
+    if (!big && !this.d.room) this.sight.push(img);
     if (key === 'town-mill') this.motion?.mill(this, this.props, img);
     if (o.kind === 'chest') this.chests.set(o.id, img.setVisible(!this.underground(o)));
     for (const [dx, up] of windows ?? []) lights.windows.push([x + dx, y - up, y - 7]);
@@ -253,7 +258,8 @@ export class ZoneScene extends Phaser.Scene {
       const resting = o.id === 'king-dog' && this.d.completed?.includes('q5-king-retires') && this.textures.exists('npc-king-dog-rest');
       const pose = !o.path && gestureFrame(o.id, false, this.time.now, this.d.still, this.d.completed);
       const body = resting ? 'npc-king-dog-rest' : pose && this.textures.exists(pose) ? pose : bodyOf(o), drawn = !this.textures.exists(body) && isDrawn(body) ? this.props.look(body) : null, img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
-      img.setScale(drawn ? drawn.scale : stature(img, body, 64)); this.tinted.push(img);
+      const borrowed = SHEETS[body] ? undefined : borrowedScale(o.name, body, img.height);
+      img.setScale(borrowed ?? drawn?.scale ?? stature(img, body, 64)); this.tinted.push(img);
       if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) }, was = /^(.+)-(blank|restored)$/.exec(o.sprite);
       // 以失名者模樣站在地圖上的角色（信使馬、酒杯小妖）用戰鬥的正式圖
@@ -352,7 +358,7 @@ export class ZoneScene extends Phaser.Scene {
     const top = (o: ZoneObject): [number, number] => [(o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, o.at[1] * TILE - 2];
     const o = this.map.objects.find((e) => e.id === id), a = this.actors.find((e) => e.o === o);
     if (o) return a ? [a.img.x, a.img.y - (a.rise ?? (a.shade ? 62 : 66))] : top(o);
-    if (this.d.room) return [this.gates[0]!.x, this.gates[0]!.y - TILE];
+    if (this.d.room) return stepPin(this.gates[0]!);
     const room = this.d.zone.rooms?.find((r) => r.objects.some((e) => e.id === id)), door = room && this.map.objects.find((e) => e.door?.to === room.id)?.door;
     return door ? [(door.at[0] + 0.5) * TILE, door.at[1] * TILE - 4] : null;
   }
@@ -574,10 +580,11 @@ export class ZoneScene extends Phaser.Scene {
     this.tick = 0;
     const view = this.cameras.main.worldView;
     for (const c of this.covers) {
-      const covers = (x:number,y:number) => y < c.b && y > c.t && x + 12 > c.l && x - 12 < c.r;
+      const covers = (x:number,y:number) => y < c.b && y > c.t - (this.d.room ? 0 : 12) && x + 12 > c.l && x - 12 < c.r;
       c.hide = covers(p.x,p.y) || [party.dragon, party.guide].some((e) => e.visible && covers(e.x, e.y));
       // 畫面外的房屋與樹不必送去繪製；留一點邊，走路時不會突然冒出來
       c.img.visible = c.r > view.x - 70 && c.l < view.right + 70 && c.b > view.y - 60 && c.t < view.bottom + 60;
+      if (!this.d.room && !c.hide && c.img.visible) c.hide = sheltered(c, party, this.actors, this.sight);
     }
     this.clues.look(p.x, p.y); this.smell(p.x, p.y);
     emit('tread', ...this.where);

@@ -11,9 +11,14 @@ test('室內外景蓋到鏡頭四邊，門外石階對準每間屋的門', () =>
     seen.add(kind);
     if (room.id.includes('cellar')) expect(kind).toBe('vault');
     if (zone.water === 'sea') expect(kind).toBe('port');
-    for (const [width, height] of [[320, 568], [390, 844], [480, 940], [480, 1180], [480, 375]] as const) {
+    for (const [width, height] of [[320, 568], [390, 844], [480, 940], [480, 1180], [480, 375], [480, 320]] as const) {
       const b = roomEdges(map, width, height, 74, 230);
       const margin = Math.max(0, (width - b.w) / 2);
+      expect(b.roof).toBe(b.upper * 2);
+      expect(b.path).toBe(b.lower * 2);
+      const gap = Math.max(0, height - 74 - 230 - b.h) / 2;
+      expect(b.upper).toBeGreaterThanOrEqual(74 + gap + 1);
+      expect(b.lower).toBeGreaterThanOrEqual(230 + gap + 1);
       expect(b.upper + b.lower + b.h).toBeGreaterThanOrEqual(height);
       expect(b.roof).toBeGreaterThanOrEqual(b.w + 2 * margin);
       expect(b.door - b.path / 2).toBeLessThanOrEqual(-margin);

@@ -375,4 +375,8 @@ for (let y = CELL / 2; y < H; y += CELL) {
   }
   rows.push(row);
 }
+// 行走世界（src/engine/realm.ts）用的地理形狀：海岸、河、路與森林的折線，單位和座標都與全圖相同
+const flat = (pts: P[]) => pts.map((p) => p.map((n) => Math.round(n * 10) / 10));
+const shape = { land: flat(land), isles: isles.map(flat), lake: flat(lake), rivers: rivers.map(flat), oldRiver: flat(oldRiver), cliffs: cliffs.map(flat), forest, roads: roads.map((x) => ({ id: x.id, pts: flat(x.pts) })), lanes: lanes.map(flat) };
+writeFileSync('src/content/maps/kingdom-shape.json', '{\n' + Object.entries(shape).map(([k, v]) => `"${k}": ${JSON.stringify(v)}`).join(',\n') + '\n}\n');
 writeFileSync('src/content/maps/kingdom-terrain.json', JSON.stringify({ cell: CELL, terrain: rows }, null, 1) + '\n');

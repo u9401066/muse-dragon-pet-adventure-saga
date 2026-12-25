@@ -6,15 +6,21 @@ import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
 import { roadTales } from '../src/content/catalog.ts';
 import { itemById, kingdom, quests, zones } from '../src/ui/content.ts';
+import { STATION } from '../src/ui/art-list.ts';
+import { stations } from '../src/ui/realm.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
+import { LAND_ART } from '../src/ui/world/land-art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
 import { bodyOf, partySheets, SHEETS, suitSheets, zoneSheets } from '../src/ui/world/props.ts';
 
 const root = resolve(import.meta.dir, '..', 'assets');
+const LAND_FILES = LAND_ART.map((k) => resolve(roadFile(k)));
 export function artPacks(): Record<string, string[]> {
   // 也當對話頭像的圖要留成單獨的檔案，<img> 才能直接用
   const alone = new Set(Object.values(COMPANIONS).map((f) => resolve(f)));
   const out: Record<string, string[]> = {}, put = (name: string, file: string) => { if (!alone.has(file)) (out[name] ??= []).push(file); };
+  // 王國的地面與樹石：一走出城就要用，自成一包
+  for (const file of LAND_FILES) put('land', file);
   // 地圖立牌：隊伍一包、好幾個地區都用的一包、其餘跟著地區走
   const party = new Set([...partySheets(), ...suitSheets()]), where = new Map<string, Set<string>>();
   for (const z of zones) {
@@ -26,7 +32,7 @@ export function artPacks(): Record<string, string[]> {
     const file = resolve(s!.url), used = where.get(key), name = party.has(key) ? 'map-party' : used?.size === 1 ? `map-${[...used][0]}` : used ? 'map-common' : 'map-rest';
     if (file.startsWith(`${root}/map/`) && !(pack.has(file) && pack.get(file) !== 'map-rest')) pack.set(file, name);
   }
-  for (const [file, name] of pack) put(name, file);
+  for (const [file, name] of pack) if (!LAND_FILES.includes(file)) put(name, file);
   // 人物按地區分小包。希爾薇與幼龍還會直接放進龍巢與手札的 img，保留獨立檔。
   const faces = new Map<string, { part: number; bytes: number }>();
   for (const folder of ['avatars', 'portraits']) {
@@ -44,7 +50,7 @@ export function artPacks(): Record<string, string[]> {
     }
   }
   // 大地圖的地標：一定會一起出現。腳下的大圖塊（walk）走到才載，保留獨立檔
-  readdirSync(`${root}/maps/depth`).filter((x) => x.endsWith('.webp')).sort().forEach((f, i) => put(`map-realm-${1 + (i % 2)}`, `${root}/maps/depth/${f}`));
+  readdirSync(`${root}/maps/depth`).filter((x) => x.endsWith('.webp')).sort().filter((f) => !LAND_FILES.includes(`${root}/maps/depth/${f}`)).forEach((f, i) => put(`map-realm-${1 + (i % 2)}`, `${root}/maps/depth/${f}`));
   // 失名者：每一種的所有姿勢一包
   for (const f of readdirSync(`${root}/foes`).filter((x) => x.endsWith('.webp')).sort()) put(`foe-${f.replace(/-[a-z]+\.webp$/, '')}`, `${root}/foes/${f}`);
   // 封面一包先到，開場動畫另一包
@@ -72,6 +78,8 @@ export function artPacks(): Record<string, string[]> {
     batch.bytes += bytes;
     goods.set(item.kind, batch);
   }
+  // 小站的主景跟著大區
+  for (const s of stations) for (const f of [STATION[s.id]].filter((x) => x !== undefined)) put(`stations-${s.region}`, resolve(f));
   // 長路：沒有被別的包收走的圖，只有一條路用的跟著那條路，其餘放一包
   const packed = new Set(Object.values(out).flat()), treks = new Map<string, Set<string>>();
   kingdom.regions.forEach((r, i) => { for (const key of roadKeys(i)) { const file = resolve(roadFile(key)); if (!packed.has(file) && !alone.has(file)) treks.set(file, (treks.get(file) ?? new Set()).add(r.id)); } });
