@@ -154,162 +154,179 @@ import portrait0 from '../../assets/portraits/aaron-neutral.webp';
 import portrait1 from '../../assets/portraits/ada-neutral.webp';
 import portrait2 from '../../assets/portraits/anno-neutral.webp';
 import portrait3 from '../../assets/portraits/ansel-neutral.webp';
-import portrait4 from '../../assets/portraits/apprentice-neutral.webp';
-import portrait5 from '../../assets/portraits/apprentice-surprised.webp';
-import portrait6 from '../../assets/portraits/barken-neutral.webp';
-import portrait7 from '../../assets/portraits/barlow-neutral.webp';
-import portrait8 from '../../assets/portraits/barney-neutral.webp';
-import portrait9 from '../../assets/portraits/barney-surprised.webp';
-import portrait10 from '../../assets/portraits/bart-gentle.webp';
-import portrait11 from '../../assets/portraits/bart-neutral.webp';
-import portrait12 from '../../assets/portraits/bart-sad.webp';
-import portrait13 from '../../assets/portraits/barty-neutral.webp';
-import portrait14 from '../../assets/portraits/barty-surprised.webp';
-import portrait15 from '../../assets/portraits/becca-neutral.webp';
-import portrait16 from '../../assets/portraits/becky-neutral.webp';
-import portrait17 from '../../assets/portraits/benno-neutral.webp';
-import portrait18 from '../../assets/portraits/berland-neutral.webp';
-import portrait19 from '../../assets/portraits/bern-neutral.webp';
-import portrait20 from '../../assets/portraits/bess-neutral.webp';
-import portrait21 from '../../assets/portraits/beth-neutral.webp';
-import portrait22 from '../../assets/portraits/bigg-neutral.webp';
-import portrait23 from '../../assets/portraits/book-girl-neutral.webp';
-import portrait24 from '../../assets/portraits/boton-neutral.webp';
-import portrait25 from '../../assets/portraits/bowl-seller-neutral.webp';
-import portrait26 from '../../assets/portraits/boy-neutral.webp';
-import portrait27 from '../../assets/portraits/boy-sad.webp';
-import portrait28 from '../../assets/portraits/braid-girl-neutral.webp';
-import portrait29 from '../../assets/portraits/bran-neutral.webp';
-import portrait30 from '../../assets/portraits/brie-neutral.webp';
-import portrait31 from '../../assets/portraits/bruno-neutral.webp';
-import portrait32 from '../../assets/portraits/cairn-man-neutral.webp';
-import portrait33 from '../../assets/portraits/cian-neutral.webp';
-import portrait34 from '../../assets/portraits/clerk-neutral.webp';
-import portrait35 from '../../assets/portraits/cobbler-neutral.webp';
-import portrait36 from '../../assets/portraits/cyrus-exposed.webp';
-import portrait37 from '../../assets/portraits/cyrus-neutral.webp';
-import portrait38 from '../../assets/portraits/cyrus-weary.webp';
-import portrait39 from '../../assets/portraits/daisy-neutral.webp';
-import portrait40 from '../../assets/portraits/danny-neutral.webp';
-import portrait41 from '../../assets/portraits/danny-wife-neutral.webp';
-import portrait42 from '../../assets/portraits/daya-neutral.webp';
-import portrait43 from '../../assets/portraits/dayan-neutral.webp';
-import portrait44 from '../../assets/portraits/dirk-neutral.webp';
-import portrait45 from '../../assets/portraits/dora-neutral.webp';
-import portrait46 from '../../assets/portraits/dorn-neutral.webp';
-import portrait47 from '../../assets/portraits/dragon-excited.webp';
-import portrait48 from '../../assets/portraits/dragon-hungry.webp';
-import portrait49 from '../../assets/portraits/dragon-neutral.webp';
-import portrait50 from '../../assets/portraits/dragon-sad.webp';
-import portrait51 from '../../assets/portraits/dugan-neutral.webp';
-import portrait52 from '../../assets/portraits/evan-carver-neutral.webp';
-import portrait53 from '../../assets/portraits/evan-neutral.webp';
-import portrait54 from '../../assets/portraits/faro-neutral.webp';
-import portrait55 from '../../assets/portraits/finn-neutral.webp';
-import portrait56 from '../../assets/portraits/fisher-wife-neutral.webp';
-import portrait57 from '../../assets/portraits/flory-neutral.webp';
-import portrait58 from '../../assets/portraits/garo-neutral.webp';
-import portrait59 from '../../assets/portraits/glenn-exposed.webp';
-import portrait60 from '../../assets/portraits/glenn-neutral.webp';
-import portrait61 from '../../assets/portraits/glenn-weary.webp';
-import portrait62 from '../../assets/portraits/goose-neutral.webp';
-import portrait63 from '../../assets/portraits/granny-ink-neutral.webp';
-import portrait64 from '../../assets/portraits/granny-ink-sad.webp';
-import portrait65 from '../../assets/portraits/granny-wa-neutral.webp';
-import portrait66 from '../../assets/portraits/greta-neutral.webp';
-import portrait67 from '../../assets/portraits/gunni-neutral.webp';
-import portrait68 from '../../assets/portraits/gus-neutral.webp';
-import portrait69 from '../../assets/portraits/hailey-neutral.webp';
-import portrait70 from '../../assets/portraits/hank-neutral.webp';
-import portrait71 from '../../assets/portraits/hank-sad.webp';
-import portrait72 from '../../assets/portraits/hank-surprised.webp';
-import portrait73 from '../../assets/portraits/hannah-neutral.webp';
-import portrait74 from '../../assets/portraits/hawk-neutral.webp';
-import portrait75 from '../../assets/portraits/hilda-neutral.webp';
-import portrait76 from '../../assets/portraits/hugo-neutral.webp';
-import portrait77 from '../../assets/portraits/hunt-neutral.webp';
-import portrait78 from '../../assets/portraits/hunter-neutral.webp';
-import portrait79 from '../../assets/portraits/ida-neutral.webp';
-import portrait80 from '../../assets/portraits/ike-neutral.webp';
-import portrait81 from '../../assets/portraits/innkeeper-neutral.webp';
-import portrait82 from '../../assets/portraits/ivo-neutral.webp';
-import portrait83 from '../../assets/portraits/jamie-neutral.webp';
-import portrait84 from '../../assets/portraits/king-dog-neutral.webp';
-import portrait85 from '../../assets/portraits/kole-neutral.webp';
-import portrait86 from '../../assets/portraits/kuno-neutral.webp';
-import portrait87 from '../../assets/portraits/leon-neutral.webp';
-import portrait88 from '../../assets/portraits/linnie-neutral.webp';
-import portrait89 from '../../assets/portraits/lisa-neutral.webp';
-import portrait90 from '../../assets/portraits/liv-neutral.webp';
-import portrait91 from '../../assets/portraits/locke-neutral.webp';
-import portrait92 from '../../assets/portraits/luca-neutral.webp';
-import portrait93 from '../../assets/portraits/ludden-neutral.webp';
-import portrait94 from '../../assets/portraits/luyi-neutral.webp';
-import portrait95 from '../../assets/portraits/maggie-neutral.webp';
-import portrait96 from '../../assets/portraits/maggie-surprised.webp';
-import portrait97 from '../../assets/portraits/marin-neutral.webp';
-import portrait98 from '../../assets/portraits/martha-neutral.webp';
-import portrait99 from '../../assets/portraits/martin-neutral.webp';
-import portrait100 from '../../assets/portraits/matty-neutral.webp';
-import portrait101 from '../../assets/portraits/meg-neutral.webp';
-import portrait102 from '../../assets/portraits/mira-neutral.webp';
-import portrait103 from '../../assets/portraits/mira-smile.webp';
-import portrait104 from '../../assets/portraits/molly-neutral.webp';
-import portrait105 from '../../assets/portraits/mori-neutral.webp';
-import portrait106 from '../../assets/portraits/ned-neutral.webp';
-import portrait107 from '../../assets/portraits/net-apprentice-neutral.webp';
-import portrait108 from '../../assets/portraits/niall-neutral.webp';
-import portrait109 from '../../assets/portraits/nina-neutral.webp';
-import portrait110 from '../../assets/portraits/nisha-neutral.webp';
-import portrait111 from '../../assets/portraits/norm-neutral.webp';
-import portrait112 from '../../assets/portraits/noya-neutral.webp';
-import portrait113 from '../../assets/portraits/ogg-neutral.webp';
-import portrait114 from '../../assets/portraits/old-courier-neutral.webp';
-import portrait115 from '../../assets/portraits/old-fisher-neutral.webp';
-import portrait116 from '../../assets/portraits/ollie-neutral.webp';
-import portrait117 from '../../assets/portraits/ona-neutral.webp';
-import portrait118 from '../../assets/portraits/orlo-neutral.webp';
-import portrait119 from '../../assets/portraits/otis-neutral.webp';
-import portrait120 from '../../assets/portraits/pearl-neutral.webp';
-import portrait121 from '../../assets/portraits/peggy-neutral.webp';
-import portrait122 from '../../assets/portraits/pella-neutral.webp';
-import portrait123 from '../../assets/portraits/penny-neutral.webp';
-import portrait124 from '../../assets/portraits/perrin-neutral.webp';
-import portrait125 from '../../assets/portraits/pip-neutral.webp';
-import portrait126 from '../../assets/portraits/quinn-neutral.webp';
-import portrait127 from '../../assets/portraits/rainer-neutral.webp';
-import portrait128 from '../../assets/portraits/raymond-neutral.webp';
-import portrait129 from '../../assets/portraits/rose-gentle.webp';
-import portrait130 from '../../assets/portraits/rose-neutral.webp';
-import portrait131 from '../../assets/portraits/rowan-neutral.webp';
-import portrait132 from '../../assets/portraits/ruben-neutral.webp';
-import portrait133 from '../../assets/portraits/sabin-neutral.webp';
-import portrait134 from '../../assets/portraits/salt-peddler-neutral.webp';
-import portrait135 from '../../assets/portraits/shepherd-neutral.webp';
-import portrait136 from '../../assets/portraits/shipwright-neutral.webp';
-import portrait137 from '../../assets/portraits/suna-neutral.webp';
-import portrait138 from '../../assets/portraits/sunny-neutral.webp';
-import portrait139 from '../../assets/portraits/sylvie-determined.webp';
-import portrait140 from '../../assets/portraits/sylvie-gentle.webp';
-import portrait141 from '../../assets/portraits/sylvie-neutral.webp';
-import portrait142 from '../../assets/portraits/sylvie-sad.webp';
-import portrait143 from '../../assets/portraits/sylvie-surprised.webp';
-import portrait144 from '../../assets/portraits/tasha-neutral.webp';
-import portrait145 from '../../assets/portraits/teacher-neutral.webp';
-import portrait146 from '../../assets/portraits/ted-girl-neutral.webp';
-import portrait147 from '../../assets/portraits/ted-neutral.webp';
-import portrait148 from '../../assets/portraits/thomas-moved.webp';
-import portrait149 from '../../assets/portraits/thomas-neutral.webp';
-import portrait150 from '../../assets/portraits/tilda-neutral.webp';
-import portrait151 from '../../assets/portraits/tilly-neutral.webp';
-import portrait152 from '../../assets/portraits/tir-neutral.webp';
-import portrait153 from '../../assets/portraits/torben-neutral.webp';
-import portrait154 from '../../assets/portraits/tovi-neutral.webp';
-import portrait155 from '../../assets/portraits/trader-neutral.webp';
-import portrait156 from '../../assets/portraits/tully-neutral.webp';
-import portrait157 from '../../assets/portraits/vera-neutral.webp';
-import portrait158 from '../../assets/portraits/willy-neutral.webp';
-import portrait159 from '../../assets/portraits/window-boy-neutral.webp';
+import portrait4 from '../../assets/portraits/ansel-sad.webp';
+import portrait5 from '../../assets/portraits/ansel-smile.webp';
+import portrait6 from '../../assets/portraits/apprentice-neutral.webp';
+import portrait7 from '../../assets/portraits/apprentice-surprised.webp';
+import portrait8 from '../../assets/portraits/barken-neutral.webp';
+import portrait9 from '../../assets/portraits/barlow-neutral.webp';
+import portrait10 from '../../assets/portraits/barney-neutral.webp';
+import portrait11 from '../../assets/portraits/barney-surprised.webp';
+import portrait12 from '../../assets/portraits/bart-gentle.webp';
+import portrait13 from '../../assets/portraits/bart-neutral.webp';
+import portrait14 from '../../assets/portraits/bart-sad.webp';
+import portrait15 from '../../assets/portraits/barty-neutral.webp';
+import portrait16 from '../../assets/portraits/barty-surprised.webp';
+import portrait17 from '../../assets/portraits/becca-neutral.webp';
+import portrait18 from '../../assets/portraits/becky-neutral.webp';
+import portrait19 from '../../assets/portraits/benno-neutral.webp';
+import portrait20 from '../../assets/portraits/berland-neutral.webp';
+import portrait21 from '../../assets/portraits/bern-neutral.webp';
+import portrait22 from '../../assets/portraits/bess-neutral.webp';
+import portrait23 from '../../assets/portraits/beth-neutral.webp';
+import portrait24 from '../../assets/portraits/bigg-neutral.webp';
+import portrait25 from '../../assets/portraits/book-girl-neutral.webp';
+import portrait26 from '../../assets/portraits/boton-neutral.webp';
+import portrait27 from '../../assets/portraits/bowl-seller-neutral.webp';
+import portrait28 from '../../assets/portraits/boy-neutral.webp';
+import portrait29 from '../../assets/portraits/boy-sad.webp';
+import portrait30 from '../../assets/portraits/braid-girl-neutral.webp';
+import portrait31 from '../../assets/portraits/bran-neutral.webp';
+import portrait32 from '../../assets/portraits/brie-neutral.webp';
+import portrait33 from '../../assets/portraits/bruno-neutral.webp';
+import portrait34 from '../../assets/portraits/cairn-man-neutral.webp';
+import portrait35 from '../../assets/portraits/cian-neutral.webp';
+import portrait36 from '../../assets/portraits/clerk-neutral.webp';
+import portrait37 from '../../assets/portraits/cobbler-neutral.webp';
+import portrait38 from '../../assets/portraits/cyrus-exposed.webp';
+import portrait39 from '../../assets/portraits/cyrus-neutral.webp';
+import portrait40 from '../../assets/portraits/cyrus-weary.webp';
+import portrait41 from '../../assets/portraits/daisy-neutral.webp';
+import portrait42 from '../../assets/portraits/danny-neutral.webp';
+import portrait43 from '../../assets/portraits/danny-wife-neutral.webp';
+import portrait44 from '../../assets/portraits/daya-neutral.webp';
+import portrait45 from '../../assets/portraits/dayan-neutral.webp';
+import portrait46 from '../../assets/portraits/dirk-neutral.webp';
+import portrait47 from '../../assets/portraits/dora-neutral.webp';
+import portrait48 from '../../assets/portraits/dorn-neutral.webp';
+import portrait49 from '../../assets/portraits/dragon-excited.webp';
+import portrait50 from '../../assets/portraits/dragon-hungry.webp';
+import portrait51 from '../../assets/portraits/dragon-neutral.webp';
+import portrait52 from '../../assets/portraits/dragon-sad.webp';
+import portrait53 from '../../assets/portraits/dugan-neutral.webp';
+import portrait54 from '../../assets/portraits/evan-carver-neutral.webp';
+import portrait55 from '../../assets/portraits/evan-neutral.webp';
+import portrait56 from '../../assets/portraits/faro-neutral.webp';
+import portrait57 from '../../assets/portraits/finn-neutral.webp';
+import portrait58 from '../../assets/portraits/fisher-wife-neutral.webp';
+import portrait59 from '../../assets/portraits/flory-neutral.webp';
+import portrait60 from '../../assets/portraits/flory-sad.webp';
+import portrait61 from '../../assets/portraits/flory-surprised.webp';
+import portrait62 from '../../assets/portraits/garo-neutral.webp';
+import portrait63 from '../../assets/portraits/glenn-exposed.webp';
+import portrait64 from '../../assets/portraits/glenn-neutral.webp';
+import portrait65 from '../../assets/portraits/glenn-weary.webp';
+import portrait66 from '../../assets/portraits/goose-neutral.webp';
+import portrait67 from '../../assets/portraits/granny-ink-neutral.webp';
+import portrait68 from '../../assets/portraits/granny-ink-sad.webp';
+import portrait69 from '../../assets/portraits/granny-wa-neutral.webp';
+import portrait70 from '../../assets/portraits/greta-neutral.webp';
+import portrait71 from '../../assets/portraits/gunni-neutral.webp';
+import portrait72 from '../../assets/portraits/gus-neutral.webp';
+import portrait73 from '../../assets/portraits/hailey-neutral.webp';
+import portrait74 from '../../assets/portraits/hank-neutral.webp';
+import portrait75 from '../../assets/portraits/hank-sad.webp';
+import portrait76 from '../../assets/portraits/hank-surprised.webp';
+import portrait77 from '../../assets/portraits/hannah-neutral.webp';
+import portrait78 from '../../assets/portraits/hannah-surprised.webp';
+import portrait79 from '../../assets/portraits/hawk-neutral.webp';
+import portrait80 from '../../assets/portraits/hilda-neutral.webp';
+import portrait81 from '../../assets/portraits/hilda-surprised.webp';
+import portrait82 from '../../assets/portraits/hugo-neutral.webp';
+import portrait83 from '../../assets/portraits/hunt-neutral.webp';
+import portrait84 from '../../assets/portraits/hunter-neutral.webp';
+import portrait85 from '../../assets/portraits/ida-neutral.webp';
+import portrait86 from '../../assets/portraits/ike-neutral.webp';
+import portrait87 from '../../assets/portraits/innkeeper-neutral.webp';
+import portrait88 from '../../assets/portraits/ivo-neutral.webp';
+import portrait89 from '../../assets/portraits/jamie-neutral.webp';
+import portrait90 from '../../assets/portraits/king-dog-neutral.webp';
+import portrait91 from '../../assets/portraits/kole-neutral.webp';
+import portrait92 from '../../assets/portraits/kuno-neutral.webp';
+import portrait93 from '../../assets/portraits/leon-neutral.webp';
+import portrait94 from '../../assets/portraits/linnie-determined.webp';
+import portrait95 from '../../assets/portraits/linnie-neutral.webp';
+import portrait96 from '../../assets/portraits/linnie-sad.webp';
+import portrait97 from '../../assets/portraits/linnie-smile.webp';
+import portrait98 from '../../assets/portraits/lisa-neutral.webp';
+import portrait99 from '../../assets/portraits/liv-neutral.webp';
+import portrait100 from '../../assets/portraits/locke-neutral.webp';
+import portrait101 from '../../assets/portraits/luca-neutral.webp';
+import portrait102 from '../../assets/portraits/luca-smile.webp';
+import portrait103 from '../../assets/portraits/luca-worried.webp';
+import portrait104 from '../../assets/portraits/ludden-neutral.webp';
+import portrait105 from '../../assets/portraits/ludden-smile.webp';
+import portrait106 from '../../assets/portraits/ludden-worried.webp';
+import portrait107 from '../../assets/portraits/luyi-neutral.webp';
+import portrait108 from '../../assets/portraits/maggie-neutral.webp';
+import portrait109 from '../../assets/portraits/maggie-surprised.webp';
+import portrait110 from '../../assets/portraits/marin-neutral.webp';
+import portrait111 from '../../assets/portraits/martha-neutral.webp';
+import portrait112 from '../../assets/portraits/martin-neutral.webp';
+import portrait113 from '../../assets/portraits/martin-surprised.webp';
+import portrait114 from '../../assets/portraits/matty-neutral.webp';
+import portrait115 from '../../assets/portraits/matty-smile.webp';
+import portrait116 from '../../assets/portraits/matty-surprised.webp';
+import portrait117 from '../../assets/portraits/meg-neutral.webp';
+import portrait118 from '../../assets/portraits/mira-neutral.webp';
+import portrait119 from '../../assets/portraits/mira-smile.webp';
+import portrait120 from '../../assets/portraits/molly-neutral.webp';
+import portrait121 from '../../assets/portraits/mori-neutral.webp';
+import portrait122 from '../../assets/portraits/ned-neutral.webp';
+import portrait123 from '../../assets/portraits/net-apprentice-neutral.webp';
+import portrait124 from '../../assets/portraits/niall-neutral.webp';
+import portrait125 from '../../assets/portraits/nina-neutral.webp';
+import portrait126 from '../../assets/portraits/nisha-neutral.webp';
+import portrait127 from '../../assets/portraits/norm-neutral.webp';
+import portrait128 from '../../assets/portraits/noya-neutral.webp';
+import portrait129 from '../../assets/portraits/ogg-neutral.webp';
+import portrait130 from '../../assets/portraits/old-courier-neutral.webp';
+import portrait131 from '../../assets/portraits/old-fisher-neutral.webp';
+import portrait132 from '../../assets/portraits/ollie-neutral.webp';
+import portrait133 from '../../assets/portraits/ona-neutral.webp';
+import portrait134 from '../../assets/portraits/orlo-neutral.webp';
+import portrait135 from '../../assets/portraits/otis-neutral.webp';
+import portrait136 from '../../assets/portraits/pearl-neutral.webp';
+import portrait137 from '../../assets/portraits/peggy-neutral.webp';
+import portrait138 from '../../assets/portraits/pella-neutral.webp';
+import portrait139 from '../../assets/portraits/penny-neutral.webp';
+import portrait140 from '../../assets/portraits/perrin-neutral.webp';
+import portrait141 from '../../assets/portraits/pip-neutral.webp';
+import portrait142 from '../../assets/portraits/quinn-neutral.webp';
+import portrait143 from '../../assets/portraits/rainer-neutral.webp';
+import portrait144 from '../../assets/portraits/raymond-neutral.webp';
+import portrait145 from '../../assets/portraits/raymond-smile.webp';
+import portrait146 from '../../assets/portraits/rose-gentle.webp';
+import portrait147 from '../../assets/portraits/rose-neutral.webp';
+import portrait148 from '../../assets/portraits/rowan-neutral.webp';
+import portrait149 from '../../assets/portraits/ruben-neutral.webp';
+import portrait150 from '../../assets/portraits/sabin-neutral.webp';
+import portrait151 from '../../assets/portraits/salt-peddler-neutral.webp';
+import portrait152 from '../../assets/portraits/shepherd-neutral.webp';
+import portrait153 from '../../assets/portraits/shipwright-neutral.webp';
+import portrait154 from '../../assets/portraits/suna-neutral.webp';
+import portrait155 from '../../assets/portraits/sunny-neutral.webp';
+import portrait156 from '../../assets/portraits/sylvie-determined.webp';
+import portrait157 from '../../assets/portraits/sylvie-gentle.webp';
+import portrait158 from '../../assets/portraits/sylvie-neutral.webp';
+import portrait159 from '../../assets/portraits/sylvie-sad.webp';
+import portrait160 from '../../assets/portraits/sylvie-surprised.webp';
+import portrait161 from '../../assets/portraits/tasha-neutral.webp';
+import portrait162 from '../../assets/portraits/teacher-neutral.webp';
+import portrait163 from '../../assets/portraits/ted-girl-neutral.webp';
+import portrait164 from '../../assets/portraits/ted-neutral.webp';
+import portrait165 from '../../assets/portraits/thomas-moved.webp';
+import portrait166 from '../../assets/portraits/thomas-neutral.webp';
+import portrait167 from '../../assets/portraits/tilda-neutral.webp';
+import portrait168 from '../../assets/portraits/tilly-neutral.webp';
+import portrait169 from '../../assets/portraits/tir-neutral.webp';
+import portrait170 from '../../assets/portraits/torben-neutral.webp';
+import portrait171 from '../../assets/portraits/tovi-neutral.webp';
+import portrait172 from '../../assets/portraits/trader-neutral.webp';
+import portrait173 from '../../assets/portraits/tully-neutral.webp';
+import portrait174 from '../../assets/portraits/vera-neutral.webp';
+import portrait175 from '../../assets/portraits/willy-neutral.webp';
+import portrait176 from '../../assets/portraits/window-boy-neutral.webp';
 import backdrop0 from '../../assets/battle/chime-watch.webp';
 import backdrop1 from '../../assets/battle/crossroads-inn.webp';
 import backdrop2 from '../../assets/battle/east-bridge.webp';
@@ -1063,162 +1080,179 @@ export const PORTRAIT: Readonly<Record<string, string>> = {
   'ada-neutral': portrait1,
   'anno-neutral': portrait2,
   'ansel-neutral': portrait3,
-  'apprentice-neutral': portrait4,
-  'apprentice-surprised': portrait5,
-  'barken-neutral': portrait6,
-  'barlow-neutral': portrait7,
-  'barney-neutral': portrait8,
-  'barney-surprised': portrait9,
-  'bart-gentle': portrait10,
-  'bart-neutral': portrait11,
-  'bart-sad': portrait12,
-  'barty-neutral': portrait13,
-  'barty-surprised': portrait14,
-  'becca-neutral': portrait15,
-  'becky-neutral': portrait16,
-  'benno-neutral': portrait17,
-  'berland-neutral': portrait18,
-  'bern-neutral': portrait19,
-  'bess-neutral': portrait20,
-  'beth-neutral': portrait21,
-  'bigg-neutral': portrait22,
-  'book-girl-neutral': portrait23,
-  'boton-neutral': portrait24,
-  'bowl-seller-neutral': portrait25,
-  'boy-neutral': portrait26,
-  'boy-sad': portrait27,
-  'braid-girl-neutral': portrait28,
-  'bran-neutral': portrait29,
-  'brie-neutral': portrait30,
-  'bruno-neutral': portrait31,
-  'cairn-man-neutral': portrait32,
-  'cian-neutral': portrait33,
-  'clerk-neutral': portrait34,
-  'cobbler-neutral': portrait35,
-  'cyrus-exposed': portrait36,
-  'cyrus-neutral': portrait37,
-  'cyrus-weary': portrait38,
-  'daisy-neutral': portrait39,
-  'danny-neutral': portrait40,
-  'danny-wife-neutral': portrait41,
-  'daya-neutral': portrait42,
-  'dayan-neutral': portrait43,
-  'dirk-neutral': portrait44,
-  'dora-neutral': portrait45,
-  'dorn-neutral': portrait46,
-  'dragon-excited': portrait47,
-  'dragon-hungry': portrait48,
-  'dragon-neutral': portrait49,
-  'dragon-sad': portrait50,
-  'dugan-neutral': portrait51,
-  'evan-carver-neutral': portrait52,
-  'evan-neutral': portrait53,
-  'faro-neutral': portrait54,
-  'finn-neutral': portrait55,
-  'fisher-wife-neutral': portrait56,
-  'flory-neutral': portrait57,
-  'garo-neutral': portrait58,
-  'glenn-exposed': portrait59,
-  'glenn-neutral': portrait60,
-  'glenn-weary': portrait61,
-  'goose-neutral': portrait62,
-  'granny-ink-neutral': portrait63,
-  'granny-ink-sad': portrait64,
-  'granny-wa-neutral': portrait65,
-  'greta-neutral': portrait66,
-  'gunni-neutral': portrait67,
-  'gus-neutral': portrait68,
-  'hailey-neutral': portrait69,
-  'hank-neutral': portrait70,
-  'hank-sad': portrait71,
-  'hank-surprised': portrait72,
-  'hannah-neutral': portrait73,
-  'hawk-neutral': portrait74,
-  'hilda-neutral': portrait75,
-  'hugo-neutral': portrait76,
-  'hunt-neutral': portrait77,
-  'hunter-neutral': portrait78,
-  'ida-neutral': portrait79,
-  'ike-neutral': portrait80,
-  'innkeeper-neutral': portrait81,
-  'ivo-neutral': portrait82,
-  'jamie-neutral': portrait83,
-  'king-dog-neutral': portrait84,
-  'kole-neutral': portrait85,
-  'kuno-neutral': portrait86,
-  'leon-neutral': portrait87,
-  'linnie-neutral': portrait88,
-  'lisa-neutral': portrait89,
-  'liv-neutral': portrait90,
-  'locke-neutral': portrait91,
-  'luca-neutral': portrait92,
-  'ludden-neutral': portrait93,
-  'luyi-neutral': portrait94,
-  'maggie-neutral': portrait95,
-  'maggie-surprised': portrait96,
-  'marin-neutral': portrait97,
-  'martha-neutral': portrait98,
-  'martin-neutral': portrait99,
-  'matty-neutral': portrait100,
-  'meg-neutral': portrait101,
-  'mira-neutral': portrait102,
-  'mira-smile': portrait103,
-  'molly-neutral': portrait104,
-  'mori-neutral': portrait105,
-  'ned-neutral': portrait106,
-  'net-apprentice-neutral': portrait107,
-  'niall-neutral': portrait108,
-  'nina-neutral': portrait109,
-  'nisha-neutral': portrait110,
-  'norm-neutral': portrait111,
-  'noya-neutral': portrait112,
-  'ogg-neutral': portrait113,
-  'old-courier-neutral': portrait114,
-  'old-fisher-neutral': portrait115,
-  'ollie-neutral': portrait116,
-  'ona-neutral': portrait117,
-  'orlo-neutral': portrait118,
-  'otis-neutral': portrait119,
-  'pearl-neutral': portrait120,
-  'peggy-neutral': portrait121,
-  'pella-neutral': portrait122,
-  'penny-neutral': portrait123,
-  'perrin-neutral': portrait124,
-  'pip-neutral': portrait125,
-  'quinn-neutral': portrait126,
-  'rainer-neutral': portrait127,
-  'raymond-neutral': portrait128,
-  'rose-gentle': portrait129,
-  'rose-neutral': portrait130,
-  'rowan-neutral': portrait131,
-  'ruben-neutral': portrait132,
-  'sabin-neutral': portrait133,
-  'salt-peddler-neutral': portrait134,
-  'shepherd-neutral': portrait135,
-  'shipwright-neutral': portrait136,
-  'suna-neutral': portrait137,
-  'sunny-neutral': portrait138,
-  'sylvie-determined': portrait139,
-  'sylvie-gentle': portrait140,
-  'sylvie-neutral': portrait141,
-  'sylvie-sad': portrait142,
-  'sylvie-surprised': portrait143,
-  'tasha-neutral': portrait144,
-  'teacher-neutral': portrait145,
-  'ted-girl-neutral': portrait146,
-  'ted-neutral': portrait147,
-  'thomas-moved': portrait148,
-  'thomas-neutral': portrait149,
-  'tilda-neutral': portrait150,
-  'tilly-neutral': portrait151,
-  'tir-neutral': portrait152,
-  'torben-neutral': portrait153,
-  'tovi-neutral': portrait154,
-  'trader-neutral': portrait155,
-  'tully-neutral': portrait156,
-  'vera-neutral': portrait157,
-  'willy-neutral': portrait158,
-  'window-boy-neutral': portrait159,
+  'ansel-sad': portrait4,
+  'ansel-smile': portrait5,
+  'apprentice-neutral': portrait6,
+  'apprentice-surprised': portrait7,
+  'barken-neutral': portrait8,
+  'barlow-neutral': portrait9,
+  'barney-neutral': portrait10,
+  'barney-surprised': portrait11,
+  'bart-gentle': portrait12,
+  'bart-neutral': portrait13,
+  'bart-sad': portrait14,
+  'barty-neutral': portrait15,
+  'barty-surprised': portrait16,
+  'becca-neutral': portrait17,
+  'becky-neutral': portrait18,
+  'benno-neutral': portrait19,
+  'berland-neutral': portrait20,
+  'bern-neutral': portrait21,
+  'bess-neutral': portrait22,
+  'beth-neutral': portrait23,
+  'bigg-neutral': portrait24,
+  'book-girl-neutral': portrait25,
+  'boton-neutral': portrait26,
+  'bowl-seller-neutral': portrait27,
+  'boy-neutral': portrait28,
+  'boy-sad': portrait29,
+  'braid-girl-neutral': portrait30,
+  'bran-neutral': portrait31,
+  'brie-neutral': portrait32,
+  'bruno-neutral': portrait33,
+  'cairn-man-neutral': portrait34,
+  'cian-neutral': portrait35,
+  'clerk-neutral': portrait36,
+  'cobbler-neutral': portrait37,
+  'cyrus-exposed': portrait38,
+  'cyrus-neutral': portrait39,
+  'cyrus-weary': portrait40,
+  'daisy-neutral': portrait41,
+  'danny-neutral': portrait42,
+  'danny-wife-neutral': portrait43,
+  'daya-neutral': portrait44,
+  'dayan-neutral': portrait45,
+  'dirk-neutral': portrait46,
+  'dora-neutral': portrait47,
+  'dorn-neutral': portrait48,
+  'dragon-excited': portrait49,
+  'dragon-hungry': portrait50,
+  'dragon-neutral': portrait51,
+  'dragon-sad': portrait52,
+  'dugan-neutral': portrait53,
+  'evan-carver-neutral': portrait54,
+  'evan-neutral': portrait55,
+  'faro-neutral': portrait56,
+  'finn-neutral': portrait57,
+  'fisher-wife-neutral': portrait58,
+  'flory-neutral': portrait59,
+  'flory-sad': portrait60,
+  'flory-surprised': portrait61,
+  'garo-neutral': portrait62,
+  'glenn-exposed': portrait63,
+  'glenn-neutral': portrait64,
+  'glenn-weary': portrait65,
+  'goose-neutral': portrait66,
+  'granny-ink-neutral': portrait67,
+  'granny-ink-sad': portrait68,
+  'granny-wa-neutral': portrait69,
+  'greta-neutral': portrait70,
+  'gunni-neutral': portrait71,
+  'gus-neutral': portrait72,
+  'hailey-neutral': portrait73,
+  'hank-neutral': portrait74,
+  'hank-sad': portrait75,
+  'hank-surprised': portrait76,
+  'hannah-neutral': portrait77,
+  'hannah-surprised': portrait78,
+  'hawk-neutral': portrait79,
+  'hilda-neutral': portrait80,
+  'hilda-surprised': portrait81,
+  'hugo-neutral': portrait82,
+  'hunt-neutral': portrait83,
+  'hunter-neutral': portrait84,
+  'ida-neutral': portrait85,
+  'ike-neutral': portrait86,
+  'innkeeper-neutral': portrait87,
+  'ivo-neutral': portrait88,
+  'jamie-neutral': portrait89,
+  'king-dog-neutral': portrait90,
+  'kole-neutral': portrait91,
+  'kuno-neutral': portrait92,
+  'leon-neutral': portrait93,
+  'linnie-determined': portrait94,
+  'linnie-neutral': portrait95,
+  'linnie-sad': portrait96,
+  'linnie-smile': portrait97,
+  'lisa-neutral': portrait98,
+  'liv-neutral': portrait99,
+  'locke-neutral': portrait100,
+  'luca-neutral': portrait101,
+  'luca-smile': portrait102,
+  'luca-worried': portrait103,
+  'ludden-neutral': portrait104,
+  'ludden-smile': portrait105,
+  'ludden-worried': portrait106,
+  'luyi-neutral': portrait107,
+  'maggie-neutral': portrait108,
+  'maggie-surprised': portrait109,
+  'marin-neutral': portrait110,
+  'martha-neutral': portrait111,
+  'martin-neutral': portrait112,
+  'martin-surprised': portrait113,
+  'matty-neutral': portrait114,
+  'matty-smile': portrait115,
+  'matty-surprised': portrait116,
+  'meg-neutral': portrait117,
+  'mira-neutral': portrait118,
+  'mira-smile': portrait119,
+  'molly-neutral': portrait120,
+  'mori-neutral': portrait121,
+  'ned-neutral': portrait122,
+  'net-apprentice-neutral': portrait123,
+  'niall-neutral': portrait124,
+  'nina-neutral': portrait125,
+  'nisha-neutral': portrait126,
+  'norm-neutral': portrait127,
+  'noya-neutral': portrait128,
+  'ogg-neutral': portrait129,
+  'old-courier-neutral': portrait130,
+  'old-fisher-neutral': portrait131,
+  'ollie-neutral': portrait132,
+  'ona-neutral': portrait133,
+  'orlo-neutral': portrait134,
+  'otis-neutral': portrait135,
+  'pearl-neutral': portrait136,
+  'peggy-neutral': portrait137,
+  'pella-neutral': portrait138,
+  'penny-neutral': portrait139,
+  'perrin-neutral': portrait140,
+  'pip-neutral': portrait141,
+  'quinn-neutral': portrait142,
+  'rainer-neutral': portrait143,
+  'raymond-neutral': portrait144,
+  'raymond-smile': portrait145,
+  'rose-gentle': portrait146,
+  'rose-neutral': portrait147,
+  'rowan-neutral': portrait148,
+  'ruben-neutral': portrait149,
+  'sabin-neutral': portrait150,
+  'salt-peddler-neutral': portrait151,
+  'shepherd-neutral': portrait152,
+  'shipwright-neutral': portrait153,
+  'suna-neutral': portrait154,
+  'sunny-neutral': portrait155,
+  'sylvie-determined': portrait156,
+  'sylvie-gentle': portrait157,
+  'sylvie-neutral': portrait158,
+  'sylvie-sad': portrait159,
+  'sylvie-surprised': portrait160,
+  'tasha-neutral': portrait161,
+  'teacher-neutral': portrait162,
+  'ted-girl-neutral': portrait163,
+  'ted-neutral': portrait164,
+  'thomas-moved': portrait165,
+  'thomas-neutral': portrait166,
+  'tilda-neutral': portrait167,
+  'tilly-neutral': portrait168,
+  'tir-neutral': portrait169,
+  'torben-neutral': portrait170,
+  'tovi-neutral': portrait171,
+  'trader-neutral': portrait172,
+  'tully-neutral': portrait173,
+  'vera-neutral': portrait174,
+  'willy-neutral': portrait175,
+  'window-boy-neutral': portrait176,
 };
 export const BACKDROP: Readonly<Record<string, string>> = {
   'chime-watch': backdrop0,
