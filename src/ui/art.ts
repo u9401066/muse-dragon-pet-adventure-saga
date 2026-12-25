@@ -1,8 +1,12 @@
-/** 對話立繪與小說頁插圖。圖放進資料夾後執行 bun run content 就會登記；沒有圖的人物自動改用墨線小人 */
+/** 對話立繪與小說頁插圖。圖放進資料夾後執行 bun run content 就會登記；沒有半身立繪的人物改用專屬小圖 */
+export { avatarOf } from './avatars.ts';
 import { PORTRAIT, SCENE } from './art-list.ts';
 
 /** 劇本用通用小人登場的人物（cast），在這裡對到他自己的立繪代號。清單見 docs/portrait-list.md */
 export const PEOPLE: Readonly<Record<string, string>> = {
+  湯瑪: 'thomas', 葛蘭: 'glenn', 巴特: 'bart', 芬恩: 'finn', 燭匠: 'clerk', 蘿絲: 'rose', 小布: 'boy', 米菈: 'mira',
+  抱著書的女孩: 'book-girl', 坐窗邊的男孩: 'window-boy', 綁辮子的女孩: 'braid-girl',
+  信使馬: 'lost-courier-horse-restored', 疊起來的錫杯: 'tankard-imp-blank', 酒杯小妖: 'tankard-imp-restored',
   瑪莎: 'martha', 漢克: 'hank', 安諾: 'anno', 蒂莉: 'tilly', 歐文: 'shipwright',
   葛妲: 'shepherd', 席恩: 'cian', 魯本: 'ruben', 妮莎: 'nisha', 艾克: 'ike', 阿石: 'cairn-man',
   托本: 'torben', 揹籃子的男人: 'torben', 艾妲: 'ada', 杜根: 'dugan', 沃恩: 'hunter',

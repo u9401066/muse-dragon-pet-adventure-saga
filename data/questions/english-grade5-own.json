@@ -1352,7 +1352,7 @@
         "Amy and Ben"
       ],
       "answer": 2,
-      "explanation": "昨天整天都是晴天，不可能被雨淋濕，所以 Ken 的話不合。晴天可以放風箏，也可以選擇待在家裡看書。",
+      "explanation": "昨天整天都是晴天，不可能被雨淋溼，所以 Ken 的話不合。晴天可以放風箏，也可以選擇待在家裡看書。",
       "difficulty": 3,
       "status": "published",
       "author": "claude",
@@ -1512,7 +1512,7 @@
         "It will rain in ten minutes."
       ],
       "answer": 1,
-      "explanation": "雨傘和鞋子濕了，表示之前下過雨；現在天空是藍的、大家不撐傘，表示雨停了。只看濕雨傘，就會誤以為現在還在下雨。",
+      "explanation": "雨傘和鞋子溼了，表示之前下過雨；現在天空是藍的、大家不撐傘，表示雨停了。只看溼雨傘，就會誤以為現在還在下雨。",
       "difficulty": 3,
       "status": "published",
       "author": "claude",
@@ -2601,7 +2601,7 @@
         "脫掉鞋子再進去"
       ],
       "answer": 1,
-      "explanation": "wet 是濕的，floor 是地板，牌子提醒地板濕滑，要慢慢走。跑過去最容易滑倒。",
+      "explanation": "wet 是溼的，floor 是地板，牌子提醒地板溼滑，要慢慢走。跑過去最容易滑倒。",
       "difficulty": 2,
       "status": "published",
       "author": "claude",

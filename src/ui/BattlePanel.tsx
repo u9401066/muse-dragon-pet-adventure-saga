@@ -51,12 +51,19 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
   const [outfit, setOutfit] = useState<BattleEquipment>(initial);
   useEffect(() => { scene.equip(wornItems(outfit)); }, [scene, outfit]);
   const [playing, setPlaying] = useState(false);
+  // 引擎立即結算。上方銘文與體力等到命中才改，若同回合反擊則分兩次顯示。
+  const [shown, setShown] = useState(duel);
+  const bars = playing ? shown : duel;
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   const play = (ms: number) => {
     clearTimeout(timer.current);
+    setShown(duel);
     setPlaying(true);
-    timer.current = setTimeout(() => setPlaying(false), ms);
+    const id = setTimeout(() => setPlaying(false), ms);
+    timer.current = id;
+    // 分頁切回來時，上一回合的動畫可能剛恢復，勿覆蓋新回合的數字。
+    return (next: Duel) => { if (timer.current === id) setShown(next); };
   };
   const intent = intentOf(duel.turn, foe.period);
   // 解咒只借用墨漬鬼影外觀，不套用牠的招式。
@@ -89,7 +96,11 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
   useEffect(() => {
     if (!late || !live) return;
     const r = timeout(duel, rules);
-    if (r.taken || r.blocked) { play(520); scene.strike(r.taken, r.blocked, intent === 'heavy'); sound.play(r.blocked ? 'guard' : 'hurt', 0.14); }
+    if (r.taken || r.blocked) {
+      const show = play(520);
+      scene.strike(r.taken, r.blocked, intent === 'heavy', () => show(r.next));
+      sound.play(r.blocked ? 'guard' : 'hurt', 0.14);
+    }
     setDuel(r.next);
     setNote(intent === 'charge' ? '沙漏流盡了，牠還在蓄力。題目還在，慢慢想。' : '沙漏流盡，牠搶先動了。題目還在，慢慢想。');
     if (r.next.hp <= 0) setOver('lost');
@@ -102,9 +113,16 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
     if (!right) missed.current.push(q);
     setPicked(i); setDuel(r.next); setNote('');
     gain(onAnswer(q, q.choices!.indexOf(s.choices[i]!)));
-    play(right && (r.taken || r.blocked) ? 1040 : 480);
-    if (right) { scene.slash(r.dealt); sound.play('slash', 0.1); }
-    if (r.taken || r.blocked) { scene.strike(r.taken, r.blocked, intent === 'heavy', right ? 700 : 0); sound.play(r.blocked ? 'guard' : 'hurt', right ? 0.84 : 0.14); }
+    const counter = r.taken || r.blocked;
+    const show = play(right && counter ? 1040 : 480);
+    if (right) {
+      scene.slash(r.dealt, () => show({ ...duel, foeHp: r.next.foeHp }));
+      sound.play('slash', 0.165);
+    }
+    if (counter) {
+      scene.strike(r.taken, r.blocked, intent === 'heavy', () => show(r.next), right ? 700 : 0);
+      sound.play(r.blocked ? 'guard' : 'hurt', right ? 0.84 : 0.14);
+    }
   };
   const forward = () => {
     if (duel.foeHp <= 0) return setOver('won');
@@ -116,11 +134,11 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
     if (playing) return;
     const r = cast(duel, skill, rules);
     if (r.next === duel) return;
-    play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460);
+    const show = play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460);
     setDuel(r.next); sound.play(skill);
-    if (skill === 'guard') { scene.guard(); setNote('希爾薇把盾立在你身前，能擋下一次攻擊。'); }
-    else if (skill === 'breath') { scene.breath(r.dealt); setNote(`幼龍深吸一口氣，吐出${air}！`); }
-    else { scene.combo(r.dealt); setNote(`長劍裹上${air}，希爾薇與幼龍一起出手！`); }
+    if (skill === 'guard') { scene.guard(); show(r.next); setNote('希爾薇把盾立在你身前，能擋下一次攻擊。'); }
+    else if (skill === 'breath') { scene.breath(r.dealt, () => show(r.next)); setNote(`幼龍深吸一口氣，吐出${air}！`); }
+    else { scene.combo(r.dealt, () => show(r.next)); setNote(`長劍裹上${air}，希爾薇與幼龍一起出手！`); }
     if (r.next.foeHp <= 0) setOver('won');
   };
   const strike = () => {
@@ -130,15 +148,15 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
   };
   const drink = () => { if (onUse('heal')) { setDuel(heal(duel)); setNote('熱湯下肚，力氣回來了。'); } };
   const hints = free + tools.hint;
-  const text = inscriptionOf(foe.inscription, duel.foeHp, foe.hp);
+  const text = inscriptionOf(foe.inscription, bars.foeHp, foe.hp);
 
   return (
     <div className="battle">
       <div className="bars">
-        <div className="bar"><span>隊伍{duel.shield && <em>護盾</em>}</span><i role="meter" aria-label="隊伍體力" aria-valuenow={duel.hp} aria-valuemin={0} aria-valuemax={PLAYER_HP}><b style={{ width: `${(duel.hp / PLAYER_HP) * 100}%` }} /></i></div>
+        <div className="bar"><span>隊伍{bars.shield && <em>護盾</em>}</span><i role="meter" aria-label="隊伍體力" aria-valuenow={bars.hp} aria-valuemin={0} aria-valuemax={PLAYER_HP}><b style={{ width: `${(bars.hp / PLAYER_HP) * 100}%` }} /></i></div>
         <div className="bar foe"><span>{foe.name}</span>
           <p className="words" role="img" aria-label={`真名還差 ${text.filter((c) => !c.known).length} 個字`}>{text.map((c, i) => <b key={i} className={c.known ? 'known' : ''}>{c.known ? c.char : ''}</b>)}</p>
-          <i><b style={{ width: `${(1 - duel.foeHp / foe.hp) * 100}%` }} /></i></div>
+          <i><b style={{ width: `${(1 - bars.foeHp / foe.hp) * 100}%` }} /></i></div>
       </div>
       {!intro && !over && !playing && <p key={warning} className={intent === 'attack' || duel.acted ? 'warn' : 'warn hot'} role="status">{warning}{bonus && <small>{bonus}</small>}</p>}
       <section className="desk">
@@ -166,7 +184,7 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
               <button type="button" className="quiet" onClick={() => setFitting(true)}>試穿裝備</button>
               <button type="button" className="go" onClick={() => setIntro(false)}>{hard ? '開始解咒' : '開始喚名'}</button>
             </div></>
-        ) : over ? (
+        ) : over && !playing ? (
           <><h2>{over === 'won' ? (hard ? '詛咒解開了' : known ? '練習完成' : '牠想起自己的名字了') : '先回營火邊'}</h2>
             {over === 'won' && <p className="whole">「{foe.inscription}」</p>}
             <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : `希爾薇扶住你。「先歇一會兒，${hard ? '那些字跑不掉的' : '牠的名字還在那裡'}。」你什麼都沒有失去。`}</p>

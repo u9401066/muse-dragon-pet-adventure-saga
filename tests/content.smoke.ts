@@ -104,7 +104,7 @@ test('錄音清單與劇本一致（bun run voice）', () => expect(readFileSync
 
 test('插圖清單列出的節點都在劇本裡，小說頁沒有漏掉', () => {
   const list = readFileSync(`${import.meta.dir}/../docs/scene-list.md`, 'utf8');
-  const wanted = new Set([...list.matchAll(/^\| `((?:ch|q)[a-z0-9-]+--[a-z0-9]+)`/gm)].map((m) => m[1]!));
+  const wanted = new Set([...list.matchAll(/^\| `((?:ch|q|m)[a-z0-9-]+--[a-z0-9]+)`/gm)].map((m) => m[1]!));
   const nodes = new Map<string, string>();
   for (const dir of ['story', 'quests']) for (const f of readdirSync(`${import.meta.dir}/../src/content/${dir}`).filter((x) => x.endsWith('.json'))) {
     const script = JSON.parse(readFileSync(`${import.meta.dir}/../src/content/${dir}/${f}`, 'utf8')) as { nodes: Record<string, { type: string }> };

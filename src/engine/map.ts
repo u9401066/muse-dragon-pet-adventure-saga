@@ -83,27 +83,69 @@ export function groundAt(zone: Zone, col: number, row: number): Ground {
   return at(col, row - 1) === 'H' ? 'cobble' : 'dirt';
 }
 
+function hit(zone: Zone, x: number, y: number, half = 11): boolean {
+  const left = Math.floor((x - half) / TILE), right = Math.floor((x + half) / TILE);
+  const top = Math.floor((y - half / 2) / TILE), bottom = Math.floor((y + half / 2) / TILE);
+  return isBlocked(zone, left, top) || isBlocked(zone, right, top)
+    || isBlocked(zone, left, bottom) || isBlocked(zone, right, bottom);
+}
+
 /** 以腳下的小矩形判定；兩軸分開處理，貼牆時能滑行 */
 export function step(zone: Zone, x: number, y: number, dx: number, dy: number, half = 11): { x: number; y: number } {
-  const hit = (px: number, py: number) =>
-    [[-half, -half / 2], [half, -half / 2], [-half, half / 2], [half, half / 2]].some(([ox, oy]) =>
-      isBlocked(zone, Math.floor((px + ox!) / TILE), Math.floor((py + oy!) / TILE)));
-  const nx = hit(x + dx, y) ? x : x + dx;
-  return { x: nx, y: hit(nx, y + dy) ? y : y + dy };
+  const nx = hit(zone, x + dx, y, half) ? x : x + dx;
+  return { x: nx, y: hit(zone, nx, y + dy, half) ? y : y + dy };
+}
+
+type Point = [number, number];
+const center = ([c, r]: Point): Point => [(c + 0.5) * TILE, (r + 0.5) * TILE];
+
+/** 廣度優先走四個方向，不抄過牆角。找到最近的目標就停，沒指定則走遍全區。 */
+function search(zone: Zone, start: Point, goals?: Set<string>) {
+  const queue: Point[] = [];
+  const previous = new Map<string, Point | null>();
+  const visit = (at: Point, from: Point | null) => {
+    const key = at.join();
+    if (previous.has(key) || isBlocked(zone, ...at)) return;
+    previous.set(key, from);
+    queue.push(at);
+  };
+  visit(start, null);
+  for (let i = 0; i < queue.length; i++) {
+    const at = queue[i]!, [c, r] = at;
+    if (goals?.has(at.join())) return { previous, queue, end: at };
+    visit([c, r - 1], at);
+    visit([c + 1, r], at);
+    visit([c, r + 1], at);
+    visit([c - 1, r], at);
+  }
+  return { previous, queue, end: null };
 }
 
 /** 從起點走得到的所有格子 */
 export function reachable(zone: Zone): Set<string> {
-  const seen = new Set<string>();
-  const queue: [number, number][] = [zone.spawn];
-  while (queue.length > 0) {
-    const [c, r] = queue.pop()!;
-    const key = `${c},${r}`;
-    if (seen.has(key) || isBlocked(zone, c, r)) continue;
-    seen.add(key);
-    queue.push([c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]);
+  return new Set(search(zone, zone.spawn).previous.keys());
+}
+
+/** 讀檔或支線換景後，若腳下多了障礙或成了孤島，退到最近且能走回入口的格心。 */
+export function safePosition(zone: Zone, at?: readonly [number, number] | null): Point {
+  if (!at) return center(zone.spawn);
+  const [x, y] = at, { previous, queue } = search(zone, zone.spawn);
+  if (previous.has([Math.floor(x / TILE), Math.floor(y / TILE)].join()) && !hit(zone, x, y)) return [x, y];
+  let closest = center(zone.spawn), distance = Infinity;
+  for (const tile of queue) {
+    const p = center(tile), d = Math.hypot(p[0] - x, p[1] - y);
+    if (d < distance) { closest = p; distance = d; }
   }
-  return seen;
+  return closest;
+}
+
+/** 起點為像素，目標為可互動的格座標。依序走到每個格心（含起點），無路回傳空陣列。 */
+export function routeTo(zone: Zone, x: number, y: number, goals: readonly Point[]): Point[] {
+  if (!goals.length) return [];
+  const { previous, end } = search(zone, [Math.floor(x / TILE), Math.floor(y / TILE)], new Set(goals.map(p => p.join())));
+  const route: Point[] = [];
+  for (let at = end; at; at = previous.get(at.join()) ?? null) route.push(center(at));
+  return route.reverse();
 }
 
 /** 物件四周可以站著互動的格子 */

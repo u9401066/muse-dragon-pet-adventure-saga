@@ -5,7 +5,7 @@ import { latLon, paceAt, terrainAt, travel } from '../../engine/map.ts';
 import { loadImage } from './figures.ts';
 import { boots, emit, hold, stick, type PlaceMark } from './link.ts';
 import { KINGDOM_TILES } from './tiles.ts';
-import { Blank, Party } from './walker.ts';
+import { Blank, Pace, Party } from './walker.ts';
 
 /** 行走圖以每單位 4 像素繪製，畫面上縮成 VIEW 像素，城堡與山才不會大得不成比例 */
 const DRAWN = 4, VIEW = 2.2, TILE_W = 1200 * (VIEW / DRAWN), TILE_H = 1680 * (VIEW / DRAWN), SPEED = 74;
@@ -16,6 +16,7 @@ export interface KingdomInit { kingdom: Kingdom; terrain: Terrain; at: [number, 
 export class KingdomScene extends Phaser.Scene {
   private d!: KingdomInit;
   private party!: Party;
+  private pace = new Pace();
   private boat!: Phaser.GameObjects.Image;
   private blank!: Blank;
   private tiles = new Map<string, Phaser.GameObjects.Image | null>();
@@ -105,7 +106,8 @@ export class KingdomScene extends Phaser.Scene {
     if (!this.d.still) for (const l of this.life) l.move(time);
     const dt = Math.min(delta, 50), { kingdom: k, terrain, places } = this.d, s = VIEW;
     const v = hold.on ? 0 : (SPEED * (1 + boots.pace) * dt) / 1000 / s;
-    const p = travel(terrain, this.party.x / s, this.party.y / s, stick.x * v, stick.y * v);
+    if (hold.on) this.pace.stop();
+    const go = this.d.still ? stick : this.pace.toward(stick.x, stick.y, dt), p = travel(terrain, this.party.x / s, this.party.y / s, go.x * v, go.y * v);
     this.feel(dt, v, p);
     this.party.moveTo(p.x * s, p.y * s, dt);
     const ground = terrainAt(terrain, p.x, p.y), sea = ground === 'b';
