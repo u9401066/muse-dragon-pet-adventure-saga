@@ -1,0 +1,21 @@
+diff --git a/src/content/traces/east-bridge.json b/src/content/traces/east-bridge.json
+--- a/src/content/traces/east-bridge.json
++++ b/src/content/traces/east-bridge.json
+@@ -29,3 +29,3 @@
+   {"id": "tr-new-nail", "from": "done:q5-three-inn-signs", "ending": "wrong-sign", "kind": "prop", "sprite": "detail-harbor-sign", "name": "擦亮的招牌", "at": [5, 8], "size": [2, 1], "on": "bridge-inn", "talk": ["大鍋、靴子、公雞，三塊招牌以前是三間客棧的，現在只剩這一間。中間的靴子剛重新掛好，釘子還是新的。"], "art": "inn-signs：鐵架上並排掛著三塊木招牌：大鍋、靴子、公雞（另出中間空白的版本，字由程式排）（2×1 格）"},
+-  {"id": "tr-blank-front", "from": "done:q5-three-inn-signs", "ending": "sign-turned-over", "kind": "prop", "sprite": "detail-harbor-sign", "name": "翻過來的招牌", "at": [5, 8], "size": [2, 1], "on": "bridge-inn", "talk": ["中間那塊招牌翻過來掛，背面刻著：「對不起。上次是我拔的。」以前的老闆不敢當面說，只好刻在這裡。"], "art": "inn-signs：鐵架上並排掛著三塊木招牌：大鍋、靴子、公雞（另出中間空白的版本，字由程式排）（2×1 格）"},
++  {"id": "tr-blank-front", "from": "done:q5-three-inn-signs", "ending": "sign-turned-over", "kind": "prop", "sprite": "detail-harbor-sign", "name": "翻過來的招牌", "at": [5, 8], "size": [2, 1], "on": "bridge-inn", "talk": ["中間那塊招牌翻過來掛，背面刻著：「對不起。上次是我拔的。」以前的老闆不敢當面說，只好刻在這裡。"], "art": "inn-signs-blank：鐵架上並排掛著三塊木招牌：大鍋、靴子、公雞（另出中間空白的版本，字由程式排）（2×1 格）"},
+   {"id": "tr-grass-shoes", "from": "stage:1", "kind": "prop", "sprite": "detail-spare-boots", "name": "晾著的鞋子", "at": [7, 8], "size": [1, 1], "on": "bridge-inn", "talk": ["牆邊晾著一排鞋子，鞋底黏著河床的灰泥。其中兩雙的樣子不一樣，是從對岸走過來的客人穿的。"], "art": "shoe-row：六雙大小不同的鞋排成一排，鞋帶打著很緊的結（2×1 格）"},
+diff --git a/src/content/traces/thunder-cliff.json b/src/content/traces/thunder-cliff.json
+--- a/src/content/traces/thunder-cliff.json
++++ b/src/content/traces/thunder-cliff.json
+@@ -18,3 +18,3 @@
+   {"id": "tr-two-hammers", "from": "done:q5-brothers-wall", "kind": "prop", "sprite": "detail-sill-toolbox", "name": "牆頭的兩把鎚子", "at": [12, 20], "size": [1, 1], "on": "wall-west", "talk": ["魯本和艾克以前各修各的牆，現在一起修。兩把鎚子放在牆上，長的是哥哥的，短的是弟弟的。"], "art": null},
+-  {"id": "tr-left-behind-glove", "from": "done:q5-cians-gloves", "ending": "one-glove-first", "kind": "prop", "sprite": "detail-spare-boots", "name": "掛著的一隻手套", "at": [3, 1], "size": [1, 1], "room": "star-room", "talk": ["伊沃送給席恩一雙手套，席恩寫字怕弄髒，本來都不敢戴。現在他先戴左手那一隻。「另外一隻在休息。」伊沃說，看起來很高興。"], "art": "gloves-nail：牆上一根釘子掛著一雙手縫的厚毛線手套，大拇指勾在一起（另出只剩一隻的版本）（1×1 格）"},
++  {"id": "tr-left-behind-glove", "from": "done:q5-cians-gloves", "ending": "one-glove-first", "kind": "prop", "sprite": "detail-spare-boots", "name": "掛著的一隻手套", "at": [3, 1], "size": [1, 1], "room": "star-room", "talk": ["伊沃送給席恩一雙手套，席恩寫字怕弄髒，本來都不敢戴。現在他先戴左手那一隻。「另外一隻在休息。」伊沃說，看起來很高興。"], "art": "gloves-nail-single：牆上一根釘子掛著一雙手縫的厚毛線手套，大拇指勾在一起（另出只剩一隻的版本）（1×1 格）"},
+   {"id": "tr-holding-gloves", "from": "done:q5-cians-gloves", "ending": "when-the-page-is-done", "kind": "prop", "sprite": "detail-spare-boots", "name": "牽著手的手套", "at": [3, 1], "size": [1, 1], "room": "star-room", "talk": ["席恩寫字的時候不能戴手套，會沾到墨水。伊沃就讓兩隻手套的大拇指勾在一起，掛在牆上等他，看起來好像在牽手。"], "art": "gloves-nail：牆上一根釘子掛著一雙手縫的厚毛線手套，大拇指勾在一起（另出只剩一隻的版本）（1×1 格）"},
+@@ -39,3 +39,3 @@
+   {"id": "tr-water-pot", "from": "done:q5-stranded-eel", "ending": "too-heavy-to-tip", "kind": "prop", "sprite": "detail-pot-beans", "name": "頂不翻的鍋子", "at": [3, 23], "size": [1, 1], "on": "eel-barlow", "talk": ["這個大鍋裝水給羊喝，補得很重，小灰每天早上都來頂，一次也沒有頂翻。水面結了薄冰，上面還有牠的鼻子印。"], "art": "iron-pot：又厚又重的黑鐵鍋放在雪地上（另出倒扣的版本，旁邊放木槌）（1×1 格）"},
+-  {"id": "tr-drum-pot", "from": "done:q5-stranded-eel", "ending": "other-bank", "kind": "prop", "sprite": "detail-pot-beans", "name": "倒扣的鍋子", "at": [3, 23], "size": [1, 1], "on": "eel-barlow", "talk": ["補鍋的巴洛每天早上先敲一敲鍋底，再跟山坡下的黛絲對罵。他們不是真的生氣，這是他們小時候隔著河打招呼的方法。"], "art": "iron-pot：又厚又重的黑鐵鍋放在雪地上（另出倒扣的版本，旁邊放木槌）（1×1 格）"},
++  {"id": "tr-drum-pot", "from": "done:q5-stranded-eel", "ending": "other-bank", "kind": "prop", "sprite": "detail-pot-beans", "name": "倒扣的鍋子", "at": [3, 23], "size": [1, 1], "on": "eel-barlow", "talk": ["補鍋的巴洛每天早上先敲一敲鍋底，再跟山坡下的黛絲對罵。他們不是真的生氣，這是他們小時候隔著河打招呼的方法。"], "art": "iron-pot-drum：又厚又重的黑鐵鍋放在雪地上（另出倒扣的版本，旁邊放木槌）（1×1 格）"},
+   {"id": "tr-melted-seats", "from": "done:q5-sylvie-day-off", "kind": "prop", "sprite": "stone", "name": "雪化開的地方", "at": [18, 15], "size": [1, 1], "on": "cliff-seat", "talk": ["希爾薇放假那天，跟幼龍坐在這裡看海，什麼事也沒有做。你看，雪地上還有兩個印子，小的那個拖著一條尾巴。"], "art": null},
