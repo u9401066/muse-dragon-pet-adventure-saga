@@ -935,3 +935,15 @@
 | `map/npc-gunni.webp` | C14 古妮地圖立牌，正面 | 512×768 WebP，透明背景 | 11944 | `7199d70af7f4a8dc5ec68f42bb8fe54bf106b0ca4ad4b0cbe32a468dcf202956` | ImageGen、ImageMagick，中古歐洲寫實奇幻，依既有立繪，薑紅髮辮繞頭、深松綠背心與米白羊毛衣、粗纜繞肩、交臂，正面，左上光、透明底、無地面陰影 |
 | `map/npc-gunni-side.webp` | C14 古妮地圖立牌，朝右側面 | 512×768 WebP，透明背景 | 9760 | `ad62fea00671a77a672bdc3d54b0b1ad526f6feffc60e3a8e49945b67afc4fb6` | ImageGen、ImageMagick，中古歐洲寫實奇幻，依既有立繪，薑紅髮辮繞頭、深松綠背心與米白羊毛衣、粗纜繞肩、交臂，朝右側面，左上光、透明底、無地面陰影 |
 | `map/npc-gunni-back.webp` | C14 古妮地圖立牌，背面 | 512×768 WebP，透明背景 | 11090 | `294fa24d28b90cf74713d5ee0107d491144c6f0c14274cd1702b06756cb6682e` | ImageGen、ImageMagick，中古歐洲寫實奇幻，依既有立繪，薑紅髮辮繞頭、深松綠背心與米白羊毛衣、粗纜繞肩、交臂，背面，左上光、透明底、無地面陰影 |
+| `portraits/noya-neutral.webp` | C6 支線・諾雅・平常 | 910x1024 WebP，透明背景 | 133562 | `fdd3533ab23a691880ee251df94ec10c200e4ee6ef3c936182f36ec45c416779` | ImageGen、ImageMagick，依本作人物設定與劇情製作半身立繪 |
+| `portraits/niall-neutral.webp` | C6 支線・尼爾・平常 | 910x1024 WebP，透明背景 | 145458 | `0148b85fe214184cd90e9299d7464b014a344f0e49773b72a7ccd4771bc0e5f6` | ImageGen、ImageMagick，依本作人物設定與劇情製作半身立繪 |
+| `portraits/trader-neutral.webp` | C6 支線・皮貨商人・平常 | 1024x1024 WebP，透明背景 | 172912 | `e1d5ae835532840b873d9f6517a5ae0c265bbbd2c76ddcbbacecd640bcb8c117` | ImageGen、ImageMagick，依本作人物設定與劇情製作半身立繪 |
+| `portraits/ogg-neutral.webp` | C6 支線・歐格・平常 | 1024x1024 WebP，透明背景 | 150968 | `1cabbfeebac623a104aa09bcde10d3dbd40a71a8ecda7a3df49a9b59c1685e96` | ImageGen、ImageMagick，依本作人物設定與劇情製作半身立繪 |
+| `portraits/tasha-neutral.webp` | C6 支線・塔莎・平常 | 910x1024 WebP，透明背景 | 163048 | `7ed429f3991d7a2f45a1ba25c98c720656206c2ab116009ab35382eedfd8c8cb` | ImageGen、ImageMagick，依本作人物設定與劇情製作半身立繪 |
+| `portraits/barty-neutral.webp` | C6 支線・巴提・平常 | 981x1024 WebP，透明背景 | 157492 | `9e29ef62dbb27debe25893d7f224bc57b96f928589b6daf2bda6a2309fac9fff` | ImageGen、ImageMagick，依本作人物設定與劇情製作半身立繪 |
+| `portraits/luyi-neutral.webp` | C6 支線・露薏奶奶・平常 | 910x1024 WebP，透明背景 | 152358 | `f1eda8dd7082543d2167a55af4743ff20b7d26961e38712d37cbfb8d37928820` | ImageGen、ImageMagick，依本作人物設定與劇情製作半身立繪 |
+| `portraits/barty-surprised.webp` | C6 支線・巴提・吃驚 | 986x1024 WebP，透明背景 | 156566 | `f356438e23795509508303f97452809c3b5a0440dfd52d25fafbdb51cb2b6f9b` | ImageGen、ImageMagick，依本作人物設定與劇情製作半身立繪 |
+| `portraits/barney-neutral.webp` | C6 支線・巴尼・平常 | 1011x1024 WebP，透明背景 | 163030 | `42c930dfd5c5baf129d701eb4851ca9c9c80e0cf9d0afb18b6e1f9966a4cee3c` | ImageGen、ImageMagick，依本作人物設定與劇情製作半身立繪 |
+| `portraits/maggie-neutral.webp` | C6 支線・瑪姬・平常 | 910x1024 WebP，透明背景 | 124176 | `f28fc3ed8aab3657755ca39fc399ae1722b1f1839d92dc5c87b7a17dd2cadf1b` | ImageGen、ImageMagick，依本作人物設定與劇情製作半身立繪 |
+| `portraits/barney-surprised.webp` | C6 支線・巴尼・吃驚 | 1016x1024 WebP，透明背景 | 160088 | `3785da15239229b00ee88b58d4069bbcc6cc5ae86a7bab1dcd7721a62139f0e1` | ImageGen、ImageMagick，依本作人物設定與劇情製作半身立繪 |
+| `portraits/maggie-surprised.webp` | C6 支線・瑪姬・吃驚 | 910x1024 WebP，透明背景 | 127884 | `755080847119e1f699310d773a589224411667bf96201c3174161fedb009dc84` | ImageGen、ImageMagick，依本作人物設定與劇情製作半身立繪 |
