@@ -1,0 +1,568 @@
+{
+  "questId": "q3-dry-cloth",
+  "title": "淹不溼的手帕",
+  "curriculum": [
+    "自 INa-II-2"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "status": "published",
+  "zone": "east-post",
+  "giver": "哈根",
+  "note": "哈根說，手帕壓進水桶裡，拿出來還是乾的。全哨站都在猜，有沒有可能？",
+  "needs": [
+    "done:ch-g3-never-out"
+  ],
+  "cast": {
+    "hagen": "哈根",
+    "fred": "佛列",
+    "gowen": "哥文",
+    "dom": "多姆",
+    "cup": "哈根的杯子",
+    "tankard-imp-restored": "三疊杯"
+  },
+  "beats": [
+    {
+      "object": "mess-shelf",
+      "at": "a01",
+      "until": "b01",
+      "objective": "食堂裡吵成一團。架子旁邊貼了一張紙，去看看上面寫什麼"
+    },
+    {
+      "object": "dc-cup",
+      "at": "b01",
+      "until": "c01",
+      "objective": "哈根的杯子躲在長桌的另外一頭，不肯下水。去問問它怎麼了"
+    },
+    {
+      "object": "dc-bucket",
+      "at": "c01",
+      "objective": "到水桶旁邊，看手帕會不會溼"
+    }
+  ],
+  "adds": [
+    {
+      "id": "dc-cup",
+      "kind": "npc",
+      "sprite": "tankard-imp-blank",
+      "name": "哈根的杯子",
+      "at": [
+        8,
+        6
+      ],
+      "room": "mess-room",
+      "when": "before",
+      "talk": [
+        "三只杯子疊在一起，緊緊貼著牆壁。你走近一步，最上面那一只就往後縮一步。"
+      ]
+    },
+    {
+      "id": "dc-bucket",
+      "kind": "clue",
+      "sprite": "detail-wash-tub",
+      "name": "猜謎的水桶",
+      "at": [
+        10,
+        6
+      ],
+      "room": "mess-room",
+      "when": "before",
+      "talk": [
+        "一整桶乾淨的水，剛從井裡打上來。桶邊用炭筆寫著：「猜謎用，不准洗腳。」"
+      ]
+    },
+    {
+      "id": "dc-cup-friend",
+      "kind": "npc",
+      "sprite": "tankard-imp-restored",
+      "name": "三疊杯",
+      "at": [
+        8,
+        6
+      ],
+      "room": "mess-room",
+      "when": "after",
+      "talk": [
+        "「一杯，兩杯，三杯。都洗過了，裡面也洗過了。」它把杯口朝上，讓你檢查。「你看！」",
+        "「哈根說要再猜一次。」三疊杯很得意，「我說，先洗碗。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "mess-shelf",
+      "talk": [
+        "架子上貼著新的洗碗表。第一格寫著「哈根」，第二格也是「哈根」，第三格寫著「哈根（裡面也要）」。"
+      ]
+    },
+    {
+      "object": "big-pot",
+      "talk": [
+        "大鍋旁邊多了一條手帕，是哈根送的。多姆用它墊手。「乾的，」他說，「一直都是乾的。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "吃過午飯，誰也沒有走。佛列趴在桌上看一張紙，哥文從他肩膀上面看，尤安從桌子底下看。哈根坐在正中間，兩手抱在胸前，鬍子翹得高高的。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "smile",
+      "text": "來來來，還沒猜的快猜！七十歲的人，不騙小孩。",
+      "en": "Come and guess! I never trick children.",
+      "listen": "guess",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "fred",
+      "text": "您上次說那支湯匙會彎，結果是您自己折的。",
+      "en": "Last time, you bent the spoon yourself.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "determined",
+      "text": "那次是湯匙不好。這次是真的！",
+      "en": "That was a bad spoon! This time is true!",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "哈根的猜猜看",
+      "text": "猜猜看\n\n今天吃過飯，在食堂，全哨站一起猜。\n\n哈根說：我把一條手帕，塞在杯子最裡面。杯子倒過來，杯口朝下，壓進水桶裡。整只杯子都要在水底下，誰也看不到它露出頭來。我數到十，再拿上來。手帕，還是乾的。\n\n不准用蠟，不准用油，不准蓋蓋子，也不准念咒語。杯子就是杯子，水就是水。\n\n猜錯的人，洗今天所有的碗。\n\n大家猜的寫在這裡：\n\n佛列：會溼。水那麼多，杯子那麼小。\n哥文：會、會溼。可是我希望是乾的。\n多姆：會溼。湯掉進水裡，從來沒有乾過。\n尤安：會溼！會溼！會溼！\n哈根：乾的。\n\n（尤安只能猜一次。猜三次，也算一次。）\n\n這一招是我爺爺教我的。他撐了一輩子的船，船上什麼都溼，只有他的火絨是乾的。\n\n寫好了，就不准改。",
+      "glossary": [
+        {
+          "word": "火絨",
+          "meaning": "一碰到火星就會燒起來的軟毛，用來生火"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-dry-cloth-p01-1",
+          "level": "retrieve",
+          "prompt": "杯子要怎麼放進水桶裡？",
+          "choices": [
+            "杯口朝下，整只壓進去",
+            "杯口朝上，慢慢沉下去",
+            "橫著放，浮在水面上",
+            "用蓋子蓋好再放進去"
+          ],
+          "answer": 0,
+          "explanation": "紙上寫：「杯子倒過來，杯口朝下，壓進水桶裡。」"
+        },
+        {
+          "id": "q3-dry-cloth-p01-2",
+          "level": "infer",
+          "prompt": "猜對還是猜錯，要看什麼？",
+          "choices": [
+            "杯子在水裡會不會破掉",
+            "誰先把桶裡的水倒光光",
+            "拿上來時，手帕溼了沒",
+            "哈根能不能一口氣數到十"
+          ],
+          "answer": 2,
+          "explanation": "哈根說的是「手帕，還是乾的」。所以要看手帕有沒有溼。"
+        },
+        {
+          "id": "q3-dry-cloth-p01-3",
+          "level": "interpret",
+          "prompt": "哥文猜「會溼」，又說「可是我希望是乾的」。這是為什麼？",
+          "choices": [
+            "他看不懂紙上寫的字",
+            "他想替哈根加油",
+            "他最怕洗碗這件事",
+            "他忘記自己猜了什麼"
+          ],
+          "answer": 1,
+          "explanation": "哥文覺得手帕會溼，心裡卻想看哈根猜對，所以才加了後面那一句。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我也要猜！我猜……哈根會掉進去。",
+      "en": "I guess, too! Hagen will fall in!",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "choice",
+      "prompt": "換你猜了。手帕拿上來的時候，會是什麼樣子？",
+      "options": [
+        {
+          "text": "溼的",
+          "next": "a07a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "dry-wet"
+            }
+          ]
+        },
+        {
+          "text": "乾的",
+          "next": "a07b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "dry-dry"
+            }
+          ]
+        },
+        {
+          "text": "一半溼，一半乾",
+          "next": "a07c"
+        }
+      ]
+    },
+    "a07a": {
+      "type": "line",
+      "speaker": "fred",
+      "expr": "smile",
+      "text": "聰明。來，坐我們這一邊。",
+      "en": "Smart! Come and sit with us.",
+      "next": "a08"
+    },
+    "a07b": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "excited",
+      "text": "終於有一個有眼光的！坐我旁邊，喝湯！",
+      "en": "At last! Sit here and have some soup!",
+      "next": "a08"
+    },
+    "a07c": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "哪有這種猜法？好吧，好吧，我寫下來。",
+      "en": "Half and half? Fine, I will write it down.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "哈根把袖子捲起來，伸手去拿他的杯子。他的手在桌上摸了一圈，什麼也沒有摸到。杯子自己長了兩隻腳，正踮著腳尖，往桌子的另外一頭溜。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "那是三只疊在一起的杯子，縮在長桌的盡頭。杯子上面一個字也沒有，白白的。它氣得一直抖，三只杯子撞來撞去，叮叮咚咚。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "cup",
+      "text": "不去！不去！第……第幾次了？",
+      "en": "No! No! How many times is this?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "surprised",
+      "text": "我的杯子會說話？跟了我這麼多年！",
+      "en": "My cup can talk? I drink from it every day!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "cup",
+      "expr": "sad",
+      "text": "每次都倒過來壓！每次都憋氣！我數不清了！",
+      "en": "You push me down every day! I can't count!",
+      "listen": "push",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "哥文小聲說，是真的。每次吃完飯，哈根都把杯子倒過來，往水桶裡一壓，拿起來，說一聲「洗好了」。大家看了十六年，誰也沒有覺得奇怪。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "它忘了自己數到哪裡，才會這樣。幫它想起來。",
+      "en": "It forgot its numbers. Let's help it remember.",
+      "listen": "numbers",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "大人把長椅挪開，尤安爬上桌子，抱住了麵包籃。你翻開手札。小妖吸飽了氣，三只杯子一起鼓了起來，一肚子的「第幾次」全衝了出來。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "battle",
+      "foe": "tankard-imp",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "tankard-imp-restored",
+      "expr": "surprised",
+      "text": "一杯，兩杯，三杯。我叫三疊杯！",
+      "en": "One, two, three. I am Three-Cup!",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "它從第一只數到第三只，一只也沒有漏。數完，它放心了，坐下來喘氣。哈根蹲在它前面，鬍子垂了下來，不翹了。",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "sad",
+      "text": "對不起。我不知道你會憋氣。這一題，算我錯。",
+      "en": "I am sorry. I didn't know. I was wrong.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "tankard-imp-restored",
+      "text": "錯？誰說你錯了？我肚子裡從來沒有溼過！",
+      "en": "Wrong? No! My inside never gets wet!",
+      "listen": "inside",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "整個食堂都安靜了。小妖站起來，拍拍自己的肚子，拍出空空的聲音。「我自己去。」它說，「我自己下水，不要人壓。你們看好了。」",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "大家圍著水桶，擠成一圈。小妖把下面兩只杯子脫下來，交給幼龍抱著，只留最上面那一只。哈根從口袋裡掏出一條手帕，乾的，每個人都摸過。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "tankard-imp-restored",
+      "text": "照我說的順序來。錯一步，手帕就溼了。",
+      "en": "Follow my steps. One mistake, and it gets wet!",
+      "listen": "steps",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "order",
+      "prompt": "紙上寫過做法。照順序排好，手帕才不會溼。",
+      "hint": "手帕先放好，杯子才下水。拿上來以後，先別急著碰手帕。",
+      "items": [
+        "把手帕塞緊在杯底",
+        "杯子倒過來，杯口朝下",
+        "直直的壓進水裡，數到十",
+        "直直的拿上來，不要歪",
+        "擦乾杯口，再把手帕拿出來"
+      ],
+      "explanation": "手帕要先塞緊，倒過來才不會掉。進水和出水都要直直的，手歪了，水就跑進去。最後先擦杯口，才不會把水滴在手帕上。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "杯子下水了。水淹過杯底，連影子都看不清楚。哈根數：「一，二，三……」數到七，尤安忍不住了，跟著一起喊。「八！九！十！」",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "杯子直直的升上來。佛列擦乾杯口，伸手把手帕抽出來，貼在自己的臉上，又貼在哥文的臉上。兩個人都不說話。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "gowen",
+      "expr": "surprised",
+      "text": "乾、乾的！",
+      "en": "It's d-dry!",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "「一定是杯子有魔法。」佛列不服氣，掏出自己的手帕，又去架子上拿自己的杯子。他把袖子捲到手肘，馬上就要往水桶裡壓。",
+      "next": "c07b"
+    },
+    "c07b": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "要試，就用摔不破的木杯子。做完，馬上把水倒掉。",
+      "en": "Use a wooden cup. Then pour the water out.",
+      "next": "c07c"
+    },
+    "c07c": {
+      "type": "narration",
+      "text": "佛列換了一只木杯子，直直的壓下去，直直的拿上來。手帕還是乾的。他又做了一次。哥文幫他數到十，兩次都沒有結巴。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "fred",
+      "text": "杯子裡什麼也沒有，為什麼水不進去？",
+      "en": "The cup is empty. Why does water stay out?",
+      "listen": "empty",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "choice",
+      "prompt": "佛列說杯子裡「什麼也沒有」。你想怎麼找出答案？",
+      "options": [
+        {
+          "text": "在水裡，把杯子歪一點點",
+          "next": "c10"
+        },
+        {
+          "text": "壓得再深一點",
+          "next": "c09b"
+        }
+      ]
+    },
+    "c09b": {
+      "type": "narration",
+      "text": "佛列把整隻手臂都伸了下去，杯子碰到了桶底。拿上來，手帕還是乾的，只有他的袖子溼到了肩膀。看來要換一個辦法。",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "這一次，你在水底下把杯子歪了一點點。咕嚕。一個大泡泡從杯口擠出來，浮到水面，破了。再歪一點，咕嚕、咕嚕。泡泡出來多少，水就進去多少。",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "裡面有東西！它剛剛一直在裡面！",
+      "en": "Something was in the cup all the time!",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "choice",
+      "prompt": "泡泡裡面是什麼？是誰占住了杯子，不讓水進去？",
+      "options": [
+        {
+          "text": "是空氣",
+          "next": "c13"
+        },
+        {
+          "text": "是魔法",
+          "next": "c12b"
+        },
+        {
+          "text": "是手帕",
+          "next": "c12c"
+        }
+      ]
+    },
+    "c12b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "佛列的杯子沒有魔法，手帕也沒有溼。再想想泡泡。",
+      "en": "Fred's cup has no magic. Think about the bubbles.",
+      "listen": "bubbles",
+      "next": "c13"
+    },
+    "c12c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "手帕還塞在杯底，沒有出來。跑出來的是泡泡。",
+      "en": "The cloth is still there. The bubbles came out.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "tale",
+      "title": "空的杯子不是空的",
+      "text": "「空氣！」尤安對著水桶大喊，又吹了一口氣，把水吹得到處都是。\n\n哈根點點頭，又得意起來了。\n\n「我爺爺說，空的杯子不是空的，裡面坐滿了空氣。」他把杯子舉高，「水想進去，得先請空氣出來。杯子直直的壓，空氣沒有路走，水就只好在門口等。」\n\n「所以要歪一點，才會咕嚕。」佛列說。\n\n「咕嚕，就是空氣出門了。」\n\n佛列拿出那條溼掉的手帕，擰了擰，忽然停下來。\n\n「等一等。」他說，「您每天洗杯子，都是這樣洗的？」\n\n「對啊。倒過來，壓下去，拿起來。」\n\n「直直的？」\n\n「直直的。我手很穩。」\n\n「沒有咕嚕？」\n\n「從來沒有咕嚕。」哈根很驕傲。\n\n食堂裡靜了一下。大家慢慢轉過頭，看著那只杯子。小妖把杯口朝上，請大家自己看。\n\n杯子的外面，亮晶晶的。\n\n杯子的裡面，一圈一圈，是十六年的湯。最底下那一圈，多姆聞了聞，說是他來的第一天煮的。\n\n「水在門口等了十六年，」多姆說，「一次也沒有進去過。」",
+      "glossary": [
+        {
+          "word": "擰",
+          "meaning": "用手扭緊，把水擠出來"
+        }
+      ],
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "surprised",
+      "text": "我……我明明猜對了！",
+      "en": "But... but I was right!",
+      "next": "c14b"
+    },
+    "c14b": {
+      "type": "branch",
+      "if": {
+        "flag": "dry-dry"
+      },
+      "then": "c15a",
+      "else": "c15"
+    },
+    "c15a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "對，您和補頁人都猜對了。今天的碗，我們洗。",
+      "en": "Yes, you two were right. We will wash the dishes.",
+      "next": "c16"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "對，您猜對了。今天的碗，我們洗。",
+      "en": "Yes, you were right. We will wash the dishes.",
+      "listen": "dishes",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "tankard-imp-restored",
+      "expr": "determined",
+      "text": "我的碗，他洗。裡面也要。",
+      "en": "But he washes me. The inside, too!",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "哈根捲起袖子，把杯子放進水裡，歪了一點點。咕嚕，咕嚕，咕嚕。小妖舒服得打了一個嗝。水變成咖啡色，換了三桶，才看得到杯底。",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "杯底刻著一行字，誰也沒有看過，連哈根也忘了。「給哈根。要常常洗。爺爺。」",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "branch",
+      "if": {
+        "flag": "dry-dry"
+      },
+      "then": "z01",
+      "else": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "bet-on-dry",
+      "title": "猜對了的人",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 14
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "bet-on-wet",
+      "title": "咕嚕",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 14
+        }
+      ]
+    }
+  }
+}

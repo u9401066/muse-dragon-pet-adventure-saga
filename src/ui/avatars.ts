@@ -19,6 +19,8 @@ import mimicBlank from '../../assets/foes/chest-mimic-blank.webp';
 import mimic from '../../assets/foes/chest-mimic-restored.webp';
 import treantBlank from '../../assets/foes/old-treant-blank.webp';
 import page from '../../assets/foes/loose-page-restored.webp';
+import horseBlank from '../../assets/foes/lost-courier-horse-blank.webp';
+import wraithBlank from '../../assets/foes/ink-wraith-blank.webp';
 import { AVATARS } from './art-list.ts';
 
 /** 在地圖上變成可交談對象的失名者也沿用本來的樣子。 */
@@ -27,5 +29,6 @@ export const COMPANIONS: Readonly<Record<string, string>> = {
   'grain-measure-restored': measure, 'gate-gargoyle-restored': gargoyle, 'gate-gargoyle-blank': gargoyleBlank, 'cairn-hound-restored': cairnHound, 'hollow-armor-blank': armorBlank, 'hollow-armor-restored': armor, 'straw-guard-restored': straw,
   'chest-mimic-blank': mimicBlank, 'loose-page-restored': page, 'chest-mimic-restored': mimic, 'old-treant-blank': treantBlank, 'parchment-wyvern-blank': wyvernBlank,
   'old-treant-restored': treant, 'stone-ox-restored': ox, 'parchment-wyvern-restored': wyvern, 'prow-siren-restored': siren, 'net-crab-restored': crab, 'half-thunderbird-restored': thunderbird,
+  'lost-courier-horse-blank': horseBlank, 'ink-wraith-blank': wraithBlank,
 };
 export const avatarOf = (code: string): string | undefined => AVATARS[code] ?? COMPANIONS[code];

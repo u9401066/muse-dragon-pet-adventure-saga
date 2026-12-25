@@ -1,0 +1,319 @@
+{
+  "questId": "q3-fifth-smell",
+  "title": "我聞過的地方",
+  "curriculum": [
+    "國 Bb-II-1"
+  ],
+  "grade": 3,
+  "thread": "companion",
+  "status": "published",
+  "zone": "east-post",
+  "giver": "芬恩",
+  "note": "四只空箱子，四種味道。幼龍說完第四種，停了很久。還有一種，牠不會說。",
+  "needs": [
+    "done:m3-four-small-things"
+  ],
+  "cast": {},
+  "beats": [
+    {
+      "object": "finn",
+      "at": "a01",
+      "until": "b01",
+      "objective": "芬恩把四只空箱子排在太陽底下，抓著頭巾發愁。去看看"
+    },
+    {
+      "object": "east-wall",
+      "at": "b01",
+      "objective": "幼龍一句話也沒說，走到東牆底下坐著。去看看牠"
+    }
+  ],
+  "changes": [
+    {
+      "object": "east-wall",
+      "talk": [
+        "石頭砌的東牆。有幾塊石頭的顏色比旁邊新，縫裡的灰泥抹得歪歪的。",
+        "牆腳有一塊草壓得平平的，是一隻小龍坐出來的。",
+        "風從牆的那一邊過來，這裡最先聞得到。"
+      ]
+    },
+    {
+      "object": "finn",
+      "talk": [
+        "Four boxes, four names! 標籤全寫好了。大家收到箱子，都問我，為什麼上面還寫著「想伸懶腰」。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "下了一夜的雨。芬恩把四只木箱排在太陽底下晒，蓋子全部打開。貨早就賣完了，箱子要還給人家。可是蓋子裡的標籤泡了水，字糊成四團黑。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "No names! 四只箱子，四個地方。哪一只是哪裡的？",
+      "en": "No names! Four boxes, four places. Which box goes where?",
+      "listen": "boxes",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "他把標籤正著看，倒著看，還舉起來對著太陽看。等他放下手，第一只箱子外面多了一條尾巴。幼龍已經鑽進去了。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "麥子！這一只是石磨鎮的！",
+      "en": "Wheat! This box is from the mill town!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "芬恩趕快寫好一張新標籤。幼龍卻沒有跳到下一只去。牠還坐在箱子裡，鼻子貼著木板。「還有呢，」牠說，「快寫呀。」",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "More? 標籤寫地名就夠了。",
+      "en": "More? I only need the name.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "只寫地名，又聞不出來！",
+      "en": "But you can't smell a name!",
+      "listen": "smell",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "標籤太小，芬恩換了一張大紙。幼龍鑽進一只箱子，說幾句，再鑽進下一只，再說幾句。芬恩的筆追著牠跑。四只箱子都鑽完，影子已經短了一截。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "四只空箱子",
+      "text": "（幼龍說，芬恩寫。）\n\n第一只，麥子。石磨鎮。\n麥子聞起來暖暖的，有一點癢。那裡的人早上會跟每一個人說早安，也跟我說。所以我一聞到麥子，就想伸懶腰，還想跟旁邊的人說早安。\n\n第二只，鹽。三燈港。\n鹽聞起來尖尖的，會刺鼻子。有一天霧好大，我找不到你們的腳。我叫了三聲，霧裡才伸出一隻手。所以我聞到鹽，會先縮起來一下，再高興好久。\n\n第三只，溼木頭。岔路旅店。\n下雨天，大家的鞋子排在門口，地板溼溼的。沒有人問我是哪一家的龍，他們搬了一張凳子給我坐。所以我聞到溼木頭，背就會自己挺起來。\n\n第四只，鐵。東境哨站，就是這裡。\n鐵聞起來硬硬的。十個人回家了，還有人天天替他們擦劍。所以我聞到鐵，就想坐近一點，再坐近一點。\n\n第五——\n（牠說到這裡，停了。）",
+      "glossary": [
+        {
+          "word": "港",
+          "meaning": "船停靠的地方"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-fifth-smell-p01-1",
+          "level": "retrieve",
+          "prompt": "幼龍聞到哪一種味道，會先縮起來，再高興很久？",
+          "choices": [
+            "麥子",
+            "溼木頭",
+            "鹽",
+            "鐵"
+          ],
+          "answer": 2,
+          "explanation": "第二只寫著：「我聞到鹽，會先縮起來一下，再高興好久。」因為霧裡先是找不到人，後來才伸出一隻手。"
+        },
+        {
+          "id": "q3-fifth-smell-p01-2",
+          "level": "infer",
+          "prompt": "聞到溼木頭，幼龍的背為什麼會挺起來？",
+          "choices": [
+            "牠想起自己是坐在凳子上的客人",
+            "牠怕溼溼的地板把尾巴弄髒了",
+            "牠想看清楚門口一共排了幾雙鞋子",
+            "牠聽見有人在問牠是哪一家的"
+          ],
+          "answer": 0,
+          "explanation": "旅店的人「沒有人問我是哪一家的龍」，還「搬了一張凳子給我坐」。牠想起有人把牠當客人，就坐得直直的。"
+        },
+        {
+          "id": "q3-fifth-smell-p01-3",
+          "level": "interpret",
+          "prompt": "聞到鐵，牠「想坐近一點，再坐近一點」。這時候，牠的心情最可能是什麼？",
+          "choices": [
+            "討厭鐵的味道，想趕快聞完",
+            "肚子餓了，想靠近廚房一點",
+            "天氣太冷了，想找一個人取暖",
+            "捨不得留下來的人，想陪他們"
+          ],
+          "answer": 3,
+          "explanation": "前一句說「十個人回家了，還有人天天替他們擦劍」。人變少了，牠才會想坐近一點，陪著還在這裡的人。"
+        },
+        {
+          "id": "q3-fifth-smell-p01-4",
+          "level": "interpret",
+          "prompt": "幼龍很少說「我很高興」「我很難過」。牠用什麼方法，把心情說出來？",
+          "choices": [
+            "說那個地方離這裡有多遠",
+            "說聞到以後，身體想做什麼",
+            "說別人聞到以後有什麼反應",
+            "說哪一種味道最香、最好聞"
+          ],
+          "answer": 1,
+          "explanation": "伸懶腰、縮起來、背挺起來、想坐近一點，都是牠聞到味道以後身體想做的事。心情就藏在這些動作裡。"
+        }
+      ],
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "四張新標籤都貼好了，一點也沒有弄錯。芬恩的筆還停在第五行，等著。墨水從筆尖滴下來，在「第五」的旁邊滴成一個圓點。",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "And? 第五？可是只有四只箱子呀。",
+      "en": "And? Number five? There are only four boxes.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "幼龍看著那個圓點，嘴巴張開一點點，又合起來。牠從箱子裡爬出來，穿過院子，往東牆那邊走了。這一次，牠沒有跳，也沒有回頭叫你。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "東牆比幼龍高得多，牠坐在牆腳，看不見外面，鼻子卻一直朝著牆的那一邊。尾巴沒有捲，平平地放在地上。你走過去，牠往旁邊挪了一點，讓出一塊坐暖的地。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "還有一種味道。四只箱子裡都有，一點點。",
+      "en": "There is one more smell. It is in all four boxes.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "是芬恩的手嗎？箱子都是他搬的。",
+      "en": "Is it Finn? He carried all the boxes.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "芬恩是魚膠加餅乾。不是他。",
+      "en": "Finn smells like fish and cookies. It is not him.",
+      "listen": "fish",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "在石磨鎮的時候，我就聞過了。在港口，在旅店，都有。那時候又沒有箱子。",
+      "en": "I smelled it in the mill town. And by the sea. And at the inn. There were no boxes then.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "是什麼味道呢？",
+      "en": "What is it?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "幼龍張開嘴。你等著。一隻渡鴉從牆頭飛過去，影子滑過院子，滑過井邊，不見了。幼龍把嘴巴合起來，用爪子在地上畫了一條線，又抹掉。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "我有那個味道。我沒有那個字。",
+      "en": "I know the smell. I don't know the word.",
+      "listen": "word",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "choice",
+      "prompt": "幼龍說不出來。你要怎麼做？",
+      "options": [
+        {
+          "text": "問牠：聞到的時候，你想做什麼？",
+          "next": "b10a"
+        },
+        {
+          "text": "先不問了，坐到牠旁邊去",
+          "next": "b10b"
+        }
+      ]
+    },
+    "b10a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "想跑過去。也想躲起來。兩個一起。",
+      "en": "I want to run to it. I want to hide, too. Both.",
+      "listen": "hide",
+      "next": "b11a"
+    },
+    "b11a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "兩個一起，也可以。不用先選一個。",
+      "en": "You can feel both. You don't have to pick one.",
+      "next": "b12"
+    },
+    "b10b": {
+      "type": "narration",
+      "text": "你靠著牆坐下來。石頭還涼涼的，靠了一會兒，才慢慢暖起來。希爾薇也坐下來，把劍放到另一邊。誰也沒有開口。過了好久，幼龍把下巴擱在你的鞋子上。",
+      "next": "b11b"
+    },
+    "b11b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你們沒有問。那我再聞一下，再想一下。",
+      "en": "You don't ask. Good. I will smell it again. I will think.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "芬恩抱著箱子走過來。四只都蓋好了，繩子也綁好了。他的手指上還勾著一張標籤，繩子穿好了，上面一個字也沒有。「多寫了……不對，」他說，「多做了一張。」",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "No name? No problem! 哪天想到了，再寫。",
+      "en": "No name? No problem! Write it later.",
+      "listen": "later",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "四只箱子都不要這張標籤。幼龍接過來，聞一聞正面，聞一聞背面，要你幫忙，把它綁在尾巴上。牠轉了一圈，標籤跟著轉了一圈。",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "先放在我這裡。它有味道了，只是還沒有字。",
+      "en": "I will keep it. It has a smell. It has no word yet.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "風從牆的那一邊吹過來。標籤飄起來，幼龍的鼻子也抬起來。牠聞了一下，打了一個噴嚏，沒有說是哪一種。",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "blank-label",
+      "title": "還沒有字的標籤",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}

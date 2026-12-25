@@ -1,0 +1,405 @@
+{
+  "questId": "q5-you-are-late",
+  "title": "黑衣學舌",
+  "curriculum": [
+    "英 Ab-III-3",
+    "英 Ab-III-4"
+  ],
+  "grade": 5,
+  "thread": "daily",
+  "status": "published",
+  "zone": "turnback-reef",
+  "giver": "比爾",
+  "note": "一隻黑鳥只會說一句 “You are late.”，重音卻天天換地方。全村的人跟著白跑了三天。",
+  "needs": [
+    "done:m5-how-long-dark"
+  ],
+  "cast": {
+    "black-coat": "黑衣",
+    "bill": "比爾",
+    "hella": "海菈",
+    "dorrie": "朵兒"
+  },
+  "beats": [
+    {
+      "object": "bill",
+      "at": "a01",
+      "until": "b01",
+      "objective": "有人大喊 “You are LATE.”，大家都往旗桿跑。問問比爾出了什麼事"
+    },
+    {
+      "object": "tide-board",
+      "at": "b01",
+      "until": "c01",
+      "objective": "隔天退潮的時候，大人要從礁石上回來了。到潮汐牌旁邊，看看海菈，也聽聽黑衣"
+    },
+    {
+      "object": "bill",
+      "at": "c01",
+      "until": "d01",
+      "objective": "早上那一種，又是跟誰學的？回去找比爾，把紀錄對一遍"
+    },
+    {
+      "object": "flagpole",
+      "at": "d01",
+      "objective": "只剩傍晚那一種了。到旗桿旁邊坐下，等黑衣飛來"
+    }
+  ],
+  "changes": [
+    {
+      "object": "tide-board",
+      "talk": [
+        "粉筆字的最底下，多了一行：「鳥說遲到，不算。我說遲到，快走。分不出來，就先走。哨聲一響，什麼都別問，馬上走。」"
+      ]
+    },
+    {
+      "object": "bill",
+      "talk": [
+        "我現在早上都說 “Good MORNING.”，MORNING 念得很重。黑衣今天聽了，想了很久。",
+        "奶奶說，寧可白跑十次。我說，那要不要算我十片海帶餅？她說不要。"
+      ]
+    },
+    {
+      "object": "flagpole",
+      "ending": "answered-softly",
+      "talk": [
+        "傍晚，黑衣停在空碼頭上，說 “You are late.”。過了一會兒，村子裡會有人輕輕回答：“Come and eat.”。昨天是里歐，今天輪到比爾。"
+      ]
+    },
+    {
+      "object": "flagpole",
+      "ending": "left-as-it-was",
+      "talk": [
+        "旗桿旁邊多了一張長凳。傍晚黑衣飛來的時候，坐著的人就不說話了。等牠說完，大家才回家吃飯。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "line",
+      "speaker": "black-coat",
+      "text": "“You are LATE.”",
+      "en": "You are LATE.",
+      "listen": "late",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "一聲大喊，差不多全村都動了。有人丟下魚網，有人抱起孩子，一個大叔臉上還掛著半邊泡沫，鬍子只刮了左半邊。十幾雙腳啪啦啪啦跑到旗桿底下，喘著氣，看著海菈。海菈正在喝湯，湯匙停在嘴巴前面。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "我沒有喊。哨子也沒有響。你們在跑什麼？",
+      "en": "I did not shout, and I did not blow the whistle. Why are you all running?",
+      "listen": "running",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "屋頂上，一隻黑鳥理了理羽毛。牠全身都黑，額頭上豎著一小撮毛。牠看看底下這一群人，很滿意的樣子，張開翅膀飛走了。翅膀一打開，露出兩塊白，一閃，一閃。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "bill",
+      "expr": "surprised",
+      "text": "又是牠！這是第三天了。牠只會一句話，可是每次念得都不一樣！",
+      "en": "That bird again! It knows only one sentence, but it says it in different ways!",
+      "listen": "different",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "村裡的人叫牠黑衣。船靠岸，牠來；船走了，牠也不走。比爾說，牠還會學門軸的吱呀聲，學海鷗吵架，就是人話只學了這一句。他把腋下的木板翻過來。看燈的時候會睡著的比爾，這三天一次也沒有睡著。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "黑衣說了什麼",
+      "text": "（念得最重的字，我寫成大寫。比爾）\n\n【第一天】\n早上，晒魚架　“YOU are late!” 第一個字翹得好高，聽起來很得意。朵兒氣得跺腳，說她明明比我早到。\n正午，潮汐牌頂上　“You are LATE.” 又短又重，最後一個字往下掉，像關門。十一個人跑到旗桿。奶奶說她沒有喊。\n傍晚，空碼頭　“You are late.” 三個字一樣輕，中間隔得很開，沒有哪一個比較重。聲音很小，沒有人跑。\n\n【第二天】\n早上，晒魚架　“YOU are late!” 朵兒把一條小魚乾丟在地上。\n午後一點，屋頂上　“You are LATE.” 九個人跑。比昨天晚了一個鐘頭，跟牌子上退潮的時間一樣。\n傍晚，空碼頭　跟昨天一樣輕。我靠近了聽。最後那個字沒有往下掉，慢慢地停在那裡，好像還有話。\n\n【第三天】\n早上，晒魚架　“YOU are late!”\n午後兩點，屋頂上　“You are LATE.” 剛剛的事，又晚了一個鐘頭。大叔的鬍子刮到一半。四個人站在原地沒有動，說：「又是鳥啦。」\n\n【奶奶規定】\n一、黑衣是野鳥，愛來就來，愛走就走。不抓，不關，不餵。\n二、不准教牠新的話，拿來嚇人。",
+      "glossary": [
+        {
+          "word": "跺腳",
+          "meaning": "用力踩地，表示生氣"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-you-are-late-p01-1",
+          "level": "infer",
+          "prompt": "早上那一種，最重的是 YOU。照這樣念，說話的人最想強調什麼？",
+          "choices": [
+            "已經很晚了，動作要快一點",
+            "遲到的人是你，可不是我",
+            "你真的遲到了，不要不承認",
+            "遲到沒有關係，慢慢來就好"
+          ],
+          "answer": 1,
+          "explanation": "最重的字，就是說話的人最在意的地方。重音放在 YOU，指的是「你」，不是別人；木板上也寫著，聽起來「很得意」，朵兒還急著說「她明明比我早到」。"
+        },
+        {
+          "id": "q5-you-are-late-p01-2",
+          "level": "infer",
+          "prompt": "中間那一種，每天都比前一天晚一個鐘頭。黑衣最可能是跟誰學的？",
+          "choices": [
+            "天天在屋子裡刮鬍子的大叔",
+            "每天早上站在晒魚架旁邊的人",
+            "傍晚一個人待在碼頭上的人",
+            "跟著退潮的時間，催人上岸的人"
+          ],
+          "answer": 3,
+          "explanation": "紀錄寫著，它一天比一天晚，「跟牌子上退潮的時間一樣」。大家一聽就往旗桿跑，還去問海菈是不是她喊的。會在那個時候說這句話，又讓全村的人都聽話的，就是管退潮的人。"
+        },
+        {
+          "id": "q5-you-are-late-p01-3",
+          "level": "interpret",
+          "prompt": "傍晚的「最後那個字沒有往下掉」，「好像還有話」。這種念法聽起來像在做什麼？",
+          "choices": [
+            "罵一個常常遲到的人",
+            "替一場比賽喊開始",
+            "跟還沒有來的人說話",
+            "告訴大家可以收工了"
+          ],
+          "answer": 2,
+          "explanation": "三個字「一樣輕」，沒有哪個字比較重，所以不像在催，也不像在罵。句尾沒有落下來，話就像沒有說完，還留著一點位置等人回答。"
+        },
+        {
+          "id": "q5-you-are-late-p01-4",
+          "level": "evaluate",
+          "prompt": "第三天，有四個人「站在原地沒有動」。海菈知道以後，為什麼比前兩天還擔心？",
+          "choices": [
+            "聽慣了假的，真的來了也不會跑",
+            "村子裡喜歡運動的人越來越少",
+            "黑衣沒有人理，會飛到別的地方去",
+            "那四個人站著不動，會被別人撞倒"
+          ],
+          "answer": 0,
+          "explanation": "十一個人、九個人都跑了，只是白跑。這四個人說「又是鳥啦」，連看都不看。哪一天真的是漲潮，他們也會以為又是鳥，那就來不及了。"
+        }
+      ],
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "同一句話，可以關門，也可以開門？",
+      "en": "The same words can close a door, or open it?",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "字一樣，重的地方不一樣。去聽聽看，誰平常是這樣說話的。",
+      "en": "The words are the same, but the strong word changes. Let us find out who talks like that.",
+      "listen": "strong",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "第二天，快三點了，海菈吹了哨子，一聲，長長的。下礁石的大人陸續走回來，走在最後面的是一個提著水桶的年輕人，邊走還邊回頭看螃蟹。海菈一手扠腰，一手指著牌子，嘴裡蹦出三個字。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "“You are LATE.” ……我一天要說幾次啊。",
+      "en": "You are LATE. How many times do I say this every day?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "又短又重，像關門。潮汐牌頂上，黑衣把頭歪向左邊，再歪向右邊，喉嚨動了動。“You are LATE.” 一模一樣，連後面那聲嘆氣都有。海菈抬起頭，跟牠對看了好久。提水桶的年輕人笑到桶子都放下來了，海菈沒有笑。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "hella",
+      "expr": "determined",
+      "text": "原來是我教的。那我得把規矩說清楚。",
+      "en": "So it learned from me. Then I must make the rule clear.",
+      "listen": "clear",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "她拿起粉筆，在牌子最底下寫：「鳥說遲到，不算。我說遲到，快走。分不出來，就先走。哨聲一響，什麼都別問，馬上走。」寫完，她把四個沒有動的人叫過來，一個一個看著他們的眼睛，請他們念了兩遍。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "「白跑一趟，累到的是腳。」她說，「該跑沒跑，就不只是腳了。」沒有人敢笑。大叔的右半邊鬍子到今天還留著，他說他以後聽見哨子，泡沫也不擦。黑衣在上面又說了一次，這回，大家先看海菈，再回去做自己的事。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "中間那一種找到了。比爾在木板上寫下「奶奶」，寫得很小聲，如果字也有聲音的話。你請他把早上那一種也說清楚。他馬上忙起來了，數魚，排魚，把排好的魚又重排一次。",
+      "next": "g01"
+    },
+    "g01": {
+      "type": "testify",
+      "speaker": "bill",
+      "prompt": "比爾一邊排魚，一邊替早上那一種找理由。哪些話，和他自己寫的紀錄對不起來？",
+      "claims": [
+        {
+          "text": "黑衣每天早上都停在晒魚架上，時間差不多。"
+        },
+        {
+          "text": "早上那一種，是跟朵兒學的。每次她都在旁邊氣呼呼的。",
+          "evidence": "angry",
+          "reply": "……她生氣，是因為有人說她。那個人是我啦。我每天都先說。先說的人，看起來就不會是遲到的人。"
+        },
+        {
+          "text": "黑衣只學大聲的話。小聲的，牠聽不見，也不會學。",
+          "evidence": "soft",
+          "reply": "……對喔。傍晚那一種最小聲。那牠一定聽過很多很多次，才學得起來。"
+        },
+        {
+          "text": "退潮時候的那一種，念得最重的字是 LATE。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "angry",
+          "title": "第一天　早上",
+          "quote": "朵兒氣得跺腳，說她明明比我早到。"
+        },
+        {
+          "id": "soft",
+          "title": "第一天　傍晚",
+          "quote": "三個字一樣輕，中間隔得很開，沒有哪一個比較重。"
+        },
+        {
+          "id": "door",
+          "title": "第一天　正午",
+          "quote": "又短又重，最後一個字往下掉，像關門。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dorrie",
+      "expr": "excited",
+      "text": "我就知道！我每天都比你早到！是 “YOU are late!”",
+      "en": "I knew it! I am always here before you! YOU are late!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "她把 YOU 說得比屋頂還高。黑衣在晒魚架上聽見了，馬上跟著說了一遍，這次是對著比爾說的。比爾把紅紅的臉藏進袖子裡。木板上已經寫好兩行，奶奶，我。第三行還空著。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "bill",
+      "text": "最後一種我真的不知道。傍晚，碼頭上又沒有人。",
+      "en": "I really do not know the last one. There is nobody at the dock in the evening.",
+      "listen": "nobody",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "太陽下去了一半，海變成橘子皮的顏色。你們在旗桿旁邊坐下，離水遠遠的。旗桿上綁著船長留的紙，他去書庫還書了，還沒有回來。海菈來收粉筆，看見你們，也不走了，把木箱拖過來坐下。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "最輕的那一種",
+      "text": "黑衣是從海那邊飛來的。\n\n牠沒有停在屋頂，也沒有停在牌子上。牠落在碼頭最前面的那根木樁上，把翅膀收好，站了一會兒，不理毛，也不叫。\n\n幼龍想說話，朵兒把手指放在牠的鼻子上。\n\n水從木樁底下流過去。\n\n“You,” 黑衣說。\n\n隔了好久。\n\n“are,”\n\n又隔了好久，久到你以為牠忘了。\n\n“late.”\n\n很輕，很平，像把一件衣服疊好，放在椅子上。沒有在催誰。說完了，牠也沒有飛走，頭微微偏著，聽水面上有沒有人回答。\n\n比爾的炭筆停在木板上，一個字也沒有寫。\n\n「我爸爸不會這樣講話。」朵兒小聲說。\n\n「芬恩也不會。」比爾說。\n\n海菈看著那根木樁。木樁旁邊有兩塊木板，磨得比別的地方白，剛好是兩隻腳站開的寬度。你忽然想起來，每天站在那裡，兩隻腳分得開開的，是誰。\n\n「他每天傍晚都把旗桿上那條布放下來，拍掉鹽，再升上去。」海菈說，「升好了，就走到那裡，對著海說一句。我頭一次聽見，還以為他在說我。」\n\n「他在跟誰說？」你問。\n\n「我問過一次。他說，跟還沒到的人。」\n\n「哪一個還沒到的人？」\n\n「我沒有再問了。」海菈說，「他說得那麼小聲，就是沒有要說給我聽。」\n\n黑衣又說了一次。三個字，一樣輕，一樣遠。你在心裡學著說。只要把 late 說重一點點，就變成在怪人了；只要把 you 說高一點點，就變成在笑人了。可是他沒有。十六年，他天天說，一個字也沒有說重。\n\n「我一直以為遲到是罵人的話。」比爾說。\n\n「要看你怎麼說。」海菈把粉筆收進口袋，「有的時候，意思是，我還在這裡。」",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "船長不在，牠還是每天來說。牠在替他說嗎？",
+      "en": "The captain is away, but the bird still comes. Is it speaking for him?",
+      "listen": "speaking",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "沒有人知道黑鳥怎麼想。說不定牠只是喜歡這個時候的木樁。可是大家都不想站起來。村子裡飄來停石湯的味道，有人在叫比爾回家。朵兒看著那根木樁，問你，要不要跟牠說點什麼。",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "黑衣還沒有飛走。你想……",
+      "options": [
+        {
+          "text": "輕輕回答一句 “Come and eat.”，叫牠吃飯，跟叫自己家的人一樣。",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "late-answered"
+            }
+          ]
+        },
+        {
+          "text": "什麼也不加。這一句，是船長留在這裡的。",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "late-kept"
+            }
+          ]
+        }
+      ]
+    },
+    "e01": {
+      "type": "narration",
+      "text": "你說得很輕，三個字，沒有哪一個比較重。黑衣把頭轉過來，看著你，看了好一會兒，飛走了。第二天傍晚，朵兒來說。第三天是里歐，他說完還咳了一聲。第四天，黑衣說完 “You are late.”，沒有等人，自己接了下去：“……eat.” 只學會最後一個字。",
+      "en": "Come and eat.",
+      "listen": "eat",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "hella",
+      "expr": "smile",
+      "text": "等他回來，頭一個跟他說話的，會是一隻叫他吃飯的鳥。",
+      "en": "When he comes home, a bird will speak to him first. It will tell him to eat.",
+      "next": "end-a"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "你搖搖頭。大家就這樣坐著，聽牠把那一句說完，又聽水把它帶走。天全黑了，黑衣飛進村子後面的大樹，樹上吱吱喳喳，好多隻擠在一起。第二天，比爾搬來一張長凳，放在旗桿旁邊，說想聽的人總要有地方坐。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "hella",
+      "expr": "gentle",
+      "text": "等他回來，就會知道，他說的話一天也沒有斷過。",
+      "en": "When he comes home, he will know. His words never stopped, not for one day.",
+      "next": "end-b"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "answered-softly",
+      "title": "叫他吃飯的鳥",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    },
+    "end-b": {
+      "type": "ending",
+      "endingId": "left-as-it-was",
+      "title": "一天也沒有斷過",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}

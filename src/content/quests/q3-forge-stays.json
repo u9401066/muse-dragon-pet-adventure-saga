@@ -1,0 +1,291 @@
+{
+  "questId": "q3-forge-stays",
+  "title": "搬不走的爐子",
+  "curriculum": [
+    "自 INa-II-5"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "status": "published",
+  "zone": "east-post",
+  "giver": "尤安的母親",
+  "note": "哈根說，要走以前，得先練習走一次。鍋子搬得走，鐵砧搬得走，那座爐子，誰也搬不走。",
+  "needs": [
+    "done:m3-four-small-things"
+  ],
+  "cast": {
+    "euan-mother": "尤安的母親",
+    "euan": "尤安",
+    "gowen": "哥文"
+  },
+  "beats": [
+    {
+      "object": "euan-mother",
+      "at": "a01",
+      "until": "b01",
+      "objective": "鐵匠的車子停在爐子旁邊，東西都搬上去了。去問問她要去哪裡"
+    },
+    {
+      "object": "post-smithy",
+      "at": "b01",
+      "objective": "火快要封好了。跟著鐵匠，站到爐子前面去"
+    }
+  ],
+  "changes": [
+    {
+      "object": "post-smithy",
+      "ending": "took-handle",
+      "talk": [
+        "爐門換了新的把手，還沒有磨亮。舊的那一支，用布包著，放在尤安的枕頭底下。",
+        "地上的線還在。線外面的兩個小腳印旁邊，多了一塊坐得很暖的木墩。"
+      ]
+    },
+    {
+      "object": "post-smithy",
+      "ending": "left-handle",
+      "talk": [
+        "爐門的把手磨得滑滑的，尤安說那是媽媽的手印。他用炭筆拓了一張，摺好放在口袋裡。",
+        "地上的線還在。線外面的兩個小腳印旁邊，多了一塊坐得很暖的木墩。"
+      ]
+    },
+    {
+      "object": "euan",
+      "talk": [
+        "爐子摸起來不燙喔。是暖的，跟剛睡醒的狗一樣。",
+        "媽媽說，真的要走的那一天，也是這樣封。那我就知道，它不會馬上變冷。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "天剛亮，一輛車子停在鐵匠爐旁邊。鎚子、鉗子、一袋釘子，都捆好了。鐵匠說，不是今天走。信還沒有回，誰也不曉得哪一天。可是哈根說：「先練習走一次。」",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "text": "鎚子，上車。鐵砧，上車。尤安，上車。",
+      "en": "The hammer goes. The anvil goes. Euan goes.",
+      "listen": "hammer",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "我又不是東西！……爐子呢？",
+      "en": "I am not a thing! And the forge?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "text": "它是石頭砌的，比房子還早來。它不走。",
+      "en": "It is too big. It stays here.",
+      "listen": "stays",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "清晨還有一點涼。太陽剛爬上牆頭，曬到的石頭先暖了，曬不到的還是冰的。尤安搓著兩隻手，搓一搓，貼在臉上，又搓一搓。他站在地上那條線的外面。九年了，那條線他一次也沒有踩過去。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "太陽曬的會熱，搓一搓也會熱。那，晚上呢？",
+      "en": "The sun is hot. Your hands are warm. But what about at night?",
+      "listen": "night",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "鐵匠沒有回答，指指爐門裡面。她說，等傍晚火小了，你們可以從線這邊往裡看。爐壁上刻著一排一排的小字，是用釘子刻的。每一個在這裡打過鐵的，都留了一段。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "日頭偏西，火只剩一堆紅紅的木炭。鐵匠戴著皮手套，把灰撥過來，厚厚地蓋上去，再拍一拍。紅色看不見了。她先用自己的手背試過爐子的外牆，才點點頭，念那些字給大家聽。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "爐壁上的字",
+      "text": "第一個。\n石頭是我從河邊背來的，一共四百塊。門開在東邊，早上不用點燈。\n\n第二個。\n左邊那塊石頭會鬆，拿鎚子敲兩下就好。不要罵它。\n\n第三個。\n木炭燒起來，熱很快就跑掉。用灰蓋住，熱就走得很慢。我試過，晚上封好，早上撥開，底下還是紅的。\n\n第四個。\n我走的時候是冬天。不知道下一個人哪一天來，所以封了兩倍厚的灰。\n下一個人：手先烤暖，再拿鎚子。冷的鐵會咬人。\n\n第五個。\n（這一段比較新，刻得很深，旁邊有三條短線。）\n我來的時候下著雪。肚子裡有一個孩子，還沒有出生。門一推開，爐子是溫的。\n我不認識第四個人。\n謝謝。",
+      "glossary": [
+        {
+          "word": "封好",
+          "meaning": "用灰把燒紅的木炭蓋起來，讓火慢慢地燒，不會熄掉"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-forge-stays-p01-1",
+          "level": "retrieve",
+          "prompt": "第三個打鐵的人，用什麼讓熱走得比較慢？",
+          "choices": [
+            "水",
+            "灰",
+            "雪",
+            "石頭"
+          ],
+          "answer": 1,
+          "explanation": "「用灰蓋住，熱就走得很慢。」晚上封好，早上底下的木炭還是紅的。"
+        },
+        {
+          "id": "q3-forge-stays-p01-2",
+          "level": "infer",
+          "prompt": "太陽下山很久以後，爐子為什麼還會溫溫的？",
+          "choices": [
+            "白天的太陽把它曬得很熱",
+            "有人一直在旁邊搓著它",
+            "半夜有人偷偷進去打鐵",
+            "灰底下的木炭還慢慢燒著"
+          ],
+          "answer": 3,
+          "explanation": "晚上沒有太陽，也沒有人在打鐵。「早上撥開，底下還是紅的」，熱是從灰底下的木炭來的。"
+        },
+        {
+          "id": "q3-forge-stays-p01-3",
+          "level": "interpret",
+          "prompt": "第五個人只說「我不認識第四個人」，接著就說「謝謝」。她在謝什麼？",
+          "choices": [
+            "一個沒見過的人，替她留了暖",
+            "第四個人教她怎麼樣打鐵",
+            "第四個人把爐子送給了她",
+            "有人在下雪天替她開了門"
+          ],
+          "answer": 0,
+          "explanation": "第四個人不知道誰會來，還是封了兩倍厚的灰。她挺著大肚子，在雪裡走到這裡，「爐子是溫的」。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "euan",
+      "expr": "surprised",
+      "text": "還沒有出生的……是我嗎？",
+      "en": "That baby... was it me?",
+      "listen": "baby",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "鐵匠蹲下來，用手掌把地上的線擦掉一小段，剛好是一個小孩過得去的寬度。「外牆不燙了，」她說，「來。」尤安看了她兩次，才把腳跨過去。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第一次摸到",
+      "text": "尤安把手貼在爐壁上。\n\n他一直以為爐子是燙的。從會走路起，每個人都這樣告訴他：燙，不可以，站在線外面。他看它吐火，看它噴火星，看媽媽的臉給它照得紅紅的，看了九年。\n\n「不燙。」他說。\n\n石頭粗粗的，暖暖的，裡面好深的地方，有東西慢慢地在熱。他把另一隻手也放上去，後來連臉也貼上去了。\n\n「它都不講話。」尤安說。\n\n「它在睡覺。」鐵匠說。\n\n她站在另外一邊，脫下手套，也摸著爐壁。那隻手很大，有好幾個燙過的白點。她從左邊摸到右邊，在那塊會鬆的石頭上停下來，輕輕地敲了兩下，用指節，沒有用鎚子。\n\n「麻煩你了，」她對爐子說，聲音跟平常一樣平，「替下一個人留點暖。」\n\n沒有人說話。牆頭的渡鴉歪了歪腦袋。\n\n「媽媽，」尤安湊到她耳朵旁邊問，「真的要走的那一天，你也會這樣跟它說嗎？」\n\n「會。」\n\n「那你會哭嗎？」\n\n鐵匠戴上手套，想了很久。\n\n「我會說是煙。」她說。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "車上還有一點點空位。爐門的鐵把手是她來的頭一年打的，讓手磨得滑滑的，拆得下來。尤安看著它，沒有開口要。鐵匠看見了，轉過頭來問你。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "prompt": "真的要走的那一天，這支把手該不該帶走？",
+      "options": [
+        {
+          "text": "帶走。讓尤安以後還摸得到它",
+          "next": "c01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "forge-handle"
+            }
+          ]
+        },
+        {
+          "text": "留下。下一個人開爐門要用",
+          "next": "d01"
+        }
+      ]
+    },
+    "c01": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "text": "那我明天就打一支新的換上。門不能沒有把手。",
+      "en": "Then I will make a new one. A door needs a handle.",
+      "listen": "handle",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "等把手涼透了，她拆下來，用布包好，放在尤安手上。尤安兩隻手捧著，捧得很低。它比看起來重得多。空出來的那個地方，等木炭再紅的時候，就會有一支新的。",
+      "next": "e01"
+    },
+    "d01": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "text": "好。那你用別的法子帶走它。",
+      "en": "Good. Then take it home in a different way.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "她拿來一張薄紙，蓋在涼了的把手上。尤安用炭筆輕輕地塗，手磨出來的凹痕，一條一條浮到紙上。他把自己的手指放上去比，還差好大一截。",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "多姆和佛列來幫忙推。車子真的出了圍牆南邊的缺口，繞過菜園，再推回來。回來的時候天已經黑透，又落起雨來。爐子的屋簷底下四面通風，坐著一個人，背靠著牆，抱著燈，睡得很熟，是剛下崗的哥文。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "（說夢話）……好暖和。",
+      "en": "So warm...",
+      "listen": "warm",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "尤安把食指放在嘴巴上，不讓大家出聲。他也走過去，靠著爐壁坐下來，兩隻手貼在背後的石頭上。鐵匠看著他們，過了一會兒，把車上的毯子抽了一條下來。",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "媽媽，下一個人來了。",
+      "en": "Mom, the next person is here.",
+      "listen": "next",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "branch",
+      "if": {
+        "flag": "forge-handle"
+      },
+      "then": "z01",
+      "else": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "took-handle",
+      "title": "爐子不走",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "left-handle",
+      "title": "留點暖",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}

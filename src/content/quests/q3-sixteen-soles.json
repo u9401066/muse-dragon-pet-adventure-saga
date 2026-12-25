@@ -1,0 +1,381 @@
+{
+  "questId": "q3-sixteen-soles",
+  "title": "照規矩磨穿的靴子",
+  "grade": 3,
+  "curriculum": [
+    "社 Cc-II-1"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "east-post",
+  "giver": "卡洛",
+  "note": "元帥每年冬天磨穿一雙靴子。補鞋的卡洛留下十六雙靴底，想畫出他走過的路。",
+  "needs": [
+    "done:m3-four-small-things"
+  ],
+  "cast": {
+    "shipwright": "卡洛"
+  },
+  "beats": [
+    {
+      "object": "qss-carlo",
+      "at": "a01",
+      "until": "b01",
+      "objective": "哨兵屋的地上排滿了靴底。去問問那個蹲在中間的人"
+    },
+    {
+      "object": "dry-stones",
+      "at": "b01",
+      "until": "c01",
+      "objective": "帶著一片靴底，和卡洛到南邊的缺口外面，在乾掉的河床上比一比沙子"
+    },
+    {
+      "object": "qss-carlo",
+      "at": "c01",
+      "objective": "回到哨兵屋。卡洛拿出了一雙新的靴子"
+    }
+  ],
+  "adds": [
+    {
+      "id": "qss-carlo",
+      "kind": "npc",
+      "sprite": "shipwright",
+      "name": "卡洛",
+      "at": [
+        10,
+        5
+      ],
+      "room": "guard-room",
+      "talk": [
+        "補鞋的人走路都看地上。你的左腳鞋跟，磨得比右腳多。"
+      ]
+    },
+    {
+      "id": "qss-soles",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "裝靴底的箱子",
+      "at": [
+        11,
+        4
+      ],
+      "room": "guard-room",
+      "when": "after",
+      "talk": [
+        "箱子裡疊著十六雙靴底，每一雙的前腳掌，都有一個圓圈。箱蓋裡面留了一格，還沒有放東西。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "qss-carlo",
+      "ending": "sole-round",
+      "talk": [
+        "第十七雙做好了。前腳掌那裡，我多縫了一層。……照規矩縫的。",
+        "人家穿什麼靴子，我就修什麼靴子。下一次來的，會是誰的呢？"
+      ]
+    },
+    {
+      "object": "qss-carlo",
+      "ending": "sole-toe",
+      "talk": [
+        "第十七雙做好了。鞋尖那裡，我多縫了一層。……照規矩縫的。",
+        "人家穿什麼靴子，我就修什麼靴子。下一次來的，會是誰的呢？"
+      ]
+    },
+    {
+      "object": "boot-ledger",
+      "talk": [
+        "修靴子的帳。最後一行寫著「第十七雙」，後面空著，等冬天再寫。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "哨兵屋的地上，擺著一長排靴底。只有底，沒有鞋面，一雙一雙，從牆角一直排到床腳。中間蹲著一個人，耳朵上夾著一截蠟線，鼻子都快要碰到地板了。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "小心，別踩到今年的！……我是卡洛，補鞋的。",
+      "en": "Watch your step! I am Carlo.",
+      "listen": "step",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "靴子是元帥的。他每年冬天一個人往東邊走，走回來，就在這裡換一雙。磨穿的舊靴子交給卡洛，卡洛留下靴底，一雙也沒有丟。十六年，十六雙。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "他說那邊什麼都沒有。什麼都沒有，靴子怎麼會磨成這樣？",
+      "en": "He says there is nothing. But look at the boots!",
+      "listen": "boots",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那就照著靴底，把他走過的路畫出來！",
+      "en": "Let us draw his road!",
+      "listen": "road",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "我也是這樣想。可是排到最後，每一雙都停在一樣的地方，我就不敢畫了。",
+      "en": "I wanted to. But they all stop at one place.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "修靴子的帳",
+      "text": "【前面幾頁，爸爸記的】\n船夫的靴子，三雙。鞋縫裡卡著灰沙，一粒一粒，圓圓的，河邊才有。\n船夫的靴子，五雙。又是灰沙。船夫都這樣。\n河走了。今年一雙船夫的靴子也沒有來。爸爸說，以後改修軍靴吧。\n\n【中間，卡洛記的】\n哨兵的靴子，十二雙。鞋跟磨平了。鞋縫裡是院子的黃土。\n尤安的小靴子。腳尖破了，踢球踢的。\n\n【最後一頁，元帥的靴子】\n第一雙：磨穿。破在前腳掌，一個圓圈，是站著轉身磨出來的。轉一次，磨不出這樣的圓圈。他轉過來，又轉過去，轉了好多次。圓圈裡壓著一點灰沙，圓圓的。\n第二雙：磨穿。圓圈在一樣的地方。灰沙。\n第三雙：一樣。\n（後面每一雙都寫著「一樣」，寫到第十六雙。）\n\n每年他來換靴子，都只說兩句話。\n「這雙，還能走很遠嗎？」\n我說，能。\n「那就好。」",
+      "glossary": [
+        {
+          "word": "船夫",
+          "meaning": "替人撐船、划船的人"
+        },
+        {
+          "word": "軍靴",
+          "meaning": "士兵穿的靴子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-sixteen-soles-p01-1",
+          "level": "retrieve",
+          "prompt": "哨兵靴子的鞋縫裡，卡著什麼？",
+          "choices": [
+            "圓圓的灰沙",
+            "院子的黃土",
+            "補鞋的蠟線",
+            "河邊的水草"
+          ],
+          "answer": 1,
+          "explanation": "卡洛寫著：「鞋縫裡是院子的黃土。」圓圓的灰沙，是船夫的靴子才有的。"
+        },
+        {
+          "id": "q3-sixteen-soles-p01-2",
+          "level": "infer",
+          "prompt": "卡洛家本來替船夫修靴子，後來為什麼改修軍靴？",
+          "choices": [
+            "軍靴比較好修，也比較便宜",
+            "船夫學會自己修靴子了",
+            "爸爸不喜歡鞋縫裡的灰沙",
+            "河走了，也就沒有船夫了"
+          ],
+          "answer": 3,
+          "explanation": "帳上寫：「河走了。今年一雙船夫的靴子也沒有來。」來的人換了，補鞋的人做的事也跟著換。"
+        },
+        {
+          "id": "q3-sixteen-soles-p01-3",
+          "level": "infer",
+          "prompt": "元帥靴底的圓圈裡壓著灰沙。他最可能在哪裡轉來轉去？",
+          "choices": [
+            "從前有河的地方",
+            "哨站的院子裡",
+            "卡洛家的門口",
+            "哨兵站崗的牆邊"
+          ],
+          "answer": 0,
+          "explanation": "爸爸記過，圓圓的灰沙「河邊才有」。圓圈是轉了好多次才磨出來的，灰沙又壓在圓圈裡，所以他轉來轉去的地方，從前有河。"
+        },
+        {
+          "id": "q3-sixteen-soles-p01-4",
+          "level": "interpret",
+          "prompt": "元帥每年都問：「這雙，還能走很遠嗎？」他心裡大概在想什麼？",
+          "choices": [
+            "想換一雙比較好看的靴子",
+            "怕卡洛沒有把靴子修好",
+            "打算以後還要再走一次",
+            "希望卡洛陪他一起去走"
+          ],
+          "answer": 2,
+          "explanation": "聽見靴子還能走很遠，他就說「那就好」。他已經想好，還要穿著它再去走那麼遠的路。"
+        }
+      ],
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "圓圓的灰沙……從前的河床，就在南邊的缺口外面。去比比看。",
+      "en": "The old river is near. Let us go and see.",
+      "listen": "river",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "河床早就乾了，石頭一顆一顆都是圓的。卡洛蹲下來，在膝蓋旁邊攤開三張紙，包著三個地方的土。你手上那片靴底是今年的，圓圈裡的沙還沒有掉光。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "prompt": "哪一包，跟靴底圓圈裡的一樣？",
+      "options": [
+        {
+          "text": "院子裡的：黃黃的，一捏就變成粉",
+          "next": "b03b"
+        },
+        {
+          "text": "菜園裡的：黑黑的，黏在手指頭上",
+          "next": "b03c"
+        },
+        {
+          "text": "河床上的：灰灰的，一粒一粒會滾",
+          "next": "b03a"
+        }
+      ]
+    },
+    "b03b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "圓圈裡的不會變成粉。你捏捏看，它會跑掉！",
+      "en": "No, this sand is round. Look again!",
+      "next": "b03a"
+    },
+    "b03c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "圓圈裡的不黏手。它一粒一粒的，會跑掉！",
+      "en": "No, this sand is not wet. Look again!",
+      "next": "b03a"
+    },
+    "b03a": {
+      "type": "narration",
+      "text": "你把河床上的灰沙，倒一點在靴底的圓圈旁邊。一樣的灰，一樣的圓，混在一起，再也分不出哪一粒是今年冬天的，哪一粒是剛剛才放上去的。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "就是這裡。他在這裡轉過來，又轉過去，轉了好多次。每一年都是。",
+      "en": "He turns here. Again and again. Every year.",
+      "listen": "turns",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你站到他站過的地方，朝著東南站。前面還有一小段路，再過去，就是哈根那塊大石頭。石頭後面，白白的一片，從這裡就看得見。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "再走幾步就到了。他在這裡轉來轉去，是在想什麼？",
+      "en": "It is so near. Why does he turn and turn?",
+      "listen": "near",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "沒有人知道。風從河床上吹過去，圓圓的石頭一顆也沒有動。他轉到最後，有沒有再往前走？他說那裡什麼都沒有，是站在這裡看的，還是走過去看的？靴底沒有寫。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我們知道他在哪裡轉身。別的，要等他自己說。",
+      "en": "We know where. We do not know why.",
+      "listen": "why",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "回到哨兵屋，卡洛把十六雙靴底收進箱子，一雙疊著一雙。箱子快要滿了。他拿出一雙新的，還沒有人穿過，靴底平平的，什麼痕跡也沒有。這是第十七雙。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "冬天他要換靴子。不管那時候我們在哪裡，我都等他。我想多縫一層皮，縫哪裡好？",
+      "en": "He needs new boots in winter. I will wait for him.",
+      "listen": "winter",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "choice",
+      "prompt": "卡洛把靴底放在你手上，等你告訴他。",
+      "options": [
+        {
+          "text": "縫在前腳掌，圓圈的那個地方",
+          "next": "c04a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "qss-turn"
+            }
+          ]
+        },
+        {
+          "text": "縫在鞋尖，往前走會先磨到的地方",
+          "next": "c04b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "qss-toe"
+            }
+          ]
+        }
+      ]
+    },
+    "c04a": {
+      "type": "narration",
+      "text": "卡洛在前腳掌縫上一塊圓圓的皮，一針挨著一針，縫得密密的。「他要轉身，」他說，「就讓他站得穩一點，腳不要那麼痛。」",
+      "next": "c05"
+    },
+    "c04b": {
+      "type": "narration",
+      "text": "卡洛在鞋尖縫上一塊彎彎的皮，一針挨著一針，縫得密密的。「說不定哪一年，」他說，「他想多走幾步。」",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他要是問你，為什麼跟以前的不一樣呢？",
+      "en": "What will you tell him?",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "卡洛把線頭剪掉，把靴子並排放好，鞋尖朝著門。他在帳本上寫下「第十七雙」，後面先空著。「我就說，」他說，「照規矩縫的。」",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "branch",
+      "if": {
+        "flag": "qss-turn"
+      },
+      "then": "z01",
+      "else": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "sole-round",
+      "title": "轉身的地方",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "sole-toe",
+      "title": "多走幾步",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}
