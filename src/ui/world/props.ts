@@ -75,6 +75,7 @@ import juvenile from '../../../assets/map/juvenile.webp';
 import juvenileSide from '../../../assets/map/juvenile-side.webp';
 import juvenileBack from '../../../assets/map/juvenile-back.webp';
 import type { ZoneObject } from '../../content/schema.ts';
+import { PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
 import { PEOPLE } from '../art.ts';
 import { NPC } from '../art-list.ts';
 import { drawMaterial, type Material, type Tile, type Tiles } from './ground.ts';
@@ -85,7 +86,7 @@ import { drawBin, drawGranary, drawHouse, drawMill, drawProp, drawRock, drawTree
 interface Spots { windows?: readonly (readonly [number, number])[]; chimney?: readonly [number, number]; /** 火光的位置與半徑 */ fire?: readonly [number, number, number] }
 /** 正式圖。scale 預設 0.25（1 公尺＝圖上 128 px＝地圖 32 px）；foot 為腳底在圖高的比例 */
 export interface Sheet extends Spots { url: string; scale?: number; foot?: number; /** 牆上的字，單位為原圖像素 */ words?: { text: string; x: number; y: number; size: number } }
-const PERSON_FOOT = 0.94;
+
 const person = (url: string): Sheet => ({ url, foot: PERSON_FOOT });
 const HOUSE_1 = { url: houseC, foot: 0.963 }, HOUSE_2 = { url: houseB, foot: 0.963 };
 export const SHEETS: Partial<Record<string, Sheet>> = {
@@ -99,7 +100,7 @@ export const SHEETS: Partial<Record<string, Sheet>> = {
   'tree-pine-1': { url: treePine }, 'tree-pine-2': { url: treePine, scale: 0.22 }, 'tree-pine-3': { url: treePine, scale: 0.28 },
   'tree-birch-1': { url: treeBirch }, 'tree-birch-2': { url: treeBirch, scale: 0.22 }, 'tree-birch-3': { url: treeBirch, scale: 0.27 },
   'rock-1': { url: cliff, scale: 0.3 }, 'rock-2': { url: rockB, scale: 0.3 }, 'rock-3': { url: cliff, scale: 0.26 }, stone: { url: rockA, scale: 0.18 },
-  barrel: { url: propBarrel }, well: { url: propWell }, sign: { url: propSignpost }, fence: { url: propFence }, chest: { url: propChest }, 'chest-open': { url: propChestOpen },
+  barrel: { url: propBarrel }, well: { url: propWell }, sign: { url: propSignpost }, fence: { url: propFence }, chest: { url: propChest, scale: 0.16 }, 'chest-open': { url: propChestOpen, scale: 0.16 },
   lamp: { url: propLamp }, 'lamp-lit': { url: propLampLit, fire: [0, 64, 110] },
   hearth: { url: inHearth, fire: [0, 30, 190] }, bookshelf: { url: inBookshelf }, desk: { url: inDesk }, bed: { url: inBed }, table: { url: inTable }, ladder: { url: inLadder }, sacks: { url: inSacks },
   crate: { url: propCrate }, bin: { url: propBin }, 'stone-wall': { url: propStoneWall }, 'dead-tree': { url: propDeadTree }, 'boat-hull': { url: propBoatHull }, net: { url: propNet }, fishrack: { url: propFishrack }, anchor: { url: propAnchor }, shelf: { url: inShelfJars }, 'table-bread': { url: inTableBread, fire: [-30, 53, 90] }, candles: { url: inCandles, fire: [0, 64, 130] }, tally: { url: inTally }, spindle: { url: inSpindle }, brushes: { url: inBrushes }, 'measure-box': { url: inMeasureBox },
@@ -168,7 +169,7 @@ export class Props {
   /** 找不到同名的點燈版正式圖時，退回一般版 */
   look(name: string): Look {
     const key = SHEETS[name] ? name : SHEETS[name.replace(/-lit$/, '')] ? name.replace(/-lit$/, '') : name, sheet = SHEETS[key];
-    if (sheet && this.textures.exists(key)) return { key: sheet.words ? this.write(key, sheet.words) : key, scale: sheet.scale ?? 0.25, foot: sheet.foot ?? 0.97, spots: sheet };
+    if (sheet && this.textures.exists(key)) return { key: sheet.words ? this.write(key, sheet.words) : key, scale: sheet.scale ?? SHEET_SCALE, foot: sheet.foot ?? 0.97, spots: sheet };
     const drawn = DRAWN[name];
     if (!drawn) return { key: name, scale: 0.5, foot: 1, spots: {} };
     return { key: this.make(name, drawn.make), scale: 0.5, foot: 1, spots: drawn };

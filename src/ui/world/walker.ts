@@ -1,4 +1,5 @@
 /** 玩家與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
+import { figureScale, PERSON_FOOT } from '../../../assets/map/scale.ts';
 import type Phaser from 'phaser';
 import { frameAt, stepTo } from './gait.ts';
 import { SHEETS } from './props.ts';
@@ -27,12 +28,22 @@ export class Pace {
 /** 走完左右各一步的長度（畫面單位），幼龍的步子比較碎 */
 export const CYCLE = { hero: 62, dragon: 40, folk: 46 } as const;
 
-/** 人物比房屋略大一點，手機上才看得清表情與動作；幼龍再大一些 */
-const PERSON = 0.32, DRAGON = 0.42, JUVENILE = 0.36;
 /** 正式立牌保留彼此的身高差；墨線小人一律同高 */
-export const stature = (img: Phaser.GameObjects.Image, who: string, size: number): number => (SHEETS[who] ? PERSON * (size / 64) : size / img.height);
+export const stature = (img: Phaser.GameObjects.Image, who: string, size: number): number => (SHEETS[who] ? figureScale(who) * (size / 64) : size / img.height);
+
+/** 腳下的影子，讓人物踩在地上，不會像浮著 */
+export function footShade(scene: Phaser.Scene, w: number): Phaser.GameObjects.Image {
+  const key = 'foot-shade', t = scene.textures;
+  if (!t.exists(key)) {
+    const el = document.createElement('canvas'); el.width = 64; el.height = 24;
+    const g = el.getContext('2d')!, r = g.createRadialGradient(32, 32, 4, 32, 32, 31); r.addColorStop(0, 'rgba(30,20,10,.55)'); r.addColorStop(1, 'rgba(30,20,10,0)');
+    g.scale(1, 0.375); g.fillStyle = r; g.fillRect(0, 0, 64, 64); t.addCanvas(key, el);
+  }
+  return scene.add.image(0, 0, key).setDisplaySize(w, w * 0.36);
+}
 
 export class Party {
+  private readonly separation: number;
   /** 幼龍，或長大後的少年龍 */
   private readonly pet: string;
   private readonly petSize: number;
@@ -51,25 +62,17 @@ export class Party {
   x: number;
   y: number;
 
-  constructor(private scene: Phaser.Scene, x: number, y: number, private size: number, private still: boolean, big = 1) {
+  constructor(private scene: Phaser.Scene, x: number, y: number, size: number, private still: boolean, big = 1) {
     this.x = x; this.y = y;
-    this.hero = scene.add.image(x, y, 'player').setOrigin(0.5, 0.94);
+    this.hero = scene.add.image(x, y, 'player').setOrigin(0.5, PERSON_FOOT);
     this.heroSize = stature(this.hero, 'player', size);
     this.hero.setScale(this.heroSize);
     this.pet = big > 1 && scene.textures.exists('juvenile') ? 'juvenile' : 'dragon';
-    this.petSize = SHEETS[this.pet] ? (this.pet === 'juvenile' ? JUVENILE : DRAGON) * (size / 64) : (size / 400) * big;
-    this.dragon = scene.add.image(x - 26, y + 6, SHEETS[this.pet] ? `${this.pet}-side` : 'dragon').setOrigin(0.5, 0.94).setScale(this.petSize);
-    this.shades = [this.shade(size * 0.44), this.shade(size * 0.42 * big)];
-  }
-  /** 腳下的影子，讓人物踩在地上，不會像浮著 */
-  private shade(w: number): Phaser.GameObjects.Image {
-    const key = 'foot-shade', t = this.scene.textures;
-    if (!t.exists(key)) {
-      const el = document.createElement('canvas'); el.width = 64; el.height = 24;
-      const g = el.getContext('2d')!, r = g.createRadialGradient(32, 32, 4, 32, 32, 31); r.addColorStop(0, 'rgba(30,20,10,.55)'); r.addColorStop(1, 'rgba(30,20,10,0)');
-      g.scale(1, 0.375); g.fillStyle = r; g.fillRect(0, 0, 64, 64); t.addCanvas(key, el);
-    }
-    return this.scene.add.image(this.x, this.y, key).setDisplaySize(w, w * 0.36);
+    this.petSize = SHEETS[this.pet] ? figureScale(this.pet) * (size / 64) : (size / 400) * big;
+    // 少年龍側身寬約 47 像素，稍微退開，避免站定時蓋住玩家。
+    this.separation = this.pet === 'juvenile' ? 36 : 24;
+    this.dragon = scene.add.image(x - this.separation, y + 6, SHEETS[this.pet] ? `${this.pet}-side` : 'dragon').setOrigin(0.5, PERSON_FOOT).setScale(this.petSize);
+    this.shades = [footShade(scene, size * 0.34), footShade(scene, size * 0.33 * big)];
   }
   /** 站著時看向上（-1）或下（1） */
   look(dy: number): void { this.toward = [0, dy]; face(this.hero, 'player', 0, dy); }
@@ -90,10 +93,10 @@ export class Party {
     // 站著時輕輕呼吸
     this.hero.scaleY = this.heroSize * (this.still || moved > 0.05 ? 1 : 1 + Math.sin(this.rest / 420) * 0.008);
     this.shades[0]!.setPosition(x, y + 1).setDepth(y - 1).setAlpha(this.hero.alpha).setVisible(this.hero.visible);
-    const goal = this.lure ?? this.trail[0] ?? { x: x - 26, y: y + 6 };
+    const goal = this.lure ?? this.trail[0] ?? { x: x - this.separation, y: y + 6 };
     const far = Math.hypot(goal.x - this.dragon.x, goal.y - this.dragon.y), from = { x: this.dragon.x, y: this.dragon.y }, way = [goal.x - from.x, goal.y - from.y] as const;
     let ran = 0;
-    if (far > 3 && (this.lure || Math.hypot(x - this.dragon.x, y - this.dragon.y) > this.size * 0.42)) {
+    if (far > 3 && (this.lure || Math.hypot(x - this.dragon.x, y - this.dragon.y) > this.separation)) {
       const k = Math.min(1, dt * (this.lure ? 0.004 : 0.007));
       this.dragon.x += (goal.x - this.dragon.x) * k;
       this.dragon.y += (goal.y - this.dragon.y) * k;

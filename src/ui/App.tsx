@@ -1,4 +1,5 @@
 /** 遊戲主畫面：書封 → 大地圖 → 各地區。進度由 src/save 結算與保存 */
+import { REGALIA, regaliaState } from '../../assets/battle/worn/regalia.ts';
 import { useEffect, useRef, useState } from 'react';
 import mapImage from '../../assets/maps/kingdom.webp';
 import type { Question, Zone, ZoneObject } from '../content/schema.ts';
@@ -225,6 +226,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const against = (f: Fight) => (f.heart ? `heart:${f.heart.breath}` : f.curse ? `curse:${f.curse}` : f.foe);
   const helper = useRef<string | null>(null);
   const fight = (f: Fight) => {
+    if (f.curse === REGALIA && regaliaState(book.current!.save.progress) !== 'ready') return;
     const { losses, ember, restored: back } = book.current!.save.progress, past = losses[against(f)];
     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
     const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !rite(f) && back.includes(f.foe) ? null : helper.current };
@@ -353,7 +355,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{isTooHard(foe.level, grade) ? '還是要試' : '替牠喚名'}</button></div>
         </section>
       )}
-      {o?.kind === 'battle' && world && save && <BattlePanel foe={rival(o.fight)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
+      {o?.kind === 'battle' && world && save && <BattlePanel regalia={o.fight.curse === REGALIA} foe={rival(o.fight)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
         team={teamFor(o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} friend={!rite(o.fight) && save.progress.restored.includes(o.fight.foe)}
         onAnswer={(q: Question, choice) => act({ type: 'answer', id: q.id, choice }).gains}
         onWin={() => { const { gains } = act(o.fight.heart ? { type: 'layer', breath: o.fight.heart.breath } : o.fight.curse ? { type: 'lift', item: o.fight.curse } : { type: 'win', foe: o.fight.foe }); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next); return gains; }}

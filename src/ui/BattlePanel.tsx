@@ -15,10 +15,10 @@ import type { World } from './world/index.ts';
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong, friend, rite, deck, start, onEnd, onAnswer, onWin, onUse }: {
+export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong, friend, rite, regalia, deck, start, onEnd, onAnswer, onWin, onUse }: {
   foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[];
   /** 已經復名、只是來練習的夥伴 */
-  friend: boolean; /** 解咒戰或心石試煉 */ rite?: 'curse' | 'heart' | undefined; /** 這兩種戰鬥自己準備題目 */ deck?: (() => Question[]) | undefined; /** 餘燼、保留的真名、來幫忙的夥伴 */ start: Start;
+  /** 替禮甲喚名（Codex：regalia.ts） */ regalia?: boolean; friend: boolean; /** 解咒戰或心石試煉 */ rite?: 'curse' | 'heart' | undefined; /** 這兩種戰鬥自己準備題目 */ deck?: (() => Question[]) | undefined; /** 餘燼、保留的真名、來幫忙的夥伴 */ start: Start;
   /** back 為這一場念回的真名比例，missed 為答錯的題 */ onEnd: (won: boolean, back: number, missed: Question[]) => void; onAnswer: (q: Question, choice: number) => Gains; onWin: () => Gains;
   /** 行囊裡可用的提示用品與熱湯；onUse 用掉一個，成功才回傳 true */
   tools: { hint: number; heal: number }; onUse: (kind: 'hint' | 'heal') => boolean;
@@ -182,10 +182,10 @@ export function BattlePanel({ foe, grade, time, world, team, tools, seen, wrong,
             <p className="soft">{rite === 'heart' ? '每答對一題，石壁上的字就亮起幾個。整句亮完，這一層就過了。' : rite ? '這裡只有難題。每答對一題，被刮掉的字就浮回幾個。輸了也不會失去任何東西，可以再試。' : '每答對一題，牠的真名就亮回幾個字，你也會得到星星。連續答對，星星更多，能用來施展技能。'}</p>
             <div className="row outfit-row">
               <button type="button" className="quiet" onClick={() => setFitting(true)}>試穿裝備</button>
-              <button type="button" className="go" onClick={() => setIntro(false)}>{rite === 'heart' ? '開始試煉' : rite ? '開始解咒' : '開始喚名'}</button>
+              <button type="button" className="go" onClick={() => setIntro(false)}>{regalia ? '替禮甲喚名' : rite === 'heart' ? '開始試煉' : rite ? '開始解咒' : '開始喚名'}</button>
             </div></>
         ) : over && !playing ? (
-          <><h2>{over === 'won' ? (rite === 'heart' ? '這一層走過了' : rite ? '詛咒解開了' : known ? '練習完成' : '牠想起自己的名字了') : '先回營火邊'}</h2>
+          <><h2>{over === 'won' ? (regalia ? '禮甲想起了自己的名字' : rite === 'heart' ? '這一層走過了' : rite ? '詛咒解開了' : known ? '練習完成' : '牠想起自己的名字了') : '先回營火邊'}</h2>
             {over === 'won' && <p className="whole">「{foe.inscription}」</p>}
             <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : `希爾薇扶住你。「先歇一會兒，${rite === 'heart' ? '門還開著' : rite ? '那些字跑不掉的' : '牠的名字還在那裡'}。」你什麼都沒有失去。`}</p>
             <p className="soft">作答 {duel.answered} 題，答對 {duel.correct} 題</p>

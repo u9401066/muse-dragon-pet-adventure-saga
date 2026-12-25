@@ -6,7 +6,8 @@ import { BREATH, breathOf, type Breath } from '../../engine/breath.ts';
 import type { Intent } from '../../engine/duel.ts';
 import type { DragonStage } from '../../save/types.ts';
 import { loadImage } from './figures.ts';
-import { ACTOR_ART, HEIGHT, dragonActor, juvenileArt, mountOf, type Worn } from '../battle-art.ts';
+import { WORN } from '../art-list.ts';
+import { bladeClip, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, juvenileArt, mountOf, type Worn } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
 
 export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; look?: string; /** 龍息旺度 0–5 */ vigor: number }
@@ -23,6 +24,7 @@ export class BattleScene extends Phaser.Scene {
   private sylvie!: Actor;
   private dragon!: Actor;
   private foe!: Actor;
+  private measure!: ReturnType<typeof foeMeasure>;
   private ward: Phaser.GameObjects.Graphics | null = null;
   private aura: Phaser.Tweens.Tween | null = null;
   private layers = new Map<string, Phaser.GameObjects.Image>();
@@ -44,16 +46,26 @@ export class BattleScene extends Phaser.Scene {
     const cam = this.cameras.main, H = (this.h = data.height), W = (this.w = cam.width / data.dpr);
     cam.setOrigin(0, 0).setZoom(data.dpr).setScroll(0, 0).setBackgroundColor('#ecdcb4');
     const small = dragonActor(data.stage) === 'dragon';
-    this.m = Math.min(H * (small ? .29 : .27), W * (small ? .265 : .22));
+    const { id, height, lift } = data.foe, art = 'art-' + id;
+    const drawn = this.textures.exists(art + '-blank');
+    const img = this.add.image(0, 0, drawn ? art + '-blank' : id + '-blank');
+    const size = foeMeasure(drawn ? id : '', height, img.width, img.height);
+    this.measure = size;
+    this.m = battleScale(W, H, small, size, lift);
     this.backdrop(W, H);
     const floor = H * 0.93;
-    this.foe = this.foeActor(W * (small ? .74 : .765), floor - data.foe.lift * this.m);
+    const x = Math.min(W * (small ? .74 : .765), W * .96 - size.widest * this.m);
+    const y = floor - lift * this.m, scale = size.unit * this.m;
+    img.setOrigin(.5, size.origin).setScale(scale).setPosition(x, y);
+    this.foe = { img, x, y, scale, tall: height * this.m, art };
     this.sylvie = this.hero('sylvie', Math.max(W * .18, this.m * .90), floor);
     // 幼龍蹲在腳邊；少年龍以上站在希爾薇身後
     const kind = dragonActor(data.stage);
     this.dragon = small ? this.hero(kind, W * .414, H * .975) : this.hero(kind, W * .31, H * .83);
-    for (const [a, r] of [[this.sylvie, HEIGHT.sylvie * .24], [this.dragon, small ? 0.3 : 0.6], [this.foe, data.foe.height * 0.42]] as const)
-      this.shadows.set(a, this.add.ellipse(a.x, a === this.foe ? floor : a.y, r * 2 * this.m, r * 0.36 * this.m, 0x2a1a0c, 0.3).setDepth(1));
+    // 翅膀展開不會加寬腳印，懸浮的對手投影較淡。
+    const footprint = Math.min(height * .44, size.radius * .8);
+    for (const [a, r] of [[this.sylvie, HEIGHT.sylvie * .24], [this.dragon, small ? 0.3 : 0.6], [this.foe, footprint]] as const)
+      this.shadows.set(a, this.add.ellipse(a.x, a === this.foe ? floor : a.y, r * 2 * this.m, r * 0.36 * this.m, 0x2a1a0c, a === this.foe && lift ? .16 : .3).setDepth(1));
     this.foe.img.setDepth(2); this.sylvie.img.setDepth(3); this.dragon.img.setDepth(small ? 4 : 1.8);
     for (const [a, ms] of [[this.sylvie, 1500], [this.dragon, 1050], [this.foe, 1700]] as const) this.breathe(a, ms);
     if (data.foe.lift && !data.still) this.tweens.add({ targets: this.foe.img, y: this.foe.y - 9, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
@@ -63,18 +75,52 @@ export class BattleScene extends Phaser.Scene {
   equip(items: readonly Worn[]): void {
     const gen = this.generation;
     this.wearing = new Map(items.map((item) => [item.id, item]));
+    void this.changeSuit(suitOf(items), this.wearing);
     for (const [slot, img] of this.layers) img.setVisible(this.wearing.has(slot));
     for (const item of items) {
+      if (bodyPiece(item)) continue;
       const slot = item.id, key = 'gear-' + item.id;
       const attach = (image?: HTMLImageElement) => {
         if (gen !== this.generation || !this.sys.isActive() || !this.wearing.has(slot) || this.layers.has(slot)) return;
-        if (image && !this.textures.exists(key)) this.textures.addImage(key, image);
+        if (image && !this.textures.exists(key)) {
+          const clip = bladeClip(item);
+          if (!clip) this.textures.addImage(key, image);
+          else this.textures.addCanvas(key, canvas(image.width, image.height, 1, ({ g }) => {
+            g.beginPath();
+            for (const [x, y] of clip) g.lineTo(x * image.width, y * image.height);
+            g.closePath();
+            g.clip();
+            g.drawImage(image, 0, 0);
+          }));
+        }
         if (this.textures.exists(key)) this.layers.set(slot, this.add.image(0, 0, key).setVisible(false));
       };
       if (this.layers.has(slot)) continue;
       if (this.textures.exists(key)) attach();
       else void loadImage(item.url).then(attach).catch(() => console.warn('無法載入裝備', item.id));
     }
+  }
+
+  /** 五張都到齊才一起換。每次 equip 會新建穿戴表，過期的載入不得換回舊裝。 */
+  private async changeSuit(suit: string, request: Map<string, Worn>): Promise<void> {
+    const a = this.sylvie;
+    let art = 'actor-' + suit;
+    if (art === a.art) return;
+    if (suit !== 'sylvie') {
+      try {
+        const pending = suitPoses.filter(p => !this.textures.exists(art + '-' + p));
+        const images = await Promise.all(pending.map(async p => [art + '-' + p, await loadImage(WORN[suit + '-' + p]!)] as const));
+        if (a !== this.sylvie || request !== this.wearing || !this.sys.isActive()) return;
+        for (const [key, image] of images) if (!this.textures.exists(key)) this.textures.addImage(key, image);
+      } catch {
+        art = 'actor-sylvie';
+      }
+    }
+    if (a !== this.sylvie || request !== this.wearing || !this.sys.isActive()) return;
+    const pose = a.img.texture.key.slice(a.art.length + 1);
+    if (!this.textures.exists(art + '-' + pose)) return;
+    a.art = art;
+    a.img.setTexture(art + '-' + pose);
   }
 
   /** 裝備和身體共用腳底原點。每次換姿勢、移動或呼吸，都從當下的角色座標換算。 */
@@ -128,12 +174,6 @@ export class BattleScene extends Phaser.Scene {
     const scale = drawn ? this.m / spec.perMeter : (HEIGHT[who] * this.m) / img.height;
     return { img: img.setScale(scale), x, y, scale, tall: HEIGHT[who] * this.m, art };
   }
-  private foeActor(x: number, y: number): Actor {
-    const { id, height } = this.d.foe, art = `art-${id}`;
-    const img = this.add.image(x, y, this.textures.exists(`${art}-blank`) ? `${art}-blank` : `${id}-blank`).setOrigin(0.5, 1);
-    const scale = Math.min((height * this.m) / img.height, (this.w * 0.56) / img.width);
-    return { img: img.setScale(scale), x, y, scale, tall: img.height * scale, art };
-  }
   private breathe(a: Actor, ms: number): void {
     if (!this.d.still) this.tweens.add({ targets: a.img, scaleY: a.scale * 1.018, duration: ms, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   }
@@ -144,7 +184,7 @@ export class BattleScene extends Phaser.Scene {
     this.poseTimers.get(a)?.remove();
     a.img.setTexture(key);
     this.poseTimers.set(a, this.time.delayedCall(ms, () => {
-      a.img.setTexture(back);
+      a.img.setTexture(a.art + '-' + rest);
       this.poseTimers.delete(a);
     }));
   }
@@ -163,6 +203,11 @@ export class BattleScene extends Phaser.Scene {
     img.setTintMode(Phaser.TintModes.FILL).setTint(0xfff6dc);
     this.time.delayedCall(stop, () => img.clearTint().setTintMode(Phaser.TintModes.MULTIPLY));
     const travel = { t: 0 }, start = img.x, angle = img.angle;
+    if (a === this.foe) {
+      // 退後時向右傾斜，額外位移不超過高度乘上弧度。連擊也要讓翅尖留在畫內。
+      const room = (this.w * .99 - a.x) / this.m - this.measure.widest;
+      distance = Math.min(distance, Math.max(0, room) / (1 + this.measure.height * Math.PI / 6));
+    }
     const peak = a.x + away * this.m * distance;
     this.movement.set(a, this.tweens.add({
       targets: travel, t: 1, delay: stop, duration: distance > .2 ? 240 : 148,
@@ -230,8 +275,8 @@ export class BattleScene extends Phaser.Scene {
 
   /** 劍尖在前方約一公尺。小型對手站得遠，希爾薇要多踏半步。 */
   private swordStep(): number {
-    const reach = this.m + Math.min(this.foe.img.displayWidth * .28, .52 * this.m);
-    return Phaser.Math.Clamp(this.foe.x - this.sylvie.x - reach, .16 * this.w, .29 * this.w);
+    const reach = this.m + Math.min(this.measure.radius * this.m * .56, .52 * this.m);
+    return Phaser.Math.Clamp(this.foe.x - this.sylvie.x - reach, .16 * this.w, .42 * this.w);
   }
 
   slash(damage: number, onHit: () => void): void {
@@ -529,7 +574,7 @@ export class BattleScene extends Phaser.Scene {
     const { img, art } = this.foe, id = this.d.foe.id;
     this.tweens.killTweensOf(img);
     const key = [`${art}-restored`, `${art}-blank`, `${id}-restored`].find((k) => this.textures.exists(k))!;
-    const whole = this.add.image(this.foe.x, this.d.foe.lift ? img.y : this.foe.y, key).setOrigin(0.5, 1).setAlpha(0).setDepth(2);
+    const whole = this.add.image(this.foe.x, this.d.foe.lift ? img.y : this.foe.y, key).setOrigin(.5, img.originY).setAlpha(0).setDepth(2);
     whole.setScale(img.displayWidth / whole.width);
     if (this.d.still) { whole.setAlpha(1); img.setAlpha(0); return; }
     this.tweens.add({ targets: whole, alpha: 1, duration: 1100 });

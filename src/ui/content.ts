@@ -1,4 +1,5 @@
 /** 內容載入：JSON 經 Zod 驗證後才進遊戲。地圖與物品一開始就在，劇本與題庫由 packs.ts 分包加入 */
+import { REGALIA, regaliaTrial } from '../../assets/battle/worn/regalia.ts';
 import { chapters as listed } from '../content/catalog.ts';
 import findJson from '../content/finds.json';
 import foeJson from '../content/foes.json';
@@ -80,6 +81,7 @@ export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>, w
 /** 解咒戰的對手：借用墨漬鬼影的身形，名字與句子來自物品 */
 export const curseFoe = (item: string): Foe => {
   const i = itemById(item), base = foeById('ink-wraith');
+  if (item === REGALIA) return { ...base, ...regaliaTrial };
   if (i?.kind !== 'gear' || !i.curse) throw new Error(`${item} 沒有詛咒`);
   return { ...base, name: i.curse.name, intro: i.curse.intro, inscription: i.curse.inscription, restored: i.curse.restored, hp: 150, power: 16, period: 3 };
 };

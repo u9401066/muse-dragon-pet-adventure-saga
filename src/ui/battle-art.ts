@@ -69,7 +69,7 @@ import { itemFileSchema, type Gear } from '../content/schema.ts';
 import gearFile from '../content/gear.json';
 import { type DragonStage, type SaveData, type Slot } from '../save/types.ts';
 import { files as goods } from '../content/goods/index.ts';
-import { BACKDROP, ITEM, LOOK } from './art-list.ts';
+import { BACKDROP, ITEM, LOOK, WORN } from './art-list.ts';
 import dragonIdle from '../../assets/battle/actors/dragon-idle.webp';
 import juvenileIdle from '../../assets/battle/actors/juvenile-idle.webp';
 import sylvieIdle from '../../assets/battle/actors/sylvie-idle.webp';
@@ -124,15 +124,71 @@ export const FOES: Record<string, { blank: string; charge: string; restored: str
   'tankard-imp': { blank: tankardImp_blank, charge: tankardImp_charge, restored: tankardImp_restored },
   'chained-tome': { blank: chainedTome_blank, charge: chainedTome_charge, restored: chainedTome_restored },
 };
+/**
+ * 三張原圖共用畫布，只用失名姿勢的實高換算公尺，保留蓄力時的蹲伏和復名動作。
+ * 取每張 alpha > 15% 的外框，半寬從畫布中心量到較遠一側。單位為原圖像素。
+ * magick assets/foes/<代號>-*.webp -alpha extract -threshold 15% -format '%f %wx%h %@\n' info:
+ */
+type Frame = readonly [foot: number, height: number, tallest: number, radius: number, widest: number];
+export const FOE_FRAMES: Readonly<Record<string, Frame>> = {
+  'stone-ox': [849, 849, 849, 448, 512],
+  'parchment-wyvern': [875, 874, 874, 479, 512],
+  'gate-gargoyle': [1024, 1024, 1024, 317, 441],
+  'straw-guard': [799, 799, 799, 325, 512],
+  'cairn-hound': [831, 755, 803, 393, 493],
+  'grain-measure': [912, 908, 910, 475, 488],
+  'loose-page': [840, 840, 840, 317, 512],
+  'fog-bell': [889, 877, 877, 316, 500],
+  'chest-mimic': [992, 779, 973, 415, 499],
+  'old-treant': [1017, 887, 1007, 314, 392],
+  'prow-siren': [964, 899, 953, 368, 368],
+  'hollow-armor': [1018, 1007, 1007, 189, 381],
+  'ink-wraith': [938, 926, 926, 362, 401],
+  'half-thunderbird': [1018, 1010, 1010, 504, 504],
+  'net-crab': [713, 669, 669, 492, 496],
+  'bookworm': [1018, 873, 873, 298, 361],
+  'chained-tome': [1018, 793, 958, 397, 486],
+  'lost-courier-horse': [1018, 938, 1000, 492, 492],
+  'tankard-imp': [1018, 736, 998, 200, 221],
+};
+
+/** 新圖和墨線備援以整張畫布計。正式圖的影子、落腳和受擊效果都以可見部分為準。 */
+export function foeMeasure(id: string, meters: number, width: number, height: number) {
+  const [foot, body, tallest, radius, widest] = FOE_FRAMES[id] ?? [height, height, height, width / 2, width / 2];
+  const unit = meters / body;
+  return { origin: foot / height, unit, height: tallest * unit, radius: radius * unit, widest: widest * unit };
+}
+
+/** 保留右側受擊退讓空間和上方預告，寬大的對手用全場一起拉遠的方式入鏡。 */
+export function battleScale(w: number, h: number, small: boolean, foe: ReturnType<typeof foeMeasure>, lift: number) {
+  const room = h * .93 - Math.min(h * .5, 118);
+  const hover = lift ? 9 : 0;
+  return Math.min(h * (small ? .29 : .27), w * (small ? .265 : .22),
+    w * .225 / foe.widest, Math.max(1, room - hover) / (foe.height * 1.018 + lift));
+}
+
 export const SCENES: Record<string, string> = { ...BACKDROP, millstone: BACKDROP['millstone-dawn']! };
 
 export type BattleEquipment = Partial<SaveData['equipment']>;
 // 行囊和試穿使用同一份圖表。只有已量好穿戴座標的部位才出現在戰鬥中。
 const fittedSlots = new Set<Slot>(['weapon', 'shield', 'charm', 'cape', 'bell']);
+const roadHelm = 'rain-brim-helm', roadCoat = 'wayfarer-quilted-coat';
+const bodyParts = new Set([roadHelm, roadCoat]);
 export const wardrobe = [gearFile, ...goods].flatMap(file => itemFileSchema.parse(file).items)
-  .filter((g): g is Gear => g.kind === 'gear' && fittedSlots.has(g.slot) && !!ITEM[g.id])
+  .filter((g): g is Gear => g.kind === 'gear' && (fittedSlots.has(g.slot) || bodyParts.has(g.id)) && !!ITEM[g.id])
   .map(g => ({ ...g, url: ITEM[g.id]! }));
 export type Worn = typeof wardrobe[number];
+
+export const bodyPiece = (item: Worn) => bodyParts.has(item.id);
+export const suitPoses = ['idle', 'windup', 'attack', 'guard', 'hurt'] as const;
+
+/** 盔甲是完整姿勢。缺了任一動作，整套沿用禮甲，以免出劍時突然換衣。 */
+export function suitOf(items: readonly Worn[]): string {
+  const helm = items.some(i => i.id === roadHelm), coat = items.some(i => i.id === roadCoat);
+  if (!helm && !coat) return 'sylvie';
+  const id = helm && coat ? 'road-3' : helm ? 'road-3-helm' : 'road-3-coat';
+  return suitPoses.every(p => WORN[id + '-' + p]) ? id : 'sylvie';
+}
 
 export function wornItems(gear: BattleEquipment): Worn[] {
   return wardrobe.filter((item) => gear[item.slot] === item.id);
@@ -142,6 +198,7 @@ export function wornItems(gear: BattleEquipment): Worn[] {
 export function outfitFromPerks(perks: Perks): BattleEquipment {
   const outfit: BattleEquipment = {};
   for (const item of wardrobe) {
+    if (bodyPiece(item)) continue;
     const { kind, amount } = item.perk;
     const matches = wardrobe.filter((g) => g.perk.kind === kind && g.perk.amount === amount);
     if (matches.length === 1 && perks[kind] === amount) outfit[item.slot] = item.id;
@@ -155,23 +212,38 @@ type Mount = { x: number; y: number; width: number; angle: number; originX: numb
 function knight(x: number, y: number, tx: number, ty: number, cx: number, cy: number, sx: number, sy: number, raised = false) {
   return {
     weapon: { x, y, width: Math.hypot(tx-x, ty-y) + 8, angle: Math.atan2(ty-y, tx-x), originX: 0, originY: .5 },
-    charm: { x: cx, y: cy, width: 94, angle: 0, originX: .5, originY: .5 },
-    shield: { x: sx, y: sy, width: raised ? 300 : 222, angle: raised ? .16 : -.24, originX: .5, originY: .5 },
+    charm: { x: cx, y: cy, width: 57, angle: 0, originX: .5, originY: .5 },
+    shield: { x: sx, y: sy, width: 234, angle: raised ? .16 : -.24, originX: .5, originY: .5 },
   };
 }
 function neck(x: number, y: number, angle: number) {
   return {
     cape: { x, y, width: 344, angle, originX: .746, originY: .173 },
     scarf: { x: x - 16, y: y - 24, width: 292, angle, originX: .64, originY: .32 },
-    bell: { x: x + 21, y: y + 25, width: 155, angle: 0, originX: .5, originY: .12 },
+    bell: { x: x + 21, y: y + 25, width: 115, angle: 0, originX: .5, originY: .12 },
   };
 }
 const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
-  'sylvie-idle': knight(599,525,1004,666,498,348,354,500),
-  'sylvie-windup': knight(416,171,79,362,580,445,423,452),
+  'road-3-coat-idle': knight(585,535,933,674,510,357,421,459),
+  'road-3-coat-windup': knight(464,151,87,322,568,401,448,254),
+  'road-3-coat-attack': knight(765,630,1022,866,615,445,691,508),
+  'road-3-coat-guard': knight(438,408,749,289,518,412,743,405,true),
+  'road-3-coat-hurt': knight(610,644,886,838,563,456,504,559),
+  'road-3-idle': knight(583,553,916,699,502,371,419,465),
+  'road-3-windup': knight(444,157,79,325,560,405,436,258),
+  'road-3-attack': knight(746,645,994,871,588,469,675,532),
+  'road-3-guard': knight(432,425,742,300,516,427,742,413,true),
+  'road-3-hurt': knight(604,654,874,844,552,468,500,572),
+  'road-3-helm-idle': knight(583,538,932,728,513,365,412,456),
+  'road-3-helm-windup': knight(424,151,63,362,577,419,424,248),
+  'road-3-helm-attack': knight(765,661,992,892,591,452,662,549),
+  'road-3-helm-guard': knight(408,452,743,315,526,438,732,428,true),
+  'road-3-helm-hurt': knight(631,664,874,856,535,473,486,565),
+  'sylvie-idle': knight(599,525,1004,666,498,348,410,473),
+  'sylvie-windup': knight(416,171,79,362,580,445,440,248),
   'sylvie-attack': knight(759,658,994,862,562,464,533,506),
-  'sylvie-guard': knight(395,404,766,262,490,414,678,469,true),
-  'sylvie-hurt': knight(650,653,918,822,535,450,374,532),
+  'sylvie-guard': knight(395,404,766,262,490,414,742,378,true),
+  'sylvie-hurt': knight(650,653,918,822,535,450,443,565),
   'dragon-idle': neck(548,640,.04),
   'dragon-breath': neck(596,714,.20),
   'dragon-hurt': neck(554,740,-.06),
@@ -181,11 +253,23 @@ const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
 };
 // 以商品圖的 512 × 512 參考座標記下劍鍔中心、劍尖。
 const blades: Readonly<Record<string, [number, number, number, number]>> = {
+  'breakwater-blade': [144, 363, 476, 32],
   'mill-blade': [151, 363, 470, 32],
   'ridge-sword': [145, 361, 476, 32],
   'debt-sword': [188, 307, 497, 21],
   'granary-watch-blade': [146, 354, 493, 13],
 };
+/** 原畫的手指與握柄留在前景。沿著劍鍔朝握柄留一小段，僅顯示替換的劍身和護手。
+ * 戰鬥畫布與行囊 CSS 共用同一組邊界，座標為商品圖寬高的比例。 */
+export function bladeClip(item: Worn): readonly (readonly [number, number])[] | undefined {
+  const points = blades[item.id];
+  if (!points) return undefined;
+  const [gx, gy, tx, ty] = points;
+  const slope = (tx - gx) / (gy - ty);
+  const left = (gy - slope * gx + 16 * Math.hypot(1, slope)) / 512;
+  return [[0, 0], [1, 0], [1, 1], [(1 - left) / slope, 1], [0, left]];
+}
+
 export function mountOf(texture: string, item: Worn): Mount | undefined {
   const slot = item.id === 'guard-scarf' ? 'scarf' : item.slot;
   const mount = mounts[texture.replace(/^actor-/, '').replace(/^juvenile-[a-z]+-/, 'juvenile-')]?.[slot];

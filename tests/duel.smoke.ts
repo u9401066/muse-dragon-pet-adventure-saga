@@ -5,10 +5,11 @@ import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
 import { answer, canUse, cast, clueOf, opening, draw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
-import { ACTOR_ART, HEIGHT, FOES, lookTextures, juvenileArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
+import { bladeClip, ACTOR_ART, HEIGHT, FOES, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, juvenileArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS } from '../src/engine/gear.ts';
 import { FOE_ART } from '../src/ui/world/figures.ts';
 import { HIT_MATERIALS } from '../assets/battle/impact.ts';
+import { FINALE, GATE, GUARD, REGALIA, regaliaGuard, regaliaState } from '../assets/battle/worn/regalia.ts';
 import { ProofSeal } from '../assets/battle/masters/ProofSeal.tsx';
 
 const json = (path: string): unknown => JSON.parse(readFileSync(path, 'utf-8'));
@@ -93,6 +94,70 @@ test('希爾薇與龍的待機圖、特效和替代圖共用身高基準', () =>
   }
 });
 
+test('smoke：戰鬥依可見身高換算，三種姿勢都在手機畫面內', () => {
+  const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
+  for (const { id, height, lift } of foes) {
+    if (!FOES[id]) continue;
+    const frame = FOE_FRAMES[id];
+    expect(frame).toBeDefined();
+    const [foot, body, tallest, radius, widest] = frame!;
+    expect(body <= tallest && tallest <= foot && radius <= widest).toBe(true);
+    const fit = foeMeasure(id, height, widest * 2, foot);
+    expect(body * fit.unit).toBeCloseTo(height);
+    for (const [w, h] of [[320, 256], [390, 380]] as const) for (const small of [false, true]) {
+      const m = battleScale(w, h, small, fit, lift);
+      expect(m * fit.widest * 2).toBeLessThanOrEqual(.451 * w);
+      expect(h * .93 - (lift + fit.height * 1.018) * m - (lift ? 9 : 0)).toBeGreaterThan(117);
+    }
+  }
+  const cup = foeMeasure('tankard-imp', .8, 640, 1024);
+  expect(cup.origin * 1024).toBeCloseTo(1018);
+  expect(cup.unit * 736).toBeCloseTo(.8);
+  expect(foeMeasure('', 1.6, 500, 800).unit).toBeCloseTo(.002, 5);
+});
+
+test('edge：失名禮甲只在終局前可挑戰，復名後與其他鎧甲互斥', () => {
+  expect(regaliaState({ flags: [], lifted: [] })).toBe('lost');
+  expect(regaliaState({ flags: [GATE], lifted: [] })).toBe('ready');
+  expect(regaliaState({ flags: [GATE, FINALE], lifted: [] })).toBe('closed');
+  expect(regaliaState({ flags: [GATE, FINALE], lifted: [REGALIA] })).toBe('restored');
+  expect(regaliaGuard(null, [])).toBe(0);
+  expect(regaliaGuard(null, [REGALIA])).toBe(GUARD);
+  expect(regaliaGuard('wayfarer-quilted-coat', [REGALIA])).toBe(0);
+});
+
+test('edge：所有可換劍都保留握柄前的手指，換姿勢不放大盾牌', () => {
+  for (const item of wardrobe) {
+    if (item.slot === 'weapon') {
+      const clip = bladeClip(item)!;
+      expect(clip).toHaveLength(5);
+      for (const [x, y] of clip) {
+        expect(Math.min(x, y)).toBeGreaterThanOrEqual(0);
+        expect(Math.max(x, y)).toBeLessThanOrEqual(1);
+      }
+    } else if (item.slot === 'shield') {
+      const sizes = suitPoses.map(p => mountOf('actor-sylvie-' + p, item)!.width);
+      expect(new Set(sizes).size).toBe(1);
+    }
+  }
+});
+
+test('smoke：旅人盔、甲單穿與合穿的每個動作保留武器、胸針、盾牌掛點', () => {
+  const helm = 'rain-brim-helm', armor = 'wayfarer-quilted-coat';
+  expect(suitOf(wornItems({}))).toBe('sylvie');
+  for (const [equipment, suit] of [[{ helm }, 'road-3-helm'], [{ armor }, 'road-3-coat'], [{ helm, armor }, 'road-3']] as const) {
+    expect(suitOf(wornItems(equipment))).toBe(suit);
+    for (const pose of suitPoses) {
+      expect(existsSync('assets/battle/worn/' + suit + '-' + pose + '.webp')).toBe(true);
+      for (const item of wardrobe.filter(i => ['weapon', 'charm', 'shield'].includes(i.slot))) {
+        const mount = mountOf('actor-' + suit + '-' + pose, item);
+        expect(mount?.x).toBeWithin(0, 1200);
+        expect(mount?.y).toBeWithin(0, 1024);
+      }
+    }
+  }
+});
+
 test('smoke：每件裝備都有對應的姿勢，對手有蓄力和復名圖', () => {
   const appearance = outfitFromPerks({ ...NO_PERKS, slash: .08, breath: .08, stars: 1 });
   expect(appearance).toEqual({ weapon: 'mill-blade', cape: 'wool-cape' });
@@ -110,7 +175,7 @@ test('smoke：每件裝備都有對應的姿勢，對手有蓄力和復名圖', 
     for (const pose of Object.keys(poses)) {
       for (const item of wardrobe) {
         const mount = mountOf(`actor-${actor}-${pose}`, item);
-        if ((actor === 'sylvie') === (item.slot === 'cape' || item.slot === 'bell')) {
+        if (bodyPiece(item) || (actor === 'sylvie') === (item.slot === 'cape' || item.slot === 'bell')) {
           expect(mount).toBeUndefined();
           continue;
         }

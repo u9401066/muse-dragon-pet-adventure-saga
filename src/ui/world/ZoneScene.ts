@@ -10,9 +10,9 @@ import { Clues } from './clues.ts';
 import { drawGround, drawRoom } from './ground.ts';
 import { INK } from './ink.ts';
 import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
-import { bodyOf, Props, spriteOf } from './props.ts';
+import { bodyOf, Props, SHEETS, spriteOf } from './props.ts';
 import { frameAt } from './gait.ts';
-import { Blank, CYCLE, face, Pace, Party, stature } from './walker.ts';
+import { Blank, CYCLE, face, footShade, Pace, Party, stature } from './walker.ts';
 
 export interface ZoneInit {
   zone: Zone; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; /** 還沒有幼龍 */ alone: boolean; at: [number, number] | null; big: number; dpr: number; still: boolean;
@@ -28,7 +28,7 @@ export interface Pin { id: string; kind: 'main' | 'taken' | 'open'; /** 要自�
 /** 主線是火漆印，支線是藍灰信紙；還沒接下的支線多一個問號 */
 const PIN = { main: ['！', '#8f2d1b', 'icon-pin-main'], taken: ['！', '#2f5d7c', 'icon-pin-quest'], open: ['？', '#2f5d7c', 'icon-pin-quest'] } as const;
 /** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
-interface Actor { o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; /** 走過的距離，用來推進步伐 */ went?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
+interface Actor { shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; /** 走過的距離，用來推進步伐 */ went?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
 /** 人走到後面會變半透明的立牌 */
 interface Cover { img: Phaser.GameObjects.Image; l: number; r: number; t: number; b: number; hide: boolean }
 
@@ -194,12 +194,13 @@ export class ZoneScene extends Phaser.Scene {
   private cast(o: ZoneObject, x: number, y: number): void {
     const foot = { x, y: y - TILE / 2 }, stops = [foot, ...(o.path ?? []).map(([c, r]) => ({ x: (c + 0.5) * TILE, y: (r + 0.5) * TILE }))];
     if (o.kind === 'npc') {
-      const body = bodyOf(o), img = this.add.image(x, y - 4, body).setOrigin(0.5, 0.95).setDepth(y - 4);
+      const body = bodyOf(o), img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
       img.setScale(stature(img, body, 64)); this.tinted.push(img);
       if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) }, was = /^(.+)-(blank|restored)$/.exec(o.sprite);
       // 以失名者模樣站在地圖上的角色（信使馬、酒杯小妖）用戰鬥的正式圖
       const foe = was && foes.find((f) => f.id === was[1]); if (foe) this.dressFoe(actor, foe, was[2] as 'blank' | 'restored', true);
+      if (SHEETS[body]) actor.shade = footShade(this, 22).setPosition(x, img.y).setDepth(img.depth - 1);
       this.actors.push(actor);
       return;
     }
@@ -276,7 +277,7 @@ export class ZoneScene extends Phaser.Scene {
   private spotOf(id: string): [number, number] | null {
     const top = (o: ZoneObject): [number, number] => [(o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, o.at[1] * TILE - 2];
     const o = this.map.objects.find((e) => e.id === id), a = this.actors.find((e) => e.o === o);
-    if (o) return a ? [a.img.x, a.img.y - 66] : top(o);
+    if (o) return a ? [a.img.x, a.img.y - (a.rise ?? (a.shade ? 62 : 66))] : top(o);
     if (this.d.room) return [this.gates[0]!.x, this.gates[0]!.y - TILE];
     const room = this.d.zone.rooms?.find((r) => r.objects.some((e) => e.id === id)), door = room && this.map.objects.find((e) => e.door?.to === room.id)?.door;
     return door ? [(door.at[0] + 0.5) * TILE, door.at[1] * TILE - 4] : null;
@@ -441,11 +442,12 @@ export class ZoneScene extends Phaser.Scene {
     if (this.blank?.image.alpha) this.blank.wipe(p.x, p.y, 230 * (1 + boots.sight));
     for (const a of this.actors) {
       if (!held && !this.d.calmed.includes(a.o.id)) { if (a.o.kind === 'npc') this.stroll(a, dt, time); else this.roam(a, dt); }
+      a.shade?.setPosition(a.img.x, a.img.y).setDepth(a.img.depth - 1).setVisible(a.img.visible).setAlpha(a.img.alpha);
       a.tag?.setPosition(a.img.x, a.img.y - (a.rise ?? 62) + (this.d.still ? 0 : Math.sin(time / 400) * 2));
     }
     this.pin(time);
     this.clues.hear(p.x, p.y, dt, held);
-    this.sniff?.setPosition(party.dragon.x, party.dragon.y - 44);
+    this.sniff?.setPosition(party.dragon.x, party.dragon.y - (this.d.big > 1 ? 55 : 30));
     for (const c of this.covers) {
       const goal = c.hide ? 0.38 : 1, now = c.img.alpha;
       if (now !== goal) c.img.setAlpha(this.d.still || Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * Math.min(1, dt * 0.009));

@@ -1,10 +1,10 @@
 /** 小地圖上的失名者：把戰鬥用的大圖縮小、裁掉透明邊，進到那一區才處理 */
+import { PER_METER } from '../../../assets/map/scale.ts';
 import type Phaser from 'phaser';
 import { FOES } from '../battle-art.ts';
 import { loadImage } from './figures.ts';
 
-/** 每公尺的像素，與鎮民立牌（walker.ts 的 PERSON）同一把尺 */
-export const PER_METER = 38;
+export { PER_METER };
 const TALL = 200;
 const busy = new Map<string, Promise<string | null>>();
 

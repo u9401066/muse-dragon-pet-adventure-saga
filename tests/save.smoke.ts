@@ -1,6 +1,7 @@
 /** Smoke／edge：存檔載入、遷移、結算、寫入衝突（SPEC §2.17、§6） */
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
+import { FINALE, GATE, GUARD, REGALIA } from '../assets/battle/worn/regalia.ts';
 import type { Item } from '../src/content/schema.ts';
 import { NO_PERKS, perksOf } from '../src/engine/gear.ts';
 import { levelOf, nextStage, xpAt } from '../src/engine/growth.ts';
@@ -316,4 +317,21 @@ test('存檔頁的時間：寫入成功才更新，失敗時保留上一次', as
   expect(await book.saveNow()).toBe(false);
   expect(book.savedAt).toBe('2026-12-25T01:00:00.000Z');
   book.close();
+});
+
+test('edge：失名禮甲可重試，復名只結算一次，穿別件鎧甲時不疊加', () => {
+  const act = (s: SaveData, a: GameAction) => apply(s, a, T0, content);
+  const lift = { type: 'lift', item: REGALIA } as const, key = 'curse:' + REGALIA;
+  const fresh = defaultSave('旅人', 3, T0);
+  expect(act(fresh, lift).refused).toBe('unknown');
+  const open = act(fresh, { type: 'flag', flag: GATE }).save;
+  expect(act(act(open, { type: 'flag', flag: FINALE }).save, lift).refused).toBe('unknown');
+  const retry = act(open, { type: 'lose', foe: key, back: .6 }).save;
+  expect(retry.progress.losses[key]?.times).toBe(1);
+  expect(perksOf(retry.equipment, content.item, retry.progress.lifted)).toEqual(NO_PERKS);
+  const won = parseSave(act(retry, lift).save);
+  expect(won.progress.losses[key]).toBeUndefined();
+  expect(act(won, lift).refused).toBe('unknown');
+  expect(perksOf(won.equipment, content.item, won.progress.lifted).guard).toBe(GUARD);
+  expect(perksOf({ ...won.equipment, armor: 'coat' }, content.item, won.progress.lifted).guard).toBe(0);
 });

@@ -3,6 +3,7 @@
  * 動作只說「做了什麼」，獎勵一律在這裡計算；試玩版在頁面執行，
  * 正式版由 server action 以同一個函式重算，不採信前端的數字（SPEC §5）。
  */
+import { REGALIA, regaliaState } from '../../assets/battle/worn/regalia.ts';
 import type { Foe, GearSet, Haggle, Item, Shop } from '../content/schema.ts';
 import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';
@@ -189,7 +190,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     }
     case 'lose': {
       const [, rite, id] = /^(?:(curse|heart):)?(.*)$/.exec(action.foe)!;
-      if (!(rite === 'heart' ? BREATHS.includes(id as Breath) : rite ? content.item(id!) : content.foe(id!))) return refuse('unknown');
+      if (!(action.foe === `curse:${REGALIA}` ? regaliaState(progress) === 'ready' : rite === 'heart' ? BREATHS.includes(id as Breath) : rite ? content.item(id!) : content.foe(id!))) return refuse('unknown');
       const old = progress.losses[action.foe];
       progress.losses[action.foe] = { times: (old?.times ?? 0) + 1, kept: Math.max(old?.kept ?? 0, Math.min(1, Math.max(0, action.back)) / 3) };
       break;
@@ -268,7 +269,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       dragon.look = action.look;
       break;
     case 'lift':
-      if (countOf(save, action.item) < 1 || !cursed(content.item(action.item), progress.lifted)) return refuse('unknown');
+      if (action.item === REGALIA ? regaliaState(progress) !== 'ready' : countOf(save, action.item) < 1 || !cursed(content.item(action.item), progress.lifted)) return refuse('unknown');
       progress.lifted.push(action.item);
       delete progress.losses[`curse:${action.item}`];
       gains.xp = REWARD.liftXp; gains.coins = REWARD.liftCoins;

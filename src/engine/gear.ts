@@ -1,4 +1,5 @@
 /** 裝備能力：把身上的裝備加總成一組數值（純函式，docs/items.md） */
+import { regaliaGuard } from '../../assets/battle/worn/regalia.ts';
 import type { Curse, Gear, GearSet, Item, Perk } from '../content/schema.ts';
 import { SLOTS, type SaveData } from '../save/types.ts';
 
@@ -10,6 +11,7 @@ export const CAP: Perks = { slash: 0.4, breath: 0.4, guard: 0.35, time: 0.4, pac
 
 export function perksOf(equipment: SaveData['equipment'], item: (id: string) => Item | undefined, lifted: readonly string[] = [], sets: readonly GearSet[] = []): Perks {
   const sum = { ...NO_PERKS }, worn = new Map<string, number>();
+  sum.guard += regaliaGuard(equipment.armor, lifted);
   for (const slot of SLOTS) {
     const g = equipment[slot] ? item(equipment[slot]) : undefined;
     if (g?.kind !== 'gear') continue;

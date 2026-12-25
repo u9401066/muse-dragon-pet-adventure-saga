@@ -136,3 +136,15 @@
   .phone .skills.next .skill { font-size: 14px; }
   .phone .skills.next .go { font-size: 15px; }
 }
+
+/* 同一幕只保留一個主畫面，避免半身立繪遮住整幅劇情插圖。 */
+.phone .talk > .plate ~ .bubble .portrait { display: none; }
+.phone .talk { display: flex; flex-direction: column; max-height: calc(100dvh - 36px - env(safe-area-inset-bottom) - env(safe-area-inset-top)); }
+.phone .talk > .plate { align-self: center; max-width: 100%; width: auto; min-height: 0; object-fit: contain; }
+.phone .talk > .bubble, .phone .talk > .say { flex-shrink: 0; }
+.phone .talk .portrait img { max-height: 54dvh; object-fit: contain; object-position: right bottom; }
+@media (max-height: 520px) {
+  .phone .talk .portrait img { max-height: 32dvh; }
+  .phone .talk .words { max-height: 44dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .phone .talk > .plate { max-height: 43dvh; }
+}
