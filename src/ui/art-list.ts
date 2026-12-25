@@ -139,36 +139,43 @@ import item97 from '../../assets/items/item-worn-thimble.webp';
 import item98 from '../../assets/items/item-wyvern-wing-trim.webp';
 import item99 from '../../assets/items/item-yellow-oar-pennant.webp';
 import item100 from '../../assets/items/item-yellow-waving-sleeve.webp';
-import portrait0 from '../../assets/portraits/bart-gentle.webp';
-import portrait1 from '../../assets/portraits/bart-neutral.webp';
-import portrait2 from '../../assets/portraits/bart-sad.webp';
-import portrait3 from '../../assets/portraits/boy-neutral.webp';
-import portrait4 from '../../assets/portraits/boy-sad.webp';
-import portrait5 from '../../assets/portraits/dragon-excited.webp';
-import portrait6 from '../../assets/portraits/dragon-hungry.webp';
-import portrait7 from '../../assets/portraits/dragon-neutral.webp';
-import portrait8 from '../../assets/portraits/dragon-sad.webp';
-import portrait9 from '../../assets/portraits/glenn-exposed.webp';
-import portrait10 from '../../assets/portraits/glenn-neutral.webp';
-import portrait11 from '../../assets/portraits/glenn-weary.webp';
-import portrait12 from '../../assets/portraits/hank-neutral.webp';
-import portrait13 from '../../assets/portraits/hank-sad.webp';
-import portrait14 from '../../assets/portraits/hank-surprised.webp';
-import portrait15 from '../../assets/portraits/ike-neutral.webp';
-import portrait16 from '../../assets/portraits/mira-neutral.webp';
-import portrait17 from '../../assets/portraits/mira-smile.webp';
-import portrait18 from '../../assets/portraits/nisha-neutral.webp';
-import portrait19 from '../../assets/portraits/rose-gentle.webp';
-import portrait20 from '../../assets/portraits/rose-neutral.webp';
-import portrait21 from '../../assets/portraits/ruben-neutral.webp';
-import portrait22 from '../../assets/portraits/sylvie-determined.webp';
-import portrait23 from '../../assets/portraits/sylvie-gentle.webp';
-import portrait24 from '../../assets/portraits/sylvie-neutral.webp';
-import portrait25 from '../../assets/portraits/sylvie-sad.webp';
-import portrait26 from '../../assets/portraits/sylvie-surprised.webp';
-import portrait27 from '../../assets/portraits/thomas-moved.webp';
-import portrait28 from '../../assets/portraits/thomas-neutral.webp';
-import portrait29 from '../../assets/portraits/tilly-neutral.webp';
+import portrait0 from '../../assets/portraits/apprentice-neutral.webp';
+import portrait1 from '../../assets/portraits/apprentice-surprised.webp';
+import portrait2 from '../../assets/portraits/bart-gentle.webp';
+import portrait3 from '../../assets/portraits/bart-neutral.webp';
+import portrait4 from '../../assets/portraits/bart-sad.webp';
+import portrait5 from '../../assets/portraits/boy-neutral.webp';
+import portrait6 from '../../assets/portraits/boy-sad.webp';
+import portrait7 from '../../assets/portraits/cyrus-exposed.webp';
+import portrait8 from '../../assets/portraits/cyrus-neutral.webp';
+import portrait9 from '../../assets/portraits/cyrus-weary.webp';
+import portrait10 from '../../assets/portraits/dragon-excited.webp';
+import portrait11 from '../../assets/portraits/dragon-hungry.webp';
+import portrait12 from '../../assets/portraits/dragon-neutral.webp';
+import portrait13 from '../../assets/portraits/dragon-sad.webp';
+import portrait14 from '../../assets/portraits/glenn-exposed.webp';
+import portrait15 from '../../assets/portraits/glenn-neutral.webp';
+import portrait16 from '../../assets/portraits/glenn-weary.webp';
+import portrait17 from '../../assets/portraits/granny-ink-neutral.webp';
+import portrait18 from '../../assets/portraits/granny-ink-sad.webp';
+import portrait19 from '../../assets/portraits/hank-neutral.webp';
+import portrait20 from '../../assets/portraits/hank-sad.webp';
+import portrait21 from '../../assets/portraits/hank-surprised.webp';
+import portrait22 from '../../assets/portraits/ike-neutral.webp';
+import portrait23 from '../../assets/portraits/mira-neutral.webp';
+import portrait24 from '../../assets/portraits/mira-smile.webp';
+import portrait25 from '../../assets/portraits/nisha-neutral.webp';
+import portrait26 from '../../assets/portraits/rose-gentle.webp';
+import portrait27 from '../../assets/portraits/rose-neutral.webp';
+import portrait28 from '../../assets/portraits/ruben-neutral.webp';
+import portrait29 from '../../assets/portraits/sylvie-determined.webp';
+import portrait30 from '../../assets/portraits/sylvie-gentle.webp';
+import portrait31 from '../../assets/portraits/sylvie-neutral.webp';
+import portrait32 from '../../assets/portraits/sylvie-sad.webp';
+import portrait33 from '../../assets/portraits/sylvie-surprised.webp';
+import portrait34 from '../../assets/portraits/thomas-moved.webp';
+import portrait35 from '../../assets/portraits/thomas-neutral.webp';
+import portrait36 from '../../assets/portraits/tilly-neutral.webp';
 import backdrop0 from '../../assets/battle/chime-watch.webp';
 import backdrop1 from '../../assets/battle/crossroads-inn.webp';
 import backdrop2 from '../../assets/battle/east-bridge.webp';
@@ -470,36 +477,43 @@ export const ITEM: Readonly<Record<string, string>> = {
   'yellow-waving-sleeve': item100,
 };
 export const PORTRAIT: Readonly<Record<string, string>> = {
-  'bart-gentle': portrait0,
-  'bart-neutral': portrait1,
-  'bart-sad': portrait2,
-  'boy-neutral': portrait3,
-  'boy-sad': portrait4,
-  'dragon-excited': portrait5,
-  'dragon-hungry': portrait6,
-  'dragon-neutral': portrait7,
-  'dragon-sad': portrait8,
-  'glenn-exposed': portrait9,
-  'glenn-neutral': portrait10,
-  'glenn-weary': portrait11,
-  'hank-neutral': portrait12,
-  'hank-sad': portrait13,
-  'hank-surprised': portrait14,
-  'ike-neutral': portrait15,
-  'mira-neutral': portrait16,
-  'mira-smile': portrait17,
-  'nisha-neutral': portrait18,
-  'rose-gentle': portrait19,
-  'rose-neutral': portrait20,
-  'ruben-neutral': portrait21,
-  'sylvie-determined': portrait22,
-  'sylvie-gentle': portrait23,
-  'sylvie-neutral': portrait24,
-  'sylvie-sad': portrait25,
-  'sylvie-surprised': portrait26,
-  'thomas-moved': portrait27,
-  'thomas-neutral': portrait28,
-  'tilly-neutral': portrait29,
+  'apprentice-neutral': portrait0,
+  'apprentice-surprised': portrait1,
+  'bart-gentle': portrait2,
+  'bart-neutral': portrait3,
+  'bart-sad': portrait4,
+  'boy-neutral': portrait5,
+  'boy-sad': portrait6,
+  'cyrus-exposed': portrait7,
+  'cyrus-neutral': portrait8,
+  'cyrus-weary': portrait9,
+  'dragon-excited': portrait10,
+  'dragon-hungry': portrait11,
+  'dragon-neutral': portrait12,
+  'dragon-sad': portrait13,
+  'glenn-exposed': portrait14,
+  'glenn-neutral': portrait15,
+  'glenn-weary': portrait16,
+  'granny-ink-neutral': portrait17,
+  'granny-ink-sad': portrait18,
+  'hank-neutral': portrait19,
+  'hank-sad': portrait20,
+  'hank-surprised': portrait21,
+  'ike-neutral': portrait22,
+  'mira-neutral': portrait23,
+  'mira-smile': portrait24,
+  'nisha-neutral': portrait25,
+  'rose-gentle': portrait26,
+  'rose-neutral': portrait27,
+  'ruben-neutral': portrait28,
+  'sylvie-determined': portrait29,
+  'sylvie-gentle': portrait30,
+  'sylvie-neutral': portrait31,
+  'sylvie-sad': portrait32,
+  'sylvie-surprised': portrait33,
+  'thomas-moved': portrait34,
+  'thomas-neutral': portrait35,
+  'tilly-neutral': portrait36,
 };
 export const BACKDROP: Readonly<Record<string, string>> = {
   'chime-watch': backdrop0,
