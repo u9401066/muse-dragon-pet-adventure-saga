@@ -1327,6 +1327,23 @@
 | `map/horizon/east-post.webp` | 東境哨站遠景，山隘與哨站 | 2172×354 WebP | 207642 | `924ae9f8fe3d9bd7b90aee07e1c647f6401aeaef31f68a91dc1940f9a1db4671` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/horizon/everlight.webp` | 長明城遠景，環城牆與金燈 | 2172×354 WebP | 247942 | `13340219f0196b33035980722da4a2a1cc5fbfd09edc446d6ade355fa3dd5c3f` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/horizon/millstone.webp` | 石磨鎮遠景，溪谷梯田與水磨 | 2172×354 WebP | 248348 | `117353c1f66f98461dc5999e1c340f8f64121e15e0bc5a9fa9c301c2057a6de6` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `opening/cover-sky.webp` | 歸名物語・晨光與雲海 | 1080×2400 WebP | 210916 | `e94c6a564b8807cb525354f6caac0b5d6e8e98b4b0cad2ba528ed10f72285a39` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/cover-city.webp` | 歸名物語・長明城與長明塔 | 1080×2400 WebP，透明背景 | 144556 | `2a31b8f0683ab3668231a1300fd97675627d1199722c05bfb44fbf78c7710780` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/cover-lamp.webp` | 歸名物語・塔頂金燈 | 1080×2400 WebP，透明背景 | 12962 | `91ecba7bdd212a6d40870c6904a5cd85c9e60ffff6f9559ede27b5ad764b4bf0` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/cover-party.webp` | 歸名物語・孩子、希爾薇與銀白幼龍 | 1080×2400 WebP，透明背景 | 109748 | `dd95207b0b80bd188ac9088004241f6ca02d8b39a928ffb449395f3406477f8c` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/cover-front.webp` | 歸名物語・風中書頁與芒草 | 1080×2400 WebP，透明背景 | 143510 | `e0b8905c573305a0bed95864c9e56ce0c0bb0bb610b1323cb3d98d88be89fcbf` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/cover-flat.webp` | 歸名物語・靜態合成 | 1080×2400 WebP | 289434 | `64640b65d3eb2b339002b78beb6c3e665a254ee51c6444acecf074eae1dfd7ad` | ImageGen 原創，ImageMagick 分層製版 |
+| `ref/opening-sequence.jpg` | 歸名物語・封面與五幕手機畫面 | 996×1424 JPEG | 385187 | `cf9ae043a73bf3157cbf906943d94d5deb4c7069a53276ba51143081f827915e` | 本作分包版畫面，供整合驗收 |
+| `opening/s1-back.webp` | 歸名物語・編年史與燭光 | 1080×2400 WebP | 135564 | `8020c3500d7809d44d534e8a2d873929bab88ae9cb6410541f366d9af12ede32` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s1-front.webp` | 歸名物語・書頁與羽毛筆 | 1080×2400 WebP，透明背景 | 98708 | `d782cdd9d1e2994294ae5d9674602abf9c2327da0ae3b2a5d4e328e1ac15b76d` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s2-back.webp` | 歸名物語・晨光下的長明城 | 1080×2400 WebP | 271354 | `2e49b7f51474bc141acba80021483a1f3cf4e0db32149db82a6457eb91d79569` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s2-front.webp` | 歸名物語・空白木路標 | 1080×2400 WebP，透明背景 | 94698 | `b9216fcb2fe0dd0047579e1c86ab688dc76d69f3c634e8c9577968f50b7ce517` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s3-back.webp` | 歸名物語・學徒庭的白書 | 1080×2400 WebP | 194174 | `29e557b1478fd3718c18a00426241edbff844c910159a9b0e43ce30b0c3fd3b4` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s3-front.webp` | 歸名物語・孩子的手與殘墨 | 1080×2400 WebP，透明背景 | 110502 | `dfbae884b1766caae448c5696818c7f71b1096d1b898a3c3e4d0ff14557bd586` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s4-back.webp` | 歸名物語・裂光中的龍蛋 | 1080×2400 WebP | 201276 | `8034f6f19dbf676dc655db1bacef56a0b7bfe588908c322fb2ac6ef22854e022` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s4-front.webp` | 歸名物語・石柱與塵光 | 1080×2400 WebP，透明背景 | 101320 | `a1bcca23845bb7d23959f20252b8dcce986e7e537aee8724da7aefa582e66fd2` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s5-back.webp` | 歸名物語・通往遠山的城門 | 1080×2400 WebP | 286162 | `e812fa817a63169de3389ea79469303f373038124c9c38f92a8729e100213db8` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s5-front.webp` | 歸名物語・上路的三位夥伴 | 1080×2400 WebP，透明背景 | 153786 | `f9bd9289123dbaf4d27dfedd691a24fb09197bcfa1e89b652b838e2bde7ca470` | ImageGen 原創，ImageMagick 分層製版 |
 | `map/horizon/sealed-library.webp` | 封印書庫遠景，檜林瀑布與拱窗 | 2172×354 WebP | 239334 | `1061ebf02b832b3fbce70c0f2ea6b51fc3c039641d953bcf354775ca38fc49ca` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/horizon/silent-granary.webp` | 無聲穀窖遠景，積雪圓倉與冷杉 | 2172×354 WebP | 270172 | `fd1cdfbaddcf74fa3d0ae12c5cbec5ed986c343aa911ffe7a2dbc3f16823afa2` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/horizon/three-lamps-harbor.webp` | 三燈港遠景，清水斷崖與三座燈塔 | 2172×354 WebP | 217960 | `c0468b2d816890adce3ae3a7cc3efeaa3f13a6dcec7f1060ff66f3992b73d01e` | ImageGen 原創，ImageMagick 分幅轉檔 |
@@ -2301,8 +2318,8 @@
 | `foes/ink-carp-blank.webp` | 雁歸驛・游出畫的墨鯉（失名） | 1024×1024 WebP | 138002 | `35fcc2e1138ccd6db0948dbfa9c05efb52f652dc528df7f0fa7278a516396c96` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。水墨鯉魚懸在半空，尾巴暈開成墨線，拖著一截捲軸 |
 | `foes/ink-carp-charge.webp` | 雁歸驛・游出畫的墨鯉（蓄力） | 1024×1024 WebP | 134154 | `dee8ba6ee9b6d8ce90315fda79f4a392d6d674cad8adfacd6dfaeebca918d3cc` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。身體彎成滿月，墨色濃到發亮 |
 | `foes/ink-carp-restored.webp` | 雁歸驛・游出畫的墨鯉（復名） | 1024×1024 WebP | 131578 | `7272c43b26404c1d6ffb0d09a3a87cb282d9a82f021a0aa498bd1aac7d8a5a36` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。游回捲軸裡，眼睛點上了，水面有一圈漣漪 |
-| `opening/cover.webp` | 封面：三個人上路的背影 | 637×720 WebP | 152742 | `712899f4367ef8cf903190d0b2b09f251f5eb531d6bce372c3a56c2d2d0d02c6` | 由 `scenes/ch-g5-cliff-line--t01.webp` 裁切，暫用 |
-| `opening/names.webp` | 開場一：清晨的長明城 | 1002×642 WebP | 259092 | `124712ca812fbcd9be088e318dc098df2c26f215159ad3ff2ebfb0825006162c` | 由 `scenes/ch-g0-last-line--t00.webp` 裁切，暫用 |
-| `opening/page.webp` | 開場二、三：變白的書 | 1002×642 WebP | 148786 | `f7ea9889639a26fa1285f495dd0ae8b472b48650472ceae5956c6b914dfd7107` | 由 `scenes/ch-g0-last-line--a08.webp` 裁切，暫用 |
-| `opening/hatch.webp` | 開場四：剛破殼的幼龍 | 1002×642 WebP | 206922 | `ae50819993246c86c02d2df43c2d0ab00dfe7a3f0b5b6cb40490e2c8ca5b8442` | 由 `scenes/ch-g0-last-line--b03.webp` 裁切，暫用 |
-| `opening/road.webp` | 開場五：城門外的路 | 1002×642 WebP | 275338 | `6812a28955c41f337223b351d83157acca51d515ea49d214c0b77f0156da6c23` | 由 `scenes/ch-g0-last-line--b13.webp` 裁切，暫用 |
+| `ref/opening/cover.webp` | 封面：三個人上路的背影 | 637×720 WebP | 152742 | `712899f4367ef8cf903190d0b2b09f251f5eb531d6bce372c3a56c2d2d0d02c6` | 由 `scenes/ch-g5-cliff-line--t01.webp` 裁切，暫用 |
+| `ref/opening/names.webp` | 開場一：清晨的長明城 | 1002×642 WebP | 259092 | `124712ca812fbcd9be088e318dc098df2c26f215159ad3ff2ebfb0825006162c` | 由 `scenes/ch-g0-last-line--t00.webp` 裁切，暫用 |
+| `ref/opening/page.webp` | 開場二、三：變白的書 | 1002×642 WebP | 148786 | `f7ea9889639a26fa1285f495dd0ae8b472b48650472ceae5956c6b914dfd7107` | 由 `scenes/ch-g0-last-line--a08.webp` 裁切，暫用 |
+| `ref/opening/hatch.webp` | 開場四：剛破殼的幼龍 | 1002×642 WebP | 206922 | `ae50819993246c86c02d2df43c2d0ab00dfe7a3f0b5b6cb40490e2c8ca5b8442` | 由 `scenes/ch-g0-last-line--b03.webp` 裁切，暫用 |
+| `ref/opening/road.webp` | 開場五：城門外的路 | 1002×642 WebP | 275338 | `6812a28955c41f337223b351d83157acca51d515ea49d214c0b77f0156da6c23` | 由 `scenes/ch-g0-last-line--b13.webp` 裁切，暫用 |

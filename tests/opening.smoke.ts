@@ -1,17 +1,28 @@
 /** Smoke：開場動畫的分鏡（docs/opening.md） */
 import { expect, test } from 'bun:test';
-import { SHOTS } from '../src/ui/Opening.tsx';
+import { COVER, SHOTS } from '../src/ui/Opening.tsx';
 
-test('開場半分鐘出頭，每格的字都在換格之前浮出來', () => {
+test('封面五層，五幕各有遠近景，二十四秒內完成旁白與浮字', () => {
   const total = SHOTS.reduce((n, s) => n + s.secs, 0);
-  expect(total).toBeGreaterThan(20); expect(total).toBeLessThan(40);
-  for (const s of SHOTS) { expect(s.image).not.toBe(''); for (const w of s.words ?? []) expect(w.at).toBeLessThan(s.secs - 1); }
+  expect(total).toBe(24);
+  expect(SHOTS).toHaveLength(5);
+  const layers = [...Object.values(COVER), ...SHOTS.flatMap(s => [s.image, s.front])];
+  expect(new Set(layers).size).toBe(15);
+  expect(layers.every(Boolean)).toBe(true);
+  for (const s of SHOTS) {
+    expect(s.say).not.toBe('');
+    for (const w of s.words ?? []) expect(w.at).toBeLessThan(s.secs - (s.gone ? 2.1 : 1.1));
+  }
 });
-test('取景永遠蓋滿畫面，9:16 到 9:21 的手機都不會露出黑邊', () => {
-  for (const s of SHOTS.filter((e) => e.id !== 'egg')) for (const [x, y, zoom] of [s.from, s.to]) for (const phone of [9 / 16, 9 / 21]) {
-    // 圖的寬高比約 1.5，高度等於畫面高的 zoom 倍；(x, y) 落在畫面 (50%, 46%)
-    const wide = 1.5 * zoom / phone;
-    expect(x * wide).toBeGreaterThanOrEqual(0.5); expect((1 - x) * wide).toBeGreaterThanOrEqual(0.5);
-    expect(y * zoom).toBeGreaterThanOrEqual(0.46); expect((1 - y) * zoom).toBeGreaterThanOrEqual(0.54);
+
+test('直式圖先填滿畫面，寬、窄手機的運鏡全程不露黑邊', () => {
+  for (const s of SHOTS) for (const [w, h] of [[320, 568], [390, 844], [480, 940], [9, 16], [9, 21]] as const) {
+    const fill = Math.max(w / 1080, h / 2400);
+    for (let i = 0; i <= 10; i++) {
+      const mix = (k: 0 | 1 | 2) => s.from[k] + (s.to[k] - s.from[k]) * i / 10;
+      const x = mix(0), y = mix(1), zoom = mix(2);
+      expect(Math.min(x, 1 - x) * zoom * fill * 1080).toBeGreaterThanOrEqual(w / 2 - 1e-8);
+      expect(Math.min(y, 1 - y) * zoom * fill * 2400).toBeGreaterThanOrEqual(h / 2 - 1e-8);
+    }
   }
 });

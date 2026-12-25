@@ -4,7 +4,7 @@
 
 意象：每樣東西都忘了自己叫什麼，孩子一路把名字念回來，送它們回家。封面可以讓空白的紙頁從塔頂飄下，落地的地方，路標的墨跡隱約浮現（只畫墨痕，不要成字）。
 
-> **2026-12-25：播放程式已做好（`src/ui/Opening.tsx`、`opening.css`），先用序章插圖裁成的五張圖頂著。** 你的圖到了，直接用同樣的檔名換掉 `assets/opening/{cover,names,page,hatch,road}.webp`，或照下面的分層規格交圖，由 Claude 接上前景與遠景。字會寫在圖上（街燈、晨光、石板路、遠山、長明塔），請在這些東西下方留一點乾淨的地方。
+> **2026-12-25：已完成並接進遊戲。** 圖在 `assets/opening/`，播放程式是 `src/ui/Opening.tsx` 與 `opening.css`，接法與驗收見 [`assets/opening/README.md`](../assets/opening/README.md)。早期的暫代圖移到 `assets/ref/opening/`。
 
 ## 要達到的感覺
 
