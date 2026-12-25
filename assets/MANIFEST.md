@@ -1886,3 +1886,7 @@
 | `portraits/tabby-determined.webp` | 塔比對話立繪，determined | 879×1024 WebP | 132082 | `4c2a531bc347130bd1c3daa9663e1239280849e8c2f03473ce2a8981185c9569` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md tabby 的年齡外貌、服飾及比例，寫實中古奇幻，塔比對話立繪，determined，透明去背 |
 | `portraits/tabby-smile.webp` | 塔比對話立繪，smile | 879×1024 WebP | 131824 | `8db5fcdde5d8ff434f908d98f22c0720ad75efeb7c974bcd5ef26b13154e2f7a` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md tabby 的年齡外貌、服飾及比例，寫實中古奇幻，塔比對話立繪，smile，透明去背 |
 | `portraits/tabby-surprised.webp` | 塔比對話立繪，surprised | 877×1024 WebP | 132474 | `c91b14500968012bba6b20dc68fac68fa9515c5cc62953218488161c05a593e2` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md tabby 的年齡外貌、服飾及比例，寫實中古奇幻，塔比對話立繪，surprised，透明去背 |
+| `scenes/ch-g3-millstone-wall--n02.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 219780 | `458ccc59657418b01c551005125b483bd5ebfb19e0efd8d845032929d68b1815` | ImageGen 原創、Sharp 製版。破曉前，湯瑪攀木梯在石牆上描一筆，墨沿石縫下淌 |
+| `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
+| `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
+| `scenes/ch-g3-millstone-wall--n13d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 214056 | `280665203045061b3a1ad2f6617449ff191b4a5a84795a520c8655c343975905` | ImageGen 原創、Sharp 製版。夜裡湯瑪在燭光下準備再寫一封信，窗外水車映月 |
