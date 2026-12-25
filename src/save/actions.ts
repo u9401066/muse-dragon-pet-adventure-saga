@@ -212,7 +212,11 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       if (!reward) return refuse('unknown');
       const { beat = 0, turns = [] } = progress.story[action.chapter] ?? {};
       progress.story[action.chapter] = { beat: beat + 1, at: null, ending: action.ending, turns };
-      if (add(progress.questsDone, action.chapter)) { gains.xp = reward.quest ? REWARD.questXp : REWARD.endingXp; gains.berries = reward.quest ? REWARD.questBerries : REWARD.endingBerries; loot(reward); }
+      if (add(progress.questsDone, action.chapter)) { gains.xp = reward.quest ? REWARD.questXp : REWARD.endingXp; gains.berries = reward.quest ? REWARD.questBerries : REWARD.endingBerries; loot(reward);
+        // 一起走完的路，希爾薇也會成長；工作線（knightXp）是另外加的
+        save.sylvie.battleXp += gains.xp;
+        save.sylvie.level = sylvieLevel(save.sylvie.knightXp, save.sylvie.battleXp);
+      }
       break;
     }
     case 'move':

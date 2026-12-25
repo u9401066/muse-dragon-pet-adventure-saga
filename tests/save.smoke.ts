@@ -107,6 +107,13 @@ describe('edge：結算', () => {
     expect(miss.progress.wrongBook).toEqual(['q']);
     expect(run(miss, T0, { type: 'answer', id: 'q', choice: 1 }).progress.wrongBook).toEqual([]);
   });
+  test('走完一章，希爾薇也成長，重讀不再加', () => {
+    const end = { type: 'ending', chapter: 'c', ending: 'e' } as const, giver: Content = { ...content, ending: () => ({ coins: 0, items: [] }) };
+    const once = apply(s, end, T0, giver).save, twice = apply(once, end, T0, giver).save;
+    expect(once.sylvie.battleXp).toBe(150);
+    expect(once.sylvie.level).toBe(2);
+    expect(twice.sylvie).toEqual(once.sylvie);
+  });
   test('獎勵不能重複領；查不到的內容不給獎勵', () => {
     const won = run(s, T0, { type: 'win', foe: 'ox' }, { type: 'survey', place: '甲' }, { type: 'ending', chapter: 'c', ending: 'good' });
     const again: GameAction[] = [{ type: 'survey', place: '甲' }, { type: 'ending', chapter: 'c', ending: 'good' }];
