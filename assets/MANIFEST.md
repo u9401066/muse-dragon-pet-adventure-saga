@@ -1710,3 +1710,8 @@
 | `portraits/jarro-neutral.webp` | 傑洛握笛傾聽 | 1007×1050 WebP | 192170 | `c4656ce87a408cc6e5fe11d74d4ee34e299c31bb55ced3ba5b3e77f2b0cebfc2` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻半身立繪，透明去背 |
 | `portraits/edwin-neutral.webp` | 艾德溫抱著一雙短靴 | 869×1050 WebP | 155870 | `ee0b111580cd00460d1f1e826d9d4d6fdfe9f0714ca363a74001ee23d10f9ac6` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻半身立繪，透明去背 |
 | `portraits/rita-neutral.webp` | 芮塔與白鵝，繫紅毛線 | 1037×1050 WebP | 222766 | `4653a5eee4592e963bf944d35ddc3d44f2005cb0829ca57554f7db130ffc4b23` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻半身立繪，透明去背 |
+| `portraits/jarro-sad.webp` | 傑洛難過 | 1019×1050 WebP | 178350 | `9fff02a42b853a33d715324bf860612a03a987fd19bc76113129f6e8afcecc7b` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻半身立繪，透明去背 |
+| `portraits/jarro-gentle.webp` | 傑洛溫柔 | 1011×1050 WebP | 176068 | `bce6ad3358b610fbe9067cbc0d0ccaa36e13f5d8208b89e4322d4f86d969e7ba` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻半身立繪，透明去背 |
+| `portraits/edwin-surprised.webp` | 艾德溫驚訝 | 928×1050 WebP | 152208 | `f61552bcc09c9316cce26a056e7d9e867de403f2cf8d983b1b1abce1390efcbe` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻半身立繪，透明去背 |
+| `portraits/edwin-gentle.webp` | 艾德溫溫柔 | 892×1050 WebP | 154450 | `226004e33e1d6782912bf56c5e9d5d77fec11fd26050773c72aa8c900fbd57af` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻半身立繪，透明去背 |
+| `map/npc-jarro-play.webp` | 傑洛盤腿吹蘆笛 | 512×768 WebP | 8816 | `2c4260e93be375e6e7083b64b1387a935333a25103782a83343088c7565857e2` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
