@@ -1,0 +1,4 @@
+.testify .tower-reply { display: block; margin: 0 auto 6px; width: 100%; max-height: min(15cqh, 90px); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .tower-reply g, .tower-reply path { transition: transform .55s ease-out, stroke-dashoffset .65s ease-out, opacity .4s, fill-opacity .45s; }
+}

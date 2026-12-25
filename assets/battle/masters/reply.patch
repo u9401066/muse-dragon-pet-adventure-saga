@@ -1,0 +1,20 @@
+diff --git a/src/ui/StoryPanel.tsx b/src/ui/StoryPanel.tsx
+index 33e05a0a..6734ad27 100644
+--- a/src/ui/StoryPanel.tsx
++++ b/src/ui/StoryPanel.tsx
+@@ -14,6 +14,7 @@ import { Choices, useShuffled } from './Quiz.tsx';
+ import { voice } from './voice.ts';
+ import { DeskContext, SIZES } from './desk.ts';
+ import { Face } from './Face.tsx';
++import { TowerReply } from '../../assets/battle/masters/TowerReply.tsx';
+ import { ProofSeal } from '../../assets/battle/masters/ProofSeal.tsx';
+ import glennStand from '../../assets/battle/masters/glenn-stand.webp';
+ import glennYield from '../../assets/battle/masters/glenn-yield.webp';
+@@ -169,6 +170,7 @@ function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node:
+     <section className="sheet testify">
+       <div className="witness">{!stance && <Face code={faceOf(node.speaker, cast)} name={name} />}<p className="count">{name}說的話　{left > 0 ? `說錯 ${all} 句，找到 ${solved.length} 句` : '說錯的都找到了'}</p></div>
+       <div className="scroll"><div ref={top} />
++        <TowerReply speaker={node.speaker} solved={solved.length} total={all} />
+         {stance && <img className="stance" src={left === 0 ? stance.yield : stance.stand} alt="" />}
+         <h2 className="ask">{node.prompt}</h2>
+         <h3><i>1</i>點一句你覺得說錯的話</h3>
