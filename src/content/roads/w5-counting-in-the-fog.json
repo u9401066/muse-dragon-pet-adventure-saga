@@ -10,7 +10,7 @@
     "英 D-III-3"
   ],
   "status": "published",
-  "note": "霧濃得看不見自己的手。黑白塔的守塔人嘴裡不停地數，霧裡有個聲音，等著有人回答。",
+  "note": "海上起了大霧，有個小女孩在船上喊救命。守塔人要不停地數數、敲鐘，沒辦法回答她。",
   "cast": {
     "ruby": "露比"
   },
@@ -26,14 +26,14 @@
     },
     "a02": {
       "type": "narration",
-      "text": "霧裡有人在喊，聲音小小的，不知道從哪一邊來。希爾薇走在前面，你跟著她，摸著路邊的繩子走，連自己的手指頭都看不見。繩子的盡頭是一面牆，一道黑，一道白，往上全埋在霧裡。",
+      "text": "你們走在海邊的路上，霧濃得連自己的手指頭都看不見。霧裡有人在喊，聲音小小的，不知道從哪一邊來。你跟著希爾薇，摸著路邊的繩子走，走到一座塔前面。塔身一道黑，一道白，頂端全埋在霧裡。",
       "en": "Someone was calling in the fog. You walked behind Sylvie and held the rope beside the road. You could not see your own fingers. Then you came to a tower. It was black and white.",
       "listen": "fingers",
       "next": "a03"
     },
     "a03": {
       "type": "narration",
-      "text": "噹，噹。鐘聲從頭頂落下來。塔頂的燈亮著，在霧裡一點用也沒有。門裡，一個女人拉著鐘繩，嘴唇一直動：“One, two, three…” 她看見你們，眼睛亮了，卻沒有停下來打招呼。",
+      "text": "噹，噹。塔上響了兩聲鐘。塔頂的燈亮著，可是霧太濃，燈光照不出去。門裡有個女人拉著鐘繩，嘴裡一直數：“One, two, three…” 她看見你們，眼睛亮了，卻沒有停下來打招呼。",
       "en": "A bell rang two times above you. The lamp was bright, but it could not help in the fog. A woman was holding the rope. She was counting. \"One, two, three.\" She saw you, but she did not stop.",
       "listen": "counting",
       "next": "a04"
@@ -41,13 +41,13 @@
     "a04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "她怎麼不理我們？",
+      "text": "她怎麼不理我們？她在數什麼？",
       "en": "Why doesn't she talk to us?",
       "next": "a05"
     },
     "a05": {
       "type": "narration",
-      "text": "“Nine, ten, eleven…” 女人指指自己的嘴，搖搖頭；指指霧，再指指你；最後用力指著門板上的一張紙。那隻手一直在抖，不曉得拉了幾個鐘頭的繩子。",
+      "text": "“Nine, ten, eleven…” 女人指指自己的嘴，搖搖頭，意思是她不能停下來說話。她又指指霧，指指你，最後用力指著門板上的一張紙，要你快看。她拉了好久的鐘繩，手一直在抖。",
       "en": "She pointed at her mouth and shook her head. She pointed at the fog, and then at you. There was a paper on the door.",
       "listen": "pointed",
       "next": "p01"
@@ -124,7 +124,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "你懂了。她得一直數，分不了心。跟那個聲音說話的人，只好是你。希爾薇把門推到最開，你對著白茫茫的霧喊：“We are here! Who are you?”",
+      "text": "你懂了。她得一直數、一直敲鐘，海上的船才知道塔在哪裡。那麼，跟霧裡那個聲音說話的人，只好是你。希爾薇把門推到最開，你對著白茫茫的霧喊：“We are here! Who are you?”",
       "en": "You understood. She had to count, so you had to talk. \"We are here!\" you shouted. \"Who are you?\"",
       "listen": "understood",
       "next": "b02"
@@ -139,7 +139,7 @@
     },
     "b03": {
       "type": "narration",
-      "text": "划船的是爺爺，爺爺的耳朵聽不見。露比就是他的耳朵。她把手放在爺爺肩膀上，拍哪一邊，他就往哪一邊划。兩邊一起按住，就停。",
+      "text": "喊話的是個小女孩，叫露比。划船的是她爺爺，爺爺的耳朵聽不見，要靠露比告訴他。她把手放在爺爺肩膀上，拍哪一邊，他就往哪一邊划。兩邊一起按住，就停。",
       "en": "Grandpa could not hear, so Ruby was his ears. She touched his left shoulder or his right shoulder, and he rowed that way.",
       "listen": "shoulder",
       "next": "b04"
@@ -154,7 +154,7 @@
     },
     "c01": {
       "type": "choice",
-      "prompt": "兩響的鐘，紙上有兩座。你要問露比哪一句？",
+      "prompt": "他們要先弄清楚自己在哪裡。露比聽見兩響的鐘，可是紙上敲兩響的地方有兩個。你要問她哪一句？",
       "options": [
         {
           "text": "“Is it a very loud bell or a quiet bell?”",
@@ -172,14 +172,14 @@
     },
     "x1": {
       "type": "narration",
-      "text": "“It is loud! No, now it is quiet!” 一陣風吹過來，連她的聲音都吹扁了。幼龍的爪子按在紙上：不要靠大聲小聲猜。",
+      "text": "“It is loud! No, now it is quiet!” 一陣風吹過來，鐘聲就變小了，露比也說不準。幼龍把爪子按在紙上，要你看那一行：不要靠大聲小聲猜。",
       "en": "\"It is loud!\" said Ruby. \"No, now it is quiet!\" The wind was playing with the sound.",
       "listen": "wind",
       "next": "c01"
     },
     "x2": {
       "type": "narration",
-      "text": "“I cannot see my own nose!” 露比說。也對。你要是看得見顏色，還站在這裡喊什麼呢？",
+      "text": "“I cannot see my own nose!” 露比說。也對，霧這麼濃，她連自己的鼻子都看不見，怎麼看得見塔呢？",
       "en": "\"I cannot see my own nose!\" said Ruby. That was a good answer.",
       "listen": "nose",
       "next": "c01"
@@ -194,14 +194,14 @@
     },
     "b06": {
       "type": "narration",
-      "text": "兩響剛過，細細的聲音就開始數，一個數字一個數字，像踩著石頭過河。“…eighteen, nineteen, twenty! Now I start again. One, two, three…” 數到 “ten”，噹，噹。",
+      "text": "兩響剛過，露比就開始數。“…eighteen, nineteen, twenty! Now I start again. One, two, three…” 她只會數到二十，數完就從頭再數。這一次數到 “ten”，噹，噹，鐘響了。",
       "en": "She counted in a small voice. \"Eighteen, nineteen, twenty! Now I start again. One, two, three, four, five, six, seven, eight, nine, ten.\" Then the bell rang two times.",
       "listen": "again",
       "next": "c02"
     },
     "c02": {
       "type": "choice",
-      "prompt": "露比聽見的是哪裡的鐘？",
+      "prompt": "所以，露比聽見的是哪裡的鐘？",
       "options": [
         {
           "text": "黑白塔",
@@ -219,21 +219,21 @@
     },
     "x3": {
       "type": "narration",
-      "text": "「可是她數了兩回。」幼龍說，「十的前面，還有一個二十。」",
+      "text": "「可是她數了兩回。」幼龍說，「數到十以前，她已經先數完一次二十了。」",
       "en": "\"But she counted two times,\" said the little dragon. \"There was a twenty before the ten.\"",
       "listen": "before",
       "next": "c02"
     },
     "x4": {
       "type": "narration",
-      "text": "二十是數過了，鐘卻沒有響，她還接著往下數。而且號角屋吹的是號角，不是鐘。",
+      "text": "她數到二十的時候，鐘沒有響，她又接著往下數。而且紙上寫了，號角屋吹的是號角，不是鐘。",
       "en": "She counted to twenty, but the bell did not ring. The horn house has a horn. It has no bell.",
       "listen": "horn",
       "next": "c02"
     },
     "b07": {
       "type": "narration",
-      "text": "二十，再加十。是頭頂上這一座！女人一邊數，一邊用力對你點頭。數字還是一個接一個，像珠子穿在線上。",
+      "text": "二十再加十，是三十。露比聽見的，就是頭頂上這一座鐘！女人還在數，沒辦法說話，就一邊數，一邊用力對你點頭。",
       "en": "Twenty and ten more. It was this bell! The woman nodded at you, but she did not stop counting.",
       "listen": "nodded",
       "next": "b08"
@@ -248,7 +248,7 @@
     },
     "c03": {
       "type": "choice",
-      "prompt": "把「給船上的人」再想一遍。你對著霧裡喊……",
+      "prompt": "塔在她的左手邊，號角在右手邊。想想紙上「給船上的人」是怎麼寫的，你要對露比喊……",
       "options": [
         {
           "text": "“Keep going straight!”",
@@ -266,21 +266,21 @@
     },
     "x5": {
       "type": "narration",
-      "text": "“Keep going straight?” 露比照著念。女人一把拉住你的袖子，舉起右手晃了晃，又指指紙。船進灣的時候，黑白塔的鐘該在哪一隻手邊？",
+      "text": "“Keep going straight?” 露比照著念。女人一把拉住你的袖子，舉起右手晃了晃，又指指紙，要你再看一次。船進灣的時候，黑白塔的鐘該在哪一隻手邊？",
       "en": "\"Keep going straight?\" said Ruby. The woman pulled your sleeve. She held up her right hand and looked at the paper.",
       "listen": "straight",
       "next": "c03"
     },
     "x6": {
       "type": "narration",
-      "text": "“Turn left?” 露比照著念，“But the bell is on my left!” 幼龍倒抽一口氣。往鐘的那一邊轉，就是往塔底下的石頭撞過去。",
+      "text": "“Turn left?” 露比照著念，“But the bell is on my left!” 幼龍倒抽一口氣。鐘在左邊，再往左轉，船就會撞上塔底下的石頭。",
       "en": "\"Turn left?\" said Ruby. \"But the bell is on my left!\" There were rocks under the tower.",
       "listen": "rocks",
       "next": "c03"
     },
     "b09": {
       "type": "narration",
-      "text": "“Turn around!” 露比照著念了一遍。左右剛好相反，原來船頭朝著外海，爺爺一直在往外划。嘩，嘩，水聲慢慢繞了半圈。",
+      "text": "“Turn around!” 露比照著念了一遍。左右剛好跟紙上相反，表示船頭朝著外海，爺爺一直在往外划。嘩，嘩，霧裡傳來划水的聲音，船慢慢轉了半圈。",
       "en": "\"Turn around!\" said Ruby. Grandpa was rowing out to sea! Slowly, the boat turned around.",
       "listen": "around",
       "next": "b10"
@@ -295,7 +295,7 @@
     },
     "b11": {
       "type": "narration",
-      "text": "你才鬆了半口氣，她又喊了，這一次，聲音尖尖的。",
+      "text": "你才鬆了半口氣，露比又喊了。這一次，她的聲音聽起來很害怕。",
       "en": "You smiled, but then Ruby called again. She sounded afraid.",
       "listen": "afraid",
       "next": "b12"
@@ -311,7 +311,7 @@
     },
     "c04": {
       "type": "choice",
-      "prompt": "沒有規矩的鈴。女人的臉白了，嘴裡還是沒有停。你喊……",
+      "prompt": "響聲沒有規矩，那是沉牙礁的鈴，底下全是石頭！女人的臉都白了，嘴裡還是不敢停。你趕快喊……",
       "options": [
         {
           "text": "“Do not stop! Go faster!”",
@@ -329,35 +329,35 @@
     },
     "x7": {
       "type": "narration",
-      "text": "“Stop. Then go left?” 露比念到一半，自己覺得不對：“But the horn is on my left.” 你趕快看紙。要往黑白塔那一邊走。塔，現在在她的哪一邊？",
+      "text": "“Stop. Then go left?” 露比覺得不對：“But the horn is on my left.” 你趕快看紙。紙上說，要往黑白塔那一邊走。船已經轉過頭了，塔現在在她的哪一邊？",
       "en": "\"Stop. Then go left?\" said Ruby. \"But the horn is on my left.\" You looked at the paper again. Where was the tower now?",
       "listen": "paper",
       "next": "c04"
     },
     "x8": {
       "type": "narration",
-      "text": "“Go faster?” 她的聲音在發抖。女人空著的那隻手伸過來，直直擋在你面前。停。不管往哪裡走，都要先停。",
+      "text": "“Go faster?” 她的聲音在發抖。女人空著的那隻手伸過來，直直擋在你面前，要你叫她停。不管要往哪裡走，都得先停下來。",
       "en": "\"Go faster?\" Her voice was shaking. The woman held up her hand. Stop! You must stop first.",
       "listen": "faster",
       "next": "c04"
     },
     "d01": {
       "type": "narration",
-      "text": "“Stop. Then go right.” 水聲停了。過了好久，才又響起來，划得很慢。亂鈴從她的正前方退到左邊，再退到後面。塔裡只剩下數字，一個接著一個。",
+      "text": "“Stop. Then go right.” 划水聲停了。過了好久才又響起來，划得很慢很慢。露比喊著告訴你們，鈴先是到了左邊，後來到了後面。船躲開礁石了，正往塔這邊過來。",
       "en": "\"Stop. Then go right,\" said Ruby. The boat moved very slowly. The wild bell was on her left. Then it was behind her.",
       "listen": "behind",
       "next": "d02"
     },
     "d02": {
       "type": "narration",
-      "text": "“Nineteen, twenty, twenty-one…” 女人的嗓子啞了，數字卻一個也沒有快，一個也沒有慢。",
+      "text": "“Nineteen, twenty, twenty-one…” 女人已經數得嗓子都啞了，可是她數得跟剛才一樣慢，一個也沒有亂。",
       "en": "\"Nineteen, twenty, twenty-one.\" The woman was very tired, but she counted as slowly as before.",
       "listen": "tired",
       "next": "d03"
     },
     "d03": {
       "type": "narration",
-      "text": "霧裡有人跟著念。“Twenty-two.” “Twenty-two.” “Twenty-three.” “Twenty-three.” 一個大，一個小，隔著白白的一片，慢慢疊成同一個聲音。“Thirty!” 噹，噹。",
+      "text": "霧裡有人跟著她念。“Twenty-two.” “Twenty-two.” “Twenty-three.” “Twenty-three.” 是露比！兩個人隔著霧，後來就變成一起數。“Thirty!” 噹，噹。",
       "en": "Someone in the fog was counting, too. \"Twenty-two. Twenty-three.\" There were two voices, and then they became one. \"Thirty!\" The bell rang.",
       "listen": "became",
       "next": "d04"
@@ -366,7 +366,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "surprised",
-      "text": "她聽得見數數……太近了！",
+      "text": "她聽得見塔裡的人數數……那就是太近了！紙上說要停！",
       "en": "She can hear the counting. She is too close!",
       "listen": "close",
       "next": "d04b"
@@ -380,21 +380,21 @@
     },
     "d05": {
       "type": "narration",
-      "text": "“Stop!” 你喊。希爾薇站在石階最高的一階，把繩圈拋進霧裡。等了一會兒，繩子緊了。先出來的是船頭，再來是老人的背，最後是一個小女孩，手還放在他肩膀上。兩個人都穿著厚厚的軟木背心。",
+      "text": "“Stop!” 你喊。希爾薇站在石階最高的一階，把繩圈拋進霧裡。等了一會兒，繩子拉緊了，他們接到了！先看見船頭，再來是老人的背，最後是一個小女孩，手還放在他肩膀上。兩個人都穿著軟木背心。",
       "en": "\"Stop!\" you shouted. Sylvie threw a rope into the fog. First you saw a boat. Then you saw an old man and a little girl in cork vests.",
       "listen": "threw",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
-      "text": "太陽出來以後，霧一塊一塊地散了。女人終於鬆開鐘繩。她對露比說了今天第一句不是數字的話：“You counted very well.” 說完，靠著牆就睡著了。",
+      "text": "太陽出來以後，霧散了，女人終於可以放開鐘繩。她對露比說：“You counted very well.” 今天，這是她第一句不是數字的話。說完，她靠著牆就睡著了。",
       "en": "The sun came out, and the fog went away. The woman let go of the rope. \"You counted very well,\" she told Ruby. Then she fell asleep.",
       "listen": "asleep",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
-      "text": "露比坐在她旁邊，兩隻腳晃呀晃，小聲往下數。每數一個，就在爺爺的肩膀上點一下。“Twenty-nine, thirty, thirty-one?” 她抬頭看你，你點點頭。她想了一想，眼睛越睜越大。",
+      "text": "露比坐在她旁邊，晃著兩隻腳，小聲往下數。“Twenty-nine, thirty, thirty-one?” 她本來只會數到二十，剛才跟著女人數，才知道後面還有。她抬頭看你，你點點頭，她的眼睛越睜越大。",
       "en": "Ruby sat down and counted again. \"Twenty-nine, thirty, thirty-one?\" She looked at you, and you nodded. Her eyes got bigger and bigger.",
       "listen": "bigger",
       "next": "e03"
@@ -410,7 +410,7 @@
     },
     "e04": {
       "type": "narration",
-      "text": "她一口氣數下去，四十，五十，六十，越數越快。爺爺閉著眼睛，手指頭在膝蓋上跟著點。“Ninety-eight. Ninety-nine.” 她忽然停住，轉過頭來。",
+      "text": "原來二十以後，也是從一數到九，再換下一個。她一口氣數下去，四十，五十，六十，越數越快。爺爺的手指頭在膝蓋上跟著點。“Ninety-eight. Ninety-nine.” 她忽然停住，轉過頭來看你。",
       "en": "She counted faster and faster. Forty, fifty, sixty. \"Ninety-eight. Ninety-nine.\" Then she stopped and turned to you.",
       "listen": "turned",
       "next": "e05"

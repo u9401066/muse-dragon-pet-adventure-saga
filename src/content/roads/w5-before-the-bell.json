@@ -10,7 +10,7 @@
     "綜 Ca-III-1"
   ],
   "status": "published",
-  "note": "一敲鐘，船就要開。船長說，敲鐘之前有七件事，她怎麼算，都只有六件。",
+  "note": "一敲鐘，船就要開往海的另一邊。船長說，敲鐘之前要做七件事，可是她怎麼數，都只有六件。",
   "cast": {
     "aileen": "愛琳"
   },
@@ -18,14 +18,14 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "黑石頭上立著一個木架，掛著一口長滿綠鏽的鐘。底下有一捲繩子，一只打開的大木箱，箱裡只剩一塊舊帆布。原本裝在裡面的軟木背心，一件一件，都穿在碼頭上那些人的身上了。",
+      "text": "你們走到海邊的碼頭，看見黑石頭上掛著一口長滿綠鏽的鐘。底下有一只打開的大木箱，裡面只剩一塊舊帆布。箱子裡的軟木背心，都已經穿在碼頭上那些人的身上，他們準備坐船出海。",
       "en": "A green bell hung over the black rocks. There was a big box under it. The people on the dock wore the cork vests from the box.",
       "listen": "hung",
       "next": "a02"
     },
     "a02": {
       "type": "narration",
-      "text": "他們抱著鍋子，抱著棉被，抱著一棵種在木桶裡的小樹，好像要把整個家搬過海去。每一雙眼睛都看著那口鐘。鐘一響，船就要開了。",
+      "text": "他們抱著鍋子，抱著棉被，還有人抱著一棵種在木桶裡的小樹。他們要搬到海的另一邊，去新的地方住。每一個人都看著那口鐘，因為鐘一響，船就要開了。",
       "en": "They held pots and blankets. They were moving to a new home across the sea. Everyone was waiting for the bell.",
       "listen": "across",
       "next": "a03"
@@ -34,14 +34,14 @@
       "type": "line",
       "speaker": "aileen",
       "expr": "determined",
-      "text": "誰都不准碰那條繩子！",
+      "text": "等一下，誰都不准碰那條鐘繩！現在還不能開船！",
       "en": "Nobody touches that rope!",
       "listen": "touches",
       "next": "a04"
     },
     "a04": {
       "type": "narration",
-      "text": "喊話的人叫愛琳，今天第一次當船長。這艘船是她外婆傳下來的。她把一張紙塞給你，手心全是汗：「七件事，我背得好好的。剛才一緊張……現在怎麼數都是六件。你讀，我來喊人。」",
+      "text": "喊話的人叫愛琳，今天第一次當船長。她把一張紙塞給你，手心全是汗：「外婆說，敲鐘以前要做七件事，我本來背得好好的。剛才一緊張，現在怎麼數都是六件。你讀這張紙，我來喊人。」",
       "en": "Her name was Aileen, and it was her first day as captain. \"We must do seven things before the bell,\" she said. \"But I can only remember six.\"",
       "listen": "remember",
       "next": "p01"
@@ -118,21 +118,21 @@
     },
     "b01": {
       "type": "narration",
-      "text": "等你讀完，東西早就綁牢，大家也都上了船。“Is everything ready?” 愛琳喊。六個水手同時回答，全攪在一起，一個字也聽不清楚。",
+      "text": "等你讀完，東西早就綁牢，大家也都上了船。愛琳大聲問：“Is everything ready?” 都準備好了嗎？六個水手同時回答，六種聲音攪在一起，一個字也聽不清楚。",
       "en": "The people were on the ship now. \"Is everything ready?\" Aileen called. Six sailors answered at the same time, and nobody could understand them.",
       "listen": "ready",
       "next": "b01b"
     },
     "b01b": {
       "type": "narration",
-      "text": "一個還仰著頭。一個提著水瓢。一個手上纏著繩子，一個扳著手指頭，一個拿著炭筆。還有一個，從看船底的活動木蓋旁邊站起來，拍拍自己的褲腳，乾的。",
+      "text": "你只好看他們在做什麼。一個仰著頭看天；一個提著水瓢；一個手上纏著繩子；一個扳著手指頭；一個拿著炭筆；還有一個剛看完船底，站起來拍拍褲腳，褲腳是乾的。",
       "en": "One sailor was looking up. One had a rope, and one had a cup for water. One sailor stood up and touched his trousers. They were dry.",
       "listen": "trousers",
       "next": "o1"
     },
     "o1": {
       "type": "order",
-      "prompt": "這六件，今天都做完了，報給船長聽。照做的先後排好，愛琳要一件一件打勾。",
+      "prompt": "這六件，今天都做完了，要報給船長聽。照外婆說的先後排好，愛琳要一件一件打勾。",
       "items": [
         "“The sky is clear!”",
         "“The bottom of the boat is dry!”",
@@ -148,21 +148,21 @@
     "b02": {
       "type": "line",
       "speaker": "aileen",
-      "text": "“Nineteen people. Say it again, please!”",
+      "text": "“Nineteen people. Say it again, please!” 船上有十九個人，對不對？請再說一次！",
       "en": "Nineteen people. Say it again, please!",
       "listen": "nineteen",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
-      "text": "“Nineteen! One, nine! You too, Captain!” 扳手指頭的水手比出一根手指，再比出九根，又指指愛琳。連船長也算在裡面。你轉頭看岸上的名單。第一個就是愛琳，名字分成三排，一排六個。",
+      "text": "“Nineteen! One, nine! You too, Captain!” 扳手指頭的水手說，十九個，連船長妳也算在裡面。你轉頭看留在岸上的名單。第一個名字就是愛琳，名字分成三排，一排六個。",
       "en": "\"Nineteen! One, nine! You too, Captain!\" the sailor shouted. You looked at the list on the shore. Aileen was the first name. There were three lines, and each line had six names.",
       "listen": "sailor",
       "next": "c01"
     },
     "c01": {
       "type": "choice",
-      "prompt": "愛琳的炭筆停在半空……她看著你。哪裡不對？",
+      "prompt": "愛琳想在名單旁邊打勾，看到你的表情，炭筆停住了。她問你，名單哪裡不對？",
       "options": [
         {
           "text": "“Nothing is wrong. Ring the bell!”",
@@ -180,42 +180,42 @@
     },
     "x1": {
       "type": "narration",
-      "text": "“Ring the bell?” 愛琳往名單看了一眼，沒有動。一根手指，再加九根。她小聲把三排名字點了一遍，眉頭越皺越緊。",
+      "text": "“Ring the bell?” 敲鐘？愛琳往名單看了一眼，沒有動。水手說的明明是十九個人。她小聲把三排名字又數了一遍，眉頭越皺越緊。",
       "en": "\"Ring the bell?\" said Aileen. She did not move. She looked at the names and counted them again.",
       "listen": "move",
       "next": "c01"
     },
     "x2": {
       "type": "narration",
-      "text": "“Twelve barrels!” 提水瓢的人不服氣，拿瓢子一桶一桶敲過去，咚，咚，每一聲都沉沉的，全是滿的。「桶子沒有少。」愛琳說。",
+      "text": "“Twelve barrels!” 十二桶！提水瓢的人不服氣，拿瓢子一桶一桶敲過去，每一桶都是滿的。「水桶沒有少。」愛琳說。那麼，少的是什麼呢？",
       "en": "\"Twelve barrels, and they are all full!\" said the sailor. He knocked on every one of them.",
       "listen": "every",
       "next": "c01"
     },
     "b04": {
       "type": "narration",
-      "text": "三排，一排六個，十八個名字。船上卻有十九個人。愛琳一個一個對過去，對到最後，一團藍色的棉被打了一個小小的呵欠。",
+      "text": "三排，一排六個，是十八個名字，可是船上有十九個人！少寫了誰？愛琳拿著名單，一個一個對過去。對到最後，一團藍色的棉被裡，傳出一個小小的呵欠。",
       "en": "Three lines of six names made eighteen. But there were nineteen people. Then a blue blanket made a very small sound.",
       "listen": "eighteen",
       "next": "b05"
     },
     "b05": {
       "type": "narration",
-      "text": "「他生下來才六天。」抱著棉被的媽媽小聲說，「還沒有取名字。我們想，到了那邊再取。」愛琳咬著炭筆想了想，在木板最底下加上一行：“One baby, six days old.”",
+      "text": "「他生下來才六天。」抱著棉被的媽媽小聲說，「還沒有取名字，所以沒有寫。我們想，到了那邊再取。」愛琳想了想，在名單最底下加上一行：“One baby, six days old.” 一個寶寶，六天大。",
       "en": "\"He is only six days old,\" said his mother. \"He does not have a name yet.\" Aileen wrote on the list, \"One baby, six days old.\"",
       "listen": "baby",
       "next": "b06"
     },
     "b06": {
       "type": "narration",
-      "text": "六個勾，打滿了。甲板上的人把東西抱得更緊。愛琳吐出一口長長的氣，把手伸向鐘繩。",
+      "text": "現在名單對了，六件事都打了勾。甲板上的人抱緊自己的東西，等著開船。愛琳吐出一口長長的氣，把手伸向鐘繩。",
       "en": "There were six marks on the paper. Aileen held out her hand to the rope.",
       "listen": "marks",
       "next": "c02"
     },
     "c02": {
       "type": "choice",
-      "prompt": "她的指尖已經碰到繩子了。",
+      "prompt": "她的指尖已經碰到鐘繩了。可是外婆說的是七件事。你要對她說……",
       "options": [
         {
           "text": "“Wait! That was only six.”",
@@ -229,7 +229,7 @@
     },
     "x3": {
       "type": "narration",
-      "text": "“Everyone is ready.” 她跟著說了一遍，手指卻沒有收緊。她低頭看看外婆的紙，再看看六個勾。「有一件，沒有人會喊好了……」",
+      "text": "“Everyone is ready.” 她跟著說了一遍，手卻沒有拉下去。她低頭看看外婆的紙，再數數那六個勾。「還有一件，外婆說，沒有人會喊『好了』……那是什麼？」",
       "en": "\"Everyone is ready,\" said Aileen. But she did not pull the rope. She looked at the paper and the six marks.",
       "listen": "pull",
       "next": "c02"
@@ -238,21 +238,21 @@
       "type": "line",
       "speaker": "aileen",
       "expr": "determined",
-      "text": "“Everyone, please stop. Be quiet, and listen.”",
+      "text": "“Everyone, please stop. Be quiet, and listen.” 大家請停下來。安靜，仔細聽。",
       "en": "Everyone, please stop. Be quiet, and listen.",
       "listen": "listen",
       "next": "b08"
     },
     "b08": {
       "type": "narration",
-      "text": "說話的人停了。搬東西的人停了。先聽見的是繩子，吱，吱。再來是雞籠裡的抓撓聲，寶寶吸著手指頭。再遠一點，海鷗。全船的人，加上岸上的你們，一起憋著氣，往更遠的地方聽。",
+      "text": "說話的人停了，搬東西的人也停了，全船一點聲音也沒有。先聽見的是繩子吱吱響，再來是雞籠裡的雞，還有寶寶吸手指頭的聲音。大家憋著氣，往更遠的地方聽。",
       "en": "First you heard the ropes. Then you heard a baby and some birds. Everyone listened for something farther away.",
       "listen": "farther",
       "next": "b09"
     },
     "b09": {
       "type": "narration",
-      "text": "天是藍的，風軟軟的。很遠很遠的地方，有一種低低的聲音，好像一塊大石頭，在很深的地方慢慢滾。滾過去，又滾回來。它沒有停。",
+      "text": "天是藍的，風也軟軟的，看起來是個好天氣。可是在很遠很遠的地方，有一種低低的聲音，好像一塊大石頭在海底慢慢滾，滾過去，又滾回來，一直沒有停。",
       "en": "The sky was blue, and the wind was soft. But far away, there was a low sound. It did not stop.",
       "listen": "low",
       "next": "b10"
@@ -260,21 +260,21 @@
     "b10": {
       "type": "line",
       "speaker": "aileen",
-      "text": "“The sea is roaring.” 海在吼。",
+      "text": "“The sea is roaring.” 海在吼。外婆的爸爸，就是聽見這個聲音才回家的。",
       "en": "The sea is roaring.",
       "listen": "roaring",
       "next": "b11"
     },
     "b11": {
       "type": "narration",
-      "text": "抱著小樹的男人站了起來。「天這麼好！我房子都賣了，田也賣了！」他的聲音在抖，「現在走，趕一趕，搶在它前面不就過去了？」",
+      "text": "抱著小樹的男人急得站了起來。「天氣這麼好，為什麼不走？我房子都賣了，田也賣了！」他的聲音在抖，「現在馬上走，趕快一點，搶在大風前面過去，不就好了嗎？」",
       "en": "A man stood up with his little tree. \"The sky is clear!\" he said. \"I sold my house. Let's go now, and go fast!\"",
       "listen": "sold",
       "next": "c03"
     },
     "c03": {
       "type": "choice",
-      "prompt": "六個勾，一個不肯停的聲音。愛琳看看男人，又看看你。",
+      "prompt": "該做的六件事都做好了，可是遠遠的海一直在吼。愛琳看看男人，又看看你。你說……",
       "options": [
         {
           "text": "“Go now, and go fast.”",
@@ -292,14 +292,14 @@
     },
     "x4": {
       "type": "narration",
-      "text": "「船再快，也要明天中午才到黑水。」愛琳把外婆的紙翻給男人看。到了那裡，錨丟下去，抓不到東西。想後悔，連停下來後悔的地方都沒有。",
+      "text": "「船再快，也要明天中午才到黑水。」愛琳指著外婆的紙，念給男人聽。到了那裡，錨丟下去抓不到東西，船停不下來。那時候才遇到大風，想回頭也來不及了。",
       "en": "\"We will not reach the black water until noon tomorrow,\" said Aileen. \"We cannot stop there.\"",
       "listen": "until",
       "next": "c03"
     },
     "x5": {
       "type": "narration",
-      "text": "手舉了起來，要走的和不走的差不多一樣多。愛琳數到一半，自己搖搖頭：“The sea does not count hands.” 海看不見誰舉手。她是船長，這件事不能叫別人替她擔。",
+      "text": "大家舉手，要走的和不走的差不多一樣多。愛琳數到一半，自己搖搖頭：“The sea does not count hands.” 舉手的人再多，海也不會變安全。她是船長，這件事要由她決定。",
       "en": "Some hands went up. Then Aileen shook her head. \"The sea does not count hands,\" she said. She was the captain.",
       "listen": "hands",
       "next": "c03"
@@ -307,35 +307,35 @@
     "d01": {
       "type": "line",
       "speaker": "aileen",
-      "text": "“Not today. I am sorry.”",
+      "text": "“Not today. I am sorry.” 今天不開船。對不起。",
       "en": "Not today. I am sorry.",
       "listen": "sorry",
       "next": "d02"
     },
     "d02": {
       "type": "narration",
-      "text": "沒有人罵她。這樣反而更難受。愛琳跳上船，親手解開十二只桶子上的繩子，解得比綁的時候還慢。棉被、鍋子、雞籠，一樣一樣又搬回岸上。寶寶從頭到尾都在睡。",
+      "text": "沒有人罵她，可是大家失望的樣子，讓她更難過。愛琳跳上船，親手解開十二只桶子上的繩子。棉被、鍋子、雞籠，一樣一樣又搬回岸上。只有寶寶什麼也不知道，睡得很熟。",
       "en": "Nobody was angry, and that was even harder. Aileen untied the barrels. The people carried their things back to the shore.",
       "listen": "carried",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
-      "text": "天還沒有黑，風就來了。碼頭上的窗板開始響，木架上的鐘也跟著晃，一次比一次晃得大。愛琳從木箱裡拖出那塊舊帆布，跑過去包鐘舌。",
+      "text": "天還沒有黑，大風就來了。碼頭上的窗板砰砰響，木架上的鐘也跟著晃，越晃越大。愛琳怕鐘自己響起來，別的船聽了會以為可以出海，趕快從木箱裡拖出那塊舊帆布，跑過去包住鐘舌。",
       "en": "Before dark, the wind came. The bell began to move. Aileen took the old cloth from the box. She wanted to keep the bell quiet.",
       "listen": "quiet",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
-      "text": "帆布灌滿了風，她包好這一頭，那一頭就飛起來。有人提著燈走過來，是賣了房子的那個男人。他把燈掛好，看了一會兒，什麼也沒有說，伸手按住了另一頭。",
+      "text": "帆布被風吹得鼓鼓的，她包好這一頭，那一頭就飛起來。有人提著燈走過來，是賣了房子的那個男人。他看看吹翻的海浪，知道船長是對的。他什麼也沒有說，伸手幫她按住了帆布的另一頭。",
       "en": "The cloth was too big for one person. Someone came with a lamp. It was the man with the little tree. He hung up his lamp, and he held the other side.",
       "listen": "side",
       "next": "e03"
     },
     "e03": {
       "type": "narration",
-      "text": "兩個人打了三個結，趕快進屋去。夜裡，風越颳越大，大家擠在屋子裡，躺著也聽得見海在吼。聽了一整夜，沒有聽見鐘。",
+      "text": "兩個人打了三個結，才趕快進屋去。那天夜裡，風越颳越大，大家擠在屋子裡，躺著也聽得見海在吼。聽了一整夜，沒有人聽見鐘聲，大家都平平安安地在岸上。",
       "en": "They tied the cloth and went inside. That night, everyone lay in bed and heard the sea. Nobody heard the bell.",
       "listen": "inside",
       "next": "end"
