@@ -11,8 +11,8 @@ export class Safe extends Component<{ children: ReactNode }, { broken: boolean }
 /** 也給繪圖資源被手機收走時使用 */
 export const Broken = () => (
   <div className="cover"><section className="sheet" role="alert">
-    <h2>書頁黏在一起了</h2>
-    <p>你走過的路已經記下來了，沒有不見。把書闔上再打開，就能接著走。</p>
+    <h2>畫面出了一點問題</h2>
+    <p>進度已經存好了。重新打開，就能從剛才的地方繼續。</p>
     <button type="button" className="go" autoFocus onClick={() => location.reload()}>重新打開</button>
     <p className="soft">{STAMP}</p>
   </section></div>

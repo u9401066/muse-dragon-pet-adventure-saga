@@ -22,7 +22,7 @@ export function Dictation({ script, grade, seen, onAnswer, onDone }: { script: S
   const [right, setRight] = useState(0);
   if (n < 0) return (
     <section className="sheet low">
-      <h2>回程的路上</h2><p>希爾薇說：「海港那邊的人都講海語。我念一句，你把漏掉的字拼給我聽。只有 {round.length} 句。」</p>
+      <h2>海語聽寫</h2><p>希爾薇說：「海港那邊的人都講海語。我念一句，你把漏掉的字拼給我聽。只有 {round.length} 句。」</p>
       <div className="row"><button type="button" className="quiet" onClick={onDone}>下次再說</button><button type="button" className="go" onClick={() => { setN(0); voice.say(round[0]!); }}>好，開始吧</button></div>
     </section>
   );
@@ -30,7 +30,7 @@ export function Dictation({ script, grade, seen, onAnswer, onDone }: { script: S
   if (!h) return (
     <section className="sheet low">
       <h2>{right === round.length ? '全部聽對了' : `聽對了 ${right} 句`}</h2>
-      <p>{right === round.length ? '希爾薇把五根手指都彎了下來，又重新數了一次。' : '「沒聽出來的，我記在你的手札裡了。」希爾薇說，「海語我也學了三年。」'}</p>
+      <p>{right === round.length ? '「一句都沒漏！」希爾薇說，「比我當年厲害。」' : '「沒聽出來的，我記在你的手札裡了。」希爾薇說，「海語我也學了三年。」'}</p>
       <button type="button" className="go" onClick={onDone}>繼續走</button>
     </section>
   );

@@ -195,7 +195,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     const calmed = objectsOf(view(z)).flatMap((o) => (o.foe && progress.restored.includes(o.foe) ? [o.id] : []));
     const opened = objectsOf(view(z)).flatMap((o) => (progress.opened.includes(`${z.id}/${o.id}`) ? [o.id] : []));
     shown.current = looks(z);
-    world!.zone({ zone: { ...view(z), ...((town) => (town?.stage ? { epigraph: town.text } : {}))(townOf(z, progress)) }, explored: progress.explored[z.id] ?? [], completed: completed(), fresh: freshIn(view(z), progress), foes, childGrade: player.grade, restored: solved || !!z.home, alone: early(z), calmed, opened, at: from, big: big() });
+    world!.zone({ zone: view(z), explored: progress.explored[z.id] ?? [], completed: completed(), fresh: freshIn(view(z), progress), foes, childGrade: player.grade, restored: solved || !!z.home, alone: early(z), calmed, opened, at: from, big: big() });
     explored.current = [...progress.explored[z.id] ?? []];
     inside.current = z; setZone(z); setPlace(null); setOverlay(null); setWhere('zone');
   };
@@ -391,7 +391,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         : <p key={toast.id} className={free ? 'toast under' : 'toast'} role="status">{toast.text}</p>)}
 
       {o?.kind === 'story' && save && <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}>
-        <StoryPanel key={`${o.script}/${o.at}`} story={scriptOf(o.script)} place={stations.find((s) => s.id === scriptOf(o.script).tale?.station)?.name ?? regionName(scriptOf(o.script).tale?.region) ?? zone.name} at={o.at} until={o.until} holds={(flag) => has(book.current!.save.progress, flag)}
+        <StoryPanel key={`${o.script}/${o.at}`} story={scriptOf(o.script)} at={o.at} until={o.until} holds={(flag) => has(book.current!.save.progress, flag)}
           told={() => retell(scriptOf(o.script), book.current!.save.progress.story[o.script])}
           onAt={(id, turns) => keep(o.script, id, undefined, turns)} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)}
           onBattle={(f, next, turns) => fight({ foe: f, object: null, next, script: o.script, turns })} onFlag={(flag) => act({ type: 'flag', flag })} onGrade={regrade}

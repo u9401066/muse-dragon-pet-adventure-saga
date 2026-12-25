@@ -19,7 +19,7 @@ function One({ t: { id, node, chosen }, story }: { t: Told; story: Script }) {
     case 'order': return <p className="soft">{node.prompt}</p>;
     case 'mend': return <p className="soft">{node.prompt}</p>;
     case 'battle': return <p className="soft">你在這裡遇上了{foeById(node.foe).name}。</p>;
-    case 'ending': return <><h3>{node.title}</h3>{node.thought && <Thought of={node.thought} />}</>;
+    case 'ending': return <><h3>{node.title}</h3><Thought of={node} /></>;
     default: return null;
   }
 }

@@ -28,9 +28,9 @@ export function Tasks({ save, here, onLead, reread, listen }: { save: SaveData; 
       {reread(now.id)}
     </article> : <p>適合你程度的主線都走完了。下面還有人在等你。</p>}
 
-    {past.length > 0 && <details className="done saga"><summary><b>故事說到哪裡了</b>　{past.length} 幕</summary>
+    {past.length > 0 && <details className="done saga"><summary><b>主線回顧</b>　{past.length} 幕</summary>
       {past.map((a) => <article key={a.id}><h3>{actTitle(a.id)}</h3><p>{a.after}</p></article>)}
-      <p className="still"><b>還不知道的事</b>{past.at(-1)!.still}</p></details>}
+      <p className="still"><b>還要再查</b>{past.at(-1)!.still}</p></details>}
 
     {b.following && main && <article className="task"><h3><Tag t={main} />{main.title}</h3><p className="soft">{where(main)}</p><p>{main.next}</p>
       <button type="button" className="quiet small" onClick={() => onLead(main, null)}>先做主線</button></article>}
@@ -46,7 +46,7 @@ export function Tasks({ save, here, onLead, reread, listen }: { save: SaveData; 
     {b.open.length === 0 && <p className="soft">去過的地方，現在沒有人在等。</p>}
     {b.open.map((t) => <div key={t.id} className="ask-for"><span><b>{t.giver}</b><small>{t.zone === here ? '就在這裡' : t.place}</small></span>{t.zone === here && t.object && <button type="button" className="quiet small" onClick={() => onLead(t, b.following ?? null)}>去問問看</button>}</div>)}
 
-    {b.done.length > 0 && <details className="done"><summary><b>寫回書裡的事</b>　{b.done.reduce((n, z) => n + z.ids.length, 0)} 件</summary>
+    {b.done.length > 0 && <details className="done"><summary><b>已經完成</b>　{b.done.reduce((n, z) => n + z.ids.length, 0)} 件</summary>
       {b.done.map((z) => <details key={z.zone}><summary>{z.name}　<small>委託 {z.side}／{z.all}</small></summary>
         {z.ids.map((id) => <article key={id}><p><b>{titleOf(id)}</b></p>{reread(id)} {listen(id)}</article>)}</details>)}
     </details>}

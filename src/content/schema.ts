@@ -216,6 +216,8 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     type: z.literal('ending'),
     endingId: z.string().min(1),
     title: z.string().min(1),
+    /** 手札日記：這件事的起頭、轉折和結果，寫成一段話，不貼標籤 */
+    entry: z.string().min(40).max(150).optional(),
     thought: thoughtSchema.optional(),
     rewards: z.array(effectSchema).optional(),
   }),

@@ -269,8 +269,8 @@ export function Mend({ node, onDone }: { node: Extract<StoryNode, { type: 'mend'
 /** 這個結局會放進行囊的東西 */
 const gifts = (id: string, ending: string) => [...new Set(content.ending(id, ending)?.items ?? [])].flatMap((x) => itemById(x) ?? []);
 
-export function StoryPanel({ story, place, hear, at, until, holds, told, onAt, onAnswer, onBattle, onFlag, onGrade, onStop, onEnding }: {
-  story: Script; /** 結局按鈕上的地名 */ place: string; /** 這一篇有海語可以聽寫 */ hear: boolean;
+export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer, onBattle, onFlag, onGrade, onStop, onEnding }: {
+  story: Script; /** 這一篇有海語可以聽寫 */ hear: boolean;
   at: string; until?: string | undefined;
   /** 旗標是否成立，分岔時查詢 */
   holds: (flag: string) => boolean;
@@ -300,7 +300,7 @@ export function StoryPanel({ story, place, hear, at, until, holds, told, onAt, o
   // 剛開口的第一句沒有前文可看
   const onBack = told().length > 1 ? () => { voice.stop(); setPast(told()); } : undefined;
   const back = onBack && <button type="button" className="quiet" onClick={onBack}>往回看</button>;
-  if (intro) return <section className="sheet low intro"><p className="count">說到這裡</p><h2>{actTitle(story.id)}</h2><p>{intro}</p><button type="button" className="go" onClick={() => setIntro(undefined)}>開始</button></section>;
+  if (intro) return <section className="sheet low intro"><p className="count">前情提要</p><h2>{actTitle(story.id)}</h2><p>{intro}</p><button type="button" className="go" onClick={() => setIntro(undefined)}>開始</button></section>;
   const page = show();
   return <>{page}{past && <Retelling story={story} told={past} latest done="接著讀" onClose={() => setPast(null)} />}</>;
   function show() {
@@ -327,14 +327,14 @@ export function StoryPanel({ story, place, hear, at, until, holds, told, onAt, o
       );
     }
     case 'ending': return (
-      <section className="sheet low ending"><p className="count">{story.quest || story.tale ? story.title : '寫回了這一頁'}</p><h2>{node.title}</h2>
-        {node.thought && <Thought of={node.thought} />}
+      <section className="sheet low ending"><p className="count">{story.quest || story.tale ? story.title : `${story.title}　完`}</p><h2>{node.title}</h2>
+        <Thought of={node} />
         {remark && <Remark of={remark} />}
         {story.quest?.remembers && <p><b>想起來的人：{story.quest.remembers.name}</b><br />{story.quest.remembers.note}</p>}
         {gifts(story.id, node.endingId).map((i) => <div key={i.id} className="gift"><ItemIcon item={i} alt="" /><p><b>得到{i.name}</b>{i.text}</p></div>)}
-        {act && <p className="still"><b>還不知道的事</b>{act.still}</p>}
+        {act && <p className="still"><b>還要再查</b>{act.still}</p>}
         {hear && <button type="button" className="quiet" onClick={() => onEnding(node.endingId, true)}>先聽寫幾句海語</button>}
-        <button type="button" className="go" onClick={() => onEnding(node.endingId, false)}>{story.quest || story.tale ? '記進手札' : `看看${place}`}</button></section>
+        <button type="button" className="go" onClick={() => onEnding(node.endingId, false)}>{story.quest || story.tale ? '完成' : '繼續'}</button></section>
     );
     default: return null;
   }

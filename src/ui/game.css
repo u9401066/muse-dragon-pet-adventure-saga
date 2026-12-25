@@ -214,7 +214,7 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .sheet.practice { z-index: 40; }
 
 .gifts { list-style: none; margin: 6px 0 0; padding: 0; } .gifts li { padding: 2px 0; } .gifts b { margin-right: 10px; }
-.thought { margin: 14px 0; padding: 4px 0 4px 14px; border-left: 2px dashed #a47237; text-align: left; } .thought > div { display: grid; grid-template-columns: 3em 1fr; padding: 4px 0; } .thought dt { font: 700 calc(17px * var(--t))/1.6 var(--kai); color: var(--red); } .thought dd { margin: 0; font-size: calc(17px * var(--t)); line-height: 1.6; }
+.entry { margin: 14px 0; line-height: 1.8; text-align: left; }
 /* 技能樹 */
 .skilltree { gap: 8px; } .skilltree .tabs { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); } .skilltree .tabs button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; } .skilltree .tabs .face { width: 36px; height: 36px; } .skilltree .dot { min-width: 22px; padding: 0 5px; font: 700 14px/22px var(--sans); color: #fff6dc; background: var(--red); border-radius: 11px; }
 .skilltree .points { margin: 0; text-align: center; } .skilltree .points b { font-size: 1.3em; color: var(--red); } .skilltree .points small { font-size: 13px; }
