@@ -213,150 +213,160 @@ import portrait37 from '../../assets/portraits/cian-neutral.webp';
 import portrait38 from '../../assets/portraits/clerk-neutral.webp';
 import portrait39 from '../../assets/portraits/cobbler-neutral.webp';
 import portrait40 from '../../assets/portraits/conner-neutral.webp';
-import portrait41 from '../../assets/portraits/cyrus-exposed.webp';
-import portrait42 from '../../assets/portraits/cyrus-neutral.webp';
-import portrait43 from '../../assets/portraits/cyrus-weary.webp';
-import portrait44 from '../../assets/portraits/daisy-neutral.webp';
-import portrait45 from '../../assets/portraits/danny-neutral.webp';
-import portrait46 from '../../assets/portraits/danny-wife-neutral.webp';
-import portrait47 from '../../assets/portraits/daya-neutral.webp';
-import portrait48 from '../../assets/portraits/dayan-neutral.webp';
-import portrait49 from '../../assets/portraits/dirk-neutral.webp';
-import portrait50 from '../../assets/portraits/dora-neutral.webp';
-import portrait51 from '../../assets/portraits/doreen-neutral.webp';
-import portrait52 from '../../assets/portraits/dorn-neutral.webp';
-import portrait53 from '../../assets/portraits/dragon-excited.webp';
-import portrait54 from '../../assets/portraits/dragon-hungry.webp';
-import portrait55 from '../../assets/portraits/dragon-neutral.webp';
-import portrait56 from '../../assets/portraits/dragon-sad.webp';
-import portrait57 from '../../assets/portraits/dugan-neutral.webp';
-import portrait58 from '../../assets/portraits/emma-neutral.webp';
-import portrait59 from '../../assets/portraits/evan-carver-neutral.webp';
-import portrait60 from '../../assets/portraits/evan-neutral.webp';
-import portrait61 from '../../assets/portraits/faro-neutral.webp';
-import portrait62 from '../../assets/portraits/finn-neutral.webp';
-import portrait63 from '../../assets/portraits/fisher-wife-neutral.webp';
-import portrait64 from '../../assets/portraits/flory-neutral.webp';
-import portrait65 from '../../assets/portraits/flory-sad.webp';
-import portrait66 from '../../assets/portraits/flory-surprised.webp';
-import portrait67 from '../../assets/portraits/garo-neutral.webp';
-import portrait68 from '../../assets/portraits/glenn-exposed.webp';
-import portrait69 from '../../assets/portraits/glenn-neutral.webp';
-import portrait70 from '../../assets/portraits/glenn-weary.webp';
-import portrait71 from '../../assets/portraits/goose-neutral.webp';
-import portrait72 from '../../assets/portraits/granny-ink-neutral.webp';
-import portrait73 from '../../assets/portraits/granny-ink-sad.webp';
-import portrait74 from '../../assets/portraits/granny-wa-neutral.webp';
-import portrait75 from '../../assets/portraits/greta-neutral.webp';
-import portrait76 from '../../assets/portraits/gunni-neutral.webp';
-import portrait77 from '../../assets/portraits/gus-neutral.webp';
-import portrait78 from '../../assets/portraits/haida-neutral.webp';
-import portrait79 from '../../assets/portraits/hailey-neutral.webp';
-import portrait80 from '../../assets/portraits/hank-neutral.webp';
-import portrait81 from '../../assets/portraits/hank-sad.webp';
-import portrait82 from '../../assets/portraits/hank-surprised.webp';
-import portrait83 from '../../assets/portraits/hannah-neutral.webp';
-import portrait84 from '../../assets/portraits/hannah-surprised.webp';
-import portrait85 from '../../assets/portraits/hawk-neutral.webp';
-import portrait86 from '../../assets/portraits/hilda-neutral.webp';
-import portrait87 from '../../assets/portraits/hilda-surprised.webp';
-import portrait88 from '../../assets/portraits/hugo-neutral.webp';
-import portrait89 from '../../assets/portraits/hunt-neutral.webp';
-import portrait90 from '../../assets/portraits/hunter-neutral.webp';
-import portrait91 from '../../assets/portraits/ida-neutral.webp';
-import portrait92 from '../../assets/portraits/ike-neutral.webp';
-import portrait93 from '../../assets/portraits/innkeeper-neutral.webp';
-import portrait94 from '../../assets/portraits/ivo-neutral.webp';
-import portrait95 from '../../assets/portraits/jamie-neutral.webp';
-import portrait96 from '../../assets/portraits/joan-neutral.webp';
-import portrait97 from '../../assets/portraits/king-dog-neutral.webp';
-import portrait98 from '../../assets/portraits/kole-neutral.webp';
-import portrait99 from '../../assets/portraits/kuno-neutral.webp';
-import portrait100 from '../../assets/portraits/leon-neutral.webp';
-import portrait101 from '../../assets/portraits/linnie-determined.webp';
-import portrait102 from '../../assets/portraits/linnie-neutral.webp';
-import portrait103 from '../../assets/portraits/linnie-sad.webp';
-import portrait104 from '../../assets/portraits/linnie-smile.webp';
-import portrait105 from '../../assets/portraits/lisa-neutral.webp';
-import portrait106 from '../../assets/portraits/liv-neutral.webp';
-import portrait107 from '../../assets/portraits/locke-neutral.webp';
-import portrait108 from '../../assets/portraits/luca-neutral.webp';
-import portrait109 from '../../assets/portraits/luca-smile.webp';
-import portrait110 from '../../assets/portraits/luca-worried.webp';
-import portrait111 from '../../assets/portraits/ludden-neutral.webp';
-import portrait112 from '../../assets/portraits/ludden-smile.webp';
-import portrait113 from '../../assets/portraits/ludden-worried.webp';
-import portrait114 from '../../assets/portraits/luyi-neutral.webp';
-import portrait115 from '../../assets/portraits/maggie-neutral.webp';
-import portrait116 from '../../assets/portraits/maggie-surprised.webp';
-import portrait117 from '../../assets/portraits/marin-neutral.webp';
-import portrait118 from '../../assets/portraits/martha-neutral.webp';
-import portrait119 from '../../assets/portraits/martin-neutral.webp';
-import portrait120 from '../../assets/portraits/martin-surprised.webp';
-import portrait121 from '../../assets/portraits/matty-neutral.webp';
-import portrait122 from '../../assets/portraits/matty-smile.webp';
-import portrait123 from '../../assets/portraits/matty-surprised.webp';
-import portrait124 from '../../assets/portraits/meg-neutral.webp';
-import portrait125 from '../../assets/portraits/milo-neutral.webp';
-import portrait126 from '../../assets/portraits/mira-neutral.webp';
-import portrait127 from '../../assets/portraits/mira-smile.webp';
-import portrait128 from '../../assets/portraits/molly-neutral.webp';
-import portrait129 from '../../assets/portraits/mori-neutral.webp';
-import portrait130 from '../../assets/portraits/ned-neutral.webp';
-import portrait131 from '../../assets/portraits/net-apprentice-neutral.webp';
-import portrait132 from '../../assets/portraits/niall-neutral.webp';
-import portrait133 from '../../assets/portraits/nina-neutral.webp';
-import portrait134 from '../../assets/portraits/nisha-neutral.webp';
-import portrait135 from '../../assets/portraits/norm-neutral.webp';
-import portrait136 from '../../assets/portraits/noya-neutral.webp';
-import portrait137 from '../../assets/portraits/ogg-neutral.webp';
-import portrait138 from '../../assets/portraits/old-courier-neutral.webp';
-import portrait139 from '../../assets/portraits/old-fisher-neutral.webp';
-import portrait140 from '../../assets/portraits/ollie-neutral.webp';
-import portrait141 from '../../assets/portraits/ona-neutral.webp';
-import portrait142 from '../../assets/portraits/orlo-neutral.webp';
-import portrait143 from '../../assets/portraits/otis-neutral.webp';
-import portrait144 from '../../assets/portraits/pearl-neutral.webp';
-import portrait145 from '../../assets/portraits/peggy-neutral.webp';
-import portrait146 from '../../assets/portraits/pella-neutral.webp';
-import portrait147 from '../../assets/portraits/penny-neutral.webp';
-import portrait148 from '../../assets/portraits/perrin-neutral.webp';
-import portrait149 from '../../assets/portraits/pip-neutral.webp';
-import portrait150 from '../../assets/portraits/quinn-neutral.webp';
-import portrait151 from '../../assets/portraits/rainer-neutral.webp';
-import portrait152 from '../../assets/portraits/raymond-neutral.webp';
-import portrait153 from '../../assets/portraits/raymond-smile.webp';
-import portrait154 from '../../assets/portraits/rose-gentle.webp';
-import portrait155 from '../../assets/portraits/rose-neutral.webp';
-import portrait156 from '../../assets/portraits/rowan-neutral.webp';
-import portrait157 from '../../assets/portraits/ruben-neutral.webp';
-import portrait158 from '../../assets/portraits/sabin-neutral.webp';
-import portrait159 from '../../assets/portraits/salt-peddler-neutral.webp';
-import portrait160 from '../../assets/portraits/shepherd-neutral.webp';
-import portrait161 from '../../assets/portraits/shipwright-neutral.webp';
-import portrait162 from '../../assets/portraits/suna-neutral.webp';
-import portrait163 from '../../assets/portraits/sunny-neutral.webp';
-import portrait164 from '../../assets/portraits/sylvie-determined.webp';
-import portrait165 from '../../assets/portraits/sylvie-gentle.webp';
-import portrait166 from '../../assets/portraits/sylvie-neutral.webp';
-import portrait167 from '../../assets/portraits/sylvie-sad.webp';
-import portrait168 from '../../assets/portraits/sylvie-surprised.webp';
-import portrait169 from '../../assets/portraits/tasha-neutral.webp';
-import portrait170 from '../../assets/portraits/teacher-neutral.webp';
-import portrait171 from '../../assets/portraits/ted-girl-neutral.webp';
-import portrait172 from '../../assets/portraits/ted-neutral.webp';
-import portrait173 from '../../assets/portraits/thomas-moved.webp';
-import portrait174 from '../../assets/portraits/thomas-neutral.webp';
-import portrait175 from '../../assets/portraits/tilda-neutral.webp';
-import portrait176 from '../../assets/portraits/tilly-neutral.webp';
-import portrait177 from '../../assets/portraits/tir-neutral.webp';
-import portrait178 from '../../assets/portraits/torben-neutral.webp';
-import portrait179 from '../../assets/portraits/tovi-neutral.webp';
-import portrait180 from '../../assets/portraits/trader-neutral.webp';
-import portrait181 from '../../assets/portraits/tully-neutral.webp';
-import portrait182 from '../../assets/portraits/vera-neutral.webp';
-import portrait183 from '../../assets/portraits/willy-neutral.webp';
-import portrait184 from '../../assets/portraits/window-boy-neutral.webp';
+import portrait41 from '../../assets/portraits/conrad-neutral.webp';
+import portrait42 from '../../assets/portraits/cyrus-exposed.webp';
+import portrait43 from '../../assets/portraits/cyrus-neutral.webp';
+import portrait44 from '../../assets/portraits/cyrus-weary.webp';
+import portrait45 from '../../assets/portraits/daisy-neutral.webp';
+import portrait46 from '../../assets/portraits/danny-neutral.webp';
+import portrait47 from '../../assets/portraits/danny-wife-neutral.webp';
+import portrait48 from '../../assets/portraits/daya-neutral.webp';
+import portrait49 from '../../assets/portraits/dayan-neutral.webp';
+import portrait50 from '../../assets/portraits/dirk-neutral.webp';
+import portrait51 from '../../assets/portraits/dora-neutral.webp';
+import portrait52 from '../../assets/portraits/doreen-neutral.webp';
+import portrait53 from '../../assets/portraits/dorn-neutral.webp';
+import portrait54 from '../../assets/portraits/dragon-excited.webp';
+import portrait55 from '../../assets/portraits/dragon-hungry.webp';
+import portrait56 from '../../assets/portraits/dragon-neutral.webp';
+import portrait57 from '../../assets/portraits/dragon-sad.webp';
+import portrait58 from '../../assets/portraits/dugan-neutral.webp';
+import portrait59 from '../../assets/portraits/eli-neutral.webp';
+import portrait60 from '../../assets/portraits/emma-neutral.webp';
+import portrait61 from '../../assets/portraits/evan-carver-neutral.webp';
+import portrait62 from '../../assets/portraits/evan-neutral.webp';
+import portrait63 from '../../assets/portraits/faro-neutral.webp';
+import portrait64 from '../../assets/portraits/finn-neutral.webp';
+import portrait65 from '../../assets/portraits/fisher-wife-neutral.webp';
+import portrait66 from '../../assets/portraits/flory-neutral.webp';
+import portrait67 from '../../assets/portraits/flory-sad.webp';
+import portrait68 from '../../assets/portraits/flory-surprised.webp';
+import portrait69 from '../../assets/portraits/garo-neutral.webp';
+import portrait70 from '../../assets/portraits/glenn-exposed.webp';
+import portrait71 from '../../assets/portraits/glenn-neutral.webp';
+import portrait72 from '../../assets/portraits/glenn-weary.webp';
+import portrait73 from '../../assets/portraits/goose-neutral.webp';
+import portrait74 from '../../assets/portraits/granny-ink-neutral.webp';
+import portrait75 from '../../assets/portraits/granny-ink-sad.webp';
+import portrait76 from '../../assets/portraits/granny-wa-neutral.webp';
+import portrait77 from '../../assets/portraits/greta-neutral.webp';
+import portrait78 from '../../assets/portraits/gunni-neutral.webp';
+import portrait79 from '../../assets/portraits/gus-neutral.webp';
+import portrait80 from '../../assets/portraits/haida-neutral.webp';
+import portrait81 from '../../assets/portraits/hailey-neutral.webp';
+import portrait82 from '../../assets/portraits/hank-neutral.webp';
+import portrait83 from '../../assets/portraits/hank-sad.webp';
+import portrait84 from '../../assets/portraits/hank-surprised.webp';
+import portrait85 from '../../assets/portraits/hannah-neutral.webp';
+import portrait86 from '../../assets/portraits/hannah-surprised.webp';
+import portrait87 from '../../assets/portraits/hawk-neutral.webp';
+import portrait88 from '../../assets/portraits/hilda-neutral.webp';
+import portrait89 from '../../assets/portraits/hilda-surprised.webp';
+import portrait90 from '../../assets/portraits/hugo-neutral.webp';
+import portrait91 from '../../assets/portraits/hunt-neutral.webp';
+import portrait92 from '../../assets/portraits/hunter-neutral.webp';
+import portrait93 from '../../assets/portraits/ida-neutral.webp';
+import portrait94 from '../../assets/portraits/ike-neutral.webp';
+import portrait95 from '../../assets/portraits/innkeeper-neutral.webp';
+import portrait96 from '../../assets/portraits/ivo-neutral.webp';
+import portrait97 from '../../assets/portraits/jamie-neutral.webp';
+import portrait98 from '../../assets/portraits/joan-neutral.webp';
+import portrait99 from '../../assets/portraits/jorn-neutral.webp';
+import portrait100 from '../../assets/portraits/king-dog-neutral.webp';
+import portrait101 from '../../assets/portraits/kole-neutral.webp';
+import portrait102 from '../../assets/portraits/kuno-neutral.webp';
+import portrait103 from '../../assets/portraits/leon-neutral.webp';
+import portrait104 from '../../assets/portraits/linnie-determined.webp';
+import portrait105 from '../../assets/portraits/linnie-neutral.webp';
+import portrait106 from '../../assets/portraits/linnie-sad.webp';
+import portrait107 from '../../assets/portraits/linnie-smile.webp';
+import portrait108 from '../../assets/portraits/lisa-neutral.webp';
+import portrait109 from '../../assets/portraits/liv-neutral.webp';
+import portrait110 from '../../assets/portraits/locke-neutral.webp';
+import portrait111 from '../../assets/portraits/luca-neutral.webp';
+import portrait112 from '../../assets/portraits/luca-smile.webp';
+import portrait113 from '../../assets/portraits/luca-worried.webp';
+import portrait114 from '../../assets/portraits/ludden-neutral.webp';
+import portrait115 from '../../assets/portraits/ludden-smile.webp';
+import portrait116 from '../../assets/portraits/ludden-worried.webp';
+import portrait117 from '../../assets/portraits/luyi-neutral.webp';
+import portrait118 from '../../assets/portraits/maggie-neutral.webp';
+import portrait119 from '../../assets/portraits/maggie-surprised.webp';
+import portrait120 from '../../assets/portraits/marin-neutral.webp';
+import portrait121 from '../../assets/portraits/martha-neutral.webp';
+import portrait122 from '../../assets/portraits/martin-neutral.webp';
+import portrait123 from '../../assets/portraits/martin-surprised.webp';
+import portrait124 from '../../assets/portraits/matty-neutral.webp';
+import portrait125 from '../../assets/portraits/matty-smile.webp';
+import portrait126 from '../../assets/portraits/matty-surprised.webp';
+import portrait127 from '../../assets/portraits/meg-neutral.webp';
+import portrait128 from '../../assets/portraits/milo-neutral.webp';
+import portrait129 from '../../assets/portraits/mira-neutral.webp';
+import portrait130 from '../../assets/portraits/mira-smile.webp';
+import portrait131 from '../../assets/portraits/molly-neutral.webp';
+import portrait132 from '../../assets/portraits/mori-neutral.webp';
+import portrait133 from '../../assets/portraits/ned-neutral.webp';
+import portrait134 from '../../assets/portraits/net-apprentice-neutral.webp';
+import portrait135 from '../../assets/portraits/niall-neutral.webp';
+import portrait136 from '../../assets/portraits/nina-neutral.webp';
+import portrait137 from '../../assets/portraits/nisha-neutral.webp';
+import portrait138 from '../../assets/portraits/norm-neutral.webp';
+import portrait139 from '../../assets/portraits/noya-neutral.webp';
+import portrait140 from '../../assets/portraits/ogg-neutral.webp';
+import portrait141 from '../../assets/portraits/old-courier-neutral.webp';
+import portrait142 from '../../assets/portraits/old-fisher-neutral.webp';
+import portrait143 from '../../assets/portraits/ollie-neutral.webp';
+import portrait144 from '../../assets/portraits/ona-neutral.webp';
+import portrait145 from '../../assets/portraits/orlo-neutral.webp';
+import portrait146 from '../../assets/portraits/otis-neutral.webp';
+import portrait147 from '../../assets/portraits/parker-neutral.webp';
+import portrait148 from '../../assets/portraits/pearl-neutral.webp';
+import portrait149 from '../../assets/portraits/peggy-neutral.webp';
+import portrait150 from '../../assets/portraits/pella-neutral.webp';
+import portrait151 from '../../assets/portraits/penny-neutral.webp';
+import portrait152 from '../../assets/portraits/perrin-neutral.webp';
+import portrait153 from '../../assets/portraits/perry-neutral.webp';
+import portrait154 from '../../assets/portraits/pip-neutral.webp';
+import portrait155 from '../../assets/portraits/quinn-neutral.webp';
+import portrait156 from '../../assets/portraits/rainer-neutral.webp';
+import portrait157 from '../../assets/portraits/raymond-neutral.webp';
+import portrait158 from '../../assets/portraits/raymond-smile.webp';
+import portrait159 from '../../assets/portraits/rose-gentle.webp';
+import portrait160 from '../../assets/portraits/rose-neutral.webp';
+import portrait161 from '../../assets/portraits/rowan-neutral.webp';
+import portrait162 from '../../assets/portraits/ruben-neutral.webp';
+import portrait163 from '../../assets/portraits/rupert-neutral.webp';
+import portrait164 from '../../assets/portraits/sabin-neutral.webp';
+import portrait165 from '../../assets/portraits/salt-peddler-neutral.webp';
+import portrait166 from '../../assets/portraits/shepherd-neutral.webp';
+import portrait167 from '../../assets/portraits/shipwright-neutral.webp';
+import portrait168 from '../../assets/portraits/simon-neutral.webp';
+import portrait169 from '../../assets/portraits/suna-neutral.webp';
+import portrait170 from '../../assets/portraits/sunny-neutral.webp';
+import portrait171 from '../../assets/portraits/sylvie-determined.webp';
+import portrait172 from '../../assets/portraits/sylvie-gentle.webp';
+import portrait173 from '../../assets/portraits/sylvie-neutral.webp';
+import portrait174 from '../../assets/portraits/sylvie-sad.webp';
+import portrait175 from '../../assets/portraits/sylvie-surprised.webp';
+import portrait176 from '../../assets/portraits/tasha-neutral.webp';
+import portrait177 from '../../assets/portraits/teacher-neutral.webp';
+import portrait178 from '../../assets/portraits/ted-girl-neutral.webp';
+import portrait179 from '../../assets/portraits/ted-neutral.webp';
+import portrait180 from '../../assets/portraits/thomas-moved.webp';
+import portrait181 from '../../assets/portraits/thomas-neutral.webp';
+import portrait182 from '../../assets/portraits/thorne-neutral.webp';
+import portrait183 from '../../assets/portraits/tilda-neutral.webp';
+import portrait184 from '../../assets/portraits/tilly-neutral.webp';
+import portrait185 from '../../assets/portraits/tir-neutral.webp';
+import portrait186 from '../../assets/portraits/took-neutral.webp';
+import portrait187 from '../../assets/portraits/torben-neutral.webp';
+import portrait188 from '../../assets/portraits/tovi-neutral.webp';
+import portrait189 from '../../assets/portraits/trader-neutral.webp';
+import portrait190 from '../../assets/portraits/tully-neutral.webp';
+import portrait191 from '../../assets/portraits/vera-neutral.webp';
+import portrait192 from '../../assets/portraits/walter-neutral.webp';
+import portrait193 from '../../assets/portraits/willy-neutral.webp';
+import portrait194 from '../../assets/portraits/window-boy-neutral.webp';
 import backdrop0 from '../../assets/battle/chime-watch.webp';
 import backdrop1 from '../../assets/battle/crossroads-inn.webp';
 import backdrop2 from '../../assets/battle/east-bridge.webp';
@@ -651,277 +661,301 @@ import npc89 from '../../assets/map/npc-cobbler.webp';
 import npc90 from '../../assets/map/npc-conner-back.webp';
 import npc91 from '../../assets/map/npc-conner-side.webp';
 import npc92 from '../../assets/map/npc-conner.webp';
-import npc93 from '../../assets/map/npc-cyrus-back.webp';
-import npc94 from '../../assets/map/npc-cyrus-side.webp';
-import npc95 from '../../assets/map/npc-cyrus.webp';
-import npc96 from '../../assets/map/npc-daisy-back.webp';
-import npc97 from '../../assets/map/npc-daisy-side.webp';
-import npc98 from '../../assets/map/npc-daisy.webp';
-import npc99 from '../../assets/map/npc-danny-back.webp';
-import npc100 from '../../assets/map/npc-danny-side.webp';
-import npc101 from '../../assets/map/npc-danny.webp';
-import npc102 from '../../assets/map/npc-dayan-back.webp';
-import npc103 from '../../assets/map/npc-dayan-side.webp';
-import npc104 from '../../assets/map/npc-dayan.webp';
-import npc105 from '../../assets/map/npc-dirk-back.webp';
-import npc106 from '../../assets/map/npc-dirk-side.webp';
-import npc107 from '../../assets/map/npc-dirk.webp';
-import npc108 from '../../assets/map/npc-dora-back.webp';
-import npc109 from '../../assets/map/npc-dora-side.webp';
-import npc110 from '../../assets/map/npc-dora.webp';
-import npc111 from '../../assets/map/npc-doreen-back.webp';
-import npc112 from '../../assets/map/npc-doreen-side.webp';
-import npc113 from '../../assets/map/npc-doreen.webp';
-import npc114 from '../../assets/map/npc-dorn-back.webp';
-import npc115 from '../../assets/map/npc-dorn-side.webp';
-import npc116 from '../../assets/map/npc-dorn.webp';
-import npc117 from '../../assets/map/npc-dugan-back.webp';
-import npc118 from '../../assets/map/npc-dugan-side.webp';
-import npc119 from '../../assets/map/npc-dugan.webp';
-import npc120 from '../../assets/map/npc-emma-back.webp';
-import npc121 from '../../assets/map/npc-emma-side.webp';
-import npc122 from '../../assets/map/npc-emma.webp';
-import npc123 from '../../assets/map/npc-evan-carver-back.webp';
-import npc124 from '../../assets/map/npc-evan-carver-side.webp';
-import npc125 from '../../assets/map/npc-evan-carver.webp';
-import npc126 from '../../assets/map/npc-faro-back.webp';
-import npc127 from '../../assets/map/npc-faro-side.webp';
-import npc128 from '../../assets/map/npc-faro.webp';
-import npc129 from '../../assets/map/npc-finn-back.webp';
-import npc130 from '../../assets/map/npc-finn-side.webp';
-import npc131 from '../../assets/map/npc-finn.webp';
-import npc132 from '../../assets/map/npc-flory-back.webp';
-import npc133 from '../../assets/map/npc-flory-side.webp';
-import npc134 from '../../assets/map/npc-flory.webp';
-import npc135 from '../../assets/map/npc-garo-back.webp';
-import npc136 from '../../assets/map/npc-garo-side.webp';
-import npc137 from '../../assets/map/npc-garo.webp';
-import npc138 from '../../assets/map/npc-glenn-back.webp';
-import npc139 from '../../assets/map/npc-glenn-side.webp';
-import npc140 from '../../assets/map/npc-glenn.webp';
-import npc141 from '../../assets/map/npc-goose-back.webp';
-import npc142 from '../../assets/map/npc-goose-side.webp';
-import npc143 from '../../assets/map/npc-goose.webp';
-import npc144 from '../../assets/map/npc-granny-ink-back.webp';
-import npc145 from '../../assets/map/npc-granny-ink-side.webp';
-import npc146 from '../../assets/map/npc-granny-ink.webp';
-import npc147 from '../../assets/map/npc-granny-wa-back.webp';
-import npc148 from '../../assets/map/npc-granny-wa-side.webp';
-import npc149 from '../../assets/map/npc-granny-wa.webp';
-import npc150 from '../../assets/map/npc-greta-back.webp';
-import npc151 from '../../assets/map/npc-greta-side.webp';
-import npc152 from '../../assets/map/npc-greta.webp';
-import npc153 from '../../assets/map/npc-gunni-back.webp';
-import npc154 from '../../assets/map/npc-gunni-side.webp';
-import npc155 from '../../assets/map/npc-gunni.webp';
-import npc156 from '../../assets/map/npc-gus-back.webp';
-import npc157 from '../../assets/map/npc-gus-side.webp';
-import npc158 from '../../assets/map/npc-gus.webp';
-import npc159 from '../../assets/map/npc-haida-back.webp';
-import npc160 from '../../assets/map/npc-haida-side.webp';
-import npc161 from '../../assets/map/npc-haida.webp';
-import npc162 from '../../assets/map/npc-hank-back.webp';
-import npc163 from '../../assets/map/npc-hank-side.webp';
-import npc164 from '../../assets/map/npc-hank.webp';
-import npc165 from '../../assets/map/npc-hannah-back.webp';
-import npc166 from '../../assets/map/npc-hannah-side.webp';
-import npc167 from '../../assets/map/npc-hannah.webp';
-import npc168 from '../../assets/map/npc-hawk-back.webp';
-import npc169 from '../../assets/map/npc-hawk-side.webp';
-import npc170 from '../../assets/map/npc-hawk.webp';
-import npc171 from '../../assets/map/npc-hilda-back.webp';
-import npc172 from '../../assets/map/npc-hilda-side.webp';
-import npc173 from '../../assets/map/npc-hilda.webp';
-import npc174 from '../../assets/map/npc-hugo-back.webp';
-import npc175 from '../../assets/map/npc-hugo-side.webp';
-import npc176 from '../../assets/map/npc-hugo.webp';
-import npc177 from '../../assets/map/npc-hunt-back.webp';
-import npc178 from '../../assets/map/npc-hunt-side.webp';
-import npc179 from '../../assets/map/npc-hunt.webp';
-import npc180 from '../../assets/map/npc-hunter-back.webp';
-import npc181 from '../../assets/map/npc-hunter-side.webp';
-import npc182 from '../../assets/map/npc-hunter.webp';
-import npc183 from '../../assets/map/npc-ida-back.webp';
-import npc184 from '../../assets/map/npc-ida-side.webp';
-import npc185 from '../../assets/map/npc-ida.webp';
-import npc186 from '../../assets/map/npc-ike-back.webp';
-import npc187 from '../../assets/map/npc-ike-side.webp';
-import npc188 from '../../assets/map/npc-ike.webp';
-import npc189 from '../../assets/map/npc-innkeeper-back.webp';
-import npc190 from '../../assets/map/npc-innkeeper-side.webp';
-import npc191 from '../../assets/map/npc-innkeeper.webp';
-import npc192 from '../../assets/map/npc-ivo-back.webp';
-import npc193 from '../../assets/map/npc-ivo-side.webp';
-import npc194 from '../../assets/map/npc-ivo.webp';
-import npc195 from '../../assets/map/npc-jamie-back.webp';
-import npc196 from '../../assets/map/npc-jamie-side.webp';
-import npc197 from '../../assets/map/npc-jamie.webp';
-import npc198 from '../../assets/map/npc-joan-back.webp';
-import npc199 from '../../assets/map/npc-joan-side.webp';
-import npc200 from '../../assets/map/npc-joan.webp';
-import npc201 from '../../assets/map/npc-king-dog-back.webp';
-import npc202 from '../../assets/map/npc-king-dog-rest.webp';
-import npc203 from '../../assets/map/npc-king-dog-side.webp';
-import npc204 from '../../assets/map/npc-king-dog.webp';
-import npc205 from '../../assets/map/npc-kole-back.webp';
-import npc206 from '../../assets/map/npc-kole-side.webp';
-import npc207 from '../../assets/map/npc-kole.webp';
-import npc208 from '../../assets/map/npc-kuno-back.webp';
-import npc209 from '../../assets/map/npc-kuno-side.webp';
-import npc210 from '../../assets/map/npc-kuno.webp';
-import npc211 from '../../assets/map/npc-linnie-back.webp';
-import npc212 from '../../assets/map/npc-linnie-side.webp';
-import npc213 from '../../assets/map/npc-linnie.webp';
-import npc214 from '../../assets/map/npc-liv-back.webp';
-import npc215 from '../../assets/map/npc-liv-side.webp';
-import npc216 from '../../assets/map/npc-liv.webp';
-import npc217 from '../../assets/map/npc-locke-back.webp';
-import npc218 from '../../assets/map/npc-locke-side.webp';
-import npc219 from '../../assets/map/npc-locke.webp';
-import npc220 from '../../assets/map/npc-luca-back.webp';
-import npc221 from '../../assets/map/npc-luca-side.webp';
-import npc222 from '../../assets/map/npc-luca.webp';
-import npc223 from '../../assets/map/npc-ludden-back.webp';
-import npc224 from '../../assets/map/npc-ludden-side.webp';
-import npc225 from '../../assets/map/npc-ludden.webp';
-import npc226 from '../../assets/map/npc-luyi-back.webp';
-import npc227 from '../../assets/map/npc-luyi-side.webp';
-import npc228 from '../../assets/map/npc-luyi.webp';
-import npc229 from '../../assets/map/npc-maggie-back.webp';
-import npc230 from '../../assets/map/npc-maggie-side.webp';
-import npc231 from '../../assets/map/npc-maggie.webp';
-import npc232 from '../../assets/map/npc-marin-back.webp';
-import npc233 from '../../assets/map/npc-marin-side.webp';
-import npc234 from '../../assets/map/npc-marin.webp';
-import npc235 from '../../assets/map/npc-martha-back.webp';
-import npc236 from '../../assets/map/npc-martha-side.webp';
-import npc237 from '../../assets/map/npc-martha.webp';
-import npc238 from '../../assets/map/npc-martin-back.webp';
-import npc239 from '../../assets/map/npc-martin-side.webp';
-import npc240 from '../../assets/map/npc-martin.webp';
-import npc241 from '../../assets/map/npc-matty-back.webp';
-import npc242 from '../../assets/map/npc-matty-side.webp';
-import npc243 from '../../assets/map/npc-matty.webp';
-import npc244 from '../../assets/map/npc-milo-back.webp';
-import npc245 from '../../assets/map/npc-milo-side.webp';
-import npc246 from '../../assets/map/npc-milo.webp';
-import npc247 from '../../assets/map/npc-mira-back.webp';
-import npc248 from '../../assets/map/npc-mira-side.webp';
-import npc249 from '../../assets/map/npc-mira.webp';
-import npc250 from '../../assets/map/npc-molly-back.webp';
-import npc251 from '../../assets/map/npc-molly-side.webp';
-import npc252 from '../../assets/map/npc-molly.webp';
-import npc253 from '../../assets/map/npc-mori-back.webp';
-import npc254 from '../../assets/map/npc-mori-side.webp';
-import npc255 from '../../assets/map/npc-mori.webp';
-import npc256 from '../../assets/map/npc-ned-back.webp';
-import npc257 from '../../assets/map/npc-ned-side.webp';
-import npc258 from '../../assets/map/npc-ned.webp';
-import npc259 from '../../assets/map/npc-nina-back.webp';
-import npc260 from '../../assets/map/npc-nina-side.webp';
-import npc261 from '../../assets/map/npc-nina.webp';
-import npc262 from '../../assets/map/npc-nisha-back.webp';
-import npc263 from '../../assets/map/npc-nisha-side.webp';
-import npc264 from '../../assets/map/npc-nisha.webp';
-import npc265 from '../../assets/map/npc-norm-back.webp';
-import npc266 from '../../assets/map/npc-norm-side.webp';
-import npc267 from '../../assets/map/npc-norm.webp';
-import npc268 from '../../assets/map/npc-old-courier-back.webp';
-import npc269 from '../../assets/map/npc-old-courier-side.webp';
-import npc270 from '../../assets/map/npc-old-courier.webp';
-import npc271 from '../../assets/map/npc-old-fisher-back.webp';
-import npc272 from '../../assets/map/npc-old-fisher-side.webp';
-import npc273 from '../../assets/map/npc-old-fisher.webp';
-import npc274 from '../../assets/map/npc-ona-back.webp';
-import npc275 from '../../assets/map/npc-ona-side.webp';
-import npc276 from '../../assets/map/npc-ona.webp';
-import npc277 from '../../assets/map/npc-orlo-back.webp';
-import npc278 from '../../assets/map/npc-orlo-side.webp';
-import npc279 from '../../assets/map/npc-orlo.webp';
-import npc280 from '../../assets/map/npc-otis-back.webp';
-import npc281 from '../../assets/map/npc-otis-side.webp';
-import npc282 from '../../assets/map/npc-otis.webp';
-import npc283 from '../../assets/map/npc-pearl-back.webp';
-import npc284 from '../../assets/map/npc-pearl-side.webp';
-import npc285 from '../../assets/map/npc-pearl.webp';
-import npc286 from '../../assets/map/npc-peggy-back.webp';
-import npc287 from '../../assets/map/npc-peggy-side.webp';
-import npc288 from '../../assets/map/npc-peggy.webp';
-import npc289 from '../../assets/map/npc-pella-back.webp';
-import npc290 from '../../assets/map/npc-pella-side.webp';
-import npc291 from '../../assets/map/npc-pella.webp';
-import npc292 from '../../assets/map/npc-penny-back.webp';
-import npc293 from '../../assets/map/npc-penny-side.webp';
-import npc294 from '../../assets/map/npc-penny.webp';
-import npc295 from '../../assets/map/npc-pip-back.webp';
-import npc296 from '../../assets/map/npc-pip-side.webp';
-import npc297 from '../../assets/map/npc-pip.webp';
-import npc298 from '../../assets/map/npc-quinn-back.webp';
-import npc299 from '../../assets/map/npc-quinn-side.webp';
-import npc300 from '../../assets/map/npc-quinn.webp';
-import npc301 from '../../assets/map/npc-raymond-back.webp';
-import npc302 from '../../assets/map/npc-raymond-side.webp';
-import npc303 from '../../assets/map/npc-raymond.webp';
-import npc304 from '../../assets/map/npc-rose-back.webp';
-import npc305 from '../../assets/map/npc-rose-side.webp';
-import npc306 from '../../assets/map/npc-rose.webp';
-import npc307 from '../../assets/map/npc-rowan-back.webp';
-import npc308 from '../../assets/map/npc-rowan-side.webp';
-import npc309 from '../../assets/map/npc-rowan.webp';
-import npc310 from '../../assets/map/npc-ruben-back.webp';
-import npc311 from '../../assets/map/npc-ruben-side.webp';
-import npc312 from '../../assets/map/npc-ruben.webp';
-import npc313 from '../../assets/map/npc-sabin-back.webp';
-import npc314 from '../../assets/map/npc-sabin-side.webp';
-import npc315 from '../../assets/map/npc-sabin.webp';
-import npc316 from '../../assets/map/npc-salt-peddler-back.webp';
-import npc317 from '../../assets/map/npc-salt-peddler-side.webp';
-import npc318 from '../../assets/map/npc-salt-peddler.webp';
-import npc319 from '../../assets/map/npc-shepherd-back.webp';
-import npc320 from '../../assets/map/npc-shepherd-side.webp';
-import npc321 from '../../assets/map/npc-shepherd.webp';
-import npc322 from '../../assets/map/npc-shipwright-back.webp';
-import npc323 from '../../assets/map/npc-shipwright-side.webp';
-import npc324 from '../../assets/map/npc-shipwright.webp';
-import npc325 from '../../assets/map/npc-suna-back.webp';
-import npc326 from '../../assets/map/npc-suna-side.webp';
-import npc327 from '../../assets/map/npc-suna.webp';
-import npc328 from '../../assets/map/npc-sunny-back.webp';
-import npc329 from '../../assets/map/npc-sunny-side.webp';
-import npc330 from '../../assets/map/npc-sunny.webp';
-import npc331 from '../../assets/map/npc-tasha-back.webp';
-import npc332 from '../../assets/map/npc-tasha-side.webp';
-import npc333 from '../../assets/map/npc-tasha.webp';
-import npc334 from '../../assets/map/npc-teacher-back.webp';
-import npc335 from '../../assets/map/npc-teacher-side.webp';
-import npc336 from '../../assets/map/npc-teacher.webp';
-import npc337 from '../../assets/map/npc-thomas-back.webp';
-import npc338 from '../../assets/map/npc-thomas-side.webp';
-import npc339 from '../../assets/map/npc-thomas.webp';
-import npc340 from '../../assets/map/npc-tilda-back.webp';
-import npc341 from '../../assets/map/npc-tilda-side.webp';
-import npc342 from '../../assets/map/npc-tilda.webp';
-import npc343 from '../../assets/map/npc-tilly-back.webp';
-import npc344 from '../../assets/map/npc-tilly-side.webp';
-import npc345 from '../../assets/map/npc-tilly.webp';
-import npc346 from '../../assets/map/npc-tir-back.webp';
-import npc347 from '../../assets/map/npc-tir-side.webp';
-import npc348 from '../../assets/map/npc-tir.webp';
-import npc349 from '../../assets/map/npc-torben-back.webp';
-import npc350 from '../../assets/map/npc-torben-side.webp';
-import npc351 from '../../assets/map/npc-torben.webp';
-import npc352 from '../../assets/map/npc-tovi-back.webp';
-import npc353 from '../../assets/map/npc-tovi-side.webp';
-import npc354 from '../../assets/map/npc-tovi.webp';
-import npc355 from '../../assets/map/npc-vera-back.webp';
-import npc356 from '../../assets/map/npc-vera-side.webp';
-import npc357 from '../../assets/map/npc-vera.webp';
-import npc358 from '../../assets/map/npc-willy-back.webp';
-import npc359 from '../../assets/map/npc-willy-side.webp';
-import npc360 from '../../assets/map/npc-willy.webp';
-import npc361 from '../../assets/map/npc-window-boy-back.webp';
-import npc362 from '../../assets/map/npc-window-boy-side.webp';
-import npc363 from '../../assets/map/npc-window-boy.webp';
+import npc93 from '../../assets/map/npc-conrad-back.webp';
+import npc94 from '../../assets/map/npc-conrad-side.webp';
+import npc95 from '../../assets/map/npc-conrad.webp';
+import npc96 from '../../assets/map/npc-cyrus-back.webp';
+import npc97 from '../../assets/map/npc-cyrus-side.webp';
+import npc98 from '../../assets/map/npc-cyrus.webp';
+import npc99 from '../../assets/map/npc-daisy-back.webp';
+import npc100 from '../../assets/map/npc-daisy-side.webp';
+import npc101 from '../../assets/map/npc-daisy.webp';
+import npc102 from '../../assets/map/npc-danny-back.webp';
+import npc103 from '../../assets/map/npc-danny-side.webp';
+import npc104 from '../../assets/map/npc-danny.webp';
+import npc105 from '../../assets/map/npc-dayan-back.webp';
+import npc106 from '../../assets/map/npc-dayan-side.webp';
+import npc107 from '../../assets/map/npc-dayan.webp';
+import npc108 from '../../assets/map/npc-dirk-back.webp';
+import npc109 from '../../assets/map/npc-dirk-side.webp';
+import npc110 from '../../assets/map/npc-dirk.webp';
+import npc111 from '../../assets/map/npc-dora-back.webp';
+import npc112 from '../../assets/map/npc-dora-side.webp';
+import npc113 from '../../assets/map/npc-dora.webp';
+import npc114 from '../../assets/map/npc-doreen-back.webp';
+import npc115 from '../../assets/map/npc-doreen-side.webp';
+import npc116 from '../../assets/map/npc-doreen.webp';
+import npc117 from '../../assets/map/npc-dorn-back.webp';
+import npc118 from '../../assets/map/npc-dorn-side.webp';
+import npc119 from '../../assets/map/npc-dorn.webp';
+import npc120 from '../../assets/map/npc-dugan-back.webp';
+import npc121 from '../../assets/map/npc-dugan-side.webp';
+import npc122 from '../../assets/map/npc-dugan.webp';
+import npc123 from '../../assets/map/npc-emma-back.webp';
+import npc124 from '../../assets/map/npc-emma-side.webp';
+import npc125 from '../../assets/map/npc-emma.webp';
+import npc126 from '../../assets/map/npc-evan-carver-back.webp';
+import npc127 from '../../assets/map/npc-evan-carver-side.webp';
+import npc128 from '../../assets/map/npc-evan-carver.webp';
+import npc129 from '../../assets/map/npc-faro-back.webp';
+import npc130 from '../../assets/map/npc-faro-side.webp';
+import npc131 from '../../assets/map/npc-faro.webp';
+import npc132 from '../../assets/map/npc-finn-back.webp';
+import npc133 from '../../assets/map/npc-finn-side.webp';
+import npc134 from '../../assets/map/npc-finn.webp';
+import npc135 from '../../assets/map/npc-flory-back.webp';
+import npc136 from '../../assets/map/npc-flory-side.webp';
+import npc137 from '../../assets/map/npc-flory.webp';
+import npc138 from '../../assets/map/npc-garo-back.webp';
+import npc139 from '../../assets/map/npc-garo-side.webp';
+import npc140 from '../../assets/map/npc-garo.webp';
+import npc141 from '../../assets/map/npc-glenn-back.webp';
+import npc142 from '../../assets/map/npc-glenn-side.webp';
+import npc143 from '../../assets/map/npc-glenn.webp';
+import npc144 from '../../assets/map/npc-goose-back.webp';
+import npc145 from '../../assets/map/npc-goose-side.webp';
+import npc146 from '../../assets/map/npc-goose.webp';
+import npc147 from '../../assets/map/npc-granny-ink-back.webp';
+import npc148 from '../../assets/map/npc-granny-ink-side.webp';
+import npc149 from '../../assets/map/npc-granny-ink.webp';
+import npc150 from '../../assets/map/npc-granny-wa-back.webp';
+import npc151 from '../../assets/map/npc-granny-wa-side.webp';
+import npc152 from '../../assets/map/npc-granny-wa.webp';
+import npc153 from '../../assets/map/npc-greta-back.webp';
+import npc154 from '../../assets/map/npc-greta-side.webp';
+import npc155 from '../../assets/map/npc-greta.webp';
+import npc156 from '../../assets/map/npc-gunni-back.webp';
+import npc157 from '../../assets/map/npc-gunni-side.webp';
+import npc158 from '../../assets/map/npc-gunni.webp';
+import npc159 from '../../assets/map/npc-gus-back.webp';
+import npc160 from '../../assets/map/npc-gus-side.webp';
+import npc161 from '../../assets/map/npc-gus.webp';
+import npc162 from '../../assets/map/npc-haida-back.webp';
+import npc163 from '../../assets/map/npc-haida-side.webp';
+import npc164 from '../../assets/map/npc-haida.webp';
+import npc165 from '../../assets/map/npc-hank-back.webp';
+import npc166 from '../../assets/map/npc-hank-side.webp';
+import npc167 from '../../assets/map/npc-hank.webp';
+import npc168 from '../../assets/map/npc-hannah-back.webp';
+import npc169 from '../../assets/map/npc-hannah-side.webp';
+import npc170 from '../../assets/map/npc-hannah.webp';
+import npc171 from '../../assets/map/npc-hawk-back.webp';
+import npc172 from '../../assets/map/npc-hawk-side.webp';
+import npc173 from '../../assets/map/npc-hawk.webp';
+import npc174 from '../../assets/map/npc-hilda-back.webp';
+import npc175 from '../../assets/map/npc-hilda-side.webp';
+import npc176 from '../../assets/map/npc-hilda.webp';
+import npc177 from '../../assets/map/npc-hugo-back.webp';
+import npc178 from '../../assets/map/npc-hugo-side.webp';
+import npc179 from '../../assets/map/npc-hugo.webp';
+import npc180 from '../../assets/map/npc-hunt-back.webp';
+import npc181 from '../../assets/map/npc-hunt-side.webp';
+import npc182 from '../../assets/map/npc-hunt.webp';
+import npc183 from '../../assets/map/npc-hunter-back.webp';
+import npc184 from '../../assets/map/npc-hunter-side.webp';
+import npc185 from '../../assets/map/npc-hunter.webp';
+import npc186 from '../../assets/map/npc-ida-back.webp';
+import npc187 from '../../assets/map/npc-ida-side.webp';
+import npc188 from '../../assets/map/npc-ida.webp';
+import npc189 from '../../assets/map/npc-ike-back.webp';
+import npc190 from '../../assets/map/npc-ike-side.webp';
+import npc191 from '../../assets/map/npc-ike.webp';
+import npc192 from '../../assets/map/npc-innkeeper-back.webp';
+import npc193 from '../../assets/map/npc-innkeeper-side.webp';
+import npc194 from '../../assets/map/npc-innkeeper.webp';
+import npc195 from '../../assets/map/npc-ivo-back.webp';
+import npc196 from '../../assets/map/npc-ivo-side.webp';
+import npc197 from '../../assets/map/npc-ivo.webp';
+import npc198 from '../../assets/map/npc-jamie-back.webp';
+import npc199 from '../../assets/map/npc-jamie-side.webp';
+import npc200 from '../../assets/map/npc-jamie.webp';
+import npc201 from '../../assets/map/npc-joan-back.webp';
+import npc202 from '../../assets/map/npc-joan-side.webp';
+import npc203 from '../../assets/map/npc-joan.webp';
+import npc204 from '../../assets/map/npc-king-dog-back.webp';
+import npc205 from '../../assets/map/npc-king-dog-rest.webp';
+import npc206 from '../../assets/map/npc-king-dog-side.webp';
+import npc207 from '../../assets/map/npc-king-dog.webp';
+import npc208 from '../../assets/map/npc-kole-back.webp';
+import npc209 from '../../assets/map/npc-kole-side.webp';
+import npc210 from '../../assets/map/npc-kole.webp';
+import npc211 from '../../assets/map/npc-kuno-back.webp';
+import npc212 from '../../assets/map/npc-kuno-side.webp';
+import npc213 from '../../assets/map/npc-kuno.webp';
+import npc214 from '../../assets/map/npc-linnie-back.webp';
+import npc215 from '../../assets/map/npc-linnie-side.webp';
+import npc216 from '../../assets/map/npc-linnie.webp';
+import npc217 from '../../assets/map/npc-liv-back.webp';
+import npc218 from '../../assets/map/npc-liv-side.webp';
+import npc219 from '../../assets/map/npc-liv.webp';
+import npc220 from '../../assets/map/npc-locke-back.webp';
+import npc221 from '../../assets/map/npc-locke-side.webp';
+import npc222 from '../../assets/map/npc-locke.webp';
+import npc223 from '../../assets/map/npc-luca-back.webp';
+import npc224 from '../../assets/map/npc-luca-side.webp';
+import npc225 from '../../assets/map/npc-luca.webp';
+import npc226 from '../../assets/map/npc-ludden-back.webp';
+import npc227 from '../../assets/map/npc-ludden-side.webp';
+import npc228 from '../../assets/map/npc-ludden.webp';
+import npc229 from '../../assets/map/npc-luyi-back.webp';
+import npc230 from '../../assets/map/npc-luyi-side.webp';
+import npc231 from '../../assets/map/npc-luyi.webp';
+import npc232 from '../../assets/map/npc-maggie-back.webp';
+import npc233 from '../../assets/map/npc-maggie-side.webp';
+import npc234 from '../../assets/map/npc-maggie.webp';
+import npc235 from '../../assets/map/npc-marin-back.webp';
+import npc236 from '../../assets/map/npc-marin-side.webp';
+import npc237 from '../../assets/map/npc-marin.webp';
+import npc238 from '../../assets/map/npc-martha-back.webp';
+import npc239 from '../../assets/map/npc-martha-side.webp';
+import npc240 from '../../assets/map/npc-martha.webp';
+import npc241 from '../../assets/map/npc-martin-back.webp';
+import npc242 from '../../assets/map/npc-martin-side.webp';
+import npc243 from '../../assets/map/npc-martin.webp';
+import npc244 from '../../assets/map/npc-matty-back.webp';
+import npc245 from '../../assets/map/npc-matty-side.webp';
+import npc246 from '../../assets/map/npc-matty.webp';
+import npc247 from '../../assets/map/npc-milo-back.webp';
+import npc248 from '../../assets/map/npc-milo-side.webp';
+import npc249 from '../../assets/map/npc-milo.webp';
+import npc250 from '../../assets/map/npc-mira-back.webp';
+import npc251 from '../../assets/map/npc-mira-side.webp';
+import npc252 from '../../assets/map/npc-mira.webp';
+import npc253 from '../../assets/map/npc-molly-back.webp';
+import npc254 from '../../assets/map/npc-molly-side.webp';
+import npc255 from '../../assets/map/npc-molly.webp';
+import npc256 from '../../assets/map/npc-mori-back.webp';
+import npc257 from '../../assets/map/npc-mori-side.webp';
+import npc258 from '../../assets/map/npc-mori.webp';
+import npc259 from '../../assets/map/npc-ned-back.webp';
+import npc260 from '../../assets/map/npc-ned-side.webp';
+import npc261 from '../../assets/map/npc-ned.webp';
+import npc262 from '../../assets/map/npc-nina-back.webp';
+import npc263 from '../../assets/map/npc-nina-side.webp';
+import npc264 from '../../assets/map/npc-nina.webp';
+import npc265 from '../../assets/map/npc-nisha-back.webp';
+import npc266 from '../../assets/map/npc-nisha-side.webp';
+import npc267 from '../../assets/map/npc-nisha.webp';
+import npc268 from '../../assets/map/npc-norm-back.webp';
+import npc269 from '../../assets/map/npc-norm-side.webp';
+import npc270 from '../../assets/map/npc-norm.webp';
+import npc271 from '../../assets/map/npc-old-courier-back.webp';
+import npc272 from '../../assets/map/npc-old-courier-side.webp';
+import npc273 from '../../assets/map/npc-old-courier.webp';
+import npc274 from '../../assets/map/npc-old-fisher-back.webp';
+import npc275 from '../../assets/map/npc-old-fisher-side.webp';
+import npc276 from '../../assets/map/npc-old-fisher.webp';
+import npc277 from '../../assets/map/npc-ona-back.webp';
+import npc278 from '../../assets/map/npc-ona-side.webp';
+import npc279 from '../../assets/map/npc-ona.webp';
+import npc280 from '../../assets/map/npc-orlo-back.webp';
+import npc281 from '../../assets/map/npc-orlo-side.webp';
+import npc282 from '../../assets/map/npc-orlo.webp';
+import npc283 from '../../assets/map/npc-otis-back.webp';
+import npc284 from '../../assets/map/npc-otis-side.webp';
+import npc285 from '../../assets/map/npc-otis.webp';
+import npc286 from '../../assets/map/npc-parker-back.webp';
+import npc287 from '../../assets/map/npc-parker-side.webp';
+import npc288 from '../../assets/map/npc-parker.webp';
+import npc289 from '../../assets/map/npc-pearl-back.webp';
+import npc290 from '../../assets/map/npc-pearl-side.webp';
+import npc291 from '../../assets/map/npc-pearl.webp';
+import npc292 from '../../assets/map/npc-peggy-back.webp';
+import npc293 from '../../assets/map/npc-peggy-side.webp';
+import npc294 from '../../assets/map/npc-peggy.webp';
+import npc295 from '../../assets/map/npc-pella-back.webp';
+import npc296 from '../../assets/map/npc-pella-side.webp';
+import npc297 from '../../assets/map/npc-pella.webp';
+import npc298 from '../../assets/map/npc-penny-back.webp';
+import npc299 from '../../assets/map/npc-penny-side.webp';
+import npc300 from '../../assets/map/npc-penny.webp';
+import npc301 from '../../assets/map/npc-perry-back.webp';
+import npc302 from '../../assets/map/npc-perry-side.webp';
+import npc303 from '../../assets/map/npc-perry.webp';
+import npc304 from '../../assets/map/npc-pip-back.webp';
+import npc305 from '../../assets/map/npc-pip-side.webp';
+import npc306 from '../../assets/map/npc-pip.webp';
+import npc307 from '../../assets/map/npc-quinn-back.webp';
+import npc308 from '../../assets/map/npc-quinn-side.webp';
+import npc309 from '../../assets/map/npc-quinn.webp';
+import npc310 from '../../assets/map/npc-raymond-back.webp';
+import npc311 from '../../assets/map/npc-raymond-side.webp';
+import npc312 from '../../assets/map/npc-raymond.webp';
+import npc313 from '../../assets/map/npc-rose-back.webp';
+import npc314 from '../../assets/map/npc-rose-side.webp';
+import npc315 from '../../assets/map/npc-rose.webp';
+import npc316 from '../../assets/map/npc-rowan-back.webp';
+import npc317 from '../../assets/map/npc-rowan-side.webp';
+import npc318 from '../../assets/map/npc-rowan.webp';
+import npc319 from '../../assets/map/npc-ruben-back.webp';
+import npc320 from '../../assets/map/npc-ruben-side.webp';
+import npc321 from '../../assets/map/npc-ruben.webp';
+import npc322 from '../../assets/map/npc-rupert-back.webp';
+import npc323 from '../../assets/map/npc-rupert-side.webp';
+import npc324 from '../../assets/map/npc-rupert.webp';
+import npc325 from '../../assets/map/npc-sabin-back.webp';
+import npc326 from '../../assets/map/npc-sabin-side.webp';
+import npc327 from '../../assets/map/npc-sabin.webp';
+import npc328 from '../../assets/map/npc-salt-peddler-back.webp';
+import npc329 from '../../assets/map/npc-salt-peddler-side.webp';
+import npc330 from '../../assets/map/npc-salt-peddler.webp';
+import npc331 from '../../assets/map/npc-shepherd-back.webp';
+import npc332 from '../../assets/map/npc-shepherd-side.webp';
+import npc333 from '../../assets/map/npc-shepherd.webp';
+import npc334 from '../../assets/map/npc-shipwright-back.webp';
+import npc335 from '../../assets/map/npc-shipwright-side.webp';
+import npc336 from '../../assets/map/npc-shipwright.webp';
+import npc337 from '../../assets/map/npc-simon-back.webp';
+import npc338 from '../../assets/map/npc-simon-side.webp';
+import npc339 from '../../assets/map/npc-simon.webp';
+import npc340 from '../../assets/map/npc-suna-back.webp';
+import npc341 from '../../assets/map/npc-suna-side.webp';
+import npc342 from '../../assets/map/npc-suna.webp';
+import npc343 from '../../assets/map/npc-sunny-back.webp';
+import npc344 from '../../assets/map/npc-sunny-side.webp';
+import npc345 from '../../assets/map/npc-sunny.webp';
+import npc346 from '../../assets/map/npc-tasha-back.webp';
+import npc347 from '../../assets/map/npc-tasha-side.webp';
+import npc348 from '../../assets/map/npc-tasha.webp';
+import npc349 from '../../assets/map/npc-teacher-back.webp';
+import npc350 from '../../assets/map/npc-teacher-side.webp';
+import npc351 from '../../assets/map/npc-teacher.webp';
+import npc352 from '../../assets/map/npc-thomas-back.webp';
+import npc353 from '../../assets/map/npc-thomas-side.webp';
+import npc354 from '../../assets/map/npc-thomas.webp';
+import npc355 from '../../assets/map/npc-thorne-back.webp';
+import npc356 from '../../assets/map/npc-thorne-side.webp';
+import npc357 from '../../assets/map/npc-thorne.webp';
+import npc358 from '../../assets/map/npc-tilda-back.webp';
+import npc359 from '../../assets/map/npc-tilda-side.webp';
+import npc360 from '../../assets/map/npc-tilda.webp';
+import npc361 from '../../assets/map/npc-tilly-back.webp';
+import npc362 from '../../assets/map/npc-tilly-side.webp';
+import npc363 from '../../assets/map/npc-tilly.webp';
+import npc364 from '../../assets/map/npc-tir-back.webp';
+import npc365 from '../../assets/map/npc-tir-side.webp';
+import npc366 from '../../assets/map/npc-tir.webp';
+import npc367 from '../../assets/map/npc-took-back.webp';
+import npc368 from '../../assets/map/npc-took-side.webp';
+import npc369 from '../../assets/map/npc-took.webp';
+import npc370 from '../../assets/map/npc-torben-back.webp';
+import npc371 from '../../assets/map/npc-torben-side.webp';
+import npc372 from '../../assets/map/npc-torben.webp';
+import npc373 from '../../assets/map/npc-tovi-back.webp';
+import npc374 from '../../assets/map/npc-tovi-side.webp';
+import npc375 from '../../assets/map/npc-tovi.webp';
+import npc376 from '../../assets/map/npc-vera-back.webp';
+import npc377 from '../../assets/map/npc-vera-side.webp';
+import npc378 from '../../assets/map/npc-vera.webp';
+import npc379 from '../../assets/map/npc-walter-back.webp';
+import npc380 from '../../assets/map/npc-walter-side.webp';
+import npc381 from '../../assets/map/npc-walter.webp';
+import npc382 from '../../assets/map/npc-willy-back.webp';
+import npc383 from '../../assets/map/npc-willy-side.webp';
+import npc384 from '../../assets/map/npc-willy.webp';
+import npc385 from '../../assets/map/npc-window-boy-back.webp';
+import npc386 from '../../assets/map/npc-window-boy-side.webp';
+import npc387 from '../../assets/map/npc-window-boy.webp';
 import form0 from '../../assets/dragon/forms/aurora.webp';
 import form1 from '../../assets/dragon/forms/banyan.webp';
 import form2 from '../../assets/dragon/forms/blizzard.webp';
@@ -1234,150 +1268,160 @@ export const PORTRAIT: Readonly<Record<string, string>> = {
   'clerk-neutral': portrait38,
   'cobbler-neutral': portrait39,
   'conner-neutral': portrait40,
-  'cyrus-exposed': portrait41,
-  'cyrus-neutral': portrait42,
-  'cyrus-weary': portrait43,
-  'daisy-neutral': portrait44,
-  'danny-neutral': portrait45,
-  'danny-wife-neutral': portrait46,
-  'daya-neutral': portrait47,
-  'dayan-neutral': portrait48,
-  'dirk-neutral': portrait49,
-  'dora-neutral': portrait50,
-  'doreen-neutral': portrait51,
-  'dorn-neutral': portrait52,
-  'dragon-excited': portrait53,
-  'dragon-hungry': portrait54,
-  'dragon-neutral': portrait55,
-  'dragon-sad': portrait56,
-  'dugan-neutral': portrait57,
-  'emma-neutral': portrait58,
-  'evan-carver-neutral': portrait59,
-  'evan-neutral': portrait60,
-  'faro-neutral': portrait61,
-  'finn-neutral': portrait62,
-  'fisher-wife-neutral': portrait63,
-  'flory-neutral': portrait64,
-  'flory-sad': portrait65,
-  'flory-surprised': portrait66,
-  'garo-neutral': portrait67,
-  'glenn-exposed': portrait68,
-  'glenn-neutral': portrait69,
-  'glenn-weary': portrait70,
-  'goose-neutral': portrait71,
-  'granny-ink-neutral': portrait72,
-  'granny-ink-sad': portrait73,
-  'granny-wa-neutral': portrait74,
-  'greta-neutral': portrait75,
-  'gunni-neutral': portrait76,
-  'gus-neutral': portrait77,
-  'haida-neutral': portrait78,
-  'hailey-neutral': portrait79,
-  'hank-neutral': portrait80,
-  'hank-sad': portrait81,
-  'hank-surprised': portrait82,
-  'hannah-neutral': portrait83,
-  'hannah-surprised': portrait84,
-  'hawk-neutral': portrait85,
-  'hilda-neutral': portrait86,
-  'hilda-surprised': portrait87,
-  'hugo-neutral': portrait88,
-  'hunt-neutral': portrait89,
-  'hunter-neutral': portrait90,
-  'ida-neutral': portrait91,
-  'ike-neutral': portrait92,
-  'innkeeper-neutral': portrait93,
-  'ivo-neutral': portrait94,
-  'jamie-neutral': portrait95,
-  'joan-neutral': portrait96,
-  'king-dog-neutral': portrait97,
-  'kole-neutral': portrait98,
-  'kuno-neutral': portrait99,
-  'leon-neutral': portrait100,
-  'linnie-determined': portrait101,
-  'linnie-neutral': portrait102,
-  'linnie-sad': portrait103,
-  'linnie-smile': portrait104,
-  'lisa-neutral': portrait105,
-  'liv-neutral': portrait106,
-  'locke-neutral': portrait107,
-  'luca-neutral': portrait108,
-  'luca-smile': portrait109,
-  'luca-worried': portrait110,
-  'ludden-neutral': portrait111,
-  'ludden-smile': portrait112,
-  'ludden-worried': portrait113,
-  'luyi-neutral': portrait114,
-  'maggie-neutral': portrait115,
-  'maggie-surprised': portrait116,
-  'marin-neutral': portrait117,
-  'martha-neutral': portrait118,
-  'martin-neutral': portrait119,
-  'martin-surprised': portrait120,
-  'matty-neutral': portrait121,
-  'matty-smile': portrait122,
-  'matty-surprised': portrait123,
-  'meg-neutral': portrait124,
-  'milo-neutral': portrait125,
-  'mira-neutral': portrait126,
-  'mira-smile': portrait127,
-  'molly-neutral': portrait128,
-  'mori-neutral': portrait129,
-  'ned-neutral': portrait130,
-  'net-apprentice-neutral': portrait131,
-  'niall-neutral': portrait132,
-  'nina-neutral': portrait133,
-  'nisha-neutral': portrait134,
-  'norm-neutral': portrait135,
-  'noya-neutral': portrait136,
-  'ogg-neutral': portrait137,
-  'old-courier-neutral': portrait138,
-  'old-fisher-neutral': portrait139,
-  'ollie-neutral': portrait140,
-  'ona-neutral': portrait141,
-  'orlo-neutral': portrait142,
-  'otis-neutral': portrait143,
-  'pearl-neutral': portrait144,
-  'peggy-neutral': portrait145,
-  'pella-neutral': portrait146,
-  'penny-neutral': portrait147,
-  'perrin-neutral': portrait148,
-  'pip-neutral': portrait149,
-  'quinn-neutral': portrait150,
-  'rainer-neutral': portrait151,
-  'raymond-neutral': portrait152,
-  'raymond-smile': portrait153,
-  'rose-gentle': portrait154,
-  'rose-neutral': portrait155,
-  'rowan-neutral': portrait156,
-  'ruben-neutral': portrait157,
-  'sabin-neutral': portrait158,
-  'salt-peddler-neutral': portrait159,
-  'shepherd-neutral': portrait160,
-  'shipwright-neutral': portrait161,
-  'suna-neutral': portrait162,
-  'sunny-neutral': portrait163,
-  'sylvie-determined': portrait164,
-  'sylvie-gentle': portrait165,
-  'sylvie-neutral': portrait166,
-  'sylvie-sad': portrait167,
-  'sylvie-surprised': portrait168,
-  'tasha-neutral': portrait169,
-  'teacher-neutral': portrait170,
-  'ted-girl-neutral': portrait171,
-  'ted-neutral': portrait172,
-  'thomas-moved': portrait173,
-  'thomas-neutral': portrait174,
-  'tilda-neutral': portrait175,
-  'tilly-neutral': portrait176,
-  'tir-neutral': portrait177,
-  'torben-neutral': portrait178,
-  'tovi-neutral': portrait179,
-  'trader-neutral': portrait180,
-  'tully-neutral': portrait181,
-  'vera-neutral': portrait182,
-  'willy-neutral': portrait183,
-  'window-boy-neutral': portrait184,
+  'conrad-neutral': portrait41,
+  'cyrus-exposed': portrait42,
+  'cyrus-neutral': portrait43,
+  'cyrus-weary': portrait44,
+  'daisy-neutral': portrait45,
+  'danny-neutral': portrait46,
+  'danny-wife-neutral': portrait47,
+  'daya-neutral': portrait48,
+  'dayan-neutral': portrait49,
+  'dirk-neutral': portrait50,
+  'dora-neutral': portrait51,
+  'doreen-neutral': portrait52,
+  'dorn-neutral': portrait53,
+  'dragon-excited': portrait54,
+  'dragon-hungry': portrait55,
+  'dragon-neutral': portrait56,
+  'dragon-sad': portrait57,
+  'dugan-neutral': portrait58,
+  'eli-neutral': portrait59,
+  'emma-neutral': portrait60,
+  'evan-carver-neutral': portrait61,
+  'evan-neutral': portrait62,
+  'faro-neutral': portrait63,
+  'finn-neutral': portrait64,
+  'fisher-wife-neutral': portrait65,
+  'flory-neutral': portrait66,
+  'flory-sad': portrait67,
+  'flory-surprised': portrait68,
+  'garo-neutral': portrait69,
+  'glenn-exposed': portrait70,
+  'glenn-neutral': portrait71,
+  'glenn-weary': portrait72,
+  'goose-neutral': portrait73,
+  'granny-ink-neutral': portrait74,
+  'granny-ink-sad': portrait75,
+  'granny-wa-neutral': portrait76,
+  'greta-neutral': portrait77,
+  'gunni-neutral': portrait78,
+  'gus-neutral': portrait79,
+  'haida-neutral': portrait80,
+  'hailey-neutral': portrait81,
+  'hank-neutral': portrait82,
+  'hank-sad': portrait83,
+  'hank-surprised': portrait84,
+  'hannah-neutral': portrait85,
+  'hannah-surprised': portrait86,
+  'hawk-neutral': portrait87,
+  'hilda-neutral': portrait88,
+  'hilda-surprised': portrait89,
+  'hugo-neutral': portrait90,
+  'hunt-neutral': portrait91,
+  'hunter-neutral': portrait92,
+  'ida-neutral': portrait93,
+  'ike-neutral': portrait94,
+  'innkeeper-neutral': portrait95,
+  'ivo-neutral': portrait96,
+  'jamie-neutral': portrait97,
+  'joan-neutral': portrait98,
+  'jorn-neutral': portrait99,
+  'king-dog-neutral': portrait100,
+  'kole-neutral': portrait101,
+  'kuno-neutral': portrait102,
+  'leon-neutral': portrait103,
+  'linnie-determined': portrait104,
+  'linnie-neutral': portrait105,
+  'linnie-sad': portrait106,
+  'linnie-smile': portrait107,
+  'lisa-neutral': portrait108,
+  'liv-neutral': portrait109,
+  'locke-neutral': portrait110,
+  'luca-neutral': portrait111,
+  'luca-smile': portrait112,
+  'luca-worried': portrait113,
+  'ludden-neutral': portrait114,
+  'ludden-smile': portrait115,
+  'ludden-worried': portrait116,
+  'luyi-neutral': portrait117,
+  'maggie-neutral': portrait118,
+  'maggie-surprised': portrait119,
+  'marin-neutral': portrait120,
+  'martha-neutral': portrait121,
+  'martin-neutral': portrait122,
+  'martin-surprised': portrait123,
+  'matty-neutral': portrait124,
+  'matty-smile': portrait125,
+  'matty-surprised': portrait126,
+  'meg-neutral': portrait127,
+  'milo-neutral': portrait128,
+  'mira-neutral': portrait129,
+  'mira-smile': portrait130,
+  'molly-neutral': portrait131,
+  'mori-neutral': portrait132,
+  'ned-neutral': portrait133,
+  'net-apprentice-neutral': portrait134,
+  'niall-neutral': portrait135,
+  'nina-neutral': portrait136,
+  'nisha-neutral': portrait137,
+  'norm-neutral': portrait138,
+  'noya-neutral': portrait139,
+  'ogg-neutral': portrait140,
+  'old-courier-neutral': portrait141,
+  'old-fisher-neutral': portrait142,
+  'ollie-neutral': portrait143,
+  'ona-neutral': portrait144,
+  'orlo-neutral': portrait145,
+  'otis-neutral': portrait146,
+  'parker-neutral': portrait147,
+  'pearl-neutral': portrait148,
+  'peggy-neutral': portrait149,
+  'pella-neutral': portrait150,
+  'penny-neutral': portrait151,
+  'perrin-neutral': portrait152,
+  'perry-neutral': portrait153,
+  'pip-neutral': portrait154,
+  'quinn-neutral': portrait155,
+  'rainer-neutral': portrait156,
+  'raymond-neutral': portrait157,
+  'raymond-smile': portrait158,
+  'rose-gentle': portrait159,
+  'rose-neutral': portrait160,
+  'rowan-neutral': portrait161,
+  'ruben-neutral': portrait162,
+  'rupert-neutral': portrait163,
+  'sabin-neutral': portrait164,
+  'salt-peddler-neutral': portrait165,
+  'shepherd-neutral': portrait166,
+  'shipwright-neutral': portrait167,
+  'simon-neutral': portrait168,
+  'suna-neutral': portrait169,
+  'sunny-neutral': portrait170,
+  'sylvie-determined': portrait171,
+  'sylvie-gentle': portrait172,
+  'sylvie-neutral': portrait173,
+  'sylvie-sad': portrait174,
+  'sylvie-surprised': portrait175,
+  'tasha-neutral': portrait176,
+  'teacher-neutral': portrait177,
+  'ted-girl-neutral': portrait178,
+  'ted-neutral': portrait179,
+  'thomas-moved': portrait180,
+  'thomas-neutral': portrait181,
+  'thorne-neutral': portrait182,
+  'tilda-neutral': portrait183,
+  'tilly-neutral': portrait184,
+  'tir-neutral': portrait185,
+  'took-neutral': portrait186,
+  'torben-neutral': portrait187,
+  'tovi-neutral': portrait188,
+  'trader-neutral': portrait189,
+  'tully-neutral': portrait190,
+  'vera-neutral': portrait191,
+  'walter-neutral': portrait192,
+  'willy-neutral': portrait193,
+  'window-boy-neutral': portrait194,
 };
 export const BACKDROP: Readonly<Record<string, string>> = {
   'chime-watch': backdrop0,
@@ -1678,277 +1722,301 @@ export const NPC: Readonly<Record<string, string>> = {
   'conner-back': npc90,
   'conner-side': npc91,
   'conner': npc92,
-  'cyrus-back': npc93,
-  'cyrus-side': npc94,
-  'cyrus': npc95,
-  'daisy-back': npc96,
-  'daisy-side': npc97,
-  'daisy': npc98,
-  'danny-back': npc99,
-  'danny-side': npc100,
-  'danny': npc101,
-  'dayan-back': npc102,
-  'dayan-side': npc103,
-  'dayan': npc104,
-  'dirk-back': npc105,
-  'dirk-side': npc106,
-  'dirk': npc107,
-  'dora-back': npc108,
-  'dora-side': npc109,
-  'dora': npc110,
-  'doreen-back': npc111,
-  'doreen-side': npc112,
-  'doreen': npc113,
-  'dorn-back': npc114,
-  'dorn-side': npc115,
-  'dorn': npc116,
-  'dugan-back': npc117,
-  'dugan-side': npc118,
-  'dugan': npc119,
-  'emma-back': npc120,
-  'emma-side': npc121,
-  'emma': npc122,
-  'evan-carver-back': npc123,
-  'evan-carver-side': npc124,
-  'evan-carver': npc125,
-  'faro-back': npc126,
-  'faro-side': npc127,
-  'faro': npc128,
-  'finn-back': npc129,
-  'finn-side': npc130,
-  'finn': npc131,
-  'flory-back': npc132,
-  'flory-side': npc133,
-  'flory': npc134,
-  'garo-back': npc135,
-  'garo-side': npc136,
-  'garo': npc137,
-  'glenn-back': npc138,
-  'glenn-side': npc139,
-  'glenn': npc140,
-  'goose-back': npc141,
-  'goose-side': npc142,
-  'goose': npc143,
-  'granny-ink-back': npc144,
-  'granny-ink-side': npc145,
-  'granny-ink': npc146,
-  'granny-wa-back': npc147,
-  'granny-wa-side': npc148,
-  'granny-wa': npc149,
-  'greta-back': npc150,
-  'greta-side': npc151,
-  'greta': npc152,
-  'gunni-back': npc153,
-  'gunni-side': npc154,
-  'gunni': npc155,
-  'gus-back': npc156,
-  'gus-side': npc157,
-  'gus': npc158,
-  'haida-back': npc159,
-  'haida-side': npc160,
-  'haida': npc161,
-  'hank-back': npc162,
-  'hank-side': npc163,
-  'hank': npc164,
-  'hannah-back': npc165,
-  'hannah-side': npc166,
-  'hannah': npc167,
-  'hawk-back': npc168,
-  'hawk-side': npc169,
-  'hawk': npc170,
-  'hilda-back': npc171,
-  'hilda-side': npc172,
-  'hilda': npc173,
-  'hugo-back': npc174,
-  'hugo-side': npc175,
-  'hugo': npc176,
-  'hunt-back': npc177,
-  'hunt-side': npc178,
-  'hunt': npc179,
-  'hunter-back': npc180,
-  'hunter-side': npc181,
-  'hunter': npc182,
-  'ida-back': npc183,
-  'ida-side': npc184,
-  'ida': npc185,
-  'ike-back': npc186,
-  'ike-side': npc187,
-  'ike': npc188,
-  'innkeeper-back': npc189,
-  'innkeeper-side': npc190,
-  'innkeeper': npc191,
-  'ivo-back': npc192,
-  'ivo-side': npc193,
-  'ivo': npc194,
-  'jamie-back': npc195,
-  'jamie-side': npc196,
-  'jamie': npc197,
-  'joan-back': npc198,
-  'joan-side': npc199,
-  'joan': npc200,
-  'king-dog-back': npc201,
-  'king-dog-rest': npc202,
-  'king-dog-side': npc203,
-  'king-dog': npc204,
-  'kole-back': npc205,
-  'kole-side': npc206,
-  'kole': npc207,
-  'kuno-back': npc208,
-  'kuno-side': npc209,
-  'kuno': npc210,
-  'linnie-back': npc211,
-  'linnie-side': npc212,
-  'linnie': npc213,
-  'liv-back': npc214,
-  'liv-side': npc215,
-  'liv': npc216,
-  'locke-back': npc217,
-  'locke-side': npc218,
-  'locke': npc219,
-  'luca-back': npc220,
-  'luca-side': npc221,
-  'luca': npc222,
-  'ludden-back': npc223,
-  'ludden-side': npc224,
-  'ludden': npc225,
-  'luyi-back': npc226,
-  'luyi-side': npc227,
-  'luyi': npc228,
-  'maggie-back': npc229,
-  'maggie-side': npc230,
-  'maggie': npc231,
-  'marin-back': npc232,
-  'marin-side': npc233,
-  'marin': npc234,
-  'martha-back': npc235,
-  'martha-side': npc236,
-  'martha': npc237,
-  'martin-back': npc238,
-  'martin-side': npc239,
-  'martin': npc240,
-  'matty-back': npc241,
-  'matty-side': npc242,
-  'matty': npc243,
-  'milo-back': npc244,
-  'milo-side': npc245,
-  'milo': npc246,
-  'mira-back': npc247,
-  'mira-side': npc248,
-  'mira': npc249,
-  'molly-back': npc250,
-  'molly-side': npc251,
-  'molly': npc252,
-  'mori-back': npc253,
-  'mori-side': npc254,
-  'mori': npc255,
-  'ned-back': npc256,
-  'ned-side': npc257,
-  'ned': npc258,
-  'nina-back': npc259,
-  'nina-side': npc260,
-  'nina': npc261,
-  'nisha-back': npc262,
-  'nisha-side': npc263,
-  'nisha': npc264,
-  'norm-back': npc265,
-  'norm-side': npc266,
-  'norm': npc267,
-  'old-courier-back': npc268,
-  'old-courier-side': npc269,
-  'old-courier': npc270,
-  'old-fisher-back': npc271,
-  'old-fisher-side': npc272,
-  'old-fisher': npc273,
-  'ona-back': npc274,
-  'ona-side': npc275,
-  'ona': npc276,
-  'orlo-back': npc277,
-  'orlo-side': npc278,
-  'orlo': npc279,
-  'otis-back': npc280,
-  'otis-side': npc281,
-  'otis': npc282,
-  'pearl-back': npc283,
-  'pearl-side': npc284,
-  'pearl': npc285,
-  'peggy-back': npc286,
-  'peggy-side': npc287,
-  'peggy': npc288,
-  'pella-back': npc289,
-  'pella-side': npc290,
-  'pella': npc291,
-  'penny-back': npc292,
-  'penny-side': npc293,
-  'penny': npc294,
-  'pip-back': npc295,
-  'pip-side': npc296,
-  'pip': npc297,
-  'quinn-back': npc298,
-  'quinn-side': npc299,
-  'quinn': npc300,
-  'raymond-back': npc301,
-  'raymond-side': npc302,
-  'raymond': npc303,
-  'rose-back': npc304,
-  'rose-side': npc305,
-  'rose': npc306,
-  'rowan-back': npc307,
-  'rowan-side': npc308,
-  'rowan': npc309,
-  'ruben-back': npc310,
-  'ruben-side': npc311,
-  'ruben': npc312,
-  'sabin-back': npc313,
-  'sabin-side': npc314,
-  'sabin': npc315,
-  'salt-peddler-back': npc316,
-  'salt-peddler-side': npc317,
-  'salt-peddler': npc318,
-  'shepherd-back': npc319,
-  'shepherd-side': npc320,
-  'shepherd': npc321,
-  'shipwright-back': npc322,
-  'shipwright-side': npc323,
-  'shipwright': npc324,
-  'suna-back': npc325,
-  'suna-side': npc326,
-  'suna': npc327,
-  'sunny-back': npc328,
-  'sunny-side': npc329,
-  'sunny': npc330,
-  'tasha-back': npc331,
-  'tasha-side': npc332,
-  'tasha': npc333,
-  'teacher-back': npc334,
-  'teacher-side': npc335,
-  'teacher': npc336,
-  'thomas-back': npc337,
-  'thomas-side': npc338,
-  'thomas': npc339,
-  'tilda-back': npc340,
-  'tilda-side': npc341,
-  'tilda': npc342,
-  'tilly-back': npc343,
-  'tilly-side': npc344,
-  'tilly': npc345,
-  'tir-back': npc346,
-  'tir-side': npc347,
-  'tir': npc348,
-  'torben-back': npc349,
-  'torben-side': npc350,
-  'torben': npc351,
-  'tovi-back': npc352,
-  'tovi-side': npc353,
-  'tovi': npc354,
-  'vera-back': npc355,
-  'vera-side': npc356,
-  'vera': npc357,
-  'willy-back': npc358,
-  'willy-side': npc359,
-  'willy': npc360,
-  'window-boy-back': npc361,
-  'window-boy-side': npc362,
-  'window-boy': npc363,
+  'conrad-back': npc93,
+  'conrad-side': npc94,
+  'conrad': npc95,
+  'cyrus-back': npc96,
+  'cyrus-side': npc97,
+  'cyrus': npc98,
+  'daisy-back': npc99,
+  'daisy-side': npc100,
+  'daisy': npc101,
+  'danny-back': npc102,
+  'danny-side': npc103,
+  'danny': npc104,
+  'dayan-back': npc105,
+  'dayan-side': npc106,
+  'dayan': npc107,
+  'dirk-back': npc108,
+  'dirk-side': npc109,
+  'dirk': npc110,
+  'dora-back': npc111,
+  'dora-side': npc112,
+  'dora': npc113,
+  'doreen-back': npc114,
+  'doreen-side': npc115,
+  'doreen': npc116,
+  'dorn-back': npc117,
+  'dorn-side': npc118,
+  'dorn': npc119,
+  'dugan-back': npc120,
+  'dugan-side': npc121,
+  'dugan': npc122,
+  'emma-back': npc123,
+  'emma-side': npc124,
+  'emma': npc125,
+  'evan-carver-back': npc126,
+  'evan-carver-side': npc127,
+  'evan-carver': npc128,
+  'faro-back': npc129,
+  'faro-side': npc130,
+  'faro': npc131,
+  'finn-back': npc132,
+  'finn-side': npc133,
+  'finn': npc134,
+  'flory-back': npc135,
+  'flory-side': npc136,
+  'flory': npc137,
+  'garo-back': npc138,
+  'garo-side': npc139,
+  'garo': npc140,
+  'glenn-back': npc141,
+  'glenn-side': npc142,
+  'glenn': npc143,
+  'goose-back': npc144,
+  'goose-side': npc145,
+  'goose': npc146,
+  'granny-ink-back': npc147,
+  'granny-ink-side': npc148,
+  'granny-ink': npc149,
+  'granny-wa-back': npc150,
+  'granny-wa-side': npc151,
+  'granny-wa': npc152,
+  'greta-back': npc153,
+  'greta-side': npc154,
+  'greta': npc155,
+  'gunni-back': npc156,
+  'gunni-side': npc157,
+  'gunni': npc158,
+  'gus-back': npc159,
+  'gus-side': npc160,
+  'gus': npc161,
+  'haida-back': npc162,
+  'haida-side': npc163,
+  'haida': npc164,
+  'hank-back': npc165,
+  'hank-side': npc166,
+  'hank': npc167,
+  'hannah-back': npc168,
+  'hannah-side': npc169,
+  'hannah': npc170,
+  'hawk-back': npc171,
+  'hawk-side': npc172,
+  'hawk': npc173,
+  'hilda-back': npc174,
+  'hilda-side': npc175,
+  'hilda': npc176,
+  'hugo-back': npc177,
+  'hugo-side': npc178,
+  'hugo': npc179,
+  'hunt-back': npc180,
+  'hunt-side': npc181,
+  'hunt': npc182,
+  'hunter-back': npc183,
+  'hunter-side': npc184,
+  'hunter': npc185,
+  'ida-back': npc186,
+  'ida-side': npc187,
+  'ida': npc188,
+  'ike-back': npc189,
+  'ike-side': npc190,
+  'ike': npc191,
+  'innkeeper-back': npc192,
+  'innkeeper-side': npc193,
+  'innkeeper': npc194,
+  'ivo-back': npc195,
+  'ivo-side': npc196,
+  'ivo': npc197,
+  'jamie-back': npc198,
+  'jamie-side': npc199,
+  'jamie': npc200,
+  'joan-back': npc201,
+  'joan-side': npc202,
+  'joan': npc203,
+  'king-dog-back': npc204,
+  'king-dog-rest': npc205,
+  'king-dog-side': npc206,
+  'king-dog': npc207,
+  'kole-back': npc208,
+  'kole-side': npc209,
+  'kole': npc210,
+  'kuno-back': npc211,
+  'kuno-side': npc212,
+  'kuno': npc213,
+  'linnie-back': npc214,
+  'linnie-side': npc215,
+  'linnie': npc216,
+  'liv-back': npc217,
+  'liv-side': npc218,
+  'liv': npc219,
+  'locke-back': npc220,
+  'locke-side': npc221,
+  'locke': npc222,
+  'luca-back': npc223,
+  'luca-side': npc224,
+  'luca': npc225,
+  'ludden-back': npc226,
+  'ludden-side': npc227,
+  'ludden': npc228,
+  'luyi-back': npc229,
+  'luyi-side': npc230,
+  'luyi': npc231,
+  'maggie-back': npc232,
+  'maggie-side': npc233,
+  'maggie': npc234,
+  'marin-back': npc235,
+  'marin-side': npc236,
+  'marin': npc237,
+  'martha-back': npc238,
+  'martha-side': npc239,
+  'martha': npc240,
+  'martin-back': npc241,
+  'martin-side': npc242,
+  'martin': npc243,
+  'matty-back': npc244,
+  'matty-side': npc245,
+  'matty': npc246,
+  'milo-back': npc247,
+  'milo-side': npc248,
+  'milo': npc249,
+  'mira-back': npc250,
+  'mira-side': npc251,
+  'mira': npc252,
+  'molly-back': npc253,
+  'molly-side': npc254,
+  'molly': npc255,
+  'mori-back': npc256,
+  'mori-side': npc257,
+  'mori': npc258,
+  'ned-back': npc259,
+  'ned-side': npc260,
+  'ned': npc261,
+  'nina-back': npc262,
+  'nina-side': npc263,
+  'nina': npc264,
+  'nisha-back': npc265,
+  'nisha-side': npc266,
+  'nisha': npc267,
+  'norm-back': npc268,
+  'norm-side': npc269,
+  'norm': npc270,
+  'old-courier-back': npc271,
+  'old-courier-side': npc272,
+  'old-courier': npc273,
+  'old-fisher-back': npc274,
+  'old-fisher-side': npc275,
+  'old-fisher': npc276,
+  'ona-back': npc277,
+  'ona-side': npc278,
+  'ona': npc279,
+  'orlo-back': npc280,
+  'orlo-side': npc281,
+  'orlo': npc282,
+  'otis-back': npc283,
+  'otis-side': npc284,
+  'otis': npc285,
+  'parker-back': npc286,
+  'parker-side': npc287,
+  'parker': npc288,
+  'pearl-back': npc289,
+  'pearl-side': npc290,
+  'pearl': npc291,
+  'peggy-back': npc292,
+  'peggy-side': npc293,
+  'peggy': npc294,
+  'pella-back': npc295,
+  'pella-side': npc296,
+  'pella': npc297,
+  'penny-back': npc298,
+  'penny-side': npc299,
+  'penny': npc300,
+  'perry-back': npc301,
+  'perry-side': npc302,
+  'perry': npc303,
+  'pip-back': npc304,
+  'pip-side': npc305,
+  'pip': npc306,
+  'quinn-back': npc307,
+  'quinn-side': npc308,
+  'quinn': npc309,
+  'raymond-back': npc310,
+  'raymond-side': npc311,
+  'raymond': npc312,
+  'rose-back': npc313,
+  'rose-side': npc314,
+  'rose': npc315,
+  'rowan-back': npc316,
+  'rowan-side': npc317,
+  'rowan': npc318,
+  'ruben-back': npc319,
+  'ruben-side': npc320,
+  'ruben': npc321,
+  'rupert-back': npc322,
+  'rupert-side': npc323,
+  'rupert': npc324,
+  'sabin-back': npc325,
+  'sabin-side': npc326,
+  'sabin': npc327,
+  'salt-peddler-back': npc328,
+  'salt-peddler-side': npc329,
+  'salt-peddler': npc330,
+  'shepherd-back': npc331,
+  'shepherd-side': npc332,
+  'shepherd': npc333,
+  'shipwright-back': npc334,
+  'shipwright-side': npc335,
+  'shipwright': npc336,
+  'simon-back': npc337,
+  'simon-side': npc338,
+  'simon': npc339,
+  'suna-back': npc340,
+  'suna-side': npc341,
+  'suna': npc342,
+  'sunny-back': npc343,
+  'sunny-side': npc344,
+  'sunny': npc345,
+  'tasha-back': npc346,
+  'tasha-side': npc347,
+  'tasha': npc348,
+  'teacher-back': npc349,
+  'teacher-side': npc350,
+  'teacher': npc351,
+  'thomas-back': npc352,
+  'thomas-side': npc353,
+  'thomas': npc354,
+  'thorne-back': npc355,
+  'thorne-side': npc356,
+  'thorne': npc357,
+  'tilda-back': npc358,
+  'tilda-side': npc359,
+  'tilda': npc360,
+  'tilly-back': npc361,
+  'tilly-side': npc362,
+  'tilly': npc363,
+  'tir-back': npc364,
+  'tir-side': npc365,
+  'tir': npc366,
+  'took-back': npc367,
+  'took-side': npc368,
+  'took': npc369,
+  'torben-back': npc370,
+  'torben-side': npc371,
+  'torben': npc372,
+  'tovi-back': npc373,
+  'tovi-side': npc374,
+  'tovi': npc375,
+  'vera-back': npc376,
+  'vera-side': npc377,
+  'vera': npc378,
+  'walter-back': npc379,
+  'walter-side': npc380,
+  'walter': npc381,
+  'willy-back': npc382,
+  'willy-side': npc383,
+  'willy': npc384,
+  'window-boy-back': npc385,
+  'window-boy-side': npc386,
+  'window-boy': npc387,
 };
 export const FORM: Readonly<Record<string, string>> = {
   'aurora': form0,
