@@ -49,7 +49,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   );
   if (tab === 'tasks') return <Leaf head={head}><Tasks save={save} here={here} onLead={onLead} reread={reread} listen={listen} /></Leaf>;
   return <section className="sheet">{head}
-    <Jumps list={[['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['proof', '證物', proofs.length], ['foes', '失名者', 0], ['road', '走過的地方', 0]]} />
+    <Jumps list={[['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['proof', '證物', proofs.length], ['foes', '失名者', 0], ['road', '足跡', 0]]} />
     <div className="scroll">
       <h3 id="to-found">撿到的文字</h3>
       <p className="soft">{fresh.length > 0 ? '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
