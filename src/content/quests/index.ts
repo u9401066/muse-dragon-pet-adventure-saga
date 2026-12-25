@@ -1,4 +1,6 @@
 /** 自動產生，請勿手改：bun run content */
+import m5AverageSixteen from './m5-average-sixteen.json';
+import m5Snowbound from './m5-snowbound.json';
 import q3AlwaysEast from './q3-always-east.json';
 import q3InkTrap from './q3-ink-trap.json';
 import q3MillScale from './q3-mill-scale.json';
@@ -18,6 +20,8 @@ import q5SteadyShepherd from './q5-steady-shepherd.json';
 import q5StrawDayOff from './q5-straw-day-off.json';
 import q5ThreeLadles from './q5-three-ladles.json';
 export const files: readonly unknown[] = [
+  m5AverageSixteen,
+  m5Snowbound,
   q3AlwaysEast,
   q3InkTrap,
   q3MillScale,
