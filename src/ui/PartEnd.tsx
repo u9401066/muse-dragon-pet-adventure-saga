@@ -5,12 +5,12 @@ import { STAGE_NAME } from '../engine/growth.ts';
 import type { SaveData } from '../save/types.ts';
 import { quests, readings, scripts, zones } from './content.ts';
 
-const PAGE: Record<Part['id'], { title: string; text: string[]; meanwhile: string }> = {
-  one: { title: '第一部　冬天的最後一頁', meanwhile: '雪化以前', text: [
+const PAGE: Record<Part['id'], { title: string; text: string[]; meanwhile: string; onward: string }> = {
+  one: { title: '第一部　冬天的最後一頁', meanwhile: '雪化以前', onward: '闔上這本書，外面的雪就開始化了。想接著走的話，下一站是', text: [
     '希爾薇把墨水瓶的蓋子轉緊，等最後一行字乾。',
     '「這一冊寫滿了。」她把書推到你面前，「從頭翻翻看。有些字，是你先看見的。」',
     '幼龍等不到翻頁，已經把下巴擱在書上睡著了。窗外的雪還很厚，屋簷下卻有一滴水，過了很久，才掉下來。'] },
-  two: { title: '第二部　雨停的那個早上', meanwhile: '夏天以前', text: [
+  two: { title: '第二部　雨停的那個早上', meanwhile: '夏天以前', onward: '闔上這本書，外面的路也乾了。想多走走的話，可以去', text: [
     '雨停了。希爾薇把書攤在窗邊，讓風替她翻頁。紙有點潮，翻得很慢。',
     '「春天寫的，比冬天還厚。」她用手指量了量，又看了看你，「你的字也變多了。」',
     '幼龍把鼻子湊近最後一頁，聞了聞，忽然轉頭看著東邊。那一頁的下半截還是白的。'] },
@@ -37,7 +37,7 @@ export function PartEnd({ part, next, save, onClose }: { part: Part; next: strin
           <li>長明塔底的五道門，每一次進去，都會更難一點。</li>
           <li>手札的「拾來的文字」裡，還夾著沒讀完的紙頁。</li>
         </ul>
-        <p className="soft">{next ? `闔上這本書，外面的雪就開始化了。想接著走的話，下一站是${next}。` : '後面的故事還在寫。寫好以後，從這本書接著往下走，你的進度都會留著。'}</p>
+        <p className="soft">{next ? `${page.onward}${next}。` : '後面的故事還在寫。寫好以後，從這本書接著往下走，你的進度都會留著。'}</p>
       </div>
       <button type="button" className="go" onClick={onClose}>把書闔上</button>
     </section>
