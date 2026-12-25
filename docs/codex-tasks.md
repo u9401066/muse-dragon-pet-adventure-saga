@@ -26,9 +26,14 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 八幕劇本已定稿，現在用暫代圖。照這個順序畫：
 
 1. ✅ **新人物 12 位**的立繪、表情與立牌全部收下（`semester-cast`）。
-2. **每幕第一張插圖**，共 8 張：`m3-sign-gone--t01`、`m3-singing-road--t01`、`m3-eighteen-letters--t02`、`m3-what-to-write--d01`、`m5-give-back-my-words--a03`、`m5-thirty-seventh--c03`、`m5-not-one-wrong--t01`、`m5-airing-day--b09`。
-3. **物件**：見 [`map-art-list.md`](map-art-list.md) 的「支線與鎮民故事的物件」最後 26 列。最急的是曬字的繩架 `air-rack`（現在借曬魚架，畫面上有魚）、三級矮梯凳 `not-ladder`、告示庫側門 `notice-door`、換馬亭與信格、石頭羊 `m3sing-sheep`。
-4. 八幕其餘的插圖，見 [`scene-list.md`](scene-list.md) 的「下學期主線」四張表（共 41 張，含上面 8 張）。
+2. ✅ **每幕第一張插圖** 8 張收下（`semester-openings`）：`m3-sign-gone--t01`、`m3-singing-road--t01`、`m3-eighteen-letters--t02`、`m3-what-to-write--d01`、`m5-give-back-my-words--a03`、`m5-thirty-seventh--c03`、`m5-not-one-wrong--t01`、`m5-airing-day--b09`。
+3. ✅ **物件** 20 張收下（`semester-props`）。原清單： [`map-art-list.md`](map-art-list.md) 的「支線與鎮民故事的物件」最後 26 列。最急的是曬字的繩架 `air-rack`（現在借曬魚架，畫面上有魚）、三級矮梯凳 `not-ladder`、告示庫側門 `notice-door`、換馬亭與信格、石頭羊 `m3sing-sheep`。
+4. **接著畫這個：**八幕其餘的 33 張插圖，見 [`scene-list.md`](scene-list.md) 的「下學期主線」四張表（共 41 張，含上面 8 張）。
+5. **下學期支線的新人物 18 位**（立牌與立繪），見 [`npc-list.md`](npc-list.md) 第 8 節最後面。最急的是瓊安 `joan`：她借用的臉和墨婆婆一樣。接著是愛瑪、朵琳、海妲、奇普、康納。
+6. **下學期支線的物件**，見 [`map-art-list.md`](map-art-list.md) 的「支線與鎮民故事的物件」最後 29 列。最急的是書頁色的好運字條攤、兩個木盆 `duck-tubs`。
+
+✅ 山海手札、霧邊與足跡（`island-atlas`）、七地路砧（`road-anvil`）已接進遊戲。
+**五境行旅（`long-roads`）**：試走版已收下。接正式版的做法、50 個路口改成故事的提案見 [`map-growth.md`](map-growth.md)，由 Claude 接。城外的格子圖定案前先不要畫。
 
 ## 全部工作包
 
