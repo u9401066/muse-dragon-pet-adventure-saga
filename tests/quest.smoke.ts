@@ -240,8 +240,17 @@ describe('smoke：任務指引', () => {
     for (let i = 0; i < 4; i++) { expect(partsDone(route(3), quests, p, 3)).toHaveLength(1); p.story[actOf(quests, next.id, p)!.questId] = { beat: 9, at: null, ending: 'x', turns: [] }; }
     expect(partsDone(route(3), quests, p, 3).map((x) => x.id)).toEqual(['one', 'two']);
     // 夏天的路，看過第二部的結尾頁才開
-    const tower = zones.find((z) => z.id === 'chime-watch');
-    if (tower) { expect(closedTo(tower, p)).toBe(true); expect(nextStop(route(3), quests, p, 3)).toBeUndefined(); p.flags.push('part-two-read'); expect(nextStop(route(3), quests, p, 3)?.id).toBe('chime-watch'); }
+    const tower = zones.find((z) => z.id === 'chime-watch')!;
+    expect(closedTo(tower, p)).toBe(true); expect(nextStop(route(3), quests, p, 3)).toBeUndefined(); p.flags.push('part-two-read');
+    // 夏天五幕在兩個地方來回走：哨塔兩幕、哨站一幕、回哨塔、再回哨站。走完才是第三部結尾
+    const summer: string[] = [];
+    for (let i = 0; i < 5; i++) {
+      expect(partsDone(route(3), quests, p, 3)).toHaveLength(2);
+      const z = nextStop(route(3), quests, p, 3)!; summer.push(z.id);
+      p.story[p.story[z.story]?.ending ? actOf(quests, z.id, p)!.questId : z.story] = { beat: 9, at: null, ending: 'x', turns: [] };
+    }
+    expect(summer).toEqual(['chime-watch', 'chime-watch', 'east-post', 'chime-watch', 'east-post']);
+    expect(partsDone(route(3), quests, p, 3).map((x) => x.id)).toEqual(['one', 'two', 'three']);
     delete p.story['ch-g3-millstone-wall'];
     expect(partsDone(route(3), quests, p, 3)).toEqual([]);
   });

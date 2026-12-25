@@ -14,6 +14,10 @@ const PAGE: Record<Part['id'], { title: string; text: string[]; meanwhile: strin
     '雨停了。希爾薇把書攤在窗邊，讓風替她翻頁。紙有點潮，翻得很慢。',
     '「春天寫的，比冬天還厚。」她用手指量了量，又看了看你，「你的字也變多了。」',
     '幼龍把鼻子湊近最後一頁，聞了聞，忽然轉頭看著東邊。那一頁的下半截還是白的。'] },
+  three: { title: '第三部　空著的那一格', meanwhile: '下一本書寫好以前', onward: '闔上這本書，風還是從同一個方向吹來。想多走走的話，可以去', text: [
+    '夏天的最後一個晚上，希爾薇沒有寫字。她把書翻回第一頁，從頭讀給你聽。',
+    '讀到一半，她停下來，用手指按住一個空著的地方。「這裡，」她說，「這裡，還有這裡。我們走過的每一個地方，都替它留了一格。」',
+    '幼龍把下巴放在那一格上，不肯讓她闔上書。「先不要寫，」牠說，「等我們知道它叫什麼。」'] },
 };
 
 export function PartEnd({ part, next, save, onClose }: { part: Part; next: string | undefined; save: SaveData; onClose: () => void }) {
