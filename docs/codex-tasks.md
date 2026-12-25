@@ -18,19 +18,20 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 5. ✅ 答謝小物 15 件（`keepsakes020`）。
 6. ✅ 岔路旅店與封印書庫的支線插圖全部到齊（`pages-quests`）。
 7. ✅ 雁歸驛的石龜、墨鯉；✅ 介面共用材質（題頭、選單、行囊、商舖、路砧、學習紀錄）。
-8. **現在先畫這個：封面與開場動畫**，五層封面加五格動畫，規格見 [`opening.md`](opening.md)，分支 `opening`。
-9. **暑假章第一包**（遊戲裡已經走得到，目前全是暫代圖）。可以拆成四條分支同時進行：
+8. **現在先畫這個：封面與開場動畫**，規格見 [`opening.md`](opening.md)，分支 `opening`。播放程式已做好，目前用序章插圖暫代；同檔名換掉 `assets/opening/` 的五張圖就會生效。
+9. **暑假章**（兩個年級共十幕全部寫完，遊戲裡走得到，目前全是暫代圖）。可以拆成四條分支同時進行：
 
 | 分支 | 內容 | 清單在哪裡 |
 |---|---|---|
-| `summer-foes` | 兩種失名者各三態：`windless-griffin`（不肯起飛的獅鷲）、`barnacle-knight`（潮水裡的藤壺騎士） | [`monster-list.md`](monster-list.md)、[`bestiary.md`](bestiary.md) |
+| `summer-foes` | 四種失名者各三態：`windless-griffin`（不肯起飛的獅鷲）、`barnacle-knight`（潮水裡的藤壺騎士）、`torn-banner`（沒有軍隊的戰旗）、`bridge-colossus`（守橋石巨人）。石巨人最急：牠長著青苔，跪在河床上用肩膀扛著半截橋十六年，是整個暑假最大的畫面，復名後坐在岸邊曬腳 | [`monster-list.md`](monster-list.md)、[`bestiary.md`](bestiary.md) |
 | `summer-cast` | 風鈴哨塔、東境哨站、回頭礁、東橋的人物：先交設定圖，再交立牌三面與頭像 | [`npc-list.md`](npc-list.md) 第 9、10 節 |
-| `summer-objects` | 兩張新地圖的建築與物件。最急的三件：哨塔本體、半截沉船「停石號」、潮汐牌 | [`scene-objects.md`](scene-objects.md) 的「要畫的物件」，出現在風鈴哨塔、回頭礁的 |
-| `summer-pages` | 主線插圖，檔名以 `ch-g3-eleventh-chime`、`m3-walking-griffin`、`ch-g5-low-tide`、`m5-how-long-dark` 開頭 | [`scene-list.md`](scene-list.md) |
+| `summer-objects` | 兩張新地圖的建築與物件。最急的五件：哨塔本體、半截沉船「停石號」、潮汐牌、亮著燈的客棧、長著肩膀的橋墩。東境哨站的軍旗與食堂、東橋的舊門板、木樁、警告牌、牆上的大紙接著畫 | [`scene-objects.md`](scene-objects.md) 的「要畫的物件」，出現在風鈴哨塔、回頭礁的 |
+| `summer-pages` | 十幕主線插圖，檔名以 `ch-g3-eleventh-chime`、`m3-walking-griffin`、`ch-g3-never-out`、`m3-eleventh-ring`、`m3-four-small-things`、`ch-g5-low-tide`、`m5-how-long-dark`、`ch-g5-river-moved`、`m5-still-holding`、`m5-same-winter` 開頭。先畫每一幕的章回頁（`t01` 到 `t03`），再畫轉折 | [`scene-list.md`](scene-list.md) |
 
    - **地面**：回頭礁需要退潮的石頭平臺（裂縫把地面分成整齊的方塊）與潮池邊；風鈴哨塔需要高處的短草坡，草全朝同一個方向倒。放在 `summer-objects`。
    - 風鈴哨塔的正中央是**十二只大小不一的銅風鈴**，沿塔頂的高石牆圍成一圈，第十一只的鈴舌纏著褪色的斜紋布條。這是整章的記憶點。
-   - 暑假後三幕的劇本還在寫，寫好後再開第二包（`bridge-colossus`、`torn-banner` 等）。
+   - 東橋的寇爾還沒有小地圖立牌（頭像已有），請一起補三面。
+   - 暑假的支線正在寫，寫好後人物與插圖會自動加進清單。
 10. 介面元件第二批（[`ui-kit.md`](ui-kit.md)）。
 
 人物的姓名、代號以 `npc-list.md` 為準；`src/ui/art-list.ts` 由程式產生，合併時我會重產，不必手動解衝突。
