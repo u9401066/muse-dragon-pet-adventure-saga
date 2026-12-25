@@ -13,6 +13,7 @@ import { WORN } from '../art-list.ts';
 import { bladeClip, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, dragonArt, mountOf, type Worn } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
 import { stream } from '../../../assets/battle/stream.ts';
+import { finish, reflects } from '../../../assets/battle/worn/surface.ts';
 
 export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; look?: string; /** 龍息旺度 0–5 */ vigor: number }
 
@@ -92,14 +93,21 @@ export class BattleScene extends Phaser.Scene {
         if (gen !== this.generation || !this.sys.isActive() || !this.wearing.has(slot) || this.layers.has(slot)) return;
         if (image && !this.textures.exists(key)) {
           const clip = bladeClip(item);
-          if (!clip) this.textures.addImage(key, image);
-          else this.textures.addCanvas(key, canvas(image.width, image.height, 1, ({ g }) => {
-            g.beginPath();
-            for (const [x, y] of clip) g.lineTo(x * image.width, y * image.height);
-            g.closePath();
-            g.clip();
-            g.drawImage(image, 0, 0);
-          }));
+          // 只做一次小張合成，兩種光線沿用同一個握點與裁切。下一場直接沿用。
+          const size = item.slot === 'weapon' ? 288 : item.slot === 'shield' ? 192 : 128;
+          const make = (lit: boolean) => canvas(size, size, 1, ({ g }) => {
+            if (clip) {
+              g.beginPath();
+              for (const [x, y] of clip) g.lineTo(x * size, y * size);
+              g.closePath(); g.clip();
+            }
+            g.drawImage(image, 0, 0, size, size);
+            finish(g, item.id, lit);
+          });
+          this.textures.addCanvas(key, make(false));
+          if (reflects(item.id) && (item.slot === 'weapon' || item.slot === 'shield')) {
+            this.textures.addCanvas(key + '-lit', make(true));
+          }
         }
         if (this.textures.exists(key)) this.layers.set(slot, this.add.image(0, 0, key).setVisible(false));
       };
@@ -141,6 +149,11 @@ export class BattleScene extends Phaser.Scene {
       const actor = slot === 'cape' || slot === 'bell' ? this.dragon : this.sylvie;
       const img = actor.img, mount = mountOf(img.texture.key, item);
       if (!mount) { layer.setVisible(false); continue; }
+      if (!this.d.still && (slot === 'weapon' || slot === 'shield') && reflects(id)) {
+        const lit = img.texture.key.endsWith(slot === 'weapon' ? '-attack' : '-guard');
+        const target = 'gear-' + id + (lit ? '-lit' : '');
+        if (target !== layer.texture.key) layer.setTexture(target);
+      }
       const z = slot === 'bell' ? .3 : slot === 'weapon' ? .2 : .1;
       layer.setVisible(true).setDepth(img.depth + z).setOrigin(mount.originX, mount.originY);
       const dx = (mount.x - img.displayOriginX) * img.scaleX, dy = (mount.y - img.displayOriginY) * img.scaleY;
