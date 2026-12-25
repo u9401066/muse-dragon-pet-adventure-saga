@@ -62,7 +62,9 @@ export function report(): string {
   const folk = new Map<string, { code: string; art: string; at: Set<string> }>();
   for (const { z, rows } of data) for (const r of rows) if (r.needArt && r.kind === '人物') { const e = folk.get(r.name) ?? { code: PEOPLE[r.name] ?? '—', art: r.art, at: new Set<string>() }; e.at.add(z.name); folk.set(r.name, e); }
   const talkers = quests.flatMap((q) => Object.values(q.nodes).flatMap((k) => (k.type === 'line' || k.type === 'testify') && q.cast?.[k.speaker] ? [q.cast[k.speaker]!] : []));
-  for (const name of new Set(talkers)) { const code = PEOPLE[name] ?? '—'; if (!folk.has(name) && !portraitOf(code) && !avatarOf(code)) folk.set(name, { code, art: '缺頭像立繪（地圖上不出現）', at: new Set(['只在對話裡']) }); }
+  // 會說話的失名者用自己的戰鬥圖，不必另外畫
+  const recalled = new Set(quests.flatMap((s) => Object.entries(s.cast ?? {})).filter(([code]) => /-(blank|restored)$/.test(code)).map(([, name]) => name));
+  for (const name of new Set(talkers)) { const code = PEOPLE[name] ?? '—'; if (!folk.has(name) && !recalled.has(name) && !portraitOf(code) && !avatarOf(code)) folk.set(name, { code, art: '缺頭像立繪（地圖上不出現）', at: new Set(['只在對話裡']) }); }
   const rank = (a: string) => (a.includes('正面') ? 0 : a.includes('頭像') ? 1 : 2);
   out += `\n## 要畫的人物（給 Codex，${folk.size} 位）\n\n檔名：立牌 \`assets/map/npc-<代號>.webp\`、\`-side\`、\`-back\`；立繪 \`assets/portraits/<代號>-neutral.webp\`。\n\n${head('人物', '代號', '缺什麼', '出現在')}`;
   for (const [name, e] of [...folk].sort((a, b) => rank(a[1].art) - rank(b[1].art))) out += line([name, `\`${e.code}\``, e.art, [...e.at].join('、')]);
