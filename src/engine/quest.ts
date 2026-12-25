@@ -21,6 +21,26 @@ export function stateOf(q: Quest, p: Progress): QuestState {
 }
 export const beatOf = (q: Quest, p: Progress) => q.beats[p.story[q.questId]?.beat ?? 0];
 
+/** 一個地方同時進行（等人接或已接下）的支線上限。再多，孩子就不知道該先找誰 */
+export const AT_ONCE = 4;
+/** 前面排了幾件事：淺的先出現，後來才開放的不會把先出現的擠掉 */
+const depthOf = (q: Quest, all: ReadonlyMap<string, Quest>): number =>
+  Math.max(0, ...(q.needs ?? []).map((f) => { const from = all.get(f.split(':')[1] ?? ''); return 1 + (from ? depthOf(from, all) : 0); }));
+/**
+ * 現在看得到的任務。主線、已接下與做完的都在；還沒接的支線，每個地方補到 AT_ONCE 條為止，
+ * 而且同一個人身上一次只有一件事。做完一條，下一條才出現。
+ */
+export function onOffer(quests: readonly Quest[], p: Progress): Quest[] {
+  const all = new Map(quests.map((q) => [q.questId, q])), state = new Map(quests.map((q) => [q, stateOf(q, p)])), kept = new Set(quests.filter((q) => q.thread === 'main' || state.get(q) !== 'open'));
+  const count = new Map<string, number>(), busy = new Set<string>();
+  const take = (q: Quest) => { kept.add(q); count.set(q.zone, (count.get(q.zone) ?? 0) + 1); busy.add(`${q.zone}/${q.beats[0]!.object}`); };
+  const side = quests.filter((q) => q.thread !== 'main');
+  side.filter((q) => state.get(q) === 'taken').forEach(take);
+  for (const { q } of side.filter((q) => state.get(q) === 'open').map((q) => ({ q, depth: depthOf(q, all) })).sort((a, b) => a.depth - b.depth))
+    if ((count.get(q.zone) ?? 0) < AT_ONCE && !busy.has(`${q.zone}/${q.beats[0]!.object}`)) take(q);
+  return quests.filter((q) => kept.has(q));
+}
+
 /** 這個地方接下來的一幕主線 */
 export const actOf = (quests: readonly Quest[], zone: string, p: Progress): Quest | undefined =>
   quests.filter((q) => q.thread === 'main' && q.zone === zone && ['open', 'taken'].includes(stateOf(q, p))).sort((a, b) => a.act! - b.act!)[0];

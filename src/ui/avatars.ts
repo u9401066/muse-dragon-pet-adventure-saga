@@ -6,11 +6,16 @@ import gargoyle from '../../assets/foes/gate-gargoyle-restored.webp';
 import armorBlank from '../../assets/foes/hollow-armor-blank.webp';
 import armor from '../../assets/foes/hollow-armor-restored.webp';
 import straw from '../../assets/foes/straw-guard-restored.webp';
+import treant from '../../assets/foes/old-treant-restored.webp';
+import ox from '../../assets/foes/stone-ox-restored.webp';
+import wyvern from '../../assets/foes/parchment-wyvern-restored.webp';
+import siren from '../../assets/foes/prow-siren-restored.webp';
 import { AVATARS } from './art-list.ts';
 
 /** 在地圖上變成可交談對象的失名者也沿用本來的樣子。 */
 export const COMPANIONS: Readonly<Record<string, string>> = {
   'lost-courier-horse-restored': horse, 'tankard-imp-blank': cups, 'tankard-imp-restored': imp,
   'grain-measure-restored': measure, 'gate-gargoyle-restored': gargoyle, 'hollow-armor-blank': armorBlank, 'hollow-armor-restored': armor, 'straw-guard-restored': straw,
+  'old-treant-restored': treant, 'stone-ox-restored': ox, 'parchment-wyvern-restored': wyvern, 'prow-siren-restored': siren,
 };
 export const avatarOf = (code: string): string | undefined => AVATARS[code] ?? COMPANIONS[code];

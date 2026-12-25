@@ -9,7 +9,7 @@ import { perksOf } from '../engine/gear.ts';
 import { vigor, type Breath } from '../engine/breath.ts';
 import { nextStage, levelOf, STAGE_NAME } from '../engine/growth.ts';
 import { bearing, objectsOf, present } from '../engine/map.ts';
-import { beatOf, changedTalk, dress, has, questAt, stateOf, actOf } from '../engine/quest.ts';
+import { beatOf, changedTalk, dress, has, onOffer, questAt, stateOf, actOf } from '../engine/quest.ts';
 import { surveyQuestion, type SurveyQuestion } from '../engine/survey.ts';
 import { taipeiDate, type Gains, type GameAction, type Result } from '../save/actions.ts';
 import { Book, type Backend } from '../save/book.ts';
@@ -157,7 +157,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     setNear(null); setOverlay(null); setWhere('kingdom');
   };
   /** 這個地區現在該擺出來的東西：主線解開前後不同，支線也會添上人和物件 */
-  const viewOf = (z: Zone): Zone => { const { progress } = book.current!.save; return dress(present(z, !!progress.story[z.story]?.ending), quests, progress); };
+  const viewOf = (z: Zone): Zone => { const { progress } = book.current!.save; return dress(present(z, !!progress.story[z.story]?.ending), onOffer(quests, progress), progress); };
   const looks = (z: Zone) => objectsOf(viewOf(z)).map((e) => e.id).join();
   const shown = useRef('');
   /** 劇情走完一段後，把新出現或消失的東西換上 */
@@ -206,7 +206,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const goal = zone.beats[told.beat];
   /** 第一幕走完之後，接著演的那一幕 */
   const act2 = save && !goal ? actOf(quests, zone.id, save.progress) : undefined, scene = act2 && beatOf(act2, save!.progress);
-  const local = save ? quests.filter((q) => q.zone === zone.id).map((q) => ({ q, state: stateOf(q, save.progress), beat: beatOf(q, save.progress) })) : [];
+  const local = save ? onOffer(quests, save.progress).filter((q) => q.zone === zone.id).map((q) => ({ q, state: stateOf(q, save.progress), beat: beatOf(q, save.progress) })) : [];
   /** 還埋在地下的目標不標出來，讓幼龍去聞 */
   const hidden = (id: string) => !!save && !save.progress.opened.includes(`${zone.id}/${id}`) && objectsOf(viewOf(zone)).some((e) => e.id === id && e.buried);
   const pins: Pin[] = [...(goal ? [{ id: goal.object, kind: 'main' as const, shy: !!goal.trail || hidden(goal.object) }] : []), ...local.flatMap(({ q, state, beat }): Pin[] => (beat && (state === 'taken' || state === 'open') ? [{ id: beat.object, kind: q.thread === 'main' ? 'main' : state, shy: (state === 'taken' || q.thread === 'main') && (!!beat.trail || hidden(beat.object)) }] : []))];
@@ -257,7 +257,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       world!.zoneScene.openChest(near.id);
     }
     if (goal && near.id === goal.object) return setOverlay(resume(zone.story));
-    const task = questAt(quests, zone.id, near.id, save!.progress);
+    const task = questAt(onOffer(quests, save!.progress), zone.id, near.id, save!.progress);
     if (task) return setOverlay(resume(task.questId));
     if (near.kind === 'foe') return setOverlay({ kind: 'ask', o: near });
     // 第一次仔細看，可能會發現小東西

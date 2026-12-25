@@ -1,0 +1,661 @@
+{
+  "questId": "q3-ox-day-off",
+  "title": "石牛的休假日",
+  "curriculum": [
+    "綜 Ad-II-1",
+    "英 Ac-II-2"
+  ],
+  "grade": 3,
+  "thread": "companion",
+  "status": "published",
+  "zone": "millstone",
+  "giver": "湯瑪",
+  "note": "石牛第一次放假，不知道要做什麼。孩子們教牠一個不用做事的遊戲。",
+  "needs": [
+    "done:ch-g3-millstone-wall"
+  ],
+  "cast": {
+    "shipwright": "葛羅",
+    "woman": "貝嬸"
+  },
+  "beats": [
+    {
+      "object": "thomas",
+      "at": "a01",
+      "until": "b01",
+      "objective": "湯瑪坐在凳子上，凳子自己走到街上去了。去看看"
+    },
+    {
+      "object": "ox-hide",
+      "at": "b01",
+      "until": "c01",
+      "objective": "石牛躲好了。到糧倉東邊的路燈那裡，假裝找一找"
+    },
+    {
+      "object": "tiny-ox",
+      "at": "c01",
+      "until": "d01",
+      "objective": "有人也想玩。過橋以後，跟著很小很小的蹄印找",
+      "trail": {
+        "mark": "hoof",
+        "way": [
+          [
+            13,
+            7
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            13,
+            19
+          ]
+        ],
+        "others": [
+          {
+            "mark": "paw",
+            "way": [
+              [
+                8,
+                17
+              ],
+              [
+                6,
+                17
+              ],
+              [
+                5,
+                18
+              ]
+            ],
+            "note": "鎮長的狗也在找人。牠只找到芬恩的鹹魚。"
+          },
+          {
+            "mark": "boot",
+            "way": [
+              [
+                9,
+                12
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                12,
+                12
+              ]
+            ],
+            "note": "小布的鞋印，走三步就轉一圈。他在找自己躲的地方。"
+          }
+        ]
+      }
+    },
+    {
+      "object": "ox-hide",
+      "at": "d01",
+      "objective": "太陽下山了，帶小石牛回到路燈旁邊"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ox-hide",
+      "kind": "npc",
+      "sprite": "stone-ox-restored",
+      "name": "石牛",
+      "at": [
+        14,
+        7
+      ],
+      "when": "before",
+      "talk": [
+        "石牛看著你，前腳在地上輕輕刮了一下。牠在問，有沒有事要牠做。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "tiny-ox",
+      "talk": [
+        "拳頭大的小石牛，今天站得好好的。底座刻著：「學徒第一次刻，師傅說不准笑。」",
+        "頭上戴著一頂橡實帽子。帽子裡面用針刻了一行小字：「明天再玩。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "湯瑪坐在凳子上曬太陽，曬著曬著，糧倉的牆壁開始往後退。他低頭一看，凳子離開了地面。石牛用兩隻角托著他，一步一步，正往街上走。",
+      "en": "Thomas is sitting in the sun. His stool begins to move. The stone ox is carrying him!",
+      "listen": "ox",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "我……沒有要去哪裡啊。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "石牛停下來，把他輕輕放好。前腳在石板上刮了一下，嚓，然後抬起頭，看著他。小布嚇得跳到矮牆上：「快跑！牠上次衝出來以前，也有刮地板！」",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "衝什麼衝！牠今天放假，閒得難過。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "蘿絲的爹葛羅說，石牛推磨推累了，變成石像睡了好些日子，昨天才醒。他叫牠今天別做事，結果天還沒亮，牠就出門找事做了。養鵝的貝嬸帶鵝過街，牠也排進去，走在最後面。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "鵝走到河邊，下水。石牛也下水，咕嚕咕嚕沉到底，又從對岸走上來，頭上頂著一條魚。貝嬸說，她家的鵝到現在還沒笑完。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那牠刮那一下，是什麼意思？",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "拿去看。這塊板子掛在磨坊裡，掛了四十年，沒有人認真讀過。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "怎麼看石牛的心情",
+      "text": "石牛不會說話，可是牠什麼都告訴你了。\n\n【耳朵】往前，牠在聽你說話。貼在頭上，牠怕了。退後幾步，給牠地方。\n\n【鼻子】噴一口長長的氣，牠很高興。連著噴三口短短的，牠很急。\n\n【前腳】刮一下，停住，抬頭看你，牠在問：「有沒有事要我做？」低著頭，一直刮，不看你，牠要衝了。快讓開！\n\n【急的時候】牠一急，就想找事做，越做越急。這時候別催牠，也別拉牠。陪牠站著，一起吐一口長長的氣。你慢下來，牠就慢下來。\n\n【跌倒的時候】先等牠把四條腿收到肚子底下。再叫牠抬頭，看一個不會動的東西。後腿先撐起來，前腿再撐起來。站好以後，數到三，才走第一步。\n\n這些事，都是牠教我的。我剛來的時候，比牠還急。",
+      "glossary": [
+        {
+          "word": "催",
+          "meaning": "一直叫人快一點"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-ox-day-off-p01-1",
+          "level": "retrieve",
+          "prompt": "石牛噴了一口長長的氣，牠是什麼心情？",
+          "choices": [
+            "很急",
+            "很怕",
+            "很高興",
+            "很生氣"
+          ],
+          "answer": 2,
+          "explanation": "板子上寫著：「噴一口長長的氣，牠很高興。」短短的三口，才是急。"
+        },
+        {
+          "id": "q3-ox-day-off-p01-2",
+          "level": "infer",
+          "prompt": "石牛對湯瑪刮了一下地，又抬頭看他。牠想做什麼？",
+          "choices": [
+            "想請湯瑪給牠一件事做",
+            "想把湯瑪從街上趕走",
+            "想把腳上的泥巴刮掉",
+            "想衝過去撞湯瑪的凳子"
+          ],
+          "answer": 0,
+          "explanation": "要衝的時候是「低著頭，一直刮，不看你」。石牛只刮一下，又抬頭看人，是在問：「有沒有事要我做？」"
+        },
+        {
+          "id": "q3-ox-day-off-p01-3",
+          "level": "interpret",
+          "prompt": "板子上為什麼說「你慢下來，牠就慢下來」？",
+          "choices": [
+            "石牛走路比人還要慢",
+            "石牛聽不懂太長的話",
+            "人走得快，石牛追不上",
+            "急的心情會傳給別人"
+          ],
+          "answer": 3,
+          "explanation": "板子上說，石牛急的時候別催，要陪牠站著，一起吐氣。旁邊的人不急了，牠也會跟著安靜下來。"
+        }
+      ],
+      "next": "a08b"
+    },
+    "a08b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "「我剛來的時候，比牠還急。」這是誰寫的？",
+      "next": "a08c"
+    },
+    "a08c": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "……我。那年我三十二歲。字很醜，不准笑。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "話剛說完，石牛走到你面前。嚓。牠抬起頭，兩隻耳朵都往前，等著。鼻子裡噴出三口短短的氣，噗、噗、噗。",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "choice",
+      "prompt": "牠很急。你怎麼回答牠？",
+      "options": [
+        {
+          "text": "「今天沒有事，去睡覺吧。」",
+          "next": "a11a"
+        },
+        {
+          "text": "「那你陪我站一下。」",
+          "next": "a11b"
+        }
+      ]
+    },
+    "a11a": {
+      "type": "narration",
+      "text": "石牛很聽話。牠馬上躺下來睡覺，躺得整整齊齊，兩隻眼睛睜得好大。過了一會兒，牠抬起頭看你，好像在問：睡完了，然後呢？",
+      "next": "a12"
+    },
+    "a11b": {
+      "type": "narration",
+      "text": "你們一起站著，一起吐氣。石牛的耳朵慢慢鬆了。牠站得真好，一動也不動。站完了，牠抬起頭看你，好像在問：站完了，然後呢？",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "牠不會休息。牠只會做事。",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "那就叫牠做一件「什麼都不用做」的事！捉迷藏！",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "小布蹲下來，對著大大的石頭耳朵，說得很慢：「找一個地方，躲好，不要動，等人來找你。」聽到「不要動」，石牛噴了一口好長的氣。",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "smile",
+      "text": "“Close your eyes!” 閉上眼睛，不准偷看。我來數。",
+      "en": "I will count. Close your eyes!",
+      "listen": "eyes",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“One, two, three, four, five…”",
+      "en": "One, two, three, four, five.",
+      "listen": "five",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "石牛往東邊走。咚，咚，咚，地上的小石頭都跳了起來。閉著眼睛的人，也全都知道牠躲在哪裡。",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "smile",
+      "text": "“Ready or not, here I come!” 不管躲好了沒有，我來囉！",
+      "en": "Ready or not, here I come!",
+      "listen": "ready",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "糧倉東邊有一盞路燈，燈柱跟手腕一樣細。石牛站在燈柱後面，左邊露出一個頭，右邊露出一個屁股。牠緊緊閉著眼睛。",
+      "en": "The ox is behind the lamp. We can see its head. We can see its tail, too!",
+      "listen": "behind",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我看見牛。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "希爾薇趕快往牠嘴裡塞了半塊餅。石牛的耳朵豎得好高，連鼻子都不敢出氣。牠覺得，自己看不見別人，別人就看不見牠。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "奇怪，牠到底躲在哪裡呢？",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Is it under the bridge? No!” 橋底下，沒有。",
+      "en": "Is it under the bridge? No!",
+      "listen": "under",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Is it in the barrel? No!” 桶子裡，也沒有。",
+      "en": "Is it in the barrel? No!",
+      "listen": "barrel",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "貝嬸提著籃子走過來，看看路燈，看看石牛，又看看大家的臉。她懂了。她清清喉嚨，說得比平常大聲三倍。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "哎呀，這裡什麼時候多了一塊大石頭？正好，我的帽子沒地方掛。",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "她把草帽掛在左邊的角上，走了。鐵匠杜根把皮帽子掛在右邊的角上，也走了。獵人沃恩沒有地方掛，只好放在牠的背上。",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "帽子底下，悄悄吐出一口長長的氣，長得把燈柱上的灰都吹掉了。這是牠今天第一次，沒有抬頭問：然後呢？",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠很高興。躲得很爛，可是很高興。",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "就在這時候，從很低很低的地方，傳來另外一種聲音。噗、噗、噗。三口短短的氣，小得像有人在吹蠟燭。接著，啪，有東西跌倒了。",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "地上有腳印！牛的腳印，只有豆子那麼大！往橋那邊去了！",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "豆子大的蹄印，每走三步，旁邊就有一個圓圓的小坑，那是跌倒的地方。草叢裡，那隻拳頭大的小石牛又站起來了。啪。又倒了。",
+      "en": "There is a very small ox in the grass. It stands up. It falls down again!",
+      "listen": "falls",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "牠一早就聽見石牛的腳步聲，好想跟上去。好不容易走到路燈附近，又一路跌回橋那邊去了。四條腿長短不一樣，牠越想快，就跌得越快。噗、噗、噗。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我抱牠起來！",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "等一下。板子上說，別拉牠。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "小石牛的底座刻著：「學徒第一次刻，師傅說不准笑。」下面還有一行很淺的字，別人只看見幾道刮痕。你蹲下來，念給大家聽。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "「師傅沒有笑。師傅陪牠站了一個下午。」念完，你在牠旁邊坐下來。大家也坐下來，一起吐了一口長長的氣。小石牛的耳朵，往前動了一下。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "order",
+      "prompt": "照板子上說的，一步一步陪小石牛站起來。",
+      "items": [
+        "把四條腿收到肚子底下",
+        "抬頭看一個不會動的東西",
+        "後腿先撐起來",
+        "前腿再撐起來",
+        "站好，數到三",
+        "走出第一步"
+      ],
+      "hint": "先收好腿，再抬頭。",
+      "explanation": "板子上說：先收腿，再抬頭，後腿先撐，前腿再撐，站好以後數到三，才走第一步。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "小石牛找了找，看中了幼龍的鼻子。那是附近最不會動的東西，因為幼龍正在忍著不打噴嚏。後腿，起來。前腿，起來。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "gentle",
+      "text": "“One, two, three. Good!” 慢慢來，我們不急。",
+      "en": "One, two, three. Good! Take your time.",
+      "listen": "time",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "一步。兩步。三步。四步！小布兩隻手抓緊帽子，拼命忍住，不敢叫出聲。小石牛噴了一口長長的氣，長得剛好吹彎了一根草。",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "哈啾！",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "小石牛被吹得滾了兩圈。大家都嚇了一跳。牠躺了一下，不慌不忙，把四條腿收到肚子底下，自己又做了一次。",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "你也想玩，對不對？走，還有一位躲著呢。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "太陽下山了，石牛還在路燈後面，連姿勢都沒有變。牠的頭上、角上、背上，全是帽子，一共十一頂。燈點起來，影子像一棵結滿果子的樹。",
+      "en": "The sun goes down. The ox is still there. It has eleven hats now!",
+      "listen": "hats",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "帽子的主人都回來了，站成一排，誰也不好意思先開口。天冷了，湯瑪的耳朵凍得紅紅的。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "我的帽子在最上面。誰去拿一下？",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "你去。你一拿，牠就知道被找到了。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "那……我的耳朵也不是很冷。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "葛羅靠在牆邊，抱著手臂。他說他只是路過，已經路過了三次。他的帽子在石牛的左耳朵上，還特地拍過灰塵。",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "當石像的時候不算，四十年來，我第一次看牠站著，沒有在等誰叫牠。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "小布打開手掌，小石牛自己站了起來，後腿先，前腿再。牠看見了那麼大的一頭牛，跟自己長得一樣，只是四條腿都一樣長。",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "choice",
+      "prompt": "小石牛抬頭看你，等你說話。牠可以怎麼玩？",
+      "options": [
+        {
+          "text": "換牠當鬼，讓牠去找石牛",
+          "next": "e1"
+        },
+        {
+          "text": "讓牠自己去躲，大家一起找",
+          "next": "f1"
+        }
+      ]
+    },
+    "e1": {
+      "type": "narration",
+      "text": "小布把牠放在地上。一步，兩步，三步。牠走了好久，誰也沒有幫忙。最後，牠的頭碰到大大的石頭腳。叩。",
+      "next": "e2"
+    },
+    "e2": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "gentle",
+      "text": "“Found you!” 找到你了。",
+      "en": "Found you!",
+      "listen": "found",
+      "next": "e3"
+    },
+    "e3": {
+      "type": "narration",
+      "text": "石牛睜開一隻眼睛，左看右看，才看見腳邊的小不點。牠把頭低下來，想跟牠碰碰鼻子。十一頂帽子一起滑下來，嘩啦，把小石牛蓋住了。",
+      "next": "e4"
+    },
+    "e4": {
+      "type": "narration",
+      "text": "小石牛不見了。石牛愣了一下。牠聞了聞那堆帽子，然後慢慢轉過身，把臉對著燈柱，閉上了眼睛。",
+      "next": "e5"
+    },
+    "e5": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "surprised",
+      "text": "“It is your turn!” 換牠當鬼了！",
+      "en": "Look! It is your turn!",
+      "listen": "turn",
+      "next": "e6"
+    },
+    "e6": {
+      "type": "narration",
+      "text": "帽子堆裡，傳出一口很小、很長的氣。湯瑪摸摸冷冷的耳朵，在凳子上坐下來。看樣子，這頂帽子，明天才拿得回去了。",
+      "next": "z1"
+    },
+    "f1": {
+      "type": "narration",
+      "text": "小布把牠放在地上。大家閉上眼睛，芬恩從一數到二十，因為小石牛走得慢。石板路上響起很輕很輕的腳步聲，喀，喀，喀，後來就聽不見了。",
+      "next": "f2"
+    },
+    "f2": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "surprised",
+      "text": "“Where is it?” 等一下……我是真的找不到了。",
+      "en": "Where is it? I really cannot find it!",
+      "listen": "where",
+      "next": "f3"
+    },
+    "f3": {
+      "type": "narration",
+      "text": "睜開眼睛，地上空空的。這一次，大家不是裝的。貝嬸翻開每一頂帽子，杜根趴在地上看，湯瑪連自己的口袋都找過了。小布急得快哭出來。",
+      "next": "f4"
+    },
+    "f4": {
+      "type": "narration",
+      "text": "石牛偷偷睜開一隻眼睛，往下看了看。細細的燈柱後面，貼著一個拳頭大的小不點，連耳朵都沒有露出來。牠沒有說，只把前腳挪過去一點，替牠擋住了風。",
+      "next": "f5"
+    },
+    "f5": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我看見牛。……兩隻。",
+      "next": "f6"
+    },
+    "f6": {
+      "type": "narration",
+      "text": "希爾薇在小布耳邊說了一句話。小布笑了，打了一個大大的呵欠。大家都回家睡覺。第二天早上，一大一小還躲在路燈後面，十一頂帽子上都是露水。",
+      "next": "z2"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "your-turn",
+      "title": "換你當鬼",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 14
+        },
+        {
+          "kind": "item",
+          "id": "mill-loaf"
+        }
+      ]
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "two-behind-the-lamp",
+      "title": "路燈後面有兩隻",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 14
+        },
+        {
+          "kind": "item",
+          "id": "mill-loaf"
+        }
+      ]
+    }
+  }
+}

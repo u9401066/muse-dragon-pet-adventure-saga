@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { itemFileSchema, foeFileSchema, questSchema, storyChapterSchema, zoneSchema, type Quest, type StoryNode } from '../src/content/schema.ts';
 import { isBlocked, objectsOf, present, reachable, roomZone, routeTo, safePosition, standTiles, step, TILE } from '../src/engine/map.ts';
 import { atEnd, clarity, loudness, printsAlong } from '../src/engine/trail.ts';
-import { actOf, changedTalk, dress, evidenceOf, has, questAt, stateOf } from '../src/engine/quest.ts';
+import { actOf, changedTalk, dress, evidenceOf, has, onOffer, questAt, AT_ONCE, stateOf } from '../src/engine/quest.ts';
 import { defaultSave } from '../src/save/types.ts';
 
 const json = (p: string): unknown => JSON.parse(readFileSync(p, 'utf-8'));
@@ -28,6 +28,10 @@ const walk = (nodes: Record<string, StoryNode>, from: string): Set<string> => {
   return seen;
 };
 
+/** 前置任務整條鏈，加上自己：目標可能是前面的任務擺上去的人 */
+const chain = (q: Quest): Quest[] => [...new Set([...(q.needs ?? []).flatMap((f) => quests.filter((x) => f.split(':')[1] === x.questId).flatMap(chain)), q])];
+const played = (q: Quest) => { const p = defaultSave().progress; for (const x of chain(q)) for (const f of x.needs ?? []) { const [, id, end] = f.split(':'); if (f.startsWith('done:')) p.story[id!] = { beat: 9, at: null, ending: end ?? 'x' }; else p.flags.push(f); } return p; };
+
 describe('smoke：劇本', () => {
   for (const s of [...stories.map((c) => ({ id: c.chapterId, start: c.startNode, nodes: c.nodes })), ...quests.map((q) => ({ id: q.questId, start: q.beats[0]!.at, nodes: q.nodes }))])
     test(`${s.id}：每個節點都走得到，對手與獎勵都存在`, () => {
@@ -47,10 +51,9 @@ describe('smoke：劇本', () => {
 for (const q of quests) describe(`smoke：支線 ${q.questId}`, () => {
   const zone = zones.find((z) => z.id === q.zone)!, story = `done:${zone.story}`;
   test('段落、新增的物件與改變的話都對得上地圖', () => {
-    const save = defaultSave(), p = save.progress;
-    for (const f of q.needs ?? []) { const [, id, end] = f.split(':'); if (f.startsWith('done:')) p.story[id!] = { beat: 9, at: null, ending: end ?? 'x' }; else p.flags.push(f); }
+    const p = played(q);
     expect([q.needs?.includes(story) ?? false, stateOf(q, p)][1]).toBe('open');
-    const full = dress(zone, [q], p), ids = objectsOf(full).map((o) => o.id);
+    const full = dress(zone, chain(q), p), ids = objectsOf(full).map((o) => o.id);
     expect(ids.filter((x, i) => ids.indexOf(x) !== i)).toEqual([]);
     for (const b of q.beats) expect(ids).toContain(b.object);
     for (const c of q.changes) expect([...ids, ...(q.adds ?? []).map((a) => a.id)]).toContain(c.object);
@@ -64,13 +67,13 @@ for (const q of quests) describe(`smoke：支線 ${q.questId}`, () => {
 
 describe('smoke：跟著線索走', () => {
   // 主線與支線都查：腳印踩得到、終點就在目標旁邊、埋著的東西走得上去
-  const all = [...zones.map((z) => ({ id: z.id, zone: z, beats: z.beats })), ...quests.map((q) => { const p = defaultSave().progress; for (const f of q.needs ?? []) if (f.startsWith('done:')) p.story[f.split(':')[1]!] = { beat: 9, at: null, ending: f.split(':')[2] ?? 'x' }; else p.flags.push(f); return { id: q.questId, zone: dress(zones.find((z) => z.id === q.zone)!, [q], p), beats: q.beats }; })];
+  const all = [...zones.map((z) => ({ id: z.id, zone: z, beats: z.beats })), ...quests.map((q) => ({ id: q.questId, zone: dress(zones.find((z) => z.id === q.zone)!, chain(q), played(q)), beats: q.beats }))];
   test('每一條線索都走得通，也找得到目標', () => {
     for (const { id, zone, beats } of all) for (const b of beats) {
       if (!b.trail) continue;
       const seen = reachable(zone), target = zone.objects.find((o) => o.id === b.object);
       expect([id, b.object, !!target]).toEqual([id, b.object, true]);
-      for (const { way } of [b.trail, ...(b.trail.others ?? [])]) for (const p of way) expect([id, p, seen.has(p.join(','))]).toEqual([id, p, true]);
+      for (const { way } of [b.trail, ...(b.trail.others ?? [])]) for (const p of way) expect(`${id} ${p} ${seen.has(p.join(","))}`).toBe(`${id} ${p} true`);
       for (const p of printsAlong(b.trail.way)) expect([id, 'blocked', isBlocked(zone, Math.floor(p.x / TILE), Math.floor(p.y / TILE))]).toEqual([id, 'blocked', false]);
       const [c, r] = b.trail.way.at(-1)!;
       expect([id, Math.hypot(target!.at[0] - c, target!.at[1] - r) <= 2]).toEqual([id, true]);
@@ -160,4 +163,30 @@ describe('石磨鎮開場尋路', () => {
     expect(routeTo(map, 236, 598, [[4, 11], [5, 13]])).toEqual([]);
     expect(routeTo(map, 408, 264, goals)).toEqual([[408, 264]]);
   });
+});
+
+test('同一個地方最多四條支線、一人一件事；出現過的不會被擠掉，最後每一條都輪得到', () => {
+  const p = defaultSave().progress, side = quests.filter((q) => q.thread !== 'main'), finish = (id: string) => { p.story[id] = { beat: 9, at: null, ending: 'x' }; };
+  const open = () => onOffer(quests, p).filter((q) => q.thread !== 'main' && ['open', 'taken'].includes(stateOf(q, p)));
+  const seen = new Set<string>(); let before: string[] = [];
+  const look = (ended?: string) => {
+    const now = open(), ids = now.map((q) => q.questId);
+    for (const z of new Set(now.map((q) => q.zone))) {
+      const here = now.filter((q) => q.zone === z);
+      expect(here.length).toBeLessThanOrEqual(AT_ONCE);
+      expect(new Set(here.map((q) => q.beats[0]!.object)).size).toBe(here.length);
+    }
+    expect(before.filter((id) => id !== ended && !ids.includes(id))).toEqual([]);
+    ids.forEach((id) => seen.add(id)); before = ids;
+  };
+  look();
+  // 先把主線走到底，再一條一條做支線；每次都先接下再做完
+  for (const z of zones) { finish(z.story); look(); }
+  for (const q of quests.filter((x) => x.thread === 'main').sort((a, b) => a.act! - b.act!)) { finish(q.questId); look(); }
+  for (let i = 0; i < side.length && open().length; i++) {
+    const q = open()[0]!;
+    p.story[q.questId] = { beat: 1, at: null, ending: null }; look();
+    finish(q.questId); look(q.questId);
+  }
+  expect(side.map((q) => q.questId).filter((id) => !seen.has(id))).toEqual([]);
 });
