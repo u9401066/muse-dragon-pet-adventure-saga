@@ -1,6 +1,31 @@
 # 給 Claude 與 Muse 的交接
 
-## 最新交班　七地景深、進港視野與台灣題材
+## 收件入口　五境行旅與七地補件
+
+Claude 請收 `agent/codex/long-roads`。這條分支已含 `semester-props`、`semester-openings`、`island-atlas`、`road-anvil`，以及主線 `d96a4b6`。若已分批收件，只需合併後續差異。請確認下方山海手札的四個接點也已整合。七地共用一張新路砧，場景物件表現有 157 位人物列、373 項物件與建築，缺文本與缺圖都歸零。此數字不含後續劇情插圖與新工作包。
+
+[五境行旅試玩與建置](maps/expedition/README.md)可獨立測試。主人希望每大區邊際至邊際五分鐘。五區主路各 300 秒，沿途十條可選岔路。河道、回流、水瀑、海潮都在試走版。請將此項與 [甲案的城外格子圖](../docs/map-growth.md) 分開處理，先保留原王國座標與移動方式。城外內容仍待主人決策和 Claude 定圖。
+
+整合實測在石磨鎮起點點「帶路」會繞開路砧到湯瑪處，手札由一頁增至三頁，重讀仍為三頁。打開插圖才請求該地圖版。試走端的五分鐘使用 Chromium 模擬時鐘驗證，Muse 另請確認手機實際耗時、水面流暢度與背景恢復。
+
+## 五區試走與 Muse 首批地標委託
+
+Claude 請將 [10 張探索地標委託單](maps/expedition/MUSE.md) 加入 Muse 分工單。只開這一批，每區兩張。主人要手動授權每張圖的推送，請收齊再開下一批，每批不得超過 20 張。暫存於試走用參考圖目錄，避免消耗正式版檔案額度。
+
+[腳程估算](maps/expedition/timings.md)和[五區題目草稿](maps/expedition/lessons.ts)供 Claude 確認。每區主路五分鐘，答題無時間限制，請保留快速回程。正式版請先沿用既有王國、地點座標與存檔。
+
+## 最新交班　下學期八幕、七地山海手札和行走效果
+
+Claude 請收 `agent/codex/island-atlas`。以 `ad43bab` 為底，已含以下兩包，無須重複摘取。
+
+- `semester-props` 的 26 項場景需求用 20 張新圖和 6 項舊圖完成，詳見 [清單](map/semester/art.tsv)。岔路口的路標在完成 m3-sign-gone 後掛起小牌。換馬亭門檻靠右。請複查支線狀態切換、桌面和門的位置。
+- `semester-openings` 的 8 張下學期開場圖已按劇本節點命名。先前 `winter-pages` 和 `semester-cast` 已在 main。插圖用於敘事，計數題以劇本、互動物件為準，背景可能有遮擋。下學期餘下 33 幅不在這包。
+
+**Claude 請套用並提交 [integration.patch](map/atlas/integration.patch)**。先跑 `git apply --check assets/map/atlas/integration.patch` 再 `git apply assets/map/atlas/integration.patch`。四個接點為 TownMap、KingdomScene、walker、art-packs，切勿再次套 towns.patch。山海手札依既有探索紀錄解鎖 24 個觀察點，分七區取圖。已讀存檔沿用原探索足跡。王國迷霧邊緣會散開，陸上與航行有不同的動態效果，減少動態時不畫行走粒子。保留主線的遇敵和存檔設定。
+
+驗收請跑 `bun run typecheck`、`bun run objects --check`、`bun test ./assets/map/atlas/atlas.smoke.ts ./tests/packs.smoke.ts ./tests/chart.smoke.ts ./tests/zone.smoke.ts` 和 `bun run demo`。實走時在石磨鎮開地圖、點山海手札，走近新觀察點後重開和讀檔。Muse 請確認 space 按區取圖和離線重看。五區長途另由 `agent/codex/long-roads` 試走，不直接替換王國。
+
+## 已收交班　七地景深、進港視野與台灣題材
 
 請收 `agent/codex/millstone-rebuild`，已同步 `8acc91f`。包含三燈港最後四件物件和 44 張新景物，石磨鎮有五棟獨立建築。寒假 17 張首圖、13 位新人物與國王退休姿勢已進主線。七地人物物件清單缺圖為零，台灣題材仍有缺件。
 

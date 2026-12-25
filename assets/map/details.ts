@@ -153,10 +153,55 @@ import artWashTub from './prop-wash-tub.webp';
 import artWaterStone from './prop-water-stone.webp';
 import artWheatUrn from './prop-wheat-urn.webp';
 import artWindSlot from './prop-wind-slot.webp';
+import roadAnvil from './prop-road-anvil.webp';
 import artYardRack from './prop-yard-rack.webp';
+import post from './prop-signpost.webp';
+import m3goneCloaks from './semester/m3gone-cloaks.webp';
+import m3singSheep from './semester/m3sing-sheep.webp';
+import postHung from './semester/post.webp';
+import relayHouse from './semester/relay-house.webp';
+import relaySlots from './semester/relay-slots.webp';
+import relayRopes from './semester/relay-ropes.webp';
+import relayRoster from './semester/relay-roster.webp';
+import m3lettersShelf from './semester/m3letters-shelf.webp';
+import gwBox from './semester/gw-box.webp';
+import tsDesks from './semester/ts-desks.webp';
+import tsDesksJoined from './semester/ts-desks-joined.webp';
+import tsEight from './semester/ts-eight.webp';
+import noticeDoor from './semester/notice-door.webp';
+import noticeDrawers from './semester/notice-drawers.webp';
+import noticeDesk from './semester/notice-desk.webp';
+import notDrafts from './semester/not-drafts.webp';
+import notDrawer from './semester/not-drawer.webp';
+import notLadder from './semester/not-ladder.webp';
+import notLadderAfter from './semester/not-ladder-after.webp';
+import airRack from './semester/air-rack.webp';
 
 export const details: Readonly<Record<string, Sheet>> = {
   ...scenerySheets,
+  'detail-road-anvil': { url: roadAnvil },
+  // 岔路旅店和封印書庫的支線道具。鎖鏈書、酒杯小妖和老樹人沿用失名者圖，書架與燭台沿用室內圖。
+  'detail-post': { url: post },
+  'detail-m3gone-cloaks': { url: m3goneCloaks },
+  'detail-m3sing-sheep': { url: m3singSheep },
+  'detail-post-hung': { url: postHung },
+  'detail-relay-house': { url: relayHouse, foot: 0.935 },
+  'detail-relay-slots': { url: relaySlots },
+  'detail-relay-ropes': { url: relayRopes },
+  'detail-relay-roster': { url: relayRoster },
+  'detail-m3letters-shelf': { url: m3lettersShelf },
+  'detail-gw-box': { url: gwBox },
+  'detail-ts-desks': { url: tsDesks },
+  'detail-ts-desks-joined': { url: tsDesksJoined },
+  'detail-ts-eight': { url: tsEight },
+  'detail-notice-door': { url: noticeDoor },
+  'detail-notice-drawers': { url: noticeDrawers },
+  'detail-notice-desk': { url: noticeDesk },
+  'detail-not-drafts': { url: notDrafts },
+  'detail-not-drawer': { url: notDrawer },
+  'detail-not-ladder': { url: notLadder },
+  'detail-not-ladder-after': { url: notLadderAfter },
+  'detail-air-rack': { url: airRack },
   'detail-bakery': { url: artBakery },
   'detail-basket': { url: artBasket },
   'detail-bats-crack': { url: artBatsCrack },
@@ -314,11 +359,12 @@ export const details: Readonly<Record<string, Sheet>> = {
 
 // 同一物件取物前後或任務前後的造型都放在同一區，切換時不發新請求。
 const after: Record<string, readonly [string, string]> = {
+  post: ['m3-sign-gone', 'hung'],
   'toll-sign': ['q5-already-paid', 'fixed'],
   'tiny-ox': ['q3-ox-day-off', 'hat'],
   'old-millstone': ['q3-not-flour', 'cross'],
 };
-export const normalKey = (key: string): string => key.replace(/^detail-(toll-sign|tiny-ox|old-millstone|goose-cache)-(fixed|hat|cross|open)$/, 'detail-$1');
+export const normalKey = (key: string): string => key.replace(/^detail-(toll-sign|tiny-ox|old-millstone|goose-cache|post)-(fixed|hat|cross|open|hung)$/, 'detail-$1');
 
 export function detailOf(o: ZoneObject, done: readonly string[] = []): string | undefined {
   if (o.kind === 'npc' || o.kind === 'foe') return;
