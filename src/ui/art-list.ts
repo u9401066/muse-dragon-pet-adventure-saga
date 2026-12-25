@@ -1,14 +1,19 @@
 /** 自動產生，請勿手改：bun run content */
 import road0 from '../../assets/ref/expedition/mine.webp';
 import road1 from '../../assets/ref/expedition/r2-01.webp';
-import road2 from '../../assets/ref/expedition/r2-03.webp';
-import road3 from '../../assets/ref/expedition/r2-04.webp';
-import road4 from '../../assets/ref/expedition/r2-05.webp';
-import road5 from '../../assets/ref/expedition/tower-book.webp';
-import road6 from '../../assets/ref/expedition/tower-road.webp';
-import road7 from '../../assets/ref/expedition/tower-scale.webp';
-import road8 from '../../assets/ref/expedition/tower-star.webp';
-import road9 from '../../assets/ref/expedition/tower-tide.webp';
+import road2 from '../../assets/ref/expedition/r2-02.webp';
+import road3 from '../../assets/ref/expedition/r2-03.webp';
+import road4 from '../../assets/ref/expedition/r2-04.webp';
+import road5 from '../../assets/ref/expedition/r2-05.webp';
+import road6 from '../../assets/ref/expedition/r2-06.webp';
+import road7 from '../../assets/ref/expedition/r2-07.webp';
+import road8 from '../../assets/ref/expedition/r2-09.webp';
+import road9 from '../../assets/ref/expedition/r2-10.webp';
+import road10 from '../../assets/ref/expedition/tower-book.webp';
+import road11 from '../../assets/ref/expedition/tower-road.webp';
+import road12 from '../../assets/ref/expedition/tower-scale.webp';
+import road13 from '../../assets/ref/expedition/tower-star.webp';
+import road14 from '../../assets/ref/expedition/tower-tide.webp';
 import landmark0 from '../../assets/ref/expedition/muse/r1-03.webp';
 import landmark1 from '../../assets/ref/expedition/muse/r1-08.webp';
 import landmark2 from '../../assets/ref/expedition/muse/r2-08.webp';
@@ -1005,14 +1010,19 @@ import look14 from '../../assets/battle/looks/rock-idle.webp';
 export const ROAD: Readonly<Record<string, string>> = {
   'mine': road0,
   'r2-01': road1,
-  'r2-03': road2,
-  'r2-04': road3,
-  'r2-05': road4,
-  'tower-book': road5,
-  'tower-road': road6,
-  'tower-scale': road7,
-  'tower-star': road8,
-  'tower-tide': road9,
+  'r2-02': road2,
+  'r2-03': road3,
+  'r2-04': road4,
+  'r2-05': road5,
+  'r2-06': road6,
+  'r2-07': road7,
+  'r2-09': road8,
+  'r2-10': road9,
+  'tower-book': road10,
+  'tower-road': road11,
+  'tower-scale': road12,
+  'tower-star': road13,
+  'tower-tide': road14,
 };
 export const LANDMARK: Readonly<Record<string, string>> = {
   'r1-03': landmark0,
