@@ -19,12 +19,17 @@ import q3SeaOnWhichSide from './q3-sea-on-which-side.json';
 import q3ThreeLines from './q3-three-lines.json';
 import q3UnsoldBoat from './q3-unsold-boat.json';
 import q3WindCakes from './q3-wind-cakes.json';
+import q5AlreadyPaid from './q5-already-paid.json';
+import q5BinsThatHum from './q5-bins-that-hum.json';
 import q5BrothersWall from './q5-brothers-wall.json';
+import q5ElevenDonkeys from './q5-eleven-donkeys.json';
 import q5EndlessList from './q5-endless-list.json';
 import q5KoleWentEast from './q5-kole-went-east.json';
 import q5MirasLamp from './q5-miras-lamp.json';
 import q5ReturnedPoem from './q5-returned-poem.json';
 import q5SteadyShepherd from './q5-steady-shepherd.json';
+import q5StrawDayOff from './q5-straw-day-off.json';
+import q5ThreeLadles from './q5-three-ladles.json';
 export const files: readonly unknown[] = [
   m3BlackWhite,
   m3GrowingGranary,
@@ -46,10 +51,15 @@ export const files: readonly unknown[] = [
   q3ThreeLines,
   q3UnsoldBoat,
   q3WindCakes,
+  q5AlreadyPaid,
+  q5BinsThatHum,
   q5BrothersWall,
+  q5ElevenDonkeys,
   q5EndlessList,
   q5KoleWentEast,
   q5MirasLamp,
   q5ReturnedPoem,
   q5SteadyShepherd,
+  q5StrawDayOff,
+  q5ThreeLadles,
 ];
