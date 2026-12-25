@@ -2684,3 +2684,11 @@
 | `battle/spells/wind.webp` | 風息，飛羽迴旋六格 | 1536×256 WebP | 185888 | `b714db2d301d06c6c35ee6a2587079f0848b5c47679524311c6ec4c8723ca5cb` | Codex 原創，Canvas 程序繪製 |
 | `battle/spells/ice.webp` | 冰息，腳邊凝霜六格 | 1536×256 WebP | 147696 | `15a557eef050f1aab09867e4e5accc13151e8379966f8e15c5655061fca6572f` | Codex 原創，Canvas 程序繪製 |
 | `battle/spells/earth.webp` | 土息，玄武岩柱拔地而起六格 | 1536×256 WebP | 152204 | `5f4dafa84c2e3435cfc648a7ec98ec3e9f12e8e2eb388cdda0cba10d6bbdf663` | Codex 原創，Canvas 程序繪製 |
+| `scenes/m3-walking-griffin--t01.webp` | 主線章回頁〈剛好在散步〉 | 1080×720 WebP | 207080 | `333bb1f5225f4ef71467152e223e9fbdc2cc41dca2d3dc23fb91a3ece839fa2c` | ImageGen 原創，ImageMagick 分切製版。依 m3-walking-griffin 的 t01 劇情與人物設定繪製 |
+| `scenes/m3-walking-griffin--t02.webp` | 主線章回頁〈會跑的床單〉 | 1080×720 WebP | 189224 | `faa269b4167e4d2c3f7aa96e69ed1d6b6ef3a082453fc4b71cdac56690e1a948` | ImageGen 原創，ImageMagick 分切製版。依 m3-walking-griffin 的 t02 劇情與人物設定繪製 |
+| `scenes/m3-walking-griffin--t03.webp` | 主線章回頁〈誰來當第十一個〉 | 1080×720 WebP | 192620 | `b7f6e3a00292d17341b69a191bfbe036ab4e06876a370b5a991008a32e1c2581` | ImageGen 原創，ImageMagick 分切製版。依 m3-walking-griffin 的 t03 劇情與人物設定繪製 |
+| `scenes/m3-eleventh-ring--t02.webp` | 主線章回頁〈慢了半拍〉 | 1080×720 WebP | 181520 | `e70fd6b306e366b50f48d4b9fd06f648c64fa66e54f083dfba79493bacc6e187` | ImageGen 原創，ImageMagick 分切製版。依 m3-eleventh-ring 的 t02 劇情與人物設定繪製 |
+| `scenes/ch-g3-never-out--t01.webp` | 主線章回頁〈沒有人答的點名〉 | 1080×720 WebP | 193074 | `8bcf5dada2bc9f525f5910b2dfa833c6930beca854e833c1aee55a49c8c6e39b` | ImageGen 原創，ImageMagick 分切製版。依 ch-g3-never-out 的 t01 劇情與人物設定繪製 |
+| `scenes/ch-g3-never-out--t02.webp` | 主線章回頁〈兩針和一個空碗〉 | 1080×720 WebP | 176346 | `54d80d129ecff54cb0ea509e9164e5450b0610b2f1312241c3f1f315eaddd138` | ImageGen 原創，ImageMagick 分切製版。依 ch-g3-never-out 的 t02 劇情與人物設定繪製 |
+| `scenes/ch-g3-never-out--t03.webp` | 主線章回頁〈她自己答的〉 | 1080×720 WebP | 205716 | `d6504fc95de40a7d0ea65b38f4443a9926ccaa6979a17f80e66e217c49e21061` | ImageGen 原創，ImageMagick 分切製版。依 ch-g3-never-out 的 t03 劇情與人物設定繪製 |
+| `scenes/m3-eleventh-ring--t01.webp` | 主線章回頁〈風在發脾氣〉 | 1080×720 WebP | 164964 | `0bb749d9a878677ee97dbf097a4aa223de9706c3883b489a7291716d13dbbad5` | ImageGen 原創，ImageMagick 分切製版。依 m3-eleventh-ring 的 t01 劇情與人物設定繪製 |
