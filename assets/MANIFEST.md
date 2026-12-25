@@ -2029,3 +2029,4 @@
 | `scenes/w5-three-names-one-peak--f02.webp` | 銀脊山脈・一座山，三個名字，結尾 | 1080×720 WebP | 192400 | `dd8cfbbbad72892eb9ffa43fffed72d1bb17622909c36f8e37554f2548b375ae` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，羊皮紙邊，無字。傍晚，葛溫蹲在三面石柱（偏東、朝南、偏西）旁，和牽驢子的女孩一樣高，兩個人一起看著對面的山；石柱上的字只畫刻痕，不寫出可讀的字。`g03` 可共用 |
 | `scenes/w5-tracks-going-in--a02.webp` | 銀脊山脈・只進不出的腳印，開場 | 1080×720 WebP | 211820 | `1102883458cc7aff22fbac27d4ae7df1512c9c9b03a866dd1434f2706b1ff150` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，羊皮紙邊，無字。頭上倒扣銅鍋的年輕人張開雙臂擋在糧棚前，腳邊雪地三行兩個一對的小腳印，走進牆角小洞 |
 | `scenes/w5-tracks-going-in--d03.webp` | 銀脊山脈・只進不出的腳印，轉折 | 1080×720 WebP | 215392 | `2e3e58afb07e407fb656bd4660757689c0c25f257a07df64986a463ed0628324` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，羊皮紙邊，無字。雪地石堆上，細長的褐背白腹小獸直直站著，叼著一隻小老鼠（不畫血），回頭看著戴銅鍋的歐登；雪上三行腳印從小洞通到石堆 |
+| `dragon/egg.webp` | 龍蛋 | 384×512 WebP，透明背景 | 52940 | `5074c6bc7c2bb0f50b9df0c5a93356237b2efdb1a3b5c94c8bedcbdea986024c` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻，珍珠白色直立龍蛋、細緻鱗紋與金絲狀蛋殼紋 |
