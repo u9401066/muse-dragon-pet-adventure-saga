@@ -4,6 +4,7 @@ import chG3HarborBowl from './ch-g3-harbor-bowl.json';
 import chG3MillstoneWall from './ch-g3-millstone-wall.json';
 import chG3MissingSign from './ch-g3-missing-sign.json';
 import chG5CliffLine from './ch-g5-cliff-line.json';
+import chG5LowTide from './ch-g5-low-tide.json';
 import chG5MissingWord from './ch-g5-missing-word.json';
 import chG5SilentGranary from './ch-g5-silent-granary.json';
 export const files: readonly unknown[] = [
@@ -12,6 +13,7 @@ export const files: readonly unknown[] = [
   chG3MillstoneWall,
   chG3MissingSign,
   chG5CliffLine,
+  chG5LowTide,
   chG5MissingWord,
   chG5SilentGranary,
 ];
