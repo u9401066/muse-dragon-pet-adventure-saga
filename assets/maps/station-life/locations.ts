@@ -13,12 +13,13 @@ export const locations: Readonly<Record<string, Site>> = {
     motion: [['steam', 40, 68, 14]], lights: [],
   },
   'lantern-market': {
-    motion: [['steam', 15, 65, 9], ['steam', 84, 61, 10]],
+    motion: [['steam', 15, 67, 9], ['steam', 89, 64, 10]],
     lights: [
-      ['wick', 16.5, 17, 13], ['wick', 27, 20, 13], ['wick', 39, 22.5, 13],
-      ['wick', 51.5, 23.5, 14], ['wick', 64.5, 22.3, 13], ['wick', 76.5, 20, 13], ['wick', 89, 15, 14],
-      ['wick', 10, 48, 16], ['wick', 92.5, 45, 16],
-      ['wick', 26, 51, 9], ['wick', 74, 51, 9], ['wick', 29.6, 32.1, 7], ['wick', 34.6, 34.8, 6], ['wick', 41, 36.3, 7], ['wick', 47.2, 38, 6], ['wick', 54.5, 38, 7], ['wick', 62.1, 36.6, 6], ['wick', 69.1, 33.2, 7],
+      ['wick', 17, 22, 13], ['wick', 28, 26, 13], ['wick', 39, 29, 13],
+      ['wick', 50, 30, 14], ['wick', 61, 29, 13], ['wick', 72, 25, 13], ['wick', 88, 21, 14],
+      ['wick', 12, 54, 16], ['wick', 92, 54, 16],
+      ['wick', 29, 38, 8], ['wick', 34, 41, 7], ['wick', 41, 44, 7],
+      ['wick', 47, 44, 7], ['wick', 54, 44, 7], ['wick', 61, 42, 7], ['wick', 69, 39, 8],
     ],
   },
   'thousand-steps': {
@@ -29,15 +30,15 @@ export const locations: Readonly<Record<string, Site>> = {
     motion: [['leaves', 26, 37, 39]], lights: [['wick', 67, 51, 14], ['wick', 22, 16, 11]],
   },
   'smoking-vale': {
-    motion: [['steam', 26, 46, 46], ['steam', 37, 76, 49], ['steam', 70, 72, 12]],
-    lights: [['ember', 70, 81, 14]],
+    motion: [['steam', 18.4, 39.8, 37], ['steam', 23.6, 62, 44], ['steam', 74, 58, 12]],
+    lights: [['ember', 74, 70, 14]],
   },
   'swaying-bridge': {
     motion: [['steam', 13, 4, 19], ['leaves', 44, 40, 47]],
     lights: [['wick', 4, 44, 12], ['window', 27, 27, 10]],
   },
   'seashell-pass': {
-    motion: [['sand', 24, 76, 34]], lights: [['window', 83, 80, 13]],
+    motion: [['sand', 24, 76, 34]], lights: [['window', 85, 80.5, 13]],
   },
   'cloud-sea-hut': {
     motion: [['steam', 72, 4, 25], ['mist', 13, 52, 37], ['mist', 90, 54, 34], ['snow', 49, 12, 86]],
@@ -63,7 +64,7 @@ export const locations: Readonly<Record<string, Site>> = {
   },
   'persimmon-racks': { motion: [['leaves', 45, 6, 51]], lights: [] },
   'walled-garden': { motion: [['leaves', 28, 19, 37], ['bees', 69, 49, 18]], lights: [] },
-  'gold-lily-slope': { motion: [['bees', 35, 65, 27], ['leaves', 77, 45, 31]], lights: [] },
+  'gold-lily-slope': { motion: [['bees', 35, 65, 27], ['leaves', 78, 24, 20]], lights: [] },
   'marble-gorge': {
     motion: [['mist', 52, 55, 31], ['current', 50, 83, 17], ['ripple', 50, 95, 17]], lights: [],
   },
