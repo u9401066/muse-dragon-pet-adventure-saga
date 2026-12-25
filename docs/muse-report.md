@@ -34,3 +34,31 @@
 
 ### 真機走一遍（M-7 第 2 步）與挑字（第 3 步）
 - 未做：本輪只有 audit viewport，首頁（年級/作答時間/翻開第一頁/聲音）顯示正常、無拗口字句；長明城早課到出城門、大地圖邊界與坐船、行囊換裝、故意輸掉、滑掉重開、戰鬥 FPS 等待主人真手機走一遍後補記。
+
+## 2026-12-25 0.1.0 換版（main 42a87d9）
+
+裝置：Muse space（石磨鎮試玩）audit 的 desktop 與 mobile viewport，非真手機；FPS、搖桿、「只靠上方那行字和帶路能不能走到下一站」待主人真手機試玩回報。
+
+### 換成 main 最新版（0.1.0 第 1 點）
+- 重新確認 remote `main` 最新為 `42a87d9`（文件：0.1.0 整趟測試通過）。整個 `dist/game/`（85MB、339 圖、107 劇本包）與同一次打包的 `dist/server.js`（5.9MB）一起換，兩者同版；新版「跟著支線走」動作（`track`）已在本地結算驗證（跟支線、回主線、同 batch 冪等）。
+- 裝法同前：先清空舊資料夾再整包換上，遊戲程式檔改名 `game-4wxyrp52.bin` 由 `game/index.html` 內嵌 bootstrap fetch 後以 blob module 執行；iframe 載入前設 cloud gameBackend，首頁顯示「進度存在你的帳號，換手機也能接著玩」，audit 載入提示 0.3 秒。
+- saves DB 與 M-3/M-4/M-5 actions、漫遊 30 分鐘與工作經驗 2 小時排程保留；`getStatus` 改回 `0.1.0`。
+
+### 存檔備份還原測試（0.1.0 第 3 點）
+- 新增 `save_backups` 表與主人限定 actions：`backupSaves`（三本整列快照，只存 space 內）、`restoreSaveBackup`（寫回後重讀核對）、`getOwnerReport`（主人核對面板資料）、`runUpgradeCheck`（提交後自動跑一次：備份三本 → 重讀核對等級/金幣/劇情進度 → 還原備份一次 → 再重讀核對；還原只在目前存檔與備份完全相同時執行，不會蓋掉新進度；已核對過不重跑）。
+- 本地以新版 `dist/server.js` 模擬驗證：三本 fresh 建檔、備份後改動、還原後等級/金幣/劇情摘要與備份一致；`dev-saves/midgame.json` 經新版 `parseSave` 正常；adoptPet、presenceInRoom、roamJob、workJob、removeSave 皆正常。
+- 正式存檔的備份/重讀/還原核對由提交後的 `runUpgradeCheck` 在主人身分下執行，結果記在 `save_backups` 並顯示於 space 的「主人核對」面板；面板也可手動備份與還原（還原有二次確認）。
+
+### M-3 搬龍（0.1.0 第 2 點）
+- 搬移前後數值只在 space 內給主人看（「主人核對」面板列龍巢舊資料、搬移前存檔、搬移後的等級/經驗/親密度等），依 M-3 第 4 點本報告不寫數值。
+- 提交時檢查：`adopt_backup` 尚無紀錄（先前派工未完成），`runUpgradeCheck` 會在備份核對後一併重新派搬龍任務（備份舊資料、保留名字與親密度、龍巢舊資料不刪、已搬移不重複套用）；搬移完成後面板即顯示前後數值供主人確認。
+
+### 自動檢查（M-7 第 1 步）
+- `bun run typecheck` ✅
+- `bun run test` ❌ 566 pass / 1 fail：`所有任務一起跑 > 進度表是最新的`（tests/quest.smoke.ts 一帶）。照 M-7 只回報、未順手改程式，請 Claude 看 `docs/quest-progress.md` 是否需重跑 `bun run progress`。
+- `bun run balance --check` ✅（無輸出、exit 0）
+- `bun run demo` 未重跑：直接裝 main 42a87d9 已打包的 `dist/`，避免覆蓋打包產物。
+
+### 真機走一遍（M-7 第 2 步）與挑字（第 3 步）
+- 未做：本輪只有 audit viewport，首頁（年級/作答時間/翻開第一頁/聲音）顯示正常；長明城早課到出城門、上方那行字與「帶路」能否一路走到下一站、大地圖邊界與坐船、行囊換裝、故意輸掉、滑掉重開、戰鬥 FPS 等待主人真手機走一遍後補記。在哪裡停下來不知道做什麼，請記下當時上方那行字。
+- Git 名稱與信箱已確認為匿名設定（Muse <noreply@muse.dev>）。
