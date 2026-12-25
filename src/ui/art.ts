@@ -4,6 +4,7 @@ import { PORTRAIT, SCENE } from './art-list.ts';
 
 /** 劇本用通用小人登場的人物（cast），在這裡對到他自己的立繪代號。清單見 docs/portrait-list.md */
 export const PEOPLE: Readonly<Record<string, string>> = {
+  鹽販: 'salt-peddler', 亞倫: 'aaron', 巴洛: 'barlow', 黛絲: 'daisy', 威利: 'willy',
   湯瑪: 'thomas', 葛蘭: 'glenn', 巴特: 'bart', 芬恩: 'finn', 燭匠: 'clerk', 蘿絲: 'rose', 小布: 'boy', 米菈: 'mira',
   抱著書的女孩: 'book-girl', 坐窗邊的男孩: 'window-boy', 綁辮子的女孩: 'braid-girl',
   信使馬: 'lost-courier-horse-restored', 疊起來的錫杯: 'tankard-imp-blank', 酒杯小妖: 'tankard-imp-restored',

@@ -1,0 +1,434 @@
+{
+  "questId": "q5-sorry-donkey",
+  "title": "向驢子道歉",
+  "curriculum": [
+    "綜 Ba-III-2",
+    "英 B-III-2"
+  ],
+  "grade": 5,
+  "thread": "daily",
+  "status": "published",
+  "zone": "thunder-cliff",
+  "giver": "鹽販",
+  "note": "鹽販罵了十六年「笨驢」，現在想道歉。他買了一本海語的《驢子會話》，驢子聽完，舔了他的袖子。",
+  "needs": [
+    "done:ch-g5-cliff-line"
+  ],
+  "cast": {
+    "sailor": "鹽販"
+  },
+  "beats": [
+    {
+      "object": "sorry-peddler",
+      "at": "a01",
+      "until": "b01",
+      "objective": "北邊的彎道上，有人摘下帽子，正在跟驢子說話"
+    },
+    {
+      "object": "finn",
+      "at": "b01",
+      "until": "c00",
+      "objective": "書有兩頁黏住了。拿去給賣書的芬恩看看"
+    },
+    {
+      "object": "sorry-donkey",
+      "at": "c00",
+      "until": "d01",
+      "objective": "回彎道去，站在驢子看得見你的地方"
+    },
+    {
+      "object": "cairn-north",
+      "at": "d01",
+      "objective": "北邊的石堆後面蹲著一個有翅膀的東西。跟在希爾薇身後過去"
+    }
+  ],
+  "adds": [
+    {
+      "id": "sorry-peddler",
+      "kind": "npc",
+      "sprite": "sailor",
+      "name": "鹽販",
+      "at": [
+        10,
+        7
+      ],
+      "when": "before",
+      "talk": [
+        "車尾我用石頭墊住了，不會滑。牠不走，車就不走。車不走，我也只好站在這裡。"
+      ]
+    },
+    {
+      "id": "sorry-donkey",
+      "kind": "clue",
+      "sprite": "lost-courier-horse-restored",
+      "name": "鹽販的驢子",
+      "at": [
+        12,
+        5
+      ],
+      "when": "before",
+      "talk": [
+        "灰驢子站得穩穩的，兩隻耳朵豎著，身後拉著一車鹽。你走到牠面前，牠看看你，又把頭轉回去。"
+      ]
+    },
+    {
+      "id": "sorry-gargoyle",
+      "kind": "clue",
+      "sprite": "gate-gargoyle-restored",
+      "name": "守彎道的石像鬼",
+      "at": [
+        13,
+        6
+      ],
+      "when": "after",
+      "talk": [
+        "牠面朝外，蹲在路邊。車子從牠前面過去，牠就把尾巴收進來一點。",
+        "彎道上一顆碎石也沒有。牠每天早上用翅膀掃一遍。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "cairn-north",
+      "talk": [
+        "石堆底下壓著一張紙條，是鹽販的字：「此處要停車，看左右。這是阿對教我的。」"
+      ]
+    },
+    {
+      "object": "finn",
+      "talk": [
+        "鹽販又來買書了，一口氣三本。Three! 一本給羊，一本給狗，一本自己留著。舊的那本，驢子吃掉了半頁。",
+        "我跟他說，不管哪一本，都請先讀第三頁。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "往星塔的彎道上停著一輛鹽車，輪子後面用石頭墊著。鹽販站在驢子正前方，帽子拿在手裡，頭低低的，念一句，鞠一個躬。驢子在吃路邊的草，嚼得很專心。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "I am salty. 我親愛的驢子，I am very, very salty.",
+      "en": "I am salty, my dear donkey. I am very, very salty.",
+      "listen": "salty",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "驢子抬起頭看了他一眼，伸出舌頭，把他的袖子從手腕一路舔到手肘。舔完，牠又回去吃草，這一次的草大概比較有味道。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "牠相信你了。",
+      "en": "The donkey believes every word you said.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "相信什麼？我在跟牠說對不起！書上寫的，海語，芬恩說港口的驢子都聽得懂。",
+      "en": "What does it believe? I said sorry, and I read it from this book.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "你剛才說的是「我是鹹的」。",
+      "en": "You did not say sorry. You said that you taste like salt.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "鹽販低頭看書。sorry 那個字被鹽粒蓋住了，只露出頭一個 s 和最後一個 y，中間是他自己猜的。他把帽子戴回去，又摘下來。他說，葛妲把那兩個晚上講給他聽了。十六年前翻車那一夜，天上真的打過雷，驢子是想躲開。他卻逢人就說，都怪這頭驢子笨。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "罵了十六年，牠連名字都沒有，就叫笨驢。我想道歉，牠不理我。不理也罷，牠還不肯走。",
+      "en": "I called it stupid for sixteen years, and I never gave it a name.",
+      "listen": "stupid",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "從上個月起，走到這個彎牠就停。要等前面嘩啦啦掉完一陣石頭，牠才肯走。石頭有什麼好看的！",
+      "en": "It always stops at this bend. It waits until some stones fall down, and then it walks.",
+      "listen": "waits",
+      "next": "a09b"
+    },
+    "a09b": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "這一個月，我什麼都試過了。拍手，唱歌，拿胡蘿蔔在前面晃。牠吃了胡蘿蔔，還是不走。",
+      "en": "I clapped and sang songs, and I gave it carrots. It ate them all, but it did not walk.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "希爾薇聽到這裡，抬頭往彎道上方看了一眼，手按在盾上。她伸手向鹽販借了那本小冊子，交代他：「先別往前走，等我們回來。」書裡全是鹽粒，有兩頁黏得緊緊的，翻不開。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "芬恩接過書，搖了搖，掉出一小撮鹽。他拿出一把薄薄的木片，從書角慢慢推進去，一邊推一邊嘆氣，說這位客人的懷裡大概可以醃魚。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "My poor book! 他只讀了前兩頁。最要緊的在後面，他沒看到。",
+      "en": "My poor book! He only read two pages, and he missed the best part.",
+      "listen": "missed",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "啪的一聲，兩頁分開了，一個字也沒有破。芬恩吹掉上面的鹽，把書轉過來遞給你。他說，這本書他抄了四十本，退回來的有三十八本，每一本都是第三頁最新、最乾淨。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "驢子會話",
+      "text": "封面\nTalking with Donkeys\n跟驢子說話。一本一枚銅幣。驢子不滿意，恕不退錢。\n芬恩手抄。\n\n第一頁　見面\n“Good morning, ________.”\n線上請填牠的名字。驢子記得住名字，也記得住你用什麼口氣叫。站在牠看得見的地方說，不要從後面繞過去。\n\n第二頁　認錯\n“I am sorry. You were right, and I was wrong.”\n說完就閉嘴。真的，閉嘴。多說一句，牠就少信一句。看牠的耳朵：往後貼，是還在生氣；轉向你，是願意聽了。\n\n第三頁　問話\n“What is the matter? What are you looking at?”\n這一頁最短，也最少人讀。驢子不會回答你，所以問完以後，你要自己轉過頭，順著牠的耳朵看過去。\n三燈港有一頭拉魚的驢子，每次走到棧橋中間就停。大家罵了牠一個夏天。後來有人問了這兩句，蹲下來一看，牠前面那塊木板已經爛穿了。\n\n第四頁　常見的錯\nsorry 是「對不起」，salty 是「鹹的」。賣鹽的客人請特別小心。\n“You are wrong.” 是「你錯了」。這一句和第二頁那一句，長得很像，請不要念錯。\n\n封底\n這本書對馬也許有用。對騾子，請買兩本。",
+      "glossary": [
+        {
+          "word": "恕",
+          "meaning": "請原諒，表示不能答應"
+        },
+        {
+          "word": "棧橋",
+          "meaning": "從岸邊伸到水上、讓船靠著的長橋"
+        },
+        {
+          "word": "口氣",
+          "meaning": "說話時的語調和態度"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-sorry-donkey-p01-1",
+          "level": "retrieve",
+          "prompt": "三燈港那頭拉魚的驢子，為什麼總是停在棧橋中間？",
+          "choices": [
+            "牠在等人叫對牠的名字",
+            "牠不喜歡有人從後面走來",
+            "車上的魚太重，牠拉不動",
+            "牠前面的木板已經爛穿了"
+          ],
+          "answer": 3,
+          "explanation": "第三頁寫著：「蹲下來一看，牠前面那塊木板已經爛穿了。」大家罵了一個夏天，是因為沒有人去看。"
+        },
+        {
+          "id": "q5-sorry-donkey-p01-2",
+          "level": "infer",
+          "prompt": "你照第二頁認了錯，驢子的耳朵卻往後貼。牠要是會說海語，最可能說哪一句？",
+          "choices": [
+            "I am still angry at you.",
+            "I am ready to listen now.",
+            "I want to know your name.",
+            "I think the road is safe."
+          ],
+          "answer": 0,
+          "explanation": "第二頁說，耳朵「往後貼，是還在生氣」。I am still angry at you. 就是「我還在生你的氣」。耳朵轉向你，才是 ready to listen。"
+        },
+        {
+          "id": "q5-sorry-donkey-p01-3",
+          "level": "interpret",
+          "prompt": "芬恩說第三頁「最短，也最少人讀」。他想提醒買書的人什麼？",
+          "choices": [
+            "短的句子驢子聽不懂，要多說幾遍",
+            "這一頁的海語太難，看不懂可以跳過",
+            "人忙著說話，很少去看驢子在看什麼",
+            "只要問了這兩句，驢子就會乖乖往前走"
+          ],
+          "answer": 2,
+          "explanation": "第三頁說驢子「不會回答你」，問完「要自己轉過頭，順著牠的耳朵看過去」。棧橋那頭驢子被罵了一個夏天，也是因為沒有人去看。"
+        },
+        {
+          "id": "q5-sorry-donkey-p01-4",
+          "level": "evaluate",
+          "prompt": "四個人都買了這本書。照書上的意思，誰用得最好？",
+          "choices": [
+            "每天大聲念第二頁，念到驢子抬頭為止",
+            "驢子停在橋頭，他問完，就去看橋板",
+            "先把四頁全背熟，一個字也不念錯",
+            "填好名字，繞到驢子後面，親切地叫牠"
+          ],
+          "answer": 1,
+          "explanation": "書上要人問完以後「自己轉過頭」去看。認完錯要「閉嘴」，不必念個不停；第一頁又說「不要從後面繞過去」；背得熟，卻不去看，也沒有用。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "He talks and talks. 他說了那麼多句，沒有一句後面是問號。",
+      "en": "He talks all day, but he never asks a question.",
+      "listen": "question",
+      "next": "c00"
+    },
+    "c00": {
+      "type": "narration",
+      "text": "驢子還站在老地方。鹽販把書接過去，深呼吸三次，站到驢子看得見的地方，又忽然緊張起來，手指在書上滑來滑去，不知道該從哪一句開始。他把書轉過來，請你幫他挑。",
+      "next": "c00q"
+    },
+    "c00q": {
+      "type": "choice",
+      "prompt": "鹽販要認錯，該先對驢子說哪一句？",
+      "options": [
+        {
+          "text": "“I am sorry. You were right, and I was wrong.”",
+          "next": "c0a"
+        },
+        {
+          "text": "“Good morning. How are you today?”",
+          "next": "c0b"
+        },
+        {
+          "text": "“You are wrong.”",
+          "next": "c0c"
+        }
+      ]
+    },
+    "c0a": {
+      "type": "narration",
+      "text": "這一次，他每個字都念對了。驢子的兩隻耳朵轉過來，對著他停了一下。可是只有一下。牠又把耳朵轉回去，朝著原來的方向，好像那邊有一件更要緊的事。",
+      "next": "c01"
+    },
+    "c0b": {
+      "type": "narration",
+      "text": "驢子甩了一下尾巴。這一句很有禮貌，牠大概也覺得天氣不錯。可是牠的耳朵沒有轉過來，還是朝著原來的方向，不曉得在聽什麼。",
+      "next": "c01"
+    },
+    "c0c": {
+      "type": "narration",
+      "text": "驢子的耳朵刷地往後貼。鹽販一慌，帽子掉在地上，馬上被一隻蹄子踩住。他連忙翻到第四頁，念了三遍「請不要念錯」。等牠肯抬起蹄子，耳朵又轉回原來的方向。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "choice",
+      "prompt": "第三頁說，問完要自己轉過頭去看。在他開口問以前，你先替他看看驢子的哪裡？",
+      "options": [
+        {
+          "text": "看牠的耳朵。",
+          "next": "c11"
+        },
+        {
+          "text": "看牠的蹄子。",
+          "next": "c12"
+        },
+        {
+          "text": "看牠的鼻子。",
+          "next": "c13"
+        }
+      ]
+    },
+    "c11": {
+      "type": "narration",
+      "text": "風從左邊吹過來，草全倒向右邊，驢子的耳朵卻一動也不動。兩隻都朝著右前方，朝著路旁那座石堆的後面。",
+      "next": "c02"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "牠的前蹄停得很整齊。再往前一步，地上全是新掉的碎石，稜角還是白的；牠身後的路面，一顆碎石也沒有。",
+      "next": "c02"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "牠的鼻孔張得圓圓的，朝右前方一吸一吸。你跟著聞，聞到一股石粉的味道，跟剛鑿開的石頭一樣。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "What is the matter? What… What are you looking at?",
+      "en": "What is the matter? What are you looking at?",
+      "listen": "looking",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "念完，他照書上說的，自己轉過頭去。趕了十六年的車，他頭一次站在驢子旁邊，看牠在看的地方。右邊的石堆後面，蹲著一塊灰灰的大石頭。那塊石頭有翅膀。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "……牠每次停下來，都是在等那個東西先跳完。",
+      "en": "Each time, it stops and waits for that thing to finish jumping.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "路旁的石堆和對面一塊直立的大石，從下面看上去，剛好是兩根門柱。石像鬼蹲在後面，半邊翅膀是空白的羊皮紙。牠一聽見輪子的聲音，就繃緊爪子，準備往路上撲。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "牠把這個彎當成城門了，有車來就攔。大家退到我後面，我守著，你念。",
+      "en": "It thinks this bend is a gate. Everyone, stay behind me.",
+      "listen": "behind",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "battle",
+      "foe": "gate-gargoyle",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "「守此門者不眠不休。」石像鬼看看自己的爪子，再看看滿地碎石。那些石頭，是牠每次撲下來時蹬落的。牠張開翅膀，貼著地面，把石頭一點一點推到路邊，推得乾乾淨淨。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠說對不起了。用掃的。",
+      "en": "It is saying sorry, too. It is using its wings.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第二頁",
+      "text": "鹽販又檢查了一次墊在輪子後面的石頭。然後他繞到前面，站在驢子看得見的地方。\n\n他翻開書，看了看，又闔上了。\n\n「那天晚上，雷一直響。」他用自己的話說，「妳往路邊靠，我就拉妳。妳不走，我還是拉。後來車翻了，我從溝裡爬起來，全身都是鹽水，第一句話是罵妳。」\n\n驢子在嚼草。\n\n「我後來逢人就罵。罵久了，自己也信了。其實我那時候怕得要命，又不好意思說，就說是妳。」他把帽子在手裡轉了一圈，「上個月也是。妳停下來，我唱歌、我拍手、我叫妳笨驢，就是沒有問過妳，前面有什麼。」\n\n他吸一口氣，還要往下說。希爾薇把一根手指放在嘴唇上。\n\n第二頁。說完，就閉嘴。\n\n鹽販把嘴閉起來。這件事對他來說很不容易，他的兩撮鬍子都在動。\n\n風吹過彎道。石像鬼蹲在石堆旁邊，面朝外，也很安靜。過了好久，驢子的左耳轉了過來。接著，右耳也轉過來了。\n\n「我是不是該給妳一個名字？」鹽販小聲問。他把書翻到第一頁，舔了舔筆尖，在那條空著的線上寫起來。寫完，他拿給你看。\n\nGood morning, 阿對.\n\n「妳是對的嘛。」他說，「以後我每叫一次，就認一次。」\n\n驢子低下頭，聞了聞那兩個字，拉起車子就走。墊在輪子後面的石頭留在原地，牠繞過碎石，走過石像鬼面前，腳步輕快得不得了。\n\n「等一下！」鹽販抓著帽子追上去，「我還沒上車！阿對！阿對！阿對！」\n\n整個彎道都聽見他在認錯。",
+      "glossary": [
+        {
+          "word": "逢人就罵",
+          "meaning": "遇到每個人都罵"
+        },
+        {
+          "word": "溝",
+          "meaning": "路旁低下去、走水的地方"
+        }
+      ],
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "you-were-right",
+      "title": "阿對",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 18
+        },
+        {
+          "kind": "item",
+          "id": "court-carrots"
+        }
+      ]
+    }
+  }
+}

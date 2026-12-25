@@ -45,12 +45,17 @@ import q5HonestMeasure from './q5-honest-measure.json';
 import q5KoleWentEast from './q5-kole-went-east.json';
 import q5MirasLamp from './q5-miras-lamp.json';
 import q5MountainSill from './q5-mountain-sill.json';
+import q5NearAndFast from './q5-near-and-fast.json';
+import q5NoBirthday from './q5-no-birthday.json';
 import q5NotForSale from './q5-not-for-sale.json';
 import q5PlayingGlenn from './q5-playing-glenn.json';
 import q5PotOfBeans from './q5-pot-of-beans.json';
 import q5ReturnedPoem from './q5-returned-poem.json';
 import q5RopeCutter from './q5-rope-cutter.json';
+import q5SirRoundbelly from './q5-sir-roundbelly.json';
+import q5SorryDonkey from './q5-sorry-donkey.json';
 import q5SteadyShepherd from './q5-steady-shepherd.json';
+import q5StrandedEel from './q5-stranded-eel.json';
 import q5StrawDayOff from './q5-straw-day-off.json';
 import q5TenDays from './q5-ten-days.json';
 import q5ThatSalt from './q5-that-salt.json';
@@ -106,12 +111,17 @@ export const files: readonly unknown[] = [
   q5KoleWentEast,
   q5MirasLamp,
   q5MountainSill,
+  q5NearAndFast,
+  q5NoBirthday,
   q5NotForSale,
   q5PlayingGlenn,
   q5PotOfBeans,
   q5ReturnedPoem,
   q5RopeCutter,
+  q5SirRoundbelly,
+  q5SorryDonkey,
   q5SteadyShepherd,
+  q5StrandedEel,
   q5StrawDayOff,
   q5TenDays,
   q5ThatSalt,

@@ -1279,3 +1279,55 @@
 - 關係：和羊皮飛龍要好，飛龍每天停在學舍的窗台上等她說完話
 - 立繪：gentle（目前以 `girl` 代替，未加到地圖物件）
 - 外觀：`a small seven-year-old girl, light brown hair in two uneven braids, one long one short, mustard-yellow homespun smock with charcoal smudges on the cuffs, one thick sock slipped down, hiding a stub of charcoal behind her back, calm curious expression`
+
+### 亞倫 `aaron`
+
+賣木匙的木匠。二十四歲，男，1.74 公尺。
+
+- 臉與髮：清瘦，淺棕色短捲髮，耳後夾著一小片刨花；笑起來先低頭
+- 衣著：苔綠色粗毛短外套，袖口磨薄，米白襯衫，深棕長褲，走遠路的舊靴子
+- 隨身物：斜背一只長布袋，袋口露出一把木匙的柄；腰間掛著手掌高的小沙漏
+- 姿態與脾氣：站在門邊，總讓別人先拿；手裡沒事就擦木匙
+- 關係：被趕車的老夫妻養大；每逢別人過生日，就跟著吃一塊餅
+- 立繪：neutral
+- 地圖：葛妲的石屋，長桌靠門那一側，站著；苔綠短外套，肩上一束木匙
+- 外觀：`a slim gentle spoon carver of twenty-four, short curly light brown hair with a wood shaving tucked behind one ear, shy lowered smile, moss-green coarse wool short coat with worn cuffs, cream shirt, dark brown trousers, old walking boots, long cloth bag of wooden spoons across his shoulder, a small palm-sized hourglass hanging at his belt`
+
+### 巴洛 `barlow`
+
+走村子的鍋匠。四十八歲，男，1.76 公尺。
+
+- 臉與髮：曬紅的寬臉，黑短髮夾灰，濃眉，下巴一圈短鬍渣；嘴巴很大
+- 衣著：炭灰色厚襯衫捲到手肘，磚紅色圍巾，舊皮圍裙上有火星燙出的小洞
+- 隨身物：背上一只木架，掛著大小鍋子與一把木槌；工具袋裡塞著摺小的字條
+- 姿態與脾氣：兩手叉腰，罵人前先吸一大口氣；想後半句的時候會望天
+- 關係：和黛絲小時候住在同一條河的兩岸，只聽過對方的聲音
+- 立繪：neutral、surprised、gentle
+- 地圖：羊圈南邊的草地，站著；背上一架鍋子的寬肩輪廓，磚紅圍巾
+- 外觀：`a stout travelling tinker of forty-eight, broad sun-reddened face, short black hair streaked with grey, thick eyebrows, stubble, wide mouth, charcoal shirt with rolled sleeves, brick-red scarf, old leather apron with tiny burn holes, wooden back frame hung with pots and pans and a wooden mallet`
+
+### 黛絲 `daisy`
+
+來買羊的女人，住在高原坡下的村子。三十四歲，女，1.62 公尺。
+
+- 臉與髮：圓臉，下巴尖，紅棕色頭髮編成一條粗辮；眼睛瞇起來就是要回嘴了
+- 衣著：芥末黃羊毛長裙，深藍短披肩，寬邊舊氈帽，厚襪短靴
+- 隨身物：帽子內側夾著一張字條；手臂上掛一捆牽羊的繩子
+- 姿態與脾氣：站得很近，下巴抬高，說話又快又清楚
+- 關係：和娘同住；和巴洛是隔著霧的老對手
+- 立繪：neutral、gentle
+- 地圖：羊圈東邊的草地，站著；芥末黃長裙、寬邊帽，一條粗辮
+- 外觀：`a sharp-tongued village woman of thirty-four, round face with a pointed chin, thick reddish-brown braid, narrowed bright eyes, mustard-yellow wool dress, short dark blue shoulder cape, old wide-brimmed felt hat, thick socks and ankle boots, a coil of sheep rope over her arm, chin raised`
+
+### 威利 `willy`
+
+磨刀匠的兒子，暫住葛妲的石屋。六歲，男，1.12 公尺。
+
+- 臉與髮：小圓臉，兩頰凍得紅紅的，亞麻色頭髮睡得翹起來，缺一顆門牙
+- 衣著：太大的灰藍毛衣，袖子捲了三圈，下襬到膝蓋；厚毛襪，一腳滑到腳踝
+- 隨身物：口袋裡一把麵包屑
+- 姿態與脾氣：說話用氣音，很有禮貌，凡事當真
+- 關係：爹出門時沒有叫醒他；和妮莎一起記簿子
+- 立繪：neutral、excited、sad
+- 地圖：葛妲的石屋，長桌靠裡面那一側，站著；一團灰藍色的大毛衣，翹起來的淺色頭髮
+- 外觀：`a small earnest boy of six, round cheeks pink from cold, tousled flaxen hair sticking up from sleep, one missing front tooth, oversized grey-blue sweater with sleeves rolled three times reaching his knees, thick wool socks with one slipped down, pockets full of bread crumbs`
