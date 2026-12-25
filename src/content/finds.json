@@ -1,6 +1,26 @@
 {
-  "placed": ["g3-1", "g3-2", "g5-1"],
-  "foes": {"stone-ox": "ox-hoof-flint", "parchment-wyvern": "wyvern-wing-trim", "fog-bell": "mistbell-patina", "old-treant": "treant-bud-scales", "straw-guard": "watch-straw", "grain-measure": "bushel-rim"},
+  "placed": ["g3-1", "g3-2", "g5-1", "g3-3", "g5-2", "g5-3"],
+  "foes": {
+    "stone-ox": "ox-hoof-flint",
+    "parchment-wyvern": "wyvern-wing-trim",
+    "fog-bell": "mistbell-patina",
+    "old-treant": "treant-bud-scales",
+    "straw-guard": "watch-straw",
+    "grain-measure": "bushel-rim",
+    "gate-gargoyle": "gate-gutter",
+    "loose-page": "cornflower-corner",
+    "chest-mimic": "spare-keyplate",
+    "prow-siren": "siren-wave",
+    "hollow-armor": "visor-pin",
+    "ink-wraith": "gilt-ink",
+    "net-crab": "net-shuttle",
+    "lost-courier-horse": "satchel-buckle",
+    "tankard-imp": "cup-curl",
+    "cairn-hound": "trail-slate",
+    "half-thunderbird": "thunder-plume",
+    "bookworm": "book-duster",
+    "chained-tome": "ribbon-link"
+  },
   "endings": {"q3-ink-trap": ["first-flight-bell"], "q3-mill-scale": ["loft-key-belt"], "q3-three-lines": ["rain-brim-helm"], "q3-always-east": ["wayfarer-belt"], "ch-g3-millstone-wall": ["mill-watch-brooch"], "ch-g3-harbor-bowl": ["first-flight-crest"], "q3-sea-on-which-side": ["net-menders-mitts"], "q3-unsold-boat": ["oar-leather-vest"], "q3-misplaced-letter": ["wayfarer-quilted-coat"], "ch-g5-silent-granary": ["granary-watch-blade"], "q5-kole-went-east": ["snowpass-mittens"], "q5-miras-lamp": ["threshing-hat"]},
   "spots": {
     "millstone": {"mill": "waterwheel-pin", "hall-sacks": "mill-fish-head", "hall-measure": "mill-fish-tail", "hall-ladder": "seventh-rung-wedge", "rope-stone": "finns-wind-pouch", "rose-bed": "guest-quilt-square", "open-door-board": "open-house-knocker", "tiny-ox": "calf-stone-shoe", "count-desk": "sill-tapping-spoon"},
