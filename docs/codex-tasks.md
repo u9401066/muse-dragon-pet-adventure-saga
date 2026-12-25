@@ -7,44 +7,23 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 **每個場景有哪些人、物件、觸發什麼、還缺哪張圖，看 [`scene-objects.md`](scene-objects.md)**（程式產生，永遠是最新的）。
 **整部作品要畫什麼，看 [`production-list.md`](production-list.md)**（怪物、塔主、場景、人物四張總表，分七批）。本檔是目前這一批的細節。
 
-## 現在畫這些（2026-12-25 晚）
+## 現在畫這些（0.3.1，2026-12-25 夜）
 
-0.1.0 和 0.2.0 主線要用的插圖、人物、物件、50 個長路地標都已收下並接進遊戲（`landmarks020`、`forestart`、`windart` 等）。接著照這個順序：
+0.3.0 已出版。`traces-shared`、`traces-main`、`summer-foes`、`summer-objects`、`station-fixes`、`station-pages`、`dialogue-latency`、`magic-ward-fx`、`kingdom-ground` 都已收下並接進遊戲，謝謝。接著做這些，互不衝突，可以各派一個 subagent：
 
-1. ✅ 下學期第七批支線的人物（`cast020b`），還多交了五位鎮民的動作（`assets/map/gestures/`），已接進遊戲。
-2. ✅ 第七批支線的物件（`objects020b`），已接進遊戲。
-3. ✅ 長路故事的人物，五十位全部收下。
-4. ✅ 長路故事的插圖，五十則、一百零一張全部收下；`r5-08` 的殘邊也修好了。
-5. ✅ 答謝小物 15 件（`keepsakes020`）。
-6. ✅ 岔路旅店與封印書庫的支線插圖全部到齊（`pages-quests`）。
-7. ✅ 雁歸驛的石龜、墨鯉；✅ 介面共用材質（題頭、選單、行囊、商舖、路砧、學習紀錄）。
-8. ✅ 封面與開場動畫（`opening`）：五層封面加五幕，已接進遊戲。
-0. ✅ 王國小站的主景、小物、木章、住民、天氣與取景，九條分支全部收下並接進新的大地圖，謝謝。
-   **接著做這五包，互不衝突，可以同時開工：**
+| 順序 | 分支 | 內容 | 清單在哪裡 |
+|---|---|---|---|
+| 1 | `walk-ui` | 走路介面：浮動搖桿、底部列、頁籤與圖示的正式美術。遊戲已照這個版面運作，現在用的是暫代圖 | 本檔「C18 走路介面」 |
+| 2 | `spells` | 技能圖示 30 張與五種法術特效。目前圖示是一個字 | 本檔「C16 技能圖示與五種法術」 |
+| 3 | `summer-pages` | 主線插圖還缺 58 張，先畫每一幕的章回頁（`t01` 到 `t03`） | [`scene-list.md`](scene-list.md) 裡 `ch-`、`m` 開頭 |
+| 4 | `cast-031` | 新故事的人物，還沒有頭像與立牌：托比、瑪露、溫蒂、山姆、諾亞、桃樂、提歐、敏蒂、彼得、約瑟、蘇菲、樹林邊的老奶奶，以及東橋寇爾的三面 | [`npc-list.md`](npc-list.md) 搜尋名字 |
+| 5 | `station-pages-2` | 路邊故事與小站的插圖還缺 62 張 | `scene-list.md` 裡 `w`、`s` 開頭 |
+| 6 | `traces-side` | 支線留下的痕跡，可以再拆成幾條分支 | [`trace-art-list.md`](trace-art-list.md) 第三批 |
+| 7 | `wayside-near` | 大道旁觀察牌的近景版：蝶、蛙、鳥、蟹 | [`map-art-list.md`](map-art-list.md) |
 
-| 分支 | 內容 | 清單在哪裡 |
-|---|---|---|
-| `traces-shared`（最先做） | 世界的痕跡第一批 15 張。每一張都會在好幾個鎮出現，畫完整個王國馬上有變化；另外請先補 `sword-hung`（掛劍的木板），目前借的圖最勉強 | [`trace-art-list.md`](trace-art-list.md) 第一批 |
-| `traces-main` | 主線留下的痕跡 19 張 | 同上，第二批 |
-| `traces-side` | 支線留下的痕跡 77 張，可以再拆成幾條分支 | 同上，第三批 |
-| `station-pages` | 小站故事的插圖，每則兩張 | [`scene-list.md`](scene-list.md) 的「小站故事」各節 |
-| `station-fixes` | 兩張主景和故事對不上，請重畫：**之字坡**要看得出車子「開到底、扳轉轍器、換方向倒著上去」，軌道是折返的之字，不是連續的彎路；**青竹渡**要看得到河與竹筏 | [`stations.md`](stations.md) |
-
-   痕跡圖放進 `assets/map/traces/<代號>.webp` 再跑 `bun run content` 就會自動換上，不必改程式。圖上不寫字，文字由程式排。
-9. **同時進行：暑假章**（兩個年級共十幕全部寫完，遊戲裡走得到，目前全是暫代圖）。可以拆成四條分支同時進行：
-
-| 分支 | 內容 | 清單在哪裡 |
-|---|---|---|
-| `summer-foes` | 四種失名者各三態：`windless-griffin`（不肯起飛的獅鷲）、`barnacle-knight`（潮水裡的藤壺騎士）、`torn-banner`（沒有軍隊的戰旗）、`bridge-colossus`（守橋石巨人）。石巨人最急：牠長著青苔，跪在河床上用肩膀扛著半截橋十六年，是整個暑假最大的畫面，復名後坐在岸邊晒腳 | [`monster-list.md`](monster-list.md)、[`bestiary.md`](bestiary.md) |
-| `summer-cast` | 風鈴哨塔、東境哨站、回頭礁、東橋的人物：先交設定圖，再交立牌三面與頭像 | [`npc-list.md`](npc-list.md) 第 9、10 節 |
-| `summer-objects` | 兩張新地圖的建築與物件。最急的五件：哨塔本體、半截沉船「停石號」、潮汐牌、亮著燈的客棧、長著肩膀的橋墩。東境哨站的軍旗與食堂、東橋的舊門板、木樁、警告牌、牆上的大紙接著畫 | [`scene-objects.md`](scene-objects.md) 的「要畫的物件」，出現在風鈴哨塔、回頭礁的 |
-| `summer-pages` | 十幕主線插圖，檔名以 `ch-g3-eleventh-chime`、`m3-walking-griffin`、`ch-g3-never-out`、`m3-eleventh-ring`、`m3-four-small-things`、`ch-g5-low-tide`、`m5-how-long-dark`、`ch-g5-river-moved`、`m5-still-holding`、`m5-same-winter` 開頭。先畫每一幕的章回頁（`t01` 到 `t03`），再畫轉折 | [`scene-list.md`](scene-list.md) |
-
-   - **地面**：回頭礁需要退潮的石頭平臺（裂縫把地面分成整齊的方塊）與潮池邊；風鈴哨塔需要高處的短草坡，草全朝同一個方向倒。放在 `summer-objects`。
-   - 風鈴哨塔的正中央是**十二個大小不一的銅風鈴**，沿塔頂的高石牆圍成一圈，第十一個的鈴舌纏著褪色的斜紋布條。這是整章的記憶點。
-   - 東橋的寇爾還沒有小地圖立牌（頭像已有），請一起補三面。
-   - 暑假的支線正在寫，寫好後人物與插圖會自動加進清單。
-10. 介面元件第三批（[`ui-kit.md`](ui-kit.md)）。第二批已交件。
+- 圖放進對應資料夾再跑 `bun run content` 就會自動換上，不必改程式。圖上不寫字，文字由程式排。
+- `everlight-terrain`（立體地形試走）先不併進 0.3.0。1：1 走完要五小時，和「每區約五分鐘」的目標不同，等主人看過試作再決定方向。
+- 對手與介面之外，`docs/ui-kit.md` 第三批元件有空再做。
 
 人物的姓名、代號以 `npc-list.md` 為準；`src/ui/art-list.ts` 由程式產生，合併時我會重產，不必手動解衝突。
 
