@@ -1,3 +1,4 @@
+import { blocks } from '../assets/maps/boroughs/streets.ts';
 import { pages } from '../assets/map/atlas/index.ts';
 /** 分包版的圖包與聲音包：哪些檔案放在一起（docs/packs.md）。只收走 loadImage 或 voice 載入的檔案 */
 import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
@@ -55,8 +56,9 @@ export function artPacks(): Record<string, string[]> {
       faces.set(group, batch);
     }
   }
-  // 大地圖的地標：一定會一起出現。腳下的大圖塊（walk）走到才載，保留獨立檔
-  readdirSync(`${root}/maps/depth`).filter((x) => x.endsWith('.webp')).sort().filter((f) => !LAND_FILES.includes(`${root}/maps/depth/${f}`)).forEach((f, i) => put(`map-realm-${1 + (i % 2)}`, `${root}/maps/depth/${f}`));
+  // 新聚落隨附近城鎮取圖。沿用原圖包名稱和數量，避免只進王城就下載各境的屋群。
+  const towns = new Map(blocks.map(b => [b.id + '.webp', 'map-' + b.pack]));
+  readdirSync(`${root}/maps/depth`).filter((x) => x.endsWith('.webp')).sort().filter((f) => !LAND_FILES.includes(`${root}/maps/depth/${f}`)).forEach((f, i) => put(towns.get(f) ?? `map-realm-${1 + (i % 2)}`, `${root}/maps/depth/${f}`));
   // 失名者：每一種的所有姿勢一包
   for (const f of readdirSync(`${root}/foes`).filter((x) => x.endsWith('.webp')).sort()) put(`foe-${f.replace(/-[a-z]+\.webp$/, '')}`, `${root}/foes/${f}`);
   // 封面一包先到，開場動畫另一包

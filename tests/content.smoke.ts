@@ -1,4 +1,5 @@
 /** Smoke：題庫 JSON 可載入並通過 Zod schema（只驗範例檔，增量原則） */
+import { SCENE } from '../src/ui/art-list.ts';
 import { voiceLines } from '../scripts/list-voice.ts';
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -125,7 +126,7 @@ test('錄音清單與劇本一致（bun run voice）', () => expect(readFileSync
 
 test('插圖清單列出的節點都在劇本裡，小說頁沒有漏掉', () => {
   const list = readFileSync(`${import.meta.dir}/../docs/scene-list.md`, 'utf8');
-  const wanted = new Set([...list.matchAll(/^\| `((?:ch|q|m|w)[a-z0-9-]+--[a-z0-9]+)`/gm)].map((m) => m[1]!));
+  const wanted = new Set([...list.matchAll(/^\| `((?:ch|q|m|w|s[0-9]-)[a-z0-9-]+--[a-z0-9]+)`/gm)].map((m) => m[1]!));
   const nodes = new Map<string, string>();
   for (const dir of ['story', 'quests', 'roads']) for (const f of readdirSync(`${import.meta.dir}/../src/content/${dir}`).filter((x) => x.endsWith('.json'))) {
     const script = JSON.parse(readFileSync(`${import.meta.dir}/../src/content/${dir}/${f}`, 'utf8')) as { nodes: Record<string, { type: string }> };
@@ -133,4 +134,9 @@ test('插圖清單列出的節點都在劇本裡，小說頁沒有漏掉', () =>
   }
   expect([...wanted].filter((k) => !nodes.has(k))).toEqual([]);
   expect([...nodes].filter(([k, type]) => type === 'tale' && !wanted.has(k)).map(([k]) => k)).toEqual([]);
+});
+
+test('小站已交的插圖要在場景清單找得到', () => {
+  const files = readdirSync(`${import.meta.dir}/../assets/scenes`).filter((f) => /^s[0-9]-.*--.*\.webp$/.test(f));
+  expect(files.filter((f) => !SCENE[f.slice(0, -5)])).toEqual([]);
 });

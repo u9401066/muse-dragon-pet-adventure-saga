@@ -1,5 +1,6 @@
 /** 鏡頭附近的王國：地面一塊塊畫好再掛上，樹石、房屋與故事地標依前後排序，走遠就收掉 */
 import { Sight, sill } from '../../../assets/maps/station-fit/sight.ts';
+import { boroughs } from '../../../assets/maps/boroughs/index.ts';
 import type Phaser from 'phaser';
 import { objectScale, stops as TOWNS } from '../../../assets/maps/expedition/scale.ts';
 import { textures as RELIEF } from '../../../assets/maps/depth/textures.ts';
@@ -97,18 +98,19 @@ export class Country {
   private settle(): void {
     const { realm } = this, street = new Map(realm.k.regions.flatMap((r, i) => r.stops.map((s, j) => [s.name, TOWNS[i]![j]!] as const)));
     for (const s of realm.stops) {
-      const [x, y] = [s.at[0] * S, s.at[1] * S], taken: [number, number, number][] = [], big = LANDMARKS[s.name], town = street.get(s.name), sea = !realm.isLand(s.at[0], s.at[1]);
+      const [x, y] = [s.at[0] * S, s.at[1] * S], taken: [number, number, number][] = [], block = boroughs[s.name], big = LANDMARKS[s.name], town = street.get(s.name), sea = !realm.isLand(s.at[0], s.at[1]);
       const roomy = (px: number, py: number, half: number) => Math.min(...[-half, 0, half].map((d) => realm.verge((px + d) / S, py / S, 5))) - (taken.some(([a, b, h]) => Math.abs(a - px) < h + half && Math.abs(b - py) < 52) ? 9 : 0);
       const spot = (list: readonly (readonly [number, number])[], half: number): [number, number] => { const best = list.map(([dx, dy], i) => ({ dx, dy, v: Math.min(1.1, roomy(x + dx, y + dy, half)) - i * 0.05 })).sort((a, b) => b.v - a.v)[0]!; taken.push([x + best.dx, y + best.dy, half]); return [x + best.dx, y + best.dy]; };
-      const key = big ? `relief-${big[0]}` : town![0];
-      const [w, h] = sizes[key] ?? [250, 250], width = big?.[1] ?? w * objectScale(key, h);
+      const key = block?.key ?? (big ? `relief-${big[0]}` : town![0]);
+      const [w, h] = sizes[key] ?? [250, 250], width = block?.width ?? big?.[1] ?? w * objectScale(key, h);
       const height = h * width / w;
       const [mx, my] = big?.[0] === 'castle' ? [x, y - 96] : setback(realm, x, y, width, height, sea);
       const gate = { at: { x, y }, x: mx, y: my, width, height };
-      if (!sea) this.ground.entries.push({ x, y, doorX: mx - (key === 'relief-millstone' ? 6 : 0), doorY: my - 4 });
+      if (!sea) this.ground.entries.push({ x, y, base: { x: mx, y: my, width }, doorX: mx + (block?.dx ?? (key === 'relief-millstone' ? -6 : 0)), doorY: my + (block?.dy ?? -4) });
       taken.push([mx, my, width / 2]);
-      this.fixtures.push({ key, url: big ? RELIEF[big[0]]! : roadFile(key), x: mx, y: my, width, label: () => s.name, main: true, gate });
-      if (sea || !town) continue;
+      this.fixtures.push({ key, url: block ? RELIEF[block.id]! : big ? RELIEF[big[0]]! : roadFile(key), x: mx, y: my, width, label: () => s.name, main: true, gate });
+      // 新聚落圖已包含工坊、木料與樹叢，避免把同一棵樹或攤車再畫到入口。
+      if (block || sea || !town) continue;
       for (const [i, key] of town.slice(1).entries()) {
         const back = i === 2, [px, py] = spot(back ? [[mx - x - 120, my - y - 66], [mx - x + 120, my - y - 66], [-240, -120], [240, -120]] : [[i ? 178 : -178, -34], [i ? 190 : -190, 66], [i ? -150 : 150, 78], [i ? 250 : -250, -70], [0, 110]], 34);
         if (roomyWithoutRoad(realm, px, py, 68, back ? 155 : 76)) this.fixtures.push({ key, url: roadFile(key), x: px, y: py });
@@ -194,7 +196,10 @@ export class Country {
       if (!scene.textures.exists(id)) { const img = await loadImage(f.url); if (!this.gone && !scene.textures.exists(id)) { if (f.tall === null) scene.textures.addCanvas(id, boardOf(img)); else scene.textures.addImage(id, img); } }
       if (this.gone) return;
       const img = scene.add.image(f.x, f.y, id).setOrigin(0.5, f.sheet ? f.sheet.foot ?? 0.97 : f.resident || f.tall ? PERSON_FOOT : 0.97).setDepth(f.y), scale = f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? SHEET_SCALE : f.tall !== undefined ? (f.tall ?? BOARD) * PER_METER / img.height : f.width ? f.width / img.width : objectScale(f.key, img.height), parts: Phaser.GameObjects.GameObject[] = [img];
-      img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight)); parts.push(footShade(scene, f.resident ? 24 : img.displayWidth * 0.94).setPosition(f.x, f.y - 4).setDepth(-5));
+      img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight));
+      // 有地基的建築已把接地陰影畫進地面，避免再疊一層放大的腳影。
+      const grounded = f.gate && this.ground.entries.some((e) => e.base?.x === f.x && e.base.y === f.y);
+      if (!grounded) parts.push(footShade(scene, f.resident ? 24 : img.displayWidth * 0.94).setPosition(f.x, f.y - 4).setDepth(-5));
       const text = f.label?.();
       if (text) parts.push(scene.add.text(f.x, nameTop(f, img), text, { fontFamily: 'Iansui, serif', fontSize: f.main ? '21px' : '15px', color: f.main ? '#3a2817' : '#5b3a1c', stroke: '#f6ebcd', strokeThickness: f.main ? 6 : 4, resolution: Math.max(this.density, scene.cameras.main.zoom) }).setOrigin(0.5, 0).setDepth(90000));
       this.built.set(f, { parts, img });

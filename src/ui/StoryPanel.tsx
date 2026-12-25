@@ -1,5 +1,6 @@
 /** 劇情：旁白、對話、殘卷與閱讀題、選擇。逐節點走完一段劇本 */
 import { steady } from '../engine/steady.ts';
+import { DialogueImages, upcoming } from '../../assets/runtime/dialogue.ts';
 import { Plate } from './Plate.tsx';
 import { Thought } from './Thought.tsx';
 import { createContext, Fragment, useContext, useEffect, useMemo, useRef, useState } from 'react';
@@ -282,6 +283,11 @@ export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswe
   const land = (to: string): string => { let n = story.nodes[to]!; while (to !== until && n.type === 'branch') { to = holds(n.if.flag) ? n.then : n.else; turns.current.push(turnOf(to)); n = story.nodes[to]!; } return to; };
   const [id, setId] = useState(() => { turns.current = []; return land(at); });
   const node = story.nodes[id]!, desk = useContext(DeskContext);
+  const [pictures] = useState(() => new DialogueImages());
+  useEffect(() => {
+    if (!past) return pictures.schedule(upcoming(story, id, until));
+    return undefined;
+  }, [story, id, until, past, pictures]);
   useEffect(() => { if (node.type === 'battle') onBattle(node.foe, node.next, spend()); else onAt(id, spend()); }, [id]);
   const go = (next: string, option?: number) => { if (option !== undefined) turns.current.push(turnOf(next, option)); const to = land(next); if (to === until) onStop(spend()); else setId(to); };
   // 剛開口的第一句沒有前文可看
