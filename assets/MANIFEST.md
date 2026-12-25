@@ -1269,3 +1269,7 @@
 | `portraits/rainer-neutral.webp` | 老船工對話立繪 | 1024×1017 WebP | 124352 | `8c3316efba5d0ab06875fb4ae9b21320c1d93b3b0616b9cb279c5fab8f5c3fb2` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md rainer 的年齡外貌、服飾及比例，寫實中古奇幻，老船工對話立繪，透明去背 |
 | `portraits/sabin-neutral.webp` | 莎賓對話立繪 | 824×1024 WebP | 122824 | `21d482bb3113c6b15f039f8ca7cbe26bd7c8b7d13a0799d7ac9e04fc11f94404` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md sabin 的年齡外貌、服飾及比例，寫實中古奇幻，莎賓對話立繪，透明去背 |
 | `portraits/suna-neutral.webp` | 蘇娜對話立繪 | 824×1024 WebP | 137410 | `9d578c24bac4163091a055b192c1ee2d7d42a2587016bf2928523487450d6331` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md suna 的年齡外貌、服飾及比例，寫實中古奇幻，蘇娜對話立繪，透明去背 |
+| `map/prop-q37-line.webp` | 丹尼家掛著六條長短不同褲子的晒衣繩 | 394×262 WebP | 36830 | `b22061bf8cf7c7ccb27b5e4390a599055c74662db13246eb9f8a77330655fb0b` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，丹尼家掛著六條長短不同褲子的晒衣繩 |
+| `map/prop-big-soup-bowl.webp` | 大湯碗，小木船架在木架上 | 196×92 WebP | 9186 | `eb71865e44eb6c4ca097d4961580f3dd27c61e759519da48e890d2d156524ea5` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，大湯碗，小木船架在木架上 |
+| `map/prop-q310-tilly.webp` | 蒂莉的六座圓頂沙城，各插海草 | 158×56 WebP | 6062 | `27339a0e8c8dc9ab31680956f18cbc24b86848ed255097440ee7955ab3d23489` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，蒂莉的六座圓頂沙城，各插海草 |
+| `map/prop-q310-sylvie.webp` | 希爾薇的兩座城門與方磚沙城 | 170×84 WebP | 8246 | `519aca827fcb35a2c6cbcd34723f5c6e335cbd1fbba348ab2651822400a1d9d1` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，希爾薇的兩座城門與方磚沙城 |

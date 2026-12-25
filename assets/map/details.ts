@@ -1,6 +1,10 @@
 /** 物件以任務代號區分，同一個借用圖可能對應許多種道具。 */
 import type { ZoneObject } from '../../src/content/schema.ts';
 import type { Sheet } from '../../src/ui/world/props.ts';
+import q37Line from './prop-q37-line.webp';
+import bigSoupBowl from './prop-big-soup-bowl.webp';
+import q310Tilly from './prop-q310-tilly.webp';
+import q310Sylvie from './prop-q310-sylvie.webp';
 import noticeboard from './prop-noticeboard.webp';
 import artBakery from './bld-bakery.webp';
 import artLibrary from './bld-library.webp';
@@ -299,6 +303,10 @@ export const details: Readonly<Record<string, Sheet>> = {
   'detail-window-pot': { url: artWindowPot },
   'detail-yard-rack': { url: artYardRack },
   'detail-pass-cloth': { url: artRiverCloth },
+  'detail-q37-line': { url: q37Line, foot: 0.98 },
+  'detail-big-soup-bowl': { url: bigSoupBowl, foot: 0.97 },
+  'detail-q310-tilly': { url: q310Tilly, foot: 0.94 },
+  'detail-q310-sylvie': { url: q310Sylvie, foot: 0.94 },
   'detail-song-sheet': { url: noticeboard },
 };
 
