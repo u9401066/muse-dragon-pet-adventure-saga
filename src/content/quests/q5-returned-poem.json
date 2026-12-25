@@ -7,7 +7,7 @@
   "status": "published",
   "zone": "sealed-library",
   "giver": "蓓卡",
-  "note": "紫色的詩，退回來變成紅色的。蓓卡把它塞進一本詩冊，那本書就不肯張嘴了。",
+  "note": "蓓卡用紫色的菜汁寫了一首詩，老師還給她的時候卻變成紅的。她把詩塞進一本詩冊，現在拿不出來了。",
   "cast": {
     "girl": "蓓卡",
     "copyist": "柏恩"
@@ -17,18 +17,18 @@
       "object": "becca",
       "at": "k01",
       "until": "h01",
-      "objective": "菜圃邊，有個小學徒在跟紫甘藍說話"
+      "objective": "菜圃邊，有個小學徒在跟紫甘藍說話。過去問問她怎麼了"
     },
     {
       "object": "tome-shut",
       "at": "h01",
       "until": "w01",
-      "objective": "大廳的閱覽架上，有一本書把自己鎖了起來"
+      "objective": "大廳的閱覽架上，有一本書用鐵鍊把自己鎖了起來。蓓卡的詩就在裡面"
     },
     {
       "object": "bern",
       "at": "w01",
-      "objective": "把紙拿去給抄寫室的柏恩老師看"
+      "objective": "詩拿回來了。拿去給抄寫室的柏恩老師看，問他為什麼要改"
     }
   ],
   "adds": [
@@ -44,7 +44,7 @@
       "room": "library-hall",
       "when": "before",
       "talk": [
-        "鐵鍊捆了三圈，書頁微微發抖。架子上刻著一行小字：「學徒詩冊，歡迎借閱。」"
+        "鐵鍊捆了三圈，書頁微微發抖，看起來很害怕。架子上刻著一行小字：「學徒詩冊，歡迎借閱。」"
       ]
     },
     {
@@ -59,8 +59,8 @@
       "room": "library-hall",
       "when": "after",
       "talk": [
-        "鎖扣鬆鬆地掛在書背上。一條紅絲帶夾在〈借燈〉那一頁。",
-        "借書條已經排到第七個人了。"
+        "鎖扣鬆鬆地掛在書背上，誰都可以翻開來看。一條紅絲帶夾在〈借燈〉那一頁。",
+        "大家都想借這本詩冊，借書條已經排到第七個人了。"
       ]
     }
   ],
@@ -68,15 +68,15 @@
     {
       "object": "becca",
       "talk": [
-        "我現在寫兩種：給自己看的，還有給老師看的。後來發現，是同一種。",
-        "我寄了一份給隔壁的老爹。今天他回信了，只有一句：「我就知道妳怕。」"
+        "我本來想寫兩種詩，一種給自己看，一種給老師看。寫著寫著才發現，寫一種就夠了。",
+        "我把詩抄了一份，寄給隔壁的老爹。今天他回信了，只有一句：「我就知道妳怕。」"
       ]
     },
     {
       "object": "bern",
       "talk": [
-        "動筆以前，我先把整首讀完。以前我每晚只讀自己要改的那幾行。",
-        "醋？拿去廚房了。現在我把想說的話寫在紙邊，讓她自己決定。"
+        "現在我替學徒改文章，動筆以前，都先把整首讀完。以前我每晚只讀自己要改的那幾行，才會改錯。",
+        "你找那碟醋？拿去廚房了。現在我把想說的話寫在紙邊，要不要改，讓她自己決定。"
       ]
     },
     {
@@ -89,7 +89,7 @@
   "nodes": {
     "k01": {
       "type": "narration",
-      "text": "菜圃邊蹲著一個小學徒，十根手指都是紫的。她正對著一顆紫甘藍說話，說得很認真，好像它欠她一個解釋。",
+      "text": "菜圃邊蹲著一個小學徒，叫蓓卡。她十根手指都是紫的，正對著一顆紫甘藍生氣地說話，好像是它害她倒楣的。",
       "en": "A young girl was sitting by the garden. Her fingers were purple, and she was talking to a cabbage.",
       "listen": "purple",
       "next": "k02"
@@ -97,7 +97,7 @@
     "k02": {
       "type": "line",
       "speaker": "girl",
-      "text": "我買不起黑墨，就用它的汁寫詩，寫了一整夜。",
+      "text": "黑墨太貴了，我買不起，就用紫甘藍的汁寫詩，寫了一整夜。",
       "en": "Black ink costs too much, so I wrote my poem with cabbage juice.",
       "listen": "poem",
       "next": "k03"
@@ -105,7 +105,7 @@
     "k03": {
       "type": "line",
       "speaker": "girl",
-      "text": "柏恩老師還給我的時候，整張紙都紅了，字也不是我的字。",
+      "text": "可是柏恩老師還給我的時候，整張紙都變紅了，上面的字也不是我寫的字。",
       "en": "When my teacher gave it back, the page was all red. The words were not mine.",
       "next": "k04"
     },
@@ -120,21 +120,21 @@
     "k05": {
       "type": "line",
       "speaker": "girl",
-      "text": "他說他只改了一點點。我就把它塞進閱覽架上那本詩冊，不想再看到它。",
+      "text": "他說他只改了一點點。我很生氣，就把它塞進大廳那本舊詩冊裡，不想再看到它。",
       "en": "He says he changed only a little. I hid it inside the old poem book.",
       "next": "k06"
     },
     "k06": {
       "type": "line",
       "speaker": "girl",
-      "text": "可是半夜我又後悔了，想拿回來。那本書……牠不肯張嘴。",
+      "text": "可是半夜我又後悔了，想把詩拿回來。那本書卻緊緊閉著嘴，不肯打開。",
       "en": "At night I wanted it back, but the book would not open its mouth.",
       "listen": "mouth",
       "next": "h01"
     },
     "h01": {
       "type": "narration",
-      "text": "《學徒詩冊》用鐵鍊把自己捆了三圈，兩排鎖扣咬得緊緊的，像牙齒。一角紅紅的紙露在外面。蓓卡伸手去拉，書就往後退一步，吼了一聲。",
+      "text": "那本書叫《學徒詩冊》。它用鐵鍊把自己捆了三圈，兩排鎖扣咬得緊緊的，跟牙齒一樣。一角紅紅的紙露在外面，那就是蓓卡的詩。蓓卡伸手去拉，書就往後退一步，吼了一聲。",
       "en": "There were chains around the poem book. A red corner of paper was in its teeth.",
       "listen": "chains",
       "next": "h02"
@@ -142,7 +142,7 @@
     "h02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "牠說：從前誰都可以借牠。有個孩子撕走一頁，牠痛到現在。",
+      "text": "牠說，從前誰都可以借牠。後來有個孩子撕走一頁，牠痛到現在，所以不讓人碰。",
       "en": "Long ago, anyone could borrow it. Then a child tore out a page, and it still hurts.",
       "listen": "borrow",
       "next": "h03"
@@ -150,7 +150,7 @@
     "h03": {
       "type": "line",
       "speaker": "girl",
-      "text": "所以牠以為，我也是來撕的……",
+      "text": "所以牠以為，我也是來撕牠的書頁……",
       "en": "So it thinks that I came to tear a page, too.",
       "next": "h04"
     },
@@ -158,7 +158,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "不要拉。先念牠的名字，讓牠知道我們不是來拿走什麼的。",
+      "text": "不要拉，牠會更害怕。先念出牠的名字，讓牠知道我們是朋友，不會撕牠。",
       "en": "Do not pull. Read its name first, so it will know that we are friends.",
       "next": "h05"
     },
@@ -169,7 +169,7 @@
     },
     "h06": {
       "type": "narration",
-      "text": "「願借所有愛書之人。」念完最後一個字，鎖扣自己彈開了。詩冊慢慢攤平，正好攤在缺頁的地方。撕剩的窄邊上，留著半行孩子的字：「柏恩，十一歲」。",
+      "text": "「願借所有愛書之人。」念完最後一個字，鎖扣自己彈開了。詩冊慢慢攤平，讓蓓卡把詩拿回去。攤開的地方，正好就是從前被撕掉的那一頁。撕剩的窄邊上，留著半行孩子的字：「柏恩，十一歲」。",
       "en": "The locks opened. On the torn edge, you could read a name: \"Bern, eleven years old.\"",
       "listen": "torn",
       "next": "h07"
@@ -178,27 +178,27 @@
       "type": "line",
       "speaker": "girl",
       "expr": "surprised",
-      "text": "柏恩……老師？",
+      "text": "柏恩？撕走那一頁的孩子，是我的老師嗎？",
       "en": "Bern? Is that my teacher?",
       "next": "w01"
     },
     "w01": {
       "type": "narration",
-      "text": "柏恩老師坐在窗邊改學徒的文章，手邊有一小碟醋。你們把紅紅的紙放在他面前。他看看紙，又看看你們背後那本攤開的書，筆就停住了。",
+      "text": "柏恩老師坐在窗邊改學徒的文章，手邊有一小碟醋。你們把紅紅的紙放在他面前。他看看紙，又看看你們帶來的那本詩冊，正好攤開在缺頁的地方。他嚇了一跳，筆就停住了。",
       "en": "The teacher was at the window with a small dish of vinegar. He saw the open book and stopped writing.",
       "next": "w02"
     },
     "w02": {
       "type": "line",
       "speaker": "copyist",
-      "text": "我用醋把字擦淡，再寫上順一點的句子。每晚只改兩三行而已。",
+      "text": "我先用醋把舊的字擦淡，再寫上比較通順的句子。我每晚只改兩三行而已呀。",
       "en": "I used vinegar to clean the old words. I changed only two or three lines each night.",
       "listen": "vinegar",
       "next": "w03"
     },
     "w03": {
       "type": "narration",
-      "text": "幼龍把鼻子湊到紙的另一面，聞了聞。「這邊沒有酸酸的味道。」牠說。蓓卡寫字很用力，菜汁早就滲到紙背去了。她把紙翻過來，拿銅盤一照。",
+      "text": "幼龍把鼻子湊到紙的背面，聞了聞。「這邊沒有酸酸的味道。」牠說。老師的醋只擦了正面。蓓卡寫字很用力，菜汁早就滲到紙背去了，說不定原來的詩還在！她把紙翻過來，用銅盤照著看。",
       "en": "The dragon smelled the back of the page. It was not sour there. Becca turned the page over.",
       "next": "p01"
     },
@@ -287,30 +287,30 @@
     "w04": {
       "type": "line",
       "speaker": "copyist",
-      "text": "……沒有月亮。那妳怎麼看得見路？",
+      "text": "妳寫那天沒有月亮，我卻替妳寫了一個月亮。那麼黑，妳是怎麼看得見路的？",
       "en": "There was no moon? Then how did you see the road?",
       "next": "w05"
     },
     "w05": {
       "type": "line",
       "speaker": "girl",
-      "text": "看不見。可是背後有他的燈，我的影子在前面，我就跟著影子走。",
+      "text": "我看不見路。可是老爹的燈在我背後亮著，把我的影子照在前面，我就跟著影子走。",
       "en": "I could not see it. His lamp was behind me, so I followed my own shadow.",
       "listen": "shadow",
       "next": "w06"
     },
     "w06": {
       "type": "narration",
-      "text": "柏恩老師把筆放下。過了一會兒，他從衣服最裡面的口袋，拿出一張摺得很小的舊紙，邊上是撕過的。「我十一歲那年，」他說，「老師也替我改得很好。」",
+      "text": "柏恩老師這才知道，他把蓓卡真正遇到的事改掉了。他從衣服最裡面的口袋，拿出一張摺得很小的舊紙，邊上是撕過的。「我十一歲那年，」他說，「老師也把我的詩改得很好。我很難過，就把它撕走了。」",
       "en": "The teacher took a small old page from his pocket. \"When I was eleven, my teacher made my poem better, too,\" he said.",
       "next": "ch01"
     },
     "ch01": {
       "type": "choice",
-      "prompt": "詩冊攤在架上等著。缺掉一頁的地方，剛好放得下一張紙。蓓卡問你，她的詩該怎麼辦？",
+      "prompt": "詩冊攤在架上，缺掉一頁的地方，剛好放得下一張紙。蓓卡問你，她的詩該怎麼辦？",
       "options": [
         {
-          "text": "把這張紙縫進詩冊。紅的紫的，翻過來都看得到。",
+          "text": "把這張紙縫進詩冊。老師改的紅字，她寫的紫字，翻過來都看得到。",
           "next": "f01",
           "effects": [
             {
@@ -334,26 +334,26 @@
     "f01": {
       "type": "line",
       "speaker": "girl",
-      "text": "兩面都給人看？……好。可是紫的那面要朝上。",
+      "text": "正面和背面都給人看嗎？好啊。可是我寫的紫色那面要朝上。",
       "en": "Both sides? All right, but the purple side must be on top.",
       "next": "f02"
     },
     "f02": {
       "type": "narration",
-      "text": "柏恩老師親手縫的，針腳很密。縫完，他把自己那張舊紙也夾了進去，沒有黏，也沒有縫，隨時拿得走。第二天早上，那張紙還在。旁邊多了一張借書條，寫的是蓓卡的名字。",
+      "text": "柏恩老師親手把她的詩縫進詩冊，縫得很牢。他把自己十一歲寫的那張舊紙也還給詩冊，只夾著，沒有縫，怕自己又後悔。第二天早上，那張紙還在。旁邊多了一張借書條，是蓓卡寫的，她想借回去看老師的詩。",
       "en": "The teacher sewed her page into the book. Then he left his own old page there. The next day, Becca borrowed it.",
       "next": "x01"
     },
     "g01": {
       "type": "line",
       "speaker": "girl",
-      "text": "那我要用他的一個字。「點點」。燈在很遠的地方，就是一點一點的。",
+      "text": "那我要用老師的一個詞：「點點」。燈在很遠的地方，看起來就是小小的一點。",
       "en": "Then I will use one of his words. A lamp looks like a small dot from far away.",
       "next": "g02"
     },
     "g02": {
       "type": "narration",
-      "text": "她寫了一整個下午，改掉四個地方，都是自己改的。柏恩老師坐在旁邊，兩隻手壓在膝蓋底下。最後一行是新的：「點點燈火，沒有叫我。」晾乾以後，她自己把它夾進缺頁的地方。",
+      "text": "她寫了一整個下午，改掉四個地方，都是自己改的。柏恩老師很想幫忙，只好把兩隻手壓在膝蓋底下，不讓自己動筆。最後一行是新的：「點點燈火，沒有叫我。」晾乾以後，她自己把它夾進缺頁的地方。",
       "en": "She changed four things by herself. Her teacher sat on his hands, and he did not touch the page.",
       "next": "x02"
     },
