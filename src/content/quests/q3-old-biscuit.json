@@ -119,8 +119,8 @@
     "a04": {
       "type": "line",
       "speaker": "arno",
-      "text": "……我當過衛兵，擋過馬車，沒有輸給驢子過。",
-      "en": "I can stop a cart. I can't move a donkey.",
+      "text": "……我拉過漁船，推過馬車，從來沒有輸給驢子過。",
+      "en": "I can pull a boat. I can't move a donkey.",
       "next": "a05"
     },
     "a05": {
@@ -412,7 +412,7 @@
     },
     "b05": {
       "type": "narration",
-      "text": "驢子聽了，乖乖站好，把背挺直，等人把水桶裝滿。牠還是沒有走。丹尼急得抓頭：「我明明照著說了呀！」蒂莉笑得蹲在地上。",
+      "text": "驢子聽了，乖乖站好，把背挺直，等人把水桶裝滿。牠還是沒有走。丹尼急得抓頭：「我明明照著說了啊！」蒂莉笑得蹲在地上。",
       "en": "The donkey stands up straight. It waits for the water. But it does not walk. What did Danny say?",
       "listen": "straight",
       "next": "b06"
@@ -501,7 +501,7 @@
     },
     "b12": {
       "type": "narration",
-      "text": "男孩把手放在自己的胸口，說：“Toby.” 他叫托比。昨天海上起大霧，他在船頭喊了一整天，讓別的船知道他們在哪裡，喊到嗓子都啞了。他是指著船、指著霧、又指著喉嚨，慢慢比給大家看的。",
+      "text": "男孩把手放在自己的胸口，說：“Toby.” 他叫托比。昨天海上起大霧，他在船頭喊了一整天，讓別的船知道他們在哪裡，喊到聲音都啞了。他是指著船、指著霧、又指著喉嚨，慢慢比給大家看的。",
       "en": "My name is Toby, he says. There was fog. He shouted all day. Now he has no voice.",
       "listen": "fog",
       "next": "b12b"
@@ -726,7 +726,7 @@
     },
     "d03b": {
       "type": "narration",
-      "text": "驢子有禮貌地對你點點頭，腳可沒有停。跟在旁邊的托比趕快伸出手，手心朝外：“Stop.” 牠才停下來，倒退三步，站得剛剛好。",
+      "text": "驢子有禮貌地對你點點頭，腳卻沒有停。跟在旁邊的托比趕快伸出手，手心朝外：“Stop.” 牠才停下來，倒退三步，站得剛剛好。",
       "en": "Biscuit looks at you. Hello! But it still walks. Toby puts up his hand. Stop! Now it stops.",
       "next": "d04"
     },
@@ -760,15 +760,15 @@
     },
     "d06b": {
       "type": "narration",
-      "text": "瑪露摸摸驢子的頭，慢慢地說，一邊說一邊比。比司吉在船上住了十二年。牠還小的時候，船上只有海民，沒有人對牠說過港口的話。所以她刻了那塊木牌，掛在牠的脖子上。",
-      "en": "Biscuit is twelve years old. It lives on the boat with sea people. So it only knows sea words. Malu made the card.",
+      "text": "瑪露摸摸驢子的頭，慢慢地說，一邊說一邊比。比司吉在船上住了二十年。牠還小的時候，船上只有海民，沒有人對牠說過港口的話。所以她刻了那塊木牌，掛在牠的脖子上。",
+      "en": "Biscuit is twenty years old. It lives on the boat with sea people. So it only knows sea words. Malu made the card.",
       "next": "d06c"
     },
     "d06c": {
       "type": "line",
       "speaker": "sylvie",
       "text": "我第一次到長明城的時候，也有很多話聽不懂。有人願意慢慢說，我就不怕了。",
-      "en": "I did not know many words, too. Someone talked slowly, and I was not scared.",
+      "en": "Once, I did not know the words. Someone talked slowly, and I was not scared.",
       "next": "d07"
     },
     "d07": {
@@ -782,7 +782,7 @@
     },
     "d08": {
       "type": "narration",
-      "text": "托比對丹尼搖搖手，表示沒關係。他忽然想到一件事，指著驢子的耳朵，又指著你的嘴巴，然後兩手一攤。牠只會海語。要是他嗓子又啞了，港口的人要怎麼叫牠呢？",
+      "text": "托比對丹尼搖搖手，表示沒關係。他忽然想到一件事，指著驢子的耳朵，又指著你的嘴巴，然後兩手一攤。牠只會海語。要是他的聲音又啞了，港口的人要怎麼叫牠呢？",
       "en": "It is OK, says Toby. But Biscuit only knows sea words. Can you give it one new word?",
       "next": "d09"
     },

@@ -2610,7 +2610,6 @@
 | `map/bld-bridge-inn.webp` | 東橋遺址・亮著燈的客棧 | 608×786 WebP，透明背景 | 100608 | `277773da3c9f1554216c020df7e4494b96726d0a7bbe5e6fe239ca70f942dc6f` | ImageGen 原創、ImageMagick 製版。中古寫實，正面微俯視、左上光、無地面陰影。紅瓦木桁屋、門燈與暖窗，門楣並排三塊招牌，分別為冒煙大鍋、靴子及公雞 |
 | `map/bld-bridge-inn-turned.webp` | 東橋遺址・靴子招牌翻面 | 608×786 WebP，透明背景 | 105460 | `20fc27d925c1272b721717aff9a5a093920ed2a2433f58675ac551bc7999e588` | 取自 `map/bld-bridge-inn.webp`，ImageGen 局部重繪、ImageMagick 製版。只翻轉中間的靴子招牌，露出淡色木紋，保留黃銅框，刻字由遊戲排印 |
 | `map/prop-kneeling-pier.webp` | 東橋遺址・長著肩膀的橋墩 | 384×380 WebP，透明背景 | 35930 | `d356b2666f51d286fe4dbb3c1addb2db592a61952a00c8dfe66585d4734ee699` | ImageGen 原創、ImageMagick 製版。中古寫實，正面微俯視、左上光、無地面陰影。跪姿石巨人雙肩撐起斷橋，石縫長苔，身前一圈繩欄與木牌 |
-<<<<<<< HEAD
 | `scenes/ch-g3-eleventh-chime--d10.webp` | 〈第十一個風鈴〉d10 | 1080×720 WebP | 219978 | `caa0bff61d51940c2137c3cb2dfb6d8f81a7f108444073073cd6073d447b8794` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻、臺灣高山稜線、羊皮紙筆邊。特寫：一個蘋果大的銅風鈴，鈴舌纏著褪色的斜紋布條；希爾薇兩根手指捏著結的一頭，低頭看著自己的手，表情吃驚 |
 | `scenes/ch-g3-eleventh-chime--h11.webp` | 〈第十一個風鈴〉h11 | 1080×720 WebP | 208900 | `23fa9b1098d9f32b2790eec2ca7dd86d2a9aeb0aac5bf18b79e64fb60a757beb` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻、臺灣高山稜線、羊皮紙筆邊。從塔頂的細縫看出去：暗下來的草坡上，一個長著翅膀的影子正一步一步走下大石頭 |
 | `scenes/ch-g3-eleventh-chime--k03.webp` | 〈第十一個風鈴〉k03 | 1080×720 WebP | 208772 | `26faeedb7d0360370259024703dbd2724c92e453b71d841c94d1e9605e279ef5` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻、臺灣高山稜線、羊皮紙筆邊。冬天的早晨，晒衣場上三條空繩子；老奶奶（年輕十幾歲）一個人站著，手裡拿一個夾子，腳邊是空的洗衣籃；塔門口，奧登抱著一條乾乾淨淨、摺得好好的床單走過來 |
@@ -2618,7 +2617,6 @@
 | `scenes/ch-g3-eleventh-chime--t01.webp` | 〈第十一個風鈴〉t01 | 1080×720 WebP | 212038 | `836582c1757d66f1e053867261e5ceebabfd05dbf1a7298f86af571ba6a24009` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻、臺灣高山稜線、羊皮紙筆邊。塔頂，十二個大小不一的銅風鈴沿著高石牆圍成一圈；一陣看不見的風帶著草屑貼著牆跑，前面三只小鈴正在搖，下一只一動也不動。孩子的背影、希爾薇和幼龍都把頭轉向那個不動的地方；幼龍伸出一隻腳要踩石板 |
 | `scenes/ch-g3-eleventh-chime--t02.webp` | 〈第十一個風鈴〉t02 | 1080×720 WebP | 217036 | `bee3f790aa59116b40bf87b87cddc3525a85ad526f68a9d7652021e4b3091745` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻、臺灣高山稜線、羊皮紙筆邊。下雪的夜裡，塔頂；一個穿灰斗篷、戴兜帽的女人背對畫面，正把一條布一圈一圈纏在小鈴的鈴舌上，露出一縷早白的頭髮；石桌上一把大茶壺、兩個冒煙的杯子，較年輕的守塔人站得遠遠的。看不見女人的臉 |
 | `scenes/ch-g3-eleventh-chime--t03.webp` | 〈第十一個風鈴〉t03 | 1080×720 WebP | 201120 | `94b63fc5f60a18f4fce06a8b83ac1ccf2aadf796aad7630e97d2e35f6ac946f3` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻、臺灣高山稜線、羊皮紙筆邊。塔裡的大屋子，爐火旁，奧登一手拿著攤開的舊本子，仰頭看著天花板的木板，木板上掛一串洋蔥；孩子的手停在書頁邊，一行後面空著三格 |
-=======
 | `avatars/auden.webp` | 奧登對話頭像 | 256×256 WebP | 26066 | `f95d2323e4b6ab4a7142c17eeaf0a578183cd39547ee2df5ce963cd666a2c870` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md 風鈴哨塔人物設定，褪色藍長衫、白眉，或紅格頭巾、木夾與藤籃。中古奇幻寫實筆觸 |
 | `avatars/wind-granny.webp` | 守塔的老奶奶對話頭像 | 256×256 WebP | 28190 | `e157e904a62bc7f100d93b8d9c7f8582f269d9654f6f555e4c611461f0d41582` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md 風鈴哨塔人物設定，褪色藍長衫、白眉，或紅格頭巾、木夾與藤籃。中古奇幻寫實筆觸 |
 | `map/npc-auden-back.webp` | 奧登背面立牌 | 512×768 WebP | 9108 | `5d9a6c79ec816f512eb2b3c9e5f40686267ca7959bcc5d0854830b1e6d8a82ef` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md 風鈴哨塔人物設定，褪色藍長衫、白眉，或紅格頭巾、木夾與藤籃。中古奇幻寫實筆觸 |
@@ -2639,4 +2637,3 @@
 | `portraits/wind-granny-gentle.webp` | 守塔的老奶奶對話立繪（wind-granny-gentle） | 1024×1024 WebP | 127688 | `41f61dbb81c2b5c356c8bfa8d5c6932c789a9ceabb3d4e51336242091bba3d5c` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md 風鈴哨塔人物設定，褪色藍長衫、白眉，或紅格頭巾、木夾與藤籃。中古奇幻寫實筆觸 |
 | `portraits/wind-granny-sad.webp` | 守塔的老奶奶對話立繪（wind-granny-sad） | 1024×1024 WebP | 126900 | `28dea6f8e752651688a9b146919113b75d3fdbea6bd56f89e69feb04ea6e5a87` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md 風鈴哨塔人物設定，褪色藍長衫、白眉，或紅格頭巾、木夾與藤籃。中古奇幻寫實筆觸 |
 | `portraits/wind-granny-smile.webp` | 守塔的老奶奶對話立繪（wind-granny-smile） | 1024×1024 WebP | 126888 | `f4f3f809b679c67909f6e2b8df6c902a3a1cbe4dda2a7199b6cc7d891811ef8e` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md 風鈴哨塔人物設定，褪色藍長衫、白眉，或紅格頭巾、木夾與藤籃。中古奇幻寫實筆觸 |
->>>>>>> origin/agent/codex/summer-cast-chime
