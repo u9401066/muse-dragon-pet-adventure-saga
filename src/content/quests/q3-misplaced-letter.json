@@ -7,7 +7,7 @@
   "status": "published",
   "zone": "crossroads-inn",
   "giver": "潔米",
-  "note": "哈洛收到一封沒有名字的信，氣得滿臉通紅。這封信真的是寫給他的嗎？",
+  "note": "哈洛收到一封沒有寫名字的信，以為有人嫌他說話大聲，氣得滿臉通紅。這封信真的是寫給他的嗎？",
   "needs": [
     "done:ch-g3-missing-sign"
   ],
@@ -22,7 +22,7 @@
       "object": "harold",
       "at": "a01",
       "until": "b01",
-      "objective": "哈洛的臉紅得像他的背心，去問問怎麼了"
+      "objective": "哈洛的臉紅得像他的背心，去問問他在氣什麼"
     },
     {
       "object": "counter-cups",
@@ -39,7 +39,7 @@
     {
       "object": "pella",
       "at": "d01",
-      "objective": "把信交給真正的收信人，佩拉"
+      "objective": "羅文說可以把信交出去了。去廚房，把信交給真正的收信人佩拉"
     }
   ],
   "adds": [
@@ -70,8 +70,8 @@
       "room": "inn-hall",
       "when": "after",
       "talk": [
-        "「你喝過零杯！要不要喝第一杯？熱的，小心燙。」",
-        "「羅文，第四杯，喝完沒有跑。第五杯，也沒有跑！」"
+        "「你還沒有喝過，你是零杯！要不要喝第一杯？熱的，小心燙。」",
+        "「羅文，第四杯，喝完沒有跑！第五杯，也沒有跑！」"
       ]
     },
     {
@@ -86,8 +86,8 @@
       "room": "inn-hall",
       "when": "before",
       "talk": [
-        "「樓上第三塊木板會叫，不是鬧鬼。」",
-        "「誰撿到一隻左腳的靴子，請先敲門，裡面有鳥。」"
+        "「樓上第三塊木板踩了會叫，不是鬧鬼。」",
+        "「誰撿到一隻左腳的靴子，請先敲一敲，裡面有小鳥。」"
       ]
     },
     {
@@ -102,7 +102,7 @@
       "room": "inn-hall",
       "when": "after",
       "talk": [
-        "哈洛的紙條換了一張：「撿到信，先問是誰的，再打開。我說的就是我自己。哈洛。」"
+        "哈洛的紙條換了一張：「撿到信，要先問是誰的，不要自己打開。我說的就是我自己。哈洛。」"
       ]
     }
   ],
@@ -110,15 +110,15 @@
     {
       "object": "pella",
       "talk": [
-        "窗台上的燈？天黑了嘛，總要點一盞。……你笑什麼？",
-        "我把蘋果換回原來那一種了。有人說，那種最好喝。"
+        "你問窗台上的燈？天黑了嘛，總要點一盞。……你笑什麼？",
+        "蘋果汁，我換回原來那種蘋果了。羅文說，那種最好喝。"
       ]
     },
     {
       "object": "rowan",
       "talk": [
         "我昨天跟她說了三句話！「你好」「好燙」「好喝」。",
-        "今天我想說四句，正在練第四句。你先別走，聽聽看順不順。"
+        "今天我想跟她說四句，正在練第四句。你先別走，聽聽看順不順。"
       ]
     },
     {
@@ -131,7 +131,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "大廳的布告欄上多了一張紙，字寫得又大又用力：「嫌我說話大聲的那位客人，請付三杯熱蘋果汁的錢！」紙上沒有寫名字。",
+      "text": "岔路旅店大廳的布告欄上，多了一張新的紙，字寫得又大又用力：「嫌我說話大聲的那位客人，請付三杯熱蘋果汁的錢！」紙上沒有寫是給誰的。",
       "en": "There is a new note on the wall. It says, \"You say I am loud? Pay for your three cups!\"",
       "listen": "note",
       "next": "a02"
@@ -139,7 +139,7 @@
     "a02": {
       "type": "line",
       "speaker": "girl",
-      "text": "那是老闆貼的。他把一封信看了五遍，臉一遍比一遍紅。",
+      "text": "那是老闆哈洛貼的。他撿到一封信，看了五遍，臉一遍比一遍紅。我想他是在生氣。",
       "en": "He read one letter five times. His face is very red.",
       "listen": "face",
       "next": "a03"
@@ -147,7 +147,7 @@
     "a03": {
       "type": "line",
       "speaker": "harold",
-      "text": "昨晚收杯子，信就壓在杯子底下。沒寫給誰，也沒寫是誰寫的。",
+      "text": "昨天晚上我收杯子，發現一封信壓在杯子底下。上面沒有寫要給誰，也沒有寫是誰寫的，我就打開來看了。",
       "en": "I found it last night. It was under a cup. There is no name on it.",
       "listen": "under",
       "next": "a04"
@@ -155,14 +155,14 @@
     "a04": {
       "type": "line",
       "speaker": "harold",
-      "text": "他嫌我大聲，說我會罵人，還說他ㄔㄤˊ在這裡！常來的，那就是熟客嘛！",
+      "text": "他嫌我說話大聲，說我會罵人，還說他ㄔㄤˊ在這裡！常常來的，一定是熟客，我要把他找出來！",
       "en": "He says I am loud. He says he is always here. So he comes here a lot!",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "「長」有兩種念法。請你讓我們從頭看一遍。",
+      "text": "信上寫的是「長」這個字，它有兩種念法。說不定您看錯了意思。讓我們從頭再讀一次，好嗎？",
       "en": "That word has two sounds. Can we read it again, please?",
       "listen": "read",
       "next": "p01"
@@ -241,7 +241,7 @@
       "type": "line",
       "speaker": "harold",
       "expr": "surprised",
-      "text": "下大雪那天，我在外頭搬柴。煮湯的是……我們的廚娘，佩拉！",
+      "text": "啊！下大雪那天，我在外面搬柴，沒有煮湯。煮湯給大家喝的，是我們的廚娘佩拉！這封信是要給佩拉的！",
       "en": "That day, I was outside. The cook was... it was Pella!",
       "listen": "cook",
       "next": "a06b"
@@ -249,7 +249,7 @@
     "a06b": {
       "type": "line",
       "speaker": "dragon",
-      "text": "信上說「因為我也在等」。他也在等湯嗎？",
+      "text": "信上說「因為我也在等」。貓和馬都在等佩拉的湯，寫信的人也是在等湯嗎？",
       "en": "He is waiting, too. Is he waiting for soup?",
       "next": "a06c"
     },
@@ -257,28 +257,28 @@
       "type": "line",
       "speaker": "girl",
       "expr": "smile",
-      "text": "等煮湯的人啦！可是他沒寫名字，到底是誰呢？",
+      "text": "不是啦，他是在等煮湯的人！他喜歡佩拉！可是他沒有寫名字，到底是誰呢？",
       "en": "No! He is waiting for the cook! But who is he?",
       "next": "a08"
     },
     "a08": {
       "type": "line",
       "speaker": "harold",
-      "text": "每個人喝幾杯，櫃檯的錫杯都記得。可是它們這幾天也怪怪的。",
+      "text": "他欠了三杯蘋果汁。每個人喝了幾杯，櫃檯上的錫杯都記得，去問它們就知道了。可是它們這幾天也怪怪的，一直數錯。",
       "en": "The cups on the counter know. But they are very strange these days.",
       "listen": "cups",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "櫃檯上的三隻錫杯，自己疊成了一個小人。它扳著杯耳，大聲數：「一杯，兩杯，十二杯，兩杯！」數錯了就氣得跳起來，把自己數倒了。",
+      "text": "你們走到櫃檯。三隻錫杯自己疊成一個小人，這是旅店裡的酒杯小妖。它扳著杯耳，大聲數：「一杯，兩杯，十二杯，兩杯！」數錯了，它就氣得跳起來，把自己也弄倒了。",
       "en": "Three cups stand up like a small man. One, two, twelve, two! It counts and counts. Then it falls down.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "帳刻在杯底，字不見了，它只好一直從頭數。幫它把名字找回來。",
+      "text": "客人喝了幾杯，它都刻在自己的杯底。現在字不見了，連它的名字也不見了，它就忘了數到哪裡，只好一直從頭數。我們幫它把名字找回來吧。",
       "en": "It cannot read its own marks. So it starts again and again. Help it find its name.",
       "listen": "help",
       "next": "b03"
@@ -290,14 +290,14 @@
     },
     "b04": {
       "type": "narration",
-      "text": "小妖站得筆直，一口氣背完三十七個人的帳。「沒付錢的只有一位！三次都坐最靠門的位子，三次都沒說話。杯子上有黑手印，聞起來有鐵和馬的味道！」",
+      "text": "小妖想起自己的名字了！它站得筆直，一口氣背完三十七個人的帳。「沒付錢的只有一位！三次都坐最靠門的位子，三次都沒說話。杯子上有黑手印，聞起來有鐵和馬的味道！」",
       "en": "Now it stands up tall. Only one man did not pay! He sat by the door. His hands were black. He smells of horses!",
       "listen": "door",
       "next": "b05"
     },
     "b05": {
       "type": "choice",
-      "prompt": "從小在路口長大，整天叮叮噹噹，手上有鐵和馬的味道。寫信的人是誰？",
+      "prompt": "寫信的人從小在路口長大，工作的時候叮叮噹噹響，手上有鐵和馬的味道。他是誰？",
       "options": [
         {
           "text": "馬車上的多恩",
@@ -316,7 +316,7 @@
     "b06a": {
       "type": "line",
       "speaker": "girl",
-      "text": "羅文！他跟馬說話都說得好好的，跟人說話就會臉紅。",
+      "text": "是鐵匠羅文！他跟馬說話都說得好好的，可是一跟人說話就會臉紅。難怪他要用寫的。",
       "en": "Rowan! He can talk to horses. But he is shy with people.",
       "listen": "talk",
       "next": "c01"
@@ -324,14 +324,14 @@
     "b06b": {
       "type": "line",
       "speaker": "girl",
-      "text": "他沒有鐵鎚，不會叮叮噹噹。是羅文！他跟馬說話才不會臉紅。",
+      "text": "可是那個人沒有鐵鎚，工作的時候不會叮叮噹噹響。是鐵匠羅文！他跟人說話會臉紅，所以才用寫的。",
       "en": "But he has no hammer. Rowan does! He can talk to horses, not to people.",
       "listen": "talk",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "羅文站在鋪子外面，敲著一塊早就冷掉的蹄鐵。蹄鐵被他敲得又扁又圓，一點也不像蹄鐵，倒像一塊餅。",
+      "text": "你們來到羅文的蹄鐵鋪。他站在外面，一直敲著一塊早就冷掉的蹄鐵。他心裡想著別的事，把蹄鐵敲得又扁又圓，看起來像一塊餅。",
       "en": "Rowan hits an old horseshoe. It is flat and round now. It looks like a cookie.",
       "next": "c02"
     },
@@ -339,14 +339,14 @@
       "type": "line",
       "speaker": "smith",
       "expr": "sad",
-      "text": "她回信了。就貼在布告欄上，好大一張。她叫我付錢。",
+      "text": "她回信了，就貼在布告欄上，好大一張。她很生氣，叫我付錢。",
       "en": "She wrote back. It is on the wall. She wants my money.",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那不是佩拉寫的！是哈洛！他以為信是給他的！",
+      "text": "那張紙不是佩拉寫的，是哈洛寫的！他撿到你的信，以為是要給他的！",
       "en": "Pella did not write that! It was Harold! He thinks the letter is for him!",
       "next": "c04"
     },
@@ -354,7 +354,7 @@
       "type": "line",
       "speaker": "smith",
       "expr": "surprised",
-      "text": "哈、哈洛？我說哈洛罵人很好聽？",
+      "text": "哈、哈洛？那我不就是跟哈洛說，他罵人很好聽？",
       "en": "Ha... Harold? I told Harold his voice was nice?",
       "listen": "voice",
       "next": "c05"
@@ -362,20 +362,20 @@
     "c05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "對不起，我們也讀了你的信。要收回來，還是要交給佩拉，由你決定。",
+      "text": "對不起，我們也讀了你的信。要把信收回來，還是要交給佩拉，由你決定。",
       "en": "I am sorry. We read your letter, too. Do you want it back? You can choose.",
       "next": "c06"
     },
     "c06": {
       "type": "narration",
-      "text": "羅文的手在圍裙上擦了又擦，越擦越黑。他看看信，又看看廚房的煙囪，看了好久。「給她吧。」他說，聲音比蹄鐵掉在稻草上還小。",
+      "text": "羅文緊張得一直擦手。他看看信，又看看廚房的煙囪，想了好久。「給她吧。」他終於說，聲音小得快要聽不見。",
       "en": "He looks at the letter. He looks at the kitchen. \"Please give it to her,\" he says. His voice is very small.",
       "listen": "small",
       "next": "c07"
     },
     "c07": {
       "type": "choice",
-      "prompt": "這封信很重要。你要怎麼交給佩拉？",
+      "prompt": "羅文很害羞，這封信對他很重要。你要怎麼交給佩拉？",
       "options": [
         {
           "text": "在大廳大聲念，讓大家替他高興",
@@ -394,7 +394,7 @@
     "c08a": {
       "type": "line",
       "speaker": "smith",
-      "text": "不、不要念！我會鑽到馬肚子底下去！……悄悄給她就好。",
+      "text": "不、不要念出來！大家都聽見的話，我會鑽到馬肚子底下躲起來！……悄悄給她就好。",
       "en": "No, no! Please do not read it out loud! Just give it to her.",
       "next": "d01"
     },
@@ -402,27 +402,27 @@
       "type": "line",
       "speaker": "smith",
       "expr": "smile",
-      "text": "對，悄悄的。……謝謝你。",
+      "text": "對，悄悄給她就好，不要讓別人看見。……謝謝你。",
       "en": "Yes. Just give it to her. Thank you.",
       "next": "d01"
     },
     "c08c": {
       "type": "line",
       "speaker": "smith",
-      "text": "上次就是壓在杯子底下，才跑到哈洛手裡……悄悄給她就好。",
+      "text": "上次我就是壓在杯子底下，才會被哈洛拿走……你直接悄悄給她就好。",
       "en": "Not the cup again! Harold will find it. Just give it to her.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "text": "佩拉在圍裙上擦擦手，打開信。她先皺眉頭，再睜大眼睛，然後停下來，摸了摸信紙的邊角。",
+      "text": "你們走進廚房，把信交給佩拉。她在圍裙上擦擦手，打開信。她先皺起眉頭，再睜大眼睛，然後停下來，摸了摸信紙的邊角。",
       "en": "Pella opens the letter. She reads it. She touches the paper.",
       "next": "d02"
     },
     "d02": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "紙角都翻軟了。這封信，有幾個人看過了？",
+      "text": "紙角都翻軟了，一定有好多人翻過。這封信，有幾個人看過了？",
       "en": "The paper is so soft. How many people read my letter?",
       "listen": "many",
       "next": "d03"
@@ -430,14 +430,14 @@
     "d03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "哈洛，潔米，我們三個……還有三隻杯子。",
+      "text": "哈洛、潔米，還有我們三個……另外還有三隻杯子。",
       "en": "Harold, Jamie, and the three of us. And three cups.",
       "next": "d04"
     },
     "d04": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "整間旅店都看過了，我最後才看到！它寫的是「給你」，給我！",
+      "text": "整間旅店的人都看過了，我卻是最後一個！這是寫給我的信，應該讓我第一個看！",
       "en": "Everyone read it before me! But it is my letter! It is mine!",
       "listen": "mine",
       "next": "d05"
@@ -445,13 +445,13 @@
     "d05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "對不起。不是寫給我們的信，我們不該讀。",
+      "text": "對不起。這不是寫給我們的信，應該先問清楚是誰的，不該就這樣讀。",
       "en": "We are sorry. It was not our letter.",
       "next": "d06"
     },
     "d06": {
       "type": "narration",
-      "text": "佩拉把信拿到窗邊，自己又讀了一遍。讀到「多給他半勺湯」，她噗哧一聲笑出來，麵粉飛得滿臉都是。",
+      "text": "佩拉把信拿到窗邊，自己又讀了一遍。讀到「多給他半勺湯」，她噗哧一聲笑出來，把麵粉吹得滿臉都是。她沒有生氣，她很高興。",
       "en": "Pella reads it again by the window. Then she laughs! There is flour on her face.",
       "next": "d07"
     },
@@ -459,34 +459,34 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "smile",
-      "text": "我哪有每次都多給。……好吧，有。原來喝完就跑的是他！",
+      "text": "我哪有每次都多給半勺。……好吧，我有。原來，喝完蘋果汁就跑掉的那個人是他！",
       "en": "I do not always give more soup! Well... yes, I do. So it was him!",
       "next": "d08"
     },
     "d08": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "我在廚房只收到空杯子，還以為蘋果汁太難喝，換了三種蘋果！",
+      "text": "我每次都只收到空杯子，還以為他嫌我的蘋果汁難喝，才會跑掉。害我換了三種蘋果！",
       "en": "I thought my apple juice was bad. I tried three kinds of apples!",
       "listen": "apple",
       "next": "d09"
     },
     "d09": {
       "type": "narration",
-      "text": "她把信照原來的摺痕摺好，收進圍裙口袋。然後切了一塊蘋果餅，用乾淨的布包起來，塞進一張小紙條，請你送去蹄鐵鋪。",
+      "text": "她把信摺好，收進圍裙口袋。然後她切了一塊蘋果餅，用乾淨的布包起來，放進一張小紙條，請你們送去給羅文。",
       "en": "She puts the letter in her pocket. She cuts some apple cake. She puts a note in it for Rowan.",
       "next": "d10"
     },
     "d10": {
       "type": "narration",
-      "text": "紙條上寫著：「三杯，記在我帳上。明天請來喝第四杯。喝完不准跑。佩拉。」羅文讀了四遍，餅拿在手裡，忘了吃。",
+      "text": "紙條上寫著：「三杯，記在我帳上。明天請來喝第四杯。喝完不准跑。佩拉。」羅文讀了四遍，讀得太高興，餅拿在手裡都忘了吃。",
       "en": "The note says, \"Your three cups are free. Please come for number four tomorrow. And do not run away!\"",
       "listen": "four",
       "next": "d11"
     },
     "d11": {
       "type": "narration",
-      "text": "傍晚，廚房的窗台上亮起一盞燈。路口那頭，鐵鎚聲停了一下，又叮叮噹噹響起來，比平常輕快得多，像有人在敲一首歌。",
+      "text": "傍晚，廚房的窗台上亮起一盞燈，就像信上請她放的那樣。羅文看見了，手上的鐵鎚停了一下，又叮叮噹噹響起來，比平常輕快得多，像在敲一首歌。",
       "en": "It is evening. There is a lamp in the kitchen window. The hammer stops. Then it sings.",
       "next": "e01"
     },

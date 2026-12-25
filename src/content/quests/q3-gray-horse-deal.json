@@ -9,7 +9,7 @@
   "status": "published",
   "zone": "crossroads-inn",
   "giver": "喬恩",
-  "note": "喬恩打了十七種繩結，灰馬解開了十七種。只有一種撐過三個晚上。那一種有什麼祕方？",
+  "note": "馬夫喬恩打了十七種繩結，都被灰馬解開了。只有一種撐過三個晚上，那一種有什麼祕方？",
   "needs": [
     "done:q3-no-marks",
     "done:q3-first-errand"
@@ -24,32 +24,32 @@
       "object": "stable",
       "at": "a01",
       "until": "b01",
-      "objective": "馬廄門口排著十七條繩子，去問問喬恩怎麼了"
+      "objective": "馬廄門口排著十七條繩子，去問問喬恩遇到什麼麻煩"
     },
     {
       "object": "trough",
       "at": "b01",
       "until": "c01",
-      "objective": "多恩從石磨鎮回來了，到馬喝水的桶子旁邊聽他說祕方"
+      "objective": "多恩從石磨鎮回來了，到馬喝水的桶子旁邊，聽他說芬恩的祕方"
     },
     {
       "object": "stable",
       "at": "c01",
-      "objective": "天快黑了，到馬廄門口，看喬恩跟灰馬講條件"
+      "objective": "天快黑了，到馬廄門口，看喬恩怎麼跟灰馬講條件"
     }
   ],
   "changes": [
     {
       "object": "stable",
       "talk": [
-        "馬廄的門鋸成了上下兩半。「人請敲門馬請進來」的木牌還釘在下面那一半，灰馬從上面那一半伸出頭來，看著路口。",
-        "繩結旁邊釘著一張紙條：“Say please to the horse.” 底下有人補了一行：「不是豌豆。」"
+        "馬廄的門鋸成了上下兩半。「人請敲門馬請進來」的木牌還釘在下面那一半，灰馬從上面那一半伸出頭來，等棗紅馬回家。",
+        "繩結旁邊釘著一張紙條：“Say please to the horse.” 底下有人補了一行：「是請，不是豌豆。」"
       ]
     },
     {
       "object": "trough",
       "talk": [
-        "水面上漂著一顆豌豆。灰馬每次喝水，都把它推到最旁邊，留到明天。"
+        "水面上漂著一顆豌豆。灰馬每次喝水，都捨不得吃它，把它推到最旁邊，留到明天。"
       ]
     }
   ],
@@ -58,13 +58,13 @@
       "type": "line",
       "speaker": "man",
       "expr": "surprised",
-      "text": "十七種！我打了十七種，牠解了十七種！",
+      "text": "十七種！我換了十七種綁門的繩結，這匹馬就解開了十七種！",
       "en": "Seventeen knots! The horse untied them all!",
       "next": "a02"
     },
     "a02": {
       "type": "narration",
-      "text": "馬廄門口的地上，排著十七條繩子。喬恩蹲在那裡，頭髮裡插著乾草。灰馬站在他後面跟著看，嘴角掛著第十八條。",
+      "text": "岔路旅店的馬廄門口，地上排著十七條繩子。說話的是馬夫喬恩，他蹲在那裡，頭髮裡插著乾草。灰馬站在他後面，也低頭看繩子，嘴角還叼著第十八條。",
       "en": "There are seventeen ropes on the ground. The gray horse has one more in its mouth.",
       "listen": "horse",
       "next": "a03"
@@ -72,26 +72,26 @@
     "a03": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "牠不是忙著看棗紅馬，不解繩結了嗎？",
+      "text": "前一陣子，灰馬不是只顧著看新來的棗紅馬，不解繩結了嗎？",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "man",
-      "text": "棗紅馬現在天天去送信。牠半夜就開門，跑到路口去站。",
+      "text": "棗紅馬現在天天出門送信，不在這裡。灰馬就又開始了，半夜把門打開，一路跑到路口去站著。",
       "en": "Every night the horse opens the door. It goes to the road.",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "man",
-      "text": "我天亮去找，牠站在路標旁邊，頭上停了兩隻鳥。",
+      "text": "天亮以後我去找牠，牠還站在路標旁邊，頭上停了兩隻鳥。萬一牠走丟了，怎麼辦？",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "man",
-      "text": "只有一種結，撐過了三個晚上。你們看，我都記下來了。",
+      "text": "只有一種繩結，牠過了三個晚上都沒有解開。我想知道為什麼。你們看，我都記下來了。",
       "en": "One knot was good for three nights.",
       "listen": "three",
       "next": "p01"
@@ -146,7 +146,7 @@
     "a07": {
       "type": "line",
       "speaker": "dragon",
-      "text": "祕方不是結。是那一句。",
+      "text": "我知道了！結都是一樣的，只有那句話不一樣。灰馬聽了芬恩說的那句話，才不解開繩結！",
       "en": "It is not the knot. It is the words.",
       "listen": "words",
       "next": "a08"
@@ -154,17 +154,17 @@
     "a08": {
       "type": "line",
       "speaker": "man",
-      "text": "我也這麼想！我請多恩去石磨鎮送貨的時候，幫我問芬恩。",
+      "text": "我也這麼想！可是芬恩去石磨鎮賣東西了。我請趕車的多恩去送貨的時候，幫我問芬恩那句話怎麼說。",
       "next": "a09"
     },
     "a09": {
       "type": "narration",
-      "text": "路上傳來車輪的聲音。喬恩站起來就跑，跑了兩步又回來，把灰馬嘴角的繩子拿走。灰馬等他跑遠了，又去叼了一條。",
+      "text": "這時候，路上傳來車輪的聲音，多恩回來了！喬恩站起來就跑，跑了兩步又回來，把灰馬嘴角的繩子拿走。灰馬等他跑遠了，又去叼了一條。",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "多恩讓馬到桶子旁邊喝水。他說，芬恩的祕方只有一句，他怕忘記，一路念了回來，連作夢都在念。他清清喉嚨，站得筆直。",
+      "text": "多恩牽馬到桶子旁邊喝水。他說，他問到了，那句話是海語。他怕自己忘記，一路念著回來，連作夢都在念。他清清喉嚨，站得筆直，準備念給大家聽。",
       "en": "Dorn is back. He knows the words. He stands up tall.",
       "listen": "tall",
       "next": "b02"
@@ -181,21 +181,21 @@
     "b03": {
       "type": "line",
       "speaker": "man",
-      "text": "“Peas” 是什麼？",
+      "text": "“Peas”？那是什麼東西？",
       "en": "What are peas?",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "sailor",
-      "text": "豌豆啊！綠綠的，圓圓的。就是對馬說一聲豌豆！",
+      "text": "就是豌豆啊！綠綠的，圓圓的。意思就是，你要對馬說一聲豌豆！",
       "en": "Peas are small and green. Just say “peas” to the horse!",
       "listen": "green",
       "next": "b05"
     },
     "b05": {
       "type": "narration",
-      "text": "喬恩跑去廚房，端來一大碗豌豆。他站到灰馬面前，把碗舉得高高的，用最大的聲音說：“Peas!” 灰馬吃光豌豆，舔乾淨碗，然後順便解開了多恩綁馬車的繩結。",
+      "text": "喬恩半信半疑，還是跑去廚房端來一大碗豌豆，對灰馬大聲說：“Peas!” 灰馬吃光豌豆，舔乾淨碗，然後順便解開了多恩綁馬車的繩結。祕方一點用也沒有。",
       "en": "“Peas!” says Jorn. The horse eats all the peas. Then it unties one more knot.",
       "listen": "eats",
       "next": "b06"
@@ -204,26 +204,26 @@
       "type": "line",
       "speaker": "girl",
       "expr": "smile",
-      "text": "牠好像很喜歡這個祕方。",
+      "text": "牠好像很喜歡豌豆。可是牠還是把繩結解開了呀。",
       "next": "b07"
     },
     "b07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "多恩，芬恩有沒有把那句話寫下來？",
+      "text": "多恩，會不會是記錯了？芬恩有沒有把那句話寫下來？",
       "en": "Did Finn write it down?",
       "next": "b08"
     },
     "b08": {
       "type": "narration",
-      "text": "有。多恩怕弄丟，把紙條塞在靴子裡，走了一路。他坐下來脫靴子，大家都往後退了三步。紙條攤開來，上面寫著：“Say please to the horse.”",
+      "text": "有。多恩怕弄丟，把紙條塞在靴子裡，走了一路。他坐下來脫靴子，大家聞到味道，都往後退了三步。紙條攤開來，上面寫著：“Say please to the horse.”",
       "en": "The note is in his boot. It says, “Say please to the horse.”",
       "listen": "please",
       "next": "b09"
     },
     "b09": {
       "type": "choice",
-      "prompt": "紙條上是 please，多恩念成 peas。把兩個字慢慢念一遍，差在哪裡？",
+      "prompt": "紙條上寫的是 please，多恩卻念成 peas。把兩個字慢慢念一遍，差在哪裡？",
       "options": [
         {
           "text": "最後的音，please 收在 t",
@@ -242,26 +242,26 @@
     "b10a": {
       "type": "line",
       "speaker": "girl",
-      "text": "最後都是一樣的，嗡嗡嗡，像蜜蜂。你聽前面，p、l，pl。",
+      "text": "最後面的音是一樣的，都嗡嗡嗡，像蜜蜂。你聽前面，please 多了一個 l，p、l，pl。",
       "next": "b11"
     },
     "b10b": {
       "type": "line",
       "speaker": "girl",
-      "text": "中間都一樣，嘴巴拉得長長的。你聽前面，p、l，pl。",
+      "text": "中間的音是一樣的，嘴巴都拉得長長的。你聽前面，please 多了一個 l，p、l，pl。",
       "next": "b11"
     },
     "b10c": {
       "type": "line",
       "speaker": "girl",
-      "text": "對！p 和 l 連在一起念，pl，please。舌頭要碰一下上面。",
+      "text": "對！please 的 p 和 l 要連在一起念，pl。念的時候，舌頭要往上碰一下。",
       "next": "b11"
     },
     "b11": {
       "type": "line",
       "speaker": "sailor",
       "expr": "surprised",
-      "text": "“Peas. Please.” ……我的舌頭偷懶，漏掉一個音！",
+      "text": "“Peas. Please.” ……真的不一樣！我的舌頭偷懶，漏掉了一個音！",
       "en": "Peas. Please. Oh! I missed one sound!",
       "listen": "sound",
       "next": "b12"
@@ -269,39 +269,39 @@
     "b12": {
       "type": "line",
       "speaker": "man",
-      "text": "那 please 是什麼意思？",
+      "text": "那就不是豌豆了。please 是什麼意思？",
       "en": "What does “please” mean?",
       "next": "b13"
     },
     "b13": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "是「請」。請人幫忙的時候說的。要對馬說「請」。",
+      "text": "Please 是「請」，請人幫忙的時候說的。芬恩寫的是：要對馬說「請」。",
       "en": "You say it when you ask for help. Say it to the horse.",
       "listen": "ask",
       "next": "b14"
     },
     "b14": {
       "type": "narration",
-      "text": "喬恩張著嘴巴，扳起手指頭來數。他天天跟灰馬說「站好」，說「回去」，說「還給我」。數到第十根手指頭，他還是沒有數到「請」。",
+      "text": "喬恩想了想自己平常都跟灰馬說什麼。「站好」、「回去」、「還給我」……他扳著手指頭數，十根都數完了，沒有一句說過「請」。",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "天快黑了。喬恩站在灰馬看得見的地方，把頭髮裡的乾草拿掉，一共拿掉七根。他把兩隻手放好，開口說話，聲音只有平常的一半大。",
+      "text": "天快黑了，喬恩決定今晚就試試看。他把頭髮裡的乾草拿掉，一共七根，再走到灰馬面前站好。平常他對灰馬都用喊的，這一次，他的聲音只有一半大。",
       "next": "c02"
     },
     "c02": {
       "type": "line",
       "speaker": "man",
-      "text": "“Please.” 請你……今天晚上，不要解繩結。",
+      "text": "“Please.” 請你……今天晚上，不要把繩結解開。",
       "en": "Please. Please do not untie the knot tonight.",
       "listen": "tonight",
       "next": "c03"
     },
     "c03": {
       "type": "narration",
-      "text": "灰馬停下嘴巴。牠看著喬恩，看了好一會兒。然後牠走過去，用鼻子頂開胡蘿蔔箱子的蓋子，再回過頭來，看著喬恩。",
+      "text": "灰馬嚼草的嘴巴停了下來。牠看著喬恩，看了好一會兒，然後走到裝胡蘿蔔的箱子旁邊，用鼻子頂開蓋子，再回過頭來看著喬恩。",
       "en": "The horse looks at Jorn. Then it looks at the carrots.",
       "listen": "looks",
       "next": "c04"
@@ -310,12 +310,12 @@
       "type": "line",
       "speaker": "girl",
       "expr": "excited",
-      "text": "第一回合！牠在開價錢！",
+      "text": "牠聽懂了！牠是說，要牠幫忙可以，先給胡蘿蔔。第一回合，開始！",
       "next": "c05"
     },
     "c05": {
       "type": "choice",
-      "prompt": "喬恩該出幾根胡蘿蔔？",
+      "prompt": "灰馬在跟喬恩講條件。喬恩該出幾根胡蘿蔔？",
       "options": [
         {
           "text": "十根，牠一定馬上答應",
@@ -329,17 +329,17 @@
     },
     "c06a": {
       "type": "narration",
-      "text": "灰馬的眼睛亮了。喬恩趕快把蓋子壓住：「不行，明天牠就會要二十根！」他只拿出一根。灰馬想裝作不要，可是嘴巴已經張開了。",
+      "text": "灰馬的眼睛亮了。喬恩趕快把蓋子壓住：「不行，今天給十根，明天牠就會要二十根！」他只拿出一根。灰馬假裝不想要，可是嘴巴已經張開了。",
       "next": "c07"
     },
     "c06b": {
       "type": "narration",
-      "text": "喬恩拿出一根。灰馬把頭轉開，耳朵卻朝著胡蘿蔔。喬恩也把頭轉開。過了一會兒，胡蘿蔔不見了，喬恩只聽見喀嚓喀嚓的聲音。",
+      "text": "喬恩拿出一根。灰馬嫌太少，把頭轉開，耳朵卻還朝著胡蘿蔔。喬恩也學牠把頭轉開。過了一會兒，他聽見喀嚓喀嚓的聲音，胡蘿蔔被吃掉了。",
       "next": "c07"
     },
     "c07": {
       "type": "narration",
-      "text": "第二回合。灰馬吃完了，轉過身，背對著馬廄，臉朝著路口。那邊看得見路標，還有往石磨鎮去的那條路。牠看了一會兒路，又回頭看喬恩。",
+      "text": "第二回合。灰馬吃完了，還是沒有回去馬廄裡。牠轉過身，臉朝著路口，那邊有路標，還有通往石磨鎮的路。牠看了一會兒路，又回頭看喬恩，好像還要一樣東西。",
       "next": "c08"
     },
     "c08": {
@@ -363,33 +363,33 @@
     "c09a": {
       "type": "line",
       "speaker": "girl",
-      "text": "牠每天半夜跑出去，都站在路標旁邊。牠是在等誰？",
+      "text": "可是牠每天半夜跑出去，都站在路標旁邊，什麼也沒做。牠會不會是在等誰？",
       "next": "c09b"
     },
     "c09b": {
       "type": "line",
       "speaker": "man",
       "expr": "gentle",
-      "text": "原來你不是要逃走。……你是在等牠回來。",
+      "text": "棗紅馬就是從那條路回來的！原來你沒有要逃走。……你是在等朋友回家。",
       "en": "You are waiting for your friend.",
       "listen": "friend",
       "next": "c10"
     },
     "c10": {
       "type": "narration",
-      "text": "喬恩跑去找羅文。天黑以前，羅文把門鋸成上下兩半。下面那一半關好，上面那一半開著。灰馬把長長的臉伸出去，路口看得清清楚楚。",
+      "text": "喬恩跑去找鐵匠羅文。天黑以前，羅文把馬廄的門鋸成上下兩半，下面那一半關好，上面那一半開著。灰馬把長長的臉伸出去，不用出門，也看得見路口了。",
       "en": "Now the top of the door is open. The horse can see the road.",
       "listen": "door",
       "next": "c11"
     },
     "c11": {
       "type": "narration",
-      "text": "第三回合。喬恩打好海民的結，拉三下，再走到灰馬面前，說了一次：“Please.” 灰馬往他的頭髮噴了一口熱熱的氣。多恩說，這就是蓋印章。",
+      "text": "第三回合。喬恩照芬恩教的打好繩結，拉三下，再走到灰馬面前，說了一次：“Please.” 灰馬往他的頭髮噴了一口熱熱的氣。多恩說，那就是蓋印章，牠答應了。",
       "next": "c12"
     },
     "c12": {
       "type": "narration",
-      "text": "天亮了。結還在，灰馬也在。喬恩高興得跳起來。跳完，他伸手去開門，要給馬吃早飯。他拉了又拉，指甲都拉紅了，那個結動也不動。",
+      "text": "天亮了，繩結還在，灰馬也還在！喬恩高興得跳起來。跳完了，他要開門給馬吃早飯，可是那個結他拉了又拉，指甲都拉紅了，還是解不開。",
       "en": "The knot is good! But now Jorn cannot open the door.",
       "listen": "open",
       "next": "c13"
@@ -398,18 +398,18 @@
       "type": "line",
       "speaker": "man",
       "expr": "surprised",
-      "text": "這個結……芬恩只教我怎麼打，沒有教我怎麼解！",
+      "text": "糟糕，這個結……芬恩只教我怎麼打，沒有教我怎麼解！",
       "en": "Oh no! How do I untie this?",
       "next": "c14"
     },
     "c14": {
       "type": "narration",
-      "text": "結解不開，門就打不開。灰馬把下巴放在半扇門上，很有興趣地看著他忙。棗紅馬也走過來看。喬恩停下來，抓抓頭，轉過來問你，現在該跟灰馬說什麼。",
+      "text": "結解不開，門就打不開，早飯也送不進去。灰馬把下巴放在半扇門上，看著他忙，好像覺得很好玩。喬恩忽然想到，灰馬最會解繩結了。他轉過來問你，現在該跟牠說什麼。",
       "next": "c15"
     },
     "c15": {
       "type": "choice",
-      "prompt": "你教喬恩說哪一句？",
+      "prompt": "要請灰馬幫忙開門。你教喬恩說哪一句？",
       "options": [
         {
           "text": "“Open it now!”",
@@ -427,12 +427,12 @@
     },
     "c16a": {
       "type": "narration",
-      "text": "灰馬聽完，把臉轉過去，看風景。棗紅馬也跟著轉過去。潔米笑得靠在牆上，用嘴巴無聲地對喬恩說了一個字，開頭是 pl。",
+      "text": "這一句是「現在就打開」。灰馬聽完，把臉轉過去看風景，不理他。棗紅馬也跟著轉過去。潔米笑得靠在牆上，小聲提醒喬恩，少了一個字，開頭是 pl。",
       "next": "c17"
     },
     "c16b": {
       "type": "narration",
-      "text": "灰馬馬上低下頭，在地上找豌豆。找了一圈，一顆也沒有。牠抬起頭，很失望地看著喬恩。「多了豌豆，少了一個 l！」潔米說。",
+      "text": "灰馬一聽見 peas，馬上低下頭，在地上找豌豆。找了一圈，一顆也沒有。牠抬起頭，很失望地看著喬恩。「你又說成豌豆了，少了一個 l！」潔米說。",
       "next": "c17"
     },
     "c17": {
@@ -445,7 +445,7 @@
     },
     "c18": {
       "type": "narration",
-      "text": "灰馬的嘴唇動了三下。結掉在地上，門開了，早飯進去了。喬恩把繩子撿起來，看了好久，才想到還有一句話要說。這一句他會，是昨天晚上跟潔米學的。",
+      "text": "灰馬的嘴唇動了三下，結就掉在地上，門開了，早飯送進去了。喬恩撿起繩子，正要走，才想到還少說了一句話。這一句是「謝謝」，昨天晚上潔米教過他。",
       "en": "The horse unties the knot. The door is open!",
       "next": "c19"
     },
@@ -453,7 +453,7 @@
       "type": "line",
       "speaker": "man",
       "expr": "smile",
-      "text": "“Thank you.” ……你，也謝謝你。這截繩子送你，結是我打的。",
+      "text": "“Thank you.” ……謝謝你幫我開門。這截繩子送給你玩，上面的結是我打的。",
       "en": "Thank you. This is for you.",
       "listen": "thank",
       "next": "c20"
@@ -461,7 +461,7 @@
     "c20": {
       "type": "line",
       "speaker": "dragon",
-      "text": "拿到以後，要怎麼解？",
+      "text": "你把打了結的繩子送給牠？牠一下子就會解開啦！",
       "next": "z01"
     },
     "z01": {

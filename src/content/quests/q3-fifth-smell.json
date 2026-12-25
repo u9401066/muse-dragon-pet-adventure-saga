@@ -9,7 +9,7 @@
   "status": "published",
   "zone": "east-post",
   "giver": "芬恩",
-  "note": "四只空箱子，四種味道。幼龍說完第四種，停了很久。還有一種，牠不會說。",
+  "note": "幼龍聞了四只空箱子，說出四種味道是從哪裡來的。可是還有第五種，牠說不出那是什麼。",
   "needs": [
     "done:m3-four-small-things"
   ],
@@ -19,12 +19,12 @@
       "object": "finn",
       "at": "a01",
       "until": "b01",
-      "objective": "芬恩把四只空箱子排在太陽底下，抓著頭巾發愁。去看看"
+      "objective": "芬恩把四只空箱子排在太陽底下，抓著頭巾發愁。去看看他遇到什麼麻煩"
     },
     {
       "object": "east-wall",
       "at": "b01",
-      "objective": "幼龍一句話也沒說，走到東牆底下坐著。去看看牠"
+      "objective": "幼龍一句話也沒說，自己走到東牆底下坐著。去看看牠怎麼了"
     }
   ],
   "changes": [
@@ -32,67 +32,67 @@
       "object": "east-wall",
       "talk": [
         "石頭砌的東牆。有幾塊石頭的顏色比旁邊新，縫裡的灰泥抹得歪歪的。",
-        "牆腳有一塊草壓得平平的，是一隻小龍坐出來的。",
-        "風從牆的那一邊過來，這裡最先聞得到。"
+        "牆腳有一塊草壓得平平的，那是幼龍坐出來的。",
+        "風常常從牆的那一邊吹過來，站在這裡最先聞得到。"
       ]
     },
     {
       "object": "finn",
       "talk": [
-        "Four boxes, four names! 標籤全寫好了。大家收到箱子，都問我，為什麼上面還寫著「想伸懶腰」。"
+        "Four boxes, four names! 標籤全寫好了。大家收到箱子，都跑來問我，為什麼上面還寫著「聞了想伸懶腰」。"
       ]
     }
   ],
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "下了一夜的雨。芬恩把四只木箱排在太陽底下晒，蓋子全部打開。貨早就賣完了，箱子要還給人家。可是蓋子裡的標籤泡了水，字糊成四團黑。",
+      "text": "下了一夜的雨，天終於放晴了。芬恩把四只木箱排在哨站的院子裡晒，蓋子全部打開。箱子裡的貨早就賣完了，他要把箱子還給人家。可是貼在蓋子裡的標籤泡了水，字都糊成一團黑。",
       "next": "a02"
     },
     "a02": {
       "type": "line",
       "speaker": "finn",
-      "text": "No names! 四只箱子，四個地方。哪一只是哪裡的？",
+      "text": "No names! 這四只箱子，是從四個不同的地方借來的。現在看不到地名，我要怎麼還？",
       "en": "No names! Four boxes, four places. Which box goes where?",
       "listen": "boxes",
       "next": "a03"
     },
     "a03": {
       "type": "narration",
-      "text": "他把標籤正著看，倒著看，還舉起來對著太陽看。等他放下手，第一只箱子外面多了一條尾巴。幼龍已經鑽進去了。",
+      "text": "他把標籤正著看，倒著看，還舉起來對著太陽看，還是看不出來。等他放下手，第一只箱子外面多了一條尾巴。幼龍已經鑽進去了。",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "麥子！這一只是石磨鎮的！",
+      "text": "我聞到了，是麥子！這一只是石磨鎮的箱子！",
       "en": "Wheat! This box is from the mill town!",
       "next": "a05"
     },
     "a05": {
       "type": "narration",
-      "text": "芬恩趕快寫好一張新標籤。幼龍卻沒有跳到下一只去。牠還坐在箱子裡，鼻子貼著木板。「還有呢，」牠說，「快寫呀。」",
+      "text": "芬恩很高興，趕快寫好一張新標籤：「石磨鎮」。幼龍卻沒有跳到下一只箱子去。牠還坐在裡面，鼻子貼著木板說：「我還沒有說完呢，你快寫呀。」",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "finn",
-      "text": "More? 標籤寫地名就夠了。",
+      "text": "還有嗎？標籤上只要寫地名就夠了。",
       "en": "More? I only need the name.",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "dragon",
-      "text": "只寫地名，又聞不出來！",
+      "text": "不夠！只寫地名，別人怎麼知道那裡聞起來是什麼樣子？",
       "en": "But you can't smell a name!",
       "listen": "smell",
       "next": "a08"
     },
     "a08": {
       "type": "narration",
-      "text": "標籤太小，芬恩換了一張大紙。幼龍鑽進一只箱子，說幾句，再鑽進下一只，再說幾句。芬恩的筆追著牠跑。四只箱子都鑽完，影子已經短了一截。",
+      "text": "標籤太小，寫不下那麼多字，芬恩只好換了一張大紙。幼龍鑽進一只箱子，說幾句，再鑽進下一只，說幾句。芬恩的筆一直追著牠跑。",
       "next": "p01"
     },
     "p01": {
@@ -163,44 +163,44 @@
     },
     "a09": {
       "type": "narration",
-      "text": "四張新標籤都貼好了，一點也沒有弄錯。芬恩的筆還停在第五行，等著。墨水從筆尖滴下來，在「第五」的旁邊滴成一個圓點。",
+      "text": "四張新標籤都貼好了，四個地方全部認出來了。可是紙上還寫著「第五」，後面卻是空的。芬恩握著筆等幼龍說下去，等到墨水從筆尖滴下來，滴成一個圓點。",
       "next": "a10"
     },
     "a10": {
       "type": "line",
       "speaker": "finn",
-      "text": "And? 第五？可是只有四只箱子呀。",
+      "text": "第五個是哪裡呀？我只有四只箱子，沒有第五只呀。",
       "en": "And? Number five? There are only four boxes.",
       "next": "a11"
     },
     "a11": {
       "type": "narration",
-      "text": "幼龍看著那個圓點，嘴巴張開一點點，又合起來。牠從箱子裡爬出來，穿過院子，往東牆那邊走了。這一次，牠沒有跳，也沒有回頭叫你。",
+      "text": "幼龍看著那個圓點，張開嘴巴，又閉起來。牠從箱子裡爬出來，自己走過院子，往東牆那邊去了。牠沒有跳，也沒有回頭叫你，跟平常很不一樣。",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "東牆比幼龍高得多，牠坐在牆腳，看不見外面，鼻子卻一直朝著牆的那一邊。尾巴沒有捲，平平地放在地上。你走過去，牠往旁邊挪了一點，讓出一塊坐暖的地。",
+      "text": "幼龍坐在東牆底下。牆比牠高得多，牠看不見外面，鼻子卻一直朝著牆的那一邊，好像在聞什麼。你走過去，牠往旁邊挪了一點，把坐暖的那塊地讓給你。",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "還有一種味道。四只箱子裡都有，一點點。",
+      "text": "還有一種味道，我不知道是什麼。四只箱子裡都有，一點點而已。",
       "en": "There is one more smell. It is in all four boxes.",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "是芬恩的手嗎？箱子都是他搬的。",
+      "text": "會不會是芬恩手上的味道？四只箱子都是他搬的。",
       "en": "Is it Finn? He carried all the boxes.",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "芬恩是魚膠加餅乾。不是他。",
+      "text": "不是他。芬恩聞起來像魚膠加餅乾，我認得出來。",
       "en": "Finn smells like fish and cookies. It is not him.",
       "listen": "fish",
       "next": "b05"
@@ -208,34 +208,34 @@
     "b05": {
       "type": "line",
       "speaker": "dragon",
-      "text": "在石磨鎮的時候，我就聞過了。在港口，在旅店，都有。那時候又沒有箱子。",
+      "text": "這個味道，我在石磨鎮就聞過了，在港口和旅店也聞過。那時候又沒有這些箱子。",
       "en": "I smelled it in the mill town. And by the sea. And at the inn. There were no boxes then.",
       "next": "b06"
     },
     "b06": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "是什麼味道呢？",
+      "text": "那是什麼樣的味道呢？你慢慢說，說不清楚也沒關係。",
       "en": "What is it?",
       "next": "b07"
     },
     "b07": {
       "type": "narration",
-      "text": "幼龍張開嘴。你等著。一隻渡鴉從牆頭飛過去，影子滑過院子，滑過井邊，不見了。幼龍把嘴巴合起來，用爪子在地上畫了一條線，又抹掉。",
+      "text": "幼龍張開嘴，想了好久。牠說得出麥子，說得出鹽，可是這一種，牠找不到話可以說。牠用爪子在地上畫了一條線，看了看，又把它抹掉了。",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "dragon",
       "expr": "sad",
-      "text": "我有那個味道。我沒有那個字。",
+      "text": "我認得那個味道，可是我不知道它叫什麼。我想了好久，還是想不出來。",
       "en": "I know the smell. I don't know the word.",
       "listen": "word",
       "next": "b09"
     },
     "b09": {
       "type": "choice",
-      "prompt": "幼龍說不出來。你要怎麼做？",
+      "prompt": "幼龍說不出來，有點難過。你要怎麼做？",
       "options": [
         {
           "text": "問牠：聞到的時候，你想做什麼？",
@@ -250,7 +250,7 @@
     "b10a": {
       "type": "line",
       "speaker": "dragon",
-      "text": "想跑過去。也想躲起來。兩個一起。",
+      "text": "我想朝它跑過去，可是又想躲起來。兩個都想。好奇怪喔。",
       "en": "I want to run to it. I want to hide, too. Both.",
       "listen": "hide",
       "next": "b11a"
@@ -258,50 +258,50 @@
     "b11a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "兩個一起，也可以。不用先選一個。",
+      "text": "不奇怪，一個人可以又想去、又害怕。你不用急著選一個。",
       "en": "You can feel both. You don't have to pick one.",
       "next": "b12"
     },
     "b10b": {
       "type": "narration",
-      "text": "你靠著牆坐下來。石頭還涼涼的，靠了一會兒，才慢慢暖起來。希爾薇也坐下來，把劍放到另一邊。誰也沒有開口。過了好久，幼龍把下巴擱在你的鞋子上。",
+      "text": "你靠著牆，在牠旁邊坐下來。希爾薇也坐下來，把劍放到另一邊。你們都沒有催牠，就一起看著院子。過了好久，幼龍把下巴擱在你的鞋子上。",
       "next": "b11b"
     },
     "b11b": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你們沒有問。那我再聞一下，再想一下。",
+      "text": "謝謝你們沒有一直問我。那我就不急了，我再多聞幾次，慢慢想。",
       "en": "You don't ask. Good. I will smell it again. I will think.",
       "next": "b12"
     },
     "b12": {
       "type": "narration",
-      "text": "芬恩抱著箱子走過來。四只都蓋好了，繩子也綁好了。他的手指上還勾著一張標籤，繩子穿好了，上面一個字也沒有。「多寫了……不對，」他說，「多做了一張。」",
+      "text": "芬恩抱著箱子走過來，四只都綁好繩子，可以拿去還了。他的手指上還勾著一張標籤，上面一個字也沒有。「多寫了……不對，還沒有寫。」他說，「我多做了一張，送給你。」",
       "next": "b13"
     },
     "b13": {
       "type": "line",
       "speaker": "finn",
-      "text": "No name? No problem! 哪天想到了，再寫。",
+      "text": "沒有名字嗎？No problem! 等你哪一天想到了，再把它寫上去。",
       "en": "No name? No problem! Write it later.",
       "listen": "later",
       "next": "b14"
     },
     "b14": {
       "type": "narration",
-      "text": "四只箱子都不要這張標籤。幼龍接過來，聞一聞正面，聞一聞背面，要你幫忙，把它綁在尾巴上。牠轉了一圈，標籤跟著轉了一圈。",
+      "text": "幼龍接過標籤，聞一聞正面，又聞一聞背面，請你幫牠綁在尾巴上。牠轉了一圈，標籤也跟著轉了一圈。牠終於笑了。",
       "next": "b15"
     },
     "b15": {
       "type": "line",
       "speaker": "dragon",
-      "text": "先放在我這裡。它有味道了，只是還沒有字。",
+      "text": "這是第五種味道的標籤，我先替它保管。等我知道它叫什麼，就把字寫上去。",
       "en": "I will keep it. It has a smell. It has no word yet.",
       "next": "b16"
     },
     "b16": {
       "type": "narration",
-      "text": "風從牆的那一邊吹過來。標籤飄起來，幼龍的鼻子也抬起來。牠聞了一下，打了一個噴嚏，沒有說是哪一種。",
+      "text": "這時候，風從牆的那一邊吹過來。標籤飄起來，幼龍的鼻子也抬起來。牠聞了一下，打了一個噴嚏，然後小聲跟你說：「就是這個味道。」",
       "next": "z01"
     },
     "z01": {

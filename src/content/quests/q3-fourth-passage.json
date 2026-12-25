@@ -9,7 +9,7 @@
   "status": "published",
   "zone": "crossroads-inn",
   "giver": "傑洛",
-  "note": "做蘆笛的旅人吹一首歌，吹到第四段就走音。他換了十四枝笛子，每一枝都一樣。",
+  "note": "做蘆笛的傑洛吹一首歌，每次吹到第四段就走音。他換了十四枝笛子，每一枝都一樣。",
   "needs": [
     "done:ch-g3-missing-sign"
   ],
@@ -27,7 +27,7 @@
       "object": "reed-basket",
       "at": "b01",
       "until": "c01",
-      "objective": "看看籃子裡的十四枝笛子，到底哪裡不一樣"
+      "objective": "看看籃子裡的十四枝笛子，找找看哪裡做壞了"
     },
     {
       "object": "reed-maker",
@@ -46,8 +46,8 @@
         18
       ],
       "talk": [
-        "“Listen.” 蘆葦在風裡，自己就會唱歌。我只是替它開幾個孔。",
-        "我走過好多條路。每到一個地方，就先聽聽看，有沒有人在哼同一首歌。"
+        "“Listen.” 你聽，風吹過蘆葦，蘆葦就會唱歌。我只是替它開幾個孔。",
+        "我走過好多地方。每到一個地方，我就先聽聽看，有沒有人也會唱我那首歌。"
       ]
     },
     {
@@ -68,14 +68,14 @@
     {
       "object": "reed-maker",
       "talk": [
-        "“Sit by me, please.” 吹到第四段，我就這樣問旁邊的人。問了，才知道好多人願意。",
-        "最後一個音，我還是不會。沒關係，先把前面的吹好。"
+        "“Sit by me, please.” 吹到第四段，我就這樣請旁邊的人幫忙。問了以後，才知道好多人都願意。",
+        "最後一個音，我還是不會。沒關係，我們先把前面的吹好。"
       ]
     },
     {
       "object": "reed-basket",
       "talk": [
-        "籃子空了一半。旁邊的木片上寫著：“Take one. Find a friend.” 拿一枝，再找一個朋友。"
+        "籃子空了一半。旁邊的木片上寫著：“Take one. Find a friend.” 意思是拿一枝，再去找一個朋友一起吹。"
       ]
     }
   ],
@@ -86,7 +86,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "笛子的聲音從坡上飄下來，高一點，低一點，走得穩穩的。幼龍的尾巴跟著搖。忽然，那個聲音尖尖地歪了出去，跟被踩到尾巴的貓一模一樣。",
+      "text": "你們走在旅店南邊的大路上，聽見坡上有人在吹笛子。聲音一下高，一下低，很好聽，幼龍的尾巴也跟著搖。忽然，有一個音又尖又歪，聽起來就像貓被踩到了尾巴。",
       "en": "You hear a song. It goes up and down. Then one note is bad. It sounds like a cat! Did someone step on its tail?",
       "listen": "song",
       "next": "a02"
@@ -95,13 +95,13 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "surprised",
-      "text": "我沒有踩到牠。",
+      "text": "我、我沒有踩到貓喔！不是我！",
       "en": "I did not step on the cat!",
       "next": "a03"
     },
     "a03": {
       "type": "narration",
-      "text": "路旁的高坡上坐著一個人，腳邊有一只籃子，籃子裡插滿了蘆葦做的笛子。大路的另外一邊有個池塘，青蛙叫個不停。他每吹完一段，就會停下來，聽一聽蛙聲。",
+      "text": "坡上坐著一個人，腳邊的籃子裡插滿了用蘆葦做的笛子。大路的另外一邊有個池塘，青蛙叫個不停。他每吹完一段，就停下來聽一聽蛙聲。剛才那個歪掉的音，就是他吹出來的。",
       "en": "A man sits on the hill. He has a basket. It is full of flutes. He plays, and he listens to the frogs.",
       "listen": "listens",
       "next": "a04"
@@ -110,28 +110,28 @@
       "type": "line",
       "speaker": "man",
       "expr": "sad",
-      "text": "又壞了。第十四枝。",
+      "text": "唉，又吹壞了。這是我做的第十四枝笛子，還是不行。",
       "en": "It is bad again. This is number fourteen.",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "這些都是你做的？",
+      "text": "這一整籃的笛子，都是你自己做的嗎？",
       "en": "Did you make them all?",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "man",
-      "text": "我叫傑洛。我想做一枝吹得完這首歌的笛子。",
+      "text": "對，我叫傑洛，專門做蘆笛。我有一首歌，每次吹到後面就會走音。我想做一枝好笛子，把它從頭吹到尾。",
       "en": "I am Jarro. I want to play this song to the end. I need a good flute.",
       "listen": "play",
       "next": "a07"
     },
     "a07": {
       "type": "narration",
-      "text": "他從頭吹給你們聽。第一段，好聽。第二段，好聽。第三段，連草裡的蟋蟀都停下來了。到了第四段，才吹第一個音，聲音就往上跳，變得又高又尖。傑洛把笛子放下來。",
+      "text": "他吹給你們聽。第一段，好聽。第二段，好聽。第三段，連草裡的蟋蟀都停下來聽。可是到了第四段，才吹第一個音，聲音就往上跳，變得又高又尖。傑洛難過地把笛子放下來。",
       "en": "Part one is good. Part two is good. Part three is good, too. Then comes part four. The note is too high.",
       "listen": "high",
       "next": "a08"
@@ -139,21 +139,21 @@
     "a08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "這首歌，我聽過。",
+      "text": "我聽過這首歌！在別的地方也有人唱過！",
       "en": "I know this song.",
       "next": "a09"
     },
     "a09": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "我們每次都只聽到三段。",
+      "text": "真的是同一首。可是每次唱的人都只記得三段，沒有人會第四段。",
       "en": "We only know three parts.",
       "next": "a10"
     },
     "a10": {
       "type": "line",
       "speaker": "man",
-      "text": "你們耳朵真靈。幫我找找看，笛子是哪裡做壞了？",
+      "text": "你們的耳朵真好！那請你們幫幫我，找找看我的笛子哪裡做壞了，好不好？",
       "en": "You have good ears. Please help me. What is wrong with my flutes?",
       "listen": "ears",
       "next": "p01"
@@ -213,7 +213,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "你把十四枝笛子排在草地上。有粗的，有細的，有黃的，有綠的。你一枝一枝數，每一枝都是五個孔，排得一樣整齊。沒有一枝是裂開的。",
+      "text": "你把十四枝笛子排在草地上。有粗的，有細的，有黃的，有綠的。你一枝一枝看，每一枝都有五個孔，排得一樣整齊，也沒有一枝是裂開的。",
       "en": "You look at the flutes. Some are thick. Some are thin. They all have five holes.",
       "listen": "five",
       "next": "b02"
@@ -221,21 +221,21 @@
     "b02": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "看笛子看不出來。你再吹一次，我們看你的手。",
+      "text": "笛子看起來都沒有壞。那會不會是吹的方法不對？你再吹一次，這次我們看你的手。",
       "en": "Play it again, please. We will watch your hands.",
       "listen": "watch",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
-      "text": "傑洛吹第三段，手指頭飛快地動。換到第四段，他的左手蓋住上面三個孔，右手蓋住第四個孔。最底下那個孔開著，沒有手指頭在那裡。風從那個孔跑了出去。",
+      "text": "傑洛開始吹，手指頭動得好快。到了第四段，他的左手蓋住上面三個孔，右手蓋住第四個孔。可是最底下那個孔沒有手指頭去蓋，風就從那裡跑了出去。",
       "en": "His fingers cover four holes. But the last hole is open. No finger is there.",
       "listen": "last",
       "next": "b04"
     },
     "b04": {
       "type": "choice",
-      "prompt": "“One hole is open.” 是哪一個孔開著？",
+      "prompt": "“One hole is open.” 意思是有一個孔開著。是哪一個？",
       "options": [
         {
           "text": "“The top hole.”",
@@ -254,28 +254,28 @@
     "b05a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "Top 是最上面，他的左手蓋著呢。開著的在最底下。",
+      "text": "Top 是最上面，那個孔他用左手蓋住了。你看最底下，那裡沒有手指頭。",
       "en": "No. The top hole is covered. Look at the bottom.",
       "next": "b06"
     },
     "b05b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "對，最底下那一個。別的都蓋好了。",
+      "text": "對，最底下的那一個開著，別的孔都蓋好了。",
       "en": "Yes. The last one is open.",
       "next": "b06"
     },
     "b05c": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "全部？他蓋住了四個。只有最底下那一個開著。",
+      "text": "All 是全部。他蓋住了四個，只有最底下的那一個開著。",
       "en": "No. He covers four. Only the last one is open.",
       "next": "b06"
     },
     "b06": {
       "type": "line",
       "speaker": "man",
-      "text": "那個孔？我從小就是這樣吹的，那裡不用我蓋。",
+      "text": "你說那個孔嗎？我從小就是這樣吹的，那個孔不用我蓋。",
       "en": "That one? I never cover that one.",
       "listen": "never",
       "next": "b07"
@@ -283,14 +283,14 @@
     "b07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "不用你蓋。那是誰教你的？",
+      "text": "不用你蓋？好奇怪。那麼這首歌，當初是誰教你吹的？",
       "en": "Who taught you this song?",
       "listen": "who",
       "next": "b08"
     },
     "b08": {
       "type": "narration",
-      "text": "傑洛張開嘴，沒有說出話來。他把右手翻過來，看著第四個孔旁邊那根手指頭。它縮在那裡，很乖，很安靜，從剛才到現在，一次也沒有伸出去過。",
+      "text": "傑洛張開嘴，卻答不出來。他低頭看自己的右手。有一根手指頭就在那個開著的孔旁邊，可是它一直縮著，從來沒有伸出去蓋住它。",
       "en": "He looks at the next finger. It does not move. It waits.",
       "listen": "next",
       "next": "b09"
@@ -299,34 +299,34 @@
       "type": "line",
       "speaker": "man",
       "expr": "sad",
-      "text": "……我不知道。我的手知道，我不知道。",
+      "text": "……我不知道是誰教我的。我的手記得怎麼吹，可是我自己想不起來。",
       "en": "I do not know. My hands know. I do not.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "太陽快下山了，風變涼了。希爾薇坐到傑洛的右手邊，想把最底下的孔看清楚一點。傑洛把笛子拿好，從第三段吹起。你和幼龍坐在草地上聽。",
+      "text": "太陽快下山了，風變涼了。希爾薇坐到傑洛的右手邊，想把最底下的那個孔看清楚一點。傑洛拿好笛子，從第三段開始吹。你和幼龍坐在草地上聽。",
       "en": "The sun is low. Sylvie sits by Jarro. He plays part three.",
       "listen": "sits",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
-      "text": "第三段吹完了。第四段的第一個音就要出來。這時候，希爾薇的手伸了過去，一根手指頭輕輕放在最底下的孔上，不早也不晚。",
+      "text": "第三段吹完了，第四段的第一個音就要出來了。就在這時候，希爾薇忽然伸出手，用一根手指頭輕輕蓋住最底下的那個孔，時間剛剛好。",
       "en": "Now part four begins. Sylvie's hand moves. One finger covers the last hole.",
       "listen": "finger",
       "next": "c03"
     },
     "c03": {
       "type": "narration",
-      "text": "聲音沒有跳起來。它低低的，穩穩的，一個音接著一個音，往前走。傑洛的眼睛睜得好大，可是他不敢停。蟋蟀不叫了，幼龍的尾巴也不搖了。",
+      "text": "這一次，聲音沒有變尖！它低低的，穩穩的，一個音接著一個音吹下去。傑洛的眼睛睜得好大，可是他不敢停。蟋蟀不叫了，幼龍的尾巴也不搖了，大家都在聽。",
       "en": "The note is not high now. It is low. It is right! No one says a word.",
       "listen": "low",
       "next": "c04"
     },
     "c04": {
       "type": "narration",
-      "text": "走到後面，只差一個音，笛聲自己停了。希爾薇低下頭，看見自己的手放在別人的笛子上。她馬上把手拿開，藏進披風裡。",
+      "text": "只剩最後一個音，笛聲卻停了，傑洛不會吹那個音。希爾薇低下頭，看見自己的手放在別人的笛子上，嚇了一跳。她趕快把手拿開，藏進披風裡。",
       "en": "One note is left. The song stops. Sylvie sees her hand. She hides it.",
       "listen": "hides",
       "next": "c05"
@@ -334,7 +334,7 @@
     "c05": {
       "type": "line",
       "speaker": "dragon",
-      "text": "妳怎麼知道要蓋那裡？",
+      "text": "希爾薇，妳又沒有學過吹笛子，怎麼知道要蓋住那個孔？",
       "en": "How did you know?",
       "next": "c06"
     },
@@ -342,13 +342,13 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "surprised",
-      "text": "……我不知道。是它自己去的。",
+      "text": "……我不知道。我什麼都沒有想，手就自己伸過去了。好奇怪，好像我以前也做過。",
       "en": "I do not know. My hand just went there by itself.",
       "next": "c07"
     },
     "c07": {
       "type": "narration",
-      "text": "傑洛沒有聽見她的話。他看著右手邊的草地，希爾薇剛才坐的那個地方。他把右手張開，手指頭往下伸，量一量最底下的孔有多遠，然後慢慢地把手縮小。",
+      "text": "傑洛沒有聽見她的話。他正看著希爾薇剛才坐的地方，好像想起了什麼。他把右手張開，去量最底下的孔有多遠，又慢慢把手縮小，縮得像小孩子的手那麼小。",
       "en": "Jarro looks at the place by his side. Then he looks at his right hand. He makes it small.",
       "listen": "side",
       "next": "c08"
@@ -356,7 +356,7 @@
     "c08": {
       "type": "line",
       "speaker": "man",
-      "text": "小時候，我的手太小，搆不到那個孔。",
+      "text": "我想起來了。小時候，我的手太小，碰不到最底下的那個孔。",
       "en": "I was a small boy. My hand was too small.",
       "listen": "small",
       "next": "c09"
@@ -365,14 +365,14 @@
       "type": "line",
       "speaker": "man",
       "expr": "gentle",
-      "text": "吹到第四段，旁邊就會有一隻手伸過來，替我蓋住。",
+      "text": "所以每次吹到第四段，坐在我旁邊的人就會伸手過來，替我蓋住它。",
       "en": "Someone sat by me. A hand covered the last hole for me.",
       "listen": "someone",
       "next": "c10"
     },
     "c10": {
       "type": "choice",
-      "prompt": "十四枝笛子裡，壞掉的有幾枝？",
+      "prompt": "現在你知道第四段為什麼會走音了。十四枝笛子裡，壞掉的有幾枝？",
       "options": [
         {
           "text": "十四枝，全都壞了",
@@ -387,21 +387,21 @@
     "c11b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "剛才那一枝，蓋住最後的孔，不就吹對了嗎？",
+      "text": "可是剛才那一枝，把最底下的孔蓋住，不就吹對了嗎？笛子都沒有壞。",
       "en": "You can play it now. The flute is good.",
       "next": "c12"
     },
     "c11a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "對，每一枝都是好的。",
+      "text": "對，每一枝笛子都是好的，只是少了一根手指頭去蓋那個孔。",
       "en": "Yes. All the flutes are good.",
       "next": "c12"
     },
     "c12": {
       "type": "line",
       "speaker": "man",
-      "text": "這首歌，本來就是兩個人吹的。",
+      "text": "原來這首歌，本來就要兩個人一起吹。難怪我一個人怎麼吹都不對。",
       "en": "This song needs two people.",
       "listen": "two",
       "next": "c13"
@@ -409,7 +409,7 @@
     "c13": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那是誰的手？",
+      "text": "那以前坐在你旁邊，幫你蓋住孔的人是誰？",
       "en": "Whose hand was it?",
       "next": "c14"
     },
@@ -417,21 +417,21 @@
       "type": "line",
       "speaker": "man",
       "expr": "sad",
-      "text": "臉想不起來了。只記得手指頭涼涼的，有一點溼。",
+      "text": "我想不起他的臉了。我只記得他的手指頭涼涼的，有一點溼。",
       "en": "I cannot remember the face. The hand was cold and wet.",
       "listen": "cold",
       "next": "c15"
     },
     "c15": {
       "type": "narration",
-      "text": "他拿起一枝笛子，用袖子擦乾淨，放到你手上。「找一個朋友，再吹。」他說。然後他把右手邊的草撥平，空出一個位子，自己坐到左邊去。",
+      "text": "他拿起一枝笛子，用袖子擦乾淨，送給你。「找一個朋友，兩個人一起吹。」他說。然後他坐到左邊去，把右手邊的草撥平。那個位子，他要留給陪他吹歌的人。",
       "en": "He gives you a flute. “Find a friend,” he says. “Then play.”",
       "listen": "friend",
       "next": "c16"
     },
     "c16": {
       "type": "narration",
-      "text": "回旅店的路上，希爾薇走在最後面，手一直藏在披風裡。天黑了，坡上起了風。沒有人在吹，可是籃子裡的笛子一枝接一枝，全都發出了同一個低低的聲音。",
+      "text": "天黑了，你們走回旅店，希爾薇走在最後面，手一直藏在披風裡。坡上起風了，風吹過籃子裡的笛子，明明沒有人在吹，它們卻全都發出了同一個低低的聲音。",
       "en": "It is dark. The wind blows. No one plays. But all the flutes sing one low note.",
       "listen": "wind",
       "next": "z01"
