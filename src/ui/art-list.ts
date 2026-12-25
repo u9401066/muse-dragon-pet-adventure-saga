@@ -183,24 +183,28 @@ import backdrop10 from '../../assets/battle/thunder-cliff.webp';
 import backdrop11 from '../../assets/battle/tower-scales.webp';
 import backdrop12 from '../../assets/battle/turnback-reef.webp';
 import backdrop13 from '../../assets/battle/whisperwood.webp';
-import scene0 from '../../assets/scenes/ch-g0-last-line--b13.webp';
-import scene1 from '../../assets/scenes/ch-g3-harbor-bowl--g01.webp';
-import scene2 from '../../assets/scenes/ch-g3-harbor-bowl--k01.webp';
-import scene3 from '../../assets/scenes/ch-g3-harbor-bowl--n05.webp';
-import scene4 from '../../assets/scenes/ch-g3-harbor-bowl--t01.webp';
-import scene5 from '../../assets/scenes/ch-g3-harbor-bowl--t02.webp';
-import scene6 from '../../assets/scenes/ch-g3-harbor-bowl--t03.webp';
-import scene7 from '../../assets/scenes/ch-g3-harbor-bowl--x01.webp';
-import scene8 from '../../assets/scenes/ch-g3-harbor-bowl--y01.webp';
-import scene9 from '../../assets/scenes/ch-g3-millstone-wall--n10.webp';
-import scene10 from '../../assets/scenes/ch-g5-silent-granary--c01.webp';
-import scene11 from '../../assets/scenes/ch-g5-silent-granary--n01.webp';
-import scene12 from '../../assets/scenes/ch-g5-silent-granary--p02.webp';
-import scene13 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
-import scene14 from '../../assets/scenes/ch-g5-silent-granary--t02.webp';
-import scene15 from '../../assets/scenes/ch-g5-silent-granary--t03.webp';
-import scene16 from '../../assets/scenes/ch-g5-silent-granary--t04a.webp';
-import scene17 from '../../assets/scenes/ch-g5-silent-granary--t04b.webp';
+import scene0 from '../../assets/scenes/ch-g0-last-line--a08.webp';
+import scene1 from '../../assets/scenes/ch-g0-last-line--b03.webp';
+import scene2 from '../../assets/scenes/ch-g0-last-line--b13.webp';
+import scene3 from '../../assets/scenes/ch-g0-last-line--t00.webp';
+import scene4 from '../../assets/scenes/ch-g3-harbor-bowl--g01.webp';
+import scene5 from '../../assets/scenes/ch-g3-harbor-bowl--k01.webp';
+import scene6 from '../../assets/scenes/ch-g3-harbor-bowl--n05.webp';
+import scene7 from '../../assets/scenes/ch-g3-harbor-bowl--t01.webp';
+import scene8 from '../../assets/scenes/ch-g3-harbor-bowl--t02.webp';
+import scene9 from '../../assets/scenes/ch-g3-harbor-bowl--t03.webp';
+import scene10 from '../../assets/scenes/ch-g3-harbor-bowl--x01.webp';
+import scene11 from '../../assets/scenes/ch-g3-harbor-bowl--y01.webp';
+import scene12 from '../../assets/scenes/ch-g3-millstone-wall--n10.webp';
+import scene13 from '../../assets/scenes/ch-g3-millstone-wall--t01.webp';
+import scene14 from '../../assets/scenes/ch-g5-silent-granary--c01.webp';
+import scene15 from '../../assets/scenes/ch-g5-silent-granary--n01.webp';
+import scene16 from '../../assets/scenes/ch-g5-silent-granary--p02.webp';
+import scene17 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
+import scene18 from '../../assets/scenes/ch-g5-silent-granary--t02.webp';
+import scene19 from '../../assets/scenes/ch-g5-silent-granary--t03.webp';
+import scene20 from '../../assets/scenes/ch-g5-silent-granary--t04a.webp';
+import scene21 from '../../assets/scenes/ch-g5-silent-granary--t04b.webp';
 import npc0 from '../../assets/map/npc-ada.webp';
 import npc1 from '../../assets/map/npc-anno-back.webp';
 import npc2 from '../../assets/map/npc-anno-side.webp';
@@ -518,24 +522,28 @@ export const BACKDROP: Readonly<Record<string, string>> = {
   'whisperwood': backdrop13,
 };
 export const SCENE: Readonly<Record<string, string>> = {
-  'ch-g0-last-line--b13': scene0,
-  'ch-g3-harbor-bowl--g01': scene1,
-  'ch-g3-harbor-bowl--k01': scene2,
-  'ch-g3-harbor-bowl--n05': scene3,
-  'ch-g3-harbor-bowl--t01': scene4,
-  'ch-g3-harbor-bowl--t02': scene5,
-  'ch-g3-harbor-bowl--t03': scene6,
-  'ch-g3-harbor-bowl--x01': scene7,
-  'ch-g3-harbor-bowl--y01': scene8,
-  'ch-g3-millstone-wall--n10': scene9,
-  'ch-g5-silent-granary--c01': scene10,
-  'ch-g5-silent-granary--n01': scene11,
-  'ch-g5-silent-granary--p02': scene12,
-  'ch-g5-silent-granary--t01': scene13,
-  'ch-g5-silent-granary--t02': scene14,
-  'ch-g5-silent-granary--t03': scene15,
-  'ch-g5-silent-granary--t04a': scene16,
-  'ch-g5-silent-granary--t04b': scene17,
+  'ch-g0-last-line--a08': scene0,
+  'ch-g0-last-line--b03': scene1,
+  'ch-g0-last-line--b13': scene2,
+  'ch-g0-last-line--t00': scene3,
+  'ch-g3-harbor-bowl--g01': scene4,
+  'ch-g3-harbor-bowl--k01': scene5,
+  'ch-g3-harbor-bowl--n05': scene6,
+  'ch-g3-harbor-bowl--t01': scene7,
+  'ch-g3-harbor-bowl--t02': scene8,
+  'ch-g3-harbor-bowl--t03': scene9,
+  'ch-g3-harbor-bowl--x01': scene10,
+  'ch-g3-harbor-bowl--y01': scene11,
+  'ch-g3-millstone-wall--n10': scene12,
+  'ch-g3-millstone-wall--t01': scene13,
+  'ch-g5-silent-granary--c01': scene14,
+  'ch-g5-silent-granary--n01': scene15,
+  'ch-g5-silent-granary--p02': scene16,
+  'ch-g5-silent-granary--t01': scene17,
+  'ch-g5-silent-granary--t02': scene18,
+  'ch-g5-silent-granary--t03': scene19,
+  'ch-g5-silent-granary--t04a': scene20,
+  'ch-g5-silent-granary--t04b': scene21,
 };
 export const NPC: Readonly<Record<string, string>> = {
   'ada': npc0,

@@ -596,3 +596,7 @@
 | `map/npc-ruben.webp` | C14 正面立牌・魯本 | 512x768 WebP | 10114 | `ece86336bfc75c5664a9d67726686ce81400b63d80e1d61e06fc49a66b0b9530` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
 | `map/npc-ike.webp` | C14 正面立牌・艾克 | 512x768 WebP | 9160 | `86448b062c0fee17d242ca7b44ac25990b9027b4e7480966311f531229b4d6c9` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
 | `map/npc-cairn-man.webp` | C14 正面立牌・阿石 | 512x768 WebP | 9366 | `c238b0903f43455f80e2abf98176f382018fbb9f6ae1b1d610426a5e01ddaaa6` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
+| `scenes/ch-g0-last-line--t00.webp` | 序章〈最後一行〉章回頁 | 1080×720 WebP，不透明 | 207308 | `12ce3dbe9b470f19b5561a05eb098c519201ecf3092c33c3567ac282e8ea71b6` | ImageGen、ImageMagick，長明城清晨的燭匠吹熄街燈，孩子抱書跑過石板路，水彩墨線淡入羊皮紙 |
+| `scenes/ch-g0-last-line--a08.webp` | 序章〈最後一行〉轉折 | 1080×720 WebP，不透明 | 210424 | `8a10ab6c4a6c92c4cbb5c986c47311a817600773d237cf70b9271dd82b8de5e9` | ImageGen、ImageMagick，孩子按著空白書頁，最後一行墨跡亮起，水彩墨線淡入羊皮紙 |
+| `scenes/ch-g0-last-line--b03.webp` | 序章〈最後一行〉轉折 | 1080×720 WebP，不透明 | 197810 | `497f6d9c259459ba3f014a594b4cf981e65ab46945c8d4212dc39b7390007be1` | ImageGen、ImageMagick，幼龍頭頂蛋殼，從希爾薇的緋紅披風下探出頭，水彩墨線淡入羊皮紙 |
+| `scenes/ch-g3-millstone-wall--t01.webp` | 三上〈牆上的數字〉章回頁 | 1080×720 WebP，不透明 | 202474 | `9eae21320462debad23d94257d460728ac1a8e2ee8616e3d4877a9052263e3f3` | ImageGen、ImageMagick，橋頭空白石碑亮起微光，幼龍嘴邊掛著蘋果皮，水彩墨線淡入羊皮紙 |
