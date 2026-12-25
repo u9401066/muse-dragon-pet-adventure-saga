@@ -33,6 +33,7 @@
 - 地面分塊畫，走近才畫、走遠就收；樹石依五區的色調與種類長出來，每次都長在同一個地方。設定表在 `src/ui/world/land-art.ts`。
 - **小站**：座標、大區與程度在 `src/content/maps/kingdom-stations.json`，主景放 `assets/maps/stations/<代號>.webp` 就自動換上。走近可以蓋旅行木章，收在手札裡。製作表見 [`stations.md`](stations.md)。
 - **路邊故事**：原本五條長路的五十則，現在就在大道旁的路口，走近按「過去看看」。讀過的紀錄與舊存檔停的位置會自動換算（`src/ui/realm.ts` 的 `placeOf`、`roadsAt`）。
+- **觀察牌**：大道旁十處，每區兩處，位置、說明與手札小註在 `src/content/maps/kingdom-waysides.json`，圖是 `assets/maps/wayside/<代號>.webp`。走近按「看看……」，看過的收進手札「沿路看見的」。小動物裱在木牌上，不會畫得跟人一樣大；不擋路，也不會讓「沿路走」停下來。`tests/wayside.smoke.ts` 檢查圖不壓到路與水、讀的位置不和小站與故事搶按鈕。
 - `tests/realm.smoke.ts` 檢查：五分鐘腳程、大道每一步都走得過去、每個地點、小站與故事都能沿路走到、小站之間的距離、舊存檔換算。
 
 ### 銜接地理任務

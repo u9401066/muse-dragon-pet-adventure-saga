@@ -8,6 +8,7 @@ import { PER_METER, PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.t
 import { arrange, framing, widthOf, type Gate } from '../../../assets/maps/station-fit/frame.ts';
 import { sizes } from '../../../assets/maps/station-fit/sizes.ts';
 import { setback } from '../../../assets/maps/station-fit/verge.ts';
+import { BOARD, boardOf } from '../../../assets/maps/wayside/board.ts';
 import scaleTable from '../../../assets/maps/stations/prop-widths.ts';
 import { NPC, STATION } from '../art-list.ts';
 import { landmarkOf, roadFile } from '../road/art.ts';
@@ -21,9 +22,9 @@ type Image = Phaser.GameObjects.Image;
 const S = SCALE, widths: Readonly<Record<string, number>> = scaleTable;
 /** 路邊故事的牌子 */
 export interface Tale { region: number; fork: number; title: string; done: boolean }
-/** 大道旁的痕跡：代號、位置、立牌 */
-export interface Mark { id: string; at: readonly [number, number]; sprite: string }
-interface Fixture { /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate }
+/** 大道旁走近就能讀的東西。痕跡用 sprite（立牌）；觀察牌用 view，圖擺在路外，at 仍是路上讀得到的位置 */
+export interface Mark { id: string; at: readonly [number, number]; sprite?: string; view?: { url: string; at: readonly [number, number]; tall: number | null } }
+interface Fixture { /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌：幾公尺高，null 是裱在木牌上。前面的樹要讓開 */ tall?: number | null }
 interface Tile { img: Image; growth: Image[] }
 
 let held: Art | null = null;
@@ -76,7 +77,8 @@ export class Country {
       this.fixtures.push({ key, url: roadFile(key), x: s.at[0] * S, y: s.at[1] * S - 26, ...(/^r\d-/.test(key) ? { width: 168 } : {}), label: () => { const t = tale(); return t ? `${t.done ? '✓ ' : ''}${t.title}` : ''; } });
     }
     this.pitch();
-    for (const m of marks) { const sheet = SHEETS[m.sprite]; if (sheet) this.fixtures.push({ key: `mark-${m.sprite}`, url: sheet.url, x: m.at[0] * S, y: m.at[1] * S, sheet }); }
+    for (const m of marks) if (m.view) this.fixtures.push({ key: `way-${m.id}`, url: m.view.url, x: m.view.at[0] * S, y: m.view.at[1] * S, tall: m.view.tall });
+    for (const m of marks) { const sheet = m.sprite && SHEETS[m.sprite]; if (sheet) this.fixtures.push({ key: `mark-${m.sprite}`, url: sheet.url, x: m.at[0] * S, y: m.at[1] * S, sheet }); }
     scene.events.once('shutdown', () => this.destroy());
   }
 
@@ -144,6 +146,8 @@ export class Country {
       // 一棵大樹也可能把棚口和住民整排蓋住，腳下和樹冠一併檢查。
       if (this.fixtures.some(f => f.gate && g.y >= f.y - 12 &&
         Math.abs(g.x - f.x) < (f.gate.width + g.w) / 2 + 12 && g.y - g.h < f.y + 52)) return false;
+      // 觀察牌很小，前面一叢樹就看不到了
+      if (this.fixtures.some(f => f.tall !== undefined && g.y >= f.y - 12 && Math.abs(g.x - f.x) < g.w / 2 + 62 && g.y - g.h < f.y + 8)) return false;
       return roomyWithoutRoad(this.realm, g.x, g.y, g.w * .86, g.h * .92);
     }).map((g) => {
       const tree = scene.add.image(g.x, g.y, `land-${g.key}`).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
@@ -176,9 +180,9 @@ export class Country {
     const { scene } = this, id = f.key.startsWith('relief-') ? f.key : `land-${f.key}`;
     this.pending.add(f);
     try {
-      if (!scene.textures.exists(id)) { const img = await loadImage(f.url); if (!this.gone && !scene.textures.exists(id)) scene.textures.addImage(id, img); }
+      if (!scene.textures.exists(id)) { const img = await loadImage(f.url); if (!this.gone && !scene.textures.exists(id)) { if (f.tall === null) scene.textures.addCanvas(id, boardOf(img)); else scene.textures.addImage(id, img); } }
       if (this.gone) return;
-      const img = scene.add.image(f.x, f.y, id).setOrigin(0.5, f.sheet ? f.sheet.foot ?? 0.97 : f.resident ? PERSON_FOOT : 0.97).setDepth(f.y), scale = f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? SHEET_SCALE : f.width ? f.width / img.width : objectScale(f.key, img.height), parts: Phaser.GameObjects.GameObject[] = [img];
+      const img = scene.add.image(f.x, f.y, id).setOrigin(0.5, f.sheet ? f.sheet.foot ?? 0.97 : f.resident || f.tall ? PERSON_FOOT : 0.97).setDepth(f.y), scale = f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? SHEET_SCALE : f.tall !== undefined ? (f.tall ?? BOARD) * PER_METER / img.height : f.width ? f.width / img.width : objectScale(f.key, img.height), parts: Phaser.GameObjects.GameObject[] = [img];
       img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight)); parts.push(footShade(scene, f.resident ? 24 : img.displayWidth * 0.94).setPosition(f.x, f.y - 4).setDepth(-5));
       const text = f.label?.();
       if (text) parts.push(scene.add.text(f.x, f.y + (f.gate ? -img.displayHeight - 32 : 4), text, { fontFamily: 'Iansui, serif', fontSize: f.main ? '21px' : '15px', color: f.main ? '#3a2817' : '#5b3a1c', stroke: '#f6ebcd', strokeThickness: f.main ? 6 : 4, resolution: Math.max(this.density, scene.cameras.main.zoom) }).setOrigin(0.5, 0).setDepth(90000));

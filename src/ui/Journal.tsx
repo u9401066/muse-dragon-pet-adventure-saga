@@ -3,8 +3,9 @@ import { StationAlbum } from '../../assets/maps/station-fit/Album.tsx';
 import { STATION, PORTRAIT } from './art-list.ts';
 import { EchoBook } from '../../assets/map/memory/Book.tsx';
 import { Changes } from './Changes.tsx';
+import { WaysideBook } from './Wayside.tsx';
 import { useState } from 'react';
-import { stampOf, stations } from './realm.ts';
+import { lookedAt, stampOf, stations, waysides } from './realm.ts';
 import type { Reading as Text } from '../content/schema.ts';
 import { finished, shelf } from '../engine/library.ts';
 import { evidenceOf, stateOf } from '../engine/quest.ts';
@@ -64,9 +65,10 @@ export function Journal({ here, onGo, save, first = 'tasks', keep, onLead, onPra
           {roads.length > 0 && <h3>走過的大道</h3>}
           {roads.map((r) => <article key={r.id}><p><b>{r.name}</b></p><p className="soft">{r.end ? '從這頭走到了那頭' : `最遠走到${r.far}`}，路邊的小路看過 {r.forks} 條，一共有 10 條。</p>
             {tales.filter((t) => t.region === r.id && t.stop && progress.story[t.taleId]).sort((a, b) => a.stop! - b.stop!).map((t) => <p key={t.taleId}>〈{t.title}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</article>)}
+          <WaysideBook flags={progress.flags} />
           {people.length > 0 && <h3>想起來的人</h3>}
           {people.map((p) => <article key={p.name}><p><b>{p.name}</b></p><p>{p.note}</p></article>)}
-          {stamps.length + roads.length + people.length === 0 && <p>走過的大道、收到的旅行木章和想起來的人，都會記在這一頁。</p>}
+          {stamps.length + roads.length + people.length === 0 && !waysides.some((w) => progress.flags.includes(lookedAt(w.id))) && <p>走過的大道、收到的旅行木章和想起來的人，都會記在這一頁。</p>}
         </> : tab === 'proof' ? <>
           <p className="soft">{proofs.length > 0 ? '讀過的信、帳本和抄件都收在這裡。有人說的話和它對不上的時候，再拿出來看。' : '還沒有證物。讀過的信和帳本會收在這裡。'}</p>
           {proofs.map((n) => <button key={n.title} type="button" className="found" onClick={() => setProof(n)}><span><b>{n.title}</b></span><span>{n.text.replaceAll('\n', ' ').slice(0, 34)}……</span></button>)}

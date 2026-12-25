@@ -6,8 +6,8 @@ import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
 import { roadTales } from '../src/content/catalog.ts';
 import { traceFiles, itemById, kingdom, quests, zones } from '../src/ui/content.ts';
-import { STATION } from '../src/ui/art-list.ts';
-import { markObject, roadTraces, stations } from '../src/ui/realm.ts';
+import { STATION, WAYSIDE } from '../src/ui/art-list.ts';
+import { markObject, roadTraces, stations, waysides } from '../src/ui/realm.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
@@ -89,6 +89,8 @@ export function artPacks(): Record<string, string[]> {
     const file = STATION[s.id + suffix];
     if (file) put(suffix === '-stamp' ? 'wood-stamps' : 'stations-' + s.region, resolve(file));
   }
+  // 觀察牌：十張不大，跟著同一區的大道走，不必下載整區小站
+  for (const w of waysides) put('wayside-' + w.region, resolve(WAYSIDE[w.id]!));
   // 長路：沒有被別的包收走的圖，只有一條路用的跟著那條路，其餘放一包
   const packed = new Set(Object.values(out).flat()), treks = new Map<string, Set<string>>();
   kingdom.regions.forEach((r, i) => { for (const key of roadKeys(i)) { const file = resolve(roadFile(key)); if (!packed.has(file) && !alone.has(file)) treks.set(file, (treks.get(file) ?? new Set()).add(r.id)); } });

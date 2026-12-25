@@ -600,6 +600,17 @@ export const roadTraceSchema = z.object({
 export const roadTraceFileSchema = z.object({ traces: z.array(roadTraceSchema).min(1) });
 export type RoadTrace = z.infer<typeof roadTraceSchema>;
 
+/** 大道旁的觀察牌（src/content/maps/kingdom-waysides.json）。at 是路上讀得到牌子的位置，art 是圖的落腳點，都是全圖座標 */
+export const waysideFileSchema = z.object({ waysides: z.array(z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/), name: z.string().min(1).max(10), region: z.string().min(1), grade: z.number().int().min(3).max(7),
+  at: z.tuple([z.number(), z.number()]), art: z.tuple([z.number(), z.number()]),
+  /** 圖有幾公尺高；null 是畫在木牌上，小動物才不會畫得跟人一樣大 */
+  tall: z.number().positive().nullable(),
+  /** 走近時讀到的字，不出現臺灣的真實地名；note 是讀完後的手札小註，source 給審稿看 */
+  look: z.string().min(1).max(120), note: z.string().min(1).max(120), source: z.string().url(),
+})).min(1) });
+export type Wayside = z.infer<typeof waysideFileSchema>['waysides'][number];
+
 // ── 長路上的路邊故事（docs/long-roads.md）──────────────────────
 
 /** 一條長路有幾個路口 */
