@@ -1,10 +1,7 @@
+import { sizesByKey } from '../boroughs/index.ts';
 /** 主景來源尺寸。圖片載入前就能算出佔地，避免到站時突然移動鏡頭。 */
 export const sizes: Readonly<Record<string, [number, number]>> = {
   'relief-castle': [1463, 1075],
-  'relief-practice': [400, 300],
-  'relief-glass-lake': [356, 354],
-  'relief-knights': [356, 350],
-  'relief-lantern-street': [370, 386],
   'relief-millstone': [1536, 1024],
   'mine': [550, 500],
   'stores': [361, 236],
@@ -55,4 +52,5 @@ export const sizes: Readonly<Record<string, [number, number]>> = {
   'st-seven-storey-light': [512, 442],
   'st-free-tea': [384, 249],
   'st-lantern-market': [832, 512],
+  ...sizesByKey,
 };

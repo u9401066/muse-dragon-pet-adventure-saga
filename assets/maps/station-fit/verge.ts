@@ -43,7 +43,7 @@ export function setback(realm: Realm, x: number, y: number, w: number, h: number
       let penalty = 0;
       if (!sea) {
         if (!dry(0)) continue;
-        if (!dry(-w * .5) || !dry(w * .5)) penalty = 210;
+        if (!dry(-w * .5) || !dry(w * .5)) penalty = 500;
       }
       if (cost + penalty < best) { best = cost + penalty; result = [px, py]; }
     }

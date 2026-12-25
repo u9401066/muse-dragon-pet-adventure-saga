@@ -1,3 +1,4 @@
+import { lampsByKey } from '../../maps/boroughs/index.ts';
 import { StationLayer } from '../../maps/station-life/layer.ts';
 import type Phaser from 'phaser';
 import type { Lights } from '../../../src/ui/world/air.ts';
@@ -11,7 +12,7 @@ const relief: Record<string, readonly [number, number][]> = {
   'relief-lantern': [[.14,.44]],
   'relief-castle': [[0,.91],[-.074,.195],[.074,.195]],
   'relief-millstone': [[-.123,.327],[.448,.345]],
-  'relief-crossroads-inn': [[-.1,.29],[.27,.29],[.26,.61]],
+  ...lampsByKey,
 };
 
 /** 遠景與霧仍由地圖自行繪製。色層只佔一個螢幕，任務標記與名牌在上層。 */
