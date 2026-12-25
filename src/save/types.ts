@@ -131,6 +131,8 @@ export interface SaveData {
     /** 家長報告近 7 日 */
     dailyStudy: { date: string; answered: number; correct: number }[];
     lighthouses: number;
+    /** 舊版沒有地點明細，原有盞數只保留在原年級。 */
+    lampBase: { grade: number; count: number } | null;
     questsDone: string[];
     mapUnlocked: string[];
     wrongBook: string[]; // 題目 id
@@ -229,7 +231,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
     progress: {
       subjects,
       dailyStudy: [],
-      lighthouses: 0,
+      lighthouses: 0, lampBase: null,
       questsDone: [],
       mapUnlocked: [],
       wrongBook: [],

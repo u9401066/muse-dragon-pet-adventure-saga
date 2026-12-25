@@ -1,4 +1,16 @@
 /** 自動產生，請勿手改：bun run content */
+export const lamps: readonly { grade: number; zone: string; acts: { id: string; endings: string[] }[] }[] = [
+  {"grade":3,"zone":"chime-watch","acts":[{"id":"ch-g3-eleventh-chime","endings":["tap-for-eleven","cup-and-note"]},{"id":"m3-walking-griffin","endings":["griffin-told","griffin-waited"]},{"id":"m3-eleventh-ring","endings":["ribbon-cut","ribbon-untied","ribbon-loosened"]}]},
+  {"grade":3,"zone":"crossroads-inn","acts":[{"id":"ch-g3-missing-sign","endings":["sixth-sign","sign-by-window"]},{"id":"m3-sign-gone","endings":["harold-own-words","cup-on-table"]},{"id":"m3-singing-road","endings":["road-ribbons","road-sung"]},{"id":"m3-eighteen-letters","endings":["fourteen-cards","note-on-row-six"]},{"id":"m3-what-to-write","endings":["board-left-blank","board-with-river","someone-lives-there"]}]},
+  {"grade":5,"zone":"east-bridge","acts":[{"id":"ch-g5-river-moved","endings":["ten-years-only","ask-the-riverside"]},{"id":"m5-still-holding","endings":["all-twelve-read","soup-first"]},{"id":"m5-same-winter","endings":["what-happened-next","one-more-bowl"]}]},
+  {"grade":3,"zone":"east-post","acts":[{"id":"ch-g3-never-out","endings":["tea-first","griffin-first"]},{"id":"m3-four-small-things","endings":["edge-sign","edge-bell"]}]},
+  {"grade":3,"zone":"millstone","acts":[{"id":"ch-g3-millstone-wall","endings":["seventy-six","fourth-count"]},{"id":"m3-line-46","endings":["read-aloud","mill-folk"]},{"id":"m3-black-white","endings":["white-grains","ask-first"]},{"id":"m3-growing-granary","endings":["cat-bucket","long-table"]},{"id":"m3-rider-north","endings":["question-north","empty-stool"]}]},
+  {"grade":5,"zone":"sealed-library","acts":[{"id":"ch-g5-missing-word","endings":["held-lamp","waste-basket"]},{"id":"m5-give-back-my-words","endings":["slips-go-home","book-of-doubts"]},{"id":"m5-thirty-seventh","endings":["third-paper","her-own-reply"]},{"id":"m5-not-one-wrong","endings":["open-page","ladder-first"]},{"id":"m5-airing-day","endings":["two-doors-open","key-outside"]}]},
+  {"grade":5,"zone":"silent-granary","acts":[{"id":"ch-g5-silent-granary","endings":["five-cuts","cold-soup"]},{"id":"m5-snowbound","endings":["knots","ladle"]},{"id":"m5-average-sixteen","endings":["forty-lines","two-lines"]},{"id":"m5-looks-full","endings":["said-it-himself","stepped-inside"]},{"id":"m5-count-together","endings":["a-line-for-kober","open-letter"]}]},
+  {"grade":3,"zone":"three-lamps-harbor","acts":[{"id":"ch-g3-harbor-bowl","endings":["lamp-at-door","dinner-at-pier"]},{"id":"m3-ship-that-waits","endings":["seasick-note","one-word-reply"]},{"id":"m3-blank-column","endings":["tags-on-quay","tags-in-box"]},{"id":"m3-fourth-post","endings":["lamps-raised","lamps-lowered"]},{"id":"m3-sixteen-years-late","endings":["saved-bed","borrowed-lamp"]}]},
+  {"grade":5,"zone":"thunder-cliff","acts":[{"id":"ch-g5-cliff-line","endings":["empty-box","eleventh-slip"]},{"id":"m5-eight-bells","endings":["wind-at-the-door","half-wrapped-bell"]},{"id":"m5-unlit-hill","endings":["two-cheeses","the-back-of-the-letter"]},{"id":"m5-back-of-the-slip","endings":["side-by-side","turned-over"]},{"id":"m5-our-own-lamp","endings":["empty-pens","one-more-lamb"]}]},
+  {"grade":5,"zone":"turnback-reef","acts":[{"id":"ch-g5-low-tide","endings":["sat-all-night","read-it-to-me"]},{"id":"m5-how-long-dark","endings":["signed-his-name","count-it-yourself"]}]},
+];
 export const chapters: readonly { id: string; title: string }[] = [
   {"id":"ch-g0-last-line","title":"最後一行"},
   {"id":"ch-g3-eleventh-chime","title":"第十一只風鈴"},
@@ -9,6 +21,7 @@ export const chapters: readonly { id: string; title: string }[] = [
   {"id":"ch-g5-cliff-line","title":"刮掉的一行"},
   {"id":"ch-g5-low-tide","title":"退潮以後"},
   {"id":"ch-g5-missing-word","title":"少了一個字"},
+  {"id":"ch-g5-river-moved","title":"河搬走了"},
   {"id":"ch-g5-silent-granary","title":"第四十一頁"},
 ];
 export const questZones: readonly { id: string; zone: string }[] = [
@@ -37,7 +50,9 @@ export const questZones: readonly { id: string; zone: string }[] = [
   {"id":"m5-looks-full","zone":"silent-granary"},
   {"id":"m5-not-one-wrong","zone":"sealed-library"},
   {"id":"m5-our-own-lamp","zone":"thunder-cliff"},
+  {"id":"m5-same-winter","zone":"east-bridge"},
   {"id":"m5-snowbound","zone":"silent-granary"},
+  {"id":"m5-still-holding","zone":"east-bridge"},
   {"id":"m5-thirty-seventh","zone":"sealed-library"},
   {"id":"m5-unlit-hill","zone":"thunder-cliff"},
   {"id":"q3-afraid-of-dark","zone":"crossroads-inn"},

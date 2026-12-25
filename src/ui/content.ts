@@ -33,7 +33,7 @@ const need = <T,>(v: T | undefined, what: string): T => { if (v === undefined) t
 
 const stories: StoryChapter[] = [];
 /** 可以走進去的地區，每個地區對應一章；劇本還是草稿的地區不開放 */
-export const zones: Zone[] = zoneFiles.map((z) => zoneSchema.parse(z)).filter((z) => listed.some((s) => s.id === z.story)).sort((a, b) => a.grade - b.grade || TERMS.indexOf(a.term) - TERMS.indexOf(b.term));
+export const zones: Zone[] = zoneFiles.map((z) => zoneSchema.parse(z)).filter((z) => listed.some((s) => s.id === z.story)).sort((a, b) => a.grade - b.grade || TERMS.indexOf(a.term) - TERMS.indexOf(b.term) || (a.seq ?? 0) - (b.seq ?? 0));
 export const quests: Quest[] = [];
 /** 主線與支線的劇本，供證物與題目查詢 */
 export const scripts: (StoryChapter | Quest | RoadTale)[] = [];
