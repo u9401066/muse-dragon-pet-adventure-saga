@@ -6,6 +6,7 @@ import { Safe } from './Safe.tsx';
 import '../../assets/ui/controls.ts';
 import './game.css';
 import './pack.css';
+import './opening.css';
 import './battle.css';
 import '../../assets/ui/kit.css';
 

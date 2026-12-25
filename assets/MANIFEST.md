@@ -2301,3 +2301,8 @@
 | `foes/ink-carp-blank.webp` | 雁歸驛・游出畫的墨鯉（失名） | 1024×1024 WebP | 138002 | `35fcc2e1138ccd6db0948dbfa9c05efb52f652dc528df7f0fa7278a516396c96` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。水墨鯉魚懸在半空，尾巴暈開成墨線，拖著一截捲軸 |
 | `foes/ink-carp-charge.webp` | 雁歸驛・游出畫的墨鯉（蓄力） | 1024×1024 WebP | 134154 | `dee8ba6ee9b6d8ce90315fda79f4a392d6d674cad8adfacd6dfaeebca918d3cc` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。身體彎成滿月，墨色濃到發亮 |
 | `foes/ink-carp-restored.webp` | 雁歸驛・游出畫的墨鯉（復名） | 1024×1024 WebP | 131578 | `7272c43b26404c1d6ffb0d09a3a87cb282d9a82f021a0aa498bd1aac7d8a5a36` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。游回捲軸裡，眼睛點上了，水面有一圈漣漪 |
+| `opening/cover.webp` | 封面：三個人上路的背影 | 637×720 WebP | 152742 | `712899f4367ef8cf903190d0b2b09f251f5eb531d6bce372c3a56c2d2d0d02c6` | 由 `scenes/ch-g5-cliff-line--t01.webp` 裁切，暫用 |
+| `opening/names.webp` | 開場一：清晨的長明城 | 1002×642 WebP | 259092 | `124712ca812fbcd9be088e318dc098df2c26f215159ad3ff2ebfb0825006162c` | 由 `scenes/ch-g0-last-line--t00.webp` 裁切，暫用 |
+| `opening/page.webp` | 開場二、三：變白的書 | 1002×642 WebP | 148786 | `f7ea9889639a26fa1285f495dd0ae8b472b48650472ceae5956c6b914dfd7107` | 由 `scenes/ch-g0-last-line--a08.webp` 裁切，暫用 |
+| `opening/hatch.webp` | 開場四：剛破殼的幼龍 | 1002×642 WebP | 206922 | `ae50819993246c86c02d2df43c2d0ab00dfe7a3f0b5b6cb40490e2c8ca5b8442` | 由 `scenes/ch-g0-last-line--b03.webp` 裁切，暫用 |
+| `opening/road.webp` | 開場五：城門外的路 | 1002×642 WebP | 275338 | `6812a28955c41f337223b351d83157acca51d515ea49d214c0b77f0156da6c23` | 由 `scenes/ch-g0-last-line--b13.webp` 裁切，暫用 |
