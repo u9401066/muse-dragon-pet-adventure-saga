@@ -51,7 +51,7 @@
 | `maps/depth/cairn.webp` | 王國行走圖，紅旗石堆 | 194×228 WebP，透明背景 | 14914 | `9a3e00236693e5869c05410c45dd25e118955f751069be8e297f321613ef941e` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，紅旗石堆 |
 | `maps/stations/flower-carts.webp` | 王國小站，低語林，花車營地主景 | 512×347 WebP，透明背景 | 75494 | `b895959c5d3b6d929c2cfb6a8788f0d77349352691f6a65db5666a0b5e8797d4` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/stations/jelly-well.webp` | 王國小站，低語林，涼凍井主景 | 448×402 WebP，透明背景 | 80336 | `b890bd3f5e35ade302a5f9570253201e6788c2024167a0cf349f05328269c965` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
-| `maps/stations/green-bamboo.webp` | 王國小站，低語林，青竹渡主景 | 512×491 WebP，透明背景 | 83910 | `8ec4c388bf42dd3299743dda0db354773c5addd0c07c3364f612bba4c79bc6c7` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
+| `maps/stations/green-bamboo.webp` | 王國小站，低語林，青竹渡主景 | 512×529 WebP，透明背景 | 84132 | `91c7bca80dee74c97b9442fe84321fe621793307a0febb25761739a603568c6d` | ImageGen 原創、ImageMagick 轉檔，每公尺 64 像素。中古寫實，正面微俯視、左上光，竹林編匠小屋、門前竹籃、淺河與中間缺一根竹子的竹筏 |
 | `maps/stations/oldest-tree.webp` | 王國小站，低語林，杉王驛主景 | 640×606 WebP，透明背景 | 89212 | `5a81e0249c4c9718a648fe5dac636e18fc96826b0de3a663ff86591664cc6b4f` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/stations/covered-walk.webp` | 王國小站，低語林，雨廊街主景 | 704×581 WebP，透明背景 | 85824 | `4b585cd40e553ed040acfe4b1456e842ddd8c41d120f6d11b022c435e28bed7b` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/depth/lantern.webp` | 王國行走圖，驛路油燈 | 160×228 WebP，透明背景 | 15830 | `7a66aa896df62d39e88bbf88b9f4978f76c69489e8dc2e50b3a28576e65f650e` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，驛路油燈 |
@@ -65,7 +65,7 @@
 | `maps/stations/moon-gullies.webp` | 王國小站，月牙荒地 | 640×467 WebP，透明背景 | 87402 | `98a1fcaf16774e7c0b5bca53aeb90bfece1b29a524038e4bd6662da8d9dc2483` | ImageGen、ImageMagick，中古寫實微俯視，左上光，泥岩尖脊與深溝下的泥磚屋及刺竹 |
 | `maps/depth/basalt.webp` | 王國行走圖，六角玄武岩 | 214×228 WebP，透明背景 | 20494 | `4c68adc16ac4588e0ee233cb6feda1786a7b7246348f8b1d87972f3291154436` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，六角玄武岩 |
 | `maps/stations/thousand-steps.webp` | 王國小站，銀脊山脈，千階田主景 | 576×612 WebP，透明背景 | 88946 | `3726d6d1425bb49da65d937e8a17382a1153772dbd5e1851097c73060120dbab` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
-| `maps/stations/switchback.webp` | 王國小站，銀脊山脈，之字坡主景 | 512×507 WebP，透明背景 | 83674 | `074262daecd8b7ab0d9e44b824f60d571bca8429ad283e0eb48130bbfaa33c35` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
+| `maps/stations/switchback.webp` | 王國小站，銀脊山脈，之字坡主景 | 512×512 WebP，透明背景 | 88580 | `f4d9df68e47e252ebd7cf62dfe30a77251d946c825d1af532e9570fe06d24e0f` | ImageGen 原創、ImageMagick 轉檔，每公尺 64 像素。中古寫實，正面微俯視、左上光，苔岩山坡上三處折返軌、紅柄轉轍器、木車擋和轉轍小屋 |
 | `maps/stations/smoking-vale.webp` | 王國小站，冒煙谷主景 | 512×486 WebP，透明背景 | 88508 | `8cb2d525c42e4d9c1ef25f4c5451416ad72af97c719b1c16269e3fc68acfcaa7` | ImageGen 依本專案原圖改繪，Sharp 拆圖轉檔，繩欄隔開噴氣區與通風石棚，另以小火煮蛋 |
 | `maps/stations/swaying-bridge.webp` | 王國小站，銀脊山脈，搖橋村主景 | 576×476 WebP，透明背景 | 73412 | `890b381fc85bcf0453bdab91fa078a3952e986e13011142e37c58795781799b8` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/stations/seashell-pass.webp` | 王國小站，貝殼山口主景 | 512×474 WebP，透明背景 | 89110 | `513efa1c26942a7f93dd97c3a560dfaf3749b4481c516b13603a40ad77f29fd2` | ImageGen 依本專案原圖改繪，Sharp 拆圖轉檔，岩層內大小各異的貨幣石切面 |
