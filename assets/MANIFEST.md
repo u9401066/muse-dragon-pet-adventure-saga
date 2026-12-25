@@ -1321,6 +1321,17 @@
 | `map/verge/snow.webp` | 高山雪瓦與冷杉石階 | 1254×1254 WebP | 361582 | `ef9ec761c61b6a1a7b4e4fbd5d33293c86a25b36d9113c9c542fbc6d46f3cf83` | ImageGen 原創，雙幅場景，ImageMagick 轉檔 |
 | `map/verge/vault.webp` | 地窖券頂與燈火石梯 | 1254×1254 WebP | 206132 | `a7c4062e46c9bf63fc8d2bc3d74a9770de2fe2a685ad10d92aca5b2edc504cc9` | ImageGen 原創，雙幅場景，ImageMagick 轉檔 |
 | `map/verge/wood.webp` | 蕨林石板瓦與庭院 | 1254×1254 WebP | 375640 | `49c4ff87763911538bcbd58fff564883cfd9f6c4bf67af161775304948b730eb` | ImageGen 原創，雙幅場景，ImageMagick 轉檔 |
+| `map/horizon/chime-watch.webp` | 風鈴哨塔遠景，高山草坡與風鈴 | 2172×354 WebP | 193512 | `f689b64124a5edfa58ad0aa9f03b9c2d0ffac566f582d4e186fb6f8a65b882cd` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/crossroads-inn.webp` | 岔路旅店遠景，大樟樹與岔路麥田 | 2172×354 WebP | 263128 | `b281af8dee0f8ba61671ca308b08e6397b558b0ffa91af7e2c37830161ce0447` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/east-bridge.webp` | 東橋遺址遠景，舊河床與斷橋 | 2172×354 WebP | 247610 | `4274582e9520b95fdd41c08e813e1c3a7d547b44bd146244c700239e6a38b479` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/east-post.webp` | 東境哨站遠景，山隘與哨站 | 2172×354 WebP | 207642 | `924ae9f8fe3d9bd7b90aee07e1c647f6401aeaef31f68a91dc1940f9a1db4671` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/everlight.webp` | 長明城遠景，環城牆與金燈 | 2172×354 WebP | 247942 | `13340219f0196b33035980722da4a2a1cc5fbfd09edc446d6ade355fa3dd5c3f` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/millstone.webp` | 石磨鎮遠景，溪谷梯田與水磨 | 2172×354 WebP | 248348 | `117353c1f66f98461dc5999e1c340f8f64121e15e0bc5a9fa9c301c2057a6de6` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/sealed-library.webp` | 封印書庫遠景，檜林瀑布與拱窗 | 2172×354 WebP | 239334 | `1061ebf02b832b3fbce70c0f2ea6b51fc3c039641d953bcf354775ca38fc49ca` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/silent-granary.webp` | 無聲穀窖遠景，積雪圓倉與冷杉 | 2172×354 WebP | 270172 | `fd1cdfbaddcf74fa3d0ae12c5cbec5ed986c343aa911ffe7a2dbc3f16823afa2` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/three-lamps-harbor.webp` | 三燈港遠景，清水斷崖與三座燈塔 | 2172×354 WebP | 217960 | `c0468b2d816890adce3ae3a7cc3efeaa3f13a6dcec7f1060ff66f3992b73d01e` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/thunder-cliff.webp` | 雷痕崖遠景，玉山群峰與星穹 | 2172×354 WebP | 190538 | `45f9e791974c9c745d9c036488630cdfc7a97e4945c89342b688b7cbbc4023d4` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/turnback-reef.webp` | 回頭礁遠景，潮池與海蝕拱門 | 2172×354 WebP | 232156 | `b15a7e16c69c376912f46f63b50188914b5b5d013a0590ff337984667dfb524d` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `scenes/m3-black-white--d03.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 121732 | `c74fbfc2f274d117a2bb3ee20494a86bd03413ef71b4850797476dfa82737128` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。長凳底下抽出裂成六片的薄木板，幼龍趴著看（字只畫局部刻痕） |
 | `scenes/m3-black-white--f04.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 119658 | `a23fd7a0ba4ae571144fb0537feac597516f90ce39d863001e2ce9ce6052923a` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。學舍門口，鎮民排隊把白麥粒放進陶罐，波頓空著手站在貝嬸旁邊 |
 | `scenes/m3-black-white--g05.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 98712 | `c10dd06e92a3361e5d3bf2e3d87f0f87eb385cb08782658468840fbaab876660` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。葛羅兩手叉在胸前擋住學舍的門，回頭眨眼 |
