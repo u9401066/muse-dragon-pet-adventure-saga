@@ -145,9 +145,12 @@ function cascade(g:Paint,cx:number,cy:number,t:number,low:boolean){
     ellipse(g,u*(1+f*.33),v-(45+61*a)*f*(1-f),1,1.45,'#ffffff');
   }
   g.globalAlpha=1;
-  for(let i=0;i<(low?2:7);i++){
-    const f=(i/(low?2:7)+t*.47)%1;
-    const x=(i-3)*12+sin(t*1.7+i)*7,y=2-f*37;
+  // 岩壁上的飛沫沿風向散開。降階時兩股霧仍覆蓋左右兩側。
+  const plumes=low?2:7;
+  for(let i=0;i<plumes;i++){
+    const f=(i/plumes+t*.47)%1;
+    const wind=8+7*sin(t*.8+cx);
+    const x=((i+.5)/plumes-.5)*84+sin(t*1.7+i)*7+wind*f*f,y=2-f*37;
     const mist=g.createRadialGradient(x,y,0,x,y,19+17*f);
     mist.addColorStop(0,'#f7ffff');mist.addColorStop(1,'#ecfdff00');
     g.globalAlpha=.52*sin(f*Math.PI);g.fillStyle=mist;g.fillRect(x-38,y-38,76,76);
@@ -481,6 +484,35 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
   });
 }
 
+// 路肩的芒穗由同一陣風先後壓低。固定在世界座標，避開橋、岔路、驛站與雪線。
+function verge(g:Paint,r:number,left:number,w:number,t:number,low:boolean) {
+  const gap=47, bridges=crossings(r,left-164,left+w+164), ends=branches(r);
+  g.save();
+  g.lineCap='round';
+  for(let i=floor(left/gap)-1; i<=ceil((left+w)/gap); i++) {
+    if(low && i%2)continue;
+    const x=i*gap+sample(i,r,89)*25;
+    if((r===0 && x>=4096) || abs(x-stationX(x))<168 || bridges.some(b=>abs(b-x)<120)
+      || ends.some(e=>abs(e.x-x)<82))continue;
+    const side=sample(i,r,17)>.5?1:-1, y=roadY(r,x)+side*(45+sample(i,r,16)*8);
+    const gust=sin(t*2.4-x/77+y/180)+.42*sin(5*t-x/54);
+    const lean=(r===2?7:3)+(r===2?4:2)*gust;
+    const high=11+sample(i,r,94)*11;
+    for(let k=-3;k<=3;k++){
+      const u=x+k*2, h=high*(.75+sample(i,k,51)*.36)-abs(k)*1.8;
+      const tip=u+lean+k*1.8, v=y-h+abs(lean)*.16;
+      g.lineWidth=k%2?1.35:1;
+      g.strokeStyle=k%2?'#364122b5':'#a8a154de';
+      g.beginPath();g.moveTo(u,y);g.quadraticCurveTo(u+k*.5,y-h*.72,tip,v);g.stroke();
+      if(k%2===0) {
+        g.strokeStyle=r===1?'#c4c989bc':'#ffe8adce';
+        g.lineWidth=1.7;g.beginPath();g.moveTo(tip,v);g.lineTo(tip+lean*.22+1,v-3);g.stroke();
+      }
+    }
+  }
+  g.restore();
+}
+
 // 風向不因鏡頭改變。用世界座標循環，玩家暫停時不建立背景計時器。
 function atmosphere(g:Paint,r:number,x:number,y:number,w:number,h:number,time:number,low:boolean){
   const wind=[12,8,98,41,23][r]!,fall=[31,-2,8,11,12][r]!;
@@ -554,6 +586,7 @@ export function drawTerrain(g:Paint,region:number,x:number,y:number,w:number,h:n
   if(region===1) butterflies(g,x,w,time,low);
   if(region===2) soar(g,x,w,time,low);
   if (!still) {
+    verge(g,region,x,w,time,low);
     atmosphere(g,region,x,y,w,h,time,low);
     drizzle(g,region,x,y,w,h,time,low);
   }
