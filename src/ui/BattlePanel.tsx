@@ -197,14 +197,14 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
             <button type="button" className="go" onClick={() => onEnd(over === 'won', 0, missed.current)}>{over === 'won' ? '繼續趕路' : '回城鎮歇息'}</button>
           </>
         ) : over && !playing ? (
-          <><h2>{over === 'won' ? (regalia ? '禮甲想起了自己的名字' : rite === 'heart' ? '這一層走過了' : rite ? '詛咒解開了' : known ? '練習完成' : '牠想起自己的名字了') : '先回營火邊'}</h2>
+          <><div className="after"><h2>{over === 'won' ? (regalia ? '禮甲想起了自己的名字' : rite === 'heart' ? '這一層走過了' : rite ? '詛咒解開了' : known ? '練習完成' : '牠想起自己的名字了') : '先回營火邊'}</h2>
             {over === 'won' && <p className="whole">「{foe.inscription}」</p>}
             <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : `希爾薇扶住你。「先歇一會兒，${rite === 'heart' ? '門還開著' : rite ? '那些字跑不掉的' : '牠的名字還在那裡'}。」你什麼都沒有失去。`}</p>
             <p className="soft">作答 {duel.answered} 題，答對 {duel.correct} 題</p>
+            <p className="got">經驗 +{got.xp}{got.coins > 0 && `　金幣 +${got.coins}`}{got.level > 0 && `　${growth.name}升到 ${got.level} 級`}</p>
             {got.level > 0 && <Grown name={growth.name} stage={team.stage} level={got.level} />}
             <DragonXP size="result" xp={growth.xp} before={growth.xp - got.xp} />
-            <Loot items={[...Array.from({ length: got.berries }, () => BERRY), ...got.items]} />
-            <p className="got">經驗 +{got.xp}{got.coins > 0 && `　金幣 +${got.coins}`}{got.level > 0 && `　${growth.name}升到 ${got.level} 級`}</p>
+            <Loot items={[...Array.from({ length: got.berries }, () => BERRY), ...got.items]} /></div>
             <button type="button" className="go" onClick={() => onEnd(over === 'won', 1 - duel.foeHp / foe.hp, missed.current)}>{over === 'won' ? '繼續' : '在火邊坐下'}</button></>
         ) : (
           <>

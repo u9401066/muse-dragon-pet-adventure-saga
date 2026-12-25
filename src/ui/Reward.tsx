@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { LevelUp, LootCard, XPBar } from '../../assets/ui/kit.tsx';
 import type { DragonStage } from '../save/types.ts';
 import { levelOf, RULES, STAGE_NAME, STAGES, xpAt } from '../engine/growth.ts';
-import { avatarOf } from './art.ts';
+import { portraitOf } from './art.ts';
 import { urlNow, urlOf } from './bundle.ts';
 import { itemById } from './content.ts';
 import { iconOf } from './item-art.ts';
@@ -42,8 +42,9 @@ export function nextStep(stage: DragonStage, level: number): string {
   return level < rule.level ? `再 ${rule.level - level} 級，就有機會長成${STAGE_NAME[next]}` : `等級夠長成${STAGE_NAME[next]}了，去龍巢看看`;
 }
 
+const DRAGON_FACE = portraitOf('dragon', 'excited')!;
 export function Grown({ name, stage, level }: { name: string; stage: DragonStage; level: number }) {
-  const face = avatarOf('dragon') ?? '', [url] = useUrls([face]);
+  const [url] = useUrls([DRAGON_FACE]);
   return url ? <LevelUp name={name} portrait={url} level={level} gain={nextStep(stage, level)} /> : null;
 }
 
