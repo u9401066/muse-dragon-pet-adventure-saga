@@ -191,7 +191,7 @@ export function BattlePanel({ road, foe, grade, time, world, team, tools, seen, 
             {over === 'won' && <p className="whole">「{foe.inscription}」</p>}
             <p>{over === 'won' ? '路又亮了。幼龍拍了拍翅膀，等你跟上來。' : '希爾薇扶住你。「歇一口氣。下回遇見牠，我們再一起念。」'}</p>
             <p className="soft">練習 {duel.answered} 題，答對 {duel.correct} 題{got.xp > 0 && `　經驗 +${got.xp}`}</p>
-            <button type="button" className="go" onClick={() => onEnd(over === 'won', 0, missed.current)}>繼續趕路</button>
+            <button type="button" className="go" onClick={() => onEnd(over === 'won', 0, missed.current)}>{over === 'won' ? '繼續趕路' : '回城鎮歇息'}</button>
           </>
         ) : over && !playing ? (
           <><h2>{over === 'won' ? (regalia ? '禮甲想起了自己的名字' : rite === 'heart' ? '這一層走過了' : rite ? '詛咒解開了' : known ? '練習完成' : '牠想起自己的名字了') : '先回營火邊'}</h2>

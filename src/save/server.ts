@@ -31,7 +31,7 @@ const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('sound'), on: z.boolean() }),
   z.object({ type: z.literal('feed'), item: text.optional() }),
   z.object({ type: z.literal('buy'), shop: text, item: text }), z.object({ type: z.literal('sell'), item: text }), z.object({ type: z.literal('haggle'), choice: z.number().int().min(0).max(9) }),
-  z.object({ type: z.literal('equip'), item: text }), z.object({ type: z.literal('lift'), item: text }), z.object({ type: z.literal('place'), item: text }), z.object({ type: z.literal('use'), item: text }), z.object({ type: z.literal('open'), zone: text, object: text }),
+  z.object({ type: z.literal('equip'), item: text }), z.object({ type: z.literal('lift'), item: text }), z.object({ type: z.literal('temper'), item: text, with: z.array(text).max(4) }), z.object({ type: z.literal('place'), item: text }), z.object({ type: z.literal('use'), item: text }), z.object({ type: z.literal('open'), zone: text, object: text }),
   bare('pet'), bare('play'), bare('train'), bare('sleep'), bare('wake'), bare('tick'),
   z.object({ type: z.literal('layer'), breath }), z.object({ type: z.literal('evolve'), hearts: z.array(breath).max(5) }), z.object({ type: z.literal('reshape'), look: text, hearts: z.array(breath).max(5) }),
 ]);

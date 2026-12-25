@@ -5,6 +5,7 @@ import { dataUri, FIGURES, FOE_ART, loadImage } from './figures.ts';
 import { ICON, LIFE } from '../art-list.ts';
 import { ACTOR_ART, FOES, SCENES, lookTextures } from '../battle-art.ts';
 import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
+import { emit } from './link.ts';
 import { partySheets, SHEETS, zoneSheets } from './props.ts';
 import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
 
@@ -37,6 +38,13 @@ export class World {
     for (const [key, img] of images) if (img) game.textures.addImage(key, img);
     game.scene.add('kingdom', KingdomScene); game.scene.add('zone', ZoneScene); game.scene.add('battle', BattleScene);
     new ResizeObserver(() => { if (parent.clientWidth && parent.clientHeight) game.scale.resize(parent.clientWidth * dpr, parent.clientHeight * dpr); }).observe(parent);
+    // 切到背景太久，手機會收走繪圖資源；通常回來就會還，等不到才請孩子重新打開
+    let gone: ReturnType<typeof setTimeout> | undefined;
+    game.canvas.addEventListener('webglcontextlost', () => {
+      const wait = () => { gone = setTimeout(() => (document.hidden ? wait() : emit('lost')), 4000); };
+      clearTimeout(gone); wait();
+    });
+    game.canvas.addEventListener('webglcontextrestored', () => clearTimeout(gone));
     const world = new World(game, dpr, still);
     await world.sheets(partySheets());
     return world;

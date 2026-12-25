@@ -441,7 +441,8 @@
         "to": "schoolroom",
         "label": "走進修院學舍"
       }
-    }
+    },
+    {"id": "road-anvil", "kind": "clue", "sprite": "anvil", "name": "路砧", "at": [8, 19], "forge": true, "talk": ["鎮上的路砧。砧面中央有一道淺淺的凹痕，是三代人修鋤頭修出來的。", "希爾薇吹掉上面的麵粉。「連鐵砧都有麵粉，真是石磨鎮。」"]}
   ],
   "beats": [
     {

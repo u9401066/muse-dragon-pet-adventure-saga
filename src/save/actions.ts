@@ -10,7 +10,7 @@ import { sylvieLevel } from '../engine/battle.ts';
 import { awakened, breathOf, BREATHS, idlest, LOOKS, type Breath } from '../engine/breath.ts';
 import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } from '../engine/dragon.ts';
 import { doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
-import { cursed, perksOf } from '../engine/gear.ts';
+import { cursed, FORGE, forgeable, perksOf } from '../engine/gear.ts';
 import { levelOf, nextStage } from '../engine/growth.ts';
 import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
 import { ROOMS, type DragonStage, type RoomSlug, type SaveData, type Subject, type Subtitle, type TextSize, type TimeMode } from './types.ts';
@@ -49,6 +49,8 @@ export type GameAction =
   | { type: 'look'; look: string }
   /** 贏了解咒戰，解開詛咒 */
   | { type: 'lift'; item: string }
+  /** 在路砧加強一件裝備；with 是要用掉的材料，同一種用兩份就寫兩次 */
+  | { type: 'temper'; item: string; with: string[] }
   /** 擺進龍巢；已經擺著就收起來 */
   | { type: 'place'; item: string }
   /** 用掉一個旅途用品 */
@@ -89,7 +91,7 @@ export interface Content {
 export interface Loot { coins: number; items: string[] }
 
 export interface Gains { /** 得到的心石 */ heart?: Breath | undefined; xp: number; berries: number; coins: number; items: string[]; level: number | null; stage: DragonStage | null }
-export type Refusal = 'no-berry' | 'full' | 'sleeping' | 'tired' | 'not-tired' | 'not-here' | 'not-ready' | 'poor' | 'owned' | 'full-nest' | 'cursed' | 'unknown';
+export type Refusal = 'no-berry' | 'full' | 'sleeping' | 'tired' | 'not-tired' | 'not-here' | 'not-ready' | 'poor' | 'owned' | 'full-nest' | 'cursed' | 'marked' | 'unknown';
 export interface Result { save: SaveData; gains: Gains; refused: Refusal | null }
 
 export const BERRY = 'star-berry';
@@ -257,6 +259,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       const item = content.item(action.item);
       if (!item?.price || countOf(save, item.id) < 1) return refuse('unknown');
       if (cursed(item, progress.lifted)) return refuse('cursed');
+      if (progress.tempered[item.id]) return refuse('marked');
       if (Object.values(save.equipment).includes(item.id) || (save.nest.includes(item.id) && countOf(save, item.id) < 2)) return refuse('owned');
       give(item.id, -1);
       gains.coins = resale(item);
@@ -288,6 +291,17 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       delete progress.losses[`curse:${action.item}`];
       gains.xp = REWARD.liftXp; gains.coins = REWARD.liftCoins;
       break;
+    case 'temper': {
+      const item = content.item(action.item), times = progress.tempered[action.item] ?? 0, need = FORGE[times];
+      if (!need || !forgeable(item) || countOf(save, item.id) < 1 || action.with.length !== need.materials) return refuse('unknown');
+      if (cursed(item, progress.lifted)) return refuse('cursed');
+      if (action.with.some((id) => content.item(id)?.kind !== 'material' || countOf(save, id) < action.with.filter((x) => x === id).length)) return refuse('unknown');
+      if (save.player.coins < need.coins) return refuse('poor');
+      for (const id of action.with) give(id, -1);
+      gains.coins = -need.coins;
+      progress.tempered[item.id] = times + 1;
+      break;
+    }
     case 'place': {
       const item = content.item(action.item), i = save.nest.indexOf(action.item);
       if (i >= 0) { save.nest.splice(i, 1); break; }

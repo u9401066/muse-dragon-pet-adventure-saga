@@ -25,6 +25,18 @@ export function perksOf(equipment: SaveData['equipment'], item: (id: string) => 
   return sum;
 }
 
+/** 路砧（docs/forge.md）：第一次打磨、第二次刻銘。只加強百分比的能力，不會失敗，也不會弄壞 */
+export const FORGE = [{ name: '打磨', materials: 2, coins: 20 }, { name: '刻銘', materials: 4, coins: 60 }] as const;
+const WHOLE: readonly Perk['kind'][] = ['stars', 'hint', 'berry'];
+export const forgeable = (i: Item | undefined): i is Gear => i?.kind === 'gear' && !WHOLE.includes(i.perk.kind);
+/** 每一次加原本的四分之一，至少 1% */
+const step = (amount: number): number => Math.max(0.01, Math.round(amount * 25) / 100);
+/** 打過之後的樣子；沒打過就是原本那件 */
+export function forged<T extends Item | undefined>(i: T, tempered: Readonly<Record<string, number>>): T {
+  const times = i ? tempered[i.id] ?? 0 : 0;
+  return times && forgeable(i) ? { ...i, perk: { ...i.perk, amount: Math.round((i.perk.amount + step(i.perk.amount) * times) * 100) / 100 } } as T : i;
+}
+
 /** 還沒解開的詛咒 */
 export const cursed = (i: Item | undefined, lifted: readonly string[]): boolean => i?.kind === 'gear' && !!i.curse && !lifted.includes(i.id);
 export function sideText({ kind, amount }: Curse['side']): string {

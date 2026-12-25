@@ -464,7 +464,8 @@
           "blue-quill"
         ]
       }
-    }
+    },
+    {"id": "road-anvil", "kind": "clue", "sprite": "anvil", "name": "路砧", "at": [11, 15], "forge": true, "talk": ["書庫外的路砧蓋著一塊舊氈布，免得鎚聲吵到讀書的人。", "希爾薇壓低聲音：「我會敲得很輕。大概。」"]}
   ],
   "beats": [
     {

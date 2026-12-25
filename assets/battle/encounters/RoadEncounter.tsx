@@ -16,7 +16,7 @@ import type { Encounter } from './road.ts';
 const practice = (): Gains => ({ xp: 0, berries: 0, coins: 0, items: [], level: null, stage: null });
 
 export function RoadEncounter({ encounter, world, height, team, save, onAnswer, onLeave }: {
-  encounter: Encounter; world: World; height: number; team: Team; save: SaveData; onAnswer: (q: Question, choice: number) => Gains; onLeave: () => void;
+  encounter: Encounter; world: World; height: number; team: Team; save: SaveData; onAnswer: (q: Question, choice: number) => Gains; /** lost：迎戰後落敗，要回最近的城鎮歇息 */ onLeave: (lost?: boolean) => void;
 }) {
   const { foe, scene, lead, maxDifficulty } = encounter;
   const [image, show] = useState<string>();
@@ -55,7 +55,7 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
 
   if (deck) return <BattlePanel road foe={foe} world={world} team={team} grade={save.player.grade} time={save.settings.time}
     start={FRESH} friend={false} deck={() => deck} seen={save.progress.seen} wrong={[]} tools={{ hint: 0, heal: 0 }}
-    onUse={() => false} onAnswer={onAnswer} onWin={practice} onEnd={() => { world.endBattle(); onLeave(); }} />;
+    onUse={() => false} onAnswer={onAnswer} onWin={practice} onEnd={(won) => { world.endBattle(); onLeave(!won); }} />;
 
   return <section className="sheet low road-encounter" role="dialog" aria-modal="true" aria-labelledby="road-foe">
     <div className="road-view" style={{ backgroundImage: 'url(' + SCENES[scene] + ')' }}>
@@ -64,7 +64,7 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
     <h2 id="road-foe">{foe.name}</h2>
     <p>{lead}</p>
     <p className="soft" role="status">{state === 'failed' ? '暫時讀不到題目。可以再試一次，或先繞開。' :
-      '這是失名者留下的影子。陪牠念一念，幼龍會記住答對的字；輸了也不要緊，行囊裡的東西一樣都不會少。'}</p>
+      '這是失名者留下的影子。陪牠念一念，幼龍會記住答對的字；輸了就先回最近的城鎮歇一歇，行囊裡的東西一樣都不會少。'}</p>
     <div className="row">
       <button className="quiet" type="button" disabled={state === 'starting'} onClick={() => { left.current = true; onLeave(); }}>先繞開</button>
       <button className="go" type="button" disabled={busy} onClick={() => void accept()}>{state === 'failed' ? '再試一次' : busy ? '準備中…' : '迎戰'}</button>

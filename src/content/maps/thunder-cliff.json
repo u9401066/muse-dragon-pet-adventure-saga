@@ -657,6 +657,21 @@
           "proof-slip"
         ]
       }
+    },
+    {
+      "id": "road-anvil",
+      "kind": "clue",
+      "sprite": "anvil",
+      "name": "路砧",
+      "at": [
+        10,
+        10
+      ],
+      "forge": true,
+      "talk": [
+        "崖邊的路砧矮矮的，牧羊人拿它修羊鈴。",
+        "希爾薇抬頭看天。「沒有雷雲才能動手。今天可以。」"
+      ]
     }
   ],
   "beats": [
