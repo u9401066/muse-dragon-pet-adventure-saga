@@ -347,6 +347,8 @@ export class ZoneScene extends Phaser.Scene {
     if (Math.hypot(q.x - cx, q.y - cy) < 0.01) a.goal = a.home;
     a.img.setPosition(q.x, q.y + TILE / 2).setDepth(q.y + TILE / 2).setFlipX(dx > 0);
   }
+  /** 被鎮民擋住、還一直往前推的時間（毫秒） */
+  private nudge = 0;
   /** 會走動的鎮民不佔格子，改用距離擋住玩家；往外走永遠可以 */
   private crowded(x: number, y: number): boolean {
     for (const a of this.actors) {
@@ -360,7 +362,15 @@ export class ZoneScene extends Phaser.Scene {
   override update(time: number, delta: number): void {
     const dt = Math.min(delta, 50), { map, party } = this, held = hold.on || this.busy, v = held ? 0 : (136 * (1 + boots.pace) * dt) / 1000;
     const p = step(map, party.x, party.y, stick.x * v, stick.y * v);
-    if (v && this.crowded(p.x, p.y)) { p.x = party.x; p.y = party.y; }
+    // 鎮民見人就停下來，剛好站在窄路上會永遠擋著：先試著貼身繞過，推半秒就讓路
+    if (v && (stick.x || stick.y) && this.crowded(p.x, p.y)) {
+      this.nudge += dt;
+      if (this.nudge < 500) {
+        if (!this.crowded(p.x, party.y)) p.y = party.y;
+        else if (!this.crowded(party.x, p.y)) p.x = party.x;
+        else { p.x = party.x; p.y = party.y; }
+      }
+    } else if (this.nudge && !this.crowded(p.x, p.y)) this.nudge = 0;
     this.stride += Math.hypot(p.x - party.x, p.y - party.y);
     if (this.stride > 44) { this.stride = 0; emit('step', this.sole(p.x, p.y)); }
     party.moveTo(p.x, p.y, dt);

@@ -10,6 +10,7 @@ export const chapters: readonly { id: string; title: string }[] = [
 ];
 export const questZones: readonly { id: string; zone: string }[] = [
   {"id":"q3-always-east","zone":"crossroads-inn"},
+  {"id":"q3-ink-trap","zone":"millstone"},
   {"id":"q3-mill-scale","zone":"millstone"},
   {"id":"q3-misplaced-letter","zone":"crossroads-inn"},
   {"id":"q3-sea-on-which-side","zone":"three-lamps-harbor"},
