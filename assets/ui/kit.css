@@ -4,6 +4,99 @@
   font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
 }
 :is(.c17-xp,.c17-vital,.c17-stars,.c17-up,.c17-loot,.c17-quest,.c17-save) * { box-sizing: border-box; min-width: 0; }
+
+/* 與 controls.css 共用羊皮紙。下層畫面也能只取薄鑲邊或單色。 */
+.phone {
+  --rpg-paper: var(--vellum, linear-gradient(#fff6dd,#f2dfba)) #f5ead0;
+  --rpg-brass: #a7753b;
+  --rpg-wood: #492819;
+  --rpg-wax: #8f2d1b;
+  --rpg-rim: inset 0 0 0 1px #fff1c1, inset 0 0 0 2px var(--rpg-brass), inset 0 0 8px #6e3b1938;
+  --rpg-rule: linear-gradient(90deg, #8e582600, var(--rpg-brass) 24%, #c8954a 50%, var(--rpg-brass) 76%, #8e582600);
+}
+
+/* 書封與各頁的題頭。用細金線收尾，插圖、書名字樣仍由原畫面決定。 */
+.phone .title h1,
+.phone .sheet > h2,
+.phone .sheet > .heading,
+.phone .bubble .words > b {
+  color: var(--rpg-wood);
+  text-shadow: 0 1px #fff9dd;
+  background: var(--rpg-rule) center bottom / 100% 1px no-repeat;
+  padding-bottom: 6px;
+}
+.phone .title h1 { justify-content: center; padding-bottom: 10px; }
+.phone .title > div { background: var(--studs),var(--rpg-paper); }
+.phone .title fieldset legend,
+.phone .sheet fieldset legend { color: var(--rpg-wood); font: bold 17px/1.5 var(--kai); }
+.phone .sheet > .heading h2 { border: none; padding: 0; color: inherit; }
+.phone .sheet :is(.scroll,.words) { scrollbar-color: var(--rpg-brass) transparent; scrollbar-width: thin; }
+
+/* 往前的動作用火漆色，木色保留給目前選項與成排的存檔書脊。 */
+.phone :is(.title,.sheet) > .go,
+.phone .title .row > .go,
+.phone .sheet > .row > .go,
+.phone .battle .row > .go,
+.phone .battle .desk > .go,
+.phone .battle .skills.next > .go {
+  background: var(--studs),linear-gradient(#af4225,var(--rpg-wax) 52%,#701f0e);
+  color: #fff6dc;
+}
+.phone :is(.heading .size,.talk .say button) {
+  background: linear-gradient(#fff7df,#ead09a);
+  border-color: var(--rpg-wood);
+  color: var(--rpg-wood);
+  box-shadow: var(--rpg-rim), 0 1px 2px #33190666;
+}
+.phone :is(.heading .size,.talk .say button):enabled:active { box-shadow: inset 0 2px 6px #48240a88; }
+/* 隱藏的單選鈕以標籤為定位基準，取得焦點時只捲動內頁。 */
+.phone :is(.title,.sheet) fieldset label {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+.phone :is(.title,.sheet) fieldset label:has(:checked),
+.phone .sheet .tabs [aria-selected=true] {
+  background: linear-gradient(#673c23,var(--rpg-wood));
+  color: #fff3cc;
+  box-shadow: inset 0 0 0 1px #c89a58, inset 0 0 0 3px #381c0e;
+}
+.phone .sheet .tabs [aria-selected=true] { text-decoration: underline #f2c274 2px; text-underline-offset: 5px; }
+
+/* 設定頁的存檔說明與試閱。 */
+.phone .sheet:has(input[name="subtitle"]) .grow h3 { margin-top: 0; }
+.phone .sheet .sample {
+  border-left: 3px double var(--rpg-brass);
+  background: linear-gradient(90deg,#fff9df9e,transparent);
+  padding: 2px 10px;
+}
+
+/* 說話者與翻頁提示。雙語長句可在紙面裡捲動，插圖上方不懸空放按鍵。 */
+.phone .talk .words {
+  min-width: 0;
+  max-height: 47dvh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.phone .bubble .words > b {
+  color: var(--rpg-wax);
+  background-position: left bottom;
+  background-size: min(100%,11em) 1px;
+  margin-bottom: 4px;
+}
+.phone .talk .plate, .phone .letter .plate, .phone .bubble .face {
+  border: 1px solid var(--rpg-wood);
+  box-shadow: 0 0 0 1px #eeca83, 0 0 0 2px var(--rpg-wood), 0 3px 5px #351a0d55;
+}
+.phone .talk > .plate ~ .say {
+  position: static; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;
+}
+.phone .talk > .plate ~ .say button { padding-inline: 10px; }
+.phone .bubble .more { color: var(--rpg-wax); font: bold 20px/1 var(--sans); bottom: 7px; }
+
 .c17-xp,.c17-vital { display: grid; width: 100%; gap: 3px; }
 .c17-xp[data-size="party"] { max-width: 96px; margin-top: 3px; }
 .c17-xp[data-size="companion"] { max-width: 245px; }
