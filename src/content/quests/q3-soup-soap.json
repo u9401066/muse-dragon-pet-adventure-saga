@@ -125,7 +125,7 @@
     "a07": {
       "type": "line",
       "speaker": "dragon",
-      "text": "可是壞掉的魚應該臭臭的呀。這鍋湯香香的，聞起來是花的味道。",
+      "text": "可是壞掉的魚應該臭臭的啊。這鍋湯香香的，聞起來是花的味道。",
       "en": "Bad fish smells bad. This smells like flowers.",
       "listen": "flowers",
       "next": "a08"
@@ -202,8 +202,8 @@
     "b07b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "我也這樣想。湯塊和肥皂都是咖啡色的，切得四四方方，光用看的分不出來。",
-      "en": "I think so, too. They are both brown.",
+      "text": "我也這樣想。湯塊跑到丹尼那裡，肥皂跑到瑪莎那裡。可是，怎麼會拿反呢？",
+      "en": "I think so, too. But how?",
       "next": "b08"
     },
     "b07c": {
@@ -223,7 +223,7 @@
     },
     "b09": {
       "type": "narration",
-      "text": "瑪莎也追來了，手裡拿著藍箱子的標籤：S、O、U、P，湯。兩個人把標籤看了又看，誰也沒有讀錯。那麼，是哪裡錯了呢？",
+      "text": "瑪莎也追來了，手裡拿著藍箱子的標籤：S、O、U、P，湯。湯塊和肥皂都是咖啡色的方塊，只能靠標籤來分。兩個人都沒有讀錯，那是哪裡錯了呢？",
       "en": "Martha has the blue box. Her tag says S, O, U, P. Soup! They both read it right. So what is wrong?",
       "next": "b10"
     },
@@ -392,7 +392,7 @@
     "c08": {
       "type": "line",
       "speaker": "ruben",
-      "text": "怎麼啦？標籤明明寫著 SALT 呀。“Is it salt?”",
+      "text": "怎麼啦？標籤明明寫著 SALT。我最近在學海語，我來問問看：“Is it salt?”",
       "en": "What is it? The tag says salt. Is it salt?",
       "listen": "salt",
       "next": "c09"
@@ -424,7 +424,7 @@
     "c10b": {
       "type": "line",
       "speaker": "ruben",
-      "text": "肥皂？肥皂是一塊一塊的，這個是一粒一粒的呀。……咦，粗粗的，刮手，是沙子！",
+      "text": "肥皂？肥皂是一塊一塊的，這個是一粒一粒的。……咦，粗粗的，刮手，是沙子！",
       "en": "Soap? No, this is not soap. Oh! It is sand!",
       "next": "c11"
     },
@@ -451,7 +451,7 @@
     },
     "c12": {
       "type": "narration",
-      "text": "瑪莎把鍋子刷了三遍，重新燒水。她拿著紅箱子裡的湯塊，還是不放心：「SOUP，SOAP，長得這麼像，下次我又看錯怎麼辦？」",
+      "text": "瑪莎把鍋子刷了三遍，重新燒水。她拿著紅箱子裡的湯塊，還是不放心：「SOUP，SOAP，長得這麼像，下次換我看錯怎麼辦？」",
       "en": "Martha cleans the pot three times. Now she has the soup. But the two words look the same. What can she do?",
       "next": "c13"
     },

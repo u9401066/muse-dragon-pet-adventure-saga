@@ -10,7 +10,7 @@
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "蒂莉",
-  "note": "托比在路牌上釘了一張紙條，說船上有一隻 big bear。小船出海去了，下午三點才會回來。全鎮的人忙著準備救人。",
+  "note": "托比在港口的木牌上釘了一張紙條，說船上有一隻 big bear。小船出海去了，下午三點才會回來。全鎮的人忙著準備救人。",
   "needs": [
     "done:q3-light-box"
   ],
@@ -27,7 +27,7 @@
       "object": "harbor-sign",
       "at": "a01",
       "until": "b01",
-      "objective": "路牌上多了一張紙條，蒂莉看完就大叫一聲。去看看上面寫什麼"
+      "objective": "寫著港口規矩的木牌上多了一張紙條，蒂莉看完就大叫一聲。去看看上面寫什麼"
     },
     {
       "object": "martha",
@@ -45,7 +45,7 @@
     {
       "object": "harbor-sign",
       "talk": [
-        "托比的紙條還釘在路牌旁邊。bear 的 b 被改成了 p，旁邊多了一顆黃色的大梨子，是蒂莉畫的。",
+        "托比的紙條還釘在木牌上。bear 的 b 被改成了 p，旁邊多了一顆黃色的大梨子，是蒂莉畫的。",
         "紙條最底下多了一行新的字：“I can write pear now. pear, pear, pear.” 三個都寫對了。"
       ]
     },
@@ -60,7 +60,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "一大早，路牌旁邊多了一張紙條，字歪歪的，是托比寫的。托比家的小船天還沒亮就開走了，要帶寶寶去給對面島上的外婆看。蒂莉拿著她的海語筆記，念到一半，忽然大叫一聲。",
+      "text": "一大早，港口的木牌上多了一張紙條，是托比寫的，字歪歪的。昨天深夜，他們全家才從外婆住的島上回來，今天天還沒亮，又出海捕魚了。蒂莉拿著她的海語筆記，念到一半，忽然大叫一聲。",
       "en": "There is a note by the sign. It is from Toby. His boat is out at sea. Tilly reads the note. Oh no!",
       "listen": "sea",
       "next": "a02"
@@ -225,13 +225,13 @@
       "type": "line",
       "speaker": "innkeeper",
       "text": "可是托比還說要切。Mom cuts it，瑪露一個人要切一隻熊？她的寶寶才剛出生呢。",
-      "en": "Mom cuts it. Malu cuts a bear? No, no!",
+      "en": "Mom cuts it. Can Malu cut a bear? No, no!",
       "next": "b04b"
     },
     "b04b": {
       "type": "narration",
       "text": "瑪莎這一問，大家都安靜下來。丹尼搔搔鍋蓋，因為他搔不到頭。他說：「也許我們看錯了，cuts 是別的意思。」蒂莉翻開筆記，搖搖頭。cuts 真的就是切。",
-      "en": "Does she cut it? Yes. Tilly looks in her book. That is the right word.",
+      "en": "Maybe cut is a different word. Tilly looks in her book. No, cut is right.",
       "listen": "cut",
       "next": "b05"
     },
@@ -244,7 +244,7 @@
     "t01": {
       "type": "tale",
       "title": "三點鐘的碼頭",
-      "text": "下午快三點，碼頭上站著一支奇怪的隊伍。\n\n五個大人戴著鍋蓋，一隻手拿盤子，另一隻手扶著鍋蓋，因為風一直想把它吹走。鍋蓋碰到鍋蓋，叮，叮，叮。丹尼的漁網拖在地上，已經網到一隻靴子和一把掃帚。\n\n蒂莉抱著筆記，站在大鐵錨後面。幼龍也站在那裡。牠說牠是來保護大鐵錨的。\n\n三點整，小船從海面上慢慢靠過來了，船頭是黃色的。\n\n船的中間，蓋著一條咖啡色的大毯子。毯子底下，有一個圓圓的、很大的東西，比托比還要胖。\n\n船往左邊一搖，那個東西也往左邊滾一下。船往右邊一搖，它也往右邊滾一下。\n\n「牠在翻身！」丹尼小聲說。\n\n「牠睡著了。」漢克說，「大家輕一點。」\n\n這時候，托比從船艙裡跑出來。他的嗓子已經好了，一看見大家就笑得好大聲。他跑到毯子旁邊，伸出手，在那個圓圓的東西上面，用力拍了兩下。\n\n砰，砰。\n\n漢克的鍋蓋掉下來了。",
+      "text": "下午快三點，碼頭上站著一支奇怪的隊伍。\n\n五個大人戴著鍋蓋，一隻手拿盤子，另一隻手扶著鍋蓋，因為風一直想把它吹走。鍋蓋碰到鍋蓋，叮，叮，叮。丹尼的漁網拖在地上，已經網到一隻靴子和一把掃帚。\n\n蒂莉抱著筆記，站在大鐵錨後面。幼龍也站在那裡。牠說牠是來保護大鐵錨的。\n\n三點整，小船從海面上慢慢靠過來了，船頭是黃色的。\n\n船的中間，蓋著一條咖啡色的大毯子。毯子底下，有一個圓圓的、很大的東西，比托比還要胖。\n\n船往左邊一搖，那個東西也往左邊滾一下。船往右邊一搖，它也往右邊滾一下。\n\n「牠在翻身！」丹尼小聲說。\n\n「牠睡著了。」漢克說，「大家輕一點。」\n\n這時候，托比從船艙裡跑出來。他的喉嚨已經好了，一看見大家就笑得好大聲。他跑到毯子旁邊，伸出手，在那個圓圓的東西上面，用力拍了兩下。\n\n砰，砰。\n\n漢克的鍋蓋掉下來了。",
       "glossary": [
         {
           "word": "保護",
@@ -270,7 +270,7 @@
     },
     "c02b": {
       "type": "narration",
-      "text": "還有一件怪事。驢子比司吉就站在最前面，離那個東西最近。牠嚼著蘿蔔，耳朵軟軟地垂著，一點也不怕。船上要是真的有熊，牠早就跑到山上去了。",
+      "text": "還有一件怪事。驢子比司吉就站在最前面，離那個東西最近。牠嚼著蘿蔔，耳朵軟軟地垂著，一點也不怕。船上要是真的有熊，比司吉早就跑到山上去了。",
       "en": "Biscuit the donkey is by the boat. It eats and eats. It is not scared of the bear.",
       "listen": "scared",
       "next": "c03"
@@ -293,8 +293,8 @@
     },
     "c05": {
       "type": "narration",
-      "text": "蒂莉沒有動。她把托比的紙條拿出來再看一次。風一吹，紙條飛起來，掉在水桶旁邊，水面上照出一排倒過來的字。蒂莉低頭一看，忽然不說話了。",
-      "en": "Tilly looks at the note again. The wind takes it! It falls by a bucket. She sees the words in the water.",
+      "text": "蒂莉沒有動。她把托比的紙條拿出來再看一次。風一吹，紙條飛起來，卡在水桶邊上。桶子裡的水面照出一排倒過來的字。蒂莉低頭一看，忽然不說話了。",
+      "en": "Tilly looks at the note again. The wind takes it! It stops on a bucket. She sees the words in the water.",
       "listen": "water",
       "next": "c06"
     },
@@ -362,7 +362,7 @@
     },
     "c11": {
       "type": "narration",
-      "text": "托比聽見 pear，用力點頭，把毯子一掀。毯子底下，是一顆黃澄澄的大梨子，比洗衣盆還大，要兩個大人才抱得住。那是外婆的樹上長的，那座島上的梨子都這麼大。",
+      "text": "托比聽見 pear，用力點頭，把毯子一掀。毯子底下，是一顆黃澄澄的大梨子，比洗衣盆還大，要兩個大人才抱得住。那是外婆家的樹上長的，外婆島上的梨子都這麼大。",
       "en": "Yes, pear! says Toby. He takes off the blanket. It is a big, yellow pear!",
       "listen": "pear",
       "next": "c12"
@@ -423,7 +423,7 @@
     },
     "c16": {
       "type": "narration",
-      "text": "瑪露切梨子，一刀下去，脆脆的，汁都流出來了。她切了十大片，十個盤子剛剛好。原來要十個盤子，是因為那天晚上，碼頭上有十個人幫忙提燈。",
+      "text": "瑪露切梨子，一刀下去，脆脆的，汁都流出來了。她切了十大片，十個盤子剛剛好。原來十個盤子，是要給上次在碼頭幫忙提燈的十個人。",
       "en": "Malu cuts the pear. One, two, three… ten! Ten plates for ten friends.",
       "listen": "friends",
       "next": "c17"
