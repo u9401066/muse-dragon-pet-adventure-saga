@@ -1557,3 +1557,7 @@
 | `ref/expedition/r5-02.webp` | 三燈灣・替魚留的門 | 768×640 WebP | 86062 | `f8d278226878ef10ea624b3ce0660176399b282c9a6441771a577b796133e459` | ImageGen 原創、ImageMagick 製版。`w5-heart-shaped-wall`，半俯視中古奇幻海岸地標，左上光，腳點 (384, 602)，透明去背 |
 | `ref/expedition/r5-04.webp` | 三燈灣・空屋出租 | 768×640 WebP | 107216 | `ccedb09ce67e6ad563b3974fbc2ae31794b8342420b71946bc8ca83351b3e1d2` | ImageGen 原創、ImageMagick 製版。`w3-house-to-let`，半俯視中古奇幻海岸地標，左上光，腳點 (384, 602)，透明去背 |
 | `ref/expedition/r5-05.webp` | 三燈灣・在霧裡數數 | 768×640 WebP | 69476 | `d87d0c12a283fabd116e1c0e34cc85a608d4115ab80e50275308b93bc42d27f7` | ImageGen 原創、ImageMagick 製版。`w5-counting-in-the-fog`，半俯視中古奇幻海岸地標，左上光，腳點 (384, 602)，透明去背 |
+| `ref/expedition/r5-06.webp` | 三燈灣・守信用的魚 | 768×640 WebP | 80856 | `e0d61e76da51fdb9d22f0f6d31dd104cdc63f9643deb6837f417e37392e3c63e` | ImageGen 原創、ImageMagick 製版。`w3-fish-that-keeps-its-word`，半俯視中古奇幻海岸地標，左上光，腳點 (384, 602)，透明去背 |
+| `ref/expedition/r5-07.webp` | 三燈灣・量女王的脖子 | 768×640 WebP | 58744 | `a5e1106889167be4404f8e05f307f137cbe6445327e31ef56404c60c5b97ff5b` | ImageGen 原創、ImageMagick 製版。`w5-measuring-the-queen`，半俯視中古奇幻海岸地標，左上光，腳點 (384, 602)，透明去背 |
+| `ref/expedition/r5-09.webp` | 三燈灣・月圓讓路 | 768×640 WebP | 86690 | `b7ca1fa00829b773c4027bab9a200184a8043714a6d766a53e4fff62821cdd48` | ImageGen 原創、ImageMagick 製版。`w3-full-moon-crossing`，半俯視中古奇幻海岸地標，左上光，腳點 (384, 602)，透明去背 |
+| `ref/expedition/r5-10.webp` | 三燈灣・欠了五十年的燈 | 768×640 WebP | 51258 | `46dc48d6f98326a61a4a8c3a59e3469ca8b462dc0554bbc66f050293d755e43d` | ImageGen 原創、ImageMagick 製版。`w5-lamp-owed`，半俯視中古奇幻海岸地標，左上光，腳點 (384, 602)，透明去背 |
