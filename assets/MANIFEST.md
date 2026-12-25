@@ -596,3 +596,6 @@
 | `map/npc-ruben.webp` | C14 正面立牌・魯本 | 512x768 WebP | 10114 | `ece86336bfc75c5664a9d67726686ce81400b63d80e1d61e06fc49a66b0b9530` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
 | `map/npc-ike.webp` | C14 正面立牌・艾克 | 512x768 WebP | 9160 | `86448b062c0fee17d242ca7b44ac25990b9027b4e7480966311f531229b4d6c9` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
 | `map/npc-cairn-man.webp` | C14 正面立牌・阿石 | 512x768 WebP | 9366 | `c238b0903f43455f80e2abf98176f382018fbb9f6ae1b1d610426a5e01ddaaa6` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
+| `portraits/apprentice-neutral.webp` | C6 封印書庫・諾拉・平常 | 814x1024 WebP，透明背景 | 151166 | `6de8f5d927ada95f45caa97937d35275f2eaa28f60ed008e99fe371347df70eb` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
+| `portraits/cyrus-neutral.webp` | C6 封印書庫・賽勒斯・平常 | 893x1024 WebP，透明背景 | 171824 | `8fdfc63ad96a4e020aa63b2448f31155205bce89d317b9eba932285a31089c4f` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
+| `portraits/granny-ink-neutral.webp` | C6 封印書庫・墨婆婆・平常 | 873x1024 WebP，透明背景 | 161260 | `81ce0e7c8b27a037906e65908e6a1c1fb62dbe5f45e0a444ce398df6883ed310` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
