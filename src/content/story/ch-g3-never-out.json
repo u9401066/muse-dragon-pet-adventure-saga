@@ -14,21 +14,1018 @@
   "unlock": {
     "type": "always"
   },
+  "cast": {
+    "hagen": "哈根",
+    "fred": "佛列",
+    "gowen": "哥文",
+    "dom": "多姆",
+    "euan": "尤安",
+    "euan-mother": "尤安的母親",
+    "mender": "補衣服的女人"
+  },
   "startNode": "a01",
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "哨兵屋的桌上攤著一本通行簿。每個從大門走過的人，都要在上面記一行。你翻開第一頁。",
-      "next": "z01"
+      "text": "運炭的車往南走了一整天。太陽快下山的時候，路邊出現一排木柵，每根木頭上都刻著名字，名字旁邊又添了一行小字。回家種豆子。回家。回家。你一路念過去，念了十個。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "大門裡坐著一位矮矮壯壯的老兵，手指頭捏著一顆豆子。他看見你們，眼睛一亮，把手一翻，豆子不見了。再一翻，豆子從袖子裡掉出來，滾進土裡。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "這豆子不好。太圓了。",
+      "en": "This bean is bad. It is too round.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "從袖子掉出來的！我看見了！",
+      "en": "It fell from your sleeve! I saw it!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "袖子也不好。……我叫哈根，這裡最老的兵。十二個小的走了十個。過完夏天，大家都得走。",
+      "en": "My sleeve is bad, too. I am Hagen, the oldest soldier here. Ten men went home.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "希爾薇把塔上那面破旗攤開。哈根馬上站直，兩隻手在褲子上擦了又擦，才伸出來碰它。他摸到那道裂縫，眉頭皺了起來。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "是我們的布。風不好，怎麼撕成這樣。",
+      "en": "This is our cloth. Bad wind! Look at this hole.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "能不能請縫它的人，再補一次？",
+      "en": "Can the maker fix it again, please?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "那要找補衣服的。",
+      "en": "Then you need the mending lady.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "她叫什麼名字？",
+      "en": "What is her name?",
+      "listen": "name",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "哈根張開嘴，又閉上。他往左邊看看帳篷，往右邊看看水井，兩邊都沒有寫。「就叫補衣服的，」他說，「叫了十幾年了，她每次都有應呀。」",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "她是不是披著灰斗篷，每年冬天會出一趟遠門？",
+      "en": "Does she have a grey cloak? Does she go away every winter?",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "灰斗篷！那是另外一個。年年一月，天黑以後，她從這個門走出去。",
+      "en": "The grey cloak! That is another woman. She goes out this gate in January, after dark.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "會不會是同一個人？",
+      "en": "Are they the same woman?",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "怎麼會？一個補衣服，一個走路。",
+      "en": "No, no. One sews. One walks.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "裡面傳來三下敲鍋子的聲音。哈根的肚子也叫了一聲。「三下是湯，」他站起來，「進來吃。佛列也見過那個走路的，我們兩個吵了十幾年，剛好請你們評評理。」",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "食堂裡只有一張桌子，長得坐得下十七個人。現在大家全擠在靠爐子的那一頭。廚子多姆拿一支船槳攪湯，麵包還是切了十七片，疊得高高的，分也分不完。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "頭知道走了十個，手還不知道。",
+      "en": "My head knows ten men are gone. My hands don't know.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "沒關係！我的肚子知道多的要放哪裡。",
+      "en": "That's OK! My tummy knows what to do.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你才問起披灰斗篷的女人，三張嘴巴就一起張開了。哈根說往北走，佛列說從北邊來，哥文說根本沒有。湯匙敲得碗噹噹響。你只好拿出手札，請他們一個說完，再換一個。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "三個人的說法",
+      "text": "【哈根，天剛黑的那一班】\n去年一月八日，那天我過生日，不會記錯。天剛黑，有個女人披著灰斗篷，從大門走出去，往北走。我喊她，風太大，她沒有聽見。每年冬天都有這麼一次。她從裡面出去，當然是我們裡面的人。長什麼樣子？看不清楚。燈不好。\n\n【佛列，半夜到天亮的那一班】\n他說反了，她是外面的人。去年一月十一日，雪剛停，天還沒全亮，她從北邊走過來，靴子裡都是雪。我問她叫什麼名字，她笑一笑，指指我袖子上快要掉的釦子。我低頭看釦子，再抬起頭，她已經進來了。大概是來借火的吧。\n\n【哥文，大白天的那一班】\n哪有什麼女人？我從早上站到太陽下山，站了三十年。賣鍋子的來過，羊來過，鵝也來過一次。披灰斗篷的女人，一個也沒有。",
+      "questions": [
+        {
+          "id": "ch-g3-never-out-p01-1",
+          "level": "retrieve",
+          "prompt": "佛列看見那個女人的時候，她正在做什麼？",
+          "choices": [
+            "披著斗篷往北走",
+            "向他借一盞燈",
+            "從北邊走過來",
+            "在幫他縫釦子"
+          ],
+          "answer": 2,
+          "explanation": "佛列說：「她從北邊走過來，靴子裡都是雪。」她指了指釦子，可是沒有在那裡縫。"
+        },
+        {
+          "id": "ch-g3-never-out-p01-2",
+          "level": "infer",
+          "prompt": "三個人都沒有騙人，說的話為什麼差這麼多？",
+          "choices": [
+            "他們站的是不同的大門",
+            "他們站崗的時候不一樣",
+            "有人把別的地方記成這裡",
+            "他們看見三個不同的女人"
+          ],
+          "answer": 1,
+          "explanation": "哈根站天剛黑的時候，佛列站半夜到天亮，哥文站大白天。每個人只看得見自己那一班的事。"
+        },
+        {
+          "id": "ch-g3-never-out-p01-3",
+          "level": "infer",
+          "prompt": "把哈根和佛列記得的日子排在一起，去年一月，那個女人是怎麼走的？",
+          "choices": [
+            "八日晚上出去，十一日清早回來",
+            "八日清早出去，當天晚上回來",
+            "十一日清早出去，沒有再回來",
+            "八日晚上回來，十一日又出去"
+          ],
+          "answer": 0,
+          "explanation": "哈根看見她「一月八日」天剛黑出去，佛列看見她「一月十一日」天沒全亮回來。一個看見開頭，一個看見結尾。"
+        },
+        {
+          "id": "ch-g3-never-out-p01-4",
+          "level": "interpret",
+          "prompt": "佛列問她叫什麼名字，她沒有回答，只指了指他的釦子。從這裡看，她是什麼樣的人？",
+          "choices": [
+            "膽子很小，怕被趕出去",
+            "急著進門，沒有聽見他說話",
+            "愛開玩笑，喜歡捉弄哨兵",
+            "不說自己的事，倒會留心別人"
+          ],
+          "answer": 3,
+          "explanation": "靴子裡都是雪，她先看見的，卻是別人快要掉的釦子。問到她自己，她只是笑一笑。"
+        }
+      ],
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "躲貓貓也是這樣。每個人都說沒看見，因為每個人只看自己那一邊。",
+      "en": "It is like hide-and-seek. Everybody looks at only one side.",
+      "listen": "side",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "說話的是尤安，哨站唯一的孩子。他的母親是這裡的鐵匠，手臂比哥文的腿還粗。她一句話也沒說，伸手把哥文的衣角翻過來，拿到燈底下。裡面的針腳又短又齊，全朝同一邊斜。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "看、看我的衣服做什麼？",
+      "en": "W-why are you looking at my coat?",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "testify",
+      "speaker": "gowen",
+      "prompt": "哥文抱著手，還是不肯認輸。他說了四句話，哪幾句站不住腳？",
+      "claims": [
+        {
+          "text": "天一黑，就沒有人從大門出去過。",
+          "evidence": "hagen",
+          "reply": "生日的事，他倒是不會記錯。好吧，有一個。"
+        },
+        {
+          "text": "我只管白天，太陽一下山就換別人了。"
+        },
+        {
+          "text": "天亮以前，也沒有人從北邊回來過。",
+          "evidence": "fred",
+          "reply": "靴子裡都是雪……這種事，佛列編不出來。"
+        },
+        {
+          "text": "衣服破了，放進籃子，隔天自己就會好。",
+          "evidence": "coat",
+          "reply": "不、不是自己好的嗎？那是誰縫的？"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "hagen",
+          "title": "哈根的話",
+          "quote": "天剛黑，有個女人披著灰斗篷，從大門走出去，往北走。"
+        },
+        {
+          "id": "fred",
+          "title": "佛列的話",
+          "quote": "天還沒全亮，她從北邊走過來，靴子裡都是雪。"
+        },
+        {
+          "id": "coat",
+          "title": "哥文的衣角",
+          "quote": "裡面的針腳又短又齊，全朝同一邊斜。"
+        },
+        {
+          "id": "bread",
+          "title": "多姆的麵包",
+          "quote": "還是切了十七片，疊得高高的。"
+        }
+      ],
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "一月是她，平常也是她。補衣服的，就是冬天走出去的那一個。",
+      "en": "The mending lady and the walking lady are the same woman.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那她現在在哪裡？",
+      "en": "So where is she now?",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "大家你看我，我看你。佛列說，她不是跟那十個人一起走了嗎？哥文看見的。哥文說他沒有看見，他以為是哈根看見的。哈根放下湯匙，他以為是佛列看見的。",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "text": "我兒子的襪子破了好久，沒有人補。我也以為她走了。",
+      "en": "My son has a hole in his sock. I think she went home, too.",
+      "listen": "sock",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "現在就去她住的地方看一看呀！",
+      "en": "Let's go and look at her room now!",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "text": "洗衣房我前天敲過門，沒有人應。這幾天晚上，燈也沒有亮過。",
+      "en": "I knocked on her door two days ago. Nobody said a word. There is no light at night.",
+      "listen": "light",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "你從窗子往外看。隔壁洗衣房的窗子黑黑的，是沒有人住的那種黑。多姆把剩下的麵包蓋上布。誰也沒有再說話，連哈根都忘了變豆子。",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "睡吧。對了，明天天亮，別靠近旗桿。那面旗子……最近起得比我還早。",
+      "en": "Go to bed. And stay away from the flag in the morning. It gets up before me.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "你和尤安睡在哨兵屋最底下那一層。他睡不著，把一匹刻到一半的小木馬拿出來，在被子上走過來，又走過去。",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "這裡只剩我一個小孩，躲貓貓玩不成了。規矩你知道吧？",
+      "en": "I am the only child here. I can't play hide-and-seek now. Do you know the rules?",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "narration",
+      "text": "規矩有三條。第一，躲了幾個，就要找幾個，不可以數錯。第二，沒有找齊以前，不可以回去吃飯。第三，快要找到的時候，要大聲喊：「我來找你了！」躲的人才不會嚇一跳。",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "要是數錯了呢？",
+      "en": "What if you count wrong?",
+      "listen": "count",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "那就會少找一個呀。他會一直躲著，躲到大家都睡了。",
+      "en": "Then you miss one. He hides and hides, and everybody goes to bed.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "沒有人答的點名",
+      "text": "天還沒有全亮，外面有人在喊名字。\n\n「歐林。」\n\n沒有人應。\n\n「比吉。」\n\n你趴在哨兵屋的窗邊。旗桿底下一個人也沒有，繩子自己在動，把那面舊軍旗一點一點往上拉。沒有風，旗子卻撐得開開的。\n\n「塞德。高登。洛根。伍迪。」\n\n那是布的聲音，粗粗的，一抖一抖。每喊一個名字，旗角就往地上指。石板上刻著十二個圈，從前點名，一人站一個。\n\n「羅傑。丹頓。伯特。班恩。」\n\n圈圈都是空的。\n\n「佛列。」\n\n「……有。」佛列抱著枕頭站在門口。\n\n「哥文。」\n\n「有！」哥文從被子裡喊，喊得比誰都大聲，人沒有出來。\n\n旗子等了一會兒。\n\n「歐林。」它又從頭開始。\n\n喊到第三遍，旗桿動了。它把自己從土裡拔起來，一跳一跳，跳過院子。它掀開空帳篷，掀開水桶的蓋子，都沒有人。布上的紅顏色一塊一塊褪下去，只剩幾條墨線。它喊得越來越急，字也越來越少，到後來只剩下一個字：\n\n「人。人。人。」\n\n「前幾天還只是喊。」哈根小聲說，「我跟它說過了，他們都回家了。它聽不進去。那面旗子……」\n\n他本來要說旗子不好。這一次，他沒有說。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "旗桿轉過來，對準了哨兵屋的門。希爾薇把你和尤安推到牆後面，自己舉著盾牌站到門口。佛列也來了，枕頭還抱在懷裡，忘了放下。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "它找不到人，快要連自己是誰都忘了。把它的名字叫回來！",
+      "en": "It can't find its men. It is forgetting its own name. Call it back!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "battle",
+      "foe": "torn-banner",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "紅顏色回來了，從布的正中間往外，一圈一圈暈開。旗桿自己跳回原來的洞裡，站好。它累了，旗角垂得很低，低到你第一次看得見上面的補丁。大大小小，十幾塊。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "prompt": "你湊過去看。補丁的針腳又短又齊，全朝同一邊斜。除了哥文的衣角，你還在哪裡見過？",
+      "options": [
+        {
+          "text": "風鈴哨塔，奧登長褲的膝蓋",
+          "next": "c06b"
+        },
+        {
+          "text": "風鈴哨塔，老奶奶收著的舊床單",
+          "next": "c06a"
+        },
+        {
+          "text": "風鈴哨塔，安塞裝乾餅的袋子",
+          "next": "c06c"
+        }
+      ]
+    },
+    "c06b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那兩塊補丁縫得歪歪扭扭，是奧登自己補的。再找找，誰拿過補好的洞給你看？",
+      "en": "No. Auden fixed those himself. Who showed you a hole that was gone?",
+      "next": "c06a"
+    },
+    "c06c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那個袋子是綁起來的，沒有縫！我聞得很仔細。",
+      "en": "No! He ties that bag. Nobody sewed it. I know that bag well.",
+      "next": "c06a"
+    },
+    "c06a": {
+      "type": "narration",
+      "text": "有一年春天，老奶奶掛了一條破床單。女人走了以後，洞就不見了。床單，罩袍，軍旗。你蹲在旗子底下，把三樣東西寫在同一行。針腳全是一個樣子。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "gentle",
+      "text": "他們都到家了。歐林還寄了一袋豆子來。不是不答，是太遠了，聽不見你喊。",
+      "en": "They are all home. Olin sent us beans! They are too far away. They can't hear you.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "哈根對著旗子說話，說得很慢，說了兩遍。旗子的布邊動了一下，它聽懂了。過了一會兒，它又開始點名。這一次不喊那十個，只喊還在的。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "佛列。有。哥文。有。哈根，多姆，鐵匠，都有。喊到尤安，他挺起胸膛，答得特別大聲。你以為喊完了。旗角卻又抬了起來。「補衣服的。」",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "沒有人應。旗子不急，也不再喊。旗角就那樣抬著，指著院子的西邊，一直沒有放下來。",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "她走啦。跟那十個一起走的……",
+      "en": "She is gone. She went with the ten men...",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "有誰親眼看見她上車嗎？",
+      "en": "Did anybody see her go?",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "院子裡靜悄悄的。昨天晚上問過的話，再問一遍，還是沒有人點頭。哈根抓抓光光的頭頂，忽然一拍大腿：「有簿子！走出大門的人，都要寫一行！」",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "通行簿就擺在哨兵屋的桌上，又厚又重，旁邊壓著一塊小鐵片，免得風來翻。哈根把簿子轉過來，朝著你。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "進來寫「進」，出去寫「出」。這本簿子好。人會忘記，它不會。",
+      "en": "Come in, write \"in\". Go out, write \"out\". This is a good book. It never forgets.",
+      "listen": "write",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "通行簿",
+      "text": "規矩：\n從大門進來，寫「進」，再寫從哪裡來。從大門出去，寫「出」，再寫到哪裡去。寫不出來的，先空著。\n\n【去年】\n一月十一日｜補衣服的｜進｜（空著）\n三月三十日｜補衣服的｜進｜（空著）\n\n【今年】\n（新年頭一天點過人數，裡面一共十七個人。）\n一月十一日｜補衣服的｜進｜（空著）\n三月二十六日｜補衣服的｜進｜（空著）\n六月二日｜歐林、比吉｜出｜回家種豆子\n六月九日｜塞德、高登｜出｜回家\n六月二十日｜洛根、伍迪，馬四匹｜出｜回家\n六月二十八日｜羅傑、丹頓｜出｜回家\n七月三日｜伯特、班恩｜出｜回家\n\n別人的字，一行一個樣子。補衣服的字，每一年都小小的，很整齊。只有今年三月二十六日那一行，寫得歪歪的，旁邊沾了一點乾掉的泥。\n\n再往前翻，年年都一樣：她一年寫兩次「進」，一次「出」也沒有寫過。",
+      "questions": [
+        {
+          "id": "ch-g3-never-out-p02-1",
+          "level": "retrieve",
+          "prompt": "洛根和伍迪走的那一天，還有誰一起走了？",
+          "choices": [
+            "羅傑和丹頓",
+            "補衣服的",
+            "四匹馬",
+            "歐林和比吉"
+          ],
+          "answer": 2,
+          "explanation": "六月二十日那一行寫著：「洛根、伍迪，馬四匹」。"
+        },
+        {
+          "id": "ch-g3-never-out-p02-2",
+          "level": "infer",
+          "prompt": "哪一件事最能看出，補衣服的沒有跟那十個人一起走？",
+          "choices": [
+            "她每一年都回來兩次",
+            "那十個人都寫了「回家」",
+            "她的字一向小小的",
+            "六月、七月都沒有寫到她"
+          ],
+          "answer": 3,
+          "explanation": "人是六月、七月走的，走出大門的都要寫一行「出」。那幾行從頭到尾，只有那十個人和四匹馬。"
+        },
+        {
+          "id": "ch-g3-never-out-p02-3",
+          "level": "infer",
+          "prompt": "年初點過十七個人。照這本簿子，現在裡面還有幾個人？",
+          "choices": [
+            "七個",
+            "六個",
+            "五個",
+            "十個"
+          ],
+          "answer": 0,
+          "explanation": "十七個人裡面，六月、七月走了十個，剩下七個。補衣服的最後一行寫的是「進」，所以她也在裡面。"
+        },
+        {
+          "id": "ch-g3-never-out-p02-4",
+          "level": "infer",
+          "prompt": "今年三月二十六日那一行，和去年三月比，哪裡不一樣？",
+          "choices": [
+            "她晚了幾天，字很整齊",
+            "她早了幾天，字也歪了",
+            "她寫了是從哪裡回來",
+            "她請別人替她寫字"
+          ],
+          "answer": 1,
+          "explanation": "去年是「三月三十日」，今年是「三月二十六日」，早了四天。她的字平常很整齊，那一天卻歪歪的，還沾了泥。"
+        }
+      ],
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "三月二十六日。可是今年春天，塔上的人沒有等到她。",
+      "en": "She came back in March. But she never came to the tower.",
+      "listen": "tower",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "fred",
+      "expr": "sad",
+      "text": "那天是我的班。我只管叫她寫，沒有看她寫了什麼。",
+      "en": "I was at the gate that day. I didn't read it.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "桌子前面的牆上，釘著撤哨的命令。紙很新，蓋著一個大大的印。哈根一直沒有往那邊看，現在他把它拿了下來，放在通行簿旁邊。",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "撤哨的命令",
+      "text": "給東境哨站：\n\n一、夏天結束以前，全部撤回。\n\n二、人先走，馬再走，東西最後走。鍋子可以不要，人不可以不要。\n\n三、一次走兩個，路上彼此看著。誰走不動，就停下來等他。\n\n四、最後一天，要點名。名冊上沒有寫的人，只要在這裡喝過湯、睡過覺，也算。\n\n五、點到了，要聽見他自己答。別人替他答的，不算。\n\n六、少了一個，不准關門。去找。\n\n七、找到了，寫信告訴我。找不到，也寫信告訴我。\n\n　　　　　　　　　羅德\n\n最下面是哈根用炭筆寫的小字，寫了又塗，塗了又寫：\n走了十個人，四匹馬。\n鍋子是多姆的，他不肯不要。\n第四條，我算好了。佛列，哥文，多姆，鐵匠，尤安，還有我。一共六個。",
+      "glossary": [
+        {
+          "word": "名冊",
+          "meaning": "把名字一個一個寫下來的本子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ch-g3-never-out-p03-1",
+          "level": "infer",
+          "prompt": "多姆是煮飯的，名冊上沒有他的名字。最後一天點名，要不要算他？",
+          "choices": [
+            "不用，他不是哨兵",
+            "不用，他自己會走",
+            "要，他最捨不得鍋子",
+            "要，他在這裡喝過湯"
+          ],
+          "answer": 3,
+          "explanation": "第四條寫著：「名冊上沒有寫的人，只要在這裡喝過湯、睡過覺，也算。」"
+        },
+        {
+          "id": "ch-g3-never-out-p03-2",
+          "level": "infer",
+          "prompt": "點到一個名字，沒有人應，旁邊的人替他喊了一聲「有」。照命令，接下來該怎麼做？",
+          "choices": [
+            "記下來，當作他在",
+            "不算數，要去把人找出來",
+            "算他一半，明天再點一次",
+            "先把門關好，再寫信"
+          ],
+          "answer": 1,
+          "explanation": "第五條說「別人替他答的，不算」，第六條說「少了一個，不准關門。去找」。"
+        },
+        {
+          "id": "ch-g3-never-out-p03-3",
+          "level": "retrieve",
+          "prompt": "命令上說，找不到人的時候要怎麼辦？",
+          "choices": [
+            "寫信告訴羅德",
+            "關上門，先離開",
+            "把名字塗掉",
+            "再切一片麵包"
+          ],
+          "answer": 0,
+          "explanation": "第七條寫著：「找不到，也寫信告訴我。」"
+        },
+        {
+          "id": "ch-g3-never-out-p03-4",
+          "level": "interpret",
+          "prompt": "「鍋子可以不要，人不可以不要。」寫命令的人，最放在心上的是什麼？",
+          "choices": [
+            "東西越少，走得越快",
+            "哨站的東西都舊了",
+            "一個人也不能丟下",
+            "馬和人要分開走"
+          ],
+          "answer": 2,
+          "explanation": "命令裡好幾條都在講怎麼點人、等人、找人。鍋子丟了沒關係，少了一個人，連門都不准關。"
+        }
+      ],
+      "next": "d06"
+    },
+    "d06": {
+      "type": "choice",
+      "prompt": "簿子上算出來七個，哈根算出來六個。少算的是誰？",
+      "options": [
+        {
+          "text": "尤安，他還是孩子",
+          "next": "d07b"
+        },
+        {
+          "text": "多姆，他只管煮湯",
+          "next": "d07c"
+        },
+        {
+          "text": "補衣服的",
+          "next": "d07a"
+        }
+      ]
+    },
+    "d07b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "有有有，尤安我算了。他吃得比我還多。",
+      "en": "No, I counted Euan. He eats more than me.",
+      "next": "d07a"
+    },
+    "d07c": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "多姆我算了。你看，寫在第三個。",
+      "en": "No, I counted Dom. Look, he is number three.",
+      "next": "d07a"
+    },
+    "d07a": {
+      "type": "narration",
+      "text": "哈根拿著炭筆，在自己的小字旁邊停了很久。她在這裡喝過湯，也在這裡睡過覺，十六年了。他一個一個寫下來的時候，一次也沒有寫到她。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "門口有人清清喉嚨。多姆站在那裡，手上拿著一個空碗。「洗衣房門口這個碗，」他說，「我每天晚上放一碗湯，放慣了，早上來收。每天都是空的。到底是誰喝的？」",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "渡、渡鴉吧？",
+      "en": "M-maybe the raven?",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "渡鴉不喝湯。牠連喝水都要挑杯子。",
+      "en": "The raven doesn't like soup.",
+      "listen": "soup",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "expr": "sad",
+      "text": "我敲過門的。沒有人應，我就走了。……我只敲了一次。",
+      "en": "I knocked. I heard nothing, so I left. I knocked only one time.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "院子裡，旗角還抬著，指著西邊。西邊有兩間屋子。一間是食堂，昨天晚上大家都在裡面。另外一間，窗子黑黑的。",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "euan",
+      "expr": "sad",
+      "text": "數錯了。少找了一個。",
+      "en": "We counted wrong. We missed one.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "choice",
+      "prompt": "洗衣房的門就在前面。要怎麼進去？",
+      "options": [
+        {
+          "text": "敲門，大聲喊「我來找妳了」，等她答應",
+          "next": "d15a"
+        },
+        {
+          "text": "請尤安的母親先進去，看看她方不方便",
+          "next": "d15b"
+        }
+      ]
+    },
+    "d15a": {
+      "type": "narration",
+      "text": "你敲了三下，照著尤安的規矩，大聲喊：「我來找妳了！」然後把耳朵貼在門上，等。等了好一會兒，裡面傳來一個很小的聲音，小得站在院子裡一定聽不見：「請進。」",
+      "next": "e01"
+    },
+    "d15b": {
+      "type": "narration",
+      "text": "尤安的母親放輕腳步，先推開一條縫，側著身子進去。過了一會兒，門從裡面拉開了，她站在門邊，眼睛紅紅的，向大家招招手：「在。她在。」",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "洗衣房裡到處都是衣服，摺好的，沒摺的，疊得比你還高。衣服中間坐著一個女人，灰斗篷掛在椅背上，前面的頭髮白了一撮。她的左腳擱在小凳子上，裹著厚厚的布。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "等一下，只剩兩針。",
+      "en": "One moment, please. Two more stitches.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "她真的又縫了兩針，打好結，剪斷線，把那件罩袍的釦子一顆一顆扣好，才抬起頭來。門口擠滿了臉，有一張還是龍的。她愣住了，伸手去摸自己的頭髮，想把它弄整齊。",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "是……要補衣服嗎？籃子放門口就好。",
+      "en": "Do you need mending? Just leave it by the door.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "gentle",
+      "text": "不補。我們來找妳。",
+      "en": "No. We came to find you.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "兩針和一個空碗",
+      "text": "「找我？」她又問了一次，怕自己聽錯。\n\n三月底，雪化了。她跟往年一樣，天黑以後往北邊走。走到小溪邊，石頭上還有一層薄薄的冰。她滑了一跤，左腳扭到了，一步也踩不下去。\n\n「我找了一根樹枝，慢慢走回來。走到天亮。」\n\n她在簿子上寫了「進」，回到這裡，把腳裹好，想著過幾天就會好。過了幾天，她站起來替佛列送衣服，腳又腫了，比麵包還大。好一點，走一走，又腫起來。\n\n「後來連門口的籃子也拿不動，燈油又放在外面的架子上。白天看得見的時候，我就多縫幾件。」\n\n「妳怎麼不叫我們？」佛列問。\n\n「叫過的。」她說得很小聲，倒像是她不對，「那天院子裡在綁車子，大家喊來喊去，要回家了，好高興。後來車輪轉起來，就更聽不見了。」\n\n「前天我敲門。」尤安的母親說。\n\n「我說了請進。」\n\n尤安的母親把臉轉開。打鐵的人，耳朵都不太好，全哨站都知道，她自己也知道。\n\n「沒關係。」女人趕快說，「每天晚上都有湯。我就想，大概還有人記得我在這裡。」\n\n多姆低頭看著手上那個空碗。他一直以為，自己只是手比頭還慢。",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "你把她說的話和通行簿上的日子，寫在同一頁上。今年的事，是怎麼一件一件接起來的？",
+      "hint": "從今年一月排到今天",
+      "items": [
+        "從塔上走了一天多回來，寫下「進」",
+        "走到小溪邊，滑了一跤",
+        "字寫得歪歪的，又寫下一個「進」",
+        "車輪一直轉，沒有人聽見她喊",
+        "有人敲門，她在裡面說請進"
+      ],
+      "explanation": "一月她去綁風鈴，三月要去剪，半路扭傷了腳，只好折回來，所以那一行沾了泥。十個人是六月、七月才走的，敲門是前天的事。每一件都有人看見一點點，只是沒有人把它們接起來。",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "沒有人說話。哈根低下頭，看著自己的胸口。一顆，兩顆，三顆，銅釦子一排站得整整齊齊，每一顆的線都和衣服一個顏色。十六年，他沒有掉過一顆。他一直以為是釦子好。",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "佛列去把門口的籃子搬了進來。哥文跑出去，又跑回來，把一整罐燈油放在她伸手就拿得到的地方，放好了，又往前推了一點點。",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "妳的腳會好嗎？",
+      "en": "Will your foot get better?",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "不亂走就會好。我就是忍不住，老是要走。",
+      "en": "Yes, but I must rest. I just can't sit still.",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "narration",
+      "text": "希爾薇把那面破旗放在她的膝蓋上。她一摸就知道了，這是塔上的旗子。她的手指停在裂縫上，沒有抬頭。「今年春天，」她問，「那只鈴……還綁著嗎？」",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "choice",
+      "prompt": "還綁著。要告訴她的事另外還有兩件，你想先說哪一件？",
+      "options": [
+        {
+          "text": "奧登每天都燒著水，還請我們帶了茶葉來",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "told-tea"
+            }
+          ]
+        },
+        {
+          "text": "有一隻小獅鷲，每天傍晚都在等第十一響",
+          "next": "f11",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "told-griffin"
+            }
+          ]
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "text": "你把那一小包茶葉放在她手上。她打開紙包，聞了一下，又聞了一下，馬上把紙摺回去，怕香味跑掉。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "他還是沒有問我為什麼？",
+      "en": "He still didn't ask me why?",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "沒有。他只說，水一直都燒著。",
+      "en": "No. He just said, \"The water is always hot.\"",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "narration",
+      "text": "她用兩隻手捧著那包茶葉，跟捧著一個杯子一樣。過了很久，你才把另一件事說給她聽：大石頭上有一隻小獅鷲，聽見第十一響，牠才會跳。",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "line",
+      "speaker": "mender",
+      "expr": "sad",
+      "text": "牠等到現在？……我不知道。我真的不知道。",
+      "en": "It is still waiting? I didn't know. I really didn't know.",
+      "next": "g01"
+    },
+    "f11": {
+      "type": "narration",
+      "text": "你說了小獅鷲的事。牠每天傍晚走上大石頭，張開翅膀，聽見三聲，等不到第四聲，再自己走下來。她手上的針停住了。",
+      "next": "f12"
+    },
+    "f12": {
+      "type": "line",
+      "speaker": "mender",
+      "expr": "sad",
+      "text": "牠不能飛，是因為我？",
+      "en": "It can't fly because of me?",
+      "next": "f13"
+    },
+    "f13": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "塔上沒有人怪您。奧登每天都燒著水，還請我們帶茶葉來。",
+      "en": "Nobody is angry. Auden makes hot water every day. He sent you this tea.",
+      "next": "f14"
+    },
+    "f14": {
+      "type": "narration",
+      "text": "她接過茶葉，先看看那包茶，再看看窗子。她的窗子朝東，外面是一大片白白的霧。她把茶葉收進最裡面的口袋，拍了拍，然後彎下腰，去找另一隻靴子。",
+      "next": "g01"
+    },
+    "g01": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "我得去一趟。剪刀呢？針線也要帶。塔底下那條床單，今年破了沒有？",
+      "en": "I must go there. Where are my scissors? And that old sheet. Is there a hole this year?",
+      "listen": "scissors",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "破了！破了好大一個洞！大家都說要等妳！",
+      "en": "Yes! A very big hole! Everybody is waiting for you!",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "narration",
+      "text": "她第一次笑了。笑得很快，馬上又收起來，去數籃子裡的線夠不夠。哈根已經走到院子裡，大聲叫佛列去搬最軟的稻草，叫哥文去看車輪，叫得整個哨站都是他的聲音。",
+      "next": "h01"
+    },
+    "h01": {
+      "type": "narration",
+      "text": "第二天一早，驢車停在大門口。車上鋪了厚厚的稻草，稻草上又鋪了三件罩袍，哈根的，佛列的，哥文的。女人坐在上面，左腳底下還墊了多姆的麵粉袋。旗子站得直直的。",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "她自己答的",
+      "text": "旗子開始點名了。\n\n「佛列。」\n\n「有。」\n\n「哥文。」\n\n「有。」天已經很亮了，他答得很神氣。\n\n「哈根。多姆。鐵匠。尤安。」\n\n有，有，有，有。\n\n旗子停了一下。旗角抬起來，這一次不必指得很遠，她就坐在前面。\n\n「補衣服的。」\n\n女人看看左邊，看看右邊。佛列的嘴巴動了一下，趕快用手蓋住。第五條寫得清清楚楚，別人替她答的，不算。大家都不出聲，連驢子也不嚼了。\n\n「……有。」\n\n很小的一聲。旗子沒有動。\n\n尤安的母親把手放在耳朵後面，往前走了一步。\n\n女人把背挺直，深深吸了一口氣。\n\n「有！」\n\n旗角一下子揚起來，啪的一聲，打在哈根的帽子上。帽子飛出去，裡面掉下來三顆豆子。\n\n「在帽子裡！」幼龍大叫，「原來都在帽子裡！」\n\n哈根的臉紅得跟旗子一樣。十個人回家以後，院子裡還是第一次有這麼多人一起笑。",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "narration",
+      "text": "笑完了，哈根抱著通行簿走過來，翻到今天，把炭筆遞給她。她接過去，一筆一筆寫好日子，寫好「補衣服的」。寫到第三格，她的手不動了。",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "以前每一次，您都沒有寫「出」。",
+      "en": "You never wrote \"out\" before.",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "寫「出」，後面要寫到哪裡去。他們每個人都寫「回家」。",
+      "en": "After \"out\", you write where you go. They all wrote \"home\".",
+      "listen": "home",
+      "next": "h05"
+    },
+    "h05": {
+      "type": "line",
+      "speaker": "mender",
+      "expr": "sad",
+      "text": "我怕我一寫出去，後面又空著……你們就不讓我進來了。",
+      "en": "I write \"out\". Then I write nothing. Can I still come back? I was afraid.",
+      "next": "h06"
+    },
+    "h06": {
+      "type": "narration",
+      "text": "哈根的鬍子抖了一下。他要說話，說簿子不好，格子不好，筆不好，結果一樣也沒有說出來。最後是多姆把頭伸過來，指著那一格。",
+      "next": "h07"
+    },
+    "h07": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "這還不簡單。妳就寫：「出去一下，回來喝湯。」",
+      "en": "That is easy. Write this: \"I am going out. I will be back for soup.\"",
+      "listen": "back",
+      "next": "h08"
+    },
+    "h08": {
+      "type": "narration",
+      "text": "她看著多姆，看了好一會兒，低下頭，照著寫了。十六年，第一個「出」。後面那一格小小的，八個字擠得滿滿的，一點空白也沒有留下。",
+      "next": "h09"
+    },
+    "h09": {
+      "type": "narration",
+      "text": "車子就要動了。哥文忽然指著南邊。天邊有一長條雲，又低又黑，從這一頭排到那一頭，正往這裡過來。哈根摸摸自己的膝蓋，這一次怪的是膝蓋。",
+      "next": "h10"
+    },
+    "h10": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "膝蓋不好，痛得這麼厲害。大風暴明天就到。往北走，趕在它前面，進石頭塔裡躲！",
+      "en": "My bad knee! A big storm comes tomorrow. We go north. The stone tower is safe.",
+      "listen": "storm",
+      "next": "h11"
+    },
+    "h11": {
+      "type": "branch",
+      "if": {
+        "flag": "told-tea"
+      },
+      "then": "z01",
+      "else": "z02"
     },
     "z01": {
       "type": "ending",
-      "endingId": "passbook-opened",
-      "title": "翻開通行簿",
+      "endingId": "tea-first",
+      "title": "水一直燒著",
       "rewards": [
         {
           "kind": "coins",
-          "amount": 10
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "proof-slip"
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "griffin-first",
+      "title": "少算的那一個",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "proof-slip"
         }
       ]
     }

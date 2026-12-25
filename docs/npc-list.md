@@ -3241,3 +3241,15 @@
 | `long-table`、`long-table-west` | 客棧的長桌 | `table-bread`、`table` | 坐得下三十人的長木桌，東頭有碗，西頭空著；共 4 格寬 |
 | `map-cabinet` | 上了鎖的櫃子 | `shelf` | 深色木櫃，小銅鎖，門縫露出一角撕破的厚紙；1 格，高約 1.8 公尺 |
 | （地面） | 麥田 | 草地 | 目前沒有麥田材質，繫船樁周圍暫時是草地；需要一種成熟麥子的地面 |
+
+### 補衣服的女人 `ribbon-woman`
+
+（地圖上借用 `woman`）就是第 6 節「綁布條的女人」，設定圖畫同一個人。東境哨站的人這樣叫她，沒有人記得問過她的名字。四十歲，女，1.67 公尺。
+
+- 臉與髮：瘦，眼睛底下有一點黑；深褐色頭髮在腦後挽起來，額前一撮早白
+- 衣著：灰斗篷（在屋裡掛在椅背上）；洗到發軟的灰綠長裙，袖口別著兩根針；左腳踝裹著厚布，擱在小凳子上
+- 隨身物：針線籃、一把用布包著的小剪刀
+- 姿態與脾氣：手不停，話少，聲音很小；先看見別人掉了釦子，才想到自己
+- 立繪：neutral、smile、sad
+- 地圖：洗衣房裡，坐在衣服堆中間縫東西。輪廓是灰色的一小團，額前一點白
+- 外觀：`a quiet medieval seamstress of forty, thin, faint dark circles under her eyes, dark brown hair pinned up with one early-white lock at the front, soft worn grey-green long dress with two needles pinned to the cuff, left ankle wrapped in thick cloth and resting on a small stool, sewing a button on a tabard, piles of folded clothes around her, storybook style`
