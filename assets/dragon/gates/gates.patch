@@ -1,0 +1,319 @@
+diff --git a/scripts/list-content.ts b/scripts/list-content.ts
+index 10a8162..36c6acd 100644
+--- a/scripts/list-content.ts
++++ b/scripts/list-content.ts
+@@ -16,15 +16,29 @@ export const bankIndex = (): string => {
+   const files = readdirSync(`${root}/data/questions`).filter((f) => f.endsWith('.json')).sort();
+   return `/** 自動產生，請勿手改：bun run content */\n${files.map((f, i) => `import bank${i} from '../../data/questions/${f}';\n`).join('')}export const files: readonly unknown[] = [${files.map((_, i) => `bank${i}`).join(', ')}];\n`;
+ };
+-interface Loose { status?: string; chapterId?: string; questId?: string; taleId?: string; region?: string; stop?: number; title?: string; note?: string; zone?: string; id?: string; story?: string; grade?: number }
++interface Loose { home?: boolean; thread?: string; act?: number; nodes?: Record<string, { type: string; endingId?: string }>; status?: string; chapterId?: string; questId?: string; taleId?: string; region?: string; stop?: number; title?: string; note?: string; zone?: string; id?: string; story?: string; grade?: number }
+ const jsons = (dir: string): Loose[] => readdirSync(`${root}/${dir}`).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).sort().map((f) => JSON.parse(readFileSync(`${root}/${dir}/${f}`, 'utf-8')) as Loose);
+ /** 目錄：一開始就要知道的章名與支線所在地。內文等走到那一區才下載（docs/packs.md） */
+ export const catalogIndex = (): string => {
+   const row = (o: object) => `  ${JSON.stringify(o)},\n`;
+-  const chapters = jsons('src/content/story').filter((s) => s.status === 'published').map((s) => row({ id: s.chapterId, title: s.title })).join('');
+-  const quests = jsons('src/content/quests').filter((q) => q.status === 'published').map((q) => row({ id: q.questId, zone: q.zone })).join('');
++  const stories = jsons('src/content/story').filter((s) => s.status === 'published');
++  const live = jsons('src/content/quests').filter((q) => q.status === 'published');
++  // 僅列出完整的五幕，不把劇本文字或未開放的地點打進首包。
++  const lamps = jsons('src/content/maps').map((z) => {
++    const first = stories.find((s) => s.chapterId === z.story);
++    if (!first || z.home) return '';
++    const rest = live.filter((q) => q.zone === z.id && q.thread === 'main').sort((a, b) => a.act! - b.act!);
++    if (rest.length !== 4 || rest.some((q, i) => q.act !== i + 2 || q.grade !== z.grade)) return '';
++    const acts = [first, ...rest].map((a) => ({
++      id: a.chapterId ?? a.questId,
++      endings: Object.values(a.nodes ?? {}).filter((n) => n.type === 'ending').map((n) => n.endingId),
++    }));
++    return row({ grade: z.grade, zone: z.id, acts });
++  }).join('');
++  const chapters = stories.map((s) => row({ id: s.chapterId, title: s.title })).join('');
++  const quests = live.map((q) => row({ id: q.questId, zone: q.zone })).join('');
+   const tales = jsons('src/content/roads').filter((t) => t.status === 'published').map((t) => row({ id: t.taleId, title: t.title, region: t.region, stop: t.stop, grade: t.grade, note: t.note })).join('');
+-  return `/** 自動產生，請勿手改：bun run content */\nexport const chapters: readonly { id: string; title: string }[] = [\n${chapters}];\nexport const questZones: readonly { id: string; zone: string }[] = [\n${quests}];\n/** 長路上的路邊故事：在哪一條路的第幾個路口 */\nexport const roadTales: readonly { id: string; title: string; region: string; stop: number; grade: number; note: string }[] = [\n${tales}];\n`;
++  return `/** 自動產生，請勿手改：bun run content */\nexport const lamps: readonly { grade: number; zone: string; acts: { id: string; endings: string[] }[] }[] = [\n${lamps}];\nexport const chapters: readonly { id: string; title: string }[] = [\n${chapters}];\nexport const questZones: readonly { id: string; zone: string }[] = [\n${quests}];\n/** 長路上的路邊故事：在哪一條路的第幾個路口 */\nexport const roadTales: readonly { id: string; title: string; region: string; stop: number; grade: number; note: string }[] = [\n${tales}];\n`;
+ };
+ /** 分包：每個地區一包（主線＋支線），每個年級一包（題庫＋書庫） */
+ export const packsOf = (): Record<string, Pack> => {
+diff --git a/src/content/catalog.ts b/src/content/catalog.ts
+index 37b4728..c8fdd05 100644
+--- a/src/content/catalog.ts
++++ b/src/content/catalog.ts
+@@ -1,4 +1,12 @@
+ /** 自動產生，請勿手改：bun run content */
++export const lamps: readonly { grade: number; zone: string; acts: { id: string; endings: string[] }[] }[] = [
++  {"grade":3,"zone":"crossroads-inn","acts":[{"id":"ch-g3-missing-sign","endings":["sixth-sign","sign-by-window"]},{"id":"m3-sign-gone","endings":["harold-own-words","cup-on-table"]},{"id":"m3-singing-road","endings":["road-ribbons","road-sung"]},{"id":"m3-eighteen-letters","endings":["fourteen-cards","note-on-row-six"]},{"id":"m3-what-to-write","endings":["board-left-blank","board-with-river","someone-lives-there"]}]},
++  {"grade":3,"zone":"millstone","acts":[{"id":"ch-g3-millstone-wall","endings":["seventy-six","fourth-count"]},{"id":"m3-line-46","endings":["read-aloud","mill-folk"]},{"id":"m3-black-white","endings":["white-grains","ask-first"]},{"id":"m3-growing-granary","endings":["cat-bucket","long-table"]},{"id":"m3-rider-north","endings":["question-north","empty-stool"]}]},
++  {"grade":5,"zone":"sealed-library","acts":[{"id":"ch-g5-missing-word","endings":["held-lamp","waste-basket"]},{"id":"m5-give-back-my-words","endings":["slips-go-home","book-of-doubts"]},{"id":"m5-thirty-seventh","endings":["third-paper","her-own-reply"]},{"id":"m5-not-one-wrong","endings":["open-page","ladder-first"]},{"id":"m5-airing-day","endings":["two-doors-open","key-outside"]}]},
++  {"grade":5,"zone":"silent-granary","acts":[{"id":"ch-g5-silent-granary","endings":["five-cuts","cold-soup"]},{"id":"m5-snowbound","endings":["knots","ladle"]},{"id":"m5-average-sixteen","endings":["forty-lines","two-lines"]},{"id":"m5-looks-full","endings":["said-it-himself","stepped-inside"]},{"id":"m5-count-together","endings":["a-line-for-kober","open-letter"]}]},
++  {"grade":3,"zone":"three-lamps-harbor","acts":[{"id":"ch-g3-harbor-bowl","endings":["lamp-at-door","dinner-at-pier"]},{"id":"m3-ship-that-waits","endings":["seasick-note","one-word-reply"]},{"id":"m3-blank-column","endings":["tags-on-quay","tags-in-box"]},{"id":"m3-fourth-post","endings":["lamps-raised","lamps-lowered"]},{"id":"m3-sixteen-years-late","endings":["saved-bed","borrowed-lamp"]}]},
++  {"grade":5,"zone":"thunder-cliff","acts":[{"id":"ch-g5-cliff-line","endings":["empty-box","eleventh-slip"]},{"id":"m5-eight-bells","endings":["wind-at-the-door","half-wrapped-bell"]},{"id":"m5-unlit-hill","endings":["two-cheeses","the-back-of-the-letter"]},{"id":"m5-back-of-the-slip","endings":["side-by-side","turned-over"]},{"id":"m5-our-own-lamp","endings":["empty-pens","one-more-lamb"]}]},
++];
+ export const chapters: readonly { id: string; title: string }[] = [
+   {"id":"ch-g0-last-line","title":"最後一行"},
+   {"id":"ch-g3-harbor-bowl","title":"第五只碗"},
+diff --git a/src/engine/growth.ts b/src/engine/growth.ts
+index bf551b0..e1bdb2a 100644
+--- a/src/engine/growth.ts
++++ b/src/engine/growth.ts
+@@ -1,4 +1,5 @@
+ /** 幼龍成長：等級、進化條件（SPEC §2.2）。公式的單一來源，純函式 */
++import { lamps } from '../content/catalog.ts';
+ import type { DragonStage, Heartstones, SaveData, Subject } from '../save/types.ts';
+
+ /** 除數越小升得越快；20 約為每天 20 題、6 天升到 10 級（待試玩校準） */
+@@ -27,13 +28,24 @@ export const RULES: Partial<Record<DragonStage, { level: number; /** 要吃下
+   ancient: { level: 80, hearts: 5, lights: 5, bond: 100 },
+ };
+
++/** 每地一盞。依已完結的主線回推，不依賴當下是否已下載該地區。 */
++export function lightsOf({ player, progress }: SaveData): number {
++  const own = lamps.filter((l) => l.grade === player.grade);
++  const lit = own.filter((l) => l.acts.every(({ id, endings }) => {
++    const ending = progress.story[id]?.ending;
++    return !!ending && endings.includes(ending);
++  })).length;
++  const old = progress.lampBase;
++  return Math.min(5, Math.max(lit, old?.grade === player.grade ? old.count : 0));
++}
++
+ /** 下一階段與每項條件的進度；已是古龍時為 null */
+ export function nextStage(save: SaveData): { stage: DragonStage; needs: Need[]; ready: boolean } | null {
+   const stage = STAGES[STAGES.indexOf(save.dragon.stage) + 1], rule = stage && RULES[stage];
+   if (!stage || !rule) return null;
+   const needs: Need[] = [{ label: '等級', have: levelOf(save.dragon.xp), want: rule.level, ok: false },
+     { label: rule.hearts > 1 ? '不同的心石' : '心石', have: kindsOf(save.dragon.hearts), want: rule.hearts, ok: false }];
+-  if (rule.lights) needs.push({ label: '點亮的燈塔', have: save.progress.lighthouses, want: rule.lights, ok: false });
++  if (rule.lights) needs.push({ label: '點亮的燈塔', have: lightsOf(save), want: rule.lights, ok: false });
+   if (rule.bond) needs.push({ label: '親密', have: Math.floor(save.dragon.needs.bond), want: rule.bond, ok: false });
+   for (const n of needs) n.ok = n.have >= n.want;
+   return { stage, needs, ready: needs.every((n) => n.ok) };
+diff --git a/src/save/actions.ts b/src/save/actions.ts
+index 2ea8880..2620d5d 100644
+--- a/src/save/actions.ts
++++ b/src/save/actions.ts
+@@ -11,7 +11,7 @@ import { awakened, breathOf, BREATHS, idlest, LOOKS, type Breath } from '../engi
+ import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } from '../engine/dragon.ts';
+ import { doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
+ import { cursed, FORGE, forgeable, perksOf } from '../engine/gear.ts';
+-import { levelOf, nextStage } from '../engine/growth.ts';
++import { levelOf, lightsOf, nextStage } from '../engine/growth.ts';
+ import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
+ import { ROOMS, type DragonStage, type RoomSlug, type SaveData, type Subject, type Subtitle, type TextSize, type TimeMode } from './types.ts';
+
+@@ -162,6 +162,8 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+       if (!q || (q.word !== undefined) !== (action.type === 'dictate')) return refuse('unknown');
+       dragon.sleeping = false; // 要出門就會醒來
+       const right = action.type === 'dictate' ? spelled(action.text) === spelled(q.word!) : action.choice === q.answer, times = progress.seen[action.id] ?? 0, missed = progress.wrongBook.indexOf(action.id);
++      // 舊檔可能已達標卻還沒記下氣息。先保留已開的門，免得第一題答錯就收回。
++      dragon.breaths = awakened(save);
+       progress.subjects[q.subject] = applyAnswer(progress.subjects[q.subject], right, q.difficulty, { wrongBookRetry: missed >= 0 });
+       dragon.breaths = awakened(save);
+       let day = progress.dailyStudy.find((d) => d.date === today);
+@@ -222,6 +224,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+       // 第一次走完就移到最後面：story 的順序等於完成的先後，鎮民才會說起最近這件事（quest.ts「changedTalk」）
+       if (ending === null) delete progress.story[action.chapter];
+       progress.story[action.chapter] = { beat: beat + 1, at: null, ending: action.ending, turns };
++      progress.lighthouses = lightsOf(save);
+       if (add(progress.questsDone, action.chapter)) { gains.xp = reward.quest ? REWARD.questXp : REWARD.endingXp; gains.berries = reward.quest ? REWARD.questBerries : REWARD.endingBerries; loot(reward);
+         // 一起走完的路，希爾薇也會成長；工作線（knightXp）是另外加的
+         save.sylvie.battleXp += gains.xp;
+@@ -364,10 +367,11 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+     case 'evolve': {
+       const next = nextStage(save);
+       if (!next?.ready || action.hearts.length !== heartsFor(next.stage) || !holds(dragon.hearts, action.hearts)) return refuse('not-ready');
++      const look = formOf(action.hearts);
++      if (!look || !grownFor(look, next.stage)) return refuse('not-ready');
+       dragon.hearts = spend(dragon.hearts, action.hearts);
+       dragon.stage = gains.stage = next.stage;
+-      const look = formOf(action.hearts);
+-      if (look) { add(dragon.forms, look.id); dragon.look = look.id; }
++      add(dragon.forms, look.id); dragon.look = look.id;
+       break;
+     }
+     case 'reshape': {
+@@ -391,7 +395,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+       break;
+     }
+     case 'time': save.settings.time = action.mode; break;
+-    case 'grade': save.player.grade = action.grade; break;
++    case 'grade': save.player.grade = action.grade; progress.lighthouses = lightsOf(save); break;
+     case 'voice': save.settings.voice = action.on; break;
+     case 'encounters': save.settings.encounters = action.on; break;
+     case 'text': save.settings.text = action.size; break;
+diff --git a/src/save/schema.ts b/src/save/schema.ts
+index a444126..afbd98c 100644
+--- a/src/save/schema.ts
++++ b/src/save/schema.ts
+@@ -1,5 +1,6 @@
+ /** 存檔驗證與遷移。舊版逐版升級；讀不懂的存檔一律保留原檔、不覆寫 */
+ import { z } from 'zod';
++import { lightsOf } from '../engine/growth.ts';
+ import { BREATHS, looksFor } from '../engine/breath.ts';
+ import { defaultSave, SLOTS, SUBJECTS, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
+
+@@ -31,7 +32,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
+   progress: z.object({
+     subjects: z.object(Object.fromEntries(SUBJECTS.map((s) => [s, subject])) as unknown as Record<Subject, z.ZodType<SubjectProgress>>),
+     dailyStudy: z.array(z.object({ date: z.string(), answered: count, correct: count })),
+-    lighthouses: count,
++    lighthouses: count.default(0), lampBase: z.object({ grade, count: count.max(5) }).nullable().default(null),
+     questsDone: z.array(z.string()),
+     mapUnlocked: z.array(z.string()),
+     wrongBook: z.array(z.string()),
+@@ -93,6 +94,10 @@ export function parseSave(raw: unknown): SaveData {
+   if (data.version === 1) data = toV2(data);
+   if (data.version === 2) data = toV3(data);
+   const save = saveSchema.parse(data);
++  // 舊檔只有累計盞數，不可在切換年級後把同一批燈再送一次。
++  if (!('lampBase' in obj(data.progress)) && save.progress.lighthouses > 0)
++    save.progress.lampBase = { grade: save.player.grade, count: Math.min(5, save.progress.lighthouses) };
++  save.progress.lighthouses = lightsOf(save);
+   // 心石之前的存檔：當時記住氣息就能換的樣子，全部留給孩子
+   if (!('forms' in obj(data.dragon))) save.dragon.forms = looksFor(save).flatMap((l) => (l.id === 'silver' ? [] : [l.id]));
+   return save;
+diff --git a/src/save/types.ts b/src/save/types.ts
+index 8be38f5..d9df479 100644
+--- a/src/save/types.ts
++++ b/src/save/types.ts
+@@ -131,6 +131,8 @@ export interface SaveData {
+     /** 家長報告近 7 日 */
+     dailyStudy: { date: string; answered: number; correct: number }[];
+     lighthouses: number;
++    /** 舊版沒有地點明細，原有盞數只保留在原年級。 */
++    lampBase: { grade: number; count: number } | null;
+     questsDone: string[];
+     mapUnlocked: string[];
+     wrongBook: string[]; // 題目 id
+@@ -229,7 +231,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
+     progress: {
+       subjects,
+       dailyStudy: [],
+-      lighthouses: 0,
++      lighthouses: 0, lampBase: null,
+       questsDone: [],
+       mapUnlocked: [],
+       wrongBook: [],
+diff --git a/tests/hearts.smoke.ts b/tests/hearts.smoke.ts
+index 6321045..0fb82b1 100644
+--- a/tests/hearts.smoke.ts
++++ b/tests/hearts.smoke.ts
+@@ -2,12 +2,14 @@
+ import { describe, expect, test } from 'bun:test';
+ import { BREATH, BREATHS, LOOKS, type Breath } from '../src/engine/breath.ts';
+ import { doorOf, formOf, formsOf, guardOf, HEART_MAX, LAYERS, levelsOf, trialOf } from '../src/engine/hearts.ts';
+-import { xpAt } from '../src/engine/growth.ts';
++import { nextStage, xpAt } from '../src/engine/growth.ts';
++import { lamps } from '../src/content/catalog.ts';
++import { parseSave } from '../src/save/schema.ts';
+ import { apply, taipeiDate, type Content, type GameAction } from '../src/save/actions.ts';
+ import { settleBatch } from '../src/save/server.ts';
+ import { defaultSave, type SaveData } from '../src/save/types.ts';
+ import '../src/ui/packs-all.ts';
+-import { heartFoe, heartQuestions } from '../src/ui/content.ts';
++import { content as world, heartFoe, heartQuestions } from '../src/ui/content.ts';
+
+ const T0 = new Date('2026-12-25T04:00:00Z'), day = (n: number) => new Date(T0.getTime() + n * 86400_000);
+ const content: Content = { question: () => undefined, foe: () => undefined, ending: () => undefined, item: () => undefined, shop: () => undefined, chest: () => undefined, haggle: () => { throw new Error('沒有'); } };
+@@ -28,7 +30,7 @@ describe('smoke：心石', () => {
+   });
+   test('一路長到古龍：每次都用掉心石，樣子跟著心石走', () => {
+     let s = awake(...BREATHS);
+-    s.dragon.xp = xpAt(80); s.progress.lighthouses = 5; s.dragon.needs.bond = 100;
++    s.dragon.xp = xpAt(80); s.progress.lampBase = { grade: 3, count: 5 }; s.dragon.needs.bond = 100;
+     s.dragon.hearts = { fire: 3, wood: 2, ice: 3, wind: 2, earth: 1 };
+     const seen: string[] = [];
+     for (const hearts of [['fire'], ['ice', 'fire'], ['ice', 'wood', 'wind'], [...BREATHS]] as Breath[][]) { s = run(s, T0, { type: 'evolve', hearts }); seen.push(`${s.dragon.stage}:${s.dragon.look}`); }
+@@ -66,7 +68,7 @@ describe('edge：心石', () => {
+     expect(doorOf(full, 'fire', '2026-12-25')).toBe('full');
+   });
+   test('數量不對、重複、沒有的心石都不能進化，也不會被扣', () => {
+-    const s = awake('fire', 'ice'); s.dragon.stage = 'juvenile'; s.dragon.xp = xpAt(25); s.progress.lighthouses = 1; s.dragon.hearts = { fire: 2, ice: 1 };
++    const s = awake('fire', 'ice'); s.dragon.stage = 'juvenile'; s.dragon.xp = xpAt(25); s.progress.lampBase = { grade: 3, count: 1 }; s.dragon.hearts = { fire: 2, ice: 1 };
+     for (const hearts of [['fire'], ['fire', 'fire'], ['fire', 'wood'], []] as Breath[][]) { const r = apply(s, { type: 'evolve', hearts }, T0, content); expect([r.refused, r.save.dragon.hearts]).toEqual(['not-ready', { fire: 2, ice: 1 }]); }
+     expect(apply(s, { type: 'reshape', look: 'magma', hearts: ['fire', 'earth'] }, T0, content).refused).toBe('unknown');
+     expect(apply(s, { type: 'reshape', look: 'frost', hearts: ['fire'] }, T0, content).refused).toBe('unknown');
+@@ -84,3 +86,82 @@ describe('edge：心石', () => {
+     expect(() => settleBatch(awake('fire'), batch([{ type: 'evolve', hearts: ['gold'] }]), T0, content)).toThrow();
+   });
+ });
++
++describe('主線點燈與五門', () => {
++  const finish = (s: SaveData, a: { id: string; endings: string[] }, choice = 0) => {
++    const r = apply(s, { type: 'ending', chapter: a.id, ending: a.endings[choice]! }, T0, world);
++    expect(r.refused).toBeNull();
++    return r.save;
++  };
++  test('本級每地五幕一盞，重玩另一結局不多算，換程度後只看當級', () => {
++    let s = awake(...BREATHS);
++    const own = lamps.filter(l => l.grade === 3), other = lamps.find(l => l.grade === 5)!;
++    expect(own.map(l => l.zone)).toContain('millstone');
++    expect(own.length).toBeGreaterThanOrEqual(3);
++    s = finish(s, { id: 'ch-g0-last-line', endings: ['first-page'] });
++    const last = other.acts.at(-1)!;
++    // 只交最後一幕，切到該級也沒有燈。
++    s = finish(s, last);
++    expect(run(s, T0, { type: 'grade', grade: 5 }).progress.lighthouses).toBe(0);
++    expect(s.progress.lighthouses).toBe(0);
++    for (const a of other.acts.slice(0, -1)) s = finish(s, a);
++    expect(s.progress.lighthouses).toBe(0);
++    for (const [i, l] of own.slice(0, 3).entries()) {
++      for (const a of l.acts.slice(0, -1)) s = finish(s, a);
++      expect(s.progress.lighthouses).toBe(i);
++      s = finish(s, l.acts.at(-1)!);
++      expect(s.progress.lighthouses).toBe(i + 1);
++      s = finish(s, l.acts.at(-1)!, 1);
++      expect(s.progress.lighthouses).toBe(i + 1);
++    }
++    const { lampBase, ...old } = s.progress;
++    s = parseSave({ ...s, progress: { ...old, lighthouses: 0 } });
++    expect(s.progress.lighthouses).toBe(3);
++    s = run(s, T0, { type: 'grade', grade: 5 });
++    expect(s.progress.lighthouses).toBe(1);
++    s = run(parseSave(s), T0, { type: 'grade', grade: 3 });
++    expect(s.progress.lighthouses).toBe(3);
++    s.dragon.stage = 'juvenile'; s.dragon.xp = xpAt(80); s.dragon.needs.bond = 100;
++    s.dragon.hearts = { fire: 3, ice: 3, wood: 2, wind: 1, earth: 1 };
++    s = run(s, T0, { type: 'evolve', hearts: ['fire', 'ice'] }, { type: 'evolve', hearts: ['fire', 'ice', 'wood'] });
++    expect(s.dragon.stage).toBe('adult');
++    expect(nextStage(s)?.ready).toBe(false);
++    const blocked = apply(s, { type: 'evolve', hearts: [...BREATHS] }, T0, content);
++    expect(blocked.refused).toBe('not-ready');
++    expect(blocked.save.dragon.hearts).toEqual({ fire: 1, ice: 1, wood: 1, wind: 1, earth: 1 });
++  });
++  test('舊檔只有總數，留在原年級，不和同一地點重加。新檔不採信舊快取', () => {
++    let s = awake('fire');
++    const { lampBase, ...old } = s.progress;
++    s = parseSave({ ...s, progress: { ...old, lighthouses: 1 } });
++    expect(s.progress.lighthouses).toBe(1);
++    for (const a of lamps.find(l => l.grade === 3)!.acts) s = finish(s, a);
++    expect(s.progress.lighthouses).toBe(1);
++    expect(run(parseSave(s), T0, { type: 'grade', grade: 5 }).progress.lighthouses).toBe(0);
++    s.progress.lighthouses = 5;
++    expect(parseSave(s).progress.lighthouses).toBe(1);
++  });
++  test('舊檔剛好達標，第一題答錯不收回開過的門', () => {
++    const s = awake('ice');
++    const bank: Content = { ...content, question: () => ({ subject: 'english', answer: 0, difficulty: 1 }) };
++    const after = apply(parseSave(s), { type: 'answer', id: 'old', choice: 1 }, T0, bank);
++    expect(after.refused).toBeNull();
++    expect(doorOf(after.save, 'ice', taipeiDate(T0))).toBe('open');
++  });
++  test('五門各在第三十題達六成時記住，答錯不關門，第三層才記一次', () => {
++    let s = awake();
++    for (const b of BREATHS) {
++      const subject = BREATH[b].subject;
++      s.progress.subjects[subject] = { answered: 29, correct: 17, mastery: 40, unitsDone: [] };
++      expect(doorOf(s, b, taipeiDate(T0))).toBe('shut');
++      const bank: Content = { ...content, question: () => ({ subject, answer: 0, difficulty: 1 }) };
++      for (const choice of [0, 1]) s = apply(s, { type: 'answer', id: b + choice, choice }, T0, bank).save;
++      expect(s.dragon.breaths).toContain(b);
++      expect(doorOf(s, b, taipeiDate(T0))).toBe('open');
++      s = run(s, T0, ...down(b));
++      expect(trialOf(s, b)).toEqual({ layer: 0, won: 1, last: taipeiDate(T0) });
++      expect(s.dragon.hearts[b]).toBe(1);
++      expect(doorOf(s, b, taipeiDate(T0))).toBe('rest');
++    }
++  });
++});
