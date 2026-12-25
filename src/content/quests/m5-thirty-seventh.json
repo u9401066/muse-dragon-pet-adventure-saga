@@ -632,7 +632,7 @@
       "type": "line",
       "speaker": "ansel",
       "text": "就是這個時候。那一夜，我抄到這裡就趴下去睡著了，只剩下他一個人還醒著。",
-      "en": "It was right here. I put my head down and slept, and he was the only one still awake.",
+      "en": "It was right here. I put my head down and slept. He was the only one still awake.",
       "next": "s04"
     },
     "s04": {
@@ -749,7 +749,7 @@
       "speaker": "apprentice",
       "expr": "sad",
       "text": "是我漏了「不」……。我一看見「送派」，就以為有人要送派來。我太想收到好消息了，連「不」字都沒看見。",
-      "en": "I lost the \"not.\" I saw the word \"pie,\" and I wanted it to be good news.",
+      "en": "I lost the \"not.\" I saw the word \"pie.\" I wanted it to be good news.",
       "listen": "wanted",
       "next": "e10"
     },
