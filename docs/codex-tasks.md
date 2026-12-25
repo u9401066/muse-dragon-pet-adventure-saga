@@ -62,7 +62,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | ~~C7 戰鬥背景~~ | ✅ 12 張已收下，`crossroads-inn` 雨夜版也已換上。其餘等後面章節的劇本 | `assets/battle/*.webp` | 完成 |
 | **C8 劇情插圖** | 只畫**主線**（`ch-`、`m` 開頭），支線（`q`）的上學期四地由 Muse 畫。先畫序章三張與 `ch-g3-millstone-wall--t01`，再畫 `m3-growing-granary--t03`、`m3-line-46--t02`、`m5-snowbound--t03`、`m5-count-together--c08`。有新人物的，等設定圖通過。見 [`scene-list.md`](scene-list.md) | `assets/scenes/ch-*`、`assets/scenes/m*` | 1 |
 | **C15 行囊與選單外觀** | ✅ 已接進遊戲：行囊用你的石廳版面（`src/ui/Bag.tsx`、`pack.css`），選單、受擊碎屑、五塔印記照 `gear-room` 分支收下。少年龍用戰鬥掛點。`Dressing.tsx` 沒有另外掛上。**想請你補**：希爾薇立繪的頭盔、鎧甲、手套、靴子、腰帶分層，以及幼龍立繪專用的額飾 | `assets/items/pack/**` | 3 |
-| **C15 走路介面** | 底部列、旅伴頭像框、浮動搖桿、圖示、分頁標籤、紅點換皮，見下面 C15 小節（和上一列的行囊是不同的工作包） | `assets/ui/walk/**`、`assets/ui/controls.css` | 1 |
+| **C18 走路介面** | 底部列、旅伴頭像框、浮動搖桿、圖示、分頁標籤、紅點換皮，見下面 C18 小節 | `assets/ui/walk/**`、`assets/ui/controls.css` | 1 |
 | ~~C16 心石試煉~~ | ✅ 五顆心石、五道門、塔底戰場全部收下，已接進龍巢與戰鬥 | — | 完成 |
 | **C9 裝備與物品（長期）** | `g3-1`、`g3-2` 文字與圖 ✅ 全部通過。接著往下做，一次最多同時交四包。見 [`item-plan.md`](item-plan.md) | `src/content/goods/**`、`assets/items/**`、`src/ui/art-list.ts`（自動產生） | 1 |
 | **C11 龍的外觀** | 五種單氣息 ✅ 已接進戰鬥、龍巢與進化圖鑑（圖鑑小卡由你的進化圖裁成）。青年龍以後等內容接近時再畫。`assets/battle/looks/claude.patch` 已套用，請自行移除 | — | 暫停 |
@@ -142,7 +142,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 - 新增兩件詛咒物品圖，都要能看出「好像有點不對勁，但不可怕」：`item-clinging-ring.webp`（舊銀戒，內側有刮痕，一縷墨纏在上面）、`item-debt-sword.webp`（劍柄纏滿欠條的長劍，朝向與構圖照 `item-mill-blade.webp`）。
 - 新對手「墨影」目前借用 `ink-wraith`，不必另外畫。
 
-## C15 走路介面
+## C18 走路介面
 
 主人要求：搖桿不固定在角落，狀態列移到最底下，選單減少層數。程式已經做好可以玩的版本，用現有的圖暫代。**版面座標已定，這一包只換皮。** 位置與大小在 `src/ui/walk.css`，請不要改；顏色、材質、圖示位置在 `assets/ui/controls.css`，可以改。畫面上有什麼、點了會去哪，見 [`ui-kit.md`](ui-kit.md)「走路介面」。
 
@@ -184,7 +184,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 - 緋紅披巾要保留。不要畫吐出來的火或冰，由程式加。
 - 進戰鬥時依 `save.dragon.look` 換圖，沒有圖就用銀白本色；`BattleInit` 需要多傳一個外觀欄位。
 
-## C16 技能圖示與五種法術（C15 留給走路畫面）
+## C16 技能圖示與五種法術
 
 規則見 [`growth.md`](growth.md)。遊戲現在用文字方塊和程式畫的粒子，圖放進去就會換上。
 
