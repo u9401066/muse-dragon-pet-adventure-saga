@@ -608,3 +608,12 @@ export const haggleFileSchema = z.object({
   }).refine((q) => new Set(q.choices).size === 3, '選項不可重複')).min(1),
 });
 export type Haggle = z.infer<typeof haggleFileSchema>['haggles'][number];
+
+// ── 心石試煉（docs/heart-stones.md）──────────────────────────
+
+const layer = z.object({ /** 借用哪位失名者的樣子與招式 */ foe: z.string().min(1), name: z.string().min(1), intro: z.string().min(1), /** 這一層要念回來的字 */ words: z.string().min(6), passed: z.string().min(1) });
+export const heartFileSchema = z.object({ hearts: z.array(z.object({
+  breath: z.enum(['fire', 'wood', 'ice', 'wind', 'earth']), stone: z.string().min(1), door: z.string().min(1), before: z.string().min(1),
+  layers: z.tuple([layer, layer, layer]), /** 進化時吃下它 */ swallow: z.string().min(1),
+})).length(5) });
+export type Heart = z.infer<typeof heartFileSchema>['hearts'][number];

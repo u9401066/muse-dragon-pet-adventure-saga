@@ -2,6 +2,7 @@
  * 伺服器端結算：給 Muse space 的 server action 使用（docs/muse-tasks.md）。
  * 全是純函式，不碰資料庫；讀出一列 → 呼叫 → 寫回同一列，三步要在同一個交易裡。
  */
+import { BREATHS } from '../engine/breath.ts';
 import { z } from 'zod';
 import type { WorkEvent } from '../engine/mastery.ts';
 import { reflex } from '../engine/dragon.ts';
@@ -12,6 +13,7 @@ import { defaultSave, ROOMS, type RoomSlug, type SaveData } from './types.ts';
 const text = z.string().min(1).max(80), point = z.tuple([z.number().finite(), z.number().finite()]);
 const bare = <T extends string>(type: T) => z.object({ type: z.literal(type) });
 /** 前端可以送的動作；roam、work 不在這裡，送來會整批退回 */
+const breath = z.enum(BREATHS);
 const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('answer'), id: text, choice: z.number().int().min(0).max(9) }),
   z.object({ type: z.literal('dictate'), id: text, text: z.string().max(80) }),
@@ -28,7 +30,8 @@ const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('feed'), item: text.optional() }),
   z.object({ type: z.literal('buy'), shop: text, item: text }), z.object({ type: z.literal('sell'), item: text }), z.object({ type: z.literal('haggle'), choice: z.number().int().min(0).max(9) }),
   z.object({ type: z.literal('equip'), item: text }), z.object({ type: z.literal('lift'), item: text }), z.object({ type: z.literal('place'), item: text }), z.object({ type: z.literal('use'), item: text }), z.object({ type: z.literal('open'), zone: text, object: text }),
-  bare('pet'), bare('play'), bare('train'), bare('sleep'), bare('wake'), bare('evolve'), bare('tick'),
+  bare('pet'), bare('play'), bare('train'), bare('sleep'), bare('wake'), bare('tick'),
+  z.object({ type: z.literal('layer'), breath }), z.object({ type: z.literal('evolve'), hearts: z.array(breath).max(5) }), z.object({ type: z.literal('reshape'), look: text, hearts: z.array(breath).max(5) }),
 ]);
 /** id 每批唯一：網路逾時後重送同一批，不會重複給獎勵。fresh：這個位置還沒有存檔時用來開新檔 */
 export const batchSchema = z.object({

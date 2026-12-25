@@ -4,16 +4,19 @@ import findJson from '../content/finds.json';
 import foeJson from '../content/foes.json';
 import gearJson from '../content/gear.json';
 import { files as goods } from '../content/goods/index.ts';
+import heartsJson from '../content/hearts.json';
 import haggleJson from '../content/haggles.json';
 import itemJson from '../content/items.json';
 import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import { files as zoneFiles } from '../content/maps/index.ts';
 import type { Pack } from '../content/pack.ts';
-import { findFileSchema, foeFileSchema, haggleFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, setFileSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema, type Foe, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type StoryChapter, type StoryNode, type Zone } from '../content/schema.ts';
+import { findFileSchema, foeFileSchema, haggleFileSchema, heartFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, setFileSchema, shopFileSchema, storyChapterSchema, terrainSchema, zoneSchema, type Foe, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type StoryChapter, type StoryNode, type Zone } from '../content/schema.ts';
 import setJson from '../content/sets.json';
 import shopJson from '../content/shops.json';
 import type { Difficulty } from '../engine/battle.ts';
+import { BREATH, type Breath } from '../engine/breath.ts';
+import { guardOf, levelsOf } from '../engine/hearts.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
 import { mathBatch, mathById } from '../engine/mathgen.ts';
 import { objectsOf } from '../engine/map.ts';
@@ -79,6 +82,18 @@ export const curseFoe = (item: string): Foe => {
   const i = itemById(item), base = foeById('ink-wraith');
   if (i?.kind !== 'gear' || !i.curse) throw new Error(`${item} 沒有詛咒`);
   return { ...base, name: i.curse.name, intro: i.curse.intro, inscription: i.curse.inscription, restored: i.curse.restored, hp: 150, power: 16, period: 3 };
+};
+/** 心石試煉：借失名者的樣子，換上這一層的名字與真名 */
+export const hearts: readonly Heart[] = heartFileSchema.parse(heartsJson).hearts;
+export const heartOf = (b: Breath): Heart => need(hearts.find((h) => h.breath === b), `心石 ${b}`);
+export const heartFoe = (b: Breath, layer: number, won: number): Foe => {
+  const l = heartOf(b).layers[layer]!;
+  return { ...foeById(l.foe), name: l.name, intro: l.intro, inscription: l.words, restored: l.passed, ...guardOf(layer, won) };
+};
+export const heartQuestions = (b: Breath, layer: number, won: number, grade: number, seen: Readonly<Record<string, number>>): Question[] => {
+  const level = grade >= 5 ? 5 : 3, { subject } = BREATH[b], want = levelsOf(layer, won), fits = (q: Question) => q.type === 'choice' && want.includes(q.difficulty);
+  const all = banks.filter((x) => x.grade === level && x.subject === subject).flatMap((x) => x.questions).filter(fits), fresh = all.filter((q) => !seen[q.id]);
+  return [...(fresh.length >= 20 ? fresh : all), ...(subject === 'math' ? mathBatch(level, 1, Math.random, [...want]) : [])];
 };
 /** 早期自編題標成「困難」的其實不難，解咒只用兩個匯入題庫，以及日後編號含 hard 的難題 */
 const REALLY_HARD = /-(hard|hub|cc\d+)-/;

@@ -19,6 +19,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | ~~C7 戰鬥背景~~ | ✅ 12 張已收下，`crossroads-inn` 雨夜版也已換上。其餘等後面章節的劇本 | `assets/battle/*.webp` | 完成 |
 | **C8 劇情插圖** | 只畫**主線**（`ch-`、`m` 開頭），支線（`q`）由 Muse 畫。先畫序章三張與 `ch-g3-millstone-wall--t01`，再畫 `m3-growing-granary--t03`、`m3-line-46--t02`、`m5-snowbound--t03`、`m5-count-together--c08`。有新人物的，等設定圖通過。見 [`scene-list.md`](scene-list.md) | `assets/scenes/ch-*`、`assets/scenes/m*` | 1 |
 | **C15 行囊與選單外觀** | ✅ 已接進遊戲：行囊用你的石廳版面（`src/ui/Bag.tsx`、`pack.css`），選單、受擊碎屑、五塔印記照 `gear-room` 分支收下。少年龍用戰鬥掛點。`Dressing.tsx` 沒有另外掛上。**想請你補**：希爾薇立繪的頭盔、鎧甲、手套、靴子、腰帶分層，以及幼龍立繪專用的額飾 | `assets/items/pack/**` | 3 |
+| **C16 心石試煉**（新） | 塔底五道門：五顆心石、五扇門、一張戰鬥背景。文字見 [`heart-stones.md`](heart-stones.md) 與 `src/content/hearts.json`。先交火心石與爐膛門確認畫風 | `assets/hearts/stone-<氣息>.webp`（512×512 透明）、`assets/hearts/door-<氣息>.webp`（768×768 透明）、`assets/battle/tower-deep.webp`（規格同其他背景）；氣息為 `fire`、`wood`、`ice`、`wind`、`earth` | 1 |
 | **C9 裝備與物品（長期）** | `g3-1`、`g3-2` 文字與圖 ✅ 全部通過。接著往下做，一次最多同時交四包。見 [`item-plan.md`](item-plan.md) | `src/content/goods/**`、`assets/items/**`、`src/ui/art-list.ts`（自動產生） | 1 |
 | **C11 龍的外觀** | 五種單氣息 ✅ 已接進戰鬥、龍巢與進化圖鑑（圖鑑小卡由你的進化圖裁成）。青年龍以後等內容接近時再畫。`assets/battle/looks/claude.patch` 已套用，請自行移除 | — | 暫停 |
 | ~~C12 大地圖圖章~~ | ✅ 49 張全部收下，已畫進全圖與行走圖 | — | 完成 |

@@ -1,7 +1,8 @@
 /** 龍巢：餵食、陪伴、成長條件、和復名的夥伴練習（SPEC §2.1、§2.2） */
 import { useState } from 'react';
 import type { Foe } from '../content/schema.ts';
-import { awakened, BREATH, breathOf, BREATHS, idlest, looksFor, vigor } from '../engine/breath.ts';
+import { awakened, BREATH, breathOf, BREATHS, idlest, vigor, type Breath } from '../engine/breath.ts';
+import { formOf, formsOf, heartsFor } from '../engine/hearts.ts';
 import { levelOf, nextStage, STAGE_NAME, xpAt } from '../engine/growth.ts';
 import { berries, type GameAction, type Refusal, type Result } from '../save/actions.ts';
 import type { BookState } from '../save/book.ts';
@@ -9,7 +10,8 @@ import type { DragonNeeds, DragonStage, SaveData } from '../save/types.ts';
 import { portraitOf } from './art.ts';
 import { LOOK } from './art-list.ts';
 import { ACTOR_ART, dragonActor } from './battle-art.ts';
-import { itemById } from './content.ts';
+import { heartOf, itemById } from './content.ts';
+import { Purse, Stone } from './Hearts.tsx';
 import { iconOf } from './item-art.ts';
 import { Lineage } from './Lineage.tsx';
 
@@ -26,23 +28,25 @@ function Bar({ label, value, max = 100, text, warn = false }: { label: string; v
   return <div className="need"><span>{label}</span><i role="meter" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={max}><b className={warn && value < 30 ? 'low' : ''} style={{ width: `${Math.min(100, (value / max) * 100)}%` }} /></i><span>{text ?? Math.round(value)}</span></div>;
 }
 
-export function Nest({ save, state, friends, act, onPractice, onEvolve, onSettings, onClose }: {
-  save: SaveData; state: BookState; friends: Foe[]; act: (a: GameAction) => Result; onPractice: (f: Foe) => void; onEvolve: () => void; onSettings: () => void; onClose: () => void;
+export function Nest({ save, state, friends, act, onPractice, onEvolve, onDoors, onSettings, onClose }: {
+  save: SaveData; state: BookState; friends: Foe[]; act: (a: GameAction) => Result; onPractice: (f: Foe) => void; onEvolve: (hearts: Breath[]) => void; /** 到塔底找心石 */ onDoors: () => void; onSettings: () => void; onClose: () => void;
 }) {
   const [say, setSay] = useState<[string, string] | null>(null);
   const [n, setN] = useState(0);
   const [chart, setChart] = useState(false);
+  /** 進化時選中的心石 */
+  const [chosen, setChosen] = useState<Breath[]>([]);
   const { dragon } = save, level = levelOf(dragon.xp), next = nextStage(save), food = berries(save);
   const [expr, line] = say ?? mood(dragon.needs, dragon.sleeping);
   const awake = awakened(save), idle = idlest(save.progress.breathed), mate = save.daily.rested ? undefined : friends.find((f) => idle.includes(breathOf(f.kind)));
-  const looks = looksFor(save).filter((l) => l.id === 'silver' || LOOK[`${l.id}-idle`]);
+  const looks = formsOf(save).filter((l) => l.id === 'silver' || LOOK[`${l.id}-idle`]);
   const foods = save.inventory.flatMap(({ item, count }) => { const i = itemById(item); return i?.kind === 'food' && (count > 0 || item === 'star-berry') ? [{ i, count }] : []; });
   const care = (type: 'feed' | 'pet' | 'play' | 'sleep' | 'wake', done: string, item?: string) => {
     const { refused } = act(type === 'feed' ? { type, item } : { type });
     setSay(refused ? ['neutral', NO[refused] ?? '牠歪著頭看你。'] : [type === 'sleep' || dragon.sleeping ? 'neutral' : 'excited', done]);
     setN((v) => v + 1);
   };
-  if (chart) return <section className="sheet nest"><div className="scroll"><Lineage save={save} onLook={(look) => act({ type: 'look', look })} /></div><button type="button" className="go" onClick={() => setChart(false)}>回到龍巢</button></section>;
+  if (chart) return <section className="sheet nest"><div className="scroll"><Lineage save={save} onLook={(look) => act({ type: 'look', look })} onReshape={(look, hearts) => { act({ type: 'reshape', look, hearts }); setSay(['excited', heartOf(hearts[0]!).swallow]); setN((v) => v + 1); setChart(false); }} /></div><button type="button" className="go" onClick={() => setChart(false)}>回到龍巢</button></section>;
   return (
     <section className="sheet nest">
       <div className="scroll">
@@ -64,7 +68,14 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onSettin
         <button type="button" className="quiet" onClick={() => setChart(true)}>看進化圖鑑</button>
         {next && <div className="grow"><h3>{next.ready ? `牠準備好長成${STAGE_NAME[next.stage]}了` : `長成${STAGE_NAME[next.stage]}需要`}</h3>
           <ul>{next.needs.map((r) => <li key={r.label} className={r.ok ? 'ok' : ''}><span>{r.label}</span><b>{r.have} / {r.want}</b></li>)}</ul>
-          {next.ready && <button type="button" className="go" onClick={onEvolve}>陪牠長大</button>}</div>}
+          <Purse hearts={dragon.hearts} />
+          <button type="button" className="quiet" onClick={onDoors}>到塔底找心石</button>
+          {next.ready && (() => { const want = heartsFor(next.stage), form = chosen.length === want ? formOf(chosen) : undefined; return <>
+            <p className="soft">選 {want} 顆{want > 1 ? '不同的' : ''}心石給牠。吃下哪一種，就長成哪一種樣子。</p>
+            <div className="friends">{BREATHS.filter((b) => dragon.hearts[b]).map((b) => <button key={b} type="button" className="quiet pickstone" aria-pressed={chosen.includes(b)} onClick={() => setChosen(chosen.includes(b) ? chosen.filter((x) => x !== b) : [...chosen, b].slice(-want))}><Stone breath={b} />{heartOf(b).stone}</button>)}</div>
+            {form && <p className="note">牠會長成{form.name}龍。以後還能用別的心石換樣子，不用怕選錯。</p>}
+            <button type="button" className="go" disabled={!form} onClick={() => onEvolve(chosen)}>陪牠長大</button></>; })()}</div>}
+        {!next && <button type="button" className="quiet" onClick={onDoors}>到塔底找心石</button>}
         <div className="grow"><h3>牠的五種氣息</h3>
           <ul className="airs">{BREATHS.map((b) => { const { name, subject, color, wakes } = BREATH[b], v = vigor(save.progress.subjects[subject].mastery);
             return <li key={b}><b style={{ color }}>{name}</b><span>喚醒{wakes}</span><i role="meter" aria-label={`${name}旺度`} aria-valuenow={v} aria-valuemin={0} aria-valuemax={5} style={{ color }}>{[1, 2, 3, 4, 5].map((n) => <u key={n} className={n <= v ? 'on' : ''} />)}</i></li>; })}</ul>
@@ -81,11 +92,12 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onSettin
   );
 }
 
-export function Evolve({ from, to, onDone }: { from: DragonStage; to: DragonStage; onDone: () => void }) {
+export function Evolve({ from, to, look, heart, onDone }: { from: DragonStage; to: DragonStage; look: string; heart: Breath; onDone: () => void }) {
   return (
     <section className="evolve">
-      <div className="shift"><img className="old" src={dragonImage(from, 'excited')} alt="" /><img className="new" src={dragonImage(to)} alt={STAGE_NAME[to]} /></div>
+      <div className="shift"><img className="old" src={dragonImage(from, 'excited')} alt="" /><img className="new" src={dragonImage(to, 'neutral', look)} alt={STAGE_NAME[to]} /></div>
       <h2>{STAGE_NAME[to]}</h2>
+      <p>{heartOf(heart).swallow}</p>
       <p><b>希爾薇</b>「昨天過橋的時候，牠還要我抱著。」</p>
       <button type="button" className="go" onClick={onDone}>走吧</button>
     </section>

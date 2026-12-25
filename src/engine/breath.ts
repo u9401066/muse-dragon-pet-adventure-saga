@@ -39,7 +39,7 @@ export const LOOKS: readonly Look[] = [
   two('sandstorm', '飛砂', 'earth', 'wind'), two('banyan', '古榕', 'earth', 'wood'), two('thunder', '雷霆', 'fire', 'wind'), two('maple', '丹楓', 'fire', 'wood'), two('blossom', '櫻風', 'wind', 'wood'),
   { id: 'starry', name: '星紋', from: 'adult', needs: 3 }, { id: 'aurora', name: '極光', from: 'adult', needs: 4 }, { id: 'myriad', name: '萬象', from: 'adult', needs: 5 },
 ];
-/** 目前可以換上的外觀 */
+/** 心石之前的舊規則：記住氣息就能換。只用來轉換舊存檔，現在的規則在 hearts.ts */
 export function looksFor(save: SaveData): Look[] {
   const have = awakened(save), stage = STAGES.indexOf(save.dragon.stage);
   return LOOKS.filter((l) => stage >= STAGES.indexOf(l.from) && (typeof l.needs === 'number' ? have.length >= l.needs : l.needs.every((b) => have.includes(b))));

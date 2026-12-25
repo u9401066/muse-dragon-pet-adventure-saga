@@ -105,7 +105,7 @@ describe('edge：結算', () => {
   test('沒有星莓、吃飽了、條件不足都會拒絕；照顧經驗每日封頂', () => {
     expect(apply({ ...s, inventory: [] }, { type: 'feed' }, T0, content).refused).toBe('no-berry');
     expect(apply(run(s, T0, { type: 'feed' }), { type: 'feed' }, T0, content).refused).toBe('full');
-    expect(apply(s, { type: 'evolve' }, T0, content).refused).toBe('not-ready');
+    expect(apply(s, { type: 'evolve', hearts: ['fire'] }, T0, content).refused).toBe('not-ready');
     let d = { ...s, daily: { ...s.daily, date: taipeiDate(T0), careXp: 28 } };
     expect(apply(d, { type: 'feed' }, T0, content).gains.xp).toBe(2);
     for (let i = 0; i < 20; i++) d = run(d, T0, { type: 'pet' });
@@ -140,10 +140,11 @@ describe('edge：結算', () => {
     expect([levelOf(0), levelOf(xpAt(10) - 1), levelOf(xpAt(10))]).toEqual([1, 9, 10]);
     const ready = structuredClone(s);
     ready.dragon.xp = xpAt(10);
-    ready.progress.subjects.math = { answered: 30, correct: 18, mastery: 0, unitsDone: [] };
+    expect(nextStage(ready)?.ready).toBe(false);
+    ready.dragon.hearts = { fire: 1 };
     expect(nextStage(ready)?.ready).toBe(true);
-    expect(run(ready, T0, { type: 'evolve' }).dragon.stage).toBe('juvenile');
-    ready.progress.subjects.math.correct = 17;
+    expect(run(ready, T0, { type: 'evolve', hearts: ['fire'] }).dragon.stage).toBe('juvenile');
+    ready.dragon.xp--;
     expect(nextStage(ready)?.ready).toBe(false);
   });
 });
@@ -225,7 +226,7 @@ describe('edge：寫入', () => {
 describe('edge：伺服器結算（Muse space）', () => {
   const s = defaultSave('測試', 3, T0);
   test('同一批重送不重複給獎勵；前端不能送排程專用動作；沒有存檔要先開檔', () => {
-    const batch: Batch = { id: 'b1', actions: [{ type: 'win', foe: 'ox' }, { type: 'evolve' }], fresh: { name: '測試', grade: 3 } };
+    const batch: Batch = { id: 'b1', actions: [{ type: 'win', foe: 'ox' }, { type: 'evolve', hearts: ['fire'] }], fresh: { name: '測試', grade: 3 } };
     const one = settleBatch(null, batch, T0, content), two = settleBatch(one.save, batch, T0, content);
     expect([one.save.dragon.xp, one.save.sync.rev, one.refused]).toEqual([30, 1, [null, 'not-ready']]);
     expect(two.save).toEqual(one.save);
