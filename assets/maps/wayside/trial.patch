@@ -1,0 +1,18 @@
+--- a/src/ui/road/art.ts
++++ b/src/ui/road/art.ts
+@@ -1 +1,2 @@
++import { extras } from '../../../assets/maps/wayside/trial.ts';
+ /** 長路要用的圖。人物走路圖用小地圖的立牌；路口地標放進 assets/ref/expedition/ 就會自動登記 */
+@@ -103,2 +104,3 @@
+     ...roadKeys(region).map(k => [k, roadFile(k)] as const),
++    ...extras(region),
+     ...PARTY.map(k => [k, SHEETS[k]!.url] as const),
+--- a/src/ui/road/paint.ts
++++ b/src/ui/road/paint.ts
+@@ -1 +1,2 @@
++import { scenery } from '../../../assets/maps/wayside/trial.ts';
+ /** 長路的一格畫面：地貌、驛站、路口、霧與隊伍。純繪圖，不改進度 */
+@@ -88,2 +89,3 @@
+   });
++  scenery(g, art, r, left, w);
+   mist(g, r, left, top, w, h, t.max, t.depths);

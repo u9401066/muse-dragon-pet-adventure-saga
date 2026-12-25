@@ -11,3 +11,11 @@
 | 三燈灣 | 白鉗潮坪、龜背望台 | 觀察牌看白螯。島形模型對照船員所見的方向。 |
 
 正式接圖時只按區取兩張。野鳥、蝶、蛙和蟹採觀察牌放大繪圖，避免把蟹直接放大到半個人高。保留原有的十個路口與四站，不強停、不增加碰撞、不揭開迷霧。近景應在觀察或手札中出現，圖裡的陳設不能作為未經查證的生物鑑定或計數題答案。
+
+## 長路試裝與驗收
+
+[手機試排，左到右依照上表](../../ref/wayside.jpg) 由遊戲的地形和隊伍繪圖函式產生，使用測試介面。這一版的觀察牌是配景，還沒有互動按鈕或手札任務。
+
+- [位置與題材核對](https://github.com/u9401066/muse-dragon-pet-adventure-saga/pull/44)以 main 的 dfdd451 為準。五條主路皆寬 24000，基準 300 秒。若另有每境 4.3–5.6 分鐘的開放地圖，要沿該版的地形和移動速度重找觀察位置，請勿挪用長路座標。
+- Claude 若要試裝此版長路，合併素材後在根目錄執行 `git apply --check assets/maps/wayside/trial.patch`，再以 `git apply assets/maps/wayside/trial.patch` 接線。與 #42 一同使用時先套 #42。載入失敗不擋行走。位置表在 trial.ts，觀察點在路肩，圖在路外，draw.ts 的繪製函式也可供其他地圖傳入不同位置。
+- 測試可跑 `bun test ./assets/maps/wayside/trial.smoke.ts ./assets/maps/expedition/*.smoke.ts ./tests/road.smoke.ts`。手機檢查 320×568、390×844 的十處接近畫面。實機橫向、系統字級放大與實際任務 UI 仍待驗收。
