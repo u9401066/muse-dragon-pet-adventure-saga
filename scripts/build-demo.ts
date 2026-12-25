@@ -5,9 +5,10 @@
  * - dist/demo.html  單一檔案版：全部內嵌，離線也能玩
  * - dist/server.js  存檔結算與內容，給 Muse space 的 server action 使用（Zod 已包在裡面）
  */
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { packsOf } from './list-content.ts';
+import { artPacks } from './art-packs.ts';
 
 process.chdir(resolve(import.meta.dir, '..')); // 從任何目錄執行都找得到字型與圖片
 const define = { 'process.env.NODE_ENV': '"production"' };
@@ -33,16 +34,19 @@ async function single() {
 }
 async function split() {
   rmSync('dist/game', { recursive: true, force: true });
+  const art = artPacks(), home = new Map(Object.entries(art).flatMap(([name, files]) => files.map((f) => [f, name] as const)));
   const out = ok(await Bun.build({
+    plugins: [{ name: '圖包', setup(b) { b.onLoad({ filter: /\.(webp|mp3)$/ }, ({ path }) => { const name = home.get(path); return name ? { loader: 'js', contents: `export default "pack:${name}/${basename(path)}"` } : undefined; }); } }],
     entrypoints: ['src/ui/main-packs.ts'], target: 'browser', minify: true, define, outdir: 'dist/game', publicPath: '',
     loader: { '.woff2': 'file', '.webp': 'file', '.mp3': 'file' }, naming: { entry: 'game-[hash].[ext]', asset: 'img/[name]-[hash].[ext]' },
   }));
   const name = (ext: string) => out.outputs.find((o) => o.path.endsWith(ext))!.path.split('/').at(-1)!;
   mkdirSync('dist/game/packs');
   const packs = Object.entries(packsOf()).map(([id, p]) => { const s = JSON.stringify(p); writeFileSync(`dist/game/packs/${id}.json`, s); return `${id} ${(Buffer.byteLength(s) / 1024).toFixed(0)} KB`; });
+  for (const [name, files] of Object.entries(art)) writeFileSync(`dist/game/packs/${name}.json`, JSON.stringify(Object.fromEntries(files.map((f) => [basename(f), readFileSync(f).toString('base64')]))));
   writeFileSync('dist/game/index.html', `${HEAD}<link rel="stylesheet" href="${name('.css')}"></head>\n<body><div id="root"><p style="font:18px serif;text-align:center;padding-top:40vh;color:#ecdcb4">翻開書頁……</p></div><script type="module" src="${name('.js')}"></script></body></html>\n`);
   const first = out.outputs.filter((o) => /\.(js|css|woff2)$/.test(o.path)).reduce((n, o) => n + o.size, 0);
-  return `dist/game/ 程式與字型 ${mb(first)}，另有圖片 ${out.outputs.filter((o) => o.path.endsWith('.webp')).length} 張\n  ${packs.join('、')}`;
+  return `dist/game/ 程式與字型 ${mb(first)}，另有圖片 ${out.outputs.filter((o) => o.path.endsWith('.webp')).length} 張、圖包與聲音包 ${Object.keys(art).length} 個\n  ${packs.join('、')}`;
 }
 async function server() {
   ok(await Bun.build({ entrypoints: ['src/host/server.ts'], target: 'node', outdir: 'dist', naming: 'server.js' }));

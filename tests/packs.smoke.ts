@@ -1,10 +1,14 @@
 /** Smoke：分包下載的內容要和全部一起載入時一樣 */
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { catalogIndex, packsOf } from '../scripts/list-content.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { foes, lookup, quests, scripts, zones } from '../src/ui/content.ts';
 import '../src/ui/packs-all.ts';
+import { artPacks } from '../scripts/art-packs.ts';
+import { COMPANIONS } from '../src/ui/avatars.ts';
+import { urlNow, urlOf } from '../src/ui/bundle.ts';
 import { needPacks, packsFrom, savePacks, zonePacks } from '../src/ui/packs.ts';
 import { questZones } from '../src/content/catalog.ts';
 
@@ -34,5 +38,33 @@ describe('分包下載', () => {
     await Promise.all([needPacks(['millstone']), needPacks(['millstone', 'grade-3'])]);
     expect(calls).toBe(3); expect(scripts.length).toBe(before); expect(lookup('math-g3-cc1-01') ?? lookup('math-g3-hub-001')).toBeDefined();
     packsFrom(null);
+  });
+});
+
+describe('圖包與聲音包', () => {
+  const art = artPacks(), all = Object.values(art).flat();
+  test('一個檔案只在一包，包裡檔名不重複', () => {
+    expect(new Set(all).size).toBe(all.length);
+    for (const files of Object.values(art)) expect(new Set(files.map((f) => f.split('/').at(-1))).size).toBe(files.length);
+  });
+  test('也當頭像的圖沒有被收進包裡，畫面才能直接用', () => {
+    for (const f of Object.values(COMPANIONS)) expect(all).not.toContain(resolve(f));
+  });
+  test('檔案總數在試玩頁上限 512 以內，留有餘裕', () => {
+    const packed = new Set(all), files = [...new Bun.Glob('**/*.{webp,mp3}').scanSync(`${import.meta.dir}/../assets`)].filter((f) => !f.startsWith('ref/') && !packed.has(resolve(import.meta.dir, '../assets', f)));
+    expect(files.length + Object.keys(art).length + Object.keys(packs).length).toBeLessThan(480);
+  });
+  test('普通網址原樣使用；包裡的圖只下載一次，失敗後可以再試', async () => {
+    expect(await urlOf('./a.webp')).toBe('./a.webp');
+    const real = globalThis.fetch; let calls = 0;
+    globalThis.fetch = (async () => { if (++calls === 1) throw new Error('斷線'); return Response.json({ 'a.webp': 'QQ==', 'b.mp3': 'Qg==' }); }) as unknown as typeof fetch;
+    try {
+      expect(urlNow('pack:t/a.webp')).toBeUndefined();
+      expect(urlOf('pack:t/a.webp')).rejects.toThrow('斷線');
+      await Bun.sleep(1);
+      expect(await Promise.all([urlOf('pack:t/a.webp'), urlOf('pack:t/b.mp3')])).toEqual(['data:image/webp;base64,QQ==', 'data:audio/mpeg;base64,Qg==']);
+      expect(calls).toBe(2); expect(urlNow('pack:t/a.webp')).toStartWith('data:');
+      expect(urlOf('pack:t/c.webp')).rejects.toThrow('沒有 c.webp');
+    } finally { globalThis.fetch = real; }
   });
 });

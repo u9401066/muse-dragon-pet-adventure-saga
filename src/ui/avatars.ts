@@ -9,7 +9,7 @@ import straw from '../../assets/foes/straw-guard-restored.webp';
 import { AVATARS } from './art-list.ts';
 
 /** 在地圖上變成可交談對象的失名者也沿用本來的樣子。 */
-const COMPANIONS: Readonly<Record<string, string>> = {
+export const COMPANIONS: Readonly<Record<string, string>> = {
   'lost-courier-horse-restored': horse, 'tankard-imp-blank': cups, 'tankard-imp-restored': imp,
   'grain-measure-restored': measure, 'gate-gargoyle-restored': gargoyle, 'hollow-armor-blank': armorBlank, 'hollow-armor-restored': armor, 'straw-guard-restored': straw,
 };

@@ -1,4 +1,5 @@
 /** 人物與失名者的墨線小人（暫用；正式立繪由 docs/art-tasks.md 提供） */
+import { urlOf } from '../bundle.ts';
 import { INK } from './ink.ts';
 
 const svg = (w: number, h: number, body: string) =>
@@ -287,7 +288,8 @@ export const FOE_ART: Record<string, { blank: string; restored: string }> = {
 
 export const dataUri = (s: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}`;
 /** 另外放的圖先整份下載再解碼：沙盒網頁裡直接用網址，畫布會被視為跨來源而不能用 */
-export async function loadImage(src: string): Promise<HTMLImageElement> {
+export async function loadImage(from: string): Promise<HTMLImageElement> {
+  const src = await urlOf(from);
   if (/^(data|blob):/.test(src)) return decode(src);
   const res = await fetch(src);
   if (!res.ok) throw new Error(`圖片下載失敗：${res.status}`);

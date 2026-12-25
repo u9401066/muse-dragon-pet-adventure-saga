@@ -1,0 +1,33 @@
+/** 分包版的圖包與聲音包：哪些檔案放在一起（docs/packs.md）。只收走 loadImage 或 voice 載入的檔案 */
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import '../src/ui/packs-all.ts';
+import { quests, zones } from '../src/ui/content.ts';
+import { COMPANIONS } from '../src/ui/avatars.ts';
+import { bodyOf, partySheets, SHEETS, zoneSheets } from '../src/ui/world/props.ts';
+
+const root = resolve(import.meta.dir, '..', 'assets');
+export function artPacks(): Record<string, string[]> {
+  // 也當對話頭像的圖要留成單獨的檔案，<img> 才能直接用
+  const alone = new Set(Object.values(COMPANIONS).map((f) => resolve(f)));
+  const out: Record<string, string[]> = {}, put = (name: string, file: string) => { if (!alone.has(file)) (out[name] ??= []).push(file); };
+  // 地圖立牌：隊伍一包、好幾個地區都用的一包、其餘跟著地區走
+  const party = new Set(partySheets()), where = new Map<string, Set<string>>();
+  for (const z of zones) {
+    const objects = [...z.objects, ...(z.rooms ?? []).flatMap((r) => r.objects), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])];
+    for (const key of zoneSheets(objects.flatMap((o) => [o.sprite, bodyOf(o)]))) where.set(key, (where.get(key) ?? new Set()).add(z.id));
+  }
+  const pack = new Map<string, string>();
+  for (const [key, s] of Object.entries(SHEETS)) {
+    const file = resolve(s!.url), used = where.get(key), name = party.has(key) ? 'map-party' : used?.size === 1 ? `map-${[...used][0]}` : used ? 'map-common' : 'map-rest';
+    if (file.startsWith(`${root}/map/`) && !(pack.has(file) && pack.get(file) !== 'map-rest')) pack.set(file, name);
+  }
+  for (const [file, name] of pack) put(name, file);
+  // 失名者：每一種的所有姿勢一包
+  for (const f of readdirSync(`${root}/foes`).filter((x) => x.endsWith('.webp'))) put(`foe-${f.replace(/-[a-z]+\.webp$/, '')}`, `${root}/foes/${f}`);
+  // 劇情插圖：每份劇本一包
+  for (const f of readdirSync(`${root}/scenes`).filter((x) => x.endsWith('.webp'))) put(`scene-${f.split('--')[0]}`, `${root}/scenes/${f}`);
+  // 配音：每章一包
+  for (const d of readdirSync(`${root}/voice`, { withFileTypes: true }).filter((x) => x.isDirectory())) for (const f of readdirSync(`${root}/voice/${d.name}`).filter((x) => x.endsWith('.mp3'))) put(`voice-${d.name}`, `${root}/voice/${d.name}/${f}`);
+  return out;
+}
