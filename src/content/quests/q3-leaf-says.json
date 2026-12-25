@@ -1,0 +1,573 @@
+{
+  "questId": "q3-leaf-says",
+  "title": "一片葉子說有幾場大風",
+  "curriculum": [
+    "自 INd-II-7",
+    "數 D-3-1"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "status": "published",
+  "zone": "chime-watch",
+  "giver": "奧登",
+  "note": "一片葉子說兩場，一片葉子說五場。兩片長在同一叢。該信誰？",
+  "needs": [
+    "done:m3-eleventh-ring"
+  ],
+  "cast": {
+    "man": "奧登",
+    "hagen": "哈根",
+    "elder": "守塔的老奶奶",
+    "girl": "妮妲"
+  },
+  "beats": [
+    {
+      "object": "auden",
+      "at": "a01",
+      "until": "b01",
+      "objective": "塔門口，奧登和哈根各舉著一片草葉，鼻子快要碰在一起了。去看看"
+    },
+    {
+      "object": "wind-tree",
+      "at": "b01",
+      "until": "c01",
+      "objective": "兩片葉子是從哪裡摘的？跟著奧登，到往北長的老樹底下看看"
+    },
+    {
+      "object": "old-wind-books",
+      "at": "c01",
+      "until": "d01",
+      "objective": "進塔裡，把最近的十六本風向簿搬下來"
+    },
+    {
+      "object": "sheet-line",
+      "at": "d01",
+      "objective": "輸贏還沒有算。老奶奶在曬衣場等著"
+    }
+  ],
+  "changes": [
+    {
+      "object": "wind-tree",
+      "talk": [
+        "樹枝全往北邊伸，南邊一根也沒有。",
+        "樹幹上刻著好幾排身高線。最底下那一條寫著：「奧登，五歲，踮了腳。」",
+        "樹底下那叢問風草旁邊，多了一塊小木片：「看看就好。問風，請看旗子。」"
+      ]
+    },
+    {
+      "object": "old-wind-books",
+      "ending": "not-right",
+      "talk": [
+        "一年一本，從地板一直疊上去。書背上寫著年份，字一年比一年抖。每一本裡面，都夾著一片乾草葉。",
+        "最新的一片旁邊寫著：「問過十六年了，不準。可是很好看，明年還要夾。」"
+      ]
+    },
+    {
+      "object": "old-wind-books",
+      "ending": "fill-in-autumn",
+      "talk": [
+        "一年一本，從地板一直疊上去。書背上寫著年份，字一年比一年抖。每一本裡面，都夾著一片乾草葉。",
+        "最新的一片旁邊寫著：「兩道。大風（　　）場，秋天再填。」格子旁邊有好幾個小墨點，是筆放下又拿起來的地方。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "哈根從哨站送豆子來，喝完一杯茶就要回去。現在茶早就涼了。他和奧登站在塔門口，一人舉著一片長長的草葉，誰也不肯先放下來。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "man",
+      "text": "兩道。今年夏天，兩場大風。",
+      "en": "Two lines. Two big storms this summer.",
+      "listen": "summer",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "五道！你那一片不好。",
+      "en": "Five lines! Your leaf is no good.",
+      "listen": "leaf",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "葉子會說話？",
+      "en": "Can leaves talk?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "「這叫問風草。」奧登把葉子攤在掌心，長長的，綠綠的，橫著兩道淺淺的摺痕。「這一帶的人都這麼說：葉子上有幾道摺痕，夏天就有幾場大風。我爸爸說的，我爺爺也說過。」",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "所以今年，到底是兩場，還是五場？",
+      "en": "So is it two, or five?",
+      "next": "a06b"
+    },
+    "a06b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "前幾天那一場，算不算？",
+      "en": "The big storm last week. Does it count?",
+      "next": "a06c"
+    },
+    "a06c": {
+      "type": "narration",
+      "text": "「算！」兩個人一起說。這是他們從早上到現在，第一次說一樣的話。說完，他們又把葉子舉起來了。奧登說還有一場，哈根說還有四場。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "賭！輸的人，洗全塔的床單！",
+      "en": "Let's bet! The loser washes all the sheets!",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "曬衣場那邊，老奶奶本來在罵風。聽見「床單」兩個字，她馬上不罵了。她把一只大籃子倒扣過來，坐在上面，看起來心情很好。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "choice",
+      "prompt": "哈根問你押哪一邊。輸了不用你洗，不過要幫忙拿夾子。",
+      "options": [
+        {
+          "text": "押奧登，兩場",
+          "next": "a10a"
+        },
+        {
+          "text": "押哈根，五場",
+          "next": "a10b"
+        },
+        {
+          "text": "兩邊都先不押",
+          "next": "a10c"
+        }
+      ]
+    },
+    "a10a": {
+      "type": "line",
+      "speaker": "man",
+      "text": "有眼光。這片葉子，我挑了很久。",
+      "en": "Good. I looked for this leaf all morning.",
+      "next": "a11"
+    },
+    "a10b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "好！分你一顆豆子。不要還我。",
+      "en": "Good! Here is a bean for you.",
+      "next": "a11"
+    },
+    "a10c": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "不押？……那你當裁判。裁判不能吃豆子。",
+      "en": "No bet? Then you are the judge. No beans for the judge.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "這兩片，是在哪裡摘的？",
+      "en": "Where did you find them?",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "老樹底下有一叢問風草，長得比你的肩膀還高。奧登指指左邊，哈根指指右邊。兩個斷口都還溼溼的，中間只隔著一步。是同一叢。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "man",
+      "text": "用眼睛數就好。葉子的邊很利，會割手。",
+      "en": "Look, but don't touch. The leaves can cut you.",
+      "listen": "touch",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你們把手放在背後，蹲下來數。這一片兩道，旁邊那片三道，再旁邊一道也沒有。最中間有一片又嫩又小，才剛剛打開一半，上面已經有兩道摺痕了。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "這一片昨天才冒出來。夏天的事，它怎麼會知道？",
+      "en": "This leaf is only one day old. How does it know?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "說話的是妮妲。她數雨燕數到一半，跑過來了。哈根想了想，說葉子可能是聽別的葉子說的。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "choice",
+      "prompt": "同一叢草，有兩道的，有三道的，有五道的，也有一道都沒有的。該信哪一片？",
+      "options": [
+        {
+          "text": "長最久的那一片，看得比較多",
+          "next": "b07a"
+        },
+        {
+          "text": "要先查一查，它們以前說得準不準",
+          "next": "b07b"
+        },
+        {
+          "text": "把全部的摺痕加起來",
+          "next": "b07c"
+        }
+      ]
+    },
+    "b07a": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "老葉子我也數了。有兩道的，也有五道的。",
+      "en": "I looked at the old leaves. Some say two. Some say five.",
+      "next": "b08"
+    },
+    "b07b": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "對！以前準，今年才能信。",
+      "en": "Right! Were they right before?",
+      "next": "b08"
+    },
+    "b07c": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "全部加起來？那要颳到明年去了！",
+      "en": "All of them? That is too many storms!",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "man",
+      "text": "以前的葉子，我都留著。一年一片，夾在風向簿裡。",
+      "en": "I keep the old leaves. One every year, in my books.",
+      "listen": "leaves",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那它們準不準？",
+      "en": "Were they right?",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "奧登先看旗子，看了好久。「葉子是夏天剛開始就夾進去的，」他慢慢說，「大風是夏天過完才數的。一個在簿子前面，一個在簿子後面。我沒有……把兩頁翻在一起看過。」",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "order",
+      "prompt": "最近十六年的葉子，最近十六年的大風。要怎麼查，才公平？",
+      "items": [
+        "先說好，怎樣才算一場大風",
+        "把每年的摺痕和場數抄在一起",
+        "一年一年比，看兩個數一不一樣",
+        "數一數，對上的一共有幾年"
+      ],
+      "hint": "哈根覺得帽子飛走就算一場，奧登覺得不算。這件事要最先解決。",
+      "explanation": "兩個人心裡的「大風」要先一樣，數出來才能比。有了每年的兩個數，才能一年一年對，最後才知道對上幾次。",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "我的帽子飛走，就算一場。",
+      "en": "My hat flies away. That is one storm.",
+      "listen": "hat",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "man",
+      "text": "你的帽子，打噴嚏也會飛走。要大樹跟著搖才算。",
+      "en": "Your hat flies when you sneeze! No. The big trees must move.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "四十年的簿子太多了，先搬最近的十六本，在桌上排成兩排。奧登翻開第一本，一片乾掉的草葉滑出來，薄得透光。你數摺痕，妮妲念場數，希爾薇寫。哈根的工作是不可以打噴嚏。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "最近的十六本",
+      "text": "【怎樣算一場】\n大樹跟著搖，走路要彎腰，就是風在發脾氣。從開始到停，算一場。\n\n【簿子裡的一場，抄一個當例子】\n風從南邊來。大樹搖了一夜。門口的水桶積了三格雨。早上比昨天冷，要多穿一件衣服。\n\n【一年一年對】\n哪一年｜葉子的摺痕｜大風\n第一年｜2 道｜4 場\n第二年｜3 道｜3 場\n第三年｜5 道｜4 場\n第四年｜1 道｜2 場\n第五年｜4 道｜1 場\n第六年｜2 道｜5 場\n第七年｜4 道｜4 場\n第八年｜3 道｜1 場\n第九年｜0 道｜3 場\n第十年｜6 道｜2 場\n第十一年｜5 道｜3 場\n第十二年｜1 道｜4 場\n第十三年｜3 道｜5 場\n第十四年｜4 道｜5 場\n第十五年｜2 道｜2 場\n第十六年｜0 道｜1 場",
+      "glossary": [
+        {
+          "word": "摺痕",
+          "meaning": "東西折過以後留下來的線"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-leaf-says-p01-1",
+          "level": "retrieve",
+          "prompt": "第六年，葉子上有幾道摺痕，大風有幾場？",
+          "choices": [
+            "5 道，2 場",
+            "2 道，5 場",
+            "2 道，4 場",
+            "6 道，2 場"
+          ],
+          "answer": 1,
+          "explanation": "找到「第六年」那一列，往右看：2 道，5 場。「6 道，2 場」是第十年的。"
+        },
+        {
+          "id": "q3-leaf-says-p01-2",
+          "level": "infer",
+          "prompt": "葉子說的，和大風真的來的場數，哪三年一樣？",
+          "choices": [
+            "第二年、第八年、第十五年",
+            "第三年、第七年、第十四年",
+            "第二年、第七年、第十五年",
+            "第二年、第七年、第十六年"
+          ],
+          "answer": 2,
+          "explanation": "第二年 3 道 3 場，第七年 4 道 4 場，第十五年 2 道 2 場。其他十三年，兩個數都不一樣。"
+        },
+        {
+          "id": "q3-leaf-says-p01-3",
+          "level": "infer",
+          "prompt": "簿子抄的那個例子，寫了天氣的好幾件事。哪一件沒有寫到？",
+          "choices": [
+            "雲長什麼樣子",
+            "風從哪一邊來",
+            "雨下了多少",
+            "天氣變冷了"
+          ],
+          "answer": 0,
+          "explanation": "例子寫了風從南邊來、水桶積了三格雨、早上比昨天冷，沒有寫雲。"
+        },
+        {
+          "id": "q3-leaf-says-p01-4",
+          "level": "interpret",
+          "prompt": "看完十六年，哪一句話說得最有道理？",
+          "choices": [
+            "摺痕越多的那一年，大風就越多",
+            "摺痕越少的那一年，大風就越多",
+            "摺痕兩道的時候，葉子都說得準",
+            "看摺痕，猜不出大風會有幾場"
+          ],
+          "answer": 3,
+          "explanation": "摺痕 4 道的三年，大風有 1 場、4 場、5 場；摺痕 2 道的三年，有 4 場、5 場、2 場。一樣多的摺痕，後面跟著的場數卻不一樣。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "testify",
+      "speaker": "man",
+      "prompt": "奧登捨不得爸爸說過的話。他這三句，哪幾句和簿子對不上？",
+      "claims": [
+        {
+          "text": "摺痕最多的那一年，大風一定也最多。",
+          "evidence": "y10",
+          "reply": "六道的那一年……兩場。那年夏天，我多綁了四次門。"
+        },
+        {
+          "text": "葉子上一道也沒有，那個夏天就沒有大風。",
+          "evidence": "y9",
+          "reply": "三場。……對。那年的屋頂，我記得。"
+        },
+        {
+          "text": "要大樹跟著搖，我才算一場。帽子不算。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "y10",
+          "title": "第十年",
+          "quote": "第十年｜6 道｜2 場"
+        },
+        {
+          "id": "y2",
+          "title": "第二年",
+          "quote": "第二年｜3 道｜3 場"
+        },
+        {
+          "id": "y9",
+          "title": "第九年",
+          "quote": "第九年｜0 道｜3 場"
+        },
+        {
+          "id": "rule",
+          "title": "怎樣算一場",
+          "quote": "大樹跟著搖，走路要彎腰，就是風在發脾氣。"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "妮妲拿哈根的豆子來算。對上的，放左邊；沒對上的，放右邊。左邊三顆，右邊十三顆。哈根的手指頭慢慢爬過桌子，想把右邊的豆子推兩顆到左邊。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "哈根！沒有看見的事，不可以自己補上去！",
+      "en": "Hagen! Put the beans back!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "塔裡安靜下來。奧登看著左邊那三顆豆子。他先看窗外的旗子，再看豆子，然後把那三顆推到桌子正中間，排好。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "man",
+      "text": "那三次很準。",
+      "en": "Those three times, it was right.",
+      "listen": "right",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我閉著眼睛亂猜，也會猜對三次！",
+      "en": "I can guess, too! I can be right three times!",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "葉子說不會來的那兩年，您有沒有綁門？",
+      "en": "The leaf said no. Did you still tie the doors?",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "man",
+      "text": "當然有。綁門要看旗子，誰會去看葉子？",
+      "en": "Of course. I look at the flag. Who looks at a leaf?",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "說完，他自己也愣了一下。哈根笑得拍桌子，十六顆豆子全跳起來，三顆和十三顆混在一起，再也分不出誰是誰了。幸好希爾薇已經寫下來了。",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "choice",
+      "prompt": "奧登把今年這一片葉子也夾進簿子裡。旁邊要寫什麼？",
+      "options": [
+        {
+          "text": "寫：「問過十六年了，不準。」",
+          "next": "c12a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "leaf-no"
+            }
+          ]
+        },
+        {
+          "text": "寫：「兩道。大風幾場，秋天再填。」",
+          "next": "c12b"
+        }
+      ]
+    },
+    "c12a": {
+      "type": "narration",
+      "text": "奧登一筆一筆寫好，又在底下加了一行小字：「可是很好看，明年還要夾。」他把簿子合起來，拍了兩下。草葉的尖端從書頁中間露出來，綠綠的。",
+      "next": "d01"
+    },
+    "c12b": {
+      "type": "narration",
+      "text": "奧登寫完「兩道」，筆停在後面那一格。他最不喜歡格子空著。他把筆放下，又拿起來，又放下。「沒有看見的事，」他對自己說，「先空著。」",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "曬衣場上，兩只木盆都裝滿了水。老奶奶坐在倒扣的籃子上，籃子旁邊的床單堆得比幼龍高。「聽說兩道的沒有贏，」她說，「五道的也沒有贏。那就是兩個都輸。」",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "愣著做什麼？洗！",
+      "en": "You both lose! Now wash!",
+      "listen": "wash",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "奧登搓，哈根擰。哈根說水不好，肥皂也不好。你負責遞夾子。最後一條床單掛上去，風一吹，鼓起來，上面一道一道，全是剛剛疊出來的摺痕。",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "一、二、三……二十三道！",
+      "en": "One, two, three… Twenty-three lines!",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "奧登抬起頭。哈根也抬起頭。兩個人滿手都是泡泡，看著那條床單，看了好一會兒，鼻子又快要碰在一起了。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "……賭不賭？",
+      "en": "So… do you want to bet?",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "再洗一遍！",
+      "en": "Wash it again!",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "branch",
+      "if": {
+        "flag": "leaf-no"
+      },
+      "then": "z01",
+      "else": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "not-right",
+      "title": "問過十六年了",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 18
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "fill-in-autumn",
+      "title": "秋天再填",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 18
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,565 @@
+{
+  "questId": "q3-well-rope",
+  "title": "每個人都看見的井繩",
+  "curriculum": [
+    "綜 Ca-II-1",
+    "社 Ad-II-1"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "status": "published",
+  "zone": "east-post",
+  "giver": "多姆",
+  "note": "井繩剩下三股。每個人都看見了，為什麼沒有人換？",
+  "needs": [
+    "done:m3-four-small-things"
+  ],
+  "cast": {
+    "dom": "多姆",
+    "hagen": "哈根",
+    "fred": "佛列",
+    "gowen": "哥文",
+    "euan": "尤安",
+    "euan-mother": "尤安的母親",
+    "mender": "補衣服的女人"
+  },
+  "beats": [
+    {
+      "object": "post-well",
+      "at": "a01",
+      "until": "b01",
+      "objective": "多姆提著空桶子站在井邊，一直沒有打水。去看看"
+    },
+    {
+      "object": "tent-a",
+      "at": "b01",
+      "until": "c01",
+      "objective": "塞德的帳篷裡還收著幾條繩子。去挑一條能換井繩的"
+    },
+    {
+      "object": "post-flag",
+      "at": "c01",
+      "until": "t01",
+      "objective": "繩子有了。到旗桿底下，和大家排一排先後"
+    },
+    {
+      "object": "long-table",
+      "at": "t01",
+      "objective": "人都進食堂了。到長桌那裡，和大家坐在一起"
+    }
+  ],
+  "changes": [
+    {
+      "object": "post-well",
+      "ending": "one-name",
+      "talk": [
+        "新井繩又粗又直，尾巴綁著一塊小木片：「塞德的。借用。寫過信了。哈根。」",
+        "木牌正面是值日表，一天一個名字，第一個是哈根。每個名字旁邊都打了勾。"
+      ]
+    },
+    {
+      "object": "post-well",
+      "ending": "two-names",
+      "talk": [
+        "新井繩又粗又直，尾巴綁著一塊小木片：「塞德的。借用。寫過信了。哈根。」",
+        "木牌正面是值日表，一天兩個名字，第一天是哈根和一個很小很整齊的字：「我」。兩個勾都打了。"
+      ]
+    },
+    {
+      "object": "tent-a",
+      "talk": [
+        "帳篷裡的草蓆捲得好好的。柱子上掛著一只杯子，杯底刻著「塞德，不要拿」。",
+        "柱子上少了一條拉車繩，多了一封塞德的回信：「拿去用。杯子還是不要拿。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "多姆提著空桶子站在井邊。他用兩根手指頭捏住井繩，往上捏，往上捏，捏到最細的那一段，不動了。哥文早上看過雲，說大風暴傍晚就到。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "本來六股。現在剩三股。",
+      "en": "It had six strings. Now it has three.",
+      "listen": "three",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "桶子裝滿水，比幼龍還重。繩子一斷，桶子掉下去，誰也撈不上來。大風暴一颳就是一兩天，廚房裡只剩半桶水。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "半桶？那湯呢？",
+      "en": "Half a bucket? What about the soup?",
+      "listen": "soup",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "多姆沒有回答。他走回食堂，拿出鍋子和船槳。敲三下是湯，敲四下是昨天的湯。他敲了七下。沒有人知道七下是什麼，所以全部跑來了。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "這條繩子，誰看過？",
+      "en": "Who saw this rope?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "哥文舉手。佛列舉手。尤安的母親也舉手，手上還拿著鎚子。尤安舉得最高。洗衣房門口，補衣服的女人坐在凳子上，也把手舉了起來。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "全部都看過？那怎麼還沒有換？",
+      "en": "You all saw it? Then why is it still here?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "大家低頭看自己的鞋子。幼龍蹲到木牌前面。牌子上只有五個大字，牌子底下卻釘著一疊小紙條，一張壓著一張，厚得翹了起來。牠招招爪子，要你過去念。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "木牌底下的紙條",
+      "text": "（木牌上寫著：誰有空，誰換。下面這些，從最底下的那一張念起。）\n\n繩子毛了。我天天站崗，沒有空。哥文天天挑水，他一定會換。——佛列\n\n斷了一股。我會挑水，可是不會打井邊的結。鐵匠什麼都會修，她一定會換。——哥文\n\n斷了兩股。我會修鐵，繩子又不是鐵。廚房用水最多，多姆一定會換。——尤安的母親\n\n我看見了。我要煮湯。木牌是哈根釘的，他一定會換。——多姆\n\n最細的地方，我綁了一段藍線，讓大家看清楚一點。我的腳還沒有好，走不遠。看清楚了，就會有人換了。\n（這一張沒有寫名字，字很小，很整齊。）\n\n藍線很好看。——佛列\n\n我長大以後會換。——尤安\n\n木牌我釘得這麼好，有空的人怎麼這麼少？——哈根",
+      "glossary": [
+        {
+          "word": "股",
+          "meaning": "繩子是好幾條細線絞成的，一條叫一股"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-well-rope-p01-1",
+          "level": "retrieve",
+          "prompt": "斷了一股的時候，哥文以為誰會去換繩子？",
+          "choices": [
+            "廚子多姆",
+            "尤安的母親",
+            "釘木牌的哈根",
+            "站崗的佛列"
+          ],
+          "answer": 1,
+          "explanation": "哥文寫的是：「鐵匠什麼都會修，她一定會換。」鐵匠就是尤安的母親。"
+        },
+        {
+          "id": "q3-well-rope-p01-2",
+          "level": "infer",
+          "prompt": "井繩上為什麼會有一段藍線？",
+          "choices": [
+            "讓最細的地方牢一點，可以再用久一點",
+            "量一量繩子放下去有多長",
+            "提醒大家，這裡快要斷了",
+            "讓井邊看起來漂亮一點"
+          ],
+          "answer": 2,
+          "explanation": "綁線的人寫著：「讓大家看清楚一點。」她要大家看清楚的，是「最細的地方」。佛列只看見藍線好看，沒有看懂。"
+        },
+        {
+          "id": "q3-well-rope-p01-3",
+          "level": "infer",
+          "prompt": "繩子一股一股斷掉，為什麼一直沒有人換？",
+          "choices": [
+            "每個人都覺得，會有別人去換",
+            "每個人都覺得，繩子還可以用很久",
+            "每個人都不敢告訴哈根",
+            "每個人都找不到新的繩子"
+          ],
+          "answer": 0,
+          "explanation": "佛列說哥文會換，哥文說鐵匠會換，鐵匠說多姆會換，多姆說哈根會換。每一個人都寫了「一定會換」，換的都是別人。"
+        },
+        {
+          "id": "q3-well-rope-p01-4",
+          "level": "interpret",
+          "prompt": "哈根問：「有空的人怎麼這麼少？」他自己沒有發現什麼？",
+          "choices": [
+            "紙條上的字寫得太小，看不清楚",
+            "大家早就把繩子換好了，沒告訴他",
+            "寫紙條的人都不喜歡這塊木牌",
+            "他也看見了，也在等別人去換"
+          ],
+          "answer": 3,
+          "explanation": "哈根這一張釘在最上面，底下已經有好幾張說繩子斷了。他和大家一樣，看見了，寫下來了，然後等別人有空。"
+        }
+      ],
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "……這塊木牌不好。",
+      "en": "This sign is no good.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "text": "木牌好好的。不好的是我們。",
+      "en": "The sign is fine. We are not.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "離傍晚還有半天。先找繩子。",
+      "en": "We still have time. Let's find a rope first.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "尤安的母親撿起一塊木炭，在離井五步的地方畫了一條長長的黑線。「換繩子的時候，井口是打開的。」她說，「桶子會甩，鉤子也會甩。孩子都站在線外面。」",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "走掉的人留下三條繩子，都掛在帳篷的柱子上。哥文說，井繩要十二步長，桶子才碰得到水。你和尤安把繩子拉直，鋪在石板上，一邊走一邊摸。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "prompt": "三條都量好了，也摸過了。哪一條可以換上去？",
+      "options": [
+        {
+          "text": "曬衣繩：十五步，跟小指頭一樣細",
+          "next": "b03a"
+        },
+        {
+          "text": "帳篷繩：九步，又粗又新",
+          "next": "b03b"
+        },
+        {
+          "text": "拉車繩：十四步，很粗，一點也沒有毛",
+          "next": "b03c"
+        }
+      ]
+    },
+    "b03a": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "桶子那麼重，這條比現在的還細。",
+      "en": "The bucket is heavy. This rope is too thin.",
+      "next": "b04"
+    },
+    "b03b": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "九步？桶子會掛在半路上。",
+      "en": "Nine steps? It is too short.",
+      "next": "b04"
+    },
+    "b03c": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "夠長，夠粗，也沒有毛。就是它。",
+      "en": "It is long and strong. This is the one!",
+      "listen": "long",
+      "next": "b05"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你把繩子掛回去，再看一次。要十二步以上，還要粗得拉得動一桶水。只剩下那一條了：拉車繩，十四步，從頭摸到尾，一根毛也沒有。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "你看，這裡刻了字：「塞德的，不要拿。」",
+      "en": "Look! It says, \"Don't take it!\"",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "繩子尾巴綁著一塊小木片，字刻得很深。柱子上那只杯子，杯底也刻著一樣的話。大家一起看著哈根。哈根看著繩子。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "塞德回家種田了。……我寫信跟他說。",
+      "en": "He went home. I will write to him.",
+      "listen": "write",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "黑雲爬到東牆上面了。旗子伸得平平的，小枝都在點頭，風在趕路。哈根掏出一張紙，五件事全寫在同一行，擠成一團。「都很急，」他說，「先做哪一件？」",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "沒有新繩子，我一桶水也不敢打。",
+      "en": "I need the new rope. Then I can get water.",
+      "listen": "water",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "水要八桶。井板一蓋上去，今晚就不開了。",
+      "en": "I need eight buckets. Then we close the well.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "井板要四個大人一起抬。抬完，才有人手去綁門。",
+      "en": "The cover is heavy. We need four people. After that, we tie the doors.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "旗子最後收。看不見旗子，就不知道風到哪裡了。",
+      "en": "The flag comes down last. It tells us about the wind.",
+      "listen": "flag",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "order",
+      "prompt": "五件事，照什麼先後做，才來得及，也不會白做？",
+      "items": [
+        "換上新的井繩",
+        "打滿八桶水",
+        "蓋上井板",
+        "綁緊每一扇門",
+        "收下軍旗"
+      ],
+      "hint": "想一想：哪一件沒做完，下一件就做不成？",
+      "explanation": "沒有新繩子，打不了水；水打滿了，才能蓋井板；抬井板的四個人空出手來，才去綁門；旗子要替大家看風，所以留到最後。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "哈根和哥文在井口換繩子，尤安的母親拉著他們的皮帶。你和尤安站在黑線外面，把拉車繩一段一段遞過去。舊繩子才剛解下來，啪，又斷了一股。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "剩兩股了。",
+      "en": "Two now.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "接下來誰也不說話，只有轆轆的聲音。八桶水一桶一桶提進食堂。四個大人喊一二三，井板落下去，咚。門一扇一扇綁好。綁到最後一扇，旗子啪的一聲，大枝也彎了腰。",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "風在搬家！收旗！全部進屋！",
+      "en": "The big wind is here! Everybody inside!",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "哈根把旗子抱在懷裡。大家往食堂跑。你跑到門口，聽見後面叩囉叩囉響。一只空桶子忘了收，正在井邊滾來滾去。這裡面，你離它最近。",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "choice",
+      "prompt": "桶子越滾越遠了。你怎麼做？",
+      "options": [
+        {
+          "text": "趁風還不大，跑過去抱回來",
+          "next": "c13a"
+        },
+        {
+          "text": "大聲喊：井邊還有一只桶子！",
+          "next": "c13b"
+        }
+      ]
+    },
+    "c13a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "站住！桶子可以再做一只，你不行。",
+      "en": "Stop! We can make a new bucket. We can't make a new you.",
+      "next": "c14"
+    },
+    "c13b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "聽見了！桶子不要了！人進來！",
+      "en": "I hear you! Leave it! Come in!",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "希爾薇一隻手拉住你，一隻手推門。桶子飛過木柵，像一頂帽子那樣翻了兩圈，不見了。門關上，木槓放下來，叩。外面的聲音一下子遠了。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "八桶水",
+      "text": "到了半夜，風發脾氣了。\n\n它搖木柵，搖大門，搖每一扇綁好的門。門只肯晃一晃。它跑去掀井板。井板要四個大人才抬得起來，風掀了一夜，也沒有掀開。\n\n食堂裡，八桶水靠著牆，排成一排。多姆舀了一瓢，又舀了一瓢，煮了一大鍋湯。湯好了，他敲鍋子。一下，兩下，三下。\n\n「早上我還以為，今晚沒有湯。」佛列說。\n\n「早上我還以為，有人會換。」哥文說。\n\n這一句說完，大家喝湯都喝得很小聲。\n\n哈根沒有喝。他把那塊木牌也抱進來了，放在膝蓋上，拿刀子刮。誰，有，空，誰，換。五個大字變成一堆木屑。他又把底下那疊小紙條拆下來，要丟進爐子裡，丟以前先看了一眼。看到字很小、很整齊的那一張，他的手停下來了。\n\n「這一張留著。」他說。\n\n「別的呢？」尤安問。\n\n哈根一張一張看下去，看到自己寫的那一張，看了最久。\n\n「都留著。」他把紙條疊整齊，「燒掉了，明年又會忘記。」\n\n補衣服的女人從籃子裡抽出一段藍線，把那疊紙條綁好。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "天亮，風走遠了。井板掀開，水還是清的。那只空桶子也找到了，倒扣在最歪的那根木柵上，剛好蓋住一行字：「哈根釘的。鎚子不好。」",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "正面空了。這次要寫名字。怎麼寫？",
+      "en": "The sign is empty. This time we write names. How?",
+      "listen": "names",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "choice",
+      "prompt": "木牌的正面，要怎麼寫，下一次才不會又沒有人換？",
+      "options": [
+        {
+          "text": "一天寫一個名字，輪到誰就誰看",
+          "next": "d04a"
+        },
+        {
+          "text": "一天寫兩個名字，兩個人一起看",
+          "next": "d04b"
+        }
+      ]
+    },
+    "d04a": {
+      "type": "line",
+      "speaker": "fred",
+      "text": "只有我的名字。那就不能說「我以為」了。",
+      "en": "Only my name. Then I can't say, \"I thought…\"",
+      "next": "d05a"
+    },
+    "d05a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那個人要是生病呢？",
+      "en": "What if he is sick?",
+      "next": "d06a"
+    },
+    "d06a": {
+      "type": "narration",
+      "text": "佛列抓抓頭。尤安的母親拿過木炭，在每個名字旁邊畫了一個小格子。「看過繩子，自己打勾。」她說，「格子空著，隔壁那天的人就去敲他的門。」",
+      "next": "d06c"
+    },
+    "d06c": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "我也要排！",
+      "en": "I want a day, too!",
+      "next": "d06d"
+    },
+    "d06d": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "text": "孩子不排。看見了，就喊大人。",
+      "en": "No, not kids. If you see it, call us.",
+      "next": "d07"
+    },
+    "d04b": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "兩個人好。一個忘了，還有另外一個。",
+      "en": "Two is good. One forgets, and one remembers.",
+      "next": "d05b"
+    },
+    "d05b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "要是兩個人都以為，另外一個看過了呢？",
+      "en": "What if they both think, \"He did it\"?",
+      "next": "d06b"
+    },
+    "d06b": {
+      "type": "narration",
+      "text": "哥文張著嘴，答不出來。尤安的母親拿過木炭，在每個名字旁邊畫了一個小格子。「兩個人，兩個勾，」她說，「自己的自己打。少一個勾，就是還沒有看。」",
+      "next": "d06e"
+    },
+    "d06e": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "我也要排！",
+      "en": "I want a day, too!",
+      "next": "d06f"
+    },
+    "d06f": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "text": "孩子不排。看見了，就喊大人。",
+      "en": "No, not kids. If you see it, call us.",
+      "next": "d08"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "接下來要寫第一個名字了。大家又低頭看自己的鞋子。沙，沙。你抬起頭，哈根已經寫好了，字又大又歪。第一天，哈根。",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "你有空嗎？",
+      "en": "Do you have time?",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "沒有。有空的話，就不用寫下來了。",
+      "en": "No. That is why I write it down.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "one-name",
+      "title": "第一個名字",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 18
+        }
+      ]
+    },
+    "d08": {
+      "type": "narration",
+      "text": "接下來要寫第一天的兩個名字。大家又低頭看自己的鞋子。沙，沙。你抬起頭，哈根已經寫好一個，字又大又歪。筆還沒放下，補衣服的女人說：「第二個，寫我。凳子搬到井邊就好。」",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "哈根，你有空嗎？",
+      "en": "Hagen, do you have time?",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "沒有。所以才要寫下來。",
+      "en": "No. That is why I write it down.",
+      "next": "z02"
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "two-names",
+      "title": "兩個名字，兩個勾",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 18
+        }
+      ]
+    }
+  }
+}

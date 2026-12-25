@@ -1,0 +1,567 @@
+{
+  "questId": "q3-sylvie-rests",
+  "title": "希爾薇的休假日",
+  "curriculum": [
+    "健 Fa-II-3",
+    "綜 Ad-II-1"
+  ],
+  "grade": 3,
+  "thread": "companion",
+  "status": "published",
+  "zone": "chime-watch",
+  "giver": "奧登",
+  "note": "站崗表上，希爾薇那一行全是勾，一張小床也沒有。今天換我們站崗。她真的會休息嗎？",
+  "needs": [
+    "done:m3-eleventh-ring"
+  ],
+  "cast": {
+    "man": "奧登",
+    "elder": "守塔的老奶奶",
+    "shepherd": "安塞"
+  },
+  "beats": [
+    {
+      "object": "wind-book",
+      "at": "a01",
+      "until": "b01",
+      "objective": "塔裡，奧登看著一張站崗表，眉毛擠在一起。去看看"
+    },
+    {
+      "object": "hay",
+      "at": "b01",
+      "until": "c01",
+      "objective": "看雲的長椅上沒有人。跟著靴印，看看希爾薇走到哪裡去了",
+      "trail": {
+        "mark": "boot",
+        "way": [
+          [
+            23,
+            20
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            16,
+            23
+          ],
+          [
+            13,
+            26
+          ],
+          [
+            9,
+            26
+          ]
+        ],
+        "others": [
+          {
+            "mark": "pad",
+            "way": [
+              [
+                14,
+                17
+              ],
+              [
+                13,
+                20
+              ],
+              [
+                13,
+                23
+              ]
+            ],
+            "note": "圓圓的腳印，走到這裡就躺了下來。是幼龍昨天中午的。牠說牠沒有睡。"
+          },
+          {
+            "mark": "hoof",
+            "way": [
+              [
+                19,
+                23
+              ],
+              [
+                21,
+                20
+              ],
+              [
+                20,
+                17
+              ],
+              [
+                17,
+                17
+              ]
+            ],
+            "note": "羊的蹄印，走到草最嫩的地方就停了。羊很會休息。"
+          }
+        ]
+      }
+    },
+    {
+      "object": "cloud-bench",
+      "at": "c01",
+      "until": "t01",
+      "objective": "希爾薇又坐回長椅上了。這一次，手是空的。去陪她坐一會兒"
+    },
+    {
+      "object": "chime-11",
+      "at": "t01",
+      "objective": "傍晚，風在趕路。跟著奧登上塔頂，到第十一只風鈴旁邊"
+    }
+  ],
+  "changes": [
+    {
+      "object": "wind-book",
+      "ending": "six-legged-bed",
+      "talk": [
+        "風向簿旁邊夾著站崗表。希爾薇那一行，勾、勾、勾，然後是一張六隻腳的床。",
+        "床的底下多了一行很整齊的字：「裡面很吵的時候，可以說出來。有人會跑去看。」"
+      ]
+    },
+    {
+      "object": "wind-book",
+      "ending": "nine-or-ten",
+      "talk": [
+        "風向簿旁邊夾著站崗表。希爾薇那一行，勾、勾、勾，然後是一張六隻腳的床。",
+        "床的底下多了一行很整齊的字：「今天看見一朵雲。有一點胖。」"
+      ]
+    },
+    {
+      "object": "sheep-hut",
+      "talk": [
+        "門上寫著：「借住的羊，請從後面進。」窗台上排著四十八顆小石子，羊回來一隻，安塞就移一顆。最旁邊那一顆特別大，是小獅鷲。",
+        "門輕輕一推就開了，一點聲音也沒有。靠窗的屋頂多了三片新木片。",
+        "門板上有一行粉筆字：「都好了。希爾薇，妳不用來看。」底下還有一行，字很整齊：「看過了。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "塔裡的人，晚上輪流看門。奧登有一張站崗表：站了崗，就打一個勾；休假，就畫一張小床。他用手指頭順著希爾薇那一行滑過去，滑到底，又滑回來。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "man",
+      "text": "全部是勾。一張床也沒有。",
+      "en": "All checks. Not one little bed.",
+      "listen": "bed",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我不累。",
+      "en": "I am not tired.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "man",
+      "text": "格子不准空。妳休假的那幾格，全是空的。",
+      "en": "No empty boxes! You never took a day off.",
+      "listen": "empty",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那麼，明天。",
+      "en": "Tomorrow, then.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "妳昨天也說明天！",
+      "en": "You said that yesterday!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "幼龍把爪子伸進墨水裡，在今天的格子上畫了一張床。床有六隻腳，還有一條尾巴。「畫好了，」牠說，「擦不掉了。」希爾薇看著那張床，沒有找到可以反對的地方。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "……那你們替我站崗。我寫一張紙給你們。",
+      "en": "Then you stand guard for me. Here. I will write it down.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "她說寫一張紙，奧登的茶都續了兩次，她還在寫。寫好以後，她把紙折得整整齊齊，交到你手上，手指卻沒有馬上放開。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "替我站崗的人請看",
+      "text": "一、早上先看塔門。門沒有事，也要看。\n\n二、羊一共四十八隻。數到四十七，不要慌。有一隻叫「不要」，常常就站在你背後。\n\n三、看羊的小屋，門有一邊鬆了。開的時候，請輕輕往上抬一下。\n\n四、小屋的屋頂會漏水，在靠窗的那一邊。下雨以前，要放桶子。\n\n五、老奶奶搬床單的時候，不要問她要不要幫忙。她會說不要。直接搬。\n\n六、安塞常常忘了吃午飯。把麵包放在他伸手就拿得到的地方，不要說是特地送去的。\n\n七、奧登下樓梯，左邊的膝蓋會痛。走他左邊。不要扶，走在旁邊就好。\n\n八、幼龍過了中午會想睡。牠會說牠不想睡。\n\n九、沒有事，不用叫我。\n\n十、有事，請叫我。\n\n十一、不知道算不算有事，也請叫我。\n\n十二、我就在附近。",
+      "questions": [
+        {
+          "id": "q3-sylvie-rests-p01-1",
+          "level": "retrieve",
+          "prompt": "看羊的小屋，哪裡會漏水？",
+          "choices": [
+            "門口的地板上",
+            "屋頂靠窗的那一邊",
+            "屋頂靠門的那一邊",
+            "羊睡覺的草堆上面"
+          ],
+          "answer": 1,
+          "explanation": "第四條寫著：「小屋的屋頂會漏水，在靠窗的那一邊。」門的問題是第三條，鬆了，不是漏水。"
+        },
+        {
+          "id": "q3-sylvie-rests-p01-2",
+          "level": "infer",
+          "prompt": "給安塞送麵包，為什麼「不要說是特地送去的」？",
+          "choices": [
+            "怕他知道以後，會不好意思吃",
+            "怕別人知道了，也跑來跟他要麵包",
+            "怕他發現麵包是昨天剩的",
+            "怕羊聽見了，會來搶麵包"
+          ],
+          "answer": 0,
+          "explanation": "她要讓安塞「伸手就拿得到」，自然就吃了。要是說特地送來，安塞會覺得麻煩了別人。第五條、第七條，也都是幫忙而不讓人不好意思。"
+        },
+        {
+          "id": "q3-sylvie-rests-p01-3",
+          "level": "infer",
+          "prompt": "從這十二條看，希爾薇平常站崗，還多做了什麼？",
+          "choices": [
+            "把每個人偷懶的事記下來",
+            "教大家怎麼把門修好",
+            "悄悄照顧塔裡的每一個人",
+            "替大家決定午飯吃什麼"
+          ],
+          "answer": 2,
+          "explanation": "搬床單、送麵包、走在奧登左邊、記得幼龍會想睡，這些都不是看門的事，是她看見了，就順手照顧。"
+        },
+        {
+          "id": "q3-sylvie-rests-p01-4",
+          "level": "interpret",
+          "prompt": "讀第九條到第十二條，她把紙交出來的時候，心裡最可能是什麼樣子？",
+          "choices": [
+            "很高興，終於可以睡一整天",
+            "有一點生氣，覺得大家不相信她",
+            "很好奇，想看看誰會做錯",
+            "放不下心，很想有人來叫她"
+          ],
+          "answer": 3,
+          "explanation": "「沒有事，不用叫我」才寫完，後面就寫「有事，請叫我」，連不知道算不算有事也要叫她，還補一句「我就在附近」。一條一條加上去，看得出她放不下。"
+        }
+      ],
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "第八條寫錯了。我又不想睡。",
+      "en": "Number eight is wrong. I am not sleepy.",
+      "listen": "sleepy",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "man",
+      "text": "去看雲吧。安塞在長椅旁邊放羊，他陪妳。",
+      "en": "Go and look at the clouds. Anse is there, too.",
+      "listen": "clouds",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "希爾薇走到門口，停下來，推了推門，又拉了拉門。「門沒有事。」奧登說。她點點頭，走出去了。過了一會兒，窗子外面有個人影，往窗框上也推了一下。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "乾草堆後面露出一截披風。希爾薇蹲在那裡，眼睛看著看羊的小屋，一手拿鎚子，一手拿釘子。聽見腳步聲，她站起來，頭髮上插著一根乾草。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "我在看雲。",
+      "en": "I am looking at the clouds.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "雲在上面。",
+      "en": "The clouds are up there.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "……鎚子是剛好帶著的。",
+      "en": "The hammer… just came with me.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "幼龍把鎚子叼走，你把釘子收走，一左一右，把她送回長椅。等你們再跑下草坡，安塞已經把梯子靠在小屋的牆上了。「這扇門，」他說，「她昨天夜裡來看了兩趟。」",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "她坐不久的。我們得比她快。",
+      "en": "She can't sit for long. We must be quick!",
+      "listen": "quick",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "choice",
+      "prompt": "門鬆了，屋頂會漏。她隨時會回來，先弄哪一樣？",
+      "options": [
+        {
+          "text": "先修門。她一來，一定先看門",
+          "next": "b08a"
+        },
+        {
+          "text": "先補屋頂。梯子都架好了",
+          "next": "b08b"
+        }
+      ]
+    },
+    "b08a": {
+      "type": "narration",
+      "text": "安塞抬著門，你把新的木釘一根一根遞給他。叩，叩，叩。鎚子剛藏好，希爾薇就來了。她照老樣子，把門輕輕往上一抬。門一下子就開了，她差一點跌進去。",
+      "next": "b09a"
+    },
+    "b09a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "……門好了。",
+      "en": "The door is… good.",
+      "next": "b10a"
+    },
+    "b10a": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "嗯。門有時候自己會好。",
+      "en": "Yes. Sometimes doors get better.",
+      "next": "b11a"
+    },
+    "b11a": {
+      "type": "narration",
+      "text": "她繞著門看了一圈，又抬頭看屋頂。幼龍趕快跳到她前面，說太陽好大，說羊叫她，說長椅很寂寞。等她走遠，安塞才爬上梯子，把靠窗那一片補好。",
+      "next": "b12"
+    },
+    "b08b": {
+      "type": "narration",
+      "text": "安塞爬上屋頂，你在底下遞木片。最後一片剛剛蓋好，希爾薇就來了。她手裡提著一只桶子，抬起頭。沒有洞，沒有水滴，只有安塞坐在上面，兩隻手抱著膝蓋。",
+      "next": "b09b"
+    },
+    "b09b": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "我在看雲。",
+      "en": "I am looking at the clouds.",
+      "next": "b10b"
+    },
+    "b10b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "……你那裡，看得比較清楚嗎？",
+      "en": "Can you see them better up there?",
+      "next": "b11b"
+    },
+    "b11b": {
+      "type": "narration",
+      "text": "安塞說清楚多了。幼龍把桶子套在自己頭上，說這是帽子，不能還。等她走遠，安塞才爬下來，把門抬著，讓你遞木釘。叩，叩，叩。門不鬆了。",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "太陽往西邊走。老奶奶的床單搬好了，安塞的麵包也不見了，奧登說他不知道是誰放的。你把十二條一條一條看下去，只剩下最後一條，沒有人能替她做。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "長椅坐得下兩個人。安塞在幾步外面看羊。希爾薇坐得很直，兩隻手放在膝蓋上。門響一聲，她抬頭。羊叫一聲，她抬頭。沒有聲音，她也抬頭。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我試過了。站著的時候，心裡很安靜。一坐下來，就好吵。",
+      "en": "I tried. When I stand, it is quiet inside. When I sit, it is loud.",
+      "listen": "quiet",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "裡面在吵什麼？",
+      "en": "What does it say?",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "「門關好了沒有？」「桶子放了沒有？」「羊少了一隻沒有？」",
+      "en": "\"Is the door closed? Where is the bucket? Is one sheep gone?\"",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "她說得很小聲，說完，耳朵有一點紅。幼龍把耳朵貼到她的盔甲上，認真聽了一會兒，說真的好吵，難怪坐不住。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "choice",
+      "prompt": "心裡很吵的時候，可以怎麼辦？你想陪她試哪一種？",
+      "options": [
+        {
+          "text": "叫她把吵的事說出來，我們一件一件去看",
+          "next": "c07a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "rest-list"
+            }
+          ]
+        },
+        {
+          "text": "什麼都先不管，一起數塔上的風鈴",
+          "next": "c07b"
+        }
+      ]
+    },
+    "c07a": {
+      "type": "narration",
+      "text": "她說一件，幼龍就跑去看一件，再跑回來報告。門，關好了。桶子，在牆邊。羊，四十八隻。老奶奶，正在罵風。跑到第六趟，幼龍趴在她的靴子上，舌頭都伸出來了。",
+      "next": "c08a"
+    },
+    "c08a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "夠了。……現在裡面只剩下你喘氣的聲音。",
+      "en": "That's enough. Now I only hear you.",
+      "next": "c09"
+    },
+    "c07b": {
+      "type": "narration",
+      "text": "風走到塔頂了。叮。第一只。你們一起等。叮。第二只。數到第五只，她的手鬆開了。數到第八只，看羊的小屋砰地響了一聲，她慢了一下，才想到要抬頭。",
+      "next": "c08b"
+    },
+    "c08b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "剛剛那一聲，是第九只，還是第十只？",
+      "en": "Was that nine or ten?",
+      "next": "c08c"
+    },
+    "c08c": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "不知道！我們都忘記數了！",
+      "en": "I don't know! We forgot to count!",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "雲走得很慢。有一朵下面圓圓的，上面多了兩隻耳朵。希爾薇看了它好久，沒有說它往哪一邊走，也沒有說它走得多快。她說：「那一朵，有一點胖。」",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "噓",
+      "text": "旗子伸平，小枝點頭。奧登說，可以上塔。大人走外面，孩子走裡面。\n\n希爾薇說，她只是上去看一眼，看看第十一只綁得牢不牢。\n\n她看了。很牢。她在掛鈴的石柱旁邊坐下來，說坐一下就好。\n\n風走過來了。叮。第一只。叮。第二只。\n\n走到第十一只的時候，叮——又高又亮。她的頭輕輕往旁邊一歪，靠著石柱，睡著了。\n\n幼龍站了起來。\n\n牠站得筆直，尾巴也筆直，下巴抬高，就跟她平常站崗的時候一模一樣。\n\n老奶奶爬完石階，正要開口罵風。\n\n「噓！」幼龍說。\n\n安塞走上來，想說羊都回屋了。\n\n「噓！」\n\n奧登翻開本子，紙沙的一聲。\n\n「噓！」\n\n一隻雨燕叫著飛過塔頂。「噓！」雨燕沒有理牠。\n\n這時候，風又繞回來了。第八只。第九只。第十只。幼龍轉過身，張開兩隻小翅膀，擋在第十一只前面，瞪著風。\n\n風停了一下，從牠的頭頂上慢慢走過去。\n\n叮。\n\n很小，很小的一聲。\n\n「謝謝。」幼龍用氣音說。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "太陽碰到山了。奧登看看天色，在塔頂上坐了下來，坐在希爾薇和風的中間。他把站崗表攤在膝蓋上，在幼龍的名字底下，打了一個小小的勾。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "man",
+      "text": "等光一沒有，全部都要下去。誰來叫她？",
+      "en": "When it is dark, we all go down. Who will wake her?",
+      "listen": "dark",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "我站崗，我來叫。……再一下下。",
+      "en": "I am on guard. I will do it. One more minute.",
+      "listen": "minute",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "牠說完，頭點了一下。又點了一下。後來牠也靠著石柱，靠在她的靴子旁邊，不動了。老奶奶把自己的頭巾解下來，蓋在他們兩個身上，誰也沒有噓她。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "奧登看著西邊最後一點光。「我來叫吧，」他說，「等它沒有了就叫。」大家都不出聲，陪他一起看。那點光縮成一條線，再縮成一粒豆子，不見了。",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "奧登彎下腰，在石柱上輕輕敲了兩下。希爾薇睜開眼睛，第一句話是：「門關了沒有？」",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "關了！大家都看過了。下樓，吃飯！",
+      "en": "Yes, it is closed! Now come down and eat!",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "大人走外面，孩子走裡面。希爾薇把幼龍抱在懷裡，走得很慢。幼龍沒有醒，嘴巴動了動，小小聲地說：「噓。」",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "branch",
+      "if": {
+        "flag": "rest-list"
+      },
+      "then": "z01",
+      "else": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "six-legged-bed",
+      "title": "六隻腳的床",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "nine-or-ten",
+      "title": "第九，還是第十",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}

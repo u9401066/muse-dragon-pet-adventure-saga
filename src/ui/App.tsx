@@ -28,7 +28,7 @@ import { sound } from './audio.ts';
 import { Bag } from './Bag.tsx';
 import { Campfire } from './Campfire.tsx';
 import { BattlePanel } from './BattlePanel.tsx';
-import { content, foeById, foundAt, hardQuestions, heartQuestions, foes, homeZone, heardIn, journey, kingdom, places, quests, scriptOf, zoneNamed, zones } from './content.ts';
+import { taleIn, content, foeById, foundAt, hardQuestions, heartQuestions, foes, homeZone, heardIn, journey, kingdom, places, quests, scriptOf, zoneNamed, zones } from './content.ts';
 import { DeskContext, type Desk } from './desk.ts';
 import { Dictation } from './Dictation.tsx';
 import { against, gainText, gateOf, home, rite, rival, START, stopOf, type Overlay } from './flow.ts';
@@ -260,7 +260,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const unread = aims?.unread;
   useEffect(() => { if (free && unread) setOverlay({ kind: 'part', part: unread }); }, [free, unread]);
   const way = travel ? bearing(kingdom.geo, travel.at, stopOf(heading ?? zones[0]!).at) : null;
-  const here = zoneNamed(place?.name), camp = place && stations.find((s) => s.name === place.name);
+  const here = zoneNamed(place?.name), camp = place && stations.find((s) => s.name === place.name), campTale = camp && taleIn(camp.id), campTold = campTale && save?.progress.story[campTale.id]?.ending;
   const reading = overlay?.kind === 'story' && scriptOf(overlay.script).nodes[stand(overlay.script).at ?? overlay.at]?.type === 'passage';
   const tune = overlay?.kind === 'battle' || overlay?.kind === 'road' ? 'battle' : reading || overlay?.kind === 'dictation' || overlay?.kind === 'nest' || overlay?.kind === 'shop' ? 'quiet' : where === 'zone' ? 'town' : 'road';
   useEffect(() => sound.music(tune), [tune]);
@@ -318,7 +318,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {free && where === 'zone' && !guiding && near && (
         <button type="button" className="act" onClick={touch}>{near.kind === 'gate' ? near.label : near.kind === 'npc' ? `和${near.name}說話` : near.kind === 'foe' ? `靠近${near.name}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${near.name}`}</button>
       )}
-      {free && where === 'kingdom' && camp && save && <button type="button" className="act" onClick={() => {
+      {free && where === 'kingdom' && camp && campTale && !campTold && save && <button type="button" className="act" onClick={() => ready(() => needPacks(roadPacks(camp.region)), () => { marker.current(); setOverlay(resume(campTale.id)); })}>{save.progress.story[campTale.id]?.at ? '接著往下看' : '過去看看'}</button>}
+      {free && where === 'kingdom' && camp && (!campTale || campTold) && save && <button type="button" className="act" onClick={() => {
         const got = save.progress.flags.includes(stampOf(camp.id)), all = stations.filter((s) => s.region === camp.region);
         marker.current(); if (!got) act({ type: 'flag', flag: stampOf(camp.id) }); act({ type: 'tick' }); void book.current!.saveNow();
         tell(got ? `在${camp.name}歇了一會兒，進度存好了` : `手札上多了${camp.name}的木章。這一帶已經收了 ${all.filter((s) => book.current!.save.progress.flags.includes(stampOf(s.id))).length} 枚，一共 ${all.length} 枚`);
@@ -338,7 +339,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         : <p key={toast.id} className={free ? 'toast under' : 'toast'} role="status">{toast.text}</p>)}
 
       {o?.kind === 'story' && save && <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}>
-        <StoryPanel key={`${o.script}/${o.at}`} story={scriptOf(o.script)} place={regionName(scriptOf(o.script).tale?.region) ?? zone.name} at={o.at} until={o.until} holds={(flag) => has(book.current!.save.progress, flag)}
+        <StoryPanel key={`${o.script}/${o.at}`} story={scriptOf(o.script)} place={stations.find((s) => s.id === scriptOf(o.script).tale?.station)?.name ?? regionName(scriptOf(o.script).tale?.region) ?? zone.name} at={o.at} until={o.until} holds={(flag) => has(book.current!.save.progress, flag)}
           told={() => retell(scriptOf(o.script), book.current!.save.progress.story[o.script])}
           onAt={(id, turns) => keep(o.script, id, undefined, turns)} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)}
           onBattle={(f, next, turns) => fight({ foe: f, object: null, next, script: o.script, turns })} onFlag={(flag) => act({ type: 'flag', flag })} onGrade={regrade}
@@ -347,6 +348,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             const script = scriptOf(o.script), test = save.settings.voice && heardIn(script).some((h) => voice.canSay(h.key));
             const { gains } = act({ type: 'ending', chapter: o.script, ending });
             if (script.quest || script.tale) tell(`${script.title}　${gainText(gains)}`, 'completed'); else cheer(gains);
+            if (script.tale?.station) act({ type: 'flag', flag: stampOf(script.tale.station) });
             if (script.tale) world!.kingdomScene.relabel(); // 路邊故事不改變城鎮，只換上讀過的記號
              else if (script.quest) redress(); else if (zone.home) { world!.zoneScene.befriend(); redress(); } else world!.zoneScene.restore(redress);
             setOverlay(test ? { kind: 'dictation', script: o.script } : null);

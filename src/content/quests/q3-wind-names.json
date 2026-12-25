@@ -1,0 +1,332 @@
+{
+  "questId": "q3-wind-names",
+  "title": "替風取名字的人",
+  "curriculum": [
+    "自 INd-II-4"
+  ],
+  "grade": 3,
+  "thread": "greywater",
+  "status": "published",
+  "zone": "chime-watch",
+  "giver": "守塔的老奶奶",
+  "note": "每一種風，她都取了名字。只有一種，她說不出是怎麼取的。",
+  "needs": [
+    "done:ch-g3-eleventh-chime"
+  ],
+  "cast": {
+    "elder": "守塔的老奶奶"
+  },
+  "beats": [
+    {
+      "object": "wind-granny",
+      "at": "a01",
+      "until": "b01",
+      "objective": "老奶奶抱著一盆溼床單，瞪著天空。去問問她在等誰"
+    },
+    {
+      "object": "sheet-line",
+      "at": "b01",
+      "objective": "到曬衣繩那邊，幫老奶奶把床單弄乾"
+    }
+  ],
+  "changes": [
+    {
+      "object": "wind-granny",
+      "talk": [
+        "從那邊來的那一個？喔，那個叫「回來」。名字怎麼來的？……咦，怎麼來的？",
+        "新來的那一個，我也寫進名冊了。你們有空，再來甩兩下。"
+      ]
+    },
+    {
+      "object": "soap-tub",
+      "ending": "named-sheet",
+      "talk": [
+        "木盆旁邊的名冊翻開著，最新的一行寫著：「甩床單。要兩個人才吹得起來。」"
+      ]
+    },
+    {
+      "object": "soap-tub",
+      "ending": "named-sneeze",
+      "talk": [
+        "木盆旁邊的名冊翻開著，最新的一行寫著：「小噴嚏。幼龍做的。曬得乾襪子。」"
+      ]
+    }
+  ],
+  "remembers": {
+    "name": "守塔的老奶奶",
+    "note": "她替每一種風取名字。從東南邊來的那一種，她叫它「回來」，卻說不出這個名字是怎麼來的。"
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "今天早上，一點風也沒有。羽毛垂著，草也不動。老奶奶抱著一盆溼床單站在院子裡，瞪著草坡，看樣子是有人約好了要來，結果遲到了。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "阿慢還沒來。它每天早上都來，今天睡過頭了。",
+      "en": "Slow One is late today. Is it still sleeping?",
+      "listen": "late",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "阿慢是誰？欠妳錢嗎？",
+      "en": "Who is Slow One?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "smile",
+      "text": "是風！我的風都有名字。猜得中，送你一個曬衣夾。",
+      "en": "It is a wind! All my winds have names.",
+      "listen": "names",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "風的名冊",
+      "text": "風的名冊（守塔的老奶奶記）\n\n阿慢\n早上從草坡上來。走到一半，會忘記自己要去哪裡。曬得乾手帕，曬不乾棉被。\n\n愛翻書\n吃過午飯來，從南邊來。專門翻你還沒有看完的那一頁。看書要拿石頭壓著。\n\n搶帽子\n傍晚來，跑得最快。搶了又不戴，隨便掛在樹上。奧登丟過好幾頂帽子，都是它掛的。\n\n鑽領口\n冬天從北邊來。脖子縮起來也沒有用，它會等你伸出來。\n\n回來\n從東南邊來。\n\n（這一頁底下空空的，沒有再寫別的字。）",
+      "questions": [
+        {
+          "id": "q3-wind-names-p01-1",
+          "level": "infer",
+          "prompt": "書自己翻了三頁，帽子還好好的在頭上。來的是誰？",
+          "choices": [
+            "阿慢",
+            "愛翻書",
+            "搶帽子",
+            "鑽領口"
+          ],
+          "answer": 1,
+          "explanation": "名冊上說，愛翻書專門翻你還沒有看完的那一頁。"
+        },
+        {
+          "id": "q3-wind-names-p01-2",
+          "level": "retrieve",
+          "prompt": "洗好的棉被，不能等哪一種風來曬？",
+          "choices": [
+            "回來",
+            "搶帽子",
+            "愛翻書",
+            "阿慢"
+          ],
+          "answer": 3,
+          "explanation": "阿慢「曬得乾手帕，曬不乾棉被」。"
+        },
+        {
+          "id": "q3-wind-names-p01-3",
+          "level": "interpret",
+          "prompt": "「回來」這一頁，跟別頁有什麼不同？",
+          "choices": [
+            "字寫得比別頁大",
+            "寫著它喜歡搶東西",
+            "只寫了從哪裡來",
+            "沒有寫它的名字"
+          ],
+          "answer": 2,
+          "explanation": "別的風都寫了脾氣，只有這一頁寫完「從東南邊來」，底下就空著。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "都猜對了？好吧，夾子拿去。可是床單怎麼辦？",
+      "en": "You are right. But my sheets are still wet!",
+      "listen": "wet",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "三條床單掛在繩子上，直直地垂著，一滴一滴往下滴水。老奶奶對著草坡喊了兩聲「阿慢」。一隻羊抬起頭，看看她，又低頭吃草。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "prompt": "沒有風，床單乾不了。你有什麼辦法？",
+      "options": [
+        {
+          "text": "抓住床單的兩頭，用力甩",
+          "next": "b03"
+        },
+        {
+          "text": "坐下來，等阿慢睡醒",
+          "next": "b02b"
+        }
+      ]
+    },
+    "b02b": {
+      "type": "narration",
+      "text": "你們坐下來等。等到影子短了一截，床單還在滴水。幼龍等得打了一個大噴嚏，最靠近牠的那隻襪子，居然晃了兩下。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你和希爾薇一人抓一頭，把床單往上一甩，再往下一壓。呼！床單旁邊明明沒有人，掛在繩子上的襪子卻全部踢起了腳。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "風來了！它從床單底下跑出來！",
+      "en": "Wind! It came from the sheet!",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "prompt": "剛剛那陣風，是哪裡來的？",
+      "options": [
+        {
+          "text": "床單推著空氣跑，空氣一動，就有風",
+          "next": "b06"
+        },
+        {
+          "text": "阿慢躲在床單底下",
+          "next": "b05b"
+        }
+      ]
+    },
+    "b05b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "再甩一次看看。手停了，風也停了。",
+      "en": "Try again. You stop, and the wind stops.",
+      "listen": "stop",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "「原來是這樣。」老奶奶把手貼在臉旁邊，「空氣坐著不動，就沒有風。有人趕它，它跑起來，就是風。」她叫幼龍也來趕。幼龍站上木箱，兩隻翅膀拚命拍。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "襪子在跳舞，床單鼓成一個大肚子，老奶奶的頭巾也歪了。她閉上眼睛，讓這陣小小的風吹了好一會兒。「這一個我不認識。」她說，「新來的。」",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "gentle",
+      "text": "是你們做的，名字給你們取。",
+      "en": "You made this wind. What is its name?",
+      "listen": "name",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "choice",
+      "prompt": "給新來的小風取一個名字。",
+      "options": [
+        {
+          "text": "甩床單",
+          "next": "b10a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "wind-sheet"
+            }
+          ]
+        },
+        {
+          "text": "小噴嚏",
+          "next": "b10b"
+        }
+      ]
+    },
+    "b10a": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "smile",
+      "text": "甩床單。好，聽起來很勤勞。",
+      "en": "Sheet Shaker! That is a busy wind.",
+      "next": "b11"
+    },
+    "b10b": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "smile",
+      "text": "小噴嚏。好，叫它的時候要離遠一點。",
+      "en": "Little Sneeze! I will stand far away.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "她把新名字寫進名冊。字還沒有乾，紙自己掀了一下。誰也沒有拍翅膀，誰也沒有甩床單。繩子上的床單，一條接著一條，全往同一邊飄。",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "回來。",
+      "en": "Come back.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "她說得很順口，手上的夾子都沒有停。你看了看羽毛，風是從東南邊來的。幼龍歪著頭，想了很久。",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "它不是來了嗎？為什麼還要叫它回來？",
+      "en": "It is here now. Why do you say that?",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "tale",
+      "title": "只有這一個",
+      "text": "老奶奶手上拿著夾子，夾子張開著，忘了夾下去。\n\n「對喔。」她說，「它都來了。」\n\n她想了一想，又想了一想。\n\n「人家問我，我都說是我取的。」她說，「阿慢，我取了三天。搶帽子，是奧登追帽子的時候，我笑著笑著想到的。這一個……咦，這一個是怎麼來的？」\n\n風把床單吹起來，蓋住她的臉，又放開。\n\n「第一次吹到的時候，我在洗衣服。嘴巴自己就叫了。」她用溼溼的手，碰了碰自己的嘴唇，「叫完了，我還回頭看，看是誰在說話。」\n\n她往東南邊看。那邊有草坡，有路，再過去是一片白白的霧。什麼人也沒有。\n\n「大概是我老了。」老奶奶說。\n\n她把夾子夾好，拍了拍床單。床單已經乾了一半。",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "你們幫她收好襪子，往塔的另一頭走。走到轉彎的地方，後面傳來一聲「回來！」，又急又短。你們趕快跑回去。她正拿著竹竿，追一隻給風帶走的襪子。",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "不是叫你們。……不過，回來也好，湯煮多了。",
+      "en": "Not you! But stay. There is too much soup.",
+      "listen": "stay",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "branch",
+      "if": {
+        "flag": "wind-sheet"
+      },
+      "then": "z01",
+      "else": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "named-sheet",
+      "title": "甩床單",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "named-sneeze",
+      "title": "小噴嚏",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}

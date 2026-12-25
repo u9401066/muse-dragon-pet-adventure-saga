@@ -1,0 +1,272 @@
+{
+  "questId": "q3-pot-pupil",
+  "title": "第十一響的學生",
+  "curriculum": [
+    "自 INe-II-10"
+  ],
+  "grade": 3,
+  "thread": "companion",
+  "status": "published",
+  "zone": "east-post",
+  "giver": "多姆",
+  "note": "小獅鷲一聽見鈴聲就跳。可是多姆敲的，是鍋子。",
+  "needs": [
+    "done:q3-griffin-landing"
+  ],
+  "cast": {
+    "dom": "多姆",
+    "hagen": "哈根",
+    "gowen": "哥文"
+  },
+  "beats": [
+    {
+      "object": "big-pot",
+      "at": "a01",
+      "until": "b01",
+      "objective": "食堂的大鍋旁邊，多姆拿著船槳，不敢敲下去。去問問他怎麼了"
+    },
+    {
+      "object": "gf-griffin",
+      "at": "b01",
+      "objective": "開飯了，誰也不許出聲。悄悄到院子裡，看看小獅鷲"
+    }
+  ],
+  "adds": [
+    {
+      "id": "gf-griffin",
+      "kind": "npc",
+      "sprite": "windless-griffin-restored",
+      "name": "小獅鷲",
+      "at": [
+        5,
+        18
+      ],
+      "when": "before",
+      "talk": [
+        "小獅鷲蹲在院子的角落，三十步外。牠假裝在看牆，耳朵卻一直朝著食堂。"
+      ]
+    },
+    {
+      "id": "gf-seat",
+      "kind": "npc",
+      "sprite": "windless-griffin-restored",
+      "name": "坐在鍋子裡的獅鷲",
+      "at": [
+        10,
+        17
+      ],
+      "when": "after",
+      "talk": [
+        "小獅鷲坐在洗乾淨的大空鍋裡，只露出頭和尾巴。鍋邊用炭筆寫著：「有人坐。」",
+        "哈根在三十步外拉了一條繩子，繩子上掛著牌子：「看可以，摸不行，餵也不行。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "mess-shelf",
+      "talk": [
+        "架子上空了一個最大的位子。多姆說，那個鍋子借出去了，借給一個不喝湯的。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "到了開飯的時候，多姆舉著船槳站在大鍋前面，就是不敢敲。門口探進來好幾個頭，每個人都餓了，每個人也都把手指頭放在嘴巴上。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "別、別敲！牠在外面！",
+      "en": "D-don't hit the pot! It is outside!",
+      "listen": "pot",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "我敲三下是湯。牠聽了，就跳三下。",
+      "en": "Three hits mean soup. The griffin jumps three times.",
+      "listen": "jumps",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠以為是鈴聲！第十一只鈴一響，牠就會飛！",
+      "en": "It thinks your pot is the bell!",
+      "listen": "bell",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "麵粉袋上的對話",
+      "text": "（昨天晚上，多姆和哥文在廚房說話。尤安躲在桌子底下，把聽到的都寫在麵粉袋上。）\n\n哥文：多、多姆，牠今天又跳了。\n\n多姆：我敲三下，是湯，牠就跳三下。敲四下，是昨天的湯，牠就跳四下。\n\n哥文：牠知、知道那是昨天的湯嗎？\n\n多姆：不知道。牠又不喝。我一口也沒有餵過牠。\n\n哥文：湯匙掉在地上，噹的一聲，牠也、也跳了。\n\n多姆：跳了一下。可是哈根打噴嚏那麼大聲，牠沒有跳。\n\n哥文：是渡、渡鴉跳了。\n\n多姆：所以我不敲了，改用喊的。開飯了！\n\n哥文：你第一次喊，牠只把耳朵轉過來。我好、好高興。\n\n多姆：高興得太早。第二次喊，牠還是沒有跳，可是牠一直在看。\n\n哥文：看什、什麼？\n\n多姆：看你們。我一喊，你們就往食堂跑。\n\n哥文：第三次喊，牠就跳、跳起來了，跑得比我還快。\n\n多姆：牠不是來喝湯的。我看，牠是喜歡跟大家一起跑。\n\n哥文：那明、明天怎麼辦？\n\n多姆：明天，誰都不准出聲。",
+      "questions": [
+        {
+          "id": "q3-pot-pupil-p01-1",
+          "level": "infer",
+          "prompt": "還沒有改用喊的以前，什麼聲音會讓獅鷲跳起來？",
+          "choices": [
+            "很大聲的聲音",
+            "噹噹響的聲音",
+            "人說話的聲音",
+            "渡鴉叫的聲音"
+          ],
+          "answer": 1,
+          "explanation": "敲鍋子、湯匙掉在地上，牠都跳。哈根的噴嚏也很大聲，牠卻沒有跳。"
+        },
+        {
+          "id": "q3-pot-pupil-p01-2",
+          "level": "retrieve",
+          "prompt": "多姆喊到第幾次，獅鷲才跟著跳起來？",
+          "choices": [
+            "第一次",
+            "第二次",
+            "第三次",
+            "第四次"
+          ],
+          "answer": 2,
+          "explanation": "哥文說：「第三次喊，牠就跳、跳起來了。」"
+        },
+        {
+          "id": "q3-pot-pupil-p01-3",
+          "level": "infer",
+          "prompt": "獅鷲為什麼學得會？",
+          "choices": [
+            "每次喊完，大家都跑起來",
+            "多姆每天都餵牠喝一碗湯",
+            "哈根在旁邊教牠說人話",
+            "牠本來就聽得懂人說話"
+          ],
+          "answer": 0,
+          "explanation": "第二次喊的時候，牠一直看著大家往食堂跑。第三次，牠就跟著跑了。多姆一口也沒有餵過牠。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "今天不敲，也不喊。湯好了，我眨眼睛。",
+      "en": "No hitting. No shouting. I will wink.",
+      "listen": "wink",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "多姆眨了左眼。大家踮起腳尖往裡面走，哥文忍住咳嗽，忍得眼睛都紅了。鍋蓋一掀，熱氣冒出來，香味從窗子飄了出去。誰也沒有出聲。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "院子的角落裡，小獅鷲抬起頭。沒有噹，也沒有喊。牠的鼻子動了一下，又動了一下。然後牠站起來，尾巴豎得直直的。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "prompt": "沒有聲音，牠怎麼知道開飯了？",
+      "options": [
+        {
+          "text": "牠聞到了香味",
+          "next": "b03"
+        },
+        {
+          "text": "牠看見多姆眨眼睛",
+          "next": "b02b"
+        }
+      ]
+    },
+    "b02b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "多姆在屋子裡，牠看不見。可是我聞得到，牠也聞得到！",
+      "en": "It can't see Dom. But it can smell the soup!",
+      "listen": "smell",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "tale",
+      "title": "有人坐",
+      "text": "小獅鷲飛起來了。\n\n大人把孩子往後拉，拉到石桌後面。多姆擋在食堂門口，兩手張得開開的：「湯是燙的！不准進來！」\n\n牠沒有要進去。\n\n院子中間，放著另外一個大鍋子，是最大的那一個，早上才洗過，倒過來曬乾了，又翻回來。裡面空空的，涼涼的，太陽照得亮亮的。\n\n學會停下來以後，牠愛停在哪裡，就停在哪裡。小獅鷲繞了一圈，張開翅膀，伸出腳。\n\n咚！\n\n牠跳進鍋裡，剛剛好。只剩一個頭在外面，還有一條尾巴。\n\n鍋子搖過來，搖過去，搖過來，不搖了。\n\n小獅鷲把下巴擱在鍋邊上，眼睛瞇了起來。看牠的臉就知道：這裡有人坐了。\n\n「我的鍋子！」多姆說。\n\n「牠的鍋子。」哈根說。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "喊牠，牠耳朵轉了轉，不動。湯的香味飄過去，牠鼻子動了動，還是不動。多姆急得團團轉，晚上還要用那個鍋子煮豆子。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "prompt": "不能過去抱牠，也不能餵牠。怎麼讓牠自己跳出來？",
+      "options": [
+        {
+          "text": "再喊大聲一點",
+          "next": "b05b"
+        },
+        {
+          "text": "站在遠遠的地方，敲一下湯匙",
+          "next": "b05c"
+        }
+      ]
+    },
+    "b05b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "開飯了！……看吧，牠覺得牠已經到了。",
+      "en": "Dinner time! See? It thinks it is there already.",
+      "next": "b05c"
+    },
+    "b05c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "這裡是平地，牠跳一下，不會掉下去。可以敲。",
+      "en": "The ground is flat here. It can jump safely.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "多姆退到三十步外，拿湯匙在水桶邊上敲了一下。噹。小獅鷲連想都沒有想，整隻往上一跳，跳出了鍋子，翅膀一張，飛到牆外的草地上去了。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "dom",
+      "expr": "excited",
+      "text": "快！把鍋子搬進去！",
+      "en": "Quick! Take the pot inside!",
+      "listen": "quick",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "哈根和佛列抬起鍋子就跑。跑到門口，兩個人回頭看了一眼。小獅鷲站在草地上，看著鍋子剛剛放的那個地方，頭歪左邊，再歪右邊。",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "……唉，搬回去。豆子用小鍋煮，分兩次。",
+      "en": "Oh well. Put it back. I have small pots.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "從那天起，中午開飯，多姆又敲鍋子了。敲三下，是湯。院子裡，有一個大鍋子也跟著跳三下，然後，自己坐好。",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "seat-taken",
+      "title": "有人坐",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}
