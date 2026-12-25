@@ -149,39 +149,37 @@ export function Reading({ node, art, found, keep, translation, known, onDone, on
 }
 
 type Testify = Extract<StoryNode, { type: 'testify' }>;
-/** 對證：聽完證詞，挑出站不住腳的一句，再拿出與它矛盾的證物 */
+/** 對證：上面是他說的話，下面是紀錄。先點一句說錯的話，再點和它對不上的紀錄，都在同一頁 */
 function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node: Testify; cast: Script['cast']; onDone: () => void }) {
-  const [claim, setClaim] = useState<number | null>(null);
-  const [confirmed, setConfirmed] = useState(false);
-  const [solved, setSolved] = useState<number[]>([]);
-  const [says, setSays] = useState<string | null>(null);
-  const left = node.claims.filter((c, i) => c.evidence && !solved.includes(i)).length, name = nameOf(node.speaker, cast);
-  const stance = STANCE[node.speaker];
-  const witness = <Face code={faceOf(node.speaker, cast)} name={name} />;
-  if (claim !== null) return (
-    <section className="sheet">
-      <div className="witness">{witness}<p className="count">{name}說</p></div><blockquote>{node.claims[claim]!.text}</blockquote>
-      <h2 className="ask">哪一份證物和這句話對不上？</h2>
-      <div className="scroll choices">{node.evidence.map((e) => (
-        <button key={e.id} type="button" className="choice" onClick={() => {
-          const c = node.claims[claim]!, hit = c.evidence === e.id;
-          setConfirmed(hit);
-          if (hit) setSolved((s) => [...s, claim]);
-          setSays(hit ? `${name}：${c.reply}` : '你把這份證物放在他面前。兩邊說的是同一件事，沒有對不上的地方。');
-          setClaim(null);
-        }}><b className="name">{e.title}</b>{e.quote}</button>))}</div>
-      <button type="button" className="quiet" onClick={() => setClaim(null)}>再聽一次證詞</button>
-    </section>
-  );
+  const [claim, setClaim] = useState<number | null>(null), [solved, setSolved] = useState<number[]>([]), [fine, setFine] = useState<number[]>([]);
+  const [says, setSays] = useState<{ text: string; hit: boolean } | null>(null), misses = useRef(0), records = useRef<HTMLHeadingElement>(null), top = useRef<HTMLDivElement>(null);
+  const all = node.claims.filter((c) => c.evidence).length, left = all - solved.length, name = nameOf(node.speaker, cast), stance = STANCE[node.speaker];
+  const pick = (i: number) => { setSays(null); setClaim(i === claim ? null : i); if (i !== claim) requestAnimationFrame(() => records.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
+  const show = (id: string) => {
+    if (claim === null) { setSays({ hit: false, text: `先從上面點一句${name}說的話，再拿這張紀錄來比。` }); return; }
+    const c = node.claims[claim]!, hit = c.evidence === id;
+    if (hit) { setSolved([...solved, claim]); setSays({ hit, text: `${name}：${c.reply}` }); setClaim(null); }
+    else if (c.evidence) { setSays({ hit, text: '這句話確實有問題，不過這張紀錄說的是別的事。換一張比比看。' }); return; }
+    // 每試錯兩次，就把一句沒有問題的話劃掉
+    else if (++misses.current % 2 === 0) { setFine([...fine, claim]); setClaim(null); setSays({ hit, text: '這句話和紀錄一樣，沒有說錯，已經幫你劃掉了。換一句看看。' }); }
+    else { setClaim(null); setSays({ hit, text: '這句話和紀錄沒有衝突。換一句看看。' }); }
+    top.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
   return (
-    <section className="sheet">
-      {stance && <img className="stance" src={left === 0 ? stance.yield : stance.stand} alt="" />}
-      <div className="witness">{!stance && witness}<p className="count">{name}的證詞{left > 0 && `　還有 ${left} 句站不住腳`}</p></div>
-      <h2 className="ask">{node.prompt}</h2>
-      <div className="scroll choices">{node.claims.map((c, i) => (
-        <button key={i} type="button" className={solved.includes(i) ? 'choice right' : 'choice'} disabled={left === 0 || solved.includes(i)} onClick={() => { setSays(null); setClaim(i); }}>{c.text}{solved.includes(i) && <b>已經查清楚</b>}</button>))}</div>
-      {says && <p className="why" role="status">{confirmed && <ProofSeal speaker={node.speaker} />}{says}</p>}
-      {left === 0 ? <button type="button" className="go" onClick={onDone}>{name}沒有再說話</button> : back}
+    <section className="sheet testify">
+      <div className="witness">{!stance && <Face code={faceOf(node.speaker, cast)} name={name} />}<p className="count">{name}說的話　{left > 0 ? `說錯 ${all} 句，找到 ${solved.length} 句` : '說錯的都找到了'}</p></div>
+      <div className="scroll"><div ref={top} />
+        {stance && <img className="stance" src={left === 0 ? stance.yield : stance.stand} alt="" />}
+        <h2 className="ask">{node.prompt}</h2>
+        <h3><i>1</i>點一句你覺得說錯的話</h3>
+        <div className="choices claims">{node.claims.map((c, i) => { const ok = solved.includes(i), no = fine.includes(i); return (
+          <button key={i} type="button" className={`choice${ok ? ' right' : no ? ' struck' : i === claim ? ' on' : ''}`} aria-pressed={i === claim} disabled={left === 0 || ok || no} onClick={() => pick(i)}>「{c.text}」{ok && <b>說錯了，已經找到</b>}{no && <b>沒有說錯</b>}</button>); })}</div>
+        {left > 0 && <><h3 ref={records} className={claim === null ? 'wait' : ''}><i>2</i>{claim === null ? '再點一張和它對不上的紀錄' : '哪一張紀錄和這句話對不上？'}</h3>
+          {claim !== null && <blockquote>「{node.claims[claim]!.text}」</blockquote>}
+          <div className="choices records">{node.evidence.map((e) => <button key={e.id} type="button" className={claim === null ? 'choice record wait' : 'choice record'} onClick={() => show(e.id)}><b className="name">{e.title}</b>{e.quote}</button>)}</div></>}
+      </div>
+      {says && <p className="why" role="status">{says.hit && <ProofSeal speaker={node.speaker} />}{says.text}</p>}
+      {left === 0 ? <button type="button" className="go" onClick={onDone}>接著聽下去</button> : back}
     </section>
   );
 }

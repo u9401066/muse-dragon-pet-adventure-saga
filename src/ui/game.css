@@ -85,6 +85,11 @@ article { padding: 12px 0; border-bottom: 1px solid #3a281755; } .sheet.map { pa
 .words .en { display: block; font: calc(17px * var(--t))/1.5 var(--sans); color: var(--soft); margin-bottom: 4px; } .words .en.only { font-size: calc(20px * var(--t)); line-height: 1.6; color: var(--ink); }
 .quiet.small { min-height: 44px; padding: 4px 14px; margin-top: 6px; font-size: 15px; } fieldset.wrap { flex-wrap: wrap; } fieldset.wrap label { flex: 1 1 45%; }
 .sheet h3 { margin: 16px 0 0; font: 700 18px/1.5 var(--kai); color: var(--red); } .tabs button { padding: 4px 2px; font-size: 15px; } .scroll.choices { align-content: start; }
+/* 選項多的時候讓頁面往下捲，不要把每一格壓扁，否則字會被下一格蓋住 */
+.sheet .choices { grid-auto-rows: max-content; }
+.testify h3 { display: flex; gap: 8px; align-items: center; margin: 12px 0 8px; font-size: calc(17px * var(--t)); } .testify h3 i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--red); color: #fff6e0; font: 700 15px/24px var(--kai); text-align: center; } .testify h3.wait { opacity: .75; }
+.testify blockquote { margin-bottom: 10px; font-size: calc(18px * var(--t)); line-height: 1.55; } .testify .records { padding-bottom: 8px; } .testify .stance { display: block; margin: 0 auto; height: 24cqh; } .testify .choice.on { border-color: var(--red); background: #fdeccb; outline: 2px solid var(--red); } .testify .record { background: #efe2bd; border-style: solid; border-left-width: 5px; } .testify .record.wait { opacity: .85; }
+
 blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--red); font: calc(20px * var(--t))/1.7 var(--kai); } .choice b.name { font: 700 17px var(--kai); color: var(--red); margin-bottom: 2px; }
 .ranked { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; } .ranked i { display: grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid var(--ink); border-radius: 50%; font-style: normal; font-weight: 700; }
 .reader { align-self: center; height: 24vh; object-fit: contain; } .heard { font-size: 21px; line-height: 1.6; } .spell { width: 100%; min-height: 54px; padding: 6px 12px; font: 700 28px/1.5 var(--sans); letter-spacing: .12em; text-align: center; color: var(--ink); background: #fffaea; border: 1.5px solid var(--ink); border-radius: 6px; }

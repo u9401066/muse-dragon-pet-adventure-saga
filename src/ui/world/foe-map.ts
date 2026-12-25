@@ -20,7 +20,7 @@ export function foeOnMap(textures: Phaser.Textures.TextureManager, id: string, p
 
 function shrink(img: HTMLImageElement): HTMLCanvasElement {
   const k = 256 / img.height, w = Math.round(img.width * k), rough = paint(w, 256, (g) => g.drawImage(img, 0, 0, w, 256));
-  const { data } = rough.getContext('2d')!.getImageData(0, 0, w, 256);
+  const { data } = rough.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, w, 256);
   let [x0, y0, x1, y1] = [w, 256, 0, 0];
   for (let i = 3; i < data.length; i += 4) if (data[i]! > 40) { const x = (i >> 2) % w, y = Math.floor((i >> 2) / w); x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); }
   if (x1 <= x0 || y1 <= y0) return rough;

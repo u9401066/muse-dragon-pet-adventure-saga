@@ -3,6 +3,7 @@ import { StationAlbum } from '../../assets/maps/station-fit/Album.tsx';
 import { STATION, PORTRAIT } from './art-list.ts';
 import { EchoBook } from '../../assets/map/memory/Book.tsx';
 import { Changes } from './Changes.tsx';
+import { FoeBook, metFoes } from './FoeBook.tsx';
 import { WaysideBook } from './Wayside.tsx';
 import { useState, type ReactNode } from 'react';
 import { lookedAt, stampOf, stations, waysides } from './realm.ts';
@@ -48,7 +49,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   );
   if (tab === 'tasks') return <Leaf head={head}><Tasks save={save} here={here} onLead={onLead} reread={reread} listen={listen} /></Leaf>;
   return <section className="sheet">{head}
-    <Jumps list={[['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['proof', '證物', proofs.length], ['road', '走過的地方', 0]]} />
+    <Jumps list={[['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['proof', '證物', proofs.length], ['foes', '失名者', 0], ['road', '走過的地方', 0]]} />
     <div className="scroll">
       <h3 id="to-found">撿到的文字</h3>
       <p className="soft">{fresh.length > 0 ? '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
@@ -60,6 +61,8 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       <h3 id="to-proof">證物</h3>
       <p className="soft">{proofs.length > 0 ? '讀過的信、帳本和抄件都收在這裡。有人說的話和它對不上的時候，再拿出來看。' : '還沒有證物。讀過的信和帳本會收在這裡。'}</p>
       {proofs.map((n) => <button key={n.title} type="button" className="found" onClick={() => setProof(n)}><span><b>{n.title}</b></span><span>{n.text.replaceAll('\n', ' ').slice(0, 34)}……</span></button>)}
+      <h3 id="to-foes">失名者圖鑑{metFoes(progress).length > 0 && <small>　{metFoes(progress).length} 種</small>}</h3>
+      <FoeBook progress={progress} />
       <h3 id="to-road">走過的地方</h3>
       <Changes progress={progress} here={here} onGo={onGo} />
       <EchoBook progress={progress} zones={zones} here={here} onGo={onGo} />
