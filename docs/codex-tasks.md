@@ -13,11 +13,12 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 1. ✅ 下學期第七批支線的人物（`cast020b`），還多交了五位鎮民的動作（`assets/map/gestures/`），已接進遊戲。
 2. ✅ 第七批支線的物件（`objects020b`），已接進遊戲。
-3. **長路故事的人物**：只要立繪（路邊故事不上地圖），表情見 `npc-list.md` 各人的「立繪」欄。銀脊十位 ✅。**現在畫這二十位**：低語林 `hetta`、`aldo`、`myron`、`emil`、`serin`、`lottie`、`alvin`、`june`、`quill`、`warren`；風切高原 `remy`、`beatrix`、`holly`、`haakon`、`fabian`、`corvin`、`leda`、`fitz`、`haldor`、`sera`。分支 `cast-roads3`。三燈灣十位 ✅。**接著畫舊河原十位**： `morton`、`mika`、`philip`、`yuna`、`gino`、`doug`、`orla`、`berta`、`naya`、`horst`。分支 `cast-roads4`。
-4. **長路故事的插圖**：[`scene-list.md`](scene-list.md) 裡 `w` 開頭的，每則 2 張。銀脊三、五年級 20 張 ✅；接著畫低語林 20 張、風切高原 20 張（分支 `pages-roads2`），再來是舊河原 20 張（分支 `pages-roads3`）。三燈灣 21 張 ✅。〈草叢裡的回信〉的油燈要有可以開合的鐵蓋片。`r3-03`、`r3-08`、`r4-03`、`r5-03` 的去背殘邊 ✅ 已修；`assets/ref/expedition/muse/r5-08.webp` 還有洋紅色殘邊，請修掉。
+3. ✅ 長路故事的人物，五十位全部收下。
+4. ✅ 長路故事的插圖，五十則、一百零一張全部收下；`r5-08` 的殘邊也修好了。
 5. ✅ 答謝小物 15 件（`keepsakes020`）。
 6. ✅ 岔路旅店與封印書庫的支線插圖全部到齊（`pages-quests`）。
-7. 石磨鎮第一章插圖 ✅。有空再畫介面元件第二批（[`ui-kit.md`](ui-kit.md)）與雁歸驛三種怪（`stele-turtle`、`ink-carp`、`lost-goose`）。
+7. **現在先畫這個：封面與開場動畫**，五層封面加五格動畫，規格見 [`opening.md`](opening.md)，分支 `opening`。
+8. 接著畫雁歸驛的 `stele-turtle`、`ink-carp`（`lost-goose` ✅ 已收下），再做介面元件第二批（[`ui-kit.md`](ui-kit.md)）。
 
 人物的姓名、代號以 `npc-list.md` 為準；`src/ui/art-list.ts` 由程式產生，合併時我會重產，不必手動解衝突。
 
