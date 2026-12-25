@@ -108,11 +108,12 @@ Claude 只能用電腦上的模擬手機測，**真的手機只有 Muse 和主�
 
 還沒做的：請真人各打三場，把答對率記下來校正 `scripts/balance.ts` 的假設，不要寫是誰。另外請留意 `chained-tome`：裝備好、答得又快的孩子三題就打完，下一輪可以考慮加一點血量。
 
-## M-9 支線插圖（52 張）
+## M-9 支線插圖（長期）
 
-`docs/scene-list.md` 裡檔名是 `q3-`、`q5-` 開頭的都歸 Muse，主線（`ch-` 開頭）歸 Codex，兩邊不重複。
+`docs/scene-list.md` 裡檔名是 `q3-`、`q5-` 開頭的都歸 Muse，主線（`ch-`、`m` 開頭）歸 Codex，兩邊不重複。
 
 1. 規格與禁忌照該檔第 2 節；人物的臉、衣服照 `assets/ref/npc-*.webp` 與 `assets/ref/` 的希爾薇、幼龍設定圖，**一定要用參考圖生成，不能只用文字描述**。
 2. **先交兩張確認畫風**：`q3-unsold-boat--c06`、`q5-miras-lamp--t01`。請和 `assets/scenes/ch-g5-silent-granary--t01.webp` 並排比較，筆觸、色調、邊緣要像同一本書。
-3. 通過後再畫其餘 50 張；有新人物的，等 Codex 的設定圖通過。畫風對不上就不勉強，改由 Codex 畫。
-4. 登記到 `assets/MANIFEST.md`，推到 `agent/muse/art-quests`。
+3. 前 29 張 ✅ 已收下，畫風通過。接著畫清單裡 `q` 開頭、還沒有 ✅ 的；優先畫最早會遇到的石磨鎮與無聲穀窖。有新人物的，等 Codex 的設定圖通過。畫風對不上就不勉強，改由 Codex 畫。
+4. **請交真正的 webp 檔**（上一批推上來的是 base64 文字，由 Claude 轉回圖檔）。登記到 `assets/MANIFEST.md` 時只加新列，不要動別人的列。推到 `agent/muse/art-quests`。
+5. 〈倒掛的客人〉不可以畫成有人靠近或用燈照蝙蝠；〈不敢放下的手〉不可以有人碰鳥巢。這些是孩子會模仿的安全細節。

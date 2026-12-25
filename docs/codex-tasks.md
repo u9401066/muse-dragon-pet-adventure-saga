@@ -11,11 +11,11 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 |---|---|---|---|
 | ~~C1 戰鬥主角動作~~ | ✅ 已收下並接進遊戲：希爾薇 4 動作、幼龍 3、少年龍 3 | — | 完成 |
 | **C2 失名者（長期）** | 十九種 ✅ 已收下，已寫好的章節全部到齊。接著照 [`monster-list.md`](monster-list.md) 畫雁歸驛的 `stele-turtle`、`ink-carp`、`lost-goose` | `assets/foes/**`、`foes.json`、`bestiary.md` | 3 |
-| **C3 小地圖補件** | 行囊、布告板、雪地等 ✅ 已接進遊戲。**新增 28 件急件**見 [`map-art-list.md`](map-art-list.md)「第二幕以後的物件」，先畫鵝的木盆、果餅架、布巾、驢車、草袋牆；其餘借用圖看 [`scene-objects.md`](scene-objects.md) | `assets/map/**` | **1** |
+| **C3 小地圖補件** | **現在最急。** [`map-art-list.md`](map-art-list.md)「第二幕以後的物件」32 件，先畫鵝的木盆、果餅架、布巾、驢車、草袋牆；接著是「支線與鎮民故事的物件」（2026-12-25 新增）。缺哪些以 [`scene-objects.md`](scene-objects.md) 為準 | `assets/map/**` | **1** |
 | **C4 戰鬥手感與換裝** | 營火夜談 ✅ 由 Claude 完成。**接著做兩件事**，見 C4 小節：①四種新怪的破綻與大招 ✅ ②把換裝補齊（討債的劍、穀窖守衛劍 ✅）。**血量、傷害、週期改由 Muse 調**，請不要動 | `src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/battle-art.ts`、`src/ui/world/BattleScene.ts`、`tests/duel.smoke.ts`、`assets/battle/worn/**` | 1 |
 | ~~C5 裝備與用品圖~~ | ✅ 12 件已收下並接進遊戲。只剩重畫 2 件，見 C5 小節 | `assets/items/**` | 3 |
-| **C10 人物設定圖** | 前 27 人 ✅。**新增 33 人**（石磨鎮、無聲穀窖第二幕以後），見 [`npc-list.md`](npc-list.md) 第 7 節。先交 `beth`、`mori` 兩張確認 | `assets/ref/npc-*.webp` | **1** |
-| **C6 人物立繪** | 新人物各先畫 `neutral` 一張，其餘表情等設定圖通過。名單見 [`scene-objects.md`](scene-objects.md) 的「要畫的人物」 | `assets/portraits/**` | 2 |
+| **C10 人物設定圖** | 前 60 人 ✅。**新增 12 人**見 [`npc-list.md`](npc-list.md) 第 8 節。奧弗只在插圖出現；尼爾、皮貨商人、歐格、諾雅只在對話出現，不必畫立牌 | `assets/ref/npc-*.webp` | 2 |
+| **C6 人物立繪與立牌** | 77 人的三面立牌與平常表情 ✅ 全部收下，圖包與轉身補丁已套用。接著只剩新人物，名單見 [`scene-objects.md`](scene-objects.md)「要畫的人物」 | `assets/portraits/**`、`assets/map/npc-*` | 2 |
 | ~~C7 戰鬥背景~~ | ✅ 12 張已收下，`crossroads-inn` 雨夜版也已換上。其餘等後面章節的劇本 | `assets/battle/*.webp` | 完成 |
 | **C8 劇情插圖** | 只畫**主線**（`ch-`、`m` 開頭），支線（`q`）由 Muse 畫。先畫序章三張與 `ch-g3-millstone-wall--t01`，再畫 `m3-growing-granary--t03`、`m3-line-46--t02`、`m5-snowbound--t03`、`m5-count-together--c08`。有新人物的，等設定圖通過。見 [`scene-list.md`](scene-list.md) | `assets/scenes/ch-*`、`assets/scenes/m*` | 1 |
 | **C15 行囊與選單外觀** | ✅ 已接進遊戲：行囊用你的石廳版面（`src/ui/Bag.tsx`、`pack.css`），選單、受擊碎屑、五塔印記照 `gear-room` 分支收下。少年龍用戰鬥掛點。`Dressing.tsx` 沒有另外掛上。**想請你補**：希爾薇立繪的頭盔、鎧甲、手套、靴子、腰帶分層，以及幼龍立繪專用的額飾 | `assets/items/pack/**` | 3 |
@@ -70,7 +70,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | `in-shelf-jars.webp`、`in-table-bread.webp`、`in-candles.webp`、`in-tally.webp`、`in-spindle.webp`、`in-brushes.webp`、`in-measure-box.webp` | 室內：陶罐架、擺了麵包和蠟燭的矮桌、三叉燭臺、刻滿記號的石板（**不可有可讀的字**）、紡錘、一罐刷子、量糧的方斗 |
 | `npc-<代號>.webp` | 三燈港、雷痕崖的鎮民，等 C10 設定圖通過後畫；另交湯瑪、蘿絲、小布的 `-side`、`-back`（**改看 C14 的逐人清單**） |
 
-## C14 地圖上的人物立牌
+## C14 地圖上的人物立牌 ✅ 74 人三面已收下
 
 逐人清單、規格與順序在 [`map-figures.md`](map-figures.md)。先交 `npc-martha`、`npc-tilly` 各三面當樣圖。取代 C3 補件表最後一列。
 
@@ -99,7 +99,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 ## C8 劇情插圖
 
-**47 張可以開畫，逐張的畫面、出場人物與規格見 [`scene-list.md`](scene-list.md) 第 2 節。**
+**還缺的張數與逐張的畫面、出場人物與規格見 [`scene-list.md`](scene-list.md) 第 2 節。**
 人物先照 [`npc-list.md`](npc-list.md) 定設定圖，再畫有配角的插圖。先交 `ch-g5-silent-granary--t01`（沒有配角）確認方向。
 
 ## C11 龍的外觀
