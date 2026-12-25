@@ -12,7 +12,7 @@ export function EchoBook({progress, zones, here, onGo}: Props) {
   pages.sort((a,b) => score(a)-score(b));
   const unread = pages.filter(p => !p.e.read).length;
   return <details className="echo-book">
-    <summary style={{padding:'0.7em 0',cursor:'pointer'}}><b>遠方的回音</b>　{unread ? unread+' 處有新變化' : '翻閱舊事'}</summary>
+    <summary style={{padding:'0.7em 0',cursor:'pointer'}}><b>遠方的回音</b>　{unread ? unread+' 處有新變化' : '翻翻以前的事'}</summary>
     {pages.map(({z,e}) => {
       const i = icons.indexOf(e.icon);
       return <article key={e.flag}>

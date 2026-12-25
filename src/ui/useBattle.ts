@@ -46,7 +46,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
     const anvil = z.objects.find((e) => e.forge);
     goZone(z, anvil ? [(anvil.at[0] + 0.5) * TILE, (anvil.at[1] + 1.5) * TILE] : null);
     flush();
-    tell(`希爾薇收劍，帶著龍和你回到${z.name}。先歇一歇，東西一樣都沒少`);
+    tell(`希爾薇收劍，帶著龍和你回到${z.name}。先休息一下，東西一樣都沒少`);
   };
   /** 在路上落敗：回到最近一個去過的城鎮 */
   const retreat = () => {

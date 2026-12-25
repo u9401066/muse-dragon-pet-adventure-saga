@@ -121,7 +121,7 @@ export function Reading({ node, art, found, keep, onDone, onLeave, onAnswer }: {
       }} />
       {done && <p className="why">{q.explanation}</p>}
       <div className="row">
-        <button type="button" className="quiet" onClick={() => setLetter(true)}>回頭再讀</button>
+        <button type="button" className="quiet" onClick={() => setLetter(true)}>再讀一次文章</button>
         {done && <button type="button" className="go" onClick={() => {
           if (index + 1 >= node.questions.length) { desk.mark(keep, null); return onDone(); }
           setIndex(index + 1); setPicked([]); mark(index + 2);
@@ -150,7 +150,7 @@ function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node: 
           const c = node.claims[claim]!, hit = c.evidence === e.id;
           setConfirmed(hit);
           if (hit) setSolved((s) => [...s, claim]);
-          setSays(hit ? `${name}：${c.reply}` : '你把這份證物放在他面前。兩邊說的是同一回事，並沒有對不上的地方。');
+          setSays(hit ? `${name}：${c.reply}` : '你把這份證物放在他面前。兩邊說的是同一件事，沒有對不上的地方。');
           setClaim(null);
         }}><b className="name">{e.title}</b>{e.quote}</button>))}</div>
       <button type="button" className="quiet" onClick={() => setClaim(null)}>再聽一次證詞</button>
@@ -162,7 +162,7 @@ function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node: 
       <div className="witness">{!stance && witness}<p className="count">{name}的證詞{left > 0 && `　還有 ${left} 句站不住腳`}</p></div>
       <h2 className="ask">{node.prompt}</h2>
       <div className="scroll choices">{node.claims.map((c, i) => (
-        <button key={i} type="button" className={solved.includes(i) ? 'choice right' : 'choice'} disabled={left === 0 || solved.includes(i)} onClick={() => { setSays(null); setClaim(i); }}>{c.text}{solved.includes(i) && <b>已經對證</b>}</button>))}</div>
+        <button key={i} type="button" className={solved.includes(i) ? 'choice right' : 'choice'} disabled={left === 0 || solved.includes(i)} onClick={() => { setSays(null); setClaim(i); }}>{c.text}{solved.includes(i) && <b>已經查清楚</b>}</button>))}</div>
       {says && <p className="why" role="status">{confirmed && <ProofSeal speaker={node.speaker} />}{says}</p>}
       {left === 0 ? <button type="button" className="go" onClick={onDone}>{name}沒有再說話</button> : back}
     </section>
@@ -185,7 +185,7 @@ function Order({ node, back, onDone }: { back: React.ReactNode; node: Extract<St
       <h2 className="ask">{node.prompt}</h2><p className="soft">{node.hint ?? '依照發生的先後點選，再點一次可以取消。'}</p>
       <div className="scroll choices">{items.map((x) => { const n = picked.indexOf(x); return (
         <button key={x} type="button" className={`choice ranked ${done ? 'right' : ''}`} disabled={done} onClick={() => { setChecked(false); setPicked((p) => (n < 0 ? [...p, x] : p.filter((y) => y !== x))); }}><i>{n < 0 ? '' : n + 1}</i>{x}</button>); })}</div>
-      {checked && <p className="why" role="status">{done ? node.explanation : good === 0 ? '第一件就不對。想想看，哪一件事沒發生，後面的都不會發生？' : `前 ${good} 件排對了，從第 ${good + 1} 件開始再想想。`}</p>}
+      {checked && <p className="why" role="status">{done ? node.explanation : good === 0 ? '第一件就排錯了。想想看，哪一件事沒有發生，後面的事就都不會發生？' : `前 ${good} 件排對了，從第 ${good + 1} 件開始再想想。`}</p>}
       {!done && back}
       {done ? <button type="button" className="go" onClick={onDone}>就是這樣</button>
         : <button type="button" className="go" disabled={picked.length < items.length} onClick={() => setChecked(true)}>這樣排</button>}
@@ -227,7 +227,7 @@ export function Mend({ node, onDone }: { node: Extract<StoryNode, { type: 'mend'
   const check = () => {
     const good = placed.flatMap((v, i) => (v === i ? [i] : []));
     setFixed(good); setPlaced(placed.map((v, i) => (v === i ? v : null)));
-    if (good.length < pieces.length) setSays(good.length ? `有 ${good.length} 片密合了。剩下的再讀讀看，上一片的話接到哪裡去？` : '撕痕都對不上。先找找看，哪一片像是開頭？');
+    if (good.length < pieces.length) setSays(good.length ? `有 ${good.length} 片拼對了。剩下的再讀讀看，上一片的話應該接哪一片？` : '撕開的邊都對不起來。先找找看，哪一片像是開頭？');
   };
   const scrap = (i: number) => <span className="scrap" style={{ clipPath: tornEdge(i, cols, pieces.length) }}>{pieces[i]}</span>;
   return (

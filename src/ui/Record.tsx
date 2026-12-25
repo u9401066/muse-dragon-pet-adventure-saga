@@ -20,13 +20,13 @@ export function Record({ save, keep }: { save: SaveData; keep: Keeping }) {
     ['目前在', at], ['旅伴', `希爾薇 ${sylvie.level} 級、${dragon.name || '幼龍'}（${STAGE_NAME[dragon.stage]}）${levelOf(dragon.xp)} 級`],
     ['讀完的章節', ended.length ? ended.map((z) => chapterTitle(z.story)).join('、') : '還沒有'],
     ['完成的故事', `主線 ${acts.filter((q) => q.thread === 'main').length} 幕、託付 ${acts.filter((q) => q.thread !== 'main').length} 件`],
-    ['拾來的文字', `讀過 ${readings.filter((r) => finished(r, p)).length} 篇`], ['答過的題', `${all} 題，答對 ${right} 題`], ['金幣、星莓', `${save.player.coins} 枚、${countOf(save, 'star-berry')} 顆`],
+    ['撿到的文字', `讀過 ${readings.filter((r) => finished(r, p)).length} 篇`], ['答過的題', `${all} 題，答對 ${right} 題`], ['金幣、星莓', `${save.player.coins} 枚、${countOf(save, 'star-berry')} 顆`],
   ];
   return <>
     <div className="grow"><h3>存檔</h3>
       <p><b>{STATE[keep.state]}</b>　{new Date(keep.savedAt).toLocaleString('zh-TW', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
       <p className="soft">存在{WHERE[keep.where]}。每答一題、每翻一頁都會自動存，走路時每 6 秒記一次位置。戰鬥打到一半離開，會從那一場的開頭再打。</p>
-      <div className="row"><button type="button" className="go" disabled={keep.state === 'saving'} onClick={() => void keep.onSave().then((ok) => setDone(ok ? '寫好了。現在關掉也沒關係。' : '還沒存好，會自動再試。請先別關掉。'))}>{keep.state === 'saving' ? '正在寫…' : '立即存檔'}</button>
+      <div className="row"><button type="button" className="go" disabled={keep.state === 'saving'} onClick={() => void keep.onSave().then((ok) => setDone(ok ? '寫好了。現在關掉也沒關係。' : '還沒存好，會自動再試。請先不要關掉。'))}>{keep.state === 'saving' ? '正在寫…' : '立即存檔'}</button>
         <button type="button" className="quiet" onClick={() => void keep.onSave().then((ok) => { if (ok) keep.onLeave(); else setDone('還沒存好，先不離開。請等一下再試。'); })}>換一本書</button></div>
       {done && <p className="note" role="status">{done}</p>}</div>
     <article className="record"><p><b>第 {keep.slot + 1} 本</b></p>

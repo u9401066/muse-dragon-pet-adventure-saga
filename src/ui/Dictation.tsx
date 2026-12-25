@@ -23,7 +23,7 @@ export function Dictation({ script, grade, seen, onAnswer, onDone }: { script: S
   if (n < 0) return (
     <section className="sheet low">
       <h2>回程的路上</h2><p>希爾薇說：「海港那邊的人都講海語。我念一句，你把漏掉的字拼給我聽。只有 {round.length} 句。」</p>
-      <div className="row"><button type="button" className="quiet" onClick={onDone}>下次再說</button><button type="button" className="go" onClick={() => { setN(0); voice.say(round[0]!); }}>好，念吧</button></div>
+      <div className="row"><button type="button" className="quiet" onClick={onDone}>下次再說</button><button type="button" className="go" onClick={() => { setN(0); voice.say(round[0]!); }}>好，開始吧</button></div>
     </section>
   );
   const h = round[n];

@@ -6,7 +6,7 @@ import type { SaveData } from '../save/types.ts';
 import { quests, readings, scripts, zones } from './content.ts';
 
 const PAGE: Record<Part['id'], { title: string; text: string[]; meanwhile: string; onward: string }> = {
-  one: { title: '第一部　冬天的最後一頁', meanwhile: '雪化以前', onward: '闔上這本書，外面的雪就開始化了。想接著走的話，下一站是', text: [
+  one: { title: '第一部　冬天的最後一頁', meanwhile: '雪融化以前', onward: '闔上這本書，外面的雪就開始融化了。想繼續走的話，下一站是', text: [
     '希爾薇把墨水瓶的蓋子轉緊，等最後一行字乾。',
     '「這一冊寫滿了。」她把書推到你面前，「從頭翻翻看。有些字，是你先看見的。」',
     '幼龍等不到翻頁，已經把下巴靠在書上睡著了。窗外的雪還很厚，屋簷下卻有一滴水，過了很久，才掉下來。'] },
@@ -37,9 +37,9 @@ export function PartEnd({ part, next, save, onClose }: { part: Part; next: strin
         <ul className="powers">{rows.map(([name, n]) => <li key={name}><span>{name}</span><b>{n}</b></li>)}</ul>
         <h3>{page.meanwhile}</h3>
         <ul>
-          <li>走過的地方，還有人想找你幫忙。看到藍灰色的信紙，就去問一聲。</li>
+          <li>走過的地方，還有人想找你幫忙。看到藍灰色的信紙，就去問問看。</li>
           <li>長明塔底的五道門，每一次進去，都會更難一點。</li>
-          <li>手札的「拾來的文字」裡，還夾著沒讀完的紙頁。</li>
+          <li>手札的「撿到的文字」裡，還夾著沒有讀完的紙頁。</li>
         </ul>
         <p className="soft">{next ? `${page.onward}${next}。` : '後面的故事還在寫。寫好以後，從這本書接著往下走，你的進度都會留著。'}</p>
       </div>

@@ -38,8 +38,8 @@ export function Settings({ save, state, onSave, act, onGrade, onClose }: { save:
     <section className="sheet nest">
       <h2>設定與學習紀錄</h2>
       <div className="scroll">
-        <div className="grow"><h3>存檔</h3><p className="soft">每答一題、每翻一頁都會自動寫進書裡，走路時每 6 秒記一次位置。想放心一點，也可以自己按。</p>
-          <button type="button" className="quiet" disabled={state === 'saving'} onClick={() => void onSave().then((ok) => setDone(ok ? '寫好了。現在關掉也沒關係。' : '還沒存好，會自動再試。請先別關掉。'))}>{state === 'saving' ? '正在寫…' : '立即存檔'}</button>
+        <div className="grow"><h3>存檔</h3><p className="soft">每答一題、每翻一頁都會自動寫進書裡，走路時每 6 秒記一次位置。想更放心，也可以自己按一下。</p>
+          <button type="button" className="quiet" disabled={state === 'saving'} onClick={() => void onSave().then((ok) => setDone(ok ? '寫好了。現在關掉也沒關係。' : '還沒存好，會自動再試。請先不要關掉。'))}>{state === 'saving' ? '正在寫…' : '立即存檔'}</button>
           {done && <p className="note" role="status">{done}</p>}</div>
         <fieldset><legend>字的大小</legend>{SIZES.map(([v, t]) => (
           <label key={v}><input type="radio" name="text" checked={settings.text === v} onChange={() => act({ type: 'text', size: v })} />{t}</label>))}</fieldset>
@@ -54,7 +54,7 @@ export function Settings({ save, state, onSave, act, onGrade, onClose }: { save:
           <label key={t}><input type="radio" name="voice" checked={settings.voice === v} onChange={() => act({ type: 'voice', on: v })} />{t}</label>))}</fieldset>
         <fieldset><legend>路上遇見影子</legend>{([[true, '會'], [false, '不會']] as const).map(([v, t]) => (
           <label key={t}><input type="radio" name="encounters" checked={settings.encounters === v} onChange={() => act({ type: 'encounters', on: v })} />{t}</label>))}</fieldset>
-        <p className="soft">在大地圖上走遠路，偶爾會遇見失名者的影子。可以練習，也可以繞開，輸贏都不會失去東西。</p>
+        <p className="soft">在大地圖上走遠路，偶爾會遇見失名者的影子。可以練習，也可以繞開，不管輸贏，東西都不會少。</p>
         <fieldset className="wrap"><legend>對話字幕</legend>{SUBTITLES.map(([v, t]) => (
           <label key={v}><input type="radio" name="subtitle" checked={settings.subtitle === v} onChange={() => act({ type: 'subtitle', mode: v })} />{t}</label>))}</fieldset>
         <p className="soft">石磨鎮第一章有錄好的英文配音。其他地方{voice.canSay('') ? '先用這臺裝置的英文語音代替。' : '還沒有配音，這臺裝置也沒有英文語音，所以聽不到聲音。'}長篇的信和故事不配音，讓孩子自己讀。</p>
