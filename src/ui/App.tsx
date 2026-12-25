@@ -14,7 +14,7 @@ import { changedTalk, has, onOffer, questAt, closedTo, nextStop } from '../engin
 import { surveyQuestion } from '../engine/survey.ts';
 import { taipeiDate, type Gains } from '../save/actions.ts';
 import { type Backend } from '../save/book.ts';
-import { defaultSave, type Grade, type TimeMode } from '../save/types.ts';
+import { defaultSave } from '../save/types.ts';
 import { aimsOf, completedOf, viewOf, wayTo } from './aims.ts';
 import { Arrive } from './Arrive.tsx';
 import { PEOPLE } from './art.ts';
@@ -37,7 +37,7 @@ import { Recap } from './Recap.tsx';
 import { Broken } from './Safe.tsx';
 import { Settings } from './Settings.tsx';
 import { Shop } from './Shop.tsx';
-import { needPacks, savePacks, zonePacks } from './packs.ts';
+import { bankOf, needPacks, savePacks, zonePacks } from './packs.ts';
 import { aloneIn } from './Guide.tsx';
 import { Status } from './Status.tsx';
 import { Stick } from './Stick.tsx';
@@ -189,7 +189,10 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     if (fresh) await needPacks(zonePacks(homeZone.id));
     if (z) await world!.prepare(spritesOf(z));
   }, () => open(slot, data, fresh));
-  const begin = (slot: number, grade: Grade, time: TimeMode) => { const s = defaultSave('小騎士', grade); s.settings.time = time; openBook(slot, s, true); };
+  /** 讀的篇幅在序章裡選，之後在設定改；這裡只先開一本新的 */
+  const begin = (slot: number) => openBook(slot, defaultSave(), true);
+  /** 換篇幅：先把那一份題庫與書庫拿來，慢了也不擋故事 */
+  const regrade = (g: 3 | 5) => { act({ type: 'grade', grade: g }); void needPacks([bankOf(g)]).then(shelf.refresh, (e: unknown) => console.warn('題庫稍後再下載', e)); };
   const backToTitle = () => { shelf.close(); setOverlay(null); setWhere('title'); };
 
   const aims = save ? aimsOf(save, zone) : null, { goal, aim, guide, heading, following } = aims ?? {}, restored = !!aims?.restored, pins = aims?.pins ?? [], trail = aims?.trail ?? null, onward = aims?.onward ?? '';
@@ -287,7 +290,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         <StoryPanel key={`${o.script}/${o.at}`} story={scriptOf(o.script)} place={zone.name} at={o.at} until={o.until} holds={(flag) => has(book.current!.save.progress, flag)}
           told={() => retell(scriptOf(o.script), book.current!.save.progress.story[o.script])}
           onAt={(id, turns) => keep(o.script, id, undefined, turns)} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)}
-          onBattle={(f, next, turns) => fight({ foe: f, object: null, next, script: o.script, turns })} onFlag={(flag) => act({ type: 'flag', flag })}
+          onBattle={(f, next, turns) => fight({ foe: f, object: null, next, script: o.script, turns })} onFlag={(flag) => act({ type: 'flag', flag })} onGrade={regrade}
           onStop={(turns) => { const { quest } = scriptOf(o.script); keep(o.script, null, stand(o.script).beat + 1, turns); if (quest && quest.thread !== 'main') act({ type: 'track', quest: o.script }); setOverlay(null); redress(); }}
           onEnding={(ending) => {
             const script = scriptOf(o.script), test = save.settings.voice && heardIn(script).some((h) => voice.canSay(h.key));
@@ -296,7 +299,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             setOverlay(test ? { kind: 'dictation', script: o.script } : null);
           }} /></Speech.Provider>}
       {o?.kind === 'dictation' && save && <Dictation script={scriptOf(o.script)} grade={grade} seen={save.progress.seen} onAnswer={(id, text) => cheer(act({ type: 'dictate', id, text }).gains)} onDone={() => { voice.stop(); setOverlay(null); }} />}
-      {o?.kind === 'settings' && save && <Settings save={save} state={book.current!.state} onSave={() => { marker.current(); return book.current!.saveNow(); }} act={act} onClose={() => setOverlay(null)} />}
+      {o?.kind === 'settings' && save && <Settings save={save} state={book.current!.state} onSave={() => { marker.current(); return book.current!.saveNow(); }} act={act} onGrade={regrade} onClose={() => setOverlay(null)} />}
       {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} compact face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={words(o.o)[o.line]!}
         onNext={() => setOverlay(o.line + 1 < words(o.o).length ? { ...o, line: o.line + 1 } : o.o.shop ? { kind: 'shop', id: o.o.shop } : o.o.forge ? { kind: 'forge' } : null)} />}
       {o?.kind === 'road' && save && world && <RoadEncounter encounter={o.encounter} world={world} save={save}

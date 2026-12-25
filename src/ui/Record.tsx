@@ -29,7 +29,7 @@ export function Record({ save, keep }: { save: SaveData; keep: Keeping }) {
       <div className="row"><button type="button" className="go" disabled={keep.state === 'saving'} onClick={() => void keep.onSave().then((ok) => setDone(ok ? '寫好了。現在關掉也沒關係。' : '還沒存好，會自動再試。請先別關掉。'))}>{keep.state === 'saving' ? '正在寫…' : '立即存檔'}</button>
         <button type="button" className="quiet" onClick={() => void keep.onSave().then((ok) => { if (ok) keep.onLeave(); else setDone('還沒存好，先不離開。請等一下再試。'); })}>換一本書</button></div>
       {done && <p className="note" role="status">{done}</p>}</div>
-    <article className="record"><p><b>第 {keep.slot + 1} 本</b>　{'零一二三四五六七'[save.player.grade]}年級</p>
+    <article className="record"><p><b>第 {keep.slot + 1} 本</b></p>
       <dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></article>
   </>;
 }

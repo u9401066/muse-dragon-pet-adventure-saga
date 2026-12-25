@@ -218,6 +218,76 @@
       "speaker": "sylvie",
       "text": "我叫希爾薇。我守過很多扇門。這一次，我想陪你走出去。",
       "en": "My name is Sylvie. I have stood at many doors. This time, I want to walk out with you.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "她從胸甲底下拿出兩張紙，一短一長，邊角都沾著泥。昨天夜裡，報信的人只來得及帶回這兩樣東西。",
+      "en": "She takes out two papers. One is short, and one is long.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我看，兩張都是白紙。你呢？你讀得出來嗎？",
+      "en": "To me, both papers are white. How about you? Can you read them?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "短的那張寫著：「歡迎每一位旅人。沿著河往北走，看見大水車就到了。鎮上的麵包，每天早上出爐。」",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "長的那張寫著：「山路行車須知：載糧的車，務必在天黑以前抵達石屋，不可夜行。若前車久久不見蹤影，後車應停在原地，搖鈴三次，等候回音，切勿獨自前去尋找。凡在途中遇見徒步的人，不論來自何方，都請讓出一個座位。」",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "兩個地方都在等人。挑你讀起來最順的那一張，我們就從那裡開始。",
+      "en": "Both places are waiting. Pick the one you can read well. We will start there.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "choice",
+      "prompt": "兩張紙並排放在你的膝上。你要先跟著哪一張走？",
+      "options": [
+        {
+          "text": "短的那張。沿著河，去找大水車。",
+          "next": "c07a",
+          "effects": [
+            {
+              "kind": "grade",
+              "grade": 3
+            }
+          ]
+        },
+        {
+          "text": "長的那張。走山路，去看看是誰寫的。",
+          "next": "c07b",
+          "effects": [
+            {
+              "kind": "grade",
+              "grade": 5
+            }
+          ]
+        }
+      ]
+    },
+    "c07a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "好，那就往河邊走。另一張我替你收著，想換條路的時候，隨時告訴我。",
+      "en": "Good. We will follow the river. I will keep the other paper for you.",
+      "next": "e01"
+    },
+    "c07b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "好，那就往山上走。另一張我替你收著，想換條路的時候，隨時告訴我。",
+      "en": "Good. We will take the mountain road. I will keep the other paper for you.",
       "next": "e01"
     },
     "e01": {

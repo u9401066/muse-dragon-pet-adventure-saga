@@ -29,7 +29,7 @@ const talk=async()=>{let seen={};let last='',same=0;
   else if(kind==='mend'){if(st.go==='拼好了'){await s();await p.locator('.sheet .go').click()}else{const o=Object.values(nodes).find(x=>x.type==='mend'&&x.prompt===st.ask);const n0=o.pieces.length;const put=async(i,j)=>{await p.locator('.loose button',{hasText:o.pieces[i]}).click();await p.locator('.slot').nth(j).click()};if(!globalThis.wrong){globalThis.wrong=1;for(let i=0;i<n0;i++)await put(i,i<2?1-i:i);await s();await p.locator('.sheet .go').click();await p.waitForTimeout(100);await s();for(let i=0;i<2;i++)await put(i,i);await p.locator('.sheet .go').click()}else{for(let i=0;i<n0;i++)await put(i,i);await p.locator('.sheet .go').click()}}}
   else if(kind==='order'){if(st.go==='就是這樣'){await s();await p.locator('.sheet .go').click()}else{const o=Object.values(nodes).find(x=>x.type==='order'&&x.prompt===st.ask);for(const x of o.items)await p.locator('.ranked',{hasText:x}).first().click();await p.locator('.sheet .go').click()}}
   else if(kind==='quiz'){const w=qs[st.ask];if(!w){console.log('題目對不到',st.ask);return false}if(!st.go)await p.locator('.choice').nth((await p.locator('.choice').evaluateAll(e=>e.map(x=>x.childNodes[0].textContent))).indexOf(w)).click();else await p.locator('.sheet .go').click()}
-  else if(await p.locator('.choice:enabled').count()){const o=p.locator('.choice:enabled');const w=st.any.slice(0,120),g=(globalThis.turn??={}),m=await o.count();g[w]=(g[w]??-1)+1;await o.nth((Math.min(pick,m-1)+g[w])%m).click({timeout:3000}).catch(()=>{})}
+  else if(await p.locator('.choice:enabled').count()){const o=p.locator('.choice:enabled');if(await p.locator('.choice',{hasText:'短的那張'}).count()){await s();await p.locator('.choice',{hasText:grade<5?'短的那張':'長的那張'}).click();await p.waitForTimeout(200);continue}const w=st.any.slice(0,120),g=(globalThis.turn??={}),m=await o.count();g[w]=(g[w]??-1)+1;await o.nth((Math.min(pick,m-1)+g[w])%m).click({timeout:3000}).catch(()=>{})}
   else if(await p.locator('.go:enabled').count())await p.locator('.go:enabled').first().click({timeout:2500}).catch(()=>{});
   await p.waitForTimeout(90);
  }
@@ -37,7 +37,7 @@ return false};
 await p.goto(process.env.GAME);await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(1500);
 
 if(await p.getByRole('button',{name:'翻開新的一本'}).count())await p.getByRole('button',{name:'翻開新的一本'}).click();
-await p.waitForTimeout(300);await p.locator('input[name=grade]').nth(grade-3).check({force:true});await s();await p.getByRole('button',{name:'翻開第一頁'}).click();await p.waitForTimeout(3000);
+await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'翻開第一頁'}).click();await p.waitForTimeout(3000);
 let steps=0,follow=0,stuck=0,prev='',t0=Date.now();
 for(;steps<460;steps++){
  if(await p.locator('.sheet.part').count()){await s();const d=await save();console.log('結尾 ✓',await T('.sheet.part .powers'));console.log('幼龍經驗',d.dragon.xp,d.dragon.stage,'希爾薇',d.sylvie.level,'金幣',d.player.coins,'錯題',d.progress.wrongBook.length,'輸過',JSON.stringify(d.progress.losses));

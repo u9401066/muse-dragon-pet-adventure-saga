@@ -25,7 +25,7 @@ export const CREDITS: readonly (readonly [string, string])[] = [
   ['Muse', '英文配音、實機測試、戰鬥平衡與插圖'],
 ];
 
-export function Settings({ save, state, onSave, act, onClose }: { save: SaveData; state: BookState; onSave: () => Promise<boolean>; act: (a: GameAction) => void; onClose: () => void }) {
+export function Settings({ save, state, onSave, act, onGrade, onClose }: { save: SaveData; state: BookState; onSave: () => Promise<boolean>; act: (a: GameAction) => void; onGrade: (g: 3 | 5) => void; onClose: () => void }) {
   const [done, setDone] = useState('');
   const { settings, progress } = save, days = progress.dailyStudy, most = Math.max(1, ...days.map((d) => d.answered));
   const levels = LEVELS.map(([id, name, what]) => {
@@ -43,6 +43,9 @@ export function Settings({ save, state, onSave, act, onClose }: { save: SaveData
         <fieldset><legend>字的大小</legend>{SIZES.map(([v, t]) => (
           <label key={v}><input type="radio" name="text" checked={settings.text === v} onChange={() => act({ type: 'text', size: v })} />{t}</label>))}</fieldset>
         <p className="sample">信和故事的字，會是這個大小。</p>
+        <fieldset><legend>讀的篇幅</legend>{([[3, '短一點'], [5, '長一點']] as const).map(([v, t]) => (
+          <label key={v}><input type="radio" name="length" checked={(save.player.grade < 5 ? 3 : 5) === v} onChange={() => onGrade(v)} />{t}</label>))}</fieldset>
+        <p className="soft">短一點約是國小三、四年級的份量，長一點約是五年級以上。改了以後，手札會先指向適合的地方；走過的路和學會的東西都留著。</p>
         <TimeChoice value={settings.time} onChange={(mode) => act({ type: 'time', mode })} />
         <SoundChoice on={settings.sound} onChange={(on) => act({ type: 'sound', on })} />
         <fieldset><legend>英文配音</legend>{([[true, '開啟'], [false, '關閉']] as const).map(([v, t]) => (

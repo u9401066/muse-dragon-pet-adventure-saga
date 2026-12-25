@@ -243,7 +243,7 @@ export function Mend({ node, onDone }: { node: Extract<StoryNode, { type: 'mend'
   );
 }
 
-export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswer, onBattle, onFlag, onStop, onEnding }: {
+export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswer, onBattle, onFlag, onGrade, onStop, onEnding }: {
   story: Script; /** 結局按鈕上的地名 */ place: string;
   at: string; until?: string | undefined;
   /** 旗標是否成立，分岔時查詢 */
@@ -252,7 +252,7 @@ export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswe
   told: () => Told[];
   /** 走到新的節點，供存檔記住位置；turns 是這一步經過的岔路 */
   onAt: (id: string, turns: readonly string[]) => void; onAnswer: (id: string, choice: number) => void;
-  onBattle: (foe: string, next: string, turns: readonly string[]) => void; onFlag: (flag: string) => void; onStop: (turns: readonly string[]) => void; onEnding: (id: string) => void;
+  onBattle: (foe: string, next: string, turns: readonly string[]) => void; onFlag: (flag: string) => void; onGrade: (grade: 3 | 5) => void; onStop: (turns: readonly string[]) => void; onEnding: (id: string) => void;
 }) {
   /** 還沒存進存檔的岔路。和位置一起存，中途離開也不會重複記 */
   const turns = useRef<string[]>([]);
@@ -286,7 +286,7 @@ export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswe
       <section className="sheet low">
         <h2 className="ask">{node.prompt}</h2>
         <div className="choices">{node.options.map((o, i) => (
-          <button key={o.text} type="button" className="choice" disabled={tried[i] && !all} onClick={() => { for (const e of o.effects ?? []) if (e.kind === 'flag') onFlag(e.flag); go(o.next, i); }}>{o.text}{tried[i] && !all && <b>試過了</b>}</button>
+          <button key={o.text} type="button" className="choice" disabled={tried[i] && !all} onClick={() => { for (const e of o.effects ?? []) { if (e.kind === 'flag') onFlag(e.flag); if (e.kind === 'grade') onGrade(e.grade); } go(o.next, i); }}>{o.text}{tried[i] && !all && <b>試過了</b>}</button>
         ))}</div>
         {back}
       </section>

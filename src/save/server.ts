@@ -27,6 +27,7 @@ const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('ending'), chapter: text, ending: text }),
   z.object({ type: z.literal('move'), zone: text, at: point, walked: z.array(point).max(4000).optional(), explored: z.array(point).max(900).optional() }),
   z.object({ type: z.literal('found'), room: z.enum(ROOMS as [RoomSlug, ...RoomSlug[]]) }),
+  z.object({ type: z.literal('grade'), grade: z.union([z.literal(3), z.literal(5)]) }),
   z.object({ type: z.literal('time'), mode: z.enum(['standard', 'relaxed', 'off']) }),
   z.object({ type: z.literal('sound'), on: z.boolean() }),
   z.object({ type: z.literal('feed'), item: text.optional() }),

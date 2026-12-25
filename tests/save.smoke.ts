@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { FINALE, GATE, GUARD, REGALIA } from '../assets/battle/worn/regalia.ts';
 import type { Item } from '../src/content/schema.ts';
+import { storyChapterSchema } from '../src/content/schema.ts';
 import { NO_PERKS, forged, perksOf } from '../src/engine/gear.ts';
 import { levelOf, nextStage, xpAt } from '../src/engine/growth.ts';
 import { apply, berries, countOf, taipeiDate, type Content, type GameAction } from '../src/save/actions.ts';
@@ -378,4 +379,15 @@ test('edge：失名禮甲可重試，復名只結算一次，穿別件鎧甲時�
   expect(act(won, lift).refused).toBe('unknown');
   expect(perksOf(won.equipment, content.item, won.progress.lifted).guard).toBe(GUARD);
   expect(perksOf({ ...won.equipment, armor: 'coat' }, content.item, won.progress.lifted).guard).toBe(0);
+});
+
+test('讀的篇幅在序章選，之後能改，不動其他進度', () => {
+  const { nodes } = storyChapterSchema.parse(JSON.parse(readFileSync('src/content/story/ch-g0-last-line.json', 'utf-8')));
+  const picks = Object.values(nodes).flatMap((n) => (n.type === 'choice' ? n.options.flatMap((o) => (o.effects ?? []).flatMap((e) => (e.kind === 'grade' ? [e.grade] : []))) : []));
+  expect(picks).toEqual([3, 5]);
+  const before = defaultSave('測試', 3, T0), r = apply(before, { type: 'grade', grade: 5 }, T0, content);
+  expect(r.refused).toBeNull();
+  expect(r.save.player.grade).toBe(5);
+  expect(r.save.progress.story).toEqual(before.progress.story);
+  expect(() => settleBatch(before, { id: 'g', actions: [{ type: 'grade', grade: 4 }] }, T0, content)).toThrow();
 });
