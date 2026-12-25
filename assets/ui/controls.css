@@ -1,0 +1,138 @@
+/* 皮革、黃銅鑲邊與羊皮紙。圖示都是裝飾，按鈕原文與可操作區域保留。 */
+.phone {
+  --vellum: radial-gradient(ellipse at 50% 28%, #fff9e5b3, transparent 75%),
+    repeating-linear-gradient(108deg, #77491505 0 1px, transparent 1px 5px),
+    linear-gradient(105deg, #e3c995, #f7ebcf 13%, #f5e6c5 88%, #dcc08b);
+  --hide: radial-gradient(ellipse at top, #99502d55, transparent 70%),
+    repeating-linear-gradient(145deg, #25110712 0 1px, transparent 1px 4px), linear-gradient(#743d27,#492211);
+  --studs: radial-gradient(circle at 7px 7px, #fff1ab 0, #c69145 1.5px, #6c411b 2px, transparent 2.6px),
+    radial-gradient(circle at calc(100% - 7px) 7px, #ffecac 0, #c69145 1.5px, #6c411b 2px, transparent 2.6px),
+    radial-gradient(circle at 7px calc(100% - 7px), #ffecac 0, #b98036 1.5px, #6c411b 2px, transparent 2.6px),
+    radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), #ffecac 0, #b98036 1.5px, #6c411b 2px, transparent 2.6px);
+  --brass: inset 0 0 0 1px #ffe199, inset 0 0 0 3px #9b672f, inset 0 0 0 4px #633915, 0 2px 4px #1b0e0966;
+  --pressed: inset 0 1px #fffbdf, inset 0 -2px #be945a, inset 0 0 6px #93633866, 0 1px 2px #26180d40;
+}
+.phone :is(.sheet,.bubble,.hud,.party) {
+  background: var(--studs),var(--vellum);
+  border: 2px solid #482512;
+  border-radius: 8px;
+  box-shadow: var(--brass), inset 0 0 16px #9d641f55;
+}
+.phone .sheet { box-shadow: var(--brass), inset 0 0 22px #84502166, 0 0 0 100vmax #2312085c; }
+.phone .hud { padding: 11px 15px; }
+.phone .hud b { color: #6f2614; }
+.phone .hud span { line-height: 1.4; }
+.phone .party { padding: 10px 11px; width: 130px; gap: 5px; }
+.phone .party .who { margin: 0; text-align: left; min-width: 0; }
+.phone .party .who > span:last-child { min-width: 0; }
+.phone .party small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.phone .party .face { flex: 0 0 38px; box-shadow: 0 0 0 1px #c29456; border-radius: 50%; }
+.phone .party i { height: 6px; background: #58351f; box-shadow: 0 0 0 1px #553414; }
+.phone .party i b { background: linear-gradient(#f3d575,#bb8125); }
+.phone .party i + i b { background: linear-gradient(#b6cc76,#5d7936); }
+.phone .party i.low b { background: #ce4c2d; }
+.phone :is(.go,.guide-walk,.act) {
+  background: var(--studs), var(--hide);
+  border-color: #32160e; box-shadow: var(--brass);
+  color: #fff0c4; text-shadow: 0 1px 2px #201000;
+}
+.phone :is(.act,.guide-walk) { background: var(--studs),linear-gradient(#b94627,#872911 53%,#6a1a0c); }
+.phone .guide-walk { padding-inline: 12px; }
+.phone .party ~ .act {
+  left: 150px; right: 12px; transform: none; max-width: none;
+  padding: 9px 12px; line-height: 1.35; white-space: normal; text-wrap: balance;
+}
+.phone .party ~ .act:active { transform: translateY(1px); }
+.phone :is(.tools button,.quiet:not(.on),fieldset label,.tabs button) {
+  box-shadow: var(--pressed); background: linear-gradient(#fff6d9,#ead09a);
+  border-color: #79502b;
+}
+.phone :is(.tabs [aria-selected=true], fieldset label:has(:checked)) {
+  background: var(--hide); color: #fff2ce; box-shadow: inset 0 0 0 1px #c59242, inset 0 0 0 3px #542811;
+}
+.phone .tabs { gap: 3px; padding-bottom: 4px; border-bottom: 1px solid #81562a; }
+.phone .tabs button { border-radius: 4px; }
+.phone .bag .tabs { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.phone .bag:has(.keeper) .tabs { grid-template-columns: 1fr 1fr; }
+.phone .sheet:not(.bag) .tabs button:nth-last-child(1):nth-child(7) { grid-column: span 2; }
+.phone :is(.tools button,.quiet,.skill):enabled:active { box-shadow: inset 0 2px 6px #48240a88; }
+.phone .grow { border-color: #aa804c; background-color: #fff6da66; box-shadow: inset 0 0 0 2px #fff6da; }
+.phone .bag .slots > div { color: #fff1ce; border: 1px solid #44200e; background: radial-gradient(#765238,#392116); box-shadow: inset 0 0 0 1px #c6985f, inset 0 0 9px #190e06; }
+.phone .bag .slots img { filter: drop-shadow(1px 2px 1px #100600); }
+.phone .item img:not(.bound) { background: radial-gradient(#fffce5,#e3c58c); border: 1px solid #957043; border-radius: 5px; }
+.phone .den { border: 1px solid #bc9051; background: radial-gradient(ellipse at 50% 40%,#fff8d6 12%,#d7b274 102%); box-shadow: inset 0 0 0 2px #ffefbc, inset 0 0 22px #632a0b66; }
+.phone .den > img { filter: drop-shadow(1px 4px 2px #65360e52); }
+.phone .desk { background: var(--vellum); box-shadow: 0 -2px #deb571, 0 -4px #492a13; }
+.phone .bar { box-shadow: var(--pressed); border-color: #603617; }
+.phone .choice:not(.right,.wrong) { box-shadow: var(--pressed); border-color: #775334; }
+
+/* 書封可捲動，親子共用三個存檔也能讀完最下方的設定。 */
+.phone .title { overflow-y: auto; align-items: flex-start; }
+.phone .title > div {
+  margin-top: auto; gap: 10px;
+  padding: 22px 22px calc(16px + env(safe-area-inset-bottom));
+  background: var(--studs),var(--vellum);
+  border-top: 3px solid #4b240f; border-radius: 18px 18px 0 0;
+  box-shadow: var(--brass),0 -6px 18px #26110870;
+}
+.phone .title h1 { display: flex; align-items: center; gap: 9px; font-size: clamp(26px,7.8vw,35px); letter-spacing: .04em; color: #632410; text-shadow: 0 1px #fff9dc; }
+.phone .title legend { font-weight: 700; }
+.phone .title .soft { font-size: 14px; line-height: 1.55; }
+.phone .title .book .go { padding: 9px 14px; font-size: 17px; }
+.phone .book .quiet { flex-shrink: 0; }
+
+/* 工具列有完整四鍵和序章兩鍵。地區提示含 objective，王國全圖才有地圖鍵。 */
+.tools button { display: flex; align-items: center; justify-content: center; position: relative; gap: 3px; font-weight: 700; }
+.phone .tools button { padding: 4px; min-width: clamp(76px,23vw,94px); }
+.phone .tools b { position: absolute; right: 0; top: -9px; min-width: 20px; padding: 1px 3px; border-radius: 12px; background: #8c2516; color: #fff1cb; border: 1px solid #ffe8ab; font: 700 13px/16px var(--sans); box-shadow: 0 1px 2px #36160899; }
+.tools button:first-child { --cell: 0 0; }
+.tools button:nth-child(2), .tools button:first-child:nth-last-child(2) { --cell: 33.3333% 0; }
+.tools button:nth-child(3), .tools button:last-child:nth-child(2) { --cell: 66.6667% 0; }
+.tools button:nth-child(4) { --cell: 0 50%; }
+.hud:not(:has(.objective)) ~ .tools button:nth-child(4) { --cell: 33.3333% 50%; }
+.title h1 { --cell: 0 0; --size: 1.48em; }
+.guide-walk { --cell: 100% 0; --size: 22px; }
+.sheet:not(.bag) > h2:has(+ .tabs) { --cell: 66.6667% 0; }
+.sheet.nest > h2 { --cell: 66.6667% 100%; }
+.bag .top h2 { --cell: 33.3333% 0; }
+.bag:has(.keeper) .top h2 { --cell: 100% 100%; }
+.coins { --cell: 33.3333% 100%; --size: 24px; }
+.skill.guard { --cell: 66.6667% 50%; }
+.skill.breath { --cell: 100% 50%; }
+.skill.combo { --cell: 0 100%; }
+:is(.tools button,.title h1,.sheet > h2:has(+ .tabs),.sheet.nest > h2,.bag .top h2,.coins,.skill,.guide-walk)::before {
+  content: ""; display: inline-block; vertical-align: middle; flex: none; pointer-events: none;
+  width: var(--size,32px); height: var(--size,32px);
+  background: var(--travel-kit) var(--cell) / 400% 300% no-repeat;
+}
+:is(.sheet h2,.coins,.guide-walk)::before { margin-right: 5px; }
+.phone .skill { --size: clamp(20px,6.5vw,29px); font-size: 16px; padding-inline: 2px; }
+.phone .skill::before { margin-right: 3px; }
+.phone .skill:disabled::before { filter: grayscale(.75); opacity: .58; }
+.phone .skill:enabled { box-shadow: var(--pressed); }
+.phone .skill.combo:enabled { box-shadow: var(--brass); }
+.phone .skills.next .skill { --size: clamp(16px,5.1vw,23px); font-size: 15px; }
+.phone .stick {
+  background: radial-gradient(circle, #f7dfaa73 57%, #76411fba 58%, #ffe19a 60%, #89522d 63%, #48210b 67%, #edc081 68%, #4f220f 70%);
+  box-shadow: 0 3px 6px #230d0866, inset 0 0 12px #48261988;
+}
+.stick::before {
+  content: ""; position: absolute; inset: 10px; background: #63371eca;
+  clip-path: polygon(50% 0,56% 12%,50% 9%,44% 12%,50% 0,50% 100%,56% 88%,50% 91%,44% 88%,50% 100%,50% 50%,0 50%,12% 44%,9% 50%,12% 56%,0 50%,100% 50%,88% 44%,91% 50%,88% 56%,100% 50%,50% 50%);
+}
+.phone .stick i {
+  opacity: .97; background: radial-gradient(circle at 35% 23%,#996038,#592910 55%,#32170a 73%);
+  box-shadow: inset 0 0 0 2px #3c1b0f,inset 0 0 0 4px #d8ab63,inset 0 0 0 6px #7a4522,0 4px 6px #2910068c;
+}
+@media (max-width: 355px) {
+  .phone .tools { right: 8px; gap: 6px; }
+  .phone .tools button { --size: 27px; }
+  .phone .stick { left: 9px; }
+  .phone .party { left: 9px; width: 123px; }
+  .phone .party ~ .act { left: 140px; right: 8px; font-size: 16px; }
+  .phone .guide-walk::before { display: block; margin: auto; }
+  .phone .sheet { padding-inline: 13px; }
+  .phone .title > div { padding-inline: 17px; }
+  .phone .skills.next .skill { font-size: 14px; }
+  .phone .skills.next .go { font-size: 15px; }
+}

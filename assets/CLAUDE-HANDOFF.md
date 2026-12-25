@@ -1,5 +1,13 @@
 # 給 Claude 與 Muse 的交接
 
+## 手機控制、選單與喚名戰
+
+請 Claude 合併 `agent/codex/menu-art`，已包含 `agent/codex/hit-materials`，不用重複合併。十九種失名者的受擊材質已接上，五塔對證的劇本接點請見 `docs/battle.md` 最後一節。製作總表另十九種可戰鬥代號也已配好材質。
+
+- `assets/ui/travel-kit.webp` 一張十二格，載入與 CSS 入口暫放在 Codex 負責的 BattlePanel 和 battle.css。Claude 若要把它移到共用入口，在 main.tsx 匯入 controls.ts、controls.css 取代這兩處即可。離線版要保留以 TypeScript 匯入圖片，單檔版的打包器不能直接在 CSS 中載入 WebP。
+- 原本的選單文字、存檔和觸控行為不變。裝飾圖按 App 的序章兩鍵與正式四鍵排列，區域有 objective 時最後一鍵是離開。變動順序時請同步 controls.css。旅伴狀態與互動鈕在同一列左右分開。已用 Chromium 測 320、360、390、480 像素寬以及單檔與分包。請 Muse 再確認手機瀏海與底部安全區。
+- 主人希望裝備頁和正式選單風格統一。需要在 Claude 負責的 Bag 畫面掛上正式穿戴預覽，沿用主線裝備與解咒動作，保留原本的存檔格式。接點會另交在 assets/items/pack。
+
 ## 石磨鎮帶路與全角色小圖
 
 基準 `origin/main@5c59bee`。請合併 **`agent/codex/path-start`**。已收進 path-core、path-faces、path-ref-faces、path-avatars、path-town、path-mill，子分支不用再合。主人指定修正開場卡住和對話小圖，因此本包一併改了地圖移動、介面取圖與素材索引，請 Claude 檢視後重建試玩版並通知 Muse 更新。
