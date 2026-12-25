@@ -156,6 +156,7 @@ export function zoneSheets(sprites: readonly string[]): string[] {
   return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && ((s.foot !== PERSON_FOOT && !RARE.includes(k) && !details[k]) || here.has(base(normalKey(k)))) ? [k] : []));
 }
 
+export const isDrawn = (name: string): boolean => name in DRAWN;
 export const DRAWN_NAMES: readonly string[] = [...new Set([...Object.keys(DRAWN), ...Object.keys(SHEETS)])];
 /** 鎮民的立牌：依名字找正式圖，還沒有圖的先用劇本指定的墨線小人 */
 export const bodyOf = (o: ZoneObject): string => { const id = PEOPLE[o.name] ?? o.sprite, own = `npc-${id === 'boy' ? 'bram' : id}`; return o.kind === 'npc' && SHEETS[own] ? own : detailOf(o) ?? o.sprite; };

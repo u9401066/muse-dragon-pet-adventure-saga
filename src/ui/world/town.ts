@@ -223,7 +223,8 @@ export const OUTDOORS: Record<string, () => HTMLCanvasElement> = {
   'stone-wall': () => canvas(108, 58, 2, (ink) => masonry(ink, 4, 18, 100, 38, GREY, 10), 8),
   sheep: () => canvas(64, 54, 2, (ink) => { for (const x of [18, 24, 40, 46]) ink.line([[x, 36], [x, 50]], 3.4, INK, 1, 0.2); crown(ink, [[22, 26, 13], [34, 22, 14], [44, 28, 12], [32, 32, 13]], ['#cfc6b2', '#e8e0cc', '#f7f1de']); ink.poly([[46, 18], [58, 18], [60, 28], [52, 34], [46, 28]], '#4a3f34', 1.8); ink.line([[55, 23], [56, 23]], 2, '#f7f1de'); }, 9),
   /** 坐得直直的老牧羊犬；正式圖由 Codex 交（npc-list「國王」） */
-  sheepdog: () => canvas(56, 62, 2, (ink) => {
+  sheepdog: () => canvas(28, 31, 2, (ink) => {
+    ink.g.scale(0.5, 0.5);
     ink.line([[14, 52], [5, 54], [3, 48]], 6, INK, 1, 0.6); ink.line([[14, 52], [6, 53]], 3, '#f7f1de', 1, 0.6);
     ink.poly([[12, 57], [10, 44], [16, 32], [26, 24], [38, 26], [41, 40], [39, 57]], '#3b3630', 2.2, 1, 1.2);
     ink.poly([[30, 26], [40, 28], [42, 42], [36, 48], [30, 38]], '#f7f1de', 1.2, 1, 1);

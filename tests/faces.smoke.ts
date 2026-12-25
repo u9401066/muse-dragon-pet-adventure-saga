@@ -12,7 +12,9 @@ import { questSchema, storyChapterSchema, zoneSchema } from '../src/content/sche
 import { objectsOf } from '../src/engine/map.ts';
 import { PEOPLE, faceOf, avatarOf, portraitOf } from '../src/ui/art.ts';
 import { Bubble } from '../src/ui/StoryPanel.tsx';
-import { bodyOf, SHEETS, zoneSheets } from '../src/ui/world/props.ts';
+import { bodyOf, isDrawn, SHEETS, zoneSheets } from '../src/ui/world/props.ts';
+import { FIGURES } from '../src/ui/world/figures.ts';
+import { foes } from '../src/content/foes.json';
 
 test('石磨鎮閒聊共用小布的立繪，劇本保留表情，皮普不借小布的臉', () => {
   const boy = objectsOf(zoneSchema.parse(millstone)).find(o => o.id === 'bram')!;
@@ -68,4 +70,15 @@ test('主支線的鎮民、說話者和證人都有對應圖像，進地區時�
   const listed = readFileSync('docs/npc-list.md', 'utf-8');
   const ordered = (name: string) => new RegExp(`^### ${name.replace('的地圖立牌', '')}[ （]`, 'm').test(listed);
   expect([...missing].filter((name) => !ordered(name))).toEqual([]);
+});
+
+test('每一位鎮民在地圖上都畫得出來，不會變成黑色方框', () => {
+  const blank = maps.flatMap((file) => {
+    const town = zoneSchema.parse(file);
+    return [...objectsOf(town), ...quests.map((q) => questSchema.parse(q)).filter((q) => q.zone === town.id).flatMap((q) => q.adds ?? [])];
+  }).filter((o) => o.kind === 'npc').filter((o) => {
+    const key = bodyOf(o), foe = /^(.+)-(blank|restored)$/.exec(key)?.[1];
+    return !(key === 'sylvie' || key in FIGURES || SHEETS[key] || isDrawn(key) || foes.some((f) => f.id === foe));
+  }).map((o) => `${o.name}：${bodyOf(o)}`);
+  expect(blank).toEqual([]);
 });

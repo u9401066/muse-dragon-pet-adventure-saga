@@ -11,7 +11,7 @@ import { drawGround, drawRoom } from './ground.ts';
 import { INK } from './ink.ts';
 import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
-import { bodyOf, Props, SHEETS, spriteOf } from './props.ts';
+import { bodyOf, isDrawn, Props, SHEETS, spriteOf } from './props.ts';
 import { frameAt } from './gait.ts';
 import { Blank, CYCLE, face, footShade, Pace, Party, stature } from './walker.ts';
 
@@ -208,8 +208,9 @@ export class ZoneScene extends Phaser.Scene {
   private cast(o: ZoneObject, x: number, y: number): void {
     const foot = { x, y: y - TILE / 2 }, stops = [foot, ...(o.path ?? []).map(([c, r]) => ({ x: (c + 0.5) * TILE, y: (r + 0.5) * TILE }))];
     if (o.kind === 'npc') {
-      const body = bodyOf(o), img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
-      img.setScale(stature(img, body, 64)); this.tinted.push(img);
+      // 還沒有正式圖、只用程式畫的動物（牧羊犬）要先畫出來
+      const body = bodyOf(o), drawn = !this.textures.exists(body) && isDrawn(body) ? this.props.look(body) : null, img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
+      img.setScale(drawn ? drawn.scale : stature(img, body, 64)); this.tinted.push(img);
       if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) }, was = /^(.+)-(blank|restored)$/.exec(o.sprite);
       // 以失名者模樣站在地圖上的角色（信使馬、酒杯小妖）用戰鬥的正式圖
