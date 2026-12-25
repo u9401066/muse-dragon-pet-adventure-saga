@@ -6,7 +6,7 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
-import { answer, canUse, cast, clueOf, opening, draw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
+import { answer, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
 import { bladeClip, ACTOR_ART, HEIGHT, FOES, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS } from '../src/engine/gear.ts';
@@ -369,4 +369,12 @@ test('青年、成年和古龍在矮手機能完整吐息，三個姿勢可裝�
   expect(scaleColors('silver')).toEqual([]);
   expect(scaleColors('frostflame')).toHaveLength(2);
   expect(scaleColors('myriad')).toHaveLength(5);
+});
+
+test('解咒某科只剩一題時，仍先用完其他科新題，草稿不列入', () => {
+  const seed = pool.find(q => q.type === 'choice' && q.status === 'published')!;
+  const deck = ['a', 'b', 'c', 'd'].map(id => ({ ...seed, id }));
+  const next = mixedDraw([...deck, { ...seed, id: 'e', status: 'draft' }], id => id === 'a' ? 'english' : 'math', () => 0);
+  expect([next(1).id, next(1).id, next(1).id, next(1).id]).toEqual(['a', 'b', 'c', 'd']);
+  expect(next(1).id).toBe('a');
 });

@@ -1,12 +1,14 @@
 # 王國行走遇敵交接
 
-請 Claude 合併 `agent/codex/road-encounters` 後，將以下補丁套入自己的 `src/ui/App.tsx`，一併提交。只合併分支時，大地圖尚未啟用遇敵。補丁以 `7229359` 為基準，沒有改動地圖場景或存檔格式。
+## 題庫年級與五息
+
+王國原有遇敵已接線，舊版 `integration.patch` 不必重套。請 Claude 在合併 `agent/codex/encounter-grade` 後套用下列補丁並提交。分支內含路遇、戰鬥及輪抽。補丁另接城鎮頭頂及確認框、落敗提示、試煉共用年級、解咒各科先取新題再用舊題補至八題，以及整科練習過的回歸測試。只合併分支時，若某一科在原題池被濾光，解咒就抽不到該科。
 
 ```sh
-git apply --check assets/battle/encounters/integration.patch
-git apply assets/battle/encounters/integration.patch
+git apply --check assets/battle/encounters/grade.patch
+git apply assets/battle/encounters/grade.patch
 bun run typecheck
-bun test ./assets/battle/encounters/road.smoke.ts ./tests/{duel,packs,zone,save}.smoke.ts
+bun test ./assets/battle/encounters/*.smoke.ts ./tests/{duel,packs,zone,save,pool,hearts}.smoke.ts
 bun run demo
 ```
 

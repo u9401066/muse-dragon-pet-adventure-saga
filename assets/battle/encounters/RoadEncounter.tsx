@@ -10,6 +10,7 @@ import { urlOf } from '../../../src/ui/bundle.ts';
 import { questionsFor } from '../../../src/ui/content.ts';
 import { bankOf, needPacks } from '../../../src/ui/packs.ts';
 import type { World } from '../../../src/ui/world/index.ts';
+import { Challenge } from './Challenge.tsx';
 import type { Encounter } from './road.ts';
 
 /** 路上遇到的是殘影：勝負沒有獎勵，也不耗道具；答題照平常算經驗、記進手札。 */
@@ -62,9 +63,10 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
       {image && <img src={image} alt="" />}
     </div>
     <h2 id="road-foe">{foe.name}</h2>
+    <Challenge foe={foe} grade={foe.level} difficulty={maxDifficulty === 2 ? '基礎、中等' : '基礎到進階'} />
     <p>{lead}</p>
     <p className="soft" role="status">{state === 'failed' ? '暫時讀不到題目。可以再試一次，或先繞開。' :
-      '這是失名者留下的影子。陪牠念一念，幼龍會記住答對的字；輸了就先回最近的城鎮歇一歇，行囊裡的東西一樣都不會少。'}</p>
+      '這是失名者的影子。你在後方念出答案，希爾薇和龍迎戰。輸了就回城鎮歇息，行囊裡的東西一樣都不會少。'}</p>
     <div className="row">
       <button className="quiet" type="button" disabled={state === 'starting'} onClick={() => { left.current = true; onLeave(); }}>先繞開</button>
       <button className="go" type="button" disabled={busy} onClick={() => void accept()}>{state === 'failed' ? '再試一次' : busy ? '準備中…' : '迎戰'}</button>

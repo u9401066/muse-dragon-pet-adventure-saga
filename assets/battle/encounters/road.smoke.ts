@@ -56,3 +56,22 @@ test('未孵化及低年級不遇敵，已復名的對手也不可超過年級',
   expect(sea.foe.id).toBe('prow-siren');
   expect(sea.maxDifficulty).toBe(3);
 });
+
+test('陸路每輪四種氣息，先碰平常練得少的，不會因為某種怪多就偏向那一科', () => {
+  const { save, step } = journey(5);
+  save.progress.restored = foes.map(f => f.id);
+  for (const p of Object.values(save.progress.subjects)) p.answered = 25;
+  save.progress.subjects.social.answered = 1;
+  const before = structuredClone(save);
+  expect(step(7, '=', 0, 0, [])?.foe.kind).toBe('relic');
+  const road = new RoadWatch();
+  road.arrive([0, 0]);
+  const kinds = [];
+  for (let i = 1; i <= 190; i++) {
+    const hit = road.advance([10 * i, 0], '=', [], save, foes, 2000 * i, () => 0);
+    if (hit) kinds.push(hit.foe.kind);
+  }
+  expect(kinds).toHaveLength(12);
+  for (let i = 0; i < 12; i += 4) expect(kinds.slice(i, i + 4).sort()).toEqual(['paper', 'relic', 'stone', 'wild']);
+  expect(save).toEqual(before);
+});
