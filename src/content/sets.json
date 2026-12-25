@@ -10,7 +10,7 @@
     {"id": "arms-5", "name": "穀窖守衛", "text": "穀窖守衛穿的。他們十六年沒有回來，留下來的人還是天天把它們擦乾淨。", "bonus": [{"pieces": 3, "perk": {"kind": "guard", "amount": 0.05}}]},
     {"id": "wing-5", "name": "雷羽", "text": "雷雨過後，崖頂上撿得到雷鳥掉的羽毛。有人把羽毛和銅片縫在一起，做成這一套。", "bonus": [{"pieces": 2, "perk": {"kind": "breath", "amount": 0.08}}]},
     {"id": "road-6", "name": "學士長袍", "text": "五塔的學士穿的。他們每天爬好多樓梯去查書，衣襬常常磨破，所以縫得特別牢。", "bonus": [{"pieces": 3, "perk": {"kind": "time", "amount": 0.08}}]},
-    {"id": "arms-6", "name": "五塔巡夜", "text": "巡夜的人穿的。他們每天晚上走過五座塔，看看有沒有人忘了關燈，或是寫字寫到睡著。", "bonus": [{"pieces": 3, "perk": {"kind": "slash", "amount": 0.08}}]},
+    {"id": "arms-6", "name": "五塔巡夜", "text": "巡夜的人穿的。他們每天晚上走過五座塔，看看有沒有人忘了吹蠟燭，或是寫字寫到睡著。", "bonus": [{"pieces": 3, "perk": {"kind": "slash", "amount": 0.08}}]},
     {"id": "wing-6", "name": "星輝", "text": "星塔的人送給小龍的，上面繡著星星。他們說，有龍走過星圖，會有好事發生。", "bonus": [{"pieces": 2, "perk": {"kind": "breath", "amount": 0.08}}]},
     {"id": "road-7", "name": "歸人", "text": "有些人出遠門，好多年沒有回來。家人一直替他們留著一套乾淨的衣服。", "bonus": [{"pieces": 3, "perk": {"kind": "guard", "amount": 0.05}}]},
     {"id": "arms-7", "name": "長明騎士", "text": "長明塔的騎士，要在大家面前答應會好好保護人，才可以穿上這四件。", "bonus": [{"pieces": 3, "perk": {"kind": "slash", "amount": 0.1}}]},
