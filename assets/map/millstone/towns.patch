@@ -1,0 +1,231 @@
+diff --git a/scripts/art-packs.ts b/scripts/art-packs.ts
+index 38c3d66..b49a040 100644
+--- a/scripts/art-packs.ts
++++ b/scripts/art-packs.ts
+@@ -1,4 +1,5 @@
+ /** 分包版的圖包與聲音包：哪些檔案放在一起（docs/packs.md）。只收走 loadImage 或 voice 載入的檔案 */
++import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
+ import { readdirSync, statSync } from 'node:fs';
+ import { resolve } from 'node:path';
+ import '../src/ui/packs-all.ts';
+@@ -15,7 +16,7 @@ export function artPacks(): Record<string, string[]> {
+   const party = new Set(partySheets()), where = new Map<string, Set<string>>();
+   for (const z of zones) {
+     const objects = [...z.objects, ...(z.rooms ?? []).flatMap((r) => r.objects), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])];
+-    for (const key of zoneSheets(objects.flatMap((o) => [o.sprite, bodyOf(o)]))) where.set(key, (where.get(key) ?? new Set()).add(z.id));
++    for (const key of zoneSheets([...sceneryKeys(z.id), ...objects.flatMap((o) => [o.sprite, bodyOf(o)])])) where.set(key, (where.get(key) ?? new Set()).add(z.id));
+   }
+   const pack = new Map<string, string>();
+   for (const [key, s] of Object.entries(SHEETS)) {
+diff --git a/src/ui/App.tsx b/src/ui/App.tsx
+index c465a1c..49c584f 100644
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -1,4 +1,5 @@
+ /** 遊戲主畫面：書封 → 大地圖 → 各地區。進度由 src/save 結算與保存 */
++import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
+ import { RoadWatch, type Encounter } from '../../assets/battle/encounters/road.ts';
+ import { RoadEncounter } from '../../assets/battle/encounters/RoadEncounter.tsx';
+ import { REGALIA, regaliaState } from '../../assets/battle/worn/regalia.ts';
+@@ -188,7 +189,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+     const calmed = objectsOf(viewOf(z)).flatMap((o) => (o.foe && progress.restored.includes(o.foe) ? [o.id] : []));
+     const opened = objectsOf(viewOf(z)).flatMap((o) => (progress.opened.includes(`${z.id}/${o.id}`) ? [o.id] : []));
+     shown.current = looks(z);
+-    world!.zone({ zone: viewOf(z), completed: completed(), foes, childGrade: player.grade, restored: solved || !!z.home, alone: early(z), calmed, opened, at: from, big: big() });
++    world!.zone({ zone: viewOf(z), explored: progress.explored[z.id] ?? [], completed: completed(), foes, childGrade: player.grade, restored: solved || !!z.home, alone: early(z), calmed, opened, at: from, big: big() });
+     explored.current = [...progress.explored[z.id] ?? []];
+     inside.current = z; setZone(z); setPlace(null); setOverlay(null); setWhere('zone');
+   };
+@@ -197,7 +198,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+     const slow = setTimeout(() => setWait({ retry: null }), 180);
+     void job().then(() => { clearTimeout(slow); setWait(null); then(); }, (e: unknown) => { clearTimeout(slow); console.error('內容下載失敗', e); setWait({ retry: () => { setWait({ retry: null }); ready(job, then); } }); });
+   };
+-  const spritesOf = (z: Zone) => [...(z.ground ? [`ground-${z.ground}`] : []), ...[...objectsOf(z), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o))];
++  const spritesOf = (z: Zone) => [...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []), ...[...objectsOf(z), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o))];
+   const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); };
+   const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
+   /** 搭驛馬到去過的地方 */
+diff --git a/src/ui/game.css b/src/ui/game.css
+index 4aad619..88b2ed0 100644
+--- a/src/ui/game.css
++++ b/src/ui/game.css
+@@ -65,6 +65,13 @@ article { padding: 12px 0; border-bottom: 1px solid #3a281755; } .sheet.map { pa
+ .arrive { position: absolute; left: 0; right: 0; top: 27%; z-index: 3; pointer-events: none; text-align: center; padding: 34px 24px 36px; background: radial-gradient(closest-side, #f5ead0f5 45%, #f5ead000); animation: arrive 2.8s ease-in-out both; } .arrive h2 { font-size: 42px; letter-spacing: .14em; text-indent: .14em; } .arrive p { font: 19px/1.7 var(--kai); color: var(--ink); text-wrap: balance; }
+ .arrive i { position: relative; display: block; width: 170px; height: 13px; margin: 6px auto 10px; background: linear-gradient(90deg, #0000, var(--red) 25% 42%, #0000 42% 58%, var(--red) 58% 75%, #0000) 50% 50% / 100% 1.5px no-repeat; } .arrive i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; background: var(--red); transform: rotate(45deg); }
+ .arrive.room { background: none; } .arrive.room h2 { font-size: 32px; color: #fbf0d0; text-shadow: 0 2px 6px #000, 0 0 18px #000; } .arrive.room i { --red: #e2b84f; margin-bottom: 0; }
++/* 城鎮入口的題辭靠近任務欄，讓出角色與右邊小地圖。 */
++.arrive:not(.room) { top: 16%; right: 100px; padding: 10px 5px 14px; animation-duration: 1.6s; }
++.arrive:not(.room) h2 { font-size: 26px; }
++.arrive:not(.room) i { margin: 1px auto; width: 112px; }
++.arrive:not(.room) p { font-size: 15px; line-height: 1.35; margin: 0 12px; text-shadow: 0 0 3px #fff6da, 0 0 4px #fff6da; }
++@media (max-height: 680px) { .arrive:not(.room) { top: 20%; } .arrive:not(.room) p, .arrive:not(.room) i { display: none; } }
++@media (max-height: 470px) { .arrive:not(.room) { display: none; } }
+ @keyframes arrive { 0% { opacity: 0; transform: translateY(8px); } 16%, 74% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+ @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+ @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index d3e1cbd..31cfdc8 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -36,9 +36,10 @@ export class KingdomScene extends Phaser.Scene {
+     this.party = new Party(this, data.at[0] * s, data.at[1] * s, 62, data.still, data.big);
+     this.landmarks = new Landmarks(this, data.places, s, data.still);
+     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.26).setVisible(false);
+-    this.blank = new Blank(this, 'kingdom-blank', k.size[0] * s, k.size[1] * s, 20, 0.62);
++    this.blank = new Blank(this, 'kingdom-blank', k.size[0] * s, k.size[1] * s, 20, 0.48);
+     for (const p of data.places) this.add.text(p.at[0] * s, (p.at[1] + 13) * s, p.name, { fontFamily: 'Iansui, serif', fontSize: p.name === k.center.name ? '20px' : '16px', color: p.name === k.center.name ? '#8f2d1b' : '#3a2817', stroke: '#f3e6c4', strokeThickness: 5, resolution: dpr }).setOrigin(0.5, 0).setDepth(90000);
+-    for (const [x, y] of data.walked) this.blank.wipe(x * s, y * s, 300, true);
++    for (const [x, y] of data.walked) this.blank.wipe(x * s, y * s, 300, true, false);
++    this.blank.wipe(this.party.x, this.party.y, 300, true);
+     this.cameras.main.startFollow(this.party, true, 0.14, 0.14);
+     this.cameras.main.centerOn(this.party.x, this.party.y);
+     this.stir();
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 0176c42..06b4c52 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -1,5 +1,9 @@
+ /** 地區地圖與室內：小鎮、礦場、森林、推門走進的房間。內容全由 src/content/maps/<地區>.json 決定 */
+ import Phaser from 'phaser';
++import { towns } from '../../../assets/map/millstone/scenery.ts';
++import { finishFloor } from '../../../assets/map/millstone/streets.ts';
++import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
++import { SIGHT } from '../../engine/chart.ts';
+ import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
+ import { foes } from '../content.ts';
+ import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
+@@ -16,6 +20,7 @@ import { frameAt } from './gait.ts';
+ import { Blank, CYCLE, face, footShade, Pace, Party, stature } from './walker.ts';
+
+ export interface ZoneInit {
++  explored?: readonly [number, number][];
+   zone: Zone; completed?: string[]; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; /** 還沒有幼龍 */ alone: boolean; at: [number, number] | null; big: number; dpr: number; still: boolean;
+   /** 目前在哪個房間；從門進出時由場景自己填 */
+   room?: string | null;
+@@ -47,6 +52,7 @@ export class ZoneScene extends Phaser.Scene {
+   party!: Party;
+   private props!: Props;
+   private air!: Air;
++  private motion: StreetMotion | null = null;
+   private blank: Blank | null = null;
+   private actors: Actor[] = [];
+   private covers: Cover[] = [];
+@@ -87,10 +93,14 @@ export class ZoneScene extends Phaser.Scene {
+     this.cameras.main.setZoom(dpr).setBackgroundColor(room ? '#17110c' : '#6f7a45');
+
+     const lights: Lights = { windows: [], fires: [], chimneys: [] };
+-    // 只延伸塔後方的山壁，保留所有事件與碰撞座標。
++    // 只延伸北邊的地景，給入口留出任務欄的空間。
+     const north = this.northRows;
+-    const floor = north ? { ...map, rows: [...Array<string>(north).fill(map.rows[0]!), ...map.rows] } : map;
+-    const ground = this.add.image(0, -north * TILE, props.make(`${data.zone.id}-${room ?? 'ground'}`, () => (room ? drawRoom(map, 2, props.tile) : drawGround(floor, floor.rows.length + SOUTH, 2, props.tile)))).setOrigin(0).setScale(0.5).setDepth(-10);
++    const floor = north ? { ...map, objects: map.objects.map(o => ({ ...o, at: [o.at[0], o.at[1]+north] as [number,number] })), rows: [...Array<string>(north).fill(map.rows[0]!), ...map.rows] } : map;
++    const ground = this.add.image(0, -north * TILE, props.make(`${data.zone.id}-${room ?? 'ground'}`, () => {
++      const el = room ? drawRoom(map, 2, props.tile) : drawGround(floor, floor.rows.length + SOUTH, 2, props.tile);
++      return finishFloor(el, map, room, north, this.textures);
++    })).setOrigin(0).setScale(0.5).setDepth(-10);
++    this.motion = room || data.still ? null : new StreetMotion(this, map);
+     if (!room) { this.tinted.push(ground); this.wilds(); this.light(data.zone.lamp, lights); }
+     for (const o of map.objects) this.place(o, lights);
+
+@@ -100,7 +110,12 @@ export class ZoneScene extends Phaser.Scene {
+     this.party.dragon.setVisible(!data.alone);
+     if (room) this.dusk(room, W, H, lights);
+     else {
+-      this.blank = new Blank(this, blankKey, W, H + SOUTH * TILE, 8, data.restored ? 0 : 0.62, true);
++      const resume = this.textures.exists(blankKey);
++      this.blank = new Blank(this, blankKey, W, H + (SOUTH+north) * TILE, 8, data.restored ? 0 : 0.48, true);
++      this.blank.image.y = -north * TILE;
++      if (!resume && !data.restored) for (const [c,r] of data.explored ?? []) {
++        this.blank.wipe((c+.5)*TILE, (r+.5)*TILE, SIGHT*TILE, true, false);
++      }
+       this.blank.wipe(at[0], at[1], 230, true);
+       this.tinted.push(this.party.hero, this.party.dragon);
+       this.tone(data.restored ? 1 : 0);
+@@ -136,7 +151,7 @@ export class ZoneScene extends Phaser.Scene {
+     else if (room) emit('arrive', { name: map.name, line: '' });
+   }
+
+-  private get northRows(): number { return !this.d.room && this.d.zone.id === 'everlight' ? 2 : 0; }
++  private get northRows(): number { return this.d.room ? 0 : this.d.zone.id === 'everlight' ? 2 : this.d.zone.spawn[1] <= 3 ? 4 : 0; }
+
+   /** 鏡頭範圍：讓房間落在提示列與操作鈕之間 */
+   private frame(W: number, H: number, indoors: boolean): void {
+@@ -153,9 +168,21 @@ export class ZoneScene extends Phaser.Scene {
+   /** 山壁與樹。往南延伸的幾列沿用最後一列 */
+   private wilds(): void {
+     const { rows } = this.map, cols = rows[0]!.length;
+-    for (let r = 0; r < rows.length + SOUTH; r++) for (let c = 0; c < cols; c++) {
+-      const t = rows[Math.min(r, rows.length - 1)]![c], h = c * 7 + r * 13, n = (h % 3) + 1;
++    for (let r = -this.northRows; r < rows.length + SOUTH; r++) for (let c = 0; c < cols; c++) {
++      const t = rows[Math.max(0, Math.min(r, rows.length - 1))]![c], h = c * 7 + r * 13 + 210, n = (h % 3) + 1;
+       if (t !== '#' && t !== 'T') continue;
++      const art = towns[this.map.id];
++      // 雷痕崖原圖只標記岩壁，讓樹在背風側的岩隙間穿插。
++      const grove = this.map.id === 'thunder-cliff' && r < rows.length - 1 && c < 4 && h % 4 === 0;
++      const id = grove ? 'taiwania' : t === '#' ? art?.rock : art?.trees[(h + c*r + 128) % art.trees.length];
++      if (id && this.textures.exists('town-' + id)) {
++        // 岩壁連排，樹梢則高低穿插。石牆後排錯開，讓小徑仍然清楚。
++        const key = 'town-'+id, source = this.textures.get(key).getSourceImage();
++        const width = (t === '#' ? 92 : id==='fern-tree' ? 87 : 105) + (h%5)*7;
++        const x=(c+.5)*TILE + (h%5-2)*3;
++        this.stand(key,x,(r+1)*TILE-2,width/source.width,.96,6).setFlipX(h%3===1);
++        continue;
++      }
+       const look = this.props.look(t === '#' ? `rock-${n}` : `tree-${TREES[(c * 5 + r * 3) % 7]}-${n}`);
+       this.stand(look.key, (c + 0.5) * TILE + (t === 'T' ? (h % 5) * 3 - 6 : 0), (r + 1) * TILE - 2, look.scale, look.foot, 6);
+     }
+@@ -183,9 +210,11 @@ export class ZoneScene extends Phaser.Scene {
+       void foeOnMap(this.textures, foe.id, o.sprite.endsWith('blank') ? 'blank' : 'restored').then((key) => { if (key && img.active) img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(o.height ?? foe.height)); });
+       return;
+     }
+-    const key = o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : detailOf(o, this.d.completed) ?? spriteOf(o);
++    const facade = !this.d.room && o.kind === 'building' && towns[this.map.id]?.houses[o.id];
++    const key = facade && this.textures.exists('town-'+facade) ? 'town-'+facade : o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : detailOf(o, this.d.completed) ?? spriteOf(o);
+     const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key), big = o.kind === 'building';
+     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
++    if (key === 'town-mill') this.motion?.mill(this, this.props, img);
+     if (o.kind === 'chest') this.chests.set(o.id, img.setVisible(!this.underground(o)));
+     for (const [dx, up] of windows ?? []) lights.windows.push([x + dx, y - up, y - 7]);
+     if (chimney) lights.chimneys.push([x + chimney[0], y - chimney[1], y - 7]);
+@@ -488,6 +517,7 @@ export class ZoneScene extends Phaser.Scene {
+       if (now !== goal) c.img.setAlpha(this.d.still || Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * Math.min(1, dt * 0.009));
+     }
+     this.air.update(time, dt);
++    this.motion?.update(time, dt, p.x, p.y, this.d.restored);
+     if (this.busy) return;
+     // 走到房間門口的最外緣，直接走出去
+     if (this.d.room && !held && stick.y > 0.3 && atGate(this.gates[0]!, p.x, p.y) && p.y > this.gates[0]!.y + 6) return this.pass(this.gates[0]!);
+@@ -495,7 +525,8 @@ export class ZoneScene extends Phaser.Scene {
+     this.tick = 0;
+     const view = this.cameras.main.worldView;
+     for (const c of this.covers) {
+-      c.hide = p.y < c.b && p.y > c.t && p.x + 12 > c.l && p.x - 12 < c.r;
++      const covers = (x:number,y:number) => y < c.b && y > c.t && x + 12 > c.l && x - 12 < c.r;
++      c.hide = covers(p.x,p.y) || (party.dragon.visible && covers(party.dragon.x,party.dragon.y));
+       // 畫面外的房屋與樹不必送去繪製；留一點邊，走路時不會突然冒出來
+       c.img.visible = c.r > view.x - 70 && c.l < view.right + 70 && c.b > view.y - 60 && c.t < view.bottom + 60;
+     }
+diff --git a/src/ui/world/walker.ts b/src/ui/world/walker.ts
+index 83dd0fe..e9a709f 100644
+--- a/src/ui/world/walker.ts
++++ b/src/ui/world/walker.ts
+@@ -131,15 +131,15 @@ export class Blank {
+     this.tex.refresh();
+     this.image = scene.add.image(0, 0, key).setOrigin(0).setDisplaySize(this.tex.width * cell, this.tex.height * cell).setDepth(90000).setAlpha(alpha);
+   }
+-  wipe(x: number, y: number, r: number, force = false): void {
++  wipe(x: number, y: number, r: number, force = false, refresh = true): void {
+     if (!force && Math.hypot(x - this.last.x, y - this.last.y) < this.cell * 0.8) return;
+     this.last = { x, y };
+-    const [cx, cy, cr] = [x / this.cell, y / this.cell, r / this.cell];
++    const [cx, cy, cr] = [x / this.cell, (y - this.image.y) / this.cell, r / this.cell];
+     const grad = this.g.createRadialGradient(cx, cy, cr * 0.45, cx, cy, cr);
+     grad.addColorStop(0, 'rgba(0,0,0,1)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+     this.g.globalCompositeOperation = 'destination-out';
+     this.g.fillStyle = grad;
+     this.g.fillRect(cx - cr, cy - cr, cr * 2, cr * 2);
+-    this.tex.refresh();
++    if (refresh) this.tex.refresh();
+   }
+ }
