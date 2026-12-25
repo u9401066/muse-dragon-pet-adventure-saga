@@ -69,7 +69,7 @@ import { itemFileSchema, type Gear } from '../content/schema.ts';
 import gearFile from '../content/gear.json';
 import { type DragonStage, type SaveData, type Slot } from '../save/types.ts';
 import { files as goods } from '../content/goods/index.ts';
-import { BACKDROP, ITEM, LOOK } from './art-list.ts';
+import { BACKDROP, ITEM, LOOK, WORN } from './art-list.ts';
 import dragonIdle from '../../assets/battle/actors/dragon-idle.webp';
 import juvenileIdle from '../../assets/battle/actors/juvenile-idle.webp';
 import sylvieIdle from '../../assets/battle/actors/sylvie-idle.webp';
@@ -129,10 +129,23 @@ export const SCENES: Record<string, string> = { ...BACKDROP, millstone: BACKDROP
 export type BattleEquipment = Partial<SaveData['equipment']>;
 // 行囊和試穿使用同一份圖表。只有已量好穿戴座標的部位才出現在戰鬥中。
 const fittedSlots = new Set<Slot>(['weapon', 'shield', 'charm', 'cape', 'bell']);
+const roadHelm = 'rain-brim-helm', roadCoat = 'wayfarer-quilted-coat';
+const bodyParts = new Set([roadHelm, roadCoat]);
 export const wardrobe = [gearFile, ...goods].flatMap(file => itemFileSchema.parse(file).items)
-  .filter((g): g is Gear => g.kind === 'gear' && fittedSlots.has(g.slot) && !!ITEM[g.id])
+  .filter((g): g is Gear => g.kind === 'gear' && (fittedSlots.has(g.slot) || bodyParts.has(g.id)) && !!ITEM[g.id])
   .map(g => ({ ...g, url: ITEM[g.id]! }));
 export type Worn = typeof wardrobe[number];
+
+export const bodyPiece = (item: Worn) => bodyParts.has(item.id);
+export const suitPoses = ['idle', 'windup', 'attack', 'guard', 'hurt'] as const;
+
+/** 盔甲是完整姿勢。缺了任一動作，整套沿用禮甲，以免出劍時突然換衣。 */
+export function suitOf(items: readonly Worn[]): string {
+  const helm = items.some(i => i.id === roadHelm), coat = items.some(i => i.id === roadCoat);
+  if (!helm && !coat) return 'sylvie';
+  const id = helm && coat ? 'road-3' : helm ? 'road-3-helm' : 'road-3-coat';
+  return suitPoses.every(p => WORN[id + '-' + p]) ? id : 'sylvie';
+}
 
 export function wornItems(gear: BattleEquipment): Worn[] {
   return wardrobe.filter((item) => gear[item.slot] === item.id);
@@ -142,6 +155,7 @@ export function wornItems(gear: BattleEquipment): Worn[] {
 export function outfitFromPerks(perks: Perks): BattleEquipment {
   const outfit: BattleEquipment = {};
   for (const item of wardrobe) {
+    if (bodyPiece(item)) continue;
     const { kind, amount } = item.perk;
     const matches = wardrobe.filter((g) => g.perk.kind === kind && g.perk.amount === amount);
     if (matches.length === 1 && perks[kind] === amount) outfit[item.slot] = item.id;
@@ -167,6 +181,21 @@ function neck(x: number, y: number, angle: number) {
   };
 }
 const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
+  'road-3-coat-idle': knight(585,535,933,674,510,357,421,459),
+  'road-3-coat-windup': knight(464,151,87,322,568,401,503,262),
+  'road-3-coat-attack': knight(765,630,1022,866,615,445,691,508),
+  'road-3-coat-guard': knight(438,408,749,289,518,412,683,434,true),
+  'road-3-coat-hurt': knight(610,644,886,838,563,456,504,559),
+  'road-3-idle': knight(583,553,916,699,502,371,419,465),
+  'road-3-windup': knight(444,157,79,325,560,405,492,266),
+  'road-3-attack': knight(746,645,994,871,588,469,675,532),
+  'road-3-guard': knight(432,425,742,300,516,427,684,443,true),
+  'road-3-hurt': knight(604,654,874,844,552,468,500,572),
+  'road-3-helm-idle': knight(583,538,932,728,513,365,412,456),
+  'road-3-helm-windup': knight(424,151,63,362,577,419,476,253),
+  'road-3-helm-attack': knight(765,661,992,892,591,452,662,549),
+  'road-3-helm-guard': knight(408,452,743,315,526,438,667,467,true),
+  'road-3-helm-hurt': knight(631,664,874,856,535,473,486,565),
   'sylvie-idle': knight(599,525,1004,666,498,348,354,500),
   'sylvie-windup': knight(416,171,79,362,580,445,423,452),
   'sylvie-attack': knight(759,658,994,862,562,464,533,506),

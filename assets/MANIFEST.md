@@ -611,3 +611,27 @@
 | `scenes/ch-g0-last-line--a08.webp` | 序章〈最後一行〉轉折 | 1080×720 WebP，不透明 | 210424 | `8a10ab6c4a6c92c4cbb5c986c47311a817600773d237cf70b9271dd82b8de5e9` | ImageGen、ImageMagick，孩子按著空白書頁，最後一行墨跡亮起，水彩墨線淡入羊皮紙 |
 | `scenes/ch-g0-last-line--b03.webp` | 序章〈最後一行〉轉折 | 1080×720 WebP，不透明 | 197810 | `497f6d9c259459ba3f014a594b4cf981e65ab46945c8d4212dc39b7390007be1` | ImageGen、ImageMagick，幼龍頭頂蛋殼，從希爾薇的緋紅披風下探出頭，水彩墨線淡入羊皮紙 |
 | `scenes/ch-g3-millstone-wall--t01.webp` | 三上〈牆上的數字〉章回頁 | 1080×720 WebP，不透明 | 202474 | `9eae21320462debad23d94257d460728ac1a8e2ee8616e3d4877a9052263e3f3` | ImageGen、ImageMagick，橋頭空白石碑亮起微光，幼龍嘴邊掛著蘋果皮，水彩墨線淡入羊皮紙 |
+| `battle/worn/road-3-coat-idle.webp` | 希爾薇・絎縫衣・待機 | 1200×1024 WebP，透明背景 | 127634 | `0b757885ca8d23b5a495da77dfd0fb7e9dc87eea50aab35320e685b1ff6a0823` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/road-3-coat-windup.webp` | 希爾薇・絎縫衣・蓄力 | 1200×1024 WebP，透明背景 | 153368 | `8dc1e3bf7c8255ae0a08d3802737a685bb087c2e606cc7008da46e4e78d109eb` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/road-3-coat-attack.webp` | 希爾薇・絎縫衣・出劍 | 1200×1024 WebP，透明背景 | 146564 | `4cd85050a6e3d0906fe4588bfef1831ad96cd068970da21d58425a2b9758c0f3` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/road-3-coat-guard.webp` | 希爾薇・絎縫衣・守護 | 1200×1024 WebP，透明背景 | 140830 | `2dbf70cc03786437542208b069a3e638fb895fce548e55603cdd089a3eaac2f4` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/road-3-coat-hurt.webp` | 希爾薇・絎縫衣・受擊 | 1200×1024 WebP，透明背景 | 136850 | `3c2e495d45225b037fa84c5b6a3974bf0711ec436fbf4203e5d446dd9fd234e7` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/road-3-idle.webp` | 希爾薇・旅人盔甲・待機 | 1200×1024 WebP，透明背景 | 119752 | `c154d054811f0e5094d9e8a776eb92f6d5cc13cf5ead91df2eed622830667488` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/road-3-windup.webp` | 希爾薇・旅人盔甲・蓄力 | 1200×1024 WebP，透明背景 | 145458 | `83731236632d8cbd05c7ab7a5f7d0e984ddc3a15d5945883f9db8c00c06e7881` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/road-3-attack.webp` | 希爾薇・旅人盔甲・出劍 | 1200×1024 WebP，透明背景 | 136814 | `544975adf6434d6c8b1521552a58d31763be7806ae999511680875e944d7f815` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/road-3-guard.webp` | 希爾薇・旅人盔甲・守護 | 1200×1024 WebP，透明背景 | 122676 | `4ebc73e6fc5b31b2308b6bcb1ecbbb0d0f43ba17e8f4240b5e09beb9fd25f51b` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/road-3-hurt.webp` | 希爾薇・旅人盔甲・受擊 | 1200×1024 WebP，透明背景 | 123580 | `7642a0aaf4e33c8b1eaec8cbfae417e0e93643ebca0683bf9650f096929af56e` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/road-3-helm-idle.webp` | 希爾薇・雨簷盔・待機 | 1200×1024 WebP，透明背景 | 104196 | `cf96281121cdba0c1ca6e79dcece4ec133e1e671aa7ea18592eb5dd0feeb361e` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/road-3-helm-windup.webp` | 希爾薇・雨簷盔・蓄力 | 1200×1024 WebP，透明背景 | 144794 | `4f55562a510a3afb358e2a734608e0e5a55a09eca5ff16f60e35a37f7bed83f1` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/road-3-helm-attack.webp` | 希爾薇・雨簷盔・出劍 | 1200×1024 WebP，透明背景 | 126812 | `e6d3a467509c30e428791b87114716c94ea4646d659f8c96fecf971573ec61af` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/road-3-helm-guard.webp` | 希爾薇・雨簷盔・守護 | 1200×1024 WebP，透明背景 | 122938 | `72282d4ed3d8197840789ecfc67f796aa33b156c4163af328c5717641a1bf9b6` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/road-3-helm-hurt.webp` | 希爾薇・雨簷盔・受擊 | 1200×1024 WebP，透明背景 | 117242 | `10815b8ddc122aa3d4e8faede11514fe240e2390998a85cae45da22184628c55` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/detail-sack-grip-gloves.webp` | 行囊穿戴・扛麥手套 | 256×256 WebP，透明背景 | 17754 | `9d169e425111a2984600ecd682194cdb647f4a23ae5ff83a99f8aea180fb613a` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/detail-net-menders-mitts.webp` | 行囊穿戴・補網手套 | 256×256 WebP，透明背景 | 16836 | `d71326e2e0ffda1e8ceda615e83a1be7fdbb1b4e98707eea887e39d3163c309a` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/detail-snowpass-mittens.webp` | 行囊穿戴・雪嶺補皮手套 | 256×256 WebP，透明背景 | 19380 | `c47f87cdb3cde65db5490390f64c65917bcc3fdd9d30a3b9f46c41648d480d32` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/detail-wayfarer-belt.webp` | 行囊穿戴・旅人雙面腰帶 | 256×256 WebP，透明背景 | 16862 | `7f0e452930b165de01190f40e586edf8e7ad4a3c54637543efbc352a1f05e8ad` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/detail-loft-key-belt.webp` | 行囊穿戴・閣樓鑰匙帶 | 256×256 WebP，透明背景 | 18552 | `fd99df7c8fd63eafb9ee872c786fed9ad5bef65762cd762f1d0fd74e3323e83a` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/detail-carter-belt.webp` | 行囊穿戴・趕車人的腰帶 | 256×256 WebP，透明背景 | 14146 | `c9961d04933e4e41d037fabafd88e274dd7df5f36705f8f6f1e429a368b1706d` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/detail-quay-rope-boots.webp` | 行囊穿戴・繩底短靴 | 256×256 WebP，透明背景 | 19266 | `f8fdc7ec6b5646406061e674c0f41df2091e7c7242e23dd001cd8cc626f79ff4` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/detail-stamping-boots.webp` | 行囊穿戴・愛跺腳的靴子 | 256×256 WebP，透明背景 | 17300 | `595b782bfe52fbcce0bc6dcf03b6afa5cafacb53206cefaa5a1861f0551f5e99` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
+| `battle/worn/detail-stamping-front.webp` | 行囊穿戴・愛跺腳的靴子正面 | 256×256 WebP，透明背景 | 12690 | `02aa7e23ee063be17fb6e10f9a3c781fcf22ba1b9df3c883b5e7b74f6d62533a` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |

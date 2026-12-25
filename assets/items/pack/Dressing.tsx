@@ -1,7 +1,8 @@
 /** 行囊正式版只讀主線存檔，與獨立負重試玩沒有相依。 */
+import { useState } from 'react';
 import { DRAGON_SLOTS, type SaveData, type Slot } from '../../../src/save/types.ts';
 import { STAGE_NAME } from '../../../src/engine/growth.ts';
-import { ACTOR_ART, dragonActor, lookTextures, mountOf, wornItems } from '../../../src/ui/battle-art.ts';
+import { ACTOR_ART, dragonActor, lookTextures, mountOf, suitOf, wornItems } from '../../../src/ui/battle-art.ts';
 import { itemById } from '../../../src/ui/content.ts';
 import { iconOf, slotIcon } from '../../../src/ui/item-art.ts';
 import helm from './art/helm.webp';
@@ -11,7 +12,7 @@ import boots from './art/boots.webp';
 import belt from './art/belt.webp';
 import ring from './art/ring.webp';
 import crest from './art/crest.webp';
-import { ITEM } from '../../../src/ui/art-list.ts';
+import { ITEM, WORN } from '../../../src/ui/art-list.ts';
 
 const empty: Partial<Record<Slot,string>> = {
   helm, armor, gloves, boots, belt, ring, crest,
@@ -23,16 +24,46 @@ export const dragonSide = (focus: Focus) => focus === 'dragon' || (focus !== 'sy
 export const matchesSlot = (focus: Focus, slot: Slot) => focus === 'sylvie' || focus === 'dragon'
   ? dragonSide(focus) === DRAGON_SLOTS.includes(slot) : slot === focus;
 
+/** 行囊特寫。依待機圖量腰、雙手與兩腳的中心，單位與劍盾掛點相同。 */
+type Box = readonly [number, number, number, number];
+const detailFit: Record<string, readonly [Box, Box, Box, Box, Box]> = {
+  sylvie: [[478,462,161,126], [533,498,77,75], [483,480,86,80], [311,901,127,212], [640,886,166,201]],
+  'road-3-helm': [[485,465,167,126], [544,518,77,75], [491,494,86,80], [331,902,127,212], [664,890,170,204]],
+  'road-3-coat': [[487,462,181,135], [543,511,80,82], [495,496,88,86], [361,899,126,210], [642,888,177,203]],
+  'road-3': [[485,477,181,135], [539,534,80,82], [492,516,88,86], [363,899,126,210], [643,888,177,203]],
+};
+
+function Details({ suit, equipment }: { suit: string; equipment: SaveData['equipment'] }) {
+  const fit = detailFit[suit];
+  if (!fit) return null;
+  const { belt, gloves, boots } = equipment;
+  return <>{[belt, gloves, gloves, boots === 'stamping-boots' ? 'stamping-front' : boots, boots].map((id, i) => {
+    const src = id && WORN['detail-' + id];
+    if (!src) return null;
+    const [x, y, w, h] = fit[i]!;
+    const cy = i === 0 ? .41 : i === 3 || i === 4 ? .55 : .52;
+    return <img key={i} className="detail" alt="" src={src} style={{
+      left: (x - w / 2) / 12 + '%', top: (y - h * cy) / 10.24 + '%',
+      width: w / 12 + '%', height: h / 10.24 + '%',
+    }}/>;
+  })}</>;
+}
+
 /** 底圖與裝備均在戰鬥的 1200 × 1024 畫布定位，套用相同原點和角度。 */
 function Figure({ save, dragon }: { save: SaveData; dragon: boolean }) {
   const { stage, look } = save.dragon;
   const actor = dragon ? dragonActor(stage) : 'sylvie';
   const base = ACTOR_ART[actor]!.poses.idle;
-  const skin = dragon ? lookTextures(stage, look)[0]?.[1] : undefined;
+  const items = wornItems(save.equipment);
+  const suit = dragon ? actor : suitOf(items);
+  const skin = dragon ? lookTextures(stage, look)[0]?.[1] : WORN[suit + '-idle'];
+  const [failed, setFailed] = useState<string>();
+  const shown = skin && failed !== skin ? suit : actor;
   return <div className={'dressed ' + actor} aria-hidden="true">
-    <img className="body" alt="" src={skin ?? base} onError={e => { if (e.currentTarget.getAttribute('src') !== base) e.currentTarget.src = base; }} />
-    {wornItems(save.equipment).map(item => {
-      const m = mountOf(actor + '-idle', item);
+    <img className="body" alt="" src={skin !== failed ? skin ?? base : base} onError={() => setFailed(skin)} />
+    {!dragon && <Details suit={shown} equipment={save.equipment}/>}
+    {items.map(item => {
+      const m = mountOf(shown + '-idle', item);
       if (!m) return null;
       const { x, y, width, angle, originX, originY } = m;
       return <img key={item.id} alt="" className={item.slot} src={item.url} style={{

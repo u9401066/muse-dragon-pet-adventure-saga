@@ -321,6 +321,30 @@ import life8 from '../../assets/maps/life/gull-1.webp';
 import life9 from '../../assets/maps/life/gull-2.webp';
 import life10 from '../../assets/maps/life/smoke.webp';
 import life11 from '../../assets/maps/life/whale.webp';
+import worn0 from '../../assets/battle/worn/detail-carter-belt.webp';
+import worn1 from '../../assets/battle/worn/detail-loft-key-belt.webp';
+import worn2 from '../../assets/battle/worn/detail-net-menders-mitts.webp';
+import worn3 from '../../assets/battle/worn/detail-quay-rope-boots.webp';
+import worn4 from '../../assets/battle/worn/detail-sack-grip-gloves.webp';
+import worn5 from '../../assets/battle/worn/detail-snowpass-mittens.webp';
+import worn6 from '../../assets/battle/worn/detail-stamping-boots.webp';
+import worn7 from '../../assets/battle/worn/detail-stamping-front.webp';
+import worn8 from '../../assets/battle/worn/detail-wayfarer-belt.webp';
+import worn9 from '../../assets/battle/worn/road-3-attack.webp';
+import worn10 from '../../assets/battle/worn/road-3-coat-attack.webp';
+import worn11 from '../../assets/battle/worn/road-3-coat-guard.webp';
+import worn12 from '../../assets/battle/worn/road-3-coat-hurt.webp';
+import worn13 from '../../assets/battle/worn/road-3-coat-idle.webp';
+import worn14 from '../../assets/battle/worn/road-3-coat-windup.webp';
+import worn15 from '../../assets/battle/worn/road-3-guard.webp';
+import worn16 from '../../assets/battle/worn/road-3-helm-attack.webp';
+import worn17 from '../../assets/battle/worn/road-3-helm-guard.webp';
+import worn18 from '../../assets/battle/worn/road-3-helm-hurt.webp';
+import worn19 from '../../assets/battle/worn/road-3-helm-idle.webp';
+import worn20 from '../../assets/battle/worn/road-3-helm-windup.webp';
+import worn21 from '../../assets/battle/worn/road-3-hurt.webp';
+import worn22 from '../../assets/battle/worn/road-3-idle.webp';
+import worn23 from '../../assets/battle/worn/road-3-windup.webp';
 import look0 from '../../assets/battle/looks/branch-breath.webp';
 import look1 from '../../assets/battle/looks/branch-hurt.webp';
 import look2 from '../../assets/battle/looks/branch-idle.webp';
@@ -675,6 +699,32 @@ export const LIFE: Readonly<Record<string, string>> = {
   'gull-2': life9,
   'smoke': life10,
   'whale': life11,
+};
+export const WORN: Readonly<Record<string, string>> = {
+  'detail-carter-belt': worn0,
+  'detail-loft-key-belt': worn1,
+  'detail-net-menders-mitts': worn2,
+  'detail-quay-rope-boots': worn3,
+  'detail-sack-grip-gloves': worn4,
+  'detail-snowpass-mittens': worn5,
+  'detail-stamping-boots': worn6,
+  'detail-stamping-front': worn7,
+  'detail-wayfarer-belt': worn8,
+  'road-3-attack': worn9,
+  'road-3-coat-attack': worn10,
+  'road-3-coat-guard': worn11,
+  'road-3-coat-hurt': worn12,
+  'road-3-coat-idle': worn13,
+  'road-3-coat-windup': worn14,
+  'road-3-guard': worn15,
+  'road-3-helm-attack': worn16,
+  'road-3-helm-guard': worn17,
+  'road-3-helm-hurt': worn18,
+  'road-3-helm-idle': worn19,
+  'road-3-helm-windup': worn20,
+  'road-3-hurt': worn21,
+  'road-3-idle': worn22,
+  'road-3-windup': worn23,
 };
 export const LOOK: Readonly<Record<string, string>> = {
   'branch-breath': look0,

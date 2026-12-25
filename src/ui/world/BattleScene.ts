@@ -6,7 +6,8 @@ import { BREATH, breathOf, type Breath } from '../../engine/breath.ts';
 import type { Intent } from '../../engine/duel.ts';
 import type { DragonStage } from '../../save/types.ts';
 import { loadImage } from './figures.ts';
-import { ACTOR_ART, HEIGHT, dragonActor, juvenileArt, mountOf, type Worn } from '../battle-art.ts';
+import { WORN } from '../art-list.ts';
+import { bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, juvenileArt, mountOf, type Worn } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
 
 export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; look?: string; /** 龍息旺度 0–5 */ vigor: number }
@@ -63,8 +64,10 @@ export class BattleScene extends Phaser.Scene {
   equip(items: readonly Worn[]): void {
     const gen = this.generation;
     this.wearing = new Map(items.map((item) => [item.id, item]));
+    void this.changeSuit(suitOf(items), this.wearing);
     for (const [slot, img] of this.layers) img.setVisible(this.wearing.has(slot));
     for (const item of items) {
+      if (bodyPiece(item)) continue;
       const slot = item.id, key = 'gear-' + item.id;
       const attach = (image?: HTMLImageElement) => {
         if (gen !== this.generation || !this.sys.isActive() || !this.wearing.has(slot) || this.layers.has(slot)) return;
@@ -75,6 +78,28 @@ export class BattleScene extends Phaser.Scene {
       if (this.textures.exists(key)) attach();
       else void loadImage(item.url).then(attach).catch(() => console.warn('無法載入裝備', item.id));
     }
+  }
+
+  /** 五張都到齊才一起換。每次 equip 會新建穿戴表，過期的載入不得換回舊裝。 */
+  private async changeSuit(suit: string, request: Map<string, Worn>): Promise<void> {
+    const a = this.sylvie;
+    let art = 'actor-' + suit;
+    if (art === a.art) return;
+    if (suit !== 'sylvie') {
+      try {
+        const pending = suitPoses.filter(p => !this.textures.exists(art + '-' + p));
+        const images = await Promise.all(pending.map(async p => [art + '-' + p, await loadImage(WORN[suit + '-' + p]!)] as const));
+        if (a !== this.sylvie || request !== this.wearing || !this.sys.isActive()) return;
+        for (const [key, image] of images) if (!this.textures.exists(key)) this.textures.addImage(key, image);
+      } catch {
+        art = 'actor-sylvie';
+      }
+    }
+    if (a !== this.sylvie || request !== this.wearing || !this.sys.isActive()) return;
+    const pose = a.img.texture.key.slice(a.art.length + 1);
+    if (!this.textures.exists(art + '-' + pose)) return;
+    a.art = art;
+    a.img.setTexture(art + '-' + pose);
   }
 
   /** 裝備和身體共用腳底原點。每次換姿勢、移動或呼吸，都從當下的角色座標換算。 */
@@ -144,7 +169,7 @@ export class BattleScene extends Phaser.Scene {
     this.poseTimers.get(a)?.remove();
     a.img.setTexture(key);
     this.poseTimers.set(a, this.time.delayedCall(ms, () => {
-      a.img.setTexture(back);
+      a.img.setTexture(a.art + '-' + rest);
       this.poseTimers.delete(a);
     }));
   }
