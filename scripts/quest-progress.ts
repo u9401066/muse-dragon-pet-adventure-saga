@@ -10,7 +10,7 @@ interface Script { questId?: string; chapterId?: string; title: string; status: 
 interface Outline { id: string; title: string; kind: string; chapter: string; codes: string[] }
 interface Entry { code: string; subject: string; grade: number; summary: string; via: string }
 
-export const scripts: Script[] = ['story', 'quests'].flatMap((d) => readdirSync(`${root}src/content/${d}`).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(text(`src/content/${d}/${f}`)) as Script));
+export const scripts: Script[] = ['story', 'quests'].flatMap((d) => readdirSync(`${root}src/content/${d}`).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(text(`src/content/${d}/${f}`)) as Script));
 export const entries = JSON.parse(text('data/curriculum-map.json')) as Entry[];
 export const codeOf = (c: string): string => c.slice(c.indexOf(' ') + 1);
 export const idOf = (s: Script): string => s.questId ?? s.chapterId!;

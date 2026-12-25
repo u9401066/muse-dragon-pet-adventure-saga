@@ -11,11 +11,9 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 照這個順序，前一項交完再往下。下學期的岔路旅店、封印書庫先不用畫。
 
-1. **主線插圖第一波，每幕一張，共 17 張**：`ch-g5-cliff-line--t01`，以及下面每一份的 `--t01`（畫面說明在 [`scene-list.md`](scene-list.md)）：`m3-black-white`、`m3-line-46`、`m3-growing-granary`、`m3-rider-north`、`m3-ship-that-waits`、`m3-blank-column`、`m3-fourth-post`、`m3-sixteen-years-late`、`m5-snowbound`、`m5-looks-full`、`m5-average-sixteen`、`m5-count-together`、`m5-eight-bells`、`m5-unlit-hill`、`m5-back-of-the-slip`、`m5-our-own-lamp`。
-2. ✅ 寒假主線的新人物、三燈港與雷痕崖的物件（`market-props`）、2.5D 大地圖（`realm-routes`）、路上遇敵（`road-encounters`）已全部收下並接進遊戲。路上遇敵預設打開，設定裡可以關（`SPEC.md` §2.11，2026-12-25 主人決定）。遇敵的答題改成照平常算經驗、答錯收進手札，勝負仍然沒有獎勵。
-3. **寒假支線的新人物**：要上地圖的 7 位（`king-dog` 牧羊犬國王最急，現在是程式畫的墨線）先畫立牌三面與立繪，再畫只在對話出現的 6 位立繪。名單在 [`scene-objects.md`](scene-objects.md)「要畫的人物」，外觀在 [`npc-list.md`](npc-list.md)。寒假支線已全部寫完，這一批不會再增加。
-   物件說明在 [`map-art-list.md`](map-art-list.md) 最後一張表，寫「沿用」的不用畫。
-4. 同幾幕剩下的小說頁插圖，再畫其他包。
+1. ✅ 主線插圖第一波 17 張、寒假支線的 13 位人物（含國王退休趴姿）、七地物件、2.5D 大地圖、路上遇敵，全部收下並接進遊戲。路上遇敵預設打開，設定裡可以關（`SPEC.md` §2.11）。
+2. **主線插圖第二波**：寒假每一幕剩下的小說頁插圖，照 [`scene-list.md`](scene-list.md) 裡沒有打勾的 `m3-`、`m5-`、`ch-g3-harbor-bowl`、`ch-g5-cliff-line`。同一幕的人物長相、衣服要和已收下的第一張一致。下學期的先不用畫。這一波不擋出版，畫好幾張就可以先交。
+3. 第二波畫完，再畫下面的其他包。
 
 ## 全部工作包
 
