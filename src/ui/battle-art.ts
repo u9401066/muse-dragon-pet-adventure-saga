@@ -292,6 +292,10 @@ const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
 };
 // 以商品圖的 512 × 512 參考座標記下劍鍔中心、劍尖。
 const blades: Readonly<Record<string, [number, number, number, number]>> = {
+  'ember-poker-blade': [181, 331, 465, 30],
+  'melon-vine-blade': [206, 339, 446, 29],
+  'hollow-bamboo-sword': [171, 345, 456, 37],
+  'green-pencil-sword': [188, 314, 453, 29],
   'breakwater-blade': [144, 363, 476, 32],
   'mill-blade': [151, 363, 470, 32],
   'mill-watch-blade': [145, 356, 479, 28],

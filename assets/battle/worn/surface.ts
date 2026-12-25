@@ -3,7 +3,7 @@ const groups = {
   iron: ['mill-blade', 'ridge-sword', 'mill-watch-blade', 'granary-watch-blade', 'debt-sword', 'breakwater-blade',
     'weir-shield', 'rain-brim-helm', 'snow-rim-helm', 'snowpass-helm', 'clinging-ring',
     'ember-poker-blade', 'look-back-helm', 'pot-lid-shield', 'melon-vine-blade', 'bread-tin-helm',
-    'red-vane-helm', 'lamp-hat-charm'],
+    'red-vane-helm', 'lamp-hat-charm', 'green-pencil-sword'],
   bronze: ['millstone-ring', 'mill-watch-ring', 'granary-wheat-signet', 'grain-share-ring', 'mill-watch-brooch',
     'sheep-bell', 'ship-bell', 'first-flight-bell', 'snow-road-bell', 'old-compass', 'lookout-glass', 'ridge-wayfinder',
     'tuning-bell', 'flock-lens', 'page-holder-ring', 'thunderfeather-bell', 'suspicious-lens',
@@ -24,7 +24,7 @@ const groups = {
     'no-hiding-cape', 'night-market-cap', 'hatters-felt-boots', 'never-rained-cape', 'no-glow-crest'],
   fibre: ['road-map', 'wheat-knot', 'blue-quill', 'threshing-hat',
     'thunderfeather-cape', 'snowpass-belt', 'reef-straw-boots', 'tight-knot-ring', 'thunderfeather-crest',
-    'stand-in-bean', 'spoonbill-crest', 'green-pencil-sword'],
+    'stand-in-bean', 'spoonbill-crest'],
   pearl: ['conch-bell', 'tide-hourglass',
     'little-dot-ring'],
 };
