@@ -26,13 +26,14 @@ function Look({ q, onAnswer, onDone }: { q: Question; onAnswer: (choice: number)
   </>;
 }
 
-export function Campfire({ missed, times, hunger, ally, time, again, onAnswer, onEmber, onAlly, onSlower, onFeed, onLeave }: {
+export function Campfire({ missed, times, hunger, ally, time, town, spent, onAnswer, onEmber, onAlly, onSlower, onFeed, onLeave }: {
   missed: Question[]; /** 對這個對手連輸幾次 */ times: number; hunger: number; /** 請得動的夥伴 */ ally: string | undefined; time: TimeMode;
-  /** 可以立刻再挑戰；劇情戰則回到開戰前那一句 */ again: boolean;
+  /** 可以回去歇息的城鎮；解咒與試煉在原處進行，不必回鎮上 */ town: string | null; /** 這一場用過湯或木籤 */ spent: boolean;
   onAnswer: (q: Question, choice: number) => void; onEmber: () => void; onAlly: (name: string) => void; onSlower: () => void; onFeed: () => void; onLeave: (again: boolean) => void;
 }) {
   // 答錯不只一次的優先，其次是最後答錯的
   const [q] = useState(() => missed.at(-1)), [step, setStep] = useState<'sit' | 'look' | 'ember'>('sit'), [help, setHelp] = useState('');
+  const home = town ? '回鎮上歇息' : '今天先休息';
   const sylvie = portraitOf('sylvie', 'gentle'), warm = () => { onEmber(); setStep('ember'); };
   return (
     <section className="sheet camp">
@@ -44,6 +45,7 @@ export function Campfire({ missed, times, hunger, ally, time, again, onAnswer, o
             ? <p>希爾薇往火裡添了一根柴。幼龍縮在你腳邊，下巴擱在你的鞋子上。「有一題，我也想弄清楚。要不要一起看？」</p>
             : <p>希爾薇往火裡添了一根柴。「你每一題都答對了，只是牠比較快。下一次記得留兩顆星，把盾立起來。」</p>)
             : <><p>火堆塌了一角，滾出一小塊餘燼。它不燙，只是溫溫的，剛好放得進掌心。</p><p className="note">得到餘燼：下一場開場就帶 2 顆星。</p></>}
+          {spent && <p className="soft">剛才用掉的湯和木籤都還在行囊裡。</p>}
           {times >= 3 && <div className="grow"><h3>換個辦法</h3><p className="soft">「同一扇門敲了三次，」希爾薇說，「可以想想有沒有別的走法。你來決定。」</p>
             {hunger < 80 && <button type="button" className="quiet" onClick={onFeed}>先餵飽幼龍，龍息會更強</button>}
             {ally && <button type="button" className="quiet" disabled={!!help} onClick={() => { onAlly(ally); setHelp(ally); }}>{help ? `${help}答應了，會替你擋下第一擊` : `請${ally}來幫忙`}</button>}
@@ -51,8 +53,8 @@ export function Campfire({ missed, times, hunger, ally, time, again, onAnswer, o
           </div>}
         </div>
         {step === 'sit'
-          ? <div className="row"><button type="button" className="quiet" onClick={() => onLeave(false)}>今天先休息</button><button type="button" className="go" onClick={() => (q ? setStep('look') : warm())}>{q ? '一起看看' : '記住了'}</button></div>
-          : <div className="row">{again && <button type="button" className="quiet" onClick={() => onLeave(false)}>先走走</button>}<button type="button" className="go" onClick={() => onLeave(again)}>{again ? '再去找牠' : '站起來，再試一次'}</button></div>}
+          ? <div className="row"><button type="button" className="quiet" onClick={() => onLeave(false)}>{home}</button><button type="button" className="go" onClick={() => (q ? setStep('look') : warm())}>{q ? '一起看看' : '記住了'}</button></div>
+          : <div className="row"><button type="button" className="quiet" onClick={() => onLeave(false)}>{home}</button><button type="button" className="go" onClick={() => onLeave(true)}>從戰鬥前重來</button></div>}
       </>}
     </section>
   );

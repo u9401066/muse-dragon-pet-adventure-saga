@@ -1,24 +1,30 @@
 /** 商店：買、賣、和芬恩議價（docs/items.md） */
 import { useState } from 'react';
-import type { Shop as ShopData } from '../content/schema.ts';
+import type { Item, Shop as ShopData } from '../content/schema.ts';
 import { countOf, priceFor, resale, stockOf, taipeiDate, type GameAction, type Refusal, type Result } from '../save/actions.ts';
+import { cursed, forged } from '../engine/gear.ts';
 import type { SaveData } from '../save/types.ts';
-import { ItemCard } from './Bag.tsx';
+import { describe, ItemCard } from './Bag.tsx';
 import { content, itemById, nameOf } from './content.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { Face } from './Face.tsx';
 
-const NO: Partial<Record<Refusal, string>> = { poor: '金幣還不夠。喚名、測繪和找夥伴練習都能賺到金幣。', owned: '這件正在使用，先脫下或收起來才能賣。' };
+const NO: Partial<Record<Refusal, string>> = { poor: '金幣還不夠。喚名、測繪和找夥伴練習都能賺到金幣。', owned: '這件正在使用，先脫下或收起來才能賣。', marked: '打磨過的東西有你的記號，我可不敢收。', cursed: '這件被詛咒的東西黏在手上，脫不下來。' };
+const KINDS = [['all', '全部'], ['gear', '裝備'], ['food', '食物'], ['tool', '用品'], ['decor', '擺設']] as const;
 
 export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone: string; save: SaveData; act: (a: GameAction) => Result; onClose: () => void }) {
   const [tab, setTab] = useState<'buy' | 'sell'>('buy');
   const [say, setSay] = useState(shop.greeting);
+  const [kind, setKind] = useState<(typeof KINDS)[number][0]>('all');
   const [deal, setDeal] = useState(false);
   const [picked, setPicked] = useState<number[]>([]);
   const now = new Date(), today = taipeiDate(now);
   const haggled = save.daily.date === today ? save.daily.haggled : null;
   const q = content.haggle(today, save.player.grade), s = useShuffled(q.id, q.choices, q.answer);
   const stock = stockOf(shop, zone).flatMap((id) => { const i = itemById(id); return i ? [i] : []; });
+  const kinds = KINDS.filter(([k]) => k === 'all' || stock.some((i) => i.kind === k)), local = shop.local?.[zone] ?? [], { tempered, lifted } = save.progress;
+  /** 買之前先看得到身上那件，不必來回翻行囊 */
+  const against = (i: Item): string | null => { if (i.kind !== 'gear') return null; const id = save.equipment[i.slot]; if (id === i.id) return '正在穿戴。'; const w = id ? forged(itemById(id), tempered) : undefined; return w ? `現在用的是${w.kind === 'gear' && w.curse && !cursed(w, lifted) ? w.curse.trueName : w.name}：${describe(w)}` : '這個位置還空著。'; };
   const mine = save.inventory.flatMap(({ item, count }) => { const i = itemById(item); return i?.price && count > 0 ? [{ i, count }] : []; });
   const run = (a: GameAction, done: string) => { const { refused } = act(a); setSay(refused ? NO[refused] ?? '這個現在不行。' : done); };
   if (deal) return (
@@ -37,11 +43,15 @@ export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone:
       {shop.haggle && (haggled === 'won' ? <p className="note good">今天打九折</p>
         : haggled === null && <button type="button" className="quiet" onClick={() => setDeal(true)}>和芬恩議價（聽懂他的話，今天打九折）</button>)}
       <div className="tabs" role="tablist">{([['buy', '買'], ['sell', '賣']] as const).map(([k, t]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{t}</button>)}</div>
+      {tab === 'buy' && kinds.length > 2 && <div className="picks" role="group" aria-label="只看一種">{kinds.map(([k, t]) => <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>{t}</button>)}</div>}
       <div className="scroll">
-        {tab === 'buy' ? stock.map((i) => {
+        {tab === 'buy' ? stock.filter((i) => kind === 'all' || i.kind === kind).map((i) => {
           const cost = priceFor(save, shop, i, now), have = countOf(save, i.id), sold = i.kind === 'gear' && have > 0;
-          return <ItemCard key={i.id} item={i} note={sold ? undefined : have > 0 ? `有 ${have} 個` : undefined}>
-            <button type="button" className="quiet" disabled={sold} aria-label={sold ? `已經有${i.name}` : `買${i.name}，${cost} 金幣`} onClick={() => run({ type: 'buy', shop: shop.id, item: i.id }, shop.thanks)}>{sold ? '已擁有' : <><b className={save.player.coins < cost ? 'short' : ''}>{cost}</b> 金幣</>}</button></ItemCard>;
+          const cloth = i.kind === 'gear' && sold && save.equipment[i.slot] !== i.id;
+          return <ItemCard key={i.id} item={i} note={sold ? undefined : have > 0 ? `有 ${have} 個` : undefined} tag={local.includes(i.id) ? '當地才有' : undefined} against={against(i)}>
+            {cloth ? <button type="button" className="quiet" aria-label={`穿上${i.name}`} onClick={() => run({ type: 'equip', item: i.id }, `${i.name}，看起來很合適。`)}>穿上</button>
+              : <button type="button" className="quiet" disabled={sold} aria-label={sold ? `已經有${i.name}` : `買${i.name}，${cost} 金幣`} onClick={() => run({ type: 'buy', shop: shop.id, item: i.id }, shop.thanks)}>{sold ? '已擁有' : <><b className={save.player.coins < cost ? 'short' : ''}>{cost}</b> 金幣</>}</button>}
+          </ItemCard>;
         }) : mine.length === 0 ? <p className="soft">沒有可以賣的東西。</p> : mine.map(({ i, count }) => (
           <ItemCard key={i.id} item={i} note={`×${count}`}><button type="button" className="quiet" aria-label={`賣掉${i.name}，${resale(i)} 金幣`} onClick={() => run({ type: 'sell', item: i.id }, `收下了，這是 ${resale(i)} 枚金幣。`)}>賣 {resale(i)}</button></ItemCard>))}
       </div>

@@ -397,6 +397,8 @@ const zoneObjectSchema = z.object({
   foe: z.string().optional(),
   /** 和他說完話可以打開的商店（src/content/shops.json） */
   shop: z.string().optional(),
+  /** 路砧：看完說明就可以加強裝備（docs/forge.md） */
+  forge: z.boolean().optional(),
   /** 箱子裡的東西，只能拿一次 */
   loot: z.object({ coins: z.number().int().positive().optional(), items: z.array(z.string()).optional() }).optional(),
   /** 只給 chest：埋在地下，看不見也不擋路；幼龍靠近時會聞到，挖開才出現 */

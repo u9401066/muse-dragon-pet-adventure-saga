@@ -43,7 +43,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
     walked: z.array(point),
     explored: z.record(z.array(point)).default({}), marks: z.record(z.object({ q: count, y: count })).default({}),
     opened: z.array(z.string()),
-    lifted: z.array(z.string()).default([]), losses: z.record(z.object({ times: count, kept: z.number().min(0).max(0.34) })).default({}), ember: z.boolean().default(false), tracked: z.string().nullable().default(null), trials: z.record(z.enum(BREATHS), z.object({ layer: z.number().int().min(0).max(2), won: count, last: z.string() })).default({}), breathed: z.record(z.enum(BREATHS), z.string()).default({}),
+    lifted: z.array(z.string()).default([]), tempered: z.record(z.number().int().min(1).max(2)).default({}), losses: z.record(z.object({ times: count, kept: z.number().min(0).max(0.34) })).default({}), ember: z.boolean().default(false), tracked: z.string().nullable().default(null), trials: z.record(z.enum(BREATHS), z.object({ layer: z.number().int().min(0).max(2), won: count, last: z.string() })).default({}), breathed: z.record(z.enum(BREATHS), z.string()).default({}),
   }),
   inventory: z.array(z.object({ item: z.string(), count })),
   equipment: z.object(Object.fromEntries(SLOTS.map((s) => [s, worn.default(null)]))),

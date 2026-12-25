@@ -13,34 +13,34 @@ SQLite（Drizzle ORM），同步 API 以 DB 為唯一真相。
 不是存檔本體；清掉 localStorage 不遺失進度（訪客憑存檔碼找回）。
 前後端共用 Zod schema 與型別，DB schema 見「遊戲架構 DB」。
 
-## 目錄結構（建議）
+## 目錄結構與模組（2026-12-25 依現況更新）
 
 ```
-dragon-rpg/
-├── AGENTS.md              # 協作規範（所有 agent 先讀）
-├── ARCHITECTURE.md        # 本文件
-├── ROADMAP.md             # 里程碑佈局 M1–M11（順序/交付/驗收/依賴）
-├── SPEC.md / WORLD.md     # 功能規格 / 世界觀文本設定檔
-├── src/
-│   ├── engine/            # 遊戲引擎：地圖移動、戰鬥/答題流程、事件系統
-│   ├── dragon/            # 幼龍系統：需求值、成長、進化樹、漫遊
-│   ├── content/           # 劇情、NPC、任務、地圖資料（JSON/TS）
-│   ├── questions/         # 題庫（依學科/年級分檔，見下方 schema）
-│   ├── ui/                # React 元件：場景、對話框、背包、進化樹圖
-│   ├── battle/            # 雙人戰鬥畫面：全屏遊戲模式、站位、演出編排（見下）
-│   └── save/              # 存檔讀寫、版本遷移
-├── daemon/                # 幼龍 daemon（TS，見下）
-├── server/src/db/         # Drizzle schema、migrations、seed（進 repo，見下）
-├── dev-saves/             # 開發用存檔 fixtures（進 repo，見下）
-├── scripts/
-│   └── precommit-test.ts  # 增量測試判定與執行（見測試策略）
-├── assets/                # 美術素材（壓縮後）、音效
-└── docs/
-    └── license-notes.md   # 參考來源與授權判斷紀錄
+src/
+├── engine/     # 規則：戰鬥、限時、裝備、氣息、成長、任務、地圖、出題。純函式，不碰畫面與瀏覽器
+├── content/    # 內容 JSON（劇本、支線、地圖、物品、對手、書庫）與 Zod schema
+├── save/       # 存檔型別、升級、動作結算（actions）、寫入與衝突（book）、伺服器驗證（server）
+├── ui/         # React 介面；content.ts 把內容接給畫面，packs.ts 走到哪下載哪
+│   └── world/  # Phaser 場景：大地圖、城鎮、戰鬥。只有這裡能用 Phaser
+└── host/       # 接進 Muse space 的部分（Muse 維護）
+assets/         # 美術與 Codex 交付的介面零件；登記在 MANIFEST.md
+data/           # 題庫、課綱對照
+scripts/        # 打包、檢查、統計、自動試玩
+tests/          # 規則與內容測試
 ```
 
-模組邊界即分工邊界：引擎、題庫、美術、劇情可由不同 agent 並行，
-跨模組介面（型別定義）先定版再各自實作。
+**依賴方向：** `content` ← `engine` ← `save` ← `ui` ← `host`。右邊可以用左邊，左邊不可以用右邊。
+
+- 例外只有 `save/types.ts`：存檔的型別與欄位名稱，`engine` 可以讀。
+- 執行期不可循環引用。
+- `engine`、`save` 不碰 `window`、`document`、`localStorage`；時間由呼叫端傳入。
+- 上面幾條由 `tests/architecture.smoke.ts` 檢查，違反就擋提交。
+
+**一個動作怎麼走：** 畫面送出 `GameAction` → `save/actions.ts` 結算出新存檔（拒絕會附理由）→ `Book` 排隊寫入。Muse space 用同一份 `actions.ts` 在伺服器重算，所以畫面不能自己加金幣。
+
+**已知要整理的地方：** `src/ui/App.tsx` 同時管移動、劇情、戰鬥與所有面板，之後拆成「旅途」「劇情」「戰鬥」三個 hook。
+
+> 本文件後面較早的段落是開工前的規劃，路徑與這裡不同時，以這裡和程式碼為準。
 
 ## 遊戲架構 DB（host 端，SQLite + Drizzle）
 

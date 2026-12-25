@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { FINALE, GATE, GUARD, REGALIA } from '../assets/battle/worn/regalia.ts';
 import type { Item } from '../src/content/schema.ts';
-import { NO_PERKS, perksOf } from '../src/engine/gear.ts';
+import { NO_PERKS, forged, perksOf } from '../src/engine/gear.ts';
 import { levelOf, nextStage, xpAt } from '../src/engine/growth.ts';
 import { apply, berries, countOf, taipeiDate, type Content, type GameAction } from '../src/save/actions.ts';
 import { Book, type Backend } from '../src/save/book.ts';
@@ -19,6 +19,7 @@ const ITEMS: Item[] = [
   { id: 'loaf', name: '麥包', kind: 'food', price: 6, text: '。', effect: { hunger: 10, mood: 0 } },
   { id: 'blade', name: '劍', kind: 'gear', slot: 'weapon', price: 45, text: '。', perk: { kind: 'slash', amount: 0.1 } },
   { id: 'relic', name: '紀念品', kind: 'gear', slot: 'charm', price: null, text: '。', perk: { kind: 'stars', amount: 1 } },
+  { id: 'flint', name: '火石', kind: 'material', price: null, text: '。', from: 'stone' }, { id: 'bark', name: '樹皮', kind: 'material', price: null, text: '。', from: 'wild' },
   ...['a', 'b', 'c', 'd'].map((x): Item => ({ id: `nest-${x}`, name: x, kind: 'decor', price: 20, text: '。' })),
 ];
 const content: Content = {
@@ -194,6 +195,23 @@ describe('edge：物品、裝備、商店', () => {
     const sold = run(worn, T0, { type: 'equip', item: 'blade' }, { type: 'sell', item: 'blade' });
     expect([sold.player.coins, countOf(sold, 'blade'), sold.equipment.weapon]).toEqual([27, 0, null]);
     expect(go(s, { type: 'equip', item: 'blade' }).refused).toBe('unknown');
+  });
+  test('路砧：材料與金幣剛好扣掉，兩次為止；金幣不夠、材料不是材料、有記號的都擋下', () => {
+    const rich = { ...go(s, { type: 'buy', shop: 'finn', item: 'blade' }).save };
+    rich.player = { ...rich.player, coins: 80 }; rich.inventory = [...rich.inventory, { item: 'flint', count: 5 }, { item: 'bark', count: 2 }];
+    const temper = (x: SaveData, ...w: string[]) => go(x, { type: 'temper', item: 'blade', with: w });
+    expect(temper({ ...rich, player: { ...rich.player, coins: 19 } }, 'flint', 'bark').refused).toBe('poor');
+    for (const w of [['flint'], ['flint', 'loaf'], ['flint', 'star-berry'], ['flint', 'flint', 'flint']]) expect(temper(rich, ...w).refused).toBe('unknown');
+    expect(go(rich, { type: 'temper', item: 'relic', with: ['flint', 'flint'] }).refused).toBe('unknown');
+    const one = temper(rich, 'flint', 'bark');
+    expect([one.refused, one.save.player.coins, countOf(one.save, 'flint'), countOf(one.save, 'bark')]).toEqual([null, 60, 4, 1]);
+    const worn = (x: SaveData) => perksOf({ ...x.equipment, weapon: 'blade' }, (id) => forged(content.item(id), x.progress.tempered)).slash;
+    expect(temper({ ...one.save, inventory: one.save.inventory.map((i) => (i.item === 'flint' ? { ...i, count: 2 } : i)) }, 'flint', 'flint', 'flint', 'bark').refused).toBe('unknown');
+    const two = temper(one.save, 'flint', 'flint', 'flint', 'flint');
+    expect([worn(rich), worn(one.save), worn(two.save), two.save.player.coins, countOf(two.save, 'flint')]).toEqual([0.1, 0.13, 0.16, 0, 0]);
+    expect(temper({ ...two.save, inventory: rich.inventory }, 'flint', 'flint', 'flint', 'flint').refused).toBe('unknown');
+    expect(go(two.save, { type: 'sell', item: 'blade' }).refused).toBe('marked');
+    expect(parseSave(JSON.parse(JSON.stringify(two.save))).progress.tempered).toEqual({ blade: 2 });
   });
   test('議價一天一次，答對當天九折，隔天恢復原價', () => {
     const won = run(s, T0, { type: 'haggle', choice: 2 });

@@ -1,0 +1,71 @@
+// 整趟連續試玩：node journey.cjs <年級> ；從新存檔開始，只靠上方文字與「帶路」走完第一部
+const {chromium}=require('playwright');const fs=require('fs');const R=require('path').resolve(__dirname,'../..')+'/';
+const grade=+process.argv[2],pick=+(process.argv[3]||0),id='full'+grade,W=390,H=844;const J=f=>JSON.parse(fs.readFileSync(f));
+const dir=d=>fs.readdirSync(R+d).filter(f=>f.endsWith('.json')).map(f=>J(R+d+'/'+f));
+const zones=dir('src/content/maps').filter(z=>z.rows&&z.story),quests=dir('src/content/quests'),stories=dir('src/content/story'),king=J(R+'src/content/maps/kingdom.json');
+const bank={};for(const f of dir('data/questions'))for(const q of f.questions)if(q.choices)(bank[q.prompt]??=[]).push(q.choices[q.answer]);
+const nodes={};let k0=0;for(const s of[...quests,...stories])for(const n of Object.values(s.nodes))nodes[k0++]=n;
+const qs={};for(const n of Object.values(nodes))for(const q of n.questions??[])qs[q.prompt]=q.choices[q.answer];
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true});const p=await c.newPage();p.setDefaultTimeout(8000);
+p.on('console',m=>{if(['error','warning'].includes(m.type())&&!/GPU stall/.test(m.text()))console.log(m.type(),m.text().slice(0,300))});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,600)));
+let n=0;const s=async()=>p.screenshot({path:`${id}-${String(++n).padStart(3,'0')}.png`});const T=x=>p.evaluate(x=>document.querySelector(x)?.innerText??'',x);
+const save=async()=>{await p.evaluate(()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))});await p.waitForTimeout(300);const d=await p.evaluate(()=>JSON.parse(localStorage.getItem('dragon-book-1')));await p.evaluate(()=>Object.defineProperty(document,'hidden',{value:false,configurable:true}));return d};
+const reopen=async(pos)=>{const d=await save();if(pos)d.player.mapPos=pos;await p.goto('about:blank');await p.goto(process.env.GAME);await p.evaluate(d=>localStorage.setItem('dragon-book-1',JSON.stringify(d)),d);await p.reload();await p.locator('.book .go').first().click();await p.waitForTimeout(2500);await p.locator('.act').first().waitFor({timeout:4000}).catch(()=>{})};
+const talk=async()=>{let seen={};let last='',same=0;
+ for(let k=0;k<400;k++){
+  const st=await p.evaluate(()=>{const q=x=>document.querySelector(x),T=x=>q(x)?.textContent??'';return{bubble:T('.bubble'),letter:!!q('.letter'),count:T('.count'),ask:T('.ask'),go:T('.sheet .go:not([disabled])'),end:!!q('.ending'),mend:!!q('.mend'),battle:T('.prompt'),act:!!q('.act'),hud:!!q('.hud'),h2:T('.sheet h2'),skills:!!q('.skills .go'),any:[...document.querySelectorAll('button')].map(b=>b.textContent).join('|').slice(0,200)}});
+  const key=JSON.stringify(st);same=key===last?same+1:0;last=key;if(same>12){console.log('卡住',key.slice(0,400));await s();return false}
+  if(st.hud||/^第[一二]部/.test(st.h2))return true
+  const kind=st.mend?'mend':st.end?'end':st.battle?'battle':st.letter?'letter':st.bubble?'bubble':/證詞|說$/.test(st.count)?'testify':(await p.locator('.ranked').count())?'order':st.count?'quiz':'choice';
+  if(st.h2==='回程的路上'){await p.getByRole('button',{name:'下次再說'}).click();await p.waitForTimeout(300);continue}
+  if(kind==='end'){seen[kind]=1;await p.waitForTimeout(150);await s()}
+  if(st.end){console.log('結局',st.h2);await p.locator('.sheet .go').first().click()}
+  else if(st.h2==='營火夜談'&&st.go){await p.locator('.sheet .go:not([disabled])').last().click({timeout:2500}).catch(()=>{});await p.waitForTimeout(500)}
+  else if(st.battle){const bt=p.locator('.choice:enabled');const w=[].concat(bank[st.battle]??[]);const all=await bt.allTextContents();let ix=all.findIndex(x=>w.includes(x));if(ix<0&&all.length)ix=0;if(ix>=0)await bt.nth(ix).click({timeout:2500}).catch(()=>{});await p.waitForTimeout(1100);if(await p.locator('.skills .go').count())await p.locator('.skills .go').click({timeout:2500}).catch(()=>{})}
+  else if(st.bubble)await p.locator('.bubble').click({timeout:3000}).catch(()=>{});
+  else if(st.letter)await p.locator('.sheet .go').click();
+  else if(kind==='testify'){const ts=Object.values(nodes).filter(x=>x.type==='testify');if(/的證詞/.test(st.count)){const cl=ts.flatMap(x=>x.claims).filter(x=>x.evidence);const o=p.locator('.choice:enabled');const all=await o.allTextContents();const ix=all.findIndex(x=>cl.some(q=>q.text===x));if(ix>=0)await o.nth(ix).click();else await p.locator('.sheet .go').click()}
+   else{const said=await p.locator('blockquote').innerText();const n0=ts.find(x=>x.claims.some(q=>q.text===said));const e=n0.evidence.find(x=>x.id===n0.claims.find(q=>q.text===said).evidence);await p.locator('.choice',{hasText:e.quote}).filter({hasText:e.title}).first().click();await p.waitForTimeout(120);await s()}}
+  else if(kind==='mend'){if(st.go==='拼好了'){await s();await p.locator('.sheet .go').click()}else{const o=Object.values(nodes).find(x=>x.type==='mend'&&x.prompt===st.ask);const n0=o.pieces.length;const put=async(i,j)=>{await p.locator('.loose button',{hasText:o.pieces[i]}).click();await p.locator('.slot').nth(j).click()};if(!globalThis.wrong){globalThis.wrong=1;for(let i=0;i<n0;i++)await put(i,i<2?1-i:i);await s();await p.locator('.sheet .go').click();await p.waitForTimeout(100);await s();for(let i=0;i<2;i++)await put(i,i);await p.locator('.sheet .go').click()}else{for(let i=0;i<n0;i++)await put(i,i);await p.locator('.sheet .go').click()}}}
+  else if(kind==='order'){if(st.go==='就是這樣'){await s();await p.locator('.sheet .go').click()}else{const o=Object.values(nodes).find(x=>x.type==='order'&&x.prompt===st.ask);for(const x of o.items)await p.locator('.ranked',{hasText:x}).first().click();await p.locator('.sheet .go').click()}}
+  else if(kind==='quiz'){const w=qs[st.ask];if(!w){console.log('題目對不到',st.ask);return false}if(!st.go)await p.locator('.choice').nth((await p.locator('.choice').evaluateAll(e=>e.map(x=>x.childNodes[0].textContent))).indexOf(w)).click();else await p.locator('.sheet .go').click()}
+  else if(await p.locator('.choice:enabled').count()){const o=p.locator('.choice:enabled');const w=st.any.slice(0,120),g=(globalThis.turn??={}),m=await o.count();g[w]=(g[w]??-1)+1;await o.nth((Math.min(pick,m-1)+g[w])%m).click({timeout:3000}).catch(()=>{})}
+  else if(await p.locator('.go:enabled').count())await p.locator('.go:enabled').first().click({timeout:2500}).catch(()=>{});
+  await p.waitForTimeout(90);
+ }
+return false};
+await p.goto(process.env.GAME);await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(1500);
+
+if(await p.getByRole('button',{name:'翻開新的一本'}).count())await p.getByRole('button',{name:'翻開新的一本'}).click();
+await p.waitForTimeout(300);await p.locator('input[name=grade]').nth(grade-3).check({force:true});await s();await p.getByRole('button',{name:'翻開第一頁'}).click();await p.waitForTimeout(3000);
+let steps=0,follow=0,stuck=0,prev='',t0=Date.now();
+for(;steps<460;steps++){
+ if(await p.locator('.sheet.part').count()){await s();const d=await save();console.log('結尾 ✓',await T('.sheet.part .powers'));console.log('幼龍經驗',d.dragon.xp,d.dragon.stage,'希爾薇',d.sylvie.level,'金幣',d.player.coins,'錯題',d.progress.wrongBook.length,'輸過',JSON.stringify(d.progress.losses));
+  const title=await T('.sheet.part h2');console.log('結尾頁',title,'｜',(await T('.sheet.part .soft')));await p.locator('.sheet.part .scroll').evaluate(e=>e.scrollTop=9999);await s();await p.locator('.sheet.part .go').click();await p.waitForTimeout(600);await s();if(title.startsWith('第一部')&&process.env.PART!=='1')continue;
+  console.log(id,'✓ 走完',steps,'步',Math.round((Date.now()-t0)/1000),'秒');await b.close();return}
+ if(!(await p.locator('.hud').count())){if(!(await talk())){console.log('✗ 對話卡住');break}await p.waitForTimeout(500);continue}
+ const hud=(await T('.hud')).replace(/\n/g,' ');if(hud!==prev){console.log(`[${steps}]`,hud);stuck=0;prev=hud}else if(++stuck>9){console.log('✗ 一直停在同一步');await s();break}
+ const act=await T('.act');
+ // 大地圖：走到旁邊（直接移位），再按「走進」
+ if(/公里/.test(hud)||(await p.getByRole('button',{name:'地圖',exact:true}).count())){const name=/找到(.+?) /.exec(hud)?.[1];if(!name){console.log('✗ 大地圖沒有說去哪裡');await s();break}
+  const st=king.regions.flatMap(r=>r.stops).find(x=>x.name===name);await s();await reopen({zone:'kingdom',at:st.at});const a=await T('.act');if(a!=='走進'+name){console.log('✗ 走不進',name,a);break}await p.locator('.act').click();await p.waitForTimeout(3000);continue}
+ if(/按「離開」/.test(hud)){await s();
+  // 一章走完：照顧一下幼龍再上路
+  await p.getByRole('button',{name:/龍巢/}).click();await p.waitForTimeout(400);const f=p.locator('.feed:enabled');if(await f.count())await f.first().click();await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'繼續旅程'}).click().catch(()=>{});await p.waitForTimeout(300);
+  await p.getByRole('button',{name:/手札/}).click();await p.waitForTimeout(400);const rr=p.getByRole('button',{name:'從頭重讀'}),many=await rr.count();let sum=0;for(let i=0;i<many;i++){await rr.nth(i).click();await p.waitForTimeout(150);sum+=(await T('.retell')).length;await p.locator('.retell .go').click();await p.waitForTimeout(100)}await s();console.log('  手札可重讀',many,'篇，共',sum,'字');await p.getByRole('button',{name:'闔上',exact:true}).click();await p.waitForTimeout(300);
+  await p.getByRole('button',{name:'離開'}).click();await p.waitForTimeout(2500);continue}
+ const g=p.getByRole('button',{name:'帶路'});
+ if(await g.count()){await g.click();for(let w=0;w<90;w++){await p.waitForTimeout(250);if(!(await p.getByRole('button',{name:'停下'}).count()))break}await p.waitForTimeout(250);
+  const a=await T('.act');if(!a){console.log('帶路後沒有按鈕');await s();continue}
+  await p.locator('.act').click();await p.waitForTimeout(/說話|查看|打開|靠近/.test(a)?350:1500);follow++;
+  if(await p.locator('.sheet.low, .bubble.compact').count()&&!(await p.locator('.hud').count())&&/靠近/.test(a)){console.log('帶路帶到失名者',a)}
+  continue}
+ // 已經站在目標旁邊，或正在循線索
+ const d=await save(),zone=zones.find(z=>z.id===d.player.mapPos.zone),st=d.progress.story[zone.story]??{beat:0};let beat=zone.beats[st.beat],q=null;
+ if(!beat){q=quests.filter(q=>q.thread==='main'&&q.zone===zone.id&&!d.progress.story[q.questId]?.ending).sort((a,b)=>a.act-b.act)[0];beat=q?.beats[d.progress.story[q.questId]?.beat??0]}
+ if(!beat){console.log('✗ 沒有下一步，也沒有指引',hud);await s();break}
+ const all=[...zone.objects,...quests.filter(x=>x.zone===zone.id).flatMap(x=>x.adds??[])],o=all.find(x=>x.id===beat.object);
+ if(!beat.trail&&act&&!(o&&act.includes('挖'))){await p.locator('.act').click();await p.waitForTimeout(400);continue}
+ let ok=false;for(const[dx,dy]of[[0,1],[0,-1],[-1,0],[1,0],[1,1],[-1,1]]){await reopen({zone:zone.id,at:[(o.at[0]+(dx>0?(o.size?.[0]??1)-1:0)+dx)*48+24,(o.at[1]+dy)*48+24]});const a=await T('.act');if(a.includes(o.name)||/挖|打開箱子/.test(a)){ok=true;break}}
+ console.log('  循線索',o.name,ok?'找到':'✗ 找不到');if(!ok){await s();break}await p.locator('.act').click();await p.waitForTimeout(400)}
+console.log(id,'✗ 停在',prev);await s();await b.close()})().catch(e=>{console.log(id,'✗',String(e.stack).slice(0,900));process.exit(1)})

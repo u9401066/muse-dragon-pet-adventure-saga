@@ -236,8 +236,8 @@ export const OUTDOORS: Record<string, () => HTMLCanvasElement> = {
   'dead-tree': () => canvas(92, 140, 2, (ink) => { ink.poly([[36, 136], [40, 84], [34, 50], [44, 52], [48, 20], [52, 54], [60, 60], [54, 90], [60, 136]], '#6b5a48', 2.2, 1, 1.6); for (const p of [[[42, 58], [22, 38], [14, 18]], [[54, 64], [74, 44], [82, 22]], [[24, 40], [10, 40]], [[72, 46], [86, 48]]] as Pt[][]) ink.line(p, 4, INK, 1, 1.4); ink.poly([[44, 60], [50, 60], [48, 96], [44, 92]], '#1f1610', 0); }, 6),
 };
 
-export type Prop = 'sign' | 'stone' | 'lamp' | 'lamp-lit' | 'chest' | 'chest-open' | 'desk' | 'ledger' | 'straw';
-export const PROPS: readonly Prop[] = ['sign', 'stone', 'lamp', 'lamp-lit', 'chest', 'chest-open', 'desk', 'ledger', 'straw'];
+export type Prop = 'sign' | 'stone' | 'lamp' | 'lamp-lit' | 'chest' | 'chest-open' | 'desk' | 'ledger' | 'straw' | 'anvil';
+export const PROPS: readonly Prop[] = ['sign', 'stone', 'lamp', 'lamp-lit', 'chest', 'chest-open', 'desk', 'ledger', 'straw', 'anvil'];
 export const drawProp = (kind: Prop) => canvas(56, 84, 2, (ink) => {
   if (kind === 'sign') {
     ink.poly([[25, 82], [25, 24], [31, 24], [31, 82]], WASH.wood, 2);
@@ -249,6 +249,10 @@ export const drawProp = (kind: Prop) => canvas(56, 84, 2, (ink) => {
     if (kind === 'chest') { ink.poly([[4, 58], [8, 44], [48, 44], [52, 58]], '#a5763f', 2.2); ink.poly([[24, 54], [24, 64], [33, 64], [33, 54]], '#e2b84f', 1.6); }
     else { ink.poly([[6, 56], [8, 34], [48, 34], [50, 56]], '#6b4a2a', 2.2); ink.poly([[8, 60], [12, 54], [44, 54], [48, 60]], '#2e2015', 1.4); }
     for (const x of [14, 42]) ink.line([[x, 58], [x, 80]], 1.6, INK, 0.7);
+  } else if (kind === 'anvil') {
+    ink.poly([[14, 82], [16, 62], [40, 62], [42, 82]], WASH.wood, 2.2); ink.line([[15, 70], [41, 70]], 1.6, INK, 0.7);
+    ink.poly([[2, 47], [14, 44], [50, 44], [50, 52], [38, 54], [36, 62], [20, 62], [18, 54]], '#77736c', 2.2); ink.line([[14, 47], [48, 47]], 1.2, '#d8d4c8', 0.8);
+    ink.line([[30, 42], [46, 32]], 3); ink.poly([[41, 26], [51, 32], [47, 39], [37, 33]], '#59554f', 1.8);
   } else if (kind === 'desk') {
     ink.poly([[2, 60], [8, 48], [48, 48], [54, 60]], '#a5763f', 2.2); ink.line([[7, 60], [7, 82]], 3.4); ink.line([[49, 60], [49, 82]], 3.4); ink.poly([[4, 60], [52, 60], [52, 66], [4, 66]], '#8a5f35', 1.6);
     ink.poly([[16, 54], [18, 43], [40, 43], [42, 54]], '#f3e8c8', 1.8); ink.line([[29, 43], [29, 54]], 1.4); ink.line([[21, 47], [27, 47]], 1, INK, 0.7); ink.line([[31, 47], [38, 47]], 1, INK, 0.7);

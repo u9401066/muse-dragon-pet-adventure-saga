@@ -6,7 +6,7 @@ import type { GameAction, Result } from '../save/actions.ts';
 import { compile, SCORES, songBeats, type Note, type SongName, type Voice } from './audio-songs.ts';
 
 export type Sfx = 'right' | 'wrong' | 'slash' | 'guard' | 'breath' | 'combo' | 'hurt' | 'naming' | 'chest' | 'coin' | 'page' | 'tap'
-  | 'feed' | 'pet' | 'level' | 'evolve' | 'step-grass' | 'step-stone' | 'step-wood' | 'dig' | 'tear' | 'bell';
+  | 'feed' | 'pet' | 'level' | 'evolve' | 'step-grass' | 'step-stone' | 'step-wood' | 'dig' | 'tear' | 'bell' | 'clang';
 
 const MUSIC = 0.42, SFX = 0.5;
 /** 作答時音樂降到幾成 */
@@ -151,6 +151,8 @@ const EFFECTS: Record<Sfx, (k: Kit) => void> = {
   guard: (k) => { k.tone(210, 150, 0, 0.2, 0.4, 'triangle'); k.noise('lowpass', 1400, 300, 0, 0.1, 0.5); k.tone(988, 980, 0.01, 0.55, 0.09); k.tone(1486, 1478, 0.01, 0.4, 0.05); },
   breath: (k) => flame(k),
   combo: (k) => { flame(k); for (const i of [0, 1, 2]) blade(k, 0.52 + i * 0.15, 0.7 + i * 0.15); [12, 19, 24, 31].forEach((s, i) => k.note('harp', s, 0.92 + i * 0.05, 0.6, 0.5)); },
+  // 路砧：叮、叮、叮，最後一聲留得比較久
+  clang: (k) => { for (const [i, t] of [0, 0.32, 0.64].entries()) { k.noise('highpass', 3200, 2400, t, 0.03, 0.35); k.tone(1318, 1310, t, i === 2 ? 1.1 : 0.3, 0.14, 'triangle'); k.tone(2794, 2780, t, i === 2 ? 0.7 : 0.18, 0.05); } },
   hurt: (k) => { k.tone(170, 80, 0, 0.18, 0.5, 'triangle'); k.noise('lowpass', 700, 200, 0, 0.14, 0.5); },
   naming: (k) => { [0, 7, 12, 14, 19, 24, 26, 31].forEach((s, i) => k.note('harp', s, i * 0.1, 1.1, 0.62)); k.note('flute', 19, 0.8, 1.2, 0.4); k.note('organ', 0, 0.2, 1.8, 0.4); },
   chest: (k) => { k.tone(95, 150, 0, 0.26, 0.16, 'sawtooth'); k.noise('bandpass', 700, 420, 0.24, 0.08, 0.6); [12, 14, 19, 24].forEach((s, i) => k.note('harp', s, 0.32 + i * 0.08, 0.6, 0.6)); },
@@ -196,7 +198,7 @@ export function strikeUp(d: Desk, name: Sfx, start: number, tonic: number, loud 
 }
 
 /** 遊戲動作成功後的音效；沒列出的不出聲 */
-const CUES: Partial<Record<GameAction['type'], Sfx>> = { win: 'naming', ending: 'naming', open: 'chest', buy: 'coin', sell: 'coin', feed: 'feed', pet: 'pet', play: 'pet', evolve: 'evolve' };
+const CUES: Partial<Record<GameAction['type'], Sfx>> = { win: 'naming', ending: 'naming', open: 'chest', buy: 'coin', sell: 'coin', temper: 'clang', feed: 'feed', pet: 'pet', play: 'pet', evolve: 'evolve' };
 
 interface Playing { name: SongName; bus: GainNode; zero: number; next: number }
 

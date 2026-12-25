@@ -38,3 +38,9 @@
 - `text` 60 字以內，三年級看得懂，寫來歷，不寫廣告詞。
 - 圖：`assets/items/item-<id>.webp`，512×512、透明背景、≤80KB，風格與光源比照 `item-star-berry.webp`，縮到 40px 仍認得出來。登記在 `assets/MANIFEST.md`。
 - 交件前執行 `bun run scripts/validate-content.ts src/content/items.json` 與 `bun test ./tests/content.smoke.ts`。
+
+## 旅店櫃檯與路砧
+
+- 岔路旅店由哈洛看店（`shops.json` 的 `inn`），不議價，賣旅途用品與基本裝備。七個城鎮現在都買得到補給。
+- 店裡可以按「裝備、食物、用品、擺設」分類，會和身上同一格的裝備比較，買了能直接穿上。
+- 每個城鎮有一座路砧，規則見 [`forge.md`](forge.md)。

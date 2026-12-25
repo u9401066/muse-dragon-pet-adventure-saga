@@ -1,7 +1,7 @@
 /** 行囊：穿戴裝備、使用旅途用品、擺設龍巢（docs/items.md）。版面與圖由 Codex 設計（assets/items/pack/README.md） */
 import { useRef, useState, type CSSProperties } from 'react';
 import type { Item } from '../content/schema.ts';
-import { cursed, perksOf, perkText, setsWorn, sideText, type Perks } from '../engine/gear.ts';
+import { cursed, FORGE, forged, perksOf, perkText, setsWorn, sideText, type Perks } from '../engine/gear.ts';
 import type { GameAction, Result } from '../save/actions.ts';
 import { DRAGON_SLOTS, type SaveData, type Slot } from '../save/types.ts';
 import { Figure } from '../../assets/items/pack/Dressing.tsx';
@@ -30,12 +30,12 @@ const COUNTED: readonly (keyof Perks)[] = ['stars', 'hint', 'berry'];
 const ART = Object.fromEntries(Object.entries({ corner, dark, hall, label, pocket, red, socket, stone }).map(([k, url]) => [`--${k}`, `url("${url}")`])) as CSSProperties;
 
 export function describe(item: Item): string {
-  return item.kind === 'gear' ? perkText(item) : item.kind === 'tool' ? USE[item.use] : item.kind === 'food' ? `飽食 +${item.effect.hunger}　心情 +${item.effect.mood}` : item.kind === 'material' ? '鍛造用的材料。' : item.kind === 'keepsake' ? item.story : '擺在龍巢裡。';
+  return item.kind === 'gear' ? perkText(item) : item.kind === 'tool' ? USE[item.use] : item.kind === 'food' ? `飽食 +${item.effect.hunger}　心情 +${item.effect.mood}` : item.kind === 'material' ? '帶去路砧，可以加強裝備。' : item.kind === 'keepsake' ? item.story : '擺在龍巢裡。';
 }
 const titleOf = (item: Item, lifted: readonly string[]): string => (item.kind === 'gear' && item.curse && !cursed(item, lifted) ? item.curse.trueName : item.name);
 /** 商店的一列 */
-export function ItemCard({ item, note, children }: { item: Item; note?: string | undefined; children: React.ReactNode }) {
-  return <article className="item"><img src={iconOf(item)} alt="" /><div><b>{item.name}{note && <small>{note}</small>}</b><p>{describe(item)}</p><p className="soft">{item.text}</p></div><div className="do">{children}</div></article>;
+export function ItemCard({ item, note, tag, against, children }: { item: Item; note?: string | undefined; /** 名字後面的小字 */ tag?: string | undefined; /** 和身上那件比 */ against?: string | null; children: React.ReactNode }) {
+  return <article className="item"><img src={iconOf(item)} alt="" /><div><b>{item.name}{note && <small>{note}</small>}{tag && <small>{tag}</small>}</b><p>{describe(item)}</p>{against && <p className="against">{against}</p>}<p className="soft">{item.text}</p></div><div className="do">{children}</div></article>;
 }
 
 type Panel = { item: string } | { slot: Slot } | 'stats';
@@ -45,9 +45,10 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
   const [panel, setPanel] = useState<Panel | null>(null);
   const grid = useRef<HTMLDivElement>(null);
   const { equipment, dragon } = save, { lifted } = save.progress;
-  const wearing = (s: Slot): Item | undefined => (equipment[s] ? itemById(equipment[s]) : undefined);
+  const { tempered } = save.progress, find = (id: string) => forged(itemById(id), tempered);
+  const wearing = (s: Slot): Item | undefined => (equipment[s] ? find(equipment[s]) : undefined);
   const worn = (id: string) => Object.values(equipment).includes(id), stuck = (s: Slot) => cursed(wearing(s), lifted);
-  const own = save.inventory.flatMap(({ item, count }) => { const i = itemById(item); return i && count > 0 ? [{ i, count }] : []; });
+  const own = save.inventory.flatMap(({ item, count }) => { const i = find(item); return i && count > 0 ? [{ i, count }] : []; });
   // 穿在身上的看上面的格子，下面只列收著的
   const list = own.filter(({ i }) => i.kind === tab && !(i.kind === 'gear' && worn(i.id)));
   const run = (a: GameAction, slot?: Slot) => { if (act(a).refused === null) { setPanel(null); if (slot) setWho(DRAGON_SLOTS.includes(slot) ? 'dragon' : 'sylvie'); } };
@@ -69,7 +70,7 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
 
   const body = (p: Panel) => {
     if (p === 'stats') {
-      const sum = perksOf(equipment, itemById, lifted, sets), rows = TOTAL.filter(([k]) => sum[k] !== 0), suits = setsWorn(equipment, itemById, sets);
+      const sum = perksOf(equipment, find, lifted, sets), rows = TOTAL.filter(([k]) => sum[k] !== 0), suits = setsWorn(equipment, itemById, sets);
       return <><h2>全身裝備的力量</h2>
         {rows.length ? rows.map(([k, t]) => <p className="line" key={k}>{t}<strong>{sum[k] > 0 && '+'}{COUNTED.includes(k) ? sum[k] : `${Math.round(sum[k] * 100)}%`}</strong></p>) : <p>目前沒有裝備加成。</p>}
         {regalia}
@@ -80,13 +81,13 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
       return <><h2>{SLOT_NAME[p.slot]}</h2>{p.slot === 'armor' && regalia}{fits.length === 0 ? p.slot === 'armor' ? null : <p>行囊裡還沒有合適的{SLOT_NAME[p.slot]}。</p> : fits.map(({ i }) => (
         <button key={i.id} type="button" className="pick" onClick={() => setPanel({ item: i.id })}><img src={iconOf(i)} alt="" /><span>{titleOf(i, lifted)}<small>{describe(i)}</small></span></button>))}</>;
     }
-    const i = itemById(p.item), count = own.find((o) => o.i.id === p.item)?.count ?? 0;
+    const i = find(p.item), count = own.find((o) => o.i.id === p.item)?.count ?? 0;
     if (!i) return null;
     const gear = i.kind === 'gear' ? i : null, on = worn(i.id), old = gear && !on ? wearing(gear.slot) : undefined, bound = cursed(i, lifted);
     const placed = save.nest.includes(i.id), fits = gear && on ? own.filter((o) => o.i.kind === 'gear' && o.i.slot === gear.slot && o.i.id !== i.id).length : 0;
     return <>
       <div className="focus"><img className={bound ? 'bound' : ''} src={iconOf(i)} alt="" /><div>
-        <small>{gear ? `${DRAGON_SLOTS.includes(gear.slot) ? dragon.name : '希爾薇'}的${SLOT_NAME[gear.slot]}${on ? '　穿戴中' : ''}` : `有 ${count} 個`}</small>
+        <small>{gear ? `${DRAGON_SLOTS.includes(gear.slot) ? dragon.name : '希爾薇'}的${SLOT_NAME[gear.slot]}${on ? '　穿戴中' : ''}${tempered[i.id] ? `　已${FORGE[tempered[i.id]! - 1]!.name}` : ''}` : `有 ${count} 個`}</small>
         <h2>{titleOf(i, lifted)}</h2>{i.kind !== 'keepsake' && <strong>{describe(i)}</strong>}</div></div>
       <p>{gear?.curse && !bound ? gear.curse.restored : i.text}</p>
       {i.kind === 'keepsake' && <p className="memo">{i.story}</p>}
