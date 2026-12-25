@@ -1843,3 +1843,7 @@
 | `items/item-slant-ribbon.webp` | 見聞・菲比的書籤帶 | 256×256 WebP，透明背景 | 13168 | `56b30275d593b11eb4316405658dde92e0d3b6b6de7ac2543ada6bd04a21c663` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，灰藍帶布書籤，排列斜針 |
 | `items/item-two-sided-bookmark.webp` | 見聞・兩面書籤 | 256×256 WebP，透明背景 | 13842 | `b6a59f3947b9c03dcf75dad2e1e4381be986190fb3b720bdfd08ec92b53f2272` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，羊皮紙上的手繪蝸牛 |
 | `items/item-red-yarn-knot.webp` | 見聞・紅毛線結 | 256×256 WebP，透明背景 | 12618 | `97827de444584e58b42cf6a6ed6872c0a63143b1c1dcac84a20bdaffc8446b0c` | ImageGen 原創、Sharp 製版。中古奇幻寫實見聞小物，左上光，粗羊毛線打結，深紅色 |
+| `scenes/ch-g3-millstone-wall--n02.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 219780 | `458ccc59657418b01c551005125b483bd5ebfb19e0efd8d845032929d68b1815` | ImageGen 原創、Sharp 製版。破曉前，湯瑪攀木梯在石牆上描一筆，墨沿石縫下淌 |
+| `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
+| `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
+| `scenes/ch-g3-millstone-wall--n13d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 214056 | `280665203045061b3a1ad2f6617449ff191b4a5a84795a520c8655c343975905` | ImageGen 原創、Sharp 製版。夜裡湯瑪在燭光下準備再寫一封信，窗外水車映月 |
