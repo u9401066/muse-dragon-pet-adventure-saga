@@ -25,7 +25,7 @@
       "object": "martha",
       "at": "a01",
       "until": "b01",
-      "objective": "旅店裡，瑪莎拿著一只空盤子發呆。去問問她怎麼了"
+      "objective": "旅店裡，瑪莎拿著一個空盤子發呆。去問問她怎麼了"
     },
     {
       "object": "inn-table",
@@ -86,7 +86,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "靠門的碗旁邊有一只盤子，又空了。瑪莎把盤子拿起來，翻過去看看底下，再放回原位。她的眼睛紅紅的，嘴角卻在笑，你看不出來她到底是難過還是高興。",
+      "text": "靠門的碗旁邊有一個盤子，又空了。瑪莎把盤子拿起來，翻過去看看底下，再放回原位。她的眼睛紅紅的，嘴角卻在笑，你看不出來她到底是難過還是高興。",
       "en": "The plate is empty again. Martha looks under it. Is she sad? Is she happy?",
       "listen": "empty",
       "next": "a02"
@@ -101,7 +101,7 @@
     "a03": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "我知道，沒有人說是你。這只盤子裡，昨晚本來有一塊魚派。",
+      "text": "我知道，沒有人說是你。這個盤子裡，昨晚本來有一塊魚派。",
       "en": "No, not you. This plate had fish pie on it.",
       "listen": "pie",
       "next": "a04"
@@ -131,13 +131,13 @@
     "a07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "您有沒有問過家裡其他人，是誰拿走的？",
+      "text": "妳有沒有問過家裡其他人，是誰拿走的？",
       "en": "Did you ask everyone?",
       "next": "a08"
     },
     "a08": {
       "type": "narration",
-      "text": "瑪莎看看屋裡，又看看門，小聲說：「我只問了漢克，後來就不敢再問了。」她從圍裙口袋裡拿出一張摺起來的紙，塞進你手裡，「原因寫在這裡。你先看，別念出聲。」",
+      "text": "瑪莎看看屋裡，又看看門，小聲說：「我只問了漢克，後來就不敢再問了。」她從圍裙口袋裡拿出一張摺起來的紙，塞進你手裡，「原因寫在這裡。你先看，不要念出來。」",
       "en": "I asked Hank, says Martha. Then I stopped. She gives you a paper. Read it.",
       "next": "p01"
     },
@@ -220,7 +220,7 @@
     },
     "a10": {
       "type": "narration",
-      "text": "瑪莎點點頭，把盤子擦了一遍又一遍。「她從前晚到了，怕吵醒大家，都自己盛湯吃。」她說，「我不敢再問，是怕有人告訴我，不是她。可是她如果真的來過，怎麼不留一句話呢？」",
+      "text": "瑪莎點點頭，把盤子擦了一遍又一遍。「她以前晚到，怕吵醒大家，都自己盛湯吃。」她說，「我不敢再問，是怕有人告訴我，不是她。可是她如果真的來過，怎麼不留一句話呢？」",
       "en": "Cora comes home late, says Martha. She eats alone. But why is there no note?",
       "listen": "late",
       "next": "a11"
@@ -326,14 +326,14 @@
     "b08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "可是外面那麼冷！誰會跑到外面吃派呀？",
+      "text": "可是外面那麼冷！誰會跑到外面吃派啊？",
       "en": "It is so cold outside! Who eats pie outside?",
       "listen": "outside",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "窗臺底下放著一只木箱，箱子上倒扣著一個籃子，籃子上壓著石頭。蒂莉就蹲在旁邊，圍巾包到鼻子。她一看見你們，整個人撲到籃子上。",
+      "text": "窗臺底下放著一個木箱，箱子上倒扣著一個籃子，籃子上壓著石頭。蒂莉就蹲在旁邊，圍巾包到鼻子。她一看見你們，整個人撲到籃子上。",
       "en": "Tilly is by a box. There is a basket on it. She sees you. She jumps on the basket!",
       "next": "c02"
     },
@@ -541,7 +541,7 @@
     "d07": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "她愛吃邊邊烤焦的那一塊，這個我記得。可是她的生日……從前都是她自己來告訴我們的。",
+      "text": "她愛吃邊邊烤焦的那一塊，這個我記得。可是她的生日……以前都是她自己跟我們說的。",
       "en": "She likes the brown part. But her birthday? She always told us.",
       "next": "d07b"
     },
@@ -641,7 +641,7 @@
     "d16": {
       "type": "line",
       "speaker": "girl",
-      "text": "因為今天人變多了嘛！人多一起吃，比較好玩呀。",
+      "text": "因為今天人變多了嘛！人多一起吃，比較好玩啊。",
       "en": "That's because we are more today!",
       "listen": "more",
       "next": "d17"
@@ -663,6 +663,12 @@
       "type": "ending",
       "endingId": "pick-a-day",
       "title": "先選一天",
+      "thought": {
+        "saw": "留給珂拉的派，連續五個早上都不見了。",
+        "guessed": "瑪莎心裡偷偷想，是珂拉半夜回來吃的。",
+        "but": "可是派屑沒有往大門走，小窗子上的手印也好小。",
+        "so": "是蒂莉一天存一塊，想給阿姨一整個生日派，還幫媽媽蓋了毯子。"
+      },
       "rewards": [
         {
           "kind": "coins",

@@ -103,7 +103,7 @@
       "object": "owen",
       "talk": [
         "牆上的第四十一道刻好了。你問第四十二條船什麼時候做？先讓我睡個午覺吧。",
-        "「熱湯號」下水的那天晚上，我睡得真好，因為沒有人在外頭數釘子了。",
+        "「熱湯號」下水的那天晚上，我睡得真好，因為沒有人在外面數釘子了。",
         "那根釘子在我口袋裡放了三個月。現在口袋空了，我的手不知道要放哪裡，安諾就塞給我一把掃帚。"
       ]
     },
@@ -133,7 +133,7 @@
     "a03": {
       "type": "line",
       "speaker": "man",
-      "text": "船三個月前就做好了。可是歐文師傅說還差一根釘子，不肯賣給我。我數了又數，就是不知道差在哪裡。",
+      "text": "船三個月前就做好了。可是歐文師傅說還差一根釘子，不肯賣給我。我數了又數，還是不知道差在哪裡。",
       "en": "It was ready three months ago. But my teacher says no. One nail is missing.",
       "listen": "teacher",
       "next": "a04"
@@ -170,7 +170,7 @@
     "b03": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "你識字嗎？造船簿就在檯子上，你看了就明白。別念出聲音，安諾在外面，會聽見的。",
+      "text": "你認得字吧？造船簿就在檯子上，你看了就知道。不要念出聲音，安諾在外面，會聽見。",
       "en": "Can you read? My book is on the table. Please do not read out loud.",
       "listen": "table",
       "next": "p01"
@@ -306,6 +306,12 @@
       "type": "ending",
       "endingId": "last-nail",
       "title": "最後一根釘子",
+      "thought": {
+        "saw": "船做好了，歐文師傅卻說還差一根釘子。",
+        "guessed": "安諾以為是他釘得不好，師傅才不肯賣。",
+        "but": "可是簿子上寫著，他釘得比師傅還直，三百根也沒有少。",
+        "so": "師傅在等安諾回家說他要出海。最後一根釘子，要由等他的人來釘。"
+      },
       "rewards": [
         {
           "kind": "coins",
