@@ -12,12 +12,12 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 0.1.0 和 0.2.0 主線要用的插圖、人物、物件、50 個長路地標都已收下並接進遊戲（`landmarks020`、`forestart`、`windart` 等）。接著照這個順序：
 
 1. ✅ 下學期第七批支線的人物（`cast020b`），還多交了五位鎮民的動作（`assets/map/gestures/`），已接進遊戲。
-2. **第七批支線的物件**：見 [`scene-objects.md`](scene-objects.md)「要畫的物件」，尺寸見 [`map-art-list.md`](map-art-list.md) 支線表最後 17 列。分支 `objects020b`。
-3. **長路故事的人物**：只要立繪（路邊故事不上地圖），表情見 `npc-list.md` 各人的「立繪」欄。銀脊三年級五位 ✅；接著畫五年級的 `bastin`、`ilsa`、`odden`、`tavi`、`gwen`。之後每一條路上線就補十位左右。分支 `cast-roads2`。
-4. **長路故事的插圖**：[`scene-list.md`](scene-list.md) 裡 `w` 開頭的，每則 2 張。分支 `pages-roads`。
+2. ✅ 第七批支線的物件（`objects020b`），已接進遊戲。
+3. **長路故事的人物**：只要立繪（路邊故事不上地圖），表情見 `npc-list.md` 各人的「立繪」欄。銀脊十位 ✅。**現在畫這二十位**：低語林 `hetta`、`aldo`、`myron`、`emil`、`serin`、`lottie`、`alvin`、`june`、`quill`、`warren`；風切高原 `remy`、`beatrix`、`holly`、`haakon`、`fabian`、`corvin`、`leda`、`fitz`、`haldor`、`sera`。舊河原、三燈灣上線後再補二十位。分支 `cast-roads3`。
+4. **長路故事的插圖**：[`scene-list.md`](scene-list.md) 裡 `w` 開頭的，每則 2 張。銀脊三年級 10 張 ✅；接著畫銀脊五年級 10 張、低語林 20 張、風切高原 20 張。〈草叢裡的回信〉的油燈要有可以開合的鐵蓋片。分支 `pages-roads2`。另外 `assets/ref/expedition/muse/r3-03.webp`、`r3-08.webp` 的芒草與碎石邊緣有洋紅色去背殘邊，請修掉。
 5. ✅ 答謝小物 15 件（`keepsakes020`）。
-6. **岔路旅店、封印書庫的支線插圖 108 張**（`scene-list.md` 裡這兩地的 `q3-`、`q5-`）：從 2026-12-25 起由 Codex 接手，Muse 不畫這兩地。每條先畫第一張。分支 `pages-quests`。
-7. 有空再補石磨鎮第一章的 `ch-g3-millstone-wall`：`n02` `n08` `n12d` `n13d`，以及介面元件第二批（[`ui-kit.md`](ui-kit.md)）。
+6. **岔路旅店的支線插圖還缺 16 張**（封印書庫 ✅ 全部到齊）：〈第十三號房〉4、〈鴨子不肯下水了〉4、〈信使馬的第一趟差事〉3、〈不甜的茶〉2，〈換枕頭的客人〉〈一個標點也沒有〉〈一袋混了沙的鹽〉各 1。這兩地仍由 Codex 負責，Muse 不畫。分支 `pages-quests2`。
+7. 石磨鎮第一章插圖 ✅。有空再畫介面元件第二批（[`ui-kit.md`](ui-kit.md)）與雁歸驛三種怪（`stele-turtle`、`ink-carp`、`lost-goose`）。
 
 人物的姓名、代號以 `npc-list.md` 為準；`src/ui/art-list.ts` 由程式產生，合併時我會重產，不必手動解衝突。
 

@@ -1,23 +1,63 @@
 /** 自動產生，請勿手改：bun run content */
+import w3DotsOnTheWindow from './w3-dots-on-the-window.json';
 import w3ExtraBowl from './w3-extra-bowl.json';
+import w3HiredTheWind from './w3-hired-the-wind.json';
+import w3LeftByTheIce from './w3-left-by-the-ice.json';
 import w3NamesUnderBridge from './w3-names-under-bridge.json';
+import w3PaperFromBark from './w3-paper-from-bark.json';
 import w3RainOnTheOtherSide from './w3-rain-on-the-other-side.json';
 import w3RedRopeInFog from './w3-red-rope-in-fog.json';
+import w3RootsAtTheDoor from './w3-roots-at-the-door.json';
+import w3SirLog from './w3-sir-log.json';
+import w3TheLakeThatGoesAway from './w3-the-lake-that-goes-away.json';
+import w3TwoHonestBells from './w3-two-honest-bells.json';
+import w3UmbrellaOlderThanKings from './w3-umbrella-older-than-kings.json';
 import w3UphillWater from './w3-uphill-water.json';
+import w3WalkingPinecone from './w3-walking-pinecone.json';
+import w5AWordToStopTheWind from './w5-a-word-to-stop-the-wind.json';
+import w5BittenTea from './w5-bitten-tea.json';
+import w5BlueComesLate from './w5-blue-comes-late.json';
+import w5BorrowedRoad from './w5-borrowed-road.json';
 import w5BothShorter from './w5-both-shorter.json';
 import w5EmptyFold from './w5-empty-fold.json';
+import w5FourCoats from './w5-four-coats.json';
+import w5LettersInTheGrass from './w5-letters-in-the-grass.json';
+import w5NoMasonWasHere from './w5-no-mason-was-here.json';
+import w5PeopleWhoLean from './w5-people-who-lean.json';
 import w5ShellsOnTheRidge from './w5-shells-on-the-ridge.json';
+import w5TheBoxThatSmells from './w5-the-box-that-smells.json';
+import w5TheLittleTowerOfWords from './w5-the-little-tower-of-words.json';
 import w5ThreeNamesOnePeak from './w5-three-names-one-peak.json';
 import w5TracksGoingIn from './w5-tracks-going-in.json';
 export const files: readonly unknown[] = [
+  w3DotsOnTheWindow,
   w3ExtraBowl,
+  w3HiredTheWind,
+  w3LeftByTheIce,
   w3NamesUnderBridge,
+  w3PaperFromBark,
   w3RainOnTheOtherSide,
   w3RedRopeInFog,
+  w3RootsAtTheDoor,
+  w3SirLog,
+  w3TheLakeThatGoesAway,
+  w3TwoHonestBells,
+  w3UmbrellaOlderThanKings,
   w3UphillWater,
+  w3WalkingPinecone,
+  w5AWordToStopTheWind,
+  w5BittenTea,
+  w5BlueComesLate,
+  w5BorrowedRoad,
   w5BothShorter,
   w5EmptyFold,
+  w5FourCoats,
+  w5LettersInTheGrass,
+  w5NoMasonWasHere,
+  w5PeopleWhoLean,
   w5ShellsOnTheRidge,
+  w5TheBoxThatSmells,
+  w5TheLittleTowerOfWords,
   w5ThreeNamesOnePeak,
   w5TracksGoingIn,
 ];
