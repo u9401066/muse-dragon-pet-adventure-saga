@@ -1,4 +1,8 @@
 /** 自動產生，請勿手改：bun run content */
+import m3BlackWhite from './m3-black-white.json';
+import m3GrowingGranary from './m3-growing-granary.json';
+import m3Line46 from './m3-line-46.json';
+import m3RiderNorth from './m3-rider-north.json';
 import m5AverageSixteen from './m5-average-sixteen.json';
 import m5CountTogether from './m5-count-together.json';
 import m5LooksFull from './m5-looks-full.json';
@@ -22,6 +26,10 @@ import q5MirasLamp from './q5-miras-lamp.json';
 import q5ReturnedPoem from './q5-returned-poem.json';
 import q5SteadyShepherd from './q5-steady-shepherd.json';
 export const files: readonly unknown[] = [
+  m3BlackWhite,
+  m3GrowingGranary,
+  m3Line46,
+  m3RiderNorth,
   m5AverageSixteen,
   m5CountTogether,
   m5LooksFull,
