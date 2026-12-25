@@ -48,6 +48,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   頭上有床單的老樹: 'old-treant-blank', 打轉的信使馬: 'lost-courier-horse-blank', 哈根的杯子: 'tankard-imp-blank', 三疊杯: 'tankard-imp-restored', 湯匙上的墨點: 'ink-wraith-blank', 寶箱怪: 'chest-mimic-blank',
   莉茲: 'liz', 洛可: 'rocco', 卡洛: 'carlo', 萊諾: 'laino', 伊蒂: 'edie', 梅荻: 'medi', 杜克: 'duke', 培里: 'pelly', 歐拉: 'ola', 巴納比: 'barnaby', 黑衣: 'black-coat', 歐茲: 'ozzie', 葛列格: 'greg',
   莎妲: 'sada', 蕾妮: 'laney', 德魯: 'drew', 伊娜: 'ina', 瑟芙: 'seve', 奧本: 'auburn',
+  諾亞: 'noah', 桃樂: 'dolly', 提歐: 'theo',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
 /** 沒有這個表情時，依序改用相近的 */

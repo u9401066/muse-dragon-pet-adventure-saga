@@ -1,0 +1,834 @@
+{
+  "questId": "q3-loose-ropes",
+  "title": "半夜鬆繩子的人",
+  "curriculum": [
+    "自 INe-II-1",
+    "綜 Ca-II-1",
+    "國 Bc-II-2",
+    "英 Ac-II-2"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "泰德",
+  "note": "大風來的前一天，全港的船都綁得緊緊的。第二天早上，繩子全都變長了，兩條船的中間還坐著一條大褲子。",
+  "needs": [
+    "done:ch-g3-harbor-bowl"
+  ],
+  "cast": {
+    "ted": "泰德",
+    "dolly": "桃樂",
+    "hank": "漢克",
+    "girl": "蒂莉",
+    "old-courier": "老船工"
+  },
+  "beats": [
+    {
+      "object": "loose-pants",
+      "at": "a01",
+      "until": "c01",
+      "objective": "天剛亮，碼頭邊的兩條船中間，好像坐著一個人。去看看他是誰"
+    },
+    {
+      "object": "tide-stone",
+      "at": "c01",
+      "until": "d01",
+      "objective": "漢克要你去看刻著水痕的石頭，從上面數下來第二道線"
+    },
+    {
+      "object": "loose-tub",
+      "at": "d01",
+      "until": "e01",
+      "objective": "蒂莉要用大木盆和兩條小木船試試看。到木盆旁邊幫忙"
+    },
+    {
+      "object": "loose-dolly",
+      "at": "e01",
+      "until": "f01",
+      "objective": "天邊的雲變黑了。快去找賣繩子的桃樂，問她為什麼半夜把船放鬆"
+    },
+    {
+      "object": "knot-post",
+      "at": "f01",
+      "objective": "天黑以前要讓大家知道。陪桃樂去說，再回到碼頭的繫船石旁邊"
+    }
+  ],
+  "adds": [
+    {
+      "id": "loose-pants",
+      "kind": "clue",
+      "sprite": "straw",
+      "name": "塞滿稻草的褲子",
+      "at": [
+        11,
+        15
+      ],
+      "when": "before",
+      "talk": [
+        "一條好大的褲子，褲管綁起來，裡面塞滿了稻草。可以坐兩個你，再加一隻幼龍。"
+      ]
+    },
+    {
+      "id": "loose-tub",
+      "kind": "clue",
+      "sprite": "detail-wash-tub",
+      "name": "洗魚的大木盆",
+      "at": [
+        3,
+        15
+      ],
+      "when": "before",
+      "talk": [
+        "木盆的邊邊有兩根釘子，剛好可以綁兩條小木船。"
+      ]
+    },
+    {
+      "id": "loose-dolly",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "桃樂",
+      "at": [
+        16,
+        17
+      ],
+      "talk": [
+        "買繩子嗎？不要問我哪一條最緊，要問我該留多長。",
+        "我現在每天晚上都睡得好熟。漢克說，我打呼的聲音，棧橋上都聽得見。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "knot-post",
+      "talk": [
+        "石頭上的繩痕，又多了一圈新的。繩子垂到水裡，留了兩個手臂那麼長。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "天剛亮，海上有一層薄薄的霧。碼頭邊停著兩條船，兩條船的中間坐著一個人。他坐在水裡，肚子好圓，兩條腿好粗，一動也不動。最奇怪的是，他沒有頭。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "有、有人坐在水裡！他的頭呢？他的頭到哪裡去了？",
+      "en": "A man is in the water! Where is his head?",
+      "listen": "head",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "漁夫泰德跑過來，拿船槳去戳那個人的肚子。沙、沙、沙。你們走近一看，那不是人，是一條好大好大的褲子，褲管綁得緊緊的，裡面塞滿了稻草。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "ted",
+      "text": "誰把褲子放在我的船旁邊？還有，誰動了我的繩子！",
+      "en": "Who did this? This is not my rope!",
+      "listen": "rope",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "泰德說，今天晚上會有大風大浪。昨天傍晚，大家都出來綁船，船頭緊緊貼著碼頭，用力推也推不動。可是今天早上，每一條船的繩子都變長了，船在水上晃來晃去。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我知道！是小偷！他先把繩子放長，等一下就要把船划走！",
+      "en": "It is a thief! He wants the boats!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你們趕快沿著碼頭數船。從這一頭數到那一頭，十一條，一條也沒有少。每兩條船的中間，都塞著一包圓圓的東西，有的是舊襪子，有的是破帆布，裡面全是稻草。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "希爾薇蹲下來看繩結。繩子變長了，結卻打得又整齊又漂亮。繩子的尾巴用黃色的蠟線纏了三圈，這樣就不會散開。泰德說，他昨天打的結才不是這樣，他打的像一團海草。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "來偷船的人，會留下一個更好的結嗎？",
+      "en": "This knot is very good. Is he a thief?",
+      "listen": "good",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "有個女人抱著一捆新繩子走過來，打了一個好大的呵欠。她是賣繩子的桃樂，全港的人都說，她綁的船最緊。她家的招牌上寫著：「綁得緊，找桃樂。」",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "ted",
+      "text": "桃樂！有人把我們的船都放鬆了！妳快教大家，再綁緊一點！",
+      "en": "Dolly! Help us! Make them tight!",
+      "listen": "help",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "dolly",
+      "text": "我……我先把這捆繩子拿回去放。",
+      "en": "I... I must go now.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "桃樂走得好快，差一點踩到自己的裙子。這時候，掌鐘人漢克從棧橋走回來，眼睛紅紅的。他每天晚上都在棧橋上值夜。他很少說話，從口袋裡掏出一本簿子，放在你手上。",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "hank",
+      "text": "我看見一盞燈。都寫在這裡。",
+      "en": "I saw a light. Read this.",
+      "listen": "light",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "漢克的值夜簿",
+      "text": "【天黑】\n全港的人都出來綁船。桃樂站在碼頭中間，一直喊：「綁牢！綁牢！」風很大，大家都把手圈在耳朵後面聽。\n我數船。十一條，全部貼著碼頭。\n\n【半夜】\n大家都回家睡覺了。有一盞小燈，在船和船的中間走。每走到一條船，就停下來。停多久？夠我吃完一條烤魚。\n我問：「是誰？」燈馬上熄了。\n我數船。十一條。\n\n【半夜過後】\n燈又亮了。那個人抱著一條大褲子，褲子比人還高。\n我聽見那個人在說話。不是跟我說，是跟船說：「對不起。這一次不會了。」\n走到下一條船，又說一次：「對不起。這一次不會了。」\n我數船。十一條。\n\n【天快亮】\n燈不見了。船都離開碼頭一點點，在水上晃。\n我數船。十一條。\n地上有一截黃色的線，我撿起來了。摸起來滑滑的，有蠟。",
+      "glossary": [
+        {
+          "word": "蠟",
+          "meaning": "做蠟燭用的東西，摸起來滑滑的，不怕水"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-loose-ropes-p01-1",
+          "level": "retrieve",
+          "prompt": "那個人每走到一條船旁邊，都說了什麼？",
+          "choices": [
+            "「綁牢！綁牢！再綁牢一點！」",
+            "「是誰？快點把燈熄掉！」",
+            "「對不起。這一次不會了。」",
+            "「我只借一下，馬上就還。」"
+          ],
+          "answer": 2,
+          "explanation": "簿子上寫著，那個人是跟船說話：「對不起。這一次不會了。」走到下一條船，又說一次。"
+        },
+        {
+          "id": "q3-loose-ropes-p01-2",
+          "level": "infer",
+          "prompt": "漢克寫：「停多久？夠我吃完一條烤魚。」這句話告訴我們什麼？",
+          "choices": [
+            "漢克半夜肚子好餓，跑去吃魚",
+            "那個人在每條船旁邊都忙了一陣子",
+            "那個人聞到烤魚的香味才停下來",
+            "那盞燈的油快要用完了，沒辦法走遠"
+          ],
+          "answer": 1,
+          "explanation": "吃完一條烤魚要花一點時間。那個人每走到一條船，就停那麼久，不是隨便弄一下就走。"
+        },
+        {
+          "id": "q3-loose-ropes-p01-3",
+          "level": "infer",
+          "prompt": "讀完簿子，哪一件事最不像小偷會做的？",
+          "choices": [
+            "等大家都睡著了，才一個人出來",
+            "忙了一整晚，一條船也沒帶走",
+            "聽見有人問，就馬上把燈熄掉",
+            "拿著一盞小燈，在船中間走來走去"
+          ],
+          "answer": 1,
+          "explanation": "漢克從天黑數到天亮，每一次都是十一條船。那個人忙了一整晚，什麼也沒有偷走。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他跟船說對不起耶！小偷才不會說對不起。",
+      "en": "He says sorry. A thief never says sorry.",
+      "listen": "sorry",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "漢克把那一截黃色的線也放在你手上，滑滑的，有蠟的味道。跟繩子尾巴上纏的那種線，一模一樣。你想起剛才走過去的那一捆新繩子，每一條的尾巴也都是黃黃的。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "choice",
+      "prompt": "半夜把船放鬆的人，最可能是誰？",
+      "options": [
+        {
+          "text": "賣繩子的桃樂",
+          "next": "b04a"
+        },
+        {
+          "text": "掌鐘的漢克",
+          "next": "b04b"
+        },
+        {
+          "text": "漁夫泰德",
+          "next": "b04c"
+        }
+      ]
+    },
+    "b04a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我也這樣想。蠟線是她的，今天早上，她又一直打呵欠。",
+      "en": "Yes. This is her string.",
+      "listen": "her",
+      "next": "b05"
+    },
+    "b04b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "漢克整晚都在數船，手上也沒有蠟。你再想想，誰的繩子有黃色的尾巴？",
+      "en": "No. He only counts the boats.",
+      "listen": "counts",
+      "next": "b05"
+    },
+    "b04c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "泰德打的結像海草，打不出這麼漂亮的結。你再想想，誰的繩子有黃色的尾巴？",
+      "en": "No. His knots are bad.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "桃樂？可是她綁得最緊！她為什麼要半夜起來，把自己綁的船放鬆？",
+      "en": "Dolly? But why?",
+      "listen": "why",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "泰德沒有聽你們說話。他和好幾個漁夫正在用力拉繩子，要把船再綁回去，一條一條，緊緊貼著碼頭。漢克看著他們，皺起眉頭，指了指碼頭最西邊的那塊石頭。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "hank",
+      "text": "去看石頭。上面數下來，第二道線。",
+      "en": "Go to the stone. Look at line two.",
+      "listen": "stone",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "石頭上刻著一道一道的線。每一年，海水漲得最高的那一天，水到哪裡，線就刻到哪裡。從上面數下來第二道，寫著「三百九十九年」。旁邊有人刻了一條小小的鯖魚，魚頭朝下。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那一年我還沒有出生！漢克叫我拿這個來，是他師父從前寫的。",
+      "en": "Hello! This is an old book. Hank says, read it.",
+      "listen": "old",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "說話的是旅店的蒂莉，今年九歲。她跑得好喘，懷裡抱著一本很舊的簿子，紙的邊邊都黃了。她一翻就翻到那一頁，因為那一頁夾著一根魚骨頭。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "三百九十九年的值夜簿",
+      "text": "【大風來的前一天】\n船都進港了，一共十條。九條綁好了。最後一條叫小鯖魚號，船主的手受了傷，是別人幫他綁的。綁得真緊，船頭貼著碼頭，連一根手指頭都塞不進去。\n\n【大風的晚上】\n大家都在屋子裡，沒有人在船上。\n風一直把海水往港口推。碼頭有五階石梯，水淹過第一階，第二階，第三階。我在這裡值夜二十年，第一次看見水這麼高。\n\n【第二天早上】\n風停了，水還沒有退。我去看船。\n海鷗號的繩子斷了，船被沖上沙灘，撞破一塊板子。\n有三條船，繩子綁得太長，在水上漂來漂去，你撞我，我撞你，漆都撞掉了。\n小鯖魚號沉了。\n\n它沒有漂走，就沉在自己的位子上，船頭朝下，船尾翹起來。\n我去拉它的繩子。繩子沒有斷，結也沒有鬆，跟昨天一樣緊。\n\n我想了好久，想不通。船主說，一定是他的船太爛了。",
+      "glossary": [
+        {
+          "word": "船主",
+          "meaning": "船的主人"
+        },
+        {
+          "word": "翹",
+          "meaning": "一邊往上抬起來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-loose-ropes-p02-1",
+          "level": "retrieve",
+          "prompt": "大風過後，小鯖魚號在哪裡？",
+          "choices": [
+            "沉在自己的位子上",
+            "被沖到沙灘上",
+            "漂到港口外面去",
+            "跟別的船撞在一起"
+          ],
+          "answer": 0,
+          "explanation": "簿子上寫著：「它沒有漂走，就沉在自己的位子上，船頭朝下，船尾翹起來。」"
+        },
+        {
+          "id": "q3-loose-ropes-p02-2",
+          "level": "retrieve",
+          "prompt": "繩子綁得太長的那三條船，後來怎麼了？",
+          "choices": [
+            "全部沉到水底下去了",
+            "繩子都被大風吹斷了",
+            "漂到別的港口去了",
+            "互相撞，漆撞掉了"
+          ],
+          "answer": 3,
+          "explanation": "簿子上寫著，那三條船「在水上漂來漂去，你撞我，我撞你，漆都撞掉了」。"
+        },
+        {
+          "id": "q3-loose-ropes-p02-3",
+          "level": "infer",
+          "prompt": "「繩子沒有斷，結也沒有鬆。」知道這件事，哪一個想法就不對了？",
+          "choices": [
+            "那天晚上，海水漲得很高",
+            "船沒有綁好，所以才會沉",
+            "沉下去的時候，船頭在下面",
+            "大風那天，沒有人在船上"
+          ],
+          "answer": 1,
+          "explanation": "繩子好好的，結也好好的，跟昨天一樣緊。所以小鯖魚號出事，不是因為沒有綁好。"
+        }
+      ],
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "等一下！綁得鬆鬆的沒有沉，綁得最緊的沉了？反過來了吧！",
+      "en": "The loose boats are OK. The tight boat is not!",
+      "listen": "tight",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "大家都說，是小鯖魚號太爛了。那條船是老船工的，他自己補的。",
+      "en": "They say it was a bad boat.",
+      "listen": "bad",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "老船工現在七十幾歲了。蒂莉說，他什麼船都會修，就是不肯再有一條自己的船。有人問他，他就搖搖手說：「我補的船會沉。」",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "會不會是我們都想錯了？蒂莉，妳有沒有小木船？",
+      "en": "Maybe not. Do you have a toy boat?",
+      "listen": "toy",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我有兩條！還有洗魚的大木盆！",
+      "en": "I have two! And a big tub!",
+      "listen": "two",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "蒂莉把木盆放在碼頭邊的平地上，先倒一點點水。盆子的邊邊有兩根釘子，她把兩條小木船綁上去。一條繩子很短，船頭緊緊貼著盆子。一條繩子長長的，垂在水裡。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "每條船上還要有一個客人。幼龍抱著牠的早餐，想了好久，才拿出兩塊魚餅乾，一條船放一塊，還跟餅乾說：「要坐好喔。」",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "choice",
+      "prompt": "接下來要一直加水，加到很高很高，像大風的那天晚上。你猜，哪一塊餅乾會先掉進水裡？",
+      "options": [
+        {
+          "text": "短繩子船上的",
+          "next": "d04a"
+        },
+        {
+          "text": "長繩子船上的",
+          "next": "d04b"
+        },
+        {
+          "text": "兩塊都不會",
+          "next": "d04c"
+        }
+      ]
+    },
+    "d04a": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我猜長的那條！因為它沒有綁好。看看誰對！",
+      "en": "I say the long rope! Let us see.",
+      "listen": "long",
+      "next": "d05"
+    },
+    "d04b": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我也猜長的！它沒有綁好嘛。來，加水！",
+      "en": "Me, too! Let us see.",
+      "next": "d05"
+    },
+    "d04c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "最好兩塊都不會。加慢一點，拜託。",
+      "en": "I hope so. Slowly, please!",
+      "listen": "please",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "希爾薇提起水桶，慢慢把水倒進盆子裡。水越來越高。長繩子的船跟著水一起升上來，搖搖晃晃，繩子慢慢變直了。船上的餅乾還是乾的。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "短繩子的船也想升上來。可是繩子拉住了它的頭。水越高，船頭就被拉得越低，船尾翹得好高。水從船頭流進去，咕嚕、咕嚕、咕嚕。餅乾不見了。",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我的餅乾！",
+      "en": "My cookie!",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "繩子沒有斷，結也沒有鬆！跟小鯖魚號一模一樣！",
+      "en": "The rope is good. But the boat is down!",
+      "listen": "down",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "choice",
+      "prompt": "現在你知道了。那天晚上，是什麼把小鯖魚號拉到水底下的？",
+      "options": [
+        {
+          "text": "老船工補壞的破洞",
+          "next": "d10a"
+        },
+        {
+          "text": "它自己的那條繩子",
+          "next": "d10b"
+        },
+        {
+          "text": "一陣很大的海浪",
+          "next": "d10c"
+        }
+      ]
+    },
+    "d10a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我們的小木船沒有破洞，也沉了。你看看，是什麼還拉著它的頭？",
+      "en": "This boat has no hole. Look at the rope.",
+      "listen": "hole",
+      "next": "d11"
+    },
+    "d10b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "對。水升高了，船也要跟著升高。繩子太短，船就上不來了。",
+      "en": "Yes. The water goes up. The boat cannot.",
+      "listen": "up",
+      "next": "d11"
+    },
+    "d10c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "盆子裡沒有浪，小木船也沉了。你看看，是什麼還拉著它的頭？",
+      "en": "We have no waves here. Look at the rope.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "叩！長繩子的船漂過來，撞到了盆子。叩！又撞一次。蒂莉想了想，脫下一隻襪子，捲成一團，塞在船和盆子的中間。噗。這一次，不會痛了。",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "原來襪子是這樣用的！大褲子也是！",
+      "en": "That is why! Socks and pants!",
+      "listen": "pants",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "幼龍還在找牠的餅乾，希爾薇卻站了起來，看著碼頭。天邊的雲已經黑了。泰德和漁夫們把船一條一條拉回來，綁得又短又緊，已經綁好四條了。",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "再綁下去，今天晚上就不只一條小鯖魚號了。我們去找桃樂。",
+      "en": "This is bad. We must find Dolly now.",
+      "listen": "find",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "桃樂坐在她的繩子堆中間，頭一點一點的，快要睡著了。她的手指頭黏著黃黃的蠟，頭髮上插著一根稻草。你沒有說話，只把那截黃色的線放在她手上。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "dolly",
+      "text": "……你們都知道了。那本來是一個大枕頭，我太想睡覺，縫錯了。",
+      "en": "You know. It is a big pillow. I made it wrong.",
+      "listen": "pillow",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "妳人那麼好，為什麼要半夜偷偷去？為什麼不跟大家說？",
+      "en": "You are good! Why do you hide?",
+      "listen": "hide",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "招牌",
+      "text": "「小鯖魚號，是我綁的。」桃樂說。\n\n三十年前，她剛學會綁船。隔壁的船工手受了傷，請她幫忙。她用了全部的力氣，綁到手都破皮了。船工拉了拉繩子，笑著說：「有妳綁，我就放心了。」\n\n第二天早上，她第一個跑到碼頭。小鯖魚號沉在水裡，船尾翹起來。她去摸那條繩子，好緊，緊得像鐵一樣。\n\n她一摸就懂了。\n\n「我想說，是我綁的繩子把它拉下去的。」桃樂說，「可是船工先開口了。他說，是我的船太爛，是我補得不好。大家都拍拍他，說沒關係。我的嘴巴張開了，話沒有出來。」\n\n第二年，有人送她一塊招牌，上面寫著：「綁得緊，找桃樂。」\n\n「招牌掛了快三十年。只要有大風，我白天就喊，要綁牢，要綁牢！我不敢喊『不要綁緊』，怕有人問我，妳怎麼知道？」\n\n「綁牢，跟綁緊，不一樣嗎？」蒂莉問。\n\n「結要打得牢，才不會散開。繩子要留得長，船才上得來。」桃樂低頭看著自己的手，「可是風那麼大，大家聽到的，都是綁緊。所以我只好等大家都睡了，再一條一條去放。」",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "外面傳來泰德的聲音：「第六條！再拉緊一點！」桃樂站起來，把裙子上的稻草拍掉。她的手有一點抖。",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "dolly",
+      "text": "不能再等到半夜了，我現在就要說。可是，我要先跟誰說呢？",
+      "en": "I must tell them now. Who is first?",
+      "listen": "tell",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "choice",
+      "prompt": "天還沒黑，兩邊都來得及去。你覺得桃樂應該先跟誰說？",
+      "options": [
+        {
+          "text": "先去碼頭，跟大家一起說",
+          "next": "f01"
+        },
+        {
+          "text": "先去找老船工，跟他一個人說",
+          "next": "g01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "loose-tell-him"
+            }
+          ]
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "text": "桃樂爬上一個木箱，對著碼頭喊。風好大，沒有人聽見。幼龍深深吸一口氣，大吼一聲：「安——靜——！」全港的人都轉過頭來，連海鷗也閉上嘴巴。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "dolly",
+      "text": "把繩子放長！小鯖魚號是我綁的。船好好的，是我的繩子太短，把它拉沉了！",
+      "en": "Make the ropes long! The old boat was good. My rope was too short.",
+      "listen": "short",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "narration",
+      "text": "碼頭上好安靜。泰德的嘴巴開開的，手上的繩子掉到地上。人群的最後面，有個老人慢慢地把帽子拿下來。是老船工，他一直站在那裡幫忙拉繩子。",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "不是我補得不好？",
+      "en": "So it was not my work?",
+      "listen": "my",
+      "next": "h01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "老船工坐在第一根燈柱旁邊，正在幫別人補一個水桶。桃樂站到他面前，把圍裙捏得皺皺的。她開口了，一口氣說完，說得好快，中間一次也沒有停。",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "text": "老船工手上的錘子停在半空中。海浪打上來，又退下去，打上來，又退下去。過了好久，他才說話，聲音小小的。",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "三十年，我都以為，是我補得不好。",
+      "en": "For thirty years, I said, my work is bad.",
+      "listen": "thirty",
+      "next": "g04"
+    },
+    "g04": {
+      "type": "narration",
+      "text": "他站起來，把錘子插回腰帶上，拉著桃樂的袖子往碼頭走。泰德正要綁第七條船，老船工走過去，當著大家的面，把那條繩子解開，放長了。",
+      "next": "g05"
+    },
+    "g05": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "聽桃樂的。她三十年前就懂了，比我們都早。",
+      "en": "Listen to Dolly. She knows.",
+      "listen": "listen",
+      "next": "h01"
+    },
+    "h01": {
+      "type": "line",
+      "speaker": "dolly",
+      "text": "船拉上岸以後，我去看過。一個破洞也沒有，你補得很好。",
+      "en": "Your boat had no hole. It was a good boat.",
+      "listen": "boat",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "narration",
+      "text": "老船工低下頭，用袖子擦眼睛，擦完左邊又擦右邊。然後他把帽子戴好，大聲對泰德說：「還站著做什麼？水不等人的！」大家全都動起來了。",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "order",
+      "prompt": "天黑以前，要把十一條船重新綁好。照桃樂教的做法，把步驟排好。",
+      "items": [
+        "去看石頭上的線，算一算水最高會到哪裡",
+        "照那麼高，把繩子留得夠長",
+        "把結打牢，繩尾用蠟線纏三圈",
+        "把襪子和大褲子塞在船和船的中間",
+        "大家都回到屋子裡，把門關好"
+      ],
+      "hint": "要先知道水會多高，才知道繩子要多長。",
+      "explanation": "先看線，才知道水會升多高，繩子才能留得剛剛好。長度對了，再把結打牢。船會晃，中間要塞軟軟的東西。最後人要進屋，船讓繩子去照顧。",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "narration",
+      "text": "晚上，風來了。大家擠在旅店裡，窗戶喀喀響，桌上的碗也跟著響。沒有人出去看船。每次有大浪的聲音，桃樂就抓緊桌子。老船工把自己的熱湯推到她面前。",
+      "next": "h05"
+    },
+    "h05": {
+      "type": "narration",
+      "text": "天亮的時候，風停了，水還沒有退，五階石梯只剩最上面兩階。你們跑到碼頭。十一條船全部浮得高高的，繩子拉得直直的，跟著水一起點頭，像一排剛睡醒的鴨子。",
+      "next": "h06"
+    },
+    "h06": {
+      "type": "line",
+      "speaker": "hank",
+      "text": "我數船。十一條。",
+      "en": "I count the boats. Eleven!",
+      "listen": "eleven",
+      "next": "h07"
+    },
+    "h07": {
+      "type": "narration",
+      "text": "泰德把那條大褲子從水裡拉起來，已經被擠得扁扁的。右邊的褲管裡好像有東西在動。他倒過來搖一搖，掉出一隻螃蟹。螃蟹看看大家，又走回褲管裡去了。",
+      "next": "h08"
+    },
+    "h08": {
+      "type": "branch",
+      "if": {
+        "flag": "loose-tell-him"
+      },
+      "then": "j01",
+      "else": "i01"
+    },
+    "i01": {
+      "type": "line",
+      "speaker": "ted",
+      "text": "桃樂，我們要在港口的規矩底下，再加上一條！",
+      "en": "We need a new rule!",
+      "listen": "rule",
+      "next": "i02"
+    },
+    "i02": {
+      "type": "narration",
+      "text": "蒂莉念，漢克刻，大家圍在旁邊看。「四、大風要來，結打牢，繩留長。」桃樂回到家，把門口的招牌拿下來，在「緊」字上面畫了一條線，改成「牢」。",
+      "next": "i03"
+    },
+    "i03": {
+      "type": "line",
+      "speaker": "dolly",
+      "text": "今天晚上，我要睡一整晚。你們誰都不要叫我。",
+      "en": "Tonight I sleep. Good night!",
+      "listen": "sleep",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "told-everyone",
+      "title": "第四條規矩",
+      "thought": {
+        "saw": "半夜有人把每條船的繩子都放長，還塞了一條大褲子。",
+        "guessed": "泰德和幼龍都說，是小偷要把船划走。",
+        "but": "可是一條船也沒少。舊簿子上沉掉的，反而是綁最緊的船。",
+        "so": "水會升高，船也要升高。繩子太短，船就被自己的繩子拉下去。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 22
+        }
+      ]
+    },
+    "j01": {
+      "type": "narration",
+      "text": "老船工一個人走到刻著水痕的石頭前面，拿出小刀，在那條頭朝下的鯖魚旁邊，又刻了一條。這一條的頭朝上，尾巴還翹起來，看起來很高興。",
+      "next": "j02"
+    },
+    "j02": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "我想再補一條自己的船。桃樂，到時候，繩子要請妳來綁。",
+      "en": "I want a boat again. Please help me tie it.",
+      "listen": "again",
+      "next": "j03"
+    },
+    "j03": {
+      "type": "line",
+      "speaker": "dolly",
+      "text": "好。這次我會留一根手指頭……不對，要留兩個手臂那麼長。",
+      "en": "Yes! I will give you a long rope.",
+      "listen": "give",
+      "next": "end-b"
+    },
+    "end-b": {
+      "type": "ending",
+      "endingId": "told-him-first",
+      "title": "頭朝上的鯖魚",
+      "thought": {
+        "saw": "半夜有人把每條船的繩子都放長，還塞了一條大褲子。",
+        "guessed": "泰德和幼龍都說，是小偷要把船划走。",
+        "but": "可是一條船也沒少。舊簿子上沉掉的，反而是綁最緊的船。",
+        "so": "水會升高，船也要升高。繩子太短，船就被自己的繩子拉下去。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 22
+        }
+      ]
+    }
+  }
+}

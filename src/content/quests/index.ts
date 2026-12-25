@@ -35,6 +35,7 @@ import q3AlwaysEast from './q3-always-east.json';
 import q3BackwardKnot from './q3-backward-knot.json';
 import q3BlackGrain from './q3-black-grain.json';
 import q3CheapRope from './q3-cheap-rope.json';
+import q3CoughSong from './q3-cough-song.json';
 import q3CrabSchool from './q3-crab-school.json';
 import q3CryingRibbon from './q3-crying-ribbon.json';
 import q3DownstreamWindow from './q3-downstream-window.json';
@@ -65,6 +66,7 @@ import q3HatNotLost from './q3-hat-not-lost.json';
 import q3HeldHand from './q3-held-hand.json';
 import q3HideTheBoot from './q3-hide-the-boot.json';
 import q3HighSill from './q3-high-sill.json';
+import q3HomeThreeTimes from './q3-home-three-times.json';
 import q3HonestNeedle from './q3-honest-needle.json';
 import q3HoneyAtBottom from './q3-honey-at-bottom.json';
 import q3ImpKeeper from './q3-imp-keeper.json';
@@ -72,6 +74,7 @@ import q3InkTrap from './q3-ink-trap.json';
 import q3LastBoat from './q3-last-boat.json';
 import q3LeafSays from './q3-leaf-says.json';
 import q3LeftBootGuest from './q3-left-boot-guest.json';
+import q3LooseRopes from './q3-loose-ropes.json';
 import q3LostRing from './q3-lost-ring.json';
 import q3MillScale from './q3-mill-scale.json';
 import q3MisplacedLetter from './q3-misplaced-letter.json';
@@ -242,6 +245,7 @@ export const files: readonly unknown[] = [
   q3BackwardKnot,
   q3BlackGrain,
   q3CheapRope,
+  q3CoughSong,
   q3CrabSchool,
   q3CryingRibbon,
   q3DownstreamWindow,
@@ -272,6 +276,7 @@ export const files: readonly unknown[] = [
   q3HeldHand,
   q3HideTheBoot,
   q3HighSill,
+  q3HomeThreeTimes,
   q3HonestNeedle,
   q3HoneyAtBottom,
   q3ImpKeeper,
@@ -279,6 +284,7 @@ export const files: readonly unknown[] = [
   q3LastBoat,
   q3LeafSays,
   q3LeftBootGuest,
+  q3LooseRopes,
   q3LostRing,
   q3MillScale,
   q3MisplacedLetter,
