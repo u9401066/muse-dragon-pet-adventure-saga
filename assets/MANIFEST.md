@@ -1514,3 +1514,9 @@
 | `items/item-leaf-biscuit.webp` | 當地食物，書籤薄餅 | 256×256 WebP，透明背景 | 12452 | `74493a3aeb26909fefe1c5851ab87abc56ab1b4b7be252060fe86771c9b0c1ae` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，書籤薄餅。 |
 | `items/item-turnip-loaf.webp` | 當地食物，桌邊蕪菁包 | 256×256 WebP，透明背景 | 14862 | `df137ccfd284140cc301e8ab22d08f246d8972e750ed8e705c5affd8dc969e07` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，桌邊蕪菁包。 |
 | `items/item-berry-lattice.webp` | 當地食物，紅果格子派 | 256×256 WebP，透明背景 | 20998 | `a81038ca4aff190dd4b4ceab207f9cde730fbf93624c3b44299983f6434b63a8` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，紅果格子派。 |
+| `ref/expedition/mine.webp` | 五境行旅近景，七井礦場坑口 | 550×500 WebP | 122342 | `3fd01a19cbb4875cdf4271528f6f4e03793f86d78f42a442b921560c262e5f0f` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
+| `ref/expedition/tower-book.webp` | 五境行旅近景，書塔 | 488×500 WebP | 144018 | `58e6e334e7f4a5e91b07b2248baa868188aa3fc1a518c5d0309445c4f2d7349f` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
+| `ref/expedition/tower-road.webp` | 五境行旅近景，路塔 | 324×520 WebP | 79260 | `6a552652876677c2c2254d5a816105c4b32d46d09c5f90fce9f93236be1546af` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
+| `ref/expedition/tower-scale.webp` | 五境行旅近景，衡塔 | 320×500 WebP | 75956 | `564d6bafbe54bef4e454f36acfe15f820d8456549669bdcf0e7c99c1a6742fab` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
+| `ref/expedition/tower-star.webp` | 五境行旅近景，星塔 | 350×502 WebP | 76400 | `4dff072977ac9bcf558881a44e4e93d2ba18698bee9db6dbbd0f1ba7c80025e6` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
+| `ref/expedition/tower-tide.webp` | 五境行旅近景，潮塔 | 296×522 WebP | 61480 | `16bc9323f4234d2173a1d3cf306cec440fc4f0bc5e838ce8dd525becece5c92e` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |

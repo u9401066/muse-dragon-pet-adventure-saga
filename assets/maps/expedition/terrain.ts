@@ -1,5 +1,5 @@
 /** 沿途地貌。以世界座標分塊，區塊外的樹冠、水線和光影也參與繪製，平移時不會跳動。 */
-import { roadY, branches } from './route.ts';
+import { roadY, branches, WIDTH } from './route.ts';
 
 type Paint = CanvasRenderingContext2D;
 type Art = Record<string, HTMLImageElement>;
@@ -17,6 +17,10 @@ const zones = [
     canopy:['basalt','cypress','fern-tree','basalt','crag'], low:['reed','fern','lily','rock-b'] },
 ];
 
+const foothill = { ...zones[1]!, tint:'#84993739', shade:'#48501a58',light:'#edd37157',
+  canopy:['camphor','cypress','rain-tree','fir','crag'],low:['fern','tea','reed','lily','rock-b'] };
+const snowline=(x:number)=>clamp((x-3100)/2250);
+const stationX=(x:number)=>Math.round(x*3/WIDTH)*WIDTH/3;
 // 每一格各自取樣，向左折返、跨越快取邊線都取到同一組數字。
 function sample(x: number, y: number, seed: number) {
   let a = Math.imul(x, 0x9e3779b1) ^ Math.imul(y, 0x85ebca77) ^ seed;
@@ -34,7 +38,7 @@ function crossings(r:number, left:number, right:number) {
   const list:number[]=[];
   for (let n=floor(left/2400); n<=floor(right/2400); n++) {
     const cx = n*2400 + 1570 + 645*sample(n,r,111);
-    if (cx>=left && cx<=right && (r===1 || r===3 || sample(n,r,152)<.55)) list.push(cx);
+    if (cx>=left && cx<=right && abs(cx-stationX(cx))>285 && (r===1 || r===3 || sample(n,r,152)<.55)) list.push(cx);
   }
   return list;
 }
@@ -227,17 +231,19 @@ function flow(g:Paint,r:number,x:number,y:number,w:number,h:number,t:number) {
 }
 
 function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
-  const z = zones[r]!, road = (x:number) => roadY(r,x);
+  const z = r===0 && X<4096?foothill:zones[r]!, road = (x:number) => roadY(r,x);
   const ends = branches(r).filter(p => abs(p.x-X-SIZE/2) < SIZE/2+720);
   const startX = X-12, startY = Y-12, endX = X+SIZE+12, endY = Y+SIZE+12;
   const bridges=crossings(r,X-630,X+SIZE+630);
   const stream=(cx:number,y:number)=>channel(r,cx,y);
-  const coast=r===4,river=r===3,snow=r===0,side=coast?1:-1;
+  const coast=r===4,river=r===3,snow=r===0 && X>=4096,side=coast?1:-1;
   const bank=(x:number)=>coastAt(r,x);
   const wet = (x:number,y:number,margin=0) =>
     ((coast || river) && (y-bank(x))*side > -margin) ||
     bridges.some(cx=>abs(x-stream(cx,y)) < 47+margin);
   const near = (x:number,y:number,dx:number,dy:number) => {
+    const station=stationX(x);
+    if(abs(x-station)<dx+145 && abs(y-road(station)+110)<dy+132)return true;
     for (const p of ends) {
       if (abs(p.x-x)>dx+91) continue;
       if (abs(p.x-x)<dx+80 && abs(p.y-y)<dy+88) return true;
@@ -270,6 +276,18 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
   const rect=()=>g.fillRect(startX,startY,SIZE+24,SIZE+24);
   g.fillStyle=texture('ground-'+z.floor,['#d1dce5','#78985b','#bfa55e','#a79f6d','#e3c988'][r]!);
   rect(); g.fillStyle=z.tint; rect();
+  if(r===0 && X<5600) {
+    const alpine=zones[0]!;
+    g.fillStyle=texture('ground-grass','#839053');rect();g.fillStyle=foothill.tint;rect();
+    // 同一條雪線同時控制地面、樹種和降雪，以世界位置取樣，避免瓦片硬切。
+    g.save();g.fillStyle=texture('ground-snow','#d1dce5');
+    for(let i=X-12;i<endX;i+=8){
+      g.globalAlpha=snowline(i);g.fillRect(i,startY,8,SIZE+24);
+    }
+    const mist=g.createLinearGradient(3100,0,5350,0);
+    mist.addColorStop(0,'#8ea8bf00');mist.addColorStop(1,alpine.tint);
+    g.globalAlpha=1;g.fillStyle=mist;rect();g.restore();
+  }
   grid(118,275,(x,y,t)=>wash(x,y,124+t(3)*147,53+t(4)*106,t(5)>.55?z.shade:z.light));
   grid(54,84,(x,y,t)=>wash(x,y,28+t(5)*55,18+t(6)*26,t(7)>.63?z.light:z.shade));
   const path=(vertical:boolean,from:number,to:number,step:number,f:(s:number)=>number)=>{
@@ -357,9 +375,9 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
     grid(246,100,(x,y,t)=>{
       if(!sea || (y-bank(x))*side<75 || t(3)<.48) return;
       const n=coast&&t(4)>.73?'whale':t(4)>.42?'boat-side':'otter';
-      const w=n==='boat-side'?82:n==='whale'?60:45;
+      const w=n==='boat-side'?138:n==='whale'?172:35;
       wash(x,y,w*.8,9,'#ebfffaad'); wash(x,y,w*.55,7,'#0b2633df');
-      stamp(n,x,y,w,n==='otter'?17:n==='boat-side'?34:43,t(5)>.5);
+      stamp(n,x,y,w,w*images[n]!.height/images[n]!.width,t(5)>.5);
     });
   }
   // 泥路與輪跡。先畫所有路肩再覆路面，讓交叉口沒有封口線。
@@ -420,7 +438,7 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
       g.fillStyle='#9e7850';g.fillRect(x-3,d===1?9:-55,2,46);
     }
     const img=images[r%2?'stone-bridge':'rope-bridge'];
-    if(img?.naturalWidth) g.drawImage(img,-105,-53,210,106);
+    if(img?.naturalWidth) g.drawImage(img,-105,-105*img.height/img.width,210,210*img.height/img.width);
     g.restore();
   }
   // 林間隙地、迎風岩脊、溪谷與海岸。樹根在南面的樹後畫，讓樹冠保有前後層次。
@@ -440,15 +458,16 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
   grid(46,70,(x,y,t)=>{
     if (t(3)>.11+belt(x,y)*.75 || wet(x,y,9) || near(x,y,6,11)) return;
     const key=z.low[floor(t(4)*z.low.length)]!;
-    const w=12+t(5)*(r===2?41:31);
+    const w=9+t(5)*(key.startsWith('rock')?12:r===2?41:31);
     stamp(key,x,y,w,key.startsWith('rock') ? w*.6 : w*.85,r!==2&&t(6)>.55);
   });
   grid(88,270,(x,y,t)=>{
-    const giant = t(4)<.1 && (snow||r===2);
-    const key=giant?(snow?'summit':'crag'):z.canopy[floor(t(5)*z.canopy.length)]!;
-    const h=giant?216:78+t(6)*(r===1?128:87);
+    const giant = t(4)<.1 && (r===0||r===2);
+    const trees=r===0?(t(9)<snowline(x)?zones[0]!:foothill):z;
+    const key=giant?(trees===zones[0]?'snow-rock':'crag'):trees.canopy[floor(t(5)*trees.canopy.length)]!;
+    const target=giant?196:key.includes('rock')||key==='basalt'||key==='crag'?57+t(6)*74:133+t(6)*115;
     const ratio=(images[key]?.naturalWidth||0)/(images[key]?.naturalHeight||1) || .86;
-    const w=Math.min(218,h*ratio);
+    const w=Math.min(238,target*ratio),h=w/ratio;
     if (sea && [-.42,0,.42].some(f=>((y-(river?h*.91:0))-bank(x+f*w))*side > -12)) return;
     if(bridges.some(cx=>hasFalls(r,cx) && abs(x-cx)<w/2+61 && y>road(cx)-275 && y-h<road(cx)-74))return;
     if(t(3)>density*(.34+belt(x,y)) || wet(x,y,w*.25) || near(x,y-h*.46,w*.41,h*.46))return;
@@ -475,7 +494,7 @@ function atmosphere(g:Paint,r:number,x:number,y:number,w:number,h:number){
     const phase=sample(i,r,13)*100,depth=.56+sample(i,r,19)*.7;
     const u=travel(sample(i,r,41)*4423+depth*time*wind+sin(time+phase)*10,x,w);
     const v=travel(sample(i,r,72)*3523+depth*time*fall+cos(phase+time*.73)*6,y,h);
-    g.globalAlpha=(.55+.29*sin(phase+time*1.8))*(r===4 ? .52 : .92);
+    g.globalAlpha=(.55+.29*sin(phase+time*1.8))*(r===4 ? .52 : r===0?snowline(u):.92);
     g.beginPath();
     if(r<=1) g.arc(u,v,1.45*depth,0,Math.PI*2);
     else g.ellipse(u,v,(r===2?5:3)*depth,depth,.6*sin(phase+time*2),0,Math.PI*2);
