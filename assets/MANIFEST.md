@@ -32,6 +32,13 @@
 | `maps/stations/cloud-sea-hut.webp` | 王國小站，銀脊山脈，雲海小屋主景 | 512×401 WebP，透明背景 | 69808 | `a39624f5049dde0af96f4049f518c90e41079bbd9bc92996247c8dfe9c9fb64c` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/depth/fir.webp` | 王國行走圖，高山冷杉 | 208×228 WebP，透明背景 | 24432 | `4e539e60e360c570c6070c02f0721662016506dee0538f5454fe049afdccd8dd` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，高山冷杉 |
 | `maps/depth/stone-bridge.webp` | 王國行走圖，青苔石橋 | 306×136 WebP，透明背景 | 18598 | `127830dce11a6c01711cb84f0e594d131eb15a565472377b48e11e614c5b880b` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，青苔石橋 |
+| `maps/stations/long-net-beach.webp` | 王國小站，長繩灘主景 | 576×231 WebP，透明背景 | 62392 | `d1dc2adf3e4eed4f2797de83c80e93ff960aabc0fb72cf41b41a3bb7b79b953c` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
+| `maps/stations/oyster-racks.webp` | 王國小站，蚵棚村主景 | 640×349 WebP，透明背景 | 71802 | `cb2818d9ef343b35fecd85f358817723f0ae01c0015edee86fcce7a8c6702c8b` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
+| `maps/stations/hanging-pencils.webp` | 王國小站，懸筆林主景 | 576×324 WebP，透明背景 | 82298 | `c1f14355137fa44c13cfde9ab73e85be72c3423d0cce6985c9437162300791c9` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
+| `maps/stations/dark-beach.webp` | 王國小站，不點燈的沙灘主景 | 512×227 WebP，透明背景 | 40810 | `29f5eb8a1b444c8432a610559556d16dd9de4c5cfd1a0baa0a5cb8f1af460fe4` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
+| `maps/stations/spoonbill-marsh.webp` | 王國小站，湯匙鳥澤主景 | 576×260 WebP，透明背景 | 73380 | `cbba9f1e51a11a82d5840534bdc5ee578652c58750181221dde2197db4432575` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
+| `maps/stations/turtle-back-isle.webp` | 王國小站，龜背島主景 | 896×213 WebP，透明背景 | 52460 | `f3e2ad0959f06f5726405be4a3153c2f8d038e496d13e342cb6d16f0e29cd61c` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
+| `maps/stations/seven-storey-light.webp` | 王國小站，七層石塔主景 | 512×442 WebP，透明背景 | 37770 | `a785502b044d14408b5bebffd341354b62cb8baa393f12a7d46be9b263b3f5c3` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
 | `maps/depth/rope-bridge.webp` | 王國行走圖，繩欄木橋 | 306×136 WebP，透明背景 | 17482 | `c768bae66e264f64519ff3fde26d2053d45d6b2b40ba01fe3297be1345dfd7fb` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，繩欄木橋 |
 | `maps/depth/arch-bridge.webp` | 王國行走圖，石拱橋 | 302×314 WebP，透明背景 | 21554 | `8da252d6c54cc9d374f973256334d8c215073c4516731e8c3f5e32133d3ad5e7` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，石拱橋 |
 | `maps/depth/plank-bridge.webp` | 王國行走圖，斜木橋 | 298×314 WebP，透明背景 | 21278 | `3aca40a982697d2de921c0f4900ad9f98cb8321483f46baf96b8f2fb8b9f435f` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，斜木橋 |

@@ -57,17 +57,24 @@ import landmark7 from '../../assets/ref/expedition/muse/r5-03.webp';
 import landmark8 from '../../assets/ref/expedition/muse/r5-08.webp';
 import station0 from '../../assets/maps/stations/banyan-market.webp';
 import station1 from '../../assets/maps/stations/cloud-sea-hut.webp';
-import station2 from '../../assets/maps/stations/free-tea.webp';
-import station3 from '../../assets/maps/stations/hundred-ponds.webp';
-import station4 from '../../assets/maps/stations/lantern-market.webp';
-import station5 from '../../assets/maps/stations/melon-sandbar.webp';
-import station6 from '../../assets/maps/stations/moon-gullies.webp';
-import station7 from '../../assets/maps/stations/ox-sugar-mill.webp';
-import station8 from '../../assets/maps/stations/seashell-pass.webp';
-import station9 from '../../assets/maps/stations/smoking-vale.webp';
-import station10 from '../../assets/maps/stations/swaying-bridge.webp';
-import station11 from '../../assets/maps/stations/switchback.webp';
-import station12 from '../../assets/maps/stations/thousand-steps.webp';
+import station2 from '../../assets/maps/stations/dark-beach.webp';
+import station3 from '../../assets/maps/stations/free-tea.webp';
+import station4 from '../../assets/maps/stations/hanging-pencils.webp';
+import station5 from '../../assets/maps/stations/hundred-ponds.webp';
+import station6 from '../../assets/maps/stations/lantern-market.webp';
+import station7 from '../../assets/maps/stations/long-net-beach.webp';
+import station8 from '../../assets/maps/stations/melon-sandbar.webp';
+import station9 from '../../assets/maps/stations/moon-gullies.webp';
+import station10 from '../../assets/maps/stations/ox-sugar-mill.webp';
+import station11 from '../../assets/maps/stations/oyster-racks.webp';
+import station12 from '../../assets/maps/stations/seashell-pass.webp';
+import station13 from '../../assets/maps/stations/seven-storey-light.webp';
+import station14 from '../../assets/maps/stations/smoking-vale.webp';
+import station15 from '../../assets/maps/stations/spoonbill-marsh.webp';
+import station16 from '../../assets/maps/stations/swaying-bridge.webp';
+import station17 from '../../assets/maps/stations/switchback.webp';
+import station18 from '../../assets/maps/stations/thousand-steps.webp';
+import station19 from '../../assets/maps/stations/turtle-back-isle.webp';
 import avatars0 from '../../assets/avatars/ada.webp';
 import avatars1 from '../../assets/avatars/anno.webp';
 import avatars2 from '../../assets/avatars/apprentice.webp';
@@ -1742,17 +1749,24 @@ export const LANDMARK: Readonly<Record<string, string>> = {
 export const STATION: Readonly<Record<string, string>> = {
   'banyan-market': station0,
   'cloud-sea-hut': station1,
-  'free-tea': station2,
-  'hundred-ponds': station3,
-  'lantern-market': station4,
-  'melon-sandbar': station5,
-  'moon-gullies': station6,
-  'ox-sugar-mill': station7,
-  'seashell-pass': station8,
-  'smoking-vale': station9,
-  'swaying-bridge': station10,
-  'switchback': station11,
-  'thousand-steps': station12,
+  'dark-beach': station2,
+  'free-tea': station3,
+  'hanging-pencils': station4,
+  'hundred-ponds': station5,
+  'lantern-market': station6,
+  'long-net-beach': station7,
+  'melon-sandbar': station8,
+  'moon-gullies': station9,
+  'ox-sugar-mill': station10,
+  'oyster-racks': station11,
+  'seashell-pass': station12,
+  'seven-storey-light': station13,
+  'smoking-vale': station14,
+  'spoonbill-marsh': station15,
+  'swaying-bridge': station16,
+  'switchback': station17,
+  'thousand-steps': station18,
+  'turtle-back-isle': station19,
 };
 export const AVATARS: Readonly<Record<string, string>> = {
   'ada': avatars0,
