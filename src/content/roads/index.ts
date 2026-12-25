@@ -26,13 +26,18 @@ import w3WalkingPinecone from './w3-walking-pinecone.json';
 import w3WellThatBites from './w3-well-that-bites.json';
 import w5AWordToStopTheWind from './w5-a-word-to-stop-the-wind.json';
 import w5AfterTheBigWind from './w5-after-the-big-wind.json';
+import w5BeforeTheBell from './w5-before-the-bell.json';
 import w5BittenTea from './w5-bitten-tea.json';
 import w5BlueComesLate from './w5-blue-comes-late.json';
 import w5BorrowedRoad from './w5-borrowed-road.json';
 import w5BothShorter from './w5-both-shorter.json';
+import w5CountingInTheFog from './w5-counting-in-the-fog.json';
 import w5EmptyFold from './w5-empty-fold.json';
 import w5FourCoats from './w5-four-coats.json';
+import w5HeartShapedWall from './w5-heart-shaped-wall.json';
+import w5LampOwed from './w5-lamp-owed.json';
 import w5LettersInTheGrass from './w5-letters-in-the-grass.json';
+import w5MeasuringTheQueen from './w5-measuring-the-queen.json';
 import w5NoMasonWasHere from './w5-no-mason-was-here.json';
 import w5NoNameOnTheStone from './w5-no-name-on-the-stone.json';
 import w5NumberedVillages from './w5-numbered-villages.json';
@@ -72,13 +77,18 @@ export const files: readonly unknown[] = [
   w3WellThatBites,
   w5AWordToStopTheWind,
   w5AfterTheBigWind,
+  w5BeforeTheBell,
   w5BittenTea,
   w5BlueComesLate,
   w5BorrowedRoad,
   w5BothShorter,
+  w5CountingInTheFog,
   w5EmptyFold,
   w5FourCoats,
+  w5HeartShapedWall,
+  w5LampOwed,
   w5LettersInTheGrass,
+  w5MeasuringTheQueen,
   w5NoMasonWasHere,
   w5NoNameOnTheStone,
   w5NumberedVillages,
