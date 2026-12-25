@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { itemFileSchema, foeFileSchema, questSchema, storyChapterSchema, zoneSchema, type Quest, type StoryNode } from '../src/content/schema.ts';
 import { isBlocked, objectsOf, present, reachable, roomZone, routeTo, safePosition, standTiles, step, TILE } from '../src/engine/map.ts';
 import { atEnd, clarity, loudness, printsAlong } from '../src/engine/trail.ts';
-import { actOf, changedTalk, dress, evidenceOf, has, closedTo, nextStop, onOffer, partDone, questAt, AT_ONCE, stateOf, trackedOf } from '../src/engine/quest.ts';
+import { actOf, changedTalk, dress, evidenceOf, has, closedTo, nextStop, onOffer, partsDone, questAt, AT_ONCE, stateOf, trackedOf } from '../src/engine/quest.ts';
 import { defaultSave } from '../src/save/types.ts';
 
 const json = (p: string): unknown => JSON.parse(readFileSync(p, 'utf-8'));
@@ -208,7 +208,7 @@ describe('smoke：任務指引', () => {
   for (const [grade, first, last] of [[3, 'millstone', 'three-lamps-harbor'], [5, 'silent-granary', 'thunder-cliff']] as const)
     test(`${grade} 年級：每走完一幕都知道下一站，寒假走完就是第一部結尾`, () => {
       const p = defaultSave('測', grade).progress, stops: string[] = [];
-      for (let i = 0; i < 40 && !partDone(route(grade), quests, p, grade); i++) {
+      for (let i = 0; i < 40 && !partsDone(route(grade), quests, p, grade).length; i++) {
         const z = nextStop(route(grade), quests, p, grade)!;
         expect(z?.id).toBeDefined();
         stops.push(z.id);
@@ -228,11 +228,17 @@ describe('smoke：任務指引', () => {
     const p = defaultSave('測', 3).progress;
     for (const z of zones) if (!z.closed) p.story[z.story] = { beat: 9, at: null, ending: 'x', turns: [] };
     for (const q of quests) if (q.thread === 'main') p.story[q.questId] = { beat: 9, at: null, ending: 'x', turns: [] };
-    expect(partDone(route(3), quests, p, 3)).toBe(true);
+    expect(partsDone(route(3), quests, p, 3).map((x) => x.id)).toEqual(['one']);
     expect(nextStop(route(3), quests, p, 3)).toBeUndefined();
     const open = route(3).map(({ closed: _, ...z }) => z);
-    expect(partDone(open, quests, p, 3)).toBe(false);
-    expect(nextStop(open, quests, p, 3)!.id).toBe('crossroads-inn');
+    expect(partsDone(open, quests, p, 3).map((x) => x.id)).toEqual(['one']);
+    const next = nextStop(open, quests, p, 3)!;
+    expect(next.id).toBe('crossroads-inn');
+    // 春天的主線也走完，就是第二部結尾；只先走春天的，不會跳過第一部
+    p.story[next.story] = { beat: 9, at: null, ending: 'x', turns: [] };
+    expect(partsDone(open, quests, p, 3).map((x) => x.id)).toEqual(['one', 'two']);
+    delete p.story['ch-g3-millstone-wall'];
+    expect(partsDone(open, quests, p, 3)).toEqual([]);
   });
   test('跟著的支線做完就放開', () => {
     const q = quests.find((x) => x.thread !== 'main' && x.beats.length > 1)!, p = { ...defaultSave().progress, tracked: q.questId };

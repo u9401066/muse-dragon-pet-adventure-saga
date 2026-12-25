@@ -60,10 +60,18 @@ export const nextStop = (route: readonly Zone[], quests: readonly Quest[], p: Pr
   const home = route.find((z) => z.home), begun = Object.keys(p.story).some((id) => id !== home?.story);
   return route.find((z) => z.grade <= grade && !closedTo(z, p) && !(z.home && begun) && unfinished(z, quests, p));
 };
-/** 自己程度的主線，目前寫好的都走完了 */
-export const partDone = (route: readonly Zone[], quests: readonly Quest[], p: Progress, grade: number): boolean => {
-  const own = route.filter((z) => !z.home && !z.closed && z.grade === (grade >= 5 ? 5 : 3));
-  return own.length > 0 && own.every((z) => !unfinished(z, quests, p));
+/** 故事分部：第一部是上學期與寒假，第二部是下學期。旗標記住結尾頁看過了沒 */
+export const PARTS = [{ id: 'one', terms: ['first', 'winter'], flag: 'part-one-read' }, { id: 'two', terms: ['second'], flag: 'part-two-read' }] as const;
+export type Part = (typeof PARTS)[number];
+/** 自己程度的主線走完了哪幾部。前一部沒走完，後一部不算；還封著的地方也不算 */
+export const partsDone = (route: readonly Zone[], quests: readonly Quest[], p: Progress, grade: number): Part[] => {
+  const out: Part[] = [];
+  for (const part of PARTS) {
+    const own = route.filter((z) => !z.home && z.grade === (grade >= 5 ? 5 : 3) && (part.terms as readonly string[]).includes(z.term));
+    if (!own.length || own.some((z) => closedTo(z, p) || unfinished(z, quests, p))) break;
+    out.push(part);
+  }
+  return out;
 };
 
 /** 碰到這個物件時該說的事：主線最優先，再來是已接下的支線 */

@@ -12,7 +12,7 @@ import { nextStage, levelOf, STAGE_NAME } from '../engine/growth.ts';
 import { beenAway } from '../engine/chart.ts';
 import { bearing, objectsOf, present, terrainAt } from '../engine/map.ts';
 import { retell } from '../engine/retell.ts';
-import { beatOf, changedTalk, dress, has, onOffer, questAt, stateOf, actOf, closedTo, nextStop, partDone, trackedOf } from '../engine/quest.ts';
+import { type Part, beatOf, changedTalk, dress, has, onOffer, questAt, stateOf, actOf, closedTo, nextStop, partsDone, trackedOf } from '../engine/quest.ts';
 import { surveyQuestion, type SurveyQuestion } from '../engine/survey.ts';
 import { taipeiDate, type Gains, type GameAction, type Result } from '../save/actions.ts';
 import { Book, type Backend } from '../save/book.ts';
@@ -63,7 +63,7 @@ type Overlay =
   | { kind: 'survey'; q: SurveyQuestion; picked: number[]; place: string }
   | { kind: 'evolve'; from: DragonStage; to: DragonStage; look: string; heart: Breath }
   | { kind: 'hearts'; at: Breath | null; won: boolean }
-  | { kind: 'part' } | { kind: 'closed'; zone: Zone }
+  | { kind: 'part'; part: Part } | { kind: 'closed'; zone: Zone }
   | { kind: 'shop'; id: string } | { kind: 'dictation'; script: string } | { kind: 'settings' } | { kind: 'bag' } | { kind: 'nest' } | { kind: 'book'; tab?: JournalTab } | { kind: 'map' } | { kind: 'town' } | { kind: 'recap' };
 
 const home = kingdom.center;
@@ -311,8 +311,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const waiting = local.filter((l) => l.state === 'open').length;
   /** 這裡沒有要做的事時，說清楚下一站 */
   const onward = following ? `〈${following.title}〉還在${zoneById(following.zone).name}等你` : heading && heading.id !== zone.id ? `接下來去${heading.name}，按「離開」上路` : waiting ? `還有 ${waiting} 個人想找你幫忙` : '可以四處走走，或回到大地圖';
-  const finale = !!save && partDone(journey(save.player.grade), quests, save.progress, save.player.grade);
-  useEffect(() => { if (free && finale && !save!.progress.flags.includes('part-one-read')) setOverlay({ kind: 'part' }); }, [free, finale]);
+  const parts = save ? partsDone(journey(save.player.grade), quests, save.progress, save.player.grade) : [], ended = parts.at(-1), unread = parts.find((x) => !save!.progress.flags.includes(x.flag));
+  useEffect(() => { if (free && unread) setOverlay({ kind: 'part', part: unread }); }, [free, unread]);
   const way = travel ? bearing(kingdom.geo, travel.at, target.at) : null;
   const here = zoneNamed(place?.name);
   const reading = overlay?.kind === 'story' && scriptOf(overlay.script).nodes[stand(overlay.script).at ?? overlay.at]?.type === 'passage';
@@ -336,7 +336,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {free && (
         <header className="hud">
           {where === 'kingdom'
-            ? <><p><b>{heading ? `往${way?.dir ?? '北'}方走，${following ? `回${heading.name}找${following.giver}` : `找到${heading.name}`}` : finale ? '第一部走完了，春天的故事還在寫' : '這一帶的墨線都長回來了'}</b>
+            ? <><p><b>{heading ? `往${way?.dir ?? '北'}方走，${following ? `回${heading.name}找${following.giver}` : `找到${heading.name}`}` : ended ? `第${ended.id === 'one' ? '一' : '二'}部走完了，後面的故事還在寫` : '這一帶的墨線都長回來了'}</b>
                 {heading && way && <span>還有大約 {way.km} 公里</span>}</p>
                 {travel && <small>北緯 {degree(travel.lat)}　{travel.lon < 0 ? '西' : '東'}經 {degree(travel.lon)}　{travel.terrain}</small>}</>
             : <div className="objective"><p><b>{zone.name}</b><span>{aim?.objective ?? onward}</span></p>
@@ -428,7 +428,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {o?.kind === 'hearts' && save && <Hearts save={save} today={taipeiDate(new Date())} at={o.at} won={o.won} onAt={(at) => setOverlay({ kind: 'hearts', at, won: false })} onEnter={descend} onClose={() => setOverlay({ kind: 'nest' })} />}
       {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} look={o.look} heart={o.heart} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else goKingdom(); }} />}
       {o?.kind === 'book' && save && <Journal save={save} first={o.tab} onTrack={(quest) => { act({ type: 'track', quest }); setOverlay(null); }} keep={{ where: backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt, onSave: () => { marker.current(); return book.current!.saveNow(); }, onLeave: backToTitle }} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script })} onClose={() => setOverlay(null)} />}
-      {o?.kind === 'part' && save && <PartEnd save={save} onClose={() => { act({ type: 'flag', flag: 'part-one-read' }); setOverlay(null); }} />}
+      {o?.kind === 'part' && save && <PartEnd part={o.part} next={heading?.name} save={save} onClose={() => { act({ type: 'flag', flag: o.part.flag }); setOverlay(null); }} />}
       {o?.kind === 'closed' && <section className="sheet low"><h2>{o.zone.name}</h2><p>路口拉著一條麻繩，繩子上掛著一塊木牌：</p><blockquote>{o.zone.closed}</blockquote>
         <button type="button" className="go" onClick={() => setOverlay(null)}>往回走</button></section>}
       {o?.kind === 'map' && save && <RealmMap save={save} at={at.current} zone={where === 'zone' ? zone : null} target={heading} onRide={ride} onTown={where === 'zone' ? () => setOverlay({ kind: 'town' }) : undefined} onClose={() => setOverlay(null)} />}
