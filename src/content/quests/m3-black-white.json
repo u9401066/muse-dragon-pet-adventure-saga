@@ -128,80 +128,97 @@
     "a02": {
       "type": "narration",
       "text": "小簿子念過以後，全鎮都在談「投麥粒那一晚」。麵包還沒出爐，路邊已經吵起來了。三位老人鼻子對著鼻子，誰也不肯先退一步。蘿絲站在旁邊，兩手叉著腰，麵粉掉了一地。",
+      "en": "Everyone talks about that old winter night. Three old people shout in the street. They stand nose to nose. Rose is there, too. She is not happy.",
       "next": "a04"
     },
     "a03": {
       "type": "narration",
       "text": "昨晚搶著當第一的那三個人，天一亮就站到路邊來了。三位老人鼻子對著鼻子，誰也不肯先退一步。蘿絲站在旁邊，兩手叉著腰，麵粉掉了一地。",
+      "en": "It is morning. Three old people shout in the street. They stand nose to nose. Rose is there, too. She is not happy.",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "shipwright",
       "text": "第一粒白的，是我家投的！",
+      "en": "The first white grain was from my family!",
+      "listen": "white",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "elder",
       "text": "葛羅，你連昨天中午吃什麼都記不住。是我家！",
+      "en": "Garo, you cannot remember your lunch yesterday. It was my family!",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "old-courier",
       "text": "怪了，我明明記得是我家。我手上那根針都還沒放下呢。",
+      "en": "That is funny. I remember my family. I still had my needle in my hand.",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "dragon",
       "text": "第一個，還是三個。",
+      "en": "One first. But three people.",
       "next": "a08"
     },
     "a08": {
       "type": "line",
       "speaker": "rose",
       "text": "北邊雪崩那一晚，全鎮擠進修院學舍，決定要不要開門讓人進來住。",
+      "en": "That night, many cold people came from the north. We all met at the school. We asked, do we open the door for them?",
       "next": "a09"
     },
     "a09": {
       "type": "line",
       "speaker": "rose",
       "text": "贊成的投白麥粒，反對的投黑麥粒。現在問起來，人人都說自己投白的。",
+      "en": "A white grain says yes. A black grain says no. Now everyone says, \"Mine was white.\"",
       "next": "a10"
     },
     "a10": {
       "type": "line",
       "speaker": "sylvie",
       "text": "那麼，黑的是誰投的？",
+      "en": "So who put in the black ones?",
       "next": "a11"
     },
     "a11": {
       "type": "narration",
       "text": "三位老人一起閉上嘴。鎮長波頓正好從路的另一頭走來，聽見這句話，把臉轉開，蹲下去替他的狗拍背。那隻狗很乾淨，身上一點灰也沒有。他拍了又拍。",
+      "en": "The three old people are quiet. Mayor Boton walks by. He hears this and looks away. He pats his dog again and again. The dog is very clean.",
       "next": "a12"
     },
     "a12": {
       "type": "line",
       "speaker": "rose",
       "text": "黛恩老師收著當年的紀錄。學舍就在糧倉西邊，去問問她吧。",
+      "en": "Miss Dayan has the old paper. The school is next to the grain house. Go and ask her.",
+      "listen": "paper",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
       "text": "學舍的門又矮又寬，門楣上刻著四行老話，每個字都被手指摸得發亮：\n「風來，關窗。\n人來，開門。\n先問冷不冷，\n再問哪裡人。」",
+      "en": "The school door is short and wide. There are words over it. \"Wind comes, close the window. People come, open the door.\"",
+      "listen": "window",
       "next": "b02"
     },
     "b02": {
       "type": "narration",
       "text": "屋裡有爐火，也有溼襪子的味道。一位女老師踮著腳，在牆上找東西。她又低頭摸口袋，摸桌子，摸圍裙。她的黑頭髮盤在腦後，裡面夾著幾根白的，還插著三支粉筆。",
+      "en": "It is warm inside. It smells like wet socks. A teacher looks for something. There are three pieces of chalk in her hair.",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "dragon",
       "text": "在你頭上。",
+      "en": "They are on your head.",
       "next": "b04"
     },
     "b04": {
@@ -209,35 +226,41 @@
       "speaker": "woman",
       "expr": "smile",
       "text": "啊，謝謝。每天都有人告訴我，龍倒是第一次。我是黛恩。",
+      "en": "Oh, thank you! People tell me that every day. But never a dragon! I am Dayan.",
       "next": "b05"
     },
     "b05": {
       "type": "line",
       "speaker": "sylvie",
       "text": "老師，我們想知道投麥粒那一晚的事。",
+      "en": "Miss Dayan, please tell us about that night.",
       "next": "b06"
     },
     "b06": {
       "type": "line",
       "speaker": "woman",
       "text": "那一晚我不在。我晚了十天，是封路以前，最後一個上山的。別問我，問紙。",
+      "en": "I was not here that night. I came ten days later. Do not ask me. Ask the paper.",
       "next": "b07"
     },
     "b07": {
       "type": "narration",
       "text": "她爬上小凳子，從書架最上層抱下一只胖胖的陶罐，又抽出一張羊皮紙，吹掉上面的灰。灰塵飛進爐光裡，像一群很小很小的蟲。",
+      "en": "She stands on a small chair. She takes down a fat jar. Then she takes out a piece of paper. She blows the dust away.",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "woman",
       "text": "前一位老師把這兩樣交給我，說，誰問起，就拿給誰看。",
+      "en": "The old teacher gave me these two things. He said, \"Show them to anyone who asks.\"",
       "next": "b09"
     },
     "b09": {
       "type": "line",
       "speaker": "woman",
       "text": "十六年了，人人都說自己先投白的。沒有一個人來問過。",
+      "en": "That was sixteen years ago. Everyone says, \"I was first.\" But nobody came to ask.",
       "next": "t03"
     },
     "t03": {
@@ -259,18 +282,21 @@
     "b10": {
       "type": "narration",
       "text": "紙的最下面往上摺了一截，用一根麥稈別住。摺起來的地方寫著幾個字，又大又圓：「弄清楚是誰，再打開。」",
+      "en": "The end of the paper is folded up. Some big, round words are on it. \"Find out who. Then open this.\"",
       "next": "b11"
     },
     "b11": {
       "type": "line",
       "speaker": "sylvie",
       "text": "又大又圓。這種字，我們在磨坊見過。",
+      "en": "Big and round. We saw these words at the mill.",
       "next": "b12"
     },
     "b12": {
       "type": "line",
       "speaker": "woman",
       "text": "那就照她說的做。先讀上面。讀到不懂的地方，告訴我你看見什麼。",
+      "en": "Then do what she says. Read the top first. Tell me what you see.",
       "next": "p01"
     },
     "p01": {
@@ -350,6 +376,8 @@
     "b13": {
       "type": "narration",
       "text": "門口有人喘著氣。葛羅跟來了，額頭上還沾著麵粉。「我來作證。」他在靠門的長凳上坐下。凳子晃了一下，他也晃了一下。",
+      "en": "Garo is at the door. \"I was there!\" he says. He sits down. The bench shakes.",
+      "listen": "bench",
       "next": "v01"
     },
     "v01": {
@@ -397,174 +425,207 @@
       "type": "line",
       "speaker": "shipwright",
       "text": "這麼說，第一粒到底是誰投的，根本沒有人知道？",
+      "en": "So who was first? Does nobody know?",
       "next": "b15"
     },
     "b15": {
       "type": "line",
       "speaker": "woman",
       "text": "連第一粒是什麼顏色，都沒有人知道。",
+      "en": "Nobody knows. We do not know its color, either.",
       "next": "b16"
     },
     "b16": {
       "type": "line",
       "speaker": "dragon",
       "text": "老師說，數目不對。哪裡不對？",
+      "en": "You said the number is wrong. What is wrong?",
       "next": "b17"
     },
     "b17": {
       "type": "line",
       "speaker": "woman",
       "text": "問得好。罐子在桌上，封泥還沒有拆過。來，自己數。",
+      "en": "Good question! The jar is on the table. It is still closed. Come and count.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
       "text": "罐口封著乾泥，正中央按著一個大拇指印，和石磨鎮麥餅上的一樣。黛恩老師用小木槌輕輕敲了一圈，泥裂開了，飄出一股很舊很舊的麥香。",
+      "en": "There is dry mud on the jar. Miss Dayan hits it softly. It breaks. You can smell very old wheat.",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
       "text": "麥粒嘩啦啦倒在桌上。幼龍用鼻尖把白的推到左邊，黑的推到右邊。牠憋著氣，怕自己打噴嚏。你數白的，希爾薇數黑的，葛羅也在數，數到一半就忘了。",
+      "en": "The grains fall on the table. White goes left. Black goes right. Everyone counts. Garo counts, too, but he forgets his number.",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "sylvie",
       "text": "黑的，十七粒。",
+      "en": "Black. Seventeen.",
       "next": "c04"
     },
     "c04": {
       "type": "narration",
       "text": "白的有二十四粒。黛恩老師抽出頭上的粉筆，把兩個數目寫在石板上，一上一下，中間空著。「先別說話。」她說，「每個人在心裡加一遍。」",
+      "en": "White is twenty-four. Miss Dayan writes the two numbers. \"Do not talk,\" she says. \"Add them in your head.\"",
       "next": "c05"
     },
     "c05": {
       "type": "line",
       "speaker": "dragon",
       "text": "四十一。",
+      "en": "Forty-one.",
       "next": "c06"
     },
     "c06": {
       "type": "line",
       "speaker": "woman",
       "text": "三十七戶，一戶一粒。卻有四十一粒。",
+      "en": "There were thirty-seven families. One grain each. But here are forty-one.",
       "next": "c07"
     },
     "c07": {
       "type": "line",
       "speaker": "shipwright",
       "text": "多了四粒！有人多投了！投黑的人，手特別長！",
+      "en": "Four too many! Someone put in more than one! It was someone with black grains!",
       "next": "c07a"
     },
     "c07a": {
       "type": "narration",
       "text": "窗外馬上冒出兩個頭。原來貝嬸和柯提一直蹲在窗子底下。「四粒？」貝嬸喊，「那晚我把鵝也帶來了。會不會是牠放進去的？」",
+      "en": "Two heads come up at the window. It is Beth and the cobbler. \"My goose was here that night,\" says Beth. \"Did she do it?\"",
+      "listen": "goose",
       "next": "c07b"
     },
     "c07b": {
       "type": "line",
       "speaker": "old-courier",
       "text": "鵝只會把麥子吃下去，哪裡會放回去？",
+      "en": "A goose eats grain. It does not put it back!",
       "next": "c07c"
     },
     "c07c": {
       "type": "line",
       "speaker": "dragon",
       "text": "鵝會排隊嗎？",
+      "en": "Can a goose stand in line?",
       "next": "c07d"
     },
     "c07d": {
       "type": "line",
       "speaker": "elder",
       "text": "比你們會排！",
+      "en": "Better than you can!",
       "next": "c07e"
     },
     "c07e": {
       "type": "narration",
       "text": "黛恩老師走過去，很有禮貌地把窗子關上。「風來，關窗。」她說。玻璃外頭，兩張嘴還在動，一張說著「鵝」，另一張好像說著「我家」。",
+      "en": "Miss Dayan closes the window. \"Wind comes, close the window,\" she says. Outside, two mouths still talk.",
       "next": "c08"
     },
     "c08": {
       "type": "narration",
       "text": "門外傳來一聲咳嗽。波頓不知道什麼時候站在那裡，右手插在口袋裡，沒有走進來。屋裡的人全都轉過頭去看他，連爐子裡的火好像也停了一下。",
+      "en": "Someone coughs. It is Mayor Boton. His right hand is in his pocket. He does not come in. Everyone looks at him.",
       "next": "c09"
     },
     "c09": {
       "type": "line",
       "speaker": "ruben",
       "text": "咳。……我只投了一粒。",
+      "en": "Ahem. I only put in one.",
       "next": "c10"
     },
     "c10": {
       "type": "line",
       "speaker": "dragon",
       "text": "什麼顏色？",
+      "en": "What color?",
       "next": "c11"
     },
     "c11": {
       "type": "narration",
       "text": "波頓看著桌上那兩堆麥粒，沒有回答。他的嘴唇動了動，喉嚨裡一點聲音也沒有。風把門吹得輕輕晃。屋裡靜了好久。",
+      "en": "Boton looks at the grains. He does not answer. His mouth moves, but there is no sound. The room is very quiet.",
       "next": "c12"
     },
     "c12": {
       "type": "line",
       "speaker": "woman",
       "text": "布簾是大家一起掛的。那時候說好不看，現在也不看。",
+      "en": "We hung up a curtain that night. We all said, no looking. So we do not look now.",
       "next": "c13"
     },
     "c13": {
       "type": "narration",
       "text": "波頓抬起頭，看了老師一眼，又看看你們。他把背慢慢挺直，好像剛剛有人替他拿掉了一袋麥子。「謝謝您。」他說得很小聲。",
+      "en": "Boton looks up. He stands up straight. He looks lighter now. \"Thank you,\" he says softly.",
       "next": "c14"
     },
     "c14": {
       "type": "line",
       "speaker": "sylvie",
       "text": "先別管誰多投。那天晚上，屋子裡除了三十七戶，還有誰？",
+      "en": "Wait. There were thirty-seven families. Who else was in the room?",
       "next": "c15"
     },
     "c15": {
       "type": "narration",
       "text": "你把紀錄再讀一遍。全鎮的大人都站著，擠來擠去，從頭站到半夜。整張紙上，只有一個地方寫著有人坐著。",
+      "en": "You read the paper again. The grown-ups all stood that night. But some people sat. It is only in one place.",
       "next": "c16"
     },
     "c16": {
       "type": "narration",
       "text": "希爾薇拿粉筆在地上畫出這間屋子，一個圈代表一個人。三十七個圈擠成一團，從爐子一直擠到牆邊。只有靠門的地方，她畫了一條長長的線，線上什麼也沒有。",
+      "en": "Sylvie draws the room on the floor. One circle is one person. She draws thirty-seven. By the door, she draws one long line. Nobody is on it.",
       "next": "c17"
     },
     "c17": {
       "type": "line",
       "speaker": "sylvie",
       "text": "「有幾個孩子。」幾個？紀錄上沒有寫。",
+      "en": "\"Some children.\" How many? The paper does not say.",
+      "listen": "children",
       "next": "c18"
     },
     "c18": {
       "type": "line",
       "speaker": "woman",
       "text": "那條凳子還在原來的地方。它搖了十六年，我一直沒空修。",
+      "en": "That bench is still there. It still shakes. Sixteen years, and I never fixed it.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
       "text": "靠門的長凳又矮又窄。大人坐上去，膝蓋會頂到下巴。要是四個孩子擠一擠，倒是剛剛好。葛羅早就站起來了，凳子還在自己搖。幼龍趴下去，把鼻子伸到凳腳底下。",
+      "en": "The bench is very low. It is too small for a man. But it is just right for four children. The dragon looks under it.",
       "next": "d02"
     },
     "d02": {
       "type": "line",
       "speaker": "dragon",
       "text": "有東西墊在下面。扁扁的。上面有字。",
+      "en": "Something is under here. It is flat. There are words on it.",
       "next": "d03"
     },
     "d03": {
       "type": "narration",
       "text": "希爾薇把長凳抬高，你從底下抽出一塊又長又薄的床板，已經裂成六片了。字是用鐵釘劃的，有的太大，有的擠在一起。十六年來，鎮上的孩子天天坐在它上面。",
+      "en": "Sylvie lifts the bench. You pull out a long, thin board. It is in six pieces. Someone wrote on it with a nail.",
       "next": "d04"
     },
     "d04": {
       "type": "line",
       "speaker": "woman",
       "text": "我還以為是墊凳腳的柴片。每天掃地，我都繞過它。",
+      "en": "I thought it was just old wood. I clean the floor every day. I always go around it.",
       "next": "m01"
     },
     "m01": {
@@ -587,11 +648,13 @@
       "type": "line",
       "speaker": "woman",
       "text": "尼爾。……那年冬天，我教過他寫字。這件事，他一次也沒有跟我說過。",
+      "en": "Niall. I taught him to write that winter. He never told me about this.",
       "next": "d05"
     },
     "d05": {
       "type": "narration",
       "text": "好一會兒，沒有人說話。爐子裡的柴響了一聲。你把拼好的木板翻過來，背面也有字，寫得更小，更擠，一共有三種不一樣的筆跡。",
+      "en": "Nobody talks for a long time. You turn the board over. There are more words on the back. Three different hands wrote them.",
       "next": "p02"
     },
     "p02": {
@@ -680,45 +743,54 @@
     "d06": {
       "type": "narration",
       "text": "念到小豆的時候，門邊啪的一聲。波頓碰倒了牆角的掃帚。他彎腰去扶，扶了三次才扶好。這一次，他忘了清喉嚨。",
+      "en": "You read about little Bean. Bang! Boton knocks over the broom. He tries three times to pick it up. He forgets to cough.",
       "next": "d07"
     },
     "d07": {
       "type": "narration",
       "text": "葛羅從十七粒黑的裡面挑出四粒，放在自己手心。桌上剩下十三粒黑的，和二十四粒白的。他的手很大，四粒麥子躺在裡面，看起來特別小。",
+      "en": "Garo takes four black grains. He holds them in his big hand. They look very small there.",
       "next": "d08"
     },
     "d08": {
       "type": "line",
       "speaker": "dragon",
       "text": "二十四加十三，三十七。對了。",
+      "en": "Twenty-four and thirteen. That is thirty-seven! It is right now.",
       "next": "d08a"
     },
     "d08a": {
       "type": "line",
       "speaker": "dragon",
       "text": "那十三粒黑的，是鎮上的人投的。",
+      "en": "So thirteen black ones were from the town.",
       "next": "d08b"
     },
     "d08b": {
       "type": "narration",
       "text": "葛羅看看天花板，再看看自己的鞋子。「別看我。」他說，「我家是白的。這一句算。」門邊的波頓沒有說話，他正在把掃帚的毛一根一根理直。",
+      "en": "Garo looks at his shoes. \"Do not look at me. Mine was white!\" Boton does not talk. He is very busy with the broom.",
       "next": "d08c"
     },
     "d08c": {
       "type": "line",
       "speaker": "woman",
       "text": "前一位老師還告訴我，第二天早上，每一戶都送了東西去磨坊。",
+      "en": "The old teacher told me one more thing. The next morning, every family went to the mill.",
       "next": "d08d"
     },
     "d08d": {
       "type": "line",
       "speaker": "woman",
       "text": "有的送毯子，有的送柴。三十七戶，一戶也沒有少。",
+      "en": "Some gave blankets. Some gave wood. Thirty-seven families. Every one came.",
+      "listen": "blankets",
       "next": "d08e"
     },
     "d08e": {
       "type": "narration",
       "text": "她把十三粒黑的和二十四粒白的推到一起，手一抹，黑的白的就混在一塊了。只有葛羅手心裡那四粒，還單獨留著。",
+      "en": "She puts the black and the white together. Now you cannot tell them apart. Only the four are still in Garo's hand.",
       "next": "d09"
     },
     "d09": {
@@ -726,12 +798,15 @@
       "speaker": "sylvie",
       "expr": "sad",
       "text": "這四粒是孩子投的。他們投了票，要把自己留在門外。",
+      "en": "Four children put these in. They said no to a warm room for themselves.",
       "next": "d10"
     },
     "d10": {
       "type": "line",
       "speaker": "shipwright",
       "text": "等一下。擦乾淨的鞋子……四雙？我見過那四雙鞋！",
+      "en": "Wait. Clean shoes? Four pairs? I saw those shoes!",
+      "listen": "shoes",
       "next": "t01"
     },
     "t01": {
@@ -749,17 +824,21 @@
     "d11": {
       "type": "narration",
       "text": "黛恩老師把那張紀錄推到你面前，手指點了點那根麥稈。「弄清楚是誰，再打開。」她說，「你們弄清楚了。」",
+      "en": "Miss Dayan gives you the paper. \"Find out who. Then open this,\" she says. \"Now you know who.\"",
       "next": "d12"
     },
     "d12": {
       "type": "narration",
       "text": "你抽掉麥稈，把摺起來的紙翻開。底下只有一行字，又大又圓：\n「多四粒，不算。門早就開了。」\n紙上還沾著一點點煙灰，十六年了，沒有掉。",
+      "en": "You open the last part. There is only one line. \"Four too many. Do not count them. The door is already open.\"",
+      "listen": "open",
       "next": "d13"
     },
     "d13": {
       "type": "line",
       "speaker": "dragon",
       "text": "紀錄上沒有寫是誰。她怎麼知道？",
+      "en": "The paper does not say who. How did she know?",
       "next": "d14"
     },
     "d14": {
@@ -767,52 +846,62 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "她看見鞋子了。",
+      "en": "She saw the shoes.",
       "next": "d15"
     },
     "d15": {
       "type": "line",
       "speaker": "shipwright",
       "text": "那天傍晚，她就把磨坊的門閂拆下來，劈了當柴燒。",
+      "en": "That evening, she took down the wood bar. It was the mill lock. She put it in the fire.",
       "next": "d16"
     },
     "d16": {
       "type": "line",
       "speaker": "shipwright",
       "text": "我們吵到半夜。原來她那扇門，想關也關不起來。",
+      "en": "We talked half the night. But we could not close her door!",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
       "text": "學舍外頭站滿了人。貝嬸來了，柯提來了，湯瑪來了，鐵匠的手上還拿著半塊馬蹄鐵。大家伸長脖子往裡面看，只有小布從別人的手臂底下鑽到最前面。",
+      "en": "Many people wait outside the school. Beth, the cobbler, and Thomas are all here. The boy comes to the front. He goes under their arms.",
       "next": "e02"
     },
     "e02": {
       "type": "line",
       "speaker": "old-courier",
       "text": "怎麼樣？第一粒，是我家吧？",
+      "en": "Well? The first grain was from my family, right?",
       "next": "e03"
     },
     "e03": {
       "type": "line",
       "speaker": "elder",
       "text": "葛羅喊得半條街都聽見了。多的那四粒黑的，是誰搞的鬼？",
+      "en": "Garo is so loud! We all heard him. Who put in the four black ones?",
       "next": "e04"
     },
     "e04": {
       "type": "line",
       "speaker": "boy",
       "text": "是不是有怪物偷投？",
+      "en": "Was it a monster?",
+      "listen": "monster",
       "next": "e05"
     },
     "e05": {
       "type": "narration",
       "text": "黛恩老師沒有回答。她把拼好的木板用布包起來，放到你手上。「是你拼起來的。」她蹲下來，聲音很輕，「那四個孩子，春天就跟爹娘回北邊去了，現在早就長大了。」",
+      "en": "Miss Dayan does not answer. She gives you the board. \"You found this,\" she says softly. \"Those four children are big now. They live in the north.\"",
       "next": "e06"
     },
     "e06": {
       "type": "line",
       "speaker": "woman",
       "text": "這件事要不要說，怎麼說，你想一想。不急。",
+      "en": "Do we tell people? How do we tell them? Think about it. Take your time.",
       "next": "e07"
     },
     "e07": {
@@ -844,39 +933,46 @@
     "f01": {
       "type": "narration",
       "text": "你念得很慢。念到「我們會走路」，貝嬸把手裡的籃子放到地上。念到「就不用讓大家等」，柯提摘下帽子，忘了戴回去。小布張著嘴巴，沒有再提怪物。",
+      "en": "You read it slowly. \"We can walk,\" you read. Beth puts down her basket. The cobbler takes off his hat. The boy does not talk about monsters now.",
       "next": "f02"
     },
     "f02": {
       "type": "line",
       "speaker": "elder",
       "text": "排在我後面的，原來是他們。我還回頭說，別擠。",
+      "en": "They were behind me in line. I turned around and said, \"Do not push.\"",
       "next": "f02a"
     },
     "f02a": {
       "type": "line",
       "speaker": "old-courier",
       "text": "四雙鞋的底，後來是我補的。我只問了大小，沒問別的。",
+      "en": "I fixed those four pairs of shoes. I asked about the size. I did not ask more.",
       "next": "f02b"
     },
     "f02b": {
       "type": "narration",
       "text": "湯瑪站在人群後面，把嘴唇抿得緊緊的。小布拉拉他的袖子，問他一碗湯真的可以分四次喝嗎。湯瑪說，可以，可是最好不要。",
+      "en": "The boy looks at Thomas. \"Can one bowl of soup be four meals?\" Thomas says, \"Yes. But I hope not.\"",
       "next": "f03"
     },
     "f03": {
       "type": "narration",
       "text": "葛羅走進屋裡，把陶罐抱了出來。他將那四粒黑的放回去，又從口袋裡掏出一粒白的，輕輕放在旁邊。貝嬸也放了一粒。柯提也放了一粒。後面的人排起隊來。",
+      "en": "Garo brings out the jar. He puts the four black grains back. Then he puts in a white one. Beth does, too. A line starts.",
       "next": "f04"
     },
     "f04": {
       "type": "narration",
       "text": "沒有布簾，也沒有燈。一人一粒，全是白的。輪到波頓，他在口袋裡摸了又摸，最後空著手拿出來，向貝嬸借了一粒。",
+      "en": "No curtain tonight. One person, one white grain. Boton looks in his pocket. His hand is empty. He asks Beth for one.",
       "next": "f05"
     },
     "f05": {
       "type": "line",
       "speaker": "dragon",
       "text": "這樣，數目又不對了。",
+      "en": "Now the number is wrong again.",
       "next": "f06"
     },
     "f06": {
@@ -884,50 +980,60 @@
       "speaker": "woman",
       "expr": "smile",
       "text": "對，這次更不對。我要把它寫下來。",
+      "en": "Yes. It is very wrong now. I must write it down!",
       "next": "t02"
     },
     "g01": {
       "type": "narration",
       "text": "你搖搖頭，把布包抱緊了一點。黛恩老師看懂了。她從頭髮裡抽出一支粉筆，在門板上寫下八個大字：「多四粒，不算。先等信。」",
+      "en": "You say no. You hold the board tight. Miss Dayan writes on the door. \"Four too many. First, wait for a letter.\"",
+      "listen": "letter",
       "next": "g02"
     },
     "g02": {
       "type": "line",
       "speaker": "elder",
       "text": "等誰的信？",
+      "en": "A letter from who?",
       "next": "g03"
     },
     "g03": {
       "type": "line",
       "speaker": "woman",
       "text": "寫的人的。他們說可以，我就在這裡，念給全鎮聽。",
+      "en": "From the four who wrote it. They can say yes. Then I will read it to everyone.",
       "next": "g03a"
     },
     "g03a": {
       "type": "narration",
       "text": "有人想再問，話到嘴邊又停住了。鐵匠抓抓光頭，說他小時候最怕別人把他寫的字念出來。旁邊好幾個人跟著點頭，點得很用力。",
+      "en": "Someone wants to ask more. He stops. \"I was a bad writer,\" says the blacksmith. \"I did not like people to read my words.\"",
       "next": "g04"
     },
     "g04": {
       "type": "line",
       "speaker": "old-courier",
       "text": "那要等多久？",
+      "en": "How long do we wait?",
       "next": "g05"
     },
     "g05": {
       "type": "narration",
       "text": "沒有人知道。葛羅走到門口，兩隻手往胸前一叉，把門擋得滿滿的。「我娘說不算，就是不算。」他說完，回過頭，對你眨了一下眼睛。",
+      "en": "Nobody knows. Garo stands in the door. \"My mother said, do not count them,\" he says. \"So we do not.\" He winks at you.",
       "next": "g06"
     },
     "g06": {
       "type": "narration",
       "text": "傍晚，信寫好了。信上有四個名字、一個問題，還有石磨鎮的麥子今年收得好不好。波頓把信拿過去看了一眼，沒有清喉嚨，說他知道該往哪個村子送。",
+      "en": "It is evening. The letter is ready. It has four names and one question. Boton looks at it. \"I know their village,\" he says.",
       "next": "g07"
     },
     "g07": {
       "type": "line",
       "speaker": "dragon",
       "text": "他怎麼會知道？",
+      "en": "How does he know?",
       "next": "t02"
     },
     "t02": {

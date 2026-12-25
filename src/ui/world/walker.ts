@@ -169,7 +169,7 @@ export class Blank {
   wipe(x: number, y: number, r: number, force = false, refresh = true): void {
     if (!force && Math.hypot(x - this.last.x, y - this.last.y) < this.cell * 0.8) return;
     this.last = { x, y };
-    const [cx, cy, cr] = [x / this.cell, (y - this.image.y) / this.cell, r / this.cell];
+    const [cx, cy, cr] = [(x - this.image.x) / this.cell, (y - this.image.y) / this.cell, r / this.cell];
     if (this.mist.clear(cx, cy, cr)) this.dirty = true;
     if (refresh && this.dirty) {
       this.tex.context.putImageData(this.paper,0,0);

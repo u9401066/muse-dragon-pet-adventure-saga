@@ -17,8 +17,21 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 4. ✅ 長路故事的插圖，五十則、一百零一張全部收下；`r5-08` 的殘邊也修好了。
 5. ✅ 答謝小物 15 件（`keepsakes020`）。
 6. ✅ 岔路旅店與封印書庫的支線插圖全部到齊（`pages-quests`）。
-7. **現在先畫這個：封面與開場動畫**，五層封面加五格動畫，規格見 [`opening.md`](opening.md)，分支 `opening`。
-8. 接著畫雁歸驛的 `stele-turtle`、`ink-carp`（`lost-goose` ✅ 已收下），再做介面元件第二批（[`ui-kit.md`](ui-kit.md)）。
+7. ✅ 雁歸驛的石龜、墨鯉；✅ 介面共用材質（題頭、選單、行囊、商舖、路砧、學習紀錄）。
+8. **現在先畫這個：封面與開場動畫**，五層封面加五格動畫，規格見 [`opening.md`](opening.md)，分支 `opening`。
+9. **暑假章第一包**（遊戲裡已經走得到，目前全是暫代圖）。可以拆成四條分支同時進行：
+
+| 分支 | 內容 | 清單在哪裡 |
+|---|---|---|
+| `summer-foes` | 兩種失名者各三態：`windless-griffin`（不肯起飛的獅鷲）、`barnacle-knight`（潮水裡的藤壺騎士） | [`monster-list.md`](monster-list.md)、[`bestiary.md`](bestiary.md) |
+| `summer-cast` | 風鈴哨塔、東境哨站、回頭礁、東橋的人物：先交設定圖，再交立牌三面與頭像 | [`npc-list.md`](npc-list.md) 第 9、10 節 |
+| `summer-objects` | 兩張新地圖的建築與物件。最急的三件：哨塔本體、半截沉船「停石號」、潮汐牌 | [`scene-objects.md`](scene-objects.md) 的「要畫的物件」，出現在風鈴哨塔、回頭礁的 |
+| `summer-pages` | 主線插圖，檔名以 `ch-g3-eleventh-chime`、`m3-walking-griffin`、`ch-g5-low-tide`、`m5-how-long-dark` 開頭 | [`scene-list.md`](scene-list.md) |
+
+   - **地面**：回頭礁需要退潮的石頭平臺（裂縫把地面分成整齊的方塊）與潮池邊；風鈴哨塔需要高處的短草坡，草全朝同一個方向倒。放在 `summer-objects`。
+   - 風鈴哨塔的正中央是**十二只大小不一的銅風鈴**，沿塔頂的高石牆圍成一圈，第十一只的鈴舌纏著褪色的斜紋布條。這是整章的記憶點。
+   - 暑假後三幕的劇本還在寫，寫好後再開第二包（`bridge-colossus`、`torn-banner` 等）。
+10. 介面元件第二批（[`ui-kit.md`](ui-kit.md)）。
 
 人物的姓名、代號以 `npc-list.md` 為準；`src/ui/art-list.ts` 由程式產生，合併時我會重產，不必手動解衝突。
 
@@ -27,7 +40,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | 包 | 內容 | 可以改的檔案 | 優先 |
 |---|---|---|---|
 | ~~C1 戰鬥主角動作~~ | ✅ 已收下並接進遊戲：希爾薇 4 動作、幼龍 3、少年龍 3 | — | 完成 |
-| **C2 失名者（長期）** | 十九種 ✅ 已收下，已寫好的章節全部到齊。接著照 [`monster-list.md`](monster-list.md) 畫雁歸驛的 `stele-turtle`、`ink-carp`、`lost-goose` | `assets/foes/**`、`foes.json`、`bestiary.md` | 3 |
+| **C2 失名者（長期）** | 十九種 ✅ 已收下，已寫好的章節全部到齊。雁歸驛三種 ✅ 已收下，接著畫暑假的 `windless-griffin`、`barnacle-knight` | `assets/foes/**`、`foes.json`、`bestiary.md` | 3 |
 | ~~C3 小地圖補件~~ | ✅ 七地 147 件物件與建築全部收下，任務前後造型也已接上。之後只補新章節，缺哪些以 [`scene-objects.md`](scene-objects.md) 為準 | `assets/map/**` | 完成 |
 | **C4 戰鬥手感與換裝** | 營火夜談 ✅ 由 Claude 完成。**接著做兩件事**，見 C4 小節：①四種新怪的破綻與大招 ✅ ②把換裝補齊（討債的劍、穀窖守衛劍 ✅）。**血量、傷害、週期改由 Muse 調**，請不要動 | `src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/battle-art.ts`、`src/ui/world/BattleScene.ts`、`tests/duel.smoke.ts`、`assets/battle/worn/**` | 1 |
 | ~~C5 裝備與用品圖~~ | ✅ 12 件已收下並接進遊戲。只剩重畫 2 件，見 C5 小節 | `assets/items/**` | 3 |

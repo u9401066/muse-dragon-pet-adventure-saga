@@ -9,7 +9,7 @@ import { speedBonus, timeLimit } from '../engine/foe.ts';
 import { BERRY, type Gains } from '../save/actions.ts';
 import type { TimeMode } from '../save/types.ts';
 import { sound } from './audio.ts';
-import { lookup, questionsFor } from './content.ts';
+import { lookup, questionsFor, recalled, toldIn } from './content.ts';
 import { outfitFromPerks, wardrobe, wornItems, type BattleEquipment } from './battle-art.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { DragonXP, Grown, Loot, useWas } from './Reward.tsx';
@@ -19,9 +19,9 @@ import type { World } from './world/index.ts';
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ road, growth, foe, grade, time, world, team, tools, seen, wrong, friend, rite, regalia, deck, start, onEnd, onAnswer, onWin, onUse }: {
+export function BattlePanel({ road, growth, foe, grade, time, world, team, tools, seen, wrong, story = {}, friend, rite, regalia, deck, start, onEnd, onAnswer, onWin, onUse }: {
   /** 旅途上的殘影，只在本場練習。 */ road?: boolean; /** 幼龍的名字與目前累計經驗 */ growth: { name: string; xp: number };
-  foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[];
+  foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[]; /** 讀過的故事 */ story?: Readonly<Record<string, { ending: string | null }>>;
   /** 已經復名、只是來練習的夥伴 */
   /** 替禮甲喚名（Codex：regalia.ts） */ regalia?: boolean; friend: boolean; /** 解咒戰或心石試煉 */ rite?: 'curse' | 'heart' | undefined; /** 這兩種戰鬥自己準備題目 */ deck?: (() => Question[]) | undefined; /** 餘燼、保留的真名、來幫忙的夥伴 */ start: Start;
   /** back 為這一場念回的真名比例，missed 為答錯的題 */ onEnd: (won: boolean, back: number, missed: Question[]) => void; onAnswer: (q: Question, choice: number) => Gains; onWin: () => Gains;
@@ -34,12 +34,16 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
   const used = useRef(new Set<string>()), missed = useRef<Question[]>([]);
   const opened = useRef(start).current;
   const lostTurn = useRef(Math.floor(Math.random() * 3)).current;
+  /** 讀過的路邊故事：大約兩場遇到一題，和消失題錯開 */
+  const recallTurn = useRef(Math.random() < 0.5 ? 3 : -1).current, memory = useRef<Question[] | null>(null);
+  memory.current ??= rite || deck ? [] : recalled(foe, story);
   const mixed = useRef<ReturnType<typeof mixedDraw> | null>(null);
   if (rite === 'curse') mixed.current ??= mixedDraw(pool.current, id => lookup(id)?.subject);
   const exam = rite ? trialGrade(grade) : foe.level;
   const next = (d: Duel) => {
     if (mixed.current) return mixed.current(d.difficulty);
-    const q = draw(rite ? pool.current! : lostDue(pool.current!, used.current, lostTurn, isLost), used.current, d.difficulty, Math.random);
+    const back = used.current.size === recallTurn ? memory.current! : [];
+    const q = draw(rite ? pool.current! : back.length > 0 ? back : lostDue(pool.current!, used.current, lostTurn, isLost), used.current, d.difficulty, Math.random);
     used.current.add(q.id);
     return q;
   };
@@ -67,6 +71,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
   const s = useShuffled(q.id, q.choices ?? [], q.answer as number);
   const base = timeLimit(q.difficulty, q.prompt.length + (q.choices ?? []).join('').length, grade, time, !!q.figure), limit = base && Math.round(base * (1 + team.perks.time));
   const [left, setLeft] = useState(limit ?? 0);
+  const told = toldIn(q, story);
   const late = limit !== null && left <= 0;
   const live = !intro && !over && picked === null;
   const scene = world.battleScene;
@@ -252,7 +257,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
               <div className="question-text"><span className="question-rank">{difficultyLabel[q.difficulty]}</span>{isLost(q.id) && <span className="question-rank lost">{picked === s.answer ? '回來了' : '有東西消失了'}</span>}<p className="prompt">{q.prompt}</p></div>
               {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" onLoad={() => setDrawn(q.id)} />}
               <div inert={playing} className={s.choices.every(c => c.length <= 14) ? 'brief-options' : undefined}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>
-              {picked !== null && <p className="why" ref={why}>{q.explanation}</p>}
+              {picked !== null && <p className="why" ref={why}>{q.explanation}{told && <><br /><b>這件事，你在〈{told}〉裡讀過。</b></>}</p>}
             </div>
             {live && more && slid !== q.id && <p className="more" role="status">往下滑，還有選項</p>}
             <div className={picked === null ? 'skills' : 'skills next'}>

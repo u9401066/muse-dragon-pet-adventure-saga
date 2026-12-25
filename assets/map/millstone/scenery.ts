@@ -1,3 +1,4 @@
+import { vistas } from '../horizon/vista.ts';
 import { standKeys } from '../errands/stands.ts';
 import academy from './academy.webp';
 import candles from './candles.webp';
@@ -24,6 +25,10 @@ import tideline from './tideline.webp';
 import jetty from './jetty.webp';
 import jettyPlanks from './jetty-planks.webp';
 import camphor from './camphor.webp';
+import shale from '../horizon/shale.webp';
+import pine from '../horizon/pine.webp';
+import marble from '../horizon/marble.webp';
+import basalt from '../horizon/basalt.webp';
 import crag from './crag.webp';
 import cypress from './cypress.webp';
 import fernTree from './fern-tree.webp';
@@ -71,6 +76,7 @@ const files = {
   jetty,
   'jetty-planks': jettyPlanks,
   camphor,
+  shale, pine, marble, basalt,
   crag,
   cypress,
   'fern-tree': fernTree,
@@ -97,32 +103,47 @@ type Town = {
   trees: Art[];
   edges: Art[];
   rock?: Art;
+  ledges?: Art[];
   extras?: Art[];
 };
 
 const banks: Art[] = ['bank-a', 'bank-b', 'bank-c'];
 export const towns: Record<string, Town> = {
+  'east-bridge': {
+    houses: {}, trees: ['cypress', 'camphor', 'rain-tree'], rock: 'crag', ledges: ['marble'],
+    edges: ['fern', 'tea', 'reed'], extras: banks,
+  },
+  'chime-watch': {
+    houses: {}, trees: ['taiwania', 'cypress'], rock: 'crag', ledges: ['marble'], edges: ['fern', 'reed'],
+  },
+  'east-post': {
+    houses: {}, trees: ['taiwania', 'camphor', 'cypress'], rock: 'crag', ledges: ['marble'], edges: ['fern', 'tea'],
+  },
+  'turnback-reef': {
+    houses: {}, trees: ['fern-tree', 'camphor', 'rain-tree'], rock: 'crag', ledges: ['basalt','marble'],
+    edges: ['reed', 'fern'], extras: ['tideline'],
+  },
   millstone: {
     houses: { mill: 'mill', granary: 'granary', school: 'school', 'house-a': 'vacant', 'house-b': 'rose' },
-    trees: ['camphor', 'cypress', 'rain-tree', 'fern-tree'], rock: 'crag',
+    trees: ['camphor', 'cypress', 'rain-tree', 'fern-tree'], rock: 'crag', ledges: ['marble'],
     edges: ['lily', 'fern', 'tea', 'reed'], extras: [...banks, 'bridge', 'leopard-cat', 'night-heron', 'grain', 'logs'],
   },
   everlight: {
     houses: { tower: 'beacon', school: 'academy', 'shop-house': 'candles', 'herb-house': 'herbs' },
-    trees: ['cypress', 'camphor', 'rain-tree'], rock: 'crag', edges: ['tea', 'lily'], extras: ['pots'],
+    trees: ['cypress', 'camphor', 'rain-tree'], rock: 'crag', ledges: ['marble'], edges: ['tea', 'lily'], extras: ['pots'],
   },
   'three-lamps-harbor': {
     houses: { 'net-house': 'fisher', 'boat-shed': 'shipyard', inn: 'quayinn' },
-    trees: ['fern-tree', 'camphor', 'cypress'], rock: 'crag', edges: ['reed', 'fern'],
+    trees: ['fern-tree', 'camphor', 'cypress'], rock: 'crag', ledges: ['basalt','marble'], edges: ['reed', 'fern'],
     extras: ['jetty', 'jetty-planks', 'tideline', 'otter', 'rope'],
   },
   'silent-granary': {
     houses: Object.fromEntries([1,2,3,4,5,6].map(n => ['bin-' + n, 'stores' as const])),
-    trees: ['fir-snow'], rock: 'snow-rock', edges: ['reed'], extras: ['roots', 'logs'],
+    trees: ['fir-snow'], rock: 'snow-rock', ledges: ['shale','pine'], edges: ['reed'], extras: ['roots', 'logs'],
   },
   'thunder-cliff': {
     houses: { 'star-hut': 'dome', 'stone-house': 'cottage' },
-    trees: ['taiwania', 'fir-snow'], rock: 'snow-rock', edges: ['reed'], extras: ['logs'],
+    trees: ['taiwania', 'fir-snow'], rock: 'snow-rock', ledges: ['shale','pine'], edges: ['reed'], extras: ['logs'],
   },
   'sealed-library': {
     houses: { bindery: 'binder' }, trees: ['cypress', 'camphor', 'taiwania'],
@@ -136,7 +157,8 @@ export const towns: Record<string, Town> = {
 
 export function sceneryKeys(id: string): string[] {
   const t = towns[id];
-  const keys = t ? [...new Set([...Object.values(t.houses), ...t.trees, ...t.edges, ...(t.extras ?? []), ...(t.rock ? [t.rock] : [])])].map(k => 'town-' + k) : [];
+  const keys = t ? [...new Set([...Object.values(t.houses), ...t.trees, ...t.edges, ...(t.ledges ?? []), ...(t.extras ?? []), ...(t.rock ? [t.rock] : [])])].map(k => 'town-' + k) : [];
+  if (vistas[id]) keys.push('town-sky-' + id);
   return id === 'sealed-library' ? [...keys, ...standKeys] : keys;
 }
 const points: Partial<Record<Art, Partial<Sheet>>> = {
@@ -155,3 +177,4 @@ const points: Partial<Record<Art, Partial<Sheet>>> = {
 export const scenerySheets: Record<string, Sheet> = Object.fromEntries(
   Object.entries(files).map(([id, url]) => ['town-' + id, { url, ...points[id as Art] }])
 );
+for (const [id, [url]] of Object.entries(vistas)) scenerySheets['town-sky-' + id] = { url };

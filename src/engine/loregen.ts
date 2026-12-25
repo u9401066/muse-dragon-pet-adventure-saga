@@ -5,8 +5,8 @@
  */
 import { knowledge, UNSURE, type Card, type Chain, type Kind, type Knowledge, type LostCard } from '../content/knowledge.ts';
 import type { Question } from '../content/schema.ts';
-import { maker } from './gen.ts';
-import type { Make, Rng, Skill } from './mathgen-core.ts';
+import { maker, SEEDS } from './gen.ts';
+import type { Level, Make, Rng, Skill } from './mathgen-core.ts';
 
 type Sign = LostCard['signs'][number];
 
@@ -175,7 +175,29 @@ function loreOf(subject: 'science' | 'social') {
     const card = /-gen-lore(lost|if)-/.test(q.id) ? files.find((k) => q.id.startsWith(`${subject}-g${k.grade}-`))?.lost.cards.find((c) => q.explanation.endsWith(home(c))) : undefined;
     return card ? { ...q, unitId: card.unitId, curriculumCodes: card.codes } : q;
   };
+  /** 有路邊故事的卡：哪個技能會問到它，解析用哪一句收尾 */
+  const told = files.flatMap((k) => [
+    ...k.lost.cards.flatMap((c) => (c.story ? ['lorelost', 'loreif'].map((skill) => ({ grade: k.grade, skill, story: c.story!, end: home(c) })) : [])),
+    ...k.kinds.flatMap((x) => x.cards.flatMap((c) => (c.story ? [{ grade: k.grade as number, skill: x.id, story: c.story, end: c.tip }] : []))),
+  ]);
+  /** 這一題問的事，在哪一則路邊故事裡 */
+  const taleOf = (q: Question): string | undefined => { const [, g, skill] = /-g(\d)-gen-([a-z]+)-/.exec(q.id) ?? []; return told.find((t) => t.grade === Number(g) && t.skill === skill && q.explanation.endsWith(t.end))?.story; };
+  /** 讀過的故事會回來：從讀過的裡面隨意挑兩則，各備一題（docs/vanished.md） */
+  const recall = (grade: number, read: (story: string) => boolean, rnd: () => number): Question[] => {
+    const want = [...new Set(told.filter((t) => t.grade === grade && read(t.story)).map((t) => t.story))], out: Question[] = [];
+    for (let n = 0; n < 2 && want.length > 0; n++) {
+      const story = want.splice(Math.floor(rnd() * want.length), 1)[0]!;
+      const from = told.filter((t) => t.grade === grade && t.story === story);
+      for (let i = 0; i < 400; i++) {
+        const { skill } = from[i % from.length]!, levels = base.skills(grade).find((s) => s.id === skill)!.difficulties as Level[];
+        const q = base.question(grade, skill, levels[Math.floor(rnd() * levels.length)]!, Math.floor(rnd() * SEEDS));
+        if (taleOf(q) === story) { out.push(place(q)); break; }
+      }
+    }
+    return out;
+  };
   return {
+    taleOf, recall,
     skills: base.skills,
     question: (...args: Parameters<typeof base.question>): Question => place(base.question(...args)),
     byId: (id: string): Question | undefined => { const q = base.byId(id); return q && place(q); },

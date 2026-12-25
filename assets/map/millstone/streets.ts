@@ -24,12 +24,12 @@ const marks: Record<string, Mark[]> = {
 };
 
 export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | null,
-  north: number, textures: Phaser.Textures.TextureManager): HTMLCanvasElement {
+  north: number, textures: Phaser.Textures.TextureManager, side=0, scale=2): HTMLCanvasElement {
   const art = towns[zone.id];
   if (!art) return el;
   const g = el.getContext('2d')!, h = zone.rows.length, w = zone.rows[0]!.length;
   g.save();
-  g.setTransform(2, 0, 0, 2, 0, north * T * 2);
+  g.setTransform(scale, 0, 0, scale, side * T * scale, north * T * scale);
   let seed = 1729;
   const rand = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
   const at = (x: number, y: number) => zone.rows[y]?.[x] ?? '';
@@ -72,7 +72,7 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
     g.restore(); return el;
   }
 
-  fringe(g, zone, north, el.height / (2*T) - north - h, wash, stamp);
+  fringe(g, zone, north, Math.round(el.height / (scale*T)) - north - h, wash, stamp, side);
 
   // 讓巷道顏色隨地景變化。在泥路兩側加上細碎的礫石與淺溝，保留車轍。
   const snow=zone.ground==='snow', sea=zone.water==='sea';
@@ -124,7 +124,7 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
     wash(389,731,89,62,'#0e322ee0');
     stamp('bridge',8*T,15*T+2,112,.5);
   }
-  if (sea) {
+  if (zone.id === 'three-lamps-harbor') {
     // 棧橋有岔路。每一格都沿用原有 B 格，外圍才繪繫纜樁。
     for(let r=0;r<h;r++) for(let c=0;c<w;c++) if(at(c,r)==='B'){
       const x=c*T,y=r*T;

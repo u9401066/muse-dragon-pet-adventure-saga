@@ -1321,6 +1321,23 @@
 | `map/verge/snow.webp` | 高山雪瓦與冷杉石階 | 1254×1254 WebP | 361582 | `ef9ec761c61b6a1a7b4e4fbd5d33293c86a25b36d9113c9c542fbc6d46f3cf83` | ImageGen 原創，雙幅場景，ImageMagick 轉檔 |
 | `map/verge/vault.webp` | 地窖券頂與燈火石梯 | 1254×1254 WebP | 206132 | `a7c4062e46c9bf63fc8d2bc3d74a9770de2fe2a685ad10d92aca5b2edc504cc9` | ImageGen 原創，雙幅場景，ImageMagick 轉檔 |
 | `map/verge/wood.webp` | 蕨林石板瓦與庭院 | 1254×1254 WebP | 375640 | `49c4ff87763911538bcbd58fff564883cfd9f6c4bf67af161775304948b730eb` | ImageGen 原創，雙幅場景，ImageMagick 轉檔 |
+| `map/horizon/chime-watch.webp` | 風鈴哨塔遠景，高山草坡與風鈴 | 2172×354 WebP | 193512 | `f689b64124a5edfa58ad0aa9f03b9c2d0ffac566f582d4e186fb6f8a65b882cd` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/crossroads-inn.webp` | 岔路旅店遠景，大樟樹與岔路麥田 | 2172×354 WebP | 263128 | `b281af8dee0f8ba61671ca308b08e6397b558b0ffa91af7e2c37830161ce0447` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/east-bridge.webp` | 東橋遺址遠景，舊河床與斷橋 | 2172×354 WebP | 247610 | `4274582e9520b95fdd41c08e813e1c3a7d547b44bd146244c700239e6a38b479` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/east-post.webp` | 東境哨站遠景，山隘與哨站 | 2172×354 WebP | 207642 | `924ae9f8fe3d9bd7b90aee07e1c647f6401aeaef31f68a91dc1940f9a1db4671` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/everlight.webp` | 長明城遠景，環城牆與金燈 | 2172×354 WebP | 247942 | `13340219f0196b33035980722da4a2a1cc5fbfd09edc446d6ade355fa3dd5c3f` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/millstone.webp` | 石磨鎮遠景，溪谷梯田與水磨 | 2172×354 WebP | 248348 | `117353c1f66f98461dc5999e1c340f8f64121e15e0bc5a9fa9c301c2057a6de6` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/sealed-library.webp` | 封印書庫遠景，檜林瀑布與拱窗 | 2172×354 WebP | 239334 | `1061ebf02b832b3fbce70c0f2ea6b51fc3c039641d953bcf354775ca38fc49ca` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/silent-granary.webp` | 無聲穀窖遠景，積雪圓倉與冷杉 | 2172×354 WebP | 270172 | `fd1cdfbaddcf74fa3d0ae12c5cbec5ed986c343aa911ffe7a2dbc3f16823afa2` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/three-lamps-harbor.webp` | 三燈港遠景，清水斷崖與三座燈塔 | 2172×354 WebP | 217960 | `c0468b2d816890adce3ae3a7cc3efeaa3f13a6dcec7f1060ff66f3992b73d01e` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/thunder-cliff.webp` | 雷痕崖遠景，玉山群峰與星穹 | 2172×354 WebP | 190538 | `45f9e791974c9c745d9c036488630cdfc7a97e4945c89342b688b7cbbc4023d4` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/turnback-reef.webp` | 回頭礁遠景，潮池與海蝕拱門 | 2172×354 WebP | 232156 | `b15a7e16c69c376912f46f63b50188914b5b5d013a0590ff337984667dfb524d` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/shale.webp` | 積雪板岩與冰柱 | 348×193 WebP | 26266 | `18e96e1bcfb95b5d75eae5483e57c57b0e398f0c7b1953feb90f71a68dae3f21` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/pine.webp` | 玉山圓柏與碎石坡 | 348×193 WebP | 30968 | `12e3d3c7e1eac3150bb088022c980899c0a8e6d5cb21fd6ff0ce4b9dbdd42315` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/marble.webp` | 蕨根與大理岩壁 | 348×193 WebP | 33316 | `9d3275ce931d088147619027139af5f991077b0a3fd3a6e68f8a7271cf064311` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/basalt.webp` | 地衣與藤壺礁岩 | 348×193 WebP | 31072 | `4d06709609aa27c1e66eaaad80ee473eea4b55a6bb8d9a17d4bc9b0e575bd607` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `ref/town-horizons.jpg` | 城鎮遠景手機畫面，石磨鎮、三燈港、西岸與雷痕崖 | 1464×786 JPEG | 462383 | `67d25f009318cf52021c3f4caabb11d8f88dadf6a0ca3a5766482fce513ed2ec` | 本作試玩版截圖，供交班檢查 |
+| `ref/town-edges.jpg` | 石磨鎮西岸與三燈港南端更動前後 | 1488×798 JPEG | 356206 | `c1a2e8daf3f2baf6ecc7d0f13b64883b3e007846b2b67a7f8b8445388f5d4523` | 本作場景截圖，供交班檢查 |
 | `scenes/m3-black-white--d03.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 121732 | `c74fbfc2f274d117a2bb3ee20494a86bd03413ef71b4850797476dfa82737128` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。長凳底下抽出裂成六片的薄木板，幼龍趴著看（字只畫局部刻痕） |
 | `scenes/m3-black-white--f04.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 119658 | `a23fd7a0ba4ae571144fb0537feac597516f90ce39d863001e2ce9ce6052923a` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。學舍門口，鎮民排隊把白麥粒放進陶罐，波頓空著手站在貝嬸旁邊 |
 | `scenes/m3-black-white--g05.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 98712 | `c10dd06e92a3361e5d3bf2e3d87f0f87eb385cb08782658468840fbaab876660` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。葛羅兩手叉在胸前擋住學舍的門，回頭眨眼 |
@@ -2278,3 +2295,14 @@
 | `foes/lost-goose-blank.webp` | 雁歸驛・忘了送信的銅雁（失名） | 1024×1024 WebP | 141280 | `d468758c465fe8789913e9b23c8104143840c203fb3c57eb7b720ca515892052` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。青銅雁，一翼生綠鏽，一翼只剩墨線，腳上綁著信卷 |
 | `foes/lost-goose-charge.webp` | 雁歸驛・忘了送信的銅雁（蓄力） | 1024×1024 WebP | 145162 | `d5c97ca68024f730a6531fcbbeb948fca8d6fa3f4126f7dfcaf5b2d42f16a6e1` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。雙翼全張，銅羽豎起 |
 | `foes/lost-goose-restored.webp` | 雁歸驛・忘了送信的銅雁（復名） | 1024×1024 WebP | 138550 | `a9c55c1adf0c04012e99a8badae0bffbc368be553f5b450bd482db3ce4dd1a9f` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。展翅朝東，信卷不見了，只剩一截繩子 |
+| `foes/stele-turtle-blank.webp` | 雁歸驛・背錯碑的石龜（失名） | 1024×1024 WebP | 148098 | `ade6b6f2abe564c9f989a29035a4b2ff2f5a89ef0fdbd116f4e686c17f13bd5f` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。石龜背上立著直碑，碑面有一行只剩刮痕，後腳是墨線 |
+| `foes/stele-turtle-charge.webp` | 雁歸驛・背錯碑的石龜（蓄力） | 1024×1024 WebP | 149558 | `b5fb9bcd00e58d9827fa49a31451c58f0fff5f9c9e7ed6fc6d998495558683b0` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。四腳撐高，石碑向前傾 |
+| `foes/stele-turtle-restored.webp` | 雁歸驛・背錯碑的石龜（復名） | 1024×1024 WebP | 148182 | `6aa88400b5259704dbc4a57b0f8c9448ef6102625d3074b34b9d10dd5c5e078f` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。安穩趴著，碑面完整，一隻銅雁停在碑頂 |
+| `foes/ink-carp-blank.webp` | 雁歸驛・游出畫的墨鯉（失名） | 1024×1024 WebP | 138002 | `35fcc2e1138ccd6db0948dbfa9c05efb52f652dc528df7f0fa7278a516396c96` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。水墨鯉魚懸在半空，尾巴暈開成墨線，拖著一截捲軸 |
+| `foes/ink-carp-charge.webp` | 雁歸驛・游出畫的墨鯉（蓄力） | 1024×1024 WebP | 134154 | `dee8ba6ee9b6d8ce90315fda79f4a392d6d674cad8adfacd6dfaeebca918d3cc` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。身體彎成滿月，墨色濃到發亮 |
+| `foes/ink-carp-restored.webp` | 雁歸驛・游出畫的墨鯉（復名） | 1024×1024 WebP | 131578 | `7272c43b26404c1d6ffb0d09a3a87cb282d9a82f021a0aa498bd1aac7d8a5a36` | ImageGen 原創，ImageMagick 製版。中古奇幻手抄本寫實，朝左、透明、基線 y=1018。游回捲軸裡，眼睛點上了，水面有一圈漣漪 |
+| `opening/cover.webp` | 封面：三個人上路的背影 | 637×720 WebP | 152742 | `712899f4367ef8cf903190d0b2b09f251f5eb531d6bce372c3a56c2d2d0d02c6` | 由 `scenes/ch-g5-cliff-line--t01.webp` 裁切，暫用 |
+| `opening/names.webp` | 開場一：清晨的長明城 | 1002×642 WebP | 259092 | `124712ca812fbcd9be088e318dc098df2c26f215159ad3ff2ebfb0825006162c` | 由 `scenes/ch-g0-last-line--t00.webp` 裁切，暫用 |
+| `opening/page.webp` | 開場二、三：變白的書 | 1002×642 WebP | 148786 | `f7ea9889639a26fa1285f495dd0ae8b472b48650472ceae5956c6b914dfd7107` | 由 `scenes/ch-g0-last-line--a08.webp` 裁切，暫用 |
+| `opening/hatch.webp` | 開場四：剛破殼的幼龍 | 1002×642 WebP | 206922 | `ae50819993246c86c02d2df43c2d0ab00dfe7a3f0b5b6cb40490e2c8ca5b8442` | 由 `scenes/ch-g0-last-line--b03.webp` 裁切，暫用 |
+| `opening/road.webp` | 開場五：城門外的路 | 1002×642 WebP | 275338 | `6812a28955c41f337223b351d83157acca51d515ea49d214c0b77f0156da6c23` | 由 `scenes/ch-g0-last-line--b13.webp` 裁切，暫用 |

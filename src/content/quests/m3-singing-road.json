@@ -235,69 +235,82 @@
     "a01": {
       "type": "narration",
       "text": "雨停的第一天，整個路口都在滴水。屋簷滴，樹葉滴，灰馬的耳朵也滴。一半的客人天一亮就上路了，每個人出門以前，都先告訴哈洛自己要往哪裡去。",
+      "en": "The rain has stopped. Water falls from the roof. Water falls from the trees. Many guests leave early. They all tell Harold, \"I am going there.\"",
       "next": "a02"
     },
     "a02": {
       "type": "narration",
       "text": "馬廄裡，老信使坐在木桶上，口訣本攤開來晾著。哈洛也在，靴子剛上過油，外套穿了又脫，脫了又穿。他把大門的鑰匙交給佩拉，交了三次，每次又拿回來檢查一遍。",
+      "en": "The old courier dries his rhyme book. Harold is here, too. He puts on his coat. He takes it off. He puts it on again.",
       "next": "a03"
     },
     "a03": {
       "type": "line",
       "speaker": "harold",
       "text": "今天，我要去走那條路。走到里程石，再走回來。",
+      "en": "Today, I will walk on that road. I will go to the big stone. Then I will come back.",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "harold",
       "text": "小牌叫人進來問。人家真的進來問了，我總得答得出一點什麼。",
+      "en": "Our sign says, \"Come in and ask.\" And people do! So I need an answer for them.",
       "next": "a05"
     },
     "a05": {
       "type": "narration",
       "text": "門砰地推開，潔米和羅文衝進來，褲管全是泥。天亮以後，他們沿著老車轍，去看里程石上綁的紅布條，走到水邊就過不去了。「石頭不見了！」潔米喊。",
+      "en": "Bang! Jamie and Rowan run in. There is mud on their legs. \"The stone is gone!\" says Jamie.",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "girl",
       "text": "車轍泡在水裡。隔著水看過去，沒有石頭，只有一棵好大的樹！",
+      "en": "The old road is under water. I looked over the water. There was no stone. There was a very big tree!",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "girl",
       "text": "那棵樹，下雨以前還沒有！",
+      "en": "That tree was not there before the rain!",
       "next": "a08"
     },
     "a08": {
       "type": "line",
       "speaker": "dragon",
       "text": "石頭不會走路。樹有時候會。",
+      "en": "A stone cannot walk. A tree can, sometimes.",
       "next": "a09"
     },
     "a09": {
       "type": "line",
       "speaker": "old-courier",
       "text": "老車轍是晴天走的。下過大雨，要走林子邊上，那裡地高，水淹不到。",
+      "en": "The old road is for sunny days. After heavy rain, go by the forest. It is higher there. The water cannot get there.",
+      "listen": "forest",
       "next": "a10"
     },
     "a10": {
       "type": "line",
       "speaker": "sylvie",
       "text": "林子裡容易走丟。您記得怎麼走嗎？",
+      "en": "It is easy to get lost in a forest. Do you remember the way?",
       "next": "a11"
     },
     "a11": {
       "type": "line",
       "speaker": "old-courier",
       "text": "認方向有一首口訣，走路也有。第六條路這一首，我十六年沒念了。",
+      "en": "I have a rhyme for it. But this one is for road six. I last sang it sixteen years ago.",
       "next": "a12"
     },
     "a12": {
       "type": "narration",
       "text": "他把口訣本翻到最後。那兩頁從前黏在一起，誰也沒有發現。連下九天雨，紙吸飽了水氣，自己張開了。字淡得快要看不見，他把本子遞給你。",
+      "en": "He opens the last two pages. They were always closed. After all that rain, they are open. The words are very light. He gives you the book.",
       "next": "p01"
     },
     "p01": {
@@ -370,29 +383,35 @@
       "type": "line",
       "speaker": "girl",
       "text": "「步子不是我的」？那是誰的？",
+      "en": "\"The steps are not mine.\" Then whose steps are they?",
       "next": "a14"
     },
     "a14": {
       "type": "line",
       "speaker": "old-courier",
       "text": "我寫這個做什麼？……想不起來了。多恩有一本老札記，車夫也走過那條路，去問他。",
+      "en": "Why did I write that? I cannot remember. Go and ask Dorn. He has an old book. Cart men used that road, too.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
       "text": "多恩正拿抹布擦輪子。聽完你們的話，他從座位底下摸出一本厚厚的本子，四個角都磨圓了。封面上寫著：「車夫札記。走過的路，寫給沒走過的人。」",
+      "en": "Dorn is cleaning his wheels. He takes out a thick old book. It says, \"For the next cart man. This is the road I took.\"",
+      "listen": "wheels",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "sailor",
       "text": "一個傳一個，傳到我，是第七個。前面的人，我一個也沒見過。",
+      "en": "One man gave it to the next man. I am number seven. I never met the others.",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "sailor",
       "text": "你們要的那條路，有三個人寫過，三個人寫的都不一樣！",
+      "en": "Three men wrote about that road. And they are all different!",
       "next": "p02"
     },
     "p02": {
@@ -469,6 +488,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "第二個人是倒著走的！",
+      "en": "Man number two went the other way! He was coming home!",
       "next": "b05"
     },
     "b05": {
@@ -476,6 +496,7 @@
       "speaker": "sailor",
       "expr": "smile",
       "text": "十二年了！我還以為，他是左右不分！",
+      "en": "Twelve years! I thought he did not know left from right!",
       "next": "o01"
     },
     "o01": {
@@ -496,6 +517,7 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "石頭羊躲在草裡，不好找。分成兩隊走，兩隊都照歌唱。",
+      "en": "The stone sheep is in the grass. It is hard to find. Let us make two teams. Both teams sing the song.",
       "next": "b07"
     },
     "b07": {
@@ -503,34 +525,41 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "聽不見另一隊的歌，就站住不動，等我過去。",
+      "en": "You cannot hear the other team? Then stop. Do not move. I will come to you.",
       "next": "b07b"
     },
     "b07b": {
       "type": "line",
       "speaker": "sylvie",
       "text": "那條路會讓人忘記要去哪裡。一起唱、一起走，就不容易忘。",
+      "en": "That road makes people forget. So we sing together. We walk together. Then we will not forget.",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "harold",
       "text": "我跟幼龍一隊。我走一步，牠要走三步，這樣我就不會走太快。",
+      "en": "I will go with the dragon. I take one step. It takes three. So I will not walk too fast!",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
       "text": "老車轍走著走著，伸進一大片水裡，不見了。水邊站著一棵橡樹，腰彎得低低的，葉子快要碰到地。幼龍說，它在找帽子。",
+      "en": "The old road goes into the water. A big tree stands there. It bends down very low. The dragon says, \"It is looking for its hat.\"",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
       "text": "橡樹左邊的地高一點，長滿草和樹。風一吹，整片林子都在小聲說話，聽不清是樹葉還是人。這裡是低語林的邊上，眼睛常常看錯，耳朵比較老實。希爾薇說，沿著水邊，直直往前。",
+      "en": "The ground is higher here. There are many trees. They talk softly in the wind. Your eyes can be wrong here. Trust your ears.",
+      "listen": "ears",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "sylvie",
       "text": "羅文、潔米，請你們守著橡樹。那是起點，不能弄丟。",
+      "en": "Rowan, Jamie, please stay by this tree. We start here. We must not lose it.",
       "next": "t01"
     },
     "t01": {
@@ -552,11 +581,13 @@
     "c04": {
       "type": "narration",
       "text": "潔米抱著她的長桿，從橡樹開始，一段一段量過來。你把數目寫在手札上：幼龍停在 30 公尺的地方，希爾薇停在 90 公尺的地方。",
+      "en": "Jamie has her long stick. She measures the ground. You write it down. The dragon stopped at 30 meters. Sylvie stopped at 90 meters.",
       "next": "c05"
     },
     "c05": {
       "type": "narration",
       "text": "再來量腳印。四個腳印，歌剛好唱一句。希爾薇的四步，一共 3 公尺。幼龍的四步，一共 1 公尺。你把手札轉過來，讓大家都看得見。",
+      "en": "Now look at the footprints. Four steps are one line of the song. Sylvie's four steps are 3 meters. The dragon's four steps are 1 meter.",
       "next": "c06"
     },
     "c06": {
@@ -581,35 +612,42 @@
       "type": "line",
       "speaker": "harold",
       "text": "牠沒有少唱！我十根手指頭都用完了。你比比看他們的腳印。",
+      "en": "It sang all of it! I counted on my ten fingers. Look at their footprints.",
       "next": "c08"
     },
     "c07c": {
       "type": "line",
       "speaker": "girl",
       "text": "方向一樣，我拿長桿量，是一直線量過來的。你比比看腳印。",
+      "en": "They went the same way. I measured it. It was one straight line. Look at their footprints.",
       "next": "c08"
     },
     "c07a": {
       "type": "line",
       "speaker": "dragon",
       "text": "她的一步，是我的三步。我沒有偷懶，我只是比較短。",
+      "en": "One of her steps is three of my steps. I was not lazy. I am just short.",
+      "listen": "short",
       "next": "c08"
     },
     "c08": {
       "type": "line",
       "speaker": "sylvie",
       "text": "「一百二十步」要說清楚，是誰的一百二十步。",
+      "en": "\"One hundred and twenty steps.\" We must also say, whose steps?",
       "next": "c09"
     },
     "c09": {
       "type": "narration",
       "text": "你翻開口訣本，指著第三條給大家看：「歌是我唱的，步子不是我的。學錯了步子，就走錯地方。」",
+      "en": "You open the rhyme book. You show everyone rule three. \"The song is mine. The steps are not mine. Wrong steps, wrong place.\"",
       "next": "c10"
     },
     "c10": {
       "type": "line",
       "speaker": "harold",
       "text": "送信的是他，唱歌的也是他。那走路的還會是誰？",
+      "en": "He had the letters. He sang the song. So who did the walking?",
       "next": "c11"
     },
     "c11": {
@@ -634,12 +672,14 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "可是他寫著，步子不是他的。滿地爛泥，他會坐在哪裡唱歌？",
+      "en": "But he wrote, \"The steps are not mine.\" It was all mud. Where did he sit and sing?",
       "next": "c13"
     },
     "c12c": {
       "type": "line",
       "speaker": "sylvie",
       "text": "車夫有自己的札記。送信的人不坐車，他坐在哪裡唱歌？",
+      "en": "Cart men have their own book. The courier had no cart. So where did he sit and sing?",
       "next": "c13"
     },
     "c12a": {
@@ -647,6 +687,7 @@
       "speaker": "girl",
       "expr": "smile",
       "text": "對！下雨天，送信的人不下馬！",
+      "en": "Yes! In the rain, a courier stays on his horse!",
       "next": "c13"
     },
     "c13": {
@@ -654,23 +695,28 @@
       "speaker": "dragon",
       "expr": "excited",
       "text": "他坐在馬背上唱！走路的是馬！",
+      "en": "He sang on the horse! The horse did the walking!",
+      "listen": "horse",
       "next": "c14"
     },
     "c14": {
       "type": "line",
       "speaker": "harold",
       "text": "那匹馬現在就在馬廄裡，吃我的蘋果皮！",
+      "en": "That horse is in the stable right now. It is eating my apples!",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
       "text": "老信使聽完，張著嘴，半天沒有出聲。信使馬從他背後伸過頭來，往他的脖子噴了一口氣。",
+      "en": "The old courier opens his mouth. He says nothing. His horse puts its head over him. It blows on his neck.",
       "next": "d02"
     },
     "d02": {
       "type": "line",
       "speaker": "old-courier",
       "text": "對。路爛的時候，我不下馬。我在上面唱，牠在底下走。",
+      "en": "Yes. The road was bad. I did not get down. I sang up there. My horse walked.",
       "next": "d03"
     },
     "d03": {
@@ -678,12 +724,14 @@
       "speaker": "old-courier",
       "expr": "smile",
       "text": "我把自己都寫錯過，倒是沒有把牠寫錯。",
+      "en": "I wrote so many things wrong. But I got my horse right!",
       "next": "d04"
     },
     "d04": {
       "type": "line",
       "speaker": "sylvie",
       "text": "您願意再騎一次嗎？牠的步子，只有牠走得出來。",
+      "en": "Will you ride again? Only your horse can walk those steps.",
       "next": "d05"
     },
     "d05": {
@@ -705,6 +753,7 @@
     "d08": {
       "type": "narration",
       "text": "他們先在門口的石板上走一小圈。叩，叩，叩，叩。四隻腳輪流落下來，中間隔得一樣久，不趕，也不拖。大家都不說話，只聽那個聲音。",
+      "en": "First, they walk in a small circle. Knock, knock, knock, knock. The four feet come down, one by one. Not fast, not slow. Everyone listens.",
       "next": "d09"
     },
     "d09": {
@@ -729,12 +778,14 @@
       "type": "line",
       "speaker": "old-courier",
       "text": "太慢啦，馬走了九步，才唱完一句。本子上寫的是，一句四拍。",
+      "en": "That is too slow! The horse took nine steps for one line. My book says four.",
       "next": "d11"
     },
     "d10c": {
       "type": "line",
       "speaker": "old-courier",
       "text": "太快啦，馬才放下一隻腳，你就唱完了。本子上寫的是，一句四拍。",
+      "en": "That is too fast! One step, and you sang it all. My book says four.",
       "next": "d11"
     },
     "d10a": {
@@ -742,16 +793,19 @@
       "speaker": "old-courier",
       "expr": "smile",
       "text": "就是這樣。一句四拍，馬走四步，誰也不必等誰。",
+      "en": "That is it. One line, four steps. Nobody has to wait.",
       "next": "d11"
     },
     "d11": {
       "type": "narration",
       "text": "月亮，叩。下河，叩。洗她的，叩。銀梳，叩。幼龍的尾巴跟著打拍子，潔米的腳跟也動了。哈洛張大眼睛說：「這首歌，本來就是照著馬走路的樣子編的！」",
+      "en": "\"The moon goes down.\" Knock, knock. \"She washes her comb.\" Knock, knock. \"It is the horse's walk!\" says Harold.",
       "next": "d12"
     },
     "d12": {
       "type": "narration",
       "text": "潔米拿長桿量了量石板上的溼蹄印。馬走四步，一共 2 公尺，比幼龍的長，比希爾薇的短。她又量了一次，還是 2 公尺。",
+      "en": "Jamie measures the wet footprints. The horse takes four steps. That is 2 meters. She measures again. It is still 2 meters.",
       "next": "d13"
     },
     "d13": {
@@ -776,18 +830,21 @@
       "type": "line",
       "speaker": "girl",
       "text": "一句就有 2 公尺了，30 句怎麼會更短？是 30 個 2 公尺，60 公尺！",
+      "en": "One line is 2 meters. So thirty lines must be longer! It is 30 times 2. It is 60 meters!",
       "next": "d15"
     },
     "d14c": {
       "type": "line",
       "speaker": "girl",
       "text": "那是 30 加 2。唱一句走 2 公尺，30 句就是 30 個 2 公尺，60 公尺！",
+      "en": "You did 30 and 2. But every line is 2 meters. So it is 30 times 2. It is 60 meters!",
       "next": "d15"
     },
     "d14a": {
       "type": "line",
       "speaker": "girl",
       "text": "30 個 2 公尺，60 公尺！",
+      "en": "Thirty times 2 meters. It is 60 meters!",
       "next": "d15"
     },
     "d15": {
@@ -795,27 +852,33 @@
       "speaker": "dragon",
       "expr": "excited",
       "text": "30，60，90。石頭羊躲在我和希爾薇的中間！",
+      "en": "Thirty, sixty, ninety. The stone sheep is between me and Sylvie!",
       "next": "d16"
     },
     "d16": {
       "type": "narration",
       "text": "老信使騎著馬走在最前面，羅文牽著韁繩，哈洛跟在旁邊數拍子。你和希爾薇走在後頭。林子裡看不清楚人影，你們就聽著歌聲，一路跟著溼溼的蹄印走。",
+      "en": "The old courier rides in front. Rowan walks with the horse. Harold counts. You and Sylvie walk behind. You follow the song.",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
       "text": "到了歪橡樹底下，老信使從第一遍重新唱起。第十遍唱完，馬站住了。希爾薇撥開高高的草，裡面有一團白白的石頭，兩隻角，一張長臉，背上長滿青苔。石頭羊真的在這裡，不多一步，也不少一步。",
+      "en": "They start again at the low tree. They sing it ten times. The horse stops. Sylvie opens the tall grass. It is the stone sheep!",
+      "listen": "sheep",
       "next": "e01b"
     },
     "e01b": {
       "type": "line",
       "speaker": "harold",
       "text": "十六年沒有人來看你，你也不換個地方等！",
+      "en": "Nobody came to see you for sixteen years! And you still wait here!",
       "next": "e01c"
     },
     "e01c": {
       "type": "narration",
       "text": "左轉以後，水聲到了右手邊。你看不見水，霧把它蓋住了，只聽見嘩啦，嘩啦，一下近，一下遠。水聲一變大，大家就往左邊讓一步。五遍唱完，前面站著一棵劈成兩半的樹。",
+      "en": "You turn left. Now you hear water on your right. You sing five more times. Then you see a tree. It is in two parts.",
       "next": "e01d"
     },
     "e01d": {
@@ -840,76 +903,92 @@
       "type": "line",
       "speaker": "girl",
       "text": "那一半敲起來空空的，早就睡著了。你看另一半，枝頭上有綠綠的東西！",
+      "en": "Knock on that one. It sounds empty. It went to sleep long ago. Look at the other one. I see something green!",
       "next": "e01h"
     },
     "e01f": {
       "type": "line",
       "speaker": "girl",
       "text": "對！會長新芽的，才是醒的！",
+      "en": "Yes! New leaves! This one is awake!",
+      "listen": "leaves",
       "next": "e01h"
     },
     "e01h": {
       "type": "narration",
       "text": "你們從新芽底下走過去，向右彎。溪在這裡拐到別處去了，水聲越來越小。「再五遍，慢慢走。」老信使在馬背上唱得更大聲了。潔米瞇著眼睛往前找，前面卻只有一大團黑黑的影子。",
+      "en": "You walk under the green leaves. You turn right. The sound of water gets smaller. \"Five more times, slowly,\" sings the old courier. Jamie sees something big and dark.",
       "next": "e01i"
     },
     "e01i": {
       "type": "narration",
       "text": "最後的五遍，才唱了三遍，馬停下來，不肯再走。牠的耳朵往前豎著。前面的影子動了一下。",
+      "en": "You sing it three times. The horse stops. It will not go. Its ears are up. Something moves in front of you.",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
       "text": "路上橫著一棵大樹。一條一條的樹根從這邊鋪到那邊，蓋得密密的，連縫都塞滿了枯葉。樹幹上有一張長長的臉，半張臉是白的，連皺紋也沒有。枝頭沒有一片葉子。",
+      "en": "A very big tree is on the road. Its long feet are everywhere. It has a face. Half of the face is all white. It has no leaves.",
       "next": "e03"
     },
     "e03": {
       "type": "narration",
       "text": "「噓。」老樹人說，聲音很低，低得要貼近才聽得清楚。牠的嘴巴只動了一點點，怕吵到誰，「別唱。它才剛睡著。」",
+      "en": "\"Shh,\" says the old tree. It talks very, very softly. \"Do not sing. It just went to sleep.\"",
+      "listen": "sleep",
       "next": "e04"
     },
     "e04": {
       "type": "line",
       "speaker": "dragon",
       "text": "誰睡著了？",
+      "en": "Who is sleeping?",
       "next": "e05"
     },
     "e05": {
       "type": "narration",
       "text": "「路。」老樹人說，「十六年沒有車來，它累了，睡著了。前些天，有人提著燈來唱歌，差一點把它吵醒。外頭還在下雪，你們快回家。」",
+      "en": "\"The road,\" says the old tree. \"No carts came for sixteen years. It was tired. Now it is asleep. Go home.\"",
       "next": "e06"
     },
     "e06": {
       "type": "line",
       "speaker": "harold",
       "text": "雪早就化了！你看看腳邊，草都長這麼高了！",
+      "en": "The snow is gone! Look down! The grass is so tall now!",
       "next": "e07"
     },
     "e07": {
       "type": "narration",
       "text": "老樹人沒有看。牠把樹根又拉緊一點，蓋住最後一塊露出來的泥土。「輪子壓過去，會疼的。」牠說，「我替它蓋著，誰也別叫它。」",
+      "en": "The old tree does not look. It pulls its long feet closer. \"Wheels hurt it,\" it says. \"I cover it up. Do not wake it.\"",
       "next": "e07b"
     },
     "e07b": {
       "type": "narration",
       "text": "幼龍用最小的聲音，唱了一句「月亮下河」。樹根底下有什麼震了一下，枯葉滑開，露出一線溼溼的泥土。老樹人慌了，趕快又拉一條樹根過去，把那條縫塞住。",
+      "en": "The dragon sings one line, very softly. Something moves under the tree. You can see a little of the road. The old tree is afraid. It covers the road again.",
       "next": "e08"
     },
     "e08": {
       "type": "narration",
       "text": "哈洛本來還要再勸，忽然把嘴閉上了。他蹲下來，看著那些蓋得嚴嚴的樹根，看了好久，才伸手把一片滑下來的枯葉放回去。",
+      "en": "Harold wants to say more. Then he stops. He sits down and looks. One dry leaf falls. He puts it back.",
       "next": "e09"
     },
     "e09": {
       "type": "line",
       "speaker": "harold",
       "text": "我也是這樣。拿毯子包好，塞到床底下，以為這樣就沒事了。",
+      "en": "I did that, too. I put a blanket on the sign. I put it under my bed. I thought, \"Now it is safe.\"",
       "next": "e10"
     },
     "e10": {
       "type": "line",
       "speaker": "sylvie",
       "text": "牠不是要害人。牠忘了現在是春天。馬和大家都退後，站到我後面來。",
+      "en": "It does not want to hurt us. It forgot that it is spring. Everyone, stand behind me.",
       "next": "e11"
     },
     "e11": {
@@ -917,6 +996,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "牠的名字還剩一半，在樹皮上。你念，我守著。",
+      "en": "Half of its name is still there. You read. I will stand by you.",
       "next": "e12"
     },
     "e12": {
@@ -939,12 +1019,14 @@
     "f01": {
       "type": "narration",
       "text": "上一次來，這塊石頭上的字全白了，連你也念不出來。你蹲下去看。石頭裡面，有什麼正在往外浮，先是一橫，再來一橫，又一橫。筆畫一筆一筆黑起來了。",
+      "en": "Last time, there were no words on this stone. Now something comes up. One line. One more line. The words turn black!",
       "next": "f02"
     },
     "f02": {
       "type": "line",
       "speaker": "dragon",
       "text": "有人好好地走過它，它就想起來一點點。",
+      "en": "Someone walked here the right way. So the stone remembers a little.",
       "next": "p03"
     },
     "p03": {
@@ -1020,85 +1102,103 @@
     "f03": {
       "type": "narration",
       "text": "地名的那一格平平的，又滑又涼。你用手指來回摸了三遍。字要是被磨掉，總會留下一點凹痕。這裡什麼痕跡也沒有，跟從來沒有刻過一樣。",
+      "en": "One part is flat and cold. The name of the place was here. You touch it three times. There is nothing. It is like nobody ever wrote it.",
       "next": "f03b"
     },
     "f03b": {
       "type": "narration",
       "text": "哈洛要你從頭再念一次。你念到「有人問你餓不餓」，他把這一句又問了一遍，才從外套裡掏出一枝筆，在手背上記下來。",
+      "en": "Harold wants to hear it again. \"Someone will ask, are you hungry?\" you read. He takes out a pen. He writes it on his hand.",
+      "listen": "hungry",
       "next": "f04"
     },
     "f04": {
       "type": "line",
       "speaker": "harold",
       "text": "有人賣梨，有人問你餓不餓。那邊真的有一個地方，有好多人。",
+      "en": "Someone sells pears. Someone asks if you are hungry. So there is a real place! There are many people!",
       "next": "f04b"
     },
     "f04b": {
       "type": "line",
       "speaker": "girl",
       "text": "賣梨的，換馬的，煮飯的。那麼多人，怎麼一個也沒聽說過？",
+      "en": "They sell pears. They keep horses. They cook. So many people! Why did we never hear about them?",
       "next": "f04c"
     },
     "f04c": {
       "type": "line",
       "speaker": "sylvie",
       "text": "我們不記得，石頭替我們記得了一點。",
+      "en": "We do not remember them. But the stone remembers a little for us.",
       "next": "f05"
     },
     "f05": {
       "type": "narration",
       "text": "老信使請羅文扶他下馬。他一拐一拐走過去，把手掌貼在石頭上，閉起眼睛，從第一句念起。橡樹，石頭羊，水聲，裂開的樹，大石頭。念完五句，大家都等著他停下來。",
+      "en": "The old courier puts his hand on the stone. He closes his eyes. He says his rhyme. One, two, three, four, five. Everyone waits.",
       "next": "f06"
     },
     "f06": {
       "type": "line",
       "speaker": "old-courier",
       "text": "過了這裡，聞得到——",
+      "en": "Go past this stone, and you can smell...",
       "next": "f07"
     },
     "f07": {
       "type": "narration",
       "text": "他停住了。可是風沒有停。風從東南邊吹過來，翻過草坡，吹動馬的鬃毛。幼龍抬起頭，鼻子動了一下，又動了一下。",
+      "en": "He stops. But the wind does not stop. It comes from the southeast. The dragon looks up. Its nose moves.",
+      "listen": "wind",
       "next": "f08"
     },
     "f08": {
       "type": "line",
       "speaker": "dragon",
       "text": "河。",
+      "en": "A river.",
       "next": "f09"
     },
     "f09": {
       "type": "narration",
       "text": "老信使睜開眼睛。「過了這裡，聞得到河。」他把這幾個字念了三遍，一遍比一遍大聲。然後他打開口訣本，翻到走路的口訣，在空了十六年的最後一行，寫下一個字。",
+      "en": "The old courier opens his eyes. \"You can smell a river!\" He says it three times, louder and louder. He opens his book. He writes one word.",
+      "listen": "river",
       "next": "f10"
     },
     "f10": {
       "type": "line",
       "speaker": "old-courier",
       "text": "還沒完。聞到了河，後面應該還有。可是有這一個字，就夠我高興好久了。",
+      "en": "It is not done. There must be more after the river. But I have one word. I am so happy!",
       "next": "f11"
     },
     "f11": {
       "type": "narration",
       "text": "潔米踮起腳往前看。過了石頭，路的顏色還是很淡，彎過一片草坡。草坡後面露出一個屋頂，塌了一個角。",
+      "en": "Jamie looks past the stone. The road is still very light. It goes over a green hill. There is a roof behind it. One corner is broken.",
       "next": "f12"
     },
     "f12": {
       "type": "line",
       "speaker": "girl",
       "text": "那就是換馬亭？屋頂都塌了，沒有人修嗎？",
+      "en": "Is that the horse house? The roof is broken! Did nobody fix it?",
       "next": "f13"
     },
     "f13": {
       "type": "line",
       "speaker": "sylvie",
       "text": "今天只走到這裡。塌掉的房子不能隨便靠近，天黑以前，我們要回到旅店。",
+      "en": "We stop here today. A broken house is not safe. We must go back before dark.",
       "next": "f14"
     },
     "f14": {
       "type": "line",
       "speaker": "harold",
       "text": "回去以前，再幫我想一件事。",
+      "en": "Before we go, help me think about one thing.",
       "next": "f15"
     },
     "f15": {
@@ -1130,6 +1230,7 @@
     "g01": {
       "type": "narration",
       "text": "潔米把口袋裡的紅布條全掏出來。石頭羊的角上綁一條，裂開的樹兩個頭各綁一條，歪橡樹綁在最低的那根樹枝上。老樹人看著看著，也把一根樹枝伸到她面前。",
+      "en": "Jamie takes out her red cloths. One for the sheep. Two for the tree with two heads. One for the low tree. The old tree puts out its hand, too.",
       "next": "g02"
     },
     "g02": {
@@ -1137,39 +1238,46 @@
       "speaker": "girl",
       "expr": "smile",
       "text": "你又不是路標！……好啦，也給你一條。你要站好，別再亂走。",
+      "en": "You are not a signpost! OK, OK. One for you, too. Stand still. Do not walk around!",
       "next": "g03"
     },
     "g03": {
       "type": "line",
       "speaker": "dragon",
       "text": "站在這一條旁邊，就看得到下一條。眼睛也可以老實。",
+      "en": "Stand by this one. You can see the next one. Now we can trust our eyes, too.",
       "next": "r01"
     },
     "h01": {
       "type": "narration",
       "text": "潔米把長桿平放在地上，在 2 公尺的地方綁一條紅布。唱一句，走四步，第四步要剛好踩到紅布。希爾薇的步子得縮小，幼龍得用跳的，哈洛試到第三次就踩準了。",
+      "en": "Jamie ties a cloth at 2 meters. One line, four steps. Sylvie makes small steps. The dragon must jump! Harold gets it right on try three.",
       "next": "h01b"
     },
     "h01b": {
       "type": "narration",
       "text": "老信使再一句一句教大家唱。哈洛唱得太大聲，把鳥都唱飛了。羅文唱得太小聲，只有馬聽得見。老樹人記不住詞，就跟著踏拍子，咚，咚，咚，咚。",
+      "en": "The old courier teaches everyone the song. Harold sings too loudly. The birds fly away! Rowan sings too softly. Only the horse can hear him.",
       "next": "h02"
     },
     "h02": {
       "type": "line",
       "speaker": "old-courier",
       "text": "詞唱錯了沒關係。拍子要對，步子要學馬，這兩樣不能錯。",
+      "en": "You can get the words wrong. That is OK. But walk like the horse. And keep the time.",
       "next": "h03"
     },
     "h03": {
       "type": "line",
       "speaker": "girl",
       "text": "我教灰馬，灰馬會解繩結，一定也會數拍子！",
+      "en": "I will teach the gray horse. It can open knots. So it can count, too!",
       "next": "r01"
     },
     "r01": {
       "type": "narration",
       "text": "回去的時候，天色還亮。霧散了一些，看得見水面上漂著樹葉。老信使又坐上了馬，把口訣倒過來唱，先唱大石頭，再唱裂開的樹。唱到那裡，他忽然不說話，低頭看著你，等你來說。",
+      "en": "You go home. The old courier sings the rhyme from the end. He comes to the tree with two heads. He stops. He looks at you.",
       "next": "r02"
     },
     "r02": {
@@ -1190,17 +1298,20 @@
       "type": "line",
       "speaker": "dragon",
       "text": "「反話」回家的時候，左右都換邊了。向右彎，會走進林子深處。",
+      "en": "Remember the cart man? Going home, left and right change places. You will walk into the deep forest!",
       "next": "r04"
     },
     "r03a": {
       "type": "line",
       "speaker": "dragon",
       "text": "跟「反話」一樣！回家的時候，左右要換邊。",
+      "en": "Just like the cart man! Going home, left and right change places.",
       "next": "r04"
     },
     "r04": {
       "type": "narration",
       "text": "向左彎，水聲跑到左手邊來了。看見石頭羊，再向右轉。哈洛一路都在笑，說那位車夫要是還在，他一定要請人家喝一碗湯。",
+      "en": "You turn left. Now the water is on your left. You turn right at the sheep. \"I want to thank that cart man!\" says Harold.",
       "next": "t03"
     },
     "t03": {
@@ -1218,12 +1329,14 @@
     "i01": {
       "type": "narration",
       "text": "半夜，沒有號碼的那扇門底下，還透出一點燈光。哈洛趴在窗邊，看著東南邊。外面黑漆漆的，什麼也看不見。",
+      "en": "It is very late. There is still a light under Harold's door. He sits by the window. He looks southeast. He cannot see anything.",
       "next": "i02"
     },
     "i02": {
       "type": "line",
       "speaker": "harold",
       "text": "那麼好的一條路。屋頂塌了一個角，怎麼會沒有人去修呢？",
+      "en": "It was such a good road. The roof broke. Why did nobody come to fix it?",
       "next": "x01"
     },
     "x01": {

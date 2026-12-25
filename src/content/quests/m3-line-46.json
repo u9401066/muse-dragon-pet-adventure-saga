@@ -162,41 +162,50 @@
     "a02": {
       "type": "narration",
       "text": "天還沒亮，湯瑪已經坐在糧倉前的矮凳上。牆上那行炭字「湯瑪重算，七十六日」後面，多了一長排小圈圈，一圈是一天。圈圈排到第七十六個就停了，再過去是一大片空空的石牆。",
+      "en": "It is still dark. Thomas sits by the grain house. There are many little circles on the wall. One circle is one day. They stop at seventy-six.",
+      "listen": "circles",
       "next": "a04"
     },
     "a03": {
       "type": "narration",
       "text": "天還沒亮，湯瑪已經坐在糧倉前的矮凳上。牆上的「七十六」早就乾了，後面卻多了一長排炭畫的小圈圈，一圈是一天。圈圈排到第七十六個就停了，再過去是一大片空空的石牆。",
+      "en": "It is still dark. Thomas sits by the grain house. There are many little circles on the wall. One circle is one day. They stop at seventy-six.",
+      "listen": "circles",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "thomas",
       "text": "第七十六個圈，是一月二十七日。昨晚我躺在床上，一直想著下一個圈。",
+      "en": "Number seventy-six is January twenty-seventh. I lay in bed last night. I thought about the next circle.",
       "next": "a04a"
     },
     "a04a": {
       "type": "line",
       "speaker": "thomas",
       "text": "十二月三日，我給葛蘭大人寫第二封信。那時候，我就已經算到那一天了。",
+      "en": "My second letter to Lord Glenn was on December third. I already knew about that day.",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "thomas",
       "text": "那天，雪還堆得跟門閂一樣高。要等到雪融，還得再過一個多月。",
+      "en": "That day, the snow was very, very deep. Spring was more than a month away.",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "sylvie",
       "text": "一個多月，倉裡卻沒有麥子了。後來大家吃什麼？",
+      "en": "More than a month! But there was no wheat. What did people eat?",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "thomas",
       "text": "我想了一夜，只想起一半。",
+      "en": "I thought about it all night. I only remember half.",
       "next": "t00"
     },
     "t00": {
@@ -219,51 +228,62 @@
       "type": "line",
       "speaker": "thomas",
       "text": "可是麥子是從哪裡來的？我去問人，人人都唱歌給我聽。",
+      "en": "But where did the wheat come from? I asked everyone. They only sang me a song.",
       "next": "a08"
     },
     "a08": {
       "type": "narration",
       "text": "街上傳來跺腳聲。咚，咚，咚，連水桶裡的水都跟著抖。一群人正在唱歌，前面幾句還有高有低，唱到這一句，忽然全都整齊起來：「衡塔送麥，百車進了鎮！」",
+      "en": "Boom, boom, boom! People are singing in the street. They all stamp their feet. \"One hundred carts came to town!\"",
       "next": "a09"
     },
     "a09": {
       "type": "line",
       "speaker": "thomas",
       "text": "一百車！我是守倉的人，怎麼連一車也不記得？",
+      "en": "One hundred carts! I kept the grain house. Why do I not remember one?",
+      "listen": "carts",
       "next": "a10"
     },
     "a10": {
       "type": "line",
       "speaker": "dragon",
       "text": "忘記一車，可以。忘記一百車，很難。",
+      "en": "You can forget one cart. It is hard to forget one hundred.",
       "next": "a11"
     },
     "a11": {
       "type": "line",
       "speaker": "sylvie",
       "text": "去聽聽吧。打拍子的那一位，胸前掛著鎮長的銅鍊。",
+      "en": "Let us go and listen. Look at that tall man. He wears the mayor's chain.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
       "text": "路邊擺著幾箱蘋果和蕪菁，有人秤，有人挑。帶頭唱歌的老人又高又瘦，灰鬍子修得很整齊，深藍色的罩袍洗得有點發白。他左手打拍子，右手一直插在口袋裡。",
+      "en": "There are apples on the street. A tall old man leads the song. He has a blue robe. His left hand keeps time. His right hand stays in his pocket.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "ruben",
       "text": "咳，咳。歡迎，補頁人。我是鎮長波頓。來，唱到「百車」，請用力跺腳。",
+      "en": "Ahem. Welcome! I am Mayor Boton. Listen for \"one hundred carts.\" Then stamp your feet!",
+      "listen": "feet",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "dragon",
       "text": "我跺了。麥子沒有來。",
+      "en": "I stamped. No wheat came.",
       "next": "b04"
     },
     "b04": {
       "type": "narration",
       "text": "圍著的人都笑了，有個孩子笑得蘋果滾了一地。木柱上釘著一張歌單，歌詞抄得很漂亮。可是空白的地方擠滿了別人添上去的話，有的大，有的小，各寫各的。",
+      "en": "Everyone laughs. The words of the song are on the post. Many people wrote on the paper. Some words are big. Some are small.",
       "next": "p01"
     },
     "p01": {
@@ -344,92 +364,109 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "鎮長，那年冬天，您親眼看見車隊了嗎？",
+      "en": "Mayor, did you see the carts that winter?",
       "next": "b06"
     },
     "b06": {
       "type": "narration",
       "text": "波頓的左手停在半空，拍子少了一拍。他沒有馬上回答。右手在口袋裡動了動，好像正捏著一樣很小的東西。",
+      "en": "Boton's left hand stops. He does not answer. His right hand moves in his pocket. He is holding something very small.",
       "next": "b07"
     },
     "b07": {
       "type": "line",
       "speaker": "ruben",
       "text": "咳。雪那麼大，誰會出門？可是到了春天，倉裡還有麥子。你說，是誰送的？",
+      "en": "Ahem. The snow was so deep. Who could go out? But in spring, we still had wheat. So who sent it?",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "dragon",
       "text": "不知道的時候，可以說不知道。",
+      "en": "If you do not know, say so. That is OK.",
       "next": "b09"
     },
     "b09": {
       "type": "narration",
       "text": "後面有人「噗」的一聲笑出來，又趕快摀住嘴巴。波頓轉過身，把歌單捲起來的邊角壓平。他一放手，紙又捲回去了。他再壓一次，紙再捲一次。",
+      "en": "Someone laughs. Boton turns around. He pushes the paper flat. It rolls up. He pushes it, and it rolls up again!",
       "next": "b10"
     },
     "b10": {
       "type": "line",
       "speaker": "ruben",
       "text": "……貝嬸和皮匠最清楚。他們就在糧倉前面，去問他們吧。",
+      "en": "Beth and the cobbler know best. They are by the grain house. Go and ask them.",
       "next": "b11"
     },
     "b11": {
       "type": "line",
       "speaker": "ruben",
       "text": "咳。問完了，不必來告訴我。",
+      "en": "Ahem. You do not need to tell me the answer.",
       "next": "h01"
     },
     "h01": {
       "type": "narration",
       "text": "糧倉前的空地上，一位老婦人抱著一籃羽毛，正在和補靴子的老人說話。她的圓臉紅通通的，袖子上黏著三根鵝毛。老人的眉毛又長又亂，手上的針一直沒有停。",
+      "en": "An old woman has a basket of feathers. An old man fixes a boot. They are talking. His needle never stops.",
       "next": "h02"
     },
     "h02": {
       "type": "line",
       "speaker": "elder",
       "text": "車隊？皮匠看見的呀。他跟我說得清清楚楚，從西邊來的。",
+      "en": "The carts? The cobbler saw them! He told me. They came from the west.",
+      "listen": "west",
       "next": "h03"
     },
     "h03": {
       "type": "line",
       "speaker": "old-courier",
       "text": "我哪有看見？是妳跟我說的。妳說從東邊來。",
+      "en": "I did not see them! You told me. You said they came from the east.",
       "next": "h04"
     },
     "h04": {
       "type": "line",
       "speaker": "elder",
       "text": "我說的？那天晚上，我睡得跟石頭一樣！",
+      "en": "I said that? I was asleep that night!",
       "next": "h05"
     },
     "h05": {
       "type": "narration",
       "text": "兩個人你看我，我看你。針停在半空中。籃子裡飄起一根羽毛，在他們中間轉了兩圈，才慢慢落下來。",
+      "en": "They look at each other. The needle stops. A white feather goes up. It turns around two times. It comes down slowly.",
       "next": "h06"
     },
     "h06": {
       "type": "line",
       "speaker": "dragon",
       "text": "你聽她說，她聽你說。那第一個說的，是誰？",
+      "en": "You heard it from her. She heard it from you. So who said it first?",
       "next": "h07"
     },
     "h07": {
       "type": "line",
       "speaker": "old-courier",
       "text": "……我叫柯提。做靴子五十年，沒有縫錯過一針。話倒是傳錯過幾句。",
+      "en": "I am the cobbler. I made boots for fifty years. The boots were never wrong. My stories were, sometimes.",
       "next": "h08"
     },
     "h08": {
       "type": "line",
       "speaker": "sylvie",
       "text": "那麼，這首歌是誰寫的？",
+      "en": "So who wrote this song?",
       "next": "h09"
     },
     "h09": {
       "type": "line",
       "speaker": "elder",
       "text": "這個我知道！因為裡頭有一句，是我加的。",
+      "en": "I know that one! I wrote one line of it.",
       "next": "t03"
     },
     "t03": {
@@ -452,29 +489,35 @@
       "type": "line",
       "speaker": "old-courier",
       "text": "要找真的，就去問磨坊的門柱。麥子運出去，它一天刻一行。",
+      "en": "You want the truth? Ask the post at the mill. It has one line for every day.",
       "next": "h11"
     },
     "h11": {
       "type": "line",
       "speaker": "old-courier",
       "text": "柱子有一樣好處：它不聽別人說。",
+      "en": "The post is good. It does not listen to other people.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
       "text": "石牛跪在磨坊前面，角上還掛著麥稈。門柱是一整根老橡木，比希爾薇還高。刻痕從最上面開始，一行接著一行，排得比書上的字還整齊。",
+      "en": "The stone ox sits by the mill. The door post is taller than Sylvie. There are many lines cut in it. They are very neat.",
       "next": "c02"
     },
     "c02": {
       "type": "line",
       "speaker": "rose",
       "text": "這是我奶奶刻的。那天運出去幾袋，她就刻幾道，一天也沒有漏。",
+      "en": "My grandmother cut these lines. One line was one bag. She did it every day.",
+      "listen": "bag",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "sylvie",
       "text": "從最上面開始。我用手指著，你來念，誰也別跳行。",
+      "en": "Start at the top. I will point. You read. Do not miss a line.",
       "next": "p02"
     },
     "p02": {
@@ -554,172 +597,204 @@
     "c04": {
       "type": "narration",
       "text": "一百五十五袋。蘿絲扳著手指頭跟著算，算完了，又把門柱從頭數了一遍。四十五行，一行也沒有少，一行也沒有多。",
+      "en": "One hundred and fifty-five bags. Rose counts on her fingers. She counts the post again. Forty-five lines. No more, no less.",
       "next": "c03a"
     },
     "c03a": {
       "type": "line",
       "speaker": "rose",
       "text": "葛蘭大人來的那天，奶奶刻了一匹馬。牆上的一百二十日，就是那天寫的。",
+      "en": "Lord Glenn came that day. Grandmother cut a horse. He wrote on our wall the same day.",
       "next": "c03b"
     },
     "c03b": {
       "type": "line",
       "speaker": "rose",
       "text": "第十一行那天，北邊雪崩。逃來的人，好多都睡在我們磨坊裡。",
+      "en": "On line eleven, the mountain snow came down in the north. Many people ran here. They slept in our mill.",
       "next": "c04a"
     },
     "c04a": {
       "type": "line",
       "speaker": "sylvie",
       "text": "第四十五行，是十二月二十七日。一天吃五袋，還能吃三十一天。",
+      "en": "Line forty-five is December twenty-seventh. Five bags a day. That is thirty-one more days.",
       "next": "c04b"
     },
     "c04b": {
       "type": "line",
       "speaker": "dragon",
       "text": "四十五加三十一，七十六。剛好是湯瑪畫的最後一個圈。",
+      "en": "Forty-five and thirty-one. Seventy-six! That is Thomas's last circle.",
       "next": "c04c"
     },
     "c04c": {
       "type": "narration",
       "text": "你們一起往下看。底下的木頭空空的，和糧倉那面石牆一樣，什麼也沒有寫。有一隻瓢蟲在上面爬，爬得很快，因為沒有刻痕擋住牠的路。",
+      "en": "You all look down the post. There is nothing more. It is as empty as the wall. A little red bug walks over it.",
       "next": "c05"
     },
     "c05": {
       "type": "line",
       "speaker": "rose",
       "text": "那年我問過奶奶，怎麼不刻了。她說，刀鈍了。",
+      "en": "I asked Grandmother about it. \"Why did you stop?\" She said, \"My knife is not sharp now.\"",
+      "listen": "sharp",
       "next": "c06"
     },
     "c06": {
       "type": "line",
       "speaker": "dragon",
       "text": "刀鈍了，可以磨。這裡是磨坊。",
+      "en": "You can make a knife sharp. This is a mill!",
       "next": "c07"
     },
     "c07": {
       "type": "narration",
       "text": "「刀鈍了」這三個字，蘿絲信了十六年。她看看石牛，又看看自己的手，不知道該怎麼接話。她摸摸門柱上最亮的那塊木頭，再抬頭看看磨坊小小的閣樓窗。",
+      "en": "Rose believed that for sixteen years. She looks at her hands. She does not know what to say. Then she looks up at a little window.",
       "next": "c08"
     },
     "c08": {
       "type": "line",
       "speaker": "rose",
       "text": "奶奶有一只帳箱，本來放在閣樓。跟我來，從側門進去。",
+      "en": "Grandmother had a box. It was at the top of the mill. Come with me.",
       "next": "c09"
     },
     "c09": {
       "type": "line",
       "speaker": "rose",
       "text": "我爹在裡面。他要是說什麼「不算」，你們聽聽就好。",
+      "en": "My dad is inside. He always says, \"That does not count.\" Do not worry about it.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
       "text": "磨坊裡有一股乾乾的麥香。大磨盤旁邊坐著一個老人，肩膀很寬，頭頂光光的，兩撇白鬍子往上翹，像兩把小刷子。他用兩根指頭搓了搓新磨的麵粉，湊到鼻子前面聞一聞。",
+      "en": "It smells good in the mill. An old man sits by the big stone. He has a white moustache. He smells the new flour.",
       "next": "d02"
     },
     "d02": {
       "type": "line",
       "speaker": "shipwright",
       "text": "這不算麵粉。石牛磨的，只能算碎麥子。",
+      "en": "This is not flour. The ox made it. It does not count.",
       "next": "d03"
     },
     "d03": {
       "type": "line",
       "speaker": "rose",
       "text": "爹，你早上吃了三塊餅。",
+      "en": "Dad, you ate three of those cakes this morning.",
       "next": "d04"
     },
     "d04": {
       "type": "line",
       "speaker": "shipwright",
       "text": "那不算吃。那是替你試味道。",
+      "en": "That was not eating. I was helping you.",
       "next": "d04a"
     },
     "d04a": {
       "type": "narration",
       "text": "你抬頭看見大樑上刻著幾行字，又大又圓：\n「借秤，還秤。\n借麥，還麥。\n借了一把火，\n還來一碗湯。」\n葛羅哼了一聲。「我娘刻的。她什麼都要刻。」",
+      "en": "There are big, round words up high. \"Take some wheat. Give it back.\" \"My mother cut that,\" says Garo. \"She cut words on everything.\"",
       "next": "d05"
     },
     "d05": {
       "type": "line",
       "speaker": "sylvie",
       "text": "葛羅師傅，那年第四十六天以後，大家吃的是什麼？",
+      "en": "Garo, what did you eat after day forty-six?",
       "next": "d06"
     },
     "d06": {
       "type": "line",
       "speaker": "shipwright",
       "text": "衡塔送來的麥子啊。歌裡不是唱了嗎？",
+      "en": "Wheat from Lord Glenn! It is in the song!",
       "next": "d07"
     },
     "d07": {
       "type": "line",
       "speaker": "dragon",
       "text": "你看見車子了？",
+      "en": "Did you see the carts?",
       "next": "d08"
     },
     "d08": {
       "type": "narration",
       "text": "葛羅的鬍子動了動，沒有聲音。他看著停住的磨盤，好像在等它先說話。窗外的水車滴著水，滴答，滴答。再開口的時候，他的聲音小了一半。",
+      "en": "Garo's moustache moves. There is no sound. He looks at the big stone. Then he talks again. Now his voice is very small.",
       "next": "d09"
     },
     "d09": {
       "type": "line",
       "speaker": "shipwright",
       "text": "帳是我娘管的。每天晚上，我都問她，倉裡還剩多少。",
+      "en": "My mother kept the numbers. I asked her every night, \"How much is left?\"",
       "next": "d10"
     },
     "d10": {
       "type": "line",
       "speaker": "shipwright",
       "text": "她每次都說同一句話：「夠明天的。」",
+      "en": "She always said the same thing. \"Enough for tomorrow.\"",
+      "listen": "tomorrow",
       "next": "d11"
     },
     "d11": {
       "type": "line",
       "speaker": "shipwright",
       "text": "我問了六十幾個晚上，她就答了六十幾次，一次也沒有多說。",
+      "en": "I asked for more than sixty nights. She always said that. She never said more.",
       "next": "d12"
     },
     "d12": {
       "type": "line",
       "speaker": "rose",
       "text": "真正的數目，她一定記在帳箱裡了。箱子呢？",
+      "en": "The real numbers must be in her box. Where is it?",
       "next": "d13"
     },
     "d13": {
       "type": "narration",
       "text": "老人把左邊的袖子拉給你們看。上面有三塊補丁，一塊灰的，一塊綠的，一塊是花的。「這三口，都是它咬的。」牆角的麻袋底下，傳出喀、喀的聲音。",
+      "en": "The old man shows you his arm. There are three holes in his shirt. \"The box did this,\" he says. Something goes snap, snap in the corner.",
       "next": "d14"
     },
     "d14": {
       "type": "line",
       "speaker": "shipwright",
       "text": "石牛撞門那天，它從閣樓震下來了。我拿麻袋蓋著，好幾天沒敢往那邊走。",
+      "en": "The ox shook the mill that day. The box fell down. I put a bag over it. I do not go near it!",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
       "text": "葛羅要大家退到門邊，自己拿一支長長的木耙，把麻袋勾開。底下是一只包著鐵邊的木箱，蓋子一開一合。箱子半邊是舊木頭，半邊白得像沒寫過字的羊皮紙。",
+      "en": "\"Everyone, stand by the door,\" says Garo. He pulls the bag away. It is an old box. It opens and closes. Half of it is all white.",
       "next": "e02"
     },
     "e02": {
       "type": "line",
       "speaker": "shipwright",
       "text": "娘，是我，葛羅。我是磨坊的人。",
+      "en": "Mom, it is me, Garo. I am from the mill.",
       "next": "e03"
     },
     "e03": {
       "type": "narration",
       "text": "箱子停住了。磨坊裡靜得聽得見灰塵落下來。葛羅往前走了半步。喀！箱子跳起來，他也跳起來，跳得比箱子還高。落地的時候，他的鞋尖少了一小塊皮。",
+      "en": "The box stops. Garo takes a small step. Snap! Garo jumps high! Now there is a hole in his shoe.",
       "next": "e04"
     },
     "e04": {
       "type": "line",
       "speaker": "dragon",
       "text": "牠聽見「磨坊的人」，停了一下。牠還記得一點點。",
+      "en": "It heard \"the mill.\" It stopped. It still remembers a little.",
       "next": "e05"
     },
     "e05": {
@@ -727,6 +802,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "牠答應過誰一件事，卻忘了那個人是誰。別怕。你念，我守著。",
+      "en": "It made a promise. But it forgot who asked. Do not be afraid. You read. I will stand by you.",
       "next": "e06"
     },
     "e06": {
@@ -737,23 +813,28 @@
     "e07": {
       "type": "narration",
       "text": "鑰匙原來一直掛在鎖頭旁邊，柄上纏著一圈舊圍裙布。木箱自己轉了半圈，把掛著鑰匙的那一面，對著蘿絲。",
+      "en": "The key was always on the box. The box turns around. Now Rose can take the key.",
+      "listen": "key",
       "next": "e08"
     },
     "e08": {
       "type": "line",
       "speaker": "shipwright",
       "text": "它怎麼不給我？",
+      "en": "Why did it not give it to me?",
       "next": "e09"
     },
     "e09": {
       "type": "line",
       "speaker": "rose",
       "text": "你剛才沒有說「請」。",
+      "en": "You did not say please.",
       "next": "e10"
     },
     "e10": {
       "type": "narration",
       "text": "箱子裡沒有金幣，只有一把小刀，和一本手掌大的小簿子。蘿絲把小刀拿到窗邊看，刀口亮亮的，一點也不鈍。她翻開簿子，字又大又圓，好像寫的人怕別人看不清楚。",
+      "en": "There is no gold in the box. There is a small knife and a little book. The knife is very sharp! Rose opens the book.",
       "next": "p03"
     },
     "p03": {
@@ -859,6 +940,7 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "把那年冬天排一遍吧。要是真有一百車，總會有它的位置。",
+      "en": "Let us put that winter in order. Were there one hundred carts? Then we must find a place for them.",
       "next": "o01"
     },
     "o01": {
@@ -879,12 +961,14 @@
       "type": "line",
       "speaker": "dragon",
       "text": "沒有位置。一車也放不進去。",
+      "en": "There is no place. Not for one cart!",
       "next": "e13"
     },
     "e13": {
       "type": "line",
       "speaker": "rose",
       "text": "奶奶說，只給磨坊的人看。可是她想不通的事，總得有人幫她想。",
+      "en": "This book was only for the mill. But Grandmother had a question. Someone must help her.",
       "next": "e14"
     },
     "e14": {
@@ -916,68 +1000,82 @@
     "f01": {
       "type": "narration",
       "text": "蘿絲站在蘋果箱旁邊，替你把簿子拿高。你一頁一頁念，跺腳聲一點一點少了。念到「還剩二十一袋」，有個人的腳還抬在半空，不知道該不該放下來。",
+      "en": "Rose holds up the little book. You read it to everyone. The feet stop, one by one. One man still has his foot in the air!",
       "next": "f02"
     },
     "f02": {
       "type": "line",
       "speaker": "ruben",
       "text": "咳。……那，這首歌怎麼辦？",
+      "en": "Ahem. So what do we do with this song?",
       "next": "f03"
     },
     "f03": {
       "type": "line",
       "speaker": "boy",
       "text": "改一改就好啦！「百車」改成「兩袋」，跺兩下，腳也比較不痛！",
+      "en": "Change it! Do not say \"one hundred carts.\" Say \"two bags.\" Then we only stamp two times. My feet will be happy!",
       "next": "f04"
     },
     "f04": {
       "type": "narration",
       "text": "大家笑了，你一句我一句，說起那年冬天的湯。「奇怪，我家的鍋子從來沒有空過。」「我家也是。」說著說著，好幾個人忽然臉紅，一個接一個，都說家裡還有事。",
+      "en": "Everyone laughs. \"My pot always had soup that winter.\" \"Mine, too!\" Then their faces turn red. They all go home very fast.",
       "next": "f05"
     },
     "f05": {
       "type": "line",
       "speaker": "dragon",
       "text": "他們的耳朵，怎麼都紅了？",
+      "en": "Why are their ears so red?",
+      "listen": "red",
       "next": "f06"
     },
     "f06": {
       "type": "narration",
       "text": "人散了，只剩波頓站在歌單前面。他拿出一截木炭，在手裡轉了好幾圈，在最下面添了一行：「有人問，那一百車，是誰看見的。」寫完，他把「請不要在上面亂寫字」輕輕劃掉了。",
+      "en": "Only Boton is still here. He takes a piece of charcoal. He writes on the paper. \"One hundred carts? Who saw them?\"",
       "next": "f07"
     },
     "f07": {
       "type": "line",
       "speaker": "boy",
       "text": "鎮長也亂寫字了！",
+      "en": "The mayor wrote on it, too!",
       "next": "f08"
     },
     "f08": {
       "type": "line",
       "speaker": "ruben",
       "text": "咳。……這叫作補充。",
+      "en": "Ahem. I only helped a little.",
       "next": "t02"
     },
     "g01": {
       "type": "narration",
       "text": "湯瑪在褲子上擦了擦手，才肯坐下。兩個老人擠一張板凳，誰也不看誰。你念到「湯瑪算過，麥子今天就該吃完」，他忽然坐直了。",
+      "en": "Thomas cleans his hands. He sits down next to Garo. They do not look at each other. You read about day seventy-six. Thomas sits up.",
       "next": "g02"
     },
     "g02": {
       "type": "line",
       "speaker": "thomas",
       "text": "她知道？我以為那年冬天，只有我一個人在數日子。",
+      "en": "She knew? I thought I was the only one counting.",
       "next": "g03"
     },
     "g03": {
       "type": "line",
       "speaker": "rose",
       "text": "她也在數。她提著燈進去，就是想看看，你算的那一天到了沒有。",
+      "en": "She counted, too. She took a lamp and went inside. She wanted to see if you were right.",
+      "listen": "lamp",
       "next": "g04"
     },
     "g04": {
       "type": "narration",
       "text": "湯瑪把手輕輕放在箱蓋上。葛羅趕快縮回自己的腳。木箱動了一下，沒有咬人，還把蓋子掀得更高，好讓他看清楚那一行字。",
+      "en": "Thomas puts his hand on the box. Garo moves his foot away. The box does not bite. It opens more. Now Thomas can see the words.",
       "next": "g05"
     },
     "g05": {
@@ -985,35 +1083,41 @@
       "speaker": "rose",
       "expr": "gentle",
       "text": "看吧。從今天起，你也是磨坊的人。",
+      "en": "Look at it. Now you are from the mill, too.",
       "next": "g06"
     },
     "g06": {
       "type": "line",
       "speaker": "thomas",
       "text": "我沒有算錯，是大家後來吃得少了。少吃的那些，是誰讓出來的？",
+      "en": "I was not wrong. People ate less. So who gave up their food?",
       "next": "g07"
     },
     "g07": {
       "type": "line",
       "speaker": "shipwright",
       "text": "別看我。那年冬天，我家鍋子裡只有蕪菁。",
+      "en": "Do not look at me. We only had turnips that winter.",
       "next": "g08"
     },
     "g08": {
       "type": "line",
       "speaker": "dragon",
       "text": "還有呢？",
+      "en": "And what else?",
       "next": "g09"
     },
     "g09": {
       "type": "line",
       "speaker": "shipwright",
       "text": "蕪菁。……再來，還是蕪菁。",
+      "en": "Turnips. And then, more turnips.",
       "next": "g10"
     },
     "g10": {
       "type": "narration",
       "text": "湯瑪笑出聲來。笑到一半，他摸摸鬍子，又皺起眉頭。「可是早上的麵包呢？」他說，「那個香味，我記得清清楚楚。」葛羅忽然彎下腰，很認真地擦起自己的鞋子。",
+      "en": "Thomas laughs. Then he stops. \"But I could smell bread every morning. Why?\" Garo looks down and cleans his shoes.",
       "next": "t02"
     },
     "t02": {

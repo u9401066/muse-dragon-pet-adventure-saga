@@ -210,24 +210,29 @@
       "type": "line",
       "speaker": "bart",
       "text": "鍋裡的水還沒滾，鍋邊就先結冰了。炭爐從來不進屋，今晚破個例。你們揹上來的木炭，還有嗎？",
+      "en": "The pot has ice on it before the water is hot. My fire pot never goes inside, but tonight it can. Do you have any charcoal left?",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "smith",
       "text": "還剩兩簍。木炭好。沒有煙，不嗆人。",
+      "en": "We still have two baskets. Charcoal is good. It makes no smoke.",
+      "listen": "smoke",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "mira",
       "text": "葛蘭大人，最後這道縫也塞起來，好不好？",
+      "en": "Lord Glenn, can I fill this last crack, too?",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "glenn",
       "text": "好。大家都冷了。",
+      "en": "Yes. Everyone is cold.",
       "next": "a07"
     },
     "a07": {
@@ -276,12 +281,15 @@
       "type": "line",
       "speaker": "glenn",
       "text": "我數到二十三。",
+      "en": "I count twenty-three.",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "smith",
       "text": "報數！一個接一個，大聲喊！",
+      "en": "Say your numbers! One after another, nice and loud!",
+      "listen": "loud",
       "next": "b05"
     },
     "b05": {
@@ -293,6 +301,7 @@
       "type": "line",
       "speaker": "mira",
       "text": "奧娜姊姊呢？",
+      "en": "Where is Ona?",
       "next": "b07"
     },
     "b07": {
@@ -304,6 +313,8 @@
       "type": "line",
       "speaker": "woman",
       "text": "種子還在裡面！我們村子就剩那一袋了！",
+      "en": "The seeds are still inside! That is the last bag in our village!",
+      "listen": "seeds",
       "next": "b09"
     },
     "b09": {
@@ -311,17 +322,21 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "麥子不用喘氣。你要。",
+      "en": "Wheat does not need to breathe. You do.",
+      "listen": "breathe",
       "next": "b10"
     },
     "b10": {
       "type": "narration",
       "text": "奧娜坐在雪地上，看著那扇黑黑的門，看了很久。她抹了抹臉，小聲地說：「二十四。」葛蘭把數目寫進倉門簿。那本簿子，第一次記下出門的人。",
+      "en": "Ona looked at the dark door for a long time. Then she said in a small voice, \"Twenty-four.\"",
       "next": "b11"
     },
     "b11": {
       "type": "line",
       "speaker": "sylvie",
       "text": "頭疼的，想吐的，腿沒有力氣的，舉手。不要逞強。",
+      "en": "Does your head hurt? Do you feel sick? Are your legs weak? Put up your hand, and do not try to be brave.",
       "next": "b12"
     },
     "b12": {
@@ -334,12 +349,15 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "吹了風舒服一點，不算好了。路一通，舉過手的全部下山，給藥草師看。",
+      "en": "You feel better in the wind, but you are not well yet. When the road opens, you must all go and see the healer.",
       "next": "b13"
     },
     "b13": {
       "type": "line",
       "speaker": "smith",
       "text": "炭是我添的。通鋪的壁爐有煙道，這座炭爐沒有。這個，我背了二十年，今晚忘得乾乾淨淨。",
+      "en": "I put in the charcoal. The big fireplace has a chimney, but this fire pot does not. I knew that for twenty years, and tonight I forgot.",
+      "listen": "forgot",
       "next": "b14"
     },
     "b14": {
@@ -421,12 +439,15 @@
       "type": "line",
       "speaker": "smith",
       "text": "今晚燈會變矮，是我們運氣好。有的晚上，燈一點事也沒有，人就睡過去了。",
+      "en": "We were lucky, because the lamp got low tonight. Some nights, the lamp looks fine, and people still fall asleep.",
       "next": "b15b"
     },
     "b15b": {
       "type": "line",
       "speaker": "smith",
       "text": "你醒著，是因為你睡在門邊，那裡多少還漏一點風。睡在裡面的人，自己不會知道。",
+      "en": "You were awake because you slept by the door. A little air came in there. The people at the back could not know.",
+      "listen": "awake",
       "next": "b15c"
     },
     "b15c": {
@@ -438,6 +459,7 @@
       "type": "line",
       "speaker": "messenger",
       "text": "我看見了。燈短了一截。我以為是我眼花。大家睡得那麼熟……我怕吵醒人。",
+      "en": "I saw it. The flame got shorter, but I thought it was my eyes. Everyone was sleeping so well, and I did not want to wake them.",
       "next": "b17"
     },
     "b17": {
@@ -450,12 +472,15 @@
       "speaker": "glenn",
       "expr": "sad",
       "text": "從前有個人，也看見了，也說了。是我沒有聽。",
+      "en": "Long ago, another man saw something wrong. He told me, too, but I did not listen.",
       "next": "b19"
     },
     "b19": {
       "type": "line",
       "speaker": "glenn",
       "text": "下一次，你就喊。喊錯了，我陪你一個一個去道歉。",
+      "en": "Next time, just shout. If you are wrong, I will go with you and say sorry to everyone.",
+      "listen": "shout",
       "next": "b20"
     },
     "b20": {
@@ -463,6 +488,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "炭火還在屋裡。孩子一個也不准靠近石門，舉過手的人也不准。",
+      "en": "The burning charcoal is still inside. Children, stay away from the door. If you put up your hand, you stay away, too.",
       "next": "b20b"
     },
     "b20b": {
@@ -474,12 +500,15 @@
       "type": "line",
       "speaker": "smith",
       "text": "山上沒有別人，才只好這樣。要是在城裡，就在外頭等救火隊來，誰也不要自己進去。",
+      "en": "We did this only because nobody else was here. In a city, you wait outside for the firefighters. Never go in yourself.",
       "next": "b21"
     },
     "b21": {
       "type": "line",
       "speaker": "smith",
       "text": "怪了。門口的灰一直在飄，最裡面那一角的灰，動也不動。上頭的通風井，八成是堵住了。",
+      "en": "That is strange. The dust by the door is moving, but not the dust at the back. The air hole must be blocked.",
+      "listen": "dust",
       "next": "b22"
     },
     "b22": {
@@ -491,6 +520,8 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "頭疼不疼？跟我說實話。……好。那你走我旁邊，薇拉走後面。",
+      "en": "Does your head hurt? Tell me the truth. Good. Then walk beside me, and Vera will walk behind us.",
+      "listen": "truth",
       "next": "c01"
     },
     "c01": {
@@ -507,6 +538,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "你為什麼坐在這裡？",
+      "en": "Why are you sitting here?",
       "next": "c04"
     },
     "c04": {
@@ -519,6 +551,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "你們兩個留在石階底下，不要靠近井口。你念，聲音夠大就好。上去的是我。",
+      "en": "You two stay at the bottom of the steps, away from the hole. Just read in a loud voice. I will go up.",
       "next": "c06"
     },
     "c06": {
@@ -558,12 +591,14 @@
       "speaker": "sylvie",
       "expr": "surprised",
       "text": "又是寇爾。他連這裡都想到了。",
+      "en": "It is Cole again. He even thought of this.",
       "next": "c10"
     },
     "c10": {
       "type": "line",
       "speaker": "dragon",
       "text": "可是牌子站在這裡十六年，沒有人上來看過。",
+      "en": "But the sign stood here for sixteen years, and nobody came up to look.",
       "next": "c11"
     },
     "c11": {
@@ -594,6 +629,7 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "這也是一扇門，風從這裡回家。你別坐在門裡，站到門邊來，替它擋雪。",
+      "en": "This is a door, too. The wind goes home this way. Do not sit in the door. Stand beside it and keep the snow out.",
       "next": "c14"
     },
     "c14": {
@@ -610,24 +646,29 @@
       "type": "line",
       "speaker": "man",
       "text": "這封信，在我袋子裡躺了好幾天。湯瑪師傅追到橋頭塞給我的，要給葛蘭大人。",
+      "en": "This letter was in my bag for days. Thomas ran after me to the bridge and gave it to me. It is for Lord Glenn.",
+      "listen": "letter",
       "next": "d03"
     },
     "d03": {
       "type": "line",
       "speaker": "man",
       "text": "上山那天，我只說他還要再算一遍。信的事，我沒敢提。他交給我的時候，臉色很重，我怕是罵人的。",
+      "en": "I only said that Thomas wanted to count again. I did not talk about the letter. He looked so serious that I thought it was an angry one.",
       "next": "d03b"
     },
     "d03b": {
       "type": "line",
       "speaker": "man",
       "text": "好聽的話我先送，不好聽的就壓在袋底。我一輩子都這樣。",
+      "en": "I give people the good news first. The bad news stays in my bag. I have been like this all my life.",
       "next": "d04"
     },
     "d04": {
       "type": "line",
       "speaker": "man",
       "text": "昨天晚上睡過去以前，我心裡想的就是這封信。……你陪我拿去給他。",
+      "en": "Last night, before I fell asleep, I was thinking about this letter. Please come with me and give it to him.",
       "next": "d05"
     },
     "d05": {
@@ -727,12 +768,14 @@
       "type": "line",
       "speaker": "glenn",
       "text": "「寫的人簽名，數的人也簽名。」……我怎麼從來沒有想過。",
+      "en": "\"The writer signs, and everyone who counts signs, too.\" Why did I never think of that?",
       "next": "d08"
     },
     "d08": {
       "type": "line",
       "speaker": "glenn",
       "text": "通鋪還要再吹一天風，誰也別進去。請大家到大廳來，好嗎？我想請你們幫一個忙。",
+      "en": "The sleeping room needs one more day of wind, so stay out of it. Please come to the hall. I need your help.",
       "next": "e01"
     },
     "e01": {
@@ -744,6 +787,7 @@
       "type": "line",
       "speaker": "glenn",
       "text": "我數過了。四十八瓢。二十四個人，一人一瓢，剛好兩天。",
+      "en": "I have counted it. There are forty-eight scoops for twenty-four people. That is one scoop a day for two days.",
       "next": "e03"
     },
     "e03": {
@@ -755,6 +799,8 @@
       "type": "line",
       "speaker": "glenn",
       "text": "可是，這是我一個人的數目。請各位也數一遍。",
+      "en": "But this is only my number. Please count it, too, all of you.",
+      "listen": "count",
       "next": "t02"
     },
     "t02": {
@@ -930,11 +976,13 @@
     "f05": {
       "type": "narration",
       "text": "【故事外面的話】要是你或家人頭痛、想吐、沒有力氣、睏得奇怪：大聲叫醒家人，馬上到屋子外面，找大人，打 119。出去以後，不要自己回屋裡拿東西、找人。炭火和烤肉爐絕對不可以拿進屋，開著窗也不行。",
+      "en": "This is for you at home. Does your head hurt? Do you feel sick or strangely sleepy? Wake your family and go outside. Find a grown-up and call one one nine. Do not go back in. Never burn charcoal inside the house.",
       "next": "end1"
     },
     "f06": {
       "type": "narration",
       "text": "【故事外面的話】要是你或家人頭痛、想吐、沒有力氣、睏得奇怪：大聲叫醒家人，馬上到屋子外面，找大人，打 119。出去以後，不要自己回屋裡拿東西、找人。炭火和烤肉爐絕對不可以拿進屋，開著窗也不行。",
+      "en": "This is for you at home. Does your head hurt? Do you feel sick or strangely sleepy? Wake your family and go outside. Find a grown-up and call one one nine. Do not go back in. Never burn charcoal inside the house.",
       "next": "end2"
     },
     "f04": {

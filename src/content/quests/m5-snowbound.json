@@ -314,6 +314,7 @@
     "a01": {
       "type": "narration",
       "text": "傍晚，你們撿了柴往回走。山口那邊先是白了一下，像有人抖開一張大床單。過了好幾次呼吸，聲音才到。不響，悶悶的，從腳底傳上來，門楣上的雪落了你一肩膀。",
+      "en": "First, the mountain turned white. Then a deep, low sound came up through your feet.",
       "next": "a02"
     },
     "a02": {
@@ -325,6 +326,7 @@
       "type": "line",
       "speaker": "man",
       "text": "我前腳剛過第十二個彎，後腳那個彎就沒有了。",
+      "en": "I came around the twelfth turn. Then the road behind me was gone!",
       "next": "a04"
     },
     "a04": {
@@ -332,24 +334,29 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "後面還有人嗎？",
+      "en": "Is anyone still behind you?",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "man",
       "text": "沒有。我數過了，三輛車上山，三輛車都在這裡。",
+      "en": "No. I counted. Three carts came up, and all three are here.",
+      "listen": "counted",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "dragon",
       "text": "你數的時候，有沒有數自己？",
+      "en": "When you counted, did you count yourself?",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "man",
       "text": "有。我嚇得數了兩次。",
+      "en": "Yes. I was so scared that I counted twice.",
       "next": "a08"
     },
     "a08": {
@@ -387,6 +394,7 @@
       "type": "line",
       "speaker": "innkeeper",
       "text": "三袋！一袋九十瓢，一共兩百七十瓢。十八個人，一人一天兩瓢，七天半！",
+      "en": "Three bags, ninety scoops each! There are eighteen of us, and we eat two scoops a day. That is seven and a half days!",
       "next": "b03"
     },
     "b03": {
@@ -398,18 +406,21 @@
       "type": "line",
       "speaker": "glenn",
       "text": "這三袋，是誰數的？",
+      "en": "Who counted these three bags?",
       "next": "b05"
     },
     "b05": {
       "type": "line",
       "speaker": "innkeeper",
       "text": "貨單上寫的呀。莫里說一句，薇拉寫一句，清清楚楚。",
+      "en": "It is on the list. Mori said it, and Vera wrote it down. It is very clear.",
       "next": "b06"
     },
     "b06": {
       "type": "line",
       "speaker": "man",
       "text": "我不會寫字，只有一個記號是我自己畫的。唉，你們看了就知道。",
+      "en": "I cannot write, but I drew one mark on it myself. Read it, and you will see.",
       "next": "p01"
     },
     "p01": {
@@ -494,6 +505,7 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "「麥三袋」的後面，有一個問號。",
+      "en": "There is a question mark after \"three bags of wheat.\"",
       "next": "b08"
     },
     "b08": {
@@ -505,18 +517,22 @@
       "type": "line",
       "speaker": "woman",
       "text": "這一袋，不是糧食。",
+      "en": "This bag is not food.",
       "next": "b10"
     },
     "b10": {
       "type": "line",
       "speaker": "innkeeper",
       "text": "麥子不是糧食？那是什麼，枕頭嗎？",
+      "en": "Wheat is not food? Then what is it, a pillow?",
+      "listen": "pillow",
       "next": "b11"
     },
     "b11": {
       "type": "line",
       "speaker": "woman",
       "text": "袋口縫著一張字條，是我在路上寫的。請補頁人念一念吧。線不要拆。",
+      "en": "There is a note on the bag. I wrote it on the road. Please read it, but do not cut the thread.",
       "next": "p02"
     },
     "p02": {
@@ -615,6 +631,8 @@
       "type": "line",
       "speaker": "innkeeper",
       "text": "寫得真好聽。可是肚子叫起來，哪裡分得出是去年的麥子，還是明年的麥子？",
+      "en": "Those are nice words. But a hungry belly cannot tell last year's wheat from next year's wheat.",
+      "listen": "hungry",
       "next": "b14"
     },
     "b14": {
@@ -627,6 +645,7 @@
       "speaker": "glenn",
       "expr": "determined",
       "text": "第三袋不算進去。先數這兩袋。一瓢一瓢地數。",
+      "en": "Do not count the third bag. We will count these two first, one scoop at a time.",
       "next": "t02"
     },
     "t02": {
@@ -658,6 +677,7 @@
     "c03": {
       "type": "narration",
       "text": "先是很輕的「嗤」一聲，像有人扯斷一根線。接著是麥粒滑動的聲音，細細的，像遠處下雨。那陣雨只下了一下子，就停了。",
+      "en": "First there was a small sound, like a thread breaking. Then you heard wheat falling, like soft rain.",
       "next": "c04"
     },
     "c04": {
@@ -669,18 +689,22 @@
       "type": "line",
       "speaker": "dragon",
       "text": "我知道是誰。我聞得出來。",
+      "en": "I know who it was. I can smell him.",
+      "listen": "smell",
       "next": "c06"
     },
     "c06": {
       "type": "line",
       "speaker": "sylvie",
       "text": "我也聽出來了。先別說。",
+      "en": "I know, too. Do not say it yet.",
       "next": "c07"
     },
     "c07": {
       "type": "line",
       "speaker": "dragon",
       "text": "可是龍不說謊。",
+      "en": "But dragons never lie.",
       "next": "c08"
     },
     "c08": {
@@ -688,6 +712,7 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "沒有人要你說謊。只是，讓他自己先想一個晚上。",
+      "en": "Nobody is asking you to lie. Just give him one night to think.",
       "next": "c09"
     },
     "c09": {
@@ -699,6 +724,7 @@
       "type": "line",
       "speaker": "woman",
       "text": "一粒也沒少，還是平到我做的記號。……你們別聲張。",
+      "en": "Nothing is missing. The wheat still comes up to my mark. Please do not tell anyone.",
       "next": "c11"
     },
     "c11": {
@@ -710,12 +736,15 @@
       "type": "line",
       "speaker": "innkeeper",
       "text": "昨天夜裡，有人動過麥種！柯爾，你一個人來，一個人睡。從進門到現在，你跟人說過幾句話？",
+      "en": "Someone touched the seeds last night! You came alone, and you sleep alone. How many times have you talked to us?",
+      "listen": "touched",
       "next": "c13"
     },
     "c13": {
       "type": "line",
       "speaker": "sailor",
       "text": "連這句，三句。",
+      "en": "Three times, with this one.",
       "next": "c14"
     },
     "c14": {
@@ -752,6 +781,8 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "要說一個人拿了東西，先得有東西不見。不然，就先吃早飯。",
+      "en": "If someone took something, then something must be gone. If nothing is gone, let us eat breakfast first.",
+      "listen": "breakfast",
       "next": "d01"
     },
     "d01": {
@@ -773,12 +804,15 @@
       "type": "line",
       "speaker": "smith",
       "text": "七井礦場，達克，帶著五個弟兄。昨天下面又崩了一段，我們沿著山脊走，走了一整夜。",
+      "en": "I am Dirk, from the Seven Wells mine. These are my five men. More snow came down yesterday, so we walked all night.",
       "next": "d05"
     },
     "d05": {
       "type": "line",
       "speaker": "smith",
       "text": "人都好好的。只是腿不肯認我們了。",
+      "en": "We are all fine. But our legs do not want to know us now.",
+      "listen": "legs",
       "next": "d06"
     },
     "d06": {
@@ -790,18 +824,22 @@
       "type": "line",
       "speaker": "smith",
       "text": "你爹沒有走這條路。他好好的。",
+      "en": "Your father did not come this way. He is safe.",
       "next": "d08"
     },
     "d08": {
       "type": "line",
       "speaker": "elder",
       "text": "站著做什麼？進來烤火。……我問你，路什麼時候會通？",
+      "en": "Why are you standing there? Come in and get warm. Now tell me, when will the road be open?",
       "next": "d09"
     },
     "d09": {
       "type": "line",
       "speaker": "smith",
       "text": "山下的人正往上挖，一天清得了兩個彎。還有十二個彎。",
+      "en": "The men below are digging their way up. They can clear two turns a day, and there are twelve more turns.",
+      "listen": "digging",
       "next": "d10"
     },
     "d10": {
@@ -813,6 +851,7 @@
       "type": "line",
       "speaker": "innkeeper",
       "text": "他寫的是四日！前天說五日，今天說四日，現在要等六日！他根本就是在騙我們！",
+      "en": "He wrote four days! First he said five, then four, and now we have to wait six! He is lying to us!",
       "next": "d12"
     },
     "d12": {
@@ -824,6 +863,8 @@
       "type": "line",
       "speaker": "man",
       "text": "那兩袋麥子……本來就是要送去七井礦場的。是他們的。",
+      "en": "Those two bags of wheat were going to the mine. They belong to these men.",
+      "listen": "belong",
       "next": "d14"
     },
     "d14": {
@@ -835,6 +876,7 @@
       "type": "line",
       "speaker": "smith",
       "text": "那正好。省得你們送，我們自己上來吃。",
+      "en": "That is good. You do not have to bring it to us. We came up here to eat it ourselves.",
       "next": "d16"
     },
     "d16": {
@@ -846,6 +888,7 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "他有沒有騙人，要看他是什麼時候寫的。你把這兩天的事，從頭排一遍。",
+      "en": "Did he lie? First we must know when he wrote it. Put the last two days in order, from the beginning.",
       "next": "d18"
     },
     "d18": {
@@ -865,6 +908,8 @@
       "type": "line",
       "speaker": "finn",
       "text": "他沒有騙人。A number is like bread. 數目跟麵包一樣，放到隔天就硬了。",
+      "en": "He did not lie. A number is like bread. If you leave it for a day, it gets hard.",
+      "listen": "bread",
       "next": "d20"
     },
     "d20": {
@@ -963,6 +1008,7 @@
       "type": "line",
       "speaker": "bart",
       "text": "大人，水滾了。下幾瓢？",
+      "en": "My lord, the water is hot. How many scoops?",
       "next": "t03"
     },
     "t03": {
@@ -990,6 +1036,7 @@
       "type": "line",
       "speaker": "bart",
       "text": "一瓢也能煮一鍋。我會多放水，湯會比昨天稀。這件事，今天我先說在前頭。",
+      "en": "I can make soup with one scoop each. But I will use more water, so it will be thin. I am telling you that now.",
       "next": "d24"
     },
     "d24": {
@@ -1001,23 +1048,27 @@
       "type": "line",
       "speaker": "messenger",
       "text": "昨天夜裡，那個袋子……是我打開的。",
+      "en": "Last night, that bag... I was the one who opened it.",
       "next": "d26"
     },
     "d26": {
       "type": "line",
       "speaker": "messenger",
       "text": "尼爾喊餓。我把手伸進麥子裡，抓了一把。那時候，我想起字條上寫的：先叫醒我。",
+      "en": "Niall was hungry. I had some wheat in my hand. Then I remembered the note. It said, \"Wake me up first.\"",
       "next": "d27"
     },
     "d27": {
       "type": "line",
       "speaker": "messenger",
       "text": "我走到她床邊，站了很久，就是開不了口。我把麥子放回去，拿尼爾的鞋帶綁好。……對不起。",
+      "en": "I stood by her bed for a long time, but I could not speak. I put the wheat back and tied the bag with Niall's shoelace. I am sorry.",
       "next": "d28"
     },
     "d28": {
       "type": "narration",
       "text": "奧娜沒有說話。她從針線包裡抽出剩下的紅線，搓成三股，走到尼爾面前蹲下來，把那根稻草解開，換上去。穿好了，還拉一拉，看牢不牢。",
+      "en": "Ona said nothing. She made a red shoelace and put it in the boy's boot.",
       "next": "d29"
     },
     "d29": {
@@ -1029,12 +1080,15 @@
       "type": "line",
       "speaker": "innkeeper",
       "text": "你就睡在門邊，你早就知道了，對不對？被我罵成那樣，怎麼不說！",
+      "en": "You sleep by the door, so you knew all the time! I was so mean to you. Why did you not tell me?",
       "next": "d31"
     },
     "d31": {
       "type": "line",
       "speaker": "sailor",
       "text": "他走回去的時候，替我蓋了毯子。我想，這種人會自己說。",
+      "en": "When he walked back, he put a blanket over me. I thought, \"A man like this will say it himself.\"",
+      "listen": "blanket",
       "next": "d32"
     },
     "d32": {
@@ -1051,24 +1105,28 @@
       "type": "line",
       "speaker": "smith",
       "text": "六天，是一切順利的話。風一大，清好的彎又會埋起來。這個我不敢瞞你們。",
+      "en": "It will be six days if all goes well. If the wind gets strong, the snow will cover the road again. You should know that.",
       "next": "e03"
     },
     "e03": {
       "type": "line",
       "speaker": "innkeeper",
       "text": "那我說一句不好聽的。種子也是麥子。人要緊。",
+      "en": "Then I will say something hard. Seeds are wheat, too. People come first.",
       "next": "e04"
     },
     "e04": {
       "type": "line",
       "speaker": "elder",
       "text": "吃下去，是幾天的事。種下去，是一村子人的事。",
+      "en": "If we eat it, it is gone in a few days. If they plant it, a whole village can live.",
       "next": "e05"
     },
     "e05": {
       "type": "line",
       "speaker": "woman",
       "text": "我自己說不準。我抱著它走了這麼遠，已經看不清楚了。孩子，字條是你念的，你說呢？",
+      "en": "I cannot decide. I carried it for so long that I cannot see clearly now. You read my note, child. What do you think?",
       "next": "e06"
     },
     "e06": {
@@ -1106,12 +1164,15 @@
       "type": "line",
       "speaker": "woman",
       "text": "這麼多結，要解到春天了。",
+      "en": "So many knots! I will still be opening them in spring.",
+      "listen": "knots",
       "next": "f03"
     },
     "f03": {
       "type": "line",
       "speaker": "innkeeper",
       "text": "那才好。人一餓，主意就會變。結不會。",
+      "en": "That is good. When people get hungry, they change their minds. Knots do not.",
       "next": "t04"
     },
     "g01": {
@@ -1123,12 +1184,14 @@
       "type": "line",
       "speaker": "woman",
       "text": "到了第六天晚上，我自己來舀。在那以前，請大家替我看著這支瓢。",
+      "en": "On the sixth night, I will open it myself. Until then, please watch this scoop for me.",
       "next": "g03"
     },
     "g03": {
       "type": "line",
       "speaker": "innkeeper",
       "text": "有一條後路，晚上才睡得著。……我會看著的。看得很緊。",
+      "en": "I sleep better when we have one more way out. I will watch it. I will watch it very closely.",
       "next": "t04"
     },
     "t04": {

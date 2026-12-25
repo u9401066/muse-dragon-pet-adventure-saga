@@ -597,7 +597,7 @@
 - 衣著：灰斗篷
 - 隨身物：一籃布條
 - 姿態與脾氣：不看人，走路沒有聲音
-- 關係：身分是劇情祕密，請問 Claude
+- 關係：哨站叫她「補衣服的」；小名「小蘆」在〈裙子上的三十六格〉才說出來。其餘是劇情祕密，見 `WORLD.md` 1.4
 - 立繪：neutral
 - 外觀：`a woman of forty in a grey hooded cloak, one early-white lock of hair, a basket of cloth ribbons, quiet and guarded`
 
