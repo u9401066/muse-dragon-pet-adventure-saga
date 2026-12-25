@@ -19,7 +19,7 @@
     "a01": {
       "type": "line",
       "speaker": "ruby",
-      "text": "“Hello? Is anybody there?”",
+      "text": "“Hello? Is anybody there?” 有人在嗎？",
       "en": "Hello? Is anybody there?",
       "listen": "anybody",
       "next": "a02"
@@ -55,7 +55,7 @@
     "p01": {
       "type": "passage",
       "title": "起霧的時候，先讀這一張",
-      "text": "燈要靠眼睛看。霧裡的眼睛沒有用，只剩下耳朵。這一帶有四個聲音，出海以前，請先背熟。\n\n【這一帶的聲音】\n黑白塔：鐘，兩響。停下來數到三十，再兩響。\n鹽碼頭：鐘，兩響。停下來數到十，再兩響。\n號角屋：號角，一長聲。停下來數到二十，再一長聲。\n沉牙礁：礁上掛著一只鈴，沒有人敲，是浪在搖。有時一聲，有時五聲，沒有規矩。鈴底下全是石頭。\n\n【給船上的人】\n船進灣的時候，黑白塔要在右手邊，號角屋要在左手邊，中間的水夠深。\n不要靠大聲小聲猜遠近。去年有條船聽見號角小小的，以為還遠。其實是風把聲音吹走了，船頭離石頭只剩兩支槳。\n沉牙礁的鈴要是在正前方，先停槳，再往黑白塔那一邊走。\n聽得見敲鐘的人在數數，就是太近了。停槳，等塔上拋繩子。\n\n【給塔上的人】\n快慢要一樣，一次也不能數錯。船上的人是拿你的數字認路的。\n鐘不能停。船聽不見鐘，會以為自己還在很遠的海上。手痠了就換一隻手，不准換快慢。\n有人在霧裡喊，就跟他說話。問一句，等一句。叫他把你的話念一遍，再動。沒聽清楚就再問，問十次也不丟臉。\n\n（底下有人用小字加了一句：沉牙礁的鈴，也會睡著。）",
+      "text": "燈要靠眼睛看。霧裡的眼睛沒有用，只剩下耳朵。這一帶有四個聲音，出海以前，請先背熟。\n\n【這一帶的聲音】\n黑白塔：鐘，兩響。停下來數到三十，再兩響。\n鹽碼頭：鐘，兩響。停下來數到十，再兩響。\n號角屋：號角，一長聲。停下來數到二十，再一長聲。\n沉牙礁：礁上掛著一個鈴，沒有人敲，是浪在搖。有時一聲，有時五聲，沒有規矩。鈴底下全是石頭。\n\n【給船上的人】\n船進灣的時候，黑白塔要一直在右手邊。\n不要靠大聲小聲猜遠近。去年有條船聽見號角小小的，以為還遠。其實是風把聲音吹走了，船頭離石頭只剩兩支槳。\n沉牙礁的鈴要是在正前方，先停槳，再往黑白塔那一邊走。\n聽得見敲鐘的人在數數，就是太近了。停槳，等塔上拋繩子。\n\n【給塔上的人】\n快慢要一樣，一次也不能數錯。船上的人是拿你的數字認路的。\n鐘不能停。船聽不見鐘，會以為自己還在很遠的海上。手痠了就換一隻手，不准換快慢。\n有人在霧裡喊，就跟他說話。問一句，等一句。叫他把你的話念一遍，再動。沒聽清楚就再問，問十次也不丟臉。\n\n（底下有人用小字加了一句：沉牙礁的鈴，也會睡著。）",
       "glossary": [
         {
           "word": "礁",
@@ -85,13 +85,13 @@
           "level": "infer",
           "prompt": "「沉牙礁的鈴，也會睡著。」加這一句的人，最想提醒大家什麼？",
           "choices": [
-            "夜裡那只鈴會收起來，早上再掛",
-            "鈴聲太小，應該換一只大一點的來掛",
+            "夜裡那個鈴會收起來，早上再掛",
+            "鈴聲太小，應該換一個大一點的來掛",
             "敲鈴的人很累，要讓他睡一下",
             "沒有浪，鈴就不響，石頭還在那裡"
           ],
           "answer": 3,
-          "explanation": "那只鈴「沒有人敲，是浪在搖」。海面平靜的時候沒有浪，它就不出聲，可是「鈴底下全是石頭」。沒有聽見，不表示沒有危險。"
+          "explanation": "那個鈴「沒有人敲，是浪在搖」。海面平靜的時候沒有浪，它就不出聲，可是「鈴底下全是石頭」。沒有聽見，不表示沒有危險。"
         },
         {
           "id": "w5-counting-in-the-fog-p01-3",
@@ -101,7 +101,7 @@
             "去年那條船，差點撞上石頭",
             "號角屋的號角，只吹一長聲",
             "黑白塔的鐘，一刻也不能停",
-            "號角屋在進灣船隻的左手邊"
+            "沉牙礁的鈴，是浪在搖"
           ],
           "answer": 0,
           "explanation": "那條船也「以為還遠」，其實是「風把聲音吹走了」，船頭離石頭只剩兩支槳。他想的跟那條船一模一樣。其他三件都是真的，卻沒有說到聲音變小的事。"
@@ -132,14 +132,14 @@
     "b02": {
       "type": "line",
       "speaker": "ruby",
-      "text": "“I am Ruby! Grandpa can row, but he cannot hear!”",
+      "text": "“I am Ruby! Grandpa can row, but he cannot hear!” 我叫露比！爺爺會划船，可是他聽不見！",
       "en": "I am Ruby! Grandpa can row, but he cannot hear!",
       "listen": "hear",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
-      "text": "喊話的是個小女孩，叫露比。划船的是她爺爺，爺爺的耳朵聽不見，要靠露比告訴他。她把手放在爺爺肩膀上，拍哪一邊，他就往哪一邊划。兩邊一起按住，就停。",
+      "text": "喊話的是個小女孩。爺爺的耳朵聽不見，要靠她帶路。她把手放在爺爺肩膀上，拍哪一邊，他就往哪一邊划。兩邊一起按住，就停。",
       "en": "Grandpa could not hear, so Ruby was his ears. She touched his left shoulder or his right shoulder, and he rowed that way.",
       "listen": "shoulder",
       "next": "b04"
@@ -147,25 +147,33 @@
     "b04": {
       "type": "line",
       "speaker": "ruby",
-      "text": "“I hear a bell. It rings two times. Then it stops.”",
+      "text": "“I hear a bell. It rings two times. Then it stops.” 我聽見鐘，響兩下就停了。",
       "en": "I hear a bell. It rings two times. Then it stops.",
       "listen": "rings",
+      "next": "b04b"
+    },
+    "b04b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她的聲音好小喔，船一定還在很遠的地方！",
+      "en": "Her voice is so small. The boat must be far away!",
+      "listen": "far",
       "next": "c01"
     },
     "c01": {
       "type": "choice",
-      "prompt": "他們要先弄清楚自己在哪裡。露比聽見兩響的鐘，可是紙上敲兩響的地方有兩個。你要問她哪一句？",
+      "prompt": "船到底在哪裡？露比聽見兩響的鐘，可是紙上敲兩響的地方有兩個。你要問她哪一句？",
       "options": [
         {
-          "text": "“Is it a very loud bell or a quiet bell?”",
+          "text": "“Is it a very loud bell or a quiet bell?”（鐘聲很大，還是很小？）",
           "next": "x1"
         },
         {
-          "text": "“Can you count until it rings again?”",
+          "text": "“Can you count until it rings again?”（數數看，數到多少會再響？）",
           "next": "b05"
         },
         {
-          "text": "“Can you see the tower? What color is it?”",
+          "text": "“Can you see the tower? What color is it?”（看得到塔嗎？是什麼顏色？）",
           "next": "x2"
         }
       ]
@@ -187,7 +195,7 @@
     "b05": {
       "type": "line",
       "speaker": "ruby",
-      "text": "“Yes! But I can only count to twenty. I am six.”",
+      "text": "“Yes! But I can only count to twenty. I am six.” 可以！可是我只會數到二十。我六歲。",
       "en": "Yes! But I can only count to twenty. I am six.",
       "listen": "twenty",
       "next": "b06"
@@ -219,7 +227,7 @@
     },
     "x3": {
       "type": "narration",
-      "text": "「可是她數了兩回。」幼龍說，「數到十以前，她已經先數完一次二十了。」",
+      "text": "「可是她數了兩次。」幼龍說，「數到十以前，她已經先數完一次二十了。」",
       "en": "\"But she counted two times,\" said the little dragon. \"There was a twenty before the ten.\"",
       "listen": "before",
       "next": "c02"
@@ -233,7 +241,7 @@
     },
     "b07": {
       "type": "narration",
-      "text": "二十再加十，是三十。露比聽見的，就是頭頂上這一座鐘！女人還在數，沒辦法說話，就一邊數，一邊用力對你點頭。",
+      "text": "二十再加十，是三十。露比聽見的，就是頭頂上這一座鐘！原來船已經很近了。女人還在數，沒辦法說話，就一邊數，一邊用力對你點頭。",
       "en": "Twenty and ten more. It was this bell! The woman nodded at you, but she did not stop counting.",
       "listen": "nodded",
       "next": "b08"
@@ -241,25 +249,32 @@
     "b08": {
       "type": "line",
       "speaker": "ruby",
-      "text": "“The bell is on my left. I hear a horn, too. It is on my right!”",
-      "en": "The bell is on my left. I hear a horn, too. It is on my right!",
+      "text": "“The bell is on my left!” 鐘在我的左邊！",
+      "en": "The bell is on my left!",
       "listen": "left",
+      "next": "b08b"
+    },
+    "b08b": {
+      "type": "narration",
+      "text": "希爾薇把自己當成船，拿門邊的木桶當塔。「紙上說，船進灣，塔要在右邊。」她朝屋裡走，木桶在她右邊。「可是露比的塔在左邊。」她轉過身，木桶換到左邊了，她的臉卻朝著大海。",
+      "en": "Sylvie was the boat, and a barrel was the tower. It was on her right. Then she turned, and it was on her left. Now she was looking at the sea.",
+      "listen": "turned",
       "next": "c03"
     },
     "c03": {
       "type": "choice",
-      "prompt": "塔在她的左手邊，號角在右手邊。想想紙上「給船上的人」是怎麼寫的，你要對露比喊……",
+      "prompt": "進灣的船，塔在右邊；露比的塔卻在左邊。她的船頭朝著哪裡呢？你要對她喊……",
       "options": [
         {
-          "text": "“Keep going straight!”",
+          "text": "“Keep going straight!”（一直往前划！）",
           "next": "x5"
         },
         {
-          "text": "“Turn left!”",
+          "text": "“Turn left!”（往左轉！）",
           "next": "x6"
         },
         {
-          "text": "“Turn around!”",
+          "text": "“Turn around!”（掉頭！）",
           "next": "b09"
         }
       ]
@@ -280,7 +295,7 @@
     },
     "b09": {
       "type": "narration",
-      "text": "“Turn around!” 露比照著念了一遍。左右剛好跟紙上相反，表示船頭朝著外海，爺爺一直在往外划。嘩，嘩，霧裡傳來划水的聲音，船慢慢轉了半圈。",
+      "text": "“Turn around!” 露比照著念了一遍。原來爺爺一直在往外海划，難怪左右跟紙上相反。嘩，嘩，霧裡傳來划水的聲音，船慢慢轉了半圈。",
       "en": "\"Turn around!\" said Ruby. Grandpa was rowing out to sea! Slowly, the boat turned around.",
       "listen": "around",
       "next": "b10"
@@ -288,7 +303,7 @@
     "b10": {
       "type": "line",
       "speaker": "ruby",
-      "text": "“Now the bell is on my right!”",
+      "text": "“Now the bell is on my right!” 現在鐘在我的右邊了！",
       "en": "Now the bell is on my right!",
       "listen": "right",
       "next": "b11"
@@ -304,33 +319,33 @@
       "type": "line",
       "speaker": "ruby",
       "expr": "surprised",
-      "text": "“I hear another bell! One… three… two… It is in front of me!”",
+      "text": "“I hear another bell! One… three… two… It is in front of me!” 前面還有一個鈴，一聲、三聲、兩聲，亂響！",
       "en": "I hear another bell! One, three, two. It is in front of me!",
       "listen": "front",
       "next": "c04"
     },
     "c04": {
       "type": "choice",
-      "prompt": "響聲沒有規矩，那是沉牙礁的鈴，底下全是石頭！女人的臉都白了，嘴裡還是不敢停。你趕快喊……",
+      "prompt": "響聲沒有規矩，那是沉牙礁的鈴，底下全是石頭！紙上寫著：先停槳，再往黑白塔那一邊走。你趕快喊……",
       "options": [
         {
-          "text": "“Do not stop! Go faster!”",
+          "text": "“Do not stop! Go faster!”（不要停！划快一點！）",
           "next": "x8"
         },
         {
-          "text": "“Stop! Then go right!”",
+          "text": "“Stop! Then go right!”（先停！再往右走！）",
           "next": "d01"
         },
         {
-          "text": "“Stop! Then go left!”",
+          "text": "“Stop! Then go left!”（先停！再往左走！）",
           "next": "x7"
         }
       ]
     },
     "x7": {
       "type": "narration",
-      "text": "“Stop. Then go left?” 露比覺得不對：“But the horn is on my left.” 你趕快看紙。紙上說，要往黑白塔那一邊走。船已經轉過頭了，塔現在在她的哪一邊？",
-      "en": "\"Stop. Then go left?\" said Ruby. \"But the horn is on my left.\" You looked at the paper again. Where was the tower now?",
+      "text": "“Stop. Then go left?” 露比覺得不對：“But the tower is on my right.” 對喔，她剛剛才說過，船轉過來以後，塔在她的右邊。紙上說，要往塔那一邊走。",
+      "en": "\"Stop. Then go left?\" said Ruby. \"But the tower is on my right.\" You looked at the paper again. Go to the tower!",
       "listen": "paper",
       "next": "c04"
     },
@@ -343,8 +358,8 @@
     },
     "d01": {
       "type": "narration",
-      "text": "“Stop. Then go right.” 划水聲停了。過了好久才又響起來，划得很慢很慢。露比喊著告訴你們，鈴先是到了左邊，後來到了後面。船躲開礁石了，正往塔這邊過來。",
-      "en": "\"Stop. Then go right,\" said Ruby. The boat moved very slowly. The wild bell was on her left. Then it was behind her.",
+      "text": "“Stop. Then go right.” 露比念完，划水聲停了。過了好久才又響起來，划得很慢很慢。“The bell is behind me now!” 她喊。亂響的鈴跑到後面去了，船躲開礁石了！",
+      "en": "\"Stop. Then go right,\" said Ruby. The boat moved very slowly. \"The wild bell is behind me now!\"",
       "listen": "behind",
       "next": "d02"
     },
@@ -403,7 +418,7 @@
       "type": "line",
       "speaker": "ruby",
       "expr": "excited",
-      "text": "“It is the same game!”",
+      "text": "“It is the same game!” 後面也是一樣的玩法！",
       "en": "It is the same game!",
       "listen": "same",
       "next": "e04"
@@ -418,7 +433,7 @@
     "e05": {
       "type": "line",
       "speaker": "ruby",
-      "text": "“What comes next?”",
+      "text": "“What comes next?” 再來是什麼？",
       "en": "What comes next?",
       "listen": "next",
       "next": "end"
@@ -427,6 +442,12 @@
       "type": "ending",
       "endingId": "what-comes-next",
       "title": "下一個數字",
+      "thought": {
+        "saw": "霧裡有個小女孩在喊，聲音小小的，看不到船。",
+        "guessed": "幼龍說，聲音這麼小，船一定還在很遠的地方。",
+        "but": "可是一數，要數到三十鐘才又響，那是我們頭頂上的這座鐘。",
+        "so": "霧裡不能用大聲小聲來猜遠近，數一數才知道船在哪裡。"
+      },
       "rewards": [
         {
           "kind": "coins",
