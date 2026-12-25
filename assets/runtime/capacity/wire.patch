@@ -1,0 +1,90 @@
+diff --git a/scripts/art-packs.ts b/scripts/art-packs.ts
+index b2726b5a..5830a7c6 100644
+--- a/scripts/art-packs.ts
++++ b/scripts/art-packs.ts
+@@ -1 +1,2 @@
++import { addArtGroups } from '../assets/runtime/capacity/groups.ts';
+ import { blocks } from '../assets/maps/boroughs/streets.ts';
+@@ -95,2 +96,3 @@ export function artPacks(): Record<string, string[]> {
+   for (const w of waysides) put('wayside-' + w.region, resolve(WAYSIDE[w.id]!));
++  addArtGroups(put);
+   // 長路：沒有被別的包收走的圖，只有一條路用的跟著那條路，其餘放一包
+diff --git a/src/ui/Lineage.tsx b/src/ui/Lineage.tsx
+index 2780ecf0..3d2df885 100644
+--- a/src/ui/Lineage.tsx
++++ b/src/ui/Lineage.tsx
+@@ -6,3 +6,4 @@ import { AIR_AT, AIR_XP, airOf, levelOf, RULES, STAGE_NAME, STAGES } from '../en
+ import type { Heartstones, SaveData } from '../save/types.ts';
+-import { FORM, LOOK } from './art-list.ts';
++import { useForms } from '../../assets/runtime/capacity/useForms.ts';
++import { LOOK } from './art-list.ts';
+ import { heartOf } from './content.ts';
+@@ -22,2 +23,3 @@ export const bornText = (l: Look): string => (typeof l.needs === 'number' ? `本
+ export function Lineage({ save, onLook, onReshape }: { save: SaveData; onLook?: (look: string) => void; /** 用心石換一種新樣子 */ onReshape?: (look: string, hearts: Breath[]) => void }) {
++  const forms = useForms();
+   const { dragon } = save, now = STAGES.indexOf(dragon.stage), have = awakened(save), open = new Set(formsOf(save).map((l) => l.id));
+@@ -34,3 +36,3 @@ export function Lineage({ save, onLook, onReshape }: { save: SaveData; onLook?:
+     return <li key={l.id} className={got ? 'got' : ''}>
+-      <img src={FORM[l.id === 'silver' ? `stage-${dragon.stage}` : l.id]} alt="" loading="lazy" />
++      <img src={forms[l.id === 'silver' ? `stage-${dragon.stage}` : l.id]} alt="" loading="lazy" />
+       <b>{l.name}龍</b>
+@@ -43,3 +45,3 @@ export function Lineage({ save, onLook, onReshape }: { save: SaveData; onLook?:
+     <ol className="stages">{STAGES.map((s, i) => { const r = RULES[s]; return <li key={s} className={i <= now ? 'got' : ''} aria-current={i === now ? 'step' : undefined}>
+-      <img src={FORM[`stage-${s}`]} alt="" /><div><b>{STAGE_NAME[s]}{i === now && <em>現在</em>}</b>
++      <img src={forms[`stage-${s}`]} alt="" /><div><b>{STAGE_NAME[s]}{i === now && <em>現在</em>}</b>
+         <span>{r ? [`${r.level} 級`, r.hearts > 1 ? `${r.hearts} 種氣息練到 ${r.air} 級` : `1 種氣息練到 ${r.air} 級`, r.hearts > 1 ? `那 ${r.hearts} 種心石各 1 顆` : '那種心石 1 顆', r.lights ? `點亮 ${r.lights} 座燈塔` : '', r.bond ? `親密 ${r.bond}` : ''].filter(Boolean).join('・') : s === 'egg' ? '等著有人聽見牠' : '破殼而出'}</span></div></li>; })}</ol>
+diff --git a/src/ui/world/index.ts b/src/ui/world/index.ts
+index 34da8ca9..bdc297b8 100644
+--- a/src/ui/world/index.ts
++++ b/src/ui/world/index.ts
+@@ -5,3 +5,3 @@ import { dataUri, FIGURES, FOE_ART, loadImage } from './figures.ts';
+ import { ICON, LIFE } from '../art-list.ts';
+-import { ACTOR_ART, FOES, SCENES, lookTextures } from '../battle-art.ts';
++import { BattleImages } from '../../../assets/runtime/capacity/battle.ts';
+ import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
+@@ -14,2 +14,3 @@ type Rest<T> = Omit<T, 'dpr' | 'still'>;
+ export class World {
++  private readonly battleImages = new BattleImages();
+   /** 戰鬥前所在的場景，結束後回到原地 */
+@@ -69,2 +70,3 @@ export class World {
+   private only(key: 'kingdom' | 'zone', data: object): void {
++    this.battleImages.cancel();
+     this.place = key;
+@@ -76,22 +78,12 @@ export class World {
+   /** 走長路時地圖收起來；長路有自己的畫布（src/ui/road/） */
+-  rest(): void { this.place = null; for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); }
++  rest(): void { this.battleImages.cancel(); this.place = null; for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); }
+   /** 戰鬥時地圖只是睡著，結束後回到原地 */
+-  async battle(data: Rest<BattleInit>): Promise<void> {
+-    // 大圖到開戰時才載入，不拖慢開場
+-    const id = data.foe.id, want: [string, string | undefined][] = [
+-      [`scene-${data.scene}`, SCENES[data.scene]],
+-      ...lookTextures(data.stage, data.look),
+-      ...Object.entries(ACTOR_ART).flatMap(([who, a]) => Object.entries(a.poses).map(([pose, url]): [string, string] => [`actor-${who}-${pose}`, url])),
+-      ...Object.entries(FOES[id] ?? {}).map(([pose, url]): [string, string] => [`art-${id}-${pose}`, url]),
+-    ];
+-    await Promise.all(want.map(async ([key, url]) => {
+-      if (!url || this.game.textures.exists(key)) return;
+-      // 讀不到就沿用墨線小人，不中斷遊戲
+-      const img = await loadImage(url).catch(() => null);
+-      if (img && !this.game.textures.exists(key)) this.game.textures.addImage(key, img);
+-    }));
++  async battle(data: Rest<BattleInit>): Promise<boolean> {
++    const ready = await this.battleImages.prepare(data, this.game.textures, loadImage, !this.game.scene.isActive('battle'));
++    if (!ready) return false;
+     if (this.place) this.game.scene.sleep(this.place);
+     this.game.scene.start('battle', { ...data, dpr: this.dpr, still: this.still });
++    return true;
+   }
+-  endBattle(): void { this.game.scene.stop('battle'); if (this.place) this.game.scene.wake(this.place); }
++  endBattle(): void { this.battleImages.cancel(); this.game.scene.stop('battle'); if (this.place) this.game.scene.wake(this.place); }
+ }
+diff --git a/src/ui/useBattle.ts b/src/ui/useBattle.ts
+index 2a09a755..d5f24c95 100644
+--- a/src/ui/useBattle.ts
++++ b/src/ui/useBattle.ts
+@@ -66,3 +66,3 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
+     ready(() => needPacks([bankOf(foe.level), ...(rite(f) ? [bankOf(3), bankOf(5)] : [])]), () => void world!.battle({ foe, scene: f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: dragon.stage, look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
+-      .then(() => show({ kind: 'battle', fight: f, start })));
++      .then(started => { if (started) show({ kind: 'battle', fight: f, start }); }));
+   };
