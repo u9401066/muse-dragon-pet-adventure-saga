@@ -303,6 +303,7 @@
 - **適合**：五年級（四年級也可）｜自 INd-III-9；社 Ab-III-3
 - **注意**：混濁不等於污染。「水變清就會天下大變」是民間傳說，不必寫。
 - **來源**：[水利署](https://www.wra.gov.tw/cp.aspx?n=3697)、[環境部水質資訊](https://water.moenv.gov.tw/Public/CHT/River/Zhuoshui.aspx)
+- **補充**：環境部頁面寫明「上游集水區崩塌地多，造成河水含沙量極高」，也寫它目前仍有輕度到中度汙染（懸浮泥沙拉高指數，另有畜牧與生活汙水），所以小註只說「灰多半是因為泥沙，乾不乾淨要另外檢查」。[粘板岩沖積土與水稻（中華農業研究，1976）](https://www.airitilibrary.com/Publication/Index/0376477X-197609-25-3-183-190-a)：溪州、田尾、西螺、北斗一帶的稻田是粘板岩沖積土。泥沙沉澱的時間：[華盛頓州立大學推廣教材](https://wpcdn.web.wsu.edu/extension/uploads/sites/82/2023/02/Evaluating-Your-Soil-Texture-1.pdf)，沙最先沉，黏土要好幾小時到好幾天。
 
 #### C05 澎湖的石柱
 - **事實**：岩漿流出來冷卻、收縮，裂成一根一根的柱子，多半是六角形，也有五角、七角的。那就是玄武岩。
@@ -328,6 +329,7 @@
 - **適合**：三、五年級｜自 INe-II-2、INa-III-3；國 Bc-II-2
 - **注意**：不寫「全世界唯一」。二氧化碳濃的低窪處會讓人缺氧，不可以叫孩子趴下去吸。
 - **來源**：[蘭陽博物館](https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/614c128e-abbf-11ea-94d3-2760f1289ae7/)、[蘇澳鎮公所](https://www.suao.gov.tw/cp.aspx?n=6924)、[臺灣地景保育網](https://landscape.forest.gov.tw/Front/land_search/Landscape.aspx?id=kVsq7hIIvoI%3D&Sn=314)
+- **補充**：[勞動部：乾冰與二氧化碳](https://www.mol.gov.tw/1607/1632/1640/13911/)，二氧化碳比空氣重，會沉在低處、在不通風的地方累積，造成頭痛、頭暈、昏倒；[勞動部：切勿貿然進入搶救](https://www.mol.gov.tw/1607/1632/1640/16505/post)；[職業安全衛生設施規則第 177 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0060009&flno=177)，可燃性氣體有爆炸之虞時不得使用煙火，所以不可以用火試空氣；[美國地質調查所 FS 172-96](https://pubs.usgs.gov/fs/fs172-96/)，會積在凹地與不通風的小屋裡。
 
 #### C08 水往上流
 - **事實**：台東都蘭有一條灌溉小溝，看起來水往高處流。其實水仍往低處走，是旁邊的路和樹斜得更厲害，騙了眼睛。
@@ -452,6 +454,7 @@
 - **適合**：三年級｜國 Ad-II-3、Ba-II-1；社 Bb-II-1
 - **注意**：結局兩說都不判贏。
 - **來源**：[羅東鎮公所](https://www.lotong.gov.tw/cp.aspx?n=17713)、[宜蘭縣政府](https://www.e-land.gov.tw/cp.aspx?n=14747)
+- **補充**：兩種說法剛好分別寫在兩個官方網頁上，鎮公所寫「群猴棲息」，縣政府寫「有一大石，狀似猴子」。
 
 #### E05 鹿港
 - **事實**：至少四種說法：從前鹿群多；米倉叫「廘」，字形變成鹿；從巴布薩族的話音譯；港的形狀像鹿。
@@ -529,7 +532,7 @@
 - **來源**：[新竹市政府](https://www.hccg.gov.tw/ch/home.jsp?id=48&parentpath=&mcustomize=municipalnews_view.jsp&toolsflag=Y&dataserno=202010250003&t=MunicipalNews&mserno=201601300178)、[教育部台語辭典：九降風](https://sutian.moe.edu.tw/zh-hant/su/27498/)
 - **補充**：[關鍵評論網（書摘）](https://www.thenewslens.com/article/91401)，「三分日曬，七分風乾」與一天要移架子好幾次的「移風」。原卡的新竹市政府網址這次回 403，打不開。
 
-### G　老行業與生活（10 則）
+### G　老行業與生活（11 則）
 
 #### G01 碎瓦鋪的鹽田
 - **事實**：台南北門井仔腳的鹽田，把破瓦片一塊塊拼在池底，引海水進來曬。瓦片讓鹽不沾泥，也比泥土容易晒熱，水乾得快。1818 年遷到現在的位置，是現存最老的瓦盤鹽田。冬春雨少，最好曬鹽。
@@ -538,6 +541,7 @@
 - **適合**：三、五年級｜自 INe-II-2、INe-II-3、INc-II-6；社 Ab-III-1
 - **注意**：蒸發是水跑掉、鹽留下，不是「水變成鹽」。遷址年份晚於旅人，放小註。
 - **來源**：[雲嘉南濱海國家風景區](https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/369)、[科技大觀園：清代製鹽](https://scitechvista.nat.gov.tw/Article/C000003/detail?ID=54d2df46-bee0-47ef-b88a-a4894188ce04)
+- **補充**：[科技大觀園](https://scitechvista.nat.gov.tw/Article/C000003/detail?ID=54d2df46-bee0-47ef-b88a-a4894188ce04)寫明瓦盤的好處：滷水不滲漏、隔開泥土所以色澤好、容易吸熱所以結晶快。缺點也有：結晶太快，雜質不容易釋出，鹽粒不夠堅實。厚度兩處不一致：這一頁寫「厚約六厘米之破缸片」，[雲嘉南風景區](https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/369)寫「厚約6公厘的瓦缸片」（6 公厘就是六毫米）；小註不寫厚度。
 
 #### G02 石滬
 - **事實**：用石頭在淺海疊出彎彎的矮牆，不用水泥。漲潮時魚跟著水游進來，退潮水退了，魚留在牆裡。澎湖有五百多口，七美的雙心石滬最有名。常常是幾戶人家一起蓋、輪流用。
@@ -613,6 +617,14 @@
 - **適合**：五年級｜社 Ce-III-1、Da-III-1；自 INb-III-7
 - **注意**：不要寫成「蟲都怕樟樹」。市售除蟲丸很多是合成的萘丸，不等於樟腦。用「入侵、抵抗」時寫清楚是哪一族、哪一地；舊文獻的歧視用語不引用。樟腦有毒性，不可入口。
 - **來源**：[國教院補充教材：大嵙崁事件](https://stv.naer.edu.tw/data/supplementary/%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F%E9%87%8D%E5%A4%A7%E6%AD%B7%E5%8F%B2%E4%BA%8B%E4%BB%B6%E8%A3%9C%E5%85%85%E6%95%99%E6%9D%90-%E5%A4%A7%E5%B5%99%E5%B4%81%E4%BA%8B%E4%BB%B6.pdf)、[國教院補充教材：南庄事件](https://stv.naer.edu.tw/data/supplementary/%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F%E9%87%8D%E5%A4%A7%E6%AD%B7%E5%8F%B2%E4%BA%8B%E4%BB%B6%E8%A3%9C%E5%85%85%E6%95%99%E6%9D%90-%E5%8D%97%E5%BA%84%E4%BA%8B%E4%BB%B6.pdf)、[國教院補充教材：大豹社事件](https://stv.naer.edu.tw/data/supplementary/%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F%E9%87%8D%E5%A4%A7%E6%AD%B7%E5%8F%B2%E4%BA%8B%E4%BB%B6%E8%A3%9C%E5%85%85%E6%95%99%E6%9D%90-%E5%A4%A7%E8%B1%B9%E7%A4%BE%E4%BA%8B%E4%BB%B6.pdf)、[原住民族委員會：賽夏族](https://www.cip.gov.tw/zh-tw/tribe/grid-list/8DF9561F4FCC6AF4D0636733C6861689/info.html?cumid=8F19BF08AE220D65)、[海山學研究：三峽](https://museum.haishan.ntpu.edu.tw/%E5%82%B3%E7%B5%B1%E7%94%A2%E6%A5%AD/%E4%B8%89%E5%B3%BD/)、[教育部客語辭典：焗腦](https://hakkadict.moe.edu.tw/static/resource/%E6%8A%80%E8%97%9D/110_%E8%A9%9E%E5%88%86_026_%E7%84%97%E8%85%A6.pdf)、[農業知識入口網：煉蒸樟腦](https://kmweb.moa.gov.tw/redirect_files.php?id=161687)、[農業知識入口網：樟樹的蟲害](https://kmweb.moa.gov.tw/redirect_files.php?id=160662)、[TaiCOL](https://taicol.tw/zh-hant/taxon/t0040594)
+
+#### G11 坐船不用錢（義渡）
+- **事實**：清代臺灣的大溪多半沒有橋，渡船由私人經營時常有勒索。大甲溪的「義渡」由淡水同知婁雲設立：他先捐自己的俸祿，倡議有錢人家一起捐，不夠的用官租（官府收的稅金）補，船夫每季的工錢由官員親自發，「人隨到隨渡，不准需索片文」，並在渡頭立碑。考釋把「義渡」注為「免費的渡船服務」。濁水溪兩岸（南投名間、竹山社寮）也各留著一塊「永濟義渡碑」，碑文相同，都是縣定古蹟。
+- **有戲**：渡船只剩一個位子，五個人都有不能等的理由，沒有一個人說謊。
+- **放法**：一，舊河原的渡口。
+- **適合**：三、五年級｜社 Da-II-1、Dc-II-1；數 N-3-17
+- **注意**：「片文」考釋注為「允許通行的公文」，不是「一文錢」，不要寫成「一文錢也不准收」。〈淡水義渡記〉原文有對原住民族的歧視用語，不引用那一段。永濟義渡碑的年代，各資料寫光緒五年，換算的西元年不同（1878／1879），小註沒有寫年份。
+- **來源**：[東海大學圖書館館刊〈淡水義渡記〉考釋](https://dcollection.lib.thu.edu.tw/wp-content/uploads/2024/12/第46期館刊54-63.pdf)、[Spectral Codex：永濟義渡碑](https://spectralcodex.com/zhushan-yongji-ferry-monument/)（實地紀錄，非官方）、[澎湖輪載客船舶安全須知](https://tnc-kao.com.tw/download/澎湖輪_搭乘載客船舶安全須知.pdf)
 
 ### H　歷史上的信件與旅人（6 則）
 

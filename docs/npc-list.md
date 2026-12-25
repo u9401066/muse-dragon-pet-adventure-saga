@@ -2740,3 +2740,59 @@
 - 姿態與脾氣：嗓門大，手很輕；撿紙一定彎腰用兩隻手。
 - 立繪：需要，四種表情（平常、微笑、難過、溫柔）。
 - 外觀：`a big soft-handed 53-year-old medieval paper gatherer, broad face, dark brown down-turned eyes, short curly black hair streaked with grey, clean-shaven, small scar on the chin, brick-brown coarse tunic with dark green trim, thick shoulder cape, large wicker basket of torn papers on his back, holding one torn sheet carefully in both hands, storybook style`
+
+### 摩頓 `morton`
+
+在路邊擺水桶的老農夫，一天說不到二十個字。七十二歲，男，1.70 公尺。
+
+- 臉與髮：長方臉，曬成深褐色，眼角皺紋很深，灰白短髮，鬍子剪得短短的
+- 衣著：褪色的靛藍粗布衫，棕色短背心，褲管捲到小腿，上面全是乾掉的灰泥
+- 隨身物：一根長柄木勺
+- 姿態與脾氣：坐著不動，要想好久才開口；說完長句子會喘一口氣
+- 立繪：neutral、gentle
+- 外觀：`a quiet 72-year-old medieval farmer, long sun-browned rectangular face, deep crow's feet, short grey-white hair and short trimmed beard, faded indigo coarse shirt, brown short vest, trousers rolled to the calves and caked with dry grey mud, holding a long-handled wooden ladle, patient and laconic, storybook style`
+
+### 米卡 `mika`
+
+在爺爺家和外婆家中間傳話的孫女，今天滿十歲。女，1.36 公尺。
+
+- 臉與髮：圓臉，紅臉頰，栗色頭髮綁成兩條短辮，跑得鬆鬆的，額頭上有汗
+- 衣著：杏黃短袍，深綠背心，綁帶短靴，靴子前面磨白了
+- 隨身物：口袋裡一塊炭、幾張小紙條
+- 姿態與脾氣：走路很快，說話像背書；累了會一屁股坐在地上
+- 關係：爺爺是果園家，外婆是石匠家，兩人三十年沒說話
+- 立繪：neutral、sad、surprised
+- 外觀：`a lively ten-year-old medieval village girl, round flushed face, chestnut hair in two short loosening braids, sweat on her forehead, apricot-yellow short tunic, dark green vest, laced ankle boots worn pale at the toes, a piece of charcoal and paper slips in her pocket, quick and tired of carrying messages, storybook style`
+
+### 菲力 `philip`
+
+排第一個、最後一個上船的布商。四十歲，男，1.74 公尺。
+
+- 臉與髮：大圓臉，粗眉毛，黑色捲髮，兩撇翹鬍子，臉一急就紅
+- 衣著：酒紅外套，領口塞著鵝黃領巾，鈕扣有一顆顏色不一樣；肩上披著一條量布的長布尺
+- 隨身物：一只包鐵角的大木箱，裡面全是布
+- 姿態與脾氣：嗓門大，算錢很快，嘴硬；心軟的時候聲音會變小
+- 立繪：neutral、determined、sad、excited
+- 外觀：`a loud 40-year-old medieval cloth merchant, big round face, thick eyebrows, curly black hair, upturned moustache, wine-red coat with one mismatched button, pale yellow neckerchief, a long cloth measuring tape over his shoulder, standing beside an iron-cornered wooden trunk full of fabric, blustering but soft-hearted, storybook style`
+
+### 尤娜 `yuna`
+
+到處收破碗破瓦的曬鹽人，奶奶傳下來的池子由她顧。二十八歲，女，1.65 公尺。
+
+- 臉與髮：瓜子臉，曬成蜜色，鼻尖脫皮，深棕頭髮用白布巾包住，露出幾根碎髮
+- 衣著：米白短衫，磚紅寬褲捲到膝蓋，草編寬邊帽掛在背後，兩手戴著厚皮手套
+- 隨身物：一輛裝滿破碗破瓦的小推車；一把木槌
+- 姿態與脾氣：手腳快，對破東西比對好東西溫柔；一看到烏雲就大喊
+- 立繪：neutral、smile、determined
+- 外觀：`a brisk 28-year-old medieval salt maker woman, sun-honeyed oval face with a peeling nose tip, dark brown hair under a white headscarf, off-white short shirt, brick-red wide trousers rolled to the knee, straw hat hanging on her back, wearing thick leather gloves, a small wooden mallet in hand, a handcart of broken pottery, cheerful and practical, storybook style`
+
+### 吉諾 `gino`
+
+屋頂漏了七個洞的旅店老闆，真心相信井裡有龍。五十歲，男，1.60 公尺。
+
+- 臉與髮：小圓臉，禿頂，兩側深棕捲髮蓬蓬的，眉毛很會動
+- 衣著：深紫絨布背心，補丁一塊疊一塊，白襯衫袖口磨毛，脖子上掛一串票
+- 隨身物：小簿子〈聽龍筆記〉；一盞提燈
+- 姿態與脾氣：說話像在變戲法，愛把手指放在嘴唇上；聽懂自己差點闖禍以後，馬上自己去補救
+- 立繪：neutral、excited、surprised、sad
+- 外觀：`a theatrical 50-year-old medieval innkeeper, small round face, bald crown with puffy dark brown curls at the sides, expressive eyebrows, deep purple velvet waistcoat covered in patches, white shirt with frayed cuffs, a string of paper tickets around his neck, a small notebook and a lantern, hopeful showman, storybook style`
