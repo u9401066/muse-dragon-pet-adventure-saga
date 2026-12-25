@@ -1,0 +1,31 @@
+{
+  "chapterId": "ch-g5-river-moved",
+  "title": "河搬走了",
+  "curriculum": [
+    "自 INd-III-9",
+    "自 INd-III-10",
+    "社 Ab-III-2",
+    "社 Ab-III-3"
+  ],
+  "status": "draft",
+  "gradeBand": [
+    5,
+    6
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "（佔位：M5-4-3〈河搬走了〉還沒有寫。地圖東橋遺址已經畫好，等這一幕寫完，把 status 改成 published，地圖就會開放。）",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "not-yet",
+      "title": "還沒有寫"
+    }
+  }
+}
