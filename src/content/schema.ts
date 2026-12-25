@@ -350,6 +350,18 @@ export const terrainSchema = z.object({
 });
 export type Terrain = z.infer<typeof terrainSchema>;
 
+const line = z.array(z.tuple([z.number(), z.number()])).min(2);
+/** 全圖的地理折線，由 scripts/maps/draw-kingdom.ts 產生；行走的世界由它長出來（src/engine/realm.ts） */
+export const shapeSchema = z.object({
+  land: line, isles: z.array(line), lake: line, rivers: z.array(line), oldRiver: line, cliffs: z.array(line), forest: line,
+  roads: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), pts: line })), lanes: z.array(line),
+});
+/** 大道旁的小站（docs/stations.md）。region 是大區代號；crown 是都城四周 */
+export const stationFileSchema = z.object({
+  stations: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), name: z.string().min(1), region: z.string().regex(/^[a-z0-9-]+$/), grade: z.number().int().min(3).max(7), at: z.tuple([z.number(), z.number()]) })).min(1),
+});
+export type Station = z.infer<typeof stationFileSchema>['stations'][number];
+
 // ── 地區地圖與對手 ─────────────────────────────────────
 
 /** 失名者種類；對應的學科見 src/engine/foe.ts（WORLD §7.2.1） */

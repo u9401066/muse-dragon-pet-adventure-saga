@@ -24,10 +24,11 @@ export function roomEdges(zone: Plan, width: number, height: number, top: number
   const door = x === -1 ? w / 2 : (x + .5) * TILE;
   const gap = Math.max(0, height - top - h - bottom) / 2;
   const span = Math.max(w, width) + 4;
-  const upper = Math.max(128, top + gap + 2);
-  const lower = bottom + gap + 2;
-  return { w, h, door, upper, lower, roof: Math.max(span, 1.65 * upper),
-    path: Math.max(span + 2 * Math.abs(w / 2 - door), 1.72 * lower) };
+  // 原圖是正方形，上下景各佔一半。以門檻為準，等比放大後只顯示鏡頭內的部分。
+  // 偶數格寬的房間，門與屋頂中軸會相差半格，兩邊都要多留這段距離。
+  const roof = Math.max(span, 2 * (top + gap + 2));
+  const path = Math.max(span + 2 * Math.abs(w / 2 - door), 2 * (bottom + gap + 2));
+  return { w, h, door, roof, path, upper: roof / 2, lower: path / 2 };
 }
 
 /** 只在進屋後載入一張圖。上下各取半幅，共用一張紋理，不擴張地板畫布。
@@ -52,9 +53,9 @@ export function mountRoom(scene: Phaser.Scene, zone: Zone, room: string, dpr: nu
       const b = roomEdges(zone, scene.scale.width / dpr, scene.scale.height / dpr, top, bottom);
       roof.setPosition(b.w / 2, 1).setDisplaySize(b.roof, b.upper * 2);
       const band = Math.max(0, (scene.scale.width / dpr - b.w) / 2);
-      const wide = Math.max(480, 10 * (band + 1));
-      west.setVisible(!!band).setPosition(-wide * .1 + 1, -b.h).setDisplaySize(wide, b.h * 2);
-      east.setVisible(!!band).setPosition(b.w - wide * .9 - 1, -b.h).setDisplaySize(wide, b.h * 2);
+      const wide = Math.max(2 * b.h, 10 * (band + 1));
+      west.setVisible(!!band).setPosition(-wide * .1 + 1, -wide / 2).setDisplaySize(wide, wide);
+      east.setVisible(!!band).setPosition(b.w - wide * .9 - 1, -wide / 2).setDisplaySize(wide, wide);
       path.setPosition(b.door, b.h - 1).setDisplaySize(b.path, b.lower * 2);
     };
     fit();

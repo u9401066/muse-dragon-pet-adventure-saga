@@ -1,12 +1,13 @@
 import { expect, test } from 'bun:test';
-import { beenAway, charted, landmarks, lastRead, lastWords, onRoad, rideTo, spotOn, trace, visited } from '../src/engine/chart.ts';
+import { beenAway, charted, landmarks, lastRead, lastWords, rideTo, spotOn, trace, visited } from '../src/engine/chart.ts';
 import { approach, atGate, isBlocked, reachable, routeTo, gatesOf, standTiles, TILE } from '../src/engine/map.ts';
 import { retell } from '../src/engine/retell.ts';
 import { apply } from '../src/save/actions.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { defaultSave } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
-import { content, places, quests, scriptOf, terrain, zones } from '../src/ui/content.ts';
+import { content, places, quests, scriptOf, zones } from '../src/ui/content.ts';
+import { realm } from '../src/ui/realm.ts';
 
 const now = new Date('2026-12-25T04:00:00Z');
 /** 走遍全鎮的足跡 */
@@ -58,7 +59,7 @@ test('驛馬只去走過的地方，而且要在大道上才叫得到', () => {
   // 更新前的存檔沒有足跡，看故事有沒有開始
   progress.explored = {}; progress.story[a.story] = { beat: 1, at: null, ending: null, turns: [] };
   expect(visited(a, progress)).toBe(true);
-  for (const p of places) expect(onRoad(terrain, p.at, places.map((x) => x.at)), p.name).toBe(true);
+  for (const p of places) expect(realm().byRoad(...p.at), p.name).toBe(true);
 });
 
 test('舊存檔補上新欄位；遇敵預設打開，之前那個預設關閉的欄位不算數', () => {

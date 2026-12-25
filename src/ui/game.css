@@ -171,6 +171,7 @@ img.stone { object-fit: contain; }
 .townmap .folk { width: 11px; height: 11px; background: #fff6e0; border: 2.5px solid var(--ink); } .townmap .me { width: 16px; height: 16px; background: var(--red); border: 3px solid #fff6e0; box-shadow: 0 0 0 2px var(--ink); } .townmap .ring { width: 40px; height: 40px; border: 3px solid var(--red); }
 .townmap > b, .stop > b { display: grid; place-items: center; width: 24px; height: 24px; color: #fff6e0; background: #2f5d7c; border: 2px solid #fff6e0; font-size: 14px; line-height: 1; } b.main { background: var(--red) !important; }
 .picked { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .picked p b { font: 700 19px var(--kai); } .picked .go { flex: none; }
+@media (max-width: 360px) { .picked { flex-wrap: wrap; } .picked p { flex: 1 0 100%; } .picked :is(button, .go) { flex: 1; white-space: nowrap; } }
 .stop { position: absolute; width: 44px; height: 44px; margin: -22px; padding: 0; border: 0; background: none; } .stop::before { content: ''; position: absolute; inset: 13px; border: 3px solid var(--ink); border-radius: 50%; background: #fff6e0aa; } .stop.been::before { background: #fff6e0; box-shadow: 0 0 0 2px #fff6e0; } .stop.on::before { border-color: var(--red); inset: 9px; } .stop > b { left: 50%; top: 2px; } .sheetmap i { pointer-events: none; }
 /* 手札小註：讀完路邊故事後，另外夾進來的一張紙條 */
 .remark { margin: 10px 0 14px; padding: 12px 14px; background: #fffaf0; border: 1px solid #d9c391; border-left: 4px solid #6f8a5b; border-radius: 4px; text-align: left; }
@@ -184,3 +185,9 @@ img.stone { object-fit: contain; }
 .rail u { width: 11px; height: 11px; background: #54331a; border-radius: 2px !important; } .rail i { width: 15px; height: 15px; background: #fff8dc; border: 3px solid var(--red); }
 .act.up { bottom: calc(222px + env(safe-area-inset-bottom)); background: #4c6340; border-color: #2d3d25; }
 .phone:has(.hud.long) :is(.toast.under, .sealed) { top: calc(146px + env(safe-area-inset-top)); }
+
+/* 小站：全圖上的小字，與手札裡的木章 */
+.sheetmap .camp { position: absolute; transform: translate(-50%, -50%); font-size: 11px; line-height: 1; padding: 3px 5px; border-radius: 9px; color: #6b2c1c; background: #f7ecd0d9; border: 1px solid #a5482f8c; white-space: nowrap; pointer-events: none; }
+.stamps { display: flex; flex-wrap: wrap; gap: 8px; }
+.stamps span { padding: 9px 11px; border: 2px solid #a5402c; border-radius: 48% 52% 50% 47%; color: #a5402c; font-size: 15px; transform: rotate(-3deg); }
+.stamps span:nth-child(even) { transform: rotate(2deg); }

@@ -1,0 +1,43 @@
+/** 走在王國裡需要的東西：地形、路邊故事，以及舊存檔的位置換算 */
+import shape from '../content/maps/kingdom-shape.json';
+import stationsJson from '../content/maps/kingdom-stations.json';
+import { stationFileSchema } from '../content/schema.ts';
+import { Realm, type Pt, type Shape } from '../engine/realm.ts';
+import type { RoadMark, SaveData } from '../save/types.ts';
+import { kingdom, talesOn, terrain } from './content.ts';
+import { endOf, regionOf, trekOn } from './road/walk.ts';
+import { WIDTH } from '../../assets/maps/expedition/route.ts';
+import type { Tale } from './world/country.ts';
+import type { SpotMark } from './world/link.ts';
+
+export const stations = stationFileSchema.parse(stationsJson).stations;
+let built: Realm | null = null;
+/** 第一次用到時才算，之後共用 */
+export const realm = (): Realm => (built ??= new Realm(kingdom, shape as unknown as Shape, terrain, stations));
+
+/** 收下的旅行木章，記在旗標裡 */
+export const stampOf = (id: string) => `stamp:${id}`;
+export const taleAt = (s: SpotMark) => talesOn(kingdom.regions[s.region]!.id)[s.fork];
+export const talesIn = (p: SaveData['progress']): Tale[] => kingdom.regions.flatMap((r, region) => talesOn(r.id).flatMap((t, fork) => (t ? [{ region, fork, title: t.title, done: !!p.story[t.id]?.ending }] : [])));
+
+/** 舊版的長路存的是「走了多遠」；換成王國地圖上的同一段路 */
+export function placeOf(pos: { zone: string; at: [number, number] } | null | undefined): [number, number] | null {
+  const region = regionOf(pos?.zone);
+  if (!pos || region < 0) return null;
+  const { pts, marks } = realm().ways[region]!, f = Math.min(3, Math.max(0, (pos.at[0] * 3) / WIDTH)), leg = Math.min(2, Math.floor(f)), want = marks[leg]! + (marks[leg + 1]! - marks[leg]!) * (f - leg);
+  let gone = 0;
+  for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1]!, pts[i]!]; gone += Math.hypot(b[0] - a[0], b[1] - a[1]); if (gone >= want) return [b[0], b[1]]; }
+  const end: Pt = pts.at(-1)!; return [end[0], end[1]];
+}
+
+/** 手札裡「走過的路」：站在哪一區的大道上、看過哪幾條小路。只會增加 */
+export function roadsAt(at: Pt, old: Readonly<Record<string, RoadMark>>): { region: string; x: number; max: number; depths: number[] } | null {
+  for (const [region, { id }] of kingdom.regions.entries()) {
+    const f = realm().progress(region, at[0], at[1]), spot = realm().spots.find((s) => s.region === region && Math.hypot(s.at[0] - at[0], s.at[1] - at[1]) < 3);
+    if (f === null && !spot) continue;
+    const t = trekOn(region, old[id], f === null ? undefined : f * WIDTH);
+    if (spot) t.depths[spot.fork] = Math.abs(endOf(t, spot.fork));
+    return { region: id, x: Math.round(t.x), max: Math.round(t.max), depths: t.depths.map(Math.ceil) };
+  }
+  return null;
+}

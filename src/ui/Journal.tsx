@@ -1,6 +1,7 @@
 /** 旅人手札：旅途與託付、拾來的文字（書庫短篇，docs/reading.md）、證物、寫錯的題 */
 import { EchoBook } from '../../assets/map/memory/Book.tsx';
 import { useState } from 'react';
+import { stampOf, stations } from './realm.ts';
 import type { Reading as Text } from '../content/schema.ts';
 import { finished, shelf } from '../engine/library.ts';
 import { beatOf, closedTo, evidenceOf, stateOf, trackedOf } from '../engine/quest.ts';
@@ -38,6 +39,7 @@ export function Journal({ here, onGo, save, first = 'road', keep, onTrack, onAns
   const chapters = journey(save.player.grade).map((z) => { const s = progress.story[z.story], end = s?.ending; return { z, end, title: chapterTitle(z.story), now: z.beats[s?.beat ?? 0]?.objective, begun: !!s && (s.beat > 0 || !!s.at) }; }), following = trackedOf(quests, progress)?.questId;
   /** 主線第二幕以後 */
   const acts = quests.filter((x) => x.thread === 'main').sort((a, b) => a.act! - b.act!).map((x) => ({ x, state: stateOf(x, progress) })), ACT = ['', '', '第二幕', '第三幕', '第四幕', '第五幕', '第六幕'];
+  const stamps = stations.filter((s) => save.progress.flags.includes(stampOf(s.id)));
   const roads = walked(progress.roads);
   const listen = (id: string) => heardIn(scriptOf(id)).some((h) => voice.canSay(h.key)) && <button type="button" className="quiet small" onClick={() => onDictate(id)}>和希爾薇練聽寫</button>;
   /** 已經讀過的部分，可以從頭再讀 */
@@ -62,8 +64,9 @@ export function Journal({ here, onGo, save, first = 'road', keep, onTrack, onAns
           {taken.length > 0 && <h3>答應過的事</h3>}
           {taken.map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{x.giver}</p><p>{x.note}</p><p className="soft">接下來：{beatOf(x, progress)?.objective}</p>
             {following === x.questId ? <p className="soft">現在就跟著這件事走</p> : <button type="button" className="quiet small" onClick={() => onTrack(x.questId)}>先做這件事</button>} {reread(x.questId)}</article>)}
-          {roads.length > 0 && <h3>走過的長路</h3>}
-          {roads.map((r) => <article key={r.id}><p><b>{r.name}</b></p><p className="soft">{r.end ? '整條路都走過了' : `最遠走到${r.far}`}，路邊的小路看過 {r.forks} 條，一共有 10 條。</p>
+          {stamps.length > 0 && <><h3>旅行木章</h3><div className="stamps">{stamps.map((s) => <span key={s.id}>{s.name}</span>)}</div><p className="soft">收了 {stamps.length} 枚。王國的大道旁，一共有 {stations.length} 個小站。</p></>}
+          {roads.length > 0 && <h3>走過的大道</h3>}
+          {roads.map((r) => <article key={r.id}><p><b>{r.name}</b></p><p className="soft">{r.end ? '從這頭走到了那頭' : `最遠走到${r.far}`}，路邊的小路看過 {r.forks} 條，一共有 10 條。</p>
             {tales.filter((t) => t.region === r.id && progress.story[t.taleId]).sort((a, b) => a.stop - b.stop).map((t) => <p key={t.taleId}>〈{t.title}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</article>)}
           {people.length > 0 && <h3>想起來的人</h3>}
           {people.map((p) => <article key={p.name}><p><b>{p.name}</b></p><p>{p.note}</p></article>)}

@@ -63,6 +63,7 @@ export class World {
   prepare(sprites: readonly string[]): Promise<void> { return this.sheets(zoneSheets(sprites)); }
 
   get zoneScene(): ZoneScene { return this.game.scene.getScene('zone') as ZoneScene; }
+  get kingdomScene(): KingdomScene { return this.game.scene.getScene('kingdom') as KingdomScene; }
   get battleScene(): BattleScene { return this.game.scene.getScene('battle') as BattleScene; }
 
   private only(key: 'kingdom' | 'zone', data: object): void {
