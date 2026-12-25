@@ -17,6 +17,42 @@
       "price": null,
       "from": "paper",
       "text": "鎖鏈書卸下的最後一個鐵環。紅帶子穿過磨薄的那一側，夾在上回讀到的地方。"
+    },
+    {
+      "plan": "g5-3-13",
+      "id": "leaf-biscuit",
+      "name": "書籤薄餅",
+      "kind": "food",
+      "price": 12,
+      "text": "抄寫士把餅烤成長長的葉子。幼龍拿來夾書，第二天翻開，只剩一條餅屑排成的線。",
+      "effect": {
+        "hunger": 28,
+        "mood": 6
+      }
+    },
+    {
+      "plan": "g5-3-14",
+      "id": "turnip-loaf",
+      "name": "桌邊蕪菁包",
+      "kind": "food",
+      "price": 18,
+      "text": "抄寫室的午飯把燉蕪菁包進麵皮裡。諾拉堅持要多捏一道邊，免得今天的告示又飄出菜香。",
+      "effect": {
+        "hunger": 43,
+        "mood": 7
+      }
+    },
+    {
+      "plan": "g5-3-15",
+      "id": "berry-lattice",
+      "name": "紅果格子派",
+      "kind": "food",
+      "price": 26,
+      "text": "漢娜把派皮編成方格，每格露出一顆紅果。幼龍數到第三排，第一排已經少了一格。",
+      "effect": {
+        "hunger": 23,
+        "mood": 21
+      }
     }
   ]
 }

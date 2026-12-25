@@ -17,6 +17,42 @@
       "price": null,
       "from": "wild",
       "text": "雷鳥換下的飛羽。指尖拂過亮邊，隔一會兒，掌心才傳來輕輕的一陣顫動。"
+    },
+    {
+      "plan": "g5-2-13",
+      "id": "wind-curd",
+      "name": "風乾羊乳酪",
+      "kind": "food",
+      "price": 12,
+      "text": "葛妲把乳酪掛在屋簷下，天天翻一面。忘了翻的那一塊，迎風這頭硬得能敲桌子。",
+      "effect": {
+        "hunger": 28,
+        "mood": 6
+      }
+    },
+    {
+      "plan": "g5-2-14",
+      "id": "wind-threads",
+      "name": "迎風米絲湯",
+      "kind": "food",
+      "price": 18,
+      "text": "蒸過的細米絲一排排晾在崖上。幼龍問要曬幾天，牧羊人說，得先問今晚的風。",
+      "effect": {
+        "hunger": 43,
+        "mood": 7
+      }
+    },
+    {
+      "plan": "g5-2-15",
+      "id": "ember-roots",
+      "name": "爐灰蜜根",
+      "kind": "food",
+      "price": 26,
+      "text": "牧羊人把紫皮的救荒根埋進熱灰裡。裂口滲出一滴金黃的蜜，幼龍才肯把鼻子挪開。",
+      "effect": {
+        "hunger": 23,
+        "mood": 21
+      }
     }
   ]
 }

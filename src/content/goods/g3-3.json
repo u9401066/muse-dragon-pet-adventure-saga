@@ -17,6 +17,42 @@
       "price": null,
       "from": "relic",
       "text": "補杯子的師傅削下一捲薄錫。小妖拿來當耳朵，隔了三張桌子也聽得到誰要添果汁。"
+    },
+    {
+      "plan": "g3-3-13",
+      "id": "fork-roll",
+      "name": "岔路小麵包",
+      "kind": "food",
+      "price": 8,
+      "text": "旅店的麵包烤成三岔。幼龍把兩頭分給你和希爾薇，自己留了最胖的那一頭。",
+      "effect": {
+        "hunger": 28,
+        "mood": 6
+      }
+    },
+    {
+      "plan": "g3-3-14",
+      "id": "peras-soup",
+      "name": "佩拉的淡湯",
+      "kind": "food",
+      "price": 14,
+      "text": "佩拉這回把鹽放在湯碗旁邊。客人喝到見底，才發現桌上還有一小碟。",
+      "effect": {
+        "hunger": 43,
+        "mood": 7
+      }
+    },
+    {
+      "plan": "g3-3-15",
+      "id": "well-jelly",
+      "name": "井水搓搓凍",
+      "kind": "food",
+      "price": 22,
+      "text": "搓凍果的籽包進布裡，在井水裡搓一搓。爐火還沒生好，碗裡的水已經結成了凍。",
+      "effect": {
+        "hunger": 23,
+        "mood": 21
+      }
     }
   ]
 }
