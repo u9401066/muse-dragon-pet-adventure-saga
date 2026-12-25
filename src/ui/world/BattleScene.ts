@@ -3,6 +3,7 @@ import { actions, dragonFrame, grown, muzzle, paintScales, scaleColors } from '.
 import { dragonProfile } from '../../../assets/dragon/growth.ts';
 import { lowerWard, raiseWard, wardFrame, type Ward } from '../../../assets/battle/ward.ts';
 import { scatter } from '../../../assets/battle/impact.ts';
+import { signatureStrike, warning } from '../../../assets/battle/signature.ts';
 import Phaser from 'phaser';
 import type { Foe } from '../../content/schema.ts';
 import { BREATH, breathOf, LOOKS, type Breath } from '../../engine/breath.ts';
@@ -32,6 +33,7 @@ export class BattleScene extends Phaser.Scene {
   private foe!: Actor;
   private measure!: ReturnType<typeof foeMeasure>;
   private ward: Ward | null = null;
+  private crest: Phaser.GameObjects.Image | undefined;
   private aura: Phaser.Tweens.Tween | null = null;
   private layers = new Map<string, Phaser.GameObjects.Image>();
   private wearing = new Map<string, Worn>();
@@ -48,7 +50,7 @@ export class BattleScene extends Phaser.Scene {
     this.shadows.clear();
     this.wearing.clear();
     this.poseTimers.clear();
-    this.d = data; this.ward = null; this.aura = null;
+    this.d = data; this.ward = null; this.aura = null; this.crest = undefined;
     const cam = this.cameras.main, H = (this.h = data.height), W = (this.w = cam.width / data.dpr);
     cam.setOrigin(0, 0).setZoom(data.dpr).setScroll(0, 0).setBackgroundColor('#ecdcb4');
     const small = dragonActor(data.stage) === 'dragon';
@@ -447,10 +449,12 @@ export class BattleScene extends Phaser.Scene {
   }
   private shieldEdge(): number { return wardFrame(this.w, this.h, this.m, this.dragon).x; }
   /** 大招和原本的 140ms 命中點同步，擋下時停在護盾上。 */
-  private heavyEffect(blocked: boolean): void {
+  private heavyEffect(blocked: boolean): (() => void) | undefined {
     if (this.d.still) return;
     const id = this.d.foe.id, x = blocked ? this.shieldEdge() : this.sylvie.x, y = this.mid(this.sylvie);
     const m = this.m, start = this.foe.x - .2 * m;
+    const land = signatureStrike(this, id, m, { x: start, y: this.mid(this.foe) }, { x, y }, this.h * .93, blocked);
+    if (land) return land;
     if (id === 'net-crab') {
       const net = this.add.graphics({ x: start, y: this.mid(this.foe) }).setDepth(6);
       const r = (blocked ? .43 : .74) * m;
@@ -548,9 +552,10 @@ export class BattleScene extends Phaser.Scene {
   strike(damage: number, blocked: boolean, heavy: boolean, onHit: () => void, delay = 0): void {
     this.time.delayedCall(delay, () => {
       this.stance('attack');
-      if (heavy) this.heavyEffect(blocked);
+      const land = heavy ? this.heavyEffect(blocked) : undefined;
       if (this.d.foe.id !== 'half-thunderbird') this.dash(this.foe, -this.w * (blocked ? .15 : heavy ? .285 : .21));
       this.time.delayedCall(this.d.still ? 0 : 140, () => {
+        land?.();
         onHit();
         if (blocked) {
           this.pose(this.sylvie, 'guard', 500, 'idle');
@@ -573,10 +578,12 @@ export class BattleScene extends Phaser.Scene {
   /** 依預告擺出姿勢：蓄力與大招前身體壓低、泛紅 */
   stance(intent: Intent): void {
     this.aura?.stop(); this.aura = null;
+    this.crest?.destroy(); this.crest = undefined;
     const { img, art } = this.foe, ready = intent !== 'attack' && this.textures.exists(`${art}-charge`);
     if (this.textures.exists(`${art}-blank`)) img.setTexture(ready ? `${art}-charge` : `${art}-blank`);
     img.clearTint();
     if (intent === 'attack') return;
+    this.crest = warning(this, this.d.foe.id, intent, this.foe.x, this.foe.y - this.foe.tall, this.m);
     if (this.d.still) { img.setTint(0xffc9b0); return; }
     const glow = { v: 0 };
     this.aura = this.tweens.add({ targets: glow, v: 1, duration: intent === 'heavy' ? 280 : 620, yoyo: true, repeat: -1, onUpdate: () => { const c = Math.round(255 - glow.v * 55); img.setTint(Phaser.Display.Color.GetColor(255, c, c - 14)); } });
