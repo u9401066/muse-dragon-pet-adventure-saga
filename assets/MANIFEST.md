@@ -2684,3 +2684,51 @@
 | `battle/spells/wind.webp` | 風息，飛羽迴旋六格 | 1536×256 WebP | 185888 | `b714db2d301d06c6c35ee6a2587079f0848b5c47679524311c6ec4c8723ca5cb` | Codex 原創，Canvas 程序繪製 |
 | `battle/spells/ice.webp` | 冰息，腳邊凝霜六格 | 1536×256 WebP | 147696 | `15a557eef050f1aab09867e4e5accc13151e8379966f8e15c5655061fca6572f` | Codex 原創，Canvas 程序繪製 |
 | `battle/spells/earth.webp` | 土息，玄武岩柱拔地而起六格 | 1536×256 WebP | 152204 | `5f4dafa84c2e3435cfc648a7ec98ec3e9f12e8e2eb388cdda0cba10d6bbdf663` | Codex 原創，Canvas 程序繪製 |
+| `portraits/malu-neutral.webp` | 瑪露平常表情半身立繪 | 1024×1024 WebP | 170112 | `ef7658dd75b5b84147269fc0d7e4830aa7bdbc1f30ec62a54935430f29615f36` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/toby-neutral.webp` | 托比平常表情半身立繪 | 1024×1024 WebP | 134710 | `9f0dfce3481f8583810c72a2623bc985ae5b9e2db1b8a184c6a7a782c8f160fb` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/wendy-neutral.webp` | 溫蒂平常表情半身立繪 | 1024×1024 WebP | 173870 | `947a23b016f837c4de52f28170e05452924b42fab9b189199c113f5f00b21a26` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/sam-neutral.webp` | 山姆平常表情半身立繪 | 1024×1024 WebP | 142890 | `aaf0e56bdf35ce7f0f028bdb85d2f0d1ff012f9bc136520d2a3908954c99c6f7` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/noah-neutral.webp` | 諾亞平常表情半身立繪 | 1024×1024 WebP | 124678 | `bb88e384807c96185496568c624afea0c74ff6edf29710aea823e69e67cf35b6` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/dolly-neutral.webp` | 桃樂平常表情半身立繪 | 1024×1024 WebP | 161282 | `9743e60e966de5c74e862e3a4375983122fa429b7216c75e850e401981584e45` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/theo-neutral.webp` | 提歐平常表情半身立繪 | 1024×1024 WebP | 154944 | `5f5bbab0543a226a375a1c72c3abd29c74c5bbb138b44f64e42a83bf050ddc13` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/kober-neutral.webp` | 寇爾平常表情半身立繪 | 1024×1024 WebP | 149562 | `39b78c721c390ddf6c178968c6b10766afc9e6a195782b7d9ab82c1b53bc1f91` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/mindy-neutral.webp` | 敏蒂平常表情半身立繪 | 1024×1024 WebP | 166840 | `86d70b792482449ca07e2c2ae9fa0970c4329cbd653929fc84466ff7c256a713` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/peter-neutral.webp` | 彼得平常表情半身立繪 | 1024×1024 WebP | 127824 | `2f2b2fe0e473aec65a03437244d0193faa6f47de7c58756d0d53f20763629106` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/joseph-neutral.webp` | 約瑟平常表情半身立繪 | 1024×1024 WebP | 149678 | `cacc6e0526824b82d9e35e38621b659b5ba20832ac99e1d778facf759bbe8f48` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/sophie-neutral.webp` | 蘇菲平常表情半身立繪 | 1024×1024 WebP | 142240 | `84720b39b22a6ef297b1d2b8d4ba3f7b6afdcff0c7633591d8f43e65db06f3ef` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `map/npc-malu.webp` | 瑪露正面立牌 | 512×768 WebP | 14224 | `29e967cafaa3a9f6bf12e087ff481a1b32c1b7ad1c835b83ae9efe41c01f7d81` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-malu-side.webp` | 瑪露右側面立牌 | 512×768 WebP | 14530 | `070ce79ff4f83bc6f3ccaad6dc7327bbed3f5cff6c70a44f7cf2b2b573923c76` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-malu-back.webp` | 瑪露背面立牌 | 512×768 WebP | 14132 | `d5a01d7f00c05ee06741abb17df46a2c7a273f55641849f051a764f2bde644dc` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-toby.webp` | 托比正面立牌 | 512×768 WebP | 8400 | `1876258fa1350d829a377a6493b6d889171cbb995a506adfb65beefbfaf54b71` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-toby-side.webp` | 托比右側面立牌 | 512×768 WebP | 8186 | `4542bf6ef76106a6e9d790392c167be8a9981421df717b90a4c831c27ed42c2e` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-toby-back.webp` | 托比背面立牌 | 512×768 WebP | 7780 | `dcde0585eb31aa9301ab99479a82b43fdf8d9630283e796d640f8b7cd892c5b9` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-wendy.webp` | 溫蒂正面立牌 | 512×768 WebP | 14094 | `c8c3fcdbd8a36455ebd1c9f3bc7b718a9d2bcbd75cde5a5ec96e7d2afe6ecd3c` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-wendy-side.webp` | 溫蒂右側面立牌 | 512×768 WebP | 14142 | `5fa1d2bf3d0c6d07b51362cd5522f1676dfc6058286e43dfb6b09bab3d559dd1` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-wendy-back.webp` | 溫蒂背面立牌 | 512×768 WebP | 13580 | `9f2c742cb883958f63e7310c1aa863a0734164fb8fb39376bada257f891721a8` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-sam.webp` | 山姆正面立牌 | 512×768 WebP | 11194 | `2214f0e24fadd55d34c711f91001a2a80ffb4f317d2a548da739581292ceda28` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-sam-side.webp` | 山姆右側面立牌 | 512×768 WebP | 13322 | `2e2837b34cb4de363ce17eb9caed5867a87db427dec0af32bbc3d3dbde3297f1` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-sam-back.webp` | 山姆背面立牌 | 512×768 WebP | 11050 | `f18877c0214f1661159da3cff38788e7fc4347654f88f6262ca671d0cd34314e` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-noah.webp` | 諾亞正面立牌 | 512×768 WebP | 6910 | `e5a0ae0d52516ed45d50c4c3e7ab3012e4d4c17afc3d8631881698922b823712` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-noah-side.webp` | 諾亞右側面立牌 | 512×768 WebP | 6570 | `c6c4c49be02274b42c1572ddcf715f5174420737549cbf5f3058090d7b5236d6` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-noah-back.webp` | 諾亞背面立牌 | 512×768 WebP | 6448 | `7ceeac2ba99b4dec54ee7528317c93628172831c8d68f425de56846a3da43715` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-dolly.webp` | 桃樂正面立牌 | 512×768 WebP | 14136 | `e83c4e9c92bb024c9bdf298840dd543ae7a7234696f55eacb10bba8a1192a8c0` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-dolly-side.webp` | 桃樂右側面立牌 | 512×768 WebP | 13294 | `efa3a1844918d62ee7f142f82d65b01bd67c1c12d3c947d8a3596f163fa12f92` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-dolly-back.webp` | 桃樂背面立牌 | 512×768 WebP | 13344 | `95d7ee7319cc02c0a40850fe707fac1002c3680ad2aa9d6a02e97b579a9914a4` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-theo.webp` | 提歐正面立牌 | 512×768 WebP | 13990 | `63f6faeae062f800838df22ff1923b76434432f2a872dd563ea3353ce1672415` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-theo-side.webp` | 提歐右側面立牌 | 512×768 WebP | 14490 | `5f0ff7e5f0028688c7b53ba2a91cddcf2452f8fd4b7fd7582e3cc16130a5b7d9` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-theo-back.webp` | 提歐背面立牌 | 512×768 WebP | 12942 | `af5c1cd6794ce70c777f6bb1c840c59de976da3e1526f19d83630380e087e137` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-kober.webp` | 寇爾正面立牌 | 512×768 WebP | 15416 | `66b60c85708a8b2c9d0114d68956db5bb3d26e324626998cea93f689a2f2f2be` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-kober-side.webp` | 寇爾右側面立牌 | 512×768 WebP | 13342 | `92e34f8d73a573a986faa20ec7c69ef2eecbb9f0fa5a92fef2e04b4206271660` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-kober-back.webp` | 寇爾背面立牌 | 512×768 WebP | 15798 | `3200b63badf118e898dbfcf8a571e3cf7526427918530c9442e37690b72b728b` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-mindy.webp` | 敏蒂正面立牌 | 512×768 WebP | 12270 | `d2e1bb30717198398123bb97066a2f42c1df9969794d1a756d3cffceae5b6e34` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-mindy-side.webp` | 敏蒂右側面立牌 | 512×768 WebP | 13446 | `22af5adf37e835c6875e262ac5cc8794a70069acc6d8eba1478e2a236f77ea57` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-mindy-back.webp` | 敏蒂背面立牌 | 512×768 WebP | 11518 | `3b9c335a291599c67db32e815f92f63aa248055d49d0c171f7ff0e0f266cfe08` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-peter.webp` | 彼得正面立牌 | 512×768 WebP | 7636 | `5d361bbfece1c90c672b50b581b32ce0e5f0b591a111bc8e6f0cd4feb02d1031` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-peter-side.webp` | 彼得右側面立牌 | 512×768 WebP | 8222 | `511a335d9f5dcc31a834ea3aba2891de066aad82248a8dd8168eec6a69def3e8` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-peter-back.webp` | 彼得背面立牌 | 512×768 WebP | 7004 | `5ddf3d2eceee1ac29a74661b898cbe8bb73d1a7370fab53dbeb03bd56e06cfe1` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-joseph.webp` | 約瑟正面立牌 | 512×768 WebP | 13976 | `26b726e43b338459f75b16a1bbe9f212d10d34a11ec1e0a8d84a9b21fd99e619` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-joseph-side.webp` | 約瑟右側面立牌 | 512×768 WebP | 15764 | `311a0b2ea4b3ea8b37c9d1d4a5e2152b37fb96ad41b5174f1647ed6fc8ecb8b1` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-joseph-back.webp` | 約瑟背面立牌 | 512×768 WebP | 13744 | `687fcdd767d3217366f0eb625868d6c10e6edaf4d783c8bb5c6ccf5c58d03401` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-sophie.webp` | 蘇菲正面立牌 | 512×768 WebP | 12140 | `2dd5cca10e15b5f499b57071513d5d804997f25643c4212ee146028eb7994427` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-sophie-side.webp` | 蘇菲右側面立牌 | 512×768 WebP | 12990 | `a1f05128ae53d8c74c3a6e746dca36f5c4af5cbf8f79663c01ef778c105df9cb` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-sophie-back.webp` | 蘇菲背面立牌 | 512×768 WebP | 11022 | `e1f1332cc867cfe97d91ffe5734cc5638b19e75f31fa409fb92e08d3987e1d34` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，每公尺 128 像素，腳底對齊 0.94 |
