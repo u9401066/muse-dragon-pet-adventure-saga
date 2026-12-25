@@ -34,7 +34,7 @@ export function Practice({ save, onAnswer, onClose }: { save: SaveData | null; o
     <section className="sheet practice">
       <h2>學科練習</h2>
       <div className="scroll">
-        <p className="soft">一次十題，不計時，答完馬上看解說。{save ? '答錯的會記進手札，不給經驗和金幣。' : '從封面進來的練習不會留下紀錄。'}</p>
+        <p className="soft">一次十題，不計時，答完馬上看解說。{save ? '練習不會得到經驗和金幣，答錯的題目會記進手札。' : '從封面進來的練習不會留下紀錄。'}</p>
         {chips('科目', SUBJECTS, subject, (v) => { setSubject(v); setUnit(null); })}
         {chips('年級', GRADES, grade, (v) => { setGrade(v); setUnit(null); })}
         {chips('題目', SOURCES, source, setSource)}
@@ -42,7 +42,7 @@ export function Practice({ save, onAnswer, onClose }: { save: SaveData | null; o
           <option value="">全部單元</option>{units.map(([id]) => <option key={id} value={id}>{UNIT.get(id) ?? id}</option>)}</select></label>
         {failed ? <p>題目沒有下載成功。<button type="button" className="quiet small" onClick={() => setTries(tries + 1)}>再試一次</button></p>
           : ready !== grade ? <p className="soft">正在準備題目……</p>
-          : <p className="soft">{count === 0 ? '這一科這個年級，還沒有這種題目。換一種試試看。' : source === 'lost' || source === 'made' ? '每次出的題目都不一樣。' : `現在有 ${count} 題可以練。`}</p>}
+          : <p className="soft">{count === 0 ? '這個年級的這一科還沒有這種題目。換一種試試看。' : source === 'lost' || source === 'made' ? '每次出的題目都不一樣。' : `現在有 ${count} 題可以練。`}</p>}
       </div>
       <div className="row"><button type="button" className="quiet" onClick={onClose}>回去</button><button type="button" className="go" disabled={ready !== grade || count === 0} onClick={start}>開始</button></div>
     </section>
