@@ -21,19 +21,19 @@
     "t01": {
       "type": "tale",
       "title": "又走回來了",
-      "text": "天剛亮，你們走到一個大路口。路中央立著一根木柱，上面插著五支木牌。規矩很簡單：柱子上有孔，孔朝著哪條路，插在裡面的木牌就指哪條路。\n\n「三燈港，走這邊。」你念。木牌的漆掉了一半，別人只看得到「三火巷」，你還讀得出來。\n\n你們照著牌子走。太陽剛升起來，一路照著你的左眼，暖暖的。走著走著，路邊的草越來越高，顏色卻越來越淡，像墨水裡加了太多水。希爾薇忽然站住了。\n\n「我們……要去哪裡？」她問。\n\n她從來不問這種話。幼龍歪著頭，也想不起來。只有你還記得。\n\n「三燈港。」你說。\n\n「對，三燈港。」希爾薇抬起頭。前面一片白茫茫，什麼也看不見。「先回去。一條路要是忘了自己通到哪裡，走在上面的人也會跟著忘。」\n\n你們踩著自己的腳印往回走。太陽爬到樹梢的時候，前面出現一根木柱，五支木牌，還有一間冒著煙的旅店。\n\n一個留八字鬍的男人站在門口，手裡已經端好了兩碗湯。\n\n「回來啦？」他說，「你們是這三天的第四批。」",
+      "text": "春天到了，雪融了，路也好走了。你和希爾薇、幼龍一早出門，要往三燈港去。\n\n天剛亮，你們走到一個大路口。路中央立著一根木柱，上面插著五支木牌。柱子上有孔，每個孔朝著一條路，插在裡面的木牌就指著那條路。\n\n「三燈港，走這邊。」你念。木牌的漆掉了一半，別人只看得到「三火巷」，你還讀得出來。\n\n你們照著牌子走。太陽剛升起來，一路照著你的左眼，暖暖的。走著走著，路邊的草越來越高，顏色卻越來越淡，好像快要變成白的。希爾薇忽然站住了。\n\n「我們……要去哪裡？」她問。\n\n她從來沒有忘記過路。幼龍歪著頭，也想不起來。只有你還記得。\n\n「三燈港。」你說。\n\n「對，三燈港。」希爾薇抬起頭。前面一片白茫茫，什麼也看不見。「我們先回去。這條路變白了，走在上面的人，會忘記自己要去哪裡。」\n\n你們踩著自己的腳印往回走。太陽爬到樹梢的時候，你們又看見那根木柱，還有一間冒著煙的旅店。\n\n一個留八字鬍的男人站在門口，手裡已經端好了兩碗湯。\n\n「回來啦？」他說，「這三天，你們是第四批走錯路的人。」",
       "next": "n01"
     },
     "n01": {
       "type": "narration",
-      "text": "這裡是岔路旅店。留八字鬍的老闆叫哈洛，腰上一大串鑰匙，走一步，響一聲。廚娘佩拉從廚房探出頭來喊：「湯鹹不鹹？」連門外的馬都抬起頭。",
+      "text": "這裡是岔路旅店。留八字鬍的男人是老闆哈洛，腰上掛著一大串鑰匙，走一步，響一聲。廚娘佩拉從廚房探出頭來喊：「湯鹹不鹹？」她嗓門好大，連門外的馬都抬起頭。",
       "en": "This is Harold. He is the innkeeper. His keys ring when he walks. Pella is the cook. She has a very big voice.",
       "next": "n02"
     },
     "n02": {
       "type": "line",
       "speaker": "harold",
-      "text": "坐，先喝湯。走錯路的人，肚子都特別餓。",
+      "text": "坐下來，先喝湯。走錯路的人，肚子都特別餓。",
       "en": "Sit down and eat. Lost people are always hungry.",
       "listen": "hungry",
       "next": "n03"
@@ -41,7 +41,7 @@
     "n03": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "我們照著路標走，卻走回來了。",
+      "text": "真奇怪。我們明明照著路標，往三燈港走，卻走進一條白茫茫的路，只好回來。",
       "en": "We followed the sign. But we came back here.",
       "listen": "sign",
       "next": "n04"
@@ -49,21 +49,21 @@
     "n04": {
       "type": "line",
       "speaker": "harold",
-      "text": "每個人都這麼說。以前一年有兩三個，這三天，天天都有。",
+      "text": "每個走回來的人都這麼說。以前一年只有兩三個，可是這三天，天天都有人走錯。",
       "en": "They all say that. Before, it was two or three a year. Now it is every day.",
       "next": "n05"
     },
     "n05": {
       "type": "line",
       "speaker": "dragon",
-      "text": "路壞掉了？",
+      "text": "是不是路壞掉了？",
       "en": "Is the road broken?",
       "next": "n06"
     },
     "n06": {
       "type": "line",
       "speaker": "harold",
-      "text": "路沒壞，路標也一支沒少，是我親手插回去的。客人簿在這裡，誰來誰走，我天天記。",
+      "text": "路好好的，路標也沒有少，五支都是我親手插回去的。這本是客人簿，誰來誰走，我天天都記。你們看看，能不能找出原因。",
       "en": "No. I put the signs back myself. Look at my book. I write in it every day.",
       "next": "p01"
     },
@@ -144,14 +144,14 @@
     "n08": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "三支沒錯，兩支不對。毛病在路標上，我們去看看。",
+      "text": "有三支路標沒有錯，兩支不對。問題出在路標上，我們出去看看。",
       "en": "Three signs are right. Two are wrong. Let us go and look.",
       "listen": "wrong",
       "next": "s01"
     },
     "s01": {
       "type": "narration",
-      "text": "柱子比希爾薇還高，上頭鑿了六個孔。木牌有五支，還有一個孔是空的。你把它們畫在手札上，上面是北，右邊是東。\n　　　　　七井礦場　石磨鎮\n（空的）　　路　標　長明城\n　　　　　封印書庫　三燈港",
+      "text": "柱子比希爾薇還高，上頭鑿了六個孔。木牌只有五支，西邊有一個孔是空的。你把它們畫在手札上，上面是北，右邊是東。\n　　　　　七井礦場　石磨鎮\n（空的）　　路　標　長明城\n　　　　　封印書庫　三燈港",
       "en": "There are five signs on the post. But there are six holes. The hole in the west is empty.",
       "listen": "empty",
       "next": "s02"
@@ -159,20 +159,20 @@
     "s02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "少一支牌子？還是多一個洞？",
+      "text": "五支牌子，六個洞。是少了一支牌子，還是多挖了一個洞？",
       "en": "Is one sign missing? Or is there one hole too many?",
       "next": "s03"
     },
     "s03": {
       "type": "narration",
-      "text": "旅店門口吵了起來。哈洛拉著一個綁頭巾的車夫走到柱子旁邊。大雨沖走了爛泥，底下露出兩道長長的車轍，是車輪壓出來的溝，正好從路標腳邊擦過去。",
+      "text": "你們還在想，旁邊就吵了起來。哈洛拉著一個綁頭巾的車夫走到柱子旁邊，指著地上。大雨沖走了爛泥，底下露出兩道長長的溝，是車輪壓出來的，叫作車轍，正好從路標旁邊擦過去。",
       "en": "Harold pulls a man to the post. There are two long lines in the ground. Wheels made them.",
       "next": "s04"
     },
     "s04": {
       "type": "line",
       "speaker": "harold",
-      "text": "多恩！那天晚上只有你有車。路標就是你撞壞的！",
+      "text": "多恩，你看這兩道車轍！那天晚上，只有你有車。路標一定是你撞壞的！",
       "en": "Dorn! Only you had a cart that night. You hit the sign!",
       "listen": "cart",
       "next": "s05"
@@ -180,14 +180,14 @@
     "s05": {
       "type": "line",
       "speaker": "sailor",
-      "text": "不是我！路太爛，我的車這三天都停在馬廄裡，一步也沒動。",
+      "text": "不是我！路那麼爛，我的車這三天都停在馬廄裡，一步也沒動過。",
       "en": "Not me! My cart was in the stable. It did not move!",
       "listen": "move",
       "next": "s06"
     },
     "s06": {
       "type": "narration",
-      "text": "馬廄的女孩潔米抱來一根量東西的長桿。你們先量地上的兩道溝，再量多恩的兩個車輪。桿子上刻著細細的格子，你把兩個數字都記在手札頁邊。",
+      "text": "馬廄的女孩潔米抱來一根量東西的長桿。要知道是不是多恩的車，量一量就清楚了。你們先量地上兩道溝離多遠，再量多恩的兩個車輪離多遠，把兩個數字都記在手札上。",
       "en": "Jamie brings a long stick. You measure the lines in the ground. Then you measure the cart.",
       "listen": "stick",
       "next": "s07"
@@ -210,41 +210,41 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "smile",
-      "text": "對不上！我就說嘛，一步也沒動。",
+      "text": "大小不一樣，根本對不上！我就說嘛，我的車一步也沒動。",
       "en": "It does not fit! I told you.",
       "next": "s09"
     },
     "s08b": {
       "type": "line",
       "speaker": "sailor",
-      "text": "等等，你把桿子放上去看。我的輪子一邊進了溝，另一邊就在外面。",
+      "text": "等等，你把桿子放上去看。我的車一邊的輪子進了溝，另一邊的輪子就跑到外面了，根本對不上。",
       "en": "Wait, look again. One wheel fits. The other wheel does not.",
       "next": "s09"
     },
     "s09": {
       "type": "narration",
-      "text": "希爾薇蹲下來摸了摸。溝底是石頭，還長著厚厚的青苔。這兩道溝很老很老了，它們穿過高高的草，一直往東南去。以前，一定有許多車子走過那裡。",
+      "text": "希爾薇蹲下來摸了摸溝底，上面長著厚厚的青苔。這不是三天前壓的，是很久以前的車轍。它們穿過高高的草，一直往東南邊去。從前，一定有許多車子走那條路。",
       "en": "The lines are very old. Many carts went that way long ago. Now there is only tall grass.",
       "next": "s10"
     },
     "s10": {
       "type": "line",
       "speaker": "harold",
-      "text": "……多恩，對不起，今天的湯算我的。那到底是誰撞的？",
+      "text": "多恩，對不起，是我錯怪你了。今天的湯我請客。可是，那天晚上到底是誰撞到路標的？",
       "en": "Dorn, I am sorry. Your soup is free today. Then who hit it?",
       "next": "s11"
     },
     "s11": {
       "type": "line",
       "speaker": "girl",
-      "text": "你們看，蹄印！有馬繞著柱子走。不是灰馬，牠那晚鎖著。去問老信使！",
+      "text": "你們看，這裡有蹄印！有一匹馬繞著柱子走過。不是我們家的灰馬，牠那天晚上鎖在馬廄裡。去問老信使，他最懂馬了！",
       "en": "Look at this! A horse walked around the post. Go and ask the old courier. He knows horses.",
       "listen": "horse",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "馬廄裡暖烘烘的。一位白頭髮的老人把乾草一層一層鋪進馬欄裡，鋪得又平又軟。那格馬欄是空的，沒有馬。他肩上斜背著一只舊信袋。",
+      "text": "你們跟著潔米走進馬廄。一位白頭髮的老人把乾草一層一層鋪進馬欄裡，鋪得又平又軟。可是那格馬欄是空的，沒有馬。他就是老信使，肩上斜背著一個舊信袋。",
       "en": "It is warm in the stable. An old man puts down soft hay. But there is no horse.",
       "next": "c02"
     },
@@ -252,21 +252,21 @@
       "type": "line",
       "speaker": "old-courier",
       "expr": "sad",
-      "text": "信袋本來有兩只，另一只在我的馬背上。十六年前，牠不要我，自己走了。",
+      "text": "你們問我為什麼替一格空馬欄鋪草？我在等我的馬。十六年前，牠自己走掉了。我的信袋本來有兩個，另一個還在牠背上。",
       "en": "I had two bags. The other one is on my horse. Sixteen years ago, it walked away.",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "girl",
-      "text": "他一到下雨天就腿疼，三天沒出馬廄了，每晚都在這裡念認路的口訣。",
+      "text": "他一到下雨天就腿疼，三天沒出馬廄了，撞路標的事他不知道。不過他會念一首認路的口訣，每天晚上都念。",
       "en": "His legs hurt in the rain. He stays here. He says a rhyme every night.",
       "next": "c04"
     },
     "c04": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "口訣我只念得出五句。孩子，本子上的字淡了，你替我念念看。",
+      "text": "可是口訣我只念得出五句，後面那句忘了。孩子，我的本子上寫著，字卻變淡了。你替我念念看。",
       "en": "I only know five lines. Child, please read this for me.",
       "next": "p02"
     },
@@ -334,7 +334,7 @@
     "c05": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "「照著左眼」……後面呢？念了十六年，念到這裡，嘴裡就空了。",
+      "text": "「照著左眼」……後面是什麼呢？我念了十六年，每次念到這裡，就接不下去。",
       "en": "Sun on your left eye. And then? I do not know.",
       "listen": "left",
       "next": "c06"
@@ -343,7 +343,7 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "今天早上！太陽一直照著我們的左眼！",
+      "text": "左眼？我們今天早上走錯的那條路，太陽就是一直照著左眼！",
       "en": "This morning! The sun was on our left eyes!",
       "listen": "morning",
       "next": "tm1"
@@ -351,7 +351,7 @@
     "tm1": {
       "type": "testify",
       "speaker": "harold",
-      "prompt": "哈洛跟著你們走進馬廄。他還是不相信自己插錯了。聽他說完，找出和口訣對不上的那一句。\n　　　　　七井礦場　石磨鎮\n（空的）　　路　標　長明城\n　　　　　封印書庫　三燈港",
+      "prompt": "哈洛跟著你們走進馬廄。他還是不相信自己插錯了，一支一支說給你們聽。聽他說完，找出和口訣對不上的那一句。\n　　　　　七井礦場　石磨鎮\n（空的）　　路　標　長明城\n　　　　　封印書庫　三燈港",
       "claims": [
         {
           "text": "七井礦場那支朝北。清早站在那裡，太陽照著右耳。"
@@ -388,13 +388,13 @@
       "type": "line",
       "speaker": "harold",
       "expr": "surprised",
-      "text": "我從北邊開始，一支挨著一支插，插完剩一個孔，就以為那是多的。",
+      "text": "難怪！那天晚上黑漆漆的，我從北邊開始，一支挨著一支插。插完還剩一個孔，我就以為那個孔是多的。",
       "en": "I started in the north. I put them in one by one. One hole was left at the end.",
       "next": "c08"
     },
     "c08": {
       "type": "narration",
-      "text": "你重新畫了一張。三燈港挪到隔壁的孔，朝南。封印書庫也挪到隔壁的孔，朝西。空的孔就換到東南邊了，那兩道老車轍，也往東南邊去。\n　　　　　七井礦場　石磨鎮\n封印書庫　　路　標　長明城\n　　　　　三燈港　　（空的）",
+      "text": "你重新畫了一張。三燈港挪到隔壁的孔，朝南。封印書庫也挪到隔壁的孔，朝西。這樣，空的孔就換到東南邊了。剛才那兩道老車轍，也是往東南邊去。\n　　　　　七井礦場　石磨鎮\n封印書庫　　路　標　長明城\n　　　　　三燈港　　（空的）",
       "en": "You draw it again. Move this sign to the south. Move that one to the west. Now the southeast is empty.",
       "listen": "south",
       "next": "c09"
@@ -402,20 +402,20 @@
     "c09": {
       "type": "line",
       "speaker": "harold",
-      "text": "那個孔是木匠多鑿的吧。我記得路標向來就是五支呀。",
+      "text": "原來是我插錯了，真對不起大家。可是東南邊那個孔，應該是木匠多挖的吧？我記得路標一直都只有五支。",
       "en": "Maybe that hole is a mistake. There were always five signs.",
       "next": "c09b"
     },
     "c09b": {
       "type": "line",
       "speaker": "girl",
-      "text": "那木匠怎麼留了一盒釘子？就在馬廄的架子底下，我去拖出來！",
+      "text": "如果只有五支，那盒釘子怎麼會用不完？木匠留了一盒釘子在馬廄的架子底下，我去拖出來！",
       "en": "But he left a box here, too. It is under the shelf!",
       "next": "c10"
     },
     "c10": {
       "type": "narration",
-      "text": "潔米把木盒拖到燈下。蓋子上刻著：「路標專用。一支四根，不多不少。」裡面的釘子用油布包著，一根也沒有用過。你數了兩遍，二十四根。",
+      "text": "潔米把木盒拖到燈下。蓋子上刻著：「路標專用。一支四根，不多不少。」裡面的釘子用油布包著，一根也沒有用過。你數了兩遍，一共二十四根。",
       "en": "Jamie finds a box of nails. Four nails for each sign. You count them. There are twenty-four.",
       "listen": "nails",
       "next": "c11"
@@ -442,21 +442,21 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "六支！跟孔一樣多！",
+      "text": "是六支！六支牌子，六個孔，剛剛好！",
       "en": "Six signs! And six holes!",
       "next": "c13"
     },
     "c12b": {
       "type": "line",
       "speaker": "girl",
-      "text": "我來排排看，四根一堆……一共六堆。六支！跟孔一樣多！",
+      "text": "我來排排看，四根一堆……一共六堆，所以是六支！六支牌子，六個孔，剛剛好！",
       "en": "Four, eight, twelve, sixteen, twenty, twenty-four. That makes six signs! And six holes!",
       "next": "c13"
     },
     "c13": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "有第六支，就有第六條路……我的馬，就是在里程石那裡走丟的。",
+      "text": "所以真的有第六支路標，也有第六條路，就在東南邊……我的馬，就是在那條路的里程石旁邊走丟的。",
       "en": "So there is a sixth road. I lost my horse there, by the stone.",
       "listen": "stone",
       "next": "c14"
@@ -464,7 +464,7 @@
     "c14": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "那條路會讓人忘記，可是你不會忘。路上請你提醒我們，要找什麼。",
+      "text": "那我們去里程石那裡找找看。可是走上那條路，我們都會忘記自己要做什麼，只有補頁人不會。路上請你提醒我們，好嗎？",
       "en": "That road makes us forget. But you do not forget. Please help us remember.",
       "listen": "forget",
       "next": "t02"
@@ -472,7 +472,7 @@
     "t02": {
       "type": "tale",
       "title": "慢慢唱的歌",
-      "text": "傍晚又下起雨來。老信使的腿走不了遠路，就坐在馬廄門口，教你們唱他量路的歌，又在你手心放了十顆小石子。\n\n「月亮下河，洗她的銀梳……」他只會三句，「忘了是誰教我的。那個人說，第四句要到了家才唱。」\n\n希爾薇的步子和他一樣大，所以由她提著燈走。今天早上，你們只走到一半就回頭了。\n\n幼龍等不及，衝在最前面，歌唱得又快又響。不一會兒，牠說：「十顆都換完了，到了！」\n\n四周只有草和雨，沒有石頭。\n\n「路沒有變短，」希爾薇說，「是歌變短了。」\n\n你們走回路口，從頭再來。一句歌，四步路，不快也不慢，像一匹慢慢走的馬。唱完十遍，換一顆石子。換到第三顆，路標看不見了。換到第六顆，旅店的燈光也看不見了。\n\n第九顆才放進口袋，希爾薇的歌聲停了。她看著手裡的燈，眼睛空空的，就像今天早上那樣。",
+      "text": "傍晚又下起雨來。老信使的腿走不了遠路，就坐在馬廄門口，教你們唱他量路的歌，又在你手心放了十顆小石子。唱十遍歌，就把一顆石子換到另一個口袋。十顆都換完，就走到里程石了。\n\n「月亮下河，洗她的銀梳……」他只會三句，「忘了是誰教我的。那個人說，第四句要到了家才唱。」\n\n希爾薇的步子和他一樣大，所以由她提著燈走。\n\n幼龍等不及，衝在最前面，歌唱得又快又響。不一會兒，牠說：「十顆都換完了，到了！」\n\n可是四周只有草和雨，沒有石頭。\n\n「你唱得太快了。」希爾薇說，「歌唱完了，路還沒有走完。」\n\n你們走回路口，從頭再來。一句歌，四步路，不快也不慢，像一匹慢慢走的馬。唱完十遍，換一顆石子。換到第三顆，路標看不見了。換到第六顆，旅店的燈光也看不見了。\n\n第九顆才放進口袋，希爾薇的歌聲停了。她看著手裡的燈，眼睛空空的，就像今天早上那樣。",
       "glossary": [
         {
           "word": "馬廄",
@@ -485,13 +485,13 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "surprised",
-      "text": "……我們在找什麼？",
+      "text": "奇怪，我想不起來了……我們在找什麼？",
       "en": "What are we looking for?",
       "next": "m02"
     },
     "m02": {
       "type": "choice",
-      "prompt": "希爾薇忘了。出發以前，她用海語，也就是外海來的話，把要找的東西寫在你的手札上。你應該念哪一行給她聽？",
+      "prompt": "希爾薇忘了。出發以前，她怕自己忘記，用海語把要找的東西寫在你的手札上。你應該念哪一行給她聽？",
       "options": [
         {
           "text": "“A box of nails in the stable.”",
@@ -511,26 +511,26 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "gentle",
-      "text": "對，路邊的大石頭。謝謝你。只剩一顆石子，快到了。",
+      "text": "對，路邊的大石頭！我想起來了，謝謝你。只剩一顆石子，快到了。",
       "en": "Yes, a big stone by the road. Thank you.",
       "next": "m04"
     },
     "m03b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "嗯……不是這個。是 stone，路邊的大石頭。只剩一顆石子，快到了。",
+      "text": "嗯……好像不是這個。啊，是 stone，路邊的大石頭！我想起來了。只剩一顆石子，快到了。",
       "en": "No, not that. It is a stone. A big stone by the road.",
       "next": "m04"
     },
     "m04": {
       "type": "narration",
-      "text": "里程石歪在草叢裡，上面的字全白了。希爾薇一直看著石頭，沒有低頭看路，腳卻自己繞開了草底下的水坑。你跟在後面，差一點就踩進去。",
+      "text": "里程石歪在草叢裡，上面的字全白了。草底下有個水坑，希爾薇沒有低頭看路，腳卻自己繞開了，好像以前走過這裡。你跟在後面，差一點就踩進去。",
       "en": "There is the stone. It is in the tall grass. Sylvie steps around the water.",
       "next": "m05"
     },
     "m05": {
       "type": "narration",
-      "text": "雨裡站著一匹棗紅色的馬，韁繩拖在地上。牠的鞍子上長出一根木柱，好多支空白的牌子轉個不停。牠走一步，就停下來，回過頭，等著。",
+      "text": "石頭旁邊，一匹棗紅色的馬站在雨裡，韁繩拖在地上。牠的背上長出一根木柱，好多支空白的牌子轉個不停。牠走一步，就停下來回頭看，好像在等什麼人。",
       "en": "A brown horse stands in the rain. It has a post on its back. It takes one step. It stops and looks back.",
       "listen": "rain",
       "next": "m06"
@@ -539,7 +539,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "gentle",
-      "text": "牠在等人說，今天要往哪裡去。沒有人說，牠就一直等。念牠的名字吧。",
+      "text": "這一定是老信使的馬。口訣本上說，馬會等人告訴牠要往哪裡去。牠等了十六年，等到連自己的名字都忘了。補頁人，請你念出牠的名字，我用盾牌守在你旁邊。",
       "en": "It is waiting for someone. Read its name. I will stand by you.",
       "next": "b01"
     },
@@ -551,7 +551,7 @@
     "t03": {
       "type": "tale",
       "title": "回頭的馬",
-      "text": "轉個不停的牌子，一支一支停下來，縮回去，最後只剩一支。那一支不是長出來的，是一塊真的木牌，用皮帶綁在鞍子旁邊。木牌的一頭削得方方的，正好是一個孔的大小，右下角刻著三道小水波。\n\n上面一個字也沒有。這一次，連你也看不見。\n\n馬甩了甩頭，抖掉一身的雨。牠用鼻子碰碰你的手，自己轉過身，往旅店走。\n\n馬廄門口，老信使提著燈。他聽見蹄聲，站著不敢動。\n\n「那年春天，我們走到里程石，我忽然想不起要去哪裡。」他說得很慢，「我下來看路。牠回過頭，等我說話，我說不出來。後來天黑了，我找不到牠。我一直以為，是牠不要我了。」\n\n馬走到他面前停下，把鼻子擱在他的肩膀上。韁繩垂下來，剛好垂到他的手邊。\n\n「回家。」老信使說，「今天往家裡走。」\n\n馬這才邁開步子，走進那格鋪好乾草的馬欄。鋪了十六年，今晚終於有馬來睡。\n\n牠背上的信袋扣得緊緊的。裡面的信，一滴雨也沒有沾到。",
+      "text": "馬想起自己的名字了。背上轉個不停的牌子，一支一支停下來，縮回去，最後只剩一支。那是一塊真的木牌，用皮帶綁在鞍子旁邊。木牌的一頭削得方方的，正好是一個孔的大小，右下角刻著三道小水波。\n\n這就是第六支路標！可是上面一個字也沒有。這一次，連你也看不見。\n\n馬甩了甩頭，抖掉一身的雨。牠用鼻子碰碰你的手，自己轉過身，往旅店走。\n\n馬廄門口，老信使提著燈。他聽見蹄聲，站著不敢動。\n\n「那年春天，我們走到里程石，我忽然想不起要去哪裡。」他說得很慢，「我下來看路。牠回過頭，等我說話，我說不出來。後來天黑了，我找不到牠。我一直以為，是牠不要我了。」\n\n原來馬一直在那條路上，等他說要往哪裡去。\n\n馬走到他面前停下，把鼻子擱在他的肩膀上。韁繩垂下來，剛好垂到他的手邊。\n\n「回家。」老信使說，「今天往家裡走。」\n\n馬這才走進那格鋪好乾草的馬欄。老信使鋪了十六年的草，今晚終於有馬來睡了。\n\n牠背上的信袋扣得緊緊的。裡面的信，一滴雨也沒有沾到。",
       "glossary": [
         {
           "word": "馬欄",
@@ -566,7 +566,7 @@
     },
     "h01": {
       "type": "narration",
-      "text": "信袋裡只剩一封信，用紅色的蠟封著。蠟上壓著一根小小的路標。哈洛拿出自己的印章來比，幾乎一模一樣，只是印章上的路標有五支，蠟上的有六支。",
+      "text": "大家把信袋打開，裡面只剩一封信，用紅色的蠟封著，蠟上印著一根小路標。哈洛拿出自己的印章來比，幾乎一模一樣。只是他印章上的路標有五支，蠟上的有六支。",
       "en": "There is one letter in the bag. It has a red seal. The seal shows six signs. But Harold has a stamp with five.",
       "listen": "letter",
       "next": "h02"
@@ -575,14 +575,14 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "gentle",
-      "text": "那圈蹄印是牠的。牠大概是想把木牌還回去，下雨地滑，才撞上了柱子。",
+      "text": "我猜，柱子旁邊的蹄印就是這匹馬的。那天晚上牠想把木牌送回來，下雨地滑，才撞上了柱子。",
       "en": "The horse came back in the rain. Maybe it wanted to return the sign. So it hit the post.",
       "next": "h03"
     },
     "h03": {
       "type": "line",
       "speaker": "harold",
-      "text": "這是我的印章，寄信的人就是我。拆吧，我看不見字，你念給我聽。",
+      "text": "這是我的印章，所以信是我寄的？我怎麼一點也不記得！上面的字我看不見，拆開吧，請你念給我聽。",
       "en": "That is my seal. So I sent this letter. Please open it. Read it to me.",
       "next": "p03"
     },
@@ -659,13 +659,13 @@
     "t04": {
       "type": "tale",
       "title": "六號房的鑰匙",
-      "text": "哈洛從你手裡接過信，看看正面，又看看背面。在他眼裡，那只是一張發黃的羊皮。\n\n「真的是我寫的？」\n\n你點點頭。最上面空著一格，那是班諾住的地方，連你也念不出來。別的字，每一個都清清楚楚。\n\n「我老是說我記性好。」哈洛說，「原來連自己忘了，我都不知道。」\n\n他把腰上的鑰匙一把一把排在桌上，排到第六把，手停住了。\n\n「六號房……大廳朝東的窗。」他抬起頭，往窗邊看。\n\n窗邊坐著一位老客人。他剛才放下了湯匙，正望著外頭黑漆漆的夜，好像聽見有人叫他，又好像沒有。哈洛張開嘴，那句話到了嘴邊，轉了一圈，又不見了。\n\n「班諾在哪裡？」幼龍問。\n\n沒有人知道。\n\n哈洛把鑰匙一把一把收回去，這次收得很輕。「每個客人睡哪一間，我都記得。」他說，「可是我從來沒問過，他們後來到家了沒有。」\n\n爐子裡的木柴塌了一塊。老信使拍拍他的肩膀。\n\n「先睡吧。」他說，「明天清早，太陽一出來，我們把路標擺好。」",
+      "text": "哈洛從你手裡接過信，看看正面，又看看背面。在他眼裡，那只是一張發黃的羊皮。\n\n「真的是我寫的？」\n\n你點點頭。信最上面空著一格，那是班諾住的地方，連你也念不出來。別的字，每一個都清清楚楚。\n\n「我老是說我記性好。」哈洛說，「原來我忘了一條路，還忘了一個朋友，自己都不知道。」\n\n他把腰上的鑰匙一把一把排在桌上，排到第六把，手停住了。\n\n「六號房……大廳朝東的窗。」他抬起頭，往窗邊看。\n\n窗邊坐著一位老客人，正望著外頭黑漆漆的夜。哈洛張開嘴，好像想問他什麼，可是那句話到了嘴邊，又想不起來了。\n\n「班諾在哪裡？」幼龍問。\n\n沒有人知道。\n\n哈洛把鑰匙一把一把收回去，這次收得很輕。「每個客人睡哪一間，我都記得。」他說，「可是我從來沒問過，他們後來有沒有平安到家。」\n\n老信使拍拍他的肩膀。\n\n「先睡吧。」他說，「明天清早，太陽一出來，我們就把路標擺好，不要再有人走錯路了。」",
       "next": "t05"
     },
     "t05": {
       "type": "tale",
       "title": "閉上眼睛",
-      "text": "雨停了。天還沒有全亮，大家都走到路口來。瑪琳背著一捲補網的線，抄寫士抱著書，多恩把車停得遠遠的，免得又有人說是他撞的。\n\n「臉朝太陽，閉上眼睛。」老信使說。\n\n太陽爬過樹梢。你閉著眼睛慢慢往右轉，暖暖的一小塊，從鼻子移到左眼，又從左眼移到左耳。\n\n「左耳！」瑪琳叫起來，「照著左耳，港有燈！」她正對著南邊。\n\n抄寫士繼續轉，轉到後腦發熱，臉正好對著西邊。「照著後腦，書庫深！」\n\n「南邊是三燈港，西邊是書庫。這簡單！」多恩把三燈港那支木牌拔起來，爬上梯子，忽然不動了。\n\n南邊的孔裡，已經插著一支牌子。",
+      "text": "第二天，雨停了。天還沒有全亮，大家都走到路口來。瑪琳背著補網的線，要去三燈港看姊姊。抄寫士抱著書，要去封印書庫。多恩把車停得遠遠的，免得又有人說是他撞的。\n\n「臉朝太陽，閉上眼睛。」老信使說。\n\n太陽爬過樹梢。你閉著眼睛慢慢往右轉，暖暖的陽光從鼻子移到左眼，又從左眼移到左耳。\n\n「左耳！」瑪琳叫起來，「照著左耳，港有燈！」她正對著南邊。\n\n抄寫士繼續轉，轉到後腦熱熱的，臉正好對著西邊。「照著後腦，書庫深！」\n\n「所以南邊是三燈港，西邊是書庫。這簡單！」多恩把三燈港那支木牌拔起來，爬上梯子，忽然不動了。\n\n南邊的孔裡，已經插著一支牌子。",
       "next": "k01"
     },
     "k01": {
@@ -686,39 +686,39 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "smile",
-      "text": "對喔，它先搬家，位子就空出來了！",
+      "text": "對喔，讓書庫那支先搬走，位子就空出來了！",
       "en": "Oh, yes! Move that one first. Then we have a hole!",
       "next": "k03"
     },
     "k02b": {
       "type": "line",
       "speaker": "sailor",
-      "text": "擠不進去，裡面有人了！得先讓封印書庫搬到西邊。",
+      "text": "擠不進去，裡面已經有一支了！得先把封印書庫搬到西邊，位子才會空出來。",
       "en": "It does not fit! We must move the other sign first.",
       "next": "k03"
     },
     "k03": {
       "type": "narration",
-      "text": "潔米扶梯子，佩拉遞釘子。一支木牌四根釘，咚，咚，咚，咚。你拿起刷子，把掉漆的字一筆一筆描好。「三火巷」不見了，三燈港回來了。",
+      "text": "潔米扶梯子，佩拉遞釘子。一支木牌四根釘，咚，咚，咚，咚。你拿起刷子，把掉漆的字一筆一筆描好。「三火巷」又變回「三燈港」，誰都看得懂了。",
       "en": "Jamie holds the ladder. Pella gives you the nails. You paint the words again. Now everyone can read them.",
       "next": "k04"
     },
     "k04": {
       "type": "narration",
-      "text": "五支都站好了，每一支的右下角都有三道小水波。東南邊的孔空著，看得見後面一小塊天空。哈洛打開油布，還剩四根釘子，等了十六年，一根也沒有生鏽。",
+      "text": "五支木牌都站好了，每一支的右下角都有三道小水波，和第六支一樣。東南邊的孔還空著。哈洛打開油布，剛好剩下四根釘子，是留給第六支路標的。",
       "en": "Five signs are up. One hole is still empty. Harold looks in the box. There are four nails left.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "text": "希爾薇攤開地圖。從路口往東南，過了里程石，路就斷了，後面全是白的。她的手指沿著那片白慢慢走，走到紙邊才停下來，好像本來還想往前。",
+      "text": "希爾薇攤開地圖。從路口往東南，過了里程石，路就斷了，後面全是白的。她的手指沿著那片白慢慢移動，一直移到紙邊才停下來，連她自己也不知道為什麼。",
       "en": "Sylvie opens her map. The road stops after the stone. The rest is all white.",
       "next": "d02"
     },
     "d02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "路還在。是名字不見了。",
+      "text": "那條路還在呀，我們昨天才走過。只是它的名字不見了，大家才會忘記它。",
       "en": "The road is still here. Its name is gone.",
       "next": "c20"
     },
@@ -750,14 +750,14 @@
     },
     "x01": {
       "type": "narration",
-      "text": "咚，咚，咚，咚。空白的木牌和別的牌子一樣高，一樣直。你在柱子上替哈洛寫了一行字：「這條路還沒有名字，別自己走。先進旅店問一聲。」",
+      "text": "咚，咚，咚，咚。空白的木牌釘好了，和別的牌子一樣高，一樣直。你怕有人走錯，在柱子上替哈洛寫了一行字：「這條路還沒有名字，別自己走。先進旅店問一聲。」",
       "en": "The sixth sign is back. You write under it: \"Do not go alone. Ask at the inn first.\"",
       "next": "x02"
     },
     "x02": {
       "type": "line",
       "speaker": "girl",
-      "text": "沒有字，也算路標嗎？",
+      "text": "上面沒有字，也算路標嗎？",
       "en": "It has no words. Is it still a sign?",
       "next": "x03"
     },
@@ -765,20 +765,20 @@
       "type": "line",
       "speaker": "old-courier",
       "expr": "smile",
-      "text": "算。你看，它指著呢。",
+      "text": "算啊。你看，它還是指著路，告訴大家，那邊有一條路。",
       "en": "Yes. Look, it still points.",
       "next": "x04"
     },
     "x04": {
       "type": "narration",
-      "text": "這一天，瑪琳往南，抄寫士往西，誰也沒有再走回來。傍晚有新的客人進門，哈洛拿出鑰匙，又停了一下，問：「明天，你要往哪裡去？」",
+      "text": "這一天，瑪琳往南，抄寫士往西，誰也沒有再走回來。傍晚有新的客人進門，哈洛拿出鑰匙，這次多問了一句：「明天，你要往哪裡去？」",
       "en": "Nobody comes back lost today. A new guest comes in. Harold asks, \"Where will you go tomorrow?\"",
       "listen": "tomorrow",
       "next": "e01"
     },
     "y01": {
       "type": "narration",
-      "text": "木牌靠在朝東的窗台上，旁邊放著四根釘子。哈洛在空著的孔裡掛了一盞小燈，又在柱子上貼了一張紙：「這條路先別走。旅店裡有湯。」",
+      "text": "木牌靠在朝東的窗台上，旁邊放著四根釘子，等班諾回來。哈洛在空著的孔裡掛了一盞小燈，又在柱子上貼了一張紙：「這條路先別走。旅店裡有湯。」",
       "en": "The sixth sign stands by the east window. There is a small lamp in the empty hole.",
       "listen": "lamp",
       "next": "y02"
@@ -786,7 +786,7 @@
     "y02": {
       "type": "line",
       "speaker": "girl",
-      "text": "窗邊那位客人，拿手帕把木牌擦了兩遍。",
+      "text": "好奇怪喔，窗邊那位老客人，拿手帕把木牌擦了兩遍，擦得好小心。",
       "en": "The man by the window cleaned the sign. He cleaned it two times.",
       "next": "y03"
     },
@@ -794,13 +794,13 @@
       "type": "line",
       "speaker": "old-courier",
       "expr": "smile",
-      "text": "擦吧。擦乾淨了，才好寫字。",
+      "text": "擦乾淨了好哇。等班諾回來，才好在上面寫字。",
       "en": "Good. We will need a clean sign.",
       "next": "y04"
     },
     "y04": {
       "type": "narration",
-      "text": "這一天，瑪琳往南，抄寫士往西，誰也沒有再走回來。天黑以後，小燈亮了。哈洛站在燈底下，問一位新來的客人：「明天，你要往哪裡去？」",
+      "text": "這一天，瑪琳往南，抄寫士往西，誰也沒有再走回來。天黑以後，小燈亮了。哈洛站在燈底下，問一位新來的客人：「明天，你要往哪裡去？」以前，他從來不問的。",
       "en": "Nobody comes back lost today. The small lamp is on. Harold asks, \"Where will you go tomorrow?\"",
       "listen": "tomorrow",
       "next": "e02"
