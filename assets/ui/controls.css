@@ -12,7 +12,7 @@
   --brass: inset 0 0 0 1px #ffe199, inset 0 0 0 3px #9b672f, inset 0 0 0 4px #633915, 0 2px 4px #1b0e0966;
   --pressed: inset 0 1px #fffbdf, inset 0 -2px #be945a, inset 0 0 6px #93633866, 0 1px 2px #26180d40;
 }
-.phone :is(.sheet,.bubble,.hud,.dock) {
+.phone :is(.sheet,.bubble,.hud) {
   background: var(--studs),var(--vellum);
   border: 2px solid #482512;
   border-radius: 8px;
@@ -64,18 +64,13 @@
 
 .title h1 { --cell: 0 0; --size: 1.48em; }
 .guide-walk { --cell: 100% 0; --size: 24px; }
-.gem-bag { --cell: 33.3333% 0; }
-.gem-notes { --cell: 66.6667% 0; }
-.gem-atlas { --cell: 33.3333% 50%; }
-.gem-leave { --cell: 0 50%; }
-.cog { --cell: 66.6667% 100%; }
 .bag .top h2 { --cell: 33.3333% 0; }
 .bag:has(.keeper) .top h2 { --cell: 100% 100%; }
 .coins { --cell: 33.3333% 100%; --size: 24px; }
 .skill.guard { --cell: 66.6667% 50%; }
 .skill.breath { --cell: 100% 50%; }
 .skill.combo { --cell: 0 100%; }
-:is(.title h1,.bag .top h2,.coins,.skill,.guide-walk,.dock [class^=gem-],.cog)::before {
+:is(.title h1,.bag .top h2,.coins,.skill,.guide-walk)::before {
   content: ""; display: inline-block; vertical-align: middle; flex: none; pointer-events: none;
   width: var(--size,32px); height: var(--size,32px);
   background: var(--travel-kit) var(--cell) / 400% 300% no-repeat;
@@ -87,25 +82,71 @@
 .phone .skill:enabled { box-shadow: var(--pressed); }
 .phone .skill.combo:enabled { box-shadow: var(--brass); }
 .phone .skills.next .skill { --size: clamp(16px,5.1vw,23px); font-size: 15px; }
-.phone .dock { background: var(--vellum); }
-.phone .dock [aria-expanded=true] { background: #7a45221f; box-shadow: inset 0 0 0 1px #a7753b, inset 0 0 8px #7a452238; }
-.phone .pal em { color: #fff1cb; background: linear-gradient(#743d27,#492211); box-shadow: 0 0 0 1px #d8ab63; }
-.phone .pal .face { box-shadow: 0 0 0 1px #c29456; border-radius: 50%; }
+/* 走路介面。底紙留實色，圖片尚未載入時照樣能讀文字。 */
+.phone .dock {
+  background: #f6e6c5;
+  border-style: solid; border-color: #482512;
+  border-image: var(--dock-frame) 24 48 16 fill / 12px 24px 8px;
+  box-shadow: 0 -2px 5px #22180e55;
+}
+.gem-bag { --cell: 0%; }
+.gem-notes { --cell: 25%; }
+.gem-atlas { --cell: 50%; }
+.gem-leave { --cell: 75%; }
+.cog { --cell: 100%; }
+.phone :where(.dock [class^=gem-],.cog)::before {
+  content: ""; pointer-events: none; width: var(--size); height: var(--size);
+  background: var(--walk-icons) var(--cell) center / 500% 100% no-repeat;
+}
+.phone .cog { border: 2px solid #482512; border-radius: 8px; background: #edd5a1; box-shadow: var(--brass); }
+.phone .cog::before { content: var(--cog-label, ""); display: grid; place-items: center; font: 700 14px/1 var(--sans); }
+.phone .dock [aria-expanded=true] {
+  background: #7a45221f;
+  box-shadow: inset 0 -3px #782311, inset 0 0 0 1px #a7753b, inset 0 0 8px #7a452238;
+}
+.phone :is(.dock button,.cog,.ribbon button):active { box-shadow: inset 0 3px 7px #371604aa; }
+.phone :is(.dock [class^=gem-],.cog):active::before { transform: translateY(2px) scale(.9); }
+
+/* 兩人的頭像框都靠左，右下方空給等級，窄螢幕只縮框，不動按鈕和量表。 */
+.phone .pal { --frame: min(62px, 100% + 6px); grid-template-rows: 38px auto auto; }
+.phone .pal::before {
+  content: ""; position: absolute; pointer-events: none; z-index: 1;
+  top: 18px; left: 50%; width: var(--frame); aspect-ratio: 124 / 88;
+  transform: translate(-50%,-48%); background: var(--pal-ring) center / contain no-repeat;
+}
+.phone .pal .face {
+  width: calc(var(--frame) * .61); height: auto; aspect-ratio: 1; align-self: center;
+  border-radius: 50%; transform: translateX(-26.3%); box-shadow: 0 0 0 1px #c29456;
+}
+.phone .pal em {
+  z-index: 2; top: calc(11px + var(--frame) * .24); right: calc(50% - var(--frame) / 2 + 2px);
+  min-width: calc(var(--frame) * .58 - 4px); padding-inline: 2px;
+  color: #fff1cb; background: #4c240f; text-align: center;
+}
 .phone .pal i { background: #58351f; box-shadow: 0 0 0 1px #553414; }
 .phone .pal i b { background: linear-gradient(#b6cc76,#5d7936); }
 .phone .pal i.low b { background: #ce4c2d; }
-.phone .heed { color: #fff1cb; background: #a52a17; border: 1.5px solid #ffe8ab; box-shadow: 0 1px 2px #361608aa; }
-.phone .cog { border: 2px solid #482512; border-radius: 8px; background: var(--vellum); box-shadow: var(--brass); }
-.phone .ribbon [role=tab][aria-selected=true] { color: #fff3cc; background: linear-gradient(#673c23,#492819); box-shadow: inset 0 0 0 1px #c89a58, inset 0 0 0 3px #381c0e; }
-/* 浮動搖桿半透明，深淺兩圈邊線讓它在雪地與夜路上都看得清楚。 */
-.phone .stick {
-  border: 2px solid #3a1c0dcc; background: radial-gradient(circle, #f7dfaa33 52%, #3a1c0d4d 56%, #ffe19aa6 60% 64%, #48210b8c 68%);
-  box-shadow: 0 0 0 1.5px #fff1c4b3, 0 3px 8px #230d0866;
+.phone .heed {
+  z-index: 2; color: #fff8db; background: #a52a17 var(--walk-heed) right center / 200% 100% no-repeat;
+  box-shadow: 0 1px 2px #361608aa; text-shadow: 0 1px 1px #3f1007;
 }
-.phone .stick i {
-  background: radial-gradient(circle at 35% 23%,#996038,#592910 55%,#32170a 73%); opacity: .92;
-  box-shadow: inset 0 0 0 2px #3c1b0f,inset 0 0 0 4px #d8ab63,0 0 0 1.5px #fff1c4b3,0 4px 6px #2910068c;
+.phone .heed:empty { background-position: left center; }
+
+/* 兩個頁籤共用一張圖。把另一格收進外側邊框再裁去，保留四個角與提醒印。 */
+.phone .ribbon [role=tab] { isolation: isolate; font-size: clamp(12px, 3.85vw, 15px); background: #ebd39f; box-shadow: none; border-color: transparent; }
+.phone .ribbon [role=tab]::before {
+  content: ""; pointer-events: none; position: absolute; z-index: -1;
+  inset: -1px -65px -1px -1px; clip-path: inset(0 64px 0 0);
+  border-image: var(--walk-tab) 16 144 16 16 fill / 8px 72px 8px 8px;
 }
+.phone .ribbon [aria-selected=true] { color: #621d0d; text-decoration: underline; text-underline-offset: 3px; }
+.phone .ribbon [aria-selected=true]::before {
+  inset: -1px -1px -1px -65px; clip-path: inset(0 0 0 64px);
+  border-image-slice: 16 16 16 144 fill; border-image-width: 8px 8px 8px 72px;
+}
+.phone .ribbon [role=tab]:active::before { filter: brightness(.85); }
+.phone .stick { background: var(--stick-base) center / contain no-repeat; box-shadow: 0 3px 8px #230d0866; }
+.phone .stick i { background: var(--stick-knob) center / contain no-repeat; box-shadow: 0 4px 6px #2910068c; }
 @media (max-width: 355px) {
   .phone .sheet { padding-inline: 13px; }
   .phone .title > div { padding-inline: 17px; }
