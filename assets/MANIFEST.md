@@ -1456,3 +1456,23 @@
 | `portraits/matty-smile.webp` | 馬提對話立繪，smile | 918×1024 WebP | 94778 | `94790d9d4fb359becdee4b995cc077be98e11edfe732f5a74f304d7f586b022e` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md matty 的年齡外貌、服飾及比例，寫實中古奇幻，馬提對話立繪，smile，透明去背 |
 | `portraits/matty-surprised.webp` | 馬提對話立繪，surprised | 907×1024 WebP | 91600 | `b9fecde5e7b45220c23de2d44dd161292b6f80827967f2c7b63b8a9d492d3e41` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md matty 的年齡外貌、服飾及比例，寫實中古奇幻，馬提對話立繪，surprised，透明去背 |
 | `portraits/raymond-smile.webp` | 雷蒙對話立繪，smile | 880×1024 WebP | 84398 | `77f990c38ec2045d3e8db9639bb5f999b02d798c6cdd35408596ab9a20423b03` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md raymond 的年齡外貌、服飾及比例，寫實中古奇幻，雷蒙對話立繪，smile，透明去背 |
+| `map/semester/air-rack.webp` | 樹間的晾繩 | 292×244 WebP | 49198 | `96a85aeaf1916be285815df5d4fe2bd20e54e5ccc7caf37efdeab0b6d2b15426` | ImageGen，兩棵樹之間牽著繫白布條的繩子，舊紙一張張夾在繩上。 |
+| `map/semester/gw-box.webp` | 裝封存文書的木箱 | 110×104 WebP | 6936 | `e09675ce1b1b307dfb7a7a127806f89361410b93e383a1f291ef0a1b76650ec8` | ImageGen、自製向量繪圖，淺木箱裡排著十七份繫好單子的舊文書。 |
+| `map/semester/m3gone-cloaks.webp` | 掛斗篷的架子 | 148×244 WebP | 11682 | `8727e29ceb61602f42ddd9a019eae41f28fb1ed6fd48b583e76281fb6316b3c9` | ImageGen、ImageMagick，四件深淺不同的斗篷各掛一塊木牌，最右一件留著深色水漬。 |
+| `map/semester/m3letters-shelf.webp` | 十八封信的架子 | 152×56 WebP | 3812 | `178c8ebc642e36608972d35d2298b38f8334cec53c5fd473046d1d7df15f1a4b` | ImageGen、ImageMagick，淺木層板上直立一排封信，紅火漆朝外，右側留著空位。 |
+| `map/semester/m3sing-sheep.webp` | 石頭羊 | 148×124 WebP | 7916 | `fe00747697fcb350862a97c0a1a0ce0d201f7da57c6574954552255cf869f258` | ImageGen、ImageMagick，長草裡的白石形似捲角長臉的羊，背上覆著一層青苔。 |
+| `map/semester/not-drafts.webp` | 攤開的底稿 | 188×104 WebP | 13104 | `ea6740cc65825578a04e685e2f91b5798b85ca03c102fc50b1633578073d0991` | ImageGen，五疊舊告示從深褐到淺黃依次排在長桌上。 |
+| `map/semester/not-drawer.webp` | 沒有木牌的抽屜 | 72×40 WebP | 1944 | `64b86e346b47cad550ea51e2e129c2fc3417b81e60da9e816d36e0c8edd9c8b1` | ImageGen，半開的扁木屜露出淺色底板，屜面只有一顆圓鈕。 |
+| `map/semester/not-ladder-after.webp` | 換了新板的小梯 | 110×100 WebP | 7696 | `ba843bba3a35de990b301dd3586bef5c2e0a55400302aa65e43e4520c8481e0c` | ImageGen，原來破損的第三級換上淺色新木板，底下仍是舊木架。 |
+| `map/semester/not-ladder.webp` | 斷了一級的小梯 | 110×100 WebP | 8212 | `46bd382f5be8cfef04f0555634a4f8fdd68fbb512746ba760f47248d7f0414a8` | ImageGen，三級木梯凳的頂板從中斷裂，兩側露出粗糙斷面。 |
+| `map/semester/notice-desk.webp` | 窗邊的書桌 | 174×180 WebP | 16860 | `d7070afd04aa45a2cf0440d8cba57977082dbae4824e5d843e88e7dea1a97da5` | ImageGen，鵝毛筆依長短排好，紙張邊緣與木桌前沿平行。 |
+| `map/semester/notice-door.webp` | 告示庫的側門 | 139×268 WebP | 22586 | `c87ee7413e2791c7031a07989d8735c9f9bb1cfb5ad15451e1192925f22af106` | ImageGen，窄窄的石拱門裡嵌著木門，門上有一塊留著墨線的小木牌。 |
+| `map/semester/notice-drawers.webp` | 一整牆的小抽屜 | 286×296 WebP | 49698 | `8c86a843a85fb426fa0518923990ff906829d461461f1dff520560a0aa3c99e8` | ImageGen、自製向量繪圖，成排小木屜掛著標牌，左側塞滿文件，右側空著。 |
+| `map/semester/post.webp` | 掛上小牌的岔路口路標 | 148×302 WebP | 14932 | `f9c13b462ed7c330cb9429f12bae5be476b4acfc93e83c61ae63cd1ca9952809` | ImageGen、ImageMagick，六支木箭頭交錯指向兩側，第六支下方用短繩繫著小木牌。 |
+| `map/semester/relay-house.webp` | 換馬亭 | 708×410 WebP | 80974 | `4e09bc9c395476975152ebdbbf9c993b6c811d26cf9d2c2b8dab1e83e4b57393` | ImageGen、ImageMagick，石屋右側的瓦頂塌了一角，馬頭木雕下方是入口，左側窗前有石槽。 |
+| `map/semester/relay-ropes.webp` | 圍起來的那一角 | 384×202 WebP | 25784 | `0849d3595d4f7c3ea03cd8202f996a6b1d8c03d25d90d7b1529e385b45d8fef3` | ImageGen、ImageMagick，粗繩掛著三條警示紅布，後面露出倒斜的柱子、碎瓦與青草。 |
+| `map/semester/relay-roster.webp` | 換馬的木牌 | 64×68 WebP | 1982 | `713dec8b7bfad0eeecfe52bed6de9423d7160c9276e8404cc55c0553103acbb1` | ImageGen、ImageMagick，繩子懸著的小木牌上有三排模糊的炭筆記號。 |
+| `map/semester/relay-slots.webp` | 牆上的信格 | 576×244 WebP | 37354 | `39656a2dd2359af3acf5643fdca6f3284152e17dfd60f0d1ceaf5f1ecfa87e88` | ImageGen、ImageMagick，六排木格前各有一片木牌，上五排空著，最下排留有成疊的信件。 |
+| `map/semester/ts-desks-joined.webp` | 併在一起的兩張桌子 | 316×264 WebP | 40100 | `0af8700f2b108911138675a2919c69f1e1c01af34e629f8a7c7e4969d411e789` | ImageGen、自製向量繪圖，兩張桌子的接縫合出九個完整蠟圈，桌邊圍著三把椅子。 |
+| `map/semester/ts-desks.webp` | 窗下的舊書桌 | 162×156 WebP | 13638 | `dfa80cf785921cdee2eec302c6a9de70b061c5e700076fc1bd366692cedecd3e` | ImageGen、自製向量繪圖，舊抄寫桌的左沿留下一列半圓蠟痕。 |
+| `map/semester/ts-eight.webp` | 八種抄錯的樣子 | 182×124 WebP | 12596 | `1ae79dc9ab85eb86d63445f1d985fb7f53d7377b9c0b811bf434206733b80ad1` | ImageGen、自製向量繪圖，泛黃大紙上分八格繪小記號，末格鵝毛筆旁還有一隻蝸牛。 |
