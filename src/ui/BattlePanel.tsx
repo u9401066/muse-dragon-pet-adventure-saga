@@ -32,6 +32,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
   const used = useRef(new Set<string>()), missed = useRef<Question[]>([]);
   const opened = useRef(start).current;
   const next = (d: Duel) => { const q = draw(pool.current!, used.current, d.difficulty, Math.random); used.current.add(q.id); return q; };
+  const pet = growth.name;
   const [duel, setDuel] = useState<Duel>(() => newDuel(foe.hp, team, opened));
   const [q, setQ] = useState<Question>(() => next(newDuel(foe.hp)));
   const [picked, setPicked] = useState<number | null>(null);
@@ -141,8 +142,8 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
     const show = play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460);
     setDuel(r.next); sound.play(skill);
     if (skill === 'guard') { scene.guard(); show(r.next); setNote('希爾薇把盾立在你身前，能擋下一次攻擊。'); }
-    else if (skill === 'breath') { scene.breath(r.dealt, () => show(r.next)); setNote(`幼龍深吸一口氣，吐出${air}！`); }
-    else { scene.combo(r.dealt, () => show(r.next)); setNote(`長劍裹上${air}，希爾薇與幼龍一起出手！`); }
+    else if (skill === 'breath') { scene.breath(r.dealt, () => show(r.next)); setNote(`${pet}深吸一口氣，吐出${air}！`); }
+    else { scene.combo(r.dealt, () => show(r.next)); setNote(`長劍裹上${air}，希爾薇與${pet}一起出手！`); }
     if (r.next.foeHp <= 0) setOver('won');
   };
   const strike = () => {
@@ -182,7 +183,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
             {opened.ally && <p className="note">{opened.ally}站到你身前：「第一下，我替你擋。」</p>}
             {opened.ember && <p className="note">掌心的餘燼還溫著。開場就帶 2 顆星。</p>}
             {clue && <p className="foe-clue">{clue}</p>}
-            {team.hunger < 50 && <p className="note">幼龍餓著肚子，龍息會變弱。先餵牠會比較好。</p>}
+            {team.hunger < 50 && <p className="note">{pet}餓著肚子，龍息會變弱。先餵牠會比較好。</p>}
             <p className="soft">{rite === 'heart' ? '每答對一題，石壁上的字就亮起幾個。整句亮完，這一層就過了。' : rite ? '這裡只有難題。每答對一題，被刮掉的字就浮回幾個。輸了也不會失去任何東西，可以再試。' : '每答對一題，牠的真名就亮回幾個字，你也會得到星星。連續答對，星星更多，能用來施展技能。'}</p>
             <div className="row outfit-row">
               <button type="button" className="quiet" onClick={() => setFitting(true)}>試穿裝備</button>
@@ -192,7 +193,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
           <>
             <h2>{over === 'won' ? '影子想起了名字' : '影子退回霧裡'}</h2>
             {over === 'won' && <p className="whole">「{foe.inscription}」</p>}
-            <p>{over === 'won' ? '路又亮了。幼龍拍了拍翅膀，等你跟上來。' : '希爾薇扶住你。「歇一口氣。下回遇見牠，我們再一起念。」'}</p>
+            <p>{over === 'won' ? `路又亮了。${pet}拍了拍翅膀，等你跟上來。` : '希爾薇扶住你。「歇一口氣。下回遇見牠，我們再一起念。」'}</p>
             <p className="soft">練習 {duel.answered} 題，答對 {duel.correct} 題{got.xp > 0 && `　經驗 +${got.xp}`}</p>
             <button type="button" className="go" onClick={() => onEnd(over === 'won', 0, missed.current)}>{over === 'won' ? '繼續趕路' : '回城鎮歇息'}</button>
           </>

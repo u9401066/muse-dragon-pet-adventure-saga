@@ -1,4 +1,6 @@
 /** 等身戰鬥演出（docs/battle.md）：左右對戰、同一條地面線、依公尺縮放。勝負由 src/engine/duel.ts 決定 */
+import { actions, dragonFrame, grown, muzzle, paintScales, scaleColors } from '../../../assets/dragon/battle.ts';
+import { dragonProfile } from '../../../assets/dragon/growth.ts';
 import { scatter } from '../../../assets/battle/impact.ts';
 import Phaser from 'phaser';
 import type { Foe } from '../../content/schema.ts';
@@ -7,7 +9,7 @@ import type { Intent } from '../../engine/duel.ts';
 import type { DragonStage } from '../../save/types.ts';
 import { loadImage } from './figures.ts';
 import { WORN } from '../art-list.ts';
-import { bladeClip, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, juvenileArt, mountOf, type Worn } from '../battle-art.ts';
+import { bladeClip, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, dragonArt, mountOf, type Worn } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
 
 export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; look?: string; /** 龍息旺度 0–5 */ vigor: number }
@@ -23,6 +25,8 @@ export class BattleScene extends Phaser.Scene {
   private m = 0;
   private sylvie!: Actor;
   private dragon!: Actor;
+  private dragonDash = 0;
+  private mouth: readonly [number, number] = muzzle.dragon;
   private foe!: Actor;
   private measure!: ReturnType<typeof foeMeasure>;
   private ward: Phaser.GameObjects.Graphics | null = null;
@@ -52,6 +56,8 @@ export class BattleScene extends Phaser.Scene {
     const size = foeMeasure(drawn ? id : '', height, img.width, img.height);
     this.measure = size;
     this.m = battleScale(W, H, small, size, lift);
+    // 大龍後移，前景只稍微拉遠，古龍參戰時孩子仍看得清希爾薇與對手。
+    if (grown(data.stage)) this.m = Math.min(this.m, H * .239, W * .196);
     this.backdrop(W, H);
     const floor = H * 0.93;
     const x = Math.min(W * (small ? .74 : .765), W * .96 - size.widest * this.m);
@@ -59,15 +65,15 @@ export class BattleScene extends Phaser.Scene {
     img.setOrigin(.5, size.origin).setScale(scale).setPosition(x, y);
     this.foe = { img, x, y, scale, tall: height * this.m, art };
     this.sylvie = this.hero('sylvie', Math.max(W * .18, this.m * .90), floor);
-    // 幼龍蹲在腳邊；少年龍以上站在希爾薇身後
-    const kind = dragonActor(data.stage);
-    this.dragon = small ? this.hero(kind, W * .414, H * .975) : this.hero(kind, W * .31, H * .83);
+    const frame = dragonFrame(data.stage, W, H, this.m, x - size.widest * this.m);
+    this.dragonDash = frame.dash;
+    this.dragon = this.hero(dragonActor(data.stage), frame.x, frame.y, frame.tall);
     // 翅膀展開不會加寬腳印，懸浮的對手投影較淡。
     const footprint = Math.min(height * .44, size.radius * .8);
-    for (const [a, r] of [[this.sylvie, HEIGHT.sylvie * .24], [this.dragon, small ? 0.3 : 0.6], [this.foe, footprint]] as const)
+    for (const [a, r] of [[this.sylvie, HEIGHT.sylvie * .24], [this.dragon, this.dragon.tall * (data.stage === 'egg' ? .29 : .40) / this.m], [this.foe, footprint]] as const)
       this.shadows.set(a, this.add.ellipse(a.x, a === this.foe ? floor : a.y, r * 2 * this.m, r * 0.36 * this.m, 0x2a1a0c, a === this.foe && lift ? .16 : .3).setDepth(1));
     this.foe.img.setDepth(2); this.sylvie.img.setDepth(3); this.dragon.img.setDepth(small ? 4 : 1.8);
-    for (const [a, ms] of [[this.sylvie, 1500], [this.dragon, 1050], [this.foe, 1700]] as const) this.breathe(a, ms);
+    for (const [a, ms] of [[this.sylvie, 1500], [this.dragon, dragonProfile(data.stage).inhale], [this.foe, 1700]] as const) this.breathe(a, ms);
     if (data.foe.lift && !data.still) this.tweens.add({ targets: this.foe.img, y: this.foe.y - 9, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   }
 
@@ -163,19 +169,52 @@ export class BattleScene extends Phaser.Scene {
     this.add.image(0, 0, key).setOrigin(0).setScale(0.5);
   }
 
-  /** 主角圖檔的畫布與腳底位置固定（docs/art-tasks.md），換動作不會跳動 */
-  private hero(who: Hero, x: number, y: number): Actor {
-    const spec = ACTOR_ART[who]!;
-    const art = who === 'juvenile' ? juvenileArt(this.d.stage, this.d.look, key => this.textures.exists(key)) : 'actor-' + who;
-    const drawn = this.textures.exists(`${art}-idle`);
-    const img = this.add.image(x, y, drawn ? `${art}-idle` : who === 'sylvie' ? who : 'dragon');
-    if (drawn) img.setOrigin(spec.foot[0] / img.width, spec.foot[1] / img.height);
-    else img.setOrigin(0.5, 0.94).setFlipX(who !== 'sylvie');
-    const scale = drawn ? this.m / spec.perMeter : (HEIGHT[who] * this.m) / img.height;
-    return { img: img.setScale(scale), x, y, scale, tall: HEIGHT[who] * this.m, art };
+  /** 同一場只產生三張半尺寸的鱗光，與原圖共用錨點。離場即釋放，換回銀白不著色。 */
+  private glaze(art: string): string {
+    const colors = scaleColors(this.d.look);
+    if (!colors.length) return art;
+    const prefix = art + '-glaze';
+    for (const pose of actions) {
+      const key = prefix + '-' + pose;
+      const image = this.textures.get(art + '-' + pose).getSourceImage() as HTMLImageElement;
+      this.textures.addCanvas(key, canvas(600, 512, 1, ({ g }) => paintScales(g, image, colors)));
+      this.events.once('shutdown', () => this.textures.remove(key));
+    }
+    return prefix;
+  }
+
+  /** 每套姿勢共用腳底原點。缺任一大龍姿勢，三張一起改用少年龍基底。 */
+  private hero(who: Hero, x: number, y: number, tall = HEIGHT[who] * this.m): Actor {
+    const spec = ACTOR_ART[who]!, stage = this.d.stage;
+    const base = who === 'sylvie' ? 'actor-sylvie' : dragonArt(stage, this.d.look, key => this.textures.exists(key));
+    const mature = grown(stage) && base === 'actor-' + stage;
+    const art = mature ? this.glaze(base) : base;
+    const drawn = this.textures.exists(art + '-idle');
+    const img = this.add.image(x, y, drawn ? art + '-idle' : who === 'sylvie' ? who : 'dragon');
+    if (who !== 'sylvie') this.mouth = mature ? muzzle[stage] : muzzle[who];
+    let scale: number;
+    if (!drawn) {
+      img.setOrigin(.5, .94).setFlipX(who !== 'sylvie');
+      scale = tall / img.height;
+    } else if (base === 'actor-egg') {
+      img.setOrigin(.5, 508 / 512);
+      scale = tall / 504;
+    } else if (mature) {
+      img.setOrigin(.5, 992 / 1024);
+      scale = tall / (840 * img.width / 1200);
+    } else {
+      img.setOrigin(spec.foot[0] / img.width, spec.foot[1] / img.height);
+      scale = tall / (spec.perMeter * HEIGHT[who]);
+    }
+    return { img: img.setScale(scale), x, y, scale, tall, art };
   }
   private breathe(a: Actor, ms: number): void {
-    if (!this.d.still) this.tweens.add({ targets: a.img, scaleY: a.scale * 1.018, duration: ms, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    if (this.d.still) return;
+    if (a.art === 'actor-egg') {
+      this.tweens.add({ targets: a.img, angle: 3, duration: ms, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      return;
+    }
+    this.tweens.add({ targets: a.img, scaleY: a.scale * 1.018, duration: ms, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   }
   /** 有對應動作圖就換上，時間到換回；沒有就只靠位移演出 */
   private pose(a: Actor, name: string, ms: number, rest: string): void {
@@ -340,13 +379,16 @@ export class BattleScene extends Phaser.Scene {
   private exhale(combo = false): void {
     if (this.d.still) return;
     const b = breathOf(this.d.foe.kind), key = this.mote(b);
-    const img = this.dragon.img, large = this.dragon.art.startsWith('actor-juvenile');
+    const img = this.dragon.img, unit = this.dragon.art.endsWith('-glaze') ? .5 : 1;
     const count = (combo ? 15 : 10) + 2 * this.d.vigor;
     const endX = this.foe.x, endY = this.mid(this.foe);
     const scale = this.m / 320 * (combo ? 1.2 : 1);
     for (let i = 0; i < count; i++) this.time.delayedCall(i * (combo ? 540 : 340) / count, () => {
-      const x = img.x + ((large ? 974 : 898) - img.displayOriginX) * img.scaleX;
-      const y = img.y + ((large ? 505 : 552) - img.displayOriginY) * img.scaleY;
+      const mouth = img.texture.key.endsWith('-breath');
+      const dx0 = mouth ? (this.mouth[0] * unit - img.displayOriginX) * img.scaleX : 0;
+      const dy0 = mouth ? (this.mouth[1] * unit - img.displayOriginY) * img.scaleY : -this.dragon.tall * .76;
+      const c = Math.cos(img.rotation), s = Math.sin(img.rotation);
+      const x = img.x + dx0 * c - dy0 * s, y = img.y + dy0 * c + dx0 * s;
       const dx = endX - x, dy = endY - y;
       const lane = Math.sin(i * 2.4), angle = Math.atan2(dy, dx);
       const p = this.add.image(x, y, key).setDepth(6).setScale(.04).setRotation(angle);
@@ -383,7 +425,7 @@ export class BattleScene extends Phaser.Scene {
   }
   breath(damage: number, onHit: () => void): void {
     this.pose(this.dragon, 'breath', 760, 'idle');
-    this.dash(this.dragon, 10, 420);
+    this.dash(this.dragon, this.dragonDash, 420);
     this.exhale();
     this.time.delayedCall(this.d.still ? 0 : 380, () => {
       onHit();

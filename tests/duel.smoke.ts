@@ -1,11 +1,14 @@
 /** Smoke／edge：回合規則、抽題、打亂選項、測繪題 */
+import { dragonFrame, scaleColors } from '../assets/dragon/battle.ts';
+import { dragonProfile } from '../assets/dragon/growth.ts';
+import { STAGES } from '../src/engine/growth.ts';
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
 import { answer, canUse, cast, clueOf, opening, draw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
-import { bladeClip, ACTOR_ART, HEIGHT, FOES, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, juvenileArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
+import { bladeClip, ACTOR_ART, HEIGHT, FOES, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS } from '../src/engine/gear.ts';
 import { FOE_ART } from '../src/ui/world/figures.ts';
 import { HIT_MATERIALS } from '../assets/battle/impact.ts';
@@ -285,14 +288,14 @@ test('營火的幫助：餘燼 2 顆星、保留真名、夥伴擋第一擊；�
   expect([plain.foeHp, plain.stars, plain.shield]).toEqual([60, 0, false]);
   expect([helped.foeHp, helped.stars, helped.shield]).toEqual([40, 2, true]);
 });
-test('外觀只影響少年龍，讀圖不全或切回銀白時三種動作一起還原', () => {
+test('少年龍外觀，讀圖不全或切回銀白時三種動作一起還原', () => {
   const poses = lookTextures('juvenile', 'flame');
   expect(poses.length).toBe(3);
   expect(lookTextures('hatchling', 'flame')).toEqual([]);
   expect(lookTextures('juvenile', 'unknown')).toEqual([]);
-  expect(juvenileArt('juvenile', 'silver', () => true)).toBe('actor-juvenile');
-  expect(juvenileArt('juvenile', 'flame', k => !k.endsWith('-hurt'))).toBe('actor-juvenile');
-  expect(juvenileArt('juvenile', 'flame', () => true)).toBe('actor-juvenile-flame');
+  expect(dragonArt('juvenile', 'silver', () => true)).toBe('actor-juvenile');
+  expect(dragonArt('juvenile', 'flame', k => !k.endsWith('-hurt'))).toBe('actor-juvenile');
+  expect(dragonArt('juvenile', 'flame', () => true)).toBe('actor-juvenile-flame');
   const bell = wardrobe.find(g => g.slot === 'bell')!;
   for (const [key, url] of poses) {
     expect(url).toEndWith('/' + key.slice('actor-juvenile-'.length) + '.webp');
@@ -328,4 +331,42 @@ test('五塔的對證印記只給塔主，普通證人沒有印記', () => {
     expect(HIT_MATERIALS[speaker]).toBeUndefined();
   }
   expect(ProofSeal({ speaker: 'bart' })).toBeNull();
+});
+
+test('青年、成年和古龍在矮手機能完整吐息，三個姿勢可裝備、缺圖整套退回', () => {
+  const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
+  const cape = wardrobe.find(g => g.slot === 'cape')!, bell = wardrobe.find(g => g.slot === 'bell')!;
+  expect(lookTextures('egg')).toHaveLength(1);
+  expect(dragonArt('egg', 'silver', () => true)).toBe('actor-egg');
+  expect(STAGES.map(stage => dragonProfile(stage).height)).toEqual([.45, .7, 1.5, 3, 6, 12]);
+  for (const stage of ['young', 'adult', 'ancient'] as const) {
+    const images = lookTextures(stage, 'frostflame');
+    expect(images).toHaveLength(3);
+    expect(dragonArt(stage, 'silver', () => true)).toBe('actor-' + stage);
+    expect(dragonArt(stage, 'silver', key => !key.endsWith('-hurt'))).toBe('actor-juvenile');
+    for (const [key, url] of images) {
+      expect(existsSync(url)).toBe(true);
+      for (const item of [cape, bell]) {
+        const plain = mountOf(key, item)!;
+        const dyed = mountOf(key.replace(stage, stage + '-glaze'), item)!;
+        expect(dyed.x * 2).toBe(plain.x);
+        expect(dyed.y * 2).toBe(plain.y);
+        expect(dyed.width * 2).toBe(plain.width);
+      }
+    }
+    for (const [w, h] of [[320, 256], [390, 380]] as const) {
+      for (const f of foes) {
+        const foe = foeMeasure(f.id, f.height, 1024, 1024);
+        const m = Math.min(battleScale(w, h, false, foe, f.lift), h * .239, w * .196);
+        const left = Math.min(.765 * w, .96 * w - m * foe.widest) - m * foe.widest;
+        const frame = dragonFrame(stage, w, h, m, left), extent = frame.tall * 580 / 840;
+        expect(frame.x - extent).toBeGreaterThan(4);
+        expect(frame.x + extent + frame.dash).toBeLessThan(left);
+        expect(frame.y - 1.018 * frame.tall).toBeGreaterThan(100);
+      }
+    }
+  }
+  expect(scaleColors('silver')).toEqual([]);
+  expect(scaleColors('frostflame')).toHaveLength(2);
+  expect(scaleColors('myriad')).toHaveLength(5);
 });
