@@ -1,6 +1,6 @@
 # 試玩版
 
-從大地圖走到石磨鎮，讀一封羊皮信，替石牛魔像喚名，讓墨線長回來。約 15 分鐘。
+三、五年級，從長明城的序章玩到寒假結束。
 
 ## 自己執行
 
@@ -37,8 +37,6 @@ const backend = { where: 'cloud', read: readSave, send: sendSave, remove: remove
 
 ## 目前的範圍
 
-- 有：大地圖走動與測繪題、石磨鎮、4 題閱讀、等身限時戰鬥（預告、星星技能、真名血條）、「太難」對手、旅人手札、三本存檔、餵龍與升級、進化成少年龍、和復名的夥伴練習。
-- 有：商店、裝備、行囊、箱子，五年級的第二個地點。
-- 還沒有：聲音、其他城鎮、青年龍以上的分支。
-- 地圖上的小人與房子是程式畫的暫用圖，等 `docs/art-tasks.md` 的「下一批」交件後替換（登記在 `src/ui/art.ts`）。
-- 新增劇本後要重跑 `scripts/fonts/subset.py`，否則新的字會變成系統字型。
+範圍與檢查表見 [`release-0.1.md`](release-0.1.md)；寫好的章節見 [`quest-progress.md`](quest-progress.md)；還缺的圖見 [`scene-objects.md`](scene-objects.md) 與 [`scene-list.md`](scene-list.md)。
+
+新增劇本後要重跑 `scripts/fonts/subset.py`，否則新的字會變成系統字型。

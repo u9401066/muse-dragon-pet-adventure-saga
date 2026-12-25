@@ -110,7 +110,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       on('blocked', (g) => setToast((t) => ({ text: WALLED[g] ?? WALLED['^']!, id: (t?.id ?? 0) + 1 }))),
       on('travel', (t) => {
         setTravel(t); at.current = t.at;
-        if (spot.current === 'kingdom' && !hold.on && !document.hidden && book.current) {
+        if (spot.current === 'kingdom' && !hold.on && !document.hidden && book.current?.save.settings.roads) {
           const encounter = road.current?.advance(t.at, terrainAt(terrain, ...t.at), places, book.current.save, foes, performance.now());
           if (encounter) setOverlay(active => active ?? { kind: 'road', encounter });
         }

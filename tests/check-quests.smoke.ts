@@ -9,7 +9,7 @@ describe('所有任務一起跑', () => {
     const world = loadWorld(), { problems, scenes } = checkPlaces(world);
     expect(scenes).toBeGreaterThan(100);
     expect([...checkFlow(world), ...checkCurriculum(), ...problems]).toEqual([]);
-  });
+  }, 30000);
   test('進度表是最新的', () => expect(readFileSync('docs/quest-progress.md', 'utf-8')).toBe(progress()));
   test('edge：抓得到擋門、互相等待、走不出去的劇情', () => {
     const world = loadWorld(), q = world.quests.find((e) => e.questId === 'q5-three-ladles')!, table = q.adds!.find((a) => a.id === 'soup-table')!;

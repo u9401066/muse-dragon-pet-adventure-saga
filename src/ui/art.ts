@@ -19,6 +19,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   石斗: 'grain-measure-restored', 守風的石像鬼: 'gate-gargoyle-restored', 舉著木板的盔甲: 'hollow-armor-blank', 放下手的盔甲: 'hollow-armor-restored', 請假的稻草騎士: 'straw-guard-restored', 北坡的老樹人: 'old-treant-restored', 石牛: 'stone-ox-restored', 小飛龍: 'parchment-wyvern-restored', 船首像: 'prow-siren-restored',
   蘇娜: 'suna', 丹尼: 'danny', 妲雅: 'daya', 老漁夫的太太: 'fisher-wife', 丹尼的太太: 'danny-wife', 補網蟹: 'net-crab-restored', 不肯退房的補網蟹: 'net-crab-restored',
   守著蘆花的老樹人: 'old-treant-restored', 看家的老樹人: 'old-treant-restored',
+  潘妮: 'penny', 洛伊: 'cairn-man',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
 /** 沒有這個表情時，依序改用相近的 */

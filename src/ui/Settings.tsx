@@ -42,6 +42,9 @@ export function Settings({ save, state, onSave, act, onClose }: { save: SaveData
         <SoundChoice on={settings.sound} onChange={(on) => act({ type: 'sound', on })} />
         <fieldset><legend>英文配音</legend>{([[true, '開啟'], [false, '關閉']] as const).map(([v, t]) => (
           <label key={t}><input type="radio" name="voice" checked={settings.voice === v} onChange={() => act({ type: 'voice', on: v })} />{t}</label>))}</fieldset>
+        <fieldset><legend>路上遇見影子</legend>{([[false, '不要'], [true, '要']] as const).map(([v, t]) => (
+          <label key={t}><input type="radio" name="roads" checked={settings.roads === v} onChange={() => act({ type: 'roads', on: v })} />{t}</label>))}</fieldset>
+        <p className="soft">打開以後，在大地圖上走遠路，偶爾會遇見失名者的影子，可以練習，也可以繞開。</p>
         <fieldset className="wrap"><legend>對話字幕</legend>{SUBTITLES.map(([v, t]) => (
           <label key={v}><input type="radio" name="subtitle" checked={settings.subtitle === v} onChange={() => act({ type: 'subtitle', mode: v })} />{t}</label>))}</fieldset>
         <p className="soft">石磨鎮第一章有錄好的英文配音。其他地方{voice.canSay('') ? '先用這台裝置的英文語音代替。' : '還沒有配音，這台裝置也沒有英文語音，所以聽不到聲音。'}長篇的信和故事不配音，讓孩子自己讀。</p>

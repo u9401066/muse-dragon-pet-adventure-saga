@@ -17,7 +17,7 @@ const breath = z.enum(BREATHS);
 const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('answer'), id: text, choice: z.number().int().min(0).max(9) }),
   z.object({ type: z.literal('dictate'), id: text, text: z.string().max(80) }),
-  z.object({ type: z.literal('voice'), on: z.boolean() }), z.object({ type: z.literal('subtitle'), mode: z.enum(['zh', 'both', 'en', 'listen']) }),
+  z.object({ type: z.literal('voice'), on: z.boolean() }), z.object({ type: z.literal('roads'), on: z.boolean() }), z.object({ type: z.literal('subtitle'), mode: z.enum(['zh', 'both', 'en', 'listen']) }),
   z.object({ type: z.literal('win'), foe: text }), z.object({ type: z.literal('look'), look: text }),
   z.object({ type: z.literal('survey'), place: text }),
   z.object({ type: z.literal('story'), chapter: text, beat: z.number().int().min(0).max(99), at: text.nullable(), turns: z.array(text).max(20).optional() }),

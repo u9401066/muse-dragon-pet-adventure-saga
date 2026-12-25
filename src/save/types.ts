@@ -178,6 +178,8 @@ export interface SaveData {
       leaderboardPublic: boolean;
       allowGuestSave: boolean;
     };
+    /** 大地圖上會不會遇見失名者的影子；SPEC §2.11 預設不設隨機遇敵 */
+    roads: boolean;
   };
   /** 對應 DB saves 列，寫入帶 baseRev 裁決（SPEC §2.17） */
   /** batches：最近結算過的動作批號，重送時用來避免重複給獎勵 */
@@ -236,7 +238,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
     visitorLog: [],
     workXpLog: [],
     daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false },
-    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh' },
+    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', roads: false },
     sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [] },
   };
 }

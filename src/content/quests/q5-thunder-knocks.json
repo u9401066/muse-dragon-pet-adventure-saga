@@ -1,0 +1,428 @@
+{
+  "questId": "q5-thunder-knocks",
+  "title": "雷鳥敲門",
+  "curriculum": [
+    "英 C-III-1"
+  ],
+  "grade": 5,
+  "thread": "companion",
+  "status": "published",
+  "zone": "thunder-cliff",
+  "giver": "芬恩",
+  "note": "有人在半夜敲門，敲三下，開了門卻沒有人。芬恩說，一位有禮貌的客人，要有人教牠下一句。",
+  "needs": [
+    "done:ch-g5-cliff-line"
+  ],
+  "cast": {
+    "finn": "芬恩",
+    "shepherd": "葛妲",
+    "nisha": "妮莎"
+  },
+  "beats": [
+    {
+      "object": "finn",
+      "at": "a01",
+      "until": "b01",
+      "objective": "到崖頂東南邊的雜貨驢車找芬恩。他說昨天半夜，有人敲他的車板"
+    },
+    {
+      "object": "home-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "晚上到葛妲的石屋，圍著屋子中間的長桌坐好，等敲門聲"
+    },
+    {
+      "object": "old-tree",
+      "at": "c01",
+      "objective": "天亮了，天也晴了。到崖頂東邊的老樹下，跟客人打招呼"
+    }
+  ],
+  "changes": [
+    {
+      "object": "finn",
+      "talk": [
+        "Knock, knock! 你要先問 Who is it? 不問，我就不能進來。",
+        "《敲門會話》，一本三枚銅幣。封面上那根羽毛，是牠自己掉的，不是我拔的。"
+      ]
+    },
+    {
+      "object": "old-tree",
+      "talk": [
+        "樹幹上多了三個淺淺的小坑，排成一排，像有人每天早上敲門。",
+        "牠不在家。天很晴，一根羽毛慢慢飄下來，落在雪上，還淡淡地亮著。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "芬恩裹著毯子坐在車上，鍋鏟橫在膝蓋上。他說昨天半夜，有人敲他的車板。叩，叩，叩，很客氣的三下。他掀開布簾，外面一個人也沒有。他剛把頭伸出去——轟！",
+      "en": "Someone knocked on my cart last night. Knock, knock, knock.",
+      "listen": "knocked",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "surprised",
+      "text": "Nobody was there! 我的帽子飛到樹上，豆子撒了一地。",
+      "en": "Nobody was there!",
+      "listen": "Nobody",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "nisha",
+      "text": "我們家也有！奶奶去開門，沒有人，然後就打雷了！",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "雪地上沒有腳印。車板上卻有三個小小的焦點，排得整整齊齊。芬恩說他摸過，指尖會麻，叫你們別碰。幼龍湊過去聞，尾巴的毛全豎了起來。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "是雷鳥！牠學會敲門了！",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "十六年前那一夜，牠看見有人敲葛妲的門。敲一敲，門就開了。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "牠大概也想先打個招呼。可是敲完門，人一出來，雷也剛好到了。葛妲說，不行，打雷的時候誰也不准開門。芬恩把鍋鏟往腿上一拍，他說，那就隔著門說話。各地的人都有辦法。",
+      "en": "We can talk through the door.",
+      "listen": "through",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "到別人家門口",
+      "text": "（芬恩的小冊子，還沒有賣完。）\n\n我趕車走過很多地方。到了人家門口，第一件事都一樣：讓裡面的人知道你來了。可是做法不一樣。\n\n【港口】\n船靠過來，不敲門，因為船沒有門。站在船頭喊：Ahoy! 對面也喊：Ahoy! 沒有人回，就不要上船。\n\n【高原】\n先在門口跺腳，把靴子上的雪跺掉。裡面的人聽見跺腳聲，就把湯端上來。不必說話，說話會喝到風。\n\n【龍】\n用額頭碰一下對方的額頭。輕一點。\n\n【我的家鄉】\n敲門。敲完，不可以自己進去，要等。裡面的人會問：\nWho is it?　（是誰？）\n外面的人要回答：\nIt's me, Finn.　（是我，芬恩。）\n要說名字。只說 It's me，裡面的人會說：「我」是誰？\n裡面的人準備好了，就說：\nCome in, please.　（請進。）\n還沒有準備好，就說：\nPlease wait a minute.　（請等一下。）\n\n最後這一句，很多人不敢說，怕客人生氣。不會的。我奶奶說，敲門是客人的禮貌，讓客人等一下，是主人的權利。客人要是真的有禮貌，聽了就會等。\n\n【沒有嘴巴的客人】\n（空白。還沒有遇過。）",
+      "glossary": [
+        {
+          "word": "權利",
+          "meaning": "可以這樣做，別人不能怪你的事"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-thunder-knocks-p01-1",
+          "level": "retrieve",
+          "prompt": "照冊子上說的，在芬恩的家鄉，敲完門以後要先做什麼？",
+          "choices": [
+            "大聲喊 Ahoy!",
+            "在門口跺跺腳",
+            "等裡面的人問話",
+            "推開門走進去"
+          ],
+          "answer": 2,
+          "explanation": "冊子寫著：「敲完，不可以自己進去，要等。裡面的人會問：Who is it?」喊 Ahoy 是港口的做法，跺腳是高原的做法。"
+        },
+        {
+          "id": "q5-thunder-knocks-p01-2",
+          "level": "infer",
+          "prompt": "四種做法都不一樣。哪一點是一樣的？",
+          "choices": [
+            "都要先說出自己的名字",
+            "都要先讓對方知道你來了",
+            "都要等對方端出熱湯",
+            "都要碰一碰對方的額頭"
+          ],
+          "answer": 1,
+          "explanation": "開頭就說：「第一件事都一樣：讓裡面的人知道你來了。」喊、跺腳、碰額頭、敲門，都是為了這件事。說名字只有芬恩的家鄉才要。"
+        },
+        {
+          "id": "q5-thunder-knocks-p01-3",
+          "level": "interpret",
+          "prompt": "「敲門是客人的禮貌，讓客人等一下，是主人的權利。」這句話想告訴主人什麼？",
+          "choices": [
+            "客人來了，一定要馬上開門",
+            "客人等太久，就會不高興",
+            "客人沒有敲門，不必理他",
+            "還沒準備好，可以請客人等"
+          ],
+          "answer": 3,
+          "explanation": "前面說很多人不敢說 Please wait a minute，「怕客人生氣」。這句話告訴主人，還沒有準備好的時候，可以放心說出來。"
+        }
+      ],
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "determined",
+      "text": "Tonight, we will be ready. 今天晚上，換我來問。",
+      "en": "Tonight, we will be ready.",
+      "listen": "ready",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "夜裡，西邊的天悶悶地亮了一下。照老規矩，羊進了圈，葛妲把門和窗都關好，連最高的小木窗也扣上了。爐子的煙走煙囪，不會悶在屋裡。每個人都坐到屋子中間，離門和窗遠遠的。",
+      "en": "We sat in the middle of the room, away from the door.",
+      "listen": "middle",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "叩，叩，叩。",
+      "en": "Knock, knock, knock.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "妮莎跳起來要去開門，葛妲一把拉住她的圍巾。「打雷天，不開門。」芬恩清了清喉嚨，坐得直直的，對著關緊的門，用他最客氣的聲音問。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "Who is it?",
+      "en": "Who is it?",
+      "listen": "Who",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "門外沒有聲音。牠在想。然後，門縫底下白白地亮了一下，很輕，很淡，像有人不好意思地舉了一下手。",
+      "en": "There was no answer. Then a soft light came under the door.",
+      "listen": "light",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠說 It's me！牠沒有嘴巴說，就用亮的！",
+      "en": "It says, \"It's me!\"",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "遠遠的雲裡，有什麼東西開始咕嚕咕嚕地滾，像一個人憋著一個很大的噴嚏。芬恩看看你，又看看桌子。桌上，六碗湯都裝得滿滿的，靠著桌邊。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "choice",
+      "prompt": "芬恩小聲問你：「我該跟牠說哪一句？」",
+      "options": [
+        {
+          "text": "“Come in, please.”",
+          "next": "b09a"
+        },
+        {
+          "text": "“Please wait a minute.”",
+          "next": "b10"
+        },
+        {
+          "text": "“Ahoy!”",
+          "next": "b09b"
+        }
+      ]
+    },
+    "b09a": {
+      "type": "narration",
+      "text": "「請進？」妮莎瞪大眼睛，「牠進來，屋頂就要出去了！」門縫底下馬上亮得好高興。芬恩趕緊搖手，朝著門大聲喊：No, no! Not yet!",
+      "en": "\"No, no! Not yet!\" said Finn.",
+      "next": "b10"
+    },
+    "b09b": {
+      "type": "narration",
+      "text": "“Ahoy!” 芬恩真的喊了。門外靜了一下，亮了兩下，看起來很困惑。「牠又不是船。」葛妲說。芬恩抓抓頭，把冊子翻到最後一段。",
+      "en": "Ahoy! But it was not a ship.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "Please wait a minute. I will check the window first.",
+      "en": "Please wait a minute. I will check the window first.",
+      "listen": "window",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "咕嚕聲停住了。真的停了。芬恩坐在原來的地方，把燈舉高，一扇一扇照過去。窗子都扣得好好的。葛妲把六只碗往桌子中間推，一只也沒有落下。",
+      "en": "The thunder stopped. It was waiting.",
+      "listen": "waiting",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "羊呢？",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "nisha",
+      "text": "都在！四十隻！",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "妮莎摀住自己的耳朵，又想了一下，請你也摀好。幼龍把頭鑽進希爾薇的斗篷裡，只剩尾巴露在外面。芬恩看了一圈，每個人都點了頭。他轉過去，對著門，說得又慢又清楚。",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "Thank you for waiting. We are ready now.",
+      "en": "Thank you for waiting. We are ready now.",
+      "listen": "Thank",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "門外的光退開了，退得很遠。接著，整條門縫一下子變白。大家一起數。「一，二，三，四……」數到三十九，雷才到，隆隆隆，低低的，從十三公里外面滾過來，像一輛很重、很有禮貌的車。",
+      "en": "We counted together. The thunder came from far away.",
+      "listen": "counted",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "湯在碗裡晃了一圈。一滴也沒有灑出來。葛妲端起她的那一碗，喝了一口。「六十年了，」她說，「第一次有雷問過我。」",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "那一夜，牠每打一次雷，都先敲三下。芬恩每一次都問 Who is it? 牠每一次都亮一下。問到第十四次，芬恩的聲音已經沙啞了。",
+      "en": "It came to the door fourteen times.",
+      "listen": "fourteen",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "sleepy",
+      "text": "It's you again. I know. I know.",
+      "en": "It's you again. I know. I know.",
+      "listen": "again",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "narration",
+      "text": "後半夜，雷走遠了。蠟燭又燒掉兩指，葛妲才起來，把高處的小木窗打開，讓屋裡透透氣。她回過頭，看著妮莎，看著芬恩，也看著你。",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "聽好。只有這一隻會等。別的雷，誰也不等。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "早上，天藍得一朵雲也沒有。葛妲先看過天，才准你們過來。雷鳥停在老樹最高的枝子上，把頭藏在翅膀底下。你們站在樹下，離樹幹還有好幾步。",
+      "en": "The next morning, the sky was blue and clear.",
+      "listen": "clear",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "這一次，換我們是客人了。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "芬恩走上前，用指節在樹幹上敲了三下。叩，叩，叩。樹枝上的雪落下來一小塊。翅膀底下露出一隻金色的眼睛，看了看他，再看了看你。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "牠把頭歪過去，豎起一根羽毛。只有那一根，在太陽底下淡淡地發亮，不刺眼，也沒有聲音。羽毛尖端往上彎，像一個問號。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "牠在問你！牠在問 Who is it?",
+      "en": "It is asking you, \"Who is it?\"",
+      "listen": "asking",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "choice",
+      "prompt": "該你回答了。照冊子上說的，客人要怎麼說？",
+      "options": [
+        {
+          "text": "“It's me,” 再說出你的名字。",
+          "next": "c07a"
+        },
+        {
+          "text": "在雪地上跺跺腳，照高原的規矩。",
+          "next": "c07b"
+        },
+        {
+          "text": "把額頭往前伸，照龍的規矩。",
+          "next": "c07c"
+        }
+      ]
+    },
+    "c07a": {
+      "type": "narration",
+      "text": "你說 It's me，再把自己的名字說得清清楚楚。雷鳥聽完，那根羽毛亮一下，暗一下，正好跟你名字的長短一樣。牠記住了。",
+      "en": "You told the bird your name.",
+      "listen": "name",
+      "next": "c08"
+    },
+    "c07b": {
+      "type": "narration",
+      "text": "你跺了兩下腳。樹上靜了一下，然後咚，咚，雷鳥也在枝子上跺了兩下。雪嘩啦啦掉下來，全落在芬恩頭上。葛妲在後面說，這一位，是高原長大的。",
+      "en": "You stamped your feet. The bird stamped, too.",
+      "listen": "feet",
+      "next": "c08"
+    },
+    "c07c": {
+      "type": "narration",
+      "text": "你把額頭往前伸，沒有走近。雷鳥在枝子上也低下頭，朝著你的方向，輕輕點了一下。中間隔著半棵樹，你的額頭卻覺得溫溫的。幼龍說，這樣算數。",
+      "en": "The bird bowed its head to you.",
+      "listen": "bowed",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "芬恩坐在驢車上，把冊子翻到最後那一段空白，補了三行，拿起來念給樹上聽。「沒有嘴巴的客人：會敲門。會亮一下。你請牠等，牠真的會等。」",
+      "en": "If you ask it to wait, it will wait.",
+      "listen": "wait",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "晚上，滿天都是星星。芬恩在車上睡得正熟。叩，叩，叩。他閉著眼睛，問了一聲 Who is it? 布簾外面淡淡亮了一下。他等著雷。沒有雷。",
+      "en": "Finn waited for the thunder. It did not come.",
+      "listen": "waited",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "原來今天晚上，牠只是來說一聲晚安。芬恩翻了個身，把毯子拉到下巴。“Good night,” 他說。外面的光又亮了一下，才輕輕暗下去。",
+      "en": "\"Good night,\" said Finn.",
+      "listen": "night",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "it-can-wait",
+      "title": "牠真的會等",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 11
+        },
+        {
+          "kind": "item",
+          "id": "star-tart"
+        }
+      ]
+    }
+  }
+}

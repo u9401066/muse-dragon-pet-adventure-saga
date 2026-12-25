@@ -1655,3 +1655,55 @@
 ### 不肯退房的補網蟹 `net-crab`
 
 和〈第四根石樁〉那一隻同種、同圖，小一號（高 0.7 公尺）。沿用 `net-crab-restored`，頭上能加一只倒扣的舊木湯碗最好。
+
+### 潘妮 `penny`
+
+鹽販的太太，在山腳下看店賣鹽。四十九歲，女，1.58 公尺。
+
+- 臉與髮：圓臉，薑黃色頭髮盤在頭巾裡，露出幾綹；笑的時候只動一邊嘴角
+- 衣著：灰藍粗布裙，白圍裙洗得很乾淨，口袋邊有一圈鹽漬；上山時圍一條芥末黃的厚圍巾
+- 隨身物：一串店鋪鑰匙
+- 姿態與脾氣：說話不大聲，記性極好；聽丈夫說大話時會豎起手指頭數
+- 關係：丈夫是鹽販；驢子阿對
+- 立繪：neutral、smile、gentle
+- 地圖：石屋裡，靠近爐邊
+- 外觀：`a sturdy round-faced woman of forty-nine, ginger hair pinned under a headscarf with loose strands, one-sided knowing smile, grey-blue rough dress, clean white apron with a faint salt stain, thick mustard-yellow shawl, shop keys at her belt, holding up fingers as if counting`
+
+### 葛妲的丈夫 `gerda-husband`
+
+妮莎的爺爺，已經過世。十八年前的秋天約四十四歲，男，1.80 公尺。只有稱呼，沒有名字。
+
+- 臉與髮：頭很大，寬額頭，深棕色鬈髮，下巴有沒刮乾淨的鬍子；那年秋天臉色發白
+- 衣著：厚羊毛背心，肩上披著毯子
+- 隨身物：鵝毛筆、幾張摺起來的羊帳
+- 姿態與脾氣：話少，看得出別人沒說的事，愛在括號裡開玩笑
+- 關係：妻子葛妲、孫女妮莎
+- 立繪：不需要（只在插圖）
+- 地圖：不上地圖
+- 外觀：`a big-headed gentle highland shepherd of forty-four, broad forehead, dark brown curls, stubble, pale from a long cough, thick wool vest, blanket over his shoulders, folding small papers into a worn brown hat`
+
+### 尤蘭 `yolan`
+
+十六年前秋天剛接班的碼頭看燈人。當年約二十七歲，女，1.66 公尺。只有刻在白柴上的話，現在下落不明。
+
+- 臉與髮：曬黑的長臉，黑色短辮，被風吹得乾乾的嘴唇
+- 衣著：深綠油布外套，袖口用繩子綁緊
+- 隨身物：小刻刀、一盞矮風燈
+- 姿態與脾氣：爽快，寫字像說話
+- 關係：接莫利的班；沒有見過托維
+- 立繪：不需要（只在插圖）
+- 地圖：不上地圖
+- 外觀：`a tanned long-faced wharf lamp keeper woman of twenty-seven, short black braid, dark green oilcloth coat with cuffs tied by string, carving words into pale driftwood with a small knife, a low storm lantern beside her`
+
+### 莫利 `morley`
+
+那座渡口的老看燈人，守了四十年碼頭燈。洛伊小時候約六十歲，男，1.63 公尺。只在洛伊的回憶裡。
+
+- 臉與髮：寬扁的臉，一大把灰白鬍子，鬍子上黏著魚鱗
+- 衣著：褪色的藍毛衣、及膝的舊皮靴
+- 隨身物：矮風燈、一罐魚油
+- 姿態與脾氣：先看水、看煙、看海鳥，再點頭或搖頭
+- 關係：小時候的洛伊替他提油；後來由尤蘭接班
+- 立繪：不需要（只在插圖）
+- 地圖：不上地圖
+- 外觀：`an old river lamp keeper of sixty, broad flat face, big grey-white beard with a few fish scales stuck in it, faded blue knitted jersey, tall worn leather boots, setting a small lantern on a low stone by the water`

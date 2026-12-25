@@ -62,6 +62,7 @@ export type GameAction =
   | { type: 'time'; mode: TimeMode }
   | { type: 'sound'; on: boolean }
   | { type: 'voice'; on: boolean }
+  | { type: 'roads'; on: boolean }
   | { type: 'subtitle'; mode: Subtitle }
   | { type: 'tick' };
 
@@ -364,6 +365,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     }
     case 'time': save.settings.time = action.mode; break;
     case 'voice': save.settings.voice = action.on; break;
+    case 'roads': save.settings.roads = action.on; break;
     case 'subtitle': save.settings.subtitle = action.mode; break;
     case 'sound': save.settings.sound = action.on; break;
     case 'tick': break;

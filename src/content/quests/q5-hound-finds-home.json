@@ -1,0 +1,446 @@
+{
+  "questId": "q5-hound-finds-home",
+  "title": "石堆犬找家",
+  "curriculum": [
+    "英 Ac-III-3"
+  ],
+  "grade": 5,
+  "thread": "companion",
+  "status": "published",
+  "zone": "thunder-cliff",
+  "giver": "阿石",
+  "note": "石堆犬想守每一座山頭，跑得滿地都是石頭。牠聽得懂大家說話，可是牠的腿聽不懂。",
+  "needs": [
+    "done:m5-back-of-the-slip"
+  ],
+  "cast": {
+    "cairn-man": "阿石",
+    "cairn-hound": "石堆犬",
+    "shepherd": "葛妲",
+    "nisha": "妮莎"
+  },
+  "beats": [
+    {
+      "object": "cairn-man",
+      "at": "a01",
+      "until": "b01",
+      "objective": "疊石堆的阿石坐在南邊的路旁，身邊滿地碎石頭。去問他出了什麼事"
+    },
+    {
+      "object": "finn",
+      "at": "b01",
+      "until": "c01",
+      "objective": "石板上刻著海語。拿去大路旁邊，請海民小販芬恩看看"
+    },
+    {
+      "object": "slip-hound-home",
+      "at": "c01",
+      "until": "d01",
+      "objective": "石堆犬又跑回來了。到岔路口，用海語叫牠停下來"
+    },
+    {
+      "object": "home-table",
+      "at": "d01",
+      "objective": "傍晚起霧了，有一個人還沒回家。到葛妲的石屋，長桌旁邊"
+    }
+  ],
+  "changes": [
+    {
+      "object": "slip-hound-home",
+      "talk": [
+        "白天我在這裡，數下山的人。天色一暗，或是起了霧，我就回我的山頭。那裡沒有人，所以要有我。",
+        "有人對我說 stay，我就留下。有人對我說 go，我就走。現在，腿和我聽的是同一句話。"
+      ]
+    },
+    {
+      "object": "cairn-man",
+      "talk": [
+        "那座山頭，我沒有去疊石堆。牠說不用，牠自己就是。",
+        "掉下來的石頭，我全撿回來了。只多出一顆小圓石，誰也不肯承認是自己放的。"
+      ]
+    },
+    {
+      "object": "finn",
+      "talk": [
+        "烏拉婆婆天天來學海語。昨天她對庫諾說 sit，庫諾真的坐下了。Very good!"
+      ]
+    },
+    {
+      "object": "scorched-ground",
+      "talk": [
+        "石頭上有人用木炭畫了一個箭頭，指著東邊那座光禿禿的山頭。旁邊寫了兩個字：「有狗。」",
+        "起霧以前往那邊看，山頭上小小的影子已經先坐好了。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "阿石坐在路旁，面前攤著一地碎石頭。他左手拿一塊，右手拿一塊，比來比去，看哪一塊才是耳朵。遠處轟隆隆地響，石堆犬從北邊衝過來，又往南邊衝過去，一路跑，一路掉。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "cairn-man",
+      "text": "前天開始的。牠說每座山頭都要有人守，牠一個全包了。",
+      "en": "It started two days ago. It wants to guard every hill by itself.",
+      "listen": "guard",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "cairn-man",
+      "text": "跑一圈，少半條尾巴。我跟在後面撿了三天，牠還是比我快。",
+      "en": "It drops half its tail every time. I follow it, but it is too fast.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "石堆犬又回來了，在你們面前煞住腳，小石子滾了一地。牠很有禮貌，先低頭打招呼。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "cairn-hound",
+      "text": "你好。北邊沒有人要下山。我再去西邊問問。",
+      "en": "Hello. Nobody in the north wants to go down. I will ask in the west.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你先休息一下，讓他把尾巴裝回去嘛！",
+      "en": "Please rest first, so he can fix your tail!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "cairn-hound",
+      "text": "好。我休息。",
+      "en": "All right. I will rest now.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "牠答應得很乾脆，四條腿卻已經跑起來了。「我聽見了！」聲音越來越遠，「是腿沒有聽見！」雪地上又多了三塊石頭。你撿起最大的一片，那是牠的肋骨。翻過來，底下刻著一行字。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "cairn-man",
+      "text": "彎彎的，是海那邊的字。我疊石頭這麼久，還沒有翻過這一面。拿去給芬恩看。",
+      "en": "These letters come from the sea. Please take the stone to Finn.",
+      "listen": "letters",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "芬恩放下貨架，雙手接過石板，吹掉上面的雪。他才看一眼就笑了出來。看第二遍，笑容慢慢收回去，眉毛卻越抬越高。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Sit. Stay. Good dog.” 這是叫狗的話！有人把它刻在狗的肚子裡！",
+      "en": "Sit. Stay. Good dog. Somebody cut these words inside the dog!",
+      "listen": "inside",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "這是海民刻的。可是海民都住在船上，誰會跑到山上來刻字？",
+      "en": "A person from the sea cut this. But why did he come up here?",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "阿石把三天來撿到的肋骨全揹來了，一共八片，每一片底下都有字。三個人照著缺口對好。芬恩摸了摸，說這八片是同一個人疊的，外面那些石頭，是牧羊人後來才添上去的。他念一句海語，再用高原話說一遍，你替他抄下來。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "石板底下的字",
+      "text": "（八片石板，照順序抄下。上面一行是石板上刻的，下面是芬恩說的話；括號裡，是他自己想說的。）\n\n一　“I am Tam. I sell needles.”\n他叫塔姆，賣針的。（針很輕，走得遠。我當初也該賣針。）\n\n二　“Fog. I took the wrong road.”\n起霧了，他走錯了路。\n\n三　“No road here. No stone piles. No people.”\n他走上一座山頭，那裡沒有路，沒有石堆，也沒有人。（也難怪。高原上的人，只把石堆疊在大家會走的地方。沒有人去的地方，誰會去疊石頭呢？）\n\n四　“Two days. I talk to a stone.”\n等了兩天，他開始跟一塊石頭說話。（船上不准養狗。我們海民的小孩，個個都想要一隻。）\n\n五　“I give it legs and a tail. My hands are warm now.”\n他替它疊了腳，又疊了尾巴。手一直動，就不冷了。\n\n六　“Sit. Stay. Good dog.”\n叫狗的話，他先教了牠這三句。（這一片刻得最深。）\n\n七　“The fog is gone. I see the road.”\n霧散了。他看見路了。\n\n八　“Stay here. The next one will…”\n留在這裡。下一個……\n（石板缺了一角，後面沒有了。我不敢亂猜。）\n\n【芬恩附記】石頭這麼硬，刻一行字要花好多工夫。第七片和第八片，都是看見路以後才刻的。",
+      "glossary": [
+        {
+          "word": "附記",
+          "meaning": "寫在文章後面，補充說明的話"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-hound-finds-home-p01-1",
+          "level": "retrieve",
+          "prompt": "塔姆待在山頭上的時候，他的手後來為什麼不冷了？",
+          "choices": [
+            "他把針賣掉，換了一雙厚手套",
+            "他一直替石頭疊腳、疊尾巴",
+            "他抱著一隻從船上帶來的狗",
+            "他找到一間有爐子的石屋"
+          ],
+          "answer": 1,
+          "explanation": "第五片說，他替石頭疊了腳，又疊了尾巴，「手一直動，就不冷了」。"
+        },
+        {
+          "id": "q5-hound-finds-home-p01-2",
+          "level": "infer",
+          "prompt": "那座山頭上原來沒有石堆，是什麼緣故？",
+          "choices": [
+            "那裡風太大，石頭疊好就會倒",
+            "石頭全給塔姆拿去疊狗了",
+            "大家平常不會走到那裡去",
+            "牧羊人不喜歡海民走那條路"
+          ],
+          "answer": 2,
+          "explanation": "第三片底下寫著：「高原上的人，只把石堆疊在大家會走的地方。」那裡沒有路，也沒有人，所以沒有人去疊。"
+        },
+        {
+          "id": "q5-hound-finds-home-p01-3",
+          "level": "interpret",
+          "prompt": "把第七片、第八片和芬恩的附記放在一起看，塔姆是怎樣的人？",
+          "choices": [
+            "可以下山了，還多留下來，替別人做一件事",
+            "可以下山了，心裡還是害怕，不敢一個人走",
+            "做什麼事都很慢，刻一行字也要拖上好幾天",
+            "喜歡上那座山頭，打算從此住下來賣針"
+          ],
+          "answer": 0,
+          "explanation": "附記說第七片和第八片「都是看見路以後才刻的」，刻一行字又「要花好多工夫」。路已經看見了，他卻先留下來刻字，刻的還是「下一個」會用到的話。"
+        },
+        {
+          "id": "q5-hound-finds-home-p01-4",
+          "level": "evaluate",
+          "prompt": "第八片缺了一角。想知道後面寫了什麼，哪一種辦法最可靠？",
+          "choices": [
+            "請懂海語的人，照前面的意思推想下一句",
+            "去問別的海民，有沒有聽人說過這句話",
+            "數一數前七片的字，補上差不多長的一句",
+            "到塔姆疊石頭的山頭，找掉下來的那一角"
+          ],
+          "answer": 3,
+          "explanation": "推想和照長短補，都還是猜，芬恩說過「我不敢亂猜」。問別人，聽來的話也可能走了樣。只有找到缺掉的那一角，讀到的才是塔姆自己刻的字。"
+        }
+      ],
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "芬恩跟著你們走到岔路口，雪地上全是亂糟糟的腳印。石堆犬又衝過來了，這一回直直對著芬恩的貨架。「停！別過來！」芬恩抱住整盒針，喊的偏偏全是高原話。石堆犬一邊跑，一邊回答：「好，我停！」",
+      "next": "q01"
+    },
+    "q01": {
+      "type": "choice",
+      "prompt": "石堆犬越來越近。你站在希爾薇的盾後面，用海語喊哪一句，牠的腿才會停？",
+      "options": [
+        {
+          "text": "“Good dog!”",
+          "next": "c01b"
+        },
+        {
+          "text": "“Sit!”",
+          "next": "c01a"
+        },
+        {
+          "text": "“Come here!”",
+          "next": "c01c"
+        }
+      ]
+    },
+    "c01a": {
+      "type": "narration",
+      "text": "四條腿一起聽見了。石堆犬咚的一聲坐下，坐著滑過半個路口，剛好停在貨架前面。牠低頭看看自己的腿，十分佩服。「它們聽你的。」牠說。",
+      "next": "c02"
+    },
+    "c01b": {
+      "type": "narration",
+      "text": "石堆犬高興得尾巴亂甩，跑得更快了。芬恩這才想起自己會海語，大喊一聲：“Sit!” 四條腿一起聽見了。牠咚的一聲坐下，滑到貨架前面才停住，尾巴還在甩。「牠說我很好。」牠告訴阿石。",
+      "next": "c02"
+    },
+    "c01c": {
+      "type": "narration",
+      "text": "牠真的過來了，一整堆石頭全對著你過來了。芬恩趕緊大喊一聲：“Sit!” 四條腿一起聽見了。石堆犬咚的一聲坐下，一路滑到盾牌前面，用鼻子輕輕碰了一下盾。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "Sit 只管坐下，坐完又會跑。要牠留著，得再說一句 stay。",
+      "en": "Sit means sit down. If you want it to wait, say stay.",
+      "listen": "wait",
+      "next": "c02b"
+    },
+    "c02b": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "等你要牠走了，就說 go。別忘記說，不然牠會一直等。",
+      "en": "When you want it to leave, say go. Please do not forget!",
+      "listen": "leave",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你說了 stay。石堆犬真的不再動。阿石趕快把肋骨塞回去，耳朵裝好，尾巴接上。只有第八片缺了一角，怎麼塞都卡不牢，他用布包起來，先拿回葛妲的長桌上放著。",
+      "next": "c03b"
+    },
+    "c03b": {
+      "type": "narration",
+      "text": "阿石回來以後，大家坐在路邊吃餅，吃完餅又喝了羊奶。幼龍忽然放下杯子：「牠還在 stay。」芬恩教的最後一句，每個人都忘得乾乾淨淨。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "cairn-hound",
+      "text": "不要緊。我正好在想一件事。以前跑來跑去，沒有空想。",
+      "en": "It is fine. I was too busy before, but now I can think.",
+      "listen": "busy",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "cairn-hound",
+      "text": "每座山頭，我都守到一點點。可是沒有一座，守到真的有人來。",
+      "en": "I guarded every hill, but I always left before someone came.",
+      "listen": "before",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "cairn-man",
+      "text": "那就選一座。選好了，別的山頭有我們。",
+      "en": "Then choose one hill. We will take care of the others.",
+      "listen": "choose",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "大家搶著推薦，可是石堆犬說，這三天牠早就一座一座試坐過了。崖頂很熱鬧，牠才坐下，小灰就跳到牠背上。北山頭看得很遠，已經有一副空盔甲在守。「都很好。」牠說，「可是那裡都有人了。」",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "最後牠轉過頭，朝著東邊。隔著一道山肩，有一座光禿禿的山頭，沒有路，沒有石堆，連羊也不去。石堆犬看著它，尾巴慢慢停了下來。「那一座。」牠說。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "cairn-man",
+      "text": "那裡一年到頭也沒有人經過！你要帶誰下山？",
+      "en": "Nobody ever walks there! Who will you help on that hill?",
+      "listen": "nobody",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "cairn-hound",
+      "text": "不知道。是腿說的。有些事，腿記得，我不記得。",
+      "en": "I do not know. My legs remember something, but I do not.",
+      "listen": "remember",
+      "next": "q02"
+    },
+    "q02": {
+      "type": "choice",
+      "prompt": "石堆犬坐得直直的，看著你。說一句牠的腿聽得懂的話，讓牠出發。",
+      "options": [
+        {
+          "text": "“Stay!”",
+          "next": "c11b"
+        },
+        {
+          "text": "“Sit down!”",
+          "next": "c11c"
+        },
+        {
+          "text": "“Go!”",
+          "next": "c11a"
+        }
+      ]
+    },
+    "c11a": {
+      "type": "narration",
+      "text": "四條腿同時站了起來。牠朝你低低頭，往東邊走去。",
+      "next": "c12"
+    },
+    "c11b": {
+      "type": "narration",
+      "text": "石堆犬坐得更直了，一動也不動。你這才想起來，stay 是叫牠留下。你趕快改口：“Go!” 四條腿同時站了起來，往東邊走去。",
+      "next": "c12"
+    },
+    "c11c": {
+      "type": "narration",
+      "text": "石堆犬看看自己，明明已經坐著了。牠很努力，又往下坐了一點，雪地上壓出一個坑。你趕快改口：“Go!” 四條腿同時站了起來，往東邊走去。",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "這一次牠沒有跑，走得穩穩的。少了一片肋骨的地方，風鑽過去，咻咻地響。阿石一直看到那個影子翻過山肩。「沒有人去的地方，」他抓抓頭，「有什麼好守的？」",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "傍晚，霧從海上漫過來，先吃掉崖邊的老樹，再吃掉水井。葛妲關上門，用木炭在門板上替每個人畫一道線，回來一個，擦掉一道。擦到最後，還剩一道，是做藥膏的烏拉婆婆。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "nisha",
+      "text": "她中午說要去東邊刮樹脂，熬藥膏用。她說去去就回！",
+      "en": "She went east at noon, and she said she would be back soon.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "霧裡誰也不准出去找。搖鈴，然後閉嘴，聽。",
+      "en": "Nobody goes out in the fog. Ring the bell, and then listen.",
+      "listen": "fog",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "妮莎搖了一下羊鈴，停住。很遠的東邊，有人吹哨子，三聲。那是高原的約定：我停在這裡。阿石的臉色卻變了。「大路不在那個方向。」他說，「她走到沒有石堆的山頭去了。」他把木哨舉到嘴邊，正要回她兩聲。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "叩，叩。有誰比他先回答了。聲音也在東邊，硬硬的，是石頭敲著石頭。兩聲，意思是：聽見了，你別動。阿石的木哨舉著，一直沒有吹。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "是石堆犬！可是那座山頭，不是從來沒有人經過嗎？",
+      "en": "It is the stone dog! But nobody ever walks on that hill, right?",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "cairn-man",
+      "text": "有人經過的山頭，都有我疊的石堆。會走到那一座去的……都是迷路的人。",
+      "en": "Every hill with a road has my stones. Only lost people go to that one.",
+      "listen": "lost",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第八片",
+      "text": "月亮升起來的時候，霧慢慢沉到谷底去了。看得見第一堆石頭，也看得見第二堆，葛妲這才打開門。\n\n大人提著燈站到大路上，你和妮莎擠在門檻後面。東邊的雪地白得發藍。石頭敲著石頭的聲音，一步一步，越來越近。\n\n先走出來的是兩片扁扁的耳朵。石堆犬走幾步，就停下來，回頭看一眼，等後面的人跟上。後面是個很小的老婦人，頭巾上全是霜，籃子抱在懷裡，一只罐子也沒有破。\n\n「我可沒有迷路。」烏拉婆婆說，「是那座山頭長錯了地方。」\n\n葛妲把她按到椅子上，塞給她一碗熱羊奶。喝到半碗，她的話就全回來了。她說霧一下子圍上來，前後左右都一個樣，她就照規矩坐下，吹哨子。\n\n「才吹完，旁邊有人敲了兩下。我抬頭一看，好大一隻，就坐在風來的那一邊，把風全擋住了。」她喝了一口羊奶，「我跟牠說庫諾的乳酪，說我的膝蓋，說了一整個傍晚，牠一句也沒有打斷。活到六十八歲，總算遇到一個肯聽的。」\n\n她從圍裙口袋裡掏出一小塊石頭。「這個墊在我屁股底下，頂得我好痛。我看它平平的，拿回來墊藥罐正好。」\n\n阿石伸手接過去。他把石頭翻過來，看了一眼，就走到長桌旁邊，把它推到第八片石板的缺口上。\n\n喀的一聲，合上了。\n\n芬恩把蠟燭移近。他從頭看到尾，看了兩遍，才念出聲音來。\n\n“Stay here. The next one will not be alone.”\n\n「留在這裡。」他說，「下一個走錯路的人，就不會只有自己一個了。」\n\n門口有一點動靜。石堆犬太大，進不了門，把下巴擱在門檻上。「她到家了。」牠說，「那我可以回去了嗎？今天晚上，說不定還會起霧。」\n\n阿石把合好的石板塞回牠的肋骨中間。這一次，卡得很牢。\n\n烏拉婆婆拉拉芬恩的袖子，問他那三句狗話，最後一句怎麼念。她跟著學了五遍，學得很認真。然後她走到門口，對著已經走遠的那個影子，放開嗓門大喊：\n\n“Good dog!”\n\n月光底下，一條石頭尾巴掃過雪地，掃過來，又掃過去。這一次，一塊石頭也沒有掉。",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "next-one-not-alone",
+      "title": "下一個走錯路的人",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}
