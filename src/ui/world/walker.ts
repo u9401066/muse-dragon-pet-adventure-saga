@@ -2,6 +2,8 @@ import { Mist } from '../../../assets/map/atlas/Mist.ts';
 /** 玩家、希爾薇與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
 import { figureScale, PERSON_FOOT } from '../../../assets/map/scale.ts';
 import type Phaser from 'phaser';
+import { Pause, type Attention } from '../../../assets/map/gestures/dragon/pause.ts';
+import { Poses } from '../../../assets/map/gestures/dragon/pose.ts';
 import { Skins } from '../../../assets/map/party/skins.ts';
 import { frameAt, stepTo, forgetBounds } from './gait.ts';
 import { Halo } from './halo.ts';
@@ -58,6 +60,9 @@ export class Party {
   readonly guide: Phaser.GameObjects.Image;
   private readonly guideSize: number;
   private guideWent = 0;
+  interest?: Attention;
+  private readonly pause = new Pause();
+  private readonly poses: Poses;
   private readonly skins: Skins;
   private trail: { x: number; y: number }[] = [];
   private went = 0;
@@ -82,6 +87,7 @@ export class Party {
     // 少年龍側身寬約 47 像素，稍微退開，避免站定時蓋住玩家。
     this.separation = this.pet === 'juvenile' ? 36 : 24;
     this.dragon = scene.add.image(x - this.separation, y + 6, SHEETS[this.pet] ? `${this.pet}-side` : 'dragon').setOrigin(0.5, PERSON_FOOT).setScale(this.petSize);
+    this.poses = new Poses(scene);
     this.skins = new Skins(scene, forgetBounds);
     this.guide = scene.add.image(x + 26, y + 2, 'sylvie').setOrigin(0.5, PERSON_FOOT);
     this.guideSize = stature(this.guide, 'sylvie', size);
@@ -91,7 +97,7 @@ export class Party {
   }
   /** 站著時看向上（-1）或下（1） */
   look(dy: number): void { this.toward = [0, dy]; face(this.hero, 'player', 0, dy); }
-  moveTo(x: number, y: number, dt: number): void {
+  moveTo(x: number, y: number, dt: number, held = false): void {
     this.skins.sync(this.guide, this.dragon, this.pet);
     const pet = this.skins.pet || this.pet, shape = this.skins.shape, stride = shape?.stride ?? 1;
     const extra = Math.round(Math.max(0, (shape?.mapScale ?? 1) - 1) * 5);
@@ -123,14 +129,31 @@ export class Party {
       if (SHEETS[this.pet]) face(this.dragon, pet, ...way, ran > 0.15 && !this.still && stride ? frameAt(this.dragonWent * stride, CYCLE.dragon) : undefined);
       else if (Math.abs(way[0]) > 1) this.dragon.setFlipX(way[0] > 0); // 墨線幼龍原圖朝左
     } else if (SHEETS[this.pet] && this.dragon.texture.key.endsWith('~walk')) face(this.dragon, pet, x - from.x, y - from.y);
-    // 站久了，幼龍會轉頭看你
-    if (this.rest > 2600 && this.rest - dt <= 2600 && SHEETS[this.pet] && !this.lure) face(this.dragon, pet, x - from.x, 0);
+    const { dragon, pause } = this;
+    dragon.scaleX = shape ? this.guideSize * shape.mapScale : this.petSize;
+    if (held || this.still || this.lure || !stride || ran || moved > .05 || !SHEETS[this.pet] || !dragon.visible || !dragon.alpha) {
+      if (pause.gesture !== 'quiet' && !ran) face(dragon, pet, x - from.x, y - from.y);
+      if (pause.step) dragon.setOrigin(.5, dragon.originY);
+      pause.reset();
+    } else {
+      const tall = pet.endsWith('juvenile');
+      pause.update(dt, this.hero, dragon, this.interest, (tall ? 93 : 38) * dragon.scaleX + 9);
+      if (pause.gesture !== 'quiet') {
+        if (Math.abs(pause.dx) <= Math.abs(pause.dy) * .9 && pause.dy) face(dragon, pet, pause.dx, pause.dy);
+        else {
+          this.poses.set(dragon, pet + '-side', tall, pause.bow);
+          dragon.setFlipX(pause.dx < 0);
+        }
+        // 只移動畫面上的腳步，碰撞、尋寶與跟隨位置不變。
+        const origin = .5 - pause.step / dragon.displayWidth;
+        if (origin !== dragon.originX) dragon.setOrigin(origin, dragon.originY);
+      }
+    }
     // 到了就低頭刨土
     this.dragon.setRotation(this.lure && far < 12 && !this.still ? Math.sin(this.scene.time.now / 70) * 0.09 : 0);
     this.dragon.setDepth(this.dragon.y - 0.5);
     this.shades[1]!.setPosition(this.dragon.x, this.dragon.y + 1).setDepth(this.dragon.y - 1.5).setAlpha(this.dragon.alpha).setVisible(this.dragon.visible);
-    this.dragon.scaleX = shape ? this.guideSize * shape.mapScale : this.petSize;
-    this.dragon.scaleY = this.dragon.scaleX * (this.still ? 1 : 1 + Math.sin(this.scene.time.now / 260) * 0.02);
+    this.dragon.scaleY = this.dragon.scaleX * (this.still || held ? 1 : 1 + Math.sin(this.scene.time.now / (pause.gesture === 'rest' ? 540 : 260)) * 0.02);
     this.follow(dt);
     [this.hero, this.dragon, this.guide].forEach((who, i) => this.rings[i]!.update(who.x, who.y - 1, who.y - 2, i === 0, who.visible && who.alpha > 0.5, 0));
   }

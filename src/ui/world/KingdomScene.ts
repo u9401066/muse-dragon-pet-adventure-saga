@@ -52,6 +52,7 @@ export class KingdomScene extends Phaser.Scene {
     this.party = new Party(this, x * S, y * S, 64, still, data.big);
     this.daylight = new Outdoors(this, still, this.party);
     this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party);
+    this.party.interest = () => this.country.interest(this.party.dragon);
     this.shimmer = this.add.graphics().setDepth(-8);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.3).setVisible(false);
@@ -122,7 +123,7 @@ export class KingdomScene extends Phaser.Scene {
     this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
     // 沿路走時若被卡住，就停下來讓孩子自己走
     if (this.path.length && !hold.on && went < v * 0.05) { if ((this.stuck += dt) > 900) { this.stuck = 0; this.halt(); } }
-    this.party.moveTo(p.x * S, p.y * S, dt);
+    this.party.moveTo(p.x * S, p.y * S, dt, hold.on);
     this.compose(false);
     this.daylight.update(delta, this.party, hold.on);
     const ground = realm.ground(p.x, p.y), sea = ground === 'b';

@@ -188,6 +188,17 @@ export class Country {
       else if (!close && this.built.has(f)) { this.built.get(f)!.parts.forEach((p) => p.destroy()); this.built.delete(f); }
     }
   }
+  /** 只看已經畫出來的住民、痕跡或路邊物件。停步後查一次。 */
+  interest(pet: Image) {
+    let best = null, reach = 165;
+    for (const [f, { img }] of this.built) {
+      if (f.main || !img.visible || img.alpha < .5) continue;
+      const x = img.x, y = img.y - Math.min(28, img.displayHeight * .45);
+      const d = Math.hypot(x - pet.x, y - pet.y);
+      if (d < reach) { reach = d; best = { x, y }; }
+    }
+    return best;
+  }
   relabel(): void { for (const [f, { parts }] of this.built) if (f.label && !f.main) { parts.forEach((p) => p.destroy()); this.built.delete(f); } }
   private async raise(f: Fixture): Promise<void> {
     const { scene } = this, id = f.key.startsWith('relief-') ? f.key : `land-${f.key}`;

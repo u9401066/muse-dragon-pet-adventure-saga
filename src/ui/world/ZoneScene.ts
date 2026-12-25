@@ -28,6 +28,7 @@ import { detailOf, openedKey } from '../../../assets/map/details.ts';
 import { bodyOf, isDrawn, Props, settle, SHEETS, spriteOf } from './props.ts';
 import { artOf } from '../../engine/trace.ts';
 import { gestureFrame } from '../../../assets/map/gestures/index.ts';
+import { CYCLE as VISIT_CYCLE, errand, turnTo, type Turn } from '../../../assets/map/gestures/revisits.ts';
 import { frameAt } from './gait.ts';
 import { Blank, CYCLE, face, footShade, Pace, Party, stature } from './walker.ts';
 
@@ -48,7 +49,7 @@ export interface Pin { id: string; kind: 'main' | 'taken' | 'open'; /** 要自�
 /** 主線是火漆印，支線是藍灰信紙；還沒接下的支線多一個問號 */
 const PIN = { main: ['！', '#8f2d1b', 'icon-pin-main'], taken: ['！', '#2f5d7c', 'icon-pin-quest'], open: ['？', '#2f5d7c', 'icon-pin-quest'] } as const;
 /** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
-interface Actor { shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; /** 走過的距離，用來推進步伐 */ went?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
+interface Actor { visit?: Turn; shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; /** 走過的距離，用來推進步伐 */ went?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
 /** 人走到後面會變半透明的立牌 */
 interface Cover { img: Phaser.GameObjects.Image; l: number; r: number; t: number; b: number; hide: boolean; faded: number }
 
@@ -134,6 +135,13 @@ export class ZoneScene extends Phaser.Scene {
 
     const at = safePosition(map, data.at);
     this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
+    this.party.interest = () => {
+      const o = this.near;
+      if (!o || o.kind === 'gate' || o.kind === 'building' || o.kind === 'foe' || this.underground(o)) return null;
+      const img = this.actors.find(a => a.o === o)?.img;
+      if (img) return img.visible && img.alpha ? { x: img.x, y: img.y - 20 } : null;
+      return { x: (o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, y: (o.at[1] + .5) * TILE };
+    };
     this.party.look(room ? -1 : 1);
     this.party.dragon.setVisible(!data.alone); this.party.guide.setVisible(!data.alone);
     if (room) this.dusk(room, W, H, lights);
@@ -526,6 +534,22 @@ export class ZoneScene extends Phaser.Scene {
       if (img.texture.key !== pose) img.setTexture(pose);
       return;
     }
+    const patrol = a.o.path;
+    if (!near && !this.d.room && !this.d.still && !this.targets.has(a.o.id) && (!patrol || a.rest > 0)) {
+      const col = img.x / TILE - .5, row = (img.y - 20) / TILE - .5;
+      const local = time + a.home.x * 7;
+      const cue = errand(this.map, a.o.id, col, row, local + (patrol ? a.rest : 0));
+      if (cue) {
+        const turn = a.visit ??= { dx: 0, dy: 1, rotation: 0 };
+        const elapsed = patrol ? 3300 - a.rest * 1.5 : local % VISIT_CYCLE;
+        turnTo(turn, cue, col, row, elapsed);
+        face(img, bodyOf(a.o), turn.dx, turn.dy);
+        img.setRotation(turn.rotation);
+        if (patrol) a.rest -= dt;
+        return;
+      }
+    }
+    if (a.visit) { delete a.visit; img.setRotation(0); face(img, bodyOf(a.o), 0, 1); }
     if (near) { face(img, bodyOf(a.o), dx, dy); if (a.o.path) img.setRotation(0); return; }
     if (!a.o.path || this.targets.has(a.o.id)) return;
     if (a.rest > 0) { a.rest -= dt; return; }
@@ -647,7 +671,7 @@ export class ZoneScene extends Phaser.Scene {
     } else if (this.nudge && !this.crowded(p.x, p.y)) this.nudge = 0;
     this.stride += Math.hypot(p.x - party.x, p.y - party.y);
     if (this.stride > CYCLE.hero / 2) { this.stride = 0; emit('step', this.sole(p.x, p.y)); }
-    party.moveTo(p.x, p.y, dt);
+    party.moveTo(p.x, p.y, dt, held);
     this.torch?.setPosition(p.x, p.y - 26);
     if (this.blank?.image.alpha) this.blank.wipe(p.x, p.y, 230 * (1 + boots.sight));
     for (const a of this.actors) {
