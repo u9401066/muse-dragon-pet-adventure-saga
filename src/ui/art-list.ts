@@ -8,11 +8,44 @@ import road5 from '../../assets/ref/expedition/r1-06.webp';
 import road6 from '../../assets/ref/expedition/r1-07.webp';
 import road7 from '../../assets/ref/expedition/r1-09.webp';
 import road8 from '../../assets/ref/expedition/r1-10.webp';
-import road9 from '../../assets/ref/expedition/tower-book.webp';
-import road10 from '../../assets/ref/expedition/tower-road.webp';
-import road11 from '../../assets/ref/expedition/tower-scale.webp';
-import road12 from '../../assets/ref/expedition/tower-star.webp';
-import road13 from '../../assets/ref/expedition/tower-tide.webp';
+import road9 from '../../assets/ref/expedition/r2-01.webp';
+import road10 from '../../assets/ref/expedition/r2-02.webp';
+import road11 from '../../assets/ref/expedition/r2-03.webp';
+import road12 from '../../assets/ref/expedition/r2-04.webp';
+import road13 from '../../assets/ref/expedition/r2-05.webp';
+import road14 from '../../assets/ref/expedition/r2-06.webp';
+import road15 from '../../assets/ref/expedition/r2-07.webp';
+import road16 from '../../assets/ref/expedition/r2-09.webp';
+import road17 from '../../assets/ref/expedition/r2-10.webp';
+import road18 from '../../assets/ref/expedition/r3-01.webp';
+import road19 from '../../assets/ref/expedition/r3-02.webp';
+import road20 from '../../assets/ref/expedition/r3-04.webp';
+import road21 from '../../assets/ref/expedition/r3-05.webp';
+import road22 from '../../assets/ref/expedition/r3-06.webp';
+import road23 from '../../assets/ref/expedition/r3-07.webp';
+import road24 from '../../assets/ref/expedition/r3-09.webp';
+import road25 from '../../assets/ref/expedition/r3-10.webp';
+import road26 from '../../assets/ref/expedition/r4-01.webp';
+import road27 from '../../assets/ref/expedition/r4-02.webp';
+import road28 from '../../assets/ref/expedition/r4-04.webp';
+import road29 from '../../assets/ref/expedition/r4-05.webp';
+import road30 from '../../assets/ref/expedition/r4-06.webp';
+import road31 from '../../assets/ref/expedition/r4-07.webp';
+import road32 from '../../assets/ref/expedition/r4-09.webp';
+import road33 from '../../assets/ref/expedition/r4-10.webp';
+import road34 from '../../assets/ref/expedition/r5-01.webp';
+import road35 from '../../assets/ref/expedition/r5-02.webp';
+import road36 from '../../assets/ref/expedition/r5-04.webp';
+import road37 from '../../assets/ref/expedition/r5-05.webp';
+import road38 from '../../assets/ref/expedition/r5-06.webp';
+import road39 from '../../assets/ref/expedition/r5-07.webp';
+import road40 from '../../assets/ref/expedition/r5-09.webp';
+import road41 from '../../assets/ref/expedition/r5-10.webp';
+import road42 from '../../assets/ref/expedition/tower-book.webp';
+import road43 from '../../assets/ref/expedition/tower-road.webp';
+import road44 from '../../assets/ref/expedition/tower-scale.webp';
+import road45 from '../../assets/ref/expedition/tower-star.webp';
+import road46 from '../../assets/ref/expedition/tower-tide.webp';
 import landmark0 from '../../assets/ref/expedition/muse/r1-03.webp';
 import landmark1 from '../../assets/ref/expedition/muse/r1-08.webp';
 import landmark2 from '../../assets/ref/expedition/muse/r2-08.webp';
@@ -1144,11 +1177,44 @@ export const ROAD: Readonly<Record<string, string>> = {
   'r1-07': road6,
   'r1-09': road7,
   'r1-10': road8,
-  'tower-book': road9,
-  'tower-road': road10,
-  'tower-scale': road11,
-  'tower-star': road12,
-  'tower-tide': road13,
+  'r2-01': road9,
+  'r2-02': road10,
+  'r2-03': road11,
+  'r2-04': road12,
+  'r2-05': road13,
+  'r2-06': road14,
+  'r2-07': road15,
+  'r2-09': road16,
+  'r2-10': road17,
+  'r3-01': road18,
+  'r3-02': road19,
+  'r3-04': road20,
+  'r3-05': road21,
+  'r3-06': road22,
+  'r3-07': road23,
+  'r3-09': road24,
+  'r3-10': road25,
+  'r4-01': road26,
+  'r4-02': road27,
+  'r4-04': road28,
+  'r4-05': road29,
+  'r4-06': road30,
+  'r4-07': road31,
+  'r4-09': road32,
+  'r4-10': road33,
+  'r5-01': road34,
+  'r5-02': road35,
+  'r5-04': road36,
+  'r5-05': road37,
+  'r5-06': road38,
+  'r5-07': road39,
+  'r5-09': road40,
+  'r5-10': road41,
+  'tower-book': road42,
+  'tower-road': road43,
+  'tower-scale': road44,
+  'tower-star': road45,
+  'tower-tide': road46,
 };
 export const LANDMARK: Readonly<Record<string, string>> = {
   'r1-03': landmark0,
