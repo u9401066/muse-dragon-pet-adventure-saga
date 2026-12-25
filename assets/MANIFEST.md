@@ -37,8 +37,8 @@
 | `maps/depth/road-tower.webp` | 王國行走圖，路塔 | 316×386 WebP，透明背景 | 40494 | `c6c8cb2f5dfdb858adabb8bb0c9e7a27cc38b28beae79ad00756c3d540226669` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，路塔 |
 | `maps/stations/free-tea-a.webp` | 王國小站，奉茶亭，大陶壺與杯架 | 304×272 WebP，透明背景 | 27082 | `503330129e90cd848b81ce81275e670b5e9e843e7fb36544371cc0e427f7874f` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/free-tea-b.webp` | 王國小站，奉茶亭，倒茶圖案木牌 | 265×400 WebP，透明背景 | 39750 | `d9f1d5e8da0cabf303fa509e4158073ac45f1a15167da22a9d1076b33dc880cc` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
-| `maps/stations/lantern-market-a.webp` | 王國小站，燈籠夜市，串烤小車 | 304×322 WebP，透明背景 | 37436 | `455411af9a8339f852b477ca88ea07cc8f81da0f567da7dbcac528c009a98bba` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
-| `maps/stations/lantern-market-b.webp` | 王國小站，燈籠夜市，撈金魚一樣的撈光點攤 | 304×303 WebP，透明背景 | 37800 | `ab3dd3530e445f89ed7d0476a684134586581f662a67cc3feb09b580b7b23a3c` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
+| `maps/stations/lantern-market-a.webp` | 王國小站，提燈夜市，串烤小車 | 304×322 WebP，透明背景 | 37436 | `455411af9a8339f852b477ca88ea07cc8f81da0f567da7dbcac528c009a98bba` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
+| `maps/stations/lantern-market-b.webp` | 王國小站，提燈夜市，撈金魚一樣的撈光點攤 | 304×303 WebP，透明背景 | 37800 | `ab3dd3530e445f89ed7d0476a684134586581f662a67cc3feb09b580b7b23a3c` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/thousand-steps-a.webp` | 王國小站，千階田，竹管引水槽 | 304×190 WebP，透明背景 | 17790 | `82624f76a9914bd4166f9e736d8658ee64e4c9a379d3895891745489536861e7` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/thousand-steps-b.webp` | 王國小站，千階田，插著木牌的田埂 | 304×174 WebP，透明背景 | 28098 | `aaa60aff3dd98e8aa4a4639c900b3f6215a9a3458039e0e6baa4846ede588805` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/switchback-a.webp` | 王國小站，之字坡，停在折點的礦車 | 304×300 WebP，透明背景 | 34310 | `e5ef2f56c5d8c1f0a58409ba209a9824e8a4bbd508576f1968a418cc068db070` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
@@ -47,7 +47,7 @@
 | `maps/stations/smoking-vale-b.webp` | 王國小站，冒煙谷，掌紋警示牌與麻繩 | 304×207 WebP，透明背景 | 21738 | `369c32c36b039b4d1eaff99682d263237921b959992b8b73f6e784ab8c282383` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/swaying-bridge-a.webp` | 王國小站，搖橋村，人形過橋圖案木牌 | 300×400 WebP，透明背景 | 34864 | `24b9f02c0b03cfe049c34e1841a9f71b74a66b7e806727907c0bfdb41be0d30f` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/swaying-bridge-b.webp` | 王國小站，搖橋村，橋索上的小鈴 | 304×210 WebP，透明背景 | 18062 | `1a82b41a6ce39b77812e0285a1125b0592e866953b283c2f0d7a71f23b51e2f3` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
-| `maps/stations/seashell-pass-a.webp` | 王國小站，貝殼山口，放化石拓印的木桌 | 304×238 WebP，透明背景 | 26066 | `b4b50733b6a5dd9ea91974f8c85d09c8daf9b28f67c76543b8682999980a9931` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
+| `maps/stations/seashell-pass-a.webp` | 王國小站，貝殼山口，放石錢拓印的木桌 | 304×277 WebP，透明背景 | 31812 | `6b126410a219a50bc83a63220d08c852ad100dc0012d9addf2d522f0bba8942a` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/seashell-pass-b.webp` | 王國小站，貝殼山口，禁敲圖案木牌與岩石 | 296×400 WebP，透明背景 | 40628 | `cff58b5ee3b84c4e0c0a60e1d0ff71615e05c4889ad8ba083096477ad763a904` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/cloud-sea-hut-a.webp` | 王國小站，雲海小屋，門口的登記簿架 | 284×400 WebP，透明背景 | 27112 | `b80aebdba8caa447f8ee36571da684842a5a86ea47a3d6c55815fd24c8dc5474` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/cloud-sea-hut-b.webp` | 王國小站，雲海小屋，一排晾著的雨披 | 304×280 WebP，透明背景 | 33460 | `4f8753496cd3aa0d512c858c4951ffadc027599c37a1eee85b4a3e6a88b13c3f` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
@@ -89,7 +89,7 @@
 | `maps/stations/persimmon-racks-b.webp` | 王國小站，曬柿場，削皮的長凳 | 304×217 WebP，透明背景 | 21552 | `e77bac508354cd1c01ac8a63670961e8a452a0e457f8421034249e7aa5c77767` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/walled-garden-a.webp` | 王國小站，牆裡的菜園，堆石牆的石頭堆 | 304×222 WebP，透明背景 | 26050 | `0572b5ce3abee36082498c15dce08acc6bb68f9c24e0cd5e991a13fcd70ced13` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/walled-garden-b.webp` | 王國小站，牆裡的菜園，牆角的水甕 | 304×335 WebP，透明背景 | 31646 | `01286d932b448180053939694e633ef854d198091176282e5bd70ad0d0e7f89d` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
-| `maps/stations/gold-lily-slope-a.webp` | 王國小站，金針坡，曬花的竹蓆 | 304×176 WebP，透明背景 | 27136 | `2cb7172c3a0a70ffdfd75944ec467a371515e43472dab26d4f5c11b663c82066` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
+| `maps/stations/gold-lily-slope-a.webp` | 王國小站，金針坡，曬金針花苞的竹蓆 | 304×198 WebP，透明背景 | 27140 | `779767674e788b901ff34e3dc4e7e68a132af74ade170951762941c857927a9f` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/gold-lily-slope-b.webp` | 王國小站，金針坡，背簍 | 304×369 WebP，透明背景 | 48422 | `e0a127feaee7cc02b0ce14eb1a91871e723533fb55755612dee3949f255e7ffa` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/marble-gorge-a.webp` | 王國小站，白紋峽，有花紋的圓石 | 304×239 WebP，透明背景 | 25268 | `588b3aa05e13d4fb9f018e2a094c0f6e5c116e8de4fc5604010ffe010151e240` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/marble-gorge-b.webp` | 王國小站，白紋峽，掛安全盔的木架 | 304×200 WebP，透明背景 | 22150 | `a8c003cf9ef7131910405c552ae5005f0b61382f3fea5ae1c21a1568a922a966` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |

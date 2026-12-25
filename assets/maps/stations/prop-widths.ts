@@ -2,7 +2,7 @@
 export default {
   // 王畿
   'free-tea-a': 1.35, 'free-tea-b': 0.72, // 奉茶亭
-  'lantern-market-a': 1.85, 'lantern-market-b': 2.25, // 燈籠夜市
+  'lantern-market-a': 1.85, 'lantern-market-b': 2.25, // 提燈夜市
   // 銀脊山脈
   'thousand-steps-a': 1.90, 'thousand-steps-b': 1.85, // 千階田
   'switchback-a': 1.55, 'switchback-b': 1.15, // 之字坡
