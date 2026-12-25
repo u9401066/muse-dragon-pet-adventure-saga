@@ -1,6 +1,7 @@
 /** 等身戰鬥演出（docs/battle.md）：左右對戰、同一條地面線、依公尺縮放。勝負由 src/engine/duel.ts 決定 */
 import { actions, dragonFrame, grown, muzzle, paintScales, scaleColors } from '../../../assets/dragon/battle.ts';
 import { dragonProfile } from '../../../assets/dragon/growth.ts';
+import { lowerWard, raiseWard, wardFrame, type Ward } from '../../../assets/battle/ward.ts';
 import { scatter } from '../../../assets/battle/impact.ts';
 import Phaser from 'phaser';
 import type { Foe } from '../../content/schema.ts';
@@ -29,7 +30,7 @@ export class BattleScene extends Phaser.Scene {
   private mouth: readonly [number, number] = muzzle.dragon;
   private foe!: Actor;
   private measure!: ReturnType<typeof foeMeasure>;
-  private ward: Phaser.GameObjects.Graphics | null = null;
+  private ward: Ward | null = null;
   private aura: Phaser.Tweens.Tween | null = null;
   private layers = new Map<string, Phaser.GameObjects.Image>();
   private wearing = new Map<string, Worn>();
@@ -465,14 +466,14 @@ export class BattleScene extends Phaser.Scene {
   /** 護盾掛在隊伍前方，直到擋下一次行動 */
   guard(): void {
     this.pose(this.sylvie, 'guard', 700, 'idle');
-    this.ward?.destroy();
-    const g = this.add.graphics({ x: this.w * 0.27, y: this.sylvie.y - this.m * 0.8 }).setDepth(5);
-    g.fillStyle(0xf3d98a, 0.2).fillEllipse(0, 0, this.m * 1.5, this.m * 1.95);
-    g.lineStyle(3, 0xd9a83a, 0.95).strokeEllipse(0, 0, this.m * 1.5, this.m * 1.95);
-    this.ward = g;
-    if (!this.d.still) this.tweens.add({ targets: g, scale: { from: 0.5, to: 1 }, alpha: { from: 0, to: 1 }, duration: 260, ease: 'Back.out' });
+    this.syncWard(true);
   }
-  private shieldEdge(): number { return this.w * .27 + this.m * .75; }
+  /** 夥伴開場保護與土息也會授盾，但不應搶走龍息或揮劍的姿勢。 */
+  syncWard(active: boolean): void {
+    if (active && !this.ward) this.ward = raiseWard(this, wardFrame(this.w, this.h, this.m, this.dragon), this.d.still);
+    if (!active && this.ward) { lowerWard(this, this.ward, false); this.ward = null; }
+  }
+  private shieldEdge(): number { return wardFrame(this.w, this.h, this.m, this.dragon).x; }
   /** 大招和原本的 140ms 命中點同步，擋下時停在護盾上。 */
   private heavyEffect(blocked: boolean): void {
     if (this.d.still) return;
@@ -582,12 +583,10 @@ export class BattleScene extends Phaser.Scene {
         if (blocked) {
           this.pose(this.sylvie, 'guard', 500, 'idle');
           this.sparks(this.shieldEdge(), this.mid(this.sylvie), 1, 0xffc348, 1.25);
-          this.label(this.w * 0.27, this.mid(this.sylvie) - 40, '擋下了', '#8a6310', 30);
+          this.label(this.sylvie.x, this.sylvie.y - this.sylvie.tall - 16, '擋下了', '#8a6310', 25);
           const shield = this.ward;
           this.ward = null;
-          if (shield && !this.d.still) {
-            this.tweens.add({ targets: shield, alpha: 0, scaleX: .90, duration: 155, onComplete: () => shield.destroy() });
-          } else shield?.destroy();
+          if (shield) lowerWard(this, shield, !this.d.still);
           return;
         }
         this.pose(this.sylvie, 'hurt', 480, 'idle'); this.pose(this.dragon, 'hurt', 480, 'idle');

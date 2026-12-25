@@ -95,6 +95,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
   // 引擎立即結算。上方銘文與體力等到命中才改，若同回合反擊則分兩次顯示。
   const [shown, setShown] = useState(duel);
   const bars = playing ? shown : duel;
+  useEffect(() => { scene.syncWard(bars.shield && !intro && !over); }, [scene, bars.shield, intro, over]);
   const hpWas = useWas(bars.hp), foeWas = useWas(bars.foeHp), starsWas = useWas(duel.stars);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
