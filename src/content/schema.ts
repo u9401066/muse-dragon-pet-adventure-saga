@@ -547,13 +547,15 @@ export type Quest = z.infer<typeof questSchema>;
 export const ROAD_STOPS = 10;
 export const roadTaleSchema = z
   .object({
-    /** w＝路上（way）；後面是年級 */
-    taleId: z.string().regex(/^w[3-7]-[a-z0-9-]+$/),
+    /** w＝路口的小路（way）、s＝王國小站（station）；後面是年級 */
+    taleId: z.string().regex(/^[ws][3-7]-[a-z0-9-]+$/),
     title: z.string().min(1).max(12),
     grade: gradeSchema,
-    /** 哪一條長路（kingdom.json 的地區代號）、第幾個路口 */
+    /** 哪一區（kingdom.json 的地區代號；王畿是 crown）。路口的故事寫 stop，小站的故事寫 station */
     region: z.string().min(1),
-    stop: z.number().int().min(1).max(ROAD_STOPS),
+    stop: z.number().int().min(1).max(ROAD_STOPS).optional(),
+    /** 小站代號，見 maps/kingdom-stations.json */
+    station: z.string().min(1).optional(),
     curriculum: curriculumSchema.min(1),
     status: z.enum(['draft', 'published']),
     /** 還沒走到時，手札上的一句話 */
@@ -569,6 +571,7 @@ export const roadTaleSchema = z
     checkNodes(t, ctx);
     const bad = (message: string, ...path: (string | number)[]) => ctx.addIssue({ code: 'custom', path, message }), all = Object.values(t.nodes);
     if (t.taleId[1] !== String(t.grade)) bad('編號的年級與 grade 不符', 'taleId');
+    if ((t.taleId[0] === 's') !== (t.station !== undefined) || (t.station === undefined) === (t.stop === undefined)) bad('路口的故事用 w 開頭並寫 stop；小站的故事用 s 開頭並寫 station', 'taleId');
     if (!all.some((n) => n.type === 'passage')) bad('路邊故事至少要有一篇閱讀', 'nodes');
     if (all.some((n) => n.type === 'battle')) bad('路邊故事不開戰', 'nodes');
   });

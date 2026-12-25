@@ -1,4 +1,5 @@
 /** 長路（docs/long-roads.md）：走得完、進得去、出得來，存檔只增不減 */
+import { stations } from '../src/ui/realm.ts';
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readdirSync } from 'node:fs';
 import { taleArt } from '../src/ui/art.ts';
@@ -70,9 +71,15 @@ describe('存檔', () => {
 
 describe('路邊故事', () => {
   const base = { taleId: 'w3-sample', title: '試寫', grade: 3, region: 'windcut', stop: 1, curriculum: ['國 Ab-II-1'], status: 'published', note: '試寫一則。', startNode: 'e', nodes: { e: { type: 'ending', endingId: 'end', title: '完' } }, remark: { title: '小註', text: '字'.repeat(80), sources: ['https://example.org/'] } };
+  test('路口的故事與小站的故事，代號開頭和欄位要對得上', () => {
+    const why = (o: object) => roadTaleSchema.safeParse({ ...base, ...o }).error?.issues.some((i) => i.path[0] === 'taleId') ?? false;
+    expect(why({})).toBe(false); expect(why({ taleId: 's3-sample', stop: undefined, station: 'free-tea', region: 'crown' })).toBe(false);
+    expect(why({ station: 'free-tea' })).toBe(true); expect(why({ taleId: 's3-sample' })).toBe(true);
+  });
   test('沒有殘卷的故事不收', () => { expect(roadTaleSchema.safeParse(base).success).toBe(false); });
   test('一個路口只有一則，讀完有獎勵', () => {
-    const spots = tales.map((t) => `${t.region}/${t.stop}`); expect(new Set(spots).size).toBe(spots.length);
+    for (const t of tales) if (t.station) { const s = stations.find((x) => x.id === t.station); expect({ id: t.taleId, region: s?.region, grade: s?.grade }).toEqual({ id: t.taleId, region: t.region, grade: t.grade }); }
+    const spots = tales.map((t) => `${t.region}/${t.stop ?? t.station}`); expect(new Set(spots).size).toBe(spots.length);
     for (const t of tales) {
       expect(scriptOf(t.taleId).beats[0]!.at).toBe(t.startNode);
       for (const n of Object.values(t.nodes)) if (n.type === 'ending') expect(content.ending(t.taleId, n.endingId)?.quest).toBe(true);
@@ -82,7 +89,7 @@ describe('路邊故事', () => {
 
 test('長路小說頁會從劇情節點找到原圖', () => {
   const folder = `${import.meta.dir}/../assets/scenes`;
-  const files = readdirSync(folder).filter((f) => /^w[35]-.*--.*\.webp$/.test(f));
+  const files = readdirSync(folder).filter((f) => /^[ws][35]-.*--.*\.webp$/.test(f));
   expect(files.length).toBeGreaterThan(0);
   for (const file of files) {
     const [tale, node] = file.slice(0, -5).split('--');

@@ -139,6 +139,10 @@
 
 題材卡見 [`taiwan-notes.md`](taiwan-notes.md)。
 
+## 小站故事的檔案
+
+每站一則，放 `src/content/roads/s<年級>-<英文短名>.json`，格式和路邊故事相同（`roadTaleSchema`），差別只有兩點：代號用 `s` 開頭；不寫 `stop`，改寫 `"station": "<小站代號>"`，`region` 填小站所在的大區（王畿是 `crown`）。寫好並出版以後，遊戲裡走近小站就會出現「過去看看」，讀完自動收下旅行木章，手札可以重讀。大綱見 [`stations-outline.md`](stations-outline.md)。
+
 ## 查證後的提醒
 
 三十張主景 2026-12-25 已收下。**要重畫的只有三張：金針坡、貝殼山口、冒煙谷**；其餘看過圖，與查證相符。
