@@ -183,6 +183,13 @@ export function draw(pool: readonly Question[], used: ReadonlySet<string>, want:
   return list[Math.floor(rnd() * list.length)]!;
 }
 
+/** 每場戰鬥至少一題「消失的知識」：到了第 turn 題（從 0 算）還沒出過，這一題就只從消失題裡抽。沒有消失題的年級照舊 */
+export function lostDue(pool: readonly Question[], used: ReadonlySet<string>, turn: number, isLost: (id: string) => boolean): readonly Question[] {
+  if (used.size !== turn || [...used].some(isLost)) return pool;
+  const lost = pool.filter((q) => isLost(q.id));
+  return lost.length > 0 ? lost : pool;
+}
+
 /** 解咒每輪各科出一題。先輪完仍有新題的科目，避免短戰連抽同科。
  * 一場用一份，重新洗牌時若有選擇就避開上一輪最後一科。 */
 export function mixedDraw(pool: readonly Question[], subjectOf: (id: string) => Subject | undefined, rnd = Math.random) {

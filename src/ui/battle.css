@@ -91,3 +91,11 @@
   .phone .road-encounter { gap: 8px; padding-block: 14px; }
   .road-encounter .road-view { height: 16dvh; }
 }
+
+/* 消失題（docs/vanished.md）：少了一件知識，戰場就褪色；答對的那一刻，顏色回來。 */
+.phone:has(.battle[data-lost="gone"]) .stage { filter: grayscale(.88) brightness(1.06); }
+.battle .question-rank.lost { color: #fffaea; background: #6b655c; border-color: #6b655c; }
+.battle[data-lost="back"] .question-rank.lost { background: var(--red); border-color: var(--red); }
+@media (prefers-reduced-motion: no-preference) {
+  .phone:has(.battle) .stage { transition: filter .9s ease-out; }
+}

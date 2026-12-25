@@ -1,9 +1,10 @@
 /** 喚名戰（docs/battle.md）：上方血量與真名，下方星星、計時、題目與技能 */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { isLost } from '../engine/made.ts';
 import type { Foe, Question } from '../content/schema.ts';
 import { BREATH, breathOf } from '../engine/breath.ts';
 import { Challenge } from '../../assets/battle/encounters/Challenge.tsx';
-import { mixedDraw, trialGrade, gradeLabel, difficultyLabel, difficultyRange, heal, answer, clueOf, opening, canUse, cast, COST, draw, inscriptionOf, intentOf, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
+import { mixedDraw, lostDue, trialGrade, gradeLabel, difficultyLabel, difficultyRange, heal, answer, clueOf, opening, canUse, cast, COST, draw, inscriptionOf, intentOf, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
 import { speedBonus, timeLimit } from '../engine/foe.ts';
 import { BERRY, type Gains } from '../save/actions.ts';
 import type { TimeMode } from '../save/types.ts';
@@ -32,12 +33,13 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
   const known = useRef(friend).current; // 勝利後 friend 會變，本場以開戰時為準
   const used = useRef(new Set<string>()), missed = useRef<Question[]>([]);
   const opened = useRef(start).current;
+  const lostTurn = useRef(Math.floor(Math.random() * 3)).current;
   const mixed = useRef<ReturnType<typeof mixedDraw> | null>(null);
   if (rite === 'curse') mixed.current ??= mixedDraw(pool.current, id => lookup(id)?.subject);
   const exam = rite ? trialGrade(grade) : foe.level;
   const next = (d: Duel) => {
     if (mixed.current) return mixed.current(d.difficulty);
-    const q = draw(pool.current!, used.current, d.difficulty, Math.random);
+    const q = draw(rite ? pool.current! : lostDue(pool.current!, used.current, lostTurn, isLost), used.current, d.difficulty, Math.random);
     used.current.add(q.id);
     return q;
   };
@@ -180,7 +182,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
   const text = inscriptionOf(foe.inscription, bars.foeHp, foe.hp);
 
   return (
-    <div className="battle" data-fit={intro || over ? 0 : step}>
+    <div className="battle" data-fit={intro || over ? 0 : step} data-lost={intro || over || !isLost(q.id) ? undefined : picked === s.answer ? 'back' : 'gone'}>
       <div className="bars">
         <div className="bar"><span>騎士與龍{bars.shield && <em>盾</em>}</span><VitalBar compact label="希爾薇與龍的體力" state={bars.hp > PLAYER_HP / 2 ? 'safe' : bars.hp > PLAYER_HP / 4 ? 'worn' : 'danger'} value={bars.hp} before={hpWas} max={PLAYER_HP} /></div>
         <div className="bar foe"><span>{foe.name}</span>
@@ -246,7 +248,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
               {live && ((hints > 0 && struck.length === 0 && s.choices.length > 2) || (tools.heal > 0 && duel.hp < PLAYER_HP)) && <div className="kit" inert={playing}>
                 {hints > 0 && struck.length === 0 && s.choices.length > 2 && <button type="button" onClick={strike}>劃掉一個<small>剩 {hints}</small></button>}
                 {tools.heal > 0 && duel.hp < PLAYER_HP && <button type="button" onClick={drink}>喝熱湯<small>剩 {tools.heal}</small></button>}</div>}
-              <div className="question-text"><span className="question-rank">{gradeLabel(exam)} · {difficultyLabel[q.difficulty]}</span><p className="prompt">{q.prompt}</p></div>
+              <div className="question-text"><span className="question-rank">{gradeLabel(exam)} · {difficultyLabel[q.difficulty]}</span>{isLost(q.id) && <span className="question-rank lost">{picked === s.answer ? '回來了' : '有東西消失了'}</span>}<p className="prompt">{q.prompt}</p></div>
               {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" onLoad={() => setDrawn(q.id)} />}
               <div inert={playing} className={s.choices.every(c => c.length <= 14) ? 'brief-options' : undefined}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>
               {picked !== null && <p className="why" ref={why}>{q.explanation}</p>}

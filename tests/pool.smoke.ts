@@ -4,6 +4,7 @@ import { files } from '../src/content/banks.ts';
 import { questionFileSchema } from '../src/content/schema.ts';
 import { KIND_SUBJECT } from '../src/engine/foe.ts';
 import { isLost, madeBatch, SUBJECTS_MADE } from '../src/engine/made.ts';
+import { draw, lostDue } from '../src/engine/duel.ts';
 import { apply } from '../src/save/actions.ts';
 import { defaultSave } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
@@ -50,4 +51,15 @@ test('整科題庫都練習過，解咒仍出滿八題，而且只出沒看過�
     // 現出的新題夠八題就全是新題；不夠時才由舊題補滿
     expect(fresh.length).toBe(Math.min(8, madeBatch(subject, grade, 1, Math.random, [3]).length));
   }
+});
+
+test('每場的前三題裡一定有消失題；沒有消失題的年級照常出題', () => {
+  const foe = foes.find((f) => f.kind === 'wild' && f.level === 3)!, pool = questionsFor(foe, {});
+  for (let round = 0; round < 60; round++) {
+    const used = new Set<string>();
+    for (let i = 0; i < 3; i++) used.add(draw(lostDue(pool, used, round % 3, isLost), used, 1, Math.random).id);
+    expect(used.size).toBe(3); expect([...used].some(isLost)).toBe(true);
+  }
+  const plain = pool.filter((q) => !isLost(q.id));
+  expect(lostDue(plain, new Set(), 0, isLost)).toBe(plain);
 });
