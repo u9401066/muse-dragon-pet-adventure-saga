@@ -4,11 +4,12 @@ import type { Reading as Text } from '../content/schema.ts';
 import { finished, shelf } from '../engine/library.ts';
 import { beatOf, closedTo, evidenceOf, stateOf, trackedOf } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
-import { chapterTitle, heardIn, journey, lookup, quests, readings, scriptOf, scripts, zoneById } from './content.ts';
+import { chapterTitle, heardIn, journey, lookup, quests, readings, scriptOf, scripts, tales, zoneById } from './content.ts';
 import { Companions, Guide } from './Guide.tsx';
 import { type Keeping, Record } from './Record.tsx';
 import { retell } from '../engine/retell.ts';
 import { Retelling } from './Retelling.tsx';
+import { walked } from './road/walk.ts';
 import { Page, Reading } from './StoryPanel.tsx';
 import { voice } from './voice.ts';
 
@@ -36,6 +37,7 @@ export function Journal({ save, first = 'road', keep, onTrack, onAnswer, onDicta
   const chapters = journey(save.player.grade).map((z) => { const s = progress.story[z.story], end = s?.ending; return { z, end, title: chapterTitle(z.story), now: z.beats[s?.beat ?? 0]?.objective, begun: !!s && (s.beat > 0 || !!s.at) }; }), following = trackedOf(quests, progress)?.questId;
   /** 主線第二幕以後 */
   const acts = quests.filter((x) => x.thread === 'main').sort((a, b) => a.act! - b.act!).map((x) => ({ x, state: stateOf(x, progress) })), ACT = ['', '', '第二幕', '第三幕', '第四幕', '第五幕', '第六幕'];
+  const roads = walked(progress.roads);
   const listen = (id: string) => heardIn(scriptOf(id)).some((h) => voice.canSay(h.key)) && <button type="button" className="quiet small" onClick={() => onDictate(id)}>和希爾薇練聽寫</button>;
   /** 已經讀過的部分，可以從頭再讀 */
   const reread = (id: string) => progress.story[id] && retell(scriptOf(id), progress.story[id]).length > 0 && <button type="button" className="quiet small" onClick={() => setAgain(id)}>從頭重讀</button>;
@@ -58,6 +60,9 @@ export function Journal({ save, first = 'road', keep, onTrack, onAnswer, onDicta
           {taken.length > 0 && <h3>答應過的事</h3>}
           {taken.map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{x.giver}</p><p>{x.note}</p><p className="soft">接下來：{beatOf(x, progress)?.objective}</p>
             {following === x.questId ? <p className="soft">現在就跟著這件事走</p> : <button type="button" className="quiet small" onClick={() => onTrack(x.questId)}>先做這件事</button>} {reread(x.questId)}</article>)}
+          {roads.length > 0 && <h3>走過的長路</h3>}
+          {roads.map((r) => <article key={r.id}><p><b>{r.name}</b></p><p className="soft">{r.end ? '整條路都走過了' : `最遠走到${r.far}`}，路邊的小路看過 {r.forks} 條，一共有 10 條。</p>
+            {tales.filter((t) => t.region === r.id && progress.story[t.taleId]).sort((a, b) => a.stop - b.stop).map((t) => <p key={t.taleId}>〈{t.title}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</article>)}
           {people.length > 0 && <h3>想起來的人</h3>}
           {people.map((p) => <article key={p.name}><p><b>{p.name}</b></p><p>{p.note}</p></article>)}
           {(closed.length > 0 || chapters.some((c) => c.end)) && <h3>寫回書裡的事</h3>}

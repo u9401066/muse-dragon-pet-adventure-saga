@@ -4,7 +4,8 @@ import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
 import { readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
-import { itemById, quests, zones } from '../src/ui/content.ts';
+import { itemById, kingdom, quests, zones } from '../src/ui/content.ts';
+import { roadFile, roadKeys } from '../src/ui/road/art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
 import { bodyOf, partySheets, SHEETS, zoneSheets } from '../src/ui/world/props.ts';
 
@@ -68,6 +69,10 @@ export function artPacks(): Record<string, string[]> {
     batch.bytes += bytes;
     goods.set(item.kind, batch);
   }
+  // 長路：沒有被別的包收走的圖，只有一條路用的跟著那條路，其餘放一包
+  const packed = new Set(Object.values(out).flat()), treks = new Map<string, Set<string>>();
+  kingdom.regions.forEach((r, i) => { for (const key of roadKeys(i)) { const file = resolve(roadFile(key)); if (!packed.has(file) && !alone.has(file)) treks.set(file, (treks.get(file) ?? new Set()).add(r.id)); } });
+  for (const [file, used] of [...treks].sort(([a], [b]) => (a < b ? -1 : 1))) put(used.size === 1 ? `trek-${[...used][0]}` : 'trek-common', file);
   // 配音：每章一包
   for (const d of readdirSync(`${root}/voice`, { withFileTypes: true }).filter((x) => x.isDirectory())) for (const f of readdirSync(`${root}/voice/${d.name}`).filter((x) => x.endsWith('.mp3'))) put(`voice-${d.name}`, `${root}/voice/${d.name}/${f}`);
   return out;

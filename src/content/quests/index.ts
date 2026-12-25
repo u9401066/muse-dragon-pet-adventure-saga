@@ -23,29 +23,36 @@ import m5OurOwnLamp from './m5-our-own-lamp.json';
 import m5Snowbound from './m5-snowbound.json';
 import m5ThirtySeventh from './m5-thirty-seventh.json';
 import m5UnlitHill from './m5-unlit-hill.json';
+import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
 import q3BackwardKnot from './q3-backward-knot.json';
 import q3BlackGrain from './q3-black-grain.json';
 import q3CheapRope from './q3-cheap-rope.json';
 import q3CrabSchool from './q3-crab-school.json';
+import q3DownstreamWindow from './q3-downstream-window.json';
 import q3DuckStrike from './q3-duck-strike.json';
 import q3EightHomes from './q3-eight-homes.json';
 import q3ErrorWall from './q3-error-wall.json';
 import q3FerryGoose from './q3-ferry-goose.json';
+import q3FirstErrand from './q3-first-errand.json';
 import q3FirstLoaf from './q3-first-loaf.json';
 import q3FirstNap from './q3-first-nap.json';
 import q3FiveFifths from './q3-five-fifths.json';
 import q3FortySecondBoat from './q3-forty-second-boat.json';
 import q3FourthBell from './q3-fourth-bell.json';
 import q3FourthLeg from './q3-fourth-leg.json';
+import q3FourthPassage from './q3-fourth-passage.json';
+import q3GrayHorseDeal from './q3-gray-horse-deal.json';
 import q3HalfBoat from './q3-half-boat.json';
 import q3HalfPoem from './q3-half-poem.json';
 import q3HatBandits from './q3-hat-bandits.json';
 import q3HatNotLost from './q3-hat-not-lost.json';
 import q3HeldHand from './q3-held-hand.json';
+import q3HideTheBoot from './q3-hide-the-boot.json';
 import q3HighSill from './q3-high-sill.json';
 import q3HoneyAtBottom from './q3-honey-at-bottom.json';
+import q3ImpKeeper from './q3-imp-keeper.json';
 import q3InkTrap from './q3-ink-trap.json';
 import q3LastBoat from './q3-last-boat.json';
 import q3LeftBootGuest from './q3-left-boot-guest.json';
@@ -56,10 +63,12 @@ import q3NextBorrower from './q3-next-borrower.json';
 import q3NoMarks from './q3-no-marks.json';
 import q3NotFlour from './q3-not-flour.json';
 import q3OiledBoots from './q3-oiled-boots.json';
+import q3OneSatchel from './q3-one-satchel.json';
 import q3OxDayOff from './q3-ox-day-off.json';
 import q3PillowTrade from './q3-pillow-trade.json';
 import q3RedCheek from './q3-red-cheek.json';
 import q3ReedBroom from './q3-reed-broom.json';
+import q3RoofWhistle from './q3-roof-whistle.json';
 import q3SaltAndSand from './q3-salt-and-sand.json';
 import q3SandCastle from './q3-sand-castle.json';
 import q3SeaOnWhichSide from './q3-sea-on-which-side.json';
@@ -68,6 +77,7 @@ import q3ShellQueue from './q3-shell-queue.json';
 import q3SillGuest from './q3-sill-guest.json';
 import q3SlipSoup from './q3-slip-soup.json';
 import q3StrawToll from './q3-straw-toll.json';
+import q3TallTales from './q3-tall-tales.json';
 import q3TasteOfFish from './q3-taste-of-fish.json';
 import q3TeachingKnots from './q3-teaching-knots.json';
 import q3ThirteenthRoom from './q3-thirteenth-room.json';
@@ -84,13 +94,17 @@ import q5ArmorFitting from './q5-armor-fitting.json';
 import q5BinsThatHum from './q5-bins-that-hum.json';
 import q5BrothersWall from './q5-brothers-wall.json';
 import q5CiansGloves from './q5-cians-gloves.json';
+import q5ClothEdge from './q5-cloth-edge.json';
 import q5CrookedHat from './q5-crooked-hat.json';
+import q5DragonCard from './q5-dragon-card.json';
+import q5DragonWrites from './q5-dragon-writes.json';
 import q5ElevenDonkeys from './q5-eleven-donkeys.json';
 import q5EndlessList from './q5-endless-list.json';
 import q5EweForecast from './q5-ewe-forecast.json';
 import q5FirstGrain from './q5-first-grain.json';
 import q5FirstWord from './q5-first-word.json';
 import q5FlorysNeedle from './q5-florys-needle.json';
+import q5FortyOneKeys from './q5-forty-one-keys.json';
 import q5GraysGate from './q5-grays-gate.json';
 import q5HiccupThunder from './q5-hiccup-thunder.json';
 import q5HonestMeasure from './q5-honest-measure.json';
@@ -98,6 +112,7 @@ import q5HoundFindsHome from './q5-hound-finds-home.json';
 import q5KingRetires from './q5-king-retires.json';
 import q5KoleWentEast from './q5-kole-went-east.json';
 import q5LampOnTheCairn from './q5-lamp-on-the-cairn.json';
+import q5LetterMovesIn from './q5-letter-moves-in.json';
 import q5MirasLamp from './q5-miras-lamp.json';
 import q5MissingDot from './q5-missing-dot.json';
 import q5MissingWool from './q5-missing-wool.json';
@@ -111,11 +126,13 @@ import q5PlayingGlenn from './q5-playing-glenn.json';
 import q5PotOfBeans from './q5-pot-of-beans.json';
 import q5PurpleWords from './q5-purple-words.json';
 import q5QuietContest from './q5-quiet-contest.json';
+import q5RainyShoes from './q5-rainy-shoes.json';
 import q5ReturnedPoem from './q5-returned-poem.json';
 import q5RopeCutter from './q5-rope-cutter.json';
 import q5SecondBend from './q5-second-bend.json';
 import q5SevenSpills from './q5-seven-spills.json';
 import q5SirRoundbelly from './q5-sir-roundbelly.json';
+import q5SnailKnight from './q5-snail-knight.json';
 import q5SorryDonkey from './q5-sorry-donkey.json';
 import q5SteadyShepherd from './q5-steady-shepherd.json';
 import q5StrandedEel from './q5-stranded-eel.json';
@@ -125,15 +142,18 @@ import q5TenDays from './q5-ten-days.json';
 import q5ThatSalt from './q5-that-salt.json';
 import q5ThreeLadles from './q5-three-ladles.json';
 import q5ThunderKnocks from './q5-thunder-knocks.json';
+import q5TomeGoesOut from './q5-tome-goes-out.json';
 import q5TrueHand from './q5-true-hand.json';
 import q5TurningTheWood from './q5-turning-the-wood.json';
 import q5TwiceCopied from './q5-twice-copied.json';
 import q5TwoHingeRecipes from './q5-two-hinge-recipes.json';
+import q5TwoPots from './q5-two-pots.json';
 import q5UpsideDownGuests from './q5-upside-down-guests.json';
 import q5WhoIsMissing from './q5-who-is-missing.json';
 import q5WhoseSeal from './q5-whose-seal.json';
 import q5WinchSisters from './q5-winch-sisters.json';
 import q5WindowDesk from './q5-window-desk.json';
+import q5WormHiccups from './q5-worm-hiccups.json';
 import q5WorstDish from './q5-worst-dish.json';
 export const files: readonly unknown[] = [
   m3BlackWhite,
@@ -160,29 +180,36 @@ export const files: readonly unknown[] = [
   m5Snowbound,
   m5ThirtySeventh,
   m5UnlitHill,
+  q3AfraidOfDark,
   q3AhoyDownstream,
   q3AlwaysEast,
   q3BackwardKnot,
   q3BlackGrain,
   q3CheapRope,
   q3CrabSchool,
+  q3DownstreamWindow,
   q3DuckStrike,
   q3EightHomes,
   q3ErrorWall,
   q3FerryGoose,
+  q3FirstErrand,
   q3FirstLoaf,
   q3FirstNap,
   q3FiveFifths,
   q3FortySecondBoat,
   q3FourthBell,
   q3FourthLeg,
+  q3FourthPassage,
+  q3GrayHorseDeal,
   q3HalfBoat,
   q3HalfPoem,
   q3HatBandits,
   q3HatNotLost,
   q3HeldHand,
+  q3HideTheBoot,
   q3HighSill,
   q3HoneyAtBottom,
+  q3ImpKeeper,
   q3InkTrap,
   q3LastBoat,
   q3LeftBootGuest,
@@ -193,10 +220,12 @@ export const files: readonly unknown[] = [
   q3NoMarks,
   q3NotFlour,
   q3OiledBoots,
+  q3OneSatchel,
   q3OxDayOff,
   q3PillowTrade,
   q3RedCheek,
   q3ReedBroom,
+  q3RoofWhistle,
   q3SaltAndSand,
   q3SandCastle,
   q3SeaOnWhichSide,
@@ -205,6 +234,7 @@ export const files: readonly unknown[] = [
   q3SillGuest,
   q3SlipSoup,
   q3StrawToll,
+  q3TallTales,
   q3TasteOfFish,
   q3TeachingKnots,
   q3ThirteenthRoom,
@@ -221,13 +251,17 @@ export const files: readonly unknown[] = [
   q5BinsThatHum,
   q5BrothersWall,
   q5CiansGloves,
+  q5ClothEdge,
   q5CrookedHat,
+  q5DragonCard,
+  q5DragonWrites,
   q5ElevenDonkeys,
   q5EndlessList,
   q5EweForecast,
   q5FirstGrain,
   q5FirstWord,
   q5FlorysNeedle,
+  q5FortyOneKeys,
   q5GraysGate,
   q5HiccupThunder,
   q5HonestMeasure,
@@ -235,6 +269,7 @@ export const files: readonly unknown[] = [
   q5KingRetires,
   q5KoleWentEast,
   q5LampOnTheCairn,
+  q5LetterMovesIn,
   q5MirasLamp,
   q5MissingDot,
   q5MissingWool,
@@ -248,11 +283,13 @@ export const files: readonly unknown[] = [
   q5PotOfBeans,
   q5PurpleWords,
   q5QuietContest,
+  q5RainyShoes,
   q5ReturnedPoem,
   q5RopeCutter,
   q5SecondBend,
   q5SevenSpills,
   q5SirRoundbelly,
+  q5SnailKnight,
   q5SorryDonkey,
   q5SteadyShepherd,
   q5StrandedEel,
@@ -262,14 +299,17 @@ export const files: readonly unknown[] = [
   q5ThatSalt,
   q5ThreeLadles,
   q5ThunderKnocks,
+  q5TomeGoesOut,
   q5TrueHand,
   q5TurningTheWood,
   q5TwiceCopied,
   q5TwoHingeRecipes,
+  q5TwoPots,
   q5UpsideDownGuests,
   q5WhoIsMissing,
   q5WhoseSeal,
   q5WinchSisters,
   q5WindowDesk,
+  q5WormHiccups,
   q5WorstDish,
 ];

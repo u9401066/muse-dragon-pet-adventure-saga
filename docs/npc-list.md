@@ -2204,3 +2204,218 @@
 - 立繪：neutral、sad、smile
 - 地圖：大門臺階左邊，對著石柱。扁帽、背架
 - 外觀：`a courteous old scale-maker of seventy-four, long face, bushy grey eyebrows, thin white hair, dark green coat over a clean worn leather apron, flat cap held in both hands, pack frame with wooden spoons`
+
+### 珮娜 `pena`
+
+（借用 `woman`）在旅店洗了好多年被單的人，灰渡的人，自己不知道。三十九歲，女，1.62 公尺。
+
+- 臉與髮：圓額頭，鼻尖和臉頰常凍得紅紅的，深棕長髮盤在腦後，用一支木頭曬衣夾夾住，總有幾絲掉下來
+- 衣著：天藍粗布連身裙，袖子捲到手肘，外面繫一條很大的白圍裙，下襬溼了一截，木底鞋
+- 隨身物：圍裙口袋裡一本邊角泡皺的小簿子；手臂上搭著一條白被單
+- 姿態與脾氣：手腳快，坐不住，聽見敲門聲會先站起來；說話溫和，說到一半會停下來想
+- 關係：和佩拉一起在廚房做事很多年；小時候的家有一扇朝下游的窗，替晚到的船夫準備乾被子
+- 立繪：neutral、sad、surprised、smile
+- 地圖：旅店後門邊、長繩子旁。輪廓是抱著一大團白布的人，主色天藍配白
+- 外觀：`a warm-hearted medieval laundress at an inn, woman of thirty-nine, round forehead, nose and cheeks pink from cold, dark brown hair pinned up with a wooden clothes peg and loose strands, sky-blue coarse linen dress with sleeves rolled to the elbows, large white apron damp at the hem, wooden clogs, a white bedsheet over one arm, small water-wrinkled notebook in the apron pocket`
+
+### 甘特 `gant`
+
+（借用 `man`）走遍各地賣繩子的熟客，嘆氣被報給全店聽過。五十歲，男，1.76 公尺。
+
+- 臉與髮：方臉，濃眉毛，灰棕短髮，右耳上夾著一小截麻繩
+- 衣著：土黃色厚背心，深綠長圍巾可以拉到鼻子，咖啡色長褲，左腳的靴子補了一塊新皮
+- 隨身物：斜背在肩上的一大捆麻繩
+- 姿態與脾氣：聲音低，走路輕，愛替人說公道話
+- 關係：旅店的熟客；不知道是誰悄悄送他補鞋的皮
+- 立繪：neutral、smile、surprised
+- 地圖：旅店大廳靠門的桌邊，圍巾蓋住嘴巴。主色土黃配深綠
+- 外觀：`a quiet medieval travelling rope seller, man of fifty, square face, thick eyebrows, short grey-brown hair, a bit of twine tucked behind his right ear, ochre padded vest, long dark green scarf pulled up over his mouth, brown trousers, left boot mended with a fresh leather patch, a big coil of hemp rope slung across his shoulder`
+
+### 梅寶 `maybel`
+
+（借用 `elder`）走遍各地替人梳羊毛的老太太，連聽三夜哨子聲沒有睡。六十八歲，女，1.52 公尺。
+
+- 臉與髮：小小的瓜子臉，眼睛底下兩圈黑，雪白的蓬鬆捲髮，看起來就是一團羊毛
+- 衣著：淡紫色毛線披肩，深灰長裙，袖口黏著羊毛絮，軟底布鞋
+- 隨身物：一個鼓鼓的大包袱，一對木柄的梳毛梳
+- 姿態與脾氣：膽小又愛聽，嘴上說要走，腳卻沒有動；手一碰到羊毛就不怕了
+- 關係：和旅店的人都是第一次見面
+- 立繪：neutral、surprised、determined、smile
+- 地圖：旅店大門旁，抱著包袱。輪廓是一大一小兩團圓，主色淡紫配白
+- 外觀：`a tiny timid medieval wool comber, woman of sixty-eight, small heart-shaped face with dark circles under her eyes, fluffy snow-white curly hair, pale lilac knitted shawl, dark grey long skirt, bits of fleece on her cuffs, soft cloth shoes, hugging a big round bundle, a pair of wooden wool carding combs at her belt`
+
+### 歐德 `oddo`
+
+（借用 `man`）修屋頂的師傅，吹牛大會的高手，把爸爸講過的鳥當成吹牛。四十四歲，男，1.80 公尺。
+
+- 臉與髮：曬紅的長臉，笑起來露出一顆缺角的門牙，頭頂禿了，兩邊薑黃色短髮翹起來
+- 衣著：軟氈帽，磚紅短外套，膝蓋縫厚皮的長褲，肩上一捲細繩
+- 隨身物：腰帶上掛一把木槌和一小束修屋頂的麥稈
+- 姿態與脾氣：愛插腰，說話大方；提到爸爸，聲音會變小
+- 關係：爸爸也是修屋頂的，被家人叫「牛皮大王」
+- 立繪：neutral、smile、excited、surprised、sad
+- 地圖：旅店西邊外牆下，抬頭看屋簷。輪廓是插腰的高個子，主色磚紅
+- 外觀：`a cheerful boastful medieval roof thatcher, man of forty-four, long sunburnt face, chipped front tooth, bald on top with ginger tufts at the sides, soft felt cap, brick-red short jacket, trousers with thick leather knee patches, coil of thin rope on his shoulder, wooden mallet and a small bundle of straw at his belt`
+
+### 塔比 `tabby`
+
+（借用 `elder`）採蘑菇的老奶奶，八歲時親眼看過「會走路的松果」，沒有人相信。六十二歲，女，1.48 公尺。
+
+- 臉與髮：核桃一樣的小臉，下巴尖，眼睛又黑又亮，灰髮編成兩條細辮子繞在頭上
+- 衣著：苔綠連帽短斗篷，深褐裙子，裙襬沾著松針，草編鞋
+- 隨身物：一只裝蘑菇的淺籃子
+- 姿態與脾氣：安靜，低著頭整理籃子；說到那顆松果的時候，背會挺直
+- 關係：小時候跟奶奶住在林子邊；和老信使是同一種人，說了真話被人笑
+- 立繪：neutral、surprised、determined、smile
+- 地圖：旅店大廳東邊角落。輪廓是戴尖帽兜的小個子，主色苔綠
+- 外觀：`a small shy medieval mushroom gatherer, woman of sixty-two, tiny walnut-brown wrinkled face, pointed chin, bright black eyes, thin grey braids wound around her head, moss-green hooded short cloak, dark brown skirt with pine needles on the hem, woven straw shoes, holding a shallow basket of mushrooms`
+
+### 布洛 `brolo`
+
+（借用 `hunter`）編魚簍的老師傅，嗓門大，笑聲更大。五十八歲，男，1.70 公尺。
+
+- 臉與髮：大圓臉，酒窩，鹽白色大鬍子編成一條短辮子，眉毛很淡
+- 衣著：靛藍條紋上衣，寬皮帶，捲到小腿的米色長褲，厚毛襪
+- 隨身物：背上一只還沒編完的魚簍，指頭上纏著細竹片
+- 姿態與脾氣：站著一定把手揮來揮去；輸了笑得比誰都久；怕魚的眼睛
+- 關係：和多恩一見面就比誰的聲音大
+- 立繪：neutral、excited、sad、smile
+- 地圖：旅店大廳西邊長椅旁。輪廓是背著魚簍的胖個子，主色靛藍配米白
+- 外觀：`a loud jolly medieval fish-trap weaver, stout man of fifty-eight, big round face with dimples, salt-white beard tied in one short braid, faint eyebrows, indigo striped tunic, wide leather belt, cream trousers rolled to the calves, thick wool socks, an unfinished woven fish trap on his back, thin wicker strips wrapped around his fingers`
+
+### 傑洛 `jarro`
+
+做蘆笛的旅人，找一枝吹得完那首歌的笛子，不知道那首歌要兩個人吹。四十歲上下，男，1.74 公尺。
+
+- 臉與髮：長臉，眼窩深，淺棕長髮用一根蘆葦皮束在腦後，下巴有短短的鬍碴，耳朵大
+- 衣著：灰綠色旅行斗篷，領口別一小截蘆笛，米白襯衫，棕色背心，膝蓋打補丁的長褲，沾泥的短靴
+- 隨身物：一只插滿蘆笛的籃子，一串穿著線的薄木片，一枝從不離手的第十四枝笛子
+- 姿態與脾氣：說話輕、句子短，說一句就停下來聽；右手蓋住第四個孔，旁邊那根手指頭總是縮著；坐著的時候，右手邊會空一個位子，自己沒有發現
+- 關係：和誰都是第一次見面；看見希爾薇的手，才想起小時候替他蓋孔的那隻手
+- 立繪：neutral、sad、gentle
+- 地圖：南邊大路東側的高坡 `[13,18]`，盤腿坐著，笛子放在膝上。輪廓是披斗篷坐著的人加一枝細長的笛子，主色灰綠配蘆葦黃
+- 外觀：`a gentle travelling medieval reed flute maker, man of about forty, long face, deep-set eyes, large ears, light brown hair tied back with a strip of reed, short stubble, grey-green travelling cloak with a small piece of reed flute pinned at the collar, cream shirt, brown vest, patched trousers, muddy short boots, sitting cross-legged with a slender five-hole reed flute in his hands, the finger beside the bottom hole on his right hand curled away, leaving that hole open`
+
+### 尤恩 `ewan`
+山溝羊皮紙坊的刮皮匠，六十二歲，男，1.70 公尺。〈蝸牛騎士〉裡的「三號」，單數冊與騎蝸牛的騎士都是他畫的。
+- 臉與髮：長方臉，曬成淺褐色，灰白短髮，眉毛很濃，眼角往下垂，看起來總在看遠處的小東西。
+- 衣著：褐色粗布短外衣，洗薄的米白襯衫，皮圍裙，舊氈帽；左腳鞋跟磨掉一半。
+- 隨身物：一捆刮好的羊皮，一只蓋著藍格子布的籃子（提把歪向一邊，纏三圈布條），袖子裡一小截木炭。
+- 姿態與脾氣：走得慢，說一句停一停；被看見畫圖就把右手藏到背後。
+- 關係：海蒂的鄰居，三十多年。
+- 立繪：需要，三種表情（平常、驚訝、難過）。
+- 地圖：現用 `man`，應改成皮圍裙、氈帽的老工匠。
+- 外觀：`a slow-moving 62-year-old medieval parchment maker, long tanned face, short grey hair, thick eyebrows, drooping kind eyes, worn felt hat, brown rough-cloth jacket, cream shirt, leather apron, charcoal-stained fingers, a bundle of scraped parchment and a basket with a crooked cloth-wrapped handle, storybook style`
+
+### 海蒂 `heidi`
+尤恩的鄰居，六十歲，女，1.58 公尺。〈蝸牛騎士〉裡的「八號」，雙數冊與兔子都是她畫的。
+- 臉與髮：小圓臉，兩頰紅，淺棕夾白的頭髮盤起來，跑鬆了一半。
+- 衣著：深綠長裙，藍格子圍裙，袖子捲到手肘。
+- 隨身物：一條麵包。
+- 姿態與脾氣：走路快，說話也快，一口氣說完才發現自己說了什麼。
+- 關係：尤恩的鄰居，每次都替他備一籃吃的。
+- 立繪：需要，兩種表情（平常、驚訝）。
+- 地圖：不出現在地圖上。
+- 外觀：`a brisk 60-year-old medieval village woman, small round face, rosy cheeks, light brown hair streaked with white coming loose from a bun, dark green dress, blue checked apron, rolled sleeves, hugging a loaf of bread, storybook style`
+
+### 杜恩 `duen`
+替書庫管鑰匙的人，五十八歲，男，1.68 公尺。〈四十一把鑰匙〉的託付人。
+- 臉與髮：方臉，下巴總是抬高，頭頂禿了一圈，兩側灰髮，鬍子修成兩撇。
+- 衣著：磚紅色短上衣，扣子扣得很滿；寬邊毛氈帽。
+- 隨身物：帽子；口袋裡一把綁紅毛線的鑰匙。
+- 姿態與脾氣：愛說大話，一說錯就去研究牆上的釘子；臉紅會紅到頭頂。
+- 關係：芮塔的兒子。貝絲管大門，他管門裡面的門。
+- 立繪：需要，三種表情（平常、驚訝、難過）。
+- 地圖：現用 `man`，應改成磚紅上衣、寬邊帽，旁邊有一面掛滿鑰匙的木櫃。
+- 外觀：`a proud 58-year-old medieval key keeper, square face with lifted chin, bald crown, grey side hair, neat two-pointed moustache, brick-red buttoned doublet, wide-brimmed felt hat, one iron key on red yarn peeking from his pocket, storybook style`
+
+### 芮塔 `rita`
+杜恩的母親，八十歲，女，1.50 公尺。養鵝。
+- 臉與髮：滿臉笑紋，雪白頭髮梳成一個小髻。
+- 衣著：灰紫長裙，厚披肩，結實的短靴。
+- 隨身物：腳邊一隻大白鵝。
+- 姿態與脾氣：笑起來肩膀一抖一抖；不拆穿兒子，要他自己說。
+- 關係：每天晚上替兒子開門，開了六年。
+- 立繪：需要，一種表情（平常）。
+- 地圖：現用 `elder`，坐在樹樁上，鵝把脖子擱在她鞋面上。
+- 外觀：`a cheerful 80-year-old medieval village grandmother, laugh lines, snow-white hair in a small bun, grey-purple dress, thick shawl, sturdy short boots, sitting on a stump with a large white goose at her feet, storybook style`
+
+### 艾德溫 `edwin`
+書庫的抄寫士，二十六歲，男，1.75 公尺。〈下雨的鞋子〉的託付人，想起一點家鄉的人。
+- 臉與髮：清瘦，深棕色頭髮剪得很齊，眼睛下面有淡淡的陰影。
+- 衣著：洗得乾淨的灰藍長袍，褲腳捲起；下雨時光著腳。
+- 隨身物：一雙棕色短靴抱在胸前，左靴裡塞一本捲起來的小簿子。
+- 姿態與脾氣：很有禮貌，常先說對不起；站得很直。
+- 關係：十歲以前的事只剩腳和手記得。諾拉陪他站過一次。
+- 立繪：需要，三種表情（平常、驚訝、溫柔）。
+- 地圖：現用 `copyist`，應改成光腳、抱著鞋子的站姿。
+- 外觀：`a gentle thin 26-year-old medieval scribe, neat dark brown hair, faint shadows under his eyes, clean grey-blue robe, rolled trouser legs, barefoot, hugging a pair of brown ankle boots to his chest with the soles outward, storybook style`
+
+### 珀西 `percy`
+書庫管借書的人，三十四歲，男，1.73 公尺。〈幼龍的借書證〉的櫃臺人員。
+- 臉與髮：尖下巴，紅棕色頭髮貼得很平，耳朵有點招風。
+- 衣著：芥末黃短袍，深色背心，袖口夾三枝筆。
+- 隨身物：借書表格、印泥、一把量紙的尺、一本厚規則。
+- 姿態與脾氣：十年沒有漏填過一格；講道理，發現格子不對就換格子。
+- 關係：沒有見過龍來借書。
+- 立繪：需要，三種表情（平常、驚訝、堅定）。
+- 地圖：現用 `clerk`，可直接沿用。
+- 外觀：`a precise 34-year-old medieval library lending clerk, pointed chin, flat combed auburn hair, slightly protruding ears, mustard-yellow short robe, dark vest, three quills clipped to his cuff, wooden ruler and ink pad on the counter, storybook style`
+
+### 赫伯 `herbert`
+走村的獸醫，六十一歲，男，1.74 公尺。〈書蠹打嗝了〉。
+- 臉與髮：方臉，灰白短髮，眼皮很重，下巴有一點鬍碴，常常打呵欠。
+- 衣著：土褐色粗布襯衫，兩隻袖子一直捲到肩膀；皮圍裙，靴子上有乾掉的泥。
+- 隨身物：一本少了半個角的厚方子簿，封面有牛舔過的波浪痕。
+- 姿態與脾氣：手很穩，說話直。一聽故事就睡著，坐著也能睡。
+- 關係：搭諾曼的車走村子，兩人都不知道十四年前在旅店見過。
+- 立繪：需要，三種表情（平常、想睡、驚訝）。
+- 地圖：現用 `man`。
+- 外觀：a sturdy 61-year-old medieval village animal doctor, square face, short grey hair, heavy sleepy eyelids, light stubble, brown homespun shirt with sleeves rolled up to the shoulders, leather apron, muddy boots, holding a thick battered notebook with one missing corner, mid-yawn, storybook style
+
+### 諾曼 `norman`
+趕馬車的車夫，五十八歲，男，1.70 公尺。〈書蠹打嗝了〉。
+- 臉與髮：圓臉晒得很紅，濃密的灰棕色大鬍子，笑紋很深。
+- 衣著：寬邊舊草帽，磚紅色背心，深色外套，外套裡有很深的口袋；左邊鞋跟有釘子，右邊掉光了。
+- 隨身物：用韁繩綁著的小帳本，記講過的故事和睡著的人數。
+- 姿態與脾氣：愛講故事，講到要緊處先戴正帽子；心細，會替睡著的人蓋毯子。
+- 關係：赫伯的車夫。十四年前講〈追起司〉給赫伯聽，沒有講完。
+- 立繪：需要，三種表情（平常、大笑、驚訝）。
+- 地圖：現用 `shipwright`。
+- 外觀：a stout 58-year-old medieval coachman, round sunburnt face, bushy grey-brown beard, deep laugh lines, wide old straw hat, brick-red vest under a dark coat with deep inner pockets, small ledger tied with a strip of rein, one boot heel studded and the other bare, storybook style
+
+### 菲比 `phoebe`
+磨刀匠的女兒，九歲，女，1.32 公尺。〈鎖鏈書想出門〉。
+- 臉與髮：小臉，深褐色頭髮綁兩條很緊的辮子，眉毛細，眼睛看人很專心。
+- 衣著：灰藍色連身裙，袖口補過；鞋子是自己縫的，鞋底邊有一圈整齊的斜針腳。
+- 隨身物：沒有。後來抱著一本比枕頭還厚的書。
+- 姿態與脾氣：膽子小，做起手工卻很有耐心，縫錯了肯拆。
+- 關係：後來到奧提斯的裝訂坊學縫書。
+- 立繪：需要，三種表情（平常、害怕、開心）。
+- 地圖：現用 `girl`。
+- 外觀：a small 9-year-old medieval girl, two tight dark brown braids, thin eyebrows, attentive eyes, grey-blue dress with patched cuffs, handmade shoes with a neat ring of slanted stitches around the soles, shy but steady posture, storybook style
+
+### 蘿達 `rhoda`
+守柵門人的太太，五十歲，女，1.63 公尺。〈兩鍋湯〉。
+- 臉與髮：寬臉紅頰，沙色頭髮盤成一個大髻，插一枝木湯匙。
+- 衣著：芥末黃上衣，深綠裙子，格子大圍裙。
+- 隨身物：一支長柄大湯勺。
+- 姿態與脾氣：雙手叉腰，嗓門大，嘴硬，盛湯一定盛滿，會等到不燙了才給人。
+- 關係：和安芙用字條吵了十五年，沒有面對面吵過。
+- 立繪：需要，三種表情（平常、生氣、心虛）。
+- 地圖：現用 `innkeeper`。和安芙同一張借用圖，請優先畫。
+- 外觀：a broad 50-year-old medieval gatekeeper's wife, wide rosy face, sandy hair in a big bun with a wooden spoon stuck in it, mustard yellow blouse, dark green skirt, checked apron, long soup ladle, hands on hips, storybook style
+
+### 柯琳 `colleen`
+替三個村子洗衣服的洗衣婦，四十四歲，女，1.61 公尺。〈布邊上的字〉。
+- 臉與髮：瘦臉，淺褐色頭髮用白布條隨便束在後面，額角有幾根白的。
+- 衣著：袖子溼到手肘的淺灰上衣，深藍裙子，圍裙最裡面有一個口袋。
+- 隨身物：一塊洗得很薄的白布，布角有個快磨斷的小線圈；一本收洗簿。
+- 姿態與脾氣：手腳快，最怕還錯東西。左手拇指和食指沒事就輕輕捻著，自己不知道。慣用左手。
+- 關係：小時候被外婆送的滿月布包著。不記得外婆，也不知道自己是哪裡人。
+- 立繪：需要，三種表情（平常、著急、溫柔）。
+- 地圖：現用 `woman`。
+- 外觀：a thin 44-year-old medieval washerwoman, light brown hair loosely tied back with a white strip, a few white strands, pale grey blouse wet to the elbows, dark blue skirt, plain apron, rough red hands, holding a very thin old white cloth, left thumb and forefinger rubbing together, storybook style
+
+### 樹林邊的老太太（就是芮塔）
+玩家還不知道名字時的稱呼，立牌與頭像都用芮塔的。

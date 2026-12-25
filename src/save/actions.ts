@@ -31,7 +31,7 @@ export type GameAction =
   /** 跟著哪一條支線走；null 回到主線 */
   | { type: 'track'; quest: string | null }
   | { type: 'ending'; chapter: string; ending: string }
-  | { type: 'move'; zone: string; at: [number, number]; walked?: [number, number][]; /** 這個地區走過的格子 */ explored?: [number, number][] }
+  | { type: 'move'; zone: string; at: [number, number]; walked?: [number, number][]; /** 這個地區走過的格子 */ explored?: [number, number][]; /** 走在長路上：走過最遠處與各條岔路的深度 */ road?: { region: string; max: number; depths: number[] } }
   /** item 省略時餵星莓 */
   | { type: 'feed'; item?: string | undefined } | { type: 'pet' } | { type: 'play' } | { type: 'train' } | { type: 'sleep' } | { type: 'wake' }
   /** 通過心石試煉的一層；第三層得到一顆心石 */
@@ -233,6 +233,11 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       save.player.mapPos = { zone: action.zone, at: action.at };
       if (action.walked) progress.walked = action.walked;
       if (action.explored) progress.explored[action.zone] = action.explored;
+      if (action.road) {
+        // 走過的地方只會增加，不會因為回頭而重新起霧
+        const { region, max, depths } = action.road, old = progress.roads[region];
+        progress.roads[region] = { x: action.at[0], off: action.at[1], max: Math.max(old?.max ?? 0, max), depths: depths.map((d, i) => Math.max(old?.depths[i] ?? 0, d)) };
+      }
       break;
     case 'feed': {
       if (dragon.sleeping) return refuse('sleeping');

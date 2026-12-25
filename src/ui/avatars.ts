@@ -11,6 +11,7 @@ import straw from '../../assets/foes/straw-guard-restored.webp';
 import treant from '../../assets/foes/old-treant-restored.webp';
 import ox from '../../assets/foes/stone-ox-restored.webp';
 import wyvern from '../../assets/foes/parchment-wyvern-restored.webp';
+import wyvernBlank from '../../assets/foes/parchment-wyvern-blank.webp';
 import siren from '../../assets/foes/prow-siren-restored.webp';
 import crab from '../../assets/foes/net-crab-restored.webp';
 import thunderbird from '../../assets/foes/half-thunderbird-restored.webp';
@@ -24,7 +25,7 @@ import { AVATARS } from './art-list.ts';
 export const COMPANIONS: Readonly<Record<string, string>> = {
   'lost-courier-horse-restored': horse, 'tankard-imp-blank': cups, 'tankard-imp-restored': imp,
   'grain-measure-restored': measure, 'gate-gargoyle-restored': gargoyle, 'gate-gargoyle-blank': gargoyleBlank, 'cairn-hound-restored': cairnHound, 'hollow-armor-blank': armorBlank, 'hollow-armor-restored': armor, 'straw-guard-restored': straw,
-  'chest-mimic-blank': mimicBlank, 'loose-page-restored': page, 'chest-mimic-restored': mimic, 'old-treant-blank': treantBlank,
+  'chest-mimic-blank': mimicBlank, 'loose-page-restored': page, 'chest-mimic-restored': mimic, 'old-treant-blank': treantBlank, 'parchment-wyvern-blank': wyvernBlank,
   'old-treant-restored': treant, 'stone-ox-restored': ox, 'parchment-wyvern-restored': wyvern, 'prow-siren-restored': siren, 'net-crab-restored': crab, 'half-thunderbird-restored': thunderbird,
 };
 export const avatarOf = (code: string): string | undefined => AVATARS[code] ?? COMPANIONS[code];

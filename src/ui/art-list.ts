@@ -1,4 +1,27 @@
 /** 自動產生，請勿手改：bun run content */
+import road0 from '../../assets/ref/expedition/mine.webp';
+import road1 from '../../assets/ref/expedition/r1-01.webp';
+import road2 from '../../assets/ref/expedition/r1-02.webp';
+import road3 from '../../assets/ref/expedition/r1-04.webp';
+import road4 from '../../assets/ref/expedition/r1-05.webp';
+import road5 from '../../assets/ref/expedition/r1-06.webp';
+import road6 from '../../assets/ref/expedition/r1-07.webp';
+import road7 from '../../assets/ref/expedition/r1-09.webp';
+import road8 from '../../assets/ref/expedition/r1-10.webp';
+import road9 from '../../assets/ref/expedition/tower-book.webp';
+import road10 from '../../assets/ref/expedition/tower-road.webp';
+import road11 from '../../assets/ref/expedition/tower-scale.webp';
+import road12 from '../../assets/ref/expedition/tower-star.webp';
+import road13 from '../../assets/ref/expedition/tower-tide.webp';
+import landmark0 from '../../assets/ref/expedition/muse/r1-03.webp';
+import landmark1 from '../../assets/ref/expedition/muse/r1-08.webp';
+import landmark2 from '../../assets/ref/expedition/muse/r2-08.webp';
+import landmark3 from '../../assets/ref/expedition/muse/r3-03.webp';
+import landmark4 from '../../assets/ref/expedition/muse/r3-08.webp';
+import landmark5 from '../../assets/ref/expedition/muse/r4-03.webp';
+import landmark6 from '../../assets/ref/expedition/muse/r4-08.webp';
+import landmark7 from '../../assets/ref/expedition/muse/r5-03.webp';
+import landmark8 from '../../assets/ref/expedition/muse/r5-08.webp';
 import avatars0 from '../../assets/avatars/ada.webp';
 import avatars1 from '../../assets/avatars/anno.webp';
 import avatars2 from '../../assets/avatars/apprentice.webp';
@@ -1089,6 +1112,33 @@ import look11 from '../../assets/battle/looks/frost-idle.webp';
 import look12 from '../../assets/battle/looks/rock-breath.webp';
 import look13 from '../../assets/battle/looks/rock-hurt.webp';
 import look14 from '../../assets/battle/looks/rock-idle.webp';
+export const ROAD: Readonly<Record<string, string>> = {
+  'mine': road0,
+  'r1-01': road1,
+  'r1-02': road2,
+  'r1-04': road3,
+  'r1-05': road4,
+  'r1-06': road5,
+  'r1-07': road6,
+  'r1-09': road7,
+  'r1-10': road8,
+  'tower-book': road9,
+  'tower-road': road10,
+  'tower-scale': road11,
+  'tower-star': road12,
+  'tower-tide': road13,
+};
+export const LANDMARK: Readonly<Record<string, string>> = {
+  'r1-03': landmark0,
+  'r1-08': landmark1,
+  'r2-08': landmark2,
+  'r3-03': landmark3,
+  'r3-08': landmark4,
+  'r4-03': landmark5,
+  'r4-08': landmark6,
+  'r5-03': landmark7,
+  'r5-08': landmark8,
+};
 export const AVATARS: Readonly<Record<string, string>> = {
   'ada': avatars0,
   'anno': avatars1,
