@@ -1,0 +1,17 @@
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 779c48b..9a15566 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -170,9 +170,9 @@ export class ZoneScene extends Phaser.Scene {
+   }
+
+-  /** 山壁與樹。往南延伸的幾列沿用最後一列 */
++  /** 場外林帶已畫進地面，只為場內會遮擋角色的山壁與樹建立立牌 */
+   private wilds(): void {
+     const { rows } = this.map, cols = rows[0]!.length;
+-    for (let r = -this.northRows; r < rows.length + SOUTH; r++) for (let c = 0; c < cols; c++) {
+-      const t = rows[Math.max(0, Math.min(r, rows.length - 1))]![c], h = c * 7 + r * 13 + 210, n = (h % 3) + 1;
++    for (let r = 0; r < rows.length; r++) for (let c = 0; c < cols; c++) {
++      const t = rows[r]![c], h = c * 7 + r * 13 + 210, n = (h % 3) + 1;
+       if (t !== '#' && t !== 'T') continue;
+       const art = towns[this.map.id];

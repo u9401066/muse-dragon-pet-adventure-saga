@@ -1,0 +1,16 @@
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 779c48b..6ca65bb 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -5,4 +5,5 @@ import { towns } from '../../../assets/map/millstone/scenery.ts';
+ import { finishFloor } from '../../../assets/map/millstone/streets.ts';
+ import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
++import { mountRoom } from '../../../assets/map/verge/room.ts';
+ import { SIGHT } from '../../engine/chart.ts';
+ import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
+@@ -127,4 +128,5 @@ export class ZoneScene extends Phaser.Scene {
+     this.air = new Air(this, data.still, data.restored, !!room, lights, this.gates, W, H);
+     this.frame(W, H, !!room);
++    if (room) mountRoom(this, map, room, dpr, HUD_TOP, HUD_BOTTOM);
+     this.cameras.main.startFollow(this.party, true, 0.14, 0.14, 0, north * 20);
+     this.cameras.main.centerOn(at[0], at[1]);

@@ -4,6 +4,7 @@ import { stands } from '../../../assets/map/errands/stands.ts';
 import { towns } from '../../../assets/map/millstone/scenery.ts';
 import { finishFloor } from '../../../assets/map/millstone/streets.ts';
 import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
+import { mountRoom } from '../../../assets/map/verge/room.ts';
 import { SIGHT } from '../../engine/chart.ts';
 import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
 import { foes } from '../content.ts';
@@ -127,6 +128,7 @@ export class ZoneScene extends Phaser.Scene {
     }
     this.air = new Air(this, data.still, data.restored, !!room, lights, this.gates, W, H);
     this.frame(W, H, !!room);
+    if (room) mountRoom(this, map, room, dpr, HUD_TOP, HUD_BOTTOM);
     this.cameras.main.startFollow(this.party, true, 0.14, 0.14, 0, north * 20);
     this.cameras.main.centerOn(at[0], at[1]);
     if (!data.still && (room || data.back) && !data.quiet) this.cameras.main.fadeIn(260, 18, 11, 6);
@@ -170,11 +172,11 @@ export class ZoneScene extends Phaser.Scene {
     cam.setBounds(-side, -HUD_TOP - gap, W + side * 2, H + HUD_TOP + HUD_BOTTOM + gap * 2);
   }
 
-  /** 山壁與樹。往南延伸的幾列沿用最後一列 */
+  /** 場外林帶已畫進地面，只為場內會遮擋角色的山壁與樹建立立牌 */
   private wilds(): void {
     const { rows } = this.map, cols = rows[0]!.length;
-    for (let r = -this.northRows; r < rows.length + SOUTH; r++) for (let c = 0; c < cols; c++) {
-      const t = rows[Math.max(0, Math.min(r, rows.length - 1))]![c], h = c * 7 + r * 13 + 210, n = (h % 3) + 1;
+    for (let r = 0; r < rows.length; r++) for (let c = 0; c < cols; c++) {
+      const t = rows[r]![c], h = c * 7 + r * 13 + 210, n = (h % 3) + 1;
       if (t !== '#' && t !== 'T') continue;
       const art = towns[this.map.id];
       // 雷痕崖原圖只標記岩壁，讓樹在背風側的岩隙間穿插。
