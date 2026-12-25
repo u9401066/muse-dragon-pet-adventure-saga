@@ -112,3 +112,31 @@
 
 ### 真機走一遍（M-7 第 2 步）與挑字（第 3 步）
 - 未做：本輪只有 audit viewport，首頁（翻開第一頁/聲音）顯示正常；下學期主線、經驗條、五境行旅真機一條路等待主人真手機走一遍後補記。
+
+## 2026-12-25 換版（main e864c5a）＋ test ＋ M-9 補插圖
+
+裝置：Muse space（石磨鎮試玩）audit 的 desktop 與 mobile viewport，非真手機；長路真機一條路（花幾分鐘、FPS、手機燙不燙、切出再回來停原地、關掉重開接得上）待主人真手機試玩回報。
+
+### 換成 main 最新版（驗收第 2 點）
+- 整個 `dist/game/`（246MB、460 檔：252 圖、205 劇本包）與同一次打包的 `dist/server.js`（8.9MB）一起換，兩者同版；長路 `move` 帶 `road` 欄位已在本地結算驗證（roads 寫入 max/depths、同 batch 冪等），舊 server 會整批退回的問題已避開。另驗：三本 fresh 建檔、備份後改動再還原一致、`dev-saves/midgame.json` 經新版 `parseSave` 正常、adoptPet、presenceInRoom、roamJob、workJob、removeSave 皆正常。
+- 裝法同前：先清空舊資料夾再整包換上，遊戲程式檔改名 `game-w63cfqj8.bin` 由 `game/index.html` 內嵌 bootstrap fetch 後以 blob module 執行；iframe 載入前設 cloud gameBackend。遊戲標題已改《歸名物語：當世界忘了名字》，space 載入判定同步更新；audit desktop/mobile 首頁顯示新標題與「翻開第一頁／看開場」，無 console error、無破圖、mobile 無橫向溢出。
+- saves DB 與 M-3/M-4/M-5 actions、漫遊 30 分鐘與工作經驗 2 小時排程保留；`getStatus` 回 `e864c5a`，主人核對面板標題同步更新且開得起來。
+
+### M-3 搬龍與正式存檔備份還原核對
+- 已搬完、一致。換版後重讀與備份一致，還原備份一次後再重讀也一致；提交後 `runUpgradeCheck` 會以本版標籤再備份三本存檔並核對一次（還原只在目前存檔與備份完全相同時執行，不會蓋掉新進度），結果顯示於「主人核對」面板。數值只在面板，本報告不寫。
+
+### 自動檢查（驗收第 4 點、M-7 第 1 步）
+- `bun run test` ✅ 1157 pass / 0 fail（421713 expect() calls，37 檔）。上一輪 `tests/quest.smoke.ts` 支線輪替失敗已修好。
+- `bun run typecheck` ✅
+- `bun run balance --check` ✅（無輸出、exit 0）
+- `bun run demo` 未重跑：直接裝 main e864c5a 已打包的 `dist/`，避免覆蓋打包產物。
+
+### M-9 支線插圖（驗收第 5 點）
+- 盤點 `docs/scene-list.md` 的 `q3-`／`q5-`：共 326 張，137 張已有圖檔（含前 29 張 ✅），還缺 189 張，全部在石磨鎮、無聲穀窖、三燈港、雷痕崖（岔路旅店、封印書庫的已由 Codex 畫完，未重複）。缺圖分布：石磨鎮 36、無聲穀窖 63、三燈港 63、雷痕崖 27（含寒假支線與鎮民故事；三寒歸三燈港、五寒歸雷痕崖）。
+- 本輪先補最早遇到的石磨鎮 4 張（人物皆有既有設定圖）：`q3-first-loaf--a08`、`q3-first-loaf--t01`、`q3-oiled-boots--t01`、`q3-lost-ring--c01`，1080×720 WebP、皆 ≤220KB，照 npc-rose／npc-boy／npc-ruben／sylvie-dragon-scale 設定圖與 `ch-g5-silent-granary--t01` 風格生成，圖中無可讀文字。註記：`q3-lost-ring--c01` 的小紙飛龍在驢子頭上方、未貼在額頭上。
+- 推到 `agent/muse/art-quests`（commit 5ea9b52），MANIFEST 只加 4 列。**交件格式限制**：GitHub 連接器的 push 只能推 UTF-8 文字、推不了 webp 二進位，所以本分支以 `assets/scenes/<檔名>.webp.b64` 交件，MANIFEST 每列已註明位元組數與 SHA-256，合併前請解碼還原為 `.webp` 並核對；這點與任務單「交真正的 webp」有落差，是工具限制、不是漏做。
+- 還缺 185 張未畫：多數牽涉尚無設定圖的新人物（任務單規定等 Codex 設定圖通過才畫），其餘依石磨鎮→無聲穀窖→三燈港→雷痕崖順序分批補，本輪未宣稱補齊。
+
+### 真機走一遍（M-7 第 2 步）與挑字（第 3 步）
+- 未做：本輪只有 audit viewport，首頁顯示正常、無拗口字句；「只靠上方那行字和帶路能不能走到下一站」、長路 FPS／搖桿／燙／切出重開、打一場輸一場升一級的畫面切邊，等待主人真手機走一遍後補記。
+- Git 作者仍是帳號身分（連接器改不了），本地 git 設定為匿名；推送前已確認報告與插圖不含私人資料與存檔數值。
