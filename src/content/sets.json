@@ -1,19 +1,19 @@
 {
   "sets": [
-    {"id": "road-3", "name": "旅人行裝", "text": "走遠路的人，靴子和腰帶都不求好看，只求明天還能走。", "bonus": [{"pieces": 3, "perk": {"kind": "pace", "amount": 0.05}}]},
-    {"id": "arms-3", "name": "麥鎮守望", "text": "石磨鎮的人輪流守夜時穿戴的東西，一件一件湊起來的。", "bonus": [{"pieces": 3, "perk": {"kind": "slash", "amount": 0.05}}]},
-    {"id": "wing-3", "name": "初次遠行", "text": "給第一次離家的小龍。鎮上的人各送了一樣。", "bonus": [{"pieces": 2, "perk": {"kind": "breath", "amount": 0.05}}]},
-    {"id": "road-4", "name": "井下行裝", "text": "礦工下井前互相檢查彼此的扣帶，這是規矩。", "bonus": [{"pieces": 3, "perk": {"kind": "guard", "amount": 0.05}}]},
-    {"id": "arms-4", "name": "晚鐘水手", "text": "船鐘響過最後一聲，值夜的人才把它們穿上。", "bonus": [{"pieces": 3, "perk": {"kind": "time", "amount": 0.05}}]},
-    {"id": "wing-4", "name": "雲上牧鈴", "text": "牧羊人說，聽見鈴聲，羊和龍都會自己回來。", "bonus": [{"pieces": 2, "perk": {"kind": "breath", "amount": 0.05}}]},
-    {"id": "road-5", "name": "雪嶺行者", "text": "翻過銀脊的人留下的裝備，每一件都補過。", "bonus": [{"pieces": 3, "perk": {"kind": "pace", "amount": 0.05}}]},
-    {"id": "arms-5", "name": "穀窖守衛", "text": "空了十六年的石窖裡，仍有人天天擦拭它們。", "bonus": [{"pieces": 3, "perk": {"kind": "guard", "amount": 0.05}}]},
-    {"id": "wing-5", "name": "雷羽", "text": "雷雨過後，在崖頂撿到的羽毛和銅片。", "bonus": [{"pieces": 2, "perk": {"kind": "breath", "amount": 0.08}}]},
-    {"id": "road-6", "name": "學士長袍", "text": "五塔的學士走很多樓梯，衣襬總是磨破。", "bonus": [{"pieces": 3, "perk": {"kind": "time", "amount": 0.08}}]},
-    {"id": "arms-6", "name": "五塔巡夜", "text": "巡夜人每晚走過五座塔，從不問塔裡在寫什麼。", "bonus": [{"pieces": 3, "perk": {"kind": "slash", "amount": 0.08}}]},
-    {"id": "wing-6", "name": "星輝", "text": "星塔的人說，龍的影子落在星圖上，是好兆頭。", "bonus": [{"pieces": 2, "perk": {"kind": "breath", "amount": 0.08}}]},
-    {"id": "road-7", "name": "歸人", "text": "有人替每一位沒回家的人留了一套乾淨的衣裳。", "bonus": [{"pieces": 3, "perk": {"kind": "guard", "amount": 0.05}}]},
-    {"id": "arms-7", "name": "長明騎士", "text": "長明塔的騎士立誓時穿戴的四件。", "bonus": [{"pieces": 3, "perk": {"kind": "slash", "amount": 0.1}}]},
-    {"id": "wing-7", "name": "真名", "text": "每一件上都有一個字，湊齊了才讀得出來。", "bonus": [{"pieces": 2, "perk": {"kind": "breath", "amount": 0.1}}]}
+    {"id": "road-3", "name": "旅人行裝", "text": "給走遠路的人穿的。不一定好看，可是很耐穿，走再久腳也不會痛。", "bonus": [{"pieces": 3, "perk": {"kind": "pace", "amount": 0.05}}]},
+    {"id": "arms-3", "name": "麥鎮守望", "text": "石磨鎮的人輪流守夜。這些是大家一人出一樣，湊起來給守夜的人穿的。", "bonus": [{"pieces": 3, "perk": {"kind": "slash", "amount": 0.05}}]},
+    {"id": "wing-3", "name": "初次遠行", "text": "小龍第一次出遠門，鎮上的人很不放心，一人送了牠一樣東西。", "bonus": [{"pieces": 2, "perk": {"kind": "breath", "amount": 0.05}}]},
+    {"id": "road-4", "name": "井下行裝", "text": "礦工下井穿的。下去以前，要互相檢查扣帶有沒有扣好，才不會發生危險。", "bonus": [{"pieces": 3, "perk": {"kind": "guard", "amount": 0.05}}]},
+    {"id": "arms-4", "name": "晚鐘水手", "text": "給晚上看守船的水手穿的。船鐘敲過最後一聲，大家去睡覺，他們就起來工作。", "bonus": [{"pieces": 3, "perk": {"kind": "time", "amount": 0.05}}]},
+    {"id": "wing-4", "name": "雲上牧鈴", "text": "牧羊人用鈴聲叫羊回家。他說小龍戴上鈴鐺，跑到再遠的地方也找得到。", "bonus": [{"pieces": 2, "perk": {"kind": "breath", "amount": 0.05}}]},
+    {"id": "road-5", "name": "雪嶺行者", "text": "翻過銀脊山的人留下來的。山上又冷又難走，每一件都破過，也都補好了。", "bonus": [{"pieces": 3, "perk": {"kind": "pace", "amount": 0.05}}]},
+    {"id": "arms-5", "name": "穀窖守衛", "text": "穀窖守衛穿的。他們十六年沒有回來，留下來的人還是天天把它們擦乾淨。", "bonus": [{"pieces": 3, "perk": {"kind": "guard", "amount": 0.05}}]},
+    {"id": "wing-5", "name": "雷羽", "text": "雷雨過後，崖頂上撿得到雷鳥掉的羽毛。有人把羽毛和銅片縫在一起，做成這一套。", "bonus": [{"pieces": 2, "perk": {"kind": "breath", "amount": 0.08}}]},
+    {"id": "road-6", "name": "學士長袍", "text": "五塔的學士穿的。他們每天爬好多樓梯去查書，衣襬常常磨破，所以縫得特別牢。", "bonus": [{"pieces": 3, "perk": {"kind": "time", "amount": 0.08}}]},
+    {"id": "arms-6", "name": "五塔巡夜", "text": "巡夜的人穿的。他們每天晚上走過五座塔，看看有沒有人忘了關燈，或是寫字寫到睡著。", "bonus": [{"pieces": 3, "perk": {"kind": "slash", "amount": 0.08}}]},
+    {"id": "wing-6", "name": "星輝", "text": "星塔的人送給小龍的，上面繡著星星。他們說，有龍走過星圖，會有好事發生。", "bonus": [{"pieces": 2, "perk": {"kind": "breath", "amount": 0.08}}]},
+    {"id": "road-7", "name": "歸人", "text": "有些人出遠門，好多年沒有回來。家人一直替他們留著一套乾淨的衣服。", "bonus": [{"pieces": 3, "perk": {"kind": "guard", "amount": 0.05}}]},
+    {"id": "arms-7", "name": "長明騎士", "text": "長明塔的騎士，要在大家面前答應會好好保護人，才可以穿上這四件。", "bonus": [{"pieces": 3, "perk": {"kind": "slash", "amount": 0.1}}]},
+    {"id": "wing-7", "name": "真名", "text": "每一件上面都有一個字。單獨看不知道是什麼意思，全部湊齊了，就能念出一個名字。", "bonus": [{"pieces": 2, "perk": {"kind": "breath", "amount": 0.1}}]}
   ]
 }
