@@ -35,8 +35,7 @@ export class Outdoors {
     if (!scene.textures.exists('night-torch')) scene.textures.addCanvas('night-torch', radiance(false));
     this.torch = scene.add.image(0, 0, 'night-torch').setDepth(this.tint.depth + 1).setDisplaySize(206, 172).setBlendMode('ADD');
     if (lights) {
-      for (const [x,y] of lights.windows) this.lamp(x, y, 28);
-      for (const [x,y,r] of lights.fires) this.lamp(x, y, r * .54);
+      this.relight(lights);
     } else {
       this.stations = new StationLayer(scene, still);
       // 路燈、旅店隨地圖圖塊進出；圖尚未載入時不會有浮在空中的光。
@@ -59,6 +58,14 @@ export class Outdoors {
     }
     scene.events.once('shutdown', () => scene.textures.remove(key));
     this.update(0, party, true);
+  }
+
+  /** 城內的燈火隨門窗增減，保持同一張晝夜色層與遠景。 */
+  relight(lights: Lights) {
+    for (const img of this.pools.keys()) img.destroy();
+    this.pools.clear();
+    for (const [x,y] of lights.windows) this.lamp(x, y, 28);
+    for (const [x,y,r] of lights.fires) this.lamp(x, y, r * .54);
   }
 
   setHorizon(horizon: Image | undefined) {
