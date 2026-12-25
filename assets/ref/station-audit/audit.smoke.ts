@@ -1,4 +1,5 @@
 import { realm, taleAt } from "../../../src/ui/realm.ts";
+import { readFileSync } from 'node:fs';
 import registry from '../../../src/content/maps/kingdom-stations.json';
 import { expect, test } from 'bun:test';
 import stations from './stations.ts';
@@ -15,8 +16,13 @@ test('三十站逐欄對照 Claude 製作表，只有官方站納入木章與美
   expect(new Set(stations.map(p => p.id)).size).toBe(30);
   expect(stations.flatMap(p => p.props)).toHaveLength(60);
   expect(stations.filter(p => p.grade === 3)).toHaveLength(16);
-  expect(stations.filter(p => p.note === '待查')).toHaveLength(12);
+  const notes = readFileSync(import.meta.dir + '/../../../docs/taiwan-notes.md', 'utf8');
+  expect(stations.filter(p => p.artNote)).toHaveLength(8);
   for (const p of stations) {
+    for (const code of p.note.split('、')) {
+      expect(code).toMatch(/^[A-Z]\d{2}$/);
+      expect(notes).toContain('#### ' + code + ' ');
+    }
     expect(p.props).toHaveLength(2);
     expect(p.id).toMatch(/^[a-z-]+$/);
     expect(p.width * 64).toBeGreaterThan(0);

@@ -7,8 +7,17 @@ export const districts = [...kingdom.regions, {id: 'crown', name: '王畿'}];
 const doc = import.meta.dir + '/../../../docs/stations.md';
 export function survey() {
   const lines = readFileSync(doc, 'utf8').split('\n');
-  const rows = lines.filter(s => s.startsWith('| ')).map(s => s.split('|').slice(1,-1).map(c => c.trim()));
-  const cards = new Map(rows.filter(s => s.length === 3).map(row => [row[0], row]));
+  // 兩個章節的表格都是三欄，依站名合讀會把八站的題目蓋掉。
+  const table = (heading: string) => {
+    const start = lines.indexOf('## ' + heading);
+    if (start < 0) throw Error('找不到 ' + heading);
+    const end = lines.findIndex((s, i) => i > start && s.startsWith('## '));
+    const rows = lines.slice(start + 1, end < 0 ? undefined : end).filter(s => s.startsWith('| '))
+      .map(s => s.split('|').slice(1,-1).map(c => c.trim()));
+    return new Map(rows.map(row => [row[0], row]));
+  };
+  const cards = table('故事與知識點');
+  const revisions = table('查證後的提醒');
   return lines.filter(s => s.startsWith('| `')).map(line => {
     const [key, name, xy, school, inspiration, scene, width, items, resident] = line.split('|').slice(1,-1).map(c => c.trim());
     const heading = lines.slice(0, lines.indexOf(line)).reverse().find(s => s.startsWith('### '));
@@ -23,6 +32,7 @@ export function survey() {
       id: key.slice(1,-1), name, region: districts[regionIndex]!.id, regionIndex, at: xy.split(',').map(Number),
       grade: school === '三' ? 3 : 5, inspiration, scene, width: parseInt(width, 10),
       props: items.split('；'), resident, topic: card[1], note: card[2],
+      artNote: revisions.get(name)?.[1] ?? null,
     };
   });
 }

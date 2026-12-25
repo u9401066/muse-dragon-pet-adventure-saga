@@ -92,7 +92,7 @@ export default [
     activity: "貨主靠七日晴雨表安排曬貨。比較兩週各自最長的連續無雨天數，找出哪週有空檔。",
     note: "D02",
     source: "https://climate.cwa.gov.tw/SeasonalClimate?subpage=PlumRain",
-    between: ["燈籠夜市", "三燈港"],
+    between: ["提燈夜市", "三燈港"],
     priority: 2,
     avoid: "只讀過去的紀錄，不用它預測航程。避開港內的霧鐘。",
   },
