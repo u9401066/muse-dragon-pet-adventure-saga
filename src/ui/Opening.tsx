@@ -19,8 +19,8 @@ interface Word { text: string; x: number; y: number; at: number; turn?: number }
 interface Shot { id: string; image: string; from: View; to: View; secs: number; say: string; words?: readonly Word[]; on?: 'picture' | 'screen'; gone?: boolean }
 
 export const SHOTS: readonly Shot[] = [
-  { id: 'names', image: names, from: [0.2, 0.45, 1.08], to: [0.8, 0.45, 1.08], secs: 6.5, say: '在洛恩，每一樣東西都有名字。',
-    on: 'picture', words: [{ text: '街燈', x: 15, y: 25, at: 0.2 }, { text: '晨光', x: 43, y: 25, at: 1.7 }, { text: '石板路', x: 50, y: 78, at: 2 }, { text: '遠山', x: 63, y: 19, at: 3 }, { text: '長明塔', x: 80, y: 23, at: 4.1 }] },
+  { id: 'names', image: names, from: [0.17, 0.45, 1.08], to: [0.8, 0.45, 1.08], secs: 6.5, say: '在洛恩，每一樣東西都有名字。',
+    on: 'picture', words: [{ text: '街燈', x: 21, y: 8, at: 0.2 }, { text: '晨光', x: 43, y: 25, at: 1.7 }, { text: '石板路', x: 50, y: 78, at: 2 }, { text: '遠山', x: 63, y: 19, at: 3 }, { text: '長明塔', x: 80, y: 23, at: 4.1 }] },
   { id: 'gone', image: page, from: [0.43, 0.45, 1.12], to: [0.5, 0.44, 1.35], secs: 5.5, say: '有一天早上，字不見了。', gone: true,
     on: 'picture', words: [{ text: '山有山的名字', x: 34, y: 27, at: 0.9, turn: -3 }, { text: '河有河的名字', x: 36, y: 36, at: 1.5, turn: -2 }, { text: '橋是誰蓋的', x: 35, y: 46, at: 2, turn: -4 }, { text: '路通往哪裡', x: 37, y: 55, at: 2.5, turn: -2 }] },
   { id: 'still', image: page, from: [0.58, 0.6, 1.7], to: [0.66, 0.68, 2.2], secs: 5.5, say: '只有你，還看得見。',
