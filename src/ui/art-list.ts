@@ -4,11 +4,15 @@ import road1 from '../../assets/ref/expedition/r3-01.webp';
 import road2 from '../../assets/ref/expedition/r3-02.webp';
 import road3 from '../../assets/ref/expedition/r3-04.webp';
 import road4 from '../../assets/ref/expedition/r3-05.webp';
-import road5 from '../../assets/ref/expedition/tower-book.webp';
-import road6 from '../../assets/ref/expedition/tower-road.webp';
-import road7 from '../../assets/ref/expedition/tower-scale.webp';
-import road8 from '../../assets/ref/expedition/tower-star.webp';
-import road9 from '../../assets/ref/expedition/tower-tide.webp';
+import road5 from '../../assets/ref/expedition/r3-06.webp';
+import road6 from '../../assets/ref/expedition/r3-07.webp';
+import road7 from '../../assets/ref/expedition/r3-09.webp';
+import road8 from '../../assets/ref/expedition/r3-10.webp';
+import road9 from '../../assets/ref/expedition/tower-book.webp';
+import road10 from '../../assets/ref/expedition/tower-road.webp';
+import road11 from '../../assets/ref/expedition/tower-scale.webp';
+import road12 from '../../assets/ref/expedition/tower-star.webp';
+import road13 from '../../assets/ref/expedition/tower-tide.webp';
 import landmark0 from '../../assets/ref/expedition/muse/r1-03.webp';
 import landmark1 from '../../assets/ref/expedition/muse/r1-08.webp';
 import landmark2 from '../../assets/ref/expedition/muse/r2-08.webp';
@@ -1008,11 +1012,15 @@ export const ROAD: Readonly<Record<string, string>> = {
   'r3-02': road2,
   'r3-04': road3,
   'r3-05': road4,
-  'tower-book': road5,
-  'tower-road': road6,
-  'tower-scale': road7,
-  'tower-star': road8,
-  'tower-tide': road9,
+  'r3-06': road5,
+  'r3-07': road6,
+  'r3-09': road7,
+  'r3-10': road8,
+  'tower-book': road9,
+  'tower-road': road10,
+  'tower-scale': road11,
+  'tower-star': road12,
+  'tower-tide': road13,
 };
 export const LANDMARK: Readonly<Record<string, string>> = {
   'r1-03': landmark0,
