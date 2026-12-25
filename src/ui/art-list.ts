@@ -55,66 +55,126 @@ import landmark5 from '../../assets/ref/expedition/muse/r4-03.webp';
 import landmark6 from '../../assets/ref/expedition/muse/r4-08.webp';
 import landmark7 from '../../assets/ref/expedition/muse/r5-03.webp';
 import landmark8 from '../../assets/ref/expedition/muse/r5-08.webp';
-import station0 from '../../assets/maps/stations/banyan-market-stamp.webp';
-import station1 from '../../assets/maps/stations/banyan-market.webp';
-import station2 from '../../assets/maps/stations/cloud-sea-hut-stamp.webp';
-import station3 from '../../assets/maps/stations/cloud-sea-hut.webp';
-import station4 from '../../assets/maps/stations/covered-walk-stamp.webp';
-import station5 from '../../assets/maps/stations/covered-walk.webp';
-import station6 from '../../assets/maps/stations/dark-beach-stamp.webp';
-import station7 from '../../assets/maps/stations/dark-beach.webp';
-import station8 from '../../assets/maps/stations/flower-carts-stamp.webp';
-import station9 from '../../assets/maps/stations/flower-carts.webp';
-import station10 from '../../assets/maps/stations/free-tea-stamp.webp';
-import station11 from '../../assets/maps/stations/free-tea.webp';
-import station12 from '../../assets/maps/stations/gold-lily-slope-stamp.webp';
-import station13 from '../../assets/maps/stations/gold-lily-slope.webp';
-import station14 from '../../assets/maps/stations/green-bamboo-stamp.webp';
-import station15 from '../../assets/maps/stations/green-bamboo.webp';
-import station16 from '../../assets/maps/stations/hanging-pencils-stamp.webp';
-import station17 from '../../assets/maps/stations/hanging-pencils.webp';
-import station18 from '../../assets/maps/stations/hundred-ponds-stamp.webp';
-import station19 from '../../assets/maps/stations/hundred-ponds.webp';
-import station20 from '../../assets/maps/stations/jelly-well-stamp.webp';
-import station21 from '../../assets/maps/stations/jelly-well.webp';
-import station22 from '../../assets/maps/stations/lantern-market-stamp.webp';
-import station23 from '../../assets/maps/stations/lantern-market.webp';
-import station24 from '../../assets/maps/stations/lights-out-hill-stamp.webp';
-import station25 from '../../assets/maps/stations/lights-out-hill.webp';
-import station26 from '../../assets/maps/stations/long-net-beach-stamp.webp';
-import station27 from '../../assets/maps/stations/long-net-beach.webp';
-import station28 from '../../assets/maps/stations/marble-gorge-stamp.webp';
-import station29 from '../../assets/maps/stations/marble-gorge.webp';
-import station30 from '../../assets/maps/stations/melon-sandbar-stamp.webp';
-import station31 from '../../assets/maps/stations/melon-sandbar.webp';
-import station32 from '../../assets/maps/stations/moon-gullies-stamp.webp';
-import station33 from '../../assets/maps/stations/moon-gullies.webp';
-import station34 from '../../assets/maps/stations/oldest-tree-stamp.webp';
-import station35 from '../../assets/maps/stations/oldest-tree.webp';
-import station36 from '../../assets/maps/stations/ox-sugar-mill-stamp.webp';
-import station37 from '../../assets/maps/stations/ox-sugar-mill.webp';
-import station38 from '../../assets/maps/stations/oyster-racks-stamp.webp';
-import station39 from '../../assets/maps/stations/oyster-racks.webp';
-import station40 from '../../assets/maps/stations/persimmon-racks-stamp.webp';
-import station41 from '../../assets/maps/stations/persimmon-racks.webp';
-import station42 from '../../assets/maps/stations/seashell-pass-stamp.webp';
-import station43 from '../../assets/maps/stations/seashell-pass.webp';
-import station44 from '../../assets/maps/stations/seven-storey-light-stamp.webp';
-import station45 from '../../assets/maps/stations/seven-storey-light.webp';
-import station46 from '../../assets/maps/stations/smoking-vale-stamp.webp';
-import station47 from '../../assets/maps/stations/smoking-vale.webp';
-import station48 from '../../assets/maps/stations/spoonbill-marsh-stamp.webp';
-import station49 from '../../assets/maps/stations/spoonbill-marsh.webp';
-import station50 from '../../assets/maps/stations/swaying-bridge-stamp.webp';
-import station51 from '../../assets/maps/stations/swaying-bridge.webp';
-import station52 from '../../assets/maps/stations/switchback-stamp.webp';
-import station53 from '../../assets/maps/stations/switchback.webp';
-import station54 from '../../assets/maps/stations/thousand-steps-stamp.webp';
-import station55 from '../../assets/maps/stations/thousand-steps.webp';
-import station56 from '../../assets/maps/stations/turtle-back-isle-stamp.webp';
-import station57 from '../../assets/maps/stations/turtle-back-isle.webp';
-import station58 from '../../assets/maps/stations/walled-garden-stamp.webp';
-import station59 from '../../assets/maps/stations/walled-garden.webp';
+import station0 from '../../assets/maps/stations/banyan-market-a.webp';
+import station1 from '../../assets/maps/stations/banyan-market-b.webp';
+import station2 from '../../assets/maps/stations/banyan-market-stamp.webp';
+import station3 from '../../assets/maps/stations/banyan-market.webp';
+import station4 from '../../assets/maps/stations/cloud-sea-hut-a.webp';
+import station5 from '../../assets/maps/stations/cloud-sea-hut-b.webp';
+import station6 from '../../assets/maps/stations/cloud-sea-hut-stamp.webp';
+import station7 from '../../assets/maps/stations/cloud-sea-hut.webp';
+import station8 from '../../assets/maps/stations/covered-walk-a.webp';
+import station9 from '../../assets/maps/stations/covered-walk-b.webp';
+import station10 from '../../assets/maps/stations/covered-walk-stamp.webp';
+import station11 from '../../assets/maps/stations/covered-walk.webp';
+import station12 from '../../assets/maps/stations/dark-beach-a.webp';
+import station13 from '../../assets/maps/stations/dark-beach-b.webp';
+import station14 from '../../assets/maps/stations/dark-beach-stamp.webp';
+import station15 from '../../assets/maps/stations/dark-beach.webp';
+import station16 from '../../assets/maps/stations/flower-carts-a.webp';
+import station17 from '../../assets/maps/stations/flower-carts-b.webp';
+import station18 from '../../assets/maps/stations/flower-carts-stamp.webp';
+import station19 from '../../assets/maps/stations/flower-carts.webp';
+import station20 from '../../assets/maps/stations/free-tea-a.webp';
+import station21 from '../../assets/maps/stations/free-tea-b.webp';
+import station22 from '../../assets/maps/stations/free-tea-stamp.webp';
+import station23 from '../../assets/maps/stations/free-tea.webp';
+import station24 from '../../assets/maps/stations/gold-lily-slope-a.webp';
+import station25 from '../../assets/maps/stations/gold-lily-slope-b.webp';
+import station26 from '../../assets/maps/stations/gold-lily-slope-stamp.webp';
+import station27 from '../../assets/maps/stations/gold-lily-slope.webp';
+import station28 from '../../assets/maps/stations/green-bamboo-a.webp';
+import station29 from '../../assets/maps/stations/green-bamboo-b.webp';
+import station30 from '../../assets/maps/stations/green-bamboo-stamp.webp';
+import station31 from '../../assets/maps/stations/green-bamboo.webp';
+import station32 from '../../assets/maps/stations/hanging-pencils-a.webp';
+import station33 from '../../assets/maps/stations/hanging-pencils-b.webp';
+import station34 from '../../assets/maps/stations/hanging-pencils-stamp.webp';
+import station35 from '../../assets/maps/stations/hanging-pencils.webp';
+import station36 from '../../assets/maps/stations/hundred-ponds-a.webp';
+import station37 from '../../assets/maps/stations/hundred-ponds-b.webp';
+import station38 from '../../assets/maps/stations/hundred-ponds-stamp.webp';
+import station39 from '../../assets/maps/stations/hundred-ponds.webp';
+import station40 from '../../assets/maps/stations/jelly-well-a.webp';
+import station41 from '../../assets/maps/stations/jelly-well-b.webp';
+import station42 from '../../assets/maps/stations/jelly-well-stamp.webp';
+import station43 from '../../assets/maps/stations/jelly-well.webp';
+import station44 from '../../assets/maps/stations/lantern-market-a.webp';
+import station45 from '../../assets/maps/stations/lantern-market-b.webp';
+import station46 from '../../assets/maps/stations/lantern-market-stamp.webp';
+import station47 from '../../assets/maps/stations/lantern-market.webp';
+import station48 from '../../assets/maps/stations/lights-out-hill-a.webp';
+import station49 from '../../assets/maps/stations/lights-out-hill-b.webp';
+import station50 from '../../assets/maps/stations/lights-out-hill-stamp.webp';
+import station51 from '../../assets/maps/stations/lights-out-hill.webp';
+import station52 from '../../assets/maps/stations/long-net-beach-a.webp';
+import station53 from '../../assets/maps/stations/long-net-beach-b.webp';
+import station54 from '../../assets/maps/stations/long-net-beach-stamp.webp';
+import station55 from '../../assets/maps/stations/long-net-beach.webp';
+import station56 from '../../assets/maps/stations/marble-gorge-a.webp';
+import station57 from '../../assets/maps/stations/marble-gorge-b.webp';
+import station58 from '../../assets/maps/stations/marble-gorge-stamp.webp';
+import station59 from '../../assets/maps/stations/marble-gorge.webp';
+import station60 from '../../assets/maps/stations/melon-sandbar-a.webp';
+import station61 from '../../assets/maps/stations/melon-sandbar-b.webp';
+import station62 from '../../assets/maps/stations/melon-sandbar-stamp.webp';
+import station63 from '../../assets/maps/stations/melon-sandbar.webp';
+import station64 from '../../assets/maps/stations/moon-gullies-a.webp';
+import station65 from '../../assets/maps/stations/moon-gullies-b.webp';
+import station66 from '../../assets/maps/stations/moon-gullies-stamp.webp';
+import station67 from '../../assets/maps/stations/moon-gullies.webp';
+import station68 from '../../assets/maps/stations/oldest-tree-a.webp';
+import station69 from '../../assets/maps/stations/oldest-tree-b.webp';
+import station70 from '../../assets/maps/stations/oldest-tree-stamp.webp';
+import station71 from '../../assets/maps/stations/oldest-tree.webp';
+import station72 from '../../assets/maps/stations/ox-sugar-mill-a.webp';
+import station73 from '../../assets/maps/stations/ox-sugar-mill-b.webp';
+import station74 from '../../assets/maps/stations/ox-sugar-mill-stamp.webp';
+import station75 from '../../assets/maps/stations/ox-sugar-mill.webp';
+import station76 from '../../assets/maps/stations/oyster-racks-a.webp';
+import station77 from '../../assets/maps/stations/oyster-racks-b.webp';
+import station78 from '../../assets/maps/stations/oyster-racks-stamp.webp';
+import station79 from '../../assets/maps/stations/oyster-racks.webp';
+import station80 from '../../assets/maps/stations/persimmon-racks-a.webp';
+import station81 from '../../assets/maps/stations/persimmon-racks-b.webp';
+import station82 from '../../assets/maps/stations/persimmon-racks-stamp.webp';
+import station83 from '../../assets/maps/stations/persimmon-racks.webp';
+import station84 from '../../assets/maps/stations/seashell-pass-a.webp';
+import station85 from '../../assets/maps/stations/seashell-pass-b.webp';
+import station86 from '../../assets/maps/stations/seashell-pass-stamp.webp';
+import station87 from '../../assets/maps/stations/seashell-pass.webp';
+import station88 from '../../assets/maps/stations/seven-storey-light-a.webp';
+import station89 from '../../assets/maps/stations/seven-storey-light-b.webp';
+import station90 from '../../assets/maps/stations/seven-storey-light-stamp.webp';
+import station91 from '../../assets/maps/stations/seven-storey-light.webp';
+import station92 from '../../assets/maps/stations/smoking-vale-a.webp';
+import station93 from '../../assets/maps/stations/smoking-vale-b.webp';
+import station94 from '../../assets/maps/stations/smoking-vale-stamp.webp';
+import station95 from '../../assets/maps/stations/smoking-vale.webp';
+import station96 from '../../assets/maps/stations/spoonbill-marsh-a.webp';
+import station97 from '../../assets/maps/stations/spoonbill-marsh-b.webp';
+import station98 from '../../assets/maps/stations/spoonbill-marsh-stamp.webp';
+import station99 from '../../assets/maps/stations/spoonbill-marsh.webp';
+import station100 from '../../assets/maps/stations/swaying-bridge-a.webp';
+import station101 from '../../assets/maps/stations/swaying-bridge-b.webp';
+import station102 from '../../assets/maps/stations/swaying-bridge-stamp.webp';
+import station103 from '../../assets/maps/stations/swaying-bridge.webp';
+import station104 from '../../assets/maps/stations/switchback-a.webp';
+import station105 from '../../assets/maps/stations/switchback-b.webp';
+import station106 from '../../assets/maps/stations/switchback-stamp.webp';
+import station107 from '../../assets/maps/stations/switchback.webp';
+import station108 from '../../assets/maps/stations/thousand-steps-a.webp';
+import station109 from '../../assets/maps/stations/thousand-steps-b.webp';
+import station110 from '../../assets/maps/stations/thousand-steps-stamp.webp';
+import station111 from '../../assets/maps/stations/thousand-steps.webp';
+import station112 from '../../assets/maps/stations/turtle-back-isle-a.webp';
+import station113 from '../../assets/maps/stations/turtle-back-isle-b.webp';
+import station114 from '../../assets/maps/stations/turtle-back-isle-stamp.webp';
+import station115 from '../../assets/maps/stations/turtle-back-isle.webp';
+import station116 from '../../assets/maps/stations/walled-garden-a.webp';
+import station117 from '../../assets/maps/stations/walled-garden-b.webp';
+import station118 from '../../assets/maps/stations/walled-garden-stamp.webp';
+import station119 from '../../assets/maps/stations/walled-garden.webp';
 import avatars0 from '../../assets/avatars/ada.webp';
 import avatars1 from '../../assets/avatars/anno.webp';
 import avatars2 from '../../assets/avatars/apprentice.webp';
@@ -1789,66 +1849,126 @@ export const LANDMARK: Readonly<Record<string, string>> = {
   'r5-08': landmark8,
 };
 export const STATION: Readonly<Record<string, string>> = {
-  'banyan-market-stamp': station0,
-  'banyan-market': station1,
-  'cloud-sea-hut-stamp': station2,
-  'cloud-sea-hut': station3,
-  'covered-walk-stamp': station4,
-  'covered-walk': station5,
-  'dark-beach-stamp': station6,
-  'dark-beach': station7,
-  'flower-carts-stamp': station8,
-  'flower-carts': station9,
-  'free-tea-stamp': station10,
-  'free-tea': station11,
-  'gold-lily-slope-stamp': station12,
-  'gold-lily-slope': station13,
-  'green-bamboo-stamp': station14,
-  'green-bamboo': station15,
-  'hanging-pencils-stamp': station16,
-  'hanging-pencils': station17,
-  'hundred-ponds-stamp': station18,
-  'hundred-ponds': station19,
-  'jelly-well-stamp': station20,
-  'jelly-well': station21,
-  'lantern-market-stamp': station22,
-  'lantern-market': station23,
-  'lights-out-hill-stamp': station24,
-  'lights-out-hill': station25,
-  'long-net-beach-stamp': station26,
-  'long-net-beach': station27,
-  'marble-gorge-stamp': station28,
-  'marble-gorge': station29,
-  'melon-sandbar-stamp': station30,
-  'melon-sandbar': station31,
-  'moon-gullies-stamp': station32,
-  'moon-gullies': station33,
-  'oldest-tree-stamp': station34,
-  'oldest-tree': station35,
-  'ox-sugar-mill-stamp': station36,
-  'ox-sugar-mill': station37,
-  'oyster-racks-stamp': station38,
-  'oyster-racks': station39,
-  'persimmon-racks-stamp': station40,
-  'persimmon-racks': station41,
-  'seashell-pass-stamp': station42,
-  'seashell-pass': station43,
-  'seven-storey-light-stamp': station44,
-  'seven-storey-light': station45,
-  'smoking-vale-stamp': station46,
-  'smoking-vale': station47,
-  'spoonbill-marsh-stamp': station48,
-  'spoonbill-marsh': station49,
-  'swaying-bridge-stamp': station50,
-  'swaying-bridge': station51,
-  'switchback-stamp': station52,
-  'switchback': station53,
-  'thousand-steps-stamp': station54,
-  'thousand-steps': station55,
-  'turtle-back-isle-stamp': station56,
-  'turtle-back-isle': station57,
-  'walled-garden-stamp': station58,
-  'walled-garden': station59,
+  'banyan-market-a': station0,
+  'banyan-market-b': station1,
+  'banyan-market-stamp': station2,
+  'banyan-market': station3,
+  'cloud-sea-hut-a': station4,
+  'cloud-sea-hut-b': station5,
+  'cloud-sea-hut-stamp': station6,
+  'cloud-sea-hut': station7,
+  'covered-walk-a': station8,
+  'covered-walk-b': station9,
+  'covered-walk-stamp': station10,
+  'covered-walk': station11,
+  'dark-beach-a': station12,
+  'dark-beach-b': station13,
+  'dark-beach-stamp': station14,
+  'dark-beach': station15,
+  'flower-carts-a': station16,
+  'flower-carts-b': station17,
+  'flower-carts-stamp': station18,
+  'flower-carts': station19,
+  'free-tea-a': station20,
+  'free-tea-b': station21,
+  'free-tea-stamp': station22,
+  'free-tea': station23,
+  'gold-lily-slope-a': station24,
+  'gold-lily-slope-b': station25,
+  'gold-lily-slope-stamp': station26,
+  'gold-lily-slope': station27,
+  'green-bamboo-a': station28,
+  'green-bamboo-b': station29,
+  'green-bamboo-stamp': station30,
+  'green-bamboo': station31,
+  'hanging-pencils-a': station32,
+  'hanging-pencils-b': station33,
+  'hanging-pencils-stamp': station34,
+  'hanging-pencils': station35,
+  'hundred-ponds-a': station36,
+  'hundred-ponds-b': station37,
+  'hundred-ponds-stamp': station38,
+  'hundred-ponds': station39,
+  'jelly-well-a': station40,
+  'jelly-well-b': station41,
+  'jelly-well-stamp': station42,
+  'jelly-well': station43,
+  'lantern-market-a': station44,
+  'lantern-market-b': station45,
+  'lantern-market-stamp': station46,
+  'lantern-market': station47,
+  'lights-out-hill-a': station48,
+  'lights-out-hill-b': station49,
+  'lights-out-hill-stamp': station50,
+  'lights-out-hill': station51,
+  'long-net-beach-a': station52,
+  'long-net-beach-b': station53,
+  'long-net-beach-stamp': station54,
+  'long-net-beach': station55,
+  'marble-gorge-a': station56,
+  'marble-gorge-b': station57,
+  'marble-gorge-stamp': station58,
+  'marble-gorge': station59,
+  'melon-sandbar-a': station60,
+  'melon-sandbar-b': station61,
+  'melon-sandbar-stamp': station62,
+  'melon-sandbar': station63,
+  'moon-gullies-a': station64,
+  'moon-gullies-b': station65,
+  'moon-gullies-stamp': station66,
+  'moon-gullies': station67,
+  'oldest-tree-a': station68,
+  'oldest-tree-b': station69,
+  'oldest-tree-stamp': station70,
+  'oldest-tree': station71,
+  'ox-sugar-mill-a': station72,
+  'ox-sugar-mill-b': station73,
+  'ox-sugar-mill-stamp': station74,
+  'ox-sugar-mill': station75,
+  'oyster-racks-a': station76,
+  'oyster-racks-b': station77,
+  'oyster-racks-stamp': station78,
+  'oyster-racks': station79,
+  'persimmon-racks-a': station80,
+  'persimmon-racks-b': station81,
+  'persimmon-racks-stamp': station82,
+  'persimmon-racks': station83,
+  'seashell-pass-a': station84,
+  'seashell-pass-b': station85,
+  'seashell-pass-stamp': station86,
+  'seashell-pass': station87,
+  'seven-storey-light-a': station88,
+  'seven-storey-light-b': station89,
+  'seven-storey-light-stamp': station90,
+  'seven-storey-light': station91,
+  'smoking-vale-a': station92,
+  'smoking-vale-b': station93,
+  'smoking-vale-stamp': station94,
+  'smoking-vale': station95,
+  'spoonbill-marsh-a': station96,
+  'spoonbill-marsh-b': station97,
+  'spoonbill-marsh-stamp': station98,
+  'spoonbill-marsh': station99,
+  'swaying-bridge-a': station100,
+  'swaying-bridge-b': station101,
+  'swaying-bridge-stamp': station102,
+  'swaying-bridge': station103,
+  'switchback-a': station104,
+  'switchback-b': station105,
+  'switchback-stamp': station106,
+  'switchback': station107,
+  'thousand-steps-a': station108,
+  'thousand-steps-b': station109,
+  'thousand-steps-stamp': station110,
+  'thousand-steps': station111,
+  'turtle-back-isle-a': station112,
+  'turtle-back-isle-b': station113,
+  'turtle-back-isle-stamp': station114,
+  'turtle-back-isle': station115,
+  'walled-garden-a': station116,
+  'walled-garden-b': station117,
+  'walled-garden-stamp': station118,
+  'walled-garden': station119,
 };
 export const AVATARS: Readonly<Record<string, string>> = {
   'ada': avatars0,
