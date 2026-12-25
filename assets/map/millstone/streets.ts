@@ -1,0 +1,160 @@
+/** 城鎮地貌沿用原始格子。只在建立場景時繪一次，所有道路、門口及任務範圍仍由地圖決定。 */
+import type Phaser from 'phaser';
+import type { Zone } from '../../../src/content/schema.ts';
+import { TILE as T } from '../../../src/engine/map.ts';
+import { towns } from './scenery.ts';
+
+type Mark = [key: string, col: number, row: number, width: number];
+// 座標是物件底邊中央，用小數落在路肩或牆腳。野生動物只作遠景。
+const marks: Record<string, Mark[]> = {
+  millstone: [
+    ['leopard-cat', 10.04, 21.96, 43], ['night-heron', 3.4, 16.92, 26],
+    ['grain', 5.68, 21.7, 43], ['grain', 5.08, 21.93, 31], ['grain', 13.5, 5.03, 39],
+    ['logs', 1.6, 10.12, 42], ['lily', 9.64, 18.32, 27], ['reed', 10.2, 16.47, 39],
+  ],
+  everlight: [['pots', 11.88, 14.1, 36], ['pots', 14.93, 9.34, 33], ['tea', 6.36, 12.74, 42]],
+  'three-lamps-harbor': [['rope', 10.73, 4.04, 36], ['rope', 16.14, 17.81, 35], ['otter', 13.55, 19.53, 43]],
+  'thunder-cliff': [['logs', 7.37, 12.08, 38], ['logs', 4.9, 4.12, 31]],
+  'silent-granary': [['roots', 6.59, 17.49, 41], ['logs', 10.68, 19.65, 48]],
+  'crossroads-inn': [['logs', 6.29, 6.19, 43], ['logs', 17.12, 7.12, 34]],
+  'sealed-library': [['pots', 5.28, 10.22, 36], ['pots', 14.73, 10.23, 36]],
+};
+
+export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | null,
+  north: number, textures: Phaser.Textures.TextureManager): HTMLCanvasElement {
+  const art = towns[zone.id];
+  if (!art) return el;
+  const g = el.getContext('2d')!, h = zone.rows.length, w = zone.rows[0]!.length;
+  g.save();
+  g.setTransform(2, 0, 0, 2, 0, north * T * 2);
+  let seed = 1729;
+  const rand = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
+  const at = (x: number, y: number) => zone.rows[y]?.[x] ?? '';
+  const wash = (x: number, y: number, a: number, b: number, color: string) => {
+    g.save(); g.translate(x,y); g.scale(a,b);
+    const grad = g.createRadialGradient(0,0,0,0,0,1);
+    grad.addColorStop(0,color); grad.addColorStop(1,color.slice(0,7)+'00');
+    g.fillStyle = grad; g.fillRect(-1,-1,2,2); g.restore();
+  };
+  const stamp = (key: string, x: number, y: number, width: number, foot=.95, flip=false) => {
+    const id = 'town-' + key;
+    if (!textures.exists(id)) return;
+    const img = textures.get(id).getSourceImage() as HTMLImageElement;
+    const height = width * img.height / img.width;
+    g.save(); g.translate(x,y); if (flip) g.scale(-1,1);
+    if (foot > .8) wash(width*.08,0,width*.67,width*.14,'#2c1e12ab');
+    g.drawImage(img,-width/2,-foot*height,width,height); g.restore();
+  };
+
+  // 門內保留家具與通行空間。在入口放一條窄織毯，石窖沿用石階。
+  if (room) {
+    const [sx,sy] = zone.spawn, x = (sx + .5)*T;
+    const dye = ({millstone:'#8c4224', everlight:'#813022', 'three-lamps-harbor':'#245666',
+      'thunder-cliff':'#904433', 'sealed-library':'#3e5147'} as Record<string,string>)[zone.id] ?? '#74512c';
+    for (let r=sy; r>=Math.max(0,sy-2) && at(sx,r)==='_'; r--) {
+      const y = r*T;
+      g.fillStyle=dye+'c9'; g.fillRect(x-22,y,44,T);
+      for (const d of [-19,-16,15,18]) { g.fillStyle='#efc680a4'; g.fillRect(x+d,y,1,T); }
+      for (let k=0;k<3;k++) {
+        g.save(); g.translate(x,y+8+k*16); g.rotate(Math.PI/4); g.strokeStyle='#eac58581';
+        g.strokeRect(-4,-4,8,8); g.restore();
+      }
+    }
+    for (const o of zone.objects) {
+      const cx=(o.at[0]+.5)*T, cy=(o.at[1]+1)*T;
+      wash(cx+3,cy-4,29,9,'#22130ec7');
+      if (o.sprite==='candles' || o.sprite==='hearth') wash(cx,cy,79,35,'#ffba5266');
+    }
+    g.restore(); return el;
+  }
+
+  // 讓巷道顏色隨地景變化。在泥路兩側加上細碎的礫石與淺溝，保留車轍。
+  const snow=zone.ground==='snow', sea=zone.water==='sea';
+  const blocked = new Set(zone.objects.map(o=>o.at.join(',')));
+  for (let r=0;r<h;r++) for(let c=0;c<w;c++) {
+    const tile=at(c,r), x=c*T, y=r*T;
+    if (tile==='=') {
+      wash(x+22,y+24,61,39,snow?'#6153474a':sea?'#e0b06248':'#a36c333d');
+      for (const edge of [-1,1]) if (at(c+edge,r)==='.') {
+        for(let i=0;i<19;i++) {
+          const u=x+24+edge*(15+rand()*10), v=y+rand()*48, size=.4+rand()*2.2;
+          g.fillStyle='#49372648'; g.beginPath(); g.ellipse(u,v,size,size*.67,0,0,Math.PI*2);g.fill();
+          g.fillStyle='#fff4ca85'; g.fillRect(u-size*.7,v-size*.68,size,.65);
+        }
+      }
+    }
+    if (tile===':' && (c*17+r*19)%4===1) wash(x+21,y+21,32,20,'#62503c2e');
+    if (tile==='.' && !blocked.has(c+','+r)) {
+      const rim=[at(c-1,r),at(c+1,r),at(c,r-1),at(c,r+1)].some(t=>['T','H','#','=','~',':'].includes(t));
+      if (rand() < (snow ? .065 : rim ? .32 : .08)) {
+        const id = art.edges[Math.floor(rand()*art.edges.length)]!;
+        const px=x+14+rand()*20, py=y+22+rand()*23;
+        stamp(id,px,py,(snow?12:18)+rand()*(rim?19:10),.94,rand()<.5);
+      }
+    }
+    if (tile==='T'||tile==='#') wash(x+33,y+42,48,22,'#1e211e88');
+    if (tile==='~' && zone.water!=='mist') {
+      wash(x+26,y+24,52,42,sea?'#15516a9e':'#2066658f');
+      for (let i=0;i<10;i++) {
+        g.fillStyle=i%3?'#bcf3e347':'#1d514838';
+        g.fillRect(x+rand()*39,y+8+rand()*37,2+rand()*9,.3+rand());
+      }
+      for (const d of [-1,1]) {
+        if (!at(c,r+d)||['~','B'].includes(at(c,r+d))) continue;
+        const deep=d===1;
+        const id=sea?'tideline':['bank-a','bank-b','bank-c'][(c+r+(deep?1:0))%3]!;
+        stamp(id,x+24,y+(deep?53:8),sea?84:108,.56,rand()<.5);
+      }
+    }
+  }
+  for (const o of zone.objects) {
+    if (o.kind!=='building'||!o.size) continue;
+    const [a,b]=o.size, x=(o.at[0]+a*.5)*T, y=(o.at[1]+b)*T;
+    wash(x+9,y,a*T*.63,19,'#30221bc9');
+    if (!snow) for (const edge of [-1,1]) stamp(art.edges[0]!,x+edge*(a*T*.48),y+5,22,.95,edge===1);
+  }
+  if(zone.id==='millstone') {
+    wash(389,731,89,62,'#0e322ee0');
+    stamp('bridge',8*T,15*T+2,112,.5);
+  }
+  if (sea) {
+    // 棧橋有岔路。每一格都沿用原有 B 格，外圍才繪繫纜樁。
+    for(let r=0;r<h;r++) for(let c=0;c<w;c++) if(at(c,r)==='B'){
+      const x=c*T,y=r*T;
+      stamp('jetty-planks',x+24,y+12,49,.5);
+      stamp('jetty-planks',x+24,y+36,49,.5,true);
+      for (const dir of [-1,1]) if(at(c+dir,r)==='~') {
+        const u=x+24+dir*22;
+        g.fillStyle='#473124';g.fillRect(u-3,y,6,48);
+        g.fillStyle='#b0834d';g.fillRect(u-2,y,2,48);
+        g.fillStyle='#432b1c';g.fillRect(u-5,y+9,10,14);
+        g.fillStyle='#d8ae76';g.fillRect(u-4,y+9,8,6);
+      }
+    }
+    stamp('jetty',10*T,19.48*T,120,.5);
+    // 西側淺灘，石滬在兩段棧橋之間。每塊石頭下方的水紋朝同一側。
+    for(let i=0;i<=34;i++) {
+      const a=1.86+i*.145, x=280+Math.cos(a)*79, y=932+Math.sin(a)*36;
+      wash(x+2,y+4,14,8,'#203935c9');
+      for(let j=0;j<2;j++) {
+        const u=x+rand()*4-2, v=y+rand()*3-2-j*5, d=4+rand()*4;
+        g.fillStyle=j?'#4b4540':'#303638';g.beginPath();g.ellipse(u,v,d,d*.64,-.13,0,Math.PI*2);g.fill();
+        g.fillStyle=j?'#938674':'#716e65';g.beginPath();g.ellipse(u-.5,v-1.8,d*.91,d*.44,-.13,0,Math.PI*2);g.fill();
+        g.fillStyle='#ded3b6b3';g.fillRect(u-d*.55,v-d*.54,d*.9,.9);
+      }
+      if(i%2) { g.fillStyle='#b2e3db99';g.fillRect(x-4,y+6,11,.9); }
+    }
+  }
+  for (const [key,col,row,width] of marks[zone.id]??[]) stamp(key,col*T,row*T,width);
+  if (zone.id==='everlight'||zone.id==='sealed-library') {
+    const x=(zone.id==='everlight'?8.5:10)*T, y=(zone.id==='everlight'?10:13)*T;
+    g.save();g.translate(x,y);g.scale(1,.69);g.strokeStyle='#78542d90';g.lineWidth=2;
+    for(const r of [59,54,43]) {g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.stroke();}
+    for(let j=0;j<8;j++) {
+      g.rotate(Math.PI/4);g.fillStyle=j%2?'#6751356e':'#7749269c';
+      g.beginPath();g.moveTo(-7,-12);g.lineTo(0,j%2?-35:-50);g.lineTo(7,-12);g.lineTo(0,-3);g.fill();
+    }
+    g.restore();
+  }
+  g.restore(); return el;
+}

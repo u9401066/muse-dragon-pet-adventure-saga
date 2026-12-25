@@ -1,4 +1,5 @@
 /** 分包版的圖包與聲音包：哪些檔案放在一起（docs/packs.md）。只收走 loadImage 或 voice 載入的檔案 */
+import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
 import { readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
@@ -15,7 +16,7 @@ export function artPacks(): Record<string, string[]> {
   const party = new Set(partySheets()), where = new Map<string, Set<string>>();
   for (const z of zones) {
     const objects = [...z.objects, ...(z.rooms ?? []).flatMap((r) => r.objects), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])];
-    for (const key of zoneSheets(objects.flatMap((o) => [o.sprite, bodyOf(o)]))) where.set(key, (where.get(key) ?? new Set()).add(z.id));
+    for (const key of zoneSheets([...sceneryKeys(z.id), ...objects.flatMap((o) => [o.sprite, bodyOf(o)])])) where.set(key, (where.get(key) ?? new Set()).add(z.id));
   }
   const pack = new Map<string, string>();
   for (const [key, s] of Object.entries(SHEETS)) {

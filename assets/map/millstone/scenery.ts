@@ -1,0 +1,155 @@
+import academy from './academy.webp';
+import candles from './candles.webp';
+import herbs from './herbs.webp';
+import beacon from './beacon.webp';
+import fisher from './fisher.webp';
+import shipyard from './shipyard.webp';
+import quayinn from './quayinn.webp';
+import binder from './binder.webp';
+import dome from './dome.webp';
+import cottage from './cottage.webp';
+import stores from './stores.webp';
+import ivyinn from './ivyinn.webp';
+import mill from './mill.webp';
+import granary from './granary.webp';
+import school from './school.webp';
+import rose from './rose.webp';
+import vacant from './vacant.webp';
+import bridge from './bridge.webp';
+import bankA from './bank-a.webp';
+import bankB from './bank-b.webp';
+import bankC from './bank-c.webp';
+import tideline from './tideline.webp';
+import jetty from './jetty.webp';
+import jettyPlanks from './jetty-planks.webp';
+import camphor from './camphor.webp';
+import crag from './crag.webp';
+import cypress from './cypress.webp';
+import fernTree from './fern-tree.webp';
+import fern from './fern.webp';
+import firSnow from './fir-snow.webp';
+import grain from './grain.webp';
+import lily from './lily.webp';
+import logs from './logs.webp';
+import pots from './pots.webp';
+import reed from './reed.webp';
+import rope from './rope.webp';
+import snowRock from './snow-rock.webp';
+import tea from './tea.webp';
+import rainTree from './rain-tree.webp';
+import taiwania from './taiwania.webp';
+import leopardCat from './leopard-cat.webp';
+import nightHeron from './night-heron.webp';
+import otter from './otter.webp';
+import roots from './roots.webp';
+import type { Sheet } from '../../../src/ui/world/props.ts';
+
+const files = {
+  academy,
+  candles,
+  herbs,
+  beacon,
+  fisher,
+  shipyard,
+  quayinn,
+  binder,
+  dome,
+  cottage,
+  stores,
+  ivyinn,
+  mill,
+  granary,
+  school,
+  rose,
+  vacant,
+  bridge,
+  'bank-a': bankA,
+  'bank-b': bankB,
+  'bank-c': bankC,
+  tideline,
+  jetty,
+  'jetty-planks': jettyPlanks,
+  camphor,
+  crag,
+  cypress,
+  'fern-tree': fernTree,
+  fern,
+  'fir-snow': firSnow,
+  grain,
+  lily,
+  logs,
+  pots,
+  reed,
+  rope,
+  'snow-rock': snowRock,
+  tea,
+  'rain-tree': rainTree,
+  taiwania,
+  'leopard-cat': leopardCat,
+  'night-heron': nightHeron,
+  otter,
+  roots,
+};
+type Art = keyof typeof files;
+type Town = {
+  houses: Record<string, Art>;
+  trees: Art[];
+  edges: Art[];
+  rock?: Art;
+  extras?: Art[];
+};
+
+const banks: Art[] = ['bank-a', 'bank-b', 'bank-c'];
+export const towns: Record<string, Town> = {
+  millstone: {
+    houses: { mill: 'mill', granary: 'granary', school: 'school', 'house-a': 'vacant', 'house-b': 'rose' },
+    trees: ['camphor', 'cypress', 'rain-tree', 'fern-tree'], rock: 'crag',
+    edges: ['lily', 'fern', 'tea', 'reed'], extras: [...banks, 'bridge', 'leopard-cat', 'night-heron', 'grain', 'logs'],
+  },
+  everlight: {
+    houses: { tower: 'beacon', school: 'academy', 'shop-house': 'candles', 'herb-house': 'herbs' },
+    trees: ['cypress', 'camphor', 'rain-tree'], rock: 'crag', edges: ['tea', 'lily'], extras: ['pots'],
+  },
+  'three-lamps-harbor': {
+    houses: { 'net-house': 'fisher', 'boat-shed': 'shipyard', inn: 'quayinn' },
+    trees: ['fern-tree', 'camphor', 'cypress'], rock: 'crag', edges: ['reed', 'fern'],
+    extras: ['jetty', 'jetty-planks', 'tideline', 'otter', 'rope'],
+  },
+  'silent-granary': {
+    houses: Object.fromEntries([1,2,3,4,5,6].map(n => ['bin-' + n, 'stores' as const])),
+    trees: ['fir-snow'], rock: 'snow-rock', edges: ['reed'], extras: ['roots', 'logs'],
+  },
+  'thunder-cliff': {
+    houses: { 'star-hut': 'dome', 'stone-house': 'cottage' },
+    trees: ['taiwania', 'fir-snow'], rock: 'snow-rock', edges: ['reed'], extras: ['logs'],
+  },
+  'sealed-library': {
+    houses: { bindery: 'binder' }, trees: ['cypress', 'camphor', 'taiwania'],
+    edges: ['fern', 'tea', 'lily'], extras: [...banks, 'pots'],
+  },
+  'crossroads-inn': {
+    houses: { inn: 'ivyinn' }, trees: ['camphor', 'rain-tree', 'cypress'],
+    edges: ['fern', 'tea', 'reed'], extras: [...banks, 'logs'],
+  },
+};
+
+export function sceneryKeys(id: string): string[] {
+  const t = towns[id];
+  return t ? [...new Set([...Object.values(t.houses), ...t.trees, ...t.edges, ...(t.extras ?? []), ...(t.rock ? [t.rock] : [])])].map(k => 'town-' + k) : [];
+}
+const points: Partial<Record<Art, Partial<Sheet>>> = {
+  granary: { foot: .954, words: {text:'一百二十日', x:292, y:364, size:84}, windows:[[108,45]] },
+  mill: { foot:.943, chimney:[16,156], windows:[[-56,40],[8,40],[-15,109]] },
+  rose: { foot:.942, chimney:[-37,136], windows:[[-37,43],[38,43],[3,89]] },
+  vacant: { foot:.94 }, school: { foot:.938, windows:[[-39,37],[39,37]] },
+  beacon: { scale:.61, fire:[0,184,60] }, academy: { scale:.43 },
+  candles: { scale:.47, windows:[[-35,35],[0,89]], chimney:[-41,145] },
+  herbs: { scale:.44, chimney:[43,127] }, fisher: { scale:.45 },
+  shipyard: { scale:.44 }, quayinn: { scale:.4, windows:[[-46,27],[48,27]], chimney:[-28,114] },
+  cottage: { scale:.46, windows:[[-35,35]] }, dome: { scale:.45,windows:[[-44,30]] },
+  stores: { scale:.39 }, binder: { scale:.51,windows:[[-38,41]] },
+  ivyinn: { scale:.45,windows:[[-42,30],[40,30]],chimney:[46,127] },
+};
+export const scenerySheets: Record<string, Sheet> = Object.fromEntries(
+  Object.entries(files).map(([id, url]) => ['town-' + id, { url, ...points[id as Art] }])
+);

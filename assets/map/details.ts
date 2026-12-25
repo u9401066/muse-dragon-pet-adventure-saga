@@ -5,6 +5,7 @@ import q37Line from './prop-q37-line.webp';
 import bigSoupBowl from './prop-big-soup-bowl.webp';
 import q310Tilly from './prop-q310-tilly.webp';
 import q310Sylvie from './prop-q310-sylvie.webp';
+import { scenerySheets } from './millstone/scenery.ts';
 import noticeboard from './prop-noticeboard.webp';
 import artBakery from './bld-bakery.webp';
 import artLibrary from './bld-library.webp';
@@ -155,6 +156,7 @@ import artWindSlot from './prop-wind-slot.webp';
 import artYardRack from './prop-yard-rack.webp';
 
 export const details: Readonly<Record<string, Sheet>> = {
+  ...scenerySheets,
   'detail-bakery': { url: artBakery },
   'detail-basket': { url: artBasket },
   'detail-bats-crack': { url: artBatsCrack },
