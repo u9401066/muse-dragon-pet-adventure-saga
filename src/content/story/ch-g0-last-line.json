@@ -294,6 +294,12 @@
       "type": "ending",
       "endingId": "first-page",
       "title": "翻開第一頁",
+      "thought": {
+        "saw": "全班的書都變成白紙，只有我的書還看得見字。",
+        "guessed": "是不是大家拿錯書了？",
+        "but": "可是連老師抄在板子上的句子，也不見了。",
+        "so": "原來字從世上消失了，而我是還看得見的人。"
+      },
       "rewards": [
         {
           "kind": "coins",

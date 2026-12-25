@@ -96,6 +96,10 @@ export type ReadingQuestion = z.infer<typeof readingQuestionSchema>;
 /** 英文配音與聽寫字（docs/english-voice.md） */
 const voiced = { en: z.string().min(1).optional(), listen: z.string().min(1).optional() };
 
+/** 想法的腳印（docs/first-principles.md）：看見什麼、先猜什麼、哪裡對不上、原來怎麼回事 */
+const thoughtSchema = z.object({ saw: z.string().min(6).max(48), guessed: z.string().min(6).max(48), but: z.string().min(6).max(48), so: z.string().min(6).max(48) });
+export type Thought = z.infer<typeof thoughtSchema>;
+
 const storyNodeSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('narration'),
@@ -187,6 +191,7 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     type: z.literal('ending'),
     endingId: z.string().min(1),
     title: z.string().min(1),
+    thought: thoughtSchema.optional(),
     rewards: z.array(effectSchema).optional(),
   }),
 ]);
