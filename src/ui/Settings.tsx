@@ -57,7 +57,7 @@ export function Settings({ save, state, onSave, act, onGrade, onClose }: { save:
         <p className="soft">在大地圖上走遠路，偶爾會遇見失名者的影子。可以練習，也可以繞開，輸贏都不會失去東西。</p>
         <fieldset className="wrap"><legend>對話字幕</legend>{SUBTITLES.map(([v, t]) => (
           <label key={v}><input type="radio" name="subtitle" checked={settings.subtitle === v} onChange={() => act({ type: 'subtitle', mode: v })} />{t}</label>))}</fieldset>
-        <p className="soft">石磨鎮第一章有錄好的英文配音。其他地方{voice.canSay('') ? '先用這台裝置的英文語音代替。' : '還沒有配音，這台裝置也沒有英文語音，所以聽不到聲音。'}長篇的信和故事不配音，讓孩子自己讀。</p>
+        <p className="soft">石磨鎮第一章有錄好的英文配音。其他地方{voice.canSay('') ? '先用這臺裝置的英文語音代替。' : '還沒有配音，這臺裝置也沒有英文語音，所以聽不到聲音。'}長篇的信和故事不配音，讓孩子自己讀。</p>
 
         <p className="soft">版本 {version}</p>
         <div className="grow credits"><h3>製作群</h3><ul>{CREDITS.map(([who, what]) => <li key={who}><b>{who}</b><span>{what}</span></li>)}</ul></div>

@@ -8,6 +8,13 @@ const WORDS: Record<string, string> = {
   哪兒: '哪裡', 這兒: '這裡', 那兒: '那裡', 玩兒: '玩', 立馬: '馬上', 視頻: '影片', 軟件: '軟體', 網絡: '網路', 屏幕: '螢幕', 鼠標: '滑鼠',
   質量好: '品質好', 土豆: '馬鈴薯', 西紅柿: '番茄', 酸奶: '優格', 奶酪: '起司', 出租車: '計程車', 早上好: '早安', 晚上好: '晚安', 小夥伴: '同伴', 塑料: '塑膠',
 };
+/** 中國北方口語與中國用語（docs/tw-usage.md）；只查遊戲文字，題庫裡教字詞的題目另外看 */
+const NORTHERN: readonly [RegExp, string][] = [
+  [/爹|(?<![姑新廚闆伴奶])娘(?!家)/g, '爸爸、媽媽'], [/曉得/g, '知道'], [/(?<!耽)擱(?!淺)/g, '放'], [/(?<![上下裡外後前木帶路枕石老街碼額骨回鎚斧抬低轉搖點滿光拳舌髮探心])頭一[次回個天年]/g, '第一'],
+  [/早飯|午飯|晚飯|做飯/g, '早餐、午餐、晚餐、煮飯'], [/趕緊/g, '趕快'], [/倆|仨|大夥|咱|俺|甭|啥|咋/g, '兩個、大家、我們、什麼'], [/胳膊|後腦勺|哆嗦|幹活|使勁|費勁/g, '手臂、後腦、發抖、做事、用力、費力'],
+  [/好些(?=日子|年|天|人|個)/g, '好多'], [/瞅|揣|拽|琢磨|尋思|嘟囔|嘟噥|念叨/g, '看、塞、拉、想、小聲說'], [/沒準(?!備)|敢情|可不是嘛|打小|起先|早先|末了|來著|得慌/g, '說不定、原來、從小、一開始'],
+  [/老太太|老頭子|老頭兒|丫頭/g, '老奶奶、老爺爺、女孩'], [/曬|姐姐|台/g, '晒、姊姊、臺'], [/信息|默認|激活|反饋|內存|打印/g, '訊息、預設'],
+];
 const root = `${import.meta.dir}/..`;
 const files = [...['story', 'quests', 'roads', 'maps', 'readings', 'goods', ''].flatMap((d) => readdirSync(`${root}/src/content/${d}`).filter((f) => f.endsWith('.json')).map((f) => `src/content/${d ? `${d}/` : ''}${f}`)), ...readdirSync(`${root}/data/questions`).filter((f) => f.endsWith('.json')).map((f) => `data/questions/${f}`)];
 
@@ -19,6 +26,7 @@ test('遊戲文字與題庫都是臺灣的繁體中文', () => {
     const near = (i: number) => text.slice(Math.max(0, i - 8), i + 10).replaceAll('\n', ' ');
     for (const [i, c] of [...text].entries()) if (SIMPLIFIED.has(c)) bad.push(`${f} 簡體「${c}」${[...text].slice(Math.max(0, i - 8), i + 8).join('')}`);
     for (const [w, use] of Object.entries(WORDS)) for (let i = text.indexOf(w); i >= 0; i = text.indexOf(w, i + 1)) bad.push(`${f} 「${w}」請改「${use}」：${near(i)}`);
+    if (f.startsWith('src/content')) for (const [re, use] of NORTHERN) for (const m of text.matchAll(re)) bad.push(`${f} 「${m[0]}」請改「${use}」：${near(m.index)}`);
   }
   expect(bad).toEqual([]);
 });

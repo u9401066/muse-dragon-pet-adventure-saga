@@ -429,7 +429,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         ? <><h2>這一頁還沒送到</h2><p>網路好像斷了。你的進度都還在。</p><div className="row"><button type="button" className="quiet" onClick={() => setWait(null)}>先等等</button><button type="button" className="go" onClick={wait.retry}>再試試</button></div></>
         : <p>翻到下一頁……</p>}</section>}
       {where !== 'title' && book.current?.state === 'conflict' && (
-        <section className="sheet low top"><h2>另一台裝置有新的進度</h2>
+        <section className="sheet low top"><h2>另一臺裝置有新的進度</h2>
           <p>這本書在別的地方又往後翻了。要從哪一份繼續？沒選的那一份會被蓋掉。</p>
           <p className="soft">這裡：{levelOf(save!.dragon.xp)} 級　另一份：{levelOf(book.current.other!.dragon.xp)} 級</p>
           <div className="row"><button type="button" className="quiet" onClick={() => void book.current!.keepMine()}>用這裡的</button>

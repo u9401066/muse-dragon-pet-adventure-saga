@@ -83,7 +83,7 @@
 | 1 | 三 | `w3-river-that-carries` | 會搬東西的河 | 河水灰灰的，大家都說髒。老人用一只桶子接給你看 | C04 濁水溪 | 自 INa-II-1、INd-II-1 |
 | 2 | 三 | `w3-village-with-two-stories` | 兩個都像真的 | 同一個村名有兩個由來，兩家人不說話三十年 | E02、E04 地名由來 | 國 Ba-II-1；社 Bb-II-1 |
 | 3 | 三 | `w3-last-on-the-ferry` | 最後一個上船的 | 渡船只剩一個位子，五個人都說自己最急 | 渡口與排隊 | 社 Da-II-1、Ac-II-1；數 N-3-17 |
-| 4 | 五 | `w5-the-sea-moved-out` | 搬走的海 | 田中央有一座碼頭，離海要走半天 | C06 台江內海 | 自 INd-III-9、INd-III-10；社 Ab-III-3 |
+| 4 | 五 | `w5-the-sea-moved-out` | 搬走的海 | 田中央有一座碼頭，離海要走半天 | C06 臺江內海 | 自 INd-III-9、INd-III-10；社 Ab-III-3 |
 | 5 | 三 | `w3-broken-tiles-white-salt` | 碎瓦上的雪 | 小販把破瓦片當寶貝買走 | G01 碎瓦鹽田 | 自 INe-II-3、INa-II-5 |
 | 6 | 五 | `w5-after-the-big-wind` | 大風走了以後 | 河灘堆滿山上的樹。撿柴的、修橋的、找家的，都來了 | D01 颱風與漂流木 | 自 INf-III-5、INd-III-9；社 Da-III-1 |
 | 7 | 三 | `w3-well-that-bites` | 會咬舌頭的井 | 井水冒泡又冰涼。有人說有龍，有人想用它賺錢 | C07 蘇澳冷泉 | 自 INd-II-1、INc-II-1；綜 Ca-II-1 |
@@ -93,7 +93,7 @@
 
 ## 三燈灣（三燈港 → 晚鐘號 → 回頭礁 → 潮塔）
 
-這條路的海民說海語（英文），台詞照 [`english-voice.md`](english-voice.md) 寫 `en` 與 `listen`；英文要影響解法，不只是翻譯。
+這條路的海民說海語（英文），臺詞照 [`english-voice.md`](english-voice.md) 寫 `en` 與 `listen`；英文要影響解法，不只是翻譯。
 
 | # | 年級 | 代號 | 題名 | 發生什麼事 | 臺灣原型 | 課綱（可調整） |
 |---|---|---|---|---|---|---|

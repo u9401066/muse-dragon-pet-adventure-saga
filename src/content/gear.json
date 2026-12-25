@@ -174,7 +174,7 @@
     {"id": "breakwater-blade", "name": "防波堤長劍", "kind": "gear", "slot": "weapon", "price": 190, "text": "三燈港的鐵匠把護手打成兩道浪。劍一舉高，兩道浪就托起一顆藍玻璃珠。", "perk": {"kind": "slash", "amount": 0.11}, "art": "items/item-breakwater-blade.webp"},
     {"id": "lobster-shield", "name": "龍蝦盾", "kind": "gear", "slot": "shield", "price": 138, "text": "船匠拿造船剩下的木板拼了這面盾。小水手畫的紅龍蝦，兩隻大螯剛好護住盾邊。", "perk": {"kind": "guard", "amount": 0.13}, "art": "items/item-lobster-shield.webp"},
     {"id": "tide-hourglass", "name": "潮汐沙漏", "kind": "gear", "slot": "charm", "price": 112, "text": "漲潮前，碼頭上的孩子輪流翻沙漏。沙子快漏完，第一艘船就到了。", "perk": {"kind": "time", "amount": 0.12}, "art": "items/item-tide-hourglass.webp"},
-    {"id": "sail-cape", "name": "風帆披風", "kind": "gear", "slot": "cape", "price": 144, "text": "一張舊帆裁了九件披風。幼龍挑了帆角那一件，上頭還有一枚穿繩的銅環。", "perk": {"kind": "breath", "amount": 0.1}, "art": "items/item-sail-cape.webp"},
+    {"id": "sail-cape", "name": "風帆披風", "kind": "gear", "slot": "cape", "price": 144, "text": "一張舊帆裁了九件披風。幼龍挑了帆角那一件，上面還有一枚穿繩的銅環。", "perk": {"kind": "breath", "amount": 0.1}, "art": "items/item-sail-cape.webp"},
     {"id": "conch-bell", "name": "海螺鈴", "kind": "gear", "slot": "bell", "price": 44, "text": "海民把小銅舌掛進空螺殼。幼龍趴著不動的時候，殼裡還聽得見浪。", "perk": {"kind": "pace", "amount": 0.04}, "art": "items/item-conch-bell.webp"}
   ]
 }

@@ -15,7 +15,7 @@ export const stops: Readonly<Record<string, { width: number; items: [string, str
   'covered-walk': { width: 12.1, items: ['掛在廊下的一排雨傘', '磨得發亮的石階'], resident: '從街頭走到街尾不淋溼的信差' }, // 門洞 60 × 1.1
   'persimmon-racks': { width: 4.5, items: ['單層柿篩', '削皮的長凳'], resident: '聽風決定今天翻不翻面的一家人' }, // 晾架全高 126 × 0.5
   'walled-garden': { width: 9, items: ['堆石牆的石頭堆', '牆角的水甕'], resident: '把風關在外面的種菜人' }, // 石牆 29 × 1
-  'gold-lily-slope': { width: 13.77, items: ['曬花的竹蓆', '背簍'], resident: '天沒亮就要採花的姊妹' }, // 門洞 46 × 1.53
+  'gold-lily-slope': { width: 13.77, items: ['晒花的竹蓆', '背簍'], resident: '天沒亮就要採花的姊妹' }, // 門洞 46 × 1.53
   'marble-gorge': { width: 10, items: ['有花紋的圓石', '掛安全盔的木架'], resident: '從石頭花紋讀故事的刻字匠' }, // 近端護欄 31 × 1
   'lights-out-hill': { width: 11.44, items: ['罩著紅布的提燈', '刻方位的石盤'], resident: '要求旅客把燈蓋起來的守夜人' }, // 門洞 47 × 1.43
   'banyan-market': { width: 18.6, items: ['垂鬚間的長凳', '秤與菜籃'], resident: '替大家保管鑰匙的下棋老人' }, // 棚內淨高 42 × 1.55

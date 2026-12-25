@@ -35,7 +35,7 @@
     },
     "a04": {
       "type": "narration",
-      "text": "這時候，岸上有個老太太對著他又叫又跳，帽子都揮歪了。“The gate! Open the gate!”",
+      "text": "這時候，岸上有個老奶奶對著他又叫又跳，帽子都揮歪了。“The gate! Open the gate!”",
       "en": "An old woman was jumping and shouting on the beach. \"The gate! Open the gate!\"",
       "listen": "gate",
       "next": "a05"
@@ -59,7 +59,7 @@
     },
     "a07": {
       "type": "narration",
-      "text": "老太太把一本厚簿子塞進你手裡，指著往後退的海水。“The tide is going out! Read it, quickly!” 潮水正在退，她要你趕快讀。簿子裡一行海語，一行你認得的字。",
+      "text": "老奶奶把一本厚簿子塞進你手裡，指著往後退的海水。“The tide is going out! Read it, quickly!” 潮水正在退，她要你趕快讀。簿子裡一行海語，一行你認得的字。",
       "en": "The old woman gave you a thick book. \"The tide is going out!\" she said. \"Read it, quickly!\"",
       "listen": "quickly",
       "next": "a07b"
@@ -149,7 +149,7 @@
     },
     "c01": {
       "type": "choice",
-      "prompt": "潮水還在退，老太太兩手合在胸前，等著你開口。你說……",
+      "prompt": "潮水還在退，老奶奶兩手合在胸前，等著你開口。你說……",
       "options": [
         {
           "text": "「維克，那個洞就是門。」",
@@ -167,7 +167,7 @@
     },
     "x1": {
       "type": "narration",
-      "text": "「對吧！」維克高興得耳朵都紅了。背後的老太太聽不下去，重重嘆了一口氣。希爾薇輕輕踩了你一腳，要你快說實話。",
+      "text": "「對吧！」維克高興得耳朵都紅了。背後的老奶奶聽不下去，重重嘆了一口氣。希爾薇輕輕踩了你一腳，要你快說實話。",
       "next": "c01"
     },
     "x2": {
@@ -191,14 +191,14 @@
     },
     "b05": {
       "type": "narration",
-      "text": "維克衝過去，抱住最底下那一塊就要拔。老太太一把揪住他的腰帶。“Not that one! Start at the top!” 不是那一塊，從最上面開始！",
+      "text": "維克衝過去，抱住最底下那一塊就要拔。老奶奶一把揪住他的腰帶。“Not that one! Start at the top!” 不是那一塊，從最上面開始！",
       "en": "Vick ran back and held the lowest stone. The old woman pulled his belt. \"Not that one! Start at the top!\"",
       "listen": "top",
       "next": "o1"
     },
     "o1": {
       "type": "order",
-      "prompt": "老太太叫來兒子幫忙，把簿子攤在沙上。要把堵住的石頭搬開，該照什麼順序做？",
+      "prompt": "老奶奶叫來兒子幫忙，把簿子攤在沙上。要把堵住的石頭搬開，該照什麼順序做？",
       "items": [
         "岸上先留一個人，看好紅石頭",
         "兩個大人走到牆外，把網掛在缺口外側",
@@ -212,7 +212,7 @@
     },
     "d01": {
       "type": "narration",
-      "text": "你們和老太太站在乾沙上看著紅石頭，注意潮水。維克和老太太的兒子站在缺口兩邊，搬一層，等一等，再搬一層。水嘩嘩地往外流，他花了三天塞進去的石頭，又在沙灘上堆成一座小山。",
+      "text": "你們和老奶奶站在乾沙上看著紅石頭，注意潮水。維克和老奶奶的兒子站在缺口兩邊，搬一層，等一等，再搬一層。水嘩嘩地往外流，他花了三天塞進去的石頭，又在沙灘上堆成一座小山。",
       "next": "d02"
     },
     "d02": {
@@ -222,26 +222,26 @@
     },
     "d03": {
       "type": "narration",
-      "text": "水退到平石頭，網子裡剩下十一條大魚。維克撿滿一籃，高高興興地抱上岸。老太太搖搖頭，拍拍自己的胸口。“Today is my day.” 今天是她的日子，魚歸她。",
+      "text": "水退到平石頭，網子裡剩下十一條大魚。維克撿滿一籃，高高興興地抱上岸。老奶奶搖搖頭，拍拍自己的胸口。“Today is my day.” 今天是她的日子，魚歸她。",
       "en": "There were eleven big fish left. Vick was happy, but the old woman shook her head. \"Today is my day,\" she said.",
       "listen": "day",
       "next": "d04"
     },
     "d04": {
       "type": "narration",
-      "text": "維克這才想起簿子上的規矩，每天只有一家是牆主。昨天是鐵匠家，前天是補網的寡婦家，因為他把門堵住了，那兩家一條魚也沒撿到。維克從耳朵一路紅到脖子，把整籃魚放到老太太腳邊。",
+      "text": "維克這才想起簿子上的規矩，每天只有一家是牆主。昨天是鐵匠家，前天是補網的寡婦家，因為他把門堵住了，那兩家一條魚也沒撿到。維克從耳朵一路紅到脖子，把整籃魚放到老奶奶腳邊。",
       "next": "d05"
     },
     "d05": {
       "type": "narration",
-      "text": "老太太挑了一條不大不小的魚，塞回他懷裡。“One fish, three loaves.” 一條魚，換三條麵包。這三天被他耽誤的牆主一共三家，一家一條麵包，剛剛好。",
+      "text": "老奶奶挑了一條不大不小的魚，塞回他懷裡。“One fish, three loaves.” 一條魚，換三條麵包。這三天被他耽誤的牆主一共三家，一家一條麵包，剛剛好。",
       "en": "The old woman gave him one fish. \"One fish, three loaves,\" she said. It was one loaf for each family.",
       "listen": "loaves",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
-      "text": "隔天輪到維克當牆主。他天沒亮就烤好了麵包，退潮的時候，跟老太太的兒子一起站在缺口兩邊。小魚一群一群從他腳邊鑽出去，就像客人走出他的店門。他開了十年的店，忍不住喊了起來。",
+      "text": "隔天輪到維克當牆主。他天沒亮就烤好了麵包，退潮的時候，跟老奶奶的兒子一起站在缺口兩邊。小魚一群一群從他腳邊鑽出去，就像客人走出他的店門。他開了十年的店，忍不住喊了起來。",
       "next": "e02"
     },
     "e02": {

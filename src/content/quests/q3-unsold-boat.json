@@ -95,7 +95,7 @@
       "object": "arno",
       "talk": [
         "我春天才出海。這幾個月，我天天跟著老漁夫學看雲、看潮水，還要背熟哪裡有礁石。",
-        "我娘每天早上都來摸一下她釘的那根釘子。她以為我沒看見。",
+        "我媽媽每天早上都來摸一下她釘的那根釘子。她以為我沒看見。",
         "師傅說我釘得比他直！我聽了好高興，走路都踩到自己的腳。"
       ]
     },
@@ -156,7 +156,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "老船匠歐文坐在工作檯旁邊，手裡捏著一根釘子，轉過來又轉過去，把釘子摸得發亮。看見你們進來，他趕緊把釘子收進圍裙口袋。",
+      "text": "老船匠歐文坐在工作檯旁邊，手裡捏著一根釘子，轉過來又轉過去，把釘子摸得發亮。看見你們進來，他趕快把釘子收進圍裙口袋。",
       "en": "Old Owen sits at his table. He has one nail in his hand. He puts it in his pocket.",
       "next": "b02"
     },
@@ -170,7 +170,7 @@
     "b03": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "你識字嗎？造船簿就在檯子上，你看了就明白。別念出聲音，安諾在外頭，會聽見的。",
+      "text": "你識字嗎？造船簿就在檯子上，你看了就明白。別念出聲音，安諾在外面，會聽見的。",
       "en": "Can you read? My book is on the table. Please do not read out loud.",
       "listen": "table",
       "next": "p01"
@@ -283,7 +283,7 @@
     },
     "c06": {
       "type": "narration",
-      "text": "咚，咚，咚。釘子釘進去了，有一點歪。歐文彎下腰看了看，說歪的才好，安諾在海上用手一摸，就知道是娘釘的。安諾用袖子把釘子擦亮，擦了兩遍。",
+      "text": "咚，咚，咚。釘子釘進去了，有一點歪。歐文彎下腰看了看，說歪的才好，安諾在海上用手一摸，就知道是媽媽釘的。安諾用袖子把釘子擦亮，擦了兩遍。",
       "en": "Bang, bang, bang. The nail is in. It is not straight. Owen says it is a good nail.",
       "next": "c07"
     },

@@ -8,8 +8,8 @@ import type { SaveData } from '../save/types.ts';
 import { chapterTitle, quests, readings, zones } from './content.ts';
 
 export interface Keeping { where: Backend['where']; slot: number; state: BookState; savedAt: string; onSave: () => Promise<boolean>; onLeave: () => void }
-const WHERE = { cloud: '你的帳號，換手機也能接著玩', device: '這台裝置的瀏覽器', none: '這裡無法保存，關掉頁面就會重來' };
-const STATE = { saved: '已存好', saving: '正在寫…', failed: '還沒存好，會自動再試', conflict: '另一台裝置有新的進度' };
+const WHERE = { cloud: '你的帳號，換手機也能接著玩', device: '這臺裝置的瀏覽器', none: '這裡無法保存，關掉頁面就會重來' };
+const STATE = { saved: '已存好', saving: '正在寫…', failed: '還沒存好，會自動再試', conflict: '另一臺裝置有新的進度' };
 
 export function Record({ save, keep }: { save: SaveData; keep: Keeping }) {
   const [done, setDone] = useState('');

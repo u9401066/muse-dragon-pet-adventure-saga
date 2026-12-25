@@ -183,7 +183,7 @@ export const details: Readonly<Record<string, Sheet>> = {
   ...scenerySheets,
   ...errandSheets,
   'detail-road-anvil': { url: roadAnvil },
-  // 岔路旅店和封印書庫的支線道具。鎖鏈書、酒杯小妖和老樹人沿用失名者圖，書架與燭台沿用室內圖。
+  // 岔路旅店和封印書庫的支線道具。鎖鏈書、酒杯小妖和老樹人沿用失名者圖，書架與燭臺沿用室內圖。
   'detail-post': { url: post },
   'detail-m3gone-cloaks': { url: m3goneCloaks },
   'detail-m3sing-sheep': { url: m3singSheep },

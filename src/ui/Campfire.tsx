@@ -42,7 +42,7 @@ export function Campfire({ missed, times, hunger, ally, time, town, spent, onAns
       {step === 'look' && q ? <Look q={q} onAnswer={(c) => onAnswer(q, c)} onDone={warm} /> : <>
         <div className="scroll">
           {step === 'sit' ? (q
-            ? <p>希爾薇往火裡添了一根柴。幼龍縮在你腳邊，下巴擱在你的鞋子上。「有一題，我也想弄清楚。要不要一起看？」</p>
+            ? <p>希爾薇往火裡添了一根柴。幼龍縮在你腳邊，下巴靠在你的鞋子上。「有一題，我也想弄清楚。要不要一起看？」</p>
             : <p>希爾薇往火裡添了一根柴。「你每一題都答對了，只是牠比較快。下一次記得留兩顆星，把盾立起來。」</p>)
             : <><p>火堆塌了一角，滾出一小塊餘燼。它不燙，只是溫溫的，剛好放得進掌心。</p><p className="note">得到餘燼：下一場開場就帶 2 顆星。</p></>}
           {spent && <p className="soft">剛才用掉的湯和木籤都還在行囊裡。</p>}

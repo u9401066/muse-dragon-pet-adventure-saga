@@ -636,7 +636,7 @@
     },
     "c04": {
       "type": "narration",
-      "text": "等泰德走了，歐文才放下鎚子。外頭有人喊漲潮了，兩個老漁夫在碼頭上等泰德，跟他一起出海。沒多久，海面上就多了幾盞船燈。",
+      "text": "等泰德走了，歐文才放下鎚子。外面有人喊漲潮了，兩個老漁夫在碼頭上等泰德，跟他一起出海。沒多久，海面上就多了幾盞船燈。",
       "en": "The boat goes out. Two old fishermen go with Ted. You can see his lamp on the sea.",
       "next": "c04a"
     },
@@ -725,7 +725,7 @@
     },
     "c10": {
       "type": "narration",
-      "text": "箱子想起來了，喀的一聲，自己打開蓋子。裡頭沒有銅幣，也沒有寶石，只有一張折成四折的舊紙。歐文把紙拿到燈下，才看了第一行，就驚訝得坐了下來。",
+      "text": "箱子想起來了，喀的一聲，自己打開蓋子。裡面沒有銅幣，也沒有寶石，只有一張折成四折的舊紙。歐文把紙拿到燈下，才看了第一行，就驚訝得坐了下來。",
       "en": "The box opens. There is no money in it. There is only one old note. Owen reads it. He sits down.",
       "listen": "old",
       "next": "p02"

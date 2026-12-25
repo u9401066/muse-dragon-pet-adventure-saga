@@ -29,7 +29,7 @@
   {"id": "tr-tiny-clothes", "from": "stage:2", "kind": "prop", "sprite": "detail-q37-line", "name": "晾著的小衣服", "at": [6, 11], "size": [1, 1], "talk": ["一排小褲子晾在風裡，褲腳全溼到同一個高度。那就是昨天海漲到的地方。"], "art": null},
   {"id": "tr-salt-woman", "from": "stage:2", "kind": "npc", "sprite": "woman", "name": "梅瑞蒂", "at": [24, 11], "size": [1, 1], "talk": ["「我每年來買一次鹽。」她望著海，「今年多住了四天。它每天露出來的樣子，都不一樣。」"], "art": null},
   {"id": "tr-boat-flags", "from": "stage:3", "kind": "prop", "sprite": "detail-air-rack", "name": "比爾家的小旗", "at": [18, 5], "size": [2, 1], "on": "fisher-house", "talk": ["小旗子用破了的漁網縫著邊。風從西邊來，它們先知道。"], "art": "bunting：一條繩子拉著七、八面三角小布旗，緋紅、深藍、舊金相間，微微飄動（2×1 格）"},
-  {"id": "tr-dusk-lantern", "from": "stage:3", "kind": "prop", "sprite": "detail-hanging-lamp", "name": "燈台門口的提燈", "at": [26, 6], "size": [1, 1], "on": "lighthouse", "talk": ["大燈照海，小提燈照門口。兩盞都要點，里歐說，摔跤的人可不分在海上還是在家裡。"], "art": "hanging-lantern-iron：鐵框提燈掛在牆上伸出的鐵鉤上，裡面一截燭火（西式，不是紙燈籠）（1×1 格）"},
+  {"id": "tr-dusk-lantern", "from": "stage:3", "kind": "prop", "sprite": "detail-hanging-lamp", "name": "燈臺門口的提燈", "at": [26, 6], "size": [1, 1], "on": "lighthouse", "talk": ["大燈照海，小提燈照門口。兩盞都要點，里歐說，跌倒的人可不分在海上還是在家裡。"], "art": "hanging-lantern-iron：鐵框提燈掛在牆上伸出的鐵鉤上，裡面一截燭火（西式，不是紙燈籠）（1×1 格）"},
   {"id": "tr-net-boy", "from": "stage:3", "kind": "npc", "sprite": "boy", "name": "安德斯", "at": [4, 12], "size": [1, 1], "talk": ["「我跟我爸來的，本來只要一天。」他把褲管捲得高高的，「哨子吹了沒？還沒？那再一下下。」"], "art": null}
  ]
 }

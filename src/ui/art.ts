@@ -8,7 +8,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   老西奧: 'st-banyan-market', 朗納: 'st-melon-sandbar', 約拿: 'jonah', 莫伊拉: 'st-long-net-beach', 賣鍋人: 'pot-seller', 奧菲婆婆: 'st-oyster-racks', 葛倫: 'glen', 費南: 'st-spoonbill-marsh', 菈菈: 'lala', 麥斯: 'st-turtle-back-isle', 尼克: 'nick', 傑克: 'st-free-tea', 烤串奶奶: 'st-lantern-market', 凱西: 'casey',
   // 小站的人（docs/stations.md）
   賈斯伯: 'st-thousand-steps', 佐伊: 'st-swaying-bridge', 艾伯特: 'st-cloud-sea-hut', 梅爾文: 'st-flower-carts', 艾格妮婆婆: 'st-jelly-well', 裘德: 'st-covered-walk', 芭芭拉奶奶: 'st-persimmon-racks', 瑪歌: 'st-gold-lily-slope', 亨利: 'st-switchback', 庫伯: 'st-smoking-vale', 史坦: 'st-seashell-pass', 威瑪: 'st-green-bamboo', 凱特: 'st-oldest-tree', 達芙: 'st-walled-garden', 魯道: 'st-marble-gorge', 歐嘉: 'st-lights-out-hill', 崔佛: 'st-hundred-ponds', 寶拉: 'st-ox-sugar-mill', 喬治: 'st-moon-gullies', 溫斯頓: 'st-hanging-pencils', 克萊兒: 'st-dark-beach', 維吉爾: 'st-seven-storey-light',
-  畢格: 'bigg', 珀兒: 'pearl', 泰德: 'ted', 布魯諾: 'bruno', 埃文: 'evan-carver', 圖莉: 'tully', 伊妲: 'ida', 老漁夫: 'old-fisher', 海莉: 'hailey', 托維: 'tovi', 庫諾: 'kuno', 伊沃: 'ivo', 梅格: 'meg', 培林: 'perrin', 烏拉婆婆: 'ulla', 洛克: 'locke', 石堆犬: 'cairn-hound-restored', 守台階的空盔甲: 'hollow-armor-blank', 守山路的空盔甲: 'hollow-armor-restored', 溼溼的石頭: 'gate-gargoyle-blank', 小石像鬼: 'gate-gargoyle-restored', 麗莎: 'lisa', 里昂: 'leon', 泰德的女兒: 'ted-girl',
+  畢格: 'bigg', 珀兒: 'pearl', 泰德: 'ted', 布魯諾: 'bruno', 埃文: 'evan-carver', 圖莉: 'tully', 伊妲: 'ida', 老漁夫: 'old-fisher', 海莉: 'hailey', 托維: 'tovi', 庫諾: 'kuno', 伊沃: 'ivo', 梅格: 'meg', 培林: 'perrin', 烏拉婆婆: 'ulla', 洛克: 'locke', 石堆犬: 'cairn-hound-restored', 守臺階的空盔甲: 'hollow-armor-blank', 守山路的空盔甲: 'hollow-armor-restored', 溼溼的石頭: 'gate-gargoyle-blank', 小石像鬼: 'gate-gargoyle-restored', 麗莎: 'lisa', 里昂: 'leon', 泰德的女兒: 'ted-girl',
   奧登: 'auden', 守塔的老奶奶: 'wind-granny', 安塞: 'anse', 妮妲: 'nida', 哈根: 'hagen', 佛列: 'fred', 哥文: 'gowen', 尤安: 'euan', 尤安的母親: 'euan-mother', 多姆: 'dom', 補衣服的女人: 'ribbon-woman', 船長: 'captain', 朵兒: 'dorrie', 比爾: 'bill', 海菈: 'hella', 里歐: 'leo', 愛爾莎: 'elsa', 柯莉: 'corly', 擺渡人: 'ferryman', 哈爾: 'hal', 羅恩: 'ron', 席拉: 'sheila', 老狗: 'old-dog',
   鹽販: 'salt-peddler', 亞倫: 'aaron', 巴洛: 'barlow', 黛絲: 'daisy', 威利: 'willy',
   湯瑪: 'thomas', 葛蘭: 'glenn', 巴特: 'bart', 芬恩: 'finn', 燭匠: 'clerk', 蘿絲: 'rose', 小布: 'boy', 米菈: 'mira',
@@ -63,7 +63,7 @@ export const portraitOf = (code: string, expr = 'neutral'): string | undefined =
 /** 劇本裡的說話者 → 立繪代號。用通用小人登場的人一定要查名字，免得兩個人共用一張臉 */
 export const faceOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => { if (/-(blank|restored)$/.test(speaker)) return speaker; /* 失名者用自己戰鬥前後的圖 */ const name = cast?.[speaker]; return name ? PEOPLE[name] ?? '' : speaker; };
 
-/** 劇情插圖：assets/scenes/<章節編號>--<節點>.webp。小說頁、閱讀、旁白與台詞都能放，沒有圖就只顯示文字 */
+/** 劇情插圖：assets/scenes/<章節編號>--<節點>.webp。小說頁、閱讀、旁白與臺詞都能放，沒有圖就只顯示文字 */
 /** 分支結尾共用構圖，將來有單獨插圖時優先使用。 */
 const shared: Record<string, string> = {
   'w3-roots-at-the-door--t3': 'w3-roots-at-the-door--h3',

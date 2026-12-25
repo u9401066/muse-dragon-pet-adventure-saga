@@ -336,7 +336,7 @@
     },
     "x8": {
       "type": "narration",
-      "text": "“Go faster?” 她的聲音在發抖。女人空著的那隻手伸過來，直直擋在你面前，要你叫她停。不管要往哪裡走，都得先停下來。",
+      "text": "“Go faster?” 她的聲音在發抖。女人空著的那隻手伸過來，直直擋在你面前，要你叫她停。不管要往哪裡走，都要先停下來。",
       "en": "\"Go faster?\" Her voice was shaking. The woman held up her hand. Stop! You must stop first.",
       "listen": "faster",
       "next": "c04"
@@ -350,7 +350,7 @@
     },
     "d02": {
       "type": "narration",
-      "text": "“Nineteen, twenty, twenty-one…” 女人已經數得嗓子都啞了，可是她數得跟剛才一樣慢，一個也沒有亂。",
+      "text": "“Nineteen, twenty, twenty-one…” 女人已經數得喉嚨都啞了，可是她數得跟剛才一樣慢，一個也沒有亂。",
       "en": "\"Nineteen, twenty, twenty-one.\" The woman was very tired, but she counted as slowly as before.",
       "listen": "tired",
       "next": "d03"

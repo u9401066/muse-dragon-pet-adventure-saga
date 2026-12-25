@@ -167,7 +167,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "漢克坐在鐘底下，低著頭，用一截繩子編成一條細細的辮子。看見你們來了，他趕緊把繩子塞進口袋，可是還有一小段露在外面。",
+      "text": "漢克坐在鐘底下，低著頭，用一截繩子編成一條細細的辮子。看見你們來了，他趕快把繩子塞進口袋，可是還有一小段露在外面。",
       "en": "Hank makes a braid from rope. He sees you. He hides it.",
       "listen": "rope",
       "next": "b02"

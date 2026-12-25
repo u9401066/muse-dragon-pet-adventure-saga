@@ -244,7 +244,7 @@ export const roadTales: readonly { id: string; title: string; region: string; st
   {"id":"s3-pick-a-lie","title":"幫我挑一個謊話","region":"three-lamps","station":"turtle-back-isle","grade":3,"note":"渡船上有個孩子躲在毯子底下。他準備了三個謊話，不知道要用哪一個，請你幫他挑。"},
   {"id":"s3-seat-of-the-river","title":"河的位子","region":"old-riverbed","station":"melon-sandbar","grade":3,"note":"有人出三枚銅幣，請你拔掉一根木牌。木牌插在空空的河床上，寫著：這裡有人坐。"},
   {"id":"s3-second-wagon","title":"寄不到的信","region":"whisperwood","station":"flower-carts","grade":3,"note":"信使為了送一封信，跑了三趟，都找不到人。地址寫著：「白花開的地方，第二輛車。」"},
-  {"id":"s3-stolen-weight","title":"誰偷了我的重量","region":"windcut","station":"persimmon-racks","grade":3,"note":"一百顆柿子送來的時候有二十公斤，曬了幾天，只剩七公斤。商人說，這裡一定有小偷。"},
+  {"id":"s3-stolen-weight","title":"誰偷了我的重量","region":"windcut","station":"persimmon-racks","grade":3,"note":"一百顆柿子送來的時候有二十公斤，晒了幾天，只剩七公斤。商人說，這裡一定有小偷。"},
   {"id":"s3-sweating-wall","title":"會流汗的牆","region":"silver-ridge","station":"thousand-steps","grade":3,"note":"山坡上有一面最漂亮的石牆，一滴水也不漏，還得了第一名。可是它下面的那塊田，卻乾得裂開了。"},
   {"id":"s3-ten-empty-shells","title":"十串空殼","region":"three-lamps","station":"oyster-racks","grade":3,"note":"葛倫花錢買了十串小蚵，打開籃子一看，全部都是空殼。"},
   {"id":"s3-three-wet-steps","title":"溼掉的三步","region":"whisperwood","station":"covered-walk","grade":3,"note":"十年不帶傘的信差，今天把全街的信都弄溼了。他走的路，明明和昨天一樣。"},

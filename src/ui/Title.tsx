@@ -11,7 +11,7 @@ import { Cover, Opening, SHOTS, useArt } from './Opening.tsx';
 /** broken：讀不懂的存檔，原檔保留 */
 export type Slot = { save: SaveData } | { broken: true } | null;
 export const TIMES: readonly (readonly [TimeMode, string])[] = [['standard', '標準'], ['relaxed', '加長'], ['off', '不限時']];
-const KEPT = { cloud: '進度存在你的帳號，換手機也能接著玩', device: '進度存在這台裝置的瀏覽器', none: '這裡無法保存進度，關掉頁面就會重來' };
+const KEPT = { cloud: '進度存在你的帳號，換手機也能接著玩', device: '進度存在這臺裝置的瀏覽器', none: '這裡無法保存進度，關掉頁面就會重來' };
 const day = (iso: string) => new Date(iso).toLocaleDateString('zh-TW', { month: 'long', day: 'numeric' });
 
 export function TimeChoice({ value, onChange }: { value: TimeMode; onChange: (m: TimeMode) => void }) {
@@ -43,7 +43,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
       <Cover />
       <h1 className="book-name"><span>{GAME.name}<small>{GAME.tagline}</small></span></h1>
       <div className="binding">
-        {failed ? <p className="note">這台裝置無法啟動遊戲畫面，請換一個瀏覽器再試。</p>
+        {failed ? <p className="note">這臺裝置無法啟動遊戲畫面，請換一個瀏覽器再試。</p>
           : error ? <><p className="note">暫時讀不到存檔。你的進度沒有消失，請稍後再試。</p><button type="button" className="go" onClick={onRetry}>再試一次</button></>
           : !slots ? <p>正在找你的書…</p>
           : form ? <>

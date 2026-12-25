@@ -93,7 +93,7 @@
     "a06": {
       "type": "line",
       "speaker": "dragon",
-      "text": "石頭給太陽曬了會熱，兩隻手搓一搓也會熱。那爐子到了晚上，沒有人生火，會變冷嗎？",
+      "text": "石頭給太陽晒了會熱，兩隻手搓一搓也會熱。那爐子到了晚上，沒有人生火，會變冷嗎？",
       "en": "The sun is hot. Your hands are warm. But what about at night?",
       "listen": "night",
       "next": "a07"
@@ -137,7 +137,7 @@
           "level": "infer",
           "prompt": "太陽下山很久以後，爐子為什麼還會溫溫的？",
           "choices": [
-            "白天的太陽把它曬得很熱",
+            "白天的太陽把它晒得很熱",
             "有人一直在旁邊搓著它",
             "半夜有人偷偷進去打鐵",
             "灰底下的木炭還慢慢燒著"

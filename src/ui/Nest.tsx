@@ -21,7 +21,7 @@ import { DragonXP, useWas } from './Reward.tsx';
 export const dragonImage = (stage: DragonStage, expr = 'neutral', look = 'silver'): string =>
   LOOK[`${look}-idle`] ?? (dragonActor(stage) === 'dragon' ? portraitOf('dragon', expr) : undefined) ?? ACTOR_ART[dragonActor(stage)]!.poses.idle;
 
-const CALM = ['牠把下巴擱在你的書上。', '牠追著一粒灰塵，撲了個空。', '牠聞了聞你的袖子，打了個噴嚏。', '牠蜷在希爾薇的披風邊，一隻眼睛還看著你。'];
+const CALM = ['牠把下巴靠在你的書上。', '牠追著一粒灰塵，撲了個空。', '牠聞了聞你的袖子，打了個噴嚏。', '牠蜷在希爾薇的披風邊，一隻眼睛還看著你。'];
 const mood = (n: DragonNeeds, asleep: boolean): [string, string] =>
   asleep ? ['neutral', '牠睡著了，尾巴蓋住鼻子。'] : n.hunger < 30 ? ['hungry', '牠聞了聞你的行囊，又坐回去。'] : n.mood < 30 ? ['sad', '牠把頭埋在翅膀底下。'] : ['neutral', CALM[Math.floor(n.bond + n.hunger) % CALM.length]!];
 const NO: Partial<Record<Refusal, string>> = { full: '牠搖搖頭，把星莓推回你手裡。', sleeping: '牠睡得正熟，先別吵牠。', tired: '牠打了個大呵欠，玩不動了。', 'not-tired': '牠睜大眼睛，一點都不睏。' };

@@ -195,7 +195,7 @@
       "object": "rose",
       "talk": [
         "奶奶那兩張食譜，我還是釘在原來的地方。現在我知道，她為什麼兩張都留著。",
-        "我爹到現在還說他在找貓。貓明明就坐在他的腿上。"
+        "我爸爸到現在還說他在找貓。貓明明就坐在他的腿上。"
       ]
     },
     {
@@ -493,7 +493,7 @@
     "b10": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "好啦，是我們家。你們別講出去。那時候每家分到的麵粉都很少，可是我娘每天都舀一點出來，叫我半夜偷偷倒回去。",
+      "text": "好啦，是我們家。你們別講出去。那時候每家分到的麵粉都很少，可是我媽媽每天都舀一點出來，叫我半夜偷偷倒回去。",
       "en": "It was us. Do not tell anyone. My mother took some of our flour. I carried it back.",
       "next": "b11"
     },
@@ -1177,7 +1177,7 @@
     "g02": {
       "type": "line",
       "speaker": "rose",
-      "text": "爹，你這個路過，也路過得太久了吧。",
+      "text": "爸爸，你這個路過，也路過得太久了吧。",
       "en": "Dad, you are walking by very slowly.",
       "next": "g02a"
     },

@@ -19,7 +19,7 @@
 | `type` | 用途 | 欄位 |
 |---|---|---|
 | `narration` | 旁白，一格 40–90 字 | `text`、`en?`、`listen?`、`next` |
-| `line` | 台詞，一格 40 字內，同一人一次最多 4 格 | `speaker`、`expr?`、`text`、`en?`、`listen?`、`next` |
+| `line` | 臺詞，一格 40 字內，同一人一次最多 4 格 | `speaker`、`expr?`、`text`、`en?`、`listen?`、`next` |
 | `tale` | 小說頁：三年級 300–400 字、五年級 600–900 字 | `title`、`text`、`glossary?`、`next` |
 | `passage` | 殘卷與 3–5 題閱讀題 | `title`、`text`、`glossary?`、`questions`、`next` |
 | `battle` | 劇情戰 | `foe`、`next` |
