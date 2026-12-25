@@ -753,7 +753,7 @@
         "Max can swim."
       ],
       "answer": 3,
-      "explanation": "I can swim 是「我會游泳」。not 的縮寫 can't 接在 fly 前面，所以 Max 不會的是飛；牠是龍，不是魚。",
+      "explanation": "I can swim 是「我會游泳」。can't 是 can not 的縮寫，後面接的是 fly，所以 Max 不會的是飛；牠是龍，不是魚。",
       "difficulty": 2,
       "status": "published",
       "author": "claude",

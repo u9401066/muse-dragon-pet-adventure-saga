@@ -10,7 +10,7 @@ const list = (names: readonly string[]): string => names.join('、');
 
 // ── 認字 ─────────────────────────────
 
-const COLORS = WORDS3.filter((w) => w.theme === 'color'), SIZES = WORDS3.filter((w) => ['big', 'small', 'new', 'old', 'clean', 'dirty'].includes(w.en)), THINGS = COUNT3.filter((n) => /[個本枝把頂件輛張]/.test(n.m) && !['boy', 'girl', 'baby'].includes(n.en));
+const COLORS = WORDS3.filter((w) => w.theme === 'color'), SIZES = WORDS3.filter((w) => ['big', 'small', 'new', 'old', 'clean', 'dirty'].includes(w.en)), THINGS = COUNT3.filter((n) => /[個本枝把頂件輛張]/.test(n.m) && !['boy', 'girl', 'baby', 'hamburger', 'sandwich'].includes(n.en));
 /** 形容詞加名詞 */
 const describe: Make = (r) => {
   const pool = r.of([COLORS, SIZES]), a = r.of(pool), n = r.of(THINGS), b = other(r, pool, a), m = other(r, THINGS.filter((x) => x.en !== n.en && !['desk', 'table'].includes(x.en)));
@@ -37,7 +37,7 @@ const misread = (w: string): string[] => [...w].flatMap((c, i) => 'bdpqnumwil'.i
 const SHORT: Record<string, string> = {
   a: 'cat=貓,bag=袋子,hat=帽子,map=地圖,cap=鴨舌帽,bat=蝙蝠,fan=電風扇,dad=爸爸,man=男人,bad=壞的,van=廂型車,ham=火腿,sad=難過的,jam=果醬',
   e: 'bed=床,pen=原子筆,ten=十,red=紅色,leg=腿,net=網子,hen=母雞,pet=寵物,wet=溼的,web=蜘蛛網,jet=噴射機',
-  i: 'pig=豬,six=六,big=大的,sit=坐,pin=別針,lip=嘴唇,dig=挖,hit=打,win=贏,zip=拉鍊,fin=魚鰭',
+  i: 'pig=豬,six=六,big=大的,sit=坐,pin=別針,lip=嘴唇,dig=挖,hit=打,win=贏,zip=拉上拉鍊,fin=魚鰭',
   o: 'hot=熱的,box=箱子,fox=狐狸,top=頂端,pot=鍋子,mop=拖把,hop=單腳跳,job=工作',
   u: 'bus=公車,cup=杯子,sun=太陽,run=跑步,bug=小蟲,nut=堅果,cut=切,mug=馬克杯,hug=擁抱,tub=浴缸,fun=樂趣,gum=口香糖',
 };
@@ -75,7 +75,7 @@ const SHARE = [WORDS3.filter((w) => w.theme === 'animal' && !odd(w.en)), WORDS3.
 const some = (w: Word): string => (w.theme === 'color' ? w.en : plural(w.en));
 
 const PREP: Record<string, string> = { in: '裡面', on: '上面', under: '下面', by: '旁邊' };
-const SPOTS: [string, string, string[]][] = [['box', '箱子', ['in', 'on', 'under', 'by']], ['bag', '袋子', ['in', 'on', 'under', 'by']], ['desk', '書桌', ['on', 'under', 'by', 'in']], ['chair', '椅子', ['on', 'under', 'by']], ['bed', '床', ['on', 'under', 'by']], ['hat', '帽子', ['in', 'on', 'under', 'by']], ['tree', '樹', ['under', 'by']], ['door', '門', ['by']], ['sofa', '沙發', ['on', 'under', 'by']]];
+const SPOTS: [string, string, string[]][] = [['box', '箱子', ['in', 'on', 'under', 'by']], ['bag', '袋子', ['in', 'on', 'under', 'by']], ['desk', '書桌', ['on', 'under', 'by']], ['chair', '椅子', ['on', 'under', 'by']], ['bed', '床', ['on', 'under', 'by']], ['hat', '帽子', ['in', 'on', 'under', 'by']], ['tree', '樹', ['under', 'by']], ['door', '門', ['by']], ['sofa', '沙發', ['on', 'under', 'by']]];
 const SMALL: [string, string][] = [['ball', '球'], ['cat', '貓'], ['key', '鑰匙'], ['pen', '筆'], ['ruler', '尺'], ['doll', '洋娃娃'], ['frog', '青蛙'], ['eraser', '橡皮擦'], ['cup', '杯子'], ['robot', '機器人']];
 const KIN: [string, string][] = [['cat', '貓'], ['dog', '狗'], ['bird', '鳥'], ['rabbit', '兔子'], ['frog', '青蛙'], ['duck', '鴨子'], ['pig', '豬'], ['monkey', '猴子'], ['turtle', '烏龜']];
 
@@ -88,7 +88,7 @@ const ASKS: Ask[] = [
   { id: 'age', about: '年紀', q: () => 'How old are you?', a: (r) => `I'm ${say(r.n(7, 12))} years old.` },
   { id: 'feel', about: '近況', q: (r) => r.of(['How are you?', 'How are you today?']), a: (r) => r.of(["I'm fine, thank you.", "I'm great. Thanks.", "I'm OK. Thank you."]) },
   { id: 'what', about: '東西是什麼', q: (r) => r.of(["What's this?", "What's that?"]), a: (r) => `It's ${an(r.of(HELD).en)}.` },
-  { id: 'color', about: '顏色', q: (r) => `What color is your ${r.of(['bag', 'hat', 'bike', 'cat', 'pen', 'cup'])}?`, a: (r) => `It's ${r.of(COLORS).en}.` },
+  { id: 'color', about: '顏色', q: (r) => `What color is your ${r.of(['bag', 'hat', 'bike', 'pen', 'cup'])}?`, a: (r) => `It's ${r.of(COLORS).en}.` },
   { id: 'who', about: '人是誰', q: () => "Who's he?", a: (r) => `He's my ${r.of(['brother', 'father', 'teacher', 'friend', 'grandfather'])}.` },
   { id: 'count', about: '數量', q: (r) => `How many ${r.of(['pens', 'books', 'cats', 'balls', 'dogs'])} do you have?`, a: (r) => `I have ${say(r.n(2, 12))}.` },
   { id: 'where', about: '位置', q: (r) => `Where's my ${r.of(['ruler', 'bag', 'book', 'hat', 'key', 'cat'])}?`, a: (r) => `It's ${r.of(['on', 'under', 'by'])} the ${r.of(['desk', 'chair', 'bed', 'sofa'])}.` },
@@ -129,7 +129,7 @@ const POLITE: [string, string, string, string, string][] = [
   ['看到妹妹要摸很燙的鍋子', "Don't touch it!", 'Touch it, please.', "Let's eat!", 'Good job!'], ['朋友生病了，希望他快點好', 'Get well soon!', 'Happy birthday!', 'Good job!', "You're welcome."],
   ['想向朋友介紹自己的妹妹', 'This is my sister.', "I'm your sister.", 'Where is my sister?', 'Is this my sister?'], ['東西太重，想請人幫忙', 'Help me, please.', 'Thank you!', "You're welcome.", 'Be quiet, please.'],
   ['晚餐做好了，叫大家來吃', "Let's eat!", 'Good night!', "Don't eat!", 'Sit down and write.'], ['想請同學把窗戶打開', 'Open the window, please.', 'Close the window, please.', 'Open the book, please.', 'Clean the window, please.'],
-  ['覺得風太大，想請同學關窗', 'Close the window, please.', 'Open the window, please.', 'Close the book, please.', 'Clean the window, please.'], ['比賽前替朋友加油', 'Good luck!', 'Good night!', "I'm sorry.", "You're welcome."],
+  ['覺得風太大，想請同學關窗', 'Close the window, please.', 'Open the window, please.', 'Close the book, please.', 'Clean the window, please.'], ['比賽前幫朋友加油', 'Good luck!', 'Good night!', "I'm sorry.", "You're welcome."],
   ['想請老師看看你畫的圖', 'Look at my picture.', 'Listen to me.', 'Close your book.', 'Look at the clock.'], ['想請大家聽你說', 'Listen to me, please.', 'Look at the board, please.', 'Go home, please.', 'Sit down, please.'],
   ['要開始上英語課，請大家打開書', 'Open your books, please.', 'Close your books, please.', 'Open the door, please.', 'Line up, please.'], ['剛睡醒，看見爸爸', 'Good morning!', 'Good night!', 'Good afternoon!', 'Goodbye!'],
 ];
@@ -157,8 +157,8 @@ export const GRADE3: readonly Skill[] = [
     (r) => { const n = r.n(13, 98), k = r.n(0, 1) ? 1 : -1; return draft(r, `數數的時候，${say(n)} 的${k > 0 ? '下' : '前'}一個數是哪一個？`, say(n + k), [n - k, n + k + 10, n + k - 10, n + 10].filter((x) => x > 0 && x < 100).map(say), `${say(n)} 是 ${n}，${k > 0 ? '下' : '前'}一個數是 ${n + k}，也就是 ${say(n + k)}。${n - k} 是另一邊的數。`); },
     (r) => { const d = r.of([2, 5, 10]), a = d === 2 ? r.n(1, 30) * 2 : d === 5 ? r.n(1, 14) * 5 : r.n(1, 6) * 10 + r.n(0, 9), x = a + 3 * d; return draft(r, `找規律：${[0, 1, 2].map((i) => say(a + i * d)).join(', ')}, ___`, say(x), [x + d, x - 1, x + 1, x + 10, x - 10].filter((y) => y > a + 2 * d && y < 100).map(say), `這些數是 ${a}、${a + d}、${a + 2 * d}，每次多 ${d}，下一個是 ${x}，也就是 ${say(x)}。`); },
   ], [
-    (r) => { const [a, b] = names(r.mix, 2), x = r.n(8, 30), y = r.n(3, 19), [en] = r.of(HAVE), t = x + y; return draft(r, `${a} has ${say(x)} ${en}. ${b} has ${say(y)} ${en}. 兩人一共有幾個？`, say(t), [t + 10, t - 10, Math.abs(x - y), t + 1, t - 1].filter((n) => n > 1).map(say), `${say(x)} 是 ${x}，${say(y)} 是 ${y}，${x} + ${y} = ${t}，英文是 ${say(t)}。先把英文換成數字再算。`); },
-    (r) => { const x = r.n(15, 40), y = r.n(3, 12), [en] = r.of(HAVE), [a] = names(r.mix, 1), t = x - y; return draft(r, `${a} has ${say(x)} ${en}. 送給朋友 ${say(y)} 個以後，還剩幾個？`, say(t), [x + y, t + 10, t - 10, t + 1, t - 1].filter((n) => n > 1).map(say), `${say(x)} 是 ${x}，${say(y)} 是 ${y}，${x} − ${y} = ${t}，英文是 ${say(t)}。送出去要用減的。`); },
+    (r) => { const [a, b] = names(r.mix, 2), x = r.n(8, 30), y = r.n(3, 19), [en, m] = r.of(HAVE), t = x + y; return draft(r, `${a} has ${say(x)} ${en}. ${b} has ${say(y)} ${en}. 兩人一共有幾${m}？`, say(t), [t + 10, t - 10, Math.abs(x - y), t + 1, t - 1].filter((n) => n > 1).map(say), `${say(x)} 是 ${x}，${say(y)} 是 ${y}，${x} + ${y} = ${t}，英文是 ${say(t)}。先把英文換成數字再算。`); },
+    (r) => { const x = r.n(15, 40), y = r.n(3, 12), [en, m] = r.of(HAVE), [a] = names(r.mix, 1), t = x - y; return draft(r, `${a} has ${say(x)} ${en}. 送給朋友 ${say(y)} ${m[0]}以後，還剩幾${m}？`, say(t), [x + y, t + 10, t - 10, t + 1, t - 1].filter((n) => n > 1).map(say), `${say(x)} 是 ${x}，${say(y)} 是 ${y}，${x} − ${y} = ${t}，英文是 ${say(t)}。送出去要用減的。`); },
   ])),
   S('letter', 'letters', ['Aa-II-1'], '字母順序', G([
     (r) => { const i = r.n(0, 24); return draft(r, `字母順序裡，${ABC[i]} 的下一個字母是哪一個？`, ABC[i + 1]!, around(i), `順序是 ${ABC.slice(Math.max(0, i - 1), i + 3).join('、')}，${ABC[i]} 的下一個是 ${ABC[i + 1]}。${i > 0 ? `${ABC[i - 1]} 在它的前面。` : '再下一個才是 C。'}`); },
@@ -226,7 +226,7 @@ export const GRADE3: readonly Skill[] = [
   ], [
     (r) => { const n = r.of(COUNT3.filter((x) => x.en !== 'mango')), k = r.n(2, 12), p = plural(n.en), w = n.en, y = /[^aeiou]y$/.test(w), all = [w, `${w}s`, ...(w.endsWith('e') ? [] : [`${w}es`]), `${w}'s`, `a ${w}`].filter((x) => x !== p); return draft(r, `「${k === 2 ? '兩' : k} ${n.m}${n.zh}」是哪一個？`.replace('兩 ', '兩'), `${say(k)} ${p}`, all.slice(0, 3).map((x) => `${say(k)} ${x}`), `${k === 2 ? '兩' : k} ${n.m}超過一${n.m}，要用複數 ${p}${odd(w) ? '，這個字的複數比較特別，要單獨記' : /es$/.test(p) && !/e$/.test(w) ? (y ? '，字尾是子音加 y，把 y 改成 ies' : '，字尾是 s、x、ch、sh 或 o，要加 es') : '，字尾加 s'}。`.replace('兩 ', '兩')); },
   ], [
-    (r) => { const [n, m] = r.mix(COUNT3.filter((x) => !['sheep', 'boy', 'girl', 'baby', 'door', 'star'].includes(x.en))) as [Noun, Noun], k = r.n(2, 9), one = an(n.en), bad = (one.startsWith('an ') ? 'a ' : 'an ') + n.en, say2 = (a: string, b: string) => `I have ${a} and ${say(k)} ${b}.`; return draft(r, `「我有一${n.m}${n.zh}和${k === 2 ? '兩' : ` ${k} `}${m.m}${m.zh}。」英文怎麼說？`, say2(one, plural(m.en)), [say2(bad, plural(m.en)), say2(one, m.en), say2(`${one.split(' ')[0]} ${plural(n.en)}`, m.en)], `一${n.m}用 ${one}，${k === 2 ? '兩' : `${k} `}${m.m}要用複數 ${plural(m.en)}。前後兩個地方都要看。`); },
+    (r) => { const [n, m] = r.mix(COUNT3.filter((x) => !['sheep', 'boy', 'girl', 'baby', 'door', 'star', 'elephant', 'bus', 'tree', 'bear'].includes(x.en))) as [Noun, Noun], k = r.n(2, 9), one = an(n.en), bad = (one.startsWith('an ') ? 'a ' : 'an ') + n.en, say2 = (a: string, b: string) => `I have ${a} and ${say(k)} ${b}.`; return draft(r, `「我有一${n.m}${n.zh}和${k === 2 ? '兩' : ` ${k} `}${m.m}${m.zh}。」英文怎麼說？`, say2(one, plural(m.en)), [say2(bad, plural(m.en)), say2(one, m.en), say2(`${one.split(' ')[0]} ${plural(n.en)}`, m.en)], `一${n.m}用 ${one}，${k === 2 ? '兩' : `${k} `}${m.m}要用複數 ${plural(m.en)}。前後兩個地方都要看。`); },
   ])),
   S('can', 'basics', ['B-II-1'], '會不會：can', G([(r) => {
     const s = r.of(FOLK), [v, zh] = r.of(CAN), yes = r.n(0, 2) > 0, c = yes ? 'can' : "can't";

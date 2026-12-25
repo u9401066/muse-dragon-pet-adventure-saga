@@ -69,6 +69,8 @@ export const heardFileSchema = z.object({
     at: z.string().regex(/^[a-z0-9-]+\/\w+$/),
     en: z.string().min(1),
     zh: z.string().min(1),
+    /** 劇本那一格的中文多說或少說了，直接照這一句英文翻 */
+    own: z.literal(true).optional(),
     /** 考的字：英文、字義；這一句的中文說法和字義不同時，再寫第三欄 */
     w: heardWord,
     /** 三個誘答字，寫法相同；換進句子裡也要通順 */
