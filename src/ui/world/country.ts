@@ -14,13 +14,16 @@ import { landmarkOf, roadFile } from '../road/art.ts';
 import { loadImage } from './figures.ts';
 import { Ground, TILE, type Art } from './land.ts';
 import { LAND_ART } from './land-art.ts';
+import { type Sheet, SHEETS } from './props.ts';
 import { footShade } from './walker.ts';
 
 type Image = Phaser.GameObjects.Image;
 const S = SCALE, widths: Readonly<Record<string, number>> = scaleTable;
 /** 路邊故事的牌子 */
 export interface Tale { region: number; fork: number; title: string; done: boolean }
-interface Fixture { key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate }
+/** 大道旁的痕跡：代號、位置、立牌 */
+export interface Mark { id: string; at: readonly [number, number]; sprite: string }
+interface Fixture { /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate }
 interface Tile { img: Image; growth: Image[] }
 
 let held: Art | null = null;
@@ -63,7 +66,7 @@ export class Country {
   private pending = new Set<Fixture>();
   private gone = false;
 
-  constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1]) {
+  constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1]) {
     this.sight = new Sight(scene, party);
     this.ground = new Ground(realm, art);
     for (const [k, img] of Object.entries(art)) if (!scene.textures.exists(`land-${k}`)) scene.textures.addImage(`land-${k}`, img);
@@ -73,6 +76,7 @@ export class Country {
       this.fixtures.push({ key, url: roadFile(key), x: s.at[0] * S, y: s.at[1] * S - 26, ...(/^r\d-/.test(key) ? { width: 168 } : {}), label: () => { const t = tale(); return t ? `${t.done ? '✓ ' : ''}${t.title}` : ''; } });
     }
     this.pitch();
+    for (const m of marks) { const sheet = SHEETS[m.sprite]; if (sheet) this.fixtures.push({ key: `mark-${m.sprite}`, url: sheet.url, x: m.at[0] * S, y: m.at[1] * S, sheet }); }
     scene.events.once('shutdown', () => this.destroy());
   }
 
@@ -174,7 +178,7 @@ export class Country {
     try {
       if (!scene.textures.exists(id)) { const img = await loadImage(f.url); if (!this.gone && !scene.textures.exists(id)) scene.textures.addImage(id, img); }
       if (this.gone) return;
-      const img = scene.add.image(f.x, f.y, id).setOrigin(0.5, f.resident ? PERSON_FOOT : 0.97).setDepth(f.y), scale = f.resident ? SHEET_SCALE : f.width ? f.width / img.width : objectScale(f.key, img.height), parts: Phaser.GameObjects.GameObject[] = [img];
+      const img = scene.add.image(f.x, f.y, id).setOrigin(0.5, f.sheet ? f.sheet.foot ?? 0.97 : f.resident ? PERSON_FOOT : 0.97).setDepth(f.y), scale = f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? SHEET_SCALE : f.width ? f.width / img.width : objectScale(f.key, img.height), parts: Phaser.GameObjects.GameObject[] = [img];
       img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight)); parts.push(footShade(scene, f.resident ? 24 : img.displayWidth * 0.94).setPosition(f.x, f.y - 4).setDepth(-5));
       const text = f.label?.();
       if (text) parts.push(scene.add.text(f.x, f.y + (f.gate ? -img.displayHeight - 32 : 4), text, { fontFamily: 'Iansui, serif', fontSize: f.main ? '21px' : '15px', color: f.main ? '#3a2817' : '#5b3a1c', stroke: '#f6ebcd', strokeThickness: f.main ? 6 : 4, resolution: Math.max(this.density, scene.cameras.main.zoom) }).setOrigin(0.5, 0).setDepth(90000));

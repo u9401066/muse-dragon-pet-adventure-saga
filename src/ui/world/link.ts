@@ -23,6 +23,8 @@ export interface LinkEvents {
   place: (p: PlaceMark | null) => void;
   /** 走到路邊故事的地標旁 */
   spot: (s: SpotMark | null) => void;
+  /** 走到大道旁的痕跡邊；id 是 kingdom-traces.json 的代號 */
+  mark: (id: string | null) => void;
   travel: (t: Travel) => void;
   /** 大地圖上被地形擋住；ground 是前方的地形代號 */
   blocked: (ground: string) => void;
@@ -46,7 +48,7 @@ export const boots = { pace: 0, sight: 0 };
 /** 希爾薇身上的行裝：立牌的名字（world/props.ts）；圖還沒到時畫面沿用平常的盔甲 */
 export const attire = { suit: 'sylvie' };
 
-const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { guiding: new Set(), near: new Set(), arrive: new Set(), tread: new Set(), place: new Set(), spot: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), lost: new Set(), step: new Set(), hint: new Set(), toll: new Set() };
+const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { guiding: new Set(), near: new Set(), arrive: new Set(), tread: new Set(), place: new Set(), spot: new Set(), mark: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), lost: new Set(), step: new Set(), hint: new Set(), toll: new Set() };
 
 export function on<K extends keyof LinkEvents>(key: K, fn: LinkEvents[K]): () => void {
   handlers[key].add(fn);

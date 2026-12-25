@@ -1,4 +1,5 @@
 /** Smoke：支線接得上地圖，走得完，旗標與證物算得對（docs/story-format.md） */
+import { steady } from '../src/engine/steady.ts';
 import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { itemFileSchema, foeFileSchema, questSchema, storyChapterSchema, zoneSchema, type Quest, type StoryNode } from '../src/content/schema.ts';
@@ -285,4 +286,11 @@ test('smoke：時候沒到的門打不開，前一件事做完就開', () => {
   expect(door()).toBeUndefined();
   p.story['m3-line-46'] = { beat: 9, at: null, ending: 'x', turns: [] };
   expect(door()?.to).toBe(house.door!.to);
+});
+
+test('選項的位置打散：同一題每次一樣，正解不會老是落在同一格', () => {
+  expect(steady('s5-a/c1', 4)).toEqual(steady('s5-a/c1', 4));
+  const spot = [0, 0, 0];
+  for (let i = 0; i < 900; i++) spot[steady(`story-${i}/c01`, 3).indexOf(2)]!++;
+  for (const n of spot) expect(n).toBeGreaterThan(240);
 });

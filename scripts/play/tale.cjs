@@ -7,11 +7,11 @@ const region=K.regions.findIndex(r=>r.id===T.region);globalThis.wrong=0;globalTh
 const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const p=await c.newPage();p.setDefaultTimeout(12000);let n=0,bad=0;const s=()=>p.screenshot({path:`${id}-${String(++n).padStart(2,'0')}.png`});
 p.on('pageerror',e=>{bad++;console.log('ERR',e.stack.slice(0,400))});p.on('console',m=>{if(m.type()==='error'){bad++;console.log('console',m.text().slice(0,300))}});
 const {branches}=await import(R+'assets/maps/expedition/route.ts').catch(()=>({}));
-const x=branches?branches(region)[T.stop-1].x:0;
+const x=branches&&!T.station?branches(region)[T.stop-1].x:0;
 await p.goto(U);await p.waitForTimeout(800);
-const d=J(R+'dev-saves/newbie.json');d.player.grade=T.grade;d.settings.encounters=false;d.progress.story['ch-g0-last-line']={beat:9,at:null,turns:[],ending:'first-page'};d.progress.roads={[T.region]:{x,off:0,max:x,depths:Array(10).fill(0)}};d.player.mapPos={zone:'road/'+T.region,at:[x,0]};d.dragon.lastTick=d.sync.updatedAt=new Date().toISOString();
+const d=J(R+'dev-saves/newbie.json');d.player.grade=T.grade;d.settings.encounters=false;d.progress.story['ch-g0-last-line']={beat:9,at:null,turns:[],ending:'first-page'};d.progress.roads={[T.region]:{x,off:0,max:x,depths:Array(10).fill(0)}};const st=T.station&&J(R+'src/content/maps/kingdom-stations.json').stations.find(s=>s.id===T.station);d.player.mapPos=st?{zone:'kingdom',at:st.at}:{zone:'road/'+T.region,at:[x,0]};d.dragon.lastTick=d.sync.updatedAt=new Date().toISOString();
 await p.goto('about:blank');await p.goto(U);await p.evaluate(d=>localStorage.setItem('dragon-book-1',JSON.stringify(d)),d);await p.reload();await p.locator('.book .go').first().click();await p.waitForTimeout(3500);
-await p.getByRole('button',{name:'走進小路'}).click();await p.locator('.act').waitFor({timeout:40000});await p.waitForTimeout(600);await s();await p.locator('.act').click();await p.waitForTimeout(500);
+const on=p.getByRole('button',{name:'接著走'});if(await on.count())await on.click();if(!T.station)await p.getByRole('button',{name:'走進小路'}).click();await p.locator('.act').waitFor({timeout:40000});await p.waitForTimeout(600);await s();await p.locator('.act').click();await p.waitForTimeout(500);
 let last='',same=0,seen={},end='';
 for(let k=0;k<400;k++){
   const st=await p.evaluate(()=>{const q=x=>document.querySelector(x),T=x=>q(x)?.textContent??'';return{bubble:T('.bubble'),letter:!!q('.letter'),count:T('.count'),ask:T('.ask'),go:T('.sheet .go:not([disabled])'),end:!!q('.ending'),mend:!!q('.mend'),battle:T('.prompt'),act:!!q('.act'),hud:!!q('.hud'),h2:T('.sheet h2'),skills:!!q('.skills .go'),any:[...document.querySelectorAll('button')].map(b=>b.textContent).join('|').slice(0,200)}});

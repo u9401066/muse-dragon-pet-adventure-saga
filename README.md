@@ -63,6 +63,9 @@
 - [docs/items.md](docs/items.md) — 物品、裝備與商店規則
 - [docs/world-map.md](docs/world-map.md) — 大地圖設計與王國全圖
 - [docs/traces.md](docs/traces.md)：做完一件事，世界留下什麼看得見的東西
+- [docs/quest-board.md](docs/quest-board.md)：任務頁怎麼分、支線怎麼管理
+- [docs/practice.md](docs/practice.md)：學科練習選單
+- [docs/trace-art-list.md](docs/trace-art-list.md)：世界的痕跡還要畫的圖
 - [docs/packs.md](docs/packs.md)：分包下載，走到哪一區才下載哪一區
 - [docs/balance.md](docs/balance.md)：戰鬥數值表，`bun run balance` 產生
 - [docs/play-ideas.md](docs/play-ideas.md)：玩法提案，以及挑戰失敗之後怎麼辦

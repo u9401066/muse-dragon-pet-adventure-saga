@@ -577,6 +577,8 @@ export type Trace = z.infer<typeof traceSchema>;
 /** 一個地方四階的樣子，與每件事留下的痕跡 */
 export const traceFileSchema = z.object({
   zone: z.string().min(1),
+  /** kingdom：照全王國主線的進度算階段（長明城），不寫就是這個地方自己的事 */
+  by: z.literal('kingdom').optional(),
   stages: z.array(z.object({ share: z.number().min(0).max(1), text: z.string().min(1).max(80), see: z.array(z.string().min(1)).min(1) })).length(4),
   traces: z.array(traceSchema).min(1),
 }).superRefine((f, ctx) => {
@@ -584,6 +586,14 @@ export const traceFileSchema = z.object({
   const seen = new Set<string>(); for (const t of f.traces) { if (seen.has(t.id)) ctx.addIssue({ code: 'custom', path: ['traces'], message: `痕跡代號重複：${t.id}` }); seen.add(t.id); }
 });
 export type TraceFile = z.infer<typeof traceFileSchema>;
+/** 王國大道旁的痕跡（src/content/maps/kingdom-traces.json）；at 是全圖座標，near 是最近的地名 */
+export const roadTraceSchema = z.object({
+  id: z.string().regex(/^tr-r-[a-z0-9-]+$/), from: z.string().regex(/^done:[a-z0-9-]+$/), ending: z.string().min(1).optional(),
+  kind: z.enum(['prop', 'npc']), sprite: z.string().min(1), name: z.string().min(1).max(10), at: z.tuple([z.number(), z.number()]),
+  near: z.string().min(1), place: z.string().min(1), talk: z.array(z.string().min(1).max(120)).min(1).max(3), art: z.string().regex(/^[a-z0-9-]+：./).nullable().optional(),
+});
+export const roadTraceFileSchema = z.object({ traces: z.array(roadTraceSchema).min(1) });
+export type RoadTrace = z.infer<typeof roadTraceSchema>;
 
 // ── 長路上的路邊故事（docs/long-roads.md）──────────────────────
 

@@ -7,6 +7,9 @@ import { objectsOf } from '../src/engine/map.ts';
 import { freshIn, sawFlags, townOf, viewOf } from '../src/ui/aims.ts';
 import { quests, traceFiles, zones } from '../src/ui/content.ts';
 import '../src/ui/packs-all.ts';
+import { scripts } from '../src/ui/content.ts';
+import { markObject, marksIn, realm, roadTraces } from '../src/ui/realm.ts';
+import { bodyOf, SHEETS } from '../src/ui/world/props.ts';
 import { checkPlaces, loadWorld } from '../scripts/check-quests.ts';
 
 const file = (traces: object[]): TraceFile => traceFileSchema.parse({ zone: 'town', stages: [0, 0.34, 0.67, 1].map((share) => ({ share, text: '一句話', see: ['一件事'] })), traces });
@@ -51,5 +54,18 @@ describe('世界的痕跡', () => {
     expect(checkPlaces({ ...world, quests: [...world.quests] }, 'millstone').problems).toEqual([]);
     for (const f of traceFiles) expect(townOf(zones.find((z) => z.id === f.zone)!, defaultSave().progress)?.stage).toBe(0);
     expect(quests.length).toBeGreaterThan(0);
+  });
+  test('大道旁的痕跡：故事真的存在、圖拿得到、擺在走得到的地方，做完才出現', () => {
+    const boats = new Set(['tr-r-both-wave', 'tr-r-slow-boats', 'tr-r-either-end']); // 停在水上的船
+    expect(new Set(roadTraces.map((t) => t.id)).size).toBe(roadTraces.length);
+    for (const t of roadTraces) {
+      const id = t.from.slice(5), s = scripts.find((e) => ('questId' in e ? e.questId : 'taleId' in e ? e.taleId : e.chapterId) === id);
+      expect(s, `${t.id} 的 ${t.from}`).toBeDefined();
+      if (t.ending) expect(Object.values(s!.nodes).some((n) => n.type === 'ending' && n.endingId === t.ending), `${t.id} 的結局 ${t.ending}`).toBe(true);
+      expect(SHEETS[bodyOf(markObject(t))], `${t.id} 的圖`).toBeDefined();
+      if (!boats.has(t.id)) expect(realm().dryLand(t.at[0], t.at[1]), `${t.id} 擺在走不到的地方`).toBe(true);
+    }
+    expect(marksIn(progress())).toEqual([]);
+    expect(marksIn(progress('ch-g0-last-line')).length).toBeGreaterThan(0);
   });
 });

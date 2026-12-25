@@ -87,6 +87,15 @@ export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>, w
   return [...(fresh.length + made.length >= 30 ? fresh : all), ...made, ...again];
 };
 
+/** 學科練習的題目從哪裡來 */
+export type Source = 'all' | 'bank' | 'made' | 'lost';
+/** 學科練習：這一科這個年級的題，可再指定單元與來源。每次呼叫，現場出的題都不同 */
+export const practiceQuestions = (subject: Subject, grade: number, unit: string | null, source: Source): Question[] => {
+  const bank = banks.filter((b) => b.subject === subject && b.grade === grade).flatMap((b) => b.questions).filter((q) => q.type === 'choice');
+  const made = source === 'bank' ? [] : source === 'lost' ? lostBatch(subject, grade, 10, Math.random) : madeBatch(subject, grade, 3, Math.random);
+  return [...(source === 'all' || source === 'bank' ? bank : []), ...made].filter((q) => !unit || q.unitId === unit);
+};
+
 /** 讀過的路邊故事，換一個樣子在戰鬥裡回來：和這個對手同科同年級的線索題 */
 export const recalled = (foe: Foe, story: Readonly<Record<string, { ending: string | null }>>): Question[] => recallBatch(KIND_SUBJECT[foe.kind], foe.level, (t) => !!story[t]?.ending, Math.random);
 /** 這一題問的事，孩子在哪一則路邊故事裡讀過；沒讀過就不提 */

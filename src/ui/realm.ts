@@ -1,8 +1,10 @@
 /** 走在王國裡需要的東西：地形、路邊故事，以及舊存檔的位置換算 */
 import shape from '../content/maps/kingdom-shape.json';
 import stationsJson from '../content/maps/kingdom-stations.json';
-import { stationFileSchema } from '../content/schema.ts';
+import marksJson from '../content/maps/kingdom-traces.json';
+import { type RoadTrace, roadTraceSchema, stationFileSchema, type ZoneObject } from '../content/schema.ts';
 import { Realm, type Pt, type Shape } from '../engine/realm.ts';
+import { activeTraces, artOf } from '../engine/trace.ts';
 import type { RoadMark, SaveData } from '../save/types.ts';
 import { kingdom, talesOn, terrain } from './content.ts';
 import { endOf, regionOf, trekOn } from './road/walk.ts';
@@ -14,6 +16,12 @@ export const stations = stationFileSchema.parse(stationsJson).stations;
 let built: Realm | null = null;
 /** 第一次用到時才算，之後共用 */
 export const realm = (): Realm => (built ??= new Realm(kingdom, shape as unknown as Shape, terrain, stations));
+
+/** 大道旁的痕跡：做完的事，走在路上也看得到（docs/traces.md） */
+export const roadTraces: RoadTrace[] = marksJson.traces.map((t) => roadTraceSchema.parse(t));
+export const marksIn = (p: SaveData['progress']): RoadTrace[] => activeTraces({ traces: roadTraces }, p, 0);
+/** 走近時當成一件可以讀的東西 */
+export const markObject = (t: RoadTrace): ZoneObject => ({ id: t.id, kind: t.kind === 'npc' ? 'npc' : 'clue', sprite: artOf(t), name: t.name, at: [0, 0], talk: t.talk });
 
 /** 收下的旅行木章，記在旗標裡 */
 export const stampOf = (id: string) => `stamp:${id}`;
