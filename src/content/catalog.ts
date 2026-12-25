@@ -9,6 +9,10 @@ export const chapters: readonly { id: string; title: string }[] = [
   {"id":"ch-g5-silent-granary","title":"第四十一頁"},
 ];
 export const questZones: readonly { id: string; zone: string }[] = [
+  {"id":"m5-average-sixteen","zone":"silent-granary"},
+  {"id":"m5-count-together","zone":"silent-granary"},
+  {"id":"m5-looks-full","zone":"silent-granary"},
+  {"id":"m5-snowbound","zone":"silent-granary"},
   {"id":"q3-always-east","zone":"crossroads-inn"},
   {"id":"q3-ink-trap","zone":"millstone"},
   {"id":"q3-mill-scale","zone":"millstone"},
