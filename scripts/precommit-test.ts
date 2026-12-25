@@ -37,6 +37,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/ui\/(aims|Tasks|Journal|Practice|content|realm|Changes)|src\/engine\/(quest|steady|made)|data\/curriculum\.json|tests\/(board|practice))/, label: '任務頁與練習', tests: ['./tests/board.smoke.ts', './tests/practice.smoke.ts', './tests/trace.smoke.ts'] },
   { pattern: /^(src\/ui\/(thumb|Stick|panels|Ribbon|Dock|Status|App)|tests\/walk)/, label: '走路介面', tests: ['./tests/walk.smoke.ts'] },
   { pattern: /^(src\/ui\/(FoeBook|StoryPanel)|src\/content\/(story|quests|roads|foes)|tests\/foebook)/, label: '證詞關與圖鑑', tests: ['./tests/foebook.smoke.ts'] },
+  { pattern: /^(assets\/runtime\/capacity|scripts\/art-packs|src\/ui\/(Lineage|useBattle|world\/index))/, label: '圖包與戰鬥貼圖', tests: ['./assets/runtime/capacity/capacity.smoke.ts', './tests/packs.smoke.ts'] },
   { pattern: /^src\/ui\//, label: '畫面', tests: ['./tests/engine.smoke.ts'] },
   { pattern: /^(src\/ui\/(Wayside|realm|world\/country)|src\/engine\/realm|src\/content\/maps\/kingdom|assets\/maps\/wayside\/|tests\/wayside)/, label: '王國大道', tests: ['./tests/wayside.smoke.ts', './tests/realm.smoke.ts'] },
   { pattern: /^src\/ui\/audio/, label: '聲音', tests: ['./tests/audio.smoke.ts'] },

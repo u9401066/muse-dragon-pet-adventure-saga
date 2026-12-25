@@ -67,7 +67,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
     const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !rite(f) && restored.includes(f.foe) ? null : helper.current };
     ready(() => needPacks([bankOf(foe.level), ...(rite(f) ? [bankOf(3), bankOf(5)] : [])]), () => void world!.battle({ foe, scene: f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: dragon.stage, look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
-      .then(() => show({ kind: 'battle', fight: f, start })));
+      .then(started => { if (started) show({ kind: 'battle', fight: f, start }); }));
   };
   /** 走進心石試煉的下一層 */
   const descend = (b: Breath) => { const { layer, won } = trialOf(book.current!.save, b); fight({ foe: heartOf(b).layers[layer]!.foe, object: null, next: null, script: null, heart: { breath: b, layer, won } }); };

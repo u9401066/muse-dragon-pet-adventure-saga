@@ -4,7 +4,8 @@ import { awakened, BREATH, BREATHS, LOOKS, type Breath, type Look } from '../eng
 import { formsOf } from '../engine/hearts.ts';
 import { AIR_AT, AIR_XP, airOf, levelOf, RULES, STAGE_NAME, STAGES } from '../engine/growth.ts';
 import type { Heartstones, SaveData } from '../save/types.ts';
-import { FORM, LOOK } from './art-list.ts';
+import { useForms } from '../../assets/runtime/capacity/useForms.ts';
+import { LOOK } from './art-list.ts';
 import { heartOf } from './content.ts';
 
 const GROUPS: readonly [string, string, (l: Look) => boolean][] = [
@@ -20,6 +21,7 @@ export const costOf = (l: Look, h: Heartstones): Breath[] => (typeof l.needs ===
 export const bornText = (l: Look): string => (typeof l.needs === 'number' ? `本命是牠練得最深的 ${l.needs} 種氣息。` : `本命是${l.needs.map((b) => BREATH[b].name).join('和')}。`);
 
 export function Lineage({ save, onLook, onReshape }: { save: SaveData; onLook?: (look: string) => void; /** 用心石換一種新樣子 */ onReshape?: (look: string, hearts: Breath[]) => void }) {
+  const forms = useForms();
   const { dragon } = save, now = STAGES.indexOf(dragon.stage), have = awakened(save), open = new Set(formsOf(save).map((l) => l.id));
   const missing = (l: Look): string => {
     const out = STAGES.indexOf(l.from) > now ? [`先長成${STAGE_NAME[l.from]}`] : [];
@@ -32,7 +34,7 @@ export function Lineage({ save, onLook, onReshape }: { save: SaveData; onLook?: 
   const card = (l: Look) => {
     const got = open.has(l.id), drawn = l.id === 'silver' || grown(dragon.stage) || !!LOOK[`${l.id}-idle`], on = dragon.look === l.id;
     return <li key={l.id} className={got ? 'got' : ''}>
-      <img src={FORM[l.id === 'silver' ? `stage-${dragon.stage}` : l.id]} alt="" loading="lazy" />
+      <img src={forms[l.id === 'silver' ? `stage-${dragon.stage}` : l.id]} alt="" loading="lazy" />
       <b>{l.name}龍</b>
       <span className="need-air">{typeof l.needs === 'number' ? (l.needs ? `任意 ${l.needs} 種` : '本來的樣子') : l.needs.map((b) => <i key={b} style={{ color: BREATH[b].color }}>{BREATH[b].name}</i>)}</span>
       {!got ? (missing(l) || !drawn || !onReshape ? <small>{missing(l) || (drawn ? '心石齊了' : '心石齊了，畫師還在描繪')}</small> : <button type="button" className="quiet" onClick={() => onReshape(l.id, costOf(l, dragon.hearts))}>用 {costOf(l, dragon.hearts).length} 顆心石換上</button>) : on ? <small>現在的樣子</small> : !drawn ? <small>已經換過，畫師還在描繪</small> : onLook ? <button type="button" className="quiet" onClick={() => onLook(l.id)}>換上</button> : <small>可以換上</small>}
@@ -41,7 +43,7 @@ export function Lineage({ save, onLook, onReshape }: { save: SaveData; onLook?: 
   return <div className="lineage">
     <h3>長大的路</h3>
     <ol className="stages">{STAGES.map((s, i) => { const r = RULES[s]; return <li key={s} className={i <= now ? 'got' : ''} aria-current={i === now ? 'step' : undefined}>
-      <img src={FORM[`stage-${s}`]} alt="" /><div><b>{STAGE_NAME[s]}{i === now && <em>現在</em>}</b>
+      <img src={forms[`stage-${s}`]} alt="" /><div><b>{STAGE_NAME[s]}{i === now && <em>現在</em>}</b>
         <span>{r ? [`${r.level} 級`, r.hearts > 1 ? `${r.hearts} 種氣息練到 ${r.air} 級` : `1 種氣息練到 ${r.air} 級`, r.hearts > 1 ? `那 ${r.hearts} 種心石各 1 顆` : '那種心石 1 顆', r.lights ? `點亮 ${r.lights} 座燈塔` : '', r.bond ? `親密 ${r.bond}` : ''].filter(Boolean).join('・') : s === 'egg' ? '等著有人聽見牠' : '破殼而出'}</span></div></li>; })}</ol>
     <p className="soft">牠現在 {levelOf(dragon.xp)} 級。{have.length ? `已經記住${have.map((b) => BREATH[b].name).join('、')}。` : '還沒有記住任何一種氣息。'}</p>
     <h3>五種氣息</h3>

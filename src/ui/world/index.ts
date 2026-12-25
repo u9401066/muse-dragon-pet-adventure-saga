@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import { BattleScene, type BattleInit } from './BattleScene.ts';
 import { dataUri, FIGURES, FOE_ART, loadImage } from './figures.ts';
 import { ICON, LIFE } from '../art-list.ts';
-import { ACTOR_ART, FOES, SCENES, lookTextures } from '../battle-art.ts';
+import { BattleImages } from '../../../assets/runtime/capacity/battle.ts';
 import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
 import { attire, emit } from './link.ts';
 import { partySheets, SHEETS, suitSheets, zoneSheets } from './props.ts';
@@ -12,6 +12,7 @@ import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
 type Rest<T> = Omit<T, 'dpr' | 'still'>;
 
 export class World {
+  private readonly battleImages = new BattleImages();
   /** 戰鬥前所在的場景，結束後回到原地 */
   private place: 'kingdom' | 'zone' | null = 'kingdom';
   private constructor(private game: Phaser.Game, private dpr: number, private still: boolean) {}
@@ -67,6 +68,7 @@ export class World {
   get battleScene(): BattleScene { return this.game.scene.getScene('battle') as BattleScene; }
 
   private only(key: 'kingdom' | 'zone', data: object): void {
+    this.battleImages.cancel();
     this.place = key;
     for (const k of ['kingdom', 'zone', 'battle']) if (k !== key) this.game.scene.stop(k);
     this.game.scene.start(key, { ...data, dpr: this.dpr, still: this.still });
@@ -74,24 +76,14 @@ export class World {
   kingdom(data: Rest<KingdomInit>): void { this.only('kingdom', data); }
   zone(data: Rest<ZoneInit>): void { this.only('zone', data); }
   /** 走長路時地圖收起來；長路有自己的畫布（src/ui/road/） */
-  rest(): void { this.place = null; for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); }
+  rest(): void { this.battleImages.cancel(); this.place = null; for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); }
   /** 戰鬥時地圖只是睡著，結束後回到原地 */
-  async battle(data: Rest<BattleInit>): Promise<void> {
-    // 大圖到開戰時才載入，不拖慢開場
-    const id = data.foe.id, want: [string, string | undefined][] = [
-      [`scene-${data.scene}`, SCENES[data.scene]],
-      ...lookTextures(data.stage, data.look),
-      ...Object.entries(ACTOR_ART).flatMap(([who, a]) => Object.entries(a.poses).map(([pose, url]): [string, string] => [`actor-${who}-${pose}`, url])),
-      ...Object.entries(FOES[id] ?? {}).map(([pose, url]): [string, string] => [`art-${id}-${pose}`, url]),
-    ];
-    await Promise.all(want.map(async ([key, url]) => {
-      if (!url || this.game.textures.exists(key)) return;
-      // 讀不到就沿用墨線小人，不中斷遊戲
-      const img = await loadImage(url).catch(() => null);
-      if (img && !this.game.textures.exists(key)) this.game.textures.addImage(key, img);
-    }));
+  async battle(data: Rest<BattleInit>): Promise<boolean> {
+    const ready = await this.battleImages.prepare(data, this.game.textures, loadImage, !this.game.scene.isActive('battle'));
+    if (!ready) return false;
     if (this.place) this.game.scene.sleep(this.place);
     this.game.scene.start('battle', { ...data, dpr: this.dpr, still: this.still });
+    return true;
   }
-  endBattle(): void { this.game.scene.stop('battle'); if (this.place) this.game.scene.wake(this.place); }
+  endBattle(): void { this.battleImages.cancel(); this.game.scene.stop('battle'); if (this.place) this.game.scene.wake(this.place); }
 }
