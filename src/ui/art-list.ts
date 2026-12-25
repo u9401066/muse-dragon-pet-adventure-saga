@@ -890,6 +890,16 @@ import scene325 from '../../assets/scenes/w3-red-rope-in-fog--b06.webp';
 import scene326 from '../../assets/scenes/w3-red-rope-in-fog--b14.webp';
 import scene327 from '../../assets/scenes/w3-uphill-water--b03.webp';
 import scene328 from '../../assets/scenes/w3-uphill-water--e02.webp';
+import scene329 from '../../assets/scenes/w5-both-shorter--a02.webp';
+import scene330 from '../../assets/scenes/w5-both-shorter--f03.webp';
+import scene331 from '../../assets/scenes/w5-empty-fold--a01.webp';
+import scene332 from '../../assets/scenes/w5-empty-fold--f05.webp';
+import scene333 from '../../assets/scenes/w5-shells-on-the-ridge--b06.webp';
+import scene334 from '../../assets/scenes/w5-shells-on-the-ridge--h01.webp';
+import scene335 from '../../assets/scenes/w5-three-names-one-peak--a03.webp';
+import scene336 from '../../assets/scenes/w5-three-names-one-peak--f02.webp';
+import scene337 from '../../assets/scenes/w5-tracks-going-in--a02.webp';
+import scene338 from '../../assets/scenes/w5-tracks-going-in--d03.webp';
 import npc0 from '../../assets/map/npc-aaron-back.webp';
 import npc1 from '../../assets/map/npc-aaron-side.webp';
 import npc2 from '../../assets/map/npc-aaron.webp';
@@ -2335,6 +2345,16 @@ export const SCENE: Readonly<Record<string, string>> = {
   'w3-red-rope-in-fog--b14': scene326,
   'w3-uphill-water--b03': scene327,
   'w3-uphill-water--e02': scene328,
+  'w5-both-shorter--a02': scene329,
+  'w5-both-shorter--f03': scene330,
+  'w5-empty-fold--a01': scene331,
+  'w5-empty-fold--f05': scene332,
+  'w5-shells-on-the-ridge--b06': scene333,
+  'w5-shells-on-the-ridge--h01': scene334,
+  'w5-three-names-one-peak--a03': scene335,
+  'w5-three-names-one-peak--f02': scene336,
+  'w5-tracks-going-in--a02': scene337,
+  'w5-tracks-going-in--d03': scene338,
 };
 export const NPC: Readonly<Record<string, string>> = {
   'aaron-back': npc0,
