@@ -23,6 +23,8 @@ export class KingdomScene extends Phaser.Scene {
   private daylight!: Outdoors;
   private pace = new Pace();
   private boat!: Phaser.GameObjects.Image;
+  /** 靠近畫面的船沿，蓋住人的腳，看起來才坐在船裡 */
+  private rim!: Phaser.GameObjects.Image;
   private blank!: Blank;
   private shimmer!: Phaser.GameObjects.Graphics;
   private air!: Phaser.GameObjects.Graphics;
@@ -50,6 +52,7 @@ export class KingdomScene extends Phaser.Scene {
     this.shimmer = this.add.graphics().setDepth(-8);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.3).setVisible(false);
+    this.rim = this.add.image(0, 0, 'boat').setVisible(false);
     this.blank = new Blank(this, 'kingdom-blank', W * S, H * S, FOG, 0.62);
     this.blank.image.setDepth(89990);
     // 舊存檔的足跡隔得比較開，讀檔時擦大一點，走過的路才連得起來
@@ -124,8 +127,11 @@ export class KingdomScene extends Phaser.Scene {
     }
     const roll = sea && !still ? Math.sin(time * 0.0022) : 0;
     this.boat.setVisible(sea).setPosition(this.party.x, this.party.y + 16 + roll).setRotation(roll * 0.016).setDepth(this.party.y - 1);
+    const { boat, rim } = this, edge = boat.texture.key.endsWith('front') ? 0.65 : boat.texture.key.endsWith('back') ? 0.73 : boat.texture.key.endsWith('side') ? 0.49 : 1;
+    rim.setVisible(sea && edge < 1).setTexture(boat.texture.key).setOrigin(boat.originX, boat.originY).setPosition(boat.x, boat.y).setScale(boat.scaleX).setFlipX(boat.flipX).setRotation(boat.rotation).setDepth(this.party.y + 2);
+    rim.setCrop(0, boat.height * edge, boat.width, boat.height * (1 - edge));
     this.party.dragon.setAlpha(sea ? 0 : 1); this.party.guide.setAlpha(sea ? 0 : 1);
-    this.country.update(time, this.party.x);
+    this.country.update(time, this.party);
     this.blank.wipe(this.party.x, this.party.y, 11 * S * (1 + boots.sight));
     if (!still && !hold.on) this.breathe(time);
     if ((this.tick += dt) < 140) return;

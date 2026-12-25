@@ -8,6 +8,7 @@ import { PER_METER, PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.t
 import { arrange, framing, widthOf, type Gate } from '../../../assets/maps/station-fit/frame.ts';
 import { sizes } from '../../../assets/maps/station-fit/sizes.ts';
 import { setback } from '../../../assets/maps/station-fit/verge.ts';
+import type { Party } from './walker.ts';
 import { BOARD, boardOf } from '../../../assets/maps/wayside/board.ts';
 import scaleTable from '../../../assets/maps/stations/prop-widths.ts';
 import { NPC, STATION } from '../art-list.ts';
@@ -56,6 +57,16 @@ function roomyWithoutRoad(realm: Realm, x: number, y: number, w: number, h: numb
     if (realm.verge((x + dx * w) / S, (y + dy * h) / S, 2) < .21) return false;
   }
   return true;
+}
+
+/** 名字的上緣：地標寫在屋頂上方，路口故事寫在圖的下緣 */
+const nameTop = (f: Fixture, img: Phaser.GameObjects.Image): number => f.y + (f.gate ? -img.displayHeight - 32 : 4);
+/** 立牌的圖框大多透明，照看得見的身形算：[半寬, 身高]。margin 讓名字不會在邊緣來回跳 */
+const BODY = { hero: [12, 46], guide: [15, 53], dragon: [26, 49], juvenile: [58, 104] } as const;
+function covers({ hero, guide, dragon }: Party, name: Phaser.GameObjects.Text, top: number, margin: number): boolean {
+  const hit = (who: Phaser.GameObjects.Image, [half, tall]: readonly [number, number]) => who.visible && who.alpha > 0.1 && Math.abs(name.x - who.x) < name.displayWidth / 2 + half + margin
+    && who.y + 3 + margin > top && who.y - tall - margin < top + name.displayHeight;
+  return hit(hero, BODY.hero) || hit(guide, BODY.guide) || hit(dragon, dragon.texture.key.startsWith('juvenile') ? BODY.juvenile : BODY.dragon);
 }
 
 export class Country {
@@ -185,12 +196,13 @@ export class Country {
       const img = scene.add.image(f.x, f.y, id).setOrigin(0.5, f.sheet ? f.sheet.foot ?? 0.97 : f.resident || f.tall ? PERSON_FOOT : 0.97).setDepth(f.y), scale = f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? SHEET_SCALE : f.tall !== undefined ? (f.tall ?? BOARD) * PER_METER / img.height : f.width ? f.width / img.width : objectScale(f.key, img.height), parts: Phaser.GameObjects.GameObject[] = [img];
       img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight)); parts.push(footShade(scene, f.resident ? 24 : img.displayWidth * 0.94).setPosition(f.x, f.y - 4).setDepth(-5));
       const text = f.label?.();
-      if (text) parts.push(scene.add.text(f.x, f.y + (f.gate ? -img.displayHeight - 32 : 4), text, { fontFamily: 'Iansui, serif', fontSize: f.main ? '21px' : '15px', color: f.main ? '#3a2817' : '#5b3a1c', stroke: '#f6ebcd', strokeThickness: f.main ? 6 : 4, resolution: Math.max(this.density, scene.cameras.main.zoom) }).setOrigin(0.5, 0).setDepth(90000));
+      if (text) parts.push(scene.add.text(f.x, nameTop(f, img), text, { fontFamily: 'Iansui, serif', fontSize: f.main ? '21px' : '15px', color: f.main ? '#3a2817' : '#5b3a1c', stroke: '#f6ebcd', strokeThickness: f.main ? 6 : 4, resolution: Math.max(this.density, scene.cameras.main.zoom) }).setOrigin(0.5, 0).setDepth(90000));
       this.built.set(f, { parts, img });
     } catch (e) { console.warn('地標稍後再畫', f.key, e); } finally { setTimeout(() => this.pending.delete(f), this.built.has(f) ? 0 : 5000); }
   }
   /** 樹梢隨風輕擺；遮擋只淡化在人物輪廓內 */
-  update(time: number, x: number): void {
+  update(time: number, party: Party): void {
+    const { x } = party;
     // 地標露出一角時，名字貼著畫面邊緣，不會被切掉
     const view = this.scene.cameras.main.worldView;
     for (const [f, { parts }] of this.built) for (const t of parts) if (f.main && t.type === 'Text') {
@@ -199,6 +211,11 @@ export class Country {
       name.setScale(Math.max(1, 0.75 / (zoom / this.density)));
       const half = name.displayWidth / 2 + 10;
       if (Math.abs(f.x - x) < view.width) name.x = Math.max(view.x + half, Math.min(view.right - half, f.x));
+    }
+    // 走到跟前時名字讓開，不蓋在人和龍身上：路口故事移到圖的上緣，地標往上挪
+    for (const [f, { parts, img }] of this.built) for (const t of parts) if (t.type === 'Text' && Math.abs(f.y - party.y) < 700) {
+      const name = t as Phaser.GameObjects.Text, home = nameTop(f, img);
+      name.y = !covers(party, name, home, name.y === home ? 0 : 6) ? home : f.gate ? home - 96 : f.y - img.displayHeight - name.displayHeight;
     }
     for (const t of this.tiles.values()) for (const g of t.growth) {
       if (g.depth < 0) continue;
