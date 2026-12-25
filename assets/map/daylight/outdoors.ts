@@ -1,3 +1,4 @@
+import { StationLayer } from '../../maps/station-life/layer.ts';
 import type Phaser from 'phaser';
 import type { Lights } from '../../../src/ui/world/air.ts';
 import { plate, radiance, SkyPlate } from './sky.ts';
@@ -8,13 +9,14 @@ type Position = { x: number; y: number };
 const relief: Record<string, readonly [number, number][]> = {
   // 以立牌中心為橫軸原點，屋腳往上為正，單位是圖幅的比例。
   'relief-lantern': [[.14,.44]],
-  'relief-castle': [[0,.83]],
-  'relief-millstone': [[-.1,.57]],
+  'relief-castle': [[0,.91],[-.074,.195],[.074,.195]],
+  'relief-millstone': [[-.123,.327],[.448,.345]],
   'relief-crossroads-inn': [[-.1,.29],[.27,.29],[.26,.61]],
 };
 
 /** 遠景與霧仍由地圖自行繪製。色層只佔一個螢幕，任務標記與名牌在上層。 */
 export class Outdoors {
+  private stations?: StationLayer;
   private horizon: Image | undefined;
   private sky = new SkyPlate();
   private frame = plate();
@@ -35,6 +37,7 @@ export class Outdoors {
       for (const [x,y] of lights.windows) this.lamp(x, y, 28);
       for (const [x,y,r] of lights.fires) this.lamp(x, y, r * .54);
     } else {
+      this.stations = new StationLayer(scene, still);
       // 路燈、旅店隨地圖圖塊進出；圖尚未載入時不會有浮在空中的光。
       const seen = (img: Image) => {
         const points = relief[img.texture?.key];
@@ -71,6 +74,7 @@ export class Outdoors {
 
   update(dt: number, party: Position, held: boolean) {
     const hour = sun.step(dt, this.still, held || document.hidden);
+    this.stations?.update(hour, dt, held || document.hidden);
     const cam = this.scene.cameras.main;
     const fresh = this.sky.refresh(hour);
     const { lamps, night, dawn, dusk } = this.sky.light;
@@ -81,7 +85,7 @@ export class Outdoors {
     // 讓隊伍周圍保有原圖對比。鏡頭跟上後，走路也不重畫這張小圖。
     const w = cam.width / cam.zoom, h = cam.height / cam.zoom, view = cam.worldView;
     const x = party.x - view.x, y = party.y - view.y - 19;
-    if (fresh || (night > 0 && (w !== this.last.w || h !== this.last.h ||
+    if (fresh || (night > 0 && (this.stations?.moved(view.x, view.y) || w !== this.last.w || h !== this.last.h ||
         Math.abs(x - this.last.x) > 8 || Math.abs(y - this.last.y) > 8))) {
       this.last = { x, y, w, h };
       const g = this.frame.getContext('2d')!, size = this.frame.width;
@@ -92,7 +96,9 @@ export class Outdoors {
         const glow = g.createRadialGradient(x,y,16,x,y,149);
         glow.addColorStop(0, '#000c'); glow.addColorStop(.53, '#0006'); glow.addColorStop(1, '#0000');
         g.globalCompositeOperation = 'destination-out'; g.fillStyle = glow;
-        g.fillRect(0,0,w,h); g.restore();
+        g.fillRect(0,0,w,h);
+        this.stations?.pools(g, view.x, view.y);
+        g.restore();
       }
       this.texture.refresh();
     }
