@@ -1,3 +1,4 @@
+import { aroundGate } from '../../assets/maps/castle-turn/avenue.ts';
 /**
  * 能走進去的王國：由全圖的同一份地理（kingdom-shape.json）算出河岸、路面、山腳與森林。
  * 單位與全圖座標相同，存檔、任務與經緯度都照用；畫面把一單位放大成 SCALE 像素。
@@ -127,7 +128,7 @@ export class Realm {
     const leave = (pts: readonly Pt[]): Pt[] => { const far = pts.filter((p) => hypot(p[0] - center[0], p[1] - center[1]) > 26); return far[0]![1] < center[1] - 18 && abs(far[0]![0] - center[0]) < 20 ? [center, [center[0] + 11, center[1] + 0.5], [center[0] + 13, center[1] - 12], ...far] : [...pts]; };
     const harbor = k.regions[4]!.stops[0]!.at, glass = k.villages.find((v) => v.id === 'glass-lake')!.at;
     const shoreline: Pt[] = [[harbor[0], harbor[1]], [548, 1120], [503, 1158], [452, 1205], [396, 1236], [340, 1252], [290, 1218], [266, 1180], [258, 1146], [266, 1116], [292, 1096], [glass[0], glass[1]]];
-    const lines = [...shape.roads.map((r, i) => wind(leave(r.pts), i * 2.1 + 1, 1, still)), ...shape.lanes.map((l, i) => wind(l, i * 1.7 + 8, 0.9, still)), wind(shoreline, 4.4, 0.8, still)];
+    const lines = [...shape.roads.map((r, i) => aroundGate(wind(leave(r.pts), i * 2.1 + 1, 1, still), center, r.id)), ...shape.lanes.map((l, i) => wind(l, i * 1.7 + 8, 0.9, still)), wind(shoreline, 4.4, 0.8, still)];
     this.shore = lines.length - 1;
     // 離大道有一段的地方（學徒庭），補一條岔路過去
     const trunk = new Lines(lines);

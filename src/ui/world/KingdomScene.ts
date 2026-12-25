@@ -45,7 +45,7 @@ export class KingdomScene extends Phaser.Scene {
     this.scale.on('resize', fit); this.events.once('shutdown', () => { this.scale.off('resize', fit); this.path = []; emit('guiding', false); });
     this.party = new Party(this, x * S, y * S, 64, still, data.big);
     this.daylight = new Outdoors(this, still, this.party);
-    this.country = new Country(this, realm, data.art, data.tales, still);
+    this.country = new Country(this, realm, data.art, data.tales, still, data.dpr, this.party);
     this.shimmer = this.add.graphics().setDepth(-8);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.3).setVisible(false);
@@ -55,9 +55,18 @@ export class KingdomScene extends Phaser.Scene {
     for (const [a, b] of data.walked) this.blank.wipe(a * S, b * S, 14 * S, true, false);
     this.blank.wipe(x * S, y * S, 11 * S, true);
     emit('guiding', false);
-    cam.startFollow(this.party, true, 0.14, 0.14, 0, 24); cam.centerOn(this.party.x, this.party.y);
-    this.country.stream(this.party.x, this.party.y, cam.width / cam.zoom, cam.height / cam.zoom);
+    cam.startFollow(this.party, true, 0.14, 0.14, 0, 24); this.compose(true);
+    this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);
     this.party.moveTo(this.party.x, this.party.y, 16);
+  }
+
+  private compose(first: boolean) {
+    const cam = this.cameras.main, { dpr } = this.d;
+    const { x, y } = this.party;
+    const { zoom, dx, dy } = this.country.camera(x, y, cam.width / dpr, cam.height / dpr);
+    if (dpr * zoom < cam.zoom - .015) this.tick = 999;
+    cam.setZoom(dpr * zoom).setFollowOffset(dx, dy);
+    if (first) cam.centerOn(x - dx, y - dy);
   }
 
   /** 沿著路走到一個地方；搖桿一推就取消 */
@@ -104,7 +113,7 @@ export class KingdomScene extends Phaser.Scene {
     // 沿路走時若被卡住，就停下來讓孩子自己走
     if (this.path.length && !hold.on && went < v * 0.05) { if ((this.stuck += dt) > 900) { this.stuck = 0; this.halt(); } }
     this.party.moveTo(p.x * S, p.y * S, dt);
-    this.country.update(time, dt, this.party.x, this.party.y);
+    this.compose(false);
     this.daylight.update(delta, this.party, hold.on);
     const ground = realm.ground(p.x, p.y), sea = ground === 'b';
     if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped = 0; emit('step', ground === '=' ? 'stone' : 'grass'); }
@@ -115,12 +124,13 @@ export class KingdomScene extends Phaser.Scene {
     const roll = sea && !still ? Math.sin(time * 0.0022) : 0;
     this.boat.setVisible(sea).setPosition(this.party.x, this.party.y + 16 + roll).setRotation(roll * 0.016).setDepth(this.party.y - 1);
     this.party.dragon.setAlpha(sea ? 0 : 1); this.party.guide.setAlpha(sea ? 0 : 1);
+    this.country.update(time, this.party.x);
     this.blank.wipe(this.party.x, this.party.y, 11 * S * (1 + boots.sight));
     if (!still && !hold.on) this.breathe(time);
     if ((this.tick += dt) < 140) return;
     this.tick = 0;
     const cam = this.cameras.main;
-    this.country.stream(this.party.x, this.party.y, cam.width / cam.zoom, cam.height / cam.zoom);
+    this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);
     this.biome = realm.biomeAt(p.x, p.y, 0.5);
     let found: PlaceMark | null = null, best = 3.6;
     for (const q of this.d.places) { const d = Math.min(Math.hypot(q.at[0] - p.x, q.at[1] - p.y), q.isle ? Math.hypot(q.isle[0] - p.x, q.isle[1] - p.y) : 99); if (d < best) { best = d; found = q; } }

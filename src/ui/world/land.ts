@@ -2,6 +2,7 @@
  * 王國的地面：依真實地形一塊一塊畫出來。筆法沿用 Codex 的長路（assets/maps/expedition/terrain.ts），
  * 五區的色調依位置慢慢交融，沒有接縫。只畫貼著地面的東西；會擋到人的樹石由 scatter 列出，交給場景依前後排好。
  */
+import { court, jetty, type Entrance } from '../../../assets/maps/station-fit/court.ts';
 import { HALF, sample, SCALE, type Lines, type Pt, type Realm } from '../../engine/realm.ts';
 
 import { LOOK, type Look } from './land-art.ts';
@@ -34,6 +35,7 @@ export class Ground {
   private patterns = new Map<string, CanvasPattern>();
   private mask = document.createElement('canvas');
   private layer = document.createElement('canvas');
+  readonly entries: Entrance[] = [];
   constructor(readonly realm: Realm, private art: Art) { this.layer.width = this.layer.height = TILE + PAD * 2; }
 
   /** 林緣疏密：連續的起伏，樹才會成群而不是平均撒開 */
@@ -161,7 +163,6 @@ export class Ground {
     } else if (realm.isLake(cx, cy)) { g.fillStyle = water; rect(); this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#15384e' : '#8fd0c0', 0.3)); this.ripples(g, X, Y); }
 
     // ── 路 ──
-    for (const s of realm.stops) if (abs(s.at[0] - cx) < 12 && abs(s.at[1] - cy) < 12 && realm.isLand(s.at[0], s.at[1])) this.plaza(g, s.at, texture('ground-cobble', '#b9a27c'), wash);
     const land = realm.roads.near(cx, cy, 9) || realm.trails.near(cx, cy, 9);
     if (land && !(wet && !coast)) {
       g.save();
@@ -187,6 +188,10 @@ export class Ground {
       });
       g.restore();
     }
+    for (const entry of this.entries) if (abs(entry.x / S - cx) < 16 && abs(entry.y / S - cy) < 16) court(g, entry, realm);
+    if (land && (realm.isLake(cx, cy) || realm.rivers.near(cx, cy, 10))) this.along(realm.roads, X, Y, 12, (x, y, n, a) => {
+      if (realm.isLake(x / S, y / S)) jetty(g, x, y, n, a);
+    });
     for (const b of realm.bridges) if (abs(b.at[0] - cx) < 9 && abs(b.at[1] - cy) < 9) this.bridge(g, b.at[0] * S, b.at[1] * S, b.angle);
 
     // ── 草與花 ──
@@ -225,14 +230,6 @@ export class Ground {
       const c = this.realm.ground(x / S, y / S); if (c !== '~' && c !== 'b') return;
       g.fillStyle = t(3) < 0.4 ? '#183f4e4c' : '#f0fff758'; g.fillRect(x - 6, y, 1 + t(4) * 12, 0.4 + t(5) * 1.1); if (t(6) > 0.9) g.fillRect(x - 2, y + 3, 1 + 8 * t(7), 0.7);
     });
-  }
-  /** 城鎮前的石板廣場：邊緣一塊塊鬆開，沒入草地 */
-  private plaza(g: Paint, at: Pt, stone: string | CanvasPattern, wash: (x: number, y: number, a: number, b: number, color: string, alpha: number) => void): void {
-    const [x, y] = [at[0] * S, at[1] * S];
-    wash(x, y, 250, 130, '#5c4426', 0.4);
-    g.save(); g.beginPath();
-    for (let i = 0; i <= 60; i++) { const a = (i / 60) * PI * 2, r = 1 + 0.07 * sin(a * 7 + at[0]) + 0.05 * sin(a * 13 + at[1]); g.lineTo(x + cos(a) * 190 * r, y + sin(a) * 84 * r); }
-    g.closePath(); g.fillStyle = stone; g.fill(); g.lineWidth = 5; g.strokeStyle = '#4a37223d'; g.stroke(); g.clip(); wash(x, y - 20, 190, 90, '#ffe9b8', 0.24); g.restore();
   }
   private bridge(g: Paint, x: number, y: number, angle: number): void {
     const long = 2 * (HALF.river * S + 50); let a = angle; while (a > PI / 2) a -= PI; while (a < -PI / 2) a += PI;

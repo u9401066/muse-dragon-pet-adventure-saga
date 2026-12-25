@@ -28,9 +28,10 @@ export function artPacks(): Record<string, string[]> {
     const objects = [...z.objects, ...(z.rooms ?? []).flatMap((r) => r.objects), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])];
     for (const key of zoneSheets([...sceneryKeys(z.id), ...objects.flatMap((o) => [o.sprite, bodyOf(o)]), ...(traceFiles.find((f) => f.zone === z.id)?.traces ?? []).flatMap((x) => (x.sprite ? [settle(artOf(x))] : []))])) where.set(key, (where.get(key) ?? new Set()).add(z.id));
   }
+  const camps = new Map(stations.map(s => ['st-' + s.id, 'stations-' + s.region]));
   const pack = new Map<string, string>();
   for (const [key, s] of Object.entries(SHEETS)) {
-    const file = resolve(s!.url), used = where.get(key), name = party.has(key) ? 'map-party' : used?.size === 1 ? `map-${[...used][0]}` : used ? 'map-common' : 'map-rest';
+    const file = resolve(s!.url), used = where.get(key), name = camps.get(key.replace(/^npc-/, '')) ?? (party.has(key) ? 'map-party' : used?.size === 1 ? `map-${[...used][0]}` : used ? 'map-common' : 'map-rest');
     if (file.startsWith(`${root}/map/`) && !(pack.has(file) && pack.get(file) !== 'map-rest')) pack.set(file, name);
   }
   for (const [file, name] of pack) if (!LAND_FILES.includes(file)) put(name, file);
@@ -40,6 +41,8 @@ export function artPacks(): Record<string, string[]> {
     for (const f of readdirSync(`${root}/${folder}`).sort()) {
       if (!f.endsWith('.webp') || /^(?:sylvie|dragon)(?:-|\.)/.test(f)) continue;
       const id = f.replace(folder === 'portraits' ? /-[^-]+\.webp$/ : /\.webp$/, '');
+      const camp = camps.get(id);
+      if (camp) { put(camp, `${root}/${folder}/${f}`); continue; }
       const used = where.get(`npc-${id === 'boy' ? 'bram' : id}`);
       const group = used?.size === 1 ? [...used][0]! : 'common';
       const file = `${root}/${folder}/${f}`, bytes = statSync(file).size;
@@ -79,8 +82,11 @@ export function artPacks(): Record<string, string[]> {
     batch.bytes += bytes;
     goods.set(item.kind, batch);
   }
-  // 小站的主景跟著大區
-  for (const s of stations) for (const f of [STATION[s.id]].filter((x) => x !== undefined)) put(`stations-${s.region}`, resolve(f));
+  // 同區的主景與物件一起讀取。木章集中一包，打開手札不用取回整個地區。
+  for (const s of stations) for (const suffix of ['', '-a', '-b', '-stamp']) {
+    const file = STATION[s.id + suffix];
+    if (file) put(suffix === '-stamp' ? 'wood-stamps' : 'stations-' + s.region, resolve(file));
+  }
   // 長路：沒有被別的包收走的圖，只有一條路用的跟著那條路，其餘放一包
   const packed = new Set(Object.values(out).flat()), treks = new Map<string, Set<string>>();
   kingdom.regions.forEach((r, i) => { for (const key of roadKeys(i)) { const file = resolve(roadFile(key)); if (!packed.has(file) && !alone.has(file)) treks.set(file, (treks.get(file) ?? new Set()).add(r.id)); } });
