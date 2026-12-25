@@ -21,10 +21,13 @@ export function outlines(grade: number): Outline[] {
   const out: Outline[] = [];
   let chapter = '';
   for (const part of text(`docs/quests-g${grade}.md`).split(/^(?=##+ )/m)) {
-    const head = /^## \d+\. (.+)/.exec(part);
+    const head = /^## (?:\d+\.\s|[一二三四五六七八九]、)(.+)/.exec(part);
     if (head) chapter = head[1]!;
-    const m = /^#### ([MLST])(\S+)〈(.+?)〉/.exec(part), codes = /課綱：([^｜\n]+)/.exec(part);
-    if (m) out.push({ id: m[1]! + m[2]!, title: m[3]!, kind: KIND[m[1]!]!, chapter, codes: codes?.[1]!.trim().split('、') ?? [] });
+    // 兩種寫法：「#### S5-1-1〈…〉」一份一節，或「- **T5-2-1〈…〉**｜…」一份一行
+    for (const item of part.split(/^(?=- \*\*[MLST]\d)/m)) {
+      const m = /^(?:#### |- \*\*)([MLST])(\d\S*?)〈(.+?)〉/.exec(item), codes = /課綱：([^｜\n]+)/.exec(item);
+      if (m) out.push({ id: m[1]! + m[2]!, title: m[3]!, kind: KIND[m[1]!]!, chapter, codes: codes?.[1]!.trim().split('、') ?? [] });
+    }
   }
   return out;
 }
