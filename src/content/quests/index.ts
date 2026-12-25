@@ -18,12 +18,16 @@ import m5UnlitHill from './m5-unlit-hill.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
 import q3BlackGrain from './q3-black-grain.json';
+import q3CheapRope from './q3-cheap-rope.json';
 import q3EightHomes from './q3-eight-homes.json';
 import q3ErrorWall from './q3-error-wall.json';
 import q3FerryGoose from './q3-ferry-goose.json';
 import q3FirstLoaf from './q3-first-loaf.json';
+import q3FiveFifths from './q3-five-fifths.json';
+import q3FourthBell from './q3-fourth-bell.json';
 import q3FourthLeg from './q3-fourth-leg.json';
 import q3HalfBoat from './q3-half-boat.json';
+import q3HalfPoem from './q3-half-poem.json';
 import q3HeldHand from './q3-held-hand.json';
 import q3HighSill from './q3-high-sill.json';
 import q3InkTrap from './q3-ink-trap.json';
@@ -35,8 +39,11 @@ import q3NextBorrower from './q3-next-borrower.json';
 import q3NotFlour from './q3-not-flour.json';
 import q3OiledBoots from './q3-oiled-boots.json';
 import q3OxDayOff from './q3-ox-day-off.json';
+import q3ReedBroom from './q3-reed-broom.json';
+import q3SandCastle from './q3-sand-castle.json';
 import q3SeaOnWhichSide from './q3-sea-on-which-side.json';
 import q3SeventeenthBrush from './q3-seventeenth-brush.json';
+import q3ShellQueue from './q3-shell-queue.json';
 import q3SillGuest from './q3-sill-guest.json';
 import q3SlipSoup from './q3-slip-soup.json';
 import q3TeachingKnots from './q3-teaching-knots.json';
@@ -97,12 +104,16 @@ export const files: readonly unknown[] = [
   q3AhoyDownstream,
   q3AlwaysEast,
   q3BlackGrain,
+  q3CheapRope,
   q3EightHomes,
   q3ErrorWall,
   q3FerryGoose,
   q3FirstLoaf,
+  q3FiveFifths,
+  q3FourthBell,
   q3FourthLeg,
   q3HalfBoat,
+  q3HalfPoem,
   q3HeldHand,
   q3HighSill,
   q3InkTrap,
@@ -114,8 +125,11 @@ export const files: readonly unknown[] = [
   q3NotFlour,
   q3OiledBoots,
   q3OxDayOff,
+  q3ReedBroom,
+  q3SandCastle,
   q3SeaOnWhichSide,
   q3SeventeenthBrush,
+  q3ShellQueue,
   q3SillGuest,
   q3SlipSoup,
   q3TeachingKnots,

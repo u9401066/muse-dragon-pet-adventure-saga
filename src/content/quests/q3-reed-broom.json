@@ -1,0 +1,1228 @@
+{
+  "questId": "q3-reed-broom",
+  "title": "越掃越髒的掃帚",
+  "curriculum": [
+    "自 INb-II-7",
+    "自 INa-II-3"
+  ],
+  "grade": 3,
+  "thread": "greywater",
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "蘇娜",
+  "note": "蘇娜的蘆花掃帚，掃過的地方比原來更髒。她換過別的草，紮到一半，手就停了。為什麼非用蘆花不可？",
+  "needs": [
+    "done:ch-g3-harbor-bowl"
+  ],
+  "cast": {
+    "woman": "蘇娜",
+    "innkeeper": "瑪莎",
+    "girl": "蒂莉"
+  },
+  "remembers": {
+    "name": "蘇娜",
+    "note": "每年新年以前，背著娘紮的蘆花掃帚坐船來賣。門口留一點白，出遠門的人才認得家。"
+  },
+  "beats": [
+    {
+      "object": "broom-suna",
+      "at": "a01",
+      "until": "b01",
+      "objective": "水井北邊的路旁，賣掃帚的女人越掃越髒，去看看她的攤子"
+    },
+    {
+      "object": "martha",
+      "at": "b01",
+      "until": "c01",
+      "objective": "帶著蘆花掃帚走進碼頭邊的旅店，找瑪莎比一比"
+    },
+    {
+      "object": "broom-treant",
+      "at": "c01",
+      "until": "d01",
+      "objective": "跟蘇娜往西走，到西邊出口旁的小河口，找守著蘆花的老樹人"
+    },
+    {
+      "object": "broom-suna",
+      "at": "d01",
+      "objective": "回到蘇娜的掃帚攤，看看那把沙沙響的舊掃帚"
+    }
+  ],
+  "adds": [
+    {
+      "id": "broom-suna",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "蘇娜",
+      "at": [
+        6,
+        9
+      ],
+      "talk": [
+        "蘆花掃帚，一把三枚。……不要一直看地上。",
+        "柄是空心的，塞子是我削的。別問我為什麼，我也想知道。"
+      ]
+    },
+    {
+      "id": "broom-treant",
+      "kind": "npc",
+      "sprite": "old-treant-blank",
+      "name": "守著蘆花的老樹人",
+      "at": [
+        1,
+        10
+      ],
+      "when": "before",
+      "talk": [
+        "一棵沒有葉子的老樹，彎著腰，把一大片白白的蘆花抱在懷裡。你一靠近，牠就抱得更緊。"
+      ]
+    },
+    {
+      "id": "broom-treant-awake",
+      "kind": "npc",
+      "sprite": "old-treant-restored",
+      "name": "看家的老樹人",
+      "at": [
+        1,
+        10
+      ],
+      "when": "after",
+      "talk": [
+        "老樹人閉著眼睛。牠腳邊的硬泥裡，插著一根小木片，上面寫著：「種子都出門了。春天見。」",
+        "牠的兩根大枝垂得低低的。風從中間過去，一點也沒有被擋住。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "broom-suna",
+      "ending": "broom-sign",
+      "talk": [
+        "牌子上寫：「掃不乾淨，保證！」昨天有人來抱怨，說他家的掃得很乾淨。我退他錢，又送他一把。",
+        "退貨簿還在用。現在寫的是，誰家門口的白，等到人了。",
+        "叫我娜娜也可以。最近大家都這樣叫。"
+      ]
+    },
+    {
+      "object": "broom-suna",
+      "ending": "broom-pair",
+      "talk": [
+        "大的掃地，小的等人。小的單買也可以，一枚。",
+        "退貨簿還在用。現在寫的是，誰家門口的白，等到人了。",
+        "叫我娜娜也可以。最近大家都這樣叫。"
+      ]
+    },
+    {
+      "object": "martha",
+      "talk": [
+        "新年那天掃的白，還壓在門檻縫裡。每個客人進門，我都叫他把腳抬高一點。",
+        "漢克現在天天蹲下去看，看那一撮還在不在。從前是誰說越掃越髒的？",
+        "舊掃帚柄我全還給蘇娜了，她要往裡頭補紙。襪子只好晒在椅背上。"
+      ]
+    },
+    {
+      "object": "inn",
+      "talk": [
+        "招牌上畫著一只冒煙的碗。門檻中間被踩得凹下去，凹下去的那條縫裡，壓著一小撮白白的蘆花。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "路邊的木架上插著三排掃帚，頭朝上，又白又軟，遠遠看過去，是一整排老爺爺的鬍子。一個綁灰藍頭巾的女人正在掃攤子前面的地。她掃一下，地上多一層白。再掃一下，又多一層。",
+      "en": "Look at the brooms! They are white and soft. A woman is sweeping. The floor gets dirty!",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她掃得很認真。可是，越掃越髒。",
+      "en": "She works hard. But it gets dirty.",
+      "listen": "dirty",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "小聲一點！客人會聽見。",
+      "en": "Shh! Not so loud.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "已經聽見了。一個男人提著掃帚走過來，頭髮、眉毛、鬍子上全是白絮。他一句話也沒說，把掃帚插回架子上，走了，一路走，一路掉白的。賣掃帚的蘇娜翻開一本簿子，又記了一筆。",
+      "en": "A man comes back with his broom. He is white from head to toe. He gives the broom back.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "sad",
+      "text": "今年才開賣五天。賣出去五把，退回來六把。",
+      "en": "I sold five brooms. Six came back.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "怎麼會多一把？",
+      "en": "Six? Not five?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "有個客人，連前年買的也一起拿來退。",
+      "en": "One man gave back a very old one, too.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "架子最上面橫放著一把掃帚，又黑又短，掛著小牌子：「招牌，不賣。」幼龍伸出爪子碰了一下，柄裡頭沙沙響。「別碰，」蘇娜說，「它老了，骨頭鬆了。」她把簿子推到你面前。",
+      "en": "One broom is very old. It is not for sale. The dragon touches it. Something moves inside.",
+      "listen": "inside",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我自己看了一百遍。你替我看看，我到底哪裡做錯了？",
+      "en": "I read it again and again. What did I do wrong?",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "退貨簿",
+      "text": "我叫蘇娜，賣掃帚。客人怎麼說，我就怎麼寫。\n\n去年冬天，賣出十二把，退回來八把。\n\n【退回來的】\n沙子掃不走，還多了一層白毛。退貨。\n掃完地，我太太問我，家裡是不是養了羊。退貨。\n我打了三天噴嚏。掃帚還妳，噴嚏也還妳。\n貓抱著它睡覺，不肯放開。我只退柄。\n（還有四個人，話太難聽，我用「哼」字代替。哼。哼。哼。哼。）\n\n【沒有退的】\n旅店的瑪莎：真難用。明年再買一把。\n賣魚的布魯諾：越掃越髒。不退。我也不知道為什麼。\n木雕匠埃文：掃不乾淨。我把它掛在門邊，看著很順眼。\n老漁夫的太太：一掃一地白，氣死我了。……你敢拿走試試看。\n\n這四個人，年年罵，年年買。\n\n紮法，寫給自己看：蘆花一大把，麻繩繞七圈。柄要挖空，塞子要塞緊。\n柄為什麼要挖空？不知道。我的手從小就這樣做。",
+      "glossary": [
+        {
+          "word": "退貨",
+          "meaning": "把買來的東西拿回去還，把錢要回來"
+        },
+        {
+          "word": "蘆花",
+          "meaning": "長在水邊的高草，秋天開出白白軟軟的花"
+        },
+        {
+          "word": "紮",
+          "meaning": "用繩子綁成一把"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-reed-broom-p01-1",
+          "level": "retrieve",
+          "prompt": "木雕匠埃文買了掃帚以後，拿它來做什麼？",
+          "choices": [
+            "掛在門邊，看著順眼",
+            "天天掃地，掃得乾淨",
+            "拿去退貨，換一把新的",
+            "送給貓，讓牠抱著睡"
+          ],
+          "answer": 0,
+          "explanation": "埃文說：「掃不乾淨。我把它掛在門邊，看著很順眼。」他沒有退，也沒有再拿它掃地。"
+        },
+        {
+          "id": "q3-reed-broom-p01-2",
+          "level": "infer",
+          "prompt": "有個客人的太太問，家裡是不是養了羊。她為什麼這樣問？",
+          "choices": [
+            "她聽見羊在門外叫",
+            "她看見地上有很多白毛",
+            "她想叫丈夫去買幾隻羊",
+            "她以為掃帚是羊毛做的"
+          ],
+          "answer": 1,
+          "explanation": "前一個客人說，掃完「還多了一層白毛」。這一位也是掃完地才被問的，太太看見滿地的白，才想到羊。"
+        },
+        {
+          "id": "q3-reed-broom-p01-3",
+          "level": "infer",
+          "prompt": "沒有退貨的四個人，有什麼一樣的地方？",
+          "choices": [
+            "都覺得這把掃帚很好掃",
+            "都不知道可以拿來退",
+            "都嫌它不好，還是要留著",
+            "都買了好幾把送給別人"
+          ],
+          "answer": 2,
+          "explanation": "四個人都說它難用、掃不乾淨，可是都沒有退。蘇娜也寫：「這四個人，年年罵，年年買。」"
+        },
+        {
+          "id": "q3-reed-broom-p01-4",
+          "level": "interpret",
+          "prompt": "蘇娜寫下紮法，又寫了一句「不知道」。從這裡看得出什麼？",
+          "choices": [
+            "她怕別人偷學她的手藝",
+            "她覺得挖空的柄不好看",
+            "她做到一半就不想做了",
+            "她的手會做，卻忘了原因"
+          ],
+          "answer": 3,
+          "explanation": "她寫：「柄為什麼要挖空？不知道。我的手從小就這樣做。」做法還在，為什麼要這樣做，她說不出來。"
+        }
+      ],
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "十二把，退了八把……妳沒有想過換一種草嗎？",
+      "en": "Did you try other grass?",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "換過。麥稈紮到一半，我的手就停了，不肯動。",
+      "en": "I tried. But my hands stopped.",
+      "listen": "hands",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "determined",
+      "text": "一定要蘆花，一定要趕在新年以前紮好。別問我為什麼。",
+      "en": "It must be this grass. Do not ask me why.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "為什麼？",
+      "en": "Why?",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "蘇娜瞪著幼龍。幼龍也看著她，等得很有耐心。「……我也想知道。」蘇娜先認輸了。她挑出一把最新的，塞到你手上：「拿去旅店，跟瑪莎的掃帚比一比。要是真的樣樣都輸，再來告訴我。」",
+      "en": "Suna looks at the dragon. She wants to know, too. “Take this new broom to Martha,” she says.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "瑪莎一看見那把掃帚，先往後退一步，又走回來，低頭聞了聞。「怪了，」她說，「每次聞到它，就想起我家鄉的河邊。」她把長桌推到牆邊，騰出一大塊地板。",
+      "en": "Martha smells the broom. “It smells like home,” she says. She moves the long table.",
+      "listen": "home",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "可是在我家，誰敢拿蘆花掃地？我娘會第一個罵人。",
+      "en": "But no one swept with this at home!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "excited",
+      "text": "比武！掃帚比武大會！我當裁判！",
+      "en": "A broom game! I am the judge!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "三位選手靠牆站好：瑪莎掃廚房的麥稈掃帚，漢克刷棧橋的樹枝掃帚，還有蘇娜的蘆花掃帚。蒂莉用炭筆在地上畫了一個圈，端來三只碗，裝著沙子、麵粉和魚鱗。",
+      "en": "Here are three brooms. Here are three bowls. Sand, flour, and fish scales!",
+      "listen": "three",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "prompt": "要比得公平，才知道輸贏是因為掃帚。你要怎麼安排？",
+      "options": [
+        {
+          "text": "希爾薇、蒂莉、瑪莎，一人掃一把",
+          "next": "b06a"
+        },
+        {
+          "text": "讓蘆花掃帚先掃，別的再接著掃",
+          "next": "b06b"
+        },
+        {
+          "text": "三把掃帚各掃一碗，都掃二十下",
+          "next": "b06d"
+        },
+        {
+          "text": "都讓同一個人掃，每次髒得一樣多",
+          "next": "b06c"
+        }
+      ]
+    },
+    "b06a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我的力氣比蒂莉大。贏了，算我的，還是算掃帚的？同一個人掃吧。",
+      "en": "I am stronger than Tilly. One person must do it all.",
+      "next": "b07"
+    },
+    "b06b": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "先掃的要掃一大堆，後掃的只剩一點點，那是欺負人！每次都要一樣多。",
+      "en": "No, no! It must be the same every time.",
+      "next": "b07"
+    },
+    "b06d": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "一把掃沙子，一把掃魚鱗，那怎麼比？每一碗都要三把輪流掃！",
+      "en": "No! Every broom must try every bowl.",
+      "next": "b07"
+    },
+    "b06c": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "excited",
+      "text": "對！每次都倒十匙，每次都掃二十下！",
+      "en": "Yes! It is the same every time!",
+      "listen": "same",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "圈圈畫得離爐子遠遠的，麵粉揚起來，碰到火很危險。掃地的人是希爾薇。她兩手握住掃帚柄，站得筆直。三把掃帚，三種髒東西，一共要掃九回。她的表情，比守城門的時候還要嚴肅。",
+      "en": "Sylvie will sweep. Three brooms, three bowls. She sweeps nine times. She looks very serious.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "掃帚比武大會",
+      "text": "裁判：蒂莉\n掃地：希爾薇爵士\n鞠躬：幼龍\n\n規則：圈圈裡倒十匙髒東西，掃二十下，再看圈圈裡還剩幾匙。剩得越少越厲害。\n\n沙子｜麥稈剩一匙｜樹枝剩三匙｜蘆花剩十二匙\n麵粉｜麥稈剩兩匙｜樹枝剩七匙｜蘆花剩十三匙\n魚鱗｜麥稈剩五匙｜樹枝剩一匙｜蘆花剩十一匙\n\n裁判的話：\n麥稈細細的，一根挨著一根，沙子和麵粉都跑不掉。可是魚鱗又溼又黏，它推不動。\n\n樹枝硬硬的，黏在地上的魚鱗，一刮就起來。可是縫太大了，麵粉從中間溜走。\n\n蘆花軟軟的。掃沙子，沙子沒有動。掃麵粉，麵粉飛起來，落在鞠躬的頭上。掃魚鱗，魚鱗黏住掃帚，我們三個人一起拔。\n\n我只倒了十匙，怎麼會剩下十二匙？我數了兩遍。多出來的那些，又白又輕，一吹就飛。\n\n希爾薇爵士問：「我可以重來一次嗎？」\n不可以。\n\n第三名：蘆花掃帚。（一共有三名。）",
+      "glossary": [
+        {
+          "word": "裁判",
+          "meaning": "比賽的時候，決定誰輸誰贏的人"
+        },
+        {
+          "word": "麥稈",
+          "meaning": "麥子收割以後，剩下的乾草莖"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-reed-broom-p02-1",
+          "level": "retrieve",
+          "prompt": "廚房地上黏了一片魚鱗，用哪一把掃帚最好？",
+          "choices": [
+            "麥稈掃帚",
+            "樹枝掃帚",
+            "蘆花掃帚",
+            "三把都一樣"
+          ],
+          "answer": 1,
+          "explanation": "魚鱗那一列，樹枝只「剩一匙」。蒂莉也寫，黏在地上的魚鱗，樹枝「一刮就起來」。"
+        },
+        {
+          "id": "q3-reed-broom-p02-2",
+          "level": "infer",
+          "prompt": "圈圈裡只倒了十匙，蘆花掃帚掃完，為什麼剩得比十匙多？",
+          "choices": [
+            "蒂莉數錯了，多數了幾匙",
+            "希爾薇偷懶，少掃了幾下",
+            "掃帚自己掉了白絮下來",
+            "幼龍把麵粉又倒了回去"
+          ],
+          "answer": 2,
+          "explanation": "蒂莉「數了兩遍」，沒有數錯。多出來的「又白又輕，一吹就飛」，那是蘆花掃帚自己掉下來的。"
+        },
+        {
+          "id": "q3-reed-broom-p02-3",
+          "level": "infer",
+          "prompt": "麥稈掃帚為什麼掃得走麵粉，樹枝掃帚卻掃不走？",
+          "choices": [
+            "麥稈比較硬，刮得動",
+            "麥稈比較長，掃得遠",
+            "麥稈比較黏，黏得住",
+            "麥稈排得密，縫比較小"
+          ],
+          "answer": 3,
+          "explanation": "麥稈「一根挨著一根」，麵粉跑不掉。樹枝「縫太大了，麵粉從中間溜走」。差別在縫的大小。"
+        },
+        {
+          "id": "q3-reed-broom-p02-4",
+          "level": "interpret",
+          "prompt": "看完九回比武，可以知道什麼？",
+          "choices": [
+            "掃得好不好，要看掃的是什麼",
+            "麥稈掃帚，每一樣都是第一名",
+            "越硬的掃帚，什麼都掃得越好",
+            "多掃幾下，哪一把都會變乾淨"
+          ],
+          "answer": 0,
+          "explanation": "麥稈掃沙子、麵粉最好，掃魚鱗卻輸給樹枝。樹枝掃魚鱗最好，掃麵粉卻剩七匙。同一把掃帚，換了東西，結果就不同。"
+        }
+      ],
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "門口有人咳了一聲。蘇娜站在那裡，頭巾歪到一邊。「攤子我請人看著，」她說，「我坐不住。」她讀完紀錄，把每一個數字又摸了一遍。",
+      "en": "Suna is at the door. She could not wait. She reads the paper.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "一定是妳掃得太用力！不然，就是這塊地板不平！",
+      "en": "You are too strong! Or the floor is bad!",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "希爾薇就改成輕輕地掃。白絮照樣掉。大家再把圈圈畫到門外的石階上去掃。白絮還是照樣掉。蘇娜的手指在圍裙上動來動去，想不出還有誰可以怪。",
+      "en": "Sylvie is gentle now. They try a new floor. The white stuff still falls.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "choice",
+      "prompt": "輕輕掃也掉，換了地方也掉。要知道是不是掃帚自己在掉白絮，該怎麼試？",
+      "options": [
+        {
+          "text": "再用力掃二十下",
+          "next": "b11a"
+        },
+        {
+          "text": "把它舉在黑布上，完全不掃",
+          "next": "b12"
+        },
+        {
+          "text": "換瑪莎來掃一次",
+          "next": "b11b"
+        }
+      ]
+    },
+    "b11a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "用力掃，是掃掉的還是自己掉的，就分不出來了。試一次完全不掃的。",
+      "en": "No. This time, we do not sweep at all.",
+      "next": "b12"
+    },
+    "b11b": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "換誰都一樣是在掃呀。別掃，舉著看看。",
+      "en": "It is still sweeping. Just hold it up.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "瑪莎拿出一條黑圍巾，鋪在桌上。希爾薇把掃帚舉在上面，一動也不動。風從門縫鑽進來，只有一點點。一根白絮鬆開了，又一根，慢慢飄下來，落在黑布上。",
+      "en": "Sylvie holds the broom still. There is a little wind. The white stuff comes down.",
+      "listen": "wind",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "沒有人掃。它們自己要走。",
+      "en": "No one is sweeping. They want to go.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "你把臉湊近黑布。每一根白絮底下，都吊著一粒東西，褐色的，比芝麻還小。瑪莎用針尖輕輕撥了一下，抬起頭來，眼睛睜得好大。",
+      "en": "Look very close. There is something small and brown. It is under the white part.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "surprised",
+      "text": "是種子！一粒種子，撐著一把小傘。",
+      "en": "It is a seed! It has a little umbrella.",
+      "listen": "seed",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "難怪一碰就掉。它長成這樣，就是要讓風帶走的。",
+      "en": "It wants to fly with the wind.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "surprised",
+      "text": "十六年……我賣給大家的，是一大把想飛走的種子？",
+      "en": "All these years, I sold seeds?",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "幼龍忍了好久，終於打了一個噴嚏。黑布上的白絮全飛起來，往壁爐飄過去。瑪莎一把抓起大鍋蓋，擋在爐口前面。希爾薇馬上把掃帚提到門外。",
+      "en": "Achoo! The white stuff flies to the fire. Martha stops it. Sylvie takes the broom outside.",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "determined",
+      "text": "白絮碰到火，一下子就燒起來。這東西不准放在爐子旁邊！",
+      "en": "It burns fast! Keep it away from the fire!",
+      "listen": "fire",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "拿來掃地，它樣樣都輸。可是妳的手，為什麼非用它不可？",
+      "en": "It cannot clean. So why do you use it?",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "narration",
+      "text": "蘇娜低下頭。她的十根手指頭正在膝蓋上繞，一圈，兩圈，三圈，繞到第七圈，用力拉緊。手裡沒有掃帚，也沒有繩子。她自己看著，也覺得奇怪。",
+      "en": "Suna looks at her hands. They move round and round. There is no broom in them.",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "sad",
+      "text": "我不知道。我只知道，再過六天就是新年，我一定得紮好。",
+      "en": "I do not know. But it must be ready for New Year.",
+      "next": "b23"
+    },
+    "b23": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "蘆花快用完了。河口有一大片，可是有棵老樹守著，不讓人割。",
+      "en": "I need more. But an old tree says no.",
+      "next": "b24"
+    },
+    "b24": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "樹會說話？",
+      "en": "The tree can talk?",
+      "next": "b25"
+    },
+    "b25": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "會罵人！牠罵我是「掃雪的」。今年連一片雪也沒有下過！",
+      "en": "It says I sweep snow. But there is no snow!",
+      "listen": "snow",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "出了旅店往西走。前幾天的大風把沙子吹得到處都是，去河口的小路被蓋住了，只看得見一片平平的沙。空中飄過幾根白絮，擦著你的臉過去。",
+      "en": "You walk west. Sand is all over the path. Where is the way?",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "choice",
+      "prompt": "白絮是從蘆花上飛來的。要找到蘆花，該往哪一邊走？",
+      "options": [
+        {
+          "text": "往白絮飛去的那一邊",
+          "next": "c03a"
+        },
+        {
+          "text": "往白絮飛來的那一邊",
+          "next": "c03b"
+        },
+        {
+          "text": "等風停了再決定",
+          "next": "c03c"
+        }
+      ]
+    },
+    "c03a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那是它們要去的地方。要找它們的家，得轉過來，迎著風走。",
+      "en": "No, turn around. Walk into the wind.",
+      "next": "c04"
+    },
+    "c03b": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "迎著風！風先碰到蘆花，才碰到我的鼻子。",
+      "en": "Yes! Walk into the wind!",
+      "next": "c04"
+    },
+    "c03c": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "風停了，就沒有誰替我們指路了。迎著風走吧。",
+      "en": "No, the wind shows us the way.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "迎著風走，白絮越來越多。走了三百步，沙子變成了硬泥路，聞得到水的味道。小河口到了。蘆花長得比漢克還高，一大片全是白的，風一推，就一起彎下腰。",
+      "en": "You walk three hundred steps. Here is the small river. The grass is tall and white.",
+      "listen": "river",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "站在硬的路上，別下泥地。蘆葦的葉子會割手，也別去拉。",
+      "en": "Stay on the path. The leaves can cut you.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "蘆花中間站著一棵老樹，鬍子是青苔做的，半邊樹皮白得沒有一條紋路。牠看見蘇娜背上的掃帚，樹根一下子全從泥裡拔了出來。「又是妳！掃雪的！」",
+      "en": "The old tree sees the broom. “You!” it says. “You sweep the snow!”",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "跟你說過好多次了，那不是雪！",
+      "en": "I told you! It is not snow!",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "「冬天就要有雪。」老樹人張開兩根大枝，把蘆花護在懷裡，「雪蓋著，底下的種子才不會冷。妳把雪掃光了，它們怎麼辦？」牠氣得發抖，卻彎下腰，用最細的樹枝，把一根倒下的蘆葦扶好。",
+      "en": "The tree holds the grass tight. “Snow keeps the seeds warm,” it says. “Go away!”",
+      "listen": "warm",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠沒有要搶。牠在替種子蓋被子。",
+      "en": "It is not bad. It wants to help the seeds.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "牠睡過頭，把春天忘了。蘇娜，退到路上去。補頁人，你來念。",
+      "en": "It forgot spring. Read its name. I will stand by you.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "battle",
+      "foe": "old-treant",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "不會化的雪",
+      "text": "枝頭冒出一點綠。\n\n老樹人低下頭，看著懷裡那一大片白。牠伸出一根細枝，沾了一點，放在自己的掌心。樹有沒有掌心，牠沒有說。\n\n牠等了一會兒。\n\n「沒有化。」牠說。\n\n又等了一會兒。\n\n「雪放在手上會化掉，變成水。這個沒有。」牠把它舉到眼前，舉得好近，兩隻樹洞做的眼睛都擠到中間去了，「底下還有一粒東西。……哎呀。」\n\n「是種子。」幼龍說。\n\n「我認得種子！」老樹人說，「我自己就是。很久以前。」\n\n牠忽然不說話了。那兩根張開的大枝，把風擋得嚴嚴的。外圈的白絮早就飄走了。可是牠懷裡最裡面那一片，風吹不到，還擠在一起，頭都抬不起來。\n\n「我以為我在替它們擋冷。」牠小聲說，「它們是在等風。」\n\n牠把左邊那根枝子放下來，再放下右邊那根，放得比落葉還輕。\n\n風進來了。\n\n那一片蘆花彎下腰，又站起來。熟透的白絮一下子全鬆開，從蘇娜的頭巾上、希爾薇的披風邊、幼龍的鼻子前面飛過去，往港口飛，往海上飛。\n\n「出遠門囉。」老樹人說，「落在哪裡，就在哪裡長。」\n\n蘇娜仰著頭。她的手指又在圍裙前面繞了起來，一圈，一圈，繞得好快。\n\n「出遠門……」她說，「這句話，我聽過。」",
+      "glossary": [
+        {
+          "word": "化掉",
+          "meaning": "冰雪變成水"
+        },
+        {
+          "word": "熟透",
+          "meaning": "長得很成熟，可以離開枝子了"
+        }
+      ],
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "老樹人往旁邊讓開。「花還抱得緊的，妳拿去。快要飛的，留給風。」蘇娜拿出鐮刀，割一把，留兩把。你和幼龍站在路上，替她把布袋的口撐開。",
+      "en": "The tree says yes. Suna cuts some of the grass. She leaves a lot. You hold the bag.",
+      "listen": "bag",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你還要睡嗎？春天還沒有來。",
+      "en": "Will you sleep now? It is not spring yet.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "「睡啊。」老樹人閉上一隻眼睛，「這次我會記得醒。種子都出門了，總要有人看看，它們長得好不好。」另一隻眼睛也閉上了，過了一會兒，又打開一條縫：「掃雪的，明年再來。」",
+      "en": "The tree will sleep now. It will wake up in spring. “Come back next year,” it says.",
+      "listen": "spring",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "surprised",
+      "text": "我想起來了。有人一邊念那句話，一邊往掃帚柄裡塞東西！",
+      "en": "I remember! Someone put something in the broom!",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "招牌的骨頭。沙沙響。",
+      "en": "The old broom! It makes a sound.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "蘇娜把那把又黑又短的招牌取下來，放在膝蓋上。「十六年前，我背著二十把掃帚，坐船來港口賣。賣掉十九把。這一把，有人說別賣，留給我自己。賣完該回家了，我卻……想不起來要回哪裡。」",
+      "en": "Suna takes down the old broom. “I came here to sell brooms,” she says. “Then I forgot my way home.”",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "塞子卡得死緊。希爾薇用布包住它，慢慢地轉。啵。幾片又黃又脆的紙從柄裡滑出來，沙沙，沙沙。蘇娜把它們翻過來，翻過去。「空的。」她的聲音小了下去，「一個字也沒有。」",
+      "en": "Pop! Some old paper comes out. Suna looks at it. “There are no words,” she says.",
+      "listen": "paper",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我聞得到墨。她看不見字，你看得見。",
+      "en": "I can smell the words. You can see them.",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "title": "掃帚柄裡的紙條",
+      "prompt": "紙條捲了太多年，一打開就裂成六片，有些句子從中間斷開。把它拼回去",
+      "cols": 1,
+      "pieces": [
+        "新年這一天，天亮以前，拿蘆花",
+        "紮的新掃帚，從屋子裡往門口掃",
+        "一遍。掉下來的白絮別撿，留",
+        "在門檻外面。出遠門的人走到街",
+        "口，遠遠看見誰家門口落著一點",
+        "白，就認得那是自己的家。"
+      ],
+      "explanation": "「蘆花」接「紮的新掃帚」，「掃」接「一遍」，「留」接「在門檻外面」，「街」接「口」，「一點」接「白」。這張紙說的，是一年只掃一次的掃帚。",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "你念給她聽。念到「留在門檻外面」，蘇娜用手按住嘴巴。念完最後一個字，她低頭看著攤子前面的地。那塊地她掃了一整個早上，白白的一片，沒有人來撿。",
+      "en": "You read it to her. “Sweep to the door on New Year. Leave some white there. Then they can find home.”",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "surprised",
+      "text": "它不是用來掃乾淨的……我還叫大家拿它去掃廚房！",
+      "en": "It is not for cleaning! I told them the wrong thing!",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "大家都罵妳。妳都寫下來了。",
+      "en": "They were angry. You wrote it all down.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "你把紙翻過來。背面還有字，寫得更小，擠得滿滿的。希爾薇湊過來看，搖搖頭。在她眼裡，那一面也是空的。「你念，」她說，「我們聽。」",
+      "en": "You look at the back. There are more words. Sylvie cannot see them. “Read it to us,” she says.",
+      "listen": "back",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "紙條的背面",
+      "text": "娜娜：\n\n這把掃帚掃不乾淨。有人買了來罵妳，妳就笑一笑，跟他說，平常掃地，請用麥稈的。這一把，一年只用一次。\n\n妳小時候問過我，為什麼要用蘆花。\n\n蘆花是河邊最會出遠門的。底下一粒種子，上面一把小傘，風一來就走。落在哪裡，就在哪裡長。\n\n我們渡口的人也一樣。撐船的，嫁人的，學手藝的，一個一個往外走。偏偏家家的門都差不多。有一年新年起大霧，妳爹回來，連走錯三家。在第三家，他還坐下來喝了湯，喝完才說：「這不是我們家的湯匙。」\n\n所以，家裡有人還沒回來的，就在門口留一點白。不必多，一小撮就好，壓在門檻的縫裡，風才吹不走。\n\n那個人今年沒有回來呢？別掃掉。明年新年，再添一點新的。\n\n正面那幾句話，每一把的柄裡都要塞一張。日子久了，人會忘，手比較不會忘。哪一天有誰問起來，就叫他打開看。\n\n娘",
+      "glossary": [
+        {
+          "word": "渡口",
+          "meaning": "河邊讓人上船、下船和過河的地方"
+        },
+        {
+          "word": "門檻",
+          "meaning": "門底下橫著的那一條木頭或石頭"
+        },
+        {
+          "word": "一小撮",
+          "meaning": "用手指頭捏起來的一點點"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-reed-broom-p03-1",
+          "level": "retrieve",
+          "prompt": "照娘說的，這把蘆花掃帚一年用幾次？",
+          "choices": [
+            "每天都用一次",
+            "一年只用一次",
+            "起霧就用一次",
+            "每賣一把用一次"
+          ],
+          "answer": 1,
+          "explanation": "娘寫著：「平常掃地，請用麥稈的。這一把，一年只用一次。」"
+        },
+        {
+          "id": "q3-reed-broom-p03-2",
+          "level": "infer",
+          "prompt": "爹回來那天，為什麼會連走錯三家？",
+          "choices": [
+            "他出門太久，忘了娘的樣子",
+            "他肚子餓，想多喝幾碗湯",
+            "他在找一支不見的湯匙",
+            "霧很大，家家的門又差不多"
+          ],
+          "answer": 3,
+          "explanation": "娘寫著「家家的門都差不多」，那天又「起大霧」，所以他認不出哪一扇是自己家的門。"
+        },
+        {
+          "id": "q3-reed-broom-p03-3",
+          "level": "infer",
+          "prompt": "娘說渡口的人和蘆花「也一樣」。哪裡一樣？",
+          "choices": [
+            "都會離開家，往遠處去",
+            "都長得很高，不怕大風",
+            "都喜歡熱鬧，不愛安靜",
+            "都怕大霧，也常常迷路"
+          ],
+          "answer": 0,
+          "explanation": "蘆花「最會出遠門」，風一來就走。渡口撐船的、嫁人的、學手藝的，也「一個一個往外走」。"
+        },
+        {
+          "id": "q3-reed-broom-p03-4",
+          "level": "interpret",
+          "prompt": "「別掃掉。明年新年，再添一點新的。」這句話是什麼意思？",
+          "choices": [
+            "門口髒了，明年再一起掃",
+            "白絮越多，門口越好看",
+            "人還沒回來，就繼續等他",
+            "明年要多賣幾把新掃帚"
+          ],
+          "answer": 2,
+          "explanation": "前一句問的是「那個人今年沒有回來呢」。白是留給他認門用的，不掃掉，還年年添新的，就是一直在等。"
+        }
+      ],
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "「娜娜。」蘇娜跟著念了一遍，「只有我娘這樣叫我。這一把別賣，留給自己，也是娘說的。她在河邊紮，我背出來賣，年年都來。」那個渡口叫什麼名字，她的嘴巴張開，又合上了。",
+      "en": "“My mother called me Nana,” Suna says. “She made the brooms. I sold them here every year.” But the name of the town is gone.",
+      "listen": "mother",
+      "next": "d08b"
+    },
+    "d08b": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "別的地方紮蘆花，會先把白絮打乾淨。我們的手，偏偏不打。",
+      "en": "Other people take the white part off. We do not.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "choice",
+      "prompt": "退貨簿上，有四個人年年罵、年年買，就是不退。你覺得是為什麼？",
+      "options": [
+        {
+          "text": "他們家的地板特別髒",
+          "next": "d10a"
+        },
+        {
+          "text": "他們不好意思開口退",
+          "next": "d10b"
+        },
+        {
+          "text": "他們也是從那個渡口來的",
+          "next": "d10c"
+        }
+      ]
+    },
+    "d10a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那更要退了！埃文後來連掃都不掃，只掛著看。瑪莎說，這是她家鄉的味道。",
+      "en": "No. Martha said it smells like home.",
+      "next": "d10z"
+    },
+    "d10b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "罵得那麼大聲，哪裡會不好意思？瑪莎說過，這是她家鄉的味道。",
+      "en": "They were not shy! Martha said it smells like home.",
+      "next": "d10z"
+    },
+    "d10c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我也這樣想。名字忘了，還是覺得門邊該有這麼一把。",
+      "en": "I think so, too. They still want this broom at home.",
+      "next": "d10z"
+    },
+    "d10z": {
+      "type": "narration",
+      "text": "說到瑪莎，瑪莎就來了，一手抱著籃子，一手牽著蒂莉。你把紙條的正面和背面，又念了一遍給她們聽。念到「別掃掉」，瑪莎背過身去，用圍裙擦眼睛。",
+      "en": "Here come Martha and Tilly. You read the paper to them. You read the front and the back.",
+      "listen": "front",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "瑪莎把籃子放下來，裡面是十幾根舊掃帚柄。她年年買，用壞了捨不得丟，拿來晒襪子、撐窗子。每一根都有塞子。她一根一根拔開，空的，空的，都是空的。",
+      "en": "Martha has many old brooms. She opens them all. They are empty.",
+      "listen": "empty",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "sad",
+      "text": "這些年，我只記得要挖空，忘了要放什麼。",
+      "en": "I made the hole. But I forgot the paper.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "剩下最後一根，黑得跟招牌差不多。啵。沙沙，沙沙。瑪莎用兩隻手接住一張紙，交給你念。一樣的新年，一樣的白絮，跟招牌裡那張的正面一字不差。這一把，是她剛嫁來三燈港那幾年買的。",
+      "en": "Martha opens the last one. Pop! There is a paper inside. It has the same words.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "gentle",
+      "text": "那幾年，新年一早我都掃門口。漢克說越掃越髒，叫我別掃了。",
+      "en": "I did sweep our door. Hank told me to stop.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "sad",
+      "text": "……我就真的沒有再掃。珂拉在外面走，怎麼認得是哪一家？",
+      "en": "So I stopped. How will Cora find our door?",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "蒂莉早就跑回旅店門口了，大家跟過去看。她抓起一大把白絮，嘩地撒在門外的石階上，退後兩步，兩手插著腰看。風從碼頭那邊過來，石階乾乾淨淨的，什麼也沒留下。",
+      "en": "Tilly puts white on the step. She looks at it. The wind comes. Now there is nothing!",
+      "listen": "step",
+      "next": "d16b"
+    },
+    "d16b": {
+      "type": "choice",
+      "prompt": "白絮一下子就被吹走了。要怎麼樣，才能留到出遠門的人回來？",
+      "options": [
+        {
+          "text": "一次撒三大把，總會剩一點",
+          "next": "d16c"
+        },
+        {
+          "text": "換成麵粉，麵粉比較重",
+          "next": "d16d"
+        },
+        {
+          "text": "捏一小撮，壓進門檻的縫裡",
+          "next": "d16e"
+        }
+      ]
+    },
+    "d16c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "撒三把，就飛走三把。紙上寫一小撮就好，壓在門檻的縫裡。",
+      "en": "The wind will take it all. Put a little here, by the door.",
+      "next": "d16f"
+    },
+    "d16d": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "麵粉一下雨就變成漿糊啦！紙上寫了，壓在門檻的縫裡。",
+      "en": "Flour? No! It will rain. Read the paper again.",
+      "next": "d16f"
+    },
+    "d16e": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "娘就是這樣寫的。風吹不到縫裡面。",
+      "en": "Yes. The wind cannot take it from there.",
+      "next": "d16f"
+    },
+    "d16f": {
+      "type": "narration",
+      "text": "蒂莉趴在地上，用小指頭把白絮一點一點塞進縫裡，再叫幼龍來吹。幼龍先把火閉緊，吹了一口，又吹了一口，吹得眼睛都凸出來了。白絮抖了抖，還在那裡。",
+      "en": "Tilly puts it by the door. The dragon blows and blows. The white stuff does not go.",
+      "listen": "blows",
+      "next": "d16g"
+    },
+    "d16g": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那紙條呢？每一把都要塞一張，誰來寫？",
+      "en": "We need a paper for every broom. Who can write?",
+      "next": "d16h"
+    },
+    "d16h": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "我寫。守衛的字，至少很整齊。",
+      "en": "I can. I write very well.",
+      "listen": "write",
+      "next": "d16i"
+    },
+    "d16i": {
+      "type": "narration",
+      "text": "你念，希爾薇寫，蒂莉捲，幼龍負責不要坐在上面。寫到第十張，蘇娜把紙拿起來，對著光看。「這一張的字，我看得見。」她說。她把它貼在胸口，過了好一會兒才放下。",
+      "en": "Sylvie writes ten papers. Suna takes one. “I can see these words,” she says.",
+      "next": "d16j"
+    },
+    "d16j": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "determined",
+      "text": "還有六天，蘆花有了，紙也有了。要幾把，我紮幾把！",
+      "en": "We have six days. I will make many brooms!",
+      "listen": "six",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "choice",
+      "prompt": "這一次，要怎麼讓買的人知道，它不是用來掃乾淨的？",
+      "options": [
+        {
+          "text": "掛一塊大牌子：「掃不乾淨，保證！」",
+          "next": "x01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "broom-sign"
+            }
+          ]
+        },
+        {
+          "text": "買一把麥稈的，送一把小小的蘆花掃帚",
+          "next": "y01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "broom-pair"
+            }
+          ]
+        }
+      ]
+    },
+    "x01": {
+      "type": "narration",
+      "text": "蒂莉寫牌子，每個字都有手掌那麼大。隔天來了一長排人，都想知道怎麼會有人保證這種事。蘇娜說一遍，就賣一把。去年退貨的那幾個人也來了，低著頭問，掃帚可不可以再拿回去。",
+      "en": "Tilly makes a big sign. “It does not clean!” Many people come. They all want one now.",
+      "listen": "sign",
+      "next": "x02"
+    },
+    "x02": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "smile",
+      "text": "掃不乾淨喔！掃乾淨了，我退錢！",
+      "en": "It does not clean! If it does, I will pay you back!",
+      "next": "x03"
+    },
+    "x03": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "smile",
+      "text": "她喊得比布魯諾還大聲。",
+      "en": "She is very loud now.",
+      "next": "t02"
+    },
+    "y01": {
+      "type": "narration",
+      "text": "瑪莎教蘇娜紮麥稈。這一回，她的手沒有停，因為旁邊就擺著蘆花，紮完一把大的，就能紮一把小的。小的只有手掌長，用紅線繫在大的柄上。去年退貨的那幾個人，也來排隊了。",
+      "en": "Suna makes a big broom. Then she makes a little one. Big for the floor. Little for the door.",
+      "listen": "little",
+      "next": "y02"
+    },
+    "y02": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "excited",
+      "text": "大的給地板，小的給門口！",
+      "en": "Big for the floor! Little for the door!",
+      "next": "y03"
+    },
+    "y03": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "smile",
+      "text": "小的有塞子，裡頭有一張紙，我檢查過三次。",
+      "en": "The little one has a paper inside. I looked three times.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "門口一點白",
+      "text": "新年那天，天還沒有亮，三燈港已經有聲音了。\n\n沙，沙，沙。\n\n瑪莎從靠門的那張凳子開始，一路掃到門口。白絮落了一地。漢克站在旁邊看，這一次，他沒有說越掃越髒。他蹲下去，用拇指把一小撮白絮壓進門檻的縫裡，壓得很緊。\n\n沙，沙。布魯諾掃完門口，又走到路口去看了一看。埃文的掃帚總算從牆上拿下來了。老漁夫的太太一邊掃一邊罵，罵到第三句，忽然坐在門檻上笑。\n\n歐文家裡沒有人出遠門。他也掃了。「先掃起來放著。」他說，「免得有人到了門口，我還不知道。」\n\n蘇娜把攤子前面掃好，就沒有地方可以掃了。她租的是人家的閣樓，樓下那扇門，已經有人替它掃過。\n\n她背起空架子，慢慢走到街口，抬起頭。\n\n天剛剛亮。屋頂是黑的，門也是黑的，一扇一扇都長得差不多。可是每一扇門底下，都有一點白。\n\n一家，兩家，三家。她數到旅店，數不下去了。\n\n旅店的門開了，蒂莉探出頭來。她聽你念過那張紙，從此只肯叫那個名字。\n\n「娜娜！妳站在那裡做什麼？認不得是哪一家嗎？」\n\n蘇娜拿頭巾擦了擦臉。\n\n「認得。」她說，「我認得。」\n\n湯的香味從門裡跑出來，一直跑到街口。",
+      "glossary": [
+        {
+          "word": "閣樓",
+          "meaning": "屋頂底下的小房間"
+        },
+        {
+          "word": "街口",
+          "meaning": "一條街開始的地方"
+        }
+      ],
+      "next": "e01"
+    },
+    "e01": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "旅店門口的白，少了一點。我打了一個噴嚏。",
+      "en": "Sorry! I sneezed at the door.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "拿掃帚來，再掃一次。",
+      "en": "Get the broom. We can do it again.",
+      "listen": "again",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "branch",
+      "if": {
+        "flag": "broom-sign"
+      },
+      "then": "end1",
+      "else": "end2"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "broom-sign",
+      "title": "掃不乾淨，保證",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "broom-pair",
+      "title": "大的掃地，小的等人",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}

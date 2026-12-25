@@ -17,6 +17,8 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   // 第二幕以後的人物；還沒畫好的先用墨線小人與姓名首字（docs/npc-list.md 第 7 節）
   波頓: 'boton', 葛羅: 'garo', 黛恩: 'dayan', 柯提: 'cobbler', 莉芙: 'liv', 貝嬸: 'beth', 葛蕾塔: 'greta', 霍克: 'hawk', 奈德: 'ned', 伯爵夫人: 'goose', 莫里: 'mori', 奧娜: 'ona', 瓦奶奶: 'granny-wa', 諾姆: 'norm', 珊妮: 'sunny', 諾姆的妻子: 'norm-wife', 達克: 'dirk', 昆恩: 'quinn', 艾文: 'evan', 貝琪: 'becky', 柯爾: 'kole', 薇拉: 'vera', 布莉: 'brie', 古妮: 'gunni', 朵拉: 'dora', 杭特: 'hunt', 提爾: 'tir', 歐麗: 'ollie', 古斯: 'gus', 蒂爾達: 'tilda', 妮娜: 'nina', 佩姬: 'peggy', 胡戈: 'hugo', 巴提: 'barty', 巴尼: 'barney', 瑪姬: 'maggie', 歐格: 'ogg', 抄寫士: 'summer-scribe', 提諾: 'tino', 塔莎: 'tasha', 露薏奶奶: 'luyi', 諾雅: 'noya', 尼爾: 'niall', 皮貨商人: 'trader',
   石斗: 'grain-measure-restored', 守風的石像鬼: 'gate-gargoyle-restored', 舉著木板的盔甲: 'hollow-armor-blank', 放下手的盔甲: 'hollow-armor-restored', 請假的稻草騎士: 'straw-guard-restored', 北坡的老樹人: 'old-treant-restored', 石牛: 'stone-ox-restored', 小飛龍: 'parchment-wyvern-restored', 船首像: 'prow-siren-restored',
+  蘇娜: 'suna', 丹尼: 'danny', 妲雅: 'daya', 老漁夫的太太: 'fisher-wife', 丹尼的太太: 'danny-wife', 補網蟹: 'net-crab-restored', 不肯退房的補網蟹: 'net-crab-restored',
+  守著蘆花的老樹人: 'old-treant-restored', 看家的老樹人: 'old-treant-restored',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
 /** 沒有這個表情時，依序改用相近的 */

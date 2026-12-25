@@ -1,0 +1,678 @@
+{
+  "questId": "q3-five-fifths",
+  "title": "五個五分之一",
+  "curriculum": [
+    "數 N-3-9",
+    "社 Bc-II-2"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "瑪莎",
+  "note": "魚派天天切成五份，珂拉那一份放在靠門的碗旁邊。五個早上了，盤子都是空的。誰拿走的？",
+  "needs": [
+    "done:ch-g3-harbor-bowl"
+  ],
+  "cast": {
+    "innkeeper": "瑪莎",
+    "sailor": "漢克",
+    "man": "安諾",
+    "girl": "蒂莉"
+  },
+  "beats": [
+    {
+      "object": "martha",
+      "at": "a01",
+      "until": "b01",
+      "objective": "旅店裡，瑪莎拿著一只空盤子發呆。去問問她怎麼了"
+    },
+    {
+      "object": "inn-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "派屑掉了一路。到旅店的長桌旁邊，跟著派屑找"
+    },
+    {
+      "object": "q35-box",
+      "at": "c01",
+      "until": "d01",
+      "objective": "從旅店大門出去，繞到房子西邊，看看窗台底下的木箱"
+    },
+    {
+      "object": "martha",
+      "at": "d01",
+      "objective": "陪蒂莉回到旅店，把那塊木板拿給瑪莎看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "q35-box",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "窗台底下的木箱",
+      "at": [
+        1,
+        13
+      ],
+      "when": "before",
+      "talk": [
+        "木箱上倒扣著一個籃子，籃子上壓著石頭。有人不想讓貓打開它。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "old-drawing",
+      "talk": [
+        "畫的旁邊多了一行炭筆字，歪歪的：「珂拉的生日：烤派這一天。不對的話，請你自己回來改。」"
+      ]
+    },
+    {
+      "object": "tilly",
+      "talk": [
+        "第三塊派比較小，不是我偷吃的！是盤子小。盤子小，五分之一就跟著小。",
+        "阿姨回來，要過兩次生日。一次是我們選的，一次是真的。所以要烤兩個派。"
+      ]
+    },
+    {
+      "object": "martha",
+      "talk": [
+        "我晚上把門閂好了，才去睡。珂拉要是到了，她會敲門。我聽得見。",
+        "現在切派以前，我先數人頭。人多，一份就小一點。沒有人抱怨過。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "盤子又空了。瑪莎把它拿起來，翻過去看底下，又放回靠門的碗旁邊。她的眼睛有點紅，嘴角卻往上翹。兩樣放在同一張臉上，誰也不肯讓誰。",
+      "en": "The plate is empty again. Martha looks under it. Is she sad? Is she happy?",
+      "listen": "empty",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "不是我。我昨天晚上在睡覺，睡得很認真。",
+      "en": "It was not me! I was asleep.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "沒有人說是你。這盤子裡，本來有一塊魚派。",
+      "en": "No, not you. This plate had fish pie on it.",
+      "listen": "pie",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "我一天烤一個，切成一樣大的五份。我們四個人，吃掉五分之四。",
+      "en": "One pie, five pieces, all the same. We eat four.",
+      "listen": "five",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "還有五分之一是珂拉的。人不在，也要有一份。這是我們家的規矩。",
+      "en": "The last one is for Cora. She is not here. But she gets a piece.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "man",
+      "text": "五個早上了，那一份天天不見。不是我，我吃自己的就飽了。",
+      "en": "Five mornings! Her piece is gone every day. It wasn't me.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "您沒有問問其他人嗎？",
+      "en": "Did you ask everyone?",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "瑪莎看看屋裡，又看看門，把聲音壓得好低。「問過漢克以後，我就不敢再問了。」她從圍裙口袋裡拿出一張摺起來的紙，塞進你手裡。「你先看。別念出聲。」",
+      "en": "I asked Hank, says Martha. Then I stopped. She gives you a paper. Read it.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "派的紀錄",
+      "text": "第一晚。鱈魚派，用大烤盤。切成一樣大的五份，珂拉的那一份，放在她的碗旁邊。早上起來，碗還在，派不見了。\n\n第二晚。銀魚派。又不見了。我問漢克，他說沒有吃。他說話的時候，嘴巴裡有東西。我叫他張開，是蘿蔔。\n\n第三晚。大烤盤借給補網人家了，只好用小的。照樣切成一樣大的五份，每一份都比平常小一圈。珂拉那一份，也照樣放好。又不見了。\n\n第四晚。大烤盤還回來了。我坐在桌邊守著，要看看是誰。守到半夜，我睡著了。醒來的時候，派不見了，我的肩膀上多了一條毯子。\n\n第五晚。我不守了。睡覺以前，我把門閂拉開，又在盤子旁邊多放了一把叉子。\n\n早上，叉子沒有動，盤子是空的。派屑掉了一路。\n\n我心裡想的是誰，我沒有跟別人說。",
+      "glossary": [
+        {
+          "word": "烤盤",
+          "meaning": "烤東西用的盤子"
+        },
+        {
+          "word": "門閂",
+          "meaning": "橫在門後面，把門關緊的木棍"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-five-fifths-p01-1",
+          "level": "retrieve",
+          "prompt": "第三晚的派，為什麼每一份都比較小？",
+          "choices": [
+            "那一晚多了一個客人",
+            "借走了大烤盤，改用小的",
+            "補網人家先吃掉了一塊",
+            "瑪莎把派切成了六份"
+          ],
+          "answer": 1,
+          "explanation": "瑪莎寫：「大烤盤借給補網人家了，只好用小的。照樣切成一樣大的五份，每一份都比平常小一圈。」"
+        },
+        {
+          "id": "q3-five-fifths-p01-2",
+          "level": "infer",
+          "prompt": "從第四晚的毯子，最能看出什麼？",
+          "choices": [
+            "半夜外面突然下了大雪",
+            "拿走派的人自己也很冷",
+            "拿走派的人怕瑪莎著涼",
+            "瑪莎睡前替自己蓋好了"
+          ],
+          "answer": 2,
+          "explanation": "瑪莎坐著睡著了，醒來時「我的肩膀上多了一條毯子」。那個人拿了派，還替她蓋毯子，是關心她的人。"
+        },
+        {
+          "id": "q3-five-fifths-p01-3",
+          "level": "retrieve",
+          "prompt": "到了第五晚，瑪莎做了哪件不一樣的事？",
+          "choices": [
+            "把門閂拉開，多放叉子",
+            "整晚坐在長桌旁邊守著",
+            "改用小烤盤多烤一個派",
+            "叫漢克張開嘴巴給她看"
+          ],
+          "answer": 0,
+          "explanation": "第五晚她寫：「我把門閂拉開，又在盤子旁邊多放了一把叉子。」"
+        },
+        {
+          "id": "q3-five-fifths-p01-4",
+          "level": "interpret",
+          "prompt": "瑪莎沒有說她心裡想的是誰。那個人最可能是誰？",
+          "choices": [
+            "半夜肚子餓的安諾",
+            "想吃魚派的花貓",
+            "借走烤盤的鄰居",
+            "一直沒有到的珂拉"
+          ],
+          "answer": 3,
+          "explanation": "不見的都是珂拉那一份。瑪莎拉開門閂、多放叉子，是在等一個會從門外走進來吃派的人。"
+        }
+      ],
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你覺得是珂拉回來了？",
+      "en": "Do you think it is Cora?",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "瑪莎把盤子擦了一遍，又擦一遍。「她從前晚到了，會自己盛湯，不好意思叫醒大家。」她說，「可是，派吃完了，怎麼不留一句話呢？」",
+      "en": "Cora comes home late, says Martha. She eats alone. But why is there no note?",
+      "listen": "late",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "派屑掉了一路，會告訴我們的。蒂莉呢？",
+      "en": "Look, crumbs! We can follow them. Where is Tilly?",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "man",
+      "text": "一早就跑出去玩了。她這幾天，吃完飯跑得特別快。",
+      "en": "She is outside. She runs out fast every morning.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你趴下來看。派屑一粒一粒，從靠門的盤子排到長桌底下。到了桌子正中間，花貓的尾巴掃過去，全散開了。往左有，往右也有。",
+      "en": "You look under the table. There are crumbs. The cat walks by. Oh no! Now they are everywhere.",
+      "listen": "cat",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "prompt": "派屑散成了三邊。幼龍只有一個鼻子，先去聞哪裡？",
+      "options": [
+        {
+          "text": "鹽桶後面",
+          "next": "b03a"
+        },
+        {
+          "text": "矮床底下",
+          "next": "b03b"
+        },
+        {
+          "text": "壁爐旁邊",
+          "next": "b03c"
+        }
+      ]
+    },
+    "b03a": {
+      "type": "narration",
+      "text": "鹽桶後面蹲著花貓，鬍子上黏著一粒派屑。幼龍瞪著牠看。花貓慢慢打了一個呵欠，嘴巴裡乾乾淨淨，一點魚味也沒有。不是牠。",
+      "en": "The cat is behind the barrel. It opens its mouth. No fish in there! It was not the cat.",
+      "next": "b04"
+    },
+    "b03b": {
+      "type": "narration",
+      "text": "矮床底下積著一層灰，灰上有個方方的印子。本來放在這裡的一塊木板，被人拿走了。印子旁邊，躺著一粒派屑。",
+      "en": "Look under the bed. A board was here. Now it is gone! But there is a crumb.",
+      "next": "b04"
+    },
+    "b03c": {
+      "type": "narration",
+      "text": "爐架上照樣烤著襪子。旁邊多了一雙小手套，正在滴水，滴下來的水裡有碎冰。手套的大拇指上，沾著一小片派皮。",
+      "en": "Two small gloves are by the fire. They have ice on them. There is pie on them, too.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "prompt": "牆腳有一股冷風。剩下的派屑沿著牆腳，朝冷風吹來的地方排過去。會排到哪裡？",
+      "options": [
+        {
+          "text": "大門旁邊的船牌底下",
+          "next": "b05a"
+        },
+        {
+          "text": "西邊那扇小窗子底下",
+          "next": "b05b"
+        }
+      ]
+    },
+    "b05a": {
+      "type": "narration",
+      "text": "船牌底下乾乾淨淨。幼龍聞了又聞，只聞到風和鹽。牠轉過身，鼻子貼著牆腳往回走，一直走到西邊的小窗子底下，才停下來。",
+      "en": "There is no pie by the door. The dragon turns back. It stops under a small window.",
+      "listen": "window",
+      "next": "b06"
+    },
+    "b05b": {
+      "type": "narration",
+      "text": "猜對了。幼龍的鼻子一路貼著牆腳，走到西邊的小窗子底下，才停下來。牠抬起頭，鼻尖上黏著三粒派屑。",
+      "en": "Yes! The dragon stops under a small window. It has crumbs on its nose.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "小窗子關著，窗縫裡卡著一粒派屑。玻璃結著白霜，霜上有一個手印，比你的手還小一點。",
+      "en": "The window is cold and white. There is a small hand on it. It is smaller than your hand.",
+      "listen": "small",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "派沒有被吃掉。它從這裡出去了。",
+      "en": "Nobody ate the pie. It went out here.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "外面那麼冷！誰要在外面吃派？",
+      "en": "It is so cold outside! Who eats pie outside?",
+      "listen": "outside",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "窗台底下的木箱上倒扣著一個籃子，籃子上壓著石頭。蒂莉蹲在旁邊，圍巾繞到鼻子。她看見你們，整個人撲到籃子上。",
+      "en": "Tilly is by a box. There is a basket on it. She sees you. She jumps on the basket!",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "這裡沒有派！",
+      "en": "There is no pie here!",
+      "listen": "here",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我還沒有問。",
+      "en": "I did not ask yet.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "蒂莉只好把籃子掀開。木板上躺著五塊派，尖角都朝中間，排成一個圓。每一塊都凍得硬邦邦，派皮上結著霜。",
+      "en": "Tilly opens the basket. Five pieces of pie! They make a circle. They are as hard as stone.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我一天存一塊。五分之一，五分之二，五分之三……",
+      "en": "I save one piece every day. One, two, three...",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "今天滿了，五分之五，就是一整個！",
+      "en": "Now I have five. That is one whole pie!",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "可是它一直缺一口。我換了好多次位子，怎麼換都缺。",
+      "en": "But look here. It is not a good circle. Why?",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你低頭看。五個尖角在中間合得好好的，一條縫也沒有。只有外面那一圈，有一塊縮在裡面，留下一道彎彎的缺口。",
+      "en": "You look at the pie. Four pieces are the same. One piece is short.",
+      "listen": "short",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "choice",
+      "prompt": "五塊都是五分之一，為什麼拼起來還會缺一口？",
+      "options": [
+        {
+          "text": "蒂莉少存了一塊",
+          "next": "c10a"
+        },
+        {
+          "text": "有一塊來自小的派",
+          "next": "c10b"
+        },
+        {
+          "text": "派要切成六份才拼得滿",
+          "next": "c10c"
+        }
+      ]
+    },
+    "c10a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "數數看，五塊都在。你再比比看，它們一樣大嗎？",
+      "en": "Count them. All five are here. Are they the same size?",
+      "next": "c11"
+    },
+    "c10b": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "小的派？……啊！第三天！大烤盤借給別人了！",
+      "en": "A small pie? Oh! Day three! That pie was small!",
+      "next": "c12"
+    },
+    "c10c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "五個五分之一，就是一整個，不必有第六塊。先比比看大小。",
+      "en": "Five is enough. Look again. Are they the same size?",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "這一塊比較短……啊！第三天，大烤盤借給別人了！",
+      "en": "This one is short. Oh! Day three! That pie was small!",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "對。大派的五分之一大，小派的五分之一小。",
+      "en": "Yes. A big pie has big pieces. A small pie has small pieces.",
+      "listen": "big",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你存這麼多派，怎麼不吃？",
+      "en": "You have so much pie. Why don't you eat it?",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "這又不是給我的。這是要給阿姨過生日的。",
+      "en": "It is not for me. It is for my aunt. It is her birthday pie.",
+      "listen": "birthday",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "存一個派",
+      "text": "「我們家每個人過生日，都有一整個派。」蒂莉說，「切第一刀以前，要先讓那個人看一看，看它圓圓的，一塊也沒有少。\n\n爸爸有。媽媽有。哥哥有。我有九次了。\n\n阿姨十六年沒有回來。我算過，她少看了十六個派。\n\n第一天晚上，我看見她那一份放在盤子裡，只有她一個人的。我想，到了早上，它就會切開，給大家當早餐，阿姨又什麼都沒有了。\n\n所以我替她存起來。大家睡了，我打開小窗子，伸手出去，放進箱子上的籃子裡。晚上我沒有跑出去喔，外面好冷。\n\n天亮了，吃完早飯，我再跑出去，把派排在木板上，蓋好籃子，壓上石頭。\n\n一天五分之一。存五天，就是一整個。」\n\n她把那塊短短的派往外推了一點。這樣一來，外面圓了，中間卻空出一個洞。她又把它推回去。\n\n「第四天，媽媽坐在那裡守著。」蒂莉說得好小聲，「她睡著了，手還抓著阿姨的湯匙。我本來想叫她的。後來，我就去拿毯子。」",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "她拿起一塊派，在木箱上敲了敲。叩，叩。花貓走過來聞了一下，轉過身，用後腳撥了好幾下沙子，要把它埋起來。連貓都不要。",
+      "en": "Knock, knock. The pie is too hard. The cat smells it. No, thank you!",
+      "listen": "hard",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "放了五天，白天太陽一晒會化，晚上又凍起來。這幾塊不能吃了。",
+      "en": "The sun is warm. The night is cold. Five days! We can't eat it.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那……阿姨的生日怎麼辦？",
+      "en": "But what about her birthday?",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她的生日是哪一天？",
+      "en": "When is her birthday?",
+      "listen": "when",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "蒂莉張開嘴，又閉起來。她看看你，看看希爾薇，最後看著那五塊派。她存了五天，忘了先問這一件事。",
+      "en": "Tilly opens her mouth. She doesn't know! She did not ask.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "蒂莉把木板放在長桌上，低著頭等挨罵。瑪莎看看派，看看小窗子，再看看女兒的手。她把那雙冰冰的手拉過來，用圍裙包住。",
+      "en": "Tilly puts the pie on the table. She looks down. Martha takes her cold hands.",
+      "listen": "hands",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "原來是你。……那條毯子，也是你？",
+      "en": "It was you. The blanket was you, too?",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "你睡著的時候，肩膀會發抖。",
+      "en": "You were cold. You were asleep.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "瑪莎低下頭，把臉貼在蒂莉的頭髮上。她往門口看了最後一眼，然後把眼睛轉回來。「我很高興是你。」她說，「真的。」",
+      "en": "Martha looks at the door one more time. Then she looks at Tilly. I am happy it was you, she says.",
+      "listen": "happy",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "媽媽，阿姨的生日是哪一天？",
+      "en": "Mom, when is my aunt's birthday?",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "瑪莎看漢克。漢克看安諾。安諾看牆上的畫。畫裡綁辮子的女孩張著嘴唱歌，也沒有告訴他。",
+      "en": "Martha looks at Hank. Hank looks at Arno. Arno looks at the drawing. Nobody knows.",
+      "listen": "nobody",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "她愛吃邊邊烤焦的那一塊。生日……從前都是她自己喊的。",
+      "en": "She likes the brown part. But her birthday? She always told us.",
+      "next": "d07b"
+    },
+    "d07b": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "「今天我生日！」整條河都聽得見。我們就懶得記。十六年沒人喊，就忘了。",
+      "en": "Today is my birthday, she said! She was so loud. Now I forget the day.",
+      "listen": "loud",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "鐘守簿我翻過了。三十年，我只記了別人的船。",
+      "en": "I looked in my book. It only has boats.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "choice",
+      "prompt": "沒有人記得的日子，該怎麼過？",
+      "options": [
+        {
+          "text": "我們選一天，就選今天",
+          "next": "d10a"
+        },
+        {
+          "text": "等她回來，再問她是哪一天",
+          "next": "d10b"
+        }
+      ]
+    },
+    "d10a": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "今天？……好。今天大烤盤在家，魚也新鮮。就是今天。",
+      "en": "Today? Yes. The fish is fresh. Today is good!",
+      "listen": "today",
+      "next": "d11"
+    },
+    "d10b": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那今天先過一次，等她回來，再過一次真的！兩個派！",
+      "en": "Then we do it today. And again when she comes! Two pies!",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "瑪莎揉麵，安諾看著火，漢克離蘿蔔遠遠的。蒂莉在派皮上劃了一條魚，魚的辮子一長一短。那五塊硬邦邦的派，安諾埋進了菜園。",
+      "en": "Martha makes a new pie. Arno watches the fire. Tilly draws a fish on it.",
+      "listen": "fire",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "派端上來了。圓圓的一整個，一塊也沒有少。大家照規矩先看一看，蒂莉還把靠門那張凳子轉過來，讓它也看得到。瑪莎這才拿起刀。",
+      "en": "Here is the pie! It is one big circle. Everyone looks at it first.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "choice",
+      "prompt": "今天坐了七個人，還要留一份給珂拉。瑪莎用刀背在派皮上比了比，問你：「切幾份？」",
+      "options": [
+        {
+          "text": "跟平常一樣，切五份",
+          "next": "d14a"
+        },
+        {
+          "text": "切八份",
+          "next": "d14b"
+        }
+      ]
+    },
+    "d14a": {
+      "type": "line",
+      "speaker": "man",
+      "text": "五份分完，就沒有了，還有三個人沒吃到。媽，切八份。",
+      "en": "Five is not enough. We are eight today. Eight pieces, Mom!",
+      "listen": "enough",
+      "next": "d15"
+    },
+    "d14b": {
+      "type": "line",
+      "speaker": "man",
+      "text": "七個人，加上阿姨，八份。剛剛好。",
+      "en": "Seven of us, and Cora. Eight pieces. Good!",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "一份變小了。八分之一，比五分之一小。",
+      "en": "My piece is small today.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那是因為人變多了嘛！",
+      "en": "That's because we are more today!",
+      "listen": "more",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "第八份放在靠門的碗旁邊，瑪莎特地挑了邊邊烤焦的那一塊。蒂莉帶頭唱歌，她故意唱慢半拍。唱到最後一句，全家都慢了半拍。",
+      "en": "One piece is for Cora. Tilly sings. She sings slowly. Everyone sings slowly, too.",
+      "listen": "slowly",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "吃完派，蒂莉拿著炭筆站到畫前面，在綁辮子的女孩旁邊寫字，寫完了退後一步，念給大家聽：「珂拉的生日：烤派這一天。不對的話，請你自己回來改。」",
+      "en": "Tilly writes on the wall. Cora's birthday is today. Is it wrong? Please come home and tell us!",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "pick-a-day",
+      "title": "先選一天",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    }
+  }
+}

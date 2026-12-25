@@ -1,0 +1,629 @@
+{
+  "questId": "q3-half-poem",
+  "title": "情詩的下半首",
+  "curriculum": [
+    "國 Ad-II-3",
+    "國 Bb-II-2"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "妲雅",
+  "note": "招領處撿到半首詩，沒有頭，也沒有名字：「像剛撈起來的鯖魚，又圓又亮。」這是在說什麼？是誰寫的？",
+  "needs": [
+    "done:m3-blank-column"
+  ],
+  "cast": {
+    "woman": "妲雅",
+    "old-courier": "老漁夫",
+    "elder": "老漁夫的太太"
+  },
+  "beats": [
+    {
+      "object": "lost-found",
+      "at": "a01",
+      "until": "b01",
+      "objective": "港口西北邊的招領處貼了新告示。去看看撿到了什麼"
+    },
+    {
+      "object": "q38-fisher",
+      "at": "b01",
+      "until": "c01",
+      "objective": "帶著半首詩，到棧橋西邊的小沙灘找老漁夫"
+    },
+    {
+      "object": "fishrack",
+      "at": "c01",
+      "objective": "到船匠棚北邊的晒魚架旁邊，找老漁夫的太太"
+    }
+  ],
+  "adds": [
+    {
+      "id": "q38-fisher",
+      "kind": "npc",
+      "sprite": "old-courier",
+      "name": "老漁夫",
+      "at": [
+        2,
+        20
+      ],
+      "when": "before",
+      "talk": [
+        "我在補魚簍。沒有在想事情，一件也沒有。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "lost-found",
+      "talk": [
+        "門板上的告示換過了：「二十七號，詩半首，已找到主人，也找到上半首。本處很高興。」",
+        "告示旁邊有人加了一句，字往右下斜：「以後不丟了。」句子後面畫著一個小魚鉤。"
+      ]
+    },
+    {
+      "object": "driftwood",
+      "talk": [
+        "漂流木上坐出一個淺淺的凹。旁邊的沙子上寫著半句話：「你的手，像……」後面還沒想好。",
+        "被海水泡成白色的大樹幹，枝頭上掛著一條褪色的繩子。繩子上夾著一枝短短的炭筆。"
+      ]
+    },
+    {
+      "object": "fishrack",
+      "talk": [
+        "一排銀魚迎著風。最旁邊那一格沒有掛魚，用魚線繫著一只小木盒，盒蓋上寫著：「詩放這裡，別再塞我的鞋子。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "招領處的門板上貼著新告示：「撿到詩一首，只有下半首。」門裡頭，有人清清喉嚨，念道：「……像剛撈起來的鯖魚，又圓又亮。」念完，安靜了好久。",
+      "en": "There is a new note on the door. Someone reads a poem inside. It is about a fish!",
+      "listen": "poem",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "又圓又亮的鯖魚。這是在罵人，還是在誇人？",
+      "en": "Round and bright, like a fish. Is that good or bad?",
+      "listen": "bright",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "誇人。鯖魚很好吃。",
+      "en": "Good! Fish is yummy.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "管招領處的妲雅笑不出來。她說，告示貼了三天，沒有人來領，現在連她自己都拿不回那張紙了。她指指屋裡那張椅子的底下。",
+      "en": "Daya has a problem. She can't get the paper back. Look under the chair, she says.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "椅子底下縮著一隻羊皮飛龍，前腳緊緊抱著半張紙。牠翅膀上的字掉了一地。牠撿起「星星」兩個字，往詩裡的「鯖魚」上面貼。貼上去，掉下來，再貼。",
+      "en": "A paper dragon has the poem. It has a word in its hand: star. It puts the word on the fish.",
+      "listen": "star",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "牠覺得這一句寫錯了，想替人家改。",
+      "en": "It wants to change the poem.",
+      "listen": "change",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "別人的詩，不可以改！",
+      "en": "No! It is not your poem!",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "牠忘了自己是哪一句話，才急著改別人的。站到我後面，念牠的名字。",
+      "en": "It lost its own words. Stand behind me. Read its name.",
+      "listen": "behind",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "battle",
+      "foe": "parchment-wyvern",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "「乘風送信，不遺一字。」飛龍念完自己的翅膀，才發現上面還空著一格。牠趕快把「星星」兩個字塞到肚子底下，撫平那半張紙，兩隻前腳捧著，還給妲雅。",
+      "en": "The paper dragon can read its wings now. It gives the paper back. I am sorry, it says.",
+      "listen": "wings",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "「一個字也不能少，一個字也不能多。」牠說得很小聲，尾巴夾得緊緊的，「我知道錯了。可是……真的是鯖魚嗎？」",
+      "en": "I must not change a word, it says. But is it really a fish?",
+      "listen": "word",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我也想問。領取簿上有大家的筆跡，你幫我比比看，是誰寫的。",
+      "en": "I want to know, too. Who wrote it? Look in my book.",
+      "listen": "who",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "二十七號",
+      "text": "【撿到的東西】\n二十七號，半張紙，上面是詩。撿於棧橋西邊的沙灘。上半張撕掉了，紙上黏著兩片魚鱗。\n\n「……\n像剛撈起來的鯖魚，又圓又亮。\n你生氣的時候，它們瞪著我，\n比船燈還準。\n潮水退了，會再回來。\n你罵完了，會替我盛湯。\n這些話我不會說，只好用寫的。\n寫完了，又不敢給你。」\n\n【寫字的人有兩個習慣】\n一、字越寫越往右下斜，跟船要沉了一樣。\n二、每一句寫完，不畫圓圈，畫一個小魚鉤。\n\n【領取簿，這個月】\n漢克，領回帽子。字很直，每一句都畫圓圈。\n歐文，領回一隻左腳的鞋。字往右下斜，每一句都畫圓圈。\n布魯諾，領回魚籃。字很直，每一句都畫小魚鉤。\n老漁夫，領回補魚簍的木針，第四次了。字往右下斜，旁邊寫了「謝謝」，畫了一個小魚鉤。",
+      "glossary": [
+        {
+          "word": "領取",
+          "meaning": "把自己的東西拿回去"
+        },
+        {
+          "word": "習慣",
+          "meaning": "常常這樣做，自己不一定知道"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-half-poem-p01-1",
+          "level": "retrieve",
+          "prompt": "這半首詩是在哪裡撿到的？",
+          "choices": [
+            "招領處椅子底下",
+            "船匠棚的工作檯",
+            "北邊大路的旁邊",
+            "棧橋西邊的沙灘"
+          ],
+          "answer": 3,
+          "explanation": "登記上寫：「撿於棧橋西邊的沙灘。」"
+        },
+        {
+          "id": "q3-half-poem-p01-2",
+          "level": "infer",
+          "prompt": "哪一個人的筆跡，兩個習慣都對得上？",
+          "choices": [
+            "漢克",
+            "歐文",
+            "老漁夫",
+            "布魯諾"
+          ],
+          "answer": 2,
+          "explanation": "歐文的字是斜的，可是畫圓圈。布魯諾畫魚鉤，可是字很直。只有老漁夫「字往右下斜」，又「畫了一個小魚鉤」。"
+        },
+        {
+          "id": "q3-half-poem-p01-3",
+          "level": "infer",
+          "prompt": "詩裡說「它們瞪著我」。「它們」最可能是什麼？",
+          "choices": [
+            "一雙眼睛",
+            "兩盞船燈",
+            "一籃鯖魚",
+            "兩片魚鱗"
+          ],
+          "answer": 0,
+          "explanation": "「它們」又圓又亮，生氣的時候還會瞪人。會瞪人的，是眼睛。鯖魚和船燈，都是拿來比眼睛的。"
+        },
+        {
+          "id": "q3-half-poem-p01-4",
+          "level": "interpret",
+          "prompt": "「潮水退了，會再回來。你罵完了，會替我盛湯。」寫詩的人想說什麼？",
+          "choices": [
+            "他希望潮水可以早一點退",
+            "他知道對方生氣也還是關心他",
+            "他覺得挨罵以後的湯特別鹹",
+            "他打算下次不再惹對方生氣"
+          ],
+          "answer": 1,
+          "explanation": "潮水退了還會回來，對方罵完了還會盛湯。他把兩件事放在一起，是說那份關心一直都在。"
+        }
+      ],
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "老漁夫！棧橋西邊的沙灘，就是他坐的地方！",
+      "en": "The old fisherman! He sits on that beach!",
+      "listen": "beach",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "他呀？話最多，可是從來沒聽他說過這種話。",
+      "en": "Him? He talks a lot. But not like this!",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "飛龍問牠可不可以一起去。牠保證一個字也不碰。妲雅把半首詩夾進木板，交到你手上，又替牠把翅膀摺整齊。",
+      "en": "The paper dragon wants to go, too. Daya gives you the poem.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "老漁夫坐在漂流木旁邊補魚簍。他看見你手上的紙，帽子馬上往下一拉，木針在魚簍外面補了三針，一針也沒有補到。",
+      "en": "The old fisherman sees the paper. He pulls his hat down. He looks at his basket.",
+      "listen": "basket",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "詩？什麼詩？我只會數魚。",
+      "en": "A poem? What poem? I only count fish.",
+      "listen": "count",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "testify",
+      "speaker": "old-courier",
+      "prompt": "老漁夫說那不是他寫的。哪幾句站不住腳？拿出證據來。",
+      "claims": [
+        {
+          "text": "我一個字也不會寫。",
+          "evidence": "thanks",
+          "reply": "……那是「謝謝」。謝謝不算寫字，算有禮貌。"
+        },
+        {
+          "text": "今天的風有一點大。"
+        },
+        {
+          "text": "我從來不丟東西。",
+          "evidence": "needle",
+          "reply": "四次？她連這個都記！……好吧，我丟東西。就四次。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "found",
+          "title": "撿到的地方",
+          "quote": "撿於棧橋西邊的沙灘。"
+        },
+        {
+          "id": "needle",
+          "title": "領取簿：木針",
+          "quote": "領回補魚簍的木針，第四次了。"
+        },
+        {
+          "id": "thanks",
+          "title": "領取簿：旁邊的字",
+          "quote": "字往右下斜，旁邊寫了「謝謝」，畫了一個小魚鉤。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "老漁夫沒有話說了。帽子遮住了臉，沒有遮住耳朵。兩隻耳朵越來越紅，紅得跟煮熟的螃蟹差不多。",
+      "en": "He says nothing. But look at his ears! They are red.",
+      "listen": "ears",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你的耳朵說，是你。",
+      "en": "Your ears say yes.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "耳朵是晒紅的！……冬天的太陽，也很厲害。",
+      "en": "It's the sun! The winter sun is very hot!",
+      "listen": "winter",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "寫得很好。上半首呢？",
+      "en": "It's a good poem. Where is the top half?",
+      "listen": "half",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "他拍拍左邊口袋，拍拍右邊口袋，連帽子裡也找了。上半首有兩個字，他怕人看見，才撕下來另外收好。現在，三個地方都是空的。",
+      "en": "He looks in his pockets. He looks in his hat. The top half is gone!",
+      "listen": "gone",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "糟了。這件衣服，昨天是我太太洗的。",
+      "en": "Oh no. My wife washed this yesterday.",
+      "listen": "yesterday",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "四十年，她都不知道是我寫的。她要是笑我怎麼辦？",
+      "en": "Forty years! She doesn't know. What if she laughs?",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "choice",
+      "prompt": "老漁夫把魚簍抱在胸前，問你：「下半首……要怎麼辦才好？」",
+      "options": [
+        {
+          "text": "你自己拿去給她",
+          "next": "b12a"
+        },
+        {
+          "text": "我們陪你一起去",
+          "next": "b12b"
+        }
+      ]
+    },
+    "b12a": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "我自己？我的腳睡著了……你們走前面，我一定跟上。",
+      "en": "Me? My feet are asleep. You go first.",
+      "next": "b13"
+    },
+    "b12b": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "好，好。你們走前面。我走後面。後面一點點。",
+      "en": "OK. You go first. I will walk behind you.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "他站起來，拍掉褲子上的沙，又坐下去，又站起來。飛龍繞到他背後，用鼻子輕輕頂了一下。他終於往前走了一步。",
+      "en": "He stands up. He sits down. He stands up again. The paper dragon gives him a little push.",
+      "listen": "push",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "老漁夫的太太坐在晒魚架旁邊，用大貝殼刮魚鱗。老漁夫走到三步外，就整個人閃到一排銀魚後面，只露出一頂草帽和兩隻耳朵。",
+      "en": "His wife is by the fish. He hides behind the fish. You can see his hat.",
+      "listen": "hides",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "你躲在那裡做什麼？",
+      "en": "What are you doing there?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "看魚。",
+      "en": "Looking at fish.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你把半張紙交給她。她先把手擦乾，才接過去。她一個字也沒有問，從圍裙口袋裡拿出另外半張。撕開的兩邊靠在一起，剛剛好。",
+      "en": "You give her the paper. She has the top half! The two halves go together.",
+      "listen": "together",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "上半首",
+      "text": "老太太把合好的詩拿遠一點，念了起來。她的聲音不大，可是晒魚架後面的草帽，一動也不敢動。\n\n「我太太的眼睛，\n早上四點就張開了。\n天還黑，燈還沒有點，\n她先摸摸我的靴子，乾了沒有。\n那一雙眼睛，\n像剛撈起來的鯖魚，又圓又亮。」\n\n念到這裡，她停了一下。\n\n「原來是眼睛！」幼龍大叫。牠轉過去對草帽說：「你怕人看見的兩個字，是『太太』！」\n\n草帽往下縮了一截。\n\n飛龍低下頭，看看自己藏在肚子底下的那兩個字。「星星比較漂亮，」牠說，「大家寫眼睛，都寫星星。」\n\n「他又沒有撈過星星。」老太太說。\n\n「天還沒亮，網子拉上來。船上什麼都看不見，船燈一照，就看見魚的眼睛，一個一個，亮亮的。」她把紙摺好，「我陪他去過一次。那是他一天裡頭，看見的第一樣亮的東西。」\n\n飛龍想了好久，把「星星」兩個字拿出來，自己貼回翅膀上原來的地方。\n\n「一個字也不用改。」牠說。",
+      "next": "c04b"
+    },
+    "c04b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "前面寫「她」，後面寫「你」。怎麼從「她」變成「你」？",
+      "en": "First it says her. Then it says you. Why?",
+      "listen": "why",
+      "next": "c04c"
+    },
+    "c04c": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "寫到一半，忘了要躲。",
+      "en": "He forgot to hide.",
+      "listen": "forgot",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你早就知道是他寫的？",
+      "en": "Did you know it was him?",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "我知道。每年都有一首。",
+      "en": "Yes. One poem every year.",
+      "listen": "every",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "草帽掉到地上了，沒有人去撿。老太太從籃子底下拿出一疊紙，用魚線綁著，四個角都對得整整齊齊。三十九張，加上今天這一張，四十張。",
+      "en": "His hat falls down. She has all the poems. Thirty-nine, and this one. Forty!",
+      "listen": "forty",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "用魚線綁著的紙",
+      "text": "（每一張後面，都有老太太寫的小字。）\n\n【第一年】\n你笑起來，像一網剛拉上來的銀魚。\n小字：夾在我的圍裙裡。我問他，他說是風吹進去的。\n\n【第七年】\n你生氣的時候，像吞了水的河豚，圓圓的，我不敢碰。\n小字：壓在鹽罐底下。那幾天我不跟他說話。看完，我把最大的一條魚留給他。\n\n【第十二年】\n你補網的手，像兩隻不會累的螃蟹。\n小字：塞在我的鞋子裡。難怪走了一天，腳底一直沙沙響。\n\n【第二十三年】\n今年網子都是空的。你說，吃蘿蔔也很好。你比蘿蔔還甜。\n小字：那個冬天真冷。這一張，我讀了最多次。\n\n【第三十一年】\n我的眼睛不好了，字寫得很大。你看得見就好。\n小字：掉在門口。他說是別人丟的，叫我拿去招領處。我收進了籃子裡。",
+      "glossary": [
+        {
+          "word": "河豚",
+          "meaning": "一種魚，害怕或生氣時會把肚子鼓得圓圓的"
+        },
+        {
+          "word": "難怪",
+          "meaning": "知道了原因，就不覺得奇怪了"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-half-poem-p02-1",
+          "level": "retrieve",
+          "prompt": "老太太的腳底，為什麼走了一天都沙沙響？",
+          "choices": [
+            "鞋子裡塞著一張詩",
+            "沙灘上的沙跑進去",
+            "鞋底黏到了銀魚鱗",
+            "鞋子裡鋪了乾海草"
+          ],
+          "answer": 0,
+          "explanation": "第十二年的小字寫：「塞在我的鞋子裡。難怪走了一天，腳底一直沙沙響。」"
+        },
+        {
+          "id": "q3-half-poem-p02-2",
+          "level": "infer",
+          "prompt": "第二十三年那個冬天，他們過得怎麼樣？",
+          "choices": [
+            "天天有客人送魚來",
+            "抓不到魚，日子很苦",
+            "兩個人一直在吵架",
+            "蘿蔔賣了很多的錢"
+          ],
+          "answer": 1,
+          "explanation": "「今年網子都是空的」，只能吃蘿蔔，小字又說「那個冬天真冷」。"
+        },
+        {
+          "id": "q3-half-poem-p02-3",
+          "level": "interpret",
+          "prompt": "老漁夫為什麼老是把她比成魚和螃蟹？",
+          "choices": [
+            "他想讓她看了生氣",
+            "他忘了別的字怎麼寫",
+            "這些是他最熟悉的東西",
+            "他覺得她很會抓螃蟹"
+          ],
+          "answer": 2,
+          "explanation": "銀魚、河豚、螃蟹，都是漁夫天天看見的。他用自己最熟悉的東西來誇她。"
+        },
+        {
+          "id": "q3-half-poem-p02-4",
+          "level": "infer",
+          "prompt": "第三十一年，老太太沒有把紙送去招領處，是因為什麼？",
+          "choices": [
+            "招領處那天沒有開門",
+            "她看不清楚上面的字",
+            "她想等他自己開口要",
+            "她知道那是寫給她的"
+          ],
+          "answer": 3,
+          "explanation": "紙上寫著「你看得見就好」。他說「是別人丟的」，她卻「收進了籃子裡」，因為她知道這是給誰的。"
+        }
+      ],
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "你都知道！你怎麼不說？",
+      "en": "You knew! Why didn't you say so?",
+      "listen": "knew",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "說了，第二年你還敢寫嗎？",
+      "en": "Then no more poems. Am I right?",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "老漁夫從銀魚後面走出來。他把草帽撿起來，拿在手上轉了一圈，又轉了一圈。老太太看著他轉完，把合好的詩交給飛龍。「信使，」她說，「請你送到。」",
+      "en": "The old man comes out. He picks up his hat. He turns it in his hands. She gives the poem to the paper dragon.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "choice",
+      "prompt": "飛龍攤開翅膀，問這首詩要送到哪裡。你說……",
+      "options": [
+        {
+          "text": "送到老太太手上，當面送",
+          "next": "c12a"
+        },
+        {
+          "text": "送給老漁夫，請他自己念一遍",
+          "next": "c12b"
+        }
+      ]
+    },
+    "c12a": {
+      "type": "narration",
+      "text": "不到三步的路，飛龍飛得很高、很慢，還繞了一圈，才把紙放進老太太的手心。「第四十首，」牠大聲報告，「一字不少。」",
+      "en": "The paper dragon flies to her. Number forty, it says. Every word is here!",
+      "next": "c13"
+    },
+    "c12b": {
+      "type": "narration",
+      "text": "老漁夫兩手捧著紙，開始念：「我太太的眼睛……」念到第二行，聲音就不見了。老太太替他念完第二行，他再念第三行。",
+      "en": "He reads the first line. Then he stops. She reads the next line. They read it together.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "老太太把紙收進那一疊裡，拿起貝殼，接著刮魚鱗。老漁夫在她旁邊坐下，拿起另一片貝殼。兩個人刮了三條魚，只聽見沙沙的聲音。",
+      "en": "She works on her fish again. He sits next to her. He helps.",
+      "listen": "next",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "今年這一首……寫得怎麼樣？",
+      "en": "This one... is it good?",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "魚鉤畫歪了。",
+      "en": "Your little hook is not straight.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "她說完，從籃子裡挑出最大的一條魚，放到他那一邊。老漁夫把草帽戴回頭上。這一次，帽簷沒有拉下來。",
+      "en": "Then she gives him the biggest fish. He puts on his hat. You can see his smile.",
+      "listen": "biggest",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "fortieth-poem",
+      "title": "第四十首",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    }
+  }
+}

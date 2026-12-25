@@ -1586,3 +1586,72 @@
 - 立繪：neutral、determined、sad、gentle
 - 地圖：雷痕崖，第五幕結束後站在路口木板西邊（目前借用 `apprentice`）。輪廓是短罩袍加斜背皮袋，主色灰藍配芥末黃
 - 外觀：`a thin earnest seventeen-year-old medieval tower apprentice, freckled nose, short dark brown curly hair sticking out under a mustard-yellow knitted cap, knee-length grey-blue hooded robe, dark brown leg wraps and sturdy boots, white parchment dust on his cuffs, old leather satchel worn crosswise, small wooden whistle on a cord around his neck, holding a little notebook wrapped in waxed cloth`
+
+### 蘇娜 `suna`
+
+三燈港賣掃帚的，掃帚一掃就掉白絮。四十六歲，女，1.60 公尺。劇本暫用通用小人 `woman`。
+
+- 臉與髮：圓臉，曬得紅紅的，眉毛粗；深褐色頭髮塞在灰藍頭巾裡，頭巾上永遠黏著幾根白絮
+- 衣著：灰藍頭巾，米白長袖衫，深褐圍裙，口袋露出一捲麻繩
+- 隨身物：一把蘆花紮的掃帚；另有一把又黑又短的舊掃帚，掛在攤子上當招牌
+- 姿態與脾氣：嗓門大，嘴硬，先怪地板再怪掃的人，最後自己認輸；手閒著就會在圍裙前面繞圈
+- 關係：從小住在那個沒有名字的渡口，娘叫她娜娜；十六年前來賣掃帚，忘了要回哪裡，租住別人的閣樓；瑪莎是她的同鄉
+- 立繪：neutral、sad、surprised、smile
+- 地圖：水井北邊路旁的掃帚攤
+- 外觀：`a sturdy round-faced broom seller woman of forty-six, sun-reddened cheeks, thick eyebrows, dark brown hair tucked under a grey-blue headscarf dotted with white reed fluff, cream long-sleeved shirt, dark brown apron with a coil of hemp twine in the pocket, holding a soft white reed-plume broom`
+
+### 丹尼 `danny`
+
+年輕漁夫，只會一句海語 “Yes.”，聽不懂也點頭。二十五歲，男，1.75 公尺。
+
+- 臉與髮：曬成淺棕色的長臉，深棕短髮翹起一撮
+- 衣著：苔綠粗毛套衫，土黃色厚布長褲，褲管短了一點，舊皮靴；開場時腰上圍一條太短的灰毯子
+- 隨身物：腰間一只扁錢袋，褲子口袋露出一角皺皺的羊皮紙
+- 姿態與脾氣：站不住，邊說邊比手；笑得快，點頭更快
+- 關係：家裡六口人，爺爺、太太、三個孩子；跟芬恩買繩子
+- 立繪：neutral、surprised、smile
+- 地圖：補網人家西邊的空地，晒衣繩上方，站著。輪廓是瘦高的人，主色苔綠配土黃
+- 外觀：`a lanky young medieval fisherman of twenty-five, long tanned face, dark brown short hair with one stubborn tuft, moss-green coarse wool pullover, ochre heavy cloth trousers slightly too short, old leather boots, flat coin purse at his belt, a crumpled corner of parchment sticking out of his pocket`
+
+### 妲雅 `daya`
+
+三燈港招領處的管事，記性很好，誰丟過幾次東西都記得。五十四歲，女，1.60 公尺。（`r5-009`、〈不靠岸的船〉、〈一整欄的空白〉都提過她；如果鎮民故事那一批也寫了她，以那一批為準。）
+
+- 臉與髮：方臉，下巴有肉，灰棕色頭髮在腦後盤成扁扁的髻，插著一枝筆；眉毛一高一低
+- 衣著：深酒紅長裙，灰羊毛披肩用一顆撿來沒人領的大木釦扣住
+- 隨身物：一本厚領取簿，腰間一串大小不一的鑰匙
+- 姿態與脾氣：嘴硬心軟，說話時把東西擺正
+- 關係：老船工天天來坐；有一位表姊，走路很快
+- 立繪：neutral、smile
+- 地圖：這一批沒有放上地圖，只在招領處門口的劇情裡說話
+- 外觀：`a sturdy keeper of a medieval lost-and-found house, woman of fifty-four, square face, soft chin, grey-brown hair in a flat bun with a quill stuck through it, one eyebrow higher than the other, deep wine-red long dress, grey wool shawl fastened with one large mismatched wooden button, thick ledger under her arm, a bunch of odd keys at her belt`
+
+### 老漁夫的太太 `fisher-wife`
+
+結婚四十年，知道每年都有一首詩，從來不說破。六十四歲，女，1.58 公尺。（老漁夫條目裡原本只在插圖出現，現在會說話。）
+
+- 臉與髮：圓臉，灰髮用藍布條往後綁，眼睛又圓又亮，眼角有笑紋
+- 衣著：洗淡的灰褐長裙，藍格圍裙，前面一個大口袋
+- 隨身物：一片刮魚鱗的大貝殼；圍裙口袋裡一疊用魚線綁著的舊紙
+- 姿態與脾氣：話短，手不停，抬眼看人一眼就夠了
+- 關係：老漁夫的太太；和瑪莎來自同一條河邊
+- 立繪：neutral、gentle
+- 地圖：不需要（劇情發生在晒魚架旁邊）
+- 外觀：`a round-faced old fisherman's wife of sixty-four, grey hair tied back with a blue cloth strip, large round bright eyes with laugh lines, faded grey-brown long dress, blue checked apron with a big front pocket holding a bundle of old papers tied with fishing line, a large seashell scraper in her hand`
+
+### 丹尼的太太 `danny-wife`
+
+只說一句話。二十四歲，女，1.62 公尺。
+
+- 臉與髮：圓臉，紅棕色頭髮包在米白頭巾裡
+- 衣著：灰藍長裙，袖子捲高
+- 隨身物：一籃溼襪子
+- 姿態與脾氣：說話不快，可是一定要聽到答案
+- 關係：丹尼的太太
+- 立繪：neutral
+- 地圖：不需要
+- 外觀：`a calm young medieval woman of twenty-four, round face, reddish-brown hair under a cream headscarf, grey-blue long dress with rolled sleeves, holding a basket of wet socks on her hip`
+
+### 不肯退房的補網蟹 `net-crab`
+
+和〈第四根石樁〉那一隻同種、同圖，小一號（高 0.7 公尺）。沿用 `net-crab-restored`，頭上能加一只倒扣的舊木湯碗最好。
