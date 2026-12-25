@@ -86,12 +86,15 @@ export function dress(zone: Zone, quests: readonly Quest[], p: Progress): Zone {
 }
 
 /** 完成支線之後，這個人改說什麼；後完成的蓋過先完成的 */
-export const changedTalk = (quests: readonly Quest[], zone: string, object: string, p: Progress): string[] | undefined =>
-  quests.filter((q) => q.zone === zone && stateOf(q, p) === 'done').flatMap((q) => {
+export const changedTalk = (quests: readonly Quest[], zone: string, object: string, p: Progress): string[] | undefined => {
+  // 一個人身上可能有十件事：說的是最近做完的那一件。story 的順序就是完成的先後（actions.ts「ending」）
+  const order = Object.keys(p.story);
+  return quests.filter((q) => q.zone === zone && stateOf(q, p) === 'done').sort((a, b) => order.indexOf(a.questId) - order.indexOf(b.questId)).flatMap((q) => {
     // 指定結局的優先，沒有才用共用版
     const mine = q.changes.filter((c) => c.object === object), got = p.story[q.questId]!.ending;
     return mine.find((c) => c.ending === got) ?? mine.find((c) => !c.ending) ?? [];
   }).at(-1)?.talk;
+};
 
 type Passage = Extract<StoryNode, { type: 'passage' }>;
 /** 證物：每一題都答過的殘卷 */

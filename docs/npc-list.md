@@ -1707,3 +1707,51 @@
 - 立繪：不需要（只在插圖）
 - 地圖：不上地圖
 - 外觀：`an old river lamp keeper of sixty, broad flat face, big grey-white beard with a few fish scales stuck in it, faded blue knitted jersey, tall worn leather boots, setting a small lantern on a low stone by the water`
+
+### 莎賓 `sabin`
+
+三燈港補網的師傅，年輕時從東邊說不出名字的渡口搬來。四十四歲，女，1.60 公尺。
+
+- 臉與髮：臉頰被風吹得乾乾的，黑髮在腦後捲成一個低髻，用一支舊木梭插住
+- 衣著：靛藍粗布長裙，裙上黏著線頭；袖口用細繩綁緊
+- 隨身物：木梭，一定拿在**右手**；腰間一圈麻線
+- 姿態與脾氣：坐著低頭補網，手快話慢，怕失禮，有疑問常常放在心裡
+- 關係：打結法學自外婆，和全港相反；六個徒弟（最大的二十歲，最矮的十二歲）
+- 立繪：gentle、surprised、sad、smile（目前借 `woman`）
+- 地圖：補網人家門口 [13,7]，站著；靛藍裙，要和瑪莎、妲雅分得開
+- 外觀：`a net-mender of forty-four, wind-dried cheeks, black hair in a low bun pinned with an old wooden netting shuttle, indigo homespun long dress dotted with thread ends, cuffs tied with thin cord, a coil of twine at her belt, holding a netting shuttle in her right hand`
+
+### 萊納 `rainer`
+
+退休的老船工，每天下午到招領處坐。七十三歲，男，1.68 公尺。
+
+- 臉與髮：曬黑的長臉，白髮稀疏，下巴刮得很乾淨，眼睛淡灰
+- 衣著：補過手肘的深褐短外套，灰毛線圍巾
+- 隨身物：一頂舊的灰毛線帽，常拿在手上轉；口袋裡有幾根扁頭船釘
+- 姿態與脾氣：進門前背會先駝一下，再挺直；不會聊天，問他東西長什麼樣子，就能說一個下午
+- 關係：從前每週故意丟一樣東西到招領處；五年級〈r5-009〉裡那位沒有名字的老船工
+- 立繪：neutral、smile（目前借 `old-courier`）
+- 外觀：`a retired shipyard hand of seventy-three, long tanned face, thin white hair, clean-shaven, pale grey eyes, dark brown short coat patched at the elbows, grey knitted scarf, turning an old grey knitted cap in both hands`
+
+### 老船工（說出名字以前的稱呼）`rainer`
+
+就是上面的萊納，同一張圖。
+
+### 大徒弟 `net-apprentice`
+
+泰德的大徒弟，補網人家六個徒弟裡最年長的一個。二十三歲，男，1.72 公尺。只在〈反著打的結〉說話，不上地圖。
+
+- 臉與髮：圓臉，眉毛濃，棕色短髮塞在毛線帽裡
+- 衣著：深藍粗毛衣，袖子捲到手肘，腰間掛一把木梭子
+- 隨身物：一本寫滿「證據」的小簿子
+- 姿態與脾氣：認真過頭，愛舉證，講錯了也很大聲
+- 立繪：neutral、surprised
+
+### 賣碗的客人 `bowl-seller`
+
+〈吹紅的那一邊〉裡一早離開旅店的客人。四十歲左右，男，1.70 公尺。不上地圖。
+
+- 臉與髮：長臉，留短鬍子，鼻子凍得紅紅的
+- 衣著：褐色厚斗篷，背著疊滿木碗的背架
+- 姿態與脾氣：眼睛尖，問話直接，發現說錯話就安靜下來
+- 立繪：neutral

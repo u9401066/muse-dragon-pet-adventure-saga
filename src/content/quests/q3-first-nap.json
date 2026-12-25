@@ -1,0 +1,405 @@
+{
+  "questId": "q3-first-nap",
+  "title": "三十年的第一個午覺",
+  "grade": 3,
+  "curriculum": [
+    "數 N-3-17"
+  ],
+  "thread": "daily",
+  "zone": "three-lamps-harbor",
+  "giver": "漢克",
+  "note": "霧鐘會自己響了，掌鐘三十年的漢克終於可以睡午覺。他說，一點二十分躺下，兩點整就要叫他。",
+  "needs": [
+    "done:m3-sixteen-years-late"
+  ],
+  "cast": {
+    "sailor": "漢克",
+    "innkeeper": "瑪莎",
+    "girl": "蒂莉",
+    "man": "安諾"
+  },
+  "beats": [
+    {
+      "object": "hank",
+      "at": "a01",
+      "until": "b01",
+      "objective": "漢克在棧橋上一直打呵欠，還說自己不睏。過去看看他"
+    },
+    {
+      "object": "inn-bed",
+      "at": "b01",
+      "until": "c01",
+      "objective": "漢克躺在旅店的矮床上，怎麼也睡不著。到床邊幫幫他"
+    },
+    {
+      "object": "bell-frame",
+      "at": "c01",
+      "objective": "漢克醒來，拖著毯子跑回棧橋盡頭的鐘架了。快跟上去"
+    }
+  ],
+  "changes": [
+    {
+      "object": "hank",
+      "talk": [
+        "我現在每天睡一個鐘頭。……好啦，加上翻身，一個鐘頭又十五分。",
+        "起霧，敲三響。它敲，我敲，都算。我們兩個輪班。"
+      ]
+    },
+    {
+      "object": "inn-bed",
+      "talk": [
+        "床尾多接了一塊木板，是安諾釘的。漢克的腳總算放得進來了。",
+        "枕頭旁邊擺著一截短短的舊鐘繩。蒂莉說，抓著它，爸爸比較快睡著。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "我不睏。",
+      "en": "I am not sleepy.",
+      "listen": "sleepy",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "漢克說完，打了一個好大的呵欠。一隻海鷗本來要停在他旁邊，往他嘴裡看了一眼，飛走了。",
+      "en": "Hank opens his mouth very wide. A bird sees it and flies away.",
+      "listen": "bird",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你的嘴巴不同意。",
+      "en": "Your mouth does not think so.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "管鐘的人不睡午覺。萬一起霧呢？三十年，我一次也沒有睡過。",
+      "en": "I keep the bell. I never take a nap.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "銅鐘掛在他頭頂上。前天傍晚，霧來得特別快，漢克才跑到棧橋一半，鐘就自己響了。噹，噹，噹。漢克一聲一聲數，那天傍晚，剛好三響。他手上還抓著湯匙。",
+      "en": "The bell rang by itself. One, two, three!",
+      "listen": "three",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "它敲得……還可以啦。",
+      "en": "It was OK.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "噹。銅鐘輕輕響了一聲，聽起來就是在趕人。安諾從棧橋那一頭走過來，把爸爸手上的燈接過去。「我在這裡看著。」他說。",
+      "en": "The bell says, Go! Arno takes the lamp.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "那……我一點二十分躺下，兩點整叫我。一下下就好。",
+      "en": "I lie down at one twenty. Wake me at two.",
+      "listen": "two",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "choice",
+      "prompt": "一點二十分躺下，兩點整起來。漢克打算睡多久？",
+      "options": [
+        {
+          "text": "二十分鐘",
+          "next": "a10a"
+        },
+        {
+          "text": "四十分鐘",
+          "next": "a10b"
+        },
+        {
+          "text": "一小時二十分鐘",
+          "next": "a10a"
+        }
+      ]
+    },
+    "a10a": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "一點二十分，要再過四十分鐘才兩點。這個我算得出來。",
+      "en": "It is forty minutes. I can count.",
+      "next": "a11"
+    },
+    "a10b": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "對，四十分鐘。……會不會太久了？",
+      "en": "Yes, forty minutes. Is it too long?",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "他走三步，回頭看一次鐘。走五步，又回頭看一次。希爾薇只好把手放在他背後，一路把他推到旅店門口。",
+      "en": "He looks back at the bell again and again. Sylvie pushes him home.",
+      "listen": "home",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "全旅店的人都在幫漢克睡覺。瑪莎用布包住湯勺，蒂莉抱著花貓，一人一貓一起憋氣。床太短，漢克的兩隻腳伸在外面，襪子破了一個洞。",
+      "en": "Everyone is very quiet. The bed is too short for Hank.",
+      "listen": "bed",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "太安靜了。這麼安靜，一定有事。",
+      "en": "It is too quiet.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "眼睛閉起來。",
+      "en": "Close your eyes.",
+      "listen": "close",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "眼睛閉了。是耳朵不肯閉。",
+      "en": "My eyes are closed. My ears are not.",
+      "listen": "ears",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "prompt": "漢克一直翻身，床也一直吱吱叫。怎麼幫他睡著？",
+      "options": [
+        {
+          "text": "讓他手上抓著一條繩子",
+          "next": "b06a"
+        },
+        {
+          "text": "坐在窗邊，替他看有沒有霧",
+          "next": "b06b"
+        }
+      ]
+    },
+    "b06a": {
+      "type": "narration",
+      "text": "蒂莉把毯子的一角搓成長條，塞進他手裡。漢克捏了捏，粗細跟鐘繩差不多。他的肩膀鬆了下來，鬍子也不翹了。",
+      "en": "Tilly gives him the blanket. It feels like a rope.",
+      "next": "b07"
+    },
+    "b06b": {
+      "type": "narration",
+      "text": "你搬了凳子坐到窗邊，說一次「沒有霧」，他就點一下頭。點到後來，他的手在毯子上摸來摸去，抓住了一角，捏了捏，粗細跟鐘繩差不多。",
+      "en": "You look out. No fog, you say. Hank holds the blanket.",
+      "listen": "fog",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "天天寫簿子的人，今天第一次被別人寫。瑪莎和蒂莉守在床邊，安諾守在鐘架旁，誰看見什麼，就把時刻記下來。後來，三個人的字抄成了一張。",
+      "en": "Today the family writes about Hank.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "漢克的午覺紀錄",
+      "text": "一點二十分　躺下。他說兩點整要叫他。（瑪莎）\n\n一點二十五分　坐起來，問有沒有霧。沒有。（蒂莉）\n\n一點三十分　又坐起來，問剛剛是不是有人叫他。沒有。（蒂莉）\n\n一點三十五分　睡著了。手上抓著毯子的角。（瑪莎）\n\n一點五十分　海上起霧。我去拉繩子，還沒碰到，鐘就自己響了。三響。（安諾）\n\n一點五十分　爸爸在床上拉毯子，拉了三下。眼睛沒有睜開。（蒂莉）\n\n兩點整　該叫他了。我看看蒂莉，蒂莉看看我。我們去切蘿蔔，切得很小聲。（瑪莎）\n\n兩點十分　霧散了。（安諾）\n\n兩點二十分　爸爸又開始拉毯子。這次拉了九下。花貓的頭跟著一上一下。（蒂莉）\n\n兩點三十五分　自己醒了，滿手都是汗。（瑪莎）",
+      "questions": [
+        {
+          "id": "q3-first-nap-p01-1",
+          "level": "infer",
+          "prompt": "漢克真正睡著的時間，一共有多久？",
+          "choices": [
+            "四十分鐘",
+            "一小時",
+            "一小時十五分鐘",
+            "兩小時"
+          ],
+          "answer": 1,
+          "explanation": "他「一點三十五分　睡著了」，「兩點三十五分　自己醒了」。從一點三十五分到兩點三十五分，剛好一小時。躺下以後，前面十五分鐘他還沒有睡著。"
+        },
+        {
+          "id": "q3-first-nap-p01-2",
+          "level": "retrieve",
+          "prompt": "這一場霧，在海上停了多久？",
+          "choices": [
+            "十分鐘",
+            "四十分鐘",
+            "三十分鐘",
+            "二十分鐘"
+          ],
+          "answer": 3,
+          "explanation": "安諾寫著，一點五十分「海上起霧」，兩點十分「霧散了」。從一點五十分到兩點十分，是二十分鐘。"
+        },
+        {
+          "id": "q3-first-nap-p01-3",
+          "level": "interpret",
+          "prompt": "兩點整，瑪莎和蒂莉為什麼跑去切蘿蔔？",
+          "choices": [
+            "想讓漢克多睡一會兒",
+            "忘了答應過要叫他",
+            "怕漢克醒來會罵人",
+            "晚餐的湯來不及煮了"
+          ],
+          "answer": 0,
+          "explanation": "瑪莎寫了「該叫他了」，可見她沒有忘。她們去切蘿蔔，還「切得很小聲」，是捨不得吵醒他。"
+        }
+      ],
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "sailor",
+      "expr": "surprised",
+      "text": "起霧了！我敲了十二下！手都敲痠了！",
+      "en": "I rang the bell twelve times!",
+      "listen": "twelve",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "漢克從床上跳起來，攤開兩隻手，掌心全是汗。他只穿好一隻鞋子就往外跑，毯子還抓在手上，拖過門檻，拖過石板路，一路拖到棧橋上。",
+      "en": "Hank jumps up. He runs to the bell with his blanket.",
+      "listen": "runs",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "銅鐘好好地掛著，海面上乾乾淨淨，一點霧也沒有。漢克喘著氣，把手貼在鐘上。「十二下，」他說，「一下也沒有少。」",
+      "en": "The bell is fine. There is no fog now.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "man",
+      "text": "爸，鐘只響了三下。我就站在這裡。",
+      "en": "Dad, it only rang three times.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "漢克把夢裡的事和真的事攪在一起了。照紀錄上的時刻，替他排好。",
+      "hint": "照紀錄上的時刻，從早到晚點選",
+      "items": [
+        "漢克躺下，說兩點整要叫他",
+        "漢克睡著，手上抓著毯子",
+        "起霧了，鐘自己響了三下",
+        "霧散了，海面乾乾淨淨",
+        "漢克又拉了九下毯子",
+        "漢克醒來，滿手都是汗"
+      ],
+      "explanation": "一點二十分躺下，一點三十五分睡著，一點五十分起霧、鐘響三下，兩點十分霧散，兩點二十分拉毯子九下，兩點三十五分醒來。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "鐘響三下的時候，你也拉了三下！我都看見了。",
+      "en": "The bell rang three times. You pulled three times!",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "漢克看著鐘，鐘在風裡輕輕地晃。「那三下，」安諾問，「到底算誰敲的？」沒有人答得出來。銅鐘嗡了一聲，也不肯說。",
+      "en": "Who rang the bell? Nobody knows.",
+      "listen": "who",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "三下在外面。還有九下，在哪裡？",
+      "en": "Where are the other nine?",
+      "listen": "nine",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "九艘船",
+      "text": "「在夢裡。」漢克說，「夢裡也起霧，好濃好濃。我敲完三下，海上就有燈了。」\n\n「誰的船？」蒂莉問。\n\n「看不清楚。我再敲一下，它就靠岸了。船上坐著一隻羊。」\n\n蒂莉笑出聲來。\n\n「後面還有燈。我又敲一下，又進來一艘。也是羊。再敲一下，還是羊。那些羊自己會綁纜繩，綁得可好了，綁完就排成一排，跟我點頭。」\n\n「你敲了九下。」安諾說。\n\n「所以有九艘。碼頭都滿了，全是羊。我想，好，可以收工了。」\n\n漢克說到這裡，臉上還在笑，聲音卻慢了下來。\n\n「我正要走，聽見後面還有一艘。很遠，很慢。這一艘沒有羊。船上有人在唱歌，每一句都慢半拍。」\n\n沒有人笑了。蒂莉抓住了自己的辮子。\n\n「我趕快去拉繩子，要敲第十下。」\n\n漢克低下頭，看著手裡那條毯子。毯子的角，被他捏得皺成一團。\n\n「就醒了。」他說。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "沒有霧，人不敲鐘。這條規矩，漢克守了三十年。可是他的手放在鐘繩上，沒有拿開。海上空空的，一艘船也沒有。",
+      "en": "No fog? Then Hank does not ring the bell. That is the rule.",
+      "listen": "rule",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "choice",
+      "prompt": "還差一下。那第十下，要怎麼辦？",
+      "options": [
+        {
+          "text": "現在就輕輕補敲一下",
+          "next": "c08a"
+        },
+        {
+          "text": "留著，等明天午覺再敲",
+          "next": "c08b"
+        }
+      ]
+    },
+    "c08a": {
+      "type": "narration",
+      "text": "噹。漢克敲得很輕。聲音貼著海面走出去，走了好遠，才聽不見。「這一下不算管鐘。」他說，「算跟珂拉打招呼。」",
+      "en": "Hank rings it once. It is for Cora. He says hello.",
+      "listen": "hello",
+      "next": "c09"
+    },
+    "c08b": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "也好。珂拉總是慢半拍，催不得。那我明天……得再睡一次午覺。",
+      "en": "OK. Cora is always slow. I will nap again tomorrow.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "漢克翻開鐘守簿，把今天的事寫下來：「下午起霧二十分鐘，鐘自己敲三響。夢裡十二響，進港九艘，全是羊。」他的筆沒有放下，又添了一行。",
+      "en": "Hank writes in his book. Nine boats. All sheep!",
+      "listen": "sheep",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "「一點三十五分到兩點三十五分，我沒有管鐘。沒事。」最後那兩個字，他寫得特別大。他闔上簿子，又打了一個好大的呵欠。",
+      "en": "He writes, I was not at the bell. All is well.",
+      "listen": "well",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "sailor",
+      "expr": "smile",
+      "text": "這次是真的不睏。",
+      "en": "This time, I am really not sleepy.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "all-was-well",
+      "title": "沒事",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  },
+  "status": "published"
+}

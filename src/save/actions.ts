@@ -211,7 +211,9 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'ending': {
       const reward = content.ending(action.chapter, action.ending);
       if (!reward) return refuse('unknown');
-      const { beat = 0, turns = [] } = progress.story[action.chapter] ?? {};
+      const { beat = 0, turns = [], ending = null } = progress.story[action.chapter] ?? {};
+      // 第一次走完就移到最後面：story 的順序等於完成的先後，鎮民才會說起最近這件事（quest.ts「changedTalk」）
+      if (ending === null) delete progress.story[action.chapter];
       progress.story[action.chapter] = { beat: beat + 1, at: null, ending: action.ending, turns };
       if (add(progress.questsDone, action.chapter)) { gains.xp = reward.quest ? REWARD.questXp : REWARD.endingXp; gains.berries = reward.quest ? REWARD.questBerries : REWARD.endingBerries; loot(reward);
         // 一起走完的路，希爾薇也會成長；工作線（knightXp）是另外加的

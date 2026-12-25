@@ -1,0 +1,452 @@
+{
+  "questId": "q3-hat-not-lost",
+  "title": "還沒丟的帽子",
+  "grade": 3,
+  "curriculum": [
+    "國 Be-II-4"
+  ],
+  "thread": "daily",
+  "zone": "three-lamps-harbor",
+  "giver": "妲雅",
+  "note": "老船工不必再丟東西，也能進招領處坐了。可是他和管事妲雅坐在一起，誰也不知道第一句該說什麼。",
+  "needs": [
+    "done:m3-blank-column"
+  ],
+  "cast": {
+    "woman": "妲雅",
+    "old-courier": "老船工",
+    "girl": "蒂莉"
+  },
+  "beats": [
+    {
+      "object": "lost-found",
+      "at": "a01",
+      "until": "b01",
+      "objective": "蒂莉在招領處的窗台上擺貝殼，要大家猜一件事。到招領處門口看看"
+    },
+    {
+      "object": "lamp-one",
+      "at": "b01",
+      "until": "c01",
+      "objective": "老船工沒有回家。到碼頭的第一根燈柱旁邊，陪他坐一下"
+    },
+    {
+      "object": "lost-found",
+      "at": "c01",
+      "objective": "第二天下午，妲雅在招領處等你們，去看看她寫了什麼"
+    }
+  ],
+  "changes": [
+    {
+      "object": "lost-found",
+      "talk": [
+        "窗邊有兩張椅子，背後各刻著號碼：三十二、三十三。號碼底下，都有名字。",
+        "門板上釘著告示：「冬季每天下午，不必遺失任何東西，也可以進來坐。」底下多了一行小字：「請自己帶話來。沒有話，帶麵包也可以。」"
+      ]
+    },
+    {
+      "object": "lamp-one",
+      "talk": [
+        "柱子上刻著一行字：「給出門的人。」",
+        "石頭上還有老船工坐過的印子。他現在很少來了，下午都有事。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我猜，今天他們一句話也不會說！你們也來猜。",
+      "en": "They will not say a word. What do you think?",
+      "listen": "word",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "窗子裡面坐著兩個人，中間一張桌子，桌上兩個麵包，一大一小。管事妲雅看著茶杯，老船工看著自己的帽子。屋裡很暖，誰也沒有開口。",
+      "en": "Two people sit at a table. Nobody talks.",
+      "listen": "table",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他們吵架了？",
+      "en": "Are they angry?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "才沒有！以前他每個星期都來，兩個人講到天黑。",
+      "en": "No! Before, they talked all day.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "以前，老船工每個星期丟一樣東西。手套、腰帶、湯匙，全丟在招領處門口，才有理由進去領。妲雅看出來了，就貼了告示：冬天下午，不必丟東西，也可以進來坐。",
+      "en": "He lost his things here every week. He wanted to come in and talk.",
+      "listen": "week",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "choice",
+      "prompt": "蒂莉把貝殼排在窗台上：「你猜，他們今天會說幾句？」",
+      "options": [
+        {
+          "text": "一句也沒有",
+          "next": "a07a"
+        },
+        {
+          "text": "兩句",
+          "next": "a07b"
+        },
+        {
+          "text": "十句",
+          "next": "a07c"
+        }
+      ]
+    },
+    "a07a": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "跟我一樣！那我們要對一起對，要錯一起錯。",
+      "en": "Me, too! We think the same.",
+      "next": "a08"
+    },
+    "a07b": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "兩句？你太看得起他們了。",
+      "en": "Two? That is a lot!",
+      "next": "a08"
+    },
+    "a07c": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "十句？那是還要丟東西的時候。",
+      "en": "Ten? No way!",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "幼龍猜一百句，因為牠自己就說得完。大家擠在窗台底下等。太陽斜了，老船工清清喉嚨：「今天風大。」妲雅說：「嗯。」老船工戴上帽子，走了。",
+      "en": "It is windy today, he says. Yes, says Daya. Then he goes home.",
+      "listen": "windy",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "兩句。……「嗯」也算一句嗎？算，算。",
+      "en": "Two. Is Yes a word? OK, it is.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "猜錯的人，要戴上那頂沒人領的大草帽。幼龍錯得最多，由牠來戴。帽子一蓋下來，牠只剩一條尾巴露在外面。",
+      "en": "The dragon loses. It must wear a big hat.",
+      "listen": "hat",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "裡面好黑。……外面有人在嘆氣。",
+      "en": "It is dark in here. Someone is sad.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "牠的耳朵最好。你們順著嘆氣聲看過去，老船工往碼頭走了，沒有往家裡走。他在第一根燈柱底下坐下來，把帽子拿在手上，轉過來，又轉過去。",
+      "en": "The old man does not go home. He sits under the lamp.",
+      "listen": "lamp",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "「我掉了帽子。」……不對。帽子在這裡。",
+      "en": "I lost my hat. No. It is here.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "您在練習說話？",
+      "en": "What do you want to say?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "以前一推開門，第一句是現成的：「我掉了東西。」",
+      "en": "I always said, I lost something.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "她就問：「長什麼樣子？」光是一只手套，我就能說一個下午。",
+      "en": "She always asked, What does it look like?",
+      "listen": "like",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "他用拇指把帽簷撫平。「現在不用掉了。門一推開，她說：『請坐。』我就坐下了。然後呢？」他望著海，「活到七十幾歲，沒有人教過我下一句。」",
+      "en": "Now she says, Please sit down. I do not know what to say.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那就再丟一次。",
+      "en": "Then lose it again!",
+      "listen": "again",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "不行。她都替我貼了告示，再丟，就不老實了。",
+      "en": "No. I can't do that now.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "choice",
+      "prompt": "你想跟老船工說……",
+      "options": [
+        {
+          "text": "「妲雅也在找下一句。」",
+          "next": "b09a"
+        },
+        {
+          "text": "「你還有很多東西，沒說過長什麼樣子。」",
+          "next": "b09b"
+        }
+      ]
+    },
+    "b09a": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "她？她告示寫得那麼好。……對，她今天也只說了一個「嗯」。",
+      "en": "She only said Yes. Maybe she is lost, too.",
+      "next": "b10"
+    },
+    "b09b": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "還有什麼？能丟的我都丟過了，只剩這雙腳。",
+      "en": "I lost it all. Only my feet are left!",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "你們走回去的時候，天已經黑了。招領處的窗子還亮著。妲雅一個人坐著，桌邊放著一塊縫了一半的墊子。她蘸了墨，寫一行，劃掉，再寫一行。",
+      "en": "It is night. Daya is still writing.",
+      "listen": "writing",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "第二天下午，窗邊的椅子上多了一塊新墊子。老船工還沒有來。妲雅向你們招招手，把一本登記簿抱在胸前，抱得很緊。",
+      "en": "It is the next afternoon. Daya has a book in her hands.",
+      "listen": "book",
+      "next": "c01a"
+    },
+    "c01a": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我不會聊天，只會登記。先考考你們，看我寫得清不清楚。",
+      "en": "I am not good at talking. I can only write.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "四隻腳，一隻比較短。坐久了，它會嘎一聲。這是什麼？",
+      "en": "It has four legs. One is short. What is it?",
+      "listen": "legs",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "choice",
+      "prompt": "妲雅拿著登記簿，等你們猜。",
+      "options": [
+        {
+          "text": "一隻老鵝",
+          "next": "c04a"
+        },
+        {
+          "text": "一張椅子",
+          "next": "c04b"
+        },
+        {
+          "text": "一張桌子",
+          "next": "c04c"
+        }
+      ]
+    },
+    "c04a": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "鵝只有兩隻腳，也不給人坐。是椅子。你自己看。",
+      "en": "No. A goose has two legs. It is a chair.",
+      "next": "p01"
+    },
+    "c04b": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "椅子。好，看來我寫得夠清楚。你自己看。",
+      "en": "Yes, a chair. Good. Please read this.",
+      "listen": "chair",
+      "next": "p01"
+    },
+    "c04c": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "誰會去坐桌子？是椅子。……這一條我再改清楚一點。你自己看。",
+      "en": "Do you sit on a table? It is a chair.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "招領登記簿",
+      "text": "【填寫的規矩】\n東西、在哪裡找到的、特徵、主人、狀態，五格都要填。少一格，就不能蓋章。\n\n【三十一號】\n東西：右手手套一只。\n在哪裡找到的：旅店，湯鍋旁邊。\n特徵：聞起來有魚。\n主人：漢克。\n狀態：已尋獲。\n\n【三十二號】\n東西：椅子一張。\n在哪裡找到的：本處窗邊。\n特徵：四隻腳，一隻比較短。坐久了，會嘎一聲。\n主人：妲雅。\n狀態：已尋獲。\n\n【三十三號】\n東西：椅子一張。\n在哪裡找到的：本處窗邊，三十二號對面。\n特徵：四隻腳，一樣長。墊子是新縫的，昨天縫到半夜。每天下午，椅子上都有人，他只吃小的麵包，把大的推給別人。\n主人：\n狀態：已尋獲。\n\n【附記】\n領東西的人，要說出一件登記簿上沒有寫的特徵。椅子也一樣。",
+      "glossary": [
+        {
+          "word": "尋獲",
+          "meaning": "找到了"
+        },
+        {
+          "word": "特徵",
+          "meaning": "讓人一看就認得的地方"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-hat-not-lost-p01-1",
+          "level": "infer",
+          "prompt": "照規矩，三十三號還不能蓋章。為什麼？",
+          "choices": [
+            "特徵寫得太長了",
+            "還沒找到那張椅子",
+            "主人那一格空著",
+            "沒寫在哪裡找到"
+          ],
+          "answer": 2,
+          "explanation": "規矩說「五格都要填。少一格，就不能蓋章。」三十三號的「主人」後面沒有字。"
+        },
+        {
+          "id": "q3-hat-not-lost-p01-2",
+          "level": "infer",
+          "prompt": "從「昨天縫到半夜」，看得出妲雅怎麼樣？",
+          "choices": [
+            "白天總是忙到沒有空",
+            "從來沒有學過縫東西",
+            "怕椅子被別人搬走",
+            "很看重坐這裡的人"
+          ],
+          "answer": 3,
+          "explanation": "墊子「是新縫的，昨天縫到半夜」。她還記得那個人每天下午來、只吃小的麵包，可見她很看重他。"
+        },
+        {
+          "id": "q3-hat-not-lost-p01-3",
+          "level": "interpret",
+          "prompt": "椅子從來沒有丟過，妲雅卻寫「已尋獲」。她想說的是……",
+          "choices": [
+            "椅子曾經被人偷走",
+            "這個客人找到位子了",
+            "她把狀態這一格寫錯",
+            "椅子太舊，該賣掉了"
+          ],
+          "answer": 1,
+          "explanation": "三十三號寫的是常常來坐的那個人。她用登記簿的話告訴他：這裡有一張椅子是他的，不必再找了。"
+        }
+      ],
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "門開了。老船工站在門口，帽子抓在手上。「今天風……」他才說到一半，妲雅就把登記簿往前一推，坐得直直的，拿起了筆。",
+      "en": "The door opens. Daya takes her pen.",
+      "listen": "pen",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "請坐。……不，請先站著。您要領什麼？",
+      "en": "Sit down. No, wait. What did you lose?",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "老船工愣了一下。他低頭讀登記簿，讀到三十三號，又抬頭看窗邊那個新縫的墊子。他的背挺直了。這一句，他會。",
+      "en": "He reads the book. He knows what to say now!",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "沒有寫的特徵",
+      "text": "「我要領一張椅子。」老船工說。\n\n「長什麼樣子？」妲雅問。\n\n「四隻腳，一樣長。」\n\n「這裡寫了。要說一件沒有寫的。」\n\n老船工繞著椅子走了一圈，彎下腰，拍拍其中一隻腳。\n\n「這隻腳，剛擺出來的時候會搖。後來有一天，它就不搖了。」\n\n「對，」妲雅說，「我還以為是木頭自己想通了。」\n\n「釘子是船上用的，頭比較扁。我趁你去倒茶，釘的。」\n\n妲雅忘了寫字。她蹲下去看，看到一根扁頭的釘子。\n\n「還有呢？」她問。\n\n「還有，坐這張椅子，看得到碼頭的三盞燈。坐你那張，只看得到牆。」老船工把帽子轉了半圈，「我一直想跟你換位子。又怕你問我為什麼。」\n\n「為什麼？」\n\n「燈比較好看。」\n\n妲雅站起來，把茶杯端到對面去，又把他的茶杯端過來。\n\n「從今天起，一天換一次。」她說。\n\n然後她拿出一籃水煮蛋，說起她那個走路很快的表姊。\n\n窗台底下，蒂莉用貝殼數他們說了幾句。數到四十七，貝殼不夠用了。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "特徵說對了。主人這一格，要寫名字。",
+      "en": "That is right. Now I need a name.",
+      "listen": "need",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "妲雅的筆停在紙上。手套、腰帶、湯匙、帽子，她替他登記過那麼多次，每一次都只寫「老船工」。她從來沒有問過。",
+      "en": "She does not know his name. She never asked.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "old-courier",
+      "expr": "smile",
+      "text": "萊納。我叫萊納。",
+      "en": "Rainer. My name is Rainer.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "「萊納。」妲雅念了一遍，寫好，把墨水吹乾。五格都填滿了，她用力蓋下一個章，才把簿子轉過去給他看。萊納伸手去拿帽子，拿起來，又掛回椅背上。",
+      "en": "Daya writes it down. Rainer puts his hat on the chair.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "帽子先放這裡。這次沒有丟，是放。",
+      "en": "My hat stays here. It is not lost.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "smile",
+      "text": "明天猜別的：他們要到幾點，才想起來該回家？",
+      "en": "New game! When will they go home?",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "number-thirty-three",
+      "title": "三十三號，已尋獲",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  },
+  "status": "published"
+}

@@ -1,0 +1,394 @@
+{
+  "questId": "q3-uneven-braids",
+  "title": "一長一短的辮子",
+  "grade": 3,
+  "curriculum": [
+    "國 Bb-II-2"
+  ],
+  "thread": "daily",
+  "zone": "three-lamps-harbor",
+  "giver": "蒂莉",
+  "note": "蒂莉的辮子一長一短。左邊是爸爸綁的，右邊是媽媽綁的，兩個人都說，自己那一邊才對。",
+  "needs": [
+    "done:ch-g3-harbor-bowl"
+  ],
+  "cast": {
+    "girl": "蒂莉",
+    "sailor": "漢克",
+    "innkeeper": "瑪莎"
+  },
+  "beats": [
+    {
+      "object": "tilly",
+      "at": "a01",
+      "until": "b01",
+      "objective": "蒂莉站在旅店裡，拿繩子量自己的辮子。過去看看"
+    },
+    {
+      "object": "hank",
+      "at": "b01",
+      "until": "c01",
+      "objective": "漢克說，他綁辮子只是順便。到棧橋找漢克，用蒂莉的簿子問問他"
+    },
+    {
+      "object": "martha",
+      "at": "c01",
+      "objective": "換媽媽了。回旅店找瑪莎，問問右邊那條辮子"
+    }
+  ],
+  "changes": [
+    {
+      "object": "tilly",
+      "talk": [
+        "今天左邊短一根手指，右邊長一根手指。很好，沒有人生病。",
+        "別告訴爸爸媽媽，我早上是假裝沒睡醒的。這件事，我們家只有三個人知道。……咦？"
+      ]
+    },
+    {
+      "object": "hank",
+      "talk": [
+        "今天綁得正不正？左邊那條。再看一次，仔細看。",
+        "我換了一把齒比較寬的梳子。她說不痛了。我本來就知道，只是順便。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "哪一邊比較長？不准說「差不多」。",
+      "en": "Which one is long? Look again!",
+      "listen": "long",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "蒂莉把兩條辮子拉到前面，用繩子去比。右邊那條垂到第三顆扣子，鬆鬆軟軟的。左邊那條只到第二顆，綁得好緊，硬得可以拿來敲門。",
+      "en": "The right one is long. The left one is short and hard.",
+      "listen": "short",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "它們不是同一天出生的。",
+      "en": "They do not have the same birthday.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "是不同的人綁的！左邊是爸爸，右邊是媽媽。",
+      "en": "Dad does the left. Mom does the right!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "爸爸說要綁緊，風才吹不散。媽媽說要鬆，頭才不會痛。",
+      "en": "Dad likes it tight. Mom does not.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "今天早上，兩個人為了這件事，講到鍋子裡的粥都乾了。蒂莉坐在中間，頭往左邊歪一下，再往右邊歪一下，誰拉得用力，就往誰那裡歪。",
+      "en": "They talk and talk. Tilly sits in the middle.",
+      "listen": "middle",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你不想叫他們綁成一樣嗎？",
+      "en": "Do you want them the same?",
+      "listen": "same",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "蒂莉左右看看，把你們拉到牆角，從大圍裙的口袋裡抽出一本小簿子。封面寫著：「不可以看。」底下又加了一行：「補頁人可以。」",
+      "en": "Tilly has a small book. Do not look, it says. But you can.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "辮子簿",
+      "text": "【第一天】\n爸爸綁左邊。他的手很粗，一直勾到我的頭髮，他就一直說對不起。綁好了，他看一看，說歪了，拆掉重綁。其實沒有歪。\n媽媽綁右邊。她本來在煮湯。她把鍋子從火上拿下來，才來替我梳頭。後來那鍋湯又重新熱了一次。\n\n【第二天】\n爸爸問我，昨天的辮子散了沒有。我說沒有。他走到棧橋還在笑，走過頭了，又走回來。\n\n【第三天】\n我早起，自己綁好了。兩邊一樣長，很漂亮。\n爸爸拿著梳子進來，看到了，說：「喔。」他就去擦鐘。鐘昨天才擦過。\n媽媽也拿著梳子進來，說：「會自己綁啦。」她去切蘿蔔，切了一大盆，我們吃了三天。\n\n【第四天】\n我醒得很早。我把頭髮弄亂，躺回去，假裝還在睡。",
+      "questions": [
+        {
+          "id": "q3-uneven-braids-p01-1",
+          "level": "infer",
+          "prompt": "第三天，漢克為什麼跑去擦昨天才擦過的鐘？",
+          "choices": [
+            "鐘上又沾到了海鳥的羽毛",
+            "瑪莎叫他趕快去把鐘擦乾淨",
+            "不用綁辮子，他有點失落",
+            "他想讓蒂莉看看鐘有多亮"
+          ],
+          "answer": 2,
+          "explanation": "他「拿著梳子進來」，看到辮子已經綁好了，只說了一聲「喔」。他還想替女兒綁，手空了下來，才去做一件不必做的事。"
+        },
+        {
+          "id": "q3-uneven-braids-p01-2",
+          "level": "retrieve",
+          "prompt": "第一天，瑪莎替蒂莉梳頭以前，先做了什麼？",
+          "choices": [
+            "把鍋子從火上拿下來",
+            "把漢克綁的辮子拆掉",
+            "切了一大盆的蘿蔔",
+            "把梳子拿給漢克用"
+          ],
+          "answer": 0,
+          "explanation": "簿子上寫：「她把鍋子從火上拿下來，才來替我梳頭。」"
+        },
+        {
+          "id": "q3-uneven-braids-p01-3",
+          "level": "interpret",
+          "prompt": "第四天，蒂莉為什麼把頭髮弄亂？",
+          "choices": [
+            "她覺得自己綁得一點也不漂亮",
+            "她想在床上再多睡一下子",
+            "她忘了昨天是怎麼綁的",
+            "她想讓爸爸媽媽再替她梳頭"
+          ],
+          "answer": 3,
+          "explanation": "她會綁，而且綁得「很漂亮」。可是看到爸爸媽媽拿著梳子沒事做，她就把頭髮弄亂，讓他們還有得忙。"
+        }
+      ],
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "他們都說只是順便。順便的人，會這樣嗎？你們去問。",
+      "en": "They say it is nothing. Go and ask them!",
+      "listen": "ask",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "漢克坐在鐘底下，手裡拿著一截繩子，低著頭，編成一條細細的辮子。看見你們，他一把塞進口袋，露了一小段在外面。",
+      "en": "Hank makes a braid from rope. He sees you. He hides it.",
+      "listen": "rope",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "辮子？那有什麼好問的。小事，小事。",
+      "en": "The braid? It is a small thing.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "testify",
+      "speaker": "sailor",
+      "prompt": "漢克說了四句話。哪兩句和〈辮子簿〉對不上？",
+      "claims": [
+        {
+          "text": "我的手粗，會勾到頭髮，所以綁得慢一點。"
+        },
+        {
+          "text": "我隨便綁一綁就走，從來不看第二眼。",
+          "evidence": "again",
+          "reply": "……她連這個都寫了？那天真的歪了。有一點點。你們沒看到而已。"
+        },
+        {
+          "text": "左邊綁得緊，走到哪裡都不會散。"
+        },
+        {
+          "text": "哪天她自己會綁了，我才輕鬆呢！",
+          "evidence": "oh",
+          "reply": "我說了「喔」。……那個「喔」，是高興的「喔」。後來擦鐘的時候，才變成別的「喔」。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "hook",
+          "title": "第一天：爸爸的手",
+          "quote": "他的手很粗，一直勾到我的頭髮"
+        },
+        {
+          "id": "again",
+          "title": "第一天：歪了",
+          "quote": "他看一看，說歪了，拆掉重綁。其實沒有歪。"
+        },
+        {
+          "id": "laugh",
+          "title": "第二天：散了沒有",
+          "quote": "他走到棧橋還在笑，走過頭了，又走回來。"
+        },
+        {
+          "id": "oh",
+          "title": "第三天：梳子",
+          "quote": "爸爸拿著梳子進來，看到了，說：「喔。」他就去擦鐘。鐘昨天才擦過。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "漢克把口袋裡那截繩子拿出來，放在膝蓋上。原來他每天晚上守鐘，都在練習。編得最好的一條，他已經拆開重編了八次，還是說歪了。",
+      "en": "He does it every night. He uses this rope.",
+      "listen": "night",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "sailor",
+      "expr": "gentle",
+      "text": "安諾那時候，我天天忙，一次也沒替他梳過頭。一轉眼，他都比我高了。",
+      "en": "Arno was small. I was busy. Now he is tall.",
+      "listen": "tall",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "安諾的頭髮很短。",
+      "en": "Arno has short hair.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "……對。那也可以梳啊。",
+      "en": "Yes. But I can still comb it.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "你們去問瑪莎。她兩下就綁好，她才是順便！",
+      "en": "Go and ask Martha. She is so fast!",
+      "listen": "fast",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "瑪莎正在收碗。她聽完，笑了一聲。「我當然是順便，」她說，「手一伸就好了。」可是離爐火遠遠的架子上，擺著一把梳子，用厚厚的布包著，怕它冰。",
+      "en": "Martha has a comb in a cloth. She keeps it warm.",
+      "listen": "warm",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "用布包起來，是怕冰到她？",
+      "en": "Is it warm for Tilly?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "gentle",
+      "text": "……從前有個人，一碰到冰梳子就尖叫。叫得整個渡口都聽見。",
+      "en": "My sister did not like a cold comb.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "她說她不會",
+      "text": "「珂拉也是兩條辮子，」瑪莎說，「從她有頭髮那天起，就是我綁的。她坐不住，一條還沒綁完，人已經跑到門口，我只好追著她綁。\n\n我嫁到港口那天早上，也替她綁了。她跟在驢車後面跑，一邊跑一邊唱，左邊那條散開了。我想，沒關係，下次回去再替她綁緊。\n\n下次回去，她果然坐在門口等我，頭髮亂七八糟，手裡拿著梳子。她說：『姊姊，我不會。』\n\n每一次都這樣。她九歲說不會，十二歲說不會，長到十五歲了，還是說不會。」\n\n「她好笨喔。」幼龍說。\n\n「有一年，我提早到了。」瑪莎拿起梳子，在手心裡轉了一圈，「她沒看見我。她正在替隔壁的小女孩綁辮子，綁得又快又漂亮，還編了一朵蘆花進去。\n\n我就退出去，躲到柴堆後面站了一會兒，等她把自己的頭髮弄亂。」\n\n「你沒有說？」希爾薇問。\n\n「說什麼？」瑪莎說，「她坐下來，我就綁。綁得很慢很慢。」",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你們誰也沒有出聲。樓梯那邊吱了一聲。蒂莉抱著膝蓋，坐在最上面那一階，不知道聽了多久。兩條辮子，一條垂在左邊，一條垂在右邊。",
+      "en": "Tilly sits on the stairs. She heard it all.",
+      "listen": "stairs",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "媽媽，那我第四天……你也知道？",
+      "en": "Mom, did you know about me, too?",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "smile",
+      "text": "第四天怎麼了？我只知道，我女兒的頭髮好亂。",
+      "en": "Know what? Your hair was a mess, that is all.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "choice",
+      "prompt": "蒂莉小聲問你：「那以後，我要不要自己綁？」",
+      "options": [
+        {
+          "text": "「你想自己綁的那天，就自己綁。」",
+          "next": "c08a"
+        },
+        {
+          "text": "「明天先假裝沒睡醒吧。」",
+          "next": "c08b"
+        }
+      ]
+    },
+    "c08a": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "嗯。那一天……不是明天。後天也不是。",
+      "en": "Yes, one day. But not tomorrow.",
+      "next": "c09"
+    },
+    "c08b": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我本來就要！我連打呼都練好了。",
+      "en": "Yes! I can look very sleepy. Look!",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "第二天早上，蒂莉躺得直直的，眼睛閉得好緊，睫毛一直抖。門開了，漢克拿著梳子。另一扇門也開了，瑪莎拿著另一把梳子，剛剛才從布裡拿出來。",
+      "en": "It is morning. Tilly closes her eyes. Here come two combs!",
+      "listen": "combs",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "你那邊太鬆了，風一吹就散。",
+      "en": "Your side is not good. The wind will open it.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "你那邊太緊了，她眼睛都給你拉斜了。",
+      "en": "Your side is too tight. Look at her eyes!",
+      "listen": "eyes",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "兩個人越講越大聲，手上卻越來越輕。蒂莉的頭往左邊歪一下，往右邊歪一下，嘴角怎麼壓都壓不住。安諾在樓下攪著粥，今天沒有煮乾。",
+      "en": "They talk and talk. But their hands are gentle. Tilly smiles.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "smile",
+      "text": "都不對。明天再綁一次。",
+      "en": "No, no. Do it again tomorrow.",
+      "listen": "again",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "again-tomorrow",
+      "title": "明天再綁一次",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  },
+  "status": "published"
+}

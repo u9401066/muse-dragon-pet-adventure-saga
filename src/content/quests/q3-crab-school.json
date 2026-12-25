@@ -1,0 +1,400 @@
+{
+  "questId": "q3-crab-school",
+  "title": "開始收徒弟的螃蟹",
+  "grade": 3,
+  "curriculum": [
+    "英 Aa-II-1"
+  ],
+  "thread": "companion",
+  "zone": "three-lamps-harbor",
+  "giver": "補網蟹",
+  "note": "補網蟹開班教補網。第一課不拿梭子，要大聲說「請幫忙」。可是老師自己越說越小聲。",
+  "needs": [
+    "done:m3-fourth-post"
+  ],
+  "cast": {
+    "net-crab": "補網蟹",
+    "girl": "蒂莉",
+    "sailor": "泰德",
+    "finn": "芬恩"
+  },
+  "beats": [
+    {
+      "object": "net",
+      "at": "a01",
+      "until": "b01",
+      "objective": "碼頭的漁網旁邊擺了六塊舊船板，補網蟹要開班了。去找個位子坐下"
+    },
+    {
+      "object": "crates",
+      "at": "b01",
+      "until": "c01",
+      "objective": "起風了！碼頭左邊的木箱旁邊，補網蟹夾著一張大網。快去看看"
+    },
+    {
+      "object": "net",
+      "at": "c01",
+      "objective": "大網收好了。回到漁網旁邊，把第一課上完"
+    }
+  ],
+  "changes": [
+    {
+      "object": "net",
+      "talk": [
+        "六塊船板排成半圈，從 A 到 F。補網蟹說：“Sit down, please.” 想坐哪一塊，先把字母念出來。",
+        "有人在漁網底下大聲說：“Help me, please!” 沒有破洞，也沒有卡住。牠在備課。"
+      ]
+    },
+    {
+      "object": "crates",
+      "talk": [
+        "木箱上釘了六根木釘，寫著 A 到 F。大網的六條繩子，一條一條綁得很牢。",
+        "箱子旁邊刻著一行小字：「起風了，先喊人，再拉網。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "六塊舊船板在漁網旁邊圍成半圈，每一塊都留著一個大大的字母，從 A 排到 F。補網蟹爬上倒扣的木桶，舉起木梭，敲了三下。",
+      "en": "Six seats! A, B, C, D, E, F. The crab is the teacher.",
+      "listen": "seats",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "net-crab",
+      "text": "“Good morning! Sit down, please.”",
+      "en": "Good morning! Sit down, please.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "早安，請坐。漁夫泰德坐 A，蒂莉坐 C，芬恩坐 E。補網蟹看看幼龍，舉起左邊的鉗子：“D, please.” 再看看你，舉起右邊的鉗子：“B, please.”",
+      "en": "B, please.",
+      "listen": "B",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "choice",
+      "prompt": "“B, please.” 你的位子是哪一塊？",
+      "options": [
+        {
+          "text": "B",
+          "next": "a05a"
+        },
+        {
+          "text": "D",
+          "next": "a05b"
+        },
+        {
+          "text": "E",
+          "next": "a05c"
+        }
+      ]
+    },
+    "a05a": {
+      "type": "line",
+      "speaker": "net-crab",
+      "text": "“B! Very good.”",
+      "en": "B! Very good.",
+      "next": "a06"
+    },
+    "a05b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這是 D，我的！B 有兩個肚子，D 只有一個。你在那邊。",
+      "en": "This is D. It is my seat! B has two tummies.",
+      "next": "a06"
+    },
+    "a05c": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“This is E.” 這是 E。聽起來有點像，B 要先閉一下嘴巴。",
+      "en": "This is E. For B, close your lips first.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "大家坐好，伸出手，等著拿木梭。補網蟹卻把木梭藏到背後去了。“Lesson one,” 牠說，“No net today.” 第一課，今天不碰漁網。",
+      "en": "The crab says, Lesson one. No net today.",
+      "listen": "lesson",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "net-crab",
+      "text": "“Say this. HELP ME, PLEASE!”",
+      "en": "Say this. Help me, please!",
+      "listen": "please",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "請幫忙。第一次，喊得木桶都震了一下。牠說，好的老師要示範五次。第二次小了一點，第三次又小了一點。第五次，只看見牠的嘴巴在動。",
+      "en": "The crab says it five times. It gets very, very soft.",
+      "listen": "five",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "老師，後面的聽不見！",
+      "en": "Teacher, we can't hear you!",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "net-crab",
+      "text": "“This is hard.”",
+      "en": "This is hard.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "牠說，這一句好難，說完就縮到木桶後面去了。輪到學生。泰德搖頭，說他沒有事情要人幫忙。芬恩也搖頭。蒂莉一面看，一面在簿子上寫個不停。",
+      "en": "Now the students. Ted says no. Finn says no.",
+      "listen": "students",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "補網班上課筆記",
+      "text": "（蒂莉坐 C，字也是蒂莉寫的）\n\n【規矩】\n一、照字母坐。船板從 A 排到 F。\n二、大網有六條繩子，繩頭也掛著字母牌。老師喊哪一個，就拉哪一條。\n三、第一課沒學會，不能碰木梭。\n\n【老師示範】\n第一次，海鷗都飛走了。\n第二次，賣魚的阿姨回過頭來。\n第三次，只有我們班聽見。\n第四次，只有幼龍聽見。\n第五次，老師說牠有說。\n\n【同學】\n泰德說：「我又沒有事。」他的鞋帶夾在船板底下，坐下來就沒有再站起來過。\n芬恩說：“I am fine.” 我沒事。他說了三遍。說第三遍的時候，老師盯著他看了好久。\n幼龍說：「請幫忙！我餓了！」老師說，聲音滿分。\n\n【我問老師】\n為什麼第一課不是補網？\n老師說，牠從前很會補網，什麼洞都會補。後來牠自己卡在繩子裡，卡了好多天，每天都跟自己說：“I am fine.”",
+      "questions": [
+        {
+          "id": "q3-crab-school-p01-1",
+          "level": "retrieve",
+          "prompt": "老師第四次示範，誰聽見了？",
+          "choices": [
+            "只有幼龍",
+            "賣魚的阿姨",
+            "全班同學",
+            "碼頭的海鷗"
+          ],
+          "answer": 0,
+          "explanation": "筆記上寫著：「第四次，只有幼龍聽見。」賣魚的阿姨聽見的是第二次。"
+        },
+        {
+          "id": "q3-crab-school-p01-2",
+          "level": "infer",
+          "prompt": "芬恩說第三遍「我沒事」，老師為什麼盯著他看？",
+          "choices": [
+            "他說得還不夠大聲",
+            "他坐到別人的位子",
+            "他忘了海語要怎麼說",
+            "牠自己也說過這句話"
+          ],
+          "answer": 3,
+          "explanation": "老師卡在繩子裡的那些天，每天都跟自己說 “I am fine.” 所以牠聽得出來，說沒事的人，不一定真的沒事。"
+        },
+        {
+          "id": "q3-crab-school-p01-3",
+          "level": "interpret",
+          "prompt": "補網蟹為什麼把「請幫忙」排在第一課？",
+          "choices": [
+            "牠的木梭還不夠分給大家",
+            "牠想先聽聽誰的聲音大",
+            "手再巧，也會需要別人",
+            "牠太久沒補網，忘了怎麼教"
+          ],
+          "answer": 2,
+          "explanation": "牠「什麼洞都會補」，卻還是卡在繩子裡好多天。一個人解不開的時候，要先開得了口。"
+        }
+      ],
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "下課的時候，海上的雲跑得很快。補網蟹望著晒在木箱旁邊的那張大網，說了一句什麼。大家忙著替泰德拔鞋帶，沒有人聽見。",
+      "en": "The wind is coming. The crab says something. Nobody hears.",
+      "listen": "coming",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "一陣大風從屋頂上翻下來。大網鼓成一顆球，扯掉了五根木釘，往水邊滾。補網蟹用鉗子夾住最後一根繩子，八隻腳在地上刮出八條線。",
+      "en": "A big wind! The net goes to the water. The crab holds on.",
+      "listen": "wind",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "net-crab",
+      "text": "“I am fine!”",
+      "en": "I am fine!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "我沒事。牠一邊說，一邊往後滑，滑過一塊石板，又滑過一塊。碼頭上的人都低著頭，壓住自己的帽子。牠又說了一句，好小聲。",
+      "en": "It is not fine. It says something. It is too soft.",
+      "listen": "soft",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "是第五次那種。只有嘴巴在動。",
+      "en": "Its mouth moves. I can't hear it.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第六次",
+      "text": "補網蟹又滑過了一塊石板。\n\n牠會補網。破一個洞，牠補一個洞，破一百個洞，牠也補得完。可是現在網子沒有破，網子只是要走了，比牠重，比牠大，還帶著風。\n\n這種時候要怎麼辦，牠今天早上才教過。\n\n牠張開嘴巴。\n\n“Help……”\n\n風把那個字吹走了。\n\n再過兩塊石板就是水。牠可以放開。放開就沒事了，螃蟹又不怕水。可是這張網，全港的人補了好久，角落裡有一格，是蒂莉補的，歪歪的，她每天都來看。\n\n補網蟹沒有放。牠把八隻腳全部撐開，閉上眼睛，吸了一口好長好長的氣。\n\n“HELP ME, PLEASE！！！”\n\n海鷗全部飛了起來。\n\n賣魚的阿姨掉了一條魚。棧橋上的漢克以為是鐘。泰德站起來就跑，鞋子還留在船板底下。芬恩把整個貨架往地上一放，那個貨架，他平常連睡覺都捨不得放。\n\n補網蟹睜開一隻眼睛。\n\n六條繩子，伸過來十幾隻手。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "泰德第一個站到靠水的那一邊，芬恩和賣魚的阿姨跟著站過去，大人排成一排。你和蒂莉、幼龍退到牆邊，拉住繩尾，兩手握好，不往手上繞。",
+      "en": "The grown-ups stand by the water. You stand by the wall.",
+      "listen": "wall",
+      "next": "b05a"
+    },
+    "b05a": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "站好了！老師，先拉哪一條？",
+      "en": "We are ready! Which rope is first?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "繩頭上的字母牌被風吹得噠噠響。補網蟹看著風的方向，站得又高又直，一個一個大聲喊：“F first! Then B! Then E! Then A! Then D!”",
+      "en": "The crab says, F first! Then B! Then E! Then A! Then D!",
+      "listen": "first",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "“F first! Then B! Then E! Then A! Then D!” 照老師喊的，一條一條拉住！",
+      "hint": "first 是第一個，then 是接著",
+      "items": [
+        "F 繩",
+        "B 繩",
+        "E 繩",
+        "A 繩",
+        "D 繩"
+      ],
+      "explanation": "F 先拉，接著是 B，再來 E，然後 A，最後 D。剩下的 C 繩，從頭到尾都在老師的鉗子裡。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "五條繩子一條一條拉緊，大球癟了下去。大人把網子往回捲，捲成長長的一條，綁回木箱上，你們才放開繩尾。C 繩還在老師手上，牠不肯放。",
+      "en": "They pull the ropes. The net comes back!",
+      "listen": "pull",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "老師，可以放了。網子綁好了。",
+      "en": "Teacher, let go. The net is safe.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "net-crab",
+      "text": "“……Oh. Thank you.”",
+      "en": "Oh. Thank you.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "大家坐回自己的字母上，頭髮都還是亂的。補網蟹爬上木桶，舉起木梭，又放下來。牠看著下面，過了一會兒才開口：“Now, you.” 輪到你們了。",
+      "en": "Now everyone sits down. The crab says, Now, you.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "那……“Help me, please.” 我的鞋帶，還在 A 底下。",
+      "en": "Help me, please. My shoe is under seat A.",
+      "listen": "under",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "四個人一起抬船板，泰德的鞋子就出來了。全班看著芬恩。他的手抓著貨架的背帶，抓了又放。“I am……” 他說了一半，停下來，重新說一次。",
+      "en": "They get his shoe. Now they look at Finn.",
+      "listen": "shoe",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Help me, please.” 我背上有個地方，癢了一個冬天。我搆不到。",
+      "en": "Help me, please. My back is itchy.",
+      "listen": "back",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "幼龍的爪子最合適。芬恩的眼睛瞇了起來，肩膀一點一點垂下去。「左邊，」他說，「上面一點。啊。」十六年來，他第一次把貨架放下這麼久。",
+      "en": "The dragon helps him. Oh, that is good! says Finn.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "choice",
+      "prompt": "輪到 B 了。“Help me, please.” 你想請大家幫什麼忙？",
+      "options": [
+        {
+          "text": "請蒂莉教我補第一格",
+          "next": "c07a"
+        },
+        {
+          "text": "請幼龍把尾巴從我的腳上拿開",
+          "next": "c07b"
+        }
+      ]
+    },
+    "c07a": {
+      "type": "narration",
+      "text": "蒂莉把她補的那一格指給你看。「先歪一次，」她說，「第二次就沒那麼歪了。」你補了一格，比她的還歪。她高興極了。",
+      "en": "Tilly helps you. Yours is not straight. She is very happy.",
+      "next": "c08"
+    },
+    "c07b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那是你的腳？我的尾巴還以為，B 的地板比較軟。",
+      "en": "Is it your foot? My tail likes it. It is soft.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "太陽下山了。漢克也來了，站在空著的 F 旁邊。補網蟹在木桶上轉了三圈，牠有一句話想說，鉗子一直擋著嘴巴。大家等著，誰也沒有先走。",
+      "en": "It is late. Hank stands by F. The crab wants to talk. Everyone waits.",
+      "listen": "waits",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "net-crab",
+      "text": "“Come again, please.”",
+      "en": "Come again, please.",
+      "listen": "come",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "明天也請你們來。這一句，跟早上第四次一樣小聲，連浪都比它響。可是 A、B、C、D、E，還有站在 F 旁邊的漢克，每一個人都聽見了。",
+      "en": "It is very soft. But everyone can hear it.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "lesson-one-done",
+      "title": "第一課上完了",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  },
+  "status": "published"
+}

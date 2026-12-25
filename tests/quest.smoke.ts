@@ -121,6 +121,11 @@ describe('smoke：支線進度', () => {
     p.story['q3-demo']!.ending = '別的';
     expect(changedTalk([two], 'millstone', 'a', p)).toEqual(['共用']);
   });
+  test('同一個人有好幾件事做完，說的是最近那一件', () => {
+    const { progress: p } = defaultSave(), about = (id: string) => ({ ...quest, questId: id, changes: [{ object: 'a', talk: [id] }] }) as unknown as Quest, end = { beat: 9, at: null, ending: 'x', turns: [] };
+    p.story['q3-late'] = end; p.story['q3-early'] = end;
+    expect(changedTalk([about('q3-early'), about('q3-late')], 'millstone', 'a', p)).toEqual(['q3-early']);
+  });
   test('主線的下一幕最優先，做完才換下一幕', () => {
     const { progress: p } = defaultSave(), act = (n: number, needs: string) => ({ ...quest, questId: `m3-${n}`, thread: 'main', act: n, needs: [needs] }) as unknown as Quest;
     const list = [{ ...quest, questId: 'q3-side', needs: [] } as unknown as Quest, act(3, 'done:m3-2'), act(2, 'done:ch')];

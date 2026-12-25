@@ -1,0 +1,409 @@
+{
+  "questId": "q3-backward-knot",
+  "title": "反著打的結",
+  "grade": 3,
+  "curriculum": [
+    "社 Aa-II-2"
+  ],
+  "thread": "greywater",
+  "zone": "three-lamps-harbor",
+  "giver": "莎賓",
+  "note": "補網的莎賓打的結，和全港的人都相反。徒弟說她是左撇子，可是她的木梭明明拿在右手。",
+  "needs": [
+    "done:m3-fourth-post"
+  ],
+  "cast": {
+    "woman": "莎賓",
+    "man": "大徒弟",
+    "sailor": "泰德"
+  },
+  "beats": [
+    {
+      "object": "backknot-sabin",
+      "at": "a01",
+      "until": "b01",
+      "objective": "補網人家門口，六個徒弟的手全打結了。去看看補網的莎賓怎麼教"
+    },
+    {
+      "object": "knot-post",
+      "at": "b01",
+      "until": "c01",
+      "objective": "泰德要莎賓改成跟大家一樣。陪莎賓走到碼頭的繫船石旁邊"
+    },
+    {
+      "object": "backknot-sabin",
+      "at": "c01",
+      "objective": "回到補網人家門口，幫莎賓把泰德的大網補完"
+    }
+  ],
+  "adds": [
+    {
+      "id": "backknot-sabin",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "莎賓",
+      "at": [
+        13,
+        7
+      ],
+      "talk": [
+        "洞拿來我看看。大的補大網，小的補小網。",
+        "手要快，話可以慢慢說。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "backknot-sabin",
+      "talk": [
+        "昨天有個客人問我，這種結是從哪裡來的。我說，從左邊來的。",
+        "六個徒弟都用右手了，湯也喝得到了。結還是反的，我們不改。"
+      ]
+    },
+    {
+      "object": "net-house",
+      "talk": [
+        "屋簷下掛著一排木梭，大的補大網，小的補小網。每一把的握柄，都在右手邊磨出一個印子。",
+        "門口排著六雙鞋，鞋帶全都綁得很緊。要脫鞋，得記得往另外一邊解。"
+      ]
+    }
+  ],
+  "remembers": {
+    "name": "莎賓",
+    "note": "她打的結和全港相反。外婆說，水從左邊來，繩子就往左邊繞，水推它一下，它就抱緊一點。"
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "補網人家門口坐著六個徒弟，六把木梭全都拿在左手。最左邊那個把自己的袖子縫進網裡了。最右邊那個忙了一個早上，洞比原來還大。",
+      "en": "Six students mend nets. They all use their left hands.",
+      "listen": "left",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "man",
+      "text": "師傅是左撇子，所以我們也要練左手！",
+      "en": "Our teacher is left-handed. We want to be like her!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "有人抱著一團漁網跑過來，鞋帶拖在地上。是漁夫泰德。「莎賓！」他喊，「你們補的結，我想拆下來重綁，解了一個早上，越解越緊！」",
+      "en": "Ted runs here with a net. Ted says, I cannot open this knot!",
+      "listen": "open",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "你往另外一邊解。",
+      "en": "Try the other way.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "泰德往另外一邊一推。鬆了。他瞪著那條繩子，說不出話來。莎賓低頭補自己的網，穿過去，繞回來，快得看不清楚。幼龍盯著她的手，歪過頭去。",
+      "en": "He tries the other way. It opens! Sabin's hands are very fast.",
+      "listen": "fast",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她的木梭，拿在右手。",
+      "en": "She uses her right hand.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "man",
+      "text": "那是她客氣！我寫了一整本，全是證據。",
+      "en": "She is just nice. I know it! Read my book.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "師傅是左撇子的證據",
+      "text": "【第一天】\n師傅打的結，跟全港的人都相反。大家往右繞，她往左繞。所以，師傅是左撇子。\n\n【第三天】\n師傅吃飯，湯匙拿右手。我想，她是怕我們難過，故意跟我們一樣。師傅真體貼。\n\n【第七天】\n師傅掃地用右手，寫字用右手，趕貓也用右手。她裝得好辛苦。\n\n【第十天】\n我用左手補網，師傅看見了，愣了一下，問我：「你們六個，都用左手補網？」\n我說：「是啊！」我可不能讓師傅覺得，只有她跟別人不一樣。\n\n【第二十天】\n左手還是不聽話。昨天喝湯，領子喝得比我多。\n\n【第三十天】\n師傅說，她的娘這樣打，她的外婆這樣打，她們那條街，家家戶戶都這樣打。\n整條街都是左撇子！真了不起。",
+      "questions": [
+        {
+          "id": "q3-backward-knot-p01-1",
+          "level": "retrieve",
+          "prompt": "徒弟看見哪件事，就說師傅是左撇子？",
+          "choices": [
+            "她寫字和掃地都用左手",
+            "她打的結和大家相反",
+            "她自己說她是左撇子",
+            "她左手的力氣特別大"
+          ],
+          "answer": 1,
+          "explanation": "第一天寫著：「大家往右繞，她往左繞。所以，師傅是左撇子。」寫字、掃地，她用的都是右手。"
+        },
+        {
+          "id": "q3-backward-knot-p01-2",
+          "level": "infer",
+          "prompt": "第十天，莎賓聽完徒弟的話，會以為什麼？",
+          "choices": [
+            "徒弟們不想再學補網了",
+            "徒弟在跟她開玩笑",
+            "自己真的是個左撇子",
+            "六個徒弟都是左撇子"
+          ],
+          "answer": 3,
+          "explanation": "莎賓問：「你們六個，都用左手補網？」徒弟說：「是啊！」她聽了，就會當真。"
+        },
+        {
+          "id": "q3-backward-knot-p01-3",
+          "level": "interpret",
+          "prompt": "「家家戶戶都這樣打」，其實是在告訴我們什麼？",
+          "choices": [
+            "這是她家鄉大家的打法",
+            "那條街的人全是左撇子",
+            "她外婆不肯教別人打結",
+            "那條街的人都不會補網"
+          ],
+          "answer": 0,
+          "explanation": "娘、外婆、整條街的人都打同一種結，那就是一個地方的人一起用的打法，和哪一隻手沒有關係。"
+        }
+      ],
+      "next": "a08"
+    },
+    "a08": {
+      "type": "choice",
+      "prompt": "大徒弟還是不信。請莎賓怎麼做，他才看得清楚？",
+      "options": [
+        {
+          "text": "請她用右手打一個結",
+          "next": "a09a"
+        },
+        {
+          "text": "請她用左手打一個結",
+          "next": "a09b"
+        },
+        {
+          "text": "請她閉著眼睛打一個結",
+          "next": "a09c"
+        }
+      ]
+    },
+    "a09a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "木梭在右手，打出來還是反的。反的是結，跟手沒有關係。",
+      "en": "Look! Her right hand makes this knot.",
+      "next": "a10"
+    },
+    "a09b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "歪歪的，跟你們打的一樣。她的左手也不會。",
+      "en": "Oh no. Her left hand cannot do it.",
+      "next": "a10"
+    },
+    "a09c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "又快又牢，還是反的。木梭呢？一直都在右手。",
+      "en": "She is so fast! And it is her right hand.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "surprised",
+      "text": "左撇子？我？我還以為，你們六個剛好都是左撇子！",
+      "en": "Me? Left-handed? I thought it was you six!",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "門口一下子好安靜。六個徒弟看著自己的左手，再看著師傅的右手。二十天的湯，二十天的領子。莎賓的臉紅了。「我也覺得奇怪，」她小聲說，「可是怕問了不禮貌。」",
+      "en": "It is very quiet. Sabin says, I was too shy to ask.",
+      "listen": "quiet",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我們也是！我們也怕不禮貌！",
+      "en": "We were shy, too!",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "那就改過來嘛！跟大家一樣，不就沒事了？",
+      "en": "Just change it! Do it our way!",
+      "listen": "change",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "莎賓沒有生氣，也沒有答應。她放下木梭，拍掉裙子上的線頭，往碼頭走。「我試過，」她說，「你們來看。」",
+      "en": "Sabin is not angry. I tried, she says. Come and see.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "繫船石上掛著一截短繩。莎賓拿起來，往右邊繞。才繞到一半，她的手自己轉了過來。再試一次，又轉過來。第三次，她用左手按住右手，還是不行。",
+      "en": "She tries it the harbor way. Her hand turns back.",
+      "listen": "turns",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "sad",
+      "text": "剛搬來的那年，我天天練。手就是不肯。",
+      "en": "I tried every day. My hands said no.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "希爾薇拉著你的手，你蹲下來，把石頭最底下那道繩痕指給她看。只有一根手指寬，早就長滿了藤壺，結的方向和別的都相反。綁這種結的船，很多年沒有來了。",
+      "en": "You show her an old rope mark. This knot goes the other way, too.",
+      "listen": "old",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "莎賓沿著繩痕，在空中把那個結比了一遍。往左，繞過去，從底下穿出來，一次也沒有停。「這是我們那裡的結。」她說。「哪裡？」泰德問。她等了一會兒，名字沒有來。",
+      "en": "This is our knot, she says. From where? She cannot say the name.",
+      "listen": "name",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "水從左邊來",
+      "text": "「叫什麼，我說不出來。」莎賓說，「可是我記得水。」\n\n水從左邊來，往右邊去，一天到晚都這樣。她小時候坐在岸上，看外婆替客人綁船。\n\n「外婆說，水天天往右邊推，繩子就要往左邊繞。水推它一下，它就抱緊一點。」\n\n「要是跟我們一樣，往右繞呢？」泰德問。\n\n「水推一下，就鬆一點。有個外地來的客人不信，照他自己的方法綁。第二天早上，他的船先回家了，他還沒有。」\n\n泰德笑到一半，趕快忍住。\n\n「你們笑他了？」\n\n「沒有。外婆划船去替他追回來，重新綁好。然後她拿出一截繩子，跟他說：『換你教我，你們那裡怎麼綁？』」\n\n泰德看著自己懷裡的漁網，又看著海。浪湧上來，退下去，再湧上來。\n\n「我們這裡的水，」他說，「兩邊都推。」\n\n「所以你們往哪一邊繞，都可以。」\n\n泰德抓抓頭，抓了好一會兒。\n\n「那……別改了。」他說，「你教我怎麼解。」",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "smile",
+      "text": "那張網還沒補完呢。拿回來，我們一起補。",
+      "en": "Your net is not ready. Let us mend it.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "莎賓拿出一只舊木盒，裡頭是外婆留下的補網口訣，刻在五片薄木片上。六個徒弟一起伸手，盒子翻了，木片撒了一地。",
+      "en": "Grandma's rule is on thin wood. Oh no! It falls on the ground.",
+      "listen": "wood",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "木片全亂了。把外婆的補網口訣拼回去",
+      "title": "外婆的補網口訣",
+      "cols": 1,
+      "pieces": [
+        "補網先看洞。洞有多大，線就",
+        "留多長。從最高的那一",
+        "格起頭，往下補。每一格都用兩根",
+        "手指頭比一比，大小才會一樣。補到最底",
+        "下，跟舊的線牽在一起，拉緊就好。"
+      ],
+      "explanation": "「線就」接「留多長」，「最高的那一」接「格起頭」，「兩根」接「手指頭」，「最底」接「下」。照著念，手就知道先後了。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "六個徒弟重新拿起木梭，這一次，拿在右手。破了半個早上的洞，一下子就補好了。最左邊那個舉起右手，眼眶都溼了。「原來你一直在這裡。」他對手說。",
+      "en": "They use their right hands now. It is so easy!",
+      "listen": "easy",
+      "next": "c02a"
+    },
+    "c02a": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "真的慣用左手的人，用左手就好。你們六個，是右手。",
+      "en": "Left hands are good, too. But you use your right.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "可是他們只學過一種結。六隻右手，打出來的全是反的。泰德把大網攤開來看，左半邊是港口的結，右半邊是莎賓的結，中間找不到接縫。",
+      "en": "But they only know one knot. It is Sabin's knot.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "補得真好。可是下次換別人解，又要解一個早上了。",
+      "en": "Very good. But how can other people open it?",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "prompt": "怎麼讓別人知道，這些結要往另外一邊解？",
+      "options": [
+        {
+          "text": "在網角綁一條藍線做記號",
+          "next": "c06a"
+        },
+        {
+          "text": "請泰德去教全港的人",
+          "next": "c06b"
+        }
+      ]
+    },
+    "c06a": {
+      "type": "narration",
+      "text": "莎賓剪了一段藍線，綁在網角。「看到藍線，就往另外一邊。」徒弟們搶著替每張網都綁上。藍線的結，當然也是反的。泰德想看看藍線，解了好久。",
+      "en": "They put a blue string on the net. Blue means the other way.",
+      "listen": "blue",
+      "next": "c07"
+    },
+    "c06b": {
+      "type": "narration",
+      "text": "泰德站到碼頭中間，見人就說：「往那一邊！不對，另外一邊！」聽的人有的往左走，有的往右走，撞成一團。莎賓笑得木梭都掉了。",
+      "en": "Ted says, The other way! Now everyone is lost.",
+      "listen": "everyone",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "太陽下山，泰德的鞋帶還拖在地上。最矮的徒弟蹲下去替他綁好，又緊又漂亮。泰德走回家，坐在門口脫鞋。脫不下來。",
+      "en": "A student ties Ted's shoes. Ted goes home. He cannot take them off!",
+      "listen": "shoes",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "第二天一早，他就來敲門，腳上還是那雙鞋。「我穿著鞋子睡了一覺。」他說，「我忘了是哪一邊。」",
+      "en": "He comes back in the morning. I slept in my shoes, he says.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "師傅一個，徒弟六個。現在有七個人，只會反著打。",
+      "en": "One teacher, six students. Now seven people do it.",
+      "listen": "seven",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "smile",
+      "text": "……再多幾個，我們這裡也有一條街了。",
+      "en": "Soon we will have a street, too.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "almost-a-street",
+      "title": "快有一條街了",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  },
+  "status": "published"
+}

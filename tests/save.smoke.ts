@@ -114,6 +114,12 @@ describe('edge：結算', () => {
     expect(once.sylvie.level).toBe(2);
     expect(twice.sylvie).toEqual(once.sylvie);
   });
+  test('story 的順序是完成的先後，重讀不會改變', () => {
+    const giver: Content = { ...content, ending: () => ({ coins: 0, items: [] }) }, go = (t: SaveData, ...a: Parameters<typeof apply>[1][]) => a.reduce((x, y) => apply(x, y, T0, giver).save, t);
+    const both = go(s, { type: 'story', chapter: 'a', beat: 0, at: 'n1' }, { type: 'story', chapter: 'b', beat: 0, at: 'n1' }, { type: 'ending', chapter: 'b', ending: 'e' }, { type: 'ending', chapter: 'a', ending: 'e' });
+    expect(Object.keys(both.progress.story)).toEqual(['b', 'a']);
+    expect(Object.keys(go(both, { type: 'ending', chapter: 'b', ending: 'e' }).progress.story)).toEqual(['b', 'a']);
+  });
   test('獎勵不能重複領；查不到的內容不給獎勵', () => {
     const won = run(s, T0, { type: 'win', foe: 'ox' }, { type: 'survey', place: '甲' }, { type: 'ending', chapter: 'c', ending: 'good' });
     const again: GameAction[] = [{ type: 'survey', place: '甲' }, { type: 'ending', chapter: 'c', ending: 'good' }];
