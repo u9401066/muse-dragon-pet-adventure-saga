@@ -13,15 +13,4 @@
 | `w5-both-shorter--f03` | 左側山脊綠斗篷，右側山谷紅帽子。 |
 | `w5-three-names-one-peak--f02` | 葛溫蹲到女孩的高度，一起望向山峰。 |
 
-## 給 Claude
-
-`scripts/list-content.ts` 的 SCENE 原本只收 `ch`、`q`、`m`。第一次接路邊故事插圖要加上 `w`，否則圖雖已分包，對話仍然找不到。接點和對應的長路檢查在同一份補丁。如果已經更新過索引規則，請跳過已套用的部分。
-
-```sh
-git apply --check assets/scenes/roads/wiring.patch
-git apply assets/scenes/roads/wiring.patch
-bun run content
-bun test ./tests/road.smoke.ts ./tests/packs.smoke.ts ./tests/content.smoke.ts
-```
-
-實機可在〈霧裡的紅繩〉檢查 `b06` 與 `b14` 兩個旁白節點，並核對雅妮的表情。插圖用現有 `taleArt` 讀取，不變更故事節點或存檔。
+已接上：`scripts/list-content.ts` 會自動登記 `w3-`、`w5-` 開頭的插圖，`scripts/art-packs.ts` 依長路分包（`scene-road-<長路>-<序號>`）。之後的插圖放進 `assets/scenes/` 就好。

@@ -4,6 +4,7 @@ import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
 import { readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
+import { roadTales } from '../src/content/catalog.ts';
 import { itemById, kingdom, quests, zones } from '../src/ui/content.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
@@ -36,7 +37,7 @@ export function artPacks(): Record<string, string[]> {
       const group = used?.size === 1 ? [...used][0]! : 'common';
       const file = `${root}/${folder}/${f}`, bytes = statSync(file).size;
       const batch = faces.get(group) ?? { part: 1, bytes: 0 };
-      if (batch.bytes + bytes > 512 * 1024) { batch.part++; batch.bytes = 0; }
+      if (batch.bytes + bytes > 1000 * 1024) { batch.part++; batch.bytes = 0; }
       put(`face-${group}-${batch.part}`, file);
       batch.bytes += bytes;
       faces.set(group, batch);
@@ -46,11 +47,11 @@ export function artPacks(): Record<string, string[]> {
   readdirSync(`${root}/maps/depth`).filter((x) => x.endsWith('.webp')).sort().forEach((f, i) => put(`map-realm-${1 + (i % 2)}`, `${root}/maps/depth/${f}`));
   // 失名者：每一種的所有姿勢一包
   for (const f of readdirSync(`${root}/foes`).filter((x) => x.endsWith('.webp')).sort()) put(`foe-${f.replace(/-[a-z]+\.webp$/, '')}`, `${root}/foes/${f}`);
-  // 劇情插圖：同一個地區的合成幾包，每包約 900 KB。一份劇本的圖盡量排在一起
-  const home = new Map([...zones.map((z) => [z.story, z.id] as const), ...quests.map((q) => [q.questId, q.zone] as const)]), plates = new Map<string, { part: number; bytes: number }>();
+  // 劇情插圖：同一個地區（或同一條長路）的合成幾包，每包約 1.5 MB。一份劇本的圖盡量排在一起
+  const home = new Map([...zones.map((z) => [z.story, z.id] as const), ...quests.map((q) => [q.questId, q.zone] as const), ...roadTales.map((r) => [r.id, `road-${r.region}`] as const)]), plates = new Map<string, { part: number; bytes: number }>();
   for (const f of readdirSync(`${root}/scenes`).filter((x) => x.endsWith('.webp')).sort()) {
     const zone = home.get(f.split('--')[0]!) ?? 'rest', file = `${root}/scenes/${f}`, bytes = statSync(file).size, batch = plates.get(zone) ?? { part: 1, bytes: 0 };
-    if (batch.bytes && batch.bytes + bytes > 900 * 1024) { batch.part++; batch.bytes = 0; }
+    if (batch.bytes && batch.bytes + bytes > 1500 * 1024) { batch.part++; batch.bytes = 0; }
     put(`scene-${zone}-${batch.part}`, file);
     batch.bytes += bytes; plates.set(zone, batch);
   }
