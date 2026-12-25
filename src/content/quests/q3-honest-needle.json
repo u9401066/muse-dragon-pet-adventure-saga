@@ -76,7 +76,7 @@
     "a03": {
       "type": "line",
       "speaker": "hagen",
-      "text": "因為我想看它哪一天會變好呀！別的地方它都指得對，可是一走到東牆底下，它就指錯，每一次都錯！",
+      "text": "因為我想看它哪一天會變好啊！別的地方它都指得對，可是一走到東牆底下，它就指錯，每一次都錯！",
       "en": "It is always wrong at the east wall!",
       "listen": "wall",
       "next": "a04"
@@ -84,7 +84,7 @@
     "a04": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "每次都在同一個地方指錯？這就怪了。要是真的壞了，應該到處都會亂指才對。",
+      "text": "每次都在同一個地方指錯？那就奇怪了。如果真的壞了，應該到處都會亂指才對。",
       "en": "Always at the same place? That is strange.",
       "next": "a05"
     },
@@ -223,7 +223,7 @@
     "b05": {
       "type": "line",
       "speaker": "hagen",
-      "text": "不對呀，東牆是石頭砌的！那裡哪來的鐵？",
+      "text": "不對啊，東牆是石頭砌的！那裡哪來的鐵？",
       "en": "That wall is stone! There is no iron!",
       "next": "b06"
     },
@@ -288,7 +288,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "gentle",
-      "text": "您包了三層油布，又綁了五個結。要是不想要這把劍，不會包得這麼小心。",
+      "text": "您包了三層油布，又綁了五個結。如果不想要這把劍，不會包得這麼小心。",
       "en": "You kept it well. You did not throw it away.",
       "next": "d02"
     },
@@ -351,7 +351,7 @@
     "f03": {
       "type": "line",
       "speaker": "hagen",
-      "text": "怪腳呀！我的腳不好，一天到晚自己亂走！",
+      "text": "怪我的腳啊！腳不好，一天到晚自己亂走！",
       "en": "My feet! Bad feet!",
       "listen": "feet",
       "next": "f04"
@@ -368,6 +368,12 @@
       "type": "ending",
       "endingId": "sword-on-wall",
       "title": "天天都看得見",
+      "thought": {
+        "saw": "哈根的針一走到東牆就指錯，退後十步又對了。",
+        "guessed": "哈根說，這根針壞了十六年。",
+        "but": "旁邊有鐵的時候，好好的針也會轉過去。",
+        "so": "原來針沒有壞，它一直指著藏在牆裡的那把鐵劍。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -383,6 +389,12 @@
       "type": "ending",
       "endingId": "sword-kept",
       "title": "等我想起來",
+      "thought": {
+        "saw": "東牆是石頭砌的，針卻每次都轉過去指著它。",
+        "guessed": "哈根連釦子都怪過了，還是覺得針不好。",
+        "but": "貝殼、銅釦子靠近，針都不動，只有鐵釘會讓它轉。",
+        "so": "原來牆裡有鐵。至於哈根為什麼把劍藏起來，要等他想起來。"
+      },
       "rewards": [
         {
           "kind": "coins",

@@ -32,7 +32,7 @@
     {
       "object": "qss-carlo",
       "at": "c01",
-      "objective": "回到哨兵屋。卡洛要替元帥做一雙新的靴子"
+      "objective": "回到哨兵屋。卡洛要幫元帥做一雙新的靴子"
     }
   ],
   "adds": [
@@ -99,7 +99,7 @@
     "a02": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "小心，別踩到今年的那一雙！……你們好，我是卡洛，專門補鞋子的。",
+      "text": "小心，不要踩到今年的那一雙！……你們好，我是卡洛，專門補鞋子的。",
       "en": "Watch your step! I am Carlo.",
       "listen": "step",
       "next": "a03"
@@ -112,7 +112,7 @@
     "a04": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "我問過元帥，那邊有什麼。他說那邊什麼都沒有。可是真的什麼都沒有，靴子怎麼會磨破成這樣？",
+      "text": "我問過元帥，那邊有什麼。他說那邊什麼都沒有。那靴子怎麼會磨破成這樣？我猜，那條路一定很長很長。",
       "en": "He says there is nothing. But look at the boots!",
       "listen": "boots",
       "next": "a05"
@@ -120,7 +120,7 @@
     "a05": {
       "type": "line",
       "speaker": "dragon",
-      "text": "靴底記得他走過哪裡呀！我們照著靴底，把他走的路畫出來！",
+      "text": "靴底一定記得他走過哪裡！我們照著靴底，把他走的路畫出來！",
       "en": "Let us draw his road!",
       "listen": "road",
       "next": "a06"
@@ -128,7 +128,7 @@
     "a06": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "我也是這樣想。可是我把十六雙排好一看，每一雙都破在同一個地方，好像他走到那裡就不走了。我越想越奇怪，就畫不下去了。",
+      "text": "我也是這樣想。可是我把十六雙排在一起看，每一雙都破在同一個地方，好像他走到那裡就不走了。我越想越奇怪，就畫不下去了。",
       "en": "I wanted to. But they all stop at one place.",
       "next": "p01"
     },
@@ -139,7 +139,7 @@
       "glossary": [
         {
           "word": "船夫",
-          "meaning": "替人撐船、划船的人"
+          "meaning": "幫人撐船、划船的人"
         },
         {
           "word": "軍靴",
@@ -268,7 +268,7 @@
     "b06": {
       "type": "line",
       "speaker": "dragon",
-      "text": "再走幾步就到了呀！他都走這麼遠了，為什麼要在這裡轉來轉去？",
+      "text": "再走幾步就到了啊！他都走這麼遠了，為什麼要在這裡轉來轉去？",
       "en": "It is so near. Why does he turn and turn?",
       "listen": "near",
       "next": "b07"
@@ -338,7 +338,7 @@
     "c05": {
       "type": "line",
       "speaker": "dragon",
-      "text": "要是元帥問你，這一雙為什麼跟以前的不一樣，你要怎麼說？",
+      "text": "如果元帥問你，這一雙為什麼跟以前的不一樣，你要怎麼說？",
       "en": "What will you tell him?",
       "next": "c06"
     },
@@ -359,6 +359,12 @@
       "type": "ending",
       "endingId": "sole-round",
       "title": "轉身的地方",
+      "thought": {
+        "saw": "元帥每年往東邊走一趟，就磨破一雙靴子。",
+        "guessed": "卡洛猜，那條路一定很長很長。",
+        "but": "十六雙都破在同一個圓圈，裡面壓著河邊的灰沙。",
+        "so": "原來他每年都停在乾掉的河邊，在那裡轉來轉去。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -370,6 +376,12 @@
       "type": "ending",
       "endingId": "sole-toe",
       "title": "多走幾步",
+      "thought": {
+        "saw": "十六雙靴底，都在前腳掌磨出一個圓圈。",
+        "guessed": "走那麼遠的路，靴子應該整個底都會磨平。",
+        "but": "轉身才會磨出圓圈，圈圈裡還有河邊的灰沙。",
+        "so": "原來他每年都走到河邊就轉身。今年，說不定會多走幾步。"
+      },
       "rewards": [
         {
           "kind": "coins",
