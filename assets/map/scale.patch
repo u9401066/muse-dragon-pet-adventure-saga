@@ -1,0 +1,197 @@
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -10,9 +10,9 @@
+ import { drawGround, drawRoom } from './ground.ts';
+ import { INK } from './ink.ts';
+ import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
+-import { bodyOf, Props, spriteOf } from './props.ts';
++import { bodyOf, Props, SHEETS, spriteOf } from './props.ts';
+ import { frameAt } from './gait.ts';
+-import { Blank, CYCLE, face, Pace, Party, stature } from './walker.ts';
++import { Blank, CYCLE, face, footShade, Pace, Party, stature } from './walker.ts';
+
+ export interface ZoneInit {
+   zone: Zone; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; /** 還沒有幼龍 */ alone: boolean; at: [number, number] | null; big: number; dpr: number; still: boolean;
+@@ -28,7 +28,7 @@
+ /** 主線是火漆印，支線是藍灰信紙；還沒接下的支線多一個問號 */
+ const PIN = { main: ['！', '#8f2d1b', 'icon-pin-main'], taken: ['！', '#2f5d7c', 'icon-pin-quest'], open: ['？', '#2f5d7c', 'icon-pin-quest'] } as const;
+ /** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
+-interface Actor { o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; /** 走過的距離，用來推進步伐 */ went?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
++interface Actor { shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; /** 走過的距離，用來推進步伐 */ went?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
+ /** 人走到後面會變半透明的立牌 */
+ interface Cover { img: Phaser.GameObjects.Image; l: number; r: number; t: number; b: number; hide: boolean }
+
+@@ -194,12 +194,13 @@
+   private cast(o: ZoneObject, x: number, y: number): void {
+     const foot = { x, y: y - TILE / 2 }, stops = [foot, ...(o.path ?? []).map(([c, r]) => ({ x: (c + 0.5) * TILE, y: (r + 0.5) * TILE }))];
+     if (o.kind === 'npc') {
+-      const body = bodyOf(o), img = this.add.image(x, y - 4, body).setOrigin(0.5, 0.95).setDepth(y - 4);
++      const body = bodyOf(o), img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
+       img.setScale(stature(img, body, 64)); this.tinted.push(img);
+       if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+       const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) }, was = /^(.+)-(blank|restored)$/.exec(o.sprite);
+       // 以失名者模樣站在地圖上的角色（信使馬、酒杯小妖）用戰鬥的正式圖
+       const foe = was && foes.find((f) => f.id === was[1]); if (foe) this.dressFoe(actor, foe, was[2] as 'blank' | 'restored', true);
++      if (SHEETS[body]) actor.shade = footShade(this, 22).setPosition(x, img.y).setDepth(img.depth - 1);
+       this.actors.push(actor);
+       return;
+     }
+@@ -276,7 +277,7 @@
+   private spotOf(id: string): [number, number] | null {
+     const top = (o: ZoneObject): [number, number] => [(o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, o.at[1] * TILE - 2];
+     const o = this.map.objects.find((e) => e.id === id), a = this.actors.find((e) => e.o === o);
+-    if (o) return a ? [a.img.x, a.img.y - 66] : top(o);
++    if (o) return a ? [a.img.x, a.img.y - (a.rise ?? (a.shade ? 62 : 66))] : top(o);
+     if (this.d.room) return [this.gates[0]!.x, this.gates[0]!.y - TILE];
+     const room = this.d.zone.rooms?.find((r) => r.objects.some((e) => e.id === id)), door = room && this.map.objects.find((e) => e.door?.to === room.id)?.door;
+     return door ? [(door.at[0] + 0.5) * TILE, door.at[1] * TILE - 4] : null;
+@@ -441,11 +442,12 @@
+     if (this.blank?.image.alpha) this.blank.wipe(p.x, p.y, 230 * (1 + boots.sight));
+     for (const a of this.actors) {
+       if (!held && !this.d.calmed.includes(a.o.id)) { if (a.o.kind === 'npc') this.stroll(a, dt, time); else this.roam(a, dt); }
++      a.shade?.setPosition(a.img.x, a.img.y).setDepth(a.img.depth - 1).setVisible(a.img.visible).setAlpha(a.img.alpha);
+       a.tag?.setPosition(a.img.x, a.img.y - (a.rise ?? 62) + (this.d.still ? 0 : Math.sin(time / 400) * 2));
+     }
+     this.pin(time);
+     this.clues.hear(p.x, p.y, dt, held);
+-    this.sniff?.setPosition(party.dragon.x, party.dragon.y - 44);
++    this.sniff?.setPosition(party.dragon.x, party.dragon.y - (this.d.big > 1 ? 55 : 30));
+     for (const c of this.covers) {
+       const goal = c.hide ? 0.38 : 1, now = c.img.alpha;
+       if (now !== goal) c.img.setAlpha(this.d.still || Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * Math.min(1, dt * 0.009));
+--- a/src/ui/world/props.ts
++++ b/src/ui/world/props.ts
+@@ -67,6 +67,7 @@
+ import juvenileSide from '../../../assets/map/juvenile-side.webp';
+ import juvenileBack from '../../../assets/map/juvenile-back.webp';
+ import type { ZoneObject } from '../../content/schema.ts';
++import { PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
+ import { PEOPLE } from '../art.ts';
+ import { NPC } from '../art-list.ts';
+ import { drawMaterial, type Material, type Tile, type Tiles } from './ground.ts';
+@@ -77,7 +78,7 @@
+ interface Spots { windows?: readonly (readonly [number, number])[]; chimney?: readonly [number, number]; /** 火光的位置與半徑 */ fire?: readonly [number, number, number] }
+ /** 正式圖。scale 預設 0.25（1 公尺＝圖上 128 px＝地圖 32 px）；foot 為腳底在圖高的比例 */
+ export interface Sheet extends Spots { url: string; scale?: number; foot?: number; /** 牆上的字，單位為原圖像素 */ words?: { text: string; x: number; y: number; size: number } }
+-const PERSON_FOOT = 0.94;
++
+ const person = (url: string): Sheet => ({ url, foot: PERSON_FOOT });
+ const HOUSE_1 = { url: houseC, foot: 0.963 }, HOUSE_2 = { url: houseB, foot: 0.963 };
+ export const SHEETS: Partial<Record<string, Sheet>> = {
+@@ -91,7 +92,7 @@
+   'tree-pine-1': { url: treePine }, 'tree-pine-2': { url: treePine, scale: 0.22 }, 'tree-pine-3': { url: treePine, scale: 0.28 },
+   'tree-birch-1': { url: treeBirch }, 'tree-birch-2': { url: treeBirch, scale: 0.22 }, 'tree-birch-3': { url: treeBirch, scale: 0.27 },
+   'rock-1': { url: cliff, scale: 0.3 }, 'rock-2': { url: rockB, scale: 0.3 }, 'rock-3': { url: cliff, scale: 0.26 }, stone: { url: rockA, scale: 0.18 },
+-  barrel: { url: propBarrel }, well: { url: propWell }, sign: { url: propSignpost }, fence: { url: propFence }, chest: { url: propChest }, 'chest-open': { url: propChestOpen },
++  barrel: { url: propBarrel }, well: { url: propWell }, sign: { url: propSignpost }, fence: { url: propFence }, chest: { url: propChest, scale: 0.16 }, 'chest-open': { url: propChestOpen, scale: 0.16 },
+   lamp: { url: propLamp }, 'lamp-lit': { url: propLampLit, fire: [0, 64, 110] },
+   hearth: { url: inHearth, fire: [0, 30, 190] }, bookshelf: { url: inBookshelf }, desk: { url: inDesk }, bed: { url: inBed }, table: { url: inTable }, ladder: { url: inLadder }, sacks: { url: inSacks },
+   crate: { url: propCrate }, bin: { url: propBin }, 'stone-wall': { url: propStoneWall }, 'dead-tree': { url: propDeadTree }, 'boat-hull': { url: propBoatHull }, net: { url: propNet }, fishrack: { url: propFishrack }, anchor: { url: propAnchor }, shelf: { url: inShelfJars }, 'table-bread': { url: inTableBread, fire: [-30, 53, 90] }, candles: { url: inCandles, fire: [0, 64, 130] }, tally: { url: inTally }, spindle: { url: inSpindle }, brushes: { url: inBrushes }, 'measure-box': { url: inMeasureBox },
+@@ -158,7 +159,7 @@
+   /** 找不到同名的點燈版正式圖時，退回一般版 */
+   look(name: string): Look {
+     const key = SHEETS[name] ? name : SHEETS[name.replace(/-lit$/, '')] ? name.replace(/-lit$/, '') : name, sheet = SHEETS[key];
+-    if (sheet && this.textures.exists(key)) return { key: sheet.words ? this.write(key, sheet.words) : key, scale: sheet.scale ?? 0.25, foot: sheet.foot ?? 0.97, spots: sheet };
++    if (sheet && this.textures.exists(key)) return { key: sheet.words ? this.write(key, sheet.words) : key, scale: sheet.scale ?? SHEET_SCALE, foot: sheet.foot ?? 0.97, spots: sheet };
+     const drawn = DRAWN[name];
+     if (!drawn) return { key: name, scale: 0.5, foot: 1, spots: {} };
+     return { key: this.make(name, drawn.make), scale: 0.5, foot: 1, spots: drawn };
+diff --git a/src/ui/world/foe-map.ts b/src/ui/world/foe-map.ts
+index 37a319a..9d0316e 100644
+--- a/src/ui/world/foe-map.ts
++++ b/src/ui/world/foe-map.ts
+@@ -1,10 +1,10 @@
+ /** 小地圖上的失名者：把戰鬥用的大圖縮小、裁掉透明邊，進到那一區才處理 */
++import { PER_METER } from '../../../assets/map/scale.ts';
+ import type Phaser from 'phaser';
+ import { FOES } from '../battle-art.ts';
+ import { loadImage } from './figures.ts';
+
+-/** 每公尺的像素，與鎮民立牌（walker.ts 的 PERSON）同一把尺 */
+-export const PER_METER = 38;
++export { PER_METER };
+ const TALL = 200;
+ const busy = new Map<string, Promise<string | null>>();
+
+diff --git a/src/ui/world/walker.ts b/src/ui/world/walker.ts
+index 7af2ab5..8e3172d 100644
+--- a/src/ui/world/walker.ts
++++ b/src/ui/world/walker.ts
+@@ -1,4 +1,5 @@
+ /** 玩家與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
++import { figureScale, PERSON_FOOT } from '../../../assets/map/scale.ts';
+ import type Phaser from 'phaser';
+ import { frameAt, stepTo } from './gait.ts';
+ import { SHEETS } from './props.ts';
+@@ -27,12 +28,22 @@ export class Pace {
+ /** 走完左右各一步的長度（畫面單位），幼龍的步子比較碎 */
+ export const CYCLE = { hero: 62, dragon: 40, folk: 46 } as const;
+
+-/** 人物比房屋略大一點，手機上才看得清表情與動作；幼龍再大一些 */
+-const PERSON = 0.32, DRAGON = 0.42, JUVENILE = 0.36;
+ /** 正式立牌保留彼此的身高差；墨線小人一律同高 */
+-export const stature = (img: Phaser.GameObjects.Image, who: string, size: number): number => (SHEETS[who] ? PERSON * (size / 64) : size / img.height);
++export const stature = (img: Phaser.GameObjects.Image, who: string, size: number): number => (SHEETS[who] ? figureScale(who) * (size / 64) : size / img.height);
++
++/** 腳下的影子，讓人物踩在地上，不會像浮著 */
++export function footShade(scene: Phaser.Scene, w: number): Phaser.GameObjects.Image {
++  const key = 'foot-shade', t = scene.textures;
++  if (!t.exists(key)) {
++    const el = document.createElement('canvas'); el.width = 64; el.height = 24;
++    const g = el.getContext('2d')!, r = g.createRadialGradient(32, 32, 4, 32, 32, 31); r.addColorStop(0, 'rgba(30,20,10,.55)'); r.addColorStop(1, 'rgba(30,20,10,0)');
++    g.scale(1, 0.375); g.fillStyle = r; g.fillRect(0, 0, 64, 64); t.addCanvas(key, el);
++  }
++  return scene.add.image(0, 0, key).setDisplaySize(w, w * 0.36);
++}
+
+ export class Party {
++  private readonly separation: number;
+   /** 幼龍，或長大後的少年龍 */
+   private readonly pet: string;
+   private readonly petSize: number;
+@@ -51,25 +62,17 @@ export class Party {
+   x: number;
+   y: number;
+
+-  constructor(private scene: Phaser.Scene, x: number, y: number, private size: number, private still: boolean, big = 1) {
++  constructor(private scene: Phaser.Scene, x: number, y: number, size: number, private still: boolean, big = 1) {
+     this.x = x; this.y = y;
+-    this.hero = scene.add.image(x, y, 'player').setOrigin(0.5, 0.94);
++    this.hero = scene.add.image(x, y, 'player').setOrigin(0.5, PERSON_FOOT);
+     this.heroSize = stature(this.hero, 'player', size);
+     this.hero.setScale(this.heroSize);
+     this.pet = big > 1 && scene.textures.exists('juvenile') ? 'juvenile' : 'dragon';
+-    this.petSize = SHEETS[this.pet] ? (this.pet === 'juvenile' ? JUVENILE : DRAGON) * (size / 64) : (size / 400) * big;
+-    this.dragon = scene.add.image(x - 26, y + 6, SHEETS[this.pet] ? `${this.pet}-side` : 'dragon').setOrigin(0.5, 0.94).setScale(this.petSize);
+-    this.shades = [this.shade(size * 0.44), this.shade(size * 0.42 * big)];
+-  }
+-  /** 腳下的影子，讓人物踩在地上，不會像浮著 */
+-  private shade(w: number): Phaser.GameObjects.Image {
+-    const key = 'foot-shade', t = this.scene.textures;
+-    if (!t.exists(key)) {
+-      const el = document.createElement('canvas'); el.width = 64; el.height = 24;
+-      const g = el.getContext('2d')!, r = g.createRadialGradient(32, 32, 4, 32, 32, 31); r.addColorStop(0, 'rgba(30,20,10,.55)'); r.addColorStop(1, 'rgba(30,20,10,0)');
+-      g.scale(1, 0.375); g.fillStyle = r; g.fillRect(0, 0, 64, 64); t.addCanvas(key, el);
+-    }
+-    return this.scene.add.image(this.x, this.y, key).setDisplaySize(w, w * 0.36);
++    this.petSize = SHEETS[this.pet] ? figureScale(this.pet) * (size / 64) : (size / 400) * big;
++    // 少年龍側身寬約 47 像素，稍微退開，避免站定時蓋住玩家。
++    this.separation = this.pet === 'juvenile' ? 36 : 24;
++    this.dragon = scene.add.image(x - this.separation, y + 6, SHEETS[this.pet] ? `${this.pet}-side` : 'dragon').setOrigin(0.5, PERSON_FOOT).setScale(this.petSize);
++    this.shades = [footShade(scene, size * 0.34), footShade(scene, size * 0.33 * big)];
+   }
+   /** 站著時看向上（-1）或下（1） */
+   look(dy: number): void { this.toward = [0, dy]; face(this.hero, 'player', 0, dy); }
+@@ -90,10 +93,10 @@ export class Party {
+     // 站著時輕輕呼吸
+     this.hero.scaleY = this.heroSize * (this.still || moved > 0.05 ? 1 : 1 + Math.sin(this.rest / 420) * 0.008);
+     this.shades[0]!.setPosition(x, y + 1).setDepth(y - 1).setAlpha(this.hero.alpha).setVisible(this.hero.visible);
+-    const goal = this.lure ?? this.trail[0] ?? { x: x - 26, y: y + 6 };
++    const goal = this.lure ?? this.trail[0] ?? { x: x - this.separation, y: y + 6 };
+     const far = Math.hypot(goal.x - this.dragon.x, goal.y - this.dragon.y), from = { x: this.dragon.x, y: this.dragon.y }, way = [goal.x - from.x, goal.y - from.y] as const;
+     let ran = 0;
+-    if (far > 3 && (this.lure || Math.hypot(x - this.dragon.x, y - this.dragon.y) > this.size * 0.42)) {
++    if (far > 3 && (this.lure || Math.hypot(x - this.dragon.x, y - this.dragon.y) > this.separation)) {
+       const k = Math.min(1, dt * (this.lure ? 0.004 : 0.007));
+       this.dragon.x += (goal.x - this.dragon.x) * k;
+       this.dragon.y += (goal.y - this.dragon.y) * k;

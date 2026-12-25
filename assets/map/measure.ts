@@ -1,0 +1,24 @@
+/** 在專案根目錄執行 bun assets/map/measure.ts，需安裝 ImageMagick 7。 */
+import { readdirSync, readFileSync } from 'node:fs';
+import { figureScale, PERSON_FOOT, PER_METER } from './scale.ts';
+
+const heights: Record<string, number> = { player: 1.35, sylvie: 1.60, dragon: 0.70, juvenile: 1.50, 'npc-clerk': 1.58, 'npc-bran': 1.82, 'npc-molly': 1.61 };
+const list = readFileSync('docs/map-figures.md', 'utf8');
+for (const [, id, height] of list.matchAll(/`(npc-[a-z-]+)` \| [^|]+ \| ([\d.]+) 公尺/g)) heights[id!] = Number(height);
+const files = readdirSync('assets/map').filter(name => /^(?:npc-.+|(?:player|sylvie|dragon|juvenile)(?:-back|-side)?)\.webp$/.test(name));
+const result = Bun.spawnSync(['magick', ...files.map(f => 'assets/map/' + f), '-alpha', 'extract', '-threshold', '12%', '-format', '%f %w %h %@\n', 'info:']);
+if (!result.success) throw Error(result.stderr.toString());
+const lines = result.stdout.toString().trim().split('\n');
+if (lines.length !== files.length || !files.length) throw Error('圖片數量不符');
+const errors: string[] = [], missing: string[] = [];
+for (const line of lines) {
+  const match = /^(.*)\.webp 512 768 \d+x(\d+)\+\d+\+(\d+)$/.exec(line);
+  if (!match) { errors.push(line); continue; }
+  const body = match[1]!.replace(/-(?:side|back)$/, ''), h = Number(match[2]), y = Number(match[3]), target = heights[body];
+  const scale = figureScale(body);
+  if (Math.abs(h + y - 768 * PERSON_FOOT) * scale > 0.5) errors.push('腳底偏移 ' + line);
+  if (!target) missing.push(body);
+  else if (Math.abs(h * scale - target * PER_METER) > 0.5) errors.push('身高不符 ' + line);
+}
+console.log('檢查腳底', files.length, '張，核對身高', files.length - missing.length, '張，未訂身高', missing, '異常', errors);
+if (errors.length) process.exitCode = 1;
