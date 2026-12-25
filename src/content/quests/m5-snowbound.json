@@ -1,6 +1,7 @@
 {
   "questId": "m5-snowbound",
   "title": "雪封的山口",
+  "curriculum": ["數 N-5-2", "社 Da-III-1", "國 Bd-III-1"],
   "grade": 5,
   "thread": "main",
   "act": 2,

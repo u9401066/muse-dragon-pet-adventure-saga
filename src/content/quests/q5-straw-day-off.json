@@ -1,6 +1,7 @@
 {
   "questId": "q5-straw-day-off",
   "title": "稻草騎士請假",
+  "curriculum": ["綜 Ad-III-1"],
   "grade": 5,
   "thread": "companion",
   "status": "published",
@@ -71,10 +72,7 @@
       "kind": "npc",
       "sprite": "woman",
       "name": "奧娜",
-      "at": [
-        10,
-        18
-      ],
+      "at": [8, 18],
       "when": "before",
       "talk": [
         "山口的雪再清兩天就通了。我不急，它們也還沒醒。"

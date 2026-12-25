@@ -1,6 +1,7 @@
 {
   "questId": "q5-already-paid",
   "title": "有人付過了",
+  "curriculum": ["社 Ab-III-2", "英 Ac-III-1"],
   "grade": 5,
   "thread": "greywater",
   "status": "published",

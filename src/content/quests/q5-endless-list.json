@@ -1,6 +1,7 @@
 {
   "questId": "q5-endless-list",
   "title": "抄不完的名單",
+  "curriculum": ["國 Ab-III-3", "數 R-5-3"],
   "grade": 5,
   "thread": "greywater",
   "status": "published",

@@ -1,6 +1,7 @@
 {
   "questId": "q5-brothers-wall",
   "title": "兩兄弟的牆",
+  "curriculum": ["自 INa-III-2", "綜 Ba-III-3"],
   "grade": 5,
   "thread": "daily",
   "status": "published",

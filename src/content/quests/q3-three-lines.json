@@ -1,6 +1,7 @@
 {
   "questId": "q3-three-lines",
   "title": "三句歌",
+  "curriculum": ["藝 音 E-II-1"],
   "grade": 3,
   "thread": "greywater",
   "status": "published",

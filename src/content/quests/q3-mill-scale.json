@@ -1,6 +1,7 @@
 {
   "questId": "q3-mill-scale",
   "title": "磨坊的秤",
+  "curriculum": ["數 N-3-16", "社 Ad-II-1", "綜 Ba-II-3"],
   "grade": 3,
   "thread": "daily",
   "status": "published",

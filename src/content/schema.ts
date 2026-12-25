@@ -220,10 +220,14 @@ function checkNodes(ch: { nodes: Record<string, StoryNode>; startNode?: string |
 const castSchema = z.record(z.string().regex(/^[a-z-]+$/), z.string().min(1).max(8)).optional();
 
 /** 一章一檔 JSON（src/content/story/<chapterId>.json） */
+const curriculumSchema = z.array(z.string().regex(/^[國英數自社健藝綜本] \S+/));
+
 export const storyChapterSchema = z
   .object({
     chapterId: z.string().min(1),
     title: z.string().min(1),
+    /** 對應的課綱條目，「科 代碼」；給編劇與家長頁用，不顯示給孩子 */
+    curriculum: curriculumSchema.optional(),
     /** draft 不進正式遊戲 */
     status: z.enum(['draft', 'published']),
     gradeBand: z.tuple([gradeSchema, gradeSchema]),
@@ -476,6 +480,8 @@ export const questSchema = z
     questId: z.string().regex(/^[qm][3-7]-[a-z0-9-]+$/),
     title: z.string().min(1).max(12),
     grade: gradeSchema,
+    /** 對應的課綱條目，「科 代碼」；給編劇與家長頁用，不顯示給孩子 */
+    curriculum: curriculumSchema.min(1),
     /** main 主線、greywater 灰渡的人、daily 尋常日子、companion 夥伴與龍 */
     thread: z.enum(['main', 'greywater', 'daily', 'companion']),
     /** 主線的第幾幕；第一幕寫在 story/ */

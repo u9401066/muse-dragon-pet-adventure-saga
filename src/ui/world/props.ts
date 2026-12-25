@@ -8,6 +8,9 @@ import groundDirt from '../../../assets/map/ground-dirt.webp';
 import groundCobble from '../../../assets/map/ground-cobble.webp';
 import groundStone from '../../../assets/map/ground-stone.webp';
 import groundPlank from '../../../assets/map/ground-plank.webp';
+import tower from '../../../assets/map/prop-tower.webp';
+import bell from '../../../assets/map/prop-bell.webp';
+import school from '../../../assets/map/bldg-school.webp';
 import houseB from '../../../assets/map/house-b.webp';
 import houseC from '../../../assets/map/house-c.webp';
 import inn from '../../../assets/map/inn.webp';
@@ -87,6 +90,7 @@ const person = (url: string): Sheet => ({ url, foot: PERSON_FOOT });
 const HOUSE_1 = { url: houseC, foot: 0.963 }, HOUSE_2 = { url: houseB, foot: 0.963 };
 export const SHEETS: Partial<Record<string, Sheet>> = {
   'ground-grass': { url: groundGrass }, 'ground-dirt': { url: groundDirt }, 'ground-cobble': { url: groundCobble }, 'ground-flag': { url: groundStone }, 'ground-plank': { url: groundPlank },
+  tower: { url: tower, fire: [0, 190, 55] }, bell: { url: bell }, school: { url: school },
   'house-1': HOUSE_1, 'house-1-lit': { ...HOUSE_1, windows: [[-39, 39], [40, 39], [1, 95]], chimney: [-42, 150] },
   'house-2': HOUSE_2, 'house-2-lit': { ...HOUSE_2, windows: [[-38, 40], [39, 41], [0, 89]], chimney: [39, 150] },
   inn: { url: inn, foot: 0.966, windows: [[-30, 38], [43, 38], [-20, 95], [35, 95]], chimney: [-38, 164] },
@@ -127,6 +131,7 @@ const DRAWN: Record<string, Drawn> = {
   hearth: { make: INDOORS.hearth!, fire: [0, 26, 190] }, candles: { make: INDOORS.candles!, fire: [0, 58, 130] },
   'table-bread': { make: INDOORS['table-bread']!, fire: [-39, 48, 90] },
 };
+DRAWN.school = DRAWN['house-1-lit']!;
 for (const [k, make] of Object.entries(INDOORS)) DRAWN[k] ??= { make };
 for (const [k, make] of Object.entries(OUTDOORS)) DRAWN[k] = { make };
 for (const k of PROPS) DRAWN[k] = { make: () => drawProp(k) };
@@ -142,7 +147,7 @@ const base = (key: string): string => key.replace(/-(side|back|open|lit)$/, '');
 const PARTY = ['player', 'sylvie', 'dragon', 'juvenile'];
 export const partySheets = (): string[] => Object.keys(SHEETS).filter((k) => PARTY.includes(base(k)));
 /** 進這個地區要用的圖：地面、樹石、房屋共用；人物只載入會出場的 */
-const RARE = ['ground-snow', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy'];
+const RARE = ['ground-snow', 'tower', 'bell', 'school', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy'];
 export function zoneSheets(sprites: readonly string[]): string[] {
   const here = new Set(sprites.map(base));
   return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && ((s.foot !== PERSON_FOOT && !RARE.includes(k)) || here.has(base(k))) ? [k] : []));

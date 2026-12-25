@@ -1,6 +1,7 @@
 {
   "questId": "q5-steady-shepherd",
   "title": "不改口的牧羊人",
+  "curriculum": ["社 Ba-III-1", "國 Bd-III-2"],
   "grade": 5,
   "thread": "greywater",
   "status": "published",

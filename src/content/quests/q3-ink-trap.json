@@ -1,6 +1,7 @@
 {
   "questId": "q3-ink-trap",
   "title": "抓吃字怪物的陷阱",
+  "curriculum": ["自 INb-II-7", "綜 Ca-II-1"],
   "grade": 3,
   "thread": "companion",
   "status": "published",

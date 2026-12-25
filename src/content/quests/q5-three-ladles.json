@@ -1,6 +1,7 @@
 {
   "questId": "q5-three-ladles",
   "title": "三支勺子",
+  "curriculum": ["健 Ea-III-1", "數 N-5-6"],
   "grade": 5,
   "thread": "daily",
   "status": "published",
@@ -47,10 +48,7 @@
       "kind": "clue",
       "sprite": "table-bread",
       "name": "分湯的長桌",
-      "at": [
-        11,
-        13
-      ],
+      "at": [7, 10],
       "size": [
         2,
         1

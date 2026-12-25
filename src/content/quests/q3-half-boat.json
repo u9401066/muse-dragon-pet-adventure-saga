@@ -1,6 +1,7 @@
 {
   "questId": "q3-half-boat",
   "title": "半船麥子",
+  "curriculum": ["數 N-3-4", "國 Bb-II-1"],
   "grade": 3,
   "thread": "greywater",
   "status": "published",

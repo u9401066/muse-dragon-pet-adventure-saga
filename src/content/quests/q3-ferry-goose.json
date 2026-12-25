@@ -1,6 +1,7 @@
 {
   "questId": "q3-ferry-goose",
   "title": "只肯坐船的鵝",
+  "curriculum": ["自 INe-II-10", "社 Ab-II-1"],
   "grade": 3,
   "thread": "greywater",
   "status": "published",

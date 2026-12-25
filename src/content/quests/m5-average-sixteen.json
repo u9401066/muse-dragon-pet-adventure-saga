@@ -1,6 +1,7 @@
 {
   "questId": "m5-average-sixteen",
   "title": "平均十六袋",
+  "curriculum": ["數 R-5-1", "國 Bc-III-3", "國 Be-III-1"],
   "grade": 5,
   "thread": "main",
   "act": 3,

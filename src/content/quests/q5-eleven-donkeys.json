@@ -1,6 +1,7 @@
 {
   "questId": "q5-eleven-donkeys",
   "title": "十一頭驢子",
+  "curriculum": ["數 N-5-4", "健 Fa-III-3"],
   "grade": 5,
   "thread": "daily",
   "status": "published",
@@ -152,10 +153,7 @@
       "kind": "npc",
       "sprite": "woman",
       "name": "蒂爾達",
-      "at": [
-        10,
-        17
-      ],
+      "at": [5, 20],
       "talk": [
         "我沒有在生氣。我說話本來就這麼大聲。"
       ]

@@ -1,6 +1,7 @@
 {
   "chapterId": "ch-g5-missing-word",
   "title": "少了一個字",
+  "curriculum": ["國 Ac-III-4", "國 Be-III-2", "國 Ad-III-4"],
   "status": "published",
   "gradeBand": [
     5,

@@ -1,6 +1,7 @@
 {
   "questId": "q3-first-loaf",
   "title": "希爾薇的第一條麵包",
+  "curriculum": ["國 Bc-II-2"],
   "grade": 3,
   "thread": "companion",
   "status": "published",

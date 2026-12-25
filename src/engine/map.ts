@@ -66,6 +66,27 @@ export function atGate(g: Gate, x: number, y: number): boolean {
   return g.dir === 'north' || g.dir === 'south' ? dy < 22 && dx < TILE : dx < 22 && dy < TILE;
 }
 
+/** 站在這裡，按鈕該給誰。at 給會走動的人目前的位置；skip 是看不到或已安撫的物件 */
+export function nearest(objects: readonly ZoneObject[], gates: readonly Gate[], x: number, y: number, targets: ReadonlySet<string>, skip: (o: ZoneObject) => boolean = () => false, at: (o: ZoneObject) => { x: number; y: number } | undefined = () => undefined): ZoneObject | Gate | null {
+  let best: ZoneObject | Gate | null = null, bestD = 54, goal: ZoneObject | null = null, goalD = 60, door: Gate | null = null, doorD = 0;
+  for (const g of gates) if (atGate(g, x, y)) { door = g; doorD = Math.hypot(x - g.x, y - g.y); best = g; bestD = g.to === 'kingdom' ? 0 : doorD - 20; }
+  for (const o of objects) {
+    if (skip(o)) continue;
+    const p = at(o), [w, h] = o.size ?? [1, 1];
+    const l = p ? p.x : o.at[0] * TILE + (o.size ? 0 : TILE / 2), t = p ? p.y : o.at[1] * TILE + (o.size ? 0 : TILE / 2);
+    const r = o.size ? l + w * TILE : l, b = o.size ? t + h * TILE : t;
+    let d = Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
+    if (o.kind === 'building') d += 14;
+    if (o.kind === 'npc') d -= 18; // 人站在桌邊時，先和人說話
+    // 目標在手邊就先給目標，不會被旁邊的桌椅搶走
+    if (targets.has(o.id) && d < goalD) { goal = o; goalD = d; }
+    if (d < bestD) { best = o; bestD = d; }
+  }
+  // 門與目標都在手邊：目標就是這扇門，先演劇情；否則看誰近，免得擋住進出
+  if (door && goal && goal.door?.to !== door.id && doorD <= goalD) return best;
+  return goal ?? best;
+}
+
 /** 地面材質：四周沒有草的路是石板大廳，緊鄰建築門前的路鋪卵石，其餘是泥路 */
 export type Ground = 'grass' | 'dirt' | 'cobble' | 'flag' | 'water' | 'rock';
 export function groundAt(zone: Zone, col: number, row: number): Ground {

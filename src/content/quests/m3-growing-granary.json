@@ -1,6 +1,7 @@
 {
   "questId": "m3-growing-granary",
   "title": "越吃越多的糧倉",
+  "curriculum": ["數 N-3-3", "國 Ad-II-2", "健 Ea-II-1"],
   "grade": 3,
   "thread": "main",
   "act": 4,

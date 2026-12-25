@@ -1,6 +1,7 @@
 {
   "questId": "m5-count-together",
   "title": "一起數",
+  "curriculum": ["健 Ba-III-3", "自 INe-III-3", "綜 Cb-III-3"],
   "grade": 5,
   "thread": "main",
   "act": 5,
@@ -133,10 +134,7 @@
       "kind": "npc",
       "sprite": "gate-gargoyle-restored",
       "name": "守風的石像鬼",
-      "at": [
-        12,
-        17
-      ],
+      "at": [9, 17],
       "when": "after",
       "talk": [
         "「門還好嗎？」牠先問你，又自己回答：「很好，白氣一直都在。」",
@@ -148,10 +146,7 @@
       "kind": "clue",
       "sprite": "sacks",
       "name": "莫里的信袋",
-      "at": [
-        11,
-        21
-      ],
+      "at": [13, 20],
       "talk": [
         "扁扁的一只皮袋，袋口朝上。最底下鼓起來一塊，像壓著什麼。"
       ]

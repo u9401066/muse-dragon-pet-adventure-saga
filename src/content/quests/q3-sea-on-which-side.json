@@ -1,6 +1,7 @@
 {
   "questId": "q3-sea-on-which-side",
   "title": "海在哪一邊",
+  "curriculum": ["社 Aa-II-1", "國 Bb-II-1"],
   "grade": 3,
   "thread": "greywater",
   "status": "published",

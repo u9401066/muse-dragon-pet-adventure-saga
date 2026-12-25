@@ -1,6 +1,7 @@
 {
   "questId": "m5-looks-full",
   "title": "看起來是滿的",
+  "curriculum": ["數 S-5-5", "國 Cb-III-1", "社 Aa-III-2"],
   "grade": 5,
   "thread": "main",
   "act": 4,

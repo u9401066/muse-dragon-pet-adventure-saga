@@ -1,6 +1,7 @@
 {
   "questId": "q3-high-sill",
   "title": "跨不過去的門檻",
+  "curriculum": ["社 Ab-II-1", "數 S-3-2"],
   "grade": 3,
   "thread": "greywater",
   "status": "published",

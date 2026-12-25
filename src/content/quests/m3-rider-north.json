@@ -1,6 +1,7 @@
 {
   "questId": "m3-rider-north",
   "title": "看著信使上馬",
+  "curriculum": ["國 Be-II-2", "國 Ac-II-4", "國 Bb-II-1"],
   "grade": 3,
   "thread": "main",
   "act": 5,

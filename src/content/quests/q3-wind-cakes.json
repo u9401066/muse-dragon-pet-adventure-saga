@@ -1,6 +1,7 @@
 {
   "questId": "q3-wind-cakes",
   "title": "等風的甜餅",
+  "curriculum": ["自 INd-II-7", "自 INd-II-4"],
   "grade": 3,
   "thread": "daily",
   "status": "published",

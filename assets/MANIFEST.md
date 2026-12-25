@@ -608,3 +608,19 @@
 | `map/npc-ruben.webp` | C14 正面立牌・魯本 | 512x768 WebP | 10114 | `ece86336bfc75c5664a9d67726686ce81400b63d80e1d61e06fc49a66b0b9530` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
 | `map/npc-ike.webp` | C14 正面立牌・艾克 | 512x768 WebP | 9160 | `86448b062c0fee17d242ca7b44ac25990b9027b4e7480966311f531229b4d6c9` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
 | `map/npc-cairn-man.webp` | C14 正面立牌・阿石 | 512x768 WebP | 9366 | `c238b0903f43455f80e2abf98176f382018fbb9f6ae1b1d610426a5e01ddaaa6` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
+| `portraits/apprentice-neutral.webp` | C6 封印書庫・諾拉・平常 | 814x1024 WebP，透明背景 | 151166 | `6de8f5d927ada95f45caa97937d35275f2eaa28f60ed008e99fe371347df70eb` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
+| `portraits/cyrus-neutral.webp` | C6 封印書庫・賽勒斯・平常 | 893x1024 WebP，透明背景 | 171824 | `8fdfc63ad96a4e020aa63b2448f31155205bce89d317b9eba932285a31089c4f` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
+| `portraits/granny-ink-neutral.webp` | C6 封印書庫・墨婆婆・平常 | 873x1024 WebP，透明背景 | 161260 | `81ce0e7c8b27a037906e65908e6a1c1fb62dbe5f45e0a444ce398df6883ed310` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
+| `portraits/apprentice-surprised.webp` | C6 封印書庫・諾拉・吃驚 | 814x1024 WebP，透明背景 | 138798 | `8ace573a38c56004040b0f13061aa4a676b760978e6da883bde9d0944359f2e7` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
+| `portraits/cyrus-weary.webp` | C6 封印書庫・賽勒斯・疲倦 | 893x1024 WebP，透明背景 | 156154 | `ce7baea00b27ca7c34c60f6aae38c169bf69098804e65a94bbb1d96a82e669fb` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
+| `portraits/cyrus-exposed.webp` | C6 封印書庫・賽勒斯・被問倒 | 893x1024 WebP，透明背景 | 145626 | `d46bfd80ef392b04c9ec613578f0c70ec67d0553481348aba298ceb607e98aae` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
+| `portraits/granny-ink-sad.webp` | C6 封印書庫・墨婆婆・難過 | 873x1024 WebP，透明背景 | 145342 | `2b05af760d8827c5734f9a5931e7c346f6f27f2e0822960e08d7d02458228c39` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
+| `map/prop-tower.webp` | C3 長明城・長明塔 | 720×990 WebP，透明背景 | 107566 | `af91baf2ec4b26be4e29577f1540d4460747c06322b638f204728b7112ae3c65` | ImageGen，依小地圖既有建築繪製，石砌塔身、塔頂明火、正門透出暗縫，正面無影 |
+| `map/prop-bell.webp` | C3 長明城・早課鐘架 | 256×368 WebP，透明背景 | 34346 | `1be872dcf4ed1f4c391b3d64e9dac26956b0f705706fea22ef55e534d216eecf` | ImageGen，依小地圖既有建築繪製，紅瓦木架、青銅鐘與麻繩，正面無影 |
+| `map/bldg-school.webp` | C3 長明城・學徒庭 | 576×640 WebP，透明背景 | 99816 | `d42afc0c49d7f8d1e459698a8219e3b7d0e5750250755094222c972e39e46fee` | ImageGen，依小地圖既有建築繪製，尖拱窗、門上無字木書牌，正面無影 |
+| `scenes/ch-g0-last-line--t00.webp` | 序章〈最後一行〉章回頁 | 1080×720 WebP，不透明 | 207308 | `12ce3dbe9b470f19b5561a05eb098c519201ecf3092c33c3567ac282e8ea71b6` | ImageGen、ImageMagick，長明城清晨的燭匠吹熄街燈，孩子抱書跑過石板路，水彩墨線淡入羊皮紙 |
+| `scenes/ch-g0-last-line--a08.webp` | 序章〈最後一行〉轉折 | 1080×720 WebP，不透明 | 210424 | `8a10ab6c4a6c92c4cbb5c986c47311a817600773d237cf70b9271dd82b8de5e9` | ImageGen、ImageMagick，孩子按著空白書頁，最後一行墨跡亮起，水彩墨線淡入羊皮紙 |
+| `scenes/ch-g0-last-line--b03.webp` | 序章〈最後一行〉轉折 | 1080×720 WebP，不透明 | 197810 | `497f6d9c259459ba3f014a594b4cf981e65ab46945c8d4212dc39b7390007be1` | ImageGen、ImageMagick，幼龍頭頂蛋殼，從希爾薇的緋紅披風下探出頭，水彩墨線淡入羊皮紙 |
+| `scenes/ch-g3-millstone-wall--t01.webp` | 三上〈牆上的數字〉章回頁 | 1080×720 WebP，不透明 | 202474 | `9eae21320462debad23d94257d460728ac1a8e2ee8616e3d4877a9052263e3f3` | ImageGen、ImageMagick，橋頭空白石碑亮起微光，幼龍嘴邊掛著蘋果皮，水彩墨線淡入羊皮紙 |
+| `scenes/q3-unsold-boat--c06.webp` | 支線插圖：瑪莎釘新船最後一根釘子 | 1080×720 WebP | 83072 | `bc8161d8a16d00f1fbd9580638bcb161cd24efd2171b058a4526924b0c1b9d0e` | Muse ImageGen，參考 npc-martha/shipwright/anno 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |
+| `scenes/q5-miras-lamp--t01.webp` | 支線插圖：雪夜米菈提燈走向路標 | 1080×720 WebP | 86600 | `06d3a2e17d6a036d045b11551869167b0fa71256e5520fe17062dd9cd497b34c` | Muse ImageGen，參考 npc-mira/torben 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |

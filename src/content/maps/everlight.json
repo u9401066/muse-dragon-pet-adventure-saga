@@ -64,7 +64,7 @@
     {
       "id": "school",
       "kind": "building",
-      "sprite": "house",
+      "sprite": "school",
       "name": "學徒庭",
       "at": [
         2,

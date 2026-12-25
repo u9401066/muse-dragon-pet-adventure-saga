@@ -1,6 +1,7 @@
 {
   "questId": "m3-black-white",
   "title": "黑麥粒，白麥粒",
+  "curriculum": ["社 Dc-II-1", "社 Ac-II-1", "國 Ac-II-4"],
   "grade": 3,
   "thread": "main",
   "act": 3,
