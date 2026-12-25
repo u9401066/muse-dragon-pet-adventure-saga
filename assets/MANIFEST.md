@@ -7,27 +7,27 @@
 | 檔案 | 用途 | 尺寸 / 格式 | 位元組 | SHA-256 | 來源與授權 |
 |---|---|---|---|---|---|
 | `items/item-star-berry.webp` | 星莓 | 512×512 WebP，透明背景 | 39382 | `deccf20b155b0eda029cea1b022345ebe5cef4cc28de1b3a78cc486cd6ae37ae` | ImageGen、ImageMagick，中古歐洲寫實靜物，星莓，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
-| `maps/kingdom.webp` | 洛恩王國全圖 | 1800×2520 WebP | 433632 | `719d45f1d79f21b4ce6a96a6bc571cca33a7ce660c609c20d6c19c7db41d6f42` | 本專案以程式繪製（`scripts/maps/draw-kingdom.ts`）；字型霞鶩文楷 TC（OFL） |
-| `maps/kingdom/00.webp` | 可行走全圖第 1 列第 1 欄 | 1200×1680 WebP | 44472 | `7a4bf908e2ebc409dd85dae7ca86ac1faedda1ef87080488687e3e4c56f401dc` | 同上 |
-| `maps/kingdom/01.webp` | 可行走全圖第 1 列第 2 欄 | 1200×1680 WebP | 106582 | `93cb0730e7aab7c8d4caeef1f37386434eb3d682717ff696df00990e7b86d9ce` | 同上 |
+| `maps/kingdom.webp` | 洛恩王國全圖 | 1800×2520 WebP | 428126 | `f956544b99e7626094eaf001169fc6aaabc4acec7a17965c7219459df757bc6b` | 本專案以程式繪製（`scripts/maps/draw-kingdom.ts`）；字型霞鶩文楷 TC（OFL） |
+| `maps/kingdom/00.webp` | 可行走全圖第 1 列第 1 欄 | 1200×1680 WebP | 53724 | `e8eb541a6fe20af05733a4c0cbb3f88618a99842dfc87fcc48335d32eca61034` | 同上 |
+| `maps/kingdom/01.webp` | 可行走全圖第 1 列第 2 欄 | 1200×1680 WebP | 114814 | `96337f6e3a9f4e4472db9ae9710e757e9d7487f6a6539e7e4cfb50029912b74b` | 同上 |
 | `map/house-a.webp` | 石磨鎮民宅 | 944×928 WebP，透明背景 | 174398 | `b9259ad7a4f3ab7b4cff766d78fd6a92ad421b6499d922d118eebe50d6ee9b53` | ImageGen、ImageMagick，歐洲中古奇幻手繪，正面略俯視，木桁架、石砌牆基、赤陶陡屋頂、菱格窗、橡木拱門和窗臺花箱，左上晨光，無地面投影 |
 | `map/tree-oak.webp` | 老橡樹 | 1024×976 WebP，透明背景 | 185400 | `3bc611836a0d48876d63c838080c234e66dad1e05044e1d6d36cc6790fe176f7` | ImageGen、ImageMagick，歐洲中古奇幻手繪，正面略俯視，苔綠與金黃樹冠、深褐分岔樹幹與盤根，枝葉間留空，左上晨光，無地面投影 |
 | `map/prop-well.webp` | 石砌水井 | 368×400 WebP，透明背景 | 36770 | `02f415741d76f8bb8dfb5ddc41eba773693c38fc2d3116d1100bfe2b46c9916a` | ImageGen、ImageMagick，歐洲中古奇幻手繪，正面略俯視，圓形石井、赤陶瓦頂、橡木絞盤、麻繩與提桶，左上晨光，無地面投影 |
 | `map/ground-grass.webp` | 草地材質 | 512×512 WebP，不透明 | 160838 | `1ea8c37902c10e676e6835b78c04f01cfa6cab43f8283ecdb10fe436d312b1a4` | ImageGen、ImageMagick、Node.js，歐洲中古奇幻手繪，俯視四公尺見方的低對比苔綠草地，水彩細草叢，雙軸餘弦混合、四邊無縫拼接，無損 WebP |
-| `maps/kingdom/02.webp` | 可行走全圖第 1 列第 3 欄 | 1200×1680 WebP | 97706 | `77a74fed13521c2a25c4d900ea21edae0f24f84cad903a18651b648122a28b58` | 同上 |
-| `maps/kingdom/03.webp` | 可行走全圖第 1 列第 4 欄 | 1200×1680 WebP | 28860 | `f800228882bd74b9cf3467f6fffaf18ac5564ce542b2cddd933b6c135228ee06` | 同上 |
-| `maps/kingdom/10.webp` | 可行走全圖第 2 列第 1 欄 | 1200×1680 WebP | 132852 | `684a9ded615a6f0c8bcad6b9f00e8e9c665ece13bbc28b3a6c3b4f7aa5c7e71d` | 同上 |
-| `maps/kingdom/11.webp` | 可行走全圖第 2 列第 2 欄 | 1200×1680 WebP | 170410 | `37180ccb481dd3f8a0960befcd8cff30992d87a9c58aa7ec857500936673394f` | 同上 |
-| `maps/kingdom/12.webp` | 可行走全圖第 2 列第 3 欄 | 1200×1680 WebP | 107052 | `11531ed54c91cf3f7b1a97c92706ca13cc3175ce083d8bd645b03d88f75a71aa` | 同上 |
-| `maps/kingdom/13.webp` | 可行走全圖第 2 列第 4 欄 | 1200×1680 WebP | 69502 | `044df35806f2a13de7144fd691bec8d254db0302bd4da6097deeab9bc8fed05a` | 同上 |
-| `maps/kingdom/20.webp` | 可行走全圖第 3 列第 1 欄 | 1200×1680 WebP | 94898 | `0e4697cb8812ddcb985d14ca73a12e8ace525ea9babfa3f79a26ce6806fc60be` | 同上 |
-| `maps/kingdom/21.webp` | 可行走全圖第 3 列第 2 欄 | 1200×1680 WebP | 117782 | `ef7a0591aa49c7dbd52fc96c5ad00fcc624d9aed143b58a7946088f01d717211` | 同上 |
-| `maps/kingdom/22.webp` | 可行走全圖第 3 列第 3 欄 | 1200×1680 WebP | 87374 | `22cf269b533ca6e711d9791c59448db3e3a1da04d1ea33bf07f82438800d10d4` | 同上 |
-| `maps/kingdom/23.webp` | 可行走全圖第 3 列第 4 欄 | 1200×1680 WebP | 55388 | `4ad40ad7658e687d409eee6abbecdb83907fc17ca6122efa63572c2ff59b8bd6` | 同上 |
-| `maps/kingdom/30.webp` | 可行走全圖第 4 列第 1 欄 | 1200×1680 WebP | 33788 | `1203d6046c308204967f8bcab48b803ba5e3344f73199f3399484a53472d1765` | 同上 |
-| `maps/kingdom/31.webp` | 可行走全圖第 4 列第 2 欄 | 1200×1680 WebP | 56230 | `5fb783e59da19537547e3d05d170b490124d8ea2f55fd71d72578ea55a8178c4` | 同上 |
-| `maps/kingdom/32.webp` | 可行走全圖第 4 列第 3 欄 | 1200×1680 WebP | 58324 | `1607c14597639eef6d647cdbd1a6eb6d4fb79c07bc7ecb8dd9dacdda7154e648` | 同上 |
-| `maps/kingdom/33.webp` | 可行走全圖第 4 列第 4 欄 | 1200×1680 WebP | 42554 | `aed58259436ce2110445f546605c1acc014b194b01592af2e7da20c98736e7d5` | 同上 |
+| `maps/kingdom/02.webp` | 可行走全圖第 1 列第 3 欄 | 1200×1680 WebP | 99084 | `9b81bc66f6891c44bc8f5830c8395e7917b2d0585cdadae2466b350bcbb7da1f` | 同上 |
+| `maps/kingdom/03.webp` | 可行走全圖第 1 列第 4 欄 | 1200×1680 WebP | 37554 | `4fc605e92b183b703ba8c1b2124ca6286ba1373e710a9d844174f4517b988cec` | 同上 |
+| `maps/kingdom/10.webp` | 可行走全圖第 2 列第 1 欄 | 1200×1680 WebP | 136476 | `bf966959537ceca375b16b80d4cfb4e6e0268a6ed89cc8e5e8514ea21f5e64d5` | 同上 |
+| `maps/kingdom/11.webp` | 可行走全圖第 2 列第 2 欄 | 1200×1680 WebP | 171898 | `004269f9f9a281f91f5c6628f2caf8f4cf85a1e3c8f43ea25644dc471348ebc1` | 同上 |
+| `maps/kingdom/12.webp` | 可行走全圖第 2 列第 3 欄 | 1200×1680 WebP | 104360 | `4ec365f2a9a9e6800acb5e629382850cf5c293dbe226cf8770ba163595efce15` | 同上 |
+| `maps/kingdom/13.webp` | 可行走全圖第 2 列第 4 欄 | 1200×1680 WebP | 69874 | `7593ef3e6f25f66c43d284769aa8fe50bf6764abb2291b19534c466a1be5b5cc` | 同上 |
+| `maps/kingdom/20.webp` | 可行走全圖第 3 列第 1 欄 | 1200×1680 WebP | 100272 | `6f0c76a0dd03a150ccd1b3d34f8e3ba8e638740203ad5453e306d0738e7e81f8` | 同上 |
+| `maps/kingdom/21.webp` | 可行走全圖第 3 列第 2 欄 | 1200×1680 WebP | 124330 | `2733064109a561a542b9264db823fdc16cedce49749e9137deb3b7993b43ce64` | 同上 |
+| `maps/kingdom/22.webp` | 可行走全圖第 3 列第 3 欄 | 1200×1680 WebP | 90306 | `67b35eefd091b56da6085cba8ce0ae449ce5f38bfbbb2522513baa3b78f25336` | 同上 |
+| `maps/kingdom/23.webp` | 可行走全圖第 3 列第 4 欄 | 1200×1680 WebP | 69734 | `81e18bb700a030a8edc2c0804bec24fa1f00a1602e25001296684abf1ec81b44` | 同上 |
+| `maps/kingdom/30.webp` | 可行走全圖第 4 列第 1 欄 | 1200×1680 WebP | 36426 | `997f67cc4c0698db8a2244e53c3a2b9a47e0c1941eac4c142f8b8528a7295a5d` | 同上 |
+| `maps/kingdom/31.webp` | 可行走全圖第 4 列第 2 欄 | 1200×1680 WebP | 62034 | `0c5a21f4e5ce959ea54fb3a7ad44487adcbb04c5121c137068c2454a451ccedd` | 同上 |
+| `maps/kingdom/32.webp` | 可行走全圖第 4 列第 3 欄 | 1200×1680 WebP | 66080 | `7d6ea340adad0e1114a5375d01a88a053fe367f78051195bd9c15a7be282869f` | 同上 |
+| `maps/kingdom/33.webp` | 可行走全圖第 4 列第 4 欄 | 1200×1680 WebP | 55524 | `68e2d3fc845218e4b71d62f0a4304ef0a4cd0b9bd0c6aa62498d70c48036a42d` | 同上 |
 | `portraits/sylvie-neutral.webp` | 希爾薇・平靜 | 780x1024 WebP | 287498 | `b9b19b48ec0914d45ee6703e90765e5e1253389fcbc4c97cc64071aefcdaa5f1` | ImageGen、ImageMagick，以 sylvie-ref.jpg 為參考，銀髮藍眼、銀甲緋紅披風、正面半身、透明背景 |
 | `foes/gate-lion-blank.webp` | 石磨鎮戰鬥對手 | 1024x932 WebP | 197070 | `616b440e4bdea674008ff842fa24c5d9f3ef996ffeada7b708f0a239e35e7a01` | ImageGen、ImageMagick，石牛失名與復名、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
 | `foes/paper-kite-blank.webp` | 石磨鎮戰鬥對手 | 1024x1002 WebP | 170064 | `dae826f462c46653b29728bd8788859ab3777a7d9e71c8db2b4c0d7b3d520357` | ImageGen、ImageMagick，石牛失名與復名、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
