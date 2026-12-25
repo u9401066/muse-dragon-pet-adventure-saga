@@ -10,7 +10,7 @@
     "綜 Bb-II-1"
   ],
   "status": "published",
-  "note": "沙灘上有人敲木梆。船長說，她需要十隻手。",
+  "note": "沙灘上有人敲木梆，請大家來幫忙拉網。船長說，她需要十隻手。",
   "cast": {
     "st-long-net-beach": "莫伊拉",
     "pot-seller": "賣鍋人"
@@ -19,7 +19,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "叩叩叩叩叩！沙灘那頭，有人把木梆敲得又急又響。一艘平底船剛剛靠岸，兩條好長好長的粗繩從海裡拉上來，繃得緊緊的。繩子的另一頭，在水裡一跳一跳。",
+      "text": "叩叩叩叩叩！你們走到沙灘上，聽見有人敲木梆，敲得又急又響。一艘平底船剛剛靠岸，兩條好長的粗繩從海裡拉上來。繩子的另一頭綁著大魚網，在水裡一跳一跳。",
       "en": "Knock, knock, knock! There is a boat on the beach. There are two long ropes.",
       "listen": "boat",
       "next": "a02"
@@ -36,14 +36,14 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "十隻手！你兩隻，希爾薇兩隻，我四隻。再來一個人就夠了！",
+      "text": "她要十隻手！你有兩隻，希爾薇有兩隻，我有四隻。再來一個人就夠了！",
       "en": "Ten hands! You have two. Sylvie has two. I have four. One more person, please!",
       "listen": "four",
       "next": "a04"
     },
     "a04": {
       "type": "narration",
-      "text": "四面八方都有人跑過來。船長莫伊拉伸出手指，一個一個點。她點你：“One.” 點希爾薇：“Two.” 點幼龍：“Three.” 點到第十個人，她停下來。“Ten hands. Good!”",
+      "text": "大家聽見木梆，都跑過來幫忙。船長莫伊拉指著人，一個一個數。你是 “One.” 希爾薇是 “Two.” 幼龍是 “Three.” 數到第十個人，她停下來。“Ten hands. Good!”",
       "en": "Many people run to the boat. The captain counts. One, two, three. She counts to ten. Good!",
       "listen": "counts",
       "next": "a05"
@@ -52,28 +52,28 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "surprised",
-      "text": "……我只有算三？我明明有四隻。",
+      "text": "……我只有算三？可是我有四隻耶！",
       "en": "Three? But I have four!",
       "listen": "but",
       "next": "a06"
     },
     "a06": {
       "type": "narration",
-      "text": "十個人抓住繩子，網子動也不動。“More hands, please!” 莫伊拉又喊。又來了十個。她自己也抓住繩子，加起來一共二十一個。",
+      "text": "十個人一起拉繩子，可是網子太重了，動也不動。“More hands, please!” 莫伊拉又喊，再多來一些人！又來了十個，她自己也抓住繩子，加起來一共二十一個。",
       "en": "The net is too heavy. \"More hands, please!\" Ten more come. The captain comes, too. Now there are twenty-one.",
       "listen": "heavy",
       "next": "a07"
     },
     "a07": {
       "type": "narration",
-      "text": "老水手 Old Tam 站在你前面。他只有一隻手臂。他回過頭說：“Not around your hand!” 他指指繩子，搖搖頭。你趕快把繞在手腕上的繩子放開，改成用兩隻手握著。",
+      "text": "老水手 Old Tam 站在你前面，他只有一隻手臂。他看見你把繩子繞在手腕上，趕快搖頭：“Not around your hand!” 這樣很危險！你馬上放開，改成用兩隻手握著。",
       "en": "Old Tam has one arm. He looks at your rope. \"Not around your hand!\" he says.",
       "listen": "around",
       "next": "a08"
     },
     "a08": {
       "type": "narration",
-      "text": "“Pull!” 拉。停。“Pull!” 再拉。腳在沙子裡越陷越深。幼龍咬住繩子的尾巴，臉都皺起來了。拉了好久好久，海面忽然白白亮亮的一大片。網子上來了！",
+      "text": "“Pull!” 大家一起拉，休息一下，“Pull!” 再一起拉。腳都陷進沙子裡了。幼龍咬住繩子的尾巴，用力得臉都皺起來。拉了好久，網子上來了，裡面有好多好多魚！",
       "en": "\"Pull!\" Stop. \"Pull!\" Then the net comes up. So many fish!",
       "listen": "pull",
       "next": "a08b"
@@ -82,14 +82,14 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "我來數！一條，兩條……你不要跳！你剛剛是第幾條？",
+      "text": "我來數有幾條！一條，兩條……你不要跳！你剛剛是第幾條？",
       "en": "One, two... Stop jumping, please! Are you number three?",
       "listen": "jumping",
       "next": "a09"
     },
     "a09": {
       "type": "narration",
-      "text": "六十三條魚，在沙灘上跳個不停。船邊立著一塊大木板，寫著分魚的規矩，還有前幾天的紀錄。",
+      "text": "一共有六十三條魚，在沙灘上跳個不停。要怎麼分給大家呢？船邊立著一塊大木板，寫著分魚的規矩，還有前幾天的紀錄。",
       "en": "There are sixty-three fish! Look at the big board. It tells you the rule.",
       "listen": "fish",
       "next": "p01"
@@ -188,28 +188,28 @@
     },
     "x1": {
       "type": "narration",
-      "text": "莫伊拉一人發兩條，發完一輪，籃子裡還跳著二十一條。她又發了一輪，一人一條。這下子剛剛好，每個人三條。",
+      "text": "莫伊拉先一人發兩條，發完一輪，籃子裡還有二十一條。她又發了一輪，一人一條。這樣剛剛好發完，每個人三條。",
       "en": "Two for every hand? There are more fish in the basket! One more for every hand. Now it is three.",
       "listen": "three",
       "next": "b01"
     },
     "x2": {
       "type": "narration",
-      "text": "三條。莫伊拉一個一個發，發到最後一個人，籃子剛好空了。",
+      "text": "對，三條。莫伊拉一個一個發，發到最後一個人，籃子剛好空了。",
       "en": "Three for every hand. The captain gives out the fish. Now the basket is empty.",
       "listen": "empty",
       "next": "b01"
     },
     "x3": {
       "type": "narration",
-      "text": "莫伊拉一人發六條，才發了十個人，籃子就快空了。後面還有十一個人！她把魚收回來，重新發。一個人三條，剛剛好。",
+      "text": "莫伊拉一人發六條，才發了十個人，籃子就快空了，後面還有十一個人沒有拿到！她把魚收回來，重新發。一個人三條，剛剛好。",
       "en": "Six? No, no! There are not enough fish. The captain starts again. Three for every hand.",
       "listen": "enough",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "「等一下。」一個背著一大串鍋子的客人說。他是賣鍋子的，上個月才搬來，今天第一次拉網。他看看木板，又看看自己的三條魚，慢慢地，把兩隻手都舉起來。",
+      "text": "「等一下。」一個背著一大串鍋子的人說。他是賣鍋子的，上個月才搬來，今天第一次來拉網。他看看木板，又看看自己的三條魚，慢慢地把兩隻手都舉起來。",
       "en": "\"Wait!\" says a man with many pots. He looks at the board. He puts up two hands.",
       "listen": "pots",
       "next": "b02"
@@ -217,21 +217,21 @@
     "b02": {
       "type": "line",
       "speaker": "pot-seller",
-      "text": "每個 hand 都一樣多。我有兩隻手，兩份！我應該有六條！",
+      "text": "木板上寫，每個 hand 都一樣多。hand 就是手，我有兩隻手，就要拿兩份！我應該有六條！",
       "en": "I have two hands. Six fish for me, please!",
       "listen": "six",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
-      "text": "旁邊咚的一聲。幼龍往後一坐，把四隻腳全部舉得高高的。「那我有十二條！」",
+      "text": "幼龍聽了，馬上往後一坐，把四隻腳全部舉得高高的。「那我有四隻，我要拿十二條！」",
       "en": "The dragon sits down. It puts up four feet. \"Then I have twelve fish!\" it says.",
       "listen": "feet",
       "next": "b04"
     },
     "b04": {
       "type": "narration",
-      "text": "莫伊拉笑得蹲在沙灘上，話都說不出來。賣鍋人沒有笑，他很認真。",
+      "text": "莫伊拉笑得蹲在沙灘上，話都說不出來。可是賣鍋人沒有笑，他是認真的。",
       "en": "The captain laughs and laughs. But the man does not laugh.",
       "listen": "laughs",
       "next": "t01"
@@ -274,14 +274,14 @@
     },
     "b05": {
       "type": "narration",
-      "text": "賣鍋人把手放下來，臉紅到脖子上。「我不是貪心，」他小聲說，「我家有六個人。」他低頭看看那三條魚，又數了一遍。還是三條。",
+      "text": "賣鍋人知道自己弄錯了，臉好紅，把手放下來。「我不是貪心，」他小聲說，「我家有六個人要吃飯。」他低頭看看那三條魚，又數了一遍。還是三條，不夠一人一條。",
       "en": "His face is red. \"There are six people in my family,\" he says. He counts his fish again.",
       "listen": "family",
       "next": "b06"
     },
     "b06": {
       "type": "narration",
-      "text": "Old Tam 走過來，拍拍他的背。“Good hand,” 他說。賣鍋人看看自己的手掌，磨得紅通通的。",
+      "text": "Old Tam 走過來，拍拍他的背。“Good hand,” 他說。賣鍋人聽不懂，低頭看看自己的手掌。剛才拉繩子拉得太用力，都磨紅了。",
       "en": "Old Tam comes to him. \"Good hand,\" he says. The man looks at his red hands.",
       "listen": "red",
       "next": "c02"
@@ -302,14 +302,14 @@
     },
     "x4": {
       "type": "narration",
-      "text": "賣鍋人也以為是這樣，把手翻過來看了又看，指甲縫裡全是沙。Old Tam 搖搖頭，指指繩子，指指網子，再指指他整個人。“Good hand.” 他這才笑了。",
+      "text": "賣鍋人也以為是這樣，把手翻過來看了又看，指甲縫裡全是沙。Old Tam 搖搖頭，指指繩子，指指網子，再指指他。原來是說他很會幫忙！賣鍋人這才笑了。",
       "en": "He looks at his hands. \"No, no.\" Old Tam points at him. \"You are a good hand.\"",
       "listen": "points",
       "next": "b07"
     },
     "x5": {
       "type": "narration",
-      "text": "賣鍋人想了一下，笑了。他今天賣掉幾個鍋子，都沒有這麼高興。",
+      "text": "對，hand 也可以指「幫忙的人」。賣鍋人想了一下，笑了。他今天賣掉幾個鍋子，都沒有這麼高興。",
       "en": "A \"good hand\" is a good helper. The man smiles. He is very happy.",
       "listen": "smiles",
       "next": "b07"
@@ -324,21 +324,21 @@
     },
     "b08": {
       "type": "narration",
-      "text": "賣鍋人看看船，看看繩子，嘴巴動了動，好像在算什麼。然後他丟下一整串鍋子，拔腿就跑，跑過沙丘，不見了。",
+      "text": "太陽下山的時候還要再拉一次網，莫伊拉需要好多人幫忙。賣鍋人看看船，看看繩子，忽然想到一個好主意。他丟下一整串鍋子，拔腿就跑，跑過沙丘，不見了。",
       "en": "The man looks at the boat. He looks at the rope. Then he runs away! He runs very fast.",
       "listen": "fast",
       "next": "b08b"
     },
     "b08b": {
       "type": "narration",
-      "text": "等著等著，太陽慢慢往下掉。幼龍坐在自己的三條魚前面，一條一條指給你看。“One for me,” 牠說，“one for me, and one for me.” 希爾薇看著牠。牠把第三條推出去一點點，想了想，又推出去一點點，一直推到賣鍋人丟下的那串鍋子旁邊。",
+      "text": "你們在沙灘上等。幼龍數自己的魚：“One for me, one for me, and one for me.” 牠想起賣鍋人家裡有六個人，就把第三條推出去，推到他留下的鍋子旁邊。",
       "en": "The dragon has three fish. \"One for me, one for me, and one for me,\" it says. Then it puts one fish next to the pots.",
       "listen": "next",
       "next": "b09"
     },
     "b09": {
       "type": "narration",
-      "text": "太陽變成橘紅色的時候，木梆又響了。叩叩叩叩叩！沙丘上冒出一個頭，又冒出一個。賣鍋人跑在最前面，後面跟著他太太、他媽媽，還有三個孩子。",
+      "text": "太陽下山了，木梆又響了，叩叩叩叩叩！賣鍋人從沙丘那邊跑回來，後面跟著他太太、他媽媽，還有三個孩子。他把全家人都帶來幫忙了！",
       "en": "Knock, knock, knock! It is sunset. The man is back! His family is here, too. One, two, three, four, five, six!",
       "listen": "back",
       "next": "b10"
@@ -363,14 +363,14 @@
     },
     "e01": {
       "type": "narration",
-      "text": "那天晚上，賣鍋人挑了最大的一只鍋子，請你們一起喝魚湯。他一邊舀湯，一邊把白天的事說給家裡的人聽。最小的孩子聽完，把兩隻手舉得高高的：“Two hands!”",
+      "text": "那天晚上，賣鍋人拿出最大的一只鍋子，請你們一起喝魚湯。他把白天弄錯的事說給家裡的人聽。最小的孩子聽完，也把兩隻手舉得高高的：“Two hands!”",
       "en": "You eat hot fish soup with his family. The little boy puts up his hands. \"Two hands!\" he says.",
       "listen": "little",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
-      "text": "賣鍋人把其中一隻輕輕按下來。「不對，」他說，「你是一個。」",
+      "text": "賣鍋人笑著把他的一隻手輕輕按下來。「不對，」他說，「你是一個。」",
       "en": "His father smiles. \"No,\" he says. \"You are one.\"",
       "listen": "one",
       "next": "end"
