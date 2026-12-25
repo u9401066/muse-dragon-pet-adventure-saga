@@ -415,6 +415,25 @@
 | `map/traces/sword-hung.webp` | 世界的痕跡・掛在牆上的劍 | 168×35 WebP，透明背景 | 3442 | `92f34001359daa3b5c5a823679131e9d9bd754e53305ced5af645c7bd4e6f6ea` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/two-pots.webp` | 世界的痕跡・兩個小鍋 | 168×146 WebP，透明背景 | 12644 | `e224cbd24faf54501813a60b055c1e8578a81f4038a3300d1786618429bf3799` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/warm-bowl.webp` | 世界的痕跡・留著的熱湯 | 168×165 WebP，透明背景 | 14262 | `ee51640306d68132298dd6d8c0c6033f2c3a53cedeaa76be73737fd829ebcf1b` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/open-notebook.webp` | 世界的痕跡・攤開的簿子 | 168×113 WebP，透明背景 | 10908 | `5e7f7701dd66ee3bab82f1cd5bf9b8d91e1c8d050fa5900a0f3488321a5b6a1b` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/shoe-rack.webp` | 世界的痕跡・矮鞋架 | 168×142 WebP，透明背景 | 12482 | `7ee614170032f1d2680aec3db86e2ce5284e499446eb4391ef4468e73503a4af` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/plank-table.webp` | 世界的痕跡・門板長桌 | 168×155 WebP，透明背景 | 12034 | `87a0a2c48ae8ed80d85e2d6d773df236145ea12815aa1becf85d5297d8ab0100` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/cat-hole-bucket.webp` | 世界的痕跡・掛著碗的木桶 | 168×174 WebP，透明背景 | 13202 | `ca236489915c907a559269fb2921363b5dd72e5b800954e02be8617e8054820d` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/mill-post-notches.webp` | 世界的痕跡・新刻的門柱 | 95×192 WebP，透明背景 | 8780 | `e134f035fb9b0d37bc7e0b17d2f95f299090567e590ff25ee4b2506b2ea008e3` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/eggshell.webp` | 世界的痕跡・門縫下的蛋殼 | 168×146 WebP，透明背景 | 11548 | `d565b54a9433ac0d937b710c0b79084182b96b7722beb53e9973d48df05bfb6e` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/name-roll.webp` | 世界的痕跡・寫滿名字的長紙 | 127×192 WebP，透明背景 | 12632 | `594576755e1b12a3fb7b21e7d54dba5f2174460bb6051f0c81859f3a7a130812` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/crate-bowl.webp` | 世界的痕跡・木箱上的一只碗 | 168×167 WebP，透明背景 | 13978 | `66607aa89ab4d38b55dc23c5efec78dcb213ad1a8909aeae3c6b4f69bc6fe31c` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/tag-line.webp` | 世界的痕跡・掛成一排的船牌 | 168×136 WebP，透明背景 | 11524 | `d31fb26938c268ec3ae63cae8bf253f604fb0fb00e5934b759524268ab007a56` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/stools-teapot.webp` | 世界的痕跡・三張小凳子和茶壺 | 330×320 WebP，透明背景 | 47744 | `a0053c3e3e85146ca673525ffa19ebed69e0759e222241b3a65ea25ed9e2b128` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/edge-bell.webp` | 世界的痕跡・邊界的小鈴 | 157×192 WebP，透明背景 | 13368 | `088488baec78e2dd317f3651d9113e3def6839e499f8918f9cf242947bd2de1c` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/lamp-height.webp` | 世界的痕跡・剛剛好的燈 | 164×192 WebP，透明背景 | 14142 | `f405c6a75d486e8007e9069039ec0738ce4e43d1d9d295fca24cebb7cfc83b01` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/open-doors.webp` | 世界的痕跡・開著的大門 | 324×335 WebP，透明背景 | 40494 | `d2b58d73c1b646c25cb6b0c247536dc8db9ab1f930e564b17c5335e20e6f6466` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/key-and-hat.webp` | 世界的痕跡・門外的鑰匙 | 168×168 WebP，透明背景 | 12158 | `df6926dbc93e1fdb44fe5a7daa72336e217a16f599aef0751c5999e531b272d2` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/framed-replies.webp` | 世界的痕跡・牆上的兩張回條 | 168×120 WebP，透明背景 | 8296 | `f1f1a31fd7f60a53f8b37762668ca7c0fe5bd1cc004caaa39ecd6d6292cb7364` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/two-maps-window.webp` | 世界的痕跡・窗上的兩張河圖 | 168×178 WebP，透明背景 | 13296 | `573be51c22ffcbd9559540b61401b872a6a77664973ab93a8aaacf9af9f0fd73` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/stake-row.webp` | 世界的痕跡・量河的木樁 | 168×173 WebP，透明背景 | 13496 | `95ffa1b75a97abb6a7288c218d1411f9bca80d82fc4d975091b67fff7fd0bee7` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/chime-two-rounds.webp` | 世界的痕跡・包著兩圈布的風鈴 | 86×192 WebP，透明背景 | 6418 | `03871d739d7d54bbcc74ef3b6e1a6e8e1ff4d2bf4da49c329a63392efa6e8a42` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/straw-bales.webp` | 世界的痕跡・拆開的草袋 | 330×217 WebP，透明背景 | 39276 | `a798577fc2533153443bca5dbe44c19c6deb66346fa341435d296e0d92988b19` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/prop-noticeboard.webp` | 告示板 | 264×248 WebP，透明背景 | 19252 | `09155323754d475d244a68d08ee483643405d1bc09692de0e8bf969579123a30` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，陶瓦小簷、三份留白羊皮紙、緋紅蠟印 |
 | `map/prop-brazier.webp` | 火盆 | 144×216 WebP，透明背景 | 11156 | `402a37d5ce09b0f038cb01e3d6c0c736bf3b625821279a757a83aef61f5b4da6` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，鍛鐵架、炭火與橘黃火舌 |
 | `map/prop-gravestone.webp` | 墓碑 | 136×168 WebP，透明背景 | 7764 | `0d529e5a9e44ef40bdf318ff8073950daec02a56621bd77e5a964306dc16180b` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，圓拱砂岩碑、淺雕麥穗與青苔 |

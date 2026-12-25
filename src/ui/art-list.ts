@@ -2,19 +2,38 @@
 import trace0 from '../../assets/map/traces/bird-nest.webp';
 import trace1 from '../../assets/map/traces/bread-basket.webp';
 import trace2 from '../../assets/map/traces/bunting.webp';
-import trace3 from '../../assets/map/traces/chalk-game.webp';
-import trace4 from '../../assets/map/traces/chime-free.webp';
-import trace5 from '../../assets/map/traces/evening-bench.webp';
-import trace6 from '../../assets/map/traces/flower-pots.webp';
-import trace7 from '../../assets/map/traces/flower-sill.webp';
-import trace8 from '../../assets/map/traces/hanging-lantern-iron.webp';
-import trace9 from '../../assets/map/traces/market-stall.webp';
-import trace10 from '../../assets/map/traces/paper-pinned.webp';
-import trace11 from '../../assets/map/traces/shoe-row.webp';
-import trace12 from '../../assets/map/traces/stool.webp';
-import trace13 from '../../assets/map/traces/sword-hung.webp';
-import trace14 from '../../assets/map/traces/two-pots.webp';
-import trace15 from '../../assets/map/traces/warm-bowl.webp';
+import trace3 from '../../assets/map/traces/cat-hole-bucket.webp';
+import trace4 from '../../assets/map/traces/chalk-game.webp';
+import trace5 from '../../assets/map/traces/chime-free.webp';
+import trace6 from '../../assets/map/traces/chime-two-rounds.webp';
+import trace7 from '../../assets/map/traces/crate-bowl.webp';
+import trace8 from '../../assets/map/traces/edge-bell.webp';
+import trace9 from '../../assets/map/traces/eggshell.webp';
+import trace10 from '../../assets/map/traces/evening-bench.webp';
+import trace11 from '../../assets/map/traces/flower-pots.webp';
+import trace12 from '../../assets/map/traces/flower-sill.webp';
+import trace13 from '../../assets/map/traces/framed-replies.webp';
+import trace14 from '../../assets/map/traces/hanging-lantern-iron.webp';
+import trace15 from '../../assets/map/traces/key-and-hat.webp';
+import trace16 from '../../assets/map/traces/lamp-height.webp';
+import trace17 from '../../assets/map/traces/market-stall.webp';
+import trace18 from '../../assets/map/traces/mill-post-notches.webp';
+import trace19 from '../../assets/map/traces/name-roll.webp';
+import trace20 from '../../assets/map/traces/open-doors.webp';
+import trace21 from '../../assets/map/traces/open-notebook.webp';
+import trace22 from '../../assets/map/traces/paper-pinned.webp';
+import trace23 from '../../assets/map/traces/plank-table.webp';
+import trace24 from '../../assets/map/traces/shoe-rack.webp';
+import trace25 from '../../assets/map/traces/shoe-row.webp';
+import trace26 from '../../assets/map/traces/stake-row.webp';
+import trace27 from '../../assets/map/traces/stool.webp';
+import trace28 from '../../assets/map/traces/stools-teapot.webp';
+import trace29 from '../../assets/map/traces/straw-bales.webp';
+import trace30 from '../../assets/map/traces/sword-hung.webp';
+import trace31 from '../../assets/map/traces/tag-line.webp';
+import trace32 from '../../assets/map/traces/two-maps-window.webp';
+import trace33 from '../../assets/map/traces/two-pots.webp';
+import trace34 from '../../assets/map/traces/warm-bowl.webp';
 import road0 from '../../assets/ref/expedition/mine.webp';
 import road1 from '../../assets/ref/expedition/r1-01.webp';
 import road2 from '../../assets/ref/expedition/r1-02.webp';
@@ -1866,19 +1885,38 @@ export const TRACE: Readonly<Record<string, string>> = {
   'bird-nest': trace0,
   'bread-basket': trace1,
   'bunting': trace2,
-  'chalk-game': trace3,
-  'chime-free': trace4,
-  'evening-bench': trace5,
-  'flower-pots': trace6,
-  'flower-sill': trace7,
-  'hanging-lantern-iron': trace8,
-  'market-stall': trace9,
-  'paper-pinned': trace10,
-  'shoe-row': trace11,
-  'stool': trace12,
-  'sword-hung': trace13,
-  'two-pots': trace14,
-  'warm-bowl': trace15,
+  'cat-hole-bucket': trace3,
+  'chalk-game': trace4,
+  'chime-free': trace5,
+  'chime-two-rounds': trace6,
+  'crate-bowl': trace7,
+  'edge-bell': trace8,
+  'eggshell': trace9,
+  'evening-bench': trace10,
+  'flower-pots': trace11,
+  'flower-sill': trace12,
+  'framed-replies': trace13,
+  'hanging-lantern-iron': trace14,
+  'key-and-hat': trace15,
+  'lamp-height': trace16,
+  'market-stall': trace17,
+  'mill-post-notches': trace18,
+  'name-roll': trace19,
+  'open-doors': trace20,
+  'open-notebook': trace21,
+  'paper-pinned': trace22,
+  'plank-table': trace23,
+  'shoe-rack': trace24,
+  'shoe-row': trace25,
+  'stake-row': trace26,
+  'stool': trace27,
+  'stools-teapot': trace28,
+  'straw-bales': trace29,
+  'sword-hung': trace30,
+  'tag-line': trace31,
+  'two-maps-window': trace32,
+  'two-pots': trace33,
+  'warm-bowl': trace34,
 };
 export const ROAD: Readonly<Record<string, string>> = {
   'mine': road0,
