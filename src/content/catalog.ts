@@ -233,7 +233,7 @@ export const questZones: readonly { id: string; zone: string }[] = [
   {"id":"q5-you-are-late","zone":"turnback-reef"},
 ];
 /** 長路上的路邊故事：在哪一條路的第幾個路口 */
-export const roadTales: readonly { id: string; title: string; region: string; stop: number; grade: number; note: string }[] = [
+export const roadTales: readonly { id: string; title: string; region: string; stop?: number; station?: string; grade: number; note: string }[] = [
   {"id":"w3-a-rope-please","title":"船底下的那隻手","region":"three-lamps","stop":1,"grade":3,"note":"船底下只看得見一雙靴子和一隻手。那隻手，一直在跟你要東西。"},
   {"id":"w3-broken-tiles-white-salt","title":"碎瓦上的雪","region":"old-riverbed","stop":5,"grade":3,"note":"太陽曬得地上發燙，碎瓦片上卻有一堆雪。旁邊有人喊：越破越好，好的不要！"},
   {"id":"w3-dots-on-the-window","title":"點滿白點的窗","region":"whisperwood","stop":2,"grade":3,"note":"旅店最漂亮的大窗上，點滿了白點。老闆氣得不肯付錢，漆匠氣得不肯擦掉。"},
