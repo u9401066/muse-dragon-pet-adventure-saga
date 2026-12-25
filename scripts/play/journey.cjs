@@ -10,7 +10,7 @@ const qs={};for(const n of Object.values(nodes))for(const q of n.questions??[])q
 p.on('console',m=>{if(['error','warning'].includes(m.type())&&!/GPU stall/.test(m.text()))console.log(m.type(),m.text().slice(0,300))});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,600)));
 let n=0;const s=async()=>p.screenshot({path:`${id}-${String(++n).padStart(3,'0')}.png`});const T=x=>p.evaluate(x=>document.querySelector(x)?.innerText??'',x);
 const save=async()=>{await p.evaluate(()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))});await p.waitForTimeout(300);const d=await p.evaluate(()=>JSON.parse(localStorage.getItem('dragon-book-1')));await p.evaluate(()=>Object.defineProperty(document,'hidden',{value:false,configurable:true}));return d};
-const reopen=async(pos)=>{const d=await save();if(pos)d.player.mapPos=pos;await p.goto('about:blank');await p.goto(process.env.GAME);await p.evaluate(d=>localStorage.setItem('dragon-book-1',JSON.stringify(d)),d);await p.reload();await p.locator('.book .go').first().click();await p.waitForTimeout(2500);await p.locator('.act').first().waitFor({timeout:4000}).catch(()=>{})};
+const reopen=async(pos)=>{const d=await save();if(pos)d.player.mapPos=pos;await p.goto('about:blank');await p.goto(process.env.GAME);await p.evaluate(d=>localStorage.setItem('dragon-book-1',JSON.stringify(d)),d);await p.reload();await p.locator('.book .go').first().click();await p.waitForTimeout(2500);await p.locator('.act:not(.up)').first().waitFor({timeout:4000}).catch(()=>{})};
 const talk=async()=>{let seen={};let last='',same=0;
  for(let k=0;k<400;k++){
   const st=await p.evaluate(()=>{const q=x=>document.querySelector(x),T=x=>q(x)?.textContent??'';return{bubble:T('.bubble'),letter:!!q('.letter'),count:T('.count'),ask:T('.ask'),go:T('.sheet .go:not([disabled])'),end:!!q('.ending'),mend:!!q('.mend'),battle:T('.prompt'),act:!!q('.act'),hud:!!q('.hud'),h2:T('.sheet h2'),skills:!!q('.skills .go'),any:[...document.querySelectorAll('button')].map(b=>b.textContent).join('|').slice(0,200)}});
@@ -45,10 +45,10 @@ for(;steps<460;steps++){
   console.log(id,'✓ 走完',steps,'步',Math.round((Date.now()-t0)/1000),'秒');await b.close();return}
  if(!(await p.locator('.hud').count())){if(!(await talk())){console.log('✗ 對話卡住');break}await p.waitForTimeout(500);continue}
  const hud=(await T('.hud')).replace(/\n/g,' ');if(hud!==prev){console.log(`[${steps}]`,hud);stuck=0;prev=hud}else if(++stuck>9){console.log('✗ 一直停在同一步');await s();break}
- const act=await T('.act');
+ const act=await T('.act:not(.up)');
  // 大地圖：走到旁邊（直接移位），再按「走進」
  if(/公里/.test(hud)||(await p.getByRole('button',{name:'地圖',exact:true}).count())){const name=/找到(.+?) /.exec(hud)?.[1];if(!name){console.log('✗ 大地圖沒有說去哪裡');await s();break}
-  const st=king.regions.flatMap(r=>r.stops).find(x=>x.name===name);await s();await reopen({zone:'kingdom',at:st.at});const a=await T('.act');if(a!=='走進'+name){console.log('✗ 走不進',name,a);break}await p.locator('.act').click();await p.waitForTimeout(3000);continue}
+  const st=king.regions.flatMap(r=>r.stops).find(x=>x.name===name);await s();await reopen({zone:'kingdom',at:st.at});const a=await T('.act:not(.up)');if(a!=='走進'+name){console.log('✗ 走不進',name,a);break}await p.locator('.act:not(.up)').click();await p.waitForTimeout(3000);continue}
  if(/按「離開」/.test(hud)){await s();
   // 一章走完：照顧一下幼龍再上路
   await p.getByRole('button',{name:/龍巢/}).click();await p.waitForTimeout(400);const f=p.locator('.feed:enabled');if(await f.count())await f.first().click();await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'繼續旅程'}).click().catch(()=>{});await p.waitForTimeout(300);
@@ -56,8 +56,8 @@ for(;steps<460;steps++){
   await p.getByRole('button',{name:'離開'}).click();await p.waitForTimeout(2500);continue}
  const g=p.getByRole('button',{name:'帶路'});
  if(await g.count()){await g.click();for(let w=0;w<90;w++){await p.waitForTimeout(250);if(!(await p.getByRole('button',{name:'停下'}).count()))break}await p.waitForTimeout(250);
-  const a=await T('.act');if(!a){console.log('帶路後沒有按鈕');await s();continue}
-  await p.locator('.act').click();await p.waitForTimeout(/說話|查看|打開|靠近/.test(a)?350:1500);follow++;
+  const a=await T('.act:not(.up)');if(!a){console.log('帶路後沒有按鈕');await s();continue}
+  await p.locator('.act:not(.up)').click();await p.waitForTimeout(/說話|查看|打開|靠近/.test(a)?350:1500);follow++;
   if(await p.locator('.sheet.low, .bubble.compact').count()&&!(await p.locator('.hud').count())&&/靠近/.test(a)){console.log('帶路帶到失名者',a)}
   continue}
  // 已經站在目標旁邊，或正在循線索
@@ -65,7 +65,7 @@ for(;steps<460;steps++){
  if(!beat){q=quests.filter(q=>q.thread==='main'&&q.zone===zone.id&&!d.progress.story[q.questId]?.ending).sort((a,b)=>a.act-b.act)[0];beat=q?.beats[d.progress.story[q.questId]?.beat??0]}
  if(!beat){console.log('✗ 沒有下一步，也沒有指引',hud);await s();break}
  const all=[...zone.objects,...quests.filter(x=>x.zone===zone.id).flatMap(x=>x.adds??[])],o=all.find(x=>x.id===beat.object);
- if(!beat.trail&&act&&!(o&&act.includes('挖'))){await p.locator('.act').click();await p.waitForTimeout(400);continue}
- let ok=false;for(const[dx,dy]of[[0,1],[0,-1],[-1,0],[1,0],[1,1],[-1,1]]){await reopen({zone:zone.id,at:[(o.at[0]+(dx>0?(o.size?.[0]??1)-1:0)+dx)*48+24,(o.at[1]+dy)*48+24]});const a=await T('.act');if(a.includes(o.name)||/挖|打開箱子/.test(a)){ok=true;break}}
- console.log('  循線索',o.name,ok?'找到':'✗ 找不到');if(!ok){await s();break}await p.locator('.act').click();await p.waitForTimeout(400)}
+ if(!beat.trail&&act&&!(o&&act.includes('挖'))){await p.locator('.act:not(.up)').click();await p.waitForTimeout(400);continue}
+ let ok=false;for(const[dx,dy]of[[0,1],[0,-1],[-1,0],[1,0],[1,1],[-1,1]]){await reopen({zone:zone.id,at:[(o.at[0]+(dx>0?(o.size?.[0]??1)-1:0)+dx)*48+24,(o.at[1]+dy)*48+24]});const a=await T('.act:not(.up)');if(a.includes(o.name)||/挖|打開箱子/.test(a)){ok=true;break}}
+ console.log('  循線索',o.name,ok?'找到':'✗ 找不到');if(!ok){await s();break}await p.locator('.act:not(.up)').click();await p.waitForTimeout(400)}
 console.log(id,'✗ 停在',prev);await s();await b.close()})().catch(e=>{console.log(id,'✗',String(e.stack).slice(0,900));process.exit(1)})
