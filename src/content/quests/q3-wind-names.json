@@ -73,7 +73,7 @@
     "a03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "阿慢是誰呀？他是不是欠妳錢？",
+      "text": "阿慢是誰？他是不是欠妳錢？",
       "en": "Who is Slow One?",
       "next": "a04"
     },
@@ -310,6 +310,12 @@
       "type": "ending",
       "endingId": "named-sheet",
       "title": "甩床單",
+      "thought": {
+        "saw": "今天沒有風，我們甩床單的時候，襪子卻一起踢腳。",
+        "guessed": "會不會是阿慢來了，躲在床單底下？",
+        "but": "可是我們的手一停，風也跟著停了。",
+        "so": "原來空氣跑起來就是風。阿慢沒來，我們自己也做得出風。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -321,6 +327,12 @@
       "type": "ending",
       "endingId": "named-sneeze",
       "title": "小噴嚏",
+      "thought": {
+        "saw": "今天沒有風，我們甩床單的時候，襪子卻一起踢腳。",
+        "guessed": "會不會是阿慢來了，躲在床單底下？",
+        "but": "可是我們的手一停，風也跟著停了。",
+        "so": "原來推得動空氣，就做得出風，幼龍拍翅膀也可以。"
+      },
       "rewards": [
         {
           "kind": "coins",

@@ -259,7 +259,7 @@
     },
     "a10": {
       "type": "narration",
-      "text": "老奶奶不知道該說什麼，把床單往他頭上一蓋，走了。走了幾步，她回過頭來跟你說：「十幾年了，他沒有替自己買過一顆釦子！你去問問他，那些錢到底是誰的！」",
+      "text": "老奶奶不知道該說什麼，把床單蓋在他頭上就走了。走了幾步，她又回過頭來跟你說：「十幾年了，他沒有替自己買過一顆釦子！你去問問他，那些錢到底是誰的！」",
       "next": "a11"
     },
     "a11": {
@@ -454,7 +454,7 @@
     "c10": {
       "type": "line",
       "speaker": "shepherd",
-      "text": "牠們是他的羊生的，當然也是他的呀。",
+      "text": "牠們是他的羊生的，當然也是他的啊。",
       "en": "His sheep had them. So they are his.",
       "next": "c11"
     },
@@ -494,7 +494,7 @@
     "d03": {
       "type": "line",
       "speaker": "shepherd",
-      "text": "那個人回來，一定要看帳的。所以我每一筆都記下來，一枚銅幣也不可以少。",
+      "text": "那個人回來，一定會想看帳。所以我每一筆都記下來，一枚銅幣也不可以少。",
       "en": "He will want to see this. I count every coin.",
       "listen": "count",
       "next": "p01"
@@ -608,7 +608,7 @@
       "type": "line",
       "speaker": "shepherd",
       "expr": "gentle",
-      "text": "真的很老喔。別人家的羊，十歲就算老了。我的「下午」活到十四歲呢！",
+      "text": "真的很老喔。別人家的羊，十歲就算老了。我的「下午」活到十四歲！",
       "en": "Very old! Ten is old for a sheep. She was fourteen!",
       "next": "d08"
     },
@@ -735,7 +735,7 @@
     "d13": {
       "type": "line",
       "speaker": "shepherd",
-      "text": "我只是替他看羊、替他存錢，本來就不是我的呀。",
+      "text": "我只是替他看羊、替他存錢，本來就不是我的啊。",
       "en": "I am just keeping it for him.",
       "next": "d14"
     },
@@ -921,7 +921,7 @@
     "f01": {
       "type": "line",
       "speaker": "elder",
-      "text": "信上寫的規矩，你聽見沒有？「誰也不可以不拿！」有一半的錢是你的！",
+      "text": "信上寫的規矩，你有沒有聽見？「誰也不可以不拿！」有一半的錢是你的！",
       "en": "\"You must take your half!\" That is the rule!",
       "listen": "half",
       "next": "f02"
@@ -1022,7 +1022,7 @@
       "type": "line",
       "speaker": "shepherd",
       "expr": "smile",
-      "text": "因為他早上來，也可以呀。",
+      "text": "因為他早上來也可以啊。",
       "en": "He can come in the morning, too.",
       "listen": "morning",
       "next": "i04"
@@ -1051,6 +1051,12 @@
       "type": "ending",
       "endingId": "new-cloak",
       "title": "這件是我的",
+      "thought": {
+        "saw": "安塞淋成落湯雞，還說鐵盒子裡的錢都不是他的。",
+        "guessed": "他只是剛好站在路邊，被不認識的人託了三隻羊。",
+        "but": "可是羊右耳上的小船，跟他自己簽名的小船一模一樣。",
+        "so": "原來他本來就是看羊的人，有一半的錢是他自己賺的。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -1062,6 +1068,12 @@
       "type": "ending",
       "endingId": "own-words",
       "title": "他自己寫的",
+      "thought": {
+        "saw": "每隻羊有兩個記號，左耳一條繩子，右耳一艘小船。",
+        "guessed": "兩個記號都是羊主人的吧。",
+        "but": "可是那個人一開口就叫「安塞」，陌生人怎麼會知道？",
+        "so": "原來他們早就認識。右耳那艘船，就是安塞自己的記號。"
+      },
       "rewards": [
         {
           "kind": "coins",

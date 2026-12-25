@@ -288,7 +288,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "surprised",
-      "text": "我……我在看雲呀。",
+      "text": "我……我在看雲啊。",
       "en": "I am looking at the clouds.",
       "next": "b03"
     },
@@ -314,7 +314,7 @@
     "b06": {
       "type": "line",
       "speaker": "shepherd",
-      "text": "她放心不下，坐不久的。我們得在她回來以前，趕快把小屋修好。",
+      "text": "她一定坐不久。我們要趁她還沒回來，趕快把小屋修好。",
       "en": "She can't sit for long. We must be quick!",
       "listen": "quick",
       "next": "b07"
@@ -385,6 +385,13 @@
     "b12": {
       "type": "narration",
       "text": "太陽往西邊走，紙上的事你們一件一件都做完了。老奶奶的床單搬好了，安塞的麵包也送到了，沒有人說是誰送的。最後一條寫著「我就在附近」，她真的就在附近，一直沒有好好休息。",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "門不會鬆，屋頂也不會漏水了。這樣她就沒有事情要擔心，可以好好休息了吧！",
+      "en": "The door is good. The roof is good. Now she can rest!",
       "next": "c01"
     },
     "c01": {
@@ -545,6 +552,12 @@
       "type": "ending",
       "endingId": "six-legged-bed",
       "title": "六隻腳的床",
+      "thought": {
+        "saw": "希爾薇放假了，卻一直跑回來看門、看屋頂。",
+        "guessed": "把門和屋頂都修好，她就能安心休息了。",
+        "but": "可是東西都修好了，她坐在長椅上，還是一直抬頭看。",
+        "so": "原來吵的是她心裡。把擔心說出來，有人替她去看，就安靜了。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -556,6 +569,12 @@
       "type": "ending",
       "endingId": "nine-or-ten",
       "title": "第九，還是第十",
+      "thought": {
+        "saw": "希爾薇放假了，卻一直跑回來看門、看屋頂。",
+        "guessed": "把門和屋頂都修好，她就能安心休息了。",
+        "but": "可是東西都修好了，她坐在長椅上，還是一直抬頭看。",
+        "so": "原來吵的是她心裡。有人陪她數風鈴，擔心就慢慢變小聲了。"
+      },
       "rewards": [
         {
           "kind": "coins",

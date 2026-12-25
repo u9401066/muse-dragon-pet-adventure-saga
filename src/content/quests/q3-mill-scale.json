@@ -303,8 +303,8 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "而且那天晚上，秤盤和麵糰放在同一張桌子上。走，我們去檢查大秤。要先把秤上的東西全部拿下來。",
-      "en": "The pans were on that table, too. Let us look at the big scale. Take everything off first.",
+      "text": "你們想想看，那天晚上，跟麵糰擠在同一張桌子上的是什麼？走，我們去檢查大秤。先把秤上的東西全部拿下來。",
+      "en": "What else was on that table? Let us look at the big scale. Take everything off first.",
       "next": "d01"
     },
     "d01": {
@@ -370,6 +370,12 @@
       "type": "ending",
       "endingId": "level-scale",
       "title": "秤平了",
+      "thought": {
+        "saw": "蘿絲秤是二十磅，杜根回家秤，卻只有十九磅。",
+        "guessed": "不是麵粉灑在路上，就是有一個人的秤不準。",
+        "but": "可是袋子沒有破。大秤是空的，右邊卻自己沉下去。",
+        "so": "原來秤盤底下黏著一塊一磅的餅，兩個人都沒有說謊。"
+      },
       "rewards": [
         {
           "kind": "coins",
