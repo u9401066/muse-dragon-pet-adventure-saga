@@ -270,7 +270,7 @@ export const roadTales: readonly { id: string; title: string; region: string; st
   {"id":"s5-no-stars-no-pay","title":"看不到，退錢","region":"windcut","station":"lights-out-hill","grade":5,"note":"歐嘉帶客人看星星，收一枚銅幣，看不到就退錢。她說天上滿滿都是星星，好多客人卻只數到十二顆。"},
   {"id":"s5-one-at-a-time","title":"一個一個進來","region":"windcut","station":"walled-garden","grade":5,"note":"石牆圍起來的菜園裡，有個男孩躲在高麗菜後面。旁邊那一格，菜倒了一大片。"},
   {"id":"s5-paid-for-hollow","title":"你賣我一根空的","region":"whisperwood","station":"green-bamboo","grade":5,"note":"有個客人抱著竹子來退錢，說竹子中間是空的，一定是壞的。編竹籃的威瑪卻先問他吃飽了沒有。"},
-  {"id":"s5-rain-stays-for-dinner","title":"雨的那份飯","region":"old-riverbed","station":"hundred-ponds","grade":5,"note":"下塘沒有下雨，水卻漲了半尺。崔佛煮了一大鍋飯，要請替他送水的人來吃，可是誰也沒有看見那個人。","needs":["done:s5-what-a-coincidence"]},
+  {"id":"s5-rain-stays-for-dinner","title":"雨的那份飯","region":"old-riverbed","station":"hundred-ponds","grade":5,"note":"下塘沒有下雨，水卻漲了半尺。崔佛煮了一大鍋飯，要請幫他送水的人來吃，可是誰也沒有看見那個人。","needs":["done:s5-what-a-coincidence"]},
   {"id":"s5-runaway-pencils","title":"離家出走的筆","region":"three-lamps","station":"hanging-pencils","grade":5,"note":"溫斯頓幫每一枝從樹上掉下來的「筆」取名字。去年有七枝不見了，他生氣地寫：「離家出走」。"},
   {"id":"s5-the-nose-that-quit","title":"最不怕臭的人","region":"silver-ridge","station":"smoking-vale","grade":5,"note":"採礦的庫伯說，谷裡早就不臭了，要讓客人走近一點看黃結晶。他的女兒卻氣得摔麵包。"},
   {"id":"s5-they-come-tonight","title":"他們今晚會來","region":"three-lamps","station":"dark-beach","grade":5,"note":"天快黑了，沙丘後面趴著一整排人，手上拿著鍋子和掃把。他們說，有壞人今晚會從海上來。"},

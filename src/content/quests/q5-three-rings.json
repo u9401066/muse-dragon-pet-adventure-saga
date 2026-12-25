@@ -100,7 +100,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "“Good morning, my friend!” 芬恩坐在路邊的貨箱上，很有精神地對著一塊大石頭說早安。他的眼睛上蒙著一條白布，在腦袋後面打了一個大大的結。石頭當然沒有回答他。",
+      "text": "“Good morning, my friend!” 芬恩坐在路邊的貨箱上，很有精神地對著一塊大石頭說早安。他的眼睛上蒙著一條白布，在後腦打了一個大大的結。石頭當然沒有回答他。",
       "en": "Finn is sitting on a box. There is a white cloth over his eyes. He is talking to a stone.",
       "listen": "cloth",
       "next": "a02"
@@ -187,7 +187,7 @@
     "p01": {
       "type": "passage",
       "title": "三張字條",
-      "text": "【The tall man】\nI was sleeping. A bell rang three times, very near the door. It was a small, high bell. It stopped before I opened the door. Finn was lying on the step, and both his hands were inside his coat. There was nobody else. I carried him in.\n\n【The woman in the green hat】\nWe did not put his cold hands near the fire. I held them in warm wool until they were pink again. He said, “Thank you, thank you,” in his sleep! After that, I gave him my blanket.\n\n【The old cook】\nWhile the others were sleeping, I made onion soup. Then I opened the door to get some clean snow. There were small marks around the step. Each foot had two toes! They came from the animals' pen, and they went back there. We left before sunrise. Thank you for the onions.",
+      "text": "【The tall man】\nI was sleeping. A bell rang three times, very near the door. It was a small, high bell. It stopped before I opened the door. Finn was lying on the step, and both his hands were inside his coat. There was nobody else. I carried him in.\n\n【The woman in the green hat】\nWe did not put his cold hands near the fire. I held them in warm wool until they were pink again. He said, “Thank you, thank you,” in his sleep! After that, I gave him my blanket.\n\n【The old cook】\nLater, while the others were sleeping, I made onion soup. Then I opened the door to get some clean snow. There were small marks around the step. Each foot had two toes! They came from the animals' pen, and they went back there. We left before sunrise. Thank you for the onions.",
       "glossary": [
         {
           "word": "step",
