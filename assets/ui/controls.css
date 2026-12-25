@@ -12,38 +12,20 @@
   --brass: inset 0 0 0 1px #ffe199, inset 0 0 0 3px #9b672f, inset 0 0 0 4px #633915, 0 2px 4px #1b0e0966;
   --pressed: inset 0 1px #fffbdf, inset 0 -2px #be945a, inset 0 0 6px #93633866, 0 1px 2px #26180d40;
 }
-.phone :is(.sheet,.bubble,.hud,.party) {
+.phone :is(.sheet,.bubble,.hud,.dock) {
   background: var(--studs),var(--vellum);
   border: 2px solid #482512;
   border-radius: 8px;
   box-shadow: var(--brass), inset 0 0 16px #9d641f55;
 }
 .phone .sheet { box-shadow: var(--brass), inset 0 0 22px #84502166, 0 0 0 100vmax #2312085c; }
-.phone .hud { padding: 11px 15px; }
-.phone .hud b { color: #6f2614; }
-.phone .hud span { line-height: 1.4; }
-.phone .party { padding: 10px 11px; width: 130px; gap: 5px; }
-.phone .party .who { margin: 0; text-align: left; min-width: 0; }
-.phone .party .who > span:last-child { min-width: 0; }
-.phone .party small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.phone .party .face { flex: 0 0 38px; box-shadow: 0 0 0 1px #c29456; border-radius: 50%; }
-.phone .party i { height: 6px; background: #58351f; box-shadow: 0 0 0 1px #553414; }
-.phone .party i b { background: linear-gradient(#f3d575,#bb8125); }
-.phone .party i + i b { background: linear-gradient(#b6cc76,#5d7936); }
-.phone .party i.low b { background: #ce4c2d; }
 .phone :is(.go,.guide-walk,.act) {
   background: var(--studs), var(--hide);
   border-color: #32160e; box-shadow: var(--brass);
   color: #fff0c4; text-shadow: 0 1px 2px #201000;
 }
 .phone :is(.act,.guide-walk) { background: var(--studs),linear-gradient(#b94627,#872911 53%,#6a1a0c); }
-.phone .guide-walk { padding-inline: 12px; }
-.phone .party ~ .act {
-  left: 150px; right: 12px; transform: none; max-width: none;
-  padding: 9px 12px; line-height: 1.35; white-space: normal; text-wrap: balance;
-}
-.phone .party ~ .act:active { transform: translateY(1px); }
-.phone :is(.tools button,.quiet:not(.on),fieldset label,.tabs button) {
+.phone :is(.quiet:not(.on),fieldset label,.tabs button) {
   box-shadow: var(--pressed); background: linear-gradient(#fff6d9,#ead09a);
   border-color: #79502b;
 }
@@ -54,8 +36,7 @@
 .phone .tabs button { border-radius: 4px; }
 .phone .bag .tabs { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .phone .bag:has(.keeper) .tabs { grid-template-columns: 1fr 1fr; }
-.phone .sheet:not(.bag) .tabs button:nth-last-child(1):nth-child(7) { grid-column: span 2; }
-.phone :is(.tools button,.quiet,.skill):enabled:active { box-shadow: inset 0 2px 6px #48240a88; }
+.phone :is(.quiet,.skill):enabled:active { box-shadow: inset 0 2px 6px #48240a88; }
 .phone .grow { border-color: #aa804c; background-color: #fff6da66; box-shadow: inset 0 0 0 2px #fff6da; }
 .phone .bag .slots > div { color: #fff1ce; border: 1px solid #44200e; background: radial-gradient(#765238,#392116); box-shadow: inset 0 0 0 1px #c6985f, inset 0 0 9px #190e06; }
 .phone .bag .slots img { filter: drop-shadow(1px 2px 1px #100600); }
@@ -81,56 +62,51 @@
 .phone .title .book .go { padding: 9px 14px; font-size: 17px; }
 .phone .book .quiet { flex-shrink: 0; }
 
-/* 工具列有完整四鍵和序章兩鍵。王國的提示有 realm，那時第四鍵是地圖。 */
-.tools button { display: flex; align-items: center; justify-content: center; position: relative; gap: 3px; font-weight: 700; }
-.phone .tools button { padding: 4px; min-width: clamp(76px,23vw,94px); }
-.phone .tools b { position: absolute; right: 0; top: -9px; min-width: 20px; padding: 1px 3px; border-radius: 12px; background: #8c2516; color: #fff1cb; border: 1px solid #ffe8ab; font: 700 13px/16px var(--sans); box-shadow: 0 1px 2px #36160899; }
-.tools button:first-child { --cell: 0 0; }
-.tools button:nth-child(2), .tools button:first-child:nth-last-child(2) { --cell: 33.3333% 0; }
-.tools button:nth-child(3), .tools button:last-child:nth-child(2) { --cell: 66.6667% 0; }
-.tools button:nth-child(4) { --cell: 0 50%; }
-.hud:has(.realm) ~ .tools button:nth-child(4) { --cell: 33.3333% 50%; }
 .title h1 { --cell: 0 0; --size: 1.48em; }
-.guide-walk { --cell: 100% 0; --size: 22px; }
-.sheet:not(.bag) > h2:has(+ .tabs) { --cell: 66.6667% 0; }
-.sheet.nest > h2 { --cell: 66.6667% 100%; }
+.guide-walk { --cell: 100% 0; --size: 24px; }
+.gem-bag { --cell: 33.3333% 0; }
+.gem-notes { --cell: 66.6667% 0; }
+.gem-atlas { --cell: 33.3333% 50%; }
+.gem-leave { --cell: 0 50%; }
+.cog { --cell: 66.6667% 100%; }
 .bag .top h2 { --cell: 33.3333% 0; }
 .bag:has(.keeper) .top h2 { --cell: 100% 100%; }
 .coins { --cell: 33.3333% 100%; --size: 24px; }
 .skill.guard { --cell: 66.6667% 50%; }
 .skill.breath { --cell: 100% 50%; }
 .skill.combo { --cell: 0 100%; }
-:is(.tools button,.title h1,.sheet > h2:has(+ .tabs),.sheet.nest > h2,.bag .top h2,.coins,.skill,.guide-walk)::before {
+:is(.title h1,.bag .top h2,.coins,.skill,.guide-walk,.dock [class^=gem-],.cog)::before {
   content: ""; display: inline-block; vertical-align: middle; flex: none; pointer-events: none;
   width: var(--size,32px); height: var(--size,32px);
   background: var(--travel-kit) var(--cell) / 400% 300% no-repeat;
 }
-:is(.sheet h2,.coins,.guide-walk)::before { margin-right: 5px; }
+:is(.sheet h2,.coins)::before { margin-right: 5px; }
 .phone .skill { --size: clamp(20px,6.5vw,29px); font-size: 16px; padding-inline: 2px; }
 .phone .skill::before { margin-right: 3px; }
 .phone .skill:disabled::before { filter: grayscale(.75); opacity: .58; }
 .phone .skill:enabled { box-shadow: var(--pressed); }
 .phone .skill.combo:enabled { box-shadow: var(--brass); }
 .phone .skills.next .skill { --size: clamp(16px,5.1vw,23px); font-size: 15px; }
+.phone .dock { background: var(--vellum); }
+.phone .dock [aria-expanded=true] { background: #7a45221f; box-shadow: inset 0 0 0 1px #a7753b, inset 0 0 8px #7a452238; }
+.phone .pal em { color: #fff1cb; background: linear-gradient(#743d27,#492211); box-shadow: 0 0 0 1px #d8ab63; }
+.phone .pal .face { box-shadow: 0 0 0 1px #c29456; border-radius: 50%; }
+.phone .pal i { background: #58351f; box-shadow: 0 0 0 1px #553414; }
+.phone .pal i b { background: linear-gradient(#b6cc76,#5d7936); }
+.phone .pal i.low b { background: #ce4c2d; }
+.phone .heed { color: #fff1cb; background: #a52a17; border: 1.5px solid #ffe8ab; box-shadow: 0 1px 2px #361608aa; }
+.phone .cog { border: 2px solid #482512; border-radius: 8px; background: var(--vellum); box-shadow: var(--brass); }
+.phone .ribbon [role=tab][aria-selected=true] { color: #fff3cc; background: linear-gradient(#673c23,#492819); box-shadow: inset 0 0 0 1px #c89a58, inset 0 0 0 3px #381c0e; }
+/* 浮動搖桿半透明，深淺兩圈邊線讓它在雪地與夜路上都看得清楚。 */
 .phone .stick {
-  background: radial-gradient(circle, #f7dfaa73 57%, #76411fba 58%, #ffe19a 60%, #89522d 63%, #48210b 67%, #edc081 68%, #4f220f 70%);
-  box-shadow: 0 3px 6px #230d0866, inset 0 0 12px #48261988;
-}
-.stick::before {
-  content: ""; position: absolute; inset: 10px; background: #63371eca;
-  clip-path: polygon(50% 0,56% 12%,50% 9%,44% 12%,50% 0,50% 100%,56% 88%,50% 91%,44% 88%,50% 100%,50% 50%,0 50%,12% 44%,9% 50%,12% 56%,0 50%,100% 50%,88% 44%,91% 50%,88% 56%,100% 50%,50% 50%);
+  border: 2px solid #3a1c0dcc; background: radial-gradient(circle, #f7dfaa33 52%, #3a1c0d4d 56%, #ffe19aa6 60% 64%, #48210b8c 68%);
+  box-shadow: 0 0 0 1.5px #fff1c4b3, 0 3px 8px #230d0866;
 }
 .phone .stick i {
-  opacity: .97; background: radial-gradient(circle at 35% 23%,#996038,#592910 55%,#32170a 73%);
-  box-shadow: inset 0 0 0 2px #3c1b0f,inset 0 0 0 4px #d8ab63,inset 0 0 0 6px #7a4522,0 4px 6px #2910068c;
+  background: radial-gradient(circle at 35% 23%,#996038,#592910 55%,#32170a 73%); opacity: .92;
+  box-shadow: inset 0 0 0 2px #3c1b0f,inset 0 0 0 4px #d8ab63,0 0 0 1.5px #fff1c4b3,0 4px 6px #2910068c;
 }
 @media (max-width: 355px) {
-  .phone .tools { right: 8px; gap: 6px; }
-  .phone .tools button { --size: 27px; }
-  .phone .stick { left: 9px; }
-  .phone .party { left: 9px; width: 123px; }
-  .phone .party ~ .act { left: 140px; right: 8px; font-size: 16px; }
-  .phone .guide-walk::before { display: block; margin: auto; }
   .phone .sheet { padding-inline: 13px; }
   .phone .title > div { padding-inline: 17px; }
   .phone .skills.next .skill { font-size: 14px; }
@@ -149,46 +125,12 @@
   .phone .talk > .plate { max-height: 43dvh; }
 }
 
-/* 視野較矮時讓出路中央。只動有地區提示的地圖，長路、戰鬥另有版面。 */
+/* 視野較矮時，室內的題名往上收。走路介面的版面在 src/ui/walk.css。 */
 @media (max-height: 640px) {
-  .phone:has(> .hud) {
-    --deck: calc(9px + env(safe-area-inset-bottom));
-    --tool-width: 74px;
-  }
-  .phone > .hud { top: calc(6px + env(safe-area-inset-top)); inset-inline: 8px; padding: 6px 11px; }
-  .phone > .hud .objective { gap: 6px; }
-  .phone > .hud .guide-walk { --size: 22px; padding-inline: 8px; }
-  .phone > .hud .mini { width: 72px; height: 72px; top: calc(100% + 6px); }
-  .phone > .hud ~ .tools { right: 8px; bottom: var(--deck); gap: 5px; }
-  .phone > .hud ~ .tools button { --size: 24px; min-width: var(--tool-width); min-height: 46px; }
-  .phone > .hud ~ .stick { left: 8px; bottom: var(--deck); transform: scale(.82); transform-origin: left bottom; }
-  .phone > .hud ~ .party {
-    left: 8px; bottom: calc(var(--deck) + 108px); gap: 3px;
-    width: 109px; min-width: 0; padding: 7px 8px;
-  }
-  .phone > .hud ~ .party .face { width: 30px; height: 30px; flex-basis: 30px; }
-  .phone > .hud ~ .party .who { line-height: 1.15; gap: 5px; }
-  .phone > .hud ~ .party i { height: 5px; margin-top: 2px; }
-  .phone > .hud ~ .party ~ .act {
-    left: 123px; right: 8px; padding: 5px 8px; bottom: calc(var(--deck) + 108px);
-    min-height: 46px; font-size: 16px;
-  }
-  .phone > .hud ~ .party ~ .act.up { bottom: calc(var(--deck) + 171px); }
   .phone .arrive.room { top: 23%; padding: 4px 8px; }
   .phone .arrive.room h2 { font-size: 23px; }
 }
 @media (max-height: 520px) and (min-width: 416px) {
-  /* 橫拿時小地圖與目標並排，兩種出入口都留在搖桿與選單之間。 */
-  .phone > .hud:has(.mini) { right: 76px; }
-  .phone > .hud .mini { top: -2px; right: -70px; width: 62px; height: 62px; }
-  .phone > .hud p { display: block; line-height: 1.2; }
-  .phone > .hud b { font-size: 17px; margin-right: 7px; }
-  .phone > .hud span { font-size: 14px; }
-  .phone > .hud ~ .party ~ .act {
-    left: 118px; right: calc(20px + 2 * var(--tool-width)); bottom: var(--deck);
-    padding: 5px; font-size: 15px; line-height: 1.2;
-  }
-  .phone > .hud ~ .party ~ .act.up { bottom: calc(var(--deck) + 51px); }
   .phone .arrive.room { top: 25%; padding: 0 4px; }
   .phone .arrive.room i { display: none; }
 }

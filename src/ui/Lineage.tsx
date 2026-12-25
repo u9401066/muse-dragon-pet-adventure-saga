@@ -34,7 +34,6 @@ export function Lineage({ save, onLook, onReshape }: { save: SaveData; onLook?: 
     </li>;
   };
   return <div className="lineage">
-    <h2>進化圖鑑</h2>
     <h3>長大的路</h3>
     <ol className="stages">{STAGES.map((s, i) => { const r = RULES[s]; return <li key={s} className={i <= now ? 'got' : ''} aria-current={i === now ? 'step' : undefined}>
       <img src={FORM[`stage-${s}`]} alt="" /><div><b>{STAGE_NAME[s]}{i === now && <em>現在</em>}</b>

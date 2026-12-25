@@ -39,7 +39,7 @@ export function PartEnd({ part, next, save, onClose }: { part: Part; next: strin
         <ul>
           <li>走過的地方，還有人想找你幫忙。看到藍灰色的信紙，就去問問看。</li>
           <li>長明塔底的五道門，每一次進去，都會更難一點。</li>
-          <li>手札的「撿到的文字」裡，還夾著沒有讀完的紙頁。</li>
+          <li>手札的「見聞」裡，還夾著沒有讀完的紙頁。</li>
         </ul>
         <p className="soft">{next ? `${page.onward}${next}。` : '後面的故事還在寫。寫好以後，從這本書接著往下走，你的進度都會留著。'}</p>
       </div>

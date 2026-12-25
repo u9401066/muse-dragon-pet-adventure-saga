@@ -8,7 +8,7 @@ import type { SurveyQuestion } from '../engine/survey.ts';
 import type { Gains } from '../save/actions.ts';
 import type { DragonStage, SaveData } from '../save/types.ts';
 import { curseFoe, foeById, heartFoe, itemById, kingdom } from './content.ts';
-import type { JournalTab } from './Journal.tsx';
+import type { Tab } from './panels.ts';
 
 /** object：鎮上的對手；next：劇情戰勝利後的節點；script：正在走的主線或支線 */
 export type Fight = { /** 開戰前走過、還沒存的岔路；贏了才記 */ turns?: readonly string[]; foe: string; object: string | null; next: string | null; script: string | null; /** 正在解咒的物品 */ curse?: string; /** 心石試煉的哪一層；開戰時就定下來 */ heart?: { breath: Breath; layer: number; won: number } };
@@ -23,7 +23,7 @@ export type Overlay =
   | { kind: 'evolve'; from: DragonStage; to: DragonStage; look: string; heart: Breath }
   | { kind: 'hearts'; at: Breath | null; won: boolean }
   | { kind: 'part'; part: Part } | { kind: 'closed'; zone: Zone }
-  | { kind: 'shop'; id: string } | { kind: 'forge' } | { kind: 'dictation'; script: string } | { kind: 'settings' } | { kind: 'bag' } | { kind: 'nest' } | { kind: 'book'; tab?: JournalTab } | { kind: 'map' } | { kind: 'skills' } | { kind: 'town' } | { kind: 'recap' } | { kind: 'practice' } | { kind: 'posts' } | { kind: 'again'; script: string };
+  | { kind: 'shop'; id: string } | { kind: 'forge' } | { kind: 'dictation'; script: string; /** 從手札進來的，聽完回手札 */ back?: Tab } | { kind: 'bag' } | { /** 四組分頁的面板 */ kind: 'panel'; tab: Tab; /** 剛換好樣子，龍巢先說的一句話 */ say?: string } | { kind: 'recap' } | { kind: 'practice' } | { kind: 'posts' } | { kind: 'again'; script: string };
 
 /** 找回名字的對手再來練習，會跟著龍一起變壯；第一次遇到的不變 */
 export const GROWN: Record<DragonStage, number> = { egg: 1, hatchling: 1, juvenile: 1.25, young: 1.6, adult: 2.1, ancient: 2.8 };

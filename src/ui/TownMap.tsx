@@ -1,7 +1,7 @@
 import { FieldBook, finds } from '../../assets/map/atlas/FieldBook.tsx';
 import '../../assets/map/atlas/field.css';
 /** 城鎮地圖：右上角的羊皮紙小圖，點開看全鎮（docs/small-map.md）。只畫走過的地方 */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Zone } from '../content/schema.ts';
 import { landmarks, spotOn, trace, SIGHT, type Landmark } from '../engine/chart.ts';
 import { groundAt, tileAt, TILE, type Ground } from '../engine/map.ts';
@@ -85,10 +85,10 @@ export function MiniMap({ zone, points, pins, onTrace, onOpen }: { zone: Zone; p
   }), []);
   useEffect(() => { at.current = null; }, [zone.id]);
   useEffect(paint, [sheet, JSON.stringify(pins)]);
-  return <button type="button" className="mini" onClick={onOpen} aria-label={`打開${zone.name}的地圖`}><canvas ref={box} width={VIEW * 2} height={VIEW * 2} /></button>;
+  return <button type="button" className="mini" onClick={onOpen} aria-label={`打開${zone.name}的地圖`}><canvas ref={box} width={VIEW * 2} height={VIEW * 2} /><span>{zone.name}</span></button>;
 }
 
-export function TownMap({ zone, points, pins, here, onGo, onRealm, onClose }: { zone: Zone; points: Points; pins: readonly Pin[]; here: readonly [number, number]; onGo: (id: string) => void; /** 換看王國全圖；序章還不能出城時沒有 */ onRealm?: (() => void) | undefined; onClose: () => void }) {
+export function TownMap({ head, zone, points, pins, here, onGo }: { /** 面板的分頁列 */ head: ReactNode; zone: Zone; points: Points; pins: readonly Pin[]; here: readonly [number, number]; onGo: (id: string) => void }) {
   const box = useRef<HTMLDivElement>(null), W = zone.rows[0]!.length, H = zone.rows.length;
   const [pick, setPick] = useState<Landmark | null>(null);
   const [book, setBook] = useState(false);
@@ -112,7 +112,7 @@ export function TownMap({ zone, points, pins, here, onGo, onRealm, onClose }: { 
   };
   if (book) return <FieldBook zone={zone.id} points={points} name={zone.name} back={() => setBook(false)} />;
   return (
-    <section className="sheet town">
+    <section className="sheet town">{head}
       <div className="town-name"><h2>{zone.name}</h2>{all.length > 0 && <button className="folio" type="button" onClick={() => setBook(true)}>山海手札 {count}/{all.length}</button>}</div>
       <div className="scroll">
         <div className="townmap" ref={box} style={{ aspectRatio: `${W} / ${H}` }} onClick={touch}>
@@ -125,7 +125,6 @@ export function TownMap({ zone, points, pins, here, onGo, onRealm, onClose }: { 
       </div>
       {pick ? <div className="picked"><p><b>{pick.name}</b></p><button type="button" className="go" onClick={() => onGo(pick.id)}>走過去</button></div>
         : <p className="soft">{marks.length ? '點一個人或一棟房子，就帶你走過去。' : '走到哪裡，地圖就畫到哪裡。'}</p>}
-      <div className="row">{onRealm && <button type="button" className="quiet" onClick={onRealm}>王國全圖</button>}<button type="button" className={pick ? 'quiet' : 'go'} onClick={onClose}>收起地圖</button></div>
     </section>
   );
 }

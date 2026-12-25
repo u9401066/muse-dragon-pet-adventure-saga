@@ -177,6 +177,8 @@ export const readingLevels = (): readonly [string, ReadingLevel][] => [...index]
 /** 現出的數學題不在索引裡，由題號還原 */
 const madeEntry = (id: string): Entry | undefined => { const m = madeById(id), q = m?.question; return q?.choices && typeof q.answer === 'number' ? { subject: m!.subject as Subject, difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation } : undefined; };
 export const lookup = (id: string): Entry | undefined => index.get(id) ?? madeEntry(id);
+/** 寫錯的題裡，現在還找得到內容的。數字和清單都用它，才不會寫著 1 題、打開卻是空的 */
+export const missedIn = (ids: readonly string[]): (Entry & { id: string })[] => ids.flatMap((id) => { const q = lookup(id); return q ? [{ ...q, id }] : []; });
 
 /** 結算時查詢的內容（src/save/actions.ts） */
 export const content: Content = {

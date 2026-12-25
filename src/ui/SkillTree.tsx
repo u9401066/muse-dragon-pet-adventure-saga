@@ -1,5 +1,5 @@
-/** 技能樹：獨立一頁，左右換人。點一格看說明，點「學會」用掉技能點；隨時可以全部重點（docs/growth.md） */
-import { useLayoutEffect, useRef, useState } from 'react';
+/** 技能樹：「旅伴」面板的一頁，左右換人。點一格看說明，點「學會」用掉技能點；隨時可以全部重點（docs/growth.md） */
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { awakened, BREATH } from '../engine/breath.ts';
 import { levelOf } from '../engine/growth.ts';
 import { type Branch, canLearn, gateOf, pointsLeft, type Skill, skillsOf, TREE, type Who } from '../engine/skilltree.ts';
@@ -11,7 +11,7 @@ import { Face } from './Face.tsx';
 
 const NEXT: Record<Who, string> = { sylvie: '每升一級，得到 1 點', dragon: '每升 5 級，得到 1 點' };
 
-export function SkillTree({ save, alone, act, onClose }: { save: SaveData; /** 還沒遇見幼龍 */ alone: boolean; act: (a: GameAction) => { refused?: unknown }; onClose: () => void }) {
+export function SkillTree({ head, save, alone, act }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; /** 還沒遇見幼龍 */ alone: boolean; act: (a: GameAction) => { refused?: unknown } }) {
   const [who, setWho] = useState<Who>(alone || canLearn(save, 'sylvie') || !canLearn(save, 'dragon') ? 'sylvie' : 'dragon');
   const [pick, setPick] = useState<string | null>(null), [sure, setSure] = useState(false);
   const name = { sylvie: '希爾薇', dragon: save.dragon.name || '幼龍' }, left = pointsLeft(save, who), have = skillsOf(save, who);
@@ -31,17 +31,15 @@ export function SkillTree({ save, alone, act, onClose }: { save: SaveData; /** �
     return <button type="button" className={`bud ${g}`} aria-pressed={s.id === now.s.id} aria-label={`${s.name}，${g === 'learned' ? '已學會' : g === 'ready' ? '可以學' : '還不能學'}`} onClick={() => { setPick(s.id); setSure(false); }}>
       <i>{art ? <img src={art} alt="" /> : s.name[0]}</i><span>{s.name}</span></button>;
   };
-  return <section className="sheet skilltree">
-    <h2>技能樹</h2>
+  return <section className="sheet skilltree">{head}
     <div className="tabs" role="tablist">{(['sylvie', 'dragon'] as const).filter((w) => w === 'sylvie' || !alone).map((w) => <button key={w} type="button" role="tab" aria-selected={who === w} onClick={() => go(w)}><Face code={w} name={name[w]} />{name[w]}{pointsLeft(save, w) > 0 && canLearn(save, w) && <b className="dot">{pointsLeft(save, w)}</b>}</button>)}</div>
     <p className="soft points">{who === 'sylvie' ? save.sylvie.level : levelOf(save.dragon.xp)} 級　還有 <b>{left}</b> 個技能點　<small>{NEXT[who]}</small></p>
     <div ref={trunk} className={`scroll tree by-${who}`}>{branches.map((b) => <Column key={b.id} b={b} />)}</div>
     <div className="leaf" aria-live="polite"><div><p><strong>{now.s.name}</strong></p><p><em>{now.s.does}</em></p><p className="soft">{now.s.text}</p></div>
       {gate === 'ready' ? <button type="button" className="go" onClick={learn}>學會<small>用 {now.s.cost} 點</small></button> : <p className="note">{why[gate ?? 'points']}{gate === 'points' && ` 要 ${now.s.cost} 點。`}</p>}</div>
-    <div className="row">{have.length > 0 && (sure
+    {have.length > 0 && <div className="row">{sure
       ? <button type="button" className="quiet" onClick={() => { act({ type: 'unlearn', who }); setSure(false); setPick(null); }}>確定，全部重點</button>
-      : <button type="button" className="quiet" onClick={() => setSure(true)}>重新點過</button>)}
-      <button type="button" className="quiet" onClick={onClose}>闔上</button></div>
+      : <button type="button" className="quiet" onClick={() => setSure(true)}>重新點過</button>}</div>}
     {who === 'dragon' && awakened(save).length === 0 && <p className="soft">第二格要先喚起氣息，才學得會。</p>}
   </section>;
 }

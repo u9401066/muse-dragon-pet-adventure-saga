@@ -18,17 +18,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; cursor: poin
 fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 6px; } legend { font-size: 14px; color: var(--soft); padding: 0 0 2px; }
 fieldset label { flex: 1; text-align: center; border: 1.5px solid var(--ink); border-radius: 6px; padding: 8px 2px; min-height: 46px; background: var(--paper); } fieldset input { position: absolute; opacity: 0; } fieldset label:has(:checked) { background: var(--ink); color: #fbf4dc; } fieldset label:has(:focus-visible) { outline: 3px solid #2f6a8c; outline-offset: 2px; }
 
-.hud { position: absolute; top: calc(10px + env(safe-area-inset-top)); left: 12px; right: 12px; padding: 8px 14px; background: #f5ead0ee; border: var(--line); border-radius: 6px; z-index: 2; }
-.objective { display: flex; align-items: center; gap: 10px; }
-.objective p { flex: 1; }
-.guide-walk { flex: none; padding: 4px 10px; min-height: 44px; color: #fff6e0; background: var(--red); border: 2px solid #5a1a0e; border-radius: 6px; font-size: 16px; font-weight: 700; }
 .hud p { display: flex; flex-wrap: wrap; column-gap: 10px; align-items: baseline; line-height: 1.5; } .hud b { font-family: var(--kai); font-size: 19px; } .hud span { font-size: 15px; } .hud small { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
-.tools { position: absolute; right: 12px; bottom: calc(24px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; z-index: 2; } .tools button { min-height: 52px; padding: 4px 8px; min-width: 82px; background: #f5ead0ee; border: var(--line); border-radius: 6px; font-size: 15px; } .tools b { margin-left: 6px; color: var(--red); }
-.stick { position: absolute; left: 18px; bottom: calc(24px + env(safe-area-inset-bottom)); width: 124px; height: 124px; border-radius: 50%; border: 2px solid #3a281799; background: #f5ead099; touch-action: none; z-index: 2; } .stick[hidden] { display: none; }
-.stick i { position: absolute; left: 36px; top: 36px; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); opacity: .82; }
-.act { position: absolute; left: 50%; bottom: calc(160px + env(safe-area-inset-bottom)); transform: translateX(-50%); min-height: 52px; padding: 8px 24px; background: var(--red); color: #fff6e0; border: 2px solid #5a1a0e; border-radius: 6px; font-weight: 700; white-space: nowrap; z-index: 2; } .act:active { transform: translate(-50%, 1px); }
-.fps .c17-save { font-size: 12px; } .fps .c17-save svg { width: 20px; }
-.fps { white-space: nowrap; position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(4px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
 
 .bubble { position: absolute; left: 12px; right: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; gap: 12px; text-align: left; min-height: 132px; padding: 16px 18px 26px; background: var(--paper); border: var(--line); border-radius: 6px; z-index: 4; }
 .bubble .words { flex: 1; white-space: pre-line; font-family: var(--kai); font-size: calc(20px * var(--t)); line-height: 1.75; } .bubble .words b { display: block; color: var(--red); font-size: 18px; line-height: 1.4; }
@@ -135,11 +125,6 @@ details.grow summary { cursor: pointer; font: 700 18px var(--kai); min-height: 3
 .mend .loose { display: grid; gap: 4px; margin-top: 12px; } .mend .loose button { padding: 0; border: 0; background: transparent; min-height: 54px; filter: drop-shadow(0 2px 2px #3a281766); } .mend .loose .held { filter: drop-shadow(0 0 0 var(--red)) drop-shadow(0 0 3px var(--red)); transform: translateX(8px); }
 .mend .set .scrap { background: #e4ecc8; } .mend .whole .set .scrap { background: #fbf4dc; }
 
-/* 旅伴狀態：走在地圖上隨時看得到 */
-.party { position: absolute; left: 12px; bottom: calc(160px + env(safe-area-inset-bottom)); display: grid; gap: 4px; padding: 7px 10px 8px 6px; min-width: 112px; background: #f5ead0ee; border: var(--line); border-radius: 6px; z-index: 2; text-align: left; font: inherit; color: inherit; }
-.party .who { display: flex; gap: 7px; align-items: center; } .party .who > span:last-child { flex: 1; } .party .face { width: 38px; height: 38px; }
-.party small { display: block; font-size: 13px; line-height: 1.2; } .party b { font-size: 14px; line-height: 1.2; }
-.party i { display: block; height: 5px; margin-top: 3px; border-radius: 3px; background: #cdb98a; overflow: hidden; } .party i b { display: block; height: 100%; } .party i b { background: var(--green); } .party i.low b { background: var(--red); }
 .grow .row + .note { margin-top: 12px; }
 .record dl { margin: 8px 0 0; } .record dl div { display: flex; gap: 12px; padding: 5px 0; border-top: 1px solid #0002; } .record dt { flex: 0 0 104px; color: var(--soft); } .record dd { flex: 1; margin: 0; }
 /* 心石試煉 */
@@ -166,7 +151,6 @@ img.stone { object-fit: contain; }
 .letter > .soft { font: 15px/1.6 var(--sans); margin: 0; } .sample { font-family: var(--kai); font-size: calc(20px * var(--t)); }
 .heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .size { flex: none; min-width: 52px; min-height: 44px; padding: 2px 10px; border: 1.5px solid var(--ink); border-radius: 6px; background: #fffaea; font: 700 19px var(--kai); } .size small { margin-left: 3px; font: 13px var(--sans); }
 /* 城鎮地圖與王國全圖 */
-.mini { position: absolute; right: 0; top: calc(100% + 10px); width: 98px; height: 98px; padding: 0; background: #ecdcb4; border: 2px solid var(--ink); border-radius: 6px; box-shadow: 0 2px 6px #0004; overflow: hidden; z-index: 2; } .mini canvas { display: block; width: 100%; height: 100%; }
 .sheet.town, .sheet.map { gap: 8px; padding: 12px; }
 .townmap { position: relative; width: 100%; background: #ecdcb4; border: 1.5px solid #3a281766; border-radius: 4px; overflow: hidden; } .townmap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .townmap > span { position: absolute; transform: translate(-50%, -50%); padding: 0 4px; background: #f7eed6d9; border-radius: 3px; font-size: 13px; line-height: 1.35; white-space: nowrap; pointer-events: none; } .townmap .exit { background: var(--ink); color: #fbf4dc; }
@@ -212,7 +196,6 @@ img.stone { object-fit: contain; }
 .sheet h3.head { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; } h3.head small { font: 600 15px var(--kai); color: #5b4425; }
 .ask-for { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px dotted rgba(75,52,22,.4); } .ask-for small { margin-left: 10px; opacity: .8; }
 details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-height: 44px; padding: .55em 0; } details.done details { margin-left: 12px; }
-.objective .aim { flex: 1; min-width: 0; padding: 0; font: inherit; line-height: 1.35; color: inherit; text-align: left; background: none; border: 0; } .objective .aim b { display: block; } .objective .aim .tag { margin: 0 0 0 8px; font-size: 13px; }
 
 /* 學科練習 */
 .practice .pick { display: grid; grid-template-columns: 3em 1fr; align-items: center; gap: 8px; margin: 10px 0; } .practice .pick > div { display: flex; flex-wrap: wrap; gap: 6px; } .practice .pick button { min-height: 44px; padding: 4px 10px; font-size: 16px; }
@@ -223,8 +206,6 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .gifts { list-style: none; margin: 6px 0 0; padding: 0; } .gifts li { padding: 2px 0; } .gifts b { margin-right: 10px; }
 .thought { margin: 14px 0; padding: 4px 0 4px 14px; border-left: 2px dashed #a47237; text-align: left; } .thought > div { display: grid; grid-template-columns: 3em 1fr; padding: 4px 0; } .thought dt { font: 700 calc(17px * var(--t))/1.6 var(--kai); color: var(--red); } .thought dd { margin: 0; font-size: calc(17px * var(--t)); line-height: 1.6; }
 /* 技能樹 */
-.party .mates { display: grid; gap: 4px; width: 100%; padding: 0; background: none; border: 0; text-align: left; font: inherit; color: inherit; }
-.party .learn { min-height: 34px; padding: 3px 6px; font: 700 15px var(--kai); color: var(--ink); background: #ecd9a8; border: 1px solid #a47237; border-radius: 5px; } .party .learn b { display: inline-block; margin-left: 5px; padding: 0 5px; font-size: 12px; color: #fff6dc; background: var(--red); border-radius: 8px; }
 .skilltree { gap: 8px; } .skilltree .tabs { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); } .skilltree .tabs button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; } .skilltree .tabs .face { width: 36px; height: 36px; } .skilltree .dot { min-width: 22px; padding: 0 5px; font: 700 14px/22px var(--sans); color: #fff6dc; background: var(--red); border-radius: 11px; }
 .skilltree .points { margin: 0; text-align: center; } .skilltree .points b { font-size: 1.3em; color: var(--red); } .skilltree .points small { font-size: 13px; }
 .tree { display: grid; min-height: 180px; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; padding: 4px 0 8px; background: radial-gradient(ellipse 60% 26% at 50% 100%, #8a5f2b33, transparent 70%); }

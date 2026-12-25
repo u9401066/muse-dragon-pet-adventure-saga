@@ -1,13 +1,12 @@
 /** 龍巢：餵食、陪伴、成長條件、和復名的夥伴練習（SPEC §2.1、§2.2） */
 import { NestDragon } from '../../assets/dragon/NestDragon.tsx';
 import { grown } from '../../assets/dragon/battle.ts';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { Foe } from '../content/schema.ts';
 import { awakened, BREATH, breathOf, BREATHS, idlest, vigor, type Breath } from '../engine/breath.ts';
 import { formOf, formsOf, heartsFor } from '../engine/hearts.ts';
 import { levelOf, nextStage, STAGE_NAME } from '../engine/growth.ts';
 import { berries, type GameAction, type Refusal, type Result } from '../save/actions.ts';
-import type { BookState } from '../save/book.ts';
 import type { DragonNeeds, DragonStage, SaveData } from '../save/types.ts';
 import { portraitOf } from './art.ts';
 import { LOOK } from './art-list.ts';
@@ -15,7 +14,6 @@ import { ACTOR_ART, dragonActor } from './battle-art.ts';
 import { heartOf, itemById } from './content.ts';
 import { Purse, Stone } from './Hearts.tsx';
 import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
-import { Lineage } from './Lineage.tsx';
 import { DragonXP, useWas } from './Reward.tsx';
 
 export const dragonImage = (stage: DragonStage, expr = 'neutral', look = 'silver'): string =>
@@ -25,18 +23,16 @@ const CALM = ['牠把下巴靠在你的書上。', '牠追著一粒灰塵，結�
 const mood = (n: DragonNeeds, asleep: boolean): [string, string] =>
   asleep ? ['neutral', '牠睡著了，尾巴蓋住鼻子。'] : n.hunger < 30 ? ['hungry', '牠聞了聞你的行囊，又坐回去。'] : n.mood < 30 ? ['sad', '牠把頭埋在翅膀底下。'] : ['neutral', CALM[Math.floor(n.bond + n.hunger) % CALM.length]!];
 const NO: Partial<Record<Refusal, string>> = { full: '牠搖搖頭，把星莓推回你手裡。', sleeping: '牠睡得正熟，先不要吵牠。', tired: '牠打了個大呵欠，玩不動了。', 'not-tired': '牠睜大眼睛，一點都不睏。' };
-const STATE: Record<BookState, string> = { saved: '進度已寫進書裡', saving: '墨水還沒乾，正在存檔…', failed: '還沒存好，會自動再試', conflict: '別臺裝置有新的進度' };
 
 function Bar({ label, value, max = 100, text, warn = false }: { label: string; value: number; max?: number; text?: string; warn?: boolean }) {
   return <div className="need"><span>{label}</span><i role="meter" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={max}><b className={warn && value < 30 ? 'low' : ''} style={{ width: `${Math.min(100, (value / max) * 100)}%` }} /></i><span>{text ?? Math.round(value)}</span></div>;
 }
 
-export function Nest({ save, state, friends, act, onPractice, onEvolve, onDoors, onSettings, onClose }: {
-  save: SaveData; state: BookState; friends: Foe[]; act: (a: GameAction) => Result; onPractice: (f: Foe) => void; onEvolve: (hearts: Breath[]) => void; /** 到塔底找心石 */ onDoors: () => void; onSettings: () => void; onClose: () => void;
+export function Nest({ head, first, save, friends, act, onPractice, onEvolve, onDoors }: {
+  /** 面板的分頁列 */ head: ReactNode; /** 剛換好樣子：先說這一句 */ first?: string | undefined; save: SaveData; friends: Foe[]; act: (a: GameAction) => Result; onPractice: (f: Foe) => void; onEvolve: (hearts: Breath[]) => void; /** 到塔底找心石 */ onDoors: () => void;
 }) {
-  const [say, setSay] = useState<[string, string] | null>(null);
-  const [n, setN] = useState(0);
-  const [chart, setChart] = useState(false);
+  const [say, setSay] = useState<[string, string] | null>(first ? ['excited', first] : null);
+  const [n, setN] = useState(first ? 1 : 0);
   /** 進化時選中的心石 */
   const [chosen, setChosen] = useState<Breath[]>([]);
   const { dragon } = save, level = levelOf(dragon.xp), before = useWas(dragon.xp), next = nextStage(save), food = berries(save);
@@ -49,9 +45,8 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onDoors,
     setSay(refused ? ['neutral', NO[refused] ?? '牠歪著頭看你。'] : [type === 'sleep' || dragon.sleeping ? 'neutral' : 'excited', done]);
     setN((v) => v + 1);
   };
-  if (chart) return <section className="sheet nest"><div className="scroll"><Lineage save={save} onLook={(look) => act({ type: 'look', look })} onReshape={(look, hearts) => { act({ type: 'reshape', look, hearts }); setSay(['excited', heartOf(hearts[0]!).swallow]); setN((v) => v + 1); setChart(false); }} /></div><button type="button" className="go" onClick={() => setChart(false)}>回到龍巢</button></section>;
   return (
-    <section className="sheet nest">
+    <section className="sheet nest">{head}
       <div className="scroll">
         <div className="den"><NestDragon stage={dragon.stage} look={dragon.look} key={n} className={n ? 'hop' : ''} fallback={dragonImage(dragon.stage, expr, dragon.look)} alt={STAGE_NAME[dragon.stage]} />{save.nest.length > 0 && <div className="decor">{save.nest.map((id) => { const i = itemById(id); return i && <ItemIcon key={id} item={i} alt={i.name} />; })}</div>}<p role="status">{line}</p></div>
         <h2>{STAGE_NAME[dragon.stage]}<small>{level} 級</small></h2>
@@ -68,7 +63,6 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onDoors,
             : <button type="button" className="quiet" onClick={() => care('sleep', '牠轉了三圈，蜷成一團睡著了。')}>讓牠睡</button>}
         </div>
         {food < 1 && <p className="soft">星莓吃完了。替失名者喚名、測繪新的地方，都能得到星莓，燭火商鋪也買得到。</p>}
-        <button type="button" className="quiet" onClick={() => setChart(true)}>看進化圖鑑</button>
         {next && <div className="grow"><h3>{next.ready ? `牠準備好長成${STAGE_NAME[next.stage]}了` : `長成${STAGE_NAME[next.stage]}需要`}</h3>
           <ul>{next.needs.map((r) => <li key={r.label} className={r.ok ? 'ok' : ''}><span>{r.label}</span><b>{r.have} / {r.want}</b></li>)}</ul>
           <Purse hearts={dragon.hearts} />
@@ -87,10 +81,7 @@ export function Nest({ save, state, friends, act, onPractice, onEvolve, onDoors,
         {friends.length > 0 && <div className="grow"><h3>找夥伴練習</h3>
           <p className="soft">每位夥伴每天第一次練習贏了，會送你 1 顆星莓。</p>
           <div className="friends">{friends.map((f) => <button key={f.id} type="button" className="quiet" onClick={() => onPractice(f)}>{f.friend}{save.daily.practiced.includes(f.id) && <small>今天練過了</small>}</button>)}</div></div>}
-        <button type="button" className="quiet" onClick={onSettings}>設定與學習紀錄</button>
-        <p className="soft" role="status">{STATE[state]}</p>
       </div>
-      <button type="button" className="go" onClick={onClose}>繼續旅程</button>
     </section>
   );
 }

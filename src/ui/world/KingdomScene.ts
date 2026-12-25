@@ -6,7 +6,7 @@ import { lens } from '../../../assets/maps/expedition/scale.ts';
 import { latLon } from '../../engine/map.ts';
 import { paceOf, sample, SCALE, STROLL, type Pt, type Realm } from '../../engine/realm.ts';
 import { Country, type Mark, type Tale } from './country.ts';
-import { boots, emit, hold, stick, type PlaceMark, type SpotMark } from './link.ts';
+import { ABOVE_DECK, boots, deck, emit, hold, stick, type PlaceMark, type SpotMark } from './link.ts';
 import type { Art } from './land.ts';
 import { Blank, CYCLE, Pace, Party } from './walker.ts';
 
@@ -69,8 +69,8 @@ export class KingdomScene extends Phaser.Scene {
     const cam = this.cameras.main, { dpr } = this.d;
     const { x, y } = this.party;
     const w = cam.width / dpr, h = cam.height / dpr, { zoom, dx, dy: down } = this.country.camera(x, y, w, h);
-    // 左下是旅伴框、右下是行動鈕：主角不可以被它們蓋住
-    const dy = Math.min(down, ((w / 2 + dx * zoom < 180 ? h - 350 : h - 235) - h / 2) / zoom);
+    // 最底下是旅伴與按鈕的一條列，上面還有行動按鈕：主角的腳不可以低於它們
+    const dy = Math.min(down, (h / 2 - deck.height - ABOVE_DECK) / zoom);
     if (dpr * zoom < cam.zoom - .015) this.tick = 999;
     cam.setZoom(dpr * zoom).setFollowOffset(dx, dy);
     if (first) cam.centerOn(x - dx, y - dy);

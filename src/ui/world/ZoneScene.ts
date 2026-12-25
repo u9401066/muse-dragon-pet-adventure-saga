@@ -21,7 +21,7 @@ import { Air, drawAir, frameAir, type Lights } from './air.ts';
 import { Clues } from './clues.ts';
 import { drawGround, drawRoom } from './ground.ts';
 import { INK } from './ink.ts';
-import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
+import { ABOVE_DECK, boots, deck, emit, hold, stick, type Near, type Ground } from './link.ts';
 import { sheltered } from '../../../assets/map/sightline/view.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
 import { bodyOf, isDrawn, Props, settle, SHEETS, spriteOf } from './props.ts';
@@ -52,10 +52,10 @@ interface Actor { shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.G
 interface Cover { img: Phaser.GameObjects.Image; l: number; r: number; t: number; b: number; hide: boolean; faded: number }
 
 const TREES = ['oak', 'oak', 'pine', 'oak', 'birch', 'oak', 'pine'] as const;
-/** 地圖南邊多畫幾列，人走到最南端時不會被搖桿和按鈕蓋住 */
+/** 地圖南邊多畫幾列，人走到最南端時不會被底部列和行動按鈕蓋住 */
 const SOUTH = 5;
-/** 上方提示列與下方操作鈕佔去的高度 */
-const HUD_TOP = 74, HUD_BOTTOM = 230;
+/** 上方提示列佔去的高度，與下方底部列加行動按鈕佔去的高度 */
+const HUD_TOP = 74, below = () => deck.height + ABOVE_DECK;
 const COOL = Phaser.Display.Color.ValueToColor(0xc3cddd), WARM = Phaser.Display.Color.ValueToColor(0xffefd2);
 
 export class ZoneScene extends Phaser.Scene {
@@ -145,7 +145,7 @@ export class ZoneScene extends Phaser.Scene {
     this.air = new Air(this, data.still, data.restored, !!room, lights, this.gates, W, H);
     this.daylight = room ? null : new Outdoors(this, data.still, this.party, lights);
     this.frame(W, H, !!room);
-    if (room) mountRoom(this, map, room, dpr, HUD_TOP, HUD_BOTTOM);
+    if (room) mountRoom(this, map, room, dpr, HUD_TOP, below());
     else if (this.daylight) this.daylight.setHorizon(mountVista(this, map, dpr, props));
     this.cameras.main.startFollow(this.party, true, 0.14, 0.14, 0, north * 7);
     this.cameras.main.centerOn(at[0], at[1]);
@@ -184,8 +184,8 @@ export class ZoneScene extends Phaser.Scene {
       cam.setBounds(-side, -north, W + side * 2, H + SOUTH * TILE + north);
       return;
     }
-    const gap = Math.max(0, h - HUD_TOP - HUD_BOTTOM - H) / 2, side = Math.max(0, w - W) / 2;
-    cam.setBounds(-side, -HUD_TOP - gap, W + side * 2, H + HUD_TOP + HUD_BOTTOM + gap * 2);
+    const foot = below(), gap = Math.max(0, h - HUD_TOP - foot - H) / 2, side = Math.max(0, w - W) / 2;
+    cam.setBounds(-side, -HUD_TOP - gap, W + side * 2, H + HUD_TOP + foot + gap * 2);
   }
 
   /** 場外林帶已畫進地面，只為場內會遮擋角色的山壁與樹建立立牌 */

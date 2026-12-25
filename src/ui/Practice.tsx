@@ -1,12 +1,13 @@
 /** 學科練習：自己挑科目、年級與單元，不計時，一次十題（docs/practice.md）。封面進來的不留紀錄 */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import curriculum from '../../data/curriculum.json';
 import type { Question } from '../content/schema.ts';
 import { mix } from '../engine/steady.ts';
 import type { SaveData, Subject } from '../save/types.ts';
-import { practiceQuestions, type Source } from './content.ts';
+import { missedIn, practiceQuestions, type Source } from './content.ts';
 import { bankOf, needPacks } from './packs.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
+import { Jumps } from './Ribbon.tsx';
 import { dataUri } from './world/figures.ts';
 
 const ROUND = 10;
@@ -15,7 +16,7 @@ const GRADES = [[3, '三年級'], [4, '四年級'], [5, '五年級'], [6, '六�
 const SOURCES = [['all', '全部'], ['bank', '題庫'], ['made', '現場出題'], ['lost', '消失的知識']] as const;
 const UNIT = new Map(curriculum.subjects.flatMap((s) => s.units.map((u) => [u.id, u.name] as const)));
 
-export function Practice({ save, onAnswer, onClose }: { save: SaveData | null; onAnswer: (id: string, choice: number) => void; onClose: () => void }) {
+export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手札進來時的分頁列；從封面進來沒有 */ head?: ReactNode; /** 接在選單下面的內容：寫錯的題 */ below?: ReactNode; save: SaveData | null; onAnswer: (id: string, choice: number) => void; /** 回封面 */ onClose?: () => void }) {
   const [subject, setSubject] = useState<Subject>('chinese'), [grade, setGrade] = useState<number>(save?.player.grade ?? 3), [unit, setUnit] = useState<string | null>(null), [source, setSource] = useState<Source>('all');
   const [ready, setReady] = useState<number | null>(null), [failed, setFailed] = useState(false), [tries, setTries] = useState(0);
   const [round, setRound] = useState<Question[] | null>(null);
@@ -32,8 +33,10 @@ export function Practice({ save, onAnswer, onClose }: { save: SaveData | null; o
   const chips = <T extends string | number>(name: string, list: readonly (readonly [T, string])[], value: T, set: (v: T) => void) => <div className="pick" role="group" aria-label={name}><b>{name}</b><div>{list.map(([id, text]) => <button key={id} type="button" className="quiet" aria-pressed={id === value} onClick={() => set(id)}>{text}</button>)}</div></div>;
   return (
     <section className="sheet practice">
-      <h2>學科練習</h2>
+      {head ?? <h2>學科練習</h2>}
+      {head && <Jumps list={[['pick', '自己挑題目', 0], ['missed', '寫錯的題', save ? missedIn(save.progress.wrongBook).length : 0]]} />}
       <div className="scroll">
+        {head && <h3 id="to-pick">自己挑題目</h3>}
         <p className="soft">一次十題，不計時，答完馬上看解說。{save ? '答錯的會記進手札，不給經驗和金幣。' : '從封面進來的練習不會留下紀錄。'}</p>
         {chips('科目', SUBJECTS, subject, (v) => { setSubject(v); setUnit(null); })}
         {chips('年級', GRADES, grade, (v) => { setGrade(v); setUnit(null); })}
@@ -43,8 +46,9 @@ export function Practice({ save, onAnswer, onClose }: { save: SaveData | null; o
         {failed ? <p>題目沒有下載成功。<button type="button" className="quiet small" onClick={() => setTries(tries + 1)}>再試一次</button></p>
           : ready !== grade ? <p className="soft">正在準備題目……</p>
           : <p className="soft">{count === 0 ? '這一科這個年級，還沒有這種題目。換一種試試看。' : source === 'lost' || source === 'made' ? '每次出的題目都不一樣。' : `現在有 ${count} 題可以練。`}</p>}
+        {below}
       </div>
-      <div className="row"><button type="button" className="quiet" onClick={onClose}>回去</button><button type="button" className="go" disabled={ready !== grade || count === 0} onClick={start}>開始</button></div>
+      <div className="row">{onClose && <button type="button" className="quiet" onClick={onClose}>回去</button>}<button type="button" className="go" disabled={ready !== grade || count === 0} onClick={start}>{head ? '開始練習' : '開始'}</button></div>
     </section>
   );
 }
