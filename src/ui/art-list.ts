@@ -55,8 +55,14 @@ import landmark5 from '../../assets/ref/expedition/muse/r4-03.webp';
 import landmark6 from '../../assets/ref/expedition/muse/r4-08.webp';
 import landmark7 from '../../assets/ref/expedition/muse/r5-03.webp';
 import landmark8 from '../../assets/ref/expedition/muse/r5-08.webp';
-import station0 from '../../assets/maps/stations/free-tea.webp';
-import station1 from '../../assets/maps/stations/lantern-market.webp';
+import station0 from '../../assets/maps/stations/cloud-sea-hut.webp';
+import station1 from '../../assets/maps/stations/free-tea.webp';
+import station2 from '../../assets/maps/stations/lantern-market.webp';
+import station3 from '../../assets/maps/stations/seashell-pass.webp';
+import station4 from '../../assets/maps/stations/smoking-vale.webp';
+import station5 from '../../assets/maps/stations/swaying-bridge.webp';
+import station6 from '../../assets/maps/stations/switchback.webp';
+import station7 from '../../assets/maps/stations/thousand-steps.webp';
 import avatars0 from '../../assets/avatars/ada.webp';
 import avatars1 from '../../assets/avatars/anno.webp';
 import avatars2 from '../../assets/avatars/apprentice.webp';
@@ -1729,8 +1735,14 @@ export const LANDMARK: Readonly<Record<string, string>> = {
   'r5-08': landmark8,
 };
 export const STATION: Readonly<Record<string, string>> = {
-  'free-tea': station0,
-  'lantern-market': station1,
+  'cloud-sea-hut': station0,
+  'free-tea': station1,
+  'lantern-market': station2,
+  'seashell-pass': station3,
+  'smoking-vale': station4,
+  'swaying-bridge': station5,
+  'switchback': station6,
+  'thousand-steps': station7,
 };
 export const AVATARS: Readonly<Record<string, string>> = {
   'ada': avatars0,

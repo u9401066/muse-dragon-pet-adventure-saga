@@ -19,6 +19,12 @@
 | `maps/depth/arrow.webp` | 王國行走圖，百合指路石 | 174×228 WebP，透明背景 | 16570 | `a015fcbdc6f3e6344041861a4e471d46068dad468af5eb22a8d11941f4484978` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，百合指路石 |
 | `maps/depth/cypress.webp` | 王國行走圖，臺灣紅檜 | 222×224 WebP，透明背景 | 27624 | `bbc2abff47b5b26edbd2055937976401afd1b6c0f281f3355c8d1d76bd83dad3` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，臺灣紅檜 |
 | `maps/depth/basalt.webp` | 王國行走圖，六角玄武岩 | 214×228 WebP，透明背景 | 20494 | `4c68adc16ac4588e0ee233cb6feda1786a7b7246348f8b1d87972f3291154436` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，六角玄武岩 |
+| `maps/stations/thousand-steps.webp` | 王國小站，銀脊山脈，千階田主景 | 576×612 WebP，透明背景 | 88946 | `3726d6d1425bb49da65d937e8a17382a1153772dbd5e1851097c73060120dbab` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
+| `maps/stations/switchback.webp` | 王國小站，銀脊山脈，之字坡主景 | 512×507 WebP，透明背景 | 83674 | `074262daecd8b7ab0d9e44b824f60d571bca8429ad283e0eb48130bbfaa33c35` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
+| `maps/stations/smoking-vale.webp` | 王國小站，銀脊山脈，冒煙谷主景 | 512×486 WebP，透明背景 | 84660 | `ad4963604f711d3a48757f8ec8f9f58daa66bd362e1f536ccf67f2ca02641cb8` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
+| `maps/stations/swaying-bridge.webp` | 王國小站，銀脊山脈，搖橋村主景 | 576×476 WebP，透明背景 | 73412 | `890b381fc85bcf0453bdab91fa078a3952e986e13011142e37c58795781799b8` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
+| `maps/stations/seashell-pass.webp` | 王國小站，銀脊山脈，貝殼山口主景 | 512×474 WebP，透明背景 | 82256 | `5c7f2e17f77f3437af47b5e6885e00a3916d1fe9ffc9148d0e61b642bcad9b78` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
+| `maps/stations/cloud-sea-hut.webp` | 王國小站，銀脊山脈，雲海小屋主景 | 512×401 WebP，透明背景 | 69808 | `a39624f5049dde0af96f4049f518c90e41079bbd9bc92996247c8dfe9c9fb64c` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/depth/fir.webp` | 王國行走圖，高山冷杉 | 208×228 WebP，透明背景 | 24432 | `4e539e60e360c570c6070c02f0721662016506dee0538f5454fe049afdccd8dd` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，高山冷杉 |
 | `maps/depth/stone-bridge.webp` | 王國行走圖，青苔石橋 | 306×136 WebP，透明背景 | 18598 | `127830dce11a6c01711cb84f0e594d131eb15a565472377b48e11e614c5b880b` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，青苔石橋 |
 | `maps/depth/rope-bridge.webp` | 王國行走圖，繩欄木橋 | 306×136 WebP，透明背景 | 17482 | `c768bae66e264f64519ff3fde26d2053d45d6b2b40ba01fe3297be1345dfd7fb` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，繩欄木橋 |
