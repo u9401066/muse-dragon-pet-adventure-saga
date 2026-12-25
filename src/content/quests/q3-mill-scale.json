@@ -7,7 +7,7 @@
   "status": "published",
   "zone": "millstone",
   "giver": "蘿絲",
-  "note": "蘿絲說給了二十磅，鐵匠說只有十九磅。那一磅麵粉到哪裡去了？",
+  "note": "蘿絲說她賣了二十磅麵粉，鐵匠卻說只收到十九磅。少掉的那一磅，跑到哪裡去了？",
   "cast": {
     "man": "杜根"
   },
@@ -48,7 +48,7 @@
       ],
       "when": "before",
       "talk": [
-        "他瞪著那袋麵粉，好像在等袋子先開口。"
+        "我只是想把少掉的一磅麵粉弄清楚，可是我嘴巴笨，越說她越生氣。"
       ]
     },
     {
@@ -66,7 +66,7 @@
       ],
       "when": "before",
       "talk": [
-        "車上躺著一袋麵粉。袋口縫得很密，針腳是蘿絲的。"
+        "車上放著一袋麵粉。袋口用線縫得密密的，是蘿絲縫的。"
       ]
     },
     {
@@ -93,7 +93,7 @@
       ],
       "room": "rose-home",
       "talk": [
-        "石板上寫滿了白字，都是這幾天的事。"
+        "石板上寫滿了白色的字，記的都是蘿絲家這幾天發生的事。"
       ]
     },
     {
@@ -107,9 +107,9 @@
       ],
       "when": "after",
       "talk": [
-        "我來還布袋。……好吧，我是來買餅的。",
-        "蘿絲秤麵粉，我站在旁邊，兩個人一起先看空的秤。",
-        "小布說他要當鐵匠。我說，先把帽子戴正。"
+        "我是來還布袋的。……好吧，老實說，我是來買餅的。",
+        "現在蘿絲秤麵粉以前，我們兩個會先一起看看空的秤有沒有歪。",
+        "小布說他長大要當鐵匠。我說，那要先把帽子戴正，不然會被火燒到。"
       ]
     }
   ],
@@ -117,35 +117,35 @@
     {
       "object": "rose",
       "talk": [
-        "杜根今天又來了，說是還布袋。布袋昨天就還過啦。",
-        "那塊餅按過印子，是替客人留的。結果讓秤盤先吃了。"
+        "杜根今天又來了，說是要還布袋。可是布袋昨天就還過啦，他明明是來買餅的。",
+        "那塊有拇指印的餅，本來是要留給客人的。結果被秤盤黏走，藏了一整天！"
       ]
     },
     {
       "object": "big-scale",
       "talk": [
-        "兩個銅盤掛在鐵鉤上，擦得照得出人影。",
-        "秤架上多了一行白字：「先看空的。」旁邊畫了一個小小的大拇指印。"
+        "兩個銅盤掛在鐵鉤上，擦得亮亮的，可以照出人影。",
+        "秤架上多了一行白字：「先看空的秤平不平。」旁邊還畫了一個大拇指印。"
       ]
     },
     {
       "object": "rose-slate",
       "talk": [
-        "最底下新寫了一行：「第十二塊餅，找到了。小布沒有拿。」最後五個字，寫得特別大。"
+        "最底下新寫了一行：「第十二塊餅找到了，小布沒有拿。」最後五個字寫得特別大。"
       ]
     }
   ],
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "蘿絲的圍裙上沾著麵粉。平常她說話像爐火，劈劈啪啪。今天她把兩隻手往腰上一放，朝自己家的屋角瞪了一眼，才開口。",
+      "text": "你們走到蘿絲家門口。蘿絲是磨坊的主人，平常最愛說笑，今天卻兩手叉腰，朝著屋子的另一邊瞪眼睛。",
       "en": "There is flour on Rose's apron. She is not happy today. She looks at the corner of her house.",
       "next": "a02"
     },
     "a02": {
       "type": "line",
       "speaker": "rose",
-      "text": "昨天，我賣給鐵匠杜根二十磅麵粉。今天他把車推回來，說我少給他一磅！",
+      "text": "氣死我了！昨天我賣給鐵匠杜根二十磅麵粉。今天他把車子推回來，說我少給他一磅！",
       "en": "I sold twenty pounds of flour to Dugan. Now he says one pound is missing!",
       "listen": "flour",
       "next": "a03"
@@ -153,21 +153,21 @@
     "a03": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "會不會是路上灑了？",
+      "text": "會不會是他推車回家的時候，麵粉灑在路上了？",
       "en": "Did it fall out on the road?",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "rose",
-      "text": "袋口縫得緊緊的。剛才又放回大秤上，還是二十磅，秤桿平得像桌面，他也看見了！",
+      "text": "不會，袋口縫得緊緊的。剛才我們又把袋子放回我的大秤上，明明還是二十磅，他也看見了！",
       "en": "No. The bag is fine. We used my big scale again. It still says twenty pounds!",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那一磅麵粉，長腳了？",
+      "text": "麵粉又沒有長腳，怎麼會自己跑掉一磅呢？",
       "en": "Does the flour have legs?",
       "listen": "legs",
       "next": "a06"
@@ -175,54 +175,54 @@
     "a06": {
       "type": "line",
       "speaker": "rose",
-      "text": "他就在我家屋子的另一邊，不肯走，也不肯過來。你們去問他，他敢不敢再說一次！",
+      "text": "杜根現在就在我家屋子的另一邊。他不肯回家，也不肯過來跟我說話。你們替我去問他，他到底是怎麼秤的！",
       "en": "He is behind my house. He will not come here. Please go and ask him!",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "手推車上躺著一袋麵粉。鐵匠杜根站在旁邊，手臂比麵粉袋還粗。他把兩塊馬蹄鐵疊起來，分開，又疊起來，不知道該把手放在哪裡。",
+      "text": "你們繞到屋子的東邊。一個大個子站在手推車旁邊，手臂比麵粉袋還粗。他就是鐵匠杜根。他把兩塊馬蹄鐵疊起來又分開，看起來很不好意思。",
       "en": "There is a cart with one bag on it. A big man stands next to it. He is Dugan, the blacksmith.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "man",
-      "text": "我沒說她騙人。蘿絲的麵包，我吃了二十年。可是我回家秤了三次，三次都是十九磅。",
+      "text": "我沒有說蘿絲騙人。她做的麵包，我吃了二十年，她是個好人。可是我回家秤了三次，三次都是十九磅。",
       "en": "Rose is a good woman. But I weighed the bag three times. It was nineteen every time.",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "你家的秤準嗎？",
+      "text": "會不會是你家的秤不準呢？",
       "en": "Is your scale right?",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "man",
-      "text": "馬蹄鐵一塊重、一塊輕，馬走起來就彆扭。我每天早上，都先看空的秤平不平。",
+      "text": "不會的。我做馬蹄鐵，每一塊都要一樣重，馬走路才舒服。所以我每天早上都先檢查，看看空的秤平不平。",
       "en": "Yes. I check it every morning. I look at it when it is empty.",
       "listen": "empty",
       "next": "b05"
     },
     "b05": {
       "type": "narration",
-      "text": "你繞著車子走了一圈。袋口的線密密的，麻布沒有破洞，車板上也沒有灑出來的白粉。希爾薇把袋子提起來，試了試重量，搖搖頭。只差一磅，用手試不出來。",
+      "text": "你繞著車子走了一圈。袋口縫得密密的，布袋沒有破洞，車板上也沒有灑出來的麵粉。看來，麵粉不是在路上漏掉的。",
       "en": "You look at the bag. There is no hole. There is no flour on the cart.",
       "next": "b06"
     },
     "b06": {
       "type": "line",
       "speaker": "man",
-      "text": "她的大秤前天才從磨坊搬出來，那時候我不在。她什麼事都寫在石板上，就在她家牆邊。",
+      "text": "對了，她的大秤前天才從磨坊裡搬出來，那時候我不在。她什麼事都會寫在石板上，石板就靠在她家牆邊，你們去看看吧。",
       "en": "She moved the big scale two days ago. I was not there. She writes everything down in her house.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "石板靠在蘿絲家的牆邊，字是用白堊寫的，那是一種軟軟的白石頭。寫了又擦，擦了又寫，底下還看得見舊字的影子。",
+      "text": "你們在蘿絲家的牆邊找到那塊石板。字是用白堊寫的，那是一種軟軟的白石頭。蘿絲把這三天的事都記在上面了。",
       "en": "You find the writing in Rose's house. It is about the last three days.",
       "next": "p01"
     },
@@ -294,7 +294,7 @@
     "c02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "一塊麵糰不見了，一磅麵粉不見了。怎麼剛好一樣多？",
+      "text": "蘿絲少了一塊麵糰，杜根少了一磅麵粉。一塊麵糰剛好也是一磅！怎麼會這麼巧？",
       "en": "One cake is missing. One pound is missing. That is the same!",
       "listen": "same",
       "next": "c03"
@@ -303,13 +303,13 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "秤盤和麵糰，擠過同一張桌子。走，去看大秤。先把上面的東西都拿下來。",
+      "text": "而且那天晚上，秤盤和麵糰放在同一張桌子上。走，我們去檢查大秤。要先把秤上的東西全部拿下來。",
       "en": "The pans were on that table, too. Let us look at the big scale. Take everything off first.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "text": "大秤立在磨坊門外。你把砝碼一塊一塊拿下來，等秤盤不再搖晃。兩邊什麼都沒有放，右邊卻慢慢沉下去，好像坐著一個看不見的人。",
+      "text": "大秤就擺在磨坊門外。你把砝碼一塊一塊拿下來，等秤盤不再搖晃。奇怪的事發生了：兩邊什麼都沒有放，右邊卻慢慢沉了下去。",
       "en": "You take everything off the scale. Both sides are empty. But the right side goes down.",
       "next": "d02"
     },
@@ -317,21 +317,21 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "surprised",
-      "text": "空的秤，自己歪了。補頁人，看看右邊的盤子底下。",
+      "text": "秤是空的，兩邊應該一樣高才對，右邊一定多了什麼東西。補頁人，你看看右邊的盤子底下。",
       "en": "It is empty, but it is not flat! Look under the pan.",
       "listen": "under",
       "next": "d03"
     },
     "d03": {
       "type": "narration",
-      "text": "銅盤底下黏著一塊麵糰，外面乾得像樹皮，裡面還是軟的。你把它剝下來，翻過來看。貼著盤子的那一面，正中央有一個大拇指印。",
+      "text": "銅盤底下黏著一塊麵糰！外面已經乾得硬邦邦，裡面還是軟的。你把它剝下來翻過來看，正中央有一個大拇指印。",
       "en": "There is dough under the pan! It is dry and hard. There is a thumb mark in the middle.",
       "next": "t01"
     },
     "t01": {
       "type": "tale",
       "title": "十九磅和一塊餅",
-      "text": "消息跑得比馬還快。蘿絲從街的這一頭來了，杜根從那一頭來了，小布從矮牆上跳下來，站在他們中間。\n\n蘿絲把大拇指放進麵糰的印子裡。不大，也不小，剛剛好。\n\n她把麵糰放上秤盤，另一邊放一塊一磅的砝碼。秤桿晃了兩下，平了。\n\n沒有人說話。橋那邊傳來河水的聲音。\n\n「所以，」杜根慢慢地說，「我買到了十九磅麵粉，還有一塊餅。」\n\n蘿絲先笑出來，笑得圍裙上的麵粉一直往下掉。笑完了，她轉過身。小布站在那裡，帽子還是歪的。\n\n她蹲下來，替他把帽子扶正，扶了很久。\n\n「那，這塊可以吃了嗎？」幼龍把鼻子湊過去。\n\n「不行！」三個人一起說。\n\n「生的，又沾了灰。」蘿絲把麵糰包進破布裡，「誰都不能吃。」\n\n那天下午，蘿絲補給杜根一磅麵粉。倒麵粉以前，她先把秤盤擦乾淨，站在旁邊，看著空空的秤，看了好一會兒。\n\n杜根提著麵粉走了幾步，又走回來，從口袋裡掏出一支鐵鉤。\n\n「秤盤不用的時候，」他說，「掛在這上面，好不好？」",
+      "text": "你們找到麵糰的消息，一下子就傳遍了整條街。蘿絲從這一頭跑來，杜根從那一頭跑來，小布也從矮牆上跳下來，擠到他們中間。\n\n蘿絲把大拇指放進麵糰的印子裡。不大也不小，剛剛好。\n\n「這是我做的餅！」她叫了起來，「那天晚上，我把秤盤放在桌上，麵糰就黏到盤子底下去了。」\n\n她把麵糰放上秤盤，另一邊放一塊一磅的砝碼。秤桿晃了兩下，平了。這塊麵糰，剛好一磅重。\n\n「所以，」杜根慢慢地說，「妳替我秤麵粉的時候，這塊餅也黏在底下一起秤。我買到的是十九磅麵粉，還有一塊餅。」\n\n蘿絲先笑出來，笑得圍裙上的麵粉一直往下掉。笑完了，她轉過身。小布站在那裡，帽子還是歪的。昨天她怪小布偷拿麵糰，罰他一整天不准吃餅。\n\n她蹲下來，替小布把帽子扶正。「對不起，」她說，「你沒有拿，是我錯怪你了。」\n\n「那，這塊可以吃了嗎？」幼龍把鼻子湊過去。\n\n「不行！」三個人一起說。\n\n「它是生的，又沾了灰。」蘿絲用破布把麵糰包起來，「誰都不能吃。」\n\n那天下午，蘿絲補給杜根一磅麵粉。倒麵粉以前，她先把秤盤擦乾淨，再看看空的秤，確定兩邊一樣高。\n\n杜根提著麵粉走了幾步，又走回來，從口袋裡掏出一支鐵鉤送給她。\n\n「秤盤不用的時候，」他說，「就掛在這上面，不要再放桌上了，好不好？」",
       "glossary": [
         {
           "word": "消息",
@@ -347,7 +347,7 @@
     "d04": {
       "type": "line",
       "speaker": "boy",
-      "text": "我就說我沒拿！那我今天可以吃餅了嗎？",
+      "text": "我就說我沒有拿嘛！那我今天可以吃餅了嗎？",
       "en": "I told you! I did not take it. Can I have a cake now?",
       "next": "d05"
     },
@@ -355,14 +355,14 @@
       "type": "line",
       "speaker": "rose",
       "expr": "gentle",
-      "text": "吃兩塊。一塊是今天的，一塊是昨天的。",
+      "text": "可以，而且你可以吃兩塊。一塊是今天的，一塊是昨天欠你的。",
       "en": "Take two. One is for today. One is for yesterday.",
       "listen": "yesterday",
       "next": "d06"
     },
     "d06": {
       "type": "narration",
-      "text": "傍晚，兩個銅盤乾乾淨淨地掛在鐵鉤上，風一吹就輕輕碰一下。叮。杜根的手推車停在蘿絲家門口，車上的麵粉旁邊，多了一塊有拇指印的餅。",
+      "text": "傍晚，兩個銅盤乾乾淨淨地掛在鐵鉤上，風一吹就「叮」的一聲。杜根推車回家的時候，車上除了麵粉，還多了一塊有拇指印的餅，是蘿絲送給他的。",
       "en": "The clean pans hang on the hook. The wind blows. Ding! There is a cake on Dugan's cart, too.",
       "next": "e01"
     },
