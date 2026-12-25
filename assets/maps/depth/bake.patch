@@ -1,0 +1,16 @@
+diff --git a/scripts/maps/draw-kingdom.ts b/scripts/maps/draw-kingdom.ts
+index 62ffac6..662f0fd 100644
+--- a/scripts/maps/draw-kingdom.ts
++++ b/scripts/maps/draw-kingdom.ts
+@@ -325,6 +325,11 @@ const wash = (x: number, y: number, rx: number, ry: number, c: string, o: number
+ const river = (p: P[], w: number) => line(path(p), w + 2.6) + `<path d="${path(p)}" fill="none" stroke="#a9b5a3" stroke-width="${w}"/>`;
+ glyphs.sort((a, b) => a.y - b.y);
+
++if (process.argv.includes("--relief")) {
++  // 行走底圖沿用這裡的地形、道路與原有標字，免去第二份地理資料。
++  const overlay = [grid, blank, text, ticks, titleArt, compassArt, legend, frame, "<defs>", stampDefs(), "</defs>"].join("");
++  writeFileSync("dist/features.json", JSON.stringify({ land, isles, lake, cliffs, rivers, oldRiver, roads, lanes, glyphs, forest, overlay }));
++}
+ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${CN}" stroke-linecap="round" stroke-linejoin="round">
+ <title>${K.title}</title>
+ <defs>
