@@ -1701,3 +1701,12 @@
 | `map/npc-milo-look.webp` | 米洛趴在沙地，抬眼望人 | 512×768 WebP | 8316 | `6eaa2cb69af65ee0a439608efe1a080b04e8abab3589aad64862ee0b89e89576` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
 | `map/npc-simon-read.webp` | 西蒙蹲在紫甘藍旁，攤開紙 | 512×768 WebP | 6590 | `3b7f528ce297a6920a0fe38475e0f686a2e6bd986fd0f4d6a6ce2cb274e6d8f2` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
 | `map/npc-parker-study.webp` | 帕克蹲在墨車旁，查看墨方 | 512×768 WebP | 7450 | `daaac74ec95b660cbf6a5ea878b91efe2644f44600aa8131aac7228d2ab0d6c7` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
+| `map/npc-jarro.webp` | 傑洛盤腿持蘆笛正面 | 512×768 WebP | 7980 | `17619422bb35d95b219aaa71c8c198bd33863f32906e649022e7f2ab8b9c8108` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
+| `map/npc-jarro-side.webp` | 傑洛盤腿持蘆笛右側 | 512×768 WebP | 7510 | `3e1b07df69bbff2f731be6c74131d18157de35a497f9de44ab715581d3cd9632` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
+| `map/npc-jarro-back.webp` | 傑洛盤腿持蘆笛背面 | 512×768 WebP | 6820 | `40aaa6d4778d3bb9db98b7309fcf7eb4e5c7a9b8d7ec97b5a8c9e3f867e6c98d` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
+| `map/npc-edwin.webp` | 艾德溫赤腳抱靴正面 | 512×768 WebP | 8026 | `b5f7a9255334473c87802fc97eaf487fbc1a1f2815bbecabf4ef9c456e8543b5` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
+| `map/npc-edwin-side.webp` | 艾德溫赤腳抱靴右側 | 512×768 WebP | 6846 | `bf411c7e49df770d4e6a83c86929649d46f9ebe5a0b16674beb0a5564e906f55` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
+| `map/npc-edwin-back.webp` | 艾德溫赤腳抱靴背面 | 512×768 WebP | 7042 | `fab036f0dc48de3c8e42befd2ddb32ced274463c504a53623cd59076db4c7456` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻立牌，腳點 0.94，透明去背 |
+| `portraits/jarro-neutral.webp` | 傑洛握笛傾聽 | 1007×1050 WebP | 192170 | `c4656ce87a408cc6e5fe11d74d4ee34e299c31bb55ced3ba5b3e77f2b0cebfc2` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻半身立繪，透明去背 |
+| `portraits/edwin-neutral.webp` | 艾德溫抱著一雙短靴 | 869×1050 WebP | 155870 | `ee0b111580cd00460d1f1e826d9d4d6fdfe9f0714ca363a74001ee23d10f9ac6` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻半身立繪，透明去背 |
+| `portraits/rita-neutral.webp` | 芮塔與白鵝，繫紅毛線 | 1037×1050 WebP | 222766 | `4653a5eee4592e963bf944d35ddc3d44f2005cb0829ca57554f7db130ffc4b23` | ImageGen 原創、ImageMagick 製版。參照人物設定與下學期支線，寫實中古奇幻半身立繪，透明去背 |
