@@ -234,3 +234,4 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .intro > p:not(.count) { font-size: calc(18px * var(--t)); line-height: 1.75; }
 .still { margin: 10px 0; padding: 10px 12px; border-left: 4px solid var(--red); background: var(--deep); } .still b { display: block; color: var(--red); font-size: 15px; }
 .saga article { padding: 8px 0; border-bottom: 1px solid #3a281722; } .saga h3 { margin: 0; font-size: 17px; }
+.gift { display: flex; gap: 12px; align-items: center; margin: 8px 0; padding: 8px 12px; background: var(--deep); border-radius: 4px; } .gift img, .gift svg { width: 56px; height: 56px; flex: none; object-fit: contain; } .gift p { margin: 0; font-size: 16px; line-height: 1.55; } .gift b { display: block; }

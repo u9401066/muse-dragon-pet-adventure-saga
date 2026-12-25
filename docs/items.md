@@ -1,7 +1,7 @@
 # 物品、裝備、商店
 
 - 長期清單與製作分工：[`item-plan.md`](item-plan.md)。依清單製作的物品放 `goods/<章>.json`。
-- **東西從哪裡來**：`src/content/finds.json`（對手留下的材料、結局答謝、仔細看時發現的東西）與 `shops.json` 的 `local`（各地當地貨）。新物品包進 `main` 後由 Claude 排來源，再把檔名加進 `placed`；`tests/finds.smoke.ts` 會檢查每一件都拿得到。
+- **東西從哪裡來**：`src/content/finds.json`（對手留下的材料、結局答謝、仔細看時發現的東西）與 `shops.json` 的 `local`（各地當地貨）。新物品包進 `main` 後由 Claude 排來源，再把檔名加進 `placed`；`tests/finds.smoke.ts` 會檢查每一件都拿得到。小站的當地裝備（`goods/s3-1.json`、`s5-1.json`）例外：寫在該篇故事結局的 `rewards`，不進 `placed`。
 - **行囊畫面**：`src/ui/Bag.tsx`、`src/ui/pack.css`，版面與素材來自 Codex 的 `assets/items/pack/`。試作裡的負重與龍巢倉庫沒有接：孩子不必為了重量丟東西。
 - 資料：`items.json`（食物、擺設、用品，Codex 負責）、`gear.json`（裝備）、`shops.json`（貨單）、`haggles.json`（芬恩議價題）。格式見 `src/content/schema.ts`。
 - 規則：`src/save/actions.ts` 的 `buy`、`sell`、`haggle`、`equip`、`place`、`use`、`open`；裝備加總在 `src/engine/gear.ts`。space 走同一套結算。

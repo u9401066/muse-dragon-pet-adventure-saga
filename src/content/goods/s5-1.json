@@ -1,0 +1,199 @@
+{
+  "items": [
+    {
+      "plan": "s5-1-01",
+      "id": "hatters-felt-boots",
+      "name": "帽匠的軟氈靴",
+      "kind": "gear",
+      "slot": "boots",
+      "price": null,
+      "text": "帽匠賭氣走下山，兩隻腳都起了水泡。後來他用做帽子的軟氈縫了這雙靴子，縫好以後，卻天天搭車上山。",
+      "perk": {
+        "kind": "pace",
+        "amount": 0.07
+      }
+    },
+    {
+      "plan": "s5-1-02",
+      "id": "red-vane-helm",
+      "name": "紅風旗頭盔",
+      "kind": "gear",
+      "slot": "helm",
+      "price": null,
+      "text": "盔頂插著一面紅色小風旗，戴的人自己看不到。所以庫伯和女兒一定兩個人一起走，互相看對方頭上的旗子。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.04
+      }
+    },
+    {
+      "plan": "s5-1-03",
+      "id": "too-real-ring",
+      "name": "太像真的石錢戒",
+      "kind": "gear",
+      "slot": "ring",
+      "price": null,
+      "text": "小販的爺爺刻壞的石錢，歪了一邊，還缺一角。爺爺笑它太像真的，沒有人要買，小販現在卻最喜歡這一種。",
+      "perk": {
+        "kind": "sight",
+        "amount": 0.07
+      }
+    },
+    {
+      "plan": "s5-1-04",
+      "id": "hollow-bamboo-sword",
+      "name": "空心竹劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": null,
+      "text": "威瑪削的竹劍，中間是空的，揮起來呼呼響。她照樣附了一張帳單，最後一行寫著：空，不收錢。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.06
+      }
+    },
+    {
+      "plan": "s5-1-05",
+      "id": "crooked-bark-armor",
+      "name": "歪樹皮甲",
+      "kind": "gear",
+      "slot": "armor",
+      "price": null,
+      "text": "大風吹倒的老樹留下了厚厚的皮。做甲的人嫌它長得歪，凱特聽了好高興，說：「我就是要這一塊！」",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.05
+      }
+    },
+    {
+      "plan": "s5-1-06",
+      "id": "keep-the-holes-gloves",
+      "name": "留著洞的手套",
+      "kind": "gear",
+      "slot": "gloves",
+      "price": null,
+      "text": "手背上破了三個洞，男孩拿針線來補。才縫一針，他就停下來，跑去問達芙：這幾個洞，要不要留著？",
+      "perk": {
+        "kind": "time",
+        "amount": 0.05
+      }
+    },
+    {
+      "plan": "s5-1-07",
+      "id": "three-scratch-shield",
+      "name": "三道刮痕的盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": null,
+      "text": "盾上三道刮痕，一道切過一道。魯道的三個徒弟搶著說哪一道最老，這次沒有人偷看師傅的眉毛。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.08
+      }
+    },
+    {
+      "plan": "s5-1-08",
+      "id": "lamp-hat-charm",
+      "name": "燈的小鐵帽",
+      "kind": "gear",
+      "slot": "charm",
+      "price": null,
+      "text": "點燈匠替村裡四十盞燈都做了帽子，還多做一頂最小的。蓋在提燈上，光只照腳邊，抬頭就看得見星星。",
+      "perk": {
+        "kind": "sight",
+        "amount": 0.14
+      }
+    },
+    {
+      "plan": "s5-1-09",
+      "id": "left-leaning-belt",
+      "name": "往左彎的皮帶",
+      "kind": "gear",
+      "slot": "belt",
+      "price": null,
+      "text": "糖坊的牛繞著圈子拉石輥，這條皮帶用久了，也跟著往左彎。繫在腰上走直線，走一走就偏到路邊去了。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.05
+      }
+    },
+    {
+      "plan": "s5-1-10",
+      "id": "never-rained-cape",
+      "name": "沒淋過雨的披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": null,
+      "text": "下大雨那晚，雨全落在上塘，崔佛的斗篷掛在下塘，一滴也沒淋到。他剪短了送給幼龍，說：「你帶它去淋淋看。」",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.04
+      }
+    },
+    {
+      "plan": "s5-1-11",
+      "id": "coincidence-ring",
+      "name": "真巧戒指",
+      "kind": "gear",
+      "slot": "ring",
+      "price": null,
+      "text": "兩圈銅環疊在一起，一圈有四格，一圈有六格。每撥一下，兩圈各走一格，撥到第十二下，紅點又碰在一起。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.04
+      }
+    },
+    {
+      "plan": "s5-1-12",
+      "id": "salty-clay-bell",
+      "name": "有鹹味的泥鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": null,
+      "text": "喬治用屋後的泥捏的，燒好以後，還是會浮出一層白白的鹽。幼龍一戴上，後面就有十一隻羊在排隊。",
+      "perk": {
+        "kind": "stars",
+        "amount": 1
+      }
+    },
+    {
+      "plan": "s5-1-13",
+      "id": "green-pencil-sword",
+      "name": "綠筆短劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": null,
+      "text": "又細又直，跟樹上掉下來的綠筆一個樣子。溫斯頓把它插進泥裡，看它站得穩不穩，還替它取名叫阿挺。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.06
+      }
+    },
+    {
+      "plan": "s5-1-14",
+      "id": "no-glow-crest",
+      "name": "不發光的額帶",
+      "kind": "gear",
+      "slot": "crest",
+      "price": null,
+      "text": "額帶前面垂著一片厚布。幼龍在沙灘上想打噴嚏，就把鼻子藏進去，免得噴出火光，害小海龜又走錯路。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.05
+      }
+    },
+    {
+      "plan": "s5-1-15",
+      "id": "wide-margin-book",
+      "name": "留邊的小帳本",
+      "kind": "gear",
+      "slot": "charm",
+      "price": null,
+      "text": "維吉爾做的，跟大拇指一樣大。每一頁都留著寬寬的邊，中間給他記帳，旁邊給想跟他說話的人寫。",
+      "perk": {
+        "kind": "hint",
+        "amount": 1
+      }
+    }
+  ]
+}

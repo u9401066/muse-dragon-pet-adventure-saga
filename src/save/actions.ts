@@ -88,6 +88,8 @@ export interface Content {
   /** 結局的獎勵；不存在的結局回傳 undefined */
   ending(chapter: string, ending: string): (Loot & { quest?: boolean }) | undefined;
   item(id: string): Item | undefined;
+  /** 走完這些故事應該要有的非賣裝備。後來才加上的，舊存檔下次打開時補給 */
+  owed?(done: readonly string[]): string[];
   sets?: readonly GearSet[];
   shop(id: string): Shop | undefined;
   chest(zone: string, object: string): Loot | undefined;
@@ -425,7 +427,9 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'bookmark': if (action.mark) progress.marks[action.key] = action.mark; else delete progress.marks[action.key]; break;
     case 'subtitle': save.settings.subtitle = action.mode; break;
     case 'sound': save.settings.sound = action.on; break;
-    case 'tick': break;
+    case 'tick':
+      loot({ coins: 0, items: (content.owed?.(Object.keys(progress.story).filter((id) => progress.story[id]!.ending)) ?? []).filter((id) => countOf(save, id) === 0) });
+      break;
   }
 
   const level = levelOf(dragon.xp);

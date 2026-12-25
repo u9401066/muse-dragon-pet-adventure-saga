@@ -8,7 +8,8 @@ import { createContext, Fragment, useContext, useEffect, useMemo, useRef, useSta
 import type { StoryNode } from '../content/schema.ts';
 import type { Subtitle } from '../save/types.ts';
 import { faceOf, taleArt } from './art.ts';
-import { nameOf, type Script } from './content.ts';
+import { content, itemById, nameOf, type Script } from './content.ts';
+import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
 import { Retelling } from './Retelling.tsx';
 import { type Told, turnOf } from '../engine/retell.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
@@ -263,6 +264,9 @@ export function Mend({ node, onDone }: { node: Extract<StoryNode, { type: 'mend'
   );
 }
 
+/** 這個結局會放進行囊的東西 */
+const gifts = (id: string, ending: string) => [...new Set(content.ending(id, ending)?.items ?? [])].flatMap((x) => itemById(x) ?? []);
+
 export function StoryPanel({ story, place, hear, at, until, holds, told, onAt, onAnswer, onBattle, onFlag, onGrade, onStop, onEnding }: {
   story: Script; /** 結局按鈕上的地名 */ place: string; /** 這一篇有海語可以聽寫 */ hear: boolean;
   at: string; until?: string | undefined;
@@ -325,6 +329,7 @@ export function StoryPanel({ story, place, hear, at, until, holds, told, onAt, o
         {node.thought && <Thought of={node.thought} />}
         {remark && <Remark of={remark} />}
         {story.quest?.remembers && <p><b>想起來的人：{story.quest.remembers.name}</b><br />{story.quest.remembers.note}</p>}
+        {gifts(story.id, node.endingId).map((i) => <div key={i.id} className="gift"><ItemIcon item={i} alt="" /><p><b>得到{i.name}</b>{i.text}</p></div>)}
         {act && <p className="still"><b>還不知道的事</b>{act.still}</p>}
         {hear && <button type="button" className="quiet" onClick={() => onEnding(node.endingId, true)}>先聽寫幾句海語</button>}
         <button type="button" className="go" onClick={() => onEnding(node.endingId, false)}>{story.quest || story.tale ? '記進手札' : `看看${place}`}</button></section>

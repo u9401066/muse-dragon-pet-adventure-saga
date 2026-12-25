@@ -218,6 +218,7 @@ export const content: Content = {
     return got;
   },
   item: itemById,
+  owed: (done) => done.flatMap((id) => [...(finds.endings[id] ?? []), ...(roadTales.find((t) => t.id === id)?.gifts ?? [])]).filter((id) => { const i = itemById(id); return i?.kind === 'gear' && i.price === null; }),
   sets,
   shop: (id) => shops.find((s) => s.id === id),
   leaves: (foe) => finds.foes[foe],

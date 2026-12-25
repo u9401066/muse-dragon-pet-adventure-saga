@@ -332,6 +332,10 @@
         {
           "kind": "coins",
           "amount": 13
+        },
+        {
+          "kind": "item",
+          "id": "never-rained-cape"
         }
       ]
     },
@@ -373,6 +377,10 @@
         {
           "kind": "coins",
           "amount": 13
+        },
+        {
+          "kind": "item",
+          "id": "never-rained-cape"
         }
       ]
     }

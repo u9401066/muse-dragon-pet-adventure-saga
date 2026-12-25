@@ -283,6 +283,10 @@
         {
           "kind": "coins",
           "amount": 10
+        },
+        {
+          "kind": "item",
+          "id": "turned-pocket-belt"
         }
       ]
     }

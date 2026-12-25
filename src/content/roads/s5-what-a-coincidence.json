@@ -283,6 +283,10 @@
         {
           "kind": "coins",
           "amount": 13
+        },
+        {
+          "kind": "item",
+          "id": "coincidence-ring"
         }
       ]
     }

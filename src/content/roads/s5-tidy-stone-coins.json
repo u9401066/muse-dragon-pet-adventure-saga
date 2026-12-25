@@ -300,6 +300,10 @@
         {
           "kind": "coins",
           "amount": 13
+        },
+        {
+          "kind": "item",
+          "id": "too-real-ring"
         }
       ]
     }

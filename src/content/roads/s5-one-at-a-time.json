@@ -268,6 +268,10 @@
         {
           "kind": "coins",
           "amount": 12
+        },
+        {
+          "kind": "item",
+          "id": "keep-the-holes-gloves"
         }
       ]
     }

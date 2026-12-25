@@ -242,7 +242,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     else if (road0) at.current = road0; // 舊版停在長路上的存檔
     else if (stay) at.current = gateOf(stay);
     else at.current = START;
-    if (begin) act({ type: 'time', mode: data.settings.time }); else act({ type: 'tick' });
+    if (begin) act({ type: 'time', mode: data.settings.time }); else cheer(act({ type: 'tick' }).gains);
     if (sound.chosen !== null && sound.chosen !== data.settings.sound) act({ type: 'sound', on: sound.chosen });
     if (pos && stay) goZone(stay, pos.at);
     else if (begin) { goZone(homeZone); setOverlay(resume(homeZone.story)); }
