@@ -1,3 +1,4 @@
+@import "./nest.css";
 /* C17。所有元件都在文件流內，外部容器決定可用寬度。 */
 :is(.c17-xp,.c17-vital,.c17-stars,.c17-up,.c17-loot,.c17-quest,.c17-save) {
   box-sizing: border-box; min-width: 0; max-width: 100%; line-height: 1.35;
