@@ -1,7 +1,7 @@
 /** 存檔驗證與遷移。舊版逐版升級；讀不懂的存檔一律保留原檔、不覆寫 */
 import { z } from 'zod';
 import { BREATHS, looksFor } from '../engine/breath.ts';
-import { defaultSave, SLOTS, SUBJECTS, type SaveData, type Subject, type SubjectProgress } from './types.ts';
+import { defaultSave, SLOTS, SUBJECTS, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
 
 const count = z.number().int().nonnegative();
 const worn = z.string().nullable();
@@ -41,6 +41,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
     restored: z.array(z.string()),
     surveyed: z.array(z.string()),
     walked: z.array(point),
+    explored: z.record(z.array(point)).default({}), marks: z.record(z.object({ q: count, y: count })).default({}),
     opened: z.array(z.string()),
     lifted: z.array(z.string()).default([]), losses: z.record(z.object({ times: count, kept: z.number().min(0).max(0.34) })).default({}), ember: z.boolean().default(false), tracked: z.string().nullable().default(null), trials: z.record(z.enum(BREATHS), z.object({ layer: z.number().int().min(0).max(2), won: count, last: z.string() })).default({}), breathed: z.record(z.enum(BREATHS), z.string()).default({}),
   }),
@@ -51,7 +52,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
   workXpLog: z.array(z.object({ date: z.string(), source: z.string(), xp: z.number() })),
   daily: z.object({ date: z.string(), careXp: count, careBond: count, workXp: count, found: count, practiced: z.array(z.string()), haggled: z.enum(['won', 'lost']).nullable(), rested: z.boolean().default(false) }),
   settings: z.object({
-    roads: z.boolean().default(false),
+    encounters: z.boolean().default(true), text: z.enum(TEXT_SIZES).default('medium'),
     sound: z.boolean(), reducedMotion: z.boolean(), zhuyin: z.boolean(), time: z.enum(['standard', 'relaxed', 'off']),
     // 後來才加的設定：舊存檔沒有時補上預設值，不必升版
     voice: z.boolean().default(true), subtitle: z.enum(['zh', 'both', 'en', 'listen']).default('zh'),

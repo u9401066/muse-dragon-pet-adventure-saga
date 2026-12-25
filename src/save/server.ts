@@ -8,7 +8,7 @@ import type { WorkEvent } from '../engine/mastery.ts';
 import { reflex } from '../engine/dragon.ts';
 import { apply, SERVER_ONLY, type Content, type GameAction, type Refusal } from './actions.ts';
 import { parseSave } from './schema.ts';
-import { defaultSave, ROOMS, type RoomSlug, type SaveData } from './types.ts';
+import { defaultSave, ROOMS, TEXT_SIZES, type RoomSlug, type SaveData } from './types.ts';
 
 const text = z.string().min(1).max(80), point = z.tuple([z.number().finite(), z.number().finite()]);
 const bare = <T extends string>(type: T) => z.object({ type: z.literal(type) });
@@ -17,14 +17,15 @@ const breath = z.enum(BREATHS);
 const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('answer'), id: text, choice: z.number().int().min(0).max(9) }),
   z.object({ type: z.literal('dictate'), id: text, text: z.string().max(80) }),
-  z.object({ type: z.literal('voice'), on: z.boolean() }), z.object({ type: z.literal('roads'), on: z.boolean() }), z.object({ type: z.literal('subtitle'), mode: z.enum(['zh', 'both', 'en', 'listen']) }),
+  z.object({ type: z.literal('voice'), on: z.boolean() }), z.object({ type: z.literal('encounters'), on: z.boolean() }), z.object({ type: z.literal('text'), size: z.enum(TEXT_SIZES) }),
+  z.object({ type: z.literal('bookmark'), key: text, mark: z.object({ q: z.number().int().min(0).max(30), y: z.number().int().min(0).max(999) }).nullable() }), z.object({ type: z.literal('subtitle'), mode: z.enum(['zh', 'both', 'en', 'listen']) }),
   z.object({ type: z.literal('win'), foe: text }), z.object({ type: z.literal('look'), look: text }),
   z.object({ type: z.literal('survey'), place: text }),
   z.object({ type: z.literal('story'), chapter: text, beat: z.number().int().min(0).max(99), at: text.nullable(), turns: z.array(text).max(20).optional() }),
   z.object({ type: z.literal('flag'), flag: text }),
   z.object({ type: z.literal('track'), quest: text.nullable() }),
   z.object({ type: z.literal('ending'), chapter: text, ending: text }),
-  z.object({ type: z.literal('move'), zone: text, at: point, walked: z.array(point).max(4000).optional() }),
+  z.object({ type: z.literal('move'), zone: text, at: point, walked: z.array(point).max(4000).optional(), explored: z.array(point).max(900).optional() }),
   z.object({ type: z.literal('found'), room: z.enum(ROOMS as [RoomSlug, ...RoomSlug[]]) }),
   z.object({ type: z.literal('time'), mode: z.enum(['standard', 'relaxed', 'off']) }),
   z.object({ type: z.literal('sound'), on: z.boolean() }),

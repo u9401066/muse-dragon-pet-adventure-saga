@@ -91,6 +91,9 @@ export interface StoryProgress {
   turns: string[];
 }
 
+export const TEXT_SIZES = ['small', 'medium', 'large'] as const;
+export type TextSize = (typeof TEXT_SIZES)[number];
+
 export type Heartstones = Partial<Record<Breath, number>>;
 /** 一道門的進度：過了幾層（0–2）、總共拿過幾顆、上次拿到的日期 */
 export interface Trial { layer: number; won: number; last: string }
@@ -139,6 +142,10 @@ export interface SaveData {
     surveyed: string[];
     /** 大地圖走過的地方，用來擦開白蝕 */
     walked: [number, number][];
+    /** 各地區走過的格子（隔幾格記一點），城鎮地圖照這個顯現 */
+    explored: Record<string, [number, number][]>;
+    /** 還沒讀完的長文夾的書籤：q 是正在答的第幾題（0 是還在讀），y 是讀到第幾段 */
+    marks: Record<string, { q: number; y: number }>;
     /** 已打開的箱子：地區/物件 */
     opened: string[];
     /** 已解開詛咒的物品 */
@@ -178,8 +185,10 @@ export interface SaveData {
       leaderboardPublic: boolean;
       allowGuestSave: boolean;
     };
-    /** 大地圖上會不會遇見失名者的影子；SPEC §2.11 預設不設隨機遇敵 */
-    roads: boolean;
+    /** 大地圖上會不會遇見失名者的影子（SPEC §2.11） */
+    encounters: boolean;
+    /** 閱讀文字的大小 */
+    text: TextSize;
   };
   /** 對應 DB saves 列，寫入帶 baseRev 裁決（SPEC §2.17） */
   /** batches：最近結算過的動作批號，重送時用來避免重複給獎勵 */
@@ -224,6 +233,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
       restored: [],
       surveyed: [],
       walked: [],
+      explored: {}, marks: {},
       opened: [],
       lifted: [],
       losses: {},
@@ -238,7 +248,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
     visitorLog: [],
     workXpLog: [],
     daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false },
-    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', roads: false },
+    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', encounters: true, text: 'medium' },
     sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [] },
   };
 }

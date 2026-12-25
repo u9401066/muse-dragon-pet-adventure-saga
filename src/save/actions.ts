@@ -13,7 +13,7 @@ import { doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, tri
 import { cursed, perksOf } from '../engine/gear.ts';
 import { levelOf, nextStage } from '../engine/growth.ts';
 import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
-import { ROOMS, type DragonStage, type RoomSlug, type SaveData, type Subject, type Subtitle, type TimeMode } from './types.ts';
+import { ROOMS, type DragonStage, type RoomSlug, type SaveData, type Subject, type Subtitle, type TextSize, type TimeMode } from './types.ts';
 
 export type GameAction =
   /** choice 為題庫原始的選項索引 */
@@ -31,7 +31,7 @@ export type GameAction =
   /** 跟著哪一條支線走；null 回到主線 */
   | { type: 'track'; quest: string | null }
   | { type: 'ending'; chapter: string; ending: string }
-  | { type: 'move'; zone: string; at: [number, number]; walked?: [number, number][] }
+  | { type: 'move'; zone: string; at: [number, number]; walked?: [number, number][]; /** 這個地區走過的格子 */ explored?: [number, number][] }
   /** item 省略時餵星莓 */
   | { type: 'feed'; item?: string | undefined } | { type: 'pet' } | { type: 'play' } | { type: 'train' } | { type: 'sleep' } | { type: 'wake' }
   /** 通過心石試煉的一層；第三層得到一顆心石 */
@@ -62,7 +62,10 @@ export type GameAction =
   | { type: 'time'; mode: TimeMode }
   | { type: 'sound'; on: boolean }
   | { type: 'voice'; on: boolean }
-  | { type: 'roads'; on: boolean }
+  | { type: 'encounters'; on: boolean }
+  | { type: 'text'; size: TextSize }
+  /** 長文的書籤；mark 為 null 是讀完了，拿掉 */
+  | { type: 'bookmark'; key: string; mark: { q: number; y: number } | null }
   | { type: 'subtitle'; mode: Subtitle }
   | { type: 'tick' };
 
@@ -225,6 +228,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'move':
       save.player.mapPos = { zone: action.zone, at: action.at };
       if (action.walked) progress.walked = action.walked;
+      if (action.explored) progress.explored[action.zone] = action.explored;
       break;
     case 'feed': {
       if (dragon.sleeping) return refuse('sleeping');
@@ -367,7 +371,9 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     }
     case 'time': save.settings.time = action.mode; break;
     case 'voice': save.settings.voice = action.on; break;
-    case 'roads': save.settings.roads = action.on; break;
+    case 'encounters': save.settings.encounters = action.on; break;
+    case 'text': save.settings.text = action.size; break;
+    case 'bookmark': if (action.mark) progress.marks[action.key] = action.mark; else delete progress.marks[action.key]; break;
     case 'subtitle': save.settings.subtitle = action.mode; break;
     case 'sound': save.settings.sound = action.on; break;
     case 'tick': break;

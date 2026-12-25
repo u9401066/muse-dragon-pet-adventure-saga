@@ -4,7 +4,7 @@ import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
 import { foes } from '../content.ts';
 import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
 import { isTooHard } from '../../engine/foe.ts';
-import { atGate, nearest, doorstep, gatesOf, groundAt, isBlocked, roomZone, routeTo, safePosition, standTiles, step, TILE, type Gate } from '../../engine/map.ts';
+import { approach, atGate, nearest, doorstep, gatesOf, groundAt, isBlocked, roomZone, routeTo, safePosition, standTiles, step, TILE, type Gate } from '../../engine/map.ts';
 import { Air, drawAir, frameAir, type Lights } from './air.ts';
 import { Clues } from './clues.ts';
 import { drawGround, drawRoom } from './ground.ts';
@@ -130,7 +130,7 @@ export class ZoneScene extends Phaser.Scene {
     emit('near', null);
     const { wanted } = this;
     this.wanted = null;
-    if (wanted) this.time.delayedCall(80, () => this.guideTo(wanted));
+    if (wanted) this.time.delayedCall(80, () => this.guideTo(wanted, this.any));
     if (data.quiet) return;
     if (!data.back) emit('arrive', { name: data.zone.name, line: data.zone.epigraph ?? '' });
     else if (room) emit('arrive', { name: map.name, line: '' });
@@ -383,6 +383,8 @@ export class ZoneScene extends Phaser.Scene {
 
   /** 目標還沒擺上地圖（墨線正在長回來）時先記住，畫面換好再出發 */
   private wanted: string | null = null;
+  /** wanted 是從地圖點的 */
+  private any = false;
   stopWalk(): void {
     this.wanted = null;
     if (!this.walk) return;
@@ -391,16 +393,23 @@ export class ZoneScene extends Phaser.Scene {
     emit('guiding', false);
   }
 
-  guideTo(id: string): void {
-    if (!this.ready || this.busy || hold.on || !this.pins.some(p => p.id === id && p.kind !== 'open' && !p.shy)) return;
+  /** 帶路。any：從城鎮地圖點的地方，不必是任務目標，也可以是出口 */
+  guideTo(id: string, any = false): void {
+    if (!this.ready || this.busy || hold.on || !(any || this.pins.some(p => p.id === id && p.kind !== 'open' && !p.shy))) return;
+    this.any = any;
     const object = this.map.objects.find(o => o.id === id);
     const room = this.d.zone.rooms?.find(r => r.objects.some(o => o.id === id));
     // 跨房間一次只到門口，進出後依眼前的地圖重新計算。
-    const gate = !object && this.gates.find(g => this.d.room ? g.to === 'town' : g.to === 'room' && g.id === room?.id);
+    // 從地圖點一棟進得去的房子，就走到門前
+    const door = any ? object?.door?.to ?? room?.id ?? id : room?.id;
+    const gate = (!object || (any && object.door)) && this.gates.find(g => this.d.room ? g.to === 'town' : g.id === door);
+    // 人在屋裡、要去的地方在外面：先出門再走
+    if (any && gate && this.d.room) { this.wanted = id; return this.pass(gate); }
     if (!object && !gate) { this.wanted = id; return emit('hint', '墨線還在長回來，長好了就出發。'); }
     const goals: [number, number][] = [];
-    if (gate) goals.push([Math.floor(gate.x / TILE), Math.floor(gate.y / TILE)]);
-    if (object) {
+    const way = gate && approach(this.map, gate);
+    if (way) goals.push(way.tile);
+    if (object && !gate) {
       const actor = this.actors.find(a => a.o === object);
       const at: [number, number] = actor ? [Math.floor(actor.img.x / TILE), Math.floor((actor.img.y - 20) / TILE)] : object.at;
       // 有些位置剛好在門口，按鈕會變成「走進屋裡」；優先帶到手邊就是目標的那幾格
@@ -409,12 +418,14 @@ export class ZoneScene extends Phaser.Scene {
     }
     const steps = routeTo(this.map, this.party.x, this.party.y, goals);
     if (!steps.length) return emit('hint', '這裡走不過去，換個地方再試試。');
+    if (gate && gate.to === 'kingdom' && way) steps.push(way.end);
     this.walk = { target: gate ? gate.id : id, steps };
     emit('guiding', true);
   }
 
   private movement(distance: number, held: boolean, dt: number): [number, number] {
-    if (held || stick.x || stick.y) this.stopWalk();
+    // 開門的暗場裡不能忘了要去哪裡
+    if ((held && !this.busy) || stick.x || stick.y) this.stopWalk();
     if (held) this.pace.stop();
     if (!this.walk) { const { x, y } = this.d.still ? stick : this.pace.toward(stick.x, stick.y, dt); return [x * distance, y * distance]; }
     const { steps } = this.walk;
@@ -487,6 +498,7 @@ export class ZoneScene extends Phaser.Scene {
       c.img.visible = c.r > view.x - 70 && c.l < view.right + 70 && c.b > view.y - 60 && c.t < view.bottom + 60;
     }
     this.clues.look(p.x, p.y); this.smell(p.x, p.y);
+    emit('tread', ...this.where);
     const best = this.closest(p.x, p.y);
     if (this.walk && best?.id === this.walk.target) this.stopWalk();
     if (best !== this.near) emit('near', (this.near = best));

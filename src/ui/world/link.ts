@@ -16,6 +16,8 @@ export interface LinkEvents {
   near: (o: Near | null) => void;
   /** 走進一個地方：地名與題辭 */
   arrive: (p: { name: string; line: string }) => void;
+  /** 在地區裡走到哪裡（像素）；在室內時是門外那一格 */
+  tread: (x: number, y: number) => void;
   place: (p: PlaceMark | null) => void;
   travel: (t: Travel) => void;
   /** 大地圖上被地形擋住；ground 是前方的地形代號 */
@@ -36,7 +38,7 @@ export const hold = { on: false };
 /** 裝備對走路的加成，例如 0.15 為快 15% */
 export const boots = { pace: 0, sight: 0 };
 
-const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { guiding: new Set(), near: new Set(), arrive: new Set(), place: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), step: new Set(), hint: new Set(), toll: new Set() };
+const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { guiding: new Set(), near: new Set(), arrive: new Set(), tread: new Set(), place: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), step: new Set(), hint: new Set(), toll: new Set() };
 
 export function on<K extends keyof LinkEvents>(key: K, fn: LinkEvents[K]): () => void {
   handlers[key].add(fn);
