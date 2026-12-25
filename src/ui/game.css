@@ -27,7 +27,8 @@ fieldset label { flex: 1; text-align: center; border: 1.5px solid var(--ink); bo
 .stick { position: absolute; left: 18px; bottom: calc(24px + env(safe-area-inset-bottom)); width: 124px; height: 124px; border-radius: 50%; border: 2px solid #3a281799; background: #f5ead099; touch-action: none; z-index: 2; } .stick[hidden] { display: none; }
 .stick i { position: absolute; left: 36px; top: 36px; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); opacity: .82; }
 .act { position: absolute; left: 50%; bottom: calc(160px + env(safe-area-inset-bottom)); transform: translateX(-50%); min-height: 52px; padding: 8px 24px; background: var(--red); color: #fff6e0; border: 2px solid #5a1a0e; border-radius: 6px; font-weight: 700; white-space: nowrap; z-index: 2; } .act:active { transform: translate(-50%, 1px); }
-.fps { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(4px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.fps .c17-save { font-size: 12px; } .fps .c17-save svg { width: 20px; }
+.fps { white-space: nowrap; position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(4px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
 
 .bubble { position: absolute; left: 12px; right: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; gap: 12px; text-align: left; min-height: 132px; padding: 16px 18px 26px; background: var(--paper); border: var(--line); border-radius: 6px; z-index: 4; }
 .bubble .words { flex: 1; white-space: pre-line; font-family: var(--kai); font-size: calc(20px * var(--t)); line-height: 1.75; } .bubble .words b { display: block; color: var(--red); font-size: 18px; line-height: 1.4; }
