@@ -1,0 +1,191 @@
+diff --git a/src/ui/App.tsx b/src/ui/App.tsx
+index 27e30c5..731b7eb 100644
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -1,4 +1,5 @@
+ /** 遊戲主畫面：書封 → 大地圖 → 各地區。進度由 src/save 結算與保存 */
+ import { watchMedia } from '../../assets/runtime/monitor.ts';
++import { sun } from '../../assets/map/daylight/sun.ts';
+ import { releaseTerrain } from '../../assets/maps/expedition/terrain.ts';
+ import { roadImages } from '../../assets/runtime/road.ts';
+@@ -209,4 +210,5 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+     shelf.open(slot, data);
+     road.current = new RoadWatch();
++    sun.open(data.settings.reducedMotion);
+     walked.current = data.progress.walked.map((p) => [...p]);
+     const pos = data.player.mapPos, long = regionOf(pos?.zone), stay = zones.find((z) => z.id === pos?.zone);
+diff --git a/src/ui/Settings.tsx b/src/ui/Settings.tsx
+index bf2308a..74cd226 100644
+--- a/src/ui/Settings.tsx
++++ b/src/ui/Settings.tsx
+@@ -9,4 +9,5 @@ import { readingLevels } from './content.ts';
+ import { SIZES } from './desk.ts';
+ import { SoundChoice, TimeChoice } from './Title.tsx';
++import { SkyChoice } from '../../assets/map/daylight/SkyChoice.tsx';
+ import { voice } from './voice.ts';
+
+@@ -48,4 +49,5 @@ export function Settings({ save, state, onSave, act, onGrade, onClose }: { save:
+         <p className="soft">短一點約是國小三、四年級的份量，長一點約是五年級以上。改了以後，手札會先指向適合的地方；走過的路和學會的東西都留著。</p>
+         <TimeChoice value={settings.time} onChange={(mode) => act({ type: 'time', mode })} />
++        <SkyChoice />
+         <SoundChoice on={settings.sound} onChange={(on) => act({ type: 'sound', on })} />
+         <fieldset><legend>英文配音</legend>{([[true, '開啟'], [false, '關閉']] as const).map(([v, t]) => (
+diff --git a/src/ui/road/LongRoad.tsx b/src/ui/road/LongRoad.tsx
+index 5b8fa63..5b0a728 100644
+--- a/src/ui/road/LongRoad.tsx
++++ b/src/ui/road/LongRoad.tsx
+@@ -11,4 +11,5 @@ import type { Zone } from '../../content/schema.ts';
+ import { roadSuit, type Art } from './art.ts';
+ import { suitOf, wornItems } from '../battle-art.ts';
++import { RoadLight } from '../../../assets/map/daylight/road.ts';
+ import { paintRoad, type Look, type Sign } from './paint.ts';
+ import { atEnd, forkNear, SHOULDER, stationAt, stationX, walk, type Trek } from './walk.ts';
+@@ -33,4 +34,5 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
+     if (hidden) return;
+     const el = canvas.current!, g = el.getContext('2d', { alpha: false })!, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || save.settings.reducedMotion;
++    const light = new RoadLight();
+     const look: Look = { face: '-side', flip: false, gone: 0, walking: false, pet, suit, still };
+     const view = { width: 0, height: 0, dpr: Math.min(2, window.devicePixelRatio || 1) };
+@@ -53,5 +55,6 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
+         if ((step += got.dist) > 30) { step = 0; emit('step', trek.region === 0 && trek.x > 5000 ? 'stone' : 'grass'); }
+       }
+-      if (view.width && view.height) { paintRoad(g, trek, art, view, look, latest.current); drawn = true; }
++      light.step(dt * 1000, still, hold.on);
++      if (view.width && view.height) { paintRoad(g, trek, art, view, look, latest.current, light); drawn = true; }
+       if (where.current) where.current.style.left = `${(100 * trek.x) / WIDTH}%`;
+       if (reached.current) reached.current.style.width = `${(100 * trek.max) / WIDTH}%`;
+diff --git a/src/ui/road/paint.ts b/src/ui/road/paint.ts
+index 33c3d1e..487f337 100644
+--- a/src/ui/road/paint.ts
++++ b/src/ui/road/paint.ts
+@@ -1,3 +1,4 @@
+ /** 長路的一格畫面：地貌、驛站、路口、霧與隊伍。純繪圖，不改進度 */
++import type { RoadLight } from '../../../assets/map/daylight/road.ts';
+ import { travellers, foot } from '../../../assets/map/party/appearance.ts';
+ import { dragonProfile } from '../../../assets/dragon/growth.ts';
+@@ -24,5 +25,5 @@ function shade(g: Paint, x: number, y: number, r: number): void {
+ }
+
+-export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; height: number; dpr: number }, look: Look, signs: readonly (Sign | undefined)[]): void {
++export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; height: number; dpr: number }, look: Look, signs: readonly (Sign | undefined)[], light: RoadLight): void {
+   const { region: r, x, off } = t, zoom = lens(view.width, view.height), w = view.width / zoom, h = view.height / zoom, y = roadY(r, x) + off, places = kingdom.regions[r]!.stops;
+   // 塔樓和書庫前稍稍抬高視線
+@@ -36,7 +37,12 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+     const s = own ? 128 / a.height : objectScale(id, a.height), dw = s * a.width, dh = s * a.height, foot = own || id === 'mill' ? 0.94 : 0.978;
+     shade(g, u, v, dw * 0.65); g.drawImage(a, u - dw / 2, v - dh * foot, dw, dh);
++    light.light(g, id, u, v, dw, dh);
+     return dh * foot;
+   };
++  const labels: [string, number, number][] = [];
+   const label = (name: string, u: number, v: number) => {
++    labels.push([name,u,v]);
++  };
++  const drawLabel = ([name,u,v]: [string, number, number]) => {
+     g.save(); g.font = `bold 16px 'Kai Game', serif`; g.textAlign = 'center';
+     const n = g.measureText(name).width * 0.5 + 17;
+@@ -84,4 +90,6 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+   g.fillStyle = edge; g.fillRect(left, top, w, h);
+
++  light.wash(g, left, top, w, h, x, y);
++  labels.forEach(drawLabel);
+   const team = travellers.current, shape = team && dragonProfile(team.stage);
+   const extra = max(0,(shape?.mapScale ?? 1) - 1);
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index 5f4c8e6..5be4532 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -2,4 +2,5 @@
+ import { Trail } from '../../../assets/map/atlas/Trail.ts';
+ import { Landmarks } from '../../../assets/maps/depth/Landmarks.ts';
++import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
+ import Phaser from 'phaser';
+ import type { Kingdom, Terrain } from '../../content/schema.ts';
+@@ -20,4 +21,5 @@ export class KingdomScene extends Phaser.Scene {
+   private party!: Party;
+   private landmarks!: Landmarks;
++  private daylight!: Outdoors;
+   private trail: Trail | null = null;
+   private pace = new Pace();
+@@ -46,4 +48,5 @@ export class KingdomScene extends Phaser.Scene {
+     this.cameras.main.startFollow(this.party, true, 0.14, 0.14);
+     this.cameras.main.centerOn(this.party.x, this.party.y);
++    this.daylight = new Outdoors(this, data.still, this.party);
+     this.stir();
+     this.stream();
+@@ -120,4 +123,5 @@ export class KingdomScene extends Phaser.Scene {
+     this.party.moveTo(p.x * s, p.y * s, dt);
+     this.landmarks.update(this.party, dt);
++    this.daylight.update(delta, this.party, hold.on);
+     const ground = terrainAt(terrain, p.x, p.y), sea = ground === 'b';
+     this.trail?.update(this.party.x, this.party.y, ground, dt);
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 7d53c43..87e257a 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -7,4 +7,5 @@ import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
+ import { NORTH, SIDE, outskirts, outcrop } from '../../../assets/map/horizon/terrain.ts';
+ import { mountVista } from '../../../assets/map/horizon/vista.ts';
++import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
+ import { mountRoom } from '../../../assets/map/verge/room.ts';
+ import { SIGHT } from '../../engine/chart.ts';
+@@ -59,4 +60,5 @@ export class ZoneScene extends Phaser.Scene {
+   private props!: Props;
+   private air!: Air;
++  private daylight: Outdoors | null = null;
+   private motion: StreetMotion | null = null;
+   private blank: Blank | null = null;
+@@ -129,7 +131,8 @@ export class ZoneScene extends Phaser.Scene {
+     }
+     this.air = new Air(this, data.still, data.restored, !!room, lights, this.gates, W, H);
++    this.daylight = room ? null : new Outdoors(this, data.still, this.party, lights);
+     this.frame(W, H, !!room);
+     if (room) mountRoom(this, map, room, dpr, HUD_TOP, HUD_BOTTOM);
+-    else mountVista(this, map, dpr, props);
++    else if (this.daylight) this.daylight.horizon = mountVista(this, map, dpr, props, 90001);
+     this.cameras.main.startFollow(this.party, true, 0.14, 0.14, 0, north * 7);
+     this.cameras.main.centerOn(at[0], at[1]);
+@@ -373,8 +376,17 @@ export class ZoneScene extends Phaser.Scene {
+       targets: run, r: 1900, k: 1, duration: this.d.still ? 1 : 2600, ease: 'Quad.in',
+       onUpdate: () => { this.blank?.wipe(x, y, run.r, true); this.tone(run.k); },
+-      onComplete: () => { this.blank?.image.setAlpha(0); this.tone(1); this.lamp?.setTexture(this.props.look('lamp-lit').key); then?.(); },
++      onComplete: () => { this.blank?.image.setAlpha(0); this.tone(1); this.ignite(); then?.(); },
+     });
+   }
+
++  private ignite(): void {
++    if (!this.lamp) return;
++    const lit = this.props.look('lamp-lit');
++    this.lamp.setTexture(lit.key);
++    if (!lit.spots.fire) return;
++    const [dx, up, radius] = lit.spots.fire;
++    this.daylight?.lamp(this.lamp.x + dx, this.lamp.y - up, radius * .54);
++  }
++
+   /** 墨線圖先頂著，正式圖縮好就換上；名牌跟著身高移動 */
+   private dressFoe(a: Actor, foe: Foe, pose: 'blank' | 'restored', always = false): void {
+@@ -546,5 +558,5 @@ export class ZoneScene extends Phaser.Scene {
+       if (now !== goal) c.img.setAlpha(this.d.still || Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * Math.min(1, dt * 0.009));
+     }
+-    this.air.update(time, dt);
++    this.air.update(time, dt, this.daylight?.update(delta, party, held));
+     this.motion?.update(time, dt, p.x, p.y, this.d.restored);
+     if (this.busy) return;
+diff --git a/src/ui/world/air.ts b/src/ui/world/air.ts
+index fa1ca1b..79d805a 100644
+--- a/src/ui/world/air.ts
++++ b/src/ui/world/air.ts
+@@ -60,8 +60,11 @@ export class Air {
+   }
+
+-  update(time: number, dt: number): void {
+-    if (this.still) return;
++  update(time: number, dt: number, dusk?: number): void {
+     const t = time / 1000, view = this.scene.cameras.main.worldView;
+-    for (const l of this.lights) l.img.setAlpha(l.base * (0.88 + 0.08 * Math.sin(t * 5.3 + l.seed) + 0.05 * Math.sin(t * 11.7 + l.seed * 2)));
++    for (const l of this.lights) {
++      const shine = dusk === undefined ? 1 : (l.img.depth < 90000 ? .16 + dusk * .84 : .64 + dusk * .36);
++      l.img.setAlpha(l.base * shine * (this.still ? 1 : 0.88 + 0.08 * Math.sin(t * 5.3 + l.seed) + 0.05 * Math.sin(t * 11.7 + l.seed * 2)));
++    }
++    if (this.still) return;
+     for (const a of this.arrows) this.bob(a, Math.sin(t * 3) * 3);
+     for (const m of this.leaves) {

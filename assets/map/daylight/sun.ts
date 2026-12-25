@@ -1,0 +1,37 @@
+/** 天色只管光影，與答題限時、存檔、失名事件各自獨立。 */
+export const skies = [
+  ['auto', '隨旅程'], ['dawn', '清晨'], ['day', '白晝'], ['dusk', '黃昏'], ['night', '夜晚'],
+] as const;
+export type Sky = typeof skies[number][0];
+const hours = { dawn: 6.5, day: 12, dusk: 17.75, night: 23 };
+const hourMs = 12_500;
+const smooth = (n: number) => {
+  const t = Math.min(1, Math.max(0, n));
+  return t * t * (3 - 2 * t);
+};
+
+export class Sun {
+  mode: Sky = 'auto';
+  private elapsed = 0;
+  private reduced = false;
+  open(reduced: boolean) { this.elapsed = 0; this.reduced = reduced; }
+  /** 戶外前景每五分鐘走完一晝夜。切頁、停格都不補算。 */
+  step(ms: number, still: boolean, paused: boolean): number {
+    if (this.mode !== 'auto') return hours[this.mode];
+    if (still || this.reduced) return hours.day;
+    if (!paused && ms > 0) this.elapsed = (this.elapsed + Math.min(100, ms)) % (24 * hourMs);
+    return (hours.dawn + this.elapsed / hourMs) % 24;
+  }
+}
+export const sun = new Sun();
+
+export function daylight(hour: number) {
+  const peak = (at: number, span: number) => smooth(1 - Math.abs(at - hour) / span);
+  return {
+    dawn: peak(6.5, 2.5), dusk: peak(17.75, 2.5),
+    night: smooth((Math.abs(hour - 12) - 4) / 4),
+    lamps: smooth((Math.abs(hour - 12) - 4.5) / 2.5),
+    side: Math.sin((hour - 12) * Math.PI / 12),
+  };
+}
+export type Light = ReturnType<typeof daylight>;
