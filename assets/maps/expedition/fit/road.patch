@@ -1,0 +1,100 @@
+diff --git a/src/ui/road/LongRoad.tsx b/src/ui/road/LongRoad.tsx
+index 5b8fa63..37f7f58 100644
+--- a/src/ui/road/LongRoad.tsx
++++ b/src/ui/road/LongRoad.tsx
+@@ -10,2 +10,3 @@ import { boots, emit, hold, stick } from '../world/link.ts';
+ import type { Zone } from '../../content/schema.ts';
++import '../../../assets/maps/expedition/fit/frame.css';
+ import { roadSuit, type Art } from './art.ts';
+@@ -35,6 +36,17 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
+     const look: Look = { face: '-side', flip: false, gone: 0, walking: false, pet, suit, still };
+-    const view = { width: 0, height: 0, dpr: Math.min(2, window.devicePixelRatio || 1) };
++    const view = { width: 0, height: 0, ceiling: 0, floor: 0, dpr: Math.min(2, window.devicePixelRatio || 1) };
+     let frame = 0, last = 0, step = 0, key = '', drawn = false, beat = 0, from = 0;
+-    const size = () => { view.width = el.clientWidth; view.height = el.clientHeight; el.width = Math.round(view.width * view.dpr); el.height = Math.round(view.height * view.dpr); drawn = false; };
+-    const watch = new ResizeObserver(size); watch.observe(el); size();
++    const hud = el.parentElement?.querySelector<HTMLElement>('.hud.long');
++    const party = el.parentElement?.querySelector<HTMLElement>('.party');
++    const size = () => {
++      view.width = el.clientWidth; view.height = el.clientHeight;
++      view.ceiling = hud ? hud.offsetTop + hud.offsetHeight : 130;
++      view.floor = party?.offsetTop ?? view.height - 285;
++      el.width = Math.round(view.width * view.dpr); el.height = Math.round(view.height * view.dpr); drawn = false;
++    };
++    const watch = new ResizeObserver(size);
++    watch.observe(el);
++    if (hud) watch.observe(hud);
++    if (party) watch.observe(party);
++    size();
+     const tick = (now: number) => {
+@@ -62,3 +74,3 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
+     return () => { cancelAnimationFrame(frame); watch.disconnect(); };
+-  }, [trek, art, hidden, pet, suit]);
++  }, [trek, art, hidden, pet, suit, free]);
+
+diff --git a/src/ui/road/paint.ts b/src/ui/road/paint.ts
+index 33c3d1e..eb8f879 100644
+--- a/src/ui/road/paint.ts
++++ b/src/ui/road/paint.ts
+@@ -6,3 +6,4 @@ import { mist } from '../../../assets/maps/expedition/mist.ts';
+ import { branches, roadY, WIDTH } from '../../../assets/maps/expedition/route.ts';
+-import { lens, objectScale, stops } from '../../../assets/maps/expedition/scale.ts';
++import { roadFrame } from '../../../assets/maps/expedition/fit/frame.ts';
++import { objectScale, stops } from '../../../assets/maps/expedition/scale.ts';
+ import { drawTerrain } from '../../../assets/maps/expedition/terrain.ts';
+@@ -26,8 +27,7 @@ function shade(g: Paint, x: number, y: number, r: number): void {
+ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; height: number; dpr: number }, look: Look, signs: readonly (Sign | undefined)[]): void {
+-  const { region: r, x, off } = t, zoom = lens(view.width, view.height), w = view.width / zoom, h = view.height / zoom, y = roadY(r, x) + off, places = kingdom.regions[r]!.stops;
+-  // 塔樓和書庫前稍稍抬高視線
+-  const tall = max(clamp((x - WIDTH + 430) / 320, 0, 1), r === 1 ? clamp((430 - abs(x - (WIDTH * 2) / 3)) / 320, 0, 1) : 0);
+-  // 短螢幕上為左下旅伴欄和斜坡留空間。
+-  const floor = max(view.height * .45, view.height - 345);
+-  const left = x - w * .5, top = y - min(floor / zoom, h * (.59 + .097 * tall));
++  const { region: r, x, off } = t, y = roadY(r, x) + off, places = kingdom.regions[r]!.stops;
++  const nearest = round(x * 3 / WIDTH), main = stops[r]![nearest]![0], tower = art[main]!;
++  const { zoom, feet, cap } = roadFrame(view, abs(x - nearest * WIDTH / 3), tower.height * objectScale(main, tower.height), off);
++  const w = view.width / zoom, h = view.height / zoom, left = x - w * .5, top = y - feet / zoom;
++  const titleY = top + (cap + 21) / zoom;
+   const stamp = (id: string, u: number, v: number, own = false): number => {
+@@ -41,3 +41,3 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+     g.save(); g.font = `bold 16px 'Kai Game', serif`; g.textAlign = 'center';
+-    const n = g.measureText(name).width * 0.5 + 17;
++    const n = min(view.width / 2 - 11, g.measureText(name).width * 0.5 + 17);
+     // 牌子留在畫面裡，不被邊緣切掉
+@@ -46,3 +46,3 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+     g.beginPath(); g.moveTo(-n - 7, 0); g.lineTo(-n, -15); g.lineTo(n, -15); g.lineTo(n + 7, 0); g.lineTo(n, 15); g.lineTo(-n, 15); g.closePath();
+-    g.fill(); g.stroke(); g.fillStyle = '#ffedc8'; g.fillText(name, 0, 5); g.restore();
++    g.fill(); g.stroke(); g.fillStyle = '#ffedc8'; g.fillText(name, 0, 5, 2 * n - 20); g.restore();
+   };
+@@ -65,2 +65,4 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+   drawTerrain(g, r, left, top, w, h, art, look.still);
++  // 風切高原第四條小路與驛站只差 43 單位。故事名牌優先，避免同一行疊兩塊牌子。
++  const forkTitle = branches(r).some((b, i) => signs[i] && abs(x - b.x) <= w * .5);
+   places.forEach((p, i) => {
+@@ -69,3 +71,3 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+     const v = roadY(r, u) - 76, above = v - station(i, u, v) - 20 / zoom;
+-    if (above >= top + 155 / zoom) label(p.name, u, above); else if (stationAt(x) === null) label(p.name, u, v + 132);
++    if (!forkTitle && abs(x - u) < w * .5 && abs(off) <= SHOULDER && (above >= titleY || stationAt(x) === null)) label(p.name, u, max(titleY, above));
+   });
+@@ -74,7 +76,7 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+     const mouth = roadY(r, p.x), side = sign(p.y - mouth), key = landmarkOf(r, i), s = signs[i], name = s && (s.done ? '✓ ' : '') + s.title;
+-    stamp('prop-signpost', p.x - 51, mouth + side * 45);
++    stamp('prop-signpost', p.x - 62, roadY(r, p.x - 62) + side * 68);
+     const tallest = stamp(key, p.x, p.y - 52, key === landmark(r, i));
+-    if (!name) return;
+-    if (atEnd(t, i)) label(name, p.x, max(top + 155 / zoom, p.y - tallest - 73));
+-    else if (abs(off) <= SHOULDER + 14) label((side === 1 ? '↓ ' : '↑ ') + name, p.x, mouth + side * 104);
++    if (!name || abs(x - p.x) > w * .5) return;
++    if (atEnd(t, i)) label(name, p.x, max(titleY, p.y - tallest - 52 - 22 / zoom));
++    else if (abs(off) <= SHOULDER + 14) label((side === 1 ? '↓ ' : '↑ ') + name, p.x, titleY);
+   });
+@@ -87,3 +89,3 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+   const extra = max(0,(shape?.mapScale ?? 1) - 1);
+-  const near = look.pet === 'juvenile' ? 40 + 19 * extra : 28, level = look.face === '-side', suit = art[look.suit + look.face] ? look.suit : 'sylvie';
++  const near = look.pet === 'juvenile' ? 44 + 33 * extra : 28, level = look.face === '-side', suit = art[look.suit + look.face] ? look.suit : 'sylvie';
+   /** 依序是孩子、幼龍、希爾薇：橫著走時一個接一個，走小路時幼龍和希爾薇在兩旁 */
+@@ -102,3 +104,3 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+   };
+-  const rest = () => { walker(suit, near + 35 + 20 * extra, 25); walker(look.pet, near, -24); };
++  const rest = () => { walker(suit, near + 41 + 33 * extra, 30); walker(look.pet, near, -30 - 27 * extra); };
+   if (look.face === '-back') { walker('player', 0, 0); rest(); } else { rest(); walker('player', 0, 0); }
