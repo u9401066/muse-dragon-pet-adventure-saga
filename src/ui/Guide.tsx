@@ -10,12 +10,14 @@ import { homeZone, itemById, sets, zones } from './content.ts';
 
 const percent = (n: number) => `+${Math.round(n * 100)}%`;
 
+/** 序章裡還沒遇見幼龍以前，不先洩漏 */
+export const aloneIn = ({ progress: { story } }: SaveData): boolean => { const first = story[homeZone.story]; return !!first && !first.ending && Object.keys(story).length === 1; };
+
 export function Companions({ save }: { save: SaveData }) {
   const { progress, dragon, sylvie } = save, p = perksOf(save.equipment, itemById, progress.lifted, sets), level = levelOf(dragon.xp);
   const powers = ([['劍技', p.slash, percent], ['龍息', p.breath, percent], ['受到的傷害', p.guard, (n: number) => `-${Math.round(n * 100)}%`], ['作答時間', p.time, percent], ['走路速度', p.pace, percent], ['開場星星', p.stars, String], ['每場可劃掉選項', p.hint, (n: number) => `${n} 次`]] as const).filter(([, n]) => n !== 0);
   const met = zones.filter((z) => progress.story[z.story]).map((z) => ({ z, who: [...new Set(objectsOf(z).filter((o) => o.kind === 'npc' && o.name !== '希爾薇').map((o) => o.name))] })).filter((m) => m.who.length > 0);
-  // 序章裡還沒遇見幼龍以前，不先洩漏
-  const first = progress.story[homeZone.story], alone = !!first && !first.ending && Object.keys(progress.story).length === 1;
+  const alone = aloneIn(save);
   const card = (code: string, name: string, lines: string[]) => { const art = portraitOf(code); return <article className="mate">{art && <img src={art} alt="" />}<div><p><b>{name}</b></p>{lines.map((l) => <p key={l}>{l}</p>)}</div></article>; };
   return <>
     {card('sylvie', '希爾薇', [`騎士 ${sylvie.level} 級`, '長劍與盾。她的等級隨著贏得的喚名戰提升，劍技會更有力。'])}
@@ -37,6 +39,6 @@ const PAGES: readonly [string, readonly string[]][] = [
   ['讀信和故事', ['有虛線的詞，點一下就看得到意思。', '回答問題時，可以翻回去再讀一次。', '答錯的題會寫進「寫錯的題」，下次答對就劃掉。']],
   ['照顧幼龍', ['打開龍巢，可以餵牠、陪牠玩、讓牠睡覺。', '牠吃飽了，龍息才有力氣。', '答對哪一種失名者的題，哪一種氣息就會變旺。', '龍巢裡的「進化圖鑑」，看得到牠能長成哪些樣子、還差什麼。']],
   ['裝備與詛咒', ['在行囊裡穿上裝備。商鋪、箱子和故事裡都找得到。', '有些東西被詛咒了，穿上就脫不下來。贏過一場只有難題的戰鬥，才能解開。']],
-  ['存檔', ['進度會自動存。右下的「手札」和「龍巢」隨時都能打開。', '想自己存一次，到龍巢的設定裡按「立即存檔」。']],
+  ['存檔', ['進度會自動存，不必特別做什麼。', '想自己存一次，或換另一本書，打開手札的「存檔」。', '左邊的小框是旅伴的狀態。點一下，看得到更多。']],
 ];
 export const Guide = () => <>{PAGES.map(([title, lines]) => <section key={title} className="grow"><h3>{title}</h3><ul>{lines.map((l) => <li key={l}>{l}</li>)}</ul></section>)}</>;

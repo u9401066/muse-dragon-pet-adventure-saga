@@ -22,12 +22,14 @@ import { Campfire } from './Campfire.tsx';
 import { BattlePanel } from './BattlePanel.tsx';
 import { content, curseFoe, foeById, hardQuestions, foes, homeZone, itemById, heardIn, journey, kingdom, places, quests, scriptOf, terrain, zoneNamed, zones } from './content.ts';
 import { Dictation } from './Dictation.tsx';
-import { Journal } from './Journal.tsx';
+import { Journal, type JournalTab } from './Journal.tsx';
 import { Evolve, Nest } from './Nest.tsx';
 import { Choices } from './Quiz.tsx';
 import { Settings } from './Settings.tsx';
 import { Shop } from './Shop.tsx';
 import { bankOf, needPacks, savePacks, zonePacks } from './packs.ts';
+import { aloneIn } from './Guide.tsx';
+import { Status } from './Status.tsx';
 import { Stick } from './Stick.tsx';
 import { openBackend, SLOTS } from './storage.ts';
 import { Bubble, Speech, StoryPanel } from './StoryPanel.tsx';
@@ -48,7 +50,7 @@ type Overlay =
   | { kind: 'camp'; fight: Fight; missed: Question[] }
   | { kind: 'survey'; q: SurveyQuestion; picked: number[]; place: string }
   | { kind: 'evolve'; from: DragonStage; to: DragonStage }
-  | { kind: 'shop'; id: string } | { kind: 'dictation'; script: string } | { kind: 'settings' } | { kind: 'bag' } | { kind: 'nest' } | { kind: 'book' } | { kind: 'map' };
+  | { kind: 'shop'; id: string } | { kind: 'dictation'; script: string } | { kind: 'settings' } | { kind: 'bag' } | { kind: 'nest' } | { kind: 'book'; tab?: JournalTab } | { kind: 'map' };
 
 const home = kingdom.center;
 /** 城門外的大道 */
@@ -306,6 +308,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           {where === 'zone' ? !early(zone) && <button type="button" onClick={goKingdom}>離開</button> : <button type="button" onClick={() => setOverlay({ kind: 'map' })}>地圖</button>}
         </nav>
       )}
+      {free && save && <Status save={save} alone={aloneIn(save)} onOpen={() => setOverlay({ kind: 'book', tab: 'party' })} />}
       <Stick hidden={!free} />
       <Arrive show={where === 'zone'} />
       {free && where === 'zone' && !guiding && near && (
@@ -373,7 +376,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         onEvolve={() => { const from = save.dragon.stage, { gains } = act({ type: 'evolve' }); if (gains.stage) setOverlay({ kind: 'evolve', from, to: gains.stage }); }}
         onSettings={() => setOverlay({ kind: 'settings' })} onClose={() => setOverlay(null)} />}
       {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else goKingdom(); }} />}
-      {o?.kind === 'book' && save && <Journal save={save} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script })} onClose={() => setOverlay(null)} />}
+      {o?.kind === 'book' && save && <Journal save={save} first={o.tab} keep={{ where: backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt, onSave: () => { marker.current(); return book.current!.saveNow(); }, onLeave: backToTitle }} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script })} onClose={() => setOverlay(null)} />}
       {o?.kind === 'map' && travel && (
         <section className="sheet map"><div className="scroll" ref={(el) => {
           // 打開時把自己放在畫面中央
