@@ -5,11 +5,11 @@
 <title>洛恩王國・五境行旅</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#1c2e28;color:#fff2cd;font:17px/1.55 "Noto Serif TC","Songti TC","PMingLiU",serif;user-select:none;overflow:hidden}
+body{margin:0;background:#392516;color:#fff2cd;font:17px/1.55 "Noto Serif TC","Songti TC","PMingLiU",serif;user-select:none;overflow:hidden}
 canvas, #veil{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #veil{pointer-events:none;box-shadow:inset 0 0 70px #28180e55;background:linear-gradient(#0e221e85,transparent 24%,transparent 72%,#171b15b0)}
 header,footer{position:fixed;left:50%;transform:translateX(-50%);width:min(94%,530px);text-align:center}
-header,button{background:linear-gradient(120deg,#274039f7,#142c29f7);border:1px solid #e1bc77;outline:1px solid #453825;border-radius:9px;box-shadow:0 3px 8px #1d140d60,inset 0 0 0 3px #17211c66,inset 0 0 0 4px #ebc88c49}
+header,button{background:radial-gradient(ellipse at top,#99502d55,transparent 70%),repeating-linear-gradient(145deg,#25110712 0 1px,transparent 1px 4px),linear-gradient(#743d27,#492211);border:1px solid #e1bc77;outline:1px solid #453825;border-radius:9px;box-shadow:0 3px 8px #1d140d60,inset 0 0 0 3px #17211c66,inset 0 0 0 4px #ebc88c49}
 header{top:max(12px,env(safe-area-inset-top));padding:7px 15px 11px}
 button{font:inherit;cursor:pointer;color:inherit;min-height:46px;padding:6px 14px;touch-action:manipulation}
 button:focus-visible{outline:3px solid #da842e}
@@ -20,10 +20,10 @@ button:disabled{opacity:.54;cursor:default}
 .gilt{color:#f4d595;font-variant-numeric:tabular-nums}
 .rail{position:relative;height:3px;margin:4px 6px 5px;background:#eff0d84d}
 #reached{height:100%;background:#ffc575}
-#where,.rail i{position:absolute;top:50%;width:9px;height:9px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid #efd29e;background:#324837}
+#where,.rail i{position:absolute;top:50%;width:9px;height:9px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid #efd29e;background:#54331a}
 #where{background:#fff8dc;box-shadow:0 0 9px orange;width:12px;height:12px}
 footer{bottom:max(16px,env(safe-area-inset-bottom))}
-#tip{font-size:15px;text-shadow:0 1px 3px #000,1px 0 4px #000;background:#16231edb;border-radius:20px;display:inline-block;padding:5px 14px;margin:0 0 12px}
+#tip{font-size:15px;text-shadow:0 1px 3px #000,1px 0 4px #000;background:#361e10ed;border-radius:20px;display:inline-block;padding:5px 14px;margin:0 0 12px}
 footer .row{gap:9px}
 footer .row button{display:flex;align-items:center;justify-content:center;padding:6px 9px;min-height:55px;flex:1;gap:5px;white-space:nowrap}
 footer img{object-fit:contain;width:28px;height:32px}
@@ -31,7 +31,7 @@ footer img{object-fit:contain;width:28px;height:32px}
 #action{background:linear-gradient(#fae0a8,#ddb266);color:#36270f;margin:0 auto 12px;min-width:180px}
 #action:not([hidden]){display:block}
 dialog{background:radial-gradient(ellipse at center,#fff6db,#e8d1a6);color:#3e2a19;width:min(92%,430px);border:4px double #705331;border-radius:10px;padding:20px;max-height:87dvh;box-shadow:0 12px 50px #10120c80}
-dialog::backdrop{background:#07191595}
+dialog::backdrop{background:#20130ba8}
 h2{margin:0;font-size:24px}
 dialog p{margin:12px 0}
 dialog button{color:#fff2d1;width:100%;text-align:left;margin-top:8px}
@@ -42,10 +42,20 @@ dialog button small{float:right;color:#ffe0a2}
 #feedback{font-weight:bold;color:#7a3118}
 @media(max-width:365px){body{font-size:15px}footer img{width:22px}footer .row{gap:6px}#zone{font-size:18px}#body .pair button{font-size:14px}}
 @media(max-height:520px){header{top:6px;padding:0 12px 6px}footer{bottom:5px;display:flex;justify-content:center;gap:9px;width:98%}footer .row button{min-height:46px}#tip{display:none}#action{min-width:0;margin:0}}
+#measure,.chart span{pointer-events:none;line-height:1.5;text-align:center;color:#fff4cf;font-size:13px;white-space:nowrap;text-shadow:0 1px 3px #26160b,0 0 2px #26160b}
+#measure{position:absolute;right:6px;top:calc(100% + 8px);background:#38210cb8;border-radius:3px}
+#measure:after,.chart span:after{content:"";display:block;height:5px;border:solid #ffedbf;border-width:0 2px 2px}
+.chart{margin:12px auto;position:relative;overflow:hidden;border:1px solid #754621;width:min(100%,32dvh);aspect-ratio:1}
+.chart img,.chart i,.chart span{position:absolute}
+.chart i{transform:translate(-50%,-50%);border-radius:50%;width:14%;height:14%;border:2px solid #fff8e2;box-shadow:0 0 0 1px #492211,inset 0 0 0 1px #492211}
+.chart .reached{border-color:#ffbe41;box-shadow:0 0 0 1px #681c0a,inset 0 0 0 1px #681c0a,0 0 9px #ffe65e}
+.chart span{background:#2c170adc;bottom:6px;left:8px}
+@media(max-height:520px){#measure{top:6px;right:-58px}.chart{width:min(100%,200px)}}
+@media(max-height:520px) and (max-width:690px){#measure{right:0;top:calc(100% + 5px)}}
 </style>
 <canvas aria-label="拖曳行走，亦可用方向鍵"></canvas><div id="veil"></div>
 <header><div class="row"><button id="zone"></button><span id="toward"></span><span id="clock" class="gilt"></span></div>
-<div class="rail"><div id="reached"></div><i style="left:0"></i><i style="left:33.33%"></i><i style="left:66.67%"></i><i style="left:100%"></i><div id="where"></div></div></header>
+<div class="rail"><div id="reached"></div><i style="left:0"></i><i style="left:33.33%"></i><i style="left:66.67%"></i><i style="left:100%"></i><div id="where"></div></div><div id="measure">2 公尺</div></header>
 <footer><div id="tip">正在展開地圖…</div><button id="action" hidden></button>
 <div class="row"><button id="rides"><img alt="" id="inn">驛站</button><button id="go">沿路走</button><button id="notes"><img alt="" id="pen"><span id="count">手札</span></button></div></footer>
 <dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" aria-label="關閉">×</button></div><div id="body"></div></dialog>

@@ -1492,3 +1492,9 @@
 | `map/atlas/crossroads-inn.webp` | 山海手札，crossroads-inn | 720×960 WebP | 270222 | `6a7c53c9068f2b737bc619d9243a8ffb531d9719f159cea39a1b6e9928e90c7c` | ImageGen 原創、ImageMagick 製版。臺灣題材寫實水彩，由上而下為a11 讓路日、a05 捲甲獸。 |
 | `map/atlas/sealed-library.webp` | 山海手札，sealed-library | 720×480 WebP | 121566 | `ecc97e3e7d8002f834058d7d5956d540a0d7ce22c8022e4d4854054a56572884` | ImageGen 原創、ImageMagick 製版。臺灣題材寫實水彩，由上而下為a14 霧王雉。 |
 | `map/prop-road-anvil.webp` | 七地路砧 | 132×132 WebP | 5844 | `d99b02554de1a7d57b5d4c242499f65827872dd8128263ca2e816afc00696e5e` | ImageGen 原創、ImageMagick 製版。磨亮的鐵砧架在綁繩木座上，側邊掛一把共用短鎚。 |
+| `ref/expedition/mine.webp` | 五境行旅近景，七井礦場坑口 | 550×500 WebP | 122342 | `3fd01a19cbb4875cdf4271528f6f4e03793f86d78f42a442b921560c262e5f0f` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
+| `ref/expedition/tower-book.webp` | 五境行旅近景，書塔 | 488×500 WebP | 144018 | `58e6e334e7f4a5e91b07b2248baa868188aa3fc1a518c5d0309445c4f2d7349f` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
+| `ref/expedition/tower-road.webp` | 五境行旅近景，路塔 | 324×520 WebP | 79260 | `6a552652876677c2c2254d5a816105c4b32d46d09c5f90fce9f93236be1546af` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
+| `ref/expedition/tower-scale.webp` | 五境行旅近景，衡塔 | 320×500 WebP | 75956 | `564d6bafbe54bef4e454f36acfe15f820d8456549669bdcf0e7c99c1a6742fab` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
+| `ref/expedition/tower-star.webp` | 五境行旅近景，星塔 | 350×502 WebP | 76400 | `4dff072977ac9bcf558881a44e4e93d2ba18698bee9db6dbbd0f1ba7c80025e6` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
+| `ref/expedition/tower-tide.webp` | 五境行旅近景，潮塔 | 296×522 WebP | 61480 | `16bc9323f4234d2173a1d3cf306cec440fc4f0bc5e838ce8dd525becece5c92e` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
