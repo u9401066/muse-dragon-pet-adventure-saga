@@ -1,0 +1,100 @@
+diff --git a/src/content/maps/everlight.json b/src/content/maps/everlight.json
+index 04ff2d3..fadcf73 100644
+--- a/src/content/maps/everlight.json
++++ b/src/content/maps/everlight.json
+@@ -64,7 +64,7 @@
+     {
+       "id": "school",
+       "kind": "building",
+-      "sprite": "house",
++      "sprite": "school",
+       "name": "學徒庭",
+       "at": [
+         2,
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index b4eeec0..de1ce9f 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -86,7 +86,10 @@ export class ZoneScene extends Phaser.Scene {
+     this.cameras.main.setZoom(dpr).setBackgroundColor(room ? '#17110c' : '#6f7a45');
+
+     const lights: Lights = { windows: [], fires: [], chimneys: [] };
+-    const ground = this.add.image(0, 0, props.make(`${data.zone.id}-${room ?? 'ground'}`, () => (room ? drawRoom(map, 2, props.tile) : drawGround(map, map.rows.length + SOUTH, 2, props.tile)))).setOrigin(0).setScale(0.5).setDepth(-10);
++    // 只延伸塔後方的山壁，保留所有事件與碰撞座標。
++    const north = this.northRows;
++    const floor = north ? { ...map, rows: [...Array<string>(north).fill(map.rows[0]!), ...map.rows] } : map;
++    const ground = this.add.image(0, -north * TILE, props.make(`${data.zone.id}-${room ?? 'ground'}`, () => (room ? drawRoom(map, 2, props.tile) : drawGround(floor, floor.rows.length + SOUTH, 2, props.tile)))).setOrigin(0).setScale(0.5).setDepth(-10);
+     if (!room) { this.tinted.push(ground); this.wilds(); this.light(data.zone.lamp, lights); }
+     for (const o of map.objects) this.place(o, lights);
+
+@@ -103,7 +106,7 @@ export class ZoneScene extends Phaser.Scene {
+     }
+     this.air = new Air(this, data.still, data.restored, !!room, lights, this.gates, W, H);
+     this.frame(W, H, !!room);
+-    this.cameras.main.startFollow(this.party, true, 0.14, 0.14);
++    this.cameras.main.startFollow(this.party, true, 0.14, 0.14, 0, north * 20);
+     this.cameras.main.centerOn(at[0], at[1]);
+     if (!data.still && (room || data.back) && !data.quiet) this.cameras.main.fadeIn(260, 18, 11, 6);
+     const resize = () => this.frame(W, H, !!room);
+@@ -127,10 +130,16 @@ export class ZoneScene extends Phaser.Scene {
+     else if (room) emit('arrive', { name: map.name, line: '' });
+   }
+
++  private get northRows(): number { return !this.d.room && this.d.zone.id === 'everlight' ? 2 : 0; }
++
+   /** 鏡頭範圍：讓房間落在提示列與操作鈕之間 */
+   private frame(W: number, H: number, indoors: boolean): void {
+     const cam = this.cameras.main, w = this.scale.width / this.d.dpr, h = this.scale.height / this.d.dpr;
+-    if (!indoors) { cam.setBounds(0, 0, W, H + SOUTH * TILE); return; }
++    if (!indoors) {
++      const north = this.northRows * TILE;
++      cam.setBounds(0, -north, W, H + SOUTH * TILE + north);
++      return;
++    }
+     const gap = Math.max(0, h - HUD_TOP - HUD_BOTTOM - H) / 2, side = Math.max(0, w - W) / 2;
+     cam.setBounds(-side, -HUD_TOP - gap, W + side * 2, H + HUD_TOP + HUD_BOTTOM + gap * 2);
+   }
+diff --git a/src/ui/world/props.ts b/src/ui/world/props.ts
+index f77fa11..81b46ad 100644
+--- a/src/ui/world/props.ts
++++ b/src/ui/world/props.ts
+@@ -8,6 +8,9 @@ import groundDirt from '../../../assets/map/ground-dirt.webp';
+ import groundCobble from '../../../assets/map/ground-cobble.webp';
+ import groundStone from '../../../assets/map/ground-stone.webp';
+ import groundPlank from '../../../assets/map/ground-plank.webp';
++import tower from '../../../assets/map/prop-tower.webp';
++import bell from '../../../assets/map/prop-bell.webp';
++import school from '../../../assets/map/bldg-school.webp';
+ import houseB from '../../../assets/map/house-b.webp';
+ import houseC from '../../../assets/map/house-c.webp';
+ import inn from '../../../assets/map/inn.webp';
+@@ -79,6 +82,7 @@ const person = (url: string): Sheet => ({ url, foot: PERSON_FOOT });
+ const HOUSE_1 = { url: houseC, foot: 0.963 }, HOUSE_2 = { url: houseB, foot: 0.963 };
+ export const SHEETS: Partial<Record<string, Sheet>> = {
+   'ground-grass': { url: groundGrass }, 'ground-dirt': { url: groundDirt }, 'ground-cobble': { url: groundCobble }, 'ground-flag': { url: groundStone }, 'ground-plank': { url: groundPlank },
++  tower: { url: tower, fire: [0, 190, 55] }, bell: { url: bell }, school: { url: school },
+   'house-1': HOUSE_1, 'house-1-lit': { ...HOUSE_1, windows: [[-39, 39], [40, 39], [1, 95]], chimney: [-42, 150] },
+   'house-2': HOUSE_2, 'house-2-lit': { ...HOUSE_2, windows: [[-38, 40], [39, 41], [0, 89]], chimney: [39, 150] },
+   inn: { url: inn, foot: 0.966, windows: [[-30, 38], [43, 38], [-20, 95], [35, 95]], chimney: [-38, 164] },
+@@ -117,6 +121,7 @@ const DRAWN: Record<string, Drawn> = {
+   hearth: { make: INDOORS.hearth!, fire: [0, 26, 190] }, candles: { make: INDOORS.candles!, fire: [0, 58, 130] },
+   'table-bread': { make: INDOORS['table-bread']!, fire: [-39, 48, 90] },
+ };
++DRAWN.school = DRAWN['house-1-lit']!;
+ for (const [k, make] of Object.entries(INDOORS)) DRAWN[k] ??= { make };
+ for (const [k, make] of Object.entries(OUTDOORS)) DRAWN[k] = { make };
+ for (const k of PROPS) DRAWN[k] = { make: () => drawProp(k) };
+@@ -131,10 +136,11 @@ const base = (key: string): string => key.replace(/-(side|back|open|lit)$/, '');
+ /** 隊伍走到哪都要用的圖，一開場就載入 */
+ const PARTY = ['player', 'sylvie', 'dragon', 'juvenile'];
+ export const partySheets = (): string[] => Object.keys(SHEETS).filter((k) => PARTY.includes(base(k)));
+-/** 進這個地區要用的圖：地面、樹石、房屋共用；人物只載入會出場的 */
++const LOCAL_PROPS = new Set(['tower', 'bell', 'school']);
++/** 人物和地區專用立牌只載入當地會出場的 */
+ export function zoneSheets(sprites: readonly string[]): string[] {
+   const here = new Set(sprites.map(base));
+-  return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && (s.foot !== PERSON_FOOT || here.has(base(k))) ? [k] : []));
++  return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && (here.has(base(k)) || (s.foot !== PERSON_FOOT && !LOCAL_PROPS.has(k))) ? [k] : []));
+ }
+
+ export const DRAWN_NAMES: readonly string[] = [...new Set([...Object.keys(DRAWN), ...Object.keys(SHEETS)])];
