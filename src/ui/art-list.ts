@@ -890,16 +890,26 @@ import scene325 from '../../assets/scenes/w3-red-rope-in-fog--b06.webp';
 import scene326 from '../../assets/scenes/w3-red-rope-in-fog--b14.webp';
 import scene327 from '../../assets/scenes/w3-uphill-water--b03.webp';
 import scene328 from '../../assets/scenes/w3-uphill-water--e02.webp';
-import scene329 from '../../assets/scenes/w5-both-shorter--a02.webp';
-import scene330 from '../../assets/scenes/w5-both-shorter--f03.webp';
-import scene331 from '../../assets/scenes/w5-empty-fold--a01.webp';
-import scene332 from '../../assets/scenes/w5-empty-fold--f05.webp';
-import scene333 from '../../assets/scenes/w5-shells-on-the-ridge--b06.webp';
-import scene334 from '../../assets/scenes/w5-shells-on-the-ridge--h01.webp';
-import scene335 from '../../assets/scenes/w5-three-names-one-peak--a03.webp';
-import scene336 from '../../assets/scenes/w5-three-names-one-peak--f02.webp';
-import scene337 from '../../assets/scenes/w5-tracks-going-in--a02.webp';
-import scene338 from '../../assets/scenes/w5-tracks-going-in--d03.webp';
+import scene329 from '../../assets/scenes/w5-before-the-bell--b08.webp';
+import scene330 from '../../assets/scenes/w5-before-the-bell--e02.webp';
+import scene331 from '../../assets/scenes/w5-both-shorter--a02.webp';
+import scene332 from '../../assets/scenes/w5-both-shorter--f03.webp';
+import scene333 from '../../assets/scenes/w5-counting-in-the-fog--a03.webp';
+import scene334 from '../../assets/scenes/w5-counting-in-the-fog--d05.webp';
+import scene335 from '../../assets/scenes/w5-empty-fold--a01.webp';
+import scene336 from '../../assets/scenes/w5-empty-fold--f05.webp';
+import scene337 from '../../assets/scenes/w5-heart-shaped-wall--a02.webp';
+import scene338 from '../../assets/scenes/w5-heart-shaped-wall--d02.webp';
+import scene339 from '../../assets/scenes/w5-lamp-owed--a01.webp';
+import scene340 from '../../assets/scenes/w5-lamp-owed--e04.webp';
+import scene341 from '../../assets/scenes/w5-measuring-the-queen--b02.webp';
+import scene342 from '../../assets/scenes/w5-measuring-the-queen--e01.webp';
+import scene343 from '../../assets/scenes/w5-shells-on-the-ridge--b06.webp';
+import scene344 from '../../assets/scenes/w5-shells-on-the-ridge--h01.webp';
+import scene345 from '../../assets/scenes/w5-three-names-one-peak--a03.webp';
+import scene346 from '../../assets/scenes/w5-three-names-one-peak--f02.webp';
+import scene347 from '../../assets/scenes/w5-tracks-going-in--a02.webp';
+import scene348 from '../../assets/scenes/w5-tracks-going-in--d03.webp';
 import npc0 from '../../assets/map/npc-aaron-back.webp';
 import npc1 from '../../assets/map/npc-aaron-side.webp';
 import npc2 from '../../assets/map/npc-aaron.webp';
@@ -2345,16 +2355,26 @@ export const SCENE: Readonly<Record<string, string>> = {
   'w3-red-rope-in-fog--b14': scene326,
   'w3-uphill-water--b03': scene327,
   'w3-uphill-water--e02': scene328,
-  'w5-both-shorter--a02': scene329,
-  'w5-both-shorter--f03': scene330,
-  'w5-empty-fold--a01': scene331,
-  'w5-empty-fold--f05': scene332,
-  'w5-shells-on-the-ridge--b06': scene333,
-  'w5-shells-on-the-ridge--h01': scene334,
-  'w5-three-names-one-peak--a03': scene335,
-  'w5-three-names-one-peak--f02': scene336,
-  'w5-tracks-going-in--a02': scene337,
-  'w5-tracks-going-in--d03': scene338,
+  'w5-before-the-bell--b08': scene329,
+  'w5-before-the-bell--e02': scene330,
+  'w5-both-shorter--a02': scene331,
+  'w5-both-shorter--f03': scene332,
+  'w5-counting-in-the-fog--a03': scene333,
+  'w5-counting-in-the-fog--d05': scene334,
+  'w5-empty-fold--a01': scene335,
+  'w5-empty-fold--f05': scene336,
+  'w5-heart-shaped-wall--a02': scene337,
+  'w5-heart-shaped-wall--d02': scene338,
+  'w5-lamp-owed--a01': scene339,
+  'w5-lamp-owed--e04': scene340,
+  'w5-measuring-the-queen--b02': scene341,
+  'w5-measuring-the-queen--e01': scene342,
+  'w5-shells-on-the-ridge--b06': scene343,
+  'w5-shells-on-the-ridge--h01': scene344,
+  'w5-three-names-one-peak--a03': scene345,
+  'w5-three-names-one-peak--f02': scene346,
+  'w5-tracks-going-in--a02': scene347,
+  'w5-tracks-going-in--d03': scene348,
 };
 export const NPC: Readonly<Record<string, string>> = {
   'aaron-back': npc0,
