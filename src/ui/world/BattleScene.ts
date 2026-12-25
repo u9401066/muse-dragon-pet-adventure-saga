@@ -27,6 +27,7 @@ export class BattleScene extends Phaser.Scene {
   private layers = new Map<string, Phaser.GameObjects.Image>();
   private wearing = new Map<string, Worn>();
   private poseTimers = new Map<Actor, Phaser.Time.TimerEvent>();
+  private shadows = new Map<Actor, Phaser.GameObjects.Ellipse>();
   private movement = new Map<Actor, Phaser.Tweens.Tween>();
   private generation = 0;
   constructor() { super('battle'); }
@@ -35,6 +36,7 @@ export class BattleScene extends Phaser.Scene {
     this.generation++;
     this.layers.clear();
     this.movement.clear();
+    this.shadows.clear();
     this.wearing.clear();
     this.poseTimers.clear();
     this.d = data; this.ward = null; this.aura = null;
@@ -50,7 +52,7 @@ export class BattleScene extends Phaser.Scene {
     const kind = dragonActor(data.stage);
     this.dragon = small ? this.hero(kind, W * .414, H * .975) : this.hero(kind, W * .31, H * .83);
     for (const [a, r] of [[this.sylvie, HEIGHT.sylvie * .24], [this.dragon, small ? 0.3 : 0.6], [this.foe, data.foe.height * 0.42]] as const)
-      this.add.ellipse(a.x, a === this.foe ? floor : a.y, r * 2 * this.m, r * 0.36 * this.m, 0x2a1a0c, 0.3).setDepth(1);
+      this.shadows.set(a, this.add.ellipse(a.x, a === this.foe ? floor : a.y, r * 2 * this.m, r * 0.36 * this.m, 0x2a1a0c, 0.3).setDepth(1));
     this.foe.img.setDepth(2); this.sylvie.img.setDepth(3); this.dragon.img.setDepth(small ? 4 : 1.8);
     for (const [a, ms] of [[this.sylvie, 1500], [this.dragon, 1050], [this.foe, 1700]] as const) this.breathe(a, ms);
     if (data.foe.lift && !data.still) this.tweens.add({ targets: this.foe.img, y: this.foe.y - 9, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
@@ -76,6 +78,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** 裝備和身體共用腳底原點。每次換姿勢、移動或呼吸，都從當下的角色座標換算。 */
   update(): void {
+    for (const [actor, shadow] of this.shadows) shadow.x = actor.img.x;
     for (const [id, layer] of this.layers) {
       const item = this.wearing.get(id);
       if (!item) continue;
@@ -144,19 +147,48 @@ export class BattleScene extends Phaser.Scene {
       this.poseTimers.delete(a);
     }));
   }
-  private mid(a: Actor): number { return a.y - a.tall * 0.52; }
+  private mid(a: Actor): number { return a.img.y - a.tall * 0.52; }
 
   private dash(a: Actor, dx: number, hold = 90): void {
     if (this.d.still) return;
     this.movement.get(a)?.stop();
     this.movement.set(a, this.tweens.add({ targets: a.img, x: a.x + dx, duration: 150, hold, yoyo: true, ease: 'Cubic.out', onComplete: () => a.img.setX(a.x) }));
   }
-  private hurt(a: Actor, away: number): void {
+  /** 只把受擊者留在接觸點幾幀。下一刀會接管前一刀的位移，不暫停場景或作答計時。 */
+  private hurt(a: Actor, away: number, stop: number, distance: number): void {
     if (this.d.still) return;
-    this.tweens.add({ targets: a.img, angle: away * 6, x: a.x + away * 14, duration: 90, yoyo: true, ease: 'Quad.out', onComplete: () => a.img.setAngle(0).setX(a.x) });
     this.movement.get(a)?.stop();
-    a.img.setTintMode(Phaser.TintModes.FILL).setTint(0xfff6dc);
-    this.time.delayedCall(80, () => a.img.clearTint().setTintMode(Phaser.TintModes.MULTIPLY));
+    const img = a.img;
+    img.setTintMode(Phaser.TintModes.FILL).setTint(0xfff6dc);
+    this.time.delayedCall(stop, () => img.clearTint().setTintMode(Phaser.TintModes.MULTIPLY));
+    const travel = { t: 0 }, start = img.x, angle = img.angle;
+    const peak = a.x + away * this.m * distance;
+    this.movement.set(a, this.tweens.add({
+      targets: travel, t: 1, delay: stop, duration: distance > .2 ? 240 : 148,
+      onUpdate: () => {
+        const back = travel.t > .32;
+        const t = back ? (travel.t - .32) / .68 : travel.t / .32;
+        const force = back ? (1 - t) ** 2 : 1 - (1 - t) ** 3;
+        img.setX((back ? a.x : start) * (1 - force) + peak * force);
+        img.setAngle((back ? 0 : angle) * (1 - force) + away * distance * 30 * force);
+      },
+      onComplete: () => img.setX(a.x).setAngle(0),
+    }));
+  }
+  /** 接觸點的金色飛屑。只畫一個物件，守護時向對手彈回。 */
+  private sparks(x: number, y: number, direction: number, color: number, weight = 1): void {
+    if (this.d.still) return;
+    const g = this.add.graphics({ x, y }).setDepth(7);
+    const size = this.m * weight;
+    for (let i = 0; i < 11; i++) {
+      const a = i * 2.4, dx = Math.cos(a), dy = Math.sin(a);
+      const r = size * (.24 + .09 * (i % 4)), w = size * .025;
+      g.fillStyle(i % 2 ? color : 0xfff8d5, .96)
+        .fillTriangle(-dy * w, dx * w, dy * w, -dx * w, dx * r, dy * r);
+    }
+    g.setScale(.42);
+    this.tweens.add({ targets: g, x: x + direction * size * .26, scale: 1.25,
+      alpha: 0, duration: 240, ease: 'Quad.out', onComplete: () => g.destroy() });
   }
   private burst(x: number, y: number, color: number, n: number, far = 95): void {
     if (this.d.still) return;
@@ -172,23 +204,43 @@ export class BattleScene extends Phaser.Scene {
     this.tweens.add({ targets: t, y: y - 38, duration: 950, ease: 'Quad.out' });
     this.tweens.add({ targets: t, alpha: 0, delay: 600, duration: 350, onComplete: () => t.destroy() });
   }
-  private blade(size: number): void {
+  /** 弧光穿過接觸點，正反手交錯。劍尖與劍尾收細，亮芯只停留幾幀。 */
+  private blade(angle: number, weight = 1): void {
     if (this.d.still) return;
-    const g = this.add.graphics({ x: this.foe.x, y: this.mid(this.foe) }).setDepth(7);
-    g.lineStyle(size / 6, 0x8f2d1b, 0.95).beginPath().arc(0, 0, size, -2.3, 0.5).strokePath();
-    g.lineStyle(size / 18, 0xfff3d0, 1).beginPath().arc(0, 0, size, -2.1, 0.3).strokePath();
-    this.tweens.add({ targets: g, alpha: 0, scale: 1.3, angle: 40, duration: 380, onComplete: () => g.destroy() });
+    const key = 'battle-blade';
+    if (!this.textures.exists(key)) this.textures.addCanvas(key, canvas(180, 72, 2, ({ g }) => {
+      g.shadowBlur = 8; g.shadowColor = '#ff9322';
+      g.fillStyle = '#c34f19';
+      g.fill(new Path2D('M4 53 Q93 4 176 46 Q97 27 4 53'));
+      g.fillStyle = '#ffd272';
+      g.fill(new Path2D('M7 51 Q100 7 174 46 Q88 21 7 51 M36 56 Q90 32 136 44 Q93 37 36 56'));
+      g.fillStyle = '#fff9db';
+      g.fill(new Path2D('M5 52 Q94 12 176 46 Q96 19 5 52'));
+    }));
+    const x = this.foe.img.x, y = this.mid(this.foe);
+    const g = this.add.image(x, y, key).setDepth(7).setAngle(angle);
+    const scale = this.m * 2 * weight / g.width;
+    g.setScale(scale * .72, scale);
+    this.tweens.add({ targets: g, scaleX: scale, duration: 58, ease: 'Cubic.out' });
+    this.tweens.add({ targets: g, alpha: 0, scaleY: 0, delay: 58, duration: 130, onComplete: () => g.destroy() });
+    this.sparks(x, y, 1, 0xffb541, weight);
   }
 
-  slash(damage: number): void {
+  /** 劍尖在前方約一公尺。小型對手站得遠，希爾薇要多踏半步。 */
+  private swordStep(): number {
+    const reach = this.m + Math.min(this.foe.img.displayWidth * .28, .52 * this.m);
+    return Phaser.Math.Clamp(this.foe.x - this.sylvie.x - reach, .16 * this.w, .29 * this.w);
+  }
+
+  slash(damage: number, onHit: () => void): void {
     if (!this.d.still) this.pose(this.sylvie, 'windup', 120, 'idle');
     this.time.delayedCall(this.d.still ? 0 : 110, () => {
       this.pose(this.sylvie, 'attack', 305, 'idle');
-      this.dash(this.sylvie, this.w * .18, 40);
+      this.dash(this.sylvie, this.swordStep(), 52);
     });
     this.time.delayedCall(this.d.still ? 0 : 235, () => {
-      this.blade(this.m * 0.55); this.hurt(this.foe, 1);
-      this.burst(this.foe.x, this.mid(this.foe), 0xfaf3de, 14);
+      onHit();
+      this.blade(34); this.hurt(this.foe, 1, 48, .15);
       this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), '#8f2d1b');
     });
   }
@@ -282,15 +334,22 @@ export class BattleScene extends Phaser.Scene {
       }
     });
   }
-  breath(damage: number): void {
+  breath(damage: number, onHit: () => void): void {
     this.pose(this.dragon, 'breath', 760, 'idle');
     this.dash(this.dragon, 10, 420);
     this.exhale();
-    this.time.delayedCall(380, () => { this.hurt(this.foe, 1); this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), BREATH[breathOf(this.d.foe.kind)].color, 38); });
+    this.time.delayedCall(this.d.still ? 0 : 380, () => {
+      onHit();
+      const air = BREATH[breathOf(this.d.foe.kind)];
+      this.sparks(this.foe.x, this.mid(this.foe), 1, Phaser.Display.Color.HexStringToColor(air.glow[2]).color, 1.15);
+      this.hurt(this.foe, 1, 60, .22);
+      this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), air.color, 38);
+    });
   }
   /** 緋紅龍息斬：變暗、屬性吐息、三連斬 */
-  combo(damage: number): void {
+  combo(damage: number, onHit: () => void): void {
     if (this.d.still) {
+      onHit();
       this.pose(this.dragon, 'breath', 600, 'idle');
       this.pose(this.sylvie, 'attack', 600, 'idle');
       this.label(this.w / 2, this.h * .56, '緋紅龍息斬 ' + damage, '#8f2d1b', 28);
@@ -300,12 +359,18 @@ export class BattleScene extends Phaser.Scene {
     this.label(this.w / 2, this.h * 0.42, '緋紅龍息斬', '#8f2d1b', 34);
     this.pose(this.dragon, 'breath', 1000, 'idle'); this.pose(this.sylvie, 'windup', 520, 'idle');
     this.exhale(true);
-    this.time.delayedCall(420, () => this.dash(this.sylvie, this.w * .21, 420));
-    for (let i = 0; i < 3; i++) this.time.delayedCall(560 + i * 150, () => {
+    this.time.delayedCall(420, () => this.dash(this.sylvie, this.swordStep(), 420));
+    [36, -42, 17].forEach((angle, i) => this.time.delayedCall(560 + i * 150, () => {
+      const finish = i === 2;
       this.pose(this.sylvie, i === 1 ? 'guard' : 'attack', 320, 'idle');
-      this.blade(this.m * (0.5 + i * 0.16)); this.hurt(this.foe, 1); this.burst(this.foe.x, this.mid(this.foe), i % 2 ? 0xf0b040 : 0xd9622b, 16, 130);
-    });
-    this.time.delayedCall(900, () => { if (!this.d.still) this.cameras.main.shake(200, 0.008); this.label(this.foe.x, this.mid(this.foe) - 30, String(damage), '#8f2d1b', 46); });
+      this.blade(angle, finish ? 1.38 : .86);
+      this.hurt(this.foe, 1, finish ? 82 : 32, finish ? .28 : .12);
+      if (finish) {
+        onHit();
+        this.cameras.main.shake(155, .007);
+        this.label(this.foe.x, this.mid(this.foe) - 30, String(damage), '#8f2d1b', 46);
+      }
+    }));
     this.tweens.add({ targets: dim, alpha: 0, delay: 1000, duration: 350, onComplete: () => dim.destroy() });
   }
   /** 護盾掛在隊伍前方，直到擋下一次行動 */
@@ -318,10 +383,11 @@ export class BattleScene extends Phaser.Scene {
     this.ward = g;
     if (!this.d.still) this.tweens.add({ targets: g, scale: { from: 0.5, to: 1 }, alpha: { from: 0, to: 1 }, duration: 260, ease: 'Back.out' });
   }
+  private shieldEdge(): number { return this.w * .27 + this.m * .75; }
   /** 大招和原本的 140ms 命中點同步，擋下時停在護盾上。 */
   private heavyEffect(blocked: boolean): void {
     if (this.d.still) return;
-    const id = this.d.foe.id, x = this.w * (blocked ? .42 : .255), y = this.mid(this.sylvie);
+    const id = this.d.foe.id, x = blocked ? this.shieldEdge() : this.sylvie.x, y = this.mid(this.sylvie);
     const m = this.m, start = this.foe.x - .2 * m;
     if (id === 'net-crab') {
       const net = this.add.graphics({ x: start, y: this.mid(this.foe) }).setDepth(6);
@@ -417,22 +483,29 @@ export class BattleScene extends Phaser.Scene {
     }
   }
   /** 對手行動。與出劍同回合時稍後才動，讓孩子看清先後 */
-  strike(damage: number, blocked: boolean, heavy: boolean, delay = 0): void {
+  strike(damage: number, blocked: boolean, heavy: boolean, onHit: () => void, delay = 0): void {
     this.time.delayedCall(delay, () => {
       this.stance('attack');
       if (heavy) this.heavyEffect(blocked);
-      if (this.d.foe.id !== 'half-thunderbird') this.dash(this.foe, -this.w * (heavy ? 0.285 : 0.21));
+      if (this.d.foe.id !== 'half-thunderbird') this.dash(this.foe, -this.w * (blocked ? .15 : heavy ? .285 : .21));
       this.time.delayedCall(this.d.still ? 0 : 140, () => {
-        if (!this.d.still) this.cameras.main.shake(heavy ? 240 : 130, heavy ? 0.012 : 0.005);
+        onHit();
         if (blocked) {
           this.pose(this.sylvie, 'guard', 500, 'idle');
-          this.burst(this.w * 0.42, this.mid(this.sylvie), 0xf3d98a, 22);
+          this.sparks(this.shieldEdge(), this.mid(this.sylvie), 1, 0xffc348, 1.25);
           this.label(this.w * 0.27, this.mid(this.sylvie) - 40, '擋下了', '#8a6310', 30);
-          this.ward?.destroy(); this.ward = null;
+          const shield = this.ward;
+          this.ward = null;
+          if (shield && !this.d.still) {
+            this.tweens.add({ targets: shield, alpha: 0, scaleX: .90, duration: 155, onComplete: () => shield.destroy() });
+          } else shield?.destroy();
           return;
         }
         this.pose(this.sylvie, 'hurt', 480, 'idle'); this.pose(this.dragon, 'hurt', 480, 'idle');
-        this.hurt(this.sylvie, -1); this.hurt(this.dragon, -1);
+        if (!this.d.still && heavy) this.cameras.main.shake(145, .006);
+        this.sparks(this.sylvie.x, this.mid(this.sylvie), -1, 0xd68338, heavy ? 1.25 : .85);
+        this.hurt(this.sylvie, -1, heavy ? 65 : 40, heavy ? .20 : .13);
+        this.hurt(this.dragon, -1, heavy ? 65 : 40, heavy ? .16 : .10);
         this.label(this.sylvie.x, this.mid(this.sylvie) - 30, String(damage), '#3a2817', heavy ? 42 : 32);
       });
     });
