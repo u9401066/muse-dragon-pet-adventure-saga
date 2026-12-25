@@ -31,7 +31,8 @@ export function stats(): string {
   const wanted = new Set([...readFileSync(`${root}/docs/scene-list.md`, 'utf-8').matchAll(/^\| `((?:ch|q|m|w|s\d-)[a-z0-9-]+--[a-z0-9]+)`/gm)].map((m) => m[1]!)), drawn = [...wanted].filter((k) => existsSync(`${root}/assets/scenes/${k}.webp`)).length;
   const count = (dir: string) => readdirSync(`${root}/${dir}`).filter((f) => f.endsWith('.webp')).length;
   const marks = sum(load('src/content/traces').map((t) => t.traces.length)) + sum(load('src/content/maps').map((t) => t.traces?.length ?? 0));
-  const items = JSON.parse(readFileSync(`${root}/src/content/items.json`, 'utf-8')).items.length + sum(load('src/content/goods').map((g) => (g.items ?? g.goods ?? []).length)), gear = JSON.parse(readFileSync(`${root}/src/content/gear.json`, 'utf-8')).items.length;
+  const wares = [...['items', 'gear'].map((f) => JSON.parse(readFileSync(`${root}/src/content/${f}.json`, 'utf-8')) as { items: { kind: string }[] }), ...(load('src/content/goods') as unknown as { items: { kind: string }[] }[])].flatMap((g) => g.items);
+  const gear = wares.filter((i) => i.kind === 'gear').length, items = wares.length - gear;
   const foes = JSON.parse(readFileSync(`${root}/src/content/foes.json`, 'utf-8')).foes.length, cur = kinds(scripts);
   const total = [...GRADES].map(([g]) => sum(SUBJECTS.map(([s]) => bank(g, s))));
   return `# 全作統計

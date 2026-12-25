@@ -1,0 +1,123 @@
+{
+  "items": [
+    {
+      "plan": "g5-4-02",
+      "id": "reef-straw-boots",
+      "name": "踏礁草鞋",
+      "kind": "gear",
+      "slot": "boots",
+      "price": 100,
+      "text": "鞋底是溼稻草編的，踩在長海苔的石頭上也不會滑。穿舊了就拆掉，晚上再編一雙。",
+      "perk": {
+        "kind": "pace",
+        "amount": 0.1
+      }
+    },
+    {
+      "plan": "g5-4-03",
+      "id": "oilcloth-cape",
+      "name": "看燈人的油布披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": 150,
+      "text": "布上塗了油，雨水一碰就滾下去。看燈的人用它擋雨，燈火才不會熄。幼龍的火也一樣。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.1
+      }
+    },
+    {
+      "plan": "g5-4-04",
+      "id": "hatch-shield",
+      "name": "艙門盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": null,
+      "text": "用沉船的艙門改的，中間留著一扇小圓窗。躲在後面，也看得見對方要做什麼。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.06
+      }
+    },
+    {
+      "plan": "g5-4-05",
+      "id": "tight-knot-ring",
+      "name": "繩結戒指",
+      "kind": "gear",
+      "slot": "ring",
+      "price": null,
+      "text": "用釣魚線打成的戒指，打的是越拉越緊的那種結。戴著它握劍，劍就不容易滑出去。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.03
+      }
+    },
+    {
+      "plan": "g5-4-06",
+      "id": "snowpass-coat",
+      "name": "雪嶺補丁甲",
+      "kind": "gear",
+      "slot": "armor",
+      "price": null,
+      "text": "補丁有七種顏色，每一塊都是不同的人補的。走過的路越多，這件衣服就越厚。",
+      "set": "road-5",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.07
+      }
+    },
+    {
+      "plan": "g5-4-07",
+      "id": "granary-watch-lamp",
+      "name": "穀窖守衛燈牌",
+      "kind": "gear",
+      "slot": "charm",
+      "price": null,
+      "text": "守衛出門時掛在胸前，回來就掛回牆上。牆上少了哪一塊，就知道還有誰沒有回來。",
+      "set": "arms-5",
+      "perk": {
+        "kind": "sight",
+        "amount": 0.14
+      }
+    },
+    {
+      "plan": "g5-4-08",
+      "id": "thunderfeather-crest",
+      "name": "雷羽額飾",
+      "kind": "gear",
+      "slot": "crest",
+      "price": null,
+      "text": "一根黑羽毛和一根白羽毛，交叉綁在一起。綁的人說，分開戴就不靈了。",
+      "set": "wing-5",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.06
+      }
+    },
+    {
+      "plan": "g5-4-09",
+      "id": "too-heavy-armor",
+      "name": "越走越重的鎧甲",
+      "kind": "gear",
+      "slot": "armor",
+      "price": null,
+      "text": "剛穿上並不重。走一步，重一點。走到門口，已經像背著一扇門。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.1
+      },
+      "curse": {
+        "side": {
+          "kind": "pace",
+          "amount": 0.15
+        },
+        "name": "疊在肩上的墨影",
+        "intro": "肩膀的縫裡流出黑墨，一層一層往上疊，越疊越高。它喘著氣說：再放一塊，我還扛得動。",
+        "inscription": "重的東西大家一起抬",
+        "trueName": "抬石人的鎧甲",
+        "restored": "字浮出來了：重的東西，大家一起抬。它從前跟六個夥伴一起抬石頭。後來只剩它一個，它還以為要自己扛完全部。",
+        "text": "肩上的凹痕是抬石頭磨出來的。抬的時候要喊一、二、三，等大家都準備好，再一起用力。"
+      }
+    }
+  ]
+}

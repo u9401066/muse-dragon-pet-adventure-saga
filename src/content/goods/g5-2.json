@@ -1,6 +1,58 @@
 {
   "items": [
     {
+      "plan": "g5-2-01",
+      "id": "cliff-fleece-armor",
+      "name": "高原羊皮甲",
+      "kind": "gear",
+      "slot": "armor",
+      "price": 180,
+      "text": "羊毛穿在裡面，皮朝外，風就鑽不進來。左邊的口袋特別大，是給走不動的小羊坐的。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.07
+      }
+    },
+    {
+      "plan": "g5-2-02",
+      "id": "flock-lens",
+      "name": "數羊水晶片",
+      "kind": "gear",
+      "slot": "charm",
+      "price": 140,
+      "text": "一小片磨亮的水晶。拿到眼前，對面山頭有幾隻羊都數得清楚。數到一半被叫走，還是得重來。",
+      "perk": {
+        "kind": "sight",
+        "amount": 0.14
+      }
+    },
+    {
+      "plan": "g5-2-03",
+      "id": "west-wind-crest",
+      "name": "西風額帶",
+      "kind": "gear",
+      "slot": "crest",
+      "price": 110,
+      "text": "兩條帶子永遠往東飄。哪天它們垂下來不動了，高原上的人會馬上去看羊圈關好了沒有。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.06
+      }
+    },
+    {
+      "plan": "g5-2-04",
+      "id": "sandglass-belt",
+      "name": "沙漏釦腰帶",
+      "kind": "gear",
+      "slot": "belt",
+      "price": null,
+      "text": "帶釦裡嵌著一個指甲大的沙漏，漏完剛好是一次深呼吸。著急的時候，先等它漏完再說話。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.04
+      }
+    },
+    {
       "plan": "g5-2-06",
       "id": "granary-watch-shield",
       "art": "items/item-granary-watch-shield.webp",
@@ -28,6 +80,45 @@
       "perk": {
         "kind": "pace",
         "amount": 0.1
+      }
+    },
+    {
+      "plan": "g5-2-08",
+      "id": "thunderfeather-cape",
+      "name": "雷羽披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": null,
+      "text": "羽毛從肩膀一路排到尾巴，左邊黑，右邊白。快要打雷的時候，每一根都會輕輕站起來。",
+      "set": "wing-5",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.1
+      }
+    },
+    {
+      "plan": "g5-2-09",
+      "id": "cannot-stop-boots",
+      "name": "停不下來的靴子",
+      "kind": "gear",
+      "slot": "boots",
+      "price": null,
+      "text": "一穿上就想往前衝，喊停也不停。有人為了把它脫下來，抱著一棵樹睡了整晚。",
+      "perk": {
+        "kind": "pace",
+        "amount": 0.15
+      },
+      "curse": {
+        "side": {
+          "kind": "time",
+          "amount": 0.1
+        },
+        "name": "踩在靴底的墨影",
+        "intro": "靴底的泥巴變成黑墨，啪嗒啪嗒自己跑了起來。它一邊跑一邊喊：快來不及了，快來不及了！",
+        "inscription": "跑完這一里換下一人跑",
+        "trueName": "接力信差的靴子",
+        "restored": "字浮出來了：跑完這一里，換下一人跑。從前送急信，一個人只跑一里就換手。它一直停不下來，是因為下一個人始終沒有來。",
+        "text": "跑完一里就該換人休息。你告訴它，後面那一里已經有人接了，它才慢慢停下來。"
       }
     },
     {

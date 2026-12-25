@@ -1,6 +1,58 @@
 {
   "items": [
     {
+      "plan": "g5-3-02",
+      "id": "bookbinder-gloves",
+      "name": "裝訂匠手套",
+      "kind": "gear",
+      "slot": "gloves",
+      "price": 100,
+      "text": "拇指包著一圈牛皮，拉線的時候才不會割到手。拿劍也很穩，只是劍柄會沾上一點漿糊。",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.06
+      }
+    },
+    {
+      "plan": "g5-3-03",
+      "id": "page-holder-ring",
+      "name": "書籤戒指",
+      "kind": "gear",
+      "slot": "ring",
+      "price": 130,
+      "text": "戒面伸出一小片薄銅，讀到一半可以夾在書裡。難怪書庫的人常常找不到自己的戒指。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.06
+      }
+    },
+    {
+      "plan": "g5-3-04",
+      "id": "berry-stain-gloves",
+      "name": "採莓手套",
+      "kind": "gear",
+      "slot": "gloves",
+      "price": null,
+      "text": "指尖染成了紫色，洗很多次也洗不掉。書庫規定戴著它不准碰書，採莓的時候倒是很搶手。",
+      "perk": {
+        "kind": "berry",
+        "amount": 1
+      }
+    },
+    {
+      "plan": "g5-3-05",
+      "id": "reading-lamp-crest",
+      "name": "小燈額飾",
+      "kind": "gear",
+      "slot": "crest",
+      "price": null,
+      "text": "額頭上一盞豆子大的燈，是給躲在被子裡看書的人做的。幼龍戴著它，晚上走路不會踢到東西。",
+      "perk": {
+        "kind": "sight",
+        "amount": 0.07
+      }
+    },
+    {
       "plan": "g5-3-06",
       "id": "snowpass-helm",
       "art": "items/item-snowpass-helm.webp",
@@ -13,6 +65,59 @@
       "perk": {
         "kind": "time",
         "amount": 0.08
+      }
+    },
+    {
+      "plan": "g5-3-07",
+      "id": "snowpass-belt",
+      "name": "雪嶺繩帶",
+      "kind": "gear",
+      "slot": "belt",
+      "price": null,
+      "text": "其實是一條長繩子，在腰上繞了四圈。有人掉進雪裡，解下來就能把人拉上來。",
+      "set": "road-5",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.03
+      }
+    },
+    {
+      "plan": "g5-3-08",
+      "id": "thunderfeather-bell",
+      "name": "雷羽鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": null,
+      "text": "鈴舌做成羽毛的樣子。先看見它晃，過一會兒才聽見聲音，跟天上的雷一樣。",
+      "set": "wing-5",
+      "perk": {
+        "kind": "berry",
+        "amount": 1
+      }
+    },
+    {
+      "plan": "g5-3-09",
+      "id": "suspicious-lens",
+      "name": "疑心鏡片",
+      "kind": "gear",
+      "slot": "charm",
+      "price": null,
+      "text": "透過它看，每樣東西都變得很可疑，連湯匙都像在打什麼主意。",
+      "perk": {
+        "kind": "sight",
+        "amount": 0.2
+      },
+      "curse": {
+        "side": {
+          "kind": "slash",
+          "amount": 0.1
+        },
+        "name": "鏡片後面的墨影",
+        "intro": "鏡片上浮出一隻黑色的眼睛。它瞇著看你，看看幼龍，又看看你，好像誰都不相信。",
+        "inscription": "看不清楚先走近再問",
+        "trueName": "問路人的鏡片",
+        "restored": "字浮出來了：看不清楚，先走近，再問。它本來是要提醒人，不要隔得遠遠的就亂猜。可是一直沒有人走近，它才越看越怕。",
+        "text": "看不清楚的時候，先走近，再開口問。鏡片擦乾淨以後，湯匙就只是湯匙了。"
       }
     },
     {

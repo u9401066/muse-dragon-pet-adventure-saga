@@ -1,0 +1,123 @@
+{
+  "items": [
+    {
+      "plan": "g3-4-01",
+      "id": "laundry-day-vest",
+      "name": "雙層棉甲",
+      "kind": "gear",
+      "slot": "armor",
+      "price": 130,
+      "text": "外面兩層棉布，中間塞著舊軍毯。洗衣房的人說，弄髒了就整件丟進大鍋裡煮，煮完還是一樣厚。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.05
+      }
+    },
+    {
+      "plan": "g3-4-03",
+      "id": "wind-feather-crest",
+      "name": "風向額飾",
+      "kind": "gear",
+      "slot": "crest",
+      "price": 80,
+      "text": "額頭前面掛著一根小羽毛，剛好在幼龍眼前晃。羽毛往哪邊飄，牠就知道風從哪裡來。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.04
+      }
+    },
+    {
+      "plan": "g3-4-04",
+      "id": "pot-lid-shield",
+      "name": "鍋蓋盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": null,
+      "text": "把手上還有湯的味道。多姆說，遇到事情先躲在鍋蓋後面想一想，湯也不會灑出來。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.04
+      }
+    },
+    {
+      "plan": "g3-4-05",
+      "id": "tuning-bell",
+      "name": "試音小鈴",
+      "kind": "gear",
+      "slot": "bell",
+      "price": null,
+      "text": "做鈴的人會先敲它，聽聽音準不準，再敲別的鈴。它最小，被敲過的次數卻最多。",
+      "perk": {
+        "kind": "stars",
+        "amount": 1
+      }
+    },
+    {
+      "plan": "g3-4-06",
+      "id": "mill-watch-shield",
+      "name": "守夜木盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": null,
+      "text": "盾面畫著一盞燈。守夜的人把它靠在門邊，路過的人看見，就知道今晚有人醒著。",
+      "set": "arms-3",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.1
+      }
+    },
+    {
+      "plan": "g3-4-07",
+      "id": "wayfarer-boots",
+      "name": "旅人換底靴",
+      "kind": "gear",
+      "slot": "boots",
+      "price": null,
+      "text": "鞋面是舊的，鞋底已經換過三次。每換一次，主人就在鞋舌上縫一條線。",
+      "set": "road-3",
+      "perk": {
+        "kind": "pace",
+        "amount": 0.07
+      }
+    },
+    {
+      "plan": "g3-4-08",
+      "id": "first-flight-cape",
+      "name": "試飛小披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": null,
+      "text": "比一般的披風短，才不會絆到腳。背上開了兩個口，剛好讓翅膀伸出來。",
+      "set": "wing-3",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.07
+      }
+    },
+    {
+      "plan": "g3-4-09",
+      "id": "hush-crest",
+      "name": "不准出聲的額飾",
+      "kind": "gear",
+      "slot": "crest",
+      "price": null,
+      "text": "戴上去，幼龍就不敢大聲說話，連打呵欠都要摀著嘴巴。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.06
+      },
+      "curse": {
+        "side": {
+          "kind": "time",
+          "amount": 0.08
+        },
+        "name": "豎起手指的墨影",
+        "intro": "額飾中間的石頭變黑了，伸出一根黑黑的手指，豎在嘴巴前面。噓！它要大家都不准出聲。",
+        "inscription": "寶寶剛睡著請小聲一點",
+        "trueName": "搖籃邊的額飾",
+        "restored": "字浮出來了：寶寶剛睡著，請小聲一點。它從前就掛在搖籃旁邊。寶寶早就長大了，幼龍終於可以大聲打呵欠。",
+        "text": "從前掛在搖籃邊，提醒大人小聲一點。現在石頭變成淡淡的藍色，像剛睡醒的天空。"
+      }
+    }
+  ]
+}

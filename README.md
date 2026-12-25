@@ -51,7 +51,8 @@
 - [docs/playtest.md](docs/playtest.md) — 試玩版：怎麼執行、怎麼裝進 space
 - [docs/platform.md](docs/platform.md) — 平台與備用入口、大小控制
 - [docs/portrait-list.md](docs/portrait-list.md)：還缺的劇情立繪與每人特徵
-- [docs/item-plan.md](docs/item-plan.md)：520 件裝備與物品的長期清單、分工與寫法
+- [docs/item-plan.md](docs/item-plan.md)：551 件裝備與物品的長期清單、分工與寫法
+- [docs/gear-art-list.md](docs/gear-art-list.md)：還沒有圖的裝備，交給 Codex 畫
 - [docs/first-principles.md](docs/first-principles.md)　第一性原理：故事為什麼存在、怎樣把思維演出來、內部審查表
 - [docs/tw-usage.md](docs/tw-usage.md)　臺灣用語與語氣：哪些詞不用、改成什麼，嚴格審查的標準
 - [docs/dialogue.md](docs/dialogue.md)：台詞要看得懂的十條規則與改寫前後

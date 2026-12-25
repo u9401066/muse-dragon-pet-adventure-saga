@@ -7,6 +7,14 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 **每個場景有哪些人、物件、觸發什麼、還缺哪張圖，看 [`scene-objects.md`](scene-objects.md)**（程式產生，永遠是最新的）。
 **整部作品要畫什麼，看 [`production-list.md`](production-list.md)**（怪物、塔主、場景、人物四張總表，分七批）。本檔是目前這一批的細節。
 
+## 0.3.2 新增（2026-12-26）
+
+| 順序 | 分支 | 內容 | 清單在哪裡 |
+|---|---|---|---|
+| 1 | `gear-art` | 新裝備 35 件的圖，畫好放進資料夾就會換上 | [`gear-art-list.md`](gear-art-list.md) |
+
+`item-effects`、`item-sets`、`item-explore`、`item-consume` 四支都已收下，補丁也已套用，謝謝。下面 0.3.1 的包照常進行。
+
 ## 現在畫這些（0.3.1，2026-12-25 夜）
 
 0.3.0 已出版。`traces-shared`、`traces-main`、`summer-foes`、`summer-objects`、`station-fixes`、`station-pages`、`dialogue-latency`、`magic-ward-fx`、`kingdom-ground` 都已收下並接進遊戲，謝謝。接著做這些，互不衝突，可以各派一個 subagent：

@@ -1,5 +1,5 @@
 {
-  "placed": ["g3-1", "g3-2", "g5-1", "g3-3", "g5-2", "g5-3"],
+  "placed": ["g3-1", "g3-2", "g5-1", "g3-3", "g5-2", "g5-3", "g3-4", "g5-4"],
   "foes": {
     "stone-ox": "ox-hoof-flint",
     "parchment-wyvern": "wyvern-wing-trim",
@@ -34,15 +34,99 @@
     "q3-hide-the-boot": ["pebble-polish"],
     "q5-two-pots": ["half-half-bowl"],
     "q5-worm-hiccups": ["cheese-carving"],
-    "q5-tome-goes-out": ["slant-ribbon"],
+    "q5-tome-goes-out": ["slant-ribbon", "thunderfeather-bell"],
     "q5-snail-knight": ["two-sided-bookmark"],
-    "q5-forty-one-keys": ["red-yarn-knot"],"q3-ink-trap": ["first-flight-bell"], "q3-mill-scale": ["loft-key-belt"], "q3-three-lines": ["rain-brim-helm"], "q3-always-east": ["wayfarer-belt"], "ch-g3-millstone-wall": ["mill-watch-brooch"], "ch-g3-harbor-bowl": ["first-flight-crest"], "q3-sea-on-which-side": ["net-menders-mitts"], "q3-unsold-boat": ["oar-leather-vest"], "q3-misplaced-letter": ["wayfarer-quilted-coat"], "ch-g5-silent-granary": ["granary-watch-blade"], "q5-kole-went-east": ["snowpass-mittens"], "q5-miras-lamp": ["threshing-hat"]},
+    "q5-forty-one-keys": ["red-yarn-knot"],
+    "q3-ink-trap": ["first-flight-bell"],
+    "q3-mill-scale": ["loft-key-belt"],
+    "q3-three-lines": ["rain-brim-helm"],
+    "q3-always-east": ["wayfarer-belt"],
+    "ch-g3-millstone-wall": ["mill-watch-brooch"],
+    "ch-g3-harbor-bowl": ["first-flight-crest"],
+    "q3-sea-on-which-side": ["net-menders-mitts"],
+    "q3-unsold-boat": ["oar-leather-vest"],
+    "q3-misplaced-letter": ["wayfarer-quilted-coat"],
+    "ch-g5-silent-granary": ["granary-watch-blade"],
+    "q5-kole-went-east": ["snowpass-mittens"],
+    "q5-miras-lamp": ["threshing-hat"],
+    "q3-twelve-keys": ["wayfarer-gloves"],
+    "q3-oar-soup": ["pot-lid-shield"],
+    "ch-g3-never-out": ["mill-watch-shield"],
+    "q3-sixteen-soles": ["wayfarer-boots"],
+    "m3-eleventh-ring": ["first-flight-cape"],
+    "q5-thunder-knocks": ["thunderfeather-cape"],
+    "q5-second-bend": ["snowpass-belt"],
+    "q5-one-knot": ["tight-knot-ring"],
+    "q5-nobody-crosses": ["snowpass-coat"],
+    "m5-still-holding": ["granary-watch-lamp"],
+    "q5-good-morning-giant": ["thunderfeather-crest"]
+  },
   "spots": {
-    "crossroads-inn": {"old-wheel": "mill-watch-ring", "cairn": "mill-watch-blade"},
-    "thunder-cliff": {"cairn-road": "snowpass-boots", "charcoal-marks": "granary-watch-shield"},
-    "sealed-library": {"watch-spot": "snowpass-helm"},
-    "millstone": {"mill": "waterwheel-pin", "hall-sacks": "mill-fish-head", "hall-measure": "mill-fish-tail", "hall-ladder": "seventh-rung-wedge", "rope-stone": "finns-wind-pouch", "rose-bed": "guest-quilt-square", "open-door-board": "open-house-knocker", "tiny-ox": "calf-stone-shoe", "count-desk": "sill-tapping-spoon"},
-    "three-lamps-harbor": {"shed-ribs": "pitch-shaving", "inn-barrel": "stamping-boots", "lamp-one": "yellow-waving-sleeve", "shed-bench": "shipwright-half-rule", "well": "bucket-fish-tag", "inn-shelf": "knotted-soup-ladle", "fishrack": "waiting-cat-skewer", "knot-post": "yellow-oar-pennant", "sand-words": "pocket-sheep", "shell-cairn": "split-homecoming-shell"},
-    "silent-granary": {"door-book": "gatebook-twine", "cellar-candle": "granary-wheat-signet", "cellar-barrel": "pierced-ladle", "cellar-shelf": "one-ear-cup", "cart-ruts": "blue-axle-pin", "grain-chute": "pocket-grain-cart", "sign": "headwater-pebble", "keeper-seat": "upland-trout", "cellar-tally": "tally-charcoal", "cellar-sacks": "worn-thimble"}
+    "crossroads-inn": {
+      "old-wheel": "mill-watch-ring",
+      "cairn": "mill-watch-blade",
+      "hall-hearth": "ember-poker-blade",
+      "stable-sacks": "oat-sack-cape",
+      "dead-tree": "look-back-helm"
+    },
+    "thunder-cliff": {
+      "cairn-road": "snowpass-boots",
+      "charcoal-marks": "granary-watch-shield",
+      "book-shelf": "sandglass-belt",
+      "salt-stone": "cannot-stop-boots"
+    },
+    "sealed-library": {
+      "watch-spot": "snowpass-helm",
+      "cabbage-patch": "berry-stain-gloves",
+      "script-candle": "reading-lamp-crest",
+      "notice-drawers": "suspicious-lens"
+    },
+    "millstone": {
+      "mill": "waterwheel-pin",
+      "hall-sacks": "mill-fish-head",
+      "hall-measure": "mill-fish-tail",
+      "hall-ladder": "seventh-rung-wedge",
+      "rope-stone": "finns-wind-pouch",
+      "rose-bed": "guest-quilt-square",
+      "open-door-board": "open-house-knocker",
+      "tiny-ox": "calf-stone-shoe",
+      "count-desk": "sill-tapping-spoon"
+    },
+    "three-lamps-harbor": {
+      "shed-ribs": "pitch-shaving",
+      "inn-barrel": "stamping-boots",
+      "lamp-one": "yellow-waving-sleeve",
+      "shed-bench": "shipwright-half-rule",
+      "well": "bucket-fish-tag",
+      "inn-shelf": "knotted-soup-ladle",
+      "fishrack": "waiting-cat-skewer",
+      "knot-post": "yellow-oar-pennant",
+      "sand-words": "pocket-sheep",
+      "shell-cairn": "split-homecoming-shell"
+    },
+    "silent-granary": {
+      "door-book": "gatebook-twine",
+      "cellar-candle": "granary-wheat-signet",
+      "cellar-barrel": "pierced-ladle",
+      "cellar-shelf": "one-ear-cup",
+      "cart-ruts": "blue-axle-pin",
+      "grain-chute": "pocket-grain-cart",
+      "sign": "headwater-pebble",
+      "keeper-seat": "upland-trout",
+      "cellar-tally": "tally-charcoal",
+      "cellar-sacks": "worn-thimble"
+    },
+    "chime-watch": {
+      "oil-can": "tuning-bell"
+    },
+    "east-post": {
+      "tent-a": "hush-crest"
+    },
+    "turnback-reef": {
+      "loose-anchor": "hatch-shield"
+    },
+    "east-bridge": {
+      "round-stones": "too-heavy-armor"
+    }
   }
 }

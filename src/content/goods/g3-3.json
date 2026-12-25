@@ -1,6 +1,58 @@
 {
   "items": [
     {
+      "plan": "g3-3-01",
+      "id": "ask-way-cap",
+      "name": "問路皮盔",
+      "kind": "gear",
+      "slot": "helm",
+      "price": 90,
+      "text": "皮帽裡縫了一張小紙條，寫著「左」和「右」。帽子戴反了，左右也會跟著相反，所以戴以前要先看清楚。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.06
+      }
+    },
+    {
+      "plan": "g3-3-02",
+      "id": "fifth-hole-belt",
+      "name": "多一個洞的腰帶",
+      "kind": "gear",
+      "slot": "belt",
+      "price": 60,
+      "text": "本來只有五個洞，第六個是用釘子敲出來的。喝過佩拉煮的湯，你就知道為什麼需要它。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.03
+      }
+    },
+    {
+      "plan": "g3-3-04",
+      "id": "ember-poker-blade",
+      "name": "撥火短劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": null,
+      "text": "前半截被煙燻黑了，怎麼擦也擦不掉。以前的主人都拿它撥爐火，幼龍一聞到，就好想吐火。",
+      "perk": {
+        "kind": "breath",
+        "amount": 0.04
+      }
+    },
+    {
+      "plan": "g3-3-05",
+      "id": "oat-sack-cape",
+      "name": "麥袋小披風",
+      "kind": "gear",
+      "slot": "cape",
+      "price": null,
+      "text": "用裝燕麥的布袋改的，背上還看得見「不要淋溼」四個字。幼龍披上它，下雨天都走在屋簷底下。",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.03
+      }
+    },
+    {
       "plan": "g3-3-06",
       "id": "mill-watch-blade",
       "art": "items/item-mill-watch-blade.webp",
@@ -16,6 +68,20 @@
       }
     },
     {
+      "plan": "g3-3-07",
+      "id": "wayfarer-gloves",
+      "name": "旅人露指手套",
+      "kind": "gear",
+      "slot": "gloves",
+      "price": null,
+      "text": "只有大拇指和食指露在外面。天氣冷的時候，翻地圖、解繩結都不用脫手套。",
+      "set": "road-3",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.04
+      }
+    },
+    {
       "plan": "g3-3-08",
       "id": "mill-watch-ring",
       "art": "items/item-mill-watch-ring.webp",
@@ -28,6 +94,31 @@
       "perk": {
         "kind": "time",
         "amount": 0.04
+      }
+    },
+    {
+      "plan": "g3-3-09",
+      "id": "look-back-helm",
+      "name": "往後看的頭盔",
+      "kind": "gear",
+      "slot": "helm",
+      "price": null,
+      "text": "戴上以後，總是想回頭看看有沒有人跟上來。走三步，就回頭一次。",
+      "perk": {
+        "kind": "time",
+        "amount": 0.08
+      },
+      "curse": {
+        "side": {
+          "kind": "pace",
+          "amount": 0.1
+        },
+        "name": "躲在盔裡的墨影",
+        "intro": "頭盔後面的細縫裡，滲出一條黑色的墨。它一直往後面看，好像在等誰，就是不肯轉過來。",
+        "inscription": "最後一人到齊我才往前走",
+        "trueName": "押隊人的頭盔",
+        "restored": "字浮出來了：最後一人到齊，我才往前走。從前走遠路，隊伍最後面有一個人負責數人頭。它不是害怕，是在看大家到齊了沒有。",
+        "text": "後腦的細縫，是用來看後面的人有沒有跟上。戴著它走路，誰也不會走丟。"
       }
     },
     {
