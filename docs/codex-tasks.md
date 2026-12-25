@@ -12,8 +12,8 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 照這個順序，前一項交完再往下。下學期的岔路旅店、封印書庫先不用畫。
 
 1. **主線插圖第一波，每幕一張，共 17 張**：`ch-g5-cliff-line--t01`，以及下面每一份的 `--t01`（畫面說明在 [`scene-list.md`](scene-list.md)）：`m3-black-white`、`m3-line-46`、`m3-growing-granary`、`m3-rider-north`、`m3-ship-that-waits`、`m3-blank-column`、`m3-fourth-post`、`m3-sixteen-years-late`、`m5-snowbound`、`m5-looks-full`、`m5-average-sixteen`、`m5-count-together`、`m5-eight-bells`、`m5-unlit-hill`、`m5-back-of-the-slip`、`m5-our-own-lamp`。
-2. **寒假主線的新人物**：圖莉、伊妲、海莉、老漁夫、洛克、托維、庫諾、伊沃、梅格、培林、烏拉婆婆。名單與缺件見 [`scene-objects.md`](scene-objects.md)「要畫的人物」。
-3. **三燈港、雷痕崖還缺的物件**：[`map-art-list.md`](map-art-list.md)。
+2. ✅ 寒假主線的新人物、三燈港與雷痕崖的物件（`market-props`）、2.5D 大地圖（`realm-routes`）、路上遇敵（`road-encounters`）已全部收下並接進遊戲。遇敵的答題改成照平常算經驗、答錯收進手札，勝負仍然沒有獎勵。
+3. 寒假支線正在合併，會再多幾位人物與物件，合併後看 [`scene-objects.md`](scene-objects.md) 最新的缺件。
 4. 同幾幕剩下的小說頁插圖，再畫其他包。
 
 ## 全部工作包
@@ -22,7 +22,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 |---|---|---|---|
 | ~~C1 戰鬥主角動作~~ | ✅ 已收下並接進遊戲：希爾薇 4 動作、幼龍 3、少年龍 3 | — | 完成 |
 | **C2 失名者（長期）** | 十九種 ✅ 已收下，已寫好的章節全部到齊。接著照 [`monster-list.md`](monster-list.md) 畫雁歸驛的 `stele-turtle`、`ink-carp`、`lost-goose` | `assets/foes/**`、`foes.json`、`bestiary.md` | 3 |
-| **C3 小地圖補件** | **現在最急。** [`map-art-list.md`](map-art-list.md)「第二幕以後的物件」32 件，先畫鵝的木盆、果餅架、布巾、驢車、草袋牆；接著是「支線與鎮民故事的物件」（2026-12-25 新增）。缺哪些以 [`scene-objects.md`](scene-objects.md) 為準 | `assets/map/**` | **1** |
+| ~~C3 小地圖補件~~ | ✅ 七地 147 件物件與建築全部收下，任務前後造型也已接上。之後只補新章節，缺哪些以 [`scene-objects.md`](scene-objects.md) 為準 | `assets/map/**` | 完成 |
 | **C4 戰鬥手感與換裝** | 營火夜談 ✅ 由 Claude 完成。**接著做兩件事**，見 C4 小節：①四種新怪的破綻與大招 ✅ ②把換裝補齊（討債的劍、穀窖守衛劍 ✅）。**血量、傷害、週期改由 Muse 調**，請不要動 | `src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/battle-art.ts`、`src/ui/world/BattleScene.ts`、`tests/duel.smoke.ts`、`assets/battle/worn/**` | 1 |
 | ~~C5 裝備與用品圖~~ | ✅ 12 件已收下並接進遊戲。只剩重畫 2 件，見 C5 小節 | `assets/items/**` | 3 |
 | **C10 人物設定圖** | 前 27 人 ✅。第 7 節 33 人的立牌與立繪已先畫好，不必補設定圖。**新增的人**見 [`npc-list.md`](npc-list.md) 第 8 節，可以直接畫立牌與立繪。奧弗只在插圖出現；尼爾、皮貨商人、歐格、諾雅只在對話出現，不必畫立牌 | `assets/ref/npc-*.webp` | 2 |

@@ -1,4 +1,6 @@
 /** 遊戲主畫面：書封 → 大地圖 → 各地區。進度由 src/save 結算與保存 */
+import { RoadWatch, type Encounter } from '../../assets/battle/encounters/road.ts';
+import { RoadEncounter } from '../../assets/battle/encounters/RoadEncounter.tsx';
 import { REGALIA, regaliaState } from '../../assets/battle/worn/regalia.ts';
 import { useEffect, useRef, useState } from 'react';
 import mapImage from '../../assets/maps/kingdom.webp';
@@ -8,7 +10,7 @@ import { isTooHard, KIND_SUBJECT } from '../engine/foe.ts';
 import { perksOf } from '../engine/gear.ts';
 import { vigor, type Breath } from '../engine/breath.ts';
 import { nextStage, levelOf, STAGE_NAME } from '../engine/growth.ts';
-import { bearing, objectsOf, present } from '../engine/map.ts';
+import { bearing, objectsOf, present, terrainAt } from '../engine/map.ts';
 import { retell } from '../engine/retell.ts';
 import { beatOf, changedTalk, dress, has, onOffer, questAt, stateOf, actOf, closedTo, nextStop, partDone, trackedOf } from '../engine/quest.ts';
 import { surveyQuestion, type SurveyQuestion } from '../engine/survey.ts';
@@ -53,6 +55,7 @@ type Overlay =
   | { kind: 'ask'; o: ZoneObject }
   | { kind: 'battle'; fight: Fight; start: Start }
   | { kind: 'camp'; fight: Fight; missed: Question[] }
+  | { kind: 'road'; encounter: Encounter }
   | { kind: 'survey'; q: SurveyQuestion; picked: number[]; place: string }
   | { kind: 'evolve'; from: DragonStage; to: DragonStage; look: string; heart: Breath }
   | { kind: 'hearts'; at: Breath | null; won: boolean }
@@ -91,6 +94,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const [wait, setWait] = useState<{ retry: (() => void) | null } | null>(null);
   const [toast, setToast] = useState<{ text: string; id: number } | null>(null);
   const at = useRef<[number, number]>(START);
+  const road = useRef<RoadWatch | null>(null);
   const walked = useRef<[number, number][]>([]);
   const spot = useRef<'title' | 'kingdom' | 'zone'>('title');
   spot.current = where;
@@ -106,6 +110,10 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       on('blocked', (g) => setToast((t) => ({ text: WALLED[g] ?? WALLED['^']!, id: (t?.id ?? 0) + 1 }))),
       on('travel', (t) => {
         setTravel(t); at.current = t.at;
+        if (spot.current === 'kingdom' && !hold.on && !document.hidden && book.current) {
+          const encounter = road.current?.advance(t.at, terrainAt(terrain, ...t.at), places, book.current.save, foes, performance.now());
+          if (encounter) setOverlay(active => active ?? { kind: 'road', encounter });
+        }
         const last = walked.current.at(-1);
         if (last && Math.hypot(last[0] - t.at[0], last[1] - t.at[1]) <= 30) return;
         if (!walked.current.some((p) => Math.hypot(p[0] - t.at[0], p[1] - t.at[1]) < 20)) walked.current.push([Math.round(t.at[0]), Math.round(t.at[1])]);
@@ -156,21 +164,23 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const goKingdom = () => {
     if (spot.current === 'zone' && early(inside.current)) { setToast((t) => ({ text: '先去長明塔下看看吧。那個聲音，好像在等你。', id: (t?.id ?? 0) + 1 })); return; }
     if (spot.current === 'zone') marker.current();
+    road.current?.arrive(at.current);
     world!.kingdom({ kingdom, terrain, at: at.current, walked: walked.current, places, big: big() });
     setNear(null); setOverlay(null); setWhere('kingdom');
   };
   /** 這個地區現在該擺出來的東西：主線解開前後不同，支線也會添上人和物件 */
   const viewOf = (z: Zone): Zone => { const { progress } = book.current!.save; return dress(present(z, !!progress.story[z.story]?.ending), onOffer(quests, progress), progress); };
-  const looks = (z: Zone) => objectsOf(viewOf(z)).map((e) => e.id).join();
+  const completed = () => { const { story } = book.current!.save.progress; return Object.keys(story).filter(id => story[id]?.ending); };
+  const looks = (z: Zone) => objectsOf(viewOf(z)).map((e) => e.id).join() + '/' + completed().join();
   const shown = useRef('');
   /** 劇情走完一段後，把新出現或消失的東西換上 */
-  const redress = () => { const now = looks(inside.current); if (spot.current === 'zone' && now !== shown.current) { shown.current = now; world!.zoneScene.refresh(viewOf(inside.current)); } };
+  const redress = () => { const now = looks(inside.current); if (spot.current === 'zone' && now !== shown.current) { shown.current = now; world!.zoneScene.refresh(viewOf(inside.current), completed()); } };
   const goZone = (z: Zone, from: [number, number] | null = null) => {
     const { progress, player } = book.current!.save, solved = !!progress.story[z.story]?.ending;
     const calmed = objectsOf(viewOf(z)).flatMap((o) => (o.foe && progress.restored.includes(o.foe) ? [o.id] : []));
     const opened = objectsOf(viewOf(z)).flatMap((o) => (progress.opened.includes(`${z.id}/${o.id}`) ? [o.id] : []));
     shown.current = looks(z);
-    world!.zone({ zone: viewOf(z), foes, childGrade: player.grade, restored: solved || !!z.home, alone: early(z), calmed, opened, at: from, big: big() });
+    world!.zone({ zone: viewOf(z), completed: completed(), foes, childGrade: player.grade, restored: solved || !!z.home, alone: early(z), calmed, opened, at: from, big: big() });
     inside.current = z; setZone(z); setPlace(null); setOverlay(null); setWhere('zone');
   };
   /** 先備好內容與圖再繼續。很快就好的時候不閃出等待畫面 */
@@ -184,6 +194,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const open = (slot: number, data: Extract<Slot, { save: unknown }>['save'], begin = false) => {
     book.current?.close();
     book.current = new Book(backend!, slot, data, content, () => redraw((n) => n + 1));
+    road.current = new RoadWatch();
     walked.current = data.progress.walked.map((p) => [...p]);
     const pos = data.player.mapPos, stay = zones.find((z) => z.id === pos?.zone);
     if (pos?.zone === 'kingdom') at.current = pos.at;
@@ -286,7 +297,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const way = travel ? bearing(kingdom.geo, travel.at, target.at) : null;
   const here = zoneNamed(place?.name);
   const reading = overlay?.kind === 'story' && scriptOf(overlay.script).nodes[stand(overlay.script).at ?? overlay.at]?.type === 'passage';
-  const tune = overlay?.kind === 'battle' ? 'battle' : reading || overlay?.kind === 'dictation' || overlay?.kind === 'nest' || overlay?.kind === 'shop' ? 'quiet' : where === 'zone' ? 'town' : 'road';
+  const tune = overlay?.kind === 'battle' || overlay?.kind === 'road' ? 'battle' : reading || overlay?.kind === 'dictation' || overlay?.kind === 'nest' || overlay?.kind === 'shop' ? 'quiet' : where === 'zone' ? 'town' : 'road';
   useEffect(() => sound.music(tune), [tune]);
   const o = overlay, grade = save?.player.grade ?? 3;
   const foe = o?.kind === 'ask' ? foeById(o.o.foe!) : null;
@@ -335,7 +346,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             setOverlay({ kind: 'survey', place: place.name, picked: [], q: surveyQuestion(kingdom, home, place, grade, Math.random) });
           }}>{save!.progress.surveyed.includes(place.name) ? '再量一次' : `測繪${place.name}`}</button>)}
       {free && <output className="fps">{SAVING[book.current?.state ?? 'saved']}　{fps} FPS</output>}
-      {toast && o?.kind !== 'battle' && <p key={toast.id} className={free ? 'toast under' : 'toast'} role="status">{toast.text}</p>}
+      {toast && o?.kind !== 'battle' && o?.kind !== 'road' && <p key={toast.id} className={free ? 'toast under' : 'toast'} role="status">{toast.text}</p>}
 
       {o?.kind === 'story' && save && <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}>
         <StoryPanel key={`${o.script}/${o.at}`} story={scriptOf(o.script)} place={zone.name} at={o.at} until={o.until} holds={(flag) => has(book.current!.save.progress, flag)}
@@ -353,6 +364,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {o?.kind === 'settings' && save && <Settings save={save} state={book.current!.state} onSave={() => { marker.current(); return book.current!.saveNow(); }} act={act} onClose={() => setOverlay(null)} />}
       {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} compact face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={words(o.o)[o.line]!}
         onNext={() => setOverlay(o.line + 1 < words(o.o).length ? { ...o, line: o.line + 1 } : o.o.shop ? { kind: 'shop', id: o.o.shop } : null)} />}
+      {o?.kind === 'road' && save && world && <RoadEncounter encounter={o.encounter} world={world} save={save}
+        height={Math.round(stage.current!.clientHeight * 0.45)} team={teamFor(o.encounter.foe.id)} onAnswer={(q, choice) => act({ type: 'answer', id: q.id, choice }).gains} onLeave={() => setOverlay(null)} />}
       {o?.kind === 'ask' && foe && (
         <section className="sheet low">
           <h2>{foe.name}</h2><p>{foe.intro}</p>

@@ -1,4 +1,5 @@
 /** 大地圖：在手繪古地圖上走動。圖塊隨鏡頭載入，離開就釋放 */
+import { Landmarks } from '../../../assets/maps/depth/Landmarks.ts';
 import Phaser from 'phaser';
 import type { Kingdom, Terrain } from '../../content/schema.ts';
 import { latLon, paceAt, terrainAt, travel } from '../../engine/map.ts';
@@ -16,6 +17,7 @@ export interface KingdomInit { kingdom: Kingdom; terrain: Terrain; at: [number, 
 export class KingdomScene extends Phaser.Scene {
   private d!: KingdomInit;
   private party!: Party;
+  private landmarks!: Landmarks;
   private pace = new Pace();
   private boat!: Phaser.GameObjects.Image;
   private blank!: Blank;
@@ -32,6 +34,7 @@ export class KingdomScene extends Phaser.Scene {
     const { kingdom: k, dpr } = data, s = VIEW;
     this.cameras.main.setBackgroundColor('#e3cf9f').setZoom(dpr).setBounds(0, 0, k.size[0] * s, k.size[1] * s);
     this.party = new Party(this, data.at[0] * s, data.at[1] * s, 62, data.still, data.big);
+    this.landmarks = new Landmarks(this, data.places, s, data.still);
     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.26).setVisible(false);
     this.blank = new Blank(this, 'kingdom-blank', k.size[0] * s, k.size[1] * s, 20, 0.62);
     for (const p of data.places) this.add.text(p.at[0] * s, (p.at[1] + 13) * s, p.name, { fontFamily: 'Iansui, serif', fontSize: p.name === k.center.name ? '20px' : '16px', color: p.name === k.center.name ? '#8f2d1b' : '#3a2817', stroke: '#f3e6c4', strokeThickness: 5, resolution: dpr }).setOrigin(0.5, 0).setDepth(90000);
@@ -40,7 +43,7 @@ export class KingdomScene extends Phaser.Scene {
     this.cameras.main.centerOn(this.party.x, this.party.y);
     this.stir();
     this.stream();
-    this.events.once('shutdown', () => { for (const key of [...this.tiles.keys()]) this.drop(key); });
+    this.events.once('shutdown', () => { this.landmarks.destroy(); for (const key of [...this.tiles.keys()]) this.drop(key); });
   }
 
   private stir(): void {
@@ -72,6 +75,7 @@ export class KingdomScene extends Phaser.Scene {
     if (this.textures.exists(key)) this.textures.remove(key);
   }
   private stream(): void {
+    this.landmarks.stream(this.party.x, this.party.y);
     const cam = this.cameras.main, w = cam.width / cam.zoom, h = cam.height / cam.zoom, pad = 260;
     const [l, t] = [this.party.x - w / 2 - pad, this.party.y - h / 2 - pad];
     const want = new Set<string>();
@@ -110,6 +114,7 @@ export class KingdomScene extends Phaser.Scene {
     const go = this.d.still ? stick : this.pace.toward(stick.x, stick.y, dt), p = travel(terrain, this.party.x / s, this.party.y / s, go.x * v, go.y * v);
     this.feel(dt, v, p);
     this.party.moveTo(p.x * s, p.y * s, dt);
+    this.landmarks.update(this.party, dt);
     const ground = terrainAt(terrain, p.x, p.y), sea = ground === 'b';
     if (sea && Math.hypot(stick.x, stick.y) > 0.1) {
       const side = Math.abs(stick.x) >= Math.abs(stick.y), art = `life-boat-${side ? 'side' : stick.y > 0 ? 'front' : 'back'}`;

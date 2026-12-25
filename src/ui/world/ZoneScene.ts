@@ -10,12 +10,13 @@ import { Clues } from './clues.ts';
 import { drawGround, drawRoom } from './ground.ts';
 import { INK } from './ink.ts';
 import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
+import { detailOf, openedKey } from '../../../assets/map/details.ts';
 import { bodyOf, Props, SHEETS, spriteOf } from './props.ts';
 import { frameAt } from './gait.ts';
 import { Blank, CYCLE, face, footShade, Pace, Party, stature } from './walker.ts';
 
 export interface ZoneInit {
-  zone: Zone; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; /** 還沒有幼龍 */ alone: boolean; at: [number, number] | null; big: number; dpr: number; still: boolean;
+  zone: Zone; completed?: string[]; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; /** 還沒有幼龍 */ alone: boolean; at: [number, number] | null; big: number; dpr: number; still: boolean;
   /** 目前在哪個房間；從門進出時由場景自己填 */
   room?: string | null;
   /** 剛從門走出來：不再顯示地名 */
@@ -182,7 +183,8 @@ export class ZoneScene extends Phaser.Scene {
       void foeOnMap(this.textures, foe.id, o.sprite.endsWith('blank') ? 'blank' : 'restored').then((key) => { if (key && img.active) img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(o.height ?? foe.height)); });
       return;
     }
-    const look = this.props.look(o.kind === 'chest' && this.d.opened.includes(o.id) ? 'chest-open' : spriteOf(o)), big = o.kind === 'building';
+    const key = o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : detailOf(o, this.d.completed) ?? spriteOf(o);
+    const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key), big = o.kind === 'building';
     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
     if (o.kind === 'chest') this.chests.set(o.id, img.setVisible(!this.underground(o)));
     for (const [dx, up] of windows ?? []) lights.windows.push([x + dx, y - up, y - 7]);
@@ -299,10 +301,10 @@ export class ZoneScene extends Phaser.Scene {
   }
 
   /** 換上新的物件清單，人留在原地 */
-  refresh(zone: Zone): void {
+  refresh(zone: Zone, completed = this.d.completed ?? []): void {
     if (!this.ready || this.busy) return;
     this.passing = true;
-    this.scene.restart({ ...this.d, zone, back: true, quiet: true, at: [this.party.x, this.party.y] } satisfies ZoneInit);
+    this.scene.restart({ ...this.d, zone, completed, back: true, quiet: true, at: [this.party.x, this.party.y] } satisfies ZoneInit);
   }
 
   /** 幼龍從這一刻起跟著走 */
@@ -334,7 +336,7 @@ export class ZoneScene extends Phaser.Scene {
 
   openChest(id: string): void {
     this.d.opened.push(id);
-    this.chests.get(id)?.setTexture(this.props.look('chest-open').key).setVisible(true);
+    this.chests.get(id)?.setTexture(this.props.look(this.textures.exists(openedKey(id)) ? openedKey(id) : 'chest-open').key).setVisible(true);
     this.smell(this.party.x, this.party.y);
   }
 

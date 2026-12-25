@@ -30,6 +30,8 @@ function artOf(o: ZoneObject): { art: string; need: boolean } {
     const face = portraitOf(code) || avatarOf(code);
     return { art: `${gaps.length ? `立牌缺${gaps.join('、')}` : '立牌齊'}${face ? '' : '，缺頭像立繪'}`, need: gaps.length > 0 || !face };
   }
+  const key = bodyOf(o);
+  if (key !== o.sprite && SHEETS[key]) return { art: '有', need: false };
   const sheet = SHEETS[o.sprite] ?? SHEETS[`${o.sprite}-1`], meant = MEANT[o.sprite];
   if (!sheet) return { art: `程式暫畫（${o.sprite}）`, need: true };
   return meant && !meant.test(o.name) ? { art: `借用 ${o.sprite}`, need: true } : { art: '有', need: false };

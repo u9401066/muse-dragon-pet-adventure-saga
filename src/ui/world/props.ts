@@ -2,6 +2,7 @@
  * 小地圖立牌登記表：有正式圖就用圖，沒有就用程式畫。
  * Codex 交件後只要在 SHEETS 加一行，例如：'house-1': { url: houseA, chimney: [30, 120] }
  */
+import { details, detailOf, normalKey } from '../../../assets/map/details.ts';
 import type Phaser from 'phaser';
 import groundGrass from '../../../assets/map/ground-grass.webp';
 import groundDirt from '../../../assets/map/ground-dirt.webp';
@@ -90,6 +91,7 @@ export interface Sheet extends Spots { url: string; scale?: number; foot?: numbe
 const person = (url: string): Sheet => ({ url, foot: PERSON_FOOT });
 const HOUSE_1 = { url: houseC, foot: 0.963 }, HOUSE_2 = { url: houseB, foot: 0.963 };
 export const SHEETS: Partial<Record<string, Sheet>> = {
+  ...details,
   'ground-grass': { url: groundGrass }, 'ground-dirt': { url: groundDirt }, 'ground-cobble': { url: groundCobble }, 'ground-flag': { url: groundStone }, 'ground-plank': { url: groundPlank },
   tower: { url: tower, fire: [0, 190, 55] }, bell: { url: bell }, school: { url: school },
   'house-1': HOUSE_1, 'house-1-lit': { ...HOUSE_1, windows: [[-39, 39], [40, 39], [1, 95]], chimney: [-42, 150] },
@@ -151,15 +153,15 @@ export const partySheets = (): string[] => Object.keys(SHEETS).filter((k) => PAR
 const RARE = ['ground-snow', 'tower', 'bell', 'school', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy'];
 export function zoneSheets(sprites: readonly string[]): string[] {
   const here = new Set(sprites.map(base));
-  return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && ((s.foot !== PERSON_FOOT && !RARE.includes(k)) || here.has(base(k))) ? [k] : []));
+  return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && ((s.foot !== PERSON_FOOT && !RARE.includes(k) && !details[k]) || here.has(base(normalKey(k)))) ? [k] : []));
 }
 
 export const DRAWN_NAMES: readonly string[] = [...new Set([...Object.keys(DRAWN), ...Object.keys(SHEETS)])];
 /** 鎮民的立牌：依名字找正式圖，還沒有圖的先用劇本指定的墨線小人 */
-export const bodyOf = (o: ZoneObject): string => { const id = PEOPLE[o.name] ?? o.sprite, own = `npc-${id === 'boy' ? 'bram' : id}`; return o.kind === 'npc' && SHEETS[own] ? own : o.sprite; };
+export const bodyOf = (o: ZoneObject): string => { const id = PEOPLE[o.name] ?? o.sprite, own = `npc-${id === 'boy' ? 'bram' : id}`; return o.kind === 'npc' && SHEETS[own] ? own : detailOf(o) ?? o.sprite; };
 /** 有燈火的房子才點窗、才有炊煙；同一種立牌依 id 換樣子 */
 export const spriteOf = (o: ZoneObject): string =>
-  (o.sprite === 'house' ? `house-${(o.id.charCodeAt(o.id.length - 1) % 2) + 1}${o.door ? '-lit' : ''}` : o.sprite);
+  detailOf(o) ?? (o.sprite === 'house' ? `house-${(o.id.charCodeAt(o.id.length - 1) % 2) + 1}${o.door ? '-lit' : ''}` : o.sprite);
 
 export interface Look { key: string; scale: number; foot: number; spots: Spots }
 /** 場景用的圖庫：第一次用到才畫，離開地區時整批清掉 */
