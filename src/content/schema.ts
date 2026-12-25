@@ -521,6 +521,8 @@ export const zoneSchema = z
     rows: z.array(z.string().regex(/^[#T~H.=:BW_D]+$/)).min(1),
     /** 季節還沒到、暫時走不進去的地方：路口木牌上的字。第一部走完就開；已經走過的存檔不受影響 */
     closed: z.string().min(1).max(60).optional(),
+    /** 要先走完哪一幕，這個地方才接得上 */
+    after: z.string().min(1).optional(),
     /** 戶外的地面；不寫就是草地 */
     ground: z.literal('snow').optional(),
     /** ~ 畫成什麼；不寫就是長著蘆葦與睡蓮的河。sea 海水，mist 崖外的雲霧 */

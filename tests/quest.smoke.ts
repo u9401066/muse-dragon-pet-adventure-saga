@@ -227,6 +227,16 @@ describe('smoke：任務指引', () => {
     expect(closedTo(inn, p)).toBe(false);
     for (const z of zones) expect(!!z.closed).toBe(z.term === 'second' || z.term === 'summer');
   });
+  test('東橋接在回頭礁後面、東境哨站接在風鈴哨塔後面，沒走過就先不開', () => {
+    for (const [id, before] of [['east-bridge', 'm5-how-long-dark'], ['east-post', 'm3-walking-griffin']] as const) {
+      const z = zones.find((x) => x.id === id)!, p = structuredClone(defaultSave().progress);
+      p.flags.push('part-one-read', 'part-two-read');
+      expect(z.after && quests.some((q) => q.questId === before) ? z.after : null).toBe(before);
+      expect(closedTo(z, p)).toBe(true);
+      p.story[before] = { beat: 9, at: null, ending: 'x', turns: [] };
+      expect(closedTo(z, p)).toBe(false);
+    }
+  });
   test('第一部結尾看過以後，接著往春天走，走完就是第二部結尾', () => {
     const p = defaultSave('測', 3).progress;
     for (const z of zones) if (!z.closed) p.story[z.story] = { beat: 9, at: null, ending: 'x', turns: [] };

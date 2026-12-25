@@ -4,7 +4,8 @@
   "grade": 3,
   "term": "summer",
   "story": "ch-g3-never-out",
-  "closed": "往東境哨站的路被大水沖斷了，正在修。夏天再來。",
+  "after": "m3-walking-griffin",
+  "closed": "往東境哨站的路被大水沖斷了，正在修。夏天先去北邊的風鈴哨塔，再往這裡走。",
   "epigraph": "十個人回家了，軍旗每天還在點名。",
   "water": "mist",
   "rows": [

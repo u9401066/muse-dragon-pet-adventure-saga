@@ -53,7 +53,8 @@ export const actOf = (quests: readonly Quest[], zone: string, p: Progress): Ques
   quests.filter((q) => q.thread === 'main' && q.zone === zone && ['open', 'taken'].includes(stateOf(q, p))).sort((a, b) => a.act! - b.act!)[0];
 
 /** 路口還封著：春天的地方要看過第一部的結尾頁，夏天的地方要看過第二部的。已經走進去過的存檔照常 */
-export const closedTo = (z: Zone, p: Progress): boolean => !!z.closed && !p.story[z.story] && !p.flags.includes(z.term === 'summer' ? 'part-two-read' : 'part-one-read');
+export const tooEarly = (z: Zone, p: Progress): boolean => !p.flags.includes(z.term === 'summer' ? 'part-two-read' : 'part-one-read');
+export const closedTo = (z: Zone, p: Progress): boolean => !!z.closed && !p.story[z.story] && (tooEarly(z, p) || (!!z.after && !p.story[z.after]?.ending));
 /** 這個地方還有主線沒走完 */
 export const unfinished = (z: Zone, quests: readonly Quest[], p: Progress): boolean => !p.story[z.story]?.ending || !!actOf(quests, z.id, p);
 /** 正在跟著走的支線：接下後自動跟著，做完或改走主線就放開 */

@@ -3,7 +3,7 @@ import type { Quest, Zone, ZoneObject } from '../content/schema.ts';
 import { objectsOf, present } from '../engine/map.ts';
 import { activeTraces, leaveTraces, kingdomShare, shareOf, stageOf } from '../engine/trace.ts';
 import { questZones } from '../content/catalog.ts';
-import { actOf, beatOf, closedTo, dress, nextStop, onOffer, partsDone, stateOf, trackedOf } from '../engine/quest.ts';
+import { actOf, beatOf, closedTo, tooEarly, dress, nextStop, onOffer, partsDone, stateOf, trackedOf } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
 import { chapterTitle, journey, quests, traceFiles, zoneById, zones } from './content.ts';
 import type { Pin } from './world/ZoneScene.ts';
@@ -89,7 +89,7 @@ export function boardOf(save: SaveData, here: string) {
     now: taken.find((t) => t.id === following) ?? main, main, following, taken: taken.filter((t) => t.id !== following), open,
     /** 走到一半、不是下一站的主線 */
     halfway: route.filter((z) => z.id !== heading?.id && begun(z)).flatMap((z) => { const t = actTask(z, p); return t ? [t] : []; }),
-    ahead: route.filter((z) => z.id !== heading?.id && !begun(z)).map((z) => ({ id: z.id, name: z.name, shut: closedTo(z, p) ? (z.term === 'summer' ? '夏天才走得到' : '雪融化了才走得到') : '' })),
+    ahead: route.filter((z) => z.id !== heading?.id && !begun(z)).map((z) => ({ id: z.id, name: z.name, shut: closedTo(z, p) ? (!tooEarly(z, p) ? '還要先去別的地方' : z.term === 'summer' ? '夏天才走得到' : '雪融化了才走得到') : '' })),
     done: zones.flatMap((z) => {
       const ids = [...(p.story[z.story]?.ending ? [z.story] : []), ...quests.filter((q) => q.zone === z.id && stateOf(q, p) === 'done').sort((a, b) => Number(b.thread === 'main') - Number(a.thread === 'main')).map((q) => q.questId)];
       return ids.length ? [{ zone: z.id, name: z.name, ids, side: ids.filter((id) => id.startsWith('q')).length, all: TOWN_QUESTS.filter((q) => q.zone === z.id && q.questId.startsWith('q')).length }] : [];
