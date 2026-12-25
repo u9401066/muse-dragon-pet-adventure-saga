@@ -1,5 +1,6 @@
 /** 地區地圖與室內：小鎮、礦場、森林、推門走進的房間。內容全由 src/content/maps/<地區>.json 決定 */
 import Phaser from 'phaser';
+import { Trail as GroundTrail } from '../../../assets/map/atlas/Trail.ts';
 import { StreetSet, collect, emptyLights } from '../../../assets/map/continuity/set.ts';
 import { mountTraces } from '../../../assets/map/memory/props.ts';
 import { stands } from '../../../assets/map/errands/stands.ts';
@@ -65,6 +66,7 @@ export class ZoneScene extends Phaser.Scene {
   /** 目前踩著的這張圖：整座鎮，或一間房 */
   private map!: Zone;
   party!: Party;
+  private groundTrail: GroundTrail | null = null;
   private props!: Props;
   private air!: Air;
   private street = new StreetSet();
@@ -135,6 +137,7 @@ export class ZoneScene extends Phaser.Scene {
 
     const at = safePosition(map, data.at);
     this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
+    this.groundTrail = room || data.still ? null : new GroundTrail(this, at[0], at[1], CYCLE.hero / 2, map);
     this.party.interest = () => {
       const o = this.near;
       if (!o || o.kind === 'gate' || o.kind === 'building' || o.kind === 'foe' || this.underground(o)) return null;
@@ -672,6 +675,7 @@ export class ZoneScene extends Phaser.Scene {
     this.stride += Math.hypot(p.x - party.x, p.y - party.y);
     if (this.stride > CYCLE.hero / 2) { this.stride = 0; emit('step', this.sole(p.x, p.y)); }
     party.moveTo(p.x, p.y, dt, held);
+    this.groundTrail?.update(p.x, p.y, '', dt);
     this.torch?.setPosition(p.x, p.y - 26);
     if (this.blank?.image.alpha) this.blank.wipe(p.x, p.y, 230 * (1 + boots.sight));
     for (const a of this.actors) {

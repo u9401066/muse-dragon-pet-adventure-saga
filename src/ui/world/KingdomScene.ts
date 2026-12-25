@@ -1,6 +1,7 @@
 /** 王國：五個大區、海岸與王畿連成一片，每區從這頭走到那頭約五分鐘（docs/world-map.md） */
 import { Halo } from './halo.ts';
 import Phaser from 'phaser';
+import { Trail as GroundTrail } from '../../../assets/map/atlas/Trail.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { lens } from '../../../assets/maps/expedition/scale.ts';
 import { latLon } from '../../engine/map.ts';
@@ -20,6 +21,7 @@ export interface KingdomInit { realm: Realm; art: Art; at: [number, number]; wal
 export class KingdomScene extends Phaser.Scene {
   private d!: KingdomInit;
   private party!: Party;
+  private groundTrail: GroundTrail | null = null;
   private country!: Country;
   private daylight!: Outdoors;
   private pace = new Pace();
@@ -50,6 +52,7 @@ export class KingdomScene extends Phaser.Scene {
     const fit = () => cam.setZoom(data.dpr * lens(cam.width / data.dpr, cam.height / data.dpr)); fit();
     this.scale.on('resize', fit); this.events.once('shutdown', () => { this.scale.off('resize', fit); this.path = []; emit('guiding', false); });
     this.party = new Party(this, x * S, y * S, 64, still, data.big);
+    this.groundTrail = still ? null : new GroundTrail(this, this.party.x, this.party.y, CYCLE.hero / 2, realm);
     this.daylight = new Outdoors(this, still, this.party);
     this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party);
     this.party.interest = () => this.country.interest(this.party.dragon);
@@ -127,6 +130,7 @@ export class KingdomScene extends Phaser.Scene {
     this.compose(false);
     this.daylight.update(delta, this.party, hold.on);
     const ground = realm.ground(p.x, p.y), sea = ground === 'b';
+    this.groundTrail?.update(this.party.x, this.party.y, ground, dt);
     if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped = 0; emit('step', ground === '=' ? 'stone' : 'grass'); }
     if (sea && (this.boat.texture.key === 'boat' || Math.hypot(go.x, go.y) > 0.1)) {
       const side = Math.abs(go.x) >= Math.abs(go.y), art = `life-boat-${side ? 'side' : go.y > 0 ? 'front' : 'back'}`;
