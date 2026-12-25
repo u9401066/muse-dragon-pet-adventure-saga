@@ -147,6 +147,8 @@
       "use": "home",
       "art": "items/item-homing-stone.webp"
     },
+    {"id": "grain-share-ring", "name": "分穀戒", "kind": "gear", "slot": "ring", "price": null, "text": "石磨鎮的麵包師傅把一穗麥子刻在戒上。每切一塊，他都會回頭數一數，爐邊還有幾隻小手。", "perk": {"kind": "time", "amount": 0.03}, "art": "items/item-grain-share-ring.webp"},
+    {"id": "ridge-wayfinder", "name": "稜線引路墜", "kind": "gear", "slot": "charm", "price": null, "text": "帶路的老人說，紅針總指著北方。霧散了，才看清墜子上的青山，和眼前的一模一樣。", "perk": {"kind": "sight", "amount": 0.03}, "art": "items/item-ridge-wayfinder.webp"},
     {"id": "court-carrots", "name": "學徒庭甜胡蘿蔔", "price": 5, "text": "學徒庭的菜園裡，兩根胡蘿蔔抱在一起長。孩子捨不得分開，連葉子一起綁。", "art": "items/item-court-carrots.webp", "kind": "food", "effect": {"hunger": 18, "mood": 4}},
     {"id": "oven-onion", "name": "爐烤起司洋蔥", "price": 11, "text": "麵包出爐後，師傅把挖空的紫洋蔥塞滿起司，送進還熱的爐子。", "art": "items/item-oven-onion.webp", "kind": "food", "effect": {"hunger": 39, "mood": 6}},
     {"id": "plum-braid", "name": "李子辮子酥", "price": 18, "text": "燭匠街的姊妹輪流編頭髮。輪到做點心，也給酥皮編了條辮子。", "art": "items/item-plum-braid.webp", "kind": "food", "effect": {"hunger": 29, "mood": 15}},

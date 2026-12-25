@@ -388,6 +388,10 @@
         {
           "kind": "item",
           "id": "mill-loaf"
+        },
+        {
+          "kind": "item",
+          "id": "grain-share-ring"
         }
       ]
     }
