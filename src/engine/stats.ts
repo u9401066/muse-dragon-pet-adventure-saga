@@ -1,4 +1,4 @@
-/** 角色數值：把戰鬥真正用的公式攤開來看（手札「旅伴」）。數字和 duel.ts 的算法一致 */
+/** 角色數值：把戰鬥真正用的公式攤開來看（「旅伴」的狀態頁）。數字和 duel.ts 的算法一致 */
 import type { SaveData } from '../save/types.ts';
 import { breathDamage, comboDamage, type Difficulty, slashDamage } from './battle.ts';
 import { attuned, BREATH, BREATHS, forceOf, type Breath, vigor } from './breath.ts';

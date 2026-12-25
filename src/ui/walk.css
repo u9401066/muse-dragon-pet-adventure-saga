@@ -1,0 +1,70 @@
+/* 走路介面的版面：任務列、齒輪、小地圖、底部列、行動按鈕、浮動搖桿與面板分頁（docs/ui-kit.md「走路介面」）。
+   這裡只管位置與大小；顏色與材質在 assets/ui/controls.css，換皮時不必動這個檔。 */
+.phone { --dock: calc(66px + env(safe-area-inset-bottom)); --top: calc(8px + env(safe-area-inset-top)); }
+
+/* 上方：任務列最多兩行，右邊讓給齒輪 */
+.phone .hud { position: absolute; z-index: 2; top: var(--top); left: 8px; right: 62px; padding: 6px 8px 6px 11px; }
+.objective { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.objective .aim { flex: 1; min-width: 0; min-height: 44px; padding: 0; font: 700 16px/1.4 var(--kai); color: inherit; text-align: left; background: none; border: 0; }
+.objective .aim > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.objective .aim .tag { margin: 0 6px 0 0; font-size: 13px; line-height: 1.4; vertical-align: 1px; }
+.objective .aim small { white-space: nowrap; font: 14px var(--sans); color: var(--soft); }
+.phone .guide-walk { display: grid; flex: none; justify-items: center; align-content: center; gap: 1px; min-width: 50px; min-height: 46px; padding: 2px 6px; font: 700 13px/1.2 var(--sans); border: 2px solid #5a1a0e; border-radius: 6px; }
+.whisper { position: absolute; left: 4px; top: calc(100% + 4px); display: grid; font: 12px/1.45 var(--sans); color: #fff6dc; text-shadow: 0 0 2px #2a1505, 0 0 3px #2a1505, 0 1px 3px #2a1505; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.whisper small { font: inherit; color: inherit; }
+.whisper .c17-save { font-size: 12px; } .whisper .c17-save svg { width: 18px; }
+.phone .cog { position: absolute; z-index: 2; top: var(--top); right: 8px; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; --size: 32px; }
+.mini { position: absolute; right: -54px; top: calc(100% + 6px); width: 92px; height: 92px; padding: 0; background: #ecdcb4; border: 2px solid var(--ink); border-radius: 6px; box-shadow: 0 2px 6px #0004; overflow: hidden; }
+.mini canvas { display: block; width: 100%; height: 100%; }
+.mini span { position: absolute; inset: auto 0 0; font: 700 12px/1.5 var(--sans); color: #fff6dc; background: #3a1c0db8; }
+.phone :is(.toast.under, .sealed) { top: calc(var(--top) + 68px); }
+
+/* 底部列：左邊旅伴，右邊三到四顆按鈕。面板打開時仍在原位 */
+.phone .dock { position: absolute; z-index: 5; inset: auto 0 0; display: flex; align-items: stretch; gap: 2px; min-height: var(--dock); padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); border-width: 2px 0 0; border-radius: 0; }
+.dock > button { position: relative; padding: 0; color: inherit; background: none; border: 0; border-radius: 6px; }
+.dock [class^=gem-] { flex: 0 1 60px; min-width: 46px; display: grid; justify-items: center; align-content: center; gap: 1px; font: 700 13px/1.25 var(--sans); --size: 34px; }
+.dock .pals { flex: 1 1 124px; min-width: 0; display: flex; align-items: center; justify-content: flex-start; gap: 8px; padding: 0 4px; }
+.pal { position: relative; flex: 0 1 62px; min-width: 0; display: grid; justify-items: center; align-content: start; gap: 2px; height: 52px; }
+.pal .face { width: 38px; height: 38px; font-size: 20px; }
+.pal em { position: absolute; top: 26px; right: calc(50% - 30px); padding: 0 4px; border-radius: 7px; font: 700 11px/14px var(--sans); white-space: nowrap; }
+.pal .c17-xp[data-size=party] { max-width: none; margin: 0; }
+.pal > i { display: block; width: 100%; height: 4px; border-radius: 2px; overflow: hidden; } .pal > i b { display: block; height: 100%; }
+/* 紅點：沒有字時是一個小圓點 */
+.heed { position: absolute; top: -1px; right: 2px; display: grid; place-items: center; min-width: 19px; height: 19px; padding: 0 3px; border-radius: 10px; font: 700 12px/1 var(--sans); } .heed:empty { min-width: 13px; width: 13px; height: 13px; padding: 0; }
+.pal .heed { top: -2px; right: calc(50% - 26px); }
+
+/* 行動按鈕：在底部列正上方，寬而不高 */
+.phone .act { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: calc(var(--dock) + 8px); max-width: 340px; min-height: 48px; margin: 0 auto; padding: 5px 16px; border: 2px solid #5a1a0e; border-radius: 6px; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+
+/* 浮動搖桿：整片地圖都按得到，壓在所有按鈕下面 */
+.reach { position: absolute; z-index: 1; inset: 0 0 var(--dock); touch-action: none; }
+.stick { position: absolute; width: 116px; height: 116px; margin: -58px; border-radius: 50%; pointer-events: none; }
+.stick i { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px; border-radius: 50%; }
+.phone .walk-tip { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(var(--dock) + 70px); text-align: center; font: 700 17px/1.5 var(--kai); color: #fff6dc; text-shadow: 0 0 3px #2a1505, 0 0 6px #2a1505, 0 1px 4px #2a1505; opacity: .92; pointer-events: none; animation: tip-in 1s ease-out both; }
+@keyframes tip-in { from { opacity: 0; } }
+
+/* 面板：讓出底部列。沒有分頁列的內頁（讀信、重讀、作答）用整個畫面，底部列先收起來 */
+.panel { position: absolute; z-index: 4; inset: 0 0 var(--dock); }
+.panel > .sheet { inset: calc(6px + env(safe-area-inset-top)) 6px 6px; padding: 8px 12px 10px; gap: 8px; }
+.panel:has(> .sheet):not(:has(> .sheet > .ribbon)) { bottom: 0; z-index: 6; }
+.phone:has(> .panel > .sheet):not(:has(> .panel > .sheet > .ribbon)) > .dock { visibility: hidden; }
+.ribbon { flex: none; display: flex; gap: 4px; margin: 0 -4px; padding-bottom: 5px; border-bottom: 1px solid #81562a; }
+.ribbon [role=tablist] { flex: 1; min-width: 0; display: flex; gap: 3px; }
+.ribbon button { position: relative; min-width: 44px; min-height: 44px; padding: 2px; border: 1px solid #79502b; border-radius: 5px; font: 700 15px/1.2 var(--sans); color: var(--ink); background: linear-gradient(#fff6d9,#ead09a); box-shadow: inset 0 1px #fffbdf, inset 0 -2px #be945a; }
+.ribbon [role=tab] { flex: 1 1 0; white-space: nowrap; }
+.ribbon .shut { flex: none; font-size: 26px; }
+.ribbon .heed { top: -4px; right: -2px; z-index: 1; }
+.jumps { flex: none; display: flex; gap: 6px; } .jumps button { flex: 1; min-height: 44px; padding: 2px 6px; border: 1px solid #a47237; border-radius: 22px; background: #fff8e4; font: 700 15px/1.2 var(--sans); } .jumps small { margin-left: 5px; color: var(--red); font-size: 13px; }
+.panel .sheet .jumps + .scroll > h3:first-child { margin-top: 0; }
+
+/* 分頁裡的內容收緊一點，少捲動 */
+.panel .grow > h3:first-child { margin-top: 0; } .panel .grow .row > .go { margin-top: 0; }
+.panel .practice .pick { margin: 6px 0; } .panel .practice .pick > div { gap: 5px; } .panel .practice .pick button { padding-inline: 6px; }
+
+/* 橫拿：小地圖移到任務列旁邊，列高不變 */
+@media (max-height: 520px) and (min-width: 416px) {
+  .phone .hud:has(.mini) { right: 130px; }
+  .hud .mini { top: -2px; right: -68px; width: 62px; height: 62px; } .mini span { display: none; }
+  .phone .act { max-width: 300px; min-height: 44px; }
+  .phone .walk-tip { bottom: calc(var(--dock) + 56px); }
+}
