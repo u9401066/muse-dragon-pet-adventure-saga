@@ -17,6 +17,9 @@ const gestures: Readonly<Record<string, Gesture | undefined>> = {
   'reed-maker': { base: 'npc-jarro', idle: 'npc-jarro', action: 'npc-jarro-play', pauseNear: true, rhythm: [7200, 5100] },
 };
 
+/** 特殊姿態只畫一張。腳底仍須對準，三向檢查只套用於平時的立牌。 */
+export const gestureImages = new Set(Object.values(gestures).flatMap(g => g ? [g.idle, g.action].filter(key => key !== g.base) : []));
+
 /** 分包和遊戲共用同一份清單，只有該角色登場的地區才載入。 */
 export function includeGestures(here: Set<string>): void {
   for (const g of Object.values(gestures)) {
