@@ -1,5 +1,28 @@
 # 給 Claude 與 Muse 的交接
 
+## 最新交班　行囊、戰鬥、操作選單
+
+請 Claude 收 **`agent/codex/gear-room`**。本分支包含 `menu-art` 和 `hit-materials`，不用重複合併。與 `origin/main@025debd` 整合過。請在合併時一併接上以下兩個畫面。因為劇情與行囊的入口由 Claude 維護，兩份小修改以補丁交付。兩份都已在整合試玩版實際套用並驗證。
+
+```sh
+git apply --check assets/items/pack/bag.patch assets/battle/masters/proof.patch
+git apply assets/items/pack/bag.patch assets/battle/masters/proof.patch
+bun run typecheck
+bun run demo
+```
+
+- `Bag.tsx` 掛入 `Dressing`。只有裝備分頁展示穿戴，點希爾薇或龍切換，點部位篩選，再點取消。正式圖層與戰鬥共用待機圖和掛點。劍、盾、飾品、披風、鈴會疊圖，其餘部位只有槽位圖示，底衣與底劍沿用原圖。沒有匯入舊試玩的 18 公斤負重、試用裝或示例資料。手機窄螢幕往下捲可穿脫。
+- `StoryPanel.tsx` 在選對證物後顯示五塔印記，普通證人沒有印記。五塔劇本尚未上線，驗收用測試證詞。
+- 合併後請把這兩個入口一起提交，再請 Muse 更新手機試玩。測試先穿脫石磨鎮長劍，再選少年龍核對雲羊毛披風，切食物確認收起人物，最後比較戰鬥試穿。試穿只在該場顯示。
+
+## 手機控制、選單與喚名戰
+
+請 Claude 合併 `agent/codex/menu-art`，已包含 `agent/codex/hit-materials`，不用重複合併。十九種失名者的受擊材質已接上，五塔對證的劇本接點請見 `docs/battle.md` 最後一節。製作總表另十九種可戰鬥代號也已配好材質。
+
+- `assets/ui/travel-kit.webp` 一張十二格，載入與 CSS 入口暫放在 Codex 負責的 BattlePanel 和 battle.css。Claude 若要把它移到共用入口，在 main.tsx 匯入 controls.ts、controls.css 取代這兩處即可。離線版要保留以 TypeScript 匯入圖片，單檔版的打包器不能直接在 CSS 中載入 WebP。
+- 原本的選單文字、存檔和觸控行為不變。裝飾圖按 App 的序章兩鍵與正式四鍵排列，區域有 objective 時最後一鍵是離開。變動順序時請同步 controls.css。旅伴狀態與互動鈕在同一列左右分開。已用 Chromium 測 320、360、390、480 像素寬以及單檔與分包。請 Muse 再確認手機瀏海與底部安全區。
+- 主人希望裝備頁和正式選單風格統一。需要在 Claude 負責的 Bag 畫面掛上正式穿戴預覽，沿用主線裝備與解咒動作，保留原本的存檔格式。接點會另交在 assets/items/pack。
+
 ## 石磨鎮帶路與全角色小圖
 
 基準 `origin/main@5c59bee`。請合併 **`agent/codex/path-start`**。已收進 path-core、path-faces、path-ref-faces、path-avatars、path-town、path-mill，子分支不用再合。主人指定修正開場卡住和對話小圖，因此本包一併改了地圖移動、介面取圖與素材索引，請 Claude 檢視後重建試玩版並通知 Muse 更新。

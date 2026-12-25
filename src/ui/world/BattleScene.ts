@@ -1,4 +1,5 @@
 /** 等身戰鬥演出（docs/battle.md）：左右對戰、同一條地面線、依公尺縮放。勝負由 src/engine/duel.ts 決定 */
+import { scatter } from '../../../assets/battle/impact.ts';
 import Phaser from 'phaser';
 import type { Foe } from '../../content/schema.ts';
 import { BREATH, breathOf, type Breath } from '../../engine/breath.ts';
@@ -205,8 +206,9 @@ export class BattleScene extends Phaser.Scene {
     this.tweens.add({ targets: t, alpha: 0, delay: 600, duration: 350, onComplete: () => t.destroy() });
   }
   /** 弧光穿過接觸點，正反手交錯。劍尖與劍尾收細，亮芯只停留幾幀。 */
-  private blade(angle: number, weight = 1): void {
+  private blade(angle: number, hit: 'cut' | 'slash' | 'finish'): void {
     if (this.d.still) return;
+    const weight = hit === 'finish' ? 1.38 : hit === 'cut' ? .86 : 1;
     const key = 'battle-blade';
     if (!this.textures.exists(key)) this.textures.addCanvas(key, canvas(180, 72, 2, ({ g }) => {
       g.shadowBlur = 8; g.shadowColor = '#ff9322';
@@ -223,7 +225,7 @@ export class BattleScene extends Phaser.Scene {
     g.setScale(scale * .72, scale);
     this.tweens.add({ targets: g, scaleX: scale, duration: 58, ease: 'Cubic.out' });
     this.tweens.add({ targets: g, alpha: 0, scaleY: 0, delay: 58, duration: 130, onComplete: () => g.destroy() });
-    this.sparks(x, y, 1, 0xffb541, weight);
+    scatter(this, this.d.foe, x, y, this.m, this.h * .93, hit);
   }
 
   /** 劍尖在前方約一公尺。小型對手站得遠，希爾薇要多踏半步。 */
@@ -240,7 +242,7 @@ export class BattleScene extends Phaser.Scene {
     });
     this.time.delayedCall(this.d.still ? 0 : 235, () => {
       onHit();
-      this.blade(34); this.hurt(this.foe, 1, 48, .15);
+      this.blade(34, 'slash'); this.hurt(this.foe, 1, 48, .15);
       this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), '#8f2d1b');
     });
   }
@@ -341,7 +343,7 @@ export class BattleScene extends Phaser.Scene {
     this.time.delayedCall(this.d.still ? 0 : 380, () => {
       onHit();
       const air = BREATH[breathOf(this.d.foe.kind)];
-      this.sparks(this.foe.x, this.mid(this.foe), 1, Phaser.Display.Color.HexStringToColor(air.glow[2]).color, 1.15);
+      if (!this.d.still) scatter(this, this.d.foe, this.foe.img.x, this.mid(this.foe), this.m, this.h * .93, 'breath');
       this.hurt(this.foe, 1, 60, .22);
       this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), air.color, 38);
     });
@@ -363,7 +365,7 @@ export class BattleScene extends Phaser.Scene {
     [36, -42, 17].forEach((angle, i) => this.time.delayedCall(560 + i * 150, () => {
       const finish = i === 2;
       this.pose(this.sylvie, i === 1 ? 'guard' : 'attack', 320, 'idle');
-      this.blade(angle, finish ? 1.38 : .86);
+      this.blade(angle, finish ? 'finish' : 'cut');
       this.hurt(this.foe, 1, finish ? 82 : 32, finish ? .28 : .12);
       if (finish) {
         onHit();

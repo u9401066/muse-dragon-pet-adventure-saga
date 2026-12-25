@@ -1,4 +1,5 @@
 /** 喚名戰（docs/battle.md）：上方血量與真名，下方星星、計時、題目與技能 */
+import '../../assets/ui/controls.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { Foe, Question } from '../content/schema.ts';
 import { BREATH, breathOf } from '../engine/breath.ts';

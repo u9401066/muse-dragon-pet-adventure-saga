@@ -1,0 +1,39 @@
+/* 正式裝備頁和戰鬥試穿共用舊試玩大廳的燈光、鑲邊和槽位。 */
+.dressing .owners { display: flex; gap: 3px; margin-bottom: 4px; }
+.dressing .owners button {
+  flex: 1; min-height: 44px; background: linear-gradient(#fff7db,#ebcf99);
+  color: #54371b; border: 1px solid #94642d; border-radius: 5px; font-weight: 700;
+}
+.dressing .owners [aria-pressed=true] { background: var(--hide); color: #fff0bc; box-shadow: var(--brass); }
+.dressing .hall,.phone .fittings {
+  position: relative; background: #2b2119 var(--armory) center / cover no-repeat;
+  box-shadow: var(--brass); border-radius: 7px; border: 2px solid #3b2112;
+}
+.dressing .hall { display: flex; align-items: center; justify-content: space-between; padding: 8px; min-height: 255px; overflow: hidden; }
+.dressing .rack { display: grid; gap: 3px; z-index: 1; }
+.dressing .rack button {
+  display: grid; justify-items: center; place-content: center; width: 47px; height: 45px;
+  background: #231c16 var(--socket) center / 100% 100%; color: #fceac0; font: 12px/13px var(--sans);
+  text-shadow: 1px 1px 2px #000; border: 1px solid #866542; border-radius: 5px; padding: 0;
+}
+.dressing .rack img { width: 27px; height: 27px; object-fit: contain; filter: drop-shadow(1px 1px 2px #000); }
+.dressing .rack .vacant img { opacity: .53; filter: sepia(.9) grayscale(.6) brightness(1.5); }
+.dressing .rack .equipped { background-color: #753518; border-color: #f4cd78; box-shadow: inset 0 0 7px #ffc251; }
+.dressing .rack [aria-pressed=true] { outline: 2px solid #ffdf83; outline-offset: 0; box-shadow: inset 0 0 12px #ffbb48; }
+.dressing .dressed { position: absolute; width: min(100%,305px); aspect-ratio: 1200 / 1024; left: 47%; bottom: 4%; transform: translateX(-50%); pointer-events: none; filter: drop-shadow(0 3px 3px #160c07b3); }
+.dressing .dragon,.dressing .juvenile { left: 49%; bottom: 9%; width: min(86%,260px); }
+.dressing .dressed img { position: absolute; max-width: none; }
+.dressing .body { width: 100%; inset: 0; }
+.dressing :is(.weapon,.bell) { z-index: 1; }
+.phone .fittings { padding: 8px; gap: 5px; }
+.phone .fittings button { background: radial-gradient(ellipse at 50% 30%, #926d4bda, #281509f5 75%); color: #fff3cf; border: 1px solid #b38a55; border-radius: 4px; }
+.phone .fittings button[aria-pressed=true] { background: #82371b; border-color: #ffe79c; box-shadow: inset 0 0 0 2px #c69243; }
+.phone .fittings button img { filter: drop-shadow(1px 2px 2px #130900); }
+.phone .bag:has(.dressing) { gap: 6px; padding-block: 12px; }
+.phone .bag:has(.dressing) .tabs { grid-template-columns: repeat(6,minmax(0,1fr)); }
+@media (max-width: 355px) {
+  .dressing .sylvie { left: 48%; width: 91%; bottom: 9%; }
+  .dressing .dragon,.dressing .juvenile { left: 50%; width: 80%; bottom: 14%; }
+  .phone .bag:has(.dressing) .tabs { gap: 1px; }
+  .phone .bag:has(.dressing) .tabs button { font-size: 13px; }
+}
