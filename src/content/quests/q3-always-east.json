@@ -96,7 +96,7 @@
     "a02": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "湯都快涼了。先生，你為什麼每次都要先轉椅子，才肯喝湯？",
+      "text": "湯都快涼了。老客人，您為什麼每次都要先轉椅子，才肯喝湯？",
       "en": "Your soup is getting cold. Why do you turn your chair?",
       "next": "a03"
     },
@@ -270,7 +270,7 @@
     "c05": {
       "type": "line",
       "speaker": "harold",
-      "text": "第六條路拐個彎，也是往那裡去。可是地圖上，那裡什麼都沒有呀。",
+      "text": "第六條路拐個彎，也是往那裡去。可是地圖上，那裡什麼都沒有啊。",
       "en": "The sixth road goes there, too. But there is nothing there.",
       "listen": "nothing",
       "next": "c06"
@@ -362,7 +362,7 @@
     },
     "d07": {
       "type": "narration",
-      "text": "那天的湯，佩拉少放了半匙鹽。班諾轉好椅子，喝了一口，停下來，又喝一口。今天的湯有味道了！他一共喝了三碗，哈洛站在旁邊，一碗一碗替他數。",
+      "text": "那天的湯，佩拉少放了半匙鹽。班諾轉好椅子，喝了一口，停下來，又喝一口。今天的湯有味道了！他一共喝了三碗，哈洛站在旁邊，一碗一碗幫他數。",
       "en": "Pella uses less salt today. Benno turns his chair. He eats one bowl. Then two. Then three!",
       "listen": "three",
       "next": "e01"
@@ -371,6 +371,12 @@
       "type": "ending",
       "endingId": "two-windows",
       "title": "兩扇窗",
+      "thought": {
+        "saw": "老客人在旅店朝東坐，到了雷痕崖，卻朝南坐。",
+        "guessed": "多恩說，他看的不是同一個地方，不會是班諾。",
+        "but": "我們在地圖上拉了三條線，全都指著同一塊空白。",
+        "so": "原來站的地方不同，方向就不同。他一直看著自己的家。"
+      },
       "rewards": [
         {
           "kind": "coins",
