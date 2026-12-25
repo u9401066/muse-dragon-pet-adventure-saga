@@ -2684,3 +2684,15 @@
 | `battle/spells/wind.webp` | 風息，飛羽迴旋六格 | 1536×256 WebP | 185888 | `b714db2d301d06c6c35ee6a2587079f0848b5c47679524311c6ec4c8723ca5cb` | Codex 原創，Canvas 程序繪製 |
 | `battle/spells/ice.webp` | 冰息，腳邊凝霜六格 | 1536×256 WebP | 147696 | `15a557eef050f1aab09867e4e5accc13151e8379966f8e15c5655061fca6572f` | Codex 原創，Canvas 程序繪製 |
 | `battle/spells/earth.webp` | 土息，玄武岩柱拔地而起六格 | 1536×256 WebP | 152204 | `5f4dafa84c2e3435cfc648a7ec98ec3e9f12e8e2eb388cdda0cba10d6bbdf663` | Codex 原創，Canvas 程序繪製 |
+| `portraits/malu-neutral.webp` | 瑪露平常表情半身立繪 | 1024×1024 WebP | 170112 | `ef7658dd75b5b84147269fc0d7e4830aa7bdbc1f30ec62a54935430f29615f36` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/toby-neutral.webp` | 托比平常表情半身立繪 | 1024×1024 WebP | 134710 | `9f0dfce3481f8583810c72a2623bc985ae5b9e2db1b8a184c6a7a782c8f160fb` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/wendy-neutral.webp` | 溫蒂平常表情半身立繪 | 1024×1024 WebP | 173870 | `947a23b016f837c4de52f28170e05452924b42fab9b189199c113f5f00b21a26` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/sam-neutral.webp` | 山姆平常表情半身立繪 | 1024×1024 WebP | 142890 | `aaf0e56bdf35ce7f0f028bdb85d2f0d1ff012f9bc136520d2a3908954c99c6f7` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/noah-neutral.webp` | 諾亞平常表情半身立繪 | 1024×1024 WebP | 124678 | `bb88e384807c96185496568c624afea0c74ff6edf29710aea823e69e67cf35b6` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/dolly-neutral.webp` | 桃樂平常表情半身立繪 | 1024×1024 WebP | 161282 | `9743e60e966de5c74e862e3a4375983122fa429b7216c75e850e401981584e45` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/theo-neutral.webp` | 提歐平常表情半身立繪 | 1024×1024 WebP | 154944 | `5f5bbab0543a226a375a1c72c3abd29c74c5bbb138b44f64e42a83bf050ddc13` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/kober-neutral.webp` | 寇爾平常表情半身立繪 | 1024×1024 WebP | 149562 | `39b78c721c390ddf6c178968c6b10766afc9e6a195782b7d9ab82c1b53bc1f91` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/mindy-neutral.webp` | 敏蒂平常表情半身立繪 | 1024×1024 WebP | 166840 | `86d70b792482449ca07e2c2ae9fa0970c4329cbd653929fc84466ff7c256a713` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/peter-neutral.webp` | 彼得平常表情半身立繪 | 1024×1024 WebP | 127824 | `2f2b2fe0e473aec65a03437244d0193faa6f47de7c58756d0d53f20763629106` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/joseph-neutral.webp` | 約瑟平常表情半身立繪 | 1024×1024 WebP | 149678 | `cacc6e0526824b82d9e35e38621b659b5ba20832ac99e1d778facf759bbe8f48` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
+| `portraits/sophie-neutral.webp` | 蘇菲平常表情半身立繪 | 1024×1024 WebP | 142240 | `84720b39b22a6ef297b1d2b8d4ba3f7b6afdcff0c7633591d8f43e65db06f3ef` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，對話頭像沿用同一張臉 |
