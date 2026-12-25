@@ -2637,3 +2637,33 @@
 | `portraits/wind-granny-gentle.webp` | 守塔的老奶奶對話立繪（wind-granny-gentle） | 1024×1024 WebP | 127688 | `41f61dbb81c2b5c356c8bfa8d5c6932c789a9ceabb3d4e51336242091bba3d5c` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md 風鈴哨塔人物設定，褪色藍長衫、白眉，或紅格頭巾、木夾與藤籃。中古奇幻寫實筆觸 |
 | `portraits/wind-granny-sad.webp` | 守塔的老奶奶對話立繪（wind-granny-sad） | 1024×1024 WebP | 126900 | `28dea6f8e752651688a9b146919113b75d3fdbea6bd56f89e69feb04ea6e5a87` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md 風鈴哨塔人物設定，褪色藍長衫、白眉，或紅格頭巾、木夾與藤籃。中古奇幻寫實筆觸 |
 | `portraits/wind-granny-smile.webp` | 守塔的老奶奶對話立繪（wind-granny-smile） | 1024×1024 WebP | 126888 | `f4f3f809b679c67909f6e2b8df6c902a3a1cbe4dda2a7199b6cc7d891811ef8e` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md 風鈴哨塔人物設定，褪色藍長衫、白眉，或紅格頭巾、木夾與藤籃。中古奇幻寫實筆觸 |
+| `ui/skills/dawn-drill.webp` | 技能「晨練」 | 128×128 WebP | 6488 | `604435dfb6cf3d1d14f3a114dd6cf458af618d680ff7be497ce172de9106dc0d` | ImageGen 原創，ImageMagick 製版。晨光中的劍，木刻墨線、淡彩透明底 |
+| `ui/skills/first-step.webp` | 技能「搶先一步」 | 128×128 WebP | 5288 | `27169dc0b8e0c57c9e62ce7c6eac17e03d6a3071eff3ccab66d4d9cb713008bc` | ImageGen 原創，ImageMagick 製版。往前跨出一步，木刻墨線、淡彩透明底 |
+| `ui/skills/slant-moon.webp` | 技能「斜月」 | 128×128 WebP | 3950 | `cadb5424cf7fd9a12772c7f45a7f30bd50d46812d9eca8ebaa0af39cc068c754` | ImageGen 原創，ImageMagick 製版。斜斜的月牙劍光，木刻墨線、淡彩透明底 |
+| `ui/skills/breathe-together.webp` | 技能「和龍一起呼吸」 | 128×128 WebP | 9046 | `50e219e634ceb947113346f1e22639c7399d289df032667b37d729d9151d268d` | ImageGen 原創，ImageMagick 製版。劍與龍的吐息，木刻墨線、淡彩透明底 |
+| `ui/skills/full-moon.webp` | 技能「滿月」 | 128×128 WebP | 8954 | `1c09bcd5eeda82efbddf426b11add362c59ae9a984efbbebee2642df01f38680` | ImageGen 原創，ImageMagick 製版。劍光畫出的圓月，木刻墨線、淡彩透明底 |
+| `ui/skills/stand-firm.webp` | 技能「站穩」 | 128×128 WebP | 7532 | `ef2086e31f8c80546a7c6ac135d0d994dab173e38d951fe844098d8f5aa9ccbe` | ImageGen 原創，ImageMagick 製版。站穩的雙靴，木刻墨線、淡彩透明底 |
+| `ui/skills/look-first.webp` | 技能「先看一眼」 | 128×128 WebP | 8976 | `b4e1d9ea1d2b8792efafb88e3f864eb686555cafa9e269504f5993d92022ebb0` | ImageGen 原創，ImageMagick 製版。一隻眼睛，木刻墨線、淡彩透明底 |
+| `ui/skills/no-retreat.webp` | 技能「不退」 | 128×128 WebP | 8064 | `a23ecfc1e70c5d642fff3618b46ed5969cb7c181acee99ade761527ae7ca9531` | ImageGen 原創，ImageMagick 製版。插在地上的盾，木刻墨線、淡彩透明底 |
+| `ui/skills/look-twice.webp` | 技能「再看一眼」 | 128×128 WebP | 5042 | `62847119914956c831e836cb7f842f2ef98fc4287fe9691ce0a7c6d821ab3ba6` | ImageGen 原創，ImageMagick 製版。回頭望的雙眼，木刻墨線、淡彩透明底 |
+| `ui/skills/shield-wall.webp` | 技能「守住大家」 | 128×128 WebP | 7558 | `9ee6d7d2bf7e917877f8fb6d7c8f55551eefb4cc264ea7092c166f89af287c5f` | ImageGen 原創，ImageMagick 製版。並排的三面盾，木刻墨線、淡彩透明底 |
+| `ui/skills/lead-way.webp` | 技能「領路」 | 128×128 WebP | 3728 | `31b0b35e2ff4cc1429d30fffc48f989ab1ed16bbaf37ed6a1fd508657aa1a49a` | ImageGen 原創，ImageMagick 製版。指路的手，木刻墨線、淡彩透明底 |
+| `ui/skills/count-beats.webp` | 技能「數拍子」 | 128×128 WebP | 6758 | `7561398978350a3d0fe5ed2b2ca119999ab1c665f4e7aefe04a3a14fa0e2effe` | ImageGen 原創，ImageMagick 製版。打拍子的木棒，木刻墨線、淡彩透明底 |
+| `ui/skills/sharp-eyes.webp` | 技能「沿路留心」 | 128×128 WebP | 7424 | `5d1fa22fb07d03bff05965fc56fc32e1237a149fa0977793ffc8fc1c7db0a490` | ImageGen 原創，ImageMagick 製版。葉子後的莓果，木刻墨線、淡彩透明底 |
+| `ui/skills/far-gaze.webp` | 技能「遠望」 | 128×128 WebP | 7250 | `a8906693462b808327225cc279991d54a69bf96815b0cb0273ddde2cfc6c5881` | ImageGen 原創，ImageMagick 製版。站在高處遠望的人，木刻墨線、淡彩透明底 |
+| `ui/skills/try-again.webp` | 技能「錯了再想」 | 128×128 WebP | 6334 | `51b9397bd446be67b779ae45ddad03339475cb68f70a211be6b5a62c7769ed11` | ImageGen 原創，ImageMagick 製版。擦去舊筆跡重新落筆，木刻墨線、淡彩透明底 |
+| `ui/skills/fire-1.webp` | 技能「燎原」 | 128×128 WebP | 8304 | `d6b0055bf044c334447025a10a5c2b097a20a6111a068f21138bbfe76eb41b73` | ImageGen 原創，ImageMagick 製版。草尖上蔓延的火，木刻墨線、淡彩透明底 |
+| `ui/skills/fire-2.webp` | 技能「添柴」 | 128×128 WebP | 7672 | `02b13bc1775e94e78736adb1853be876e110aea722701ff094141257e6d9cb0b` | ImageGen 原創，ImageMagick 製版。木柴上的火苗，木刻墨線、淡彩透明底 |
+| `ui/skills/fire-3.webp` | 技能「爐心」 | 128×128 WebP | 6036 | `9698eb599a4e5af8d84f5da18fb210ae5ace508fbb909c6a9514c3f737cbb9bd` | ImageGen 原創，ImageMagick 製版。燒紅整片天際的火光，木刻墨線、淡彩透明底 |
+| `ui/skills/wood-1.webp` | 技能「回春」 | 128×128 WebP | 6728 | `b9a4da86b13b8e1b6249a133efeb9569a486434bf521b44d244375e430cdd2bf` | ImageGen 原創，ImageMagick 製版。迎風的新葉，木刻墨線、淡彩透明底 |
+| `ui/skills/wood-2.webp` | 技能「發芽」 | 128×128 WebP | 6442 | `bb291110d142f6a31f2ec9e758707d6213ac913efd233c10fb55f8ecbd8fca49` | ImageGen 原創，ImageMagick 製版。從石縫冒出的芽，木刻墨線、淡彩透明底 |
+| `ui/skills/wood-3.webp` | 技能「成蔭」 | 128×128 WebP | 7614 | `4c5ab7432bd77cd45e88cdab5d3030fc94c9ba9156836c252416a23926734df8` | ImageGen 原創，ImageMagick 製版。枝葉成蔭的大樹，木刻墨線、淡彩透明底 |
+| `ui/skills/ice-1.webp` | 技能「霜鎖」 | 128×128 WebP | 7666 | `f0fe59ee54165da6c5c887f181eda9ef56c40c70723600690c223086667670ee` | ImageGen 原創，ImageMagick 製版。靴邊的一圈霜，木刻墨線、淡彩透明底 |
+| `ui/skills/ice-2.webp` | 技能「結冰」 | 128×128 WebP | 6676 | `d21ed6c9e3b586d87b57b08995c2b238edb6f348d3afc07e4fa0e2fb6ed72dcb` | ImageGen 原創，ImageMagick 製版。冰面上的裂紋，木刻墨線、淡彩透明底 |
+| `ui/skills/ice-3.webp` | 技能「封河」 | 128×128 WebP | 9232 | `f695825bf787c4884ed78bb8c4fca78e393c1cd16cc6739a2b02e1b846c67213` | ImageGen 原創，ImageMagick 製版。封凍的河面，木刻墨線、淡彩透明底 |
+| `ui/skills/wind-1.webp` | 技能「疾風」 | 128×128 WebP | 9878 | `afecc0a6b0eb3021d57b9bb351d2bbfbababb0c486a02f3da09b107c219d0b00` | ImageGen 原創，ImageMagick 製版。推著人前進的風，木刻墨線、淡彩透明底 |
+| `ui/skills/wind-2.webp` | 技能「乘風」 | 128×128 WebP | 6224 | `714c2810f8de0ff41a7fd005490c0e2b7c723c120b4214919ab22d4c5c007789` | ImageGen 原創，ImageMagick 製版。張開的龍翼，木刻墨線、淡彩透明底 |
+| `ui/skills/wind-3.webp` | 技能「滿帆」 | 128×128 WebP | 8956 | `7473299368638aaaa43ea5b2cf8df8187379090b7473f571e514ae65eb188aaf` | ImageGen 原創，ImageMagick 製版。捲成一圈的羽毛，木刻墨線、淡彩透明底 |
+| `ui/skills/earth-1.webp` | 技能「山壁」 | 128×128 WebP | 5934 | `e11782298fc3e59211409246141baf98612a1d6f36a788056082c7e97b28a16e` | ImageGen 原創，ImageMagick 製版。聳立的石壁，木刻墨線、淡彩透明底 |
+| `ui/skills/earth-2.webp` | 技能「落石」 | 128×128 WebP | 4506 | `9128e4b10c79d164154dff1623469b88029de88187112dd9550950482f15c9d8` | ImageGen 原創，ImageMagick 製版。落下的碎石，木刻墨線、淡彩透明底 |
+| `ui/skills/earth-3.webp` | 技能「山牆」 | 128×128 WebP | 3736 | `b9ef1cddc9e6024cec46fbe2e335503b2a22ff4d47c26c3efb71e681e2133b30` | ImageGen 原創，ImageMagick 製版。綿延的山峰，木刻墨線、淡彩透明底 |
