@@ -1332,6 +1332,12 @@
 | `map/horizon/three-lamps-harbor.webp` | 三燈港遠景，清水斷崖與三座燈塔 | 2172×354 WebP | 217960 | `c0468b2d816890adce3ae3a7cc3efeaa3f13a6dcec7f1060ff66f3992b73d01e` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/horizon/thunder-cliff.webp` | 雷痕崖遠景，玉山群峰與星穹 | 2172×354 WebP | 190538 | `45f9e791974c9c745d9c036488630cdfc7a97e4945c89342b688b7cbbc4023d4` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/horizon/turnback-reef.webp` | 回頭礁遠景，潮池與海蝕拱門 | 2172×354 WebP | 232156 | `b15a7e16c69c376912f46f63b50188914b5b5d013a0590ff337984667dfb524d` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/shale.webp` | 積雪板岩與冰柱 | 348×193 WebP | 26266 | `18e96e1bcfb95b5d75eae5483e57c57b0e398f0c7b1953feb90f71a68dae3f21` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/pine.webp` | 玉山圓柏與碎石坡 | 348×193 WebP | 30968 | `12e3d3c7e1eac3150bb088022c980899c0a8e6d5cb21fd6ff0ce4b9dbdd42315` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/marble.webp` | 蕨根與大理岩壁 | 348×193 WebP | 33316 | `9d3275ce931d088147619027139af5f991077b0a3fd3a6e68f8a7271cf064311` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/basalt.webp` | 地衣與藤壺礁岩 | 348×193 WebP | 31072 | `4d06709609aa27c1e66eaaad80ee473eea4b55a6bb8d9a17d4bc9b0e575bd607` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `ref/town-horizons.jpg` | 城鎮遠景手機畫面，石磨鎮、三燈港、西岸與雷痕崖 | 1464×786 JPEG | 462383 | `67d25f009318cf52021c3f4caabb11d8f88dadf6a0ca3a5766482fce513ed2ec` | 本作試玩版截圖，供交班檢查 |
+| `ref/town-edges.jpg` | 石磨鎮西岸與三燈港南端更動前後 | 1488×798 JPEG | 356206 | `c1a2e8daf3f2baf6ecc7d0f13b64883b3e007846b2b67a7f8b8445388f5d4523` | 本作場景截圖，供交班檢查 |
 | `scenes/m3-black-white--d03.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 121732 | `c74fbfc2f274d117a2bb3ee20494a86bd03413ef71b4850797476dfa82737128` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。長凳底下抽出裂成六片的薄木板，幼龍趴著看（字只畫局部刻痕） |
 | `scenes/m3-black-white--f04.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 119658 | `a23fd7a0ba4ae571144fb0537feac597516f90ce39d863001e2ce9ce6052923a` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。學舍門口，鎮民排隊把白麥粒放進陶罐，波頓空著手站在貝嬸旁邊 |
 | `scenes/m3-black-white--g05.webp` | 章回插圖，黑麥粒，白麥粒 | 1080×720 WebP | 98712 | `c10dd06e92a3361e5d3bf2e3d87f0f87eb385cb08782658468840fbaab876660` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。葛羅兩手叉在胸前擋住學舍的門，回頭眨眼 |
