@@ -81,3 +81,16 @@
 - 玩家觀察、讀信、找證據。遇到失名者時由希爾薇護在前面，龍靠近辨認熟悉的氣味、節拍或動作。復名後先演一個日常動作，讓人看懂牠找回了什麼。
 - 建議先做百塘田一處。核對 `done:s5-what-a-coincidence` 與 `end-a`，走既有 `kingdom-traces.json` 回訪機制。場景原有通道、謎題與回程不變。檢查舊存檔、沿路走、夜景、迷霧和手機縮圖。石磨鎮與雁歸驛待 Claude 確認敘事時機再接。
 - 對照 `docs/style.md`、`docs/taiwan.md`、`docs/east-letters.md`、`docs/traces.md`、`src/content/readings/e3-001.json`、`src/content/roads/s5-what-a-coincidence.json`。圖為 ImageGen 原創，以 ImageMagick 轉檔，只在美術參考區使用。
+
+## 百塘田可試跑稿，交給 Claude
+
+〈雨的那份飯〉以 [JSON 試稿](s5-rains-supper.json) 為準，沿用 [短篇提案](pond.md) 的兩種觀察順序。多了一張閘屋留飯簿和老婆婆留下的紙條。四題已由未參與出題的審讀者盲答，四題與答案一致。兩個結局先留白，回訪見 [兩份場景資料](pond-traces.json)。原篇的結尾和獎勵保留。
+
+| 結局 | 回訪 | 對應圖 |
+|---|---|---|
+| bring-a-bowl | 一排碗裡有一把小木耙 | ![帶來的碗](pond-bowls.webp) |
+| draw-the-ditch | 地圖上的手印和誤認的梨樹 | ![柳溝圖](pond-map.webp) |
+
+- 草稿只在參考區，沒有改動正式內容。可在根目錄跑 `bun test ./assets/ref/forgotten-layers/pond.smoke.ts`，會用專案的劇本、場景格式與結局判斷，檢查八條路徑、兩個結局和前篇已通關的舊存檔。
+- **同一小站目前只挑第一篇。** 請 Claude 在 `src/ui/content.ts` 的 `taleIn` 和 `src/ui/App.tsx` 的 `campTale` 保留原篇，待 `s5-what-a-coincidence` 完成而且玩家回訪時才提供後篇。讀到一半時接回原進度，兩篇都讀完仍可用原有休息功能。請勿重發木章。只把檔案放進 roads 還不會有入口。
+- 正式採用時請重新確認課綱、題文與來源，依專案流程定稿。把兩張圖放到 `assets/map/traces` 再登記清單，將兩筆痕跡合入 `kingdom-traces.json`，重跑 `bun run content`。兩個結局互斥，暫放同一個候選點。位置仍需配合大地圖主路、霧與碰撞實測。缺齒木耙在手機小圖很難數清，保留查看文字。美術由 ImageGen 原創，ImageMagick 分切轉檔。
