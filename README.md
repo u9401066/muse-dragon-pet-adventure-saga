@@ -65,6 +65,7 @@
 - [docs/east-letters.md](docs/east-letters.md) — 雁歸驛：東方書信、古典詩文與國語題
 - [docs/story-format.md](docs/story-format.md) — 主線、支線、地圖的劇本格式
 - [docs/release-0.1.md](docs/release-0.1.md)：0.1.0 範圍與缺口
+- [docs/release-0.2.md](docs/release-0.2.md)：0.2.0 的範圍與版本編號規則
 - [docs/reading.md](docs/reading.md) — **書庫：閱讀測驗的產出準則與流程**
 - [docs/chapters.md](docs/chapters.md) — 章節規劃（每年級四章，含劇情祕密）
 - [docs/curriculum-map.md](docs/curriculum-map.md) — **課綱與劇情對照表**：每個學習重點藏在故事哪裡、還缺什麼（含劇情祕密）
