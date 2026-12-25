@@ -1,0 +1,18 @@
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index 5f4c8e6..a9430e1 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -122,9 +122,11 @@ export class KingdomScene extends Phaser.Scene {
+     const ground = terrainAt(terrain, p.x, p.y), sea = ground === 'b';
+     this.trail?.update(this.party.x, this.party.y, ground, dt);
+-    if (sea && Math.hypot(stick.x, stick.y) > 0.1) {
++    // 在航線讀檔時，搖桿還沒動也要換上正式圖。停下時保留原方向。
++    if (sea && (this.boat.texture.key === 'boat' || Math.hypot(stick.x, stick.y) > 0.1)) {
+       const side = Math.abs(stick.x) >= Math.abs(stick.y), art = `life-boat-${side ? 'side' : stick.y > 0 ? 'front' : 'back'}`;
+       if (this.textures.exists(art)) { this.boat.setTexture(art).setFlipX(side && stick.x < 0); this.boat.setScale(70 / this.boat.width); }
+     }
+-    this.boat.setVisible(sea).setPosition(this.party.x, this.party.y + 12).setDepth(this.party.y - 1);
++    const roll = sea && !this.d.still ? Math.sin(time * .0022) : 0;
++    this.boat.setVisible(sea).setPosition(this.party.x, this.party.y + 12 + roll).setRotation(roll * .016).setDepth(this.party.y - 1);
+     this.party.dragon.setAlpha(sea ? 0 : 1); this.party.guide.setAlpha(sea ? 0 : 1);
+     this.blank.wipe(this.party.x, this.party.y, 300 * (1 + boots.sight));

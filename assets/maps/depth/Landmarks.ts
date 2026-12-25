@@ -4,6 +4,7 @@ import type { PlaceMark } from '../../../src/ui/world/link.ts';
 import { loadImage } from '../../../src/ui/world/figures.ts';
 import { footShade, type Party } from '../../../src/ui/world/walker.ts';
 import layout from './layout.ts';
+import { KingdomCurrent } from './current.ts';
 import { textures } from './textures.ts';
 
 type Image = Phaser.GameObjects.Image;
@@ -15,10 +16,12 @@ export class Landmarks {
   private active = new Map<Point, View>();
   private loading = new Map<string, Promise<void>>();
   private wanted = new Set<Point>();
+  private current?: KingdomCurrent;
   private released = false;
   private retry = new Map<string, number>();
 
   constructor(private scene: Phaser.Scene, places: PlaceMark[], scale: number, private still: boolean) {
+    if (!still) this.current = new KingdomCurrent(scene, scale);
     const add = (key: string, x: number, y: number, width: number, foreground: boolean) => {
       if (textures[key]) this.sites.push({key, x: x * scale, y: y * scale, width: width * scale, foreground});
     };
@@ -75,12 +78,14 @@ export class Landmarks {
   }
 
   update(party: Party, dt: number): void {
+    this.current?.update(dt);
     const cam = this.scene.cameras.main, blend = this.still ? 1 : 1 - Math.exp(-dt / 68);
     for (const [p, {art, shade, foreground}] of this.active) {
       const near = foreground && !this.still && (p.key === "fir" || p.key === "cypress" || p.key === "basalt");
       const dx = near ? clampOffset((p.x - cam.midPoint.x) * .024, 6) : 0;
       const dy = near ? clampOffset((p.y - cam.midPoint.y) * .012, 3) : 0;
       art.setPosition(p.x+dx, p.y+dy);
+      if (near && p.key !== "basalt") art.setRotation(.016 * Math.sin(this.scene.time.now * .0017 + p.x / 120));
       shade.setPosition(art.x + p.width * .06, art.y - art.displayHeight * .05);
       const covers = (actor: Image) => actor.visible && actor.alpha > .1 && actor.depth < art.depth &&
         actor.y > art.y - art.displayHeight * .92 && Math.abs(art.x - actor.x) < p.width * .44 + 5;
