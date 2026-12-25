@@ -5,7 +5,7 @@
   "ask": "這個世界少了什麼？",
   "source": "現象依國小自然通用內容自行撰寫；溫度與地形例子見 docs/taiwan-notes.md",
   "cards": [
-   {"name": "摩擦力", "group": "力", "unitId": "science-III-force-heat", "codes": ["INb-III-3"], "hide": ["摩擦"], "why": "兩個東西貼著移動時，會有一股力把它們拖慢", "back": "箱子推一下又會慢慢停住，腳也踩得穩了", "still": {"text": "釘子照樣牢牢釘在木板上", "needs": []}, "signs": [
+   {"name": "摩擦力", "group": "力", "unitId": "science-III-force-heat", "codes": ["INb-III-3"], "hide": ["摩擦"], "why": "兩個東西互相接觸時，會有一股力，讓它們不容易滑動", "back": "箱子推一下又會慢慢停住，腳也踩得穩了", "still": {"text": "釘子照樣牢牢釘在木板上", "needs": []}, "signs": [
     {"text": "推一下木箱，它就一直往前滑，停不下來", "also": []},
     {"text": "繩子打好的結，輕輕一拉就自己鬆開", "also": []},
     {"text": "釘進木板的釘子，手指一捏就抽出來", "also": []},
@@ -52,7 +52,7 @@
     {"text": "鐵匠的店裡，再也沒有人來買抹鐵鍬的油", "also": []},
     {"text": "舊鐵釘泡在鹽水裡，水一直都清清的", "also": []}
    ]},
-   {"name": "發酵", "group": "變化", "unitId": "science-III-combustion", "codes": ["INe-III-2"], "hide": ["發酵"], "why": "酵母和一些很小的生物，會把食物變成新的味道", "back": "麵糰又膨得高高的，廚房裡都是香味", "still": {"text": "麵糰照樣膨得高高的", "needs": []}, "signs": [
+   {"name": "發酵", "group": "變化", "unitId": "science-III-combustion", "codes": ["INe-III-2"], "hide": ["發酵"], "why": "酵母菌、乳酸菌這些很小的生物會分解食物，產生氣體、酸和新的味道", "back": "麵糰又膨得高高的，廚房裡都是香味", "still": {"text": "麵糰照樣膨得高高的", "needs": []}, "signs": [
     {"text": "麵糰放在溫暖的地方，一整天都沒有變大", "also": []},
     {"text": "葡萄汁在木桶裡放了一年，還是葡萄汁", "also": []},
     {"text": "黃豆和麥放在缸裡半年，也變不成醬油", "also": []},
@@ -72,7 +72,7 @@
     {"text": "藍色石蕊試紙碰到什麼，都不會變紅", "also": []},
     {"text": "醃了很久的黃瓜，嘗起來只有鹹", "also": ["發酵"]}
    ]},
-   {"name": "光的折射", "group": "光", "unitId": "science-III-sky", "codes": ["INe-III-8"], "hide": ["折射"], "why": "光從空氣走進水或玻璃時會轉彎", "back": "放大鏡又把小字變大，天邊也掛起了彩虹", "signs": [
+   {"name": "光的折射", "group": "光", "unitId": "science-III-sky", "codes": ["INe-III-8"], "hide": ["折射"], "why": "光從空氣斜斜地進入水或玻璃時，前進的方向會改變", "back": "放大鏡又把小字變大，天邊也掛起了彩虹", "signs": [
     {"text": "筷子斜斜插進水裡，看起來還是直的", "also": []},
     {"text": "放大鏡對著小字，字還是一樣小", "also": []},
     {"text": "老爺爺戴上老花眼鏡，字還是糊糊的", "also": []},
@@ -85,7 +85,7 @@
     {"text": "手在燭光前比出小狗，牆上什麼也沒有", "also": []},
     {"text": "傍晚走在路上，腳邊沒有長長的黑塊跟著", "also": []}
    ]},
-   {"name": "光合作用", "group": "生物", "unitId": "science-III-life", "codes": ["INa-III-9"], "hide": ["光合"], "why": "綠色的葉子會用陽光、水和空氣做出養分", "back": "豆苗晒著太陽，又長得又綠又壯", "still": {"text": "豆苗晒了太陽，照樣長得又綠又壯", "needs": []}, "signs": [
+   {"name": "光合作用", "group": "生物", "unitId": "science-III-life", "codes": ["INa-III-9"], "hide": ["光合"], "why": "綠色的葉子利用陽光，把水和空氣中的二氧化碳變成養分", "back": "豆苗晒著太陽，又長得又綠又壯", "still": {"text": "豆苗晒了太陽，照樣長得又綠又壯", "needs": []}, "signs": [
     {"text": "豆苗晒著太陽，長得和關在櫃子裡的一樣瘦", "also": []},
     {"text": "番薯藤爬滿田，土裡卻沒有長出番薯", "also": []},
     {"text": "水草晒到太陽，不再冒出小氣泡", "also": []},

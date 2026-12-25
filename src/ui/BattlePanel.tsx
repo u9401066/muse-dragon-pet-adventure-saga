@@ -229,7 +229,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
             <Challenge foe={foe} difficulty={difficultyRange(pool.current)} mixed={rite === 'curse'} />
             <p>{known ? `${foe.friend}想陪你練習。輸贏都沒關係。` : opened.times > 0 ? `牠停下來，看了你一眼。牠記得你${opened.kept > 0 ? '，也記得你幫牠找回的那幾個字' : ''}。` : foe.intro}</p>
             {opened.ally && <p className="note">{opened.ally}趕來支援：「第一下我幫你們擋。」</p>}
-            {opened.ember && <p className="note">掌心的餘燼還溫著。開場就帶 2 顆星。</p>}
+            {opened.ember && <p className="note">掌心的餘燼還溫著。開場多 2 顆星，最多 5 顆。</p>}
             {clue && <p className="foe-clue">{clue}</p>}
             {team.hunger < 50 && <p className="note">{pet}餓著肚子，龍息會變弱。先餵飽牠會比較好。</p>}
             <p className="soft">{rite === 'heart' ? '每答對一題，石壁上的字就會亮起幾個。整句亮完，這一層就過了。' : rite ? '這裡只有難題。每答對一題，被刮掉的字就會浮現幾個。輸了也不會少掉任何東西，可以再試一次。' : '你在後方念出答案，希爾薇和龍在前方迎戰。答對就有星星，存起來可以指揮合擊。'}</p>

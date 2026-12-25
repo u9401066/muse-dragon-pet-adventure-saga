@@ -44,7 +44,7 @@ export function Campfire({ missed, times, hunger, ally, time, town, spent, onAns
           {step === 'sit' ? (q
             ? <p>希爾薇在營火裡加了一根木柴。幼龍縮在你腳邊，下巴靠在你的鞋子上。「有一題，我也想弄懂。要不要一起看？」</p>
             : <p>希爾薇在營火裡加了一根木柴。「你每一題都答對了，只是牠比較快。下一次記得留兩顆星，把盾立起來。」</p>)
-            : <><p>火堆塌了一角，滾出一小塊餘燼。它不燙，只是溫溫的，剛好放得進掌心。</p><p className="note">得到餘燼：下一場開場就帶 2 顆星。</p></>}
+            : <><p>火堆塌了一角，滾出一小塊餘燼。它不燙，只是溫溫的，剛好放得進掌心。</p><p className="note">得到餘燼：下一場開場多 2 顆星，最多 5 顆。</p></>}
           {spent && <p className="soft">剛才用掉的湯和木籤都還在行囊裡。</p>}
           {times >= 3 && <div className="grow"><h3>換個方法</h3><p className="soft">「同一扇門敲了三次，」希爾薇說，「可以想想看，有沒有別的路可以走。你來決定。」</p>
             {hunger < 80 && <button type="button" className="quiet" onClick={onFeed}>先餵飽幼龍，龍息會更強</button>}
