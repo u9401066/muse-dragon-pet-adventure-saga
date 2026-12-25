@@ -1,10 +1,14 @@
 /** 自動產生，請勿手改：bun run content */
 import road0 from '../../assets/ref/expedition/mine.webp';
-import road1 from '../../assets/ref/expedition/tower-book.webp';
-import road2 from '../../assets/ref/expedition/tower-road.webp';
-import road3 from '../../assets/ref/expedition/tower-scale.webp';
-import road4 from '../../assets/ref/expedition/tower-star.webp';
-import road5 from '../../assets/ref/expedition/tower-tide.webp';
+import road1 from '../../assets/ref/expedition/r4-01.webp';
+import road2 from '../../assets/ref/expedition/r4-02.webp';
+import road3 from '../../assets/ref/expedition/r4-04.webp';
+import road4 from '../../assets/ref/expedition/r4-05.webp';
+import road5 from '../../assets/ref/expedition/tower-book.webp';
+import road6 from '../../assets/ref/expedition/tower-road.webp';
+import road7 from '../../assets/ref/expedition/tower-scale.webp';
+import road8 from '../../assets/ref/expedition/tower-star.webp';
+import road9 from '../../assets/ref/expedition/tower-tide.webp';
 import landmark0 from '../../assets/ref/expedition/muse/r1-03.webp';
 import landmark1 from '../../assets/ref/expedition/muse/r1-08.webp';
 import landmark2 from '../../assets/ref/expedition/muse/r2-08.webp';
@@ -1000,11 +1004,15 @@ import look13 from '../../assets/battle/looks/rock-hurt.webp';
 import look14 from '../../assets/battle/looks/rock-idle.webp';
 export const ROAD: Readonly<Record<string, string>> = {
   'mine': road0,
-  'tower-book': road1,
-  'tower-road': road2,
-  'tower-scale': road3,
-  'tower-star': road4,
-  'tower-tide': road5,
+  'r4-01': road1,
+  'r4-02': road2,
+  'r4-04': road3,
+  'r4-05': road4,
+  'tower-book': road5,
+  'tower-road': road6,
+  'tower-scale': road7,
+  'tower-star': road8,
+  'tower-tide': road9,
 };
 export const LANDMARK: Readonly<Record<string, string>> = {
   'r1-03': landmark0,
