@@ -11,23 +11,15 @@
 
 ---
 
-## 0. 現況盤點（2026-12-24）
+## 0. 現況盤點（2026-12-25）
 
-已存在、可玩的原型（Muse space 環境，非 repo 程式碼）：
+- **0.1.0（三、五年級到寒假結束）**：還差什麼看 [`docs/release-0.1.md`](docs/release-0.1.md)。
+- **文本份量**：跑 `bun run volume`；每一章的進度看 [`docs/quest-progress.md`](docs/quest-progress.md)，目標與算法看 [`docs/volume-plan.md`](docs/volume-plan.md)。
+- **美術缺口**：[`docs/scene-objects.md`](docs/scene-objects.md)（地圖物件）、[`docs/scene-list.md`](docs/scene-list.md)（劇情插圖）、[`docs/npc-list.md`](docs/npc-list.md)（人物）。
+- **戰鬥數值**：[`docs/balance.md`](docs/balance.md)（自動產生）。
+- **space 端**：[`docs/muse-report.md`](docs/muse-report.md)。
 
-| 資產 | 狀態 | 對應里程碑 |
-|---|---|---|
-| 城堡九房 space（綜合/書房/議事廳/裝備間/魔法塔/隘口/交誼廳/龍巢/冒險地圖） | 已建，導覽互跳、跨房狀態 | M1、M2、M6 基礎 |
-| 龍巢電子雞（需求/餵食陪玩訓練/進化樹展示/小遊戲/訪客幫養/工作 XP 巡視） | 已建，30 分鐘排程 tick | M1、M4 展示、M5、M6 原型 |
-| 幼龍城堡漫遊（七房查詢、找到獎勵） | 已建 | M2 原型 |
-| 冒險地圖（搖桿探索、五學科區、明雷遇敵、雙人答題戰鬥、商店任務存檔、訪客貢獻面板） | 已建可玩，訪客存檔仍在瀏覽器端 | M3、M7、M8 原型 |
-| Python pet daemon 原型 | 運行中，待 TS 移植 | M1 規格來源（SPEC §8） |
-| 文件與資料 | GAME-DESIGN/SPEC/WORLD/ARCHITECTURE/AGENTS/REFERENCES、學科資料庫骨架、3/5 年級數學國語英文各 15 題，另匯入 3 年級數學 124 題與 3/5 年級五科 891 題，4、6 年級與國一 526 題（共 1631 題） | 全部里程碑的規格基礎 |
-| GitHub repo `u9401066/muse-dragon-pet-adventure-saga` | PR #1 已合併；`main` 由 Claude 維護（AGENTS.md） | 開發主線起點 |
-
-**佈局含意**：M1–M8 不是從零開始，而是「把 space 原型收斂成 repo
-正式實作 + 補齊規格落差」。每個里程碑的交付定義都包含：
-功能可用 + edge/smoke test 通過 + PR 附測試結果（UI 附截圖）。
+以上數字會一直變，不要抄進本檔。
 
 ---
 
