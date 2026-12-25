@@ -1,0 +1,146 @@
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index 4f7c2d2..1feaeb7 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -47,6 +47,7 @@ export class KingdomScene extends Phaser.Scene {
+     this.party = new Party(this, x * S, y * S, 64, still, data.big);
+     this.daylight = new Outdoors(this, still, this.party);
+     this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party);
++    this.party.interest = () => this.country.interest(this.party.dragon);
+     this.shimmer = this.add.graphics().setDepth(-8);
+     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
+     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.3).setVisible(false);
+@@ -113,7 +114,7 @@ export class KingdomScene extends Phaser.Scene {
+     this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
+     // 沿路走時若被卡住，就停下來讓孩子自己走
+     if (this.path.length && !hold.on && went < v * 0.05) { if ((this.stuck += dt) > 900) { this.stuck = 0; this.halt(); } }
+-    this.party.moveTo(p.x * S, p.y * S, dt);
++    this.party.moveTo(p.x * S, p.y * S, dt, hold.on);
+     this.compose(false);
+     this.daylight.update(delta, this.party, hold.on);
+     const ground = realm.ground(p.x, p.y), sea = ground === 'b';
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 6d7b578..31c99e0 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -126,6 +126,13 @@ export class ZoneScene extends Phaser.Scene {
+
+     const at = safePosition(map, data.at);
+     this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
++    this.party.interest = () => {
++      const o = this.near;
++      if (!o || o.kind === 'gate' || o.kind === 'building' || o.kind === 'foe' || this.underground(o)) return null;
++      const img = this.actors.find(a => a.o === o)?.img;
++      if (img) return img.visible && img.alpha ? { x: img.x, y: img.y - 20 } : null;
++      return { x: (o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, y: (o.at[1] + .5) * TILE };
++    };
+     this.party.look(room ? -1 : 1);
+     this.party.dragon.setVisible(!data.alone); this.party.guide.setVisible(!data.alone);
+     if (room) this.dusk(room, W, H, lights);
+@@ -579,7 +586,7 @@ export class ZoneScene extends Phaser.Scene {
+     } else if (this.nudge && !this.crowded(p.x, p.y)) this.nudge = 0;
+     this.stride += Math.hypot(p.x - party.x, p.y - party.y);
+     if (this.stride > CYCLE.hero / 2) { this.stride = 0; emit('step', this.sole(p.x, p.y)); }
+-    party.moveTo(p.x, p.y, dt);
++    party.moveTo(p.x, p.y, dt, held);
+     this.torch?.setPosition(p.x, p.y - 26);
+     if (this.blank?.image.alpha) this.blank.wipe(p.x, p.y, 230 * (1 + boots.sight));
+     for (const a of this.actors) {
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index e0138a3..378a046 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -171,6 +171,17 @@ export class Country {
+       else if (!close && this.built.has(f)) { this.built.get(f)!.parts.forEach((p) => p.destroy()); this.built.delete(f); }
+     }
+   }
++  /** 只看已經畫出來的住民、痕跡或路邊物件。停步後查一次。 */
++  interest(pet: Image) {
++    let best = null, reach = 165;
++    for (const [f, { img }] of this.built) {
++      if (f.main || !img.visible || img.alpha < .5) continue;
++      const x = img.x, y = img.y - Math.min(28, img.displayHeight * .45);
++      const d = Math.hypot(x - pet.x, y - pet.y);
++      if (d < reach) { reach = d; best = { x, y }; }
++    }
++    return best;
++  }
+   relabel(): void { for (const [f, { parts }] of this.built) if (f.label && !f.main) { parts.forEach((p) => p.destroy()); this.built.delete(f); } }
+   private async raise(f: Fixture): Promise<void> {
+     const { scene } = this, id = f.key.startsWith('relief-') ? f.key : `land-${f.key}`;
+diff --git a/src/ui/world/walker.ts b/src/ui/world/walker.ts
+index aed590b..42ce119 100644
+--- a/src/ui/world/walker.ts
++++ b/src/ui/world/walker.ts
+@@ -2,6 +2,8 @@ import { Mist } from '../../../assets/map/atlas/Mist.ts';
+ /** 玩家、希爾薇與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
+ import { figureScale, PERSON_FOOT } from '../../../assets/map/scale.ts';
+ import type Phaser from 'phaser';
++import { Pause, type Attention } from '../../../assets/map/gestures/dragon/pause.ts';
++import { Poses } from '../../../assets/map/gestures/dragon/pose.ts';
+ import { Skins } from '../../../assets/map/party/skins.ts';
+ import { frameAt, stepTo, forgetBounds } from './gait.ts';
+ import { attire } from './link.ts';
+@@ -57,6 +59,9 @@ export class Party {
+   readonly guide: Phaser.GameObjects.Image;
+   private readonly guideSize: number;
+   private guideWent = 0;
++  interest?: Attention;
++  private readonly pause = new Pause();
++  private readonly poses: Poses;
+   private readonly skins: Skins;
+   private trail: { x: number; y: number }[] = [];
+   private went = 0;
+@@ -80,6 +85,7 @@ export class Party {
+     // 少年龍側身寬約 47 像素，稍微退開，避免站定時蓋住玩家。
+     this.separation = this.pet === 'juvenile' ? 36 : 24;
+     this.dragon = scene.add.image(x - this.separation, y + 6, SHEETS[this.pet] ? `${this.pet}-side` : 'dragon').setOrigin(0.5, PERSON_FOOT).setScale(this.petSize);
++    this.poses = new Poses(scene);
+     this.skins = new Skins(scene, forgetBounds);
+     this.guide = scene.add.image(x + 26, y + 2, 'sylvie').setOrigin(0.5, PERSON_FOOT);
+     this.guideSize = stature(this.guide, 'sylvie', size);
+@@ -88,7 +94,7 @@ export class Party {
+   }
+   /** 站著時看向上（-1）或下（1） */
+   look(dy: number): void { this.toward = [0, dy]; face(this.hero, 'player', 0, dy); }
+-  moveTo(x: number, y: number, dt: number): void {
++  moveTo(x: number, y: number, dt: number, held = false): void {
+     this.skins.sync(this.guide, this.dragon, this.pet);
+     const pet = this.skins.pet || this.pet, shape = this.skins.shape, stride = shape?.stride ?? 1;
+     const extra = Math.round(Math.max(0, (shape?.mapScale ?? 1) - 1) * 5);
+@@ -120,14 +126,31 @@ export class Party {
+       if (SHEETS[this.pet]) face(this.dragon, pet, ...way, ran > 0.15 && !this.still && stride ? frameAt(this.dragonWent * stride, CYCLE.dragon) : undefined);
+       else if (Math.abs(way[0]) > 1) this.dragon.setFlipX(way[0] > 0); // 墨線幼龍原圖朝左
+     } else if (SHEETS[this.pet] && this.dragon.texture.key.endsWith('~walk')) face(this.dragon, pet, x - from.x, y - from.y);
+-    // 站久了，幼龍會轉頭看你
+-    if (this.rest > 2600 && this.rest - dt <= 2600 && SHEETS[this.pet] && !this.lure) face(this.dragon, pet, x - from.x, 0);
++    const { dragon, pause } = this;
++    dragon.scaleX = shape ? this.guideSize * shape.mapScale : this.petSize;
++    if (held || this.still || this.lure || !stride || ran || moved > .05 || !SHEETS[this.pet] || !dragon.visible || !dragon.alpha) {
++      if (pause.gesture !== 'quiet' && !ran) face(dragon, pet, x - from.x, y - from.y);
++      if (pause.step) dragon.setOrigin(.5, dragon.originY);
++      pause.reset();
++    } else {
++      const tall = pet.endsWith('juvenile');
++      pause.update(dt, this.hero, dragon, this.interest, (tall ? 93 : 38) * dragon.scaleX + 9);
++      if (pause.gesture !== 'quiet') {
++        if (Math.abs(pause.dx) <= Math.abs(pause.dy) * .9 && pause.dy) face(dragon, pet, pause.dx, pause.dy);
++        else {
++          this.poses.set(dragon, pet + '-side', tall, pause.bow);
++          dragon.setFlipX(pause.dx < 0);
++        }
++        // 只移動畫面上的腳步，碰撞、尋寶與跟隨位置不變。
++        const origin = .5 - pause.step / dragon.displayWidth;
++        if (origin !== dragon.originX) dragon.setOrigin(origin, dragon.originY);
++      }
++    }
+     // 到了就低頭刨土
+     this.dragon.setRotation(this.lure && far < 12 && !this.still ? Math.sin(this.scene.time.now / 70) * 0.09 : 0);
+     this.dragon.setDepth(this.dragon.y - 0.5);
+     this.shades[1]!.setPosition(this.dragon.x, this.dragon.y + 1).setDepth(this.dragon.y - 1.5).setAlpha(this.dragon.alpha).setVisible(this.dragon.visible);
+-    this.dragon.scaleX = shape ? this.guideSize * shape.mapScale : this.petSize;
+-    this.dragon.scaleY = this.dragon.scaleX * (this.still ? 1 : 1 + Math.sin(this.scene.time.now / 260) * 0.02);
++    this.dragon.scaleY = this.dragon.scaleX * (this.still || held ? 1 : 1 + Math.sin(this.scene.time.now / (pause.gesture === 'rest' ? 540 : 260)) * 0.02);
+     this.follow(dt);
+   }
+   /** 希爾薇踩著走過的路跟上來，停在一步之外；離得近時不擠到孩子身上 */
