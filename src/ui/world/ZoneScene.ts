@@ -8,6 +8,7 @@ import { SIGHT } from '../../engine/chart.ts';
 import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
 import { foes } from '../content.ts';
 import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
+import { gradeLabel } from '../../engine/duel.ts';
 import { isTooHard } from '../../engine/foe.ts';
 import { Halo } from './halo.ts';
 import { approach, atGate, nearest, doorstep, gatesOf, groundAt, isBlocked, roomZone, routeTo, safePosition, standTiles, step, TILE, type Gate } from '../../engine/map.ts';
@@ -264,7 +265,7 @@ export class ZoneScene extends Phaser.Scene {
     this.tinted.push(img); this.dressFoe(actor, foe, calm ? 'restored' : 'blank');
     if (!calm) {
       const hard = isTooHard(foe.level, this.d.childGrade);
-      actor.tag = this.add.text(x, y - 62, hard ? '太難' : foe.name, { fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold', color: hard ? '#fff6e0' : INK, backgroundColor: hard ? '#8f2d1b' : '#f7eed6', padding: { x: 6, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000);
+      actor.tag = this.add.text(x, y - 62, `${hard ? '太難' : foe.name} · ${gradeLabel(foe.level)}`, { fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold', color: hard ? '#fff6e0' : INK, backgroundColor: hard ? '#8f2d1b' : '#f7eed6', padding: { x: 6, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000);
     }
     this.actors.push(actor);
   }

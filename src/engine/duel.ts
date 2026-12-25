@@ -1,10 +1,23 @@
 /** 喚名（戰鬥）回合規則：純函式，畫面只負責演出。設計見 docs/battle.md，傷害公式見 battle.ts */
 import type { Foe, Question } from '../content/schema.ts';
-import type { DragonStage, SaveData } from '../save/types.ts';
+import type { DragonStage, SaveData, Subject } from '../save/types.ts';
 import { NO_PERKS, type Perks } from './gear.ts';
 import { adjustDifficulty, breathDamage, comboDamage, slashDamage, type Difficulty } from './battle.ts';
 
+/** HP 是希爾薇與龍共用的體力。孩子在場外念字、選技能。 */
 export const PLAYER_HP = 100;
+/** 心石與解咒另取題庫，不能沿用借來的怪物外觀所屬年級。 */
+export const trialGrade = (grade: number) => grade >= 5 ? 5 : 3;
+export const gradeLabel = (grade: number) => grade === 7 ? '國一題' : (['', '一', '二', '三', '四', '五', '六'][grade] ?? grade) + '年級題';
+export const difficultyLabel: Record<Difficulty, string> = { 1: '基礎', 2: '中等', 3: '進階' };
+
+/** 只描述這一場能抽到的題。 */
+export function difficultyRange(pool: readonly Question[]): string {
+  const levels = new Set(pool.filter(q => q.type === 'choice' && q.status === 'published').map(q => q.difficulty));
+  const labels = ([1, 2, 3] as const).filter(d => levels.has(d)).map(d => difficultyLabel[d]);
+  return labels.length === 3 ? '基礎到進階' : labels.join('、');
+}
+
 export const MAX_STARS = 5;
 /** 技能需要的星星 */
 export const COST = { guard: 2, breath: 3, combo: 5 } as const;
@@ -168,6 +181,36 @@ export function draw(pool: readonly Question[], used: ReadonlySet<string>, want:
   const nearest = Math.min(...from.map((q) => Math.abs(q.difficulty - want)));
   const list = from.filter((q) => Math.abs(q.difficulty - want) === nearest);
   return list[Math.floor(rnd() * list.length)]!;
+}
+
+/** 解咒每輪各科出一題。先輪完仍有新題的科目，避免短戰連抽同科。
+ * 一場用一份，重新洗牌時若有選擇就避開上一輪最後一科。 */
+export function mixedDraw(pool: readonly Question[], subjectOf: (id: string) => Subject | undefined, rnd = Math.random) {
+  const groups = new Map<Subject, Question[]>();
+  for (const q of pool) {
+    if (q.status !== 'published' || q.type !== 'choice') continue;
+    const key = subjectOf(q.id);
+    if (!key) throw new Error('解咒題目未登記學科：' + q.id);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(q);
+  }
+  const used = new Set<string>();
+  let round: Subject[] = [], last: Subject | undefined;
+  const fresh = () => [...groups.keys()].filter(key => groups.get(key)!.some(q => !used.has(q.id)));
+  return (want: Difficulty): Question => {
+    if (!round.length) {
+      round = fresh();
+      if (!round.length) { used.clear(); round = fresh(); }
+    }
+    const choices = round.length > 1 ? round.filter(key => key !== last) : round;
+    const key = choices[Math.floor(rnd() * choices.length)];
+    if (!key) throw new Error('解咒題庫沒有可用的選擇題');
+    round.splice(round.indexOf(key), 1);
+    last = key;
+    const q = draw(groups.get(key)!, used, want, rnd);
+    used.add(q.id);
+    return q;
+  };
 }
 
 /** 打亂選項並回傳新的答案位置；「以上皆是」這類選項保留原順序 */

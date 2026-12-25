@@ -2,12 +2,13 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Foe, Question } from '../content/schema.ts';
 import { BREATH, breathOf } from '../engine/breath.ts';
-import { heal, answer, clueOf, opening, canUse, cast, COST, draw, inscriptionOf, intentOf, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
+import { Challenge } from '../../assets/battle/encounters/Challenge.tsx';
+import { mixedDraw, trialGrade, gradeLabel, difficultyLabel, difficultyRange, heal, answer, clueOf, opening, canUse, cast, COST, draw, inscriptionOf, intentOf, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
 import { speedBonus, timeLimit } from '../engine/foe.ts';
 import { BERRY, type Gains } from '../save/actions.ts';
 import type { TimeMode } from '../save/types.ts';
 import { sound } from './audio.ts';
-import { questionsFor } from './content.ts';
+import { lookup, questionsFor } from './content.ts';
 import { outfitFromPerks, wardrobe, wornItems, type BattleEquipment } from './battle-art.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { DragonXP, Grown, Loot, useWas } from './Reward.tsx';
@@ -31,7 +32,15 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
   const known = useRef(friend).current; // 勝利後 friend 會變，本場以開戰時為準
   const used = useRef(new Set<string>()), missed = useRef<Question[]>([]);
   const opened = useRef(start).current;
-  const next = (d: Duel) => { const q = draw(pool.current!, used.current, d.difficulty, Math.random); used.current.add(q.id); return q; };
+  const mixed = useRef<ReturnType<typeof mixedDraw> | null>(null);
+  if (rite === 'curse') mixed.current ??= mixedDraw(pool.current, id => lookup(id)?.subject);
+  const exam = rite ? trialGrade(grade) : foe.level;
+  const next = (d: Duel) => {
+    if (mixed.current) return mixed.current(d.difficulty);
+    const q = draw(pool.current!, used.current, d.difficulty, Math.random);
+    used.current.add(q.id);
+    return q;
+  };
   const pet = growth.name;
   const [duel, setDuel] = useState<Duel>(() => newDuel(foe.hp, team, opened));
   const [q, setQ] = useState<Question>(() => next(newDuel(foe.hp)));
@@ -141,7 +150,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
     if (r.next === duel) return;
     const show = play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460);
     setDuel(r.next); sound.play(skill);
-    if (skill === 'guard') { scene.guard(); show(r.next); setNote('希爾薇把盾立在你身前，能擋下一次攻擊。'); }
+    if (skill === 'guard') { scene.guard(); show(r.next); setNote('希爾薇舉盾護住龍，能擋下一次攻擊。'); }
     else if (skill === 'breath') { scene.breath(r.dealt, () => show(r.next)); setNote(`${pet}深吸一口氣，吐出${air}！`); }
     else { scene.combo(r.dealt, () => show(r.next)); setNote(`長劍裹上${air}，希爾薇與${pet}一起出手！`); }
     if (r.next.foeHp <= 0) setOver('won');
@@ -158,7 +167,7 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
   return (
     <div className="battle">
       <div className="bars">
-        <div className="bar"><span>隊伍{bars.shield && <em>護盾</em>}</span><VitalBar compact label="隊伍體力" state={bars.hp > PLAYER_HP / 2 ? 'safe' : bars.hp > PLAYER_HP / 4 ? 'worn' : 'danger'} value={bars.hp} before={hpWas} max={PLAYER_HP} /></div>
+        <div className="bar"><span>騎士與龍{bars.shield && <em>盾</em>}</span><VitalBar compact label="希爾薇與龍的體力" state={bars.hp > PLAYER_HP / 2 ? 'safe' : bars.hp > PLAYER_HP / 4 ? 'worn' : 'danger'} value={bars.hp} before={hpWas} max={PLAYER_HP} /></div>
         <div className="bar foe"><span>{foe.name}</span>
           <p className="words" role="img" aria-label={`真名還差 ${text.filter((c) => !c.known).length} 個字`}>{text.map((c, i) => <b key={i} className={c.known ? 'known' : ''}>{c.known ? c.char : ''}</b>)}</p>
           <VitalBar compact state="true" value={foe.hp - bars.foeHp} before={foe.hp - foeWas} max={foe.hp} /></div>
@@ -179,12 +188,14 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
               <button type="button" className="quiet" onClick={() => setOutfit(initial)}>還原</button>
               <button type="button" className="go" onClick={() => setFitting(false)}>穿好了</button>
             </div>
-          </> : <><h2>{foe.name}</h2><p>{known ? `${foe.friend}想陪你練習。輸贏都沒關係。` : opened.times > 0 ? `牠停下來，看了你一眼。牠記得你${opened.kept > 0 ? '，也記得你念回來的那幾個字' : ''}。` : foe.intro}</p>
-            {opened.ally && <p className="note">{opened.ally}站到你身前：「第一下，我替你擋。」</p>}
+          </> : <><h2>{foe.name}</h2>
+            <Challenge foe={foe} grade={exam} difficulty={difficultyRange(pool.current)} mixed={rite === 'curse'} />
+            <p>{known ? `${foe.friend}想陪你練習。輸贏都沒關係。` : opened.times > 0 ? `牠停下來，看了你一眼。牠記得你${opened.kept > 0 ? '，也記得你念回來的那幾個字' : ''}。` : foe.intro}</p>
+            {opened.ally && <p className="note">{opened.ally}趕來支援：「第一下，我替你們擋。」</p>}
             {opened.ember && <p className="note">掌心的餘燼還溫著。開場就帶 2 顆星。</p>}
             {clue && <p className="foe-clue">{clue}</p>}
             {team.hunger < 50 && <p className="note">{pet}餓著肚子，龍息會變弱。先餵牠會比較好。</p>}
-            <p className="soft">{rite === 'heart' ? '每答對一題，石壁上的字就亮起幾個。整句亮完，這一層就過了。' : rite ? '這裡只有難題。每答對一題，被刮掉的字就浮回幾個。輸了也不會失去任何東西，可以再試。' : '每答對一題，牠的真名就亮回幾個字，你也會得到星星。連續答對，星星更多，能用來施展技能。'}</p>
+            <p className="soft">{rite === 'heart' ? '每答對一題，石壁上的字就亮起幾個。整句亮完，這一層就過了。' : rite ? '這裡只有難題。每答對一題，被刮掉的字就浮回幾個。輸了也不會失去任何東西，可以再試。' : '你在後方念出答案，希爾薇和龍在前方迎戰。答對就有星星，存起來可以指揮合擊。'}</p>
             <div className="row outfit-row">
               <button type="button" className="quiet" onClick={() => setFitting(true)}>試穿裝備</button>
               <button type="button" className="go" onClick={() => setIntro(false)}>{regalia ? '替禮甲喚名' : rite === 'heart' ? '開始試煉' : rite ? '開始解咒' : '開始喚名'}</button>
@@ -193,14 +204,14 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
           <>
             <h2>{over === 'won' ? '影子想起了名字' : '影子退回霧裡'}</h2>
             {over === 'won' && <p className="whole">「{foe.inscription}」</p>}
-            <p>{over === 'won' ? `路又亮了。${pet}拍了拍翅膀，等你跟上來。` : '希爾薇扶住你。「歇一口氣。下回遇見牠，我們再一起念。」'}</p>
+            <p>{over === 'won' ? `路又亮了。${pet}拍了拍翅膀，等你跟上來。` : '希爾薇收劍，帶著龍回到你身邊。「歇一口氣。下回遇見牠，我們再一起念。」'}</p>
             <p className="soft">練習 {duel.answered} 題，答對 {duel.correct} 題{got.xp > 0 && `　經驗 +${got.xp}`}</p>
             <button type="button" className="go" onClick={() => onEnd(over === 'won', 0, missed.current)}>{over === 'won' ? '繼續趕路' : '回城鎮歇息'}</button>
           </>
         ) : over && !playing ? (
           <><div className="after"><h2>{over === 'won' ? (regalia ? '禮甲想起了自己的名字' : rite === 'heart' ? '這一層走過了' : rite ? '詛咒解開了' : known ? '練習完成' : '牠想起自己的名字了') : '先回營火邊'}</h2>
             {over === 'won' && <p className="whole">「{foe.inscription}」</p>}
-            <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : `希爾薇扶住你。「先歇一會兒，${rite === 'heart' ? '門還開著' : rite ? '那些字跑不掉的' : '牠的名字還在那裡'}。」你什麼都沒有失去。`}</p>
+            <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : `希爾薇收劍，帶著龍回到你身邊。「先歇一會兒，${rite === 'heart' ? '門還開著' : rite ? '那些字跑不掉的' : '牠的名字還在那裡'}。」你什麼都沒有失去。`}</p>
             <p className="soft">作答 {duel.answered} 題，答對 {duel.correct} 題</p>
             <p className="got">經驗 +{got.xp}{got.coins > 0 && `　金幣 +${got.coins}`}{got.level > 0 && `　${growth.name}升到 ${got.level} 級`}</p>
             {got.level > 0 && <Grown name={growth.name} stage={team.stage} level={got.level} />}
@@ -220,9 +231,9 @@ export function BattlePanel({ road, growth, foe, grade, time, world, team, tools
               {live && ((hints > 0 && struck.length === 0 && s.choices.length > 2) || (tools.heal > 0 && duel.hp < PLAYER_HP)) && <div className="kit" inert={playing}>
                 {hints > 0 && struck.length === 0 && s.choices.length > 2 && <button type="button" onClick={strike}>劃掉一個<small>剩 {hints}</small></button>}
                 {tools.heal > 0 && duel.hp < PLAYER_HP && <button type="button" onClick={drink}>喝熱湯<small>剩 {tools.heal}</small></button>}</div>}
-              <p className="prompt">{q.prompt}</p>
+              <div className="question-text"><span className="question-rank">{gradeLabel(exam)} · {difficultyLabel[q.difficulty]}</span><p className="prompt">{q.prompt}</p></div>
               {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" />}
-              <div inert={playing}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>
+              <div inert={playing} className={s.choices.every(c => c.length <= 12) ? 'brief-options' : undefined}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>
               {picked !== null && <p className="why" ref={why}>{q.explanation}</p>}
             </div>
             <div className={picked === null ? 'skills' : 'skills next'}>

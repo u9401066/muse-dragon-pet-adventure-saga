@@ -19,6 +19,7 @@ import type { Difficulty } from '../engine/battle.ts';
 import { BREATH, type Breath } from '../engine/breath.ts';
 import { guardOf, levelsOf } from '../engine/hearts.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
+import { trialGrade } from '../engine/duel.ts';
 import { mathBatch, mathById } from '../engine/mathgen.ts';
 import { objectsOf } from '../engine/map.ts';
 import type { Content } from '../save/actions.ts';
@@ -97,7 +98,7 @@ export const heartFoe = (b: Breath, layer: number, won: number): Foe => {
   return { ...foeById(l.foe), name: l.name, intro: l.intro, inscription: l.words, restored: l.passed, ...guardOf(layer, won) };
 };
 export const heartQuestions = (b: Breath, layer: number, won: number, grade: number, seen: Readonly<Record<string, number>>): Question[] => {
-  const level = grade >= 5 ? 5 : 3, { subject } = BREATH[b], want = levelsOf(layer, won), fits = (q: Question) => q.type === 'choice' && want.includes(q.difficulty);
+  const level = trialGrade(grade), { subject } = BREATH[b], want = levelsOf(layer, won), fits = (q: Question) => q.type === 'choice' && want.includes(q.difficulty);
   const all = banks.filter((x) => x.grade === level && x.subject === subject).flatMap((x) => x.questions).filter(fits), fresh = all.filter((q) => !seen[q.id]);
   return [...(fresh.length >= 20 ? fresh : all), ...(subject === 'math' ? mathBatch(level, 1, Math.random, [...want]) : [])];
 };
@@ -105,10 +106,17 @@ export const heartQuestions = (b: Breath, layer: number, won: number, grade: num
 const REALLY_HARD = /-(hard|hub|cc\d+)-/;
 /** 解咒只出自己程度裡最難的題，五科輪流，不讓題數多的科目佔滿 */
 export const hardQuestions = (grade: number, seen: Readonly<Record<string, number>>): Question[] => {
-  const level = grade >= 5 ? 5 : 3, all = [...banks.filter((b) => b.grade === level).flatMap((b) => b.questions).filter((q) => q.difficulty === 3 && q.type === 'choice' && REALLY_HARD.test(q.id)), ...mathBatch(level, 1, Math.random, [3])];
-  const fresh = all.filter((q) => !seen[q.id]), from = fresh.length >= 12 ? fresh : all, bySubject = new Map<string, Question[]>();
-  for (const q of from) { const s = lookup(q.id)!.subject; bySubject.set(s, [...(bySubject.get(s) ?? []), q]); }
-  return [...bySubject.values()].flatMap((list) => list.map((q) => [Math.random(), q] as const).sort((a, b) => a[0] - b[0]).slice(0, 8).map(([, q]) => q));
+  const level = trialGrade(grade), all = [...banks.filter((b) => b.grade === level).flatMap((b) => b.questions).filter((q) => q.difficulty === 3 && q.type === 'choice' && REALLY_HARD.test(q.id)), ...mathBatch(level, 1, Math.random, [3])];
+  // 各科分別補滿，避免某一科只剩舊題時，整場都抽不到它。
+  const bySubject = new Map<string, Question[]>();
+  for (const q of all) {
+    const subject = lookup(q.id)!.subject;
+    if (!bySubject.has(subject)) bySubject.set(subject, []);
+    bySubject.get(subject)!.push(q);
+  }
+  return [...bySubject.values()].flatMap(list => list
+    .map(q => ({ q, order: (seen[q.id] ? 1 : 0) + Math.random() }))
+    .sort((a, b) => a.order - b.order).slice(0, 8).map(entry => entry.q));
 };
 
 const NAMES: Record<string, string> = { thomas: '湯瑪', sylvie: '希爾薇', dragon: '幼龍', glenn: '葛蘭', bart: '巴特', finn: '芬恩', clerk: '燭匠', rose: '蘿絲', boy: '小布', mira: '米菈' };

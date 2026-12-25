@@ -1,0 +1,110 @@
+diff --git a/src/ui/App.tsx b/src/ui/App.tsx
+index 95aae7c..984cf0f 100644
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -4,4 +4,5 @@ import { releaseTerrain } from '../../assets/maps/expedition/terrain.ts';
+ import { roadImages } from '../../assets/runtime/road.ts';
+ import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
++import { Challenge } from '../../assets/battle/encounters/Challenge.tsx';
+ import { RoadWatch } from '../../assets/battle/encounters/road.ts';
+ import { QuestBanner, SaveMark } from '../../assets/ui/kit.tsx';
+@@ -356,6 +357,6 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+       {o?.kind === 'ask' && foe && (
+         <section className="sheet low">
+-          <h2>{foe.name}</h2><p>{foe.intro}</p>
+-          {isTooHard(foe.level, grade) && <p className="note"><b>太難</b>　牠比你老練得多。就算落敗，你也不會失去任何東西。</p>}
++          <h2>{foe.name}</h2><Challenge foe={foe} grade={foe.level} /><p>{foe.intro}</p>
++          {isTooHard(foe.level, grade) && <p className="note"><b>太難</b>　這裡的題目比較深。希爾薇和龍會迎戰，你可以在後方幫忙念字。</p>}
+           <div className="row"><button type="button" className="quiet" onClick={() => setOverlay(null)}>先繞開</button>
+             <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{isTooHard(foe.level, grade) ? '還是要試' : '替牠喚名'}</button></div>
+diff --git a/src/ui/content.ts b/src/ui/content.ts
+index d8379ac..6191611 100644
+--- a/src/ui/content.ts
++++ b/src/ui/content.ts
+@@ -20,4 +20,5 @@ import { BREATH, type Breath } from '../engine/breath.ts';
+ import { guardOf, levelsOf } from '../engine/hearts.ts';
+ import { KIND_SUBJECT } from '../engine/foe.ts';
++import { trialGrade } from '../engine/duel.ts';
+ import { mathBatch, mathById } from '../engine/mathgen.ts';
+ import { objectsOf } from '../engine/map.ts';
+@@ -98,5 +99,5 @@ export const heartFoe = (b: Breath, layer: number, won: number): Foe => {
+ };
+ export const heartQuestions = (b: Breath, layer: number, won: number, grade: number, seen: Readonly<Record<string, number>>): Question[] => {
+-  const level = grade >= 5 ? 5 : 3, { subject } = BREATH[b], want = levelsOf(layer, won), fits = (q: Question) => q.type === 'choice' && want.includes(q.difficulty);
++  const level = trialGrade(grade), { subject } = BREATH[b], want = levelsOf(layer, won), fits = (q: Question) => q.type === 'choice' && want.includes(q.difficulty);
+   const all = banks.filter((x) => x.grade === level && x.subject === subject).flatMap((x) => x.questions).filter(fits), fresh = all.filter((q) => !seen[q.id]);
+   return [...(fresh.length >= 20 ? fresh : all), ...(subject === 'math' ? mathBatch(level, 1, Math.random, [...want]) : [])];
+@@ -106,8 +107,15 @@ const REALLY_HARD = /-(hard|hub|cc\d+)-/;
+ /** 解咒只出自己程度裡最難的題，五科輪流，不讓題數多的科目佔滿 */
+ export const hardQuestions = (grade: number, seen: Readonly<Record<string, number>>): Question[] => {
+-  const level = grade >= 5 ? 5 : 3, all = [...banks.filter((b) => b.grade === level).flatMap((b) => b.questions).filter((q) => q.difficulty === 3 && q.type === 'choice' && REALLY_HARD.test(q.id)), ...mathBatch(level, 1, Math.random, [3])];
+-  const fresh = all.filter((q) => !seen[q.id]), from = fresh.length >= 12 ? fresh : all, bySubject = new Map<string, Question[]>();
+-  for (const q of from) { const s = lookup(q.id)!.subject; bySubject.set(s, [...(bySubject.get(s) ?? []), q]); }
+-  return [...bySubject.values()].flatMap((list) => list.map((q) => [Math.random(), q] as const).sort((a, b) => a[0] - b[0]).slice(0, 8).map(([, q]) => q));
++  const level = trialGrade(grade), all = [...banks.filter((b) => b.grade === level).flatMap((b) => b.questions).filter((q) => q.difficulty === 3 && q.type === 'choice' && REALLY_HARD.test(q.id)), ...mathBatch(level, 1, Math.random, [3])];
++  // 各科分別補滿，避免某一科只剩舊題時，整場都抽不到它。
++  const bySubject = new Map<string, Question[]>();
++  for (const q of all) {
++    const subject = lookup(q.id)!.subject;
++    if (!bySubject.has(subject)) bySubject.set(subject, []);
++    bySubject.get(subject)!.push(q);
++  }
++  return [...bySubject.values()].flatMap(list => list
++    .map(q => ({ q, order: (seen[q.id] ? 1 : 0) + Math.random() }))
++    .sort((a, b) => a.order - b.order).slice(0, 8).map(entry => entry.q));
+ };
+
+diff --git a/src/ui/useBattle.ts b/src/ui/useBattle.ts
+index 6b0a795..fdb339b 100644
+--- a/src/ui/useBattle.ts
++++ b/src/ui/useBattle.ts
+@@ -46,5 +46,5 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
+     goZone(z, anvil ? [(anvil.at[0] + 0.5) * TILE, (anvil.at[1] + 1.5) * TILE] : null);
+     flush();
+-    tell(`希爾薇揹著你回到${z.name}。先歇一歇，東西一樣都沒少`);
++    tell(`希爾薇收劍，帶著龍和你回到${z.name}。先歇一歇，東西一樣都沒少`);
+   };
+   /** 在路上落敗：回到最近一個去過的城鎮 */
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 779c48b..1ae1481 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -9,4 +9,5 @@ import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
+ import { foes } from '../content.ts';
+ import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
++import { gradeLabel } from '../../engine/duel.ts';
+ import { isTooHard } from '../../engine/foe.ts';
+ import { Halo } from './halo.ts';
+@@ -265,5 +266,5 @@ export class ZoneScene extends Phaser.Scene {
+     if (!calm) {
+       const hard = isTooHard(foe.level, this.d.childGrade);
+-      actor.tag = this.add.text(x, y - 62, hard ? '太難' : foe.name, { fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold', color: hard ? '#fff6e0' : INK, backgroundColor: hard ? '#8f2d1b' : '#f7eed6', padding: { x: 6, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000);
++      actor.tag = this.add.text(x, y - 62, `${hard ? '太難' : foe.name} · ${gradeLabel(foe.level)}`, { fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold', color: hard ? '#fff6e0' : INK, backgroundColor: hard ? '#8f2d1b' : '#f7eed6', padding: { x: 6, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000);
+     }
+     this.actors.push(actor);
+diff --git a/tests/pool.smoke.ts b/tests/pool.smoke.ts
+index b809861..7ef70f4 100644
+--- a/tests/pool.smoke.ts
++++ b/tests/pool.smoke.ts
+@@ -1,4 +1,6 @@
+ /** Smoke：戰鬥與解咒的題池，含現出的數學題 */
+ import { describe, expect, test } from 'bun:test';
++import { files } from '../src/content/banks.ts';
++import { questionFileSchema } from '../src/content/schema.ts';
+ import { apply } from '../src/save/actions.ts';
+ import { defaultSave } from '../src/save/types.ts';
+@@ -27,2 +29,14 @@ describe('題池', () => {
+   });
+ });
++
++test('整科都練習過仍可輪到，僅剩的一題新題也會保留', () => {
++  const banks = files.map(file => questionFileSchema.parse(file));
++  for (const grade of [3, 5]) {
++    const ids = banks.filter(b => b.grade === grade && b.subject === 'english').flatMap(b => b.questions.map(q => q.id));
++    const seen: Record<string, number> = Object.fromEntries(ids.map(id => [id, 1]));
++    const old = hardQuestions(grade, seen).filter(q => lookup(q.id)?.subject === 'english');
++    expect(old.length).toBe(8);
++    delete seen[old[0]!.id];
++    expect(hardQuestions(grade, seen).some(q => q.id === old[0]!.id)).toBe(true);
++  }
++});

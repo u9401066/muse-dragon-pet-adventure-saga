@@ -1,5 +1,7 @@
 /** Smoke：戰鬥與解咒的題池，含現出的數學題 */
 import { describe, expect, test } from 'bun:test';
+import { files } from '../src/content/banks.ts';
+import { questionFileSchema } from '../src/content/schema.ts';
 import { apply } from '../src/save/actions.ts';
 import { defaultSave } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
@@ -25,4 +27,16 @@ describe('題池', () => {
   test('解咒只出最難的題，五科都有', () => {
     for (const g of [3, 5]) { const pool = hardQuestions(g, {}); expect(pool.every((q) => q.difficulty === 3)).toBe(true); expect(new Set(pool.map((q) => lookup(q.id)!.subject)).size).toBe(5); }
   });
+});
+
+test('整科都練習過仍可輪到，僅剩的一題新題也會保留', () => {
+  const banks = files.map(file => questionFileSchema.parse(file));
+  for (const grade of [3, 5]) {
+    const ids = banks.filter(b => b.grade === grade && b.subject === 'english').flatMap(b => b.questions.map(q => q.id));
+    const seen: Record<string, number> = Object.fromEntries(ids.map(id => [id, 1]));
+    const old = hardQuestions(grade, seen).filter(q => lookup(q.id)?.subject === 'english');
+    expect(old.length).toBe(8);
+    delete seen[old[0]!.id];
+    expect(hardQuestions(grade, seen).some(q => q.id === old[0]!.id)).toBe(true);
+  }
 });
