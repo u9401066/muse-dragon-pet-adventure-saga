@@ -1,0 +1,16 @@
+diff --git a/src/ui/App.tsx b/src/ui/App.tsx
+index d27723d..1f0f833 100644
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -1,4 +1,5 @@
+ /** 遊戲主畫面：書封 → 大地圖 → 各地區。進度由 src/save 結算與保存 */
+ import { watchMedia } from '../../assets/runtime/monitor.ts';
++import { releaseTerrain } from '../../assets/maps/expedition/terrain.ts';
+ import { roadImages } from '../../assets/runtime/road.ts';
+ import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
+@@ -94,4 +95,5 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+   useEffect(() => {
+     if (where === 'road') return;
++    releaseTerrain(roadPics.current);
+     roadImages.leave(roadPics.current);
+     roadPics.current = {};

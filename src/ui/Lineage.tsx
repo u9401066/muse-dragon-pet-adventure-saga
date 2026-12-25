@@ -1,4 +1,5 @@
 /** 進化圖鑑：成長階段與十九種外觀，還差什麼寫清楚（docs/elements.md §4）。只寫氣息，不寫學科 */
+import { grown } from '../../assets/dragon/battle.ts';
 import { awakened, BREATH, BREATHS, LOOKS, type Breath, type Look } from '../engine/breath.ts';
 import { formsOf } from '../engine/hearts.ts';
 import { levelOf, PASS, RULES, STAGE_NAME, STAGES } from '../engine/growth.ts';
@@ -24,7 +25,7 @@ export function Lineage({ save, onLook, onReshape }: { save: SaveData; onLook?: 
     return out.join('，');
   };
   const card = (l: Look) => {
-    const got = open.has(l.id), drawn = l.id === 'silver' || !!LOOK[`${l.id}-idle`], on = dragon.look === l.id;
+    const got = open.has(l.id), drawn = l.id === 'silver' || grown(dragon.stage) || !!LOOK[`${l.id}-idle`], on = dragon.look === l.id;
     return <li key={l.id} className={got ? 'got' : ''}>
       <img src={FORM[l.id === 'silver' ? `stage-${dragon.stage}` : l.id]} alt="" loading="lazy" />
       <b>{l.name}龍</b>

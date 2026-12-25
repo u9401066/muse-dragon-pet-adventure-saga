@@ -1,4 +1,6 @@
 /** 喚名戰的圖片登記。主角、對手與背景缺圖時沿用墨線小人。 */
+import { stageTextures } from '../../assets/dragon/battle.ts';
+import { dragonProfile } from '../../assets/dragon/growth.ts';
 import halfThunderbird_blank from '../../assets/foes/half-thunderbird-blank.webp';
 import halfThunderbird_charge from '../../assets/foes/half-thunderbird-charge.webp';
 import halfThunderbird_restored from '../../assets/foes/half-thunderbird-restored.webp';
@@ -75,19 +77,20 @@ import juvenileIdle from '../../assets/battle/actors/juvenile-idle.webp';
 import sylvieIdle from '../../assets/battle/actors/sylvie-idle.webp';
 
 /** 定案身高（公尺）。每公尺的像素數用原圖待機高度換算，各姿勢和裝備共用同一倍率。 */
-export const HEIGHT = { sylvie: 1.60, dragon: 0.70, juvenile: 1.50 } as const;
+export const HEIGHT = { sylvie: 1.60, dragon: dragonProfile('hatchling').height, juvenile: dragonProfile('juvenile').height } as const;
 export const ACTOR_ART: Record<string, { perMeter: number; foot: readonly [number, number]; poses: { idle: string } & Record<string, string> }> = {
   sylvie: { perMeter: 850 / HEIGHT.sylvie, foot: [480, 992], poses: { idle: sylvieIdle, windup: sylvieWindup, attack: sylvieAttack, guard: sylvieGuard, hurt: sylvieHurt } },
   dragon: { perMeter: 700 / HEIGHT.dragon, foot: [480, 992], poses: { idle: dragonIdle, breath: dragonBreath, hurt: dragonHurt } },
   juvenile: { perMeter: 840 / HEIGHT.juvenile, foot: [480, 992], poses: { idle: juvenileIdle, breath: juvenileBreath, hurt: juvenileHurt } },
 };
 
-/** 目前有圖的龍階段；青年龍以上先沿用少年龍 */
-export const dragonActor = (stage: DragonStage): 'dragon' | 'juvenile' => (stage === 'egg' || stage === 'hatchling' ? 'dragon' : 'juvenile');
+/** 龍巢和旅行沿用的基底圖，戰鬥讀圖完成後由 dragonArt 選整套姿勢。 */
+export const dragonActor = (stage: DragonStage) => dragonProfile(stage).sprite;
 
 /** 三個姿勢共用一個外觀。載入不全時整套退回銀白，避免換動作時忽然變色。 */
 export function lookTextures(stage: DragonStage, look?: string): [string, string][] {
-  if (!look || look === 'silver' || dragonActor(stage) !== 'juvenile') return [];
+  if (stage !== 'juvenile') return stageTextures(stage);
+  if (!look || look === 'silver') return [];
   const entries: [string, string][] = [];
   for (const pose of ['idle', 'breath', 'hurt']) {
     const url = LOOK[look + '-' + pose];
@@ -97,10 +100,16 @@ export function lookTextures(stage: DragonStage, look?: string): [string, string
   return entries;
 }
 
-export function juvenileArt(stage: DragonStage, look: string | undefined, loaded: (key: string) => boolean): string {
+export function dragonArt(stage: DragonStage, look: string | undefined, loaded: (key: string) => boolean): string {
   const entries = lookTextures(stage, look);
-  return entries.length && entries.every(([key]) => loaded(key)) ? 'actor-juvenile-' + look : 'actor-juvenile';
+  if (entries.length && entries.every(([key]) => loaded(key))) {
+    return stage === 'juvenile' ? 'actor-juvenile-' + look : 'actor-' + stage;
+  }
+  return 'actor-' + dragonProfile(stage).sprite;
 }
+
+/** 保留既有試穿入口，少年龍以外的畫面請用 dragonArt。 */
+export const juvenileArt = dragonArt;
 
 /** 對手姿勢：blank 失名、charge 蓄力、restored 復原 */
 export const FOES: Record<string, { blank: string; charge: string; restored: string }> = {
@@ -250,6 +259,15 @@ const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
   'juvenile-idle': neck(748,488,-.06),
   'juvenile-breath': neck(743,624,.39),
   'juvenile-hurt': neck(652,710,.2),
+  'young-idle': neck(966,507,.05),
+  'young-breath': neck(882,630,.35),
+  'young-hurt': neck(858,516,.28),
+  'adult-idle': neck(972,531,.09),
+  'adult-breath': neck(879,666,.38),
+  'adult-hurt': neck(861,639,.25),
+  'ancient-idle': neck(927,585,.11),
+  'ancient-breath': neck(888,636,.38),
+  'ancient-hurt': neck(852,588,.37),
 };
 // 以商品圖的 512 × 512 參考座標記下劍鍔中心、劍尖。
 const blades: Readonly<Record<string, [number, number, number, number]>> = {
@@ -272,7 +290,9 @@ export function bladeClip(item: Worn): readonly (readonly [number, number])[] | 
 
 export function mountOf(texture: string, item: Worn): Mount | undefined {
   const slot = item.id === 'guard-scarf' ? 'scarf' : item.slot;
-  const mount = mounts[texture.replace(/^actor-/, '').replace(/^juvenile-[a-z]+-/, 'juvenile-')]?.[slot];
+  const mount = mounts[texture.replace(/^actor-/, '').replace(/^(juvenile|young|adult|ancient)-[a-z]+-/, '$1-')]?.[slot];
+  // 戰鬥中的大龍著色圖以原尺寸一半合成，位置與配件大小跟著換算。
+  if (mount && texture.includes('-glaze-')) return { ...mount, x: mount.x / 2, y: mount.y / 2, width: mount.width / 2 };
   if (!mount || slot !== 'weapon') return mount;
   // 商品圖上劍身朝右上方，旋轉後讓劍鍔到劍尖對準底圖。
   const [gx, gy, tx, ty] = blades[item.id] ?? [145, 361, 476, 32];

@@ -27,7 +27,9 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
   const tall = max(clamp((x - WIDTH + 430) / 320, 0, 1), r === 1 ? clamp((430 - abs(x - (WIDTH * 2) / 3)) / 320, 0, 1) : 0);
   const left = x - w * 0.48, top = y - h * (view.height < 520 ? 0.66 : 0.59 + 0.097 * tall);
   const stamp = (id: string, u: number, v: number, own = false): number => {
-    const a = art[id]!, s = own ? 128 / a.height : objectScale(id, a.height), dw = s * a.width, dh = s * a.height, foot = own || id === 'mill' ? 0.94 : 0.978;
+    const a = art[id];
+    if (!a?.naturalWidth) return 0;
+    const s = own ? 128 / a.height : objectScale(id, a.height), dw = s * a.width, dh = s * a.height, foot = own || id === 'mill' ? 0.94 : 0.978;
     shade(g, u, v, dw * 0.65); g.drawImage(a, u - dw / 2, v - dh * foot, dw, dh);
     return dh * foot;
   };

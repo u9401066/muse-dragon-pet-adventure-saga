@@ -1,9 +1,11 @@
 /** 長路：城鎮之間要走上幾分鐘的大道，路旁有十條小路（docs/long-roads.md） */
 import { useEffect, useRef, useState } from 'react';
 import { SPEED, WIDTH, branches } from '../../../assets/maps/expedition/route.ts';
+import { media } from '../../../assets/runtime/media.ts';
+import { taleArt } from '../art.ts';
 import { closedTo } from '../../engine/quest.ts';
 import type { SaveData } from '../../save/types.ts';
-import { kingdom, talesOn, zoneNamed } from '../content.ts';
+import { kingdom, scriptOf, talesOn, zoneNamed } from '../content.ts';
 import { boots, emit, hold, stick } from '../world/link.ts';
 import type { Zone } from '../../content/schema.ts';
 import type { Art } from './art.ts';
@@ -58,6 +60,12 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
 
   const next = region.stops[Math.min(3, 1 + Math.floor((trek.x * 3) / WIDTH))]!, town = near.stop === null || near.off ? undefined : zoneNamed(region.stops[near.stop]!.name);
   const tale = near.fork >= 0 ? tales[near.fork] : undefined, told = tale && progress.story[tale.id], busy = near.target !== null, headed = busy && near.target !== 'ahead';
+  // 走進小路才預取故事裡最先出現的插圖，經過路口不下載。
+  useEffect(() => {
+    if (!free || hidden || !near.off || !tale || told?.ending) return;
+    const preview = Object.keys(scriptOf(tale.id).nodes).map(id => taleArt(tale.id, id)).find(Boolean);
+    if (preview) void media.warm(preview);
+  }, [free, hidden, near.off, tale, told?.ending]);
   const minutes = near.left >= 60 ? `${Math.round(near.left / 60)} 分鐘` : `${near.left} 秒`;
   return (<>
     <canvas ref={canvas} className="road" hidden={hidden} aria-label={`${region.name}的長路`} />

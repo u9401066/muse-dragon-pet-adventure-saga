@@ -1,11 +1,12 @@
 /** 在專案根目錄執行 bun assets/map/measure.ts，需安裝 ImageMagick 7。 */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { gestureImages } from './gestures/index.ts';
 import { figureScale, PERSON_FOOT, PER_METER } from './scale.ts';
 
 const heights: Record<string, number> = { player: 1.35, sylvie: 1.60, dragon: 0.70, juvenile: 1.50, 'npc-clerk': 1.58, 'npc-bran': 1.82, 'npc-molly': 1.61 };
 // map-figures.md 已改為自動清單。直接比對人物設定裡人名下一行的身高。
 const list = readFileSync('docs/npc-list.md', 'utf8');
-for (const [, id, height] of list.matchAll(/^### .+? `([a-z-]+)`\r?\n\r?\n[^\n]*?(\d+\.\d+) 公尺/gm)) {
+for (const [, id, height] of list.matchAll(/^### .+? `([a-z-]+)`\r?\n(?:\r?\n)*(?:（借用[^\n]*\r?\n(?:\r?\n)*)?[^\n]*?(\d+\.\d+) 公尺/gm)) {
   heights['npc-' + (id === 'boy' ? 'bram' : id)] = Number(height);
 }
 // 柯提坐著補鞋，納入矮凳。伯爵夫人的高度從木盆底算到頭頂。
@@ -14,12 +15,34 @@ heights['npc-cobbler'] = 1.20;
 heights['npc-luyi'] = 1.12;
 heights['npc-ida'] = 1.12;
 heights['npc-goose'] = 0.85;
+// 傑洛盤腿吹笛、芮塔坐在樹樁上，按實際坐姿量高，保留原人物設定。
+heights['npc-jarro'] = 1.03;
+heights['npc-rita'] = 1.12;
+const standalone = new Set(['npc-king-dog-rest', ...gestureImages]);
 const files = readdirSync('assets/map').filter(name => /^(?:npc-.+|(?:player|sylvie|dragon|juvenile)(?:-back|-side)?)\.webp$/.test(name));
-const result = Bun.spawnSync(['magick', ...files.map(f => 'assets/map/' + f), '-alpha', 'extract', '-threshold', '12%', '-format', '%f %w %h %@\n', 'info:']);
-if (!result.success) throw Error(result.stderr.toString());
-const lines = result.stdout.toString().trim().split('\n');
+// 一次展開全套立牌會佔用超過 1 GB 記憶體。分批取透明邊界，只比較有效像素。
+// 有隊伍紙娃娃時也校準三套旅行裝，各有三個方向。
+const folders = new Map(files.map(name => [name, 'assets/map/']));
+if (existsSync('assets/map/party/suits.ts')) {
+  for (const suit of ['road-3', 'road-3-helm', 'road-3-coat']) {
+    heights[suit] = heights.sylvie!;
+    for (const face of ['', '-back', '-side']) {
+      const name = suit + face + '.webp';
+      folders.set(name, 'assets/map/party/');
+      files.push(name);
+    }
+  }
+}
+const source = (name: string) => folders.get(name)! + name;
+const lines: string[] = [];
+for (let i = 0; i < files.length; i += 16) {
+  const result = Bun.spawnSync(['magick', '-limit', 'thread', '1', ...files.slice(i, i + 16).map(source), '-alpha', 'extract', '-threshold', '12%', '-format', '%f %w %h %@\n', 'info:']);
+  if (!result.success) throw Error(result.stderr.toString());
+  lines.push(...result.stdout.toString().trim().split('\n'));
+}
 if (lines.length !== files.length || !files.length) throw Error('圖片數量不符');
 const errors: string[] = [];
+for (const key of standalone) if (!files.includes(key + '.webp')) errors.push('缺動作 ' + key);
 const measured = new Map<string, number>();
 for (const line of lines) {
   const match = /^(.*)\.webp 512 768 \d+x(\d+)\+\d+\+(\d+)$/.exec(line);
@@ -27,6 +50,8 @@ for (const line of lines) {
   const body = match[1]!.replace(/-(?:side|back)$/, ''), h = Number(match[2]), y = Number(match[3]), target = heights[body];
   const scale = figureScale(body);
   if (Math.abs(h + y - 768 * PERSON_FOOT) * scale > 0.5) errors.push('腳底偏移 ' + line);
+  if (Bun.file(source(match[1] + '.webp')).size > 120_000) errors.push('立牌超出 120 KB ' + line);
+  if (standalone.has(body)) continue;
   measured.set(match[1]!, h * scale);
   if (target && Math.abs(h * scale - target * PER_METER) > 0.5) errors.push('身高不符 ' + line);
 }
