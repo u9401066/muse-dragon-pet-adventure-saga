@@ -121,6 +121,31 @@
       }
     },
     {
+      "id": "notice-door",
+      "kind": "building",
+      "sprite": "sign",
+      "name": "告示庫的側門",
+      "at": [
+        12,
+        5
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "talk": [
+        "大門右邊的一扇窄門，門上釘著小木牌：「告示庫。來者請輕聲。」字漂亮得像刻出來的。"
+      ],
+      "door": {
+        "at": [
+          12,
+          5
+        ],
+        "to": "notice-room", "needs": "done:m5-thirty-seventh",
+        "label": "從書庫側門走進告示庫"
+      }
+    },
+    {
       "id": "bess",
       "kind": "npc",
       "sprite": "woman",
@@ -862,6 +887,83 @@
           ],
           "talk": [
             "書庫的線都是自己紡的。架子上綁著一張紙條：「線斷了要打結，不要假裝沒有斷。」"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notice-room",
+      "name": "告示庫",
+      "rows": [
+        "WWWWWWWWWWWW",
+        "WWWWWWWWWWWW",
+        "W__________W",
+        "W__________W",
+        "W__________W",
+        "W__________W",
+        "W__________W",
+        "W__________W",
+        "WWWWWDWWWWWW"
+      ],
+      "spawn": [
+        5,
+        7
+      ],
+      "door": [
+        5,
+        8
+      ],
+      "objects": [
+        {
+          "id": "notice-drawers",
+          "kind": "clue",
+          "sprite": "shelf",
+          "name": "一整牆的小抽屜",
+          "at": [
+            2,
+            2
+          ],
+          "talk": [
+            "每個抽屜都掛著一塊小木牌，從「四百一十二年」排到今年。越近的年份，拉起來越輕。"
+          ]
+        },
+        {
+          "id": "notice-letters",
+          "kind": "clue",
+          "sprite": "bookshelf",
+          "name": "大書記的書架",
+          "at": [
+            4,
+            2
+          ],
+          "talk": [
+            "書架上沒有故事書，全是字典，每一本的書邊都摸得發黑。最矮的一格放著一只舊針線盒。"
+          ]
+        },
+        {
+          "id": "notice-desk",
+          "kind": "clue",
+          "sprite": "desk",
+          "name": "窗邊的書桌",
+          "at": [
+            8,
+            2
+          ],
+          "talk": [
+            "筆由長到短排好，紙的四邊和桌沿一樣直。每年春天，大書記來書庫的時候，都坐在這裡。"
+          ]
+        },
+        {
+          "id": "notice-candle",
+          "kind": "clue",
+          "sprite": "candles",
+          "name": "書房的燭台",
+          "at": [
+            10,
+            2
+          ],
+          "talk": [
+            "燭台離紙一條手臂遠，地板上用粉筆畫了一條線。線的旁邊寫著：「燭止於此。」"
           ]
         }
       ]

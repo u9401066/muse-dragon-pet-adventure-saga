@@ -37,7 +37,7 @@ export function PartEnd({ part, next, save, onClose }: { part: Part; next: strin
           <li>長明塔底的五道門，每一次進去，都會更難一點。</li>
           <li>手札的「拾來的文字」裡，還夾著沒讀完的紙頁。</li>
         </ul>
-        <p className="soft">{next ? `想接著走的話，下一站是${next}。` : '後面的故事還在寫。寫好以後，從這本書接著往下走，你的進度都會留著。'}</p>
+        <p className="soft">{next ? `闔上這本書，外面的雪就開始化了。想接著走的話，下一站是${next}。` : '後面的故事還在寫。寫好以後，從這本書接著往下走，你的進度都會留著。'}</p>
       </div>
       <button type="button" className="go" onClick={onClose}>把書闔上</button>
     </section>

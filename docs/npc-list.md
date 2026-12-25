@@ -1804,3 +1804,159 @@
 
 - 外形：一團灰藍色絨毛，約西瓜大，分不清頭和身體；黑亮的小眼睛，短嘴尖，翅膀還只有兩小撮
 - 外觀：`a round fluffy grey-blue thunderbird chick the size of a melon, tiny bright black eyes, small beak tip, stubby wings, a very faint firefly-like glow in its down`
+
+### 馬提 `matty`
+
+三燈港來的醃魚小販，怕老闆不讓他把魚桶帶上樓，只好說自己賣麥餅。三十八歲，男，1.68 公尺，住七號房。
+
+- 臉與髮：圓臉，鼻頭晒得脫皮，沙褐色捲髮壓在扁帽底下，兩撇短鬍子
+- 衣著：洗淡的藍灰粗布短外套，袖口有白白的鹽漬，褐色長褲塞進短靴
+- 隨身物：一只箍著鐵圈的大木桶，從不離手；腳邊常常跟著三隻貓
+- 姿態與脾氣：說謊會結巴，被拆穿就笑；大方，肯拆自己的桶蓋來做小牌
+- 關係：第二幕對證的對象；與露卡、盧登一起做好小牌
+- 立繪：neutral、surprised、smile
+- 地圖：旅店大廳長桌旁，站著，手扶木桶。輪廓是矮胖的人，主色藍灰
+- 外觀：`a stout medieval pickled-fish peddler of thirty-eight, round face, peeling sunburnt nose, sandy brown curly hair under a flat cap, short moustache, faded blue-grey rough cloth jacket with white salt stains on the cuffs, brown trousers tucked into short boots, one hand resting on a large iron-hooped wooden barrel`
+
+### 露卡 `luca`
+
+七井礦場的礦工。床頂漏水漏了三夜，她拿斗篷接水，寧可被懷疑也不說，怕哈洛難過。二十九歲，女，1.58 公尺，住十二號房，帶著十歲的妹妹。
+
+- 臉與髮：方下巴，濃眉，黑色短髮用布帶往後綁，臉頰有一點洗不掉的煤灰
+- 衣著：炭灰色厚布工作衫，袖子捲到手肘，深棕皮背心，厚底靴
+- 隨身物：礦工帽夾在腋下，腰帶插一把小銼刀
+- 姿態與脾氣：話少，被誤會也站得直直的；手比嘴快
+- 關係：妹妹跟在身後（沒有名字，不說話）；和哈洛彼此都怕對方太累
+- 立繪：neutral、worried、smile
+- 地圖：旅店大廳爐子另一邊，雙手抱胸站著。輪廓是矮而結實的人，主色炭灰配棕
+- 外觀：`a short strong medieval miner woman of twenty-nine, square jaw, thick eyebrows, short black hair tied back with a cloth band, faint coal smudge on her cheek, charcoal-grey heavy work shirt with sleeves rolled to the elbows, dark brown leather vest, thick-soled boots, a miner's cap tucked under her arm, a small file in her belt`
+
+### 盧登 `ludden`
+
+長明城賣鍋子的。看路標又新又直，就推車走進第六條路，走到一半忘了自己賣什麼，被鍋子互相撞的聲音叫醒。四十五歲，男，1.80 公尺，住九號房。
+
+- 臉與髮：瘦長臉，八字眉，灰黑色頭髮稀疏，下巴刮得很乾淨
+- 衣著：芥末黃長外套，釦子扣錯一格，深綠圍巾，城裡人的薄底鞋沾滿泥
+- 隨身物：抱在胸前的小鍋蓋；一輛掛滿鍋子的手推車（停在門外，不必畫）
+- 姿態與脾氣：容易慌，說話時一直摸鍋蓋；不記仇，替哈洛說話
+- 關係：他差點走丟，哈洛才會半夜拆路標
+- 立繪：neutral、worried、smile
+- 地圖：旅店大廳靠門的角落，抱著鍋蓋。輪廓是瘦高的人，主色芥末黃
+- 外觀：`a tall thin medieval cookware seller of forty-five, long narrow face, slanting worried eyebrows, thinning grey-black hair, clean-shaven, mustard-yellow long coat buttoned one hole wrong, dark green scarf, thin city shoes covered in mud, hugging a small round pot lid to his chest`
+
+### 林妮 `linnie`
+
+書塔的年輕抄寫士，替大書記送信到旅店。十九歲，女，1.60 公尺。劇本暫用 `apprentice` 的小人與立繪。
+
+- 臉與髮：窄臉，圓鼻尖上常有一塊墨漬；栗色長髮盤在腦後，用一支舊鵝毛筆當髮簪，總有幾絡掉下來
+- 衣著：灰綠色抄寫士短罩袍，袖口用布帶綁緊；米色長裙；走遠路沾了泥的低筒靴
+- 隨身物：背上一捲羊皮紙；腰帶上掛一排五只小墨水瓶（結尾剩四只）；一截炭筆
+- 姿態與脾氣：說話快、寫字慢，寫完先吹兩口氣再念一遍；看見錯字手就癢；答錯會臉紅，但肯改口
+- 關係：書塔大書記賽勒斯的抄寫士，敬重他
+- 立繪：neutral、smile、sad、determined
+- 地圖：旅店大廳的菜單板前，站著。輪廓是腰上一排墨水瓶加背後的紙捲，主色灰綠。不要畫成諾拉（十三歲的學徒）
+- 外觀：`a quick, earnest nineteen-year-old medieval scribe woman, narrow face, round nose tip with an ink smudge, chestnut hair pinned up with an old quill, loose strands, grey-green scribe's short robe with cloth-tied cuffs, cream long skirt, muddy low boots, a roll of parchment on her back, five small ink bottles hanging in a row from her belt, a stub of charcoal in her hand`
+
+### 伯蘭 `berland`
+
+趕羊過路的牧羊人，在會上主張把路標取下。五十八歲，男，1.74 公尺。劇本的對話暫用 `man`。
+
+- 臉與髮：晒紅的方臉，灰白短捲髮，下巴一圈短鬍子，眼睛瞇瞇的
+- 衣著：褪成土黃的厚羊毛斗篷，肩上披著一塊防雨的皮；綁腿、木底鞋
+- 隨身物：一根彎頭牧杖；懷裡抱著一隻怕打雷的小羊
+- 姿態與脾氣：站著不動，說話直；聽進去了就肯改主意
+- 關係：認識旅店的人，每年春天帶羊路過
+- 立繪：neutral
+- 地圖：不上地圖（只在會上的對話與插圖出現）
+- 外觀：`a weathered fifty-eight-year-old medieval shepherd man, square sunburnt face, short curly grey hair, short beard along the jaw, narrowed eyes, faded ochre heavy wool cloak with a leather rain cape on the shoulders, leg wraps, wooden-soled shoes, a crook in one hand and a small nervous lamb in his arms`
+
+### 芙莉 `flory`
+
+裝訂坊的補紙匠，在奧提斯那裡做了十二年。三十一歲，女，1.63 公尺。**十六年前是書塔抄寫廳撒沙的小學徒（第三幕才說破）。**
+
+- 臉與髮：瘦長臉，眼神很專心；淺棕色頭髮在頸後綁成低低一束，常有幾根鬆下來
+- 衣著：洗淡的灰綠長裙，米白圍裙，口袋裡塞著紙屑；袖口有漿糊乾掉的白點
+- 隨身物：別在左邊袖子上的針，線尾總留一小截灰線；第三幕手裡端一只淺木沙盒
+- 姿態與脾氣：話少，動作輕；看見不對的地方會停住，不一定說出口
+- 關係：師傅奧提斯；當年坐在安瑟與大書記旁邊撒沙
+- 立繪：neutral、sad、surprised（劇本目前只用 neutral）
+- 地圖：裝訂坊，站在壓書架旁。瘦、低馬尾、米白圍裙
+- 外觀：`a quiet paper mender of thirty-one, slim, narrow attentive face, light brown hair tied low at the nape with loose strands, faded grey-green dress, cream apron with pockets full of paper scraps, dried paste spots on her cuffs, a needle with a short tail of grey thread pinned to her left sleeve`
+
+### 安瑟 `ansel`
+
+退休的老抄寫士，記號是一片葉子。七十四歲，男，1.68 公尺。**十六年前那一夜坐在大書記旁邊的人（第三幕）。**
+
+- 臉與髮：清瘦，皺紋細密；頭頂光光的，兩側白髮柔軟，短白鬍子修得很整齊
+- 衣著：褪色的墨藍長外套，肘部磨亮；舊靴子擦得乾淨
+- 隨身物：一根木拐杖；兩隻手會抖，常縮在袖子裡
+- 姿態與脾氣：從不催人，總說「先給別人」；笑的時候肩膀先抖
+- 關係：二十四歲抄過《百家書信帖》；有一個孫子
+- 立繪：neutral、sad、smile（劇本目前只用 neutral）
+- 地圖：先在刻字石旁坐著，之後每天在大廳讀書架前。墨藍外套、拐杖
+- 外觀：`a thin retired scribe of seventy-four, bald on top with soft white hair at the sides, short neat white beard, faded ink-blue long coat with worn elbows, clean old boots, trembling hands half hidden in his sleeves, a plain wooden walking stick`
+
+### 漢娜 `hannah`
+
+林子邊派店的老闆娘（第一幕已出場，還沒有設定）。四十二歲，女，1.60 公尺。
+
+- 臉與髮：圓臉紅潤，深紅棕捲髮綁在頭頂，頭髮上常有麵粉
+- 衣著：芥末黃上衣，袖子捲到手肘，深棕圍裙
+- 隨身物：第二幕抱一只空派盤；第三幕提一只蓋布的大籃子
+- 姿態與脾氣：嗓門大，叉腰；嘴硬心熱
+- 關係：姨媽在遠方；欠她一個派的是貝絲
+- 立繪：neutral、surprised（劇本目前只用 neutral）
+- 地圖：第三幕在書庫大門前。芥末黃、大籃子
+- 外觀：`a loud warm-hearted pie baker of forty-two, round rosy face, dark auburn curls tied on top of her head and dusted with flour, mustard-yellow blouse with rolled sleeves, dark brown apron, carrying a large basket covered with a cloth`
+
+### 歐洛 `orlo`
+
+牽羊的牧羊人。五十八歲，男，1.70 公尺。
+
+- 臉與髮：曬黑的方臉，灰色短鬍子，眉毛很粗
+- 衣著：土色短外套，寬腰帶；左腳鞋帶只剩半條
+- 隨身物：一條牽羊繩，一隻白羊
+- 姿態與脾氣：大聲，站得很直；字寫得不多，寫的時候很慎重
+- 關係：馬汀的鄰居，中間一道籬笆；一個出嫁的女兒
+- 立繪：neutral
+- 地圖：書庫院子，旁邊一隻白羊（目前沒有畫羊）
+- 外觀：`a sturdy sheep farmer of fifty-eight, tanned square face, bushy eyebrows, short grey beard, earth-brown short coat with a wide belt, one shoelace chewed in half, holding a rope lead with a white sheep`
+
+### 馬汀 `martin`
+
+歐洛的鄰居。五十五歲，男，1.76 公尺。
+
+- 臉與髮：長臉，眼睛笑成一條線；淡棕頭髮梳得很平
+- 衣著：乾淨的淺綠背心，白襯衫
+- 隨身物：沒有，兩隻手常背在後面
+- 姿態與脾氣：說話客氣，會繞彎；理虧的時候會咳一聲，認了就認得乾脆
+- 關係：山坡上有二十六隻羊，祖先是歐洛借他的三隻
+- 立繪：neutral、surprised（劇本目前只用 neutral）
+- 地圖：沒有立牌，只有台詞頭像
+- 外觀：`a polite lanky farmer of fifty-five, long face, eyes narrowed in a smile, flat-combed light brown hair, clean pale green waistcoat over a white shirt, both hands behind his back`
+
+### 希達 `hilda`
+
+雷蒙的太太。五十二歲，女，1.58 公尺。
+
+- 臉與髮：小臉，下巴微揚；黑髮夾幾道銀絲，編成兩條辮子盤起來
+- 衣著：酒紅長裙，藍灰披肩
+- 隨身物：一封摺得很仔細的舊信
+- 姿態與脾氣：說話快，愛追問；手比嘴溫柔
+- 關係：丈夫雷蒙，結婚三十年
+- 立繪：neutral、surprised（劇本目前只用 neutral）
+- 地圖：書庫大廳樓梯邊
+- 外觀：`a quick-tongued woman of fifty-two, small face with a lifted chin, black hair with silver streaks in two pinned-up braids, wine-red dress, blue-grey shawl, holding a carefully folded old letter`
+
+### 雷蒙 `raymond`
+
+希達的先生，年輕時在鹽場做工。五十三歲，男，1.82 公尺。
+
+- 臉與髮：高大，肩膀微駝；沙色頭髮剪得很短，耳朵容易紅
+- 衣著：灰藍粗布外套，膝蓋有補丁
+- 隨身物：一頂軟帽，緊張時在手裡轉圈
+- 姿態與脾氣：話極少，每句都是實話；手背有舊裂痕
+- 關係：太太希達
+- 立繪：neutral、smile（劇本目前只用 neutral）
+- 地圖：書庫大廳樓梯邊，站在希達旁邊
+- 外觀：`a tall shy man of fifty-three, slightly stooped broad shoulders, short sandy hair, reddened ears, grey-blue coarse coat with patched knees on his trousers, old scars of cracked skin on his hands, turning a soft cap in his fingers`

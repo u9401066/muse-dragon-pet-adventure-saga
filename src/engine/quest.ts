@@ -48,8 +48,8 @@ export function onOffer(quests: readonly Quest[], p: Progress): Quest[] {
 export const actOf = (quests: readonly Quest[], zone: string, p: Progress): Quest | undefined =>
   quests.filter((q) => q.thread === 'main' && q.zone === zone && ['open', 'taken'].includes(stateOf(q, p))).sort((a, b) => a.act! - b.act!)[0];
 
-/** 路口還封著：故事沒寫完，而且這本存檔沒有走進去過 */
-export const closedTo = (z: Zone, p: Progress): boolean => !!z.closed && !p.story[z.story];
+/** 路口還封著：春天的地方要等第一部走完、看過結尾頁，雪才化。已經走進去過的存檔照常 */
+export const closedTo = (z: Zone, p: Progress): boolean => !!z.closed && !p.story[z.story] && !p.flags.includes('part-one-read');
 /** 這個地方還有主線沒走完 */
 export const unfinished = (z: Zone, quests: readonly Quest[], p: Progress): boolean => !p.story[z.story]?.ending || !!actOf(quests, z.id, p);
 /** 正在跟著走的支線：接下後自動跟著，做完或改走主線就放開 */
@@ -81,7 +81,7 @@ export function questAt(quests: readonly Quest[], zone: string, object: string, 
   return here.find((q) => stateOf(q, p) === 'taken') ?? here.find((q) => stateOf(q, p) === 'open');
 }
 
-/** 把支線的物件擺進地區。還沒出現的支線不擺 */
+/** 把支線的物件擺進地區。還沒出現的支線不擺；時候沒到的門先不開 */
 export function dress(zone: Zone, quests: readonly Quest[], p: Progress): Zone {
   const town: ZoneObject[] = [], rooms = new Map<string, ZoneObject[]>();
   for (const q of quests) {
@@ -93,7 +93,8 @@ export function dress(zone: Zone, quests: readonly Quest[], p: Progress): Zone {
       if (room) rooms.set(room, [...(rooms.get(room) ?? []), plain]); else town.push(plain);
     }
   }
-  return { ...zone, objects: [...zone.objects, ...town], rooms: zone.rooms?.map((r) => ({ ...r, objects: [...r.objects, ...(rooms.get(r.id) ?? [])] })) };
+  const shut = ({ door, ...o }: ZoneObject): ZoneObject => (door && !(door.needs && !has(p, door.needs)) ? { ...o, door } : o);
+  return { ...zone, objects: [...zone.objects.map(shut), ...town], rooms: zone.rooms?.map((r) => ({ ...r, objects: [...r.objects, ...(rooms.get(r.id) ?? [])] })) };
 }
 
 /** 完成支線之後，這個人改說什麼；後完成的蓋過先完成的 */

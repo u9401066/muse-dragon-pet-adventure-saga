@@ -113,6 +113,34 @@
       ]
     },
     {
+      "id": "relay-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "換馬亭",
+      "at": [
+        15,
+        16
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "when": "after",
+      "talk": [
+        "屋頂右邊塌了一角，瓦片掉進草裡。門上刻著一匹低頭喝水的馬。",
+        "希爾薇伸手攔住你：「樑柱還沒有人看過，先別進去。」"
+      ],
+      "door": {
+        "at": [
+          17,
+          17
+        ],
+        "to": "relay-post",
+        "label": "走進換馬亭",
+        "needs": "done:m3-singing-road"
+      }
+    },
+    {
       "id": "post",
       "kind": "clue",
       "sprite": "sign",
@@ -909,6 +937,80 @@
             6
           ],
           "foe": "chest-mimic"
+        }
+      ]
+    },
+    {
+      "id": "relay-post",
+      "name": "換馬亭",
+      "rows": [
+        "WWWWWWWWWW",
+        "WWWWWWWWWW",
+        "W______WWW",
+        "W______WWW",
+        "W________W",
+        "W________W",
+        "W::::::::W",
+        "WWWWDWWWWW"
+      ],
+      "spawn": [
+        4,
+        6
+      ],
+      "door": [
+        4,
+        7
+      ],
+      "objects": [
+        {
+          "id": "relay-slots",
+          "kind": "clue",
+          "sprite": "bookshelf",
+          "name": "牆上的信格",
+          "at": [
+            2,
+            2
+          ],
+          "size": [
+            3,
+            1
+          ],
+          "talk": [
+            "一整面牆的木格子，積了厚厚的灰。",
+            "你才看了一眼，希爾薇就把你拉回門口：「先等我看過樑柱。」"
+          ]
+        },
+        {
+          "id": "relay-roster",
+          "kind": "clue",
+          "sprite": "sign",
+          "name": "換馬的木牌",
+          "at": [
+            6,
+            3
+          ],
+          "talk": [
+            "牌子上寫著換班的馬：「灰馬，換。花馬，換。棗紅馬，不肯換。」",
+            "最後一行又寫了一次：「棗紅馬，還是不肯換。」"
+          ]
+        },
+        {
+          "id": "relay-ropes",
+          "kind": "clue",
+          "sprite": "fence",
+          "name": "圍起來的那一角",
+          "at": [
+            7,
+            4
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "talk": [
+            "後面的柱子斜了，屋頂的瓦片堆在地上。光從破洞照進來，照著一小片青草。",
+            "這一邊只能看，不能進去。"
+          ]
         }
       ]
     }
