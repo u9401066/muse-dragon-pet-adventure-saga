@@ -38,12 +38,15 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "趕車的人說，塔上的人最會認方向。東南邊有什麼，去問問他。",
+      "en": "The tower man knows every road. Let's ask him about the southeast.",
       "next": "a05"
     },
     "a04": {
       "type": "line",
       "speaker": "sylvie",
       "text": "聽說塔上的人天天看風，最會認方向。我們去問問路。",
+      "en": "The tower man watches the wind. He knows every road. Let's ask him.",
+      "listen": "wind",
       "next": "a05"
     },
     "a05": {
@@ -60,24 +63,29 @@
       "type": "line",
       "speaker": "man",
       "text": "你們好。南風。下午會再大一點。",
+      "en": "Hello. It is a south wind. It gets stronger later.",
       "next": "a08"
     },
     "a08": {
       "type": "line",
       "speaker": "dragon",
       "text": "他是在跟我們說話，還是在跟旗子說話？",
+      "en": "Is he talking to us? Or to the flag?",
+      "listen": "flag",
       "next": "a09"
     },
     "a09": {
       "type": "line",
       "speaker": "man",
       "text": "跟你們說。我叫奧登，守塔的。沒看清楚旗子，我不敢隨便開口。",
+      "en": "To you. I am Auden. I keep the tower. I look at the flag first.",
       "next": "a10"
     },
     "a10": {
       "type": "line",
       "speaker": "sylvie",
       "text": "我們在找東南邊的一個地方，想到塔頂上看一看。",
+      "en": "We want to find a place in the southeast. Can we go up the tower?",
       "next": "a11"
     },
     "a11": {
@@ -89,18 +97,21 @@
       "type": "line",
       "speaker": "elder",
       "text": "人家問的是你，又不是問旗子！",
+      "en": "They are asking you, not the flag!",
       "next": "a13"
     },
     "a13": {
       "type": "line",
       "speaker": "man",
       "text": "塔頂的事，旗子說了才算。",
+      "en": "The flag says yes or no.",
       "next": "a14"
     },
     "a14": {
       "type": "line",
       "speaker": "man",
       "text": "要上去可以。先告訴我，今天的風有多大。",
+      "en": "You can go up. But tell me first. How strong is the wind today?",
       "next": "a15"
     },
     "a15": {
@@ -108,12 +119,15 @@
       "speaker": "dragon",
       "expr": "excited",
       "text": "很大！",
+      "en": "Very strong!",
       "next": "a16"
     },
     "a16": {
       "type": "line",
       "speaker": "man",
       "text": "很大是多大？昨天賣鍋子的也說很大，可是他的帽子還戴得好好的。",
+      "en": "How strong is that? The pot seller said that, too. But his hat stayed on.",
+      "listen": "hat",
       "next": "a17"
     },
     "a17": {
@@ -191,18 +205,21 @@
       "type": "line",
       "speaker": "dragon",
       "text": "從頭到尾，一個數字也沒有。",
+      "en": "There are no numbers here!",
       "next": "a19"
     },
     "a19": {
       "type": "line",
       "speaker": "man",
       "text": "頭一個寫它的人，不會寫數字。他會看樹，那就夠了。",
+      "en": "The first man could not write numbers. He looked at trees. That was enough.",
       "next": "a20"
     },
     "a20": {
       "type": "line",
       "speaker": "man",
       "text": "羽毛在桿子上，旗子在塔頂，樹在坡上。去看，看完來告訴我。",
+      "en": "Look at the feather. Look at the flag. Look at the tree. Then come and tell me.",
       "next": "b01"
     },
     "b01": {
@@ -242,12 +259,14 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "散步的風，吹不平旗子。小枝也一直在點頭，你再對一次口訣。",
+      "en": "A walking wind can't hold the flag flat. Read the rhyme again.",
       "next": "b05a"
     },
     "b05c": {
       "type": "line",
       "speaker": "dragon",
       "text": "大枝沒有點頭！我盯著它看了好久，它一點也不想理我。",
+      "en": "The big branches are not moving! I looked for a long time.",
       "next": "b05a"
     },
     "b05a": {
@@ -260,6 +279,8 @@
       "speaker": "elder",
       "expr": "smile",
       "text": "下午來的這一個，我叫它「愛翻書」。人家寫信，它就來偷看。",
+      "en": "I call this one Page Turner. You write a letter. It comes to read it.",
+      "listen": "letter",
       "next": "b07"
     },
     "b07": {
@@ -267,12 +288,14 @@
       "speaker": "dragon",
       "expr": "surprised",
       "text": "風也有名字？",
+      "en": "The wind has a name?",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "elder",
       "text": "天天到你家來的，你不給它取個名字嗎？",
+      "en": "It comes to my house every day. So I give it a name.",
       "next": "b09"
     },
     "b09": {
@@ -299,12 +322,15 @@
       "speaker": "elder",
       "expr": "smile",
       "text": "不錯，這個孩子可以幫我收衣服。",
+      "en": "Good! This child can help me with the clothes.",
       "next": "b11"
     },
     "b11": {
       "type": "line",
       "speaker": "elder",
       "text": "上去聽見鈴響，替我數一數。我在底下聽，老是數到一半就斷了。",
+      "en": "Listen to the bells up there. Count them for me. I always stop in the middle.",
+      "listen": "bells",
       "next": "c01"
     },
     "c01": {
@@ -316,12 +342,14 @@
       "type": "line",
       "speaker": "man",
       "text": "蓋塔的人說，想上去看風，要先讓風看看你。",
+      "en": "You want to see the wind. First, let the wind see you.",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "dragon",
       "text": "它看完了沒有？我的耳朵都翻過來了。",
+      "en": "Is it done? My ears are inside out!",
       "next": "c04"
     },
     "c04": {
@@ -338,6 +366,7 @@
       "type": "line",
       "speaker": "man",
       "text": "從樓梯口開始，靠左手的是第一只。往下數，數一圈，十二只。",
+      "en": "Start at the stairs. The first bell is on your left. Then count around. Twelve bells.",
       "next": "c07"
     },
     "c07": {
@@ -379,12 +408,14 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "第二只到第五只，往下數了幾只？第五只到第八只呢？",
+      "en": "How far is it from two to five? And from five to eight?",
       "next": "c09a"
     },
     "c09c": {
       "type": "line",
       "speaker": "sylvie",
       "text": "差一點點。看看前面三只，每一次都隔得一樣遠。",
+      "en": "Very close! Look at the three numbers again.",
       "next": "c09a"
     },
     "c09a": {
@@ -396,6 +427,8 @@
       "type": "line",
       "speaker": "man",
       "text": "我就知道你數得出來。去看看吧。用眼睛看，手放在背後。",
+      "en": "I knew it. Go and see. Look with your eyes, not your hands.",
+      "listen": "eyes",
       "next": "d01"
     },
     "d01": {
@@ -407,12 +440,14 @@
       "type": "line",
       "speaker": "man",
       "text": "蓋塔的人怕後來的人認錯方向。哪一只對著哪裡，就鑄哪裡的圖。",
+      "en": "Each bell looks at one place. So each bell has a picture of that place.",
       "next": "d03"
     },
     "d03": {
       "type": "line",
       "speaker": "sylvie",
       "text": "路標是岔路旅店，磨盤是石磨鎮……真的，方向都對。",
+      "en": "The road sign is the inn. The round stone is Millstone Town. Yes, they are right!",
       "next": "d04"
     },
     "d04": {
@@ -424,6 +459,7 @@
       "type": "line",
       "speaker": "man",
       "text": "圖？大概磨掉了。那一面風大。",
+      "en": "The picture? The wind took it, I think.",
       "next": "d06"
     },
     "d06": {
@@ -436,6 +472,7 @@
       "speaker": "dragon",
       "expr": "determined",
       "text": "是吃字怪物綁的！牠吃了圖，連聲音也要吃！",
+      "en": "The word monster did it! It ate the picture. Now it wants to eat the sound!",
       "next": "d08"
     },
     "d08": {
@@ -460,18 +497,21 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "想弄壞它，扯掉鈴舌就好了，用不著挑這麼軟的布。",
+      "en": "A bad man can just pull it off. He does not need soft cloth.",
       "next": "d10"
     },
     "d09c": {
       "type": "line",
       "speaker": "sylvie",
       "text": "隨手綁的結，露在外面。這個結，藏得好好的，怕刮傷它。",
+      "en": "This is not a quick knot. Someone hid it with care.",
       "next": "d10"
     },
     "d09a": {
       "type": "line",
       "speaker": "sylvie",
       "text": "對。這個人不要它響，也不要它受傷。這個結真奇怪……",
+      "en": "Yes. It must be quiet, but it must not be hurt. What a strange knot.",
       "next": "d10"
     },
     "d10": {
@@ -484,6 +524,7 @@
       "speaker": "sylvie",
       "expr": "surprised",
       "text": "我……沒有學過這種結。",
+      "en": "I... I never learned this knot.",
       "next": "d10c"
     },
     "d10c": {
@@ -496,6 +537,7 @@
       "speaker": "man",
       "expr": "determined",
       "text": "不能解，也不能剪。",
+      "en": "Don't untie it. Don't cut it.",
       "next": "t02"
     },
     "t02": {
@@ -518,30 +560,35 @@
       "type": "line",
       "speaker": "dragon",
       "text": "那就去找她呀！她住在哪裡？",
+      "en": "Then let's find her! Where does she live?",
       "next": "d13"
     },
     "d13": {
       "type": "line",
       "speaker": "man",
       "text": "不知道。我連她叫什麼名字都不知道。我答應過不問的。",
+      "en": "I don't know. I don't know her name. I said I would not ask.",
       "next": "d13b"
     },
     "d13b": {
       "type": "line",
       "speaker": "sylvie",
       "text": "少了一只，您看風的時候，不會不方便嗎？",
+      "en": "One bell is quiet. Is that hard for you?",
       "next": "d13c"
     },
     "d13c": {
       "type": "line",
       "speaker": "man",
       "text": "還有十一只會響，夠我聽了。她只有這一只。",
+      "en": "I still have eleven bells. She has only this one.",
       "next": "d14"
     },
     "d14": {
       "type": "line",
       "speaker": "sylvie",
       "text": "她一共來了幾年，您記得嗎？",
+      "en": "How many years did she come? Do you know?",
       "next": "d15"
     },
     "d15": {
@@ -549,6 +596,8 @@
       "speaker": "man",
       "expr": "smile",
       "text": "不必記得，我都寫下來了。風向簿天天寫，一天也沒有少過。",
+      "en": "I write it all down. I write in my book every day.",
+      "listen": "book",
       "next": "e01"
     },
     "e01": {
@@ -560,24 +609,29 @@
       "type": "line",
       "speaker": "man",
       "text": "每天睡覺以前上塔，看完風，再下來寫一行。我爸爸教我的。",
+      "en": "Every night I go up. I look at the wind. Then I write one line.",
       "next": "e03"
     },
     "e03": {
       "type": "line",
       "speaker": "man",
       "text": "格子不准空。沒有風，也要寫「沒有風」。",
+      "en": "Never leave a box empty. No wind? Then write \"no wind\".",
       "next": "e03b"
     },
     "e03b": {
       "type": "line",
       "speaker": "dragon",
       "text": "我要是忘了吃晚飯，也要寫「沒有吃」嗎？",
+      "en": "What if I forget dinner? Do I write \"no dinner\"?",
+      "listen": "dinner",
       "next": "e03c"
     },
     "e03c": {
       "type": "line",
       "speaker": "man",
       "text": "你忘過嗎？",
+      "en": "Do you ever forget dinner?",
       "next": "e03d"
     },
     "e03d": {
@@ -672,6 +726,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "去年也來，前年也來。到底來了幾年？",
+      "en": "She came last year. She came the year before. How many years is it?",
       "next": "e05"
     },
     "e05": {
@@ -701,12 +756,14 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "三月是她來剪的時候。我們要找的，是哪一個月開始不會響。",
+      "en": "She cuts it in March. We want the month when it stops.",
       "next": "e07a"
     },
     "e07c": {
       "type": "line",
       "speaker": "dragon",
       "text": "不對不對，那是去年的本子！封面上寫著呢。",
+      "en": "No, no! That is last year's book. Look at the cover!",
       "next": "e07a"
     },
     "e07a": {
@@ -785,24 +842,28 @@
       "speaker": "dragon",
       "expr": "excited",
       "text": "排得比我的牙齒還要直！",
+      "en": "They are in a line! My teeth are not that straight!",
       "next": "e09"
     },
     "e09": {
       "type": "line",
       "speaker": "man",
       "text": "我寫了十六年，還要一個孩子畫圈圈，我才看見。",
+      "en": "I wrote this for sixteen years. A child drew circles, and now I see it.",
       "next": "e10"
     },
     "e10": {
       "type": "line",
       "speaker": "sylvie",
       "text": "還剩最底下這一列。她第一次來以前，塔上出過什麼事嗎？",
+      "en": "One line is left. What happened here before she came?",
       "next": "e11"
     },
     "e11": {
       "type": "line",
       "speaker": "man",
       "text": "沒有。那年什麼事也沒有，我記得清清楚楚。",
+      "en": "Nothing. Nothing happened that year. I remember it well.",
       "next": "f01"
     },
     "f01": {
@@ -830,6 +891,7 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "寫了日子，表示您坐下來了，筆也拿在手上。",
+      "en": "You wrote the day. So you sat down. You had your pen.",
       "next": "f05"
     },
     "f05": {
@@ -837,30 +899,36 @@
       "speaker": "man",
       "expr": "sad",
       "text": "是啊。那我在等什麼？",
+      "en": "Yes. So what was I waiting for?",
       "next": "f06"
     },
     "f06": {
       "type": "line",
       "speaker": "dragon",
       "text": "那就去問別人！那天晚上，塔上還有誰？",
+      "en": "Ask someone! Who was here that night?",
+      "listen": "night",
       "next": "f07"
     },
     "f07": {
       "type": "line",
       "speaker": "man",
       "text": "樓上只有我。樓下……曬衣服的那一位，那年冬天來的。",
+      "en": "Only me, up here. And the lady with the sheets. She came that winter.",
       "next": "f08"
     },
     "f08": {
       "type": "line",
       "speaker": "sylvie",
       "text": "您答應過不問那個女人。老奶奶有沒有看見什麼，可以問嗎？",
+      "en": "You can't ask the woman. But can we ask Granny?",
       "next": "f09"
     },
     "f09": {
       "type": "line",
       "speaker": "man",
       "text": "她？你不問，她也會說。",
+      "en": "Her? She will tell you anyway.",
       "next": "k01"
     },
     "k01": {
@@ -872,6 +940,7 @@
       "type": "line",
       "speaker": "elder",
       "text": "那一夜我不知道。隔天早上，我倒是記得。",
+      "en": "I don't know about that night. But I remember the next morning.",
       "next": "k03"
     },
     "k03": {
@@ -890,24 +959,30 @@
       "type": "line",
       "speaker": "elder",
       "text": "她來的晚上，我都聽見。門響一聲，上去。門再響一聲，下來。",
+      "en": "I hear her every time. The door opens. She goes up. The door opens. She comes down.",
+      "listen": "door",
       "next": "k05"
     },
     "k05": {
       "type": "line",
       "speaker": "elder",
       "text": "第二天，雪地上只有一個人的腳印。從南邊來，又往南邊回去。",
+      "en": "There were footprints in the snow. They came from the south. They went back south.",
+      "listen": "snow",
       "next": "k06"
     },
     "k06": {
       "type": "line",
       "speaker": "sylvie",
       "text": "往南，再過去是哪裡？",
+      "en": "What is in the south?",
       "next": "k07"
     },
     "k07": {
       "type": "line",
       "speaker": "elder",
       "text": "路多著呢。走到坡底，就給雪蓋掉了。我還有一件事，沒跟他說過。",
+      "en": "Many roads. The snow hid the footprints. But I have one more secret.",
       "next": "k08"
     },
     "k08": {
@@ -919,6 +994,7 @@
       "type": "line",
       "speaker": "elder",
       "text": "有一年春天，我掛了一條破床單。她走了以後，洞就不見了。",
+      "en": "One spring, I put out a torn sheet. She went home. And the hole was gone!",
       "next": "k10"
     },
     "k10": {
@@ -926,12 +1002,14 @@
       "speaker": "elder",
       "expr": "smile",
       "text": "隔年春天，我又挑一條破的掛上去。你猜怎麼樣？也補好了！",
+      "en": "The next spring, I put out another one. She fixed it, too!",
       "next": "k11"
     },
     "k11": {
       "type": "line",
       "speaker": "dragon",
       "text": "那今年呢？",
+      "en": "And this year?",
       "next": "k12"
     },
     "k12": {
@@ -944,6 +1022,7 @@
       "speaker": "elder",
       "expr": "sad",
       "text": "今年這一條，她還沒有來補。",
+      "en": "This year, nobody came to fix it.",
       "next": "k14"
     },
     "k14": {
@@ -955,12 +1034,14 @@
       "type": "line",
       "speaker": "man",
       "text": "布條我不剪，我答應過的。可是那只鈴，就讓它空在那裡嗎？",
+      "en": "I will not cut the cloth. I made a promise. But must that bell stay quiet?",
       "next": "k16"
     },
     "k16": {
       "type": "line",
       "speaker": "sylvie",
       "text": "不剪，也不問，我們還是可以替她做一點什麼。",
+      "en": "We don't cut. We don't ask. But we can still do something for her.",
       "next": "f10"
     },
     "f10": {
@@ -1004,6 +1085,7 @@
       "speaker": "elder",
       "expr": "excited",
       "text": "咦？接上了！今天沒有斷！",
+      "en": "Oh! It didn't stop! I counted them all!",
       "next": "g04"
     },
     "g04": {
@@ -1011,6 +1093,7 @@
       "speaker": "man",
       "expr": "smile",
       "text": "她今天沒有罵我。這還是第一次。",
+      "en": "She did not shout at me today. That is new.",
       "next": "g05"
     },
     "g05": {
@@ -1032,6 +1115,7 @@
       "type": "line",
       "speaker": "elder",
       "text": "信要是給「愛翻書」看見了，它明天就會說得到處都是。",
+      "en": "Page Turner will read that letter. Then everyone will know!",
       "next": "g14"
     },
     "g14": {
@@ -1039,6 +1123,7 @@
       "speaker": "man",
       "expr": "smile",
       "text": "那才好。說不定就傳到她那裡去了。",
+      "en": "Good. Maybe she will hear it, too.",
       "next": "g15"
     },
     "g15": {
@@ -1073,12 +1158,14 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "東北是第八只那一邊。你從東往南，再數一次。",
+      "en": "Northeast is by number eight. Start at the east. Count to the south.",
       "next": "h03a"
     },
     "h03c": {
       "type": "line",
       "speaker": "sylvie",
       "text": "正東在第九只和第十只中間，已經走過頭了，往南一點。",
+      "en": "That is east. Go south a little.",
       "next": "h03a"
     },
     "h03a": {
@@ -1113,18 +1200,21 @@
       "type": "line",
       "speaker": "dragon",
       "text": "不是我！",
+      "en": "It wasn't me!",
       "next": "h09"
     },
     "h09": {
       "type": "line",
       "speaker": "man",
       "text": "啊，牠今天又沒有成功。",
+      "en": "Ah. It didn't work today, either.",
       "next": "h10"
     },
     "h10": {
       "type": "line",
       "speaker": "sylvie",
       "text": "誰沒有成功？",
+      "en": "What didn't work?",
       "next": "h11"
     },
     "h11": {
@@ -1136,6 +1226,8 @@
       "type": "line",
       "speaker": "man",
       "text": "明天早上，到坡上去看。別走太近，牠愛面子。",
+      "en": "Go and look tomorrow morning. Don't go too close. It is very proud.",
+      "listen": "morning",
       "next": "h13"
     },
     "h13": {
