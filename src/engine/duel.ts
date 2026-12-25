@@ -45,8 +45,8 @@ export interface Duel {
   /** 對手本回合已因逾時行動過 */
   acted: boolean;
   shield: boolean;
-  /** 被冰息凍住，下一次出手力氣變小 */
-  chill: boolean;
+  /** 霜還能減輕幾次攻擊。被護盾擋下不扣次數 */
+  chill: 0 | 1 | 2;
   /** 餘火：還會燒幾題 */
   burn: number;
   stars: number;
@@ -63,7 +63,7 @@ export const FRESH: Start = { ember: false, kept: 0, ally: null, times: 0 };
 export const EMBER_STARS = 2;
 
 export const newDuel = (foeHp: number, team: Team = NEW_TEAM, start: Start = FRESH): Duel => ({
-  team, foeHp: Math.max(1, Math.round(foeHp * (1 - start.kept))), hp: PLAYER_HP, turn: 0, acted: false, shield: start.ally !== null, chill: false, burn: 0, stars: Math.min(MAX_STARS, team.perks.stars + (start.ember ? EMBER_STARS : 0)), streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
+  team, foeHp: Math.max(1, Math.round(foeHp * (1 - start.kept))), hp: PLAYER_HP, turn: 0, acted: false, shield: start.ally !== null, chill: 0, burn: 0, stars: Math.min(MAX_STARS, team.perks.stars + (start.ember ? EMBER_STARS : 0)), streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
 });
 
 /** 對手預告：普通攻擊……蓄力、大招，依 period 循環 */
@@ -132,7 +132,8 @@ function hurt(d: Duel, power: number) {
   const raw = Math.ceil(power);
   const guard = gearPoints(raw, d.team.perks.guard, d.guardCredit);
   const taken = Math.min(d.hp, Math.max(0, raw - guard.points));
-  return { taken, next: { ...d, hp: d.hp - taken, chill: false, guardCredit: guard.credit } };
+  const chill: Duel["chill"] = d.chill === 2 ? 1 : 0;
+  return { taken, next: { ...d, hp: d.hp - taken, chill, guardCredit: guard.credit } };
 }
 
 /** 兩個選項時不提示，避免直接送出答案或白白用掉木籤。 */
@@ -236,8 +237,12 @@ function gifted(d: Duel, breath: Breath): Duel {
   const rank = rankOf(d.team.arts, breath);
   switch (breath) {
     case 'fire': return { ...d, burn: BURN };
-    case 'wood': return { ...d, hp: Math.min(PLAYER_HP, d.hp + GIFTS.wood[rank]) };
-    case 'ice': return { ...d, chill: true };
+    case 'wood': {
+      const amount = GIFTS.wood[rank];
+      const rescue = rank && d.hp <= PLAYER_HP / 2 ? Math.floor(amount / 2) : 0;
+      return { ...d, hp: Math.min(PLAYER_HP, d.hp + amount + rescue) };
+    }
+    case 'ice': return { ...d, chill: rank ? 2 : 1 };
     case 'wind': return { ...d, stars: Math.min(MAX_STARS, d.stars + (rank === 3 ? 2 : 1)), streak: d.streak + GIFTS.wind[rank] };
     case 'earth': return { ...d, shield: true };
   }
