@@ -11,19 +11,19 @@ export default {
   'seashell-pass-a': 1.48, 'seashell-pass-b': 1.05, // 貝殼山口
   'cloud-sea-hut-a': 0.78, 'cloud-sea-hut-b': 2.50, // 雲海小屋
   // 舊河原
-  'banyan-market-a': 2.35, 'banyan-market-b': 1.15, // 大榕集市
-  'hundred-ponds-a': 2.10, 'hundred-ponds-b': 0.62, // 百塘田
-  'melon-sandbar-a': 1.35, 'melon-sandbar-b': 0.83, // 沙洲瓜田
-  'ox-sugar-mill-a': 2.05, 'ox-sugar-mill-b': 0.72, // 牛磨糖坊
+  'banyan-market-a': 1.85, 'banyan-market-b': 1.05, // 大榕集市
+  'hundred-ponds-a': 2.10, 'hundred-ponds-b': 0.54, // 百塘田
+  'melon-sandbar-a': 1.05, 'melon-sandbar-b': 0.76, // 沙洲瓜田
+  'ox-sugar-mill-a': 1.45, 'ox-sugar-mill-b': 0.58, // 牛磨糖坊
   'moon-gullies-a': 1.65, 'moon-gullies-b': 1.10, // 月牙荒地
   // 三燈灣
-  'long-net-beach-a': 1.05, 'long-net-beach-b': 0.86, // 長繩灘
-  'oyster-racks-a': 0.34, 'oyster-racks-b': 1.12, // 蚵棚村
-  'hanging-pencils-a': 0.52, 'hanging-pencils-b': 0.16, // 懸筆林
-  'dark-beach-a': 2.05, 'dark-beach-b': 1.48, // 不點燈的沙灘
-  'spoonbill-marsh-a': 2.70, 'spoonbill-marsh-b': 0.88, // 湯匙鳥澤
-  'turtle-back-isle-a': 3.40, 'turtle-back-isle-b': 1.35, // 龜背島
-  'seven-storey-light-a': 1.10, 'seven-storey-light-b': 0.90, // 七層石塔
+  'long-net-beach-a': 0.76, 'long-net-beach-b': 1.12, // 長繩灘
+  'oyster-racks-a': 0.30, 'oyster-racks-b': 0.88, // 蚵棚村
+  'hanging-pencils-a': 0.42, 'hanging-pencils-b': 0.16, // 懸筆林
+  'dark-beach-a': 1.80, 'dark-beach-b': 1.48, // 不點燈的沙灘
+  'spoonbill-marsh-a': 1.85, 'spoonbill-marsh-b': 0.88, // 湯匙鳥澤
+  'turtle-back-isle-a': 2.65, 'turtle-back-isle-b': 1.35, // 龜背島
+  'seven-storey-light-a': 1.10, 'seven-storey-light-b': 0.68, // 七層石塔
   // 低語林
   'flower-carts-a': 1.50, 'flower-carts-b': 1.65, // 花車營地
   'jelly-well-a': 0.82, 'jelly-well-b': 0.42, // 涼凍井
