@@ -880,34 +880,41 @@ import scene315 from '../../assets/scenes/q5-window-desk--t01.webp';
 import scene316 from '../../assets/scenes/q5-worm-hiccups--f03a.webp';
 import scene317 from '../../assets/scenes/q5-worm-hiccups--t01.webp';
 import scene318 from '../../assets/scenes/q5-worm-hiccups--t02.webp';
-import scene319 from '../../assets/scenes/w3-extra-bowl--a01.webp';
-import scene320 from '../../assets/scenes/w3-extra-bowl--b08.webp';
-import scene321 from '../../assets/scenes/w3-names-under-bridge--a04.webp';
-import scene322 from '../../assets/scenes/w3-names-under-bridge--b06.webp';
-import scene323 from '../../assets/scenes/w3-rain-on-the-other-side--b04.webp';
-import scene324 from '../../assets/scenes/w3-rain-on-the-other-side--e02.webp';
-import scene325 from '../../assets/scenes/w3-red-rope-in-fog--b06.webp';
-import scene326 from '../../assets/scenes/w3-red-rope-in-fog--b14.webp';
-import scene327 from '../../assets/scenes/w3-uphill-water--b03.webp';
-import scene328 from '../../assets/scenes/w3-uphill-water--e02.webp';
-import scene329 from '../../assets/scenes/w3-well-that-bites--b05.webp';
-import scene330 from '../../assets/scenes/w3-well-that-bites--e02.webp';
-import scene331 from '../../assets/scenes/w5-after-the-big-wind--b05.webp';
-import scene332 from '../../assets/scenes/w5-after-the-big-wind--e02.webp';
-import scene333 from '../../assets/scenes/w5-both-shorter--a02.webp';
-import scene334 from '../../assets/scenes/w5-both-shorter--f03.webp';
-import scene335 from '../../assets/scenes/w5-empty-fold--a01.webp';
-import scene336 from '../../assets/scenes/w5-empty-fold--f05.webp';
-import scene337 from '../../assets/scenes/w5-no-name-on-the-stone--d03.webp';
-import scene338 from '../../assets/scenes/w5-no-name-on-the-stone--e03.webp';
-import scene339 from '../../assets/scenes/w5-shells-on-the-ridge--b06.webp';
-import scene340 from '../../assets/scenes/w5-shells-on-the-ridge--h01.webp';
-import scene341 from '../../assets/scenes/w5-the-sea-moved-out--b02.webp';
-import scene342 from '../../assets/scenes/w5-the-sea-moved-out--e01.webp';
-import scene343 from '../../assets/scenes/w5-three-names-one-peak--a03.webp';
-import scene344 from '../../assets/scenes/w5-three-names-one-peak--f02.webp';
-import scene345 from '../../assets/scenes/w5-tracks-going-in--a02.webp';
-import scene346 from '../../assets/scenes/w5-tracks-going-in--d03.webp';
+import scene319 from '../../assets/scenes/w3-broken-tiles-white-salt--a05.webp';
+import scene320 from '../../assets/scenes/w3-broken-tiles-white-salt--b07.webp';
+import scene321 from '../../assets/scenes/w3-extra-bowl--a01.webp';
+import scene322 from '../../assets/scenes/w3-extra-bowl--b08.webp';
+import scene323 from '../../assets/scenes/w3-last-on-the-ferry--e01.webp';
+import scene324 from '../../assets/scenes/w3-names-under-bridge--a04.webp';
+import scene325 from '../../assets/scenes/w3-names-under-bridge--b06.webp';
+import scene326 from '../../assets/scenes/w3-rain-on-the-other-side--b04.webp';
+import scene327 from '../../assets/scenes/w3-rain-on-the-other-side--e02.webp';
+import scene328 from '../../assets/scenes/w3-red-rope-in-fog--b06.webp';
+import scene329 from '../../assets/scenes/w3-red-rope-in-fog--b14.webp';
+import scene330 from '../../assets/scenes/w3-uphill-water--b03.webp';
+import scene331 from '../../assets/scenes/w3-uphill-water--e02.webp';
+import scene332 from '../../assets/scenes/w3-well-that-bites--b05.webp';
+import scene333 from '../../assets/scenes/w3-well-that-bites--e02.webp';
+import scene334 from '../../assets/scenes/w5-after-the-big-wind--b05.webp';
+import scene335 from '../../assets/scenes/w5-after-the-big-wind--e02.webp';
+import scene336 from '../../assets/scenes/w5-both-shorter--a02.webp';
+import scene337 from '../../assets/scenes/w5-both-shorter--f03.webp';
+import scene338 from '../../assets/scenes/w5-empty-fold--a01.webp';
+import scene339 from '../../assets/scenes/w5-empty-fold--f05.webp';
+import scene340 from '../../assets/scenes/w5-no-name-on-the-stone--d03.webp';
+import scene341 from '../../assets/scenes/w5-no-name-on-the-stone--e03.webp';
+import scene342 from '../../assets/scenes/w5-numbered-villages--b03.webp';
+import scene343 from '../../assets/scenes/w5-numbered-villages--x3.webp';
+import scene344 from '../../assets/scenes/w5-shells-on-the-ridge--b06.webp';
+import scene345 from '../../assets/scenes/w5-shells-on-the-ridge--h01.webp';
+import scene346 from '../../assets/scenes/w5-the-sea-moved-out--b02.webp';
+import scene347 from '../../assets/scenes/w5-the-sea-moved-out--e01.webp';
+import scene348 from '../../assets/scenes/w5-three-names-one-peak--a03.webp';
+import scene349 from '../../assets/scenes/w5-three-names-one-peak--f02.webp';
+import scene350 from '../../assets/scenes/w5-tracks-going-in--a02.webp';
+import scene351 from '../../assets/scenes/w5-tracks-going-in--d03.webp';
+import scene352 from '../../assets/scenes/w5-whose-fault-was-the-bridge--b02.webp';
+import scene353 from '../../assets/scenes/w5-whose-fault-was-the-bridge--e05.webp';
 import npc0 from '../../assets/map/npc-aaron-back.webp';
 import npc1 from '../../assets/map/npc-aaron-side.webp';
 import npc2 from '../../assets/map/npc-aaron.webp';
@@ -2343,34 +2350,41 @@ export const SCENE: Readonly<Record<string, string>> = {
   'q5-worm-hiccups--f03a': scene316,
   'q5-worm-hiccups--t01': scene317,
   'q5-worm-hiccups--t02': scene318,
-  'w3-extra-bowl--a01': scene319,
-  'w3-extra-bowl--b08': scene320,
-  'w3-names-under-bridge--a04': scene321,
-  'w3-names-under-bridge--b06': scene322,
-  'w3-rain-on-the-other-side--b04': scene323,
-  'w3-rain-on-the-other-side--e02': scene324,
-  'w3-red-rope-in-fog--b06': scene325,
-  'w3-red-rope-in-fog--b14': scene326,
-  'w3-uphill-water--b03': scene327,
-  'w3-uphill-water--e02': scene328,
-  'w3-well-that-bites--b05': scene329,
-  'w3-well-that-bites--e02': scene330,
-  'w5-after-the-big-wind--b05': scene331,
-  'w5-after-the-big-wind--e02': scene332,
-  'w5-both-shorter--a02': scene333,
-  'w5-both-shorter--f03': scene334,
-  'w5-empty-fold--a01': scene335,
-  'w5-empty-fold--f05': scene336,
-  'w5-no-name-on-the-stone--d03': scene337,
-  'w5-no-name-on-the-stone--e03': scene338,
-  'w5-shells-on-the-ridge--b06': scene339,
-  'w5-shells-on-the-ridge--h01': scene340,
-  'w5-the-sea-moved-out--b02': scene341,
-  'w5-the-sea-moved-out--e01': scene342,
-  'w5-three-names-one-peak--a03': scene343,
-  'w5-three-names-one-peak--f02': scene344,
-  'w5-tracks-going-in--a02': scene345,
-  'w5-tracks-going-in--d03': scene346,
+  'w3-broken-tiles-white-salt--a05': scene319,
+  'w3-broken-tiles-white-salt--b07': scene320,
+  'w3-extra-bowl--a01': scene321,
+  'w3-extra-bowl--b08': scene322,
+  'w3-last-on-the-ferry--e01': scene323,
+  'w3-names-under-bridge--a04': scene324,
+  'w3-names-under-bridge--b06': scene325,
+  'w3-rain-on-the-other-side--b04': scene326,
+  'w3-rain-on-the-other-side--e02': scene327,
+  'w3-red-rope-in-fog--b06': scene328,
+  'w3-red-rope-in-fog--b14': scene329,
+  'w3-uphill-water--b03': scene330,
+  'w3-uphill-water--e02': scene331,
+  'w3-well-that-bites--b05': scene332,
+  'w3-well-that-bites--e02': scene333,
+  'w5-after-the-big-wind--b05': scene334,
+  'w5-after-the-big-wind--e02': scene335,
+  'w5-both-shorter--a02': scene336,
+  'w5-both-shorter--f03': scene337,
+  'w5-empty-fold--a01': scene338,
+  'w5-empty-fold--f05': scene339,
+  'w5-no-name-on-the-stone--d03': scene340,
+  'w5-no-name-on-the-stone--e03': scene341,
+  'w5-numbered-villages--b03': scene342,
+  'w5-numbered-villages--x3': scene343,
+  'w5-shells-on-the-ridge--b06': scene344,
+  'w5-shells-on-the-ridge--h01': scene345,
+  'w5-the-sea-moved-out--b02': scene346,
+  'w5-the-sea-moved-out--e01': scene347,
+  'w5-three-names-one-peak--a03': scene348,
+  'w5-three-names-one-peak--f02': scene349,
+  'w5-tracks-going-in--a02': scene350,
+  'w5-tracks-going-in--d03': scene351,
+  'w5-whose-fault-was-the-bridge--b02': scene352,
+  'w5-whose-fault-was-the-bridge--e05': scene353,
 };
 export const NPC: Readonly<Record<string, string>> = {
   'aaron-back': npc0,
