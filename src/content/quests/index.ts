@@ -33,6 +33,7 @@ import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
 import q3BackwardKnot from './q3-backward-knot.json';
+import q3BigBear from './q3-big-bear.json';
 import q3BlackGrain from './q3-black-grain.json';
 import q3CheapRope from './q3-cheap-rope.json';
 import q3CrabSchool from './q3-crab-school.json';
@@ -72,6 +73,7 @@ import q3InkTrap from './q3-ink-trap.json';
 import q3LastBoat from './q3-last-boat.json';
 import q3LeafSays from './q3-leaf-says.json';
 import q3LeftBootGuest from './q3-left-boot-guest.json';
+import q3LightBox from './q3-light-box.json';
 import q3LostRing from './q3-lost-ring.json';
 import q3MillScale from './q3-mill-scale.json';
 import q3MisplacedLetter from './q3-misplaced-letter.json';
@@ -81,6 +83,7 @@ import q3NoMarks from './q3-no-marks.json';
 import q3NotFlour from './q3-not-flour.json';
 import q3OarSoup from './q3-oar-soup.json';
 import q3OiledBoots from './q3-oiled-boots.json';
+import q3OldBiscuit from './q3-old-biscuit.json';
 import q3OneFatLetter from './q3-one-fat-letter.json';
 import q3OneSatchel from './q3-one-satchel.json';
 import q3OxDayOff from './q3-ox-day-off.json';
@@ -98,6 +101,7 @@ import q3ShellQueue from './q3-shell-queue.json';
 import q3SillGuest from './q3-sill-guest.json';
 import q3SixteenSoles from './q3-sixteen-soles.json';
 import q3SlipSoup from './q3-slip-soup.json';
+import q3SoupSoap from './q3-soup-soap.json';
 import q3StrawToll from './q3-straw-toll.json';
 import q3SylvieRests from './q3-sylvie-rests.json';
 import q3TallTales from './q3-tall-tales.json';
@@ -240,6 +244,7 @@ export const files: readonly unknown[] = [
   q3AhoyDownstream,
   q3AlwaysEast,
   q3BackwardKnot,
+  q3BigBear,
   q3BlackGrain,
   q3CheapRope,
   q3CrabSchool,
@@ -279,6 +284,7 @@ export const files: readonly unknown[] = [
   q3LastBoat,
   q3LeafSays,
   q3LeftBootGuest,
+  q3LightBox,
   q3LostRing,
   q3MillScale,
   q3MisplacedLetter,
@@ -288,6 +294,7 @@ export const files: readonly unknown[] = [
   q3NotFlour,
   q3OarSoup,
   q3OiledBoots,
+  q3OldBiscuit,
   q3OneFatLetter,
   q3OneSatchel,
   q3OxDayOff,
@@ -305,6 +312,7 @@ export const files: readonly unknown[] = [
   q3SillGuest,
   q3SixteenSoles,
   q3SlipSoup,
+  q3SoupSoap,
   q3StrawToll,
   q3SylvieRests,
   q3TallTales,

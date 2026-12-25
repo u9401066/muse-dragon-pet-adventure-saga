@@ -3927,3 +3927,29 @@
 - 姿態與脾氣：發現祕密就壓低聲音；站著也想單腳跳
 - 立繪：neutral、surprised、smile
 - 外觀：`a lively medieval market girl of eight, heart-shaped face, big front teeth, one dark red braid dusted with charcoal, olive green short skirt, oversized apron tied with two knots, wooden clogs, a flat blue stone in her palm, standing on one foot`
+
+### 瑪露 `malu`
+
+住在一艘單桅小船上的海民，托比的媽媽，冬天剛生了一個女兒。只說海語，說得很慢，一邊說一邊比。三十二歲，女，1.66 公尺。
+
+- 臉與髮：長圓臉，曬成褐色的皮膚，顴骨上幾點雀斑，黑色鬈髮用橘色布條往上綁
+- 衣著：土黃色厚毛衣，袖口捲兩折，深青色長裙，肩上披一條白色針織披肩
+- 隨身物：一支短炭筆插在布條裡；抱寶寶用的長布巾
+- 姿態與脾氣：聽不懂也先笑；一句話願意說三次，手的動作一次比一次大
+- 關係：托比的媽媽；驢子比司吉脖子上的木牌是她刻的
+- 立繪：neutral、smile、surprised、gentle
+- 地圖：第 3 階起站在水井南邊的街上；支線裡在大鐵錨旁邊的小船上
+- 外觀：`a warm medieval seafaring mother of thirty-two, long oval face, sun-browned skin with a few freckles on her cheekbones, curly black hair tied up with an orange cloth strip, mustard-yellow thick knitted sweater with rolled cuffs, deep teal long skirt, white knitted shawl, a short charcoal stick tucked in her hair band, open expressive hands`
+
+### 托比 `toby`
+
+瑪露的兒子，牽著老驢子到港口打水的男孩。只會說海語，正在學寫字，b 和 p 常常寫反。七歲，男，1.20 公尺。
+
+- 臉與髮：尖下巴，大耳朵，褐色皮膚，黑色短鬈髮，門牙缺一顆
+- 衣著：舊帆布改的米白色短外套，藍色長圍巾繞兩圈還拖到腰，橘色補丁的褲子
+- 隨身物：一小截炭筆；口袋裡的貝殼和羽毛
+- 姿態與脾氣：急了就跳，笑的時候肩膀一直抖；做錯事臉會慢慢變紅，然後自己改好
+- 關係：瑪露的兒子，剛當哥哥；把老驢子比司吉當成家人；和蒂莉一起練字
+- 立繪：neutral、smile、surprised、sad
+- 地圖：〈船上有一隻熊〉完成後，在碼頭東邊的沙灘旁邊
+- 外觀：`a lively medieval seafaring boy of seven, pointed chin, big ears, brown skin, short curly black hair, one missing front tooth, off-white short jacket made from old sailcloth, a very long blue scarf wrapped twice and hanging to his waist, trousers with orange patches, a stub of charcoal in his hand, a feather sticking out of his pocket`

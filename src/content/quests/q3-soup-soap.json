@@ -1,0 +1,554 @@
+{
+  "questId": "q3-soup-soap",
+  "title": "會冒泡的魚湯",
+  "grade": 3,
+  "curriculum": [
+    "英 Ab-II-4",
+    "英 Ac-II-3"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "瑪莎",
+  "note": "瑪莎的魚湯一直冒泡泡，聞起來像花。丹尼剛洗好的褲子，聞起來卻像魚湯，還引來五隻貓。是哪裡弄錯了？",
+  "needs": [
+    "done:m3-ship-that-waits",
+    "done:q3-cheap-rope"
+  ],
+  "cast": {
+    "innkeeper": "瑪莎",
+    "man": "丹尼",
+    "ruben": "布魯諾"
+  },
+  "beats": [
+    {
+      "object": "martha",
+      "at": "a01",
+      "until": "b01",
+      "objective": "旅店的門縫一直飄出白白的泡泡。進去看看瑪莎怎麼了"
+    },
+    {
+      "object": "q37-line",
+      "at": "b01",
+      "until": "c01",
+      "objective": "丹尼在晒衣繩那邊大喊，叫誰走開。快去看看"
+    },
+    {
+      "object": "crates",
+      "at": "c01",
+      "objective": "到碼頭左邊的木箱旁邊，找找看有沒有裝箱單"
+    }
+  ],
+  "changes": [
+    {
+      "object": "inn-hearth",
+      "talk": [
+        "火爐旁邊放著一罐湯塊，罐子上寫著 SOUP。瑪莎把 U 畫成一只碗，還冒著熱氣。",
+        "地板亮晶晶的，聞起來有花香。那一鍋泡泡湯沒有浪費，瑪莎拿它來刷地板了。"
+      ]
+    },
+    {
+      "object": "q37-line",
+      "talk": [
+        "六條褲子聞起來都是花的味道。底下坐著一隻胖貓，牠每天來聞一次，聞完就生氣地走掉。"
+      ]
+    },
+    {
+      "object": "crates",
+      "talk": [
+        "四個空箱子疊得好整齊，紅、藍、綠、黃。標籤的四個角都釘了小釘子，下雨也不會掉。",
+        "箱子旁邊有幼龍的爪子印。牠每次貼標籤以前，都先把字母念一遍。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "旅店的門縫一直飄出白白的泡泡，一顆一顆飛到街上。你推開門，看見火爐上的大鍋子也在冒泡泡，堆得比瑪莎還高。她拿著鍋蓋往下壓，怎麼壓也壓不住。",
+      "en": "White bubbles come out of the door. The soup pot is full of bubbles, too. Martha can't stop them.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "湯在吹泡泡！這是新的口味嗎？",
+      "en": "The soup has bubbles! Is this a new soup?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "surprised",
+      "text": "才不是！我照平常那樣煮，水開了，就把湯塊放進去。它一直冒泡，停不下來！",
+      "en": "No! I put a soup block in hot water. Now look at this!",
+      "listen": "hot",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "湯塊是海民做的。他們把魚湯熬到乾，切成一塊一塊，丟進熱水就會變回一鍋湯。昨天碼頭來了新的一箱，瑪莎今天第一次打開來用。",
+      "en": "Sea people make soup blocks. Put one in hot water, and you have soup. Martha has a new box today.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "先不要喝。瑪莎，請妳把鍋子從火上拿下來，等我們弄清楚再說。",
+      "en": "Do not drink it. Please take the pot off the fire.",
+      "listen": "drink",
+      "next": "a05b"
+    },
+    "a05b": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "好，好。不過泡泡這麼多，你們先幫我把窗戶打開。",
+      "en": "OK. Can you open the window for me?",
+      "listen": "window",
+      "next": "a05c"
+    },
+    "a05c": {
+      "type": "narration",
+      "text": "窗戶一開，泡泡排著隊飛出去。蒂莉在街上追著跑，說這是她看過最好玩的湯。瑪莎一點也笑不出來，她看看爐子，又看看牆邊的十二只空碗。",
+      "en": "You open the window. The bubbles fly away. Tilly runs after them. But Martha does not smile.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "sad",
+      "text": "中午會有十二個漁夫來喝湯，怎麼辦？一定是魚不新鮮，整鍋湯都壞掉了。",
+      "en": "Twelve men come at noon. Oh, the fish is bad!",
+      "listen": "noon",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是壞掉的魚應該臭臭的呀。這鍋湯香香的，聞起來是花的味道。",
+      "en": "Bad fish smells bad. This smells like flowers.",
+      "listen": "flowers",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "瑪莎湊近鍋子聞了聞，真的是花香。她煮湯從來不放花。這時候，外面傳來丹尼的聲音：「走開！走開！不要再舔我的褲子了！」",
+      "en": "It is true. The soup smells like flowers. Then a man shouts outside. Go away! Not my pants!",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "晒衣繩上掛著六條褲子，底下坐著五隻貓。牠們抬著頭，眼睛跟著褲管走，左邊，右邊，左邊，右邊。最胖的那一隻已經抱住一條褲管，舔得好開心。",
+      "en": "Six pairs of pants are on the line. Five cats sit under them. The fat cat licks the pants!",
+      "listen": "cats",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我早上才洗好的！昨天來了一箱新肥皂，我用掉了一整塊！",
+      "en": "They are clean! I washed them with new soap!",
+      "listen": "soap",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "難怪貓會來。你的褲子聞起來好好吃，跟魚湯一模一樣。",
+      "en": "Your pants smell good. They smell like fish soup.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "surprised",
+      "text": "難怪！我搓了好久，一個泡泡也沒有。水還變成黃黃的，上面漂著蔥花！",
+      "en": "No bubbles! And the water was yellow!",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "肥皂應該有泡泡，結果沒有。湯不應該有泡泡，結果冒了一大堆。",
+      "en": "The soap has no bubbles. The soup has too many.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "choice",
+      "prompt": "一鍋湯聞起來像花，一盆褲子聞起來像魚湯。你猜是怎麼回事？",
+      "options": [
+        {
+          "text": "井水壞掉了",
+          "next": "b07a"
+        },
+        {
+          "text": "湯塊和肥皂拿反了",
+          "next": "b07b"
+        },
+        {
+          "text": "貓偷偷把東西換掉了",
+          "next": "b07c"
+        }
+      ]
+    },
+    "b07a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我們早上也喝了井水，一點怪味道也沒有。所以井水沒有問題，怪的是丟進水裡的東西。",
+      "en": "We drank the water, too. It is fine.",
+      "next": "b08"
+    },
+    "b07b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我也這樣想。湯塊和肥皂都是咖啡色的，切得四四方方，光用看的分不出來。",
+      "en": "I think so, too. They are both brown.",
+      "next": "b08"
+    },
+    "b07c": {
+      "type": "line",
+      "speaker": "man",
+      "text": "貓要是會搬箱子，我家的魚乾早就搬光了！",
+      "en": "Cats can't carry a box!",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "man",
+      "text": "可是我沒有拿錯啊！箱子上貼了標籤，S、O、A、P，肥皂。我一個字母一個字母對過，才把紅箱子搬走的。",
+      "en": "I read the tag. S, O, A, P. Soap! I took the red box.",
+      "listen": "red",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "瑪莎也追來了，手裡拿著藍箱子的標籤：S、O、U、P，湯。兩個人把標籤看了又看，誰也沒有讀錯。那麼，是哪裡錯了呢？",
+      "en": "Martha has the blue box. Her tag says S, O, U, P. Soup! They both read it right. So what is wrong?",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "……是我。昨天下雨，標籤全掉下來了，是我把它們貼回去的。",
+      "en": "It was me. The tags fell off in the rain. I put them back.",
+      "listen": "rain",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "我看這兩張都是 S 開頭、P 結尾，就以為是一樣的字，隨便貼哪一箱都可以。",
+      "en": "They both start with S. I thought they were the same.",
+      "listen": "same",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "這兩個字真的很像，我剛學的時候也分不清楚。走，箱子那邊應該還有裝箱單，我們去對對看。",
+      "en": "They look the same to me, too. Let's find the list.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "昨天的四個箱子，本來就放在碼頭左邊。箱子漆成紅、藍、綠、黃，大小一樣。現在，賣魚的布魯諾搬走了黃的，船匠歐文搬走了綠的，地上只剩四個方方的印子。",
+      "en": "There were four boxes here. Red, blue, green, and yellow. Bruno has the yellow one. Owen has the green one.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "綠箱子和黃箱子的標籤，也是我貼的……要是那兩箱也貼錯了，怎麼辦？",
+      "en": "I put four tags on. Are they all wrong?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "還好你說出來了，現在改還來得及。你看，木箱底下壓著一張紙，就是裝箱單！",
+      "en": "Thank you for telling us. Look, here is the list!",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "裝箱單是海民瑪露寫的，全是海語。芬恩送貨去了，沒有人可以問。希爾薇認得顏色，丹尼認得 water 和 fish，幼龍負責指著字。大家把頭靠在一起，一人猜一點。",
+      "en": "The list is in sea words. Sylvie knows the colors. Danny knows water and fish. You read it together.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "瑪露的裝箱單",
+      "text": "TO THREE LAMPS HARBOR\n\nHere are four boxes.\nThe red box is soup. Put it in hot water.\nThe blue box is soap. Do not eat it!\nThe green box is salt. It is for Bruno's fish.\nThe yellow box is sand. Owen cleans his boats with it.\n\nThank you!\nMalu",
+      "glossary": [
+        {
+          "word": "soup",
+          "meaning": "湯"
+        },
+        {
+          "word": "soap",
+          "meaning": "肥皂"
+        },
+        {
+          "word": "salt",
+          "meaning": "鹽"
+        },
+        {
+          "word": "sand",
+          "meaning": "沙子"
+        },
+        {
+          "word": "cleans",
+          "meaning": "把東西弄乾淨"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-soup-soap-p01-1",
+          "level": "retrieve",
+          "prompt": "瑪莎早上煮的那一塊，是從藍箱子裡拿的。藍箱子裡裝的是什麼？",
+          "choices": [
+            "湯塊",
+            "肥皂",
+            "鹽",
+            "沙子"
+          ],
+          "answer": 1,
+          "explanation": "裝箱單寫著 “The blue box is soap.”，藍箱子裡是肥皂。難怪瑪莎的鍋子會冒泡泡。soup 和 soap 只差一個字母，要看清楚。"
+        },
+        {
+          "id": "q3-soup-soap-p01-2",
+          "level": "retrieve",
+          "prompt": "紅箱子裡的東西，應該怎麼用？",
+          "choices": [
+            "拿來洗褲子",
+            "撒在魚的身上",
+            "拿來磨船板",
+            "放進熱水裡"
+          ],
+          "answer": 3,
+          "explanation": "紅箱子後面寫著 “Put it in hot water.”，就是放進熱水裡。拿來洗褲子的是藍箱子，丹尼就是弄反了。"
+        },
+        {
+          "id": "q3-soup-soap-p01-3",
+          "level": "infer",
+          "prompt": "歐文想磨船板，可是他搬走的是綠箱子。他拿到的是什麼？",
+          "choices": [
+            "鹽",
+            "沙子",
+            "肥皂",
+            "湯塊"
+          ],
+          "answer": 0,
+          "explanation": "磨船板要用沙子，裝在黃箱子裡。綠箱子寫的是 “The green box is salt.”，所以歐文拿到的是鹽。"
+        },
+        {
+          "id": "q3-soup-soap-p01-4",
+          "level": "infer",
+          "prompt": "瑪露為什麼在肥皂那一行，特別寫上 “Do not eat it!”？",
+          "choices": [
+            "因為肥皂放太久壞掉了",
+            "因為肥皂是要送給貓的",
+            "因為肥皂看起來跟湯塊很像",
+            "因為肥皂比湯塊貴得多"
+          ],
+          "answer": 2,
+          "explanation": "“Do not eat it!” 是「不要吃它」。肥皂和湯塊都是咖啡色、四四方方的，瑪露怕有人把肥皂當成湯塊。紙上沒有寫價錢，也沒有說它壞掉。"
+        }
+      ],
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "把四張標籤重新貼好。第一張貼紅箱子，再來是藍的、綠的、黃的。",
+      "items": [
+        "SOUP",
+        "SOAP",
+        "SALT",
+        "SAND"
+      ],
+      "hint": "看裝箱單，照紅、藍、綠、黃的順序點",
+      "explanation": "“The red box is soup. The blue box is soap. The green box is salt. The yellow box is sand.” 紅的是湯，藍的是肥皂，綠的是鹽，黃的是沙子。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "黃箱子是沙子，可是我貼的是 SALT！布魯諾以為那是鹽，他今天要醃四十條魚！",
+      "en": "The yellow box is sand! But my tag says salt. Bruno has forty fish!",
+      "listen": "fish",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你們跑到布魯諾的魚攤。四十條魚排得整整齊齊。布魯諾從黃箱子裡抓起滿滿的一把，正要往魚身上撒。幼龍趕快跳過去，擋在他和魚的中間。",
+      "en": "You run to Bruno. He has forty fish. His hand is full. The dragon jumps in front of him!",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "怎麼啦？標籤明明寫著 SALT 呀。“Is it salt?”",
+      "en": "What is it? The tag says salt. Is it salt?",
+      "listen": "salt",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "choice",
+      "prompt": "布魯諾指著黃箱子，用海語問你：“Is it salt?” 你要怎麼回答？",
+      "options": [
+        {
+          "text": "“Yes, it is salt.”",
+          "next": "c10a"
+        },
+        {
+          "text": "“No, it is soap.”",
+          "next": "c10b"
+        },
+        {
+          "text": "“No, it is sand.”",
+          "next": "c10c"
+        }
+      ]
+    },
+    "c10a": {
+      "type": "narration",
+      "text": "布魯諾放心地撒了下去。沙，沙，沙。他拿起第一條魚一看，上面全是黃黃的小粒。「這是沙子！」還好只有一條，洗一洗就好了。",
+      "en": "He puts it on one fish. Oh no. It is yellow. It is sand! Stop, stop!",
+      "next": "c11"
+    },
+    "c10b": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "肥皂？肥皂是一塊一塊的，這個是一粒一粒的呀。……咦，粗粗的，刮手，是沙子！",
+      "en": "Soap? No, this is not soap. Oh! It is sand!",
+      "next": "c11"
+    },
+    "c10c": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "沙子！好險，要是真的撒下去，客人吃一口魚，就要吐一口沙了！",
+      "en": "Sand! Thank you! Nobody wants sand on fish.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "船匠棚那邊，歐文也覺得奇怪。他抓著綠箱子裡的「沙子」磨溼溼的船板，磨著磨著，沙子全化掉了。那是鹽！你們幫兩個人把箱子換了回來。",
+      "en": "Owen has the green box. He cleans his boat. But the sand is gone! It was salt. You change the two boxes.",
+      "next": "c11b"
+    },
+    "c11b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "紅的，藍的，綠的，黃的，全都找回來了。我把四張標籤都釘上小釘子，下雨也不怕了。",
+      "en": "All four boxes are right now!",
+      "listen": "four",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "瑪莎把鍋子刷了三遍，重新燒水。她拿著紅箱子裡的湯塊，還是不放心：「SOUP，SOAP，長得這麼像，下次我又看錯怎麼辦？」",
+      "en": "Martha cleans the pot three times. Now she has the soup. But the two words look the same. What can she do?",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "choice",
+      "prompt": "SOUP 和 SOAP，只有一個字母不一樣。要看哪一個，才不會弄錯？",
+      "options": [
+        {
+          "text": "第一個字母",
+          "next": "c14a"
+        },
+        {
+          "text": "最後一個字母",
+          "next": "c14c"
+        },
+        {
+          "text": "第三個字母",
+          "next": "c14b"
+        }
+      ]
+    },
+    "c14a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "第一個都是 S，我就是只看這個才貼錯的！要看不一樣的那一個，第三個。",
+      "en": "They both start with S. That was my mistake! Look at number three.",
+      "next": "c15"
+    },
+    "c14b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "對。SOUP 的第三個字母是 U，SOAP 的第三個字母是 A。",
+      "en": "Yes. Soup has a U. Soap has an A.",
+      "next": "c15"
+    },
+    "c14c": {
+      "type": "line",
+      "speaker": "man",
+      "text": "最後一個都是 P 啊。……第三個！一個是 U，一個是 A！",
+      "en": "They both end with P. Look at number three!",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "幼龍盯著那個 U，忽然拿起炭筆，在 U 的上面加了三條彎彎的線。U 圓圓的，上面開口，再加上熱氣，不就是一只裝滿湯的碗嗎？",
+      "en": "The dragon looks at the U. It draws three lines on top. Now the U is a hot bowl!",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "有碗的，就是 SOUP！",
+      "en": "U is a bowl. The soup is in the bowl!",
+      "listen": "bowl",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "這樣我就記得住了。我這輩子最熟的東西，就是碗。",
+      "en": "Now I can remember. I know bowls very well.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "中午，十二個漁夫一人喝到一碗真正的魚湯。丹尼用藍箱子裡的肥皂，把褲子重新洗了一遍，泡泡多得淹過他的手肘。五隻貓聞了聞褲子，全部走掉了。",
+      "en": "At noon, twelve men have good fish soup. Danny washes his pants again. The cats smell them and walk away.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "man",
+      "text": "褲子終於是花的味道了。可是貓都不理我了……其實早上那樣，也滿熱鬧的。",
+      "en": "My pants smell like flowers now. But the cats don't like me!",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "bowl-in-the-word",
+      "title": "有碗的那個字",
+      "thought": {
+        "saw": "魚湯冒泡泡，褲子聞起來像魚湯。",
+        "guessed": "瑪莎以為是魚不新鮮，湯才壞掉。",
+        "but": "可是壞掉的魚會臭，這鍋湯卻是花香。",
+        "so": "原來標籤貼反了。SOUP 有 U，SOAP 有 A，只差一個字母。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    }
+  }
+}
