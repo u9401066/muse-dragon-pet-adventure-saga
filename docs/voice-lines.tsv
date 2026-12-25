@@ -2031,8 +2031,10 @@ m5-same-winter/d04.mp3	finn	It was all one winter.
 m5-same-winter/d06.mp3	dragon	They are all the same place.
 m5-same-winter/g02.mp3	mori	For sixteen years, I told people that no one knew. It made everyone feel better.
 m5-same-winter/f02.mp3	sylvie	A different part of the name is left in each one.
-m5-same-winter/f04.mp3	dragon	Last autumn, we could still read the name. I even said it out loud.
+m5-same-winter/f04a.mp3	dragon	Last autumn, we could still read the name. I even said it out loud.
 m5-same-winter/f05.mp3	kober	What did you say?
+m5-same-winter/f04b.mp3	kober	There was a name here. I do not know many words, but I knew those two.
+m5-same-winter/f05b.mp3	dragon	What were they?
 m5-same-winter/h02.mp3	kober	I do not know if the help reached them in time. That is all I want to ask.
 m5-same-winter/i02.mp3	kober	There is a lot of space on this paper.
 m5-same-winter/j02.mp3	kober	Pull it out more. People who walk a long way have tired legs.
@@ -2089,8 +2091,9 @@ m5-snowbound/g02.mp3	woman	On the sixth night, I will open it myself. Until then
 m5-snowbound/g03.mp3	innkeeper	I sleep better when we have one more way out. I will watch it. I will watch it very closely.
 m5-still-holding/a03.mp3	kober	There is no road ahead. Please turn back.
 m5-still-holding/a05.mp3	dragon	We do not want to cross the bridge. We came to find you.
-m5-still-holding/a06b.mp3	dragon	You are Cole! You kept the stone door!
-m5-still-holding/a07.mp3	kober	Is there any letter for me?
+m5-still-holding/a06b0.mp3	sylvie	These letters stand so straight. I saw the same writing in the granary book.
+m5-still-holding/a06b.mp3	dragon	You are Cole! You guarded the stone door!
+m5-still-holding/a07.mp3	kober	Is there a letter for me?
 m5-still-holding/a13.mp3	sylvie	You walked all day and stood here all night. You need to sleep.
 m5-still-holding/a14.mp3	kober	No one has come to take my place.
 m5-still-holding/a15.mp3	dragon	I will! I can stand here for you!
@@ -2118,7 +2121,7 @@ m5-still-holding/e03.mp3	kober	The bridge is down, but there is still no road. A
 m5-still-holding/g02.mp3	kober	Yes, I am cold.
 m5-still-holding/h02.mp3	mori	What does number twelve say? I cannot read it, so please tell me.
 m5-still-holding/i05.mp3	elsa	Cole. What would you like to eat tomorrow, Cole?
-m5-still-holding/i09.mp3	sylvie	Captain! Were you not going to the library first?
+m5-still-holding/i09.mp3	sylvie	Captain! Weren't you going to the library first?
 m5-still-holding/i10.mp3	captain	It is sixteen years late. A few more days are fine. I want to show you something.
 m5-thirty-seventh/a01.mp3	narrator	Nora had one question on her paper: how many people were in the room that night?
 m5-thirty-seventh/a02.mp3	apprentice	My teacher has taught thirty-eight students. Nobody has ever seen him lose a word.
