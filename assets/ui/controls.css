@@ -148,3 +148,47 @@
   .phone .talk .words { max-height: 44dvh; overflow-y: auto; overscroll-behavior: contain; }
   .phone .talk > .plate { max-height: 43dvh; }
 }
+
+/* 視野較矮時讓出路中央。只動有地區提示的地圖，長路、戰鬥另有版面。 */
+@media (max-height: 640px) {
+  .phone:has(> .hud) {
+    --deck: calc(9px + env(safe-area-inset-bottom));
+    --tool-width: 74px;
+  }
+  .phone > .hud { top: calc(6px + env(safe-area-inset-top)); inset-inline: 8px; padding: 6px 11px; }
+  .phone > .hud .objective { gap: 6px; }
+  .phone > .hud .guide-walk { --size: 22px; padding-inline: 8px; }
+  .phone > .hud .mini { width: 72px; height: 72px; top: calc(100% + 6px); }
+  .phone > .hud ~ .tools { right: 8px; bottom: var(--deck); gap: 5px; }
+  .phone > .hud ~ .tools button { --size: 24px; min-width: var(--tool-width); min-height: 46px; }
+  .phone > .hud ~ .stick { left: 8px; bottom: var(--deck); transform: scale(.82); transform-origin: left bottom; }
+  .phone > .hud ~ .party {
+    left: 8px; bottom: calc(var(--deck) + 108px); gap: 3px;
+    width: 109px; min-width: 0; padding: 7px 8px;
+  }
+  .phone > .hud ~ .party .face { width: 30px; height: 30px; flex-basis: 30px; }
+  .phone > .hud ~ .party .who { line-height: 1.15; gap: 5px; }
+  .phone > .hud ~ .party i { height: 5px; margin-top: 2px; }
+  .phone > .hud ~ .party ~ .act {
+    left: 123px; right: 8px; padding: 5px 8px; bottom: calc(var(--deck) + 108px);
+    min-height: 46px; font-size: 16px;
+  }
+  .phone > .hud ~ .party ~ .act.up { bottom: calc(var(--deck) + 171px); }
+  .phone .arrive.room { top: 23%; padding: 4px 8px; }
+  .phone .arrive.room h2 { font-size: 23px; }
+}
+@media (max-height: 520px) and (min-width: 416px) {
+  /* 橫拿時小地圖與目標並排，兩種出入口都留在搖桿與選單之間。 */
+  .phone > .hud:has(.mini) { right: 76px; }
+  .phone > .hud .mini { top: -2px; right: -70px; width: 62px; height: 62px; }
+  .phone > .hud p { display: block; line-height: 1.2; }
+  .phone > .hud b { font-size: 17px; margin-right: 7px; }
+  .phone > .hud span { font-size: 14px; }
+  .phone > .hud ~ .party ~ .act {
+    left: 118px; right: calc(20px + 2 * var(--tool-width)); bottom: var(--deck);
+    padding: 5px; font-size: 15px; line-height: 1.2;
+  }
+  .phone > .hud ~ .party ~ .act.up { bottom: calc(var(--deck) + 51px); }
+  .phone .arrive.room { top: 25%; padding: 0 4px; }
+  .phone .arrive.room i { display: none; }
+}

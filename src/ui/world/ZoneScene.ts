@@ -9,6 +9,7 @@ import { NORTH, SIDE, outskirts, outcrop } from '../../../assets/map/horizon/ter
 import { mountVista } from '../../../assets/map/horizon/vista.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { mountRoom } from '../../../assets/map/verge/room.ts';
+import { borrowedScale, stepPin } from '../../../assets/map/verge/sizing.ts';
 import { SIGHT } from '../../engine/chart.ts';
 import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
 import { foes } from '../content.ts';
@@ -257,7 +258,8 @@ export class ZoneScene extends Phaser.Scene {
       const resting = o.id === 'king-dog' && this.d.completed?.includes('q5-king-retires') && this.textures.exists('npc-king-dog-rest');
       const pose = !o.path && gestureFrame(o.id, false, this.time.now, this.d.still, this.d.completed);
       const body = resting ? 'npc-king-dog-rest' : pose && this.textures.exists(pose) ? pose : bodyOf(o), drawn = !this.textures.exists(body) && isDrawn(body) ? this.props.look(body) : null, img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
-      img.setScale(drawn ? drawn.scale : stature(img, body, 64)); this.tinted.push(img);
+      const borrowed = SHEETS[body] ? undefined : borrowedScale(o.name, body, img.height);
+      img.setScale(borrowed ?? drawn?.scale ?? stature(img, body, 64)); this.tinted.push(img);
       if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) }, was = /^(.+)-(blank|restored)$/.exec(o.sprite);
       // 以失名者模樣站在地圖上的角色（信使馬、酒杯小妖）用戰鬥的正式圖
@@ -356,7 +358,7 @@ export class ZoneScene extends Phaser.Scene {
     const top = (o: ZoneObject): [number, number] => [(o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, o.at[1] * TILE - 2];
     const o = this.map.objects.find((e) => e.id === id), a = this.actors.find((e) => e.o === o);
     if (o) return a ? [a.img.x, a.img.y - (a.rise ?? (a.shade ? 62 : 66))] : top(o);
-    if (this.d.room) return [this.gates[0]!.x, this.gates[0]!.y - TILE];
+    if (this.d.room) return stepPin(this.gates[0]!);
     const room = this.d.zone.rooms?.find((r) => r.objects.some((e) => e.id === id)), door = room && this.map.objects.find((e) => e.door?.to === room.id)?.door;
     return door ? [(door.at[0] + 0.5) * TILE, door.at[1] * TILE - 4] : null;
   }
