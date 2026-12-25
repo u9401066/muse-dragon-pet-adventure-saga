@@ -27,17 +27,20 @@
     "a01": {
       "type": "narration",
       "text": "山路的盡頭沒有城堡，只有一扇嵌在山腹裡的石門，比城門還高。門前燒著一爐火，火上燉著一鍋湯。煮湯的老人往木碗裡盛了一勺，看了看，又倒回鍋裡。",
+      "en": "There was no castle, only a tall stone door in the mountain. An old man was cooking soup in front of it.",
       "next": "a01b"
     },
     "a01b": {
       "type": "narration",
       "text": "門楣上刻著四行字，是守倉人上工那天念的誓詞。「一粒有一粒的來處，一袋有一袋的去處。燈可以滅，門可以舊……」第四行結著厚厚的冰，只露出最後一個「守」字。",
+      "en": "Four lines were cut into the stone above the door. The last one was under thick ice.",
       "next": "a02"
     },
     "a02": {
       "type": "line",
       "speaker": "bart",
       "text": "補頁人？來得正好。這碗湯，替我端進去吧。裡面那位大人不見我。",
+      "en": "Are you the one who can read lost words? Good. Please take this soup inside. The lord in there will not see me.",
       "next": "a03"
     },
     "a03": {
@@ -45,45 +48,56 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "老師傅，你每天都來？",
+      "en": "Do you come here every day, sir?",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "bart",
       "text": "十六年了。我把湯擱在門檻上，隔天來收空碗。湯，他會喝。門，他不開。",
+      "en": "Every day, for sixteen years. I leave the soup by the door, and he drinks it. But he never opens the door.",
       "next": "a04b"
     },
     "a04b": {
       "type": "narration",
       "text": "幼龍把鼻子湊到兩扇門中間，嗅了嗅。門縫裡透出一線燈光，從上到下，沒有被門閂截斷。",
+      "en": "A thin line of light came through the door. It went from top to bottom, and nothing blocked it.",
       "next": "a04c"
     },
     "a04c": {
       "type": "line",
       "speaker": "dragon",
       "text": "門沒有鎖。",
+      "en": "The door is not locked.",
+      "listen": "locked",
       "next": "a04d"
     },
     "a04d": {
       "type": "line",
       "speaker": "bart",
       "text": "我知道。",
+      "en": "I know.",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "bart",
       "text": "那年冬天我問過他一次。就一次。要是我多問一句……算了，湯要涼了。",
+      "en": "I asked him once that winter, only once. I should have asked again. Well, the soup is getting cold.",
+      "listen": "winter",
       "next": "a06"
     },
     "a06": {
       "type": "narration",
       "text": "他用勺柄指了指門邊。門簷下掛著一本舊簿子，封面被十六年的雨雪泡得發皺，拴著它的麻繩卻是新的。",
+      "en": "An old book hung beside the door. Rain and snow had ruined its cover, but the rope was new.",
+      "listen": "rope",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
       "text": "簿子前面全是數字，一天一行，寫得像一排木樁。翻到那年冬天，數字旁邊多出了字，一筆一劃，用力得在紙背都摸得到。",
+      "en": "The book was full of numbers. But that winter, the writer added some words, and he pressed very hard.",
       "next": "p00"
     },
     "p00": {
@@ -169,12 +183,14 @@
       "speaker": "sylvie",
       "expr": "surprised",
       "text": "他算對了。這座穀窖裡，第一個算對的人是看門的。",
+      "en": "He got the number right. In this whole granary, the gatekeeper was the first one.",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "dragon",
       "text": "那他為什麼不說？",
+      "en": "Then why did he not tell anyone?",
       "next": "b04"
     },
     "b04": {
@@ -182,11 +198,14 @@
       "speaker": "sylvie",
       "expr": "sad",
       "text": "他寫下來了，就掛在門口。十六年，誰都可以翻開。",
+      "en": "He wrote it down and hung it by the door. For sixteen years, anyone could open it.",
+      "listen": "anyone",
       "next": "b04b"
     },
     "b04b": {
       "type": "narration",
       "text": "簿子的封底內側還有幾行，沒有寫日期：「最後一袋出門了，我也要走了。罩袍留下來，塞上稻草，讓它站在第一排。誓詞是我念過的，總得有人站著。」",
+      "en": "On the last page he wrote, \"I am leaving, but my coat will stay. Someone must stand here.\"",
       "next": "t02"
     },
     "t02": {
@@ -208,22 +227,28 @@
     "b05": {
       "type": "narration",
       "text": "你端著湯，用肩膀一推，石門開了一道縫，剛好容一個人側身過去。冷風從山腹裡吹出來，帶著很淡的麥子味。身後，巴特攪湯的聲音停了。",
+      "en": "You pushed the door with your shoulder and carried the soup inside. Behind you, the old man stopped stirring.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
       "text": "裡面是一座從山石裡鑿出來的大廳，一排排穀格伸進黑暗裡，格格都是空的。你的腳步聲走到盡頭，又走回來。",
+      "en": "It was a huge stone hall, and every shelf was empty. The sound of your steps came back to you.",
+      "listen": "empty",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
       "text": "第一排穀格前站著一個穿罩袍的人，背挺得筆直，手裡握著長矛。走近了才看清楚，從袖口露出來的不是手，是一束束稻草。",
+      "en": "Someone in a long coat stood there with a spear. But he had no hands, only straw.",
+      "listen": "straw",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "dragon",
       "text": "他在發抖。",
+      "en": "He is shaking.",
       "next": "c04"
     },
     "c04": {
@@ -231,11 +256,14 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "那是寇爾的罩袍。他走了，誓詞還在站崗。小心，它不認得我們。",
+      "en": "That is Cole's coat. Cole left, but his promise is still on guard. Be careful, it does not know us.",
+      "listen": "promise",
       "next": "c04b"
     },
     "c04b": {
       "type": "narration",
       "text": "長矛放平了，矛尖對著你手裡的湯。它胸前掛著一塊木牌，牌上的字白了一半，像從來沒有人寫過。",
+      "en": "The spear pointed at your soup. There was a sign on its chest, but half of the words were gone.",
       "next": "c05"
     },
     "c05": {
@@ -246,6 +274,7 @@
     "c06": {
       "type": "narration",
       "text": "稻草騎士慢慢放下長矛，往旁邊讓開一步。木牌上的字一個一個補齊了：「此倉日夜有人看守。」那正是門楣上結了冰的第四行。",
+      "en": "The straw knight put down its spear and let you pass. Its words were the last line above the door.",
       "next": "t03"
     },
     "t03": {
@@ -264,6 +293,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "可是倉裡已經沒有東西了。",
+      "en": "But there is nothing left in here.",
       "next": "c08"
     },
     "c08": {
@@ -271,11 +301,13 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "還有人。你看最裡面，燈亮著。",
+      "en": "There is still someone. Look, there is a light at the very end.",
       "next": "n01"
     },
     "n01": {
       "type": "narration",
       "text": "大廳最裡面擺著一張書桌、一盞還溫著的燈，和一只昨天的空碗。碗洗過了，倒扣在布上。桌子正中央，是一本很厚的帳本。",
+      "en": "There was a desk at the end of the hall. It had a warm lamp, a clean bowl and a thick book.",
       "next": "n02"
     },
     "n02": {
@@ -283,17 +315,22 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "帳本用鐵鍊纏著，鎖孔朝著椅子。他不是怕別人偷看，是怕自己再打開。",
+      "en": "There is a chain around the book, and the lock faces his chair. He is not afraid of us. He is afraid to open it again.",
+      "listen": "chain",
       "next": "n03"
     },
     "n03": {
       "type": "line",
       "speaker": "dragon",
       "text": "可是燈是溫的。他每天都打開。",
+      "en": "But the lamp is warm. He opens the book every day.",
+      "listen": "warm",
       "next": "n03b"
     },
     "n03b": {
       "type": "narration",
       "text": "你把湯放下。鎖沒有扣緊，輕輕一碰就開了。鐵鍊滑到桌上，其中一節磨得特別亮，剛好是手指捏住的地方。",
+      "en": "The lock was not closed. One part of the chain was shiny, because his fingers held it every day.",
       "next": "p01"
     },
     "p01": {
@@ -398,34 +435,42 @@
     "n04": {
       "type": "narration",
       "text": "有人在你身後端起了那碗湯。葛蘭站在燈影邊上，斗篷上還別著司庫的鑰匙。他看起來一點也不意外，只是有些累。",
+      "en": "Someone picked up the soup behind you. It was Lord Glenn. He did not look surprised, only tired.",
+      "listen": "tired",
       "next": "n04b"
     },
     "n04b": {
       "type": "line",
       "speaker": "glenn",
       "text": "山路不好走，辛苦三位了。請坐。這裡沒有什麼可看的，湯倒是很好。",
+      "en": "The mountain road is hard. Please sit down. There is nothing to see here, but the soup is very good.",
       "next": "n04c"
     },
     "n04c": {
       "type": "narration",
       "text": "他拿袖子替你擦了擦椅子，順手闔上帳本，把鐵鍊一圈一圈繞回去。繞到第三圈，鍊子從手裡滑了下來。他彎腰去撿，撿了兩次。",
+      "en": "He closed the book and put the chain back. It fell from his hand, and he tried twice to pick it up.",
       "next": "n04d"
     },
     "n04d": {
       "type": "line",
       "speaker": "glenn",
       "text": "山下今晚有人彈豎琴。我寫張條子，馬廄會替你們備車，還趕得上第一支歌。",
+      "en": "There is music in the town tonight. I can get you a cart. You will be in time for the first song.",
+      "listen": "music",
       "next": "n04e"
     },
     "n04e": {
       "type": "line",
       "speaker": "dragon",
       "text": "他也在發抖。",
+      "en": "He is shaking, too.",
       "next": "n04f"
     },
     "n04f": {
       "type": "narration",
       "text": "葛蘭把手收進袖子裡，對幼龍笑了笑。燈芯響了一聲。他望著那本闔上的帳本，好一會兒沒有說話，也沒有去寫那張條子。",
+      "en": "Lord Glenn hid his hands in his sleeves. He looked at the closed book, and he did not write the note.",
       "next": "p02"
     },
     "p02": {
@@ -498,6 +543,8 @@
       "type": "line",
       "speaker": "glenn",
       "text": "帳本，你讀完了。那麼你也知道，數字一旦說出口，就得有人負責。",
+      "en": "You have read my book. Then you know this. When you say a number, someone must answer for it.",
+      "listen": "number",
       "next": "n06"
     },
     "n06": {
@@ -505,6 +552,7 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "灰渡……這個地名，我好像在哪裡聽過。",
+      "en": "Greyferry... I think I have heard that name before.",
       "next": "n07"
     },
     "n07": {
@@ -537,29 +585,34 @@
       "type": "line",
       "speaker": "glenn",
       "text": "那一段，不是一個人裁的。我們五個人，每人裁了一刀。",
+      "en": "It was not one person. There were five of us, and each of us made one cut.",
       "next": "n08b"
     },
     "n08b": {
       "type": "line",
       "speaker": "glenn",
       "text": "最淺的那一刀，是我的。",
+      "en": "The lightest cut was mine.",
       "next": "x08"
     },
     "n09": {
       "type": "line",
       "speaker": "glenn",
       "text": "很多年前，有個孩子問我，糧食到了沒有。我說，快了。",
+      "en": "Many years ago, a child asked me if the food was there yet. I said, \"Soon.\"",
       "next": "n09b"
     },
     "n09b": {
       "type": "line",
       "speaker": "glenn",
       "text": "……湯涼了。我再去熱一碗。",
+      "en": "The soup is cold now. I will go and warm up another bowl.",
       "next": "x09"
     },
     "x08": {
       "type": "narration",
       "text": "葛蘭端著湯走到石門前，停了很久，然後用肩膀把兩扇門都推開了。門楣上的冰震落下來，露出第四行字。爐子旁的巴特抬起頭，勺子掉進了鍋裡。",
+      "en": "Lord Glenn pushed both doors open. The ice fell, and you could read the last line. Bart dropped his spoon into the pot.",
       "next": "t04a"
     },
     "t04a": {
@@ -581,6 +634,7 @@
     "x09": {
       "type": "narration",
       "text": "他真的去熱湯了。爐子在門外。他在門前站了很久，才伸手把兩扇門都推開，門楣上的冰落了一地，露出第四行字。巴特看著他，往旁邊挪出半張板凳。",
+      "en": "He really went to warm the soup. He pushed both doors open, and the ice fell down. Bart made room for him on the bench.",
       "next": "t04b"
     },
     "t04b": {

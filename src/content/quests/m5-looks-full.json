@@ -232,18 +232,22 @@
       "speaker": "mira",
       "expr": "smile",
       "text": "找到了！最前面那一格，底板是空心的。我把耳朵貼上去，底下有風！",
+      "en": "I found it! The floor under the first shelf is hollow. I put my ear on it, and there is wind down there!",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "sylvie",
       "text": "你一個人下去了？",
+      "en": "Did you go down there alone?",
+      "listen": "alone",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "mira",
       "text": "沒有。我只掀開看了一眼。……兩眼。",
+      "en": "No. I only took one look. Well, two looks.",
       "next": "a06"
     },
     "a06": {
@@ -254,12 +258,14 @@
     "a07": {
       "type": "narration",
       "text": "帆布後面是麥袋。一袋挨著一袋，一層壓著一層，疊得方方正正，像一面牆。達克把燈舉高一點，還有。他踮起腳，再舉高一點，還有。",
+      "en": "Behind the cloth was a wall of wheat bags. He lifted the lamp higher, and there were still more.",
       "next": "a08"
     },
     "a08": {
       "type": "line",
       "speaker": "smith",
       "text": "橫的十袋，高的六袋。我從側邊看過了，深八袋。十、六、八……四百八十袋！",
+      "en": "Ten bags long, six bags high, and eight bags deep. That is four hundred and eighty bags!",
       "next": "a09"
     },
     "a09": {
@@ -267,6 +273,7 @@
       "speaker": "finn",
       "expr": "excited",
       "text": "一袋九十瓢，一人一天兩瓢，放開來吃……Nine hundred days! 我們能吃九百天！",
+      "en": "There are ninety scoops in a bag, and we eat two scoops a day. Nine hundred days! We can eat for nine hundred days!",
       "next": "a10"
     },
     "a10": {
@@ -283,6 +290,8 @@
       "type": "line",
       "speaker": "dragon",
       "text": "他沒有笑。",
+      "en": "He is not laughing.",
+      "listen": "laughing",
       "next": "a13"
     },
     "a13": {
@@ -290,12 +299,14 @@
       "speaker": "sylvie",
       "expr": "surprised",
       "text": "葛蘭大人？",
+      "en": "Lord Glenn?",
       "next": "a14"
     },
     "a14": {
       "type": "line",
       "speaker": "dragon",
       "text": "兩個。這裡有兩個人沒有笑。",
+      "en": "Two. There are two people here who are not laughing.",
       "next": "a15"
     },
     "a15": {
@@ -307,11 +318,13 @@
       "type": "line",
       "speaker": "mira",
       "text": "……好輕。",
+      "en": "It is so light!",
       "next": "a17"
     },
     "a17": {
       "type": "narration",
       "text": "袋口鬆開，掉出一把稻草。達克放下燈，自己抽了一袋。稻草。再抽一袋。還是稻草。抽到第三袋，整面牆往裡頭歪了一下。頭頂上，鍋子還敲得很熱鬧。",
+      "en": "The bag opened, and straw fell out. Dirk opened another one, and then one more. They were all straw.",
       "next": "a18"
     },
     "a18": {
@@ -319,6 +332,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "退後！",
+      "en": "Get back!",
       "next": "a19"
     },
     "a19": {
@@ -329,12 +343,14 @@
     "a20": {
       "type": "narration",
       "text": "洞裡站著一副空盔甲。牠兩隻鐵手高高舉著，撐住幾塊長木板，木板上還壓著一層草袋。頭盔慢慢轉過來，聲音像從水桶底傳出來的。「滿的。」牠說，「這裡是滿的。」",
+      "en": "A suit of armor stood in the hole and held up the boards. \"It is full,\" it said. \"It is full in here.\"",
       "next": "a21"
     },
     "a21": {
       "type": "line",
       "speaker": "mira",
       "text": "可是，裡面明明是空——",
+      "en": "But inside, it is all empty...",
       "next": "a22"
     },
     "a22": {
@@ -347,6 +363,8 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "牠不想傷人，牠是騰不出手。你念，掉下來的東西我來擋。",
+      "en": "It does not want to hurt us. It just cannot let go. You read, and I will stop the falling bags.",
+      "listen": "hurt",
       "next": "a24"
     },
     "a24": {
@@ -363,12 +381,14 @@
       "type": "line",
       "speaker": "dragon",
       "text": "牠不打了。可是牠還在等一個人，等那個人來說，可以放手了。",
+      "en": "It is not fighting now. But it is still waiting for someone to say, \"You can let go.\"",
       "next": "a27"
     },
     "a27": {
       "type": "line",
       "speaker": "sylvie",
       "text": "哪一個人？",
+      "en": "Who is it waiting for?",
       "next": "a28"
     },
     "a28": {
@@ -385,6 +405,8 @@
       "type": "line",
       "speaker": "smith",
       "text": "我不認得字，你念。我倒要聽聽，是誰跟我們開這種玩笑。",
+      "en": "I cannot read, so please read it to me. I want to know who played this trick on us.",
+      "listen": "trick",
       "next": "p01"
     },
     "p01": {
@@ -484,24 +506,30 @@
       "speaker": "elder",
       "expr": "sad",
       "text": "「沒有街的人」，我認得他。他一回來就張開手，手心裡兩個黑黑的字。我們圍著那隻手，看了一個晚上。",
+      "en": "I knew the man with no street. He came back and opened his hand. We looked at those two words all night.",
       "next": "b03c"
     },
     "b03c": {
       "type": "line",
       "speaker": "elder",
       "text": "別瞞上面的人。當年瞞的就是我。",
+      "en": "Do not hide it from the people upstairs. Last time, I was the one who did not know.",
+      "listen": "hide",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "dragon",
       "text": "四百八十，二百四十。兩個數目在吵架。",
+      "en": "Four hundred and eighty, and two hundred and forty. These two numbers are fighting.",
       "next": "b05"
     },
     "b05": {
       "type": "line",
       "speaker": "mira",
       "text": "牆塌了，地上就看得見印子。去量啊！我有繩子。",
+      "en": "The wall fell, so we can see the marks on the floor. Let us measure them! I have a rope.",
+      "listen": "measure",
       "next": "c01"
     },
     "c01": {
@@ -589,6 +617,7 @@
       "speaker": "sylvie",
       "expr": "sad",
       "text": "那時候窖裡剩下的每一袋，全都疊在這面牆上了。",
+      "en": "So every bag they still had was in this wall.",
       "next": "c04"
     },
     "c04": {
@@ -605,6 +634,8 @@
       "type": "line",
       "speaker": "shipwright",
       "text": "兩次都是我上山的。十六年來，我逢人就說，我親眼看過。",
+      "en": "I came up here both times. For sixteen years, I told everyone that I saw it with my own eyes.",
+      "listen": "eyes",
       "next": "d03"
     },
     "d03": {
@@ -669,6 +700,7 @@
       "type": "line",
       "speaker": "shipwright",
       "text": "是誰？是誰讓我說出那句話的？",
+      "en": "Who was it? Who made me say those words?",
       "next": "d06"
     },
     "d06": {
@@ -681,12 +713,14 @@
       "speaker": "glenn",
       "expr": "sad",
       "text": "是我。是我叫人疊——",
+      "en": "It was me. I told them to build...",
       "next": "d08"
     },
     "d08": {
       "type": "line",
       "speaker": "man",
       "text": "不是。",
+      "en": "No.",
       "next": "d09"
     },
     "d09": {
@@ -698,12 +732,15 @@
       "type": "line",
       "speaker": "man",
       "text": "大人，您這樣說，又是一句好聽的話。",
+      "en": "My lord, now you are saying something nice again, but it is not true.",
       "next": "d11"
     },
     "d11": {
       "type": "line",
       "speaker": "man",
       "text": "牆是我疊的。沒有人叫我疊。",
+      "en": "I built the wall. Nobody told me to do it.",
+      "listen": "built",
       "next": "t01"
     },
     "t01": {
@@ -732,6 +769,7 @@
       "speaker": "glenn",
       "expr": "sad",
       "text": "還有一段，該我說。",
+      "en": "There is one more part, and I should tell it.",
       "next": "t02"
     },
     "t02": {
@@ -781,6 +819,8 @@
       "type": "line",
       "speaker": "man",
       "text": "好。……你走在我旁邊就好，不要走在我前面。",
+      "en": "All right. Just walk beside me. Do not walk in front of me.",
+      "listen": "beside",
       "next": "e01"
     },
     "d17": {
@@ -788,6 +828,8 @@
       "speaker": "glenn",
       "expr": "sad",
       "text": "當年是我准他們只站在門外的。今天，換我請他們進來。",
+      "en": "That year, I kept them outside the door. Today, I will ask them to come in.",
+      "listen": "outside",
       "next": "e01"
     },
     "e01": {
@@ -831,6 +873,7 @@
       "type": "line",
       "speaker": "woman",
       "text": "稻草是乾的，有兩百多袋呢。搬上去鋪著，睡地上的人就不用挨凍了。",
+      "en": "The straw is dry, and there are more than two hundred bags. Put it on the floor, and everyone can sleep warm.",
       "next": "e04"
     },
     "e04": {
@@ -858,6 +901,8 @@
       "type": "line",
       "speaker": "smith",
       "text": "我看這天還會更冷。明天把剩下的稻草拿去塞門縫，塞滿了，一點風也進不來。",
+      "en": "It will get even colder. Tomorrow we will put straw in every crack, and no wind will come in.",
+      "listen": "colder",
       "next": "e06"
     },
     "e06": {
@@ -865,6 +910,7 @@
       "speaker": "dragon",
       "expr": "sleepy",
       "text": "風進不來……那它要從哪裡走？",
+      "en": "If the wind cannot come in, where will it go?",
       "next": "e07"
     },
     "e07": {

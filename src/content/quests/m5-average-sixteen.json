@@ -173,30 +173,37 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "你會算數目吧？來評評理！我和我姊，吵到現在還沒有吵出結果。",
+      "en": "You can do numbers, right? Please help us! My sister and I have been fighting about this all morning.",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "apprentice",
       "text": "籃子這頭多重，另一頭就得掛多重的石頭。我問牠多重，牠說十二袋。我就掛了十二袋。",
+      "en": "The stones must be as heavy as the basket. It said twelve bags, so I put on twelve bags.",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "woman",
       "text": "沒動。",
+      "en": "It did not move.",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "apprentice",
       "text": "牠改口說二十袋。我掛了二十袋，牠忽然又變輕，咻的一下，差點把屋頂撞出一個洞！",
+      "en": "Then it said twenty. I put on twenty bags, and it got light again. It almost went through the roof!",
+      "listen": "roof",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "woman",
       "text": "我就說，掛十六袋嘛。十二和二十，各讓一步。",
+      "en": "I told you to use sixteen. It is right in the middle of twelve and twenty.",
+      "listen": "middle",
       "next": "a08"
     },
     "a08": {
@@ -209,6 +216,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "大家退後一點。東西掛在半空的時候，底下不要站人。",
+      "en": "Step back, everyone. Never stand under something that is hanging.",
       "next": "a10"
     },
     "a10": {
@@ -220,24 +228,28 @@
       "type": "line",
       "speaker": "grain-measure",
       "text": "你也沒有帶來。",
+      "en": "You did not bring it, either.",
       "next": "a12"
     },
     "a12": {
       "type": "line",
       "speaker": "dragon",
       "text": "帶什麼？",
+      "en": "Bring what?",
       "next": "a13"
     },
     "a13": {
       "type": "line",
       "speaker": "grain-measure",
       "text": "平均！有人叫我量一個平均。我量了十六年，一次也沒有看過它長什麼樣子。",
+      "en": "The average! Someone told me to measure an average. I tried for sixteen years, but I have never seen one.",
       "next": "a14"
     },
     "a14": {
       "type": "line",
       "speaker": "grain-measure",
       "text": "你們去找一個平均來，放進我肚子裡。量到了，我就下去。",
+      "en": "Go and find an average, and put it in my belly. When I have measured it, I will come down.",
       "next": "a15"
     },
     "a15": {
@@ -255,6 +267,7 @@
       "speaker": "mira",
       "expr": "smile",
       "text": "平均大會結束了！我是記錄的人，一句話也沒有漏。你看。",
+      "en": "The average contest is over! I was the writer, and I wrote down every word. Look.",
       "next": "p01"
     },
     "p01": {
@@ -336,18 +349,23 @@
       "speaker": "finn",
       "expr": "smile",
       "text": "那兩隻靴子都賣掉了，大的賣給莫里，小的賣給米菈。Fair price! 各買各的，誰也不要平均。",
+      "en": "I sold both boots. Mori took the big one, and Mira took the small one. Fair price! Nobody wants an average boot.",
+      "listen": "boots",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "dragon",
       "text": "牠不是壞脾氣。牠是有一件事做不完。",
+      "en": "It is not mean. It just has a job that it can never finish.",
+      "listen": "finish",
       "next": "b05"
     },
     "b05": {
       "type": "line",
       "speaker": "sylvie",
       "text": "叫誰去量一件沒有的東西，量一輩子也量不完。……這件事，是誰吩咐牠做的？",
+      "en": "Nobody can measure something that is not there. Who gave it this job?",
       "next": "b06"
     },
     "b06": {
@@ -364,12 +382,15 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "牠肚子上的字快磨光了。忘了自己是誰，才會別人說多少，牠就是多少。",
+      "en": "Its words are almost gone. It forgot who it is, so it believes every number that it hears.",
+      "listen": "believes",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "grain-measure",
       "text": "十二！二十！十二！二十！有人說是十六，十六在哪裡？",
+      "en": "Twelve! Twenty! Twelve! Twenty! Someone said sixteen. Where is sixteen?",
       "next": "c04"
     },
     "c04": {
@@ -382,6 +403,7 @@
       "speaker": "dragon",
       "expr": "excited",
       "text": "字還剩一點點！念給牠聽，牠就會停下來！",
+      "en": "There are still a few words left! Read them, and it will stop!",
       "next": "c06"
     },
     "c06": {
@@ -392,12 +414,15 @@
     "c07": {
       "type": "narration",
       "text": "石斗晃了兩下，端端正正坐好。肚子上的字一個一個亮起來：「滿斗刮平，分毫不差。」麥粒和斗口一樣平，一粒也不再往外漏。大廳裡忽然好安靜。",
+      "en": "The stone measure sat down, and its words came back one by one. Suddenly, the hall was very quiet.",
       "next": "c08"
     },
     "c08": {
       "type": "line",
       "speaker": "grain-measure",
       "text": "我想起來了。我只量得出真的放進來的東西。",
+      "en": "Now I remember. I can only measure things that are really inside me.",
+      "listen": "remember",
       "next": "t01"
     },
     "t01": {
@@ -420,12 +445,15 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "等一下！那你到底多重？我要掛石頭。",
+      "en": "Wait! So how heavy are you? I need to know for the stones.",
+      "listen": "heavy",
       "next": "c10"
     },
     "c10": {
       "type": "line",
       "speaker": "grain-measure",
       "text": "十四袋又三瓢。一直都是。",
+      "en": "Fourteen bags and three scoops. I have always been the same.",
       "next": "c11"
     },
     "c11": {
@@ -447,6 +475,7 @@
       "type": "line",
       "speaker": "elder",
       "text": "就是這一張。念的人嗓門好大，我站在最後一排，一個字也沒有聽漏。",
+      "en": "This is the one. The man read it in a very loud voice. I stood in the last row, and I heard every word.",
       "next": "p02"
     },
     "p02": {
@@ -548,12 +577,16 @@
       "type": "line",
       "speaker": "dragon",
       "text": "老鼠自己走掉，他也寫了。",
+      "en": "The mouse went away by itself, and he wrote that down, too.",
+      "listen": "mouse",
       "next": "d04"
     },
     "d04": {
       "type": "line",
       "speaker": "sylvie",
       "text": "寫得真仔細。仔細得有點奇怪。",
+      "en": "He was so careful. It is a little strange.",
+      "listen": "strange",
       "next": "d05"
     },
     "d05": {
@@ -565,6 +598,7 @@
       "type": "line",
       "speaker": "grain-measure",
       "text": "我來當那個說「不必細看」的議事官。你聽聽看，我這樣想，對不對？",
+      "en": "I will be the man who said, \"No need to look closely.\" Listen to me, and tell me if I am right.",
       "next": "d07"
     },
     "d07": {
@@ -617,6 +651,8 @@
       "type": "line",
       "speaker": "grain-measure",
       "text": "原來是這樣。數目都對，可是看的人會想錯。",
+      "en": "Now I see. Every number is true, but people will get the wrong idea.",
+      "listen": "true",
       "next": "d09"
     },
     "d09": {
@@ -628,6 +664,7 @@
       "type": "line",
       "speaker": "glenn",
       "text": "學得很像。不過，那位議事官比你瘦一點。",
+      "en": "That was very good. But that man was a little thinner than you.",
       "next": "d11"
     },
     "d11": {
@@ -635,6 +672,7 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "大人，這張報告，為什麼停在第四十日？",
+      "en": "My lord, why does this report stop on the fortieth day?",
       "next": "t02"
     },
     "t02": {
@@ -667,18 +705,22 @@
       "speaker": "glenn",
       "expr": "gentle",
       "text": "我寫的東西，太容易讓人放心了。你來寫一張看得懂的。",
+      "en": "My words make people feel safe too easily. Please write one that everyone can understand.",
+      "listen": "understand",
       "next": "e03"
     },
     "e03": {
       "type": "line",
       "speaker": "dragon",
       "text": "前面是十二，後面是二十。可是，十二為什麼會變成二十？",
+      "en": "First it was twelve, and then it was twenty. But why did it change?",
       "next": "e04"
     },
     "e04": {
       "type": "line",
       "speaker": "elder",
       "text": "這個呀，你們問我。不過，先扶我下來。",
+      "en": "You should ask me about that. But first, help me down.",
       "next": "p03"
     },
     "p03": {
@@ -756,6 +798,8 @@
       "speaker": "glenn",
       "expr": "sad",
       "text": "那一聲「夠」，我沒有重算就說了。那是我的錯。",
+      "en": "I said, \"We have enough,\" but I did not count again. That was my mistake.",
+      "listen": "mistake",
       "next": "e06"
     },
     "e06": {
@@ -767,6 +811,7 @@
       "type": "line",
       "speaker": "elder",
       "text": "可是那一碗湯，是熱的。兩件都是真的，你兩件都要記著。別把它們倒在一起。",
+      "en": "But that bowl of soup was hot. Both things are true, so remember them both. Do not mix them together.",
       "next": "e08"
     },
     "e08": {
@@ -842,6 +887,7 @@
       "type": "line",
       "speaker": "grain-measure",
       "text": "大人，樓上的，都量完了。那下面的呢？",
+      "en": "My lord, I have measured everything up here. What about the bags below?",
       "next": "h03"
     },
     "h03": {
@@ -849,23 +895,27 @@
       "speaker": "glenn",
       "expr": "sad",
       "text": "……下面？",
+      "en": "Below?",
       "next": "h04"
     },
     "h04": {
       "type": "line",
       "speaker": "grain-measure",
       "text": "下層窖。最裡面還有一整面牆的麥袋，疊得好高。那年您說，那一面，不用量。",
+      "en": "In the lower room, there is a whole wall of wheat bags. That year, you told me not to measure them.",
       "next": "h05"
     },
     "h05": {
       "type": "line",
       "speaker": "mira",
       "text": "下面還有麥子？",
+      "en": "There is more wheat down there?",
       "next": "h06"
     },
     "h06": {
       "type": "narration",
       "text": "大廳裡先是一靜，接著轟的一聲，所有人都站了起來。葛蘭張開嘴，話還沒有出口，就被歡呼聲蓋過去了。只有你看見，莫里沒有站起來。他的碗掉在地上，滾了兩圈，他沒有去撿。",
+      "en": "Everyone jumped up and cheered. Only Mori did not stand up. His bowl fell, and he did not pick it up.",
       "next": "e90"
     },
     "e90": {

@@ -39,6 +39,22 @@
 
 角色聲線目前只定了希爾薇與旁白。**湯瑪、蘿絲、小布、幼龍的聲線請 Muse 提案試聽。**
 
+## 統一用詞
+
+人名照 `npc-list.md` 的代號拼（首字大寫）。代號不是名字的，用下表；遇到新的先查這裡，再加進來。
+
+| 中文 | 英文 | | 中文 | 英文 |
+|---|---|---|---|---|
+| 寇爾（看門人） | Cole | | 柯爾（代號 kole） | 和 Cole 同音，台詞裡避開不念名字 |
+| 尼爾（兩位同名） | Niall | | 蒂絲、歐本、小豆 | Tess、Oben、Bean |
+| 柯提 | the cobbler | | 賽勒斯、葛蘭 | Lord Cyrus、Lord Glenn |
+| 灰渡 | Greyferry（中文直接說出地名時才用） | | 那個地方 | that place |
+| 信使莉芙 | rider | | 老信使 | courier |
+| 換馬亭 | horse house | | 糧倉 | 三年級 grain house，五年級 granary |
+| 大書記 | Head Writer | | 書塔 | Book Tower |
+| 酒杯小妖 | cup imp | | 羊皮飛龍 | paper dragon |
+| 風籤 | weather note | | 明日晴，風如常 | Sunny tomorrow, wind as usual. |
+
 ## 進度
 
 - **要錄的句子**：[`voice-lines.tsv`](voice-lines.tsv)，由 `bun run voice` 從劇本產生，不要手改。

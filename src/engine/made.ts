@@ -38,6 +38,12 @@ export function lostBatch(subject: string, grade: number, each: number, rnd: () 
   });
 }
 
+const LORE = { science: loreScience, social: loreSocial } as const;
+/** 讀過的路邊故事，換一個樣子在戰鬥裡回來 */
+export const recallBatch = (subject: string, grade: number, read: (story: string) => boolean, rnd: () => number): Question[] => (subject in LORE ? LORE[subject as keyof typeof LORE].recall(grade, read, rnd) : []);
+/** 這一題問的事，在哪一則路邊故事裡 */
+export const taleOf = (q: Question): string | undefined => { const s = q.id.split('-')[0]!; return s in LORE ? LORE[s as keyof typeof LORE].taleOf(q) : undefined; };
+
 const ID = /^([a-z]+)-g(\d)-gen-/;
 /** 由題號還原現出的題目；題庫裡的題號回傳 undefined */
 export function madeById(id: string): { subject: string; grade: number; question: Question } | undefined {

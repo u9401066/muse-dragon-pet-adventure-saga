@@ -156,6 +156,7 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "天亮以前停的。你自己伸手看看。",
+      "en": "It stopped before sunrise. Put out your hand and feel it.",
       "next": "a04"
     },
     "a04": {
@@ -167,6 +168,8 @@
       "type": "line",
       "speaker": "nisha",
       "text": "十六年前，隔了一天半才打雷。上個月也是一天半！我都釘在牆上！",
+      "en": "Sixteen years ago, the storm came after a day and a half. Last month, it was a day and a half, too! It is all on my wall!",
+      "listen": "storm",
       "next": "a06"
     },
     "a06": {
@@ -182,12 +185,14 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "別算得太滿。我小時候有一回，風停不到一天就打雷了。",
+      "en": "Do not be too sure. When I was little, the thunder once came in less than a day.",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "dragon",
       "text": "今天的籤怎麼說？",
+      "en": "What does today's weather note say?",
       "next": "a08"
     },
     "a08": {
@@ -212,6 +217,7 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "我的羊有石牆。別的山頭，只有木柵。",
+      "en": "My sheep have a stone wall. The other hills only have wooden fences.",
       "next": "a10"
     },
     "a10": {
@@ -233,18 +239,22 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "那就別一個人握著。那一年，我也是一個人站在門口等。",
+      "en": "Then do not hold it alone. That year, I stood at my door alone, too.",
+      "listen": "alone",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "ruben",
       "text": "今晚就趕羊下到谷地！過了谷口就是雲上牧場，那裡的大石圈，擠一擠都進得去。",
+      "en": "Let us take the sheep down to the valley tonight! The big stone ring at the farm can hold them all.",
       "next": "b05"
     },
     "b05": {
       "type": "line",
       "speaker": "ike",
       "text": "要是沒有暴風呢？我有六隻母羊，月底就要生了。你叫牠們走一夜的路？",
+      "en": "What if there is no storm? Six of my sheep will have babies this month. Can they walk all night?",
       "next": "b06"
     },
     "b06": {
@@ -256,11 +266,13 @@
       "type": "line",
       "speaker": "copyist",
       "text": "一次一個人說。",
+      "en": "One person at a time.",
       "next": "b08"
     },
     "b08": {
       "type": "narration",
       "text": "席恩吸了一口氣，把小簿子捲起來，往木板上用力一拍。「一次一個人說！」四周一下子靜了。大家都轉過來看他，席恩自己也嚇了一跳，耳朵紅得發燙。",
+      "en": "Sean hit the board with his notebook. \"One person at a time!\" he shouted. Everyone was quiet, and his ears turned red.",
       "next": "b09"
     },
     "b09": {
@@ -272,12 +284,15 @@
       "type": "line",
       "speaker": "ike",
       "text": "為什麼不寫誰說的？",
+      "en": "Why do you not write down the names?",
       "next": "b11"
     },
     "b11": {
       "type": "line",
       "speaker": "copyist",
       "text": "寫了名字，大家就會去看人，不看理由。",
+      "en": "If I write names, people will look at the person. They will not look at the reason.",
+      "listen": "names",
       "next": "b12"
     },
     "b12": {
@@ -377,6 +392,8 @@
       "type": "line",
       "speaker": "man",
       "text": "我白走過一趟，罵了二十一年。今晚，我還是走。",
+      "en": "Once I walked for nothing, and I was angry for twenty-one years. Tonight, I will still go.",
+      "listen": "nothing",
       "next": "b13c"
     },
     "b13c": {
@@ -561,6 +578,7 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "不行。",
+      "en": "No.",
       "next": "d04b"
     },
     "d04b": {
@@ -609,18 +627,22 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "你們三個進屋去。今晚最重要的差事，是記時間。",
+      "en": "You three, go inside. You have the most important job tonight. You will write down the time.",
+      "listen": "important",
       "next": "d10"
     },
     "d10": {
       "type": "line",
       "speaker": "nisha",
       "text": "每次都是我們留在屋裡。",
+      "en": "We always have to stay inside.",
       "next": "d11"
     },
     "d11": {
       "type": "line",
       "speaker": "shepherd",
       "text": "外頭的人只看得見自己腳邊那一塊。整個晚上發生了什麼，只有你們知道。",
+      "en": "The people outside can only see their own feet. Only you will know what happened all night.",
       "next": "e01"
     },
     "e01": {
@@ -742,12 +764,14 @@
       "type": "line",
       "speaker": "ruben",
       "text": "燈約第五條。你只能抱怨到明天這時候。",
+      "en": "Remember rule five! You can only complain until this time tomorrow.",
       "next": "r04a"
     },
     "r04a": {
       "type": "line",
       "speaker": "ike",
       "text": "一天哪裡夠。那我得講快一點。",
+      "en": "One day is not enough. Then I have to talk faster.",
       "next": "g01"
     },
     "r01b": {
@@ -759,12 +783,14 @@
       "type": "line",
       "speaker": "ike",
       "text": "二十四。",
+      "en": "Twenty-four.",
       "next": "r03b"
     },
     "r03b": {
       "type": "line",
       "speaker": "ruben",
       "text": "進去二十三隻，出來怎麼會是二十四隻？你從小就不會數。",
+      "en": "Twenty-three went in. How can twenty-four come out? You could never count, even when you were little.",
       "next": "r04b"
     },
     "r04b": {
@@ -786,6 +812,7 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "路上全是爛泥，師父叫我多等兩天。石堆一堆也沒有少，我數過了。",
+      "en": "The road is all mud, so my teacher made me wait two days. Every pile of stones is still there. I counted them.",
       "next": "g04"
     },
     "g04": {
@@ -796,12 +823,14 @@
     "g05": {
       "type": "narration",
       "text": "然後他放下第十張。上面什麼也沒有。妮莎把它翻過來，背面也什麼都沒有。她又翻回去，拿起來對著夕陽看。沒有刮痕，沒有墨，連一個點也沒有。那是一張從來沒有人寫過的籤。",
+      "en": "Then he put down the tenth note. There was nothing on the front, and there was nothing on the back.",
       "next": "g06"
     },
     "g06": {
       "type": "line",
       "speaker": "nisha",
       "text": "你漏拿了一張？",
+      "en": "Did you forget to bring one?",
       "next": "g07"
     },
     "g07": {
@@ -835,6 +864,7 @@
       "speaker": "apprentice",
       "expr": "gentle",
       "text": "她看了很久。沒有叫我刮，壓在她的星盤底下。",
+      "en": "She looked at it for a long time. She did not tell me to scrape it. She put it under her star map.",
       "next": "h03"
     },
     "h03": {
@@ -846,12 +876,15 @@
       "type": "line",
       "speaker": "nisha",
       "text": "有風。有風。有風……第九張不一樣！「晴。星極多。鈴無聲。」後面沒有了。",
+      "en": "Windy. Windy. Windy. The ninth one is different! \"Clear. Many stars. The bells are silent.\" There is nothing after that.",
+      "listen": "different",
       "next": "h05"
     },
     "h05": {
       "type": "line",
       "speaker": "dragon",
       "text": "那兩個字，她沒有寫。",
+      "en": "She did not write the word \"windy.\"",
       "next": "h06"
     },
     "h06": {
@@ -863,12 +896,14 @@
       "type": "line",
       "speaker": "shepherd",
       "text": "「猜」字寫大一點。",
+      "en": "Write the word \"guess\" in bigger letters.",
       "next": "h08"
     },
     "h08": {
       "type": "line",
       "speaker": "copyist",
       "text": "……好。寫大一點。",
+      "en": "All right. I will write it bigger.",
       "next": "h09"
     },
     "h09": {
@@ -880,6 +915,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "托維那一頁，最後空著兩格。雷鳥給我們看過，南邊的河邊也有好多燈。那一年，有人去告訴他們嗎？",
+      "en": "Tovi's page had two empty spaces at the end. The bird showed us many lamps by the river in the south. Did anyone go and tell them that year?",
       "next": "h11"
     },
     "h11": {
@@ -891,6 +927,7 @@
       "type": "line",
       "speaker": "copyist",
       "text": "那個月，一定有人寫過信。只是所有的急信，都鎖在西邊的封印書庫裡。",
+      "en": "Someone wrote a letter that month, I am sure. But all those letters are locked in the library in the west.",
       "next": "h13"
     },
     "h13": {
@@ -910,6 +947,7 @@
     "h15": {
       "type": "narration",
       "text": "夜深了，托維才走到家。北山頭石室的窗口亮起一點光，低低的，也沒有掛上去。更遠、更高的地方，星塔的窗還亮著。三扇窗，望著同一片天。妮莎打開守夜簿，把這一行也寫了進去。",
+      "en": "Three windows had a light that night. They were all looking at the same sky.",
       "next": "h16"
     },
     "h16": {

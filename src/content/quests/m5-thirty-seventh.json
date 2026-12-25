@@ -195,6 +195,7 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "理由我想了很多，每一個都是猜的。猜的事，不可以寫進點書紙。",
+      "en": "I have thought of many reasons, but they are all guesses. I cannot put guesses in my report.",
       "next": "a04"
     },
     "a04": {
@@ -202,6 +203,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "那就去找當時寫下來的。那一夜誰在、誰不在，總有人記過。",
+      "en": "Then let us find something from that time. Someone always writes down who was there and who was not.",
       "next": "a05"
     },
     "a05": {
@@ -213,6 +215,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "為什麼是最薄的？",
+      "en": "Why do we want the thinnest one?",
       "next": "a07"
     },
     "a07": {
@@ -368,12 +371,14 @@
       "type": "line",
       "speaker": "ansel",
       "text": "蠟燭一滅，我就趴下去睡了。天亮以後來的那一封，我沒有看見。",
+      "en": "When the candle went out, I put my head down and slept. I did not see the letter that came in the morning.",
       "next": "b10"
     },
     "b10": {
       "type": "line",
       "speaker": "ansel",
       "text": "你們要是想問那張桌子，桌子也來了。在抄寫室。",
+      "en": "If you want to ask our old desk, it is here, too. It is in the writing room.",
       "next": "c01"
     },
     "c01": {
@@ -527,6 +532,7 @@
       "type": "line",
       "speaker": "copyist",
       "text": "那我就說不出來了。人累，信多，夜長，這些事他從前也都遇過。",
+      "en": "Then I cannot explain it. He had many letters, long nights and tired days before, too.",
       "next": "c08"
     },
     "c08": {
@@ -626,6 +632,7 @@
       "type": "line",
       "speaker": "ansel",
       "text": "就是這裡。我就是在這裡趴下去的。",
+      "en": "It was right here. This is when I put my head down.",
       "next": "s04"
     },
     "s04": {
@@ -658,12 +665,14 @@
       "type": "line",
       "speaker": "dragon",
       "text": "籃子裡是什麼餡的？……不對。紙上寫了什麼？",
+      "en": "What kind of pie is in the basket? No, wait. What does the paper say?",
       "next": "d04"
     },
     "d04": {
       "type": "line",
       "speaker": "hannah",
       "text": "貝絲說，誰都不能先知道。你們抄了一個晚上，有沒有收到一封好消息？",
+      "en": "Bess says that nobody can know yet. You were writing all night. Did you get any good news?",
       "next": "d05"
     },
     "d05": {
@@ -713,6 +722,7 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "對呀，今日送派。怎麼了？",
+      "en": "Right, the pie is coming today. What is wrong?",
       "next": "e06"
     },
     "e06": {
@@ -748,6 +758,7 @@
       "speaker": "apprentice",
       "expr": "sad",
       "text": "前面每一封，我都先數原來的。就這一封，我忘了。",
+      "en": "With all the other letters, I counted the first page before I wrote. This time, I forgot.",
       "next": "e11"
     },
     "e11": {
@@ -759,6 +770,7 @@
       "type": "line",
       "speaker": "girl",
       "text": "我說……前後兩句好像在打架。",
+      "en": "I said that the two parts seem to fight.",
       "next": "e13"
     },
     "e13": {
@@ -773,6 +785,7 @@
       "type": "line",
       "speaker": "ansel",
       "text": "妳是那個撒沙的孩子！",
+      "en": "You are the girl with the sand!",
       "next": "e15"
     },
     "e15": {
@@ -784,6 +797,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "諾拉說是書籤！",
+      "en": "Nora said it was a bookmark!",
       "next": "e17"
     },
     "e17": {
@@ -800,12 +814,14 @@
       "type": "line",
       "speaker": "man",
       "text": "妳在我這裡做了十二年，一個字也沒提過。",
+      "en": "You worked here for twelve years, and you never said a word about it.",
       "next": "f03"
     },
     "f03": {
       "type": "line",
       "speaker": "flory",
       "text": "你沒有問過，為什麼線要留長一點。",
+      "en": "You never asked me why I leave the thread long.",
       "next": "f04"
     },
     "f04": {
@@ -1001,18 +1017,21 @@
       "speaker": "sylvie",
       "expr": "gentle",
       "text": "有人告訴過他嗎？",
+      "en": "Did anyone ever tell him?",
       "next": "k03"
     },
     "k03": {
       "type": "line",
       "speaker": "apprentice",
       "text": "猜的不算。等他再來，我要自己問他。",
+      "en": "A guess is not enough. When he comes again, I will ask him myself.",
       "next": "k04"
     },
     "k04": {
       "type": "line",
       "speaker": "dragon",
       "text": "要是他也說，大書記不會錯呢？",
+      "en": "What if he says it, too? What if he says that he is never wrong?",
       "next": "k05"
     },
     "k05": {

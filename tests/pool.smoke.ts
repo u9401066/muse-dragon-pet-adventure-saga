@@ -3,12 +3,14 @@ import { describe, expect, test } from 'bun:test';
 import { files } from '../src/content/banks.ts';
 import { questionFileSchema } from '../src/content/schema.ts';
 import { KIND_SUBJECT } from '../src/engine/foe.ts';
-import { isLost, madeBatch, SUBJECTS_MADE } from '../src/engine/made.ts';
+import { roadTales } from '../src/content/catalog.ts';
+import { knowledge } from '../src/content/knowledge.ts';
+import { isLost, madeBatch, recallBatch, SUBJECTS_MADE } from '../src/engine/made.ts';
 import { draw, lostDue } from '../src/engine/duel.ts';
 import { apply } from '../src/save/actions.ts';
 import { defaultSave } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
-import { content, foes, hardQuestions, lookup, questionsFor } from '../src/ui/content.ts';
+import { content, foes, hardQuestions, lookup, questionsFor, recalled, toldIn } from '../src/ui/content.ts';
 
 const made = (id: string) => id.includes('-gen-');
 describe('題池', () => {
@@ -62,4 +64,20 @@ test('每場的前三題裡一定有消失題；沒有消失題的年級照常�
   }
   const plain = pool.filter((q) => !isLost(q.id));
   expect(lostDue(plain, new Set(), 0, isLost)).toBe(plain);
+});
+
+test('讀過的路邊故事會在同科同年級的戰鬥裡回來，沒讀過的不提', () => {
+  const read = (...ids: string[]) => Object.fromEntries(ids.map((id) => [id, { ending: 'e1' }])), of = (kind: string, level: number) => foes.find((f) => f.kind === kind && f.level === level)!;
+  const wild = of('wild', 5), story = read('w3-walking-pinecone', 'w5-letters-in-the-grass'), back = recalled(wild, story);
+  expect(back.map((q) => toldIn(q, story)).sort()).toEqual(['會走的松果', '草叢裡的回信'].sort());
+  for (const q of back) { expect(lookup(q.id)?.answer).toBe(q.answer as number); expect(q.id.startsWith('science-g5-')).toBe(true); expect(toldIn(q, {})).toBeUndefined(); }
+  expect(recalled(wild, {})).toEqual([]);
+  expect(recalled(wild, { 'w3-walking-pinecone': { ending: null } })).toEqual([]);
+  expect(recalled(of('stone', 5), story)).toEqual([]);
+});
+test('知識卡指到的路邊故事都存在，而且每一則都出得了題', () => {
+  for (const k of knowledge) {
+    const ids = [...new Set([...k.lost.cards, ...k.kinds.flatMap((x) => x.cards)].flatMap((c) => c.story ?? []))], story = Object.fromEntries(ids.map((id) => [id, { ending: 'e1' }]));
+    for (const id of ids) { const back = recallBatch(k.subject, k.grade, (t) => t === id, Math.random); expect({ id, title: back[0] && toldIn(back[0], story) }).toEqual({ id, title: roadTales.find((t) => t.id === id)?.title }); }
+  }
 });
