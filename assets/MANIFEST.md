@@ -1327,6 +1327,12 @@
 | `map/horizon/east-post.webp` | 東境哨站遠景，山隘與哨站 | 2172×354 WebP | 207642 | `924ae9f8fe3d9bd7b90aee07e1c647f6401aeaef31f68a91dc1940f9a1db4671` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/horizon/everlight.webp` | 長明城遠景，環城牆與金燈 | 2172×354 WebP | 247942 | `13340219f0196b33035980722da4a2a1cc5fbfd09edc446d6ade355fa3dd5c3f` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/horizon/millstone.webp` | 石磨鎮遠景，溪谷梯田與水磨 | 2172×354 WebP | 248348 | `117353c1f66f98461dc5999e1c340f8f64121e15e0bc5a9fa9c301c2057a6de6` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `opening/s1-back.webp` | 歸名物語・編年史與燭光 | 1080×2400 WebP | 135564 | `8020c3500d7809d44d534e8a2d873929bab88ae9cb6410541f366d9af12ede32` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s1-front.webp` | 歸名物語・書頁與羽毛筆 | 1080×2400 WebP，透明背景 | 98708 | `d782cdd9d1e2994294ae5d9674602abf9c2327da0ae3b2a5d4e328e1ac15b76d` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s2-back.webp` | 歸名物語・晨光下的長明城 | 1080×2400 WebP | 271354 | `2e49b7f51474bc141acba80021483a1f3cf4e0db32149db82a6457eb91d79569` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s2-front.webp` | 歸名物語・空白木路標 | 1080×2400 WebP，透明背景 | 94698 | `b9216fcb2fe0dd0047579e1c86ab688dc76d69f3c634e8c9577968f50b7ce517` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s4-back.webp` | 歸名物語・裂光中的龍蛋 | 1080×2400 WebP | 201276 | `8034f6f19dbf676dc655db1bacef56a0b7bfe588908c322fb2ac6ef22854e022` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s4-front.webp` | 歸名物語・石柱與塵光 | 1080×2400 WebP，透明背景 | 101320 | `a1bcca23845bb7d23959f20252b8dcce986e7e537aee8724da7aefa582e66fd2` | ImageGen 原創，ImageMagick 分層製版 |
 | `map/horizon/sealed-library.webp` | 封印書庫遠景，檜林瀑布與拱窗 | 2172×354 WebP | 239334 | `1061ebf02b832b3fbce70c0f2ea6b51fc3c039641d953bcf354775ca38fc49ca` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/horizon/silent-granary.webp` | 無聲穀窖遠景，積雪圓倉與冷杉 | 2172×354 WebP | 270172 | `fd1cdfbaddcf74fa3d0ae12c5cbec5ed986c343aa911ffe7a2dbc3f16823afa2` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/horizon/three-lamps-harbor.webp` | 三燈港遠景，清水斷崖與三座燈塔 | 2172×354 WebP | 217960 | `c0468b2d816890adce3ae3a7cc3efeaa3f13a6dcec7f1060ff66f3992b73d01e` | ImageGen 原創，ImageMagick 分幅轉檔 |
