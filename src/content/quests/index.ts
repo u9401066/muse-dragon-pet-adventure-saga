@@ -12,6 +12,7 @@ import q5KoleWentEast from './q5-kole-went-east.json';
 import q5MirasLamp from './q5-miras-lamp.json';
 import q5ReturnedPoem from './q5-returned-poem.json';
 import q5SteadyShepherd from './q5-steady-shepherd.json';
+import q5ThreeLadles from './q5-three-ladles.json';
 export const files: readonly unknown[] = [
   q3AlwaysEast,
   q3InkTrap,
@@ -26,4 +27,5 @@ export const files: readonly unknown[] = [
   q5MirasLamp,
   q5ReturnedPoem,
   q5SteadyShepherd,
+  q5ThreeLadles,
 ];
