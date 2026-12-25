@@ -17,6 +17,7 @@ import type { Foe } from '../src/content/schema.ts';
 import { BREATHS, breathOf, type Breath } from '../src/engine/breath.ts';
 import { GROWN } from '../src/ui/flow.ts';
 import { FOE_ART } from '../src/ui/world/figures.ts';
+import { wardFrame } from '../assets/battle/ward.ts';
 import { HIT_MATERIALS } from '../assets/battle/impact.ts';
 import { FINALE, GATE, GUARD, REGALIA, regaliaGuard, regaliaState } from '../assets/battle/worn/regalia.ts';
 import { ProofSeal } from '../assets/battle/masters/ProofSeal.tsx';
@@ -115,6 +116,25 @@ test('希爾薇與龍的待機圖、特效和替代圖共用身高基準', () =>
   for (const id of ['sylvie', 'dragon', 'juvenile'] as const) {
     const pixels = { sylvie: 850, dragon: 700, juvenile: 840 };
     expect(pixels[id] / ACTOR_ART[id]!.perMeter).toBeCloseTo(HEIGHT[id]);
+  }
+});
+
+test('smoke：護盾隨戰場縮放，命中點在幼龍前方，盾尖不伸入題目', () => {
+  const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
+  for (const { id, height, lift } of foes) {
+    const fit = foeMeasure(id, height, 1024, 1024);
+    for (const [w, h] of [[320, 256], [390, 380], [1100, 333]] as const) {
+      for (const stage of ['hatchling', 'juvenile', 'ancient'] as const) {
+        const small = stage === 'hatchling';
+        const m = Math.min(battleScale(w, h, small, fit, lift), stage === 'ancient' ? Math.min(h * .239, w * .196) : Infinity);
+        const dragon = dragonFrame(stage, w, h, m, w * .5);
+        const shield = wardFrame(w, h, m, dragon);
+        expect(shield.x).toBeGreaterThan(dragon.x);
+        expect(shield.x).toBeLessThan(w * .54);
+        expect(shield.y + 216 * shield.scale).toBeLessThanOrEqual(h);
+        expect(shield.y - 216 * shield.scale).toBeGreaterThanOrEqual(0);
+      }
+    }
   }
 });
 
