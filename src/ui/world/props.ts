@@ -78,6 +78,7 @@ import juvenileBack from '../../../assets/map/juvenile-back.webp';
 import type { ZoneObject } from '../../content/schema.ts';
 import { PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
 import { PEOPLE } from '../art.ts';
+import { includeGestures } from '../../../assets/map/gestures/index.ts';
 import { NPC } from '../art-list.ts';
 import { drawMaterial, type Material, type Tile, type Tiles } from './ground.ts';
 import { INDOORS } from './indoors.ts';
@@ -153,6 +154,7 @@ export const partySheets = (): string[] => Object.keys(SHEETS).filter((k) => PAR
 const RARE = ['ground-snow', 'tower', 'bell', 'school', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy'];
 export function zoneSheets(sprites: readonly string[]): string[] {
   const here = new Set(sprites.map(base));
+  includeGestures(here);
   if (here.has('npc-king-dog')) here.add('npc-king-dog-rest');
   return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && ((s.foot !== PERSON_FOOT && !RARE.includes(k) && !details[k]) || here.has(base(normalKey(k)))) ? [k] : []));
 }
