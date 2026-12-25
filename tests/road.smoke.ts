@@ -1,0 +1,73 @@
+/** 長路（docs/long-roads.md）：走得完、進得去、出得來，存檔只增不減 */
+import { describe, expect, test } from 'bun:test';
+import { existsSync } from 'node:fs';
+import '../src/ui/packs-all.ts';
+import { branches, WIDTH } from '../assets/maps/expedition/route.ts';
+import { roadTaleSchema } from '../src/content/schema.ts';
+import { apply } from '../src/save/actions.ts';
+import { parseSave } from '../src/save/schema.ts';
+import { defaultSave } from '../src/save/types.ts';
+import { content, kingdom, scriptOf, tales } from '../src/ui/content.ts';
+import { roadFile, roadKeys } from '../src/ui/road/art.ts';
+import { atEnd, lastStation, regionOf, roadId, seen, stationAt, stationOf, stationX, trekOn, walk } from '../src/ui/road/walk.ts';
+
+const IDLE = { x: 0, y: 0 }, five = kingdom.regions.map((_, i) => i);
+
+describe('走長路', () => {
+  test('沿路走約五分鐘，從頭走到尾', () => {
+    for (const r of five) {
+      const t = trekOn(r, undefined); t.target = 'ahead';
+      let time = 0; while (t.target && time < 400) { walk(t, 0.1, IDLE); time += 0.1; }
+      expect(t.x).toBe(WIDTH); expect(Math.round(time)).toBe(300);
+    }
+  });
+  test('五十條小路都走得進去，也走得回來', () => {
+    for (const r of five) branches(r).forEach((p, i) => {
+      const t = trekOn(r, undefined, p.x - 200); t.target = i;
+      let got: number | null = null; for (let n = 0; n < 200 && got === null; n++) got = walk(t, 0.1, IDLE).arrived;
+      expect(got).toBe(i); expect(atEnd(t, i)).toBe(true); expect(seen(t, i)).toBe(true);
+      t.target = 'back'; for (let n = 0; n < 200 && t.target; n++) walk(t, 0.1, IDLE);
+      expect(t.off).toBe(0);
+    });
+  });
+  test('用搖桿也走得進小路，左右推就回到大路', () => {
+    const [p] = branches(0), t = trekOn(0, undefined, p!.x), up = p!.y < 900 ? -1 : 1;
+    for (let n = 0; n < 100; n++) walk(t, 0.1, { x: 0, y: up });
+    expect(atEnd(t, 0)).toBe(true);
+    for (let n = 0; n < 100; n++) walk(t, 0.1, { x: 1, y: 0 });
+    expect(Math.abs(t.off)).toBeLessThanOrEqual(36); expect(t.x).toBeGreaterThan(p!.x);
+  });
+  test('從哪一站上路，就從哪一站離開', () => {
+    for (const r of kingdom.regions) for (const [i, s] of r.stops.entries()) {
+      const at = stationOf(s.name)!; expect(kingdom.regions[at.region]!.id).toBe(r.id); expect(at.stop).toBe(i);
+      expect(lastStation(stationX(i))).toBe(i); expect(stationAt(stationX(i))).toBe(i);
+    }
+    expect(stationOf('長明城')).toBeNull(); expect(regionOf(roadId(3))).toBe(3); expect(regionOf('millstone')).toBe(-1);
+  });
+  test('每條路要用的圖都在', () => { for (const r of five) for (const k of roadKeys(r)) expect(existsSync(roadFile(k)), k).toBe(true); });
+});
+
+describe('存檔', () => {
+  const go = (save: ReturnType<typeof defaultSave>, x: number, max: number, deep: number) => apply(save, { type: 'move', zone: 'road/windcut', at: [x, 0], road: { region: 'windcut', max, depths: [deep, 0, 0, 0, 0, 0, 0, 0, 0, 0] } }, new Date('2026-12-25T04:00:00Z'), content).save;
+  test('回頭走不會讓走過的路重新起霧', () => {
+    const save = go(go(defaultSave(), 5000, 5000, 200), 100, 100, 0);
+    expect(save.progress.roads.windcut).toEqual({ x: 100, off: 0, max: 5000, depths: [200, 0, 0, 0, 0, 0, 0, 0, 0, 0] });
+    expect(save.player.mapPos).toEqual({ zone: 'road/windcut', at: [100, 0] });
+  });
+  test('更新前的存檔沒有長路，讀進來是空的', () => {
+    const old = JSON.parse(JSON.stringify(defaultSave())); delete old.progress.roads;
+    expect(parseSave(old).progress.roads).toEqual({});
+  });
+});
+
+describe('路邊故事', () => {
+  const base = { taleId: 'w3-sample', title: '試寫', grade: 3, region: 'windcut', stop: 1, curriculum: ['國 Ab-II-1'], status: 'published', note: '試寫一則。', startNode: 'e', nodes: { e: { type: 'ending', endingId: 'end', title: '完' } }, remark: { title: '小註', text: '字'.repeat(80), sources: ['https://example.org/'] } };
+  test('沒有殘卷的故事不收', () => { expect(roadTaleSchema.safeParse(base).success).toBe(false); });
+  test('一個路口只有一則，讀完有獎勵', () => {
+    const spots = tales.map((t) => `${t.region}/${t.stop}`); expect(new Set(spots).size).toBe(spots.length);
+    for (const t of tales) {
+      expect(scriptOf(t.taleId).beats[0]!.at).toBe(t.startNode);
+      for (const n of Object.values(t.nodes)) if (n.type === 'ending') expect(content.ending(t.taleId, n.endingId)?.quest).toBe(true);
+    }
+  });
+});

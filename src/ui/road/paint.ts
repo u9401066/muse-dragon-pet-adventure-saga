@@ -1,0 +1,90 @@
+/** 長路的一格畫面：地貌、驛站、路口、霧與隊伍。純繪圖，不改進度 */
+import { PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
+import { mist } from '../../../assets/maps/expedition/mist.ts';
+import { branches, roadY, WIDTH } from '../../../assets/maps/expedition/route.ts';
+import { lens, objectScale, stops } from '../../../assets/maps/expedition/scale.ts';
+import { drawTerrain } from '../../../assets/maps/expedition/terrain.ts';
+import { kingdom } from '../content.ts';
+import { landmark, landmarkOf, type Art } from './art.ts';
+import { atEnd, SHOULDER, stationAt, type Facing, type Trek } from './walk.ts';
+
+type Paint = CanvasRenderingContext2D;
+export interface Look { face: Facing; flip: boolean; /** 走了多遠，決定步伐 */ gone: number; walking: boolean; pet: 'dragon' | 'juvenile'; still: boolean }
+/** 路口的牌子：故事題名與讀過了沒 */
+export interface Sign { title: string; done: boolean }
+const { abs, max, min, round, sin, sign } = Math, clamp = (n: number, a: number, b: number) => min(b, max(n, a));
+
+function shade(g: Paint, x: number, y: number, r: number): void {
+  g.save(); g.translate(x, y); g.scale(r, r * 0.26);
+  const v = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+  v.addColorStop(0, '#281903a3'); v.addColorStop(0.54, '#2d20107a'); v.addColorStop(1, '#28190300');
+  g.fillStyle = v; g.fillRect(-1, -1, 2, 2); g.restore();
+}
+
+export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; height: number; dpr: number }, look: Look, signs: readonly (Sign | undefined)[]): void {
+  const { region: r, x, off } = t, zoom = lens(view.width, view.height), w = view.width / zoom, h = view.height / zoom, y = roadY(r, x) + off, places = kingdom.regions[r]!.stops;
+  // 塔樓和書庫前稍稍抬高視線
+  const tall = max(clamp((x - WIDTH + 430) / 320, 0, 1), r === 1 ? clamp((430 - abs(x - (WIDTH * 2) / 3)) / 320, 0, 1) : 0);
+  const left = x - w * 0.48, top = y - h * (view.height < 520 ? 0.66 : 0.59 + 0.097 * tall);
+  const stamp = (id: string, u: number, v: number, own = false): number => {
+    const a = art[id]!, s = own ? 128 / a.height : objectScale(id, a.height), dw = s * a.width, dh = s * a.height, foot = own || id === 'mill' ? 0.94 : 0.978;
+    shade(g, u, v, dw * 0.65); g.drawImage(a, u - dw / 2, v - dh * foot, dw, dh);
+    return dh * foot;
+  };
+  const label = (name: string, u: number, v: number) => {
+    g.save(); g.font = `bold 16px 'Kai Game', serif`; g.textAlign = 'center';
+    const n = g.measureText(name).width * 0.5 + 17;
+    // 牌子留在畫面裡，不被邊緣切掉
+    g.translate(clamp(round(u), left + (n + 10) / zoom, left + w - (n + 10) / zoom), round(v)); g.scale(1 / zoom, 1 / zoom);
+    g.fillStyle = '#462515f2'; g.strokeStyle = '#e8c782'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(-n - 7, 0); g.lineTo(-n, -15); g.lineTo(n, -15); g.lineTo(n + 7, 0); g.lineTo(n, 15); g.lineTo(-n, 15); g.closePath();
+    g.fill(); g.stroke(); g.fillStyle = '#ffedc8'; g.fillText(name, 0, 5); g.restore();
+  };
+  const station = (i: number, u: number, v: number): number => {
+    const [id, l, right, back] = stops[r]![i]!, a = art[id]!, half = (a.width * objectScale(id, a.height)) / 2;
+    g.save(); g.translate(u, v);
+    const stones = g.createPattern(art['ground-cobble']!, 'repeat')!;
+    stones.setTransform(new DOMMatrix().scale(0.29)); g.fillStyle = stones; g.globalAlpha = 0.24;
+    for (let n = 0; n < 5; n++) { g.beginPath(); g.ellipse(0, 21, half + 36 - 9 * n, 55 - 6 * n, 0, 0, Math.PI * 2); g.fill(); }
+    g.restore();
+    stamp(back, u - half - 14, v - 16);
+    if (r === 4 && i === 0) for (const k of [-1, 0, 1]) stamp('prop-lamp-lit', u + half + 16 + 22 * k, v - 5 + 5 * k);
+    const tallest = stamp(id, u, v);
+    stamp(l, u - half - 3, v + 7); stamp(right, u + half + 6, v + 12);
+    return tallest;
+  };
+
+  g.setTransform(view.dpr * zoom, 0, 0, view.dpr * zoom, 0, 0); g.save(); g.translate(-left, -top);
+  g.imageSmoothingQuality = 'high';
+  drawTerrain(g, r, left, top, w, h, art, look.still);
+  places.forEach((p, i) => {
+    const u = (WIDTH * i) / 3;
+    if (u < left - 345 || u > left + w + 345) return;
+    const v = roadY(r, u) - 76, above = v - station(i, u, v) - 20 / zoom;
+    if (above >= top + 155 / zoom) label(p.name, u, above); else if (stationAt(x) === null) label(p.name, u, v + 132);
+  });
+  branches(r).forEach((p, i) => {
+    if (p.x < left - 170 || p.x > left + w + 170) return;
+    const mouth = roadY(r, p.x), side = sign(p.y - mouth), key = landmarkOf(r, i), s = signs[i], name = s && (s.done ? '✓ ' : '') + s.title;
+    stamp('prop-signpost', p.x - 51, mouth + side * 45);
+    const tallest = stamp(key, p.x, p.y - 52, key === landmark(r, i));
+    if (!name) return;
+    if (atEnd(t, i)) label(name, p.x, max(top + 155 / zoom, p.y - tallest - 73));
+    else if (abs(off) <= SHOULDER + 14) label((side === 1 ? '↓ ' : '↑ ') + name, p.x, mouth + side * 104);
+  });
+  mist(g, r, left, top, w, h, t.max, t.depths);
+  const edge = g.createLinearGradient(0, y - 505, 0, y + 380);
+  for (const at of [0, 0.125, 0.8, 1]) edge.addColorStop(at, at === 0 || at === 1 ? '#f1ebd598' : '#f1ebd500');
+  g.fillStyle = edge; g.fillRect(left, top, w, h);
+
+  const walker = (hero: boolean) => {
+    const back = look.pet === 'juvenile' ? 40 : 28, gap = look.flip ? back : -back, level = look.face === '-side';
+    const u = x + (hero ? 0 : level ? gap : -24), v = y + (hero ? 0 : level ? roadY(r, x + gap) - roadY(r, x) : look.face === '-back' ? 24 : -20);
+    const step = look.walking && !look.still ? sin(look.gone * 0.19 + (hero ? 0 : 1)) : 0, img = art[(hero ? 'player' : look.pet) + look.face]!;
+    shade(g, u, v, hero ? 13 : look.pet === 'juvenile' ? 17 : 9);
+    g.save(); g.translate(u, v - abs(step) * (hero ? 2 : 4)); g.scale(look.flip && level ? -1 : 1, 1); g.rotate(step * (hero ? 0.032 : 0.045));
+    g.drawImage(img, (-img.width * SHEET_SCALE) / 2, -img.height * SHEET_SCALE * PERSON_FOOT, img.width * SHEET_SCALE, img.height * SHEET_SCALE); g.restore();
+  };
+  walker(look.face === '-back'); walker(look.face !== '-back');
+  g.restore();
+}

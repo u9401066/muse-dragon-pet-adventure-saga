@@ -176,3 +176,11 @@ img.stone { object-fit: contain; }
 .remark { margin: 10px 0 14px; padding: 12px 14px; background: #fffaf0; border: 1px solid #d9c391; border-left: 4px solid #6f8a5b; border-radius: 4px; text-align: left; }
 .remark b { color: #4c6340; }
 .remark p { margin: 6px 0 0; line-height: 1.8; }
+/* 長路（docs/long-roads.md） */
+.road { z-index: 0; position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; } .road[hidden] { display: none; }
+.hud.long .row { margin-top: 6px; } .hud.long .row button { min-height: 44px; }
+.rail { position: relative; height: 4px; margin: 9px 8px 7px; background: #b9a67a; border-radius: 2px; } .rail div { height: 100%; background: var(--red); border-radius: 2px; }
+.rail > :not(div) { position: absolute; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; } .rail s { width: 7px; height: 7px; background: #f5ead0; border: 1.5px solid #8a7447; } .rail s.read { background: #6f8a5b; border-color: #4c6340; }
+.rail u { width: 11px; height: 11px; background: #54331a; border-radius: 2px !important; } .rail i { width: 15px; height: 15px; background: #fff8dc; border: 3px solid var(--red); }
+.act.up { bottom: calc(222px + env(safe-area-inset-bottom)); background: #4c6340; border-color: #2d3d25; }
+.phone:has(.hud.long) .toast.under { top: calc(146px + env(safe-area-inset-top)); }

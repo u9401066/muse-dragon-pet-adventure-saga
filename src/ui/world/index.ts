@@ -13,7 +13,7 @@ type Rest<T> = Omit<T, 'dpr' | 'still'>;
 
 export class World {
   /** 戰鬥前所在的場景，結束後回到原地 */
-  private place: 'kingdom' | 'zone' = 'kingdom';
+  private place: 'kingdom' | 'zone' | null = 'kingdom';
   private constructor(private game: Phaser.Game, private dpr: number, private still: boolean) {}
 
   static async boot(parent: HTMLElement): Promise<World> {
@@ -70,6 +70,8 @@ export class World {
   }
   kingdom(data: Rest<KingdomInit>): void { this.only('kingdom', data); }
   zone(data: Rest<ZoneInit>): void { this.only('zone', data); }
+  /** 走長路時地圖收起來；長路有自己的畫布（src/ui/road/） */
+  rest(): void { this.place = null; for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); }
   /** 戰鬥時地圖只是睡著，結束後回到原地 */
   async battle(data: Rest<BattleInit>): Promise<void> {
     // 大圖到開戰時才載入，不拖慢開場
@@ -85,8 +87,8 @@ export class World {
       const img = await loadImage(url).catch(() => null);
       if (img && !this.game.textures.exists(key)) this.game.textures.addImage(key, img);
     }));
-    this.game.scene.sleep(this.place);
+    if (this.place) this.game.scene.sleep(this.place);
     this.game.scene.start('battle', { ...data, dpr: this.dpr, still: this.still });
   }
-  endBattle(): void { this.game.scene.stop('battle'); this.game.scene.wake(this.place); }
+  endBattle(): void { this.game.scene.stop('battle'); if (this.place) this.game.scene.wake(this.place); }
 }

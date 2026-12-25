@@ -1,5 +1,5 @@
 /** 分包下載：走到哪一區才下載哪一區（docs/packs.md） */
-import { questZones } from '../content/catalog.ts';
+import { questZones, roadTales } from '../content/catalog.ts';
 import type { Pack } from '../content/pack.ts';
 import type { SaveData } from '../save/types.ts';
 import { addPack, zones } from './content.ts';
@@ -18,6 +18,10 @@ const one = (id: string): Promise<void> => {
 };
 export const needPacks = async (ids: readonly string[]): Promise<void> => { if (source) await Promise.all([...new Set(ids)].map(one)); };
 
+/** 一條長路的路邊故事 */
+export const roadPack = (region: string): string => `road-${region}`;
+/** 走上長路前要有的；還沒有故事的路不必下載 */
+export const roadPacks = (region: string): string[] => (roadTales.some((t) => t.region === region) ? [roadPack(region)] : []);
 export const bankOf = (grade: number): string => `grade-${grade}`;
 /** 開戰與解咒用的題庫，以及這個地區的劇本 */
 export const zonePacks = (id: string): string[] => { const z = zones.find((e) => e.id === id); return z ? (z.home ? [id] : [id, bankOf(z.grade)]) : []; };
@@ -25,5 +29,6 @@ export const zonePacks = (id: string): string[] => { const z = zones.find((e) =>
 export function savePacks({ player, progress }: SaveData): string[] {
   const been = [...zones.filter((z) => progress.story[z.story]).map((z) => z.id), ...questZones.filter((q) => progress.story[q.id]).map((q) => q.zone), ...(player.mapPos ? [player.mapPos.zone] : [])];
   const grades = [player.grade, ...progress.wrongBook.flatMap((id) => { const g = /(?:-g|^r|^e)(\d)-/.exec(id)?.[1]; return g ? [Number(g)] : []; })];
-  return [...new Set([...grades.map(bankOf), ...been.flatMap(zonePacks)])];
+  const roads = roadTales.filter((t) => progress.story[t.id]).map((t) => roadPack(t.region));
+  return [...new Set([...grades.map(bankOf), ...been.flatMap(zonePacks), ...roads])];
 }

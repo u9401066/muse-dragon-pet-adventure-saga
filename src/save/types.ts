@@ -94,6 +94,8 @@ export interface StoryProgress {
 export const TEXT_SIZES = ['small', 'medium', 'large'] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
 
+/** 一條長路上的位置：x 沿著大路、off 是離開大路多遠、max 走過最遠處、depths 十條岔路各走到多深 */
+export interface RoadMark { x: number; off: number; max: number; depths: number[] }
 export type Heartstones = Partial<Record<Breath, number>>;
 /** 一道門的進度：過了幾層（0–2）、總共拿過幾顆、上次拿到的日期 */
 export interface Trial { layer: number; won: number; last: string }
@@ -144,6 +146,8 @@ export interface SaveData {
     walked: [number, number][];
     /** 各地區走過的格子（隔幾格記一點），城鎮地圖照這個顯現 */
     explored: Record<string, [number, number][]>;
+    /** 各條長路走到哪裡（docs/long-roads.md） */
+    roads: Record<string, RoadMark>;
     /** 還沒讀完的長文夾的書籤：q 是正在答的第幾題（0 是還在讀），y 是讀到第幾段 */
     marks: Record<string, { q: number; y: number }>;
     /** 已打開的箱子：地區/物件 */
@@ -234,7 +238,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
       flags: [],
       restored: [],
       surveyed: [],
-      walked: [],
+      walked: [], roads: {},
       explored: {}, marks: {},
       opened: [],
       lifted: [], tempered: {},
