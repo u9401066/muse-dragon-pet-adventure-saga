@@ -73,6 +73,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const book = useRef<Book | null>(null);
   const [, redraw] = useState(0);
   const [overlay, setOverlay] = useState<Overlay | null>(null);
+  const [guiding, setGuiding] = useState(false);
   const [near, setNear] = useState<Near | null>(null);
   const [place, setPlace] = useState<PlaceMark | null>(null);
   const [travel, setTravel] = useState<Travel | null>(null);
@@ -91,7 +92,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     let alive = true;
     World.boot(stage.current!).then((w) => { if (alive) setWorld(w); }, (e: unknown) => { console.error('世界啟動失敗', e); setFailed(true); });
     if (given) setBackend(given); else void openBackend().then((b) => { if (alive) setBackend(b); });
-    const off = [on('near', setNear), on('place', setPlace), on('fps', (f) => setFps(Math.round(f))), on('step', (g) => sound.play(`step-${g}`)), on('toll', (v) => sound.play('bell', 0, v)),
+    const off = [on('guiding', setGuiding), on('near', setNear), on('place', setPlace), on('fps', (f) => setFps(Math.round(f))), on('step', (g) => sound.play(`step-${g}`)), on('toll', (v) => sound.play('bell', 0, v)),
       on('hint', (text) => setToast((t) => ({ text, id: (t?.id ?? 0) + 1 }))),
       on('blocked', (g) => setToast((t) => ({ text: WALLED[g] ?? WALLED['^']!, id: (t?.id ?? 0) + 1 }))),
       on('travel', (t) => {
@@ -257,6 +258,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const errand = local.find((l) => l.state === 'taken')?.beat?.objective;
   /** 正在循線索找東西時，上方改顯示要找什麼：地圖上沒有標記，只能靠這句話 */
   const seek = goal?.trail || scene?.trail ? undefined : local.find((l) => l.state === 'taken' && l.beat && (l.beat.trail || hidden(l.beat.object)))?.beat?.objective;
+  const main = goal ?? scene;
+  const guide = !seek && main && !main.trail && !hidden(main.object) ? main.object : undefined;
+  useEffect(() => () => world?.zoneScene.stopWalk(), [world, where, guide, overlay]);
   const free = overlay === null && where !== 'title';
   // 序章是後來才加的：已經上路的舊存檔不必回頭補
   const begun = Object.keys(save?.progress.story ?? {}).some((id) => id !== homeZone.story);
@@ -288,7 +292,10 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             ? <><p><b>{heading ? `往${way?.dir ?? '北'}方走，找到${heading.name}` : '這一帶的墨線都長回來了'}</b>
                 {heading && way && <span>還有大約 {way.km} 公里</span>}</p>
                 {travel && <small>北緯 {degree(travel.lat)}　{travel.lon < 0 ? '西' : '東'}經 {degree(travel.lon)}　{travel.terrain}</small>}</>
-            : <p><b>{zone.name}</b><span>{seek ?? goal?.objective ?? scene?.objective ?? errand ?? '可以四處走走，或回到大地圖'}</span></p>}
+            : <div className="objective"><p><b>{zone.name}</b><span>{seek ?? goal?.objective ?? scene?.objective ?? errand ?? '可以四處走走，或回到大地圖'}</span></p>
+                {guide && (guiding || near?.id !== guide) && <button className="guide-walk" type="button"
+                  onClick={() => guiding ? world?.zoneScene.stopWalk() : world?.zoneScene.guideTo(guide)}>{guiding ? '停下' : '帶路'}</button>}
+              </div>}
         </header>
       )}
       {free && save && (
@@ -301,7 +308,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       )}
       <Stick hidden={!free} />
       <Arrive show={where === 'zone'} />
-      {free && where === 'zone' && near && (
+      {free && where === 'zone' && !guiding && near && (
         <button type="button" className="act" onClick={touch}>{near.kind === 'gate' ? near.label : near.kind === 'npc' ? `和${near.name}說話` : near.kind === 'foe' ? `靠近${near.name}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${near.name}`}</button>
       )}
       {free && where === 'kingdom' && place && (here

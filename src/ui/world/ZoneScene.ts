@@ -4,7 +4,7 @@ import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
 import { foes } from '../content.ts';
 import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
 import { isTooHard } from '../../engine/foe.ts';
-import { atGate, doorstep, gatesOf, groundAt, isBlocked, roomZone, step, TILE, type Gate } from '../../engine/map.ts';
+import { atGate, doorstep, gatesOf, groundAt, isBlocked, roomZone, routeTo, safePosition, standTiles, step, TILE, type Gate } from '../../engine/map.ts';
 import { Air, drawAir, frameAir, type Lights } from './air.ts';
 import { Clues } from './clues.ts';
 import { drawGround, drawRoom } from './ground.ts';
@@ -88,7 +88,7 @@ export class ZoneScene extends Phaser.Scene {
     if (!room) { this.tinted.push(ground); this.wilds(); this.light(data.zone.lamp, lights); }
     for (const o of map.objects) this.place(o, lights);
 
-    const at = data.at ?? [(map.spawn[0] + 0.5) * TILE, (map.spawn[1] + 0.5) * TILE];
+    const at = safePosition(map, data.at);
     this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
     this.party.look(room ? -1 : 1);
     this.party.dragon.setVisible(!data.alone);
@@ -107,6 +107,7 @@ export class ZoneScene extends Phaser.Scene {
     const resize = () => this.frame(W, H, !!room);
     this.scale.on('resize', resize);
     this.events.once('shutdown', () => {
+      this.stopWalk();
       this.ready = false;
       this.scale.off('resize', resize);
       // 進出房間時留著已經畫好的圖；真的離開這個地區才全部清掉
@@ -347,6 +348,53 @@ export class ZoneScene extends Phaser.Scene {
     if (Math.hypot(q.x - cx, q.y - cy) < 0.01) a.goal = a.home;
     a.img.setPosition(q.x, q.y + TILE / 2).setDepth(q.y + TILE / 2).setFlipX(dx > 0);
   }
+  /** 只走到公開主線的互動範圍，對話、開門和開戰仍由玩家決定。 */
+  private walk: { target: string; steps: [number, number][] } | null = null;
+
+  stopWalk(): void {
+    if (!this.walk) return;
+    this.walk = null;
+    this.nudge = 0;
+    emit('guiding', false);
+  }
+
+  guideTo(id: string): void {
+    if (!this.ready || this.busy || hold.on || !this.pins.some(p => p.id === id && p.kind === 'main' && !p.shy)) return;
+    const object = this.map.objects.find(o => o.id === id);
+    const room = this.d.zone.rooms?.find(r => r.objects.some(o => o.id === id));
+    // 跨房間一次只到門口，進出後依眼前的地圖重新計算。
+    const gate = !object && this.gates.find(g => this.d.room ? g.to === 'town' : g.to === 'room' && g.id === room?.id);
+    const goals: [number, number][] = [];
+    if (gate) goals.push([Math.floor(gate.x / TILE), Math.floor(gate.y / TILE)]);
+    if (object) {
+      const actor = this.actors.find(a => a.o === object);
+      const at: [number, number] = actor ? [Math.floor(actor.img.x / TILE), Math.floor((actor.img.y - 20) / TILE)] : object.at;
+      goals.push(...standTiles({ ...object, at }));
+    }
+    const steps = routeTo(this.map, this.party.x, this.party.y, goals);
+    if (!steps.length) return emit('hint', '這裡走不過去，換個地方再試試。');
+    this.walk = { target: gate ? gate.id : id, steps };
+    emit('guiding', true);
+  }
+
+  private movement(distance: number, held: boolean): [number, number] {
+    if (held || stick.x || stick.y) this.stopWalk();
+    if (!this.walk) return [stick.x * distance, stick.y * distance];
+    const { steps } = this.walk;
+    while (steps.length) {
+      const [x, y] = steps[0]!, dx = x - this.party.x, dy = y - this.party.y;
+      const remaining = Math.hypot(dx, dy);
+      if (remaining > .01) {
+        const k = Math.min(1, distance / remaining);
+        return [dx * k, dy * k];
+      }
+      steps.shift();
+    }
+    this.stopWalk();
+    this.tick = 100;
+    return [0, 0];
+  }
+
   /** 被鎮民擋住、還一直往前推的時間（毫秒） */
   private nudge = 0;
   /** 會走動的鎮民不佔格子，改用距離擋住玩家；往外走永遠可以 */
@@ -361,9 +409,10 @@ export class ZoneScene extends Phaser.Scene {
 
   override update(time: number, delta: number): void {
     const dt = Math.min(delta, 50), { map, party } = this, held = hold.on || this.busy, v = held ? 0 : (136 * (1 + boots.pace) * dt) / 1000;
-    const p = step(map, party.x, party.y, stick.x * v, stick.y * v);
+    const [dx, dy] = this.movement(v, held);
+    const p = step(map, party.x, party.y, dx, dy);
     // 鎮民見人就停下來，剛好站在窄路上會永遠擋著：先試著貼身繞過，推半秒就讓路
-    if (v && (stick.x || stick.y) && this.crowded(p.x, p.y)) {
+    if ((dx || dy) && this.crowded(p.x, p.y)) {
       this.nudge += dt;
       if (this.nudge < 500) {
         if (!this.crowded(p.x, party.y)) p.y = party.y;
@@ -401,6 +450,7 @@ export class ZoneScene extends Phaser.Scene {
     }
     this.clues.look(p.x, p.y); this.smell(p.x, p.y);
     const best = this.closest(p.x, p.y);
+    if (this.walk && best?.id === this.walk.target) this.stopWalk();
     if (best !== this.near) emit('near', (this.near = best));
     emit('fps', this.game.loop.actualFps);
   }
