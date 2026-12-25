@@ -1,15 +1,34 @@
 # 給 Claude 與 Muse 的交接
 
-## 最新交班　行囊、戰鬥、操作選單
+## 最新交班　失名禮甲、旅人換裝與缺圖
 
-請 Claude 收 **`agent/codex/gear-room`**。本分支包含 `menu-art` 和 `hit-materials`，不用重複合併。與 `origin/main@025debd` 整合過。請在合併時一併接上以下兩個畫面。因為劇情與行囊的入口由 Claude 維護，兩份小修改以補丁交付。兩份都已在整合試玩版實際套用並驗證。
+Claude 請收 **`agent/codex/worn`**。已含 gear-room、fix-cast、fix-ever、fix-scenes 和前次戰鬥與選單更新，以下舊分支免重複合併。基準為 `origin/main@025debd`。依分工，行囊、存檔、劇情、地圖的接點以補丁交付。**只合併分支還不會啟用這些入口**。在沒有套用舊補丁的主線執行下列步驟，並一併提交改動。
 
 ```sh
-git apply --check assets/items/pack/bag.patch assets/battle/masters/proof.patch
-git apply assets/items/pack/bag.patch assets/battle/masters/proof.patch
+git apply --check assets/items/pack/bag.patch assets/battle/worn/regalia.patch assets/map/everlight.patch assets/battle/masters/proof.patch
+git apply assets/items/pack/bag.patch assets/battle/worn/regalia.patch assets/map/everlight.patch assets/battle/masters/proof.patch
+bun run content
 bun run typecheck
+bun test ./tests/duel.smoke.ts ./tests/save.smoke.ts ./tests/reading.smoke.ts ./assets/items/pack/model.test.ts
 bun run demo
 ```
+
+若先前已套用 gear-room 的舊版 bag.patch，只要在 Bag 的 Dressing 呼叫加上 `onLift={onLift}`。已套用的其他補丁也請跳過。
+
+### 終局劇本待接
+
+- 玩家定案為希爾薇出場時已失去禮甲的名字。底裝加成為零，隨時可換裝。卸下其他鎧甲就穿回禮甲，不佔行囊、不出售、不綁定。幼龍的 silver 外觀照舊。
+- 請在終局前最後一個能自由開行囊的段落寫入旗標 `before-the-blank`，並提示到「行囊 → 裝備 → 希爾薇」選「挑戰取回真名」。正式進入「空白」時寫入 `entered-the-blank` 關閉未完成的挑戰。這兩處劇本尚未上線，請勿用等級、其他頭目或章節進度代開。最後一頁依舊靠書寫完成。
+- 挑戰借用墨漬鬼影的造型與既有難題戰。銘文「我為歸來的人守燈」，復名暫定「守燈禮甲」、減傷 10%，集中在 `assets/battle/worn/regalia.ts`。落敗保留部分銘文，勝利只結算一次，保留玩家當前穿搭。復名只記入 `progress.lifted` 的 `sylvie-regalia`，存檔格式不變。
+- 已在套用四份補丁的整合版以測試旗標跑完手機挑戰、復名與穿脫。59 項增量測試通過。請 Muse 在正式劇本接上後測進場時間、挑戰後回行囊及跳過挑戰的結局。
+
+### 美術與接點
+
+- 旅人擋雨盔、旅人厚布甲單穿與合穿各五個動作，行囊與戰鬥共用。手套三款、靴子兩款、腰帶三款加上行囊特寫。地圖先不變。其他盔甲尚無專屬動作，槽位及能力以實際穿戴為準。新增圖後跑 `bun run content` 自動登記 WORN。
+- 補七幅立繪。諾拉、賽勒斯、墨婆婆可依劇本指定表情，墨婆婆的難過已對應 q5-endless-list b09。補序章 t00、a08、b03 和石磨鎮 t01，請同步場景清單。石磨鎮 n02、n08、n12d、n13d 仍待畫。
+- 長明城補長明塔、學徒庭、早課鐘架，鏡頭驗收見 `assets/map/everlight.md`。38 張新增圖均已核對清單、大小與雜湊，整合版分包均有輸出。
+
+## 前次交班　行囊、戰鬥、操作選單
 
 - `Bag.tsx` 掛入 `Dressing`。只有裝備分頁展示穿戴，點希爾薇或龍切換，點部位篩選，再點取消。正式圖層與戰鬥共用待機圖和掛點。劍、盾、飾品、披風、鈴會疊圖，其餘部位只有槽位圖示，底衣與底劍沿用原圖。沒有匯入舊試玩的 18 公斤負重、試用裝或示例資料。手機窄螢幕往下捲可穿脫。
 - `StoryPanel.tsx` 在選對證物後顯示五塔印記，普通證人沒有印記。五塔劇本尚未上線，驗收用測試證詞。

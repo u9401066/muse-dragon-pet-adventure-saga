@@ -1,0 +1,130 @@
+diff --git a/src/engine/gear.ts b/src/engine/gear.ts
+index 441a4ca..5947f98 100644
+--- a/src/engine/gear.ts
++++ b/src/engine/gear.ts
+@@ -1,4 +1,5 @@
+ /** 裝備能力：把身上的裝備加總成一組數值（純函式，docs/items.md） */
++import { regaliaGuard } from '../../assets/battle/worn/regalia.ts';
+ import type { Curse, Gear, GearSet, Item, Perk } from '../content/schema.ts';
+ import { SLOTS, type SaveData } from '../save/types.ts';
+
+@@ -10,6 +11,7 @@ export const CAP: Perks = { slash: 0.4, breath: 0.4, guard: 0.35, time: 0.4, pac
+
+ export function perksOf(equipment: SaveData['equipment'], item: (id: string) => Item | undefined, lifted: readonly string[] = [], sets: readonly GearSet[] = []): Perks {
+   const sum = { ...NO_PERKS }, worn = new Map<string, number>();
++  sum.guard += regaliaGuard(equipment.armor, lifted);
+   for (const slot of SLOTS) {
+     const g = equipment[slot] ? item(equipment[slot]) : undefined;
+     if (g?.kind !== 'gear') continue;
+diff --git a/src/save/actions.ts b/src/save/actions.ts
+index a32be99..94bc511 100644
+--- a/src/save/actions.ts
++++ b/src/save/actions.ts
+@@ -3,6 +3,7 @@
+  * 動作只說「做了什麼」，獎勵一律在這裡計算；試玩版在頁面執行，
+  * 正式版由 server action 以同一個函式重算，不採信前端的數字（SPEC §5）。
+  */
++import { REGALIA, regaliaState } from '../../assets/battle/worn/regalia.ts';
+ import type { Foe, GearSet, Haggle, Item, Shop } from '../content/schema.ts';
+ import type { Difficulty } from '../engine/battle.ts';
+ import { sylvieLevel } from '../engine/battle.ts';
+@@ -176,7 +177,9 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+     }
+     case 'lose': {
+       const id = action.foe.replace(/^curse:/, '');
+-      if (id === action.foe ? !content.foe(id) : !content.item(id)) return refuse('unknown');
++      if (action.foe === 'curse:' + REGALIA) {
++        if (regaliaState(progress) !== 'ready') return refuse('unknown');
++      } else if (id === action.foe ? !content.foe(id) : !content.item(id)) return refuse('unknown');
+       const old = progress.losses[action.foe];
+       progress.losses[action.foe] = { times: (old?.times ?? 0) + 1, kept: Math.max(old?.kept ?? 0, Math.min(1, Math.max(0, action.back)) / 3) };
+       break;
+@@ -255,7 +258,9 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+       dragon.look = action.look;
+       break;
+     case 'lift':
+-      if (countOf(save, action.item) < 1 || !cursed(content.item(action.item), progress.lifted)) return refuse('unknown');
++      if (action.item === REGALIA) {
++        if (regaliaState(progress) !== 'ready') return refuse('unknown');
++      } else if (countOf(save, action.item) < 1 || !cursed(content.item(action.item), progress.lifted)) return refuse('unknown');
+       progress.lifted.push(action.item);
+       delete progress.losses[`curse:${action.item}`];
+       gains.xp = REWARD.liftXp; gains.coins = REWARD.liftCoins;
+diff --git a/src/ui/App.tsx b/src/ui/App.tsx
+index c7f1363..81b5e2f 100644
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -1,4 +1,5 @@
+ /** 遊戲主畫面：書封 → 大地圖 → 各地區。進度由 src/save 結算與保存 */
++import { REGALIA, regaliaState } from '../../assets/battle/worn/regalia.ts';
+ import { useEffect, useRef, useState } from 'react';
+ import mapImage from '../../assets/maps/kingdom.webp';
+ import type { Question, Zone, ZoneObject } from '../content/schema.ts';
+@@ -219,6 +220,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+   const against = (f: Fight) => (f.curse ? `curse:${f.curse}` : f.foe);
+   const helper = useRef<string | null>(null);
+   const fight = (f: Fight) => {
++    if (f.curse === REGALIA && regaliaState(book.current!.save.progress) !== 'ready') return;
+     const { losses, ember, restored: back } = book.current!.save.progress, past = losses[against(f)];
+     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
+     const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !f.curse && back.includes(f.foe) ? null : helper.current };
+@@ -345,7 +347,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+             <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{isTooHard(foe.level, grade) ? '還是要試' : '替牠喚名'}</button></div>
+         </section>
+       )}
+-      {o?.kind === 'battle' && world && save && <BattlePanel foe={rival(o.fight)} hard={o.fight.curse ? hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
++      {o?.kind === 'battle' && world && save && <BattlePanel regalia={o.fight.curse === REGALIA} foe={rival(o.fight)} hard={o.fight.curse ? hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
+         team={teamFor(o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} friend={!o.fight.curse && save.progress.restored.includes(o.fight.foe)}
+         onAnswer={(q: Question, choice) => act({ type: 'answer', id: q.id, choice }).gains}
+         onWin={() => { const { gains } = act(o.fight.curse ? { type: 'lift', item: o.fight.curse } : { type: 'win', foe: o.fight.foe }); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next); return gains; }}
+diff --git a/src/ui/content.ts b/src/ui/content.ts
+index 3a7e1f7..5738ca5 100644
+--- a/src/ui/content.ts
++++ b/src/ui/content.ts
+@@ -1,4 +1,5 @@
+ /** 內容載入：JSON 經 Zod 驗證後才進遊戲。地圖與物品一開始就在，劇本與題庫由 packs.ts 分包加入 */
++import { REGALIA, regaliaTrial } from '../../assets/battle/worn/regalia.ts';
+ import { chapters as listed } from '../content/catalog.ts';
+ import foeJson from '../content/foes.json';
+ import gearJson from '../content/gear.json';
+@@ -73,6 +74,7 @@ export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>, w
+ /** 解咒戰的對手：借用墨漬鬼影的身形，名字與句子來自物品 */
+ export const curseFoe = (item: string): Foe => {
+   const i = itemById(item), base = foeById('ink-wraith');
++  if (item === REGALIA) return { ...base, ...regaliaTrial };
+   if (i?.kind !== 'gear' || !i.curse) throw new Error(`${item} 沒有詛咒`);
+   return { ...base, name: i.curse.name, intro: i.curse.intro, inscription: i.curse.inscription, restored: i.curse.restored, hp: 150, power: 16, period: 3 };
+ };
+diff --git a/tests/save.smoke.ts b/tests/save.smoke.ts
+index c8aa5be..5f724bd 100644
+--- a/tests/save.smoke.ts
++++ b/tests/save.smoke.ts
+@@ -1,6 +1,7 @@
+ /** Smoke／edge：存檔載入、遷移、結算、寫入衝突（SPEC §2.17、§6） */
+ import { describe, expect, test } from 'bun:test';
+ import { readFileSync } from 'node:fs';
++import { FINALE, GATE, GUARD, REGALIA } from '../assets/battle/worn/regalia.ts';
+ import type { Item } from '../src/content/schema.ts';
+ import { NO_PERKS, perksOf } from '../src/engine/gear.ts';
+ import { levelOf, nextStage, xpAt } from '../src/engine/growth.ts';
+@@ -316,3 +317,20 @@ test('存檔頁的時間：寫入成功才更新，失敗時保留上一次', as
+   expect(book.savedAt).toBe('2026-12-25T01:00:00.000Z');
+   book.close();
+ });
++
++test('edge：失名禮甲可重試，復名只結算一次，穿別件鎧甲時不疊加', () => {
++  const act = (s: SaveData, a: GameAction) => apply(s, a, T0, content);
++  const lift = { type: 'lift', item: REGALIA } as const, key = 'curse:' + REGALIA;
++  const fresh = defaultSave('旅人', 3, T0);
++  expect(act(fresh, lift).refused).toBe('unknown');
++  const open = act(fresh, { type: 'flag', flag: GATE }).save;
++  expect(act(act(open, { type: 'flag', flag: FINALE }).save, lift).refused).toBe('unknown');
++  const retry = act(open, { type: 'lose', foe: key, back: .6 }).save;
++  expect(retry.progress.losses[key]?.times).toBe(1);
++  expect(perksOf(retry.equipment, content.item, retry.progress.lifted)).toEqual(NO_PERKS);
++  const won = parseSave(act(retry, lift).save);
++  expect(won.progress.losses[key]).toBeUndefined();
++  expect(act(won, lift).refused).toBe('unknown');
++  expect(perksOf(won.equipment, content.item, won.progress.lifted).guard).toBe(GUARD);
++  expect(perksOf({ ...won.equipment, armor: 'coat' }, content.item, won.progress.lifted).guard).toBe(0);
++});

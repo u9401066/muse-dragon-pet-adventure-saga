@@ -1,5 +1,5 @@
 diff --git a/src/ui/Bag.tsx b/src/ui/Bag.tsx
-index 7796f2e..73e1df2 100644
+index 7796f2e..2760451 100644
 --- a/src/ui/Bag.tsx
 +++ b/src/ui/Bag.tsx
 @@ -3,9 +3,10 @@ import { useState } from 'react';
@@ -38,7 +38,7 @@ index 7796f2e..73e1df2 100644
 -        {list.length === 0 && <p className="soft">{EMPTY[tab]}</p>}
 +      <div className="scroll" key={tab}>
 +        {tab === 'gear' && <>
-+          <Dressing save={save} names={SLOT_NAME} focus={focus} select={select} />
++          <Dressing onLift={onLift} save={save} names={SLOT_NAME} focus={focus} select={select} />
 +          {setsWorn(save.equipment, itemById, sets).map((s) => <p key={s.name} className="soft">{s.name}　{s.count} 件{s.text && `：${s.text}`}</p>)}
 +        </>}
 +        {list.length === 0 && <p className="soft">{tab !== 'gear' ? EMPTY[tab] : focus === 'sylvie' || focus === 'dragon' ? '行囊裡還沒有這位旅伴能穿戴的裝備。' : '沒有可替換的裝備。再點一下這格，查看其他部位。'}</p>}

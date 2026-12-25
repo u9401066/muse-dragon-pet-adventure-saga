@@ -1,4 +1,5 @@
 /** 行囊正式版只讀主線存檔，與獨立負重試玩沒有相依。 */
+import { GUARD, REGALIA, TRUE_NAME, regaliaState } from '../../battle/worn/regalia.ts';
 import { useState } from 'react';
 import { DRAGON_SLOTS, type SaveData, type Slot } from '../../../src/save/types.ts';
 import { STAGE_NAME } from '../../../src/engine/growth.ts';
@@ -75,15 +76,17 @@ function Figure({ save, dragon }: { save: SaveData; dragon: boolean }) {
   </div>;
 }
 
-export function Dressing({ save, focus, select, names }: {
-  save: SaveData; focus: Focus; select: (next: Focus) => void; names: Record<Slot,string>;
+export function Dressing({ save, focus, select, names, onLift }: {
+  save: SaveData; onLift: (item: string) => void; focus: Focus; select: (next: Focus) => void; names: Record<Slot,string>;
 }) {
   const dragon = dragonSide(focus), owner = dragon ? 'dragon' : 'sylvie';
+  const state = regaliaState(save.progress), wearing = !save.equipment.armor;
+  const title = state === 'restored' ? TRUE_NAME : '失名的禮甲';
   const rack = (slots: Slot[]) => <div className="rack">{slots.map(slot => {
     const id = save.equipment[slot], item = id ? itemById(id) : undefined;
     const name = item?.kind === 'gear' && item.curse && save.progress.lifted.includes(item.id) ? item.curse.trueName : item?.name;
-    return <button key={slot} type="button" aria-pressed={slot === focus} className={item ? 'equipped' : 'vacant'}
-      aria-label={names[slot] + '，' + (name ?? '未穿戴')} onClick={() => select(slot === focus ? owner : slot)}>
+    return <button key={slot} type="button" aria-pressed={slot === focus} className={item || slot === 'armor' ? 'equipped' : 'vacant'}
+      aria-label={names[slot] + '，' + (name ?? (slot === 'armor' ? title : '未穿戴'))} onClick={() => select(slot === focus ? owner : slot)}>
       <img alt="" src={item ? iconOf(item) : empty[slot] ?? slotIcon(slot)} />
       <span>{names[slot]}</span>
     </button>;
@@ -98,5 +101,13 @@ export function Dressing({ save, focus, select, names }: {
       {rack(dragon ? ['crest','cape'] : ['helm','armor','weapon','gloves','boots'])}
       {rack(dragon ? ['bell'] : ['charm','ring','shield','belt'])}
     </div>
+    {!dragon && (focus === 'sylvie' || focus === 'armor') && <div className="regalia">
+      <strong>{title}</strong>　{wearing ? '穿戴中' : '已收起'} · {state === 'restored' ? (wearing ? '減傷 ' : '穿回後減傷 ') + GUARD * 100 + '%' : '加成 0'}
+      <p>{state === 'ready' ? '甲上的字又亮了。要替它找回名字嗎？'
+        : state === 'lost' ? '最後一戰前，才能挑戰取回真名。'
+        : !wearing ? '卸下身上的鎧甲就能穿回禮甲。'
+        : state === 'restored' ? '胸甲上的字，正映著燈火。' : '甲上的字已經暗了。'}</p>
+      {state === 'ready' && <button type="button" className="go" onClick={() => onLift(REGALIA)}>挑戰取回真名</button>}
+    </div>}
   </div>;
 }

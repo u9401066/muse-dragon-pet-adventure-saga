@@ -37,3 +37,6 @@
   .phone .bag:has(.dressing) .tabs { gap: 1px; }
   .phone .bag:has(.dressing) .tabs button { font-size: 13px; }
 }
+.dressing .regalia { background: #edd9b2; color: #54371b; border-left: 3px solid #92612e; margin: 5px 0; padding: 7px 10px; font: 14px/1.45 var(--sans); }
+.dressing .regalia p { font: inherit; margin: 3px 0 0; }
+.dressing .regalia button { width: 100%; margin-top: 6px; min-height: 44px; }

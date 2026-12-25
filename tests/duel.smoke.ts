@@ -9,6 +9,7 @@ import { ACTOR_ART, HEIGHT, FOES, bodyPiece, suitOf, suitPoses, lookTextures, ju
 import { NO_PERKS } from '../src/engine/gear.ts';
 import { FOE_ART } from '../src/ui/world/figures.ts';
 import { HIT_MATERIALS } from '../assets/battle/impact.ts';
+import { FINALE, GATE, GUARD, REGALIA, regaliaGuard, regaliaState } from '../assets/battle/worn/regalia.ts';
 import { ProofSeal } from '../assets/battle/masters/ProofSeal.tsx';
 
 const json = (path: string): unknown => JSON.parse(readFileSync(path, 'utf-8'));
@@ -91,6 +92,16 @@ test('希爾薇與龍的待機圖、特效和替代圖共用身高基準', () =>
     const pixels = { sylvie: 850, dragon: 700, juvenile: 840 };
     expect(pixels[id] / ACTOR_ART[id]!.perMeter).toBeCloseTo(HEIGHT[id]);
   }
+});
+
+test('edge：失名禮甲只在終局前可挑戰，復名後與其他鎧甲互斥', () => {
+  expect(regaliaState({ flags: [], lifted: [] })).toBe('lost');
+  expect(regaliaState({ flags: [GATE], lifted: [] })).toBe('ready');
+  expect(regaliaState({ flags: [GATE, FINALE], lifted: [] })).toBe('closed');
+  expect(regaliaState({ flags: [GATE, FINALE], lifted: [REGALIA] })).toBe('restored');
+  expect(regaliaGuard(null, [])).toBe(0);
+  expect(regaliaGuard(null, [REGALIA])).toBe(GUARD);
+  expect(regaliaGuard('wayfarer-quilted-coat', [REGALIA])).toBe(0);
 });
 
 test('smoke：旅人盔、甲單穿與合穿的每個動作保留武器、胸針、盾牌掛點', () => {
