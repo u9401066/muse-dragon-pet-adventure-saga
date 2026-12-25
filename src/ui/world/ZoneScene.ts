@@ -4,6 +4,7 @@ import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
 import { foes } from '../content.ts';
 import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
 import { isTooHard } from '../../engine/foe.ts';
+import { Halo } from './halo.ts';
 import { approach, atGate, nearest, doorstep, gatesOf, groundAt, isBlocked, roomZone, routeTo, safePosition, standTiles, step, TILE, type Gate } from '../../engine/map.ts';
 import { Air, drawAir, frameAir, type Lights } from './air.ts';
 import { Clues } from './clues.ts';
@@ -54,6 +55,7 @@ export class ZoneScene extends Phaser.Scene {
   private tinted: (Phaser.GameObjects.Image)[] = [];
   private chests = new Map<string, Phaser.GameObjects.Image>();
   private near: Near | null = null;
+  private halos: { o: ZoneObject; a: Actor | undefined; halo: Halo }[] = [];
   private marks: { pin: Pin; text: Phaser.GameObjects.Container }[] = [];
   private pins: Pin[] = [];
   /** 目標物件：不走動，也比較容易碰到 */
@@ -79,7 +81,7 @@ export class ZoneScene extends Phaser.Scene {
   create(data: ZoneInit): void {
     const room = data.room ?? null;
     this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
-    this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.marks = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
+    this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.marks = []; this.halos = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
     this.props ??= new Props(this.textures);
     this.props.make('air', drawAir); frameAir(this.textures);
     const { map, props } = this, { dpr } = data, W = map.rows[0]!.length * TILE, H = map.rows.length * TILE, blankKey = `${data.zone.id}-blank`;
@@ -279,6 +281,7 @@ export class ZoneScene extends Phaser.Scene {
     this.targets = new Set(pins.map((p) => p.id));
     if (!this.ready) return;
     for (const m of this.marks) m.text.destroy();
+    this.ring();
     const seen = new Set<string>();
     this.marks = pins.flatMap((pin) => {
       const at = this.spotOf(pin.id), key = at?.join();
@@ -289,6 +292,21 @@ export class ZoneScene extends Phaser.Scene {
       if (!drawn || pin.kind !== 'main') parts.push(this.add.text(0, drawn ? -6 : 0, sign, { fontFamily: 'serif', fontSize: drawn ? '20px' : '26px', fontStyle: 'bold', color, stroke: '#fbf4dc', strokeThickness: drawn ? 3 : 5, resolution: this.d.dpr }).setOrigin(0.5, 1));
       return [{ pin, text: this.add.container(0, 0, parts).setDepth(95000) }];
     });
+  }
+  /** 人物與任務目標腳下的光環。房屋不畫；要靠自己找的線索也不畫，免得洩漏位置 */
+  private ring(): void {
+    for (const h of this.halos) h.halo.destroy();
+    this.halos = this.map.objects.flatMap((o) => {
+      const pin = this.pins.find((p) => p.id === o.id);
+      if (o.kind === 'building' || pin?.shy || this.underground(o) || (!pin && o.kind !== 'npc')) return [];
+      return [{ o, a: this.actors.find((e) => e.o === o), halo: new Halo(this, pin?.kind ?? 'folk', Math.max(pin ? 60 : 46, Math.min(120, (o.size?.[0] ?? 1) * TILE * 0.95)), this.d.still) }];
+    });
+  }
+  private glow(time: number): void {
+    for (const { o, a, halo } of this.halos) {
+      const [w, h] = o.size ?? [1, 1], x = a ? a.img.x : (o.at[0] + w / 2) * TILE, y = a ? a.img.y - 1 : (o.at[1] + h) * TILE - 5;
+      halo.update(x, y, (a ? a.img.depth : y) - 2, this.near?.id === o.id, a ? a.img.visible : true, time);
+    }
   }
   private spotOf(id: string): [number, number] | null {
     const top = (o: ZoneObject): [number, number] => [(o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, o.at[1] * TILE - 2];
@@ -480,7 +498,7 @@ export class ZoneScene extends Phaser.Scene {
       a.shade?.setPosition(a.img.x, a.img.y).setDepth(a.img.depth - 1).setVisible(a.img.visible).setAlpha(a.img.alpha);
       a.tag?.setPosition(a.img.x, a.img.y - (a.rise ?? 62) + (this.d.still ? 0 : Math.sin(time / 400) * 2));
     }
-    this.pin(time);
+    this.pin(time); this.glow(time);
     this.clues.hear(p.x, p.y, dt, held);
     this.sniff?.setPosition(party.dragon.x, party.dragon.y - (this.d.big > 1 ? 55 : 30));
     for (const c of this.covers) {
