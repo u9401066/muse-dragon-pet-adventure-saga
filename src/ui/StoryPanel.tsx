@@ -314,8 +314,8 @@ export function StoryPanel({ story, place, at, until, holds, told, onAt, onAnswe
     }
     case 'ending': return (
       <section className="sheet low ending"><p className="count">{story.quest || story.tale ? story.title : '寫回了這一頁'}</p><h2>{node.title}</h2>
-        {story.tale && <Remark of={story.tale.remark} />}
         {node.thought && <Thought of={node.thought} />}
+        {(story.tale?.remark ?? story.quest?.remark) && <Remark of={(story.tale?.remark ?? story.quest?.remark)!} />}
         {story.quest?.remembers && <p><b>想起來的人：{story.quest.remembers.name}</b><br />{story.quest.remembers.note}</p>}
         <button type="button" className="go" onClick={() => onEnding(node.endingId)}>{story.quest || story.tale ? '記進手札' : `看看${place}`}</button></section>
     );

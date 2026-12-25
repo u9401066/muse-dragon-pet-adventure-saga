@@ -2955,6 +2955,39 @@
 - 立繪：neutral、smile、gentle
 - 外觀：`a calm 61-year-old medieval lighthouse keeper, woman, thin face with high cheekbones and fine wrinkles around pale grey eyes, grey-white hair in a loose bun, faded blue-grey rough linen dress, dark wool vest, oil-stained canvas apron, soft cloth shoes, small oil can and a polishing cloth in her hands, quiet dry humour, storybook style`
 
+### 諾亞 `noah`
+
+石磨鎮放學路隊的隊尾守衛，媽媽在磨坊裝麵粉（`q3-home-three-times`）。六歲，男，1.12 公尺。
+
+- 臉與髮：小小的圓臉，額頭很高，淺褐色短髮睡得翹起來一撮；鼻尖常常紅紅的
+- 衣著：墨綠色厚外套，袖子長了一截，捲兩圈；手套用一條繩子掛在脖子上，不會再掉
+- 隨身物：一小塊補鞋的皮；在家才戴的湯鍋（當頭盔）
+- 姿態與脾氣：站得很直，看後面的時候從左看到右；話少，記得每一件小事
+- 立繪：neutral、surprised、smile
+- 外觀：`a serious little medieval boy of six, small round face, high forehead, light brown short hair with one tuft sticking up, pink nose tip, thick dark green coat with sleeves rolled up twice, mittens on a string around his neck, standing very straight like a tiny guard`
+
+### 桃樂 `dolly`
+
+三燈港賣繩子的人，全港都說她綁得最緊（`q3-loose-ropes`）。五十四歲，女，1.62 公尺。
+
+- 臉與髮：長臉，眼睛下面有睡不夠的黑影，紅褐色頭髮夾著白髮，隨便盤起來，插著一根忘了拿下來的稻草
+- 衣著：灰藍色長裙，口袋很多的皮圍裙，袖子捲到手肘
+- 隨身物：一捆新繩子，每一條的尾巴都纏著三圈黃蠟線；一團黃蠟
+- 姿態與脾氣：手指有繭，沾著蠟；一緊張就捏圍裙；常常打呵欠
+- 立繪：neutral、weary、sad、smile
+- 外觀：`a tired but kind medieval rope seller of fifty-four, long face with dark circles under her eyes, reddish brown hair streaked with white in a loose bun with a forgotten straw stuck in it, grey-blue long dress, leather apron with many pockets, calloused fingers with yellow wax, a coil of new rope whose ends are wrapped in yellow waxed thread`
+
+### 提歐 `theo`
+
+到處走、到處吹笛子的人，躲在大木桶裡出場（`q3-cough-song`）。三十二歲，男，1.74 公尺。
+
+- 臉與髮：瘦長臉，招風耳，下巴有一點鬍碴，黑色捲髮亂亂的，常黏著一片葉子
+- 衣著：褪色的橘紅色短斗篷，很長的格子圍巾，磨薄的旅行靴
+- 隨身物：一枝木笛；一本小本子；（出場時）只露出兩隻腳的大木桶
+- 姿態與脾氣：吹笛子的時候閉著眼睛；別人一看他，他就想躲起來
+- 立繪：neutral、surprised、sad、smile
+- 外觀：`a shy medieval travelling flute player of thirty-two, thin long face, sticking-out ears, light stubble, messy black curls with a leaf stuck in them, faded orange-red short cloak, very long checked scarf, worn travelling boots, a wooden flute and a small notebook`
+
 ## 9. 第七批：風鈴哨塔與東境哨站（三年級暑假，10 人）
 
 劇本：`ch-g3-eleventh-chime`、`m3-walking-griffin` 與兩張地圖 `chime-watch`、`east-post`。綁布條的女人 `ribbon-woman` 在第 6 節。

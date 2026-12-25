@@ -47,6 +47,8 @@
   {"id": "tr-old-hume", "from": "stage:2", "kind": "npc", "sprite": "man", "name": "休姆", "at": [7, 8], "size": [1, 1], "talk": ["「我本來只是要買一袋麵粉。」他說，「結果他們叫我坐下來，我喝了兩碗湯，下了一盤棋，天就黑了。」"], "art": null},
   {"id": "tr-mill-flags", "from": "stage:3", "kind": "prop", "sprite": "detail-air-rack", "name": "磨坊的彩旗", "at": [2, 12], "size": [2, 1], "on": "mill", "talk": ["孩子把小旗子掛在水車旁邊。水車一轉，就帶起一陣風，整排旗子一起飄。"], "art": "bunting：一條繩子拉著七、八面三角小布旗，緋紅、深藍、舊金相間，微微飄動（2×1 格）"},
   {"id": "tr-new-family", "from": "stage:3", "kind": "npc", "sprite": "woman", "name": "席妲", "at": [4, 7], "size": [1, 1], "talk": ["「我們走了四天才到這裡。」她指著空屋，「門口的牌子說，推門就可以進去，不用敲。我還是敲了一下，怕打擾到別人。」"], "art": null},
-  {"id": "tr-ox-line", "from": "stage:3", "kind": "prop", "sprite": "stone", "name": "不會動的比賽", "at": [4, 16], "size": [1, 1], "talk": ["孩子們在比賽誰最會不動。地上排著六顆石頭，一個人一顆，誰先動，誰的石頭就要往後退一步。", "排在最前面的那一顆是石牛的。牠本來就是石頭，當然每次都贏。"], "art": null}
+  {"id": "tr-ox-line", "from": "stage:3", "kind": "prop", "sprite": "stone", "name": "不會動的比賽", "at": [4, 16], "size": [1, 1], "talk": ["孩子們在比賽誰最會不動。地上排著六顆石頭，一個人一顆，誰先動，誰的石頭就要往後退一步。", "排在最前面的那一顆是石牛的。牠本來就是石頭，當然每次都贏。"], "art": null},
+  {"id": "tr-smoke-stool", "from": "done:q3-home-three-times", "ending": "watch-the-smoke", "kind": "prop", "sprite": "detail-door-bench", "name": "看煙的凳子", "at": [2, 6], "size": [1, 1], "room": "schoolroom", "talk": ["凳子靠著窗戶。窗戶上有一個圓圓的印子，是鼻子壓出來的。", "窗框上用炭筆畫著一排彎彎的蟲，一天一條。最後一條特別肥。"], "art": "smoke-stool：靠窗的小凳子，窗框上畫著一排彎彎的煙（1×1 格）"},
+  {"id": "tr-whose-turn", "from": "done:q3-home-three-times", "ending": "take-turns", "kind": "prop", "sprite": "detail-notice", "name": "今天輪到誰家", "at": [2, 4], "size": [1, 1], "on": "school", "talk": ["木牌上掛著五片小木片，一片畫一頂帽子，一片畫兩條辮子。今天掛在最前面的那一片，畫著一個湯鍋。"], "art": "whose-turn：門邊的木牌，掛著五片小木片，最前面一片畫著湯鍋（1×1 格）"}
  ]
 }

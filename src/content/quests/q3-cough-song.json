@@ -1,0 +1,760 @@
+{
+  "questId": "q3-cough-song",
+  "title": "全村一起咳嗽的歌",
+  "curriculum": [
+    "藝 音 E-II-1",
+    "國 Ba-II-2",
+    "綜 Ad-II-1",
+    "社 Da-II-2"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "status": "published",
+  "remark": {"title": "會唱歌的垃圾車", "text": "在臺灣，垃圾車會一邊開一邊放音樂，最常聽到的是〈少女的祈禱〉和〈給愛麗絲〉。大家一聽見，就提著垃圾走到路邊等車。這兩首本來都是鋼琴曲，有些外國人聽到，還以為是賣冰淇淋的車來了呢。", "sources": ["https://taiwaninsight.org/from-musical-garbage-trucks-to-garbage-consciousness-in-taiwan-2/"]},
+  "zone": "crossroads-inn",
+  "giver": "提歐",
+  "note": "吹笛人一吹那首歌，全村的人就提著桶子衝出來。他們都會唱，唱到一半，還會一起咳兩聲。",
+  "needs": [
+    "done:q3-duck-strike"
+  ],
+  "cast": {
+    "theo": "提歐",
+    "innkeeper": "佩拉",
+    "smith": "羅文"
+  },
+  "beats": [
+    {
+      "object": "cough-barrel",
+      "at": "a01",
+      "until": "b01",
+      "objective": "旅店門口有一個大木桶，自己在走路。跟上去看看"
+    },
+    {
+      "object": "pella",
+      "at": "b01",
+      "until": "c01",
+      "objective": "佩拉在旅店裡，一邊洗桶子一邊唱那首歌。進去問她是跟誰學的"
+    },
+    {
+      "object": "rowan",
+      "at": "c01",
+      "until": "d01",
+      "objective": "佩拉說，歌是跟鐵匠羅文學的。去蹄鐵鋪旁邊找他"
+    },
+    {
+      "object": "cough-cart",
+      "at": "d01",
+      "until": "e01",
+      "objective": "推車的老爺爺停在水井邊，車上坐著一隻小豬。去問他歌是哪裡來的"
+    },
+    {
+      "object": "window-bench",
+      "at": "e01",
+      "objective": "第二天中午，大家在窗下的木欄杆旁邊等提歐。過去看看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "cough-barrel",
+      "kind": "clue",
+      "sprite": "barrel",
+      "name": "會走路的木桶",
+      "at": [
+        9,
+        7
+      ],
+      "when": "before",
+      "talk": [
+        "一個大木桶，底下露出兩隻腳。你一看它，它就不走了。"
+      ]
+    },
+    {
+      "id": "cough-cart",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "三個桶子的推車",
+      "at": [
+        10,
+        8
+      ],
+      "when": "before",
+      "talk": [
+        "第一桶畫著菜葉，第二桶畫著爐灰，第三桶畫著一塊破布。小豬坐在中間，一臉很忙的樣子。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "window-bench",
+      "talk": [
+        "欄杆上掛著一塊白布，請推車的老爺爺來。底下排著五個桶子，傍晚還沒有到，大家就先拿出來排了。"
+      ]
+    },
+    {
+      "object": "rowan",
+      "talk": [
+        "那、那首歌，我現在一邊打鐵一邊唱。灰馬聽到一半，會、會噴兩下鼻子。",
+        "今天只、只有馬蹄鐵。可是有歌。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "傍晚，岔路旅店門口有一個大木桶，自己在走路。木桶底下長出兩隻腳，踮著腳尖，走三步，停一下，再走三步。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那個木桶有腳！它要去哪裡？",
+      "en": "Look! The barrel has feet!",
+      "listen": "feet",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "theo",
+      "text": "噓！不要看我。我是木桶。",
+      "en": "Shh! I am a barrel.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "幼龍伸出爪子，在木桶上敲了兩下，叩叩。蓋子打開一條縫，露出兩隻眼睛和一枝笛子。他叫提歐，是到處走、到處吹笛子的人。他已經在桶子裡躲了一整天。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "theo",
+      "text": "你們幫我看一看，提桶子的人都走了嗎？",
+      "en": "Can you see them? The people with buckets?",
+      "listen": "people",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "提歐說，昨天傍晚，他坐在旅店的窗戶底下吹笛子。吹了五首，沒有人理他。吹到第六首，全部的門一起打開，好多人提著桶子衝出來，把他圍在中間，瞪著他看。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我知道了！你吹得太難聽，他們要拿桶子裡的東西丟你！",
+      "en": "I know! Your song is very bad!",
+      "listen": "bad",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "theo",
+      "text": "我也是這樣想。第六首，是我自己編的歌。",
+      "en": "I think so, too. I made that song.",
+      "listen": "made",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "可是，他們真的丟你了嗎？",
+      "en": "Did they hit you?",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "提歐搖搖頭。那些人一直踮著腳，往他背後的大路上看。看了好久，什麼也沒有看到，就提著桶子，氣呼呼地走回家了。有一位老奶奶還跑掉了一隻鞋。",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "話還沒有說完，遠遠的大路上，傳來一陣笛聲。提歐的眼睛瞪得好大。那就是他的第六首歌！「快躲好！」他把蓋子一蓋，木桶咚一聲坐在地上，不動了。",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "全部的門又一起打開了。大家提著桶子跑出來，一邊跑，一邊跟著唱。唱到一半，所有的人都停下來，一起「咳、咳」兩聲，再接著唱下去。佩拉唱得最大聲，也咳得最大聲。",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "全部的人都感冒了嗎？",
+      "en": "Are they all sick?",
+      "listen": "sick",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "一個老爺爺推著車，慢慢走過來。車上有三個大桶子，還坐著一隻小豬。老爺爺一邊推車，一邊吹著脖子上掛的短笛。大家在車子後面排成一排，沒有人插隊。",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "菜葉和果皮倒進第一桶，爐灰倒進第二桶，破布放進第三桶。桶子空了，大家都很高興，說說笑笑地走回家。老爺爺推著車走遠了，風裡還聽得見他的笛聲。",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "choice",
+      "prompt": "現在你知道，昨天大家為什麼要瞪著提歐了嗎？",
+      "options": [
+        {
+          "text": "他們嫌他吹得不好聽",
+          "next": "a17a"
+        },
+        {
+          "text": "他們以為收東西的車來了",
+          "next": "a17b"
+        },
+        {
+          "text": "他們想買他的笛子",
+          "next": "a17c"
+        }
+      ]
+    },
+    "a17a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你看，剛才同一首歌，大家唱得好開心。他們昨天是在找那輛車。",
+      "en": "No. They like it! They wait for the car.",
+      "next": "a18"
+    },
+    "a17b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "對，他們聽見這首歌，就提著桶子出來。結果沒有車，只有一個提歐。",
+      "en": "Yes. No cart, only Theo!",
+      "listen": "only",
+      "next": "a18"
+    },
+    "a17c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "可是他們手上提的是菜葉，不是錢。他們昨天是在找那輛車。",
+      "en": "No. They wait for the cart.",
+      "listen": "wait",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "木桶的蓋子慢慢打開。提歐站起來，脖子上圍著一條好長的圍巾，頭上還黏著一片葉子。「原來不是要丟我！」他鬆了一口氣，笑了。笑到一半，他忽然不笑了。",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "line",
+      "speaker": "theo",
+      "text": "等一下。那首歌是我編的，我從來沒有教過別人。他們怎麼會唱？",
+      "en": "Wait. It is my song! How do they know it?",
+      "listen": "my",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "旅店裡，佩拉一邊洗桶子，一邊唱那首歌。唱到一半，咳、咳。她明明沒有感冒。提歐走到她面前，挺起胸膛。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "theo",
+      "text": "妳唱的那一首，是我的歌！",
+      "en": "That is my song!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "你的？這是收菜葉的歌！三歲的小孩都會！是你偷學我們的吧！",
+      "en": "Yours? No! We sing it every day!",
+      "listen": "every",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "提歐把笛子拿起來，從頭吹了一遍。佩拉歪著頭聽，手上的桶子滴滴答答一直滴水。吹完了，她把手插在腰上。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "你看，你連吹都吹錯！中間的「咳、咳」呢？",
+      "en": "You are wrong! No cough!",
+      "listen": "wrong",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "theo",
+      "text": "我的歌裡面沒有「咳、咳」！",
+      "en": "My song has no cough!",
+      "listen": "has",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "沒有「咳、咳」，就不是這首歌！",
+      "en": "Then it is not this song!",
+      "listen": "this",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "兩個人的鼻子都快碰在一起了。提歐說，一定是有人躲在窗戶底下，把他的歌偷走了。佩拉說，一定是他聽了大家的歌，還少學了一段。幼龍看看左邊，又看看右邊。",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "提歐，你再想想看，這首歌，你真的沒有給別人聽過嗎？",
+      "en": "Who heard this song? Think again.",
+      "listen": "again",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "提歐從背包裡拿出一本小本子，每到一個地方，他就寫幾句話。他翻了一遍，搖搖頭，把本子遞給你：「你看，沒有。一次也沒有人聽過。」",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "提歐的小本子",
+      "text": "【秋天，石磨鎮】\n吹了四首。有一個人給我一顆蘋果。後來我才知道，他只是沒拿好，掉下來的。\n我編了一首新歌，還不敢吹。\n\n【冬天，三燈港】\n吹了六首。風太大，聽的人只有一隻貓。\n新歌還是沒有吹。我怕貓會走掉。\n\n【冬天，開往岔路旅店的馬車上】\n我感冒了，圍巾包到鼻子，一直咳嗽，笛子也吹不了。\n車上有一個寶寶，哭了好久。她奶奶一直跟大家說對不起。沒有人睡得著。\n我就小聲地哼新歌給寶寶聽。哼到一半，忍不住咳兩聲，咳完再接下去。哼完一遍，又哼一遍。\n天亮的時候，我抬頭看，全車的人都睡著了。寶寶睡著了，奶奶的眼睛也閉著。\n沒有一個人在聽。\n\n【春天，長明城】\n感冒好了。吹了七首。有人問我，會不會吹別的。\n\n【春天，岔路旅店】\n今天吹最後一次。我把新歌也吹了。\n明天，我就把笛子賣掉，回家幫哥哥種蘿蔔。",
+      "glossary": [
+        {
+          "word": "哼",
+          "meaning": "閉著嘴巴，輕輕地唱"
+        },
+        {
+          "word": "忍不住",
+          "meaning": "很想停，可是停不下來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-cough-song-p01-1",
+          "level": "retrieve",
+          "prompt": "提歐第一次把新歌唱出來，是在什麼地方？",
+          "choices": [
+            "三燈港的碼頭旁邊",
+            "長明城熱鬧的街上",
+            "開往旅店的馬車上",
+            "石磨鎮的蘋果樹下"
+          ],
+          "answer": 2,
+          "explanation": "在馬車上，他寫著：「我就小聲地哼新歌給寶寶聽。」在石磨鎮和三燈港，他都還不敢吹。"
+        },
+        {
+          "id": "q3-cough-song-p01-2",
+          "level": "infer",
+          "prompt": "提歐寫：「我怕貓會走掉。」從這句話，可以看出他怎麼想？",
+          "choices": [
+            "他覺得自己的新歌不好聽",
+            "他覺得貓比人更會聽歌唱歌",
+            "他很想把那隻貓一起帶走",
+            "他怕貓會去偷吃別人的魚"
+          ],
+          "answer": 0,
+          "explanation": "他連只有一隻貓在聽的時候，都不敢吹新歌，怕貓聽了走掉。可見他覺得自己的新歌不夠好。"
+        },
+        {
+          "id": "q3-cough-song-p01-3",
+          "level": "infer",
+          "prompt": "馬車上，寶寶本來哭了好久。後來全車的人為什麼都睡著了？",
+          "choices": [
+            "馬車終於停下來了",
+            "大家聽膩了提歐的歌",
+            "寶寶的奶奶叫大家快睡",
+            "寶寶聽了歌，不哭了"
+          ],
+          "answer": 3,
+          "explanation": "寶寶一直哭的時候，「沒有人睡得著」。提歐哼歌以後，寶寶睡著了，大家才能睡。"
+        }
+      ],
+      "next": "b11"
+    },
+    "b11": {
+      "type": "choice",
+      "prompt": "全村的人唱到一半，都會「咳、咳」兩聲。這首歌，最可能是什麼時候被學走的？",
+      "options": [
+        {
+          "text": "在三燈港，吹給貓聽的時候",
+          "next": "b12a"
+        },
+        {
+          "text": "在馬車上，感冒的那一個晚上",
+          "next": "b12b"
+        },
+        {
+          "text": "昨天，在窗戶底下的時候",
+          "next": "b12c"
+        }
+      ]
+    },
+    "b12a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "在三燈港，他沒有吹新歌。你找找看，哪一天他唱歌唱到一半會咳嗽？",
+      "en": "No. Find the day he was sick.",
+      "listen": "day",
+      "next": "b13"
+    },
+    "b12b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "對耶！只有那一天有咳嗽！他們連咳嗽也一起學走了！",
+      "en": "Yes! They learned the cough, too!",
+      "listen": "learned",
+      "next": "b13"
+    },
+    "b12c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "昨天他的感冒早就好了。你找找看，哪一天他唱歌唱到一半會咳嗽？",
+      "en": "No. He was not sick yesterday.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "theo",
+      "text": "可是那天晚上，全車的人都睡著了，沒有人在聽啊！",
+      "en": "But they were all sleeping!",
+      "listen": "sleeping",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "我是跟羅文學的！他在蹄鐵鋪唱得好大聲！你們去問他！",
+      "en": "Ask Rowan! I learned it from him.",
+      "listen": "ask",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "鐵匠羅文正在幫灰馬修蹄鐵。他平常說話，常常會卡住，要等一下才說得出來。可是你們還沒走近，就聽見他一邊敲一邊唱，一句接著一句，一個字也沒有卡住。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "smith",
+      "text": "唱、唱歌的時候，不會卡住。我也是今年春天，才、才知道的。",
+      "en": "I can sing it. It is easy for me.",
+      "listen": "easy",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "提歐本來想說「那是我的歌」，話到了嘴邊，又吞回去了。他站在旁邊，聽羅文從頭唱到尾。唱到一半，咳、咳。灰馬也跟著噴了兩下鼻子。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "theo",
+      "text": "這首歌……是誰教你的？",
+      "en": "Who taught you this song?",
+      "listen": "who",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "smith",
+      "text": "推、推車的老爺爺。他的喉嚨壞了，不能喊，就、就用吹的。",
+      "en": "The old man with the cart.",
+      "listen": "cart",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "羅文拿鐵鎚指一指大路。老爺爺剛從另一頭繞回來，正停在水井邊，讓小豬喝水。小豬喝完，提歐吹了兩個音試試看。小豬馬上抬起頭：「吼、吼！」",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "老爺爺住在坡上，家裡養豬。他看見笛子，笑了，張開嘴巴要說話，可是只有一點點氣跑出來，沙沙的，聽不清楚。他就從口袋裡掏出一疊寫滿字的條子，遞給你。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "老爺爺的條子",
+      "text": "問我歌是哪裡來的嗎？問的人太多，我就寫下來了。\n\n我推車收菜葉，收了二十年。以前沒有歌，我用喊的：「收——菜——葉——」喊了二十年，喉嚨喊壞了。\n\n去年冬天，我改成搖鈴。大家以為羊來了，沒有人出來。\n我又改成敲鍋子。大家以為要吃飯了，全部跑進屋子裡。\n\n那時候，我的小孫女剛滿一歲，每天晚上都哭。有一天，她奶奶帶她坐馬車回來。從那天起，奶奶只要哼一首歌，她就不哭了。\n\n我問，這是什麼歌？\n\n奶奶說，她也不知道。車上有個人，圍巾包到鼻子，哼了一整晚。她沒有睡著。她閉著眼睛，一句一句在背。背到天亮，全都會了，連中間咳兩聲也背起來了。寶寶最喜歡那兩聲，每次聽到都會笑。\n\n我就把這首歌，改用笛子吹。\n\n第一天，有三家開門。第二天，七家。現在，隔壁村的老奶奶聽見第一句，就開始穿鞋。唱到咳嗽的地方，她剛好走到門口。\n\n我們一直想跟那個人說謝謝。可是他圍巾包得太高，沒有人看見他的臉。",
+      "glossary": [
+        {
+          "word": "孫女",
+          "meaning": "兒子或女兒生的女孩"
+        },
+        {
+          "word": "背",
+          "meaning": "記在心裡，不用看也會"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-cough-song-p02-1",
+          "level": "retrieve",
+          "prompt": "老爺爺敲鍋子的時候，為什麼沒有人拿菜葉出來？",
+          "choices": [
+            "大家以為有羊跑進村子裡來了",
+            "大家以為要吃飯了，跑進屋裡",
+            "大家嫌敲鍋子的聲音實在太吵了",
+            "大家都還在睡覺，沒有人聽見"
+          ],
+          "answer": 1,
+          "explanation": "他寫著：「我又改成敲鍋子。大家以為要吃飯了，全部跑進屋子裡。」以為羊來了，是搖鈴的時候。"
+        },
+        {
+          "id": "q3-cough-song-p02-2",
+          "level": "infer",
+          "prompt": "這首歌裡，為什麼會有兩聲咳嗽？",
+          "choices": [
+            "奶奶把那個人的咳嗽也背起來了",
+            "老爺爺喉嚨壞了，忍不住要咳嗽",
+            "寶寶那天晚上感冒，一直在咳嗽",
+            "小豬喝水嗆到，大家學牠咳嗽"
+          ],
+          "answer": 0,
+          "explanation": "奶奶背歌的時候，「連中間咳兩聲也背起來了」。哼歌的人咳了兩聲，她以為歌就是這樣。"
+        },
+        {
+          "id": "q3-cough-song-p02-3",
+          "level": "infer",
+          "prompt": "老奶奶「唱到咳嗽的地方，剛好走到門口」。這首歌幫了她什麼忙？",
+          "choices": [
+            "讓她的腳走得比別人快",
+            "讓她知道車子還有多遠",
+            "讓她記得要多喝熱水",
+            "讓她不用再倒菜葉"
+          ],
+          "answer": 1,
+          "explanation": "她聽見第一句就穿鞋，聽到中間就走到門口。照著歌走，不會太早，也不會來不及。"
+        }
+      ],
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你念完了，沒有人說話。提歐慢慢地把脖子上的圍巾拉高，一直拉到鼻子上面，只露出兩隻眼睛，看著老爺爺。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "老爺爺也看著他。看了一會兒，老爺爺的嘴巴張開了，手上的短笛掉到地上，滾到小豬的腳邊。",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她奶奶沒有睡著！她一直在聽你的歌！",
+      "en": "She was not asleep! She heard you!",
+      "listen": "heard",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "order",
+      "prompt": "這首歌走了好遠，才走進全村人的嘴巴裡。從最早的開始，把它走過的路排好。",
+      "items": [
+        "提歐編了一首新歌，不敢吹給別人聽",
+        "他感冒了，在馬車上一邊咳一邊哼",
+        "奶奶閉著眼睛，連咳嗽一起背起來",
+        "老爺爺的喉嚨壞了，把歌改用笛子吹",
+        "大家一聽見歌，就提著桶子跑出來"
+      ],
+      "hint": "先找歌是誰編的，再找他哼給誰聽。",
+      "explanation": "提歐先編了歌。他感冒那天哼給寶寶聽，奶奶就背起來了。老爺爺跟奶奶學，改用笛子吹。最後，大家才跟著老爺爺唱。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "幼龍以為提歐會很高興。可是提歐的臉越來越紅。他走回旅店門口，爬進大木桶裡，把蓋子蓋上了。",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "theo",
+      "text": "我一直想，有一天，要在長明城最大的廣場上吹這首歌。結果，它在收菜葉。",
+      "en": "I want to play in the big city. Not for old leaves!",
+      "listen": "city",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "廣場上的人聽一次就走了。這裡的人每天都唱耶。",
+      "en": "They sing it every day here.",
+      "listen": "sing",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "木桶裡沒有聲音。這時候，有個小小的人搖搖晃晃走過來，剛學會走路，手上抓著一片菜葉。是老爺爺的小孫女。她用菜葉拍拍木桶。",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "「咳、咳。」她說。木桶裡安靜了一下，傳出兩聲：「咳、咳。」小孫女咯咯咯地笑，笑得坐到地上。她再說一次：「咳、咳。」木桶又回答她：「咳、咳。」",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "蓋子慢慢打開了。提歐從桶子裡看著她，看了好久。上一次見面，她還包在毯子裡，哭得臉都皺在一起。",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "theo",
+      "text": "妳長大了耶。那天晚上，原來有妳，還有妳奶奶在聽。",
+      "en": "You are big now! You and Grandma heard me.",
+      "listen": "big",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "第二天中午，佩拉提著桶子來找提歐。她說，既然歌是他編的，就要由他來決定。大家都圍過來聽。羅文站在最後面，手上也提著一桶爐灰。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "那兩聲「咳、咳」，到底要不要留？你說！我們照你的唱！",
+      "en": "Do we keep the cough? You tell us!",
+      "listen": "keep",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "提歐抓抓頭。沒有咳嗽的，是他本來編的歌。有咳嗽的，是大家唱了一個春天的歌。他看看你：「如果是你，你會怎麼選？」",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "choice",
+      "prompt": "收菜葉的歌，要怎麼唱才好？",
+      "options": [
+        {
+          "text": "留著兩聲咳嗽，寫進歌裡",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "cough-kept"
+            }
+          ]
+        },
+        {
+          "text": "教大家唱本來沒有咳嗽的歌",
+          "next": "g01"
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "text": "提歐拿出小本子，把整首歌寫下來。寫到一半，他畫了一張張開的嘴巴，旁邊寫：「這裡，大家一起咳兩聲。」佩拉說，那要咳得整齊一點，馬上叫全店的客人練習。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "narration",
+      "text": "有個路過的商人走進大廳，剛好聽見二十個人一起「咳、咳」。他嚇得退出門外，過了一會兒，又從門縫塞進來一罐蜂蜜，上面寫著：「給各位，請多喝熱水。」",
+      "next": "h01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "提歐吹一句，大家學一句。本來的歌沒有咳嗽，那個地方是安安靜靜的，要數兩拍。大家練習了一整個下午，佩拉忍得臉都紅了，終於忍住沒有咳。",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "text": "「很好，再來一次！」提歐說。大家唱到那個地方，一起閉上嘴巴，數一、二。就在最安靜的時候，小豬抬起頭：「吼、吼。」全部的人都笑到唱不下去了。",
+      "next": "h01"
+    },
+    "h01": {
+      "type": "narration",
+      "text": "太陽下山了，推車的聲音從大路上傳過來。今天，老爺爺的短笛掛在脖子上，沒有吹。他對提歐點點頭，把手往前一伸，請他走在車子前面。",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "narration",
+      "text": "提歐深深吸一口氣，吹了第一句。啪，啪，啪，全部的門一起打開。大家提著桶子跑出來，跟著他唱。這一次，沒有人往他背後看，大家都看著他。",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "narration",
+      "text": "整條路上都是歌聲。羅文唱得好大聲，一個字也沒有卡住。那位老奶奶兩隻鞋都穿得好好的，剛好走到門口。小孫女坐在車上，跟小豬擠在一起，用菜葉打拍子。",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "narration",
+      "text": "吹完了，沒有人拍手，因為大家手上都提著桶子。佩拉把菜葉倒進第一桶，大聲說：「好聽！害我把明天要煮的菜都倒進去了！」",
+      "next": "h05"
+    },
+    "h05": {
+      "type": "narration",
+      "text": "老爺爺走到提歐面前，張開嘴巴。只有一點點氣，沙沙的，很小聲，可是提歐聽見了。他說的是：「謝謝。」",
+      "next": "h06"
+    },
+    "h06": {
+      "type": "branch",
+      "if": {
+        "flag": "cough-kept"
+      },
+      "then": "i01",
+      "else": "j01"
+    },
+    "i01": {
+      "type": "line",
+      "speaker": "theo",
+      "text": "笛子不賣了。我還要去好多地方，明天就去一個沒去過的村子。",
+      "en": "I keep my flute! I will play in every town.",
+      "listen": "flute",
+      "next": "i02"
+    },
+    "i02": {
+      "type": "narration",
+      "text": "提歐走了以後，佩拉收到一張條子，是從很遠的村子寄來的。上面只有一句話：「我吹到一半，停下來等。後面真的有一個小孩，咳了兩聲。」",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "cough-together",
+      "title": "這裡，大家一起咳",
+      "thought": {
+        "saw": "提歐一吹新歌，全村的人就提著桶子衝出來，瞪著他看。",
+        "guessed": "幼龍猜，是歌太難聽，大家要拿東西丟他。",
+        "but": "可是大家都會唱那首歌，還會在同一個地方咳兩聲。",
+        "so": "那是他感冒那天哼的。有個奶奶沒睡著，連咳嗽也背起來了。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 22
+        }
+      ]
+    },
+    "j01": {
+      "type": "line",
+      "speaker": "theo",
+      "text": "笛子不賣了。我還要去好多地方，這首歌，我每一站都要吹。",
+      "en": "I keep my flute! I will play in every town.",
+      "listen": "flute",
+      "next": "j02"
+    },
+    "j02": {
+      "type": "narration",
+      "text": "提歐走了以後，大家都唱沒有咳嗽的歌，只有小孫女不肯改。每天傍晚，唱到最安靜的那兩拍，她就坐在推車上，大聲說：「咳、咳！」小豬也跟著：「吼、吼！」",
+      "next": "end-b"
+    },
+    "end-b": {
+      "type": "ending",
+      "endingId": "two-quiet-beats",
+      "title": "最安靜的兩拍",
+      "thought": {
+        "saw": "提歐一吹新歌，全村的人就提著桶子衝出來，瞪著他看。",
+        "guessed": "幼龍猜，是歌太難聽，大家要拿東西丟他。",
+        "but": "可是大家都會唱那首歌，還會在同一個地方咳兩聲。",
+        "so": "那是他感冒那天哼的。有個奶奶沒睡著，連咳嗽也背起來了。"
+      },
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 22
+        }
+      ]
+    }
+  }
+}

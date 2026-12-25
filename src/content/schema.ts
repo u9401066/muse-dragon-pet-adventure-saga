@@ -532,6 +532,9 @@ export type ZoneObject = Zone['objects'][number] & { /** 遊戲中才加上：�
 // ── 託付：支線（docs/story-format.md）──────────────────────────
 
 /** 一條一檔 JSON（src/content/quests/<questId>.json）；劇本節點與主線相同 */
+/** 手札小註：用現在的話說出這個故事在臺灣的真實原型。sources 給審稿看，不顯示給孩子 */
+export const remarkSchema = z.object({ title: z.string().min(1).max(16), text: z.string().min(60).max(420), sources: z.array(z.string().url()).min(1) });
+
 export const questSchema = z
   .object({
     /** q＝支線；m＝主線第二幕以後，同一個地點的故事接著往下走 */
@@ -542,6 +545,8 @@ export const questSchema = z
     curriculum: curriculumSchema.min(1),
     /** main 主線、greywater 灰渡的人、daily 尋常日子、companion 夥伴與龍 */
     thread: z.enum(['main', 'greywater', 'daily', 'companion']),
+    /** 臺灣原型的故事才有 */
+    remark: remarkSchema.optional(),
     /** 主線的第幾幕；第一幕寫在 story/ */
     act: z.number().int().min(2).max(6).optional(),
     status: z.enum(['draft', 'published']),
@@ -663,8 +668,7 @@ export const roadTaleSchema = z
     cast: castSchema,
     startNode: z.string().min(1),
     nodes: z.record(z.string(), storyNodeSchema),
-    /** 手札小註：用現在的話說出這個故事在臺灣的真實原型。sources 給審稿看，不顯示給孩子 */
-    remark: z.object({ title: z.string().min(1).max(16), text: z.string().min(60).max(420), sources: z.array(z.string().url()).min(1) }),
+    remark: remarkSchema,
   })
   .superRefine((t, ctx) => {
     checkNodes(t, ctx);

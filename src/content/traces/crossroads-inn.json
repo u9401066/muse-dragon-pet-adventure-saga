@@ -47,6 +47,8 @@
   {"id": "tr-apple-stall", "from": "stage:2", "kind": "prop", "sprite": "stall", "name": "蘋果的攤子", "at": [14, 3], "size": [2, 1], "talk": ["兩籃蘋果，一籃給人吃，一籃給馬吃。給馬的那一籃比較紅，因為是潔米挑的。"], "art": "market-stall：單柱小布棚，下面一張矮桌擺著籃子，籃裡是蔬果或麵包（2×1 格）"},
   {"id": "tr-smithy-flags", "from": "stage:3", "kind": "prop", "sprite": "detail-air-rack", "name": "蹄鐵鋪的彩旗", "at": [3, 14], "size": [2, 1], "on": "smithy", "talk": ["羅文很害羞，不敢大聲叫客人。他就在旗子底下掛了一排小蹄鐵，風一吹叮叮噹噹，大家就知道這裡可以修馬蹄。"], "art": "bunting：一條繩子拉著七、八面三角小布旗，緋紅、深藍、舊金相間，微微飄動（2×1 格）"},
   {"id": "tr-way-teller", "from": "stage:3", "kind": "npc", "sprite": "boy", "name": "佩金", "at": [12, 12], "size": [1, 1], "talk": ["「你要去哪裡？每一條路我都背起來了！」他站得直直的，「你先說，我再指給你看。」"], "art": null},
-  {"id": "tr-road-lantern", "from": "stage:3", "kind": "prop", "sprite": "detail-hanging-lamp", "name": "大門口的提燈", "at": [4, 4], "size": [1, 1], "on": "inn", "talk": ["天還沒黑，哈洛就把提燈點亮了。燈光照到路口，晚到的人才看得見路標，也知道這裡還有人在等。"], "art": "hanging-lantern-iron：鐵框提燈掛在牆上伸出的鐵鉤上，裡面一截燭火（西式，不是紙燈籠）（1×1 格）"}
+  {"id": "tr-road-lantern", "from": "stage:3", "kind": "prop", "sprite": "detail-hanging-lamp", "name": "大門口的提燈", "at": [4, 4], "size": [1, 1], "on": "inn", "talk": ["天還沒黑，哈洛就把提燈點亮了。燈光照到路口，晚到的人才看得見路標，也知道這裡還有人在等。"], "art": "hanging-lantern-iron：鐵框提燈掛在牆上伸出的鐵鉤上，裡面一截燭火（西式，不是紙燈籠）（1×1 格）"},
+  {"id": "tr-cough-sheet", "from": "done:q3-cough-song", "ending": "cough-together", "kind": "prop", "sprite": "detail-song-sheet", "name": "有嘴巴的歌譜", "at": [8, 6], "size": [1, 1], "on": "well", "talk": ["歌譜釘在井邊。寫到一半，畫著一張張開的嘴巴：「這裡，大家一起咳兩聲。」", "底下有人用炭筆多畫了一個豬鼻子。"], "art": "cough-sheet：釘在井邊的歌譜，中間畫著一張張開的嘴巴和一個豬鼻子（1×1 格）"},
+  {"id": "tr-quiet-sheet", "from": "done:q3-cough-song", "ending": "two-quiet-beats", "kind": "prop", "sprite": "detail-song-sheet", "name": "空兩拍的歌譜", "at": [8, 6], "size": [1, 1], "on": "well", "talk": ["歌譜釘在井邊。寫到一半，空了兩格：「這裡，安靜，數一、二。」", "空格裡有兩個小小的手印，溼溼的，有菜葉的味道。"], "art": "quiet-sheet：釘在井邊的歌譜，中間空兩格，格子裡有兩個小手印（1×1 格）"}
  ]
 }
