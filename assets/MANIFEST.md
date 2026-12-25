@@ -2544,8 +2544,11 @@
 | `ref/opening/hatch.webp` | 開場四：剛破殼的幼龍 | 1002×642 WebP | 206922 | `ae50819993246c86c02d2df43c2d0ab00dfe7a3f0b5b6cb40490e2c8ca5b8442` | 由 `scenes/ch-g0-last-line--b03.webp` 裁切，暫用 |
 | `ref/opening/road.webp` | 開場五：城門外的路 | 1002×642 WebP | 275338 | `6812a28955c41f337223b351d83157acca51d515ea49d214c0b77f0156da6c23` | 由 `scenes/ch-g0-last-line--b13.webp` 裁切，暫用 |
 | `map/bld-watch-tower.webp` | 風鈴哨塔・哨塔 | 680×1078 WebP，透明背景 | 131142 | `22c41fcedcc54403d9b60930dc6d935e3a94c12eebad5b3aebeb241e1c6f29b1` | ImageGen 原創、ImageMagick 製版。中古寫實，正面微俯視、左上光、無地面陰影。圓石高牆與補丁旗，環掛十二只銅風鈴，左起第十一只纏褪色布條 |
+| `map/bld-watch-tower-free.webp` | 風鈴哨塔・解開布條 | 680×1078 WebP，透明背景 | 135268 | `b6c4b35f1ea51cd9801713b19d3e72f2aa812da62dd977334cda522cc02efe92` | 取自 `map/bld-watch-tower.webp`，ImageGen 局部重繪、ImageMagick 製版。第十一只鈴露出完整銅鈴和鈴舌，去除垂下的布條 |
+| `map/bld-watch-tower-soft.webp` | 風鈴哨塔・兩圈布 | 680×1078 WebP，透明背景 | 135498 | `8b6dbb66141c7102cd0265dd29815fe5f12e7040da1f958d3b846d30e26716ad` | 取自 `map/bld-watch-tower.webp`，ImageGen 局部重繪、ImageMagick 製版。第十一只鈴露出鐘身，在鈴舌上鬆鬆纏兩圈淺色布 |
 | `map/bld-wreck.webp` | 回頭礁・半截沉船 | 552×474 WebP，透明背景 | 55074 | `f9cb1ef9de4421845bb2efe41cb4b63f254a4d26b45e6d804e9453fede98b6a0` | ImageGen 原創、ImageMagick 製版。中古寫實，正面微俯視、左上光、無地面陰影。灰白舊木船頭與斷桅，船尾斷裂，藤壺和兩塊玄武岩礁夾住船身 |
 | `map/prop-tide-board.webp` | 回頭礁・潮汐牌 | 196×190 WebP，透明背景 | 10268 | `5dbe7237060dd817009e688c3081fd17a34afcd8654335a3c18cfbe333c6a428` | ImageGen 原創、ImageMagick 製版。中古寫實，正面微俯視、左上光、無地面陰影。木框石板與銅哨，刻劃粉筆線與潮水記號，不畫固定潮時 |
 | `map/prop-stop-boat.webp` | 回頭礁・停石號 | 484×144 WebP，透明背景 | 19264 | `66818456cfdda80f169faa0153186e4642c136109ea622bfee5d54737e60ba4a` | ImageGen 原創、ImageMagick 製版。中古寫實，正面微俯視、左上光、無地面陰影。倒扣的小船，木紋與磨損的藍綠漆邊，不嵌字 |
 | `map/bld-bridge-inn.webp` | 東橋遺址・亮著燈的客棧 | 608×786 WebP，透明背景 | 100608 | `277773da3c9f1554216c020df7e4494b96726d0a7bbe5e6fe239ca70f942dc6f` | ImageGen 原創、ImageMagick 製版。中古寫實，正面微俯視、左上光、無地面陰影。紅瓦木桁屋、門燈與暖窗，門楣並排三塊招牌，分別為冒煙大鍋、靴子及公雞 |
+| `map/bld-bridge-inn-turned.webp` | 東橋遺址・靴子招牌翻面 | 608×786 WebP，透明背景 | 105460 | `20fc27d925c1272b721717aff9a5a093920ed2a2433f58675ac551bc7999e588` | 取自 `map/bld-bridge-inn.webp`，ImageGen 局部重繪、ImageMagick 製版。只翻轉中間的靴子招牌，露出淡色木紋，保留黃銅框，刻字由遊戲排印 |
 | `map/prop-kneeling-pier.webp` | 東橋遺址・長著肩膀的橋墩 | 384×380 WebP，透明背景 | 35930 | `d356b2666f51d286fe4dbb3c1addb2db592a61952a00c8dfe66585d4734ee699` | ImageGen 原創、ImageMagick 製版。中古寫實，正面微俯視、左上光、無地面陰影。跪姿石巨人雙肩撐起斷橋，石縫長苔，身前一圈繩欄與木牌 |

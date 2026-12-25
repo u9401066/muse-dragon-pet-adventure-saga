@@ -124,4 +124,17 @@ export function echoes(z: Zone, p: Progress): Echo[] {
   return result;
 }
 
-export const remember = (z: Zone, p: Progress) => ({ ...z, traces: echoes(z,p) });
+// 只替換畫面上的外觀。任務完成清單無法區分同一幕的不同結局，直接讀取已存下的結局。
+function facades(z: Zone, p: Progress): Zone['objects'] {
+  if (z.id !== 'chime-watch' && z.id !== 'east-bridge') return z.objects;
+  const bell = p.story['m3-eleventh-ring']?.ending;
+  const sign = p.story['q5-three-inn-signs']?.ending;
+  const variant = z.id === 'chime-watch'
+    ? bell === 'ribbon-loosened' ? 'soft' : bell === 'ribbon-cut' || bell === 'ribbon-untied' ? 'free' : null
+    : sign === 'sign-turned-over' ? 'turned' : null;
+  if (!variant) return z.objects;
+  const id = z.id === 'chime-watch' ? 'watch-tower' : 'bridge-inn';
+  return z.objects.map(o => o.id === id ? { ...o, sprite: `detail-${id}-${variant}` } : o);
+}
+
+export const remember = (z: Zone, p: Progress) => ({ ...z, objects: facades(z,p), traces: echoes(z,p) });
