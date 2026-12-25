@@ -1,5 +1,6 @@
 /** 開戰前換裝：只列孩子真的有的裝備，換了就穿上、能力立刻改變（docs/battle.md） */
 import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
+import { compareGear } from '../../assets/items/checks/compare.ts';
 import { cursed, forged, perksOf } from '../engine/gear.ts';
 import type { GameAction, Result } from '../save/actions.ts';
 import { SLOTS, type SaveData } from '../save/types.ts';
@@ -22,7 +23,7 @@ export function Fitting({ save, act, onDone }: { save: SaveData; act: (a: GameAc
       const stuck = cursed(find(equipment[slot] ?? ''), lifted);
       return <section key={slot}><h3>{SLOT_NAME[slot]}{stuck && <small>被詛咒鎖住，要先解開詛咒</small>}</h3>
         {items.map((i) => <button type="button" key={i.id} aria-pressed={equipment[slot] === i.id} disabled={stuck} onClick={() => act({ type: 'equip', item: i.id })}>
-          <ItemIcon item={i} alt="" /><span>{titleOf(i, lifted)}<small>{describe(i)}</small></span><em>{equipment[slot] === i.id ? '穿著' : '換上'}</em></button>)}</section>;
+          <ItemIcon item={i} alt="" /><span>{titleOf(i, lifted)}<small>{describe(i)}</small><small>{compareGear(save, i, itemById, sets)}</small></span><em>{equipment[slot] === i.id ? '穿著' : '換上'}</em></button>)}</section>;
     })}</div>
     <button type="button" className="go" onClick={onDone}>換好了</button>
   </>;

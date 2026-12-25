@@ -55,7 +55,7 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
         if ((step += got.dist) > 30) { step = 0; emit('step', trek.region === 0 && trek.x > 5000 ? 'stone' : 'grass'); }
       }
       light.step(dt * 1000, still, hold.on);
-      if (view.width && view.height) { paintRoad(g, trek, art, view, look, latest.current, light); drawn = true; }
+      if (view.width && view.height) { paintRoad(g, trek, art, view, look, latest.current, light, boots.sight); drawn = true; }
       if (where.current) where.current.style.left = `${(100 * trek.x) / WIDTH}%`;
       if (reached.current) reached.current.style.width = `${(100 * trek.max) / WIDTH}%`;
       const now2 = nearOf(trek), k = JSON.stringify(now2);

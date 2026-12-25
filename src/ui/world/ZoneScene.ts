@@ -150,9 +150,9 @@ export class ZoneScene extends Phaser.Scene {
       this.blank = new Blank(this, blankKey, W + side * TILE * 2, H + (SOUTH+north) * TILE, 8, data.restored ? 0 : 0.48, true);
       this.blank.image.setPosition(-side * TILE, -north * TILE);
       if (!resume && !data.restored) for (const [c,r] of data.explored ?? []) {
-        this.blank.wipe((c+.5)*TILE, (r+.5)*TILE, SIGHT*TILE, true, false);
+        this.blank.wipe((c+.5)*TILE, (r+.5)*TILE, SIGHT*TILE*(1 + boots.sight), true, false);
       }
-      this.blank.wipe(at[0], at[1], 230, true);
+      this.blank.wipe(at[0], at[1], 230 * (1 + boots.sight), true);
       this.tinted.push(this.party.hero, this.party.dragon, this.party.guide);
       this.tone(data.restored ? 1 : 0);
     }

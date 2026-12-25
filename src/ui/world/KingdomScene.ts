@@ -61,8 +61,8 @@ export class KingdomScene extends Phaser.Scene {
     this.blank = new Blank(this, 'kingdom-blank', W * S, H * S, FOG, 0.62);
     this.blank.image.setDepth(89990);
     // 舊存檔的足跡隔得比較開，讀檔時擦大一點，走過的路才連得起來
-    for (const [a, b] of data.walked) this.blank.wipe(a * S, b * S, 14 * S, true, false);
-    this.blank.wipe(x * S, y * S, 11 * S, true);
+    for (const [a, b] of data.walked) this.blank.wipe(a * S, b * S, 14 * S * (1 + boots.sight), true, false);
+    this.blank.wipe(x * S, y * S, 11 * S * (1 + boots.sight), true);
     emit('guiding', false);
     cam.startFollow(this.party, true, 0.14, 0.14, 0, 24); this.compose(true);
     this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);

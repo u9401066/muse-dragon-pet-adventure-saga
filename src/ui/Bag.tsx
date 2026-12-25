@@ -1,9 +1,11 @@
 /** 行囊：穿戴裝備、使用旅途用品、擺設龍巢（docs/items.md）。版面與圖由 Codex 設計（assets/items/pack/README.md） */
 import { useRef, useState, type CSSProperties } from 'react';
 import type { Item } from '../content/schema.ts';
-import { cursed, FORGE, forged, perksOf, perkText, setsWorn, sideText, type Perks } from '../engine/gear.ts';
+import { compareGear } from '../../assets/items/checks/compare.ts';
+import { cursed, FORGE, forged, perksOf, perkText, setsWorn, type Perks } from '../engine/gear.ts';
 import type { GameAction, Result } from '../save/actions.ts';
 import { DRAGON_SLOTS, type SaveData, type Slot } from '../save/types.ts';
+import { meal } from '../../assets/items/checks/consumables.ts';
 import { Practice } from '../../assets/items/learning/Practice.tsx';
 import { Figure } from '../../assets/items/pack/Dressing.tsx';
 import { GUARD, REGALIA, TRUE_NAME, regaliaState } from '../../assets/battle/worn/regalia.ts';
@@ -24,7 +26,7 @@ import stone from '../../assets/items/pack/art/stone.webp';
 
 export const SLOT_NAME: Record<Slot, string> = { weapon: '劍', shield: '盾', helm: '頭盔', armor: '鎧甲', gloves: '手套', boots: '靴子', belt: '腰帶', charm: '飾品', ring: '戒指', cape: '披風', bell: '鈴', crest: '額飾' };
 const TABS = [['gear', '裝備'], ['food', '食物'], ['tool', '用品'], ['decor', '擺設'], ['material', '材料'], ['keepsake', '見聞']] as const;
-const USE = { hint: '喚名時使用，劃掉一個錯誤選項。', heal: '喚名時使用，恢復 40 點體力。', home: '立刻回到長明城。' } as const;
+const USE = { hint: '喚名時使用，劃掉一個錯誤選項。', heal: '喚名時使用，恢復 40 點體力。', home: '回到長明城門外，用完就沒了。' } as const;
 const EMPTY = { gear: '沒有收著的裝備。商店、箱子和幫助過的人，都可能給你一件。', tool: '行囊裡沒有旅途用品。', food: '乾糧袋是空的。', decor: '還沒有擺設。擺出來的東西會出現在龍巢裡。', material: '還沒有材料。想起名字的對手，會留下一點東西給你。', keepsake: '還沒有撿到什麼。在路上多找一找、多看一看。' } as const;
 const RACK: Record<'sylvie' | 'dragon', readonly [readonly Slot[], readonly Slot[]]> = { sylvie: [['helm', 'armor', 'weapon', 'gloves', 'boots'], ['charm', 'ring', 'shield', 'belt']], dragon: [['crest', 'cape'], ['bell']] };
 export const TOTAL: readonly [keyof Perks, string][] = [['slash', '劍技傷害'], ['breath', '龍息傷害'], ['guard', '減少受到的傷害'], ['time', '作答時間'], ['pace', '走路速度'], ['sight', '探路範圍'], ['stars', '開戰的星星'], ['hint', '劃掉錯誤選項'], ['berry', '多得的星莓']];
@@ -42,7 +44,7 @@ export function ItemCard({ item, note, tag, against, children }: { item: Item; n
 }
 
 type Panel = { item: string } | { slot: Slot } | 'stats';
-export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; act: (a: GameAction) => Result; /** 開始解咒戰 */ onLift: (item: string) => void; onHome: (item: string) => void; onClose: () => void }) {
+export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: SaveData; homeNearby?: boolean; act: (a: GameAction) => Result; /** 開始解咒戰 */ onLift: (item: string) => void; onHome: (item: string) => void; onClose: () => void }) {
   const [who, setWho] = useState<'sylvie' | 'dragon'>('sylvie');
   const [tab, setTab] = useState<Item['kind']>('gear');
   const [panel, setPanel] = useState<Panel | null>(null);
@@ -87,24 +89,25 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
     const i = find(p.item), count = own.find((o) => o.i.id === p.item)?.count ?? 0;
     if (!i) return null;
     const gear = i.kind === 'gear' ? i : null, on = worn(i.id), old = gear && !on ? wearing(gear.slot) : undefined, bound = cursed(i, lifted);
+    const food = i.kind === 'food' ? meal(dragon, i) : null;
     const placed = save.nest.includes(i.id), fits = gear && on ? own.filter((o) => o.i.kind === 'gear' && o.i.slot === gear.slot && o.i.id !== i.id).length : 0;
     return <Practice key={i.id} item={i} grade={save.player.grade}>
       <div className="focus"><ItemIcon className={bound ? 'bound' : ''} item={i} alt="" /><div>
         <small>{gear ? `${DRAGON_SLOTS.includes(gear.slot) ? dragon.name : '希爾薇'}的${SLOT_NAME[gear.slot]}${on ? '　穿戴中' : ''}${tempered[i.id] ? `　已${FORGE[tempered[i.id]! - 1]!.name}` : ''}` : `有 ${count} 個`}</small>
-        <h2>{titleOf(i, lifted)}</h2>{i.kind !== 'keepsake' && <strong>{describe(i)}</strong>}</div></div>
+        <h2>{titleOf(i, lifted)}</h2>{i.kind !== 'keepsake' && <strong>{food ? food.text : describe(i)}</strong>}</div></div>
       <p>{gear?.curse && !bound ? gear.curse.restored : i.text}</p>
       {i.kind === 'keepsake' && <p className="memo">{i.story}</p>}
-      {bound && <p className="warn">被詛咒：{sideText(gear!.curse!.side)}，戴上就脫不下來。打贏解咒戰，才會知道它原本是什麼。</p>}
+      {bound && <p className="warn">這件裝備受了詛咒。打贏解咒戰才能找回原名。</p>}
+      {gear && <p className="compare">{compareGear(save, gear, itemById, sets)}</p>}
       {gear?.slot === 'armor' && (on || !old) && regalia}
       {old && <p className="compare">現在穿的是{titleOf(old, lifted)}<br />{describe(old)}</p>}
-      {old && gear && stuck(gear.slot) && <p className="warn">{SLOT_NAME[gear.slot]}被詛咒鎖住了，要先解開詛咒才能換。</p>}
       <div className="actions">
         {bound && <button type="button" className="slab red" onClick={() => onLift(i.id)}>解開詛咒</button>}
         {gear && on && fits > 0 && !bound && <button type="button" className="slab" onClick={() => setPanel({ slot: gear.slot })}>換一件</button>}
         {gear && <button type="button" className={bound ? 'slab' : 'slab red'} disabled={stuck(gear.slot)} onClick={() => run({ type: 'equip', item: i.id }, gear.slot)}>{on ? '脫下' : old ? '換上' : '穿上'}</button>}
         {i.kind === 'decor' && <button type="button" className="slab red" disabled={!placed && save.nest.length >= 3} onClick={() => run({ type: 'place', item: i.id })}>{placed ? '從龍巢收起' : save.nest.length >= 3 ? '龍巢擺滿了' : '擺進龍巢'}</button>}
-        {i.kind === 'food' && <button type="button" className="slab red" onClick={() => run({ type: 'feed', item: i.id })}>餵{dragon.name}</button>}
-        {i.kind === 'tool' && i.use === 'home' && <button type="button" className="slab red" onClick={() => onHome(i.id)}>使用</button>}
+        {food && <button type="button" className="slab red" disabled={food.disabled} onClick={() => run({ type: 'feed', item: i.id })}>餵{dragon.name}</button>}
+        {i.kind === 'tool' && i.use === 'home' && <button type="button" className="slab red" disabled={homeNearby} onClick={() => onHome(i.id)}>{homeNearby ? '已到長明城' : '回長明城'}</button>}
       </div></Practice>;
   };
 

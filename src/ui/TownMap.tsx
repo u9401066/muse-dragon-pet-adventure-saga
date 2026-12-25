@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Zone } from '../content/schema.ts';
 import { landmarks, spotOn, trace, SIGHT, type Landmark } from '../engine/chart.ts';
 import { groundAt, tileAt, TILE, type Ground } from '../engine/map.ts';
-import { on } from './world/link.ts';
+import { boots, on } from './world/link.ts';
 import type { Pin } from './world/ZoneScene.ts';
 
 type Points = readonly (readonly [number, number])[];
@@ -14,7 +14,7 @@ const WASH: Record<Ground, string> = { grass: '#e6d8a8', dirt: '#cfae78', cobble
 const DOT = { main: '#8f2d1b', taken: '#2f5d7c', open: '#2f5d7c' } as const, SIGN = { main: '！', taken: '！', open: '？' } as const;
 
 /** 把整張圖畫成墨線羊皮紙，再依足跡擦出看得見的部分。k 是一格幾個像素 */
-function draw(zone: Zone, points: Points, k: number): HTMLCanvasElement {
+function draw(zone: Zone, points: Points, k: number, sight: number): HTMLCanvasElement {
   const W = zone.rows[0]!.length, H = zone.rows.length, el = document.createElement('canvas');
   el.width = W * k; el.height = H * k;
   const g = el.getContext('2d')!, line = Math.max(1, k * 0.09);
@@ -47,8 +47,9 @@ function draw(zone: Zone, points: Points, k: number): HTMLCanvasElement {
   // 沒走過的地方留白，邊緣像墨還沒長到
   const veil = document.createElement('canvas'); veil.width = el.width; veil.height = el.height;
   const v = veil.getContext('2d')!;
+  const reach = SIGHT * k * (1 + sight);
   for (const [c, r] of points) {
-    const x = (c + 0.5) * k, y = (r + 0.5) * k, s = v.createRadialGradient(x, y, SIGHT * k * 0.72, x, y, SIGHT * k * 1.15);
+    const x = (c + 0.5) * k, y = (r + 0.5) * k, s = v.createRadialGradient(x, y, reach * 0.72, x, y, reach * 1.15);
     s.addColorStop(0, '#000'); s.addColorStop(1, '#0000'); v.fillStyle = s; v.fillRect(0, 0, veil.width, veil.height);
   }
   g.globalCompositeOperation = 'destination-in'; g.drawImage(veil, 0, 0);
@@ -61,7 +62,8 @@ const signOf = (zone: Zone, points: Points) => `${zone.id}/${points.length}/${zo
 const VIEW = 92, STEP = 8;
 export function MiniMap({ zone, points, pins, onTrace, onOpen }: { zone: Zone; points: Points; pins: readonly Pin[]; /** 走到新的地方 */ onTrace: (points: [number, number][]) => void; onOpen: () => void }) {
   const box = useRef<HTMLCanvasElement>(null), at = useRef<[number, number] | null>(null);
-  const sheet = useMemo(() => draw(zone, points, STEP * 2), [signOf(zone, points)]);
+  const { sight } = boots;
+  const sheet = useMemo(() => draw(zone, points, STEP * 2, sight), [signOf(zone, points), sight]);
   const paint = () => {
     const g = box.current?.getContext('2d'), k = STEP * 2, size = VIEW * 2;
     if (!g || !at.current) return;
@@ -71,7 +73,7 @@ export function MiniMap({ zone, points, pins, onTrace, onOpen }: { zone: Zone; p
     // 目標在畫面外時，貼在邊上指出方向
     const dot = (cx: number, cy: number, r: number, color: string) => { g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fillStyle = color; g.fill(); g.lineWidth = 4; g.strokeStyle = '#fff6e0'; g.stroke(); };
     const stay = (v: number) => Math.min(Math.max(v, 16), size - 16);
-    for (const pin of [...pins].reverse()) { const p = !pin.shy && spotOn(zone, pin.id); if (p && (pin.kind !== 'open' || points.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) <= SIGHT))) dot(stay(p[0] * k - left), stay(p[1] * k - top), 10, DOT[pin.kind]); }
+    for (const pin of [...pins].reverse()) { const p = !pin.shy && spotOn(zone, pin.id); if (p && (pin.kind !== 'open' || points.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) <= SIGHT * (1 + sight)))) dot(stay(p[0] * k - left), stay(p[1] * k - top), 10, DOT[pin.kind]); }
     g.beginPath(); g.arc(x - left, y - top, 9, 0, 7); g.fillStyle = '#fff6e0'; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
   };
   const live = useRef({ paint, points, onTrace }); live.current = { paint, points, onTrace };
@@ -93,14 +95,15 @@ export function TownMap({ head, zone, points, pins, here, onGo }: { /** 面板�
   const [pick, setPick] = useState<Landmark | null>(null);
   const [book, setBook] = useState(false);
   const { all, count } = finds({zone: zone.id, points});
-  const marks = useMemo(() => landmarks(zone, points), [signOf(zone, points)]);
+  const { sight } = boots;
+  const marks = useMemo(() => landmarks(zone, points, sight), [signOf(zone, points), sight]);
   const goals = pins.flatMap((pin) => { const p = !pin.shy && spotOn(zone, pin.id); return p && (pin.kind !== 'open' || marks.some((m) => Math.hypot(m.c - p[0], m.r - p[1]) < 3)) ? [{ pin, p }] : []; });
   useEffect(() => {
     if (book) return;
-    const el = draw(zone, points, 40), host = box.current!; el.setAttribute('aria-hidden', 'true');
+    const el = draw(zone, points, 40, sight), host = box.current!; el.setAttribute('aria-hidden', 'true');
     host.prepend(el);
     return () => el.remove();
-  }, [book]);
+  }, [book, sight]);
   const place = ([c, r]: readonly [number, number]) => ({ left: `${(c / W) * 100}%`, top: `${(r / H) * 100}%` });
   /** 邊緣的字往內收，不被裁掉 */
   const tucked = (at: readonly [number, number]) => { const { left, top } = place(at); return { left: `clamp(20px, ${left}, calc(100% - 20px))`, top: `clamp(11px, ${top}, calc(100% - 11px))` }; };

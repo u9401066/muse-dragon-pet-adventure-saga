@@ -31,6 +31,7 @@ import { BattlePanel } from './BattlePanel.tsx';
 import { heartOf, missedIn, zoneById, talesAt, content, foeById, foundAt, hardQuestions, heartQuestions, foes, homeZone, heardIn, journey, kingdom, places, quests, scriptOf, traceFiles, zoneNamed, zones } from './content.ts';
 import { DeskContext, type Desk } from './desk.ts';
 import { Dictation } from './Dictation.tsx';
+import { journeyHome } from '../../assets/items/checks/consumables.ts';
 import { against, gainText, gateOf, home, rite, rival, START, stopOf, type Overlay } from './flow.ts';
 import { Forge } from './Forge.tsx';
 import { Hearts } from './Hearts.tsx';
@@ -99,6 +100,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const [heard, setHeard] = useState<string | null>(null);
   const [travel, setTravel] = useState<Travel | null>(null);
   const [fps, setFps] = useState(0);
+  /** 回城物品只允許從原本打開的行囊扣除。 */
+  const openBag = useRef(overlay);
+  openBag.current = overlay;
   /** 正在下載的內容；失敗時留下重試的動作 */
   const [wait, setWait] = useState<{ retry: (() => void) | null } | null>(null);
   const [toast, setToast] = useState<{ text: string; id: number; /** 任務的蠟封橫幅 */ quest?: 'accepted' | 'progress' | 'completed' | undefined } | null>(null);
@@ -195,6 +199,24 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const ready = (job: () => Promise<unknown>, then: () => void) => {
     const slow = setTimeout(() => setWait({ retry: null }), 180);
     void job().then(() => { clearTimeout(slow); setWait(null); then(); }, (e: unknown) => { clearTimeout(slow); console.error('內容下載失敗', e); setWait({ retry: () => { setWait({ retry: null }); ready(job, then); } }); });
+  };
+  const homeNearby = where === 'zone' ? !!zone.home : place?.name === home.name || Math.hypot(at.current[0] - START[0], at.current[1] - START[1]) < .5;
+  const returnHome = (item: string) => {
+    const current = book.current;
+    journeyHome(
+      () => !!current && current === book.current && !homeNearby && overlay?.kind === 'bag' && overlay === openBag.current,
+      arrive => land.current ? arrive() : ready(async () => { land.current = await landArt(); }, arrive),
+      () => { marker.current(); return !act({ type: 'use', item }).refused; },
+      () => {
+        openBag.current = null;
+        bound.current = null;
+        at.current = [...START];
+        spot.current = 'kingdom';
+        goKingdom();
+        marker.current();
+        void current!.flush();
+      },
+    );
   };
   const spritesOf = (z: Zone) => [...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []), ...[...objectsOf(z), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o)), ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).flatMap((t) => (t.sprite ? [settle(artOf(t))] : []))];
   const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); };
@@ -417,7 +439,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {lost && <Broken />}
       {save && (o?.kind === 'bag' || o?.kind === 'panel') && <div className="panel">
           {o.kind === 'bag' && <Bag save={save} act={(a) => { const r = act(a); cheer(r.gains); return r; }} onClose={() => setOverlay(null)} onLift={(item) => fight({ foe: 'ink-wraith', object: null, next: null, script: null, curse: item })}
-          onHome={(item) => { if (act({ type: 'use', item }).refused) return; if (where !== 'kingdom') marker.current(); at.current = [...START]; spot.current = 'kingdom'; goKingdom(); }} />}
+          homeNearby={homeNearby} onHome={returnHome} />}
           {o.kind === 'panel' && <>
           {o.tab === 'party' && <Leaf head={head}><Companions save={save} /></Leaf>}
           {o.tab === 'nest' && <Nest head={head} first={o.say} save={save} friends={foes.filter((f) => save.progress.restored.includes(f.id))}

@@ -181,7 +181,7 @@ export class Blank {
   private dirty = false;
   private tex: Phaser.Textures.CanvasTexture;
   readonly image: Phaser.GameObjects.Image;
-  private last = { x: -999, y: -999 };
+  private last = { x: -999, y: -999, r: 0 };
 
   constructor(scene: Phaser.Scene, key: string, w: number, h: number, private cell: number, alpha: number, /** 沿用已經擦開的同一張 */ keep = false) {
     const kept = keep && scene.textures.exists(key);
@@ -194,8 +194,8 @@ export class Blank {
     this.image = scene.add.image(0, 0, key).setOrigin(0).setDisplaySize(this.tex.width * cell, this.tex.height * cell).setDepth(90000).setAlpha(alpha);
   }
   wipe(x: number, y: number, r: number, force = false, refresh = true): void {
-    if (!force && Math.hypot(x - this.last.x, y - this.last.y) < this.cell * 0.8) return;
-    this.last = { x, y };
+    if (!force && r === this.last.r && Math.hypot(x - this.last.x, y - this.last.y) < this.cell * 0.8) return;
+    this.last = { x, y, r };
     const [cx, cy, cr] = [(x - this.image.x) / this.cell, (y - this.image.y) / this.cell, r / this.cell];
     if (this.mist.clear(cx, cy, cr)) this.dirty = true;
     if (refresh && this.dirty) {

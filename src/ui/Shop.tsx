@@ -2,10 +2,11 @@
 import { useState } from 'react';
 import type { Item, Shop as ShopData } from '../content/schema.ts';
 import { countOf, priceFor, resale, stockOf, taipeiDate, type GameAction, type Refusal, type Result } from '../save/actions.ts';
+import { compareGear } from '../../assets/items/checks/compare.ts';
 import { cursed, forged } from '../engine/gear.ts';
 import type { SaveData } from '../save/types.ts';
 import { describe, ItemCard } from './Bag.tsx';
-import { content, itemById, nameOf } from './content.ts';
+import { content, itemById, nameOf, sets } from './content.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { Face } from './Face.tsx';
 
@@ -48,7 +49,7 @@ export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone:
         {tab === 'buy' ? stock.filter((i) => kind === 'all' || i.kind === kind).map((i) => {
           const cost = priceFor(save, shop, i, now), have = countOf(save, i.id), sold = i.kind === 'gear' && have > 0;
           const cloth = i.kind === 'gear' && sold && save.equipment[i.slot] !== i.id;
-          return <ItemCard key={i.id} item={i} note={sold ? undefined : have > 0 ? `有 ${have} 個` : undefined} tag={local.includes(i.id) ? '當地才有' : undefined} against={against(i)}>
+          return <ItemCard key={i.id} item={forged(i, tempered)} note={sold ? undefined : have > 0 ? `有 ${have} 個` : undefined} tag={local.includes(i.id) ? '當地才有' : undefined} against={i.kind === 'gear' ? [against(i), compareGear(save, i, itemById, sets)].join(' ') : null}>
             {cloth ? <button type="button" className="quiet" aria-label={`穿上${i.name}`} onClick={() => run({ type: 'equip', item: i.id }, `${i.name}，看起來很合適。`)}>穿上</button>
               : <button type="button" className="quiet" disabled={sold} aria-label={sold ? `已經有${i.name}` : `買${i.name}，${cost} 金幣`} onClick={() => run({ type: 'buy', shop: shop.id, item: i.id }, shop.thanks)}>{sold ? '已擁有' : <><b className={save.player.coins < cost ? 'short' : ''}>{cost}</b> 金幣</>}</button>}
           </ItemCard>;

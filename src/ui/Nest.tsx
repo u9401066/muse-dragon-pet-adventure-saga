@@ -1,4 +1,5 @@
 /** 龍巢：餵食、陪伴、成長條件、和復名的夥伴練習（SPEC §2.1、§2.2） */
+import { meal } from '../../assets/items/checks/consumables.ts';
 import { NestDragon } from '../../assets/dragon/NestDragon.tsx';
 import { grown } from '../../assets/dragon/battle.ts';
 import { useState, type ReactNode } from 'react';
@@ -23,7 +24,7 @@ export const dragonImage = (stage: DragonStage, expr = 'neutral', look = 'silver
 const CALM = ['牠把下巴靠在你的書上。', '牠追著一粒灰塵，結果撲了個空。', '牠聞了聞你的袖子，打了個噴嚏。', '牠蜷在希爾薇的披風邊，一隻眼睛還看著你。'];
 const mood = (n: DragonNeeds, asleep: boolean): [string, string] =>
   asleep ? ['neutral', '牠睡著了，尾巴蓋住鼻子。'] : n.hunger < 30 ? ['hungry', '牠聞了聞你的行囊，又坐回去。'] : n.mood < 30 ? ['sad', '牠把頭埋在翅膀底下。'] : ['neutral', CALM[Math.floor(n.bond + n.hunger) % CALM.length]!];
-const NO: Partial<Record<Refusal, string>> = { full: '牠搖搖頭，把星莓推回你手裡。', sleeping: '牠睡得正熟，先不要吵牠。', tired: '牠打了個大呵欠，玩不動了。', 'not-tired': '牠睜大眼睛，一點都不睏。' };
+const NO: Partial<Record<Refusal, string>> = { full: '牠搖搖頭，把食物推回你手裡。', sleeping: '牠睡得正熟，先不要吵牠。', tired: '牠打了個大呵欠，玩不動了。', 'not-tired': '牠睜大眼睛，一點都不睏。' };
 
 function Bar({ label, value, max = 100, text, warn = false }: { label: string; value: number; max?: number; text?: string; warn?: boolean }) {
   return <div className="need"><span>{label}</span><i role="meter" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={max}><b className={warn && value < 30 ? 'low' : ''} style={{ width: `${Math.min(100, (value / max) * 100)}%` }} /></i><span>{text ?? Math.round(value)}</span></div>;
@@ -40,7 +41,7 @@ export function Nest({ head, first, save, friends, act, onPractice, onEvolve, on
   const [expr, line] = say ?? mood(dragon.needs, dragon.sleeping);
   const awake = awakened(save), idle = idlest(save.progress.breathed), mate = save.daily.rested ? undefined : friends.find((f) => idle.includes(breathOf(f.kind)));
   const looks = formsOf(save).filter((l) => l.id === 'silver' || grown(dragon.stage) || LOOK[`${l.id}-idle`]);
-  const foods = save.inventory.flatMap(({ item, count }) => { const i = itemById(item); return i?.kind === 'food' && (count > 0 || item === 'star-berry') ? [{ i, count }] : []; });
+  const foods = save.inventory.flatMap(({ item, count }) => { const i = itemById(item); return i?.kind === 'food' && (count > 0 || item === 'star-berry') ? [{ i, count, food: meal(dragon, i) }] : []; });
   const care = (type: 'feed' | 'pet' | 'play' | 'sleep' | 'wake', done: string, item?: string) => {
     const { refused } = act(type === 'feed' ? { type, item } : { type });
     setSay(refused ? ['neutral', NO[refused] ?? '牠歪著頭看你。'] : [type === 'sleep' || dragon.sleeping ? 'neutral' : 'excited', done]);
@@ -55,7 +56,7 @@ export function Nest({ head, first, save, friends, act, onPractice, onEvolve, on
         <Bar label="飽食" value={dragon.needs.hunger} warn /><Bar label="精神" value={dragon.needs.energy} warn /><Bar label="心情" value={dragon.needs.mood} warn /><Bar label="親密" value={dragon.needs.bond} />
         {dragon.needs.hunger < 50 && <p className="note">牠餓著肚子，龍息會變弱。</p>}
         <div className="row">
-          {foods.map(({ i, count }) => <button key={i.id} type="button" className="quiet feed" disabled={count < 1} onClick={() => care('feed', '牠小口小口地吃，還抬頭看了你一眼。', i.id)}><ItemIcon item={i} alt="" />餵{i.name}<small>剩 {count}</small></button>)}
+          {foods.map(({ i, count, food }) => <button key={i.id} type="button" className="quiet feed" disabled={count < 1 || food.disabled} onClick={() => care('feed', '牠小口小口地吃，還抬頭看了你一眼。', i.id)}><ItemIcon item={i} alt="" />餵{i.name}<small>剩 {count}　{food.text}</small></button>)}
         </div>
         <div className="row">
           <button type="button" className="quiet" onClick={() => care('pet', dragon.sleeping ? '牠在夢裡動了動翅膀。' : '牠閉上眼睛，尾巴輕輕拍著地。')}>摸摸牠</button>

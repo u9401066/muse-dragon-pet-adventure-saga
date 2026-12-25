@@ -38,6 +38,9 @@
     "q5-snail-knight": ["two-sided-bookmark"],
     "q5-forty-one-keys": ["red-yarn-knot"],"q3-ink-trap": ["first-flight-bell"], "q3-mill-scale": ["loft-key-belt"], "q3-three-lines": ["rain-brim-helm"], "q3-always-east": ["wayfarer-belt"], "ch-g3-millstone-wall": ["mill-watch-brooch"], "ch-g3-harbor-bowl": ["first-flight-crest"], "q3-sea-on-which-side": ["net-menders-mitts"], "q3-unsold-boat": ["oar-leather-vest"], "q3-misplaced-letter": ["wayfarer-quilted-coat"], "ch-g5-silent-granary": ["granary-watch-blade"], "q5-kole-went-east": ["snowpass-mittens"], "q5-miras-lamp": ["threshing-hat"]},
   "spots": {
+    "crossroads-inn": {"old-wheel": "mill-watch-ring", "cairn": "mill-watch-blade"},
+    "thunder-cliff": {"cairn-road": "snowpass-boots", "charcoal-marks": "granary-watch-shield"},
+    "sealed-library": {"watch-spot": "snowpass-helm"},
     "millstone": {"mill": "waterwheel-pin", "hall-sacks": "mill-fish-head", "hall-measure": "mill-fish-tail", "hall-ladder": "seventh-rung-wedge", "rope-stone": "finns-wind-pouch", "rose-bed": "guest-quilt-square", "open-door-board": "open-house-knocker", "tiny-ox": "calf-stone-shoe", "count-desk": "sill-tapping-spoon"},
     "three-lamps-harbor": {"shed-ribs": "pitch-shaving", "inn-barrel": "stamping-boots", "lamp-one": "yellow-waving-sleeve", "shed-bench": "shipwright-half-rule", "well": "bucket-fish-tag", "inn-shelf": "knotted-soup-ladle", "fishrack": "waiting-cat-skewer", "knot-post": "yellow-oar-pennant", "sand-words": "pocket-sheep", "shell-cairn": "split-homecoming-shell"},
     "silent-granary": {"door-book": "gatebook-twine", "cellar-candle": "granary-wheat-signet", "cellar-barrel": "pierced-ladle", "cellar-shelf": "one-ear-cup", "cart-ruts": "blue-axle-pin", "grain-chute": "pocket-grain-cart", "sign": "headwater-pebble", "keeper-seat": "upland-trout", "cellar-tally": "tally-charcoal", "cellar-sacks": "worn-thimble"}

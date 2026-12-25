@@ -1,6 +1,36 @@
 {
   "items": [
     {
+      "plan": "g5-2-06",
+      "id": "granary-watch-shield",
+      "art": "items/item-granary-watch-shield.webp",
+      "name": "穀窖守衛盾",
+      "kind": "gear",
+      "slot": "shield",
+      "price": null,
+      "text": "盾牌背面有一排炭筆畫的短線。守夜的人每走一趟就添一筆，畫到第五筆，正好換班。",
+      "set": "arms-5",
+      "perk": {
+        "kind": "guard",
+        "amount": 0.14
+      }
+    },
+    {
+      "plan": "g5-2-07",
+      "id": "snowpass-boots",
+      "art": "items/item-snowpass-boots.webp",
+      "name": "雪嶺釘靴",
+      "kind": "gear",
+      "slot": "boots",
+      "price": null,
+      "text": "左腳鞋底少了一根釘子。前一個穿靴子的人拔下來，把山口那支倒了的路標釘回去。",
+      "set": "road-5",
+      "perk": {
+        "kind": "pace",
+        "amount": 0.1
+      }
+    },
+    {
       "plan": "g5-2-10",
       "id": "trail-slate",
       "art": "items/item-trail-slate.webp",

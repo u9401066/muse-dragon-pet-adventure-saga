@@ -159,12 +159,12 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
   };
   const loot = (l: Loot): void => { gains.coins += l.coins; for (const id of l.items) { give(id, 1); gains.items.push(id); } };
   /** 照顧：經驗與親密共用每日上限 */
-  const care = (kind: 'pet' | 'play' | 'train', xp: number): void => {
-    const { bond } = dragon.needs, next = applyInteraction(dragon.needs, kind);
-    const up = Math.min(next.bond - bond, CARE.bondPerDay - save.daily.careBond);
+  const care = (kind: 'pet' | 'play' | 'train' | 'feed', xp: number, food?: Extract<Item, { kind: 'food' }>['effect']): void => {
+    const { bond } = dragon.needs, next = applyInteraction(dragon.needs, kind, food);
+    const up = Math.max(0, Math.min(next.bond - bond, CARE.bondPerDay - save.daily.careBond));
     dragon.needs = { ...next, bond: bond + up };
     save.daily.careBond += Math.ceil(up);
-    gains.xp = Math.min(xp, CARE.xpPerDay - save.daily.careXp);
+    gains.xp = Math.max(0, Math.min(xp, CARE.xpPerDay - save.daily.careXp));
     save.daily.careXp += gains.xp;
     dragon.actionCount++;
   };
@@ -198,15 +198,14 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       if (action.road) { breathe(breath, AIR_XP.road); break; }
       delete progress.losses[action.foe];
       const { level } = foe, rested = !save.daily.rested && idlest(progress.breathed).includes(breath);
-      const bonus = perksOf(save.equipment, content.item, progress.lifted, content.sets, save.sylvie).berry;
       if (add(progress.restored, action.foe)) {
         breathe(breath, AIR_XP.first * big);
         gains.xp = REWARD.winPerLevel * level;
-        gains.berries = REWARD.winBerries + bonus;
+        gains.berries = REWARD.winBerries;
         gains.coins = REWARD.winCoinsPerLevel * level;
         save.sylvie.battleXp += gains.xp;
         save.sylvie.level = sylvieLevel(save.sylvie.knightXp, save.sylvie.battleXp);
-      } else if (add(save.daily.practiced, action.foe)) { gains.berries = REWARD.practiceBerries + bonus; gains.coins = REWARD.practiceCoins; breathe(breath, AIR_XP.practice * big); }
+      } else if (add(save.daily.practiced, action.foe)) { gains.berries = REWARD.practiceBerries; gains.coins = REWARD.practiceCoins; breathe(breath, AIR_XP.practice * big); }
       else breathe(breath, AIR_XP.again);
       // 第一次復名，以及每天第一次練習，都會留下一份材料
       if (gains.coins > 0) { const left = content.leaves?.(action.foe); if (left) loot({ coins: 0, items: [left] }); }
@@ -264,10 +263,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       if (countOf(save, id) < 1) return refuse('no-berry');
       if (dragon.needs.hunger >= CARE.fullAt) return refuse('full');
       give(id, -1);
-      dragon.needs = applyInteraction(dragon.needs, 'feed', food.effect);
-      gains.xp = Math.min(CARE.feedXp, CARE.xpPerDay - save.daily.careXp);
-      save.daily.careXp += gains.xp;
-      dragon.actionCount++;
+      care('feed', CARE.feedXp, food.effect);
       break;
     }
     case 'buy': {
@@ -436,6 +432,10 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
   dragon.xp += gains.xp;
   if (levelOf(dragon.xp) > level) gains.level = levelOf(dragon.xp);
   save.player.coins += gains.coins;
-  if (gains.berries) give(BERRY, gains.berries);
+  // 同一次獎勵可能同時有固定星莓與物品欄裡的星莓，只加一次。買賣不經過獎勵欄。
+  if (gains.berries > 0 || gains.items.includes(BERRY)) {
+    gains.berries += perksOf(save.equipment, content.item, progress.lifted, content.sets, save.sylvie).berry;
+    if (gains.berries) give(BERRY, gains.berries);
+  }
   return { save, gains, refused: null };
 }

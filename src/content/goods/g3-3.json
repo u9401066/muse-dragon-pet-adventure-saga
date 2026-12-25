@@ -1,6 +1,36 @@
 {
   "items": [
     {
+      "plan": "g3-3-06",
+      "id": "mill-watch-blade",
+      "art": "items/item-mill-watch-blade.webp",
+      "name": "守夜短劍",
+      "kind": "gear",
+      "slot": "weapon",
+      "price": null,
+      "text": "石磨鎮的人輪流守夜。輪到左手拿劍的人，就把劍柄上的皮條拆下來，往另一邊纏。",
+      "set": "arms-3",
+      "perk": {
+        "kind": "slash",
+        "amount": 0.1
+      }
+    },
+    {
+      "plan": "g3-3-08",
+      "id": "mill-watch-ring",
+      "art": "items/item-mill-watch-ring.webp",
+      "name": "磨輪戒指",
+      "kind": "gear",
+      "slot": "ring",
+      "price": null,
+      "text": "戒指上有個小水車，八根輪輻中間穿了一根銅針。用指尖一撥，能轉好幾圈。",
+      "set": "arms-3",
+      "perk": {
+        "kind": "time",
+        "amount": 0.04
+      }
+    },
+    {
       "plan": "g3-3-10",
       "id": "satchel-buckle",
       "art": "items/item-satchel-buckle.webp",

@@ -11,7 +11,7 @@ import { PEOPLE, portraitOf } from './art.ts';
 import { Face } from './Face.tsx';
 import { homeZone, itemById, sets, zones } from './content.ts';
 
-const percent = (n: number) => `+${Math.round(n * 100)}%`;
+const percent = (n: number) => `${n > 0 ? "+" : ""}${Math.round(n * 100)}%`;
 
 /** 序章裡還沒遇見幼龍以前，不先洩漏 */
 export const aloneIn = ({ progress: { story } }: SaveData): boolean => { const first = story[homeZone.story]; return !!first && !first.ending && Object.keys(story).length === 1; };
@@ -23,7 +23,7 @@ const Row = ({ name, stat }: { name: string; stat: Stat }) => <li><span>{name}</
 
 export function Companions({ save }: { save: SaveData }) {
   const { progress, dragon, sylvie } = save, p = perksOf(save.equipment, (id) => forged(itemById(id), progress.tempered), progress.lifted, sets, sylvie), s = statsOf(save, p);
-  const powers = ([['劍技', p.slash, percent], ['龍息', p.breath, percent], ['受到的傷害', p.guard, (n: number) => `-${Math.round(n * 100)}%`], ['作答時間', p.time, percent], ['走路速度', p.pace, percent], ['開場星星', p.stars, String], ['每場可劃掉選項', p.hint, (n: number) => `${n} 次`]] as const).filter(([, n]) => n !== 0);
+  const powers = ([['劍技', p.slash, percent], ['龍息', p.breath, percent], ['受到的傷害', p.guard, (n: number) => percent(-n)], ['作答時間', p.time, percent], ['走路速度', p.pace, percent], ['探路範圍', p.sight, percent], ['額外星莓', p.berry, String], ['開場星星', p.stars, String], ['每場可劃掉選項', p.hint, (n: number) => `${n} 次`]] as const).filter(([, n]) => n !== 0);
   const met = zones.filter((z) => progress.story[z.story]).map((z) => ({ z, who: [...new Set(objectsOf(z).filter((o) => o.kind === 'npc' && o.name !== '希爾薇').map((o) => o.name))] })).filter((m) => m.who.length > 0);
   const alone = aloneIn(save), arts = skillsOf(save, 'dragon').map((x) => x.id);
   const card = (code: string, name: string, lines: ReactNode) => { const art = portraitOf(code); return <article className="mate">{art && <img src={art} alt="" />}<div><p><b>{name}</b></p>{lines}</div></article>; };
@@ -33,12 +33,12 @@ export function Companions({ save }: { save: SaveData }) {
       <li><span>體力（和{alone ? '你' : '幼龍'}共用）</span><b>{s.hp}</b></li>
       {([[1, '簡單'], [2, '普通'], [3, '困難']] as const).map(([d, name]) => <Row key={d} name={`劍技・答對${name}的題`} stat={s.slash[d]} />)}
     </ul>
-    <p className="soft">連續答對，每題再加 5%，最多加到 50%。答得快也會加。</p>
+    <p className="soft">連續答對，每題再加 5%，最多加到 50%。答得快也會加。劍技列出第一擊，零頭留到下一擊結算。</p>
     {!alone && card('dragon', dragon.name || '幼龍', <><p>{STAGE_NAME[dragon.stage]}　{s.dragon.level} 級</p><Gauge label="經驗" have={s.dragon.have} want={s.dragon.want} /><p className="soft">答題、照顧與故事都會讓牠長大。每升一級，龍息就強一點。</p></>)}
     {!alone && <>
       <div className="gauges">{([['飽食', 'hunger'], ['精神', 'energy'], ['心情', 'mood'], ['親密', 'bond']] as const).map(([name, k]) => <Gauge key={k} label={name} have={Math.round(dragon.needs[k])} want={100} />)}</div>
       {dragon.needs.hunger < 50 && <p className="note">牠餓了，龍息只剩一部分力氣。先餵牠吃點東西吧。</p>}
-      <ul className="powers">{s.breaths.map((b) => <Row key={b.id} name={`龍息・${b.name}（${b.level} 級${b.own ? '，本命' : ''}）`} stat={b.power} />)}<Row name="合擊・兩人一起" stat={s.combo} /></ul>
+      <ul className="powers">{s.breaths.map((b) => <Row key={b.id} name={`龍息・${b.name}（${b.level} 級${b.own ? '，本命' : ''}）`} stat={b.power} />)}<Row name="合擊・普通題配最強龍息（估計）" stat={s.combo} /></ul>
       <p className="soft">打贏哪一種失名者，就練到哪一種氣息。答對牠們的題，龍息也會更有力。</p>
       <ul className="gifts">{BREATHS.map((b) => <li key={b}><b>{BREATH[b].name}</b>{giftText(arts, b)}</li>)}</ul>
     </>}

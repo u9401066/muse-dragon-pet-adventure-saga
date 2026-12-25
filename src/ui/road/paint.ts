@@ -24,7 +24,7 @@ function shade(g: Paint, x: number, y: number, r: number): void {
   g.fillStyle = v; g.fillRect(-1, -1, 2, 2); g.restore();
 }
 
-export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; height: number; dpr: number }, look: Look, signs: readonly (Sign | undefined)[], light: RoadLight): void {
+export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; height: number; dpr: number }, look: Look, signs: readonly (Sign | undefined)[], light: RoadLight, sight = 0): void {
   const { region: r, x, off } = t, zoom = lens(view.width, view.height), w = view.width / zoom, h = view.height / zoom, y = roadY(r, x) + off, places = kingdom.regions[r]!.stops;
   // 塔樓和書庫前稍稍抬高視線
   const tall = max(clamp((x - WIDTH + 430) / 320, 0, 1), r === 1 ? clamp((430 - abs(x - (WIDTH * 2) / 3)) / 320, 0, 1) : 0);
@@ -84,7 +84,7 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
     if (atEnd(t, i)) label(name, p.x, max(top + 155 / zoom, p.y - tallest - 73));
     else if (abs(off) <= SHOULDER + 14) label((side === 1 ? '↓ ' : '↑ ') + name, p.x, mouth + side * 104);
   });
-  mist(g, r, left, top, w, h, t.max, t.depths);
+  mist(g, r, left, top, w, h, t.max, t.depths, sight);
   const edge = g.createLinearGradient(0, y - 505, 0, y + 380);
   for (const at of [0, 0.125, 0.8, 1]) edge.addColorStop(at, at === 0 || at === 1 ? '#f1ebd598' : '#f1ebd500');
   g.fillStyle = edge; g.fillRect(left, top, w, h);

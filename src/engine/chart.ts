@@ -16,16 +16,16 @@ export function trace(points: readonly Tile[], x: number, y: number): [number, n
   const c = Math.floor(x / TILE), r = Math.floor(y / TILE);
   return points.some((p) => Math.hypot(p[0] - c, p[1] - r) < STRIDE) ? null : [...points.map(([a, b]): [number, number] => [a, b]), [c, r]];
 }
-export const charted = (points: readonly Tile[], c: number, r: number): boolean => points.some((p) => Math.hypot(p[0] - c, p[1] - r) <= SIGHT);
+export const charted = (points: readonly Tile[], c: number, r: number, sight = 0): boolean => points.some((p) => Math.hypot(p[0] - c, p[1] - r) <= SIGHT * (1 + sight));
 
 /** 城鎮地圖上可以點的地方。c、r 是格座標，可以有小數 */
 export interface Landmark { id: string; name: string; kind: 'npc' | 'building' | 'exit'; c: number; r: number }
 /** 只列走過、看得到的人、房屋與出口；箱子和線索要自己去找 */
-export function landmarks(zone: Zone, points: readonly Tile[]): Landmark[] {
+export function landmarks(zone: Zone, points: readonly Tile[], sight = 0): Landmark[] {
   const mid = (o: ZoneObject) => [o.at[0] + (o.size?.[0] ?? 1) / 2, o.at[1] + (o.size?.[1] ?? 1) / 2] as const;
   const things = zone.objects.filter((o) => o.kind === 'npc' || (o.kind === 'building' && (o.door || o.talk))).map((o): Landmark => { const [c, r] = mid(o); return { id: o.id, name: o.name, kind: o.kind as 'npc' | 'building', c, r }; });
   const exits = gatesOf(zone, null).filter((g) => g.to === 'kingdom').map((g): Landmark => ({ id: g.id, name: g.label, kind: 'exit', c: g.x / TILE, r: g.y / TILE }));
-  return [...things, ...exits].filter((l) => charted(points, Math.floor(l.c), Math.floor(l.r)));
+  return [...things, ...exits].filter((l) => charted(points, Math.floor(l.c), Math.floor(l.r), sight));
 }
 /** 目標在地圖上的位置；在屋裡就標在門口 */
 export function spotOn(zone: Zone, id: string): [number, number] | null {

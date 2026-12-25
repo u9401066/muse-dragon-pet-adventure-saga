@@ -38,7 +38,10 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
   /** 營火旁找來的幫手，只幫下一場 */
   const helper = useRef<string | null>(null);
   /** 這一場用掉的旅途用品：贏了才真的扣，輸了或中途關掉就和開戰前一樣 */
-  const [spent, setSpent] = useState<readonly string[]>([]);
+  // 勝利和連點都要看到最近一次預留，不能等 React 重繪才扣掉。
+  const reservations = useRef<string[]>([]);
+  const [usedCount, setUsedCount] = useState(0);
+  const clearTools = () => { reservations.current = []; setUsedCount(0); };
   const flush = () => { mark(); void book.current!.flush(); };
 
   /** 落敗後回鎮上：站在路砧旁邊，修裝備、補給都在附近（SPEC §2.13） */
@@ -60,7 +63,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
     const { progress, dragon } = book.current!.save, { losses, ember, restored } = progress, past = losses[against(f)], foe = rival(f, book.current!.save);
     if (f.curse === REGALIA && regaliaState(progress) !== 'ready') return;
     // 開戰前先存檔，寫不進去也不擋住孩子，照常會再試
-    flush(); setSpent([]);
+    flush(); clearTools();
     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
     const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !rite(f) && restored.includes(f.foe) ? null : helper.current };
     ready(() => needPacks([bankOf(foe.level), ...(rite(f) ? [bankOf(3), bankOf(5)] : [])]), () => void world!.battle({ foe, scene: f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: dragon.stage, look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
@@ -76,8 +79,8 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
   };
   /** 贏的那一刻：先扣掉用過的東西，再記下戰果 */
   const win = (f: Fight) => {
-    for (const item of spent) act({ type: 'use', item });
-    setSpent([]);
+    for (const item of reservations.current) act({ type: 'use', item });
+    clearTools();
     return act(f.heart ? { type: 'layer', breath: f.heart.breath } : f.curse ? { type: 'lift', item: f.curse } : { type: 'win', foe: f.foe }).gains;
   };
   const finish = (f: Fight, start: Start, won: boolean, back: number, missed: Question[]) => {
@@ -91,11 +94,11 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
   const depart = (f: Fight, again: boolean) => (again ? (f.script ? leave(f, false) : fight(f)) : rite(f) ? leave(f, false) : rest(zone));
 
   /** 行囊裡這種用品還剩哪些，已經用掉的不算 */
-  const carried = (use: string) => (book.current?.save.inventory ?? []).filter((i) => { const d = itemById(i.item); return i.count > 0 && d?.kind === 'tool' && d.use === use; }).map((i) => ({ ...i, count: i.count - spent.filter((x) => x === i.item).length })).filter((i) => i.count > 0);
+  const carried = (use: string) => (book.current?.save.inventory ?? []).filter((i) => { const d = itemById(i.item); return i.count > 0 && d?.kind === 'tool' && d.use === use; }).map((i) => ({ ...i, count: i.count - reservations.current.filter((x) => x === i.item).length })).filter((i) => i.count > 0);
   return {
-    fight, descend, win, finish, depart, retreat, spent: spent.length > 0,
+    fight, descend, win, finish, depart, retreat, spent: usedCount > 0,
     call: (name: string) => { helper.current = name; },
     left: (use: string) => carried(use).reduce((n, i) => n + i.count, 0),
-    spend: (use: string) => { const i = carried(use)[0]; if (i) setSpent([...spent, i.item]); return !!i; },
+    spend: (use: string) => { const i = carried(use)[0]; if (!i) return false; setUsedCount(reservations.current.push(i.item)); return true; },
   };
 }

@@ -1,10 +1,10 @@
 /** 路砧：用材料加強裝備（docs/forge.md）。規則在 engine/gear.ts 與 save/actions.ts，這裡只負責選東西 */
 import { useState } from 'react';
 import type { Gear } from '../content/schema.ts';
-import { cursed, FORGE, forgeable, forged, perkText } from '../engine/gear.ts';
+import { CAP, perksOf, cursed, FORGE, forgeable, forged, perkText } from '../engine/gear.ts';
 import type { GameAction, Result } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
-import { itemById } from './content.ts';
+import { itemById, sets } from './content.ts';
 import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
 import { AnvilWork, ItemFrame } from '../../assets/ui/kit.tsx';
 import { urlNow } from './bundle.ts';
@@ -22,6 +22,7 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
   const gear = own.flatMap(({ i }) => (forgeable(i) && !cursed(i, lifted) ? [i] : [])), stuff = own.filter(({ i }) => i.kind === 'material');
   const total = stuff.reduce((n, s) => n + s.count, 0), nameOf = (g: Gear) => (g.curse ? g.curse.trueName : g.name);
   const one = gear.find((g) => g.id === id), times = one ? tempered[one.id] ?? 0 : 0, need = FORGE[times];
+  const cap = one && perksOf({ ...save.equipment, [one.slot]: one.id }, key => forged(itemById(key), tempered), lifted, sets, save.sylvie)[one.perk.kind] >= CAP[one.perk.kind];
   // 圖還沒下載好就不演，文字和叮叮聲照樣有
   const anvil = done ? urlNow(SHEETS['detail-road-anvil']!.url) : undefined;
   const back = () => { setId(null); setTray([]); setDone(null); };
@@ -34,6 +35,8 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
         <article className="item"><ItemFrame state={FINISH[times]!} name={nameOf(one)}><ItemIcon item={one} /></ItemFrame><div><b>{perkText(forged(one, tempered))}</b>
           <p className="soft">{done ?? (times === 0 ? '還沒有打磨過。' : times === 1 ? '打磨過一次，還可以刻銘。' : '刻過銘了。已經是最好的樣子了。')}</p></div></article>
         {need && !done && <>
+          {cap && <p className="warn">搭配現在這身裝備，這項能力已達上限。換掉其他裝備後，強化才會有差別。</p>}
+          {one.perk.kind === 'time' && save.settings.time === 'off' && <p>開啟計時後才會多出作答時間。</p>}
           <p>{need.name}之後：<b>{perkText(forged(one, { [one.id]: times + 1 }))}</b></p>
           <p className="soft">挑 {need.materials} 份材料放上鐵砧（{tray.length}／{need.materials}），另外要 {need.coins} 金幣。用掉的材料拿不回來。</p>
           {stuff.map(({ i, count }) => { const used = tray.filter((x) => x === i.id).length; return (
