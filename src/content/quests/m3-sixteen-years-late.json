@@ -100,7 +100,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "第二天早上，芬恩把同一雙手套折好，打開，又折好。貨架擺得比平常還整齊。他的褲管上有白白的鹽印，一道比一道高。",
+      "text": "昨天夜裡，你們看見芬恩一個人划船出海。第二天早上，你們到碼頭的攤子找他。他今天不賣東西，只是把同一雙手套折好，打開，又折好。他的褲管上，還有海水乾掉以後的白鹽。",
       "en": "Finn folds the same gloves again and again. There is white salt on his pants.",
       "next": "a02"
     },
@@ -116,14 +116,14 @@
       "type": "line",
       "speaker": "finn",
       "expr": "gentle",
-      "text": "“Thank you for the lamps.” 昨天晚上，我看見了。",
+      "text": "“Thank you for the lamps.” 謝謝你們昨天晚上舉燈。我看見了，知道你們沒有生我的氣。",
       "en": "Thank you for the lamps. I saw them.",
       "next": "a03"
     },
     "a02n": {
       "type": "line",
       "speaker": "dragon",
-      "text": "“Tomorrow.” 你昨天晚上說的。今天就是明天了。",
+      "text": "“Tomorrow.” 你昨天晚上說，明天就去見她。今天就是明天了喔！",
       "en": "You said tomorrow. Now it is tomorrow!",
       "next": "a02m"
     },
@@ -131,7 +131,7 @@
       "type": "line",
       "speaker": "finn",
       "expr": "surprised",
-      "text": "……原來木箱後面有人。“Thank you for the soup.”",
+      "text": "啊，原來你們昨天躲在木箱後面，都聽見了。“Thank you for the soup.” 謝謝你們的湯。",
       "en": "So you were there. Thank you for the soup.",
       "next": "a02s"
     },
@@ -139,20 +139,20 @@
       "type": "line",
       "speaker": "finn",
       "expr": "sad",
-      "text": "夜裡一個人划出去，沒跟岸上說，是我不對。“Sorry.” 早上我去跟漢克說了。",
+      "text": "夜裡一個人划船出去，又沒跟岸上的人說，是我不對。“Sorry.” 今天早上，我也去跟漢克道歉了。",
       "en": "I went out alone. I did not tell you. Sorry. I told Hank this morning.",
       "next": "a03"
     },
     "a03": {
       "type": "narration",
-      "text": "芬恩笑了一下。這個笑來得快，走得也快。他坐到貨箱上，拍拍旁邊，要你們也坐。攤子前面掛著一塊牌子：“Closed.” 今天不賣東西。",
+      "text": "芬恩笑了一下，可是很快又不笑了。他坐到貨箱上，拍拍旁邊，要你們也坐下來。攤子前面掛著一塊牌子：“Closed.” 就是今天休息。",
       "en": "Finn smiles. Then the smile is gone. He sits down. His shop is closed today.",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "finn",
-      "text": "我不暈船。海民的孩子，先會划船，才會走路。",
+      "text": "其實我不會暈船，那是騙你們的。海民的孩子，還沒學會走路，就先學會划船了。",
       "en": "Boats do not make me sick. I can row very well.",
       "next": "a04b"
     },
@@ -167,21 +167,21 @@
     "a04s": {
       "type": "line",
       "speaker": "finn",
-      "text": "她要我看遠的地方。“Look far away.” 我看了三天，看的都是那艘船。",
+      "text": "船長的紙條要我看遠的地方，“Look far away.” 我就看了三天。可是我看來看去，都在看她那艘船。",
       "en": "She wrote, look far away. I did. I looked at her ship for three days.",
       "next": "a05"
     },
     "a04h": {
       "type": "line",
       "speaker": "finn",
-      "text": "她只回我一個字：“Good.” 我看了三天，還是不知道，是哪一種好。",
+      "text": "船長只回了我一個字：“Good.” 我看了三天，還是不知道她是高興，還是在生氣。",
       "en": "She wrote one word. Good. I looked at it for three days.",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "finn",
-      "text": "海莉船長……“She is my mother.” 她是我母親。",
+      "text": "因為海莉船長……“She is my mother.” 她是我母親。",
       "en": "Captain Hailey. She is my mother.",
       "listen": "mother",
       "next": "a06"
@@ -189,14 +189,14 @@
     "a06": {
       "type": "line",
       "speaker": "finn",
-      "text": "這幾夜，我都划到一半，把繩子綁在石樁上，坐一坐，又划回來。",
+      "text": "我好想去見她，又不敢。這幾夜，我都划到一半，把船綁在海底那根石樁上，坐一坐，又划回來。",
       "en": "I row at night. I stop at the post. I sit there. Then I come back.",
       "next": "a06b"
     },
     "a06b": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那裡有一隻螃蟹。牠說：“He never says hello.” 你都不打招呼。",
+      "text": "原來是你！石樁那裡有一隻螃蟹，一直幫你拉著繩子。牠說 “He never says hello.” 你都不跟牠打招呼。",
       "en": "There is a crab there. It says, you never say hello.",
       "next": "a06c"
     },
@@ -204,21 +204,21 @@
       "type": "line",
       "speaker": "finn",
       "expr": "surprised",
-      "text": "有螃蟹？……我還以為，那裡只有我一個人。",
+      "text": "那裡有螃蟹？……我一直以為，晚上只有我一個人在那裡。",
       "en": "A crab? I thought I was alone.",
       "next": "a06d"
     },
     "a06d": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "都划到那裡了，怎麼不划過去呢？",
+      "text": "你都已經划那麼近了，為什麼不敢過去見她呢？",
       "en": "You were so close. Why don't you go to her?",
       "next": "t01"
     },
     "t01": {
       "type": "tale",
       "title": "七天",
-      "text": "「十四歲那年春天，我站在碼頭上，手裡捏著一封沒有名字的信。\n\n海民的規矩，滿十四歲，就可以自己接一件差事。接了，就要做完。我跟母親說，信一送到，我就回船上。\n\n她問我：『幾天？』\n\n我看了看這個港口，才這麼幾扇門。我說，七天。\n\n她叫我靠著船艙的木柱站好，在我頭頂的地方做了記號，等我走開，再用小刀刻成一道線。她說，去吧，七天長不高的。\n\n船跟著季節走，下一次繞回來，是冬天。我在碼頭替人搬貨，一扇門一扇門地敲。冬天到了，信還在我手上。\n\n那天半夜，很遠的海上亮著一盞船燈，我一看就知道是誰。信沒有送到，我怎麼上船呢？我站在第二根燈柱後面，站在燈照不到的那一邊，看到天亮。\n\n第二年，我想，再給我一年。\n\n第五年，我想，她一定生氣了。\n\n第十年，我想，她說不定連我的樣子都忘了。\n\n現在，信送到了，霧鐘也響了。她的船停得這麼近，還問起了我。我再也沒有理由了。\n\n遲到七天，說一句對不起就好。遲到十六年，要說幾句？」",
+      "text": "「我十四歲那年冬天，珂拉請我們把一封信交給她姊姊。到了春天，我帶著信上岸，才發現名字不見了，不知道該送給誰。\n\n海民有一條規矩，滿十四歲，就可以自己接一件差事。接了，就要做完。我跟母親說，信一送到，我就回船上。\n\n她問我：『要幾天？』\n\n我看了看這個港口，才這麼幾扇門。我說，七天。\n\n她叫我靠著船艙的木柱站好，在我頭頂的地方刻了一道線，記下我多高。她說，去吧，七天長不高的。\n\n可是我敲了每一扇門，還是找不到收信的人。冬天到了，母親的船繞回來了，信還在我手上。\n\n那天半夜，很遠的海上亮著一盞船燈，我一看就知道是她。可是信沒有送到，我怎麼有臉回船上呢？我躲在第二根燈柱後面，躲在燈照不到的那一邊，看著她的船，一直看到天亮。\n\n第二年，我想，再給我一年。\n\n第五年，我想，她一定生氣了。\n\n第十年，我想，她說不定連我的樣子都忘了。\n\n現在，信終於送到了。她的船停得這麼近，還問起了我。我再也沒有理由不去了。\n\n可是，遲到七天，說一句對不起就好。遲到十六年，要說幾句才夠？」",
       "glossary": [
         {
           "word": "差事",
@@ -233,7 +233,7 @@
     },
     "a07": {
       "type": "narration",
-      "text": "幼龍低頭數自己的爪子，數完了，沒有把答案說出來。北邊的雲壓得很低，碼頭上的旗子一面接一面動了起來。",
+      "text": "幼龍想幫他算，低頭數自己的爪子，可是數不出來。這時候，北邊的雲壓得很低，碼頭上的旗子一面接一面動了起來。北風快到了。北風一來，海民的船就要開走。",
       "en": "The little dragon counts, but it does not talk. Look at the flags. They are moving.",
       "next": "a08"
     },
@@ -241,7 +241,7 @@
       "type": "line",
       "speaker": "finn",
       "expr": "sad",
-      "text": "“Next winter.” 明年冬天，我再去見她。這句話，我每年都說一遍。",
+      "text": "“Next winter.” 算了，明年冬天，我再去見她吧。……唉，這句話，我每年都說一遍。",
       "en": "Next winter, I say. Next winter, I will see her. I say it every year.",
       "next": "a09"
     },
@@ -249,35 +249,35 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "gentle",
-      "text": "旅店裡，也有一個人等了十六年。去問問等的人吧。",
+      "text": "瑪莎等珂拉，也等了十六年。你不知道等的人心裡怎麼想，我們就去問問她吧。",
       "en": "Martha waited for sixteen years, too. Go and ask her.",
       "listen": "ask",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "芬恩在旅店門口擦鞋底，擦了左腳擦右腳，又擦左腳。瑪莎正在盛湯。她看了他一眼，走過來，把門推得更開。",
+      "text": "你們陪芬恩走到旅店。他在門口擦鞋底，擦了左腳擦右腳，又擦左腳，就是不進去。瑪莎正在盛湯，看見他，走過來把門推得更開。",
       "en": "Finn cleans his shoes again and again. Martha opens the door for him.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "你一天要喝兩碗，今天連一碗都沒有。坐下。",
+      "text": "你平常一天要喝兩碗湯，今天怎麼連一碗都沒來喝？快坐下。",
       "en": "You eat here every day. But not today. Sit down.",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "finn",
-      "text": "要是珂拉今天回來了，你會先罵她，還是先問她？",
+      "text": "瑪莎，要是珂拉今天回來了，妳會罵她嗎？她遲到了這麼久。",
       "en": "What if Cora comes back today? Will you be angry?",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "先問。問她吃飽了沒有。",
+      "text": "罵她做什麼？我會先問她，吃飽了沒有。",
       "en": "No. I will ask, are you hungry?",
       "listen": "hungry",
       "next": "b05"
@@ -285,7 +285,7 @@
     "b05": {
       "type": "line",
       "speaker": "finn",
-      "text": "然後呢？",
+      "text": "問完以後呢？妳會不會問她，為什麼這麼晚才回來？",
       "en": "And then?",
       "next": "b06"
     },
@@ -293,20 +293,20 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "gentle",
-      "text": "然後，她那碗湯涼了，我得去換一碗熱的。",
+      "text": "哪有空問那個？她那碗湯一定涼了，我得趕快去換一碗熱的。",
       "en": "Then I will get her some hot soup.",
       "next": "b07"
     },
     "b07": {
       "type": "narration",
-      "text": "芬恩看著靠門的那只碗，把礁石外那艘船的事，從頭說了一遍。他還沒說完，瑪莎已經解下圍裙，找出一只有蓋子的陶罐，把湯裝了進去。",
+      "text": "芬恩看著靠門的那只碗，終於把母親的事從頭說了一遍。他還沒說完，瑪莎已經解下圍裙，找出一個有蓋子的陶罐，把熱湯裝了進去。",
       "en": "Finn tells her about his mother. Martha puts some soup in a pot. She takes her coat.",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "你替我敲遍了全港的門。這一扇，我陪你敲。",
+      "text": "你為了替珂拉送信，敲遍了全港的門。現在換我陪你，去敲你母親的門。",
       "en": "You knocked on every door for me. I will go with you to this one.",
       "listen": "every",
       "next": "b09"
@@ -315,13 +315,13 @@
       "type": "line",
       "speaker": "finn",
       "expr": "sad",
-      "text": "可是，我要說什麼？海語我說了一輩子，剛剛全忘了。",
+      "text": "可是，我要跟她說什麼？我說了一輩子海語，剛剛一緊張，全忘光了。",
       "en": "What do I say? I forgot all my words!",
       "next": "b09a"
     },
     "b09a": {
       "type": "narration",
-      "text": "他把想說的話，先用我們平常說的洛恩話，斷斷續續說給你聽：「先讓她知道，我是誰。再來，承認我遲到了。告訴她，信到家了。最後，問她……我可不可以進去。」",
+      "text": "你叫他先用平常的話，慢慢告訴你。他說：「我想先讓她知道，我是誰。再跟她說，我遲到了。然後告訴她，信到家了。最後問她……我可不可以進去。」",
       "en": "He tells you what he wants to say. There are four things. Can you help him?",
       "next": "o01"
     },
@@ -340,7 +340,7 @@
     },
     "b10": {
       "type": "narration",
-      "text": "蒂莉把洗好的鍋蓋頂在頭上，扮船長。芬恩對著她大聲練習，第一次就說成了：“I am soup. The letter is late. Can I come home?”",
+      "text": "蒂莉把洗好的鍋蓋頂在頭上，扮成船長，讓芬恩練習。芬恩太緊張，全說錯了：“I am soup. The letter is late. Can I come home?” 我是湯，信遲到了，我可以回家嗎？",
       "en": "Tilly is the captain. Finn tries. I am soup! The letter is late! Can I come home?",
       "next": "b11"
     },
@@ -348,110 +348,110 @@
       "type": "line",
       "speaker": "girl",
       "expr": "excited",
-      "text": "不行，重來！船長不認識湯。",
+      "text": "不行，重來！船長又不認識湯！",
       "en": "No, no! The captain does not know any soup. Try again!",
       "next": "b12"
     },
     "b12": {
       "type": "narration",
-      "text": "練到第四次，總算一句也沒有錯。蒂莉把鍋蓋拿下來，抱在胸前。「最後那一句，」她說，「你說得太小聲了，門會聽不見。」",
+      "text": "練到第四次，芬恩總算一句也沒有說錯。蒂莉把鍋蓋拿下來，抱在胸前。「只有最後那一句，你說得太小聲了。」她說，「這樣你母親會聽不見。」",
       "en": "He tries four times. Now it is right. But the last one is too quiet, says Tilly.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "趁天還沒有黑，浪也還小，漢克把小船拉到棧橋邊。船尾刻著：「先扣好，再坐好。」他檢查每個人的軟木背心，扣好一個，才扶一個上船。五個人，一條龍，剛好坐滿。",
+      "text": "趁天還沒有黑，浪也還小，你們到棧橋坐漢克的小船，要去見海莉船長。漢克檢查每個人的軟木背心，扣好一個，才扶一個上船。五個人，一條龍，剛好坐滿。",
       "en": "The sea is quiet. Hank checks your vests. Then you get in the boat, one by one. Five people and one dragon!",
       "next": "c02"
     },
     "c02": {
       "type": "line",
       "speaker": "finn",
-      "text": "安諾，我們去大船那邊，夜裡就回來。“I am telling you.”",
+      "text": "安諾，我們要去大船那邊，夜裡就回來。“I am telling you.” 這次我有先跟你說喔。",
       "en": "Arno, we are going to the ship. We will be back tonight. I am telling you.",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "man",
-      "text": "規矩第二條，出港跟岸上的人說。好，我記下來了。",
+      "text": "好，出海以前要先告訴岸上的人，這是第二條規矩。我記下來了。",
       "en": "Good. That is rule number two. I wrote it down.",
       "next": "c03a"
     },
     "c03a": {
       "type": "line",
       "speaker": "sailor",
-      "text": "從上面數第二級石階，浪一打上去，你就晃燈。那我們今晚就睡大船上。",
+      "text": "你幫我們看著石階。浪要是打到從上面數第二級，你就晃燈，表示回來太危險，我們今晚就睡在大船上。",
       "en": "Watch the steps. Big waves? Then move your lamp. We will sleep on the ship.",
       "next": "c04"
     },
     "c04": {
       "type": "narration",
-      "text": "芬恩自己划槳，划得又直又穩。划到一半，水面上露出一小截黑黑的石樁，他的槳停住了。小船在水上輕輕地轉。連幼龍都閉著嘴。",
+      "text": "芬恩自己划船，划得又直又穩。划到一半，水面上露出一小截黑黑的石樁，他忽然不划了。小船在水上輕輕地轉。大家都看著他，連幼龍也不敢說話。",
       "en": "Finn rows. He sees the top of the post. He stops. The boat turns slowly.",
       "next": "c05"
     },
     "c05": {
       "type": "line",
       "speaker": "finn",
-      "text": "每次，都是到這裡。",
+      "text": "我每次都是划到這裡，就不敢再過去了。",
       "en": "It is always here.",
       "next": "c06"
     },
     "c06": {
       "type": "narration",
-      "text": "瑪莎把陶罐放到他懷裡。罐子圓圓的，還有一點溫，要兩隻手才抱得穩。芬恩的手沒有空了。漢克就坐在他對面，伸長手把槳接過來，往前划。誰也沒有站起來。",
+      "text": "瑪莎想了一個辦法。她把陶罐放到芬恩懷裡，罐子圓圓的，要兩隻手才抱得穩。這樣芬恩就不能往回划了。漢克坐在他對面，把槳接過來，繼續往大船划。",
       "en": "Martha gives him the soup. He needs two hands for it. So Hank takes the oars. Everyone sits still.",
       "next": "c06a"
     },
     "c06a": {
       "type": "narration",
-      "text": "“Ahoy!” 圖莉的大嗓門先到，有扶手的木階才跟著放下來。她看見漢克，點點頭。漢克看見她，拍拍胸口。這幾天他天天送湯來，兩個人已經練熟了。",
+      "text": "“Ahoy!” 圖莉在大船上打招呼，放下有扶手的木階。她看見漢克，學港口的人點點頭。漢克看見她，學海民拍拍胸口。這幾天他天天送湯來，兩個人已經很熟了。",
       "en": "Ahoy! It is Tully. She has a very big voice. Hank comes here with soup every day. They are friends now.",
       "next": "c06b"
     },
     "c06b": {
       "type": "narration",
-      "text": "先摘帽子，再報名字，說從哪裡來。輪到瑪莎了：“I am Martha. I am from——” 她停在那裡。這一次，沒有人催她說下半句。圖莉伸出手，扶她走上甲板。",
+      "text": "照海民的規矩，先摘帽子，再報名字，說從哪裡來。輪到瑪莎了：“I am Martha. I am from——” 她又停住了，還是想不起來。圖莉沒有催她，伸出手扶她走上甲板。",
       "en": "You say your names. I am Martha, I am from... Martha stops. That is OK. Tully takes her hand.",
       "next": "c07"
     },
     "c07": {
       "type": "narration",
-      "text": "最後是芬恩。他解開橘紅色的頭巾，捲捲的黑頭髮一下子全跑了出來。“I am Finn. I am from……” 他低頭看看腳下的甲板，“……here.” 是從這裡來的。",
+      "text": "最後是芬恩。他解開橘紅色的頭巾，露出捲捲的黑頭髮。“I am Finn. I am from……” 他低頭看看腳下的甲板，“……here.” 我是芬恩，我是從這裡來的。",
       "en": "Finn takes off his orange scarf. I am Finn. I am from... He looks down at the ship. Here.",
       "next": "c09"
     },
     "c09": {
       "type": "narration",
-      "text": "一個收繩子的老水手抬起頭，手裡的繩子滑到甲板上。圖莉往船尾那扇小門指了指。大家從來沒有聽過她這麼小聲說話：“She is in there.”",
+      "text": "一個收繩子的老水手抬起頭，認出了芬恩，手裡的繩子掉到甲板上。圖莉往船尾那扇小門指了指，難得這麼小聲說話：“She is in there.” 她在裡面。",
       "en": "An old sailor looks up. His rope falls down. Tully points to a small door. She is in there, she says softly.",
       "next": "c10"
     },
     "c10": {
       "type": "narration",
-      "text": "船艙的門很舊，把手磨得圓圓的。芬恩把湯抱在懷裡，空出一隻手。瑪莎也舉起手。叩，叩，叩，兩個人一起敲。",
+      "text": "船艙的門很舊，把手磨得圓圓的。芬恩抱著湯，不敢動。瑪莎對他點點頭，舉起手。叩，叩，叩，兩個人一起敲了門。",
       "en": "They knock on the door together. Knock, knock, knock.",
       "listen": "knock",
       "next": "c11"
     },
     "c11": {
       "type": "narration",
-      "text": "開門的女人白頭髮剪得很短，一手拿筆，一手拿著帽子。她的帽子早就摘好了。她看見瑪莎，看見你，然後看見芬恩。筆尖的墨滴到地板上，一滴，兩滴。",
+      "text": "開門的是海莉船長。她一手拿筆，一手拿著帽子，早就把帽子摘下來等著了。她看見瑪莎，看見你，然後看見芬恩，一動也不動，筆尖的墨滴到地板上都不知道。",
       "en": "A woman opens the door. She has short white hair. Her hat is in her hand. She looks at Finn for a long time.",
       "next": "c12"
     },
     "c12": {
       "type": "line",
       "speaker": "elder",
-      "text": "“You are late.”",
+      "text": "“You are late.” 你遲到了。",
       "en": "You are late.",
       "listen": "late",
       "next": "c13"
     },
     "c13": {
       "type": "narration",
-      "text": "你遲到了。她只說了這一句。船艙裡的燈隨著船搖過來，又搖過去，照著她，再照著他。",
+      "text": "她只說了這一句，臉上看不出是不是在生氣。芬恩緊張得把陶罐抱得緊緊的。大家都在等他說話。",
       "en": "That is all she says. The lamp moves. Nobody moves.",
       "next": "c14"
     },
@@ -459,53 +459,53 @@
       "type": "line",
       "speaker": "finn",
       "expr": "sad",
-      "text": "“I am Finn. I am late. The letter is home.”",
+      "text": "“I am Finn. I am late. The letter is home.” 我是芬恩。我遲到了。信到家了。",
       "en": "I am Finn. I am late. The letter is home.",
       "next": "c15"
     },
     "c15": {
       "type": "narration",
-      "text": "我是芬恩，我遲到了，信到家了。三句都對。還剩最後一句，芬恩低頭看著懷裡的湯，吸了一口氣。這一次，他說得很大聲。",
+      "text": "三句都說對了，還剩最後一句。芬恩低頭看著懷裡的湯，想起蒂莉說他太小聲，就深深吸了一口氣。這一次，他說得很大聲。",
       "en": "One more. He takes a breath. This time, he says it loud.",
       "next": "c16"
     },
     "c16": {
       "type": "line",
       "speaker": "finn",
-      "text": "“Can I come in?”",
+      "text": "“Can I come in?” 我可以進去嗎？",
       "en": "Can I come in?",
       "next": "c17"
     },
     "c17": {
       "type": "narration",
-      "text": "每年冬天，海民在很遠的海上停一夜，等遠燈島的塔燈答一聲「進來」。今年聽見鐘聲，他們才停到礁石外面來。塔燈還是沒有答話。海莉退後一步，把門口讓出來。",
+      "text": "海莉聽了，眼睛溼了。十六年來，她的船每年冬天都在外海等，等塔燈對她說一聲「進來」，卻一直沒有等到。她知道等這句話有多難受。她退後一步，把門口讓出來。",
       "en": "Every winter, the ships wait for the tower. It never answers them. Hailey steps back. Now the door is open.",
       "next": "c18"
     },
     "c18": {
       "type": "line",
       "speaker": "elder",
-      "text": "“Come in.”",
+      "text": "“Come in.” 進來吧。",
       "en": "Come in.",
       "listen": "come",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "text": "船艙很小，中間有一根粗木柱，柱上全是刀刻的短線，旁邊刻著歲數。底下幾道擠在一起，六、七、八、九，一直刻到十四。",
+      "text": "你們走進船艙。船艙很小，中間有一根粗木柱，柱子上刻著一道一道的短線，旁邊寫著歲數。底下幾道擠在一起，六、七、八、九，一直刻到十四。這是芬恩小時候量身高的地方。",
       "en": "There is a post in the room. It has many lines. Six, seven, eight, nine. They go up to fourteen.",
       "next": "d02"
     },
     "d02": {
       "type": "line",
       "speaker": "finn",
-      "text": "十四這一道，我記得。她說，七天長不高的。",
+      "text": "十四歲這一道，就是我上岸那天刻的。她說，七天長不高的。",
       "en": "I remember this one. I was fourteen.",
       "next": "d03"
     },
     "d03": {
       "type": "narration",
-      "text": "十四的上面，還有線。十五，十六，十七……一道比一道高。幼龍從下面數上去，數得很小聲。十四的上面，一共十六道。",
+      "text": "可是十四的上面，還有線。十五，十六，十七……一道比一道高。幼龍從下面數上去，十四的上面，一共又多了十六道。",
       "en": "But there are more lines. Fifteen, sixteen, seventeen. The dragon counts them. Sixteen more lines!",
       "next": "d04"
     },
@@ -513,73 +513,73 @@
       "type": "line",
       "speaker": "finn",
       "expr": "surprised",
-      "text": "這些不是我。我又不在。“I was not here.”",
+      "text": "這些不是我呀。我又不在船上，怎麼會有十五歲、十六歲的線？“I was not here.”",
       "en": "This is not me. I was not here.",
       "next": "d05"
     },
     "d05": {
       "type": "line",
       "speaker": "elder",
-      "text": "“I guessed. One line, every winter.”",
+      "text": "“I guessed. One line, every winter.” 我猜的。每年冬天刻一道。",
       "en": "I guessed. One line, every winter.",
       "listen": "guessed",
       "next": "d05a"
     },
     "d05a": {
       "type": "narration",
-      "text": "用猜的。每年冬天，船繞回三燈港外面，她就猜一猜他長了多高，在柱子上刻一道。最上面那一道還很新，柱腳落著一點木屑，沒有掃。",
+      "text": "原來每年冬天，船繞回三燈港外面，海莉就猜一猜芬恩又長高了多少，在柱子上刻一道。最上面那一道還很新，柱子底下掉著一點木屑。",
       "en": "She did not see him. But every winter, she made a new line. The top one is very new.",
       "next": "d06"
     },
     "d06": {
       "type": "narration",
-      "text": "芬恩走過去，背貼著木柱站好，跟十四歲那年一樣。最上面那一道刻著「三十」，比他的頭頂還高出一個頭。",
+      "text": "芬恩走過去，背貼著木柱站好，跟十四歲那年一樣。最上面那一道刻著「三十」，比他高出了一個頭。",
       "en": "Finn stands by the post. The top line is very high. He is not that tall!",
       "next": "d07"
     },
     "d07": {
       "type": "line",
       "speaker": "elder",
-      "text": "“You were always hungry. So I guessed tall.”",
+      "text": "“You were always hungry. So I guessed tall.” 你老是喊餓，我就猜你會長得很高。",
       "en": "You were always hungry. So I guessed tall.",
       "next": "d08"
     },
     "d08": {
       "type": "narration",
-      "text": "他小時候老是喊餓，她就想，這孩子一定會長得很高。瑪莎聽懂了，背過身去開陶罐的蓋子，開了好久。那只蓋子，平常她一根手指頭就掀開了。",
+      "text": "大家都笑了，芬恩也笑了，眼睛卻紅紅的。瑪莎背過身去，假裝在開陶罐的蓋子，其實是在偷偷擦眼淚。",
       "en": "Martha opens the soup pot. It takes her a very long time.",
       "next": "d08a"
     },
     "d08a": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "跟她說，我也有一只碗。每天晚上都擺，擺了十六年。",
+      "text": "你幫我跟船長說，我家也有一只碗，是留給我妹妹的。我每天晚上都擺，擺了十六年。",
       "en": "Tell her, I have a bowl. I put it on the table every night. For sixteen years.",
       "next": "d08b"
     },
     "d08b": {
       "type": "narration",
-      "text": "你替她說成海語。海莉低頭看那只陶罐，看了一會兒。她想知道，擺了那麼久，湯會不會涼：“Does the soup get cold?”",
+      "text": "你替她說成海語。海莉低頭看著那個陶罐，問了一句：“Does the soup get cold?” 等那麼久，湯會不會涼？",
       "en": "You tell Hailey. She asks one question. Does the soup get cold?",
       "next": "d08c"
     },
     "d08c": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "“Yes. Every night.”",
+      "text": "“Yes. Every night.” 會。每天晚上都會涼。",
       "en": "Yes. Every night.",
       "listen": "night",
       "next": "d08d"
     },
     "d08d": {
       "type": "narration",
-      "text": "海莉點點頭，她懂。她挪出半張椅子，瑪莎坐了下來。兩個人並排坐著，一起看木柱上的那些線。",
+      "text": "海莉點點頭，她懂。她每年刻一道線，瑪莎每晚擺一只碗，兩個人都在等一個人回家。她挪出半張椅子，瑪莎坐了下來，和她一起看木柱上的線。",
       "en": "Hailey gives her half of the chair. They sit and look at the lines.",
       "next": "d09"
     },
     "d09": {
       "type": "narration",
-      "text": "桌上攤著一本航海簿。海莉看見你在看，就把燈推過來，點了點頭。簿子是用海語寫的，你一行一行，念成洛恩話。",
+      "text": "桌上攤著一本航海簿，記著船每天到了哪裡。海莉看見你在看，就把燈推過來，點點頭，表示你可以讀。簿子是用海語寫的，你一行一行，念成大家聽得懂的話。",
       "en": "There is a book on the table. Hailey gives you the lamp. You can read it, she says.",
       "next": "p01"
     },
@@ -659,28 +659,28 @@
     },
     "e01": {
       "type": "narration",
-      "text": "你念完最後一行，把手從簿子上拿開。海莉看著燈，芬恩看著地板。湯放在桌上，一口也沒有動。",
+      "text": "你念完最後一行，誰也沒有說話。原來每年冬天，芬恩在岸上看著船，海莉也在船上看著他。海莉看著燈，芬恩看著地板，兩個人都不好意思抬頭。",
       "en": "You close the book. Hailey looks at the lamp. Finn looks at the floor.",
       "next": "e02"
     },
     "e02": {
       "type": "line",
       "speaker": "finn",
-      "text": "“It was me.” 燈柱旁邊那個人，是我。",
+      "text": "“It was me.” 那個站在燈柱旁邊的人，就是我。",
       "en": "It was me. By the lamp.",
       "next": "e03"
     },
     "e03": {
       "type": "line",
       "speaker": "elder",
-      "text": "“I know.”",
+      "text": "“I know.” 我知道。",
       "en": "I know.",
       "listen": "know",
       "next": "e03a"
     },
     "e03a": {
       "type": "narration",
-      "text": "她早就知道了。她把燈推近一點，指給他看。從第二年起，每一年的字旁邊都畫著一根小小的燈柱，柱子旁邊站著一個小人，一年比一年高。",
+      "text": "她把燈推近一點，指給他看。從第二年起，每一年的字旁邊都畫著一根小小的燈柱，柱子旁邊站著一個小人，一年比一年高。",
       "en": "She points to the page. There are small pictures on it. A lamp, and a boy next to it.",
       "next": "e04"
     },
@@ -688,13 +688,13 @@
       "type": "line",
       "speaker": "finn",
       "expr": "sad",
-      "text": "紙條上只有那幾個字，我看不出你生不生氣。“Are you angry?”",
+      "text": "妳的紙條好短，我看不出妳有沒有生氣。我一直很怕。“Are you angry?” 妳生我的氣嗎？",
       "en": "Your note was very short. Are you angry?",
       "next": "e05"
     },
     "e05": {
       "type": "narration",
-      "text": "海莉沒有回答。她把航海簿翻到最後，從書皮裡抽出一塊摺了又摺的帆布，放在他手上。布上的字，墨色已經淡了。",
+      "text": "海莉沒有回答。她把航海簿翻到最後，從書皮裡抽出一塊摺了又摺的帆布，放在他手上。布上寫著字，墨水的顏色已經淡了。芬恩看不下去，請你替他念。",
       "en": "Hailey does not answer. She gives him an old piece of cloth. There are words on it.",
       "next": "p02"
     },
@@ -776,27 +776,27 @@
       "type": "line",
       "speaker": "finn",
       "expr": "sad",
-      "text": "我要是早一點上船……",
+      "text": "原來妳早就寫了，妳沒有生氣……我要是早一點上船就好了。",
       "en": "I was so slow.",
       "next": "e06a"
     },
     "e06a": {
       "type": "line",
       "speaker": "elder",
-      "text": "“I did not send it. I was slow, too.”",
+      "text": "“I did not send it. I was slow, too.” 我沒有把信寄出去。我也太慢了。",
       "en": "I did not send it. I was slow, too.",
       "listen": "slow",
       "next": "e07"
     },
     "e07": {
       "type": "narration",
-      "text": "信沒有寄，她說，她也很慢。芬恩照著原來的摺痕，把帆布摺好。貨架最裡面那一格，只放著一張小紙條，現在有伴了。",
+      "text": "芬恩把帆布小心地摺好，收進懷裡。他要把它放進貨架最裡面那一格，和船長給他的紙條放在一起。",
       "en": "Finn folds the cloth. There is a small note in his shop. Now the note has a friend.",
       "next": "e08"
     },
     "e08": {
       "type": "narration",
-      "text": "海莉叫他再靠著木柱站好。她踮起腳，拿航海簿平平地壓在他頭頂上，用筆在柱子上點了一個記號。等他走開，她才拿小刀刻成線。比猜的那一道，矮了一個頭。",
+      "text": "海莉叫他再靠著木柱站好。她踮起腳，拿航海簿平平地壓在他頭頂上，在柱子上刻了一道新的線。這一道，比她猜的矮了一個頭。",
       "en": "Hailey puts her book on his head. She makes a new line. It is not so high.",
       "next": "e09"
     },
@@ -804,26 +804,26 @@
       "type": "line",
       "speaker": "elder",
       "expr": "gentle",
-      "text": "“This one is not a guess.”",
+      "text": "“This one is not a guess.” 這一道不是猜的，是真的。",
       "en": "This one is not a guess.",
       "next": "e10"
     },
     "e10": {
       "type": "narration",
-      "text": "這一道不用猜，是真的。該喝湯了。湯只有一罐，分成好幾只小碗，一個人剛好兩口。瑪莎用她會的一點點海語說：“Sorry. The soup is cold.”",
+      "text": "刻好線，該喝湯了。湯只有一罐，分成好幾只小碗，一個人剛好兩口。瑪莎用她會的一點點海語說：“Sorry. The soup is cold.” 對不起，湯涼了。",
       "en": "Everyone gets some soup. Sorry, says Martha. The soup is cold.",
       "next": "e11"
     },
     "e11": {
       "type": "line",
       "speaker": "elder",
-      "text": "“It is good. It is always good.”",
+      "text": "“It is good. It is always good.” 很好喝。每一次都很好喝。",
       "en": "It is good. It is always good.",
       "next": "e12"
     },
     "e12": {
       "type": "narration",
-      "text": "漢克送來的湯，她天天喝光。她把碗推過來，還要。芬恩也把碗推過來。兩隻手伸得一樣快，連歪頭的樣子都一模一樣。瑪莎把自己那兩口也倒了出來，一人一口。",
+      "text": "這幾天漢克送來的湯，海莉都喝得一滴不剩。她把碗推過來，還想要。芬恩也把碗推過來。兩個人連歪頭的樣子都一模一樣。瑪莎笑了，把自己那兩口也倒給他們。",
       "en": "She wants more. Finn wants more, too. They look just the same.",
       "listen": "same",
       "next": "g01"
@@ -831,13 +831,13 @@
     "g01": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "替我問船長一件事。東邊來的那艘船，跟我妹妹說了什麼？",
+      "text": "請你替我問船長一件事。十六年前那個晚上，有一艘船從東邊來，跟我妹妹說了話，她就急著回家了。船長聽見他們說什麼嗎？",
       "en": "Please ask her. A boat came from the east that night. What did it say to my sister?",
       "next": "g02"
     },
     "g02": {
       "type": "narration",
-      "text": "你把話說成海語。海莉翻出一本更舊的簿子，找到那一頁：「天快亮，又來了一艘船。從東邊的」後面白白一塊，連你也看不見字。",
+      "text": "你把話說成海語。海莉翻出一本更舊的簿子，找到那一頁：「天快亮，又來了一艘船。從東邊的」後面應該有地名，卻是一塊白的，連你也看不見字。",
       "en": "Hailey looks in an older book. A boat came from the east. But the name of the place is gone.",
       "listen": "gone",
       "next": "g03"
@@ -845,33 +845,33 @@
     "g03": {
       "type": "line",
       "speaker": "elder",
-      "text": "“I remember the boat. Not the words.”",
+      "text": "“I remember the boat. Not the words.” 我記得那艘船，卻不記得他們說了什麼。",
       "en": "I remember the boat. I do not remember the words.",
       "next": "g04"
     },
     "g04": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "船您記得，說的話卻忘了。連您自己寫下來的地名，也不見了。",
+      "text": "又是一樣的事。連您自己親手寫下來的地名，也不見了。",
       "en": "You wrote the name. And it is gone.",
       "next": "g05"
     },
     "g05": {
       "type": "narration",
-      "text": "圖莉的大嗓門從甲板上傳下來：“Wind at dawn!” 天一亮就起北風，船一定得走。漢克望望窗外的浪，說：「再坐一下。喝完這碗，我們就回岸上。」",
+      "text": "這時候，圖莉在甲板上大喊：“Wind at dawn!” 天一亮就起北風，船一定得走。漢克看看窗外的浪，說：「浪還不大，再坐一下。喝完這碗，我們就要回岸上了。」",
       "en": "Wind at dawn! It is Tully. The ship must go in the morning. You must go back soon.",
       "next": "g06"
     },
     "g06": {
       "type": "line",
       "speaker": "elder",
-      "text": "“Ship, or shore?”",
+      "text": "“Ship, or shore?” 芬恩，你要回船上，還是留在岸上？",
       "en": "Ship, or shore?",
       "next": "x00"
     },
     "x00": {
       "type": "choice",
-      "prompt": "上船，還是留在岸上？芬恩沒有馬上回答。他轉過頭來問你：“What do you think?”",
+      "prompt": "上船，還是留在岸上？芬恩沒有馬上回答。他轉過頭來問你：“What do you think?” 你覺得呢？",
       "options": [
         {
           "text": "上船。這裡有人替他留著床。",
@@ -899,26 +899,26 @@
       "type": "line",
       "speaker": "finn",
       "expr": "gentle",
-      "text": "我也想。“I really do.”",
+      "text": "我也想上船。“I really do.” 真的，我好想回來。",
       "en": "I want to go. I really do.",
       "next": "x02"
     },
     "x02": {
       "type": "narration",
-      "text": "艙房角落有一張小床，毯子疊得方方正正。他坐下去，膝蓋差點頂到下巴。他笑出聲來，笑完了，眼睛看著瑪莎。",
+      "text": "船艙的角落有一張小床，毯子疊得方方正正，是他小時候睡的。他坐下去，膝蓋差點頂到下巴。他笑出聲來，笑完了，卻轉頭看著瑪莎。",
       "en": "He sits on his old bed. It is too small for him now. He laughs. Then he looks at Martha.",
       "next": "x03"
     },
     "x03": {
       "type": "line",
       "speaker": "finn",
-      "text": "可是，信到家了，珂拉還沒有。敲門這件事，全王國我最會。",
+      "text": "可是，信到家了，珂拉還沒有回家。要一家一家敲門找人，全王國沒有人比我更會。我想先把她找回來。",
       "en": "The letter is home. Cora is not. And I am very good at knocking on doors.",
       "next": "x04"
     },
     "x04": {
       "type": "narration",
-      "text": "他把橘紅色的頭巾綁在床頭，綁的是海民的結，兩個圈，一大一小：“Save my bed.”",
+      "text": "他把橘紅色的頭巾綁在床頭，綁的是海民的結，兩個圈，一大一小。“Save my bed.” 替我留著床，我還會回來睡。",
       "en": "Finn ties his orange scarf to the bed. Save my bed.",
       "listen": "save",
       "next": "x05"
@@ -927,27 +927,27 @@
       "type": "line",
       "speaker": "elder",
       "expr": "gentle",
-      "text": "“I always do.”",
+      "text": "“I always do.” 我一直都替你留著。",
       "en": "I always do.",
       "next": "x06"
     },
     "x06": {
       "type": "narration",
-      "text": "這張床，她一直都留著。她伸手把頭巾的結拉緊一點，再把毯子的角撫平。毯子上沒有灰，一點也沒有。",
+      "text": "海莉伸手把頭巾的結拉緊一點，再把毯子的角拉平。床空了十六年，毯子上卻一點灰塵也沒有，因為她每天都在擦。",
       "en": "She saves his bed every day. The bed is very clean.",
       "next": "h01"
     },
     "y01": {
       "type": "line",
       "speaker": "finn",
-      "text": "你也這樣想？……對，信到家了，珂拉還沒有。",
+      "text": "你也這樣想？……對，信到家了，珂拉還沒有回家。我想去找她。",
       "en": "You think so, too? The letter is home. But Cora is not.",
       "next": "y02"
     },
     "y02": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "不用為了我留下來。",
+      "text": "你好不容易才見到母親。不用為了我們家的事留下來。",
       "en": "You do not have to stay for me.",
       "next": "y03"
     },
@@ -955,27 +955,27 @@
       "type": "line",
       "speaker": "finn",
       "expr": "smile",
-      "text": "是我自己還想敲門。才敲完一個港口呢。",
+      "text": "不只是為了你們，是我自己想去。我才敲完一個港口的門，外面還有好多門呢！",
       "en": "No. I want to do this. There are more doors out there.",
       "next": "y04"
     },
     "y04": {
       "type": "narration",
-      "text": "你把他的話說成海語。海莉聽完，走到船尾，從掛鉤上拿下一盞提燈，放在芬恩手裡。那裡本來掛著兩盞，現在剩下一盞。",
+      "text": "你把他的話說成海語。海莉聽完，走到船尾，從掛鉤上拿下一盞提燈，放在芬恩手裡。那裡本來掛著兩盞燈，現在剩下一盞。",
       "en": "Hailey takes a lamp from the ship. She gives it to Finn. Now she has only one.",
       "next": "y05"
     },
     "y05": {
       "type": "line",
       "speaker": "elder",
-      "text": "“Bring it back.”",
+      "text": "“Bring it back.” 要拿回來還我。",
       "en": "Bring it back.",
       "listen": "bring",
       "next": "y06"
     },
     "y06": {
       "type": "narration",
-      "text": "要還的，只是借他。海莉把提把放進他手裡，又握了一下才鬆開。芬恩點頭，點了兩次。",
+      "text": "這盞燈不是送他的，是借他的。要還燈，他就得回來見她。海莉把提把放進他手裡，又握了一下才鬆開。芬恩點頭，點了兩次。",
       "en": "It is not a present. He must give it back next winter. Finn says yes.",
       "next": "h01"
     },
@@ -983,58 +983,58 @@
       "type": "line",
       "speaker": "finn",
       "expr": "determined",
-      "text": "“In spring, I go north. In winter, I wait under the bell.”",
+      "text": "“In spring, I go north. In winter, I wait under the bell.” 春天我往北走，冬天我在鐘底下等妳。",
       "en": "In spring, I go north. In winter, I wait here. Under the bell.",
       "listen": "winter",
       "next": "h02"
     },
     "h02": {
       "type": "narration",
-      "text": "春天，他往北賣貨，沿路打聽珂拉。冬天，他回到鐘底下等船。這是他自己選的，一個字也沒有請你幫忙。",
+      "text": "春天，他要背著貨架往北走，一邊賣東西，一邊打聽珂拉。冬天，他就回三燈港等母親的船。這一次的海語，他一個字也沒有請你幫忙。",
       "en": "He will look for Cora. And every winter, he will wait for the ship. He says it all by himself.",
       "next": "h03"
     },
     "h03": {
       "type": "line",
       "speaker": "elder",
-      "text": "“Do not be late.”",
+      "text": "“Do not be late.” 別再遲到了。",
       "en": "Do not be late.",
       "next": "h04"
     },
     "h04": {
       "type": "narration",
-      "text": "別再遲到了。芬恩笑著答應。下船以前，老水手追了過來，塞給他一隻小襪子。他五歲那年晾在甲板上，忘了收。芬恩把它套在手上，五根手指頭剛好塞滿。",
+      "text": "芬恩笑著答應了。下船以前，老水手追了過來，塞給他一隻好小的襪子。那是他五歲的時候晾在甲板上，忘了收的。老水手替他留到現在。芬恩把它套在手上，剛好塞滿。",
       "en": "The old sailor runs to Finn. He has a small sock. It is Finn's sock! He was five.",
       "next": "h04a"
     },
     "h04a": {
       "type": "narration",
-      "text": "回程，背心一件一件重新扣好。安諾的燈沒有晃，浪離上面那兩級石階還遠得很。漢克坐在船頭，把提燈舉得高高的，替大家看著：老牙在左，小牙在右。",
+      "text": "你們坐上小船回去，背心一件一件重新扣好。安諾的燈沒有晃，浪還很小。漢克坐在船頭，把提燈舉得高高的，替大家看著礁石：老牙在左，小牙在右。",
       "en": "Hank looks at the steps. The waves are small. He sits in front with a lamp. He looks for the rocks.",
       "next": "h05"
     },
     "h05": {
       "type": "narration",
-      "text": "這一次，從頭到尾都是芬恩划的。經過石樁的時候，槳沒有停。他朝黑漆漆的水面說：“Hello!” 石樁頂上，一把大鉗子高高地舉了起來。",
+      "text": "這一次，從頭到尾都是芬恩划的。經過石樁的時候，他沒有停，還朝黑漆漆的水面說：“Hello!” 石樁頂上，補網蟹高高地舉起一把大鉗子，跟他打招呼。",
       "en": "Finn rows home. He does not stop at the post. Hello! he says. The crab says hello, too.",
       "next": "h06"
     },
     "h06": {
       "type": "narration",
-      "text": "瑪莎坐在他旁邊，輕輕哼起碼頭的老歌：\n「一盞照出門，一盞照回頭。\n第三盞，照誰呀？\n照還沒到的人，慢慢走。」",
+      "text": "瑪莎坐在芬恩旁邊，輕輕唱起碼頭的老歌：\n「一盞照出門，一盞照回頭。\n第三盞，照誰呀？\n照還沒到的人，慢慢走。」",
       "en": "Martha sings an old song about three lamps. It is a song for someone who is late.",
       "next": "i01"
     },
     "i01": {
       "type": "narration",
-      "text": "照說好的，當天夜裡大家都回到岸上。沒有人想睡。瑪莎把門邊的船牌拿下來，放在長桌中間，讓燈照著它。",
+      "text": "當天夜裡，大家平安回到旅店，卻沒有人想睡。瑪莎把門邊的船牌拿下來，放在長桌中間。她一直想著船長簿子上那塊白的地方。",
       "en": "You are back at the inn. It is late. Martha puts the boat tag on the table.",
       "next": "i02"
     },
     "i02": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "船牌、底冊、石樁，還有船長的簿子。少的都是同一個地方。",
+      "text": "船牌、底冊、海底的石樁，還有船長的簿子，通通少了一個地名。我想，少的都是同一個地方，就是我的家鄉。",
       "en": "The tag. The town book. The post. The ship's book. They all lost the same name.",
       "listen": "name",
       "next": "i03"
@@ -1042,48 +1042,48 @@
     "i03": {
       "type": "line",
       "speaker": "man",
-      "text": "底冊上數過，每三天就有一艘船往那裡去。那是我們最常去的鄰居。",
+      "text": "照底冊上算的，每三天就有一艘船從那裡來。那他們就是我們最熟的鄰居了。",
       "en": "A boat went there every three days. They were our neighbors.",
       "next": "i04"
     },
     "i04": {
       "type": "line",
       "speaker": "girl",
-      "text": "鄰居不見了，怎麼沒有人去敲門？",
+      "text": "可是鄰居不見了，怎麼沒有人去敲門，問他們怎麼了？",
       "en": "Our neighbors are gone. Why did nobody knock?",
       "next": "i05"
     },
     "i05": {
       "type": "narration",
-      "text": "漢克答不出來。他翻開自己的簿子，三十年，天天都寫。他一頁一頁往前找，找到一塊白，再找，又是一塊白。",
+      "text": "漢克答不出來，趕快去翻自己的鐘守簿。他寫了三十年，每天都寫。他一頁一頁往前找，凡是該寫那個地名的地方，都變成一塊白。",
       "en": "Nobody can answer. Hank looks in his book. He finds an empty place. Then he finds another one.",
       "next": "i06"
     },
     "i06": {
       "type": "line",
       "speaker": "sailor",
-      "text": "不是不想去敲。我們連那裡有一扇門，都忘了。",
+      "text": "我們不是不想去看他們。我們是連那裡有鄰居這件事，都忘記了。",
       "en": "We did not say no. We forgot there was a door.",
       "listen": "door",
       "next": "i07"
     },
     "i07": {
       "type": "narration",
-      "text": "你打開手札，把船牌最上面那一行照樣抄下來：「啟航，（　　）。」再寫上今晚的問題：全港最常去的鄰居，為什麼誰也說不出名字？",
+      "text": "你打開手札，把船牌最上面那一行照樣抄下來：「啟航，（　　）。」再寫上今晚的問題：為什麼全港的人，都說不出這個鄰居的名字？",
       "en": "You write in your notebook. Where did the boat come from? Why does nobody know the name?",
       "next": "i08"
     },
     "i08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "窗戶亮了。我們去送船。",
+      "text": "天亮了！北風來了，海莉船長要開船了。我們快去送她！",
       "en": "It is morning. Let's say goodbye to the ship.",
       "next": "t02"
     },
     "t02": {
       "type": "tale",
       "title": "三盞燈",
-      "text": "天剛亮，雲還是灰的。北風從屋頂上翻下來，碼頭的旗子啪啪地響。\n\n沒有霧，漢克還是叫安諾敲了一聲鐘。「這叫送船。」他說，「規矩裡沒有這一條，我等一下補。」\n\n礁石外，大船拉起了錨。\n\n風太大，喊話也聽不見。瑪莎提著燈，站在第一根燈柱底下。漢克站在第三根底下。中間那一根，刻著「給回家的人」，芬恩站在那裡。十六個冬天，他都站在燈照不到的那一邊。\n\n今天，他往前走了三步，走進亮的地方。\n\n「舉！」蒂莉喊。\n\n三盞燈一起舉高。\n\n大船轉過身，帆一張一張鼓起來，越走越小。先看不清水手，再看不見船身，最後，只剩下一點帆。\n\n「她看見了嗎？」芬恩問。\n\n瑪莎的手痠了，換一隻手。漢克也換了一隻手。芬恩沒有換。\n\n後來，在礁石外面，很遠很遠的地方，也有一盞燈舉了起來。舉得不太高，因為拿燈的人個子不高。\n\n芬恩笑了。這一次的笑來得很慢，留了很久。",
+      "text": "天剛亮，雲還是灰的。北風從屋頂上翻下來，碼頭的旗子啪啪地響。\n\n沒有霧，漢克還是叫安諾敲了一聲鐘。「這叫送船。」他說，「規矩裡沒有這一條，我等一下補上去。」\n\n礁石外，大船拉起了錨。\n\n風太大，喊話也聽不見。大家想了一個辦法，用燈說再見。瑪莎提著燈，站在第一根燈柱底下。漢克站在第三根底下。中間那一根，刻著「給回家的人」，芬恩站在那裡。十六個冬天，他都躲在燈照不到的那一邊。\n\n今天，他往前走了三步，站到亮的地方。\n\n「舉！」蒂莉喊。\n\n三盞燈一起舉高。\n\n大船轉過身，帆一張一張鼓起來，越走越小。先看不清水手，再看不見船身，最後，只剩下一點帆。\n\n「她看見了嗎？」芬恩問。\n\n瑪莎的手痠了，換一隻手。漢克也換了一隻手。芬恩沒有換，一直高高地舉著。\n\n後來，在礁石外面，很遠很遠的地方，也有一盞燈舉了起來。舉得不太高，因為拿燈的人個子不高。\n\n「她看見我了。」芬恩說。\n\n他笑了，笑了好久好久。",
       "glossary": [
         {
           "word": "錨",
@@ -1106,7 +1106,7 @@
     },
     "j01": {
       "type": "narration",
-      "text": "幼龍的眼睛最尖。牠說，那盞燈的提把上，飄著一條橘紅色的東西。芬恩瞇起眼睛看了半天。",
+      "text": "幼龍的眼睛最尖。牠說，那盞燈的提把上，綁著一條橘紅色的東西，在風裡飄。芬恩瞇起眼睛，看了半天才看出來。",
       "en": "The dragon can see far. There is something orange on the lamp!",
       "next": "j02"
     },
@@ -1114,19 +1114,19 @@
       "type": "line",
       "speaker": "finn",
       "expr": "smile",
-      "text": "那是占床位的！“That is for my bed!” 她拿來跟我揮手。",
+      "text": "那是我的頭巾！“That is for my bed!” 是用來占床位的，她竟然拿來跟我揮手。",
       "en": "That is for my bed! She is waving it at me.",
       "next": "j03"
     },
     "j03": {
       "type": "narration",
-      "text": "他從貨架上挑了一條新頭巾，一模一樣的橘紅色，標價五個銅幣。他綁好頭巾，翻開帳本，認真地寫：「芬恩，欠芬恩，五個銅幣。」",
+      "text": "他只好從自己的貨架上挑一條新頭巾，一模一樣的橘紅色，標價五個銅幣。他綁好頭巾，翻開帳本，認真地寫：「芬恩，欠芬恩，五個銅幣。」",
       "en": "Finn takes a new orange scarf from his shop. Five coins. He writes in his book. Finn must pay Finn.",
       "next": "l01"
     },
     "k01": {
       "type": "narration",
-      "text": "芬恩把手上的燈放低，用袖子去擦。燈座上凹了一塊。他說，那是他六歲時撞的，原來她一直沒有換掉。",
+      "text": "芬恩把手上的燈放低，用袖子去擦。燈座上凹了一塊，是他六歲的時候撞壞的。過了這麼多年，母親一直用著這盞燈，沒有換新的。",
       "en": "There is an old mark on the lamp. Finn did that when he was six. She kept it.",
       "next": "k02"
     },
@@ -1134,20 +1134,20 @@
       "type": "line",
       "speaker": "finn",
       "expr": "smile",
-      "text": "冬天要還的。我得掛在最外面，免得我忘記。",
+      "text": "冬天要拿去還她。我得掛在最顯眼的地方，免得忘記。",
       "en": "I must give it back in winter. I will not forget.",
       "listen": "forget",
       "next": "k03"
     },
     "k03": {
       "type": "narration",
-      "text": "他把燈掛在貨架最高的地方，走一步就叮的響一聲。有個漁夫問這盞燈賣多少錢，他搖搖頭：“Not for sale. It is my mother's.”",
+      "text": "他把燈掛在貨架最高的地方，走一步就叮的響一聲。有個漁夫問這盞燈賣多少錢，他搖搖頭：“Not for sale. It is my mother's.” 不賣，這是我母親的燈。",
       "en": "A man wants to buy the lamp. No, says Finn. Not for sale. It is my mother's.",
       "next": "l01"
     },
     "l01": {
       "type": "narration",
-      "text": "漢克轉過頭，望著南邊。海的盡頭沒有光。告示說塔燈「維修中」，說了十幾年。「什麼燈，要修這麼久？」他問完，自己搖了搖頭，回去寫簿子了。",
+      "text": "漢克轉過頭，望著南邊的大海，那裡還是看不見塔燈。十六年前的告示說，燈在修理。「什麼燈要修這麼久？」他搖了搖頭，「總有一天，我們要去問清楚。」",
       "en": "Hank looks to the south. There is no light out there. They are fixing it, says the sign. For so many years?",
       "next": "l02"
     },
