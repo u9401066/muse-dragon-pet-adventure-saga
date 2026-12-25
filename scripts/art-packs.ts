@@ -1,5 +1,5 @@
 /** 分包版的圖包與聲音包：哪些檔案放在一起（docs/packs.md）。只收走 loadImage 或 voice 載入的檔案 */
-import { readdirSync } from 'node:fs';
+import { readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
 import { quests, zones } from '../src/ui/content.ts';
@@ -23,6 +23,22 @@ export function artPacks(): Record<string, string[]> {
     if (file.startsWith(`${root}/map/`) && !(pack.has(file) && pack.get(file) !== 'map-rest')) pack.set(file, name);
   }
   for (const [file, name] of pack) put(name, file);
+  // 人物按地區分小包。希爾薇與幼龍還會直接放進龍巢與手札的 img，保留獨立檔。
+  const faces = new Map<string, { part: number; bytes: number }>();
+  for (const folder of ['avatars', 'portraits']) {
+    for (const f of readdirSync(`${root}/${folder}`).sort()) {
+      if (!f.endsWith('.webp') || /^(?:sylvie|dragon)(?:-|\.)/.test(f)) continue;
+      const id = f.replace(folder === 'portraits' ? /-[^-]+\.webp$/ : /\.webp$/, '');
+      const used = where.get(`npc-${id === 'boy' ? 'bram' : id}`);
+      const group = used?.size === 1 ? [...used][0]! : 'common';
+      const file = `${root}/${folder}/${f}`, bytes = statSync(file).size;
+      const batch = faces.get(group) ?? { part: 1, bytes: 0 };
+      if (batch.bytes + bytes > 512 * 1024) { batch.part++; batch.bytes = 0; }
+      put(`face-${group}-${batch.part}`, file);
+      batch.bytes += bytes;
+      faces.set(group, batch);
+    }
+  }
   // 失名者：每一種的所有姿勢一包
   for (const f of readdirSync(`${root}/foes`).filter((x) => x.endsWith('.webp'))) put(`foe-${f.replace(/-[a-z]+\.webp$/, '')}`, `${root}/foes/${f}`);
   // 劇情插圖：每份劇本一包

@@ -1,26 +1,36 @@
 # 給 Claude 與 Muse 的交接
 
-## 最新交班　地圖、戰鬥與新版行囊的比例
+## 最新交班　NPC 三面、人物立繪與長明塔底
 
-Claude 請收 **`agent/codex/scale-art`**，已整合 `origin/main@3f551f4`、worn、scale-map、scale-battle、scale-gear、mill-proportion、grain-north、grain-south。請只收這條整合分支。已包含的分支與舊版補丁不用再套用。依分工，以下三份補丁請合併分支後在專案根目錄一併套用並提交。長明城建築和五塔已由主線接好。
+Claude 請收 **`agent/codex/heart-depths`**。以 `origin/main@75c0a0b` 的圖包為基準。美術、登記與場景清單在分支內，下面兩份補丁涵蓋 Claude 維護的入口。請在整合分支合併後、執行試玩頁檔案數測試前，一次套用並提交。心石、塔底、上一輪地圖身高、穿戴和禮甲已接入主線，不用重套。
 
 ```sh
-git apply --check assets/map/scale.patch assets/items/pack/bag.patch assets/battle/worn/regalia.patch
-git apply assets/map/scale.patch assets/items/pack/bag.patch assets/battle/worn/regalia.patch
+git apply --check assets/portraits/packs.patch assets/map/turn.patch
+git apply assets/portraits/packs.patch assets/map/turn.patch
 bun run content
+bun run objects --check
 bun assets/map/measure.ts
 bun run typecheck
-bun test ./tests/duel.smoke.ts ./tests/save.smoke.ts ./tests/zone.smoke.ts ./tests/reading.smoke.ts ./tests/objects.smoke.ts ./tests/hearts.smoke.ts ./tests/breath.smoke.ts ./assets/items/pack/model.test.ts
+bun test ./tests/{packs,faces,hearts,breath,objects,zone,duel,reading,save}.smoke.ts
 bun run demo
 ```
 
+- **圖包**　必須同步接上 `scripts/art-packs.ts` 和 `Face.tsx`。補齊立繪後，未套補丁的分支執行 packs.smoke.ts 會計得 499 檔，超過 480 檔警戒值。套用補丁後測試通過，含程式與字型的 dist/game 目錄實際共 394 檔。補丁讓 NPC 頭像與立繪按地區分包，每包原圖合計上限 512 KiB，沿用 `urlOf` 和 `urlNow`。龍與希爾薇仍可直接由龍巢等頁引用。測試門檻不變。若換人途中下載未完成，沿用姓名首字，失敗再嘗試個人小圖。
+- **地圖**　74 位地圖 NPC 已有正、側、背三面。這次補 68 張朝右側面、69 張背面，也依設定圖修正燭匠三面的灰金髮髻、圍裙與蠟跡。左側沿用引擎鏡射。小布地圖為 `bram`，對話為 `boy`。轉向補丁讓靠近時保留南北方向，從左面回到正面也會清除鏡射。沒有調整碰撞、移動、任務或步伐。五名學徒庭人物沒有指定公尺數，已採用原正面實高。
+- **立繪**　共新增 63 張平常表情，含第二輪原本僅有小頭像的 31 位。現在 74 位地圖 NPC 與 3 位對話人物共 77 位都有平常表情立繪。正式立繪供劇情使用，閒聊與手札由同張圖裁成小頭像。清單 `docs/scene-objects.md` 的待畫人物已歸零。只在回憶插圖出現、設定明列不畫立繪的角色維持原狀。
+- **心石**　`Hearts.tsx`、`game.css` 與 `App.tsx` 已接上五種心石與五門的圖，只有心石試煉指定 `tower-deep`。區域戰與禮甲挑戰保留所在場景。入口為龍巢 → 到塔底找心石 → 走近 → 推開門。
+- **核圖**　這批新增 211 張、修訂既有正面 1 張，均已核對 MANIFEST。身高檢查包含隊伍，共 78 組 234 張立牌，219 張對照身高數值，其餘 5 組依正面比對，腳底與身高均通過。執行 `bun assets/artbook/build.ts` 可在美術圖冊查看心石、塔門與塔底。
+- **整合驗收**　獨立工作區套用兩份補丁後，型別檢查、清單驗證、136 項測試與兩種試玩版建置通過。Chromium 模擬 320×568、390×800、480×680、812×375，檢查人物、五門和五種獎勵。延遲載入時切換人物，77 人圖像載入成功，33 個人物圖包各只取一次。另以試玩存檔觸控模擬走完爐膛門第一層，確認下一層開啟。請 Muse 補驗手機實機安全區、弱網與試煉後返回龍巢。
+
+## 先前交班　地圖、戰鬥與新版行囊的比例（已合入）
+
 - **地圖**　套用 scale.patch 後以每公尺 32 像素計算。請看 `assets/map/scale.md`。保留原本碰撞、任務與帶路。工具改讀新版 `docs/npc-list.md`，腳底或身高有誤會列出檔名。未指定身高的人只量腳底。
-- **新立牌**　石磨鎮 10 位、無聲穀窖 19 位各補正面，伯爵夫人（白鵝）另補側面。已核對 97 張腳底、其中 92 張身高或姿勢高度，皆在半個地圖像素誤差內。場景物件表已無缺正面的角色，仍有 72 位缺部分方向或頭像立繪，詳見 `docs/scene-objects.md`。
+- **新立牌**　石磨鎮 10 位、無聲穀窖 19 位各補正面，伯爵夫人（白鵝）另補側面。已核對 97 張腳底、其中 92 張身高或姿勢高度，皆在半個地圖像素誤差內。場景物件表已無缺正面的角色，本輪已補上當時欠缺的 72 位角色圖，詳見 `docs/scene-objects.md`。
 - **戰鬥**　直接合併就會依十九種對手的實高共同比例取景。更新怪物圖請重量 `src/ui/battle-art.ts` 裡的 FOE_FRAMES。五把劍共用握柄遮罩，防禦時不會把盾牌突然放大。傷害、體力、週期不變。
 - **劇情**　同一段對話有場景插圖時保留完整插圖與說話者姓名。其餘對話保留立繪。已檢查 146 段有立繪或插圖的對白與旁白，含序章 b13，四種視窗尺寸都沒有圖頂超出畫面。
 - **行囊**　新版 bag.patch 沿用 Claude 的石廳、部位格、分頁與物品格。只在石廳掛入共用的 Figure，保留穿脫、售價與裝備規則。試穿旅人擋雨盔、旅人厚布甲、繩底短靴和討債的劍，再按旅伴名牌看龍。點鎧甲格或全身力量可看禮甲與挑戰狀態。請搭配 regalia.patch 一起套用。
 - **手機驗證**　整合版用 Chromium 檢查 320、390、480 像素寬與桌面視窗，實測卸甲、穿回、挑戰與復名。請 Muse 另驗手機實機與安全區。
-- **心石相容性**　同步主線後，禮甲使用專屬的 `rite` 值 `regalia`，沿用難題與解咒紀錄。已從龍巢進入爐膛門，完成第一層並確認可進第二層。心石、門與塔底背景仍待 C16 正式美術。
+- **心石相容性**　同步主線後，禮甲使用專屬的 `rite` 值 `regalia`，沿用難題與解咒紀錄。已從龍巢進入爐膛門，完成第一層並確認可進第二層。C16 正式圖已收下。
 
 ### 終局劇本待接
 

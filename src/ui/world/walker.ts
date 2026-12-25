@@ -10,7 +10,7 @@ export function face(img: Phaser.GameObjects.Image, who: string, dx: number, dy:
   const [side, back, front] = (VIEWS[who] ??= [`${who}-side`, `${who}-back`, who]), level = Math.abs(dx) > Math.abs(dy) * 0.9, want = level ? side : dy < 0 ? back : front;
   const key = img.scene.textures.exists(want) ? want : front;
   if (frame === undefined || !stepTo(img, key, frame)) { if (img.texture.key !== key) img.setTexture(key); }
-  if (level) img.setFlipX(dx < 0); else if (key !== front) img.setFlipX(false);
+  img.setFlipX(level && dx < 0);
 }
 
 /** 起步與停步的緩衝：搖桿放開後再滑一小步，轉向時也不會瞬間折返 */

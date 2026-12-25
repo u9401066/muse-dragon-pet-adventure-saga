@@ -13,6 +13,11 @@ const names = new Map<string,string>([
   ['bram','小布'], ['sylvie','希爾薇'], ['dragon','幼龍'], ['juvenile','少年龍'], ['flame','赤焰'], ['frost','霜晶'],
   ['cloud','流雲'], ['branch','森枝'], ['rock','磐岩'], ['millstone-dawn','石磨鎮'],
 ]);
+names.set('tower-deep', '長明塔底');
+for (const h of JSON.parse(read('src/content/hearts.json')).hearts) {
+  names.set('door-' + h.breath, h.door);
+  names.set('stone-' + h.breath, h.stone);
+}
 for (const list of ['npc-list','monster-list']) {
   for (const m of read('docs/' + list + '.md').matchAll(/^### (.+?) `([\w-]+)`/gm)) names.set(m[2]!,m[1]!);
 }
@@ -42,7 +47,7 @@ for (const [id, title] of Object.entries({
 })) mapNames.set(id, title);
 const pictures = [];
 for (const [dir,section] of [['scenes','插圖'],['battle','場景'],['ref','人物'],['portraits','立繪'],['avatars','頭像'],['battle/masters','塔主'],
-  ['battle/looks','龍'],['battle/actors','戰鬥'],['foes','失名者'],['items','物品'],['maps/stamps','圖章'],
+  ['hearts','心石與塔門'],['battle/looks','龍'],['battle/actors','戰鬥'],['foes','失名者'],['items','物品'],['maps/stamps','圖章'],
   ['icons','圖示'],['maps/life','地圖動態'],['map','立牌']] as const) {
   const path = join('assets',dir);
   if (!existsSync(path)) continue;

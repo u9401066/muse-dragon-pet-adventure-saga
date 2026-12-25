@@ -16,15 +16,28 @@ const result = Bun.spawnSync(['magick', ...files.map(f => 'assets/map/' + f), '-
 if (!result.success) throw Error(result.stderr.toString());
 const lines = result.stdout.toString().trim().split('\n');
 if (lines.length !== files.length || !files.length) throw Error('圖片數量不符');
-const errors: string[] = [], missing: string[] = [];
+const errors: string[] = [];
+const measured = new Map<string, number>();
 for (const line of lines) {
   const match = /^(.*)\.webp 512 768 \d+x(\d+)\+\d+\+(\d+)$/.exec(line);
   if (!match) { errors.push(line); continue; }
   const body = match[1]!.replace(/-(?:side|back)$/, ''), h = Number(match[2]), y = Number(match[3]), target = heights[body];
   const scale = figureScale(body);
   if (Math.abs(h + y - 768 * PERSON_FOOT) * scale > 0.5) errors.push('腳底偏移 ' + line);
-  if (!target) missing.push(body);
-  else if (Math.abs(h * scale - target * PER_METER) > 0.5) errors.push('身高不符 ' + line);
+  measured.set(match[1]!, h * scale);
+  if (target && Math.abs(h * scale - target * PER_METER) > 0.5) errors.push('身高不符 ' + line);
 }
-console.log('檢查腳底', files.length, '張，核對身高', files.length - missing.length, '張，未訂身高', missing, '異常', errors);
+const bodies = new Set([...measured.keys()].map(id => id.replace(/-(?:side|back)$/, '')));
+const missing = [...bodies].filter(id => !heights[id]).sort();
+for (const body of bodies) {
+  const front = measured.get(body);
+  if (!front) errors.push('缺正面 ' + body);
+  for (const view of ['-side', '-back']) {
+    const h = measured.get(body + view);
+    if (!h) errors.push('缺立牌 ' + body + view);
+    // 學徒庭等未指定身高的人物以正面為基準，避免轉向時忽然長高。
+    else if (!heights[body] && front && Math.abs(h - front) > 0.5) errors.push('與正面不等高 ' + body + view);
+  }
+}
+console.log('檢查腳底', files.length, '張，三向', bodies.size, '組，依正面核對身高', missing, '異常', errors);
 if (errors.length) process.exitCode = 1;

@@ -338,7 +338,7 @@ export class ZoneScene extends Phaser.Scene {
   /** 鎮民：玩家靠近就停下來轉身，走遠了再繼續走 */
   private stroll(a: Actor, dt: number, time: number): void {
     const { img } = a, dx = this.party.x - img.x, dy = this.party.y - (img.y - 20);
-    if (Math.hypot(dx, dy) < 70) { face(img, bodyOf(a.o), dx, Math.abs(dy)); if (a.o.path) img.setRotation(0); return; }
+    if (Math.hypot(dx, dy) < 70) { face(img, bodyOf(a.o), dx, dy); if (a.o.path) img.setRotation(0); return; }
     if (!a.o.path || this.targets.has(a.o.id)) return;
     if (a.rest > 0) { a.rest -= dt; return; }
     const to = a.stops[a.leg]!, cx = img.x, cy = img.y - 20, ex = to.x - cx, ey = to.y - cy, d = Math.hypot(ex, ey);
