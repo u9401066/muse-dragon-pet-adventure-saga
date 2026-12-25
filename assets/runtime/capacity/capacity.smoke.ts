@@ -57,3 +57,15 @@ test('離開或切換戰鬥後，遲到的下載不能開戰或寫入貼圖', as
   expect(keys.has('actor-egg-idle')).toBe(true);
   expect(keys.has('actor-dragon-idle')).toBe(false);
 });
+
+test('行囊直接顯示各階段的待機圖，吐息和受傷圖才收進動作包', async () => {
+  const { addArtGroups } = await import('./groups.ts');
+  const { resolve } = await import('node:path');
+  const bundled = new Set<string>();
+  addArtGroups((_, file) => { bundled.add(file); });
+  for (const stage of ['juvenile', 'young', 'adult', 'ancient'] as const) {
+    const textures = lookTextures(stage, 'flame');
+    expect(textures).toHaveLength(3);
+    for (const [key, file] of textures) expect(bundled.has(resolve(file))).toBe(!key.endsWith('-idle'));
+  }
+});

@@ -1,10 +1,23 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useArt } from '../../../src/ui/Opening.tsx';
 import { finish, materialOf } from '../../battle/worn/surface.ts';
 
 /** 行囊只替放大的單件與試穿圖合成紋理。下面幾十個小格只調色，避免同時解碼第二套圖。 */
-export function SurfaceImage({ id, src, alt = '', className, style, fallback }: {
+type Props = {
   id: string; src: string; alt?: string; className?: string; style?: CSSProperties; fallback?: string;
-}) {
+};
+
+/** 同件物品在清單用原圖，試穿時才取側面圖。換件就卸下舊圖，避免慢回應蓋回來。 */
+export function SurfaceImage(props: Props) {
+  return props.src.startsWith('pack:') ? <Packed key={props.src} {...props} /> : <Surface {...props} />;
+}
+
+function Packed(props: Props) {
+  const src = useArt(props.src);
+  return src ? <Surface {...props} src={src} /> : null;
+}
+
+function Surface({ id, src, alt = '', className, style, fallback }: Props) {
   const image = useRef<HTMLImageElement>(null), canvas = useRef<HTMLCanvasElement>(null);
   const [loaded, setLoaded] = useState<string>();
   const surface = materialOf(id), ready = loaded === src;

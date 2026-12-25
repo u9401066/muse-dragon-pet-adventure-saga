@@ -14,7 +14,10 @@ export function addArtGroups(put: (name: string, file: string) => void) {
     }
   }
   for (const stage of ['young', 'adult', 'ancient'] as const) {
-    for (const [, file] of stageTextures(stage)) put('motion-' + stage, resolve(file));
+    for (const [key, file] of stageTextures(stage)) if (!key.endsWith('-idle')) put('motion-' + stage, resolve(file));
+  }
+  for (const [id, file] of Object.entries(WORN)) {
+    if (id.startsWith('detail-')) put('worn-parts', resolve(file));
   }
   for (const group of [WORN, LOOK]) {
     for (const [id, file] of Object.entries(group)) {
