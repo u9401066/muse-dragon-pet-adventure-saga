@@ -1,8 +1,12 @@
 /** 自動產生，請勿手改：bun run content */
+import w3ARopePlease from './w3-a-rope-please.json';
 import w3BrokenTilesWhiteSalt from './w3-broken-tiles-white-salt.json';
 import w3DotsOnTheWindow from './w3-dots-on-the-window.json';
 import w3ExtraBowl from './w3-extra-bowl.json';
+import w3FishThatKeepsItsWord from './w3-fish-that-keeps-its-word.json';
+import w3FullMoonCrossing from './w3-full-moon-crossing.json';
 import w3HiredTheWind from './w3-hired-the-wind.json';
+import w3HouseToLet from './w3-house-to-let.json';
 import w3LastOnTheFerry from './w3-last-on-the-ferry.json';
 import w3LeftByTheIce from './w3-left-by-the-ice.json';
 import w3NamesUnderBridge from './w3-names-under-bridge.json';
@@ -13,6 +17,7 @@ import w3RiverThatCarries from './w3-river-that-carries.json';
 import w3RootsAtTheDoor from './w3-roots-at-the-door.json';
 import w3SirLog from './w3-sir-log.json';
 import w3TheLakeThatGoesAway from './w3-the-lake-that-goes-away.json';
+import w3ThreeBowls from './w3-three-bowls.json';
 import w3TwoHonestBells from './w3-two-honest-bells.json';
 import w3UmbrellaOlderThanKings from './w3-umbrella-older-than-kings.json';
 import w3UphillWater from './w3-uphill-water.json';
@@ -40,10 +45,14 @@ import w5ThreeNamesOnePeak from './w5-three-names-one-peak.json';
 import w5TracksGoingIn from './w5-tracks-going-in.json';
 import w5WhoseFaultWasTheBridge from './w5-whose-fault-was-the-bridge.json';
 export const files: readonly unknown[] = [
+  w3ARopePlease,
   w3BrokenTilesWhiteSalt,
   w3DotsOnTheWindow,
   w3ExtraBowl,
+  w3FishThatKeepsItsWord,
+  w3FullMoonCrossing,
   w3HiredTheWind,
+  w3HouseToLet,
   w3LastOnTheFerry,
   w3LeftByTheIce,
   w3NamesUnderBridge,
@@ -54,6 +63,7 @@ export const files: readonly unknown[] = [
   w3RootsAtTheDoor,
   w3SirLog,
   w3TheLakeThatGoesAway,
+  w3ThreeBowls,
   w3TwoHonestBells,
   w3UmbrellaOlderThanKings,
   w3UphillWater,

@@ -168,10 +168,14 @@ export const questZones: readonly { id: string; zone: string }[] = [
 ];
 /** 長路上的路邊故事：在哪一條路的第幾個路口 */
 export const roadTales: readonly { id: string; title: string; region: string; stop: number; grade: number; note: string }[] = [
+  {"id":"w3-a-rope-please","title":"船底下的那隻手","region":"three-lamps","stop":1,"grade":3,"note":"船底下只看得見一雙靴子和一隻手。那隻手，一直在跟你要東西。"},
   {"id":"w3-broken-tiles-white-salt","title":"碎瓦上的雪","region":"old-riverbed","stop":5,"grade":3,"note":"太陽曬得地上發燙，碎瓦片上卻有一堆雪。旁邊有人喊：越破越好，好的不要！"},
   {"id":"w3-dots-on-the-window","title":"點滿白點的窗","region":"whisperwood","stop":2,"grade":3,"note":"旅店最漂亮的大窗上，點滿了白點。老闆氣得不肯付錢，漆匠氣得不肯擦掉。"},
   {"id":"w3-extra-bowl","title":"多出來的那只碗","region":"silver-ridge","stop":3,"grade":3,"note":"避風棚裡有七個礦工，桌上卻擺了八只碗。第八只是誰的？"},
+  {"id":"w3-fish-that-keeps-its-word","title":"守信用的魚","region":"three-lamps","stop":6,"grade":3,"note":"全港口最會說「明天」的人，被派去等一種每年都會來的魚。"},
+  {"id":"w3-full-moon-crossing","title":"月圓讓路","region":"three-lamps","stop":9,"grade":3,"note":"月亮一圓，海邊的路就拉起紅繩子。繩子後面，有一群很小的旅人要先過。"},
   {"id":"w3-hired-the-wind","title":"雇了風做工","region":"windcut","stop":1,"grade":3,"note":"工錢帳上寫著「風，兩個月」。新來的男孩找遍了草坡，就是找不到這個人。"},
+  {"id":"w3-house-to-let","title":"空屋出租","region":"three-lamps","stop":4,"grade":3,"note":"沙灘上插著小小的木牌，寫著「空屋出租」。房子只有拳頭大，房東卻穿得很正式。"},
   {"id":"w3-last-on-the-ferry","title":"最後一個上船的","region":"old-riverbed","stop":3,"grade":3,"note":"渡船只剩一個位子，岸上五個人都說自己最急。沒有一個人在說謊。"},
   {"id":"w3-left-by-the-ice","title":"冰雪忘了帶走的","region":"windcut","stop":7,"grade":3,"note":"老人坐在溪邊等一位房客。他說，房客他們家，比每一座城堡都老。"},
   {"id":"w3-names-under-bridge","title":"橋板下的名字","region":"silver-ridge","stop":2,"grade":3,"note":"木匠鋪橋鋪到一半，坐在橋上不動了。橋底下，有什麼東西一直在跳。"},
@@ -182,6 +186,7 @@ export const roadTales: readonly { id: string; title: string; region: string; st
   {"id":"w3-roots-at-the-door","title":"樹根抱住的門","region":"whisperwood","stop":1,"grade":3,"note":"老屋的門打不開了，被樹根抱得緊緊的。村子裡的人已經為它開了兩次會。"},
   {"id":"w3-sir-log","title":"木頭爵士","region":"whisperwood","stop":3,"grade":3,"note":"守林人每天要數木頭。怪的是，有一根昨天在左邊，今天在右邊。"},
   {"id":"w3-the-lake-that-goes-away","title":"會出門的湖","region":"windcut","stop":4,"grade":3,"note":"去年的地圖上有湖，今年的地圖上沒有。畫圖的人說，兩張都沒有畫錯。"},
+  {"id":"w3-three-bowls","title":"三只碗，四個客人","region":"three-lamps","stop":3,"grade":3,"note":"老奶奶說什麼都只肯擺三只碗。可是，客人有四個。"},
   {"id":"w3-two-honest-bells","title":"兩口都沒說謊的鈴","region":"windcut","stop":10,"grade":3,"note":"上亭的鈴響個不停，下亭的鈴一聲也不響。賣鈴的人說，那口舊鈴聾了。"},
   {"id":"w3-umbrella-older-than-kings","title":"比國王還老的傘","region":"whisperwood","stop":6,"grade":3,"note":"小書記要替一棵樹寫一頁。他來了三次，只寫了四個字：它在看我。"},
   {"id":"w3-uphill-water","title":"會爬坡的水","region":"silver-ridge","stop":1,"grade":3,"note":"路邊有一條水溝，大家都說水是往坡上流的。磨坊主人已經在想，賺來的錢要怎麼花了。"},

@@ -2842,3 +2842,58 @@
 - 姿態與脾氣：嗓門大，來得快，懂得也快；被問倒時會很認真地想
 - 立繪：需要，四種表情（平常、氣呼呼、驚訝、不好意思）
 - 外觀：`a huge 54-year-old medieval ferryman, big round face, red nose, bushy ginger beard, bald patch, blue-and-white striped shirt, faded navy short coat, rolled-up trousers, cloth wrapped around one knee, holding a very long oar, loud but honest, storybook style`
+
+### 安格斯 `angus`
+
+只說海語的船匠，整天躺在船底下，看得見的只有靴子和一隻手。五十歲，男，1.80 公尺。
+
+- 臉與髮：大方臉，鼻子圓圓的，紅褐色捲髮和大鬍子裡都是木屑
+- 衣著：洗到發白的靛藍粗布衫，袖子捲到手肘，皮圍裙沾著一塊一塊松脂，厚底舊靴
+- 隨身物：木槌；圍裙口袋裡一把木釘
+- 姿態與脾氣：手勢清楚，從不催人；別人拿錯東西，他先看東西，再看船，看很久
+- 立繪：neutral、surprised、smile
+- 外觀：`a patient good-humored medieval shipwright, man of fifty, broad square face with a round nose, reddish-brown curly hair and big beard full of wood shavings, faded indigo work shirt with rolled sleeves, leather apron stained with pine resin, a handful of wooden pegs in the apron pocket, thick old boots, wooden mallet in hand`
+
+### 艾德娜 `edna`
+
+在船上煮了三十年飯的老廚娘，在路邊擺一張桌子，桌上永遠三只大碗。六十九歲，女，1.35 公尺。
+
+- 臉與髮：小小的圓臉，曬成深褐色，缺一顆門牙，雪白短髮塞在藍白條紋頭巾裡
+- 衣著：芥黃色厚布裙，寬大的白圍裙，深藍短外套，木底鞋
+- 隨身物：長柄湯勺；圍裙口袋裡一本油油的小簿子
+- 姿態與脾氣：站得很直，說話短又大聲，愛用手指頭比數字；感動的時候就去擦已經很乾淨的鍋子
+- 立繪：neutral、smile、surprised
+- 外觀：`a very short lively retired ship's cook, medieval seafolk woman of sixty-nine, small round deeply tanned face, one missing front tooth, short snow-white hair under a blue-and-white striped headscarf, mustard yellow thick skirt, oversized white apron with a greasy little notebook in the pocket, dark navy short jacket, wooden clogs, long soup ladle, holding up three fingers`
+
+### 蒙提 `monty`
+
+自稱房東，替寄居蟹管空屋，沒有一間是他的。四十歲，男，1.88 公尺。
+
+- 臉與髮：長臉，細長的鼻子，黑髮中分，梳得服服貼貼，兩道彎彎的眉毛
+- 衣著：剪裁很好的黑外套，酒紅領巾打得整齊，褲管捲到膝蓋，光腳，腳背上都是沙
+- 隨身物：一把小木尺、幾塊手掌大的木牌；結局時一塊比人還高的大木板
+- 姿態與脾氣：對誰都像對貴客，連幼龍的房子也認真登記；一緊張，領巾就歪
+- 立繪：neutral、surprised、smile
+- 外觀：`a very tall thin overly formal medieval house agent on a beach, man of forty, long face with a slender nose, neatly combed center-parted black hair, arched eyebrows, well-cut black coat, tidy wine-red neckcloth, trousers rolled to the knees, bare sandy feet, little wooden ruler in hand, a few palm-sized blank wooden signs under one arm`
+
+### 狄倫 `dylan`
+
+全港口最會說「明天」的年輕人，欠了三家的錢，被派去等一種每年都會來的魚。二十七歲，男，1.75 公尺。
+
+- 臉與髮：曬紅的瘦臉，下巴有短短的鬍碴，沙金色亂髮蓋到眉毛，眼睛總是半睜著
+- 衣著：太大的灰綠毛線衣，手肘破了兩個洞，深棕寬邊帽，褲子打著補丁
+- 隨身物：那頂用來蓋臉的帽子；後來手心裡有三枚銅幣
+- 姿態與脾氣：能躺就不坐，嘴巴快；心虛的時候眼睛往旁邊飄
+- 立繪：neutral、sleepy、surprised、smile
+- 外觀：`a lazy charming medieval harbor youth, man of twenty-seven, thin sunburnt face with light stubble, messy sandy-blond hair falling to his eyebrows, half-open eyes, oversized grey-green knitted sweater with holes at the elbows, wide-brimmed dark brown hat, patched trousers, slouching posture`
+
+### 歐黛 `odette`
+
+月圓夜拉起紅繩子的守路人。四十六歲，女，1.68 公尺。
+
+- 臉與髮：寬額頭，臉頰上有幾顆痣，黑髮夾著幾絲灰，編成一條粗辮子繞在頭上
+- 衣著：深藍長外衣，紅色羊毛肩巾，軟底皮鞋（怕踩到螃蟹）
+- 隨身物：木框沙漏；一盞有罩子、光只照地上的矮提燈；守路的簿子
+- 姿態與脾氣：說話小聲，走路先看地上；規矩記得牢，遇到急事也轉得快
+- 立繪：neutral、smile、surprised、gentle
+- 外觀：`a calm medieval night road-keeper, woman of forty-six, broad forehead, a few moles on her cheek, black hair with grey strands braided and wound around her head, deep blue long coat, red wool shawl, soft-soled leather shoes, wooden-framed hourglass in one hand, low shaded lantern in the other, warm moonlight`
