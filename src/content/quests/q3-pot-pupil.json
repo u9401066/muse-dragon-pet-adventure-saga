@@ -9,7 +9,7 @@
   "status": "published",
   "zone": "east-post",
   "giver": "多姆",
-  "note": "小獅鷲聽見第十一只風鈴響，就會飛起來。現在多姆敲鍋子叫大家吃飯，牠也跟著跳。",
+  "note": "小獅鷲聽見第十一個風鈴響，就會飛起來。現在多姆敲鍋子叫大家吃飯，牠也跟著跳。",
   "needs": [
     "done:q3-griffin-landing"
   ],
@@ -95,7 +95,7 @@
     "a04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "我知道了，牠以為是第十一只風鈴在響！那只風鈴一響，牠就知道該飛了。",
+      "text": "我知道了，牠以為是第十一個風鈴在響！那個風鈴一響，牠就知道該飛了。",
       "en": "It thinks your pot is the bell!",
       "listen": "bell",
       "next": "p01"

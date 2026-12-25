@@ -6,7 +6,7 @@
 
 | 層 | 孩子看到什麼 | 資料 |
 |---|---|---|
-| 物件 | 桌上多一只碗、牆上的字改了、有人搬了位置 | `src/content/traces/<地點>.json` 的 `traces` |
+| 物件 | 桌上多一個碗、牆上的字改了、有人搬了位置 | `src/content/traces/<地點>.json` 的 `traces` |
 | 城鎮 | 冷清 → 開窗 → 有人搬凳子出來坐 → 熱鬧。四階，照這個地方主線加支線的完成比例 | 同一個檔案的 `stages`，以及 `from: "stage:1–3"` 的痕跡 |
 | 王國 | 大道旁、小站與別的城鎮，也因為那件事不一樣了 | `src/content/maps/kingdom-traces.json` |
 

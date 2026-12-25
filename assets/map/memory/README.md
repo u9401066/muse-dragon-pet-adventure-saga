@@ -25,9 +25,9 @@ bun run demo
 | 回音 | 來源 | 結局代號 | 回訪地點 | 人或物 |
 |---|---|---|---|---|
 | count | 牆上的數字 `ch-g3-millstone-wall` | seventy-six、fourth-count | 三燈港 | 疊起來的木箱 `crates` |
-| bowl | 第五只碗 `ch-g3-harbor-bowl` | lamp-at-door、dinner-at-pier | 石磨鎮 | 屋簷下的木桌 `count-desk` |
+| bowl | 第五個碗 `ch-g3-harbor-bowl` | lamp-at-door、dinner-at-pier | 石磨鎮 | 屋簷下的木桌 `count-desk` |
 | road | 少一支的路標 `ch-g3-missing-sign` | sixth-sign、sign-by-window | 風鈴哨塔 | 指路的石頭 `post-stone` |
-| chime | 第十一只風鈴 `ch-g3-eleventh-chime` | tap-for-eleven、cup-and-note | 岔路旅店 | 路標 `post` |
+| chime | 第十一個風鈴 `ch-g3-eleventh-chime` | tap-for-eleven、cup-and-note | 岔路旅店 | 路標 `post` |
 | guest | 從不寫「出」的人 `ch-g3-never-out` | tea-first、griffin-first | 長明城 | 水井 `city-well` |
 | share | 八塊還是八戶 `q3-eight-homes` | count-them-in、just-knocking | 岔路旅店 | 窗下的木欄杆 `window-bench` |
 | return-basket | 八塊還是八戶 `q3-eight-homes` | count-them-in、just-knocking | 石磨鎮 | 湯瑪 `thomas` |

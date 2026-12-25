@@ -396,7 +396,7 @@
     },
     "c08": {
       "type": "narration",
-      "text": "原來是一只大木箱，箱蓋的邊上長著一排裂開的木牙齒。牠嚼了兩下油布，呸，吐出來。然後牠拖著身體，一點一點挪到第六排前面，不讓你們過去。",
+      "text": "原來是一個大木箱，箱蓋的邊上長著一排裂開的木牙齒。牠嚼了兩下油布，呸，吐出來。然後牠拖著身體，一點一點挪到第六排前面，不讓你們過去。",
       "en": "It is a big box with wood teeth. It bites the cloth. It does not like it. Then it moves slowly. It stands in front of row six.",
       "next": "c09"
     },
@@ -411,14 +411,14 @@
     "c10": {
       "type": "line",
       "speaker": "dragon",
-      "text": "我們馬廄裡也有一只會咬人的箱子！",
+      "text": "我們馬廄裡也有一個會咬人的箱子！",
       "en": "There is a box in our stable, too. It bites!",
       "next": "c11"
     },
     "c11": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "馬廄那一只裝的是馬梳，所以牠守著梳子。這一只裝的是信，所以牠守著信。",
+      "text": "馬廄那一個裝的是馬梳，所以牠守著梳子。這一個裝的是信，所以牠守著信。",
       "en": "That one keeps brushes. This one keeps letters. So this one is much more careful.",
       "next": "c12"
     },
@@ -553,7 +553,7 @@
           "choices": [
             "脾氣太壞，最好離牠遠一點",
             "很可靠，也需要別人照顧牠",
-            "太舊了，應該換一只新的",
+            "太舊了，應該換一個新的",
             "記性不好，常常把鑰匙弄丟"
           ],
           "answer": 1,

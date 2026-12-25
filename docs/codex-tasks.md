@@ -41,7 +41,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | `summer-pages` | 十幕主線插圖，檔名以 `ch-g3-eleventh-chime`、`m3-walking-griffin`、`ch-g3-never-out`、`m3-eleventh-ring`、`m3-four-small-things`、`ch-g5-low-tide`、`m5-how-long-dark`、`ch-g5-river-moved`、`m5-still-holding`、`m5-same-winter` 開頭。先畫每一幕的章回頁（`t01` 到 `t03`），再畫轉折 | [`scene-list.md`](scene-list.md) |
 
    - **地面**：回頭礁需要退潮的石頭平臺（裂縫把地面分成整齊的方塊）與潮池邊；風鈴哨塔需要高處的短草坡，草全朝同一個方向倒。放在 `summer-objects`。
-   - 風鈴哨塔的正中央是**十二只大小不一的銅風鈴**，沿塔頂的高石牆圍成一圈，第十一只的鈴舌纏著褪色的斜紋布條。這是整章的記憶點。
+   - 風鈴哨塔的正中央是**十二個大小不一的銅風鈴**，沿塔頂的高石牆圍成一圈，第十一個的鈴舌纏著褪色的斜紋布條。這是整章的記憶點。
    - 東橋的寇爾還沒有小地圖立牌（頭像已有），請一起補三面。
    - 暑假的支線正在寫，寫好後人物與插圖會自動加進清單。
 10. 介面元件第二批（[`ui-kit.md`](ui-kit.md)）。

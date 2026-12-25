@@ -71,7 +71,7 @@
     {"id": "finn", "kind": "npc", "sprite": "finn", "name": "芬恩", "at": [19, 12], "shop": "finn", "talk": ["“Hello, my friend!” 你看，我說過吧，老船長就在這裡，每天晚上看著海。", "我向他買過一次鹹魚。他把錢數了三遍，退給我一半，說魚太鹹了。", "“Do not walk on the wet green rocks.” 綠綠的石頭會滑，連螃蟹都摔過。"], "later": ["“He smiled today!” 他今天笑了一下。我認得他十年，這是第二次。", "我要是有一本簿子等人看十六年，我大概會先把它賣掉。還好不是我。"]},
     {"id": "old-dog", "kind": "npc", "sprite": "sheepdog", "name": "老狗", "at": [12, 17], "talk": ["（老狗坐在水邊，看著海，耳朵朝前。你叫牠，牠只動了動尾巴。）"], "later": ["（老狗還是坐在水邊。那副盔甲站著的那幾天，牠把身子往那邊挪了一點。）"]},
     {"id": "stop-sign", "kind": "clue", "sprite": "sign", "name": "寫著海語的木牌", "at": [14, 12], "talk": ["木牌上漆著兩個字：“Stop Rocks”。漆補過很多次，每一次都照著原來的樣子描。"], "later": ["“Stop Rocks”。兩個字中間空得特別開，好像本來還有什麼小小的東西站在那裡。"]},
-    {"id": "tide-board", "kind": "clue", "sprite": "noticeboard", "name": "潮汐牌", "at": [18, 14], "talk": ["刻的字不會變，粉筆寫的每天改兩次。旁邊的鉤子上掛著一只銅哨子。", "最底下還有一行小字，不知道是誰用指甲刻的。"]},
+    {"id": "tide-board", "kind": "clue", "sprite": "noticeboard", "name": "潮汐牌", "at": [18, 14], "talk": ["刻的字不會變，粉筆寫的每天改兩次。旁邊的鉤子上掛著一個銅哨子。", "最底下還有一行小字，不知道是誰用指甲刻的。"]},
     {"id": "flagpole", "kind": "clue", "sprite": "lamp", "name": "旗桿", "at": [17, 17], "talk": ["一根很高的旗桿，立在棧橋旁邊。頂端沒有旗，只繫著一小條布，褪得看不出是什麼顏色。"], "later": ["那條褪色的布又升回頂端了。傍晚起風的時候，它就往東邊飄。"]},
     {"id": "west-lamp", "kind": "clue", "sprite": "lamp", "name": "西岸的舊燈架", "at": [3, 14], "talk": ["一座木頭燈架，燈早就拿走了，只剩一塊會開會關的擋板。擋板還上著油，推一下，一點聲音也沒有。"]},
     {"id": "fish-rack", "kind": "clue", "sprite": "fishrack", "name": "晒魚架", "at": [8, 7], "size": [2, 1], "talk": ["木竿上夾著一張紙：「海菈數過了，四十二條。海鷗也請數一數。」"]},
@@ -114,7 +114,7 @@
         {"id": "cabin-hook", "kind": "clue", "sprite": "lamp", "name": "空空的燈鉤", "at": [2, 5], "talk": ["燈鉤底下的木頭燻黑了一圈。這裡掛過的燈，一定亮了很多很多個晚上。"]},
         {"id": "cabin-bunk", "kind": "clue", "sprite": "bed", "name": "靠牆的窄床", "at": [8, 3], "size": [1, 2], "talk": ["床邊釘著一塊擋板，睡著了也不會滾下來。枕頭的位置刻著一行海語：“Good night, sea.”"]},
         {"id": "three-tubs", "kind": "clue", "sprite": "barrel", "name": "三個封緊的木桶", "at": [6, 2], "talk": ["三個桶，桶蓋都用蠟封著。標籤是海語，第一張寫著 Salt，第二張寫著 Smoke，第三張爛掉了一半，只剩 Do not。"]},
-        {"id": "cabin-shelf", "kind": "clue", "sprite": "shelf", "name": "還擺著杯子的架子", "at": [4, 2], "talk": ["五只錫杯還掛在鉤子上，每一只的把手都朝著同一邊。燈手說不定是個愛整齊的人。"]},
+        {"id": "cabin-shelf", "kind": "clue", "sprite": "shelf", "name": "還擺著杯子的架子", "at": [4, 2], "talk": ["五個錫杯還掛在鉤子上，每一個的把手都朝著同一邊。燈手說不定是個愛整齊的人。"]},
         {"id": "chest-cabin", "kind": "chest", "sprite": "chest", "name": "床底下的小木匣", "at": [9, 6], "talk": ["木匣空了，裡面鋪著一層晒乾的海草。"], "loot": {"coins": 20, "items": ["proof-slip"]}}
       ]
     },
@@ -135,9 +135,9 @@
       "spawn": [5, 7],
       "door": [5, 8],
       "objects": [
-        {"id": "captain-table", "kind": "clue", "sprite": "desk", "name": "靠窗的桌子", "at": [4, 3], "talk": ["桌上擺著一只鐵盒，盒子邊緣塞著油布條，一點水氣也進不去。旁邊是一截削得很短的炭筆。"]},
+        {"id": "captain-table", "kind": "clue", "sprite": "desk", "name": "靠窗的桌子", "at": [4, 3], "talk": ["桌上擺著一個鐵盒，盒子邊緣塞著油布條，一點水氣也進不去。旁邊是一截削得很短的炭筆。"]},
         {"id": "captain-bed", "kind": "clue", "sprite": "bed", "name": "鋪得很平的床", "at": [9, 2], "size": [1, 2], "talk": ["被子摺得像一塊磚頭，枕頭很高。枕頭底下露出一小角硬硬的東西，像是書皮。你沒有去碰。"]},
-        {"id": "captain-hearth", "kind": "clue", "sprite": "hearth", "name": "爐子", "at": [6, 2], "size": [2, 1], "talk": ["爐架上煨著一鍋鹹魚粥，鍋蓋上壓著船錨形狀的石頭。旁邊多擺了兩只碗，碗底還是新的。"]},
+        {"id": "captain-hearth", "kind": "clue", "sprite": "hearth", "name": "爐子", "at": [6, 2], "size": [2, 1], "talk": ["爐架上煨著一鍋鹹魚粥，鍋蓋上壓著船錨形狀的石頭。旁邊多擺了兩個碗，碗底還是新的。"]},
         {"id": "captain-shelf", "kind": "clue", "sprite": "shelf", "name": "貝殼架子", "at": [2, 2], "talk": ["貝殼一年一個，排得很整齊，一共十六個。最旁邊留了一格，還是空的。"]},
         {"id": "captain-mop", "kind": "clue", "sprite": "barrel", "name": "水桶和刷子", "at": [2, 6], "talk": ["水桶、刷子、兩條抹布，都洗得乾乾淨淨，在門邊排成一排，好像準備跟著誰出遠門。"]}
       ]

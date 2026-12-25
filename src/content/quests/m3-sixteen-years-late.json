@@ -77,7 +77,7 @@
     {
       "object": "martha",
       "talk": [
-        "那只陶罐忘在船上了。忘得好，明年冬天，她就要拿來還我。",
+        "那個陶罐忘在船上了。忘得好，明年冬天，她就要拿來還我。",
         "芬恩現在進門就坐，鞋底只擦一次。地板是髒了一點，沒關係，我會掃。",
         "靠門那碗湯，我還是每晚換熱的。船長等了十六個冬天，我也會等。"
       ]
@@ -299,7 +299,7 @@
     },
     "b07": {
       "type": "narration",
-      "text": "芬恩看著靠門的那只碗，終於把母親的事從頭說了一遍。他還沒說完，瑪莎已經解下圍裙，找出一個有蓋子的陶罐，把熱湯裝了進去。",
+      "text": "芬恩看著靠門的那個碗，終於把母親的事從頭說了一遍。他還沒說完，瑪莎已經解下圍裙，找出一個有蓋子的陶罐，把熱湯裝了進去。",
       "en": "Finn tells her about his mother. Martha puts some soup in a pot. She takes her coat.",
       "next": "b08"
     },
@@ -553,7 +553,7 @@
     "d08a": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "你幫我跟船長說，我家也有一只碗，是留給我妹妹的。我每天晚上都擺，擺了十六年。",
+      "text": "你幫我跟船長說，我家也有一個碗，是留給我妹妹的。我每天晚上都擺，擺了十六年。",
       "en": "Tell her, I have a bowl. I put it on the table every night. For sixteen years.",
       "next": "d08b"
     },
@@ -573,7 +573,7 @@
     },
     "d08d": {
       "type": "narration",
-      "text": "海莉點點頭，她懂。她每年刻一道線，瑪莎每晚擺一只碗，兩個人都在等一個人回家。她挪出半張椅子，瑪莎坐了下來，和她一起看木柱上的線。",
+      "text": "海莉點點頭，她懂。她每年刻一道線，瑪莎每晚擺一個碗，兩個人都在等一個人回家。她挪出半張椅子，瑪莎坐了下來，和她一起看木柱上的線。",
       "en": "Hailey gives her half of the chair. They sit and look at the lines.",
       "next": "d09"
     },
@@ -810,7 +810,7 @@
     },
     "e10": {
       "type": "narration",
-      "text": "刻好線，該喝湯了。湯只有一罐，分成好幾只小碗，一個人剛好兩口。瑪莎用她會的一點點海語說：“Sorry. The soup is cold.” 對不起，湯涼了。",
+      "text": "刻好線，該喝湯了。湯只有一罐，分成好幾個小碗，一個人剛好兩口。瑪莎用她會的一點點海語說：“Sorry. The soup is cold.” 對不起，湯涼了。",
       "en": "Everyone gets some soup. Sorry, says Martha. The soup is cold.",
       "next": "e11"
     },
