@@ -205,25 +205,32 @@ import npc0 from '../../assets/map/npc-anno-back.webp';
 import npc1 from '../../assets/map/npc-anno-side.webp';
 import npc2 from '../../assets/map/npc-anno.webp';
 import npc3 from '../../assets/map/npc-bart.webp';
-import npc4 from '../../assets/map/npc-bram.webp';
-import npc5 from '../../assets/map/npc-clerk.webp';
-import npc6 from '../../assets/map/npc-finn.webp';
-import npc7 from '../../assets/map/npc-glenn.webp';
-import npc8 from '../../assets/map/npc-hank-back.webp';
-import npc9 from '../../assets/map/npc-hank-side.webp';
-import npc10 from '../../assets/map/npc-hank.webp';
-import npc11 from '../../assets/map/npc-martha-back.webp';
-import npc12 from '../../assets/map/npc-martha-side.webp';
-import npc13 from '../../assets/map/npc-martha.webp';
-import npc14 from '../../assets/map/npc-mira.webp';
-import npc15 from '../../assets/map/npc-rose.webp';
-import npc16 from '../../assets/map/npc-shipwright-back.webp';
-import npc17 from '../../assets/map/npc-shipwright-side.webp';
-import npc18 from '../../assets/map/npc-shipwright.webp';
-import npc19 from '../../assets/map/npc-thomas.webp';
-import npc20 from '../../assets/map/npc-tilly-back.webp';
-import npc21 from '../../assets/map/npc-tilly-side.webp';
-import npc22 from '../../assets/map/npc-tilly.webp';
+import npc4 from '../../assets/map/npc-book-girl.webp';
+import npc5 from '../../assets/map/npc-braid-girl.webp';
+import npc6 from '../../assets/map/npc-bram.webp';
+import npc7 from '../../assets/map/npc-bran.webp';
+import npc8 from '../../assets/map/npc-clerk.webp';
+import npc9 from '../../assets/map/npc-finn.webp';
+import npc10 from '../../assets/map/npc-glenn.webp';
+import npc11 from '../../assets/map/npc-hank-back.webp';
+import npc12 from '../../assets/map/npc-hank-side.webp';
+import npc13 from '../../assets/map/npc-hank.webp';
+import npc14 from '../../assets/map/npc-martha-back.webp';
+import npc15 from '../../assets/map/npc-martha-side.webp';
+import npc16 from '../../assets/map/npc-martha.webp';
+import npc17 from '../../assets/map/npc-mira.webp';
+import npc18 from '../../assets/map/npc-molly.webp';
+import npc19 from '../../assets/map/npc-pip.webp';
+import npc20 from '../../assets/map/npc-rose.webp';
+import npc21 from '../../assets/map/npc-shipwright-back.webp';
+import npc22 from '../../assets/map/npc-shipwright-side.webp';
+import npc23 from '../../assets/map/npc-shipwright.webp';
+import npc24 from '../../assets/map/npc-teacher.webp';
+import npc25 from '../../assets/map/npc-thomas.webp';
+import npc26 from '../../assets/map/npc-tilly-back.webp';
+import npc27 from '../../assets/map/npc-tilly-side.webp';
+import npc28 from '../../assets/map/npc-tilly.webp';
+import npc29 from '../../assets/map/npc-window-boy.webp';
 import form0 from '../../assets/dragon/forms/aurora.webp';
 import form1 from '../../assets/dragon/forms/banyan.webp';
 import form2 from '../../assets/dragon/forms/blizzard.webp';
@@ -510,25 +517,32 @@ export const NPC: Readonly<Record<string, string>> = {
   'anno-side': npc1,
   'anno': npc2,
   'bart': npc3,
-  'bram': npc4,
-  'clerk': npc5,
-  'finn': npc6,
-  'glenn': npc7,
-  'hank-back': npc8,
-  'hank-side': npc9,
-  'hank': npc10,
-  'martha-back': npc11,
-  'martha-side': npc12,
-  'martha': npc13,
-  'mira': npc14,
-  'rose': npc15,
-  'shipwright-back': npc16,
-  'shipwright-side': npc17,
-  'shipwright': npc18,
-  'thomas': npc19,
-  'tilly-back': npc20,
-  'tilly-side': npc21,
-  'tilly': npc22,
+  'book-girl': npc4,
+  'braid-girl': npc5,
+  'bram': npc6,
+  'bran': npc7,
+  'clerk': npc8,
+  'finn': npc9,
+  'glenn': npc10,
+  'hank-back': npc11,
+  'hank-side': npc12,
+  'hank': npc13,
+  'martha-back': npc14,
+  'martha-side': npc15,
+  'martha': npc16,
+  'mira': npc17,
+  'molly': npc18,
+  'pip': npc19,
+  'rose': npc20,
+  'shipwright-back': npc21,
+  'shipwright-side': npc22,
+  'shipwright': npc23,
+  'teacher': npc24,
+  'thomas': npc25,
+  'tilly-back': npc26,
+  'tilly-side': npc27,
+  'tilly': npc28,
+  'window-boy': npc29,
 };
 export const FORM: Readonly<Record<string, string>> = {
   'aurora': form0,
