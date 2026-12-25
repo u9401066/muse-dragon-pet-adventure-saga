@@ -314,43 +314,60 @@ import scene10 from '../../assets/scenes/ch-g3-harbor-bowl--x01.webp';
 import scene11 from '../../assets/scenes/ch-g3-harbor-bowl--y01.webp';
 import scene12 from '../../assets/scenes/ch-g3-millstone-wall--n10.webp';
 import scene13 from '../../assets/scenes/ch-g3-millstone-wall--t01.webp';
-import scene14 from '../../assets/scenes/ch-g5-silent-granary--c01.webp';
-import scene15 from '../../assets/scenes/ch-g5-silent-granary--n01.webp';
-import scene16 from '../../assets/scenes/ch-g5-silent-granary--p02.webp';
-import scene17 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
-import scene18 from '../../assets/scenes/ch-g5-silent-granary--t02.webp';
-import scene19 from '../../assets/scenes/ch-g5-silent-granary--t03.webp';
-import scene20 from '../../assets/scenes/ch-g5-silent-granary--t04a.webp';
-import scene21 from '../../assets/scenes/ch-g5-silent-granary--t04b.webp';
-import scene22 from '../../assets/scenes/q3-always-east--c02.webp';
-import scene23 from '../../assets/scenes/q3-always-east--d06.webp';
-import scene24 from '../../assets/scenes/q3-always-east--t01.webp';
-import scene25 from '../../assets/scenes/q3-ink-trap--c02.webp';
-import scene26 from '../../assets/scenes/q3-ink-trap--t01.webp';
-import scene27 from '../../assets/scenes/q3-mill-scale--d03.webp';
-import scene28 from '../../assets/scenes/q3-mill-scale--t01.webp';
-import scene29 from '../../assets/scenes/q3-misplaced-letter--b01.webp';
-import scene30 from '../../assets/scenes/q3-misplaced-letter--d06.webp';
-import scene31 from '../../assets/scenes/q3-misplaced-letter--d11.webp';
-import scene32 from '../../assets/scenes/q3-sea-on-which-side--c08.webp';
-import scene33 from '../../assets/scenes/q3-three-lines--d06.webp';
-import scene34 from '../../assets/scenes/q3-three-lines--t01.webp';
-import scene35 from '../../assets/scenes/q3-unsold-boat--c06.webp';
-import scene36 from '../../assets/scenes/q3-unsold-boat--c08.webp';
-import scene37 from '../../assets/scenes/q5-brothers-wall--j01.webp';
-import scene38 from '../../assets/scenes/q5-brothers-wall--j04.webp';
-import scene39 from '../../assets/scenes/q5-endless-list--b08.webp';
-import scene40 from '../../assets/scenes/q5-endless-list--b10.webp';
-import scene41 from '../../assets/scenes/q5-endless-list--m01.webp';
-import scene42 from '../../assets/scenes/q5-kole-went-east--e05.webp';
-import scene43 from '../../assets/scenes/q5-kole-went-east--t01.webp';
-import scene44 from '../../assets/scenes/q5-miras-lamp--h01.webp';
-import scene45 from '../../assets/scenes/q5-miras-lamp--t01.webp';
-import scene46 from '../../assets/scenes/q5-returned-poem--f02.webp';
-import scene47 from '../../assets/scenes/q5-returned-poem--g02.webp';
-import scene48 from '../../assets/scenes/q5-returned-poem--h01.webp';
-import scene49 from '../../assets/scenes/q5-returned-poem--w03.webp';
-import scene50 from '../../assets/scenes/q5-steady-shepherd--k09.webp';
+import scene14 from '../../assets/scenes/ch-g5-cliff-line--t01.webp';
+import scene15 from '../../assets/scenes/ch-g5-silent-granary--c01.webp';
+import scene16 from '../../assets/scenes/ch-g5-silent-granary--n01.webp';
+import scene17 from '../../assets/scenes/ch-g5-silent-granary--p02.webp';
+import scene18 from '../../assets/scenes/ch-g5-silent-granary--t01.webp';
+import scene19 from '../../assets/scenes/ch-g5-silent-granary--t02.webp';
+import scene20 from '../../assets/scenes/ch-g5-silent-granary--t03.webp';
+import scene21 from '../../assets/scenes/ch-g5-silent-granary--t04a.webp';
+import scene22 from '../../assets/scenes/ch-g5-silent-granary--t04b.webp';
+import scene23 from '../../assets/scenes/m3-black-white--t01.webp';
+import scene24 from '../../assets/scenes/m3-blank-column--t01.webp';
+import scene25 from '../../assets/scenes/m3-fourth-post--t01.webp';
+import scene26 from '../../assets/scenes/m3-growing-granary--t01.webp';
+import scene27 from '../../assets/scenes/m3-line-46--t01.webp';
+import scene28 from '../../assets/scenes/m3-rider-north--t01.webp';
+import scene29 from '../../assets/scenes/m3-ship-that-waits--t01.webp';
+import scene30 from '../../assets/scenes/m3-sixteen-years-late--t01.webp';
+import scene31 from '../../assets/scenes/m5-average-sixteen--t01.webp';
+import scene32 from '../../assets/scenes/m5-back-of-the-slip--t01.webp';
+import scene33 from '../../assets/scenes/m5-count-together--t01.webp';
+import scene34 from '../../assets/scenes/m5-eight-bells--t01.webp';
+import scene35 from '../../assets/scenes/m5-looks-full--t01.webp';
+import scene36 from '../../assets/scenes/m5-our-own-lamp--t01.webp';
+import scene37 from '../../assets/scenes/m5-snowbound--t01.webp';
+import scene38 from '../../assets/scenes/m5-unlit-hill--t01.webp';
+import scene39 from '../../assets/scenes/q3-always-east--c02.webp';
+import scene40 from '../../assets/scenes/q3-always-east--d06.webp';
+import scene41 from '../../assets/scenes/q3-always-east--t01.webp';
+import scene42 from '../../assets/scenes/q3-ink-trap--c02.webp';
+import scene43 from '../../assets/scenes/q3-ink-trap--t01.webp';
+import scene44 from '../../assets/scenes/q3-mill-scale--d03.webp';
+import scene45 from '../../assets/scenes/q3-mill-scale--t01.webp';
+import scene46 from '../../assets/scenes/q3-misplaced-letter--b01.webp';
+import scene47 from '../../assets/scenes/q3-misplaced-letter--d06.webp';
+import scene48 from '../../assets/scenes/q3-misplaced-letter--d11.webp';
+import scene49 from '../../assets/scenes/q3-sea-on-which-side--c08.webp';
+import scene50 from '../../assets/scenes/q3-three-lines--d06.webp';
+import scene51 from '../../assets/scenes/q3-three-lines--t01.webp';
+import scene52 from '../../assets/scenes/q3-unsold-boat--c06.webp';
+import scene53 from '../../assets/scenes/q3-unsold-boat--c08.webp';
+import scene54 from '../../assets/scenes/q5-brothers-wall--j01.webp';
+import scene55 from '../../assets/scenes/q5-brothers-wall--j04.webp';
+import scene56 from '../../assets/scenes/q5-endless-list--b08.webp';
+import scene57 from '../../assets/scenes/q5-endless-list--b10.webp';
+import scene58 from '../../assets/scenes/q5-endless-list--m01.webp';
+import scene59 from '../../assets/scenes/q5-kole-went-east--e05.webp';
+import scene60 from '../../assets/scenes/q5-kole-went-east--t01.webp';
+import scene61 from '../../assets/scenes/q5-miras-lamp--h01.webp';
+import scene62 from '../../assets/scenes/q5-miras-lamp--t01.webp';
+import scene63 from '../../assets/scenes/q5-returned-poem--f02.webp';
+import scene64 from '../../assets/scenes/q5-returned-poem--g02.webp';
+import scene65 from '../../assets/scenes/q5-returned-poem--h01.webp';
+import scene66 from '../../assets/scenes/q5-returned-poem--w03.webp';
+import scene67 from '../../assets/scenes/q5-steady-shepherd--k09.webp';
 import npc0 from '../../assets/map/npc-aaron-back.webp';
 import npc1 from '../../assets/map/npc-aaron-side.webp';
 import npc2 from '../../assets/map/npc-aaron.webp';
@@ -1053,43 +1070,60 @@ export const SCENE: Readonly<Record<string, string>> = {
   'ch-g3-harbor-bowl--y01': scene11,
   'ch-g3-millstone-wall--n10': scene12,
   'ch-g3-millstone-wall--t01': scene13,
-  'ch-g5-silent-granary--c01': scene14,
-  'ch-g5-silent-granary--n01': scene15,
-  'ch-g5-silent-granary--p02': scene16,
-  'ch-g5-silent-granary--t01': scene17,
-  'ch-g5-silent-granary--t02': scene18,
-  'ch-g5-silent-granary--t03': scene19,
-  'ch-g5-silent-granary--t04a': scene20,
-  'ch-g5-silent-granary--t04b': scene21,
-  'q3-always-east--c02': scene22,
-  'q3-always-east--d06': scene23,
-  'q3-always-east--t01': scene24,
-  'q3-ink-trap--c02': scene25,
-  'q3-ink-trap--t01': scene26,
-  'q3-mill-scale--d03': scene27,
-  'q3-mill-scale--t01': scene28,
-  'q3-misplaced-letter--b01': scene29,
-  'q3-misplaced-letter--d06': scene30,
-  'q3-misplaced-letter--d11': scene31,
-  'q3-sea-on-which-side--c08': scene32,
-  'q3-three-lines--d06': scene33,
-  'q3-three-lines--t01': scene34,
-  'q3-unsold-boat--c06': scene35,
-  'q3-unsold-boat--c08': scene36,
-  'q5-brothers-wall--j01': scene37,
-  'q5-brothers-wall--j04': scene38,
-  'q5-endless-list--b08': scene39,
-  'q5-endless-list--b10': scene40,
-  'q5-endless-list--m01': scene41,
-  'q5-kole-went-east--e05': scene42,
-  'q5-kole-went-east--t01': scene43,
-  'q5-miras-lamp--h01': scene44,
-  'q5-miras-lamp--t01': scene45,
-  'q5-returned-poem--f02': scene46,
-  'q5-returned-poem--g02': scene47,
-  'q5-returned-poem--h01': scene48,
-  'q5-returned-poem--w03': scene49,
-  'q5-steady-shepherd--k09': scene50,
+  'ch-g5-cliff-line--t01': scene14,
+  'ch-g5-silent-granary--c01': scene15,
+  'ch-g5-silent-granary--n01': scene16,
+  'ch-g5-silent-granary--p02': scene17,
+  'ch-g5-silent-granary--t01': scene18,
+  'ch-g5-silent-granary--t02': scene19,
+  'ch-g5-silent-granary--t03': scene20,
+  'ch-g5-silent-granary--t04a': scene21,
+  'ch-g5-silent-granary--t04b': scene22,
+  'm3-black-white--t01': scene23,
+  'm3-blank-column--t01': scene24,
+  'm3-fourth-post--t01': scene25,
+  'm3-growing-granary--t01': scene26,
+  'm3-line-46--t01': scene27,
+  'm3-rider-north--t01': scene28,
+  'm3-ship-that-waits--t01': scene29,
+  'm3-sixteen-years-late--t01': scene30,
+  'm5-average-sixteen--t01': scene31,
+  'm5-back-of-the-slip--t01': scene32,
+  'm5-count-together--t01': scene33,
+  'm5-eight-bells--t01': scene34,
+  'm5-looks-full--t01': scene35,
+  'm5-our-own-lamp--t01': scene36,
+  'm5-snowbound--t01': scene37,
+  'm5-unlit-hill--t01': scene38,
+  'q3-always-east--c02': scene39,
+  'q3-always-east--d06': scene40,
+  'q3-always-east--t01': scene41,
+  'q3-ink-trap--c02': scene42,
+  'q3-ink-trap--t01': scene43,
+  'q3-mill-scale--d03': scene44,
+  'q3-mill-scale--t01': scene45,
+  'q3-misplaced-letter--b01': scene46,
+  'q3-misplaced-letter--d06': scene47,
+  'q3-misplaced-letter--d11': scene48,
+  'q3-sea-on-which-side--c08': scene49,
+  'q3-three-lines--d06': scene50,
+  'q3-three-lines--t01': scene51,
+  'q3-unsold-boat--c06': scene52,
+  'q3-unsold-boat--c08': scene53,
+  'q5-brothers-wall--j01': scene54,
+  'q5-brothers-wall--j04': scene55,
+  'q5-endless-list--b08': scene56,
+  'q5-endless-list--b10': scene57,
+  'q5-endless-list--m01': scene58,
+  'q5-kole-went-east--e05': scene59,
+  'q5-kole-went-east--t01': scene60,
+  'q5-miras-lamp--h01': scene61,
+  'q5-miras-lamp--t01': scene62,
+  'q5-returned-poem--f02': scene63,
+  'q5-returned-poem--g02': scene64,
+  'q5-returned-poem--h01': scene65,
+  'q5-returned-poem--w03': scene66,
+  'q5-steady-shepherd--k09': scene67,
 };
 export const NPC: Readonly<Record<string, string>> = {
   'aaron-back': npc0,

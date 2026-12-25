@@ -1,0 +1,16 @@
+diff --git a/src/engine/quest.ts b/src/engine/quest.ts
+index 5573e17..d2f50c6 100644
+--- a/src/engine/quest.ts
++++ b/src/engine/quest.ts
+@@ -36,7 +36,10 @@ export function onOffer(quests: readonly Quest[], p: Progress): Quest[] {
+   const take = (q: Quest) => { kept.add(q); count.set(q.zone, (count.get(q.zone) ?? 0) + 1); busy.add(`${q.zone}/${q.beats[0]!.object}`); };
+   const side = quests.filter((q) => q.thread !== 'main');
+   side.filter((q) => state.get(q) === 'taken').forEach(take);
+-  for (const { q } of side.filter((q) => state.get(q) === 'open').map((q) => ({ q, depth: depthOf(q, all) })).sort((a, b) => a.depth - b.depth))
++  // 同一層先取較早解鎖的任務。story 按結局完成順序寫入，和 changedTalk 相同。
++  const order = new Map(Object.keys(p.story).map((id, i) => [id, i + 1]));
++  const since = (q: Quest) => Math.max(0, ...(q.needs ?? []).map(f => order.get(f.split(':')[1] ?? '') ?? 0));
++  for (const { q } of side.filter((q) => state.get(q) === 'open').map((q) => ({ q, depth: depthOf(q, all), start: since(q) })).sort((a, b) => a.depth - b.depth || a.start - b.start))
+     if ((count.get(q.zone) ?? 0) < AT_ONCE && !busy.has(`${q.zone}/${q.beats[0]!.object}`)) take(q);
+   return quests.filter((q) => kept.has(q));
+ }
