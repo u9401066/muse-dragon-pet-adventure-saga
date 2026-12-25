@@ -1491,3 +1491,4 @@
 | `map/atlas/thunder-cliff.webp` | 山海手札，thunder-cliff | 720×2400 WebP | 656190 | `43b13d4584be4d1059d9e7636eac107df50df8a8b3474c1201fe7bcaf041f1de` | ImageGen 原創、ImageMagick 製版。臺灣題材寫實水彩，由上而下為b06 撞月樹、a03 冰時獸、a04 不出海的鮭、e06 不說話的石鳥、h06 鎮風石。 |
 | `map/atlas/crossroads-inn.webp` | 山海手札，crossroads-inn | 720×960 WebP | 270222 | `6a7c53c9068f2b737bc619d9243a8ffb531d9719f159cea39a1b6e9928e90c7c` | ImageGen 原創、ImageMagick 製版。臺灣題材寫實水彩，由上而下為a11 讓路日、a05 捲甲獸。 |
 | `map/atlas/sealed-library.webp` | 山海手札，sealed-library | 720×480 WebP | 121566 | `ecc97e3e7d8002f834058d7d5956d540a0d7ce22c8022e4d4854054a56572884` | ImageGen 原創、ImageMagick 製版。臺灣題材寫實水彩，由上而下為a14 霧王雉。 |
+| `map/prop-road-anvil.webp` | 七地路砧 | 132×132 WebP | 5844 | `d99b02554de1a7d57b5d4c242499f65827872dd8128263ca2e816afc00696e5e` | ImageGen 原創、ImageMagick 製版。磨亮的鐵砧架在綁繩木座上，側邊掛一把共用短鎚。 |

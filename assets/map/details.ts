@@ -153,6 +153,7 @@ import artWashTub from './prop-wash-tub.webp';
 import artWaterStone from './prop-water-stone.webp';
 import artWheatUrn from './prop-wheat-urn.webp';
 import artWindSlot from './prop-wind-slot.webp';
+import roadAnvil from './prop-road-anvil.webp';
 import artYardRack from './prop-yard-rack.webp';
 import post from './prop-signpost.webp';
 import m3goneCloaks from './semester/m3gone-cloaks.webp';
@@ -178,6 +179,7 @@ import airRack from './semester/air-rack.webp';
 
 export const details: Readonly<Record<string, Sheet>> = {
   ...scenerySheets,
+  'detail-road-anvil': { url: roadAnvil },
   // 岔路旅店和封印書庫的支線道具。鎖鏈書、酒杯小妖和老樹人沿用失名者圖，書架與燭台沿用室內圖。
   'detail-post': { url: post },
   'detail-m3gone-cloaks': { url: m3goneCloaks },
