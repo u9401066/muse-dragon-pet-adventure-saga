@@ -2,11 +2,11 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { StoryNode } from '../content/schema.ts';
 import type { Subtitle } from '../save/types.ts';
-import { faceOf, portraitOf, taleArt } from './art.ts';
+import { faceOf, taleArt } from './art.ts';
 import { nameOf, type Script } from './content.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { voice } from './voice.ts';
-import { dataUri, FIGURES } from './world/figures.ts';
+import { Face } from './Face.tsx';
 
 type Passage = Extract<StoryNode, { type: 'passage' }>;
 
@@ -14,8 +14,8 @@ type Passage = Extract<StoryNode, { type: 'passage' }>;
 export const Speech = createContext<{ on: boolean; subtitle: Subtitle }>({ on: false, subtitle: 'zh' });
 export interface Spoken { key: string; en: string; speaker: string }
 
-export function Bubble({ who, art, face = art, expr, plate, text, spoken, onNext }: { /** 劇情插圖，顯示在對話框上方 */ plate?: string | undefined; who?: string | undefined; art?: string | undefined; /** 立繪代號，預設與 art 相同 */ face?: string | undefined; expr?: string | undefined; text: string; spoken?: Spoken | undefined; onNext: () => void }) {
-  const { on, subtitle } = useContext(Speech), portrait = face ? portraitOf(face, expr) : undefined;
+export function Bubble({ who, compact, face, expr, plate, text, spoken, onNext }: { /** 劇情插圖，顯示在對話框上方 */ plate?: string | undefined; who?: string | undefined; compact?: boolean; /** 立繪代號 */ face?: string | undefined; expr?: string | undefined; text: string; spoken?: Spoken | undefined; onNext: () => void }) {
+  const { on, subtitle } = useContext(Speech);
   const heard = on && !!spoken && voice.canSay(spoken.key), [shown, setShown] = useState(false);
   useEffect(() => { if (heard) voice.say(spoken!); return () => voice.stop(); }, []);
   // 沒有英文、或裝置出不了聲的「先聽再看」，都直接顯示文字
@@ -25,8 +25,7 @@ export function Bubble({ who, art, face = art, expr, plate, text, spoken, onNext
       {plate && <img className="plate" src={plate} alt="" />}
       {heard && <div className="say"><button type="button" onClick={() => voice.say(spoken!)}>再聽</button><button type="button" onClick={() => voice.say(spoken!, true)}>慢慢聽</button></div>}
       <button type="button" className="bubble" onClick={() => (mode === 'listen' ? setShown(true) : onNext())}>
-        {portrait ? <span className={`portrait ${art}`}><img src={portrait} alt="" /></span>
-          : art && FIGURES[art] && <span className={`face ${art}`}><img src={dataUri(FIGURES[art])} alt="" /></span>}
+        {who && face !== undefined && <Face code={face} name={who} expr={expr} large={!compact} />}
         <span className="words">{who && <b>{who}</b>}
           {(mode === 'both' || mode === 'en') && <span lang="en" className={mode === 'en' ? 'en only' : 'en'}>{spoken!.en}</span>}
           {(mode === 'zh' || mode === 'both') && <span>{text}</span>}
@@ -104,9 +103,10 @@ function Testimony({ node, cast, onDone }: { node: Testify; cast: Script['cast']
   const [solved, setSolved] = useState<number[]>([]);
   const [says, setSays] = useState<string | null>(null);
   const left = node.claims.filter((c, i) => c.evidence && !solved.includes(i)).length, name = nameOf(node.speaker, cast);
+  const witness = <Face code={faceOf(node.speaker, cast)} name={name} />;
   if (claim !== null) return (
     <section className="sheet">
-      <p className="count">{name}說</p><blockquote>{node.claims[claim]!.text}</blockquote>
+      <div className="witness">{witness}<p className="count">{name}說</p></div><blockquote>{node.claims[claim]!.text}</blockquote>
       <h2 className="ask">哪一份證物和這句話對不上？</h2>
       <div className="scroll choices">{node.evidence.map((e) => (
         <button key={e.id} type="button" className="choice" onClick={() => {
@@ -120,7 +120,7 @@ function Testimony({ node, cast, onDone }: { node: Testify; cast: Script['cast']
   );
   return (
     <section className="sheet">
-      <p className="count">{name}的證詞{left > 0 && `　還有 ${left} 句站不住腳`}</p>
+      <div className="witness">{witness}<p className="count">{name}的證詞{left > 0 && `　還有 ${left} 句站不住腳`}</p></div>
       <h2 className="ask">{node.prompt}</h2>
       <div className="scroll choices">{node.claims.map((c, i) => (
         <button key={i} type="button" className={solved.includes(i) ? 'choice right' : 'choice'} disabled={left === 0 || solved.includes(i)} onClick={() => { setSays(null); setClaim(i); }}>{c.text}{solved.includes(i) && <b>已經對證</b>}</button>))}</div>
@@ -225,7 +225,7 @@ export function StoryPanel({ story, place, at, until, holds, onAt, onAnswer, onB
   const spoken = (speaker: string, en?: string): Spoken | undefined => (en ? { key: `${story.id}/${id}`, en, speaker } : undefined);
   switch (node.type) {
     case 'narration': return <Bubble key={id} plate={taleArt(story.id, id)} text={node.text} spoken={spoken('narrator', node.en)} onNext={() => go(node.next)} />;
-    case 'line': return <Bubble key={id} plate={taleArt(story.id, id)} who={nameOf(node.speaker, story.cast)} art={node.speaker} face={faceOf(node.speaker, story.cast)} expr={node.expr} text={node.text} spoken={spoken(node.speaker, node.en)} onNext={() => go(node.next)} />;
+    case 'line': return <Bubble key={id} plate={taleArt(story.id, id)} who={nameOf(node.speaker, story.cast)} face={faceOf(node.speaker, story.cast)} expr={node.expr} text={node.text} spoken={spoken(node.speaker, node.en)} onNext={() => go(node.next)} />;
     case 'tale': return <Page key={id} tale node={node} art={taleArt(story.id, id)} done="翻到下一頁" onDone={() => go(node.next)} />;
     case 'passage': return <Reading key={id} node={node} art={taleArt(story.id, id)} onAnswer={onAnswer} onDone={() => go(node.next)} />;
     case 'testify': return <Testimony key={id} node={node} cast={story.cast} onDone={() => go(node.next)} />;

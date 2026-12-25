@@ -9,6 +9,7 @@ for (const f of ['gear.json', 'items.json', ...readdirSync('src/content/goods').
 }
 const names = new Map<string,string>([
   ['gate-lion','石獅'], ['paper-kite','紙鳶'], ['oak-1','闊葉樹叢'], ['mountain-1','主脊高峰'], ['castle','長明城'], ['millstone','石磨鎮'],
+  ['teacher','老師'], ['pip','皮普'], ['book-girl','抱著書的女孩'], ['window-boy','坐窗邊的男孩'], ['braid-girl','綁辮子的女孩'],
   ['bram','小布'], ['sylvie','希爾薇'], ['dragon','幼龍'], ['juvenile','少年龍'], ['flame','赤焰'], ['frost','霜晶'],
   ['cloud','流雲'], ['branch','森枝'], ['rock','磐岩'], ['millstone-dawn','石磨鎮'],
 ]);
@@ -40,7 +41,7 @@ for (const [id, title] of Object.entries({
   'gull-1':'海鷗 · 展翅', 'gull-2':'海鷗 · 下拍', 'crow-1':'烏鴉 · 展翅', 'crow-2':'烏鴉 · 下拍',
 })) mapNames.set(id, title);
 const pictures = [];
-for (const [dir,section] of [['scenes','插圖'],['battle','場景'],['ref','人物'],['portraits','立繪'],['battle/masters','塔主'],
+for (const [dir,section] of [['scenes','插圖'],['battle','場景'],['ref','人物'],['portraits','立繪'],['avatars','頭像'],['battle/masters','塔主'],
   ['battle/looks','龍'],['battle/actors','戰鬥'],['foes','失名者'],['items','物品'],['maps/stamps','圖章'],
   ['icons','圖示'],['maps/life','地圖動態'],['map','立牌']] as const) {
   const path = join('assets',dir);

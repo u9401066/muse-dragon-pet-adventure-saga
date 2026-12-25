@@ -1,0 +1,66 @@
+/** 對話、旅伴與地圖必須找回同一個人，通用角色代號不能用來猜臉。 */
+import { expect, test } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { files as maps } from '../src/content/maps/index.ts';
+import { files as quests } from '../src/content/quests/index.ts';
+import { files as stories } from '../src/content/story/index.ts';
+import millstone from '../src/content/maps/millstone.json';
+import everlight from '../src/content/maps/everlight.json';
+import { questSchema, storyChapterSchema, zoneSchema } from '../src/content/schema.ts';
+import { objectsOf } from '../src/engine/map.ts';
+import { PEOPLE, faceOf, avatarOf, portraitOf } from '../src/ui/art.ts';
+import { Bubble } from '../src/ui/StoryPanel.tsx';
+import { bodyOf, SHEETS, zoneSheets } from '../src/ui/world/props.ts';
+
+test('石磨鎮閒聊共用小布的立繪，劇本保留表情，皮普不借小布的臉', () => {
+  const boy = objectsOf(zoneSchema.parse(millstone)).find(o => o.id === 'bram')!;
+  const pip = objectsOf(zoneSchema.parse(everlight)).find(o => o.id === 'pip')!;
+  expect(boy.sprite).toBe(pip.sprite);
+  expect(bodyOf(boy)).toBe('npc-bram');
+  expect(bodyOf(pip)).not.toBe('npc-bram');
+  const talk = (who: string, face: string, compact: boolean, expr?: string) =>
+    renderToStaticMarkup(createElement(Bubble, { who, face, compact, expr, text: boy.talk![0]!, onNext: () => {} }));
+  const chat = talk(boy.name, PEOPLE[boy.name]!, true);
+  expect(chat).toContain('class="face"');
+  expect(chat).toContain('boy-neutral.webp');
+  const story = talk(boy.name, faceOf(boy.sprite), false, 'sad');
+  expect(story).toContain('class="portrait boy"');
+  expect(story).toContain('boy-sad.webp');
+  expect(talk(pip.name, PEOPLE[pip.name]!, true)).not.toContain('boy-neutral.webp');
+  expect(talk('還沒畫的孩子', faceOf('boy', { boy: '還沒畫的孩子' }), true)).not.toContain('<img');
+});
+
+test('小布、皮普和學徒庭的孩子都有自己的圖，地圖和說話者可取得同一人的立繪或頭像', () => {
+  const missing = Object.entries(PEOPLE).filter(([, code]) => !portraitOf(code) && !avatarOf(code));
+  expect(missing).toEqual([]);
+  const children = ['小布', '皮普', '抱著書的女孩', '坐窗邊的男孩', '綁辮子的女孩'];
+  const faces = children.map(name => portraitOf(PEOPLE[name]!) ?? avatarOf(PEOPLE[name]!));
+  expect(new Set(faces).size).toBe(children.length);
+});
+
+test('主支線的鎮民、說話者和證人都有對應圖像，進地區時載入本人的立牌', () => {
+  const tasks = quests.map(q => questSchema.parse(q));
+  const missing = new Set<string>();
+  const check = (code: string, name: string) => {
+    if (!portraitOf(code) && !avatarOf(code)) missing.add(name);
+  };
+  for (const file of maps) {
+    const town = zoneSchema.parse(file);
+    const extras = tasks.filter(q => q.zone === town.id).flatMap(q => q.adds ?? []);
+    for (const o of [...objectsOf(town), ...extras]) {
+      if (o.kind !== 'npc') continue;
+      check(PEOPLE[o.name] ?? '', o.name);
+      const key = bodyOf(o);
+      // 希爾薇在開場預載，會說話的失名者沿用戰鬥原圖。
+      if (key === 'sylvie' || /-(blank|restored)$/.test(key)) continue;
+      if (!SHEETS[key] || !zoneSheets([key]).includes(key)) missing.add(o.name + '的地圖立牌');
+    }
+  }
+  for (const script of [...tasks, ...stories.map(s => storyChapterSchema.parse(s))]) {
+    for (const n of Object.values(script.nodes)) {
+      if (n.type === 'line' || n.type === 'testify') check(faceOf(n.speaker, script.cast), script.cast?.[n.speaker] ?? n.speaker);
+    }
+  }
+  expect([...missing]).toEqual([]);
+});

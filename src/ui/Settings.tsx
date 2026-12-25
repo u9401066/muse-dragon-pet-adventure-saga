@@ -36,7 +36,9 @@ export function Settings({ save, state, onSave, act, onClose }: { save: SaveData
           <label key={t}><input type="radio" name="voice" checked={settings.voice === v} onChange={() => act({ type: 'voice', on: v })} />{t}</label>))}</fieldset>
         <fieldset className="wrap"><legend>對話字幕</legend>{SUBTITLES.map(([v, t]) => (
           <label key={v}><input type="radio" name="subtitle" checked={settings.subtitle === v} onChange={() => act({ type: 'subtitle', mode: v })} />{t}</label>))}</fieldset>
-        <p className="soft">{voice.canSay('') ? '目前用這台裝置的英文語音代替，正式配音錄好後會換上。' : '這台裝置沒有英文語音，正式配音錄好之前聽不到聲音。'}長篇的信和故事不配音，讓孩子自己讀。</p>
+        <p className="soft">石磨鎮第一章有錄好的英文配音。其他地方{voice.canSay('') ? '先用這台裝置的英文語音代替。' : '還沒有配音，這台裝置也沒有英文語音，所以聽不到聲音。'}長篇的信和故事不配音，讓孩子自己讀。</p>
+
+        <div className="grow"><h3>來源與致謝</h3><p className="soft">英文配音由 Muse 的文字轉語音工具產生，是 AI 生成語音，不是真人聲音。圖片由 Codex 與 Muse 以 AI 繪圖工具製作。音樂與音效為本作原創。字型為芫荽（SIL Open Font License 1.1）。</p></div>
 
         <div className="grow"><h3>最近 7 天</h3>
           {days.length === 0 ? <p className="soft">還沒有作答紀錄。</p> : days.map((d) => <Meter key={d.date} label={d.date.slice(5).replace('-', '/')} value={(d.answered / most) * 100} text={`${d.correct}/${d.answered} 題`} />)}</div>

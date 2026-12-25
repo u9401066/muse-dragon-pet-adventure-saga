@@ -6,7 +6,7 @@ import type { SaveData } from '../save/types.ts';
 import { ItemCard } from './Bag.tsx';
 import { content, itemById, nameOf } from './content.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
-import { dataUri, FIGURES } from './world/figures.ts';
+import { Face } from './Face.tsx';
 
 const NO: Partial<Record<Refusal, string>> = { poor: '金幣還不夠。喚名、測繪和找夥伴練習都能賺到金幣。', owned: '這件正在使用，先脫下或收起來才能賣。' };
 
@@ -33,7 +33,7 @@ export function Shop({ shop, save, act, onClose }: { shop: ShopData; save: SaveD
   return (
     <section className="sheet bag">
       <div className="top"><h2>{shop.name}</h2><span className="coins">{save.player.coins} 金幣</span></div>
-      <div className="keeper"><span className="face"><img src={dataUri(FIGURES[shop.keeper]!)} alt={nameOf(shop.keeper)} /></span><p role="status">{say}</p></div>
+      <div className="keeper"><Face code={shop.keeper} name={nameOf(shop.keeper)} /><p role="status">{say}</p></div>
       {shop.haggle && (haggled === 'won' ? <p className="note good">今天打九折</p>
         : haggled === null && <button type="button" className="quiet" onClick={() => setDeal(true)}>和芬恩議價（聽懂他的話，今天打九折）</button>)}
       <div className="tabs" role="tablist">{([['buy', '買'], ['sell', '賣']] as const).map(([k, t]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{t}</button>)}</div>

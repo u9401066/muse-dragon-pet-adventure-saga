@@ -492,7 +492,7 @@
       "id": "english-g6-teb-028",
       "unitId": "english-6-mixed",
       "type": "choice",
-      "prompt": "Yushan (Mt. Jade) is the ___ mountain in Taiwan.（玉山是台灣最高的山）空格應填入哪一個字？",
+      "prompt": "Yushan (Mt. Jade) is the ___ mountain in Taiwan.（玉山是臺灣最高的山）空格應填入哪一個字？",
       "choices": [
         "tall",
         "taller",
@@ -500,7 +500,7 @@
         "more tall"
       ],
       "answer": 2,
-      "explanation": "句中有 the，又有範圍 in Taiwan（在台灣），表示「最……」要用最高級 tallest，寫成 the tallest mountain（最高的山）。taller 是比較級，用在兩者相比；原級 tall 不能和 the 一起表示最高級。",
+      "explanation": "句中有 the，又有範圍 in Taiwan（在臺灣），表示「最……」要用最高級 tallest，寫成 the tallest mountain（最高的山）。taller 是比較級，用在兩者相比；原級 tall 不能和 the 一起表示最高級。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",

@@ -4,6 +4,7 @@ import { levelOf, STAGE_NAME, xpAt } from '../engine/growth.ts';
 import { objectsOf } from '../engine/map.ts';
 import type { SaveData } from '../save/types.ts';
 import { PEOPLE, portraitOf } from './art.ts';
+import { Face } from './Face.tsx';
 import { Lineage } from './Lineage.tsx';
 import { homeZone, itemById, sets, zones } from './content.ts';
 
@@ -24,12 +25,12 @@ export function Companions({ save }: { save: SaveData }) {
     <h3>裝備帶來的力量</h3>
     {powers.length === 0 ? <p className="soft">還沒有穿戴裝備。打開行囊，就能替希爾薇和幼龍換上。</p> : <ul className="powers">{powers.map(([name, n, show]) => <li key={name}><span>{name}</span><b>{(show as (n: number) => string)(n)}</b></li>)}</ul>}
     {met.length > 0 && <h3>路上認識的人</h3>}
-    {met.map(({ z, who }) => <article key={z.id}><p><b>{z.name}</b></p><div className="faces">{who.map((name) => { const art = portraitOf(PEOPLE[name] ?? ''); return <figure key={name}>{art ? <img src={art} alt="" /> : <i aria-hidden="true">{[...name][0]}</i>}<figcaption>{name}</figcaption></figure>; })}</div></article>)}
+    {met.map(({ z, who }) => <article key={z.id}><p><b>{z.name}</b></p><div className="faces">{who.map(name => <figure key={name}><Face code={PEOPLE[name] ?? ''} name={name} /><figcaption>{name}</figcaption></figure>)}</div></article>)}
   </>;
 }
 
 const PAGES: readonly [string, readonly string[]][] = [
-  ['走路', ['推左下角的搖桿走動，用鍵盤的方向鍵也可以。', '靠近人、門、箱子或告示，畫面中央會出現紅色按鈕。', '紅色火漆印是主線，藍灰信紙是可以幫忙的事。']],
+  ['走路', ['推左下角的搖桿走動，用鍵盤的方向鍵也可以。', '找不到主線目標時，點上方的「帶路」。點「停下」或推搖桿就能自己走。', '靠近人、門、箱子或告示，畫面中央會出現紅色按鈕。', '紅色火漆印是主線，藍灰信紙是可以幫忙的事。']],
   ['王國全圖', ['沿著大道走最快，森林裡走得慢。', '山壁翻不過去，水要找橋過。三燈港可以坐船。', '想先去哪裡都行。上面那一行字會告訴你下一段故事在哪個方向。']],
   ['喚名', ['失名者忘了自己是誰。答對一題，牠的真名就亮回幾個字，全部亮起來就贏了。', '答對得到星星，連續答對得更多。2 顆星立盾，3 顆星吐龍息，5 顆星合擊。', '牠頭上會預告下一步。看到牠蓄力，先把盾準備好。', '沙漏流完，牠會先動手；題目還在，可以慢慢想。']],
   ['輸了怎麼辦', ['不會失去任何東西。希爾薇會陪你在營火邊看懂一題。', '看懂了會得到餘燼，下一場開場帶 2 顆星。', '牠也記得你：念回來的真名，會留下三分之一。']],

@@ -20,7 +20,7 @@ mkdirSync('dist', { recursive: true });
 
 async function single() {
   const out = ok(await Bun.build({
-    entrypoints: ['src/ui/main-single.ts'], target: 'browser', minify: true, define, loader: { '.woff2': 'dataurl' },
+    entrypoints: ['src/ui/main-single.ts'], target: 'browser', minify: true, define, loader: { '.woff2': 'dataurl', '.mp3': 'dataurl' },
     plugins: [{
       name: '圖片內嵌',
       setup(b) { b.onLoad({ filter: /\.webp$/ }, ({ path }) => ({ loader: 'js', contents: `export default "data:image/webp;base64,${readFileSync(path).toString('base64')}"` })); },
@@ -35,7 +35,7 @@ async function split() {
   rmSync('dist/game', { recursive: true, force: true });
   const out = ok(await Bun.build({
     entrypoints: ['src/ui/main-packs.ts'], target: 'browser', minify: true, define, outdir: 'dist/game', publicPath: '',
-    loader: { '.woff2': 'file', '.webp': 'file' }, naming: { entry: 'game-[hash].[ext]', asset: 'img/[name]-[hash].[ext]' },
+    loader: { '.woff2': 'file', '.webp': 'file', '.mp3': 'file' }, naming: { entry: 'game-[hash].[ext]', asset: 'img/[name]-[hash].[ext]' },
   }));
   const name = (ext: string) => out.outputs.find((o) => o.path.endsWith(ext))!.path.split('/').at(-1)!;
   mkdirSync('dist/game/packs');
