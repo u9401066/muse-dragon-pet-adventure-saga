@@ -8,6 +8,7 @@ import { visited } from '../engine/chart.ts';
 import type { Start, Team } from '../engine/duel.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
 import { forged, perksOf } from '../engine/gear.ts';
+import { levelOf } from '../engine/growth.ts';
 import { LAYERS, trialOf } from '../engine/hearts.ts';
 import { TILE } from '../engine/map.ts';
 import type { GameAction, Result } from '../save/actions.ts';
@@ -18,8 +19,8 @@ import { against, gateOf, rite, rival, START, stopOf, type Fight, type Overlay }
 import { bankOf, needPacks } from './packs.ts';
 import type { World } from './world/index.ts';
 
-export const perksIn = (save: SaveData) => perksOf(save.equipment, (id) => forged(itemById(id), save.progress.tempered), save.progress.lifted, content.sets);
-export const teamFor = (save: SaveData, id: string): Team => ({ perks: perksIn(save), equipment: save.equipment, stage: save.dragon.stage, hunger: save.dragon.needs.hunger, sylvieLevel: save.sylvie.level, mastery: save.progress.subjects[KIND_SUBJECT[foeById(id).kind]].mastery });
+export const perksIn = (save: SaveData) => perksOf(save.equipment, (id) => forged(itemById(id), save.progress.tempered), save.progress.lifted, content.sets, save.sylvie);
+export const teamFor = (save: SaveData, id: string): Team => ({ perks: perksIn(save), equipment: save.equipment, stage: save.dragon.stage, hunger: save.dragon.needs.hunger, sylvieLevel: save.sylvie.level, level: levelOf(save.dragon.xp), mastery: save.progress.subjects[KIND_SUBJECT[foeById(id).kind]].mastery });
 
 type Trip = {
   world: World | null; stage: RefObject<HTMLDivElement | null>; book: RefObject<Book | null>; zone: Zone;
@@ -56,7 +57,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
     ready(() => fetchZone(near), () => rest(near));
   };
   const fight = (f: Fight) => {
-    const { progress, dragon } = book.current!.save, { losses, ember, restored } = progress, past = losses[against(f)], foe = rival(f);
+    const { progress, dragon } = book.current!.save, { losses, ember, restored } = progress, past = losses[against(f)], foe = rival(f, book.current!.save);
     if (f.curse === REGALIA && regaliaState(progress) !== 'ready') return;
     // 開戰前先存檔，寫不進去也不擋住孩子，照常會再試
     flush(); setSpent([]);

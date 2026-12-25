@@ -48,12 +48,25 @@ export interface BreathInput {
   /** 當前學科熟練度 0–100 */
   mastery: number;
   hunger: number;
+  /** 龍的等級；沒給就用這一階段剛開始的數字 */
+  level?: number | undefined;
+}
+
+/** 每一階段從第幾級開始（進化條件，growth.ts） */
+export const STAGE_LEVEL: Record<DragonStage, number> = { egg: 1, hatchling: 1, juvenile: 10, young: 25, adult: 50, ancient: 80 };
+const ORDER: readonly DragonStage[] = ['egg', 'hatchling', 'juvenile', 'young', 'adult', 'ancient'];
+/** 龍息的基礎：同一階段裡每升一級都長一點，走到下一階段門檻時補上差距的四成；剩下的留給進化那一刻 */
+export function breathBase(stage: DragonStage, level: number = STAGE_LEVEL[stage]): number {
+  const next = ORDER[ORDER.indexOf(stage) + 1];
+  if (!next || stage === 'egg') return BREATH_BASE[stage];
+  const way = Math.min(1, Math.max(0, (level - STAGE_LEVEL[stage]) / (STAGE_LEVEL[next] - STAGE_LEVEL[stage])));
+  return BREATH_BASE[stage] + (BREATH_BASE[next] - BREATH_BASE[stage]) * 0.4 * way;
 }
 
 /** 幼龍龍息 = 階段基礎 × (1+熟練度/100) × 飽食係數（hunger≥50 為 1，<50 線性降至 0.6） */
 export function breathDamage(input: BreathInput): number {
   const hungerFactor = input.hunger >= 50 ? 1 : 0.6 + 0.4 * (Math.max(0, input.hunger) / 50);
-  return Math.round(BREATH_BASE[input.stage] * (1 + input.mastery / 100) * hungerFactor);
+  return Math.round(breathBase(input.stage, input.level) * (1 + input.mastery / 100) * hungerFactor);
 }
 
 /** 暴擊率 = 5% + mood/10% + mastery/10%（封頂 40%），暴擊傷害 ×1.8 */

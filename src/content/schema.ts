@@ -382,8 +382,8 @@ export const foeFileSchema = z.object({
       /** 身高（公尺），等身戰鬥依此縮放；lift 為離地高度 */
       height: z.number().positive(),
       lift: z.number().nonnegative(),
-      /** 牠身上的真名，命中後逐字補回 */
-      inscription: z.string().min(4).max(10),
+      /** 牠身上的真名，命中後逐字補回。一排八個字，鎮守一章的有兩排 */
+      inscription: z.string().regex(/^(\p{Script=Han}{8}){1,2}$/u, '真名要八個字，或兩排十六個字'),
       /** 每幾回合放一次大招（前一回合蓄力） */
       period: z.number().int().min(3),
       moves: z.object({ attack: z.string().min(1), charge: z.string().min(1), heavy: z.string().min(1) }),

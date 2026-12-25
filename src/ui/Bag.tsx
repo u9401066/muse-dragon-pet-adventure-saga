@@ -22,19 +22,20 @@ import red from '../../assets/items/pack/art/red.webp';
 import socket from '../../assets/items/pack/art/socket.webp';
 import stone from '../../assets/items/pack/art/stone.webp';
 
-const SLOT_NAME: Record<Slot, string> = { weapon: '劍', shield: '盾', helm: '頭盔', armor: '鎧甲', gloves: '手套', boots: '靴子', belt: '腰帶', charm: '飾品', ring: '戒指', cape: '披風', bell: '鈴', crest: '額飾' };
+export const SLOT_NAME: Record<Slot, string> = { weapon: '劍', shield: '盾', helm: '頭盔', armor: '鎧甲', gloves: '手套', boots: '靴子', belt: '腰帶', charm: '飾品', ring: '戒指', cape: '披風', bell: '鈴', crest: '額飾' };
 const TABS = [['gear', '裝備'], ['food', '食物'], ['tool', '用品'], ['decor', '擺設'], ['material', '材料'], ['keepsake', '見聞']] as const;
 const USE = { hint: '喚名時使用，劃掉一個錯誤選項。', heal: '喚名時使用，恢復 40 點體力。', home: '立刻回到長明城。' } as const;
 const EMPTY = { gear: '沒有收著的裝備。商店、箱子和幫助過的人，都可能給你一件。', tool: '行囊裡沒有旅途用品。', food: '乾糧袋是空的。', decor: '還沒有擺設。擺出來的東西會出現在龍巢裡。', material: '還沒有材料。想起名字的對手，會留下一點東西給你。', keepsake: '還沒有撿到什麼。旅途上多翻翻、多看看。' } as const;
 const RACK: Record<'sylvie' | 'dragon', readonly [readonly Slot[], readonly Slot[]]> = { sylvie: [['helm', 'armor', 'weapon', 'gloves', 'boots'], ['charm', 'ring', 'shield', 'belt']], dragon: [['crest', 'cape'], ['bell']] };
-const TOTAL: readonly [keyof Perks, string][] = [['slash', '劍技傷害'], ['breath', '龍息傷害'], ['guard', '減少受到的傷害'], ['time', '作答時間'], ['pace', '走路速度'], ['sight', '探路範圍'], ['stars', '開戰的星星'], ['hint', '劃掉錯誤選項'], ['berry', '多得的星莓']];
+export const TOTAL: readonly [keyof Perks, string][] = [['slash', '劍技傷害'], ['breath', '龍息傷害'], ['guard', '減少受到的傷害'], ['time', '作答時間'], ['pace', '走路速度'], ['sight', '探路範圍'], ['stars', '開戰的星星'], ['hint', '劃掉錯誤選項'], ['berry', '多得的星莓']];
 const COUNTED: readonly (keyof Perks)[] = ['stars', 'hint', 'berry'];
+export const tally = (k: keyof Perks, n: number): string => `${n > 0 ? '+' : ''}${COUNTED.includes(k) ? n : `${Math.round(n * 100)}%`}`;
 const ART = Object.fromEntries(Object.entries({ corner, dark, hall, label, pocket, red, socket, stone }).map(([k, url]) => [`--${k}`, `url("${url}")`])) as CSSProperties;
 
 export function describe(item: Item): string {
   return item.kind === 'gear' ? perkText(item) : item.kind === 'tool' ? USE[item.use] : item.kind === 'food' ? `飽食 +${item.effect.hunger}　心情 +${item.effect.mood}` : item.kind === 'material' ? '帶去路砧，可以加強裝備。' : item.kind === 'keepsake' ? item.story : '擺在龍巢裡。';
 }
-const titleOf = (item: Item, lifted: readonly string[]): string => (item.kind === 'gear' && item.curse && !cursed(item, lifted) ? item.curse.trueName : item.name);
+export const titleOf = (item: Item, lifted: readonly string[]): string => (item.kind === 'gear' && item.curse && !cursed(item, lifted) ? item.curse.trueName : item.name);
 /** 商店的一列 */
 export function ItemCard({ item, note, tag, against, children }: { item: Item; note?: string | undefined; /** 名字後面的小字 */ tag?: string | undefined; /** 和身上那件比 */ against?: string | null; children: React.ReactNode }) {
   return <article className="item"><ItemIcon item={item} alt="" /><div><b>{item.name}{note && <small>{note}</small>}{tag && <small>{tag}</small>}</b><p>{describe(item)}</p>{against && <p className="against">{against}</p>}<p className="soft">{item.text}</p></div><div className="do">{children}</div></article>;
@@ -72,9 +73,9 @@ export function Bag({ save, act, onHome, onLift, onClose }: { save: SaveData; ac
 
   const body = (p: Panel) => {
     if (p === 'stats') {
-      const sum = perksOf(equipment, find, lifted, sets), rows = TOTAL.filter(([k]) => sum[k] !== 0), suits = setsWorn(equipment, itemById, sets);
+      const sum = perksOf(equipment, find, lifted, sets, save.sylvie), rows = TOTAL.filter(([k]) => sum[k] !== 0), suits = setsWorn(equipment, itemById, sets);
       return <><h2>全身裝備的力量</h2>
-        {rows.length ? rows.map(([k, t]) => <p className="line" key={k}>{t}<strong>{sum[k] > 0 && '+'}{COUNTED.includes(k) ? sum[k] : `${Math.round(sum[k] * 100)}%`}</strong></p>) : <p>目前沒有裝備加成。</p>}
+        {rows.length ? rows.map(([k, t]) => <p className="line" key={k}>{t}<strong>{tally(k, sum[k])}</strong></p>) : <p>目前沒有裝備加成。</p>}
         {regalia}
         {suits.map((s) => <p key={s.name} className="compare"><b>{s.name}</b>　{s.count} 件{s.text && <><br />{s.text}</>}</p>)}</>;
     }

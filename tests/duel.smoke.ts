@@ -6,10 +6,14 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
-import { answer, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
+import { answer, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, newDuel, shuffleChoices, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
 import { bladeClip, ACTOR_ART, HEIGHT, FOES, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
-import { NO_PERKS } from '../src/engine/gear.ts';
+import { NO_PERKS, perksOf } from '../src/engine/gear.ts';
+import { choose, SWORDBOOK, unread } from '../src/engine/swordbook.ts';
+import { breathBase } from '../src/engine/battle.ts';
+import { bareSlots } from '../src/save/types.ts';
+import type { Foe } from '../src/content/schema.ts';
 import { FOE_ART } from '../src/ui/world/figures.ts';
 import { HIT_MATERIALS } from '../assets/battle/impact.ts';
 import { FINALE, GATE, GUARD, REGALIA, regaliaGuard, regaliaState } from '../assets/battle/worn/regalia.ts';
@@ -66,6 +70,21 @@ describe('smoke：喚名戰', () => {
   test('真名隨命中補回，血量歸零才完整', () => {
     const shown = (hp: number) => inscriptionOf('石磨鎮水磨之牛', hp, 100).filter((c) => c.known).length;
     expect([shown(100), shown(1), shown(0)]).toEqual([3, 6, 7]);
+  });
+
+  test('名字補回一半才能喊；全對直接獲勝，喊錯就挨打', () => {
+    const d = newDuel(100), name = '負磨而行日落則息';
+    expect(canCall(d, 100)).toBe(false);
+    const half = { ...d, foeHp: 50 };
+    expect(canCall(half, 100)).toBe(true);
+    const missing = inscriptionOf(name, 50, 100).filter((c) => !c.known).map((c) => c.char), tiles = tilesOf(name, 50, 100, ['霧起三響引船歸港'], Math.random);
+    expect(tiles).toHaveLength(missing.length + 6);
+    for (const c of missing) expect(tiles).toContain(c);
+    const again = (hp: number) => tilesOf(name, hp, 100, foes.map((f) => f.inscription), steady(0.4)).filter((c) => !name.includes(c)).sort().join('');
+    expect(again(50)).toBe(again(20));
+    expect(callName(half, name, name, { power: 12 })).toMatchObject({ right: true, taken: 0, next: { foeHp: 0, hp: 100 } });
+    expect(callName(half, '負磨而行日落則歸', name, { power: 12 })).toMatchObject({ right: false, taken: 12, next: { foeHp: 50, hp: 88 } });
+    expect(callName({ ...half, shield: true }, '亂猜', name, { power: 12 })).toMatchObject({ right: false, blocked: true, next: { hp: 100, shield: false } });
   });
 
   test('打亂選項後答案仍指向同一個選項；題庫抽完也能繼續', () => {
@@ -253,12 +272,12 @@ describe('喚名戰的預告和實際結算一致', () => {
       const f = rival(id), d = { ...fresh, turn, streak, stars:5 };
       expect(opening(fresh, f)).toBeUndefined();
       expect(opening(d, f)).toMatchObject({ effect:skill, amount:extra });
-      const boosted = cast(d, skill, f), normal = cast(d, skill);
+      const normalFoe = { kind: f.kind, period: f.period }, boosted = cast(d, skill, f), normal = cast(d, skill, normalFoe);
       expect(boosted.dealt).toBe(normal.dealt + extra);
       expect(boosted.next.stars).toBe(normal.next.stars);
       expect(cast({ ...d, stars:0 }, skill, f).dealt).toBe(0);
       const other = skill === 'combo' ? 'breath' : 'combo';
-      expect(cast(d, other, f)).toEqual(cast(d, other));
+      expect(cast(d, other, f)).toEqual(cast(d, other, normalFoe));
     }
   });
   test('石牛衝撞只回復一次，逾時後保留題目，擋普通攻擊不回復', () => {
@@ -377,4 +396,34 @@ test('解咒某科只剩一題時，仍先用完其他科新題，草稿不列�
   const next = mixedDraw([...deck, { ...seed, id: 'e', status: 'draft' }], id => id === 'a' ? 'english' : 'math', () => 0);
   expect([next(1).id, next(1).id, next(1).id, next(1).id]).toEqual(['a', 'b', 'c', 'd']);
   expect(next(1).id).toBe('a');
+});
+
+test('同一階段裡每升一級，龍息都長一點；進化仍然跳得最多', () => {
+  expect(breathBase('hatchling', 1)).toBe(15);
+  for (let l = 2; l <= 10; l++) expect(breathBase('hatchling', l)).toBeGreaterThan(breathBase('hatchling', l - 1));
+  // 還沒進化就停在差距的四成
+  expect(breathBase('hatchling', 30)).toBe(21);
+  expect(breathBase('juvenile', 10) - breathBase('hatchling', 10)).toBeGreaterThan(breathBase('hatchling', 10) - breathBase('hatchling', 1));
+  expect(breathBase('ancient', 99)).toBe(140);
+});
+
+test('五種氣息各有一種餘威', () => {
+  const d = { ...newDuel(500), hp: 50, stars: 3 }, use = (kind: Foe['kind']) => cast(d, 'breath', { period: 3, kind });
+  expect(use('stone').dealt).toBeGreaterThan(use('paper').dealt);
+  expect(use('paper').next.hp).toBe(56);
+  expect(use('wild').next.stars).toBe(1);
+  expect(use('relic').next.shield).toBe(true);
+  const cold = use('sea').next, hit = timeout(cold, { period: 3, power: 10 });
+  expect([cold.chill, hit.taken, hit.next.chill]).toEqual([true, 7, false]);
+});
+
+test('劍譜：級數到了才能選，同一頁只算一招，也受裝備上限管', () => {
+  const at = (level: number, skills: string[] = []) => ({ level, skills });
+  expect(choose(at(2), 'dawn-drill')).toBeNull();
+  expect(choose(at(3), 'dawn-drill')).toEqual(['dawn-drill']);
+  expect(choose(at(3, ['dawn-drill']), 'stand-firm')).toEqual(['stand-firm']);
+  expect(unread(at(6, ['dawn-drill'])).map((p) => p.level)).toEqual([6]);
+  const bare = bareSlots(), all = SWORDBOOK.map((p) => p.forms[0].id);
+  expect(perksOf(bare, () => undefined, [], [], at(15, all))).toMatchObject({ slash: 0.05, time: 0.08, hint: 1, breath: 0.08, guard: 0.08 });
+  expect(perksOf(bare, () => undefined, [], [], at(1, all))).toEqual(perksOf(bare, () => undefined));
 });

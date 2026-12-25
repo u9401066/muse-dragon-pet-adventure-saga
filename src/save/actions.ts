@@ -7,6 +7,7 @@ import { REGALIA, regaliaState } from '../../assets/battle/worn/regalia.ts';
 import type { Foe, GearSet, Haggle, Item, Shop } from '../content/schema.ts';
 import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';
+import { choose } from '../engine/swordbook.ts';
 import { awakened, breathOf, BREATHS, idlest, LOOKS, type Breath } from '../engine/breath.ts';
 import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } from '../engine/dragon.ts';
 import { doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
@@ -46,6 +47,8 @@ export type GameAction =
   | { type: 'haggle'; choice: number }
   /** 穿上；已經穿著就脫下 */
   | { type: 'equip'; item: string }
+  /** 希爾薇劍譜換一招 */
+  | { type: 'form'; form: string }
   /** 換上已解鎖的外觀 */
   | { type: 'look'; look: string }
   /** 贏了解咒戰，解開詛咒 */
@@ -291,6 +294,12 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       // 詛咒沒解開就脫不下來，也不能換上別件
       if (cursed(content.item(save.equipment[item.slot] ?? ''), progress.lifted)) return refuse('cursed');
       save.equipment[item.slot] = save.equipment[item.slot] === item.id ? null : item.id;
+      break;
+    }
+    case 'form': {
+      const skills = choose(save.sylvie, action.form);
+      if (!skills) return refuse('unknown');
+      save.sylvie.skills = skills;
       break;
     }
     case 'look':

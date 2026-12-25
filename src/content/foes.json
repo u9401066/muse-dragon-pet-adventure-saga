@@ -11,7 +11,7 @@
       "restored": "石牛魔像低下頭，把木軛輕輕擱在磨坊門邊。天黑了，牠終於想起可以歇一歇。",
       "height": 1.6,
       "lift": 0,
-      "inscription": "負磨而行日落則息",
+      "inscription": "負磨而行日落則息麥碾成粉不誤晨炊",
       "period": 3,
       "moves": {
         "attack": "犄角頂撞",
@@ -71,7 +71,7 @@
       "restored": "稻草騎士垂下長矛，往旁邊讓開一步。胸前的木牌上，字一個一個回來了。",
       "height": 1.8,
       "lift": 0,
-      "inscription": "此倉日夜有人看守",
+      "inscription": "此倉日夜有人看守寸草為甲粒米不失",
       "period": 3,
       "moves": {
         "attack": "長矛直刺",
@@ -151,7 +151,7 @@
       "restored": "噹，噹，噹。霧鐘響了三聲。很遠的地方，有一盞船燈慢慢轉了過來。",
       "height": 1.4,
       "lift": 0.35,
-      "inscription": "霧起三響引船歸港",
+      "inscription": "霧起三響引船歸港潮聲雖遠鐘鳴不絕",
       "period": 5,
       "moves": {
         "attack": "銅緣撞擊",
@@ -271,7 +271,7 @@
       "restored": "墨線長出羽毛，遲了十六年的雷聲滾過高原。雷鳥收起翅膀，先閃一下，等人數完，才輕輕叫了一聲。",
       "height": 2.1,
       "lift": 0,
-      "inscription": "先閃後鳴告人歸家",
+      "inscription": "先閃後鳴告人歸家一翼掌光一翼掌聲",
       "period": 4,
       "moves": {
         "attack": "電羽橫掃",
@@ -311,7 +311,7 @@
       "restored": "滿肚子的字飛回自己的家。書蠹打了一個小小的嗝，身子軟得像書籤帶子，趴在闔起來的書上打盹。",
       "height": 1.6,
       "lift": 0,
-      "inscription": "字字嚼過不傷紙頁",
+      "inscription": "字字嚼過不傷紙頁拂塵護卷默記千行",
       "period": 4,
       "moves": {
         "attack": "皮脊頂撞",
@@ -351,7 +351,7 @@
       "restored": "路標停住了，信袋扣得好好的。馬低下頭，讓你摸摸牠的鼻子，鼻子又軟又暖。",
       "height": 1.8,
       "lift": 0,
-      "inscription": "認得每條回家的路",
+      "inscription": "認得每條回家的路踏雪越嶺信必親達",
       "period": 4,
       "moves": {
         "attack": "前蹄踢擊",
@@ -411,7 +411,7 @@
       "restored": "墨線一條一條退下去，紅顏色從布的正中間暈開。旗桿站回門邊，影子直直的。它又開始點名，這一次，每一個都有人答。",
       "height": 1.9,
       "lift": 0,
-      "inscription": "旗在人在旗倒人扶",
+      "inscription": "旗在人在旗倒人扶晨起點名無一遺漏",
       "period": 3,
       "moves": {
         "attack": "旗桿橫掃",
@@ -431,7 +431,7 @@
       "restored": "海水從甲縫裡流乾了。牠把鏽劍抵在石頭上，慢慢轉向岸邊，好像聽見很遠的地方有人在叫牠。",
       "height": 1.9,
       "lift": 0,
-      "inscription": "潮退之前必返家門",
+      "inscription": "潮退之前必返家門鏽甲沉海此約不沉",
       "period": 4,
       "moves": {
         "attack": "鏽劍劈砍",
@@ -451,7 +451,7 @@
       "restored": "石巨人把半座橋輕輕放到河岸邊，坐了下來。牠轉了轉肩膀，掉下十六年的灰。",
       "height": 3.2,
       "lift": 0,
-      "inscription": "我肩為橋人車皆渡",
+      "inscription": "我肩為橋人車皆渡縱使石裂寸步不移",
       "period": 5,
       "moves": {
         "attack": "石掌拍落",

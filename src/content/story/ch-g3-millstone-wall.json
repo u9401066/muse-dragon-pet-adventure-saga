@@ -105,7 +105,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "你看得見上面的字，對不對？念給我們聽吧。老爺爺也很想知道信上寫什麼。",
-      "en": "You can see the words, right? Please read them. He wants to listen, too.",
+      "en": "You can see it. Please read it. He wants to listen, too.",
       "listen": "read",
       "next": "p01"
     },
@@ -351,7 +351,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "希爾薇，妳怎麼了？妳聽過這首歌嗎？",
-      "en": "Sylvie, are you okay? Do you know this song?",
+      "en": "Do you know this song?",
       "listen": "song",
       "next": "n10g"
     },
@@ -360,7 +360,7 @@
       "speaker": "sylvie",
       "expr": "sad",
       "text": "我不記得聽過。可是好奇怪，我不知道下一句的歌詞，卻知道唱到哪裡該換氣，好像我以前也唱過。",
-      "en": "I do not remember it. But I know when to breathe. Maybe I sang it before.",
+      "en": "No. But I think I know when to breathe.",
       "next": "n11"
     },
     "n11": {

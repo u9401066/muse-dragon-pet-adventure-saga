@@ -14,13 +14,27 @@
 .desk .scroll > * + * { margin-top: 10px; } .prompt { font-size: 19px; line-height: 1.65; white-space: pre-line; } .figure { display: block; max-width: 100%; max-height: 190px; margin-inline: auto; background: #fff; }
 .kit { display: flex; gap: 8px; } .kit button { min-height: 40px; padding: 2px 12px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--deep); font-size: 15px; font-weight: 700; } .kit small { margin-left: 6px; font-weight: 400; }
 
-/* 試穿在開戰之前，不占用讀題時間。 */
+/* 換裝在開戰之前，不占用讀題時間。 */
 .outfit-row { margin-top: auto; }
 .outfit-row button { padding-inline: 8px; }
-.fittings { min-height: 0; overflow-y: auto; display: grid; gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.fittings button { position: relative; padding: 3px; font-size: 14px; font-weight: 700; }
-.fittings button[aria-pressed=true]::before { content: '✓'; position: absolute; top: 3px; left: 5px; color: #fff1c9; }
-.fittings img { width: 48px; height: 39px; display: block; object-fit: contain; margin: 0 auto; }
+.wearing { flex: 1; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 10px; }
+.wearing section { display: grid; gap: 6px; } .wearing h3 { margin: 0; font: 700 16px/1.4 var(--kai); } .wearing h3 small { margin-left: 8px; color: var(--red); }
+.wearing button { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; min-height: 54px; padding: 4px 12px 4px 6px; text-align: left; font-size: 16px; font-weight: 700; color: var(--ink); background: #fffaea; box-shadow: none; border: 1.5px solid #a47237; border-radius: 6px; }
+.wearing button img { width: 44px; height: 40px; object-fit: contain; background: #3b2716; border-radius: 4px; }
+.wearing button span small { display: block; font-size: 14px; font-weight: 400; } .wearing button em { font-style: normal; font-size: 14px; color: #7a4a1c; }
+.wearing button[aria-pressed=true] { background: #f3dfa6; border-color: var(--red); } .wearing button[aria-pressed=true] em { color: var(--red); }
+/* 喊出真名 */
+.battle:has(.words.two) .warn { top: calc(112px + env(safe-area-inset-top)); } .battle:has(.words:enabled) .warn { top: calc(118px + env(safe-area-inset-top)); } .battle:has(.words.two:enabled) .warn { top: calc(136px + env(safe-area-inset-top)); }
+.bar button.words { flex-wrap: wrap; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; opacity: 1; } .bar button.words em { width: 100%; margin: 3px 0 0; padding: 1px 0; text-align: center; font-size: 13px; background: var(--red); color: #fff6dd; border-radius: 3px; }
+.bar .words.two { display: grid; grid-template-columns: repeat(8, 1fr); } .bar .words.two b { height: 20px; font: 700 15px/19px var(--kai); } .bar .words.two em { grid-column: 1 / -1; }
+.bar button.words:enabled b:not(.known) { border-color: var(--red); background: #fbe3a4; }
+.name-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; } .name-grid > * { height: 44px; padding: 0; text-align: center; font: 700 25px/42px var(--kai); color: var(--ink); border: 1.5px dashed #a47237; border-radius: 4px; background: #fffaea; } .name-grid .known { border-style: solid; background: #ecdcae; } .name-grid .put { border-style: solid; color: var(--red); } .name-grid [aria-pressed=true] { border: 2.5px solid var(--red); background: #fbe3a4; }
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; } .tiles button { min-height: 44px; font: 700 23px/1.2 var(--kai); color: var(--ink); background: #fff3cf; border: 1.5px solid #79502b; border-radius: 6px; } .tiles button:disabled { opacity: .3; }
+.typed { display: flex; gap: 8px; } .typed input { flex: 1; min-width: 0; min-height: 44px; padding: 4px 12px; font: 700 19px/1.4 var(--kai); color: var(--ink); background: #fffaea; border: 1.5px solid #79502b; border-radius: 6px; } .typed button { flex: none; min-height: 44px; }
+.desk .risk { color: var(--red); font-weight: 700; margin: 0; }
+.desk .row.last { margin-top: auto; }
+.battle:has(.name-grid) .desk { top: 34%; gap: 8px; } .phone:has(.name-grid) .stage { transform: translateY(-7%); } .battle:has(.name-grid) .exam { display: none; }
+.whole span { display: block; }
 .desk { overflow-y: auto; }
 /* 長題目：1 縮小行距，2 以上把戰鬥畫面往上推，讓選項都看得到。 */
 .battle:is([data-fit="1"], [data-fit="2"]) .prompt { font-size: 17px; line-height: 1.45; }

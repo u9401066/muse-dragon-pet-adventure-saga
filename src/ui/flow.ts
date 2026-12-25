@@ -6,7 +6,7 @@ import type { Start } from '../engine/duel.ts';
 import type { Part } from '../engine/quest.ts';
 import type { SurveyQuestion } from '../engine/survey.ts';
 import type { Gains } from '../save/actions.ts';
-import type { DragonStage } from '../save/types.ts';
+import type { DragonStage, SaveData } from '../save/types.ts';
 import { curseFoe, foeById, heartFoe, itemById, kingdom } from './content.ts';
 import type { JournalTab } from './Journal.tsx';
 
@@ -25,7 +25,14 @@ export type Overlay =
   | { kind: 'part'; part: Part } | { kind: 'closed'; zone: Zone }
   | { kind: 'shop'; id: string } | { kind: 'forge' } | { kind: 'dictation'; script: string } | { kind: 'settings' } | { kind: 'bag' } | { kind: 'nest' } | { kind: 'book'; tab?: JournalTab } | { kind: 'map' } | { kind: 'town' } | { kind: 'recap' } | { kind: 'practice' } | { kind: 'posts' } | { kind: 'again'; script: string };
 
-export const rival = (f: Fight) => (f.heart ? heartFoe(f.heart.breath, f.heart.layer, f.heart.won) : f.curse ? curseFoe(f.curse) : foeById(f.foe));
+/** 找回名字的對手再來練習，會跟著龍一起變壯；第一次遇到的不變 */
+export const GROWN: Record<DragonStage, number> = { egg: 1, hatchling: 1, juvenile: 1.25, young: 1.6, adult: 2.1, ancient: 2.8 };
+export const rival = (f: Fight, save: SaveData) => {
+  if (f.heart) return heartFoe(f.heart.breath, f.heart.layer, f.heart.won);
+  if (f.curse) return curseFoe(f.curse);
+  const foe = foeById(f.foe);
+  return save.progress.restored.includes(f.foe) ? { ...foe, hp: Math.round(foe.hp * GROWN[save.dragon.stage]) } : foe;
+};
 /** 解咒與試煉：借用失名者的樣子，不算在圖鑑裡 */
 export const rite = (f: Fight) => (f.heart ? 'heart' as const : f.curse ? 'curse' as const : undefined);
 /** 落敗紀錄記在誰名下 */

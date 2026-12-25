@@ -1,5 +1,6 @@
 /** 幼龍成長：等級、進化條件（SPEC §2.2）。公式的單一來源，純函式 */
 import { lamps } from '../content/catalog.ts';
+import { STAGE_LEVEL } from './battle.ts';
 import type { DragonStage, Heartstones, SaveData, Subject } from '../save/types.ts';
 
 /** 除數越小升得越快；20 約為每天 20 題、6 天升到 10 級（待試玩校準） */
@@ -22,10 +23,10 @@ export const kindsOf = (h: Heartstones): number => Object.values(h).filter((n) =
 
 export interface Need { label: string; have: number; want: number; ok: boolean }
 export const RULES: Partial<Record<DragonStage, { level: number; /** 要吃下幾顆不同的心石 */ hearts: number; lights: number; bond: number }>> = {
-  juvenile: { level: 10, hearts: 1, lights: 0, bond: 0 },
-  young: { level: 25, hearts: 2, lights: 1, bond: 0 },
-  adult: { level: 50, hearts: 3, lights: 3, bond: 0 },
-  ancient: { level: 80, hearts: 5, lights: 5, bond: 100 },
+  juvenile: { level: STAGE_LEVEL.juvenile, hearts: 1, lights: 0, bond: 0 },
+  young: { level: STAGE_LEVEL.young, hearts: 2, lights: 1, bond: 0 },
+  adult: { level: STAGE_LEVEL.adult, hearts: 3, lights: 3, bond: 0 },
+  ancient: { level: STAGE_LEVEL.ancient, hearts: 5, lights: 5, bond: 100 },
 };
 
 /** 每地一盞。依已完結的主線回推，不依賴當下是否已下載該地區。 */

@@ -27,7 +27,7 @@ const step = (xp: number, level: number, at: (l: number) => number): Progress =>
 export function statsOf(save: SaveData, perks: Pick<Perks, 'slash' | 'breath'>): Stats {
   const { dragon, sylvie, progress } = save, tuned = (n: number, by: number): Stat => ({ base: n, now: Math.round(n * (1 + by)) });
   const slash = (difficulty: Difficulty) => tuned(slashDamage({ difficulty, sylvieLevel: sylvie.level, streak: 0 }), perks.slash);
-  const breaths = BREATHS.map((id) => { const { mastery } = progress.subjects[BREATH[id].subject]; return { id, name: BREATH[id].name, mastery: Math.round(mastery), power: tuned(breathDamage({ stage: dragon.stage, mastery, hunger: dragon.needs.hunger }), perks.breath) }; });
+  const breaths = BREATHS.map((id) => { const { mastery } = progress.subjects[BREATH[id].subject]; return { id, name: BREATH[id].name, mastery: Math.round(mastery), power: tuned(breathDamage({ stage: dragon.stage, level: levelOf(dragon.xp), mastery, hunger: dragon.needs.hunger }), perks.breath) }; });
   const best = breaths.reduce((a, b) => (b.power.now > a.power.now ? b : a)), plain = slashDamage({ difficulty: 2, sylvieLevel: sylvie.level, streak: 0 });
   return {
     hp: PLAYER_HP, sylvie: step(sylvie.knightXp + sylvie.battleXp, sylvie.level, knightAt), dragon: step(dragon.xp, levelOf(dragon.xp), xpAt),

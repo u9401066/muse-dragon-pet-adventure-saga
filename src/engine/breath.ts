@@ -14,6 +14,8 @@ export const BREATH: Record<Breath, BreathInfo> = {
   wind: { name: '風息', subject: 'science', color: '#7c6aa8', glow: ['#ffffff', '#e4ddf4', '#ab9bd0', '#7c6aa8'], wakes: '山野裡的' },
   earth: { name: '土息', subject: 'social', color: '#8a5f2b', glow: ['#fff3cf', '#e3b965', '#a9763a', '#70491f'], wakes: '舊東西變的' },
 };
+/** 吐息以後另外發生的事（docs/growth.md）：每種氣息各有一種，讓不同的對手打起來不一樣 */
+export const GIFT: Record<Breath, string> = { fire: '燒得更旺，多打一成', wood: '回復 6 點體力', ice: '牠下一次出手少三成力氣', wind: '還回一顆星', earth: '立起一面土盾' };
 export const breathOf = (kind: Foe['kind']): Breath => BREATHS.find((b) => BREATH[b].subject === KIND_SUBJECT[kind])!;
 
 /** 旺度 0–5：熟練度每 20 一級，只給畫面用；傷害照 breathDamage 連續計算 */
