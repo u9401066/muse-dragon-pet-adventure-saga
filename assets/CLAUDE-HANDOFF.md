@@ -2,7 +2,7 @@
 
 ## 最新交班　地圖、戰鬥與新版行囊的比例
 
-Claude 請收 **`agent/codex/scale-art`**，已整合 `origin/main@a2827bf`、worn、scale-map、scale-battle、scale-gear。請只收這條整合分支。已包含的分支與舊版補丁不用再套用。依分工，以下三份補丁請合併分支後在專案根目錄一併套用並提交。長明城建築和五塔已由主線接好。
+Claude 請收 **`agent/codex/scale-art`**，已整合 `origin/main@3f551f4`、worn、scale-map、scale-battle、scale-gear、mill-proportion、grain-north、grain-south。請只收這條整合分支。已包含的分支與舊版補丁不用再套用。依分工，以下三份補丁請合併分支後在專案根目錄一併套用並提交。長明城建築和五塔已由主線接好。
 
 ```sh
 git apply --check assets/map/scale.patch assets/items/pack/bag.patch assets/battle/worn/regalia.patch
@@ -10,22 +10,24 @@ git apply assets/map/scale.patch assets/items/pack/bag.patch assets/battle/worn/
 bun run content
 bun assets/map/measure.ts
 bun run typecheck
-bun test ./tests/duel.smoke.ts ./tests/save.smoke.ts ./tests/zone.smoke.ts ./tests/reading.smoke.ts ./assets/items/pack/model.test.ts
+bun test ./tests/duel.smoke.ts ./tests/save.smoke.ts ./tests/zone.smoke.ts ./tests/reading.smoke.ts ./tests/objects.smoke.ts ./tests/hearts.smoke.ts ./tests/breath.smoke.ts ./assets/items/pack/model.test.ts
 bun run demo
 ```
 
 - **地圖**　套用 scale.patch 後以每公尺 32 像素計算。請看 `assets/map/scale.md`。保留原本碰撞、任務與帶路。工具改讀新版 `docs/npc-list.md`，腳底或身高有誤會列出檔名。未指定身高的人只量腳底。
+- **新立牌**　石磨鎮 10 位、無聲穀窖 19 位各補正面，伯爵夫人（白鵝）另補側面。已核對 97 張腳底、其中 92 張身高或姿勢高度，皆在半個地圖像素誤差內。場景物件表已無缺正面的角色，仍有 72 位缺部分方向或頭像立繪，詳見 `docs/scene-objects.md`。
 - **戰鬥**　直接合併就會依十九種對手的實高共同比例取景。更新怪物圖請重量 `src/ui/battle-art.ts` 裡的 FOE_FRAMES。五把劍共用握柄遮罩，防禦時不會把盾牌突然放大。傷害、體力、週期不變。
 - **劇情**　同一段對話有場景插圖時保留完整插圖與說話者姓名。其餘對話保留立繪。已檢查 146 段有立繪或插圖的對白與旁白，含序章 b13，四種視窗尺寸都沒有圖頂超出畫面。
 - **行囊**　新版 bag.patch 沿用 Claude 的石廳、部位格、分頁與物品格。只在石廳掛入共用的 Figure，保留穿脫、售價與裝備規則。試穿旅人擋雨盔、旅人厚布甲、繩底短靴和討債的劍，再按旅伴名牌看龍。點鎧甲格或全身力量可看禮甲與挑戰狀態。請搭配 regalia.patch 一起套用。
 - **手機驗證**　整合版用 Chromium 檢查 320、390、480 像素寬與桌面視窗，實測卸甲、穿回、挑戰與復名。請 Muse 另驗手機實機與安全區。
+- **心石相容性**　同步主線後，禮甲使用專屬的 `rite` 值 `regalia`，沿用難題與解咒紀錄。已從龍巢進入爐膛門，完成第一層並確認可進第二層。心石、門與塔底背景仍待 C16 正式美術。
 
 ### 終局劇本待接
 
-- 玩家定案為希爾薇出場時已失去禮甲的名字。底裝加成為零，隨時可換裝。卸下其他鎧甲就穿回禮甲，不佔行囊、不出售、不綁定。幼龍的 silver 外觀照舊。
+- 希爾薇出場時已失去禮甲的名字。底裝加成為零，隨時可換裝。卸下其他鎧甲就穿回禮甲，不佔行囊、不出售、不綁定。幼龍的 silver 外觀照舊。
 - 請在終局前最後一個能自由開行囊的段落寫入旗標 `before-the-blank`，並提示到「行囊 → 裝備 → 希爾薇」選「挑戰取回真名」。正式進入「空白」時寫入 `entered-the-blank` 關閉未完成的挑戰。這兩處劇本尚未上線，請勿用等級、其他頭目或章節進度代開。最後一頁依舊靠書寫完成。
 - 挑戰借用墨漬鬼影的造型與既有難題戰。銘文「我為歸來的人守燈」，復名暫定「守燈禮甲」、減傷 10%，集中在 `assets/battle/worn/regalia.ts`。落敗保留部分銘文，勝利只結算一次，保留玩家當前穿搭。復名只記入 `progress.lifted` 的 `sylvie-regalia`，存檔格式不變。
-- 已在套用三份補丁的整合版以測試旗標跑完手機挑戰、復名與穿脫。113 項增量測試通過。請 Muse 在正式劇本接上後測進場時間、挑戰後回行囊及跳過挑戰的結局。
+- 已在套用三份補丁的整合版以測試旗標跑完手機挑戰、復名與穿脫。130 項增量測試通過。請 Muse 在正式劇本接上後測進場時間、挑戰後回行囊及跳過挑戰的結局。
 
 ### 上一批美術與接點
 
