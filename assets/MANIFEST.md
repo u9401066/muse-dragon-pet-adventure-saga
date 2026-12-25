@@ -648,3 +648,4 @@
 | `battle/worn/detail-stamping-front.webp` | 行囊穿戴・愛跺腳的靴子正面 | 256×256 WebP，透明背景 | 12690 | `02aa7e23ee063be17fb6e10f9a3c781fcf22ba1b9df3c883b5e7b74f6d62533a` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
 | `scenes/q3-unsold-boat--c06.webp` | 支線插圖：瑪莎釘新船最後一根釘子 | 1080×720 WebP | 83072 | `bc8161d8a16d00f1fbd9580638bcb161cd24efd2171b058a4526924b0c1b9d0e` | Muse ImageGen，參考 npc-martha/shipwright/anno 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |
 | `scenes/q5-miras-lamp--t01.webp` | 支線插圖：雪夜米菈提燈走向路標 | 1080×720 WebP | 86600 | `06d3a2e17d6a036d045b11551869167b0fa71256e5520fe17062dd9cd497b34c` | Muse ImageGen，參考 npc-mira/torben 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |
+| `items/pack/art/quay-rope-front.webp` | 行囊穿戴・繩底短靴正面 | 256×256 WebP，透明背景 | 9324 | `202e153366583230d7a43b4d08ad859ab86acba1d2bdc387e66ea00ad83313ca` | ImageGen 原創，依繩底短靴商品圖與穿戴側面製作 |
