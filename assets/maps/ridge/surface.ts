@@ -1,3 +1,4 @@
+import { route } from './route.ts';
 import grass from '../../map/ground-grass.webp';
 import soil from '../../map/ground-dirt.webp';
 import stone from '../../map/ground-cobble.webp';
@@ -95,7 +96,7 @@ export function terrain(gl: WebGLRenderingContext, images: Images): Surface {
       const seen = new Set<string>();
       for (let j = Math.floor((y - halfY) / tile); j <= Math.floor((y + halfY) / tile); j++) {
         for (let i = Math.floor((x - halfX) / tile); i <= Math.floor((x + halfX) / tile); i++) {
-          const key = i + ',' + j;
+          const key = route.expansion + ':' + i + ',' + j;
           seen.add(key);
           let buffer = loaded.get(key);
           if (buffer) gl.bindBuffer(gl.ARRAY_BUFFER, buffer);

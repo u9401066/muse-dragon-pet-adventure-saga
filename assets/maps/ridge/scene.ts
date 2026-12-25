@@ -48,13 +48,13 @@ export class Stage {
     const l = Math.floor((v.x - hx) / tile), r = Math.floor((v.x + hx) / tile);
     const t = Math.floor((v.y - (hy + 290) / v.sine) / tile);
     const b = Math.floor((v.y + (hy + 730) / v.sine) / tile);
-    const key = [l, r, t, b].join();
+    const key = [route.expansion, l, r, t, b].join();
     if (this.last === key) return;
     this.last = key;
     const next = new Map<string, Instance[]>();
     this.visible = [];
     for (let j = t; j <= b; j++) for (let i = l; i <= r; i++) {
-      const id = i + ',' + j;
+      const id = route.expansion + ':' + i + ',' + j;
       const group = this.cache.get(id) ?? scenery(i * tile, j * tile, tile, tile).map(setFoot);
       this.visible.push(...group); next.set(id, group);
     }

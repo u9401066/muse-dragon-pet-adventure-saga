@@ -126,21 +126,28 @@ function besideRoad(x: number, y: number, w: number, h: number) {
 }
 
 // 路旁偶見指路石和木牌。林邊貓只在一段路上出現，不提示追逐或捕捉。
+let lastScale = 0;
 const marks: Sprite[] = [];
-for (let i = 0; i < 8; ++i) {
-  const p = route.at(route.length * (.09 + i * .118)), side = i % 2 ? -1 : 1;
-  const key = i === 5 ? 'cat' : i % 3 ? 'waystone' : 'sign';
-  const height = key === 'cat' ? 21 : key === 'sign' ? 47 : 34, width = height * ratio[key];
-  for (const offset of [85 * side, -85 * side]) {
-    const x = p.x - p.dy * offset, y = p.y + p.dx * offset;
-    if (!besideRoad(x, y, width, height)) continue;
-    marks.push({ key, x, y, width, height, shadow: width * .88 });
-    break;
+function refreshMarks() {
+  if (lastScale === route.expansion) return;
+  lastScale = route.expansion;
+  marks.length = 0;
+  for (let i = 0; i < 8; ++i) {
+    const p = route.at(route.length * (.09 + i * .118)), side = i % 2 ? -1 : 1;
+    const key = i === 5 ? 'cat' : i % 3 ? 'waystone' : 'sign';
+    const height = key === 'cat' ? 21 : key === 'sign' ? 47 : 34, width = height * ratio[key];
+    for (const offset of [85 * side, -85 * side]) {
+      const x = p.x - p.dy * offset, y = p.y + p.dx * offset;
+      if (!besideRoad(x, y, width, height)) continue;
+      marks.push({ key, x, y, width, height, shadow: width * .88 });
+      break;
+    }
   }
 }
 
 /** 網格以世界原點定位。候選物件依腳點歸入單一區塊，分塊順序不影響結果。 */
 export function scenery(x: number, y: number, w: number, h: number): Sprite[] {
+  refreshMarks();
   const out: Sprite[] = [];
   const inside = (u: number, v: number) => u >= x && v >= y && u < x + w && v < y + h;
   for (const gate of gates) if (inside(gate.x, gate.y)) out.push({ ...gate, shadow: gate.width * .8 });

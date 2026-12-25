@@ -1,6 +1,6 @@
 import { sample } from '../../../src/engine/realm.ts';
 import { paving, tile } from './mesh.ts';
-import { edge } from './route.ts';
+import { edge, route } from './route.ts';
 import type { Images, Surface } from './surface.ts';
 
 // 沿用三維版世界座標，僅略去地勢。地塊的北南方向先縮短，少占約三分之一記憶體。
@@ -80,7 +80,7 @@ export function flat(canvas: HTMLCanvasElement, images: Images): Surface {
       const py = (j: number) => Math.round(canvas.height / 2 + (j * tile - y) * sy);
       for (let j = Math.floor((y - halfY) / tile); j <= Math.floor((y + halfY) / tile); ++j) {
         for (let i = Math.floor((x - halfX) / tile); i <= Math.floor((x + halfX) / tile); ++i) {
-          const key = i + ',' + j;
+          const key = route.expansion + ':' + i + ',' + j;
           seen.add(key);
           let image = cache.get(key);
           if (!image) { image = bake(i * tile, j * tile); cache.set(key, image); }

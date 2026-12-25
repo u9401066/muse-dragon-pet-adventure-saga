@@ -1,6 +1,7 @@
+import { Backdrop } from './pan.ts';
 import { travel, mapKm, stageMetres } from './scale.ts';
 import { PER_METER } from '../../map/scale.ts';
-import { route } from './route.ts';
+import { route, fullScale } from './route.ts';
 import { art } from './art.ts';
 import { Stage, viewpoint } from './scene.ts';
 import { materials, terrain, type Images, type Surface } from './surface.ts';
@@ -12,24 +13,31 @@ const path = el('path') as HTMLInputElement, stats = el('stats'), loading = el('
 const canvas = (id: string) => el(id) as HTMLCanvasElement;
 
 async function boot() {
+  const distance = el('distance') as HTMLSelectElement;
+  const params = new URLSearchParams(location.search);
+  const choice = params.get('scale');
+  if (choice && ['base', '1', '10', '30'].includes(choice)) distance.value = choice;
+  const factor = () => distance.value === 'base' ? 1 : fullScale / Number(distance.value);
+  route.expand(factor());
   const images: Images = {};
   await Promise.all(Object.entries({ ...materials, ...art }).map(async ([name, url]) => {
     const img = new Image(); img.src = url;
     await img.decode(); images[name] = img;
   }));
   const forest = canvas('forest'), stage = new Stage(forest.getContext('2d')!, images);
-  let land = canvas('land'), surface: Surface;
+  let land = canvas('land'), surface: Surface, backdrop: Backdrop;
   let low = ((navigator as {deviceMemory?: number}).deviceMemory ?? 8) <= 4;
   let s = 0, dir = 1, walking = false, overhead = false, speed = 1, useFlat = false;
   let w = 0, h = 0, ratio = 1, last = 0, count = 0, since = 0, fps = 0, pending = 0;
   let report = { draws: 0, triangles: 0, images: 0 };
   function resize() {
     w = Math.max(1, forest.clientWidth); h = Math.max(1, forest.clientHeight);
-    ratio = Math.min(low ? 1 : 2, devicePixelRatio, Math.sqrt((low ? 600000 : 1500000) / (w * h)));
-    for (const c of [land, forest]) {
+    ratio = Math.min(low ? 1 : 1.6, devicePixelRatio, Math.sqrt((low ? 600000 : 1500000) / (w * h)));
+    for (const c of [forest]) {
       c.width = Math.max(1, Math.round(w * ratio));
       c.height = Math.max(1, Math.round(h * ratio));
     }
+    backdrop = new Backdrop(land, surface, low ? .88 : ratio);
     button('quality').textContent = low ? '省電' : '精細';
     request();
   }
@@ -56,7 +64,7 @@ async function boot() {
   } catch (error) { console.warn('改以平面顯示', error); fallback(); }
 
   const rate = travel.rate;
-  const status = () => ({ s, total: route.length, mode: surface.mode, ...report, fps, ratio, walking, dir, speed, overhead });
+  const status = () => ({ s, total: route.length, kilometres: travel.roadKm, metres: travel.roadM, scale: fullScale / route.expansion, mode: surface.mode, ...report, redraws: backdrop.redraws, fps, ratio, walking, dir, speed, overhead });
   Object.assign(window, { ridge: status });
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -75,17 +83,23 @@ async function boot() {
     }
     last = walking ? now : 0;
     const view = viewpoint(s, w, h, overhead, useFlat);
-    report = { ...surface.draw(view), images: stage.draw(view, s, dir, walking) };
+    report = { ...backdrop.move(view), images: stage.draw(view, s, dir, walking) };
     const p = route.at(s);
-    const pct = Math.round(s / route.length * 1000);
+    const pct = s / route.length * 1000;
+    const m = stageMetres(s), progress = m < 1000 ? m.toFixed(1) + ' 公尺' : (m / 1000).toFixed(2) + ' 公里';
+    if (el('metres').textContent !== progress) el('metres').textContent = progress;
+    path.setAttribute('aria-valuetext', progress);
     path.value = String(pct); path.style.setProperty('--done', pct / 10 + '%');
     const name = s < 620 ? '長明城' : route.length - s < 520 ? '石磨鎮' : dir > 0 ? '往石磨鎮' : '往長明城';
     if (el('place').textContent !== name) el('place').textContent = name;
     el('needle').setAttribute('transform', 'rotate(' + Math.atan2(dir * p.dx, -dir * p.dy) * 180 / Math.PI + ')');
+    const endpoint = s === 0 || s === route.length;
+    button('back').disabled = endpoint && !walking;
     const action = walking ? '暫停' : !s || s === route.length ? (dir === 1 ? '出發' : '回程') : '繼續走';
     if (button('walk').textContent !== action) button('walk').textContent = action;
     if (!stats.hidden) stats.textContent = [
       (useFlat ? '平面後備' : '立體地形') + ' · ' + surface.mode + '　' + (walking && fps ? fps + ' FPS' : walking ? '取樣中' : '已暫停'),
+      '步行全程約 ' + Math.floor(route.length / rate / speed / 60) + ' 分 ' + Math.floor(route.length / rate / speed % 60) + ' 秒',
       '全圖含海域　' + travel.widthKm + ' × ' + travel.heightKm + ' 公里',
       '王國里程　' + mapKm(s).toFixed(2) + ' / ' + travel.roadKm.toFixed(2) + ' 公里',
       '模型距離　' + stageMetres(s).toFixed(1) + ' / ' + travel.roadM.toFixed(1) + ' 公尺',
@@ -104,6 +118,12 @@ async function boot() {
     if (s === route.length) dir = -1;
     request();
   }
+  distance.onchange = () => {
+    const pct = s / route.length;
+    route.expand(factor());
+    backdrop = new Backdrop(land, surface, low ? .88 : ratio);
+    seek(pct * route.length);
+  };
   path.oninput = () => seek(Number(path.value) / 1000 * route.length);
   button('start').onclick = () => seek(0);
   button('end').onclick = () => seek(route.length);
@@ -114,7 +134,7 @@ async function boot() {
   button('back').onclick = () => { dir *= -1; request(); };
   button('speed').onclick = () => {
     speed = speed === 1 ? 2 : speed === 2 ? 4 : 1;
-    button('speed').textContent = speed + '×';
+    button('speed').textContent = speed + '×'; request();
   };
   button('quality').onclick = () => { low = !low; resize(); };
   button('angle').onclick = () => { overhead = !overhead; button('angle').textContent = overhead ? '斜視' : '俯視'; request(); };

@@ -27,13 +27,14 @@ export function onMesh(x: number, y: number) {
     ground(a + step, b + step) * (u + v - 1) + (1 - v) * east + (1 - u) * south;
 }
 
-const city = route.at(0), mill = route.at(route.length), door = gates.find(g => g.key === 'millstone')!;
+const city = route.at(0), mill = route.at(route.length), door = gates[1];
 const dx = door.x - 6 - mill.x, dy = door.y - mill.y;
 /** 只鋪到門檻，勿讓支路跑到建築後方。 */
 export function paving(x: number, y: number) {
-  const t = Math.min(1, Math.max(0, ((x - mill.x) * dx + (y - mill.y) * dy) / (dx * dx + dy * dy)));
+  const mx = x - door.x + 6 + dx, my = y - door.y + dy;
+  const t = Math.min(1, Math.max(0, (mx * dx + my * dy) / (dx * dx + dy * dy)));
   return Math.min(Math.hypot(x - city.x, y - city.y) - 113,
-    Math.hypot(x - mill.x - t * dx, y - mill.y - t * dy) - 34);
+    Math.hypot(mx - t * dx, my - t * dy) - 34);
 }
 
 export function vertices(left: number, top: number) {

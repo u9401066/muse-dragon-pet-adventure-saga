@@ -42,6 +42,13 @@ nav{display:grid;grid-template-columns:1fr 1.55fr 1fr 1fr;gap:6px}
 [hidden]{display:none!important}
 @media(max-width:365px){nav{gap:4px}button,#walk{font-size:14px;padding:0 3px}.plaque{padding:7px 12px}h1{font-size:17px}footer{padding:4px 9px 9px}}
 @media(max-height:560px){header{width:calc(100% - 24px);top:6px}.plaque{padding:4px 12px}#compass{width:33px;height:33px}small{display:none}footer{bottom:max(6px,env(safe-area-inset-bottom));padding:1px 9px 7px}#speed{right:10px;bottom:calc(var(--b) + 102px)}#stats{top:54px;font-size:12px;line-height:1.4}}
+#scaleRow{position:fixed;bottom:calc(var(--b) + 120px);left:50%;transform:translateX(-50%);width:min(94%,460px);display:flex;justify-content:space-between;align-items:center;gap:6px}
+#speed{position:static}
+#distance{height:44px;max-width:52%;font:600 14px system-ui;color:var(--cream);background:#29251df5;border:1px solid #d6b472;border-radius:7px;padding:0 6px;box-shadow:0 2px 6px #211a1170}
+#metres{padding:5px 8px;border-radius:6px;background:#211c15c9;font:600 13px/1.2 system-ui;text-shadow:0 1px 1px #201910;white-space:nowrap}
+#stats{max-height:calc(100dvh - 102px);overflow:auto;z-index:5}
+@media(max-height:560px){#scaleRow{bottom:calc(var(--b) + 96px)}#stats{max-height:calc(100dvh - 67px)}}
+@media(max-width:365px){#distance{font-size:12px;padding:0 2px}#metres{font-size:11px}}
 </style>
 </head>
 <body>
@@ -57,9 +64,18 @@ nav{display:grid;grid-template-columns:1fr 1.55fr 1fr 1fr;gap:6px}
 <button type="button" id="info" aria-label="查看試走資訊" aria-expanded="false">i</button>
 </header>
 <div id="stats" class="panel" hidden></div>
+<div id="scaleRow">
+<select id="distance" aria-label="旅行距離比例">
+<option value="1">原距離　1：1</option>
+<option value="10">縮短為 1/10</option>
+<option value="30">縮短為 1/30</option>
+<option value="base">現行　約 1/167</option>
+</select>
+<span id="metres"></span>
 <button type="button" id="speed" aria-label="行走速度">1×</button>
+</div>
 <footer class="panel">
-<div class="route"><button id="start">長明城</button><input type="range" id="path" min="0" max="1000" value="0" aria-label="沿途位置"><button id="end">石磨鎮</button></div>
+<div class="route"><button id="start">長明城</button><input type="range" id="path" min="0" max="1000" step="any" value="0" aria-label="沿途位置"><button id="end">石磨鎮</button></div>
 <nav><button id="back">轉身</button><button id="walk">出發</button><button id="angle">俯視</button><button id="quality">精細</button></nav>
 </footer>
 <div id="loading" role="status">正在鋪設王國大道…</div>

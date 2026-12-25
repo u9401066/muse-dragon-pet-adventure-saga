@@ -5,6 +5,7 @@ import kingdom from '../../../src/content/maps/kingdom.json';
 import shape from '../../../src/content/maps/kingdom-shape.json';
 import terrain from '../../../src/content/maps/kingdom-terrain.json';
 import stations from '../../../src/content/maps/kingdom-stations.json';
+import { PER_METER } from '../../map/scale.ts';
 import { sizes } from '../station-fit/sizes.ts';
 import { setback } from '../station-fit/verge.ts';
 
@@ -29,18 +30,33 @@ for (let i = 1; i < pts.length; i++) {
   distance[i] = distance[i - 1]! + Math.hypot(b.x - a.x, b.y - a.y);
 }
 
+export const fullScale = kingdom.geo.kmPerUnit * 1000 * PER_METER / SCALE;
+const baseLength = distance[pts.length - 1]!, origin = pts[0]!, goal = pts.at(-1)!;
+const gateX = gates[1].x, gateY = gates[1].y;
+let expansion = 1;
 export const route = {
-  length: distance[pts.length - 1]!,
+  get expansion() { return expansion; },
+  get length() { return baseLength * expansion; },
+  /** 只拉開聚落間距。門前空地、道路橫斷面、角色及建築仍用原本的公尺尺規。 */
+  expand(factor: number) {
+    if (!Number.isFinite(factor) || factor < 1 || factor > fullScale) throw RangeError('超出試走比例');
+    expansion = factor;
+    gates[1].x = gateX + (goal.x - origin.x) * (factor - 1);
+    gates[1].y = gateY + (goal.y - origin.y) * (factor - 1);
+  },
   at(s: number) {
     let lo = 0, hi = pts.length - 1;
-    s = Math.max(0, Math.min(distance[hi]!, s));
+    s = Math.max(0, Math.min(distance[hi]!, s / expansion));
     while (hi - lo > 1) {
       const i = (hi + lo) >> 1;
       if (s < distance[i]!) hi = i; else lo = i;
     }
     const a = pts[lo]!, b = pts[hi]!, len = distance[hi]! - distance[lo]!;
     const dx = (b.x - a.x) / len, dy = (b.y - a.y) / len, step = s - distance[lo]!;
-    return { x: a.x + step * dx, y: a.y + step * dy, dx, dy };
+    return {
+      x: origin.x + (a.x - origin.x + step * dx) * expansion,
+      y: origin.y + (a.y - origin.y + step * dy) * expansion, dx, dy,
+    };
   },
 };
 
@@ -53,6 +69,11 @@ for (const line of [...world.roads.lines, ...world.trails.lines]) {
     if (dx || dy) roads.push({ x: ax * SCALE, y: ay * SCALE, dx, dy, scale: 1 / (dx * dx + dy * dy) });
   }
 }
+// 尋路最後一段從道路吸附到停靠點。放大時也要沿同一段接到門口。
+const approach = pts[pts.length - 2]!;
+const finalLeg = { x: approach.x, y: approach.y, dx: goal.x - approach.x, dy: goal.y - approach.y,
+  scale: 1 / ((goal.x - approach.x) ** 2 + (goal.y - approach.y) ** 2) };
+
 function squared(x: number, y: number, s: Segment) {
   const u = x - s.x, v = y - s.y, t = Math.max(0, Math.min(1, (u * s.dx + v * s.dy) * s.scale));
   const a = u - t * s.dx, b = v - t * s.dy;
@@ -71,6 +92,8 @@ function candidates(i: number, j: number, size: number, source: Segment[]) {
 
 /** 與最近道路中心線的平面距離，包含岔路，單位為世界像素。 */
 export function edge(x: number, y: number) {
+  x = origin.x + (x - origin.x) / expansion;
+  y = origin.y + (y - origin.y) / expansion;
   const i = Math.floor(x / CELL), j = Math.floor(y / CELL), key = i * 4096 + j;
   let list = cells.get(key);
   if (!list) {
@@ -82,7 +105,8 @@ export function edge(x: number, y: number) {
   }
   let best = Infinity;
   for (let k = 0; k < list.length; k++) best = Math.min(best, squared(x, y, list[k]!));
-  return Math.sqrt(best);
+  if (expansion > 1) best = Math.min(best, squared(x, y, finalLeg));
+  return Math.sqrt(best) * expansion;
 }
 
 function ease(value: number) {
@@ -93,9 +117,9 @@ const south = start[1] * SCALE, span = south - finish[1] * SCALE;
 
 /** 兩處門前各留平臺。坡面及腳點共用此高度，已知距路距離時可省一次取樣。 */
 export function ground(x: number, y: number, d = edge(x, y)) {
-  const t = south - y;
-  const apron = ease((Math.min(t, span - t) - 150) / 580);
-  const road = 112 * ease((t - 150) / (span - 300));
+  const t = south - y, extent = span * expansion;
+  const apron = ease((Math.min(t, extent - t) - 150) / 580);
+  const road = 112 * ease((t - 150) / (extent - 300));
   if (!apron) return road;
   const rise = 29 * Math.sin(t / 385) + 12 * Math.sin(t / 172);
   const slope = ease((d - 48) / 425);
