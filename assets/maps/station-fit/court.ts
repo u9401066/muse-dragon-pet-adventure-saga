@@ -1,5 +1,15 @@
 import { sample, SCALE, type Realm } from '../../../src/engine/realm.ts';
 
+// 雪地的灰板岩、林間苔石、沙地砂岩、草原褐石、海港玄武岩、王畿石灰岩。
+const paving = [
+  ['#949796', '#abaeab', '#cbc7be', '#a3a2a1'],
+  ['#7e7960', '#a49a7c', '#99967a', '#84765c'],
+  ['#b18b60', '#c9a981', '#d2ae7c', '#9b7d5c'],
+  ['#9a7457', '#bc9c77', '#c9a376', '#967256'],
+  ['#736961', '#968878', '#afa293', '#857c73'],
+  ['#a48b70', '#bda98f', '#c7b291', '#967e65'],
+];
+
 /** 城前鋪面順著既有道路收邊。石板和磨損烘進地磚，不增加每幀物件。 */
 export interface Entrance { x: number; y: number; doorX: number; doorY: number }
 export function court(g: CanvasRenderingContext2D, { x, y, doorX, doorY }: Entrance, realm: Realm) {
@@ -40,22 +50,26 @@ export function court(g: CanvasRenderingContext2D, { x, y, doorX, doorY }: Entra
     const dx = doorX - x, dy = doorY - y;
     if (dy > 0 || Math.hypot(dx, dy) > 390) { g.restore(); return; }
     // 門口到大道用緩彎的小徑，避免每個村莊都貼同一片橢圓廣場。
-    const steps = Math.ceil(Math.hypot(dx, dy) / 9);
+    const colors = paving[realm.biomeAt(x / SCALE, y / SCALE, .5)]!;
+    const dirt = colors[1]!;
+    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 5));
     const bend = Math.min(76, Math.max(28, -dy * .65));
     const point = (t: number) => ({ x: dx * (2 * t - t * t), y: dy * t + bend * t * (1 - t) });
-    for (let j = 0; j <= steps; j++) {
-      const p = point(j / steps);
+    // 等弧長取樣，讓石縫不會在轉彎處擠成一團，材料與附近的地表相近。
+    const path = [point(0)];
+    for (let j = 1; j <= steps; j++) {
+      const p = point(j / steps), last = path.at(-1)!;
       if (!dry(x + p.x, y + p.y)) { g.restore(); return; }
+      if (Math.hypot(p.x - last.x, p.y - last.y) >= 9) path.push(p);
     }
-    for (let j = 0; j <= steps; j++) {
-      const t = j / steps, p = point(t);
+    for (const p of path) {
       const earth = g.createRadialGradient(p.x, p.y, 4, p.x, p.y, 51);
-      earth.addColorStop(0, '#a07b4f7d'); earth.addColorStop(.55, '#bd965d61'); earth.addColorStop(1, '#bd995900');
+      earth.addColorStop(0, dirt + '99'); earth.addColorStop(.55, dirt + '56'); earth.addColorStop(1, dirt + '00');
       g.fillStyle = earth; g.fillRect(p.x - 51, p.y - 51, 102, 102);
     }
     // 10–18 像素一塊，約 31–56 公分。每塊石板的縫隙、磨損、埋進土裡的深度不同。
-    for (let j = 0; j <= steps; j++) {
-      const t = j / steps, p = point(t), q = point(t + .01);
+    for (let j = 0; j + 1 < path.length; j++) {
+      const t = j / (path.length - 1), p = path[j]!, q = path[j + 1]!;
       g.save(); g.translate(p.x, p.y); g.rotate(Math.atan2(q.y - p.y, q.x - p.x));
       for (let i = -3; i <= 3; ++i) {
         const n = sample(x + i, y + j, 11), wear = sample(i, j, x);
@@ -67,9 +81,9 @@ export function court(g: CanvasRenderingContext2D, { x, y, doorX, doorY }: Entra
         g.beginPath(); g.moveTo(u - 4, v + 2); g.lineTo(u - 3, v - 4);
         g.lineTo(u + 3, v - 5); g.lineTo(u + 5, v + long - 8);
         g.lineTo(u + 2, v + long - 5); g.lineTo(u - 3, v + long - 6); g.closePath();
-        g.fillStyle = ['#a48b70', '#bda98f', '#c7b291', '#967e65'][Math.floor(n * 4)]!;
-        g.fill(); g.lineWidth = 1; g.strokeStyle = '#4e351db3'; g.stroke();
-        g.fillStyle = '#fff4bd91'; g.fillRect(u - 2, v - 4, 5, 1);
+        g.fillStyle = colors[Math.floor(n * colors.length)]!;
+        g.fill(); g.lineWidth = 1; g.strokeStyle = '#4233268a'; g.stroke();
+        g.fillStyle = '#fff6d875'; g.fillRect(u - 2, v - 4, 5, 1);
       }
       g.restore();
     }

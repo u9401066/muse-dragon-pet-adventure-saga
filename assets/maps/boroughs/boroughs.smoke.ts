@@ -10,6 +10,7 @@ import { boroughs, lampsByKey } from './index.ts';
 import { blocks } from './streets.ts';
 
 test('聚落入口、燈位、貼圖與圖幅都對應同一把尺', () => {
+  expect(blocks).toHaveLength(14);
   expect(Object.keys(boroughs)).toHaveLength(blocks.length);
   expect(new Set(blocks.map(b => b.id)).size).toBe(blocks.length);
   for (const b of blocks) {

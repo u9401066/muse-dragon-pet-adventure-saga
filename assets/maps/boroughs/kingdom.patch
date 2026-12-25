@@ -1,12 +1,12 @@
 diff --git a/scripts/art-packs.ts b/scripts/art-packs.ts
-index 8775ed4..f8e3fa9 100644
+index b06244a..98aac15 100644
 --- a/scripts/art-packs.ts
 +++ b/scripts/art-packs.ts
 @@ -1,2 +1,3 @@
 +import { blocks } from '../assets/maps/boroughs/streets.ts';
  import { pages } from '../assets/map/atlas/index.ts';
  /** 分包版的圖包與聲音包：哪些檔案放在一起（docs/packs.md）。只收走 loadImage 或 voice 載入的檔案 */
-@@ -54,6 +55,7 @@ export function artPacks(): Record<string, string[]> {
+@@ -56,6 +57,7 @@ export function artPacks(): Record<string, string[]> {
      }
    }
 -  // 大地圖的地標：一定會一起出現。腳下的大圖塊（walk）走到才載，保留獨立檔
@@ -17,7 +17,7 @@ index 8775ed4..f8e3fa9 100644
    // 失名者：每一種的所有姿勢一包
    for (const f of readdirSync(`${root}/foes`).filter((x) => x.endsWith('.webp')).sort()) put(`foe-${f.replace(/-[a-z]+\.webp$/, '')}`, `${root}/foes/${f}`);
 diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
-index a54765e..3bac3f4 100644
+index e0138a3..bdfc2da 100644
 --- a/src/ui/world/country.ts
 +++ b/src/ui/world/country.ts
 @@ -1,4 +1,5 @@
@@ -26,7 +26,7 @@ index a54765e..3bac3f4 100644
 +import { boroughs } from '../../../assets/maps/boroughs/index.ts';
  import type Phaser from 'phaser';
  import { objectScale, stops as TOWNS } from '../../../assets/maps/expedition/scale.ts';
-@@ -81,16 +82,17 @@ export class Country {
+@@ -85,16 +86,17 @@ export class Country {
      const { realm } = this, street = new Map(realm.k.regions.flatMap((r, i) => r.stops.map((s, j) => [s.name, TOWNS[i]![j]!] as const)));
      for (const s of realm.stops) {
 -      const [x, y] = [s.at[0] * S, s.at[1] * S], taken: [number, number, number][] = [], big = LANDMARKS[s.name], town = street.get(s.name), sea = !realm.isLand(s.at[0], s.at[1]);
