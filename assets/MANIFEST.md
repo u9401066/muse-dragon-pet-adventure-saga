@@ -1333,10 +1333,13 @@
 | `opening/cover-party.webp` | 歸名物語・孩子、希爾薇與銀白幼龍 | 1080×2400 WebP，透明背景 | 109748 | `dd95207b0b80bd188ac9088004241f6ca02d8b39a928ffb449395f3406477f8c` | ImageGen 原創，ImageMagick 分層製版 |
 | `opening/cover-front.webp` | 歸名物語・風中書頁與芒草 | 1080×2400 WebP，透明背景 | 143510 | `e0b8905c573305a0bed95864c9e56ce0c0bb0bb610b1323cb3d98d88be89fcbf` | ImageGen 原創，ImageMagick 分層製版 |
 | `opening/cover-flat.webp` | 歸名物語・靜態合成 | 1080×2400 WebP | 289434 | `64640b65d3eb2b339002b78beb6c3e665a254ee51c6444acecf074eae1dfd7ad` | ImageGen 原創，ImageMagick 分層製版 |
+| `ref/opening-sequence.jpg` | 歸名物語・封面與五幕手機畫面 | 996×1424 JPEG | 385187 | `cf9ae043a73bf3157cbf906943d94d5deb4c7069a53276ba51143081f827915e` | 本作分包版畫面，供整合驗收 |
 | `opening/s1-back.webp` | 歸名物語・編年史與燭光 | 1080×2400 WebP | 135564 | `8020c3500d7809d44d534e8a2d873929bab88ae9cb6410541f366d9af12ede32` | ImageGen 原創，ImageMagick 分層製版 |
 | `opening/s1-front.webp` | 歸名物語・書頁與羽毛筆 | 1080×2400 WebP，透明背景 | 98708 | `d782cdd9d1e2994294ae5d9674602abf9c2327da0ae3b2a5d4e328e1ac15b76d` | ImageGen 原創，ImageMagick 分層製版 |
 | `opening/s2-back.webp` | 歸名物語・晨光下的長明城 | 1080×2400 WebP | 271354 | `2e49b7f51474bc141acba80021483a1f3cf4e0db32149db82a6457eb91d79569` | ImageGen 原創，ImageMagick 分層製版 |
 | `opening/s2-front.webp` | 歸名物語・空白木路標 | 1080×2400 WebP，透明背景 | 94698 | `b9216fcb2fe0dd0047579e1c86ab688dc76d69f3c634e8c9577968f50b7ce517` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s3-back.webp` | 歸名物語・學徒庭的白書 | 1080×2400 WebP | 194174 | `29e557b1478fd3718c18a00426241edbff844c910159a9b0e43ce30b0c3fd3b4` | ImageGen 原創，ImageMagick 分層製版 |
+| `opening/s3-front.webp` | 歸名物語・孩子的手與殘墨 | 1080×2400 WebP，透明背景 | 110502 | `dfbae884b1766caae448c5696818c7f71b1096d1b898a3c3e4d0ff14557bd586` | ImageGen 原創，ImageMagick 分層製版 |
 | `opening/s4-back.webp` | 歸名物語・裂光中的龍蛋 | 1080×2400 WebP | 201276 | `8034f6f19dbf676dc655db1bacef56a0b7bfe588908c322fb2ac6ef22854e022` | ImageGen 原創，ImageMagick 分層製版 |
 | `opening/s4-front.webp` | 歸名物語・石柱與塵光 | 1080×2400 WebP，透明背景 | 101320 | `a1bcca23845bb7d23959f20252b8dcce986e7e537aee8724da7aefa582e66fd2` | ImageGen 原創，ImageMagick 分層製版 |
 | `opening/s5-back.webp` | 歸名物語・通往遠山的城門 | 1080×2400 WebP | 286162 | `e812fa817a63169de3389ea79469303f373038124c9c38f92a8729e100213db8` | ImageGen 原創，ImageMagick 分層製版 |
