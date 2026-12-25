@@ -3,6 +3,7 @@
  * 裝置沒有英文語音時 ready 為 false，字幕會自動補上文字，聽寫也不會出現。
  */
 import { sound } from './audio.ts';
+import { urlNow, urlOf } from './bundle.ts';
 import { clips } from '../../assets/voice/clips.ts';
 
 /** 沒有錄音時，用高低和快慢分出每個人的聲音 */
@@ -25,7 +26,10 @@ class Voice {
     this.stop();
     const mine = ++this.turn, done = () => { if (mine === this.turn) sound.hush(false); }, recording = clips[line.key];
     if (typeof Audio !== 'undefined' && recording?.en === line.en && recording.speaker === line.speaker) {
-      const clip = this.clip = new Audio(recording.src);
+      const now = urlNow(recording.src);
+      // 第一句要等聲音包下載；等的時候換了句子就不播
+      if (!now) { void urlOf(recording.src).then(() => { if (this.turn === mine) this.say(line, slow); }, () => undefined); return; }
+      const clip = this.clip = new Audio(now);
       clip.playbackRate = slow ? 0.8 : 1;
       const finish = () => {
         if (this.clip !== clip || this.turn !== mine) return;

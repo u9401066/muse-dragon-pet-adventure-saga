@@ -77,6 +77,7 @@ article { padding: 12px 0; border-bottom: 1px solid #3a281755; } .sheet.map { pa
 .found { font: inherit; color: inherit; display: block; width: 100%; padding: 12px 2px; border: 0; border-bottom: 1px solid #3a281744; background: none; text-align: left; line-height: 1.5; } .found > span { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .found b { font-family: var(--kai); font-size: 20px; } .found > span + span { color: var(--soft); font-size: 15px; } .found small { flex: none; }
 
 /* 配音、對證、排序、聽寫 */
+.plate.wait { aspect-ratio: 3 / 2; background: #d9c79a; }
 .talk { position: absolute; left: 12px; right: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 4; } .talk .plate { margin-bottom: 10px; border: var(--line); background: var(--paper); } .talk .bubble { position: relative; left: 0; right: 0; bottom: 0; width: 100%; }
 .say { position: absolute; left: 0; bottom: calc(100% + 8px); display: grid; gap: 8px; z-index: 3; } .say button { min-height: 44px; padding: 4px 14px; background: #f5ead0ee; border: var(--line); border-radius: 6px; font-weight: 700; }
 .words .en { display: block; font: 17px/1.5 var(--sans); color: var(--soft); margin-bottom: 4px; } .words .en.only { font-size: 20px; line-height: 1.6; color: var(--ink); }

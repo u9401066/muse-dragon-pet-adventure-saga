@@ -480,10 +480,10 @@ export class ZoneScene extends Phaser.Scene {
     return g === 'flag' || g === 'cobble' ? 'stone' : 'grass';
   }
 
-  /** 手邊最近、可以互動的東西；站在門口時門優先 */
+  /** 手邊最近、可以互動的東西；站在門口時門優先。安撫過的失名者平常不必理，但任務要找牠時仍要能互動 */
   private closest(x: number, y: number): Near | null {
     return nearest(this.map.objects, this.gates, x, y, this.targets,
-      (o) => (o.kind === 'foe' && this.d.calmed.includes(o.id)) || (this.underground(o) && o !== this.scent?.o),
+      (o) => (o.kind === 'foe' && this.d.calmed.includes(o.id) && !this.targets.has(o.id)) || (this.underground(o) && o !== this.scent?.o),
       (o) => { const a = this.actors.find((e) => e.o === o); return a && { x: a.img.x, y: a.img.y - 20 }; });
   }
 }

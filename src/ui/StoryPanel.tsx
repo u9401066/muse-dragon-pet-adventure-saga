@@ -1,4 +1,5 @@
 /** 劇情：旁白、對話、殘卷與閱讀題、選擇。逐節點走完一段劇本 */
+import { Plate } from './Plate.tsx';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { StoryNode } from '../content/schema.ts';
 import type { Subtitle } from '../save/types.ts';
@@ -28,7 +29,7 @@ export function Bubble({ who, compact, face, expr, plate, text, spoken, onNext }
   const mode: Subtitle = !spoken ? 'zh' : subtitle === 'listen' && (shown || !heard) ? 'both' : subtitle;
   return (
     <div className="talk">
-      {plate && <img className="plate" src={plate} alt="" />}
+      {plate && <Plate src={plate} />}
       {heard && <div className="say"><button type="button" onClick={() => voice.say(spoken!)}>再聽</button><button type="button" onClick={() => voice.say(spoken!, true)}>慢慢聽</button></div>}
       <button type="button" className="bubble" onClick={() => (mode === 'listen' ? setShown(true) : onNext())}>
         {who && face !== undefined && <Face code={face} name={who} expr={expr} large={!compact} />}
@@ -62,7 +63,7 @@ export function Page({ node, found, art, tale, done, onDone, onLeave }: { found?
       <h2>{node.title}</h2>
       {found && <p className="soft">{found}</p>}
       <div className="scroll">
-        {art && <img className="plate" src={art} alt="" />}
+        {art && <Plate src={art} />}
         <Prose text={node.text} terms={node.glossary ?? []} onWord={setWord} />
       </div>
       {word && <p className="gloss" role="status"><b>{word.word}</b>　{word.meaning}</p>}
