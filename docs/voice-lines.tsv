@@ -4337,8 +4337,8 @@ q5-no-such-place/c12.mp3	finn	Go, quickly! And if you find nothing, tell him tha
 q5-no-such-place/h01.mp3	narrator	You will go east one day. Then you carry it.
 q5-no-such-place/h02.mp3	finn	He will ask, any letter for me? And you can say, yes.
 q5-nobody-crosses/a02.mp3	hal	Three hundred steps! With a small bridge, it takes three.
-q5-nobody-crosses/a04.mp3	hal	They all say that nobody crosses. Then who are these people?
-q5-nobody-crosses/a05.mp3	sylvie	All five said "nobody". And all five forgot themselves.
+q5-nobody-crosses/a04.mp3	hal	They all say that nobody crosses. But they all look across the river!
+q5-nobody-crosses/a05.mp3	sylvie	All five said "nobody". Did they count themselves?
 q5-nobody-crosses/b02.mp3	brie	The cart and the stones weigh 1,650 kilograms. You may pass.
 q5-nobody-crosses/b03.mp3	hal	Wait! Just one more stone. The long one, 400 kilograms.
 q5-nobody-crosses/b08.mp3	deb	My first trip, and I dropped nothing! May I stay for the meeting?
@@ -4860,6 +4860,7 @@ w5-counting-in-the-fog/b01.mp3	narrator	You understood. She had to count, so you
 w5-counting-in-the-fog/b02.mp3	ruby	I am Ruby! Grandpa can row, but he cannot hear!
 w5-counting-in-the-fog/b03.mp3	narrator	Grandpa could not hear, so Ruby was his ears. She touched his left shoulder or his right shoulder, and he rowed that way.
 w5-counting-in-the-fog/b04.mp3	ruby	I hear a bell. It rings two times. Then it stops.
+w5-counting-in-the-fog/b04b.mp3	dragon	Her voice is so small. The boat must be far away!
 w5-counting-in-the-fog/x1.mp3	narrator	"It is loud!" said Ruby. "No, now it is quiet!" The wind was playing with the sound.
 w5-counting-in-the-fog/x2.mp3	narrator	"I cannot see my own nose!" said Ruby. That was a good answer.
 w5-counting-in-the-fog/b05.mp3	ruby	Yes! But I can only count to twenty. I am six.
@@ -4867,16 +4868,17 @@ w5-counting-in-the-fog/b06.mp3	narrator	She counted in a small voice. "Eighteen,
 w5-counting-in-the-fog/x3.mp3	narrator	"But she counted two times," said the little dragon. "There was a twenty before the ten."
 w5-counting-in-the-fog/x4.mp3	narrator	She counted to twenty, but the bell did not ring. The horn house has a horn. It has no bell.
 w5-counting-in-the-fog/b07.mp3	narrator	Twenty and ten more. It was this bell! The woman nodded at you, but she did not stop counting.
-w5-counting-in-the-fog/b08.mp3	ruby	The bell is on my left. I hear a horn, too. It is on my right!
+w5-counting-in-the-fog/b08.mp3	ruby	The bell is on my left!
+w5-counting-in-the-fog/b08b.mp3	narrator	Sylvie was the boat, and a barrel was the tower. It was on her right. Then she turned, and it was on her left. Now she was looking at the sea.
 w5-counting-in-the-fog/x5.mp3	narrator	"Keep going straight?" said Ruby. The woman pulled your sleeve. She held up her right hand and looked at the paper.
 w5-counting-in-the-fog/x6.mp3	narrator	"Turn left?" said Ruby. "But the bell is on my left!" There were rocks under the tower.
 w5-counting-in-the-fog/b09.mp3	narrator	"Turn around!" said Ruby. Grandpa was rowing out to sea! Slowly, the boat turned around.
 w5-counting-in-the-fog/b10.mp3	ruby	Now the bell is on my right!
 w5-counting-in-the-fog/b11.mp3	narrator	You smiled, but then Ruby called again. She sounded afraid.
 w5-counting-in-the-fog/b12.mp3	ruby	I hear another bell! One, three, two. It is in front of me!
-w5-counting-in-the-fog/x7.mp3	narrator	"Stop. Then go left?" said Ruby. "But the horn is on my left." You looked at the paper again. Where was the tower now?
+w5-counting-in-the-fog/x7.mp3	narrator	"Stop. Then go left?" said Ruby. "But the tower is on my right." You looked at the paper again. Go to the tower!
 w5-counting-in-the-fog/x8.mp3	narrator	"Go faster?" Her voice was shaking. The woman held up her hand. Stop! You must stop first.
-w5-counting-in-the-fog/d01.mp3	narrator	"Stop. Then go right," said Ruby. The boat moved very slowly. The wild bell was on her left. Then it was behind her.
+w5-counting-in-the-fog/d01.mp3	narrator	"Stop. Then go right," said Ruby. The boat moved very slowly. "The wild bell is behind me now!"
 w5-counting-in-the-fog/d02.mp3	narrator	"Nineteen, twenty, twenty-one." The woman was very tired, but she counted as slowly as before.
 w5-counting-in-the-fog/d03.mp3	narrator	Someone in the fog was counting, too. "Twenty-two. Twenty-three." There were two voices, and then they became one. "Thirty!" The bell rang.
 w5-counting-in-the-fog/d04.mp3	sylvie	She can hear the counting. She is too close!
