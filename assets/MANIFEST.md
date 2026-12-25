@@ -6,6 +6,14 @@
 
 | 檔案 | 用途 | 尺寸 / 格式 | 位元組 | SHA-256 | 來源與授權 |
 |---|---|---|---|---|---|
+| `maps/stations/thousand-steps-stamp.webp` | 千階田旅行木章 | 256×256 WebP，單色透明背景 | 25820 | `a60a19fa802da803c2a9be360d2aecad8b887b4a82a61b731e8654cdd896ccca` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/switchback-stamp.webp` | 之字坡旅行木章 | 256×256 WebP，單色透明背景 | 25866 | `794180635a5d12bb85902da8f124ff78f17163f5642b5653373a42793924f230` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/smoking-vale-stamp.webp` | 冒煙谷旅行木章 | 256×256 WebP，單色透明背景 | 24422 | `e282aadfac7c7aad222228af58d9a74195fae12ed5cf0461ff1580a84ba1f1d5` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/swaying-bridge-stamp.webp` | 搖橋村旅行木章 | 256×256 WebP，單色透明背景 | 23790 | `040d90b7b928e299d40d666db08992fe584ac64df0029dfbc592d74628c36c23` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/seashell-pass-stamp.webp` | 貝殼山口旅行木章 | 256×256 WebP，單色透明背景 | 25980 | `ff63be3a4fbffeb4f18366be803ca2adec7fa1fa35abe75d0c54224a3fb3c48b` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/cloud-sea-hut-stamp.webp` | 雲海小屋旅行木章 | 256×256 WebP，單色透明背景 | 24040 | `abfa83c73ee2cb8fa11fe1a5fd747d5202a148ab2fc305f5e65cae1fcaa376cc` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/free-tea-stamp.webp` | 奉茶亭旅行木章 | 256×256 WebP，單色透明背景 | 23648 | `62f7082e0ef7d28fd198f35f9a832f7f22edcc746cbab600156bfdf2a02b607a` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
+| `maps/stations/lantern-market-stamp.webp` | 燈籠夜市旅行木章 | 256×256 WebP，單色透明背景 | 22946 | `9521da969f64ac8af729c849d4c67ed034d784c6d78c2380848314d85dd2f6b8` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
 | `ui/travel-kit.webp` | 龍巢、行囊、手札、指南針、出口、地圖、守護、龍息、合擊、金幣、設定、商店 | 480×360 WebP，透明背景 | 100468 | `8dc9a87432c16cc6ea084a7fa66f87e70b45f71e6dda77d8366e6b9a8109e32e` | ImageGen 原創，四欄三列，ImageMagick 縮放轉檔 |
 | `items/item-star-berry.webp` | 星莓 | 512×512 WebP，透明背景 | 39382 | `deccf20b155b0eda029cea1b022345ebe5cef4cc28de1b3a78cc486cd6ae37ae` | ImageGen、ImageMagick，中古歐洲寫實靜物，星莓，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
 | `maps/kingdom.webp` | 洛恩王國全圖 | 1800×2520 WebP | 451504 | `b434c3acc61a7d7585f60a3a6b342b18f4cf8e8c29abd6678d0f6c66bd0267f8` | 王國大地圖，依原地形路線用 Canvas 與微縮景製作，見 assets/maps/depth/README.md |
