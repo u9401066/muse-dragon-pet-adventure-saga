@@ -94,10 +94,10 @@ function PackScreen() {
       <h2 id="panelTitle">旅人手札</h2>
       <p>點兩側裝備可卸下或替換。點名字旁的箭頭，替幼龍整備。右下角的金色圖示能查看全隊加成。</p>
       <p>行囊最多 30 公斤。穿在身上的裝備不占行囊負重。換下的物品會回到新裝備原本的位置。倉庫不限重。</p>
-      <p>這是獨立試穿。銀甲底衣常駐，劍、盾、飾品與龍具會疊上立繪。其餘看裝備格與加成。確認後只儲存在這台裝置。</p>
+      <p>這是獨立試穿。銀甲底衣常駐，劍、盾、飾品與龍具會疊上立繪。其餘看裝備格與加成。確認後只儲存在這臺裝置。</p>
       <button className="action" onClick={()=>open('reset')}>重設試玩</button></>;
     if(p==='reset')return <>
-      <h2 id="panelTitle">重設試玩？</h2><p>還原起始裝備、行囊與倉庫，也會取代這台裝置上的試玩紀錄。正式遊戲存檔不受影響。</p>
+      <h2 id="panelTitle">重設試玩？</h2><p>還原起始裝備、行囊與倉庫，也會取代這臺裝置上的試玩紀錄。正式遊戲存檔不受影響。</p>
       <div className="actions"><button className="action" onClick={close}>取消</button>
       <button className="action red" onClick={()=>{save(startingPack());setWhere('bag');setFilter('all');setSorted(false);setDragon(false)}}>重設</button></div></>;
     if(p==='stats') {
@@ -112,7 +112,7 @@ function PackScreen() {
       <h2 id="panelTitle">確認整備</h2>
       <p className="line">行囊負重<strong>{kg(units)} / 30 公斤</strong></p>
       <p>還能帶 {kg(LIMIT-units)} 公斤。已穿戴 {Object.values(worn).filter(Boolean).length} 件裝備。</p>
-      <p>只會儲存這台裝置上的試穿與收納配置。</p>
+      <p>只會儲存這臺裝置上的試穿與收納配置。</p>
       <div className="actions"><button className="action" onClick={close}>再看看</button>
       <button className="action red" onClick={()=>save(pack)}>儲存整備</button></div></>;
     if('slot' in p) {
@@ -144,7 +144,7 @@ function PackScreen() {
         <h2 id="panelTitle">{i.name}</h2><strong>{detail(i)}</strong>
       </div></div>
       <p>{i.text}</p>
-      {i.kind==='gear'&&i.curse&&<p className="warn">詛咒效果為{sideText(i.curse.side)}。戴上後鎖定，試玩版只能重設，正式遊戲需打贏解咒戰。</p>}
+      {i.kind==='gear'&&i.curse&&<p className="warn">詛咒效果為{sideText(i.curse.side)}。戴上後鎖定，試玩版只能重設，正式遊戲要打贏解咒戰。</p>}
       {old&&from!=='worn'&&<p className="compare">換下 {item(old).name}　{detail(item(old))}<br/>原裝備將放回{locationName[from]}。</p>}
       {count>1&&<div className="step">
         <button aria-label="減少" disabled={num===1} onClick={()=>setNum(num-1)}>−</button>
@@ -196,7 +196,7 @@ function PackScreen() {
       {!ids.length&&<p>這裡還沒有物品。</p>}
     </div>
     <footer><button className="action" aria-pressed={sorted} onClick={()=>{
-      setSorted(!sorted);grid.current?.scrollTo(0,0);notice(sorted?'已恢復原本順序':'已按每疊總重由重到輕排列');
+      setSorted(!sorted);grid.current?.scrollTo(0,0);notice(sorted?'已恢復原本順序':'已照每疊總重由重到輕排好');
     }}>{sorted?'原順序':'整理'}</button>
       <button className="action red" onClick={()=>open('confirm')}>確認整備</button></footer>
     {panel&&<Dialog close={close}>{body(panel)}</Dialog>}

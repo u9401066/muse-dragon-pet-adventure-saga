@@ -62,7 +62,7 @@ const conv = (big: string, small: string, rate: number, item: (r: Rng) => string
 /** 複名數相減要退位、相加要進位 */
 const minus = (q: (x: string, y: string, r: Rng) => string, show: (n: number) => string, rate: number, step: number, hi: number, small: string, big: string): Make => (r) => {
   const a = r.n(3, hi), c = r.n(1, a - 2), d = r.n(2, rate / step - 1) * step, b = r.n(0, d / step - 1) * step, x = a * rate + b, y = c * rate + d;
-  return { q: q(show(x), show(y), r), a: x - y, w: [x - y + rate, (a - c) * rate + (d - b), x + y, x - y - rate + step], f: show, s: `${show(x)}是 ${x} ${small}，${show(y)}是 ${y} ${small}，${x} − ${y} = ${x - y}，也就是${show(x - y)}。${b} 不夠減 ${d}，要先退 1 ${big}當 ${rate} ${small}，退位後別忘了少 1 ${big}。` };
+  return { q: q(show(x), show(y), r), a: x - y, w: [x - y + rate, (a - c) * rate + (d - b), x + y, x - y - rate + step], f: show, s: `${show(x)}是 ${x} ${small}，${show(y)}是 ${y} ${small}，${x} − ${y} = ${x - y}，也就是${show(x - y)}。${b} 不夠減 ${d}，要先退 1 ${big}當 ${rate} ${small}，退位後不要忘了少 1 ${big}。` };
 };
 const plus = (q: (x: string, y: string, r: Rng) => string, show: (n: number) => string, rate: number, step: number, hi: number, small: string, big: string): Make => (r) => {
   const x = r.n(1, hi) * rate + r.n(1, rate / step - 1) * step, y = r.n(1, hi) * rate + r.n(1, rate / step - 1) * step;
@@ -177,9 +177,9 @@ export const GRADE3: readonly Skill[] = [
     rem((a, k, q, x, r) => ({ q: `木匠有 ${a} 塊木板，每 ${k} 塊可以做一張${r.of(['長椅', '桌子', '木床'])}。最多能做成幾張？`, a: q, w: [q + 1, q - 1, q + x, x], u: '張', s: `${k} × ${q} = ${k * q}，還剩 ${x} 塊，不夠再做一張，所以最多 ${q} 張。這裡的餘數不能進成一張。` })),
     rem((a, k, q, x, r) => ({ q: `把 ${a} 顆${r.of(['蘋果', '梨子', '洋蔥', '馬鈴薯'])}平分給 ${k} 戶人家，每戶盡量多分。最後剩下幾顆？`, a: x, w: [k - x, q, x + k, x + 1], u: '顆', s: `每戶 ${q} 顆，共分掉 ${k} × ${q} = ${k * q}（顆），剩下 ${a} − ${k * q} = ${x}（顆）。${q} 是每戶分到的，不是剩下的。` })),
   ], [
-    rem((a, k, q, x, r) => { const t = r.n(3, 9); return { q: `${a} 個旅人排隊進城，每 ${k} 人查驗一次，每次要 ${t} 分鐘。全部查完要幾分鐘？`, a: (q + 1) * t, w: [q * t, q + 1, (q + 1) * t + t, q * t + x], u: '分鐘', s: `${k} × ${q} = ${k * q}，查 ${q} 次後還有 ${x} 人，要再查一次，共 ${q + 1} 次。${q + 1} × ${t} = ${(q + 1) * t}。別漏了最後那幾個人。` }; }, 11, 30),
+    rem((a, k, q, x, r) => { const t = r.n(3, 9); return { q: `${a} 個旅人排隊進城，每 ${k} 人查驗一次，每次要 ${t} 分鐘。全部查完要幾分鐘？`, a: (q + 1) * t, w: [q * t, q + 1, (q + 1) * t + t, q * t + x], u: '分鐘', s: `${k} × ${q} = ${k * q}，查 ${q} 次後還有 ${x} 人，要再查一次，共 ${q + 1} 次。${q + 1} × ${t} = ${(q + 1) * t}。不要漏掉最後那幾個人。` }; }, 11, 30),
     rem((a, k, q, x, r) => ({ q: `${r.who()}有 ${a} 顆${r.of(['雞蛋', '鴨蛋', '橘子'])}，每 ${k} 顆裝一籃，最後一籃沒裝滿。至少再補幾顆，最後一籃才會滿？`, a: k - x, w: [x, k + x, q, k - x + 1, k], u: '顆', s: `${k} × ${q} = ${k * q}，還剩 ${x} 顆放在最後一籃。裝滿要 ${k} 顆，${k} − ${x} = ${k - x}。餘數 ${x} 是已經有的，不是要補的。` })),
-    rem((a, k, q, x, r) => { const m = r.n(4, 9), y = a % m; return m === k || y === 0 ? null : { q: `一個數除以 ${k}，商是 ${q}，餘數是 ${x}。這個數改成除以 ${m}，餘數是多少？`, a: y, w: [x, (k * q) % m, m - y, Math.floor(a / m), y + m], s: `先還原這個數：${k} × ${q} = ${k * q}，${k * q} + ${x} = ${a}。再算 ${m} × ${Math.floor(a / m)} = ${a - y}，${a} − ${a - y} = ${y}。還原時別忘了加餘數 ${x}。` }; }),
+    rem((a, k, q, x, r) => { const m = r.n(4, 9), y = a % m; return m === k || y === 0 ? null : { q: `一個數除以 ${k}，商是 ${q}，餘數是 ${x}。這個數改成除以 ${m}，餘數是多少？`, a: y, w: [x, (k * q) % m, m - y, Math.floor(a / m), y + m], s: `先還原這個數：${k} × ${q} = ${k * q}，${k * q} + ${x} = ${a}。再算 ${m} × ${Math.floor(a / m)} = ${a - y}，${a} − ${a - y} = ${y}。還原時不要忘了加餘數 ${x}。` }; }),
   ]) },
   { id: 'two', unitId: 'math-3-muldiv', codes: ['N-3-7'], name: '兩步驟問題', make: G([
     (r) => { const n = r.n(12, 48), k = r.n(3, 9), b = r.n(5, n * 2); return n * k - b < 5 ? null : { q: `${r.who()}有 ${k} 袋${r.of(['栗子', '核桃', '杏仁'])}，每袋 ${n} 顆，吃掉 ${b} 顆後還剩幾顆？`, a: n * k - b, w: [n * k, n * k + b, Math.abs(n - b) * k, n * k - b + 10], u: '顆', s: `先算原來有幾顆：${n} × ${k} = ${n * k}，再減掉吃的：${n * k} − ${b} = ${n * k - b}。只算到 ${n * k} 是還沒吃之前的數量。` }; },
@@ -193,7 +193,7 @@ export const GRADE3: readonly Skill[] = [
     (r) => { const k = r.n(3, 9), p = r.n(24, 158), pay = r.of([200, 500, 1000]), c = pay - k * p; return c < 5 || k * p > 999 || c > k * p ? null : { q: `${r.who()}買了 ${k} 個一樣的陶碗，付 ${pay} 元，找回 ${c} 元。一個陶碗幾元？`, a: p, w: [k * p, (pay + c) / k, pay / k, c / k, p + 1, p - 1], u: '元', s: `先算陶碗一共花了 ${pay} − ${c} = ${k * p}（元），再平分：${k * p} ÷ ${k} = ${p}（元）。要先扣掉找回的錢再除。` }; },
     (r) => {
       const a = r.n(25, 180), b = r.n(12, 65), k = r.n(4, 9), have = a + b * k, need = Math.round((have + r.n(-90, 90)) / 5) * 5, v = enough(have, need, b * k - need, '元');
-      return v && { q: `${r.who()}已經有 ${a} 元，以後每天再存 ${b} 元。${k} 天後，買得起 ${need} 元的斗篷嗎？`, a: v.a, w: v.w, s: `${k} 天存了 ${b} × ${k} = ${b * k}（元），加上原有的：${a} + ${b * k} = ${have}（元），和 ${need} 元比，${v.ok ? '夠買' : '還不夠'}。別忘了原來就有的 ${a} 元。` };
+      return v && { q: `${r.who()}已經有 ${a} 元，以後每天再存 ${b} 元。${k} 天後，買得起 ${need} 元的斗篷嗎？`, a: v.a, w: v.w, s: `${k} 天存了 ${b} × ${k} = ${b * k}（元），加上原有的：${a} + ${b * k} = ${have}（元），和 ${need} 元比，${v.ok ? '夠買' : '還不夠'}。不要忘了原來就有的 ${a} 元。` };
     },
   ]) },
   { id: 'length', unitId: 'math-3-measure', codes: ['N-3-12'], name: '公分與毫米', make: G(
@@ -316,7 +316,7 @@ export const GRADE3: readonly Skill[] = [
     (r) => { const x = r.n(12, 90); return { q: `${r.who()}把繩子一端釘在地上，拉直 ${x} 公分，繞一圈畫出圓。這個圓的直徑是幾公分？`, a: 2 * x, w: [x, 3 * x, 4 * x, x + 2], u: '公分', s: `從圓心拉到圓上的繩子是半徑，直徑是它的 2 倍，${x} × 2 = ${2 * x}（公分）。` }; },
     (r) => { const x = r.n(4, 45); return { q: `一個${r.of(['圓鏡', '圓盤', '圓形乳酪'])}剛好放進邊長 ${2 * x} 公分的正方形盒子，四邊都碰到。它的半徑是幾公分？`, a: x, w: [2 * x, 4 * x, x + 2, 2 * x - 2], u: '公分', s: `圓碰到盒子的四邊，直徑就和邊長一樣是 ${2 * x} 公分，半徑是 ${2 * x} ÷ 2 = ${x}（公分）。邊長是直徑，不是半徑。` }; },
   ], [
-    (r) => { const x = r.n(3, 24), k = r.n(3, 8), t = r.of(['圓餅', '銅盤', '圓木片', '陶盤']); return { q: `${k} 個一樣大的${t}排成一直排，剛好放進長 ${2 * x * k} 公分的盒子。每個${t}的半徑是幾公分？`, a: x, w: [2 * x, x * k, 4 * x, x + 1], u: '公分', s: `${k} 個直徑合起來是 ${2 * x * k} 公分，一個直徑是 ${2 * x * k} ÷ ${k} = ${2 * x}（公分），半徑是 ${2 * x} ÷ 2 = ${x}（公分）。別停在直徑就回答。` }; },
+    (r) => { const x = r.n(3, 24), k = r.n(3, 8), t = r.of(['圓餅', '銅盤', '圓木片', '陶盤']); return { q: `${k} 個一樣大的${t}排成一直排，剛好放進長 ${2 * x * k} 公分的盒子。每個${t}的半徑是幾公分？`, a: x, w: [2 * x, x * k, 4 * x, x + 1], u: '公分', s: `${k} 個直徑合起來是 ${2 * x * k} 公分，一個直徑是 ${2 * x * k} ÷ ${k} = ${2 * x}（公分），半徑是 ${2 * x} ÷ 2 = ${x}（公分）。不要停在直徑就回答。` }; },
     (r) => { const a = r.n(8, 45), b = r.n(4, a - 2); return { q: `兩個圓形${r.of(['磨盤', '木盾', '銅盤'])}靠在一起，剛好碰到。大的直徑 ${2 * a} 公分，小的直徑 ${2 * b} 公分。兩個圓心相距幾公分？`, a: a + b, w: [2 * a + 2 * b, 2 * a + b, a - b, a + 2 * b], u: '公分', s: `從一個圓心到另一個圓心，是兩個半徑合起來：${2 * a} ÷ 2 = ${a}，${2 * b} ÷ 2 = ${b}，${a} + ${b} = ${a + b}（公分）。用直徑相加會多算一倍。` }; },
     (r) => { const x = r.n(3, 40); return { q: `${r.who()}在大圓盤的直徑上，剛好並排放了兩個一樣大的小圓盤。大圓盤的半徑是 ${2 * x} 公分，小圓盤的半徑是幾公分？`, a: x, w: [2 * x, 4 * x, x + 2, 2 * x - 2], u: '公分', s: `大圓盤的直徑是 ${2 * x} × 2 = ${4 * x}（公分），放得下 2 個小圓的直徑，一個小直徑是 ${4 * x} ÷ 2 = ${2 * x}（公分），半徑是 ${2 * x} ÷ 2 = ${x}（公分）。` }; },
   ]) },

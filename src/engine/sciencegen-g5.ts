@@ -91,7 +91,7 @@ const NOTE = '（都沒有超過彈簧能承受的重量）';
 const springFigure = (len: number[], n: readonly number[] = [0, 1, 2, 3, 4]): string => table([['掛幾顆鐵球', ...n], ['彈簧長度', ...len]], '彈簧的長度（公分）');
 const stretch: Make = (r) => {
   const { base, k, len } = spring(r), m = r.n(6, 10), a = base + m * k;
-  return { q: `每顆鐵球一樣重。掛 ${m} 顆時，彈簧長幾公分？${NOTE}`, a, w: [m * k, a - k, (base + 4 * k) * 2, a + k, m * (base + k)], u: '公分', figure: springFigure(len), s: `每多掛 1 顆，彈簧多長 ${k} 公分。掛 ${m} 顆伸長 ${k} × ${m} = ${k * m}（公分），加上原來的 ${base} 公分，長 ${a} 公分。別忘了加上原來的長度。` };
+  return { q: `每顆鐵球一樣重。掛 ${m} 顆時，彈簧長幾公分？${NOTE}`, a, w: [m * k, a - k, (base + 4 * k) * 2, a + k, m * (base + k)], u: '公分', figure: springFigure(len), s: `每多掛 1 顆，彈簧多長 ${k} 公分。掛 ${m} 顆伸長 ${k} × ${m} = ${k * m}（公分），加上原來的 ${base} 公分，長 ${a} 公分。不要忘了加上原來的長度。` };
 };
 const pullOf: Make = (r) => {
   const { base, k, len } = spring(r), m = r.n(5, 12), total = base + m * k;
