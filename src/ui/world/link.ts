@@ -2,7 +2,9 @@
 import type { ZoneObject } from '../../content/schema.ts';
 import type { Gate } from '../../engine/map.ts';
 
-export interface PlaceMark { name: string; at: readonly [number, number]; grade: number }
+export interface PlaceMark { name: string; at: readonly [number, number]; grade: number; /** 蓋在小島上的小站：島心 */ isle?: readonly [number, number] | null }
+/** 王國路邊的一則故事：第幾區的第幾個路口 */
+export interface SpotMark { region: number; fork: number }
 export interface Travel { lat: number; lon: number; terrain: string; at: [number, number] }
 
 /** 手邊可以互動的東西：物件，或門與出口 */
@@ -19,6 +21,8 @@ export interface LinkEvents {
   /** 在地區裡走到哪裡（像素）；在室內時是門外那一格 */
   tread: (x: number, y: number) => void;
   place: (p: PlaceMark | null) => void;
+  /** 走到路邊故事的地標旁 */
+  spot: (s: SpotMark | null) => void;
   travel: (t: Travel) => void;
   /** 大地圖上被地形擋住；ground 是前方的地形代號 */
   blocked: (ground: string) => void;
@@ -42,7 +46,7 @@ export const boots = { pace: 0, sight: 0 };
 /** 希爾薇身上的行裝：立牌的名字（world/props.ts）；圖還沒到時畫面沿用平常的盔甲 */
 export const attire = { suit: 'sylvie' };
 
-const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { guiding: new Set(), near: new Set(), arrive: new Set(), tread: new Set(), place: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), lost: new Set(), step: new Set(), hint: new Set(), toll: new Set() };
+const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { guiding: new Set(), near: new Set(), arrive: new Set(), tread: new Set(), place: new Set(), spot: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), lost: new Set(), step: new Set(), hint: new Set(), toll: new Set() };
 
 export function on<K extends keyof LinkEvents>(key: K, fn: LinkEvents[K]): () => void {
   handlers[key].add(fn);

@@ -1,0 +1,61 @@
+/** 王國的行走世界（docs/world-map.md）：腳程、可達性、小站與舊存檔換算 */
+import { describe, expect, test } from 'bun:test';
+import '../src/ui/packs-all.ts';
+import { existsSync } from 'node:fs';
+import { paceOf, SCALE, STROLL, length } from '../src/engine/realm.ts';
+import { kingdom, places } from '../src/ui/content.ts';
+import { placeOf, realm, roadsAt, stations, taleAt } from '../src/ui/realm.ts';
+import { roadFile } from '../src/ui/road/art.ts';
+import { LAND_ART } from '../src/ui/world/land-art.ts';
+
+const r = realm(), can = (x: number, y: number) => paceOf(r.ground(x, y)) > 0;
+/** 沿大道走完要幾分鐘 */
+const minutes = (units: number, pace = paceOf('=')) => (units * SCALE) / (STROLL * pace) / 60;
+
+describe('腳程與可達性', () => {
+  test('每個大區從這頭走到那頭約五分鐘', () => {
+    r.ways.forEach((w, i) => { const m = minutes(w.total, i === 4 ? paceOf('b') : undefined); expect(m, kingdom.regions[i]!.name).toBeGreaterThan(3.8); expect(m).toBeLessThan(6.2); });
+  });
+  test('大道與航線每一步都走得過去', () => { for (const l of r.roads.lines) for (const p of l) if (r.fade(p[0], p[1]) < 0.5) expect(can(p[0], p[1]), `${p}`).toBe(true); });
+  test('地點、小站與五十個故事都能沿路走到', () => {
+    const home = kingdom.center.at;
+    for (const p of [...places.filter((q) => q.name !== '長明城').map((q) => q.at), ...r.stations.map((s) => s.at), ...r.spots.map((s) => s.at)]) {
+      const way = r.route(home, p); expect(way.length, `${p}`).toBeGreaterThan(2);
+      const end = way.at(-1)!; expect(Math.hypot(end[0] - p[0]!, end[1] - p[1]!)).toBeLessThan(3);
+    }
+  });
+  test('一步步推搖桿，走不進水裡、山裡和白蝕', () => {
+    let [x, y] = kingdom.center.at as readonly [number, number] as [number, number];
+    for (let i = 0; i < 4000; i++) { const a = i / 90, p = r.step(x, y, Math.cos(a) * 0.4, Math.sin(a * 1.7) * 0.4); expect(can(p.x, p.y)).toBe(true); x = p.x; y = p.y; }
+  });
+  test('舊存檔停在水裡或山裡，會挪到能站的地方', () => { for (const at of [[60, 60], [300, 1060], [700, 520], [1000, 1010]] as const) { const p = r.settle(at[0], at[1]); expect(can(p[0], p[1]), `${at}`).toBe(true); } });
+});
+
+describe('小站', () => {
+  test('三十站，代號不重複，彼此與故事、城鎮都隔開', () => {
+    expect(stations).toHaveLength(30); expect(new Set(stations.map((s) => s.id)).size).toBe(30);
+    const names = places.map((p) => p.name);
+    for (const s of r.stations) {
+      expect(names).not.toContain(s.name); expect([...kingdom.regions.map((q) => q.id), 'crown']).toContain(s.region);
+      for (const o of r.stations) if (o !== s) expect(Math.hypot(o.at[0] - s.at[0], o.at[1] - s.at[1]), `${s.name}與${o.name}`).toBeGreaterThan(20);
+      for (const o of r.spots) expect(Math.hypot(o.at[0] - s.at[0], o.at[1] - s.at[1]), `${s.name}與故事`).toBeGreaterThan(9);
+      for (const o of r.stops) expect(Math.hypot(o.at[0] - s.at[0], o.at[1] - s.at[1]), `${s.name}與${o.name}`).toBeGreaterThan(20);
+      if (s.isle) expect(r.isLand(...s.isle), s.name).toBe(true);
+    }
+  });
+});
+
+describe('故事與舊存檔', () => {
+  test('五十個路口都有故事', () => { for (const s of r.spots) expect(taleAt(s), `${s.region}/${s.fork}`).toBeDefined(); });
+  test('停在長路上的存檔，換到同一區的大道上', () => {
+    kingdom.regions.forEach((q, i) => { for (const x of [0, 6000, 19800]) { const p = placeOf({ zone: `road/${q.id}`, at: [x, 30] })!; expect(can(...p), q.name).toBe(true); expect(r.progress(i, ...p), q.name).not.toBeNull(); } });
+    expect(placeOf({ zone: 'millstone', at: [1, 1] })).toBeNull();
+  });
+  test('走過的大道只會增加，回頭不會變少', () => {
+    const far = r.ways[0]!.pts.at(-4)!, back = r.ways[0]!.pts[20]!, one = roadsAt(far, {})!, two = roadsAt(back, { [one.region]: { x: one.x, off: 0, max: one.max, depths: one.depths } })!;
+    expect(one.region).toBe('silver-ridge'); expect(two.max).toBe(one.max); expect(two.x).toBeLessThan(one.x);
+    const s = r.spots[12]!, got = roadsAt(s.at, {})!; expect(got.region).toBe('whisperwood'); expect(got.depths[s.fork]).toBeGreaterThan(0);
+  });
+  test('地面與樹石的圖都在', () => { for (const k of LAND_ART) expect(existsSync(roadFile(k)), k).toBe(true); });
+  test('海岸大道連得回來', () => { expect(length(r.roads.lines[r.shore]!)).toBeGreaterThan(300); });
+});

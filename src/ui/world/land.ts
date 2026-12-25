@@ -1,0 +1,248 @@
+/**
+ * 王國的地面：依真實地形一塊一塊畫出來。筆法沿用 Codex 的長路（assets/maps/expedition/terrain.ts），
+ * 五區的色調依位置慢慢交融，沒有接縫。只畫貼著地面的東西；會擋到人的樹石由 scatter 列出，交給場景依前後排好。
+ */
+import { HALF, sample, SCALE, type Lines, type Pt, type Realm } from '../../engine/realm.ts';
+
+import { LOOK, type Look } from './land-art.ts';
+
+export type Art = Record<string, HTMLImageElement>;
+export const TILE = 512;
+const S = SCALE, PAD = 2, { abs, ceil, cos, floor, hypot, max, min, sin, PI } = Math;
+type Paint = CanvasRenderingContext2D;
+
+/** 附近的折線段，換算成像素；離這一塊太遠的不必描 */
+function strokes(lines: Lines, X: number, Y: number, pad: number, closed = false): Path2D {
+  const p = new Path2D(), [l, t, r, b] = [(X - pad) / S, (Y - pad) / S, (X + TILE + pad) / S, (Y + TILE + pad) / S], inside = (q: Pt) => q[0] > l && q[0] < r && q[1] > t && q[1] < b;
+  for (const line of lines.lines) {
+    let pen = false;
+    for (let i = 0; i < line.length + (closed ? 1 : 0); i++) {
+      const q = line[i % line.length]!, keep = inside(q) || (i > 0 && inside(line[i - 1]!)) || (i + 1 < line.length && inside(line[i + 1]!));
+      if (!keep) { pen = false; continue; }
+      if (pen) p.lineTo(q[0] * S, q[1] * S); else p.moveTo(q[0] * S, q[1] * S);
+      pen = true;
+    }
+  }
+  return p;
+}
+const outline = (lines: Lines): Path2D => { const p = new Path2D(); for (const l of lines.lines) { l.forEach((q, i) => (i ? p.lineTo(q[0] * S, q[1] * S) : p.moveTo(q[0] * S, q[1] * S))); p.closePath(); } return p; };
+
+export interface Growth { key: string; x: number; y: number; w: number; h: number; flip: boolean }
+
+export class Ground {
+  private shore: Path2D | null = null;
+  private patterns = new Map<string, CanvasPattern>();
+  private mask = document.createElement('canvas');
+  private layer = document.createElement('canvas');
+  constructor(readonly realm: Realm, private art: Art) { this.layer.width = this.layer.height = TILE + PAD * 2; }
+
+  /** 林緣疏密：連續的起伏，樹才會成群而不是平均撒開 */
+  private belt(x: number, y: number): number { return 0.54 + 0.22 * sin(x / 156 + y / 227) + 0.15 * cos(x / 81 - y / 62) + 0.1 * sin(x / 314 + y / 410); }
+  private grid(X: number, Y: number, step: number, pad: number, draw: (x: number, y: number, t: (n: number) => number, i: number, j: number) => void): void {
+    for (let j = floor((Y - pad) / step); j * step <= Y + TILE + pad; j++) for (let i = floor((X - pad) / step); i * step <= X + TILE + pad; i++) {
+      const t = (n: number) => sample(i, j, step * 77 + n); draw((i + t(1)) * step, (j + t(2)) * step, t, i, j);
+    }
+  }
+  /** 離城鎮與故事地標夠遠，才長東西 */
+  private open(u: number, v: number, room: number): boolean {
+    return !this.realm.stops.some((s) => abs(s.at[0] - u) < 7 + room && v - s.at[1] > -6.5 && v - s.at[1] < 3.5 + room) && !this.realm.spots.some((s) => abs(s.at[0] - u) < 2.6 + room && abs(s.at[1] - 0.8 - v) < 2.4 + room) && !this.realm.stations.some((s) => abs(s.at[0] - u) < 4.6 + room && v - s.at[1] > -5.2 && v - s.at[1] < 1.4 + room);
+  }
+  /** 腳印在這一塊裡的樹、岩與動物。會遮住人，所以不畫進地面 */
+  scatter(i: number, j: number): Growth[] {
+    const X = i * TILE, Y = j * TILE, out: Growth[] = [], put = (key: string, x: number, y: number, h: number, flip: boolean) => { const img = this.art[key]; if (img?.naturalWidth) out.push({ key, x, y, h, w: (h * img.width) / img.height, flip }); };
+    const mine = (x: number, y: number) => x >= X && x < X + TILE && y >= Y && y < Y + TILE;
+    this.grid(X, Y, 88, 90, (x, y, t) => {
+      if (!mine(x, y)) return;
+      const u = x / S, v = y / S, g = this.realm.ground(u, v);
+      if (g === '^') {
+        const cold = this.realm.biomes(u, v)[0]! > 0.4, key = t(3) < 0.2 ? (cold ? 'fir-snow' : 'cypress') : cold ? (t(4) < 0.16 ? 'crag' : 'snow-rock') : t(4) < 0.4 ? 'basalt' : 'crag';
+        return put(key, x, y, 118 + t(5) * 118, t(6) > 0.5);
+      }
+      if ((g !== '.' && g !== 't') || !this.open(u, v, 0.8)) return;
+      const verge = this.realm.verge(u, v, 3), look = LOOK[this.realm.biomeAt(u, v, t(7))]!, key = look.trees[floor(t(8) * look.trees.length)]!, stone = /rock|basalt|crag/.test(key), tall = stone ? 56 + t(9) * 74 : 132 + t(9) * 112;
+      if (verge < 0.45 + (tall / S) * 0.22 || t(3) > look.dense * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
+      put(key, x, y, tall, t(6) > 0.5);
+    });
+    this.grid(X, Y, 330, 0, (x, y, t) => {
+      if (!mine(x, y) || t(3) > 0.4) return;
+      const u = x / S, v = y / S, g = this.realm.ground(u, v), b = this.realm.biomeAt(u, v, 0.5);
+      if ((g !== '.' && g !== 't') || this.realm.verge(u, v, 2) < 0.6 || !this.open(u, v, 0.5)) return;
+      if (b === 1 || b === 3) put(t(4) > 0.5 ? 'night-heron' : 'leopard-cat', x, y, t(4) > 0.5 ? 38 : 36, t(5) > 0.5);
+      else if (b === 5 || b === 2) put('prop-sheep-gray', x, y, 36, t(5) > 0.5);
+      else if (b === 4 && this.realm.coast.near(u, v, 2.4)) put('otter', x, y, 28, t(5) > 0.5);
+    });
+    return out;
+  }
+
+  /** 畫一塊地面，邊緣多畫 PAD 像素，拼起來沒有縫 */
+  tile(i: number, j: number): HTMLCanvasElement {
+    const el = document.createElement('canvas'); el.width = el.height = TILE + PAD * 2;
+    const g = el.getContext('2d', { alpha: false })!, X = i * TILE, Y = j * TILE, realm = this.realm;
+    g.translate(PAD - X, PAD - Y); g.lineJoin = g.lineCap = 'round';
+    const x0 = X - PAD, y0 = Y - PAD, full = TILE + PAD * 2, rect = () => g.fillRect(x0, y0, full, full);
+    const texture = (key: string, base: string): string | CanvasPattern => { let p = this.patterns.get(key); if (!p && this.art[key]?.naturalWidth) { p = g.createPattern(this.art[key]!, 'repeat')!; this.patterns.set(key, p); } return p ?? base; };
+    const wash = (x: number, y: number, a: number, b: number, color: string, alpha: number) => {
+      if (x + a < x0 || x - a > x0 + full || y + b < y0 || y - b > y0 + full) return;
+      const v = g.createRadialGradient(0, 0, 0, 0, 0, 1), hex = (n: number) => floor(n * 255).toString(16).padStart(2, '0');
+      v.addColorStop(0, color + hex(alpha)); v.addColorStop(1, color + '00');
+      g.save(); g.translate(x, y); g.scale(a, b); g.fillStyle = v; g.fillRect(-1, -1, 2, 2); g.restore();
+    };
+    const stamp = (key: string, x: number, y: number, w: number, h: number, flip: boolean) => {
+      const img = this.art[key]; if (!img?.naturalWidth || x + w < x0 || x - w > x0 + full || y < y0 || y - h > y0 + full) return;
+      g.save(); g.translate(x, y); if (flip) g.scale(-1, 1); g.drawImage(img, -w / 2, -h, w, h); g.restore();
+    };
+    const line = (p: Path2D, color: string | CanvasPattern, width: number) => { g.lineWidth = width; g.strokeStyle = color; g.stroke(p); };
+
+    // ── 地面：先抓一張 64 像素一格的地貌分布，放大後當作柔邊的遮罩 ──
+    const N = 10, step = TILE / 8, near: number[][] = [];
+    for (let b = 0; b < N; b++) for (let a = 0; a < N; a++) near.push(realm.biomes((X + (a - 0.5) * step) / S, (Y + (b - 0.5) * step) / S));
+    const spread = (paint: (w: number[], k: number) => readonly [number, number, number, number]) => {
+      this.mask.width = this.mask.height = N; const m = this.mask.getContext('2d')!, d = m.createImageData(N, N);
+      near.forEach((w, k) => { const c = paint(w, k); d.data.set([c[0], c[1], c[2], c[3] * 255], k * 4); }); m.putImageData(d, 0, 0);
+    };
+    const place = (h: Paint) => { h.imageSmoothingEnabled = true; h.imageSmoothingQuality = 'high'; h.drawImage(this.mask, X - step, Y - step, N * step, N * step); };
+    g.fillStyle = texture('ground-grass', '#839053'); rect();
+    for (const [index, key] of [[0, 'ground-snow'], [4, 'ground-dirt']] as const) {
+      if (!near.some((w) => w[index]! > 0.02)) continue;
+      const h = this.layer.getContext('2d')!; h.setTransform(1, 0, 0, 1, 0, 0); h.clearRect(0, 0, full, full); h.translate(PAD - X, PAD - Y);
+      spread((w) => [0, 0, 0, min(1, max(0, (w[index]! - 0.12) * 1.7)) * (index === 4 ? 0.82 : 1)]); h.globalCompositeOperation = 'source-over'; place(h);
+      h.globalCompositeOperation = 'source-in'; h.fillStyle = texture(key, index ? '#e3c988' : '#d1dce5'); h.fillRect(x0, y0, full, full); h.globalCompositeOperation = 'source-over';
+      g.drawImage(this.layer, x0, y0);
+    }
+    spread((w) => { const a = w.reduce((s, n, k) => s + n * LOOK[k]!.tint[3], 0), c = [0, 1, 2].map((q) => w.reduce((s, n, k) => s + n * LOOK[k]!.tint[q]! * LOOK[k]!.tint[3], 0) / (a || 1)); return [c[0]!, c[1]!, c[2]!, a]; });
+    place(g);
+    const at = (x: number, y: number) => near[min(N - 1, max(0, floor((y - Y) / step + 1))) * N + min(N - 1, max(0, floor((x - X) / step + 1)))]!;
+    const lookAt = (x: number, y: number, t: number): Look => { const w = at(x, y); let s = 0; for (let k = 0; k < 6; k++) if ((s += w[k]!) > t) return LOOK[k]!; return LOOK[5]!; };
+    const here = lookAt(X + TILE / 2, Y + TILE / 2, 0.5);
+    this.grid(X, Y, 118, 275, (x, y, t) => { const l = lookAt(x, y, t(8)); wash(x, y, 124 + t(3) * 147, 53 + t(4) * 106, t(5) > 0.55 ? l.shade : l.light, 0.3); });
+    this.grid(X, Y, 54, 84, (x, y, t) => { const l = lookAt(x, y, t(8)); wash(x, y, 28 + t(5) * 55, 18 + t(6) * 26, t(7) > 0.63 ? l.light : l.shade, 0.28); });
+    // 山腳的碎石坡，往山裡越來越深
+    this.grid(X, Y, 46, 110, (x, y, t) => { if (realm.massif(x / S, y / S) > 0.3 + t(3) * 0.2) wash(x, y, 56 + t(4) * 40, 40 + t(5) * 22, at(x, y)[0]! > 0.4 ? '#5c6c80' : '#5a5346', 0.4); });
+
+    // ── 水 ──
+    const cx = (X + TILE / 2) / S, cy = (Y + TILE / 2) / S, coast = realm.coast.near(cx, cy, 14), wet = coast || !realm.isLand(cx, cy), water = here.water;
+    const deep = LOOK[4]!.water;
+    if (wet) {
+      const rim = strokes(realm.coast, X, Y, 190, true);
+      g.save();
+      if (coast) {
+        line(rim, '#60461f4a', 40); line(rim, '#efe2b7ad', 22);
+        this.shore ??= outline(realm.coast);
+        const sea = new Path2D(); sea.rect(x0 - 40, y0 - 40, full + 80, full + 80); sea.addPath(this.shore); g.clip(sea, 'evenodd');
+      }
+      g.fillStyle = deep; rect();
+      for (let width = 300; coast && width > 20; width -= 28) line(rim, '#98d7c316', width);
+      this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#10384b' : '#6dbfbc', coast ? 0.3 : 0.4));
+      if (coast) { line(rim, '#b1dacdaa', 34); line(rim, '#fffae88c', 8); }
+      this.ripples(g, X, Y);
+      g.restore();
+      if (coast) this.along(realm.coast, X, Y, 34, (x, y, n) => { if (sample(n, 77, 5) < 0.4) stamp('tideline', x, y + 9, 84, 23, sample(n, 32, 5) > 0.5); });
+    }
+    const dry = strokes(realm.dry, X, Y, 160);
+    line(dry, '#6a4f2a38', 190); line(dry, '#d8c08a66', 168); line(dry, '#a58a5a5c', 104); line(dry, '#7f673f30', 46);
+    if (realm.rivers.near(cx, cy, 12)) {
+      const w = HALF.river * S * 2, river = strokes(realm.rivers, X, Y, 150), lake = realm.rivers.lines.at(-1)!, pond = new Path2D();
+      const banks = (p: Path2D) => { line(p, '#382c1b61', w + 24); line(p, '#ab9777', w + 13); line(p, '#dfd7b3', w + 6); };
+      banks(river); line(river, water, w - 2);
+      const tarn = lake.some((q) => abs(q[0] - cx) < 60 && abs(q[1] - cy) < 60);
+      if (tarn) { lake.forEach((q, n) => (n ? pond.lineTo(q[0] * S, q[1] * S) : pond.moveTo(q[0] * S, q[1] * S))); pond.closePath(); g.fillStyle = water; g.fill(pond); }
+      for (let width = w - 6; width > 10; width -= 9) line(river, '#15384e16', width);
+      this.along(realm.rivers, X, Y, 22, (x, y, n) => { wash(x, y, 52, 38, sample(n, 6, 9) > 0.5 ? '#20617e' : '#a0d1b3', 0.24); });
+      this.ripples(g, X, Y);
+      this.along(realm.rivers, X, Y, 30, (x, y, n, a) => {
+        for (const d of [-1, 1]) {
+          if (sample(n, d, 68) < 0.25) continue;
+          const u = x - sin(a) * d * (w / 2 + sample(n, d, 51) * 10), v = y + cos(a) * d * (w / 2 + sample(n, d, 51) * 10), size = 21 + sample(n, d, 44) * 22;
+          if (realm.verge(u / S, v / S, 2) < 0.5 || realm.isLake(u / S, v / S)) continue;
+          stamp(sample(n, d, 14) > 0.6 ? 'rock-a' : 'rock-b', u, v + 5, size * 0.7, size * 0.42, d < 0);
+          if (sample(n, d, 83) > 0.45 && at(u, v)[0]! < 0.4) stamp(sample(n, d, 84) > 0.5 ? 'reed' : 'fern', u - sin(a) * d * 8, v + cos(a) * d * 8 + 8, size * 0.8, size * 0.74, d < 0);
+        }
+      });
+    } else if (realm.isLake(cx, cy)) { g.fillStyle = water; rect(); this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#15384e' : '#8fd0c0', 0.3)); this.ripples(g, X, Y); }
+
+    // ── 路 ──
+    for (const s of realm.stops) if (abs(s.at[0] - cx) < 12 && abs(s.at[1] - cy) < 12 && realm.isLand(s.at[0], s.at[1])) this.plaza(g, s.at, texture('ground-cobble', '#b9a27c'), wash);
+    const land = realm.roads.near(cx, cy, 9) || realm.trails.near(cx, cy, 9);
+    if (land && !(wet && !coast)) {
+      g.save();
+      // 航線不是路：海面上不畫泥土
+      if (coast && this.shore) g.clip(this.shore);
+      const road = strokes(realm.roads, X, Y, 110), trail = strokes(realm.trails, X, Y, 110), wide = HALF.road * S * 2, thin = HALF.trail * S * 2, soil = texture('ground-dirt', '#c39a6d'), lanes = [[road, wide], [trail, thin]] as const;
+      for (const [p, w] of lanes) { line(p, here.edge + '34', w + 15); line(p, here.edge + '74', w + 5); }
+      for (const [p, w] of lanes) line(p, soil, w);
+      for (const [p, w] of lanes) { line(p, here.road + '58', w); line(p, here.dust + '24', w * 0.58); }
+      this.along(realm.roads, X, Y, 12, (x, y, n, a) => {
+        for (const d of [-1, 1]) {
+          const k = sample(n, d, 83), u = x - sin(a) * d * (wide / 2 + 7 * k), v = y + cos(a) * d * (wide / 2 + 7 * k), l = lookAt(u, v, sample(n, d, 9));
+          if (realm.verge(u / S, v / S, 1) < -0.12) continue;
+          if (k < 0.33 && realm.dryLand(u / S, v / S)) { const w = 9 + sample(n, d, 45) * 16; stamp(l.low[floor(sample(n, d, 551) * l.low.length)]!, u, v + w * 0.33, w, w * 0.73, d === 1); }
+          if (k > 0.72) wash(u, v, 19, 8, l.edge, 0.4);
+          // 車輪壓出的兩道淺溝
+          const q = x - sin(a) * d * 16, r = y + cos(a) * d * 16; wash(q, r, 11, 5, l.edge, 0.17);
+        }
+      });
+      this.grid(X, Y, 11, 8, (x, y, t) => {
+        const v = realm.verge(x / S, y / S, 0.3); if (v > 0.18 || (v < -0.22 && t(3) < 0.86)) return;
+        const r = 0.45 + t(4) * 2.5; g.fillStyle = here.edge + '6d'; g.beginPath(); g.ellipse(x, y, r, 0.64 * r, t(5), 0, PI * 2); g.fill(); g.fillStyle = here.dust + 'aa'; g.fillRect(x - r * 0.6, y - 0.5 * r, r, 1);
+      });
+      g.restore();
+    }
+    for (const b of realm.bridges) if (abs(b.at[0] - cx) < 9 && abs(b.at[1] - cy) < 9) this.bridge(g, b.at[0] * S, b.at[1] * S, b.angle);
+
+    // ── 草與花 ──
+    if (!wet || coast) {
+      const clear = (x: number, y: number, room: number) => { const c = realm.ground(x / S, y / S); return (c === '.' || c === 't') && realm.verge(x / S, y / S, 1) > room && !(coast && realm.coast.near(x / S, y / S, 0.5)); };
+      this.grid(X, Y, 21, 42, (x, y, t) => {
+        const l = lookAt(x, y, t(9)); if (t(3) > 0.62 * l.lush || !clear(x, y, 0.1)) return;
+        const a = t(4) * 8 + 3; g.strokeStyle = t(5) > 0.52 ? l.dust + '91' : l.edge + '63'; g.lineWidth = 0.9; g.beginPath();
+        for (let k = 0; k < 4; k++) { const u = x + k * 2; g.moveTo(u, y); g.quadraticCurveTo(u + k, y - a * 0.6, u + (l === LOOK[2] ? 9 : 0) + k * 2 - 3, y - a * t(6 + k)); }
+        g.stroke();
+      });
+      this.grid(X, Y, 46, 70, (x, y, t) => {
+        const l = lookAt(x, y, t(9)); if (t(3) > 0.11 + this.belt(x, y) * 0.72 * l.lush || !clear(x, y, 0.3)) return;
+        const key = l.low[floor(t(4) * l.low.length)]!, rock = key.startsWith('rock'), w = 10 + t(5) * (rock ? 14 : l === LOOK[2] ? 42 : 32); stamp(key, x, y, w, w * (rock ? 0.6 : 0.85), t(6) > 0.55);
+      });
+    }
+    // 白蝕：地面慢慢退成沒有畫過的紙
+    this.grid(X, Y, 40, 90, (x, y, t) => { const f = realm.fade(x / S, y / S); if (f > 0.02) wash(x, y, 70 + t(3) * 24, 58 + t(4) * 18, '#fdf8e8', min(0.96, f * 0.95)); });
+    return el;
+  }
+
+  /** 沿著附近的折線每隔幾像素走一步；n 是全線的編號，換一塊也不會變 */
+  private along(lines: Lines, X: number, Y: number, gap: number, draw: (x: number, y: number, n: number, angle: number) => void): void {
+    const pad = 80;
+    lines.lines.forEach((line, k) => {
+      let rest = 0, n = 0;
+      for (let i = 1; i < line.length; i++) {
+        const a = line[i - 1]!, b = line[i]!, len = hypot(b[0] - a[0], b[1] - a[1]) * S, far = a[0] * S < X - pad - len || a[0] * S > X + TILE + pad + len || a[1] * S < Y - pad - len || a[1] * S > Y + TILE + pad + len, angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
+        for (; rest < len; rest += gap, n++) if (!far) draw((a[0] + ((b[0] - a[0]) * rest) / len) * S, (a[1] + ((b[1] - a[1]) * rest) / len) * S, n + k * 7919, angle);
+        rest -= len;
+      }
+    });
+  }
+  private ripples(g: Paint, X: number, Y: number): void {
+    this.grid(X, Y, 15, 20, (x, y, t) => {
+      const c = this.realm.ground(x / S, y / S); if (c !== '~' && c !== 'b') return;
+      g.fillStyle = t(3) < 0.4 ? '#183f4e4c' : '#f0fff758'; g.fillRect(x - 6, y, 1 + t(4) * 12, 0.4 + t(5) * 1.1); if (t(6) > 0.9) g.fillRect(x - 2, y + 3, 1 + 8 * t(7), 0.7);
+    });
+  }
+  /** 城鎮前的石板廣場：邊緣一塊塊鬆開，沒入草地 */
+  private plaza(g: Paint, at: Pt, stone: string | CanvasPattern, wash: (x: number, y: number, a: number, b: number, color: string, alpha: number) => void): void {
+    const [x, y] = [at[0] * S, at[1] * S];
+    wash(x, y, 250, 130, '#5c4426', 0.4);
+    g.save(); g.beginPath();
+    for (let i = 0; i <= 60; i++) { const a = (i / 60) * PI * 2, r = 1 + 0.07 * sin(a * 7 + at[0]) + 0.05 * sin(a * 13 + at[1]); g.lineTo(x + cos(a) * 190 * r, y + sin(a) * 84 * r); }
+    g.closePath(); g.fillStyle = stone; g.fill(); g.lineWidth = 5; g.strokeStyle = '#4a37223d'; g.stroke(); g.clip(); wash(x, y - 20, 190, 90, '#ffe9b8', 0.24); g.restore();
+  }
+  private bridge(g: Paint, x: number, y: number, angle: number): void {
+    const long = 2 * (HALF.river * S + 50); let a = angle; while (a > PI / 2) a -= PI; while (a < -PI / 2) a += PI;
+    const img = this.art[abs(a) < 0.25 ? 'stone-bridge' : 'rope-bridge'];
+    g.save(); g.translate(x, y); g.rotate(a);
+    if (abs(a) < 0.62 && img?.naturalWidth) { const h = (long * img.height) / img.width; g.drawImage(img, -long / 2, -h * 0.52, long, h); g.restore(); return; }
+    // 南北向的橋沒有側面可看，直接鋪木板
+    const half = HALF.road * S + 3; g.fillStyle = '#1f150c66'; g.fillRect(-long / 2 + 5, -half + 7, long, half * 2);
+    for (let k = -long / 2; k < long / 2; k += 11) { const n = sample(floor(k), floor(x), 3); g.fillStyle = ['#8d6a42', '#a07a4c', '#7d5c38', '#94703f'][floor(n * 4)]!; g.fillRect(k, -half, 10, half * 2); g.fillStyle = '#ffe7b52e'; g.fillRect(k, -half, 2, half * 2); g.fillStyle = '#3a26142e'; g.fillRect(k + 9, -half, 1.5, half * 2); }
+    for (const d of [-1, 1]) { g.fillStyle = '#5b4227'; g.fillRect(-long / 2 - 3, d * half - 4, long + 6, 8); g.fillStyle = '#c49a62'; g.fillRect(-long / 2 - 3, d * half - 4, long + 6, 2.4); for (let k = -1; k <= 1; k++) { g.fillStyle = '#4a3520'; g.fillRect((k * long) / 2 - 5, d * half - 8, 10, 16); g.fillStyle = '#b48a55'; g.fillRect((k * long) / 2 - 5, d * half - 8, 10, 3); } }
+    g.restore();
+  }
+}

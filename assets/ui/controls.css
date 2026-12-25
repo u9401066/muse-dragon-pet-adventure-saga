@@ -81,7 +81,7 @@
 .phone .title .book .go { padding: 9px 14px; font-size: 17px; }
 .phone .book .quiet { flex-shrink: 0; }
 
-/* 工具列有完整四鍵和序章兩鍵。地區提示含 objective，王國全圖才有地圖鍵。 */
+/* 工具列有完整四鍵和序章兩鍵。王國的提示有 realm，那時第四鍵是地圖。 */
 .tools button { display: flex; align-items: center; justify-content: center; position: relative; gap: 3px; font-weight: 700; }
 .phone .tools button { padding: 4px; min-width: clamp(76px,23vw,94px); }
 .phone .tools b { position: absolute; right: 0; top: -9px; min-width: 20px; padding: 1px 3px; border-radius: 12px; background: #8c2516; color: #fff1cb; border: 1px solid #ffe8ab; font: 700 13px/16px var(--sans); box-shadow: 0 1px 2px #36160899; }
@@ -89,7 +89,7 @@
 .tools button:nth-child(2), .tools button:first-child:nth-last-child(2) { --cell: 33.3333% 0; }
 .tools button:nth-child(3), .tools button:last-child:nth-child(2) { --cell: 66.6667% 0; }
 .tools button:nth-child(4) { --cell: 0 50%; }
-.hud:not(:has(.objective)) ~ .tools button:nth-child(4) { --cell: 33.3333% 50%; }
+.hud:has(.realm) ~ .tools button:nth-child(4) { --cell: 33.3333% 50%; }
 .title h1 { --cell: 0 0; --size: 1.48em; }
 .guide-walk { --cell: 100% 0; --size: 22px; }
 .sheet:not(.bag) > h2:has(+ .tabs) { --cell: 66.6667% 0; }

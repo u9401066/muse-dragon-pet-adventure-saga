@@ -56,7 +56,7 @@ describe('走長路', () => {
 });
 
 describe('存檔', () => {
-  const go = (save: ReturnType<typeof defaultSave>, x: number, max: number, deep: number) => apply(save, { type: 'move', zone: 'road/windcut', at: [x, 0], road: { region: 'windcut', max, depths: [deep, 0, 0, 0, 0, 0, 0, 0, 0, 0] } }, new Date('2026-12-25T04:00:00Z'), content).save;
+  const go = (save: ReturnType<typeof defaultSave>, x: number, max: number, deep: number) => apply(save, { type: 'move', zone: 'road/windcut', at: [x, 0], road: { region: 'windcut', x, max, depths: [deep, 0, 0, 0, 0, 0, 0, 0, 0, 0] } }, new Date('2026-12-25T04:00:00Z'), content).save;
   test('回頭走不會讓走過的路重新起霧', () => {
     const save = go(go(defaultSave(), 5000, 5000, 200), 100, 100, 0);
     expect(save.progress.roads.windcut).toEqual({ x: 100, off: 0, max: 5000, depths: [200, 0, 0, 0, 0, 0, 0, 0, 0, 0] });

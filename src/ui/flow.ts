@@ -33,9 +33,9 @@ export const against = (f: Fight) => (f.heart ? `heart:${f.heart.breath}` : f.cu
 
 export const home = kingdom.center;
 /** 城門外的大道 */
-export const START: [number, number] = [home.at[0], home.at[1] + 38];
+export const START: [number, number] = [home.at[0], home.at[1] + 2.4];
 export const stopOf = (zone: Zone) => zone.home ? home : kingdom.regions.flatMap((r) => r.stops).find((s) => s.name === zone.name)!;
 /** 走進一個地區之後，回到大地圖時站的地方 */
-export const gateOf = (z: Zone): [number, number] => (z.home ? START : [stopOf(z).at[0], stopOf(z).at[1] + 16]);
+export const gateOf = (z: Zone): [number, number] => (z.home ? START : [stopOf(z).at[0], stopOf(z).at[1] + 1.6]);
 
 export const gainText = (g: Gains) => [g.xp && `經驗 +${g.xp}`, g.berries && `星莓 +${g.berries}`, g.coins && `金幣 ${g.coins > 0 ? '+' : ''}${g.coins}`, ...g.items.map((i) => `得到${itemById(i)?.name ?? i}`), g.level && `升到 ${g.level} 級`].filter(Boolean).join('　');

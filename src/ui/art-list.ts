@@ -1726,6 +1726,8 @@ export const LANDMARK: Readonly<Record<string, string>> = {
   'r5-03': landmark7,
   'r5-08': landmark8,
 };
+export const STATION: Readonly<Record<string, string>> = {
+};
 export const AVATARS: Readonly<Record<string, string>> = {
   'ada': avatars0,
   'anno': avatars1,
