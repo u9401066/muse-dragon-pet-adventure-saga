@@ -28,6 +28,8 @@ export type GameAction =
   | { type: 'survey'; place: string }
   | { type: 'story'; chapter: string; beat: number; at: string | null }
   | { type: 'flag'; flag: string }
+  /** 跟著哪一條支線走；null 回到主線 */
+  | { type: 'track'; quest: string | null }
   | { type: 'ending'; chapter: string; ending: string }
   | { type: 'move'; zone: string; at: [number, number]; walked?: [number, number][] }
   /** item 省略時餵星莓 */
@@ -204,6 +206,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       progress.story[action.chapter] = { beat: action.beat, at: action.at, ending: progress.story[action.chapter]?.ending ?? null };
       break;
     case 'flag': add(progress.flags, action.flag); break;
+    case 'track': progress.tracked = action.quest; break;
     case 'ending': {
       const reward = content.ending(action.chapter, action.ending);
       if (!reward) return refuse('unknown');

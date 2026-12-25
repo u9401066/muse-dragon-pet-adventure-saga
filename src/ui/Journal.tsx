@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import type { Reading as Text } from '../content/schema.ts';
 import { finished, shelf } from '../engine/library.ts';
-import { beatOf, evidenceOf, stateOf } from '../engine/quest.ts';
+import { beatOf, closedTo, evidenceOf, stateOf, trackedOf } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
 import { chapterTitle, heardIn, journey, lookup, quests, readings, scriptOf, scripts, zoneById } from './content.ts';
 import { Companions, Guide } from './Guide.tsx';
@@ -15,7 +15,7 @@ const GENRE: Record<Text['genre'], string> = { tale: '傳說', letter: '書信',
 const TABS = [['road', '旅途'], ['found', '拾來的文字'], ['proof', '證物'], ['missed', '寫錯的題'], ['party', '旅伴'], ['record', '存檔'], ['help', '怎麼玩']] as const;
 
 export type JournalTab = (typeof TABS)[number][0];
-export function Journal({ save, first = 'road', keep, onAnswer, onDictate, onClose }: { save: SaveData; first?: JournalTab | undefined; keep: Keeping; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onClose: () => void }) {
+export function Journal({ save, first = 'road', keep, onTrack, onAnswer, onDictate, onClose }: { onTrack: (quest: string | null) => void; save: SaveData; first?: JournalTab | undefined; keep: Keeping; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onClose: () => void }) {
   const [tab, setTab] = useState<JournalTab>(first);
   const [proof, setProof] = useState<ReturnType<typeof evidenceOf>[number] | null>(null);
   const [open, setOpen] = useState<Text | null>(null);
@@ -29,7 +29,7 @@ export function Journal({ save, first = 'road', keep, onAnswer, onDictate, onClo
   const proofs = tab === 'proof' ? evidenceOf(scripts, progress) : [];
   const known = quests.filter((x) => x.thread !== 'main').map((x) => ({ x, state: stateOf(x, progress) })), taken = known.filter((k) => k.state === 'taken'), closed = known.filter((k) => k.state === 'done');
   const people = closed.flatMap(({ x }) => (x.remembers ? [x.remembers] : []));
-  const chapters = journey(save.player.grade).map((z) => { const s = progress.story[z.story], end = s?.ending; return { z, end, title: chapterTitle(z.story), now: z.beats[s?.beat ?? 0]?.objective, begun: !!s && (s.beat > 0 || !!s.at) }; });
+  const chapters = journey(save.player.grade).map((z) => { const s = progress.story[z.story], end = s?.ending; return { z, end, title: chapterTitle(z.story), now: z.beats[s?.beat ?? 0]?.objective, begun: !!s && (s.beat > 0 || !!s.at) }; }), following = trackedOf(quests, progress)?.questId;
   /** 主線第二幕以後 */
   const acts = quests.filter((x) => x.thread === 'main').sort((a, b) => a.act! - b.act!).map((x) => ({ x, state: stateOf(x, progress) })), ACT = ['', '', '第二幕', '第三幕', '第四幕', '第五幕', '第六幕'];
   const listen = (id: string) => heardIn(scriptOf(id)).some((h) => voice.canSay(h.key)) && <button type="button" className="quiet small" onClick={() => onDictate(id)}>和希爾薇練聽寫</button>;
@@ -46,10 +46,12 @@ export function Journal({ save, first = 'road', keep, onAnswer, onDictate, onClo
       </div>
       <div className="scroll">
         {tab === 'road' ? <>
-          {chapters.filter((c) => !c.end).map((c) => <article key={c.z.id}><p><b>{c.title}</b>　{c.z.name}</p><p className="soft">{c.begun ? c.now : `還沒去過${c.z.name}`}</p></article>)}
+          {chapters.filter((c) => !c.end).map((c) => <article key={c.z.id}><p><b>{c.title}</b>　{c.z.name}</p><p className="soft">{closedTo(c.z, progress) ? '雪還沒化，春天才走得到' : c.begun ? c.now : `還沒去過${c.z.name}`}</p></article>)}
           {acts.filter((a) => a.state === 'open' || a.state === 'taken').map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{ACT[x.act!]}</p><p>{x.note}</p><p className="soft">{beatOf(x, progress)?.objective}</p></article>)}
+          {following && <button type="button" className="quiet small" onClick={() => onTrack(null)}>先走主線</button>}
           {taken.length > 0 && <h3>答應過的事</h3>}
-          {taken.map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{x.giver}</p><p>{x.note}</p><p className="soft">接下來：{beatOf(x, progress)?.objective}</p></article>)}
+          {taken.map(({ x }) => <article key={x.questId}><p><b>{x.title}</b>　{zoneById(x.zone).name}，{x.giver}</p><p>{x.note}</p><p className="soft">接下來：{beatOf(x, progress)?.objective}</p>
+            {following === x.questId ? <p className="soft">現在就跟著這件事走</p> : <button type="button" className="quiet small" onClick={() => onTrack(x.questId)}>先做這件事</button>}</article>)}
           {people.length > 0 && <h3>想起來的人</h3>}
           {people.map((p) => <article key={p.name}><p><b>{p.name}</b></p><p>{p.note}</p></article>)}
           {(closed.length > 0 || chapters.some((c) => c.end)) && <h3>寫回書裡的事</h3>}

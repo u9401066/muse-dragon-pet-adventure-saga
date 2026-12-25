@@ -381,7 +381,7 @@ export class ZoneScene extends Phaser.Scene {
   }
 
   guideTo(id: string): void {
-    if (!this.ready || this.busy || hold.on || !this.pins.some(p => p.id === id && p.kind === 'main' && !p.shy)) return;
+    if (!this.ready || this.busy || hold.on || !this.pins.some(p => p.id === id && p.kind !== 'open' && !p.shy)) return;
     const object = this.map.objects.find(o => o.id === id);
     const room = this.d.zone.rooms?.find(r => r.objects.some(o => o.id === id));
     // 跨房間一次只到門口，進出後依眼前的地圖重新計算。

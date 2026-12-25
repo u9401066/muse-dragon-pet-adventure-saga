@@ -45,6 +45,24 @@ export function onOffer(quests: readonly Quest[], p: Progress): Quest[] {
 export const actOf = (quests: readonly Quest[], zone: string, p: Progress): Quest | undefined =>
   quests.filter((q) => q.thread === 'main' && q.zone === zone && ['open', 'taken'].includes(stateOf(q, p))).sort((a, b) => a.act! - b.act!)[0];
 
+/** 路口還封著：故事沒寫完，而且這本存檔沒有走進去過 */
+export const closedTo = (z: Zone, p: Progress): boolean => !!z.closed && !p.story[z.story];
+/** 這個地方還有主線沒走完 */
+export const unfinished = (z: Zone, quests: readonly Quest[], p: Progress): boolean => !p.story[z.story]?.ending || !!actOf(quests, z.id, p);
+/** 正在跟著走的支線：接下後自動跟著，做完或改走主線就放開 */
+export const trackedOf = (quests: readonly Quest[], p: Progress & Pick<SaveData['progress'], 'tracked'>): Quest | undefined => quests.find((q) => q.questId === p.tracked && stateOf(q, p) === 'taken');
+/** 接下來的主線在哪裡；route 依建議順序排好。太難的、還封著的不算 */
+export const nextStop = (route: readonly Zone[], quests: readonly Quest[], p: Progress, grade: number): Zone | undefined => {
+  // 序章是後來才加的：已經上路的舊存檔不必回頭補
+  const home = route.find((z) => z.home), begun = Object.keys(p.story).some((id) => id !== home?.story);
+  return route.find((z) => z.grade <= grade && !closedTo(z, p) && !(z.home && begun) && unfinished(z, quests, p));
+};
+/** 自己程度的主線，目前寫好的都走完了 */
+export const partDone = (route: readonly Zone[], quests: readonly Quest[], p: Progress, grade: number): boolean => {
+  const own = route.filter((z) => !z.home && !z.closed && z.grade === (grade >= 5 ? 5 : 3));
+  return own.length > 0 && own.every((z) => !unfinished(z, quests, p));
+};
+
 /** 碰到這個物件時該說的事：主線最優先，再來是已接下的支線 */
 export function questAt(quests: readonly Quest[], zone: string, object: string, p: Progress): Quest | undefined {
   const here = quests.filter((q) => q.zone === zone && beatOf(q, p)?.object === object), main = here.find((q) => q.thread === 'main' && ['open', 'taken'].includes(stateOf(q, p)));

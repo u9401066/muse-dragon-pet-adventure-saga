@@ -442,6 +442,8 @@ export const zoneSchema = z
     epigraph: z.string().min(1).max(30).optional(),
     /** 一字一格：# 山壁 T 樹 ~ 水 H 建築（皆不可走） . 草地 = 路 : 石板 B 橋；W _ D 只用在室內 */
     rows: z.array(z.string().regex(/^[#T~H.=:BW_D]+$/)).min(1),
+    /** 故事還沒寫完、暫時走不進去的地方：路口木牌上的字。已經走過的存檔不受影響 */
+    closed: z.string().min(1).max(60).optional(),
     /** 戶外的地面；不寫就是草地 */
     ground: z.literal('snow').optional(),
     /** ~ 畫成什麼；不寫就是長著蘆葦與睡蓮的河。sea 海水，mist 崖外的雲霧 */

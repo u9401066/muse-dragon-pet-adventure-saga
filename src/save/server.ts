@@ -22,6 +22,7 @@ const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('survey'), place: text }),
   z.object({ type: z.literal('story'), chapter: text, beat: z.number().int().min(0).max(99), at: text.nullable() }),
   z.object({ type: z.literal('flag'), flag: text }),
+  z.object({ type: z.literal('track'), quest: text.nullable() }),
   z.object({ type: z.literal('ending'), chapter: text, ending: text }),
   z.object({ type: z.literal('move'), zone: text, at: point, walked: z.array(point).max(4000).optional() }),
   z.object({ type: z.literal('found'), room: z.enum(ROOMS as [RoomSlug, ...RoomSlug[]]) }),

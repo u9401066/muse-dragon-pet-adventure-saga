@@ -145,6 +145,8 @@ export interface SaveData {
     losses: Record<string, { times: number; kept: number }>;
     /** 營火邊得到的餘燼：下一場開場帶 2 顆星 */
     ember: boolean;
+    /** 正在跟著走的支線；null 是主線 */
+    tracked: string | null;
     /** 每種氣息最近一次在喚名戰派上用場的日期 */
     /** 心石試煉 */
     trials: Partial<Record<Breath, Trial>>;
@@ -223,6 +225,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
       losses: {},
       trials: {},
       ember: false,
+      tracked: null,
       breathed: {},
     },
     inventory: [{ item: 'star-berry', count: 3 }],
