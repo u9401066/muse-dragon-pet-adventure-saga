@@ -57,6 +57,18 @@
       "speaker": "thomas",
       "text": "沒有人拜託我。可是有一天我睡過頭，沒有來描，整個上午心裡都很慌，好像忘了一件對不起別人的事。",
       "en": "Nobody. But one day I got up late. All morning, my heart felt heavy.",
+      "next": "n03c"
+    },
+    "n03c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我知道了！一定是再過一百二十天就要過節，你們在數日子，看還要等多久！",
+      "next": "n03d"
+    },
+    "n03d": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "如果是在數日子，昨天寫一百二十，今天就應該改成一百一十九。可是老師傅每天描的，都是同一個數字。",
       "next": "n04"
     },
     "n04": {
@@ -207,6 +219,18 @@
       "expr": "gentle",
       "text": "三遍……對，我想起來了。這封信是我寫的。那天晚上，我坐在那張凳子上算了三遍，算到兩根蠟燭都燒完了。",
       "en": "Three times. Yes, I counted three times. I sat on that chair all night.",
+      "next": "n07p"
+    },
+    "n07p": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你算出來的，跟牆上寫的不一樣。那就是葛蘭大人算錯了嘛！",
+      "next": "n07q"
+    },
+    "n07q": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "先不要急著怪他。你再想想信上寫的，葛蘭大人在牆上寫字的那天，北邊的人逃來了沒有？",
       "next": "n07a"
     },
     "n07a": {
@@ -263,7 +287,7 @@
     "n07f": {
       "type": "line",
       "speaker": "thomas",
-      "text": "不可能呀。那頭石牛在這裡推磨，推得比我爺爺的年紀還久。牠只會乖乖繞圈，從來不撞門的。",
+      "text": "不可能啊！我爺爺還沒出生，那頭石牛就在這裡推磨了。牠一向都是乖乖繞圈，從來沒有撞過門。",
       "en": "No, no. That stone ox is very old. It never hits the door.",
       "next": "n08"
     },
@@ -277,7 +301,7 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "gentle",
-      "text": "真的是牠！騎士大人，請別傷了牠。牠替鎮上推了一輩子的磨，不是故意要撞人的。",
+      "text": "真的是牠！騎士大人，請不要傷到牠。牠替鎮上推了一輩子的磨，不是故意要撞人的。",
       "en": "It is our ox. It worked for us all its life. Please do not hurt it.",
       "listen": "hurt",
       "next": "n09"
@@ -286,7 +310,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "您放心，我不會傷牠。補頁人，牠不是在生氣，牠是忘了自己的名字，心裡害怕。牠肩膀上還剩半個名字，你把它念出來，牠就會想起來。我用盾牌擋在你前面。",
+      "text": "您放心，我不會傷害牠。補頁人，牠不是在生氣，牠是忘了自己的名字，心裡害怕。牠肩膀上還剩半個名字，你把它念出來，牠就會想起來。我用盾牌擋在你前面。",
       "en": "I promise. It is afraid. Half of its name is still there. You read. I will stand by you.",
       "listen": "afraid",
       "next": "b01"
@@ -427,7 +451,7 @@
     "n12e": {
       "type": "line",
       "speaker": "thomas",
-      "text": "我還有一件事想拜託你們。以後要是見到葛蘭大人，請替我問一聲，我寄給他的第一封信，他到底收到了沒有？",
+      "text": "我還有一件事想拜託你們。以後如果見到葛蘭大人，請幫我問一聲，我寄給他的第一封信，他到底有沒有收到？",
       "en": "Please ask Lord Glenn for me. Did he get my first letter?",
       "next": "n12f"
     },
@@ -458,7 +482,7 @@
     "n13a": {
       "type": "line",
       "speaker": "dragon",
-      "text": "他以前算了三遍，今天是第四遍，每一遍都是七十六。這下子，再也不用懷疑啦！",
+      "text": "他以前算了三遍，今天是第四遍，每一遍都是七十六。這樣就不用再懷疑自己了！",
       "en": "He counted three times before. Now it is four. It is always seventy-six!",
       "next": "n13b"
     },

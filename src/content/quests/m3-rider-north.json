@@ -133,7 +133,7 @@
       "object": "rose",
       "talk": [
         "波頓現在晚上都去找湯瑪下棋。兩個人都說自己睡得很好，天亮了還在下。",
-        "要往南走的話，圍巾帶著。海邊的風，跟我爸爸一樣硬。"
+        "要往南走的話，記得帶圍巾。海邊的風，跟我爸爸的脾氣一樣硬。"
       ]
     }
   ],
@@ -184,7 +184,7 @@
     "a05": {
       "type": "line",
       "speaker": "dragon",
-      "text": "七張紙看起來都一樣，都只有「葛蘭大人」。你怎麼寫了七次一樣的呀？",
+      "text": "七張紙看起來都一樣，都只有「葛蘭大人」。同樣的字，你怎麼寫了七次？",
       "en": "All seven are the same.",
       "next": "a06"
     },
@@ -198,7 +198,7 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "surprised",
-      "text": "你看得見刮掉的字？那……請別念出來，我會不好意思。你自己看，看完放回去就好。",
+      "text": "你看得見刮掉的字？那……請不要念出來，我會不好意思。你自己看，看完放回去就好。",
       "en": "You can see them? Then please do not read them out loud. Read them by yourself. Then put them back.",
       "next": "p01"
     },
@@ -371,8 +371,35 @@
     },
     "b03f": {
       "type": "narration",
-      "text": "波頓替莉芙寫下村子的名字。他寫得很快，好像早就背熟了。接著，大家說起湯瑪的第一封信。信到底送到了沒有？每個人都搶著說自己的猜想。",
+      "text": "波頓替莉芙寫下村子的名字，連怎麼走都寫上去了。他沒有翻簿子，也沒有停下來想，寫得很快，好像早就背熟了。",
       "en": "Boton writes the name of the village. He writes it very fast. He knows it well. Then they talk about Thomas's letter. Everyone talks at the same time!",
+      "next": "b03g"
+    },
+    "b03g": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你不用查，也不用問人，就寫得出來耶！那個村子，你是不是常常去？",
+      "en": "You did not look it up! Do you go to that village a lot?",
+      "next": "b03h"
+    },
+    "b03h": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "咳。一次也沒有去過。那年春天，他們要回家的時候，留下一張紙，上面寫著怎麼走。我看過幾次……就記住了。",
+      "en": "Ahem. I never went there. They left a note when they went home. It told us the way. I read it a few times.",
+      "next": "b03i"
+    },
+    "b03i": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "才看過幾次，就可以記十六年喔？我昨天認的字，今天就忘了。",
+      "en": "You read it a few times, and you still know it? Sixteen years is a long time!",
+      "next": "b03k"
+    },
+    "b03k": {
+      "type": "narration",
+      "text": "波頓沒有回答，右手又插進口袋裡。旁邊的人已經說起湯瑪的第一封信了。信到底送到了沒有？每個人都搶著說自己的猜想。",
+      "en": "He does not answer. His hand goes back into his pocket. Now everyone talks about the first letter. Did it get there?",
       "next": "b04"
     },
     "b04": {
@@ -385,7 +412,7 @@
     "b05": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "我看哪，是那個信使走錯路，一路走到海邊去了。",
+      "text": "我看啊，是那個信使走錯路，一路走到海邊去了。",
       "en": "I think that rider went the wrong way. He went to the sea!",
       "next": "b06"
     },
@@ -401,7 +428,7 @@
       "type": "line",
       "speaker": "rose",
       "expr": "gentle",
-      "text": "湯瑪，信丟了就丟了，不是誰的錯。你寫一封新的，別再提舊的那封，心裡也比較輕鬆，好不好？",
+      "text": "湯瑪，信丟了就丟了，不是誰的錯。你寫一封新的，不要再提舊的那一封，心裡也比較輕鬆，好不好？",
       "en": "It is lost. So it is nobody's fault. Thomas, write a new one. Do not talk about the old one, OK?",
       "next": "b08"
     },
@@ -435,7 +462,7 @@
     "b12": {
       "type": "line",
       "speaker": "thomas",
-      "text": "回條？我從來沒聽說過。沒有人拿給我呀。",
+      "text": "回條？我從來沒聽說過。沒有人拿給我啊。",
       "en": "A note? No. Nothing.",
       "next": "b13"
     },
@@ -490,7 +517,7 @@
     "c03": {
       "type": "line",
       "speaker": "messenger",
-      "text": "等一下，大家先別動。你們看，牠用翅膀替信袋擋風，怕信被吹走。我每天也是這樣做的。牠跟我一樣，是送信的！",
+      "text": "等一下，大家先不要動。你們看，牠用翅膀替信袋擋風，怕信被吹走。我每天也是這樣做的。牠跟我一樣，是送信的！",
       "en": "Wait. Look at it. It keeps the wind away from the letters. Then it stops people. It brings letters, just like me.",
       "next": "c04"
     },
@@ -594,7 +621,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "那張回條就在牠的左爪裡，大家都別去搶，會嚇到牠。補頁人，牠忘了自己的名字，請你念給牠聽。我用盾牌擋在你前面。",
+      "text": "那張回條就在牠的左爪裡，大家都不要去搶，會嚇到牠。補頁人，牠忘了自己的名字，請你念給牠聽。我用盾牌擋在你前面。",
       "en": "Do not touch its left foot. It forgot its name. Read it out loud. I will stand by you.",
       "next": "c08"
     },
@@ -701,7 +728,7 @@
     "t01": {
       "type": "tale",
       "title": "先別給他",
-      "text": "「那年十二月，雪剛剛封了路。有一天夜裡，有人敲我的窗子。\n\n我打開一看，是一隻紙做的飛龍，翅膀上全是雪。牠問我，寄信的守倉人住哪裡。\n\n我就著燈光，看了牠爪子裡的紙。上面寫著，石磨鎮來信一封，已收。還寫著，不可以請別人轉交，一定要他親手接過去。那一行我看見了，卻裝作沒看見。\n\n我把紙翻過來，背面什麼也沒有寫。湯瑪寫了那麼長的一封信，人家只回他『已收』兩個字。\n\n我往外看。糧倉的小窗還亮著，湯瑪又在算麥子了。我想，他天天等葛蘭大人回信來幫忙，要是看見這張紙，一定很失望，今天晚上怎麼睡得著？\n\n我就跟飛龍說，先別給他。等過幾天，真正的回信來了，再一起給他。\n\n過了幾天，沒有回信。\n\n雪融了，也沒有回信。\n\n後來，湯瑪天天去描牆上的字。有一天我走到他背後，想告訴他，話都到嘴邊了。他回過頭，對我笑了一下，我就不敢說了。我說，咳，天氣不錯。\n\n第二年，更難開口。第三年，比第二年還難。\n\n飛龍每天早上停在我的窗臺上，看著我，等我說『可以給了』。後來，牠翅膀上的字一個一個掉了，連牠自己也忘了在等什麼。\n\n我沒有忘。我天天都想說，可是一開口，又只會說天氣不錯。」",
+      "text": "「那年十二月，雪剛剛封了路。有一天夜裡，有人敲我的窗子。\n\n我打開一看，是一隻紙做的飛龍，翅膀上全是雪。牠問我，寄信的守倉人住哪裡。\n\n我拿燈去照，看了牠爪子裡的紙。上面寫著，石磨鎮來信一封，已收。還寫著，不可以請別人轉交，一定要他親手接過去。那一行我看見了，卻裝作沒看見。\n\n我把紙翻過來，背面什麼也沒有寫。湯瑪寫了那麼長的一封信，人家只回他『已收』兩個字。\n\n我往外看。糧倉的小窗還亮著，湯瑪又在算麥子了。我想，他天天等葛蘭大人回信來幫忙，要是看見這張紙，一定很失望，今天晚上怎麼睡得著？\n\n我就跟飛龍說，先別給他。等過幾天，真正的回信來了，再一起給他。\n\n過了幾天，沒有回信。\n\n雪融了，也沒有回信。\n\n後來，湯瑪天天去描牆上的字。有一天我走到他背後，想告訴他，話都到嘴邊了。他回過頭，對我笑了一下，我就不敢說了。我說，咳，天氣不錯。\n\n第二年，更難開口。第三年，比第二年還難。\n\n飛龍每天早上停在我的窗臺上，看著我，等我說『可以給了』。後來，牠翅膀上的字一個一個掉了，連牠自己也忘了在等什麼。\n\n我沒有忘。我天天都想說，可是一開口，又只會說天氣不錯。」",
       "glossary": [
         {
           "word": "封了路",
@@ -742,7 +769,7 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "gentle",
-      "text": "我也睡不好。我們兩家離得這麼近，早知道就一起不睡，還可以下盤棋！",
+      "text": "我也睡不好。我們兩家離得這麼近，早知道就一起不睡，還可以下棋！",
       "en": "Me neither! You live so near me. We could stay up and play a game together!",
       "next": "d09"
     },
@@ -1107,7 +1134,7 @@
     "f06": {
       "type": "line",
       "speaker": "ruben",
-      "text": "咳。別看我，這一次我是真的不知道。",
+      "text": "咳。不要看我，這一次我是真的不知道。",
       "en": "Ahem. This time, I really do not know.",
       "next": "f07"
     },
@@ -1127,7 +1154,7 @@
     "f09": {
       "type": "line",
       "speaker": "boy",
-      "text": "那當然啊，河就在橋底下呀。",
+      "text": "那當然啊，河就在橋底下。",
       "en": "But the river is under the bridge!",
       "next": "f10"
     },
@@ -1217,6 +1244,12 @@
       "type": "ending",
       "endingId": "question-north",
       "title": "往北的問題",
+      "thought": {
+        "saw": "湯瑪十六年前寄出第一封信，到現在還沒有人回他。",
+        "guessed": "大家都猜信在路上丟了，也許掉進雪裡，也許被羊吃掉。",
+        "but": "可是飛龍的爪子裡抓著一張回條，上面寫著「已收」。",
+        "so": "原來信早就送到了，是波頓怕他難過，才叫飛龍先別給他。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -1232,6 +1265,12 @@
       "type": "ending",
       "endingId": "empty-stool",
       "title": "留一張凳子",
+      "thought": {
+        "saw": "羊皮飛龍搶走信袋，爪子裡抓著一張紙，誰碰就咬誰。",
+        "guessed": "牠好壞，一定是要來偷大家的信。",
+        "but": "可是牠張開翅膀替信袋擋風，一封信也沒有弄皺。",
+        "so": "原來牠也是信使，那張紙是回條，牠守了十六年還沒交出去。"
+      },
       "rewards": [
         {
           "kind": "coins",
