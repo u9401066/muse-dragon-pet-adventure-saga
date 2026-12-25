@@ -644,47 +644,59 @@ import scene182 from '../../assets/scenes/q3-duck-strike--t01.webp';
 import scene183 from '../../assets/scenes/q3-first-errand--t01.webp';
 import scene184 from '../../assets/scenes/q3-fourth-passage--a03.webp';
 import scene185 from '../../assets/scenes/q3-gray-horse-deal--a02.webp';
-import scene186 from '../../assets/scenes/q3-hat-bandits--c01.webp';
-import scene187 from '../../assets/scenes/q3-hide-the-boot--b04.webp';
-import scene188 from '../../assets/scenes/q3-honey-at-bottom--t01.webp';
-import scene189 from '../../assets/scenes/q3-imp-keeper--t01.webp';
-import scene190 from '../../assets/scenes/q3-ink-trap--c02.webp';
-import scene191 from '../../assets/scenes/q3-ink-trap--t01.webp';
-import scene192 from '../../assets/scenes/q3-left-boot-guest--c07.webp';
-import scene193 from '../../assets/scenes/q3-left-boot-guest--t01.webp';
-import scene194 from '../../assets/scenes/q3-mill-scale--d03.webp';
-import scene195 from '../../assets/scenes/q3-mill-scale--t01.webp';
-import scene196 from '../../assets/scenes/q3-misplaced-letter--b01.webp';
-import scene197 from '../../assets/scenes/q3-misplaced-letter--d06.webp';
-import scene198 from '../../assets/scenes/q3-misplaced-letter--d11.webp';
-import scene199 from '../../assets/scenes/q3-no-marks--t01.webp';
-import scene200 from '../../assets/scenes/q3-one-satchel--t01.webp';
-import scene201 from '../../assets/scenes/q3-pillow-trade--t01.webp';
-import scene202 from '../../assets/scenes/q3-roof-whistle--t01.webp';
-import scene203 from '../../assets/scenes/q3-salt-and-sand--t01.webp';
-import scene204 from '../../assets/scenes/q3-sea-on-which-side--c08.webp';
-import scene205 from '../../assets/scenes/q3-straw-toll--t01.webp';
-import scene206 from '../../assets/scenes/q3-tall-tales--t01.webp';
-import scene207 from '../../assets/scenes/q3-thirteenth-room--t01.webp';
-import scene208 from '../../assets/scenes/q3-three-lines--d06.webp';
-import scene209 from '../../assets/scenes/q3-three-lines--t01.webp';
-import scene210 from '../../assets/scenes/q3-twelve-keys--t01.webp';
-import scene211 from '../../assets/scenes/q3-unsold-boat--c06.webp';
-import scene212 from '../../assets/scenes/q3-unsold-boat--c08.webp';
-import scene213 from '../../assets/scenes/q5-brothers-wall--j01.webp';
-import scene214 from '../../assets/scenes/q5-brothers-wall--j04.webp';
-import scene215 from '../../assets/scenes/q5-endless-list--b08.webp';
-import scene216 from '../../assets/scenes/q5-endless-list--b10.webp';
-import scene217 from '../../assets/scenes/q5-endless-list--m01.webp';
-import scene218 from '../../assets/scenes/q5-kole-went-east--e05.webp';
-import scene219 from '../../assets/scenes/q5-kole-went-east--t01.webp';
-import scene220 from '../../assets/scenes/q5-miras-lamp--h01.webp';
-import scene221 from '../../assets/scenes/q5-miras-lamp--t01.webp';
-import scene222 from '../../assets/scenes/q5-returned-poem--f02.webp';
-import scene223 from '../../assets/scenes/q5-returned-poem--g02.webp';
-import scene224 from '../../assets/scenes/q5-returned-poem--h01.webp';
-import scene225 from '../../assets/scenes/q5-returned-poem--w03.webp';
-import scene226 from '../../assets/scenes/q5-steady-shepherd--k09.webp';
+import scene186 from '../../assets/scenes/q3-gray-horse-deal--b05.webp';
+import scene187 from '../../assets/scenes/q3-gray-horse-deal--c14.webp';
+import scene188 from '../../assets/scenes/q3-hat-bandits--a01.webp';
+import scene189 from '../../assets/scenes/q3-hat-bandits--b04.webp';
+import scene190 from '../../assets/scenes/q3-hat-bandits--c01.webp';
+import scene191 from '../../assets/scenes/q3-hide-the-boot--b04.webp';
+import scene192 from '../../assets/scenes/q3-hide-the-boot--c10.webp';
+import scene193 from '../../assets/scenes/q3-honey-at-bottom--t01.webp';
+import scene194 from '../../assets/scenes/q3-imp-keeper--t01.webp';
+import scene195 from '../../assets/scenes/q3-ink-trap--c02.webp';
+import scene196 from '../../assets/scenes/q3-ink-trap--t01.webp';
+import scene197 from '../../assets/scenes/q3-left-boot-guest--c07.webp';
+import scene198 from '../../assets/scenes/q3-left-boot-guest--c12.webp';
+import scene199 from '../../assets/scenes/q3-left-boot-guest--t01.webp';
+import scene200 from '../../assets/scenes/q3-mill-scale--d03.webp';
+import scene201 from '../../assets/scenes/q3-mill-scale--t01.webp';
+import scene202 from '../../assets/scenes/q3-misplaced-letter--b01.webp';
+import scene203 from '../../assets/scenes/q3-misplaced-letter--d06.webp';
+import scene204 from '../../assets/scenes/q3-misplaced-letter--d11.webp';
+import scene205 from '../../assets/scenes/q3-no-marks--t01.webp';
+import scene206 from '../../assets/scenes/q3-one-satchel--t01.webp';
+import scene207 from '../../assets/scenes/q3-pillow-trade--t01.webp';
+import scene208 from '../../assets/scenes/q3-roof-whistle--t01.webp';
+import scene209 from '../../assets/scenes/q3-salt-and-sand--t01.webp';
+import scene210 from '../../assets/scenes/q3-sea-on-which-side--c08.webp';
+import scene211 from '../../assets/scenes/q3-straw-toll--d05.webp';
+import scene212 from '../../assets/scenes/q3-straw-toll--d12.webp';
+import scene213 from '../../assets/scenes/q3-straw-toll--t01.webp';
+import scene214 from '../../assets/scenes/q3-tall-tales--b05.webp';
+import scene215 from '../../assets/scenes/q3-tall-tales--e07.webp';
+import scene216 from '../../assets/scenes/q3-tall-tales--h06.webp';
+import scene217 from '../../assets/scenes/q3-tall-tales--t01.webp';
+import scene218 from '../../assets/scenes/q3-tall-tales--t02.webp';
+import scene219 from '../../assets/scenes/q3-thirteenth-room--t01.webp';
+import scene220 from '../../assets/scenes/q3-three-lines--d06.webp';
+import scene221 from '../../assets/scenes/q3-three-lines--t01.webp';
+import scene222 from '../../assets/scenes/q3-twelve-keys--t01.webp';
+import scene223 from '../../assets/scenes/q3-unsold-boat--c06.webp';
+import scene224 from '../../assets/scenes/q3-unsold-boat--c08.webp';
+import scene225 from '../../assets/scenes/q5-brothers-wall--j01.webp';
+import scene226 from '../../assets/scenes/q5-brothers-wall--j04.webp';
+import scene227 from '../../assets/scenes/q5-endless-list--b08.webp';
+import scene228 from '../../assets/scenes/q5-endless-list--b10.webp';
+import scene229 from '../../assets/scenes/q5-endless-list--m01.webp';
+import scene230 from '../../assets/scenes/q5-kole-went-east--e05.webp';
+import scene231 from '../../assets/scenes/q5-kole-went-east--t01.webp';
+import scene232 from '../../assets/scenes/q5-miras-lamp--h01.webp';
+import scene233 from '../../assets/scenes/q5-miras-lamp--t01.webp';
+import scene234 from '../../assets/scenes/q5-returned-poem--f02.webp';
+import scene235 from '../../assets/scenes/q5-returned-poem--g02.webp';
+import scene236 from '../../assets/scenes/q5-returned-poem--h01.webp';
+import scene237 from '../../assets/scenes/q5-returned-poem--w03.webp';
+import scene238 from '../../assets/scenes/q5-steady-shepherd--k09.webp';
 import npc0 from '../../assets/map/npc-aaron-back.webp';
 import npc1 from '../../assets/map/npc-aaron-side.webp';
 import npc2 from '../../assets/map/npc-aaron.webp';
@@ -1824,47 +1836,59 @@ export const SCENE: Readonly<Record<string, string>> = {
   'q3-first-errand--t01': scene183,
   'q3-fourth-passage--a03': scene184,
   'q3-gray-horse-deal--a02': scene185,
-  'q3-hat-bandits--c01': scene186,
-  'q3-hide-the-boot--b04': scene187,
-  'q3-honey-at-bottom--t01': scene188,
-  'q3-imp-keeper--t01': scene189,
-  'q3-ink-trap--c02': scene190,
-  'q3-ink-trap--t01': scene191,
-  'q3-left-boot-guest--c07': scene192,
-  'q3-left-boot-guest--t01': scene193,
-  'q3-mill-scale--d03': scene194,
-  'q3-mill-scale--t01': scene195,
-  'q3-misplaced-letter--b01': scene196,
-  'q3-misplaced-letter--d06': scene197,
-  'q3-misplaced-letter--d11': scene198,
-  'q3-no-marks--t01': scene199,
-  'q3-one-satchel--t01': scene200,
-  'q3-pillow-trade--t01': scene201,
-  'q3-roof-whistle--t01': scene202,
-  'q3-salt-and-sand--t01': scene203,
-  'q3-sea-on-which-side--c08': scene204,
-  'q3-straw-toll--t01': scene205,
-  'q3-tall-tales--t01': scene206,
-  'q3-thirteenth-room--t01': scene207,
-  'q3-three-lines--d06': scene208,
-  'q3-three-lines--t01': scene209,
-  'q3-twelve-keys--t01': scene210,
-  'q3-unsold-boat--c06': scene211,
-  'q3-unsold-boat--c08': scene212,
-  'q5-brothers-wall--j01': scene213,
-  'q5-brothers-wall--j04': scene214,
-  'q5-endless-list--b08': scene215,
-  'q5-endless-list--b10': scene216,
-  'q5-endless-list--m01': scene217,
-  'q5-kole-went-east--e05': scene218,
-  'q5-kole-went-east--t01': scene219,
-  'q5-miras-lamp--h01': scene220,
-  'q5-miras-lamp--t01': scene221,
-  'q5-returned-poem--f02': scene222,
-  'q5-returned-poem--g02': scene223,
-  'q5-returned-poem--h01': scene224,
-  'q5-returned-poem--w03': scene225,
-  'q5-steady-shepherd--k09': scene226,
+  'q3-gray-horse-deal--b05': scene186,
+  'q3-gray-horse-deal--c14': scene187,
+  'q3-hat-bandits--a01': scene188,
+  'q3-hat-bandits--b04': scene189,
+  'q3-hat-bandits--c01': scene190,
+  'q3-hide-the-boot--b04': scene191,
+  'q3-hide-the-boot--c10': scene192,
+  'q3-honey-at-bottom--t01': scene193,
+  'q3-imp-keeper--t01': scene194,
+  'q3-ink-trap--c02': scene195,
+  'q3-ink-trap--t01': scene196,
+  'q3-left-boot-guest--c07': scene197,
+  'q3-left-boot-guest--c12': scene198,
+  'q3-left-boot-guest--t01': scene199,
+  'q3-mill-scale--d03': scene200,
+  'q3-mill-scale--t01': scene201,
+  'q3-misplaced-letter--b01': scene202,
+  'q3-misplaced-letter--d06': scene203,
+  'q3-misplaced-letter--d11': scene204,
+  'q3-no-marks--t01': scene205,
+  'q3-one-satchel--t01': scene206,
+  'q3-pillow-trade--t01': scene207,
+  'q3-roof-whistle--t01': scene208,
+  'q3-salt-and-sand--t01': scene209,
+  'q3-sea-on-which-side--c08': scene210,
+  'q3-straw-toll--d05': scene211,
+  'q3-straw-toll--d12': scene212,
+  'q3-straw-toll--t01': scene213,
+  'q3-tall-tales--b05': scene214,
+  'q3-tall-tales--e07': scene215,
+  'q3-tall-tales--h06': scene216,
+  'q3-tall-tales--t01': scene217,
+  'q3-tall-tales--t02': scene218,
+  'q3-thirteenth-room--t01': scene219,
+  'q3-three-lines--d06': scene220,
+  'q3-three-lines--t01': scene221,
+  'q3-twelve-keys--t01': scene222,
+  'q3-unsold-boat--c06': scene223,
+  'q3-unsold-boat--c08': scene224,
+  'q5-brothers-wall--j01': scene225,
+  'q5-brothers-wall--j04': scene226,
+  'q5-endless-list--b08': scene227,
+  'q5-endless-list--b10': scene228,
+  'q5-endless-list--m01': scene229,
+  'q5-kole-went-east--e05': scene230,
+  'q5-kole-went-east--t01': scene231,
+  'q5-miras-lamp--h01': scene232,
+  'q5-miras-lamp--t01': scene233,
+  'q5-returned-poem--f02': scene234,
+  'q5-returned-poem--g02': scene235,
+  'q5-returned-poem--h01': scene236,
+  'q5-returned-poem--w03': scene237,
+  'q5-steady-shepherd--k09': scene238,
 };
 export const NPC: Readonly<Record<string, string>> = {
   'aaron-back': npc0,
