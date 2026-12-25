@@ -1,0 +1,1073 @@
+{
+  "questId": "q3-three-sheep",
+  "title": "替人看的三隻羊",
+  "curriculum": [
+    "數 N-3-7",
+    "社 Ad-II-2",
+    "自 INd-II-3"
+  ],
+  "grade": 3,
+  "thread": "greywater",
+  "status": "published",
+  "zone": "chime-watch",
+  "giver": "安塞",
+  "note": "安塞淋得全身溼透，也不肯買一件斗篷。他說鐵盒子裡的錢不是他的。那麼，到底是誰的？",
+  "needs": [
+    "done:ch-g3-never-out"
+  ],
+  "cast": {
+    "shepherd": "安塞",
+    "elder": "守塔的老奶奶",
+    "finn": "芬恩"
+  },
+  "beats": [
+    {
+      "object": "anse",
+      "at": "a01",
+      "until": "b01",
+      "objective": "下過一場急雨。到草坡上看看安塞和他的羊"
+    },
+    {
+      "object": "sheep-hut",
+      "at": "b01",
+      "until": "c01",
+      "objective": "第二天天剛亮。到看羊的小屋，幫安塞放羊出門"
+    },
+    {
+      "object": "ts-ewe",
+      "at": "c01",
+      "until": "d01",
+      "objective": "「小下午」不見了。從羊屋走上路，往鈴聲越來越大的地方找",
+      "trail": {
+        "mark": "bell",
+        "way": [
+          [
+            5,
+            30
+          ],
+          [
+            8,
+            31
+          ],
+          [
+            11,
+            31
+          ],
+          [
+            12,
+            29
+          ],
+          [
+            13,
+            26
+          ],
+          [
+            12,
+            24
+          ],
+          [
+            12,
+            22
+          ]
+        ],
+        "others": [
+          {
+            "mark": "hoof",
+            "way": [
+              [
+                14,
+                26
+              ],
+              [
+                15,
+                24
+              ],
+              [
+                16,
+                22
+              ]
+            ],
+            "note": "蹄印走到這裡，換成一隻低頭吃草的羊。牠是「湯匙」，脖子上沒有鈴。"
+          },
+          {
+            "mark": "paw",
+            "way": [
+              [
+                14,
+                24
+              ],
+              [
+                17,
+                20
+              ],
+              [
+                19,
+                17
+              ]
+            ],
+            "note": "腳趾前面有尖尖的小點。小獅鷲排完隊，自己散步去了。"
+          }
+        ]
+      }
+    },
+    {
+      "object": "sheep-hut",
+      "at": "d01",
+      "until": "e01",
+      "objective": "太陽快下山了。跟著羊群回到小屋，打開那個鐵盒子"
+    },
+    {
+      "object": "anse",
+      "at": "e01",
+      "objective": "過了三個晚上，哨站的回信到了。拿到坡上給安塞"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ts-ewe",
+      "kind": "npc",
+      "sprite": "sheep",
+      "name": "小下午",
+      "at": [
+        12,
+        21
+      ],
+      "when": "before",
+      "talk": [
+        "一隻臉都白了的老羊，脖子上掛著一只鈴。牠看看你，慢慢走開了。"
+      ]
+    },
+    {
+      "id": "ts-sign",
+      "kind": "clue",
+      "sprite": "sign",
+      "name": "坡底的牌子",
+      "at": [
+        15,
+        26
+      ],
+      "when": "after",
+      "talk": [
+        "「羊都好，人也好，隨時來。」右下角畫著一艘小船，左邊那一頭，翹得高一點。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "anse",
+      "ending": "new-cloak",
+      "talk": [
+        "羊不是我的。看羊的，是我。……這樣說，還有一點不習慣。",
+        "斗篷很好。雨一來，裡面擠得進三隻小羊，還有一個我。",
+        "那個人說下午就回來。早上來也可以，我都在。"
+      ]
+    },
+    {
+      "object": "anse",
+      "ending": "own-words",
+      "talk": [
+        "羊不是我的。看羊的，是我。……這樣說，還有一點不習慣。",
+        "奧登今天教我寫「安」。屋頂底下坐著一個人。我說，那個人在躲雨。",
+        "那個人說下午就回來。早上來也可以，我都在。"
+      ]
+    },
+    {
+      "object": "sheep-hut",
+      "talk": [
+        "窗台上排著四十八顆小石子，一顆大的。旁邊多了兩個布包，一樣大。一個綁得緊緊的，一個打開過了。",
+        "羊帳掛在釘子上。新的一頁，頭一次畫了一個人。"
+      ]
+    },
+    {
+      "object": "sheep-b",
+      "talk": [
+        "左耳上一條繩子，右耳上一艘船。一隻羊，兩個人的記號。"
+      ]
+    },
+    {
+      "object": "wind-granny",
+      "talk": [
+        "「也不可以不拿。」這條規矩，我寫了一張，貼在他的門上。",
+        "「搶帽子」今天沒有搶到他的東西。有人學會扣釦子啦！"
+      ]
+    }
+  ],
+  "remembers": {
+    "name": "安塞",
+    "note": "十六年前，他就是替人看羊的，右耳那艘小船是他自己的記號。從前是在哪裡看羊，他還說不出來。"
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一場雨說來就來，又說走就走。草全趴下了，羊還站著。安塞站在羊群中間，懷裡鼓鼓的，有東西在動。他拉開背心的領口，裡面探出一個小小的羊頭，乾乾的。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "小羊是乾的，安塞不是。他的舊斗篷破了一個大洞，雨水從洞裡進去，從靴子裡出來。老奶奶抱著一條乾床單，從曬衣場一路罵上來。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "四十八隻羊！你守著四十八件毛斗篷，自己淋成一條魚！",
+      "en": "Forty-eight sheep! So much wool! And you are all wet!",
+      "listen": "wet",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "毛不是我的。",
+      "en": "The wool is not mine.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "芬恩也從貨箱旁邊跑來了，手上抖開一件厚厚的灰斗篷。他舀了一杯水倒上去，水珠滾了兩圈，自己掉下來了。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“A warm cloak! Sixty-five coins!” 六十五枚，很公道！",
+      "en": "A warm cloak! Only sixty-five coins!",
+      "listen": "warm",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "是很好。可是我沒有錢。",
+      "en": "It is very nice. But I have no money.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "沒有錢？你屋裡那個鐵盒子，滿得蓋子都蓋不上！",
+      "en": "No money? Your tin box is full!",
+      "listen": "full",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "那也不是我的。",
+      "en": "That is not mine, either.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "老奶奶張開嘴，又閉上，把床單往他頭上一蓋，走了。走了幾步，她回過頭來，這一次是對你說的：「十幾年了，他沒有替自己買過一顆釦子！你去問問他，那些錢到底是誰的！」",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "跟羊一樣。是叫我看羊的那個人的。",
+      "en": "It is his money. They are his sheep.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "下午就回來的那個人？",
+      "en": "The man who said \"this afternoon\"?",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "那天下午",
+      "text": "「那一天以前的事，我都記不清楚了。」安塞說。他把床單從頭上拉下來，包在小羊身上，「那一天，我倒是記得。」\n\n天氣很冷，路上都是爛泥。他站在坡底，手裡拿著這支木杖。旁邊有一個人，背著、抱著好多東西，急著要走。那個人的臉，他想不起來了。\n\n「他把三隻羊往我這邊趕。他說：『安塞，你先看一下，等一下我就回來！』他跑了幾步，又回過頭來喊：『馬上！下午就回來！』」\n\n「他往哪裡跑？」幼龍問。\n\n安塞指指坡底，又指指另外一邊。那隻手在兩條路中間晃來晃去，最後放了下來。\n\n「我在看羊，沒有看他。」他說，「他叫我看羊的。」\n\n那天下午很長。太陽下去了，安塞想，他說的大概是明天下午。到了第二天，他又想，大概是後天。\n\n三隻羊沒有名字。他就拿那個人的話來叫牠們。一隻叫「等一下」，一隻叫「馬上」，一隻叫「下午」。\n\n「每天早上叫一遍，」安塞說，「就等於把他說的話，再聽一遍。」\n\n小羊打了一個噴嚏。幼龍本來要笑「等一下」這個名字，後來沒有笑。",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那個人叫什麼名字？",
+      "en": "What was his name?",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "他沒有說。我也忘了問。",
+      "en": "He did not tell me. I did not ask.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "羊身上總有主人的記號。找到記號，說不定就問得到人。",
+      "en": "Sheep have marks. A mark can help us find him.",
+      "listen": "find",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "記號在耳朵上。要看可以，先陪牠們一天。不熟的人，牠們不給看。",
+      "en": "The marks are on their ears. But first, stay with them for a day.",
+      "listen": "ears",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "第二天，天剛亮。羊屋的窗台上排著四十八顆小石子，都靠在左邊。旁邊那顆特別大的是小獅鷲的，不算。出來一隻羊，就往右邊推一顆。他拉開門閂，自己退到旁邊去。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "羊一隻接一隻跳過門檻。走到「星期三」，牠停下來抓癢，後面的全撞成一團。四十六，四十七，四十八。左邊的石子剛好推完，一顆也沒有剩。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "剛剛好！可以吃早飯了！",
+      "en": "Forty-eight! Time for breakfast!",
+      "listen": "breakfast",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "安塞沒有動。他看著隊伍的最後面。第四十八隻走得特別神氣，頭抬得高高的，背上收著一對翅膀。是小獅鷲。牠自己有一顆大石子，還是要來排隊。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "prompt": "石子推了四十八顆。從羊屋裡走出來的羊，其實有幾隻？",
+      "options": [
+        {
+          "text": "四十七隻",
+          "next": "b06a"
+        },
+        {
+          "text": "四十八隻",
+          "next": "b06b"
+        },
+        {
+          "text": "四十九隻",
+          "next": "b06c"
+        }
+      ]
+    },
+    "b06b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "數目對了，隊伍裡有一個不是羊。牠占了一顆石子。",
+      "en": "The number is right. But one of them is not a sheep!",
+      "next": "b07"
+    },
+    "b06c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "石子只推了四十八顆，裡面還有一顆是牠的。要拿掉，不是加上去。",
+      "en": "Take one stone away. The griffin is not a sheep!",
+      "next": "b07"
+    },
+    "b06a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "對。牠占了一顆石子，羊就少了一隻。",
+      "en": "Yes. The griffin took one stone. So one sheep is gone.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "安塞一隻一隻看過去，用不著數第二次。「小下午。」他說，「帶頭的那一隻。昨天晚上，我大概沒有把後門關好。」他側過頭。很遠的地方，有一點點鈴聲。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "牠脖子上有鈴。往聲音大的地方走，用走的，別跑。",
+      "en": "She has a bell. Follow the sound. Walk, do not run.",
+      "listen": "follow",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "我把這一群趕到坡上，馬上過去。你們在路上走，我看得見。",
+      "en": "I can see you from the hill. Stay on the road.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "鈴聲停了。指路的石頭旁邊站著一隻老羊，臉上的毛全白了。牠沒有在吃草。石頭的三面都刻著字，牠偏偏站在沒有字的那一面，鼻子對著東南邊。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "安塞從坡上走下來，在牠旁邊蹲下。老羊把下巴擱在他的肩膀上，擱得很熟，一看就知道，牠天天都這樣做。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "牠媽媽就是「下午」。「下午」以前也天天來這裡，站一會兒。",
+      "en": "Her mother did this, too. She came here every day.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那邊有什麼？",
+      "en": "What is over there?",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "什麼也沒有。我陪牠們看過好多次了。",
+      "en": "Nothing. I looked many times.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "老羊看夠了，搖搖頭，鈴鐺噹噹響。安塞說，現在可以看耳朵了。陪了牠一整個早上，牠記得你的味道了。他扶著牠的頭，要你把手伸平，從下巴底下慢慢過去，讓牠先聞一聞。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "左耳的邊上有一個小缺口，彎過去，又彎回來，是一條繩子。右耳也有一個，底下圓圓的，兩頭往上翹，是一艘船，左邊那一頭還翹得高一點。缺口早就長好了，邊邊滑滑的。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "原來那三隻就是這樣。小羊滿月，我也照著做一樣的。一隻都沒有漏。",
+      "en": "The first three had these marks. Now every lamb has them.",
+      "listen": "every",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "十幾年，生了這麼多小羊，全部都算他的？",
+      "en": "So many lambs. Are they all his?",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "他的羊生的，當然是他的呀。",
+      "en": "His sheep had them. So they are his.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "你把兩隻耳朵畫在紙上，畫得很仔細。從前趕羊上山的人，都得經過東境哨站。希爾薇在底下添了一行，寄給哈根：「有人認得這兩個記號嗎？」信差來的時候，天都還沒亮。信要先壓在塔門口的石頭底下。",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "接下來的一整天，你們都在羊的中間。安塞趕羊的時候會唱歌，只有四句：「石子過去，羊出門。露水乾了，上坡頂。日頭大了，找樹蔭。石子回來，關上門。」",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "安塞說，會唱這首歌，就會看羊。照歌裡唱的，把這一天排好。",
+      "items": [
+        "羊跳過門檻，石子一顆一顆推到右邊",
+        "草尖乾了，趕羊到最高的地方吃草",
+        "中午很熱，羊在老樹底下喝水、打瞌睡",
+        "羊走進屋裡，石子一顆一顆推回左邊"
+      ],
+      "hint": "從天亮排到天黑",
+      "explanation": "羊出門，石子過去；羊回家，石子回來。中間那兩句，草上的露水早上就乾了，太陽要到中午才最大。所以先上坡頂，再找樹蔭。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "進去一隻，推回來一顆。小獅鷲走到門口，安塞伸出木杖擋了一下，牠就低下頭，假裝在吃草。四十八顆石子，四十八隻羊。安塞去看了後門，這一次，他關了兩遍。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "他從乾草底下拿出一個鐵盒子，蓋子真的蓋不上。盒子底下墊著一本厚厚的簿子。安塞說，他只會寫數字，東西都用畫的。旁邊的字，是奧登一年一年替他補上去的。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "他回來要看帳的。一枚銅幣也不可以少。",
+      "en": "He will want to see this. I count every coin.",
+      "listen": "count",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "羊帳：前面的幾頁",
+      "text": "第一年　羊三隻，「等一下」「馬上」「下午」。羊毛三捆，換鹽兩袋。錢沒有剩。\n\n第二年　春天，「馬上」生了兩隻小羊。羊五隻。錢沒有剩。\n\n第五年　羊十二隻。屋子太小，加蓋後面那一半。錢沒有剩。\n\n第八年　「下午」生了一隻小羊，一出來就會走。叫牠「小下午」。\n\n第九年　頭一次有錢剩下來，三十枚。買了一個鐵盒子來裝，剩二十四枚。\n\n第十年　冬天，「等一下」老了。晚上睡著，早上沒有醒。埋在看得見路的地方。\n\n第十二年　「馬上」走得很慢，牙齒也掉了。夏天，牠也沒有醒。\n\n第十四年　「下午」十四歲了。安塞把草切碎，用手餵。下雪以前，牠走了。\n他託我三隻。三隻都不在了。\n\n同一年　羊三十九隻。「小下午」走在前面帶頭，給牠掛上鈴。\n\n（這一頁的旁邊，有一行炭筆字，寫了又擦，擦了又寫，看得出來是安塞自己寫的。只有四個數字，三個減號：3－1－1－1。後面沒有等號。）",
+      "glossary": [
+        {
+          "word": "捆",
+          "meaning": "把東西紮在一起，一束叫一捆"
+        },
+        {
+          "word": "託",
+          "meaning": "請別人幫忙做一件事"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-three-sheep-p01-1",
+          "level": "retrieve",
+          "prompt": "安塞為什麼買鐵盒子？",
+          "choices": [
+            "羊會去吃紙做的帳本",
+            "頭一次有錢剩下來",
+            "那個人託他買一個",
+            "舊的盒子裝不下了"
+          ],
+          "answer": 1,
+          "explanation": "第九年寫著：「頭一次有錢剩下來，三十枚。買了一個鐵盒子來裝。」前面幾年，每一年都是「錢沒有剩」。"
+        },
+        {
+          "id": "q3-three-sheep-p01-2",
+          "level": "infer",
+          "prompt": "「小下午」是哪一年出生的？第十四年，牠幾歲？",
+          "choices": [
+            "第八年出生，六歲",
+            "第九年出生，五歲",
+            "第十年出生，四歲",
+            "第十四年才出生"
+          ],
+          "answer": 0,
+          "explanation": "「第八年，『下午』生了一隻小羊」，叫「小下午」。從第八年到第十四年，過了六年。"
+        },
+        {
+          "id": "q3-three-sheep-p01-3",
+          "level": "infer",
+          "prompt": "原來的三隻羊，後來怎麼了？",
+          "choices": [
+            "安塞把牠們賣掉，換了鹽",
+            "牠們跑回主人那裡去了",
+            "牠們一隻一隻老了，死了",
+            "下大雪那年，一起不見了"
+          ],
+          "answer": 2,
+          "explanation": "三隻羊分別在第十年、第十二年和第十四年離開。帳上寫牠們老了、走得很慢、牙齒掉了，都是活到很老才走的。"
+        },
+        {
+          "id": "q3-three-sheep-p01-4",
+          "level": "interpret",
+          "prompt": "安塞寫了「3－1－1－1」，後面卻沒有等號。他心裡在想什麼？",
+          "choices": [
+            "他不會算這一題，想請人來教",
+            "他在算今年還要再買幾隻羊才夠",
+            "他覺得帳本的紙快用完了，要省",
+            "他知道答案是零，可是寫不下去"
+          ],
+          "answer": 3,
+          "explanation": "前一行說：「他託我三隻。三隻都不在了。」三減到最後是零，那表示他答應看好的羊一隻也沒有了。這個數字，他不忍心寫出來。"
+        }
+      ],
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "shepherd",
+      "expr": "sad",
+      "text": "等他來了，這一頁……我不知道要怎麼跟他說。",
+      "en": "He gave me three sheep. What can I tell him?",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "「小下午」把頭從隔板上面伸過來，要吃安塞手裡的草。牠後面探出一隻小的，再後面，又探出一隻更小的。三張臉的中間，都有一小撮毛是往左邊捲的。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "choice",
+      "prompt": "你看看帳本，又看看那三張臉。你想跟安塞說什麼？",
+      "options": [
+        {
+          "text": "「下午」有女兒，女兒又有女兒。牠還在這裡。",
+          "next": "d07a"
+        },
+        {
+          "text": "牠們都活到很老，每天都有人餵。",
+          "next": "d07b"
+        }
+      ]
+    },
+    "d07a": {
+      "type": "line",
+      "speaker": "shepherd",
+      "expr": "gentle",
+      "text": "……真的。連翹起來的那撮毛，都是牠的。",
+      "en": "Yes. Look at that hair. It is just like hers.",
+      "next": "d08"
+    },
+    "d07b": {
+      "type": "line",
+      "speaker": "shepherd",
+      "expr": "gentle",
+      "text": "很老喔。別人家的羊，十歲就算老了。「下午」十四歲呢！",
+      "en": "Very old! Ten is old for a sheep. She was fourteen!",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "他把草掰成三份，一張嘴巴餵一份。餵完，他把嘴裡的草梗拿下來，換成炭筆拿在手上，在「3－1－1－1」的後面接著寫。他還是沒有寫等號。他寫的是「＋48」。",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "簿子翻到今年這一頁，有兩格糊成一團。安塞看看「星期三」，「星期三」馬上去看牆壁。炭筆字有一點鹹，牠很愛舔。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "羊帳：今年",
+      "text": "剪毛　大羊四十隻，一隻剪一捆。小羊八隻，不剪。\n賣掉　四十捆，全部賣給芬恩。一捆六枚銅幣。\n買鹽　五袋，一袋八枚。給羊舔的。\n買乾草　一百三十枚。給羊過冬。\n買釘子　二十枚。大風掀掉羊屋的屋頂，要釘回去。\n今年剩下　（羊舔掉了。）\n以前存的　三百一十枚。\n盒子裡一共　（羊也舔掉了。）\n\n奧登寫的小字：\n我問安塞，今年要不要替自己買一點東西。他說：「又不是我的錢。」\n這一句，我去年也寫過，前年也寫過。\n我又問他晚上吃什麼。他說，湯在我那裡喝，他替我劈柴，兩個人剛好不相欠。\n那我就放心了。不過，他那件斗篷是我送的。送他的時候，就已經是舊的了。十六年前的舊斗篷，不曉得還擋得住什麼。",
+      "glossary": [
+        {
+          "word": "不相欠",
+          "meaning": "誰也沒有欠誰"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-three-sheep-p02-1",
+          "level": "infer",
+          "prompt": "今年賣羊毛，一共賣了多少銅幣？",
+          "choices": [
+            "四十六枚",
+            "二百八十八枚",
+            "二百四十枚",
+            "三百一十枚"
+          ],
+          "answer": 2,
+          "explanation": "「四十捆」「一捆六枚銅幣」，四十個六枚是二百四十枚。小羊「不剪」，所以不能拿四十八隻來算。"
+        },
+        {
+          "id": "q3-three-sheep-p02-2",
+          "level": "infer",
+          "prompt": "今年買鹽、乾草和釘子以後，賣羊毛的錢還剩多少？",
+          "choices": [
+            "五十枚",
+            "八十二枚",
+            "九十枚",
+            "一百九十枚"
+          ],
+          "answer": 0,
+          "explanation": "鹽五袋，一袋八枚，是四十枚。四十加一百三十，再加二十，一共花掉一百九十枚。二百四十減一百九十，剩下五十枚。"
+        },
+        {
+          "id": "q3-three-sheep-p02-3",
+          "level": "retrieve",
+          "prompt": "安塞的晚飯是怎麼來的？",
+          "choices": [
+            "拿羊毛去跟芬恩換湯喝",
+            "用鐵盒子裡的錢買湯喝",
+            "老奶奶每天替他送湯來",
+            "替奧登劈柴，在那裡喝湯"
+          ],
+          "answer": 3,
+          "explanation": "小字裡寫著：「湯在我那裡喝，他替我劈柴，兩個人剛好不相欠。」"
+        },
+        {
+          "id": "q3-three-sheep-p02-4",
+          "level": "interpret",
+          "prompt": "把買的東西從頭看一遍，能看出安塞是什麼樣的人？",
+          "choices": [
+            "他很會殺價，總是買到便宜的",
+            "別人的錢，他全花在羊身上",
+            "他愛買東西，把錢都花光了",
+            "他很怕羊把他的帳本吃掉"
+          ],
+          "answer": 1,
+          "explanation": "鹽、乾草、釘子，每一樣都是給羊的。沒有一樣是買給自己的，因為他覺得那是別人的錢。"
+        }
+      ],
+      "next": "d10"
+    },
+    "d10": {
+      "type": "choice",
+      "prompt": "今年剩下五十枚，以前存的有三百一十枚。盒子裡現在該有多少？",
+      "options": [
+        {
+          "text": "二百六十枚",
+          "next": "d11b"
+        },
+        {
+          "text": "三百六十枚",
+          "next": "d11a"
+        },
+        {
+          "text": "五百五十枚",
+          "next": "d11c"
+        }
+      ]
+    },
+    "d11b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "五十枚是剩下來的，要放進盒子裡，越放越多才對。",
+      "en": "He puts fifty coins in the box. So it goes up.",
+      "next": "d11a"
+    },
+    "d11c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "五百五十是連羊毛的錢全放進去。鹽、乾草和釘子，已經付掉了。",
+      "en": "No. He paid for the salt and the hay.",
+      "next": "d11a"
+    },
+    "d11a": {
+      "type": "narration",
+      "text": "你們把銅幣倒在草蓆上，十枚疊成一疊。一共三十六疊，三百六十枚。一枚也不多，一枚也不少。安塞看著那三十六疊，肩膀鬆了下來。",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你好會存錢！可是存這麼多，都是別人的！",
+      "en": "You saved so much! But it is all for him!",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "替人看東西，就是這樣呀。",
+      "en": "I am just keeping it for him.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "天快黑了。安塞在今年那一頁的最底下簽名，跟前面的每一頁一樣。名字的筆畫太多，他不寫字，用畫的：一筆拉過去，底下圓圓的，兩頭翹起來，左邊那一頭翹得高一點。他畫得很快，看也沒有看，就把簿子闔上了。",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "過了三個晚上，回信壓在塔門口的石頭底下。信差又是天亮以前來的，誰也沒有看見。信封上寫著：「塔上那位會畫羊耳朵的。」安塞把信翻過來，又翻過去，字太多了，他遞給你拆。",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "哨站的回信",
+      "text": "塔上那位會畫羊耳朵的：\n\n圖我收到了。畫得有一點胖，不過看得懂。\n\n我們這裡有一本耳記簿。從前趕羊上山的人，經過哨站，都要在上面畫一筆。規矩寫在第一頁，我抄給你：\n\n「左耳，畫羊主人的記號。右耳，畫看羊的人的記號。一隻羊，兩個人的名字，走丟了，才不會互相怪來怪去。\n賣羊毛的錢，先扣掉養羊的，剩下的，兩個人對半分。誰也不可以多拿，也不可以不拿。」\n\n我找了一整個晚上，找到你畫的那一對：\n\n左耳，繩子。右耳，小船。\n羊主人　（空的）\n看羊的人　（空的）\n從哪裡來　（空的）\n\n別人的那幾行，字都還好好的，只有這一行空著。簿子不好，會掉字。\n\n旁邊倒是有一句，是我自己寫的：「這個看羊的，話很少。請我吃了一塊乾餅。每年春天都來，每年都請。」\n\n我想了又想，想不起他的臉。乾餅，我記得。很硬。\n\n　　　　　東境哨站　哈根\n\n又：不要寄餅來。我牙齒不好。",
+      "glossary": [
+        {
+          "word": "耳記",
+          "meaning": "做在耳朵上的記號，用來認牛、羊是誰家的"
+        },
+        {
+          "word": "對半分",
+          "meaning": "分成一樣多的兩份"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-three-sheep-p03-1",
+          "level": "retrieve",
+          "prompt": "右耳上的記號，是誰的？",
+          "choices": [
+            "羊主人的",
+            "哨站守門的人的",
+            "看羊的人的",
+            "買羊毛的人的"
+          ],
+          "answer": 2,
+          "explanation": "規矩寫著：「左耳，畫羊主人的記號。右耳，畫看羊的人的記號。」"
+        },
+        {
+          "id": "q3-three-sheep-p03-2",
+          "level": "infer",
+          "prompt": "照規矩，盒子裡的三百六十枚該怎麼辦？",
+          "choices": [
+            "全部留著，等羊主人來拿",
+            "一人一半，兩個人都要拿",
+            "誰先來，誰就先拿走一半",
+            "先不分，拿去買更多的羊"
+          ],
+          "answer": 1,
+          "explanation": "養羊的花費已經扣掉了，「剩下的，兩個人對半分」。而且「也不可以不拿」，所以看羊的人不能說他不要。"
+        },
+        {
+          "id": "q3-three-sheep-p03-3",
+          "level": "infer",
+          "prompt": "哪一件事能看出，那個看羊的人從前常常經過哨站？",
+          "choices": [
+            "哈根找了一整個晚上才找到他",
+            "那一行的名字全都空著",
+            "他的右耳記號是一艘小船",
+            "每年春天都請哈根吃乾餅"
+          ],
+          "answer": 3,
+          "explanation": "哈根寫的那一句說：「每年春天都來，每年都請。」一年又一年，都走同一條路。"
+        },
+        {
+          "id": "q3-three-sheep-p03-4",
+          "level": "interpret",
+          "prompt": "哈根說「想不起他的臉。乾餅，我記得。」這兩句放在一起，是什麼意思？",
+          "choices": [
+            "人忘掉了，那個人對他的好還留著一點",
+            "哈根很貪吃，他只在乎有沒有東西可以吃",
+            "乾餅太硬，害他到現在還在生氣",
+            "他在怪簿子，把那個人的臉弄丟了"
+          ],
+          "answer": 0,
+          "explanation": "他很想記起那個人，才會「想了又想」。臉想不起來了，每年春天有人請他吃餅，這件事還留在他心裡。"
+        }
+      ],
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "又是空的！名字全部不見了！",
+      "en": "The names are gone again!",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "右耳是看羊的人……那，原來看羊的那個人，到哪裡去了？",
+      "en": "The right ear is the shepherd's mark. So where is that shepherd?",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "choice",
+      "prompt": "底下圓圓的，兩頭翹，左邊翹得高一點。除了羊的右耳，你還在哪裡看過這艘小船？",
+      "options": [
+        {
+          "text": "塔頂上，第一只風鈴的肚子",
+          "next": "e05b"
+        },
+        {
+          "text": "指路的石頭，沒有字的那一面",
+          "next": "e05c"
+        },
+        {
+          "text": "羊帳裡，每一頁的最底下",
+          "next": "e05a"
+        }
+      ]
+    },
+    "e05b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那一只鑄的是一條魚。再想想，前幾天，有人在你面前畫過。",
+      "en": "That one is a fish. Think again. Somebody drew a boat for you.",
+      "next": "e05a"
+    },
+    "e05c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那一面什麼也沒有。再想想，前幾天，有人在你面前畫過。",
+      "en": "There is nothing on that stone. Think again. Who drew a boat?",
+      "next": "e05a"
+    },
+    "e05a": {
+      "type": "narration",
+      "text": "你跑去把羊帳抱來，翻到最後一頁，放在信旁邊，又把那張耳朵的圖放在帳本旁邊。三艘小船排成一排。底下圓圓的，兩頭翹，三艘都是左邊高一點。",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "shepherd",
+      "expr": "surprised",
+      "text": "這是我的簽名。我照著羊耳朵畫的吧……不對，畫的時候，我從來不用看。",
+      "en": "This is my name. I draw it. I never look. My hand just knows.",
+      "listen": "hand",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "choice",
+      "prompt": "還有一句話，你也記得。那個人喊的是：「安塞，你先看一下！」這句話哪裡奇怪？",
+      "options": [
+        {
+          "text": "他叫得出安塞的名字",
+          "next": "e08a"
+        },
+        {
+          "text": "他沒有說要看多久",
+          "next": "e08b"
+        },
+        {
+          "text": "他沒有先說「請」",
+          "next": "e08b"
+        }
+      ]
+    },
+    "e08b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "再念一次，從頭念。他開口第一個說的，是什麼？",
+      "en": "Say it again. What was his first word?",
+      "next": "e08a"
+    },
+    "e08a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "路上隨便碰到的人，不會知道你叫安塞。",
+      "en": "A stranger does not know your name.",
+      "listen": "name",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "兩個人的名字",
+      "text": "安塞在草地上坐下來。羊一隻一隻走過來，在他旁邊趴好。\n\n「所以，」他說得很慢，「我那天，不是剛好站在那裡的。」\n\n希爾薇搖搖頭。\n\n「他也不是看見誰，就把羊塞給誰。」\n\n「他找的，本來就是看羊的人。」你說。\n\n安塞把「小下午」的頭扳過來，看看牠的左耳，再看看牠的右耳。這兩個記號，他做過好幾十次，每一次都在心裡說，這是別人的。原來有一半，寫的是他自己。\n\n四十八隻羊，帶著他的名字，在山坡上走來走去，走了十六年。人家問牠們是誰的，他每一次都站在旁邊說：不是我的。\n\n「湯匙」嚼著草看他，一點也不意外。\n\n「那，他會回來的。」安塞忽然說，「他認得我。他知道我說了要看，就不會走開！」\n\n他說得很高興，連小羊都抬起頭來看他。說完了，聲音又小下來。\n\n「我們以前，是在哪裡看羊的？」他問你。\n\n你低頭看信。「從哪裡來」的後面，還是空的。鈴鐺響了一下，老羊又把鼻子轉過去，朝著東南邊。\n\n沒有人答得出來。風從坡底吹上來，把信紙吹得一掀一掀的。安塞把信摺好，夾進羊帳裡，跟那一行「3－1－1－1＋48」放在同一頁。\n\n「沒關係，」他說，「我可以等。這個我很會。」",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "「也不可以不拿！」聽見沒有？這是規矩！",
+      "en": "\"You must take your half!\" That is the rule!",
+      "listen": "half",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "narration",
+      "text": "老奶奶不知道什麼時候站在後面，連鐵盒子都抱來了。三十六疊銅幣，左邊放一疊，右邊放一疊。左邊的用布包好，打上結，替那個人收著。右邊的，安塞看了好久，兩隻手還是背在後面。",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "line",
+      "speaker": "shepherd",
+      "expr": "surprised",
+      "text": "這些……是我的？",
+      "en": "These... are mine?",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "你說了！你說「我的」了！",
+      "en": "You said it! You said \"mine\"!",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "我想立一塊牌子。萬一我在坡頂，他從坡底過，才不會錯過。",
+      "en": "I want to put up a sign. Then he can see it from the road.",
+      "listen": "sign",
+      "next": "f06"
+    },
+    "f06": {
+      "type": "narration",
+      "text": "芬恩把貨箱推過來了。左邊是那件厚斗篷，六十五枚。右邊是一疊紙、一支筆和一瓶墨水，二十枚。「慢慢選，」他說，「No hurry!」安塞沒有替自己選過東西，他看看左邊，看看右邊，再看看你。",
+      "next": "f07"
+    },
+    "f07": {
+      "type": "choice",
+      "prompt": "安塞頭一次替自己花錢。你陪他先買哪一樣？",
+      "options": [
+        {
+          "text": "買斗篷，下一場雨就要來了",
+          "next": "g01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "sheep-cloak"
+            }
+          ]
+        },
+        {
+          "text": "買紙筆，牌子他想自己寫",
+          "next": "h01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "sheep-words"
+            }
+          ]
+        }
+      ]
+    },
+    "g01": {
+      "type": "narration",
+      "text": "斗篷才剛披上去，小羊馬上從領口鑽進來。安塞低頭跟牠說：「這件，是我的喔。」說得很小聲，還是給大家聽見了。",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "text": "羊帳開了新的一頁。一百八十枚，買斗篷，六十五枚，剩下一百一十五枚。牌子由你來寫，安塞念一句，你寫一句。最後的那艘小船，他自己畫。",
+      "next": "i01"
+    },
+    "h01": {
+      "type": "narration",
+      "text": "奧登在塔裡教他寫字。「羊」字他學得最快，說上面那兩點是耳朵，寫完還會自己添上記號。斗篷呢，老奶奶搶去補了。背後多出一大塊白床單，從遠處看，山坡上有四十九隻羊。",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "narration",
+      "text": "羊帳開了新的一頁。一百八十枚，買紙筆，二十枚，剩下一百六十枚。安塞寫了三天，寫壞了十一張。牌子上的字有大有小，「隨」字的筆畫擠在一起，可是每一個都認得出來。",
+      "next": "i01"
+    },
+    "i01": {
+      "type": "narration",
+      "text": "牌子立在坡底，走在路上的人一抬頭就看得見：「羊都好，人也好，隨時來。」右下角畫著一艘小船。安塞退後十步看一次，再退後十步，又看一次。",
+      "next": "i02"
+    },
+    "i02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你沒有寫「下午」。",
+      "en": "You did not write \"afternoon\".",
+      "next": "i03"
+    },
+    "i03": {
+      "type": "line",
+      "speaker": "shepherd",
+      "expr": "smile",
+      "text": "早上來也可以呀。",
+      "en": "He can come in the morning, too.",
+      "listen": "morning",
+      "next": "i04"
+    },
+    "i04": {
+      "type": "narration",
+      "text": "坡底有人停下來了。是賣鍋子的，趕著驢子，一抬頭，看見滿山坡的羊。「好多羊啊！」他喊，「都是你的？」安塞搖搖頭。搖到一半，他停下來，把背挺直。",
+      "next": "i05"
+    },
+    "i05": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "羊不是我的。看羊的，是我！",
+      "en": "The sheep are not mine. But I am their shepherd!",
+      "next": "i06"
+    },
+    "i06": {
+      "type": "branch",
+      "if": {
+        "flag": "sheep-cloak"
+      },
+      "then": "z01",
+      "else": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "new-cloak",
+      "title": "這件是我的",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "own-words",
+      "title": "他自己寫的",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}

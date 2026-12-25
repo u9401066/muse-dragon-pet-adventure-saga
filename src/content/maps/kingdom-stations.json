@@ -29,6 +29,6 @@
     {"id": "turtle-back-isle", "name": "龜背島", "region": "three-lamps", "grade": 3, "at": [560, 1320]},
     {"id": "seven-storey-light", "name": "七層石塔", "region": "three-lamps", "grade": 5, "at": [542, 1420]},
     {"id": "free-tea", "name": "奉茶亭", "region": "crown", "grade": 3, "at": [691, 747]},
-    {"id": "lantern-market", "name": "燈籠夜市", "region": "crown", "grade": 3, "at": [588, 960]}
+    {"id": "lantern-market", "name": "提燈夜市", "region": "crown", "grade": 3, "at": [588, 960]}
   ]
 }

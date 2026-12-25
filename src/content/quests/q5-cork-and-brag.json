@@ -1,0 +1,427 @@
+{
+  "questId": "q5-cork-and-brag",
+  "title": "擺渡人不會游泳",
+  "grade": 5,
+  "curriculum": [
+    "健 Ba-III-2"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "east-bridge",
+  "giver": "擺渡人",
+  "note": "擺渡人說他跟水熟得很。那他為什麼站在乾掉的河裡，還綁著二十六塊軟木？",
+  "needs": [
+    "done:ch-g5-river-moved"
+  ],
+  "cast": {
+    "ferryman": "擺渡人",
+    "ron": "羅恩"
+  },
+  "beats": [
+    {
+      "object": "ferryman",
+      "at": "a01",
+      "until": "b01",
+      "objective": "擺渡人正在講他小時候游泳的事，幼龍聽得入迷"
+    },
+    {
+      "object": "dry-ferry",
+      "at": "b01",
+      "until": "c01",
+      "objective": "到渡船旁邊，讀一讀釘在船裡的木板"
+    },
+    {
+      "object": "ron",
+      "at": "c01",
+      "objective": "那天晚上丟繩子的是羅恩。到西岸的田邊問問他"
+    }
+  ],
+  "changes": [
+    {
+      "object": "ferryman",
+      "ending": "everyone-knew",
+      "talk": [
+        "現在大家見到我，還是問水涼不涼。我就說，不知道，我沒有下去過。",
+        "我教人的第一課，叫做「不要下去」。第二課，叫做「喊」。"
+      ]
+    },
+    {
+      "object": "ferryman",
+      "ending": "rule-seven",
+      "talk": [
+        "第七條，你讀過了沒有？再讀一次也可以。",
+        "奇怪，大家讀完第七條，都沒有很驚訝。你說，他們會不會……早就知道了？"
+      ]
+    },
+    {
+      "object": "dry-ferry",
+      "ending": "everyone-knew",
+      "talk": [
+        "船尾的長凳空出來了，那六個人的名字還刻在椅背上。第七條旁邊多了一行字：「不會。下一位。」"
+      ]
+    },
+    {
+      "object": "dry-ferry",
+      "ending": "rule-seven",
+      "talk": [
+        "船頭立著一塊木板，最底下一條是新刻的：「七、擺渡的不會游泳。所以這條船的軟木最多。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "「我跟水，熟得很。」擺渡人把槳往石頭上一頓，胸前那圈軟木喀啦喀啦響，「小時候，我一口氣游到對岸，再一口氣游回來，連頭髮都沒有溼。」幼龍聽得入迷，嘴巴張得大大的，忘了合起來。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "頭髮都沒有溼！你教我！現在就教！",
+      "en": "Your hair was still dry? Teach me to swim right now!",
+      "listen": "dry",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "ferryman",
+      "expr": "surprised",
+      "text": "現在？現在……沒有水呀。真可惜。",
+      "en": "Right now? But there is no water here. What a pity.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "客棧後面有一個大木盆。愛爾莎可以幫我們裝水。",
+      "en": "There is a big tub behind the inn. Elsa can fill it for us.",
+      "listen": "tub",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "ferryman",
+      "text": "今天風太大。……而且，我的槳還沒有擦完。",
+      "en": "It is too windy today. And I have not finished cleaning my oar.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "今天沒有風，槳也亮得可以照人。你看看他身上的軟木，前面十二塊，後面十二塊，兩邊肩膀各多綁一塊。在一條沒有水的河裡，他綁得比誰都牢。「船舷裡面有字，」希爾薇小聲告訴你，「先去讀一讀。」",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "渡船裡面有一排一排的長凳，擦得乾乾淨淨。靠船尾的地方釘著一塊木板，字很小，擠得滿滿的，寫的人好像很怕漏掉什麼。擺渡人站在船頭，望著天，假裝不知道你在讀。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "渡船上的木板",
+      "text": "【船上有什麼】\n\n座位，二十四個。\n軟木圈，四十二個。一人一個，還有備用的。備用的也要有備用的。\n長繩子，六條。長竿子，三根。哨子，一個，掛在我的脖子上，睡覺也不拿下來。\n最大的那個軟木圈寫了字：「擺渡的。誰都不准借。」\n\n【規矩】\n\n一、先綁軟木，再上船。不綁就不開船，國王來了也一樣。\n二、不准站起來看魚。魚也在看你，沒有什麼好看的。\n三、有人掉下去，大家一起喊，喊到岸上的人聽見為止。\n四、離得近，大人先趴下來，再伸長竿子，自己別給拉下去。離得遠，大人把繩子綁在軟木圈上，丟過去。\n五、誰也不准跳下去救人。會游泳的也不准。會游的人最愛跳，所以特別寫清楚。\n六、孩子看見了，喊完就往岸上跑，去找大人。不可以自己拉。\n七、想問擺渡的會不會游泳的客人，請坐到船尾去。\n\n【客人刻的字】\n\n坐了二十年他的船，一滴水也沒有沾到。\n\n他替我綁軟木，綁了三次。第一次他說太鬆，第二次他說太緊，第三次他說，還是再加一塊好了。\n\n我問了第七條那個問題，現在坐在船尾。船尾已經有五個人了，大家聊得很愉快。",
+      "glossary": [
+        {
+          "word": "備用",
+          "meaning": "先準備好，需要的時候才拿出來用"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-cork-and-brag-p01-1",
+          "level": "retrieve",
+          "prompt": "照第四條，有人掉進水裡，離船很遠，該怎麼做？",
+          "choices": [
+            "游得最好的人跳下去，把他拉回來",
+            "全船的人把長竿子接起來，伸過去",
+            "大人把軟木圈綁上繩子，丟過去",
+            "孩子拿著軟木圈，趕快划船過去"
+          ],
+          "answer": 2,
+          "explanation": "第四條寫著：「離得遠，大人把繩子綁在軟木圈上，丟過去。」第五條又寫明，誰也不准跳下去。"
+        },
+        {
+          "id": "q5-cork-and-brag-p01-2",
+          "level": "infer",
+          "prompt": "第五條為什麼要特別加上「會游泳的也不准」？",
+          "choices": [
+            "會游的人以為自己行，最容易跳下去",
+            "會游的人力氣大，會把船弄翻",
+            "會游的人不必綁軟木，跳了也沒關係",
+            "會游的人很少，擺渡的怕找不到人"
+          ],
+          "answer": 0,
+          "explanation": "後面就寫了原因：「會游的人最愛跳，所以特別寫清楚。」規矩要攔的，就是覺得自己沒問題的人。"
+        },
+        {
+          "id": "q5-cork-and-brag-p01-3",
+          "level": "interpret",
+          "prompt": "「備用的也要有備用的」，還有那個「誰都不准借」的軟木圈，合起來最能看出什麼？",
+          "choices": [
+            "他的軟木太多了，想分給客人",
+            "他對落水這件事，心裡非常害怕",
+            "他覺得客人常常偷拿船上的東西",
+            "他打算把多出來的軟木賣掉"
+          ],
+          "answer": 1,
+          "explanation": "二十四個座位，準備了四十二個，自己那個還要寫字，不准人借。準備得這麼多，可見他時時刻刻都在擔心有人掉下水，連自己也算在內。"
+        },
+        {
+          "id": "q5-cork-and-brag-p01-4",
+          "level": "interpret",
+          "prompt": "從第七條和最後一個客人的話，可以推想出什麼？",
+          "choices": [
+            "船尾最穩，擺渡的把好位子留給客人",
+            "船尾的客人都是來學游泳的",
+            "擺渡的耳朵不好，聽不見船尾的問題",
+            "常有人這樣問，他每次都不肯回答"
+          ],
+          "answer": 3,
+          "explanation": "船尾「已經有五個人了」，表示問過的人不少。他沒有說會，也沒有說不會，只請他們坐遠一點。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "testify",
+      "speaker": "ferryman",
+      "prompt": "擺渡人走過來，一句一句說給你聽。有兩句，和木板上的字對不起來。先挑出一句，再拿出木板上的證據。",
+      "claims": [
+        {
+          "text": "我撐了二十年的船，沒有讓一個客人沾到水。"
+        },
+        {
+          "text": "有人掉進水裡，我一定第一個跳下去救他。",
+          "evidence": "jump",
+          "reply": "……那一條是我自己寫的。誰也不准跳。擺渡的，也算在「誰」裡面。"
+        },
+        {
+          "text": "船上帶那麼多軟木，都是給客人的，我自己用不著。",
+          "evidence": "ring",
+          "reply": "……那個圈，是比較大一點。我肩膀寬。好吧，我一次也沒有把它借給別人過。"
+        },
+        {
+          "text": "在船上站起來看魚，很危險。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "jump",
+          "title": "規矩　第五條",
+          "quote": "誰也不准跳下去救人。會游泳的也不准。"
+        },
+        {
+          "id": "ring",
+          "title": "船上有什麼",
+          "quote": "最大的那個軟木圈寫了字：「擺渡的。誰都不准借。」"
+        },
+        {
+          "id": "dry",
+          "title": "客人刻的字",
+          "quote": "坐了二十年他的船，一滴水也沒有沾到。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "擺渡人在長凳上坐下來。他左邊看看，右邊看看，確定河床上除了你們，只有石頭，才把草帽往下拉，拉到遮住眼睛。「你們要是說出去，」他說，「就通通坐到船尾去。」",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "最大聲的一句話",
+      "text": "我十四歲開始撐船，撐到三十四歲，二十年。\n\n頭一天就有人問我，會不會游泳。我那時候小，怕人家不敢坐，就說會。後來越說越多。說到能一口氣來回，已經收不回來了。\n\n我想，反正我天天在水上，總有一天會學會的。\n\n可是二十年，我只伸過一根腳趾頭下去。涼的。我馬上就縮回來了。\n\n那年一月，風把天都吹倒了。我在船上，水一直漲，繩子只剩一條。岸上有人舉著燈喊我：「跳下來！游過來！才幾步！」\n\n才幾步。我這輩子沒有看過那麼寬的幾步。\n\n二十年來編過的大話，那時候一句也想不起來。我就喊了。用全身的力氣喊的。\n\n「我——不——會——游——泳——！」\n\n有人丟來一條繩子，綁著軟木，是我自己教他們綁的那種結。我抱著我的大軟木圈，給人一路拉上了岸，靴子裡全是水，腦袋一直在水面上。\n\n天亮了，我想去跟河說聲對不起。騙了它二十年，總該說一聲。\n\n走到岸邊，沒有水。\n\n那聲對不起，我到現在還欠著。所以我天天坐在船上等，等它來了，當面說。\n\n我這輩子說過最大聲的一句真話，說完，河就搬走了。",
+      "glossary": [
+        {
+          "word": "漲",
+          "meaning": "水升高"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "ferryman",
+      "text": "你們是頭一個知道的。那天風那麼大，不會有人聽見。",
+      "en": "You are the first to know. The wind was too loud that night.",
+      "listen": "loud",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "丟繩子的人，一定聽見了吧？",
+      "en": "But someone threw you a rope. Didn't he hear you?",
+      "listen": "rope",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "擺渡人張開嘴，又合起來。他說那是羅恩，羅恩後來從來沒有提過，所以一定沒有聽見。他越說越小聲。希爾薇把手放在你的肩膀上，朝西岸抬了抬下巴。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "羅恩正在圍他的菜園。你沒有把祕密說出來，只問他，河搬走的那天晚上，是不是他丟的繩子。羅恩把一顆圓石頭放好，往後退一步，看看直不直，忽然自己笑了起來。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "ron",
+      "text": "「我不會游泳」？兩岸的人全聽見了。連我爺爺都聽見了，他那時候耳朵早就不好了。",
+      "en": "Everyone on both sides heard him. Even my old grandfather did.",
+      "listen": "both",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "全都知道？那你們怎麼都不說？",
+      "en": "You all know? Then why did no one tell him?",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "ron",
+      "text": "他講自己游泳的事，講得那麼高興。我們想，等他自己說吧。一等，就十六年了。",
+      "en": "He looks so happy when he tells that story. So we waited.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "說說故事沒關係。可是，今天有人要跟他學游泳。",
+      "en": "A story is fine. But today someone asked him for a lesson.",
+      "listen": "lesson",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "幼龍低下頭，看看自己的四隻腳。牠剛才真的打算跳進那個大木盆裡，因為教的人說，很簡單。羅恩也不笑了。他拍掉手上的土，說這件事他們想得不夠周到。那麼，現在該怎麼辦呢？",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "你們走回渡船旁邊。擺渡人正在等，等得把同一支槳擦了兩次。你要……",
+      "options": [
+        {
+          "text": "告訴他：大家早就知道了，一直在等他自己說。",
+          "next": "d01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "cork-everyone-knows"
+            }
+          ]
+        },
+        {
+          "text": "只請他把第七條改掉。別的事，讓他自己慢慢發現。",
+          "next": "d11",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "cork-rule-seven"
+            }
+          ]
+        }
+      ]
+    },
+    "d01": {
+      "type": "narration",
+      "text": "「都知道？」擺渡人的槳掉在石頭上，「柯莉也知道？那她每次見到我，都問水涼不涼……」「她在等你說呀。」幼龍說。他的臉紅到耳朵後面，過了一會兒，肩膀抖起來，抖得軟木一塊撞一塊。他在笑，笑到要扶著船。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "ferryman",
+      "expr": "smile",
+      "text": "十六年！害我每天編新的！上個禮拜，我還說我會潛水！",
+      "en": "Sixteen years! I made up a new story for them every day!",
+      "next": "e01"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "他拿著小刀，在第七條前面蹲了很久，最後把整條刮掉，重新刻了一條：「七、擺渡的不會游泳。所以這條船的軟木最多。」刻完，他把木板搬到船頭，放在誰都看得見的地方，背對著它站好，等著人家笑。",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "沒有人笑。羅恩走過來讀了一遍，點點頭，說第七條寫得很清楚。對岸有人割麥子割到一半，直起腰來，遠遠朝這邊拍了三下手。擺渡人聽見了，把草帽戴得好正。他大概很快就會發現了。",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "那天下午，擺渡人還是上了一課，就在大太陽底下，乾乾的岸上。幼龍躺在草地上，假裝掉進水裡，叫得非常認真。你的工作只有兩樣：大聲喊，然後跑去找大人。羅恩趴下來伸竿子，希爾薇丟軟木圈，每一次都套在幼龍的鼻子上。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "ferryman",
+      "expr": "determined",
+      "text": "孩子不下水，不伸手拉。喊，跑，找大人。再來一次！",
+      "en": "Children do not go in. Shout, run, and find a grown-up. Again!",
+      "listen": "shout",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "練到第五次，幼龍爬起來，抖掉身上的草，坐到擺渡人旁邊。牠想問一個問題，又怕被請到船尾去。擺渡人拍拍船頭，那裡離船尾最遠。「問吧，」他說。",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那你跟水，到底熟不熟？",
+      "en": "So, do you really know the water well?",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "ferryman",
+      "text": "熟。熟到我知道，不可以跟它開玩笑。",
+      "en": "Yes. I know it well enough not to play tricks on it.",
+      "listen": "tricks",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "branch",
+      "if": {
+        "flag": "cork-everyone-knows"
+      },
+      "then": "end-a",
+      "else": "end-b"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "everyone-knew",
+      "title": "大家都聽見了",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    },
+    "end-b": {
+      "type": "ending",
+      "endingId": "rule-seven",
+      "title": "第七條",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    }
+  }
+}

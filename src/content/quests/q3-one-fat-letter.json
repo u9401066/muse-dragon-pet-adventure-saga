@@ -1,0 +1,450 @@
+{
+  "questId": "q3-one-fat-letter",
+  "title": "黏成一封的信",
+  "curriculum": [
+    "自 INa-II-4",
+    "國 Be-II-2"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "status": "published",
+  "zone": "east-post",
+  "giver": "莉茲",
+  "note": "信差莉茲只肯天亮以前送信。今天換羊皮飛龍代班，牠睡到中午才出門，八封信黏成了一大坨。",
+  "needs": [
+    "done:m3-four-small-things"
+  ],
+  "cast": {
+    "liz": "莉茲",
+    "hagen": "哈根",
+    "euan": "尤安",
+    "euan-mother": "尤安的母親",
+    "dom": "多姆"
+  },
+  "beats": [
+    {
+      "object": "post-well",
+      "at": "a01",
+      "until": "b01",
+      "objective": "院子中間掉下來一大團白白的東西。跟大人一起到井邊看看"
+    },
+    {
+      "object": "fl-letters",
+      "at": "b01",
+      "until": "c01",
+      "objective": "信要放涼。到哨兵屋的陰涼角落，幫莉茲把八封信分開"
+    },
+    {
+      "object": "dom",
+      "at": "c01",
+      "objective": "太陽往西邊斜了。從食堂開始，沿著影子一封一封送出去"
+    }
+  ],
+  "adds": [
+    {
+      "id": "fl-letters",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "一大坨信",
+      "at": [
+        5,
+        6
+      ],
+      "room": "guard-room",
+      "when": "before",
+      "talk": [
+        "一只空木箱，倒過來擺著。莉茲說，屋子裡最涼的，就是這個角落。"
+      ]
+    },
+    {
+      "id": "fl-liz",
+      "kind": "npc",
+      "sprite": "messenger",
+      "name": "莉茲",
+      "at": [
+        4,
+        5
+      ],
+      "room": "guard-room",
+      "when": "after",
+      "talk": [
+        "我不怕熱。怕熱的是這個。（她從口袋裡掏出一小塊封蠟，看了看，趕快又放回去。）",
+        "明天天亮以前，我再來。你要是聽見門縫底下「唰」的一聲，那就是我。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "post-well",
+      "talk": [
+        "井邊的石頭上黏著一滴藍色的蠟，摳也摳不掉。旁邊用炭筆寫著：「此處曾經有一封信，很胖。」"
+      ]
+    },
+    {
+      "object": "post-veg",
+      "talk": [
+        "豆子架底下睡著一隻羊皮飛龍。脖子上掛著一塊牌子：「天亮以前，請叫醒我。」",
+        "牌子的背面也有字：「叫不醒，請再叫一次。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "正午，院子裡一點影子也沒有。啪的一聲，井邊掉下來一團白白的東西。羊皮飛龍趴在石頭上，肚皮底下壓著一大坨信。牠想站起來，信也跟著站起來了。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "誰家的信，寫得這麼胖？",
+      "en": "Who wrote this fat letter?",
+      "listen": "fat",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "一個短頭髮的女人提著一只沒有底的鞋子，從大門口一腳高、一腳低地追進來。她是信差莉茲。她送信十五年，只肯天亮以前送，所以哨站裡沒有幾個人看過她的臉。大家都說她怕熱。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "liz",
+      "text": "我的鞋底掉了，請牠代一次班。只有一次！",
+      "en": "My shoe broke. It took my job for one day. One day!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "羊皮飛龍說，牠有準時起床，只是又準時睡著了。封信的蠟給太陽一曬，全都化了，從信封流到信封，再流到牠的翅膀上。牠低頭想念一念自己，字都蓋在藍藍的蠟底下。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "「乘風……黏黏……」牠越念越急，用力一拍翅膀。拍不開。牠嚇壞了，拖著八封信在院子裡亂撞，差一點撞上旗桿。大人把你們拉到牆邊。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "牠讀不到自己了。站到我後面，替牠念！",
+      "en": "It can't read its own name. Stand behind me. Read it!",
+      "listen": "name",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "battle",
+      "foe": "parchment-wyvern",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "翅膀上的字亮起來，一行一行，從蠟底下透出來：「乘風送信，不遺一字。」牠不撞了。牠低頭看看肚皮，八封信都在，真的一封也沒有掉，只是沒有一封肯離開牠。",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "choice",
+      "prompt": "蠟還是軟的，一拉就牽絲。要怎麼把信分開，信封才不會破？",
+      "options": [
+        {
+          "text": "趁蠟軟軟的，用力拉開",
+          "next": "a11b"
+        },
+        {
+          "text": "拿到爐子旁邊，烤得更軟",
+          "next": "a11b"
+        },
+        {
+          "text": "放到陰涼的地方，等蠟變硬",
+          "next": "a11a"
+        }
+      ]
+    },
+    "a11b": {
+      "type": "line",
+      "speaker": "liz",
+      "text": "不行！越軟越會牽絲，還會往別的信上流！",
+      "en": "No! Soft wax goes everywhere!",
+      "listen": "soft",
+      "next": "a11a"
+    },
+    "a11a": {
+      "type": "line",
+      "speaker": "liz",
+      "text": "放涼。蠟熱了會軟，涼了又會變硬，還會變脆。",
+      "en": "We must keep it cool. Cool wax gets hard.",
+      "listen": "hard",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "佛列打來一桶井水，把布浸溼，敷在牠的肚皮上。等了好一會兒，莉茲用指甲敲敲蠟，叩，叩，已經硬了。啵！整坨信掉下來，羊皮飛龍的肚子上，多出一個方方的印子。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "哨兵屋的牆很厚，裡面涼涼的。莉茲跟鐵匠借了一片扁扁的鐵，沿著蠟的邊輕輕一撬，一片就裂下來。她撬得很快，八封信排成一排。沒有一封打開，可是有兩封的名字，讓藍色的蠟蓋住了。",
+      "next": "b01a"
+    },
+    "b01a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這片鐵上有三條線！鐵鎚上也有！鐵匠打的東西，都有三條線！",
+      "en": "Three lines! The hammer has them, too! The smith makes them.",
+      "listen": "lines",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "打開看一下，就知道是誰的了！",
+      "en": "Open it! Then we know!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "liz",
+      "text": "不可以。信只給收信的人看。外面寫了什麼，就用什麼猜。",
+      "en": "No. We never open a letter. Look at the outside.",
+      "listen": "outside",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "八封信的外面",
+      "text": "一、信封。哥文收。妹妹寄。\n（背面：慢慢念，不急。）\n\n二、信封。佛列收。姐姐寄。\n（背面：進門的時候，頭低一點。）\n\n三、卡片，正面畫著一顆豆子。哈根收。歐林寄。\n（豆子旁邊：不要說畫得不像。）\n\n四、卡片，正面畫著一只杯子。多姆收。塞德寄。\n（杯底有一行字：「塞德，不要拿。」）\n\n五、信封。補衣服的收。高登寄。\n（摸起來裡面有一顆釦子。）\n\n六、信封。芬恩收。媽媽寄。\n（背面：Are you eating well?）\n\n七、便條，對摺兩次，沒有信封。\n（蠟）收。你兒子寄。\n（外面寫著：很急很急！）\n\n八、便條，用一根細鐵絲綁起來，沒有信封。\n（蠟）收。\n（沒有寫是誰寄的。右下角有三條短線，畫得跟刻的一樣用力。）",
+      "glossary": [
+        {
+          "word": "便條",
+          "meaning": "寫幾句話的小紙條，通常不用信封"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-one-fat-letter-p01-1",
+          "level": "retrieve",
+          "prompt": "哪兩封是卡片？",
+          "choices": [
+            "第一封和第二封",
+            "第三封和第四封",
+            "第五封和第六封",
+            "第七封和第八封"
+          ],
+          "answer": 1,
+          "explanation": "「三、卡片，正面畫著一顆豆子。」「四、卡片，正面畫著一只杯子。」"
+        },
+        {
+          "id": "q3-one-fat-letter-p01-2",
+          "level": "infer",
+          "prompt": "佛列的姐姐為什麼寫「進門的時候，頭低一點」？",
+          "choices": [
+            "門口的地上很滑",
+            "信上的字太小了",
+            "佛列長得很高",
+            "他做錯了事情"
+          ],
+          "answer": 2,
+          "explanation": "個子高的人走進矮矮的門，頭會撞到。姐姐人在遠方，還惦記著弟弟的頭。寫在信封外面的一句話，也看得出寄信的人是誰。"
+        },
+        {
+          "id": "q3-one-fat-letter-p01-3",
+          "level": "infer",
+          "prompt": "第八封是誰寄的？",
+          "choices": [
+            "鐵匠",
+            "莉茲",
+            "補衣服的",
+            "多姆"
+          ],
+          "answer": 0,
+          "explanation": "右下角有「三條短線」，那是鐵匠打的東西上都有的記號。用細鐵絲來綁信，也很像鐵匠會做的事。"
+        },
+        {
+          "id": "q3-one-fat-letter-p01-4",
+          "level": "interpret",
+          "prompt": "第七封寫著「很急很急」，卻沒有信封。寫的人大概怎麼了？",
+          "choices": [
+            "他不想讓人知道是誰寄的",
+            "他覺得有信封比較不好看",
+            "他不知道信要寄給誰",
+            "他等不及，寫完馬上就寄"
+          ],
+          "answer": 3,
+          "explanation": "便條短短的，摺一摺就能送，寫的人又說「很急很急」，連信封都來不及套。可見他一刻也不想等。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "prompt": "哨站裡只有一對媽媽和兒子。第七封和第八封，要交給誰？",
+      "options": [
+        {
+          "text": "第七封給尤安，第八封給鐵匠",
+          "next": "b05b"
+        },
+        {
+          "text": "第七封給鐵匠，第八封給尤安",
+          "next": "b05a"
+        },
+        {
+          "text": "兩封都給鐵匠",
+          "next": "b05b"
+        }
+      ]
+    },
+    "b05b": {
+      "type": "line",
+      "speaker": "liz",
+      "text": "那不就退回給寄信的人了？「你兒子寄」，是寄給媽媽的。",
+      "en": "Look again. \"From your son.\" So who is it for?",
+      "listen": "son",
+      "next": "b05a"
+    },
+    "b05a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他們兩個，站得比一根竹竿還近！寄什麼信！",
+      "en": "They live in the same house! Why do they send letters?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "莉茲聳聳肩膀。信差只管送，不管問。她看看外面的大太陽，把信按在胸口，不肯出門。你問她是不是怕熱，她從帽子裡拿出一張摺得很小的紙。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "莉茲帽子裡的紙",
+      "text": "【為什麼天亮以前送】\n第一年夏天，我中午送信。走到一位老婆婆家，蠟曬軟了，信自己開了。\n她沒有罵我。她問：「你看過了？」我說沒有。她說：「好。」\n可是從那天起，她寫的信，都只剩下一行。\n所以我改成天亮以前送。人家說我怕熱，我就說對。說蠟的事，人家又要看我的信封。\n\n【萬一非得下午送】\n太陽往西邊下去，影子就往東邊長。人走在影子裡，信也走在影子裡。\n影子頭一個蓋到的，是西牆底下的食堂和洗衣房。\n再來是貨箱，還有西邊的塔。\n再來是旗桿旁邊，還有大門口。\n東牆底下的鐵匠爐，太陽要下山了才輪得到。那裡自己也會發熱，要等爐火封好。",
+      "glossary": [
+        {
+          "word": "封好",
+          "meaning": "把爐火用灰蓋起來，讓它慢慢睡著"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-one-fat-letter-p02-1",
+          "level": "infer",
+          "prompt": "老婆婆後來寫信，為什麼都只剩下一行？",
+          "choices": [
+            "她的紙快要用完了",
+            "她的手沒有力氣寫字",
+            "她怕信又被人看見",
+            "她沒有別的事想說"
+          ],
+          "answer": 2,
+          "explanation": "信在路上開過一次，她問：「你看過了？」雖然她說「好」，心裡還是不放心，要緊的話就不寫了。"
+        },
+        {
+          "id": "q3-one-fat-letter-p02-2",
+          "level": "interpret",
+          "prompt": "別人說莉茲怕熱，她為什麼就說「對」？",
+          "choices": [
+            "她真的很怕熱，不想騙人",
+            "她不想讓大家擔心信封不牢",
+            "她喜歡別人覺得她很奇怪",
+            "她沒有聽清楚別人說什麼"
+          ],
+          "answer": 1,
+          "explanation": "紙上寫著：「說蠟的事，人家又要看我的信封。」她寧可讓人笑她怕熱，也要大家放心寫信。"
+        }
+      ],
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "下午還很長。我們跟著影子走，日落以前送得完。",
+      "en": "We can walk in the shade. We will finish before night.",
+      "listen": "shade",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "影子從西牆底下爬出來了，剛好蓋到食堂的門。多姆在門口等著。羊皮飛龍也來了，說這一次牠不拿信，牠當屋頂。牠把翅膀張得平平的，走在莉茲的頭上。",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "照莉茲的紙，跟著影子走。八封信要怎麼送？",
+      "items": [
+        "食堂的多姆、洗衣房裡補衣服的女人",
+        "貨箱旁的芬恩、西邊塔下的佛列",
+        "旗桿旁的哈根、大門口的哥文",
+        "鐵匠爐旁的尤安和他媽媽"
+      ],
+      "hint": "從影子頭一個蓋到的地方開始",
+      "explanation": "太陽在西邊，影子往東邊長。所以西牆底下的食堂和洗衣房先涼，東牆底下的鐵匠爐最後才有影子。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dom",
+      "expr": "excited",
+      "text": "那是我的杯子！我刻的字！他把我的話寄回來給我了！",
+      "en": "That is my cup! Those are my words! He sent them back!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "一封，兩封。佛列低著頭走進塔門，才拆開來看。哈根把卡片拿到真的豆子旁邊，比了又比。影子長到哪裡，信就送到哪裡。走到東牆底下，太陽只剩一條邊，爐火也封好了。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "最後兩封，莉茲一手一封，同時交出去。鐵匠拆開尤安的，尤安拆開鐵匠的。兩個人讀完，都抬起頭，臉都紅了，也不知道是不是晚霞。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "我寫的是：「媽媽，吃晚飯了！我喊了三次！」",
+      "en": "I wrote: \"Mom! Dinner! I called three times!\"",
+      "listen": "dinner",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "text": "我寫的是：「聽見了。再打一根釘子就來。」",
+      "en": "I wrote: \"I hear you. One more nail!\"",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "莉茲看看信角的日子。那是四天前的晚飯。兩張便條放進同一只信袋，一起到長明城轉了一圈，再一起回來，路上黏得比誰都緊。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那天的晚飯呢？",
+      "en": "So who ate the dinner?",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "「涼了。」他們一起說。食堂那邊，多姆敲了三下鍋子。鐵匠把鎚子掛到牆上，沒有再打一根釘子。這一次，尤安只喊了一聲，她就站起來了。",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "補衣服的女人替莉茲把鞋底縫回去了。她穿上鞋子，明天天亮以前還要送信。羊皮飛龍請她等一等。牠清了清喉嚨，很小聲地問：「天亮以前，是多以前？」",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "before-dawn",
+      "title": "天亮以前",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    }
+  }
+}

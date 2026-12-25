@@ -1,0 +1,262 @@
+{
+  "questId": "q3-mister-east",
+  "title": "先看旗子",
+  "curriculum": [
+    "英 Ab-II-1"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "status": "published",
+  "zone": "chime-watch",
+  "giver": "洛可",
+  "note": "昨天剛到的帽子商人，來塔上送貨。他說塔裡住著三個人，一個叫 East，一個叫 South，一個叫 North。",
+  "needs": [
+    "done:ch-g3-eleventh-chime"
+  ],
+  "cast": {
+    "rocco": "洛可",
+    "auden": "奧登"
+  },
+  "beats": [
+    {
+      "object": "feather-pole",
+      "at": "a01",
+      "until": "b01",
+      "objective": "羽毛桿上掛著三頂帽子，底下站著一個沒見過的人。問他在找誰"
+    },
+    {
+      "object": "auden",
+      "at": "b01",
+      "objective": "帶洛可去找奧登，把三頂帽子的事弄清楚"
+    }
+  ],
+  "changes": [
+    {
+      "object": "auden",
+      "talk": [
+        "（他沒有抬頭看旗子。）奧登。……你沒有問？喔，我先練習一下。",
+        "帽子很好。「搶帽子」來過兩次，兩次都空手回去。"
+      ]
+    },
+    {
+      "object": "feather-pole",
+      "talk": [
+        "羽毛底下多掛了兩頂帽子，沒有名字。旁邊夾著一張紙條：“Two hats. No heads.” 兩頂帽子，找不到頭。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一個頭上疊著六頂帽子的男人，在塔底下轉了三圈。他叫洛可，是海民，昨天才剛到這裡。他把另外三頂帽子掛在羽毛桿上，對著塔頂喊了三個名字。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "rocco",
+      "text": "“Mister East! Mister South! Mister North!” 帽子到了！",
+      "en": "Mister East! Mister South! Mister North! Your hats are here!",
+      "listen": "hats",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "塔裡只有一個奧登呀。",
+      "en": "There is only one man. He is Auden.",
+      "listen": "only",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "rocco",
+      "text": "只有一個？我問過三次，三次都不一樣！",
+      "en": "Only one? I asked him three times!",
+      "listen": "three",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "他翻開訂貨單給你看。洛可聽到什麼，就照著聲音拼下來。他說 East 最好寫，中間那個長長的聲音，跟 tea 和 sea 一樣。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "洛可的訂貨單",
+      "text": "【訂貨單】昨天，塔底下。\n\n【早上】\n我問：“What is your name?”\n他抬頭看了一下，說：“East.”\n好名字！我叫了他一個早上。“East, good morning! East, hold this!” 他每次都抬頭，每次都點頭。\n帽子一頂。\n\n【中午】\n我說：“East, lunch!”\n他抬頭看了一下，說：“No. South.”\n原來是弟弟！長得一模一樣。\n帽子一頂。\n\n【晚上】\n我說：“Good night, South!”\n他抬頭看了好久，說：“North. Strong.”\n又一個！這個弟弟，力氣很大。\n帽子一頂，要大的。\n\n【我想不通的事】\n三兄弟從來不一起出來。\n三兄弟只有一雙靴子。",
+      "glossary": [
+        {
+          "word": "訂貨單",
+          "meaning": "記下客人要買什麼東西的單子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-mister-east-p01-1",
+          "level": "retrieve",
+          "prompt": "中午，那個人說他是誰？",
+          "choices": [
+            "East",
+            "South",
+            "North",
+            "Auden"
+          ],
+          "answer": 1,
+          "explanation": "【中午】那一段，他抬頭看了一下，說：「No. South.」"
+        },
+        {
+          "id": "q3-mister-east-p01-2",
+          "level": "infer",
+          "prompt": "洛可說，East 中間的聲音跟 tea、sea 一樣。下面哪一個字，中間也是這個聲音？",
+          "choices": [
+            "bed",
+            "hat",
+            "eat",
+            "box"
+          ],
+          "answer": 2,
+          "explanation": "tea 和 sea 裡面都有 ea，念起來是同一個長長的聲音。eat 裡面也有 ea，念起來也一樣。"
+        },
+        {
+          "id": "q3-mister-east-p01-3",
+          "level": "infer",
+          "prompt": "那個人每次回答以前，都先做什麼？",
+          "choices": [
+            "抬頭看上面",
+            "看自己的靴子",
+            "點三下頭",
+            "問洛可的名字"
+          ],
+          "answer": 0,
+          "explanation": "三段都寫著「他抬頭看了一下」「他抬頭看了好久」。塔頂上有什麼，會讓他每次都先看一眼？"
+        }
+      ],
+      "next": "a06"
+    },
+    "a06": {
+      "type": "choice",
+      "prompt": "抬頭看，再說出一個方向。那個人說的到底是什麼？",
+      "options": [
+        {
+          "text": "三個兄弟的名字",
+          "next": "a07b"
+        },
+        {
+          "text": "塔底下的三條路",
+          "next": "a07b"
+        },
+        {
+          "text": "風從哪一邊吹來",
+          "next": "a07a"
+        }
+      ]
+    },
+    "a07b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "塔頂上掛著什麼？想想他每次都在看的東西。",
+      "en": "What does he look at? It is on top of the tower.",
+      "next": "a07a"
+    },
+    "a07a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "他看的是旗子。你問他名字，他告訴你風。",
+      "en": "He looks at the flag. He tells you the wind.",
+      "listen": "flag",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "奧登正在塔門口寫風向。洛可站到他面前，把頭上六頂帽子一次摘下來，問得又慢又清楚：“What... is... your... name?” 奧登聽完，很有禮貌地點點頭，抬起頭去看旗子。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "偏偏就在這時候，風停了。旗子軟軟地垂下來，一動也不動。奧登等了一會兒。大家也等了一會兒。他頭一次沒有東西可以看，只好低下頭來，看著洛可。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "auden",
+      "text": "……沒有風。",
+      "en": "No wind.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "rocco",
+      "text": "“No, no! Not the wind. You!” 你！",
+      "en": "No, no! Not the wind. You!",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "四十年的問題",
+      "text": "奧登把筆放下。\n\n「你是問我？」他說。\n\n「問你。」\n\n「不是問風？」\n\n「不是問風。」\n\n奧登的臉慢慢紅了，從脖子一路紅到耳朵。\n\n「我在這裡四十年了。」他說，「爬到塔上來的人，每一個都很急。他們一開口，就是問我今天什麼風、下午什麼風、明天能不能走。問到後來，人家的嘴巴一張開，我的頭就自己抬起來了。」\n\n「那我昨天叫你 East 呢？」\n\n「我以為你在問風。早上是東風，沒有錯呀。」\n\n「中午呢？」\n\n「中午你說錯了，我就告訴你，是南風。」奧登說，「到了晚上，北風，很強。我想，這個賣帽子的人真是用功，一天問三次。」\n\n幼龍已經笑得滾到草地上去了。希爾薇轉過身，肩膀一直抖。\n\n洛可沒有笑。他把訂貨單翻到背面，拿好筆，等著。\n\n「我的名字，」奧登清了清喉嚨，「好久沒有人問了，我說說看。」\n\n塔頂的旗子動了一下。他的眼睛往上飄，飄到一半，又自己拉了回來。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "auden",
+      "text": "“My name is Auden.”",
+      "en": "My name is Auden.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "rocco",
+      "text": "“Hello, Auden! I am Rocco.”",
+      "en": "Hello, Auden! I am Rocco.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "choice",
+      "prompt": "三頂帽子，他只有一個頭。你陪他挑哪一種？",
+      "options": [
+        {
+          "text": "挑大的那一頂，北風來了也蓋得住耳朵",
+          "next": "b08a"
+        },
+        {
+          "text": "請洛可把三個名字都拆掉，再繡一個新的",
+          "next": "b08b"
+        }
+      ]
+    },
+    "b08a": {
+      "type": "narration",
+      "text": "大的那一頂一直蓋到眉毛。奧登說很好，這樣一來，要看旗子還得先把帽子推上去，他就會記得先聽人家問什麼。洛可拆掉 North，繡上五個字母。",
+      "next": "b09"
+    },
+    "b08b": {
+      "type": "narration",
+      "text": "洛可的針很快，三頂都拆了線。繡好一頂，他把字母念給奧登聽，奧登也跟著念。念到最後一個，兩個人的聲音一樣大。另外兩頂，先空著。",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "帽子裡面，現在縫著「AUDEN」。奧登沒有馬上戴，先翻過來，看了看裡面。坡底有人推著車子上來，遠遠就喊：「老人家，今天什麼風啊？」他抬起頭，看了一下旗子。",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "auden",
+      "text": "東風，不大。……我叫奧登。",
+      "en": "East wind. Not strong. And my name is Auden.",
+      "listen": "east",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "my-name-is",
+      "title": "沒有風的時候",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}

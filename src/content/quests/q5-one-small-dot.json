@@ -1,0 +1,275 @@
+{
+  "questId": "q5-one-small-dot",
+  "title": "停石的由來",
+  "curriculum": [
+    "英 Ab-III-1"
+  ],
+  "grade": 5,
+  "thread": "daily",
+  "status": "published",
+  "zone": "turnback-reef",
+  "giver": "朵兒",
+  "note": "朵兒要把木牌上少掉的那個點補回去。可是村子、船、狗和湯，全都叫停石。",
+  "needs": [
+    "done:m5-how-long-dark"
+  ],
+  "cast": {
+    "dorrie": "朵兒",
+    "bill": "比爾",
+    "leo": "里歐",
+    "hella": "海菈"
+  },
+  "beats": [
+    {
+      "object": "dorrie",
+      "at": "a01",
+      "until": "b01",
+      "objective": "朵兒捧著一小罐白漆，誰碰她的手肘她就瞪誰。去看看她要畫什麼"
+    },
+    {
+      "object": "stop-sign",
+      "at": "b01",
+      "until": "c01",
+      "objective": "點補上去了。到木牌旁邊，看看大家怎麼念"
+    },
+    {
+      "object": "stop-soup",
+      "at": "c01",
+      "objective": "太陽快下山了。到大鍋旁邊，跟全村的人一起決定"
+    }
+  ],
+  "changes": [
+    {
+      "object": "stop-sign",
+      "talk": [
+        "朝路的這一面，還是“Stop Rocks”，中間空得特別開。繞到朝海的那一面，字大了一倍：“Stop. Rocks.” 那個點有拳頭那麼大。",
+        "牌子底下多了一行小字：「村子叫停石。船請真的停。」"
+      ]
+    },
+    {
+      "object": "dorrie",
+      "talk": [
+        "朝海那一面的點，每個月由我描一次。爸爸說，這是燈台的工作。所以我現在有工作了。",
+        "停石今天看著牌子看了好久。牠應該不識字。……應該吧。",
+        "Rocks，socks，locks。你念念看，念到嘴巴打結，就換下一個人。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "朵兒捧著一小罐白漆，走一步，停一步。里歐拿著一把梯子跟在後面，梯子只有兩級。比爾走在最後，什麼也沒有拿，他說他負責看。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dorrie",
+      "expr": "determined",
+      "text": "那塊牌子少了一個點，我要把它補回去。",
+      "en": "That sign lost a dot, and I want to put it back.",
+      "listen": "dot",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "自從看懂了那本燈語簿，她每次經過木牌，都覺得牙齒癢。明明是「停。有石頭。」少了一個點，兩句話就黏成一個名字，黏了好幾十年。她要把它們分開，今天就要。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那這個村子呢？以後叫「停」，還是叫「石」？",
+      "en": "Then what about the village? Is it Stop, or is it Rocks?",
+      "listen": "village",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "朵兒的腳步慢了下來。這件事她沒有想過。村子叫停石村，倒扣在沙灘上的船叫停石號，大鍋裡的是停石湯，連坐在水邊的那隻老狗，也叫停石。比爾說，不如先問他奶奶，名字是怎麼來的。海菈一面說，他一面記。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "村名是這樣來的",
+      "text": "（海菈說，比爾記。）\n\n很久以前，這裡沒有村子，只有一塊牌子。\n\n立牌子的是一個老水手。他的船在這裡撞過一次礁石，他就撿了一塊船板，刻上 “Stop. Rocks.” 朝著海豎起來。意思是：停。有礁石。\n\n有一年，山裡來了一家人，趕著牛車，想找個地方住。他們看見牌子，請趕車的人念。趕車的人只懂一點點海語，一口氣就念完了：“Stop Rocks.” 他說，這裡叫停石。\n\n那家人覺得很好聽，就住了下來。那是海菈的奶奶的奶奶。\n\n牌子的漆每隔幾年要重描一次。有一回，描漆的人看見中間有一個小黑點，以為是蒼蠅留下的，好心把它擦掉了。\n\n從那以後，船也叫停石，湯也叫停石。\n\n（比爾寫的：狗跟牌子沒有關係。牠小時候走到石頭前面就停下來，所以叫停石。這是真的，牠現在也這樣。）",
+      "questions": [
+        {
+          "id": "q5-one-small-dot-p01-1",
+          "level": "retrieve",
+          "prompt": "牌子中間的那個點，是怎麼不見的？",
+          "choices": [
+            "老水手刻字的時候，忘了刻",
+            "描漆的人以為是髒東西，擦掉了",
+            "趕車的人念得太快，沒看見",
+            "山裡來的那家人，請人塗掉了"
+          ],
+          "answer": 1,
+          "explanation": "比爾記的是：描漆的人「以為是蒼蠅留下的，好心把它擦掉了」。老水手原本刻的 “Stop. Rocks.” 有點；趕車的人只是念得太快，沒有動過牌子。"
+        },
+        {
+          "id": "q5-one-small-dot-p01-2",
+          "level": "interpret",
+          "prompt": "老水手立這塊牌子，心裡最想對誰說話？",
+          "choices": [
+            "想在這裡蓋房子的人",
+            "趕著牛車路過的人",
+            "從海上開過來的船",
+            "每隔幾年來描漆的人"
+          ],
+          "answer": 2,
+          "explanation": "他自己的船撞過礁石，才把牌子「朝著海豎起來」，寫「停。有礁石。」這句話是說給海上的船聽的。"
+        },
+        {
+          "id": "q5-one-small-dot-p01-3",
+          "level": "evaluate",
+          "prompt": "有人說：「名字是念錯才來的，應該馬上改掉。」海菈說的這段往事裡，哪一件事最能用來反對他？",
+          "choices": [
+            "一家人喜歡它，一用就用了好幾代",
+            "牌子上的漆，每隔幾年就要重描一次",
+            "當年趕車的人，只懂得一點點海語",
+            "老狗也叫停石，可是跟牌子沒有關係"
+          ],
+          "answer": 0,
+          "explanation": "名字的來頭雖然是念錯，可是那家人「覺得很好聽，就住了下來」，一直用到海菈這一代。這個名字早就有自己的日子了。其他三件都是真的，卻說不出為什麼要留著它。"
+        }
+      ],
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "leo",
+      "text": "牌子是大家的。先補上去試一天，傍晚大家再決定。",
+      "en": "The sign belongs to everyone, so let us try it for a day.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "朵兒站上梯子的第一級，舌頭咬在嘴角，把筆尖按在兩個字中間，轉了半圈。白白的一個點，比豆子還小。她爬下來，退到路中間，看了又看，說這是她畫過最好的東西。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "第一個經過的是比爾。他念：“Stop.” 然後就站住了。他站在牌子前面，等著別人叫他走。第二個是賣鹽的牛車，牛不識字，車夫識字，車夫一拉繩子，後面三輛車也只好跟著停，一路停到村子口。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "中午，有人在鍋邊喊：「來喝停——石湯！」看鍋的婆婆聽見「停」，舀到一半的勺子就不動了，等人說可以，才倒進碗裡。芬恩彎腰往碗裡找了半天，問石頭在哪裡。只有老狗照舊。你們叫牠的名字，叫到一半停下來，牠歪著頭，等你們把話說完。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dorrie",
+      "text": "路上的人看得到點。海上的人呢？他們要用聽的。",
+      "en": "People on the road can see it, but ships have to hear it.",
+      "listen": "hear",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "於是大家做了一個實驗。朵兒坐在倒扣的停石號上當船，里歐站在木牌旁邊，朝她喊。風很大，浪一翻身，就吃掉一個音。朵兒把手放在耳朵後面，喊回來：“Stop. What?”",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "浪蓋掉了第二個字開頭的音，只聽得見後面的「-ocks」。朵兒猜了三個字，哪一個才是牌子上的？",
+      "options": [
+        {
+          "text": "Socks。開頭像漏風，嘶——",
+          "next": "b05a"
+        },
+        {
+          "text": "Rocks。開頭把舌頭往後捲，不碰牙齒",
+          "next": "b06"
+        },
+        {
+          "text": "Locks。開頭把舌尖頂在牙齒後面",
+          "next": "b05b"
+        }
+      ]
+    },
+    "b05a": {
+      "type": "narration",
+      "text": "“Stop. Socks!” 停，襪子！比爾馬上低頭看自己的腳，他沒有穿。Socks 是襪子。三個字的尾巴一模一樣，差別全在最前面。你請里歐再喊一次，喊慢一點。",
+      "next": "ch01"
+    },
+    "b05b": {
+      "type": "narration",
+      "text": "“Stop. Locks!” 停，鎖！全村只有燈油桶上了鎖，跟船一點關係也沒有。三個字的尾巴一模一樣，差別全在最前面。你請里歐再喊一次，喊慢一點。",
+      "next": "ch01"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dorrie",
+      "expr": "excited",
+      "text": "Rocks！礁石！中間要停，後面的音才不會被前面吃掉！",
+      "en": "Rocks! If you stop first, I can hear the next word!",
+      "listen": "stop",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "里歐又試了一次，這回不停，一口氣喊完。朵兒聽到的是一團糊糊的「絲答拉絲」。她在本子上寫：「給船的：一定要停。」寫完，她又看看村子裡的煙囪，咬著筆桿，另外畫了一條線，線的另一邊還空著。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "傍晚，全村的人端著碗站在大鍋旁邊。這一天，因為念到「停」就要停，大家做什麼都慢了一半，湯煮好的時候，魚都快睡著了。那幾輛牛車才走到村子的另一頭。海菈敲敲鍋邊，問要不要留著那個點。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "bill",
+      "text": "我在牌子前面站了一個早上。很好玩，可是我好餓。",
+      "en": "I stood there all morning. It was fun, but I am hungry.",
+      "listen": "hungry",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "hella",
+      "text": "給船看的字，一個點也不能少。給家裡人叫的名字，叫慣了就好。",
+      "en": "Ships need every dot, but we can keep our name.",
+      "listen": "keep",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "朵兒抬起頭來，把本子翻到那一條線。她總算知道另一邊要寫什麼了。牌子有兩面。一面朝著海，一面朝著路。「船看那一面，」她說，「我們看這一面。」",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "天還沒有黑，里歐把牌子朝海的那一面重新刷過，字寫得比原來大一倍。最後那個點留給朵兒。這一次她不用筆，用整個拳頭包著布，沾滿漆，用力蓋上去。朝路的那一面，她自己拿布，把早上的小白點輕輕擦掉了。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "smile",
+      "text": "所以，你們還是叫停石。",
+      "en": "So you are still the village of Stop Rocks.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "大家說對，然後都停了一下。沒有人叫他們停。老狗從水邊站起來，走到大鍋前面，看見那塊壓鍋蓋的石頭，坐了下來。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "ending",
+      "endingId": "two-sides-of-a-sign",
+      "title": "牌子有兩面",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    }
+  }
+}

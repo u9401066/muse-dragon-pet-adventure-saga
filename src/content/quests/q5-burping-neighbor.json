@@ -1,0 +1,379 @@
+{
+  "questId": "q5-burping-neighbor",
+  "title": "會打嗝的泥",
+  "grade": 5,
+  "curriculum": [
+    "自 INd-III-10"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "east-bridge",
+  "giver": "擺渡人",
+  "note": "河床邊有一堆會打嗝的泥。擺渡人說，它是全河岸最好的聽眾。",
+  "needs": [
+    "done:ch-g5-river-moved"
+  ],
+  "cast": {
+    "ferryman": "擺渡人",
+    "ron": "羅恩"
+  },
+  "beats": [
+    {
+      "object": "ferryman",
+      "at": "a01",
+      "until": "b01",
+      "objective": "擺渡人又在跟那堆泥抱怨生意。去聽聽他說什麼"
+    },
+    {
+      "object": "burping-mud",
+      "at": "b01",
+      "until": "c01",
+      "objective": "到泥堆那邊去，站在二十步外的地方看"
+    },
+    {
+      "object": "ferryman",
+      "at": "c01",
+      "objective": "傍晚了。照說好的，去擺渡人的船上坐一坐"
+    }
+  ],
+  "changes": [
+    {
+      "object": "burping-mud",
+      "talk": [
+        "一堆灰色的泥，中間有個小洞。咕嚕，咕嚕，嗝。石頭圈放得好大，離它二十步。舊木牌還在：「看就好。不要靠近，不要點火。」",
+        "圈子外面的地上，有一雙並得很攏的草鞋印。站在這裡，聲音剛好聽得見。"
+      ]
+    },
+    {
+      "object": "ferryman",
+      "ending": "at-least-it-listens",
+      "talk": [
+        "傍晚不要安排別的事！鴨子的故事，今天說到第七隻。",
+        "我還是會去跟它說兩句。朋友不可以有了新的，就忘了舊的。"
+      ]
+    },
+    {
+      "object": "ferryman",
+      "ending": "your-turn-tomorrow",
+      "talk": [
+        "羅恩說到第五十三顆石頭了。我一句也沒有打斷！……我咳了兩聲，那不算。",
+        "聽人說話，跟撐船一樣，要站得穩。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "擺渡人站在河邊，跟一堆灰泥講道理。「今天又一個客人也沒有，」他說，「你評評理，這樣對嗎？」泥堆中間的小洞鼓起一個泡泡，越鼓越大。咕嚕，咕嚕，嗝。擺渡人轉過頭來看你們，意思是：聽見了吧？",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "ferryman",
+      "text": "整條河邊，就只有它肯聽我說話。別人聽三句就走，它從來不走。",
+      "en": "No one else listens to me, but this mud never walks away.",
+      "listen": "listens",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "……它沒有腳呀。",
+      "en": "It has no feet.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "羅恩提著一籃圓石頭走過來。泥堆外面本來圍著一圈石頭，前幾天下過雨，灰泥流下來，把好幾塊都蓋住了。他要把圈子往外移，移到離泥堆二十步的地方。擺渡人張開兩隻手，擋在他前面，一步也不肯讓。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "ron",
+      "text": "那些泥看起來乾了，踩下去會陷。冒出來的氣，碰到火會燒。圈子一定要放大。",
+      "en": "The mud looks dry, but you will sink. And that gas can burn!",
+      "listen": "sink",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "ferryman",
+      "text": "二十步！隔著二十步，它怎麼聽得見我說話？",
+      "en": "Twenty steps! How can it hear me from there?",
+      "listen": "twenty",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "擺渡人說他有證據，從船上搬來一塊木板，上面記著他說過的話，還有泥的回答。羅恩哼了一聲，從籃子底下也抽出一塊。他說，他最受不了人家亂算，所以自己也來數過。兩塊木板一起塞到你手上。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "兩塊木板",
+      "text": "【擺渡人的】\n\n第一天　我說，今天一個客人也沒有。它說：嗝。（它也覺得這樣很不應該。）\n\n第二天　我說，我的船擦得比誰都亮。它沒有出聲。（它在想。）過了一會兒，嗝。（想好了。）\n\n第三天　我問，水還會不會回來。它一連嗝了兩聲。（一聲是會，兩聲是一定會。）\n\n第四天　我說，羅恩這個人太愛計較。嗝！（這一聲最響。）\n\n【羅恩的】\n\n第四天　早上，擺渡的還沒有來。我站在圈子外面數，太陽從第一棵柳樹走到第二棵柳樹，它嗝了三十下。\n下午，擺渡的來了，說個不停。一樣長的時間，三十一下。\n（他說我的那一句，是剛好碰上的。）\n\n第五天、第六天　下雨，沒有去。\n\n第七天　天晴。泥堆矮了一截。雨水從上面沖下來，沖出七條小溝，把泥帶到底下，攤成一把扇子，蓋住了九塊石頭。\n只有北面，去年長滿了草。草根抓著泥，那一面一條溝也沒有，石頭也都還看得見。\n\n【擺渡人後來添在最底下的】\n\n下雨那兩天，它也在嗝。我站在岸上，遠遠聽見的。\n\n下雨天，不會有別人出來跟它說話。",
+      "glossary": [
+        {
+          "word": "計較",
+          "meaning": "什麼都要算得清清楚楚，不肯讓一點"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-burping-neighbor-p01-1",
+          "level": "infer",
+          "prompt": "羅恩為什麼要在擺渡人還沒來的時候，先去數一次？",
+          "choices": [
+            "他想趁沒有人，把石頭圈移走",
+            "他想早一點數完，下午好休息",
+            "他想知道，沒人說話它嗝不嗝",
+            "他想知道擺渡人每天幾點才來"
+          ],
+          "answer": 2,
+          "explanation": "他早上數一次，下午擺渡人說話時，用「一樣長的時間」再數一次。兩個數目放在一起，才看得出說話有沒有關係。"
+        },
+        {
+          "id": "q5-burping-neighbor-p01-2",
+          "level": "infer",
+          "prompt": "同樣下了兩天雨，北面為什麼沒有沖出小溝？",
+          "choices": [
+            "北面的草根把泥抓牢了",
+            "北面的雨下得比較小",
+            "北面的泥已經全部流光了",
+            "北面有羅恩新放的石頭"
+          ],
+          "answer": 0,
+          "explanation": "木板上寫著：「草根抓著泥，那一面一條溝也沒有。」其他幾面沒有草，雨水就把泥一路帶走，攤到底下。"
+        },
+        {
+          "id": "q5-burping-neighbor-p01-3",
+          "level": "evaluate",
+          "prompt": "擺渡人說：「我一說話，它就回答。」兩塊木板上，哪一項最能讓人懷疑這句話？",
+          "choices": [
+            "第三天，它一連嗝了兩聲",
+            "早上三十下，下午三十一下",
+            "下雨以後，泥堆矮了一截",
+            "第四天，罵羅恩的時候最響"
+          ],
+          "answer": 1,
+          "explanation": "一樣長的時間，說話和不說話只差一下。要是它真的在回答，沒有人說話的時候就應該安靜得多。"
+        },
+        {
+          "id": "q5-burping-neighbor-p01-4",
+          "level": "interpret",
+          "prompt": "擺渡人最後添的兩行字，說的是泥，也說出了自己的什麼？",
+          "choices": [
+            "他覺得雨聲比泥聲好聽",
+            "他後悔把泥的話記下來",
+            "他打算把船搬到泥堆旁邊",
+            "他自己也沒有人可以說話"
+          ],
+          "answer": 3,
+          "explanation": "他在意的是下雨天「不會有別人出來跟它說話」。會替一堆泥想到這件事的人，多半自己也嘗過沒有人說話的滋味。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你們站在羅恩說的地方，離泥堆二十步。從這裡看得見一條一條的小溝，也看得見那把灰灰的扇子，邊上有兩塊石頭只露出一點點頂。泡泡鼓起來，破了。嗝。聲音傳到這裡，還是清清楚楚。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "「你看，聽得見嘛。」羅恩說。「它聽不聽得見我，又不一樣！」擺渡人還是不肯退，兩隻草鞋站在舊圈子外面，緊緊挨著石頭。硬拉他是沒有用的。希爾薇要你想一想，他真正捨不得的是什麼，再拿一樣東西跟他換。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "choice",
+      "prompt": "你要拿什麼，跟擺渡人換那二十步？",
+      "options": [
+        {
+          "text": "一張舒服的椅子，擺在二十步外面",
+          "next": "b04a"
+        },
+        {
+          "text": "一支牛角做的喇叭，讓他說得更大聲",
+          "next": "b04b"
+        },
+        {
+          "text": "每天傍晚，有人到他的船上聽他說話",
+          "next": "b05"
+        }
+      ]
+    },
+    "b04a": {
+      "type": "narration",
+      "text": "「椅子？」擺渡人指著他的渡船，「我有二十四個位子，每天都擦。」他說到這裡，望著那一排一排空空的長凳，忘了自己還要說什麼。看來，他缺的不是坐的地方。",
+      "next": "b03"
+    },
+    "b04b": {
+      "type": "narration",
+      "text": "「我自己的聲音，我聽得可清楚了，」擺渡人說，「我怕的是沒有人聽。」話一出口，他自己嚇了一跳，趕快補了一句：「我是說，沒有泥聽。」羅恩看了他一眼，把手裡的石頭放回籃子。",
+      "next": "b03"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "擺渡人不說話了。泥堆嗝了一聲，他也沒有轉頭去理它。他低著頭，把胸前的軟木一塊一塊撥正，撥完一遍，又問了一次，問得很小聲，不知道是問你，還是問那堆泥。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "ferryman",
+      "text": "每天嗎？下雨天也來？",
+      "en": "Every day? Even when it rains?",
+      "listen": "rains",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "下雨天不下河床。你上岸來，我們在客棧等你。",
+      "en": "Not in the riverbed. When it rains, come up to the inn.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "ron",
+      "text": "……我也去，跟柯莉輪流。我順便數一數，你一天說幾句。",
+      "en": "Corly and I can take turns. I will count your words, too.",
+      "listen": "count",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "ferryman",
+      "expr": "surprised",
+      "text": "你看！我就說他太愛計較！",
+      "en": "You see? I told you he counts everything!",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "嗝。泥堆這一聲又圓又響。擺渡人和羅恩一起轉過頭去，等它再說一次。它不說了。這一次，誰也說不準它回答的是哪一個人。",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "擺渡人往後退了一步，再退一步，退到第二十步，站好。羅恩和希爾薇把石頭排在他腳尖前面，圍成新的一圈，連有草的那一面也沒有省。舊木牌換了地方，字還是一樣：「看就好。不要靠近，不要點火。」",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "河走了以後，渡船上第一次坐了人。太陽正要下山，羅恩坐第一排，手裡拿著炭筆。你和希爾薇坐第二排。幼龍一個人坐了一整排，牠剛在客棧吃了三碗豆子湯。擺渡人站在船頭，把草帽拿下來，又戴上，忽然不曉得該從哪裡說起。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "ferryman",
+      "text": "我……我今天，又一個客人也沒有。",
+      "en": "Today, I had no customers again.",
+      "listen": "customers",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "大家等他往下說。安安靜靜的船上，幼龍的肚子裡有一樣東西慢慢往上走，咕嚕，咕嚕。牠想用兩隻前腳摀住，沒有來得及。「嗝！」整條船都聽見了。擺渡人瞪著牠，瞪了又瞪，拍著船舷大笑起來。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "ferryman",
+      "expr": "smile",
+      "text": "連時候都一樣準！好，好，我接著說！",
+      "en": "You even burp at the right time! Good, let me go on!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "他說了好多，說水，說船，說從前有個客人帶著十隻鴨子。羅恩數到五十句，就忘了往下數。天快黑了，擺渡人才停下來喘口氣，問：「明天，你們還想聽嗎？」",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "擺渡人望著你，等你回答。你說……",
+      "options": [
+        {
+          "text": "「想。鴨子後來怎麼樣了？」",
+          "next": "d01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "mud-more-ducks"
+            }
+          ]
+        },
+        {
+          "text": "「想。可是明天，也聽聽羅恩說好不好？」",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "mud-take-turns"
+            }
+          ]
+        }
+      ]
+    },
+    "d01": {
+      "type": "narration",
+      "text": "「鴨子的事，三天都說不完！」擺渡人說。他送你們上岸，自己又走到新的石頭圈外面，沒有提燈，站在二十步的地方，跟那堆泥說晚安，說他明天很忙，傍晚有約，不能待太久。泥堆過了好一會兒，嗝。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "ferryman",
+      "text": "你看，它說沒關係。……至少，它有在聽。",
+      "en": "You see? It does not mind. At least it is listening.",
+      "next": "end-a"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "羅恩愣住了。從來沒有人請他說話。他清清喉嚨，說他家菜園的石頭一共兩百零六顆，每一顆是從哪裡撿來的，他都記得。擺渡人聽了一句，屁股動了動；聽到第三句，手已經扶著船舷，又乖乖放回膝蓋上。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "「原來聽人說話這麼累，」他們走了以後，擺渡人沒有提燈，走到新的石頭圈外面，對著那堆泥說，「你聽了我這麼多年，辛苦你了。」他站在二十步外，第一次什麼也沒有抱怨，等著。咕嚕，咕嚕，嗝。",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "ferryman",
+      "text": "不客氣。明天換你說。",
+      "en": "You are welcome. Tomorrow it is your turn.",
+      "next": "end-b"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "at-least-it-listens",
+      "title": "至少它有在聽",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        },
+        {
+          "kind": "item",
+          "id": "hearth-bean-stew"
+        }
+      ]
+    },
+    "end-b": {
+      "type": "ending",
+      "endingId": "your-turn-tomorrow",
+      "title": "明天換你說",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        },
+        {
+          "kind": "item",
+          "id": "hearth-bean-stew"
+        }
+      ]
+    }
+  }
+}

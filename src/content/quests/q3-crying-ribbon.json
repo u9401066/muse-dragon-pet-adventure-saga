@@ -1,0 +1,308 @@
+{
+  "questId": "q3-crying-ribbon",
+  "title": "每天早上都哭的布條",
+  "grade": 3,
+  "curriculum": [
+    "自 INc-II-6"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "east-post",
+  "giver": "哥文",
+  "note": "昨天晚上沒有下雨，晾在外面的布條卻溼了。哥文說，它在哭。",
+  "needs": [
+    "done:ch-g3-never-out"
+  ],
+  "cast": {
+    "gowen": "哥文",
+    "dom": "多姆"
+  },
+  "beats": [
+    {
+      "object": "gowen",
+      "at": "a01",
+      "until": "b01",
+      "objective": "哥文有一件事不敢大聲說。去聽聽看"
+    },
+    {
+      "object": "dom",
+      "at": "b01",
+      "until": "c01",
+      "objective": "到食堂去，請多姆說說水的事"
+    },
+    {
+      "object": "tent-b",
+      "at": "c01",
+      "objective": "第二天早上，到收了一半的帳篷旁邊，看看繩子上的布條"
+    }
+  ],
+  "changes": [
+    {
+      "object": "tent-b",
+      "talk": [
+        "繩子上並排掛著兩條布條。沒有雲的早上，兩條都掛著小水珠，太陽一出來就亮晶晶的。",
+        "帳篷的繩子沒有再解開了。哥文說，要留給布條掛。"
+      ]
+    },
+    {
+      "object": "gowen",
+      "talk": [
+        "今天早上沒有溼。昨天晚上雲好厚，蓋得好好的。",
+        "兩條都溼了，兩條都沒有哭。我、我問過了。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "哥文看看左邊，看看右邊，確定沒有人在聽，才把你拉到帳篷旁邊。帳篷的繩子上晾著一條布條，是補旗子剩下來的。他說話的聲音，小得跟蚊子一樣。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "gowen",
+      "expr": "sad",
+      "text": "這條布條，它、它每天早上都在哭。",
+      "en": "This ribbon cries every morning.",
+      "listen": "morning",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你摸摸布條。現在是下午，太陽這麼大，它乾乾的，還有一點燙手。哥文說，早上可不是這樣。早上一摸，溼的，涼的，尾巴還掛著一滴。可是昨天晚上一滴雨也沒有下。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "布條為什麼要哭？有人罵它嗎？",
+      "en": "Why does it cry?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "它一個人掛在外面，晚上那麼黑。換成是我，我、我也……沒有啦，我不會。",
+      "en": "It is alone in the dark. Poor thing.",
+      "listen": "alone",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "他不好意思去問別人，全都寫在值班用的小本子裡，藏在帽子底下。他想了一下，把帽子拿起來，本子遞給你。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "哥文的小本子",
+      "text": "第一天。晚上沒有雲，星星好多，也沒有風。早上，布條溼了。佛列說夜裡沒有下雨。\n\n第二天。一樣沒有雲，沒有風。布條又溼了。我替它擰一擰，跟它說沒事了。\n\n第三天。晚上雲好厚，一顆星星也沒有。早上布條是乾的。它昨天大概心情很好。\n\n第四天。沒有雲，星星好多。我多掛了一條乾的，跟它作伴。早上去看，兩條都溼了。糟糕，新來的也學會了。\n\n第五天。沒有雲，沒有風。我把新來的那一條，掛在帳篷裡面。早上，外面那條溼了，裡面那條是乾的。有屋頂，它就不怕了。\n\n今天早上我蹲下來看，才看見草也是溼的，梯子是溼的，水桶的外面也是溼的。\n\n原來整個哨站都在哭，只有我不知道。",
+      "glossary": [
+        {
+          "word": "作伴",
+          "meaning": "陪在旁邊，讓對方不會孤單"
+        },
+        {
+          "word": "擰",
+          "meaning": "抓住兩頭用力轉，把水擠出來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-crying-ribbon-p01-1",
+          "level": "retrieve",
+          "prompt": "哪一天早上，布條是乾的？",
+          "choices": [
+            "第一天",
+            "第二天",
+            "第三天",
+            "第四天"
+          ],
+          "answer": 2,
+          "explanation": "第三天寫著：「早上布條是乾的。」別的早上，掛在外面的布條都溼了。"
+        },
+        {
+          "id": "q3-crying-ribbon-p01-2",
+          "level": "infer",
+          "prompt": "布條要溼掉，前一天晚上都是什麼樣子？",
+          "choices": [
+            "沒有雲，看得見好多星星",
+            "雲很厚，一顆星星也沒有",
+            "下過一點點小雨，又停了",
+            "佛列在帳篷旁邊走來走去"
+          ],
+          "answer": 0,
+          "explanation": "第一、二、四、五天都寫著沒有雲。雲很厚的第三天，布條反而是乾的。"
+        },
+        {
+          "id": "q3-crying-ribbon-p01-3",
+          "level": "infer",
+          "prompt": "第五天，兩條布條哪裡不一樣？",
+          "choices": [
+            "一條是舊的，一條比較長",
+            "一條擰過，一條沒有擰過",
+            "一條晚上掛，一條早上掛",
+            "一條在外面，一條有屋頂"
+          ],
+          "answer": 3,
+          "explanation": "新來的那條掛在帳篷裡面，上面有帳篷遮著，早上是乾的；掛在外面的那條溼了。"
+        },
+        {
+          "id": "q3-crying-ribbon-p01-4",
+          "level": "interpret",
+          "prompt": "「原來整個哨站都在哭，只有我不知道。」從這句話看，哥文是怎樣的人？",
+          "choices": [
+            "很愛哭，看見水就難過",
+            "看見溼了，先擔心它難過",
+            "很怕弄溼衣服，天天檢查",
+            "喜歡編故事，嚇一嚇別人"
+          ],
+          "answer": 1,
+          "explanation": "草、梯子和水桶溼了，他沒有嫌麻煩，反而怪自己沒有早一點發現它們在難過。"
+        }
+      ],
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "草和水桶也溼了……去問多姆吧。水的事，煮湯的人最懂。",
+      "en": "Let us ask Dom. He knows water.",
+      "listen": "water",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "食堂裡很熱。多姆剛從井裡提了一桶水上來，冰冰的。他倒滿一杯，放在桌上，又放了一只空杯子在旁邊。過了一會兒，裝水的那一杯，外面冒出一顆一顆小水珠。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "gowen",
+      "expr": "surprised",
+      "text": "杯子也哭了！",
+      "en": "The cup is crying, too!",
+      "listen": "cup",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "choice",
+      "prompt": "杯子外面的小水珠，是從哪裡來的？你猜。",
+      "options": [
+        {
+          "text": "杯子破了，水漏出來了",
+          "next": "b04a"
+        },
+        {
+          "text": "從空氣裡跑來的",
+          "next": "b04b"
+        },
+        {
+          "text": "多姆的手太溼，沾到的",
+          "next": "b04c"
+        }
+      ]
+    },
+    "b04a": {
+      "type": "narration",
+      "text": "多姆用手指頭指著杯子裡的水。滿滿的，一點也沒有少。他把外面擦乾，一會兒，水珠又冒出來了。旁邊那只空杯子沒有變冰，外面乾乾的，什麼也沒有。",
+      "next": "b05"
+    },
+    "b04b": {
+      "type": "narration",
+      "text": "哥文不相信，伸手在空氣裡抓了一把，手心乾乾的。多姆把杯子外面擦乾，一會兒，水珠又冒出來了。旁邊那只空杯子沒有變冰，外面什麼也沒有。",
+      "next": "b05"
+    },
+    "b04c": {
+      "type": "narration",
+      "text": "多姆把手擦乾，也把杯子擦乾，退後三步，兩隻手舉得高高的。一會兒，水珠又自己冒出來了。旁邊那只空杯子，他剛才也摸過，外面什麼也沒有。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "哥文，我問你。湯煮久了會變少。少掉的水，跑到哪裡去了？",
+      "en": "The soup gets less. Where does the water go?",
+      "next": "b05a"
+    },
+    "b05a": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "變成熱氣，飛、飛到空氣裡去了。再來就看不見了。",
+      "en": "It goes up into the air.",
+      "listen": "air",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "看不見，可是還在。碰到冰冰的東西，它就又跑出來了。",
+      "en": "It is still there. It meets a cold thing and comes back.",
+      "listen": "cold",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "哥文盯著杯子，嘴巴一動一動的。白天曬乾的水，晚上變冷的布，沒有雲的夜……你把他的小本子翻到新的一頁，替他一件一件排下來。",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "布條上的水，是怎麼來的？",
+      "hint": "從白天的大太陽開始，排到第二天早上",
+      "items": [
+        "大太陽把地上的水曬乾，水跑進空氣裡",
+        "天黑了，沒有雲蓋著，布條越來越冷",
+        "空氣裡看不見的水，碰到冷冷的布條",
+        "布條上冒出小水珠，早上一摸就溼了"
+      ],
+      "explanation": "白天跑掉的水沒有不見，只是藏在空氣裡。夜裡布條變冷，水碰到它，就變回一顆一顆小水珠。有雲蓋著，或是有帳篷遮著，布條沒有那麼冷，就不容易溼。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "第二天一早，你們又去看。昨晚星星好多。兩條布條並排掛在繩子上，都溼了，尾巴各掛著一滴。太陽剛出來，草上、梯子上、帳篷上，亮晶晶的，整個院子都在發光。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "gowen",
+      "expr": "gentle",
+      "text": "我知道了，是水回來了。……好漂亮。",
+      "en": "I know now. The water came back.",
+      "listen": "back",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "它又沒有在哭，你怎麼還掛兩條？",
+      "en": "It is not crying. Why two ribbons?",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "哥文把兩條布條拉近一點，讓它們的尾巴碰在一起。他的臉有一點紅，這一次，他說得很順，一個字也沒有卡住。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "gowen",
+      "expr": "smile",
+      "text": "沒有哭，也可以有人陪呀。",
+      "en": "It can still have a friend.",
+      "listen": "friend",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "two-ribbons",
+      "title": "兩條一起掛",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}

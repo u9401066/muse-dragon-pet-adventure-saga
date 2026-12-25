@@ -1,0 +1,585 @@
+{
+  "questId": "q5-sixteen-years-wages",
+  "title": "十六年的工錢",
+  "curriculum": [
+    "數 N-5-16",
+    "綜 Cb-III-3"
+  ],
+  "grade": 5,
+  "thread": "greywater",
+  "status": "published",
+  "zone": "east-bridge",
+  "giver": "寇爾",
+  "note": "巴特背著鍋子走了十天，到了客棧，卻不敢走出來。他圍裙裡藏著一張工錢單。",
+  "needs": [
+    "done:m5-same-winter"
+  ],
+  "cast": {
+    "kober": "寇爾",
+    "bart": "巴特"
+  },
+  "beats": [
+    {
+      "object": "sh-kober",
+      "at": "a01",
+      "until": "b01",
+      "objective": "寇爾在路口擺了兩支湯匙，擺了又擺。問他在等誰"
+    },
+    {
+      "object": "yw-bart",
+      "at": "b01",
+      "until": "c01",
+      "objective": "順著洋蔥味進客棧，看看爐子前面的人"
+    },
+    {
+      "object": "sh-kober",
+      "at": "c01",
+      "objective": "陪巴特把湯端到路口，把工錢單念給寇爾聽"
+    }
+  ],
+  "adds": [
+    {
+      "id": "yw-bart",
+      "kind": "npc",
+      "sprite": "bart",
+      "name": "巴特",
+      "at": [
+        8,
+        3
+      ],
+      "room": "inn-hall",
+      "when": "before",
+      "talk": [
+        "水加過三次了，再煮就要變成粥了。……他還在路口嗎？",
+        "我這個人不坐。一坐下來，鍋子就會燒焦。"
+      ]
+    },
+    {
+      "id": "yw-salt",
+      "kind": "clue",
+      "sprite": "barrel",
+      "name": "一桶山上的鹽",
+      "at": [
+        11,
+        5
+      ],
+      "room": "inn-hall",
+      "when": "after",
+      "talk": [
+        "巴特留下來的鹽，蓋子上結著一圈白霜。愛爾莎用粉筆在桶子上寫了：「寇爾的湯，請先問他。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "sh-kober",
+      "ending": "three-days-made-up",
+      "talk": [
+        "工錢我收了，分成四份。三小時十二分，他們一分鐘也不肯少站。",
+        "巴特寫了「補班」。他寫錯一筆，我沒有告訴他。",
+        "湯太鹹。我喝了三天。"
+      ]
+    },
+    {
+      "object": "sh-kober",
+      "ending": "bring-your-own-spoon",
+      "talk": [
+        "湯匙要擺三支。司庫大人不知道哪一天來，先擺著。",
+        "現在一個人站三小時十二分。這是我算的。",
+        "湯太鹹。我喝了三天。"
+      ]
+    }
+  ],
+  "remembers": {
+    "name": "寇爾",
+    "note": "無聲穀窖的看門人。葛蘭開給他四條工錢，他劃掉三條，只留下「缺勤，一次」。他說，那扇門裡還有兩個人。"
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "路口的欄杆上擺著兩支湯匙，一支左，一支右，中間空著一隻手掌寬。寇爾把左邊那支轉正，退後一步，又上前轉回來。太陽剛過頭頂，客棧那邊飄來一陣洋蔥味。他沒有回頭，背卻挺得更直了。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "他到了。中午以前就到了。",
+      "en": "He is here. He came before noon.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "誰？你看見他了嗎？",
+      "en": "Who is here? Did you see him?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "「沒有看見。」寇爾說，他是聽見的。鍋蓋敲鍋邊，兩下；長勺子敲鍋底，一下。他從前在山上守倉門，守了九年，這個聲音一天響三次，閉著眼睛也認得。敲鍋子的人叫巴特，是穀窖的廚子。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那你怎麼不進去找他？",
+      "en": "Then why don't you go in and see him?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "他沒有出來叫我。……你們去看，他在做什麼。",
+      "en": "He didn't come out and call me. Go and see what he is doing.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "說完，他拿起一支湯匙，用袖子裡裡外外擦過，再擺回去，擺的還是原來的地方。幼龍已經朝著洋蔥味跑出去好遠了。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "客棧的爐子讓人占了。愛爾莎自己退到門邊，手上空空的，不知道該站哪裡。爐子前面有個圓肚子的老人，鼻子紅紅的，毛衣袖子捲到手肘，正拿一支很長的勺子攪湯。他腳邊放著一只木桶，桶蓋上結著一圈白白的鹽。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "你們從路口來的？他在做什麼？",
+      "en": "Did you come from the crossroads? What is he doing?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "他在擺湯匙！擺了好多次！",
+      "en": "He is putting out the spoons. He did it many times!",
+      "listen": "spoons",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "巴特哼了一聲，背過身去，揉了揉鼻子。他走了十天，翻過兩座山，一路上都在想見了面要說什麼，想好了一大篇。走到路口，看見那個背影，一句也不剩，只好繞到客棧後門，先煮湯。這鍋湯從早上煮到現在，水已經加過三次。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "湯我敢端出去。這張紙，我不敢。",
+      "en": "I can take the soup out to him. I can't give him this paper.",
+      "listen": "paper",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "他從圍裙裡摸出一張摺好的紙，紙角沾著麵粉。寫的人叫葛蘭，是穀窖的司庫，管帳的。十六年前，三個人守著同一座穀窖：一個算帳，一個看門，一個煮飯。後來看門的走了，再也沒有領過工錢。巴特請你先念一遍，看看裡面有沒有罵人。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "工錢單",
+      "text": "付給：寇爾。　算的人：司庫葛蘭。　送的人：巴特。\n\n【第一條】守倉門，最後一個月。\n你沒有來領這個月的工錢。那時候窖裡的麥子快沒有了，門還是有人守，守到最後一袋出門為止。守門就是守門，跟裡面剩下多少沒有關係。照付。\n\n【第二條】守路口，十六年。\n來往的車夫都說，東邊的路口有一盞燈，天黑就亮，天亮才熄。夏天夜短，冬天夜長，下雪的晚上還要更長。我把長的短的拉平，再扣掉你添油、喝粥的時候，一晚算九小時三十六分。做滿八小時是一工。五個晚上，合幾工？\n這一格我空著。有一年冬天，窖裡的數目我算錯了，你算的是對的。這一次，請你先算。\n\n【第三條】八百八十袋。\n那年十二月九日，巴特來告訴我，看門的人算出來，麥子只剩八百八十袋。我說：「夠。」我沒有請你進來，也沒有問你是怎麼算的。後來我翻了你的門簿，才知道你算了三遍。三遍都要付錢。\n\n【第四條】缺勤，一次。\n最後一袋麥出門那天，你把鑰匙放在巴特的砧板上，走了。沒有人來換班。照規矩，簿子上要寫「缺勤，一次」。要不要寫，我想了三個晚上。你的門簿從來沒有漏記過一天，我也不敢漏。\n這一條不扣錢。\n\n四條寫完了。一共多少錢，我沒有寫在紙上，怕你看見就不收了。錢縫在巴特的靴筒裡。",
+      "glossary": [
+        {
+          "word": "司庫",
+          "meaning": "替大家管錢、管糧食的人。"
+        },
+        {
+          "word": "缺勤",
+          "meaning": "該來做事的時候沒有來。"
+        },
+        {
+          "word": "砧板",
+          "meaning": "切菜時墊在底下的厚木板。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q5-sixteen-years-wages-p01-1",
+          "level": "infer",
+          "prompt": "照第二條來算，守五個晚上一共是幾小時？合幾工？",
+          "choices": [
+            "四十五小時，不到六工",
+            "四十八小時，剛好六工",
+            "五十小時，比六工多一點",
+            "四十六小時半，不到六工"
+          ],
+          "answer": 1,
+          "explanation": "一晚九小時三十六分，五個晚上是四十五小時，再加上一百八十分。一百八十分是三小時，合起來四十八小時。「做滿八小時是一工」，四十八除以八，剛好六工。"
+        },
+        {
+          "id": "q5-sixteen-years-wages-p01-2",
+          "level": "interpret",
+          "prompt": "第二條的那一格，葛蘭為什麼「空著」？",
+          "choices": [
+            "他不知道一工是幾小時",
+            "他怕巴特在路上偷看答案",
+            "他算過，可是忘了寫上去",
+            "他想讓算對過的人先算"
+          ],
+          "answer": 3,
+          "explanation": "他寫了「有一年冬天，窖裡的數目我算錯了，你算的是對的。這一次，請你先算」。從前沒有問寇爾，這一次他把位子留給寇爾。"
+        },
+        {
+          "id": "q5-sixteen-years-wages-p01-3",
+          "level": "infer",
+          "prompt": "哪一條的工錢，付的是十六年前葛蘭沒有好好聽的事？",
+          "choices": [
+            "第一條，守倉門",
+            "第二條，守路口",
+            "第三條，八百八十袋",
+            "第四條，缺勤一次"
+          ],
+          "answer": 2,
+          "explanation": "第三條寫著，寇爾算出「麥子只剩八百八十袋」，葛蘭只回答「夠」，「也沒有問你是怎麼算的」。"
+        },
+        {
+          "id": "q5-sixteen-years-wages-p01-4",
+          "level": "evaluate",
+          "prompt": "有人說：「葛蘭寫了『缺勤，一次』，可見他還在生寇爾的氣。」這句話站得住腳嗎？",
+          "choices": [
+            "站不太住，他也照實寫了自己的錯，又說這條不扣錢",
+            "站得住，因為他想了三個晚上，氣到現在還沒有消",
+            "站不太住，因為缺勤那天其實有人來換過班",
+            "站得住，因為四條裡只有這一條寫的是壞事"
+          ],
+          "answer": 0,
+          "explanation": "他寫「我算錯了」「我沒有請你進來」，自己的錯也一樣照寫；缺勤這一條又註明「不扣錢」。想了三個晚上，是在想該不該寫，不是在生氣。"
+        }
+      ],
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "bart",
+      "expr": "gentle",
+      "text": "沒罵人。……這麼多年的帳，他一條都沒有漏。",
+      "en": "He isn't angry. After all these years, he didn't forget one thing.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "巴特從鹽桶裡舀起一勺鹽，倒進鍋裡。攪一攪，看了看路口的方向，又舀半勺。他拿溼布包住鍋耳，把整鍋湯端起來，不讓人幫忙。希爾薇捧著一疊碗，你拿著那張紙。巴特走路叮叮噹噹的，錢都在靴子裡。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "兩個老人隔著一鍋湯站著。一個看鍋子，一個看路。鍋蓋讓熱氣頂得喀噠喀噠響，希爾薇把碗從左手換到右手，又換回左手。最後是幼龍先受不了。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "你們再不說話，湯就要冷了！",
+      "en": "If you don't say something, the soup will get cold!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "鍋底補過了。",
+      "en": "Someone fixed the bottom of that pot.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "補過四次。都是你走了以後補的。",
+      "en": "We fixed it four times. It was always after you left.",
+      "listen": "fixed",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "這樣就算打過招呼了。鍋子擱在路邊的大石頭上，工錢單攤在欄杆上。寇爾認得的字不多，請你念一條，他聽一條。他向希爾薇借了一枝炭筆。聽完第一條，他在上面畫了一條橫線，很直。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "那個月，倉是空的。守空屋子，不收錢。",
+      "en": "The granary was empty that month. I take no money for that.",
+      "listen": "empty",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "念到第二條，他要你停一下。空著的那一格，他看了好久。然後他在石頭上畫起短線，五條長的，五條短的，嘴裡念著數目。「四十八小時，六工。」他說。幼龍把你剛才算的紙舉起來對，一個數字也沒有差。巴特拿勺子在鍋邊敲了一下，算是拍手。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "kober",
+      "expr": "surprised",
+      "text": "這個他自己會算。他是留給我的。",
+      "en": "He can do this himself. He left it for me.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "可是他還是把第二條劃掉了。工錢該給現在站的人，他說。莫里、布莉和奧娜三個人輪，一人站一夜。可是夏天夜短，冬天夜長，輪到長夜的人吃虧，不如把一晚分成三份，誰也不多站。他把炭筆遞給你。",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "一晚九小時三十六分，三個人平分。每個人站多久？",
+      "options": [
+        {
+          "text": "三小時六分。",
+          "next": "x01"
+        },
+        {
+          "text": "三小時十二分。",
+          "next": "c10"
+        },
+        {
+          "text": "三小時三十六分。",
+          "next": "x02"
+        }
+      ]
+    },
+    "x01": {
+      "type": "narration",
+      "text": "寇爾拿三顆小石頭排在欄杆上，一顆算三小時，三六十八，還差著一截。九小時分得很乾淨，剩下的那三十六分，分成三份，一份不只六分。他把炭筆又遞了回來，一點也不急。",
+      "next": "ch01"
+    },
+    "x02": {
+      "type": "narration",
+      "text": "「那最後一個人就站不滿了。」寇爾說。九小時分給了三個人，三十六分卻讓每一個人都拿了一整份。零頭也要分成三份才行。他把石頭上的字抹掉，把炭筆又遞回來。",
+      "next": "ch01"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "三小時十二分。寇爾跟著念了兩遍，把它記牢，說晚上就去告訴他們三個。你接著念第三條。念到「我說：『夠。』」的時候，巴特轉過身去攪湯。那鍋湯根本不必攪。",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "kober",
+      "expr": "sad",
+      "text": "那天是你去說的。我躲在門邊。",
+      "en": "You went in and told him. I hid by the door.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "我說了，他不聽。換你去說，也一樣。",
+      "en": "He didn't listen to me. He wouldn't listen to you.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "那也該兩個人一起去。",
+      "en": "Still, we should have gone in together.",
+      "listen": "together",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "第三條也劃掉了。紙上只剩下最後一條。你念完「缺勤，一次」，等著他畫線。炭筆尖已經碰到紙了，卻一直沒有往旁邊走。過了一會兒，寇爾把炭筆還給希爾薇。",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "這條留著。這條是真的。",
+      "en": "Keep this one. This one is true.",
+      "listen": "true",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "可是它又沒有錢！留著做什麼？",
+      "en": "But there is no money for that one! Why do you want it?",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "寇爾用手掌把紙壓平。他說，最後一袋麥出了門，他就想，沒有東西好守了。他把鑰匙放在砧板上，跟誰也沒有說，天沒亮就走。走到半路，他才想到一件事。",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "kober",
+      "expr": "sad",
+      "text": "那扇門裡面，還有兩個人。",
+      "en": "There were still two people behind that door.",
+      "listen": "behind",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "巴特手上的勺子不動了。「那塊砧板，」過了好一會兒，他說，「我到現在還在用。放鑰匙的那個角，一刀也沒有切到過。」他說得很快，說完就把鍋蓋掀開，讓熱氣跑出來遮住臉。",
+      "next": "ch02"
+    },
+    "ch02": {
+      "type": "choice",
+      "prompt": "三條都劃掉了，錢還在巴特的靴子裡。寇爾問你：「你說，怎麼辦？」",
+      "options": [
+        {
+          "text": "「收下來吧。葛蘭想了三個晚上，他是真心要還。」",
+          "next": "d01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "wages-taken"
+            }
+          ]
+        },
+        {
+          "text": "「不想收錢，就請他用別的來還。」",
+          "next": "e01"
+        }
+      ]
+    },
+    "d01": {
+      "type": "narration",
+      "text": "寇爾沉默了一陣，把手伸了出來。巴特坐在地上脫靴子，倒出一地的銅幣。寇爾分成四堆，三堆給莫里、布莉和奧娜，當作往後站路口的工錢。最小的一堆，他收進自己的口袋，扣上扣子。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "告訴他，我收到了。他晚上可以睡了。",
+      "en": "Tell him I got it. Now he can sleep at night.",
+      "next": "f01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "寇爾把紙翻過來，在背面寫回信。他寫得很慢，每一筆都很直，寫完請你念給巴特聽，一共十三個字：「錢不收。來坐一晚。帶自己的湯匙。」巴特聽完，嘴巴張得比鍋子還圓。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "bart",
+      "expr": "surprised",
+      "text": "叫他下山？他連院子都很少走出來！……我去跟他說。",
+      "en": "You want him to come down here? He never leaves the yard! Fine, I will tell him.",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "湯總算舀進碗裡了。寇爾拿起左邊那支湯匙，坐在大石頭上，兩隻腳併得很攏。巴特不坐。他站在旁邊，拿圍裙擦手，擦完手心擦手背，眼睛沒有離開過那只碗。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "怎麼樣？鹹不鹹？",
+      "en": "Well? Is it salty?",
+      "listen": "salty",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "narration",
+      "text": "寇爾喝了一口，含在嘴裡，慢慢吞下去。幼龍的耳朵豎了起來。遠遠的，有一輛車在路口轉了彎，車輪聲越來越小，還是沒有人開口。",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "太鹹了。",
+      "en": "It's too salty.",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "branch",
+      "if": {
+        "flag": "done:q5-kole-went-east"
+      },
+      "then": "f06",
+      "else": "f08"
+    },
+    "f06": {
+      "type": "line",
+      "speaker": "bart",
+      "expr": "surprised",
+      "text": "我託人帶過話，說湯夠鹹了。你沒有收到？",
+      "en": "I sent you a message. I said the soup was salty enough. Did you get it?",
+      "next": "f07"
+    },
+    "f07": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "收到了。你說夠鹹，沒有說太鹹。",
+      "en": "I got it. You said enough. You didn't say too much.",
+      "next": "f10"
+    },
+    "f08": {
+      "type": "line",
+      "speaker": "bart",
+      "expr": "surprised",
+      "text": "你嫌了九年太淡！今天又嫌太鹹！",
+      "en": "For nine years you wanted more salt! Now it is too much!",
+      "next": "f09"
+    },
+    "f09": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "那九年是淡。今天是鹹。都是真的。",
+      "en": "It had no taste for nine years. Today it's salty. Both are true.",
+      "next": "f10"
+    },
+    "f10": {
+      "type": "narration",
+      "text": "他把碗伸過去。碗是空的，一粒豆子也沒有剩。巴特又舀了一勺，滿到碗邊了還在舀，湯沿著寇爾的手指流下來，他也沒有縮手。鍋子見底的時候，巴特找了找，在欄杆另一頭坐了下來。他不常坐，坐得很小心。",
+      "next": "f11"
+    },
+    "f11": {
+      "type": "branch",
+      "if": {
+        "flag": "wages-taken"
+      },
+      "then": "g01",
+      "else": "h01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "過了三天，巴特搭便車回山上去了。穀窖還有一屋子的人等著吃飯。那桶鹽他沒有帶走，留在客棧爐子邊。工錢單釘在路口，三條橫線，一條沒有動：「缺勤，一次。」後面多了幾個粗粗的字，沾著麵粉，是巴特寫的：「補班，三天。湯喝完了。」",
+      "next": "end-a"
+    },
+    "h01": {
+      "type": "narration",
+      "text": "過了三天，巴特搭便車回山上去了，懷裡揣著那封十三個字的信。那桶鹽他沒有帶走，留在客棧爐子邊。欄杆上的湯匙，寇爾又擺了出來，這一次是三支。工錢單讓一顆圓石頭壓著，沒有劃掉的那一條朝著上面。",
+      "next": "end-b"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "three-days-made-up",
+      "title": "補班，三天",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 18
+        },
+        {
+          "kind": "item",
+          "id": "hearth-bean-stew"
+        }
+      ]
+    },
+    "end-b": {
+      "type": "ending",
+      "endingId": "bring-your-own-spoon",
+      "title": "帶自己的湯匙",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 18
+        },
+        {
+          "kind": "item",
+          "id": "hearth-bean-stew"
+        }
+      ]
+    }
+  }
+}
