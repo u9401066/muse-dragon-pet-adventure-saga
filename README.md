@@ -52,6 +52,8 @@
 - [docs/platform.md](docs/platform.md) — 平台與備用入口、大小控制
 - [docs/portrait-list.md](docs/portrait-list.md)：還缺的劇情立繪與每人特徵
 - [docs/item-plan.md](docs/item-plan.md)：520 件裝備與物品的長期清單、分工與寫法
+- [docs/dialogue.md](docs/dialogue.md)：台詞要看得懂的十條規則與改寫前後
+- [docs/growth.md](docs/growth.md)：希爾薇與幼龍的升級、技能與數值
 - [docs/style.md](docs/style.md) — **風格準則：中古世紀奇幻文學**，劇本、怪物、美術都以此為準
 - [docs/ui-kit.md](docs/ui-kit.md) — 經驗條等介面元件清單（給 Codex）
 - [docs/forge.md](docs/forge.md) — 路砧：用材料加強裝備

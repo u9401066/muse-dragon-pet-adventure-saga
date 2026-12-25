@@ -26,20 +26,20 @@
     },
     "n01": {
       "type": "narration",
-      "text": "銀脊山腳下的人都說，每座鎮總有一樣停不得的東西。石磨鎮從前靠的是磨坊，磨盤一轉，滿街都是麵包香。如今磨坊不轉了，停不得的，只剩一位老人手裡的刷子。",
+      "text": "銀脊山腳下的石磨鎮，從前靠一座大磨坊過日子。磨盤一轉，滿街都是麵包香。現在磨坊停了，街上冷冷清清，只有一位老人天天早起做同一件事。",
       "en": "Every town has one thing that must not stop. In Millstone, it was the mill. Now the mill is still. Only one old man keeps working.",
       "next": "n02"
     },
     "n02": {
       "type": "narration",
-      "text": "天還沒亮透，他已經提著墨桶，爬上糧倉前的木梯。石牆上有五個大字，每個都比人還高。老人從第一筆描到最後一筆，墨水順著牆縫往下淌。那五個字是「一百二十日」。",
+      "text": "天還沒亮，他就提著墨桶，爬上糧倉前的木梯，把石牆上的五個大字重新描一遍。每個字都比人還高，寫的是「一百二十日」。",
       "en": "The sun is not up yet. The old man climbs a ladder. He paints five big words on the wall. They say: one hundred and twenty days.",
       "next": "n03"
     },
     "n03": {
       "type": "line",
       "speaker": "thomas",
-      "text": "你問這是什麼的日子？我也想知道。我只曉得，天一亮就得描，描歪了要重來。",
+      "text": "你問我，一百二十日是什麼意思？我也想知道。我忘了這是誰寫的，也忘了為什麼要寫。我只記得它很重要，不能讓它淡掉，所以每天早上都來描一遍。",
       "en": "What day is it for? I want to know, too. I only know this. I must paint it every morning.",
       "listen": "morning",
       "next": "n03a"
@@ -47,7 +47,7 @@
     "n03a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "老師傅，是誰託您描的？",
+      "text": "老師傅，是有人拜託您來描這些字的嗎？",
       "en": "Sir, who asked you to paint it?",
       "listen": "paint",
       "next": "n03b"
@@ -55,21 +55,21 @@
     "n03b": {
       "type": "line",
       "speaker": "thomas",
-      "text": "沒有誰。可是有一天我睡過了頭，整個上午，胸口都像壓著一袋麥子。",
+      "text": "沒有人拜託我。可是有一天我睡過頭，沒有來描，整個上午心裡都很慌，好像忘了一件對不起別人的事。",
       "en": "Nobody. But one day I got up late. All morning, my heart felt heavy.",
       "next": "n04"
     },
     "n04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "他手上的墨有很多層。最底下那層，比我還老。",
-      "en": "There is a lot of ink on his hands. The old ink is older than me.",
+      "text": "你看他的手！上面的墨一層疊著一層，洗都洗不掉。他一定已經描了好多好多年。",
+      "en": "Look at his hands! There is so much ink. He has painted this wall for many years.",
       "listen": "hands",
       "next": "n04a"
     },
     "n04a": {
       "type": "narration",
-      "text": "牆腳的草早就踩禿了，露出一條光亮的小路，來來回回都是同一雙靴子的腳印。小路沿著石牆走，到牆角才停住。那裡有一塊石頭，周圍的灰泥顏色和別處不一樣。",
+      "text": "老人每天沿著石牆走來走去，牆邊的草都被踩禿了，踩出一條小路。你們跟著小路走到牆角，發現有一塊石頭和別的不一樣，四周的灰泥顏色比較新。",
       "en": "There is a small path by the wall. The same boots walk here every day. The path stops at a stone.",
       "next": "n05"
     },
@@ -77,35 +77,35 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "surprised",
-      "text": "石頭是鬆的，後面塞著東西。是一封羊皮信，火漆還封得好好的。",
+      "text": "這塊石頭是鬆的，有人把它拿下來過。後面藏著東西……是一封信，封口的火漆還好好的，沒有人拆開過。",
       "en": "This stone is loose. Something is behind it. Look, it is a letter!",
       "listen": "letter",
       "next": "n05a"
     },
     "n05a": {
       "type": "narration",
-      "text": "希爾薇沒有馬上拆開。她把信捧到老人面前，等他點了頭，才用指甲挑開火漆。封蠟裂成兩半，羊皮紙慢慢攤平。她翻到背面，又翻回正面。",
+      "text": "希爾薇沒有馬上拆信。她先拿去給老人看，等他點了頭，才把火漆挑開。她看看正面，又翻過來看看背面。",
       "en": "Sylvie does not open it. She looks at the old man. He nods. Then she opens the letter.",
       "next": "n05b"
     },
     "n05b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "上面什麼都沒有。連一滴墨也沒有。",
+      "text": "信上一個字也沒有。我想，它跟書上的字一樣，也不見了。",
       "en": "It is empty. There are no words at all.",
       "next": "n06"
     },
     "n06": {
       "type": "narration",
-      "text": "你接過信。羊皮很涼，邊角被石頭壓出了印子。希爾薇看見的是一張空白，你看見的卻是滿滿一頁，一筆一畫，寫得又慢又用力。",
+      "text": "你接過信，看了一眼。在希爾薇眼裡，它是一張白紙；可是在你眼裡，紙上寫滿了字，一筆一畫都很用力。",
       "en": "You take the letter. It is cold. Sylvie sees an empty page. But you see many words.",
       "next": "n06a"
     },
     "n06a": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你看得見。念出來，他也想聽。",
-      "en": "You can see it. Please read it. He wants to listen, too.",
+      "text": "你看得見上面的字，對不對？念給我們聽吧。老爺爺也很想知道信上寫什麼。",
+      "en": "You can see the words, right? Please read them. He wants to listen, too.",
       "listen": "read",
       "next": "p01"
     },
@@ -197,7 +197,7 @@
     },
     "n06b": {
       "type": "narration",
-      "text": "你念完了最後一行。老人看不見紙上的字，可是念到「三遍」的時候，他的嘴唇跟著動了。墨從刷子尖滴下來，落在他的靴子上，他也沒有低頭看。",
+      "text": "你把信念完了。原來寫信的人，就是眼前這位老人，他叫湯瑪。念到「重算了三遍」的時候，他的嘴唇也跟著動，好像慢慢想起來了。",
       "en": "You read the last line. The old man cannot see the words. But his lips move with you.",
       "next": "n07"
     },
@@ -205,14 +205,14 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "gentle",
-      "text": "……三遍。對，我算了三遍。就坐在那張凳子上，蠟燭燒完了兩根。",
+      "text": "三遍……對，我想起來了。這封信是我寫的。那天晚上，我坐在那張凳子上算了三遍，算到兩根蠟燭都燒完了。",
       "en": "Three times. Yes, I counted three times. I sat on that chair all night.",
       "next": "n07a"
     },
     "n07a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "第一封信呢？葛蘭大人回信了嗎？",
+      "text": "信裡說，這是第二封。那第一封信呢？葛蘭大人有沒有回信給您？",
       "en": "What about the first letter? Did Lord Glenn write back?",
       "listen": "write",
       "next": "n07b"
@@ -220,7 +220,7 @@
     "n07b": {
       "type": "line",
       "speaker": "thomas",
-      "text": "沒有回。這一封還沒交出去，大雪就封了路，我先把它藏進牆縫。",
+      "text": "沒有，他一直沒有回信。我寫好這第二封，還來不及寄，大雪就把路封住了。我怕信弄丟，才把它藏在牆縫裡。",
       "en": "No, he did not. Then the snow came. The road was closed. So I hid this letter in the wall.",
       "listen": "snow",
       "next": "n07b2"
@@ -229,33 +229,33 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "gentle",
-      "text": "雪停了我等，雪化了我還在等。馬蹄聲來來去去，沒有一匹停在我門前。",
+      "text": "雪停了我等，雪化了我還在等。路上的馬蹄聲來來去去，沒有一匹停在我門前。後來字不見了，我也忘了自己在等什麼，只記得要來描牆。",
       "en": "I waited and waited. Many horses came. No horse stopped at my door.",
       "next": "n07c"
     },
     "n07c": {
       "type": "narration",
-      "text": "鎮上忽然靜了下來。墨桶裡的墨起了波紋，一圈，又一圈。接著，磨坊那邊傳來一聲悶響，像有人把一塊巨石搬起來，又放下。下一聲，比剛才近了一點。",
+      "text": "湯瑪正說著，磨坊那邊忽然傳來「咚」的一聲，連墨桶裡的墨都震出了波紋。接著又是一聲，比剛才更近，像有一個很重的東西，正一步一步走過來。",
       "en": "The town is quiet now. Then there is a big sound from the mill. Boom. It is coming closer.",
       "next": "n07d"
     },
     "n07d": {
       "type": "line",
       "speaker": "dragon",
-      "text": "有東西在走。很重。牠不知道自己很重。",
-      "en": "Something is walking. It is very heavy. It does not know it is heavy.",
+      "text": "你們聽，那是腳步聲！地都在震，那個東西一定比房子還重。牠好像往我們這邊走過來了！",
+      "en": "Listen! Those are footsteps! The ground is shaking. It must be very heavy. It is coming here!",
       "next": "n07e"
     },
     "n07e": {
       "type": "narration",
-      "text": "蘿絲從街上跑來，圍裙上全是麵粉，跑得上氣不接下氣。",
+      "text": "一位婦人從磨坊那頭跑過來，圍裙上全是麵粉，跑得上氣不接下氣。她是在磨坊做事的蘿絲。",
       "en": "Rose runs down the street. There is flour on her apron.",
       "next": "n07e2"
     },
     "n07e2": {
       "type": "line",
       "speaker": "rose",
-      "text": "磨坊的門閂斷了！牠在裡頭轉了一整夜，我拿橫木頂住門，現在連橫木也裂了！",
+      "text": "快躲開！磨坊裡的石牛瘋了，牠在裡面轉了一整夜，停不下來！門閂已經被牠撞斷，我用橫木頂住門，現在連橫木也裂了！",
       "en": "The mill door is broken! It walked around all night. I cannot stop it!",
       "listen": "door",
       "next": "n07f"
@@ -263,13 +263,13 @@
     "n07f": {
       "type": "line",
       "speaker": "thomas",
-      "text": "不會的。那頭石牛比我爺爺還老，只會繞圈，從來不撞門。",
+      "text": "不可能呀。那頭石牛在這裡推磨，推得比我爺爺的年紀還久。牠只會乖乖繞圈，從來不撞門的。",
       "en": "No, no. That stone ox is very old. It never hits the door.",
       "next": "n08"
     },
     "n08": {
       "type": "narration",
-      "text": "木門整扇飛了出來。石牛魔像低著頭走上大街，半邊身子白得像沒寫字的羊皮紙。從前，磨坊師傅用符文喚醒牠，河水一結冰，就由牠推磨。如今牠忘了自己的真名，也忘了怎麼停下。",
+      "text": "「碰！」木門整扇飛了出來，一頭石頭做的大牛衝上大街。從前河水結冰，水車轉不動的時候，磨坊師傅就刻上牠的名字喚醒牠，請牠推磨。現在牠身上的名字掉了一半，牠忘了自己是誰，也忘了怎麼停下來。",
       "en": "The door flies open. The stone ox walks into the street. Half of its body is white. It forgot its name. It forgot how to stop.",
       "next": "n08a"
     },
@@ -277,7 +277,7 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "gentle",
-      "text": "就是牠……牠替我們拉了一輩子的磨。騎士大人，別傷了牠。",
+      "text": "真的是牠！騎士大人，請別傷了牠。牠替鎮上推了一輩子的磨，不是故意要撞人的。",
       "en": "It is our ox. It worked for us all its life. Please do not hurt it.",
       "listen": "hurt",
       "next": "n09"
@@ -286,7 +286,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "我答應你。補頁人，牠在怕。牠肩上還剩半個名字，你念，我守著。",
+      "text": "您放心，我不會傷牠。補頁人，牠不是在生氣，牠是忘了自己的名字，心裡害怕。牠肩膀上還剩半個名字，你把它念出來，牠就會想起來。我用盾牌擋在你前面。",
       "en": "I promise. It is afraid. Half of its name is still there. You read. I will stand by you.",
       "listen": "afraid",
       "next": "b01"
@@ -298,60 +298,60 @@
     },
     "n10": {
       "type": "narration",
-      "text": "石牛自己走回磨坊門邊，跪下前腿，不動了，又是一座安安靜靜的石像。墨線從牠腳下長出來，沿著街上的石縫往前爬，爬過石階，爬過門檻，一路爬上糧倉的牆。",
+      "text": "石牛想起了自己的名字，慢慢停下腳步。牠走回磨坊門邊，跪下前腿，又變回一座安安靜靜的石像。就在這時候，黑黑的墨線沿著石縫往前爬，一路爬上糧倉的牆，附近淡掉的字又一個一個變清楚了。",
       "en": "The ox walks back to the mill. It sits down. It is a quiet stone again. The color comes back to the town.",
       "next": "n10a"
     },
     "n10a": {
       "type": "narration",
-      "text": "蘿絲走上前，把手放在石牛的額頭上。石頭還是溫的。她解下圍裙邊的一束麥稈，掛在牛角上。",
+      "text": "蘿絲走上前，摸了摸石牛的額頭。她解下圍裙邊的一束麥稈，掛在牛角上，謝謝牠推了這麼多年的磨。",
       "en": "Rose puts her hand on the ox. The stone is still warm.",
       "next": "n10a2"
     },
     "n10a2": {
       "type": "line",
       "speaker": "rose",
-      "text": "你歇著吧。今年的麥子，我們自己磨。",
+      "text": "你好好休息吧。今年的麥子，我們自己來磨。",
       "en": "You can rest now. We will make the flour this year.",
       "listen": "rest",
       "next": "n10b"
     },
     "n10b": {
       "type": "narration",
-      "text": "街上的窗子一扇一扇推開。不知道是哪一扇窗裡，有個女人哼起了歌，聲音輕輕的，像怕吵醒誰。鎮民停下手邊的事，幼龍也豎起了耳朵。",
+      "text": "大家知道沒事了，把窗子一扇一扇推開。其中一扇窗裡，有個女人輕輕唱起歌來。鎮上的人都停下手邊的事，靜靜地聽。",
       "en": "The windows open one by one. A woman is singing softly. Everyone stops and listens.",
       "next": "n10c"
     },
     "n10c": {
       "type": "narration",
-      "text": "「月亮下河，洗她的銀梳，\n蘆花點頭，替船引路。\n撐船的人哪，燈別吹熄——」\n歌聲到這裡就斷了，像走到河邊，忽然沒有了橋。",
+      "text": "「月亮下河，洗她的銀梳，\n蘆花點頭，替船引路。\n撐船的人哪，燈別吹熄——」\n歌還沒有唱完，她卻停住了，好像忘了下一句。",
       "en": "The moon goes down to the river. The boats go home. Do not put out the light. Then the song stops.",
       "next": "n10d"
     },
     "n10d": {
       "type": "narration",
-      "text": "小布坐在矮牆上，晃著兩條腿。那扇窗就在他頭頂上。",
+      "text": "那扇窗底下，有個叫小布的男孩坐在矮牆上，晃著兩條腿。",
       "en": "A boy sits on the wall. The window is over his head.",
       "next": "n10d2"
     },
     "n10d2": {
       "type": "line",
       "speaker": "boy",
-      "text": "那是我娘。每年冬天都一樣，唱三句，沒有第四句。我問她後面呢，她說後面不見了。",
+      "text": "那是我娘在唱歌。每年冬天她都唱這一首，每次都只唱三句。我問她後面怎麼唱，她說她也想不起來了。",
       "en": "That is my mom. She sings it every winter. She only knows three lines. She lost the last one.",
       "next": "n10e"
     },
     "n10e": {
       "type": "narration",
-      "text": "希爾薇沒有說話。她望著那扇窗，手不知道什麼時候碰到了髮上的舊紅緞帶。風從河那邊吹來，把她的披風掀起一角。",
+      "text": "希爾薇一直望著那扇窗，聽得出神。她不知不覺伸手摸了摸頭髮上的舊紅緞帶。",
       "en": "Sylvie does not speak. She looks at the window. She touches the red ribbon in her hair.",
       "next": "n10f"
     },
     "n10f": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你聽過這首歌？",
-      "en": "Do you know this song?",
+      "text": "希爾薇，妳怎麼了？妳聽過這首歌嗎？",
+      "en": "Sylvie, are you okay? Do you know this song?",
       "listen": "song",
       "next": "n10g"
     },
@@ -359,8 +359,8 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "sad",
-      "text": "沒有。只是……我好像知道，下一句該在哪裡換氣。",
-      "en": "No. But I think I know when to breathe.",
+      "text": "我不記得聽過。可是好奇怪，我不知道下一句的歌詞，卻知道唱到哪裡該換氣，好像我以前也唱過。",
+      "en": "I do not remember it. But I know when to breathe. Maybe I sang it before.",
       "next": "n11"
     },
     "n11": {
@@ -393,20 +393,20 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "gentle",
-      "text": "七十六。原來是七十六。你看，這麼小的一個數字，我背了十六年。",
+      "text": "七十六天。原來答案是七十六天。我就為了這個數字，心裡難過了十六年。",
       "en": "Seventy-six. It is seventy-six. It is a small number. I carried it for sixteen years.",
       "next": "n12a"
     },
     "n12a": {
       "type": "narration",
-      "text": "他把刷子浸進墨桶，先在「一百二十」上劃了一道橫線，再一筆一筆，在旁邊寫下「七十六」。寫完，他退後三步，歪著頭看，像在看一扇剛修好的窗。",
+      "text": "湯瑪把刷子浸進墨桶，先在「一百二十」上畫一道橫線，再在旁邊慢慢寫下「七十六」。寫完，他退後三步看了看，好像鬆了一口氣。",
       "en": "He draws a line on the old number. Then he writes a new one. Seventy-six.",
       "next": "n12b"
     },
     "n12b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "舊的字，不塗掉嗎？",
+      "text": "舊的數字，不用整個塗掉嗎？",
       "en": "Do you want to paint over the old words?",
       "listen": "words",
       "next": "n12c"
@@ -414,20 +414,20 @@
     "n12c": {
       "type": "line",
       "speaker": "thomas",
-      "text": "留著。往後有人問起，我才說得清楚，它原本是對的。",
+      "text": "留著吧。葛蘭大人寫它的那天，沒有算錯，是後來人變多了，才不夠吃。以後有人問起，我就可以指著牆，把整件事說給他聽。",
       "en": "No, keep them. Someday, someone will ask. I can tell them the story.",
       "next": "n12d"
     },
     "n12d": {
       "type": "narration",
-      "text": "中午，蘿絲端來一鍋熱湯，就擺在糧倉的石階上。小布搶了最大的一塊麵包，掰成兩半，一半給幼龍。湯瑪兩隻手捧著碗，墨漬沾到了碗邊，誰也沒有說什麼。",
+      "text": "中午，蘿絲端來一鍋熱湯，大家就坐在糧倉的石階上吃。小布搶到最大的一塊麵包，掰成兩半，一半分給幼龍。湯瑪捧著碗，大口大口地喝，他說好久沒有覺得湯這麼好喝了。",
       "en": "At noon, Rose brings hot soup. The boy takes the biggest bread. He gives half to the little dragon.",
       "next": "n12e"
     },
     "n12e": {
       "type": "line",
       "speaker": "thomas",
-      "text": "你們往後要是見到葛蘭大人，替我問一聲：第一封信，他到底收到了沒有？",
+      "text": "我還有一件事想拜託你們。以後要是見到葛蘭大人，請替我問一聲，我寄給他的第一封信，他到底收到了沒有？",
       "en": "Please ask Lord Glenn for me. Did he get my first letter?",
       "next": "n12f"
     },
@@ -435,14 +435,14 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "我會親口問他。這是騎士的諾言。",
+      "text": "我答應您，我會當面問他。騎士答應的事，一定會做到。",
       "en": "I will ask him. That is a knight's promise.",
       "listen": "promise",
       "next": "e01"
     },
     "n12z": {
       "type": "narration",
-      "text": "湯瑪坐回那張矮凳，拿一塊木炭，在石板上一行一行地算。算到「三十袋」，他停了停，又往下寫。沒有人催他。連幼龍都坐得直直的，尾巴一動也不動。",
+      "text": "你把信還給湯瑪。他坐到那張矮凳上，拿一塊木炭，在石板上重新算了起來：先是每天三袋，吃了十天，再來每天五袋……沒有人催他，連幼龍都乖乖坐著等。",
       "en": "Thomas sits down on his old chair. He counts again, line by line. Nobody tells him to hurry.",
       "next": "n13"
     },
@@ -450,7 +450,7 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "gentle",
-      "text": "七十六。和那天晚上一樣。我沒有記錯，我只是沒有等到有人回答。",
+      "text": "七十六天！和那天晚上算的一樣。原來我沒有算錯，只是一直沒有人回信，我才以為是自己弄錯了。",
       "en": "Seventy-six. It is the same number. I was right. But nobody answered me.",
       "listen": "number",
       "next": "n13a"
@@ -458,26 +458,26 @@
     "n13a": {
       "type": "line",
       "speaker": "dragon",
-      "text": "這是第四遍。前三遍和這一遍，隔了十六年。",
-      "en": "This is the fourth time. The last time was sixteen years ago.",
+      "text": "他以前算了三遍，今天是第四遍，每一遍都是七十六。這下子，再也不用懷疑啦！",
+      "en": "He counted three times before. Now it is four. It is always seventy-six!",
       "next": "n13b"
     },
     "n13b": {
       "type": "narration",
-      "text": "他把信摺好，沒有塞回牆縫，收進了胸前的口袋。磨禿的刷子倒插在空桶裡。牆上的大字還在，旁邊多了一行小小的炭字：「湯瑪重算，七十六日。」",
+      "text": "湯瑪把信摺好，這次沒有塞回牆縫，而是收進胸前的口袋。他在牆上的大字旁邊，用木炭添了一行小字：「湯瑪重算，七十六日。」從明天起，他不用再天天來描牆了。",
       "en": "He puts the letter in his pocket. There is a new line on the wall. Thomas counted again. Seventy-six days.",
       "next": "n13c"
     },
     "n13c": {
       "type": "line",
       "speaker": "thomas",
-      "text": "寫了信沒人回，那就再寫一封。這回，我要看著信使上馬。",
+      "text": "寫了信沒有人回，那我就再寫一封。這一次，我要親手把信交給信使，看著他騎馬出發。",
       "en": "Nobody answered my letter. So I will write a new one. This time, I will watch it go.",
       "next": "n13d"
     },
     "n13d": {
       "type": "narration",
-      "text": "那天夜裡，守倉人的小窗亮到很晚。燭淚在盤子裡積了厚厚一圈。他削好鵝毛筆，攤開一張新的羊皮紙，先寫下「葛蘭大人」四個字，然後聽著窗外的水聲，想了很久。",
+      "text": "那天夜裡，湯瑪的小窗亮到很晚。他削好鵝毛筆，攤開一張新的羊皮紙，先寫下「葛蘭大人」四個字，然後想了很久，想著該怎麼把這十六年的事說清楚。",
       "en": "That night, his light is on for a long time. He takes a clean page. He writes: Dear Lord Glenn.",
       "next": "e02"
     },

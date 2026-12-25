@@ -30,6 +30,7 @@
     "balance": "bun run scripts/balance.ts",
     "volume": "bun run scripts/volume.ts",
     "objects": "bun run scripts/scene-objects.ts",
+    "lines": "bun run scripts/check-lines.ts",
     "quests": "bun run scripts/check-quests.ts",
     "progress": "bun run scripts/quest-progress.ts",
     "voice": "bun run scripts/list-voice.ts",
