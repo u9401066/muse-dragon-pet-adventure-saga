@@ -77,7 +77,7 @@
     "a04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那就叫她唱別的歌呀。",
+      "text": "那就教她唱別的歌啊。",
       "en": "Then tell her to sing something else.",
       "listen": "else",
       "next": "a05"
@@ -85,7 +85,7 @@
     "a05": {
       "type": "line",
       "speaker": "leo",
-      "text": "她只會那一首。所以她拜託我，替她找一個會唱歌的老師。",
+      "text": "她只會那一首。所以她拜託我，幫她找一個會唱歌的老師。",
       "en": "She knows only one song, so she asked me for a teacher.",
       "next": "a06"
     },
@@ -97,7 +97,7 @@
     "p01": {
       "type": "passage",
       "title": "朵兒的數數歌",
-      "text": "One, two, tie your shoe.（一二，鞋帶綁好。）\nThree, four, see the shore.（三四，看見岸了。）\nFive, six, count your ships.（五六，數數船。）\nFive, six, I would like a very big bowl of fish.（五六，我想要好大一碗魚。比爾加的。）\nSeven, eight, do not wait.（七八，不要等。）\nNine, ten, home again!（九十，又到家了！）\n\n【怎麼唱，朵兒寫的】\n一、每一句拍四下手。拍在重的字上面：ONE，TWO，TIE，SHOE。\n二、your、the 這些小字很輕，一下子就滑過去，不要拍。\n三、尾巴很要緊。話說完了，尾巴往下掉。問人家是不是，尾巴往上翹。\n　　Home again. 往下掉，是「到家了。」\n　　Home again? 往上翹，是「到家了嗎？」\n　　字一模一樣，意思差好多。\n四、唱給船聽的，尾巴一定要往下掉。船最怕聽不出來你是在說，還是在問。\n五、歌從礁石那邊來。船聽見歌，就知道礁石在哪一邊，要繞開。",
+      "text": "One, two, tie your shoe.（一二，鞋帶綁好。）\nThree, four, see the shore.（三四，看見岸了。）\nFive, six, count your ships.（五六，數數船。）\nFive, six, I would like a very big bowl of fish.（五六，我想要好大一碗魚。比爾加的。）\nSeven, eight, do not wait.（七八，不要等。）\nNine, ten, home again!（九十，又到家了！）\n\n【怎麼唱，朵兒寫的】\n一、每一句拍四下手。拍在重的字上面：ONE，TWO，TIE，SHOE。\n二、your、the 這些小字很輕，一下子就滑過去，不要拍。\n三、尾巴很重要。話說完了，尾巴往下掉。問人家是不是，尾巴往上翹。\n　　Home again. 往下掉，是「到家了。」\n　　Home again? 往上翹，是「到家了嗎？」\n　　字一模一樣，意思差好多。\n四、唱給船聽的，尾巴一定要往下掉。船最怕聽不出來你是在說，還是在問。\n五、歌從礁石那邊來。船聽見歌，就知道礁石在哪一邊，要繞開。",
       "questions": [
         {
           "id": "q5-tie-your-shoe-p01-1",
@@ -123,12 +123,12 @@
             "以為前面有船，要他馬上掉頭回海上"
           ],
           "answer": 1,
-          "explanation": "「問人家是不是，尾巴往上翹」，意思變成「到家了嗎？」船要的是一句準話，聽見的卻是問題，就會停在外面拿不定主意。"
+          "explanation": "「問人家是不是，尾巴往上翹」，意思變成「到家了嗎？」船想聽到一句確定的話，聽見的卻是問題，就會停在外面拿不定主意。"
         },
         {
           "id": "q5-tie-your-shoe-p01-3",
           "level": "evaluate",
-          "prompt": "漁船正愁聽了歌就掉頭。用這首歌換掉原來那一句，好不好？哪個理由最站得住腳？",
+          "prompt": "漁船每次聽了歌就掉頭，大家很頭痛。用這首歌換掉原來那一句，好不好？哪個理由最站得住腳？",
           "choices": [
             "好，最後一句告訴船，已經到家了",
             "好，因為新歌比原來那一句長很多",
@@ -174,7 +174,7 @@
     },
     "b05": {
       "type": "narration",
-      "text": "船首像是木頭刻的，沒有手可以拍。朵兒就請里歐用靴子踩石頭，幼龍用尾巴打水窪，替她打拍子。踏，啪，踏，啪。四下，剛好一句。船首像跟著左右晃，越唱越順，聽起來總算像一首歌了。",
+      "text": "船首像是木頭刻的，沒有手可以拍。朵兒就請里歐用靴子踩石頭，幼龍用尾巴打水窪，幫她打拍子。踏，啪，踏，啪。四下，剛好一句。船首像跟著左右晃，越唱越順，聽起來總算像一首歌了。",
       "next": "b06"
     },
     "b06": {
@@ -269,6 +269,12 @@
       "type": "ending",
       "endingId": "home-again",
       "title": "又到家了",
+      "thought": {
+        "saw": "船首像唱到最後一句，尾音總是往上翹。",
+        "guessed": "我們以為，只要字都沒有唱錯，漁夫就聽得懂。",
+        "but": "可是漁夫停下槳來問她：「你是在問我嗎？」",
+        "so": "原來字一樣，尾音往下掉才是在告訴人家：到家了。"
+      },
       "rewards": [
         {
           "kind": "coins",
