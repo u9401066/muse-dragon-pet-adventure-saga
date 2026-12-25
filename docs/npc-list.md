@@ -3202,6 +3202,15 @@
 - 地圖：現用 `woman`，輪廓是包頭巾和長靴，主色橘褐。
 - 外觀(英文)：`a brisk 39-year-old medieval wheat farmer woman, oval face, dark skin, black hair wrapped in a straw-coloured cloth with one wheat ear tucked in, orange-brown short tunic, long skirt tucked into her belt, tall boots, sheathed sickle, storybook style`
 
+### 石巨人 `bridge-colossus`
+東橋的守橋石巨人（失名者，會說話）。石頭做的，沒有年齡與性別，稱「牠」，3.2 公尺。
+- 臉與身體：長滿青苔的河石砌成，臉給水磨得很平，看起來很有耐心；失名時一條手臂只剩墨線，雙肩扛著半座拱橋。
+- 姿態與脾氣：動作很慢，說話很短，聲音很低；守著橋規第四條，有人喊「等一等」就一直等。
+- 關係：寇爾每晚跟牠說話；席拉是十六年前喊「等一等」的人。
+- 立繪：用戰鬥圖 `bridge-colossus-blank`、`-charge`、`-restored`（未畫，地圖與戰鬥暫借石像鬼）。
+- 地圖：復名前跪在斷橋下，復名後坐在河邊，肩膀空空的。
+- 外觀(英文)：見 `docs/monster-list.md` 的 `bridge-colossus`
+
 ### 老狗 `old-dog`
 回頭礁的老狗，名字也叫停石。十四歲，公，肩高約 0.5 公尺。
 - 臉與髮：灰褐長毛，嘴邊全白，一隻耳朵垂下來。
@@ -3240,4 +3249,8 @@
 | `dry-ferry` | 沒有水的渡船 | `boat-hull` | 擦得很亮的平底渡船停在石頭上，槳架好了；3 格，高約 1 公尺 |
 | `long-table`、`long-table-west` | 客棧的長桌 | `table-bread`、`table` | 坐得下三十人的長木桌，東頭有碗，西頭空著；共 4 格寬 |
 | `map-cabinet` | 上了鎖的櫃子 | `shelf` | 深色木櫃，小銅鎖，門縫露出一角撕破的厚紙；1 格，高約 1.8 公尺 |
+| `ron-door` | 羅恩家的舊門板 | `noticeboard` | 靠在石牆邊的舊木門板，刻滿深淺不一的字和數目；1 格，高約 1.9 公尺 |
+| `willow-stump` | 倒下來的第八棵柳樹 | `dead-tree` | 鋸成幾段的柳樹幹，最粗的一段立著當凳子，切面有年輪；1 格，高約 0.5 公尺 |
+| `sw-big-sheet` | 掛在牆上的大紙 | `page` | 半張桌子大的紙，上面有好幾種筆跡，最後一段是一個巨大的石頭指印；掛在牆上，高約 1.2 公尺 |
+| `sh-kober` | 寇爾的地圖立牌 | `man` | 照 `kober` 設定：瘦長、及肩灰髮、洗白襯衣、舊皮帶，左手握繩右手提燈，站得很直 |
 | （地面） | 麥田 | 草地 | 目前沒有麥田材質，繫船樁周圍暫時是草地；需要一種成熟麥子的地面 |

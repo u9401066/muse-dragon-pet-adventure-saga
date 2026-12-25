@@ -8,6 +8,7 @@ export const chapters: readonly { id: string; title: string }[] = [
   {"id":"ch-g5-cliff-line","title":"刮掉的一行"},
   {"id":"ch-g5-low-tide","title":"退潮以後"},
   {"id":"ch-g5-missing-word","title":"少了一個字"},
+  {"id":"ch-g5-river-moved","title":"河搬走了"},
   {"id":"ch-g5-silent-granary","title":"第四十一頁"},
 ];
 export const questZones: readonly { id: string; zone: string }[] = [
@@ -34,7 +35,9 @@ export const questZones: readonly { id: string; zone: string }[] = [
   {"id":"m5-looks-full","zone":"silent-granary"},
   {"id":"m5-not-one-wrong","zone":"sealed-library"},
   {"id":"m5-our-own-lamp","zone":"thunder-cliff"},
+  {"id":"m5-same-winter","zone":"east-bridge"},
   {"id":"m5-snowbound","zone":"silent-granary"},
+  {"id":"m5-still-holding","zone":"east-bridge"},
   {"id":"m5-thirty-seventh","zone":"sealed-library"},
   {"id":"m5-unlit-hill","zone":"thunder-cliff"},
   {"id":"q3-afraid-of-dark","zone":"crossroads-inn"},
