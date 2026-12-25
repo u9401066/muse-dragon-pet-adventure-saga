@@ -23,6 +23,7 @@ import m5LooksFull from './m5-looks-full.json';
 import m5NotOneWrong from './m5-not-one-wrong.json';
 import m5OurOwnLamp from './m5-our-own-lamp.json';
 import m5Snowbound from './m5-snowbound.json';
+import m5StillHolding from './m5-still-holding.json';
 import m5ThirtySeventh from './m5-thirty-seventh.json';
 import m5UnlitHill from './m5-unlit-hill.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
@@ -182,6 +183,7 @@ export const files: readonly unknown[] = [
   m5NotOneWrong,
   m5OurOwnLamp,
   m5Snowbound,
+  m5StillHolding,
   m5ThirtySeventh,
   m5UnlitHill,
   q3AfraidOfDark,
