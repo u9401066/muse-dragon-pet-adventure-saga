@@ -143,11 +143,13 @@ export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles
     ruts(ink, cols, rows, is('dirt'));
     lay(ink, W, H, scale, tiles('cobble'), (i) => region(i, cols, rows, is('cobble'), -2, 9), '#4a3a22cc', 3);
     lay(ink, W, H, scale, tiles('flag'), (i) => region(i, cols, rows, is('flag'), 4, 3), '#2b2015cc', 6);
-    // 水岸：北岸看得到土壁，水邊有蘆葦與睡蓮
+    // 水岸：北岸看得到土壁；河邊有蘆葦與睡蓮，海面只有細浪，崖外是一團團雲霧
     each(is('water'), (x, y, c, r) => {
       const wet = is('water');
+      if (zone.water === 'mist') { ink.blot(x + T / 2, y + T / 2, 44, '#dfe6ea', 0.9); ink.blot(x + ink.rnd(0, T), y + ink.rnd(0, T), ink.rnd(30, 58), ink.rnd() < 0.5 ? '#f4f6f6' : '#b9c6cf', 0.45); return; }
       if (!wet(c, r - 1)) for (let i = 0; i < 5; i++) { const a = x + ink.rnd(0, T); ink.line([[a, y], [a + ink.rnd(-2, 2), y + 6]], 1.1, i % 2 ? INK : '#a58a5a', 0.45, 0.2); }
       if (cell(c, r) === 'B') return;
+      if (zone.water === 'sea') { if (ink.rnd() < 0.45) { const a = x + ink.rnd(4, 20), b = y + ink.rnd(12, T - 6), w = ink.rnd(12, 26); ink.line([[a, b], [a + w / 2, b - 2.5], [a + w, b]], 1.4, '#e8f0ea', 0.55, 0.2); } return; }
       const bank = !wet(c, r - 1) ? y + 11 : !wet(c, r + 1) ? y + T + 5 : null;
       if (bank !== null && ink.rnd() < 0.5) { const a = x + ink.rnd(6, T - 6); for (let i = 0; i < 5; i++) { const b = a + i * 3 - 6, tall = ink.rnd(12, 21); ink.line([[b, bank], [b + ink.rnd(-3, 3), bank - tall]], 1.5, '#5f6d33', 1, 0.3); if (i % 2) ink.line([[b, bank - tall + 1], [b, bank - tall + 7]], 3, '#7a4f2a', 1, 0); } }
       else if (ink.rnd() < 0.2) for (let i = 0; i < 3; i++) { const a = x + ink.rnd(8, T - 8), b = y + ink.rnd(14, T - 10); g.fillStyle = '#7f9651'; g.strokeStyle = INK; g.lineWidth = 0.9; g.beginPath(); g.ellipse(a, b, 5.5, 3.2, 0, 0.35, 6); g.lineTo(a, b); g.closePath(); g.fill(); g.stroke(); }
@@ -174,6 +176,7 @@ export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles
       for (const [dc, dr] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) if (road(c + dc, r + dr)) for (let i = 0; i < 2; i++) { const k = ink.rnd(4, T - 4), e = ink.rnd(-1, 6); tuft(ink, dc ? x + (dc > 0 ? T - e : e) : x + k, dr ? y + (dr > 0 ? T - e : e + 5) : y + k, ink.rnd(0.7, 1)); }
       const p = ink.rnd(), a = x + ink.rnd(8, T - 8), b = y + ink.rnd(12, T - 6);
       if (p < 0.34) tuft(ink, a, b, ink.rnd(0.8, 1.25));
+      else if (p < 0.5 && zone.term === 'winter') { tuft(ink, a, b, 0.7); pebble(ink, a + 9, b + 2, 2); }
       else if (p < 0.5) { const tone = ['#b8412c', '#f3ead0', '#5b73a4', '#d9a53a'][Math.floor(ink.rnd(0, 4))]!; for (let i = 0; i < 4; i++) flower(ink, a + ink.rnd(-11, 11), b + ink.rnd(-7, 7), tone); }
       else if (p < 0.6) { pebble(ink, a, b, ink.rnd(2.5, 4.5)); pebble(ink, a + 8, b + 3, 2); }
     });

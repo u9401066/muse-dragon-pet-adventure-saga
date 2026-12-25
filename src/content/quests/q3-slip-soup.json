@@ -1,0 +1,921 @@
+{
+  "questId": "q3-slip-soup",
+  "title": "手滑湯",
+  "curriculum": [
+    "社 Af-II-1",
+    "自 INf-II-2",
+    "健 Ea-II-1"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "瑪莎",
+  "note": "山裡的食譜說麵包千萬別碰湯，海上的說餅乾一定要泡。瑪莎照著煮了兩鍋，沒有人肯吃第二口。",
+  "needs": [
+    "done:ch-g3-harbor-bowl"
+  ],
+  "cast": {
+    "innkeeper": "瑪莎",
+    "sailor": "漢克",
+    "girl": "蒂莉",
+    "man": "畢格",
+    "woman": "珀兒"
+  },
+  "beats": [
+    {
+      "object": "martha",
+      "at": "a01",
+      "until": "b01",
+      "objective": "旅店裡有兩個客人在吵架，去問問瑪莎怎麼了"
+    },
+    {
+      "object": "inn-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "到長桌邊嘗一嘗兩鍋湯，找出哪裡不對"
+    },
+    {
+      "object": "hank",
+      "at": "c01",
+      "until": "d01",
+      "objective": "幫忙把魚湯送到棧橋，交給漢克"
+    },
+    {
+      "object": "soup-stall",
+      "at": "d01",
+      "objective": "冬市開了，到旅店旁邊的湯攤看看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "soup-bigg",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "畢格",
+      "at": [
+        3,
+        4
+      ],
+      "room": "inn-hall",
+      "talk": [
+        "我的騾子叫大石頭。牠什麼都吃，就是不吃魚。",
+        "山裡的麵包，早上出爐，中午吃完。多好的規矩。"
+      ]
+    },
+    {
+      "id": "soup-pearl",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "珀兒",
+      "at": [
+        7,
+        4
+      ],
+      "room": "inn-hall",
+      "when": "before",
+      "talk": [
+        "“I cook for twelve men.” 十二張嘴，三個月，兩隻手。",
+        "“Fish is good.” 魚好。明天呢？“Fish.”"
+      ]
+    },
+    {
+      "id": "soup-stall",
+      "kind": "clue",
+      "sprite": "table-bread",
+      "name": "瑪莎的湯攤",
+      "at": [
+        5,
+        12
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "talk": [
+        "長桌上擺著兩疊木碗，一疊給山裡來的客人，一疊給海邊來的客人。中間隔著一把掃帚。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "martha",
+      "talk": [
+        "手滑湯，一天賣一鍋。麵包要先放三天，硬的可以，長毛的不行。客人得等三天，他們居然肯等。",
+        "我多買了一簍酸橘子。大船小船，出港以前都來拿。口袋空空的人，不准上船。",
+        "有人問我這道湯是誰想出來的。我說，是一條狗，一隻腳，還有一塊麵包。"
+      ]
+    },
+    {
+      "object": "soup-bigg",
+      "talk": [
+        "我學會了一句海語：“More fish, please!” 每天都用得到。",
+        "大石頭現在看到我拿麵包去泡湯，就轉過去，用屁股對著我。那本來是牠的。"
+      ]
+    },
+    {
+      "object": "soup-stall",
+      "ending": "slip-self",
+      "talk": [
+        "招牌上畫著一塊飛起來的麵包，寫著：「手滑湯，請自己手滑。」木碗只剩一疊，誰來都用一樣的。",
+        "桌子中間放著一籃三天前的麵包，和一盤等著泡湯的船餅乾。籃子上貼著一張紙：「一次滑一塊。說的就是你，畢格。」"
+      ]
+    },
+    {
+      "object": "soup-stall",
+      "ending": "slip-martha",
+      "talk": [
+        "招牌上畫著一塊飛起來的麵包，寫著：「手滑湯，聽到哎呀就好了。」木碗只剩一疊，誰來都用一樣的。",
+        "桌邊畫著一排炭筆痕，一道是一聲「哎呀」，今天已經二十七道了。旁邊放著一盤等著泡湯的船餅乾，和一壺給瑪莎潤喉嚨的溫水。"
+      ]
+    },
+    {
+      "object": "hank",
+      "talk": [
+        "北風一停，珀兒的船就走了。後來有別的船帶話來，說皮可啃得動餅乾了，還說橘子真酸。",
+        "我口袋裡那顆橘子，現在每天都吃。瑪莎會檢查。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "旅店的長桌上放著兩只大鍋，一只在左，一只在右。騾夫畢格抱著手臂坐在左邊，廚娘珀兒抱著手臂坐在右邊。兩個人的中間，空著好大一塊，連蒂莉都不敢坐過去。",
+      "en": "Two big pots are on the table. Bigg sits on the left. Pearl sits on the right. No one sits between them.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "明天是冬市。一鍋賣給山裡下來的人，一鍋送去海民的船。",
+      "en": "Tomorrow is the winter market. I need two pots of soup.",
+      "listen": "soup",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "我請他們一人念一張食譜給我聽。念著念著，就吵起來了。",
+      "en": "They told me how to make soup. Now they are fighting.",
+      "next": "t00"
+    },
+    "t00": {
+      "type": "tale",
+      "title": "左邊和右邊",
+      "text": "昨天下午，畢格牽著騾子走進港口。他把帽子掛在門左邊的釘子上，要一碗豆子湯。瑪莎沒有豆子湯，給了他一碗魚湯。他聞了一下，把椅子往左邊挪了一步。\n\n過了一會兒，珀兒搭小船上岸，也走進旅店。她把帽子掛在門右邊的釘子上，要一碗魚湯，配船上的餅乾。瑪莎沒有船餅乾，給了她剛出爐的麵包。她用手指一捏，麵包扁了。她把椅子往右邊挪了一步。\n\n「山裡的人，早上吃什麼？」瑪莎問。\n\n「豆子。」\n\n「海上的人呢？」\n\n“Fish.”\n\n「中午呢？」\n\n「豆子。」\n\n“Fish.”\n\n「那晚上呢？」\n\n兩個人一起看著她，都覺得這個問題很奇怪。\n\n天黑的時候，畢格的椅子已經靠著左邊的牆，珀兒的椅子已經靠著右邊的牆。蒂莉拿著掃帚，從兩個人的中間一路掃過去，掃得好順手。\n\n「他們再挪下去，」她說，「牆壁就要被推出去了。」",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "man",
+      "text": "麵包千萬別碰湯！碰到就完了！",
+      "en": "Keep the bread out of the soup!",
+      "listen": "bread",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "“No, no, no!” 一定要泡！不泡就完了！",
+      "en": "No, no, no! You must put it in the soup!",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那到底要不要泡？",
+      "en": "So, in the soup? Or not?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "sad",
+      "text": "珀兒從船上帶了一袋餅乾來。我照著煮了兩鍋，可是沒有人肯吃第二口。",
+      "en": "Pearl gave me her biscuits. I made two pots. No one wants a second bite.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我吃了第一口。現在我在休息。",
+      "en": "I had one bite. Now I need a rest.",
+      "listen": "rest",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "瑪莎從圍裙口袋裡掏出兩張紙，一張沾著豆子皮，一張沾著魚鱗。畢格和珀兒同時伸手來搶，都想先讓你看自己的那一張。",
+      "en": "Martha has two pieces of paper. Bigg wants you to read his. Pearl wants you to read hers.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "兩張吵架的食譜",
+      "text": "【山裡的豆子湯】畢格說的\n\n豆子兩碗，洋蔥三顆，鹽一勺。小火慢慢燉，燉到豆子自己裂開。\n\n麵包放在碗的旁邊。千萬別碰湯！山裡家家有爐子，麵包早上才出爐，皮是脆的，裡頭軟得像枕頭。湯一碰到它，它就垮了，變成一碗漿糊。咬一口麵包，喝一口湯，讓它們在嘴巴裡見面就好。\n\n吃不完的麵包，三天就硬了。拿去餵騾子，騾子很高興。\n\n【海上的魚湯】珀兒說的\n\n鹹魚一條，先泡水，換三次水，不然會鹹到哭。加洋蔥，煮到魚肉散開。\n\n餅乾一定要泡！船一出海就是好幾個月，不能天天生火烤麵包。所以我們在岸上把餅乾烤兩次，烤到裡頭一點水也沒有，才不會發霉。它硬得可以敲釘子。放進湯裡，慢慢數到一百，它才肯讓人咬。\n\n沒有數到一百就咬的人，請自己去找牙齒。",
+      "glossary": [
+        {
+          "word": "漿糊",
+          "meaning": "用麵粉和水煮成，黏黏稠稠的東西"
+        },
+        {
+          "word": "發霉",
+          "meaning": "食物放久或受潮，長出一層毛毛的東西"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-slip-soup-p01-1",
+          "level": "retrieve",
+          "prompt": "海上的餅乾要烤兩次，是為了什麼？",
+          "choices": [
+            "讓它比較香，也比較甜",
+            "讓它放好幾個月不發霉",
+            "讓它比較輕，好搬上船",
+            "讓它又脆又軟，好咬一點"
+          ],
+          "answer": 1,
+          "explanation": "珀兒說，餅乾「烤到裡頭一點水也沒有，才不會發霉」。船一出海就是好幾個月，食物要放得久。"
+        },
+        {
+          "id": "q3-slip-soup-p01-2",
+          "level": "infer",
+          "prompt": "畢格不讓麵包碰湯，珀兒卻要把餅乾泡進湯裡。為什麼兩個人都沒說錯？",
+          "choices": [
+            "畢格愛吃豆子，珀兒愛吃鹹魚",
+            "畢格的湯太燙，珀兒的湯涼了",
+            "一個給騾子吃，一個給水手吃",
+            "一個軟得會垮，一個硬得難咬"
+          ],
+          "answer": 3,
+          "explanation": "畢格的麵包早上才出爐，「湯一碰到它，它就垮了」。珀兒的餅乾「硬得可以敲釘子」，不泡就咬不動。他們說的是兩種不一樣的東西。"
+        },
+        {
+          "id": "q3-slip-soup-p01-3",
+          "level": "infer",
+          "prompt": "從食譜看，山裡的人為什麼不必準備放好幾個月的餅乾？",
+          "choices": [
+            "山裡家家有爐子，天天能烤",
+            "山裡的人不喜歡吃硬的東西",
+            "山裡的騾子會把餅乾吃光",
+            "山裡的豆子湯已經夠鹹了"
+          ],
+          "answer": 0,
+          "explanation": "畢格說「山裡家家有爐子，麵包早上才出爐」。船上「不能天天生火烤麵包」，才需要放得久的餅乾。"
+        },
+        {
+          "id": "q3-slip-soup-p01-4",
+          "level": "interpret",
+          "prompt": "「沒有數到一百就咬的人，請自己去找牙齒。」珀兒想說什麼？",
+          "choices": [
+            "在船上要天天照顧牙齒",
+            "數數的時候不可以說話",
+            "餅乾沒泡軟，咬了會傷牙",
+            "吃飯以前要先把牙齒找到"
+          ],
+          "answer": 2,
+          "explanation": "前面說餅乾「硬得可以敲釘子」，要泡到數完一百「才肯讓人咬」。她用開玩笑的話提醒人：不能急著咬。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "瑪莎從兩鍋各舀一小碗，放涼了才推過來。左邊是豆子湯，碗旁邊放著一塊灰灰的圓餅，有門板那麼厚。你拿木湯匙敲了敲。叩，叩。餅沒有事，湯匙裂了一條縫。希爾薇看看你：「這個，先別用牙齒試。」",
+      "en": "Martha gives you two small bowls. You hit the round thing with a spoon. Knock, knock! It is very hard.",
+      "listen": "hard",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "右邊是魚湯。換一根湯匙插進去，放開手，它自己站得直直的。湯裡全是一團一團白白軟軟的東西，分不出哪裡是湯，哪裡是麵包。幼龍吃了一口，嘴巴就打不開了。",
+      "en": "Now the fish soup. The spoon stands up by itself. The dragon takes one bite. Now it cannot open its mouth.",
+      "listen": "spoon",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "唔。唔唔。唔。",
+      "en": "Mmm. Mmm-mmm. Mmm.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "牠說，黏住了。",
+      "en": "It says, I cannot talk.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "一次只改一樣。改兩樣，就不知道是誰的功勞了。",
+      "en": "Change one thing at a time.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "choice",
+      "prompt": "豆子湯的餅硬得敲不動，魚湯黏嘴巴。先改哪一樣？",
+      "options": [
+        {
+          "text": "兩鍋都再煮久一點",
+          "next": "b07a"
+        },
+        {
+          "text": "兩鍋都少放一點鹽",
+          "next": "b07b"
+        },
+        {
+          "text": "把圓餅和麵包對調",
+          "next": "b08"
+        }
+      ]
+    },
+    "b07a": {
+      "type": "narration",
+      "text": "又煮了好一會兒。豆子更軟了，魚肉更散了。灰灰的圓餅躺在碗外面，根本不知道湯有沒有在煮，敲下去還是叩叩響。至於右邊那根湯匙，現在連拔都拔不出來了。",
+      "en": "You cook them longer. The round thing is still hard. The spoon will not come out!",
+      "next": "b06"
+    },
+    "b07b": {
+      "type": "narration",
+      "text": "瑪莎另外煮了兩小碗，鹽少放一半。左邊的餅還是硬邦邦，現在湯沒有味道。右邊還是黏嘴巴，現在也沒有味道。「謝謝你們，」蒂莉說，「這下子更慘了。」",
+      "en": "Now there is less salt. The round thing is still hard. And the soup has no taste!",
+      "next": "b06"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "灰灰的圓餅放進魚湯，大家一起慢慢數到一百。咬一口，軟了，又鹹又香。一塊剛出爐的麵包放在豆子湯旁邊，不碰湯。喀滋，皮是脆的。",
+      "en": "The hard thing goes into the fish soup. You count to one hundred. Now it is soft. The fresh bread stays dry. Yum!",
+      "listen": "count",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "excited",
+      "text": "就是這個！這才是我家的湯！",
+      "en": "This is it! This is my soup!",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "excited",
+      "text": "“Yes! This is my soup!” 對了，對了！",
+      "en": "Yes! This is my soup!",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "surprised",
+      "text": "原來是我放反了！麵包和餅乾收在同一個櫃子裡，我還以為都一樣。",
+      "en": "Oh, no! I gave you the wrong bread! They are not the same.",
+      "listen": "same",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "所以兩張都對。他們說的根本不是同一塊！",
+      "en": "Both of them are right! They have different bread.",
+      "listen": "different",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "事情解決了。畢格只喝左邊那鍋，珀兒只喝右邊那鍋。「那個太腥了。」畢格說。「“Where is the fish?” 魚呢？」珀兒看著豆子湯說。長桌的中間，還是空著好大一塊。",
+      "en": "Bigg only eats his soup. Pearl only eats her soup. The middle of the table is still empty.",
+      "next": "b13a"
+    },
+    "b13a": {
+      "type": "choice",
+      "prompt": "瑪莎把你拉到旁邊，小聲問：「怎麼讓他們嘗一口對方的湯？」",
+      "options": [
+        {
+          "text": "請畢格先嘗魚湯",
+          "next": "b13b"
+        },
+        {
+          "text": "請珀兒先嘗豆子湯",
+          "next": "b13c"
+        },
+        {
+          "text": "說誰先嘗，誰就最勇敢",
+          "next": "b13d"
+        }
+      ]
+    },
+    "b13b": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我的舌頭今天休息。",
+      "en": "My mouth is not working today.",
+      "next": "b14"
+    },
+    "b13c": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "“I am full.” 我飽了。……要是有魚，我還裝得下三碗。",
+      "en": "I am full. But I always have room for fish!",
+      "next": "b14"
+    },
+    "b13d": {
+      "type": "narration",
+      "text": "兩個人同時伸出手，指著對方。「你先！」「“You first!”」這是他們認識以來，第一次說一樣的話。",
+      "en": "They point at each other. You first! You first! Now they say the same thing.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "唉，肯吃第二口就好。來，幫我把魚湯送去給漢克。",
+      "en": "Well, that is good enough. Take this pot to Hank.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "希爾薇和畢格一人提一邊，把蓋緊的湯鍋抬到棧橋，珀兒跟在後面。你抱著一袋餅乾。漢克在棧橋上等著，用腳點點木板上的白線：「孩子站在線的這一邊。」你和幼龍把腳尖收回來。",
+      "en": "Sylvie and Bigg carry the pot. Pearl comes, too. Hank points to a white line. Stay behind the line!",
+      "listen": "behind",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "礁石外停著一艘海民的船，要等北風停了才能往北走。一條小船划過來，坐著三個水手。漢克把湯鍋遞給他們。「大船為什麼不進來？」幼龍問。漢克只說：「他們有他們的規矩。」",
+      "en": "A big ship waits far out. It waits for the wind to stop. A small boat comes to us. Three sailors take the pot.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "最年輕的水手叫皮可。他拿起一塊餅乾，剛碰到嘴巴，就縮起肩膀，把餅乾還給珀兒。“My mouth hurts,” 他小聲說。嘴巴痛。",
+      "en": "Pico is the youngest sailor. He takes a biscuit. He gives it back. My mouth hurts, he says.",
+      "listen": "hurts",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "張開我看看……牙齦腫得好厲害。只有你這樣嗎？",
+      "en": "Open your mouth. Is it only you?",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "sad",
+      "text": "“No. Five men.” 五個人。都說累，都說嘴巴痛。",
+      "en": "No. Five men have it. They are always tired.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你們在海上，每天都吃什麼？",
+      "en": "What do you eat every day?",
+      "listen": "eat",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "珀兒從懷裡拿出一本小簿子，紙邊捲捲的，有洋蔥的味道。她每天煮什麼，都寫在裡面。前面半本寫得密密麻麻，後面半本，一頁只有兩個詞。",
+      "en": "Pearl has a small book. She writes down every meal. The last pages have only two words.",
+      "listen": "book",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "廚娘的簿子",
+      "text": "第一個月\n鹹魚六桶，餅乾八袋，高麗菜二十顆，蘋果一簍。高麗菜放不久，先吃。大家說我煮的湯是全海上最好的。\n\n第二個月\n高麗菜沒有了，蘋果也沒有了。鹹魚，餅乾。餅乾，鹹魚。皮可問：「今天吃什麼？」全船的人一起回答他。\n\n第三個月\n鹹魚，餅乾。皮可的牙齦腫起來，一咬東西就流血。老水手的腿上有一塊一塊的瘀青，自己也不記得撞到哪裡。大副說，是睡太少。大家睡了三天飽飽的覺，還是一樣。\n\n（這一頁折了一個角）\n去年冬天也是這樣，也在第三個月。靠岸以後，請大夫來看。他看了嘴巴，又問我們吃了什麼，叫我們天天吃橘子，吃青菜。那兩個星期，我們照樣睡在船上，照樣幹活，照樣吃鹹魚和餅乾，只多了這兩樣。後來，大家的牙齦都好了。\n\n最後一頁\n這次走得太急，忘了買橘子。這幾個字寫大一點，明年不要再忘！",
+      "glossary": [
+        {
+          "word": "牙齦",
+          "meaning": "包著牙齒根部的肉"
+        },
+        {
+          "word": "瘀青",
+          "meaning": "皮膚底下青青紫紫的一塊"
+        },
+        {
+          "word": "大副",
+          "meaning": "船上幫船長管事情的人"
+        },
+        {
+          "word": "大夫",
+          "meaning": "替人看病的人"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-slip-soup-p02-1",
+          "level": "retrieve",
+          "prompt": "從第二個月開始，船上吃不到什麼了？",
+          "choices": [
+            "高麗菜和蘋果",
+            "鹹魚和餅乾",
+            "餅乾和高麗菜",
+            "橘子和鹹魚"
+          ],
+          "answer": 0,
+          "explanation": "第二個月寫著：「高麗菜沒有了，蘋果也沒有了。」剩下的只有鹹魚和餅乾。橘子這一次根本忘了買。"
+        },
+        {
+          "id": "q3-slip-soup-p02-2",
+          "level": "infer",
+          "prompt": "大副說是「睡太少」。從哪一件事看得出，他猜錯了？",
+          "choices": [
+            "老水手不記得自己撞到哪裡",
+            "皮可每天都問今天吃什麼",
+            "睡飽了三天，牙齦還是腫的",
+            "全船的人都說湯很好喝"
+          ],
+          "answer": 2,
+          "explanation": "簿子上寫：「大家睡了三天飽飽的覺，還是一樣。」補足了睡覺也沒有變好，所以問題在別的地方。"
+        },
+        {
+          "id": "q3-slip-soup-p02-3",
+          "level": "infer",
+          "prompt": "去年大家的牙齦好起來，最可能是因為哪一樣不同？",
+          "choices": [
+            "靠了岸，不必再坐船",
+            "多吃了橘子和青菜",
+            "少吃了鹹魚和餅乾",
+            "天天睡飽，不會累了"
+          ],
+          "answer": 1,
+          "explanation": "那兩個星期「照樣睡在船上，照樣幹活，照樣吃鹹魚和餅乾，只多了這兩樣」。別的都沒有變，只多了橘子和青菜。"
+        },
+        {
+          "id": "q3-slip-soup-p02-4",
+          "level": "interpret",
+          "prompt": "皮可問今天吃什麼，為什麼「全船的人一起回答他」？",
+          "choices": [
+            "大家想跟他玩猜謎遊戲",
+            "大家都在等他去煮晚飯",
+            "大家怕他的耳朵沒聽見",
+            "天天一樣，大家都會背"
+          ],
+          "answer": 3,
+          "explanation": "前一句是「鹹魚，餅乾。餅乾，鹹魚。」每天吃的都一樣，不必看鍋子，誰都答得出來。"
+        }
+      ],
+      "next": "c08"
+    },
+    "c08": {
+      "type": "choice",
+      "prompt": "小船馬上要划回去了。該請瑪莎再送什麼上船？",
+      "options": [
+        {
+          "text": "再送一桶鹹魚，讓他們吃飽",
+          "next": "c09a"
+        },
+        {
+          "text": "送一鍋豆子湯，換換口味",
+          "next": "c09b"
+        },
+        {
+          "text": "送酸橘子和高麗菜",
+          "next": "c09c"
+        }
+      ]
+    },
+    "c09a": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "“Fish? No, no!” 魚，我們有六桶。少的是別的。",
+      "en": "Fish? No, no! We have too much fish!",
+      "next": "c10"
+    },
+    "c09b": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "“Beans are good.” 豆子好。可是簿子上，治好大家的不是豆子。",
+      "en": "Beans are good. But we need something else.",
+      "next": "c10"
+    },
+    "c09c": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "“Yes! Oranges!” 對！寫得那麼大，我還是忘了！",
+      "en": "Yes! Oranges! I forgot them again!",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "漢克把手伸進口袋，摸出一顆皺皺的酸橘子。「瑪莎每天早上塞一顆給我。」他看著橘子，愣了好久，「二十三年了。我一直以為，她是怕我無聊。」",
+      "en": "Hank has an old orange in his pocket. Martha gives him one every day. Now he knows why.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "瑪莎提著籃子跑來了。她在三個水手的口袋裡各塞一顆，又把一整籃橘子和四顆高麗菜遞給珀兒。「一人一天一顆，一個也不准躲。」",
+      "en": "Martha runs to the boat. She gives them oranges and cabbages. One orange every day, she says!",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "牙齦腫成這樣，光靠我不行。明天請大夫婆婆上船看看。",
+      "en": "I am not a doctor. Tomorrow, someone must look at them.",
+      "listen": "doctor",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "珀兒把橘子汁擠進一碗溫水，皮可喝了一口。他的眼睛、鼻子和眉毛，全擠到臉的中間去了。過了好一會兒，他才睜開一隻眼睛。",
+      "en": "Pearl makes him an orange drink. Pico takes a sip. His face gets very small!",
+      "listen": "face",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "smile",
+      "text": "他說：“Sour!” 他還說：“More, please.”",
+      "en": "He says, Sour! Then he says, More, please.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "冬市開了。瑪莎把長桌搬到旅店旁邊，兩只大鍋外面用繩子圍了一圈，孩子站在繩子外。山裡來的人排左邊，海邊來的人排右邊，背對著背。中間寬得可以走一頭騾子，畢格的騾子真的走過去了。",
+      "en": "The winter market is open. Children stand behind the rope. Mountain people go left. Sea people go right. A mule walks between them.",
+      "listen": "market",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "左邊的嫌右邊腥，右邊的嫌左邊沒有魚。都還沒有喝過耶！",
+      "en": "They all say it is bad. But no one will try it!",
+      "listen": "try",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "兩邊我都喝了。沒有人問我。",
+      "en": "I like both. No one asks me.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "手一滑",
+      "text": "畢格從騾子背上拿下一條麵包。三天前從山裡出發的時候，它還是軟的。現在敲一敲，叩，叩，聲音跟敲門一樣。\n\n「餵騾子的。」他說。\n\n騾子已經把嘴巴張開了。\n\n就在這個時候，有人喊「借過」，有人踩到別人的腳，有一條狗從騾子的肚子底下鑽出來。畢格往旁邊一讓，手一滑。\n\n麵包飛起來，翻了一圈，越過繩子。\n\n噗通。\n\n全場都安靜了，連海鷗也不叫了。左邊的人轉過身來，右邊的人也轉過身來。兩條隊伍排了一個早上，現在才第一次看見對方的臉。\n\n麵包掉在珀兒的魚湯裡。它沉下去，又慢慢浮上來，露出一個尖尖的頭。\n\n畢格的臉白了。\n\n「千萬別碰湯。」他小聲說。\n\n「“You must put it in.” 一定要泡。」珀兒也小聲說。\n\n丟掉，太浪費。吃嗎？誰吃？\n\n幼龍往前走了一步。「沒關係，」牠很難過地說，「我可以犧牲。」\n\n瑪莎用長勺把麵包撈起來，翻過來看了看。「硬的可以，長毛的不行。這塊沒有長毛。」她盛了一碗，等湯涼了，放在牠面前。\n\n牠咬了一口。大家看著牠的臉。\n\n牠又咬了一口。\n\n「第二口！」蒂莉跳起來，「牠吃第二口了！」",
+      "glossary": [
+        {
+          "word": "犧牲",
+          "meaning": "為了別人，放棄自己的東西或做不想做的事"
+        }
+      ],
+      "next": "d04"
+    },
+    "d04": {
+      "type": "choice",
+      "prompt": "剛出爐的麵包一碰湯就垮掉，這一塊卻沒有垮。為什麼？",
+      "options": [
+        {
+          "text": "湯已經涼了，泡不軟它",
+          "next": "d05a"
+        },
+        {
+          "text": "它放了三天，已經變硬了",
+          "next": "d05b"
+        },
+        {
+          "text": "它的皮烤得特別厚",
+          "next": "d05c"
+        }
+      ]
+    },
+    "d05a": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "鍋子還在冒熱氣呢！它放了三天，早就變硬了。畢格自己說的。",
+      "en": "No, the soup is still hot! The bread is three days old.",
+      "next": "d06"
+    },
+    "d05b": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "對！沒有新的那麼軟，也沒有餅乾那麼硬。剛剛好！",
+      "en": "Yes! Not too soft, not too hard. Just right!",
+      "next": "d06"
+    },
+    "d05c": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "皮再厚，裡頭也是軟的呀。它放了三天，連裡頭都變硬了。",
+      "en": "No, look inside! It is hard, too. It is three days old.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "畢格舀了半匙，閉緊眼睛，喝下這輩子第一口魚湯。他的眼睛慢慢睜開，越睜越大。珀兒在旁邊，把一塊餅乾泡進豆子湯，低著頭數：“Ninety-eight, ninety-nine……”",
+      "en": "Bigg tries the fish soup. His eyes open wide. Pearl puts a biscuit in the bean soup. She counts to one hundred.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "surprised",
+      "text": "硬掉的麵包，我都拿去餵騾子，餵了二十年。",
+      "en": "I gave all my old bread to my mule!",
+      "listen": "gave",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "“Poor mule!” 可憐的騾子，差一點就吃到了。",
+      "en": "Poor mule! It wants the bread, too.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "左邊有人探過頭來，右邊也有人探過頭來。然後，不知道是誰先把碗遞過去的。等蒂莉再抬頭，兩條隊伍已經纏在一起，誰也找不到隊伍的頭。",
+      "en": "Left people try the fish soup. Right people try the bean soup. Now there is only one line.",
+      "next": "d09a"
+    },
+    "d09a": {
+      "type": "narration",
+      "text": "接下來有點亂。珀兒教畢格用海語數到一百，他數到 twenty 就迷路了。畢格教珀兒敲麵包，聽聲音猜它放了幾天。珀兒連猜三塊，三塊都對，驕傲得把帽子換到左邊的釘子上去掛。",
+      "en": "Pearl teaches Bigg to count. He gets lost at twenty. Bigg teaches Pearl about old bread. She is very good at it.",
+      "next": "d09b"
+    },
+    "d09b": {
+      "type": "narration",
+      "text": "有人把船餅乾夾在軟麵包裡，一口咬下去，軟的先跑掉，硬的留在嘴裡。有人往豆子湯裡放了一整條沒泡水的鹹魚，喝一口，眼淚掉下來。他說是感動。沒有人相信。",
+      "en": "One man puts salt fish in his soup. He tries it. He starts to cry. It is too salty!",
+      "next": "d09c"
+    },
+    "d09c": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "原來不是每一次手滑都會好吃。",
+      "en": "Not every oops is a good oops.",
+      "next": "d09d"
+    },
+    "d09d": {
+      "type": "narration",
+      "text": "瑪莎在桌邊立了一塊木板，請客人吃完寫一句話。才過一個下午，木板就寫滿了。你念，大家圍過來聽，有幾個人一邊聽，一邊把帽子往下拉。",
+      "en": "Martha puts up a board. People write on it. You read it out loud. Some people hide behind their hats.",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "湯攤的木板",
+      "text": "【木匠】\n我活到五十歲，今天第一次吃魚。我以前到處跟人說，魚很臭。其實那是我站在魚攤的下風處聞到的，我根本沒有吃過。魚，對不起。\n\n【補網的】\n麵包該在湯裡待多久？第一塊，我太急，還是硬的。第二塊，我在跟人說話，它沉到底下，找不到了。第三塊剛剛好。為了大家，我決定再研究五碗。\n\n【不能說是誰】\n我排在右邊。早上我說過：「豆子是給騾子吃的。」這句話我收回。我吃了三碗。請不要告訴別人這是誰寫的。\n鞋匠老喬\n\n【畢格】\n你們一直問我，這道湯算山裡的，還是算海上的。麵包是山裡的，魚是海上的，洋蔥兩邊都有。手是我的。\n\n【騾子】\n（木板的這個角不見了，邊邊有一排大大的牙印。）",
+      "glossary": [
+        {
+          "word": "下風處",
+          "meaning": "風吹過去的那一邊，味道會跟著風飄過來"
+        },
+        {
+          "word": "收回",
+          "meaning": "說過的話不算數了"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-slip-soup-p03-1",
+          "level": "infer",
+          "prompt": "補網的人說「為了大家，我決定再研究五碗」。他真正的意思最可能是什麼？",
+          "choices": [
+            "他想請大家喝五碗湯",
+            "他還沒有找到第二塊麵包",
+            "他覺得好吃，想多吃幾碗",
+            "他想教瑪莎怎麼做生意"
+          ],
+          "answer": 2,
+          "explanation": "他已經說「第三塊剛剛好」，答案早就有了，不必再研究。說是為了大家，其實是自己還想吃。"
+        },
+        {
+          "id": "q3-slip-soup-p03-2",
+          "level": "interpret",
+          "prompt": "畢格最後說「手是我的」。這道湯可以說是怎麼來的？",
+          "choices": [
+            "畢格一個人想出來的新湯",
+            "山裡人本來就會煮的湯",
+            "海上人教大家煮的老湯",
+            "兩邊的東西碰在一起的湯"
+          ],
+          "answer": 3,
+          "explanation": "畢格數給大家聽：「麵包是山裡的，魚是海上的，洋蔥兩邊都有。」少了哪一邊，都不會有這碗湯。"
+        }
+      ],
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "天黑了，兩只鍋子都見了底。畢格坐左邊，珀兒坐右邊，中間坐著蒂莉、幼龍、捧著溫湯的皮可，還有一條不知道是誰家的狗。婆婆看過皮可了，說橘子再吃兩個星期。瑪莎拿著炭筆，對著一塊新招牌發愁。",
+      "en": "Both pots are empty. Now everyone sits together. Martha wants to make a new sign.",
+      "listen": "together",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "手滑湯。名字有了。可是，以後誰來負責手滑？",
+      "en": "Oops Soup! That is a good name. But who will drop the bread?",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "choice",
+      "prompt": "每天都要賣手滑湯。麵包該怎麼進到湯裡？",
+      "options": [
+        {
+          "text": "桌上放一籃麵包，客人自己手滑",
+          "next": "fa1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "slip-self"
+            }
+          ]
+        },
+        {
+          "text": "瑪莎來手滑，每次都要喊「哎呀」",
+          "next": "fb1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "slip-martha"
+            }
+          ]
+        }
+      ]
+    },
+    "fa1": {
+      "type": "narration",
+      "text": "從此每張桌子上都有一籃三天前的麵包。瑪莎規定，湯不燙了才能放，要用湯匙輕輕送下去，還要裝作不是故意的。第一個試的是畢格，他裝得一點也不像。",
+      "en": "Every table has a basket of old bread. Use your spoon. Be gentle. Then say, Oops!",
+      "next": "fa2"
+    },
+    "fa2": {
+      "type": "line",
+      "speaker": "man",
+      "text": "哎呀。……哎呀呀。",
+      "en": "Oops. Oh, oops.",
+      "next": "fa3"
+    },
+    "fa3": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "你不用連放四塊啦！",
+      "en": "You do not need four pieces!",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "slip-self",
+      "title": "請自己手滑",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    },
+    "fb1": {
+      "type": "narration",
+      "text": "從此每賣一碗，瑪莎就把麵包放在湯匙上，輕輕送進湯裡，然後大喊一聲：「哎呀！」喊到下午，嗓子啞了，只好請珀兒幫忙。旅店裡一下子「哎呀」，一下子 “Oops!”。",
+      "en": "Martha puts the bread in the soup. Then she shouts, Oops! Soon she has no voice. Pearl helps her.",
+      "next": "fb2"
+    },
+    "fb2": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "我在棧橋上都聽得見。我還以為碗全摔破了。",
+      "en": "I can hear it from the pier. I thought the bowls were broken!",
+      "next": "fb3"
+    },
+    "fb3": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "再喊一次。我就再吃一碗。",
+      "en": "Say it again. Then I will eat again.",
+      "next": "end-b"
+    },
+    "end-b": {
+      "type": "ending",
+      "endingId": "slip-martha",
+      "title": "哎呀！",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    }
+  }
+}

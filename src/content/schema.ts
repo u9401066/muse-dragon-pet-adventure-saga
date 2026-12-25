@@ -387,6 +387,8 @@ const zoneObjectSchema = z.object({
   name: z.string().min(1),
   at: pointSchema,
   size: pointSchema.optional(),
+  /** 用失名者的圖登場時的身高（公尺），不寫就照圖鑑；小石像鬼這類小個子才需要 */
+  height: z.number().min(0.2).max(4).optional(),
   talk: z.array(z.string().min(1)).optional(),
   /** 故事解開之後改說這些話 */
   later: z.array(z.string().min(1)).optional(),
@@ -442,6 +444,8 @@ export const zoneSchema = z
     rows: z.array(z.string().regex(/^[#T~H.=:BW_D]+$/)).min(1),
     /** 戶外的地面；不寫就是草地 */
     ground: z.literal('snow').optional(),
+    /** ~ 畫成什麼；不寫就是長著蘆葦與睡蓮的河。sea 海水，mist 崖外的雲霧 */
+    water: z.enum(['sea', 'mist']).optional(),
     spawn: pointSchema,
     lamp: pointSchema,
     objects: z.array(zoneObjectSchema),
