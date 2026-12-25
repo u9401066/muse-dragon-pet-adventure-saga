@@ -16,7 +16,7 @@ function Look({ q, onAnswer, onDone }: { q: Question; onAnswer: (choice: number)
   const s = useShuffled(q.id, q.choices ?? [], q.answer as number), [picked, setPicked] = useState<number[]>([]), done = picked.includes(s.answer);
   return <>
     <div className="scroll">
-      <p className="count">「這一題剛才絆了我們一下。」希爾薇用樹枝在灰上寫，「不急，火還旺著。」</p>
+      <p className="count">「剛才這一題把我們難倒了。」希爾薇用樹枝在灰上寫，「不用急，火還很旺。」</p>
       <p className="prompt">{q.prompt}</p>
       {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" />}
       <Choices choices={s.choices} answer={s.answer} picked={picked} done={done} onPick={(i) => { setPicked([...picked, i]); onAnswer(q.choices!.indexOf(s.choices[i]!)); }} />
@@ -33,7 +33,7 @@ export function Campfire({ missed, times, hunger, ally, time, town, spent, onAns
 }) {
   // 答錯不只一次的優先，其次是最後答錯的
   const [q] = useState(() => missed.at(-1)), [step, setStep] = useState<'sit' | 'look' | 'ember'>('sit'), [help, setHelp] = useState('');
-  const home = town ? '回鎮上歇息' : '今天先休息';
+  const home = town ? '回鎮上休息' : '今天先休息';
   const sylvie = portraitOf('sylvie', 'gentle'), warm = () => { onEmber(); setStep('ember'); };
   return (
     <section className="sheet camp">
@@ -42,11 +42,11 @@ export function Campfire({ missed, times, hunger, ally, time, town, spent, onAns
       {step === 'look' && q ? <Look q={q} onAnswer={(c) => onAnswer(q, c)} onDone={warm} /> : <>
         <div className="scroll">
           {step === 'sit' ? (q
-            ? <p>希爾薇往火裡添了一根柴。幼龍縮在你腳邊，下巴靠在你的鞋子上。「有一題，我也想弄清楚。要不要一起看？」</p>
-            : <p>希爾薇往火裡添了一根柴。「你每一題都答對了，只是牠比較快。下一次記得留兩顆星，把盾立起來。」</p>)
+            ? <p>希爾薇在營火裡加了一根木柴。幼龍縮在你腳邊，下巴靠在你的鞋子上。「有一題，我也想弄懂。要不要一起看？」</p>
+            : <p>希爾薇在營火裡加了一根木柴。「你每一題都答對了，只是牠比較快。下一次記得留兩顆星，把盾立起來。」</p>)
             : <><p>火堆塌了一角，滾出一小塊餘燼。它不燙，只是溫溫的，剛好放得進掌心。</p><p className="note">得到餘燼：下一場開場就帶 2 顆星。</p></>}
           {spent && <p className="soft">剛才用掉的湯和木籤都還在行囊裡。</p>}
-          {times >= 3 && <div className="grow"><h3>換個辦法</h3><p className="soft">「同一扇門敲了三次，」希爾薇說，「可以想想有沒有別的走法。你來決定。」</p>
+          {times >= 3 && <div className="grow"><h3>換個方法</h3><p className="soft">「同一扇門敲了三次，」希爾薇說，「可以想想看，有沒有別的路可以走。你來決定。」</p>
             {hunger < 80 && <button type="button" className="quiet" onClick={onFeed}>先餵飽幼龍，龍息會更強</button>}
             {ally && <button type="button" className="quiet" disabled={!!help} onClick={() => { onAlly(ally); setHelp(ally); }}>{help ? `${help}答應了，會替你擋下第一擊` : `請${ally}來幫忙`}</button>}
             {time !== 'off' && <button type="button" className="quiet" onClick={onSlower}>{time === 'standard' ? '把沙漏換成大的（時間變長）' : '把沙漏收起來（不限時）'}</button>}

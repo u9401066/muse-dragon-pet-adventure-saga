@@ -1,4 +1,4 @@
-/** 旅人手札：任務、見聞、拾來的文字（書庫短篇，docs/reading.md）、證物、寫錯的題 */
+/** 旅人手札：任務、見聞、撿到的文字（書庫短篇，docs/reading.md）、證物、寫錯的題 */
 import { StationAlbum } from '../../assets/maps/station-fit/Album.tsx';
 import { STATION, PORTRAIT } from './art-list.ts';
 import { EchoBook } from '../../assets/map/memory/Book.tsx';
@@ -21,7 +21,7 @@ import { voice } from './voice.ts';
 
 const GENRE: Record<Text['genre'], string> = { tale: '傳說', letter: '書信', record: '紀錄', guide: '須知', notice: '告示', ballad: '歌謠', bestiary: '生靈志', debate: '爭論' };
 
-const TABS = [['tasks', '任務'], ['road', '見聞'], ['found', '拾來的文字'], ['proof', '證物'], ['missed', '練習'], ['party', '旅伴'], ['record', '存檔'], ['help', '怎麼玩']] as const;
+const TABS = [['tasks', '任務'], ['road', '見聞'], ['found', '撿到的文字'], ['proof', '證物'], ['missed', '練習'], ['party', '旅伴'], ['record', '存檔'], ['help', '怎麼玩']] as const;
 
 export type JournalTab = (typeof TABS)[number][0];
 export function Journal({ here, onGo, save, first = 'tasks', keep, onLead, onPractice, onAnswer, onDictate, onSkills, onClose }: { /** 打開技能樹 */ onSkills: () => void; here: string; onGo: (id: string) => void; onLead: Lead; onPractice: () => void; save: SaveData; first?: JournalTab | undefined; keep: Keeping; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onClose: () => void }) {

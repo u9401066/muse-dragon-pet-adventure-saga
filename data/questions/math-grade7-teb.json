@@ -266,7 +266,7 @@
         "8"
       ],
       "answer": 2,
-      "explanation": "設此數為 x，列式 3x+7=25，移項得 3x=18，故 x=6。常見錯誤是先把 25 除以 3 再處理 7，導致順序錯誤。",
+      "explanation": "設這個數為 x，列出方程式 3x+7=25，移項得 3x=18，故 x=6。常見錯誤是先把 25 除以 3 再處理 7，導致順序錯誤。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -276,7 +276,7 @@
       "id": "math-g7-teb-016",
       "unitId": "math-7-mixed",
       "type": "choice",
-      "prompt": "買 3 支筆和 2 本簿共 130 元，買 2 支筆和 3 本簿共 120 元，則一支筆多少元？",
+      "prompt": "買 3 支筆和 2 本簿子共 130 元，買 2 支筆和 3 本簿子共 120 元，則一支筆多少元？",
       "choices": [
         "20",
         "25",
@@ -284,7 +284,7 @@
         "30"
       ],
       "answer": 3,
-      "explanation": "設筆 p 元、簿 b 元，3p+2b=130、2p+3b=120。前式乘 3、後式乘 2，相減得 5p=150，故 p=30。常見錯誤是把簿子的單價 20 元當成筆的價錢。",
+      "explanation": "設筆 p 元、簿子 b 元，3p+2b=130、2p+3b=120。前式乘 3、後式乘 2，相減得 5p=150，故 p=30。常見錯誤是把簿子的單價 20 元當成筆的價錢。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",

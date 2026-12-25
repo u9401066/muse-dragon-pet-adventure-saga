@@ -519,7 +519,7 @@ export class ZoneScene extends Phaser.Scene {
     const gate = (!object || (any && object.door)) && this.gates.find(g => this.d.room ? g.to === 'town' : g.id === door);
     // 人在屋裡、要去的地方在外面：先出門再走
     if (any && gate && this.d.room) { this.wanted = id; return this.pass(gate); }
-    if (!object && !gate) { this.wanted = id; return emit('hint', '墨線還在長回來，長好了就出發。'); }
+    if (!object && !gate) { this.wanted = id; return emit('hint', '墨線還在慢慢長回來，等一下就能出發。'); }
     if (any && object && !gate && (object.kind === 'clue' || object.kind === 'npc')) this.inspection.add(id);
     const goals: [number, number][] = [];
     const way = gate && approach(this.map, gate);

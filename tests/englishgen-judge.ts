@@ -195,7 +195,7 @@ export function read(text: string): string | null {
   if (!/^[^,?.]+\.$/.test(text)) return null;
   return split(uncap(text.slice(0, -1)), (s, v) => { const p = phrase(s), x = p && predicate(p[1], v); return x ? p![0] + x : null; });
 }
-const UNIT = '[顆個隻根片本枝支把張扇輛頂件棵朵台封條面]';
+const UNIT = '[顆個隻根片本枝支把張扇輛頂件棵朵臺封條面]';
 /** 中文句意去掉量詞、語氣和不影響意思的字，好和上面的譯文比較 */
 export const plain = (zh: string): string => zh.replace(/（[^（）]*）/g, '').replace(/[\s。？！，「」]/g, '').replace(new RegExp(`(那|這)(些|${UNIT})(?!$)`, 'g'), '$1').replace(new RegExp(`一(?=${UNIT})`, 'g'), '1').replace(/兩(?!天)/g, '2').replace(new RegExp(`(\\d+)${UNIT}`, 'g'), '$1')
   .replace(/的/g, '').replace(/那(?!是|不)/g, '').replace(/每天都/g, '每天').replace(/現在正在/g, '正在').replace(/在在/g, '在').replace(/平常/g, '').replace(/不是/g, '不').replace(/很/g, '是').replace(/原子筆/g, '筆');

@@ -69,7 +69,7 @@ const WALLED: Record<string, string> = { '^': '山壁太陡，翻不過去。沿
 const regionName = (id: string | undefined) => kingdom.regions.find((r) => r.id === id)?.name;
 /** 走到旁邊會停下來的地方：城鎮、村子與小站 */
 const stops: PlaceMark[] = [...places, ...realm().stations.map((s) => ({ name: s.name, at: s.at, grade: s.grade, isle: s.isle }))];
-const SAVING = { saving: '存檔中…', failed: '還沒存好，會自動再試', conflict: '別的裝置有新進度' } as const;
+const SAVING = { saving: '存檔中…', failed: '還沒存好，會自動再試', conflict: '別臺裝置有新的進度' } as const;
 const degree = (v: number) => { const m = Math.round(Math.abs(v) * 60); return `${Math.floor(m / 60)}°${String(m % 60).padStart(2, '0')}′`; };
 
 /** backend：由外層提供存檔位置（Muse space）；沒有就自動選帳號或瀏覽器 */
@@ -327,8 +327,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {free && where === 'kingdom' && !(wayside && !guiding) && camp && (!campTale || campTold) && save && <button type="button" className="act" onClick={() => {
         const got = save.progress.flags.includes(stampOf(camp.id)), all = stations.filter((s) => s.region === camp.region);
         marker.current(); if (!got) act({ type: 'flag', flag: stampOf(camp.id) }); act({ type: 'tick' }); void book.current!.saveNow();
-        tell(got ? `在${camp.name}歇了一會兒，進度存好了` : `手札上多了${camp.name}的木章。這一帶已經收了 ${all.filter((s) => book.current!.save.progress.flags.includes(stampOf(s.id))).length} 枚，一共 ${all.length} 枚`);
-      }}>{save.progress.flags.includes(stampOf(camp.id)) ? '歇一會兒' : '蓋下木章'}</button>}
+        tell(got ? `在${camp.name}休息了一下，進度存好了` : `手札上多了${camp.name}的木章。這一帶已經收了 ${all.filter((s) => book.current!.save.progress.flags.includes(stampOf(s.id))).length} 枚，一共 ${all.length} 枚`);
+      }}>{save.progress.flags.includes(stampOf(camp.id)) ? '休息一下' : '蓋木章'}</button>}
       {free && where === 'kingdom' && !(wayside && !guiding) && place && !camp && (here
         ? <button type="button" className="act" onClick={() => closedTo(here, save!.progress) ? setOverlay({ kind: 'closed', zone: here }) : enter(here)}>{closedTo(here, save!.progress) ? '看看路口的木牌' : `走進${place.name}`}</button>
         : <button type="button" className="act" onClick={() => {
@@ -377,7 +377,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           <h2>{foe.name}</h2><Challenge foe={foe} hard={isTooHard(foe.level, grade)} /><p>{foe.intro}</p>
           {isTooHard(foe.level, grade) && <p className="note">這裡的題目比較深。希爾薇和龍會迎戰，你可以在後方幫忙念字。</p>}
           <div className="row"><button type="button" className="quiet" onClick={() => setOverlay(null)}>先繞開</button>
-            <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{isTooHard(foe.level, grade) ? '還是要試' : '替牠喚名'}</button></div>
+            <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{isTooHard(foe.level, grade) ? '還是想試試看' : '替牠喚名'}</button></div>
         </section>
       )}
       {o?.kind === 'battle' && world && save && <BattlePanel dress={{ save, act }} growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={o.fight.curse === REGALIA} foe={rival(o.fight, save)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
@@ -405,7 +405,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           <Choices choices={o.q.choices} answer={o.q.answer} picked={o.picked} done={o.picked.includes(o.q.answer)} onPick={(i) => setOverlay({ ...o, picked: [...o.picked, i] })} />
           {o.picked.includes(o.q.answer) && <p className="why">{o.q.explanation}</p>}
           <button type="button" className={o.picked.includes(o.q.answer) ? 'go' : 'quiet'} onClick={() => { if (o.picked.includes(o.q.answer)) cheer(act({ type: 'survey', place: o.place }).gains); setOverlay(null); }}>
-            {o.picked.includes(o.q.answer) ? '記在地圖上' : '先不量'}</button>
+            {o.picked.includes(o.q.answer) ? '記在地圖上' : '先不要量'}</button>
         </section>
       )}
       {o?.kind === 'nest' && save && book.current && <Nest save={save} state={book.current.state} friends={foes.filter((f) => save.progress.restored.includes(f.id))}
@@ -417,7 +417,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {o?.kind === 'hearts' && save && <Hearts save={save} today={taipeiDate(new Date())} at={o.at} won={o.won} onAt={(at) => setOverlay({ kind: 'hearts', at, won: false })} onEnter={battle.descend} onClose={() => setOverlay({ kind: 'nest' })} />}
       {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} look={o.look} heart={o.heart} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else goKingdom(); }} />}
       {o?.kind === 'skills' && save && <SkillTree save={save} alone={aloneIn(save)} act={act} onClose={() => setOverlay(null)} />}
-      {o?.kind === 'book' && save && <Journal onSkills={() => setOverlay({ kind: 'skills' })} save={save} here={where === 'zone' ? zone.id : ''} onGo={(id) => { errand.current = id; setOverlay(null); }} first={o.tab} onPractice={() => setOverlay({ kind: 'practice' })} onLead={(t, quest) => { act({ type: 'track', quest }); if (where === 'kingdom') bound.current = stopOf(zoneById(t.zone)).at; else if (t.zone === zone.id) errand.current = t.object ?? null; else tell(`按「離開」走上大道，往${t.place}去`); setOverlay(null); }} keep={{ where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt, onSave: () => { marker.current(); return book.current!.saveNow(); }, onLeave: backToTitle }} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script })} onClose={() => setOverlay(null)} />}
+      {o?.kind === 'book' && save && <Journal onSkills={() => setOverlay({ kind: 'skills' })} save={save} here={where === 'zone' ? zone.id : ''} onGo={(id) => { errand.current = id; setOverlay(null); }} first={o.tab} onPractice={() => setOverlay({ kind: 'practice' })} onLead={(t, quest) => { act({ type: 'track', quest }); if (where === 'kingdom') bound.current = stopOf(zoneById(t.zone)).at; else if (t.zone === zone.id) errand.current = t.object ?? null; else tell(`按「離開」走上大道，往${t.place}走`); setOverlay(null); }} keep={{ where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt, onSave: () => { marker.current(); return book.current!.saveNow(); }, onLeave: backToTitle }} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script })} onClose={() => setOverlay(null)} />}
       {o?.kind === 'part' && save && <PartEnd part={o.part} next={nextStop(journey(save.player.grade), quests, { ...save.progress, flags: [...save.progress.flags, o.part.flag] }, save.player.grade)?.name} save={save} onClose={() => { act({ type: 'flag', flag: o.part.flag }); setOverlay(null); }} />}
       {o?.kind === 'closed' && <section className="sheet low"><h2>{o.zone.name}</h2><p>路口拉著一條麻繩，繩子上掛著一塊木牌：</p><blockquote>{o.zone.closed}</blockquote>
         <button type="button" className="go" onClick={() => setOverlay(null)}>往回走</button></section>}
@@ -428,11 +428,11 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {o?.kind === 'practice' && <Practice save={save} onAnswer={(id, choice) => { if (save) act({ type: 'answer', id, choice, drill: true }); }} onClose={() => setOverlay(save ? { kind: 'book', tab: 'missed' } : null)} />}
       {o?.kind === 'recap' && save && <Recap save={save} place={where === 'zone' ? zone.name : '路上'} next={where === 'zone' ? aim?.objective ?? onward : route ?? '四處走走，看看還有誰想找你幫忙'} onClose={() => setOverlay(null)} />}
       {wait && <section className="sheet low top" role="status">{wait.retry
-        ? <><h2>這一頁還沒送到</h2><p>網路好像斷了。你的進度都還在。</p><div className="row"><button type="button" className="quiet" onClick={() => setWait(null)}>先等等</button><button type="button" className="go" onClick={wait.retry}>再試試</button></div></>
+        ? <><h2>這一頁還沒送到</h2><p>網路好像斷了。你的進度都還在。</p><div className="row"><button type="button" className="quiet" onClick={() => setWait(null)}>等一下再說</button><button type="button" className="go" onClick={wait.retry}>再試一次</button></div></>
         : <p>翻到下一頁……</p>}</section>}
       {where !== 'title' && book.current?.state === 'conflict' && (
         <section className="sheet low top"><h2>另一臺裝置有新的進度</h2>
-          <p>這本書在別的地方又往後翻了。要從哪一份繼續？沒選的那一份會被蓋掉。</p>
+          <p>這本書在另一臺裝置上又往後翻了。要從哪一份繼續？沒選的那一份會被蓋掉。</p>
           <p className="soft">這裡：{levelOf(save!.dragon.xp)} 級　另一份：{levelOf(book.current.other!.dragon.xp)} 級</p>
           <div className="row"><button type="button" className="quiet" onClick={() => void book.current!.keepMine()}>用這裡的</button>
             <button type="button" className="go" onClick={backToTitle}>用另一份</button></div></section>

@@ -145,7 +145,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
       sound.play(r.blocked ? 'guard' : 'hurt', 0.14);
     }
     setDuel(r.next);
-    setNote(intent === 'charge' ? '沙漏流盡了，牠還在蓄力。題目還在，慢慢想。' : '沙漏流盡，牠搶先動了。題目還在，慢慢想。');
+    setNote(intent === 'charge' ? '沙漏漏完了，牠還在蓄力。題目還在，慢慢想。' : '沙漏漏完了，牠搶先出手。題目還在，慢慢想。');
     if (r.next.hp <= 0) setOver('lost');
   }, [late]);
   useEffect(() => { if (over === 'won') { gain(onWin()); const t = setTimeout(() => scene.restore(), playing ? 1380 : 200); return () => clearTimeout(t); } return undefined; }, [over]);
@@ -189,7 +189,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
     const wrong = s.choices.map((_, i) => i).filter((i) => i !== s.answer);
     setStruck([wrong[Math.floor(Math.random() * wrong.length)]!]);
   };
-  const drink = () => { if (onUse('heal')) { setDuel(heal(duel)); setNote('熱湯下肚，力氣回來了。'); } };
+  const drink = () => { if (onUse('heal')) { setDuel(heal(duel)); setNote('喝完熱湯，力氣又回來了。'); } };
   const hints = free + tools.hint;
   const nameable = !rite && live && !playing && canCall(duel, foe.hp);
   // 混進去的字整場不變，重開幾次也比對不出來
@@ -221,28 +221,28 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
         {intro ? (
           fitting && dress ? <Fitting {...dress} onDone={() => setFitting(false)} /> : <><h2>{foe.name}</h2>
             <Challenge foe={foe} difficulty={difficultyRange(pool.current)} mixed={rite === 'curse'} />
-            <p>{known ? `${foe.friend}想陪你練習。輸贏都沒關係。` : opened.times > 0 ? `牠停下來，看了你一眼。牠記得你${opened.kept > 0 ? '，也記得你念回來的那幾個字' : ''}。` : foe.intro}</p>
-            {opened.ally && <p className="note">{opened.ally}趕來支援：「第一下，我替你們擋。」</p>}
+            <p>{known ? `${foe.friend}想陪你練習。輸贏都沒關係。` : opened.times > 0 ? `牠停下來，看了你一眼。牠記得你${opened.kept > 0 ? '，也記得你幫牠找回的那幾個字' : ''}。` : foe.intro}</p>
+            {opened.ally && <p className="note">{opened.ally}趕來支援：「第一下我幫你們擋。」</p>}
             {opened.ember && <p className="note">掌心的餘燼還溫著。開場就帶 2 顆星。</p>}
             {clue && <p className="foe-clue">{clue}</p>}
-            {team.hunger < 50 && <p className="note">{pet}餓著肚子，龍息會變弱。先餵牠會比較好。</p>}
-            <p className="soft">{rite === 'heart' ? '每答對一題，石壁上的字就亮起幾個。整句亮完，這一層就過了。' : rite ? '這裡只有難題。每答對一題，被刮掉的字就浮回幾個。輸了也不會失去任何東西，可以再試。' : '你在後方念出答案，希爾薇和龍在前方迎戰。答對就有星星，存起來可以指揮合擊。'}</p>
+            {team.hunger < 50 && <p className="note">{pet}餓著肚子，龍息會變弱。先餵飽牠會比較好。</p>}
+            <p className="soft">{rite === 'heart' ? '每答對一題，石壁上的字就會亮起幾個。整句亮完，這一層就過了。' : rite ? '這裡只有難題。每答對一題，被刮掉的字就會浮現幾個。輸了也不會少掉任何東西，可以再試一次。' : '你在後方念出答案，希爾薇和龍在前方迎戰。答對就有星星，存起來可以指揮合擊。'}</p>
             <div className="row outfit-row">
               {dress && racks(dress.save).length > 0 && <button type="button" className="quiet" onClick={() => setFitting(true)}>換裝備</button>}
-              <button type="button" className="go" onClick={() => setIntro(false)}>{regalia ? '替禮甲喚名' : rite === 'heart' ? '開始試煉' : rite ? '開始解咒' : '開始喚名'}</button>
+              <button type="button" className="go" onClick={() => setIntro(false)}>{regalia ? '替禮甲喚名' : rite === 'heart' ? '開始試煉' : rite ? '開始解開詛咒' : '開始喚名'}</button>
             </div></>
         ) : road && over && !playing ? (
           <>
             <h2>{over === 'won' ? '影子想起了名字' : '影子退回霧裡'}</h2>
             {over === 'won' && <p className="whole">{rowsOf(foe.inscription).map((r) => <span key={r}>{r}</span>)}</p>}
-            <p>{over === 'won' ? `路又亮了。${pet}拍了拍翅膀，等你跟上來。` : '希爾薇收劍，帶著龍回到你身邊。「歇一口氣。下回遇見牠，我們再一起念。」'}</p>
+            <p>{over === 'won' ? `路又亮了。${pet}拍了拍翅膀，等你跟上來。` : '希爾薇收劍，帶著龍回到你身邊。「先喘口氣。下次遇到牠，我們再一起念。」'}</p>
             <p className="soft">練習 {duel.answered} 題，答對 {duel.correct} 題{got.xp > 0 && `　經驗 +${got.xp}`}</p>
-            <button type="button" className="go" onClick={() => onEnd(over === 'won', 0, missed.current)}>{over === 'won' ? '繼續趕路' : '回城鎮歇息'}</button>
+            <button type="button" className="go" onClick={() => onEnd(over === 'won', 0, missed.current)}>{over === 'won' ? '繼續趕路' : '回城鎮休息'}</button>
           </>
         ) : over && !playing ? (
-          <><div className="after"><h2>{over === 'won' ? (regalia ? '禮甲想起了自己的名字' : rite === 'heart' ? '這一層走過了' : rite ? '詛咒解開了' : known ? '練習完成' : '牠想起自己的名字了') : '先回營火邊'}</h2>
+          <><div className="after"><h2>{over === 'won' ? (regalia ? '禮甲想起了自己的名字' : rite === 'heart' ? '這一層過關了' : rite ? '詛咒解開了' : known ? '練習完成' : '牠想起自己的名字了') : '先回營火邊'}</h2>
             {over === 'won' && <p className="whole">{rowsOf(foe.inscription).map((r) => <span key={r}>{r}</span>)}</p>}
-            <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : `希爾薇收劍，帶著龍回到你身邊。「先歇一會兒，${rite === 'heart' ? '門還開著' : rite ? '那些字跑不掉的' : '牠的名字還在那裡'}。」你什麼都沒有失去。`}</p>
+            <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : `希爾薇收劍，帶著龍回到你身邊。「先休息一下，${rite === 'heart' ? '門還開著' : rite ? '那些字不會跑掉' : '牠的名字還在那裡'}。」你的東西一樣都沒有少。`}</p>
             {named && <p className="note">你想出了剩下的字，大聲喊出牠的真名，牠立刻停了下來。</p>}
             <p className="soft">作答 {duel.answered} 題，答對 {duel.correct} 題</p>
             <p className="got">經驗 +{got.xp}{got.coins > 0 && `　金幣 +${got.coins}`}{got.level > 0 && `　${growth.name}升到 ${got.level} 級`}</p>
