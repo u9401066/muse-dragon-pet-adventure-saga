@@ -6,6 +6,7 @@ import type { Backend } from '../save/book.ts';
 import type { SaveData, TimeMode } from '../save/types.ts';
 import { sound } from './audio.ts';
 import { zones } from './content.ts';
+import { GAME } from './game.ts';
 
 /** broken：讀不懂的存檔，原檔保留 */
 export type Slot = { save: SaveData } | { broken: true } | null;
@@ -35,7 +36,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onRem
   return (
     <section className="title" style={{ backgroundImage: `linear-gradient(#ecdcb400 30%, #ecdcb4 62%), url(${mapImage})` }}>
       <div>
-        <h1>幼龍養成冒險記</h1>
+        <h1>{GAME.name}<small>{GAME.tagline}</small></h1>
         {failed ? <p className="note">這台裝置無法啟動遊戲畫面，請換一個瀏覽器再試。</p>
           : error ? <><p className="note">暫時讀不到存檔。你的進度沒有消失，請稍後再試。</p><button type="button" className="go" onClick={onRetry}>再試一次</button></>
           : !slots ? <p>正在找你的書…</p>

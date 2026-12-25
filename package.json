@@ -5,7 +5,7 @@
     "react-dom": "^19.0.0",
     "zod": "^3.23.8"
   },
-  "description": "幼龍養成 × 台灣國小學科 RPG 開放探索（草稿版骨架）",
+  "description": "歸名物語：當世界忘了名字。給臺灣國小到國一孩子的中古奇幻閱讀 RPG",
   "devDependencies": {
     "@types/bun": "latest",
     "@types/react": "^19.0.0",
