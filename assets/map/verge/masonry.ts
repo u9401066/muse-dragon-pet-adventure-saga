@@ -30,8 +30,7 @@ export function masonry(g: CanvasRenderingContext2D, zone: Zone, textures: Phase
     if (rows[r]![c] !== 'W') continue;
     const left = rows[r]![c-1] === 'W' ? 0 : 13;
     const right = rows[r]![c+1] === 'W' ? 0 : 13;
-    const foot = rows[r+1]![c] === 'W' ? 0 : 13;
-    g.rect(c*TILE+left,r*TILE,TILE-left-right,TILE-foot);
+    g.rect(c*TILE+left,r*TILE,TILE-left-right,TILE);
   }
   if (door >= 0) {
     g.rect(0,wall,door-5,h-wall);

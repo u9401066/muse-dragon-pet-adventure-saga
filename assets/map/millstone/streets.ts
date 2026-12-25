@@ -4,6 +4,8 @@ import type { Zone } from '../../../src/content/schema.ts';
 import { TILE as T } from '../../../src/engine/map.ts';
 import { towns } from './scenery.ts';
 import { masonry } from '../verge/masonry.ts';
+import { buildingShade } from '../verge/shade.ts';
+import { fringe } from '../verge/fringe.ts';
 
 type Mark = [key: string, col: number, row: number, width: number];
 // 座標是物件底邊中央，用小數落在路肩或牆腳。野生動物只作遠景。
@@ -70,6 +72,8 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
     g.restore(); return el;
   }
 
+  fringe(g, zone, north, el.height / (2*T) - north - h, wash, stamp);
+
   // 讓巷道顏色隨地景變化。在泥路兩側加上細碎的礫石與淺溝，保留車轍。
   const snow=zone.ground==='snow', sea=zone.water==='sea';
   const blocked = new Set(zone.objects.map(o=>o.at.join(',')));
@@ -109,6 +113,7 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
       }
     }
   }
+  buildingShade(g, zone, textures);
   for (const o of zone.objects) {
     if (o.kind!=='building'||!o.size) continue;
     const [a,b]=o.size, x=(o.at[0]+a*.5)*T, y=(o.at[1]+b)*T;
