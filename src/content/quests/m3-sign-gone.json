@@ -122,7 +122,7 @@
       "room": "inn-hall",
       "when": "before",
       "talk": [
-        "麥餅，賣麥餅。……你別老是聞那個桶子。"
+        "麥餅，賣麥餅。……你不要一直聞那個桶子。"
       ]
     },
     {
@@ -258,13 +258,13 @@
     "a07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "大家先別慌。昨天晚上關門以後，有誰打開過大門嗎？",
+      "text": "大家先不要慌。昨天晚上關門以後，有誰打開過大門嗎？",
       "en": "Last night, everyone went to bed. Who opened the front door after that?",
       "next": "a08"
     },
     "a08": {
       "type": "narration",
-      "text": "誰也沒有舉手。大門從裡面閂得好好的，從外頭怎麼推也推不開。廚房的後門也從裡面閂著。門邊的地板擦得乾乾淨淨，一個泥腳印也沒有。",
+      "text": "誰也沒有舉手。大門從裡面閂得好好的，從外面怎麼推也推不開。廚房的後門也從裡面閂著。門邊的地板擦得乾乾淨淨，一個泥腳印也沒有。",
       "en": "Nobody puts up a hand. The front door is locked from inside. The kitchen door is locked, too. The floor is very clean. There is no mud.",
       "next": "a09"
     },
@@ -325,7 +325,7 @@
     "b01b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "記住喔，看不到底的水，要讓大人先探一探。大人還沒走過，你一步也別踩下去。",
+      "text": "記住喔，看不到底的水，要讓大人先探一探。大人還沒走過，你一步也不要踩下去。",
       "en": "You cannot see the bottom? Then do not step in the water. A grown-up must go first.",
       "listen": "bottom",
       "next": "b02"
@@ -380,7 +380,7 @@
     },
     "b07": {
       "type": "narration",
-      "text": "你抬頭看柱子。上面本來寫著字，提醒大家別自己走東南邊那條路，因為走進去會忘記事情。可是下了八天雨，字都洗掉了。路口本來攔著一條細繩，繩子也斷了。",
+      "text": "你抬頭看柱子。上面本來寫著字，提醒大家不要自己走東南邊那條路，因為走進去會忘記事情。可是下了八天雨，字都洗掉了。路口本來攔著一條細繩，繩子也斷了。",
       "en": "You look at the post. It said, \"Do not go alone.\" Now the rain has washed the words away. The rope on the road is broken, too.",
       "listen": "rope",
       "next": "b08"
@@ -449,7 +449,7 @@
     "c03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "為什麼要問門朝哪邊開呀？",
+      "text": "為什麼要問門朝哪邊開啊？",
       "en": "Why did you ask about doors?",
       "next": "c04"
     },
@@ -559,7 +559,7 @@
     },
     "c09": {
       "type": "narration",
-      "text": "先別急著怪她。你把斗篷攤開來看，正中間溼了一大圈，還擰得出水。可是帽子是乾的，肩膀也是乾的，最下面那一圈，連一點泥巴也沒有。",
+      "text": "先不要急著怪她。你把斗篷攤開來看，正中間溼了一大圈，還擰得出水。可是帽子是乾的，肩膀也是乾的，最下面那一圈，連一點泥巴也沒有。",
       "en": "You open the cape. It is very wet in the middle. But the hat is dry. The shoulders are dry, too. There is no mud on it.",
       "listen": "shoulders",
       "next": "c10"
@@ -573,7 +573,7 @@
           "next": "c11b"
         },
         {
-          "text": "不會，帽子和肩膀該先溼",
+          "text": "不會，帽子和肩膀應該先溼",
           "next": "c11a"
         }
       ]
@@ -621,7 +621,7 @@
     },
     "d01": {
       "type": "narration",
-      "text": "噹，噹，噹！佩拉拿湯勺敲著鍋邊。「吵架的人會餓，被冤枉的人更餓！」她說，「統統給我坐下。一人一碗湯，喝完了再說！」",
+      "text": "噹，噹，噹！佩拉拿湯勺敲著鍋邊。「吵架的人會餓，被冤枉的人更餓！」她說，「統統坐下。一人一碗湯，喝完了再說！」",
       "en": "Clang, clang, clang! Pella hits the pot. \"Angry people get hungry! Sit down, all of you! Eat first!\"",
       "next": "d02"
     },
@@ -960,7 +960,7 @@
     "e03": {
       "type": "line",
       "speaker": "man",
-      "text": "二十六個？可是客人只有二十四位呀。另外那兩個躲在哪裡？",
+      "text": "二十六個？可是客人只有二十四位啊。另外那兩個躲在哪裡？",
       "en": "Twenty-six? Where are those two hiding?",
       "next": "e04"
     },
@@ -1151,7 +1151,7 @@
     },
     "f02": {
       "type": "narration",
-      "text": "過了一會兒，哈洛把腰上的毛巾一圈一圈解開。叮噹！一大串鑰匙垂下來，整張桌子都聽見了。他站起來，整張臉都紅了。「別找了，」他說，「木牌是我拿的。」",
+      "text": "過了一會兒，哈洛把腰上的毛巾一圈一圈解開。叮噹！一大串鑰匙垂下來，整張桌子都聽見了。他站起來，整張臉都紅了。「不用找了，」他說，「木牌是我拿的。」",
       "en": "Harold takes off the towel. Ring, ring! Everyone hears the keys. He stands up. \"It was me,\" he says.",
       "next": "h01"
     },
@@ -1171,7 +1171,7 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "surprised",
-      "text": "是你？今天早上說要抓小偷，就屬你喊得最大聲耶！",
+      "text": "是你？今天早上說要抓小偷，你喊得最大聲耶！",
       "en": "You? You shouted, \"Catch him!\" You were the loudest of all!",
       "next": "h02"
     },
@@ -1198,7 +1198,7 @@
     "h03": {
       "type": "line",
       "speaker": "ruben",
-      "text": "別難過。是我自己沒先問人，就走進去的。換成是我，說不定也會把牌子拆掉，免得別人走丟。",
+      "text": "不要難過。是我自己沒先問人，就走進去的。換成是我，說不定也會把牌子拆掉，才不會又有人走丟。",
       "en": "I did not ask anyone. I just went in. Maybe I would take that sign down, too.",
       "next": "h04"
     },
@@ -1442,6 +1442,12 @@
       "type": "ending",
       "endingId": "harold-own-words",
       "title": "他自己說的",
+      "thought": {
+        "saw": "第六支路標不見了，旅店的門卻從裡面閂得好好的。",
+        "guessed": "一定有小偷！露卡的斗篷溼了一大圈，最可疑。",
+        "but": "可是她的帽子是乾的，拔下來的釘子也包得整整齊齊。",
+        "so": "原來是哈洛怕有人照著牌子走丟，半夜把它拆了下來。"
+      },
       "rewards": [
         {
           "kind": "coins",
@@ -1453,6 +1459,12 @@
       "type": "ending",
       "endingId": "cup-on-table",
       "title": "桌子中間的杯子",
+      "thought": {
+        "saw": "盧登看見有人抱著長長的東西，走路一點聲音也沒有。",
+        "guessed": "大家都以為，是二十四位客人裡的哪一位。",
+        "but": "可是小妖數出二十五個人，多的那一個，門上沒有號碼。",
+        "so": "原來是老闆哈洛。他怕鑰匙響，還用毛巾把鑰匙包起來。"
+      },
       "rewards": [
         {
           "kind": "coins",
