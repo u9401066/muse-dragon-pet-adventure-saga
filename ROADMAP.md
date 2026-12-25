@@ -13,7 +13,7 @@
 
 ## 0. 現況盤點（2026-12-25）
 
-- **0.1.0（三、五年級到寒假結束）**：還差什麼看 [`docs/release-0.1.md`](docs/release-0.1.md)。
+- **0.1.0（三、五年級到寒假結束）**：✅ 2026-12-25 標記；標記後要補的真機驗收看 [`docs/release-0.1.md`](docs/release-0.1.md)。
 - **文本份量**：跑 `bun run volume`；每一章的進度看 [`docs/quest-progress.md`](docs/quest-progress.md)，目標與算法看 [`docs/volume-plan.md`](docs/volume-plan.md)。
 - **美術缺口**：[`docs/scene-objects.md`](docs/scene-objects.md)（地圖物件）、[`docs/scene-list.md`](docs/scene-list.md)（劇情插圖）、[`docs/npc-list.md`](docs/npc-list.md)（人物）。
 - **戰鬥數值**：[`docs/balance.md`](docs/balance.md)（自動產生）。
