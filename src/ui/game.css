@@ -183,4 +183,4 @@ img.stone { object-fit: contain; }
 .rail > :not(div) { position: absolute; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; } .rail s { width: 7px; height: 7px; background: #f5ead0; border: 1.5px solid #8a7447; } .rail s.read { background: #6f8a5b; border-color: #4c6340; }
 .rail u { width: 11px; height: 11px; background: #54331a; border-radius: 2px !important; } .rail i { width: 15px; height: 15px; background: #fff8dc; border: 3px solid var(--red); }
 .act.up { bottom: calc(222px + env(safe-area-inset-bottom)); background: #4c6340; border-color: #2d3d25; }
-.phone:has(.hud.long) .toast.under { top: calc(146px + env(safe-area-inset-top)); }
+.phone:has(.hud.long) :is(.toast.under, .sealed) { top: calc(146px + env(safe-area-inset-top)); }
