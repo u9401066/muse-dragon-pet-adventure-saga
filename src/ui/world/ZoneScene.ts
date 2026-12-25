@@ -21,6 +21,7 @@ import { Clues } from './clues.ts';
 import { drawGround, drawRoom } from './ground.ts';
 import { INK } from './ink.ts';
 import { boots, emit, hold, stick, type Near, type Ground } from './link.ts';
+import { sheltered } from '../../../assets/map/sightline/view.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
 import { bodyOf, isDrawn, Props, SHEETS, spriteOf } from './props.ts';
 import { gestureFrame } from '../../../assets/map/gestures/index.ts';
@@ -65,6 +66,7 @@ export class ZoneScene extends Phaser.Scene {
   private blank: Blank | null = null;
   private actors: Actor[] = [];
   private covers: Cover[] = [];
+  private sight: Phaser.GameObjects.Image[] = [];
   private gates: Gate[] = [];
   private tinted: (Phaser.GameObjects.Image)[] = [];
   private chests = new Map<string, Phaser.GameObjects.Image>();
@@ -97,6 +99,7 @@ export class ZoneScene extends Phaser.Scene {
     this.inspection.clear();
     this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
     this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.marks = []; this.halos = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
+    this.sight.length = 0;
     this.props ??= new Props(this.textures);
     this.props.make('air', drawAir); frameAir(this.textures);
     const { map, props } = this, { dpr } = data, W = map.rows[0]!.length * TILE, H = map.rows.length * TILE, blankKey = `${data.zone.id}-blank`;
@@ -197,7 +200,7 @@ export class ZoneScene extends Phaser.Scene {
   /** 立起一張圖，並登記色調與遮擋 */
   private stand(key: string, x: number, y: number, scale: number, foot: number, under: number, wild = false): Phaser.GameObjects.Image {
     const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale).setDepth(y - under), w = img.displayWidth, h = img.displayHeight;
-    if (h > 90 || wild) this.covers.push({ img, l: x - w / 2 + 14, r: x + w / 2 - 14, t: y - h * foot + 16, b: y - under, hide: false, faded: wild ? .18 : .38 });
+    if (h > 90 || wild || (!this.d.room && under > 0 && h > 48)) this.covers.push({ img, l: x - w / 2 + 14, r: x + w / 2 - 14, t: y - h * foot + 16, b: y - under, hide: false, faded: wild ? .18 : .38 });
     this.tinted.push(img);
     return img;
   }
@@ -226,6 +229,7 @@ export class ZoneScene extends Phaser.Scene {
     const key = facade && this.textures.exists('town-'+facade) ? 'town-'+facade : o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : detailOf(o, this.d.completed) ?? spriteOf(o);
     const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key), big = o.kind === 'building';
     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
+    if (!big && !this.d.room) this.sight.push(img);
     if (key === 'town-mill') this.motion?.mill(this, this.props, img);
     if (o.kind === 'chest') this.chests.set(o.id, img.setVisible(!this.underground(o)));
     for (const [dx, up] of windows ?? []) lights.windows.push([x + dx, y - up, y - 7]);
@@ -574,10 +578,11 @@ export class ZoneScene extends Phaser.Scene {
     this.tick = 0;
     const view = this.cameras.main.worldView;
     for (const c of this.covers) {
-      const covers = (x:number,y:number) => y < c.b && y > c.t && x + 12 > c.l && x - 12 < c.r;
+      const covers = (x:number,y:number) => y < c.b && y > c.t - (this.d.room ? 0 : 12) && x + 12 > c.l && x - 12 < c.r;
       c.hide = covers(p.x,p.y) || [party.dragon, party.guide].some((e) => e.visible && covers(e.x, e.y));
       // 畫面外的房屋與樹不必送去繪製；留一點邊，走路時不會突然冒出來
       c.img.visible = c.r > view.x - 70 && c.l < view.right + 70 && c.b > view.y - 60 && c.t < view.bottom + 60;
+      if (!this.d.room && !c.hide && c.img.visible) c.hide = sheltered(c, party, this.actors, this.sight);
     }
     this.clues.look(p.x, p.y); this.smell(p.x, p.y);
     emit('tread', ...this.where);
