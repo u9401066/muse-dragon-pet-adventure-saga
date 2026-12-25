@@ -191,3 +191,11 @@ img.stone { object-fit: contain; }
 .stamps { display: flex; flex-wrap: wrap; gap: 8px; }
 .stamps span { padding: 9px 11px; border: 2px solid #a5402c; border-radius: 48% 52% 50% 47%; color: #a5402c; font-size: 15px; transform: rotate(-3deg); }
 .stamps span:nth-child(even) { transform: rotate(2deg); }
+/* 旅伴頁的數值 */
+.mate > div { flex: 1; }
+.gauge { display: grid; grid-template-columns: 2.4em 1fr auto; align-items: center; gap: 8px; margin: 4px 0; font-size: 15px; }
+.gauge i { height: 10px; border-radius: 5px; background: rgba(75,52,22,.2); overflow: hidden; }
+.gauge i b { display: block; height: 100%; border-radius: 5px; background: #8f2d1b; }
+.gauge small { font-variant-numeric: tabular-nums; min-width: 4.4em; text-align: right; }
+.gauges { display: grid; grid-template-columns: 1fr; gap: 0; }
+.powers b small { font-weight: 400; }

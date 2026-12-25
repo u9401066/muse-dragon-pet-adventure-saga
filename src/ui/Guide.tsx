@@ -1,6 +1,8 @@
 /** 手札的「旅伴」（角色頁）與「怎麼玩」（玩法說明） */
+import type { ReactNode } from 'react';
 import { forged, perksOf } from '../engine/gear.ts';
-import { levelOf, STAGE_NAME, xpAt } from '../engine/growth.ts';
+import { STAGE_NAME } from '../engine/growth.ts';
+import { type Progress, type Stat, statsOf } from '../engine/stats.ts';
 import { objectsOf } from '../engine/map.ts';
 import type { SaveData } from '../save/types.ts';
 import { PEOPLE, portraitOf } from './art.ts';
@@ -13,15 +15,31 @@ const percent = (n: number) => `+${Math.round(n * 100)}%`;
 /** 序章裡還沒遇見幼龍以前，不先洩漏 */
 export const aloneIn = ({ progress: { story } }: SaveData): boolean => { const first = story[homeZone.story]; return !!first && !first.ending && Object.keys(story).length === 1; };
 
+/** 一條看得到數字的進度 */
+const Gauge = ({ label, have, want }: Omit<Progress, 'level'> & { label: string }) => <div className="gauge" role="meter" aria-label={label} aria-valuenow={have} aria-valuemin={0} aria-valuemax={want}><span>{label}</span><i><b style={{ width: `${Math.min(100, (have / Math.max(1, want)) * 100)}%` }} /></i><small>{have}／{want}</small></div>;
+/** 一項數值；裝備讓它變高時，後面寫明多了多少 */
+const Row = ({ name, stat }: { name: string; stat: Stat }) => <li><span>{name}</span><b>{stat.now}{stat.now !== stat.base && <small>（裝備 {stat.now > stat.base ? '+' : ''}{stat.now - stat.base}）</small>}</b></li>;
+
 export function Companions({ save }: { save: SaveData }) {
-  const { progress, dragon, sylvie } = save, p = perksOf(save.equipment, (id) => forged(itemById(id), progress.tempered), progress.lifted, sets), level = levelOf(dragon.xp);
+  const { progress, dragon, sylvie } = save, p = perksOf(save.equipment, (id) => forged(itemById(id), progress.tempered), progress.lifted, sets), s = statsOf(save, p);
   const powers = ([['劍技', p.slash, percent], ['龍息', p.breath, percent], ['受到的傷害', p.guard, (n: number) => `-${Math.round(n * 100)}%`], ['作答時間', p.time, percent], ['走路速度', p.pace, percent], ['開場星星', p.stars, String], ['每場可劃掉選項', p.hint, (n: number) => `${n} 次`]] as const).filter(([, n]) => n !== 0);
   const met = zones.filter((z) => progress.story[z.story]).map((z) => ({ z, who: [...new Set(objectsOf(z).filter((o) => o.kind === 'npc' && o.name !== '希爾薇').map((o) => o.name))] })).filter((m) => m.who.length > 0);
   const alone = aloneIn(save);
-  const card = (code: string, name: string, lines: string[]) => { const art = portraitOf(code); return <article className="mate">{art && <img src={art} alt="" />}<div><p><b>{name}</b></p>{lines.map((l) => <p key={l}>{l}</p>)}</div></article>; };
+  const card = (code: string, name: string, lines: ReactNode) => { const art = portraitOf(code); return <article className="mate">{art && <img src={art} alt="" />}<div><p><b>{name}</b></p>{lines}</div></article>; };
   return <>
-    {card('sylvie', '希爾薇', [`騎士 ${sylvie.level} 級`, '長劍與盾。她的等級隨著贏得的喚名戰提升，劍技會更有力。'])}
-    {!alone && card('dragon', dragon.name || '幼龍', [`${STAGE_NAME[dragon.stage]}　${level} 級`, `再 ${Math.max(0, xpAt(level + 1) - dragon.xp)} 點經驗升級`, '答題、照顧與故事都會讓牠長大。'])}
+    {card('sylvie', '希爾薇', <><p>騎士　{sylvie.level} 級</p><Gauge label="經驗" have={s.sylvie.have} want={s.sylvie.want} /><p className="soft">贏了喚名戰就會變強。</p></>)}
+    <ul className="powers">
+      <li><span>體力（和{alone ? '你' : '幼龍'}共用）</span><b>{s.hp}</b></li>
+      {([[1, '簡單'], [2, '普通'], [3, '困難']] as const).map(([d, name]) => <Row key={d} name={`劍技・答對${name}的題`} stat={s.slash[d]} />)}
+    </ul>
+    <p className="soft">連續答對，每題再加 5%，最多加到 50%。答得快也會加。</p>
+    {!alone && card('dragon', dragon.name || '幼龍', <><p>{STAGE_NAME[dragon.stage]}　{s.dragon.level} 級</p><Gauge label="經驗" have={s.dragon.have} want={s.dragon.want} /><p className="soft">答題、照顧與故事都會讓牠長大。</p></>)}
+    {!alone && <>
+      <div className="gauges">{([['飽食', 'hunger'], ['精神', 'energy'], ['心情', 'mood'], ['親密', 'bond']] as const).map(([name, k]) => <Gauge key={k} label={name} have={Math.round(dragon.needs[k])} want={100} />)}</div>
+      {dragon.needs.hunger < 50 && <p className="note">牠餓了，龍息只剩一部分力氣。先餵牠吃點東西吧。</p>}
+      <ul className="powers">{s.breaths.map((b) => <Row key={b.id} name={`龍息・${b.name}（旺盛 ${b.mastery}）`} stat={b.power} />)}<Row name="合擊・兩人一起" stat={s.combo} /></ul>
+      <p className="soft">遇上哪一種失名者，就會用哪一種氣息。答對牠們的題，氣息會越來越旺。</p>
+    </>}
     {!alone && <details className="grow"><summary>幼龍的進化圖鑑</summary><Lineage save={save} /></details>}
     <article><p><b>你</b>　補頁人</p><p>讀得到別人看不見的字。你每答對一題，兩位旅伴就更強一點。</p></article>
     <h3>裝備帶來的力量</h3>
