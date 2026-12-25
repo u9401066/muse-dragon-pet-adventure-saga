@@ -1,0 +1,93 @@
+{
+  "readingId": "s3-012",
+  "grade": 3,
+  "genre": "record",
+  "title": "The Lost and Found Box",
+  "found": "三燈港招領處的窗臺，壓在一個空盒子底下，盒子裡有沙",
+  "source": {
+    "kind": "original"
+  },
+  "text": "Day 1. We have three things.\nOne hat. It smells like a goat.\nOne left shoe. It is very big.\nOne bag of shells. A boy says, “I want to give them back to the beach.”\n\nDay 2. A man comes in. He has one shoe on. Now he has two!\n\nDay 3. We take the shells to the beach.\n\nDay 4. The shells are walking! I see little legs!\nOne shell has a note: “No holes! Thank you. Pinch”",
+  "translation": "第一天。我們有三樣東西。\n一頂帽子。聞起來有羊的味道。\n一隻左腳的鞋子。非常大。\n一袋貝殼。有個男孩說：「我想把它們還給沙灘。」\n\n第二天。有一個人走進來。他只穿著一隻鞋。現在他有兩隻了！\n\n第三天。我們把貝殼拿到沙灘上。\n\n第四天。貝殼在走路！我看到小小的腳！\n有一個貝殼上貼著紙條：「沒有洞！謝謝你。阿夾」",
+  "glossary": [
+    {
+      "word": "smells like",
+      "meaning": "聞起來像"
+    },
+    {
+      "word": "shells",
+      "meaning": "貝殼"
+    },
+    {
+      "word": "give them back",
+      "meaning": "把它們還回去"
+    },
+    {
+      "word": "left",
+      "meaning": "左邊的"
+    },
+    {
+      "word": "beach",
+      "meaning": "沙灘"
+    },
+    {
+      "word": "legs",
+      "meaning": "腳、腿"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s3-012-1",
+      "level": "retrieve",
+      "prompt": "第二天來的那個人，領走了什麼？",
+      "choices": [
+        "the shoe",
+        "the hat",
+        "the shells",
+        "the box"
+      ],
+      "answer": 0,
+      "explanation": "他進來的時候 “He has one shoe on.”，離開時 “Now he has two!”，所以領走的是那隻很大的鞋子。"
+    },
+    {
+      "id": "read-s3-012-2",
+      "level": "infer",
+      "prompt": "第四天，貝殼為什麼會走路？",
+      "choices": [
+        "海水把貝殼沖走了",
+        "男孩用線拉著貝殼",
+        "風太大了",
+        "小螃蟹住進去了"
+      ],
+      "answer": 3,
+      "explanation": "空貝殼放回沙灘以後 “The shells are walking! I see little legs!”，紙條還說 “No holes! Thank you.”。會嫌有沒有洞、又會走路的，是搬進新家的小螃蟹。"
+    },
+    {
+      "id": "read-s3-012-3",
+      "level": "infer",
+      "prompt": "那頂帽子以前最可能碰過什麼？",
+      "choices": [
+        "一條魚",
+        "一隻羊",
+        "一隻螃蟹",
+        "一個很高的人"
+      ],
+      "answer": 1,
+      "explanation": "第一天寫著 “It smells like a goat.”，帽子上有羊的味道。很大的是鞋子，不是帽子。"
+    },
+    {
+      "id": "read-s3-012-4",
+      "level": "interpret",
+      "prompt": "男孩為什麼把貝殼拿來？",
+      "choices": [
+        "他想用貝殼換一隻鞋",
+        "他覺得貝殼不好看",
+        "他想讓貝殼回到沙灘",
+        "他在找貝殼的主人"
+      ],
+      "answer": 2,
+      "explanation": "他自己說 “I want to give them back to the beach”。give back 是「還回去」，他知道貝殼應該留在沙灘。"
+    }
+  ],
+  "status": "verified"
+}

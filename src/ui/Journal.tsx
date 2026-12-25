@@ -5,8 +5,8 @@ import { EchoBook } from '../../assets/map/memory/Book.tsx';
 import { Changes } from './Changes.tsx';
 import { useState } from 'react';
 import { stampOf, stations } from './realm.ts';
-import type { Reading as Text } from '../content/schema.ts';
-import { finished, shelf } from '../engine/library.ts';
+import { isSea, type Reading as Text } from '../content/schema.ts';
+import { finished, seaOpen, shelf } from '../engine/library.ts';
 import { evidenceOf, stateOf } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
 import { heardIn, lookup, quests, readings, scriptOf, scripts, tales, zones } from './content.ts';
@@ -30,12 +30,12 @@ export function Journal({ here, onGo, save, first = 'tasks', keep, onLead, onPra
   const [open, setOpen] = useState<Text | null>(null);
   const [again, setAgain] = useState<string | null>(null);
   const { progress } = save;
-  if (open) return <Reading key={open.readingId} keep={open.readingId} node={open} found={open.found} onAnswer={onAnswer} onLeave={() => setOpen(null)} onDone={() => setOpen(null)} />;
+  if (open) return <Reading key={open.readingId} keep={open.readingId} node={open} found={open.found} translation={open.translation} known={finished(open, progress)} onAnswer={onAnswer} onLeave={() => setOpen(null)} onDone={() => setOpen(null)} />;
 
   if (again) return <Retelling story={scriptOf(again)} told={retell(scriptOf(again), progress.story[again])} done="闔上這一篇" onClose={() => setAgain(null)} />;
   if (proof) return <Page node={proof} done="夾回去" onDone={() => setProof(null)} />;
 
-  const { fresh, read } = shelf(readings, save.player.grade, progress);
+  const { fresh, read } = shelf(readings.filter((r) => !isSea(r)), save.player.grade, progress), sea = seaOpen(progress) ? shelf(readings.filter(isSea), save.player.grade, progress) : undefined;
   const missed = progress.wrongBook.flatMap((id) => { const q = lookup(id); return q ? [{ id, ...q }] : []; });
   const proofs = tab === 'proof' ? evidenceOf(scripts, progress) : [];
   const people = quests.flatMap((x) => (x.thread !== 'main' && x.remembers && stateOf(x, progress) === 'done' ? [x.remembers] : []));
@@ -73,7 +73,10 @@ export function Journal({ here, onGo, save, first = 'tasks', keep, onLead, onPra
         </> : tab === 'found' ? <>
           <p className="soft">{fresh.length > 0 ? '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
           {fresh.map(row)}
-          {read.length > 0 && <><h3>讀過的</h3>{read.map(row)}</>}
+          <h3>寫著海語的</h3>
+          {sea ? sea.fresh.map(row) : <p className="soft">海民也會留下紙頁，寫的是海語。走到靠海的地方，就撿得到。</p>}
+          {sea?.fresh.length === 0 && <p className="soft">海語的紙頁都讀完了。</p>}
+          {read.length + (sea?.read.length ?? 0) > 0 && <><h3>讀過的</h3>{[...read, ...(sea?.read ?? [])].map(row)}</>}
         </> : tab === 'party' ? <Companions save={save} onSkills={onSkills} /> : tab === 'record' ? <Record save={save} keep={keep} /> : tab === 'help' ? <Guide /> : <><p className="soft">想多練一點，自己挑科目和單元，不計時。</p><button type="button" className="go small" onClick={onPractice}>開始學科練習</button><h3>寫錯的題</h3>
           {missed.length === 0 ? <p>第一頁寫著：「錯了，就寫下來。」後面的羊皮紙還是空白的。</p> : <>
           <p className="soft">再遇到同一題並答對，這一條就會劃掉。</p>

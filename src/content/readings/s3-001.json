@@ -1,0 +1,89 @@
+{
+  "readingId": "s3-001",
+  "grade": 3,
+  "genre": "record",
+  "title": "Night Watch",
+  "found": "三燈港旅店的舊抽屜裡，紙都黃了，上面有一個小小的腳印",
+  "source": {
+    "kind": "original"
+  },
+  "text": "The Lucky Bean\nWho is awake at night?\n\nNight 1: Ben. He is asleep.\nNight 2: Pia. She is asleep, too. She has my hat on her face!\nNight 3: Mop. Mop is not asleep!\nNight 4: Ben. He is asleep again.\nNight 5: Mop. Good job, Mop!\n\nNew rule: Mop works every night.\nMop does not want money.\nMop wants one fish a day.\n\nPlease look down when you walk.\nDo not step on Mop's tail!\n\nCaptain Jo",
+  "translation": "幸運豆號\n晚上誰醒著？\n\n第一晚：班。他睡著了。\n第二晚：琵雅。她也睡著了。她把我的帽子蓋在臉上！\n第三晚：抹布。抹布沒有睡著！\n第四晚：班。他又睡著了。\n第五晚：抹布。做得好，抹布！\n\n新規定：以後每天晚上都由抹布來看守。\n抹布不要錢。\n抹布一天要一條魚。\n\n走路的時候，請看看腳下。\n不要踩到抹布的尾巴！\n\n船長阿喬",
+  "glossary": [
+    {
+      "word": "awake",
+      "meaning": "醒著，沒有睡"
+    },
+    {
+      "word": "asleep",
+      "meaning": "睡著了"
+    },
+    {
+      "word": "captain",
+      "meaning": "船長，船上最大的那個人"
+    },
+    {
+      "word": "step on",
+      "meaning": "踩到"
+    },
+    {
+      "word": "tail",
+      "meaning": "尾巴"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-s3-001-1",
+      "level": "retrieve",
+      "prompt": "哪幾個晚上，看守的人沒有睡著？",
+      "choices": [
+        "第一晚和第四晚",
+        "第三晚和第五晚",
+        "只有第二晚",
+        "五個晚上都沒有睡"
+      ],
+      "answer": 1,
+      "explanation": "第三晚寫著 “Mop is not asleep!”，第五晚寫著 “Good job, Mop!”，這兩晚都有人好好看守。第一晚和第四晚是 Ben，他睡著了；asleep 是「睡著」，前面有 not 才是「沒有睡著」。"
+    },
+    {
+      "id": "read-s3-001-2",
+      "level": "retrieve",
+      "prompt": "Mop 每天想要什麼？",
+      "choices": [
+        "money",
+        "a new tail",
+        "a good bed",
+        "one fish"
+      ],
+      "answer": 3,
+      "explanation": "紙上寫著 “Mop wants one fish a day.”。money 前面是 “Mop does not want money.”，有 not，意思是「不要錢」。"
+    },
+    {
+      "id": "read-s3-001-3",
+      "level": "infer",
+      "prompt": "Mop 最可能是誰？",
+      "choices": [
+        "船上養的一隻貓",
+        "新來的一位水手",
+        "打掃用的一支拖把",
+        "船長養的一條魚"
+      ],
+      "answer": 0,
+      "explanation": "最後一句提醒大家 “Do not step on Mop's tail!”。Mop 有尾巴，愛吃魚，晚上不睡覺，走路還要低頭才看得到，所以是一隻貓。水手沒有尾巴；海語裡的拖把也叫 mop，可是拖把不吃魚。"
+    },
+    {
+      "id": "read-s3-001-4",
+      "level": "interpret",
+      "prompt": "船長為什麼改成每天晚上都由 Mop 看守？",
+      "choices": [
+        "因為 Mop 想多賺一點錢",
+        "因為 Ben 和 Pia 都下船了",
+        "因為輪到別人的時候都睡著了",
+        "因為 Mop 白天要去抓魚"
+      ],
+      "answer": 2,
+      "explanation": "輪到 Ben 是 “He is asleep.”，輪到 Pia 是 “She is asleep, too.”，只有 Mop 醒著，所以船長才訂了新規定。Mop 並不要錢，Ben 和 Pia 也沒有離開船。"
+    }
+  ],
+  "status": "verified"
+}
