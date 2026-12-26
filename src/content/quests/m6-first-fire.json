@@ -1,0 +1,673 @@
+{
+  "questId": "m6-first-fire",
+  "title": "伊蓮自己點了警火",
+  "curriculum": [
+    "數 D-6-2",
+    "自 INd-III-12",
+    "社 Ae-III-2"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 5,
+  "status": "published",
+  "zone": "star-tower",
+  "giver": "席恩",
+  "note": "一月五日早上，羊不肯出圈，塔下的八個鈴一個也不響。",
+  "needs": [
+    "done:m6-great-wind-chart"
+  ],
+  "cast": {
+    "copyist": "席恩",
+    "apprentice": "洛克",
+    "elaine": "伊蓮",
+    "woman": "毛線披肩太太",
+    "oscar": "奧斯卡",
+    "oscar-wife": "奧斯卡太太",
+    "man": "戴皮帽的人",
+    "yorn": "約恩",
+    "market-girl": "賣熱栗子的女孩",
+    "little-tub": "小桶"
+  },
+  "beats": [
+    {
+      "object": "wind-bells",
+      "at": "a01",
+      "until": "b01",
+      "objective": "一點風也沒有。去看看塔下的八個鈴"
+    },
+    {
+      "object": "fire-altar",
+      "at": "b01",
+      "until": "c01",
+      "objective": "伊蓮拿著打火石走到火臺前面，又停下來了。她在等什麼？"
+    },
+    {
+      "object": "market-stone",
+      "at": "c01",
+      "until": "d01",
+      "objective": "伊蓮下山了，她要站到那塊石頭上。跟她去"
+    },
+    {
+      "object": "hill-camp",
+      "at": "d01",
+      "objective": "三個村子的人都往山上走。走左邊的路，到山上的空地去"
+    }
+  ],
+  "changes": [
+    {
+      "object": "fire-altar",
+      "talk": [
+        "石頭黑了一大片。洛克想把它擦乾淨，伊蓮說不用擦。",
+        "柴堆又疊好了，底下的乾草是新的。旁邊放著一塊打火石，沒有收進盒子裡。"
+      ]
+    },
+    {
+      "object": "yorn",
+      "talk": [
+        "今年輪到了，白搬一次！我說過白搬最好，可是腰還是會痛，這兩件事可以一起發生。"
+      ]
+    },
+    {
+      "object": "market-girl",
+      "talk": [
+        "我抓了四十次，有十三次抓到焦的。小龍說牠抓到的都是好的，那是因為牠都先用鼻子聞！"
+      ]
+    },
+    {
+      "object": "hill-camp",
+      "talk": [
+        "雪踩得硬硬的，燒過的火堆一圈一圈，數一數，三十七圈。",
+        "木樁上有人用炭寫了一行字：「我在這裡坐了一夜，什麼也沒有來。」旁邊畫了一張很生氣的臉。"
+      ]
+    },
+    {
+      "object": "wind-bells",
+      "talk": [
+        "鈴又響了，北邊那個響得最大聲。你站著聽了好久，覺得它們今天聽起來有一點故意。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "你是被安靜叫醒的。平常天還沒亮，北邊那個鈴就叮叮地響，你已經習慣在鈴聲裡再賴一下床。一月五日早上，什麼聲音也沒有。你躺在毯子裡，聽得見小龍的肚子在叫。",
+      "en": "The quiet wakes you up. Every morning you hear the north bell, but on January fifth there is no sound at all. You can even hear the dragon's empty stomach.",
+      "listen": "quiet",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "門外有人跑過來。是披肩太太，她一隻手抓著披肩，一隻手拿著趕羊的棍子，喘得說不出話。山腳到塔下的這段路，她從來沒有這麼早走過。",
+      "en": "Someone runs up to the tower. It is the woman with the striped shawl. She has a sheep stick in her hand and cannot catch her breath.",
+      "listen": "breath",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "羊不肯出來！我拿鹽給牠們看，牠們也不看，全部擠在牆邊，頭朝裡面。我婆婆說，那年冬天的羊也是這樣。你們塔上，看出什麼了沒有？",
+      "en": "My sheep won't come out! I showed them salt, but they only stand along the wall. My mother-in-law says they did this once before, that winter.",
+      "listen": "salt",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你跑到塔後面。八個銅鈴掛成一圈，上面結了一層薄薄的霜，一動也不動。你舔了舔手指舉起來，每一面都一樣冷。天空藍得很乾淨，連一片雲也找不到。",
+      "en": "You run behind the tower. The eight bells hang in their circle, white with frost, and none of them moves. You hold up a wet finger, but there is no wind from any side.",
+      "listen": "frost",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "席恩已經在那裡了，外套穿反了也沒有發現。他把手放在東邊那個鈴上，沒有推，只是放著。你知道他在想什麼。十七年前的一月六日，他十四歲，也是站在這樣的八個鈴前面。",
+      "en": "Cian is already there, with his coat on inside out. His hand is on the east bell. Seventeen years ago he stood in front of eight silent bells just like this.",
+      "listen": "silent",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "那一次，他爬下樓，老師對他說路上小心，他就把話吞回去了，一吞就是十六年。現在他抬頭看塔頂的窗，吸了一大口氣。他沒有跑上樓去說，他直接在原來的地方喊了出來。",
+      "en": "That time he kept his words inside for sixteen years. Now he looks up at the high window and takes a deep breath. He does not even go upstairs. He shouts.",
+      "listen": "shouts",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "copyist",
+      "expr": "determined",
+      "text": "老師！八個鈴都沒有響！鈴沒有壞，我推給您聽！",
+      "en": "Teacher! The eight bells are not ringing! They are not broken. Listen, I will push one!",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "他推了一下。鈴響了，叮的一聲，傳得好遠，連山谷對面都有回音。等回音過去，又是一點聲音也沒有。塔頂的窗子砰的一聲推開了。",
+      "en": "He pushes the bell, and it rings across the whole valley. When the sound is gone, the world is silent again. High above, a window opens with a bang.",
+      "listen": "valley",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "surprised",
+      "text": "我聽見了！老師也聽見了！她在穿鞋子，她把左腳穿到我的鞋子裡去了！",
+      "en": "I heard you! She heard you too! She is putting on her shoes, but one of them is mine!",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你跑進塔裡，伊蓮已經站在樓梯口。她頭髮比平常更亂，手裡握著一塊灰黑色的石頭。你看過那種石頭。那年冬天，托維也是這樣，手裡拿著打火石，站在臺階底下往塔上看，看了一個晚上。",
+      "en": "You run inside, and Elaine is already on the stairs with a dark flint in her hand. Tovi once stood like that too, for a whole night, looking up at this tower.",
+      "listen": "flint",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "托維那個時候，在等塔上先點。現在塔上的人就是您了。您在等誰先點呢？",
+      "en": "Tovi was waiting for the tower to light its fire first. Now you are the tower. Who are you waiting for?",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "伊蓮沒有回答。她走下最後三階，走出門，在雪地上走得很快，兩隻鞋子不一樣大，一隻一直掉。洛克跟在後面撿。她走到火臺前面，停住了。",
+      "en": "Elaine does not answer. She walks out into the snow in two different shoes, and one keeps falling off. She goes straight to the fire altar and stops there.",
+      "listen": "different",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "火臺的石頭刷得很乾淨。洛克每天換乾草，換了四年，沒有看它燒過。伊蓮把油布掀開，柴是乾的。她把打火石舉起來，舉到一半，放下，又舉起來。",
+      "en": "The stones of the altar are clean, because no fire has burned here for years. Elaine pulls off the cover and lifts the flint. She puts it down, and then she lifts it again.",
+      "listen": "altar",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我二十五歲那年，也是站在這裡看老師傅點。那天鈴停了，暴風沒有來。全高原的人走了一夜，寄來十一封信。最後那一封，我到現在還背得出來：「下次看見火，誰還肯走？」",
+      "en": "I was twenty-five when the old master lit a fire here, and the storm never came. We got eleven letters. The last one said, \"Who will walk the next time?\"",
+      "listen": "master",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "葛妲請人寫的那一封，你在雷痕崖讀過，上面還按了一個手印。那時候你覺得她問得很有道理。現在你看著伊蓮手裡的石頭，又覺得要回答這一句，真的好難。",
+      "en": "You read that letter last year at Thunder Cliff. Gerda put her handprint on it. You thought it was a good question. Now you see how hard it is to answer.",
+      "listen": "handprint",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "席恩，三個地方的簿子，是你合起來的。十次，來了三次。你告訴我，點了，沒有來呢？",
+      "en": "Cian, you put the three books together. Ten times the bells stopped, and three times a storm came. Tell me, what if I light it and nothing comes?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "那就白跑一趟。",
+      "en": "Then everyone walks for nothing.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "不點，來了呢？",
+      "en": "And what if I don't light it, and the storm comes?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "沒有人說話。火臺下面，看得見三個村子的屋頂，煙囪的煙直直往上升，沒有歪掉一點點。有一戶人家正在門口晒棉被。你數了數那條河和最近的房子中間隔著幾步，數出來是二十步。",
+      "en": "Nobody speaks. Below you the smoke from the houses goes straight up. The nearest house is only twenty steps from the river, and someone is hanging out a blanket.",
+      "listen": "blanket",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "為什麼要去山上？風那麼大，躲在家裡關好門，不是比較好嗎？",
+      "en": "Why should they go up the mountain? If the wind is strong, isn't it better to stay home and close the door?",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "暴風來以前會先變暖，山上的雪一下子全化掉，河水會漲到一樓。山上的空地在大石頭後面，風颳不到，地又高。約恩每年搬桌子，就是這個道理。",
+      "en": "It gets warm before a storm. The snow melts fast, and the river comes into the houses. The camp is high, and it is behind big rocks, so the wind can't reach it.",
+      "listen": "melts",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "伊蓮把打火石敲了一下，沒有火星。她的手在抖。再敲一下，敲在自己的手指上。你往前走了一步，想要幫她。希爾薇把手放在你的肩膀上，沒有用力，你就站住了。",
+      "en": "Elaine strikes the flint, but there is no spark. Her hand is shaking. You step forward to help her, and Sylvie puts a hand on your shoulder. You stay where you are.",
+      "listen": "spark",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "第三下，乾草亮了一個小點。她跪下來，用兩隻手圍著它吹氣，頭髮差一點燒著。火從草爬到細枝，從細枝爬到柴，然後轟的一聲，比三個人還高。你的臉馬上燙起來。",
+      "en": "On the third try the dry grass begins to glow. She kneels and blows on it, and the fire climbs from the grass to the wood. Then it roars up, taller than three people.",
+      "listen": "glow",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我點了。",
+      "en": "I lit it.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "她說得好小聲，像在告訴自己。小龍面向南邊，忽然全身都站直了。很遠很遠的地方，雪地的邊邊上，亮起一個紅色的小點。那是北山頭的舊烽火臺。",
+      "en": "She says it very quietly, almost to herself. Then the dragon stands up straight. Far away to the south, a tiny red light is burning at the edge of the snow.",
+      "listen": "tiny",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "托維！托維也點了！從這裡走過去要兩天，火一下子就到了！",
+      "en": "Tovi! Tovi lit hers too! It takes two days to walk there, but the fire got there in a moment!",
+      "listen": "moment",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "伊蓮看著那個小紅點，看了很久。二十三年前那一次以後，托維家的火臺和星塔的火臺，再也沒有一起亮過。她把打火石塞到你手上，還是熱的。她說：「拿著。我下去跟他們說。」",
+      "en": "Elaine watches the small red light. These two fires have not burned together for twenty-three years. She puts the warm flint in your hand. \"Hold this,\" she says. \"I will go down and tell them.\"",
+      "listen": "together",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "下山的路上她走得很快，一面走一面動嘴巴。你跟在旁邊聽，聽見她把同樣幾句話顛來倒去地念，有時候先說大風，有時候先說老人。走到橋頭，她問你：「奧斯卡的第一行，是先說做什麼，對不對？」",
+      "en": "She walks down fast, and her lips are moving. She is trying her sentences in different orders. At the bridge she asks you, \"Oscar's first line is about what to do. Is that right?\"",
+      "listen": "orders",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你說對。她點點頭，臉色跟雪一樣白。火一點起來，山腳下的人全跑出來了，市集的空地上站滿了人，都仰著頭看山上的煙。看見她走過來，人群往兩邊讓開，中間空出一條路，一直通到那塊石頭。",
+      "en": "\"Yes,\" you say. Everyone has come out to look at the smoke. When they see Elaine, they move apart, and there is an open path between them, all the way to the stone.",
+      "listen": "apart",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "choice",
+      "prompt": "伊蓮走到石頭前面，停下來找你。你要站在哪裡？",
+      "options": [
+        {
+          "text": "站在石頭旁邊，她一伸手就碰得到你",
+          "next": "c04a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "star-beside-her"
+            }
+          ]
+        },
+        {
+          "text": "走到人群最後面，讓她一抬頭就看得到你",
+          "next": "c04b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "star-behind-crowd"
+            }
+          ]
+        }
+      ]
+    },
+    "c04a": {
+      "type": "narration",
+      "text": "你站到石頭旁邊，肩膀靠著石頭的邊。她踩上去的時候晃了一下，手在你頭上扶了一把，很輕，馬上又拿開。你聞到她袖子上有煙的味道。",
+      "en": "You stand right beside the stone. She sways a little when she steps up, and her hand touches your head for a moment. Her sleeve smells of smoke.",
+      "listen": "beside",
+      "next": "t01"
+    },
+    "c04b": {
+      "type": "narration",
+      "text": "你擠過整個人群，站到最後一排，爬上約恩的凳子，把手舉高。她在石頭上往外看，眼睛飄來飄去，後來找到你了，就停在你這裡。你對她張開嘴巴，跟小龍教的一樣。",
+      "en": "You push through the crowd to the last row and stand on Yorn's stool. You hold up your hand. Her eyes move around and around until they find you, and then they stay.",
+      "listen": "crowd",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "伊蓮站上十五年沒有站過的石頭",
+      "text": "約恩把他的凳子擺在石頭旁邊。「今年沒有桌子給妳站了，」他說，「桌子在樓上。」\n\n伊蓮說石頭就好。她踩著凳子站上去了，有好一陣子，她沒有開口。底下兩百多張臉看著她，有些人十五年前也在這裡。你看見奧斯卡太太站在第四排，手臂交叉在胸前。賣蠟燭的老先生戴著綠帽子，一隻手扶著欄杆，扶得很緊。有個年輕的媽媽已經把孩子抱起來了，身體往橋的方向側了一點點。那對買湯碗的年輕夫妻站在最旁邊，先生看著橋，太太看著先生。\n\n只要有一個人先跑，後面的人就會跟著跑。你現在知道了，那個人也許連她說什麼都沒有聽清楚。\n\n伊蓮低頭看了看自己的鞋子，一隻是她的，一隻是洛克的。她抬起頭，吸了一口氣，嘴巴先做出一個「大」的樣子。你的心提了起來。她停住了，把那個字吞回去，重新開口。\n\n「先扶老人。」她說。\n\n聲音有一點啞，不大。前面幾排的人安靜下來，好聽得見她。\n\n「走左邊的路上山。」她說，「帶毯子和一天的水。」\n\n有人回頭看左邊的路，有人低頭看身邊的老人。奧斯卡已經蹲下來，讓隔壁的老奶奶扶他的肩膀。那個年輕的媽媽把側過去的身體轉回來了，她在等下一句。\n\n伊蓮停了一下。你知道她要說第二行了。你自己的手心全是汗。\n\n「八個鈴全停了，」她說，「這樣的日子，十次裡大約有三次會來大風。」\n\n底下起了一陣小小的聲音。有人在扳手指，扳到三，又看看剩下的那七根。\n\n「這一次會不會來，我不知道。」\n\n那三個字一說出來，她的肩膀反而放鬆了。你看得很清楚。底下的人你看我，我看你。天氣籤送了二十幾年，每一張都說得很肯定，明天晴，明天有雨，明天風如常。星塔會說不知道，他們從來沒有聽過。\n\n「什麼時候？」\n\n喊的人是奧斯卡。他站起來了，聲音好大，把前面的人都嚇了一跳。他太太轉過頭來瞪他，瞪到一半，發現他的眼睛紅了，就不瞪了。\n\n這句話，他晚了十五年才問。\n\n伊蓮看著他，看見他摺起來的左邊袖子。她的嘴巴張開，又合起來。你怕她會說不下去。你在心裡一直替她數，一，二，三。\n\n「今天夜裡，」她說，「或是不會。」\n\n沒有人跑。\n\n過了一下，披肩太太把棍子往地上一頓：「那還站著做什麼？我婆婆要用抬的，誰來抬前面？」戴皮帽的人說我來。賣栗子的女孩把鐵盤裡的炭倒進雪裡，嘶的一聲。大家轉過身，往自己家裡走，走得很快，可是在走。南村的人在橋頭排成一排，一次過去三個，後面的人讓前面的人先走。你盯著那座橋看，看到最後一個人也過去了，才發現自己一直沒有呼吸。\n\n伊蓮還站在石頭上，沒有人告訴她可以下來了。洛克跑過去，把她掉的那隻鞋子擺在石頭旁邊，鞋尖朝外。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "洛克從頭到尾都在寫。他把紙墊在自己的背袋上，一個字也沒有漏，寫完才發現筆尖斷了。他把紙釘到布告板最上面，那個空了很久的地方，以前是貼天氣的。",
+      "en": "Locke wrote down every word. He puts the page at the top of the notice board, in the empty place where the weather notes used to be.",
+      "listen": "page",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "伊蓮說的四句話",
+      "text": "（洛克記。四三〇年一月五日，上午。）\n\n老師站在市集的石頭上，說了四句話。我照她說的寫，沒有改。\n\n一、先扶老人。走左邊的路上山。帶毯子和一天的水。\n二、八個鈴全停了，這樣的日子，十次裡大約有三次會來大風。\n三、這一次會不會來，我不知道。\n四、（奧斯卡問什麼時候。）今天夜裡，或是不會。\n\n【我自己補在底下的，給還沒有來看的人】\n「十次裡大約有三次」是從這裡來的：三個地方的鈴簿合起來，八個鈴全停過十次，隔天來了大風的有三次，沒有來的有七次。不是老師自己猜的。\n有人問我，三次比七次少，那不去可不可以？我說我不能替你決定。我只能說，會來的那三次，屋頂飛掉過，羊凍死過。不會來的那七次，是腳痠。你自己把兩邊放在手上秤一秤。\n\n【紙的旁邊，有人用炭筆寫的】\n「那就是說，多半不會來嘛。」\n「多半不會來，可是我媽媽走不快，我還是先走。」\n「老師說她不知道。這是我第一次聽見塔主說不知道，我反而比較相信另外兩句。」",
+      "glossary": [
+        {
+          "word": "大約",
+          "meaning": "差不多，不是剛剛好"
+        },
+        {
+          "word": "多半",
+          "meaning": "大部分的時候"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-first-fire-p01-1",
+          "level": "retrieve",
+          "prompt": "「十次裡大約有三次」這個數目，是怎麼來的？",
+          "choices": [
+            "是伊蓮站在石頭上面，自己臨時猜出來的",
+            "是奧斯卡問了什麼時候以後，大家算的",
+            "是洛克看見天空沒有雲，自己補上去的",
+            "是三個地方的鈴簿合起來，數出來的"
+          ],
+          "answer": 3,
+          "explanation": "洛克補充：「三個地方的鈴簿合起來，八個鈴全停過十次，隔天來了大風的有三次，沒有來的有七次。」"
+        },
+        {
+          "id": "m6-first-fire-p01-2",
+          "level": "infer",
+          "prompt": "如果今天夜裡大風沒有來，伊蓮的第二句話算不算說錯？",
+          "choices": [
+            "算，她說過會來，結果卻沒有來",
+            "算，她應該要說十次裡有七次才對",
+            "不算，她本來就說大約七次不會來",
+            "不算，因為她是塔主，不可能會說錯"
+          ],
+          "answer": 2,
+          "explanation": "「十次裡大約有三次會來」，意思就是大約有七次不會來。沒有來，本來就在她說的話裡面，她也說了「這一次會不會來，我不知道」。"
+        },
+        {
+          "id": "m6-first-fire-p01-3",
+          "level": "interpret",
+          "prompt": "洛克說「你自己把兩邊放在手上秤一秤」，他要大家秤的是哪兩邊？",
+          "choices": [
+            "白走一趟的腳痠，和真的來了會受的傷",
+            "伊蓮說的四句話，和自己補的那兩段話",
+            "走左邊的路上山，和走橋回到南邊的村子",
+            "三個地方的鈴簿，和星塔自己寫的天氣簿"
+          ],
+          "answer": 0,
+          "explanation": "前面兩句寫著：「會來的那三次，屋頂飛掉過，羊凍死過。不會來的那七次，是腳痠。」他請大家比較的，就是這兩種結果。"
+        },
+        {
+          "id": "m6-first-fire-p01-4",
+          "level": "evaluate",
+          "prompt": "有人寫：「老師說她不知道，我反而比較相信另外兩句。」這樣想有沒有道理？",
+          "choices": [
+            "沒有，說不知道的人，每一句都不能相信",
+            "有，不知道的敢說不知道，別的比較可信",
+            "有，塔主說不知道，表示大風一定不會來",
+            "沒有，她只是忘記了，等一下就會想起來"
+          ],
+          "answer": 1,
+          "explanation": "一個人要是什麼都說得很有把握，別人就分不出哪些是真的知道。伊蓮把知道的和不知道的分開說，知道的那兩句就比較可靠。至於大風會不會來，她還是沒有把握。"
+        }
+      ],
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "不到中午，左邊的山路上已經排了一長串人。沒有人推，走得慢的在前面，走得快的在後面。這是誰先想到的，後來沒有人說得清楚，好像大家看見老人走在前面，就跟著慢下來了。",
+      "en": "Before noon there is a long line of people on the left road. The slow ones walk in front and the fast ones behind. Nobody remembers later whose idea it was.",
+      "listen": "slow",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "little-tub",
+      "text": "阿嬤，我扶妳。妳不要看腳，看我。三腳，你也走這邊。……三腳？三腳跑去哪裡了？",
+      "en": "I will help you, Grandma. Don't look at your feet, look at me. Three Legs, come this way! Three Legs? Where did you go?",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "三腳是小桶的貓，只有三隻腳，跑起來比四隻腳的還快。牠一溜煙鑽進一戶人家的床底下，怎麼叫都不出來。奧斯卡太太說不能等了，小桶一路走，一路回頭，眼淚掉到圍巾裡。",
+      "en": "Three Legs is his cat. It hides under a bed and will not come out. They cannot wait, so Little Tub walks on and looks back again and again, and he cries into his scarf.",
+      "listen": "hides",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "隊伍走到山路一半，前面忽然停住了。一隻比房子還高的大鳥落在路中間，左邊的翅膀一閃一閃發著白光，右邊的翅膀收得很緊，不肯張開。前面的羊全部往後擠。",
+      "en": "Halfway up, the line stops. A bird taller than a house is standing on the road. One of its wings flashes with white light, and the other is closed tight.",
+      "listen": "flashes",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "是雷鳥！我們去年見過面的那一隻！牠怎麼又只剩一邊了？牠在發抖。牠也以為暴風要來了！",
+      "en": "It's the thunderbird we met last year! Why does it have only one good wing again? It is shaking. It thinks the storm is coming too!",
+      "listen": "thunderbird",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "牠要把光和聲音都放出來，警告所有的人，可是八方都沒有風，雷聲卡在牠的喉嚨裡，越卡越急。再閃下去，羊會嚇得跳下山坡。你把手套摘掉，握住心石，走到隊伍最前面。",
+      "en": "It wants to warn everyone, but its thunder is stuck in its throat. If it keeps flashing, the sheep will jump off the road. You take off your glove, hold the heart stone and walk to the front.",
+      "listen": "warn",
+      "next": "b1"
+    },
+    "b1": {
+      "type": "battle",
+      "foe": "half-thunderbird",
+      "tune": {
+        "level": 6
+      },
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "雷鳥把右邊的翅膀張開了，轟的一聲，雷聲從山這邊滾到山那邊。小孩子把耳朵摀起來，摀完又放開，叫牠再來一次。雷鳥低下頭，退到路邊，讓大家過去。",
+      "en": "The thunderbird opens its other wing, and thunder rolls from one side of the valley to the other. The children cover their ears, and then they ask it to do it again.",
+      "listen": "thunder",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "這隻大鳥也來了，那表示今天晚上一定會來大風吧？",
+      "en": "Even the great bird is here. So the storm will surely come tonight, won't it?",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "牠也不知道。牠跟我們一樣，是聽見沒有風，才跑來的。",
+      "en": "It doesn't know either. It is like us. It came because it could not hear the wind.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "太陽下山的時候，山上的空地全是人。一戶一堆火，火堆旁邊掛一盞燈。洛克拿著簿子一盞一盞數，三十九戶，亮了三十七盞。磨刀的布洛沒有來，那對年輕夫妻也沒有來。",
+      "en": "At sunset the camp is full. Each family has a fire and one lamp. Locke counts them. There are thirty-nine houses in the villages and thirty-seven lamps on the mountain.",
+      "listen": "lamp",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你想到那頂黃色的小帽子。希爾薇吃過飯，帶你下山再去問一次。那對年輕夫妻把門開了一條縫。太太說謝謝，可是他們不上去，十五年前，她媽媽就是在橋上受傷的。",
+      "en": "You think of the little yellow hat. After supper, Sylvie takes you down the hill to ask again. The young wife opens the door a little. \"Thank you, but no,\" she says. Her mother was hurt on that bridge fifteen years ago.",
+      "listen": "bridge",
+      "next": "d02a"
+    },
+    "d02a": {
+      "type": "narration",
+      "text": "希爾薇在那裡說話，你就去敲布洛的門。磨刀聲停了。他隔著門說，他在這間屋子裡住了七十年，大風來過，他還是在這裡。你問他，屋子裡會不會冷，要不要我抱一點柴進來？",
+      "en": "While Sylvie talks to her, you knock on old Brom's door. \"I have lived here for seventy years,\" he says through the door. \"The wind came, and I am still here.\" You ask if he needs any wood.",
+      "listen": "seventy",
+      "next": "d02b"
+    },
+    "d02b": {
+      "type": "narration",
+      "text": "裡面安靜了一會兒，磨刀聲又響起來了。你把帶來的那幾根柴靠在門邊，學伊蓮的樣子，把長的跟長的排在一起。走了幾步，你又回頭，把水桶從低的石階搬到高的石階上。",
+      "en": "Nobody answers, and the knife grinding starts again. You leave some wood by his door. Then you turn back and move his water bucket up to a higher step.",
+      "listen": "bucket",
+      "next": "d02c"
+    },
+    "d02c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "兩家都不來。我站在那扇門前面，想過要把他們扛上山。……後來我想，我要是真的扛了，下次他們連門縫也不會開了。",
+      "en": "Neither house will come. I thought about carrying them up the hill. But if I did that, next time they would not open the door at all.",
+      "listen": "carrying",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "market-girl",
+      "text": "大家都在等，好無聊喔。這裡有十顆栗子，我烤焦了三顆。小龍，你眼睛閉起來抓一顆，猜猜看是不是焦的？",
+      "en": "Waiting is so boring. Here are ten chestnuts, and I burned three of them. Close your eyes, dragon, and take one. Will it be a burned one?",
+      "listen": "burned",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "小龍抓了一顆，是好的。女孩叫牠放回去，搖一搖袋子，再抓。又是好的。第三次還是好的。小龍很有把握地說，前面三次都沒有焦的，所以下一顆一定是焦的！",
+      "en": "The dragon takes a good one. It puts it back, she shakes the bag, and it takes another good one, and then a third. \"So the next one must be a burned one!\" says the dragon.",
+      "listen": "shakes",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "第四顆，還是好的。你看著那個袋子，忽然懂了。放回去搖一搖，袋子裡永遠是三顆焦的，七顆好的，栗子才不會記得你上一次抓到什麼。",
+      "en": "The fourth one is good too. You look at the bag and understand. There are always three burned ones and seven good ones. The chestnuts do not remember what you took last time.",
+      "listen": "remember",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我從前也想過，要是有一袋這樣的栗子就好了，我拿下去給大家抓。後來我想，他們會問我，那今天晚上是哪一顆？",
+      "en": "I once wished for a bag like that, so I could let everyone try it. But then they would ask me, \"So which chestnut is tonight?\"",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "她坐在火堆外面，離大家有一點遠。約恩端了一碗湯過去，她站起來接，站著喝。天越來越黑，星星一顆一顆亮起來。所有的人都不講話，聽著山谷裡有沒有風。",
+      "en": "She sits a little away from the fires. When Yorn brings her soup, she stands up to drink it. The stars come out one by one, and everyone listens for the wind.",
+      "listen": "listens",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "三十七堆火等了一夜",
+      "text": "剛開始，每個人都很認真地等。\n\n有人把帳篷的繩子又綁緊一次。有人把孩子的帽帶打了兩個結。火燒得劈啪響，每響一聲，就有幾個人抬起頭。你坐在希爾薇和小龍中間，聽著自己的呼吸，心裡想，來了，快要來了。\n\n半夜，沒有風。\n\n老人家開始說腳冷。有個寶寶哭，哭得停不下來，整座山都聽得見。水喝完了，要化雪來喝，雪水有一股煙味。有人問幾點了，沒有人知道。\n\n「會不會是在騙我們？」有人說。\n\n「不是說十次裡有三次？」\n\n「那你等第四次啊！」\n\n大家笑了一下，笑完更安靜了。\n\n你發現自己在做一件很奇怪的事。你在心裡求它來。只要來一點點就好，颳掉一頂帳篷也好，這樣伊蓮就沒有說錯，你就不用再看見大家用那種眼睛看她。你想到這裡，嚇了一大跳。山下還有兩戶人家沒有上來。\n\n你把這個念頭告訴希爾薇。她把火堆裡的柴翻了一面，過了好一會兒才說：「我也想過。剛剛想的。」\n\n天快要亮的時候，你聽見鈴聲。\n\n叮。\n\n大家全站起來了。叮，叮。從塔那邊傳過來的，是北邊的那一個。風吹到臉上了，乾乾的，很冷，從北邊來。你見過暴風來的樣子，暴風是從東南邊來的，又溼又暖。這一陣風不是。\n\n東南邊的天腳下，有一條黑黑的雲，被北風推著，越推越遠，後來變成一條細線。\n\n「沒有來。」洛克說。他的聲音啞掉了。\n\n太陽出來了。天空藍得一片雲也沒有，跟昨天一模一樣。\n\n第一個開口的是戴皮帽的人。「我六個孩子！」他說，「六個！揹兩個，牽兩個，還有兩個一路哭，哭了一整夜！我的牛沒有人擠奶！」接著每個人都開始說了。有人的麵糰發過頭，有人的爐火熄了，屋子要冷三天，有人閃到腰。他們說得越來越大聲，本來是對著天空說的，後來就對著她說。有人說早知道就不聽她的，有人說她就是見不得別人過好日子。這一句說出來，旁邊有人拉他的袖子，他把袖子甩開。\n\n有個年輕人站到一塊石頭上，把頭髮抓亂，掐著嗓子學她：「先扶老人——走左邊——這一次會不會來，我不～知～道～」\n\n學得很像。大家笑得東倒西歪。笑的人裡面，也有昨天自己把老人揹上來的。\n\n你站起來要衝過去。有一隻手抓住你的帽子，把你拉回來。是伊蓮。\n\n「讓他們說。」她說。\n\n她站在那裡，離他們只有十幾步，沒有走開，也沒有低頭。她從口袋裡拿出一小疊紙，就是平常寫天氣籤的那種紙，有人罵一句，她就寫一句。寫到那個年輕人學她的那一句，她抬起頭問：「最後那個『道』，要不要拉長？」\n\n年輕人愣住了，從石頭上爬下來。\n\n約恩揹著他的凳子走過來，兩隻手撐著腰。「好，」他說，「今年輪到了。白搬！」他的聲音很高興，可是臉皺成一團，因為腰真的很痛。\n\n人慢慢往山下走了。空地上剩下三十七圈黑黑的灰。伊蓮把紙疊好，數了數。\n\n「十一句。」她說。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "下山的路上，每個人都很累，沒有人扶誰，不過也沒有人推誰。小桶第一個跑進門。三腳睡在他的枕頭上，看見他，打了一個呵欠，又把眼睛閉起來。",
+      "en": "Everyone is tired on the way down. Little Tub runs into the house first. Three Legs is asleep on his pillow. It opens one eye, yawns and goes back to sleep.",
+      "listen": "pillow",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "oscar-wife",
+      "text": "等一下，妳。塔上那個。妳寫的那十一句，我那一句寫得對不對？我說的是「腳凍得像蘿蔔」，不是「臉凍得像蘿蔔」。給我看看。",
+      "en": "Wait, you from the tower. Did you write my words down right? I said my feet were cold as radishes, not my face. Let me see.",
+      "listen": "radishes",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "伊蓮把那一張找出來，遞過去。奧斯卡太太看了看，拿過筆，把「臉」劃掉，寫上「腳」，還給她。這是十五年來，她們兩個第一次說話。說完，兩個人都站在那裡，不知道接下來要說什麼。",
+      "en": "Elaine finds the page. Oscar's wife takes the pen, changes one word and gives it back. They have not spoken for fifteen years. Now they stand there, and neither knows what to say next.",
+      "listen": "spoken",
+      "next": "d10a"
+    },
+    "d10a": {
+      "type": "narration",
+      "text": "走回塔上的路很陡，伊蓮的腳步比昨天慢多了。你跟在旁邊，忍了好久，還是把那件事告訴她。你說，昨天半夜，我在心裡求大風來，只要來一點點就好。說完，你不敢看她。",
+      "en": "On the steep road back, you tell Elaine your secret. \"Last night I wished for the storm to come. Only a little one,\" you say. You do not dare to look at her.",
+      "listen": "wished",
+      "next": "d10b"
+    },
+    "d10b": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我也求過。十五年前貼了那張紙以後，我每天早上醒來，都希望它今天就來，好讓大家知道我沒有騙人。過了一個多月，我才聽懂自己在求什麼。",
+      "en": "I did that too. After I put up that paper, I hoped every morning that the wind would come and show I was not a liar. It took me a month to hear what I was asking for.",
+      "listen": "liar",
+      "next": "d10c"
+    },
+    "d10c": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我聽懂了以後，就不敢再站上那塊石頭。一個人要是會希望壞事發生，還可以替大家看天嗎？我想了十五年，沒有想出來。",
+      "en": "When I understood, I was afraid to stand on that stone again. If I can wish for bad things, should I be the one who watches the sky? I still don't know.",
+      "listen": "understood",
+      "next": "d10d"
+    },
+    "d10d": {
+      "type": "narration",
+      "text": "你也想不出來。你只知道自己今天早上看見那條黑雲往外走，心裡一半失望，一半高興，兩樣都是真的。你把這一句告訴她。她想了一段路，說，那你比我早十五年知道有兩樣。",
+      "en": "You don't know either. \"This morning I was half sad and half glad, and both were true,\" you say. She thinks about it for a while. \"You found that out fifteen years before me,\" she says.",
+      "listen": "glad",
+      "next": "d10e"
+    },
+    "d10e": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "老師，我可不可以也說一件？昨天晚上我求的是，拜託讓三腳平安，牠一隻貓在家。大風的事，我後來就忘記了。",
+      "en": "Teacher, may I say something too? Last night I only wished for the cat to be safe, because it was home alone. I forgot all about the storm.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "回到塔上，席恩翻開三本鈴簿合成的那張表，在最後一行底下接著寫：「四三〇年一月五日　沒有來。」他寫完，把底下的「十次」劃掉，改成「十一次」。「三次」沒有動。",
+      "en": "Back in the tower, Cian adds a new line to the chart: \"January fifth, 430. It did not come.\" He changes ten to eleven. He does not change the three.",
+      "listen": "adds",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "十一次裡面三次。那比昨天又少了一點點。……可是大家都罵她了，她還要不要點下一次？",
+      "en": "Three out of eleven. That is a little less than yesterday. But everyone shouted at her. Will she ever light it again?",
+      "listen": "less",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "沒有人知道。你從口袋裡拿出那塊打火石，還給伊蓮。石頭早就冷了。她接過去，沒有放回盒子裡，順手擺在窗臺上，跟那八顆小石頭排在一起。",
+      "en": "Nobody knows. You give the flint back to Elaine. It is cold now. She does not put it away in its box. She puts it on the windowsill, next to the eight small stones.",
+      "listen": "windowsill",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "three-in-ten",
+      "title": "十次裡大約有三次",
+      "entry": "八個鈴全停了。伊蓮自己點起警火，站上十五年沒有站過的石頭。她先說要做什麼，再說十次裡大約有三次會來大風，這一次會不會來，她不知道。沒有人跑。三十七戶上了山，等了一夜，大風沒有來。大家罵得很難聽，她一句一句寫下來，寫了十一句。打火石她沒有收起來。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}

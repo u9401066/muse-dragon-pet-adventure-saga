@@ -1,6 +1,6 @@
 /** 數學的動手題：自己輸入數字（題目沿用現場出題的句型）、在數線上點位置 */
 import type { HandDraft, HandMake, HandSkill } from './hands-core.ts';
-import { arrange, gcd, lcm, lowest, raw, tidy, type Frac, type Level, type Rng, type Skill } from './mathgen-core.ts';
+import { arrange, gcd, lcm, lowest, mixed, raw, signed, tidy, type Frac, type Level, type Rng, type Skill } from './mathgen-core.ts';
 import { GRADE3 } from './mathgen-g3.ts';
 import { GRADE5 } from './mathgen-g5.ts';
 
@@ -8,28 +8,32 @@ import { GRADE5 } from './mathgen-g5.ts';
 
 /** 題目本身就列出選項的句子，改成自己輸入會變得很怪 */
 const LISTED = /其中一種|下面|哪一個說法/;
-/** 沿用同一批句型：答案是一個數字或分數、不用看圖、不是「3 公分 5 毫米」這種寫法的，才改成自己輸入 */
-const typed = (skills: readonly Skill[], grade: number, level: Level): HandMake => (r) => {
+/** 改寫成帶分數或假分數的題目：照抄題目的數字也相等，會算對 */
+const REWRITE = /寫成(帶|假)分數/;
+/** 沿用同一批句型：答案是一個數字或分數、不用看圖、不是「3 公分 5 毫米」這種寫法的，才改成自己輸入。國一每一題都給負號，免得有負號的那格就是提示 */
+export const typed = (skills: readonly Skill[], grade: number, level: Level): HandMake => (r) => {
   const skill = r.of(skills), d = skill.make[level].length ? r.of(skill.make[level])(r) : null;
-  if (!d || typeof d.a === 'string' || d.f || d.figure || LISTED.test(d.q) || !arrange(d, grade, r)) return null;
-  const more = { q: d.q, s: d.s, unitId: skill.unitId, unit: d.u };
-  if (typeof d.a === 'number') return { kind: 'number', form: 'plain', accept: [`${tidy(d.a)}`], shown: d.u ? `${tidy(d.a)} ${d.u}` : `${tidy(d.a)}`, ...more };
+  if (!d || typeof d.a === 'string' || d.f || d.figure || LISTED.test(d.q) || REWRITE.test(d.q) || !arrange(d, grade, r)) return null;
+  const more = { q: d.q, s: d.s, unitId: skill.unitId, unit: d.u, ...(grade === 7 ? { signed: true } : {}) }, tail = d.u ? ` ${d.u}` : '';
+  if (typeof d.a === 'number') return { kind: 'number', form: 'plain', accept: [`${tidy(d.a)}`], shown: signed(tidy(d.a)) + tail, ...more };
   // 剛好是整數的分數不出，免得孩子不知道該寫 1 還是 8/8
   if (d.a[0] % d.a[1] === 0) return null;
-  const text = grade <= 3 ? raw(d.a) : lowest(d.a);
-  return { kind: 'number', form: grade <= 3 ? 'fraction' : 'mixed', accept: [raw(d.a)], shown: d.u ? `${text} ${d.u}` : text, ...more };
+  if (grade === 7) { const flip = d.a[1] < 0 ? -1 : 1, a: Frac = [d.a[0] * flip, d.a[1] * flip]; return { kind: 'number', form: 'fraction', accept: [raw(a)], shown: signed(a) + tail, ...more }; }
+  // 三、四年級還沒學約分，照原來的分母寫；四年級要能寫帶分數
+  const text = grade <= 3 ? raw(d.a) : grade === 4 ? mixed(d.a) : lowest(d.a);
+  return { kind: 'number', form: grade <= 3 ? 'fraction' : 'mixed', accept: [raw(d.a)], shown: text + tail, ...more };
 };
 
 // ── 數線 ─────────────────────────────
 
 /** 從 lo 開始，每一大格分成 cut 小格，一共 big 大格；每大格寫一個數字 */
-interface Ruler { lo: number; /** 一大格是多少 */ unit: number; big: number; cut: number }
-const ruler = ({ lo, unit, big, cut }: Ruler) => ({ n: big * cut, labels: Array.from({ length: big + 1 }, (_, i) => [i * cut, `${tidy(lo + i * unit)}`] as const) });
-const drawn = (q: string, on: Ruler, at: number, shown: string, s: string, unitId: string): HandDraft | null =>
+export interface Ruler { lo: number; /** 一大格是多少 */ unit: number; big: number; cut: number }
+const ruler = ({ lo, unit, big, cut }: Ruler) => ({ n: big * cut, labels: Array.from({ length: big + 1 }, (_, i) => [i * cut, signed(tidy(lo + i * unit))] as const) });
+export const drawn = (q: string, on: Ruler, at: number, shown: string, s: string, unitId: string): HandDraft | null =>
   !Number.isInteger(at) || at <= 0 || at >= on.big * on.cut || at % on.cut === 0 ? null : { kind: 'line', q, ...ruler(on), accept: [`${at}`], shown, s, unitId };
 /** 每一小格多大、從哪裡數起 */
-const counted = (on: Ruler, at: number, step: string): string => { const base = Math.floor(at / on.cut); return `一大格分成 ${on.cut} 小格，一小格是 ${step}。從 ${tidy(on.lo + base * on.unit)} 往右數 ${at - base * on.cut} 小格就是答案。`; };
-const point = (what: string): string => `在數線上點出 ${what} 的位置。`;
+export const counted = (on: Ruler, at: number, step: string): string => { const base = Math.floor(at / on.cut); return `一大格分成 ${on.cut} 小格，一小格是 ${step}。從 ${signed(tidy(on.lo + base * on.unit))} 往右數 ${at - base * on.cut} 小格就是答案。`; };
+export const point = (what: string): string => `在數線上點出 ${what} 的位置。`;
 
 const whole = (r: Rng, unit: number, cut: number, big: number): { on: Ruler; at: number; x: number; step: number } => {
   const lo = r.n(0, Math.floor(9000 / unit) - big) * unit, on = { lo, unit, big, cut }, at = r.n(1, big * cut - 1);
@@ -62,14 +66,14 @@ const dec3: HandMake = (r) => {
 };
 
 /** 分數放在分得更細的數線上，要先擴分 */
-const finer: HandMake = (r) => {
+export const finer = (unitId: string): HandMake => (r) => {
   const d = r.n(2, 6), m = r.n(2, 4), k = r.n(1, d - 1), cut = d * m;
-  return cut > 12 || gcd(k, d) > 1 ? null : drawn(point(`${k}/${d}`), { lo: 0, unit: 1, big: 1, cut }, k * m, `${k}/${d}`, `0 到 1 平分成 ${cut} 小格，一小格是 1/${cut}。${k}/${d} = ${k * m}/${cut}，所以從 0 往右數 ${k * m} 小格。`, FD5);
+  return cut > 12 || gcd(k, d) > 1 ? null : drawn(point(`${k}/${d}`), { lo: 0, unit: 1, big: 1, cut }, k * m, `${k}/${d}`, `0 到 1 平分成 ${cut} 小格，一小格是 1/${cut}。${k}/${d} = ${k * m}/${cut}，所以從 0 往右數 ${k * m} 小格。`, unitId);
 };
-const cent: HandMake = (r) => { const lo = r.n(2, 98) / 10, on = { lo, unit: 0.1, big: 2, cut: 10 }, at = r.n(1, 19), x = tidy(lo + at / 100); return drawn(point(`${x}`), on, at, `${x}`, counted(on, at, '0.01'), FD5); };
-const beyond: HandMake = (r) => {
-  const d = r.n(3, 6), big = r.n(2, 3), k = r.n(d + 1, big * d - 1), mixed = lowest([k, d]);
-  return gcd(k, d) > 1 || big * d > 18 ? null : drawn(point(r.of([`${k}/${d}`, mixed])), { lo: 0, unit: 1, big, cut: d }, k, `${k}/${d}（也就是 ${mixed}）`, `每一大格是 1，平分成 ${d} 小格，一小格是 1/${d}。${k}/${d} 是 ${mixed}，從 ${Math.floor(k / d)} 再往右數 ${k % d} 小格。`, FD5);
+export const cent = (unitId: string): HandMake => (r) => { const lo = r.n(2, 98) / 10, on = { lo, unit: 0.1, big: 2, cut: 10 }, at = r.n(1, 19), x = tidy(lo + at / 100); return drawn(point(`${x}`), on, at, `${x}`, counted(on, at, '0.01'), unitId); };
+export const beyond = (unitId: string): HandMake => (r) => {
+  const d = r.n(3, 6), big = r.n(2, 3), k = r.n(d + 1, big * d - 1), both = lowest([k, d]);
+  return gcd(k, d) > 1 || big * d > 18 ? null : drawn(point(r.of([`${k}/${d}`, both])), { lo: 0, unit: 1, big, cut: d }, k, `${k}/${d}（也就是 ${both}）`, `每一大格是 1，平分成 ${d} 小格，一小格是 1/${d}。${k}/${d} 是 ${both}，從 ${Math.floor(k / d)} 再往右數 ${k % d} 小格。`, unitId);
 };
 /** 小數、百分率放在用分數分格的數線上 */
 const convert: HandMake = (r) => {
@@ -93,5 +97,5 @@ export const MATH3: readonly HandSkill[] = [
 ];
 export const MATH5: readonly HandSkill[] = [
   { id: 'number', unitId: 'math-5-operations', name: '自己輸入數字', make: { 1: [typed(GRADE5, 5, 1)], 2: [typed(GRADE5, 5, 2)], 3: [typed(GRADE5, 5, 3)] } },
-  { id: 'line', unitId: FD5, name: '在數線上點位置', make: { 1: [finer, cent], 2: [beyond, convert], 3: [unlike, times] } },
+  { id: 'line', unitId: FD5, name: '在數線上點位置', make: { 1: [finer(FD5), cent(FD5)], 2: [beyond(FD5), convert], 3: [unlike, times] } },
 ];

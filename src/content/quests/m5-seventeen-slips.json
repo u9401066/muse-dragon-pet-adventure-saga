@@ -113,9 +113,9 @@
     "a02": {
       "type": "line",
       "speaker": "apprentice",
-      "text": "這些是路塔不要的。每一張都蓋了章，本來要刮掉字，拿來做新紙。我捨不得，就全帶來了。",
-      "en": "The Road Tower did not want these. I could not throw them away.",
-      "listen": "throw",
+      "text": "這些是路塔不要的。每一張都蓋了章，本來要刮掉字，拿來做新紙。我那時候捨不得刮，後來書塔的車來了，就連櫃子一起載來。",
+      "en": "The Road Tower did not want these. I did not want to scrape them. The box came here with me.",
+      "listen": "scrape",
       "next": "a03"
     },
     "a03": {

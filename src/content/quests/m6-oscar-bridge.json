@@ -1,0 +1,691 @@
+{
+  "questId": "m6-oscar-bridge",
+  "title": "斷了一隻手的奧斯卡",
+  "curriculum": [
+    "國 Bc-III-4",
+    "綜 Cb-III-3"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 3,
+  "status": "published",
+  "zone": "star-tower",
+  "giver": "奧斯卡",
+  "note": "市集散了，還剩一頂帽子沒有人認。那天夜裡你睡不著，走到橋邊坐下。",
+  "needs": [
+    "done:m6-market-stone"
+  ],
+  "cast": {
+    "oscar": "奧斯卡",
+    "oscar-wife": "奧斯卡太太",
+    "little-tub": "小桶",
+    "yorn": "約恩",
+    "candle-man": "賣蠟燭的老先生",
+    "woman": "毛線披肩太太",
+    "apprentice": "洛克"
+  },
+  "beats": [
+    {
+      "object": "bridge-stone",
+      "at": "t01",
+      "until": "b01",
+      "objective": "大家都睡了，你睡不著。走到橋邊的石墩那裡坐一下"
+    },
+    {
+      "object": "oscar-lantern",
+      "at": "b01",
+      "until": "c01",
+      "objective": "有一個人提著燈過橋，袖子有一邊是空的。過去看看"
+    },
+    {
+      "object": "oscar",
+      "at": "c01",
+      "until": "d01",
+      "objective": "去奧斯卡的木桶店，請他教你怎麼說"
+    },
+    {
+      "object": "village-board",
+      "at": "d01",
+      "objective": "照奧斯卡教的，一家一家去說一次。先到布告板看看有哪幾家"
+    }
+  ],
+  "adds": [
+    {
+      "id": "oscar-lantern",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "提燈的人",
+      "at": [
+        11,
+        22
+      ],
+      "when": "before",
+      "talk": [
+        "他用一根長長的鉤子在水邊撈東西。撈起來一看，是一根蠟燭，他甩了甩水，放進籃子裡。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "oscar",
+      "talk": [
+        "你那六句話，小桶現在每天晚上都要背一次。背完他就去穿鞋，叫他脫掉都不肯。",
+        "有人來找我箍桶子，會順便坐一下，練練看要怎麼跟家裡的人說壞消息。我這裡的矮桶子不夠坐了。"
+      ]
+    },
+    {
+      "object": "yorn",
+      "talk": [
+        "桌子搬上去了，今年連椅子也搬。你問我會不會白搬？我搬了十七年，每年都白搬，白搬最好。"
+      ]
+    },
+    {
+      "object": "shawl-granny",
+      "talk": [
+        "你那天說完，我回去把婆婆的床搬到樓下，靠門邊。她嫌風大，罵了我三天。罵得出來就好。"
+      ]
+    },
+    {
+      "object": "bridge-stone",
+      "talk": [
+        "石墩上放著一塊小木板，是奧斯卡釘的，坐起來比較不冰。板子剛好可以坐兩個人。"
+      ]
+    },
+    {
+      "object": "barrel-shelf",
+      "talk": [
+        "架子最上面空了一格。那裡本來放著一頂綠帽子，插著公雞毛，放了十五年，現在戴在賣蠟燭的老先生頭上。"
+      ]
+    },
+    {
+      "object": "locke",
+      "talk": [
+        "那三行我抄了一份，放在老師桌上，用墨水瓶壓著。她沒有說什麼。可是墨水瓶換了位置，她一定看過了。"
+      ]
+    }
+  ],
+  "nodes": {
+    "t01": {
+      "type": "tale",
+      "title": "夜裡坐在橋邊的石墩上",
+      "text": "十四頂帽子，有十三頂被人拿走了。\n\n後來的人都低著頭，拿了就走。有人說謝謝，說得很小聲，像在謝一塊石頭。最後剩下一頂沒有人認，是用黃毛線織的，很小，只有你的拳頭大，頂上縫著一顆絨毛球。你問過帶小孩的人，每一個都摸摸自己孩子的頭說，我們的在這裡。\n\n天黑以後，大家都回家了。茉莉說你可以睡在她藥車旁邊的屋子裡，早一點睡，手才會好。你躺下來，把包著布的手放在肚子上，閉上眼睛。\n\n一閉上眼睛，你就看見一雙鞋。舊舊的褐色鞋子，左腳的鞋帶是黑的，右腳的是白的。那雙鞋子離開地面，懸在半空中。你睜開眼睛，屋頂好好的在那裡。你又閉上，鞋子又離開地面。\n\n你爬起來，把那頂小帽子塞進口袋，走到外面。\n\n月光照在雪上，路看得很清楚。市集的空地現在什麼都沒有了，只有滿地的腳印，深的淺的，亂成一片，全部往橋的方向去。橋靜靜的在那裡，欄杆往外歪了一點，那就是老先生靠過的地方。橋邊有個石墩，你在上面坐下來。\n\n你的手開始抖。\n\n剛開始只有包著布的那隻手，後來兩隻都抖。你把它們夾在膝蓋中間，膝蓋也跟著抖。你跟自己說，沒有人掉下去，沒有人掉下去。說了十幾遍，還是一樣抖。你在這兩年裡遇過好多可怕的東西，沒有一次抖成這樣。那些時候，危險是別人做的。\n\n你抬起頭。山上最高的那扇窗亮著燈。\n\n去年冬天，你在葛妲家讀過一包舊紙，讀著讀著，就好像變成了伊蓮。你站在搖晃的桌子上，看見底下的人開始跑。那天讀完，你難過了一下，把紙包好，還給洛克，晚上照樣吃了兩碗麥粥。\n\n那天她也是這樣走回去的嗎？\n\n山路那麼長，她是一個人走的。橋上受傷的有三十幾個，她走過他們旁邊了嗎？她走進塔裡，爬上一百零七階，坐下來，拿出一張紙。她要寫「看錯了」這三個字，手一定也在抖。你認得那張紙上的字，寫得很整齊，一筆一筆都很直。你忽然想到，那不是她第一張寫的。前面一定有好多張，字歪掉了，她就揉掉，再寫一張，寫到看不出手在抖為止。\n\n你想了很久，也沒有想出來，要是你是她，隔天早上你敢不敢再把門打開。\n\n後面有腳步聲。你不用回頭，也知道是誰。\n\n希爾薇在你旁邊坐下。石墩只能坐一個人，她就坐在雪上，背靠著石墩。她把破掉的披風解下來，一半蓋在你身上，一半蓋著她自己的膝蓋。她什麼也沒有說。\n\n你等她說一句話。你不知道自己想聽什麼。要是她說沒關係，你會生氣。要是她說下次小心，你會更難過。\n\n她沒有說。河水在冰底下流，咕嚕咕嚕的。塔上的窗子一直亮著，有個影子走過去，過了一下，又走回來。\n\n你的手抖了好久，後來停了。你沒有發現是什麼時候停的。",
+      "next": "a01"
+    },
+    "a01": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我也睡不著。我在那邊的雪裡找你的腳印，找到三百多個，每一個都一樣大。你下次半夜出來，可以走得特別一點嗎？",
+      "en": "I could not sleep either. I looked for your footprints, but there were three hundred, and they all looked the same!",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "小龍用肚子貼著你的背趴下來，石墩馬上不冰了。三個人擠在一起，沒有人講市集的事。你把黃色小帽子拿出來放在膝蓋上，摸那顆絨毛球，左邊轉一圈，右邊轉一圈。",
+      "en": "The dragon lies down behind you, and the stone gets warm. Nobody talks about the market. You take out the tiny yellow hat and turn its woolly ball around.",
+      "listen": "woolly",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "河邊有燈。這麼晚了，有人在水邊走。",
+      "en": "There is a light by the river. Someone is walking near the water, and it is so late.",
+      "listen": "river",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "那個人提著燈，走幾步就停下來，用一根帶鉤子的長竿往冰縫裡撈。他用右手拿竿子，燈掛在脖子上，左邊的袖子摺起來，用別針別得好好的。",
+      "en": "The man stops every few steps and puts a long hook into the river. His lamp hangs from his neck. His left sleeve is folded and pinned, because there is no hand in it.",
+      "listen": "hook",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你的心跳了一下。葛妲說過，十五年前的橋上，有個人的手斷了，沒有接好。你記得他的名字。你想站起來走開，腿卻不肯動。",
+      "en": "Your heart jumps. Gerda once told you about a man who broke his hand on this bridge fifteen years ago. You know his name. You want to run away, but your legs will not move.",
+      "listen": "jumps",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "還沒睡？今天水淺，掉下去的東西都卡在彎道那邊。蠟燭撈到十一根，帽子一頂，雞蛋就沒有辦法了。你是白天站在石頭上的那個孩子吧。",
+      "en": "Still awake? The water is low, so everything stops at the bend. I found eleven candles and one hat. You are the child from the stone, aren't you?",
+      "listen": "candles",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "他手上拿著灰兔毛的帽子，滴著水。你點點頭，等他罵你。他把帽子翻過來，把裡面的水倒掉，拍了兩下，掛在竿子上晾。",
+      "en": "He holds the grey rabbit hat, and water runs out of it. You nod and wait for him to shout at you. He only hangs the hat on his pole to dry.",
+      "listen": "rabbit",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "我叫奧斯卡，做木桶的。今天我本來要去市集，孫子把我的鞋藏起來，找到的時候已經散了。你的手給我看看。茉莉包的？她包得很好。還在，都還在。",
+      "en": "I am Oscar, and I make barrels. I missed the market today because my grandson hid my shoes. Show me your hand. Good, you still have all your fingers.",
+      "listen": "barrels",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "他數你的手指，數到五。你看著他摺起來的袖子，嘴巴比腦袋快，問他會不會恨伊蓮。話說出來你就後悔了。希爾薇輕輕按住你的肩膀。奧斯卡倒是真的想了一下。",
+      "en": "He counts your fingers up to five. You look at his empty sleeve and ask before you can stop yourself, \"Do you hate Elaine?\" Oscar really thinks about it.",
+      "listen": "hate",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "剛開始那兩年，我氣。我太太到現在還氣，她在那張紙上寫過一句。我後來就不太氣了。你知道那天我為什麼跑嗎？",
+      "en": "I was angry for the first two years. My wife still is. But I am not so angry now. Do you know why I ran that day?",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "你說，因為你怕大風。奧斯卡搖搖頭，在橋頭的木板上坐下來，把燈放在你們中間。",
+      "en": "\"Because you were afraid of the wind,\" you say. Oscar shakes his head. He sits down on the bridge and puts the lamp between you.",
+      "listen": "afraid",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "我根本沒有聽見什麼大風。我站在後面，正在跟人家殺價，賣一個醃菜桶。我前面的人在跑，我就跑了。跑到橋中間，我還抱著那個桶子。桶子卡在欄杆上，我不肯放，手就在桶子和欄杆的中間。",
+      "en": "I never heard anything about wind. I was at the back, selling a barrel. The people in front of me ran, so I ran. I would not let go of my barrel, and my hand was caught behind it.",
+      "listen": "barrel",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "那桶子呢？",
+      "en": "What happened to the barrel?",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "oscar",
+      "expr": "smile",
+      "text": "桶子一滴水也沒有漏。我做的嘛。",
+      "en": "The barrel was fine. It did not lose one drop. I made it, after all.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "他自己先笑起來，眼睛先笑，嘴巴才跟上。你不知道可不可以笑。小龍已經笑了，笑到一半又趕快忍住，忍得肚子一抽一抽的。",
+      "en": "He laughs first with his eyes and then with his mouth. You are not sure if you may laugh. The dragon tries to stop, and its belly shakes.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "躺在床上那半年，我一直想。她站在桌子上，第一句話是大風要來了。後來我想，要是她先說「大家先不要動」，我就會站住。我這個人很聽話的，叫我不要動，我就不動。",
+      "en": "I lay in bed for half a year and thought about it. If she had first said, \"Everyone, please stay where you are,\" I would have stood still.",
+      "listen": "still",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "可是我最氣的是我自己。她在上面抖成那樣，我離她不到二十步，沒有問她一句「什麼時候」。那一句要是有人大聲問，讓她好好回答，也許大家就會停下來聽。",
+      "en": "I am most angry with myself. I was twenty steps away, and I never asked her, \"When?\" If one person had asked loudly, maybe everyone would have stopped to listen.",
+      "listen": "myself",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "你低下頭。今天有人問了，問得很大聲，你答不出來，還把別人推出去擋。你把這一段也告訴了他，從「伊蓮不肯說」那一句開始，一個字也沒有漏。說完，你的鼻子酸酸的。",
+      "en": "You look down. Today somebody did ask you, and you had no answer, so you blamed Elaine. You tell Oscar all of it.",
+      "listen": "blamed",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "嗯。那你比她那時候多了一樣東西，你知道是哪一句壞的。她到現在都不知道，她以為是整件事都不該說。……天亮以後，到我店裡來。帶耳朵來就好，手先不要用。",
+      "en": "Then you have one thing she never had. You know which sentence was the bad one. She thinks she should not have spoken at all. Come to my shop in the morning.",
+      "listen": "sentence",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "木桶店裡有剛刨開的木頭香。奧斯卡叫你坐那個比較不會搖的矮桶子。他太太在切蘿蔔，看見你，點了點頭，刀子剁得比剛才大聲一點。三個孫子排成一排，由高到矮，盯著小龍看。",
+      "en": "The shop smells of new wood. Oscar's wife nods at you, but her knife gets louder. Three grandsons stand in a row, from tall to short, and stare at the dragon.",
+      "listen": "wood",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "大的叫大桶，中間那個叫中桶，最小的叫小桶，真正的名字他們自己會跟你說。他們今天是客人，坐在那邊聽。你把昨天站在石頭上說的話，照樣再說一次。",
+      "en": "We call them Big Tub, Middle Tub and Little Tub. Today they are your listeners. Now say it again, just like yesterday.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你說不要。奧斯卡沒有催，拿起鎚子，敲一下桶箍，轉一點點，再敲一下。敲到第十下，你自己開口了。你說得很小聲，說到「一個字也不剩」，小桶躲到桌子底下去了。",
+      "en": "You say no. Oscar does not push you. He hits the hoop, turns the barrel and hits it again. In the end you start by yourself. When you reach the white book, Little Tub hides under the table.",
+      "listen": "hides",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "oscar-wife",
+      "text": "好了，我聽夠了。十五年前也是這樣，嘩啦一聲全倒在別人頭上，倒完就走。奧斯卡，你教他可以，不要在吃飯的桌子旁邊教。",
+      "en": "That is enough. It was the same fifteen years ago. She poured it all over our heads and left. Teach him if you want, but not next to the dinner table.",
+      "listen": "poured",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "小桶，你出來。你跟客人說，你剛才為什麼躲起來？",
+      "en": "Little Tub, come out. Tell our guest why you were hiding.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "little-tub",
+      "text": "他說的東西好可怕，可是他沒有說要去哪裡。我就自己選桌子。",
+      "en": "It was scary, and he didn't say where to go. So I chose the table.",
+      "listen": "chose",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "屋子裡靜了一下。奧斯卡太太的刀停在半空中。你看著小桶，想起橋上那些人。他們也是自己選的，選了橋。",
+      "en": "The room is quiet. You look at the little boy and remember the people yesterday. They also had to choose for themselves, and they chose the bridge.",
+      "listen": "remember",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "做桶子要先箍底下那一圈，再裝水。沒有箍就倒水，流得到處都是，你不能怪水。來，我這裡有一塊桶板，字是我自己刻的。我不太會寫字，你念念看，看得懂嗎？",
+      "en": "First you put on the hoop, and then you pour in the water. If there is no hoop, don't blame the water. Here, read this board. I cut the letters myself.",
+      "listen": "hoop",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "奧斯卡的三行",
+      "text": "（刻在一塊橡木桶板上。字很大，每一筆都是用鑿子敲的，有幾個字刻反了，又重刻一次。）\n\n先說要做什麼。\n再說會發生什麼。\n不知道的，就說不知道。\n\n（背面密密麻麻的小字，是他請大孫子替他寫的。）\n\n這三行，我想了十五年，改過很多次。\n第一年，我只有一行：「不要說。」我太太說這樣最好。可是那年秋天，後山的坡要滑下來，隔壁的人看見裂縫，怕我們嚇到，沒有說。我們家的羊圈埋掉了。所以這一行不行。\n後來我改成：「慢慢說。」我請我太太試，她慢慢告訴我：「老伴，你先坐下，有一件事，你不要緊張……」她還沒有說到是什麼事，我已經嚇得半死。原來是湯燒焦了。這一行也不行。\n有一年冬天，大孫子從外面跑進來喊：「阿公，先不要出去！屋簷的冰柱要掉了！等它掉完再走！」我聽見第一句，腳就停住了。後面兩句，我是站著聽完的。\n我想，對了，就是這個次序。\n\n先說要做什麼，人的手腳有事做，才有空聽後面的。\n再說會發生什麼，他才知道為什麼要做。\n第三行最難，我最後才加上去。冰柱什麼時候會掉，大孫子不知道，他就說「等它掉完」。他沒有亂猜。要是他說「馬上就掉」，結果等到中午還沒有掉，下一次他再喊，我就不會停了。\n\n（最底下，另外一個人的筆跡，刻得很用力）\n我還是氣她。可是這塊板子刻得不錯。",
+      "glossary": [
+        {
+          "word": "鑿子",
+          "meaning": "用鎚子敲著用，可以在木頭上刻字、挖洞的工具"
+        },
+        {
+          "word": "筆跡",
+          "meaning": "每個人寫字的樣子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-oscar-bridge-p01-1",
+          "level": "retrieve",
+          "prompt": "奧斯卡為什麼不用「不要說」這一行？",
+          "choices": [
+            "因為他的太太覺得這一行寫得太短",
+            "因為大孫子把這一行刻反了好幾次",
+            "因為他聽見冰柱掉下來才停住了腳步",
+            "因為沒說坡會滑，羊圈就埋掉了"
+          ],
+          "answer": 3,
+          "explanation": "他寫著：「隔壁的人看見裂縫，怕我們嚇到，沒有說。我們家的羊圈埋掉了。所以這一行不行。」"
+        },
+        {
+          "id": "m6-oscar-bridge-p01-2",
+          "level": "infer",
+          "prompt": "奧斯卡的太太「慢慢說」，為什麼反而把他嚇得半死？",
+          "choices": [
+            "因為她說得太快，他沒有聽清楚",
+            "因為他等了又等，猜不出是什麼",
+            "因為湯燒焦，對他來說是大事情",
+            "因為她平常從來不肯跟他說話的"
+          ],
+          "answer": 1,
+          "explanation": "她說「先坐下」「不要緊張」，卻還沒有說出是什麼事。奧斯卡只能一邊等一邊猜，才會「嚇得半死」。"
+        },
+        {
+          "id": "m6-oscar-bridge-p01-3",
+          "level": "interpret",
+          "prompt": "大孫子喊的三句話，和桶板上的三行怎麼對起來？",
+          "choices": [
+            "先不要出去是會發生什麼，等它掉完是做什麼",
+            "冰柱要掉是不知道的事，先不要出去是發生什麼",
+            "先不要出去是做什麼，冰柱要掉是會發生什麼",
+            "三句話說的都是要做什麼，和三行沒有關係"
+          ],
+          "answer": 2,
+          "explanation": "「先不要出去」告訴阿公要做什麼，「屋簷的冰柱要掉了」說會發生什麼。冰柱什麼時候掉，他不知道，所以說「等它掉完再走」，沒有亂猜時間。"
+        },
+        {
+          "id": "m6-oscar-bridge-p01-4",
+          "level": "evaluate",
+          "prompt": "奧斯卡說第三行最難，也最後才加上去。哪一句最能說明這一行有用？",
+          "choices": [
+            "要是亂猜猜錯，下一次喊就沒有人停",
+            "我不太會寫字，所以請大孫子替我寫",
+            "人的手腳有事做，才有空聽後面的話",
+            "我請我太太試，她叫我先坐好不要緊張"
+          ],
+          "answer": 0,
+          "explanation": "奧斯卡說，要是大孫子說「馬上就掉」，結果沒有掉，「下一次他再喊，我就不會停了」。老實說不知道，下一次說的話才有人聽。"
+        }
+      ],
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "你把桶板還給他。最底下那行字，刻得特別深。奧斯卡太太背對著你們切菜，切得很快，耳朵有一點紅。",
+      "en": "You give the board back. The last line is cut very deep. Oscar's wife keeps cutting vegetables with her back to you, and her ears are a little red.",
+      "listen": "vegetables",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "來，把你昨天那些話拆開，拆成一句一句。該扔的先扔掉。「伊蓮不肯說」那一句，不是你的，扔掉。剩下的，再加上你昨天忘記說的。",
+      "en": "Now take your speech apart, one sentence at a time. Throw away the bad ones. The one about Elaine is not yours to use. Then add the things you forgot.",
+      "listen": "apart",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "你們一共湊出六句。中桶把每一句寫在一片木屑上，攤在地板上。小桶負責踩住，不讓它們飛走，一片用腳踩，一片用屁股坐。",
+      "en": "You end up with six sentences. Middle Tub writes each one on a thin piece of wood. Little Tub keeps them from flying away. He sits on one of them.",
+      "listen": "thin",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "六句話攤在地板上。照奧斯卡的次序，哪一句先說，哪一句後說？",
+      "items": [
+        "大家先不要動，坐著聽我說完，今天不用跑",
+        "回去以後，看看家裡誰走不快，先想好誰來扶他",
+        "每一家認好一條上山的路，要過橋的先排隊",
+        "以後有一天會颳大風，要颳九天，那幾天不能煮飯",
+        "是哪一天，我還不知道",
+        "知道的時候，我會一家一家來告訴大家"
+      ],
+      "hint": "先說要做什麼，再說會發生什麼，不知道的放後面",
+      "explanation": "前三句是要做的事：先不要動，再想好誰來扶，再認路。第四句才說會發生什麼。最後說不知道哪一天，也說好知道了要怎麼辦。橋上擠成一團，就是因為昨天把順序倒過來了。",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "你站起來，面對三個孫子和奧斯卡太太，把六句話從頭說一遍。你說得有一點結巴，第三句還忘了一次。說完，沒有人哭，也沒有人躲。",
+      "en": "You stand up and say all six sentences to the family. You forget the third one once. When you finish, nobody is crying, and nobody is hiding.",
+      "listen": "family",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "小桶爬起來，走到門邊，坐在地上穿鞋子。左腳穿進右邊那隻，他想了想，換過來，自己把鞋帶打了一個大結。",
+      "en": "Little Tub gets up and walks to the door. He sits down and puts on his shoes, first on the wrong feet and then on the right ones.",
+      "listen": "shoes",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "oscar-wife",
+      "text": "你要去哪裡？",
+      "en": "Where are you going?",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "little-tub",
+      "text": "去看哪一條是上山的路啊。他說要先認好。阿嬤妳走不快，我來扶妳。",
+      "en": "I'm going to find the road up the mountain. He said we should learn it first. You can't walk fast, Grandma, so I will help you.",
+      "listen": "learn",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "oscar",
+      "expr": "smile",
+      "text": "他去穿鞋了。你看，那就是說對了。",
+      "en": "He is putting on his shoes. You see? That means you said it right.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "奧斯卡太太看著小孫子的背影，把刀子放下，用圍裙擦了好幾次手。她從牆上拿下自己的披肩，跟著走出去。走過你旁邊的時候，她把一塊切好的蘿蔔塞進你嘴裡。",
+      "en": "Oscar's wife watches the boy go. She puts down her knife and takes her shawl. As she walks past, she pushes a piece of radish into your mouth.",
+      "listen": "shawl",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "奧斯卡去架子上拿工具，上面露出一角綠色。你踮起腳尖一看，是一頂很舊的綠帽子，插著半根公雞毛。你的蘿蔔差一點掉出來。",
+      "en": "Oscar reaches up to his shelf, and you see something green. It is a very old green hat with half a rooster feather. The radish almost falls out of your mouth.",
+      "listen": "feather",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "那個啊。那年他們抬我回來，我躺在板車上，看見它卡在河邊的樹枝上，就叫他們撿起來。我想總會有人來找。十五年了，還沒有人來問。",
+      "en": "Oh, that. They carried me home on a cart that day, and I saw it in a tree by the river. I thought someone would come for it. Nobody has asked in fifteen years.",
+      "listen": "carried",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "雷痕崖有個牧羊人叫魯本。十五年前，他在這座橋上推了一個戴綠帽子的人，看著帽子掉進河裡，連人家後來怎麼樣了都不敢問。你把這件事告訴奧斯卡。他把帽子拿下來，吹掉灰塵，放在你手上。",
+      "en": "You tell Oscar about Ruben, a shepherd at Thunder Cliff. He pushed a man with a green hat on that bridge, and he never dared to ask what happened to him. Oscar blows off the dust and gives you the hat.",
+      "listen": "dared",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "line",
+      "speaker": "oscar-wife",
+      "text": "你從塔上下來的。我問你，塔裡是不是有很多桶子？",
+      "en": "You came from the tower. Tell me, are there a lot of barrels in there?",
+      "listen": "tower",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "奧斯卡太太牽著小桶回來了，鞋子上都是雪。你想起來，塔底下的樓梯旁邊，真的疊著十幾個木桶，每一個都是空的。洛克說過，老師每年冬天都要訂一個，從來不說要拿來裝什麼。",
+      "en": "She is back, with snow on her shoes. You remember more than ten empty barrels under the tower stairs. Locke said his teacher orders a new one every winter.",
+      "listen": "empty",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "line",
+      "speaker": "oscar-wife",
+      "text": "十五個了。第一年我氣不過，叫他跟她收三倍的錢，她照付，一個字也沒有問。我要她買桶子做什麼？我要她自己下來一次，坐在那張矮桶上，讓我好好罵兩句。",
+      "en": "Fifteen barrels. The first year I asked for three times the price, and she paid without a word. I don't want her money. I want her to sit on that low barrel and let me shout at her.",
+      "listen": "price",
+      "next": "c24"
+    },
+    "c24": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "她不會聊天。桶子是她唯一想得出來的話。我每年都收到了，也每年都做得很緊。",
+      "en": "She is not good at talking. The barrels are the only words she can think of. I hear them every year, and I make every one of them well.",
+      "next": "c25"
+    },
+    "c25": {
+      "type": "line",
+      "speaker": "oscar-wife",
+      "text": "那你怎麼不早說那是話！我以為她是嫌我們窮。……十五年，她就不會在桶子裡放一張紙條嗎？",
+      "en": "Why didn't you say so before? I thought she felt sorry for us because we were poor. Couldn't she put a note in one of them?",
+      "listen": "poor",
+      "next": "c26"
+    },
+    "c26": {
+      "type": "narration",
+      "text": "你把這幾句話也記在心裡。回塔上的時候，你想，要是有人請伊蓮下來坐矮桶子，她大概會站著喝完一碗湯，說外面有風，然後又回去了。",
+      "en": "You keep these words too. If someone asks Elaine to sit on the low barrel, she will probably stand and drink her soup, talk about the wind and go home again.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "choice",
+      "prompt": "布告板上寫著三個村子的人家，一共三十九戶。奧斯卡說，今天不站石頭，一家一家敲門。先去哪一家？",
+      "options": [
+        {
+          "text": "毛線披肩太太家。她昨天罵得最兇",
+          "next": "d02a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "star-knock-hard"
+            }
+          ]
+        },
+        {
+          "text": "約恩家。他昨天還借你凳子踩",
+          "next": "d02b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "star-knock-yorn"
+            }
+          ]
+        }
+      ]
+    },
+    "d02a": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "你還敢來？我婆婆的膝蓋都瘀青了。……你說什麼，先看家裡誰走不快？我家就是她走不快。你進來，你自己跟她說，她連我的話都不聽。",
+      "en": "You dare to come here? My mother-in-law's knees are blue! What did you say, think about who walks slowly? Well, she does. Come in and tell her yourself.",
+      "listen": "slowly",
+      "next": "d02c"
+    },
+    "d02c": {
+      "type": "narration",
+      "text": "老奶奶躺在被子裡聽你說完六句，叫你把第二句再說一次。然後她對媳婦說：「我的床要靠門邊。」披肩太太看看她，又看看你，嘆了一口氣，叫希爾薇過來幫忙抬床。",
+      "en": "The old lady listens to all six sentences and wants to hear the second one again. Then she says, \"Move my bed next to the door.\" Sylvie helps to carry it.",
+      "listen": "listens",
+      "next": "d03"
+    },
+    "d02b": {
+      "type": "line",
+      "speaker": "yorn",
+      "text": "進來進來，我正在搬桌子。你說的那個，我都聽見了，我昨天站在第三排。昨天我沒有跑，因為我的膝蓋跑不動。今天你說得比較好，我聽得懂要做什麼。",
+      "en": "Come in, I am moving my table. I heard you yesterday from the third row. I did not run, because my knees can't. You say it better today, and now I know what to do.",
+      "listen": "knees",
+      "next": "d02d"
+    },
+    "d02d": {
+      "type": "narration",
+      "text": "你問他為什麼要搬。他說，十七年前的冬天，暴風那一夜水淹進屋裡，從此每年冬天都搬。偏偏隔年的大水是秋天來的，桌子還在樓下，就漂走了，那是他媽媽的桌子。小龍用頭頂著桌腳，一口氣頂上去。",
+      "en": "You ask why. Water came in on a stormy winter night seventeen years ago, so he moves it every winter. But the next flood came in autumn, and it took his mother's old table away.",
+      "listen": "autumn",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "yorn",
+      "text": "我搬了十七年，就等一年白搬。白搬最好，表示什麼事也沒有。來，哪一位要幫我扛椅子？",
+      "en": "I have moved it for seventeen years, and I hope it is for nothing every time. That is the best kind of year. Now, who will carry the chairs?",
+      "next": "d03a"
+    },
+    "d03a": {
+      "type": "narration",
+      "text": "隔壁的媽媽抱著孩子聽完，問你：「那我今天晚上要怎麼睡？」你把第五句再說一次，是哪一天，我還不知道。她說：「我知道你不知道。我問的是今天晚上。」",
+      "en": "Next door, a mother listens with her child in her arms. \"Then how do I sleep tonight?\" she asks. You say again that you do not know the day. \"I know,\" she says. \"I mean tonight.\"",
+      "listen": "tonight",
+      "next": "d03b"
+    },
+    "d03b": {
+      "type": "narration",
+      "text": "六句話裡面，沒有一句可以回答她。你站在門口，忽然想起塔上那個人說過，早一天說，就多怕一天。去年你聽了很不服氣，現在有一個人抱著孩子，就站在你面前怕。",
+      "en": "None of your six sentences can help her. You remember what Elaine once said. \"Tell them a day earlier, and they are afraid for one more day.\"",
+      "listen": "earlier",
+      "next": "d03c"
+    },
+    "d03c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "孩子的鞋子，現在放在哪裡？……床底下。那今天晚上就先做一件事，把鞋子拿到床邊來。別的事，明天再想。",
+      "en": "Where are the child's shoes? Under the bed? Then do just one thing tonight. Put them next to the bed. Think about the rest tomorrow.",
+      "listen": "shoes",
+      "next": "d03d"
+    },
+    "d03d": {
+      "type": "narration",
+      "text": "那位媽媽把鞋子擺好，一雙大的，一雙小的，鞋頭都朝著門。她說她還是會怕。你說，我也會。她看了你一會兒，把門開大一點，叫你們進去喝一口熱水再走。",
+      "en": "She puts out two pairs of shoes, one big and one small. \"I am still afraid,\" she says. \"Me too,\" you say. Then she opens the door wider and gives you hot water.",
+      "listen": "wider",
+      "next": "d03e"
+    },
+    "d03e": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我們有六句話，現在變成六句半了。那半句是「我也會怕」。",
+      "en": "We had six sentences. Now we have six and a half. The half is \"me too.\"",
+      "listen": "half",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "三十九扇門",
+      "text": "從除夕前三天走到新年過後，你一共敲了三十九扇門。\n\n每一家你都先說同一句話：「那天橋上的事，是我沒有說好，害你們受驚了。」說這句話，比後面六句都難。有人說算了，有人說你知道就好，有個爸爸聽完，把門關上，過了一下又打開，問你要不要喝熱的。\n\n洛克陪你走北邊的兩個村子，席恩陪你走南邊那一個。洛克負責在布告板上做記號，去過一家，就畫一個圈。他每次想幫你說，你就看他一眼，他就把嘴巴閉起來，用圍巾摀住。\n\n戴皮帽的那個人家裡有六個孩子，你說到「誰走不快」，六個孩子同時指著爸爸。他們家當場比了一次賽，從爐子跑到門口，爸爸真的是最後一名。\n\n有一家的阿姨聽完，把你說的六句話學給隔壁聽。你站在旁邊，聽見她先說「不要動」，再說「認路」，次序一句也沒有錯，只是把九天說成十天。你不好意思打斷她，等她說完，才小聲地補上一個「九」。\n\n也有人聽了不高興。村尾有個磨刀的老人叫布洛，一個人住。你敲門，裡面的磨刀聲停了，過一下又響起來。你站在門外把六句話說完，磨刀聲從頭到尾沒有停。你不知道他聽見沒有。洛克在布告板上那一格，畫了一個沒有接起來的圈。\n\n賣蠟燭的老先生住在南村最邊邊的小屋。你把撈起來的十一根蠟燭還給他，又把晾乾的灰兔毛帽子拿出來。帽子縮水了，變得好小，他戴上去，只蓋得住頭頂。大家看著他，都不敢笑。\n\n「沒關係，」他說，「我跟帽子沒有緣分。上一頂也是掉在那座橋底下的。」\n\n你愣了一下，問他，上一頂是什麼顏色。\n\n「綠的。插著公雞毛。」他說。\n\n你把奧斯卡給你的帽子從背袋裡拿出來。老先生看了好一會兒。他伸手去摸那半根雞毛，摸到斷掉的地方，又摸回來。那天在橋上，有人從後面推了他一把，他跌在欄杆邊，磨破了臉，自己爬起來走回家。他說，他一直記得推他的那個人，臉白得像紙，嘴角沾著糖餅的屑，看起來比他還害怕。\n\n「那個人叫魯本。」你說，「他託人到處找你，快一年了。他買了一頂新的帽子要賠你，也是綠的。」\n\n老先生沒有說話。他把灰帽子拿下來，把舊的綠帽子戴上去，剛剛好。\n\n「你叫他自己拿來。」最後他說，「我要看看他現在臉還白不白。」走到門口，他又叫住你：「那天你抓住我，謝謝。我說過要想一想，現在想好了。」\n\n第三十九扇門，是一對年輕夫妻的家。窗臺上擺著四個湯碗。你敲了門，裡面的燈馬上熄了。你說完前面那一句，等了一下，沒有人來開。你隔著門把六句話說完，說得很慢，雪一直落在你的帽子上。\n\n轉身要走的時候，你看見窗臺上除了碗，還有一團黃色的毛線，插著兩根棒針。你把手伸進口袋，摸到那顆絨毛球。\n\n難怪每個帶孩子的人都說不是。這頂帽子的主人，還沒有出生。\n\n你把小帽子掛在門把上，拍掉上面的雪。走出十幾步，你聽見後面的門開了一條縫，又關上。你沒有回頭。",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "一月三日傍晚，布告板上畫了三十七個圓圈，還有兩個沒有接起來的。你站在前面數了兩次。沒有人跑，也沒有人哭。路上的人看見你，有的會點點頭。",
+      "en": "On the evening of January third, there are thirty-seven circles on the board, and two that are not closed. Nobody ran, and nobody cried. Some people nod to you now.",
+      "listen": "circles",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "三十九家走了七天。老師那次敲門，一個晚上就敲完了整個山腳。她說那時候水已經到橋下了，她只說四個字：「上山，現在。」沒有一個人問她為什麼。",
+      "en": "It took you seven days. My teacher once knocked on every door in one night. The flood was already at the bridge, and she only said, \"Go up, now.\" Nobody asked her why.",
+      "listen": "flood",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "你想了一下，那四個字，就是奧斯卡的第一行。她本來是會的。第二年春天，她站到桌子上，換成一件看不見、也摸不到的事，她就把第一行忘掉了。跟你一樣。",
+      "en": "You think about it. \"Go up, now\" is Oscar's first line. She knew it once. Then she had to tell people about something they could not see, and she forgot, just like you.",
+      "listen": "forgot",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你的手還痛嗎？我看你今天敲門，都是用沒有包的那一隻。左邊的水泡消了一點。明天，我們上樓去給茉莉以外的人看一看。",
+      "en": "Does your hand still hurt? You only used the good one to knock today. Tomorrow, let's go upstairs. Someone there keeps asking about it.",
+      "listen": "upstairs",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "你抬起頭看塔上的窗。燈亮著。你忽然很想知道，十五年前那天晚上，有沒有人帶她去坐在矮桶子上，從第一句開始，再教她說一次。",
+      "en": "You look up at the lighted window. You wonder if anyone ever asked her to sit down on a small barrel and try again from the first sentence.",
+      "listen": "wonder",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "three-lines",
+      "title": "奧斯卡教我三行話",
+      "entry": "奧斯卡十五年前在同一座橋上斷了左手。他說，要是先聽見「大家先不要動」，他就會站住。他的三行是：先說要做什麼，再說會發生什麼，不知道的就說不知道。我照這個次序，一家一家敲了三十九扇門。三十七家開了門，兩家沒有。綠帽子找到了主人，黃色的小帽子掛在門把上。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        },
+        {
+          "kind": "item",
+          "id": "grove-honey"
+        }
+      ]
+    }
+  }
+}

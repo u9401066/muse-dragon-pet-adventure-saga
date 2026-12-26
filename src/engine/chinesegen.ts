@@ -4,6 +4,9 @@
  */
 import { maker } from './gen.ts';
 import { GRADE3 } from './chinesegen-g3.ts';
+import { GRADE4 } from './chinesegen-g4.ts';
 import { GRADE5 } from './chinesegen-g5.ts';
+import { GRADE6 } from './chinesegen-g6.ts';
+import { GRADE7 } from './chinesegen-g7.ts';
 
-export const { skills: chineseSkills, question: chineseQuestion, byId: chineseById, batch: chineseBatch } = maker('chinese', { 3: GRADE3, 5: GRADE5 }, 'chinesegen');
+export const { skills: chineseSkills, question: chineseQuestion, byId: chineseById, batch: chineseBatch } = maker('chinese', { 3: GRADE3, 4: GRADE4, 5: GRADE5, 6: GRADE6, 7: GRADE7 }, 'chinesegen');

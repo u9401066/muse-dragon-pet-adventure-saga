@@ -209,3 +209,11 @@ export function tally(rows: readonly { name: string; n: number }[]): string {
   return svg(rh * rows.length + 8, rows.map(({ name, n }, i) => label(10, 4 + rh * i + rh / 2 + 6, name, { anchor: 'start', bold: true }) + (i ? line(4, 4 + rh * i, 336, 4 + rh * i, 0.8) : '')
     + Array.from({ length: n }, (_, k) => { const [a, b, c, d] = strokes[k % 5]!, x = 92 + Math.floor(k / 5) * 32, y = 4 + rh * i + rh / 2 - 10; return line(x + a, y + b, x + c, y + d, 2.4, ' class="vote"'); }).join('')).join('') + box(4, 4, 332, rh * rows.length));
 }
+
+/** 圓形圖：從正上方開始順時針排；text 是圖例上寫的百分率 */
+export function pie(list: readonly { name: string; pct: number; text?: string }[]): string {
+  const fills = Object.keys(PATTERNS) as Pattern[], cx = 96, cy = 93, r = 82, at = (p: number): string => { const a = (p / 50) * Math.PI - Math.PI / 2; return `${f1(cx + r * Math.cos(a))} ${f1(cy + r * Math.sin(a))}`; };
+  let from = 0;
+  return svg(186, list.map(({ pct }, i) => { const to = from + pct, d = `M${cx} ${cy}L${at(from)}A${r} ${r} 0 ${pct > 50 ? 1 : 0} 1 ${at(to)}Z`; from = to; return `<path d="${d}" fill="${fillOf(fills[i]!)}" stroke="${INK}" stroke-width="2"/>`; }).join('')
+    + list.map(({ name, pct, text }, i) => { const y = 93 + (i - (list.length - 1) / 2) * 34; return `<rect x="196" y="${f1(y - 12)}" width="26" height="24" fill="${fillOf(fills[i]!)}" stroke="${INK}" stroke-width="1.500"/>` + label(230, y + 6, `${name} ${text ?? `${pct}%`}`, { anchor: 'start' }); }).join(''), defs(fills.slice(0, list.length)));
+}

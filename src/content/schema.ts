@@ -159,7 +159,7 @@ const storyNodeSchema = z.discriminatedUnion('type', [
   }),
   /** 劇情戰：foe 對應 src/content/foes.json；落敗可重來，勝利才往下走 */
   /** tune：只有這一場改變的條件。年級、體力比例，以及要喊的真名（一個名字分幾次念時，每一場念一段） */
-  z.object({ type: z.literal('battle'), foe: z.string().min(1), tune: z.object({ level: gradeSchema.optional(), share: z.number().min(0.1).max(1).optional(), verse: z.string().regex(/^(\p{Script=Han}{8}){1,2}$/u, '真名要八個字，或兩排十六個字').optional() }).strict().optional(), next: z.string().min(1) }),
+  z.object({ type: z.literal('battle'), foe: z.string().min(1), tune: z.object({ level: gradeSchema.optional(), share: z.number().min(0.1).max(1).optional(), verse: z.string().regex(/^(\p{Script=Han}{8}){1,2}$/u, '真名要八個字，或兩排十六個字').optional(), /** 這一場贏了也還沒念完：結算時改寫這一句，也不算復名 */ part: z.string().min(8).max(60).optional() }).strict().optional(), next: z.string().min(1) }),
   z.object({
     type: z.literal('choice'),
     prompt: z.string().min(1),
@@ -856,7 +856,8 @@ export const clueFileSchema = z.object({ threads: z.array(z.object({
   title: z.string().min(2).max(14),
   /** 孩子現在想知道的事 */
   ask: z.string().min(6).max(44),
-  pieces: z.array(clueSchema).min(2),
+  /** 一條至少兩塊。四年級各章分開上架，先放一塊的還沒湊齊，全部併好以後改回 min(2) */
+  pieces: z.array(clueSchema).min(1),
   /** 解開了：走完這一篇就有答案。還沒有寫到的不填 */
   answer: clueSchema.optional(),
 }).strict()).min(1) }).strict();

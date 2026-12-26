@@ -9,6 +9,7 @@ import { RoadEncounter } from '../../assets/battle/encounters/RoadEncounter.tsx'
 import { REGALIA } from '../../assets/battle/worn/regalia.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { Question, Zone, ZoneObject } from '../content/schema.ts';
+import { absent } from '../engine/company.ts';
 import { isTooHard } from '../engine/foe.ts';
 import { nextStage, levelOf } from '../engine/growth.ts';
 import { beenAway } from '../engine/chart.ts';
@@ -71,7 +72,7 @@ import { World } from './world/index.ts';
 import { WAYSIDE } from './art-list.ts';
 import { landArt, type Mark } from './world/country.ts';
 import type { Art } from './world/land.ts';
-import { boots, hold, on, type Near, type PlaceMark, type SpotMark, type Travel } from './world/link.ts';
+import { attire, boots, hold, on, type Near, type PlaceMark, type SpotMark, type Travel } from './world/link.ts';
 import { bodyOf, settle } from './world/props.ts';
 import { artOf } from '../engine/trace.ts';
 
@@ -324,7 +325,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const lines = o?.kind === 'talk' ? [...words(o.o), ...(o.o.left ?? []).flatMap((t) => t.talk ?? []), ...(echo ? [echo.text] : [])] : [];
   const foe = o?.kind === 'ask' ? foeById(o.o.foe!) : null;
   /** 底部列要提醒的事 */
-  const heed = save && { sylvie: canLearn(save, 'sylvie'), dragon: canLearn(save, 'dragon'), hungry: save.dragon.needs.hunger < 30, grow: !!nextStage(save)?.ready };
+  const heed = save && { sylvie: !absent('sylvie', save.progress) && canLearn(save, 'sylvie'), dragon: canLearn(save, 'dragon'), hungry: save.dragon.needs.hunger < 30, grow: !!nextStage(save)?.ready };
   const scene = { alone: !save || aloneIn(save), early: where === 'zone' && early(zone), town: where === 'zone' };
   const learn = !!heed && (heed.sylvie || (!scene.alone && heed.dragon)), care = !!heed && !scene.alone && !scene.early && (heed.hungry || heed.grow), missed = save ? missedIn(save.progress.wrongBook).length : 0;
   /** 打開面板的一頁。面板開著時也用它換頁 */
@@ -346,7 +347,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const perks = save && perksIn(save);
   /** 希爾薇在路上穿的行裝，跟戰鬥裡同一套 */
   const suit = save ? suitOf(wornItems(save.equipment)) : 'sylvie';
+  const away = !!save && absent('sylvie', save.progress);
   useEffect(() => { void world?.dress(suit); }, [world, suit]);
+  attire.away = away;
   boots.pace = perks?.pace ?? 0; boots.sight = perks?.sight ?? 0;
   /** 大地圖上的下一步 */
   const route = aims ? wayTo(aims, way?.dir) : undefined;
@@ -433,7 +436,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {o?.kind === 'ask' && foe && (
         <section className="sheet low">
           <h2>{foe.name}</h2><Challenge foe={foe} hard={isTooHard(foe.level, grade)} /><p>{foe.intro}</p>
-          {isTooHard(foe.level, grade) && <p className="note">這裡的題目比較深。希爾薇和龍會迎戰，你可以在後方幫忙念字。</p>}
+          {isTooHard(foe.level, grade) && <p className="note">這裡的題目比較深。{away ? '龍會迎戰，你在旁邊幫忙念字。' : '希爾薇和龍會迎戰，你可以在後方幫忙念字。'}</p>}
           <div className="row"><button type="button" className="quiet" onClick={() => setOverlay(null)}>先繞開</button>
             <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{isTooHard(foe.level, grade) ? '還是想試試看' : '替牠喚名'}</button></div>
         </section>
@@ -441,13 +444,13 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {o?.kind === 'battle' && world && save && <BattlePanel
         command={{ auto: save.settings.autoSkills, change: on => act({ type: 'autoSkills', on }) }}
         dress={{ save, act }} growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={o.fight.curse === REGALIA} foe={rival(o.fight, save)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
-        team={teamFor(save, o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} story={save.progress.story} voice={save.settings.voice} friend={!rite(o.fight) && save.progress.restored.includes(o.fight.foe)}
+        team={teamFor(save, o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} story={save.progress.story} voice={save.settings.voice} part={o.fight.tune?.part} friend={!rite(o.fight) && !o.fight.tune && save.progress.restored.includes(o.fight.foe)}
         onAnswer={(q: Question, choice, text) => act(text === undefined ? { type: 'answer', id: q.id, choice } : { type: 'hand', id: q.id, text, duel: true }).gains}
         onWin={() => { const gains = battle.win(o.fight); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next, undefined, o.fight.turns); return gains; }}
         start={o.start} onEnd={(won, back, missed) => battle.finish(o.fight, o.start, won, back, missed)}
         tools={{ hint: battle.left('hint'), heal: battle.left('heal') }}
         onUse={(use) => { const used = battle.spend(use); if (used && use === 'heal') sound.play('feed'); return used; }} />}
-      {o?.kind === 'camp' && save && <Campfire missed={o.missed} times={save.progress.losses[against(o.fight)]?.times ?? 0} hunger={save.dragon.needs.hunger} time={save.settings.time}
+      {o?.kind === 'camp' && save && <Campfire solo={away} missed={o.missed} times={save.progress.losses[against(o.fight)]?.times ?? 0} hunger={save.dragon.needs.hunger} time={save.settings.time}
         ally={foes.find((f) => f.id !== o.fight.foe && save.progress.restored.includes(f.id))?.friend}
         onAnswer={(q, choice) => cheer(act({ type: 'answer', id: q.id, choice }).gains)} onEmber={() => act({ type: 'ember' })}
         onAlly={battle.call} onSlower={() => act({ type: 'time', mode: save.settings.time === 'standard' ? 'relaxed' : 'off' })} onFeed={() => turn('nest')}

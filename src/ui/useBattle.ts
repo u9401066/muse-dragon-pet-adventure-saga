@@ -4,6 +4,7 @@ import { REGALIA, regaliaState } from '../../assets/battle/worn/regalia.ts';
 import type { RoadWatch } from '../../assets/battle/encounters/road.ts';
 import type { Question, Zone } from '../content/schema.ts';
 import { attuned, breathOf, BREATHS, forceOf, vigor, type Breath } from '../engine/breath.ts';
+import { absent } from '../engine/company.ts';
 import { visited } from '../engine/chart.ts';
 import type { Start, Team } from '../engine/duel.ts';
 import { forged, perksOf } from '../engine/gear.ts';
@@ -20,7 +21,7 @@ import { bankOf, needPacks } from './packs.ts';
 import type { World } from './world/index.ts';
 
 export const perksIn = (save: SaveData) => perksOf(save.equipment, (id) => forged(itemById(id), save.progress.tempered), save.progress.lifted, content.sets, save.sylvie);
-export const teamFor = (save: SaveData, id: string): Team => ({ perks: perksIn(save), arts: [...skillsOf(save, 'sylvie'), ...skillsOf(save, 'dragon')].map((s) => s.id), equipment: save.equipment, stage: save.dragon.stage, hunger: save.dragon.needs.hunger, sylvieLevel: save.sylvie.level, level: levelOf(save.dragon.xp), mastery: forceOf(save, breathOf(foeById(id).kind)), force: Object.fromEntries(BREATHS.map((b) => [b, forceOf(save, b)])), attuned: attuned(save) });
+export const teamFor = (save: SaveData, id: string): Team => ({ perks: perksIn(save), arts: [...skillsOf(save, 'sylvie'), ...skillsOf(save, 'dragon')].map((s) => s.id), equipment: save.equipment, stage: save.dragon.stage, hunger: save.dragon.needs.hunger, sylvieLevel: save.sylvie.level, solo: absent('sylvie', save.progress), level: levelOf(save.dragon.xp), mastery: forceOf(save, breathOf(foeById(id).kind)), force: Object.fromEntries(BREATHS.map((b) => [b, forceOf(save, b)])), attuned: attuned(save) });
 
 type Trip = {
   world: World | null; stage: RefObject<HTMLDivElement | null>; book: RefObject<Book | null>; zone: Zone;
@@ -49,7 +50,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
     const anvil = z.objects.find((e) => e.forge);
     goZone(z, anvil ? [(anvil.at[0] + 0.5) * TILE, (anvil.at[1] + 1.5) * TILE] : null);
     flush();
-    tell(`希爾薇收劍，帶著龍和你回到${z.name}。先休息一下，東西一樣都沒少`);
+    tell(`${book.current && absent('sylvie', book.current.save.progress) ? '你和龍慢慢走' : '希爾薇收劍，帶著龍和你'}回到${z.name}。先休息一下，東西一樣都沒少`);
   };
   /** 在路上落敗：回到最近一個去過的城鎮 */
   const retreat = () => {
@@ -66,7 +67,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
     flush(); clearTools();
     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
     const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !rite(f) && restored.includes(f.foe) ? null : helper.current };
-    ready(() => needPacks([bankOf(foe.level), ...(rite(f) ? [bankOf(3), bankOf(5)] : [])]), () => void world!.battle({ foe, scene: f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), stage: dragon.stage, look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
+    ready(() => needPacks([bankOf(foe.level), ...(rite(f) ? [bankOf(3), bankOf(5)] : [])]), () => void world!.battle({ foe, scene: f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), solo: absent('sylvie', book.current!.save.progress), stage: dragon.stage, look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
       .then(started => { if (started) show({ kind: 'battle', fight: f, start }); }));
   };
   /** 走進心石試煉的下一層 */
@@ -81,7 +82,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
   const win = (f: Fight) => {
     for (const item of reservations.current) act({ type: 'use', item });
     clearTools();
-    return act(f.heart ? { type: 'layer', breath: f.heart.breath } : f.curse ? { type: 'lift', item: f.curse } : { type: 'win', foe: f.foe }).gains;
+    return act(f.heart ? { type: 'layer', breath: f.heart.breath } : f.curse ? { type: 'lift', item: f.curse } : { type: 'win', foe: f.foe, ...(f.tune?.part && { road: true }) }).gains;
   };
   const finish = (f: Fight, start: Start, won: boolean, back: number, missed: Question[]) => {
     world!.endBattle(); helper.current = null;

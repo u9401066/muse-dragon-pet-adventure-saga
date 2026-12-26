@@ -115,7 +115,7 @@
       {"id": "hemm-desk", "kind": "clue", "sprite": "desk", "name": "記水位的桌子", "at": [4, 3], "talk": ["一本又一本的水位簿，字歪歪的，可是一天也沒有漏掉。"], "later": ["新的一頁最上面，赫姆寫了「第八口」，後面空著。"]}
     ]},
     {"id": "mine-room", "name": "三號坑口裡面", "rows": ["WWWWWWWWWWWWW", "WWWWWWWWWWWWW", "W___________W", "W___________W", "W___________W", "W___________W", "W___________W", "W___________W", "W___________W", "WWWWWWDWWWWWW"], "spawn": [6, 8], "door": [6, 9], "objects": [
-      {"id": "old-beam", "kind": "clue", "sprite": "fence", "name": "撐著坑頂的老木梁", "at": [5, 3], "size": [2, 1], "talk": ["一根很粗很粗的老木梁，表面都磨得發亮。托本說它比他爺爺還早來上班。", "把手放上去，好像聽得見它在用力。"]},
+      {"id": "old-beam", "kind": "clue", "sprite": "fence", "name": "撐著坑頂的老梁", "at": [5, 3], "size": [2, 1], "talk": ["一根很粗很粗的石頭老梁，表面都磨得發亮。托本說它比他爺爺還早來上班。", "把手放上去，好像聽得見它在用力。"]},
       {"id": "mine-lamp", "kind": "clue", "sprite": "lamp-lit", "name": "坑口的燈", "at": [2, 2], "talk": ["燈一直亮著。有人在裡面的時候，誰也不可以把它吹熄。"]},
       {"id": "mine-rope", "kind": "clue", "sprite": "ladder", "name": "往下的木梯", "at": [10, 2], "talk": ["木梯通往底下的坑道，前面拉著一條繩子。小孩只能走到這裡。"]},
       {"id": "mine-crate", "kind": "clue", "sprite": "crate", "name": "裝石頭的箱子", "at": [10, 6], "talk": ["裡面是今天挖出來的鐵礦，每一塊都用粉筆寫了號碼。小龍的那一塊寫著「龍」。"]}

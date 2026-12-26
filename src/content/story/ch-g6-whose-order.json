@@ -5,7 +5,7 @@
     "數 N-6-7",
     "國 Ca-III-2"
   ],
-  "status": "draft",
+  "status": "published",
   "gradeBand": [
     6,
     7
@@ -14,46 +14,847 @@
     "type": "always"
   },
   "cast": {
+    "road-keeper": "守路的人",
+    "order-rider": "送命令的騎士",
+    "carlo": "卡洛",
     "rhodes": "羅德",
-    "hagen": "哈根"
+    "hagen": "哈根",
+    "last-footprint": "沒有人的腳印"
   },
   "startNode": "t01",
   "nodes": {
     "t01": {
+      "type": "tale",
+      "title": "我準備了十一句話",
+      "text": "哈維船長把你們放在東岸的一個小碼頭，指了指路，就回去了。接下來的路要自己走。\n\n在船上的時候，你把要問羅德的話寫在手札最後一頁，一共十一句。為什麼撤哨？為什麼封路？為什麼把希爾薇回家的路也封掉？第四句寫得最長：你明明就是元帥，為什麼坐在河邊補靴子，也不告訴我們？你念給小龍聽，小龍說這一句要用吼的。\n\n你想，前面幾座塔的塔主，每一個都有一套說法。葛蘭叫你看數字，伊蓮叫你自己去跟大家說，瑪芮把筆推到你面前。賽勒斯說過，羅德每走進白裡一次，就會忘掉一樣東西。你把這句話也記下來了。你想，忘掉幾樣，總還剩下很多樣，他一定也有一套說法。你把他可能會說的話，寫在每一句的下面，再把要怎麼回答，寫在更下面。你還把證據都帶來了，夾在手札裡，一張一張照順序排好。\n\n第一天，你們走到一個路口，往東的路攔起來了，綁著紅繩，掛著一塊牌子。\n\n「前方封閉。奉路塔之令。四百二十年四月。」\n\n第二天，又是一個路口，又是一條紅繩。牌子上的字一模一樣，日期也一模一樣，連「閉」字最後那一勾翹起來的樣子都一樣。第三天，第四天。你開始不看牌子了，遠遠看見一點紅，就知道要往北繞。你算了算，為了這些紅繩，你們多走了一天半。你在手札上加了第十二句：你知不知道別人要多走一天半？\n\n小龍的腳底磨破了皮，牠沒有說，是你聞到藥草的味道才知道的。牠自己找了葉子，嚼一嚼，貼在腳上，貼反了。\n\n每個路口都有一個守路的人。你問他們為什麼要封，他們的回答也都一樣。\n\n「我不知道。」第一個說。\n\n「我也不知道。每年春天都會收到一張新的，我就照著換一條繩子。」第三個說。他的木屋旁邊掛著九條舊繩子，照顏色排，從紅的排到快要變成白的，像一排掛起來晾的麵條。他很認真，繩子每一條都洗過。他請你們喝水，又把自己的椅子讓給小龍的腳。\n\n「你有沒有想過，要是不換會怎麼樣？」你問。\n\n他想了好久，臉都皺起來了。「沒有人問過我這個。」他說。\n\n第七天下午，你看見路塔了。塔身嵌滿了里程石，從全國各地搬來的，一塊一塊，遠遠看過去像一條直直站起來的路。你把手札翻到最後一頁，把第一句又背了一遍。\n\n「準備好了嗎？」你問小龍。\n\n小龍把背上的刺一根一根立起來，吸了一大口氣。",
+      "glossary": [
+        {
+          "word": "里程石",
+          "meaning": "立在路邊、寫著還有幾里路的石頭"
+        }
+      ],
+      "next": "a01"
+    },
+    "a01": {
       "type": "narration",
-      "text": "木欄上綁著紅繩，牌子寫著：「前方封閉。」日期是十年前，繩子卻是新的。守路的人說，他也不知道為什麼，每年春天都會收到一張一樣的命令。",
-      "en": "The road is closed. No one knows why.",
+      "text": "塔前面的路口攔著最大的一根木欄，紅繩繞了三圈。守路的人看見你們走過來，沒有拿出長矛，他先看了看小龍腳上的葉子，搬了一張矮凳子出來。",
+      "en": "A red rope closed the road in front of the tower. The guard looked at the dragon's foot and brought out a small chair.",
+      "listen": "rope",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "road-keeper",
+      "text": "牠的葉子貼反了，光滑的那一面要朝裡面。……你們要過去？不行的，前面封起來了。要說為什麼，我也說不出來。",
+      "en": "The leaf on its foot is the wrong way round. Do you want to go past? You can't. The road is closed. Why? I can't tell you that.",
+      "listen": "closed",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "determined",
+      "text": "我們要找下命令的那個人！叫他出來！我們有十二句話要跟他說！",
+      "en": "We are looking for the person who gave the order! We have twelve things to say to him!",
+      "listen": "twelve",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "守路的人看著小龍，看了一下，臉上不是怕，倒像是有一點為難。他說，元帥在裡面，門沒有鎖，誰都可以進去。他又說，你們說話的時候，可不可以慢一點。",
+      "en": "\"The marshal is inside,\" said the guard. \"The door is never locked. But when you talk to him, could you please go slowly?\"",
+      "listen": "slowly",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "塔門口有人蹲著敲靴子，叩，叩，叩。他先看你們的鞋底，才抬頭看你們的臉。是卡洛，三年級的夏天，他在東境哨站把十四雙磨出圓圈的靴底排給你看過。",
+      "en": "Someone was fixing boots at the door. He looked at your shoes first and then at your face. It was Carlo, the shoe man from the east post.",
+      "listen": "shoes",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "腳伸出來。……靴子是新的，釘子是舊的，從小雙的上面拔下來再用的吧？這種好釘子，只有元帥有。他幫你補過鞋。",
+      "en": "Give me your foot. The boots are new, but the nails are old. Only the marshal has nails like these. He fixed your shoes once.",
+      "listen": "nails",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你低頭看自己的靴子。去年腳長大了，媽媽換鞋的時候說，舊的釘子還這麼亮，丟掉可惜。你本來已經氣得好好的，被他這樣一說，胸口那口氣漏掉了一點點。",
+      "en": "\"These nails are too good to throw away,\" your mother had said. You had been angry in just the right way. Now a little of the anger was gone.",
+      "listen": "angry",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "這個月我又幫他換了兩次底。他沒有出門，是在屋子裡走。……你進去，看看他的靴子，再看看他的臉。先看哪個都可以。",
+      "en": "I fixed his boots twice this month. He has not been out. He walks inside the room. Go in and see him.",
+      "listen": "twice",
       "next": "b01"
     },
     "b01": {
+      "type": "narration",
+      "text": "地圖室很大，地上矮矮的桌子鋪著一張全國的地圖，人可以繞著它走。一個很高的老人站在桌子旁邊，臉上有一道舊疤，披著補過的紅披風。他聽見腳步聲，就轉過身來。",
+      "en": "The map room was large. A very tall old man stood by the map. He had an old scar on his face and a red cloak. He heard your steps and turned.",
+      "listen": "scar",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你認得他。河床邊的那堆火，那顆硬梨，那個舉得高高的手，都是他。你把第一句話含在嘴裡，等他先開口，等他說一句「是你」，你就要說了。",
+      "en": "You knew him. He was the old man by the fire who gave you the hard pear. You waited for him to say, \"It's you.\" Then you would begin.",
+      "listen": "pear",
+      "next": "b03"
+    },
+    "b03": {
       "type": "line",
       "speaker": "rhodes",
-      "text": "寫得很清楚。站名、日期、要帶走的東西，一樣也沒有漏。……這是誰下的令？",
-      "en": "This is a clear order. Who gave it?",
+      "expr": "gentle",
+      "text": "你是哪一站的孩子？走很遠嗎？",
+      "en": "Which post are you from, child? Did you walk far?",
+      "listen": "far",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "他把旁邊的椅子拉過來，先給小龍，又去拉第二張，給你。拉完，他蹲下來看小龍的腳底。他把那片葉子撕下來，翻個面，重新貼好，用大拇指按住，按了好一會兒。",
+      "en": "He gave the dragon a chair, and then he gave you one. He knelt down, turned the leaf over, and held it on the dragon's foot.",
+      "listen": "knelt",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "路上磨的。這種傷，第三天最痛，第五天就好了。……你們帶水了沒有？",
+      "en": "The road did that. It hurts most on the third day. By the fifth day, it is fine. Do you have water with you?",
+      "listen": "third",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "……學徒，他怎麼這麼好？我們那個吼的，現在要吼嗎？",
+      "en": "Why is he so nice? Do we shout now?",
+      "listen": "shout",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "choice",
+      "prompt": "你翻開手札的最後一頁。十二句話都在上面。你想……",
+      "options": [
+        {
+          "text": "先問第四句：你為什麼騙我們？",
+          "next": "b08a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "asked-boots"
+            }
+          ]
+        },
+        {
+          "text": "照順序來，先問第一句：你為什麼要撤哨？",
+          "next": "b08b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "asked-post"
+            }
+          ]
+        }
+      ]
+    },
+    "b08a": {
+      "type": "narration",
+      "text": "「你說你是補靴子的。」你說。他很專心地聽，想了一下，看看自己的手，手上都是舊的繭。「我會補一點。」他說，「你的壞了嗎？脫下來，我看看。」他是真的在問你。",
+      "en": "\"You told us you were a shoe man,\" you said. He looked at his hands. \"I can fix shoes a little,\" he said. \"Are yours broken?\" He really was asking.",
+      "listen": "broken",
+      "next": "b09"
+    },
+    "b08b": {
+      "type": "narration",
+      "text": "「為什麼要把東境哨站撤掉？」你說。他很專心地聽，眉頭慢慢皺起來。「撤掉了？」他說，「那上面的人呢？有沒有凍到？走的時候，有沒有點名？」他問得很急。",
+      "en": "\"Why did you close the east post?\" you asked. He looked worried. \"It is closed? What about the men there? Did someone call their names?\"",
+      "listen": "worried",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你的耳朵裡嗡的一聲。你把手札往前翻，翻到三年級的夏天。那年你照著哨兵屋牆上的命令抄了一份，字還歪歪的，「撤」字少了一點，希爾薇在旁邊替你補上去。你把它遞給他。",
+      "en": "You opened your notebook to the summer of third grade. You had copied the order from the wall. You gave it to him.",
+      "listen": "copied",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "他接過去，拿得很遠，瞇著眼睛看。他看得很慢，嘴唇跟著動。看到第二條，他點點頭。看到第五條，他停下來，又從頭看了一次。屋子裡只有紙的聲音。你的心跳得好快。",
+      "en": "He held it far from his eyes and read it slowly. At number two, he nodded. At number five, he stopped and went back to the top.",
+      "listen": "nodded",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "寫得很清楚。人先走，東西後走，少一個就不准關門。……這是誰下的令？",
+      "en": "This is very clear. The people go first. If one is missing, do not close the gate. Who gave this order?",
+      "listen": "order",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "你看著他的眼睛。你在前面那些塔裡學會看一件事，一個人在騙你的時候，眼睛會先跑開。他沒有跑開。他看著你，等你告訴他，像學生在等老師說答案。",
+      "en": "You looked into his eyes. When people lie, their eyes run away first. His did not. He was waiting for you to tell him.",
+      "listen": "lie",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "十二句話，一句也用不上。賽勒斯告訴過你，他會忘記。你聽的時候點了頭，還抄下來了，抄完你就以為自己懂了。",
+      "en": "You had twelve things to say, and you could not use any of them. Cyrus had told you, \"He forgets.\" You wrote it down, and you thought you understood.",
+      "listen": "understood",
       "next": "c01"
     },
     "c01": {
       "type": "line",
       "speaker": "hagen",
       "text": "是您。",
-      "en": "You did, sir.",
+      "en": "It was you, sir.",
+      "listen": "you",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "說話的人站在架子旁邊，站得筆直。光光的頭，翹翹的白鬍子，胸前的銅扣少一顆。是哈根！他看見你，眼睛亮了一下，可是沒有動，也沒有變豆子出來。",
+      "en": "The man by the shelf stood very straight. White beard, brass buttons, one button gone. It was Hagen! He was happy to see you, but he did not move.",
+      "listen": "buttons",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "是我？……我不記得下過這種令。你有沒有證據？沒有證據的事，不要說給孩子聽。",
+      "en": "Me? I don't remember any order like this. Can you show me? Don't tell children things that you cannot show.",
+      "listen": "show",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "哈根從背後的架子上拿出三樣東西，擺在地圖邊上，好像每天都要拿一次。最上面那一張有釘子孔，你認得，那是哨兵屋牆上原來的那張，底下還有他自己塗來塗去的小字。",
+      "en": "Hagen put three things on the table. He did it like something he did every day. The first was the real order from the wall of the east post.",
+      "listen": "every",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "路塔的章程（翻開的那幾條）",
+      "text": "路塔　羅德定　四百零三年\n\n一、路是大家的。\n二、路口要立牌，寫明往哪裡、多遠、幾天。軍隊一天走二十四公里。帶著老人和小孩，一天算十二公里，不准催。\n三、令出不必再問，每年春天照發。\n四、信使馬一天跑四十八公里。跑滿三天，要換馬。\n\n九、撤令須問過每一戶，一戶一簽，不可代答。\n\n【第三條旁邊有人用鉛筆寫的字，是羅德的字】\n怕有一年我不在了，沒有人記得換繩子，又有人走出去。\n\n【夾在裡面的一張里程表】\n東境哨站　到　路塔　一百四十四公里\n東境哨站　三年級那年的信使馬，走了六天。（哈根補寫：牠迷路，不能怪牠。）",
+      "questions": [
+        {
+          "id": "ch-g6-whose-order-p01-1",
+          "level": "retrieve",
+          "prompt": "照章程，要把一條命令撤掉，得先做什麼？",
+          "choices": [
+            "等明年春天，再發一張新的",
+            "問過每一戶，一戶一戶簽名",
+            "請元帥一個人簽名就可以了",
+            "把路口的牌子和繩子先拿掉"
+          ],
+          "answer": 1,
+          "explanation": "第九條：「撤令須問過每一戶，一戶一簽，不可代答。」"
+        },
+        {
+          "id": "ch-g6-whose-order-p01-2",
+          "level": "interpret",
+          "prompt": "從東境哨站到路塔，軍隊用走的要幾天？信使馬照規定要跑幾天？",
+          "choices": [
+            "走路六天，馬三天",
+            "走路十二天，馬三天",
+            "走路六天，馬兩天",
+            "走路三天，馬六天"
+          ],
+          "answer": 0,
+          "explanation": "144 ÷ 24 = 6 天，144 ÷ 48 = 3 天。馬快兩倍，天數就是一半。那年那匹馬走了六天，跟人用走的一樣久，牠真的在大石頭旁邊轉了很多圈。"
+        },
+        {
+          "id": "ch-g6-whose-order-p01-3",
+          "level": "infer",
+          "prompt": "第三條旁邊的鉛筆字，說出他當初為什麼訂這一條。那時候他擔心的是什麼？",
+          "choices": [
+            "命令太多，怕抄的人會抄錯",
+            "守路的人太懶，不肯換繩子",
+            "自己不在以後，還會有人出事",
+            "有人不服氣，把繩子偷偷剪斷"
+          ],
+          "answer": 2,
+          "explanation": "「怕有一年我不在了，沒有人記得換繩子，又有人走出去。」他早就想到自己會不在。可是他沒有想到，人還在，記得的事卻先不在了。"
+        }
+      ],
+      "next": "c05"
+    },
+    "c05": {
+      "type": "testify",
+      "speaker": "rhodes",
+      "prompt": "羅德站在地圖旁邊，每一句都說得很老實。哪幾句和證物對不上？",
+      "claims": [
+        {
+          "text": "我沒有下過這種令。",
+          "evidence": "order",
+          "reply": "……這是我的字。最後一橫往上翹，我改了好多年，改不掉。"
+        },
+        {
+          "text": "走路的事，沒有人比我清楚。我沒有走慢。"
+        },
+        {
+          "text": "那把它撤掉就好了。孩子走了這麼遠，今天就撤。",
+          "evidence": "nine",
+          "reply": "一戶一簽，不可代答。……很好的規矩。那就一戶一戶去問。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "order",
+          "title": "哨站牆上的撤哨令，最後一行簽著「羅德」",
+          "quote": "六、少了一個，不准關門。去找。"
+        },
+        {
+          "id": "two",
+          "title": "路塔章程第二條",
+          "quote": "軍隊一天走二十四公里。"
+        },
+        {
+          "id": "nine",
+          "title": "路塔章程第九條",
+          "quote": "撤令須問過每一戶，一戶一簽，不可代答。"
+        }
+      ],
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "他把自己簽的名字用手指描了一遍，描到最後一橫，手指自己就往上翹。他看看那根手指，又看看你，有一點不好意思，像走錯了別人家的門。",
+      "en": "He followed his own name with one finger. At the last line, his finger went up by itself. He looked a little shy, like a man at the wrong door.",
+      "listen": "finger",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "寫得很清楚。這個人想得很周到。……可惜我不認得他。要是認得，有幾件事我想問他。",
+      "en": "It is well written. This man thought about everything. I wish I knew him. There are a few things I would like to ask.",
+      "listen": "knew",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "學徒。……那我們要跟誰吵架？",
+      "en": "Then who do we shout at?",
+      "listen": "Then",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "你答不出來。這道命令是十年前寫的，照第三條，每年春天自己會發出去，輪到哪一站就到哪一站。三年級那年輪到哈根他們。從頭到尾，不用有人再點一次頭。",
+      "en": "You had no answer. The order was ten years old. Every spring it went out again by itself. No one had to say yes.",
+      "listen": "itself",
+      "next": "c09a"
+    },
+    "c09a": {
+      "type": "narration",
+      "text": "門口傳來馬蹄聲。一個揹著大布袋的騎士走進來，對元帥敬了禮，就走到架子前面，把一疊封好的信裝進袋子裡，裝得很熟練。他每年跑兩趟，這是夏天的這一趟。",
+      "en": "A rider came in with a big bag. He took some letters from the shelf and put them in his bag. He did this twice a year.",
+      "listen": "twice",
+      "next": "c09b"
+    },
+    "c09b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "今年可不可以先不要送？元帥就在這裡，我們正在問他。你等一天，等一天就好。",
+      "en": "Can you wait this year? The marshal is here, and we are asking him about the orders. Just wait one day.",
+      "listen": "wait",
+      "next": "c09c"
+    },
+    "c09c": {
+      "type": "line",
+      "speaker": "order-rider",
+      "text": "可以啊。……那等一天的命令，要寫在哪一張上面？第三條說不必再問，我就不能再問。我要是晚了，前面的人會以為我出事，會跑出來找我。",
+      "en": "I can. But where is the order to wait? Rule three says, \"Do not ask.\" And if I am late, people will come out to look for me.",
+      "listen": "late",
+      "next": "c09d"
+    },
+    "c09d": {
+      "type": "narration",
+      "text": "他說得很客氣，也很有道理。他把袋子揹好，向你們每一個人都說再見，也對小龍說了。馬蹄聲往南邊去了。羅德走到窗邊看他，看他的馬有沒有跛，看到看不見為止。",
+      "en": "He was very polite. He said goodbye to everyone, even the dragon. Rhodes watched from the window until the horse was gone.",
+      "listen": "polite",
+      "next": "c09e"
+    },
+    "c09e": {
+      "type": "order",
+      "prompt": "十年前的一張紙，是怎麼自己走到今天的？照先後排好。",
+      "hint": "從羅德拿起筆的那一年開始",
+      "items": [
+        "羅德把命令寫好，連第三條也寫進章程",
+        "每年春天，騎士照章程把命令送出去",
+        "輪到東境哨站，牆上也釘了一張",
+        "你帶著抄下來的那一張，走進地圖室",
+        "羅德看完，問：「這是誰下的令？」"
+      ],
+      "explanation": "寫的人在最前面，問「是誰」的也是他。中間每一個人都照著紙上的字做，做得很認真，沒有一個人偷懶，也沒有一個人需要再問他一次。",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "你是哪一站的孩子？……喔，我問過了，是不是？對不起。那你吃過飯了沒有，這個我有沒有問過？",
+      "en": "Which post are you from, child? Oh, I asked you that already, didn't I? I am sorry. Have I asked if you have eaten?",
+      "listen": "already",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "choice",
+      "prompt": "他真的在等你回答。你想……",
+      "options": [
+        {
+          "text": "還沒有問過。我們還沒吃。",
+          "next": "c12a"
+        },
+        {
+          "text": "我從長明城來的，走了七天。我們見過，你給過我一顆梨。",
+          "next": "c12b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "told-pear"
+            }
+          ]
+        }
+      ]
+    },
+    "c12a": {
+      "type": "narration",
+      "text": "他馬上轉過去找鍋子。架子上的東西都放得整整齊齊，他找了三個地方才找到，哈根在旁邊一次也沒有幫他指。後來你才知道，那是哈根的規矩，除非元帥問。",
+      "en": "He began to look for a pot. It took him some time. Hagen did not tell him where it was. \"I only help if he asks me,\" he said later.",
+      "listen": "pot",
+      "next": "d00"
+    },
+    "c12b": {
+      "type": "narration",
+      "text": "「梨。」他說。他把這個字含在嘴裡，好像真的在嘗味道，嘗了很久。「硬不硬？」他問。你說很硬，連龍都咬不動。他點點頭：「那是好梨。要放。」",
+      "en": "\"A pear,\" he said. He thought for a long time. \"Was it hard?\" Very hard, you told him. \"Then it was a good one,\" he said. \"You have to wait.\"",
+      "listen": "hard",
+      "next": "d00"
+    },
+    "d00": {
+      "type": "narration",
+      "text": "羅德去煮湯了。哈根等他走到門後面，肩膀才垂下來。他走過來，抱你，抱小龍，鬍子刺得你臉好癢。然後他從你的耳朵後面變出一顆豆子，豆子掉到地上，滾走了。",
+      "en": "Rhodes went to make soup. Then Hagen put his arms around you both. He took a bean from behind your ear, but it fell on the floor.",
+      "listen": "bean",
       "next": "d01"
     },
     "d01": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "sad",
+      "text": "手抖了，都怪這隻袖子。……我啊，今年春天才過來的。冬天的時候，他又一個人走到大石頭那邊。我照第八條，在他腰上綁了繩子，拉回來，他問我：「老兄，你是這裡的人嗎？」",
+      "en": "I came here this spring. Last winter he walked into the white again. I pulled him back with a rope. Then he asked me, \"Friend, do you live here?\"",
+      "listen": "rope",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "我替他當了三十四年的兵。我說，報告元帥，我是，我帶您回去。佛列他們留下來看門，我就一路送他送到這裡。送到了，我也不敢走了。",
+      "en": "I was his soldier for thirty-four years. So I said, \"Yes, sir. I will take you home.\" I walked with him all the way here, and I stayed.",
+      "listen": "soldier",
+      "next": "d03"
+    },
+    "d03": {
       "type": "narration",
-      "text": "牆邊排著十四雙靴子，鞋帶都繫好了。哈根站直，把十四個名字念了一遍。羅德也站得很直，聽到最後一個，說：「再念一次。」",
-      "en": "Hagen reads fourteen names. \"Again,\" says Rhodes.",
+      "text": "他拉起袖子給你看。手腕上有一圈紅紅的印子。他說，晚上睡覺，繩子一頭綁在元帥腰上，一頭綁在他手上。半夜繩子動了，他就起來，陪著走，走到元帥想回去為止。",
+      "en": "There was a red mark on his arm. At night, he said, he ties a rope from the marshal to his own arm. When it moves, he gets up and walks with him.",
+      "listen": "arm",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "元帥給你們寫過三封信。你說他是不是問過了，自己不記得。……真的是那樣嗎？",
+      "en": "The marshal wrote you three letters that summer. You said, \"Maybe he asked and forgot.\" Was that true?",
+      "listen": "letters",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "哈根沒有回答，他走到牆邊。牆邊排著一排靴子，皮上過油，鞋帶都繫好了，鞋尖朝著門。前面十雙，後面四雙，沒有一雙是磨破的。每一雙的鞋口，都塞著一張紙條。",
+      "en": "Hagen walked to the wall. There was a line of boots, clean and ready, with their toes to the door. Ten pairs in front, and four behind.",
+      "listen": "pairs",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "塞在靴子裡的紙條",
+      "text": "（字很大，最後一橫往上翹。前面十張是四百一十三年寫的，後面四張是四百一十四年。這裡抄下五張。）\n\n洪恩。二十六號半。愛唱歌，走不快。讓他走最前面，大家才不會走太急。\n\n老麥。二十七號。說自己不怕冷，騙人的。襪子多給一雙，說是別人不要的，他才肯拿。\n\n尚恩。二十五號。左腳比右腳長一點，左邊要放寬。他自己不知道，跟他說靴子就是這樣。\n\n馬林。二十六號。去年洪恩那一隊，本來有他，他發燒。這次他自己說要去。\n\n傑米。二十三號。跑得快，一個結會掉，要打兩個。教過了。回來要換二十四號，他還在長。",
+      "questions": [
+        {
+          "id": "ch-g6-whose-order-p02-1",
+          "level": "retrieve",
+          "prompt": "為什麼要讓洪恩走在最前面？",
+          "choices": [
+            "他最會認路，不會走錯",
+            "他走不快，大家才不會太急",
+            "他愛唱歌，可以叫醒大家",
+            "他腳最大，可以把雪踩平"
+          ],
+          "answer": 1,
+          "explanation": "紙條寫著：「愛唱歌，走不快。讓他走最前面，大家才不會走太急。」"
+        },
+        {
+          "id": "ch-g6-whose-order-p02-2",
+          "level": "infer",
+          "prompt": "尚恩的左腳比較長，他自己不知道。寫紙條的人為什麼不直接告訴他？",
+          "choices": [
+            "怕他知道以後，要多付一雙的錢",
+            "怕別人聽到了，也想要放寬",
+            "他只是忘記說了，所以才寫下來",
+            "怕他覺得自己的腳跟別人不一樣"
+          ],
+          "answer": 3,
+          "explanation": "老麥那一張也是這樣，把襪子說成「別人不要的」。他替人想好了，還替人想好怎樣才不會難為情。"
+        },
+        {
+          "id": "ch-g6-whose-order-p02-3",
+          "level": "interpret",
+          "prompt": "「回來要換二十四號，他還在長。」這一句，為什麼讓人最難過？",
+          "choices": [
+            "寫的人一直相信他會回來",
+            "寫的人把號碼記錯了一號",
+            "傑米不喜歡穿太大的靴子",
+            "靴子太貴，沒有錢再換"
+          ],
+          "answer": 0,
+          "explanation": "他連回來以後的那一雙都想好了。靴子到現在還是二十三號，擺在牆邊，每年擦一次油。"
+        }
+      ],
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "你還記不記得那三封信問什麼？「十個人都到家了沒有？」……哨站有十二個人。命令是叫我們十二個全部走。他要是在問撤哨的事，應該問幾個？",
+      "en": "Do you remember what the letters asked? \"Are all ten home?\" There were twelve of us at the post, and the order was for all twelve. So why did he ask about ten?",
+      "listen": "twelve",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "choice",
+      "prompt": "你看著前面那一排靴子，一雙一雙數過去。你想……",
+      "options": [
+        {
+          "text": "他問的……不是撤哨的那十個人。",
+          "next": "d08"
+        },
+        {
+          "text": "他問的是這十雙靴子的人。",
+          "next": "d08"
+        }
+      ]
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "sad",
+      "text": "對。我那時候沒有想到。剛好也走了十個，我就高高興興回信給他：「對啊，十個，都到家了。」我每一封都這樣回。寫了三次。",
+      "en": "Yes. I did not think of that. By chance, ten of us had left, too. So I wrote back, \"Yes, sir, all ten are home.\" I wrote it three times.",
+      "listen": "three",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "哈根用袖子擦了一下鼻子。他說，塔裡的人告訴他，元帥接到信的那天晚上，自己去把門口的燈全部點亮，點了十盞，站在那裡等。等到天亮，有人問他在等誰，他說不出來。",
+      "en": "\"When my letter came,\" said Hagen, \"he lit ten lamps at the door and stood there all night. In the morning, he could not say who he was waiting for.\"",
+      "listen": "lit",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "哈根說，你來站在他的位子",
+      "text": "「你三年級的時候學過他一次。」哈根說，「學得很像。那一次是他把人找回來的，大家都愛聽。這一次的，我沒有說過給誰聽。你站到這裡來，站在地圖旁邊。」\n\n你站過去。\n\n你是羅德，五十一歲。這是四百一十三年的夏天，東邊的字白掉，已經半年了。有人說裡面還有人。你在這張桌子上，用紅筆畫了一條線，從這裡，畫到東邊去。你畫得很仔細，哪裡有水，哪裡可以過夜，你都寫了。你從全軍裡面挑了十個人，挑最會走路的。你親手替他們釘了靴底，要他們帶十天的糧，走四天，找一天，走四天回來，還多一天。\n\n「照著路走，」你說，「不要抄近路。」\n\n他們照著路走了。沒有人不聽你的話。\n\n第九天，你叫廚房多煮十個人的湯。第十天，也煮。第十一天，有人來問你，還要不要煮，你說，煮。那鍋湯你一直煮到秋天。\n\n這中間你哪裡也沒有去。你想去，每天都想。可是每一個人都跟你說，元帥，您要是也走了，塔裡誰管呢？你覺得他們說得對。你把紅筆拿起來，又放下。\n\n第二年春天，你坐在這張桌子前面，把那條路從頭看了一遍，看不出哪裡有錯。你想，是不是人不對？你找了四個最熟路的，三個老兵，和一個送信的孩子。孩子叫傑米，十七歲，全東境沒有人跑得比他快。他媽媽只有他一個，你問過他，要不要換別人。\n\n「大人，」他說，「我閉著眼睛都會走。」\n\n出發的那天早上有霧。三個老兵走在前面，誰也沒有回頭，老兵都不回頭，他們覺得回頭不吉利。傑米走在最後。走到路口的里程石那裡，他忽然轉過身，手舉得高高的，對你揮了一下。他的帽子太大，揮手的時候滑下來，遮住了一隻眼睛。他把帽子推上去，又揮了一下。\n\n你沒有揮。你正在低頭看沙漏，算他們什麼時候可以走到第一口井。等你把沙漏收好，舉起手，霧裡面已經沒有人了。\n\n後來有好幾個人來跟你說，讓我去找他們吧。佛列說過，哥文說過，哈根說過兩次。你都說不准。你說得很大聲，把他們都嚇到了。\n\n「你們不要去，」你說，「我去就好。」\n\n那年冬天，你一個人走進去，站在白的裡面，朝四面八方喊他們的名字，一個方向喊一遍。腳底在原地轉，轉出一個圓圈。沒有人回答你。回來的路上，你發現你想不起來，早上吃了什麼。\n\n你覺得這沒有關係。你記得十四個名字，那就好了。",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "你的手還舉著。你不知道自己什麼時候舉起來的。小龍用鼻子碰了碰你的手肘，你才放下來。那一排靴子最後面有一雙小的，鞋帶打了兩個結，好像怕那個人跑一跑就掉了。",
+      "en": "Your hand was still up in the air. The dragon touched your arm, and you put it down. The last boots in the line were small.",
+      "listen": "small",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "去一次，忘一件事。他跟賽勒斯大人說，他忘得起。先是小事，後來是大事。最後……你剛才看到了。他把名字給我保管，那年他還記得。他說：「哈根，我要是忘了，你念給我聽。」",
+      "en": "Each time he went in, he forgot one thing. \"I can pay that,\" he said. First small things, then big things. He gave me the names. \"If I forget them,\" he said, \"read them to me.\"",
+      "listen": "forgot",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "你想起河床邊那個舊木箱，邊邊刻著十四條短線。那是他二十七歲那年的事，山上下大雪，他一趟一趟走，背出來十四個人。你剛才看到這排靴子的時候，就一直覺得這個數目在哪裡見過。",
+      "en": "You remembered an old box by the river. It had fourteen lines on it. When he was twenty-seven, he carried fourteen people out of the snow.",
+      "listen": "fourteen",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "十四減十四，是零。……可是，不能這樣減吧？",
+      "en": "Fourteen take away fourteen is zero. But you can't count people like that, can you?",
+      "listen": "zero",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "他就是這樣減的。減完了，他跟我說，哈根，我這輩子一個人也沒有救到。我說元帥您算錯了，他說他算過很多次。……後來他連這個也忘了。我那天晚上，偷偷覺得，忘了也好。",
+      "en": "He did count like that. \"Hagen, I saved no one,\" he told me. Later he forgot that, too. That night I thought, \"Maybe it is better.\"",
+      "listen": "saved",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "哈根說完，自己打了一下自己的嘴巴。他說這句話不算，叫你不要寫。你把手札合起來，沒有寫。這一段是很久以後，他自己叫你補上去的。",
+      "en": "Then Hagen hit his own mouth. \"Don't write that down,\" he said. You closed your book. Many years later, he asked you to add it.",
+      "listen": "add",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "湯煮好了，一大鍋，十幾個人都喝不完。四個人坐在地圖旁邊喝。喝完，哈根把碗收好，戴正帽子，從帽子裡拿出一張摺得小小的紙。羅德看見他站直，自己也站了起來。",
+      "en": "The soup was ready, enough for many more people. After dinner, Hagen took a small paper out of his hat. When he stood straight, Rhodes stood up, too.",
+      "listen": "hat",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "報告元帥。四百一十三年夏天，十個人。洪恩、史都、柯比、拉格、佐格。老麥、凱爾、恩佐、尚恩、文森。",
+      "en": "Sir. In the summer of 413, ten men. Horn, Stu, Kirby, Rag, Zog. Old Mac, Kyle, Enzo, Shane, Vincent.",
+      "listen": "ten",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "四百一十四年春天，四個人。馬林、雨果、提奧。……還有傑米。",
+      "en": "In the spring of 414, four. Marlin, Hugo, Theo. And Jamie.",
+      "listen": "four",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "羅德站得很直，兩隻手貼著褲縫，下巴收起來，每一個名字他都聽完，才輕輕點一下頭。你盯著他的臉，等著。等到最後一個名字念完，什麼也沒有發生。",
+      "en": "Rhodes stood very straight. He listened to every name and nodded after each one. You watched his face and waited. Nothing happened.",
+      "listen": "Nothing",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "都是好名字。……他們是哪一站的？",
+      "en": "They are good names. Which post are they from?",
+      "listen": "names",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "哈根的下巴動了一下，沒有出聲。這時候，桌上的地圖沙沙地響起來。紙上冒出一個鞋印，泥做的，溼溼的，後面又一個。沒有人的腳，它自己在走，沿著舊的紅線往東走。",
+      "en": "Then the big map made a sound. A wet footprint came up on the paper, and then another. No one was there. The steps walked east along the old red line.",
+      "listen": "footprint",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "鞋印走到東橋，站住，在那裡轉來轉去，轉出一個圓圈，折回來。走回路塔，又轉身，再往東。一趟比一趟急，泥水濺得到處都是，十四雙靴子的鞋帶，開始一條一條鬆開。",
+      "en": "The steps came to the East Bridge, turned round and round, and came back. Then they went again, faster and faster.",
+      "listen": "faster",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "determined",
+      "text": "是他的圓圈！跟卡洛排給我們看的靴底一樣！學徒，牠走不到，牠一直在差一點點的地方回頭！",
+      "en": "It is his circle! It's the same as on his old boots! It never gets there. It always turns back near the end!",
+      "listen": "circle",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "地圖上站起來一雙磨破的舊軍靴，比人還大，上面飄著一件披風的影子，裡面是空的。羅德把手臂一伸，把你和小龍擋到後面去。他不認得你，可是他的手很快。",
+      "en": "A pair of old boots stood up from the map, taller than a man, with only a shadow above them. Rhodes put out his arm and pushed you both behind him.",
+      "listen": "behind",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "battle",
+      "foe": "last-footprint",
+      "tune": {
+        "level": 6
+      },
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "你念出最後一個字。那雙大靴子抬起一隻腳，停在東橋上面，這一次沒有轉身。牠往前踏了一步，很輕的一步。然後靴子越變越小，並排站在牆邊，站在傑米那一雙的旁邊。",
+      "en": "You said the last word. The great boots lifted one foot over the bridge, and this time they did not turn back. They grew small and stood next to Jamie's.",
+      "listen": "bridge",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "line",
+      "speaker": "last-footprint",
+      "text": "……走到了。有沒有人，記得我走過？",
+      "en": "I got there. Does anyone remember my steps?",
+      "listen": "steps",
+      "next": "e12a"
+    },
+    "e12a": {
+      "type": "narration",
+      "text": "沒有人的腳印問完，就不動了。屋子裡好安靜，只有爐子上的湯還在冒泡。你看著哈根，哈根看著元帥。元帥在看地圖上那一排泥腳印，用手帕一個一個擦，擦得很輕。",
+      "en": "The footprints stopped. It was very quiet. Rhodes took his handkerchief and cleaned the muddy steps from the map, one by one.",
+      "listen": "muddy",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "narration",
+      "text": "哈根趕快說有，有，我每年都有算。羅德走過去，蹲下來，把那雙舊靴子的鞋帶綁好，綁完看見旁邊那雙小的也鬆了，也替它綁好，打了兩個結。他的手指停在那兩個結上面。",
+      "en": "\"I do,\" said Hagen quickly. Rhodes knelt and tied the old boots. Then he tied the small pair, too, with two knots. His fingers stayed there.",
+      "listen": "tied",
+      "next": "e14"
+    },
+    "e14": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "這一雙，要打兩個。跑得快的孩子，一個結會掉。",
+      "en": "These need two knots. When a child runs fast, one is not enough.",
+      "listen": "fast",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "narration",
+      "text": "哈根轉過頭來看你，眼睛睜得好大。你也停住呼吸。羅德蹲在那裡，看著那兩個結，好像再等一下，就會有誰從裡面跑出來。等了好久。他站起來，拍拍膝蓋。",
+      "en": "Hagen looked at you with wide eyes. You both waited. Rhodes looked at the knots for a long, long time. Then he stood up.",
+      "listen": "wide",
+      "next": "e16"
+    },
+    "e16": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "……是誰教我的？想不起來。剛才那些名字，你再念一次。",
+      "en": "Who taught me that? I can't remember. Those names from before, please say them again.",
+      "listen": "again",
+      "next": "e17"
+    },
+    "e17": {
+      "type": "narration",
+      "text": "哈根再念一次。洪恩，史都，柯比。這一次羅德的嘴唇跟著動，慢半拍，像在學一種外國話。念到傑米，兩個人的聲音疊在一起。念完了，他對著那排靴子敬了一個禮。",
+      "en": "Hagen read them again. This time, Rhodes moved his lips, too. At \"Jamie,\" their two voices came together. Then he saluted the boots.",
+      "listen": "voices",
+      "next": "e18"
+    },
+    "e18": {
+      "type": "choice",
+      "prompt": "那天晚上你睡不著。哈根坐在門口搓繩子。你想問他……",
+      "options": [
+        {
+          "text": "他每天聽完都會忘記，你為什麼還要念？",
+          "next": "e19a"
+        },
+        {
+          "text": "你要不要跟他說，那三封信你回錯了？",
+          "next": "e19b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "hagen-letter"
+            }
+          ]
+        }
+      ]
+    },
+    "e19a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "第一個月我也這樣想。後來有一天早上，我感冒，沒有念。他一整天都在屋子裡走來走去，問我說，今天是不是少了什麼。……他不知道少什麼，可是他知道少了。",
+      "en": "One morning I was sick, so I did not read them. He walked around all day and asked, \"Is something missing today?\" He did not know what it was. But he knew.",
+      "listen": "missing",
+      "next": "e20"
+    },
+    "e19b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "說過了。說了四次。每一次他都是第一次聽到。……每一次，他都拍拍我的肩膀，說，你也不是故意的，坐下來喝湯。第五次我就不敢說了。",
+      "en": "I told him, four times. Every time was the first time for him. And every time, he said, \"You didn't mean it. Sit down and have some soup.\" I could not do it again.",
+      "listen": "soup",
+      "next": "e20"
+    },
+    "e20": {
+      "type": "narration",
+      "text": "你把手札翻到最後一頁，看著那十二句話。你把它撕下來，想丟進爐子裡，想了想，又夾回去。封起來的路還在那裡，每一條都還綁著紅繩。明天早上，還是有人要多走一天半。",
+      "en": "You looked at your twelve questions. You did not burn the page. The roads were still closed. Tomorrow, people would still have to walk the long way.",
+      "listen": "burn",
+      "next": "e21"
+    },
+    "e21": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是下命令的人不在了，他又明明在這裡煮湯。學徒，那現在是誰在封路？",
+      "en": "The man who gave the order is gone. But he is here, making soup. So who is closing the roads now?",
+      "listen": "roads",
+      "next": "e21a"
+    },
+    "e21a": {
+      "type": "narration",
+      "text": "你想起守路的人，家門口掛著九條洗乾淨的舊繩子。你想起那個騎士，一天也不敢晚。你還想起自己，三年級的時候照著牆上抄，抄得那麼認真，連一個字也沒有問過。",
+      "en": "You thought of the guard with his clean old ropes, and the rider who was never late. You thought of yourself, too, copying from the wall and asking nothing.",
+      "listen": "copying",
+      "next": "e22"
+    },
+    "e22": {
+      "type": "narration",
+      "text": "你從船上想到現在，第一次覺得這個問題比那十二句都難。隔天早上你走進地圖室，羅德正在窗邊穿靴子。他抬起頭，拉了一張椅子過來，對你笑了一下。",
+      "en": "It was harder than all your twelve questions. The next morning, Rhodes was putting on his boots. He pulled out a chair for you and smiled.",
+      "listen": "harder",
+      "next": "e23"
+    },
+    "e23": {
+      "type": "line",
+      "speaker": "rhodes",
+      "expr": "smile",
+      "text": "你是哪一站的孩子？走很遠嗎？",
+      "en": "Which post are you from, child? Did you walk far?",
+      "listen": "walk",
       "next": "end-a"
     },
     "end-a": {
       "type": "ending",
       "endingId": "say-it-again",
       "title": "羅德請哈根再念一次",
-      "entry": "我把撤哨令拿給羅德看，他問我，這是誰下的令。哈根說，是您。他一點也想不起來。我準備了好多話要問他，一句也用不上。哈根念了十四個沒有回來的名字，他說，再念一次。",
+      "entry": "我把撤哨令拿給羅德看，他問我，這是誰下的令。哈根說，是您。他一點也想不起來。我準備了十二句話要問他，一句也用不上。命令是十年前寫的，每年春天自己會發出去，要撤掉，得問過每一戶。哈根念了十四個沒有回來的名字，羅德站得很直，聽完了說，再念一次。",
       "rewards": [
         {
           "kind": "coins",
           "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
         }
       ]
     }

@@ -72,10 +72,16 @@ const ifNot = ({ cards }: Knowledge['lost']): Make => (r) => {
   if (!y || !b || yes.length < 3 || b.also.includes(x.name) || !alike([b.text, ...yes.map((s) => s.text)])) return null;
   return { q: `${gone(x)}下面哪一件怪事「不會」發生？`, a: b.text, w: yes.map((s) => s.text), s: `「${b.text}」要少了${y.name}才會發生。${x.why}，所以少了${x.name}，另外三件都會發生。${home(x)}` };
 };
+/** 這一份卡片湊不湊得出「合起來才剩一個」「照樣正常」這兩種問法；材料太少就不出，免得一直是同一題 */
+const enough = (cards: readonly LostCard[]) => {
+  const apart = (a: Sign, b: Sign) => a.also.some((n) => !b.also.includes(n));
+  const still = (x: LostCard, a: Sign) => a.also.filter((n) => { const y = cards.find((c) => c.name === n); return y?.still && !y.still.needs.includes(x.name) && cards.some((c) => c !== x && c !== y && c.group === x.group && !a.also.includes(c.name)); }).length;
+  return { cross: cards.some((x) => x.signs.some((a) => x.signs.some((b) => a !== b && apart(a, b) && apart(b, a)))), still: cards.reduce((n, x) => n + x.signs.reduce((m, a) => m + still(x, a), 0), 0) >= 8 };
+};
 const lostSkills = ({ lost }: Knowledge): Skill[] => {
-  const { unitId, codes } = lost.cards[0]!;
+  const { unitId, codes } = lost.cards[0]!, can = enough(lost.cards);
   return [
-    { id: 'lorelost', unitId, codes, name: '少了什麼', make: { 1: [lostTwo(lost, false)], 2: [lostTwo(lost, true)], 3: [lostSame(lost), lostCross(lost), lostStill(lost)] } },
+    { id: 'lorelost', unitId, codes, name: '少了什麼', make: { 1: [lostTwo(lost, false)], 2: [lostTwo(lost, true)], 3: [lostSame(lost), ...(can.cross ? [lostCross(lost)] : []), ...(can.still ? [lostStill(lost)] : [])] } },
     { id: 'loreif', unitId, codes, name: '少了它會怎樣', make: { 1: [ifOne(lost, 1)], 2: [ifOne(lost, 3)], 3: [ifNot(lost)] } },
   ];
 };

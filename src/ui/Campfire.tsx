@@ -26,27 +26,27 @@ function Look({ q, onAnswer, onDone }: { q: Question; onAnswer: (choice: number)
   </>;
 }
 
-export function Campfire({ missed, times, hunger, ally, time, town, spent, onAnswer, onEmber, onAlly, onSlower, onFeed, onLeave }: {
-  missed: Question[]; /** 對這個對手連輸幾次 */ times: number; hunger: number; /** 請得動的夥伴 */ ally: string | undefined; time: TimeMode;
+export function Campfire({ solo = false, missed, times, hunger, ally, time, town, spent, onAnswer, onEmber, onAlly, onSlower, onFeed, onLeave }: {
+  /** 希爾薇不在身邊 */ solo?: boolean; missed: Question[]; /** 對這個對手連輸幾次 */ times: number; hunger: number; /** 請得動的夥伴 */ ally: string | undefined; time: TimeMode;
   /** 可以回去歇息的城鎮；解咒與試煉在原處進行，不必回鎮上 */ town: string | null; /** 這一場用過湯或木籤 */ spent: boolean;
   onAnswer: (q: Question, choice: number) => void; onEmber: () => void; onAlly: (name: string) => void; onSlower: () => void; onFeed: () => void; onLeave: (again: boolean) => void;
 }) {
   // 答錯不只一次的優先，其次是最後答錯的
   const [q] = useState(() => missed.at(-1)), [step, setStep] = useState<'sit' | 'look' | 'ember'>('sit'), [help, setHelp] = useState('');
   const home = town ? '回鎮上休息' : '今天先休息';
-  const sylvie = portraitOf('sylvie', 'gentle'), warm = () => { onEmber(); setStep('ember'); };
+  const face = portraitOf(solo ? 'dragon' : 'sylvie', solo ? 'neutral' : 'gentle'), warm = () => { onEmber(); setStep('ember'); };
   return (
     <section className="sheet camp">
-      <div className="hearth">{sylvie && <img src={sylvie} alt="" />}<Fire /></div>
+      <div className="hearth">{face && <img src={face} alt="" />}<Fire /></div>
       <h2>營火夜談</h2>
       {step === 'look' && q ? <Look q={q} onAnswer={(c) => onAnswer(q, c)} onDone={warm} /> : <>
         <div className="scroll">
           {step === 'sit' ? (q
-            ? <p>你們退到路邊生了火。希爾薇說：「剛才有一題我也不太懂，要不要一起看？」</p>
-            : <p>你們退到路邊生了火。希爾薇說：「你每一題都答對了，是牠出手太快。下次留兩顆星，先立盾。」</p>)
-            : <><p>希爾薇從火堆裡撿了一塊還熱著的炭，用布包好交給你。「帶著吧，下一場用得上。」</p><p className="note">得到餘燼：下一場開場多 2 顆星，最多 5 顆。</p></>}
+            ? <p>你們退到路邊生了火。{solo ? '小龍把頭靠在你腿上。你想著剛才答錯的那一題。' : '希爾薇說：「剛才有一題我也不太懂，要不要一起看？」'}</p>
+            : <p>你們退到路邊生了火。{solo ? '你每一題都答對了，是牠出手太快。你想起希爾薇教過的：留兩顆星，先擋一次。' : '希爾薇說：「你每一題都答對了，是牠出手太快。下次留兩顆星，先立盾。」'}</p>)
+            : <><p>{solo ? '你照希爾薇教的，從火堆裡撿了一塊還熱著的炭，用布包好帶在身上。' : '希爾薇從火堆裡撿了一塊還熱著的炭，用布包好交給你。「帶著吧，下一場用得上。」'}</p><p className="note">得到餘燼：下一場開場多 2 顆星，最多 5 顆。</p></>}
           {spent && <p className="soft">剛才用掉的湯和木籤都還在行囊裡。</p>}
-          {times >= 3 && <div className="grow"><h3>換個方法</h3><p className="soft">「已經輸三次了，」希爾薇說，「換個做法試試看。你來選。」</p>
+          {times >= 3 && <div className="grow"><h3>換個方法</h3><p className="soft">{solo ? '已經輸三次了，換個做法試試看。' : '「已經輸三次了，」希爾薇說，「換個做法試試看。你來選。」'}</p>
             {hunger < 80 && <button type="button" className="quiet" onClick={onFeed}>先餵飽幼龍，龍息會更強</button>}
             {ally && <button type="button" className="quiet" disabled={!!help} onClick={() => { onAlly(ally); setHelp(ally); }}>{help ? `${help}答應了，會替你擋下第一擊` : `請${ally}來幫忙`}</button>}
             {time !== 'off' && <button type="button" className="quiet" onClick={onSlower}>{time === 'standard' ? '把沙漏換成大的（時間變長）' : '把沙漏收起來（不限時）'}</button>}

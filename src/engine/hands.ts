@@ -7,17 +7,20 @@ import type { Subject } from '../save/types.ts';
 import type { Difficulty } from './battle.ts';
 import { neat, SEEDS } from './gen.ts';
 import type { Hand, HandSkill, Task } from './hands-core.ts';
-import { SCIENCE3, SCIENCE5, SOCIAL3, SOCIAL5 } from './hands-lore.ts';
+import { SCIENCE, SOCIAL } from './hands-lore.ts';
 import { MATH3, MATH5 } from './hands-math.ts';
+import { MATH4, MATH6, MATH7 } from './hands-math467.ts';
 import { CHINESE3, CHINESE5, ENGLISH3, ENGLISH5 } from './hands-words.ts';
+import { CHINESE4, CHINESE6, CHINESE7, ENGLISH4, ENGLISH6, ENGLISH7 } from './hands-words467.ts';
 import { rng } from './mathgen-core.ts';
 
 export { judge, valueOf, written, type Hand } from './hands-core.ts';
 
 const ALL: Readonly<Partial<Record<Subject, Readonly<Record<number, readonly HandSkill[]>>>>> = {
-  chinese: { 3: CHINESE3, 5: CHINESE5 }, math: { 3: MATH3, 5: MATH5 }, english: { 3: ENGLISH3, 5: ENGLISH5 }, science: { 3: SCIENCE3, 5: SCIENCE5 }, social: { 3: SOCIAL3, 5: SOCIAL5 },
+  chinese: { 3: CHINESE3, 4: CHINESE4, 5: CHINESE5, 6: CHINESE6, 7: CHINESE7 }, math: { 3: MATH3, 4: MATH4, 5: MATH5, 6: MATH6, 7: MATH7 },
+  english: { 3: ENGLISH3, 4: ENGLISH4, 5: ENGLISH5, 6: ENGLISH6, 7: ENGLISH7 }, science: SCIENCE, social: SOCIAL,
 };
-/** 這個年級有哪些動手題；四、六、七年級是空的 */
+/** 這個年級有哪些動手題；不是三到七年級就是空的 */
 export const handSkills = (subject: Subject, grade: number): readonly HandSkill[] => ALL[subject]?.[grade] ?? [];
 
 export function hand(subject: Subject, grade: number, skill: string, level: Difficulty, seed: number): Hand | undefined {
