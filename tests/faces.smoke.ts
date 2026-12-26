@@ -12,6 +12,7 @@ import { questSchema, storyChapterSchema, zoneSchema } from '../src/content/sche
 import { objectsOf } from '../src/engine/map.ts';
 import { PEOPLE, faceOf, avatarOf, portraitOf } from '../src/ui/art.ts';
 import { Bubble } from '../src/ui/StoryPanel.tsx';
+import { Novel } from '../src/ui/Novel.tsx';
 import { bodyOf, isDrawn, SHEETS, zoneSheets } from '../src/ui/world/props.ts';
 import { FIGURES } from '../src/ui/world/figures.ts';
 import { foes } from '../src/content/foes.json';
@@ -22,16 +23,16 @@ test('石磨鎮閒聊共用小布的立繪，劇本保留表情，皮普不借�
   expect(boy.sprite).toBe(pip.sprite);
   expect(bodyOf(boy)).toBe('npc-bram');
   expect(bodyOf(pip)).not.toBe('npc-bram');
-  const talk = (who: string, face: string, compact: boolean, expr?: string) =>
-    renderToStaticMarkup(createElement(Bubble, { who, face, compact, expr, text: boy.talk![0]!, onNext: () => {} }));
-  const chat = talk(boy.name, PEOPLE[boy.name]!, true);
+  const talk = (who: string, face: string) => renderToStaticMarkup(createElement(Bubble, { who, face, text: boy.talk![0]!, onNext: () => {} }));
+  const chat = talk(boy.name, PEOPLE[boy.name]!);
   expect(chat).toContain('class="face"');
   expect(chat).toContain('boy-neutral.webp');
-  const story = talk(boy.name, faceOf(boy.sprite), false, 'sad');
+  const script = { id: 'demo', title: '', cast: {}, beats: [], quest: null, tale: null, nodes: { a: { type: 'line' as const, speaker: boy.sprite!, expr: 'sad' as const, text: '我找不到她。', next: 'b' } } };
+  const story = renderToStaticMarkup(createElement(Novel, { story: script, lines: ['a'], rest: [], onReach: () => {}, onNext: () => {} }));
   expect(story).toContain('class="portrait boy"');
   expect(story).toContain('boy-sad.webp');
-  expect(talk(pip.name, PEOPLE[pip.name]!, true)).not.toContain('boy-neutral.webp');
-  expect(talk('還沒畫的孩子', faceOf('boy', { boy: '還沒畫的孩子' }), true)).not.toContain('<img');
+  expect(talk(pip.name, PEOPLE[pip.name]!)).not.toContain('boy-neutral.webp');
+  expect(talk('還沒畫的孩子', faceOf('boy', { boy: '還沒畫的孩子' }))).not.toContain('<img');
 });
 
 test('小布、皮普和學徒庭的孩子都有自己的圖，地圖和說話者可取得同一人的立繪或頭像', () => {

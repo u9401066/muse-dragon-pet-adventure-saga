@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { isLost } from '../engine/made.ts';
 import type { Foe, Question } from '../content/schema.ts';
 import { BREATH, breathOf, type Breath } from '../engine/breath.ts';
-import { partner } from '../../assets/battle/trials/partner.ts';
+import { partnerTurn } from '../../assets/battle/trials/partner.ts';
 import { forecast } from '../../assets/battle/trials/forecast.ts';
 import { SKILL_ART } from './art-list.ts';
 import { airText } from './flow.ts';
@@ -43,7 +43,9 @@ function SpellBook({ duel, rules, spells, lacks, paused, choose, close }: {
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ dress, road, growth, foe, grade, time, world, team, tools, seen, wrong, story = {}, friend, rite, regalia, deck, start, voice = false, onEnd, onAnswer, onWin, onUse }: {
+export function BattlePanel({ command, dress, road, growth, foe, grade, time, world, team, tools, seen, wrong, story = {}, friend, rite, regalia, deck, start, voice = false, onEnd, onAnswer, onWin, onUse }: {
+  /** 正式遊戲由存檔管理，獨立試打可不傳入。 */
+  command?: { auto: boolean; change: (on: boolean) => void };
   /** 戰前換裝直接穿在存檔裡；路上的殘影不換 */ dress?: { save: SaveData; act: (a: GameAction) => Result };
   /** 設定裡開著英文配音 */ voice?: boolean; /** 旅途上的殘影，只在本場練習。 */ road?: boolean; /** 幼龍的名字與目前累計經驗 */ growth: { name: string; xp: number };
   foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[]; /** 讀過的故事 */ story?: Readonly<Record<string, { ending: string | null }>>;
@@ -85,7 +87,9 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
   /** 正在挑要吐哪一種氣息 */
   const [casting, setCasting] = useState(false);
   const [choosing, setChoosing] = useState(false);
-  const [assisted, setAssisted] = useState(false);
+  const [trialAuto, setTrialAuto] = useState(true);
+  const assisted = command?.auto ?? trialAuto;
+  const setAssisted = command?.change ?? setTrialAuto;
   const [ordered, setOrdered] = useState(false);
   const gain = (g: Gains) => setGot((s) => ({ xp: s.xp + g.xp, berries: s.berries + g.berries, coins: s.coins + g.coins, level: g.level ?? s.level, items: [...s.items, ...g.items], air: g.air ?? s.air }));
   const why = useRef<HTMLParagraphElement>(null);
@@ -202,7 +206,8 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
     setLeft(limit ?? 0); setPicked(null); setStruck([]); setNote(''); setCasting(false); setOrdered(false); setQ(next(d));
   };
   const enhanced = charged(duel);
-  const plan = assisted && !ordered && picked !== null ? partner(duel, rules) : undefined;
+  const turn = assisted && !ordered && picked !== null ? partnerTurn(duel, rules) : undefined;
+  const plan = typeof turn === 'string' ? undefined : turn;
   const forward = () => {
     if (playing) return;
     if (duel.foeHp <= 0) return setOver('won');
@@ -269,7 +274,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
   const planned = plan?.skill === 'breath' ? forecast(duel, rules, plan.air).name : plan?.skill === 'guard' ? '守護' : '合擊';
   const finishing = plan && cast(duel, plan.skill, rules, plan.skill === 'breath' ? plan.air : undefined).next.foeHp <= 0;
   const advice = ended ? '戰鬥結束' : ordered ? (playing ? '夥伴出招中' : '這回已出招')
-    : plan ? (finishing ? '用' + planned + '收尾' : '換題時用' + planned) + (enhanced ? '（加強）' : '') : '這回先存星星';
+    : plan ? (finishing ? '用' + planned + '收尾' : '換題時用' + planned) + (enhanced ? '（加強）' : '') : typeof turn === 'string' ? turn : '這回先存星星';
   const nameable = !choosing && !casting && !rite && live && !playing && canCall(duel, foe.hp);
   // 混進去的字整場不變，重開幾次也比對不出來
   const openName = () => setCalling(tilesOf(foe.inscription, duel.foeHp, foe.hp, foes.filter((f) => f.id !== foe.id).map((f) => f.inscription), steady(luck)));
@@ -307,7 +312,7 @@ export function BattlePanel({ dress, road, growth, foe, grade, time, world, team
             {clue && <p className="foe-clue">{clue}</p>}
             {team.hunger < 50 && <p className="note">{pet}餓著肚子，龍息會變弱。先餵飽牠會比較好。</p>}
             <p className="soft">{rite === 'heart' ? '每答對一題，石壁上的字就會亮起幾個。整句亮完，這一層就過了。' : rite ? '這裡只有難題。每答對一題，被刮掉的字就會浮現幾個。輸了也不會少掉任何東西，可以再試一次。' : '你答題，希爾薇和龍迎戰。答對能存星星，出招不占回合。'}</p></div>
-            <div className="partner-row">{toggle}<span>{assisted ? '你答題，換題時夥伴會自己出招。' : '連對三題，下一招會更強。'}</span></div>
+            <div className="partner-row">{toggle}<span>{assisted ? '夥伴會出招，你來答題。' : '連對三題，下一招會更強。'}</span></div>
             <div className="row outfit-row">
               {dress && racks(dress.save).length > 0 && <button type="button" className="quiet" onClick={() => setFitting(true)}>換裝備</button>}
               <button type="button" className="go" onClick={() => setIntro(false)}>{regalia ? '替禮甲喚名' : rite === 'heart' ? '開始試煉' : rite ? '開始解開詛咒' : '開始喚名'}</button>

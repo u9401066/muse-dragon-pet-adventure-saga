@@ -131,7 +131,7 @@
     },
     "a07": {
       "type": "narration",
-      "text": "他吹給你們聽。第一段，好聽。第二段，好聽。第三段，連草裡的蟋蟀都停下來聽。可是到了第四段，才吹第一個音，聲音就往上跳，變得又高又尖。傑洛難過地把笛子放下來。",
+      "text": "他吹給你們聽。第一段，好聽。第二段，好聽。第三段，連草裡的蟋蟀都停下來聽。可是到了第四段，才吹第一個音，聲音就往上跳，變得又高又尖。「你們聽，每次都是這裡！」傑洛放下笛子說。",
       "en": "Part one is good. Part two is good. Part three is good, too. Then comes part four. The note is too high.",
       "listen": "high",
       "next": "a08"
@@ -290,7 +290,7 @@
     },
     "b08": {
       "type": "narration",
-      "text": "傑洛張開嘴，卻答不出來。他低頭看自己的右手。有一根手指頭就在那個開著的孔旁邊，可是它一直縮著，從來沒有伸出去蓋住它。",
+      "text": "傑洛被問倒了。他低頭看自己的右手。有一根手指頭就在那個開著的孔旁邊，可是它一直縮著，從來沒有伸出去蓋住它。",
       "en": "He looks at the next finger. It does not move. It waits.",
       "listen": "next",
       "next": "b09"
@@ -319,7 +319,7 @@
     },
     "c03": {
       "type": "narration",
-      "text": "這一次，聲音沒有變尖！它低低的，穩穩的，一個音接著一個音吹下去。傑洛的眼睛睜得好大，可是他不敢停。蟋蟀不叫了，幼龍的尾巴也不搖了，大家都在聽。",
+      "text": "這一次，聲音沒有變尖！它低低的，穩穩的，一個音接著一個音吹下去。傑洛高興得想大叫，可是嘴巴要吹笛子，不能叫。你趕快摀住幼龍的嘴巴，怕牠先叫出來。",
       "en": "The note is not high now. It is low. It is right! No one says a word.",
       "listen": "low",
       "next": "c04"
@@ -348,7 +348,7 @@
     },
     "c07": {
       "type": "narration",
-      "text": "傑洛沒有聽見她的話。他正看著希爾薇剛才坐的地方，好像想起了什麼。他把右手張開，去量最底下的孔有多遠，又慢慢把手縮小，縮得像小孩子的手那麼小。",
+      "text": "傑洛沒有聽見她的話。他轉頭看自己的右手邊，希爾薇剛才就坐在那裡。他把右手張開，去量最底下的孔有多遠，又把手縮小，縮得像小孩子的手那麼小。",
       "en": "Jarro looks at the place by his side. Then he looks at his right hand. He makes it small.",
       "listen": "side",
       "next": "c08"
@@ -431,7 +431,7 @@
     },
     "c16": {
       "type": "narration",
-      "text": "天黑了，你們走回旅店，希爾薇走在最後面，手一直藏在披風裡。坡上起風了，風吹過籃子裡的笛子，明明沒有人在吹，它們卻全都發出了同一個低低的聲音。",
+      "text": "天黑了，你們走回旅店，希爾薇走在最後面，手一直藏在披風裡。坡上起風了，風吹過籃子，明明沒有人在吹，笛子卻全都發出同一個低低的聲音。幼龍趕快說：「這次也不是我喔！」",
       "en": "It is dark. The wind blows. No one plays. But all the flutes sing one low note.",
       "listen": "wind",
       "next": "z01"

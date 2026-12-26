@@ -175,7 +175,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "安格斯又鑽回船底下。過了一會兒，那隻手又伸出來，握成拳頭，在空中敲了兩下。“A nail, please.”",
+      "text": "安格斯又鑽回船底下，叩叩叩敲了幾下。那隻手又伸出來，握成拳頭，在空中敲了兩下。“A nail, please.”",
       "en": "The hand comes out again. It goes knock, knock. A nail, please.",
       "listen": "nail",
       "next": "c02"
@@ -221,7 +221,7 @@
     },
     "b03": {
       "type": "narration",
-      "text": "她把水桶放在船邊上。幼龍靠過來看，尾巴一掃，嘩！整桶水全倒進船裡。你們三個嚇得一動也不敢動。",
+      "text": "她把水桶放在船邊上。幼龍靠過來看，尾巴一掃，嘩！整桶水全倒進船裡。「不是我！」幼龍說。可是牠的尾巴還在滴水。",
       "en": "The dragon turns around. Its tail hits the pail. Splash! The water goes into the boat.",
       "listen": "water",
       "next": "b04"

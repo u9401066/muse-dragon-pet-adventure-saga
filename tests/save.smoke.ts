@@ -281,6 +281,25 @@ describe('edge：伺服器結算（Muse space）', () => {
     for (const actions of [[{ type: 'work', source: 'x', events: ['taskDone'] }], [{ type: 'roam', room: 'ai-kou', line: 'x' }], [{ type: 'win' }]]) expect(() => settleBatch(s, { id: 'x', actions }, T0, content)).toThrow();
     expect(() => settleBatch(null, { id: 'x', actions: [] }, T0, content)).toThrow('找不到');
   });
+  test('夥伴預設會出招，手動選擇隨存檔保留，舊檔與其他孩子獨立', () => {
+    const old = JSON.parse(JSON.stringify(s));
+    delete old.settings.autoSkills;
+    expect(s.settings.autoSkills).toBe(true);
+    expect(parseSave(old).settings.autoSkills).toBe(true);
+    const off = { type: 'autoSkills', on: false } as const;
+    const local = apply(s, off, T0, content).save;
+    const batch = { id: 'manual', actions: [off] };
+    const manual = settleBatch(old, batch, T0, content).save;
+    expect(local.settings.autoSkills).toBe(false);
+    expect(parseSave(JSON.parse(JSON.stringify(manual))).settings).toEqual(local.settings);
+    expect(settleBatch(manual, batch, T0, content).save.settings.autoSkills).toBe(false);
+    const back = settleBatch(manual, { id: 'back', actions: [{ type: 'autoSkills', on: true }] }, T0, content).save;
+    expect(back.settings).toEqual(s.settings);
+    expect(manual.settings.autoSkills).toBe(false);
+    expect(defaultSave().settings.autoSkills).toBe(true);
+    expect([manual.player.coins, manual.dragon.xp]).toEqual([s.player.coins, s.dragon.xp]);
+    expect(() => settleBatch(s, { id: 'bad', actions: [{ type: 'autoSkills', on: 'false' }] }, T0, content)).toThrow();
+  });
   test('作答時間與聲音可以改；格式不對整批退回，其他進度不變', () => {
     const { save } = settleBatch(s, { id: 'set', actions: [{ type: 'sound', on: false }, { type: 'time', mode: 'relaxed' }] }, T0, content);
     expect(save.settings).toEqual({ ...s.settings, sound: false, time: 'relaxed' });

@@ -4,16 +4,16 @@ import { steady } from '../engine/steady.ts';
 import { DialogueImages, upcoming } from '../../assets/runtime/dialogue.ts';
 import { Plate } from './Plate.tsx';
 import { Entry, Phrases } from './Entry.tsx';
-import { createContext, Fragment, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { StoryNode } from '../content/schema.ts';
-import type { Subtitle } from '../save/types.ts';
 import { faceOf, taleArt } from './art.ts';
 import { content, itemById, nameOf, type Script } from './content.ts';
 import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
 import { Retelling } from './Retelling.tsx';
-import { type Told, turnOf } from '../engine/retell.ts';
+import { Novel } from './Novel.tsx';
+import { ahead, type Flow, flows, land, stretchOf, type Told, turnOf } from '../engine/retell.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
-import { voice } from './voice.ts';
+import { Speech, voice } from './voice.ts';
 import { DeskContext, SIZES } from './desk.ts';
 import { Face } from './Face.tsx';
 import { TowerReply } from '../../assets/battle/masters/TowerReply.tsx';
@@ -28,28 +28,15 @@ const STANCE: Record<string, { stand: string; yield: string } | undefined> = { g
 export const Remark = ({ of }: { of: { title: string; text: string } }) => <aside className="remark"><b>手札小註・{of.title}</b><p>{of.text}</p></aside>;
 type Passage = Extract<StoryNode, { type: 'passage' }>;
 
-/** 配音與字幕設定，由 App 提供 */
-export const Speech = createContext<{ on: boolean; subtitle: Subtitle }>({ on: false, subtitle: 'zh' });
-export interface Spoken { key: string; en: string; speaker: string }
-
-export function Bubble({ who, compact, face, expr, plate, text, spoken, onBack, onNext }: { /** 往回看前面說過的話 */ onBack?: (() => void) | undefined; /** 劇情插圖，顯示在對話框上方 */ plate?: string | undefined; who?: string | undefined; compact?: boolean; /** 立繪代號 */ face?: string | undefined; expr?: string | undefined; text: string; spoken?: Spoken | undefined; onNext: () => void }) {
-  const { on, subtitle } = useContext(Speech);
+/** 走在路上和人閒聊、看東西：一次一句 */
+export function Bubble({ who, face, text, onNext }: { who: string; /** 立繪代號；東西沒有 */ face?: string | undefined; text: string; onNext: () => void }) {
   // 上一頁的連點不能把剛出現的這句也翻掉
   const born = useRef(performance.now());
-  const heard = on && !!spoken && voice.canSay(spoken.key), [shown, setShown] = useState(false);
-  useEffect(() => { if (heard) voice.say(spoken!); return () => voice.stop(); }, []);
-  // 沒有英文、或裝置出不了聲的「先聽再看」，都直接顯示文字
-  const mode: Subtitle = !spoken ? 'zh' : subtitle === 'listen' && (shown || !heard) ? 'both' : subtitle;
   return (
     <div className="talk">
-      {plate && <Plate src={plate} />}
-      {(onBack || heard) && <div className="say">{onBack && <button type="button" className="back" onClick={onBack}>往回看</button>}{heard && <><button type="button" onClick={() => voice.say(spoken!)}>再聽</button><button type="button" onClick={() => voice.say(spoken!, true)}>慢慢聽</button></>}</div>}
-      <button type="button" className="bubble" onClick={() => { if (performance.now() - born.current < 250) return; if (mode === 'listen') setShown(true); else onNext(); }}>
-        {who && face !== undefined && <Face code={face} name={who} expr={expr} large={!compact} />}
-        <span className="words">{who && <b>{who}</b>}
-          {(mode === 'both' || mode === 'en') && <span lang="en" className={mode === 'en' ? 'en only' : 'en'}>{spoken!.en}</span>}
-          {(mode === 'zh' || mode === 'both') && <span>{text}</span>}
-          {mode === 'listen' && <span className="soft">先聽聽看。聽完點這裡，看看寫了什麼。</span>}</span>
+      <button type="button" className="bubble" onClick={() => { if (performance.now() - born.current >= 250) onNext(); }}>
+        {face !== undefined && <Face code={face} name={who} />}
+        <span className="words"><b>{who}</b><span>{text}</span></span>
         <i className="more" aria-hidden="true">▾</i>
       </button>
     </div>
@@ -117,7 +104,7 @@ export function Page({ node, found, art, tale, sea, done, keep, q = 0, onDone, o
 }
 
 /** 一篇文字與它的題目。found、onLeave 只有手札裡的短篇會用到 */
-export function Reading({ node, art, found, keep, translation, known, onDone, onLeave, onAnswer }: { /** 海語讀物的中文對照，答完才給看 */ translation?: string | undefined; /** 以前就讀完過 */ known?: boolean; /** 書籤的代號 */ keep: string; art?: string | undefined; node: Pick<Passage, 'title' | 'text' | 'glossary' | 'questions'>; found?: string; onLeave?: () => void; onDone: () => void; onAnswer: (id: string, choice: number) => void }) {
+export function Reading({ node, art, found, keep, translation, known, back, onDone, onLeave, onAnswer }: { /** 回去看故事前面說了什麼 */ back?: React.ReactNode; /** 海語讀物的中文對照，答完才給看 */ translation?: string | undefined; /** 以前就讀完過 */ known?: boolean; /** 書籤的代號 */ keep: string; art?: string | undefined; node: Pick<Passage, 'title' | 'text' | 'glossary' | 'questions'>; found?: string; onLeave?: () => void; onDone: () => void; onAnswer: (id: string, choice: number) => void }) {
   const desk = useContext(DeskContext), [start] = useState(() => Math.min(desk.markOf(keep)?.q ?? 0, node.questions.length));
   const [index, setIndex] = useState(start - 1);
   /** 第 n 題（從 1 起算），0 是還在讀 */
@@ -141,7 +128,7 @@ export function Reading({ node, art, found, keep, translation, known, onDone, on
       }} />
       {done && <p className="why">{q.explanation}</p>}
       <div className="row">
-        <button type="button" className="quiet" onClick={() => setLetter(true)}>再讀一次文章</button>
+        {!done && back}<button type="button" className="quiet again" onClick={() => setLetter(true)}>再讀一次文章</button>
         {done && <button type="button" className="go" onClick={() => {
           if (index + 1 >= node.questions.length) { desk.mark(keep, null); return sea ? setOver(true) : onDone(); }
           setIndex(index + 1); setPicked([]); mark(index + 2);
@@ -229,7 +216,7 @@ function tornEdge(i: number, cols: number, total: number): string {
   ].join(', ')})`;
 }
 /** 把撕碎的信拼回去：點一片，再點它該放的位置。放對的會黏住，放錯的退回來 */
-export function Mend({ node, onDone }: { node: Extract<StoryNode, { type: 'mend' }>; onDone: () => void }) {
+export function Mend({ node, back, onDone }: { back?: React.ReactNode; node: Extract<StoryNode, { type: 'mend' }>; onDone: () => void }) {
   const { pieces, cols } = node, [order] = useState(() => shuffled(pieces.length));
   const [placed, setPlaced] = useState<(number | null)[]>(() => pieces.map(() => null));
   const [fixed, setFixed] = useState<number[]>([]);
@@ -261,7 +248,7 @@ export function Mend({ node, onDone }: { node: Extract<StoryNode, { type: 'mend'
       </div>
       {(says || done) && <p className="why" role="status">{done ? node.explanation : says}</p>}
       {done ? <button type="button" className="go" onClick={onDone}>拼好了</button>
-        : <button type="button" className="go" disabled={placed.includes(null)} onClick={check}>黏上去</button>}
+        : <div className="row">{back}<button type="button" className="go" disabled={placed.includes(null)} onClick={check}>黏上去</button></div>}
     </section>
   );
 }
@@ -286,9 +273,12 @@ export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer
   const turns = useRef<string[]>([]);
   const spend = () => turns.current.splice(0);
   const [past, setPast] = useState<Told[] | null>(null);
-  /** 分岔不會停留，直接走到成立的那一邊 */
-  const land = (to: string): string => { let n = story.nodes[to]!; while (to !== until && n.type === 'branch') { to = holds(n.if.flag) ? n.then : n.else; turns.current.push(turnOf(to)); n = story.nodes[to]!; } return to; };
-  const [id, setId] = useState(() => { turns.current = []; return land(at); });
+  const settle = (to: string) => { const s = land(story.nodes, to, until, holds); turns.current.push(...s.turns); return s.id; };
+  const [id, setId] = useState(() => { turns.current = []; return settle(at); });
+  /** 這一頁上讀過的旁白與對話。中途回來，照存檔把前面幾句排回去 */
+  const [lines, setLines] = useState<readonly string[]>(() => { const t = told(); return t.at(-1)?.id === id ? stretchOf(t) : flows(story.nodes[id]) ? [id] : []; });
+  /** 換了幾頁 */
+  const leaf = useRef(0);
   const node = story.nodes[id]!, desk = useContext(DeskContext), remark = (story.tale ?? story.quest)?.remark;
   const [pictures] = useState(() => new DialogueImages());
   useEffect(() => {
@@ -296,35 +286,43 @@ export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer
     return undefined;
   }, [story, id, until, past, pictures]);
   useEffect(() => { if (node.type === 'battle') onBattle(node.foe, node.next, spend()); else onAt(id, spend()); }, [id]);
-  const go = (next: string, option?: number) => { if (option !== undefined) turns.current.push(turnOf(next, option)); const to = land(next); if (to === until) onStop(spend()); else setId(to); };
+  const go = (next: string, option?: number, read = lines) => {
+    if (option !== undefined) turns.current.push(turnOf(next, option));
+    const to = settle(next), on = flows(node);
+    if (to === until) return onStop(spend());
+    if (!on) leaf.current++;
+    setLines(flows(story.nodes[to]) ? [...(on ? read : []), to] : on ? read : []); setId(to);
+  };
   // 剛開口的第一句沒有前文可看
   const onBack = told().length > 1 ? () => { voice.stop(); setPast(told()); } : undefined;
   const back = onBack && <button type="button" className="quiet" onClick={onBack}>往回看</button>;
   if (intro) return <section className="sheet low intro"><p className="count">前情提要</p><h2>{actTitle(story.id)}</h2><p>{intro}</p><button type="button" className="go" onClick={() => setIntro(undefined)}>開始</button></section>;
   const page = show();
   return <>{page}{past && <Retelling story={story} told={past} latest done="接著讀" onClose={() => setPast(null)} />}</>;
+  function novel(foot?: React.ReactNode) {
+    const rest = desk.pace === 'whole' && !foot ? ahead(story.nodes, id, until, holds) : [];
+    /** 整段展開時讀到 rest 的第幾格，經過的岔路一起記下 */
+    const reach = (n: number) => { const read = [...lines, ...rest.slice(0, n).map((r) => r.id)]; turns.current.push(...rest.slice(0, n).flatMap((r) => r.turns)); return read; };
+    return <Novel key={leaf.current} story={story} lines={lines} rest={rest.map((r) => r.id)} foot={foot} onBack={told()[0]?.id !== lines[0] ? onBack : undefined}
+      onReach={(i) => { const read = reach(i + 1); setLines(read); setId(read.at(-1)!); }}
+      onNext={() => { const read = reach(rest.length); go((story.nodes[read.at(-1)!] as Flow).next, undefined, read); }} />;
+  }
   function show() {
-  const spoken = (speaker: string, en?: string): Spoken | undefined => (en ? { key: `${story.id}/${id}`, en, speaker } : undefined);
   switch (node.type) {
-    case 'narration': return <Bubble key={id} onBack={onBack} plate={taleArt(story.id, id)} text={node.text} spoken={spoken('narrator', node.en)} onNext={() => go(node.next)} />;
-    case 'line': return <Bubble key={id} onBack={onBack} plate={taleArt(story.id, id)} who={nameOf(node.speaker, story.cast)} face={faceOf(node.speaker, story.cast)} expr={node.expr} text={node.text} spoken={spoken(node.speaker, node.en)} onNext={() => go(node.next)} />;
+    case 'narration': case 'line': return novel();
     case 'tale': return <Page key={id} tale node={node} art={taleArt(story.id, id)} done="翻到下一頁" keep={`${story.id}/${id}`} onDone={() => { desk.mark(`${story.id}/${id}`, null); go(node.next); }} />;
-    case 'passage': return <Reading key={id} keep={`${story.id}/${id}`} node={node} art={taleArt(story.id, id)} onAnswer={onAnswer} onDone={() => go(node.next)} />;
+    case 'passage': return <Reading key={id} back={back} keep={`${story.id}/${id}`} node={node} art={taleArt(story.id, id)} onAnswer={onAnswer} onDone={() => go(node.next)} />;
     case 'testify': return <Testimony key={id} back={back} node={node} cast={story.cast} onDone={() => go(node.next)} />;
-    case 'mend': return <Mend key={id} node={node} onDone={() => go(node.next)} />;
+    case 'mend': return <Mend key={id} back={back} node={node} onDone={() => go(node.next)} />;
     case 'order': return <Order key={id} back={back} node={node} onDone={() => go(node.next)} />;
     case 'choice': {
       // 「三個辦法都試試」這類會回來的選擇：試過的打勾；全部試過就都能再選，不會卡住
       const tried = node.options.map((o) => (o.effects ?? []).some((e) => e.kind === 'flag' && holds(e.flag))), all = tried.every(Boolean);
-      return (
-      <section className="sheet low">
-        <h2 className="ask">{node.prompt}</h2>
+      const ask = <><h2 className="ask">{node.prompt}</h2>
         <div className="choices">{steady(`${story.id}/${id}`, node.options.length).map((i) => ({ o: node.options[i]!, i })).map(({ o, i }) => (
           <button key={o.text} type="button" className="choice" disabled={tried[i] && !all} onClick={() => { for (const e of o.effects ?? []) { if (e.kind === 'flag') onFlag(e.flag); if (e.kind === 'grade') onGrade(e.grade); } go(o.next, i); }}>{o.text}{tried[i] && !all && <b>試過了</b>}</button>
-        ))}</div>
-        {back}
-      </section>
-      );
+        ))}</div></>;
+      return lines.length ? novel(ask) : <section className="sheet low">{ask}{back}</section>;
     }
     case 'ending': return (
       <section className="sheet low ending"><p className="count">{story.quest || story.tale ? story.title : `${story.title}　完`}</p><h2><Phrases text={node.title} /></h2>

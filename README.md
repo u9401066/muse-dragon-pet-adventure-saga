@@ -80,6 +80,7 @@
 - [docs/play-ideas.md](docs/play-ideas.md)：玩法提案，以及挑戰失敗之後怎麼辦
 - [docs/taiwan.md](docs/taiwan.md)：台灣的特有種、地名與山海怎麼放進故事
 - [docs/volume-plan.md](docs/volume-plan.md)：份量計畫，要多少任務才有預期的遊戲時間
+- [docs/long-reading.md](docs/long-reading.md)：每一段連續閱讀有多少字，哪裡太長、哪裡太碎（自動產生）
 - [docs/story-plan.md](docs/story-plan.md) — **主線與支線總規劃**（五個年級、三條支線，含全劇祕密）
 - [docs/quest-list.md](docs/quest-list.md) — **任務總表**：主線、支線、夥伴與龍、雁歸驛，含狀態、玩法與均衡表（含全劇祕密）
 - [docs/chapter-beats.md](docs/chapter-beats.md) — **分幕大綱**：還沒寫的十四章、六年級的對證與伏筆總表（含全劇祕密）

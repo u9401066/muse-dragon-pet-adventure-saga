@@ -86,7 +86,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "靠門的碗旁邊有一個盤子，又空了。瑪莎把盤子拿起來，翻過去看看底下，再放回原位。她的眼睛紅紅的，嘴角卻在笑，你看不出來她到底是難過還是高興。",
+      "text": "靠門的碗旁邊有一個盤子，又空了。瑪莎把盤子拿起來，翻過去看看底下，再放回原位。「又不見了。」她說。奇怪的是，東西不見了，她一點也不生氣，還一邊哼歌一邊擦盤子。",
       "en": "The plate is empty again. Martha looks under it. Is she sad? Is she happy?",
       "listen": "empty",
       "next": "a02"
@@ -492,13 +492,13 @@
     },
     "c19": {
       "type": "narration",
-      "text": "蒂莉張開嘴，又閉起來。她看看你，看看希爾薇，最後看著那五塊派。她認真存了五天，竟然忘了先問阿姨的生日是哪一天！",
+      "text": "「是……是冬天？還是春天？」蒂莉說。這五塊派，哪一塊是哪一天的，她全都記得。可是她認真存了五天，竟然忘了先問阿姨的生日是哪一天！",
       "en": "Tilly opens her mouth. She doesn't know! She did not ask.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "text": "你們陪蒂莉回到旅店。她把木板放在長桌上，低著頭，等著挨罵。瑪莎看看派，再看看女兒凍紅的手，全明白了。她把那雙冰冰的手拉過來，用圍裙包住。",
+      "text": "你們陪蒂莉回到旅店。她把木板放在長桌上，低著頭，等著挨罵。瑪莎看看派，再看看女兒凍紅的手，就知道派是誰拿的了。她把那雙冰冰的手拉過來，用圍裙包住。",
       "en": "Tilly puts the pie on the table. She looks down. Martha takes her cold hands.",
       "listen": "hands",
       "next": "d02"
@@ -519,7 +519,7 @@
     },
     "d04": {
       "type": "narration",
-      "text": "原來珂拉還沒有回來。瑪莎往門口看了一眼，低下頭，把臉貼在蒂莉的頭髮上。「不是阿姨，可是我很高興是妳。」她說，「真的很高興。」",
+      "text": "「那就是說，珂拉沒有回來過。」瑪莎往門口看了一眼，又說：「不是妳阿姨，可是我很高興是妳。」她把蒂莉抱過來，抱得好緊，蒂莉的鼻子都被壓扁了。",
       "en": "Martha looks at the door one more time. Then she looks at Tilly. I am happy it was you, she says.",
       "listen": "happy",
       "next": "d05"

@@ -1,0 +1,95 @@
+diff --git a/src/save/actions.ts b/src/save/actions.ts
+index 33331a11..cebb6da0 100644
+--- a/src/save/actions.ts
++++ b/src/save/actions.ts
+@@ -76,4 +76,5 @@ export type GameAction =
+   | { type: 'voice'; on: boolean }
+   | { type: 'encounters'; on: boolean }
++  | { type: 'autoSkills'; on: boolean }
+   | { type: 'text'; size: TextSize }
+   | { type: 'pace'; pace: Pace }
+@@ -427,4 +428,5 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+     case 'grade': save.player.grade = action.grade; progress.lighthouses = lightsOf(save); break;
+     case 'voice': save.settings.voice = action.on; break;
++    case 'autoSkills': save.settings.autoSkills = action.on; break;
+     case 'encounters': save.settings.encounters = action.on; break;
+     case 'text': save.settings.text = action.size; break;
+diff --git a/src/save/schema.ts b/src/save/schema.ts
+index 2014798f..33b21ceb 100644
+--- a/src/save/schema.ts
++++ b/src/save/schema.ts
+@@ -56,4 +56,5 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
+   daily: z.object({ date: z.string(), careXp: count, careBond: count, workXp: count, found: count, practiced: z.array(z.string()), haggled: z.enum(['won', 'lost']).nullable(), rested: z.boolean().default(false) }),
+   settings: z.object({
++    autoSkills: z.boolean().default(true),
+     encounters: z.boolean().default(true), text: z.enum(TEXT_SIZES).default('medium'), pace: z.enum(PACES).default('line'),
+     sound: z.boolean(), reducedMotion: z.boolean(), zhuyin: z.boolean(), time: z.enum(['standard', 'relaxed', 'off']),
+diff --git a/src/save/server.ts b/src/save/server.ts
+index 53a89ecf..6ff242e4 100644
+--- a/src/save/server.ts
++++ b/src/save/server.ts
+@@ -19,4 +19,5 @@ const actionSchema = z.discriminatedUnion('type', [
+   z.object({ type: z.literal('dictate'), id: text, text: z.string().max(80) }),
+   z.object({ type: z.literal('hand'), id: text, text: z.string().max(400) }),
++  z.object({ type: z.literal('autoSkills'), on: z.boolean() }),
+   z.object({ type: z.literal('voice'), on: z.boolean() }), z.object({ type: z.literal('encounters'), on: z.boolean() }), z.object({ type: z.literal('text'), size: z.enum(TEXT_SIZES) }), z.object({ type: z.literal('pace'), pace: z.enum(PACES) }),
+   z.object({ type: z.literal('bookmark'), key: text, mark: z.object({ q: z.number().int().min(0).max(30), y: z.number().int().min(0).max(999) }).nullable() }), z.object({ type: z.literal('subtitle'), mode: z.enum(['zh', 'both', 'en', 'listen']) }),
+diff --git a/src/save/types.ts b/src/save/types.ts
+index cb0dfa4d..be887756 100644
+--- a/src/save/types.ts
++++ b/src/save/types.ts
+@@ -205,4 +205,6 @@ export interface SaveData {
+     /** 大地圖上會不會遇見失名者的影子（SPEC §2.11） */
+     encounters: boolean;
++    /** 換題時由希爾薇和龍選招，依存檔記住上次的選擇。 */
++    autoSkills: boolean;
+     /** 閱讀文字的大小 */
+     text: TextSize;
+@@ -267,5 +269,5 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
+     workXpLog: [],
+     daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false },
+-    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', encounters: true, text: 'medium', pace: 'line' },
++    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', encounters: true, autoSkills: true, text: 'medium', pace: 'line' },
+     sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [] },
+   };
+diff --git a/src/ui/App.tsx b/src/ui/App.tsx
+index 58f53cb4..359af3d5 100644
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -429,5 +429,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+         </section>
+       )}
+-      {o?.kind === 'battle' && world && save && <BattlePanel dress={{ save, act }} growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={o.fight.curse === REGALIA} foe={rival(o.fight, save)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
++      {o?.kind === 'battle' && world && save && <BattlePanel
++        command={{ auto: save.settings.autoSkills, change: on => act({ type: 'autoSkills', on }) }}
++        dress={{ save, act }} growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={o.fight.curse === REGALIA} foe={rival(o.fight, save)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
+         team={teamFor(save, o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} story={save.progress.story} voice={save.settings.voice} friend={!rite(o.fight) && save.progress.restored.includes(o.fight.foe)}
+         onAnswer={(q: Question, choice) => act({ type: 'answer', id: q.id, choice }).gains}
+diff --git a/tests/save.smoke.ts b/tests/save.smoke.ts
+index 21437324..0d043a9b 100644
+--- a/tests/save.smoke.ts
++++ b/tests/save.smoke.ts
+@@ -282,4 +282,23 @@ describe('edge：伺服器結算（Muse space）', () => {
+     expect(() => settleBatch(null, { id: 'x', actions: [] }, T0, content)).toThrow('找不到');
+   });
++  test('夥伴預設會出招，手動選擇隨存檔保留，舊檔與其他孩子獨立', () => {
++    const old = JSON.parse(JSON.stringify(s));
++    delete old.settings.autoSkills;
++    expect(s.settings.autoSkills).toBe(true);
++    expect(parseSave(old).settings.autoSkills).toBe(true);
++    const off = { type: 'autoSkills', on: false } as const;
++    const local = apply(s, off, T0, content).save;
++    const batch = { id: 'manual', actions: [off] };
++    const manual = settleBatch(old, batch, T0, content).save;
++    expect(local.settings.autoSkills).toBe(false);
++    expect(parseSave(JSON.parse(JSON.stringify(manual))).settings).toEqual(local.settings);
++    expect(settleBatch(manual, batch, T0, content).save.settings.autoSkills).toBe(false);
++    const back = settleBatch(manual, { id: 'back', actions: [{ type: 'autoSkills', on: true }] }, T0, content).save;
++    expect(back.settings).toEqual(s.settings);
++    expect(manual.settings.autoSkills).toBe(false);
++    expect(defaultSave().settings.autoSkills).toBe(true);
++    expect([manual.player.coins, manual.dragon.xp]).toEqual([s.player.coins, s.dragon.xp]);
++    expect(() => settleBatch(s, { id: 'bad', actions: [{ type: 'autoSkills', on: 'false' }] }, T0, content)).toThrow();
++  });
+   test('作答時間與聲音可以改；格式不對整批退回，其他進度不變', () => {
+     const { save } = settleBatch(s, { id: 'set', actions: [{ type: 'sound', on: false }, { type: 'time', mode: 'relaxed' }] }, T0, content);

@@ -289,7 +289,7 @@
     },
     "b03": {
       "type": "narration",
-      "text": "芬恩又比了一次：兩隻手搓一搓，抖一抖，再伸出兩根手指頭，喀嚓一下。丹尼看著那雙手，嘴巴越張越大，好像想起來了。",
+      "text": "芬恩又比了一次：兩隻手搓一搓，抖一抖，再伸出兩根手指頭，喀嚓一下。丹尼看著看著，自己的手也跟著搓一搓，抖一抖。他想起來了！",
       "en": "Finn shows it with his hands. Danny looks at them. Oh, no!",
       "listen": "hands",
       "next": "b04"
@@ -450,7 +450,7 @@
     },
     "b12": {
       "type": "narration",
-      "text": "你把帳本念完了。芬恩聽到最後一行，臉都紅了。他拿起筆，把「一定是聽懂了」畫掉，畫完又描粗了一點。",
+      "text": "你把帳本念完了。芬恩聽到最後一行，馬上搖搖手，說這一行寫錯了。他拿起筆，把「一定是聽懂了」畫掉，怕以後翻到沒看清楚，又描粗了一點。",
       "en": "You read the book out loud. Finn takes his pen. He puts a line on the last part.",
       "listen": "pen",
       "next": "b13"
