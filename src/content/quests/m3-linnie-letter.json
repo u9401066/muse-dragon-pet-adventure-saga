@@ -1,0 +1,708 @@
+{
+  "questId": "m3-linnie-letter",
+  "title": "林妮送來大書記的信",
+  "curriculum": [
+    "國 Be-II-4",
+    "國 Ad-II-2",
+    "社 Cb-II-1"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 6,
+  "status": "published",
+  "zone": "crossroads-inn",
+  "giver": "林妮",
+  "note": "雨下了六天，旅店來了一個全身溼透的抄寫士。她帶來大書記的信，請哈洛把第六支路標先拿下來。哈洛氣得不想喝湯。",
+  "needs": [
+    "done:q3-always-east"
+  ],
+  "cast": {
+    "harold": "哈洛",
+    "innkeeper": "佩拉",
+    "shipwright": "班諾",
+    "apprentice": "林妮"
+  },
+  "beats": [
+    {
+      "object": "hall-counter",
+      "at": "a01",
+      "until": "c01",
+      "objective": "雨下了六天，旅店門外有「叮、叮」的聲音。快到大廳去看看是誰來了"
+    },
+    {
+      "object": "harold",
+      "at": "c01",
+      "until": "d01",
+      "objective": "林妮帶來一封大書記寫的信。去櫃檯旁邊，聽哈洛把信念出來"
+    },
+    {
+      "object": "m3inn-linnie",
+      "at": "d01",
+      "until": "g01",
+      "objective": "哈洛還在生氣。林妮有話要說，去她的桌子旁邊坐下"
+    },
+    {
+      "object": "pella",
+      "at": "g01",
+      "until": "h01",
+      "objective": "幼龍聽到「米缸」就不見了。廚房裡有聲音，去看看牠在做什麼"
+    },
+    {
+      "object": "post",
+      "at": "h01",
+      "objective": "你覺得大書記的話也有道理。搬梯子到路口，看看那支牌子該不該拆"
+    }
+  ],
+  "adds": [
+    {
+      "id": "m3inn-linnie",
+      "kind": "npc",
+      "sprite": "apprentice",
+      "name": "林妮",
+      "at": [
+        3,
+        5
+      ],
+      "room": "inn-hall",
+      "when": "before",
+      "talk": [
+        "我的襪子還沒有乾。不過墨水都好好的，一滴也沒有漏。",
+        "請不要在我旁邊說「大人」兩個字。我會忍不住站起來鞠躬，湯就會灑出去。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "pella",
+      "talk": [
+        "米缸底下已經沒有餅了，不要再去看了！……新的藏在哪裡，我才不說。",
+        "荷蒂阿嬤把紙收在米缸底下，我把餅收在米缸底下。最要緊的東西，都要放在廚房裡。"
+      ]
+    },
+    {
+      "object": "window-guest",
+      "talk": [
+        "我刻的那扇窗子，沒有送去給誰核對。可是我知道，那是我家。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "五月八日，雨已經下了六天。溪水漲得好高，走不了的客人擠在大廳裡，有的下棋，有的烤襪子。佩拉到處問：「誰看到我的乾抹布？」",
+      "en": "It is the eighth of May. It rains and rains. Six days! The guests cannot leave. They sit in the hall and dry their socks.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "這時候，門外「叮」的一聲。過了一會兒，又「叮」的一聲，越來越近。下棋的人停下手，大家都看著大門。",
+      "en": "Then there is a sound. Ding! And again. Ding! It comes near. Everyone looks at the door.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "是賣鈴鐺的人嗎？還是一隻戴著鈴鐺、沒有帶傘的羊？",
+      "en": "Is it a man with bells? Or a sheep with a bell and no umbrella?",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "林妮一進門就跌了一跤",
+      "text": "大門推開了。一個年輕人站在門口，從頭髮到鞋子都在滴水。她的斗篷沒有穿在身上，全圍在腰上，包成好大一團。\n\n「請問，這裡是岔路——」她跨過門檻，鞋底一滑，咚的一聲坐在地上。\n\n叮叮叮叮叮！一共響了五聲。\n\n哈洛跑過去要扶她，她卻舉起一隻手，請他等一下。她坐在水裡，把斗篷一層一層打開，裡面露出五個小玻璃瓶。她一瓶一瓶拿到燈下看，看完最後一瓶，才鬆了一口氣。「都沒有破。」\n\n「那妳的膝蓋呢？」佩拉問。\n\n「膝蓋？」她低頭看了一眼，「膝蓋不會漏，沒關係。」\n\n她叫林妮，今年十九歲，是書塔的抄寫士。書塔就是幫全王國抄書、核對字的地方。這是她第一次自己一個人出門辦事，走了六天，雨也下了六天。前天過溪的時候，她踩空了，整個人掉進水裡，兩隻手把墨水舉得高高的，舉到對岸才放下來。昨天又有一隻鵝追了她好長一段路。「我都沒有哭。」她說，「不過，那隻鵝真的很兇。」\n\n佩拉拿來毯子，哈洛盛來熱湯。林妮喝了兩口，看見爐子旁邊有一條小龍，又看見小龍旁邊坐著你。她的眼睛越睜越大，湯匙掉回碗裡。\n\n「念得出淡字的孩子，還帶著一條龍……」她站了起來，「去年九月，大人派我去學徒庭接一個孩子。我到的時候，老師說，他昨天出發了。」\n\n她指著你，毯子從肩膀上滑下來也不知道。\n\n「原來你就是我晚一天的那個人！」",
+      "glossary": [
+        {
+          "word": "門檻",
+          "meaning": "門口底下那條橫著的木頭"
+        },
+        {
+          "word": "抄寫士",
+          "meaning": "專門幫人把字抄得又清楚又正確的人"
+        }
+      ],
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你從來不知道，去年有一個人在後面追你，追了好遠。要是她早到一天，你會先跟她去書塔，就不會走到石磨鎮，也不會坐在這裡了。",
+      "en": "Last year, someone ran after you. You did not know! One day earlier, and you would be in the Book Tower now.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "我追到第一個岔路，不知道你往哪邊走，只好回去。大人沒有罵我。他說，下次早一點出門就好。",
+      "en": "I ran after you, but I lost you. The Master was not angry. He said, \"Next time, leave early.\"",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "她一說到「大人」，就對著牆壁鞠了一個躬，腰上的五瓶墨水也跟著響：叮。",
+      "en": "When she says \"the Master,\" she bows. And the five bottles go, ding!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "真的耶！我也要試試看。大人！大人！大人！",
+      "en": "Can I try? The Master! The Master! The Master!",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "叮，叮，叮。林妮連鞠了三個躬，臉都紅了。「拜託，不要再說了。」她從懷裡拿出一個油紙包，「啊，我是來送信的。這封信要當面交給老闆哈洛先生。」",
+      "en": "Ding, ding, ding. Linnie bows three times. Her face is red. \"Please stop!\" she says. \"I have a letter for Mr. Harold.\"",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "哈洛把手擦乾淨，用兩隻手接過信。信封上的字一筆一畫，整整齊齊。大廳安靜下來。寫信的人是賽勒斯，書塔的大書記，全王國最會寫字的人。",
+      "en": "Harold takes the letter with two hands. The hall is quiet. The letter is from Cyrus, the head of the Book Tower.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "harold",
+      "expr": "surprised",
+      "text": "真的是賽勒斯大人的字！我小時候學寫字，天天照著他的字帖描。他居然寫信給我！",
+      "en": "It is really his hand! When I was a boy, I learned to write from his book. And he writes to me!",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "大書記請哈洛拿下第六支路標",
+      "text": "哈洛站在櫃檯後面，把信大聲念給大家聽。\n\n這封信寫得真好。最前面先稱讚旅店的路標，說字寫得端正，釘得牢固，守著一個路口三十年，並不容易。哈洛念到這裡，背挺得直直的，還把紅背心的釦子扣好。\n\n「您怕別人走錯路，想得這樣周到，我很佩服。」\n\n「大書記佩服你耶！」佩拉小聲說。哈洛笑得鬍子都翹了起來。\n\n再往下念，他的聲音就慢了。\n\n信上說，路標上的字，有人會照著走，也有人會照著抄。抄錯一個字，就不知道會傳到哪裡去了。所以書塔的規矩，是先核對，再立牌。第六支牌子上沒有字，書塔的總表上也沒有這條路。\n\n「能不能請您，」哈洛念，「先取下來，好好收著？」\n\n屋簷上的水滴滴答答，沒有人說話。窗邊的班諾放下湯匙。那支牌子上有一扇點著燈的窗子，是他親手刻的。他沒有生氣，只是把椅子又往東南邊挪了一點。\n\n哈洛把信翻過來，背面是空的。他又翻回正面，從第一行找到最後一行。寫字、墨水、規矩，信裡都說到了，連「天雨路滑，請多保重」都寫了。信封裡另外附了一張路名表，說每一條都核對過，請他放心使用。\n\n「他怎麼沒有問，」哈洛抬起頭，「有沒有人在這個路口走丟？」\n\n林妮抱著空碗，答不出來。",
+      "glossary": [
+        {
+          "word": "端正",
+          "meaning": "整整齊齊，不歪不斜"
+        },
+        {
+          "word": "核對",
+          "meaning": "和原來的對照，看看有沒有錯"
+        },
+        {
+          "word": "總表",
+          "meaning": "把所有資料都收在一起的那一張表"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是，書塔那麼遠，大書記怎麼知道我們這裡多了一支牌子？",
+      "en": "But the Book Tower is far away. How does he know about our sign?",
+      "next": "c03b"
+    },
+    "c03b": {
+      "type": "branch",
+      "if": {
+        "flag": "report-ruts"
+      },
+      "then": "c04a",
+      "else": "c04b"
+    },
+    "c04a": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "路塔轉來一張巡路員的回報，寫著：「五支，對。另有一支，不在表上。地上有舊車轍，往東南去。」大人看完，當天就寫了這封信。",
+      "en": "A man from the Road Tower wrote it. \"Five signs. One more, not on the list. Old wheel marks go southeast.\" The Master read it.",
+      "next": "c05"
+    },
+    "c04b": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "路塔轉來一張巡路員的回報，寫著：「五支，對。另有一支，不在表上。角落刻著三道水波。」大人看完，當天就寫了這封信。",
+      "en": "A man from the Road Tower wrote it. \"Five signs. One more, not on the list. It has three little waves.\" The Master read it.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "那是韋德寫的，也是你告訴他的。他說會照實寫，真的一個字也沒有改。你還以為，路塔的人看了回報，會來走一走那條路。結果沒有人來，來的是一封信。",
+      "en": "Wade wrote that, and you told him. You hoped someone would come and see the road. But nobody came. Only a letter came.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "harold",
+      "expr": "determined",
+      "text": "寫這封信的人，一定沒有自己走過路！牌子拿掉了，路還在那裡，人還是會走進去啊！",
+      "en": "The man with this pen never walked on a road! No sign, but the road is still there! People will still go in!",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "不是的！大人他……他走過好多好多路！我一急就說不清楚。明天，等我想好了，我再說給你們聽，好不好？",
+      "en": "No! The Master walked on many, many roads! I cannot tell it well now. Can I tell you tomorrow?",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "那天晚上，哈洛沒有來喝湯。林妮把襪子掛到爐架上，搬了小板凳坐到你旁邊，從背上那捲紙裡抽出一張圖。圖上畫著一座塔，她的手指停在最上面那一扇窗。",
+      "en": "That night, Harold does not come for soup. Linnie sits next to you. She has a picture of a tower. She points to the top window.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "smile",
+      "text": "這是書塔裡最好的房間，窗子好大，看得到一整片森林。床是軟的，筆也是最好的。那是留給眼睛特別好的孩子住的。",
+      "en": "This is the best room in the tower. It has a big window. The bed is soft. It is for a child with very good eyes.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "你看得見別人看不見的字，大人一直想見你。等雨停了，你要不要跟我一起回去？",
+      "en": "You can see the words. We cannot. The Master wants to meet you. After the rain, will you come with me?",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "你的心跳得好快。從來沒有人替你留過一間房間。那裡有那麼多書，說不定也有人知道，字為什麼會變淡，又要怎麼樣才會回來。",
+      "en": "Your heart goes fast. A room, just for you! And so many books! Maybe someone there knows why words go away.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "choice",
+      "prompt": "你想先問林妮哪一件事？",
+      "options": [
+        {
+          "text": "以前住在那裡的孩子，後來去哪裡了？",
+          "next": "c13a"
+        },
+        {
+          "text": "幼龍也可以一起住嗎？",
+          "next": "c13b"
+        },
+        {
+          "text": "我可以想一想，再回答妳嗎？",
+          "next": "c13c"
+        }
+      ]
+    },
+    "c13a": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "我到書塔的時候，房間已經空了。聽說他們長大以後，都到各地去替人抄東西。叫什麼名字……我沒有問。奇怪，我怎麼沒有問呢？",
+      "en": "The room was empty when I came. Now they are big, and they write for people. Their names? I did not ask. Why did I not ask?",
+      "next": "c14"
+    },
+    "c13b": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "規矩上寫，塔裡不可以養會吐火的動物。可是牠是你的朋友，不是養的，對不對？這一條，我回去幫你們問清楚。",
+      "en": "The rule says, no pets with fire. But he is your friend, not your pet. I will ask about it.",
+      "next": "c14"
+    },
+    "c13c": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "當然可以！房間空著，不會跑掉。我每次做決定，都要先在紙上寫三遍呢。",
+      "en": "Of course! The room will wait. When I choose something, I write it down three times first.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "幼龍忽然叫了你的名字，叫得比平常大聲好多。下棋的人停下來，連樓上的客人都探頭出來看。",
+      "en": "Then the dragon calls your name. It is so loud! Everyone stops and looks at him.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "沒有啊，我只是叫叫看。……你的湯要涼了。",
+      "en": "Nothing. I just wanted to say it. Your soup is getting cold.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "你低頭一看，碗早就空了。幼龍把尾巴繞在你的腳上，繞了兩圈，一整個晚上都沒有放開。",
+      "en": "But your bowl is empty. The dragon puts his tail around your foot. All night, he does not let go.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "第二天早上，雨還在下。哈洛端湯給林妮，碗放得好用力，湯都灑出來了。林妮把五瓶墨水從腰帶上解下來，在桌上排成一排，這樣鞠躬的時候就不會響了。",
+      "en": "In the morning, it still rains. Harold is still angry. Linnie takes off her five bottles. Now she can bow, and there is no ding.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "determined",
+      "text": "老闆，請你聽我說一件事，是大書記年輕時候的事。你聽完要是還生氣，我就不再替他說話了。",
+      "en": "Mr. Harold, please listen. It is a story about the Master. He was young then. After that, you can still be angry.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "好，妳說。不過我先告訴妳，我這個人生起氣來，可以氣到星期五。",
+      "en": "OK. But I tell you now. When I am angry, I am angry until Friday.",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "賽勒斯在桌子底下學認字",
+      "text": "「大書記的爸媽在市場擺代書攤。」林妮說，「不會寫字的人要寄信，就去請他們寫。攤子很小，沒有地方給孩子坐，他就坐在桌子底下。\n\n桌布垂下來，他看不見客人，只聽得見他們說話。『跟我兒子說，家裡的狗生了五隻。』『跟她說，我不生氣了。』每一封信的旁邊，他爸爸都留一條寬寬的白邊，讓收信的人可以寫回來。寫壞的紙掉到地上，他就撿起來，一個字一個字認。他是這樣學會識字的。\n\n他二十歲那年，有兩個村子吵了起來，一個叫水頭村，一個叫水尾村。兩村一起挖了一條水圳，把溪水引到田裡。水圳上有一道水門，要有人把門拉開，田裡才有水。\n\n水頭村的契約寫著，水門歸左岸的人開。水尾村的契約寫著，水門歸右岸的人開。左岸的人去開，右岸的人就把它關上。右岸的人去開，左岸的人也把它關上。他們吵了五年，兩邊的田都乾得裂開了，孩子也不可以找對岸的孩子玩。有一對表兄弟，隔著水圳互相丟紙條，丟了五年。\n\n他想，這是因為一個字，那他去把這個字弄清楚。\n\n第一趟，他把兩份契約排在一起比。紙一樣，字也是同一個人寫的，兩份都是真的。走一趟要兩天，他回家睡一晚，又去了。第二趟，他去找寫契約的先生，先生早就過世了。第三趟，他一家一家問，那一天還有誰在場。大家都說，只有兩個村長。\n\n最後有個小女孩說：『還有我阿嬤啊。那天是她煮的飯。』」\n\n「然後呢？」哈洛問。他忘了自己在生氣，拉了一張椅子坐下來。",
+      "glossary": [
+        {
+          "word": "代書攤",
+          "meaning": "替不會寫字的人寫信的小攤子"
+        },
+        {
+          "word": "水圳",
+          "meaning": "人挖的小河，把水引到田裡"
+        },
+        {
+          "word": "契約",
+          "meaning": "兩邊說好以後，寫下來的約定"
+        }
+      ],
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "大書記一共走了四趟。照先後排好，看看第四趟他要去哪裡。",
+      "items": [
+        "把兩份契約排在一起比",
+        "去找寫契約的那位先生",
+        "一家一家問，還有誰在場",
+        "到煮飯的阿嬤家裡去找"
+      ],
+      "explanation": "他先比兩份契約，兩份都是真的。再找寫的人，已經過世了。問了很多人，小女孩才說阿嬤也在場。所以第四趟，他去了那位阿嬤的家。",
+      "hint": "先看手上有的東西，再去找人。",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "我就知道！煮飯的人什麼都聽得到！佩拉就是這樣！",
+      "en": "I knew it! The cook hears everything! Pella hears everything, too!",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "那當然。你們在大廳說我的湯鹹，我在廚房聽得一清二楚。",
+      "en": "Of course. You say my soup is salty. I hear you from the kitchen.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "林妮說，那位阿嬤叫荷蒂，年紀很大了，只記得她把一張紙收在最乾的地方。大書記翻遍了櫃子和床底下，最後趴在廚房地上，把手伸進米缸底下，摸到一張油油的紙。",
+      "en": "The old woman was Hattie. She put a paper in a dry place. But where? Cyrus lay on the kitchen floor. He found it under the rice jar!",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "三份契約",
+      "text": "【水頭村的那一份】\n水圳一條，兩村合挖。水門歸左岸的人開。\n\n【水尾村的那一份】\n水圳一條，兩村合挖。水門歸右岸的人開。\n\n【米缸底下的那一份】\n昨天，兩村的村長坐在我家廚房，把開水門的事談好了。我在旁邊煮飯，從頭聽到尾。\n\n先說左右。人站在水門上，臉朝著水流去的方向，左手那邊叫左岸，右手那邊叫右岸。\n\n再說日子。初一、初三、初五，這些單日，左岸的人開水門。初二、初四、初六，這些雙日，右岸的人開水門。\n\n寫契約的先生喝了三碗酒，寫到最後，字都斜了。我不放心，就自己也記一份。我的字不好看，可是我聽得很清楚。\n\n紙收在米缸底下，那裡最乾。\n\n三百六十九年三月　煮飯的荷蒂",
+      "glossary": [
+        {
+          "word": "單日",
+          "meaning": "一、三、五、七這樣的日子"
+        },
+        {
+          "word": "雙日",
+          "meaning": "二、四、六、八這樣的日子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-linnie-letter-p01-1",
+          "level": "retrieve",
+          "prompt": "照荷蒂記的，初八那天，水門該由誰來開？",
+          "choices": [
+            "左岸的人，因為初八是單日",
+            "兩岸的人，要一起去拉門",
+            "右岸的人，因為初八是雙日",
+            "寫契約的先生，因為他最公平"
+          ],
+          "answer": 2,
+          "explanation": "荷蒂寫：「這些雙日，右岸的人開水門。」八是雙數，所以初八歸右岸的人開。"
+        },
+        {
+          "id": "m3-linnie-letter-p01-2",
+          "level": "infer",
+          "prompt": "兩村的契約都是真的，為什麼會不一樣？",
+          "choices": [
+            "先生各寫了一半，沒寫到日子",
+            "兩位村長說好的事情不一樣",
+            "水頭村的人偷偷改了一個字",
+            "荷蒂聽錯了，把左右記反了"
+          ],
+          "answer": 0,
+          "explanation": "兩村說好的是輪流開，單日左岸，雙日右岸。先生寫的兩份，一份只有左岸，一份只有右岸，都沒有寫到日子，所以兩邊都以為門歸自己管。"
+        },
+        {
+          "id": "m3-linnie-letter-p01-3",
+          "level": "infer",
+          "prompt": "荷蒂為什麼要先寫「臉朝著水流去的方向」？",
+          "choices": [
+            "這樣開門的時候，水才不會噴到臉",
+            "因為站在水門上，要小心不要跌倒",
+            "因為她想把看到的風景都寫進去",
+            "因為人一轉身，左邊右邊就換過來了"
+          ],
+          "answer": 3,
+          "explanation": "左和右要看人面對哪一邊。先說好臉要朝哪裡，大家說的左岸，才會是同一邊。"
+        },
+        {
+          "id": "m3-linnie-letter-p01-4",
+          "level": "evaluate",
+          "prompt": "荷蒂不會寫漂亮的字，她記的這一份為什麼可以相信？",
+          "choices": [
+            "因為她的年紀比兩位村長都大",
+            "因為她在場，聽到的都寫得很清楚",
+            "因為紙收在米缸底下，沒有弄溼",
+            "因為寫契約的先生說她記得對"
+          ],
+          "answer": 1,
+          "explanation": "她「在旁邊煮飯，從頭聽到尾」，左右怎麼分、哪一天輪到誰，都一項一項寫下來。能不能相信，要看她怎麼知道的，寫得清不清楚。"
+        }
+      ],
+      "next": "t04"
+    },
+    "t04": {
+      "type": "tale",
+      "title": "兩個村子一起開水門",
+      "text": "「大書記把三份紙都帶到水門旁邊，請兩村的人來聽。」林妮說。\n\n他念完，沒有人出聲。過了好久，水頭村的村長走上水門，臉朝著水流去的方向，舉起左手，看了看，又舉起右手，看了看。\n\n「所以我們沒有說錯，」他說，「你們也沒有說錯？」\n\n「你們手上都只有一半。」大書記說。\n\n那天是十五，單日，輪到左岸的人開門。左岸的人卻不肯自己去拉，他們朝對岸招手，叫大家一起來。兩村的人握著同一根木桿，喊一，二，三，往上拉。水先是細細的一條，後來嘩的一聲衝出去，流過每一塊裂開的田。青蛙不知道從哪裡跑出來，叫得好大聲。那對丟紙條的表兄弟，早就跳到水裡玩了。\n\n大書記站在水裡，褲子溼到膝蓋，哭得比誰都大聲。有個孩子問他，田裡有水了，你為什麼要哭？他說，要是有人早一點把三張紙放在一起看，你們就不用乾五年了。\n\n「從那天起，他就背著箱子走遍全國，一張紙一張紙去對，把寫錯的字改過來。」林妮說，「村裡的人要謝他，他只跟荷蒂要了那張紙，說想抄一份帶在身上。他走過那麼多路，看過那麼多人吃苦，才會這麼怕一個字沒有核對過。」\n\n她說完了。桌上的五瓶墨水安安靜靜的，連下棋的客人都忘了下一步要走哪裡。\n\n哈洛站起來，拿走她面前的碗。「湯涼了，」他說，「我再盛一碗熱的給妳。」\n\n這一次，他把碗放得很輕。",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "我昨天說錯了，他真的走過路，還走得比我多。那……他說先收起來，是不是有他的道理？",
+      "en": "I was wrong yesterday. He walked more roads than me. So maybe he is right about the sign?",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "等一下，剛剛還坐在這裡的小龍呢？你們說到米缸，牠就不見了。",
+      "en": "Wait. Where is the little dragon? You said \"rice jar,\" and he was gone!",
+      "next": "g01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "廚房裡「哐」的一聲，好像有人掀開了缸蓋。你們跑過去，只看見一條尾巴露在米缸外面，搖來搖去。",
+      "en": "Bang! You run to the kitchen. You see the rice jar, and a dragon tail. The tail moves left and right.",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "找到了！米缸底下真的有東西！不過我們這一份是軟的，還香香的。",
+      "en": "I found it! There is something under the rice jar! But this one is soft. And it smells good.",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "narration",
+      "text": "牠叼出一個布包，裡面包著六塊蘋果餅。大家一起轉頭看佩拉。佩拉昨天才說過，廚房裡一塊餅也沒有了。",
+      "en": "He has a bag. There are six apple pies in it. Yesterday, Pella said, \"No more pies.\" Now everyone looks at Pella.",
+      "next": "g04"
+    },
+    "g04": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "surprised",
+      "text": "那是……我怕雨一直下，想留到最後才拿出來的嘛！好啦好啦，拿盤子來，一塊切成四份！",
+      "en": "I wanted to keep them for a bad day! OK, OK. Bring the plates. Cut each pie into four!",
+      "next": "g05"
+    },
+    "g05": {
+      "type": "narration",
+      "text": "六塊餅，一塊切四份，一共二十四份。樓上的二十三位客人，一人一份，最後一份送到馬廄給潔米。有人問哈洛怎麼沒有，他說他不餓，端著盤子走開了。",
+      "en": "Six pies, four parts each. That is twenty-four. Twenty-three guests and Jamie each get one. Harold says he is not hungry.",
+      "next": "g06"
+    },
+    "g06": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "林妮小姐，米缸底下的那一份，是誰寫的？",
+      "en": "Miss Linnie, who wrote the paper under the rice jar?",
+      "next": "g07"
+    },
+    "g07": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "smile",
+      "text": "煮飯的荷蒂啊。她自己記，自己收著的。",
+      "en": "Hattie, the cook. She wrote it, and she kept it at home.",
+      "next": "g08"
+    },
+    "g08": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "那要是今天，有人在自己家裡也記了一份，這樣還算不算？",
+      "en": "And today? If someone writes a paper at home, is it good, too?",
+      "next": "g09"
+    },
+    "g09": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "現在的規矩是，各地寫的簿子都要送到書塔核對。核對過了，才算。",
+      "en": "Now there is a rule. All the books go to the Book Tower. We check them. Then they are good.",
+      "next": "g10"
+    },
+    "g10": {
+      "type": "line",
+      "speaker": "shipwright",
+      "expr": "gentle",
+      "text": "都送去了，那下一次，米缸底下就找不到東西了。",
+      "en": "If all of them go to the tower, there is nothing under the rice jar next time.",
+      "next": "g11"
+    },
+    "g11": {
+      "type": "narration",
+      "text": "林妮手裡的餅停在嘴邊。她想了好久，把餅放下，拿出本子，把班諾的話一個字一個字寫下來。「這一題我不會。」她說，「我要想一想。」",
+      "en": "Linnie stops eating. She writes his words in her book. \"I do not know the answer,\" she says. \"I have to think.\"",
+      "next": "h01"
+    },
+    "h01": {
+      "type": "narration",
+      "text": "傍晚，雨變小了。你想了一整天：沒有核對過的字，會讓兩個村子乾五年。第六支牌子也沒有人核對過，大書記說得有道理。你搬了旅店的梯子，走到路口去。",
+      "en": "In the evening, the rain is light. You think, \"Maybe the Master is right.\" You carry the ladder to the signs.",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我來扶梯子，你只可以爬兩格。你真的想好了嗎？我也還沒有想好。",
+      "en": "I will hold the ladder. Two steps, no more. Are you sure about this? I am not sure.",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "narration",
+      "text": "林妮抱著路名表追出來，用斗篷替你擋雨。你一隻腳踩上梯子，伸手就摸得到釘子了。",
+      "en": "Linnie runs after you. She has the list of roads. You put one foot on the ladder. Now you can touch the nails.",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "choice",
+      "prompt": "你抬頭看著牌子上那扇點燈的小窗子。你要先做什麼？",
+      "options": [
+        {
+          "text": "先拔釘子，把牌子拿下來再說",
+          "next": "h05a"
+        },
+        {
+          "text": "先記下它是第幾號，以後好放回去",
+          "next": "h05b"
+        }
+      ]
+    },
+    "h05a": {
+      "type": "narration",
+      "text": "釘子好冰，你的手停住了。拿下來以後，要是大家忘了它原本在哪裡，那怎麼辦？你決定先記下它是第幾號，再動手。",
+      "en": "The nails are cold. You stop. What if everyone forgets its place? First, you must write down its number.",
+      "next": "h06"
+    },
+    "h05b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "好主意。先記清楚，以後才知道它是哪一條路的牌子。林妮，表上有號碼吧？",
+      "en": "Good idea! Write it down first. Linnie, are there numbers on your list?",
+      "next": "h06"
+    },
+    "h06": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "有！號碼是照開路的先後編的。你看，第一號就是長明城大道。你要找的在下面。",
+      "en": "Yes! Number one is the road to the Everbright City. Look down the list.",
+      "next": "h07"
+    },
+    "h07": {
+      "type": "choice",
+      "prompt": "第一號　長明城大道\n第二號　石磨鎮路\n第三號　三燈港大道\n第四號　七井礦場路\n第六號　封印書庫路\n這張表有一個地方怪怪的，是哪裡？",
+      "options": [
+        {
+          "text": "第一號應該是石磨鎮路",
+          "next": "h08b"
+        },
+        {
+          "text": "第四號的下面就是第六號",
+          "next": "h08a"
+        },
+        {
+          "text": "第六號應該寫在最上面",
+          "next": "h08b"
+        }
+      ]
+    },
+    "h08a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "一，二，三，四，六。你看！五號跑掉了！",
+      "en": "One, two, three, four, six. Look! Where is number five?",
+      "next": "h09"
+    },
+    "h08b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你把號碼從上面慢慢念下來。一，二，三，四……六。你聽，中間少了一個五號。",
+      "en": "Read the numbers slowly. One, two, three, four, six. Listen. There is no number five.",
+      "next": "h09"
+    },
+    "h09": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "sad",
+      "text": "路就算不走了，號碼也要留著，旁邊寫一個「廢」字。這裡什麼也沒有寫……這張表我抄過三遍，三遍都看見了。",
+      "en": "An old road keeps its number. We write \"closed\" next to it. But here, there is nothing. I copied this list three times. I saw it three times.",
+      "next": "h10"
+    },
+    "h10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "跟那首歌一樣，中間少一句！三燈港的船牌上也少一行！怎麼到處都少一個？",
+      "en": "The song has a hole, too! And the boat signs! Why is there always one missing?",
+      "next": "h11"
+    },
+    "h11": {
+      "type": "narration",
+      "text": "你從梯子上下來。大書記說，沒有核對過的，不可以立在路口。可是書塔核對了三次的這張表，自己也少了一號。那這張表，要請誰來核對呢？",
+      "en": "You step down. The Master says, \"Check first.\" The tower checked this list three times. But number five is gone. Who can check the list?",
+      "next": "h12"
+    },
+    "h12": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "determined",
+      "text": "牌子先不要拆。等大家都在的時候，我自己把這件事說出來。可以給我幾天嗎？我想先弄清楚，要怎麼問大人。",
+      "en": "Leave the sign. I will tell everyone about it, by myself. But please give me some days. I must think.",
+      "next": "h13"
+    },
+    "h13": {
+      "type": "narration",
+      "text": "你點點頭。這一次，她說到「大人」，忘了鞠躬。你把梯子扛回旅店，靠在大門旁邊。",
+      "en": "You say yes. She says \"the Master\" again, but this time she does not bow. You put the ladder next to the door.",
+      "next": "h14"
+    },
+    "h14": {
+      "type": "narration",
+      "text": "天黑以後，雨又下大了。哈洛站在窗邊，一直看著路口那六支牌子。佩拉叫他三次，他都沒有聽見。",
+      "en": "At night, the rain is strong again. Harold looks out at the six signs. Pella calls him three times. He does not hear her.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "row-five-missing",
+      "title": "書塔的路名表少了第五號",
+      "entry": "林妮送來大書記的信，請哈洛先把第六支牌子拿下來。哈洛氣他沒走過路。林妮說，大書記年輕時走了四趟，在米缸底下找到荷蒂記的紙，兩個村子才有水。我覺得有道理，搬了梯子要去拆。可是一看路名表，四號底下就是六號。林妮請我們先不要說，她要自己告訴大家。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}
