@@ -107,7 +107,8 @@
     "d09": {"type": "choice", "prompt": "希爾薇走在旁邊，等你回答。", "options": [{"text": "先睡覺，睡到自己醒來", "next": "d10"}, {"text": "先把紙條拿給老師看", "next": "d11"}]},
     "d10": {"type": "line", "speaker": "dragon", "text": "我要睡在爐子旁邊！每一天都睡！三天就是……三次！", "en": "I will sleep by the fire! Every day! That is three times!", "next": "d12"},
     "d11": {"type": "line", "speaker": "sylvie", "expr": "smile", "text": "先洗澡吧。你現在聞起來，跟第四張紙條一樣。", "en": "Take a bath first. You smell like old boots!", "next": "d12"},
-    "d12": {"type": "narration", "text": "我念到這裡，要停一下。那年八月，那本手札最後面夾著五張紙條，只有四張對得上人。剩下的那一張，底下畫著一個小小的問號。那個問號一直留在那裡，過了很久才擦掉。我知道是哪一天擦的，可是現在還不能說。", "en": "I will stop here for a moment. There were five notes in the book. Four of them had an answer. One had a question mark. It was there for a long time.", "next": "x01"},
+    "d12": {"type": "narration", "text": "我念到這裡，要停一下。那年八月，那本手札最後面夾著五張紙條，只有四張對得上人。剩下的那一張，底下畫著一個小小的問號。", "en": "I will stop here for a moment. There were five notes in the book. Four of them had an answer. One had a question mark.", "next": "d13"},
+    "d13": {"type": "narration", "text": "那個問號一直留在那裡，過了很久才擦掉。我知道是哪一天擦的，可是現在還不能說。下一頁，他們就到家了。", "en": "The question mark was there for a long time. I know the day it went away. But I will not tell you now. On the next page, they are home.", "next": "x01"},
     "x01": {"type": "ending", "endingId": "one-slip-left", "title": "還有一張，不知道是誰", "entry": "雨下了四天，我把這一年抄的五張紙條排在桌上。五個人都說到那年冬天，都沒有說是哪裡。四張對得上證物，剛好是四位塔主，我先沒有把名字寫上去。紙坊老先生的那一張，不知道是誰。我們把六顆梨籽種在舊河邊，請埃德和歐黛一起記得澆水。我要回家睡三天。", "rewards": [{"kind": "coins", "amount": 40}, {"kind": "item", "id": "ridge-pear"}]}
   }
 }
