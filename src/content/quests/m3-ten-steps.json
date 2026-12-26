@@ -1,0 +1,820 @@
+{
+  "questId": "m3-ten-steps",
+  "title": "走到第十步",
+  "curriculum": [
+    "綜 Ca-II-1",
+    "健 Ba-II-1",
+    "國 Bc-II-3"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 7,
+  "status": "published",
+  "zone": "east-post",
+  "giver": "哈根",
+  "note": "羊皮飛龍說，那片白的裡面有一根木樁。你想知道上面刻了什麼字，又不想讓別人冒險，就自己想了一個計畫。",
+  "needs": [
+    "done:m3-thirty-steps"
+  ],
+  "cast": {
+    "shipwright": "卡洛",
+    "hagen": "哈根",
+    "fred": "佛列",
+    "gowen": "哥文",
+    "euan": "尤安",
+    "dom": "多姆",
+    "mender": "補衣服的女人"
+  },
+  "beats": [
+    {
+      "object": "post-log",
+      "at": "a01",
+      "until": "b01",
+      "objective": "晚上，大家都睡了，你卻睡不著。到哨兵屋的桌子旁邊，點一枝蠟燭"
+    },
+    {
+      "object": "road-end",
+      "at": "b01",
+      "until": "c01",
+      "objective": "天還沒有亮。不要吵醒別人，走到大石頭那裡去"
+    },
+    {
+      "object": "dom",
+      "at": "c01",
+      "until": "d01",
+      "objective": "回食堂去，多姆正在盛湯"
+    },
+    {
+      "object": "mender",
+      "at": "d01",
+      "objective": "晚上了。披風扯破了，到洗衣房去拿"
+    }
+  ],
+  "changes": [
+    {
+      "object": "road-end",
+      "talk": [
+        "大石頭上綁著一條粗粗的船繩，一頭空著。哈根每天早上都來檢查那個結。",
+        "再過去，草是白的，一點聲音也沒有。（只能走到石頭後面。大人也一樣。）"
+      ]
+    },
+    {
+      "object": "dom",
+      "talk": [
+        "我的湯現在少放一點鹽。……不過鹽罐子我放在旁邊，要用的時候，馬上拿得到。",
+        "麵包今天切了十一片。多的那一片，還是放在窗臺上。"
+      ]
+    },
+    {
+      "object": "hagen",
+      "talk": [
+        "元帥的命令底下，我多寫了第八條：要去哪裡，先找人拉繩子。這張紙……還可以啦。",
+        "我那天到底走了幾步？我問過歐林，他說九步，比吉說十三步。三個人，三個數目。"
+      ]
+    },
+    {
+      "object": "mender",
+      "talk": [
+        "你叫做啥物名？……對了。明天我還要再問一次。",
+        "你的披風我在裡面多縫了一層。下次有人要抓住你，才抓得牢。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月十日晚上，你躺在床上睡不著。羊皮飛龍說過，那片白的裡面有一根木樁，離大石頭十步遠。木樁上要是刻著地名，全哨站只有你念得出來。",
+      "en": "You cannot sleep. There is a post in the white place, ten steps from the rock. If it has a name on it, only you can read it.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "補衣服的女人每天對著那扇窗子，她想知道那邊是什麼地方。飛龍的信送不出去，也是因為少了那個地名。只要去看一眼，就都知道了。",
+      "en": "The mender wants to know that name. The wyvern needs it for the letter. One look, and you will know.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你輕輕下床，點了一枝蠟燭，坐在日誌旁邊，把想好的事情一條一條寫在手札上。",
+      "en": "You get up and light a candle. You write down your plan.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "你寫在手札上的計畫",
+      "text": "明天，天還沒亮就去。\n\n一、飛龍說，木樁離大石頭十步。\n\n二、哈根走到第十一步才忘記自己是誰。我只走十步，所以不會忘。\n\n三、木樁上要是有字，只有我看得見。別人去了也沒有用。\n\n四、元帥也是一個人去的。他說：「你們不要去，我去就好。」\n\n五、念完馬上回來，還趕得上吃早餐。\n\n六、不要告訴希爾薇。她會說不行。\n\n（要不要帶繩子？一個人去，外面沒有人可以拉。不帶了。）\n\n（蠟燭燒過線了。）",
+      "questions": [
+        {
+          "id": "m3-ten-steps-p01-1",
+          "level": "retrieve",
+          "prompt": "你為什麼覺得走十步不會有事？",
+          "choices": [
+            "因為希爾薇說十步可以",
+            "因為哈根第十一步才忘記",
+            "因為元帥也只走了十步",
+            "因為天亮以前比較安全"
+          ],
+          "answer": 1,
+          "explanation": "計畫第二條寫著：「哈根走到第十一步才忘記自己是誰。我只走十步，所以不會忘。」"
+        },
+        {
+          "id": "m3-ten-steps-p01-2",
+          "level": "infer",
+          "prompt": "你決定不帶繩子，是為什麼？",
+          "choices": [
+            "繩子太舊，恐怕會斷掉",
+            "繩子太短，走不到木樁",
+            "繩子是哈根的，不敢去借",
+            "沒有人在外面幫忙拉繩子"
+          ],
+          "answer": 3,
+          "explanation": "手札上寫著：「一個人去，外面沒有人可以拉。」繩子要有人在外面拉才有用。"
+        },
+        {
+          "id": "m3-ten-steps-p01-3",
+          "level": "evaluate",
+          "prompt": "這個計畫裡，哪一個想法最靠不住？",
+          "choices": [
+            "哈根是這樣，我也一定會這樣",
+            "木樁要是有字，要有人念出來",
+            "羊皮飛龍每天都撞到那根木樁",
+            "早一點去，就來得及吃早餐"
+          ],
+          "answer": 0,
+          "explanation": "只有哈根一個人試過一次。他走到第十一步才忘，不能保證每個人都要走到第十一步才忘。"
+        },
+        {
+          "id": "m3-ten-steps-p01-4",
+          "level": "infer",
+          "prompt": "計畫第六條寫著：「不要告訴希爾薇。她會說不行。」從這裡看得出什麼？",
+          "choices": [
+            "你覺得希爾薇很愛生氣",
+            "你想給希爾薇一個驚喜",
+            "你知道這件事她不會答應",
+            "你怕希爾薇搶先念出地名"
+          ],
+          "answer": 2,
+          "explanation": "「她會說不行」，表示你早就猜到她不會答應。猜到了還是要去，才會寫「不要告訴希爾薇」。"
+        }
+      ],
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "你在寫什麼？好亮喔。",
+      "en": "What are you writing? It is so bright.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "「沒有啊，你睡吧。」你說。這是你第二次跟牠說「沒有啊」。幼龍看了你一眼，把頭放回尾巴上，眼睛閉起來了。",
+      "en": "\"Nothing. Go to sleep,\" you say. It is the second time you say \"nothing.\" The little dragon closes its eyes.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "天還是黑的。你一個人走過乾掉的河床，走到大石頭那裡。哨站的燈在你背後，越來越小。前面那片白，天黑的時候看起來更白。",
+      "en": "It is still dark. You walk to the big rock alone. The lamps are far behind you.",
+      "next": "b01a"
+    },
+    "b01a": {
+      "type": "narration",
+      "text": "守門的是佛列。剛才你等他轉過身去看靴子架，才從門邊溜出來。出大門要在通行簿寫一行「出」，你沒有寫，所以沒有人知道你在這裡。",
+      "en": "Fred was at the gate. You waited until he turned around. You did not write \"out\" in the gate book, so no one knows you are here.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "branch",
+      "if": {
+        "flag": "edge-sign"
+      },
+      "then": "b03a",
+      "else": "b03b"
+    },
+    "b03a": {
+      "type": "narration",
+      "text": "你刻的木牌站在石頭旁邊：「這裡，本來有名字。」你摸了摸那七個字，心裡想，等一下就可以把名字補上去了。",
+      "en": "Your sign stands there. \"This place had a name.\" Soon you can add the name, you think.",
+      "next": "b04"
+    },
+    "b03b": {
+      "type": "narration",
+      "text": "小鈴掛在石頭上，風一吹，叮，很小的一聲。你把手放上去，讓它停下來，怕哨站的人聽見。",
+      "en": "The little bell rings. You put your hand on it, so no one will hear.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你正要走過去，後面傳來好多腳步聲。跑在最前面的是幼龍。希爾薇跟在牠後面，連披風都沒有穿。再後面是哈根、佛列、哥文，連卡洛也來了，鞋子還穿反了。",
+      "en": "Then you hear feet. The little dragon runs first. Sylvie, Hagen, Fred, Gowen and Carlo are behind it.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "你說「沒有啊」的時候，耳朵紅紅的。我一直沒有睡。",
+      "en": "When you said \"nothing,\" your ears were red. I did not sleep.",
+      "next": "b05a"
+    },
+    "b05a": {
+      "type": "narration",
+      "text": "牠跑去把大家一個一個叫醒。卡洛這時候才低頭看見自己的腳。「我修了一輩子的鞋，」他說，「今天自己穿反了。」沒有人笑。",
+      "en": "It ran and called everyone. Carlo looks at his feet. \"I fix shoes,\" he says, \"and mine are on the wrong feet.\" No one laughs.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你站到石頭前面，把兩隻手張開，不讓大家過來。「你們不要去，我去就好。」你說，「我只走十步。木樁上的字，也只有我看得見。」",
+      "en": "You hold out your arms. \"Do not come. I will go,\" you say. \"Only ten steps. And only I can read it.\"",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "determined",
+      "text": "不准！走到大石頭，一步也不能多。大人都一樣，你也一樣！",
+      "en": "No! Not one step past the rock. Not for me, and not for you!",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "希爾薇沒有罵你。她蹲下來，跟你一樣高。",
+      "en": "Sylvie does not shout. She sits down, as low as you.",
+      "next": "b08a"
+    },
+    "b08a": {
+      "type": "choice",
+      "prompt": "她問你：「你為什麼不先告訴我？」",
+      "options": [
+        {
+          "text": "「妳一定會說不行。」",
+          "next": "b08b"
+        },
+        {
+          "text": "「我怕你們也忘記自己是誰。」",
+          "next": "b08c"
+        }
+      ]
+    },
+    "b08b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "對，我會說不行。說完以後，我會問你為什麼一定要去。你沒有給我問的機會。",
+      "en": "Yes, I would say no. Then I would ask you why. You did not let me ask.",
+      "next": "b08d"
+    },
+    "b08c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那你自己呢？你要是忘記了，誰在這裡喊你？",
+      "en": "And what about you? If you forget, who will be here to call you?",
+      "next": "b08d"
+    },
+    "b08d": {
+      "type": "narration",
+      "text": "你答不出來，可是你也沒有從石頭前面走開。她看得出來，今天把你拉回去，明天你還是會自己偷偷跑來。到那個時候，後面就一個人也沒有了。",
+      "en": "You have no answer, but you do not move. If she stops you today, you will come again tomorrow, all alone.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "哈根先生，請把那條船繩借給我。我帶他去，只走八步。看得見就看，看不見，我們就回來。",
+      "en": "Hagen, please lend me the boat rope. I will take him. Only eight steps. Then we come back.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "哈根的鬍子抖了一下。那條船繩就背在他背上，他剛才跑出門，第一個想到的就是它。他想了又想，把繩子拿下來。「只放八步，」他說，「比我那次少三步。」",
+      "en": "Hagen thinks for a long time. The boat rope is on his back. He takes it off. \"Only eight steps,\" he says. \"Three less than I took.\"",
+      "next": "b10a"
+    },
+    "b10a": {
+      "type": "narration",
+      "text": "他先拿繩子在你的腰上繞了一圈。船繩又粗又硬，你的腰太細，結怎麼打都打不緊，輕輕一拉，就滑到膝蓋上。",
+      "en": "He tries the rope on you first. It is thick and hard, and you are too small. It falls down to your knees.",
+      "next": "b10b"
+    },
+    "b10b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那就綁在我身上，我再牽著他。大家拉得到我，我拉得到他。只要我們兩個不放手，就回得來。",
+      "en": "Then put it on me, and I will hold his hand. You can pull me, and I can pull him. We must not let go.",
+      "next": "b10c"
+    },
+    "b10c": {
+      "type": "narration",
+      "text": "佛列把一頭綁在大石頭上，哥文檢查另一頭。每一個結，他們都拉了三次才放心。",
+      "en": "Fred ties one end to the rock. Gowen looks at the other end. They check every knot three times.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "希爾薇說，一樣一樣來，少一樣都不准走。照順序準備好。",
+      "hint": "從石頭那一頭開始，最後才輪到你",
+      "items": [
+        "把繩子的一頭綁牢在大石頭上",
+        "另一頭綁在希爾薇的腰上",
+        "四個人站好，抓緊繩子的中間",
+        "希爾薇牽住你的手",
+        "說好了：繩子一拉緊，就回頭"
+      ],
+      "explanation": "繩子先綁牢，外面的人站好，希爾薇才牽你走。繩子只放八步長，拉緊了，就是該回頭的地方。",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "繩子一拉緊，就是到了。不管你看見什麼，都要跟我回頭。你答應我。",
+      "en": "When the rope is tight, we stop. You must turn back with me. Promise me.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "「好。」你說。天邊有一點亮了。",
+      "en": "\"I promise,\" you say. The sky is getting light.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "八步長的繩子",
+      "text": "一步，兩步。\n\n腳底下的草是灰的，踩下去沒有聲音。\n\n三步，四步。草沒有了，連地也是白的。你回過頭，還看得見大石頭，看得見哥文手上的燈。\n\n「五。」希爾薇數出聲音，「六。」\n\n「七。」你跟著數。\n\n真的一點事也沒有。你記得自己叫什麼，記得早餐還沒有吃，連皮普欠你一顆彈珠都記得清清楚楚。你心裡想，大家都太緊張了。\n\n八。\n\n繩子拉緊了，把希爾薇的腰往後拉。她停下來。\n\n「到了，」她說，「我們回去。」\n\n可是木樁就在前面。一根黑黑的木頭，歪歪地站在一片白裡面。只要再走兩步，就看得見上面有沒有字。\n\n「再兩步就好。」你說。\n\n「不行。你答應過我的。」\n\n你忽然覺得她好慢。你想起元帥，元帥那天晚上，也沒有等別人。\n\n你把手鬆開了。\n\n九。\n\n十。\n\n你走到木樁前面，從上面看到下面，再繞到後面去看。你用手去摸，木頭滑滑的，中間凹下去一圈，好像被什麼東西磨過。\n\n可是上面一個字也沒有。\n\n「你是誰？」\n\n有人在問你。那個聲音不大，也不兇，聽不出來是從哪一邊來的。",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "choice",
+      "prompt": "一片白裡面，有人問你：「你是誰？」",
+      "options": [
+        {
+          "text": "「我是補頁人。」",
+          "next": "b15a"
+        },
+        {
+          "text": "「你又是誰？」",
+          "next": "b15b"
+        }
+      ]
+    },
+    "b15a": {
+      "type": "narration",
+      "text": "「補頁人。」你說。你的聲音好小，好像是從很遠的地方傳來的。你想起補衣服的女人說過，那是你做的事，不是你的名字。那麼，你叫什麼呢？",
+      "en": "\"The Page Mender,\" you say. Your voice is so small. But that is what you do. What is your name?",
+      "next": "b16"
+    },
+    "b15b": {
+      "type": "narration",
+      "text": "沒有人回答你。過了一會兒，又是一模一樣的聲音。你說：「我是補頁人。」你的聲音好小，好像是從很遠的地方傳來的。",
+      "en": "No one answers. So you say, \"I am the Page Mender.\" Your voice is so small and far away.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "choice",
+      "prompt": "它又問了一次：「你是誰？」",
+      "options": [
+        {
+          "text": "「我叫……」",
+          "next": "b17a"
+        },
+        {
+          "text": "「我來這裡，是要……」",
+          "next": "b17b"
+        }
+      ]
+    },
+    "b17b": {
+      "type": "narration",
+      "text": "後面的話不見了。你來這裡，是要看一樣東西。是什麼東西呢？你低頭看看自己的手，好像剛才還有人牽著它。",
+      "en": "The words are gone. You came to see something. What was it? You look at your hand. Did someone hold it?",
+      "next": "b18"
+    },
+    "b17a": {
+      "type": "narration",
+      "text": "後面的話不見了。你知道自己有一個名字，它本來就在嘴巴裡，現在卻沒有了，像掉了一顆牙。",
+      "en": "The words are gone. You had a name. It was in your mouth. Now it is not there.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "接著，早餐也忘了，彈珠也忘了。你一點也不害怕，因為連害怕什麼都想不起來。你就站在那裡，看著一片白。",
+      "en": "Then you forget breakfast, and everything else. You are not even afraid. You just stand there, in the white.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "幼龍喊了三遍",
+      "text": "外面，幼龍爬上了大石頭。\n\n牠喊了一個名字。\n\n你聽見了。有人在喊人呢。不知道是在喊誰？那個人怎麼不回答？\n\n牠又喊了一遍。\n\n這一次比較大聲，聲音都沙啞了。那個名字聽起來有一點熟，好像在哪裡看過。是寫在書包上嗎？還是寫在功課的第一行？\n\n第三遍，牠喊得好用力，喊到最後，聲音都破掉了。\n\n那是你的名字。\n\n牠在喊你！\n\n你轉過身。希爾薇就站在兩步外面。繩子把她往後拉，她就用力往前，一隻手伸得長長的，手指頭全部張開。她好像已經這樣伸了很久。\n\n「手！」她喊。\n\n你伸出手，她抓住了。\n\n「拉！」外面是哈根的聲音，「一、二，拉！」\n\n你們兩個人一直往後退，跌倒了，就在地上拖。白的地，灰的草，綠的草，最後一起摔在大石頭後面。\n\n希爾薇緊緊抱著你。她的鎧甲喀啦喀啦響，響個不停。你以為是風吹的。過了一會兒你才發現，是她在發抖。\n\n獅鷲衝過來的時候，她沒有發抖。旗桿要撞門的時候，她也沒有。這是你第一次看見。",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "narration",
+      "text": "哈根、佛列、哥文、卡洛全都坐在地上，喘得說不出話，手心都磨破了皮。繩子有一段沾到了血。沒有一個人罵你。",
+      "en": "Hagen, Fred, Gowen and Carlo sit on the ground. Their hands are hurt from the rope. No one shouts at you.",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "narration",
+      "text": "這時候，那片白的裡面吹出一陣風。旁邊的草沒有動，只有希爾薇的紅緞帶飄了起來。她看著自己的右手，手指還張得開開的。",
+      "en": "A wind comes out of the white. The grass does not move. Only Sylvie's red ribbon does. She looks at her open hand.",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "剛才那樣伸手……我好像，從前也這樣伸過一次。",
+      "en": "To reach out like that... I think I did it once before.",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "narration",
+      "text": "可是她想不起來是什麼時候，也想不起來是要抓住誰。哈根站起來，拍拍褲子上的土，說：「回去喝湯。快。」",
+      "en": "But she cannot remember when, or for whom. Hagen stands up. \"Back for soup,\" he says. \"Quick.\"",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "食堂裡，多姆端來一碗湯。你喝完了，沒有說話。他又端來一碗。大家圍在桌子旁邊看著你，誰也不敢先問。",
+      "en": "Dom brings you a bowl of soup. You drink it and say nothing. He brings one more. Everyone looks at you.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "他會不會……不記得我們了？",
+      "en": "Does he... not know us?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你把第二碗喝完，放下湯匙，終於說了一句話：「湯太鹹。」",
+      "en": "You finish the second bowl. Then you say, \"Too salty.\"",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dom",
+      "expr": "excited",
+      "text": "他說太鹹！你們聽見了沒有？他說我的湯太鹹！",
+      "en": "He said it is too salty! Did you hear? My soup is too salty!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "多姆高興得把船槳舉起來，槳一揮，整鍋湯都翻了。幼龍說不可以浪費，把桌子底下舔得乾乾淨淨。舔完牠抬起頭說：「真的很鹹。」",
+      "en": "Dom is so happy that he knocks over the pot. The little dragon cleans the floor with its tongue. \"It is very salty,\" it says.",
+      "next": "c05a"
+    },
+    "c05a": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "躲貓貓的第三條規矩，快要找到的時候，要大聲喊。幼龍有喊，喊了三遍，我在院子裡就聽見了！",
+      "en": "Hide-and-seek, rule three! You must call out loud. The little dragon called three times. I heard it from the yard!",
+      "next": "c05b"
+    },
+    "c05b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我練習過的。可是我沒有想到，真的會用到。",
+      "en": "I practiced. But I did not think I would need it.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "那一年他們把我拉回來，我也是喝到第二碗，才想起自己叫哈根。鹹的有用。",
+      "en": "It was the same for me. After two bowls, I knew my name again. Salt helps.",
+      "next": "c06b"
+    },
+    "c06b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是為什麼走進去就會忘記？他又沒有跌倒，也沒有撞到頭。",
+      "en": "But why did he forget? He did not fall, and he did not hit his head.",
+      "next": "c06c"
+    },
+    "c06c": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "那片白裡面，每一樣東西的名字都不見了。人走進去，也會跟著忘。先忘了自己來做什麼，再忘了自己叫什麼。",
+      "en": "In the white place, all the names are gone. If you walk in, you forget too. First why you came. Then your name.",
+      "next": "c06d"
+    },
+    "c06d": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "到了那時候，自己怎麼想都想不起來。要有認識你的人在外面一直喊，你才知道那是在叫你。",
+      "en": "Then you cannot find it by yourself. Someone who knows you must call and call.",
+      "next": "c06a"
+    },
+    "c06a": {
+      "type": "narration",
+      "text": "他說，忘記的時候一點也不痛。旁邊的人才痛。歐林那天哭得比誰都大聲，還說是洋蔥害的，可是那天的湯沒有放洋蔥。",
+      "en": "He says it does not hurt to forget. It hurts the others. Olin cried so loudly that day.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "大家都笑了，笑完又安靜下來。你低著頭，不敢看希爾薇。她坐在你旁邊，手上那碗湯一口也沒有喝。",
+      "en": "Everyone laughs. Then it is quiet again. You cannot look at Sylvie. She has not touched her soup.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "testify",
+      "speaker": "dragon",
+      "prompt": "哈根說，今天到底哪裡做錯了，要弄清楚，下次才不會再有人忘記。幼龍怕你挨罵，搶著替你說話。牠說的四句話，哪幾句和今天早上的事對不上？",
+      "claims": [
+        {
+          "text": "走十步本來就沒有事，哈根走到第十一步才忘的！",
+          "evidence": "ten",
+          "reply": "……對喔，每個人不一樣。說不定有人走三步就忘了。"
+        },
+        {
+          "text": "他是怕大家危險，才說他去就好！"
+        },
+        {
+          "text": "都是繩子太短，希爾薇才沒有牽住他！",
+          "evidence": "hand",
+          "reply": "……我在石頭上有看見。是他自己鬆開的。"
+        },
+        {
+          "text": "後來他自己想起名字，自己走回來了！",
+          "evidence": "pull",
+          "reply": "好吧，是我喊的，喊得喉嚨好痛。大家也拉得好用力。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ten",
+          "title": "第十步",
+          "quote": "走到第十步，你就忘了自己叫什麼。"
+        },
+        {
+          "id": "hand",
+          "title": "第八步",
+          "quote": "繩子拉緊了，希爾薇停下來，你把手鬆開了。"
+        },
+        {
+          "id": "pull",
+          "title": "大石頭外面",
+          "quote": "幼龍喊了三遍，外面的人一起拉，你們才摔回石頭後面。"
+        },
+        {
+          "id": "post",
+          "title": "木樁",
+          "quote": "上面一個字也沒有。"
+        }
+      ],
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "補衣服的女人拿來乾淨的布，把四個人的手一隻一隻包好。你跟他們說對不起。第一次說得太小聲，你又說了一次。佛列看著自己的手，忽然站了起來。",
+      "en": "The mender puts clean cloth on their hands. You say sorry. It is too quiet, so you say it again. Then Fred stands up.",
+      "next": "c09a"
+    },
+    "c09a": {
+      "type": "line",
+      "speaker": "fred",
+      "text": "報告，我也有錯。門是我守的，有人出去，我竟然沒有看見。",
+      "en": "I was wrong too. I was at the gate, and I did not see him go.",
+      "next": "c09b"
+    },
+    "c09b": {
+      "type": "narration",
+      "text": "你搖搖頭，說是你自己等他轉過身才溜出去的。你請尤安把通行簿抱過來，把早上少寫的補上去：「出｜去大石頭，沒有跟別人說。」再寫：「進｜喝湯。」",
+      "en": "No, you say, it was not Fred. Euan brings the gate book. You write the line you left out this morning: \"Out. To the big rock. I told no one.\"",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "sad",
+      "text": "我也有不好。我說第十一步，你就真的去算第十一步。其實那天我頭昏昏的，到底走了幾步，我根本沒有數清楚。",
+      "en": "I was wrong too. I told you step eleven. But I was dizzy that day. I did not really count.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "下、下次要去哪裡，先叫我們。我們又不是拉不動。",
+      "en": "Next time, call us first. We are strong enough.",
+      "next": "c11a"
+    },
+    "c11a": {
+      "type": "narration",
+      "text": "尤安問，木樁上到底寫了什麼。你說，一個字也沒有，只有中間凹下去一圈，摸起來滑滑的。哈根本來在喝湯，忽然抬起頭來。",
+      "en": "Euan asks about the post. You say there are no words. There is only a smooth ring in the middle. Hagen looks up.",
+      "next": "c11b"
+    },
+    "c11b": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "surprised",
+      "text": "凹下去一圈？那是船繩磨出來的！那根木樁是綁船用的，本來就不會有字。我綁了二十幾年的船，你早點問我就好了！",
+      "en": "A ring? A boat rope made that! It is a post for boats. It never had words. You could have asked me!",
+      "next": "c11c"
+    },
+    "c11c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "綁船的？可是那邊又沒有水！",
+      "en": "For boats? But there is no water there!",
+      "next": "c11d"
+    },
+    "c11d": {
+      "type": "narration",
+      "text": "哈根自己也愣住了。綁船的木樁，要站在水邊才對。他看看朝東的那扇窗子，想說什麼，又想不起來了。",
+      "en": "Hagen stops too. A post like that must stand by the water. He wants to say something, but it is gone.",
+      "next": "c11e"
+    },
+    "c11e": {
+      "type": "narration",
+      "text": "哈根叫佛列去哨兵屋，把牆上那張元帥的命令拿過來。命令一共有七條，他拿起炭筆，在最底下加了一條：「八、要去哪裡，先找人拉繩子。大人也一樣。」他寫好，自己先簽了名字，佛列和哥文也跟著簽。",
+      "en": "Hagen asks Fred for the Marshal's order. It has seven rules. He writes rule eight: \"Before you go, find people to hold the rope.\"",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "那片白，你連看都不敢看。佛列走過去，把朝東的那扇小窗關上了，讓你好好吃完一片麵包。",
+      "en": "You do not dare to look at the white place now. Fred closes the east window, so you can eat your bread.",
+      "next": "c12a"
+    },
+    "c12a": {
+      "type": "narration",
+      "text": "希爾薇這時候才喝了一口湯，湯早就冷了。她把你的袖子拉起來，看看手腕有沒有受傷，看完左手，又看右手。",
+      "en": "Only now does Sylvie drink. Her soup is cold. She looks at your left arm, and then at your right arm.",
+      "next": "c12b"
+    },
+    "c12b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "下次你想做什麼，先告訴我。就算你知道我會說不行，也要告訴我。",
+      "en": "Next time, tell me first. Even if you know that I will say no.",
+      "next": "c12c"
+    },
+    "c12c": {
+      "type": "narration",
+      "text": "你點點頭。她沒有動，還在等。你想起命令的第五條，要自己答出來才算。「好。」你說。這一次，你說得很大聲。",
+      "en": "You nod. She still waits. Then you remember rule five. You must answer for yourself. \"Yes,\" you say, and this time you say it loudly.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "晚上，你到洗衣房去拿披風。早上在地上拖，扯破了好大一塊。女人正在縫最後幾針，聽見你的腳步聲，頭也沒有抬，先問了一句。",
+      "en": "At night you go to the laundry for your cloak. It was torn this morning. The mender is sewing. She does not look up.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "mender",
+      "expr": "gentle",
+      "text": "你叫做啥物名？",
+      "en": "What is your name?",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "你把名字說給她聽，說得很慢，一個字也沒有少。她咬斷線頭，把披風遞給你：「對了。可以拿走了。」",
+      "en": "You say your name slowly. She gives you the cloak. \"Right,\" she says. \"Now you can take it.\"",
+      "next": "d03a"
+    },
+    "d03a": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "我的名字，我到現在還想不起來。你的還在，要好好帶著。明天我再問你一次。",
+      "en": "I still cannot remember mine. You have yours. Keep it well. I will ask you again tomorrow.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "回到哨兵屋，燈都熄了。幼龍擠到你的枕頭旁邊，鼻子碰著你的耳朵。",
+      "en": "Back in bed, the lamps are out. The little dragon lies next to your ear.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你再說一次你的名字。",
+      "en": "Say your name again.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "你說了。過了一會兒，牠又說：「再一次。」你又說了。牠跟著你念，念得很小聲。",
+      "en": "You say it. Then it says, \"Again.\" You say it again. It says it with you, very softly.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "再一次。……我在練習。",
+      "en": "Again. I am practicing.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "牠沒有說在練習什麼，你以為牠怕你又忘記。書上這一頁，只寫到「我在練習」。每次念到這裡，我都會念得慢一點。",
+      "en": "It does not say why. You think it is afraid that you will forget again. I always read this page a little more slowly.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "牠睡著了，你還醒著。蠟燭只剩短短一截，離爸爸劃的線還有一點點。",
+      "en": "The little dragon sleeps, but you do not. There is a little candle left.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "choice",
+      "prompt": "你翻開手札。今天的功課，第一行要寫什麼？",
+      "options": [
+        {
+          "text": "「木樁上，一個字也沒有。」",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "tn-post"
+            }
+          ]
+        },
+        {
+          "text": "「我把手鬆開了。」",
+          "next": "e11",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "tn-hand"
+            }
+          ]
+        }
+      ]
+    },
+    "e01": {
+      "type": "narration",
+      "text": "你寫：「木樁上，一個字也沒有。」寫完，你看了很久，總覺得少寫了一件更要緊的事。",
+      "en": "You write, \"There is nothing on the post.\" But you feel that you left out something more important.",
+      "next": "f01"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "你寫：「我把手鬆開了。」你寫得好小，小到自己都快要看不見。寫完，你才睡得著。",
+      "en": "You write, \"I let go of her hand.\" You write it very small. Then you can sleep.",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "你不知道的是，那天晚上希爾薇沒有睡。她坐在門邊，把右手張開，看一看，又慢慢握起來。",
+      "en": "You do not know this. That night, Sylvie did not sleep. She sat by the door and looked at her right hand.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "narration",
+      "text": "哨站的日誌上，那一天只有哈根寫的一行：「八月十一日。少了一個，找回來了。」",
+      "en": "In the post log, Hagen wrote one line. \"August 11. One was lost. We got him back.\"",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "branch",
+      "if": {
+        "flag": "tn-hand"
+      },
+      "then": "z02",
+      "else": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "blank-post",
+      "title": "木樁上沒有字，是綁船用的",
+      "entry": "我以為走十步沒有關係，天沒亮就一個人去了大石頭。希爾薇綁著繩子牽我走，走到第八步，我把手鬆開，多走了兩步。木樁上沒有字，哈根說那是綁船用的，早一點問他就好了。有人問我是誰，我答不出來。幼龍喊到第三遍，我才聽出來是我的名字。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "let-go",
+      "title": "你把手鬆開，多走了兩步",
+      "entry": "希爾薇說，繩子拉緊就要回頭，我答應了。可是木樁就在前面，我嫌她太慢，把手鬆開了。到了第十步，有人問我是誰，我答不出來。幼龍喊了三遍，希爾薇把手伸得好長，才把我拉回來。晚上幼龍要我說名字，說了好多次，牠說牠在練習。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

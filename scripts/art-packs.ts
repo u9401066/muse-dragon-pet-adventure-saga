@@ -18,6 +18,8 @@ import { bodyOf, partySheets, settle, SHEETS, suitSheets, zoneSheets } from '../
 
 const root = resolve(import.meta.dir, '..', 'assets');
 const LAND_FILES = LAND_ART.map((k) => resolve(roadFile(k)));
+/** 頭像與插圖一包多大。試玩頁最多 512 個檔案，五個年級的圖要放得下，包就不能切太小 */
+const PACK = 3 * 1024 * 1024;
 export function artPacks(): Record<string, string[]> {
   // 也當對話頭像的圖要留成單獨的檔案，<img> 才能直接用
   const alone = new Set(Object.values(COMPANIONS).map((f) => resolve(f)));
@@ -55,7 +57,7 @@ export function artPacks(): Record<string, string[]> {
       const group = used?.size === 1 ? [...used][0]! : 'common';
       const file = `${root}/${folder}/${f}`, bytes = statSync(file).size;
       const batch = faces.get(group) ?? { part: 1, bytes: 0 };
-      if (batch.bytes + bytes > 1400 * 1024) { batch.part++; batch.bytes = 0; }
+      if (batch.bytes + bytes > PACK) { batch.part++; batch.bytes = 0; }
       put(`face-${group}-${batch.part}`, file);
       batch.bytes += bytes;
       faces.set(group, batch);
@@ -68,11 +70,11 @@ export function artPacks(): Record<string, string[]> {
   for (const f of readdirSync(`${root}/foes`).filter((x) => x.endsWith('.webp')).sort()) put(`foe-${f.replace(/-[a-z]+\.webp$/, '')}`, `${root}/foes/${f}`);
   // 封面一包先到，開場動畫另一包
   for (const f of readdirSync(`${root}/opening`).filter((x) => x.endsWith('.webp')).sort()) put(f.startsWith('cover') ? 'opening-cover' : 'opening', `${root}/opening/${f}`);
-  // 劇情插圖：同一個地區（或同一條長路）的合成幾包，每包約 1.5 MB。一份劇本的圖盡量排在一起
+  // 劇情插圖：同一個地區（或同一條長路）的合成幾包，每包約 3 MB。一份劇本的圖盡量排在一起
   const home = new Map([...zones.map((z) => [z.story, z.id] as const), ...quests.map((q) => [q.questId, q.zone] as const), ...roadTales.map((r) => [r.id, `road-${r.region}`] as const)]), plates = new Map<string, { part: number; bytes: number }>();
   for (const f of readdirSync(`${root}/scenes`).filter((x) => x.endsWith('.webp')).sort()) {
     const zone = home.get(f.split('--')[0]!) ?? 'rest', file = `${root}/scenes/${f}`, bytes = statSync(file).size, batch = plates.get(zone) ?? { part: 1, bytes: 0 };
-    if (batch.bytes && batch.bytes + bytes > 1500 * 1024) { batch.part++; batch.bytes = 0; }
+    if (batch.bytes && batch.bytes + bytes > PACK) { batch.part++; batch.bytes = 0; }
     put(`scene-${zone}-${batch.part}`, file);
     batch.bytes += bytes; plates.set(zone, batch);
   }

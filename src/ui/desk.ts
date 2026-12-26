@@ -3,7 +3,9 @@ import { createContext } from 'react';
 import type { Pace, SaveData, TextSize } from '../save/types.ts';
 
 export type Mark = SaveData['progress']['marks'][string];
-export interface Desk { size: TextSize; resize: (size: TextSize) => void; pace: Pace; repace: (pace: Pace) => void; markOf: (key: string) => Mark | undefined; mark: (key: string, mark: Mark | null) => void }
+export interface Desk { size: TextSize; resize: (size: TextSize) => void; pace: Pace; repace: (pace: Pace) => void; /** 簽在書上的名字 */ name: string; sign: (name: string) => void; markOf: (key: string) => Mark | undefined; mark: (key: string, mark: Mark | null) => void }
 export const SIZES: readonly [TextSize, string][] = [['small', '小'], ['medium', '中'], ['large', '大']];
 export const PACING: readonly [Pace, string][] = [['line', '一句一句'], ['whole', '整段']];
-export const DeskContext = createContext<Desk>({ size: 'medium', resize: () => {}, pace: 'line', repace: () => {}, markOf: () => undefined, mark: () => {} });
+/** 文本裡的 {name} 換成簽在書上的名字 */
+export const named = (text: string, name: string) => text.replaceAll('{name}', name);
+export const DeskContext = createContext<Desk>({ size: 'medium', resize: () => {}, pace: 'line', repace: () => {}, name: '', sign: () => {}, markOf: () => undefined, mark: () => {} });

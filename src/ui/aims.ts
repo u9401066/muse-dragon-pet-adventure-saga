@@ -5,7 +5,7 @@ import { activeTraces, leaveTraces, kingdomShare, shareOf, stageOf } from '../en
 import { questZones } from '../content/catalog.ts';
 import { actOf, beatOf, closedTo, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, trackedOf } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
-import { chapterTitle, journey, quests, traceFiles, zoneById, zones } from './content.ts';
+import { chapterTitle, inCastle, inMist, journey, quests, traceFiles, zoneById, zones } from './content.ts';
 import type { Pin } from './world/ZoneScene.ts';
 
 type Progress = SaveData['progress'];
@@ -13,7 +13,9 @@ type Progress = SaveData['progress'];
 export const viewOf = (z: Zone, p: Progress): Zone => {
   const offer = onOffer(quests, p), goal = z.beats[p.story[z.story]?.beat ?? 0];
   const busy = new Set([...(goal ? [goal.object] : []), ...offer.filter((q) => q.zone === z.id && stateOf(q, p) !== 'done').flatMap((q) => { const b = beatOf(q, p); return b ? [b.object] : []; })]);
-  return leaveTraces(dress(present(z, !!p.story[z.story]?.ending), offer, p), townOf(z, p)?.traces ?? [], busy);
+  const shown = leaveTraces(dress(present(z, !!p.story[z.story]?.ending), offer, p), townOf(z, p)?.traces ?? [], busy);
+  // 通往別張圖的門，時候到了才看得到
+  return { ...shown, exits: shown.exits?.filter((e) => !e.to || zones.some((q) => q.id === e.to && !closedTo(q, p))) };
 };
 const TOWN_QUESTS = questZones.map((q) => ({ questId: q.id, zone: q.zone, main: !!q.title }));
 /** 全王國的主線：每個地方的第一幕，加上後面的每一幕 */
@@ -53,12 +55,14 @@ export function aimsOf(save: SaveData, zone: Zone) {
   /** 上方說的、「帶路」走的是同一件事：跟著的支線最優先，再來是主線、已接下的支線 */
   const aim = followed ?? goal ?? scene ?? local.find((l) => l.state === 'taken')?.beat;
   const heading = following ? zoneById(following.zone) : nextStop(journey(grade), quests, p, grade);
+  // 下一站就在這座城裡：帶到通往那裡的門，不必出城
+  const door = heading ? (viewOf(zone, p).exits ?? []).findIndex((e) => e.to === heading.id || (inCastle(heading) && !!e.to && zoneById(e.to).home)) : -1;
   const waiting = local.filter((l) => l.state === 'open').length, parts = partsDone(journey(grade), quests, p, grade);
   return {
     goal, pins, trail, following, aim, heading, about: aim ? (aim === goal || aim === scene ? { side: false, title: '' } : { side: true, title: following?.zone === zone.id ? following.title : local.find((l) => l.beat === aim)?.q.title ?? '' }) : null, restored: told.ending !== null,
-    guide: aim && !aim.trail && !hidden(aim.object) ? aim.object : undefined,
+    guide: aim ? (!aim.trail && !hidden(aim.object) ? aim.object : undefined) : door >= 0 ? `exit-${door}` : undefined,
     /** 這裡沒有要做的事時，說清楚下一站 */
-    onward: following ? `〈${following.title}〉還在${zoneById(following.zone).name}等你` : heading && heading.id !== zone.id ? `接下來去${heading.name}，按「離開」上路` : waiting ? `還有 ${waiting} 個人想找你幫忙` : '可以四處走走，或回到大地圖',
+    onward: following ? `〈${following.title}〉還在${zoneById(following.zone).name}等你` : heading && heading.id !== zone.id ? door >= 0 ? `接下來去${heading.name}，${inCastle(zone) ? '先走回大街' : '往塔的方向走'}` : `接下來去${heading.name}，按「離開」上路` : waiting ? `還有 ${waiting} 個人想找你幫忙` : '可以四處走走，或回到大地圖',
     /** 走完的最後一部，以及還沒看過的結尾頁 */
     /** 該翻到第幾卷；不用動就沒有 */
     turn: turnTo(journey(grade), p, grade),
@@ -93,7 +97,7 @@ export function boardOf(save: SaveData, here: string) {
     now: taken.find((t) => t.id === following) ?? main, main, following, taken: taken.filter((t) => t.id !== following), open,
     /** 走到一半、不是下一站的主線 */
     halfway: route.filter((z) => z.id !== heading?.id && begun(z)).flatMap((z) => { const t = actTask(z, p); return t ? [t] : []; }),
-    ahead: route.filter((z) => z.id !== heading?.id && !begun(z) && !sealed(z, p)).map((z) => ({ id: z.id, name: z.name, shut: closedTo(z, p) ? (!tooEarly(z, p) ? '還要先去別的地方' : z.term === 'summer' ? '夏天才走得到' : '雪融化了才走得到') : '' })),
+    ahead: route.filter((z) => z.id !== heading?.id && !begun(z) && !sealed(z, p) && !inMist(z, p)).map((z) => ({ id: z.id, name: z.name, shut: closedTo(z, p) ? (!tooEarly(z, p) ? '還要先去別的地方' : z.term === 'summer' ? '夏天才走得到' : '雪融化了才走得到') : '' })),
     done: zones.flatMap((z) => {
       const ids = [...(p.story[z.story]?.ending ? [z.story] : []), ...quests.filter((q) => q.zone === z.id && stateOf(q, p) === 'done').sort((a, b) => Number(b.thread === 'main') - Number(a.thread === 'main')).map((q) => q.questId)];
       return ids.length ? [{ zone: z.id, name: z.name, ids, side: TOWN_QUESTS.filter((q) => !q.main && ids.includes(q.questId)).length, all: TOWN_QUESTS.filter((q) => q.zone === z.id && !q.main).length }] : [];
