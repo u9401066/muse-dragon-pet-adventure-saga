@@ -156,11 +156,39 @@
       "speaker": "elaine",
       "text": "第十天那一張，我本來不想給你們看。……後面是空的，我怕你們會慌。",
       "en": "I wasn't going to show you day ten. The rest of the page is empty, you see. I was afraid you'd worry.",
+      "next": "a05a"
+    },
+    "a05a": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "第一張上面，妳寫「大約」。……拿掉。妳寫大約，就有人不存糧，不收拾，等著看。我那裡一萬兩千個人的麥子，不能大約。",
+      "en": "On the first page you've written \"about nine times out of ten.\" Take out \"about.\" Somebody will read that, and he won't pack, and he won't store any wheat. He'll wait and see. I have twelve thousand people to feed.",
+      "listen": "twelve",
+      "next": "a05b"
+    },
+    "a05b": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我不拿掉。……我從前就是拿掉的。我跟自己說，不要讓人家擔心，寫得肯定一點。後來錯了一次，十五年沒有人要聽我說話。",
+      "en": "No. I used to take it out. I told myself, don't worry people, make it sound certain. Then I was wrong, once. And after that, nobody listened to me for fifteen years.",
+      "next": "a05c"
+    },
+    "a05c": {
+      "type": "narration",
+      "text": "葛蘭的手指敲著桌面，敲得很重。他說的有道理，她說的也有道理。蘿絲把麵團換一隻手揉，說，那你們兩個各寫一行不就好了。沒有人理她。過了一會兒，他們兩個都轉過去看她。",
+      "en": "Glenn's fingers beat hard on the table. He's right. She's right, too. Rose moves her dough to the other hand. \"Then why don't you write a line each?\" she says. Nobody takes any notice. A moment later they both turn round and look at her.",
+      "listen": "dough",
+      "next": "a05d"
+    },
+    "a05d": {
+      "type": "narration",
+      "text": "後來那張單子的最底下，多了一行小字，是葛蘭寫的，又方又正：「十次裡大約有一次不來。那一次，多煮的粥大家一起吃掉。」伊蓮看了，沒有改。",
+      "en": "So there's one more line at the bottom of that page now, in Glenn's square writing. \"About one time in ten, it won't come. If it doesn't, we'll eat up all the soup together.\" Elaine reads it, and she leaves it there.",
       "next": "a06"
     },
     "a06": {
       "type": "narration",
-      "text": "喝茶的人把那一張拿過去，看了好久。他把杯子舉起來，舉到一半，又放回地上。",
+      "text": "喝茶的人把第十天那一張拿過去，看了好久。他把杯子舉起來，舉到一半，又放回地上。",
       "en": "The tea man takes that page and looks at it for a long time. He lifts his cup, and then puts it down again without drinking.",
       "next": "a07"
     },

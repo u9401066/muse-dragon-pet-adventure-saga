@@ -22,6 +22,7 @@
     "glenn": "葛蘭",
     "cyrus": "賽勒斯",
     "teacher": "老師",
+    "pip": "皮普",
     "waiting-man": "喝茶的人"
   },
   "beats": [
@@ -335,6 +336,47 @@
       "speaker": "teacher",
       "text": "以後就放這裡。……你下次再來。",
       "en": "I think we'll keep it here from now on. Do come again.",
+      "next": "a26"
+    },
+    "a26": {
+      "type": "narration",
+      "text": "你走到水井旁邊，後面有人追上來，是皮普。他跑得好急，頭髮又翹起來了，看起來比剛才像他自己。他手裡拿著一截粉筆，說你忘在桌上了。",
+      "en": "You have reached the well when somebody comes running after you. It's Pip. He has run so fast that his hair is standing up again, and he looks more like himself. You left your chalk behind, he says.",
+      "listen": "chalk",
+      "next": "a27"
+    },
+    "a27": {
+      "type": "narration",
+      "text": "你說謝謝，把粉筆收進口袋。他沒有走，用鞋尖去踢井邊的石頭，踢了三下。從前他有話要說的時候，就是這個樣子。你等他。",
+      "en": "You thank him and put it in your pocket. He doesn't go. He kicks at the stones of the well with one shoe, three times. He always does that when there's something he wants to say. So you wait.",
+      "next": "a28"
+    },
+    "a28": {
+      "type": "line",
+      "speaker": "pip",
+      "text": "那個，今天黑板上……。",
+      "en": "You know, today, on the blackboard...",
+      "listen": "today",
+      "next": "a29"
+    },
+    "a29": {
+      "type": "narration",
+      "text": "怎麼樣？你問，問得有一點太快。皮普看看你，又看看棚子上那塊牌子。井邊有兩位太太停下來，小聲說，就是他，就是他。皮普把手放到背後去了。",
+      "en": "\"What about it?\" you say, a bit too quickly. Pip looks at you, and then at the sign over your stall. Two women have stopped by the well. \"That's him,\" one of them whispers. \"That's the one.\" Pip puts his hands behind his back.",
+      "next": "a30"
+    },
+    "a30": {
+      "type": "line",
+      "speaker": "pip",
+      "text": "……沒有啦。寫得很好。我外公說，要我多跟您學。",
+      "en": "Oh, nothing. It was very good. My grandfather says I should learn from you.",
+      "next": "a31"
+    },
+    "a31": {
+      "type": "narration",
+      "text": "他用了「您」。他跟你一起掉進水桶裡過，他吃過你咬了一半的梨子。你站在井邊看他走遠，他走得很慢，走到轉角還回頭一次，嘴巴動了動，隔得太遠，聽不見。",
+      "en": "He used the word that you use for grown-ups. Once the two of you fell into the same barrel. He has eaten the other half of your pear. He walks away slowly. At the corner he looks back, and his lips move, but he's too far away for you to hear.",
+      "listen": "barrel",
       "next": "b01"
     },
     "b01": {
