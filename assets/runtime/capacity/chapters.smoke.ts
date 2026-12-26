@@ -21,3 +21,21 @@ test('新卷的小圖包同卷合併，不拆地區，不跨年級，不動配�
     if (k !== 'scene-first' && k !== 'scene-last') expect(groups[k]).toEqual(before[k]);
   }
 });
+
+test('小圖包只收同一路線，超重、同名、混入待機姿勢都保留分包', () => {
+  const packs: Record<string,string[]> = {
+    'map-book-tower': ['a/note.webp'], 'map-road-tower': ['b/stack.webp'],
+    'map-scale-tower': ['b/note.webp'], 'map-seven-wells': ['c/cart.webp'],
+    'map-evening-bell': ['d/ship.webp'], 'foe-chest-mimic': ['f/chest-charge.webp'],
+    'foe-tankard-imp': ['f/imp-charge.webp'], 'foe-hollow-armor': ['f/armor-blank.webp'],
+    'foe-parchment-wyvern': ['f/wyvern-charge.webp'], 'foe-old-treant': ['f/tree-charge.webp'],
+    'voice-book-tower': ['a/voice.mp3'],
+  };
+  const source = structuredClone(packs);
+  groupChapters(packs, f => f.endsWith('ship.webp') ? 390*1024 : 64*1024);
+  expect(Object.values(packs).flat().sort()).toEqual(Object.values(source).flat().sort());
+  expect(packs['foe-millstone-motion']).toEqual(['f/wyvern-charge.webp','f/tree-charge.webp']);
+  for (const key of Object.keys(source)) {
+    if (!['foe-parchment-wyvern','foe-old-treant'].includes(key)) expect(packs[key]).toEqual(source[key]);
+  }
+});
