@@ -4478,6 +4478,11 @@
 - 衣著：短褲、補過的襪子
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`an active girl of ten, reddish-brown ponytail, old scrapes on her knees, knee breeches, darned stockings, hopping between stones`
+### 藤壺騎士 `barnacle-knight`
+潮塔碼頭的失名者，復名後會說話。盔甲裡沒有人，只有海水，稱「牠」，1.90 公尺。跟回頭礁、舊渡船邊的那幾副長得一樣，不是同一副。
+- 姿態與脾氣：聲音悶在頭盔裡，說話很短，怕別人趕不上船
+- 立繪：用戰鬥圖 `barnacle-knight-blank`、`-charge`、`-restored`，不另外畫臉
+- 外觀(英文)：見 `docs/monster-list.md` 的 `barnacle-knight`
 ### 送命令的騎士 `order-rider`
 〈路塔〉。每年春天送一趟命令。四十歲，男，1.75 公尺。
 - 臉與髮：整齊的短鬍子，帽子壓出一圈白印
