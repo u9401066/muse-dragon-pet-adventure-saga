@@ -3,8 +3,13 @@
 import type Phaser from 'phaser';
 import { canvas } from '../../src/ui/world/ink.ts';
 
+import { G4_SIGNS } from './foes-040-g4.ts';
+import { G6_SIGNS } from './foes-040-g6.ts';
+import { G7_SIGNS } from './foes-040-g7.ts';
+
 type Art = readonly [string, string, string]; // 主色、外形、刻線
 export const signatures: Readonly<Partial<Record<string, Art>>> = {
+  ...G4_SIGNS, ...G6_SIGNS, ...G7_SIGNS,
   'net-crab': ['#f6b450', 'M32 6L59 31 32 58 5 31Z', 'M19 18L46 45M19 45L46 18M7 31H57M32 7V57'],
   'half-thunderbird': ['#98ddff', 'M39 5L10 36 28 34 22 60 55 24 36 27Z', 'M34 17L23 30H33L28 45'],
   'cairn-hound': ['#de9f61', 'M6 54L14 36 44 34 57 54ZM17 31L23 18 42 17 48 29ZM25 13L30 4 41 12Z', 'M11 49L29 41 47 45M20 28L32 22'],
@@ -122,8 +127,16 @@ export function warning(scene: Phaser.Scene, id: string, intent: 'charge' | 'hea
 }
 
 type Stroke = { reach: number; copies: number };
-/** 只補原本共用前衝的招式。大小單位為公尺，雁歸驛等後續對手保留原有前衝。 */
+/** 大小單位為公尺。已在 BattleScene 另有演出的七招不重複派發。 */
 export const strokes: Readonly<Partial<Record<string, Stroke>>> = {
+  'beam-giant': { reach: .76, copies: 5 }, 'lamp-moth': { reach: .59, copies: 4 },
+  'scraped-sheep': { reach: 1.04, copies: 1 }, 'river-serpent': { reach: 1.18, copies: 4 },
+  'waiting-boots': { reach: .52, copies: 4 }, 'scale-sentinel': { reach: 1.42, copies: 1 },
+  'star-hound': { reach: .66, copies: 4 }, 'quill-harpy': { reach: .9, copies: 5 },
+  'tide-choir': { reach: 1.03, copies: 3 }, 'last-footprint': { reach: .58, copies: 5 },
+  'pass-latch': { reach: 1.54, copies: 1 }, 'absent-slip': { reach: .68, copies: 5 },
+  'door-keeper': { reach: 1.08, copies: 2 }, 'nodding-gavel': { reach: 1.25, copies: 1 },
+  'leaning-wall': { reach: 1.15, copies: 3 },
   'stone-ox': { reach: 1.36, copies: 5 }, 'straw-guard': { reach: 1.96, copies: 1 },
   'parchment-wyvern': { reach: 1.18, copies: 3 }, 'gate-gargoyle': { reach: 1.48, copies: 1 },
   'grain-measure': { reach: 1.33, copies: 1 }, 'loose-page': { reach: .74, copies: 6 },
@@ -155,6 +168,45 @@ export function signatureStrike(scene: Phaser.Scene, id: string, m: number, from
       let x = from.x + (target.x - from.x) * t, y = from.y + (target.y - from.y) * t;
       let size = reach * (.38 + .62 * rise), angle = 0;
       switch (id) {
+        // 跟著對手預告的動作走。每個分身的 t 已錯開，格擋和消散由下方統一收尾。
+        case 'beam-giant':
+          x += lane * m * .34 * t; y -= m * (arc * (1.16 + .24 * side) - .35 * fade);
+          angle = side * (t * 2.1 + fade); break;
+        case 'lamp-moth':
+          x += m * arc * side * .34; y += m * (arc * Math.sin(i + 7 * t) * .46 + lane * .25 * t);
+          angle = side * (.44 * arc + fade); break;
+        case 'scraped-sheep':
+          y = floor - m * (.5 * size + arc * .32); angle = -Math.PI * 2 * t - fade; break;
+        case 'river-serpent':
+          x += m * .3 * i; y = floor - m * (.44 + .24 * Math.sin(t * 6 - i) - .18 * fade);
+          angle = .34 * Math.sin(i - t * 6); break;
+        case 'waiting-boots':
+        case 'last-footprint':
+          x += m * .29 * i; y = floor - m * (.18 + .09 * side + arc * (id === 'waiting-boots' ? .42 : .12));
+          angle = -.96 + side * .23; break;
+        case 'scale-sentinel':
+          y -= m * arc * 1.3; angle = (1 - t) * .46; break;
+        case 'star-hound':
+          x += m * .33 * i; y -= m * (arc * .94 + i * .13); size *= 1 - i * .17;
+          angle = 1.5 * t; break;
+        case 'quill-harpy':
+          x += lane * m * .26 * t; y -= m * arc * (1.05 + .12 * i);
+          angle = (1 - t) * .93 + lane * .14; break;
+        case 'tide-choir':
+          y += m * (.3 * lane + arc * .25 * Math.sin(5 * t + i)); size *= .8 + fade * .5;
+          angle = lane * .19; break;
+        case 'pass-latch':
+          y -= m * arc * .73; angle = (1 - t) * 1.25; break;
+        case 'absent-slip':
+          x += m * (.26 * lane * t + .15 * side * arc); y += m * (fade * .42 - arc * (.62 + i * .14));
+          angle = side * (t * 1.21 + fade * .71); break;
+        case 'door-keeper':
+          x += m * side * .46 * rise; angle = side * .64 * rise; break;
+        case 'nodding-gavel':
+          y -= m * arc * 1.12; angle = 1.57 - t * t * 2.4 + .4 * fade; break;
+        case 'leaning-wall':
+          x += m * .34 * i; y = floor - m * (.39 + .18 * i + arc * .31);
+          angle = -1.38 * t * t + i * .18; break;
         case 'stone-ox':
           x = from.x + (target.x - from.x) * t * (1 - i * .17);
           y = floor - m * (.02 + .05 * (1 - i / copies) + .04 * fade);

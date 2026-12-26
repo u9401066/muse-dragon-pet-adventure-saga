@@ -213,3 +213,10 @@ bun run typecheck
 - 保留舊進度和存檔欄位。今後餵食、摸摸、玩耍、訓練與找龍都不增加冒險經驗。食物仍照常消耗，親密與日常反應仍在。
 - 古龍保留 80 級、五種氣息各達 4 級、對應心石各一顆及五座燈塔。親密為零也可進化。真名和進化之間的關係另議。
 - Muse 端同步後請用同一進度比對離線前後和跨日重送。25 級少年龍、氣息力道 50，不計裝備與共鳴，飽食 100 或 5 的基礎傷害都應為 93。
+
+## 0.4.0 四年級、六年級與國一的失名者
+
+- 38 名可交戰的失名者各用自己的失名、蓄力、復名圖。量尺在 `FOE_FRAMES`，三個姿勢共用錨點，手機窄畫面按最寬、最高的姿勢留空間。
+- 15 位新對手的蓄力紋章放在 `assets/battle/foes-040-g{4,6,7}.ts`。重擊沿用 140 毫秒命中點，每招共用一個時鐘，至多五片。格擋以盾緣為界，減少動態保留預告和換姿勢。
+- 七井礦場的老馬用獨立圖片快取，其他地點保留原馬。圖鑑、戰鬥規則與存檔仍共用信使馬代號。Claude 整合時請 `git apply assets/battle/seven-wells-horse.patch`，讓小地圖線索與戰鬥顯示同一匹馬，再執行 `bun run content` 和 `bun run objects`。
+- 驗收可跑 `bun test ./tests/duel.smoke.ts ./assets/battle/signature.smoke.ts ./assets/runtime/capacity/capacity.smoke.ts`。

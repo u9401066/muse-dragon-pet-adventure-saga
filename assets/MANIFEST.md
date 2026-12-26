@@ -223,6 +223,24 @@
 | `portraits/sylvie-neutral.webp` | 希爾薇・平靜 | 780x1024 WebP | 287498 | `b9b19b48ec0914d45ee6703e90765e5e1253389fcbc4c97cc64071aefcdaa5f1` | ImageGen、ImageMagick，以 sylvie-ref.jpg 為參考，銀髮藍眼、銀甲緋紅披風、正面半身、透明背景 |
 | `foes/gate-lion-blank.webp` | 石磨鎮戰鬥對手 | 1024x932 WebP | 197070 | `616b440e4bdea674008ff842fa24c5d9f3ef996ffeada7b708f0a239e35e7a01` | ImageGen、ImageMagick，石牛失名與復名、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
 | `foes/paper-kite-blank.webp` | 石磨鎮戰鬥對手 | 1024x1002 WebP | 170064 | `dae826f462c46653b29728bd8788859ab3777a7d9e71c8db2b4c0d7b3d520357` | ImageGen、ImageMagick，石牛失名與復名、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
+| `foes/beam-giant-blank.webp` | 梁柱石巨人失名 | 1024×840 WebP，透明背景 | 100304 | `85e102644d7ddfa5c458a6b228945720797d4c0ab82a0e4af646dcc1bb25c0d2` | ImageGen 原創、ImageMagick 製版。臺灣山區板岩層、礦燈、煤粉與斷梁，復名時肩上的礦燈重亮。 |
+| `foes/beam-giant-charge.webp` | 梁柱石巨人蓄力 | 1024×840 WebP，透明背景 | 105070 | `47cd4dc0e78715f2d45ba667ef935569d6158e04d4f6b831b253a4990e425fc2` | ImageGen 原創、ImageMagick 製版。臺灣山區板岩層、礦燈、煤粉與斷梁，復名時肩上的礦燈重亮。 |
+| `foes/beam-giant-restored.webp` | 梁柱石巨人復名 | 1024×840 WebP，透明背景 | 98292 | `670f5c3d6ff9cb79a00ff702742497b4c8c16151e406411dc67fdb9b3ba31d8a` | ImageGen 原創、ImageMagick 製版。臺灣山區板岩層、礦燈、煤粉與斷梁，復名時肩上的礦燈重亮。 |
+| `foes/lamp-moth-blank.webp` | 船燈蛾失名 | 1024×840 WebP，透明背景 | 125148 | `2b209087e4827e3cdfc3b75be2ca4d7166be2cfdb18f25b7629dda461a0ada9e` | ImageGen 原創、ImageMagick 製版。以臺灣皇蛾的翼形和羽狀觸角為靈感，雙翼有船燈的明暗格紋。 |
+| `foes/lamp-moth-charge.webp` | 船燈蛾蓄力 | 1024×840 WebP，透明背景 | 143474 | `d44d3bf6a5b695a5ea5d22fec9fe52d0a32e75f4d90ca5e52873866d04261646` | ImageGen 原創、ImageMagick 製版。以臺灣皇蛾的翼形和羽狀觸角為靈感，雙翼有船燈的明暗格紋。 |
+| `foes/lamp-moth-restored.webp` | 船燈蛾復名 | 1024×840 WebP，透明背景 | 86402 | `a68cc4eb14941b63b8ee167b4b0c40d93e7e5208b3f3e5236d1cb48074512cbf` | ImageGen 原創、ImageMagick 製版。以臺灣皇蛾的翼形和羽狀觸角為靈感，雙翼有船燈的明暗格紋。 |
+| `foes/scraped-sheep-blank.webp` | 羊皮羊失名 | 1024×840 WebP，透明背景 | 112758 | `dda3b8e9a5aa735ac7fa8b1bb7090fe10292da4b13af8bec36c621306bcf2b7a` | ImageGen 原創、ImageMagick 製版。羊皮紙捲成毛，麻線縫合，復名時耳邊有一朵淡粉小花。 |
+| `foes/scraped-sheep-charge.webp` | 羊皮羊蓄力 | 1024×840 WebP，透明背景 | 109452 | `b14b1cd5ae6019af32c1e6bd50daddba5e9f3ae4d7c885ebc1b2eca6ce3da87a` | ImageGen 原創、ImageMagick 製版。羊皮紙捲成毛，麻線縫合，復名時耳邊有一朵淡粉小花。 |
+| `foes/scraped-sheep-restored.webp` | 羊皮羊復名 | 1024×840 WebP，透明背景 | 106008 | `86c8c242ce6bbea8a959773fee22b2faebb3abf61171c1cea6bd195de076f9f7` | ImageGen 原創、ImageMagick 製版。羊皮紙捲成毛，麻線縫合，復名時耳邊有一朵淡粉小花。 |
+| `foes/river-serpent-blank.webp` | 水蛇失名 | 1024×840 WebP，透明背景 | 85742 | `bb4e03ccbf04b495fcd77534b61859467644fd00459b2ecbc12a47f74d03129e` | ImageGen 原創、ImageMagick 製版。溪魚鱗片的青銅與灰藍水光，蛇身帶著漂流的細沙與卵石。 |
+| `foes/river-serpent-charge.webp` | 水蛇蓄力 | 1024×840 WebP，透明背景 | 92666 | `2df8b03f1fd620337e132d09409bcc79d333d11eae74589feb1c141a09fef65f` | ImageGen 原創、ImageMagick 製版。溪魚鱗片的青銅與灰藍水光，蛇身帶著漂流的細沙與卵石。 |
+| `foes/river-serpent-restored.webp` | 水蛇復名 | 1024×840 WebP，透明背景 | 38864 | `d019cfd85193a30b877e50ed66f41619520599935d4f709e061bc21d6d172a7b` | ImageGen 原創、ImageMagick 製版。溪魚鱗片的青銅與灰藍水光，蛇身帶著漂流的細沙與卵石。 |
+| `foes/waiting-boots-blank.webp` | 牧羊靴失名 | 1024×840 WebP，透明背景 | 91478 | `5eed6a7ae0515d2a8723e3d0008ee349f6ca8b531e0bf116616d6a20975f9c98` | ImageGen 原創、ImageMagick 製版。羊毛翻邊與草繩鞋帶，復名時兩靴並排在編織草墊上。 |
+| `foes/waiting-boots-charge.webp` | 牧羊靴蓄力 | 1024×840 WebP，透明背景 | 95234 | `0968c26be2dc922134aabc89a4ec622487f6b730828f07b5fb9793b0895e303a` | ImageGen 原創、ImageMagick 製版。羊毛翻邊與草繩鞋帶，復名時兩靴並排在編織草墊上。 |
+| `foes/waiting-boots-restored.webp` | 牧羊靴復名 | 1024×840 WebP，透明背景 | 97552 | `58c4638a7b512b1c98950ab81f3243c51e5dc711f3cadad702ac1f35d5cb1ba6` | ImageGen 原創、ImageMagick 製版。羊毛翻邊與草繩鞋帶，復名時兩靴並排在編織草墊上。 |
+| `foes/lost-courier-horse-grey-blank.webp` | 灰白老信使馬失名 | 1024×1024 WebP，透明背景 | 138014 | `12c30d883d6e7aafe5fd0b98646c49488a8f76c6d845e298007743d253d8c7e9` | ImageGen 原創、ImageMagick 製版。沿用信使馬的空白路牌、舊皮鞍和信袋，另繪灰白鬃毛與斑點毛色。 |
+| `foes/lost-courier-horse-grey-charge.webp` | 灰白老信使馬蓄力 | 1024×1024 WebP，透明背景 | 137956 | `76e785e3edfbebe2ead3eb744760b5fcebda5fa51487cf3e362dd9bf95d87521` | ImageGen 原創、ImageMagick 製版。沿用信使馬的空白路牌、舊皮鞍和信袋，另繪灰白鬃毛與斑點毛色。 |
+| `foes/lost-courier-horse-grey-restored.webp` | 灰白老信使馬復名 | 1024×1024 WebP，透明背景 | 129348 | `58b6cc81c1e954532fc65326d49f2215808d646d4560e961cda9b7bf6f886e9c` | ImageGen 原創、ImageMagick 製版。沿用信使馬的空白路牌、舊皮鞍和信袋，另繪灰白鬃毛與斑點毛色。 |
 | `foes/stone-ox-blank.webp` | 石牛失名 | 1024×850 WebP，透明背景 | 75816 | `b1ff1fc44c12f74fd71a79a63390995552e788caa05e86dcc9005971240db643` | ImageGen、ImageMagick，歐洲中古失名者，石牛失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/stone-ox-restored.webp` | 石牛復名 | 1024×850 WebP，透明背景 | 79558 | `bda7564e79ec56325c1ba6940d972530534da13fc380afeb548a9f353b5c8177` | ImageGen、ImageMagick，歐洲中古失名者，石牛復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `battle/millstone-dawn.webp` | 石磨鎮戰鬥背景 | 1600x900 WebP | 380784 | `b272062a436f3378428812b54b2b4267a6c03129278c3fb312b105e6db88783d` | ImageGen、ImageMagick，晨光下的水磨、麥田、糧倉與空曠石板廣場 |
@@ -508,6 +526,21 @@
 | `scenes/ch-g3-harbor-bowl--t01.webp` | 第五個碗・第一章〈往海邊走〉 | 1080×720 WebP，不透明 | 213106 | `ab181299d01c168275c847b4578fdb6ab79b41137d962dee6f80d71d54012f9b` | ImageGen、ImageMagick，黃昏三燈港，希爾薇護住孩子，幼龍從斗篷裡探鼻，兩燈照著潮水，遠處鐘架只剩斷繩，水彩墨線淡入羊皮紙 |
 | `foes/net-crab-charge.webp` | 補網蟹・收緊漁網與復名 | 1024x720 WebP | 132060 | `cfe2353a84f7bf00ac504cacf3cc88cc745b7b326ce0ef4a902f8ce64dbae6cc` | ImageGen 依失名原稿繪製、ImageMagick 分切與轉檔，透明底 |
 | `foes/net-crab-restored.webp` | 補網蟹・收緊漁網與復名 | 1024x720 WebP | 131194 | `bfca547418a6a11cac7cd994eedcbeb72b0da891beb4b7aa4d32549c7f3505b2` | ImageGen 依失名原稿繪製、ImageMagick 分切與轉檔，透明底 |
+| `foes/scale-sentinel-blank.webp` | 天平衛士・失名 | 608×928 WebP，透明背景 | 100096 | `0b58c1f5dac76d40afee8787c6de345dea55a54c218a6abbc68e1d768c3c8d51` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，石雕衛士與黃銅天平，空秤盤這邊褪為墨線。 |
+| `foes/scale-sentinel-charge.webp` | 天平衛士・蓄力 | 608×928 WebP，透明背景 | 99244 | `7663e1b2d71ff471d7f60621300682524e1db735dc7e71ae8795d2f1c2e3adaa` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，高舉兩臂和銅盤。 |
+| `foes/scale-sentinel-restored.webp` | 天平衛士・復名 | 608×928 WebP，透明背景 | 97184 | `043a86eb930fb0e59ea2e36304d817f9a41673eadbad840e466919bd8b3e7c0c` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，兩邊秤盤各坐著一隻麻雀。 |
+| `foes/star-hound-blank.webp` | 星犬・失名 | 576×736 WebP，透明背景 | 90430 | `03369a7beb68381232a339d1c8310dfc8f1dac98c215cb039fe59dc460773625` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，臺灣犬的立耳和捲尾，星線在後腿中斷。 |
+| `foes/star-hound-charge.webp` | 星犬・蓄力 | 576×736 WebP，透明背景 | 95446 | `216058b8aaf4addbc32b6e776fa4cd58e7226f8a5fba3d7549bc9cb54f2b1633` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，仰頭長嘯，星點亮起。 |
+| `foes/star-hound-restored.webp` | 星犬・復名 | 576×736 WebP，透明背景 | 73658 | `4c25b656643239a837f93cc0be4745a9618a24d2866b8c0139b6d31ecd4a4d30` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，坐在塔頂遙望獵犬星座。 |
+| `foes/quill-harpy-blank.webp` | 羽筆鷹女・失名 | 704×1024 WebP，透明背景 | 128280 | `34453cd61fe547d27d04acacd81fa81bcb857642d525f53aa8bcbd1cb5930b9a` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，高領墨藍長袍，羽筆一側褪為墨線。 |
+| `foes/quill-harpy-charge.webp` | 羽筆鷹女・蓄力 | 704×1024 WebP，透明背景 | 145406 | `4eec627733857a02fddb5b03f3b99289172b4227a2b8d665baac37fb4807acac` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，雙翼高張，筆尖懸墨。 |
+| `foes/quill-harpy-restored.webp` | 羽筆鷹女・復名 | 704×1024 WebP，透明背景 | 117830 | `380298b90ca899bfe8fdf0647b403148a48cd2d77430c4cde0bfa42091c06d94` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，收羽讀著自己寫下的一行字。 |
+| `foes/tide-choir-blank.webp` | 潮聲合唱・失名 | 736×704 WebP，透明背景 | 138388 | `35acd1bed70e07a1d95547950b8b7d75c0213ed72bef96432f6409b80647518c` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，三道深海水影和鳳螺，中間一道褪為墨線。 |
+| `foes/tide-choir-charge.webp` | 潮聲合唱・蓄力 | 736×704 WebP，透明背景 | 143894 | `3bdcea5fd49c5732761beaae9bd43bac55ad14aa18e41fe18c2e2a54ec864a2b` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，三張螺口同向前，海浪漲起。 |
+| `foes/tide-choir-restored.webp` | 潮聲合唱・復名 | 736×704 WebP，透明背景 | 143516 | `8cd9af1e833765d946254f0cdbb962f4fbe802814b7caeb57095cd82a4a7433b` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，三人靠攏，海面平靜。 |
+| `foes/last-footprint-blank.webp` | 沒有人的腳印・失名 | 704×736 WebP，透明背景 | 94100 | `87b4aa61e0d4921904d9df875472a7434612f5cccb1b8ea7f980b649f83846d1` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，舊皮軍靴上方留下淡墨斗篷。 |
+| `foes/last-footprint-charge.webp` | 沒有人的腳印・蓄力 | 704×736 WebP，透明背景 | 121760 | `823245c3357917f0b98f25e6f42a3da586af4991efc11fa165f59e855e1480bd` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，抬起一腳，地面迸出一串足跡。 |
+| `foes/last-footprint-restored.webp` | 沒有人的腳印・復名 | 704×736 WebP，透明背景 | 40630 | `537f1c031086d09087405395823d7b746cc6353dfca69197c706228b19d70da0` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，草墊上一對綁好鞋帶的舊軍靴。 |
 | `foes/cairn-hound-blank.webp` | 石堆犬失名 | 1024×840 WebP，透明背景 | 143872 | `a37fba00d1862e8413d08d4eb8cb7c67ea73268ec5c578469ba877dd0479e924` | ImageGen、ImageMagick，中古奇幻圖鑑，石堆犬向左，後腿和尾巴褪成羊皮紙色，浮石以墨線相連，左上光、手繪墨線 |
 | `foes/cairn-hound-charge.webp` | 石堆犬蓄力 | 1024×840 WebP，透明背景 | 146546 | `400a7a9a53e3dabe5aeb1c2332be6007600d2edacf042b7d7697c49b5fc3cd2b` | ImageGen、ImageMagick，中古奇幻圖鑑，石堆犬向左，前腳壓低，背上石片豎起，左上光、手繪墨線 |
 | `foes/cairn-hound-restored.webp` | 石堆犬復名 | 1024×840 WebP，透明背景 | 93652 | `ebdf141c47780eb7e63f367241ff8f2ee99e7f2c491e06b9d66761fd3f3be919` | ImageGen、ImageMagick，中古奇幻圖鑑，石堆犬向左，石片歸位，端坐頂著一顆小石子，左上光、手繪墨線 |
@@ -3261,3 +3294,18 @@
 | `map/npc-ferryman.webp` | 擺渡人正面立牌 | 512×768 WebP | 10874 | `7eace27903dcf954f7cfa2a0f412649d5bf074cafe75e3dbee5b218410196df7` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，中古寫實島民，左上暖光，透明背景，每公尺 128 像素，腳底對齊 0.94 |
 | `map/npc-ferryman-side.webp` | 擺渡人右側面立牌 | 512×768 WebP | 11004 | `aa9ace0ed0e0a30bd90baf4f1359d6ef3adf80163bbdf264b0b35d37af53948b` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，中古寫實島民，左上暖光，透明背景，每公尺 128 像素，腳底對齊 0.94 |
 | `map/npc-ferryman-back.webp` | 擺渡人背面立牌 | 512×768 WebP | 10456 | `f9feaee604fe0239d64f100bde0e757099890caceb1fe7a40121e4d5623f3245` | ImageGen 原創，ImageMagick 製版。依 docs/npc-list.md，中古寫實島民，左上暖光，透明背景，每公尺 128 像素，腳底對齊 0.94 |
+| `foes/pass-latch-blank.webp` | 國一失名者，不肯鬆手的門閂（失名） | 800×768 WebP，透明背景 | 117096 | `25cd03361db05ab3f6f162d33f3cc3c79a0fdb6bbafa8667de60020f500b875a` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，梨花纏著舊鐵環，木手緊抓斷木。 |
+| `foes/pass-latch-charge.webp` | 國一失名者，不肯鬆手的門閂（蓄力） | 800×768 WebP，透明背景 | 127830 | `b3ba2b7d8d821445c7ce879a4bc95dce2fc80b509c39f543b7de9ae710a35f6f` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，往後仰，鐵環拉緊。 |
+| `foes/pass-latch-restored.webp` | 國一失名者，不肯鬆手的門閂（復名） | 800×768 WebP，透明背景 | 130534 | `c6987610ee960e4d2a17c1ee94ea6b8fbf04f88fb427b1c1564751940e2fcb96` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，手掌攤開，身後透出晨光。 |
+| `foes/absent-slip-blank.webp` | 國一失名者，寫滿從缺的單子（失名） | 768×768 WebP，透明背景 | 82388 | `19bc847a7cc1b63cc58a33b589ae529c47ea0c78449a95cc13d7eadf0bf4ca3a` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，羊皮紙折成高個子，臉留一格空白。 |
+| `foes/absent-slip-charge.webp` | 國一失名者，寫滿從缺的單子（蓄力） | 768×768 WebP，透明背景 | 98834 | `cd96fef8e5cfdb45c25e312d438c7c251b5732fdd4ae67b97633c5a806743348` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，舉起大印，單子飛起。 |
+| `foes/absent-slip-restored.webp` | 國一失名者，寫滿從缺的單子（復名） | 768×768 WebP，透明背景 | 103980 | `df85899b203462aaf845d73c1bfe0e1c24d4c4ced234649d00582fbd0d20213a` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，把大印收進抽屜，遞出藍鵲羽筆。 |
+| `foes/door-keeper-blank.webp` | 國一失名者，不知道自己守著誰的門（失名） | 640×720 WebP，透明背景 | 139580 | `94739ef079d371e106fa3e6d8895f56ce823adc0770694fb91936c4ce3e2544d` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，孩子的鞋留在門檻上，蕨葉從門邊冒出。 |
+| `foes/door-keeper-charge.webp` | 國一失名者，不知道自己守著誰的門（蓄力） | 640×720 WebP，透明背景 | 136564 | `c04f17eaa907d044697e329d08035182c64ab8006914e9649ce0f962052355fe` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，門環彈起，門縫露出強光。 |
+| `foes/door-keeper-restored.webp` | 國一失名者，不知道自己守著誰的門（復名） | 640×720 WebP，透明背景 | 131480 | `884c2c3f4491449e4f5985e4d661f9735d46a746a3ba5a63bc2d9de9b4f4f4fa` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，門半開，燈下掛著緋紅斗篷。 |
+| `foes/nodding-gavel-blank.webp` | 國一失名者，只會點頭的木槌（失名） | 864×720 WebP，透明背景 | 74742 | `852599cc5c40818a50d757e1a03ff75898e0b1b200355d76f603f51fa6a3a383` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，木紋裡的臉低著頭，槌身箍著銅圈。 |
+| `foes/nodding-gavel-charge.webp` | 國一失名者，只會點頭的木槌（蓄力） | 864×720 WebP，透明背景 | 79190 | `8a562e4bd0d0026f82ab3dfcee7f5cc140579ab97140306d9075ddf42c301359` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，短腳跳起，槌頭後仰。 |
+| `foes/nodding-gavel-restored.webp` | 國一失名者，只會點頭的木槌（復名） | 864×720 WebP，透明背景 | 91868 | `f65dd3a772c10631b5e8636b0070902c500e6909b611fe33d2392c12702ef139` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，在桌邊躺下聽人說話。 |
+| `foes/leaning-wall-blank.webp` | 國一失名者，兩家中間那道牆（失名） | 768×640 WebP，透明背景 | 125532 | `e6e845400e6165b41d57430d42f024c328b1937d48aa8355c2e787b54479d580` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，石牆兩張臉都愁眉不展，薜荔攀上磚頭。 |
+| `foes/leaning-wall-charge.webp` | 國一失名者，兩家中間那道牆（蓄力） | 768×640 WebP，透明背景 | 126112 | `21eed81a6ed2dba24b6142b2d2d907c5873e58f5dd871cd8bd9dc4144857bfac` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，牆身歪斜，碎石滾下。 |
+| `foes/leaning-wall-restored.webp` | 國一失名者，兩家中間那道牆（復名） | 768×640 WebP，透明背景 | 136702 | `eca85ea8fe3a5c927ed83ae78436eab50470b76aa0bd4d8f2dc350cffe4c072a` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，磚石歸位，左右各添一把椅子。 |
