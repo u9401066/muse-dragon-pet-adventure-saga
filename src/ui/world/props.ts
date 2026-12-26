@@ -78,7 +78,7 @@ import juvenileSide from '../../../assets/map/juvenile-side.webp';
 import juvenileBack from '../../../assets/map/juvenile-back.webp';
 import type { ZoneObject } from '../../content/schema.ts';
 import { PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
-import { PEOPLE } from '../art.ts';
+import { GROWN, PEOPLE } from '../art.ts';
 import { includeGestures } from '../../../assets/map/gestures/index.ts';
 import { NPC, TRACE } from '../art-list.ts';
 import { drawMaterial, type Material, type Tile, type Tiles } from './ground.ts';
@@ -175,7 +175,7 @@ export function zoneSheets(sprites: readonly string[]): string[] {
 export const isDrawn = (name: string): boolean => name in DRAWN;
 export const DRAWN_NAMES: readonly string[] = [...new Set([...Object.keys(DRAWN), ...Object.keys(SHEETS)])];
 /** 鎮民的立牌：依名字找正式圖，還沒有圖的先用劇本指定的墨線小人 */
-export const bodyOf = (o: ZoneObject): string => { const id = PEOPLE[o.name] ?? settle(o.sprite), own = `npc-${id === 'boy' ? 'bram' : id}`; return o.kind === 'npc' && SHEETS[own] ? own : (o.changed ? undefined : detailOf(o)) ?? settle(o.sprite); };
+export const bodyOf = (o: ZoneObject): string => { const id = (GROWN.has(o.sprite.split('|')[0]!.replace('npc-', '')) ? undefined : PEOPLE[o.name]) ?? settle(o.sprite), own = `npc-${id === 'boy' ? 'bram' : id}`; return o.kind === 'npc' && SHEETS[own] ? own : (o.changed ? undefined : detailOf(o)) ?? settle(o.sprite); };
 /** 有燈火的房子才點窗、才有炊煙；同一種立牌依 id 換樣子 */
 export const spriteOf = (o: ZoneObject): string =>
   o.sprite.includes('|') ? settle(o.sprite) : detailOf(o) ?? (o.sprite === 'house' ? `house-${(o.id.charCodeAt(o.id.length - 1) % 2) + 1}${o.door ? '-lit' : ''}` : o.sprite);
