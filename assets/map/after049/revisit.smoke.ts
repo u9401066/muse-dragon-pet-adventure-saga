@@ -1,0 +1,56 @@
+import { expect, test } from 'bun:test';
+import '../../../src/ui/packs-all.ts';
+import { quests, scripts, zones } from '../../../src/ui/content.ts';
+import { completedOf, viewOf } from '../../../src/ui/aims.ts';
+import { roomZone, TILE } from '../../../src/engine/map.ts';
+import { defaultSave } from '../../../src/save/types.ts';
+import { zoneSheets } from '../../../src/ui/world/props.ts';
+import { sceneryKeys } from '../millstone/scenery.ts';
+import { afterKeys, plan, positions } from './plan.ts';
+
+test('各地原地交件、進屋與讀回存檔的擺設一致，無須先看過痕跡', () => {
+  expect(Object.keys(plan).sort()).toEqual(zones.map(z => z.id).sort());
+  for (const z of zones) {
+    const list = plan[z.id]!;
+    const keys = zoneSheets(sceneryKeys(z.id));
+    for (const key of afterKeys(z.id)) expect(keys, z.id).toContain(key);
+    const p = defaultSave().progress;
+    expect(positions(z, null, completedOf(p))).toEqual([]);
+    const settle = (id: string) => {
+      const s = scripts.find(c => ('questId' in c ? c.questId : 'taleId' in c ? c.taleId : c.chapterId) === id)!;
+      const end = Object.values(s.nodes).find(e => e.type === 'ending');
+      if (end?.type !== 'ending') throw new Error(id);
+      p.story[id] = { beat: 1, at: null, ending: end.endingId, turns: [] };
+    };
+    settle(z.story);
+    const first = positions(viewOf(z, p), null, completedOf(p));
+    expect(first.length, z.id).toBe(1);
+    for (const a of list) if (a.after) {
+      expect(quests.some(q => q.questId === a.after && q.zone === z.id), a.after).toBe(true);
+      settle(a.after);
+    }
+    const view = viewOf(z, p);
+    const old = JSON.parse(JSON.stringify(p)) as typeof p;
+    const reread = viewOf(z, old);
+    for (const room of [null, ...new Set(list.map(a => a.room).filter(Boolean))]) {
+      const map = room ? roomZone(view, room) : view;
+      const picks = positions(map, room ?? null, completedOf(p));
+      expect(picks, z.id).toEqual(positions(room ? roomZone(reread, room) : reread, room ?? null, completedOf(old)));
+      expect(picks.length, z.id).toBe(list.filter(a => a.room === (room ?? undefined)).length);
+      for (const pick of picks) {
+        const host = map.objects.find(o => o.id === pick.host)!;
+        if (host.door) expect(Math.abs((host.door.at[0] + .5) * TILE - pick.x), z.id).toBeGreaterThanOrEqual(pick.width / 2 + 19);
+      }
+    }
+  }
+});
+
+test('正式任務掛件先放，屋內桌子已有派或筆記時不再放杯子', () => {
+  const z = zones.find(z => z.id === 'three-lamps-harbor')!;
+  const p = defaultSave().progress;
+  p.story[z.story] = { beat: 1, at: null, ending: 'lamp-at-door', turns: [] };
+  const inside = () => positions(roomZone(viewOf(z, p), 'inn-hall'), 'inn-hall', completedOf(p));
+  expect(inside().length).toBe(1);
+  p.story['m3-ship-that-waits'] = { beat: 1, at: null, ending: 'end', turns: [] };
+  expect(inside()).toEqual([]);
+});

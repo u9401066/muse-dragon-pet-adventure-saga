@@ -1,3 +1,4 @@
+import { apron } from '../../map/living049/gate.ts';
 import { sample, SCALE, type Realm } from '../../../src/engine/realm.ts';
 
 // 雪地的灰板岩、林間苔石、沙地砂岩、草原褐石、海港玄武岩、王畿石灰岩。
@@ -19,33 +20,7 @@ export function court(g: CanvasRenderingContext2D, { x, y, doorX, doorY }: Entra
   g.save();
   g.translate(x, y);
   if (royal) {
-    // 沿王城門前廣場的八方石紋，接到各條大道，不在路面上加路障。
-    g.scale(1, .68);
-    g.fillStyle = '#543c2c89';
-    g.beginPath(); g.arc(0, 0, 153, 0, Math.PI * 2); g.fill();
-    const colors = ['#96755a', '#c5aa82', '#ac9071', '#b69c79', '#bfa583'];
-    for (let row = 0; row < 8; row++) {
-      const n = (row + 1) * 6, arc = 2 * Math.PI / n;
-      for (let i = 0; i < n; i++) {
-        const a = (i + .5 * (row % 2)) * arc;
-        g.beginPath();
-        g.arc(0, 0, row * 19, a, a + arc);
-        g.arc(0, 0, row * 19 + 19, a + arc, a, true);
-        g.closePath();
-        g.fillStyle = colors[Math.floor(5 * sample(row, i, 16))]!;
-        g.fill(); g.lineWidth = 1; g.strokeStyle = '#4b311f89'; g.stroke();
-      }
-    }
-    for (let i = 0; i < 8; i++) {
-      g.rotate(Math.PI / 4);
-      const tip = i % 2 ? 114 : 78;
-      for (const side of [-1, 1]) {
-        g.beginPath(); g.moveTo(0, 0); g.lineTo(14 * side, 32); g.lineTo(0, tip); g.closePath();
-        g.fillStyle = side < 0 ? '#ecd196ad' : '#704025bb';
-        g.fill(); g.stroke();
-      }
-    }
-    g.beginPath(); g.arc(0, 0, 18, 0, Math.PI * 2); g.fillStyle = '#b48142'; g.fill(); g.stroke();
+    apron(g);
   } else {
     const dx = doorX - x, dy = doorY - y;
     if (dy > 0 || Math.hypot(dx, dy) > 390) { g.restore(); return; }

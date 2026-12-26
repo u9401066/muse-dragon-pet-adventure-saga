@@ -1,3 +1,4 @@
+import { atGate } from '../../../assets/map/living049/gate.ts';
 import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
 import { PlantLayout } from '../../../assets/maps/turns/planting.ts';
 import { lowPlant, obscures, storySite } from '../../../assets/maps/turns/roadside.ts';
@@ -36,6 +37,16 @@ export interface Tale { region: number; fork: number; title: string; done: boole
 export interface Mark { id: string; at: readonly [number, number]; sprite?: string; view?: { url: string; at: readonly [number, number]; tall: number | null } }
 interface Fixture { /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌：幾公尺高，null 是裱在木牌上。前面的樹要讓開 */ tall?: number | null }
 interface Landmark { parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number }
+
+// 在長明城先解碼城門。首次使用或換鎮即放手，沿用地標原有的貼圖回收。
+let outside: { image?: HTMLImageElement; pending: Promise<HTMLImageElement | null> } | undefined;
+export function cityGate(home: boolean) {
+  if (!home) { outside = undefined; return; }
+  if (outside) return;
+  const pending = loadImage(RELIEF.castle!).catch(() => null);
+  outside = {pending};
+  void pending.then(image => { if (image && outside?.pending === pending) outside.image = image; });
+}
 
 let held: Art | null = null;
 /** 地面、樹石與橋：第一次走進王國時載入，之後一直留著 */
@@ -199,6 +210,8 @@ export class Country {
       const d = Math.hypot(f.gate.at.x - x, f.gate.at.y - y);
       if (d < dist) { gate = f.gate; dist = d; source = sizes[f.key]?.[0] ?? Infinity; }
     }
+    if (gate && gate.at.x === this.realm.k.center.at[0]*S && gate.at.y === this.realm.k.center.at[1]*S)
+      return atGate(x - gate.at.x, y - gate.at.y, w, h);
     const frame = framing(x, y, w, h, gate);
     // 近看時避免低解析度入口放大過頭。離開外圈平順恢復，不改建物尺寸。
     if (gate && frame.zoom * gate.width > source) {
@@ -291,9 +304,13 @@ export class Country {
     const { scene } = this, id = f.key.startsWith('relief-') ? f.key : `land-${f.key}`;
     this.pending.add(f);
     const loading = !scene.textures.exists(id);
+    let warm = false;
     try {
       if (loading) {
-        const img = await loadImage(f.url);
+        const gate = id === 'relief-castle' ? outside : undefined;
+        if (gate) outside = undefined;
+        warm = !!gate?.image;
+        const img = gate?.image ?? ((gate && await gate.pending) || await loadImage(f.url));
         if (this.gone || !this.wanted.has(f)) return;
         if (!scene.textures.exists(id)) {
           if (f.tall === null) scene.textures.addCanvas(id, boardOf(img));
@@ -309,7 +326,7 @@ export class Country {
       // 有地基的建築已把接地陰影畫進地面，避免再疊一層放大的腳影。
       const grounded = f.gate && this.ground.entries.some((e) => e.base?.x === f.x && e.base.y === f.y);
       const view = scene.cameras.main.worldView;
-      const late = loading && !this.still &&
+      const late = loading && !warm && !this.still &&
         f.x + img.displayWidth / 2 + 40 >= view.x && f.x - img.displayWidth / 2 - 40 <= view.right &&
         f.y + 64 >= view.y && f.y - img.displayHeight - 64 <= view.bottom;
       const item: Landmark = { img, parts, rise: late ? 0 : 1 };
@@ -339,7 +356,8 @@ export class Country {
         const pos = caption(view, f.x, name.displayWidth / 2 + 10, img.displayWidth);
         name.x = pos.x; name.setAlpha(pos.alpha * img.alpha);
       } else name.setAlpha(img.alpha);
-      const home = nameTop(f, img);
+      // 城牆延伸到畫外時仍可讀出地名，標在門楣上方，不貼著螢幕滑動。
+      const home = f.key === 'relief-castle' ? f.y - 164 : nameTop(f, img);
       name.y = !covers(party, name, home, name.y === home ? 0 : 6) ? home : f.gate ? home - 96 : f.y - img.displayHeight - name.displayHeight;
     }
     for (const trees of this.groves.values()) for (const g of trees) {

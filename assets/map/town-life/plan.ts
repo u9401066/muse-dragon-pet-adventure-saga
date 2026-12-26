@@ -4,6 +4,7 @@ import { quests, traceFiles, zones } from '../../../src/ui/content.ts';
 import type { Zone } from '../../../src/content/schema.ts';
 import { gatesOf, TILE } from '../../../src/engine/map.ts';
 import { sites } from './clearance.ts';
+import { plan, positions } from '../after049/plan.ts';
 import { pieces } from '../route-depth/banks.ts';
 import type { Setting, Trade } from './atlas.ts';
 
@@ -60,6 +61,12 @@ export function choose(zone:Zone) {
     ...(fixed[zone.id]??[]).map(a=>[a[0]!*TILE,a[1]!*TILE,42] as const),
     ...traces.map(t=>[(t.at![0]+.5)*TILE,(t.at![1]+1)*TILE,48] as const),
   ];
+  // 未開門的建物也會在牆腳標記互動。回訪擺設在任務前就先留位，避免布景突然挪動。
+  const halos = full.objects.filter(o=>o.kind==='building').map(o=>({
+    x:(o.at[0]+(o.size?.[0]??1)/2)*TILE, y:(o.at[1]+(o.size?.[1]??1))*TILE-5, width:60, height:17,
+  }));
+  const returns = positions(zone,null,(plan[zone.id]??[]).map(a=>a.after??zone.story));
+  const keep = [...halos,...returns.map(o=>({...o,height:o.width+6}))];
   const chosen: Setting[] = [], memo = new Map<number,ReturnType<typeof sites>>();
   for (const part of briefs[zone.id]!.split(' ')) {
     const [kind, home] = part.split(':') as [Trade,string];
@@ -73,6 +80,7 @@ export function choose(zone:Zone) {
       if(!memo.has(size)) memo.set(size,sites(full,size,size));
       for(const {x,y,score} of memo.get(size)!) {
         const gap = (a:number,b:number,span:number)=>Math.hypot(Math.max(0,Math.abs(x-a)-(size+span)/2),y-b);
+        if (keep.some(b=>Math.abs(b.x-x)<(b.width+size)/2+3 && b.y-y<b.height && y-b.y<size+5)) continue;
         if (old.some(([u,v,n])=>gap(u,v,n)<36) ||
             gates.some(g=>gap(g.x,g.y,0)<56) ||
             chosen.some(([k,u,v,n])=>gap(u,v,n)<(kind===k?210:60))) continue;

@@ -1,3 +1,6 @@
+import { StreetLight } from '../../../assets/map/living049/light.ts';
+import { dressWorkshop } from '../../../assets/map/craft049/workshop.ts';
+import { dressAfter } from '../../../assets/map/after049/scene.ts';
 import { neighbourScale } from '../../../assets/map/town048/people.ts';
 import { contact } from '../../../assets/map/town048/contact.ts';
 import { besideChest, cornerStep } from '../../../assets/maps/turns/step.ts';
@@ -82,9 +85,11 @@ export class ZoneScene extends Phaser.Scene {
   private air!: Air;
   private street = new StreetSet();
   private clearTraces: (() => void) | undefined;
+  private clearAfter: (() => void) | undefined;
   private clearAir: (() => void) | undefined;
   private lighting = '';
   private daylight: Outdoors | null = null;
+  private localLight?: StreetLight;
   private motion: StreetMotion | null = null;
   private sunShadows: Shadows | null = null;
   private blank: Blank | null = null;
@@ -153,6 +158,8 @@ export class ZoneScene extends Phaser.Scene {
     this.street = new StreetSet();
     if (room) for (const o of map.objects) { this.place(o, lights); this.lay(o); }
     else this.streetObjects(lights);
+    if (room) dressWorkshop(this, map, data.zone.id, room);
+    if (room) this.clearAfter = dressAfter(this, map, room, data.completed, this.tinted);
 
     const at = safePosition(map, data.at);
     this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
@@ -169,6 +176,7 @@ export class ZoneScene extends Phaser.Scene {
       for (const body of [this.party.hero, this.party.dragon, this.party.guide]) this.sunShadows.track(body, 'team');
     }
     if (room) this.party.ringStrength = .40;
+    this.localLight = new StreetLight(this, map, !!room, data.still, [this.party.hero, this.party.guide, this.party.dragon], lights);
     this.party.look(room ? -1 : 1);
     this.party.dragon.setVisible(!data.alone && !attire.resting); this.party.together = !data.alone; this.party.apart = map.objects.some((o) => o.name === '希爾薇'); this.party.guide.setVisible(!data.alone && !attire.away && !this.party.apart);
     if (room) this.dusk(room, W, H, lights);
@@ -199,7 +207,7 @@ export class ZoneScene extends Phaser.Scene {
       this.stopWalk();
       this.wanted = wanted;
       this.ready = false;
-      this.clearTraces = this.clearAir = undefined;
+      this.clearAfter = this.clearTraces = this.clearAir = undefined;
       this.street = new StreetSet();
       this.scale.off('resize', resize);
       // 進出房間時留著已經畫好的圖；真的離開這個地區才全部清掉
@@ -383,6 +391,7 @@ export class ZoneScene extends Phaser.Scene {
   private tone(k: number): void {
     const c = Phaser.Display.Color.Interpolate.ColorWithColor(COOL, WARM, 100, k * 100), tint = Phaser.Display.Color.GetColor(c.r, c.g, c.b);
     for (const i of this.tinted) i.setTint(tint);
+    this.localLight?.tone(tint);
   }
 
   /** 在房間裡 */
@@ -460,6 +469,7 @@ export class ZoneScene extends Phaser.Scene {
   }
 
   private streetObjects(lights: Lights) {
+    this.clearAfter?.();
     this.street.sync(this, this.map.objects, this.d.completed ?? [], this.d.fresh ?? [], lights,
       (o, own) => { this.place(o, own); this.lay(o); },
       id => { this.glints.delete(id); this.chests.delete(id); });
@@ -469,6 +479,7 @@ export class ZoneScene extends Phaser.Scene {
     this.covers = this.covers.filter(c => c.img.active);
     this.sight = this.sight.filter(img => img.active);
     this.tinted = this.tinted.filter(img => img.active);
+    this.clearAfter = dressAfter(this, this.map, null, this.d.completed, this.tinted);
     this.clearTraces?.();
     this.clearTraces = mountTraces(this, this.map);
   }
@@ -508,6 +519,7 @@ export class ZoneScene extends Phaser.Scene {
     for (const id of calmed) this.calm(id);
     this.streetAir(lights, zone.rows[0]!.length * TILE, zone.rows.length * TILE);
     this.daylight?.relight(lights);
+    this.localLight?.relight(lights);
     this.tone(this.d.restored ? 1 : 0);
     this.point(this.pins);
     this.smell(this.party.x, this.party.y);
@@ -539,6 +551,7 @@ export class ZoneScene extends Phaser.Scene {
     this.lamp.setTexture(lit.key);
     if (!lit.spots.fire) return;
     const [dx, up, radius] = lit.spots.fire;
+    this.localLight?.ignite(this.lamp.x + dx, this.lamp.y - up, radius);
     this.daylight?.lamp(this.lamp.x + dx, this.lamp.y - up, radius * .54);
   }
 
@@ -723,6 +736,7 @@ export class ZoneScene extends Phaser.Scene {
       if (now !== goal) c.img.setAlpha(this.d.still || Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * Math.min(1, dt * 0.009));
     }
     this.air.update(time, dt, this.daylight?.update(delta, party, held));
+    this.localLight?.update(dt, held);
     this.motion?.update(time, dt, p.x, p.y, this.d.restored);
     if (this.busy) return;
     if (this.owed) { const now = this.owed; this.owed = null; return this.refresh(now); }

@@ -1,3 +1,4 @@
+import { cityGate } from './country.ts';
 import { compact, ImageQueue, TownSheets } from '../../../assets/map/town048/stream.ts';
 import { forgetBounds } from './gait.ts';
 /** 遊戲世界的外殼：啟動 Phaser、處理解析度、切換三個場景 */
@@ -98,7 +99,7 @@ export class World {
     this.game.scene.start(key, { ...data, dpr: this.dpr, still: this.still });
   }
   kingdom(data: Rest<KingdomInit>): void { this.only('kingdom', data); }
-  zone(data: Rest<ZoneInit>): void { this.only('zone', data); }
+  zone(data: Rest<ZoneInit>): void { cityGate(!!data.zone.home && !data.alone); this.only('zone', data); }
   /** 走長路時地圖收起來；長路有自己的畫布（src/ui/road/） */
   rest(): void { this.battleImages.cancel(); this.place = null; this.towns.plan([]); this.releasePrevious(); for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); }
   /** 戰鬥時地圖只是睡著，結束後回到原地 */

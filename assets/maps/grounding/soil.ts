@@ -48,8 +48,15 @@ export function footing(entry: Entrance, realm: Realm, look: Look, wash: Wash, s
   const { x, y, width } = entry.base;
   if (!realm.dryLand(x / SCALE, y / SCALE, .45)) return;
   const span = Math.min(460, width);
-  wash(x + 12, y - 4, span * .62, 41, '#382919', .55);
-  wash(x, y - 2, span * .52, 15, '#281e18', .58);
+  const capital = entry.x === realm.k.center.at[0]*SCALE && entry.y === realm.k.center.at[1]*SCALE;
+  if (capital) {
+    // 北門正對日光，兩側城牆投影到石埕，門檻不壓上黑線。
+    for (const side of [-1,1]) wash(x+side*146,y-5,149,32,'#382919',.6);
+    wash(x, y+9, 58, 29, '#edc996', .66);
+  } else {
+    wash(x + 12, y - 4, span * .62, 41, '#382919', .55);
+    wash(x, y - 2, span * .52, 15, '#281e18', .58);
+  }
   for (const side of [-1, 1]) {
     for (let i = 0; i < 15; i++) {
       const t = (k: number) => sample(Math.round(x) + i, Math.round(y) + side, k);
