@@ -101,3 +101,6 @@ export function badSums(text: string): string[] {
   const calc = (s: string): number => s.split(/ ([+−]) /).reduce((sum, part, i, all) => (i % 2 ? sum : sum + (all[i - 1] === '−' ? -1 : 1) * part.split(/ ([×÷]) /).reduce((v, x, j, l) => (j % 2 ? v : j === 0 ? Number(x) : l[j - 1] === '×' ? v * Number(x) : v / Number(x)), 1)), 0);
   return [...text.matchAll(/\d[\d.]*(?: [+−×÷] \d[\d.]*)* = \d[\d.]*(?: 餘 \d+)?/g)].map((m) => m[0]).filter((c) => { const [l, r] = c.split(' = ') as [string, string], [v, rest] = r.split(' 餘 ').map(Number) as [number, number | undefined], [a, b] = nums(l) as [number, number]; return rest === undefined ? Math.abs(calc(l) - v) > 1e-9 : v * b + rest !== a || rest >= b; });
 }
+/** 每個說法用一條規則判斷對錯；沒有規則的說法算出錯題；want 是 false 時找不對的那一句 */
+export type Judge = readonly [RegExp, (m: string[]) => boolean];
+export const truth = (rules: readonly Judge[], want = true) => (c: string): boolean => { const hit = rules.filter(([re]) => re.test(c)); if (hit.length !== 1) throw new Error(`有 ${hit.length} 種判斷：${c}`); return hit[0]![1]([...hit[0]![0].exec(c)!]) === want; };

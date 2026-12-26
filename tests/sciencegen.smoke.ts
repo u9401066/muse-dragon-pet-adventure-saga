@@ -3,15 +3,15 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { questionSchema } from '../src/content/schema.ts';
 import { scienceBatch, scienceById, scienceQuestion, scienceSkills } from '../src/engine/sciencegen.ts';
-import { badSums, bearing, best, chart, faults, grid, mismatch, nums, one, opposite, read, type Figure, type Rule } from './figure-reader.ts';
+import { badSums, bearing, best, chart, faults, grid, mismatch, nums, one, opposite, read, truth, type Figure, type Judge, type Rule } from './figure-reader.ts';
+import { SCIENCE4, WEATHER5 } from './sciencegen-judge4.ts';
+import { SCIENCE6 } from './sciencegen-judge6.ts';
+import { SCIENCE7 } from './sciencegen-judge7.ts';
 
-const SEEDS = 300, LIMIT: Record<number, number> = { 3: 60, 5: 100 };
+const SEEDS = 300, LIMIT: Record<number, number> = { 3: 60, 4: 95, 5: 100, 6: 110, 7: 120 };
 const spread = (i: number): number => (i * 3331 + 17) % 1_000_000;
 const NAMES = ['甲', '乙', '丙', '丁'];
 const PAIRS = NAMES.flatMap((a, i) => NAMES.slice(i + 1).map((b) => [a, b] as const));
-/** 每個說法用一條規則判斷對錯；沒有規則的說法算出錯題 */
-type Judge = readonly [RegExp, (m: string[]) => boolean];
-const truth = (rules: readonly Judge[], want = true) => (c: string): boolean => { const hit = rules.filter(([re]) => re.test(c)); if (hit.length !== 1) throw new Error(`有 ${hit.length} 種判斷：${c}`); return hit[0]![1]([...hit[0]![0].exec(c)!]) === want; };
 
 // ── 讀圖 ─────────────────────────────────
 
@@ -233,7 +233,11 @@ const units = (JSON.parse(readFileSync('data/curriculum.json', 'utf-8')) as { su
 const codes = (JSON.parse(readFileSync('data/curriculum-map.json', 'utf-8')) as { subject: string; grade: number; code: string }[]).filter((e) => e.subject === '自然科學');
 const idPattern = new RegExp((JSON.parse(readFileSync('data/question-schema.json', 'utf-8')) as { $defs: { question: { properties: { id: { pattern: string } } } } }).$defs.question.properties.id.pattern);
 
-for (const grade of [3, 5]) {
+const RULES: Record<number, Record<string, Rule[]>> = { 3: GRADE3, 4: SCIENCE4, 5: { ...GRADE5, ...WEATHER5 }, 6: SCIENCE6, 7: SCIENCE7 }, GRADES = [3, 4, 5, 6, 7];
+/** 後來加的題：可變的數字少一些，正解也不可以老是最長 */
+const later = (grade: number, id: string): boolean => ![3, 5].includes(grade) || id in WEATHER5;
+
+for (const grade of GRADES) {
   describe(`smoke：${grade} 年級自然出題`, () => {
     test('單元與代碼都在課綱裡', () => {
       const skills = scienceSkills(grade);
@@ -248,22 +252,23 @@ for (const grade of [3, 5]) {
 
     for (const s of scienceSkills(grade)) for (const d of s.difficulties) {
       test(`${s.name} 難度 ${d}：由題幹與圖重算相符，選項與圖合理`, () => {
-        const bad: string[] = [], seen = new Set<string>(), where = [0, 0, 0, 0];
+        const bad: string[] = [], seen = new Set<string>(), where = [0, 0, 0, 0]; let longest = 0;
         for (let i = 0; i < SEEDS; i++) {
           const q = scienceQuestion(grade, s.id, d, spread(i)), lines = [q.prompt, ...q.choices!, q.explanation], all = lines.join('\n');
           // 人名、選項順序不同不算不同的題目
-          seen.add(q.prompt.replace(/^(看|圖是)?[\u4e00-\u9fff]{2}(?=記的|比較|量|照|要選|想研究|離開)/, '') + [...q.choices!].sort().join('|') + (q.figure ?? '')); where[q.answer as number]!++;
-          bad.push(...mismatch((grade === 3 ? GRADE3 : GRADE5)[s.id] ?? [], q), ...badSums(q.explanation).map((c) => `解析算錯：${c}（${q.prompt}）`), ...(q.figure ? faults(read(q.figure)).map((c) => `圖：${c}（${q.prompt}）`) : []));
+          seen.add(q.prompt.replace(/^(看|圖是)?[\u4e00-\u9fff]{2}(?=記的|比較|量|照|要選|想研究|離開)/, '') + [...q.choices!].sort().join('|') + (q.figure ?? '')); where[q.answer as number]!++; if (q.choices!.every((c, k) => k === q.answer || c.length < q.choices![q.answer as number]!.length)) longest++;
+          bad.push(...mismatch(RULES[grade]![s.id] ?? [], q), ...badSums(q.explanation).map((c) => `解析算錯：${c}（${q.prompt}）`), ...(q.figure ? faults(read(q.figure)).map((c) => `圖：${c}（${q.prompt}）`) : []));
           if (new Set(q.choices).size !== 4) bad.push(`選項重複：${q.choices!.join('|')}`);
-          if (/NaN|undefined|null|Infinity|[-−]\d|\.\d{3}/.test(all) || q.choices!.some((c) => nums(c)[0] === 0 && !/ 分|^掛 0 顆/.test(c))) bad.push(`數字不合理：${all}`);
+          if (/NaN|undefined|null|Infinity|[-−]\d|\.\d{3}/.test(all) || q.choices!.some((c) => nums(c)[0] === 0 && !/ [分時]|^掛 0 顆/.test(c))) bad.push(`數字不合理：${all}`);
           if (/[濕污濶台]|單元|年級|學科/.test(all)) bad.push(`用字：${all}`);
           if (q.prompt.length > LIMIT[grade]!) bad.push(`太長：${q.prompt}`);
           for (const t of lines) if (/ {2}|[\u4e00-\u9fff][\dA-Z]|[\dA-Z][\u4e00-\u9fff]|(?<!=) [，。？、]/.test(t)) bad.push(`空格不對：${t}`);
           if (!questionSchema.safeParse(q).success || !idPattern.test(q.id)) bad.push(`格式不合：${q.id}`);
         }
         expect(bad.slice(0, 5)).toEqual([]);
-        expect(seen.size).toBeGreaterThan(120); // 每種難度遠多於 40 種考點組合
+        expect(seen.size).toBeGreaterThan(later(grade, s.id) ? 30 : 120); // 每種難度遠多於 12 種考點組合
         expect(Math.min(...where)).toBeGreaterThan(SEEDS * 0.15); // 正解位置分散
+        if (later(grade, s.id)) expect(longest).toBeLessThan(SEEDS * 0.45);
       });
     }
   });
@@ -271,7 +276,7 @@ for (const grade of [3, 5]) {
 
 describe('edge：題號還原與不存在的題目', () => {
   test('同一個種子永遠同一題，由題號可以還原整題', () => {
-    for (const grade of [3, 5]) for (const s of scienceSkills(grade)) for (const d of s.difficulties) for (const seed of [0, 7, 1000, 999_999]) {
+    for (const grade of GRADES) for (const s of scienceSkills(grade)) for (const d of s.difficulties) for (const seed of [0, 7, 1000, 999_999]) {
       const q = scienceQuestion(grade, s.id, d, seed);
       expect(scienceQuestion(grade, s.id, d, seed)).toEqual(q);
       expect(scienceById(q.id)).toEqual(q);
@@ -280,7 +285,7 @@ describe('edge：題號還原與不存在的題目', () => {
 
   test('別科、寫法不同、不存在的題號都還原不出來', () => {
     for (const id of ['science-g3-hub-001', 'social-g3-gen-thermo-1-007', 'science-g3-gen-thermo-1-0007', 'science-g3-gen-thermo-4-007', 'science-g3-gen-none-1-007', 'science-g4-gen-thermo-1-007', '']) expect(scienceById(id)).toBeUndefined();
-    expect(scienceSkills(4)).toEqual([]);
+    expect(scienceSkills(2)).toEqual([]);
     expect(() => scienceQuestion(3, 'thermo', 1, -1)).toThrow();
     expect(() => scienceQuestion(4, 'thermo', 1, 1)).toThrow();
   });
