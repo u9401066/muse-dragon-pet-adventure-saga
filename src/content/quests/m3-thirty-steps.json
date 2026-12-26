@@ -394,8 +394,8 @@
     "b08a": {
       "type": "line",
       "speaker": "hagen",
-      "text": "他的臉比雪還要白。我們都以為元帥要罵人了，連爐子旁邊的貓都躲起來。",
-      "en": "His face was whiter than the snow. We all thought the Marshal would shout.",
+      "text": "佛列的臉比雪還要白。我們都以為元帥要罵人了，連爐子旁邊的貓都躲起來。",
+      "en": "Fred's face was whiter than the snow. We all thought the Marshal would shout.",
       "next": "b08b"
     },
     "b08b": {
@@ -656,7 +656,7 @@
     },
     "d05": {
       "type": "narration",
-      "text": "他說完，把繩子掛回去，就去看湯煮好了沒有。這句話，大家都聽見了，可是沒有一個人放在心上。你心裡想的，還是走進雪裡的那盞燈。",
+      "text": "他把繩子掛回去，就去看湯煮好了沒有。他說不算什麼，大家也就沒有放在心上。你心裡想的，還是走進雪裡的那盞燈。",
       "en": "He goes to look at the soup. Everyone heard him, but no one thought about it. You are still thinking of the lamp in the snow.",
       "next": "d07"
     },
@@ -708,7 +708,7 @@
     },
     "e11": {
       "type": "narration",
-      "text": "你提著一盞燈，大步往前走。尤安跟在後面，幼龍跟在尤安後面。你回過頭說：「你們不要去，我去就好。」尤安馬上站住，覺得你好像真的元帥。",
+      "text": "你提著一盞燈，大步往前走。尤安跟在後面，幼龍跟在尤安後面。你回過頭說：「你們不要去，我去就好。」尤安馬上站住，覺得你好像真的是元帥。",
       "en": "You take a lamp and walk with big steps. You look back and say, \"Do not come. I will go.\" Euan stops at once.",
       "next": "e20"
     },

@@ -508,7 +508,7 @@
       "speaker": "euan-mother",
       "text": "那就讓他慢慢來。我把話刻在石頭上，不會跑掉。",
       "en": "Then let him take his time. My words are in stone. They will wait.",
-      "next": "b14a"
+      "next": "c01"
     },
     "b14a": {
       "type": "narration",
@@ -521,13 +521,13 @@
       "speaker": "hagen",
       "text": "我排第一天。佛列要排第一天，我說我是老兵，他才讓我。",
       "en": "I have the first day. Fred wanted it too, but I am the old soldier here.",
-      "next": "c01"
+      "next": "c02"
     },
     "c01": {
       "type": "narration",
       "text": "她說完，自己也停了一下。這一年大家都知道，石頭上的字，有時候也會不見。她又蹲下去，把每一個字再刻深一點。",
       "en": "Then she stops. This year, even words in stone can go away. So she cuts each word a little deeper.",
-      "next": "c02"
+      "next": "b14a"
     },
     "c02": {
       "type": "narration",
