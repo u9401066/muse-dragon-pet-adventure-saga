@@ -162,7 +162,7 @@
     },
     "c01": {
       "type": "choice",
-      "prompt": "愛琳想在名單旁邊打勾，看到你的表情，炭筆停住了。她問你，名單哪裡不對？",
+      "prompt": "愛琳想在名單旁邊打勾，看到你一直搖頭，就把炭筆收回來，問你名單哪裡不對。",
       "options": [
         {
           "text": "“Nothing is wrong. Ring the bell!”",
@@ -314,7 +314,7 @@
     },
     "d02": {
       "type": "narration",
-      "text": "沒有人罵她，可是大家失望的樣子，讓她更難過。愛琳跳上船，親手解開十二個桶子上的繩子。棉被、鍋子、雞籠，一樣一樣又搬回岸上。只有寶寶什麼也不知道，睡得很熟。",
+      "text": "沒有人罵她，可是看到大家失望的樣子，她反而更難過，寧可有人來罵她兩句。愛琳跳上船，親手解開十二個桶子上的繩子。棉被、鍋子、雞籠，一樣一樣又搬回岸上。只有寶寶什麼也不知道，睡得很熟。",
       "en": "Nobody was angry, and that was even harder. Aileen untied the barrels. The people carried their things back to the shore.",
       "listen": "carried",
       "next": "e01"
@@ -328,7 +328,7 @@
     },
     "e02": {
       "type": "narration",
-      "text": "帆布被風吹得鼓鼓的，她包好這一頭，那一頭就飛起來。有人提著燈走過來，是賣了房子的那個男人。他看看吹翻的海浪，知道船長是對的。他什麼也沒有說，伸手幫她按住了帆布的另一頭。",
+      "text": "帆布被風吹得鼓鼓的，她包好這一頭，那一頭就飛起來。有人提著燈走過來，是賣了房子的那個男人。他看看吹翻的海浪，把燈掛好，伸手幫她按住了帆布的另一頭。「妳說得對。」他說。",
       "en": "The cloth was too big for one person. Someone came with a lamp. It was the man with the little tree. He hung up his lamp, and he held the other side.",
       "listen": "side",
       "next": "e03"
