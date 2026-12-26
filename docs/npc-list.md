@@ -4599,6 +4599,15 @@
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a curious medieval village girl of eight, narrow bright eyes, light brown ear-length bob, one missing front tooth, pale blue smock with a crooked embroidered pear at the collar, one sock up and one sock down, hugging a hand-sewn cloth pear`
 
+### 哈莫 `miner-hammo`
+〈五位塔主都來了〉起。七井礦場的老礦工，問塔日扛著鐵鎚來砸門。太太在礦場煮飯，前年冬天過世，留下一張他讀不懂的紙條。七十四歲，男，1.68 公尺。
+- 臉與髮：四方臉，白鬍子剪得短短的，指甲縫裡有洗不掉的黑
+- 衣著：深灰粗布礦工外套，胸前口袋鼓鼓的，皮護膝
+- 隨身物：一把很大的鐵鎚，一張摺得很小的舊紙條
+- 姿態與脾氣：說話大聲，進屋先摸牆；不識字，也不遮掩
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`a stocky medieval old miner of seventy-four, square weathered face, short white beard, dark grey rough miner jacket with a full chest pocket, leather knee guards, holding a huge iron sledgehammer`
+
 ### 小蘆（就是綁布條的女人）`ribbon-woman`
 設定圖用前面的「綁布條的女人」。國一寒假在灰渡碼頭出場，本名在那一幕由她自己念出來。四十三歲。
 - 地圖：正面立牌一張（先借用 `woman`）
