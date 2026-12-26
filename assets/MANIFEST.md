@@ -1278,6 +1278,12 @@
 | `scenes/q5-three-rings--t00.webp` | 支線〈芬恩找恩人〉，t00 | 1080×720 WebP | 152600 | `3667eaa4d4ce2f846dda823cb8ddb857783a02222d250361567b99005305a21d` | ImageGen 原創，ImageMagick 分切製版。中古奇幻寫實手抄本，芬恩扶著補頁人的肩膀走，一手在空中比手畫腳；葛妲走在前面回頭看他 |
 | `scenes/q5-three-rings--t01.webp` | 支線〈芬恩找恩人〉，t01 | 1080×720 WebP | 158148 | `72975e9f4fbd6bff32424c91e3d76b7b47d0d6fd9b499ea70df28a08ef4d24d3` | ImageGen 原創，ImageMagick 分切製版。中古奇幻寫實手抄本，羊圈旁，芬恩跪在雪上捧著鹽袋，小灰整個鼻子塞進袋角的破洞裡；大家張著嘴 |
 | `scenes/q5-three-rings--t02.webp` | 支線〈芬恩找恩人〉，t02 | 1080×720 WebP | 142534 | `84138d9ef5cd9347f02ec801ddb895c091bc90160c2e9ce4bca5412092f39f21` | ImageGen 原創，ImageMagick 分切製版。中古奇幻寫實手抄本，石屋長桌邊，芬恩蒙著眼坐得筆直，桌上三張小紙；妮莎把臉埋在手臂裡笑 |
+| `battle/north-store.webp` | 六年級北倉鎮戰鬥背景 | 1600×900 WebP，不透明 | 328710 | `2f099f4438e1a038262d3d552da3b4e94e6331ac887458bd8d566e316c65006d` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，中央山脈秋收時節，倉前的車轍、量糧石臺與烤餅鋪。 |
+| `battle/scale-tower.webp` | 六年級衡塔戰鬥背景 | 1600×900 WebP，不透明 | 299402 | `2f132fe95d3480bf226f81ee2b16b75a3f88fecc396366e4f080e0111544ae05` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，衡塔底層的大秤，兩側麥堆與倉門鑰匙，午後陽光照進石拱。 |
+| `battle/star-tower.webp` | 六年級星塔戰鬥背景 | 1600×900 WebP，不透明 | 333326 | `090b2f978dbcdbd9d42b7a7db58eb6d106726157d393998136e2fdcfb3a4eba4` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，冬日黃昏的塔外山道，雪地柴車和玉山山系的雲海。 |
+| `battle/book-tower.webp` | 六年級書塔戰鬥背景 | 1600×900 WebP，不透明 | 302292 | `656428174567b29c3ed5ef7cc870d27bf0ed1ad1c268e5fbdca0a3dbf2e2a17b` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，抄寫廳的鵝毛筆、挑高書架與破氣窗，遠處山坡有楓香。 |
+| `battle/tide-tower.webp` | 六年級潮塔戰鬥背景 | 1600×900 WebP，不透明 | 325002 | `6ee86d0f55c8311d4ba6850a5d1a6c439fb14036c75dcca9eb8fadc77be4eb2e` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，七月漲潮的碼頭，未點的燈、螺貝水痕與玄武岩海岸。 |
+| `battle/road-tower.webp` | 六年級路塔戰鬥背景 | 1600×900 WebP，不透明 | 323658 | `53b9f665ab4ebb2e276181445489ccc98efd14ea19a5ae816219bbe972f639f6` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，軍令地圖室，捲起的命令、山路與磨損的軍靴。 |
 | `battle/tower-deep.webp` | 長明塔底，心石試煉 | 1600×900 WebP | 284482 | `589d45dd9f56b0fccb0247234004de104000bd4c9a8396bcdfbd870cdac10638` | Codex ImageGen，中古世紀寫實奇幻，長明塔地底圓廳，石砌拱頂與青銅燈，天光落在龍蛋座，前景留出完整石板戰場 |
 | `hearts/door-fire.webp` | 爐膛門 | 768×768 WebP | 138410 | `74eec942146b784c4dfb2e49b6ee9de462f775da2c5f8201d7029e8c5e90a857` | Codex ImageGen，中古世紀寫實奇幻，玄武岩、黑鐵與暗紅餘燼。正視石拱與門檻，獨立剪影，透明底 |
 | `hearts/stone-fire.webp` | 火心石 | 512×512 WebP | 60342 | `151156205394c210a2680a589182935dc722ea1523c7ce531a8e8a1fba3c5a41` | Codex ImageGen，中古世紀寫實奇幻，玄武岩、黑鐵與暗紅餘燼。天然切面，元素封在晶體內，透明底 |
