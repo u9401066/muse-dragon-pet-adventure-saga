@@ -2,3 +2,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .tower-reply g, .tower-reply path { transition: transform .55s ease-out, stroke-dashoffset .65s ease-out, opacity .4s, fill-opacity .45s; }
 }
+
+/* 安心顯示直接落在當前進度，保留每位塔主的對證圖案。 */
+.tower-reply[data-still] g, .tower-reply[data-still] path { transition: none; }
+.proof-seal[data-still] :is(.tilt, .trace, .page, .light) { animation: none; }

@@ -1,3 +1,4 @@
+import { available } from '../../gentle/quiz.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { Question } from '../../../src/content/schema.ts';
 import { FRESH, type Team } from '../../../src/engine/duel.ts';
@@ -44,7 +45,7 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
       // 下載題庫時仍可繞路，晚到的回應不可把人拉回戰鬥。
       if (left.current) return;
       const { reach } = save.progress.subjects[KIND_SUBJECT[foe.kind]];
-      const fits = (q: Question) => q.type === 'choice' && q.status === 'published' && q.difficulty <= maxDifficulty;
+      const fits = (q: Question) => q.type === 'choice' && q.status === 'published' && q.difficulty <= maxDifficulty && available(q);
       let pool = questionsFor(foe, save.progress.seen, [], {}, reach).filter(fits);
       // 只剩難題沒答過時，複習同年級較容易的舊題。
       if (pool.length < 10) pool = questionsFor(foe, {}, [], {}, reach).filter(fits);

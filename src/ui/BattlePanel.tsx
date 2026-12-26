@@ -1,3 +1,6 @@
+import { available, practiceSet } from '../../assets/gentle/quiz.ts';
+import { gentle } from '../../assets/gentle/mode.ts';
+import { battleCue } from '../../assets/gentle/trials.ts';
 import { gentleName, gentleText, shownMoves } from '../../assets/gentle/display.ts';
 /** 喚名戰（docs/battle.md）：上方血量與真名，下方星星、計時、題目與技能 */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -65,17 +68,17 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
   tools: { hint: number; heal: number }; onUse: (kind: 'hint' | 'heal') => boolean;
 }) {
   const pool = useRef<Question[] | null>(null);
-  pool.current ??= deck?.() ?? questionsFor(foe, seen, wrong, story, reach, study?.units);
+  pool.current ??= practiceSet(deck?.() ?? questionsFor(foe, seen, wrong, story, reach, study?.units));
   /** 補對過、隔了幾天該再遇到的題：不另外說，混在平常的題裡 */
   const owed = useRef<Question[] | null>(null);
-  owed.current ??= rite || deck || !study ? [] : owedQuestions(foe, study.review, seen, study.today);
+  owed.current ??= rite || deck || !study ? [] : practiceSet(owedQuestions(foe, study.review, seen, study.today));
   const known = useRef(friend).current; // 勝利後 friend 會變，本場以開戰時為準
   const used = useRef(new Set<string>()), missed = useRef<Question[]>([]);
   const opened = useRef(start).current;
   const lostTurn = useRef(Math.floor(Math.random() * 3)).current;
   /** 讀過的路邊故事，或聽過的海語：大約兩場遇到一題，和消失題錯開 */
   const recallTurn = useRef(Math.random() < 0.5 ? 3 : -1).current, memory = useRef<Question[] | null>(null);
-  memory.current ??= rite || deck ? [] : recalled(foe, story);
+  memory.current ??= rite || deck ? [] : practiceSet(recalled(foe, story));
   /** 和消失題、讀過的故事錯開 */
   const owedTurns = [lostTurn === 1 ? 2 : 1, 4];
   const mixed = useRef<ReturnType<typeof mixedDraw> | null>(null);
@@ -198,7 +201,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
     if (r.taken || r.blocked) {
       const show = play(520);
       scene.strike(r.taken, r.blocked, intent === 'heavy', () => show(r.next));
-      sound.play(r.blocked ? 'guard' : 'hurt', 0.14);
+      sound.play(...battleCue(gentle(), r.blocked ? 'guard' : 'hurt', 0.14));
     }
     setDuel(r.next);
     setNote(intent === 'charge' ? '沙漏漏完了，牠還在蓄力。題目還在，慢慢想。' : '沙漏漏完了，牠搶先出手。題目還在，慢慢想。');
@@ -218,16 +221,22 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
     const show = play(right && counter ? 1040 : 480);
     if (right) {
       scene.slash(r.dealt, () => show({ ...duel, foeHp: r.next.foeHp }));
-      sound.play('slash', 0.165);
+      sound.play(...battleCue(gentle(), 'slash', 0.165));
     }
     if (counter) {
       scene.strike(r.taken, r.blocked, intent === 'heavy', () => show(r.next), right ? 700 : 0);
-      sound.play(r.blocked ? 'guard' : 'hurt', right ? 0.84 : 0.14);
+      sound.play(...battleCue(gentle(), r.blocked ? 'guard' : 'hurt', right ? 0.84 : 0.14));
     }
     if (r.burnt) { scene.singe(r.burnt); if (!right) show(r.next); }
   };
   const advance = (d: Duel) => {
-    const h = used.current.size === handAt ? handFor(KIND_SUBJECT[foe.kind], Math.max(5, depth), d.difficulty, Math.random) : undefined;
+    let h: Hand | undefined;
+    if (used.current.size === handAt) {
+      for (let tries = 0; tries < 4; tries++) {
+        const candidate = handFor(KIND_SUBJECT[foe.kind], Math.max(5, depth), d.difficulty, Math.random);
+        if (available(candidate)) { h = candidate; break; }
+      }
+    }
     if (h) used.current.add(h.id);
     setLeft(limit ?? 0); setPicked(null); setStruck([]); setNote(''); setCasting(false); setOrdered(false); setTask(h); setDraft(null);
     setQ(h ? { id: h.id, unitId: h.unitId, type: 'choice', difficulty: h.difficulty, prompt: h.prompt, choices: [], answer: -1, explanation: h.explanation, status: 'published' } as Question : next(d));
@@ -258,7 +267,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
     if (picked !== null) setOrdered(true);
     const show = play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460,
       byPartner && r.next.foeHp > 0 ? () => { if (auto.current) advance(r.next); } : undefined);
-    setDuel(r.next); sound.play(skill);
+    setDuel(r.next); sound.play(...battleCue(gentle(), skill));
     if (skill === 'guard') { scene.guard(enhanced); show(r.next); setNote((duel.team.solo ? `你舉起鍋蓋，擋在${pet}前面，能擋下一次攻擊。` : '希爾薇舉盾護住龍，能擋下一次攻擊。') + (enhanced ? '拿回 1 顆星。' : '')); }
     else {
       const hit = () => {
@@ -273,7 +282,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
       } else {
         const airs = duel.team.attuned ?? [];
         scene.combo(r.dealt, hit, airs, enhanced);
-        setNote(`${duel.team.solo ? `你喊一聲，和${pet}一起衝過去，` : `希爾薇和${pet}使出${enhanced ? '加強' : ''}合擊，`}打了 ${r.dealt} 點！` + (airs.length ? airs.map(b => BREATH[b].name).join('、') + '一起發動。' : ''));
+        setNote(`${duel.team.solo ? (gentle() ? `你喊一聲，${pet}使出合擊，` : `你喊一聲，和${pet}一起衝過去，`) : `希爾薇和${pet}使出${enhanced ? '加強' : ''}合擊，`}打了 ${r.dealt} 點！` + (airs.length ? airs.map(b => BREATH[b].name).join('、') + '一起發動。' : ''));
       }
     }
     if (r.next.foeHp <= 0) setOver('won');
@@ -312,8 +321,9 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
     if (r.right) { setShown(r.next); setNamed(true); setOver('won'); return; }
     const show = play(520);
     scene.strike(r.taken, r.blocked, false, () => show(r.next));
-    sound.play(r.blocked ? 'guard' : 'hurt', 0.14);
-    setNote(r.blocked ? '那不是牠的名字！牠撲了過來，護盾替你們擋下這一擊。' : '那不是牠的名字！牠撲了過來。');
+    sound.play(...battleCue(gentle(), r.blocked ? 'guard' : 'hurt', 0.14));
+    if (gentle()) setNote(r.blocked ? '名字還差一點，護盾擋下了這一回。' : `名字還差一點，這回少了 ${r.taken} 點體力。`);
+    else setNote(r.blocked ? '那不是牠的名字！牠撲了過來，護盾替你們擋下這一擊。' : '那不是牠的名字！牠撲了過來。');
     if (r.next.hp <= 0) setOver('lost');
   };
   const name = gentleName(foe.id, foe.name);

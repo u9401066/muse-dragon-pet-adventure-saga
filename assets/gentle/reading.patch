@@ -1,13 +1,23 @@
 diff --git a/src/ui/App.tsx b/src/ui/App.tsx
-index 530d9f29..c2d1fefe 100644
+index 530d9f29..3a4c2408 100644
 --- a/src/ui/App.tsx
 +++ b/src/ui/App.tsx
-@@ -1,3 +1,4 @@
+@@ -1,3 +1,5 @@
++import { available, practiceSet } from '../../assets/gentle/quiz.ts';
 +import { gentleName, gentleText } from '../../assets/gentle/display.ts';
  /** 遊戲主畫面：書封 → 大地圖 → 各地區。進度由 src/save 結算與保存 */
  import { watchMedia } from '../../assets/runtime/monitor.ts';
  import { sun } from '../../assets/map/daylight/sun.ts';
-@@ -399,9 +400,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+@@ -344,7 +346,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+   /** 底部列要提醒的事 */
+   const heed = save && { sylvie: !absent('sylvie', save.progress) && canLearn(save, 'sylvie'), dragon: canLearn(save, 'dragon'), hungry: save.dragon.needs.hunger < 30, grow: !!nextStage(save)?.ready };
+   const scene = { alone: !save || aloneIn(save), early: where === 'zone' && early(zone), town: where === 'zone' };
+-  const learn = !!heed && (heed.sylvie || (!scene.alone && heed.dragon)), care = !!heed && !scene.alone && !scene.early && (heed.hungry || heed.grow), missed = save ? missedIn(save.progress.wrongBook).length : 0;
++  const learn = !!heed && (heed.sylvie || (!scene.alone && heed.dragon)), care = !!heed && !scene.alone && !scene.early && (heed.hungry || heed.grow), missed = save ? practiceSet(missedIn(save.progress.wrongBook)).length : 0;
+   /** 打開面板的一頁。面板開著時也用它換頁 */
+   const turn = (tab: Tab, say?: string) => {
+     if (tab === 'nest') act({ type: 'tick' }); else if (panelOf(tab) === 'atlas') marker.current();
+@@ -399,9 +401,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
        {/* 有提示、帶路、對手或任務就在手邊時，路上的話都讓開 */}
        {save && world && <Overheard zone={where === 'zone' ? zone.id : null} open={free && !wait && !guiding && !toast && !scene.alone && !scene.early && near?.kind !== 'foe' && !(near && near.id === guide) && save.progress.flags.includes(TIP)} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
        {free && where === 'zone' && !guiding && near && (
@@ -19,7 +29,7 @@ index 530d9f29..c2d1fefe 100644
        {free && where === 'kingdom' && !guiding && wayside && (() => { const v = waysides.find((e) => e.id === wayside); if (v) return <button type="button" className="act" onClick={() => { sound.play('page'); setOverlay({ kind: 'wayside', id: v.id }); }}>看看{v.name}</button>; const t = roadTraces.find((e) => e.id === wayside)!; return <button type="button" className="act" onClick={() => { sound.play('page'); setOverlay({ kind: 'talk', o: markObject(t), line: 0 }); }}>{t.kind === 'npc' ? `和${t.name}說話` : `看看${t.name}`}</button>; })()}
        {free && where === 'kingdom' && !(wayside && !guiding) && camp && campTale && save && <button type="button" className="act" onClick={() => ready(() => needPacks(roadPacks(camp.region)), () => { marker.current(); setOverlay(resume(campTale.id)); })}>{save.progress.story[campTale.id]?.at ? '接著往下看' : '過去看看'}</button>}
        {free && where === 'kingdom' && !(wayside && !guiding) && camp && !campTale && save && <button type="button" className="act" onClick={() => {
-@@ -428,7 +429,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+@@ -428,10 +430,10 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
            onAt={(id, turns) => keep(o.script, id, undefined, turns, o.again)} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice, ...(o.again && { drill: true }) }).gains)}
            onBattle={(f, next, turns, tune) => {
              // 再走一次不必重打，也不會再拿一次獎勵
@@ -27,8 +37,12 @@ index 530d9f29..c2d1fefe 100644
 +            if (o.again) { keep(o.script, next, undefined, turns, true); tell(`${gentleName(f, foeById(f).name)}還記得自己的名字，不用再打一次`); return setOverlay(resume(o.script, next, true)); }
              fight({ foe: f, ...(tune && { tune }), object: null, next, script: o.script, turns }); }} onFlag={(flag) => act({ type: 'flag', flag, ...(o.again && { chapter: o.script }) })} onGrade={regrade}
            onStop={(turns) => { if (o.again) { keep(o.script, null, stand(o.script, true).beat + 1, turns, true); return setOverlay(resume(o.script, undefined, true)); } const { quest } = scriptOf(o.script); if (quest) tell(quest.title, stand(o.script).beat === 0 ? 'accepted' : 'progress'); keep(o.script, null, stand(o.script).beat + 1, turns); if (quest && quest.thread !== 'main') act({ type: 'track', quest: o.script }); setOverlay(null); redress(); }}
-           hear={save.settings.voice && heardIn(scriptOf(o.script)).some((h) => voice.canSay(h.key))}
-@@ -445,7 +446,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+-          hear={save.settings.voice && heardIn(scriptOf(o.script)).some((h) => voice.canSay(h.key))}
++          hear={save.settings.voice && heardIn(scriptOf(o.script)).some((h) => available(h) && voice.canSay(h.key))}
+           onShut={() => { if (book.current!.save.progress.story[o.script]?.ending) keep(o.script, null); setOverlay(null); redress(); }}
+           onEnding={(ending, test) => {
+             const script = scriptOf(o.script);
+@@ -445,7 +447,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
              setOverlay(test ? { kind: 'dictation', script: o.script } : null);
            }} /></Speech.Provider>}
        {o?.kind === 'dictation' && save && <Dictation script={scriptOf(o.script)} grade={grade} seen={save.progress.seen} onAnswer={(id, text) => cheer(act({ type: 'dictate', id, text }).gains)} onDone={() => { voice.stop(); if (o.back) turn(o.back); else setOverlay(null); }} />}
@@ -37,7 +51,7 @@ index 530d9f29..c2d1fefe 100644
          onNext={() => {
            if (o.line + 1 < lines.length) return setOverlay({ ...o, line: o.line + 1 });
            if (echo) act({ type: 'flag', flag: echo.flag });
-@@ -458,7 +459,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+@@ -458,7 +460,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
          height={Math.round(stage.current!.clientHeight * 0.45)} team={teamFor(save, o.encounter.foe.id)} onAnswer={(q, choice) => act({ type: 'answer', id: q.id, choice }).gains} onWin={() => act({ type: 'win', foe: o.encounter.foe.id, road: true }).gains} onLeave={(lost) => { setOverlay(null); if (lost) battle.retreat(); }} />}
        {o?.kind === 'ask' && foe && (
          <section className="sheet low">

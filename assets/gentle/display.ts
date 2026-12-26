@@ -1,3 +1,4 @@
+import { trialLines } from './trials.ts';
 import { gentle } from './mode.ts';
 
 // 不靠名字推測未知對手的長相。新加入的對手先以紡車代替，待看過圖再登記。
@@ -10,6 +11,14 @@ export const familiar = new Set([
 ]);
 export function gentleBody(_id: string) { return 'chest-mimic-restored'; }
 const words: [string,string][] = [
+  ['錫杯怪','小錫杯'],['書要咬人時','大書快闔上時'],
+  ['石牛衝得太快。擋住衝撞','石磨越轉越快。擋住石磨快轉'],
+  ['騎士突刺時露出稻草','騎士揮旗時露出稻草'],
+  ['盔甲舉劍時，胸前露出空隙。牠蓄力或劈下時','盔甲敬禮時，胸前露出空隙。牠蓄力或行禮時'],
+  ['石堆犬一口氣衝下山','石堆犬一口氣跑下山'],['牠每次衝完','牠每次跑完'],
+  ['雷鳥先閃光才打雷','雷鳥先展翅才打雷'],['擋住旋牌衝撞','擋住旋牌翻轉'],
+  ['戰旗大喊一聲以後','戰旗點完名以後'],
+  ['牠怕橋掉下來，橫掃以前要先把橋扛穩。蓄力那題答對，橫掃只剩六成力氣','牠要先把橋扛穩，才接得上兩岸。蓄力那題答對，合橋只剩六成力氣'],
   ['石像鬼撲下後要爬回屋簷','石塔放完大招，城門就會打開'],
   ['書蠹吞字時肚子會亮','書刷掃過書頁時，刷毛會亮'],
   ['牠在城門上蹲了三百年','牠在這裡站了三百年'],
@@ -33,6 +42,8 @@ const words: [string,string][] = [
 ];
 export function gentleText(text: string): string {
   if (!gentle()) return text;
+  const line = trialLines.get(text);
+  if (line) return line;
   for (const [from,to] of words) if (text.includes(from)) text = text.replaceAll(from,to);
   return text.replace(/蛛/g,'紡車');
 }
@@ -44,6 +55,35 @@ export function gentleName(id: string, name: string) {
 
 // 僅替換預告文字。預告的時機、傷害、破綻及出題仍由 duel 決定。
 const moves: Record<string,readonly [string,string,string]> = {
+  'stone-ox':['踏步','低頭刨地','石磨快轉'],
+  'parchment-wyvern':['紙翼搧風','盤旋升空','貼地滑翔'],
+  'straw-guard':['踏步','舉旗','揮旗'],
+  'cairn-hound':['抬起前腳','抖落碎石','跑下山坡'],
+  'grain-measure':['搖動鐵箍','越轉越快','倒出麥粒'],
+  'loose-page':['紙頁翻飛','書頁聚攏','群頁飛舞'],
+  'fog-bell':['輕敲銅鐘','吸進濃霧','鐘聲回盪'],
+  'old-treant':['搖動樹枝','根鬚入土','新葉齊發'],
+  'prow-siren':['拍起浪花','深吸一口氣','領航之歌'],
+  'hollow-armor':['踏步','立正','騎士行禮'],
+  'half-thunderbird':['振翅','展開雙翼','雷聲過山'],
+  'lost-courier-horse':['原地踏步','繞圈','旋牌翻轉'],
+  'tankard-imp':['碰杯','搖搖晃晃','三杯齊倒'],
+  'windless-griffin':['撥動青草','張翼等風','乘風滑翔'],
+  'torn-banner':['輕搖旗桿','旗面鼓起','全隊點名'],
+  'bridge-colossus':['搖動石橋','扛穩橋面','合橋'],
+  'beam-giant':['敲敲石柱','扛起橫梁','礦燈齊亮'],
+  'scraped-sheep':['蹭蹭羊毛','氣鼓鼓','滾成一團'],
+  'waiting-boots':['輕踏鞋跟','原地踏步','急急趕路'],
+  'scale-sentinel':['搖動秤盤','兩盤齊沉','砝碼歸位'],
+  'star-hound':['抬起前腳','抬頭認星','追著流星跑'],
+  'quill-harpy':['揮筆','蘸滿濃墨','寫滿整頁'],
+  'tide-choir':['浪聲拍岸','一起吸氣','滿潮和聲'],
+  'last-footprint':['輕踏鞋跟','來回踱步','急行千里'],
+  'pass-latch':['搖動鐵環','扣緊兩頭','門閂落定'],
+  'absent-slip':['翻動紙張','舉起大印','滿天從缺'],
+  'door-keeper':['輕敲門板','門縫透光','大門敞開'],
+  'nodding-gavel':['輕敲三下','高高舉起','一槌定案'],
+  'leaning-wall':['輕推磚角','排好磚塊','磚牆移位'],
   'gate-gargoyle':['石門一推','點亮塔燈','城門大開'],
   'bookworm':['輕掃書頁','刷毛亮起','落字如雨'],
   'net-crab':['木梭一彈','收緊漁網','撒開漁網'],

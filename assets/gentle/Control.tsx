@@ -21,7 +21,7 @@ export function GentleChoice() {
         </label>
       ))}
     </fieldset>
-    <p className="soft" id={hint}>開啟後，地圖上和戰鬥中的對手看起來更溫和，有些名字也會跟著換。出招的動作變小，題目和難度都一樣。</p>
+    <p className="soft" id={hint}>對手的模樣和動作會溫和些。有些故事會改看風景，練習時會略過少數題目。戰鬥難度不變。</p>
     {temporary && <p className="soft" role="status">這次已經改好了。瀏覽器沒能記住你的選擇，下次開啟遊戲時請再選一次。</p>}
   </>;
 }
