@@ -1,0 +1,3706 @@
+{
+  "subject": "science",
+  "grade": 7,
+  "questions": [
+    {
+      "id": "science-g7-core-001",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "細胞外圍有一層薄膜，能控制哪些物質可以進出細胞。這個構造是什麼？",
+      "choices": [
+        "細胞核",
+        "細胞膜",
+        "細胞質",
+        "粒線體"
+      ],
+      "answer": 1,
+      "explanation": "細胞膜像守門員，讓一部分物質通過、擋住另一部分。細胞核負責控制細胞的活動，不是控制物質進出。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-002",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "細胞活動需要能量。哪一個構造能進行呼吸作用，釋放養分中的能量？",
+      "choices": [
+        "粒線體",
+        "液泡",
+        "細胞壁",
+        "細胞膜"
+      ],
+      "answer": 0,
+      "explanation": "粒線體是細胞裡主要釋放能量的地方，動物和植物細胞都有。液泡主要儲存水分、養分和廢物。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2",
+        "Bc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-003",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "成熟的植物細胞中，常有一個占去大部分空間、儲存水分和養分的構造。它是什麼？",
+      "choices": [
+        "葉綠體",
+        "液泡",
+        "細胞核",
+        "細胞壁"
+      ],
+      "answer": 1,
+      "explanation": "植物細胞的液泡通常又大又明顯，裝了許多水，也能幫助細胞保持飽滿。葉綠體是進行光合作用的地方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-004",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "虎克用顯微鏡觀察軟木薄片，看到一格一格的構造，他把這些小格子稱為什麼？",
+      "choices": [
+        "細胞",
+        "組織",
+        "染色體",
+        "粒線體"
+      ],
+      "answer": 0,
+      "explanation": "虎克把看到的小格子稱為細胞。他看到的其實是死去的植物細胞留下的細胞壁，裡面已經沒有細胞核等構造。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-005",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "下列哪一種生物，整個身體只由一個細胞構成？",
+      "choices": [
+        "螞蟻",
+        "草履蟲",
+        "水蘊草",
+        "蚯蚓"
+      ],
+      "answer": 1,
+      "explanation": "草履蟲是單細胞生物，一個細胞就能完成覓食、運動和生殖。螞蟻雖然很小，身體仍然由很多細胞組成。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-006",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "人體的組成層次由小到大，哪一個順序正確？",
+      "choices": [
+        "組織→細胞→器官→器官系統→個體",
+        "細胞→器官→組織→器官系統→個體",
+        "細胞→組織→器官系統→器官→個體",
+        "細胞→組織→器官→器官系統→個體"
+      ],
+      "answer": 3,
+      "explanation": "相似的細胞組成組織，幾種組織組成器官，幾個器官合作成為器官系統，最後構成個體。組織和器官的順序最容易弄反。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-007",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "一片葉子由表皮、葉肉和葉脈等幾種組織構成。葉子屬於植物體的哪一個層次？",
+      "choices": [
+        "器官",
+        "細胞",
+        "組織",
+        "個體"
+      ],
+      "answer": 0,
+      "explanation": "由幾種不同的組織組成、負責特定功能的構造是器官。根、莖、葉、花、果實和種子都是植物的器官。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-008",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "使用複式顯微鏡時，為什麼要先用低倍物鏡觀察？",
+      "choices": [
+        "看到的細胞大，容易看清細節",
+        "低倍物鏡不必調整焦距",
+        "看到的範圍大，容易找到目標",
+        "高倍物鏡只能看動物細胞"
+      ],
+      "answer": 2,
+      "explanation": "低倍時視野比較大、比較亮，容易找到要看的東西。找到後移到視野中央，再換成高倍，才能看清細節。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-009",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "觀察口腔皮膜細胞時，常在玻片上滴一點亞甲藍液。這樣做的目的是什麼？",
+      "choices": [
+        "提供養分，讓細胞長得較大",
+        "把細胞染色，讓細胞核較明顯",
+        "把細胞黏住，防止細胞游走",
+        "讓細胞產生葉綠體，方便觀察"
+      ],
+      "answer": 1,
+      "explanation": "口腔皮膜細胞幾乎透明，不容易看清楚。染色後，細胞核的顏色較深，比較容易辨認。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-010",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "在教室前面打開一瓶香水，沒有風，過一會兒教室後面的人也聞到香味。這是什麼現象？",
+      "choices": [
+        "光合作用",
+        "蒸散作用",
+        "擴散作用",
+        "呼吸作用"
+      ],
+      "answer": 2,
+      "explanation": "香水的分子從濃度高的地方，慢慢散布到濃度低的地方，就是擴散。氧氣進入細胞，也是靠擴散作用。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-011",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "神經細胞有許多細長的突起，有的可以長達數十公分。這種形狀最有利於做什麼？",
+      "choices": [
+        "儲存大量的脂肪",
+        "把訊息傳到遠處",
+        "進行光合作用",
+        "運送很多氧氣"
+      ],
+      "answer": 1,
+      "explanation": "細長的突起像電線，能把訊息傳到身體的其他部位。運送氧氣的是紅血球，它的形狀像中央凹下的圓盤。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2",
+        "Dc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-012",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "把碘液滴在一片白吐司上，吐司變成藍黑色。這表示吐司含有什麼？",
+      "choices": [
+        "澱粉",
+        "脂質",
+        "蛋白質",
+        "葡萄糖"
+      ],
+      "answer": 0,
+      "explanation": "碘液遇到澱粉會變成藍黑色。葡萄糖不會讓碘液變成藍黑色，要用本氏液加熱來檢驗。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Fc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-013",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "圖是一個植物細胞。甲、乙、丙、丁中，哪一個構造負責控制細胞的活動，並含有遺傳物質？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 3,
+      "explanation": "丁是細胞核，含有遺傳物質，控制細胞的活動。甲是細胞壁，乙是液泡，丙是葉綠體。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"150\" viewBox=\"0 0 340 150\" font-family=\"sans-serif\"><rect width=\"340\" height=\"150\" fill=\"#f7efdb\"/><rect x=\"105\" y=\"18\" width=\"130\" height=\"112\" fill=\"#dfe6c8\" stroke=\"#33251a\" stroke-width=\"5\"/><rect x=\"112\" y=\"25\" width=\"116\" height=\"98\" fill=\"#f3f1dc\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"177\" cy=\"70\" rx=\"38\" ry=\"30\" fill=\"#cfe0e6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"130\" cy=\"100\" r=\"14\" fill=\"#c98f7c\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"131\" cy=\"44\" rx=\"9\" ry=\"5\" fill=\"#a8c08a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"157\" cy=\"36\" rx=\"9\" ry=\"5\" fill=\"#a8c08a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"209\" cy=\"108\" rx=\"9\" ry=\"5\" fill=\"#a8c08a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"167\" cy=\"111\" rx=\"9\" ry=\"5\" fill=\"#a8c08a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"123\" cy=\"70\" rx=\"9\" ry=\"5\" fill=\"#a8c08a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"105\" y1=\"30\" x2=\"66\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"52\" y=\"36\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"195\" y1=\"70\" x2=\"268\" y2=\"70\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"284\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"216\" y1=\"109\" x2=\"268\" y2=\"118\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"284\" y=\"124\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><line x1=\"128\" y1=\"102\" x2=\"66\" y2=\"112\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"52\" y=\"118\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g7-core-014",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "圖中有兩個細胞，一個來自植物，另一個來自動物。哪一項是判斷甲為植物細胞的最好理由？",
+      "choices": [
+        "甲有細胞壁和葉綠體",
+        "甲有細胞核和細胞膜",
+        "甲的細胞核比較小",
+        "甲的細胞質比較多"
+      ],
+      "answer": 0,
+      "explanation": "細胞壁和葉綠體是許多植物細胞有、動物細胞沒有的構造。細胞核和細胞膜兩種細胞都有，不能用來分辨。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"164\" viewBox=\"0 0 340 164\" font-family=\"sans-serif\"><rect width=\"340\" height=\"164\" fill=\"#f7efdb\"/><rect x=\"20\" y=\"14\" width=\"130\" height=\"112\" fill=\"#dfe6c8\" stroke=\"#33251a\" stroke-width=\"5\"/><rect x=\"27\" y=\"21\" width=\"116\" height=\"98\" fill=\"#f3f1dc\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"92\" cy=\"66\" rx=\"38\" ry=\"30\" fill=\"#cfe0e6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"45\" cy=\"96\" r=\"14\" fill=\"#c98f7c\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"46\" cy=\"40\" rx=\"9\" ry=\"5\" fill=\"#a8c08a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"72\" cy=\"32\" rx=\"9\" ry=\"5\" fill=\"#a8c08a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"124\" cy=\"104\" rx=\"9\" ry=\"5\" fill=\"#a8c08a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"82\" cy=\"107\" rx=\"9\" ry=\"5\" fill=\"#a8c08a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"38\" cy=\"66\" rx=\"9\" ry=\"5\" fill=\"#a8c08a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"85\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><path d=\"M190 70Q186 24 240 16Q306 10 318 62Q326 112 270 124Q198 132 190 70Z\" fill=\"#f3f1dc\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"254\" cy=\"70\" r=\"16\" fill=\"#c98f7c\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"216\" cy=\"60\" rx=\"8\" ry=\"4\" fill=\"#e0b27c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"290\" cy=\"58\" rx=\"8\" ry=\"4\" fill=\"#e0b27c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"236\" cy=\"104\" rx=\"8\" ry=\"4\" fill=\"#e0b27c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"282\" cy=\"100\" rx=\"8\" ry=\"4\" fill=\"#e0b27c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"254\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text></svg>"
+    },
+    {
+      "id": "science-g7-core-015",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "下列哪一項最符合「細胞學說」的主要內容？",
+      "choices": [
+        "所有細胞都有葉綠體",
+        "每種生物的細胞一樣多",
+        "細胞是由血液變成的",
+        "生物體都是由細胞構成"
+      ],
+      "answer": 3,
+      "explanation": "細胞學說指出，生物體由細胞構成，細胞是生物體的基本單位。不同生物的細胞數目和構造可以差很多。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-016",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "飯、麵和地瓜裡含量豐富，也是人體平常最主要能量來源的養分是哪一種？",
+      "choices": [
+        "蛋白質",
+        "維生素",
+        "醣類",
+        "礦物質"
+      ],
+      "answer": 2,
+      "explanation": "飯、麵、地瓜含有大量澱粉，屬於醣類。維生素和礦物質能調節身體機能，但是不能提供能量。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Fc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-017",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "細胞裡含量最多的物質通常是哪一種？",
+      "choices": [
+        "脂質",
+        "醣類",
+        "礦物質",
+        "水"
+      ],
+      "answer": 3,
+      "explanation": "大多數細胞裡，水占的比例最高，許多物質要溶在水裡才能進行反應。醣類、脂質雖然重要，所占的比例卻少得多。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Fc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-018",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "把寫有英文字母「p」的紙片放在複式顯微鏡下，由目鏡看到的像最接近哪一個字母？",
+      "choices": [
+        "d",
+        "p",
+        "q",
+        "b"
+      ],
+      "answer": 0,
+      "explanation": "複式顯微鏡的像上下相反、左右也相反，等於轉了半圈，所以 p 看起來像 d。只左右相反會變成 q，只上下相反會變成 b。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-019",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "圖是複式顯微鏡的視野，草履蟲在右上方。想把牠移到視野中央，玻片應該往哪個方向移動？",
+      "choices": [
+        "左下方",
+        "右上方",
+        "左上方",
+        "右下方"
+      ],
+      "answer": 1,
+      "explanation": "複式顯微鏡看到的像和實物上下、左右都相反。要讓像往左下移，玻片就要往相反的右上方移動。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"176\" viewBox=\"0 0 340 176\" font-family=\"sans-serif\"><rect width=\"340\" height=\"176\" fill=\"#f7efdb\"/><circle cx=\"130\" cy=\"88\" r=\"76\" fill=\"#fdfaf0\" stroke=\"#33251a\" stroke-width=\"3\"/><line x1=\"130\" y1=\"12\" x2=\"130\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"0.8\" stroke-dasharray=\"4 5\"/><line x1=\"54\" y1=\"88\" x2=\"206\" y2=\"88\" stroke=\"#33251a\" stroke-width=\"0.8\" stroke-dasharray=\"4 5\"/><ellipse cx=\"168\" cy=\"48\" rx=\"15\" ry=\"10\" fill=\"#a8c08a\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"168\" cy=\"48\" r=\"3\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"262\" y=\"40\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">草履蟲</text><line x1=\"236\" y1=\"38\" x2=\"186\" y2=\"46\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"262\" y=\"124\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">視野</text><line x1=\"244\" y1=\"118\" x2=\"200\" y2=\"108\" stroke=\"#33251a\" stroke-width=\"1.2\"/></svg>"
+    },
+    {
+      "id": "science-g7-core-020",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "把複式顯微鏡由低倍物鏡換成高倍物鏡後，看到的視野會有什麼變化？",
+      "choices": [
+        "細胞變大、數目變多，視野變亮",
+        "細胞變小、數目變多，視野變暗",
+        "細胞變大、數目變少，視野變暗",
+        "細胞變小、數目變少，視野變亮"
+      ],
+      "answer": 2,
+      "explanation": "倍率變高，看到的範圍變小，所以細胞看起來大、數目少，進來的光也少。這時常要調整光圈或光源，讓視野亮一點。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-021",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "小玟想觀察一朵小花的立體構造，放大20倍就夠了，還想一邊用鑷子撥開花瓣。最適合使用哪一種工具？",
+      "choices": [
+        "複式顯微鏡",
+        "電子顯微鏡",
+        "天文望遠鏡",
+        "解剖顯微鏡"
+      ],
+      "answer": 3,
+      "explanation": "解剖顯微鏡倍率較低，能看立體的實物，像也不會上下顛倒，方便動手操作。複式顯微鏡要用透光的薄標本。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-022",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "把人的紅血球和植物的葉肉細胞都放進純水中。紅血球膨脹後破裂，葉肉細胞卻沒有破。主要原因是什麼？",
+      "choices": [
+        "葉肉細胞有能放出氧的葉綠體",
+        "葉肉細胞有堅韌的細胞壁",
+        "紅血球裡的水比較少",
+        "水不能進入葉肉細胞"
+      ],
+      "answer": 1,
+      "explanation": "水會進入這兩種細胞，但植物細胞外有堅韌的細胞壁支撐，所以不會脹破。葉肉細胞吸水後會變得飽滿。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-023",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "做涼拌小黃瓜時，撒鹽放一會兒，碗底會出現很多水，小黃瓜也變軟。這些水主要從哪裡來？",
+      "choices": [
+        "鹽溶化後，自己變成了水",
+        "空氣中的水蒸氣被鹽變成鹽水",
+        "小黃瓜行光合作用製造的水",
+        "小黃瓜細胞裡的水滲到外面"
+      ],
+      "answer": 3,
+      "explanation": "細胞外的鹽分濃度高，細胞裡的水就往外滲透，細胞失去水分變軟。鹽只是溶在水裡，並沒有變成水。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-024",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "表中是三種細胞的觀察紀錄。甲、乙、丙依序最可能是哪些細胞？",
+      "choices": [
+        "洋蔥鱗葉表皮、葉肉、口腔皮膜",
+        "口腔皮膜、葉肉、洋蔥鱗葉表皮",
+        "葉肉、洋蔥鱗葉表皮、口腔皮膜",
+        "葉肉、口腔皮膜、洋蔥鱗葉表皮"
+      ],
+      "answer": 2,
+      "explanation": "甲有細胞壁和葉綠體，是葉肉細胞；乙有細胞壁卻沒有葉綠體，是洋蔥鱗葉表皮；丙沒有細胞壁，是動物的口腔皮膜。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1",
+        "Da-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"36.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">細胞</text><text x=\"113.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">細胞壁</text><text x=\"202.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">葉綠體</text><text x=\"291.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">細胞核</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"36.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"113.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><text x=\"202.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><text x=\"291.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"36.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"113.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><text x=\"202.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">無</text><text x=\"291.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"36.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"113.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">無</text><text x=\"202.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">無</text><text x=\"291.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><line x1=\"68.6\" y1=\"4\" x2=\"68.6\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"157.7\" y1=\"4\" x2=\"157.7\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"246.9\" y1=\"4\" x2=\"246.9\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-core-025",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "半透膜做的小袋子裝滿濃糖水，綁緊後放進清水中。糖分子不能通過這種膜，水可以。半小時後，袋子會怎樣？",
+      "choices": [
+        "水離開袋子，袋子變扁",
+        "水進入袋中，袋子變脹",
+        "糖跑到袋外，袋子變扁",
+        "水和糖都不動，袋子不變"
+      ],
+      "answer": 1,
+      "explanation": "清水的水比較容易往濃糖水那一側滲透，所以袋子變脹。糖分子出不去，袋外的水不會變甜。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-026",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "一台顯微鏡有10倍、15倍兩個目鏡，還有4倍、10倍、40倍三個物鏡。可以組合出的最大倍率是多少？",
+      "choices": [
+        "600倍",
+        "400倍",
+        "55倍",
+        "69倍"
+      ],
+      "answer": 0,
+      "explanation": "總倍率是目鏡倍率乘以物鏡倍率，選兩個最大的：15 × 40 = 600倍。用加的會得到55倍，是常見的錯誤。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-027",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "在顯微鏡下看到幾個邊緣又黑又粗、裡面空空的正圓形。它們最可能是什麼？怎樣避免？",
+      "choices": [
+        "氣泡，蓋玻片應從高處直接丟下",
+        "細胞核，染色液應該再多加一些",
+        "紅血球，載玻片應該先烤乾",
+        "氣泡，蓋玻片應斜斜地慢慢放下"
+      ],
+      "answer": 3,
+      "explanation": "邊緣黑、內部空的圓形常是氣泡。讓蓋玻片一邊先接觸水，再慢慢放平，空氣就能被趕出去。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-028",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "製作洋蔥表皮玻片，下列步驟的順序哪一個最適當？甲：蓋上蓋玻片。乙：把表皮平鋪在水滴中。丙：在載玻片中央滴一滴水。丁：撕下一小片表皮。",
+      "choices": [
+        "丙→丁→乙→甲",
+        "丁→甲→丙→乙",
+        "丙→甲→丁→乙",
+        "甲→乙→丙→丁"
+      ],
+      "answer": 0,
+      "explanation": "先滴水再放表皮，表皮才能攤平又不會乾掉，最後才蓋上蓋玻片。如果先蓋上，表皮就放不進去了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-029",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "病毒沒有細胞的構造，必須進入別的生物細胞裡才能繁殖。關於病毒，哪一個說法正確？",
+      "choices": [
+        "它是最小的動物細胞",
+        "它不是由細胞構成",
+        "它是沒有細胞壁的細菌",
+        "它能自己製造養分"
+      ],
+      "answer": 1,
+      "explanation": "病毒主要由遺傳物質和蛋白質外殼構成，沒有細胞構造，所以比細菌還簡單。細菌是有細胞構造的單細胞生物。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2",
+        "Gc-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-030",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "細菌和人體細胞都有遺傳物質，但是細菌細胞裡看不到哪一個構造？",
+      "choices": [
+        "外圍的細胞膜",
+        "充滿水的細胞質",
+        "有核膜包圍的細胞核",
+        "製造蛋白質的核糖體"
+      ],
+      "answer": 2,
+      "explanation": "細菌是原核生物，遺傳物質沒有被核膜包起來，所以沒有真正的細胞核。它仍有細胞膜、細胞質和核糖體。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2",
+        "Gc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-031",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "心臟的肌肉細胞裡，粒線體的數目比皮膚表皮細胞多很多。最合理的原因是什麼？",
+      "choices": [
+        "心肌不停收縮，需要較多能量",
+        "心肌含血較多，要儲存養分",
+        "心肌比較厚，要擋住細菌",
+        "心肌常照到光，要製造養分"
+      ],
+      "answer": 0,
+      "explanation": "粒線體能釋放能量，越需要能量的細胞通常越多。心臟日夜不停跳動，所以心肌細胞有大量的粒線體。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2",
+        "Bc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-032",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "大象的身體比老鼠大得多。最主要的原因是什麼？",
+      "choices": [
+        "大象的每個細胞都大很多",
+        "大象的細胞含水比較多",
+        "大象的細胞數目多很多",
+        "大象的細胞有細胞壁支撐"
+      ],
+      "answer": 2,
+      "explanation": "不同動物的細胞大小差不多，身體大小主要由細胞的數目決定。動物細胞都沒有細胞壁。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2",
+        "Da-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-033",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "表中把人體的構造分成四類，有一個放錯了。是哪一個？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "胃由肌肉、上皮等幾種組織構成，是器官，不是組織。血液則是組織，精子是細胞，消化系統是器官系統，都放對了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"40.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">編號</text><text x=\"142\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">構造</text><text x=\"271.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">分類</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"40.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"142\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">精子</text><text x=\"271.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">細胞</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"40.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"142\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">血液</text><text x=\"271.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">組織</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"40.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"142\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">胃</text><text x=\"271.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">組織</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"40.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"142\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">消化系統</text><text x=\"271.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">器官系統</text><line x1=\"77.4\" y1=\"4\" x2=\"77.4\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"206.7\" y1=\"4\" x2=\"206.7\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-core-034",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "關於植物和動物的組成層次，下列哪一個比較正確？",
+      "choices": [
+        "植物有器官系統，動物沒有",
+        "動物有器官系統，植物沒有",
+        "植物沒有組織，動物有",
+        "植物沒有器官，動物有"
+      ],
+      "answer": 1,
+      "explanation": "植物的層次是細胞、組織、器官、個體，沒有器官系統。根、莖、葉都是植物的器官。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-035",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "運動中的肌肉細胞裡，氧氣的濃度比旁邊血液中低。氧氣主要怎樣進入肌肉細胞？",
+      "choices": [
+        "由細胞擴散到血液裡",
+        "要先變成養分才能進入",
+        "由血液擴散到細胞裡",
+        "由細胞核把氧氣吸進來"
+      ],
+      "answer": 2,
+      "explanation": "擴散是由濃度高往濃度低的方向移動，血液中氧氣濃度高，所以進入細胞。二氧化碳的方向剛好相反。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2",
+        "Db-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-036",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "用本氏液檢驗果汁裡有沒有葡萄糖，除了加入本氏液，還必須做哪一個步驟？",
+      "choices": [
+        "放進冰箱",
+        "隔水加熱",
+        "照射陽光",
+        "加入碘液"
+      ],
+      "answer": 1,
+      "explanation": "本氏液要加熱後，遇到葡萄糖才會由藍色變成綠、黃、橙或紅色。沒有加熱就說沒有葡萄糖，會做出錯誤的判斷。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Fc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-hard-001",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "小安說：「洋蔥鱗葉表皮細胞沒有葉綠體，所以它不是植物細胞。」哪一個評論最恰當？",
+      "choices": [
+        "不對，它有細胞壁，長在地下不需葉綠體",
+        "不對，它有葉綠體，只是太小看不出來",
+        "對，植物的每一個細胞都要有葉綠體",
+        "對，它沒有細胞壁，應該是動物細胞"
+      ],
+      "answer": 0,
+      "explanation": "不是每個植物細胞都有葉綠體，照不到光的鱗葉和根通常沒有。判斷時可以看細胞壁，洋蔥表皮細胞有明顯的細胞壁。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-hard-002",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "表中用三個正方體代表大小不同的細胞。由表推論，細胞為什麼大多很小？",
+      "choices": [
+        "越小，每單位體積分到的表面積越小",
+        "越大，表面積的總數反而會越小",
+        "越大，物質從中心到表面的距離越短",
+        "越小，每單位體積分到的表面積越大"
+      ],
+      "answer": 3,
+      "explanation": "邊長1時是6 ÷ 1 = 6，邊長3時只有54 ÷ 27 = 2。細胞小，表面積相對較大，物質進出才來得及供應整個細胞。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"32.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">邊長</text><text x=\"101.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">表面積</text><text x=\"170.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">體積</text><text x=\"267.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">表面積÷體積</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"32.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1</text><text x=\"101.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"170.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1</text><text x=\"267.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">6</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"32.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2</text><text x=\"101.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">24</text><text x=\"170.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8</text><text x=\"267.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"32.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">3</text><text x=\"101.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">54</text><text x=\"170.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">27</text><text x=\"267.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2</text><line x1=\"61.7\" y1=\"4\" x2=\"61.7\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"141.4\" y1=\"4\" x2=\"141.4\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"199.1\" y1=\"4\" x2=\"199.1\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-hard-003",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "把五塊都重10.0公克的馬鈴薯，分別泡在不同濃度的糖水中一小時，結果如表。馬鈴薯細胞內的濃度，最接近哪一種糖水？",
+      "choices": [
+        "10%",
+        "0%",
+        "5%",
+        "20%"
+      ],
+      "answer": 0,
+      "explanation": "在10%的糖水中重量沒變，表示水進出的量相同，濃度最接近。濃度較低時細胞吸水變重，較高時失水變輕。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2",
+        "Da-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"30\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"72.2\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">糖水濃度</text><text x=\"238.2\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">一小時後重量</text><line x1=\"4\" y1=\"34\" x2=\"336\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"72.2\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">0%</text><text x=\"238.2\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">11.2公克</text><line x1=\"4\" y1=\"64\" x2=\"336\" y2=\"64\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"72.2\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">5%</text><text x=\"238.2\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10.6公克</text><line x1=\"4\" y1=\"94\" x2=\"336\" y2=\"94\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"72.2\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">10%</text><text x=\"238.2\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10.0公克</text><line x1=\"4\" y1=\"124\" x2=\"336\" y2=\"124\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"72.2\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">15%</text><text x=\"238.2\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9.5公克</text><line x1=\"4\" y1=\"154\" x2=\"336\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"72.2\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">20%</text><text x=\"238.2\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9.1公克</text><line x1=\"140.5\" y1=\"4\" x2=\"140.5\" y2=\"184\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"180\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-hard-004",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "袋子用特殊的膜做成，裡面裝澱粉液，外面泡著黃褐色的稀碘液。一小時後，袋內變藍黑色，袋外仍是黃褐色。哪一個推論正確？",
+      "choices": [
+        "澱粉能通過膜，碘不能通過",
+        "碘和澱粉都能通過這種膜",
+        "碘和澱粉都不能通過這種膜",
+        "碘能通過膜，澱粉不能通過"
+      ],
+      "answer": 3,
+      "explanation": "袋內變藍黑，表示碘進去和澱粉相遇；袋外沒有變色，表示澱粉沒有跑出來。澱粉分子很大，通不過這種膜。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2",
+        "Fc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-hard-005",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "在100倍下，視野直徑上剛好排了16個大小相同的細胞。不移動玻片，換成400倍後，直徑上大約可以看到幾個？",
+      "choices": [
+        "4個",
+        "16個",
+        "64個",
+        "1個"
+      ],
+      "answer": 0,
+      "explanation": "倍率變成4倍，看到的直徑只剩四分之一，所以是16 ÷ 4 = 4個。倍率越高細胞越大，但能看到的數目越少。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-hard-006",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "顯微鏡視野的直徑是2毫米，剛好有10個一樣的細胞沿著直徑排成一列。每個細胞大約多長？",
+      "choices": [
+        "5毫米",
+        "0.5毫米",
+        "20毫米",
+        "0.2毫米"
+      ],
+      "answer": 3,
+      "explanation": "2 ÷ 10 = 0.2毫米。用10 ÷ 2會得到5，比整個視野還大，一看就知道不合理。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-hard-007",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "淡水中的草履蟲靠伸縮泡不停排出多餘的水。如果把牠移到稍微鹹一點的水中，伸縮泡的收縮次數最可能怎樣？",
+      "choices": [
+        "變多，因為進入細胞的水變多",
+        "變多，因為要把鹽排到外面",
+        "變少，因為進入細胞的水變少",
+        "不變，因為細胞膜不讓水通過"
+      ],
+      "answer": 2,
+      "explanation": "淡水的水會不斷滲入草履蟲體內。外面的水變鹹，內外濃度差變小，滲進來的水就變少，不必那麼常排水。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2",
+        "Dc-IV-4"
+      ]
+    },
+    {
+      "id": "science-g7-hard-008",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "表中是四種食物的檢驗結果。碘液遇澱粉變藍黑色，本氏液加熱後遇葡萄糖變橙紅色。哪一種食物同時含有澱粉和葡萄糖？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "丙的碘液變藍黑，表示有澱粉；本氏液變橙紅，表示有葡萄糖。甲只有澱粉，乙只有葡萄糖，丁兩種都沒有測到。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Fc-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"37.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">食物</text><text x=\"118.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">加碘液</text><text x=\"250.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">加本氏液加熱</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"37.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"118.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">藍黑色</text><text x=\"250.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">藍色</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"37.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"118.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">黃褐色</text><text x=\"250.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">橙紅色</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"37.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"118.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">藍黑色</text><text x=\"250.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">橙紅色</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"37.8\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"118.4\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">黃褐色</text><text x=\"250.6\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">藍色</text><line x1=\"71.7\" y1=\"4\" x2=\"71.7\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"165.2\" y1=\"4\" x2=\"165.2\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-hard-009",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "每公克醣類和蛋白質約提供4大卡，脂質約提供9大卡。依照表中的標示，這包餅乾的能量主要來自哪一種養分？",
+      "choices": [
+        "醣類",
+        "脂質",
+        "蛋白質",
+        "醣類和脂質一樣多"
+      ],
+      "answer": 1,
+      "explanation": "脂質20 × 9 = 180大卡，醣類30 × 4 = 120大卡，蛋白質5 × 4 = 20大卡。只看公克數會誤選醣類。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Fc-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"69.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">養分</text><text x=\"235.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">一包的含量</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"69.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">醣類</text><text x=\"235.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30公克</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"69.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">脂質</text><text x=\"235.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20公克</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"69.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">蛋白質</text><text x=\"235.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5公克</text><line x1=\"134.1\" y1=\"4\" x2=\"134.1\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-hard-010",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "把一隻變形蟲切成兩半：有細胞核的一半能繼續生長和分裂，沒有核的一半不久就死了。最合理的結論是什麼？",
+      "choices": [
+        "細胞切開後一定都會死亡",
+        "細胞核能替細胞製造氧氣",
+        "細胞要長久存活需要細胞核",
+        "細胞膜會讓細胞停止分裂"
+      ],
+      "answer": 2,
+      "explanation": "兩半都被切過，差別在有沒有細胞核，所以細胞核和生長、分裂有關。有核的一半活下來，可見不是被切就一定會死。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-hard-011",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "圖是同一種植物細胞分別放在兩種溶液中的樣子。乙的細胞膜離開了細胞壁，乙最可能放在什麼溶液裡？",
+      "choices": [
+        "濃鹽水，細胞吸收水分",
+        "濃鹽水，細胞失去水分",
+        "清水，細胞吸收水分",
+        "清水，細胞失去水分"
+      ],
+      "answer": 1,
+      "explanation": "濃鹽水使細胞裡的水往外滲，細胞膜跟著縮小，離開堅硬的細胞壁。放在清水中，細胞會吸水而像甲一樣飽滿。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"170\" viewBox=\"0 0 340 170\" font-family=\"sans-serif\"><rect width=\"340\" height=\"170\" fill=\"#f7efdb\"/><rect x=\"20\" y=\"14\" width=\"130\" height=\"112\" fill=\"#e9e2c6\" stroke=\"#33251a\" stroke-width=\"5\"/><rect x=\"25\" y=\"19\" width=\"120\" height=\"102\" fill=\"#a8c08a\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"68\" cy=\"82\" r=\"12\" fill=\"#c98f7c\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"85\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"190\" y=\"14\" width=\"130\" height=\"112\" fill=\"#e9e2c6\" stroke=\"#33251a\" stroke-width=\"5\"/><path d=\"M216 40Q250 26 290 38Q302 72 288 102Q252 114 220 100Q208 70 216 40Z\" fill=\"#a8c08a\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"238\" cy=\"82\" r=\"12\" fill=\"#c98f7c\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"255\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text></svg>"
+    },
+    {
+      "id": "science-g7-hard-012",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "把同樣大小的紅甜菜片洗淨，泡在不同溫度的水中，結果如表。甜菜的紅色素平常被膜包在細胞裡。最合理的推論是什麼？",
+      "choices": [
+        "高溫讓細胞製造更多紅色素",
+        "低溫讓水把色素分解掉了",
+        "低溫使細胞的膜全部破掉",
+        "高溫破壞了膜，色素跑出來"
+      ],
+      "answer": 3,
+      "explanation": "20°C和40°C時膜還完整，色素幾乎出不來；溫度很高時膜被破壞，色素就流到水裡。煮甜菜湯會變紅，也是這個道理。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"47.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">水溫</text><text x=\"213.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">十分鐘後水的顏色</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">20°C</text><text x=\"213.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">幾乎無色</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">40°C</text><text x=\"213.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">很淡的粉紅色</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">60°C</text><text x=\"213.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">紅色</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">80°C</text><text x=\"213.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">深紅色</text><line x1=\"90.2\" y1=\"4\" x2=\"90.2\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-hard-013",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "把一個人的皮膚細胞單獨放進池水，很快就會死；一隻草履蟲在池水中卻能活得很好。最合理的解釋是什麼？",
+      "choices": [
+        "皮膚細胞沒有細胞核和細胞膜",
+        "草履蟲有很多細胞可以互相幫忙",
+        "皮膚細胞要靠其他細胞分工合作",
+        "草履蟲不需要養分，也不需要水"
+      ],
+      "answer": 2,
+      "explanation": "多細胞生物的細胞各有專長，要靠別的細胞供應養分和氧氣。單細胞生物的一個細胞就能完成所有的生命活動。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-hard-014",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "小文在低倍下看得很清楚，換成高倍物鏡後，影像變得又暗又模糊。他接下來應該怎麼做？",
+      "choices": [
+        "轉動細調節輪，並把光圈開大",
+        "轉動粗調節輪，並把光圈關小",
+        "把玻片拿下來，換一片新的",
+        "換回最短的物鏡，直接拍照"
+      ],
+      "answer": 0,
+      "explanation": "高倍下只要用細調節輪微調就能變清楚，光圈開大可以增加亮度。用粗調節輪容易讓鏡頭撞到玻片。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-hard-015",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "醫生替病人打點滴時，常用濃度約0.9%的食鹽水，不直接用純水。最主要的原因是什麼？",
+      "choices": [
+        "純水會使紅血球失水皺縮",
+        "純水的溫度比血液高很多",
+        "食鹽水能讓紅血球變得更多",
+        "純水會使紅血球吸水脹破"
+      ],
+      "answer": 3,
+      "explanation": "0.9%的食鹽水濃度和血液接近，紅血球能維持正常形狀。純水的濃度太低，水會大量滲入，紅血球就可能脹破。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2",
+        "Dc-IV-4"
+      ]
+    },
+    {
+      "id": "science-g7-hard-016",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "把綠色植物的葉肉細胞放在完全黑暗的地方。這時細胞裡的葉綠體和粒線體，哪一個還會繼續工作？",
+      "choices": [
+        "粒線體繼續進行呼吸作用",
+        "葉綠體繼續進行光合作用",
+        "兩個都繼續，和白天一樣",
+        "兩個都停止，直到天亮"
+      ],
+      "answer": 0,
+      "explanation": "光合作用需要光，黑暗中葉綠體就不能製造養分。細胞隨時都需要能量，所以粒線體不論白天或晚上都進行呼吸作用。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bc-IV-2",
+        "Bc-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-hard-017",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "人類成熟的紅血球沒有細胞核，大約只能活120天。它沒有細胞核，最可能帶來哪一組好處和壞處？",
+      "choices": [
+        "能自己分裂，但裝的氧氣變少",
+        "能裝更多血紅素，但不能分裂",
+        "能製造養分，但不能通過血管",
+        "能活得更久，但不能運送氧氣"
+      ],
+      "answer": 1,
+      "explanation": "少了細胞核，空間可以裝更多血紅素來運送氧氣；但沒有遺傳物質的指揮，就無法分裂和修補，所以壽命有限。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2",
+        "Db-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-hard-018",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "把下列四樣東西由小到大排列：甲、人的紅血球；乙、流感病毒；丙、大腸桿菌；丁、一粒米。正確的順序是哪一個？",
+      "choices": [
+        "丙→乙→甲→丁",
+        "乙→甲→丙→丁",
+        "甲→乙→丙→丁",
+        "乙→丙→甲→丁"
+      ],
+      "answer": 3,
+      "explanation": "病毒最小，一般要用電子顯微鏡才看得到；細菌比人體細胞小；紅血球用光學顯微鏡就能看見；米粒用眼睛就看得到。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-2",
+        "Da-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-hard-019",
+      "unitId": "science-IV-cell",
+      "type": "choice",
+      "prompt": "小琪觀察水蘊草的葉片細胞，發現葉綠體都擠在細胞的四周，中央看起來空空的。最合理的解釋是什麼？",
+      "choices": [
+        "中央的葉綠體都被光殺死了",
+        "中央被一個大液泡占滿了",
+        "中央是破洞，水正在漏出去",
+        "中央的葉綠體被細胞核分解了"
+      ],
+      "answer": 1,
+      "explanation": "成熟植物細胞的液泡很大，又幾乎透明，所以中央看起來空空的，細胞質和葉綠體就被擠到四周。它不是破洞，裡面裝滿了水。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-1",
+        "Da-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-037",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "食物中的養分，大部分是在哪一個器官被吸收進血液的？",
+      "choices": [
+        "胃",
+        "大腸",
+        "小腸",
+        "食道"
+      ],
+      "answer": 2,
+      "explanation": "小腸很長，內壁又有許多絨毛，是吸收養分的主要場所。大腸主要吸收剩下的水分，食道只負責運送食物。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-038",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "人的心臟分成幾個腔室？",
+      "choices": [
+        "一個心房和三個心室",
+        "一個心房和一個心室",
+        "三個心房和一個心室",
+        "兩個心房和兩個心室"
+      ],
+      "answer": 3,
+      "explanation": "人的心臟有左右兩個心房和左右兩個心室。心房接收流回心臟的血，心室把血送出去。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-039",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "手指被紙割傷流血，過一會兒血就止住了。血液中哪一種成分最先聚在傷口，幫助血液凝固？",
+      "choices": [
+        "血小板",
+        "紅血球",
+        "白血球",
+        "血紅素"
+      ],
+      "answer": 0,
+      "explanation": "血小板會聚在傷口並促進血液凝固。白血球負責抵抗病菌，紅血球負責運送氧氣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-040",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "病菌從傷口進入身體時，血液中哪一種細胞能吞噬或對付病菌？",
+      "choices": [
+        "紅血球",
+        "血小板",
+        "白血球",
+        "神經元"
+      ],
+      "answer": 2,
+      "explanation": "白血球負責防禦，有些能吞噬病菌，有些能產生抗體。紅血球運送氧氣，不會吃掉病菌。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-2",
+        "Dc-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-041",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "哪一個器官負責過濾血液，把多餘的水分和含氮廢物形成尿液？",
+      "choices": [
+        "腎臟",
+        "膀胱",
+        "肝臟",
+        "大腸"
+      ],
+      "answer": 0,
+      "explanation": "尿液是在腎臟形成的，膀胱只是暫時儲存。大腸排出的是沒有消化的食物殘渣，不是從血液濾出來的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-4"
+      ]
+    },
+    {
+      "id": "science-g7-core-042",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "內分泌腺製造的激素，主要靠什麼送到身體各處？",
+      "choices": [
+        "神經",
+        "淚液",
+        "唾液",
+        "血液"
+      ],
+      "answer": 3,
+      "explanation": "激素直接進入血液，隨著血液流到全身。神經傳送的是訊息，速度比較快，方式和激素不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-043",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "生長激素分泌不足的孩子，身高可能明顯比同齡的人矮。生長激素由哪一個腺體分泌？",
+      "choices": [
+        "甲狀腺",
+        "腦垂腺",
+        "腎上腺",
+        "胰臟"
+      ],
+      "answer": 1,
+      "explanation": "腦垂腺位在腦部下方，分泌生長激素等多種激素。甲狀腺分泌的甲狀腺素，主要調節身體的代謝快慢。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-044",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "把盆栽放在窗邊幾天，莖會慢慢往窗外的方向彎。這種反應叫做什麼？",
+      "choices": [
+        "向地性",
+        "蒸散作用",
+        "向光性",
+        "觸發運動"
+      ],
+      "answer": 2,
+      "explanation": "莖朝光的方向彎曲生長，可以讓葉子得到較多的光。含羞草被碰到就合起葉子，才是觸發運動。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-5"
+      ]
+    },
+    {
+      "id": "science-g7-core-045",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "體操選手能在平衡木上站穩，主要靠哪一個部位協調全身肌肉、維持平衡？",
+      "choices": [
+        "大腦",
+        "脊髓",
+        "腦幹",
+        "小腦"
+      ],
+      "answer": 3,
+      "explanation": "小腦協調肌肉的活動並維持身體平衡。大腦負責思考和感覺，腦幹控制呼吸和心跳。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-046",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "腿部靜脈裡常有像小門一樣的瓣膜。這些瓣膜有什麼功能？",
+      "choices": [
+        "製造新的血球",
+        "防止血液倒流",
+        "過濾血中的廢物",
+        "讓血液變得更紅"
+      ],
+      "answer": 1,
+      "explanation": "靜脈的血壓很低，血液要往上流回心臟，瓣膜能擋住血液往下倒流。久站時小腿肌肉收縮，也能幫忙把血往上推。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-047",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "血液和細胞交換養分、氧氣和廢物，主要在哪一種血管進行？",
+      "choices": [
+        "主動脈",
+        "肺動脈",
+        "靜脈",
+        "微血管"
+      ],
+      "answer": 3,
+      "explanation": "微血管的管壁只有一層細胞，血流又慢，適合交換物質。動脈和靜脈的管壁比較厚，主要負責運送。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-048",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "細胞利用氧氣分解養分的呼吸作用，除了釋放能量，還會產生哪兩種物質？",
+      "choices": [
+        "葡萄糖和氧氣",
+        "澱粉和氧氣",
+        "二氧化碳和水",
+        "氮氣和葡萄糖"
+      ],
+      "answer": 2,
+      "explanation": "呼吸作用把葡萄糖和氧氣變成二氧化碳和水，並釋放能量。葡萄糖和氧氣是光合作用的產物。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-049",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "細菌和灰塵平常不容易進入體內，身體最外面的第一道防線是什麼？",
+      "choices": [
+        "完整的皮膚",
+        "流動的血液",
+        "堅硬的骨骼",
+        "跳動的心臟"
+      ],
+      "answer": 0,
+      "explanation": "完整的皮膚像一道牆，把病菌擋在外面。皮膚受傷時要清潔並保護傷口，就是因為這道防線破了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-050",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "從明亮的操場走進昏暗的教室，瞳孔會有什麼變化？",
+      "choices": [
+        "變小，讓較少光進入",
+        "變大，讓較少光進入",
+        "變大，讓較多光進入",
+        "完全不變"
+      ],
+      "answer": 2,
+      "explanation": "光線變暗時瞳孔放大，讓更多光進入眼睛，才看得清楚。走到強光下，瞳孔就會縮小，保護眼睛。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-1",
+        "Dc-IV-5"
+      ]
+    },
+    {
+      "id": "science-g7-core-051",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "吸氣時，空氣進入身體的順序哪一個正確？",
+      "choices": [
+        "鼻→氣管→咽喉→支氣管→肺泡",
+        "鼻→咽喉→氣管→支氣管→肺泡",
+        "鼻→咽喉→支氣管→氣管→肺泡",
+        "鼻→咽喉→氣管→肺泡→支氣管"
+      ],
+      "answer": 1,
+      "explanation": "空氣由鼻經過咽喉進入氣管，再分成左右支氣管，最後到達肺泡交換氣體。氣管先分支，才會變成支氣管。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-052",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "把盆栽橫放在暗處幾天，新長出的根和莖會往哪裡彎？",
+      "choices": [
+        "根往上，莖往下",
+        "根和莖都往下",
+        "根和莖都往上",
+        "根往下，莖往上"
+      ],
+      "answer": 3,
+      "explanation": "根會向著地心引力的方向生長，莖則背著地心引力的方向生長。這樣根容易得到水，葉子容易得到光。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-5"
+      ]
+    },
+    {
+      "id": "science-g7-core-053",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "圖中四條血管，哪一條是主動脈？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 3,
+      "explanation": "主動脈從左心室出發，把血液送往全身，所以是丁。乙從右心室通往肺，是肺動脈；甲和丙都是把血送回心臟的靜脈。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><path d=\"M126 172H40V84H110\" fill=\"none\" stroke=\"#f7efdb\" stroke-width=\"10\"/><path d=\"M126 172H40V84H110\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"4\"/><polygon points=\"0,0 -12,-7 -12,7\" fill=\"#2f5f82\" transform=\"translate(118 84) rotate(0)\"/><path d=\"M118 116H76V22H118\" fill=\"none\" stroke=\"#f7efdb\" stroke-width=\"10\"/><path d=\"M118 116H76V22H118\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"4\"/><polygon points=\"0,0 -12,-7 -12,7\" fill=\"#2f5f82\" transform=\"translate(126 22) rotate(0)\"/><path d=\"M214 22H264V84H230\" fill=\"none\" stroke=\"#f7efdb\" stroke-width=\"10\"/><path d=\"M214 22H264V84H230\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"4\"/><polygon points=\"0,0 -12,-7 -12,7\" fill=\"#a33b2c\" transform=\"translate(222 84) rotate(180)\"/><path d=\"M222 116H300V172H222\" fill=\"none\" stroke=\"#f7efdb\" stroke-width=\"10\"/><path d=\"M222 116H300V172H222\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"4\"/><polygon points=\"0,0 -12,-7 -12,7\" fill=\"#a33b2c\" transform=\"translate(214 172) rotate(180)\"/><rect x=\"126\" y=\"8\" width=\"88\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"28\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">肺</text><rect x=\"118\" y=\"66\" width=\"104\" height=\"68\" fill=\"#f3d9cf\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"170\" y1=\"66\" x2=\"170\" y2=\"134\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"118\" y1=\"100\" x2=\"222\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"144\" y=\"89\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">右心房</text><text x=\"196\" y=\"89\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">左心房</text><text x=\"144\" y=\"123\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">右心室</text><text x=\"196\" y=\"123\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">左心室</text><rect x=\"126\" y=\"158\" width=\"88\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"178\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">全身</text><rect x=\"30\" y=\"121\" width=\"20\" height=\"20\" fill=\"#f7efdb\"/><text x=\"40\" y=\"136\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"66\" y=\"37\" width=\"20\" height=\"20\" fill=\"#f7efdb\"/><text x=\"76\" y=\"52\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"254\" y=\"41\" width=\"20\" height=\"20\" fill=\"#f7efdb\"/><text x=\"264\" y=\"56\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><rect x=\"290\" y=\"133\" width=\"20\" height=\"20\" fill=\"#f7efdb\"/><text x=\"300\" y=\"148\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g7-core-054",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "圖是用瓶子做的呼吸模型，橡皮膜代表橫膈膜。把橡皮膜往下拉，由甲變成乙，氣球脹大。這代表哪一個動作？",
+      "choices": [
+        "吸氣，胸腔的空間變小",
+        "吸氣，胸腔的空間變大",
+        "呼氣，胸腔的空間變大",
+        "呼氣，胸腔的空間變小"
+      ],
+      "answer": 1,
+      "explanation": "橡皮膜下拉，瓶內空間變大、壓力變小，外面的空氣就進入氣球，像橫膈膜下降時的吸氣。放開橡皮膜，才像呼氣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><path d=\"M36 142V52Q36 34 72 34V20M132 142V52Q132 34 96 34V20\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"84\" y1=\"8\" x2=\"84\" y2=\"58\" stroke=\"#7d6a55\" stroke-width=\"5\"/><line x1=\"84\" y1=\"58\" x2=\"62\" y2=\"74\" stroke=\"#7d6a55\" stroke-width=\"4\"/><line x1=\"84\" y1=\"58\" x2=\"106\" y2=\"74\" stroke=\"#7d6a55\" stroke-width=\"4\"/><ellipse cx=\"60\" cy=\"86\" rx=\"9\" ry=\"13\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"108\" cy=\"86\" rx=\"9\" ry=\"13\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M36 142H132\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"4\"/><text x=\"146\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><path d=\"M188 142V52Q188 34 224 34V20M284 142V52Q284 34 248 34V20\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"236\" y1=\"8\" x2=\"236\" y2=\"58\" stroke=\"#7d6a55\" stroke-width=\"5\"/><line x1=\"236\" y1=\"58\" x2=\"214\" y2=\"74\" stroke=\"#7d6a55\" stroke-width=\"4\"/><line x1=\"236\" y1=\"58\" x2=\"258\" y2=\"74\" stroke=\"#7d6a55\" stroke-width=\"4\"/><ellipse cx=\"212\" cy=\"92\" rx=\"17\" ry=\"20\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"260\" cy=\"92\" rx=\"17\" ry=\"20\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M188 142Q236 172 284 142\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"4\"/><line x1=\"236\" y1=\"160\" x2=\"236\" y2=\"178\" stroke=\"#a33b2c\" stroke-width=\"3\"/><polygon points=\"236,186 241.2,175.2 230.8,175.2\" fill=\"#a33b2c\"/><text x=\"298\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"160\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">玻璃管</text><line x1=\"134\" y1=\"20\" x2=\"88\" y2=\"16\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"160\" y=\"112\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">氣球</text><line x1=\"144\" y1=\"106\" x2=\"120\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"160\" y=\"148\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">橡皮膜</text><line x1=\"137\" y1=\"144\" x2=\"122\" y2=\"143\" stroke=\"#33251a\" stroke-width=\"1\"/></svg>"
+    },
+    {
+      "id": "science-g7-core-055",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "圖是小安運動前後的心跳。他在第0分鐘開始跑步。心跳在第4分鐘最快，主要是為了什麼？",
+      "choices": [
+        "讓血液停在心臟裡休息",
+        "更快把食物送進小腸",
+        "更快把氧和養分送到肌肉",
+        "讓身體少產生一些熱"
+      ],
+      "answer": 2,
+      "explanation": "跑步時肌肉需要更多能量，心跳加快可以更快送來氧氣和養分，並帶走二氧化碳。停止運動後，心跳就慢慢恢復。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-2",
+        "Dc-IV-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">心跳（次／分）</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"121.2\" x2=\"330\" y2=\"121.2\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"126.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">30</text><line x1=\"44\" y1=\"98.4\" x2=\"330\" y2=\"98.4\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"103.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">60</text><line x1=\"44\" y1=\"75.6\" x2=\"330\" y2=\"75.6\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"80.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">90</text><line x1=\"44\" y1=\"52.8\" x2=\"330\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"57.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">120</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">150</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,90.8 111.2,52.8 162.4,30 213.6,60.4 264.8,79.4 316,89.3\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"90.8\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"111.2\" cy=\"52.8\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"162.4\" cy=\"30\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"213.6\" cy=\"60.4\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"264.8\" cy=\"79.4\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"89.3\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"111.2\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"162.4\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">4</text><text x=\"213.6\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"264.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">8</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">10</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">時間（分）</text></svg>"
+    },
+    {
+      "id": "science-g7-core-056",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "小腸內壁有許多絨毛，絨毛上還有更細小的突起。這種構造對吸收養分有什麼好處？",
+      "choices": [
+        "增加和養分接觸的面積",
+        "增加消化液的酸性",
+        "讓食物更快通過小腸",
+        "擋住養分，不進入血液"
+      ],
+      "answer": 0,
+      "explanation": "皺褶和絨毛讓小腸內壁的面積變得很大，養分就能更快被吸收。如果食物太快通過，反而來不及吸收。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-057",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "一塊雞胸肉主要含有蛋白質。它在消化道裡，最先在哪裡開始被酵素分解？",
+      "choices": [
+        "口腔",
+        "小腸",
+        "胃",
+        "大腸"
+      ],
+      "answer": 2,
+      "explanation": "胃液中的酵素能初步分解蛋白質。口腔只把肉咬碎，唾液的酵素分解的是澱粉；到了小腸，蛋白質才會進一步分解。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-058",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "圖是某種酵素在不同溫度下的活性。依照圖，這種酵素最適合在哪一個溫度作用？",
+      "choices": [
+        "20°C",
+        "40°C",
+        "30°C",
+        "60°C"
+      ],
+      "answer": 1,
+      "explanation": "40°C時活性最高。溫度再升高，活性急速下降，到60°C時已經沒有作用，因為酵素的構造被高溫破壞了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bc-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">活性</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"125\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"96\" x2=\"330\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"101\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"44\" y1=\"72\" x2=\"330\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"77\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">60</text><line x1=\"44\" y1=\"48\" x2=\"330\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"53\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">80</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,132 111.2,114 162.4,78 213.6,48 264.8,108 316,144\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"132\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"111.2\" cy=\"114\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"162.4\" cy=\"78\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"213.6\" cy=\"48\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"264.8\" cy=\"108\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"144\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">10</text><text x=\"111.2\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">20</text><text x=\"162.4\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">30</text><text x=\"213.6\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">40</text><text x=\"264.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">50</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">60</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">溫度（°C）</text></svg>"
+    },
+    {
+      "id": "science-g7-core-059",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "手被圖釘刺到，立刻縮回來。訊息傳遞的順序哪一個正確？",
+      "choices": [
+        "皮膚→感覺神經→脊髓→運動神經→肌肉",
+        "皮膚→運動神經→脊髓→感覺神經→肌肉",
+        "皮膚→感覺神經→大腦→運動神經→肌肉",
+        "肌肉→感覺神經→脊髓→運動神經→皮膚"
+      ],
+      "answer": 0,
+      "explanation": "感覺神經把訊息傳到脊髓，脊髓直接下命令，再由運動神經傳到肌肉。這種反射不必等大腦判斷，所以很快。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-060",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "「呼吸運動」和「呼吸作用」有什麼不同？",
+      "choices": [
+        "前者是細胞釋放能量，後者是肺部換氣",
+        "前者是肺部換氣，後者是細胞釋放能量",
+        "前者只在白天進行，後者只在晚上進行",
+        "前者只有植物才有，後者只有動物才有"
+      ],
+      "answer": 1,
+      "explanation": "呼吸運動靠胸腔的變化讓空氣進出肺部；呼吸作用在細胞裡分解養分、釋放能量。動物和植物的細胞日夜都進行呼吸作用。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bc-IV-2",
+        "Db-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-061",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "對著澄清石灰水吹氣，石灰水很快變混濁；用打氣筒打進同樣多的空氣，卻幾乎沒有變化。這說明什麼？",
+      "choices": [
+        "呼出的氣含較多二氧化碳",
+        "呼出的氣完全沒有氧氣",
+        "空氣中完全沒有二氧化碳",
+        "呼出的氣含較多氮氣"
+      ],
+      "answer": 0,
+      "explanation": "二氧化碳會使石灰水混濁，變化越快表示含量越多。空氣中仍有很少的二氧化碳，呼出的氣也還有氧氣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bc-IV-2",
+        "Db-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-062",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "寒冷的早上，在操場等車時不自覺地發抖。發抖對身體有什麼幫助？",
+      "choices": [
+        "讓皮膚流汗，把熱帶走",
+        "讓皮膚的血流變多，趕快散熱",
+        "讓心臟停下來，節省能量",
+        "肌肉收縮產生熱，維持體溫"
+      ],
+      "answer": 3,
+      "explanation": "發抖時肌肉快速收縮，會產生熱，幫助體溫不要下降。流汗和皮膚血流增加，是天熱時幫助散熱的方法。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-4"
+      ]
+    },
+    {
+      "id": "science-g7-core-063",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "看見一隻狗突然衝過來，小美心跳加快、呼吸變急，力氣也變大。這時候哪一種激素分泌增加？",
+      "choices": [
+        "腎上腺素",
+        "胰島素",
+        "生長激素",
+        "甲狀腺素"
+      ],
+      "answer": 0,
+      "explanation": "遇到緊急狀況時，腎上腺素讓心跳加快、血糖上升，準備應付危險。胰島素的作用是降低血糖。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-064",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "神經系統和內分泌系統都能調節身體。下列哪一個比較正確？",
+      "choices": [
+        "神經的反應較慢，激素的作用較短",
+        "神經的反應較快，激素的作用較久",
+        "神經靠血液運送，激素靠神經運送",
+        "神經只在白天作用，激素只在晚上作用"
+      ],
+      "answer": 1,
+      "explanation": "神經傳訊息很快，適合立刻反應；激素隨血液流動，比較慢，但是作用時間較長，例如調節生長。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-1",
+        "Dc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-065",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "把一段帶葉的芹菜插進紅色墨水，幾小時後橫切，看到莖裡有一些紅色小點。這些小點是哪一種構造？",
+      "choices": [
+        "運送養分的韌皮部",
+        "進行光合作用的葉肉",
+        "保護莖的表皮",
+        "運送水分的木質部"
+      ],
+      "answer": 3,
+      "explanation": "紅墨水跟著水往上移動，走的是木質部裡的導管。韌皮部運送的是葉子製造的養分，不會先被染紅。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-6"
+      ]
+    },
+    {
+      "id": "science-g7-core-066",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "手腕上摸得到的脈搏，和心跳有什麼關係？",
+      "choices": [
+        "脈搏次數大約是心跳的兩倍",
+        "脈搏是靜脈的血倒流造成的",
+        "心室收縮一次，脈搏就一次",
+        "脈搏由手腕的肌肉自己產生"
+      ],
+      "answer": 2,
+      "explanation": "心室收縮把血液推進動脈，動脈壁跟著擴張，就能摸到脈搏。所以正常時，脈搏次數和心跳次數相同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-067",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "血液由右心室出發，到肺部交換氣體後再回到心臟。這條路線的順序哪一個正確？",
+      "choices": [
+        "右心室→肺靜脈→肺→肺動脈→左心房",
+        "右心室→肺動脈→肺→肺靜脈→左心房",
+        "右心室→主動脈→肺→肺靜脈→右心房",
+        "右心室→肺動脈→肺→大靜脈→右心房"
+      ],
+      "answer": 1,
+      "explanation": "離開心臟的是動脈，所以先走肺動脈；回到心臟的是靜脈，所以走肺靜脈，最後進入左心房。這就是肺循環。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-068",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "澱粉、蛋白質和脂質的分子都太大，要先消化才能吸收。下列配對哪一個正確？",
+      "choices": [
+        "澱粉→胺基酸",
+        "脂質→葡萄糖",
+        "蛋白質→脂肪酸",
+        "蛋白質→胺基酸"
+      ],
+      "answer": 3,
+      "explanation": "蛋白質最後分解成胺基酸，澱粉分解成葡萄糖，脂質分解成脂肪酸和甘油，這些小分子才能被小腸吸收。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-1",
+        "Fc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-069",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "大熱天在外面跑步卻忘了喝水，尿液常會變成什麼樣子？",
+      "choices": [
+        "量多、顏色較深",
+        "量少、顏色較深",
+        "量多、顏色較淺",
+        "量少、完全無色"
+      ],
+      "answer": 1,
+      "explanation": "身體流失許多汗，腎臟就會多留住一些水，尿液變少也變濃。這是在提醒你該補充水分了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-4"
+      ]
+    },
+    {
+      "id": "science-g7-core-070",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "腎臟嚴重受損的人，常要定期到醫院洗腎。洗腎主要代替腎臟做什麼？",
+      "choices": [
+        "製造新的紅血球和白血球",
+        "把養分從小腸送進血液",
+        "把血液送到全身各部位",
+        "清除血液中的廢物和多餘水分"
+      ],
+      "answer": 3,
+      "explanation": "腎臟不能正常過濾時，尿素等廢物會累積在血液中，洗腎就是用機器幫忙過濾血液。把血送到全身是心臟的工作。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-4"
+      ]
+    },
+    {
+      "id": "science-g7-core-071",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "膽汁裡沒有消化酵素，為什麼還是能幫助消化？",
+      "choices": [
+        "把澱粉直接變成葡萄糖，容易吸收",
+        "把蛋白質切成小塊，再送進胃裡",
+        "把脂肪分散成小油滴，容易被分解",
+        "把水分從食物中吸走，讓食物變乾"
+      ],
+      "answer": 2,
+      "explanation": "膽汁讓大油滴散成小油滴，增加酵素接觸的面積，脂肪就分解得更快。這是乳化，還沒有真正分解脂肪。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-072",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "進食後血糖升高，健康的人體內哪一種激素會增加，讓血糖慢慢回到正常？",
+      "choices": [
+        "胰島素",
+        "升糖素",
+        "腎上腺素",
+        "生長激素"
+      ],
+      "answer": 0,
+      "explanation": "胰島素促使細胞利用葡萄糖，也讓肝臟把葡萄糖存成肝糖，血糖就會下降。升糖素的作用相反，會讓血糖上升。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-2",
+        "Dc-IV-4"
+      ]
+    },
+    {
+      "id": "science-g7-hard-020",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "圖中四條血管，哪兩條裡的血液含氧比較多？",
+      "choices": [
+        "甲和乙",
+        "乙和丙",
+        "甲和丁",
+        "丙和丁"
+      ],
+      "answer": 3,
+      "explanation": "血液在肺得到氧，經由丙（肺靜脈）回到左心，再由丁（主動脈）送往全身，所以丙和丁含氧多。不要以為動脈的血一定含氧多，乙就是例外。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><path d=\"M126 172H40V84H110\" fill=\"none\" stroke=\"#f7efdb\" stroke-width=\"10\"/><path d=\"M126 172H40V84H110\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"4\"/><polygon points=\"0,0 -12,-7 -12,7\" fill=\"#33251a\" transform=\"translate(118 84) rotate(0)\"/><path d=\"M118 116H76V22H118\" fill=\"none\" stroke=\"#f7efdb\" stroke-width=\"10\"/><path d=\"M118 116H76V22H118\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"4\"/><polygon points=\"0,0 -12,-7 -12,7\" fill=\"#33251a\" transform=\"translate(126 22) rotate(0)\"/><path d=\"M214 22H264V84H230\" fill=\"none\" stroke=\"#f7efdb\" stroke-width=\"10\"/><path d=\"M214 22H264V84H230\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"4\"/><polygon points=\"0,0 -12,-7 -12,7\" fill=\"#33251a\" transform=\"translate(222 84) rotate(180)\"/><path d=\"M222 116H300V172H222\" fill=\"none\" stroke=\"#f7efdb\" stroke-width=\"10\"/><path d=\"M222 116H300V172H222\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"4\"/><polygon points=\"0,0 -12,-7 -12,7\" fill=\"#33251a\" transform=\"translate(214 172) rotate(180)\"/><rect x=\"126\" y=\"8\" width=\"88\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"28\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">肺</text><rect x=\"118\" y=\"66\" width=\"104\" height=\"68\" fill=\"#f3d9cf\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"170\" y1=\"66\" x2=\"170\" y2=\"134\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"118\" y1=\"100\" x2=\"222\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"144\" y=\"89\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">右心房</text><text x=\"196\" y=\"89\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">左心房</text><text x=\"144\" y=\"123\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">右心室</text><text x=\"196\" y=\"123\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">左心室</text><rect x=\"126\" y=\"158\" width=\"88\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"178\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">全身</text><rect x=\"30\" y=\"121\" width=\"20\" height=\"20\" fill=\"#f7efdb\"/><text x=\"40\" y=\"136\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"66\" y=\"37\" width=\"20\" height=\"20\" fill=\"#f7efdb\"/><text x=\"76\" y=\"52\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"254\" y=\"41\" width=\"20\" height=\"20\" fill=\"#f7efdb\"/><text x=\"264\" y=\"56\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><rect x=\"290\" y=\"133\" width=\"20\" height=\"20\" fill=\"#f7efdb\"/><text x=\"300\" y=\"148\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g7-hard-021",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "三支試管都加入澱粉液，處理方式和一小時後加碘液的結果如下表。甲和丙比較，可以得到哪一個結論？",
+      "choices": [
+        "煮沸過的唾液不能分解澱粉",
+        "唾液在低溫時分解澱粉較快",
+        "澱粉在37°C時會自己消失",
+        "碘液會讓唾液失去作用"
+      ],
+      "answer": 0,
+      "explanation": "甲、丙的溫度相同，只差唾液有沒有煮沸。甲沒有變藍，表示澱粉被分解；丙仍變藍，表示煮沸破壞了唾液的酵素。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bc-IV-1",
+        "Db-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"33.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">試管</text><text x=\"125.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">加入</text><text x=\"221.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">溫度</text><text x=\"295.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">加碘液</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"33.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"125.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">唾液</text><text x=\"221.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">37°C</text><text x=\"295.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">黃褐色</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"33.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"125.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">唾液</text><text x=\"221.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0°C</text><text x=\"295.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">藍黑色</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"33.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"125.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">煮沸的唾液</text><text x=\"221.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">37°C</text><text x=\"295.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">藍黑色</text><line x1=\"62.5\" y1=\"4\" x2=\"62.5\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"187.8\" y1=\"4\" x2=\"187.8\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"255.2\" y1=\"4\" x2=\"255.2\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-hard-022",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "表中是同一個人做「接落下的尺」的結果，尺落下的距離越短，反應越快。關於這個結果，哪一個說法最合理？",
+      "choices": [
+        "邊聊天邊做時，反應比較快",
+        "只要看第三次，不必管平均",
+        "邊聊天邊做時，反應比較慢",
+        "聊天不會影響反應的快慢"
+      ],
+      "answer": 2,
+      "explanation": "專心時平均是18公分，聊天時平均是27公分，尺落得較遠，反應較慢。這也說明騎車時不能分心。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"34.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">情形</text><text x=\"110.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第一次</text><text x=\"200.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第二次</text><text x=\"291\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第三次</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"34.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">專心</text><text x=\"110.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20公分</text><text x=\"200.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">18公分</text><text x=\"291\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">16公分</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"34.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">聊天</text><text x=\"110.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">28公分</text><text x=\"200.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">27公分</text><text x=\"291\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">26公分</text><line x1=\"65.8\" y1=\"4\" x2=\"65.8\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"155.9\" y1=\"4\" x2=\"155.9\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"245.9\" y1=\"4\" x2=\"245.9\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-hard-023",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "甲、乙兩人空腹後喝下同樣多的葡萄糖水，每小時量一次血糖，結果如表。哪一個推論最合理？",
+      "choices": [
+        "甲調節血糖的能力可能比較差",
+        "乙調節血糖的能力可能比較差",
+        "乙的小腸不能吸收葡萄糖",
+        "兩人調節血糖的能力都相同"
+      ],
+      "answer": 1,
+      "explanation": "甲的血糖上升後，兩小時就回到接近原來；乙升得更高，三小時還沒降下來，可能是胰島素不足或作用不好。乙的血糖有上升，表示他有吸收葡萄糖。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-2",
+        "Dc-IV-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><text x=\"170\" y=\"19\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">每100毫升血液中的血糖</text><rect x=\"4\" y=\"26\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"44.5\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">時間</text><text x=\"147.7\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲（毫克）</text><text x=\"273.2\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙（毫克）</text><line x1=\"4\" y1=\"58\" x2=\"336\" y2=\"58\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.5\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">喝之前</text><text x=\"147.7\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">90</text><text x=\"273.2\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">125</text><line x1=\"4\" y1=\"90\" x2=\"336\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.5\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1小時</text><text x=\"147.7\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">140</text><text x=\"273.2\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">260</text><line x1=\"4\" y1=\"122\" x2=\"336\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.5\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2小時</text><text x=\"147.7\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100</text><text x=\"273.2\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">230</text><line x1=\"4\" y1=\"154\" x2=\"336\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.5\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">3小時</text><text x=\"147.7\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">88</text><text x=\"273.2\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">180</text><line x1=\"84.9\" y1=\"26\" x2=\"84.9\" y2=\"186\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"210.5\" y1=\"26\" x2=\"210.5\" y2=\"186\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"26\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-hard-024",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "早上起床，已經十小時沒有吃東西，小安的血糖卻仍然維持在正常範圍。最主要的原因是什麼？",
+      "choices": [
+        "肝臟分解肝糖，放出葡萄糖",
+        "胰島素大量增加，製造葡萄糖",
+        "肌肉行光合作用，製造葡萄糖",
+        "細胞整晚都沒有使用葡萄糖"
+      ],
+      "answer": 0,
+      "explanation": "血糖偏低時，升糖素促使肝臟把儲存的肝糖變成葡萄糖，放進血液。胰島素的作用是降低血糖，不會製造葡萄糖。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-4",
+        "Dc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-hard-025",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "把樹幹的樹皮（包含韌皮部）剝掉一圈，幾週後，傷口上方腫了起來。最合理的原因是什麼？",
+      "choices": [
+        "根部吸收的水分往上運時被擋住",
+        "傷口上方的樹枝長出了新的根",
+        "葉子製造的養分往下運時被擋住",
+        "傷口上方的樹幹吸收了雨水"
+      ],
+      "answer": 2,
+      "explanation": "韌皮部負責把養分往下運，被切斷後養分堆積在傷口上方。木質部還在，水分仍能往上送，所以葉子一開始不會枯。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-6"
+      ]
+    },
+    {
+      "id": "science-g7-hard-026",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "表中是水草在不同光照和二氧化碳濃度下，每分鐘冒出的氣泡數。在光照「強」而二氧化碳「少」時，想讓氣泡再增加，應該怎麼做？",
+      "choices": [
+        "再增強光照",
+        "增加二氧化碳",
+        "減少光照",
+        "把水草換成塑膠草"
+      ],
+      "answer": 1,
+      "explanation": "二氧化碳少時，光由中變強，氣泡都是20個，表示光已經足夠，不夠的是二氧化碳。補充最缺少的條件，速率才會提高。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bc-IV-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"35.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">光照</text><text x=\"134.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">二氧化碳少</text><text x=\"268.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">二氧化碳多</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">弱</text><text x=\"134.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10個</text><text x=\"268.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12個</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">中</text><text x=\"134.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20個</text><text x=\"268.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30個</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">強</text><text x=\"134.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20個</text><text x=\"268.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">45個</text><line x1=\"66.8\" y1=\"4\" x2=\"66.8\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"201.4\" y1=\"4\" x2=\"201.4\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-hard-027",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "BTB指示劑在二氧化碳少時是藍色，二氧化碳多時變黃色。三支試管原來都是綠色，一天後如下表。關於乙管，哪一個解釋最合理？",
+      "choices": [
+        "水草只進行光合作用，用掉二氧化碳",
+        "水草在黑暗中沒有任何生命活動",
+        "指示劑在黑暗中會自己變成黃色",
+        "水草只進行呼吸作用，放出二氧化碳"
+      ],
+      "answer": 3,
+      "explanation": "乙管沒有光，不能進行光合作用，只剩呼吸作用放出二氧化碳，所以變黃。丙管同樣在黑暗中卻不變色，證明不是黑暗讓指示劑變黃。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bc-IV-2",
+        "Bc-IV-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"38.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">試管</text><text x=\"135.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">內容</text><text x=\"231.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">光</text><text x=\"301.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">顏色</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"38.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"135.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">水草</text><text x=\"231.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">照光</text><text x=\"301.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">藍色</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"38.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"135.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">水草</text><text x=\"231.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">黑暗</text><text x=\"301.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">黃色</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"38.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"135.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">沒有水草</text><text x=\"231.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">黑暗</text><text x=\"301.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">綠色</text><line x1=\"73.7\" y1=\"4\" x2=\"73.7\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"196.6\" y1=\"4\" x2=\"196.6\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"266.3\" y1=\"4\" x2=\"266.3\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-hard-028",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "一片葉子有綠色和白色兩部分。照光一天後，褪去葉綠素再滴碘液，只有原來綠色的部分變藍黑。這個實驗最能支持什麼？",
+      "choices": [
+        "製造澱粉需要二氧化碳",
+        "製造澱粉需要很多水",
+        "製造澱粉需要葉綠素",
+        "製造澱粉需要黑暗"
+      ],
+      "answer": 2,
+      "explanation": "同一片葉子的光、水和二氧化碳都相同，差別只有葉綠素，所以能說明葉綠素是必要的。其他條件在這個實驗中沒有改變，不能下結論。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bc-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-hard-029",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "四根相同的枝條插在有刻度的水管中，記錄一小時吸進的水量，如下表。哪兩組比較，最能說明「風會加快蒸散作用」？",
+      "choices": [
+        "甲和乙",
+        "甲和丙",
+        "乙和丙",
+        "乙和丁"
+      ],
+      "answer": 0,
+      "explanation": "甲、乙的葉子數相同，只有風不同，乙吸水較多，說明風的影響。甲和丙、乙和丁都只差葉子，只能說明葉子的影響；乙和丙有兩項不同，分不出是誰造成的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-6",
+        "Bc-IV-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"39.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">枝條</text><text x=\"123.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">葉子</text><text x=\"194.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">風</text><text x=\"276.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">吸水量</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"123.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10片</text><text x=\"194.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">無</text><text x=\"276.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2.0毫升</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"123.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10片</text><text x=\"194.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><text x=\"276.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3.6毫升</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"123.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">全摘掉</text><text x=\"194.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">無</text><text x=\"276.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0.2毫升</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.4\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"123.8\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">全摘掉</text><text x=\"194.6\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><text x=\"276.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0.3毫升</text><line x1=\"74.9\" y1=\"4\" x2=\"74.9\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"172.7\" y1=\"4\" x2=\"172.7\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"216.6\" y1=\"4\" x2=\"216.6\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-hard-030",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "人的左心室壁比右心室壁厚很多。最合理的解釋是什麼？",
+      "choices": [
+        "左心室要把血液送到肺部",
+        "左心室裝的血液比較髒",
+        "左心室要製造較多的血球",
+        "左心室要把血液送到全身"
+      ],
+      "answer": 3,
+      "explanation": "左心室要把血液送往全身，需要很大的力量，所以肌肉比較厚。右心室只送到附近的肺部，不需要那麼大的力量。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-hard-031",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "太空人在幾乎感覺不到重量的太空船裡，仍然可以把食物吞進胃裡。最主要的原因是什麼？",
+      "choices": [
+        "胃會產生磁力，把食物吸過來",
+        "食物太輕，會自己飄進胃裡",
+        "食道的肌肉會蠕動，推送食物",
+        "唾液很多，會把食物沖進胃裡"
+      ],
+      "answer": 2,
+      "explanation": "食道的肌肉會一段接一段地收縮，把食物往胃推，不需要靠重力。所以人倒立時，也能把食物吞下去。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-hard-032",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "踩到尖銳的石頭，腳先縮起來，接著才覺得痛。最合理的解釋是什麼？",
+      "choices": [
+        "脊髓先下令縮腳，訊息後來才傳到大腦",
+        "大腦先覺得痛，再命令脊髓把腳縮起來",
+        "腳的肌肉自己收縮，完全不需要神經",
+        "痛覺在腳底產生，不會傳到大腦"
+      ],
+      "answer": 0,
+      "explanation": "縮腳是由脊髓控制的反射，路線比較短。痛的感覺要等訊息傳到大腦才會產生，所以晚了一點點。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-hard-033",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "圖是單側照光的芽鞘實驗，黑色部分是不透光的套子。哪兩組比較，最能說明「感受光的部位在頂端」？",
+      "choices": [
+        "甲和乙",
+        "甲和丁",
+        "丙和丁",
+        "乙和丙"
+      ],
+      "answer": 2,
+      "explanation": "丙、丁都有套子，只是位置不同：遮住頂端就不彎，遮住下部仍然會彎，表示感受光的是頂端。甲和乙只能說明頂端很重要，但不能確定是不是因為感光。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"172\" viewBox=\"0 0 340 172\" font-family=\"sans-serif\"><rect width=\"340\" height=\"172\" fill=\"#f7efdb\"/><line x1=\"6\" y1=\"141\" x2=\"268\" y2=\"141\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"36\" cy=\"134\" rx=\"14\" ry=\"7\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"36\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><ellipse cx=\"104\" cy=\"134\" rx=\"14\" ry=\"7\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"104\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><ellipse cx=\"172\" cy=\"134\" rx=\"14\" ry=\"7\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"172\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><ellipse cx=\"240\" cy=\"134\" rx=\"14\" ry=\"7\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"240\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><path d=\"M36 130V94Q36 64 62 54\" fill=\"none\" stroke=\"#4d7a3a\" stroke-width=\"10\"/><path d=\"M104 130V72\" fill=\"none\" stroke=\"#4d7a3a\" stroke-width=\"10\"/><line x1=\"97\" y1=\"72\" x2=\"111\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"2.5\"/><path d=\"M172 130V58\" fill=\"none\" stroke=\"#4d7a3a\" stroke-width=\"10\"/><rect x=\"163\" y=\"50\" width=\"18\" height=\"20\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M240 130V94Q240 64 266 54\" fill=\"none\" stroke=\"#4d7a3a\" stroke-width=\"10\"/><rect x=\"231\" y=\"100\" width=\"18\" height=\"26\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"172\" y=\"36\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">遮住頂端</text><text x=\"104\" y=\"54\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">切掉頂端</text><text x=\"240\" y=\"34\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">遮住下部</text><line x1=\"336\" y1=\"84\" x2=\"298\" y2=\"84\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"290,84 300.8,89.2 300.8,78.8\" fill=\"#b06a10\"/><line x1=\"336\" y1=\"106\" x2=\"298\" y2=\"106\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"290,106 300.8,111.2 300.8,100.8\" fill=\"#b06a10\"/><line x1=\"336\" y1=\"128\" x2=\"298\" y2=\"128\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"290,128 300.8,133.2 300.8,122.8\" fill=\"#b06a10\"/><text x=\"312\" y=\"68\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">光</text></svg>"
+    },
+    {
+      "id": "science-g7-hard-034",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "一棵老樹的樹幹中央已經空了，枝葉卻仍然很茂盛。最合理的解釋是什麼？",
+      "choices": [
+        "空洞可以儲存養分給枝葉使用",
+        "負責運輸的構造靠近樹幹外側",
+        "枝葉不需要根部送來的水分",
+        "樹幹中央本來就負責光合作用"
+      ],
+      "answer": 1,
+      "explanation": "樹幹中央多半是已經不再運水的老木材，新的木質部和韌皮部都在比較外側。只要外側完整，水和養分就能繼續運送。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-6"
+      ]
+    },
+    {
+      "id": "science-g7-hard-035",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "有人的大腦左側因為受傷而出血，之後右手和右腳不容易活動。這說明什麼？",
+      "choices": [
+        "左側大腦主要控制左側身體",
+        "右手和右腳的骨頭都斷了",
+        "小腦受傷才會影響手腳活動",
+        "左側大腦主要控制右側身體"
+      ],
+      "answer": 3,
+      "explanation": "大腦和身體之間的神經大多左右交叉，左側大腦主要控制右半身。如果突然出現臉歪、手腳無力、說話不清，要立刻打119。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-hard-036",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "小文的心跳每分鐘70次，心室每次收縮送出約70毫升的血液。他的心臟每分鐘大約送出多少血液？",
+      "choices": [
+        "約0.5公升",
+        "約5公升",
+        "約140毫升",
+        "約50公升"
+      ],
+      "answer": 1,
+      "explanation": "70 × 70 = 4900毫升，大約是5公升，和一個大人全身的血量差不多。把兩個數字相加得到140毫升，是弄錯了算法。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-hard-037",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "把切成小塊的蛋白分成兩份：甲加胃液，乙加唾液，都放在37°C。幾小時後，只有甲的蛋白變小。最合理的結論是什麼？",
+      "choices": [
+        "唾液在37°C時會被破壞",
+        "蛋白含有很多澱粉",
+        "胃液可以分解所有的養分",
+        "不同酵素作用的對象不同"
+      ],
+      "answer": 3,
+      "explanation": "唾液的酵素分解澱粉，不能分解蛋白質，所以乙沒有變化；胃液的酵素能分解蛋白質。一種酵素通常只對特定的物質有作用。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bc-IV-1",
+        "Db-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-hard-038",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "花店建議：剪花莖時要泡在水裡剪，插花才能撐比較久。這樣做最主要的理由是什麼？",
+      "choices": [
+        "避免養分從傷口流失，花朵會變色",
+        "避免空氣進入導管，擋住水往上運",
+        "讓花莖在水中長出根，吸收更多肥料",
+        "讓花瓣沾到水，進行更多光合作用"
+      ],
+      "answer": 1,
+      "explanation": "在空氣中剪斷，氣泡可能進入導管，水就不容易往上送。在水中剪可以讓導管保持充滿水。花瓣通常不進行多少光合作用。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-6"
+      ]
+    },
+    {
+      "id": "science-g7-hard-039",
+      "unitId": "science-IV-body",
+      "type": "choice",
+      "prompt": "小華說：「植物白天進行光合作用，晚上才進行呼吸作用。」哪一項證據最能說明他錯了？",
+      "choices": [
+        "白天根部的細胞也在消耗氧氣",
+        "晚上葉子不會製造澱粉",
+        "白天葉子會放出很多氧氣",
+        "晚上大部分的氣孔會關起來"
+      ],
+      "answer": 0,
+      "explanation": "根部白天也消耗氧氣，表示白天同樣在進行呼吸作用。白天葉子放出氧氣，只是因為光合作用產生的氧比呼吸用掉的多。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bc-IV-2",
+        "Bc-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-073",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "精子和卵結合成為一個細胞的過程，叫做什麼？",
+      "choices": [
+        "授粉",
+        "出芽",
+        "受精",
+        "分裂"
+      ],
+      "answer": 2,
+      "explanation": "精子和卵結合是受精，結合後的細胞稱為受精卵。授粉只是花粉落到雌蕊柱頭上，還不等於受精。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-074",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "人類的性別主要由性染色體決定。一般男性體細胞中的性染色體組合是哪一種？",
+      "choices": [
+        "XY",
+        "XX",
+        "YY",
+        "只有X"
+      ],
+      "answer": 0,
+      "explanation": "一般男性是XY，女性是XX。孩子從母親得到X，從父親得到X或Y，因此父親的精子決定孩子的性別。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-075",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "懷孕期間，胎兒主要在母體的哪一個器官中發育？",
+      "choices": [
+        "卵巢",
+        "子宮",
+        "胃",
+        "輸卵管"
+      ],
+      "answer": 1,
+      "explanation": "受精卵在子宮著床後，在那裡發育成胎兒。卵巢負責產生卵，輸卵管通常是精子和卵相遇的地方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-4"
+      ]
+    },
+    {
+      "id": "science-g7-core-076",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "純種高莖豌豆和純種矮莖豌豆交配，第一代全部都是高莖。由此可知，高莖是什麼性狀？",
+      "choices": [
+        "顯性",
+        "隱性",
+        "後天性狀",
+        "突變性狀"
+      ],
+      "answer": 0,
+      "explanation": "第一代同時有高莖和矮莖的遺傳因子，卻只表現高莖，所以高莖是顯性。矮莖沒有消失，只是沒有表現出來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-6"
+      ]
+    },
+    {
+      "id": "science-g7-core-077",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "香菇不會行光合作用，要從枯木吸收養分。它屬於下列哪一類生物？",
+      "choices": [
+        "植物",
+        "細菌",
+        "藻類",
+        "真菌"
+      ],
+      "answer": 3,
+      "explanation": "香菇、木耳和黴菌都是真菌，靠分解有機物得到養分。它們長在地上不會走動，但沒有葉綠體，不是植物。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-078",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "蝦、蜘蛛和蜈蚣都有外骨骼，附肢也分成一節一節。牠們屬於哪一類動物？",
+      "choices": [
+        "軟體動物",
+        "環節動物",
+        "節肢動物",
+        "棘皮動物"
+      ],
+      "answer": 2,
+      "explanation": "身體分節、有外骨骼和分節的附肢，是節肢動物的特徵，昆蟲也是。蚯蚓身體分節，但沒有外骨骼，是環節動物。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-079",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "科學家想知道很久以前的生物長什麼樣子，下列哪一項是最直接的證據？",
+      "choices": [
+        "地層中的化石",
+        "現代人畫的圖",
+        "現在的天氣圖",
+        "古老的故事書"
+      ],
+      "answer": 0,
+      "explanation": "化石是古代生物的遺體或活動痕跡，能直接看出牠們的構造和生活方式。圖畫和故事可能是後來的人想像的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gb-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-080",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "下列哪一項屬於生態系中的「非生物因子」？",
+      "choices": [
+        "水中的藻類",
+        "池底的細菌",
+        "岸邊的青草",
+        "池水的溫度"
+      ],
+      "answer": 3,
+      "explanation": "溫度、陽光、水和空氣沒有生命，卻會影響生物，是非生物因子。細菌雖然看不見，仍然是生物。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Lb-IV-1",
+        "Fc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-081",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "在食物鏈「草→兔子→狐狸」中，兔子扮演什麼角色？",
+      "choices": [
+        "次級消費者",
+        "生產者",
+        "初級消費者",
+        "分解者"
+      ],
+      "answer": 2,
+      "explanation": "直接吃生產者的是初級消費者，也就是兔子。狐狸吃兔子，是次級消費者；草能製造養分，是生產者。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bd-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-082",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "圖是一朵花的構造。授粉時，花粉要落在哪一個位置？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 0,
+      "explanation": "甲是雌蕊頂端的柱頭，能黏住花粉。乙是產生花粉的花藥，丙是子房，丁是花瓣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><path d=\"M150 186V150\" fill=\"none\" stroke=\"#4d7a3a\" stroke-width=\"7\"/><path d=\"M150 150Q60 150 52 40Q110 60 138 132Z\" fill=\"#f0cfc8\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M150 150Q240 150 248 40Q190 60 162 132Z\" fill=\"#f0cfc8\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"150\" cy=\"128\" rx=\"17\" ry=\"22\" fill=\"#cfd8a8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"120\" r=\"3.5\" fill=\"#fff3c4\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"150\" cy=\"129\" r=\"3.5\" fill=\"#fff3c4\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"150\" cy=\"138\" r=\"3.5\" fill=\"#fff3c4\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"150\" y1=\"106\" x2=\"150\" y2=\"56\" stroke=\"#6f8a4a\" stroke-width=\"5\"/><ellipse cx=\"150\" cy=\"52\" rx=\"13\" ry=\"6\" fill=\"#c9b24d\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M150 146Q122 130 122 74\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><ellipse cx=\"122\" cy=\"68\" rx=\"7\" ry=\"11\" fill=\"#e0a83c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><path d=\"M150 146Q178 130 178 74\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><ellipse cx=\"178\" cy=\"68\" rx=\"7\" ry=\"11\" fill=\"#e0a83c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><line x1=\"163\" y1=\"50\" x2=\"274\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"288\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"185\" y1=\"68\" x2=\"274\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"288\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"167\" y1=\"128\" x2=\"274\" y2=\"128\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"288\" y=\"134\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><line x1=\"70\" y1=\"82\" x2=\"34\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"20\" y=\"102\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g7-core-083",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "下列哪一項合起來，才能稱為一個「生態系」？",
+      "choices": [
+        "池塘裡所有的吳郭魚",
+        "池塘裡所有生物和環境",
+        "池塘裡所有的動物和植物",
+        "池塘裡的水、泥土和陽光"
+      ],
+      "answer": 1,
+      "explanation": "生態系包括所有生物，也包括水、陽光、土壤等環境。只有同種生物是族群，只有全部生物是群集。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Fc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-084",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "決定豌豆種子是圓形或皺形的遺傳因子，現在稱為什麼？",
+      "choices": [
+        "基因",
+        "激素",
+        "酵素",
+        "抗體"
+      ],
+      "answer": 0,
+      "explanation": "基因是染色體上DNA的片段，能決定生物的特徵。激素和酵素是調節身體或加快反應的物質，不是遺傳因子。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-6",
+        "Ga-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-085",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "蕨類沒有花，也不會結種子。它們主要靠什麼繁殖下一代？",
+      "choices": [
+        "花粉",
+        "果實",
+        "球果",
+        "孢子"
+      ],
+      "answer": 3,
+      "explanation": "蕨類葉子背面常有孢子囊，成熟後散出孢子。松樹等裸子植物才有球果和種子。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gc-IV-1",
+        "Ga-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-086",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "把牛奶做成優酪乳，主要利用哪一種微生物？",
+      "choices": [
+        "酵母菌",
+        "青黴菌",
+        "乳酸菌",
+        "大腸桿菌"
+      ],
+      "answer": 2,
+      "explanation": "乳酸菌會把乳糖變成乳酸，使牛奶變酸、變濃稠。酵母菌常用來做麵包，能產生二氧化碳使麵糰膨脹。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gc-IV-4"
+      ]
+    },
+    {
+      "id": "science-g7-core-087",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "生態系的層次由小到大，哪一個排列正確？",
+      "choices": [
+        "群集→族群→生態系→生物圈",
+        "族群→群集→生態系→生物圈",
+        "族群→生態系→群集→生物圈",
+        "生物圈→生態系→群集→族群"
+      ],
+      "answer": 1,
+      "explanation": "同種生物組成族群，不同族群組成群集，群集加上環境是生態系，地球上所有生態系合起來就是生物圈。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Fc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-088",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "單細胞的變形蟲由一個細胞直接分成兩個新個體。這屬於哪一種生殖方式？",
+      "choices": [
+        "無性生殖",
+        "有性生殖",
+        "體外受精",
+        "體內受精"
+      ],
+      "answer": 0,
+      "explanation": "分裂生殖不需要精子和卵結合，屬於無性生殖。新個體的遺傳物質和原來的變形蟲幾乎完全相同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-089",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "胎兒在母體內，主要透過哪一個構造和母親交換養分、氧氣和廢物？",
+      "choices": [
+        "羊水",
+        "卵巢",
+        "膀胱",
+        "胎盤"
+      ],
+      "answer": 3,
+      "explanation": "胎盤讓母親和胎兒的血液靠近並交換物質，兩邊的血液通常不會直接混在一起。羊水主要是保護胎兒，減少碰撞。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-4"
+      ]
+    },
+    {
+      "id": "science-g7-core-090",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "生物分類的七個階層中，哪一個階層裡的生物彼此最相似？",
+      "choices": [
+        "界",
+        "種",
+        "科",
+        "目"
+      ],
+      "answer": 1,
+      "explanation": "階層越小，包含的生物種類越少，彼此越相似。種是最小的階層，界則是最大的階層。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-091",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "下列哪一種做法，對維持生物多樣性最有幫助？",
+      "choices": [
+        "保留不同種類的棲息地",
+        "只保護最可愛的動物",
+        "把野生動物都養在家裡",
+        "把草地都改種同一種樹"
+      ],
+      "answer": 0,
+      "explanation": "不同的棲息地能讓許多種生物生存，才能維持多樣性。只保護一兩種動物，沒有顧到牠們需要的食物和環境。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Lb-IV-3",
+        "Gc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-092",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "表是高莖Tt和矮莖tt交配的棋盤方格，直行和橫列是雙親配子的基因。後代高莖和矮莖的比例大約是多少？",
+      "choices": [
+        "3：1",
+        "1：3",
+        "全部都是高莖",
+        "1：1"
+      ],
+      "answer": 3,
+      "explanation": "四格中，兩格是Tt、兩格是tt，所以高莖和矮莖各占一半。Tt和Tt交配時，才會出現3：1。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"73.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">配子</text><text x=\"191.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">t</text><text x=\"287.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">t</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"73.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">T</text><text x=\"191.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">Tt</text><text x=\"287.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">Tt</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"73.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">t</text><text x=\"191.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">tt</text><text x=\"287.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">tt</text><line x1=\"142.9\" y1=\"4\" x2=\"142.9\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"239.4\" y1=\"4\" x2=\"239.4\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-core-093",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "表是ABO血型和基因型的關係，A、B、O是三種基因，O是隱性。父親是AB型、母親是O型，他們的孩子可能是哪些血型？",
+      "choices": [
+        "AB型或O型",
+        "只有AB型",
+        "A型或B型",
+        "A、B、AB、O型都有可能"
+      ],
+      "answer": 2,
+      "explanation": "父親給A或B，母親只能給O，孩子是AO（A型）或BO（B型），和父母的血型都不同。課本常把A、B寫在I的右上角，把O寫成i，意思一樣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"53.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">血型</text><text x=\"219.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">可能的基因型</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A型</text><text x=\"219.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">AA、AO</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B型</text><text x=\"219.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">BB、BO</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">AB型</text><text x=\"219.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">AB</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53.6\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">O型</text><text x=\"219.6\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">OO</text><line x1=\"103.2\" y1=\"4\" x2=\"103.2\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-core-094",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "一個受精卵分裂後分成兩個，各自發育成一個胎兒。這對雙胞胎有什麼特點？",
+      "choices": [
+        "性別一定不同，基因完全不同",
+        "性別相同，基因幾乎完全相同",
+        "像一般兄弟姊妹，只有部分基因相同",
+        "一個只像爸爸，一個只像媽媽"
+      ],
+      "answer": 1,
+      "explanation": "來自同一個受精卵的是同卵雙胞胎，遺傳物質幾乎一樣，所以性別也相同。來自兩個受精卵的異卵雙胞胎，才像一般的兄弟姊妹。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-1",
+        "Ga-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-095",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "水稻的體細胞有24條染色體。它的花粉中的精細胞，以及受精卵，各有幾條染色體？",
+      "choices": [
+        "24條、48條",
+        "12條、12條",
+        "24條、24條",
+        "12條、24條"
+      ],
+      "answer": 3,
+      "explanation": "生殖細胞的染色體是體細胞的一半，24 ÷ 2 = 12條。精細胞和卵結合後，12 + 12 = 24條，恢復成原來的數目。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-IV-4",
+        "Ga-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-096",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "一對夫妻已經有三個女兒。如果再生一個孩子，是男孩的機率大約是多少？",
+      "choices": [
+        "四分之三",
+        "四分之一",
+        "二分之一",
+        "一定是男孩"
+      ],
+      "answer": 2,
+      "explanation": "每次懷孕，得到X精子或Y精子的機會大約各一半，和前面生過幾個女兒沒有關係。前面的結果不會影響下一次。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-097",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "表是三種植物的分類。哪兩種植物的親緣關係最接近？",
+      "choices": [
+        "甲和乙",
+        "甲和丙",
+        "乙和丙",
+        "三種都一樣近"
+      ],
+      "answer": 0,
+      "explanation": "甲和乙同目又同科，甲和丙只有同綱。共同的階層越小，親緣關係越近，所以是甲和乙。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gc-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"30.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">植物</text><text x=\"123.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">綱</text><text x=\"226.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">目</text><text x=\"299.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">科</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"30.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"123.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">雙子葉植物綱</text><text x=\"226.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">薔薇目</text><text x=\"299.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">薔薇科</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"30.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"123.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">雙子葉植物綱</text><text x=\"226.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">薔薇目</text><text x=\"299.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">薔薇科</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"30.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"123.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">雙子葉植物綱</text><text x=\"226.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">豆目</text><text x=\"299.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">豆科</text><line x1=\"56.8\" y1=\"4\" x2=\"56.8\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"190.1\" y1=\"4\" x2=\"190.1\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"263.1\" y1=\"4\" x2=\"263.1\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-core-098",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "臺灣獼猴的學名是Macaca cyclopis，日本獼猴是Macaca fuscata。由學名可以知道什麼？",
+      "choices": [
+        "兩者同種，但是不同屬",
+        "兩者同屬，也是同一種",
+        "兩者同屬，但是不同種",
+        "兩者的科不同，屬也不同"
+      ],
+      "answer": 2,
+      "explanation": "學名的第一個字是屬名，都是Macaca，表示同屬；第二個字是種小名，不一樣，表示不同種。同屬的生物一定也同科。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-099",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "用圖中的檢索圖，替蚯蚓、麻雀、鯉魚和蝦子分類。蚯蚓應該放在哪一個位置？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 3,
+      "explanation": "蚯蚓沒有脊椎骨，走右邊；牠也沒有外骨骼，再走「否」，到丁。麻雀在甲，鯉魚在乙，蝦子在丙。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gc-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"184\" viewBox=\"0 0 340 184\" font-family=\"sans-serif\"><rect width=\"340\" height=\"184\" fill=\"#f7efdb\"/><line x1=\"170\" y1=\"32\" x2=\"86\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"119\" y=\"42\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"128\" y=\"58\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">是</text><line x1=\"170\" y1=\"32\" x2=\"254\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"203\" y=\"42\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"212\" y=\"58\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">否</text><line x1=\"86\" y1=\"100\" x2=\"44\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"65\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">是</text><line x1=\"86\" y1=\"100\" x2=\"128\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"98\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"107\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">否</text><line x1=\"254\" y1=\"100\" x2=\"212\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"224\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"233\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">是</text><line x1=\"254\" y1=\"100\" x2=\"296\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"266\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"275\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">否</text><rect x=\"123\" y=\"4\" width=\"94\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有脊椎骨嗎</text><rect x=\"39\" y=\"72\" width=\"94\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"86\" y=\"92\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">體溫恆定嗎</text><rect x=\"207\" y=\"72\" width=\"94\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"254\" y=\"92\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有外骨骼嗎</text><text x=\"44\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"128\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"212\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"296\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g7-core-100",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "馬和驢可以生下騾，但是騾通常沒有生殖能力。關於馬和驢，哪一個說法最合理？",
+      "choices": [
+        "牠們是同一種生物",
+        "牠們是不同種的生物",
+        "牠們沒有任何共同的祖先",
+        "牠們的染色體完全相同"
+      ],
+      "answer": 1,
+      "explanation": "同種的生物在自然情況下能生下有生殖能力的後代。騾通常不能生育，所以馬和驢是不同種，只是親緣關係很近。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-101",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "高麗菜、花椰菜和青花菜，都是人類從同一種野生植物培育出來的。人類主要用什麼方法得到它們？",
+      "choices": [
+        "讓植物努力長成想要的樣子",
+        "把三種不同的蔬菜黏在一起",
+        "一代一代挑選想要的特徵來種",
+        "改變土壤的顏色，讓葉子變形"
+      ],
+      "answer": 2,
+      "explanation": "人類每一代都留下符合需求的植株來繁殖，差異就越來越明顯，這叫人擇。植物不會因為「想要」而改變特徵。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gb-IV-1",
+        "Gc-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-102",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "一個小島上原有100隻山羊。一年內出生30隻、死亡20隻，又有5隻遷入、15隻遷出。年底有幾隻？",
+      "choices": [
+        "110隻",
+        "130隻",
+        "90隻",
+        "100隻"
+      ],
+      "answer": 3,
+      "explanation": "100 + 30 − 20 + 5 − 15 = 100隻。只算出生和死亡會得到110隻，忘了遷入和遷出也會改變族群的大小。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Fc-IV-1",
+        "La-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-103",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "圖是培養瓶中草履蟲數量的變化，食物每天補充一樣多。第8天以後數量不再增加，主要原因是什麼？",
+      "choices": [
+        "草履蟲都不再進行生殖",
+        "草履蟲都長成了別的生物",
+        "食物和空間只夠養這麼多",
+        "瓶子裡沒有任何競爭"
+      ],
+      "answer": 2,
+      "explanation": "食物和空間有限，數量到達環境能負荷的上限後，出生和死亡差不多，就不再增加。這時仍然有新的草履蟲出生。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Fc-IV-1",
+        "Lb-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">草履蟲（隻）</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"121.2\" x2=\"330\" y2=\"121.2\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"126.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"44\" y1=\"98.4\" x2=\"330\" y2=\"98.4\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"103.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">80</text><line x1=\"44\" y1=\"75.6\" x2=\"330\" y2=\"75.6\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"80.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">120</text><line x1=\"44\" y1=\"52.8\" x2=\"330\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"57.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">160</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">200</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,141.2 102.7,132.6 145.3,98.4 188,58.5 230.7,41.4 273.3,41.4 316,41.4\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"141.2\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"102.7\" cy=\"132.6\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"145.3\" cy=\"98.4\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"188\" cy=\"58.5\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"230.7\" cy=\"41.4\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"273.3\" cy=\"41.4\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"41.4\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"102.7\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"145.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">4</text><text x=\"188\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"230.7\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">8</text><text x=\"273.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">10</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">12</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">天數</text></svg>"
+    },
+    {
+      "id": "science-g7-core-104",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "煤是古代植物留下的。燃燒煤的時候，煤裡面的碳主要變成什麼，回到大氣中？",
+      "choices": [
+        "二氧化碳",
+        "氧氣",
+        "氮氣",
+        "水蒸氣"
+      ],
+      "answer": 0,
+      "explanation": "植物把二氧化碳中的碳留在體內，形成煤以後，燃燒又變成二氧化碳。短時間燒掉大量的煤，大氣中的二氧化碳就會增加。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bd-IV-2",
+        "Lb-IV-2"
+      ]
+    },
+    {
+      "id": "science-g7-core-105",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "圖是一個生態系的能量塔（單位：千焦）。如果每一層大約只有十分之一傳到上一層，「？」大約是多少？",
+      "choices": [
+        "5",
+        "1",
+        "0.1",
+        "11"
+      ],
+      "answer": 1,
+      "explanation": "每往上一層就剩十分之一：1000、100、10，再往上是1。其餘的能量大多在呼吸作用中變成熱散失了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bd-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><rect x=\"195\" y=\"8\" width=\"34\" height=\"36\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"212\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">？</text><text x=\"4\" y=\"32\" font-size=\"15\" text-anchor=\"start\" fill=\"#33251a\">三級消費者</text><rect x=\"167\" y=\"48\" width=\"90\" height=\"36\" fill=\"#ecd9a6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"212\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">10</text><text x=\"4\" y=\"72\" font-size=\"15\" text-anchor=\"start\" fill=\"#33251a\">次級消費者</text><rect x=\"137\" y=\"88\" width=\"150\" height=\"36\" fill=\"#cfd8a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"212\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">100</text><text x=\"4\" y=\"112\" font-size=\"15\" text-anchor=\"start\" fill=\"#33251a\">初級消費者</text><rect x=\"105\" y=\"128\" width=\"214\" height=\"36\" fill=\"#a8c08a\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"212\" y=\"152\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1000</text><text x=\"4\" y=\"152\" font-size=\"15\" text-anchor=\"start\" fill=\"#33251a\">生產者</text></svg>"
+    },
+    {
+      "id": "science-g7-core-106",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "火山熔岩冷卻後，原本什麼都沒有的地面，慢慢出現不同的生物。下列順序哪一個最合理？",
+      "choices": [
+        "地衣和苔蘚→草→灌木→森林",
+        "森林→灌木→草→地衣和苔蘚",
+        "灌木→地衣和苔蘚→森林→草",
+        "草→森林→地衣和苔蘚→灌木"
+      ],
+      "answer": 0,
+      "explanation": "地衣和苔蘚能長在裸露的岩石上，幫助形成薄薄的土壤，之後草、灌木和大樹才有土可以生長。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "La-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-107",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "科學家把人類胰島素的基因放進細菌，讓細菌大量製造胰島素，供糖尿病患者使用。這屬於哪一種技術？",
+      "choices": [
+        "人工授粉",
+        "組織染色",
+        "基因轉殖",
+        "生物防治"
+      ],
+      "answer": 2,
+      "explanation": "把一種生物的基因放到另一種生物的細胞裡，讓它表現出來，就是基因轉殖。生物防治是利用天敵來控制害蟲。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-5"
+      ]
+    },
+    {
+      "id": "science-g7-core-108",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "青蛙把卵和精子排到水中，在體外受精，一次會產下很多卵。這樣有什麼好處？",
+      "choices": [
+        "就算許多卵被吃掉，仍有一些能長大",
+        "每一顆卵都能得到父母的照顧",
+        "卵的數目越多，每顆卵的養分越多",
+        "精子和卵在水中不會遇到任何危險"
+      ],
+      "answer": 0,
+      "explanation": "體外受精的卵和幼體缺少保護，大多活不到長大，所以要產下很多卵。鳥類和哺乳類產的卵少，但保護得比較好。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-109",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "在適合的環境中，某種細菌每20分鐘分裂一次。由1個細菌開始，2小時後大約有幾個？",
+      "choices": [
+        "12個",
+        "6個",
+        "32個",
+        "64個"
+      ],
+      "answer": 3,
+      "explanation": "2小時是120分鐘，120 ÷ 20 = 6次分裂：1→2→4→8→16→32→64。每次都變成兩倍，不是每次多2個。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-1",
+        "Gc-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-core-110",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "果農發現一棵特別甜的芒果樹，用嫁接而不是用種子來繁殖。最主要的原因是什麼？",
+      "choices": [
+        "新樹會有更多不同的新特徵",
+        "新樹能保留和原來一樣的特徵",
+        "種子裡沒有任何遺傳物質",
+        "嫁接的樹不需要水和陽光"
+      ],
+      "answer": 1,
+      "explanation": "嫁接是無性生殖，新枝條的基因和原來的樹相同，所以果實也一樣甜。種子經過有性生殖，特徵可能和原來的樹不同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-111",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "表是三個地方的氣候。哪一個最可能是熱帶雨林？",
+      "choices": [
+        "甲",
+        "丙",
+        "甲和丙",
+        "乙"
+      ],
+      "answer": 3,
+      "explanation": "熱帶雨林又熱又溼，全年下很多雨，所以是乙。甲又熱又乾，像沙漠；丙非常寒冷，像凍原。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Fc-IV-1",
+        "Lb-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"39.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">地點</text><text x=\"137.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">年平均溫</text><text x=\"268\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">年雨量</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"137.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">24°C</text><text x=\"268\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">80毫米</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"137.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">26°C</text><text x=\"268\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2800毫米</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"137.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">−10°C</text><text x=\"268\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">200毫米</text><line x1=\"75\" y1=\"4\" x2=\"75\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"200.1\" y1=\"4\" x2=\"200.1\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-core-112",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "鴨嘴獸會產卵，為什麼科學家還是把牠歸為哺乳類？",
+      "choices": [
+        "牠有嘴，會游到水中找食物",
+        "牠有毛，也會用乳汁育幼",
+        "牠的體溫會跟著氣溫改變",
+        "牠的腳有蹼，能在水中游泳"
+      ],
+      "answer": 1,
+      "explanation": "哺乳類最重要的特徵是有毛和分泌乳汁。大部分哺乳類是胎生，但不是全部，不能只看會不會產卵。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-core-113",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "藍綠菌能進行光合作用，過去曾被當成植物。現在把它和細菌歸在同一界，最主要的理由是什麼？",
+      "choices": [
+        "它的身體是綠色的",
+        "它生活在水裡",
+        "它沒有真正的細胞核",
+        "它會放出氧氣"
+      ],
+      "answer": 2,
+      "explanation": "藍綠菌是原核生物，沒有真正的細胞核，和細菌一樣。會行光合作用不一定是植物，分類時細胞的構造更重要。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-hard-040",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "ABO血型由A、B、O三種基因決定，其中O是隱性。父親是A型、母親是B型，生下一個O型的孩子。父母的基因型應該是哪一組？",
+      "choices": [
+        "父AA，母BO",
+        "父AO，母BO",
+        "父AO，母BB",
+        "父AA，母BB"
+      ],
+      "answer": 1,
+      "explanation": "O型孩子的基因型是OO，兩個O各來自父親和母親，所以父母都必須帶有O。如果有一方是AA或BB，就不可能生下O型的孩子。課本常把O基因寫成i。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-hard-041",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "一種植物可以用種子繁殖，也可以用地下莖繁殖。環境突然改變、出現新的疾病時，哪一種後代較可能有一些活下來？",
+      "choices": [
+        "種子繁殖的，後代之間差異較大",
+        "種子繁殖的，後代都和親代相同",
+        "地下莖繁殖的，後代之間差異較大",
+        "地下莖繁殖的，後代都不會生病"
+      ],
+      "answer": 0,
+      "explanation": "種子來自有性生殖，後代的基因組合不同，可能有些剛好能抵抗疾病。地下莖長出的後代基因相同，一種疾病就可能全部受害。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-1",
+        "Ga-IV-4"
+      ]
+    },
+    {
+      "id": "science-g7-hard-042",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "假設人的某種特徵由一對基因控制，有這種特徵是顯性（A），沒有是隱性（a）。圖中甲和乙都有，女兒丁卻沒有。甲和乙的基因型是什麼？",
+      "choices": [
+        "兩人都是AA",
+        "甲是AA，乙是Aa",
+        "甲是Aa，乙是aa",
+        "兩人都是Aa"
+      ],
+      "answer": 3,
+      "explanation": "丁是aa，兩個a分別來自甲和乙，所以兩人都有a；他們又表現顯性，因此都是Aa。如果有一人是AA，孩子就都會有這種特徵。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-3",
+        "Ga-IV-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"176\" viewBox=\"0 0 340 176\" font-family=\"sans-serif\"><rect width=\"340\" height=\"176\" fill=\"#f7efdb\"/><line x1=\"105\" y1=\"36\" x2=\"165\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"135\" y1=\"36\" x2=\"135\" y2=\"80\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"65\" y1=\"80\" x2=\"205\" y2=\"80\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"65\" y1=\"80\" x2=\"65\" y2=\"104\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"135\" y1=\"80\" x2=\"135\" y2=\"104\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"205\" y1=\"80\" x2=\"205\" y2=\"104\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"75\" y=\"21\" width=\"30\" height=\"30\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2.5\"/><circle cx=\"180\" cy=\"36\" r=\"16\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2.5\"/><rect x=\"50\" y=\"103\" width=\"30\" height=\"30\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2.5\"/><circle cx=\"135\" cy=\"118\" r=\"16\" fill=\"#5a4a3c\" stroke=\"#33251a\" stroke-width=\"2.5\"/><rect x=\"190\" y=\"103\" width=\"30\" height=\"30\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2.5\"/><text x=\"62\" y=\"42\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"210\" y=\"42\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"65\" y=\"158\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"135\" y=\"158\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"205\" y=\"158\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">戊</text><rect x=\"246\" y=\"24\" width=\"18\" height=\"18\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"270\" y=\"39\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">男性</text><circle cx=\"255\" cy=\"64\" r=\"9\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"270\" y=\"69\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">女性</text><rect x=\"246\" y=\"86\" width=\"18\" height=\"18\" fill=\"#5a4a3c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"270\" y=\"101\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">沒有特徵</text></svg>"
+    },
+    {
+      "id": "science-g7-hard-043",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "有些細菌天生比較能抵抗某種抗生素。病人常常不照醫生指示，亂吃這種抗生素。長久下來，最可能發生什麼事？",
+      "choices": [
+        "細菌努力學習，全都學會抵抗藥物",
+        "能抵抗的細菌存活較多，比例增加",
+        "病人的身體習慣後，不再需要藥物",
+        "所有細菌都會死光，再也不出現"
+      ],
+      "answer": 1,
+      "explanation": "藥物殺死沒有抵抗力的細菌，留下能抵抗的繼續繁殖，這是天擇。細菌不是學會抵抗，而是原來就有差異，再被環境篩選。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gc-IV-3",
+        "Ga-IV-4"
+      ]
+    },
+    {
+      "id": "science-g7-hard-044",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "某森林的樹幹原來是淺色，後來被煤煙燻黑。研究者調查同一種蛾的數量，如下表。最合理的解釋是什麼？",
+      "choices": [
+        "煤煙直接把白蛾的翅膀染成黑色",
+        "白蛾為了躲避鳥，努力讓自己變黑",
+        "黑蛾吃了煤煙，生出更多的後代",
+        "樹幹變黑後，黑蛾較不易被鳥發現"
+      ],
+      "answer": 3,
+      "explanation": "黑蛾停在黑樹幹上不容易被吃掉，留下的後代較多，比例就上升。個別的蛾不會因為需要而改變顏色，煤煙染黑也不能遺傳。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gb-IV-1",
+        "La-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"56.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">時間</text><text x=\"145\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">樹幹</text><text x=\"219.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">白蛾</text><text x=\"297.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">黑蛾</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"56.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">燻黑前</text><text x=\"145\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">淺色</text><text x=\"219.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">95隻</text><text x=\"297.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5隻</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"56.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">20年後</text><text x=\"145\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">黑色</text><text x=\"219.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">48隻</text><text x=\"297.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">52隻</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"56.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">50年後</text><text x=\"145\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">黑色</text><text x=\"219.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10隻</text><text x=\"297.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">90隻</text><line x1=\"109\" y1=\"4\" x2=\"109\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"181\" y1=\"4\" x2=\"181\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"258.5\" y1=\"4\" x2=\"258.5\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-hard-045",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "在池塘捉了40隻魚，做上記號再放回去。幾天後捉到50隻，其中10隻有記號。池塘裡大約有多少隻魚？",
+      "choices": [
+        "80隻",
+        "90隻",
+        "200隻",
+        "500隻"
+      ],
+      "answer": 2,
+      "explanation": "第二次捉到的魚中，有記號的占10 ÷ 50 = 五分之一。40隻也大約占全部的五分之一，所以40 × 5 = 200隻。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Fc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-hard-046",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "肥料隨雨水流進湖裡，不久湖水變綠，後來魚大量死亡。下列過程的順序，哪一個最合理？甲：分解者大量用掉氧氣。乙：藻類大量繁殖。丙：藻類死亡，沉到湖底。丁：魚缺氧死亡。",
+      "choices": [
+        "乙→丙→甲→丁",
+        "甲→乙→丙→丁",
+        "乙→丁→甲→丙",
+        "丙→乙→丁→甲"
+      ],
+      "answer": 0,
+      "explanation": "肥料使藻類大量生長，藻類死後被分解，分解者用掉水中的氧氣，魚就缺氧死亡。害死魚的主要不是肥料本身，而是缺氧。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Lb-IV-2",
+        "Bd-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-hard-047",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "圖的食物網中，如果每傳一層，能量大約只剩十分之一。鷹經由哪一條路徑，能得到草所製造能量的比例最高？",
+      "choices": [
+        "草→蚱蜢→青蛙→蛇→鷹",
+        "草→蚱蜢→青蛙→鷹",
+        "草→兔→鷹",
+        "兩條路徑得到的一樣多"
+      ],
+      "answer": 2,
+      "explanation": "傳的層數越少，散失的能量越少。草到兔再到鷹只傳兩次，另一條路要傳四次。圖中青蛙和鷹之間沒有箭頭，所以第三條路不存在。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bd-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><line x1=\"59.5\" y1=\"160\" x2=\"122.5\" y2=\"160\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"130.5,160 119.7,154.8 119.7,165.2\" fill=\"#33251a\"/><line x1=\"40\" y1=\"143\" x2=\"40\" y2=\"115\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"40,107 34.8,117.8 45.2,117.8\" fill=\"#33251a\"/><line x1=\"66.6\" y1=\"75.2\" x2=\"96.4\" y2=\"58.7\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"103.4,54.8 91.4,55.5 96.5,64.6\" fill=\"#33251a\"/><line x1=\"156.8\" y1=\"50.1\" x2=\"193.2\" y2=\"63.9\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"200.7,66.7 192.4,58 188.7,67.8\" fill=\"#33251a\"/><line x1=\"239\" y1=\"87.3\" x2=\"274.5\" y2=\"112.1\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"281,116.7 275.2,106.3 269.2,114.8\" fill=\"#33251a\"/><line x1=\"169.4\" y1=\"156.1\" x2=\"272.7\" y2=\"135.5\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"280.6,133.9 268.9,130.9 271,141.1\" fill=\"#33251a\"/><rect x=\"24.5\" y=\"147\" width=\"31\" height=\"26\" rx=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"40\" y=\"165\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">草</text><rect x=\"134.5\" y=\"147\" width=\"31\" height=\"26\" rx=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"150\" y=\"165\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">兔</text><rect x=\"17\" y=\"77\" width=\"46\" height=\"26\" rx=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"40\" y=\"95\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">蚱蜢</text><rect x=\"107\" y=\"27\" width=\"46\" height=\"26\" rx=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"130\" y=\"45\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">青蛙</text><rect x=\"204.5\" y=\"61\" width=\"31\" height=\"26\" rx=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"220\" y=\"79\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">蛇</text><rect x=\"284.5\" y=\"117\" width=\"31\" height=\"26\" rx=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"300\" y=\"135\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">鷹</text></svg>"
+    },
+    {
+      "id": "science-g7-hard-048",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "一個人長期晒太陽，手臂上有些皮膚細胞發生了突變。他之後生的孩子，會不會遺傳到這個突變？",
+      "choices": [
+        "不會，突變的基因很快就會自己變回來",
+        "不會，生殖細胞的基因沒有因此改變",
+        "會，父母身上的改變都會傳給孩子",
+        "會，但是只會傳給同樣性別的孩子"
+      ],
+      "answer": 1,
+      "explanation": "孩子的基因來自精子和卵，皮膚細胞的突變不會跑到生殖細胞裡。只有生殖細胞發生的突變，才可能傳給下一代。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-4"
+      ]
+    },
+    {
+      "id": "science-g7-hard-049",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "兩株高莖豌豆交配，後代中出現了矮莖。由此可以推論什麼？",
+      "choices": [
+        "兩株親代都是純種的高莖",
+        "矮莖其實才是顯性的性狀",
+        "後代的矮莖是土壤太乾造成的",
+        "兩株親代都帶有矮莖的基因"
+      ],
+      "answer": 3,
+      "explanation": "矮莖是隱性，必須從兩邊各得到一個矮莖基因才會出現，所以兩株高莖親代都是Tt。純種高莖交配，後代不會有矮莖。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-6"
+      ]
+    },
+    {
+      "id": "science-g7-hard-050",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "想知道一株高莖豌豆是TT還是Tt，把它和矮莖tt交配，得到高莖52株、矮莖48株。這株高莖的基因型是什麼？",
+      "choices": [
+        "Tt，因為後代高矮約各一半",
+        "TT，因為後代高莖比較多",
+        "TT，因為後代還是有高莖",
+        "Tt，因為後代高矮約3：1"
+      ],
+      "answer": 0,
+      "explanation": "如果是TT，和tt交配的後代會全部是高莖。結果出現將近一半的矮莖，表示它有一個t，所以是Tt。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-6"
+      ]
+    },
+    {
+      "id": "science-g7-hard-051",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "表是豌豆花色的四種交配結果。只看其中一組，就能判斷「紫色是顯性、白色是隱性」的是哪一組？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "丙的親代都是紫花，卻生出白花，表示白色隱藏在親代中，是隱性。乙只看到一半一半，沒辦法分辨哪一個是顯性；甲和丁的顏色都沒有改變。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"32.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">組別</text><text x=\"97.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">親代</text><text x=\"183.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">後代紫花</text><text x=\"285.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">後代白花</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"32.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"97.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">紫×紫</text><text x=\"183.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100株</text><text x=\"285.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0株</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"32.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"97.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">紫×白</text><text x=\"183.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">51株</text><text x=\"285.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">49株</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"32.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"97.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">紫×紫</text><text x=\"183.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">76株</text><text x=\"285.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">24株</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"32.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"97.2\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">白×白</text><text x=\"183.5\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0株</text><text x=\"285.2\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100株</text><line x1=\"61.7\" y1=\"4\" x2=\"61.7\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"132.6\" y1=\"4\" x2=\"132.6\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"234.3\" y1=\"4\" x2=\"234.3\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-hard-052",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "一個豆莢裡有7顆飽滿的豆子和2顆很小、沒有發育的痕跡。關於這朵花，哪一個推論最合理？",
+      "choices": [
+        "至少有7個胚珠完成了受精",
+        "剛好只有7個胚珠，全都受精",
+        "子房變成了7顆豆子",
+        "花粉粒只有2顆落在柱頭上"
+      ],
+      "answer": 0,
+      "explanation": "每顆種子由一個受精的胚珠發育而成，所以至少有7個完成受精。那2個小痕跡可能是沒有受精或沒有發育的胚珠。子房發育成的是豆莢。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-IV-7",
+        "Ga-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-hard-053",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "表是三種動物一次產下的卵或幼兒數，以及平均能長大的數目。哪一個說法最符合表中的資料？",
+      "choices": [
+        "產下的數目越多，長大的比例越高",
+        "受照顧越多，長大的比例越高",
+        "長大的數目，和產卵數成正比",
+        "海龜長大的比例，比猴子還要高"
+      ],
+      "answer": 1,
+      "explanation": "魚是2 ÷ 100000，海龜是1 ÷ 1000，猴子是0.6 ÷ 1，比例越來越高。產下的數目多，通常是因為大部分都活不到長大。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ga-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"38.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">動物</text><text x=\"116.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">產下數目</text><text x=\"204.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">長大數目</text><text x=\"292.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">親代照顧</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"38.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">某種魚</text><text x=\"116.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100000</text><text x=\"204.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"292.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">沒有</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"38.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">海龜</text><text x=\"116.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1000</text><text x=\"204.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1</text><text x=\"292.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">挖洞埋卵</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"38.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">猴子</text><text x=\"116.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1</text><text x=\"204.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0.6</text><text x=\"292.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">長期照顧</text><line x1=\"72.8\" y1=\"4\" x2=\"72.8\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"160.5\" y1=\"4\" x2=\"160.5\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"248.3\" y1=\"4\" x2=\"248.3\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g7-hard-054",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "小華說：「長頸鹿的祖先一直努力伸長脖子吃樹葉，脖子就變長，再傳給後代。」依照天擇的想法，應該怎樣修正？",
+      "choices": [
+        "原來都一樣短，每天伸展後才全部變長",
+        "原來都一樣長，短脖子的是後來生病造成",
+        "原來就有長有短，但是長短不會影響存活",
+        "原來就有長有短，長的較易存活並留下後代"
+      ],
+      "answer": 3,
+      "explanation": "天擇的重點是族群中本來就有差異，環境留下適合的個體。後天練習造成的改變不在生殖細胞的基因裡，不會傳給後代。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gb-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-hard-055",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "一條新公路把森林切成兩塊，山羌很少能穿過公路。過了很多年，兩邊的山羌最可能遇到什麼問題？",
+      "choices": [
+        "族群變小，基因的變化變少",
+        "族群變大，基因的變化變多",
+        "馬上變成兩種完全不同的動物",
+        "食物變多，不再需要棲息地"
+      ],
+      "answer": 0,
+      "explanation": "族群被分成小塊後，只能和少數個體交配，遺傳的差異變少，遇到疾病或環境改變時更危險。設置動物通道可以幫助交流。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Lb-IV-2",
+        "Lb-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-hard-056",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "科學家比較不同年代的地層：古老的馬化石腳上有好幾個趾，年代較近的馬化石趾越來越少，現代的馬只剩一個大趾。這最能支持哪一個說法？",
+      "choices": [
+        "現代的馬比古代的馬還要早出現",
+        "生物的特徵會隨時間慢慢改變",
+        "古代的馬受傷後，趾就不見了",
+        "每一種生物從出現後就不再改變"
+      ],
+      "answer": 1,
+      "explanation": "不同年代的化石顯示逐漸變化的過程，是演化的證據。如果生物都不改變，古今的化石應該都一樣；受傷則不會傳給後代。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gb-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-hard-057",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "深海的熱泉旁沒有陽光，卻有許多蝦、貝和管蟲。科學家發現，那裡的細菌能利用熱泉中的物質製造養分。這些細菌在生態系中是什麼角色？",
+      "choices": [
+        "初級消費者",
+        "次級消費者",
+        "生產者",
+        "分解者"
+      ],
+      "answer": 2,
+      "explanation": "能自行製造養分的就是生產者，不一定要靠陽光。多數生產者行光合作用，這些細菌利用的是化學物質中的能量。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bd-IV-1",
+        "Bd-IV-3"
+      ]
+    },
+    {
+      "id": "science-g7-hard-058",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "小島上的狼被全部移走後，鹿先大量增加，幾年後卻有許多鹿餓死。最合理的解釋是什麼？",
+      "choices": [
+        "鹿沒有狼追，跑得慢而生病",
+        "狼不見了，植物停止光合作用",
+        "鹿開始吃鹿，所以數量變少",
+        "鹿太多，把植物吃得來不及再長"
+      ],
+      "answer": 3,
+      "explanation": "沒有天敵，鹿的數量超過環境能供應的食物，植物被吃光後鹿就餓死。可見捕食者也能幫助生態系維持平衡。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "La-IV-1",
+        "Fc-IV-1"
+      ]
+    },
+    {
+      "id": "science-g7-hard-059",
+      "unitId": "science-IV-heredity",
+      "type": "choice",
+      "prompt": "甲、乙兩人在討論分類。甲說：「鯨魚像魚，應該和魚分在一起。」乙說：「鯨魚和蝙蝠比較接近。」哪一個評論最正確？",
+      "choices": [
+        "乙對，鯨和蝙蝠都用乳汁餵幼兒",
+        "乙對，鯨和蝙蝠都能發出聲音",
+        "甲對，鯨和魚都是用鰓呼吸",
+        "甲對，外形相似就是同一類"
+      ],
+      "answer": 0,
+      "explanation": "鯨用肺呼吸，會分泌乳汁，和蝙蝠都是哺乳類。外形像魚是因為都適應水中的生活，不代表親緣關係很近。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Gc-IV-1"
+      ]
+    }
+  ]
+}

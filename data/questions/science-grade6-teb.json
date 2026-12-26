@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "science-g6-teb-001",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-machine",
       "type": "choice",
       "prompt": "剪刀是應用哪一種簡單機械原理的工具？",
       "choices": [
@@ -22,7 +22,7 @@
     },
     {
       "id": "science-g6-teb-002",
-      "unitId": "science-6-mixed",
+      "unitId": "science-III-solution",
       "type": "choice",
       "prompt": "把藍色石蕊試紙浸入酸性溶液中，試紙會變成什麼顏色？",
       "choices": [
@@ -40,14 +40,14 @@
     },
     {
       "id": "science-g6-teb-003",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-life",
       "type": "choice",
       "prompt": "在食物鏈中，位於最開端、能自己製造養分的生物通常是什麼？",
       "choices": [
-        "獅子等肉食動物",
-        "牛羊等草食動物",
-        "能行光合作用的綠色植物",
-        "黴菌等真菌"
+        "獅子等肉食的大型動物",
+        "牛羊等吃草的草食動物",
+        "草和樹等綠色植物",
+        "香菇和黴菌等真菌"
       ],
       "answer": 2,
       "explanation": "綠色植物能行光合作用自己製造養分，稱為生產者，是食物鏈的開端。草食動物吃植物、肉食動物再吃其他動物，牠們都是消費者；黴菌和細菌則是分解者，負責分解動植物的遺骸。",
@@ -58,17 +58,17 @@
     },
     {
       "id": "science-g6-teb-004",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-magnet",
       "type": "choice",
       "prompt": "電磁鐵和一般磁鐵最大的不同是什麼？",
       "choices": [
-        "電磁鐵完全不能吸鐵",
-        "電磁鐵的磁力永遠比較弱",
-        "電磁鐵沒有南北極",
-        "電磁鐵通電時才有磁性，斷電後磁性就消失"
+        "電磁鐵只能吸塑膠，不能吸鐵",
+        "電磁鐵的磁力一定比較弱",
+        "電磁鐵只有北極，沒有南極",
+        "電磁鐵斷電後磁性就消失"
       ],
       "answer": 3,
-      "explanation": "電磁鐵是在鐵芯外纏繞漆包線圈製成的，通電時產生磁性，斷電後磁性立刻消失，可以自由控制。一般磁鐵（永久磁鐵）則隨時都有磁性，這個差別使電磁鐵被廣泛應用在電鈴、回收場吊車等設備上。",
+      "explanation": "電磁鐵是在鐵芯外纏繞漆包線圈製成的，通電時產生磁性，也有南極和北極，斷電後磁性立刻消失，可以自由控制。一般磁鐵（永久磁鐵）則隨時都有磁性，這個差別使電磁鐵被廣泛應用在電鈴、回收場吊車等設備上。",
       "difficulty": 1,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -76,7 +76,7 @@
     },
     {
       "id": "science-g6-teb-005",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-machine",
       "type": "choice",
       "prompt": "學校旗杆頂端裝有一個小輪子，拉繩子就能把國旗升上去，這個輪子是哪種簡單機械？",
       "choices": [
@@ -94,7 +94,7 @@
     },
     {
       "id": "science-g6-teb-006",
-      "unitId": "science-6-mixed",
+      "unitId": "science-III-solution",
       "type": "choice",
       "prompt": "下列哪一種液體屬於酸性？",
       "choices": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "science-g6-teb-007",
-      "unitId": "science-6-mixed",
+      "unitId": "science-III-ground",
       "type": "choice",
       "prompt": "化石最常出現在哪一類岩石中？",
       "choices": [
@@ -130,17 +130,17 @@
     },
     {
       "id": "science-g6-teb-008",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-machine",
       "type": "choice",
       "prompt": "用鐵撬棒撬起大石頭時，怎麼做可以更省力？",
       "choices": [
         "手握在靠近支點的地方施力",
-        "把撬棒換成越短越好",
-        "不使用支點直接用手搬",
+        "換一根比較短的撬棒再施力",
+        "把支點移到離石頭更遠的地方",
         "手握在離支點較遠的地方施力"
       ],
       "answer": 3,
-      "explanation": "槓桿原理告訴我們，施力點離支點越遠，施力臂越長，就越省力。所以撬石頭時手要握在撬棒尾端、離支點遠的位置，用較小的力就能撬動很重的石頭。",
+      "explanation": "槓桿原理告訴我們，施力點離支點越遠，施力臂越長，就越省力。所以撬石頭時手要握在撬棒尾端；換短的撬棒，或讓支點離石頭更遠，都會更費力。",
       "difficulty": 2,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -148,7 +148,7 @@
     },
     {
       "id": "science-g6-teb-009",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-magnet",
       "type": "choice",
       "prompt": "想讓自製電磁鐵吸起更多迴紋針，下列哪一種做法有效？",
       "choices": [
@@ -166,7 +166,7 @@
     },
     {
       "id": "science-g6-teb-010",
-      "unitId": "science-6-mixed",
+      "unitId": "science-III-solution",
       "type": "choice",
       "prompt": "把紫色高麗菜汁滴入小蘇打水中，菜汁的顏色會有什麼變化？",
       "choices": [
@@ -184,7 +184,7 @@
     },
     {
       "id": "science-g6-teb-011",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-life",
       "type": "choice",
       "prompt": "在「草→蚱蜢→青蛙→蛇」這條食物鏈中，如果蛇的數量突然大量減少，短期內青蛙的數量最可能怎麼變化？",
       "choices": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "science-g6-teb-012",
-      "unitId": "science-6-mixed",
+      "unitId": "science-III-ground",
       "type": "choice",
       "prompt": "觀察一處未受擾動的水平地層，哪一層通常是最早堆積形成的？",
       "choices": [
@@ -220,7 +220,7 @@
     },
     {
       "id": "science-g6-teb-013",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-machine",
       "type": "choice",
       "prompt": "使用動滑輪吊起重物，最主要的好處是什麼？",
       "choices": [
@@ -238,7 +238,7 @@
     },
     {
       "id": "science-g6-teb-014",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-life",
       "type": "choice",
       "prompt": "在生態系中，下列哪一組生物屬於「分解者」？",
       "choices": [
@@ -256,14 +256,14 @@
     },
     {
       "id": "science-g6-teb-015",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-magnet",
       "type": "choice",
       "prompt": "把電磁鐵電路中的電池正負極反接，讓電流方向相反，電磁鐵會發生什麼變化？",
       "choices": [
-        "磁力完全消失",
-        "磁力變成兩倍強",
-        "完全沒有任何改變",
-        "南極和北極互相對調"
+        "磁性會完全消失",
+        "磁力會變成兩倍",
+        "磁極和原來一樣",
+        "南極和北極對調"
       ],
       "answer": 3,
       "explanation": "電磁鐵的磁極方向是由電流方向決定的，電流方向相反時，原本的N極會變成S極、S極變成N極。這個特性是永久磁鐵做不到的，馬達就是利用電磁鐵磁極可以改變的原理不斷轉動的。",
@@ -274,14 +274,14 @@
     },
     {
       "id": "science-g6-teb-016",
-      "unitId": "science-6-mixed",
+      "unitId": "science-III-solution",
       "type": "choice",
       "prompt": "胃酸過多的人服用含鹼性成分的胃藥（制酸劑）來減緩不適，這是利用什麼原理？",
       "choices": [
         "酸鹼中和",
-        "溶解",
-        "過濾",
-        "結晶"
+        "加熱溶解",
+        "過濾雜質",
+        "冷卻結晶"
       ],
       "answer": 0,
       "explanation": "酸性和鹼性物質混合後會互相中和，使酸性和鹼性減弱，所以含鹼性成分的胃藥能中和過多的胃酸，減輕不舒服的感覺。農夫在太酸的土壤裡撒石灰來改良土質，也是酸鹼中和的應用。",
@@ -292,14 +292,14 @@
     },
     {
       "id": "science-g6-teb-017",
-      "unitId": "science-6-mixed",
+      "unitId": "science-III-ground",
       "type": "choice",
       "prompt": "科學家在玉山附近的高山岩層中發現海洋生物的化石，最合理的解釋是什麼？",
       "choices": [
-        "化石是古代的人搬上山的",
-        "以前海水曾經淹過玉山山頂",
-        "這些岩層原本在海底堆積，後來受板塊擠壓抬升成高山",
-        "海洋生物以前會爬山"
+        "古代的人把貝殼搬到山上吃，留下了化石",
+        "以前海水很高，曾經淹過整座玉山的山頂",
+        "岩層原本在海底堆積，後來被抬升成高山",
+        "海洋生物為了躲避天敵，慢慢搬到山上住"
       ],
       "answer": 2,
       "explanation": "臺灣位於板塊交界處，這些含海洋生物化石的岩層原本是海底的沉積物，經過板塊擠壓抬升，才隆起成為今天的高山。這證明地表會不斷變動，臺灣的中央山脈直到現在都還在緩慢抬升中。",
@@ -310,7 +310,7 @@
     },
     {
       "id": "science-g6-teb-018",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-machine",
       "type": "choice",
       "prompt": "體重較輕的小美想和體重較重的爸爸玩蹺蹺板並保持平衡，小美應該怎麼坐？",
       "choices": [
@@ -328,14 +328,14 @@
     },
     {
       "id": "science-g6-teb-019",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-life",
       "type": "choice",
       "prompt": "外來種福壽螺被引進臺灣後大量繁殖，啃食秧苗，牠對生態環境最主要的影響是什麼？",
       "choices": [
-        "一定會增加生物多樣性",
-        "對環境完全沒有影響",
-        "會幫助本土物種繁殖",
-        "可能排擠或危害本土物種，破壞生態平衡"
+        "吃掉秧苗後，田裡的生物種類一定會變多",
+        "只在田裡活動，對環境完全沒有影響",
+        "會幫助本土的螺類，使牠們大量繁殖",
+        "可能排擠本土物種，破壞生態平衡"
       ],
       "answer": 3,
       "explanation": "外來種在新環境往往缺少天敵，容易大量繁殖，和本土物種搶食物和棲地，甚至直接危害農作物和本土的動植物。福壽螺、小花蔓澤蘭都是臺灣著名的入侵例子，所以不可以隨意放生或棄養動植物。",
@@ -346,14 +346,14 @@
     },
     {
       "id": "science-g6-teb-020",
-      "unitId": "science-6-mixed",
+      "unitId": "science-III-ground",
       "type": "choice",
       "prompt": "澎湖著名的玄武岩柱狀節理景觀，這種岩石是怎麼形成的？",
       "choices": [
-        "泥沙長期堆積壓密而成",
-        "岩漿噴出地表後冷卻凝固而成",
-        "生物遺骸堆積而成",
-        "冰川侵蝕切割而成"
+        "泥沙一層層堆積，再壓緊變硬",
+        "岩漿噴出地表後，冷卻凝固",
+        "珊瑚和貝殼的遺骸堆積黏合",
+        "岩石在地底受高溫高壓而改變"
       ],
       "answer": 1,
       "explanation": "玄武岩是火成岩的一種，是岩漿噴出地表後快速冷卻凝固形成的，冷卻收縮時裂成整齊的柱狀節理。澎湖群島主要就是由玄武岩構成，和沉積岩由泥沙堆積形成的過程完全不同。",
@@ -364,7 +364,7 @@
     },
     {
       "id": "science-g6-teb-021",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-machine",
       "type": "choice",
       "prompt": "如圖，用一根棍子撬動石頭，支點到石頭（抗力點）的距離是20公分，支點到手施力處（施力點）的距離是60公分。關於這個槓桿，下列敘述何者正確？",
       "choices": [
@@ -383,7 +383,7 @@
     },
     {
       "id": "science-g6-teb-022",
-      "unitId": "science-6-mixed",
+      "unitId": "science-III-solution",
       "type": "choice",
       "prompt": "小明測量甲、乙、丙、丁四杯溶液的 pH 值，結果如長條圖所示。哪一杯溶液的酸性最強？",
       "choices": [
@@ -402,14 +402,14 @@
     },
     {
       "id": "science-g6-teb-023",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-life",
       "type": "choice",
       "prompt": "如圖是某草原的食物網（箭頭表示被吃的方向）。如果圖中的『蛇』全部消失，下列推論何者最合理？",
       "choices": [
         "鷹會立刻全部餓死，因為牠再也沒有任何食物",
-        "青蛙可能因天敵減少而增加，鷹則可以改捕食兔子",
+        "青蛙可能增加，鷹則可以改捕食兔子",
         "草會因為沒有蛇而完全枯死消失",
-        "整個食物網完全不受影響，數量都不變"
+        "整個食物網不受影響，數量都不變"
       ],
       "answer": 1,
       "explanation": "由圖可知蛇會捕食青蛙，因此蛇消失後青蛙被捕食的壓力減小，數量可能增加；而鷹除了吃蛇，還能捕食兔子，不會立刻餓死。食物網中生物彼此相連，一種生物的變動會透過不同路徑影響其他生物。",
@@ -421,14 +421,14 @@
     },
     {
       "id": "science-g6-teb-024",
-      "unitId": "science-6-mixed",
+      "unitId": "science-III-ground",
       "type": "choice",
       "prompt": "如圖是一條河流從上游到下游的側面示意圖，上游坡度陡、下游坡度平緩。河水搬運的泥沙中，最細小的顆粒最可能大量沉積在哪一段？",
       "choices": [
-        "A 上游，因為那裡水流最湍急",
-        "B 中游",
-        "C 下游出海口，因為水流變得緩慢",
-        "上、中、下游沉積的一樣多"
+        "A 上游，因為那裡的水流最湍急",
+        "B 中游，因為那裡的石頭最多",
+        "C 下游出海口，因為水流變慢",
+        "三段一樣多，因為是同一條河"
       ],
       "answer": 2,
       "explanation": "上游坡度陡、水流急，搬運力強，細小的泥沙大多被沖走，留下較大的石塊；到了下游出海口，水流變慢、搬運力減弱，細小的泥沙才會大量沉積，有些河口還因此形成三角洲。",
@@ -440,7 +440,7 @@
     },
     {
       "id": "science-g6-teb-025",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-machine",
       "type": "choice",
       "prompt": "汽車的方向盤、水龍頭的開關和門把，都是把力量施加在外側的大輪上，用來轉動中心的細軸。它們主要應用了哪一種簡單機械？",
       "choices": [
@@ -458,7 +458,7 @@
     },
     {
       "id": "science-g6-teb-026",
-      "unitId": "science-6-mixed",
+      "unitId": "science-III-solution",
       "type": "choice",
       "prompt": "下列四種常見的液體中，哪一種是『中性』，既不會使藍色石蕊試紙變紅，也不會使紅色石蕊試紙變藍？",
       "choices": [
@@ -476,7 +476,7 @@
     },
     {
       "id": "science-g6-teb-027",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-life",
       "type": "choice",
       "prompt": "綠色植物要行光合作用、自己製造養分，除了水和二氧化碳之外，還必須有下列哪一項條件？",
       "choices": [
@@ -494,7 +494,7 @@
     },
     {
       "id": "science-g6-teb-028",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-magnet",
       "type": "choice",
       "prompt": "下列哪一種裝置，主要是利用『電磁鐵通電時才有磁性、斷電後磁性就消失』的特性來運作？",
       "choices": [
@@ -512,7 +512,7 @@
     },
     {
       "id": "science-g6-teb-029",
-      "unitId": "science-6-mixed",
+      "unitId": "science-III-ground",
       "type": "choice",
       "prompt": "石灰岩埋在地底深處，經過長時間的高溫和高壓作用後，變成了質地緻密的大理岩。大理岩屬於下列哪一類岩石？",
       "choices": [
@@ -530,14 +530,14 @@
     },
     {
       "id": "science-g6-teb-030",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-machine",
       "type": "choice",
       "prompt": "上山的公路常常不直接筆直往上，而是設計成彎彎曲曲的『之』字形盤旋而上，這樣做最主要的科學道理是什麼？",
       "choices": [
-        "用較長的距離換取較平緩的坡度，讓車輛上坡更省力",
-        "為了讓路面的總長度變短，節省鋪路的柏油",
-        "為了讓車子可以開得更快",
-        "彎路可以完全不需要引擎出力就能上山"
+        "用較長的距離換取平緩的坡度，比較省力",
+        "讓路面的總長度變短，可以節省柏油",
+        "讓車子在轉彎的時候，可以開得更快",
+        "彎路可以讓車子不用出力就能上山"
       ],
       "answer": 0,
       "explanation": "盤旋的公路應用了斜面原理，把陡坡拉長成緩坡，坡度越平緩，車輛上坡就越省力。代價是要多走一段距離，也就是省力但費距離。",
@@ -548,7 +548,7 @@
     },
     {
       "id": "science-g6-teb-031",
-      "unitId": "science-6-mixed",
+      "unitId": "science-6-life",
       "type": "choice",
       "prompt": "有些農夫不噴灑農藥，而是在稻田裡養鴨子，讓鴨子吃掉危害稻作的福壽螺和害蟲。這種利用天敵來控制有害生物的方法稱為什麼？",
       "choices": [
