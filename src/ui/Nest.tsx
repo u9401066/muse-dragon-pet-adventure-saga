@@ -14,7 +14,7 @@ import { portraitOf } from './art.ts';
 import { LOOK } from './art-list.ts';
 import { ACTOR_ART, dragonActor } from './battle-art.ts';
 import { heartOf, itemById } from './content.ts';
-import { Lines } from './DragonFigure.tsx';
+import { adventureIdle, Lines } from './DragonFigure.tsx';
 import { Purse, Stone } from './Hearts.tsx';
 import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
 import { bornText } from './Lineage.tsx';
@@ -93,7 +93,7 @@ export function Nest({ head, first, save, friends, act, onPractice, onEvolve, on
 export function Evolve({ from, to, look, heart, crest, onDone }: { from: DragonStage; to: DragonStage; look: string; heart: Breath; /** 認名以後的紋路 */ crest: Crest; onDone: () => void }) {
   return (
     <section className="evolve">
-      <div className="shift"><NestDragon stage={from} className="old" fallback={dragonImage(from, 'excited')} alt="" /><NestDragon stage={to} look={look} className="new" fallback={dragonImage(to, 'neutral', look)} alt={STAGE_NAME[to]} /><Lines stage={to} crest={crest} /></div>
+      <div className="shift"><NestDragon stage={from} className="old" fallback={dragonImage(from, 'excited')} alt="" /><NestDragon stage={to} look={look} className="new" fallback={crest === 'none' ? dragonImage(to, 'neutral', look) : adventureIdle(to, look)} alt={STAGE_NAME[to]} /><Lines stage={to} crest={crest} /></div>
       <h2>{STAGE_NAME[to]}</h2>
       <p>{heartOf(heart).swallow}</p>
       {crest === 'full' && <p>牠脖子上的紋路一直往後長，連到了尾巴。</p>}

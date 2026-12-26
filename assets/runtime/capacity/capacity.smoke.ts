@@ -85,3 +85,29 @@ test('信使馬進出七井只留當地三張圖，不沿用另一匹馬的材�
     expect([...keys].filter(k => k.startsWith('art-')).sort()).toEqual(names.map(n => 'art-' + n));
   }
 });
+
+test('認名後只載當前大小的三姿，跨書或回到認名前不留下紋路', async () => {
+  const { keys, store, load, images } = setup();
+  const lines = () => [...keys].filter(key => key.startsWith('crest-')).sort();
+  await images.prepare(intro, store, load, true);
+  expect(lines()).toEqual([]);
+  for (const stage of ['hatchling', 'juvenile', 'young', 'adult', 'ancient'] as const) {
+    const crest = stage === 'ancient' ? 'full' : 'part';
+    await images.prepare({ ...intro, stage, crest, look: 'flame' }, store, load, true);
+    expect(lines()).toEqual(['breath', 'hurt', 'idle'].map(pose => `crest-${stage}-${pose}`));
+    await images.prepare({ ...intro, stage, crest: 'none' }, store, load, true);
+    expect(lines()).toEqual([]);
+  }
+  await images.prepare({ ...intro, stage: 'egg', crest: 'part' }, store, load, true);
+  expect(lines()).toEqual([]);
+  await images.prepare({ ...intro, stage: 'ancient', crest: 'part' }, store, load, true);
+  expect(lines()).toEqual([]);
+});
+
+test('十五個姿勢的認名紋路共用一包，沒有同名檔案', async () => {
+  const { addArtGroups } = await import('./groups.ts');
+  const files: string[] = [];
+  addArtGroups((name, file) => { if (name === 'dragon-crest') files.push(file); });
+  expect(files).toHaveLength(15);
+  expect(new Set(files.map(f => f.split('/').at(-1))).size).toBe(15);
+});

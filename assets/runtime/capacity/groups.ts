@@ -2,9 +2,14 @@
 import { resolve } from 'node:path';
 import { FORM, LIFE, LOOK, WORN } from '../../../src/ui/art-list.ts';
 import { ACTOR_ART } from '../../../src/ui/battle-art.ts';
+import { crestTextures } from '../../dragon/crest/index.ts';
 import { stageTextures } from '../../dragon/battle.ts';
 
 export function addArtGroups(put: (name: string, file: string) => void) {
+  // 認名後才下載。待機與戰鬥都從圖包讀取，避免試玩頁多出十五份檔案。
+  for (const stage of ['hatchling', 'juvenile', 'young', 'adult', 'ancient'] as const) {
+    for (const [, file] of crestTextures(stage, stage === 'ancient' ? 'full' : 'part')) put('dragon-crest', resolve(file));
+  }
   for (const file of Object.values(FORM)) put('lineage', resolve(file));
   // 開場已用到的船和鯨也歸這裡，避免為兩張圖下載整條長路。
   for (const file of Object.values(LIFE)) put('world-life', resolve(file));

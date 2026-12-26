@@ -1,8 +1,8 @@
 /* 認名以後的紋路：只有很細的淡金線，不蓋住鱗片的顏色。線一直是靜止的，只有剛浮出來那一次會慢慢亮（docs/dragon-lineage.md 第 9 節） */
 .dragon-now { position: relative; display: block; aspect-ratio: 1200 / 1024; }
 .dragon-now img, .mate .dragon-now img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.crest { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #ffe08a; stroke-width: 11; stroke-linecap: round; filter: drop-shadow(0 0 1.5px #c8801a); opacity: .95; pointer-events: none; }
-.mate .dragon-now { width: 104px; flex: none; } .mate .crest { stroke-width: 15; } .shift .crest { stroke-width: 8; }
+.crest { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: .95; pointer-events: none; }
+.mate .dragon-now { width: 104px; flex: none; }
 .dragon-now.big { width: min(100%, 260px); margin: 4px auto 8px; }
 .dragon-now.big .crest { animation: crest 2.4s ease-out; }
 /* 長大的那一刻，和新的樣子一起亮出來 */
