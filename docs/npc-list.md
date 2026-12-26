@@ -4461,6 +4461,20 @@
 - 外觀：`a serious little boy of five, round face, missing front tooth, bowl-cut light brown hair, oversized grey hand-me-down sweater, boots tied with one huge knot`
 ### 提燈的人 `oscar-lantern`
 就是奧斯卡，夜裡提著燈在河邊撈東西的樣子。圖用奧斯卡那一張，脖子上多掛一盞小燈，右手一根帶鉤子的長竿。
+### 織毛線的太太 `young-wife`
+〈星塔〉。和先生住在橋邊，肚子裡的孩子春天要出生。媽媽十五年前在橋上受傷，所以她怕人多的地方。二十四歲，女，1.60 公尺。
+- 臉與髮：細長的眼睛，淺褐色長髮編成一條鬆鬆的辮子
+- 衣著：灰綠羊毛裙，外面披一件大披肩，遮著肚子
+- 隨身物：一團黃毛線和棒針；一頂拳頭大的黃色小帽子
+- 地圖：不上地圖，只在小說頁出場
+- 外觀：`a quiet young village wife of twenty-four, narrow gentle eyes, loose light brown braid, grey-green wool dress, large shawl over a rounded belly, holding a tiny yellow knitted hat with a pompom`
+### 磨刀的布洛 `brom`
+〈星塔〉。一個人住在村尾的老人，不愛說話，聽見敲門聲也照樣磨刀。七十四歲，男，1.70 公尺。
+- 臉與髮：長臉，鬍子剪得很短，眼皮垂下來
+- 衣著：黑色舊皮圍裙，手指上都是細細的疤
+- 隨身物：一塊揹在背上的磨刀石
+- 地圖：不上地圖，只在小說頁出場
+- 外觀：`a silent knife grinder of seventy-four, long face, short stubble beard, heavy eyelids, old black leather apron, small scars on his fingers, carrying a round grindstone on his back`
 ### 提水的小學徒 `water-apprentice`
 〈書塔〉。最小的學徒，怕黑。九歲，女，1.30 公尺。
 - 臉與髮：大眼睛，齊耳短髮

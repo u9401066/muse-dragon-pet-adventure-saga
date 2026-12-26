@@ -1,0 +1,591 @@
+{
+  "questId": "m6-two-fewer",
+  "title": "山上只少了兩盞燈",
+  "curriculum": [
+    "數 D-6-2",
+    "自 INc-III-4",
+    "國 Bb-III-3"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 6,
+  "status": "published",
+  "zone": "star-tower",
+  "giver": "洛克",
+  "note": "白跑一夜以後，星塔門口的木箱裝滿了信，一共二十三封。洛克不敢念。",
+  "needs": [
+    "done:m6-first-fire"
+  ],
+  "cast": {
+    "apprentice": "洛克",
+    "elaine": "伊蓮",
+    "copyist": "席恩",
+    "ruben": "魯本",
+    "candle-man": "賣蠟燭的老先生",
+    "tovi": "托維",
+    "oscar": "奧斯卡",
+    "little-tub": "小桶",
+    "man": "戴皮帽的人",
+    "yorn": "約恩"
+  },
+  "beats": [
+    {
+      "object": "letter-box",
+      "at": "a01",
+      "until": "b01",
+      "objective": "塔門口的木箱滿到蓋不起來。幫洛克把信搬上去"
+    },
+    {
+      "object": "wind-bells",
+      "at": "b01",
+      "until": "t01",
+      "objective": "半個月以後，鈴又不響了。去看看"
+    },
+    {
+      "object": "watch-window",
+      "at": "t01",
+      "until": "t02",
+      "objective": "天黑了。上觀星室去，陪伊蓮在窗邊數燈"
+    },
+    {
+      "object": "hill-camp",
+      "at": "t02",
+      "objective": "颳了一整夜，天亮了。去山上看大家"
+    }
+  ],
+  "changes": [
+    {
+      "object": "watch-window",
+      "talk": [
+        "窗框最邊邊的木頭上，寫著兩個很小的數目：37、35。墨還很新。",
+        "窗縫還是開著兩根手指寬。窗臺上多了一塊打火石。"
+      ]
+    },
+    {
+      "object": "letter-box",
+      "talk": [
+        "木箱裡放著一張洛克寫的紙條：「信請放這裡。罵人的也可以。老師每一封都會讀。」",
+        "箱子旁邊多了一個小籃子，寫著：「找不到貓的，請先來登記。」是中桶的字。"
+      ]
+    },
+    {
+      "object": "yorn",
+      "talk": [
+        "桌子搬上二樓，結果屋頂飛了，雨全下在桌子上。你說說看，我明年要搬到哪裡去？",
+        "她遞釘子給我，每一根都是尖的那邊朝我。我教了她兩次，她後來就會了。"
+      ]
+    },
+    {
+      "object": "oscar",
+      "talk": [
+        "三腳那天是坐在籃子裡上山的。小桶在鈴停的那天早上，第一件事就是蓋籃子。"
+      ]
+    },
+    {
+      "object": "market-girl",
+      "talk": [
+        "伊蓮大人來跟我借栗子，說要讓大家抓抓看。她問我十顆裡面烤焦五顆，要怎麼烤。"
+      ]
+    },
+    {
+      "object": "shawl-granny",
+      "talk": [
+        "這次我婆婆在山上一覺睡到天亮。她說山上比家裡暖，因為沒有我在旁邊一直開門看。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "罵人的信從第二天就開始來。有的投進塔門口的木箱，有的綁在石頭上丟到門邊。到了一月十五日，木箱的蓋子已經蓋不起來了。雷痕崖那邊的信最後到，是兩個人親自送來的。",
+      "en": "The angry letters start to come the next day. By January fifteenth the box at the door will not close. The last letters come from Thunder Cliff, and two people bring them.",
+      "listen": "angry",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "來的是托維和魯本。托維揹著火簿的副本，魯本抱著一個圓圓的帽盒，走路很小心，像抱著一鍋湯。他看見橋，腳就停住了。過了一下，他低著頭，一步一步走過來。",
+      "en": "They are Tovi and Ruben. Ruben is holding a round hat box very carefully. When he sees the bridge, he stops. Then he looks down and walks across it, step by step.",
+      "listen": "step",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "這座橋，我記得比較寬。你信上說他住在南村，我剛剛從他家門口走過去，走了三次。……他在不在家？我希望他在，也希望他不在。",
+      "en": "I remember a wider bridge. I walked past his house three times just now. Is he home? I hope he is, and I also hope he isn't.",
+      "listen": "wider",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "candle-man",
+      "text": "你走第一次的時候，我就看見了。進來坐。讓我看看你的臉。",
+      "en": "I saw you the first time you walked past. Come in and sit down. Let me look at your face.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "老先生仰著頭，看了好一陣子。魯本把帽盒往前遞，手一直抖，盒蓋喀喀喀地響。他說，我推了你。老先生說，我知道。然後兩個人都看著盒子，誰也沒有先伸手打開。",
+      "en": "The old man looks up at him for a long time. \"I pushed you,\" says Ruben. \"I know,\" says the old man. The hat box shakes between them, and nobody opens it.",
+      "listen": "between",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "candle-man",
+      "text": "還是很白。去年買的新帽子，是不是？我已經有一頂綠的了。這一頂你自己戴。你戴著它，陪我去橋上走一趟，我教你怎麼走，走慢一點就不會推到人。",
+      "en": "Your face is still white. I already have a green hat, so wear that one yourself. Come and walk across the bridge with me. I will show you how to go slowly.",
+      "listen": "yourself",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "那天下午，兩頂綠帽子一前一後過了橋，又走回來，走了兩趟。你在這邊看著，沒有走過去。小龍問你，他們和好了嗎？你說，不知道，他們只是在走路。",
+      "en": "That afternoon two green hats cross the bridge and come back again. \"Are they friends now?\" asks the dragon. \"I don't know,\" you say. \"They are just walking.\"",
+      "listen": "friends",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你把信倒進籃子，跟洛克一人提一邊爬上樓。全部拆開來數，二十三封。二十三年前那一次，是十一封。洛克的手按在籃子上，不讓伊蓮拿。",
+      "en": "You and Locke carry the letters upstairs in a basket. There are twenty-three of them. Twenty-three years ago there were eleven. Locke keeps his hand on the basket.",
+      "listen": "basket",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "老師，您不要看。我先看過，把可以看的挑出來給您。有一封畫了一個人站在石頭上，頭髮像掃把，那一封真的不用看。",
+      "en": "Please don't read them, Teacher. Let me read them first and choose the good ones. One of them has a picture of you with hair like a broom!",
+      "listen": "broom",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "從前那十一封，老師傅叫我一封一封讀完，包好，送回北山頭。這一次我也會讀完。你念，念不下去的地方，給我，我自己念。",
+      "en": "My old master made me read all eleven letters. I will read these too. You start, Locke. If you can't go on, give me the page.",
+      "listen": "start",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "她把椅子搬到桌子旁邊，還是站著。洛克念第一封，念到「妳乾脆去算豬什麼時候會飛」，念不下去了，伊蓮接過去，用同樣的聲音把它念完，放在左邊。罵人的放左邊，問問題的放右邊。",
+      "en": "Locke cannot finish the first letter, so Elaine reads it herself in the same calm voice. She puts angry letters on the left and letters with questions on the right.",
+      "listen": "calm",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "念到太陽偏西，左邊有九封，右邊有十四封。你以為左邊會比較高。伊蓮好像也這樣以為，因為她把右邊那一疊又數了一次。",
+      "en": "When the sun is low, there are nine letters on the left and fourteen on the right. You thought it would be the other way around. Elaine counts the right side again.",
+      "listen": "low",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "二十三封信裡的三封，和從前的一封",
+      "text": "【從前的一封。四〇七年，十一封裡面的第十一封】\n我不會寫字。我說，我丈夫寫。羊瘦了，人也累了，這些都養得回來。我擔心的是別的。白走一趟，大家嘴上罵過就算了，腳會記得。下次看見火，誰還肯走？　（手印）\n\n【今年的第三封】\n我家六個孩子，走了一夜，什麼也沒有等到。我的牛三天擠不出奶。妳說十次裡大約有三次，我聽起來就是沒有把握。沒有把握的事，就不要叫人家半夜出門！下一次我不去了，妳不用來敲我的門。　（畫了一頂帽子）\n\n【今年的第十七封。紙很皺，字很大，有幾個字是反的】\n下次可以早一點叫我們嗎？我來不及帶貓。　中桶代寫，小桶說的\n\n【今年的第二十封】\n我量過了，從我家走到山上空地，我婆婆要走四千三百步，中間歇了六次。第三個彎那裡很滑，有兩個人跌倒。能不能先在那裡撒爐灰？還有，下次請先說要帶幾天的水，我只帶了一天，半夜就喝完了。罵妳的話我那天在山上已經罵過，這裡不再寫。　（畫了一條披肩）\n\n【伊蓮寫在信封背面的】\n第三封：他說得對，我沒有把握。\n第十七封：可以。\n第二十封：水改成兩天。爐灰的事，問洛克。",
+      "glossary": [
+        {
+          "word": "代寫",
+          "meaning": "幫別人把話寫下來"
+        },
+        {
+          "word": "把握",
+          "meaning": "覺得自己一定不會錯"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-two-fewer-p01-1",
+          "level": "retrieve",
+          "prompt": "今年的第二十封信，請星塔做什麼？",
+          "choices": [
+            "不要再到她家門口去敲門叫人",
+            "先在滑的地方撒爐灰，水說清楚",
+            "替她家的貓準備一個上山的籃子",
+            "把她在山上罵過的話全部寫下來"
+          ],
+          "answer": 1,
+          "explanation": "信上寫著：「第三個彎那裡很滑……能不能先在那裡撒爐灰？還有，下次請先說要帶幾天的水。」"
+        },
+        {
+          "id": "m6-two-fewer-p01-2",
+          "level": "infer",
+          "prompt": "第三封的人說「下一次我不去了」。伊蓮在背面寫了什麼？這表示她怎麼看這封信？",
+          "choices": [
+            "她寫他說得對，承認自己真的沒有把握",
+            "她寫可以，表示她覺得這個人太膽小了",
+            "她寫問洛克，表示她不想要自己來回答",
+            "她什麼也沒寫，表示她心裡面非常生氣"
+          ],
+          "answer": 0,
+          "explanation": "她寫的是：「第三封：他說得對，我沒有把握。」她沒有反駁，也沒有要他改變主意。"
+        },
+        {
+          "id": "m6-two-fewer-p01-3",
+          "level": "interpret",
+          "prompt": "把四〇七年的第十一封，跟今年的第十七封、第二十封放在一起，最大的不同是什麼？",
+          "choices": [
+            "從前寫得很長，現在的人都只會寫一句話",
+            "從前大家不生氣，現在每一個人都在生氣",
+            "從前擔心沒有下次，現在在說下次怎麼做",
+            "從前的人會寫字，現在的人都請別人代寫"
+          ],
+          "answer": 2,
+          "explanation": "第十一封問：「下次看見火，誰還肯走？」第十七封和第二十封都說「下次」要早一點、要撒爐灰、水要說清楚，已經在想下一次怎麼走。"
+        },
+        {
+          "id": "m6-two-fewer-p01-4",
+          "level": "evaluate",
+          "prompt": "有人說：「二十三封比十一封多，所以這一次大家比從前更生氣。」這樣說對嗎？",
+          "choices": [
+            "對，信越多，就表示生氣的人一定越多",
+            "對，因為第三封信裡面真的罵得很兇",
+            "不對，信多是因為今年的紙比較便宜",
+            "不對，要看寫什麼，有些信是在問問題"
+          ],
+          "answer": 3,
+          "explanation": "只數有幾封，看不出信裡寫的是什麼。右邊十四封是問問題的，第十七封、第二十封都是。要比較生不生氣，得把信打開來讀。"
+        }
+      ],
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "她把第十七封拿起來，看了好久，沒有放回右邊那一疊。她把它壓在墨水瓶底下，跟奧斯卡的三行字放在一起。那天晚上你聽見她問洛克，貓要怎麼抓才不會被抓傷。",
+      "en": "She does not put the seventeenth letter back. She keeps it under her ink bottle, next to Oscar's three lines. That night she asks Locke how to pick up a cat.",
+      "listen": "seventeenth",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "一月二十日，天還沒亮，你又被安靜叫醒。這一次你沒有賴在毯子裡。你跑到塔後面，八個鈴一個也不動，席恩和托維已經站在那裡，兩個人都抬頭看著天。",
+      "en": "On January twentieth the quiet wakes you again. You run behind the tower. The eight bells are still, and Cian and Tovi are already there, looking up.",
+      "listen": "twentieth",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "看那邊。白色的，三隻，後面還有一群。海鳥。這裡離海這麼遠，牠們平常不會來。半個月前那一次，牠們沒有來。",
+      "en": "Look over there. White birds, three of them, and more behind. They are seabirds, and the sea is far away. They did not come the last time.",
+      "listen": "seabirds",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "牠們飛得很低，從東南邊過來，一句也不叫，越過塔頂，往山裡面去了。席恩轉身就跑，跑回觀星室去拿那張大表。你想起來了，那張表右邊有好多小字，你們排證據的時候，只看了左邊的數目。",
+      "en": "The birds fly low over the tower and go into the mountains without a sound. Cian runs for the big chart. It has small notes on the right side, and you never really looked at them.",
+      "listen": "notes",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "把有海鳥的那幾行，圈起來。",
+      "en": "Draw a circle around every line with seabirds in it.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你念，席恩圈。四一三年一月，有。四一八年十二月，有。四二二年十一月，有。四二九年二月，有。一共四行。再看隔天，四一三年來了，四二九年來了，中間那兩次沒有來。",
+      "en": "You read, and Cian draws. There are four lines with seabirds. After two of them a storm came, and after the other two nothing happened.",
+      "listen": "four",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "伊蓮拿了一張紙，寫一句，劃掉，再寫一句，又劃掉。洛克在旁邊急得一直換腳。她把寫壞的那一張推到一邊，你撿起來看，上面有三種說法。",
+      "en": "Elaine writes a sentence, crosses it out and writes another. Locke cannot stand still. You pick up the page and see that she has tried it three different ways.",
+      "listen": "crosses",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "劃掉兩次的那張紙",
+      "text": "（伊蓮寫的，四三〇年一月二十日早上。前兩段劃掉了，還看得出字。）\n\n（劃掉）第一種：鈴停了，海鳥也來了，大風一定會來。\n（旁邊寫：我有什麼資格說一定。）\n\n（劃掉）第二種：八個鈴全停，十一次裡來了三次，所以十次裡大約有三次。\n（旁邊寫：這是全部合起來算的。今天有海鳥，跟沒有海鳥的日子，不應該放在一起算。）\n\n第三種：有海鳥往山裡飛的日子，一共四次，來了兩次。所以像今天這樣的日子，十次裡大約有五次。\n（旁邊寫：四次太少了。要是再多記二十年，也許會變成四次，也許會變成六次。所以要說「大約」。）\n\n（最底下）\n上一次沒有海鳥。\n上一次沒有來，不會讓這一次比較會來。上一次白跑，也不會讓這一次比較不會白跑。鈴不記得他們罵過我。",
+      "glossary": [
+        {
+          "word": "資格",
+          "meaning": "可以做某件事的條件"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-two-fewer-p02-1",
+          "level": "infer",
+          "prompt": "第三種說法裡的「十次裡大約有五次」，是怎麼算出來的？",
+          "choices": [
+            "有海鳥的四次裡，有兩次隔天來了大風",
+            "全部的十一次裡，有五次隔天來了大風",
+            "上次說三次，這次再加上兩次就是五次",
+            "三個人各猜一個數，再取中間的那一個"
+          ],
+          "answer": 0,
+          "explanation": "她寫著：「有海鳥往山裡飛的日子，一共四次，來了兩次。」四次裡兩次，剛好是一半，所以十次裡大約有五次。"
+        },
+        {
+          "id": "m6-two-fewer-p02-2",
+          "level": "interpret",
+          "prompt": "伊蓮為什麼在旁邊寫「四次太少了」？",
+          "choices": [
+            "她希望大風多來幾次，這樣比較好記",
+            "她覺得應該要等到四次大風都來過",
+            "記錄得不夠多，算出來的數不一定準",
+            "她忘記了還有七次，是沒有海鳥來的"
+          ],
+          "answer": 2,
+          "explanation": "她接著寫：「要是再多記二十年，也許會變成四次，也許會變成六次。」看過的次數太少，算出來的只能當作「大約」。"
+        },
+        {
+          "id": "m6-two-fewer-p02-3",
+          "level": "evaluate",
+          "prompt": "有人說：「上次白跑了，所以這次一定會來。」照這張紙，可以怎麼回答他？",
+          "choices": [
+            "對，十次裡有五次，上次沒來就輪到這次",
+            "對，海鳥來了兩次以後，大風就會來了",
+            "不對，上次白跑了，這次一定也是白跑",
+            "不對，上次來不來，不會改變這一次"
+          ],
+          "answer": 3,
+          "explanation": "她寫著：「上一次沒有來，不會讓這一次比較會來。」跟抓栗子一樣，放回去搖一搖，袋子裡還是原來那幾顆。"
+        }
+      ],
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "火臺的火轟的一聲燒起來。這一次她只敲了一下。她沒有下山，她說她要留在塔上聽風，風一變，就再加一堆火。她把第三種說法摺好，放在你手上：「你去說，可以嗎？」",
+      "en": "The fire roars up. This time she strikes the flint only once. She will stay and listen for the wind. She gives you the third sentence. \"Will you go and tell them?\"",
+      "listen": "third",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "你的手指長了新的皮，粉紅色的，碰到紙還有一點麻。你說可以。說完你才想到，你跟自己說過，這輩子再也不要站上那塊石頭。你跑到山腳，大家已經看見火了，全站在門口。",
+      "en": "Your fingers have new pink skin. \"Yes,\" you say, and then you remember that you never wanted to stand on that stone again. At the bottom, everyone is already waiting at their doors.",
+      "listen": "already",
+      "next": "c0"
+    },
+    "c0": {
+      "type": "choice",
+      "prompt": "北村、南村、橋頭，每一個門口都有人看著你。你第一句話說什麼？",
+      "options": [
+        {
+          "text": "「先扶老人，走左邊的路。水帶兩天份！」",
+          "next": "b09a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "star-first-old"
+            }
+          ]
+        },
+        {
+          "text": "「要帶貓帶狗的，現在就先去抓！」",
+          "next": "b09b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "star-first-cat"
+            }
+          ]
+        },
+        {
+          "text": "「這一次有海鳥，十次裡大約有五次！」",
+          "next": "b09c",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "star-first-five"
+            }
+          ]
+        }
+      ]
+    },
+    "b09a": {
+      "type": "narration",
+      "text": "披肩太太聽見「兩天份」，點了一下頭，好像在一張看不見的單子上打勾。她轉身就去提水桶。你接著說十次裡大約五次，再說會不會來不知道。說完，人已經走掉一半了，都在搬東西。",
+      "en": "The woman with the shawl nods when she hears \"two days of water.\" Before you finish, half of the people have gone to pack.",
+      "listen": "pack",
+      "next": "b10"
+    },
+    "b09b": {
+      "type": "narration",
+      "text": "北村那邊馬上傳出一陣雞飛狗跳的聲音。有人趴在床底下，有人爬到櫃子上。你在外面把後面幾句說完，屋子裡有人邊追邊回答：「聽見了！五次！哎喲！」",
+      "en": "At once you hear people running after cats and dogs in every house. You say the rest from outside. \"I heard you! Five times! Ouch!\" somebody shouts.",
+      "listen": "ouch",
+      "next": "b10"
+    },
+    "b09c": {
+      "type": "narration",
+      "text": "你一說出口，就知道次序又錯了。有人問：「所以呢？」你停下來，吸一口氣，說，對不起，我重說。先扶老人，走左邊的路，水帶兩天份。大家聽到這裡，才開始動。",
+      "en": "You know at once that you started with the wrong line. \"So what do we do?\" someone asks. You stop and breathe. \"Sorry, let me say it again,\" you say, and this time you begin with the old people.",
+      "listen": "again",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "little-tub",
+      "text": "我好了！三腳也好了！我聽見鈴沒有響，就先把牠裝進來了。蓋子要壓著，牠會用頭頂。",
+      "en": "I'm ready! Three Legs is ready too! The bells were quiet, so I put it in the basket. You have to hold the lid, because it pushes with its head.",
+      "listen": "ready",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "奧斯卡家的門第一個打開。小桶抱著一個比他還寬的籃子，走在最前面，籃子裡喵喵叫個不停。經過第三個彎的時候，路上已經撒了厚厚一層爐灰，洛克滿臉都是灰，還在撒。",
+      "en": "Little Tub is the first one out. He carries a basket that is wider than he is, and it meows all the way. At the third turn there are ashes on the ice. Locke's face is grey with them.",
+      "listen": "ashes",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "村口的屋頂上蹲著一隻小獅鷲，羽毛都豎起來了，擋住三家人的門，誰走過牠就啄誰。牠把頭轉到東，再轉到西，在找風。找不到風，牠不敢飛，也不肯讓別人走。",
+      "en": "A small griffin sits on a roof at the edge of the village and will not let three families pass. It turns its head east and west, looking for the wind. Without wind it is afraid to fly.",
+      "listen": "afraid",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我去年也這樣過！不是啦，我沒有啄人。你跟牠說，我們也在等風，叫牠一起去山上等。",
+      "en": "I know how it feels! Tell it that we are waiting for the wind too. It can come up the mountain and wait with us.",
+      "listen": "waiting",
+      "next": "b1"
+    },
+    "b1": {
+      "type": "battle",
+      "foe": "windless-griffin",
+      "tune": {
+        "level": 6
+      },
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "小獅鷲從屋頂跳下來，跟在羊群後面走，走幾步就把耳朵豎起來聽一聽。戴皮帽的人站在自己家門口，雙手抱在胸前，六個孩子從他背後探出頭來看。他沒有動。",
+      "en": "The griffin follows the sheep up the road. The man with the fur hat stands at his door with his arms crossed. His six children look out from behind him. He does not move.",
+      "listen": "crossed",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我寫過信了，我不去。我把門釘好，水放高，孩子睡二樓。你該說的說完了，我聽見了，不要在這裡浪費時間，去下一家。",
+      "en": "I wrote my letter, and I am not going. I will close up the house and put the children upstairs. You have told me, and I heard you. Now go to the next house.",
+      "listen": "upstairs",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "你想再勸他，又想起第三封信的背面，伊蓮寫的那幾個字。你問他，那你屋子裡有沒有結實的桌子？他愣了一下，說有。你說，風大的時候躲到桌子底下。他點點頭，把門關上了。",
+      "en": "You want to ask him again, but you remember Elaine's answer to his letter. \"Do you have a strong table?\" you say. \"If the wind gets bad, go under it.\" He nods and closes the door.",
+      "listen": "strong",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "伊蓮在窗邊數了三次燈",
+      "text": "太陽下山以後，你爬上一百零七階，去告訴伊蓮每一家都去過了。\n\n觀星室裡沒有點燈，她說點了燈，就看不清楚外面。爐子裡的火也用灰蓋住了。你站在門口，等眼睛習慣，才看見她站在窗前，兩隻手放在窗臺上，手邊是那八顆小石頭，還有那塊打火石。\n\n窗縫裡一點風也沒有。\n\n「都去過了。」你說，「三十九家。」\n\n「幾家肯走？」\n\n你說你不知道。大家走的時候天還亮著，一群一群的，你在橋頭幫忙，沒有數。她點點頭，沒有再問。\n\n山上的空地在塔的西邊，比塔低一點。白天從這裡看，只看得到幾根木樁。現在什麼都看不見，山是黑的，天也是黑的，連在一起。\n\n「他們到了，就會掛燈。」伊蓮說。\n\n你在她旁邊站好。洛克坐在門邊的地上，抱著膝蓋，把臉埋在圍巾裡，他已經兩天沒有睡，可是他不肯去睡。\n\n亮了一盞。\n\n很小，黃黃的，晃了一下才停住。接著又一盞，再一盞。有時候隔很久才亮一盞，你就想，沒有了，就這些了，然後旁邊又亮起來。\n\n「一，二，三。」伊蓮開始數。她數得很慢，跟去年你在樓梯底下聽見的一樣。那時候她數的是平常的晚上，每一盞燈底下，都有人準備要睡覺。\n\n「十九，二十。」\n\n上一次，山上有三十七盞。你記得很清楚，洛克寫在簿子上，還描了兩遍。後來大家罵了一整個早上，寫來二十三封信。你在心裡猜過今天會剩下幾盞，猜過二十，也猜過十，有一天晚上，你猜的是一盞都沒有。\n\n「三十三，三十四。」她停了一下。「三十五。」\n\n外面沒有再亮了。你們等了一陣子，還是沒有。\n\n伊蓮用手把窗框上的霜擦掉，從最左邊再數一次。她的手指點在玻璃上，數一盞，點一下，玻璃上留下一個一個的小印子。\n\n「三十五。」\n\n「我們再一起數一次。」她說。這是她第一次叫你陪她數。你們兩個一起，一個數出聲音，一個在心裡數。你數到三十五，轉頭看她，她也剛好停下來。\n\n三十五。\n\n你聽見洛克在後面把呼吸憋住了。\n\n伊蓮沒有動。過了好久，她問你，聲音很低，好像怕把那些燈吹熄了：\n\n「他們罵成那樣，怎麼還來？」\n\n你想了想奧斯卡的三行，想了想那兩張並排的紙，還有那袋焦了三顆的栗子。你說：\n\n「因為妳說過不一定。」\n\n她的眼睛一直看著窗外。她伸手去桌上摸那枝筆，摸了兩次才摸到，在窗框最邊邊的木頭上寫了兩個數目，寫得很小，要很靠近才看得見。\n\n37、35。\n\n寫完，她把筆放下，又從最左邊開始數。\n\n數到一半，窗縫裡吹進來一點什麼，暖暖的，溼溼的，有海的味道。窗臺上，放在東南邊的那顆小石頭，輕輕滾了一下。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "東南邊的鈴先響，接著八個鈴一起響起來，越來越急。伊蓮把窗戶整個關上，這是你第一次看見她關窗。她跑上屋頂再加一堆火，讓山上的人知道風來了，下來的時候，頭髮全溼了。",
+      "en": "The southeast bell rings first, and then all eight ring together. Elaine closes the window. You have never seen her do that before. She runs up to build a second fire.",
+      "listen": "southeast",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "那一夜塔一直在抖。雨打在牆上，像有人拿整桶的豆子往上倒。雷鳥在雲裡面，先閃一下，再大叫一聲，叫得很清楚。你抱著小龍的脖子，數閃電和雷聲中間隔幾下，數到只剩兩下。",
+      "en": "The tower shakes all night, and rain hits the walls like buckets of beans. You hold on to the dragon's neck and count between the lightning and the thunder. Soon you can only count to two.",
+      "listen": "lightning",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "半夜，山腳下傳來轟的一聲。你跳起來衝到窗邊，什麼也看不見。伊蓮站在你後面，手指一根一根地扳，在算沒有上山的是哪幾家。算完，她穿上那件沒有打開過的雨衣，往樓下跑。",
+      "en": "At midnight there is a loud crash from the village. Elaine counts the houses that stayed behind. Then she puts on her raincoat, the one she never opens, and runs downstairs.",
+      "listen": "crash",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "您不可以下去，現在走在路上會被吹走。席恩和托維在橋頭的石屋裡，離那裡最近，他們帶著繩子。……您教過他要靠右邊走。他記得。",
+      "en": "You can't go down now, or the wind will blow you away. Cian and Tovi are near the bridge, and they have ropes. He knows which side of the road to walk on.",
+      "listen": "ropes",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "伊蓮的手已經放在門上了。她站了很久，後來慢慢坐到最下面一階，就是去年你坐著哭的那一階。希爾薇坐在她左邊，你坐在她右邊。三個人聽著門外的風，沒有一個人說會沒事的。",
+      "en": "Elaine's hand is on the door. In the end she sits down on the lowest step, the one where you once cried. You and Sylvie sit beside her and listen to the wind.",
+      "listen": "lowest",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "天亮以後大家去釘屋頂",
+      "text": "天亮的時候，風停了，變成平常的那種風。\n\n你們三個走到山上的空地，帳篷倒了一半，火全熄了，大石頭後面擠滿了人，毯子疊著毯子。小桶從最底下鑽出來，臉上印著籃子的花紋，籃子裡的三腳睡得四腳朝天，其實是三腳朝天。洛克拿著簿子一家一家點名。都在。\n\n小獅鷲站在最高的木樁上，翅膀張開，對著風，身體一抖一抖的。沒有人看牠。大家都往山下看。\n\n河水漲到橋板下面，一樓都進了水，現在正慢慢退。三十九個屋頂，少了兩個。\n\n一個是約恩家的。屋頂整片掀掉，掉在隔壁的菜園裡，雨全下在二樓那張桌子上。約恩站在樓梯上看了半天，說：「我搬上來，是要躲水的。」\n\n另一個，是那對年輕夫妻家的。\n\n你跑過去的時候，兩隻腳都是軟的。門倒在地上，屋子裡亮得很奇怪，抬頭就是天空。席恩坐在牆邊，手上被繩子磨破了一大片。托維正在擰她的辮子，擰出好多水。\n\n「在桌子底下。」托維說，「兩個都在，沒有受傷。」\n\n昨天半夜屋頂飛走的時候，席恩和托維在橋頭的石屋裡聽見了。托維說要等風小一點。席恩已經把繩子綁在腰上了。後來你問他，那時候會不會怕，他說怕得要命，所以他沒有停下來想，他怕自己一想，又會想十六年。兩個人拉著繩子，在水裡走了八十步，走了快半個鐘頭。桌子底下，先生用身體擋著太太，太太用身體擋著一籃東西。他們把繩子綁在四個人腰上，一起爬到隔壁石頭房子的閣樓。\n\n太太現在坐在一個翻過來的桶子上，裹著席恩的長袍。那個籃子還抱在她的膝蓋上，裡面是四個湯碗，還有一頂黃色的小帽子。\n\n「我媽媽在那座橋上摔過。」她看著地上，跟你說話，「她後來一輩子都怕人多的地方。我跟她一樣。我不是不相信。」\n\n你說，我知道。你其實不完全知道，可是這樣說好像比較對。\n\n不到中午，三個村子的人都來了。沒有人召集，扛梯子的扛梯子，搬木頭的搬木頭。戴皮帽的人也來了，他家的屋頂好好的，六個孩子在二樓睡了一夜，連雷聲都沒有聽見。「你看，」他一面鋸木頭一面說，「我沒去，也沒事。」旁邊的人叫他鋸直一點。\n\n伊蓮是下午來的。她的靴子上都是泥，站在梯子旁邊，不知道要做什麼。她說她會看天，不會釘釘子。約恩從屋頂上伸下一隻手來：「那妳負責遞。」\n\n她就負責遞。釘子，鎚子，木板，釘子。有人在上面喊「大的」，她就遞大的，喊「小的」，她就遞小的。她遞錯過三次，約恩也喊錯過兩次。\n\n磨刀的老布洛坐在旁邊，把大家鋸鈍的鋸子一把一把磨利。昨天他是最後一個上山的，揹著他的磨刀石。有人問他，上次叫你你不開門，這次怎麼來了？布洛說：「家裡太安靜，睡不著。」\n\n太陽快下山的時候，屋頂蓋好了一半。太太把那四個湯碗拿出來，在火上熱了湯，一個人一口輪著喝。輪到伊蓮，她接過碗，看了看四周，在翻過來的桶子上坐下來，把那碗湯喝完了。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "line",
+      "speaker": "yorn",
+      "text": "三十九戶，亮了三十五盞燈。我數過了，因為我睡不著。上次沒去的老布洛，這次去了。上次去的，有三家這次沒有去。所以不是少了兩家人，是換了人。",
+      "en": "There were thirty-five lamps, and I counted them myself. Old Brom came this time. Three families from last time stayed home. So it was not the same people.",
+      "listen": "stayed",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "戴皮帽的是一家。學人說話的那個年輕人是一家，他的兩個朋友陪他玩了一夜的牌。閃到腰的那一家，是真的走不動。每一家都有自己的理由，你在手札上一家一家寫下來，沒有打勾，也沒有打叉。",
+      "en": "Each of the three had a reason. One was still angry, one wanted to play cards, and one had a bad back. You write the reasons in your book, and you do not mark them right or wrong.",
+      "listen": "reason",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "晚上，席恩用沒有包布的那隻手在大表上加了一行：「一月二十日　海鳥往山裡飛。當天夜裡大暴風。」十二次，來了四次。有海鳥的五次，來了三次。伊蓮看了看，叫他把「大約」兩個字寫大一點。",
+      "en": "That night Cian adds one more line to the chart. Now it is twelve stops and four storms. With seabirds, it is five and three. Elaine tells him to write the word \"about\" bigger.",
+      "listen": "bigger",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "所以這次她說對了嗎？",
+      "en": "So was she right this time?",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "沒有人回答牠。伊蓮正在問洛克，今天釘釘子的時候，約恩說的「再過來一點」，到底是過去還是過來。她學那個手勢學了好幾次，還是分不出來。",
+      "en": "Nobody answers. Elaine is asking Locke about something Yorn said on the roof. \"When he says 'a bit more this way,' which way does he mean?\" She still cannot tell.",
+      "listen": "roof",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "thirty-five",
+      "title": "山上亮了三十五盞燈",
+      "entry": "鈴又停了，這次有海鳥往山裡飛，伊蓮說十次裡大約有五次。上次去的三家沒有來，上次不去的老布洛來了，山上亮了三十五盞燈，比上次少兩盞。伊蓮在窗邊數了三次。半夜大暴風來了，颳走兩個屋頂，席恩和托維把桌子底下的兩個人救出來，沒有人受傷。第二天，伊蓮負責遞釘子。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        },
+        {
+          "kind": "item",
+          "id": "star-tart"
+        }
+      ]
+    }
+  }
+}
