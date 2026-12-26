@@ -8,11 +8,13 @@ import m3FourthPost from './m3-fourth-post.json';
 import m3GrowingGranary from './m3-growing-granary.json';
 import m3Line46 from './m3-line-46.json';
 import m3RiderNorth from './m3-rider-north.json';
+import m3SaidRiverMouth from './m3-said-river-mouth.json';
 import m3ShipThatWaits from './m3-ship-that-waits.json';
 import m3SignGone from './m3-sign-gone.json';
 import m3SingingRoad from './m3-singing-road.json';
 import m3SixteenYearsLate from './m3-sixteen-years-late.json';
 import m3ThirtyOneBoats from './m3-thirty-one-boats.json';
+import m3ThirtySevenLamps from './m3-thirty-seven-lamps.json';
 import m3WalkingGriffin from './m3-walking-griffin.json';
 import m3WhatToWrite from './m3-what-to-write.json';
 import m5AiringDay from './m5-airing-day.json';
@@ -229,11 +231,13 @@ export const files: readonly unknown[] = [
   m3GrowingGranary,
   m3Line46,
   m3RiderNorth,
+  m3SaidRiverMouth,
   m3ShipThatWaits,
   m3SignGone,
   m3SingingRoad,
   m3SixteenYearsLate,
   m3ThirtyOneBoats,
+  m3ThirtySevenLamps,
   m3WalkingGriffin,
   m3WhatToWrite,
   m5AiringDay,

@@ -1,0 +1,684 @@
+{
+  "questId": "m3-thirty-seven-lamps",
+  "title": "三十七家的燈",
+  "curriculum": [
+    "英 B-II-1",
+    "社 Ab-II-1"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 4,
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "漢克",
+  "note": "你想學會打燈，自己跟大船說「進來」。漢克教了你三下，可是大船上的圖莉一下也看不懂，這是怎麼回事？",
+  "needs": [
+    "done:m3-ship-that-waits"
+  ],
+  "cast": {
+    "woman": "圖莉",
+    "sailor": "漢克",
+    "girl": "蒂莉",
+    "innkeeper": "瑪莎"
+  },
+  "beats": [
+    {
+      "object": "hank",
+      "at": "a01",
+      "until": "b07",
+      "objective": "傍晚到棧橋，跟漢克學怎麼用燈說話"
+    },
+    {
+      "object": "inn-table",
+      "at": "b07",
+      "until": "d01",
+      "objective": "到旅店，找出女孩留在漢克家的那張紙"
+    },
+    {
+      "object": "hank",
+      "at": "d01",
+      "objective": "回到棧橋，拿那張紙給圖莉看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "m3lamp-tully-boat",
+      "kind": "clue",
+      "sprite": "boat-hull",
+      "name": "圖莉的小船",
+      "at": [
+        11,
+        23
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "when": "before",
+      "talk": [
+        "圖莉坐在小船上，船綁在棧橋旁邊。“I am not on the pier.” 我可沒有上岸喔，她說。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "hank",
+      "ending": "write-in-book",
+      "talk": [
+        "圖莉的簿子最後一頁，有我們家的燈了。我爺爺要是知道，一定會假裝沒有看見，然後偷偷高興一整天。",
+        "左腳，右腳，一大步。這樣就不會忘記了。"
+      ]
+    },
+    {
+      "object": "hank",
+      "ending": "ask-tully-hands",
+      "talk": [
+        "圖莉昨天晚上在大船上打了好久的燈，短，長，短。全船的人都跑去廚房，結果根本還沒煮飯。",
+        "左腳，右腳，一大步。這樣就不會忘記了。"
+      ]
+    },
+    {
+      "object": "inn-table",
+      "talk": [
+        "那張紙拿走以後，桌子就開始搖了。瑪莎墊了一塊硬麵包，現在比從前還穩。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "藍帆的大船在礁石外面停了十天，還是不肯進港。你天天往棧橋跑，這天傍晚終於跟漢克說：「我想學打燈。學會了，我就自己跟大船說『進來』！」",
+      "en": "The big ship is still outside. You go to Hank. I want to talk with a lamp! you say.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "好啊，這是我爺爺教我的。蓋子打開就亮，蓋起來就暗。打開一下下是短，慢慢數到三再蓋起來，就是長。",
+      "en": "My grandpa taught me. Open, close. That is short. One, two, three, close. That is long.",
+      "listen": "long",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "漢克對著大船打了三下：短，短，長。他說，這就是「進來」。大船那邊過了好久，亮了一盞小燈，長，長，短。漢克搔搔頭，把燈翻過來看，好像燈壞掉了。",
+      "en": "Short, short, long. That means, come in. A small light answers from the ship. Hank does not know it.",
+      "listen": "short",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "我看不懂。他們大概也看不懂我的，才會一直回我這個。",
+      "en": "I cannot read their light. They cannot read my light.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "海面上傳來划水的聲音，圖莉自己划著小船過來了。照規矩，潮塔還沒有說「進來」，海民就不能上岸。所以她把船靠在棧橋旁邊，一隻腳也不肯踩上來，還是比漢克高。",
+      "en": "Tully comes in a small boat. She does not step on the pier. The tower did not say, come in.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "“Hank! Your lamp says nothing!” 漢克！你的燈打了三下，可是我什麼也看不懂！",
+      "en": "Hank! Your lamp says nothing!",
+      "listen": "nothing",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "我明明打了三下，從我爺爺的爺爺就是這樣打的！那妳剛才打的又是什麼？",
+      "en": "I made three lights! And you? What did you say?",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "“I said, WHAT?” 我打的是：「什麼？」",
+      "en": "I said, WHAT?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "原來兩個人就這樣隔著海，一個打「進來」，一個打「什麼」，已經打了三個晚上。圖莉笑得小船左右搖晃，從懷裡掏出一本用油布包著的小書，要你念給漢克聽。",
+      "en": "They did this for three nights! Tully laughs. She has a little book. Please read it.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "圖莉的燈語簿",
+      "text": "“THE LAMP BOOK”《燈語簿》\n新版。所有的船和所有的港口，都照這一本打燈。\n\n長、長　“Stop.”　停下來。\n長、短　“You first.”　你先走。\n短、長　“Me first.”　我先走。\n長、長、短　“What?”　你說什麼？\n短、短、短、短　“I need help.”　我需要幫忙。\n\n長、短、長、短　“Come in.”　進來。\n（只有潮塔可以打這一句。塔最高，看得見所有的船。要是兩個港口一起說「進來」，兩條船就會在霧裡撞上。）\n\n（這一版拿掉了各家自己的打法，比舊的薄一半，放進口袋剛剛好。）",
+      "glossary": [
+        {
+          "word": "燈語",
+          "meaning": "用燈一亮一暗來說話"
+        },
+        {
+          "word": "版",
+          "meaning": "同一本書重新做一次，就是新的一版"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-thirty-seven-lamps-p01-1",
+          "level": "retrieve",
+          "prompt": "你看見對面的船打「長、長」，應該怎麼做？",
+          "choices": [
+            "趕快往前划",
+            "把船停下來",
+            "划過去幫忙",
+            "再打燈問他"
+          ],
+          "answer": 1,
+          "explanation": "簿子上寫著：長、長，“Stop.”，停下來。"
+        },
+        {
+          "id": "m3-thirty-seven-lamps-p01-2",
+          "level": "infer",
+          "prompt": "你在小船上，想請對面的大船先過去，要怎麼打？",
+          "choices": [
+            "短、長",
+            "長、長、短",
+            "短、短、短、短",
+            "長、短"
+          ],
+          "answer": 3,
+          "explanation": "請別人先過去，就是 “You first.”，長、短。短、長剛好相反，是「我先走」。"
+        },
+        {
+          "id": "m3-thirty-seven-lamps-p01-3",
+          "level": "interpret",
+          "prompt": "為什麼只有潮塔可以說「進來」？",
+          "choices": [
+            "別的港口都沒有會打燈的人",
+            "塔的燈最大，照起來最漂亮",
+            "塔最高，看得見每一條船",
+            "只有塔主才買得到這本簿子"
+          ],
+          "answer": 2,
+          "explanation": "簿子裡說，塔最高，看得見所有的船。兩個港口一起說「進來」，船就會撞在一起。"
+        },
+        {
+          "id": "m3-thirty-seven-lamps-p01-4",
+          "level": "evaluate",
+          "prompt": "漢克打「短、短、長」，圖莉看不懂。最可能的原因是什麼？",
+          "choices": [
+            "簿子裡沒有收這一種打法",
+            "漢克的燈壞掉了，亮得不對",
+            "圖莉只顧著笑，沒有仔細看",
+            "那天霧太大，燈光照不過去"
+          ],
+          "answer": 0,
+          "explanation": "新的一版「拿掉了各家自己的打法」。漢克用的是他爺爺教的，不在這本簿子裡。圖莉看清楚了三下，只是查不到意思。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "「你先」跟「我先」，就只差在前面後面耶。打錯了怎麼辦？",
+      "en": "You first. Me first. They look the same! What if you are wrong?",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "圖莉本來還在笑，聽見這一句，就不笑了。她把小船綁好，坐下來，看著黑黑的海面。「真的有人因為這樣沉了船。」她說。她講得很慢，希爾薇一句一句說給你們聽。",
+      "en": "Tully stops laughing. Yes, she says. Two boats went down. She tells the story.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "一家一家學燈的女孩",
+      "text": "從前，這片海灣有三十七戶人家會打燈，每一家打的都不一樣。\n\n有個女孩在船上長大。她十三歲那年，家裡的船在霧裡碰到鄰居的船。\n\n她爸爸打燈：長，短。在他們家，這是「我先走」。\n\n鄰居看見了，也是長，短。在鄰居家，這是「你先走」。\n\n兩邊都覺得講好了，兩條船就一起往前開。\n\n兩家人都掉進水裡，後來都救起來了，可是兩條船都沉到了海底。鄰居的大叔裹著毯子，一直發抖，一直說：「我看見了啊，你明明叫我先走。」\n\n女孩記住了這句話。\n\n十八歲那年，她跟人借了一條小船，自己划到第一戶人家的船邊，敲敲船板：「可以教我你們家的燈嗎？」\n\n有人教她。有人笑她，也有人以為她是來偷魚的，拿水潑她。她擦擦臉，第二天又來。\n\n第五家住著一位老奶奶，耳朵不好，以為她是來借鹽的，每天給她一小包鹽。她收了四包鹽，第五天才學到第一種燈。\n\n那位老奶奶，就是圖莉的外婆。\n\n學完一家，她就划到下一家。冬天，她的手凍得張不開，就用嘴巴咬著繩子打燈。她常常學到半夜，主人都打瞌睡了，她還說：「再一個就好。」\n\n有時候她也會坐在小船上哭，因為這一家的「停」，跟上一家的「快來」長得一模一樣，她怎麼記都會弄混。哭完了，她就把那兩種燈各打一百遍。\n\n她這樣划了十一年。\n\n三十七家都學完，她把大家的燈排在一起，挑出最不容易弄錯的，寫成一本簿子。她又划著小船，一家一家送過去。那一天，好多船都把燈點起來，隔著海打同一句話，看對方懂不懂。懂了，就再打一次。\n\n整片海灣亮到天亮。\n\n從此以後，霧裡就很少聽到船撞在一起的聲音了。",
+      "glossary": [
+        {
+          "word": "潑",
+          "meaning": "把水用力倒向別人"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "“Her name is Mareee. She has the tide tower now.” 她叫瑪芮。後來大家都請她管海上的燈，她就是現在的潮塔塔主。",
+      "en": "Her name is Mareee. She has the tide tower now.",
+      "listen": "tower",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你看看南邊的海。一個人划了十一年的船，就為了讓大家看懂彼此的燈。這樣的人住在塔上，塔上的燈卻十四年都不亮。你怎麼想也想不通。",
+      "en": "You look to the south. She worked so hard for the lamps. Now her own lamp is dark. Why?",
+      "listen": "dark",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那爸爸家的燈，她也學過囉？她一定來過我們家！",
+      "en": "Dad, did she learn your lamp, too? Did she come to our house?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "那個月我出海捕魚，不在家。回來才聽爺爺說，有個划小船的女孩住了好幾天，還留下一張紙，叫我們收好……收到哪裡去了？",
+      "en": "I was out at sea. A girl came to my grandpa. She left a paper. But where is it?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "choice",
+      "prompt": "那張紙好多年沒有人看見了。你覺得會在哪裡？",
+      "options": [
+        {
+          "text": "旅店的架子上，跟舊帳本放在一起",
+          "next": "b08a"
+        },
+        {
+          "text": "旅店的桌子底下，墊著桌腳",
+          "next": "b08b"
+        }
+      ]
+    },
+    "b08a": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "架子我去年才擦過，沒有喔。……等一下，那張桌子為什麼從來不會搖？你們看看桌腳底下。",
+      "en": "It is not on the shelf. Wait. Look under the table!",
+      "next": "c01"
+    },
+    "b08b": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "surprised",
+      "text": "你怎麼知道？那張桌子的腳短了一截，漢克的媽媽就拿一疊紙墊著，墊了快三十年！",
+      "en": "How do you know? There is some paper under that table!",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "安諾把桌子抬起來，你趴下去，從桌腳底下抽出一疊壓得扁扁的紙。外面三張都是買魚的帳，最裡面那一張，畫著一格一格的燈，有的塗黑，有的沒有塗。",
+      "en": "Arno lifts the table. You find some old paper. There are little lamps on it.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "墊在桌腳底下的那張紙",
+      "text": "第二十三家。三燈港，管鐘的人家。\n\n他們家的「進來」：短、短、長。\n老爺爺怕孩子忘記，還編了一句話，一邊念一邊走。（這裡被桌腳壓破了，斷成四塊。）\n\n他們家的「你先走」：長、短。\n可是我自己家的「我先走」，也是長、短。\n\n學到第三天，老爺爺教到睡著了，手還放在燈蓋上。我替他把燈吹熄，把碗洗好，才回船上去。\n\n第四天，我又問他：「進來」為什麼只有三下？\n他說：「外面下雨，客人站在船上淋雨。你還要慢慢打五下、六下嗎？」\n\n還有十四家。\n\n這張紙留一份給你們。以後簿子要是弄丟了，請照這張打。",
+      "questions": [
+        {
+          "id": "m3-thirty-seven-lamps-p02-1",
+          "level": "retrieve",
+          "prompt": "漢克家的「進來」要怎麼打？",
+          "choices": [
+            "長、短",
+            "短、短、長",
+            "長、短、長、短",
+            "長、長、短"
+          ],
+          "answer": 1,
+          "explanation": "紙上寫著：「他們家的『進來』：短、短、長。」長、短、長、短是新的簿子裡，潮塔用的那一句。"
+        },
+        {
+          "id": "m3-thirty-seven-lamps-p02-2",
+          "level": "infer",
+          "prompt": "這是第二十三家，寫的人說「還有十四家」。她打算一共要學幾家？",
+          "choices": [
+            "二十三家",
+            "三十家",
+            "十四家",
+            "三十七家"
+          ],
+          "answer": 3,
+          "explanation": "二十三加十四，等於三十七。跟圖莉說的「三十七戶人家」一樣，所以寫這張紙的，就是那個划小船的女孩。"
+        },
+        {
+          "id": "m3-thirty-seven-lamps-p02-3",
+          "level": "infer",
+          "prompt": "老爺爺家的「進來」為什麼這麼短？",
+          "choices": [
+            "他不想讓客人淋太久的雨",
+            "他年紀大了，記不住太長的",
+            "他想早一點去睡覺",
+            "他家的燈蓋很難打開"
+          ],
+          "answer": 0,
+          "explanation": "老爺爺說，外面下雨，客人在船上淋雨，不能慢慢打五下、六下。他急著請客人進來躲雨。"
+        },
+        {
+          "id": "m3-thirty-seven-lamps-p02-4",
+          "level": "interpret",
+          "prompt": "從哪一件事，最看得出她很體貼教她的人？",
+          "choices": [
+            "她學了三天，才敢問問題",
+            "她把每一種燈都畫了下來",
+            "她把燈吹熄，還洗好了碗",
+            "她說還有十四家，要趕快去"
+          ],
+          "answer": 2,
+          "explanation": "老爺爺睡著了，她沒有叫醒他，自己把燈吹熄、把碗洗好才走。別的事情看得出她很認真，這一件才是在照顧別人。"
+        }
+      ],
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "紙破成四塊，把老爺爺編的那句話拼回去。",
+      "title": "老爺爺的口訣",
+      "cols": 1,
+      "pieces": [
+        "左腳跨上來是短，右腳跟",
+        "上來也是短，最後一大步，",
+        "好長好長，一步就走進",
+        "門裡來坐。"
+      ],
+      "explanation": "「跟」接「上來」，「走進」接「門裡」。左腳，右腳，一大步，就是短、短、長。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "蒂莉馬上在旅店門口走了一遍：左腳，右腳，一大步！她一步就跨過門檻，差點撞上瑪莎端來的湯。「我記住了！」她說，「短，短，長，進來！」",
+      "en": "Tilly walks to the door. Left foot, right foot, one big step! Short, short, long. Come in!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我有四隻腳耶。那我是不是要打「短、短、短、短」？",
+      "en": "I have four feet. Short, short, short, short?",
+      "listen": "feet",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那是「我需要幫忙」啦！",
+      "en": "That means, I need help!",
+      "listen": "help",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "天全黑了，你們跑回棧橋。圖莉還在小船上等。她把那張紙舉到燈下，看了好久，用手指輕輕摸著上面的字。“This is her writing.” 她說，這是瑪芮的字。",
+      "en": "You run back to Tully. She reads the old paper. This is her writing, she says.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "圖莉阿姨，那妳的簿子裡一定也有！說不定藏在後面！",
+      "en": "Look in your book, Tully! Maybe it is at the back!",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "蒂莉把新簿子從第一頁翻到最後一頁，又從最後一頁翻回來。沒有短、短、長。圖莉說，舊的那本像一塊磚頭，她嫌重，換了新的，就把舊的拿去墊鍋子了。",
+      "en": "Tilly looks and looks. It is not in the book. The old book was very big. The new book is small.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "“My grandma’s light is here. Look.” 我外婆家的燈也在裡面，妳看，在這一頁……咦？",
+      "en": "My grandma’s light is here. Look. Oh?",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "圖莉翻過去，又翻回來，最後把簿子拿得好近，鼻子都快碰到紙了。她外婆家的那一種，也不在裡面。她用了這本簿子十幾年，今天才發現。",
+      "en": "She looks again. Her grandma’s light is not there. She had this book for years. She did not know.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "sad",
+      "text": "“I know the book. I forgot my grandma’s light.” 整本簿子我都會背。外婆教我的，我卻忘了。",
+      "en": "I know the book. I forgot my grandma’s light.",
+      "listen": "grandma",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "大家都會同一種，是真的比較方便，也不會再撞船。只是老的那些，總要有一個地方記著才好。",
+      "en": "One book is good. The boats are safe. But who keeps the old lights?",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "choice",
+      "prompt": "圖莉想把老的打法留下來。你想怎麼幫她？",
+      "options": [
+        {
+          "text": "在新簿子最後一頁，把漢克家的抄上去",
+          "next": "d09a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "write-in-book"
+            }
+          ]
+        },
+        {
+          "text": "請圖莉一邊回想，一邊用手打給大家看",
+          "next": "d09b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ask-tully-hands"
+            }
+          ]
+        }
+      ]
+    },
+    "d09a": {
+      "type": "narration",
+      "text": "你借來漢克的筆，在最後一頁空白的地方寫：「短、短、長，進來。三燈港，管鐘的人家。」底下空了一大塊，圖莉說那裡要留給她外婆，等她想起來就補。",
+      "en": "You write on the last page. Short, short, long. Come in. Tully keeps some space for her grandma.",
+      "next": "d10"
+    },
+    "d09b": {
+      "type": "narration",
+      "text": "圖莉閉上眼睛，手放在燈蓋上，想了好久。她的手自己動了：短，長，短。「對了！」她喊，那是外婆叫她回來吃飯的燈！你趕快替她抄在最後一頁。",
+      "en": "Tully closes her eyes. Her hand moves. Short, long, short. Dinner is ready! You write it down.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "“Now you. Say it with the lamp.” 好了，換你打打看。你要說「你先走」。",
+      "en": "Now you. Say, “You first.”",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "choice",
+      "prompt": "你把手放在燈蓋上。「你先走」要怎麼打？",
+      "options": [
+        {
+          "text": "長、短",
+          "next": "d12a"
+        },
+        {
+          "text": "短、長",
+          "next": "d12b"
+        },
+        {
+          "text": "長、長",
+          "next": "d12c"
+        }
+      ]
+    },
+    "d12b": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "“Me first? No! We crash!” 你打成「我先走」了！我也先走，砰，兩條船就撞在一起了。再來一次。",
+      "en": "Me first? No! We crash!",
+      "next": "d11"
+    },
+    "d12c": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "“Stop? OK, I stop. Now I am cold.” 停下來？好，我停了。可是我一直停在這裡，好冷喔。再來一次。",
+      "en": "Stop? OK, I stop. Now I am cold.",
+      "next": "d11"
+    },
+    "d12a": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "smile",
+      "text": "“You first! Good. I go, you wait.” 我先走，你等一下。很好，兩條船都沒有事！",
+      "en": "You first! Good. I go, you wait.",
+      "listen": "wait",
+      "next": "d12e"
+    },
+    "d12e": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "我也要考他一題！現在是我爺爺的打法：客人在下雨天來了，你要打什麼？",
+      "en": "My turn! It rains. A guest is here. What do you say?",
+      "next": "d12f"
+    },
+    "d12f": {
+      "type": "choice",
+      "prompt": "照漢克爺爺的打法，請客人進來，要打……",
+      "options": [
+        {
+          "text": "短、短、長",
+          "next": "d12g"
+        },
+        {
+          "text": "長、短、長、短",
+          "next": "d12h"
+        }
+      ]
+    },
+    "d12h": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "這是塔上打的那一句。還沒打完，客人的襪子都溼了！想想看，左腳，右腳，然後呢？",
+      "en": "That is for the tower. It is too long. Left foot, right foot, then?",
+      "next": "d12f"
+    },
+    "d12g": {
+      "type": "line",
+      "speaker": "sailor",
+      "expr": "smile",
+      "text": "對了！我爺爺一定很喜歡你。他要是還在，會叫你再打一百遍。",
+      "en": "Yes! My grandpa would like you!",
+      "listen": "like",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "幼龍也想試。可是牠爪子太粗，掀不動蓋子，只好站在燈前面，把尾巴甩來甩去。光被牠遮住，又露出來，長，短，短，長，遠遠看，真的好像在說一句話。",
+      "en": "The dragon stands in front of the lamp. Its tail goes left and right. The light goes on and off.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "圖莉看著看著，臉紅到耳朵後面，趕快用頭巾把燈蓋住。“Do not say that to the captain!” 這一句絕對不可以對船長講！",
+      "en": "Tully’s face is very red. Do not say that to the captain!",
+      "listen": "captain",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "我說了什麼？我到底說了什麼？拜託告訴我嘛！",
+      "en": "What did I say? Please tell me!",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "笑完了，漢克把燈提到棧橋最前面。他說，港口裡會這種老打法的，只剩下五個老人了。再過幾年，說不定連短、短、長是什麼意思，都沒有人知道。",
+      "en": "Only five old people know this light now. Hank takes his lamp. He stands by the sea.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "大船的船尾亮了一下",
+      "text": "“The captain waits for the tower.” 圖莉先說清楚。船長要等的是潮塔。漢克的燈再亮，也不能算數。\n\n「我知道，」漢克說，「我只是想打給他們看。」\n\n他站好，把燈舉到胸前。\n\n「左腳，右腳，一大步。」蒂莉在旁邊小聲念。\n\n短，短，長。\n\n黑黑的海面上，光一閃一閃地過去。大船靜靜地停在礁石外面，沒有動。只有船身跟著海浪，一下高，一下低。\n\n漢克等了一下，又打了一次。你站在他旁邊，手上也有一盞燈，你跟著他一起打。短，短，長。\n\n打到第五次，漢克的手有點抖。他說，他小時候最喜歡坐在這裡看爺爺打燈。只要爺爺打完這三下，黑漆漆的海上就會慢慢出現一條船，船上的人都餓著肚子，瑪莎的婆婆就去加水煮湯。\n\n「看不懂也沒關係。」漢克說，「我只是想再打一次。」\n\n就在這時候，大船的船尾，最高的那個地方，有一盞燈亮了。\n\n它沒有打字，也沒有一閃一閃的。它就只是亮著，好像有一個人把燈舉起來，想把這邊看清楚。\n\n過了一會兒，燈慢慢地暗下去。\n\n圖莉站在小船上，張著嘴巴。\n\n「那是誰？」你問。\n\n她搖搖頭。那麼晚了，水手都睡了，船尾只有一個人會去。\n\n那個人剪著短短的白頭髮，風再大也不戴帽子。\n\n「船長看得懂嗎？」蒂莉問。\n\n“It is not in the book.” 圖莉說，簿子裡沒有這一種啊。\n\n她說完，自己也愣住了。",
+      "glossary": [
+        {
+          "word": "船尾",
+          "meaning": "船的最後面"
+        }
+      ],
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "蒂莉要把今天的事寫進筆記。照發生的年代，從最早排到現在。",
+      "items": [
+        "兩家人看錯了燈，兩條船一起沉了",
+        "十八歲的女孩借了一條小船",
+        "她到漢克家，跟老爺爺學燈",
+        "三十七家的燈合成一本簿子",
+        "新的一版變薄，老打法不見了"
+      ],
+      "explanation": "船先沉了，女孩才想去學燈。她一家一家學，漢克家是第二十三家。全部學完才有簿子，新的一版是後來的事。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "這三下雖然不能叫船進來，還是要有人會。蒂莉，妳明天再走一遍給我看。",
+      "en": "Maybe we cannot use it. But you must know it. Show me again tomorrow.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我現在就走！左腳，右腳，一大步！",
+      "en": "I can do it now! Left, right, one big step!",
+      "listen": "step",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "branch",
+      "if": {
+        "flag": "write-in-book"
+      },
+      "then": "end1",
+      "else": "end2"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "write-in-book",
+      "title": "漢克家的打燈方法抄進了新的簿子",
+      "entry": "漢克打燈說「進來」，圖莉打燈說「什麼」，打了三個晚上才發現看不懂對方。從前有個女孩划小船，學了十一年，把三十七家的燈合成一本。可是新的一版裡，沒有漢克家的，也沒有圖莉外婆家的。我們把短、短、長抄在最後一頁，底下留了空格給圖莉。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "ask-tully-hands",
+      "title": "圖莉的手想起了外婆家的燈",
+      "entry": "圖莉和漢克隔著海打燈，打了三個晚上，誰也看不懂誰。從前有個女孩划小船，學了十一年，把三十七家的燈合成一本。新的一版拿掉了老打法，圖莉以為自己忘光了，可是她一閉上眼睛，手就記得：短，長，短，回來吃飯。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}

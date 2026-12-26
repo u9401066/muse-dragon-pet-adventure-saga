@@ -8,13 +8,13 @@
   ],
   "grade": 3,
   "thread": "main",
-  "act": 4,
+  "act": 6,
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "瑪莎",
   "note": "珂拉的船牌上，剛好少了「從哪裡來」那一行，瑪莎也想不起自己的家鄉在哪裡。請你們帶著船牌，去問問刻牌子的伊妲。",
   "needs": [
-    "done:m3-ship-that-waits"
+    "done:m3-said-river-mouth"
   ],
   "cast": {
     "innkeeper": "瑪莎",
@@ -250,7 +250,7 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "sad",
-      "text": "昨天在棧橋上，我對海民說「我從……」，後面就說不下去了。我想了一整夜，還是想不起自己是從哪個渡口來的。",
+      "text": "那天在棧橋上，我對海民說「我從……」，後面就說不下去了。我想了一整夜，還是想不起自己是從哪個渡口來的。",
       "en": "I am from… where? I still cannot say it.",
       "next": "a03"
     },

@@ -1546,6 +1546,18 @@
 - 立繪：不畫，只有 `m3-thirty-one-boats--t01` 那張插圖
 - 外觀：`an eager eighteen-year-old apprentice girl from a shepherd family, wind-reddened forehead, hair loosely tied back, an oversized dark blue star-tower robe with sleeves rolled three times, plain shepherd shoes, holding a palm-sized slip of paper and a stub of charcoal`
 
+### 瑪芮十八歲的樣子 `maree-young`
+
+划小船一家一家學燈語的女孩，在圖莉說的往事裡出現。十八歲，女，1.65 公尺。就是後來的潮塔塔主瑪芮，長相照瑪芮的設定圖畫年輕三十六歲。
+
+- 臉與髮：頭髮紮成一條溼溼的辮子，臉晒得很黑，鼻子脫皮
+- 衣著：補過的短衫，褲管捲到膝蓋，光腳
+- 隨身物：一盞有蓋子的小船燈；用油布包著的一疊紙
+- 姿態與脾氣：站得穩，笑得少；別人潑她水，她擦擦臉，第二天又來
+- 關係：從小住在船上；跟漢克的爺爺學過三天燈
+- 立繪：不畫，只有 `m3-thirty-seven-lamps--t01` 那張插圖
+- 外觀：`a determined eighteen-year-old boat girl, sun-browned face with peeling nose, one damp braid, patched short shirt, trousers rolled to the knees, barefoot, standing steady in a small borrowed rowboat, holding a shuttered lamp and papers wrapped in oilcloth`
+
 ### 托維 `tovi`
 
 北山頭舊烽火臺的守火人，父親傳給她。十六年來天天換乾草，沒有點過一次火。四十一歲，女，1.70 公尺。
