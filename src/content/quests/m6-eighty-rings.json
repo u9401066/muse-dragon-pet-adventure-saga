@@ -1,0 +1,736 @@
+{
+  "questId": "m6-eighty-rings",
+  "title": "兩千人分成八十圈",
+  "curriculum": [
+    "數 N-6-3",
+    "社 Ce-III-2",
+    "綜 Cb-III-3"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 7,
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "奧娜",
+  "note": "一個人看不住兩千人。去年冬天圍著火數麥子的，是二十四個人。你想把廣場上的人，分成一圈一圈。",
+  "needs": [
+    "done:m6-own-walls"
+  ],
+  "cast": {
+    "glenn": "葛蘭",
+    "ona": "奧娜",
+    "granny-wa": "瓦奶奶",
+    "norm": "諾姆",
+    "niall": "尼爾",
+    "joseph": "約瑟",
+    "sophie": "蘇菲",
+    "kober": "寇爾",
+    "peg": "佩格",
+    "joanna": "喬安",
+    "dana": "丹娜",
+    "thomas": "湯瑪"
+  },
+  "beats": [
+    {
+      "object": "stone-measure",
+      "at": "a01",
+      "until": "b01",
+      "objective": "到廣場中間的石斗旁邊，想想怎麼把兩千個人分開"
+    },
+    {
+      "object": "ring-leaders",
+      "at": "b01",
+      "until": "c01",
+      "objective": "第一圈坐好了。去看圈長們怎麼數麥子"
+    },
+    {
+      "object": "scale-sentinel",
+      "at": "c01",
+      "until": "d01",
+      "objective": "塔底的門邊有一個很大的東西擋住路。進塔去看"
+    },
+    {
+      "object": "tally-wall",
+      "at": "d01",
+      "objective": "天快黑了，八十張紙都貼好了。去看那面牆"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ring-leaders",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "圈長們",
+      "at": [
+        13,
+        9
+      ],
+      "talk": [
+        "瓦奶奶在教隔壁那一圈：「數錯了不要擦掉，寫在旁邊。擦掉了，明天又會錯同一個地方。」",
+        "尼爾把他的規矩貼在帽子上：「一、不准說『應該是』。二、不准說『差不多』。」"
+      ]
+    },
+    {
+      "id": "scale-sentinel",
+      "kind": "npc",
+      "sprite": "stone",
+      "name": "天平衛士",
+      "at": [
+        9,
+        8
+      ],
+      "room": "tower-floor",
+      "talk": [
+        "牠的兩個秤盤都放在地上。左邊那個盤子裡有一隻麻雀在睡覺，牠連呼吸都很小聲。"
+      ]
+    },
+    {
+      "id": "tally-wall",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "八十張紙",
+      "at": [
+        15,
+        7
+      ],
+      "talk": [
+        "八十張紙從左邊貼到右邊，風一吹，整面牆都在響。",
+        "有的紙上有湯的印子，有的紙上有小孩的手印。每一張下面都有兩個簽名。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "stone-measure",
+      "talk": [
+        "石斗旁邊有八十顆小石子，排成十排，一排八顆。每一圈來借過斗，就把自己那一顆翻過來。"
+      ]
+    },
+    {
+      "object": "peg",
+      "talk": [
+        "第三十一圈，第二十五個。我坐在巴特的鍋子和一位雙橋來的先生中間，他們說我不可以站起來讓位。"
+      ]
+    },
+    {
+      "object": "lorren",
+      "talk": [
+        "第八十圈就在我的床邊。二十五個人擠在這裡，我一動，大家就問我腿痛不痛。"
+      ]
+    },
+    {
+      "object": "queue-board",
+      "talk": [
+        "木板上寫著：「不用排隊了。找到你的那一圈，坐下來就好。」"
+      ]
+    },
+    {
+      "object": "glenn",
+      "talk": [
+        "昨天晚上我走了一圈，走了八十圈。……我說的是八十個圈，不是走八十次。喬安說這句話要重寫。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月二十三日早上，你睡得很飽，坐在石斗旁邊啃一塊奧娜的蘿蔔餅。牆上寫了七個鎮的數目，木板上寫了四個人的名字，塔底有一根木棍。三樣都很好用，你卻覺得還少了什麼。",
+      "en": "It is September twenty-third, and you slept well. You sit by the stone measure and eat a cake. Three good ideas, but something is still missing.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "廣場另外一頭又有人吵起來了。有個人說他那一鎮要先領，因為路最遠。另外一個人說憑什麼。你看不見他們的臉，中間隔著一千多個人，你只看見很多帽子，一頂一頂轉過去看。",
+      "en": "Across the square, two people begin to shout. You cannot see their faces. You only see many, many hats, all turning to look.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "昨天晚上換班的只有四個人，那塊木板就夠用了。……兩千個人的木板，要掛多高？",
+      "en": "Last night only four people changed places, and one board was enough. For two thousand people, how high must the board be?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你想起穀窖。去年冬天，大家圍著火數一袋麥子，誰怕冷，誰打呼，誰偷偷把自己的餅分給小孩，你全都知道。那個時候一共二十四個人，一個火堆就坐得下。",
+      "en": "You think about last winter. You all sat around one fire and counted one sack of wheat. There were only twenty-four of you, and you knew everyone.",
+      "listen": "fire",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "二十四個人，每一個人的味道我都背得出來。兩千個我就背不出來了，鼻子會打結。",
+      "en": "I knew the smell of all twenty-four people. I cannot remember two thousand. My nose would get tired.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你把餅塞進嘴裡，撿了一根樹枝，在地上畫一個圈。一圈坐二十五個人，剛好一堆火。兩千除以二十五，你算了兩次，八十。你抬起頭看廣場，在心裡把八十個圈擺上去，擺得下。",
+      "en": "You draw a circle on the ground. Twenty-five people can sit around one fire. Two thousand divided by twenty-five is eighty. There is room for eighty circles here.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "八十圈，就是有八十個地方可以出錯。",
+      "en": "Eighty circles means eighty places where things can go wrong.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "葛蘭不知道什麼時候站在你後面，手上拿著他的斗。他看地上那個圈，看得很認真，不像在笑你。你說，一個人記的時候，只有一個地方可以出錯，可是一錯就錯兩千個人。",
+      "en": "Glenn is standing behind you. \"With one writer there is only one place,\" you say. \"But then one mistake can hurt two thousand people.\"",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "……坐在同一圈的，是哪些人？",
+      "en": "Who will sit in the same circle?",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "他沒有說不行，他問的是下一題。你看著地上的圈。",
+      "options": [
+        {
+          "text": "「同一鎮的坐一起，大家本來就認識。」",
+          "next": "a10a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "g6-same-town-first"
+            }
+          ]
+        },
+        {
+          "text": "「不認識的坐一起，誰也不會幫誰騙人。」",
+          "next": "a10b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "g6-strangers-first"
+            }
+          ]
+        }
+      ]
+    },
+    "a10a": {
+      "type": "narration",
+      "text": "葛蘭說，他從前也是這樣想的，一鎮一鎮地分，報上來的數目每次都很漂亮，漂亮得讓他睡不著。寇爾在旁邊說，那就兩種都試試看，今天天氣好，坐錯了，站起來拍拍屁股就好。",
+      "en": "Glenn says he did it that way for years. The numbers were always beautiful, and that worried him. \"Then let us try both,\" says Kober.",
+      "next": "a11"
+    },
+    "a10b": {
+      "type": "narration",
+      "text": "葛蘭說，他也想過，可是他想到自己第一次來衡塔，誰也不認識，看見有人算錯了，回家想了三天才敢說。寇爾在旁邊說，那就兩種都試試看，今天天氣好，坐錯了，站起來就好。",
+      "en": "Glenn says that when he was new here, he once saw a mistake. He was too shy to say it for three days. \"Then let us try both,\" says Kober.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你去找了五十個願意坐下來的人，搬了一百袋麥子出來，兩邊各放五十。消息傳得很快，沒有事做的人全都圍過來看，連吵著要先領的那兩個也不吵了，擠在前面，還幫忙把後面的人往後推。",
+      "en": "You find fifty people, and you put out fifty sacks for each group. Everyone comes to watch. Even the two angry men stop shouting.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "兩個都坐錯了的圈",
+      "text": "我先說同一鎮的那一圈，因為比較好笑。\n\n坐下來的是松尾鎮的二十五個人。他們一坐下就很熱鬧，有人拿出瓜子，有人問隔壁家的豬生了沒有。阿福的太太拍拍阿福的肩膀，跟大家說，他現在有名字了，以後不准再叫他「欸」。全圈的人就一起叫了一聲：「阿福！」叫得好大聲，阿福把臉藏到帽子裡去了。\n\n數麥子只用了一下子。有人喊：「五十！」二十四個人說對、對、對，兩個人就把名字簽好了。\n\n「好快。」你說。\n\n「我們鎮上的人，心都在一起嘛。」喊五十的那位先生很得意。\n\n這時候，達克蹲了下來。他把手伸到那位先生的屁股後面，拉出一個麻袋。那個麻袋本來就靠在他的背後，外面還蓋著一條毯子。\n\n「我數是五十一。」達克說。\n\n那位先生的臉紅了。他說，喔，這一袋啊，這一袋是他坐下來以前順手搬的，想說背後墊一下比較舒服，等一下就會說的。旁邊的人都低頭吃瓜子。你一個一個看過去，問：「你們都看到了嗎？」有一位奶奶小聲說看到了。又有一位大哥說，看到了，可是他是我姊夫。\n\n「他去年幫我修過屋頂。」另外一個人說。\n\n「他太太是我的老師。」\n\n「我也有看到，」吃瓜子的那一位說，「我想說，等他自己講嘛，大家都是鄰居，明天還要一起回去，路上還要走三天，要是現在講出來，那三天怎麼走？」\n\n「他人很好的。」阿福說，說完看了看他太太，又補了一句，「可是，是五十一沒有錯。」\n\n二十四個人都看見了，二十四個人都沒有說。他們沒有要騙誰，他們只是都在等別人先開口，等著等著，兩個名字就簽上去了。那位先生把毯子摺好，把那一袋搬回去，走回來的時候腳步很重。他坐下以後，隔壁的大哥分了一把瓜子給他，兩個人都沒有說話，一起把瓜子吃完了。\n\n再來是全部都不認識的那一圈。\n\n二十五個人，是從隊伍的這裡那裡一個一個請來的，沒有兩個人來自同一個地方。他們坐得很開，中間都空著一點，每個人把手放在自己的膝蓋上，像第一天去上學。有一個人的鞋帶鬆了，隔壁的人看見了，想告訴他，又不知道要怎麼叫他，就一直看著那條鞋帶。你等著他們開始，等了好久，才想起來他們也在等你。\n\n「可以數了。」你說。\n\n一位戴眼鏡的先生站起來，數了一遍，聲音很小，後面幾袋簡直是用嘴唇在數。「四十七。」他說。\n\n你剛剛自己搬的，你知道是五十。你看看左邊，左邊的人看著地上。你看看右邊，右邊的人在拔草。沒有人點頭，也沒有人搖頭。戴眼鏡的先生等了一會兒，自己也覺得怪怪的，又說：「大概吧。」\n\n「有沒有人覺得不是四十七？」你問。\n\n沒有人回答。過了好久，坐在最邊邊的一個小女生把手舉起來，只舉到耳朵旁邊。\n\n「我可以去上廁所嗎？」她說。\n\n圍著看的人都笑出來了，圈裡的二十五個人也笑了，笑完以後，坐得比剛才近了一點點。後來有一個人才說，他數的是五十，可是他想，這位先生戴著眼鏡，一定比較會數。說完，馬上又有七個人說，他們數的也是五十。\n\n「你們怎麼剛才不說？」小龍問。\n\n那七個人互相看了看。\n\n「不熟嘛。」他們說。",
+      "glossary": [
+        {
+          "word": "順手",
+          "meaning": "做別的事的時候，剛好一起做"
+        },
+        {
+          "word": "得意",
+          "meaning": "覺得自己很棒，很高興"
+        }
+      ],
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "熟的不好意思說，不熟的也不好意思說。……我們鎮上那面牆，就是這樣描了十七年的。",
+      "en": "Friends are too shy to say it, and strangers are too shy too. That is how I painted one wrong wall for seventeen years.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "你在地上那個圈裡，畫了五個小圓點，一個圓點是一家人。自己家裡有人作伴，就敢開口。旁邊坐著別的地方來的人，就不敢隨便。你把其中兩個圓點塗黑，抬頭看葛蘭。",
+      "en": "You draw five small dots in the circle. Each dot is one family. Two of the dots are black. They come from another town.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "一圈五家，二十五個人，至少要有兩個地方的人。葛蘭蹲下來，從你手上接過樹枝，在圈的外面又畫了兩條短短的線，一條長，一條短。「兩個人簽名。」他說，「不能是同一家，也不能是同一個地方。」",
+      "en": "Five families in one circle, from two places or more. Glenn takes your stick. \"Two people must sign,\" he says, \"and they must come from different places.\"",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "先坐一圈給我看。",
+      "en": "Show me one circle first.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "第一圈就坐在石斗旁邊。奧娜種了二十年的田，說話不大聲，可是她一開口，大家就會停下來聽，所以請她當圈長。她身邊擠著四個人，你一看見他們，手上的樹枝就掉了。",
+      "en": "The first circle sits by the stone measure, and Ona leads it. Then you see who is next to her, and you drop your stick.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "granny-wa",
+      "expr": "smile",
+      "text": "我們昨天晚上才到的，看你在睡覺，沒有叫你。怎麼長高了？過來，頭低一點，讓我摸一下。",
+      "en": "We came last night, but you were asleep. Look how tall you are! Come here and put your head down. Let me touch it.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "瓦奶奶圍著那條好長的圍巾，兩隻襪子還是不同顏色。諾姆站在她後面，肩膀比去年寬了一點。尼爾九歲了，耳朵上夾著一截筆，很正式地跟你握手，握完，在紙上打了一個勾。",
+      "en": "Granny Wa still wears two different socks. Norm stands behind her. Niall is nine now, and he shakes your hand like a grown man.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "niall",
+      "text": "我做了一張表，要跟誰打招呼都寫在上面，才不會漏掉。你是第四個。第一個是巴特，因為他手上有餅。",
+      "en": "I made a list of people to say hello to. You are number four. Bart was number one, because he had a cake in his hand.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "圈裡還有兩個人，面對面坐著，一個是瘦瘦的老人，一個是圍巾圍了三圈的女孩。兩個人中間明明什麼都沒有，老人卻站起來，在女孩的旁邊拍了拍地，好像那裡擺著一張凳子，要拉開來。",
+      "en": "Two more people sit face to face, a thin old man and a girl with a long red scarf. He pats the ground next to her, as if a chair were there.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "joseph",
+      "text": "對面好。",
+      "en": "Hello, over there.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sophie",
+      "text": "好！……寇爾叔叔說，一圈至少要兩個地方的人。那我們對門村，算一個地方，還是兩個？",
+      "en": "Hello! Kober says a circle needs people from two places. Is our village one place or two?",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "沒有人答得出來。對門村的人一半住西邊山上，一半住東邊河邊，走路要六天，可是吃飯的時候都把對面的凳子拉開。尼爾想了很久，在紙上寫：「一個，可是很寬。」",
+      "en": "No one knows. Half of the village lives in the west, and half lives in the east. Niall writes on his paper, \"One place, but a very wide one.\"",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "五十袋麥子搬過來，疊在圈的正中間。奧娜請諾姆先數。諾姆一袋一袋拍過去，拍得很老實，數完回頭說：「四十九。」葛蘭站在圈外，兩隻手放在背後，你看見他的手指動了一下。",
+      "en": "Fifty sacks go in the middle. Norm counts them one by one and touches each sack. \"Forty-nine,\" he says. Outside the circle, Glenn's fingers move.",
+      "listen": "fifty",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "第二個是蘇菲，她數得很快，五十一。第三個是約瑟，他數得很慢，數到一半，小龍打了一個噴嚏，他停下來說了一聲「保重」，再接著數，四十八。三個人數了三遍，三個數目。",
+      "en": "Sophie counts very fast and gets fifty-one. Joseph is slow. The dragon sneezes, he says \"Bless you,\" and he gets forty-eight.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "太好了，平均一下！",
+      "en": "Great! Let us take the middle one!",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "有人說，那就寫五十吧，反正大家心裡都知道是五十。奧娜把筆拿起來，還沒有寫，一隻皺皺的手伸過來，按在紙上。瓦奶奶不認得字，可是她看得懂筆要往哪裡去。",
+      "en": "\"Just write fifty,\" someone says. \"We all know it is fifty.\" But a small old hand comes down on the paper and stops the pen.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "granny-wa",
+      "text": "三個都寫。",
+      "en": "Write all three.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "norm",
+      "text": "媽，寫三個不一樣的，人家會笑我們連五十袋都不會數。",
+      "en": "Mom, people will laugh at us. They will say we cannot even count to fifty.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "granny-wa",
+      "text": "笑就笑嘛。你小時候說餅吃了兩塊，我摸你的肚子，明明就是四塊。你要是跟我說四塊，我還要罵你嗎？……我會罵，可是我就知道你肚子為什麼痛了。",
+      "en": "Let them laugh. When you were small, you said you ate two cakes, but it was four. If you tell me the true number, I know why your stomach hurts.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "諾姆的耳朵紅了，圈裡的人都笑起來，連不認識他的人也笑了。奧娜把三個數目都寫上去。這一次換兩個人一起數，一個人用手摸，另外一個人摸到一袋就放一顆小石子。二十五個人都閉著嘴巴聽。",
+      "en": "Everyone laughs, and Ona writes all three numbers. This time two people count together. One touches a sack, and the other puts down a small stone.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "第一圈的紙",
+      "text": "【第一圈】圈長：奧娜。五家，二十五人。\n白樺、對門村、山南。\n\n第一次，四十九。諾姆數的。\n　　（有一袋瓦奶奶坐在上面，他沒有看到。瓦奶奶說她有舉手，沒有人理她。）\n第二次，五十一。蘇菲數的。\n　　（有一袋是尼爾家的棉被。）\n第三次，四十八。約瑟數的。\n　　（數到二十九的時候跟小龍說「保重」，回來從二十七接下去。）\n第四次，五十。\n　　第四次兩個人一起數。約瑟摸袋子，蘇菲放石子。\n\n我們這一圈的冬糧，五十袋。沒有多，沒有少。\n一圈二十五個人，一天吃五十瓢。一袋九十瓢，所以一天吃九分之五袋。\n\n簽名：奧娜（白樺）、約瑟（對門村）\n（尼爾寫在最下面：為什麼不把前面三個擦掉？因為擦掉了，就不知道我們是怎麼變對的。）",
+      "questions": [
+        {
+          "id": "m6-eighty-rings-p01-1",
+          "level": "infer",
+          "prompt": "約瑟第三次數，為什麼會數出四十八？",
+          "choices": [
+            "有兩袋麥子給別人先搬走了",
+            "他把尼爾家的棉被也算進去",
+            "數到一半分心，有兩袋沒算到",
+            "瓦奶奶坐在兩袋麥子的上面"
+          ],
+          "answer": 2,
+          "explanation": "他數完二十九，停下來說話，回來卻從二十七接下去，後面每一袋都少算兩個，所以五十變成四十八。"
+        },
+        {
+          "id": "m6-eighty-rings-p01-2",
+          "level": "infer",
+          "prompt": "這一圈一天吃九分之五袋，五十袋可以吃幾天？",
+          "choices": [
+            "九十天",
+            "四十五天",
+            "二十八天",
+            "五十五天"
+          ],
+          "answer": 0,
+          "explanation": "50 ÷ 5/9 ＝ 50 × 9/5 ＝ 90。五十袋剛好吃九十天，就是一整個冬天。"
+        },
+        {
+          "id": "m6-eighty-rings-p01-3",
+          "level": "interpret",
+          "prompt": "尼爾說「就不知道我們是怎麼變對的」。留下前面三個數目，最有用的地方是什麼？",
+          "choices": [
+            "可以看出圈裡誰最不會數數",
+            "紙上寫滿了字，看起來比較認真",
+            "可以把四個數目加起來再平均",
+            "看得出錯在哪裡，下次可以避開"
+          ],
+          "answer": 3,
+          "explanation": "每個錯的數目旁邊都寫了原因：沒看到、算錯東西、分心。知道了原因，他們才想到要兩個人一起數。"
+        },
+        {
+          "id": "m6-eighty-rings-p01-4",
+          "level": "evaluate",
+          "prompt": "如果你是葛蘭，看到這張紙有三個錯的數目，哪一種想法最有道理？",
+          "choices": [
+            "連數四次的人不可靠，應該換一圈人來數",
+            "他們肯把錯寫出來，第四個數目反而可以相信",
+            "只要最後是對的，前面寫什麼都沒有關係",
+            "紙上太亂了，應該請喬安重新抄一張乾淨的"
+          ],
+          "answer": 1,
+          "explanation": "只寫「五十」，你不知道他們是數出來的，還是猜的。把錯的過程也寫出來，別人才能檢查，才有理由相信。"
+        }
+      ],
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "葛蘭把紙拿過去，從第一行看到最後一行，又回到第一行。你知道他在想什麼，因為他的簿子上從來沒有這種東西，他的簿子每一頁都只有一個數目。",
+      "en": "Glenn reads the paper twice. You know what he is thinking. In his books there is only ever one number on each line.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "三個錯的，一個對的，全部寫在上面。……這一張要是貼出去，別人不會怕嗎？",
+      "en": "Three wrong numbers and one right one, all on one page. If you put this up, will it not scare people?",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "line",
+      "speaker": "granny-wa",
+      "text": "我不識字，我看不懂寫什麼。可是我看得懂有人數了四遍。數一遍的，我才怕呢。",
+      "en": "I cannot read. But I can see that someone counted four times. If someone counted only once, that would scare me.",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "narration",
+      "text": "葛蘭沒有再問。他走到塔門口，把右邊那扇關了十天的門也推開了，兩扇門碰到牆壁，咚的一聲。「一圈一圈來。」他跟外面的人說，「一圈五十袋，自己搬，自己數。」",
+      "en": "Glenn asks no more. He goes to the tower and opens the door he closed ten days ago. \"One circle at a time,\" he tells everyone. \"Fifty sacks each. Count them yourselves.\"",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "narration",
+      "text": "第一圈的人站起來，分開去教別的圈。諾姆教第二圈，瓦奶奶教第三圈，尼爾教第四圈。第四圈有二十五個大人，尼爾站到木箱上，才看得到最後面的人。",
+      "en": "Now the people of circle one go and teach the others. Niall teaches circle four. He has to stand on a box to see them all.",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "line",
+      "speaker": "niall",
+      "text": "第一條，不准說「應該是」。第二條，不准說「差不多」。第三條，要上廁所的現在先去。",
+      "en": "Rule one: do not say \"maybe.\" Rule two: do not say \"almost.\" Rule three: if you need the toilet, go now.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "下午，搬到第三十幾圈的時候，塔裡傳來好大一聲，地都震了一下。搬麥子的人從門口退出來，說裡面有一根石柱自己走出來了。你叫大家先放下袋子，跟希爾薇一起跑進去。",
+      "en": "In the afternoon there is a very loud sound from the tower. People run out. \"A stone post in there is walking!\" they say.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "牠比門還要高，本來一直站在大秤後面的暗處，大家都把牠當成柱子。牠兩隻手臂就是一座天平，左手的盤子堆滿了麥子，右手的盤子裡是一大把舊名牌，叮叮噹噹地響。",
+      "en": "It is taller than the door. Its two arms are a big scale with two pans. One pan is full of wheat. The other is full of old name tags.",
+      "listen": "pans",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "牠兩邊都不肯放下來。……你看右邊那個盤子，裡面有一個人！",
+      "en": "It will not put down either side. Look at the right pan. There is someone in it!",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "名牌中間坐著小栗。他大概是跟著搬麥子的人溜進來的，看見盤子低低的，就爬上去坐。現在盤子升到半空中，他抓著邊邊，沒有哭，只是一直說：「下面，下面。」",
+      "en": "Lorren's little boy is sitting there with the name tags. He climbed in by himself. Now the pan is high in the air, and he says, \"Down, down.\"",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "衛士把左邊的麥子舉高，又放低，又舉高。牠量過全國每一袋麥子，從來沒有算錯，可是牠量不出來，要放多少袋麥子，才會跟一個三歲的孩子一樣重。牠急得全身的石頭都在抖。",
+      "en": "The stone guard lifts the wheat up and down. It has weighed every sack in the country. But how much wheat is the same as one small child?",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "不要動！我來接你！你跳下來也可以，我的背很軟！……好吧，沒有很軟！",
+      "en": "Do not move! I will catch you! You can jump on me. My back is very soft! Well, it is not very soft!",
+      "next": "b1"
+    },
+    "b1": {
+      "type": "battle",
+      "foe": "scale-sentinel",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "牠的真名回到牠身上，刻在胸口，一個字一個字亮起來：「輕重分明先問人命。」牠把右邊的盤子慢慢放到地上，放得好輕，連名牌都沒有響。小栗自己爬出來，走去抱住小龍的腳。",
+      "en": "Its true name shines on its chest. Very slowly, it puts the right pan on the floor. The little boy climbs out and holds the dragon's leg.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "有幾片石板從牠的肚子上掉下來，大概是剛才震裂的。葛蘭蹲在地上撿，撿了兩片，手停在半空中。石板的背面有刻字，刻得很深，字的樣子比這座塔還要老。",
+      "en": "Some flat pieces of stone fall from its body. Glenn picks them up. There are old words on the back of them.",
+      "next": "m1"
+    },
+    "m1": {
+      "type": "mend",
+      "prompt": "幫葛蘭把石板照順序拼回去，看看上面寫了什麼",
+      "title": "衛士肚子上的石板",
+      "cols": 1,
+      "pieces": [
+        "量糧以前，先數人。人還沒",
+        "有到齊，斗就不可以打開。小",
+        "孩算一個，睡著的也算一個。麥",
+        "子少了，明年還可以再種。人",
+        "少了一個，就把兩邊的秤盤都",
+        "放下來，先出去找他。"
+      ],
+      "explanation": "「人還沒」接「有到齊」，「小」接「孩」，「麥」接「子少了」，「人」接「少了一個」，「都」接「放下來」。前面說先數人，後面說少了人要怎麼辦。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "這塊石板缺了好多年，我來的時候就只剩下兩個字，「量糧」。我一直以為，上面寫的是斗要多大。",
+      "en": "Those stones were broken before I came here. We could read only two words, \"Measuring grain.\" I always thought it was about the size of the measure.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "……我也是。",
+      "en": "So did I.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "他的手掌蓋在「先數人」那三個字上面，蓋了好一會兒，才拿開。衛士低下頭看他，把左邊的盤子也放到地上，然後站回原來的地方，讓出一條路，剛好夠兩個人並排抬一袋麥子走過去。",
+      "en": "He puts his hand over the words \"Count the people first.\" The guard puts down its other pan too, and it moves out of the way.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "一隻麻雀從門口飛進來，在空盤子裡找到三粒麥子，吃完了也不走。衛士動都不敢動。搬麥子的人從旁邊經過，都把腳步放輕，走到外面才說：「你看到牠的臉了嗎？牠好緊張。」",
+      "en": "A small bird flies in and sits in the empty pan. The big guard does not dare to move. Everyone walks past very softly.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "太陽快下山的時候，最後一圈也貼好了。塔門旁邊的木板不夠大，寇爾又接了四塊上去。八十張紙有大有小，有的寫在布上，有一張寫在鍋蓋上，巴特說那個鍋蓋明天早上要還他。",
+      "en": "When the sun goes down, eighty papers are on the wall. Some circles wrote on cloth. One circle wrote on the lid of Bart's pot.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你從左邊開始看。你沒有要改什麼，你只是想看看，兩千個人把自己寫下來，是什麼樣子。看到中間，你的腳步慢下來，往回走了兩張。希爾薇看你的臉，就知道你找到了什麼。",
+      "en": "You read from the left. You only want to see what it looks like. In the middle you stop and walk back two papers. You found something.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "牆上八十張紙，抄下其中六張",
+      "text": "（木板最上面寫著：八十圈，八十張，兩個人簽名。一家幾個人，照圈裡坐的順序寫。）\n\n【第七圈】石磨、松尾。\n六、五、五、四、五，一共二十五人。五十袋。\n簽名：湯瑪、阿福\n\n【第十二圈】銅鍋、七井。\n四、七、三、六、五，一共二十五人。五十袋。\n簽名：約拿、達克（畫了一個圓圈和一根棍子）\n\n【第二十三圈】楊樹、雙橋。\n五、五、五、五、五，一共二十五人。五十袋。\n（本來有一家寫八個人，後來改了。有三個弟弟的男孩說：「我先寫兩個以後的。」）\n簽名：貝倫、賣掃把的老木\n\n【第三十一圈】白樺、雙橋。\n六、四、五、五、四，一共二十五人。五十袋。\n（有一位太太說，不用寫她，她坐在外面就好。）\n簽名：敏娜、馬丁\n\n【第四十六圈】榆林。\n五、六、四、五、五，一共二十五人。五十袋。\n簽名：漢姆、漢姆\n\n【第八十圈】長坡、楊樹。在煮湯的棚子裡數的。\n六、五、四、五、五，一共二十五人。五十袋。\n簽名：羅倫（請丹娜寫的）、漢斯",
+      "questions": [
+        {
+          "id": "m6-eighty-rings-p02-1",
+          "level": "infer",
+          "prompt": "把每一圈五家的人數加起來，哪一圈跟自己寫的「二十五人」不一樣？",
+          "choices": [
+            "第七圈",
+            "第十二圈",
+            "第三十一圈",
+            "第八十圈"
+          ],
+          "answer": 2,
+          "explanation": "6＋4＋5＋5＋4＝24。第三十一圈只寫了二十四個人，少的就是那位說不用寫她的太太。"
+        },
+        {
+          "id": "m6-eighty-rings-p02-2",
+          "level": "infer",
+          "prompt": "第四十六圈的數目都對，為什麼還是要請他們重貼？",
+          "choices": [
+            "都是同一個地方的人，簽名的也是同一個",
+            "他們的字寫得太小，別人都看不清楚",
+            "榆林離衡塔太遠，不應該自己分成一圈",
+            "他們沒有寫清楚是在哪裡數的麥子"
+          ],
+          "answer": 0,
+          "explanation": "規矩是至少兩個地方的人，還要不同地方的兩個人簽名。這一圈全是榆林人，漢姆一個人簽了兩次，等於沒有別人看過。"
+        },
+        {
+          "id": "m6-eighty-rings-p02-3",
+          "level": "interpret",
+          "prompt": "「二十五人、五十袋」都寫對了，第三十一圈的錯卻最讓你在意。最可能是為什麼？",
+          "choices": [
+            "他們多拿了兩瓢麥子，會害別人不夠吃",
+            "他們的圈排在木板中間，最容易被人看到",
+            "他們算術不好，連五個數字都加不起來",
+            "有一個人就在旁邊，紙上卻沒有寫到她"
+          ],
+          "answer": 3,
+          "explanation": "麥子一袋也沒有少，少的是一個人。她自己說不用寫，別人就真的沒有寫，跟你上次漏掉羅倫一家很像。"
+        },
+        {
+          "id": "m6-eighty-rings-p02-4",
+          "level": "evaluate",
+          "prompt": "有人說：「她自己說不用寫的，那就不用寫。」你覺得呢？",
+          "choices": [
+            "對，每個人都可以決定要不要在紙上",
+            "不對，沒寫的話，下次分糧時就沒有人記得她",
+            "對，反正袋數是對的，少一個名字沒有差別",
+            "不對，因為二十四加起來比二十五難算很多"
+          ],
+          "answer": 1,
+          "explanation": "她客氣，不想麻煩別人。可是紙是給沒有見過她的人看的，今天不寫，明年照著紙分糧，就真的少一份。"
+        }
+      ],
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "佩格果然坐在第三十一圈的外面，離火堆有五步，抱著她的袋子，看別人喝湯。你問她怎麼不坐進去，她說沒有關係，每一圈都剛好二十五個，她是多出來的那一個。",
+      "en": "Peg is sitting outside circle thirty-one. \"Every circle has twenty-five people,\" she says. \"I am one too many. It is all right.\"",
+      "listen": "twenty-five",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "你說不會多。八十乘以二十五就是兩千，全部的人都在裡面了，要是有一個人多出來，一定有一圈少了一個。她眨了眨眼睛，回頭看那一圈人，嘴唇動來動去，一個一個數過去。",
+      "en": "\"That cannot be,\" you say. \"Eighty times twenty-five is two thousand. If you are outside, then one circle is missing a person.\" She looks back and begins to count.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "peg",
+      "expr": "surprised",
+      "text": "……二十四。",
+      "en": "Twenty-four.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "巴特拿著勺子走過來，看了看，用腳把一塊木頭踢到火堆旁邊，剛好踢進那個空的地方。圈裡的人往兩邊挪了挪。敏娜拿著筆站起來，把第一家的「六」後面，加上一行。",
+      "en": "Bart kicks a piece of wood into the empty place by the fire. The people move over a little. Someone takes a pen and walks to the wall.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "那後面的人……後面沒有人了喔？那好。那我就坐一下。",
+      "en": "And the people behind me? Oh, there is no one behind me. All right. Then I will sit for a little while.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "葛蘭看完八十張紙",
+      "text": "那天晚上，衡塔的廣場上有八十堆火。從前這裡一到晚上就黑漆漆的，只有塔頂帳房那一扇窗是亮的。\n\n我飛上去看過。從上面往下看，好像有人把天上的星星掃下來，一堆一堆放在地上，放得很整齊，因為你畫線的時候用了繩子。每一堆火旁邊都有一圈黑黑的人影，有的圈在唱歌，有的圈在吵架，有一圈二十五個人全部睡著了，只有一個小嬰兒醒著，自己在看火。\n\n巴特一個人煮了兩千人的湯。其實不能說一個人，他說洗蘿蔔的有三十個，搬水的有二十個，在旁邊問他好了沒有的有一百個。湯一人一瓢，八十圈輪流來端，端到第六十圈的時候，他說鍋底有一點焦，問有沒有人喜歡吃焦的，結果有四圈的人舉手，差一點打起來。他洗鍋子洗到半夜，累得坐在鍋子裡睡著了。\n\n葛蘭是在大家開始打呼的時候，拿著燈走到牆前面的。\n\n你本來也睡了，是喬安把你搖醒的。她指指外面，沒有說話。你抱著毯子坐到門口的石階上，看見一盞小燈，停在八十張紙最左邊的那一張前面。\n\n第一張他早上就看過了，他還是從第一行看起。四十九，五十一，四十八，五十。看完，他把燈往右邊移一點，看第二張。他看得很慢，嘴唇會動，手指在袖子裡算。五家的人數加起來，二十五。二十五乘以二，乘以九十，再除以九十。每一張他都這樣算一遍。\n\n你以為他算到有錯的就會停下來。他真的停下來過。第四十六圈那一張，漢姆兩個字寫了兩遍，傍晚重貼過，上面那個漢姆還在，下面那個畫掉了，旁邊寫了「蘿絲（石磨），路過，我數過了，沒有錯，他們的湯太鹹」。葛蘭的燈在那裡停了好一會兒。你看見他把手伸進袖子裡，你知道那裡有一枝筆，他一輩子都帶著一枝筆。\n\n他把筆拿出來，看了看，又放回去了。\n\n第三十一圈那一張，他念出了聲音：「六、四、五、五、四，加一。」他說：「二十五。」\n\n寇爾本來在第三班，他走過去，站在葛蘭旁邊，問要不要換人看。葛蘭搖搖頭。寇爾想了一下，說：「那我不換你，我陪你看。這個木板上沒有寫，可是應該也可以。」他把自己那盞燈也舉起來，讓光照得寬一點，兩個人一起往右邊移。你後來也走過去了，抱著毯子，跟在後面。沒有人說話，只有紙在風裡響。\n\n看到最後一張，天邊已經有一點白了。\n\n那是第八十圈，寫在一塊麵粉袋的布上，貼得很低，因為貼的人個子小。字是丹娜寫的，一筆一筆用力得把布都戳破了。第一家，六個人。她在「六」的旁邊，把六個名字都寫上去了，羅倫，媽媽的名字，她自己，弟弟，妹妹，小栗。最後面多寫了一行，沒有人叫她寫：\n\n「第十九戶。我們自己寫的。」\n\n葛蘭蹲了下來，因為那張布貼得太低了。他蹲在那裡，把燈放在地上。他看了好久好久，久到燈油都燒完了，火苗跳了兩下，熄掉了，他也沒有發現。天已經夠亮了，不用燈也看得見。\n\n「一張也不用改。」他說。\n\n他站起來的時候，膝蓋響了一聲，寇爾扶了他一把。他往塔裡走，走了幾步，又回過頭來，好像忘了拿什麼東西。那面牆上有八十張紙，一百六十個簽名，他從頭找到尾，才想起來，沒有一個是他的。",
+      "glossary": [
+        {
+          "word": "路過",
+          "meaning": "經過一個地方，沒有要停下來"
+        },
+        {
+          "word": "戳破",
+          "meaning": "用尖的東西刺出一個洞"
+        }
+      ],
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "他看起來好奇怪。像把一個很重的東西放下來，手還舉著，不知道要放哪裡。",
+      "en": "He looks strange. It is like when you put down something heavy, but your arms are still up in the air.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "你把毯子分一半給小龍。廣場上開始有人醒來，八十堆火剩下八十堆灰，還溫溫的。有人在找鞋子，有人打著哈欠跟隔壁那一家說早安，叫的是對方的名字。",
+      "en": "You share your blanket with the dragon. People in the square begin to wake up. They say good morning to the family next to them, and they use their names.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "eighty-fires",
+      "title": "牆上多了八十張紙，不用我改",
+      "entry": "一個人看不住兩千個人，我們就分成八十圈，一圈二十五個。同一鎮的不好意思說，不認識的也不好意思說，要混在一起坐才行。第一圈數了四次，四個數目都留著。佩格坐在外面，我們找到少一個人的那一圈。葛蘭看完八十張紙，天都亮了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    }
+  }
+}

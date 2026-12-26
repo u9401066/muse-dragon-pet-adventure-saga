@@ -4416,6 +4416,13 @@
 - 衣著：爸爸的背心當外套穿，下襬蓋到膝蓋
 - 地圖：不上地圖，只有臺詞（先借用 `boy`）
 - 外觀：`a scruffy boy of seven, round nose, hair like a bird's nest, one missing front tooth, wearing his father's vest as a coat down to his knees`
+### 圈長們 `ring-leaders`
+〈衡塔〉。帶大家分圈數麥子的人：瓦奶奶、諾姆、尼爾，站在一起。三個人的長相照各自的條目。
+- 地圖：先借用 `elder`。希望改畫一張三個人的合照立牌：瓦奶奶在中間，諾姆在後面，尼爾站在木箱上
+- 外觀：`a tiny grandmother in plum-red wool with a very long grey scarf, her round-faced son in a faded brick-red coat behind her, and a serious nine-year-old boy standing on a wooden crate with a sheet of paper stuck to his hat`
+### 天平衛士 `scale-sentinel`
+〈衡塔〉。喚回名字以後留在塔底的石衛士，不必另畫：用 `monster-list.md` 批次六 `scale-sentinel` 的復名圖。
+- 地圖：先借用 `stone`，復名圖到了改成 `scale-sentinel-restored`
 ### 煮湯的太太 `queue-cook`
 〈衡塔〉。在隊伍旁邊煮湯的人。五十歲，女，1.60 公尺。
 - 臉與髮：紅臉頰，頭髮用一根小木棒固定
