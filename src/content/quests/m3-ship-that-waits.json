@@ -142,7 +142,7 @@
     "t01": {
       "type": "tale",
       "title": "礁石外面來了一艘大船",
-      "text": "霧鐘找回自己的名字，回到木架上以後，三燈港連著三個晚上起霧。\n\n一起霧，漢克就去敲三響，替海上的船帶路。鐘聲傳得好遠好遠。\n\n第三天晚上，鐘聲停了以後，海上傳來回答。\n\n先是一聲木頭的吱呀，再來是帆布啪啪地拍了兩下，後來就安靜了。漢克提著燈站到半夜，霧太濃，什麼也沒看見。\n\n「有客人來了。」他回到旅店說。瑪莎就起來，多切了三根白蘿蔔，準備煮湯。\n\n第四天早上，蒂莉第一個跑出門，一轉眼又跑回來，鞋子只剩一隻。\n\n「有船！」她喊，「好大一艘！」\n\n你們跟著全港的人，擠到棧橋上去看。\n\n礁石外面，停著一艘三根桅杆的大船。帆是深藍色的，補過好多次，藍得一塊深、一塊淺。那是海民的船。海民一輩子住在船上，說的話叫作海語。他們的船，已經好多年沒有來過三燈港了。\n\n船離棧橋不到一百步，可是它停在那裡，不進來。錨放下去了，帆也捲好了，就像一個客人走到門口，手都舉起來了，卻不敢敲門。\n\n「進來啊！」漢克揮著帽子喊。\n\n船上有人把兩隻手圈在嘴邊，也朝這邊喊了三個字。可是風太大，誰也沒聽清楚。\n\n蒂莉聽完，眼睛一亮，轉身就往岸上跑。",
+      "text": "霧鐘找回自己的名字，回到木架上以後，三燈港連著三個晚上起霧。\n\n漢克每天先看過天色，叫漁船早早回來。一起霧，他就去敲三響，替海上的船帶路。鐘聲傳得好遠好遠。\n\n第三天晚上，鐘聲停了以後，海上傳來回答。\n\n先是一聲木頭的吱呀，再來是帆布啪啪地拍了兩下，後來就安靜了。漢克提著燈站到半夜，霧太濃，什麼也沒看見。\n\n「有客人來了。」他回到旅店說。瑪莎就起來，多切了三根白蘿蔔，準備煮湯。\n\n第四天早上，蒂莉第一個跑出門，一轉眼又跑回來，鞋子只剩一隻。\n\n「有船！」她喊，「好大一艘！」\n\n你們跟著全港的人，擠到棧橋上去看。\n\n礁石外面，停著一艘三根桅杆的大船。帆是深藍色的，補過好多次，藍得一塊深、一塊淺。那是海民的船。海民一輩子住在船上，說的話叫作海語。他們的船，已經好多年沒有來過三燈港了。\n\n船離棧橋不到一百步，可是它停在那裡，不進來。錨放下去了，帆也捲好了，就像一個客人走到門口，手都舉起來了，卻不敢敲門。\n\n「進來啊！」漢克揮著帽子喊。\n\n船上有人把兩隻手圈在嘴邊，也朝這邊喊了三個字。可是風太大，誰也沒聽清楚。\n\n蒂莉聽完，眼睛一亮，轉身就往岸上跑。",
       "glossary": [
         {
           "word": "桅杆",
@@ -1061,6 +1061,96 @@
       "type": "narration",
       "text": "飛龍低頭檢查紙條，確定一個字母也沒有少，才把它叼好。芬恩跟著牠走了五步，走到棧橋口又停住了。他說他要回去看著貨架，可是他的眼睛一直看著大船。",
       "en": "The paper dragon takes the note. Finn walks five steps. Then he stops.",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "等飛龍飛走，蒂莉從貨架上借了一枝銅鏡筒，想看看羊有沒有乖乖的。她東看西看，鏡筒忽然往南邊停住了。「我看見塔了！」她喊，「好高，好細，像一根針插在海上！」",
+      "en": "Tilly looks through a long glass. She looks to the south. I see the tower! she says.",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "surprised",
+      "text": "塔頂有一扇窗，窗戶裡面有一盞好大的燈，沒有亮。……咦？有人！燈的旁邊站著一個人！",
+      "en": "There is a window. There is a big lamp. And there is a person!",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "narration",
+      "text": "你接過鏡筒。海面上的霧氣飄來飄去，等了好久，才清楚了一下子。真的有一個人影，就站在那盞大燈旁邊，手垂在兩邊，一動也不動，好像正看著港口。",
+      "en": "You look, too. Someone stands next to the big lamp. The person does not move.",
+      "next": "d21"
+    },
+    "d21": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "燈就在他旁邊耶！他伸手就點得到，為什麼不點？",
+      "en": "The lamp is right there! Why not light it?",
+      "next": "d22"
+    },
+    "d22": {
+      "type": "choice",
+      "prompt": "你想起船底那塊告示。你覺得，塔裡的人站在燈旁邊做什麼？",
+      "options": [
+        {
+          "text": "他正在修燈，還沒有修好",
+          "next": "d23a"
+        },
+        {
+          "text": "他在等人來幫忙",
+          "next": "d23b"
+        }
+      ]
+    },
+    "d23a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "告示上也是這樣寫的。那盞燈那麼大，一定很難修。說不定再過幾天就好了。",
+      "en": "The sign says so, too. It is a very big lamp. Maybe it is hard work.",
+      "next": "d24"
+    },
+    "d23b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "要是這樣，就要有人去幫他。可惜那裡太遠，漢克的小船划不到。我們先等等看。",
+      "en": "Then he needs help. The island is too far for Hank.",
+      "next": "d24"
+    },
+    "d24": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Every winter.” 每年冬天，窗裡都看得見一個人。來買鏡筒的客人，都會先看那座塔。可是沒有一個人看過他點燈。",
+      "en": "Every winter, someone is in that window. But nobody sees the light.",
+      "next": "d25"
+    },
+    "d25": {
+      "type": "narration",
+      "text": "蒂莉走到第一根燈柱旁邊，把鏡筒靠在柱子上，還想再看清楚一點。幼龍等得好無聊，用爪子去刮底座上的青苔。青苔掉下來，底下露出幾個海語字母：LONG L。",
+      "en": "The dragon plays by lamp number one. It cleans the stone. Look! LONG L.",
+      "next": "d26"
+    },
+    "d26": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "excited",
+      "text": "我會念！L、O、N、G，long，就是長長的。後面這個 L 一定是 lamp，燈！LONG LAMP，很長的燈！",
+      "en": "I can read it! Long is very tall. L is for lamp. Long lamp!",
+      "listen": "lamp",
+      "next": "d27"
+    },
+    "d27": {
+      "type": "narration",
+      "text": "燈柱真的很長，大家都覺得有道理。可是你記得，學徒庭的門檻上也刻著 LONG，老師說那是我們的國名，後面也磨掉了。這裡的 L 後面缺了一角，不知道本來還有沒有字。",
+      "en": "You know this word. Your school has it, too. LONG is the name of our kingdom. Is there more?",
+      "next": "d28"
+    },
+    "d28": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那邊也賣長長的燈嗎？還是，寫字的人都只寫到一半，就跑去吃飯了？",
+      "en": "Did they all stop for lunch?",
       "next": "e01"
     },
     "e01": {
