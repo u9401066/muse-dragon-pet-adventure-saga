@@ -256,7 +256,7 @@
       "expr": "determined",
       "text": "不能跑。在這種霧裡亂跑，等一下要找的人就更多了。阿石，你們平常起霧的時候怎麼走？",
       "next": "a09",
-      "en": "If we run now, they will have to find four more people.",
+      "en": "We cannot run. If we run now, they will have to find more people. Stone, how do you walk when there is fog?",
       "listen": "find"
     },
     "a09": {
@@ -535,7 +535,7 @@
     "b10": {
       "type": "line",
       "speaker": "dragon",
-      "text": "我知道了！不是樹在轉，是你自己繞著山走了一圈，又走了一圈。",
+      "text": "我知道了！樹根本沒有轉，是你自己繞著山走了一圈，又走了一圈。",
       "next": "b11",
       "en": "The trees did not turn. You walked in a circle, again and again.",
       "listen": "circle"
@@ -792,8 +792,8 @@
       "type": "line",
       "speaker": "copyist",
       "expr": "surprised",
-      "text": "「四日夜。晴。流星三顆。」……這是真的！那天晚上，我也看見了三顆流星。",
-      "en": "\"The fourth night. Clear sky. Three falling stars.\" This is true! I saw three falling stars, too.",
+      "text": "四日夜那一張，寫著「流星三顆，兩顆往西」。這是真的！那天晚上，我也看見了三顆流星。",
+      "en": "This one is for the fourth night. \"Three falling stars. Two went west.\" It is true! I saw three falling stars that night, too.",
       "listen": "stars",
       "next": "d08"
     },
@@ -1091,8 +1091,8 @@
     "g02": {
       "type": "line",
       "speaker": "nisha",
-      "text": "「月亮快圓了。谷底起霧。」這是前天晚上的事！跟我看到的一模一樣！",
-      "en": "\"The moon is almost full. There is fog in the valley.\" That was the night before last!",
+      "text": "「月亮快圓了，外面圍著一圈光。谷底起霧。」這是前天晚上的事！跟我看到的一模一樣！",
+      "en": "\"The moon is almost full, with a ring of light around it. There is fog in the valley.\" That was the night before last! I saw the same thing!",
       "next": "g03"
     },
     "g03": {
@@ -1128,7 +1128,7 @@
     },
     "h05": {
       "type": "narration",
-      "text": "洛克愣住了，他終於猜到，席恩從前也是師父的學徒。他站得筆直，朝席恩行了一個禮。席恩咳了一聲，撕下小簿子的一角，寫了一行字，摺好，放進洛克的皮袋裡。",
+      "text": "洛克愣住了。師兄從前也跟他一樣，心裡有話，卻沒有說。他站得筆直，朝席恩行了一個禮，叫了一聲：「師兄。」席恩咳了一聲，撕下小簿子的一角，寫了一行字，摺好，放進洛克的皮袋裡。",
       "next": "h06"
     },
     "h06": {
@@ -1146,7 +1146,7 @@
     },
     "h07b": {
       "type": "narration",
-      "text": "才走出三堆石頭，他又牽著騾子跑回來，對妮莎說：「我睡過的那條毯子，可不可以……請妳收的時候小心一點。」說完，他的臉紅了，也不說為什麼，轉身又走了。",
+      "text": "才走出三堆石頭，他又牽著騾子跑回來，對妮莎說：「我睡過的那條毯子，請妳收的時候小心一點。」說完，他的臉紅了，也不說為什麼，轉身又走了。",
       "en": "He walked past three piles of stones. Then he ran back. \"Nisha, my blanket,\" he said. \"Please be careful with it.\" His face was red. He did not say why.",
       "next": "h07c"
     },
