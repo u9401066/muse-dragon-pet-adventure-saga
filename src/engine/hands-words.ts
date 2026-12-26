@@ -13,7 +13,7 @@ import type { Rng } from './mathgen-core.ts';
 /** 「安靜的聽」有的課本寫「安靜地聽」，孩子點「的」也有道理，這種句子不出 */
 const LOOSE = /(安靜|小心|專心|高興|謙虛|詳細)的/;
 /** 錯幾個字：most 是最多幾個；told 是先告訴孩子有幾個 */
-const typo = (rows: readonly string[], least: number, most: number, told: boolean): HandMake => (r) => {
+export const typo = (rows: readonly string[], least: number, most: number, told: boolean): HandMake => (r) => {
   const parts = r.of(rows).split(/\[(.)\|(.)\]/), marks = Math.floor(parts.length / 3), k = r.n(least, Math.min(most, marks)), bad = new Set(r.mix(Array.from({ length: marks }, (_, i) => i)).slice(0, k));
   let text = parts[0]!; const at: number[] = [], fix: string[] = [];
   for (let i = 0; i < marks; i++) {
@@ -27,12 +27,12 @@ const typo = (rows: readonly string[], least: number, most: number, told: boolea
 // ── 把詞語排成句子 ─────────────────────────────
 
 interface Line { tiles: string[]; end: string; ways: string[]; /** 解說裡可以舉的另一種排法 */ also?: string | undefined }
-const lines = (rows: readonly string[]): Line[] => rows.map((row) => {
+export const lines = (rows: readonly string[]): Line[] => rows.map((row) => {
   const [text, more = ''] = row.split('|') as [string, string | undefined], tiles = text.slice(0, -1).split('/'), list = more.split(',').filter(Boolean);
   const read = (way: string) => [...way.replace('~', '')].map((n) => tiles[Number(n) - 1]).join(''), nice = list.find((way) => way[0] !== '~');
   return { tiles, end: text.slice(-1), ways: [tiles.join(''), ...list.map(read)], also: nice && read(nice) };
 });
-const sentence = (all: readonly Line[], lo: number, hi: number): HandMake => {
+export const sentence = (all: readonly Line[], lo: number, hi: number): HandMake => {
   const pool = all.filter((l) => l.tiles.length >= lo && l.tiles.length <= hi);
   return (r) => {
     const { tiles, end, ways, also } = r.of(pool);
@@ -46,9 +46,9 @@ const swapped: HandMake = (r) => {
   return { kind: 'tiles', q: `「${who}${done}${what}。」用「把」或「被」換一個說法，意思要一樣。`, tiles: stir(r, [who, what, done, '把', '被']), gap: '', end: '。', slots: 4, accept: [ba.join(''), bei.join('')], shown: `${ba.join('')}。`, s: `也可以說「${bei.join('')}。」「把」的前面是做事的，「被」的前面是承受的。` };
 };
 /** 看意思拼出成語，多給兩個字 */
-const idiom: HandMake = (r) => {
-  const [name, hole, mean] = r.of(IDIOM5).split('|') as [string, string, string], all = [name, ...(TURNED[name] ? [TURNED[name]] : [])], extra = r.mix([...hole.slice(2)].filter((c) => !name.includes(c))).slice(0, 2);
-  return { kind: 'tiles', q: `哪一個成語的意思是「${mean}」？把字排出來。`, tiles: stir(r, [...name, ...extra]), gap: '', end: '', slots: 4, accept: all, shown: name, s: `「${name}」的意思是：${mean}。` };
+export const idiom = (rows: readonly string[]): HandMake => (r) => {
+  const [name, hole, mean] = r.of(rows).split('|') as [string, string, string], extra = r.mix([...hole.slice(2)].filter((c) => !name.includes(c))).slice(0, 2);
+  return { kind: 'tiles', q: `哪一個成語的意思是「${mean}」？把字排出來。`, tiles: stir(r, [...name, ...extra]), gap: '', end: '', slots: 4, accept: [name, ...(TURNED[name] ?? []).filter((way) => [...way].every((c) => name.includes(c) || extra.includes(c)))], shown: name, s: `「${name}」的意思是：${mean}。` };
 };
 const events: HandMake = (r) => ranked(r, '這四件事，哪一件先發生？照先後排好。', r.of(ORDER3).split('|'), '先找出最早發生的一件，再想：做完這件事，才會有哪一件？');
 
@@ -63,12 +63,12 @@ export const CHINESE3: readonly HandSkill[] = [
 export const CHINESE5: readonly HandSkill[] = [
   { id: 'typo', unitId: 'chinese-III-vocab', name: '點出錯字', make: { 1: [typo(T5, 1, 1, true)], 2: [typo(T5, 2, 2, true)], 3: [typo(T5, 1, 4, false)] } },
   { id: 'words', unitId: 'chinese-III-reading', name: '把詞語排成句子', make: { 1: [sentence(lines(LINES5), 4, 6)], 2: [sentence(lines(LINES5), 7, 9)], 3: [] } },
-  { id: 'idiom', unitId: 'chinese-III-vocab', name: '拼出成語', make: { 1: [], 2: [idiom], 3: [] } },
+  { id: 'idiom', unitId: 'chinese-III-vocab', name: '拼出成語', make: { 1: [], 2: [idiom(IDIOM5)], 3: [] } },
 ];
 
 // ── 英語：把字排成句子。題目有中文，所以字序只有一種；不放可以前後移動的詞 ─────────────────
 
-const said = (r: Rng, zh: string, en: string, extra: readonly string[], s: string): ReturnType<HandMake> => {
+export const said = (r: Rng, zh: string, en: string, extra: readonly string[], s: string): ReturnType<HandMake> => {
   const end = en.slice(-1), tiles = en.slice(0, -1).split(' ');
   if (extra.some((x) => tiles.includes(x))) return null;
   return { kind: 'tiles', q: `把英文字排成這個意思：「${zh}」`, tiles: stir(r, [...tiles, ...extra]), gap: ' ', end, ...(extra.length ? { slots: tiles.length } : {}), accept: [en.slice(0, -1)], shown: en, s };
@@ -76,14 +76,14 @@ const said = (r: Rng, zh: string, en: string, extra: readonly string[], s: strin
 const BE = { I: 'am', s: 'is', p: 'are' } as const;
 const FEEL = [['happy', '開心'], ['sad', '難過'], ['tired', '累'], ['hungry', '餓'], ['thirsty', '口渴'], ['angry', '生氣'], ['tall', '高']] as const;
 const LOOK = [['big', '大'], ['small', '小'], ['new', '新'], ['old', '舊']] as const;
-const HUE = WORDS3.filter((w) => w.theme === 'color');
-const NOUNS = COUNT3.filter((n) => !['boy', 'girl', 'baby', 'star', 'tree', 'door', 'elephant', 'bear', 'ant'].includes(n.en)), THINGS = NOUNS.filter((n) => /[本枝把頂件輛張]/.test(n.m) || ['ball', 'cup', 'box', 'bag', 'eraser', 'doll', 'robot', 'kite'].includes(n.en));
-const DO = ACTS.filter((a) => !/\b(in|to|up)\b/.test(`${a.v} ${a.rest}`) || a.rest === 'to music');
+export const HUE = WORDS3.filter((w) => w.theme === 'color');
+export const NOUNS = COUNT3.filter((n) => !['boy', 'girl', 'baby', 'star', 'tree', 'door', 'elephant', 'bear', 'ant'].includes(n.en)), THINGS = NOUNS.filter((n) => /[本枝把頂件輛張]/.test(n.m) || ['ball', 'cup', 'box', 'bag', 'eraser', 'doll', 'robot', 'kite'].includes(n.en));
+export const DO = ACTS.filter((a) => !/\b(in|to|up)\b/.test(`${a.v} ${a.rest}`) || a.rest === 'to music');
 /** 說「會不會」才自然的事 */
-const SKILL = DO.filter((a) => /^(play|sing|draw|write|ride|bake|cook|make|jump|fly|speak|paint|catch|fix|use)$/.test(a.v));
+export const SKILL = DO.filter((a) => /^(play|sing|draw|write|ride|bake|cook|make|jump|fly|speak|paint|catch|fix|use)$/.test(a.v));
 /** 搬到句子中間時改成小寫開頭 */
-const low = (en: string): string => (en === 'I' ? en : en[0]!.toLowerCase() + en.slice(1));
-const COUNTS = [['two', '兩'], ['three', '三'], ['four', '四'], ['five', '五'], ['six', '六'], ['seven', '七'], ['eight', '八'], ['nine', '九'], ['ten', '十']] as const;
+export const low = (en: string): string => (en === 'I' ? en : en[0]!.toLowerCase() + en.slice(1));
+export const COUNTS = [['two', '兩'], ['three', '三'], ['four', '四'], ['five', '五'], ['six', '六'], ['seven', '七'], ['eight', '八'], ['nine', '九'], ['ten', '十']] as const;
 
 const feel: HandMake = (r) => { const p = r.of(PEOPLE), [en, zh] = r.of(FEEL), no = r.n(0, 1) === 1; return said(r, `${p.zh}${no ? '不' : '很'}${zh}。`, `${p.en} ${BE[p.n]} ${no ? 'not ' : ''}${en}.`, [], `先說誰，再說 ${BE[p.n]}${no ? '，not 放在它後面' : ''}，最後說怎麼樣。`); };
 const have: HandMake = (r) => {
@@ -116,11 +116,11 @@ const whatDo: HandMake = (r) => { const p = r.of(PEOPLE.filter((x) => x.n !== 'I
 // ── 聽完拼字 ─────────────────────────────
 
 /** 念起來和別的英文字一樣，只聽聲音分不出來，一定要給中文 */
-const TWINS = new Set(['eye', 'write', 'read', 'flower', 'bear', 'blue', 'red', 'weak', 'deer', 'pear', 'hair', 'ant', 'toe', 'tea', 'bee', 'new', 'know', 'nose', 'sell', 'buy', 'cheap', 'whale', 'horse', 'plane', 'sweet', 'ring', 'rain', 'bored', 'throw', 'wait', 'steak', 'ball', 'bread', 'key', 'beach', 'gym', 'bean', 'sun', 'boy', 'close', 'wet']);
-const byMeaning = new Map<string, number>(); for (const w of ALL_WORDS) byMeaning.set(w.zh, (byMeaning.get(w.zh) ?? 0) + 1);
-export const spellable = (pool: readonly Word[]): Word[] => pool.filter((w) => /^[a-z]{3,10}$/.test(w.en) && !SKIP.has(w.en) && byMeaning.get(w.zh) === 1);
-const spell = (words: readonly Word[], lo: number, hi: number, more: number): HandMake => {
-  const pool = spellable(words).filter((w) => w.en.length >= lo && w.en.length <= hi);
+const TWINS = new Set(['eye', 'write', 'read', 'flower', 'bear', 'blue', 'red', 'weak', 'deer', 'pear', 'hair', 'ant', 'toe', 'tea', 'bee', 'new', 'know', 'nose', 'sell', 'buy', 'cheap', 'whale', 'horse', 'plane', 'sweet', 'ring', 'rain', 'bored', 'throw', 'wait', 'steak', 'ball', 'bread', 'key', 'beach', 'gym', 'bean', 'sun', 'boy', 'close', 'wet', 'break', 'wave', 'knight', 'prince', 'gate', 'rest', 'check', 'stairs', 'floor', 'sword', 'poor', 'bell', 'weight', 'waste', 'guest', 'fair']);
+/** among：和哪些字比過，中文意思都不一樣 */
+export const spellable = (pool: readonly Word[], among: readonly Word[] = ALL_WORDS): Word[] => pool.filter((w) => /^[a-z]{3,10}$/.test(w.en) && !SKIP.has(w.en) && among.filter((x) => x.zh === w.zh).length === 1);
+export const spell = (words: readonly Word[], lo: number, hi: number, more: number, among?: readonly Word[]): HandMake => {
+  const pool = spellable(words, among).filter((w) => w.en.length >= lo && w.en.length <= hi);
   return (r) => {
     const { en, zh } = r.of(pool), extra = r.mix([...'abcdefghiklmnoprstuwy'].filter((c) => !en.includes(c))).slice(0, more);
     return { kind: 'tiles', q: '把這個英文字拼出來。', tiles: stir(r, [...en, ...extra]), gap: '', end: '', slots: en.length, hear: en, hint: `「${zh}」，${en.length} 個字母，第一個是 ${en[0]}`, twin: TWINS.has(en), accept: [en], shown: `${en}（${zh}）`, s: `${en} 是「${zh}」，一共 ${en.length} 個字母：${[...en].join('-')}。` };

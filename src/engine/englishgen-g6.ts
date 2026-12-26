@@ -43,7 +43,7 @@ const people = (r: Rng, n: number, lo: number, hi: number): { w: string; v: numb
 // ── 建議 ─────────────────────────────
 
 /** 煩惱、中文、建議、中文、意思太近不放在同一題的代號 */
-const ADVICE: readonly (readonly [string, string, string, string, string])[] = [
+export const ADVICE: readonly (readonly [string, string, string, string, string])[] = [
   ['I have a bad toothache.', '牙齒很痛', 'see a dentist', '去看牙醫', 'a'], ['I am always sleepy in the morning.', '早上總是想睡', 'go to bed earlier', '早一點睡', 'b'], ['I forgot my umbrella, and it is raining hard.', '沒帶傘，雨又很大', 'wait until the rain stops', '等雨停', 'c'], ['My room is a mess.', '房間很亂', 'clean it today', '今天打掃', 'd'],
   ["I lost the book from the library.", '弄丟圖書館的書', 'tell the library about it', '告訴圖書館', 'e'], ['I want to speak better English.', '想把英語說得更好', 'practice it every day', '每天練習', 'f'], ['My hands are dirty, and dinner is ready.', '手很髒，要吃晚餐了', 'wash them first', '先洗手', 'g'], ['This soup is too hot.', '湯太燙', 'wait for a few minutes', '等幾分鐘', 'c'],
   ["I broke my sister's favorite cup.", '打破妹妹最喜歡的杯子', 'say sorry to her', '跟她道歉', 'h'], ["I can't see the words on the board.", '看不清楚黑板上的字', 'sit closer to it', '坐近一點', 'i'], ["I don't know the way to the castle.", '不知道去城堡的路', 'look at a map', '看地圖', 'j'], ["It's very cold outside.", '外面很冷', 'put on a coat', '穿大衣', 'k'],
@@ -61,7 +61,7 @@ const RULE: readonly (readonly [string, string, string, string, string, boolean,
 // ── 因為、所以、可是 ────────────────────────
 
 /** 原因、結果、意外的發展：英文與中文 */
-const CAUSE: readonly (readonly [string, string, string, string, string, string, string])[] = [
+export const CAUSE: readonly (readonly [string, string, string, string, string, string, string])[] = [
   ['I was very tired', '我很累', 'I went to bed early', '我很早就睡了', 'I finished all my homework', '我還是把功課寫完', 'home'], ['it was raining hard', '雨下得很大', 'we stayed at home', '我們待在家裡', 'we went out to play', '我們還是出去玩', 'home coat'], ['the bus was late', '公車晚到', 'I walked to school', '我走路去上學', 'I got to school on time', '我還是準時到學校', 'home'], ['the soup was too salty', '湯太鹹', 'I drank a lot of water', '我喝了很多水', 'my father ate it all', '爸爸還是全部喝完', 'drink'],
   ['my shoes were too small', '我的鞋子太小', 'I bought new ones', '我買了新的', 'I wore them all day', '我還是穿了一整天', 'buy'], ['the door was open', '門開著', 'the cat ran out', '貓跑出去了', 'the cat stayed inside', '貓還是待在裡面', 'door'], ['it was very cold', '天氣很冷', 'I put on a coat', '我穿上大衣', 'he was wearing shorts', '他卻穿著短褲', 'home coat'], ['the box was very heavy', '箱子很重', 'I asked my brother to carry it', '我請哥哥搬', 'she carried it alone', '她還是自己搬', 'box'],
   ['the story was funny', '故事很好笑', 'everyone laughed', '大家都笑了', 'nobody laughed', '卻沒有人笑', 'laugh'], ['I lost my key', '我弄丟鑰匙', 'I could not open the door', '我打不開門', 'I got into the house', '我還是進了屋子', 'door'], ['the room was dark', '房間很暗', 'I turned on the light', '我打開燈', 'I was not afraid', '我不害怕', 'light home'], ['she practiced every day', '她每天練習', 'she won the race', '她贏了賽跑', 'she lost the race', '她還是輸了賽跑', 'race'],

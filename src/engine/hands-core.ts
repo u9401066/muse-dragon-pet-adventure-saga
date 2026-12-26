@@ -7,8 +7,8 @@ import type { Rng } from './mathgen-core.ts';
 
 /** 畫面上怎麼作答，以及每一種作答寫成什麼文字（送去結算的就是這段文字） */
 export type Task =
-  /** 自己輸入數字：整數與小數、分數、可以寫帶分數。作答寫成 12.5、3/4 或 1 3/4 */
-  | { kind: 'number'; form: 'plain' | 'fraction' | 'mixed'; unit?: string | undefined }
+  /** 自己輸入數字：整數與小數、分數、可以寫帶分數。作答寫成 12.5、3/4 或 1 3/4；signed 是可以寫負號（國一），作答寫成 -12.5、-3/4 */
+  | { kind: 'number'; form: 'plain' | 'fraction' | 'mixed'; unit?: string | undefined; signed?: boolean | undefined }
   /** 在數線上點位置：一共 n 小格，labels 是寫了數字的刻度。作答是從左邊數來第幾小格 */
   | { kind: 'line'; n: number; labels: readonly (readonly [at: number, text: string])[] }
   /** 點出錯字：text 是寫錯的句子，many 是告訴孩子有幾個錯字（0 是不說）。作答是第幾個字，由小到大用逗號隔開 */
@@ -33,12 +33,13 @@ export type HandDraft = Task & { q: string; accept: readonly string[]; shown: st
 export type HandMake = (r: Rng) => HandDraft | null;
 export interface HandSkill { id: string; unitId: string; name: string; make: Readonly<Record<Difficulty, readonly HandMake[]>> }
 
-/** 把 12.5、3/4、1 3/4 讀成數字；寫不完整或分母是 0 時回傳 null */
+/** 把 12.5、3/4、1 3/4 讀成數字，前面可以有負號；寫不完整或分母是 0 時回傳 null */
 export function valueOf(text: string): number | null {
-  const m = /^(?:(\d{1,9}(?:\.\d{1,6})?)|(?:(\d{1,6}) )?(\d{1,6})\/(\d{1,6}))$/.exec(text.trim());
+  const m = /^([-−])?(?:(\d{1,9}(?:\.\d{1,6})?)|(?:(\d{1,6}) )?(\d{1,6})\/(\d{1,6}))$/.exec(text.trim());
   if (!m) return null;
-  if (m[1]) return Number(m[1]);
-  return Number(m[4]) === 0 ? null : Number(m[2] ?? 0) + Number(m[3]) / Number(m[4]);
+  const sign = m[1] ? -1 : 1;
+  if (m[2]) return sign * Number(m[2]);
+  return Number(m[5]) === 0 ? null : sign * (Number(m[3] ?? 0) + Number(m[4]) / Number(m[5]));
 }
 /** 判定對錯的唯一入口：畫面與結算都用它 */
 export function judge(h: Pick<Hand, 'kind' | 'accept'>, text: string): boolean {
