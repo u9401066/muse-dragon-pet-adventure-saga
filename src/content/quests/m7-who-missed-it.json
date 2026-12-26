@@ -1,0 +1,918 @@
+{
+  "questId": "m7-who-missed-it",
+  "title": "賽勒斯簽上自己的名字",
+  "curriculum": [
+    "國 Ac-IV-3",
+    "國 Ab-IV-3",
+    "社 公Ad-IV-1"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 7,
+  "status": "published",
+  "zone": "tower-square",
+  "giver": "諾拉",
+  "note": "半夜一點半，抄寫的手不夠了。諾拉把一枝筆放到桌角，放在那位一直沒有說話的老人面前。",
+  "needs": [
+    "done:m7-names-on-door"
+  ],
+  "cast": {
+    "nora": "諾拉",
+    "cyrus": "賽勒斯",
+    "linnie": "林妮",
+    "conrad": "康拉",
+    "edd": "埃德",
+    "opal": "歐珀",
+    "maree": "瑪芮",
+    "rhodes": "羅德",
+    "hagen": "哈根",
+    "waiting-man": "等路的人",
+    "boy": "小布",
+    "mona": "媽媽"
+  },
+  "beats": [
+    {
+      "object": "nora-page",
+      "at": "a01",
+      "until": "b01",
+      "objective": "抄寫的手不夠了。看諾拉把筆放到誰面前"
+    },
+    {
+      "object": "cyrus-book",
+      "at": "b01",
+      "until": "c01",
+      "objective": "寫好的字一行一行淡掉。幫諾拉翻開那本書"
+    },
+    {
+      "object": "nine-table",
+      "at": "c01",
+      "objective": "他把那一行劃掉，要重新寫。看著他寫完"
+    }
+  ],
+  "adds": [
+    {
+      "id": "nora-page",
+      "kind": "npc",
+      "sprite": "apprentice",
+      "name": "諾拉",
+      "room": "page-room",
+      "at": [
+        8,
+        7
+      ],
+      "talk": [
+        "諾拉的十根手指有七根纏著布。「我還可以。」她說，「我左手也會寫，只是比較醜。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "cyrus-book",
+      "talk": [
+        "那本書抱在林妮的懷裡了。她說要替它縫一個布套，免得邊角撞壞。「以後核對，都要靠它。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "半夜一點半。樓梯上還有人，桌子旁邊的筆卻一枝一枝停下來了。會寫字的人換過三輪，每一雙手都抬不起來。",
+      "en": "It is half past one. There are still people on the stairs, but the pens are stopping, one by one. Everyone who can write has already worked three times.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你的手指伸不直了。媽媽用熱毛巾包著它，一根一根替你扳開，扳到中指，那圈布底下滲出一點紅。她沒有說話，換了一條更燙的。",
+      "en": "Your fingers will not open. Mom puts a hot towel around them and opens them one by one. There is a little red under the cloth. She says nothing and gets a hotter towel.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我還可以寫！……我把筆綁在手上了，你看！",
+      "en": "I can still write! ... I tied the pen to my hand, look!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "一點鐘的天氣籤只有一行：「還在推。會推到幾點，不知道。星星剩四顆。」樓梯上的人念完，把鞋帶綁緊一點，又繼續念自己的句子。",
+      "en": "The one o'clock weather slip has only one line. “It is still pushing. Until when? I don't know. Four stars are left.” People read it, tie their shoes, and go back to their own lines.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "小布寫出來的字像一條睡著的蛇。諾拉把他的手解開，叫他去靠著爐子坐。他說他不睏，才坐下去，頭就歪了，還在打呼。",
+      "en": "His letters look like a sleeping snake. Nora takes the pen off his hand and tells him to sit by the fire. “I am not tired,” he says, and then he is asleep.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "還有二十七個人在等。有的不會寫，有的手受傷了，要人幫他寫。……現在能寫的，剩我一個。",
+      "en": "Twenty-seven people are still waiting. Some can't write, and some have hurt their hands. ... I am the only one left who can write.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "mona",
+      "text": "我會寫一點。名字我會。……我縫過好多。",
+      "en": "I can write a little. I can write names. ... I have sewn a lot of them.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "媽媽坐下來，把筆拿得像一根針。她替三個人寫了名字，寫得很小，一撇一撇，像縫上去的。寫到第四個，那個人說他想寫的是一件事，不是名字，她就不好意思地站起來了。",
+      "en": "Mom sits down and holds the pen like a needle. She writes three names, very small, as if she were sewing them. The fourth person wants to tell a story, so she stands up again.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "寇爾從樓下喊上來，問樓上可不可以借兩個人，門邊又倒了三個。林妮喊回去，說樓上也倒了，現在是在比誰比較慘嗎？寇爾說，那就算了。",
+      "en": "Kober calls up the stairs. Can they send two people down? “No!” Linnie calls back. “We have nobody left up here, either!” There is a short silence. “All right,” says Kober.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "諾拉數了數桌上的筆，拿起最細的那一枝，用布擦乾淨。她沒有看你。她看著桌角，看了好一會兒，好像在等自己的腳先走。",
+      "en": "Nora takes the thinnest pen on the table and cleans it with a cloth. She is not looking at you. She is looking at the corner of the table.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "賽勒斯坐在那個角落，從九點坐到現在。他面前沒有紙，只有他那本全對的書，他一隻手按在封面上，按得端端正正，準備大家寫不成的時候拿來用。",
+      "en": "Cyrus has been in that corner since nine o'clock. He has no paper. One hand is on his perfect book. He is ready to give it to everyone if the page fails.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "諾拉走過去，把筆放在他面前，筆桿朝著他。她從九歲起跟他學寫字，從來沒有叫他做過一件事。",
+      "en": "Nora walks over and puts the pen in front of him, with the handle on his side. He has been her teacher since she was nine. She has never asked him to do anything.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "老師。……手不夠了。",
+      "en": "Teacher. ... We need more hands.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "賽勒斯看著那枝筆，看了很久。樓下的門咚了一聲，墨水瓶在桌上跳了一下。他把按在封面上的那隻手拿起來，封面留下一個溼溼的手印。",
+      "en": "Cyrus looks at the pen for a long time. Below, the door goes boom, and the ink bottles jump. He lifts his hand from his book. It leaves a wet mark.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我寫字，要坐正。……麻煩替我把椅子搬過去。",
+      "en": "I have to sit up straight when I write. ... Would you move my chair for me, please?",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "他替二十七個人寫",
+      "text": "第一個坐到他旁邊的是一位老奶奶，手抖得拿不住東西。\n\n「您說，我寫。」賽勒斯說。\n\n「我不會說好聽的話。」老奶奶說。\n\n「不用好聽。」\n\n老奶奶想了一下，說，那年冬天有兩個小孩在她家睡了一晚，把她的被子尿溼了，她罵了他們，第二天早上他們走了，她到現在都很後悔，被子洗一洗就好了嘛。\n\n賽勒斯把筆蘸好，寫下去。他寫得又快又好看，一整個晚上，你們的字東倒西歪，擠成一團，忽然來了一行直直的、乾乾淨淨的，像一條剛掃過的路。旁邊的人都湊過來看，有人吸了一口氣。\n\n他寫完，念給老奶奶聽。念到一半，老奶奶說：「不對。」\n\n賽勒斯的筆停住了。\n\n「我不是說很後悔。」老奶奶說，「我說的是，後悔死了。」\n\n你和諾拉互相看了一眼。你在圓桌旁邊跟這位老先生吵過三天，知道他最不能忍耐的，就是把字用得太重。書上不可以寫「死了」，除非真的死了。\n\n賽勒斯想了想。他把「很後悔」三個字劃掉，在旁邊寫上「後悔死了」，寫得一樣好看。\n\n「這樣對不對？」他問。\n\n「對。」老奶奶說。\n\n第二個人說，他養的豬比村長聰明。第三個人說，他想寫一個人的名字，可是他不知道怎麼寫，只知道怎麼念。賽勒斯就請他念，念了三次，再問他，那個人喜歡山，還是喜歡水？那個人說喜歡水。賽勒斯就替他選了一個有水的字，寫得大大的，問他：「你看，這樣像不像他？」\n\n那個人看了好久，說：「像。」\n\n他們一個接一個坐下來。有人講得很慢，有人講到一半哭了，要等他一下。有人講了一大串，賽勒斯放下筆，問，您最想留下來的，是哪一句？他問這一句的時候，聲音很輕，而且會一直等，等到那個人自己挑出來。\n\n你站在旁邊扶紙，看著他的手。那隻手在紙坊握過你的手，教你怎麼起筆，怎麼收筆。後來也是那隻手，把諾拉和一整櫃「待查」的紙送走。你認識這兩件事很久了，一直不知道要把它們放在一起，還是分開放。現在它在燈底下動，沙沙沙，很忙，虎口上有一塊洗不掉的墨。\n\n「賣豆腐的說豆腐是方的，」他念給下一個人聽，「您是說，圓的？」\n\n「我們家那邊是圓的。」\n\n「好。」賽勒斯寫，「圓的。」\n\n第十一個是一個小男孩，他說他要寫給他還沒有出生的弟弟。賽勒斯問，那你弟弟叫什麼？小男孩說還沒有取。賽勒斯就在紙上留了一個小框框，拿筆尖點了點，說，這裡先不要給別人坐。\n\n第十五個。第二十個。他的背還是很直，額頭上都是汗，汗流到眉毛，媽媽伸手過去，替他擦掉了，擦得跟擦你的一樣自然。他愣了一下，說謝謝您。\n\n第二十三個是達克的弟弟，剛從門那邊換下來，手腕腫得像饅頭。他說他寫的是門板的事。賽勒斯問他，門板怎麼了？他說：「很冰。」\n\n「就這樣？」\n\n「冰到後來，會以為是熱的。」他想了想，又說，「還是寫很冰就好。」\n\n賽勒斯寫了：「門板很冰。」他寫完，看著那四個字，看了一下。他抄了一輩子的書，寫過國王，寫過大雨，寫過三百年。你猜他從來沒有寫過這麼短的一句。\n\n「很好的一句。」他說。\n\n第二十七個人站起來的時候，樓梯空了。兩點還沒有到。林妮趴在欄杆上往下看，說沒有人了，真的沒有人了，號碼發完了。\n\n大家都鬆了一口氣。只有諾拉沒有。她彎著腰，用手指沿著那一頁的正中間，一行一行往下讀，讀到差不多一半的地方，停住了。",
+      "next": "a30"
+    },
+    "a30": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "四邊都滿了。……可是中間缺一塊。你們來看。",
+      "en": "The margins are full. ... But something is missing in the middle. Come and look.",
+      "next": "a31"
+    },
+    "a31": {
+      "type": "narration",
+      "text": "正中間寫的是灰渡那五天，一人補一段，字跡都不一樣。一月六日有了，七日有了，八日開始用船，九日，十日，都有了。可是七日和八日中間空著一行，剛好一行。",
+      "en": "In the middle are the five days in Greyford. Each part is in a different hand. All the days are there. But between the seventh and the eighth, one line is empty.",
+      "next": "a32"
+    },
+    "a32": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "七日那一段是我寫的。橋晃得厲害，我們不敢走，派人騎馬連夜送一封信去長明城，叫大家不要過那座橋。……然後就等。",
+      "en": "I wrote about the seventh. The bridge was moving, and it was not safe. So we sent a rider here that night with a letter. “Don't use that bridge,” it said. ... Then we waited.",
+      "next": "a33"
+    },
+    "a33": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "後來回信怎麼說？要寫啊，不然後面的人看不懂。為什麼大家等了那麼久？",
+      "en": "What did the answer say? We have to write it. If we don't, nobody will understand. Why did you all wait so long?",
+      "next": "a34"
+    },
+    "a34": {
+      "type": "narration",
+      "text": "埃德搖搖頭。珂拉也搖搖頭。灰渡的人都在這裡了，信送出去以後的事，在河那一邊的人，沒有一個知道。大家看來看去，屋子裡慢慢安靜了。",
+      "en": "Edd shakes his head. So does Cora. All the people from Greyford are here, but nobody on that side of the river knows what happened to the letter. The room becomes quiet.",
+      "next": "a35"
+    },
+    "a35": {
+      "type": "narration",
+      "text": "你知道。諾拉也知道。你們兩個都沒有開口，也沒有看他。你盯著自己手上的毛巾，毛巾已經涼了。",
+      "en": "You know. Nora knows, too. Neither of you says anything, and you do not look at him. You look at the towel around your hand. It is cold now.",
+      "next": "a36"
+    },
+    "a36": {
+      "type": "narration",
+      "text": "賽勒斯的筆還拿在手上。他低下頭，看著那空著的一行。過了一會兒，他蘸了墨，把袖子拉好，寫了。寫得很快，好漂亮：",
+      "en": "The pen is still in Cyrus's hand. He looks down at the empty line. After a while, he puts the pen in the ink and writes. It is quick and beautiful.",
+      "next": "a37"
+    },
+    "a37": {
+      "type": "narration",
+      "text": "「有一位抄寫的人，漏了一個字。」",
+      "en": "“A certain writer left out one word.”",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "最後一個字才寫完，那一行就變白了。不像別的字那樣一點一點淡掉，它是一整行一起不見的，好像有人把紙底下的燈吹熄。",
+      "en": "As soon as he writes the last word, the whole line turns white. It does not go slowly. It goes all at once, like a lamp when someone blows it out.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "白沒有停。它往左邊跑，往右邊跑，像水滲進布裡。七日那一段開始淡了，八日也開始淡了。樓下傳來一聲大叫，門又開了。",
+      "en": "The white does not stop. It runs to the left and to the right, like water in cloth. The lines above and below begin to go. Someone shouts downstairs. The door is open again.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "按住！大家按住！自己寫的按自己的！",
+      "en": "Hold it down! Everyone, put your hand on your own line!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "prompt": "十幾隻手伸到桌上。你只有一隻手能用，你按哪裡？",
+      "options": [
+        {
+          "text": "灰渡那些人的名字",
+          "next": "b10"
+        },
+        {
+          "text": "剛剛才寫好的三行",
+          "next": "b14"
+        },
+        {
+          "text": "白最先開始的那一行",
+          "next": "b18"
+        }
+      ]
+    },
+    "b10": {
+      "type": "narration",
+      "text": "你按住薇妮和賀伯那一行。你的手心熱熱的，字在底下跳，像握著一隻小鳥。它們撐住了，可是白繞過你的手指，從另外一邊漫過去。",
+      "en": "You put your hand on the names. They move under your hand like a small bird. They hold, but the white goes around your fingers and comes in from the other side.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你換一個地方按，它又繞過去。你沿著白往回找，看它是從哪裡來的。它是從那一行空的地方，一直一直流出來。",
+      "en": "You move your hand, and it goes around again. You look for the place where it starts. It is coming out of that one empty line.",
+      "next": "b20"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "你按住剛寫好的三行。「門板很冰」在你的手底下，墨還是溼的，印在你的手心裡。你按住了三行，旁邊的四行卻不見了。",
+      "en": "You hold the three newest lines. “The door is very cold” is under your hand, and the wet ink comes off on your skin. You save three lines, but four others go.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "你只有一隻手。你沿著白往回看，它不是從外面進來的。它是從正中間，那一行空的地方，一直一直流出來。",
+      "en": "You have only one hand. You look back along the white. It is not coming from outside. It is coming out of the middle, from that one empty line.",
+      "next": "b20"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "你把手按在他剛寫的那一行上。底下什麼也沒有，像按在冰上。你問：「這一行是誰的？誰寫的誰來按！」沒有人伸手。",
+      "en": "You put your hand on the line that he just wrote. There is nothing under it. It feels like ice. “Whose line is this?” you call. “Come and hold it!” Nobody moves.",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "narration",
+      "text": "你再問一次。「有一位抄寫的人」，那是誰？屋子裡抄寫的人有四十個，每一個都在看別人。白從你的手指縫裡，一直一直流出來。",
+      "en": "You ask again. “A certain writer.” Which one? There are forty writers in this room, and they are all looking at each other. The white runs out between your fingers.",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "narration",
+      "text": "只有一個人沒有去按。諾拉站在桌角，兩隻手抱著賽勒斯那本全對的書。她翻得很快，紙張啪啪響，翻到寫塔主的地方，一行一行往下看。",
+      "en": "Only one person is not at the table. Nora is in the corner with Cyrus's perfect book in her arms. She turns the pages fast until she finds the part about the towers.",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "passage",
+      "title": "全對的那一本，第八百七十二頁",
+      "text": "書塔。立國二十年建。高七層，窗三十九。\n\n歷任大書記：\n第一任　艾倫。立國二十年至四十一年。\n第二任　席蒙。四十一年至七十年。\n（中間三十四行，從略。）\n第三十七任　古德溫。三百八十年至四百零四年。\n第三十八任　四百零四年至今。\n\n書塔所抄之書，凡九千一百二十卷。\n四百一十三年，一月，書塔抄信三百封。無誤。\n\n（這一頁沒有一個錯字。每一筆都核對過三遍。）",
+      "questions": [
+        {
+          "id": "m7-who-missed-it-b21-1",
+          "level": "retrieve",
+          "prompt": "這一頁上，每一任大書記的後面都寫了名字，只有哪一任沒有？",
+          "choices": [
+            "第一任",
+            "第二任",
+            "第三十七任",
+            "第三十八任"
+          ],
+          "answer": 3,
+          "explanation": "「第三十八任　四百零四年至今。」中間空著。至今，就是現在這一位。"
+        },
+        {
+          "id": "m7-who-missed-it-b21-2",
+          "level": "infer",
+          "prompt": "「書塔抄信三百封。無誤。」照剛才的事看，這一句怎麼樣？",
+          "choices": [
+            "對，因為每一筆都核對過三遍",
+            "對，因為三百封這個數目是對的",
+            "不對，三百封裡有一封漏了字",
+            "沒有辦法知道，因為信都不在了"
+          ],
+          "answer": 2,
+          "explanation": "核對的時候，是拿紙和紙對。要是前一張紙上就寫著「無誤」，對三遍，還是「無誤」。"
+        },
+        {
+          "id": "m7-who-missed-it-b21-3",
+          "level": "interpret",
+          "prompt": "寫書的人把別人的名字都查齊了，偏偏漏了自己，而且核對三遍都沒有改。最可能是為什麼？",
+          "choices": [
+            "他知道漏了，沒有想好要怎麼寫",
+            "他太忙了，三遍都剛好沒有看到",
+            "他覺得自己的名字全國都知道",
+            "他打算退休以後再請別人來寫"
+          ],
+          "answer": 0,
+          "explanation": "他連窗戶有三十九扇都數了，三遍不會都看漏。那一格是他自己留著的，一直沒有寫下去。"
+        }
+      ],
+      "next": "b22"
+    },
+    "b22": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "老師。",
+      "en": "Teacher.",
+      "next": "b23"
+    },
+    "b23": {
+      "type": "narration",
+      "text": "她叫得不大聲，可是整個屋子都聽見了。她把書轉過去，攤開來，給他看。",
+      "en": "She does not say it loudly, but the whole room hears it. She turns the book around and shows him the page.",
+      "next": "b24"
+    },
+    "b24": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "老師，那您在第幾頁？",
+      "en": "Teacher, which page are you on?",
+      "next": "b25"
+    },
+    "b25": {
+      "type": "narration",
+      "text": "賽勒斯看著那一格空白。他是這本書的主人，這一頁有幾個字他都背得出來。他把手伸過去，摸了摸「至今」兩個字的旁邊，好像那裡有一點灰塵。",
+      "en": "Cyrus looks at the empty space. He knows every word on this page by heart. He touches the paper, as if there were a little dust on it.",
+      "next": "b26"
+    },
+    "b26": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "……沒有。",
+      "en": "... I am not in it.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "白已經流到頁邊了。盧卡那一行，他自己兩隻手按著，還撐著。露露那一行開始變淡，媽媽把手放上去。大家的手一隻疊著一隻，沒有人說話。",
+      "en": "The white has reached the margins. Luca is holding his own line with both hands. Lulu's line begins to go, and Mom puts her hand on it. Hands lie on top of hands.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "賽勒斯坐回椅子上。他把筆拿起來，在那一行空白的地方，先畫了一條線，劃掉，雖然那裡什麼字也看不見了。他在底下重新寫。",
+      "en": "Cyrus sits down again. He draws a line through the empty place, although nobody can see any words there now. Then he starts again below it.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "三百封信的最後一格",
+      "text": "他寫得很慢。\n\n那一夜他也是坐在這樣的椅子上，靠著門。蠟燭有九枝，燒到最後剩兩枝。桌上三百封信，已經抄好的疊在左邊，還沒有抄的在右邊，右邊只剩薄薄的一疊了。窗戶外面有一點點灰，天要亮了。他三天沒有躺下來過，手指握著筆，已經不知道是手指在動，還是筆在動。\n\n有人把一封信放在他前面。信是溼的，摺線那裡有泥。送信的人說，他在城門外面睡著了，從馬上摔下來，馬站在旁邊等他。他一直說對不起。\n\n賽勒斯叫他去喝湯。\n\n信上只有九個字。字很大，寫得很急，每一筆都用力，寫信的人一定是站著寫的。他看了一遍。他心裡想，好短，太好了，這一封好短。\n\n他把紙拉過來，蘸墨，寫第一個字。第一個字是那座橋的名字，他寫得很端正。樓上有學徒翻身的聲音，火盆裡的炭掉下來一塊。他想，抄完這一封，就去把窗戶打開，讓煙出去。\n\n他抄了兩個字，眼睛閉了一下。\n\n真的只有一下。閉起來的時候，他還看得見那張紙，看得見下一個字，四筆，一橫，一撇，一豎，一點。他在眼睛裡面把它寫好了，寫得很端正。然後眼睛張開，他就接著往下寫。他點了一遍，一、二、三，點到這裡，他覺得手指上有一個字的重量，就當作有了。\n\n令交出去了。跑步的聲音下了樓，愈來愈遠。\n\n他記得那時候他趴下來，臉貼著桌子，桌子好涼。他睡著了。那是三天以來他睡得最好的一次，他還做了夢，夢見他爸爸在市場擺攤，信紙的右邊留著三根手指寬，有一個人在上面寫，請再說一次。\n\n「老師，」諾拉小聲說，「墨要滴下來了。」\n\n賽勒斯低頭看。真的，筆尖上那一滴，愈來愈大。\n\n他沒有把筆移開。他寫：\n\n「漏字的人是我。」\n\n六個字。寫完，他把筆提起來，又放下去，在後面點了一個點。\n\n白還在流。流得比較慢了，可是還在流。大家看著那一行，它站在那裡，黑黑的，兩邊都是白的，像一個人站在河中間。\n\n「是『我』。」林妮說，她的聲音急得變高了，「老師，『我』是誰？後面的人不知道，要簽名！」\n\n對，要簽名。頁邊每一句都有人按著，每一句的後面都有名字，或者自己站在那裡。賽勒斯點點頭，把筆放到那一行的底下。\n\n筆沒有動。\n\n「我……」他說。\n\n他皺起眉頭。他轉過頭，看著諾拉，好像在問她路要怎麼走。諾拉張開嘴，出來的是：「老師。」她閉上嘴，再張開，還是「老師」。她的眼睛一下子睜得好大。她從九歲就跟著他，她一直都叫他老師。\n\n「大書記。」康拉說。他剛從樓下跑上來，頭髮上都是木屑，「大書記叫什麼？我小時候的門上……我記得門牌上面，寫的是大書記。」\n\n「三樓第一間那位先生。」一個抄寫的人說。\n\n「戴眼鏡的那位。」\n\n「我們都叫他老師啊。」\n\n你也想。你在紙坊的時候，叫他老先生。葛蘭站在門口，端著一碗湯，嘴巴張著，湯灑出來了。伊蓮從梯子上探下頭來。十八年，他們坐在同一張桌子旁邊，她說：「書塔的……那個，抄書的……」她用手拍自己的額頭，拍得很大聲。\n\n白流到露露的手指旁邊了。\n\n等路的人在桌子的另外一頭，兩隻手抱著墨桶。他沒有幫忙想。他看著賽勒斯，嘴唇動了一下，你看懂了，他是在說，慢慢來。\n\n「我爸爸，」賽勒斯說，「叫我收錢。」\n\n大家都不敢出聲。\n\n「他很忙，寫信的人排得好長。他沒有空回頭，就喊，」賽勒斯閉上眼睛，好像在聽，聽得很用力，「他喊，過來收錢。他喊……」\n\n他的嘴角動了一下。\n\n「他的聲音很大。整個市場都聽得見。」\n\n他把眼睛張開，寫了。一筆一筆，寫得有一點歪，跟他平常的字一點也不像，像是一個九歲的小孩，站在一張太高的桌子旁邊，踮著腳寫的。\n\n三個字：賽勒斯。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "諾拉第一個把手按上去。她的手指上都是布。第二隻手是康拉的，他小時候的名字，也刻在書塔的牆上，刻在第一個。兩隻手一左一右，蓋住那一行。",
+      "en": "Nora is the first to put her hand on it. Conrad is next. Long ago, his name was the first one on the wall of the Book Tower. Two hands cover the line, one on each side.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "賽勒斯。……老師，我按住了。",
+      "en": "Cyrus. ... Teacher, I've got it.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "白停了。停在露露的手指前面，停在盧卡的手旁邊，一動也不動。你等著，數到十，數到二十。它一點一點退回去，退到那六個字的底下，不見了。",
+      "en": "The white stops, right in front of Lulu's fingers. You count to ten, and then to twenty. Slowly, it goes back. It goes back under those few words, and then it is gone.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "淡掉的字又黑了回來。七日。八日。門板很冰。有人笑了，有人坐到地上。樓下傳來砰的一聲，門關上了，還有人在問，剛剛是誰寫了什麼？",
+      "en": "The other words come back. The seventh. The eighth. The door is very cold. Someone laughs, and someone sits down on the floor. Downstairs, the door shuts with a bang.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "賽勒斯沒有看他們。他低著頭，看著自己的紙邊，看著十八年前那封信留下來的地方。那裡本來是白的，現在有一個字，淡淡的，從底下浮上來。",
+      "en": "Cyrus is looking down at his own strip of paper. It was white there for eighteen years. Now one small word is coming up from below.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "是一個「不」。歪歪的，第一筆太長，最後一點飛出去，差一點跟下一個字黏在一起。三天沒有睡的人，寫出來的就是那個樣子。",
+      "en": "It is the word “not.” The first stroke is too long, and the last one flies away. A person who has not slept for three days writes like that.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "三百封信裡面，這是最醜的一個。",
+      "en": "Of all the words in those three hundred letters, this is the ugliest one.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "他說著，把臉靠近一點，用袖子去擦眼鏡，擦了又看。他看得好仔細，好像要把它背起來。",
+      "en": "As he says it, he moves closer. He cleans his glasses with his sleeve and looks again. He looks at it as if he wants to learn it by heart.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我的眼睛花了。……你替我念念看，那封信上，那四個字，本來是怎麼寫的？",
+      "en": "My eyes are tired. ... Can you read it for me? In that letter, there were four words about the bridge. What did it really say?",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "recall",
+      "prompt": "把那封急信上，講橋的四個字排回去。",
+      "answer": "橋不可行",
+      "tiles": [
+        "橋",
+        "不",
+        "可",
+        "行",
+        "走",
+        "請",
+        "了",
+        "好"
+      ],
+      "notes": [
+        {
+          "title": "十八年前的行軍令",
+          "quote": "橋可行，請走北岸。（八個字的那一張，前面還有一個字全白了。）"
+        },
+        {
+          "title": "賽勒斯的紙邊",
+          "quote": "淡淡的一個「不」，歪歪的，第一筆太長。"
+        }
+      ],
+      "almost": [
+        {
+          "text": "橋可不行",
+          "reply": "賽勒斯說：「字都對了。那個人寫得很急，可是他的次序沒有亂。再看一次。」"
+        },
+        {
+          "text": "橋可行了",
+          "reply": "賽勒斯搖搖頭：「我那時候，也是這樣看的。」"
+        }
+      ],
+      "miss": "還不對。看看紙邊上浮出來的是哪一個字，它應該站在哪兩個字的中間。",
+      "explanation": "橋不可行。送信的人騎了一整夜，就是要說這四個字。「不」站在「橋」和「可」的中間，少了它，意思就反過來了。",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "你念出來。橋不可行。你念得不大聲，灰渡的人都聽見了，有幾個跟著小聲念了一次，好像在對一把很舊的鑰匙。",
+      "en": "You read it out loud. “Do not use the bridge.” You do not say it loudly, but the people from Greyford all hear it. Some of them say it, too, under their breath.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "老師，書塔的牆上，第一個名字是我的。……你每天都從那裡走過去。你有看到嗎？",
+      "en": "Teacher, the first name on the wall of the Book Tower is mine. ... You walked past it every day. Did you ever see it?",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "有。你的「康」，下面寫得太擠。……我一直想跟你說。",
+      "en": "I did. You wrote the last letter too small. ... I always wanted to tell you.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "康拉的手還按在那一行上，沒有放開。他用另外一隻手去抹眼睛，把木屑都抹到臉上了。",
+      "en": "Conrad still has one hand on the line. He wipes his eyes with the other one, and now there is wood dust all over his face.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "有人在樓梯口咳了一聲。你回頭看，葛蘭站在最前面，手上的湯碗已經放下了。他後面是伊蓮，頭髮裡都是風。再後面是瑪芮，再後面是羅德和哈根。四個人排成一排。",
+      "en": "Someone coughs on the stairs. You look back. Glenn is there without his soup. Behind him are Elaine, Maree, and then Rhodes with Hagen. The four of them are standing in line.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "號碼發完了……等一下，還有蘿蔔。",
+      "en": "I have no more numbers ... wait, I still have some carrots.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "她切了四片，刻上數字，一人發一片。葛蘭拿到一號，看了看，很小心地放進口袋。賽勒斯把椅子讓出來，自己站在旁邊扶紙。",
+      "en": "She cuts four pieces and gives one to each of them. Glenn puts number one in his pocket very carefully. Cyrus gives up his chair and holds the paper for them.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "葛蘭寫了兩句，數目寫得最大。伊蓮寫到「回家」兩個字，停了一下，又接下去。瑪芮寫的是海語，寫完，在兩個字中間，用力點了一個點，點得紙都凹下去了。",
+      "en": "Glenn writes two short lines, and the number is the biggest thing in them. Elaine stops once, and then goes on. Maree writes in her own language. She makes one dot so hard that it leaves a hole.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "There. 這個點，十八年前就該在這裡。",
+      "en": "There. This dot should have been here eighteen years ago.",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "羅德請哈根代寫。哈根一邊寫，一邊念給他聽：「表上沒有的路，先寫待查。」羅德歪著頭，看了看那一行。",
+      "en": "Rhodes asks Hagen to write for him. Hagen reads the line to him. “If a road is not on the list, write ‘to be checked.’” Rhodes looks at it with his head to one side.",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "這個人，後來有沒有去查？",
+      "en": "Did this person ever go and check?",
+      "next": "c24"
+    },
+    "c24": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "有。……每年冬天都去，元帥。去了七年。",
+      "en": "Yes. ... Every winter, sir. For seven years.",
+      "next": "c25"
+    },
+    "c25": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "喔。那就好。",
+      "en": "Oh. That's good, then.",
+      "next": "c26"
+    },
+    "c26": {
+      "type": "narration",
+      "text": "他們一個一個按好自己那一行，按到墨乾，就各自走了。葛蘭回去看鍋子，伊蓮爬上梯子，瑪芮去換人扶門，羅德去巡樓梯。前後不到一刻鐘。",
+      "en": "Each of them holds a line until the ink is dry, and then they go back to work. Glenn goes to his pots, Elaine to the roof, Maree to the door, and Rhodes to the stairs.",
+      "next": "c27"
+    },
+    "c27": {
+      "type": "narration",
+      "text": "賽勒斯沒有把椅子坐回去。他的筆還沒有放下。他往樓梯口看，看見歐珀坐在最上面那一階，正在補一件小孩的外套，頭低低的，針一上一下。",
+      "en": "Cyrus does not sit down again. He still has the pen in his hand. He is looking at Opal. She is sitting on the top step, sewing a child's coat.",
+      "next": "c28"
+    },
+    "c28": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "還有一行，也是我的。……歐珀太太，請您過來看著我寫。",
+      "en": "There is one more line of mine. ... Opal, would you please come and watch me write it?",
+      "next": "c29"
+    },
+    "c29": {
+      "type": "narration",
+      "text": "他寫：「從前書上有一句，說那天夜裡，晚梨村收留了那裡的人，一個也沒有少。那一句是假的。我寫的。賽勒斯。」這一次，名字他寫得很快，一下就寫好了。",
+      "en": "“There used to be a line in this book,” he writes. “It said that Late Pear Village took everyone in that night, and that all of them were safe. That line was not true. I wrote it. Cyrus.”",
+      "next": "c30"
+    },
+    "c30": {
+      "type": "narration",
+      "text": "歐珀把針別在袖子上，戴起眼鏡，從頭念到尾。五個人簽了名的那句話，把她的村子關在門裡十六年。大家都看著她，連等路的人也把茶壺放下了。",
+      "en": "Opal puts on her glasses and reads every word. Because of that line, her village was behind a closed door for sixteen years. Everyone is watching her.",
+      "next": "c31"
+    },
+    "c31": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "我們村裡才八戶，哪裡睡得下一個鎮。……你也不先來問一問。",
+      "en": "We have only eight houses. How could a whole town sleep there? ... You never came and asked us.",
+      "next": "c32"
+    },
+    "c32": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "沒有。我沒有問。",
+      "en": "No. I never asked.",
+      "next": "c33"
+    },
+    "c33": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "要是有人來敲門，擠一擠，地上也可以睡。我是會開的。……這個你也寫上去。",
+      "en": "If they had come, they could have slept on the floor. I would have opened the door. ... Write that down, too.",
+      "next": "c34"
+    },
+    "c34": {
+      "type": "narration",
+      "text": "賽勒斯就寫上去了：「歐珀說，她會開的。」歐珀看著他寫完，把手指按在那兩行上，左手按一行，右手按一行，按到墨乾，又回去補外套了。",
+      "en": "So Cyrus writes, “Opal says that she would have opened the door.” Opal puts one finger on each line until the ink is dry. Then she goes back to the coat.",
+      "next": "c35"
+    },
+    "c35": {
+      "type": "passage",
+      "title": "正中間的那五天",
+      "text": "（不同的人寫的，字都不一樣。）\n\n一月六日。大風。河水漲到界石。　　那個孩子寫的\n一月七日。水進了第一戶。橋在晃，不能走。派人騎馬連夜送信。　　埃德\n一月八日，天亮。信到了。信上說橋不可行。抄出來的令，漏了一個字，軍隊走了那座橋。　漏字的人是我。　　賽勒斯\n一月八日。開始用渡船。第二趟，抱嬰兒的太太。　　埃德\n一月九日。沒有人來。賀伯划了三趟。　　埃德\n一月十日。藍門那一家睡了三十一個人。碗不夠。　　汀娜\n一月十一日。最後一條船。水面上有歌。　　珂拉\n\n（旁邊用小字補的：）\n來借三百袋。一袋也沒有到。　　葛蘭\n風停了，沒有人敲鐘。守鈴的人，是我請他回家的。　　伊蓮\nNo. Help! 少抄了一個點，就變成 No help. 那個點是我拿掉的。　　瑪芮\n表上沒有的路，先寫待查。　　羅德（哈根代寫）\n有人來敲門，我會開的。　　歐珀說，賽勒斯寫\n我那時候還沒有出生。我想知道那座橋後來怎麼樣了。　　米菈",
+      "questions": [
+        {
+          "id": "m7-who-missed-it-c35-1",
+          "level": "retrieve",
+          "prompt": "一月八日天亮的時候，發生了什麼事？",
+          "choices": [
+            "賀伯划了三趟船去接人",
+            "三十一個人睡在藍門那一家",
+            "信送到了，抄的時候漏了一個字",
+            "水面上有歌，最後一條船開走"
+          ],
+          "answer": 2,
+          "explanation": "「信上說橋不可行。抄出來的令，漏了一個字，軍隊走了那座橋。」"
+        },
+        {
+          "id": "m7-who-missed-it-c35-2",
+          "level": "infer",
+          "prompt": "一月九日寫「沒有人來」。把八日的第一段和九日連起來讀，沒有人來是為了什麼？",
+          "choices": [
+            "送信的人在路上摔下馬，信沒有送到",
+            "命令錯了，來幫忙的人走上了不能走的橋",
+            "長明城的人不知道灰渡需要人幫忙",
+            "雪太大，軍隊決定等天晴再出發"
+          ],
+          "answer": 1,
+          "explanation": "信送到了，城裡也派了人。可是命令上少了「不」字，他們往那座橋去了，要繞回來，得再走好幾天。"
+        },
+        {
+          "id": "m7-who-missed-it-c35-3",
+          "level": "interpret",
+          "prompt": "米菈那年還沒有出生，她寫的是一個問題。這個問題放在這一頁有什麼用？",
+          "choices": [
+            "後來的人看到，可以接著去查去補",
+            "提醒大家，小孩子也可以來寫字",
+            "證明橋的事情沒有人說得清楚",
+            "讓這一頁看起來比較不會太難過"
+          ],
+          "answer": 0,
+          "explanation": "前面的人寫自己知道的，她寫自己想知道的。下一個讀到的人，要是剛好知道那座橋，就會來回答她。"
+        },
+        {
+          "id": "m7-who-missed-it-c35-4",
+          "level": "evaluate",
+          "prompt": "有人說：「賽勒斯只要寫『抄的時候漏了一個字』就夠了，不用寫是誰。」哪一個回答最能從今天晚上的事找到根據？",
+          "choices": [
+            "他年紀那麼大了，應該讓他寫",
+            "大書記犯的錯比別人大，一定要寫",
+            "寫了名字，句子才會比較長",
+            "沒有寫是誰的那一次，沒有人按得住"
+          ],
+          "answer": 3,
+          "explanation": "他第一次寫「有一位抄寫的人」，整行都白了，誰也不知道該誰來按。簽了名，諾拉和康拉才知道手要放在哪裡。"
+        }
+      ],
+      "next": "d01"
+    },
+    "d01": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "原來是這樣。……我們那幾天一直在猜，是不是信上的字寫太醜了，你們看不懂。",
+      "en": "So that was it. ... For five days, we kept asking ourselves if our writing was too bad to read.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "寫得很清楚。每一筆都很用力。",
+      "en": "It was very clear. Every stroke was strong.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "埃德點點頭。他在桌子旁邊站了一會兒，手摸著帽子的邊。你以為他要說什麼，後來他只問，那個送信的人，摔下馬以後，有沒有怎麼樣。",
+      "en": "Edd nods. He stands there with his hat in his hands. You think that he wants to say something. In the end, he only asks if the rider was hurt when he fell off his horse.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "腳扭了。他喝了兩碗湯。……他叫湯尼，住在北門，現在有三個孫子。",
+      "en": "He hurt his foot, and then he had two bowls of soup. ... His name is Tony. He lives by the north gate and has three grandchildren now.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "那是我堂弟。……他都說他是被狗追才摔的。",
+      "en": "That is my cousin. ... He always says that a dog ran after him.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "不知道是誰先笑的。笑聲很小，一下子就沒有了。珂拉把一塊烤過的麵餅放在賽勒斯手邊，沒有說什麼，又走回去坐下。賽勒斯看著那塊餅，沒有拿。過了一會兒，他拿了。",
+      "en": "Someone laughs, just for a moment. Cora puts a piece of warm bread next to Cyrus's hand. She says nothing and goes back to her seat. He looks at the bread for a while. Then he takes it.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "吃完，他把手擦乾淨，走到桌角，把那本全對的書合起來，抱到林妮面前。",
+      "en": "When he has finished, he cleans his hands. He closes his perfect book and carries it to Linnie.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "妳收著。年代、數目、人名，以後要核對，用得到。……第八百七十二頁，妳替我補。照妳看到的寫。",
+      "en": "Keep this. You can use it to check years, numbers, and names. ... On page eight hundred and seventy-two, something is missing. Please write it in for me. Write what you saw.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "……「無誤」那兩個字呢？",
+      "en": "... And the words “no mistakes”?",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "不要擦。旁邊再寫一句。",
+      "en": "Don't take them out. Write another line next to them.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "林妮把書抱在胸前，抱得很緊，下巴抵著書角。她點了好幾下頭，然後她等不及了，就在地板上坐下來，翻到那一頁，拔下頭髮上的舊鵝毛筆。",
+      "en": "Linnie holds the book against her chest and nods, again and again. Then she cannot wait. She sits down on the floor, finds the page, and pulls the old pen out of her hair.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "她在「第三十八任」的後面，補上三個字。在「無誤」的旁邊，她寫：「漏了一個字。他自己寫下來的，四百三十一年八月三十一日夜裡，兩點鐘。我在旁邊。林妮。」",
+      "en": "After “Number thirty-eight,” she writes his name. Next to “no mistakes,” she writes, “One word was left out. He wrote it down himself, at two o'clock at night. I was there. Linnie.”",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "她寫完，吹兩口氣，小布不知道什麼時候醒了，趴在她旁邊看。他說，只有這樣喔？要寫他會把麵包撕成一樣大，才開始吃。林妮說這是正式的書。小布說，可是是真的啊。",
+      "en": "Bram is awake now. He is reading over her arm. “Is that all?” he asks. “Write that he makes all his bread the same size before he eats it.” “This is a serious book,” says Linnie. “But it's true,” says Bram.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "林妮看看那一頁，那麼整齊，那麼乾淨，四邊一點寬邊也沒有留。她想了半天，把字寫得像螞蟻一樣小，塞在最底下：「他把麵包撕成一樣大才吃。」",
+      "en": "Linnie looks at the page. It is so clean, and there is no margin at all. She thinks for a long time. Then she writes one more line at the bottom, in letters as small as ants.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "……我聽見了。那一句，也沒有錯。",
+      "en": "... I heard that. There is no mistake in that line, either.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "等路的人端了一杯茶過來，放在賽勒斯面前。他站了一下，沒有走，手指在茶盤的邊邊上敲了兩下。",
+      "en": "The Waiting Man brings a cup of tea and puts it in front of Cyrus. He does not go away. His fingers move on the edge of the tray.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "你剛剛，是怎麼想起來的？",
+      "en": "How did you remember it, just now?",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我爸爸喊我。……您再等一等，也許也會有。",
+      "en": "My father called me. ... Wait a little longer. Maybe it will come to you, too.",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "我聽了三百年了。……我家門口，太安靜了。",
+      "en": "I have listened for three hundred years. ... It was always so quiet at my door.",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "narration",
+      "text": "他說得很平常，把茶盤夾在手臂底下，又去替林妮倒了一杯。你看見賽勒斯把椅子往旁邊挪了一點，空出半張來。過了一會兒，等路的人走回來，就坐在那半張上。",
+      "en": "He says it as if it were nothing, and he goes to give Linnie some tea. Cyrus moves over on his seat. After a while, the Waiting Man comes back and sits down on the other half.",
+      "next": "d21"
+    },
+    "d21": {
+      "type": "narration",
+      "text": "茶喝完了。賽勒斯走到窗邊坐下。他的手放在膝蓋上，嘴唇開始動。你聽了一下，他在數數。諾拉也聽見了，她搬了一張小凳子，坐到他旁邊。",
+      "en": "Cyrus sits down by the window. His lips are moving. He is counting. Nora hears it, too. She brings a small chair and sits next to him.",
+      "next": "d22"
+    },
+    "d22": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "一。",
+      "en": "One.",
+      "next": "d23"
+    },
+    "d23": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "二。",
+      "en": "Two.",
+      "next": "d24"
+    },
+    "d24": {
+      "type": "narration",
+      "text": "他們數得很慢，一個人一個數。數到二十幾的時候，屋子裡的人都聽出來了，把手上的東西放下。沒有人叫他們停，也沒有人跟著數。",
+      "en": "They count slowly, one number each. After a while, everyone in the room understands. People put down the things in their hands. Nobody stops them, and nobody joins in.",
+      "next": "d25"
+    },
+    "d25": {
+      "type": "narration",
+      "text": "媽媽把睡著的小布抱到毯子上。葛蘭把灑出來的湯擦乾淨。你坐在桌子旁邊，把新的一瓶墨打開。一百二十，一百二十一，一百二十二。",
+      "en": "Mom carries Bram to a blanket. Glenn cleans up the soup. You sit at the table and open a new bottle of ink. One hundred and twenty. One hundred and twenty-one.",
+      "next": "d26"
+    },
+    "d26": {
+      "type": "narration",
+      "text": "數到一百九十一，賽勒斯停下來了。那是有人拉上船的人數。諾拉在旁邊等。窗戶響了兩聲，外面好黑，連廣場的燈都看不清楚。",
+      "en": "At one hundred and ninety-one, Cyrus stops. That is how many were pulled into the boats. Nora waits. It is so dark outside that you can hardly see the lamps.",
+      "next": "d27"
+    },
+    "d27": {
+      "type": "narration",
+      "text": "你抬起頭，看見希爾薇站在樓梯口，不知道站多久了。她手上抱著一疊乾的毛巾，是要拿下去給頂門的人用的。她沒有走，也沒有進來。",
+      "en": "You look up. Sylvie is standing at the top of the stairs. You don't know how long she has been there. She is holding some dry towels for the people at the door.",
+      "next": "d28"
+    },
+    "d28": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "一百九十二。",
+      "en": "One hundred and ninety-two.",
+      "next": "d29"
+    },
+    "d29": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "一百九十三。",
+      "en": "One hundred and ninety-three.",
+      "next": "d30"
+    },
+    "d30": {
+      "type": "narration",
+      "text": "一個一個，沒有漏掉。數到三百一十二，賽勒斯把手從膝蓋上抬起來，在空中停一下，又放回去。好了。諾拉的頭靠在他肩膀上，已經睡著了。",
+      "en": "One by one, they leave out no one. At three hundred and twelve, Cyrus lifts his hand, and then he puts it down again. Nora's head is on his shoulder. She is asleep.",
+      "next": "d31"
+    },
+    "d31": {
+      "type": "narration",
+      "text": "你再轉頭看樓梯口，那裡沒有人了。最上面那一階，毛巾掉了一條。你撿起來，疊好，聽見樓下寇爾在喊，下一組，誰來？",
+      "en": "You look at the stairs again. Nobody is there. One towel is lying on the top step. You pick it up. Downstairs, Kober is calling. “Next group! Who is coming?”",
+      "next": "d32"
+    },
+    "d32": {
+      "type": "ending",
+      "endingId": "cyrus-signs",
+      "title": "賽勒斯在頁邊寫了三個字",
+      "entry": "抄寫的手不夠了，諾拉把筆放到他面前。他替二十七個人寫了字，再寫自己的，第一次寫「有一位抄寫的人」，整頁都開始變白。大家想不起大書記叫什麼，他想了很久，簽下賽勒斯。諾拉陪他從一數到三百一十二。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}
