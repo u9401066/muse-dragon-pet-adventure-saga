@@ -9,7 +9,7 @@ export const lamps: readonly { grade: number; zone: string; acts: { id: string; 
   {"grade":5,"zone":"silent-granary","acts":[{"id":"ch-g5-silent-granary","endings":["five-cuts","cold-soup"]},{"id":"m5-snowbound","endings":["knots","ladle"]},{"id":"m5-average-sixteen","endings":["forty-lines","two-lines"]},{"id":"m5-looks-full","endings":["said-it-himself","stepped-inside"]},{"id":"m5-count-together","endings":["a-line-for-kober","open-letter"]}]},
   {"grade":3,"zone":"three-lamps-harbor","acts":[{"id":"ch-g3-harbor-bowl","endings":["lamp-at-door","dinner-at-pier"]},{"id":"m3-ship-that-waits","endings":["seasick-note","one-word-reply"]},{"id":"m3-blank-column","endings":["tags-on-quay","tags-in-box"]},{"id":"m3-fourth-post","endings":["lamps-raised","lamps-lowered"]},{"id":"m3-sixteen-years-late","endings":["saved-bed","borrowed-lamp"]}]},
   {"grade":5,"zone":"thunder-cliff","acts":[{"id":"ch-g5-cliff-line","endings":["empty-box","eleventh-slip"]},{"id":"m5-eight-bells","endings":["wind-at-the-door","half-wrapped-bell"]},{"id":"m5-unlit-hill","endings":["two-cheeses","the-back-of-the-letter"]},{"id":"m5-back-of-the-slip","endings":["side-by-side","turned-over"]},{"id":"m5-our-own-lamp","endings":["empty-pens","one-more-lamb"]}]},
-  {"grade":5,"zone":"turnback-reef","acts":[{"id":"ch-g5-low-tide","endings":["sat-all-night","read-it-to-me"]},{"id":"m5-how-long-dark","endings":["signed-his-name","count-it-yourself"]}]},
+  {"grade":5,"zone":"turnback-reef","acts":[{"id":"ch-g5-low-tide","endings":["sat-all-night","read-it-to-me"]},{"id":"m5-how-long-dark","endings":["signed-his-name","count-it-yourself"]},{"id":"m5-thirty-seven-lamps","endings":["home-first","swim-last"]}]},
 ];
 export const chapters: readonly { id: string; title: string }[] = [
   {"id":"ch-g0-last-line","title":"書上的字不見了"},
@@ -53,6 +53,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-same-winter","zone":"east-bridge","title":"桌上的五份紀錄"},
   {"id":"m5-snowbound","zone":"silent-granary","title":"大雪封山"},
   {"id":"m5-still-holding","zone":"east-bridge","title":"斷橋下的石巨人"},
+  {"id":"m5-thirty-seven-lamps","zone":"turnback-reef","title":"三十七種打燈法"},
   {"id":"m5-thirty-seventh","zone":"sealed-library","title":"重抄那一夜的信"},
   {"id":"m5-unlit-hill","zone":"thunder-cliff","title":"沒有點火的北山頭"},
   {"id":"q3-afraid-of-dark","zone":"crossroads-inn"},
