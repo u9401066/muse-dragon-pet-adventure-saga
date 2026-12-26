@@ -779,6 +779,7 @@
     "c14": {
       "type": "line",
       "speaker": "maree",
+      "expr": "lit",
       "text": "……要是有人問我呢？",
       "en": "What if someone asks for me?",
       "listen": "asks",

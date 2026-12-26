@@ -16,9 +16,9 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 | 順序 | 分支 | 內容 | 清單在哪裡 |
 |---|---|---|---|
-| 1 | `old-city-040` | **長明城整座翻新成舊城**：十二件城堡與遺跡、龍塔、空蕩大廳與王座、遇見希爾薇的插圖，之後換街屋、地面和遠景。遊戲已經用暫代圖接好 | [`everlight-old-city.md`](everlight-old-city.md) 第四節 |
-| 1 | `lords-040` | 三位塔主的立繪：`elaine`、`maree`、`rhodes` 各三張 `neutral`、`weary`、`exposed`，`maree` 加一張提燈點亮的 `lit`；再加地圖立牌三面。`exposed` 是停下來想起一件事，不要畫成害怕或認罪：伊蓮舉著一隻手指，數到一半；羅德拿著一張紙，皺眉，真的想不起來 | [`npc-list.md`](npc-list.md) 三人的條目，伊蓮另看 `assets/ref/npc-elaine.webp` |
-| 1 | `prologue-040` | 主角的家人：`william`（爸爸，燭匠）、`mona`（媽媽）、`lulu`（妹妹，四歲），各一張 `neutral` 立繪和地圖立牌；爸爸另要一張舉著長桿點街燈的立牌。插圖一張 `ch-g0-last-line--t01`（騎士坐在小凳子上切洋蔥） | `npc-list.md` 三人的條目，`scene-list.md` 序章 |
+| ✅ 已收 | `old-city-040` | **長明城整座翻新成舊城**：十二件城堡與遺跡、龍塔、空蕩大廳與王座、遇見希爾薇的插圖，之後換街屋、地面和遠景。遊戲已經用暫代圖接好 | [`everlight-old-city.md`](everlight-old-city.md) 第四節 |
+| ✅ 已收 | `lords-040` | 三位塔主的立繪：`elaine`、`maree`、`rhodes` 各三張 `neutral`、`weary`、`exposed`，`maree` 加一張提燈點亮的 `lit`；再加地圖立牌三面。`exposed` 是停下來想起一件事，不要畫成害怕或認罪：伊蓮舉著一隻手指，數到一半；羅德拿著一張紙，皺眉，真的想不起來 | [`npc-list.md`](npc-list.md) 三人的條目，伊蓮另看 `assets/ref/npc-elaine.webp` |
+| ✅ 已收 | `prologue-040` | 主角的家人：`william`（爸爸，燭匠）、`mona`（媽媽）、`lulu`（妹妹，四歲），各一張 `neutral` 立繪和地圖立牌；爸爸另要一張舉著長桿點街燈的立牌。插圖一張 `ch-g0-last-line--t01`（騎士坐在小凳子上切洋蔥） | `npc-list.md` 三人的條目，`scene-list.md` 序章 |
 | 2 | `foes-040-g4` | 四年級五隻新對手，每隻三張（`blank`、`charge`、`restored`）加紋章：`beam-giant`、`lamp-moth`、`scraped-sheep`、`river-serpent`、`waiting-boots`。另畫灰白老馬 `lost-courier-horse` 一套，檔名加 `-grey`，不改原圖 | [`monster-list.md`](monster-list.md) |
 | 2 | `foes-040-g6` | 六年級五隻：`scale-sentinel`、`star-hound`、`quill-harpy`、`tide-choir`、`last-footprint` | `monster-list.md` |
 | 2 | `foes-040-g7` | 國一五隻：`pass-latch`、`absent-slip`、`door-keeper`、`nodding-gavel`、`leaning-wall` | `src/content/foes.json` 的描述與 `monster-list.md` |
@@ -26,6 +26,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | 3 | `stage-040-g6` | 戰鬥背景六張：`north-store`、`scale-tower`、`star-tower`、`book-tower`、`tide-tower`、`road-tower` | 同上 |
 | 3 | `stage-040-g7` | 國一戰鬥背景四張：`pear-pass`（梨坡關的木門與白霧）、`late-pear`（梨樹與石板街）、`everlight-tower`（塔裡的圓桌）、`tower-square`（塔門前的廣場，半夜，棚子和大鍋的火光，東邊一片白） | 同上 |
 | 3 | `duel-040` | 五、六年級的戰鬥：關鍵時刻停下來問、首領破綻用讀過的證據、自選難題 | [`battle-depth.md`](battle-depth.md) |
+| 3 | `lulu-040` | 長大的露露 `lulu-grown`（六年級和國一，七、八歲）：一張 `neutral` 立繪、三面立牌 `npc-lulu-grown`。四歲那張只用在三到五年級 | `npc-list.md`「長大的露露」 |
 
 ### 第二批：主線插圖，畫多少收多少
 
@@ -35,7 +36,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | `pages-g6` | 六年級主線四章，缺 105 張 | `ch-g6`、`m6` 開頭 |
 | `pages-g7` | 國一主線四章，缺 143 張（暑假與尾聲的 25 張已加進清單） | `ch-g7`、`m7` 開頭 |
 | `pages-main-g5` | 五年級改寫後的新插圖，缺 53 張（含〈最冷的一夜〉預防線的 `t01s`、`t03s`、`k17`） | `ch-g5`、`m5` 開頭 |
-| `pages-g7-guest` | 第六題〈灰渡的客人〉四張插圖：`m7-beds-and-boats--r12`、`m7-before-daybreak--v40`、`m7-open-granary--x08`、`m7-last-shift--z02`；立牌一張 `rope-saro`（薩羅，現在借用 `sailor`） | 描述在 `scene-list.md`、`npc-list.md` |
+| ✅ `pages-g7-guest` | 第六題〈灰渡的客人〉四張插圖：`m7-beds-and-boats--r12`、`m7-before-daybreak--v40`、`m7-open-granary--x08`、`m7-last-shift--z02`；立牌一張 `rope-saro`（薩羅，現在借用 `sailor`） | 描述在 `scene-list.md`、`npc-list.md` |
 
 三年級主線的新插圖由 Muse 畫（`agent/muse/pages-main-g3`），不要重複。每一幕先畫 `t01`，讓每一幕至少有一張，再回頭補其他節點。
 

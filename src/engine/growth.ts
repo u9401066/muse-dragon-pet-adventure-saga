@@ -26,11 +26,11 @@ export const airOf = (e: Essence, b: Breath): number => airLevel(e[b] ?? 0);
 export const airsAt = (e: Essence, level: number): Breath[] => (Object.keys(e) as Breath[]).filter((b) => airOf(e, b) >= level);
 
 export interface Need { label: string; have: number; want: number; ok: boolean }
-export const RULES: Partial<Record<DragonStage, { level: number; /** 要吃下幾顆不同的心石 */ hearts: number; /** 那幾種氣息都要練到第幾級 */ air: number; lights: number; bond: number }>> = {
-  juvenile: { level: STAGE_LEVEL.juvenile, hearts: 1, air: 1, lights: 0, bond: 0 },
-  young: { level: STAGE_LEVEL.young, hearts: 2, air: 2, lights: 1, bond: 0 },
-  adult: { level: STAGE_LEVEL.adult, hearts: 3, air: 3, lights: 3, bond: 0 },
-  ancient: { level: STAGE_LEVEL.ancient, hearts: 5, air: 4, lights: 5, bond: 100 },
+export const RULES: Partial<Record<DragonStage, { level: number; /** 要吃下幾顆不同的心石 */ hearts: number; /** 那幾種氣息都要練到第幾級 */ air: number; lights: number }>> = {
+  juvenile: { level: STAGE_LEVEL.juvenile, hearts: 1, air: 1, lights: 0 },
+  young: { level: STAGE_LEVEL.young, hearts: 2, air: 2, lights: 1 },
+  adult: { level: STAGE_LEVEL.adult, hearts: 3, air: 3, lights: 3 },
+  ancient: { level: STAGE_LEVEL.ancient, hearts: 5, air: 4, lights: 5 },
 };
 
 /**
@@ -55,7 +55,6 @@ export function nextStage(save: SaveData): { stage: DragonStage; needs: Need[]; 
     { label: `練到 ${rule.air} 級的氣息`, have: deep.length, want: rule.hearts, ok: false },
     { label: rule.hearts > 1 ? '那幾種氣息的心石' : '那種氣息的心石', have: deep.filter((b) => save.dragon.hearts[b]).length, want: rule.hearts, ok: false }];
   if (rule.lights) needs.push({ label: '點亮的燈塔', have: lightsOf(save), want: rule.lights, ok: false });
-  if (rule.bond) needs.push({ label: '親密', have: Math.floor(save.dragon.needs.bond), want: rule.bond, ok: false });
   for (const n of needs) n.ok = n.have >= n.want;
   return { stage, needs, ready: needs.every((n) => n.ok) };
 }

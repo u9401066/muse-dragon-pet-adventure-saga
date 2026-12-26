@@ -62,7 +62,7 @@
     {"id": "road-anvil-last", "kind": "clue", "sprite": "anvil", "name": "路砧", "at": [17, 14], "talk": ["鐵匠把所有的鍋子都補好了，正在磨一把裁紙刀。他說是喝茶的那個人拿來的。"], "forge": true},
     {"id": "mother7", "kind": "npc", "sprite": "woman", "name": "媽媽", "at": [19, 16], "talk": ["「衣服領子裡都有名字，我昨天又檢查了一遍。你的，露露的，你爸爸的。我自己的，你幫我縫。」"]},
     {"id": "father7", "kind": "npc", "sprite": "man", "name": "爸爸", "at": [19, 18], "talk": ["「以前一條街四十一盞，我一個人點。現在滿街的人都在幫我扛燈，我反而不知道手要放哪裡。」"]},
-    {"id": "lulu7", "kind": "npc", "sprite": "girl", "name": "露露", "at": [16, 18], "talk": ["她拿著一張寫了「補夜人」的紙。大家都說少了幾筆，她說：「我沒有寫錯。」"]},
+    {"id": "lulu7", "kind": "npc", "sprite": "npc-lulu-grown|girl", "name": "露露", "at": [16, 18], "talk": ["她拿著一張寫了「補夜人」的紙。大家都說少了幾筆，她說：「我沒有寫錯。」"]},
     {"id": "waiting-man7", "kind": "npc", "sprite": "man", "name": "等路的人", "at": [7, 17], "talk": ["「九天。跟上一次一樣。」他把茶杯收進袖子裡。「這次喝茶的人比較多。」"]},
     {"id": "clerk-last", "kind": "npc", "sprite": "clerk", "name": "燭匠", "at": [20, 12], "talk": ["「今天不賣，用送的。你要是一定要付錢，就幫我把那箱搬到塔裡。」"], "shop": "lantern"}
   ],

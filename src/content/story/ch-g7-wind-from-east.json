@@ -24,7 +24,7 @@
     "hagen": "哈根",
     "mona": "媽媽",
     "william": "爸爸",
-    "lulu": "露露",
+    "lulu-grown": "露露",
     "nora": "諾拉"
   },
   "startNode": "a01",
@@ -78,7 +78,7 @@
     },
     "a08": {
       "type": "line",
-      "speaker": "lulu",
+      "speaker": "lulu-grown",
       "expr": "excited",
       "text": "我已經穿好了！我聽見第一聲就穿好了！我還幫小龍找到牠的斗篷！",
       "en": "I am ready! I put on my shoes when I heard the first sound! I found the dragon's cape, too!",
@@ -117,7 +117,7 @@
     },
     "a22": {
       "type": "line",
-      "speaker": "lulu",
+      "speaker": "lulu-grown",
       "text": "還有妳啊！妳每次都忘記念妳自己！莫娜！",
       "en": "You, Mom! You always forget your own name! Mona!",
       "next": "a23"

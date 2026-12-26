@@ -24,7 +24,7 @@
     "maree": "瑪芮",
     "rhodes": "羅德",
     "teacher": "老師",
-    "lulu": "露露",
+    "lulu-grown": "露露",
     "mona": "媽媽",
     "william": "爸爸"
   },
@@ -1024,7 +1024,7 @@
     },
     "f04": {
       "type": "line",
-      "speaker": "lulu",
+      "speaker": "lulu-grown",
       "expr": "sad",
       "text": "哥哥，前面兩個字不見了。我每天都從這裡走過去，我明明知道那是什麼字。我站在這裡想，想到脖子好痠。",
       "en": "The first two words are gone. I walk past here every day. I know what they say! I have been thinking and thinking, and my neck hurts.",
@@ -1054,7 +1054,7 @@
     },
     "f07a": {
       "type": "line",
-      "speaker": "lulu",
+      "speaker": "lulu-grown",
       "text": "賣蠟燭啊！最長的排前面，最短的還能亮一頓晚餐。……燭火！是燭火商鋪！",
       "en": "Candles! The long ones are in front, and the shortest one is enough for one dinner. Candle! It's the candle shop!",
       "listen": "shortest",
@@ -1062,7 +1062,7 @@
     },
     "f07b": {
       "type": "line",
-      "speaker": "lulu",
+      "speaker": "lulu-grown",
       "text": "好癢喔！有火，旁邊有火……是燭！第二個字也是火！燭火！",
       "en": "That tickles! There is a fire in this one, and this one is all fire. Candle! I know it!",
       "listen": "fire",

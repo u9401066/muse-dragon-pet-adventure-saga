@@ -162,6 +162,17 @@
 - 立繪：neutral
 - 外觀：`a cheerful four-year-old girl with short chestnut hair sticking out on both sides, oversized beige smock with a bulging front pocket, holding a pale curved piece of eggshell`
 
+### 長大的露露 `lulu-grown`
+
+六年級和國一的露露，七、八歲。和 `lulu` 是同一個人，另外畫一張；沒有圖以前，地圖先用小女孩，對話先不放立繪。
+
+- 臉與髮：同一張臉，栗色頭髮留到肩膀，還是兩邊翹起來
+- 衣著：合身的米色罩衫，領子裡縫了名字，前面的口袋改小了，蛋殼還在裡面
+- 隨身物：一張自己寫的字，上面是「補夜人」
+- 姿態與脾氣：下巴抬著，寫錯了也很有把握
+- 立繪：neutral
+- 外觀：`a confident eight-year-old girl with shoulder-length chestnut hair flicking out on both sides, well-fitted beige smock with a small front pocket, holding a sheet of paper with her own large handwriting`
+
 ### 燭匠 `clerk`
 
 長明城燭火商鋪老闆。五十歲，女，1.58 公尺。

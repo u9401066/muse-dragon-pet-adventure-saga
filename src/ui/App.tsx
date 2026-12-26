@@ -461,10 +461,10 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         start={o.start} onEnd={(won, back, missed) => battle.finish(o.fight, o.start, won, back, missed)}
         tools={{ hint: battle.left('hint'), heal: battle.left('heal') }}
         onUse={(use) => { const used = battle.spend(use); if (used && use === 'heal') sound.play('feed'); return used; }} />}
-      {o?.kind === 'camp' && save && <Campfire solo={away} missed={o.missed} times={save.progress.losses[against(o.fight)]?.times ?? 0} hunger={save.dragon.needs.hunger} time={save.settings.time}
+      {o?.kind === 'camp' && save && <Campfire solo={away} missed={o.missed} times={save.progress.losses[against(o.fight)]?.times ?? 0} time={save.settings.time}
         ally={foes.find((f) => f.id !== o.fight.foe && save.progress.restored.includes(f.id))?.friend}
         onAnswer={(q, choice) => cheer(act({ type: 'answer', id: q.id, choice }).gains)} onEmber={() => act({ type: 'ember' })}
-        onAlly={battle.call} onSlower={() => act({ type: 'time', mode: save.settings.time === 'standard' ? 'relaxed' : 'off' })} onFeed={() => turn('nest')}
+        onAlly={battle.call} onSlower={() => act({ type: 'time', mode: save.settings.time === 'standard' ? 'relaxed' : 'off' })}
         town={rite(o.fight) ? null : zone.name} spent={battle.spent}
         onLeave={(again) => battle.depart(o.fight, again)} />}
       {o?.kind === 'shop' && save && <Shop shop={content.shop(o.id)!} zone={zone.id} save={save} act={(a) => { const r = act(a); if (a.type === 'haggle') cheer(r.gains); return r; }} onClose={() => setOverlay(null)} />}

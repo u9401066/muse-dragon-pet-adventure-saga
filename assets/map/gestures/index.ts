@@ -12,6 +12,7 @@ type Gesture = {
 const gestures: Readonly<Record<string, Gesture | undefined>> = {
   'straw-rupert': { base: 'npc-rupert', idle: 'npc-rupert-wait', action: 'npc-rupert-offer' },
   'salt-milo': { base: 'npc-milo', idle: 'npc-milo-count', action: 'npc-milo-look' },
+  father: { base: 'npc-william', idle: 'npc-william', action: 'npc-william-light', pauseNear: true, rhythm: [9000, 3600] },
   'pw-simon': { base: 'npc-simon', idle: 'npc-simon-read', action: 'npc-simon-hide' },
   'md-parker': { base: 'npc-parker', idle: 'npc-parker-study', action: 'npc-parker-yawn', rhythm: [6800, 1450] },
   'reed-maker': { base: 'npc-jarro', idle: 'npc-jarro', action: 'npc-jarro-play', pauseNear: true, rhythm: [7200, 5100] },
