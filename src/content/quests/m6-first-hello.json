@@ -1,0 +1,994 @@
+{
+  "questId": "m6-first-hello",
+  "title": "潮塔的燈又亮了",
+  "curriculum": [
+    "英 C-III-1",
+    "英 Ae-III-1",
+    "藝 音 P-III-2"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 5,
+  "status": "published",
+  "zone": "tide-tower",
+  "giver": "瑪芮",
+  "note": "瑪芮把十二本名單全部搬到船塢，叫人去請七個地方的船長。船塢裡來了很多人，沒有人知道她要做什麼。",
+  "needs": [
+    "done:m6-one-ninety-one"
+  ],
+  "cast": {
+    "tilly": "蒂莉",
+    "maree": "瑪芮",
+    "captain": "船長",
+    "nico": "尼可",
+    "martha": "瑪莎",
+    "old-sailor": "老水手",
+    "far-bank-woman": "從河對岸來的太太"
+  },
+  "beats": [
+    {
+      "object": "list-board",
+      "at": "a01",
+      "until": "b01",
+      "objective": "船塢裡來了好多人。到空白的名單板前面，看看瑪芮要做什麼"
+    },
+    {
+      "object": "tide-steps",
+      "at": "b01",
+      "until": "c01",
+      "objective": "船要回港了，潮水卻一直漲。到海邊的石階去看看"
+    },
+    {
+      "object": "great-lamp",
+      "at": "c01",
+      "until": "d01",
+      "objective": "尼可架好梯子了。到燈室的大燈旁邊去"
+    },
+    {
+      "object": "maree",
+      "at": "d01",
+      "objective": "瑪芮有話跟你說"
+    }
+  ],
+  "adds": [
+    {
+      "id": "nico-ladder",
+      "kind": "npc",
+      "sprite": "sailor",
+      "name": "尼可",
+      "at": [
+        5,
+        3
+      ],
+      "room": "lamp-room",
+      "talk": [
+        "我扶著梯子。這盞燈比我想的大好多，一塊銅片就有我半個人高。"
+      ],
+      "when": "before"
+    },
+    {
+      "id": "nico",
+      "kind": "npc",
+      "sprite": "sailor",
+      "name": "尼可",
+      "at": [
+        4,
+        3
+      ],
+      "room": "lamp-room",
+      "talk": [
+        "我在晚鐘號打了好多年的燈，每天晚上打給這座塔看，沒有人回答。……現在換我住在這座塔裡了。",
+        "她教我把燈芯剪成斜的，比較耐燒。她一天只教一樣，教完就去睡覺。她睡得好久。"
+      ],
+      "when": "after"
+    },
+    {
+      "id": "seven-pages",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "七個地方自己寫的紙",
+      "at": [
+        11,
+        8
+      ],
+      "room": "dock-hall",
+      "talk": [
+        "七疊紙，每一疊的字都不一樣。有一張上面畫了一隻海鷗，旁邊寫：「八歲。會數到兩百。不怕鳥。」",
+        "最外面那一張，寫字的人把同一個名字描了三遍，怕別人看不清楚。"
+      ],
+      "when": "after"
+    }
+  ],
+  "changes": [
+    {
+      "object": "maree",
+      "talk": [
+        "“Good evening.” 晚安。……燈在上面，尼可看著。我今天可以坐在窗子旁邊，不用站著。",
+        "那個小港的人，昨天打燈來。他問，今年的浪大不大。我回他了。"
+      ]
+    },
+    {
+      "object": "great-lamp",
+      "talk": [
+        "燈亮著，亮得沒有辦法直直地看。燈座旁邊放著一本新的簿子，每一句話後面都點了點，一個一個，點得好清楚。"
+      ]
+    },
+    {
+      "object": "list-cupboard",
+      "talk": [
+        "櫃子空了，門開著。裡面只剩一條缺了角的小木船，船頭朝外面。"
+      ]
+    },
+    {
+      "object": "list-board",
+      "talk": [
+        "八個格子都掛上了紙，紙的大小不一樣，釘得歪歪的。最上面有一行字：「水到線，就停。」這一行是瑪芮寫的。"
+      ]
+    },
+    {
+      "object": "lamp-stairs",
+      "talk": [
+        "塔的下半截有一圈一圈的水痕，最高那一圈比大人還高。塔頂的燈亮著，白天看過去，也像一顆小小的星星。"
+      ]
+    },
+    {
+      "object": "las",
+      "talk": [
+        "從今天起，豆子湯改成每天煮不一樣的人數。昨天來了四十三個，前天只有七個。有人來吃飯，才叫煮飯。"
+      ]
+    },
+    {
+      "object": "dock-man",
+      "talk": [
+        "我們家自己寫。我太太寫的，她把我寫在最後一個，旁邊寫：「他會說他沒關係，不要聽他的。」"
+      ]
+    },
+    {
+      "object": "port-lady",
+      "talk": [
+        "我寫好了。四個名字，寫得很醜。她說沒關係，看得懂就好。",
+        "我明天回去，走五天。這次走回去，應該會比較快。"
+      ]
+    },
+    {
+      "object": "gull-girl",
+      "talk": [
+        "“Good morning, light!” 早安，燈！我爸爸現在晚上不看塔頂了。他說，看習慣了，它亮著就好。"
+      ]
+    },
+    {
+      "object": "tilly",
+      "talk": [
+        "她唱歌還是會搶拍。我說，妳要聽旁邊的人。她說，她這輩子都在看，沒有在聽。……她說得好像很厲害，其實就是唱錯了啦。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "七月二日早上，你是被槳的聲音吵醒的。碼頭外面都是船，補網的小船，載鹽的船，還有一條拉著一條來的。蒂莉問過的七個地方，每一個地方都有人跟在她後面來了。",
+      "en": "On July 2nd, the sound of oars woke you up. There were boats everywhere. People had come from all seven places.",
+      "listen": "oars",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "surprised",
+      "text": "瑪芮大人說要派人去請，結果請的人才划出去，就遇到他們了！他們說，不用請，我們本來就要來看看還有誰。",
+      "en": "Lady Maree sent someone to invite them. But they were already on their way! They wanted to see the others.",
+      "listen": "invite",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "船塢裡擠了一百多個人，抬頭看那八條大船。十二本名單放在木匠的工作桌上，疊成一疊。瑪芮站在桌子旁邊，頭髮梳得很整齊，你發現她把斗篷洗過了。",
+      "en": "More than one hundred people stood in the ship house. The twelve books were on the table. Maree had washed her cloak.",
+      "listen": "washed",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "我叫瑪芮。你們有些人，看過一個戴漁夫帽的女人來買鹽。那是我。“I am sorry I did not say hello.” 我每年都去，沒有跟你們打招呼。",
+      "en": "I am Maree. Some of you saw a woman in a fisher's hat. That was me. I am sorry I did not say hello.",
+      "listen": "hat",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "martha",
+      "expr": "surprised",
+      "text": "是妳！每年都站著喝湯的那一個！我還跟漢克說，那個人好可憐，買了那麼多年的鹽，鞋子還是舊的。",
+      "en": "It was you! The woman who always ate her soup standing up! I told Hank, \"Poor thing, her shoes are so old.\"",
+      "listen": "shoes",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "有人笑了，笑聲很小，可是一下子傳到最後面。瑪莎從人群裡擠出來，手上還抱著一鍋湯。她先看見你，走過來，把鍋子往你懷裡一放，騰出手捏了一下你的臉。",
+      "en": "Some people laughed. Then Martha saw you. She gave you her soup pot and touched your face.",
+      "listen": "touched",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "martha",
+      "expr": "gentle",
+      "text": "「她出去一下」是吧？你看著鹽罐，我就知道了。……蒂莉都跟我說了。你那張單子，我也看過了。",
+      "en": "\"She is out for a while,\" you said, and you looked at the salt. I knew. Tilly told me everything. I saw your list, too.",
+      "listen": "salt",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你的耳朵燒起來。你抱著鍋子，沒有手可以遮臉。那張紙上，她的名字上面有一條線，旁邊寫著：會煮湯，船上已經有會煮飯的人。",
+      "en": "Your ears went hot. On your list, there was a line through her name. \"The ship already has a cook,\" you had written.",
+      "listen": "cook",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "martha",
+      "expr": "smile",
+      "text": "寫得有道理啊。漢克說我煮得太鹹，十年前就想把我換掉了。……你看你，瘦成這樣。湯趁熱喝。",
+      "en": "You had a good reason. Hank says my soup is too salty. But look at you, you are so thin! Drink it while it is hot.",
+      "listen": "thin",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你低著頭喝湯。湯真的很鹹，你喝得一滴也不剩。前面的人都安靜下來了，因為瑪芮拿起一把小刀，就是她每天晚上削炭筆的那一把。她把第一本名單翻過來，書背朝上。",
+      "en": "You drank the soup. It really was salty, and you finished it all. Then Maree took a small knife and turned the first book over.",
+      "listen": "knife",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "這裡面每一個名字，都是我一個人寫的。我看得很仔細。可是你們的船拴在旁邊，我看了十二年，沒有問過一句。……剩下的，我不寫了。",
+      "en": "I wrote every name here alone. I looked very hard. But I saw your boats for twelve years, and I never asked one question. I will not write any more.",
+      "listen": "question",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "她把縫書的線割斷。啪，很小的一聲。一條線，兩條線。紙散開來，她照著港口，一疊一疊分好，三燈港，停石村，河對岸。一直到第十二本，她的手都很穩。",
+      "en": "She cut the thread of the book. The pages came apart. She put them in seven piles, one for each place.",
+      "listen": "thread",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "沒有人敢伸手去拿。後來有一個人從後面走上來，走幾步，停一下。是哈維船長。他從大衣裡拿出半本簿子，封面角上有一道小浪花，放在桌上，再把手伸到停石村的那一疊上面。",
+      "en": "No one dared to take the pages. Then Captain Harvey walked up. He put his half of the list on the table and took the pages for his village.",
+      "listen": "half",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“This page is ours. We will write it.” 這一頁是我們村子的，我們自己寫。……瑪芮，妳那時候問我們的那一題，再讓我答一次。",
+      "en": "This page is ours. We will write it. Maree, you asked us a question thirteen years ago. Let me answer it again.",
+      "listen": "ours",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "十三年前，三個船長的紙上都是自己家的人，寫到桌子都翻了。這一次大家把紙釘在板子上寫，誰都看得到。寫一個，就有人喊：「他膝蓋不好，坐門邊！」「她不能跟她表哥坐！」",
+      "en": "This time, they wrote on the big board, and everyone could see. \"His knee is bad!\" people shouted. \"She can't sit with her cousin!\"",
+      "listen": "board",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "桌子差一點又翻了",
+      "text": "剛開始寫得很順，順到你有一點擔心。\n\n停石村的人圍著他們那一格。第一個名字，大家都說要寫海菈，海菈說寫什麼寫，先寫走不動的。她把炭筆搶過去，寫了三個老人，寫完把筆傳給旁邊的人。你踮著腳看。二十九，三十。你看見里歐，看見朵兒，看見比爾，三個人寫在同一行，後面畫了一條小船。原來這樣寫就可以了。你在碼頭上寫到紙破掉，也沒有想到，三個人可以坐同一條船，因為你的紙上只有位子，沒有船是誰家的。\n\n然後吵架了。\n\n是河對岸和東橋下游的人吵起來的。河對岸的磨坊主人寫了七個名字，七個都姓一樣的姓。東橋下游搬石頭的哥哥指著板子說，你這個不對，你寫的全是你們家的。磨坊主人的臉紅起來，說我們家本來就人多。搬石頭的弟弟說，那大船要不要直接開到你們家門口？有人笑，有人喊不要吵，有人往前擠。桌子歪了一下，放在上面的名單滑下來兩本。\n\n哈維船長站在旁邊，臉都白了。他抓住桌子的一角，手背上的筋都浮起來。十三年前翻的就是這一張桌子。\n\n瑪芮也看見了。她往前走了一步。你以為她要把紙收回去，跟那一次一樣。你看見她的手伸出去，伸到一半，又放下來，放在自己的斗篷上，抓得緊緊的。她在忍，忍得比拉繩子還要用力。\n\n「喂。」說話的是瑪莎。她拿著湯勺，敲了一下鍋蓋，「你們家七個，有幾個走不動？」\n\n磨坊主人愣了一下。「一個。」他說，「我媽。她的腳不好。」\n\n「那另外六個，會不會划船？」\n\n「……會。都會。」\n\n「那你們家有沒有船？」\n\n「有兩條。」他的聲音越來越小，後來自己把炭筆拿起來，把六個名字擦掉，擦完站在那裡，看著剩下的那一個名字。過了一會兒，他在旁邊寫：「兩條船，還可以多坐九個人。」寫完，他轉過頭問搬石頭的兄弟：「你們那邊，有沒有人沒船坐？」\n\n哥哥抓抓頭，說有，有一家才剛搬來，我們都還不太認識。弟弟說，我去問他們叫什麼名字。他真的馬上就跑出去了，草鞋掉了一隻，也沒有回來撿。\n\n桌子扶正了。哈維慢慢把手放開，看著自己的手心，上面印著一條桌角的紅印子。他沒有說話，走過去把掉在地上的兩本名單撿起來，拍乾淨，放回桌上。\n\n瑪芮的手也從斗篷上鬆開了。你走到她旁邊，小聲問她，妳剛才是不是想把紙收走？\n\n「想。」她說，「三次。」",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "三燈港自己寫的第一張",
+      "text": "（十四個人一起寫的，字大大小小。）\n\n先說好的事：\n一、寫的時候，人要在場。不在的，先去叫他來。\n二、大船給走不動的人坐。走得動的，坐自己那條街的小船。\n三、一條小船，認一條街。船到線了就打燈，喊下一條。\n四、誰寫錯了，當場說，不要回家才生氣。\n\n大船：\n補網的老婆婆。她說她不要，她要划自己的船。我們說妳八十一歲了。她說那又怎麼樣。（還在吵。）\n歐文。他說他要坐第一條，去聽龍骨有沒有聲音。\n漁夫太太和小嬰兒。\n賣鹽的老奶奶。（跟嬰兒坐，她會哄。）\n\n小船，碼頭街：\n漢克敲鐘，敲到最後一條船開。安諾等他。\n瑪莎、尼克、米莉、尼克的爸爸，坐蒂莉的船。\n（蒂莉寫：米莉給我媽媽抱。）\n\n還沒寫完。位子還是不夠，差六十幾個。明天請停石村的人來，問他們還有沒有船。",
+      "questions": [
+        {
+          "id": "m6-first-hello-p01-1",
+          "level": "retrieve",
+          "prompt": "照他們說好的，走得動的人要坐什麼？",
+          "choices": [
+            "第一條大船，坐到滿為止",
+            "自己那條街的小船",
+            "潮塔派來的救生船",
+            "停石村來幫忙的船"
+          ],
+          "answer": 1,
+          "explanation": "第二條寫著：「大船給走不動的人坐。走得動的，坐自己那條街的小船。」"
+        },
+        {
+          "id": "m6-first-hello-p01-2",
+          "level": "infer",
+          "prompt": "尼克和米莉這一次兩個人都寫上去了。是什麼改變了，才做得到？",
+          "choices": [
+            "位子變多了，多到大家都夠坐",
+            "他們把米莉的年紀改大了幾歲",
+            "學徒幫他們重新算了一次人數",
+            "大家認得他們，知道誰能抱"
+          ],
+          "answer": 3,
+          "explanation": "一個人寫的時候，不知道誰來抱三歲的米莉。寫的人都在場，蒂莉馬上說「給我媽媽抱」。位子其實還是不夠。"
+        },
+        {
+          "id": "m6-first-hello-p01-3",
+          "level": "evaluate",
+          "prompt": "「位子還是不夠，差六十幾個。」有人說：「那自己寫跟瑪芮寫，不是一樣嗎？」哪一個回答最有根據？",
+          "choices": [
+            "一樣，因為位子的數目一個也沒有多",
+            "一樣，因為老婆婆還是跟大家吵架了",
+            "不一樣，不夠的時候，會去問別人有沒有船",
+            "不一樣，自己寫的名單，就不會有人被漏掉"
+          ],
+          "answer": 2,
+          "explanation": "瑪芮一個人寫，差了就只能劃掉一個。他們寫到不夠，下一步寫的是「請停石村的人來，問他們還有沒有船」。"
+        }
+      ],
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "從河對岸來的太太站在板子前面，炭筆握得好緊。她問瑪芮，我可以自己寫嗎？瑪芮說，要自己寫。她寫了四個名字，每一筆都描三遍，寫完，把頭髮塞到耳朵後面，看了好久。",
+      "en": "\"Can I write it myself?\" asked the woman from the far bank. \"Yes, you must,\" said Maree. She wrote four names, very slowly.",
+      "listen": "myself",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "吵到中午，後面有人喊：「差六十個還不簡單！把那條白線塗掉，往上畫三根手指，一條船就多坐二十個！」好多人都說對。有人已經去提白漆桶了。",
+      "en": "At noon, someone shouted, \"We need more seats! Just paint the white line higher!\" Many people agreed. Someone went to get the paint.",
+      "listen": "higher",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "line",
+      "speaker": "maree",
+      "expr": "determined",
+      "text": "“No.” 不行。",
+      "en": "No.",
+      "listen": "No",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "choice",
+      "prompt": "船塢裡一下子安靜了。大家都看著她，也有人看你。你想……",
+      "options": [
+        {
+          "text": "站到她旁邊去。這一條，我覺得她是對的。",
+          "next": "a20a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "stood-by-line"
+            }
+          ]
+        },
+        {
+          "text": "先問大家：你們那天晚上，有誰的船過了線？",
+          "next": "a20b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "asked-line"
+            }
+          ]
+        }
+      ]
+    },
+    "a20a": {
+      "type": "narration",
+      "text": "你抱著空鍋子站到她旁邊。小龍也站過來，尾巴剛好擋在白漆桶前面。你說你坐了十七天的小船，看過水只離那條線一根手指，那一根手指很重要。",
+      "en": "You stood next to her. \"I sat in a small boat for seventeen days,\" you said. \"That one finger of space is important.\"",
+      "listen": "finger",
+      "next": "a21"
+    },
+    "a20b": {
+      "type": "narration",
+      "text": "沒有人舉手。四十七條船的人，你看我，我看你。坦叔本來在提漆桶，慢慢地把它放回地上。「沒有過。」他說，「過了，我今天就不會站在這裡。」",
+      "en": "No one put up a hand. Uncle Tan put the paint down. \"None of us went over the line,\" he said. \"If I had, I would not be here today.\"",
+      "listen": "None",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "她三十二歲那年，把我們全部拉上船，我是最後一個。船翻了。……線是她畫的，我擦了二十六年。誰要塗掉，先來跟我說。",
+      "en": "When she was thirty-two, she pulled us all into one boat. I was the last. It turned over. I have cleaned that line for twenty-six years.",
+      "listen": "cleaned",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "名單給你們。船給你們。這條線，不給。水到線，不管是誰，停。……要是不夠，就再去找一條船。",
+      "en": "The list is yours. The ships are yours. The line is not. If there are not enough seats, find another boat.",
+      "listen": "another",
+      "next": "a23"
+    },
+    "a23": {
+      "type": "narration",
+      "text": "白漆桶放回牆邊了。有人搔搔頭，說我嫂嫂家還有一條舊的，補一補可以用。歐文馬上站起來問，在哪裡，木頭是哪一種。瑪芮把手放在船邊那條線上，放了一下，才拿開。",
+      "en": "The paint went back to the wall. \"My sister has an old boat,\" said someone. \"We can fix it.\" Owen stood up at once.",
+      "listen": "fix",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "七月三日，大家要各自回港去寫剩下的。可是船解不開。天一亮，潮水就一直漲，月份還不到，水已經漫過石階最上面那一級，漲到碼頭的木板底下，把小船都頂得歪歪的。",
+      "en": "On July 3rd, everyone wanted to go home. But the sea kept rising, higher and higher. The boats could not leave.",
+      "listen": "rising",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "你聽，有人在唱歌！唱得好難聽。……這首我會啊，這是拉網的歌！可是怎麼有人慢半拍？",
+      "en": "Listen! Someone is singing, and it sounds terrible. I know this song! We sing it when we pull the nets. But one voice is late.",
+      "listen": "late",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "石階底下的海水站起來三個人影，頭是大海螺，肩膀靠著肩膀。兩個唱得快，一個唱得慢。快的不肯等，慢的不肯停，三個越唱越大聲，每唱一輪，水就高一級。",
+      "en": "Three shadows of sea water stood up. They had big shells for heads. Two sang fast, and one sang slowly. No one wanted to wait.",
+      "listen": "wait",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "determined",
+      "text": "這樣不對啦！拉網的歌，是要三個人一起出力才唱的。高的是小孩，中間的是媽媽，低的是阿公。阿公最慢，大家都要等他！",
+      "en": "That is wrong! Three people sing this song to pull together. The children sing high, the mothers in the middle, and Grandpa sings low. Everyone must wait for Grandpa!",
+      "listen": "together",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "三個聲部的歌詞被浪打散了。照蒂莉唱的先後，把拉網的歌排好。",
+      "hint": "數一數：一拉、二拉、三拉。最後才是大家一起",
+      "items": [
+        "高音：一拉，拉起東邊的風。",
+        "中音：二拉，拉起船頭的鐘。",
+        "低音：三拉，拉不動。等我，等我。",
+        "齊唱：等一等，吸口氣，再一起動。"
+      ],
+      "explanation": "一、二、三是輪流拉，低音說「拉不動，等我」，大家才停下來，吸一口氣，最後一起出力。少了「等我」那一句，網就會從最慢的那隻手滑掉。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "蒂莉站到石階最高的地方，叉著腰，把整首歌唱了一遍。她唱完，推推你，推推瑪芮，說要三個人才行。瑪芮往後退了半步，那是你第一次看見她怕一樣東西。",
+      "en": "Tilly sang the whole song. Then she said, \"We need three people.\" Maree took half a step back. You had never seen her afraid before.",
+      "listen": "afraid",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“I don't know this song.” 我不會唱。我在船上長大的。你們在岸上唱什麼，我只在碼頭外面聽過，風一吹，聽不清楚。",
+      "en": "I don't know this song. I grew up on a boat. I only heard it from far away, and the wind took the words.",
+      "listen": "wind",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "那妳唱低的，低的最簡單。跟著我：三拉，拉不動。",
+      "en": "Then you sing the low part. It's the easiest. Follow me: three pulls, it won't move.",
+      "listen": "easiest",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "三拉，拉不動。放手，放手。",
+      "en": "Three pulls, it won't move. Let go, let go.",
+      "listen": "go",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "surprised",
+      "text": "錯了！是「等我，等我」！誰跟妳說是放手的？",
+      "en": "Wrong! It is \"wait for me, wait for me\"! Who told you it was \"let go\"?",
+      "listen": "wait",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "瑪芮愣在那裡。海水漫過她的靴子，她也沒有動。「等我？」她說，「我一直以為，岸上的人唱的是放手。我還想，你們怎麼會把這種歌教給小孩。」",
+      "en": "Maree stood still, and the water ran over her boots. \"Wait for me?\" she said. \"I always thought you were singing 'let go.'\"",
+      "listen": "boots",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "哪有人會這樣唱啦！放手了，網裡的魚不就全部跑掉了嗎？……再一次。妳要先聽旁邊的人，再開口。",
+      "en": "No one would sing that! If you let go, all the fish swim away! Again. Listen to us first, and then sing.",
+      "listen": "fish",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "choice",
+      "prompt": "三個人要分好聲部。瑪芮唱低音，蒂莉說剩下的讓你先挑。你要唱……",
+      "options": [
+        {
+          "text": "高的。我喊得比較大聲。",
+          "next": "b13a"
+        },
+        {
+          "text": "中間的。我可以夾在兩個人中間聽。",
+          "next": "b13b"
+        }
+      ]
+    },
+    "b13a": {
+      "type": "narration",
+      "text": "你唱高音，唱得有一點破，小龍說像踩到牠的尾巴。蒂莉唱中間。瑪芮的聲音很低，有一點沙，她又搶了半拍，蒂莉馬上拍她的手臂：「等我們！」潮塔塔主點點頭，說好。",
+      "en": "You sang high. The dragon said it sounded like someone standing on its tail. Maree was too fast again. \"Wait for us!\" said Tilly.",
+      "listen": "tail",
+      "next": "b14"
+    },
+    "b13b": {
+      "type": "narration",
+      "text": "你唱中間，左邊是蒂莉的高音，右邊是瑪芮的低音，你像站在兩條船的中間。瑪芮又搶了半拍，蒂莉隔著你伸手拍她：「等我們！」潮塔塔主點點頭，說好。",
+      "en": "You sang the middle part, between the two of them. Maree was too fast again. \"Wait for us!\" said Tilly, and the lady of the tower nodded.",
+      "listen": "middle",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "唱到第四遍，碼頭上的人也開始唱了，一百多個，唱低音的特別多。海螺人影轉過頭來，浪停在半空中。小龍踩著水站到最前面，你抓緊時間念牠們的名字。",
+      "en": "By the fourth time, everyone on the pier was singing. The three shadows turned to look. You began to say their true name.",
+      "listen": "fourth",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "battle",
+      "foe": "tide-choir",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "三個人影圍成一圈。安靜了一下，你聽見大大的一聲吸氣，然後三個聲音同時落下來，一點也沒有錯開。海水從石階上退下去，一級，一級，退到寫著七月的那一級，停了。",
+      "en": "The three shadows stood in a circle. They took one big breath, and then they sang together. The water went down, step by step.",
+      "listen": "breath",
+      "next": "b16a"
+    },
+    "b16a": {
+      "type": "narration",
+      "text": "小龍全身都是海草，甩了好幾下。碼頭上的人一面解繩子，一面還在哼那首歌，哼到「等我」的地方，每個人都自動慢下來。一個最老的阿公坐在桶子上，得意得不得了。",
+      "en": "The dragon was covered in seaweed. People untied their boats, still singing. At \"wait for me,\" everyone slowed down.",
+      "listen": "slowed",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "maree",
+      "expr": "gentle",
+      "text": "……等我。等我。這樣唱，比較好聽。",
+      "en": "Wait for me. Wait for me. It sounds better this way.",
+      "listen": "better",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "七月四日，天黑以前，尼可從晚鐘號坐船來了。他今年二十八歲，還是那麼瘦，眼睛下面還是有睡不夠的影子。他站在一百二十級樓梯的最上面喘氣，看著那盞大燈，看得忘記喘。",
+      "en": "On July 4th, Nico came from the lamp ship. He climbed all the stairs. When he saw the great lamp, he forgot to breathe.",
+      "listen": "climbed",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "我每天晚上，打兩個半小時給這盞燈看。“Can you see the light?” 打了好多年。我一直以為，它一定很小，所以才看不見我。",
+      "en": "Every night I sent a message to this lamp. \"Can you see the light?\" For years and years. I thought, \"It must be very small. That is why it can't see me.\"",
+      "listen": "message",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "看見了。每一次都看見了。……我站在這個窗子，看你打完，才去寫名單。",
+      "en": "I saw it. Every time. I stood at this window until you finished. Then I went to write the list.",
+      "listen": "Every",
+      "next": "c03a"
+    },
+    "c03a": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "……那我上個月感冒，打錯了兩個字，妳也看見了？",
+      "en": "Then last month, when I was sick and got two words wrong, you saw that too?",
+      "listen": "sick",
+      "next": "c03b"
+    },
+    "c03b": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "看見了。我還想，這孩子今天怎麼打得像一隻羊。……我很想問你，有沒有喝熱水。",
+      "en": "I did. I thought, \"Tonight he sends like a sheep.\" I wanted to ask if you had some hot water.",
+      "listen": "sheep",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "尼可張開嘴，又閉起來，低下頭去架梯子，架了兩次才架穩。哈維船長也上樓來了，他坐在門口第一張椅子上，帽子拿在手裡。瑪芮打開抽屜，拿出那封沒有拆的信。",
+      "en": "Nico said nothing. He put up the ladder. Captain Harvey sat by the door. Then Maree opened the drawer and took out his letter.",
+      "listen": "ladder",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“Tonight.” 今天晚上可以了。……你念給我聽。你在那裡，你念。",
+      "en": "Tonight. I am ready now. Harvey, please read it to me. You were there.",
+      "listen": "ready",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "信裡只有一張紙。上面沒有寫對不起，也沒有寫是誰的錯，只有哈維照著沉船那一本描下來的一行字，和一排小小的黑點。瑪芮從架子上拿下一本舊簿子，放在信旁邊。",
+      "en": "In the letter, there was only one line of words, and some small black dots. Maree took an old book from the shelf and put it next to the letter.",
+      "listen": "dots",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "四百一十三年一月八日，兩張紙放在一起",
+      "text": "[Harvey's letter]\nThis is from the book on the lost ship. I drew every dot.\n\nThe ship: Can we land?\nThe shore: No . . . . . . . Help . . . Help . . . Help\nI counted the dark. It was seven. I did not tell you.\nHarvey\n\n[The tide tower's book]\nThe ship: Can you see the light?\nThe shore: Yes, I can.\nThe ship: Can we land?\nThe shore: No help.\nWe turned the ships around at ten o'clock.\n\n[A new line, in Maree's hand, July 4th]\nNo. Help! Help! Help!",
+      "questions": [
+        {
+          "id": "m6-first-hello-p02-1",
+          "level": "retrieve",
+          "prompt": "What did the ship ask, just before the shore said \"No\"?",
+          "choices": [
+            "Can you see the light?",
+            "Do you need any help?",
+            "Can we land?",
+            "Can you hear the bell?"
+          ],
+          "answer": 2,
+          "explanation": "船問的最後一句是 “Can we land?”，我們可以在這裡靠岸嗎？岸上的 No 是在回答這一句。"
+        },
+        {
+          "id": "m6-first-hello-p02-2",
+          "level": "infer",
+          "prompt": "瑪芮在新的一行裡，No 的後面加了什麼？意思有什麼不同？",
+          "choices": [
+            "加了句點，成了兩句：不能靠岸，快來幫忙",
+            "加了逗號，成了一句：不，我們不用幫忙",
+            "加了問號，變成在問：你們要不要幫忙",
+            "加了三個驚嘆號，讓那個 No 變得更大聲"
+          ],
+          "answer": 0,
+          "explanation": "“No help.” 是不用幫忙。“No.” 停下來，才是回答能不能靠岸；後面的 “Help!” 是另外一句，請人來救。"
+        },
+        {
+          "id": "m6-first-hello-p02-3",
+          "level": "interpret",
+          "prompt": "哈維只寫：「我數了黑掉的時間。是七下。我沒有告訴妳。」他為什麼不寫自己的理由？",
+          "choices": [
+            "他寫字很慢，懶得把理由寫出來",
+            "他覺得瑪芮早就知道，不必寫了",
+            "他想先等瑪芮來問，再告訴她",
+            "有理由，那件事也已經發生了"
+          ],
+          "answer": 3,
+          "explanation": "他把看見的、做過的寫得很清楚，沒有替自己辯解。這封信要說的是那一夜的燈，還有他沒有說的那一句。"
+        }
+      ],
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "那盞燈說的第一句話",
+      "text": "瑪芮把筆尖放在紙上，點了一個點。\n\n很小的一個點，比芝麻還小，點在 No 的後面。她點完，把筆拿起來，看著它。墨水慢慢乾了，由亮的變成不亮的。屋子裡只聽得見尼可在梯子上剪燈芯的聲音，喀，喀。\n\n「我問他們能不能靠岸。」她說，「他們說不能。然後他們問我，能不能來幫忙。」\n\n她把那兩句話又念了一次，用海語念，念到 No 的後面，停下來。你在心裡數。小龍也在數，牠的爪子一下一下按在地板上。七下。然後她才念後面的字，念了三次，一次比一次輕。這一次，她的手沒有停在半空中。\n\n哈維把帽子捏得變了形。瑪芮把那封信照原來的樣子摺好，沒有還給他，也沒有放回抽屜裡。她把信夾進燈語簿，夾在那一頁，讓它露出一點點角，好讓以後的人一翻就翻到。\n\n「水熱不熱？」她忽然問。\n\n沒有人聽懂。哈維懂了。那天他是最晚進港的，看見碼頭上有三大桶熱水。「冷了。」他說，「我回來的時候，已經冷了。」\n\n「嗯。」瑪芮說，「我記得也是。」\n\n尼可從梯子上下來，說燈芯好了。油是滿的，銅片是亮的，早就都是好的，好了十二年。瑪芮把火種拿在手上，走到燈前面，又站住。\n\n「霧裡要是有人看見，」她說，「往這裡游，怎麼辦？」\n\n這句話她問得很平，可是你知道她問的是誰。那隻手搭在船邊，說，我看到燈，就知道往這裡游。你看看蒂莉，蒂莉看看你。你們兩個同時想起在霧裡唱歌的那座木頭人像。小小的燈，排成一排。\n\n「大人，妳看下面。」蒂莉說。\n\n瑪芮走到窗子旁邊。天已經黑了。碼頭外面，那些要回港的船還沒有走，他們說要等燈亮了再走，反正都等了那麼久。昨天唱歌唱到後來，大家的感情好像變好了，誰也不肯第一個走。一條船掛一盞小燈，一條接著一條，從碼頭一直排到外海，歪歪扭扭的，像小孩子畫的線。四十幾盞。最遠的那一盞，已經排到你看不清楚的地方去了。\n\n「從這裡到霧裡，中間都有船。」你說，「他不用游到塔這裡來。他游到第一盞燈就可以了。」\n\n「那一條要是滿了……」\n\n「就打燈，叫下一條。」蒂莉說，「下一條就在旁邊啊！」\n\n瑪芮沒有說話。她把額頭靠在玻璃上，靠了好一會兒，玻璃上起了一小片霧，又散掉。\n\n「下一條。」她說。\n\n她走回來，把火種放低。你以為會有很大的聲音。沒有，只有輕輕的一聲，呼，像有人把一口憋了很久的氣放出來。火先是藍色的，很小，然後黃了，然後一片一片的銅鏡把它接過去，傳過來，再傳出去。你和小龍的臉在銅片上亮起來，還是上下顛倒的。你趕快用手遮住眼睛。\n\n等你放下手，窗外的海整片都看得見了。\n\n瑪芮扶著銅門，手在抖。她問：「第一句，要說什麼？」\n\n哈維說，打個平安吧。尼可說，打 “Can you see the light?”，他等這一句等了好多年。蒂莉說：「妳先打招呼啦！人家又不認識妳。」\n\n所以潮塔熄了十二年的燈，亮起來以後說的第一句話是：\n\n“Hello.”",
+      "glossary": [
+        {
+          "word": "火種",
+          "meaning": "用來點火的小火"
+        },
+        {
+          "word": "打招呼",
+          "meaning": "見面的時候跟別人說聲你好"
+        }
+      ],
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "有人回答了！最近的那一條！它在說……Hello。後面那一條也說 Hello！再後面那一條也是！",
+      "en": "Someone answered! The nearest boat says hello! And the next one, and the next one!",
+      "listen": "nearest",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "「哈囉」一盞傳給一盞，往外海傳過去，傳得好遠好遠。瑪芮握著銅門，等它們一盞一盞說完，沒有搶一下。停滿七下，她才打第二句：“Can you see the light?”",
+      "en": "The word went from lamp to lamp, far out to sea. Maree waited for all of them. Then she sent the second line: \"Can you see the light?\"",
+      "listen": "second",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "“Yes, I can.” 第一盞說。“Yes, I can.” 第二盞說。有一盞打錯了，又從頭來過。尼可站在窗子旁邊一盞一盞地讀，讀到後來，用袖子抹了一下眼睛。",
+      "en": "\"Yes, I can,\" said the first lamp. \"Yes, I can,\" said the second. Nico read them all by the window. Then he dried his eyes.",
+      "listen": "dried",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "最後一句話是從北邊傳回來的，一條船接著一條船，傳了快一個鐘頭才傳到。蒂莉看著燈，一個字一個字念出來，念到一半，聲音變高了。",
+      "en": "The last message came from the north. It went from boat to boat for almost an hour. Tilly read it, word by word.",
+      "listen": "hour",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "excited",
+      "text": "“Third lamp on. No one lit it.” 我們港口的第三根燈柱自己亮了！沒有人去點它！……奶奶說得沒錯，這盞燈亮的時候，我們家廚房都照得到！",
+      "en": "\"Third lamp on. No one lit it.\" The third lamp in our harbour lit up by itself! Grandmother was right about this light!",
+      "listen": "itself",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "後來的話就多了，一整片海都在說。有人問這盞燈是誰點的，有人問明天的風，還有一條船說他肚子餓。尼可一句一句念，瑪芮一句一句回。回到半夜，她打了一個呵欠，自己嚇了一跳。",
+      "en": "After that, the whole sea was talking. Someone asked about the wind. Someone said he was hungry. At midnight, Maree yawned.",
+      "listen": "midnight",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "大人，您去睡吧。我是晚上才醒的人。我會數，停滿七下才回，沒有看懂就請他再說一次。",
+      "en": "Please go to bed, my lady. I am used to the night. I will count to seven, and if I don't understand, I will ask again.",
+      "listen": "bed",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "……要是有人問我呢？",
+      "en": "What if someone asks for me?",
+      "listen": "asks",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "nico",
+      "expr": "smile",
+      "text": "我就說，她在睡覺。",
+      "en": "I will say, \"She is sleeping.\"",
+      "listen": "sleeping",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "choice",
+      "prompt": "瑪芮還站在燈旁邊，手放在銅門上，好像不知道怎麼把它拿下來。你想……",
+      "options": [
+        {
+          "text": "把那張靠窗的椅子搬過去，讓她坐著看。",
+          "next": "c17a"
+        },
+        {
+          "text": "跟她說：我們也要睡了，一起下去吧。",
+          "next": "c17b"
+        }
+      ]
+    },
+    "c17a": {
+      "type": "narration",
+      "text": "她坐下來，看著窗外那排歪歪扭扭的小燈。你把斗篷替她蓋好的時候，她已經睡著了，頭歪在一邊。那兩個磨白的腳印，今天晚上沒有人踩在上面。",
+      "en": "She sat down and looked at the line of little lamps. A moment later, she was asleep. No one stood on the two white marks that night.",
+      "listen": "asleep",
+      "next": "d01"
+    },
+    "c17b": {
+      "type": "narration",
+      "text": "她跟你們一起走下樓梯，走到第三張小椅子，坐下來說要歇一下，就睡著了。你和小龍坐在旁邊，不敢動。光從樓上照下來，照在她的靴子上，一閃，一閃。",
+      "en": "She walked down with you. On the third little chair she sat down to rest, and fell asleep. The light from above touched her boots.",
+      "listen": "rest",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "七月五日早上，船一條一條離開碼頭。瑪芮的小船也在，拴在石階旁邊。你看見它換了一片帆，補得很整齊，大小剛剛好。你記得那片帆，在第五本的春天裡看過。",
+      "en": "On the morning of July 5th, the boats went home. Maree's little boat had a new sail. You knew that sail. You had seen it in her fifth book.",
+      "listen": "sail",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "昨天半夜，最南邊那個小港打燈來。只有兩個字。“It's yours.” 是給妳的。……早上，有人把它放在碼頭上。八年了，他每年都重新補一次。",
+      "en": "Last night, a light came from the small harbour in the south. \"It's yours.\" This morning, the sail was on the pier. He mended it every year, for eight years.",
+      "listen": "yours",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "我就說嘛！我第一天就說了！那片帆是給妳的！",
+      "en": "I told you! I told you on the first day! That sail was for you!",
+      "listen": "told",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "瑪芮看了小龍一眼，沒有回嘴。你從手札裡拿出一疊拓印，是四年來在舊石頭上抄的。每一塊後面都磨掉了，字最多的那一塊，看得出 LONG LIVE。你想，海語的事要問她。",
+      "en": "You took some papers from your notebook. For four years, you had copied words from old stones. The ends were all gone. \"What does this say?\" you asked.",
+      "listen": "copied",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "LONG LIVE……“That's half a wish.” 這是半句祝福。祝一個人活得長長久久。過節的時候，船上的人會舉起杯子，一起喊。",
+      "en": "Long live... That's half a wish. It means, \"We hope you live a long, long time.\" On ships, people lift their cups and shout it together.",
+      "listen": "wish",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我知道！我們以前猜是長長的燈，長長的隊伍，長長的麵條！原來是長長的……命！那後面半句呢？",
+      "en": "We thought it was \"long lamp\" or \"long line\" or \"long noodles\"! So where is the other half?",
+      "listen": "noodles",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "後面要接他的名字。“Long live...” 然後大家喊那個人是誰。……誰的？我不知道。刻在這麼多石頭上，應該是大家都認得的人。",
+      "en": "After that, you say the person's name. I don't know who it was. It is on so many stones, so everyone must have known this person.",
+      "listen": "name",
+      "next": "d07a"
+    },
+    "d07a": {
+      "type": "narration",
+      "text": "她說過節的時候，喊完那個名字，大家會安靜一下，讓那個人自己站起來說謝謝。後來有一年，這個節就沒有人過了。她說不出是哪一年，也說不出為什麼，大家的杯子還好好地收在櫃子裡。",
+      "en": "After the name, everyone waits for that person to stand up and say thank you. Then one year, people stopped keeping that day. She does not know why.",
+      "listen": "thank",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "你把六張拓印看了一遍。全國的人都祝他活得長長久久，卻沒有一個人想得起來他是誰。這件事你越想越冷，就把紙收起來了。瑪芮從斗篷裡面拿出一個扁扁的油布包。",
+      "en": "Everyone had wished this person a long life, and now no one knew the name. You felt cold and put the papers away.",
+      "listen": "cold",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "這個也給你。五個人，一人一刀，裁下來的。我裁得最直，所以我的這一條，最看不出來寫了什麼。……我那天晚上也簽了名。",
+      "en": "This is for you, too. Five of us cut one page, one cut each. Mine is the straightest, so it tells you the least. I signed my name that night, too.",
+      "listen": "signed",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "是第三條紙邊。你把葛蘭和伊蓮給的那兩條拿出來，排在一起。筆畫斷斷續續的，有一個字好像快要接上了，又差一點點。中間還少了兩條，一條在羅德那裡，一條在賽勒斯那裡。",
+      "en": "It was the third strip of paper. You put it next to Glenn's and Elaine's. The words still did not fit. Two strips were missing.",
+      "listen": "third",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "瑪芮叫哈維送你們到東岸，靠近路塔的地方。上船的時候，她拿著那張舊名單的第八頁走下石階，指給你看。第五十三行，那條用尺畫的線還在，後面多了一行新的字，墨水還是溼的。",
+      "en": "Captain Harvey would take you to the east. Before you left, Maree showed you one page of her old list. Under Sylvie's line, there was something new.",
+      "listen": "something",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "「等她自己來寫。」……你找到她的時候，跟她說，筆在我這裡。她想讓給誰，讓她自己跟大家說。",
+      "en": "\"Wait for her to write it herself.\" When you find her, tell her I have the pencil. If she wants to give her seat away, she can tell us herself.",
+      "listen": "herself",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "蒂莉要留下來，她說還有六十幾個位子沒有找到，她哪裡也不能去。她把那六枝炭筆塞進你的口袋，每一枝都重新削過了。你們兩個站在碼頭上，忽然都不知道手要放哪裡。",
+      "en": "Tilly had to stay and find more seats. She put six new pencils in your pocket. Then you both stood there.",
+      "listen": "pocket",
+      "next": "d13a"
+    },
+    "d13a": {
+      "type": "choice",
+      "prompt": "蒂莉看著海，你看著自己的鞋子。你想……",
+      "options": [
+        {
+          "text": "把那張破掉的名單送給她。",
+          "next": "d13b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "gave-torn-list"
+            }
+          ]
+        },
+        {
+          "text": "把那張破掉的名單留在自己身上，告訴她為什麼。",
+          "next": "d13c",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "kept-torn-list"
+            }
+          ]
+        }
+      ]
+    },
+    "d13b": {
+      "type": "narration",
+      "text": "她打開看了一眼，摺好，收進口袋裡。「我要拿去給我媽裝框。」她說，「掛在鹽罐上面。」你叫她不可以，她已經跳回自己的小船上去了，笑得差一點掉進水裡。",
+      "en": "She put it in her pocket. \"My mother will hang it over the salt jar,\" she said. \"No!\" you cried, but she was already in her boat, laughing.",
+      "listen": "laughing",
+      "next": "d14"
+    },
+    "d13c": {
+      "type": "narration",
+      "text": "你說，你怕自己以後又覺得這種事很簡單，要留著看。她點點頭，把自己的名字指給你看，在第二十四行，用指甲在旁邊刻了一個小小的叉。「我也要留一個記號。」她說。",
+      "en": "\"I need to keep it,\" you said, \"so I don't think it is easy again.\" She nodded and made a small mark next to her own name.",
+      "listen": "mark",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "smile",
+      "text": "見到她，先問她吃飯了沒有，記得喔。……還有，下次你要寫名單，叫我一起。我會在你畫線以前就罵你。",
+      "en": "When you see her, first ask if she has eaten. And next time you write a list, call me. I will shout at you before you draw the line.",
+      "listen": "before",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "船開出去很遠了，塔頂的燈在白天的太陽底下還亮著，一長兩短，一長兩短。你看懂了。那是燈語簿第一頁的第一句，叫人抬起頭來的時候打的：看我這裡。",
+      "en": "Your ship was already far away. The lamp on the tower was still talking. One long, two short. \"Look at me,\" it said.",
+      "listen": "long",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "學徒，那個人的名字，會不會是刻得太多次，大家覺得一定不會忘，才忘掉的？",
+      "en": "Maybe they wrote that name on so many stones because they thought no one could ever forget it. And then everyone forgot.",
+      "listen": "forget",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "first-hello",
+      "title": "潮塔的燈說 Hello",
+      "entry": "瑪芮把十二本名單拆開，還給七個港，讓大家自己寫；船邊那條白線，她一步也不讓。她看見 No 後面的停頓，自己點上句點，把燈點起來，第一句話是 Hello。她說 LONG LIVE 是半句祝福，後面要接一個人的名字，她不知道是誰。她給我第三條紙邊，叫哈維船長送我們去東岸。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}
