@@ -1,0 +1,1042 @@
+{
+  "questId": "m7-empty-seat",
+  "title": "瑪芮划小船回頭接人",
+  "curriculum": [
+    "數 A-7-7",
+    "英 Ae-IV-1",
+    "社 公Aa-IV-2"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 3,
+  "status": "published",
+  "zone": "tower-square",
+  "giver": "蒂莉",
+  "note": "三燈港和海邊的人要坐船到河口，再走進長明城。船水到線就開，誰來說都一樣。最後一趟開走的時候，岸上還有一個人。",
+  "needs": [
+    "done:m7-road-signs-back"
+  ],
+  "cast": {
+    "tilly": "蒂莉",
+    "maree": "瑪芮",
+    "sailor": "漢克",
+    "captain": "船長",
+    "innkeeper": "瑪莎",
+    "man": "安諾",
+    "gus": "葛斯",
+    "bitsy": "碧琪",
+    "nico": "尼可"
+  },
+  "beats": [
+    {
+      "object": "tilly-dock",
+      "at": "a01",
+      "until": "b01",
+      "objective": "蒂莉在大街口數上船的人。她要一個一個問名字，去幫她"
+    },
+    {
+      "object": "maree-dock",
+      "at": "b01",
+      "until": "c01",
+      "objective": "最後一趟船要在鹽田碼頭停一次。船滿了，岸上還有人，看瑪芮怎麼做"
+    },
+    {
+      "object": "sailor-bell",
+      "at": "c01",
+      "objective": "霧很大，瑪芮還沒有回來。漢克的霧鐘敲不出聲音，過去幫他"
+    }
+  ],
+  "adds": [
+    {
+      "id": "tilly-dock",
+      "kind": "npc",
+      "sprite": "tilly",
+      "name": "蒂莉",
+      "at": [
+        10,
+        22
+      ],
+      "talk": [
+        "「你叫什麼？……不是他，我問你！」蒂莉抱著上船簿，一行一個名字，誰也不准寫「一家五口」。"
+      ]
+    },
+    {
+      "id": "maree-dock",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "瑪芮",
+      "at": [
+        16,
+        23
+      ],
+      "when": "before",
+      "talk": [
+        "她蹲在船邊，用手指摸那條白線。「水到線，就開。」她說，「誰來說都一樣。」"
+      ]
+    },
+    {
+      "id": "sailor-bell",
+      "kind": "npc",
+      "sprite": "sailor",
+      "name": "漢克",
+      "at": [
+        9,
+        25
+      ],
+      "talk": [
+        "「牠坐車來的，坐得比我還好。」漢克用袖子擦一擦霧鐘，「我說老朋友，這裡沒有海，你要不要睡一下？」"
+      ]
+    },
+    {
+      "id": "little-boat",
+      "kind": "clue",
+      "sprite": "boat-hull",
+      "name": "瑪芮的小船",
+      "at": [
+        17,
+        25
+      ],
+      "when": "after",
+      "talk": [
+        "船底朝上，放在路邊晾著。船裡有兩個座位，其中一個綁著一件小孩的外套。",
+        "船槳的握把上包著布。有人想把布拆下來看，瑪芮說：「不准看。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "soup-line",
+      "talk": [
+        "今天多了一鍋魚湯。瑪莎把海邊的人帶來的魚全倒進去，巴特聞了聞，把自己的湯勺讓給她。"
+      ]
+    },
+    {
+      "object": "last-well",
+      "talk": [
+        "海邊來的人不習慣喝井水，說味道太淡。漢克偷偷撒了一小把鹽，被十一個人罵。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月二十七日，天還沒有亮，廣場南邊的大街口來了一輛運魚的車。車上沒有魚，坐著十幾個人，最前面那個女孩站著，手裡抱著一本大簿子。",
+      "en": "It is August twenty-seventh, before sunrise. A fish cart comes up the main street. There are no fish in it, only people. A girl is standing at the front.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "excited",
+      "text": "喂！你還在睡啊？海邊的人來啦！第一趟昨天晚上到河口了，後面還有兩千個！會寫字的人不夠，你跟我走！",
+      "en": "Hey! Are you still asleep? The people from the sea are here! The first ships came last night, and there are two thousand more! Come with me!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "蒂莉！妳有沒有帶魚？",
+      "en": "Tilly! Did you bring any fish?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "有人都快坐不下了，還帶魚？……有啦，一條。給你。你不要讓別人看見。",
+      "en": "There is almost no room for people, and you want fish? ... All right, I have one. Don't show anyone.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "希爾薇從城門那邊過來，頭髮上都是沙子。這幾天她守夜，白天睡兩個鐘頭。她聽完，把你的外套拿來，檢查了一下領子。",
+      "en": "Sylvie comes over from the gate with sand in her hair. She works all night and sleeps two hours in the day. She brings your coat and looks inside the collar.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "去吧，明天天黑以前回來。……晚上的風會很大，坐船要坐中間。蒂莉，他要是睡著了，請妳叫他。",
+      "en": "Go, and come back before tomorrow night. Sit in the middle of the boat. Tilly, if he falls asleep, please wake him.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "我才不叫他，我都用踢的。",
+      "en": "I never call him. I kick him.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "空車往南走半個鐘頭，就到河口。大船剛把人放下來，正要回去接下一趟。你跟著蒂莉跳上船，蹲在一堆繩子中間，天亮的時候，已經看得見海邊那座潮塔。",
+      "en": "It takes half an hour to reach the river mouth. A big ship is going back for more people, so you jump on with Tilly. By sunrise, you can see the Tide Tower.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "塔上的大燈還亮著，可是燈室的窗子裡沒有人。尼可坐在船頭，抱著一盒剪下來的燈芯，一直看著那盞燈，看到脖子都歪了。",
+      "en": "The big lamp is on, but there is nobody in the tower. Nico sits at the front of the ship and keeps looking at the lamp.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "油加滿了。照這個樣子，可以點到九月二日。……大人說，燈要是滅了，才需要有人在。它自己會亮，就讓它亮。",
+      "en": "It is full of oil. It can stay on until September second. Maree said that if the lamp can stay on by itself, we should let it.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "他說完，還是不放心，叫你也幫他看。小龍說，燈剛才閃了一下。尼可跳起來，看了半天，才發現是一隻海鳥飛過去。",
+      "en": "He is still worried and asks you to watch it, too. “It blinked!” says the dragon. Nico jumps up. It was only a sea bird.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "再過去就是三燈港。碼頭上全是人。三根燈柱大白天都亮著。八條大船排成一排，船頭各掛一塊牌子，上面寫的都是街名：晒網街、鐵錨巷、賣糖的那條街。",
+      "en": "Then you see Three Lamp Port. The dock is full of people. There are eight big ships in a line. Each ship has the name of a street on it.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "八條大船各認一條街",
+      "text": "瑪芮大人的八條大船，本來沒有名字，只有號碼。\n\n去年冬天試開過一次，八條船一起進港，八條都擠到有烤魚的那條街，撞成一團。蒂莉站在燈柱底下罵了一個下午，罵到嗓子啞了，請大家吃魚。吃完，她提了一個辦法：一條船認一條街，街名就掛在船頭上，船長每天早上去那條街吃早餐，吃到大家都認得他的臉。\n\n「這跟開船有什麼關係？」有一位船長問。\n\n「你都不認得我們，」蒂莉說，「船來了，誰敢上啊？」\n\n八位船長就去吃早餐了，吃了七個多月。開晒網街那條船的船長胖了兩圈。開糖街那條船的船長少了一顆牙。到了今天，船一靠岸，岸上的人喊的都是：「老孔！我們家在這裡！」誰也不去擠別人的船。\n\n說好的規矩貼在燈柱上，一共四條，每一條街的人都簽過名。大船給走不動的人坐，老人、小孩、生病的、肚子裡有寶寶的。走得動的，坐自己那條街的小船。大船一趟六十個，小船一趟四個。還有最後一條，字最大：水到線，就開。\n\n你坐在跳板旁邊，膝蓋上放著上船簿。蒂莉站著問，你坐著寫。\n\n「叫什麼？」\n\n「我們一家五口。」一位先生說。他一手抱一個，背上揹一個，後面還跟著太太。\n\n「我問你叫什麼。」\n\n「我們一家……」\n\n「一家五口是數目！」蒂莉用筆桿敲著簿子，「你們家少一個，也是一家，多一個，也是一家，我怎麼知道是誰不見了？叫什麼？」\n\n那位先生愣住了，把手上的孩子換到另一邊，一個一個講。他自己叫米夏，太太叫安琪，抱著的是小米和小琪。講到背上那個，他停下來，看看太太，太太看看他。\n\n「他昨天早上才生出來。」太太說，「我們還沒有想好。」\n\n後面的隊伍好長好長，風把帽子吹得滿地滾。有人喊快一點，有人說寶寶又不會走丟，抱在手上，寫不寫都一樣。你以為蒂莉會說，那就先空著。她沒有。她把筆拿過去，放在那位先生手上，說：「那你們快一點想。」\n\n全碼頭的人都跟著想。有人說叫大風，有人說叫阿船，有一位奶奶說，叫平安最好，她們家有四個平安。那個寶寶醒了，打了一個呵欠，嘴巴張得好大好大。\n\n「叫早早好了。」他媽媽忽然說，「他早來了半個月。」\n\n「你記一下時間。」蒂莉小聲跟你說，「等他長大，跑來問我他的名字是誰取的，我就跟他說，是全碼頭。」\n\n簿子上原來那一行「一家五口」，你拿筆劃掉，底下寫了五個名字。最後一個，是早早。\n\n下一個是一位戴金耳環的太太。她把一個小袋子塞進蒂莉手裡，說她不坐大船，也不坐小船，她想請一條船只載她一家，錢不是問題。\n\n蒂莉打開袋子看，數一數，又把袋子綁好，還給她。\n\n「妳是哪一條街的？」\n\n「珍珠街。」\n\n「珍珠街是那一條。」蒂莉用筆桿指給她看，「船長姓陶，不愛說話，不過妳要是頭暈，他會給妳一片薑。妳叫什麼？」\n\n那位太太站在那裡，手上抓著小袋子。她後來說，她叫桑妮。寫完名字，她看見前面有一位奶奶搬不動棉被，就把袋子塞回懷裡，走過去抬另外一頭。\n\n寫好一個，就上去一個。你抬起頭，看見瑪芮蹲在船邊。她一句話也沒有說，也沒有看簿子，手指頭放在船身那條白線上。海水一下一下地舔過來，離線還有四根手指，三根手指，兩根。每上去一個人，她的手指就往上挪一點點。\n\n有人在岸上喊，大人，再上一個嘛，小孩子又不重。瑪芮沒有抬頭。她說了一個字，「停」，說得不大聲，那個人已經抬起來的腳就放下去了。\n\n她以前也是這樣量的。那十二年，她一個人坐在燈室裡，把名單寫好，誰可以上，誰不可以上，寫得清清楚楚，一個也不多。現在名單由各條街自己寫，她只管那條線。\n\n「五十八。」蒂莉喊。\n\n水離線一根手指。\n\n「後面還有誰？」\n\n後面是一位老先生，拄著枴杖，牽著一隻羊。他說羊走不動了，羊也是老人家。蒂莉看看羊，羊也看看她。\n\n「羊叫什麼？」\n\n「叫奶奶。」老先生說。\n\n蒂莉沒有笑。她把「奶奶」兩個字寫上去，寫得很工整，後面加了一個括號。\n\n「奶奶站船尾。」蒂莉說，「你坐她旁邊，不准讓她吃帆布。」\n\n瑪芮的手指停在線上，剛剛好，一滴也沒有超過。她站起來，把手擦乾，向船頭舉起一隻手。\n\n“Go.” 她說。\n\n船就開了。",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "你寫了一整天。天黑的時候，你的手指上有三條墨水，蒂莉的聲音像在磨刀。最後一批要走的人站在燈柱底下，剩下的位子不多了。",
+      "en": "You write all day. When it gets dark, there is ink on your fingers, and Tilly has almost no voice. The last people are waiting under the lamps.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "晒網街的船，坐了五十七個。後面還有三家要坐大船。你快算，誰先上？",
+      "en": "This ship already has fifty-seven people. There are three more families. Quick, who can get on first?",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "第一家是爺爺、奶奶和三個孫子，五個人。第二家是一對媽媽和女兒。第三個是自己來的老水手。你低頭看白線，水離線只有兩根手指。",
+      "en": "One family has five people. One is a mother and her daughter. The last one is an old sailor, all alone. The water is two fingers below the line.",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "choice",
+      "prompt": "船上已經坐了五十七個，一條大船最多坐六十個。你叫誰先上？",
+      "options": [
+        {
+          "text": "五個人的那一家，他們帶著孩子",
+          "next": "a21"
+        },
+        {
+          "text": "媽媽和女兒，再加老水手",
+          "next": "a25"
+        },
+        {
+          "text": "老水手先上，再問那一家五口",
+          "next": "a23"
+        }
+      ]
+    },
+    "a21": {
+      "type": "narration",
+      "text": "三個孫子先跑上去了，爺爺才走到一半，瑪芮的手舉起來。水已經舔過白線。五十七加五，是六十二。孩子們只好牽著手，一個一個再走下來。",
+      "en": "The children run up first. Then Maree lifts her hand. The water is over the line. Fifty-seven and five make sixty-two, so they all have to come down.",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“Too many.” 超過兩個。……不是你們的錯。先下來，坐著等。",
+      "en": "Too many, by two people. It is not your fault. Please come down and wait.",
+      "next": "a20"
+    },
+    "a23": {
+      "type": "narration",
+      "text": "老水手上去，五十八。再來五個，就是六十三。那位奶奶已經抬起腳了，你趕快請她等一下。老水手看了看，自己又走下來，說他不趕時間。",
+      "en": "The old sailor makes fifty-eight. Five more would make sixty-three. You ask the grandmother to wait. The old sailor walks back down. “I am not in a hurry,” he says.",
+      "next": "a20"
+    },
+    "a25": {
+      "type": "narration",
+      "text": "五十七，五十九，六十。水剛好碰到線。瑪芮看了你一眼，沒有說話，舉起手，船就開了。剩下的那一家五口，坐在自己的行李上。",
+      "en": "Fifty-seven, fifty-nine, sixty. The water touches the line. Maree looks at you and lifts her hand. The ship leaves. The family of five sits down on their bags.",
+      "next": "a26"
+    },
+    "a26": {
+      "type": "narration",
+      "text": "你走過去，想跟他們說對不起。還沒有開口，燈柱上的燈已經閃起來了。蒂莉叫下一條。遠遠的，黑黑的海面上，有兩盞小燈回了話。",
+      "en": "You go over to say sorry. But the lamp is already calling the next boat. Far away on the dark sea, two small lights answer.",
+      "next": "a27"
+    },
+    "a27": {
+      "type": "line",
+      "speaker": "man",
+      "text": "來了來了。兩條，八個位子。你們五個，坐得下，行李也坐得下。……我今天第四趟啦，手臂都比別人長一截了。",
+      "en": "Here we are! Two boats, eight seats. There is room for the five of you, and for your bags. This is my fourth trip today. My arms are getting longer.",
+      "next": "a28"
+    },
+    "a28": {
+      "type": "narration",
+      "text": "是安諾。他是蒂莉的哥哥，從前替別人搬木頭，去年冬天起，天天划船。瑪芮走過去，彎下腰，看了看他船邊那條線，也舉起一隻手。",
+      "en": "It is Arno, Tilly's brother. Maree bends down, looks at the line on his small boat, too, and lifts her hand.",
+      "next": "a29"
+    },
+    "a29": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "小船也要看啊？",
+      "en": "You check the small boats, too?",
+      "next": "a30"
+    },
+    "a30": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“Same sea.” 同一片海。",
+      "en": "It is the same sea.",
+      "next": "a40"
+    },
+    "a40": {
+      "type": "narration",
+      "text": "那天晚上你睡在瑪莎的旅店裡，床已經搬走了，大家躺在地板上。蒂莉說要踢你起床，結果她自己睡得最晚醒，是小龍把兩個人都踩醒的。",
+      "en": "That night, you sleep on the floor of Martha's inn. Tilly says that she will kick you awake. But she sleeps the longest, and the dragon steps on both of you.",
+      "next": "a41"
+    },
+    "a41": {
+      "type": "narration",
+      "text": "你睡不著。風把屋頂上的瓦片吹得喀喀響。蒂莉也沒有睡，你聽見她翻身，翻過來，又翻過去，像煎魚。",
+      "en": "You cannot sleep, because the wind is shaking the roof. Tilly is not asleep, either. She turns over again and again, like a fish in a pan.",
+      "next": "a42"
+    },
+    "a42": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "喂。三十一日晚上，大家要寫的那一句，你想好了沒有？",
+      "en": "Hey. The line we are going to write on the last night. Do you know yours yet?",
+      "next": "a43"
+    },
+    "a43": {
+      "type": "narration",
+      "text": "你說你要寫別人說過的話，你自己還沒有。你問她呢。她把毯子拉到下巴，看著天花板上那塊水漬。那塊水漬長得像一隻鯨魚，從你三年級就在那裡。",
+      "en": "You say that you do not have one yet. You ask about hers. She looks up at an old water stain on the ceiling. It looks like a whale.",
+      "next": "a44"
+    },
+    "a44": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "我本來要寫一百九十一。我問了十一個港口才問到的，我最會這個數目。……可是我今天寫了一整天的名字，我又想改了。",
+      "en": "I wanted to write “one hundred and ninety-one.” I went to eleven ports for that number. But I wrote names all day today, and now I want to change it.",
+      "next": "a45"
+    },
+    "a45": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "改成什麼？",
+      "en": "Change it to what?",
+      "next": "a46"
+    },
+    "a46": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "改成「有四個人，我那時候不知道他們叫什麼」。這樣寫，會不會很奇怪？",
+      "en": "To “There were four people, and I did not know their names.” Is that strange?",
+      "next": "a47"
+    },
+    "a47": {
+      "type": "narration",
+      "text": "你想了想，說不奇怪。蒂莉沒有再翻身了。過了一會兒，她踢了你一下，說：「你想到了，要先告訴我。」",
+      "en": "You think about it and say no. Tilly stops turning over. After a while, she kicks you. “When you find yours, tell me first,” she says.",
+      "next": "a48"
+    },
+    "a48": {
+      "type": "narration",
+      "text": "第二天是最後一天。中午，港口只剩下你們、漢克，和鐘樓上的那座霧鐘。漢克用三條繩子把鐘綁好，自己站在旁邊扶著。",
+      "en": "The next day is the last one. At noon, only you, Hank, and the fog bell are left in the port. Hank ties the bell with three ropes and stands next to it.",
+      "next": "a49"
+    },
+    "a49": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "你們說牠是鐘，牠占四個人的位子。我知道。……可是霧裡誰叫你們回家的？牠叫了幾十年，也該有人帶牠走一次吧。",
+      "en": "I know. It is a bell, and it takes four seats. But who called you home in the fog? For many years, it was this bell. Now somebody should take it along.",
+      "next": "a50"
+    },
+    "a50": {
+      "type": "narration",
+      "text": "蒂莉翻開簿子，寫下：「霧鐘，會說話，四個位子。」瑪芮蹲下去量線。水離線還有三根手指，她點點頭。",
+      "en": "Tilly opens her book and writes, “Fog bell. Can talk. Four seats.” Maree checks the line. There is still enough room, and she nods.",
+      "next": "a51"
+    },
+    "a51": {
+      "type": "narration",
+      "text": "船開出去的時候，蒂莉一直看著後面。三根燈柱沒有熄。哈維船長上岸檢查過最後一次，把每一扇門敲了一遍，喊了每一條街的名字，沒有人回答。",
+      "en": "When the ship leaves, Tilly looks back. The three lamps are still on. Captain Harvey knocked on every door and called every street, and nobody answered.",
+      "next": "a52"
+    },
+    "a52": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "十三年前，我把一張名單翻到海裡去。這一次，我自己去敲門。……都敲過了。沒有人。可以走了。",
+      "en": "Thirteen years ago, I turned over a table, and the list was lost. This time I knocked on every door myself. Nobody is left. We can go.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "回河口的路上，要在鹽田碼頭停一次。鹽田在海灣的對岸，只有一間小屋和一排晒鹽的架子。這是最後一趟，也是最後一站。",
+      "en": "On the way back, the ship stops at the salt field across the bay. There is only one small house there. It is the last stop of the last trip.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "岸上等著七個人。你翻開簿子，名字昨天就寫好了，七個都對。船上算起來，扣掉霧鐘占的，剛好剩七個位子。瑪芮蹲下去看線。",
+      "en": "Seven people are waiting there. Their names are already in your book. There are exactly seven seats. Maree bends down to watch the line.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "尼可替他們找位子。第一個是抱著一把水桶的叔叔，第二個、第三個是一對雙胞胎奶奶，兩個人說話都只說半句，另外半句由另一個說完。",
+      "en": "Nico finds seats for them. The first is a man with a bucket. The next two are twin grandmothers. One of them starts a sentence, and the other one finishes it.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "走到第六個，是一個小女孩，抱著一個裝鹽的小罐子。她上了船，忽然轉過頭，朝岸上喊。岸上那間小屋後面，跑出來一個人，全身都是白白的鹽。",
+      "en": "The sixth one is a little girl with a small box of salt. She turns around and shouts. A man runs out from behind the house. He is covered with white salt.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "bitsy",
+      "text": "那是我爸爸！他去關水門了！爸爸，快一點！",
+      "en": "That is my dad! He went to close the water gate! Dad, hurry!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "gus",
+      "text": "等一下！我來了！……碧琪，妳先坐好！",
+      "en": "Wait! I am coming! ... Bitsy, sit down first!",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你低頭看簿子。小女孩叫碧琪，她後面那一格寫著「葛斯」，是爸爸的名字。可是他關水門關得太久，船長點名的時候，那個位子讓給了一位剛走到碼頭的老奶奶。",
+      "en": "You look at the book. Her father's name is Gus. But he was late, so his seat went to an old woman who had just come to the dock.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "五十六個人，加上一座鐘。水碰到線了。葛斯跑到碼頭邊，喘得說不出話。船上的人都看著他，沒有一個人出聲。",
+      "en": "Fifty-six people and one bell. The water is touching the line. Gus runs to the edge of the dock. Everyone on the ship looks at him, and nobody makes a sound.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "那位老奶奶先站起來了。她坐的正是葛斯的位子。她抓著船邊，說她讓出來，她老了，在這裡坐著等也一樣。",
+      "en": "The old woman stands up. She has Gus's seat. She says that he can have it. She is old, and she can sit here and wait.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“Sit down, please.” 您坐。……您讓給他，後面的人又要讓給您。船就走不了了。",
+      "en": "Sit down, please. If you give it to him, someone will give theirs to you. Then the ship will never leave.",
+      "next": "b30"
+    },
+    "b30": {
+      "type": "choice",
+      "prompt": "船已經到線了，碧琪抓住你的袖子，她的爸爸還在岸上。你怎麼做？",
+      "options": [
+        {
+          "text": "跟船長說，叫船再等一下",
+          "next": "b31"
+        },
+        {
+          "text": "把船上的繩子丟給他",
+          "next": "b33"
+        },
+        {
+          "text": "轉過頭，問瑪芮怎麼辦",
+          "next": "b35"
+        }
+      ]
+    },
+    "b31": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "等，可以。讓他上來，不可以。再多一個，水就過線了。船到了海灣中間，風從旁邊來，翻的是全船的人。",
+      "en": "We can wait, but he cannot come on. One more, and the water is over the line. In the middle of the bay, everyone could fall into the sea.",
+      "next": "b32"
+    },
+    "b32": {
+      "type": "narration",
+      "text": "他說得很快，說完就把臉轉開。你知道他不是在罵你。十三年來，這種話他說過一次，說完以後，就一直睡不好。",
+      "en": "He says it very fast and then turns away. You know that he is not angry with you. He had to say this once before, and he has not slept well since.",
+      "next": "b40"
+    },
+    "b33": {
+      "type": "narration",
+      "text": "你把繩子甩出去，小龍咬著另一頭，飛到一半就被風推回來。繩子掉進水裡，離碼頭還有二十步。拉著繩子過海，他撐不到一半。",
+      "en": "You throw the rope, and the dragon tries to carry it. The wind pushes him back. It falls into the water, twenty steps from the dock.",
+      "next": "b34"
+    },
+    "b34": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "不行啦！水那麼冷，拉著繩子走不到一半，手就沒有力氣了！",
+      "en": "It won't work! The water is too cold. He would let go before we are halfway!",
+      "next": "b40"
+    },
+    "b35": {
+      "type": "narration",
+      "text": "瑪芮沒有馬上回答你。她的手指還放在白線上，水一下一下舔著她的指頭。你看見她的嘴唇動了一下，像在數什麼。",
+      "en": "Maree does not answer at once. Her finger is still on the white line. Her lips move a little, as if she is counting.",
+      "next": "b40"
+    },
+    "b40": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“Go.” 開船。",
+      "en": "Go. Start the ship.",
+      "next": "b41"
+    },
+    "b41": {
+      "type": "narration",
+      "text": "船長看著她。蒂莉也看著她。瑪芮站起來，把漁夫帽的帶子拉緊，走到船尾，伸手去解綁在那裡的一條小船。",
+      "en": "The captain looks at her, and so does Tilly. Maree stands up and ties her hat. Then she walks to the back and unties a small boat.",
+      "next": "b42"
+    },
+    "b42": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "妳要去？妳划？……妳幾年沒有划船了？",
+      "en": "You are going? You will row? How many years has it been since you rowed a boat?",
+      "next": "b43"
+    },
+    "b43": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "十九年。",
+      "en": "Nineteen years.",
+      "next": "b44"
+    },
+    "b44": {
+      "type": "narration",
+      "text": "大船動了。碧琪大哭起來，她一哭，好多人的眼睛也紅了。瑪芮在小船裡坐好，兩隻手握住槳，抬頭看著那個小女孩。",
+      "en": "The big ship starts to move. Bitsy cries out loud. Maree sits in the small boat, takes the oars, and looks up at the girl.",
+      "next": "b45"
+    },
+    "b45": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "他叫什麼名字？",
+      "en": "What is his name?",
+      "next": "b46"
+    },
+    "b46": {
+      "type": "line",
+      "speaker": "bitsy",
+      "text": "葛……葛斯。",
+      "en": "G... Gus.",
+      "next": "b47"
+    },
+    "b47": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "妳到了河口，就喊他的名字。我也會聽。……不要停。",
+      "en": "When you get to the river mouth, call his name. I will be listening, too. Don't stop.",
+      "next": "b48"
+    },
+    "b48": {
+      "type": "narration",
+      "text": "小船往回划。她划得不好看，左邊用力多一點，船頭一直歪。海灣上的霧就是在那個時候起來的，先是一條白白的邊，然後她的帽子就看不見了。",
+      "en": "The small boat goes back. She does not row well, and the boat turns left again and again. Then the fog comes up, and you cannot see her hat anymore.",
+      "next": "b49"
+    },
+    "b49": {
+      "type": "narration",
+      "text": "碧琪坐在原來留給她爸爸的位子上，兩隻腳踩不到地。她沒有再哭了，只是把那罐鹽抱得很緊，緊到蓋子一直喀喀響。",
+      "en": "Bitsy sits in the seat for her father. Her feet do not touch the floor. She is not crying now, but she holds her box of salt very tightly.",
+      "next": "b50"
+    },
+    "b50": {
+      "type": "line",
+      "speaker": "bitsy",
+      "text": "那個阿姨，她會划船嗎？",
+      "en": "That lady. Can she row a boat?",
+      "next": "b51"
+    },
+    "b51": {
+      "type": "narration",
+      "text": "你想起蒂莉說過，不會的事不要說會。你說，她以前會，現在划得不太好，可是她知道你爸爸叫什麼名字。",
+      "en": "You remember that you should not say something is fine when you do not know. You say that she was good at it once. And she knows your father's name.",
+      "next": "b52"
+    },
+    "b52": {
+      "type": "line",
+      "speaker": "bitsy",
+      "text": "那我要一直叫喔？叫到什麼時候？",
+      "en": "So I have to call him? Until when?",
+      "next": "b53"
+    },
+    "b53": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "叫到他說「很吵」為止。我叫別人都是叫到那個時候。",
+      "en": "Until he says that you are too loud. That is what I always do.",
+      "next": "b54"
+    },
+    "b54": {
+      "type": "narration",
+      "text": "她想了想，覺得可以。她練習了一次，小小聲的：「葛斯。」念完，她自己摀住嘴巴，看看旁邊的大人有沒有生氣。沒有人生氣，老奶奶還教她，肚子要用力。",
+      "en": "She tries it once in a small voice. “Gus.” Then she covers her mouth and looks at the adults. Nobody is angry. The old woman teaches her how to shout from her stomach.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "天快黑了，大船在河口靠岸。五十六個人都下來了，沒有一個人肯先走。漢克把霧鐘搬到碼頭最前面，抓住鐘繩，用力一拉。",
+      "en": "It is almost dark when the ship reaches the river mouth. Fifty-six people get off, but nobody goes to the city. Hank carries the bell to the front of the dock and pulls the rope.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "沒有聲音。鐘在晃，鐘舌也在敲，一下，一下，你看得見它碰到了，可是什麼也聽不見。",
+      "en": "There is no sound. The bell moves, and you can see something hitting it. But you hear nothing.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "怎麼會？早上還好好的！……喂，老朋友，你不要這時候跟我開玩笑。",
+      "en": "How can this be? It was fine this morning! ... Hey, old friend, this is not the time for a joke.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你走過去摸牠。鐘的背面朝著東邊，在船上吹了一整個下午的風，銅上刻的字白了一大片，用手一擦，粉就黏在你的手指上。",
+      "en": "You touch the bell. One side was in the east wind all afternoon. The old words on it are white now, and white dust comes off on your finger.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "牠不記得自己叫什麼了。牠還在敲，可是牠不知道自己在敲什麼。",
+      "en": "He forgot his name. He is still trying to ring, but he does not know what he is.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "碧琪站在碼頭最前面，兩隻手圍在嘴巴旁邊，喊：「葛斯！葛斯！」她從來沒有這樣叫過爸爸，喊第一聲還有一點不好意思。風把聲音一下子就吹走了。",
+      "en": "Bitsy stands at the end of the dock and shouts, “Gus! Gus!” She never called her father by his name before. The wind carries her voice away.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "這樣不夠大聲！去年冬天霧鐘沒響，你們怎麼做的？敲鍋子啊！誰有鍋子？",
+      "en": "That is not loud enough! What did you do last winter, when the bell did not ring? You hit the pots! Who has a pot?",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "五十六個人把行李打開。逃難的時候，每一家至少都帶了一個鍋子。噹噹噹，匡匡匡，什麼聲音都有，還有人敲洗臉盆，有人敲自己的假牙杯。",
+      "en": "Fifty-six people open their bags. Every family brought at least one pot. Clang, clang! Someone even hits a cup for false teeth.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "你把手放在鐘的銅面上。敲了一陣子，你的手心有一點麻。鐘自己也在抖，牠聽見了，牠想跟著一起響。",
+      "en": "You put your hand on the bell. After a while, it begins to shake. He can hear them. He wants to ring, too.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "determined",
+      "text": "你聽我說！你是霧鐘！我去年把你擠掉過一次，對不起！今天我一定不會再忘！你站好，我喊你！",
+      "en": "Listen to me! You are the fog bell! I forgot you once last year, and I am sorry! I will not forget you today! Stand still, and I will call you!",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "battle",
+      "foe": "fog-bell",
+      "tune": {
+        "level": 7,
+        "share": 0.35
+      },
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "「霧起三響，引船歸港。潮聲雖遠，鐘鳴不絕。」你念完，全碼頭都停下來，沒有人敢動鍋子。",
+      "en": "You read all the words. Everyone on the dock stops and listens.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "噹。",
+      "en": "Dong.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "噹。噹。三響。聲音很沉，貼著水面走出去，走了好遠好遠，走到霧裡面，還聽得見它在走。漢克把臉貼在鐘上，不讓別人看見。",
+      "en": "Dong. Dong. Three rings. The deep sound goes over the water and far into the fog. Hank puts his face against the bell, so that nobody can see him.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "霧鐘自己先開口了，聲音跟牠的鐘聲一樣沉：「霧起，三響。……還要再三響嗎？」",
+      "en": "Then the bell speaks. His voice is as deep as his ring. “Three rings for the fog. Shall I ring three more?”",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "敲！敲到她回來，敲到她嫌你吵！",
+      "en": "Ring! Ring until she comes back! Ring until she tells you to be quiet!",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "噹，噹，噹，停一下。碧琪就在那一停裡面喊：「葛斯！」噹，噹，噹，停一下，全碼頭一起喊：「葛斯！瑪芮！」",
+      "en": "Dong, dong, dong, and a stop. In the stop, Bitsy shouts, “Gus!” Dong, dong, dong. Then the whole dock shouts, “Gus! Maree!”",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "喊到第十一次，霧裡有人回答了。聲音很小，很啞，說的是海語。“Too loud.” 太吵了。",
+      "en": "They shout eleven times. Then someone answers from the fog. It is a small, tired voice. “Too loud.”",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "兩個座位",
+      "text": "那條小船上的事，是葛斯後來在喝魚湯的時候說的。他說三次才說完，因為他女兒一直坐在他腿上，把他的嘴巴轉過去，要他先吃。\n\n「我先說，」他對圍過來的人說，「我不是故意遲到的。」\n\n「我們知道！」碧琪說，「你關水門。快點說後面。」\n\n他說，大船開走的時候，他坐在碼頭上。他有一點想哭，不過先鬆了一口氣，因為碧琪在船上。他把鞋子脫下來，倒掉裡面的鹽，想說看看能不能沿著海灣走過去。走得到嗎？他算了一下，要走一天半。白從那一邊過來，也差不多是一天半。\n\n然後他就看見那條小船。\n\n它走得歪歪扭扭，一下子朝左，一下子又朝左。葛斯心想，這個人不會划船。等船靠近了，他才看見那頂漁夫帽。他在鹽田做了二十年，每年冬天都看過這頂帽子，戴帽子的人來買鹽，付錢，走掉，從來不說話。後來才有人告訴他，那是誰。\n\n他趕快站起來，手上都是鹽，不知道要往哪裡擦。他想到的第一件事很好笑，他想，糟糕，今天沒有鹽可以賣她，鹽都收進倉庫了。\n\n「大人，」他說，「船坐得下嗎？」\n\n船上的人看了看前面的座位，看了看後面的座位。\n\n“Two seats. I counted.” 她說。兩個位子，我數過了。\n\n葛斯上了船。他想幫忙划，她不肯。她說今天是她的船。他就坐在前面，看著她划。她的臉很紅，帽子歪了，袖子溼到手肘，划十下，停一下，往手心吹一口氣。葛斯看見她的手心起了泡，破了一個，又磨出一個。他假裝沒有看見，因為她把手翻過去了。\n\n「您那樣划，左手會先沒力氣。」他忍不住說了一句。\n\n「我知道。」瑪芮說。又划了五下，她問：「那要怎麼划？」\n\n葛斯就教她。兩隻手要一樣高，不要看槳，看船尾那一點。她照著做，船直了一小段，又歪了。她嘴裡用海語數著一、二，一、二，數得很兇，像在罵船。葛斯後來說，全國大概沒有幾個人教過塔主划船，他想跟孫子講這件事，講到九十歲。\n\n划了一陣子，霧就來了，前面後面都是白的，連自己的槳頭也看不見。\n\n「大人，我們要往哪一邊？」\n\n瑪芮把槳停住，歪著頭聽。水滴從槳上掉下來，答，答，答。\n\n「不知道。」她說。\n\n葛斯在海邊住了一輩子，第一次聽見塔上的人說不知道。他本來應該要害怕的，結果他一點也不怕。他覺得那樣比較像在跟一個人坐船，就跟她說起話來。他說碧琪怕黑，睡覺要抓著他的大拇指。他說水門是他爸爸做的，今天不關好，鹽田明年就沒有了。說完他自己笑了，說，明年，好奇怪，剛才大家都在跑，他滿腦子還是明年的鹽。\n\n瑪芮聽他說，划她的船。她問碧琪幾歲，葛斯說七歲。她問早上吃什麼，葛斯說魚乾和粥，碧琪不吃魚皮，魚皮都留給他。她一樣一樣問下去，問得好仔細，葛斯覺得奇怪，可是又覺得不奇怪。他想，大概是這個人從前在名單上寫過好多人，一個都沒有問過。\n\n「水門關好了？」瑪芮問。\n\n「關好了。」\n\n「那就好。」她說，「我明年還要買。」\n\n後來他們都不說話了，因為說話就聽不見別的聲音。小船自己慢慢轉。葛斯說，他不知道轉了多久，久到他開始想，要是一直在這裡轉，好像也不能怪誰。\n\n她忽然說了一件事。她說得很小聲，也沒有看他。她說，好多年前的一天晚上，她有五條船，三百個座位，走到一半，掉頭了。她在燈前面坐了十二年，一直在想同一件事：要是那天晚上去的是一條只有兩個座位的船，她會不會掉頭。\n\n「會不會？」葛斯問。\n\n瑪芮看看他。\n\n「今天沒有。」她說。\n\n就在這時候，他們聽見一個聲音，很悶，很遠，像有人在水底下敲門。噹。瑪芮的背一下子直了。噹。她把臉轉過去。噹。\n\n「三響。」她說，“Fog bell.” 是牠。」\n\n她重新抓住槳。這一次船還是一直偏，她划三下，聽一次，划三下，再聽一次，偏了就轉回來。鐘聲中間好像還有別的聲音，尖尖的，斷斷續續。葛斯站起來聽，船晃得差一點翻掉，被她用槳敲了一下膝蓋。\n\n「坐好。」她說，「那是你的名字。」\n\n葛斯坐好了，兩隻手抓著船邊。他聽見他女兒在霧的那一頭叫他，叫得好大聲，好沒有禮貌。\n\n「她從來沒有這樣叫過我。」他說。\n\n「那你要回答啊。」瑪芮說。\n\n他回答了，可是他的喉嚨卡住了，沒有聲音出來。所以最後，是她替他喊的。她喊完那一句「太吵了」，就笑了。葛斯說，他看得很清楚，是真的笑，帽子底下，牙齒都露出來了。\n\n他說到這裡，碧琪把湯匙塞進他嘴裡，他就沒有再說下去。",
+      "next": "c40"
+    },
+    "c40": {
+      "type": "narration",
+      "text": "小船撞到碼頭，撞得很大力。葛斯還沒有站穩，碧琪已經撲過去了，裝鹽的小罐子掉在地上，滾了兩圈，沒有破。",
+      "en": "The small boat hits the dock hard. Before Gus can stand up, Bitsy runs into his arms. The box of salt falls and rolls, but it does not break.",
+      "next": "c41"
+    },
+    "c41": {
+      "type": "narration",
+      "text": "蒂莉站在旁邊，翻開簿子，在最後一行寫：「葛斯。」寫完停了一下，又往下寫：「瑪芮。」她把筆遞出去。",
+      "en": "Tilly opens her book. On the last line, she writes, “Gus.” Then she writes one more name, “Maree.” She holds out the pencil.",
+      "next": "c42"
+    },
+    "c42": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "妳自己看，有沒有寫錯。……妳划船真的好難看。",
+      "en": "Look at it yourself. Did I spell it right? ... And you really row badly.",
+      "next": "c43"
+    },
+    "c43": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“I know.” 我知道。",
+      "en": "I know.",
+      "next": "c44"
+    },
+    "c44": {
+      "type": "narration",
+      "text": "瑪芮沒有接筆。她把兩隻手放在背後，說風太冷，她要戴手套。你站的地方剛好看得見她背後。她的手心裡，有四個水泡。",
+      "en": "Maree does not take the pencil. She puts her hands behind her back and says she is cold. From where you stand, you can see her hands. There are four blisters on them.",
+      "next": "c45"
+    },
+    "c45": {
+      "type": "narration",
+      "text": "漢克走過來，手裡拿著一塊寫滿字的木板。霧最大的時候，大船和河口的燈一直在說話，尼可一邊剪燈芯，一邊把每一句記了下來。",
+      "en": "Hank brings you a board. In the thick fog, the ship and the lamp at the river mouth kept talking to each other. Nico wrote down every line.",
+      "next": "c46"
+    },
+    "c46": {
+      "type": "passage",
+      "title": "那天傍晚的燈語",
+      "text": "（大船和河口的燈說的話。左邊是誰，右邊是燈閃出來的句子。括號裡是尼可寫的。）\n\nSHIP:　We are coming in. Fifty-six people and one bell.\nLAMP:　Good. Is that all?\nSHIP:　No. Two are still out there.　（他們停了很久才閃這一句。）\nLAMP:　Which boat?\nSHIP:　A small one. Two seats.\nLAMP:　Who is in it?\nSHIP:　Gus.\nLAMP:　And?\nSHIP:　Maree.　（燈停了一下。我知道，因為是我在點燈。我把火種弄掉了。）\nLAMP:　We will keep the light on.\nSHIP:　The fog is too thick. They can't see it.\nLAMP:　Then we will keep it on, and you make some noise.\n\n（後面就沒有記了。大家都去找鍋子。）",
+      "questions": [
+        {
+          "id": "m7-empty-seat-c46-1",
+          "level": "retrieve",
+          "prompt": "大船說還有兩個人在外面。那兩個人坐的是什麼船？",
+          "choices": [
+            "一條大船，上面有一座鐘",
+            "一條小船，只有兩個座位",
+            "一條小船，坐了五十六個人",
+            "一條漁船，船上沒有點燈"
+          ],
+          "answer": 1,
+          "explanation": "燈問 “Which boat?”，大船回答 “A small one. Two seats.” 就是只有兩個座位的小船。"
+        },
+        {
+          "id": "m7-empty-seat-c46-2",
+          "level": "infer",
+          "prompt": "尼可為什麼會把火種弄掉？",
+          "choices": [
+            "因為風太大，他的手被吹得很冷",
+            "因為他一個人同時要剪燈芯又要記字",
+            "因為他看不懂大船閃過來的那一個字",
+            "因為他沒想到，在霧裡的人是瑪芮"
+          ],
+          "answer": 3,
+          "explanation": "弄掉火種的時候，大船剛閃完 “Maree.” 她是他們的塔主，十九年沒有划過船。"
+        },
+        {
+          "id": "m7-empty-seat-c46-3",
+          "level": "interpret",
+          "prompt": "大船說霧太濃，他們看不見燈。燈為什麼還要一直亮著？",
+          "choices": [
+            "看不見也許只是現在，霧薄一點就用得到",
+            "因為燈一熄掉，就要再花三天才點得亮",
+            "因為燈要照著大船，讓船上的人下來",
+            "因為尼可忘了要怎麼把那盞燈關掉"
+          ],
+          "answer": 0,
+          "explanation": "燈說 “Then we will keep it on, and you make some noise.” 一個辦法不夠，就再加一個，前面那個也不收起來。"
+        }
+      ],
+      "next": "c47"
+    },
+    "c47": {
+      "type": "narration",
+      "text": "你把木板還給他，去找蒂莉。她坐在一個倒過來的魚桶上，正在算總數，算得頭髮都翹起來了。她把簿子推過來，要你再算一遍。",
+      "en": "You give the board back and find Tilly. She is sitting on a fish box and counting. She pushes the book to you, so that you can check it.",
+      "next": "c48"
+    },
+    "c48": {
+      "type": "passage",
+      "title": "上船簿",
+      "text": "（八月二十六日到二十八日。蒂莉和很多人一起寫的。）\n\nBIG SHIPS　大船\nEach trip: 8 ships, 60 people on each ship.　每一趟八條船，一條坐六十個。\n4 trips. All full, but the last ship had 56.　四趟，都坐滿，只有最後一條坐五十六個。\n\nSMALL BOATS　小船\n399 people. Arno made six trips.　三百九十九個人。安諾來回六趟。\n\nLAST PAGE　最後一頁\n（這一行劃掉了）One family of five.　一家五口。\nMisha. Angie. Little Mi. Little Chi. Early (1 day old).\n米夏、安琪、小米、小琪、早早（出生一天）。\nGrandma (a goat).　奶奶（一隻羊，不算人數）。\nFog bell (can talk). 4 seats.　霧鐘（會說話），占四個位子。\nGus. Came in the last boat, with two seats.　葛斯，坐最後那條兩個座位的小船。\n\nTOTAL　合計：2,316 people. No boat went over the line.　沒有一條船過線。",
+      "questions": [
+        {
+          "id": "m7-empty-seat-c48-1",
+          "level": "infer",
+          "prompt": "每條大船都坐六十個，最後一條為什麼只坐五十六個人？",
+          "choices": [
+            "後面沒有人了，還空著四個座位",
+            "有四個人害怕坐船，自己走路去",
+            "霧鐘也在船上，占了四個人的位子",
+            "羊把帆布咬破了，有四個位子不能坐"
+          ],
+          "answer": 2,
+          "explanation": "簿子上寫「霧鐘，占四個位子」。六十減四，剛好是五十六。"
+        },
+        {
+          "id": "m7-empty-seat-c48-2",
+          "level": "infer",
+          "prompt": "蒂莉為什麼把「一家五口」劃掉，改寫成五個名字？",
+          "choices": [
+            "少了一個人的時候，才知道少的是誰",
+            "因為簿子上規定，一行要寫滿五個字",
+            "因為那一家人後來沒有五個人一起上船",
+            "因為名字寫多一點，看起來人比較多"
+          ],
+          "answer": 0,
+          "explanation": "「五口」只是數目。要是有人沒跟上，數目只會告訴你少一個，名字才會告訴你去找誰。"
+        },
+        {
+          "id": "m7-empty-seat-c48-3",
+          "level": "infer",
+          "prompt": "照簿子算，大船四趟一共載了幾個人？",
+          "choices": [
+            "四百八十個人",
+            "一千八百六十四個人",
+            "一千九百二十個人",
+            "一千九百一十六個人"
+          ],
+          "answer": 3,
+          "explanation": "八條船，一條六十個，一趟四百八十個，四趟是一千九百二十個。最後一條少四個，是一千九百一十六。加上小船的三百九十九，再加葛斯，剛好二千三百一十六。"
+        },
+        {
+          "id": "m7-empty-seat-c48-4",
+          "level": "interpret",
+          "prompt": "「奶奶（一隻羊，不算人數）」還是寫進了簿子。這讓人看出蒂莉記名字的時候，在意什麼？",
+          "choices": [
+            "她在意數目要算得多一點才好看",
+            "她在意上了船的，每一個都要被記到",
+            "她在意羊會不會把帆布吃掉一大塊",
+            "她在意海邊的人喜不喜歡她開玩笑"
+          ],
+          "answer": 1,
+          "explanation": "羊不算人數，她還是寫了名字，還有霧鐘也寫了。數目歸數目，名字她一個也不肯漏。"
+        }
+      ],
+      "next": "c60"
+    },
+    "c60": {
+      "type": "narration",
+      "text": "哈維船長從河口的小屋走出來，兩隻手提著一個大木桶，走得很慢，怕灑出來。桶子上面冒著白煙，跟霧混在一起。",
+      "en": "Captain Harvey comes out of a small house with a big bucket. He walks slowly. Steam is rising from it into the fog.",
+      "next": "c61"
+    },
+    "c61": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "十九年前我們回來的時候，碼頭上有三大桶熱水，是妳叫人燒的。我最晚進港，摸了一下，已經冷了。……我一直沒有跟妳說。",
+      "en": "Nineteen years ago, you had hot water ready for us on the dock. I was the last one back, and it was cold by then. I never told you.",
+      "next": "c62"
+    },
+    "c62": {
+      "type": "narration",
+      "text": "他把桶子放在瑪芮腳邊，自己先伸一根手指進去試，燙得甩了好幾下。",
+      "en": "He puts the bucket down at Maree's feet. He tries the water with one finger, and it is much too hot.",
+      "next": "c63"
+    },
+    "c63": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "今天是熱的。……妳要等一下。太熱了。",
+      "en": "Today it is hot. ... Wait a little. It is too hot.",
+      "next": "c64"
+    },
+    "c64": {
+      "type": "narration",
+      "text": "瑪芮看著那桶水，看了好一會兒。她把漁夫帽拿下來，頭髮全黏在額頭上。葛斯的老奶奶遞給她一條毛巾，碧琪坐在桶子旁邊，把自己的腳先放進去了。",
+      "en": "Maree looks at the water for a long time and takes off her hat. Someone gives her a towel. Bitsy sits down next to the bucket and puts her own feet in first.",
+      "next": "c65"
+    },
+    "c65": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“Wait for me.” 等我。",
+      "en": "Wait for me.",
+      "next": "c66"
+    },
+    "c66": {
+      "type": "narration",
+      "text": "尼可愣了一下，偷偷跟你說，去年夏天大家教她唱拉網的歌，唱到「等我」那一句，她怎麼唱都唱成「放手」。",
+      "en": "Nico whispers to you. Last summer, everyone tried to teach her a song with the words “wait for me.” She always sang “let go” instead.",
+      "next": "c67"
+    },
+    "c67": {
+      "type": "narration",
+      "text": "你把簿子闔起來。三天，兩千三百一十六個人，沒有一條船過線，也沒有一條船翻。蒂莉把簿子抱在胸前，忽然不說話了。",
+      "en": "You close the book. In three days, two thousand three hundred and sixteen people came, and no boat turned over. Tilly holds the book close and becomes quiet.",
+      "next": "c68"
+    },
+    "c68": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "簿子，以後放妳那裡。",
+      "en": "You keep the book from now on.",
+      "next": "c69"
+    },
+    "c69": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "surprised",
+      "text": "給我？可是這是潮塔的……我字又不好看。",
+      "en": "Me? But it belongs to the Tide Tower... And my writing is ugly.",
+      "next": "c70"
+    },
+    "c70": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "看得懂。……我管線。妳管名字。我要是畫錯，妳就罵我。",
+      "en": "People can read it. I will watch the line. You will keep the names. If I am wrong, shout at me.",
+      "next": "c71"
+    },
+    "c71": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "那還用妳說！",
+      "en": "Of course I will!",
+      "next": "c72"
+    },
+    "c72": {
+      "type": "narration",
+      "text": "霧鐘坐上運魚的車，漢克走在旁邊扶著。回城的路上，牠每過一段就小聲響三下。漢克說好了好了，沒有霧了。牠說，再練習一下。",
+      "en": "The bell rides in the fish cart, and Hank walks next to it. On the way, it rings three times, very softly. “There is no fog now,” says Hank. “I am practicing,” says the bell.",
+      "next": "c73"
+    },
+    "c73": {
+      "type": "narration",
+      "text": "半路上，有人提著燈站在路邊等。是希爾薇。她先數了車上的人，數到你，停了一下，又數到瑪芮，看看她藏在背後的手，什麼也沒有問。",
+      "en": "Halfway home, someone is waiting with a lamp. It is Sylvie. She counts the people in the cart. When she gets to Maree, she looks at the hands behind her back.",
+      "next": "c74"
+    },
+    "c74": {
+      "type": "narration",
+      "text": "她從口袋裡拿出一捲乾淨的布，放在瑪芮旁邊的空位上，就走到前面去牽馬了。",
+      "en": "She puts some clean cloth on the seat next to Maree. Then she goes to the front to lead the horse.",
+      "next": "c75"
+    },
+    "c75": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "今天晚上有魚湯。瑪莎煮的。……大家都在等你們。",
+      "en": "There is fish soup tonight. Martha made it. ... Everyone is waiting for you.",
+      "next": "c76"
+    },
+    "c76": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "誰還沒有喝到湯？手伸出來！瑪芮，妳也一樣，手伸出來。……好，我沒有看見。用左手拿。",
+      "en": "Who has no soup yet? Put out your hand! You too, Maree. ... All right, I saw nothing. Hold it with your left hand.",
+      "next": "c77"
+    },
+    "c77": {
+      "type": "narration",
+      "text": "布告板前面有人在笑。伊蓮今天早上貼的籤還在：「海上會起霧。霧有多厚，不知道。」底下多了一行，字歪歪的，像是坐在車上寫的。",
+      "en": "People are laughing in front of the notice board. This morning's slip says, “There will be fog. How thick? I don't know.” Someone has added a line.",
+      "next": "c78"
+    },
+    "c78": {
+      "type": "narration",
+      "text": "「兩個人划得回來那麼厚。」後面還畫了一條小船。你看看蒂莉，她正低頭喝湯，喝得特別專心。",
+      "en": "“Thick, but two people can row back through it.” There is a small boat next to the words. You look at Tilly. She is very busy with her soup.",
+      "next": "c79"
+    },
+    "c79": {
+      "type": "narration",
+      "text": "希爾薇坐在桌子最邊邊，正在幫安諾揉手臂。安諾划了六趟，現在連湯匙都拿不起來，他媽媽一口一口餵他，他說這樣很丟臉，嘴巴卻張得很快。",
+      "en": "Sylvie is rubbing Arno's arms at the end of the table. After six trips, he cannot even lift a spoon. His mother feeds him. He says that it is embarrassing, but he opens his mouth very fast.",
+      "next": "c80"
+    },
+    "c80": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "瑪芮大人，那條小船，一個人划得動嗎？",
+      "en": "Maree, can one person row that small boat alone?",
+      "next": "c81"
+    },
+    "c81": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "去的時候，一個人。回來，兩個。……回來比較輕。",
+      "en": "Alone on the way there. Two on the way back. The way back was easier.",
+      "next": "c82"
+    },
+    "c82": {
+      "type": "narration",
+      "text": "希爾薇聽了，點點頭，又低下去揉。她揉得很用力，安諾叫得像一隻海鷗。",
+      "en": "Sylvie nods and goes back to work. She presses so hard that Arno cries like a sea bird.",
+      "next": "c83"
+    },
+    "c83": {
+      "type": "narration",
+      "text": "你喝到第二碗，才想到一件事。這九天，已經過了六天。東邊那幾條街的人都在往廣場搬，全城的人，都要來這裡吃飯了。",
+      "en": "During your second bowl, you remember something. Six of the nine days are gone. Soon everybody in the city will come to this square to eat.",
+      "next": "c84"
+    },
+    "c84": {
+      "type": "ending",
+      "endingId": "two-seats",
+      "title": "瑪芮划著小船，把葛斯接回來",
+      "entry": "八條大船各認一條街，水到線就開，三天載了兩千三百一十六個人。最後岸上還有一位爸爸，瑪芮叫大船開走，自己划小船回去接他。霧太大，霧鐘又忘了自己的名字，我們敲鍋子把牠叫醒，她才聽著鐘聲划回來。蒂莉現在管上船簿，她規定不准寫一家五口。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}
