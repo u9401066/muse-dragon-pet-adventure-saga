@@ -1,0 +1,72 @@
+--- a/src/engine/duel.ts
++++ b/src/engine/duel.ts
+@@ -39,4 +39,5 @@
+   guardCredit?: number;
+   slashCredit?: number;
++  breathCredit?: number;
+   foeHp: number;
+   hp: number;
+@@ -207,8 +208,15 @@
+ /** 共鳴：吐出牠缺的氣息；本命：龍的樣子就是這種氣息。兩個都有就相乘 */
+ export const RESONANCE = 1.2, ATTUNED = 1.3;
+-/** 這一口龍息打幾點，還沒算星星與破綻 */
++/** 與劍技相同，小額加成先給一點，零頭留到本場下一口。合擊只算一次龍息。 */
++function breathRoll(team: Team, air: Breath | undefined, lacks: Breath | undefined, credit = 0) {
++  const born = air ? breathDamage({ ...team, mastery: team.force?.[air] ?? team.mastery }) : breathDamage(team);
++  const base = Math.round(born * (air && air === lacks ? RESONANCE : 1) * (air && team.attuned?.includes(air) ? ATTUNED : 1));
++  const bonus = gearPoints(base, team.perks.breath, credit);
++  return { power: base + bonus.points, credit: bonus.credit };
++}
++
++/** 沒有回合資訊時只供比較第一口。戰鬥中的預告直接試算 cast。 */
+ export function spellPower(team: Team, air: Breath, lacks: Breath | undefined): number {
+-  const born = breathDamage({ ...team, mastery: team.force?.[air] ?? team.mastery });
+-  return Math.round(born * (1 + team.perks.breath) * (air === lacks ? RESONANCE : 1) * (team.attuned?.includes(air) ? ATTUNED : 1));
++  return breathRoll(team, air, lacks).power;
+ }
+
+@@ -222,5 +230,7 @@
+   // 合擊帶著龍的本命氣息：有幾種，就一起發動幾種
+   const airs = skill === 'combo' ? d.team.attuned ?? [] : breath ? [breath] : [];
+-  const fire = breath ? spellPower(d.team, breath, lacks) : Math.round(breathDamage(d.team) * (1 + d.team.perks.breath));
++  const roll = breathRoll(d.team, breath, lacks, d.breathCredit);
++  paid.breathCredit = roll.credit;
++  const fire = roll.power;
+   let power = fire;
+   if (skill === 'combo') {
+--- a/src/engine/stats.ts
++++ b/src/engine/stats.ts
+@@ -27,10 +27,14 @@
+
+ export function statsOf(save: SaveData, perks: Pick<Perks, 'slash' | 'breath'>): Stats {
+-  const { dragon, sylvie } = save, tuned = (n: number, by: number): Stat => ({ base: n, now: Math.round(n * (1 + by)) });
++  const { dragon, sylvie } = save;
++  const tuned = (n: number, by: number): Stat => {
++    const base = Math.round(n);
++    return { base, now: base + gearPoints(base, by).points };
++  };
+   const slash = (difficulty: Difficulty) => {
+     const base = slashDamage({ difficulty, sylvieLevel: sylvie.level, streak: 0 });
+     return { base, now: base + gearPoints(base, perks.slash).points };
+   };
+-  const born = attuned(save), breaths = BREATHS.map((id) => { const own = born.includes(id), power = tuned(breathDamage({ stage: dragon.stage, level: levelOf(dragon.xp), mastery: forceOf(save, id), hunger: dragon.needs.hunger }) * (own ? ATTUNED : 1), perks.breath); return { id, name: BREATH[id].name, level: vigor(save, id), own, power: { ...power, base: Math.round(power.base) } }; });
++  const born = attuned(save), breaths = BREATHS.map((id) => { const own = born.includes(id), power = tuned(breathDamage({ stage: dragon.stage, level: levelOf(dragon.xp), mastery: forceOf(save, id), hunger: dragon.needs.hunger }) * (own ? ATTUNED : 1), perks.breath); return { id, name: BREATH[id].name, level: vigor(save, id), own, power }; });
+   const best = breaths.reduce((a, b) => (b.power.now > a.power.now ? b : a)), plain = slashDamage({ difficulty: 2, sylvieLevel: sylvie.level, streak: 0 });
+   return {
+--- a/tests/duel.smoke.ts
++++ b/tests/duel.smoke.ts
+@@ -699,2 +699,14 @@
+   expect(use(30, ['wood-1', 'wood-2', 'wood-3'])).toBe(60);
+ });
++
++test('龍息小額加成第一口就有感，同一場不會每一口都進位', () => {
++  const foe = { kind: 'stone' as const, period: 3 };
++  let d = newDuel(1000, { ...NEW_TEAM, perks: { ...NO_PERKS, breath: .02 } });
++  const points: number[] = [];
++  for (let i = 0; i < 5; i++) {
++    const r = cast({ ...d, stars: 3 }, 'breath', foe);
++    points.push(r.dealt);
++    d = r.next;
++  }
++  expect(points).toEqual([19, 18, 19, 18, 18]);
++});
