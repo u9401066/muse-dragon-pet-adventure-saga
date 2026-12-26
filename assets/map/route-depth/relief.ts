@@ -24,7 +24,11 @@ export class Relief {
         r.stations.some(s => Math.abs(a - s.at[0]) < 7 && Math.abs(b - s.at[1]) < 6) ||
         r.spots.some(s => Math.abs(a - s.at[0]) < 4 && Math.abs(b - s.at[1]) < 4))) factor = 0;
     const ridge = Math.sin(y * Math.PI / this.tile) ** 2;
-    const h = factor * ridge * (13 + 5 * Math.sin(x / 154 + y / 227) + 3 * Math.cos(x / 101 - y / 198));
+    // 車道保留原有起伏。兩旁的坡頂與排水淺溝隨地勢交替，草木共用地面高度。
+    const verge = factor ? r.verge(a, b, 6) : 0;
+    const bank = verge > 0 && verge < 6
+      ? Math.sin(verge * Math.PI / 6) ** 2 * (1 + 5 * Math.sin(x / 112 - y / 171)) : 0;
+    const h = factor * ridge * Math.min(21, 13 + 5 * Math.sin(x / 154 + y / 227) + 3 * Math.cos(x / 101 - y / 198) + bank);
     if (this.samples.size >= 4096) this.samples.clear();
     this.samples.set(key, h);
     return h;

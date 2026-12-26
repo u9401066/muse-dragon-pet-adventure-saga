@@ -1,0 +1,95 @@
+diff --git a/src/ui/world/land.ts b/src/ui/world/land.ts
+index 3d31d021..ef0636bb 100644
+--- a/src/ui/world/land.ts
++++ b/src/ui/world/land.ts
+@@ -1,10 +1,12 @@
++import { cluster, hill, nearRoute } from '../../../assets/map/road051/bank.ts';
++import { shoulders } from '../../../assets/map/road051/shoulder.ts';
+ import { nativeSpan, bridgeSites } from '../../../assets/maps/turns/roadside.ts';
+ import { halo, spaced } from '../../../assets/maps/turns/planting.ts';
+ /**
+  * 王國的地面：依真實地形一塊一塊畫出來。筆法沿用 Codex 的長路（assets/maps/expedition/terrain.ts），
+  * 五區的色調依位置慢慢交融，沒有接縫。只畫貼著地面的東西；會擋到人的樹石由 scatter 列出，交給場景依前後排好。
+  */
+-import { cultivated, embankment, plotsAt, terraces } from '../../../assets/maps/route-land/fields.ts';
++import { cultivated, plotsAt, terraces } from '../../../assets/maps/route-land/fields.ts';
+ import { slopes, footing } from '../../../assets/maps/grounding/soil.ts';
+ import { court, jetty, type Entrance } from '../../../assets/maps/station-fit/court.ts';
+ import { HALF, sample, SCALE, type Lines, type Pt, type Realm } from '../../engine/realm.ts';
+@@ -122,6 +124,14 @@ export class Ground {
+       if (!img?.naturalWidth || margin*S < 6 + Math.hypot(height,height*img.width/img.height/2)) return;
+       put(key,x,y,height,t(7)<.5);
+     });
++    if (nearRoute(this.realm, X, Y, TILE, halo)) this.grid(X, Y, 49, halo, (x, y, t) => {
++      if (!mine(x,y) || t(3) > .65 || cultivated(fields,x,y)) return;
++      const plant = cluster(this.realm, x, y, LOOK, key => {
++        const img = this.art[key];
++        return img?.naturalWidth ? img.width / img.height : 0;
++      });
++      if (plant && this.open(x/S, y/S, .2)) put(plant.key, x, y, plant.size, plant.flip);
++    });
+     return spaced(out,X,Y,TILE);
+   }
+
+@@ -172,9 +182,9 @@ export class Ground {
+
+     slopes(g, this.mask, X, Y, TILE);
+
++    if (nearRoute(realm, X, Y, TILE, 164)) this.grid(X, Y, 134, 164, (x, y) => hill(realm, x, y, lookAt(x, y, .5), wash));
+     const fields = plotsAt(realm, X, Y, TILE);
+     terraces(g, this.layer, fields, this.art);
+-    embankment(g, realm, X, Y, TILE);
+
+     // ── 水 ──
+     const cx = (X + TILE / 2) / S, cy = (Y + TILE / 2) / S, coast = realm.coast.near(cx, cy, 14), wet = coast || !realm.isLand(cx, cy), water = here.water;
+@@ -218,7 +228,7 @@ export class Ground {
+     } else if (realm.isLake(cx, cy)) { g.fillStyle = water; rect(); this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#15384e' : '#8fd0c0', 0.3)); this.ripples(g, X, Y); }
+
+     // ── 路 ──
+-    const land = realm.roads.near(cx, cy, 9) || realm.trails.near(cx, cy, 9);
++    const land = realm.roads.near(cx, cy, 10) || realm.trails.near(cx, cy, 9);
+     if (land && !(wet && !coast)) {
+       g.save();
+       // 航線不是路：海面上不畫泥土
+@@ -234,27 +244,13 @@ export class Ground {
+         g.clip(mask,'evenodd');
+       }
+       const road = strokes(realm.roads, X, Y, 110), trail = strokes(realm.trails, X, Y, 110), wide = HALF.road * S * 2, thin = HALF.trail * S * 2, soil = texture('ground-dirt', '#c39a6d'), lanes = [[road, wide], [trail, thin]] as const;
+-      for (const [p, w] of lanes) { for (const extra of [32, 22, 14, 8, 3]) line(p, here.edge + '1c', w + extra); }
++      const verge = shoulders(g, realm, lookAt, soil, wash);
++      this.along(realm.roads, X, Y, 10, verge.collect);
++      verge.lay();
++      for (const extra of [24, 14, 6]) line(trail, here.edge + '1c', thin + extra);
+       for (const [p, w] of lanes) line(p, soil, w);
+       for (const [p, w] of lanes) { line(p, here.road + '44', w); line(p, here.dust + '20', w * .8); }
+-      this.along(realm.roads, X, Y, 12, (x, y, n, a) => {
+-        for (const d of [-1, 1]) {
+-          const k = sample(n, d, 83), u = x - sin(a) * d * (wide / 2 + 7 * k), v = y + cos(a) * d * (wide / 2 + 7 * k), l = lookAt(u, v, sample(n, d, 9));
+-          if (realm.verge(u / S, v / S, 1) < -0.12) continue;
+-          // 碎土、低矮草叢沿路肩聚散，保留大道中心的通行寬度。
+-          const bank = sample(floor(n / 7), d, 19);
+-          if (k < .7) wash(u, v, 10 + bank * 16, 5 + k * 9, k < .45 ? l.dust : l.shade, .19 + .16 * bank);
+-          if (n % 3 === (d === 1 ? 1 : 0) && k < .17 + .48 * bank && realm.dryLand(u / S, v / S)) {
+-            const w = 10 + sample(n, d, 45) * 10;
+-            const plant = l.low[floor(sample(n, d, 551) * l.low.length)]!;
+-            // 鋪在地面的小碎石保留土色，較大的蕨與芒草由獨立立牌畫。
+-            if (plant.startsWith('rock')) stamp(plant,u,v+w*.25,w,w*.62,d===1);
+-          }
+-          if (k > 0.72) wash(u, v, 19, 8, l.edge, 0.4);
+-          // 車輪壓出的兩道淺溝
+-          const q = x - sin(a) * d * 16, r = y + cos(a) * d * 16; wash(q, r, 14, 10, l.edge, .25);
+-        }
+-      });
++      verge.dress();
+       this.grid(X, Y, 11, 8, (x, y, t) => {
+         const v = realm.verge(x / S, y / S, 0.3); if (v > 0.18 || (v < -0.22 && t(3) < 0.86)) return;
+         const r = 0.45 + t(4) * 2.5; g.fillStyle = here.edge + '6d'; g.beginPath(); g.ellipse(x, y, r, 0.64 * r, t(5), 0, PI * 2); g.fill(); g.fillStyle = here.dust + 'aa'; g.fillRect(x - r * 0.6, y - 0.5 * r, r, 1);
+@@ -292,7 +288,7 @@ export class Ground {
+
+   /** 沿著附近的折線每隔幾像素走一步；n 是全線的編號，換一塊也不會變 */
+   private along(lines: Lines, X: number, Y: number, gap: number, draw: (x: number, y: number, n: number, angle: number) => void): void {
+-    const pad = 80;
++    const pad = lines === this.realm.roads ? 104 : 80;
+     lines.lines.forEach((line, k) => {
+       let rest = 0, n = 0;
+       for (let i = 1; i < line.length; i++) {
