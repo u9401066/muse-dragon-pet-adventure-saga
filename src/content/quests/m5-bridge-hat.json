@@ -1,0 +1,770 @@
+{
+  "questId": "m5-bridge-hat",
+  "title": "橋上那頂帽子",
+  "curriculum": [
+    "國 Bb-III-5",
+    "綜 Ca-III-1",
+    "國 Ba-III-1"
+  ],
+  "grade": 5,
+  "thread": "main",
+  "act": 6,
+  "status": "published",
+  "zone": "thunder-cliff",
+  "giver": "葛妲",
+  "note": "大家不再等星塔，自己看天，結果白跑了兩趟，吵了好幾架。魯本說起從前市集上的一個笑話，說到一半，忽然說不下去。",
+  "needs": [
+    "done:m5-back-of-the-slip"
+  ],
+  "cast": {
+    "innkeeper": "梅格",
+    "boy": "伊沃",
+    "shepherd": "葛妲",
+    "nisha": "妮莎",
+    "ruben": "魯本",
+    "ike": "艾克",
+    "copyist": "席恩"
+  },
+  "beats": [
+    {
+      "object": "forecast-board",
+      "at": "a01",
+      "until": "b01",
+      "objective": "有人一邊跑一邊喊，說要變天了。到路口的木板前面去看看"
+    },
+    {
+      "object": "ruben",
+      "at": "b01",
+      "until": "c01",
+      "objective": "白跑了兩趟，大家都不高興。魯本在石牆邊講笑話，去聽他說"
+    },
+    {
+      "object": "home-table",
+      "at": "c01",
+      "until": "d01",
+      "objective": "妮莎收洛克睡過的毯子，掉出一包紙。回石屋的長桌旁邊看"
+    },
+    {
+      "object": "corner-stone",
+      "at": "d01",
+      "objective": "魯本一個人坐在石牆的牆角。艾克走過去了，你們也去"
+    }
+  ],
+  "changes": [
+    {
+      "object": "ruben",
+      "talk": [
+        "那個笑話我不講了。你要聽，我講另一個，是艾克掉進羊槽的。",
+        "我託鹽販去山下問了。問一個戴綠帽子的人，後來有沒有回家。"
+      ]
+    },
+    {
+      "object": "ike",
+      "talk": [
+        "我哥說，十四年前那個傷不是驢子踢的。我還替他罵了那頭驢子好幾年。",
+        "驢子還在。我昨天拿了一根紅蘿蔔去給牠。"
+      ]
+    },
+    {
+      "object": "home-table",
+      "talk": [
+        "桌上壓著一張紙，上面有五題，四題劃掉了。剩下的那一題，你還沒有想好要用什麼口氣問。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "二月十三日，洛克回星塔去了。第二天傍晚，你們正在吃飯，外面有人跑過去，一邊跑一邊拍每一家的門：「雲來了！西邊有黑雲！」",
+      "en": "On February 13, Locke went back to the star tower. The next evening, someone runs past the house. \"Clouds! Black clouds in the west!\"",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "nisha",
+      "expr": "surprised",
+      "text": "是梅格阿姨！走，快去看！",
+      "en": "That is Meg! Come on, let us go and see!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "西邊的天真的黑了一大塊。從前遇到這種事，大家會先跑去看籤，籤上寫晴，就回家睡覺。可是這幾天，路過的人都看過籤的背面，沒有人再相信正面那一句了。",
+      "en": "The west is very dark. In the old days, people looked at the note, saw \"sunny\", and went to bed. But now they have seen the back of the notes.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "我不知道會不會來。可是我看見了，總不能不說吧？伊沃他爸爸不在，我寧可早一點走。",
+      "en": "I do not know if a storm will come. But I saw the clouds. I had to say it! My husband is away, so I want to leave early.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "崖頂八戶人家，那天晚上走了五戶。艾克也走了，趕著六隻快要生的母羊。沒走的三戶把門窗閂好，整夜豎著耳朵聽。",
+      "en": "That night, five of the eight families go down the hill. Ike goes, too, with his mother sheep. The other three families close their doors and listen all night.",
+      "next": "t00"
+    },
+    "t00": {
+      "type": "tale",
+      "title": "下山走了一整夜",
+      "text": "你們跟著梅格家走。葛妲說，她家裡有孩子，路上要有人幫忙。\n\n伊沃走到第三堆石頭就走不動了，希爾薇把他背起來。他趴在她背上，手裡還抓著家裡的門鈴，用襪子包著，怕它一路響。小龍走在最前面，每看到一塊石頭，就回頭喊一聲「石頭」。喊到後來，後面的人都跟著牠喊。\n\n艾克走在最後。他有六隻母羊月底就要生小羊，走不快，他也不催。有一隻站住不動，他就陪牠站著，跟牠說話。你回頭聽見他說：「再走一段就好。我也想睡覺。我知道。」\n\n半夜經過溪邊，水面結了一層薄冰，要一個一個牽過去。梅格來來回回走了三趟，鞋子早就溼透了。她一直抬頭看西邊。黑雲還在，把星星遮掉一半。\n\n「有來嗎？」伊沃迷迷糊糊地問。\n\n「還沒有。」梅格說，「我們先到，它就追不上了。」\n\n天快亮的時候，你們走進谷地，擠在大石頭後面。每個人都不說話，等著第一聲雷。你靠著小龍，聽見羊在嚼草，聽見有人的肚子在叫。\n\n雲從西邊慢慢移過來，移到一半，散開了，好像有人把一塊布掀起來。太陽從山頭後面跳出來，照得大家都瞇起眼睛。\n\n是個大晴天。\n\n伊沃好高興。「沒有下雨耶！」他說，「媽媽，我們贏了！」\n\n梅格抱著他，也笑了一下。她轉過頭，看見後面那些人的臉，笑容就停在一半。沒有人罵她。大家只是坐在地上脫鞋子，把水倒出來，一隻，又一隻。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "回去的路是上坡，太陽晒在背上，熱得要命。晴天本來是好事，那天早上，卻沒有一個人說天氣真好。",
+      "en": "The way home is uphill, and the sun is hot on your backs. A sunny day is a good thing. But that morning, no one says it is a nice day.",
+      "listen": "sunny",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "下山的人又一步一步走回來，鞋子裡全是泥。艾克的母羊走不動，他用背的。魯本站在牆頭上看他，忍了一會兒，沒有忍住。",
+      "en": "The families walk back up with mud in their shoes. One of Ike's sheep is too tired, so he carries it. Ruben watches from the wall. He tries not to say anything.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "ruben",
+      "expr": "smile",
+      "text": "散步好玩嗎？星星漂不漂亮？",
+      "en": "Did you have a nice walk? Were the stars pretty?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "ike",
+      "expr": "determined",
+      "text": "你家的牆比較高，你當然笑得出來！我的羊要是摔了，你賠我嗎？",
+      "en": "Your wall is high, so you can laugh! What if my sheep fell? Would you pay me?",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "兩兄弟隔著牆吵，從羊吵到牆，從牆吵到誰小時候吃掉誰的餅，一直吵到太陽下山。葛妲拿牧杖敲了一下地：「夠了。腳痠可以抱怨，抱怨一天，就一天。」",
+      "en": "The brothers fight over the wall until the sun goes down. Greta hits the ground with her stick. \"Enough! You may complain for one day. Only one day.\"",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "二月十六日，換成葛妲自己說要變天。她鼻子很準，三十天只錯過一次。可是這次肯走的，只有葛妲自己、梅格和艾克三戶。天亮了，又是大晴天。",
+      "en": "On February 16, Greta says a storm is coming. She is almost always right. But this time only three families go. In the morning, it is sunny again.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "……是我說錯了。雲走到一半，轉去別的地方了。",
+      "en": "I was wrong. The clouds turned and went another way.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "十七日早上，路口圍了一圈人，臉色都不好看。有人的腳跟磨破了，有人的雞少了一隻。他們不敢說葛妲，就轉過頭去說梅格。",
+      "en": "On the morning of the 17th, tired people stand at the crossroads. One man lost a chicken. They do not dare to blame Greta, so they blame Meg.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "「都是妳起的頭。」「下次看清楚再叫嘛。」「一下說有，一下又沒有，到底有沒有？」梅格抓著圍裙，臉一陣紅一陣白，一句話也沒有回。",
+      "en": "\"You started this!\" \"Look again before you shout next time!\" \"Is there a storm or not?\" Meg holds her apron and does not say a word.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "choice",
+      "prompt": "梅格看了你一眼，好像希望有人說點什麼。你說……",
+      "options": [
+        {
+          "text": "「她看見了才說的，她又沒有騙人。」",
+          "next": "a16a"
+        },
+        {
+          "text": "「下次等看準了，再告訴大家吧。」",
+          "next": "a16b"
+        }
+      ]
+    },
+    "a16a": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "sad",
+      "text": "謝謝你。可是他們的腳真的很痛，我也看見了。我真的不知道下次還要不要說。",
+      "en": "Thank you. But their feet really hurt. I can see that, too. I do not know if I should speak next time.",
+      "next": "a17"
+    },
+    "a16b": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "sad",
+      "text": "我也想看準。可是等我看準，雲就在頭頂上了，那時候還來得及嗎？",
+      "en": "I want to be sure, too. But when I am sure, the clouds will be over our heads. Is there still time then?",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "人散了以後，伊沃拉拉你的袖子，要你蹲下來。他看看四周，把嘴巴貼到你的耳朵旁邊。",
+      "en": "The people go home. Ivo pulls your sleeve, and you bend down. He looks around, then puts his mouth close to your ear.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "媽媽昨天晚上又看見雲了。她站在門口看了好久，後來跟我說，沒有事，去睡覺。",
+      "en": "Mom saw clouds again last night. She looked at them for a long time. Then she said to me, \"It is nothing. Go to sleep.\"",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "你心裡跳了一下。這句話你好像在哪裡聽過。明明看見了，卻說沒有事。你站在木板前面，看著那一排「明日晴，風如常」，看了好一會兒。",
+      "en": "Your heart jumps. She saw it, and she said it was nothing. You have heard this before. You look at the notes on the board for a long time.",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "才兩次耶。梅格阿姨才被罵了一個早上，就不敢說了。",
+      "en": "It was only two times. They were angry with Meg for one morning, and now she is afraid to speak.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "下午，魯本在修石牆。他看大家都悶悶的，就把帽子往後一推，說要講個笑話。這個笑話他講了十幾年，還會學樣子，全高原的人都聽過。",
+      "en": "In the afternoon, Ruben is fixing his wall. Everyone looks unhappy, so he wants to tell a joke. He has told it for years. The whole highland knows it.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "ruben",
+      "expr": "excited",
+      "text": "白跑一趟算什麼？四百一十五年春天，山下市集，有個星塔的人爬到桌子上，兩隻手這樣揮，扯著喉嚨喊了幾句話！",
+      "en": "You ran for nothing? That is no big thing! In the spring of 415, someone from the star tower got up on a table at the market. She waved her arms and shouted!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "他爬上牆頭，學那個人揮手，圍巾掉了一半也不管。妮莎已經笑出來了，她從三歲聽到現在，每次都笑。「然後呢，然後呢？」她催他。",
+      "en": "Ruben climbs up on his wall and waves his arms, just like that. Nisha is laughing already. She loves this joke. \"And then? And then?\" she asks.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "ruben",
+      "expr": "excited",
+      "text": "然後大家嚇得東西都不要了，雞飛了，蘿蔔滾了一地，全部搶著過橋！隔天塔上貼出一張紙：對不起，我看錯了！",
+      "en": "Then everyone ran! Chickens flew, carrots rolled, and they all pushed onto the bridge! The next day, the tower put up a note. \"Sorry, I was wrong!\"",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "大家都笑了，連葛妲的嘴角也動了一下。你也跟著笑，笑到一半，想起今天早上抓著圍裙的梅格。站在桌上的那個人，下來以後，有人跟她說話嗎？",
+      "en": "Everyone laughs. You laugh, too. Then you think of Meg and her apron this morning. When that person got down from the table, did anyone talk to her?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那麼多人搶著過橋，有人受傷嗎？",
+      "en": "So many people ran onto one bridge. Was anyone hurt?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "魯本的手還舉在半空中。他張著嘴，好像忘了笑話的下一句是什麼。其實這個笑話沒有下一句，每次講到這裡，大家就笑完了。",
+      "en": "Ruben's hands are still in the air. His mouth is open. The joke has no next line. People always laugh here, and then it is over.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "三十幾個。有個叫奧斯卡的，手斷了，沒有接好。我那天沒去，是鹽販回來說的。",
+      "en": "More than thirty. A man named Oscar broke his arm, and it never got well. I was not there. The salt man told me.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "nisha",
+      "expr": "surprised",
+      "text": "……這個笑話裡面，從來沒有人受傷啊。",
+      "en": "But no one is ever hurt in the joke.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "魯本從牆上慢慢爬下來，坐在一塊還沒砌上去的石頭上。他低頭看著自己的手掌，好像上面沾了什麼東西。",
+      "en": "Ruben climbs down slowly. He sits on a stone and looks at his hands.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "魯本說起橋上那天",
+      "text": "「我在橋上。」魯本說。\n\n艾克正在另一邊綁羊圈，繩子綁到一半，手停住了。\n\n「那天我去賣羊毛，賣得很好，買了一塊糖餅，才咬了一口。桌子上有個女人在喊，頭髮被風吹得很亂。她喊了什麼，我想不起來。我只記得她的聲音一直抖，還有她說到一半，前面的人就開始跑了。\n\n「我旁邊有個媽媽，一手抱一個孩子，她喊人幫忙，我聽見了。我應該停下來的。可是有人跑，我就跟著跑。我也不知道要跑去哪裡。橋很窄，兩輛車都過不去的那種。前面的人不動，後面的人一直推。我胸口被擠得喘不過氣，我就想，再不出去，我會死在這裡。」\n\n他把兩隻手抬起來，往前推了一下，推得很輕。\n\n「我前面有個人，戴一頂綠帽子，插著一根公雞毛。我推了他。\n\n「他轉過頭來看我。我沒有看清楚他的臉，我只看見那頂帽子掉下去，掉進河裡，漂得好快。然後我就過了橋了。\n\n「我一直跑到山腳下才停。手上還抓著那塊糖餅，都捏碎了。我把它吃完，一邊吃一邊發抖。\n\n「第二天，塔上貼出那張紙，說是看錯了。大家圍在那裡念，念完就笑了。我也笑。笑得好大聲。有人說，那個女人揮手的樣子好像在趕蒼蠅，我就學了一下，大家笑得更厲害。\n\n「後來每次有人說起那天，我就先講這個笑話。講得越像，就越沒有人問我，你那天在哪裡。」\n\n「我學了十四年，」他說，「學到後來，我自己都快要相信，那天真的很好笑。」\n\n牆邊沒有人出聲。小灰走過來，聞了聞魯本的膝蓋，又走開了。\n\n「十四年。」艾克說，「你從來沒有講過。」\n\n「你那天問我，手怎麼破皮的，」魯本沒有抬頭，「我跟你說，是驢子踢的。」\n\n「那個戴帽子的人呢？」妮莎問，「他後來有沒有怎麼樣？」\n\n「我不知道。」魯本說，「我不敢問。」\n\n他站起來，把那塊石頭搬上牆頭，擺了三次都擺不平。最後他把石頭放回地上，自己一個人往牆角走去了。",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那個站在桌子上的人，就是伊蓮大人吧？她到底喊了什麼，讓大家連東西都不拿就跑？",
+      "en": "The person on the table was Lady Elaine, right? What did she shout? Why did everyone run and leave their things?",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "問過好多人了。每個人都記得跑，沒有一個人記得她說什麼。奇怪吧，我一想，頭就像蒙了一層布。",
+      "en": "I have asked many people. They all remember running. No one remembers her words. It is strange. I try to think, and my head goes white.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "希爾薇一直在繞頭髮上的紅緞帶。過了一會兒，她說風大了，先回屋裡去吧。那天的風其實跟平常一樣大。",
+      "en": "Sylvie turns the red ribbon in her hair. After a while, she says the wind is getting strong and you should go in. The wind is the same as always.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "石屋裡，妮莎把洛克睡過的毯子抱去晒，毯子一抖，掉出一個扁扁的紙包，用麻繩綁著。上面寫著：「請交給席恩師兄。」",
+      "en": "Back in the stone house, Nisha shakes the blanket Locke used. A flat paper packet falls out. It says, \"For Sean, please.\"",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "席恩趕來了。他先洗手，才解開繩子。裡面是幾張皺巴巴的羊皮紙，有的燒焦了一個角。最上面是洛克寫的字條，字又小又整齊。",
+      "en": "Sean comes at once. He washes his hands before he opens it. There are some old papers inside. One has a burned corner. Locke's note is on top.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "洛克留下的紙包",
+      "text": "【洛克的字條】\n席恩師兄：這幾張，師父叫我拿去生爐火。我看見上面有字，就沒有燒。帶在路上怕又弄溼，先放在您這裡。我照年份排好了。\n\n四百一十五年春天，還有一張，不在裡面。師父把它收在枕頭底下，我換枕頭套的時候看見的。我沒有打開。　洛克\n\n【四百一十五年，春】\n（四個角都有釘孔，是貼在市集牆上的。）\n「昨日所言有誤。春天風大，是我看錯了。請大家安心。　星塔　伊蓮」\n\n【四百一十七年，秋。草稿】\n會有大水。（劃掉）\n快要有大水了，請慢慢走。（劃掉）\n聽說會有大水。（劃掉）\n（中間還有好幾行，每一行都劃掉了。一共改了十一次，最後留下這一句。）\n「可能有大水。」\n旁邊小字：這樣寫，大家就不會用跑的了。\n底下另一種墨色：水沒有來。有人把籤拿來燒，有人丟石頭，北邊的窗破了一塊。幸好沒有人受傷。\n\n【四百一十九年，夏】\n「可能有大水。」\n（這一次，一個字也沒有改。）\n旁邊小字：他們走了一整天，來塔底下找我。水真的來了，全村的羊都沒有了。他們問我：「可能是什麼意思？可能會來，還是可能不會來？妳為什麼不說清楚？」我答不出來。\n\n【四百二十年，春】\n「晴。」\n（只有一個字。底下黏著一小塊包糕餅的紙，還有一點油。）\n旁邊小字：有一家人要辦婚禮。我看見雲了。後來飄了一點雨，新娘撐著傘，在笑。她託人送來這個。",
+      "glossary": [
+        {
+          "word": "草稿",
+          "meaning": "還沒寫好、還要再改的稿子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-bridge-hat-p01-1",
+          "level": "retrieve",
+          "prompt": "四百一十七年那張籤，伊蓮為什麼把字改成「可能」？",
+          "choices": [
+            "塔裡的老師傅教她要這樣寫",
+            "她那天沒有看清楚天上的雲",
+            "她想讓大家知道，又不會慌得亂跑",
+            "寫「可能」筆畫少，籤才放得下"
+          ],
+          "answer": 2,
+          "explanation": "旁邊的小字寫著：「這樣寫，大家就不會用跑的了。」兩年前市集的人搶著過橋，擠傷了很多人，所以她一個字一個字改，想找一句不會嚇到人的話。"
+        },
+        {
+          "id": "m5-bridge-hat-p01-2",
+          "level": "infer",
+          "prompt": "「幸好沒有人受傷。」窗戶被石頭打破，她卻寫這一句，表示她想到了什麼？",
+          "choices": [
+            "想到橋上受傷的那三十多個人",
+            "想到塔裡的窗戶很快就能修好",
+            "想到丟石頭的人，力氣不夠大",
+            "想到大水沒有來，羊都還在"
+          ],
+          "answer": 0,
+          "explanation": "兩年前她在市集說了話，有三十多人受傷。這次大家只是生氣，燒了籤、丟了石頭，跟橋上那天比起來，她覺得已經好多了。"
+        },
+        {
+          "id": "m5-bridge-hat-p01-3",
+          "level": "infer",
+          "prompt": "四百一十九年那張籤，有什麼地方跟前一張完全不同？",
+          "choices": [
+            "籤上的字不一樣，結果也不一樣",
+            "籤上的字一樣，可是大水真的來了",
+            "籤上的字一樣，大家也一樣沒受害",
+            "籤上的字不一樣，大家都來謝她"
+          ],
+          "answer": 1,
+          "explanation": "兩張都寫「可能有大水」。前一張水沒有來，大家生氣；這一張水來了，卻沒有人理那個「可能」，全村的羊都沒了。"
+        },
+        {
+          "id": "m5-bridge-hat-p01-4",
+          "level": "interpret",
+          "prompt": "她為什麼把包糕餅的紙黏在「晴」的底下，留了這麼多年？",
+          "choices": [
+            "她很喜歡吃糕餅，想記住是哪一家店",
+            "那張紙沾了油，不能再拿來寫籤",
+            "她要提醒自己，下次不可以再寫錯",
+            "那是她寫籤以後，少數收到的謝謝"
+          ],
+          "answer": 3,
+          "explanation": "燒籤、丟石頭、走一天路來罵，前面每一張旁邊寫的都是這些。只有這一次，她明知道會飄雨還寫「晴」，卻有人笑著送東西來。"
+        },
+        {
+          "id": "m5-bridge-hat-p01-5",
+          "level": "evaluate",
+          "prompt": "有人說：「伊蓮早就知道說謊比較輕鬆，所以一開始就寫晴。」看完這幾張紙，這句話哪裡不對？",
+          "choices": [
+            "她從來沒有寫過「晴」這個字",
+            "她先試過好幾種說法，最後才寫晴",
+            "她寫的晴，後來每一天都是真的",
+            "她寫晴，是照塔裡老師傅的規矩"
+          ],
+          "answer": 1,
+          "explanation": "她當面說過，貼紙收回過，寫過兩次「可能」，光是一句話就改了十一次。寫「晴」是最後一張，前面試的每一種都出了事。"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你把紙排成一排，念了一遍，又念一遍。去年夏天，你在雲上牧場聽老牧人巴肯說過，星塔有一陣子愛寫「可能」，還有一場下了雨的婚禮。原來寫籤的是同一個人。",
+      "en": "You read the papers again and again. Last summer, an old shepherd told you about the word \"maybe\" and a wedding in the rain. It was the same person.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你的手指停在「晴」那個字上。最後一筆往上勾，跟路口木板上的一模一樣。那塊沾了油的紙，摸起來還有一點滑。",
+      "en": "Your finger stops on the word \"sunny\". It looks just like the notes on the board. The cake paper is still a little oily.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "伊蓮寫了四張籤",
+      "text": "糕餅的味道忽然變得很新鮮，是蜂蜜和杏仁。\n\n你又是伊蓮了。不過你比上次老了好多，手指上除了墨，還有凍瘡。你坐在塔頂的房間，北邊那扇窗補過一塊玻璃，顏色比較綠，風從縫裡鑽進來，吹得蠟燭站不直。\n\n桌上放著一封信，是請帖。山下有一家人要嫁女兒，日子就在明天。信上問：「請問明天會不會下雨？我們想把桌子擺在院子裡。」\n\n你早就看過天了。西邊有雲，薄薄的一層，走得很慢。明天下午會飄一點雨，不大，大概一頓飯的時間。\n\n你拿起筆，又放下。\n\n你想起四百一十五年春天。你站在桌子上，把看見的事說出來，一個字也沒有騙人。橋上的聲音，你到今天晚上睡覺還會聽見。隔天你把那張紙貼上牆，寫「是我看錯了」。你沒有看錯。可是大家念完就笑了，不跑了，回家吃飯了。你站在人群後面，有人的手綁著木板，也跟著笑。\n\n（她在桌子上喊的那幾句，這裡先空著。那天晚上，我們誰都還不知道。）\n\n你又想起四百一十七年。十一次，你把一句話改了十一次，最後寫「可能」。石頭飛進來的時候，你正好彎下腰去撿筆。碎玻璃掉了滿桌，學徒們嚇得躲在樓梯底下。隔天，有兩個學徒的爸爸來把他們接回家，臨走還跟你鞠了一個躬，說對不起。\n\n你再想起前年夏天。塔底下站著二十幾個人，走了一整天的路，沒有一個人坐下。帶頭的是個老爺爺，手裡還拿著一根趕羊的棍子，可是他已經沒有羊了。他沒有罵得很大聲。他只問，妳為什麼不說清楚。\n\n說清楚，有人受傷。說一半，沒有人聽。\n\n窗外有個孩子在巷子裡練吹喇叭，明天要在婚禮上吹的，吹來吹去只有三個音。他媽媽叫他去睡，他說：「我睡不著嘛，明天要吃喜酒耶！」\n\n你聽著聽著，差一點笑出來。你好久沒有聽見有人因為明天要到了，高興得睡不著。你把籤拉過來，沾了墨。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "prompt": "你是伊蓮。明天下午會飄一點雨。這張籤，你要寫什麼？",
+      "options": [
+        {
+          "text": "「下午有小雨，記得帶傘。」",
+          "next": "c06a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "hat-wrote-rain"
+            }
+          ]
+        },
+        {
+          "text": "「晴。」",
+          "next": "c06b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "hat-wrote-sunny"
+            }
+          ]
+        }
+      ]
+    },
+    "c06a": {
+      "type": "narration",
+      "text": "你寫完了，字很清楚。你看著它，看著看著，想起上次說清楚的那一天。喇叭聲又響了，還是那三個音。你拿起小刀，把它刮掉，寫了一個字：晴。",
+      "en": "You write it clearly. Then you remember the last time you were clear. The boy plays his three notes again. You take a knife and scrape it away. You write: Sunny.",
+      "next": "c07"
+    },
+    "c06b": {
+      "type": "narration",
+      "text": "只有一個字，一下子就寫完了。你等著自己後悔，等了好一會兒，只聽見外面的孩子又吹了一次那三個音，然後真的去睡了。",
+      "en": "It is only one word, and it is quick to write. You wait to feel sorry. The boy plays his three notes one more time. Then he really goes to bed.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "過了兩天，有人送來一包糕餅。送的人說，下了一點雨，新娘撐著傘一直笑，大家都說是好兆頭。你一個人坐在窗邊，把糕餅吃完，一塊也沒有剩。",
+      "en": "Two days later, someone brings you cakes. It rained a little, he says, and the bride laughed under her umbrella. You sit by the window and eat every one.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "杏仁的味道不見了。你回到石屋的長桌旁邊，嘴巴裡還有一點甜，心裡卻不太舒服。沒有人說話，連小龍也趴著不動。",
+      "en": "The smell of cake is gone. You are back at the long table. Your mouth still tastes sweet, but your heart does not feel good. No one speaks.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "nisha",
+      "text": "她後來就天天寫晴了嗎？",
+      "en": "And after that, she wrote \"sunny\" every day?",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "copyist",
+      "expr": "sad",
+      "text": "天天寫。我那時候二十一歲，還在塔裡抄簿子。我拿著第三十張「晴」去問她。她說：「今天有沒有人哭？」我說沒有。她說：「那就好。」",
+      "en": "Every day. I was twenty-one and still worked there. I asked her about it. She said, \"Did anyone cry today?\" I said no. She said, \"Good.\"",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "隔天我就收拾東西，搬到這裡來了。我以為我是生氣。現在想想，我是說不過她。",
+      "en": "The next day, I packed my things and moved here. I thought I was angry. Now I think I just had no answer for her.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "席恩把那幾張紙收成一疊，請你再排一次。她一共試過哪些辦法，先後是什麼？",
+      "items": [
+        "塔上點起警火，全高原白跑一夜",
+        "站在市集的桌子上，當面說出來",
+        "貼一張紙，說昨天是自己看錯了",
+        "改了十一次，寫「可能有大水」",
+        "又寫「可能」，水真的來了",
+        "看見雲，還是寫了一個「晴」"
+      ],
+      "hint": "看年份：407、415、417、419、420",
+      "explanation": "點火是四百零七年，托維箱子裡那十一封信罵的就是這一次。市集在四百一十五年春天，隔天貼紙。四百一十七年和四百一十九年各寫一次「可能」，四百二十年才寫「晴」。",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "排完以後，妮莎從口袋裡摸出一塊乾掉的餅，放在桌上，推過去一點，再推過去一點，好像對面坐著一個人。然後她不好意思，又把餅拿回來吃掉了。",
+      "en": "Nisha takes a dry cake from her pocket. She pushes it across the table, as if someone sits there. Then she feels silly and eats it herself.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "你從背袋裡拿出一張紙。這幾天，你把要問伊蓮的問題一題一題寫下來，寫了滿滿一頁，打算見到她的時候，把她問倒。現在你把它攤在桌上，從第一題開始念。",
+      "en": "You take a paper from your bag. It is full of questions for Elaine. You wanted to win against her with them. Now you put it on the table and read from the top.",
+      "next": "v01"
+    },
+    "v01": {
+      "type": "testify",
+      "speaker": "dragon",
+      "prompt": "小龍說：「這幾題，剛才那包紙好像已經回答了。」有三題可以劃掉。找出來，把答案指給牠看。",
+      "claims": [
+        {
+          "text": "第一題：「您為什麼從來不把壞消息說出來？」",
+          "evidence": "note",
+          "reply": "她說過！站在桌子上說的。隔天還得說是自己看錯了。"
+        },
+        {
+          "text": "第二題：「怕大家嚇到，寫『可能』不就好了嗎？」",
+          "evidence": "clear",
+          "reply": "她寫過兩次。一次挨石頭，一次挨罵。"
+        },
+        {
+          "text": "第三題：「您天天寫晴，是不是根本沒有看天？」",
+          "evidence": "cloud",
+          "reply": "她看了。她還知道會下多久。"
+        },
+        {
+          "text": "第四題：「您在市集上，到底喊了什麼？」"
+        },
+        {
+          "text": "第五題：「那年一月七日，您看見雷了嗎？」"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "note",
+          "title": "四百一十五年的紙",
+          "quote": "昨日所言有誤。春天風大，是我看錯了。請大家安心。"
+        },
+        {
+          "id": "clear",
+          "title": "四百一十九年的籤",
+          "quote": "可能是什麼意思？可能會來，還是可能不會來？妳為什麼不說清楚？"
+        },
+        {
+          "id": "cloud",
+          "title": "四百二十年的籤",
+          "quote": "有一家人要辦婚禮。我看見雲了。"
+        },
+        {
+          "id": "pillow",
+          "title": "洛克的字條",
+          "quote": "我換枕頭套的時候看見的。我沒有打開。"
+        }
+      ],
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "你把三題劃掉。第四題，你看了很久。那張紙在她的枕頭底下，洛克看見了，也沒有打開。你想了想，把第四題也劃掉了。",
+      "en": "You cross out three questions. Then you look at number four. That paper is under her pillow. Even Locke did not open it. You cross out number four, too.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "只剩一題了。那一夜雷鳥從她窗邊飛過，她看見了。答案你不是已經知道了嗎？",
+      "en": "One question is left. The Thunderbird flew past her window, and she saw it. Do you not know the answer already?",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "你說，知道，可是想聽她自己說。昨天寫這一頁的時候，你每一題的最後都加了驚嘆號。你把剩下那個驚嘆號塗掉，改成問號。",
+      "en": "You know it, you say. But you want to hear it from her. There is an angry mark after each question. You change the last one to a question mark.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "換成是我，我也會寫晴。……這樣講是不是很糟糕？",
+      "en": "If I were her, I would write \"sunny\", too. Is that a bad thing to say?",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "沒有人說糟糕，也沒有人說不糟糕。石屋外面，艾克的聲音遠遠傳過來，他在喊他哥哥吃飯，喊了三次都沒有人應。",
+      "en": "No one says yes, and no one says no. Outside, Ike is calling his brother to dinner. He calls three times. No one answers.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "兩兄弟的石牆有個牆角，刻著分家的日期。魯本坐在那裡，膝蓋上放著帽子，兩隻手一直搓，搓得紅紅的。天快黑了，艾克提著一盞燈走過去。",
+      "en": "Ruben sits at the corner of the brothers' wall. His hat is on his knees. He rubs his hands together until they are red. It is almost dark. Ike comes with a lamp.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "艾克沒有坐下，也沒有說話。他把燈放在牆頭上，燈光剛好照到兩個人的手。魯本看著燈，開口的時候，說的是他們小時候在家裡說的話。",
+      "en": "Ike does not sit, and he does not speak. He puts the lamp on the wall. The light falls on both their hands. Ruben speaks the way they spoke at home as boys.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "ruben",
+      "expr": "sad",
+      "text": "艾克，是我毋著。我推了人，還騙你說是驢子踢的。",
+      "en": "Ike, I was wrong. I pushed a man. And I told you a donkey kicked me.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "ike",
+      "expr": "surprised",
+      "text": "我替你罵了那頭驢子六年！我每次經過都罵！",
+      "en": "I was angry at that donkey for six years! Every time I walked past it!",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "魯本愣了一下，肩膀抖起來，也不知道是在笑還是在哭。艾克這才坐下，兩個人擠在一塊石頭上，那塊石頭其實只坐得下一個半人。",
+      "en": "Ruben's shoulders shake. Is he laughing or crying? You cannot tell. Now Ike sits down, too. The stone is really too small for two.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "ike",
+      "text": "你怎麼不早講？",
+      "en": "Why did you not tell me before?",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "那年不是大家都在笑嗎？我要是說有人受傷，就只有我一個人笑不出來了。",
+      "en": "Everyone was laughing that year. If I said a man was hurt, I would be the only one who could not laugh.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "你站在幾步以外，聽見這句話，想到伊蓮站在人群後面，看著大家笑。那天在場的人裡面，至少有兩個人是笑不出來的。他們誰也不知道有對方。",
+      "en": "You hear this and think of Elaine behind the crowd. At least two people could not really laugh that day. They never knew about each other.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "ike",
+      "expr": "determined",
+      "text": "那頂帽子長什麼樣子？綠的，公雞毛？明天我們去問鹽販，他每個鎮都去。要是人還在，你就自己去跟他說。",
+      "en": "What did the hat look like? Green, with a feather? The salt man goes to every town. We will ask him tomorrow. If the man is alive, you go and tell him.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "……要是他不想聽呢？",
+      "en": "What if he does not want to hear it?",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "ike",
+      "expr": "smile",
+      "text": "那我們就白跑一趟。抱怨一天，回家。",
+      "en": "Then we went for nothing. We complain for one day, and we go home.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "第二天早上，路口的木板前面又有人。梅格提著水桶走過去，頭低低的。魯本從牆邊跑過來，攔住她，在大家面前把帽子摘了下來。",
+      "en": "The next morning, people stand at the crossroads again. Meg walks by with her head down. Ruben runs over and stops her. He takes off his hat in front of everyone.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "ruben",
+      "expr": "determined",
+      "text": "梅格，妳下次看見雲，還是要喊。喊錯了，我陪妳走，腳痠我自己揉。",
+      "en": "Meg, when you see clouds, shout again. If you are wrong, I will walk with you. I can take care of my own feet.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "梅格沒有馬上回答。她把水桶放下來，抬起頭，看了一眼西邊的天，看了一眼大家。過了一會兒，有人小聲說：「那……我也走。」",
+      "en": "Meg does not answer at once. She puts down her water and looks at the sky, then at the people. After a while, someone says softly, \"I will walk, too.\"",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "gentle",
+      "text": "今天沒有雲。……我是說真的，今天真的沒有。",
+      "en": "There are no clouds today. I mean it. There really are none.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "大家都笑了，這次連梅格也笑了。葛妲沒有笑，她把手舉到頭上，張開手指。你看見她的眉頭皺了一下。今天的風，好像比昨天小了一點。",
+      "en": "Everyone laughs, and Meg laughs, too. But Greta does not. She holds up one hand and feels the wind. It is a little weaker than yesterday.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "branch",
+      "if": {
+        "flag": "hat-wrote-rain"
+      },
+      "then": "z01",
+      "else": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "scraped-by-you",
+      "title": "寫了小雨，又親手刮掉",
+      "entry": "梅格看見黑雲就喊，害大家白跑，被罵了一個早上，隔天看見雲就不敢說了。魯本最愛講的市集笑話，原來他自己就在橋上，還推過一個戴綠帽子的人。我變成伊蓮的時候，明明寫了有小雨，看著看著，又自己把它刮掉。滿滿一頁問題，只剩下一題。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-tart"
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "one-word-sunny",
+      "title": "只寫了一個晴字",
+      "entry": "伊蓮點過火，站上桌子說過，貼過紙，寫過兩次「可能」，每一次都有人受傷，或有人生氣。只有寫「晴」那一次，新娘撐著傘笑，還送來糕餅。我變成她的時候，一下子就把「晴」寫好了。魯本說出橋上那頂綠帽子，我的一頁問題，劃到只剩一題。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-tart"
+        }
+      ]
+    }
+  }
+}
