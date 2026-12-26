@@ -4232,6 +4232,10 @@
 - 樣子：胖胖的羊，全身用大小、顏色都不一樣的碎羊皮縫成，針腳歪歪的；復名後皮上浮出淡淡的筆痕，脖子到胸口有一排新的小白皮
 - 脾氣：先是一直把背轉過來叫人刮，後來學會大聲說「不」
 - 外觀：`a plump patchwork sheep sewn from mismatched scraps of old parchment, crooked stitches, faint pen grooves showing across its back, a row of small whiter scraps down its chest, hopeful round eyes`
+### 紙摺的飛龍 `parchment-wyvern`
+〈羊皮紙坊〉。每天在煙囪上面繞圈子的那一隻，本來是送信的；戰鬥圖照圖鑑，說話時的頭像沿用 `parchment-wyvern` 的圖。
+- 脾氣：著急，看到有字的東西要被丟掉就會擋在路上
+- 外觀：`a large wyvern folded from old letter parchment, rows of faded handwriting along its wings, loose paper scraps falling from its feathers, anxious eyes`
 ### 趕驢的人 `carter`
 〈羊皮紙坊〉。載舊紙來、載新紙走。五十一歲，男，1.70 公尺。
 - 臉與髮：瘦臉，八字鬍，帽子壓得低低的

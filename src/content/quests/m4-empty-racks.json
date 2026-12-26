@@ -1,0 +1,662 @@
+{
+  "questId": "m4-empty-racks",
+  "title": "諾拉坐上運紙的車",
+  "curriculum": [
+    "國 Ab-II-6",
+    "國 Ad-II-1",
+    "社 Ac-II-2"
+  ],
+  "grade": 4,
+  "thread": "main",
+  "act": 8,
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "小學徒",
+  "note": "天還沒亮，院子裡停了好幾輛車。沒有刮過的紙，一捆一捆全部搬上去了。諾拉提著小箱子站在旁邊。",
+  "needs": [
+    "done:m4-read-to-him"
+  ],
+  "cast": {
+    "mill-master": "紙坊師傅",
+    "apprentice": "諾拉",
+    "paper-boy": "小學徒",
+    "girl": "大學徒",
+    "carter": "趕驢的人",
+    "sheep": "碎皮縫的羊",
+    "wyvern": "紙摺的飛龍"
+  },
+  "beats": [
+    {
+      "object": "paper-wagon",
+      "at": "a01",
+      "until": "b01",
+      "objective": "天還沒亮，院子裡停了好幾輛車。出去看看"
+    },
+    {
+      "object": "apprentice",
+      "at": "b01",
+      "until": "c01",
+      "objective": "諾拉提著小箱子站在車旁邊。快過去"
+    },
+    {
+      "object": "scrap-wyvern",
+      "at": "c01",
+      "until": "d01",
+      "objective": "碎紙飛起來，擋住車子不讓走！快去攔住牠"
+    },
+    {
+      "object": "cellar-desk",
+      "at": "d01",
+      "objective": "去地窖找老先生，請他把諾拉叫回來"
+    }
+  ],
+  "adds": [
+    {
+      "id": "paper-wagon",
+      "kind": "clue",
+      "sprite": "cart",
+      "name": "書塔來的車",
+      "at": [
+        13,
+        17
+      ],
+      "when": "before",
+      "talk": [
+        "車上蓋著乾淨的油布，四個角都綁好了。繩結打得很漂亮，一個都沒有歪。"
+      ]
+    },
+    {
+      "id": "scrap-wyvern",
+      "kind": "clue",
+      "sprite": "kite",
+      "name": "擋在路上的紙飛龍",
+      "at": [
+        14,
+        24
+      ],
+      "when": "before",
+      "talk": [
+        "牠張開紙做的翅膀，擋在路中間。翅膀上一直掉下碎碎的紙片，牠用腳去撿，愈撿愈多。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "drying-frame",
+      "talk": [
+        "架子是空的。夾子一個一個還夾在繩子上，風吹過來，喀、喀、喀，互相敲。"
+      ]
+    },
+    {
+      "object": "waiting-cabinet",
+      "talk": [
+        "櫃子不在了。牆邊有一塊顏色比較深的地板，前面是六十一條粉筆線，一條也沒有擦掉。"
+      ]
+    },
+    {
+      "object": "old-penman",
+      "talk": [
+        "（椅子靠好了。桌子擦過了。你站了一會兒，才想起來這裡已經沒有人了。）"
+      ]
+    },
+    {
+      "object": "scraped-sheep-stay",
+      "talk": [
+        "羊在路口趴了三天，下巴朝著車子走掉的方向。你念了一張帳單給牠聽，念錯了，牠也沒有說不。"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "我今天寫了一個「紙」。寫得很好。可是沒有人可以看。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "院子裡停了四輛車，馬的鼻子噴著白氣。幾個你沒有看過的人，穿著乾淨的灰衣服，把倉庫裡的紙一捆一捆搬出來，搬得很輕，一張也沒有掉。",
+      "en": "Four carts are in the yard. Men in grey carry the paper out.",
+      "listen": "carry",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "晾架空了。昨天還啪啪響的那些皮，全部不見了，只剩下繩子，一條一條，掛在灰灰的天空底下。",
+      "en": "The racks are empty. There are only ropes now.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "surprised",
+      "text": "他們說是書塔的車。他們說早安，還幫我把掃把扶好。",
+      "en": "They said good morning. They are very polite.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "念給羊聽過，師傅說要先放旁邊的那一疊，也搬上車了。羊跟在搬的人後面，一路說：「不！不！」那個人停下來，很客氣地讓牠先過，然後繼續搬。",
+      "en": "The sheep says, \"No! No!\" But they do not stop.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "師傅站在院子中間，圍裙還沒有綁好，手上拿著一張紙。你跑過去問他怎麼了，他把紙交給你，好像那張紙很重。",
+      "en": "The master gives you a letter.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "書塔的公文",
+      "text": "羊皮紙坊臺鑒：\n\n　　貴坊多年來整理舊紙，使各地孩童有紙可用，貢獻良多。\n\n　　所存舊紙未經核對，不宜外傳，請悉數移交封印書庫，由專人妥為保存。\n\n　　學徒諾拉，抄寫細心，請隨車前往，協助整理，酌予升等，食宿從優。\n\n　　往後各地舊紙，仍請照常收取，刮淨再用。\n\n　　諸事辛苦，謹致謝忱。\n\n　　　　　　　　　　　　　　　　書塔　五月八日",
+      "glossary": [
+        {
+          "word": "臺鑒",
+          "meaning": "寫信給人的時候，請對方看的客氣話"
+        },
+        {
+          "word": "不宜",
+          "meaning": "不適合"
+        },
+        {
+          "word": "悉數",
+          "meaning": "全部"
+        },
+        {
+          "word": "酌予升等",
+          "meaning": "看情形給她比較高的職位"
+        },
+        {
+          "word": "謹致謝忱",
+          "meaning": "很恭敬地說謝謝"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m4-empty-racks-p01-1",
+          "level": "retrieve",
+          "prompt": "公文請紙坊做哪兩件事？",
+          "choices": [
+            "停止收舊紙，把學徒都送回家",
+            "交出沒核對的舊紙，讓諾拉隨車去",
+            "把舊紙全部刮乾淨，送給孩子",
+            "選一個細心的人，抄兩份公文"
+          ],
+          "answer": 1,
+          "explanation": "第三段說舊紙要「悉數移交封印書庫」，第四段說「學徒諾拉……請隨車前往」。"
+        },
+        {
+          "id": "m4-empty-racks-p01-2",
+          "level": "retrieve",
+          "prompt": "公文說，這些紙為什麼不可以留在紙坊？",
+          "choices": [
+            "因為紙坊刮得不夠乾淨",
+            "因為倉庫的屋頂會漏水",
+            "因為羊會把舊紙吃掉",
+            "因為還沒有核對過內容"
+          ],
+          "answer": 3,
+          "explanation": "「所存舊紙未經核對，不宜外傳。」沒有核對過，所以不適合讓別人看到。"
+        },
+        {
+          "id": "m4-empty-racks-p01-3",
+          "level": "evaluate",
+          "prompt": "公文裡沒有一句罵人的話，還說了好幾次謝謝。為什麼讀完還是會難過？",
+          "choices": [
+            "諾拉和紙都被帶走，沒有人問過他們",
+            "因為公文裡有很多字太難，看不懂",
+            "因為紙坊以後都不可以再收舊紙了",
+            "因為公文罵諾拉抄字抄得不夠仔細"
+          ],
+          "answer": 0,
+          "explanation": "話說得很客氣，可是事情已經決定好了。沒有問諾拉想不想去，也沒有問這些紙可不可以留下來。"
+        }
+      ],
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你把公文看了兩遍。最下面的日期是五月八日，就是昨天。你用手指碰了一下，指尖黑了一點點。墨還沒有全乾。",
+      "en": "The date is yesterday. The ink is not dry.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "「不宜外傳」的「不」寫得好漂亮。橫，撇，豎，那一點離開一點點，站得好好的。你盯著那一點看，看到旁邊的字都糊掉了。",
+      "en": "You look at the word \"not\". The dot stands very well.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你想，寫公文的人，一定也是看同一種字帖學字的。一定是這樣。你把紙還給師傅，還得很快。",
+      "en": "They learned from the same book. It must be so.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "半夜來的。車子是從岔路旅店連夜叫來的。我……我去地窖問，門關著。",
+      "en": "They came at night. The cellar door was closed.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "「你可以跟他們說不要啊。」你說。師傅看著自己的手，把手翻過來，又翻過去。",
+      "en": "\"You can say no,\" you tell him. He looks at his hands.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "mill-master",
+      "expr": "sad",
+      "text": "我這輩子沒有跟書塔說過不要。",
+      "en": "I never said no to the Book Tower.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "倉庫的門開得大大的。最後一樣東西搬出來了，是那個舊櫃子。兩個人抬著它，走過六十一條粉筆線，走了十二步。",
+      "en": "Then two men bring out the old cabinet.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "四輛車是照什麼順序裝的？想想看倉庫裡面，哪些紙在外面，哪些紙在裡面。",
+      "items": [
+        "門口的兩捆帳單，第一個上車",
+        "中間那六十捆舊信和舊字帖",
+        "角落裡，被貓睡扁的那一捆",
+        "靠著牆的「待查」櫃子，最後上車"
+      ],
+      "hint": "搬的人從倉庫門口，一路搬到最裡面",
+      "explanation": "搬的人從門口往裡面搬，所以最裡面的最後才搬到。諾拉推了六十一天，把櫃子推到牆邊。它一直是最後一個，所以到今天，十七張紙一張都沒有被刮掉。",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "櫃子上車的時候，單子從上面掉下來。穿灰衣服的人撿起來，把它貼回去，還用手掌撫平。「待查」兩個字，朝著外面。",
+      "en": "The paper falls off. A man puts it back with care.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "你終於想起來要找誰。諾拉。她還不知道！她今天早上還要跟你對那兩張紙！",
+      "en": "Nora! She does not know! You must find her.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "她知道。她已經站在最後一輛車旁邊了，手上提著一個小箱子，外套的釦子一顆一顆都扣對了。",
+      "en": "She knows. She stands by the last cart with a small box.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "一個穿灰衣服的人站在她面前，彎著腰，手上拿著一張單子，用鉛筆在上面打勾。他的聲音很溫和。",
+      "en": "A man in grey talks to her. His voice is kind.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "她沒有說話",
+      "text": "「拓片，一共兩張，」穿灰衣服的人念著單子，「一張已經收到了。還有一張，要麻煩妳。」\n\n諾拉沒有動。\n\n「單子上是這樣寫的。」他有點不好意思，把單子轉過來給她看，「拓片兩張，已收一張。」\n\n諾拉低下頭看。她看字一向要看兩遍，這次她看了三遍。然後她把手伸進外套，拿出一張薄紙。那是她昨天晚上拓的第二遍，黏得很平，四個角都對齊了，旁邊的小字寫得整整齊齊。她拿了一整個晚上才做好的，還沒有跟第一遍對過。\n\n她把它放在那個人的手上。\n\n「謝謝妳。」那個人說。他真的很有禮貌。他還拿出一塊乾淨的布，把薄紙包好，才放進盒子裡。盒子裡已經有一塊布包著的東西了，摺得很小，每一條邊都壓得很平。\n\n已收一張。\n\n你站在五步遠的地方。你看見諾拉的背影停在那裡，看見她的肩膀慢慢地，慢慢地，好像想通了一題很難的題目。\n\n第一遍在誰那裡，全世界只有兩個人和一條小龍知道。\n\n她轉過身來。\n\n她先看你的臉。然後她看你的背包，背包開著，你早上跑出來的時候忘了扣，裡面那條毛巾攤開來，掛在外面，什麼都沒有包。然後她看你的手。你的手是空的。你的手指上有墨，是昨天晚上寫字給老先生看的時候沾到的。\n\n你張開嘴巴。\n\n你準備了一整個晚上的話，全部都在嘴巴裡。他會幫妳把三個字補起來。妳一定會高興的。這些話，昨天晚上每一句都好好的，現在一句都不能用了。\n\n諾拉看著你。她的眼睛沒有生氣。你後來想過很多次，要是她生氣就好了，要是她罵你，說你是大騙子，你就可以說對不起。可是她只是看著你，像看一個抄錯的字。她在看是哪裡錯的，從哪一筆開始錯的。\n\n她的嘴唇動了一下。\n\n你等著。她什麼都會說兩遍，她一定會說的，說一遍也好。\n\n她把嘴巴閉起來了。\n\n她的右手本來握著，小指頭跟別的手指是分開的，伸出來一點點。你看見了。她也看見你在看。她把那根小指頭，慢慢收回去，跟別的手指握在一起。\n\n然後她轉過身，踩上踏板，坐到車上。那一櫃「待查」就在她旁邊，她伸出一隻手抱住它，好像抱著一個比她更小的孩子。\n\n「再見，」小龍小聲說，「……再見。」\n\n諾拉聽見了。她的頭低下去一點點。可是她沒有回答。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你跑過去，手抓住車子的木板。你說：「諾拉，我——」",
+      "en": "You run to the cart. \"Nora, I ...\"",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "前面的人喊了一聲，馬開始走了。木板從你的手裡滑出去，在手心留下一根小小的刺。",
+      "en": "The cart starts to go. You cannot hold it.",
+      "listen": "cart",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "車子走到路口，天上忽然暗了一塊。那隻每天在煙囪上面繞圈子的飛龍，第一次飛得這麼低，低到你聽得見牠身上的紙在響。",
+      "en": "The big paper wyvern flies down.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "wyvern",
+      "text": "不可以丟！不可以丟！上面有字！",
+      "en": "Do not throw them away! They have words!",
+      "listen": "throw",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "牠落在路中間，張開翅膀，把整條路都擋住了。原來牠每天看著舊紙一車一車來，刮乾淨，一車一車走。今天沒有刮就走，牠以為是要拿去丟掉。",
+      "en": "It stands in the road. It thinks the paper is rubbish.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "地上的碎紙全部被牠搧起來，白茫茫的，像下雪。馬嚇壞了，前腳抬起來，最後一輛車歪了，往溪邊滑下去！",
+      "en": "The horses are afraid. The last cart goes down to the stream!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "我拉住車子！你去跟牠說話！",
+      "en": "I will hold the cart! You talk to it!",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "希爾薇從溪邊衝上來，用肩膀頂住車輪，靴子在泥巴裡一直往後滑。諾拉坐在車上，兩隻手抱緊櫃子，眼睛閉起來了。",
+      "en": "Sylvie pushes the wheel. Nora holds the cabinet.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你站到飛龍前面。你好想就讓牠擋著。只要牠擋著，諾拉就不會走了。可是車子還在往水裡滑。",
+      "en": "You want the cart to stay. But it will fall into the water.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "battle",
+      "foe": "parchment-wyvern",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "「乘風送信不遺一字。」你念完，碎紙一張一張落下來。飛龍的翅膀上浮出一行一行的字，牠低頭看自己，才想起來，牠本來是送信的，牠從來不丟掉信。",
+      "en": "You read it. The wyvern remembers. It carries letters.",
+      "listen": "letters",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "馬安靜了。希爾薇把車輪推回路上，滿身都是泥。飛龍還站在那裡，紙做的頭轉來轉去，看看車子，又看看諾拉。",
+      "en": "The horses are quiet now. The wyvern looks at Nora.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "wyvern",
+      "expr": "sad",
+      "text": "這些信，要丟掉嗎？",
+      "en": "Will they throw these away?",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "沒有人回答牠。穿灰衣服的人看看手上的單子，單子上沒有寫這個要怎麼回答。",
+      "en": "Nobody answers. The men look at their list.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "諾拉睜開眼睛。她從車上站起來，伸手摸了摸飛龍的鼻子。整個早上，她第一次開口說話。",
+      "en": "Nora stands up. She talks for the first time.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "沒有要丟。我會看著。",
+      "en": "No. I will watch over them.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "她只說了一遍。她沒有看你。",
+      "en": "She says it only once. She does not look at you.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "飛龍點點頭，把翅膀收起來，讓出一條路。車子一輛一輛走過去，輪子的聲音愈來愈小。飛龍想了一下，拍拍翅膀，跟在最後一輛的後面飛走了。",
+      "en": "The carts go away. The wyvern flies after them.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "你站在路中間，一直看到什麼都看不見。小學徒在你旁邊吸鼻子。羊趴在地上，把下巴放在車輪的印子裡。",
+      "en": "You stand in the road. You cannot see them now.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "她連粥都還沒有喝。",
+      "en": "She did not eat her breakfast.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "桌上的十個碗",
+      "text": "早上的粥還是煮好了。海瑟把碗一個一個擺出來，擺到第十個，手停在半空中，不知道要不要放下去。最後她還是放了。\n\n那個碗就放在諾拉平常坐的地方。粥冒著煙，煙慢慢變少，後來就沒有了。粥的上面結了一層薄薄的皮。\n\n平常這時候最吵。小學徒會搶大學徒的醬瓜，大學徒會拿湯匙敲他的手，諾拉會坐在旁邊數碗，數一遍，再數一遍，然後小聲說：「十個。……十個。」今天沒有人數。你聽見每個人吞下去的聲音。\n\n師傅坐在最前面。他把湯匙拿起來，又放下。他說：「書塔的地方很好，有爐子，有新的被子。」沒有人說話。他又說：「升等是好事。」\n\n大學徒把碗推開，站起來走出去了。她的醬瓜還在碟子裡，小學徒看了看，沒有拿。\n\n「師傅，」小學徒說，「拓片是什麼？」\n\n師傅說，就是用炭把刮掉的字變出來。\n\n「諾拉會那個喔？」小學徒的眼睛亮了一下，又暗下去。「她都沒有跟我說。」他用湯匙在粥裡畫圈圈，畫了好久，忽然抬起頭。「師傅知道嗎？」\n\n師傅搖搖頭。\n\n「大學徒知道嗎？海瑟知道嗎？」\n\n海瑟也搖搖頭。\n\n「那，」小學徒說，「書塔的人怎麼會知道？」\n\n你的湯匙碰到碗，叮的一聲。大家都沒有看你，他們都在看那碗冷掉的粥。只有小龍看著你，牠的爪子在桌子底下，放在你的腳背上。",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "小學徒還在等人回答。你要怎麼做？",
+      "options": [
+        {
+          "text": "說：「是我說出去的。」",
+          "next": "c19"
+        },
+        {
+          "text": "低頭看著自己的碗",
+          "next": "c21"
+        }
+      ]
+    },
+    "c19": {
+      "type": "narration",
+      "text": "你說得好小聲，可是大家都聽見了。小學徒看著你，湯匙停在嘴巴旁邊。他沒有罵你，他只是把椅子往旁邊挪了一點點。",
+      "en": "You say it. The boy moves his chair away from you.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "sad",
+      "text": "那你去把她叫回來啊。",
+      "en": "Then go and bring her back.",
+      "next": "c22"
+    },
+    "c21": {
+      "type": "narration",
+      "text": "沒有人回答他。小學徒等了一會兒，自己說：「大概是風說的吧。」他低頭喝粥。你的粥一口也吞不下去。",
+      "en": "\"Maybe the wind told them,\" he says. You cannot eat.",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "你站起來，椅子往後倒了，你也沒有去扶。還有一個人，他一定有辦法。",
+      "en": "You stand up. One person can help. You know who.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "你往地窖跑。老先生一定還不知道！他說話，師傅都聽，大家都聽，只要他跟書塔說一聲，諾拉今天晚上就可以回來了。",
+      "en": "You run to the cellar. The old man can help!",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "樓梯有一階比較矮。你跳過去了。小龍跟在你後面，這一次，牠一路走到底，因為底下沒有那個味道了。",
+      "en": "The dragon comes down with you. The smell is not here now.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "地窖空了。",
+      "en": "The cellar is empty.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "沒有紙，沒有墨水瓶，沒有那一疊「不」。床底下也沒有箱子，只有一塊長方形的地板，比旁邊的乾淨。被子摺得很平，好像從來沒有人在這裡睡過。",
+      "en": "No paper, no ink, no old case. The bed is made.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "牆上那張〈寫字的人要知道的六件事〉也不見了，只剩下四個小小的釘孔。",
+      "en": "The paper on the wall is gone, too.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "branch",
+      "if": {
+        "flag": "kept-bad-sheet"
+      },
+      "then": "d07",
+      "else": "d08"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "旁邊還有另外四個釘孔。那是你寫壞的那一張「不」，他說，釘在牆上吧。他也帶走了。你想不通，他帶走那個做什麼。",
+      "en": "He took your bad paper, too. You do not know why.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "半夜我起來上廁所，看見先生背著箱子，往北邊走。他沒有點燈。我跟他說晚安，他站了一下，也跟我說晚安。",
+      "en": "I saw him last night. He went north with his case.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "桌子擦得乾乾淨淨，那一滴沾到桌面的墨也擦掉了。只有一樣東西，端端正正放在你平常坐的那一邊。是一枝新的筆。",
+      "en": "There is one thing on the desk. It is a new pen.",
+      "listen": "pen",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "你拿起來。筆桿上刻了三個淺淺的凹槽，你的大拇指，食指，中指，剛好一根一根放進去。這世界上沒有別人的手，會跟它這麼合。",
+      "en": "It fits your fingers. He made it for you.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "你等這枝筆，等了好久。現在你把它拿在手上，覺得它好冰。",
+      "en": "You wanted this pen for a long time. Now it feels cold.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "「先生，這是哪裡來的？」「是諾拉想到的，她很厲害。」你站在空空的地窖裡，聽見自己昨天晚上的聲音。你說得那麼大聲。",
+      "en": "You remember your own words from last night.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "拓片是昨天晚上給他的。公文是昨天晚上寫的。「已收一張。」你把這幾件事放在一起，像拼那張裂開的薄紙，裂口一個對一個，全部對得起來。",
+      "en": "You think about last night. Now you understand.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "他不是不知道。他知道的時候，正站在那盞燈後面，跟你說謝謝。",
+      "en": "He knew it. He knew it when he said, \"Thank you.\"",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "你在那張椅子上坐了好久。腳踩得到地板了，可是你寧願它踩不到，寧願現在還是三月，你才剛要下來借一瓶墨水。",
+      "en": "You sit there for a long time. You want it to be March again.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我們去跟諾拉說對不起。",
+      "en": "Let us say sorry to Nora.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "你去諾拉的房間，想找一樣她留下來的東西。桌子空了。抽屜開著，裡面只剩下一枝筆，削得比小指頭還短。小龍把頭伸進去找，找了很久。",
+      "en": "Nora's desk is empty. There is only one short pen.",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我的石頭不在。……她帶走了。",
+      "en": "My stone is not here. ... She took it.",
+      "next": "ch02"
+    },
+    "ch02": {
+      "type": "choice",
+      "prompt": "你把紙攤開，要寫信給諾拉。第一句要寫什麼？",
+      "options": [
+        {
+          "text": "先說明我為什麼會拿給老先生看",
+          "next": "d19"
+        },
+        {
+          "text": "我不知道要怎麼開始寫",
+          "next": "d20"
+        }
+      ]
+    },
+    "d19": {
+      "type": "narration",
+      "text": "你寫：諾拉，那天晚上，我是想幫妳。寫完這一句，你把紙轉過去，不想看見它。",
+      "en": "You write, \"I wanted to help you.\" You do not like it.",
+      "next": "t03"
+    },
+    "d20": {
+      "type": "narration",
+      "text": "你坐在那裡，墨都乾了，紙還是白的。小龍說，你可以先寫「諾拉」。你就先寫了「諾拉」。",
+      "en": "You cannot start. The dragon says, \"Write her name first.\"",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "三封信",
+      "text": "第一封信，你寫了滿滿一張。\n\n你寫，妳那邊的床好不好睡。你寫，紙坊下午的太陽很大，羊把下巴晒得熱熱的。你寫老先生的字有多漂亮，寫他怎麼教你，寫他救過一個鎮，所以你以為，他一定會把那三個字補好，拿給他看是一件好事。你寫了那天晚上地窖的燈，寫了水盆，寫了小龍咬你的衣角。每一件事，你都有寫到原因。\n\n寫到最下面，紙不夠了。你在邊邊擠了一行小字：對不起。\n\n你照老先生教的，從頭念一遍，檢查有沒有漏字。沒有漏字。你念給小龍聽，小龍聽到一半就睡著了。\n\n你把它放進信封，過了兩天，又拿出來看。整張紙都在講別人。講太陽，講老先生，講你有多麼想幫忙。諾拉的名字，只有開頭那一次。\n\n你沒有寄。\n\n第二封信很短。你想，不要說那麼多好了，說最重要的一句就好。\n\n「諾拉，我那時候不知道他會拿走。」\n\n你看著這一句。這是真的，你真的不知道。你把信封黏好了，寫上封印書庫，走到院子裡，趕驢的人正要出發。他把手伸出來，等著接。\n\n你沒有給他。\n\n你站在驢子旁邊，把那一句又想了一次。不知道他會拿走。可是她在草地上伸出小指頭的時候，沒有說「不要讓人拿走」。她說的是，先不要給別人看。這個，你知道。\n\n第三封信，你隔了好幾天才寫。那天晚上下著雨，雨水從屋簷滴下來，滴滴答答。爸爸的蠟燭只剩下一小截，早就燒過那條紅線了，你沒有去睡。你用的是那枝剛剛好的新筆。你想過要換一枝，可是別的筆都乾了。\n\n你寫了好久，只寫出一行。\n\n「諾啦，對不起，是我拿給他的。」\n\n寫完，你趴在桌上，雨聲好大。小龍醒來，把頭放在你的膝蓋上。牠身上暖暖的。牠本來不肯靠近這枝筆，那天晚上，牠忍著，沒有走開。\n\n「你把她的名字寫錯了。」小龍看著信說。\n\n你低頭看。真的。你把「拉」寫成了「啦」。\n\n你拿起小刀，想把那個字刮掉。刀子碰到紙，你停下來了。\n\n你把刀子放回去，把信摺好，就這樣放進信封裡。",
+      "next": "d21"
+    },
+    "d21": {
+      "type": "narration",
+      "text": "三封信，你都沒有寄。你把它們放進背包最裡面，跟燈語表放在一起，就是放過那張拓片的地方。",
+      "en": "You do not send the letters. You put them in your bag.",
+      "next": "d22"
+    },
+    "d22": {
+      "type": "narration",
+      "text": "希爾薇一直沒有問你。那天早上，她站在院子裡，手上的泥還沒有洗，拿著書塔的公文看。她看的不是內容，她在念，嘴唇一動一動的，好像在學一個人說話。",
+      "en": "Sylvie reads the tower's letter with her lips.",
+      "next": "d23"
+    },
+    "d23": {
+      "type": "narration",
+      "text": "念到最後一句，她把紙放下來，往地窖的小窗看了一眼。她的臉好白，比紙坊裡任何一張紙都白。",
+      "en": "She looks at the cellar window. Her face is very white.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "three-letters",
+      "title": "三封信都放進背包",
+      "entry": "還沒刮過的紙，天沒亮就全部搬走了，諾拉也坐上車走了。單子上寫，拓片兩張，已收一張，她看到就知道是我。她沒有罵我，也沒有跟我說話。老師的地窖空了，留給我一枝剛剛好的筆。我寫了三封信，最後一封把她的名字寫錯了，我沒有刮掉。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "slant-ribbon"
+        }
+      ]
+    }
+  }
+}
