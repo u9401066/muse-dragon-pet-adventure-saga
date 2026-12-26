@@ -1,0 +1,739 @@
+{
+  "questId": "m6-one-list",
+  "title": "一本簿子記不完兩千人",
+  "curriculum": [
+    "數 N-6-5",
+    "國 Ad-III-2"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 5,
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "佩格",
+  "note": "沒有名單，那就自己寫一本。你借了長桌和一本厚簿子，請兩千個人一個一個來報名字。",
+  "needs": [
+    "done:m6-nine-days-grain"
+  ],
+  "cast": {
+    "glenn": "葛蘭",
+    "joanna": "喬安",
+    "peg": "佩格",
+    "kober": "寇爾",
+    "bart": "巴特",
+    "ona": "奧娜",
+    "dana": "丹娜",
+    "man": "排第一個的叔叔",
+    "boy": "有三個弟弟的男孩",
+    "woman": "煮湯的太太"
+  },
+  "beats": [
+    {
+      "object": "long-table",
+      "at": "a01",
+      "until": "b01",
+      "objective": "到量糧棚的長桌坐下來，請大家一個一個報名字"
+    },
+    {
+      "object": "peg",
+      "at": "b01",
+      "until": "c01",
+      "objective": "有一位太太每次都排最後。去問問她"
+    },
+    {
+      "object": "long-table",
+      "at": "c01",
+      "until": "d01",
+      "objective": "第三天了。回長桌把簿子從頭對一遍"
+    },
+    {
+      "object": "letter-box",
+      "at": "d01",
+      "objective": "到送信的木箱，寫信給你認得的、會數的人"
+    }
+  ],
+  "adds": [
+    {
+      "id": "kober",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "寇爾",
+      "at": [
+        18,
+        10
+      ],
+      "when": "after",
+      "talk": [
+        "我站了十六年的門，才學會問這一句：「誰來換你？」你三天就聽到了，比我快。",
+        "信寄到客棧也可以，寄到穀窖也可以。現在有兩個地方的人，會幫我把信留著。"
+      ]
+    },
+    {
+      "id": "bart",
+      "kind": "npc",
+      "sprite": "bart",
+      "name": "巴特",
+      "at": [
+        21,
+        12
+      ],
+      "when": "after",
+      "talk": [
+        "兩千碗湯，我這輩子沒有煮過這麼多！鹽要用鏟子放。那個煮湯的太太說我放太少，我說她放太多，後來兩鍋倒在一起，剛剛好。"
+      ]
+    },
+    {
+      "id": "onah",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "奧娜",
+      "at": [
+        12,
+        10
+      ],
+      "when": "after",
+      "talk": [
+        "種子我留在村子裡了，十一戶輪流看。我出來走走，看看別人的地是怎麼分的。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "long-table",
+      "talk": [
+        "桌上有兩本簿子，一本厚的，一本薄的。兩本中間放著一枝削好的筆，誰先坐下來，誰就先用。"
+      ]
+    },
+    {
+      "object": "peg",
+      "talk": [
+        "你先，你先。……簿子上有我了？那我更不用急了。",
+        "河邊，我是說了河邊。我後來想了好幾個晚上，是哪一條河，我想不起來。"
+      ]
+    },
+    {
+      "object": "letter-box",
+      "talk": [
+        "箱子裡有三封信。往石磨鎮的那一格，已經空了兩天，表示信在路上了。"
+      ]
+    },
+    {
+      "object": "glenn",
+      "talk": [
+        "一本簿子，一個人，從天亮記到天黑。我看你坐在那裡，好像看見我自己，坐在很遠的地方。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月十六日早上，量糧棚的長桌擦得乾乾淨淨，桌腳墊了三塊木片，簿子攤開在正中間。你把兩枝筆削得一樣尖，一枝用，一枝備用，然後坐下來，把背挺得很直。",
+      "en": "It is the morning of September sixteenth. The long table is clean, and your thick book is open. You sit up very straight.",
+      "listen": "table",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "第一格寫號碼，第二格寫名字，第三格寫哪一鎮，第四格寫家裡幾個人。這是大人教我的。……你要不要墊一個墊子？坐久了會痛。",
+      "en": "Number, name, town, and how many people at home. Glenn taught me that. Do you want something soft to sit on? You will sit for a long time.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你說不用。你算過了，問一個人大約一分鐘，兩千個人就是兩千分鐘。你沒有把兩千分鐘換成鐘頭，因為外面已經排了長長一排人，大家看到你，都笑得很高興。",
+      "en": "You say no. One person takes about one minute, so two thousand people take two thousand minutes. You do not stop to think how long that is.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第一天寫了三百八十行",
+      "text": "第一個坐下來的，是那位扛空袋子的叔叔。他把三個袋子整整齊齊放在膝蓋上，說話像在背書。\n\n「約拿，銅鍋鎮，四個人。約，是約定的約。拿，就是拿東西的拿。」他說完，看著你的筆，「真的寫了嗎？」\n\n你把簿子轉過去給他看。他看不懂幾個字，可是他把手指放在自己那一行下面，從頭摸到尾，摸得很滿意。「有了。」他跟後面的人說，「有我了。」\n\n這句話比木板上的公告還有用。後面的人一下子都把頭髮順一順，把衣領拉一拉，好像等一下要畫像。每個人坐下來，都要先看你寫完，再說一聲謝謝。有一位奶奶送你兩顆煮蛋，一顆給你，一顆給筆。有一對新婚的夫妻，兩個人搶著要把對方寫在自己前面，讓來讓去，讓了一分鐘，你就把兩個名字寫在同一行，左邊一個，右邊一個，誰也沒有在前面。有一位大哥說他沒有正式的名字，從小人家就叫他「欸」，你問他想叫什麼，他想了半天，臉紅紅的，說能不能叫阿福。你寫上去，他湊過來看自己的新名字，看了又看，一路「阿福、阿福」地念著走回去了。\n\n煮湯的太太走過來，跟旁邊的人說：「這孩子真可靠。」\n\n你假裝沒有聽見，可是你的字寫得更整齊了。\n\n當然也有不好記的。有一位先生報了七個人，你一個一個問名字，問到第五個，他說叫「大黃」，會看門，跑得很快，你才知道那是狗。小龍說狗也應該算，因為狗也要吃飯，那位先生很感動，兩個一起看著你。你只好在旁邊加寫一行小字：「狗一隻，不領糧，可是有這隻狗。」又有兩個人，名字一樣，鎮也一樣，連家裡的人數都一樣，站在你面前，彼此看了很久。那是賣東西的兩位老木，都從雙橋來。左邊那個說：「你也是賣掃把的？」右邊那個說：「我賣畚箕。」你就把掃把和畚箕也記上去了。\n\n還有一個頭髮亂亂的小男孩，自己一個人來排隊，坐下來腳還踩不到地。他說爸爸在顧車子，家裡六個人，爸爸，媽媽，他，還有三個弟弟。\n\n「弟弟叫什麼名字？」\n\n「大弟，二弟，」他停了一下，眼睛往上看，「還有，小弟。」\n\n你覺得有一點怪，可是後面的人等著，太陽很晒，你就寫了六個人。\n\n中午的時候，林妮走過來，站在桌子旁邊看你寫。看了十幾行，她說：「我可以幫你抄，我抄得很快。我是說，如果你要的話。」你說不用，謝謝，只有一個人記，才不會亂。她點點頭，把袖口重新綁好，又站了一會兒才走開。\n\n你沒有去吃飯，喬安端來一碗湯，放在你的左手邊，你喝了兩口，湯涼了，上面結了一層薄薄的油。下午，你的手指頭開始痛，中指上那一塊給筆壓得凹下去，亮亮的。你換一隻手扶著紙，繼續寫。太陽下山的時候，你在最後一行寫上三百八十，把筆放下來。你的手張不開，要用另外一隻手把手指一根一根扳直。\n\n可是你好高興。你把簿子舉起來給希爾薇看，三百八十行，一格也沒有空。兩千個人，今天就寫好了三百八十個，照這樣寫，六天就可以寫完。葛蘭等名單等了一個月，你六天就做出來了。你想到這裡，手就不那麼痛了。\n\n「很厲害。」希爾薇說。她幫你揉手，揉了一會兒，問你：「明天呢？」\n\n「明天會更快。」你說。\n\n那天夜裡，你夢見有人在排隊。你在夢裡也問：「您叫什麼名字？」排隊的人說：「我昨天說過了。」",
+      "glossary": [
+        {
+          "word": "公告",
+          "meaning": "寫出來讓大家知道的消息"
+        },
+        {
+          "word": "可靠",
+          "meaning": "可以放心把事情交給他"
+        }
+      ],
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "第二天，你寫了三百三十行。第三天到了傍晚，才寫了兩百三十行。隊伍還是那麼長，有些人已經來問過你三次，什麼時候輪到他。你抬起頭要回答，張開嘴，卻忘了自己問到哪一格。",
+      "en": "On day two you write three hundred and thirty lines. On day three, only two hundred and thirty. The line of people is still very long.",
+      "next": "a04a"
+    },
+    "a04a": {
+      "type": "narration",
+      "text": "有兩個人為了誰先來吵了一架，你把筆放下去勸，回來就忘了剛才寫到哪一個。希爾薇端水來給你，你頭也沒有抬，問她：「您叫什麼名字？家裡幾個人？」",
+      "en": "Sylvie brings you some water. You do not look up. \"What is your name?\" you ask her. \"How many people are at home?\"",
+      "next": "a04b"
+    },
+    "a04b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "希爾薇。家裡……連你一起算的話，三個。你把水喝掉，我站在這裡看你喝。",
+      "en": "Sylvie. At home there are three, if I count you. Now drink your water. I will stand here and watch you.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我幫你算好了。兩千分鐘，等於三十三個鐘頭又二十分。你還要吃飯，還要上廁所，還要打瞌睡。你剛剛就打了一次。",
+      "en": "I did the math for you. Two thousand minutes is thirty-three hours and twenty minutes. You also need to eat and sleep.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你說你沒有打瞌睡。小龍把簿子推到你的鼻子前面，第九百一十二行，有一條線從格子裡一直滑到紙的外面，在桌面上還拖了一小段。",
+      "en": "You say you did not sleep. The dragon shows you one line. Your pen ran off the page and onto the table.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "又到那位太太了，她又說讓別人先。她每天都這樣，排了三天，永遠是最後一個！你去跟她說說，不然我都要替她急死了。",
+      "en": "That tall woman let others go first again. She does it every day, and she is always last! Please go and talk to her.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "隊伍的最後面，站著那位瘦瘦高高的太太，就是撕布幫你包過手的那一位。她抱著一疊空麻袋，洗得很乾淨，摺成四四方方的一塊。你走過去，她馬上往旁邊讓開一步，以為你也要排隊。",
+      "en": "At the end of the line stands the tall thin woman who helped your hand. She holds clean empty sacks. She steps aside for you.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "你先，你先。我不急。",
+      "en": "You first, please. I am in no hurry.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你說，你是來替她寫名字的，不必排了，站在這裡寫就好。她把袋子抱緊了一點，看看前面，又看看後面。後面沒有人了，她好像不太習慣後面沒有人。",
+      "en": "You say you came to write her name here. She looks behind her. No one is there to go first.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "佩格。……這樣就可以了吧？後面不是還有幾格嗎？那些就空著，沒有關係，不要為了我耽誤別人。",
+      "en": "Peg. Is that enough? The other boxes can stay empty. Please do not lose time because of me.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "空著。你最怕聽到這兩個字。你跟她說，不行，每一格都要寫，漏了一格，冬天就會有人領不到。你問她，佩格太太，您是哪一鎮來的？",
+      "en": "Empty is the word you fear most now. \"Every box must be full,\" you say. \"What town are you from?\"",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "她張開嘴，好像那個名字就在舌頭上，馬上就要出來了。可是沒有。你看著她的眼睛往左邊轉，往右邊轉，最後停在自己的手上。過了很久，她才說話，聲音很輕，自己也很驚訝。",
+      "en": "She opens her mouth, but no town comes out. She looks at her hands. Then she says something very softly: \"By the river.\"",
+      "listen": "river",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "peg",
+      "expr": "sad",
+      "text": "河邊。",
+      "en": "By the river.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "哪一條河？",
+      "en": "Which river?",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "就是河邊嘛。早上起來，霧會先到，然後才是船。……我在說什麼啊，我住在白樺，白樺沒有河。我在白樺住了十幾年了。",
+      "en": "Just by the river. In the morning the fog comes first, and then the boats. What am I saying? I live in White Birch. There is no river there.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "她不好意思地笑了一下。你低頭寫字，看見最上面那個袋子的角落，用藍線繡了一行小字。前面是「佩格」，後面應該是地名，那裡有兩格，只剩下針扎過的小洞。",
+      "en": "On the corner of her top sack, someone sewed blue words. First there is \"Peg.\" Then there are two empty boxes with only tiny holes.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你看過這樣的兩格。在好幾張舊紙上，在簿子的邊邊，都有過這樣空空的兩格。你平常看得見別人看不見的字，這一次你把眼睛靠得很近，也只看見一個一個小洞。你忘了呼吸。",
+      "en": "You have seen two empty boxes like these before, on many old papers. You can often read lost words, but not these.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "佩格太太，您帶這麼多袋子，是要替誰裝呢？",
+      "en": "Peg, you have so many sacks. Who are they for?",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "總會有人的袋子破掉嘛。破了，我就給他一個。每年秋天，我都會縫一些，縫完了數一數，總覺得還不夠。……不夠給誰，我也不知道。",
+      "en": "Someone's sack always breaks, and then I give them one of mine. I make more every autumn. I always feel there are not enough. For whom, I do not know.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "你寫上：「佩格，白樺，一個人。」後面再用很小的字寫：「她說，河邊。」希爾薇看著那兩格空空的藍線，看得比你還久。後來她把手放在自己的胸口上，好像走太快，岔了氣。",
+      "en": "You write, \"Peg, White Birch, one person.\" Then you add, \"She said, by the river.\" Sylvie looks at the blue thread longer than you do.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "第三天傍晚，你收了攤子，點起燈，把簿子從第一行開始對。你想快快對完，明天才能接著寫。你的手指順著名字往下走，走到第二頁的中間，停下來了，又翻回第一頁。",
+      "en": "On the third evening you check your book from line one. On the second page, your finger stops. You turn back to page one.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "你自己寫的簿子，第三天那一頁",
+      "text": "（第一格號碼，第二格名字，第三格哪一鎮，第四格家裡幾個人。）\n\n三　　　約拿　　　　　　銅鍋　　四人\n五八　　海娜　　　　　　銅鍋　　六人\n二〇七　貝倫　　　　　　松尾　　三人\n三一四　賣掃把的老木　　雙橋　　五人\n三一五　賣畚箕的老木　　雙橋　　五人\n四四六　海娜太太　　　　銅鍋　　六人\n五二〇　約拿（扛袋子的）銅鍋　　四人\n六三三　有三個弟弟的男孩　楊樹　六人\n七八一　阿福　　　　　　松尾　　兩人\n九四〇　阿福的太太　　　松尾　　兩人\n\n【晚上對的時候，寫在旁邊的】\n約拿為什麼有兩個？我問他，他說第二天看我一直低頭，怕我忘記他，就再來講一次。\n海娜也是。\n楊樹那個男孩，今天跟爸爸媽媽坐在車上吃蘿蔔。旁邊只有一個弟弟。\n到今天為止，一共寫了九百四十行。寫了兩次的人，三十七個。",
+      "questions": [
+        {
+          "id": "m6-one-list-p01-1",
+          "level": "infer",
+          "prompt": "照紀錄看，下面哪兩行寫的其實是同一個人？",
+          "choices": [
+            "三一四和三一五",
+            "五八和四四六",
+            "七八一和九四〇",
+            "二〇七和三一四"
+          ],
+          "answer": 1,
+          "explanation": "五八「海娜」和四四六「海娜太太」，鎮和人數都一樣，旁邊也寫著「海娜也是」，她報了兩次。賣掃把和賣畚箕的是同名的兩個人。"
+        },
+        {
+          "id": "m6-one-list-p01-2",
+          "level": "infer",
+          "prompt": "九百四十行裡，有三十七個人寫了兩次。真正記到的是幾個人？",
+          "choices": [
+            "八百六十六人",
+            "八百七十三人",
+            "九百零三人",
+            "九百七十七人"
+          ],
+          "answer": 2,
+          "explanation": "多寫的那一次要扣掉，一個人扣一行，940 − 37＝903。"
+        },
+        {
+          "id": "m6-one-list-p01-3",
+          "level": "interpret",
+          "prompt": "約拿自己跑來再報一次，從這件事看得出什麼？",
+          "choices": [
+            "沒有人告訴他有沒有記好，他不放心",
+            "他想要騙走兩倍的麥子帶回家",
+            "他很喜歡看別人寫自己的名字",
+            "他忘記自己昨天已經來過了"
+          ],
+          "answer": 0,
+          "explanation": "他說：「怕我忘記他。」一個人埋頭記，別人看不出來有沒有記好，只好再講一次，結果簿子反而亂了。"
+        },
+        {
+          "id": "m6-one-list-p01-4",
+          "level": "evaluate",
+          "prompt": "男孩報了三個弟弟，其實只看到一個。你當時可以怎麼做，才比較不會記錯？",
+          "choices": [
+            "不准小孩子自己來排隊報名字",
+            "把他的那一行畫掉，不讓他領",
+            "大聲罵他，讓後面的人都聽到",
+            "請認得他們家的人在旁邊一起看"
+          ],
+          "answer": 3,
+          "explanation": "記的人不認識他家，再仔細問也不知道真假。隔壁的人聽見三個弟弟，馬上就會笑出來。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你去找那個男孩。他正在幫弟弟擦嘴，一看到簿子，耳朵就紅了。你問他，另外兩個弟弟在哪裡，他低著頭，用腳尖在地上畫圈圈。",
+      "en": "You find the boy and show him the book. His ears turn red. \"Where are your other two brothers?\" you ask.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "……還沒有生出來。我想先排好。",
+      "en": "They are not born yet. I wanted to save a place for them.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你想生氣，氣不起來。你回到長桌旁邊，簿子裡夾的一疊散紙滑出來，掉到地上，剛好小龍的爪子踩過去，撕成了一條一條。那是你昨天忙不過來，隨手寫的，上面記的是四戶人家。",
+      "en": "You cannot be angry with him. Some loose papers fall from your book, and the dragon steps on them. Now you must put the pieces together.",
+      "next": "m1"
+    },
+    "m1": {
+      "type": "mend",
+      "prompt": "把撕破的散紙拼回去，看看那四戶是誰",
+      "title": "夾在簿子裡的散紙",
+      "cols": 1,
+      "pieces": [
+        "第一戶，高個子爸爸，排在隊伍",
+        "前面，他說我們家五個人。第二戶，",
+        "晾棉被的媽媽，她說我們家五個",
+        "人。第三戶，剝豆子的奶奶，她",
+        "說五個人。第四戶，草堆上的",
+        "姊姊，她也說五個人。四戶一共",
+        "二十人。晚上他們坐在一起喝湯，",
+        "我走過去看，桌上只有五個碗。"
+      ],
+      "explanation": "「排在隊伍」接「前面」，「五個」接「人」，「她」接「說」，「草堆上的」接「姊姊」，「一共」接「二十人」。四個人都沒有說謊，他們是同一家，分開站在四個地方。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "四戶，二十個人，結果是一家，五個人。他們四個說的都是真的。你坐在那裡，看著自己寫了三天的字，那麼整齊，一格也沒有空，可是你已經不知道裡面有多少是對的。",
+      "en": "Four homes and twenty people were really one family of five. All four told you the truth. You look at your beautiful pages, and you do not trust them now.",
+      "listen": "four",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dana",
+      "text": "我們家在第幾行？",
+      "en": "Which line is my family on?",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "丹娜站在桌子對面，牽著小栗。你說，等一下，我找給妳看。你從第一行翻到第九百四十行，又從第九百四十行翻回來。翻到一半的時候，你的手心就開始冒汗了。",
+      "en": "Dana is standing there with her little brother. \"Just a moment,\" you say. You go from line one to line nine hundred and forty, and then back again.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "羅倫的腿不能走，沒有來排隊。他太太在照顧他，也沒有來。棚子離長桌不到一百步，你每天晚上都去那裡喝湯，還幫小栗換過腳上的布。你就是沒有把他們寫進去。",
+      "en": "Lorren cannot walk, so he did not stand in line. You see that family every night at the soup shed. But you never wrote them down.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "dana",
+      "text": "沒有，對不對？……沒關係。我媽媽說，記的人很忙的時候，就會這樣。",
+      "en": "We are not there, right? It is all right. Mom says this happens when the writer is too busy.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "她說得很客氣，跟她拿著樹枝的那天晚上完全不一樣。你寧可她用樹枝打你。她牽著弟弟走了以後，你把臉埋在手臂裡，墨水沾到臉上，你也不想管。",
+      "en": "She is very polite. You would feel better if she hit you with her stick. When she is gone, you hide your face in your arms.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "有人在你對面坐下來，把簿子拿過去，一頁一頁翻。翻得很輕，每一頁都看。你不用抬頭，聞到麥子的味道，就知道是誰。你等著他說，你看。",
+      "en": "Someone sits down across from you and turns the pages gently. You smell grain, and you know who it is. You wait for him to say, \"You see.\"",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "字很漂亮。",
+      "en": "Your writing is beautiful.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "glenn",
+      "expr": "sad",
+      "text": "……我從前也只有一本。",
+      "en": "I had only one book too.",
+      "next": "c13a"
+    },
+    "c13a": {
+      "type": "narration",
+      "text": "他從懷裡拿出一本很舊的小簿子，封面的角都磨圓了，放在你的簿子旁邊。那是四百零六年的，那一年他三十二歲，全國的小倉第一次合到衡塔來，由他一個人記。",
+      "en": "He takes out a small old book and puts it next to yours. He wrote it when he was thirty-two, the first year he counted for the whole country.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "葛蘭三十二歲時的簿子",
+      "text": "四百零六年九月\n\n九月二日　今天記了三個鎮。喬安說我很可靠。\n九月三日　兩個鎮。有人從東邊來，說想留下來幫我抄。我說不用，謝謝，一個人記，才不會亂。\n九月五日　手張不開。用左手扳右手，扳直了再寫。\n九月九日　喬安問我，明天呢？我說，明天會更快。\n九月十四日　十一鎮都記完了。沒有一格是空的。\n　　　　　晚上睡不著，起來再看一遍，還是沒有空格。我很高興，去把喬安叫醒，告訴她。她說，大人，現在是半夜。\n九月十五日　想到一件事。有兩個村子在山路那一邊，路壞了，沒有人來報。簿子上沒有他們，所以也沒有空格。\n　　　　　我明天自己去。\n\n（下一頁）\n九月二十日　去了。兩個村子，四十一個人。他們說，沒有關係，記的人很忙的時候，就會這樣。",
+      "glossary": [
+        {
+          "word": "扳",
+          "meaning": "用力把彎的東西弄直"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-one-list-p02-1",
+          "level": "retrieve",
+          "prompt": "九月十四日，葛蘭為什麼高興得把喬安叫醒？",
+          "choices": [
+            "他以為每個人都記到了",
+            "他發現有兩個村子沒來",
+            "有人答應留下來幫他抄",
+            "東邊的路終於修好了"
+          ],
+          "answer": 0,
+          "explanation": "他寫：「十一鎮都記完了。沒有一格是空的。」他相信沒有空格，就是沒有漏掉。"
+        },
+        {
+          "id": "m6-one-list-p02-2",
+          "level": "infer",
+          "prompt": "「簿子上沒有他們，所以也沒有空格。」這句話是什麼意思？",
+          "choices": [
+            "那兩個村子的人不想領糧食",
+            "有人把那兩個村子的空格塗掉了",
+            "整個村子都沒寫，連漏了也看不出來",
+            "簿子太小，剩下的空格已經用完"
+          ],
+          "answer": 2,
+          "explanation": "第十九戶還留著一個空格，看得出少了什麼。這兩個村子連一行也沒有，從簿子上根本看不出漏了人。"
+        },
+        {
+          "id": "m6-one-list-p02-3",
+          "level": "interpret",
+          "prompt": "把這本簿子和你這三天的事放在一起看，葛蘭把它拿給你，最可能是想說什麼？",
+          "choices": [
+            "你寫的字沒有他年輕的時候漂亮",
+            "只要再練習二十年，就不會漏掉人",
+            "記名單是大人的工作，小孩不要做",
+            "他也這樣做過，知道你現在的心情"
+          ],
+          "answer": 3,
+          "explanation": "可靠、不用幫忙、手張不開、明天會更快，連別人安慰的話都一樣。他沒有責備你，只讓你看見他也走過同一段路。"
+        }
+      ],
+      "next": "c13b"
+    },
+    "c13b": {
+      "type": "narration",
+      "text": "你念到最後一行，念不下去了。丹娜剛才跟你說的，就是這一句，一個字也沒有差。你抬起頭看葛蘭，他正在看你的那一格，第九百一十二行，那條滑出去的線。",
+      "en": "You read the last line and stop. Dana said the very same words to you a moment ago.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "他把舊簿子收回懷裡，沒有說別的。你忽然有點懂了，那天在帳房，他為什麼把那一格空白看了那麼久。你們兩個隔著一張長桌坐著，都不太想看對方。",
+      "en": "He says nothing more. Now you begin to understand why he looked at that empty box for so long.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "外面的路上響起驢子的叫聲，還有很多很多鍋子撞在一起的聲音。一輛車停在量糧棚前面，圓肚子的巴特第一個跳下來，一手拿著長木勺，一手抱著一袋洋蔥，還沒站穩就開始喊。",
+      "en": "Outside, a donkey calls, and many pots make noise. A cart stops, and Bart jumps down with his long spoon and a bag of onions.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "我來了！兩千個人，是哪一個說兩千個人的？喬安的信上寫得好小，我還以為是二十個！我只帶了四個鍋子！",
+      "en": "I am here! Two thousand people? Joanna wrote it so small that I read twenty! I only brought four pots!",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "奧娜跟在後面，朝你點了一下頭。最後下車的是寇爾，他從東橋回穀窖看大家，才住兩天，信差就到了。他看見你臉上的墨水，桌上涼掉的湯，還有你張不開的那隻手。",
+      "en": "Ona gets down too, and then Kober. He looks at the ink on your face, your cold soup, and your tired hand.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "誰來換你？",
+      "en": "Who will take your place?",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "這是他見到你說的第一句話。你張開嘴要回答，才發現這一題比兩千分鐘難得多。你坐在這裡三天，問了九百多個人的名字，一次也沒有想過這個問題。",
+      "en": "Those are his first words to you. You open your mouth. In three days you asked for more than nine hundred names. You never thought about this.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我問過他明天呢。他說明天會更快。",
+      "en": "I asked about tomorrow. The answer was, \"Tomorrow I will be faster.\"",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "我也說過。我說，再站一下就好了。站了十六年。",
+      "en": "I said that too. I said I would stand just a little longer. I stood there for sixteen years.",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "葛蘭從塔裡走出來，寇爾看見他，馬上站直了，跟從前在石門口一樣。兩個人隔著幾步，誰也不知道要先說什麼。後來是葛蘭先走過去，看著他的眼睛下面，看得很仔細。",
+      "en": "Glenn comes out of the tower. Kober stands up very straight, as he did at the gate. They look at each other.",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "你真的有睡覺。",
+      "en": "You really do sleep now.",
+      "next": "c24"
+    },
+    "c24": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "有。昨天在車上也睡了，巴特的鍋子掉下來都沒有醒。……大人，您沒有。",
+      "en": "Yes. I slept on the cart yesterday, even when a pot fell down. But you do not sleep, sir.",
+      "next": "c25"
+    },
+    "c25": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "他還是只喝湯，對不對？我一看他的下巴就知道！喬安，妳老實說，麵包他吃了沒有？",
+      "en": "He still only drinks soup, right? I can see it from his chin! Joanna, tell me the truth. Does he eat any bread?",
+      "next": "c26"
+    },
+    "c26": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "每天中午一塊，咬一口，剩下的寫在紙上。……剩下的，都是我吃掉的。",
+      "en": "One piece at noon. He takes one bite, and he writes down how much is left. Then I eat the rest.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "那天晚上，寇爾陪你走到送信的木箱旁邊。箱子上寫著：「往南，隔天出發。」少了四十袋的那天夜裡，你已經投過一封，是給湯瑪的。那個時候，你第一個想到的人就是他。信應該三天前就到石磨鎮了。",
+      "en": "That night, Kober walks with you to the letter box. You wrote to Thomas five days ago. He got the letter three days ago, you think.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "你寫了什麼？",
+      "en": "What did you write?",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "你寫的是：「湯瑪爺爺，我做錯了一件事，可是我不知道要怎麼做才對。」寫完，你又在底下加了一行：「您不用來，寫信教我就好。」寇爾聽完，把燈換到另外一隻手，看起來很想笑。",
+      "en": "\"I did something wrong, and I do not know how to fix it,\" you wrote. Then you added, \"You do not need to come. Just write to me.\"",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "下面那一行，他不會聽的。",
+      "en": "He will not listen to the last part.",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "你拿出一張新的紙，要寫給七井礦場的達克。第一句要怎麼寫？",
+      "options": [
+        {
+          "text": "「達克，請你來。我一個人做不完。」",
+          "next": "d05a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "g6-asked-plainly"
+            }
+          ]
+        },
+        {
+          "text": "「達克，這裡有一件事，你一定很會。」",
+          "next": "d05b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "g6-asked-his-skill"
+            }
+          ]
+        }
+      ]
+    },
+    "d05a": {
+      "type": "narration",
+      "text": "你寫完「我一個人做不完」這幾個字，看了好一陣子。以前你寫信給別人，都是問他們需不需要幫忙。寇爾探頭看了一眼，說寫得很好，他當年要是會寫這句，就少站好幾年。",
+      "en": "You look at the words, \"I cannot do this alone.\" You never wrote that before. Kober says it is a good line. He never learned to write it.",
+      "next": "d06"
+    },
+    "d05b": {
+      "type": "narration",
+      "text": "你寫的是秤。達克的礦場被人在秤下面多刮過一勺，所以哪裡能動手腳，他比誰都清楚。寇爾看了點點頭，說有人請他來教，達克會把帽子戴正，今天晚上就想出發。",
+      "en": "You write about scales. Someone once cheated Dirk's mine with a bad scoop, so he knows every trick. Kober says Dirk will be proud to come.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "你把信投進箱子，掉下去一點聲音也沒有。回到長桌旁邊，你把厚簿子打開，從中間小心地拆成兩半，九百四十行那一半自己留著，後面空白的那一半，推到寇爾面前。",
+      "en": "You drop the letter into the box. Back at the table, you take your thick book apart. You give the empty half to Kober.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "我的字很醜。",
+      "en": "My writing is ugly.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "沒關係，他的字很漂亮，還不是寫錯三十七個。",
+      "en": "That is fine. His writing is beautiful, and he still made thirty-seven mistakes.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "你瞪了小龍一眼，瞪到一半自己先笑出來。這是三天以來你第一次笑，臉上乾掉的墨水裂開來，癢癢的。寇爾在他那一半的第一行，慢慢寫下六個名字，羅倫，羅倫的太太，丹娜，兩個弟弟妹妹，小栗。",
+      "en": "You start to laugh. It is your first laugh in three days. On line one of his half, Kober writes six names. They are Lorren's family.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "湯瑪從石磨鎮走出來",
+      "text": "湯瑪收到信的那一天，發生了什麼事，是蘿絲後來說給我們聽的。湯瑪自己只說了一句：「就走過來了。」\n\n信是九月十五日中午到的。湯瑪坐在糧倉的牆邊晒太陽，牆上最後一行字的墨水還沒有乾。他七十三歲了，看信要把信拿得很遠，手伸直了還嫌不夠遠，就叫小布拿著信站到對面去，他坐在這裡看。\n\n「我做錯了一件事，可是我不知道要怎麼做才對。」小布替他念，念到這裡，抬起頭問：「補頁人也會做錯事嗎？」\n\n「會啊。」湯瑪說，「不然他怎麼會寫信給我？」\n\n小布又念：「您不用來，寫信教我就好。」\n\n湯瑪把信摺起來，放進口袋，站起來拍拍褲子上的灰，走進屋子裡去找他那雙好一點的鞋。\n\n那個時候，石磨鎮一輛車也沒有。兩輛在修，一輛借給了貝嬸去載鵝，杜根的牛前一天踩到釘子。蘿絲說，等三天，等牛的腳好了，她套車送他去。湯瑪說好，好，他回去等。湯瑪一向很聽話，所以蘿絲沒有多想。第二天一大早，蘿絲去他家送麵包，門沒有鎖，桌子收得很乾淨，刷子洗過了，倒過來插在桶子裡。墨桶不見了。\n\n蘿絲抱著那條麵包，站在門口，把她爸爸教過她的、沒有教過她的話，全部罵了一遍。罵完，她把爐子裡的火封好，也追了上去。\n\n從石磨鎮往七井，是四十二公里的山路。湯瑪一天走十四公里，天亮就走，中午睡一下，天黑就找有燈的人家借住一晚。他沒有拿拐杖，他說拿了拐杖，人家就會讓座，讓座就會聊天，聊天就會遲到。蘿絲年輕，走得快，第一天傍晚就看見他了。他坐在路邊的石頭上，把鞋子脫下來，正在往鞋底的洞裡塞草。\n\n「您知不知道您幾歲了？」蘿絲說。\n\n「知道。」湯瑪說，「所以要早一點出門。」\n\n第二天，他們碰到一段塌掉的路，要從旁邊的草坡繞上去。湯瑪爬一段，停一段，墨桶在他腰上晃來晃去。蘿絲要幫他提，他不肯，說別的可以給妳提，這個不行。蘿絲問他，衡塔那麼大，什麼沒有，您帶一桶墨去做什麼？\n\n湯瑪喘著氣，想了很久。\n\n「我描了十七年的字。」他說，「每天描，描到後來，那面牆我閉著眼睛都描得出來。可是妳知道嗎？那十七年，沒有一個人在我旁邊看。寫漏了一行，我自己也不知道。那孩子現在大概也是這樣，一個人在那裡寫啊寫的。」他把鞋子穿上，用力踩了兩下，「我又不會什麼，我去旁邊看一看，總是可以的。」\n\n蘿絲聽完，把臉轉過去看了一會兒山。她把那條本來要送到他家的麵包撕成兩半，大的那一半塞進他手裡。兩個人坐在草坡上吃完，看著底下那條塌掉的路，路上有一隻山羊走過來，看了看那個大洞，又走回去了。\n\n第三天傍晚，他們走到七井礦場。達克燒了一大桶熱水給湯瑪泡腳，叫他多住幾天，等腳好了再說。隔天中午，你寫的第二封信也到了。達克請人念了兩遍，把帽子戴正，走去把空糧車推出來。到衡塔還有六十一公里，要走三天多。\n\n達克回過頭，還沒有開口叫他。\n\n湯瑪早就坐在車上了。他把兩隻腳伸得直直的，右腳那隻鞋，鞋底已經整個不見了。",
+      "glossary": [
+        {
+          "word": "塌",
+          "meaning": "從上面掉下來，倒下去"
+        },
+        {
+          "word": "借住",
+          "meaning": "在別人家裡住一晚"
+        }
+      ],
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "這些事，那天晚上你一件也不知道。你只知道長桌上多了一盞燈，對面坐了一個字很醜的人。輪到你去睡覺的時候，寇爾把你的筆拿過去，削尖了，放在你明天坐下來伸手就拿得到的地方。",
+      "en": "That night, you know nothing about this. You only know that someone is sitting across the table. When you go to sleep, Kober makes your pen sharp for tomorrow.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "two-people",
+      "title": "簿子拆成兩半，寇爾寫另一半",
+      "entry": "沒有名單，我就自己記，一個人記了三天，記到九百四十行。裡面有三十七個人寫了兩次，一家人寫成四戶，羅倫一家卻忘了寫。葛蘭說，他從前也只有一本。寇爾從穀窖來，第一句話就問我：「誰來換你？」我把簿子拆開，一半交給了他。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    }
+  }
+}

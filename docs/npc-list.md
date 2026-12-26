@@ -4410,6 +4410,12 @@
 - 地圖：不上地圖，只有臺詞（先借用 `elder`）
 - 外觀：`a thin farmer of seventy, small eyes, long white eyebrows, torn straw hat, faded grey shirt, trousers rolled to the calves, hugging an empty patched sack to his chest`
 
+### 有三個弟弟的男孩 `queue-boy`
+〈衡塔〉。替還沒出生的弟弟先排隊的男孩，楊樹鎮來的。七歲，男，1.16 公尺。
+- 臉與髮：圓鼻子，頭髮亂得像鳥窩，掉了一顆門牙
+- 衣著：爸爸的背心當外套穿，下襬蓋到膝蓋
+- 地圖：不上地圖，只有臺詞（先借用 `boy`）
+- 外觀：`a scruffy boy of seven, round nose, hair like a bird's nest, one missing front tooth, wearing his father's vest as a coat down to his knees`
 ### 煮湯的太太 `queue-cook`
 〈衡塔〉。在隊伍旁邊煮湯的人。五十歲，女，1.60 公尺。
 - 臉與髮：紅臉頰，頭髮用一根小木棒固定
