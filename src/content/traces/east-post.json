@@ -36,6 +36,7 @@
   {"id": "tr-post-bunting", "from": "stage:3", "kind": "prop", "sprite": "detail-air-rack", "name": "哨站的小旗", "at": [20, 16], "size": [2, 1], "on": "guard-house", "talk": ["小旗子是用破襪子和舊罩袍剪的。軍旗本來很愛漂亮，低頭看了好久，最後說：「好吧，可以掛。」"], "art": "bunting：一條繩子拉著七、八面三角小布旗，緋紅、深藍、舊金相間，微微飄動（2×1 格）"},
   {"id": "tr-soup-guest", "from": "stage:3", "kind": "npc", "sprite": "woman", "name": "桂妮", "at": [6, 14], "size": [1, 1], "talk": ["「我不是士兵，我只是來喝湯的。」她拍拍空碗，「可是早上點名的時候，旗子也給我留了一個圈，我就喊了 Here!」"], "art": null},
   {"id": "tr-post-lantern", "from": "stage:3", "kind": "prop", "sprite": "detail-hanging-lamp", "name": "大門邊的提燈", "at": [22, 12], "size": [1, 1], "on": "old-beacon", "talk": ["天一黑，哨站的人就把提燈點亮。要是有人從東邊的草地走回來，遠遠就看得見。"], "art": "hanging-lantern-iron：鐵框提燈掛在牆上伸出的鐵鉤上，裡面一截燭火（西式，不是紙燈籠）（1×1 格）"},
-  {"id": "tr-gate-lamp", "from": "done:m3-thirty-steps", "kind": "prop", "sprite": "detail-hanging-lamp", "name": "大門上的燈", "at": [12, 4], "size": [1, 1], "talk": ["天還沒有黑，大門上的燈就點亮了。哥文說，外面要是有人，看見燈就走得回來。"], "art": null}
+  {"id": "tr-gate-lamp", "from": "done:m3-thirty-steps", "kind": "prop", "sprite": "detail-hanging-lamp", "name": "大門上的燈", "at": [12, 4], "size": [1, 1], "talk": ["天還沒有黑，大門上的燈就點亮了。哥文說，外面要是有人，看見燈就走得回來。"], "art": null},
+  {"id": "tr-rock-rope", "from": "done:m3-ten-steps", "kind": "prop", "sprite": "detail-relay-ropes", "name": "綁在石頭上的船繩", "at": [22, 28], "size": [1, 1], "talk": ["船繩的一頭綁在大石頭上，打了三個結。繩子中間綁著四小塊布，告訴大家拉的時候要站在哪裡。"], "art": null}
  ]
 }
