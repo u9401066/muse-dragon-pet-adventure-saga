@@ -522,7 +522,7 @@
     },
     "b12d": {
       "type": "narration",
-      "text": "托比笑了，拍拍幼龍的頭，又拍拍比司吉。驢子一個早上聽了好多話，一句也不懂。托比一個早上說了好多次，也沒有人懂。這兩個，剛才的心情大概是一樣的。",
+      "text": "托比笑了，拍拍幼龍的頭，又拍拍比司吉。驢子聽了一個早上的話，一句也不懂。托比說了一個早上的話，也沒有人懂。難怪他們兩個站在一起，看起來感情那麼好。",
       "en": "No one knew Toby's words. And Biscuit did not know your words. It was a hard morning for them.",
       "next": "b13"
     },
@@ -535,7 +535,7 @@
     },
     "b14": {
       "type": "narration",
-      "text": "托比點點頭，豎起三根手指頭，表示他有三句話。他先指一指碼頭，再一句一句慢慢說。聲音很小，大家都把頭靠過去聽。",
+      "text": "托比點點頭，豎起三根手指頭，表示他有三句話。他先指一指碼頭，再一句一句說。聲音很小，大家都把頭靠過去聽。",
       "en": "Toby puts up three fingers. He has three things to say. Listen!",
       "listen": "listen",
       "next": "b15"
@@ -591,7 +591,7 @@
     },
     "c01": {
       "type": "narration",
-      "text": "“Hello, Biscuit! Walk, please.” 驢子背著兩桶水，踏著慢慢的步子走下石階。碼頭上有三根燈柱，由西到東排成一排。從水井這邊走過來，最先看到的是第一根。",
+      "text": "“Hello, Biscuit! Walk, please.” 驢子背著兩桶水，一步一步走下石階。碼頭上有三根燈柱，由西到東排成一排。從水井這邊走過來，最先看到的是第一根。",
       "en": "Biscuit walks to the quay. There are three lamps here. One, two, three.",
       "next": "c02"
     },
