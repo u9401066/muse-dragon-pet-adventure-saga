@@ -1,0 +1,462 @@
+{
+  "questId": "m7-river-register",
+  "title": "渡口簿放回架子上",
+  "curriculum": [
+    "國 Cb-IV-1",
+    "數 A-7-7",
+    "社 地Ad-IV-3"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 6,
+  "status": "published",
+  "zone": "greyford",
+  "giver": "林妮",
+  "note": "架子中間空了一格。書塔借走的《渡口簿》，二十五年沒有還。",
+  "needs": [
+    "done:m7-five-doors"
+  ],
+  "cast": {
+    "granny-ink": "汀娜",
+    "hemm": "赫姆",
+    "linnie": "林妮"
+  },
+  "beats": [
+    {
+      "object": "linnie-grey",
+      "at": "a01",
+      "until": "b01",
+      "objective": "有人從西邊走來，懷裡抱著一包東西。到界石去接她"
+    },
+    {
+      "object": "water-gauge",
+      "at": "b01",
+      "until": "d01",
+      "objective": "到碼頭的石階旁打開簿子，照著上面寫的看看水尺"
+    },
+    {
+      "object": "roll-shelf",
+      "at": "d01",
+      "objective": "線縫好了。回名冊人家，把簿子放回架子上"
+    }
+  ],
+  "adds": [
+    {
+      "id": "linnie-grey",
+      "kind": "npc",
+      "sprite": "apprentice",
+      "name": "林妮",
+      "at": [
+        4,
+        19
+      ],
+      "talk": [
+        "她的墨水瓶只剩一個。「另外四個？路上請人家載我，就拿去換了。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "roll-shelf",
+      "talk": [
+        "《渡口簿》靠在中間，封面上有一個擦不掉的紅印。整排簿子站得比早上直。"
+      ]
+    },
+    {
+      "object": "water-gauge",
+      "talk": [
+        "第八級旁邊多了一行粉筆字：「過了這裡不要等。」是赫姆寫的，他說每年春天他會來描深一點。"
+      ]
+    },
+    {
+      "object": "linnie-grey",
+      "talk": [
+        "「汀娜婆婆問我，書塔的伙食好不好。我說我們吃飯都不講話。她就又給我一顆糖。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "太陽剛碰到坡頂的時候，葛瑞把頭轉向西邊。「有人來了。」他說，「一個，年輕，左腳起了水泡。」你們什麼也沒看見。過了一會兒，界石旁邊真的有一個人影，走三步，停一下，懷裡抱著一包東西。",
+      "en": "The sun was touching the hill when Gray turned his head. \"Someone is coming,\" he said. \"Young, with a blister on the left foot.\" After a while you saw a figure by the boundary stone, holding a bundle.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "是林妮！她頭髮上那枝筆我認得！",
+      "en": "It is Linnie! I know that pen in her hair!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "tale",
+      "title": "林妮從送水的窗口爬出來",
+      "text": "林妮站在界石外面，不肯再往前走。\n\n她是書塔的抄寫士，你三年級就認識她了。她說話很快，寫字很慢，腰帶上本來掛著五個墨水瓶，現在剩一個。她的靴子全是泥，灰綠色的短袍破了一道口子，用別針別著。那一包東西她抱在胸口，外面包著油布，油布外面包著她自己的圍巾，她的脖子露在風裡，凍得通紅。\n\n「我可以進去嗎？」她問。\n\n你指指界石最底下那一行字。進來的人，都算我們的。她念了一遍，還是不動。\n\n「我說完你們再決定。」她說，然後就一口氣說下去了。\n\n老師把書塔關起來了。這個你知道，去年夏天，賽勒斯把門鎖上，把編年史收走，說外面的字一直在掉，塔裡的字不可以再借出去。你不知道的是後來。後來他連窗戶也關了，一扇一扇拿木條釘起來，自己釘，釘到手指頭流血，也不肯讓別人幫忙。十幾個抄寫士在裡面抄書，從早抄到晚，吃飯都沒有聲音。\n\n十二月，晚梨村那邊的路一句一句通了，消息傳回長明城。諾拉在廚房裡把聽來的路念給大家聽，念到最後一句，念出一個地名，灰渡。林妮正在洗碗，手停在水裡。\n\n「我認得這兩個字。」林妮說，「我每年都寫。書庫最底下那一格，灰渡，《渡口簿》，核對中。寫了那麼多次，我從來沒有想過，那是一個地方，裡面有住人。我去把它找出來，抱去問老師，可不可以還給人家。他說，還沒有核對完。我問還要多久，他說，快了。」\n\n「他沒有騙人。」她趕快又說，「他真的有在核對。他把別的事都放下了，坐在那裡對了三個晚上，眼睛都看不清楚了，還在對。我站在旁邊看，我想，再對下去，他一輩子都還不出去了。」\n\n有一扇很小的窗，在廚房，是從前送水用的，老師忘了釘。林妮把簿子包好，用繩子先放下去，然後把自己也塞出去。塞到一半卡住了，是諾拉在裡面推她。諾拉一邊推一邊哭，一邊說妳要吃飽再走。\n\n「我走了十一天。」林妮說，「路上碰到伯恩，他騎馬載了我四天。他不敢進來，他在白石頭那邊等，他說他進來過最後一次，是出去送信。」\n\n她說完了，喘了一大口氣，白白的，馬上散在風裡。界石裡面的煙不會動，界石外面她呼出來的氣會動，你從來沒有這樣看過這兩樣東西靠得這麼近。\n\n「還有一件事。」她把那包東西抱得更緊，聲音忽然變小，「借書的人不是我，那年我還沒有出生。可是這六年，每年盤點，都是我收的帳。我每年都看見它。第一年我問過，學姊說，寫『核對中』就好了，我就寫。後來我不用問了，看也不用看，手自己會寫。我字寫得很漂亮。」\n\n她低下頭。圓圓的鼻尖上沾著一塊墨。\n\n「我寫了六次。」林妮說，「有人每年春天問，我每年春天寫得漂漂亮亮的。」",
+      "glossary": [
+        {
+          "word": "盤點",
+          "meaning": "把東西一樣一樣數過，看有沒有少"
+        }
+      ],
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "有人從你後面走過去。是汀娜。她走到界石旁邊，伸出手，沒有去接那包東西，先去摸林妮的手。她摸了左手，又摸右手，皺起眉頭。",
+      "en": "Someone walked past you. It was Tina. She went up to the stone and reached out, not for the bundle, but for Linnie's hands. She felt the left one, then the right, and frowned.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "手怎麼這麼冰。妳先吃一顆糖。……不要站在那裡，進來，進來坐。",
+      "en": "Your hands are like ice. Have a candy first. Do not stand there. Come in, come in and sit down.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "林妮嘴裡含著糖，跨過界石，眼淚就掉下來了。她一哭，糖就從左邊跑到右邊，說話含含糊糊的。小龍很認真地聽，替她翻譯：「她說，橘子口味的。」",
+      "en": "With the candy in her mouth, Linnie stepped past the stone, and then she began to cry. It was hard to understand her. The dragon listened carefully and explained, \"She says it is orange.\"",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你們在碼頭的石階上打開油布。裡面是一本很厚的簿子，封面用魚皮包過，摸起來粗粗的。中間蓋著一個紅印：「核對中」。縫書的線斷了，一翻開，最前面幾頁就掉出來，散在石階上。",
+      "en": "You opened the oilcloth on the quay steps. Inside lay a thick book with a rough cover of fish skin and a red stamp, \"Still checking.\" Its thread had broken, and the first pages slid out onto the stone.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "mend",
+      "prompt": "開頭的一頁裂成幾片，順序亂了。讀讀看，把它接回去",
+      "title": "《渡口簿》第一頁",
+      "cols": 1,
+      "pieces": [
+        "我是寫這本的第一個人。我",
+        "不會寫文章，我會看水。河會",
+        "漲，會退，也會搬家。寫錯的",
+        "地方，後面的人請改，不用問",
+        "我。改的人把名字寫在旁邊，",
+        "讓再後面的人，知道要問誰。"
+      ],
+      "explanation": "「我」接「不會寫文章」，「河會」接「漲」，「寫錯的」接「地方」，「不用問」接「我」，「寫在旁邊」接「讓再後面的人」。第一個人一開頭就先請別人來改他。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "passage",
+      "title": "《渡口簿》",
+      "text": "（從長明曆二百零五年寫到四百零五年，十一個人接著寫。）\n\n【第一個人】\n河每一百年上下，搬一次家。老人說，一百一十八年搬過一次，水漲九級。\n二百二十一年，我自己看見，十級。\n凡大水，風必先停。風停三日之內，水必至。\n\n　　〔第三個人改〕二百二十一年不是十級，是十一級。我爺爺在牆上刻了線，我去量過。\n\n【第六個人】\n三百二十九年，十級。\n水過第八級，不可等。先搬高處，搬錯了，大不了再搬回來。\n\n　　〔第七個人加〕有人笑我們白搬。讓他笑。\n\n【第九個人】\n退三級，不可下去打水。河翻身，都翻兩次。\n第一次在夜裡，第二次在早上，太陽出來以後。第二次來得快。\n等滿一日一夜，才可以下去。\n\n【第十一個人】\n以上都對。我沒有見過大水，我只負責把字描深一點，讓後面的人看得清楚。\n字太擠了，明年換一本新的。　汀娜\n\n（書塔的人夾在裡面的一張紅紙條，字跡很小，很整齊。）\n第一位寫十級，第三位改十一級，何者為是？三百二十九年一條，未見旁證。\n未查清以前，不敢寄還，恐以訛傳訛。　賽勒斯",
+      "glossary": [
+        {
+          "word": "旁證",
+          "meaning": "從別的地方找來，可以一起證明的東西"
+        },
+        {
+          "word": "以訛傳訛",
+          "meaning": "把錯的事一直傳下去"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-river-register-b03-1",
+          "level": "retrieve",
+          "prompt": "二百二十一年那次大水，第三個人為什麼把十級改成十一級？",
+          "choices": [
+            "他覺得第一個人的字寫得不好",
+            "他問了書塔的人，書塔這樣說",
+            "他去量過爺爺在牆上刻的線",
+            "他自己親眼看見水漲到那裡"
+          ],
+          "answer": 2,
+          "explanation": "「我爺爺在牆上刻了線，我去量過。」他不是隨便改，他說得出來自己是怎麼知道的。"
+        },
+        {
+          "id": "m7-river-register-b03-2",
+          "level": "infer",
+          "prompt": "賽勒斯為什麼一直沒有把簿子寄還？",
+          "choices": [
+            "有兩個數目不一樣，他怕把錯的寄出去",
+            "他忘了這本簿子放在哪裡",
+            "他想把簿子留在書塔裡，自己看",
+            "他覺得灰渡的人不會再來要了"
+          ],
+          "answer": 0,
+          "explanation": "紅紙條上寫「何者為是」「未查清以前，不敢寄還」。他怕錯的事一直傳下去。可是十級還是十一級，都比八級高，都要搬。"
+        },
+        {
+          "id": "m7-river-register-b03-3",
+          "level": "interpret",
+          "prompt": "簿子裡有人改，有人加，也有人只把字描深。這本簿子為什麼可以寫二百年？",
+          "choices": [
+            "因為第一個人寫得很完整，不用再改",
+            "因為每個人都怕寫錯，不敢多寫",
+            "因為每個人都知道後面還有別人會讀",
+            "因為鎮上規定，每個人都要寫一頁"
+          ],
+          "answer": 2,
+          "explanation": "第一個人就說「寫錯的地方，後面的人請改」，汀娜也說「讓後面的人看得清楚」。他們寫的時候，都在想還沒有來的那個人。"
+        },
+        {
+          "id": "m7-river-register-b03-4",
+          "level": "evaluate",
+          "prompt": "賽勒斯要簿子全對才還，第一個人說寫錯了請後面的人改。哪一個說法最合理？",
+          "choices": [
+            "寫錯了會害人，所以全對以前不該給別人看",
+            "錯了也沒關係，反正沒有人會認真讀",
+            "有疑問就寫在旁邊，讓用的人先有得用",
+            "應該兩本都燒掉，重新寫一本新的"
+          ],
+          "answer": 2,
+          "explanation": "賽勒斯怕錯，有他的道理。可是鎮上每一天都在用這本簿子。把疑問寫在旁邊一起還回去，兩件事就都做到了。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "我寫的。……我描了四十年。我居然描到不會背。",
+      "en": "I wrote that. For forty years I drew over those words to make them dark. And I never learned them by heart.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "汀娜把手指放在自己的名字上。「明年換一本新的」，她在四百零五年春天寫下這一句，秋天書塔就來借了。新的那本買好了，還放在架子上，第一頁是白的，她等舊的回來，要照著抄。",
+      "en": "Tina put her finger on her own name. She had written \"Next year, a new book\" in the spring of 405. The new one was still on her shelf, its first page blank. She had been waiting for the old one, so she could copy it.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "tale",
+      "title": "新簿子的第一頁是白的",
+      "text": "汀娜真的把新簿子拿來了。\n\n她走得很快，不到一碗湯的時間就來回一趟，手上抱著一本嶄新的簿子，封面也是魚皮，還聞得到一點腥味。她把兩本並排放在石階上，一本新得發亮，一本舊得像一塊木頭。\n\n「我買了兩本，一本六枚銅幣，老闆算我十枚。」她說。買東西的事她記得好清楚，「我想，等舊的回來，我就坐下來抄。一天抄一頁，抄到開春剛好抄完，我連筆都削好了，削了十二枝。」\n\n她翻開新簿子的第一頁。白白的，只有左上角一個小小的墨點，是有人把筆放下去，又拿起來了。\n\n「後來我想，先寫一點記得的也好。」汀娜看著那個墨點，「坐下來，一個字也寫不出來。我每年都在描，一筆一筆描得那麼仔細，你問我第三級是什麼，第八級是什麼，我說，在簿子裡啊，去查就有了。」\n\n林妮把臉湊近那一頁。她在書塔抄了六年多的書，一天抄三十頁，一個錯字都沒有。她問汀娜，描字的時候，是不是只看筆畫？\n\n「只看筆畫。」\n\n「我也是。」林妮說。\n\n兩個人蹲在那裡，看著那個墨點。一個七十五歲，一個二十三歲，頭髮上都插著筆，鼻子上都有墨。\n\n「水來的第二天，」汀娜忽然說，「有人跑來問我，汀娜，會漲到哪裡？我說，我去查。我真的走到架子前面去了，伸手去拿。」她把手伸出來，在空中抓了一下，「我站在那裡，想了好一會兒，才想起來，它不在。」\n\n小龍把下巴放到她的膝蓋上。\n\n「我那天騙了人。」汀娜說，「我說，我查過了，不會太高。我怕大家慌。」\n\n石階底下，河水平平的，一動也不動。沒有人說不要緊，也沒有人說都怪妳。過了一會兒，林妮把自己最後那個墨水瓶從腰帶上解下來，放在新簿子旁邊，又從頭髮上抽出一枝筆。\n\n「一天抄一頁。」林妮說，「今天的份，我先幫妳抄。妳念給我聽，不要看，用念的。」\n\n汀娜清一清喉嚨。\n\n「我是寫這本的第一個人。」她念，「我不會寫文章……」\n\n「慢一點，」林妮說，「我這次想聽懂再寫。」",
+      "glossary": [
+        {
+          "word": "描",
+          "meaning": "照著原來的筆畫再寫一次"
+        }
+      ],
+      "next": "c01"
+    },
+    "c01": {
+      "type": "choice",
+      "prompt": "水尺就刻在第三級石階旁邊，平常的水面是零，往上一級一級，到十二。要是那年冬天簿子在架子上，水到第幾級，你會叫大家搬到坡上？",
+      "options": [
+        {
+          "text": "八級。簿子說過了八級就不要等。",
+          "next": "c02a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "level-eight"
+            }
+          ]
+        },
+        {
+          "text": "九級。前三次最小的那次，就是九級。",
+          "next": "c02b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "level-nine"
+            }
+          ]
+        },
+        {
+          "text": "十級。早搬兩天，屋子裡的東西都要丟掉。",
+          "next": "c02c",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "level-ten"
+            }
+          ]
+        }
+      ]
+    },
+    "c02a": {
+      "type": "narration",
+      "text": "一月八日早上，水就到第八級了。那天坡下還有兩百多個人，路還露在水面上，用走的就可以上去，推車也過得去。約恩搬得最早的那幾家，就是在那天早上走的，他們只弄溼了鞋子。",
+      "en": "The water reached step eight on the morning of January 8. The road was still dry enough to walk. The few families who moved with Yorn that morning only got their shoes wet.",
+      "next": "c03"
+    },
+    "c02b": {
+      "type": "narration",
+      "text": "一月九日，水到九級。渡船還有兩趟，路已經看不見了，要扶著繩子走。那天搬的人，鍋子和棉被都頂在頭上。來得及，只是每個人都要多走一趟，回去背走不動的人。",
+      "en": "The water reached step nine on January 9. The road was gone, and people held on to a rope. They carried pots and blankets on their heads. There was still time, but everyone had to go back once more to carry someone.",
+      "next": "c03"
+    },
+    "c02c": {
+      "type": "narration",
+      "text": "一月十日，水到十級。那天下午渡船的繩子斷了。鍋子、椅子都保住了，可是搬東西的人泡在水裡，手凍得抓不緊。你看著刻痕想，差兩級，才兩個手掌那麼高。",
+      "en": "The water reached step ten on January 10. That day the ferry rope broke. You might have saved the pots and chairs. But the people carrying them would be in the cold water. The two steps were only as high as two hands.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "tale",
+      "title": "退三級",
+      "text": "赫姆一直站在石階最上面，沒有下來。\n\n他是看水尺的人。從前每天早上、中午、晚上，他都要走到這裡來，彎下腰看一眼，回去把數目寫在井邊的木板上。他什麼都想起來了，想起木板，想起粉筆放在哪一個口袋，今天早上到現在，他繞著水尺走過六次，每次都繞過去。\n\n「你念給我聽。」他對你說，「我不看，你念就好。」\n\n你蹲在第三級石階旁邊，把手伸進冷冰冰的風裡，去摸石頭上的刻痕。每一道旁邊都有粉筆寫的日子。\n\n「八日，八級。九日，九級。十日，十級。」你念，「十一日，十二級。」\n\n「一天漲了兩級。」赫姆說，「再來呢？」\n\n「十二日清早，九級。」\n\n「退了三級。」\n\n「退了三級。」\n\n赫姆把帽子脫下來，在手上轉。他轉了兩圈，跟你要那本簿子。林妮雙手捧著遞上去。他翻開來，他識字不多，要用指頭指著，一個字一個字念。他找到了第九個人寫的那一段。\n\n「退三級，」他念，「不可下去打水。」\n\n他停了一下，換一口氣。\n\n「河翻身，都翻兩次。第一次在夜裡，第二次在……」\n\n赫姆不念了。\n\n他的手指還停在那一行上面。大家都在石階上，有人站著，有人坐著，巴特、珮娜、艾妲、炘妮，每一個人都聽見了。沒有人問他後面是什麼。\n\n你先看見的是水井。井邊那個水桶還停在半空中，水從桶口流出來，流到一半，彎彎的，夕陽照在上面，紅紅的，很漂亮。再過去是晒衣繩，七件上衣，袖子伸得直直的。再過去是麵包店，窗臺上五個麵包。所有的東西都跟早上一模一樣，是那一天早上，太陽剛剛出來的時候。\n\n井邊的木板上，粉筆字還在：「可以打水，可以晒衣服了。」\n\n珮娜把圍裙拉起來，擦了擦手。她的手是乾的。\n\n「那天早上看水尺的是洛嘉。」過了一會兒，赫姆說，「我徒弟。我坐船走的，十號走的。走以前我教她，她十六歲，學得很快。我說，退了就寫退了，漲了就寫漲了，一級也不要寫錯。她沒有寫錯，她一級也沒有寫錯。」\n\n他把帽子戴回去，戴得太低，蓋住了眼睛。\n\n林妮站在石階底下，臉白白的，兩隻手還保持著捧書的樣子。她的嘴唇在動，她在數。你知道她在數什麼，她在數那六年，一年，一年，哪一年春天，她本來可以寫別的字。可是那個冬天的時候她才五歲，在很遠的地方，還不會拿筆。你想告訴她這件事，又覺得她自己也知道。\n\n汀娜從石階上慢慢走下來。她走過赫姆旁邊，把他的帽子往上推了一推，讓他看得見路。她走到林妮面前，把那雙空空的手合起來，包在自己的手裡。\n\n「糖還有。」汀娜說，「一人一顆，不要客氣。」\n\n她從口袋裡把糖全部掏出來，一個一個分，分到羅德元帥也有一顆。天快黑了，大家站在石階上，誰也沒有走，安安靜靜地吃糖。",
+      "glossary": [
+        {
+          "word": "刻痕",
+          "meaning": "用刀刻出來的痕跡"
+        }
+      ],
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "對不起。……我不知道要跟誰說，我就跟你們每一個都說。對不起。",
+      "en": "I am sorry. I do not know who I should say it to, so I will say it to all of you. I am sorry.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "hemm",
+      "text": "妳把書帶回來了。走了十一天，腳都破了。……妳先坐下，把鞋子脫掉。",
+      "en": "You brought the book back. Eleven days on foot, and look at your feet. Sit down first. Take off those boots.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "海瑟燒了熱水，給林妮泡腳。汀娜把散掉的頁一張一張疊好，跟晒衣繩借了一截線，穿針，重新縫起來。她的眼睛花了，線老是穿不過針孔，林妮湊過去幫她，兩個人的頭碰在一起。",
+      "en": "Hazel warmed some water for Linnie's feet. Tina put the loose pages in order and sewed them together again. She could not get the thread through the needle, so Linnie leaned over to help, and their heads bumped.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "封面上那個紅印，林妮用溼布擦，用麵包屑擦，還用指甲去刮，刮得魚皮都起毛了，印子還是在。「不要擦了。」汀娜說，「它在外面走了二十五年，總要有一點樣子。」",
+      "en": "Linnie tried to clean off the red stamp with a wet cloth, with bread, and with her nail. It would not come off. \"Leave it,\" said Tina. \"It has been away for twenty-five years. Let it look like it.\"",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "老師的紅紙條呢？要不要拿掉？",
+      "en": "What about the teacher's red note? Should I take it out?",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "choice",
+      "prompt": "紅紙條上寫著「何者為是」。汀娜說，你們兩個決定。你覺得……",
+      "options": [
+        {
+          "text": "留著，夾在原來那一頁。他問的也是一個問題。",
+          "next": "d05a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "note-keep"
+            }
+          ]
+        },
+        {
+          "text": "請林妮帶回去，告訴他答案：十一級，牆上的線還在。",
+          "next": "d05b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "note-return"
+            }
+          ]
+        }
+      ]
+    },
+    "d05a": {
+      "type": "narration",
+      "text": "汀娜說好，拿筆在紅紙條旁邊寫：「十一級。線還在牆上，歡迎來量。」這樣他就變成第十二個在簿子上寫字的人了。林妮看著，笑了一下，說老師要是知道了，會先說這行字寫得太斜。",
+      "en": "Tina agreed. Next to the red note she wrote, \"Eleven. The line is still on the wall. Come and measure it.\" That made Cyrus the twelfth person to write in the book. Linnie smiled for the first time that day.",
+      "next": "d06"
+    },
+    "d05b": {
+      "type": "narration",
+      "text": "柯爾記得那面牆，就在他家後面。你們提著燈去看，刻痕還在，爬滿了乾掉的草。林妮量了三遍，在紅紙條背面寫：「十一級。學生親自量過。」她把「親自」兩個字寫得特別大。",
+      "en": "Cole knew the wall. You took a lamp and found the line under some dry grass. Linnie measured it three times. On the back of the red note she wrote, \"Eleven. I measured it myself.\" She made the word \"myself\" very big.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "簿子還沒有放回去。赫姆洗了手，把手擦乾，坐到汀娜的椅子上，說他也有一條要寫。他的字很大，一筆一筆像在釘釘子，寫了好久，寫完推給你，請你看看有沒有錯字。",
+      "en": "The book was not ready for the shelf yet. Hemm washed his hands and sat down in Tina's chair. He had something to add. His letters were big, and he wrote as if he were hammering nails. Then he asked you to check it.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "passage",
+      "title": "赫姆寫的一條",
+      "text": "四百一十三年一月，十二級。最高。\n\n六日，風停。\n七日夜，水來。\n十一日，十二級。\n十二日清早，退三級。鎮上的人下去打水了。\n簿子不在架子上。\n\n第九個人寫得對。\n寫錯的地方，後面的人請改。寫對的地方，請你念出來，念給大家聽，不要只放在架子上。\n\n　　　　　　看水尺的赫姆寫，徒弟洛嘉量的",
+      "questions": [
+        {
+          "id": "m7-river-register-d07-1",
+          "level": "infer",
+          "prompt": "赫姆只寫「簿子不在架子上」，沒有寫是誰借走的。你覺得最可能的原因是什麼？",
+          "choices": [
+            "他不知道是誰借走的",
+            "他要留下有用的事，沒有要罵誰",
+            "簿子上寫字的地方已經不夠了",
+            "林妮請他不要寫出書塔的名字"
+          ],
+          "answer": 1,
+          "explanation": "林妮就坐在旁邊，封面上也蓋著「核對中」，他當然知道。他寫的是一個看水尺的人覺得有用的事：那時候沒有書可以查。"
+        },
+        {
+          "id": "m7-river-register-d07-2",
+          "level": "interpret",
+          "prompt": "最後一行，他為什麼要寫「徒弟洛嘉量的」？",
+          "choices": [
+            "數目要是錯了，就要怪洛嘉",
+            "洛嘉的字比較漂亮，他想借她的名字",
+            "數目是她量的，該有她的名字",
+            "簿子規定，一定要兩個人簽名"
+          ],
+          "answer": 2,
+          "explanation": "第一個人說過，寫的人要把名字留下來。洛嘉每一天都量了，一級也沒有寫錯，所以這一條也是她寫的。"
+        }
+      ],
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "你一個錯字也沒有找到。汀娜接過去，翻到封底裡面，寫了一行小字：「四三一年一月十二日，還。」寫完吹了兩口氣。林妮也跟著吹，她們兩個寫完字都會吹兩口氣。",
+      "en": "You found no mistakes. Tina turned to the inside of the back cover and wrote, \"Returned, January 12, 431.\" She blew on the ink twice. So did Linnie. They both had the same habit.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "架子上的空格剛好一本簿子那麼寬。汀娜把簿子推進去，推到底，咚的一聲，整排簿子都靠緊了。架子頂上的灰掉下來，大家滿頭都是。小龍第一個打噴嚏，後面跟著一串，連站在門口的羅德元帥也打了一個。",
+      "en": "The gap on the shelf was just one book wide. Tina pushed the book in until it knocked against the wall. Dust came down on everyone. The dragon sneezed first, and then the rest, even Marshal Rhodes at the door.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "它回家了，灰塵都嚇一跳！",
+      "en": "It came home, and even the dust jumped!",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "林妮坐在寫著「貓」的鋪位旁邊，抱著膝蓋。她說她過兩天就要回去，諾拉還在裡面，老師的手指頭也還沒有好。她只從那扇窗爬出來過，不知道往裡面塞，會不會比較容易。",
+      "en": "Linnie sat on the floor beside the bed marked \"Cat.\" She had to go back in a day or two, she said. Nora was still inside, and her teacher's fingers had not healed. She wondered if it was easier to climb in than out.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "我要怎麼跟老師說呢？……先說我把書還了，還是先說水漲到十二級？",
+      "en": "What will I tell him? Should I first say that I gave the book back? Or that the water rose to twelve?",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "你們還在想，汀娜忽然抬起頭來。她看著靠牆那張小桌子，看著桌上那疊練字的紙，數了數屋裡的人。「那個姑娘呢？」她問，「早上站在門口，說靴子髒的那個。糖我留了一顆給她。」",
+      "en": "You were still thinking when Tina looked up at the little desk by the wall and counted the people in the room. \"Where is that young woman?\" she asked. \"The one with the dirty boots. I saved a candy for her.\"",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "book-is-home",
+      "title": "渡口簿放回架子上了",
+      "entry": "林妮從書塔送水的窗口爬出來，走了十一天，把《渡口簿》還給灰渡。簿子上寫著，水過八級要搬，退三級不可以下去打水。那年冬天，架子上是空的。赫姆把那五天的水寫進簿子裡，也寫上徒弟洛嘉的名字。汀娜在封底寫：四三一年一月十二日，還。"
+    }
+  }
+}

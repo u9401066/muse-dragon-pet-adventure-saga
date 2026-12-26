@@ -59,6 +59,7 @@ import m7BedsAndBoats from './m7-beds-and-boats.json';
 import m7FiveDoors from './m7-five-doors.json';
 import m7LampLog from './m7-lamp-log.json';
 import m7ReadDoors from './m7-read-doors.json';
+import m7RiverRegister from './m7-river-register.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
@@ -309,6 +310,7 @@ export const files: readonly unknown[] = [
   m7FiveDoors,
   m7LampLog,
   m7ReadDoors,
+  m7RiverRegister,
   q3AfraidOfDark,
   q3AhoyDownstream,
   q3AlwaysEast,
