@@ -4076,3 +4076,197 @@
 - 姿態與脾氣：愛笑，手停不下來；聽不懂就直接問
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a cheerful medieval village girl of seventeen, squarish round face with a cold-red nose, dark brown loose braid, grey-green long coat, brick-red scarf wrapped three times, mittens on a string around her neck, a cloth bag of small wooden tags in her arms`
+
+## 六年級主線的新人物（7 人）
+
+出場順序與戲分見 [`main-g6.md`](main-g6.md)。拉斯和尼可四年級先出場，兩份條目一樣，合併時留一份就好。伊蓮、瑪芮、羅德前面已有設定，六年級要跟主角面對面，立繪請優先畫。
+
+### 拉斯 `las`
+〈晚鐘號〉。燈船廚子。從海裡被救上來的人（Q4-3）。六十五歲，男，1.74 公尺。
+- 臉與髮：灰白的短鬍子，右邊眉毛有一道白疤，手很大
+- 衣著：油布圍裙，粗毛線衣，袖口縫了又縫
+- 隨身物：長柄鍋勺；空的錫杯掛在腰上
+- 姿態與脾氣：煮飯的時候很吵，不煮飯的時候一句話也不說
+- 地圖：正面立牌一張（先借用 `man`）
+- 外觀：`a stocky medieval ship's cook of sixty-five, short grey-white beard, a pale scar through the right eyebrow, large hands, oilcloth apron over a mended wool jumper, long-handled ladle, a tin cup hanging at his belt`
+
+### 佩格 `peg`
+
+每次都排最後的太太。五十五歲，女，1.70 公尺。
+
+- 臉與髮：瘦長臉，灰褐色頭髮用布條綁在後面
+- 衣著：洗得發白的藍布裙，袖子捲到手肘
+- 隨身物：一疊洗乾淨、摺成四方形的空麻袋
+- 姿態與脾氣：「你先，你先。」說不出自己為什麼要帶這麼多袋子
+- 關係：後來保管衡塔三把鑰匙中的一把
+- 立繪：neutral、sad
+- 外觀：`a tall thin village woman of fifty-five, long narrow face, greying brown hair tied back with a cloth strip, faded blue work dress, rolled sleeves, holding a neat square stack of folded empty sacks`
+
+### 羅倫 `lorren`
+
+摔斷腿、扛著麥子逃走的爸爸。三十八歲，男，1.82 公尺。
+
+- 臉與髮：寬肩膀，圓鼻子，褐色短鬍子
+- 衣著：外套補了四塊不同顏色的布
+- 隨身物：夾板和一根樹枝做的拐杖
+- 姿態與脾氣：不太敢看人；說到孩子就抬起頭
+- 關係：一個太太、四個孩子
+- 立繪：neutral、sad
+- 外觀：`a big shy farmer of thirty-eight, broad shoulders, round nose, short brown beard, coat mended with four differently coloured patches, one leg in a wooden splint, a branch crutch`
+
+### 奧斯卡 `oscar`
+
+星塔山腳下做木桶的人。五十二歲，男，1.74 公尺。
+
+- 臉與髮：圓臉，淡褐色頭髮很稀，笑的時候眼睛先笑
+- 衣著：皮圍裙，左邊袖子摺起來別好
+- 隨身物：把手纏了布條的鐵鎚、木桶的鐵圈
+- 姿態與脾氣：慢，坐得很穩；等別人把話說完
+- 關係：十五年前在市集的橋上失去左手；三個孫子
+- 立繪：neutral、smile
+- 外觀：`a calm cooper of fifty-two, round face, thin light brown hair, smiling eyes, leather apron, left sleeve neatly folded and pinned at the forearm, a cloth-wrapped hammer in his large right hand`
+
+### 艾咪 `amy`
+
+書塔抄得最快的學徒。十三歲，女，1.52 公尺。
+
+- 臉與髮：細長的眼睛，兩條細辮子
+- 衣著：灰色學徒袍，袖口全是墨
+- 隨身物：一枝削得很細的筆；十根手指有八根是黑的
+- 姿態與脾氣：手很快，話很短，說話先看一下紙
+- 關係：牆上第十一個名字
+- 立繪：neutral、surprise
+- 外觀：`a quick quiet scribe apprentice girl of thirteen, narrow eyes, two thin braids, grey apprentice robe with ink-stained cuffs, eight black fingertips, a finely cut quill`
+
+### 伊索德 `isolde`
+
+希爾薇的養母，住在長明城北坡。七十幾歲，女，1.56 公尺。
+
+- 臉與髮：頭髮全白，梳得很整齊，戴一副小圓眼鏡
+- 衣著：深綠色羊毛裙，圍裙口袋裡放著針線
+- 隨身物：一件很小的舊襯衣
+- 姿態與脾氣：說話慢，手一直在做事；先請人坐，再問事情
+- 關係：把希爾薇養大
+- 立繪：neutral、gentle
+- 外觀：`a neat old seamstress in her seventies, white hair combed into a bun, small round glasses, dark green wool dress, apron pocket with needle and thread, holding a very small old linen shirt`
+
+### 尼可 `nico`
+〈晚鐘號〉。打燈的人。二十七歲，男，1.76 公尺（`cast-reuse.md` 寫的 28 歲是五年級）。
+- 臉與髮：瘦長臉，亂亂的淺色短髮，眼睛下面有睡不夠的影子
+- 衣著：深藍毛衣，手指露出來的手套
+- 隨身物：一本打燈的簿子，用線綁著的炭筆
+- 姿態與脾氣：說話前先數一下拍子；很怕漏掉
+- 地圖：正面立牌一張（先借用 `sailor`）
+- 外觀：`a slim young medieval signal keeper of twenty-seven, long face, messy light short hair, tired eyes, dark blue jumper, fingerless gloves, a small logbook with a charcoal stick tied on by string`
+
+## 六年級地圖上的鎮民（18 人）
+
+配合五座塔的地圖。只需要地圖立牌，沒有立繪；畫好以前先借用通用小人。
+### 約恩 `yorn`
+〈星塔〉。每年冬天都把桌子搬上二樓的老人。六十八歲，男，1.68 公尺。
+- 臉與髮：寬額頭，鼻子凍得紅紅的，白髮剪得很短
+- 衣著：羊皮背心，膝蓋綁著厚布
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`an old mountain villager of sixty-eight, wide forehead, cold-red nose, cropped white hair, sheepskin vest, cloth wrapped around both knees`
+### 維達 `veda`
+〈書塔〉。廚房的女孩，從前住過有窗的房間。十六歲，女，1.60 公尺。
+- 臉與髮：圓臉，褐色頭髮包在布巾裡，手泡得紅紅的
+- 衣著：淺灰洋裝，圍裙口袋裝著幾顆豆子
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a gentle kitchen girl of sixteen, round face, brown hair under a cloth, water-reddened hands, pale grey dress, apron pocket with a few beans`
+### 扛空袋子的叔叔 `queue-man`
+〈衡塔〉。替全鎮來排隊的人。四十歲，男，1.76 公尺。
+- 臉與髮：長腿，瘦臉，鬍子好幾天沒刮
+- 衣著：走到褪色的褐色外套，肩上三個空麻袋
+- 地圖：正面立牌一張（先借用 `man`）
+- 外觀：`a long-legged farmer of forty, lean unshaven face, faded brown coat, three empty sacks over his shoulder`
+### 排隊的小女孩 `queue-girl`
+〈衡塔〉。跟著家人排隊，正在數帽子。七歲，女，1.18 公尺。
+- 臉與髮：圓臉，兩撮短短的馬尾
+- 衣著：姊姊留下來的長外套，袖子捲了三圈
+- 地圖：正面立牌一張（先借用 `girl`）
+- 外觀：`a curious girl of seven, round face, two short pigtails, an oversized hand-me-down coat with sleeves rolled three times`
+### 煮湯的太太 `queue-cook`
+〈衡塔〉。在隊伍旁邊煮湯的人。五十歲，女，1.60 公尺。
+- 臉與髮：紅臉頰，頭髮用一根小木棒固定
+- 衣著：灰藍裙子，抹布搭在肩上
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a warm village woman of fifty, red cheeks, hair pinned with a small wooden stick, grey-blue dress, dishcloth over one shoulder, ladle in hand`
+### 趕柴車的叔叔 `wood-carter`
+〈星塔〉。每年替葛蘭送一車木柴。四十五歲，男，1.74 公尺。
+- 臉與髮：方臉，眉毛上結著霜
+- 衣著：厚羊毛外套，皮手套
+- 地圖：正面立牌一張（先借用 `man`）
+- 外觀：`a cheerful wood carter of forty-five, square face, frost on his eyebrows, thick wool coat, leather mittens`
+### 賣熱栗子的女孩 `chestnut-girl`
+〈星塔〉。在市集賣栗子。十歲，女，1.36 公尺。
+- 臉與髮：鼻子凍紅，頭髮塞在毛線帽裡
+- 衣著：紅褐色短斗篷，指頭露出來的手套
+- 地圖：正面立牌一張（先借用 `girl`）
+- 外觀：`a lively market girl of ten, cold-red nose, hair tucked in a knitted cap, russet short cape, fingerless gloves, a paper cone of roasted chestnuts`
+### 披著毛線披肩的太太 `shawl-woman`
+〈星塔〉。三個村子裡養羊的人。五十五歲，女，1.58 公尺。
+- 臉與髮：臉上很多笑紋，灰髮編成一圈
+- 衣著：自己織的條紋大披肩
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a mountain shepherd woman of fifty-five, many smile lines, grey braid wound around her head, large striped hand-knitted shawl`
+### 提水的小學徒 `water-apprentice`
+〈書塔〉。最小的學徒，怕黑。九歲，女，1.30 公尺。
+- 臉與髮：大眼睛，齊耳短髮
+- 衣著：灰色學徒袍，下襬太長，用繩子綁高
+- 地圖：正面立牌一張（先借用 `girl`）
+- 外觀：`the youngest scribe apprentice, a girl of nine, large eyes, ear-length bob, grey apprentice robe tied up with string, carrying a small water bucket`
+### 送紙來的阿姨 `paper-carrier`
+〈書塔〉。一個月送兩車紙。四十八歲，女，1.65 公尺。
+- 臉與髮：晒得很健康的臉，頭髮剪短
+- 衣著：土黃色外衣，手臂綁著皮護套
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a sturdy paper carter woman of forty-eight, tanned face, short hair, ochre jacket, leather forearm guards`
+### 掃落葉的老先生 `leaf-sweeper`
+〈書塔〉。小時候住在賽勒斯家的攤子旁邊。七十四歲，男，1.62 公尺。
+- 臉與髮：背有點駝，白鬍子修得很整齊
+- 衣著：深綠舊外套，草帽
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`an old gardener of seventy-four, slightly stooped, neat white beard, worn dark green coat, straw hat, long broom`
+### 扛木頭的船工 `dock-worker`
+〈潮塔〉。造大船的人。三十六歲，男，1.80 公尺。
+- 臉與髮：粗脖子，鼻梁晒得脫皮
+- 衣著：油布背心，腰上掛著木槌
+- 地圖：正面立牌一張（先借用 `man`）
+- 外觀：`a broad shipyard worker of thirty-six, thick neck, sunburnt peeling nose, oilcloth vest, wooden mallet at his belt`
+### 從河對岸來的太太 `far-bank-woman`
+〈潮塔〉。想問名單，又不敢問的人。四十二歲，女，1.63 公尺。
+- 臉與髮：瘦臉，常常咬嘴脣
+- 衣著：走了五天的灰布裙，抱著一個小布包
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a worried traveller of forty-two, thin face, biting her lip, dusty grey dress, holding a small cloth bundle to her chest`
+### 數海鷗的女孩 `gull-girl`
+〈潮塔〉。船工的孩子。八歲，女，1.24 公尺。
+- 臉與髮：晒黑的臉，缺一顆門牙
+- 衣著：爸爸的舊背心改成的裙子
+- 地圖：正面立牌一張（先借用 `girl`）
+- 外觀：`a sun-browned harbour girl of eight, one missing front tooth, a dress made from an old sailor vest, pointing up at gulls`
+### 守路的人 `road-keeper`
+〈路塔〉。守著封起來的路口。三十五歲，男，1.77 公尺。
+- 臉與髮：長下巴，表情有點不好意思
+- 衣著：褪色的路塔罩袍，手臂掛著一捲紅繩
+- 地圖：正面立牌一張（先借用 `man`）
+- 外觀：`an apologetic road keeper of thirty-five, long chin, faded road-tower tabard, a coil of red rope on his arm`
+### 洗衣服的太太 `moved-woman`
+〈路塔〉。從東邊搬來的人，留著舊門的釘子。五十八歲，女，1.57 公尺。
+- 臉與髮：灰髮包著藍布，眼睛常常看東邊
+- 衣著：捲起袖子的麻布衣
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a resettled village woman of fifty-eight, grey hair under a blue cloth, linen shirt with sleeves rolled up, holding a few old door nails`
+### 踩石頭的女孩 `step-girl`
+〈路塔〉。在新村子出生，替奶奶記路。十歲，女，1.35 公尺。
+- 臉與髮：紅褐色頭髮綁成一束，膝蓋都是舊擦傷
+- 衣著：短褲、補過的襪子
+- 地圖：正面立牌一張（先借用 `girl`）
+- 外觀：`an active girl of ten, reddish-brown ponytail, old scrapes on her knees, knee breeches, darned stockings, hopping between stones`
+### 送命令的騎士 `order-rider`
+〈路塔〉。每年春天送一趟命令。四十歲，男，1.75 公尺。
+- 臉與髮：整齊的短鬍子，帽子壓出一圈白印
+- 衣著：舊的騎兵短外套，斜背著信筒
+- 地圖：正面立牌一張（先借用 `sailor`）
+- 外觀：`a dutiful courier rider of forty, neat short beard, pale hat line on his forehead, old cavalry jacket, a sealed document tube on a strap`

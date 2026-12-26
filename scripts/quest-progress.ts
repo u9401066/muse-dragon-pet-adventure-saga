@@ -3,7 +3,7 @@
  * 任務進度與課綱對照：bun run progress，寫入 docs/quest-progress.md（加 --check 只檢查）。
  * 大綱讀 docs/quests-g*.md，完成與否看劇本檔，課綱條目讀 data/curriculum-map.json。
  */
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url).pathname, text = (p: string) => readFileSync(root + p, 'utf-8');
 interface Script { questId?: string; chapterId?: string; taleId?: string; title: string; status: string; curriculum?: string[]; needs?: string[]; zone?: string; nodes: Record<string, { type: string; questions?: unknown[] }> }
@@ -23,7 +23,10 @@ const RENAMED: Record<string, string> = { 元帥的十六雙靴底: '元帥的�
 export function outlines(grade: number): Outline[] {
   const out: Outline[] = [];
   let chapter = '';
-  for (const part of text(`docs/quests-g${grade}.md`).split(/^(?=##+ )/m)) {
+  // 四、六、國一還沒有支線大綱，先讀主線的排幕表
+  const file = [`docs/quests-g${grade}.md`, `docs/main-g${grade}.md`].find((f) => existsSync(root + f));
+  if (!file) return out;
+  for (const part of text(file).split(/^(?=##+ )/m)) {
     const head = /^## (?:\d+\.\s|[一二三四五六七八九]、)(.+)/.exec(part);
     if (head) chapter = head[1]!;
     // 兩種寫法：「#### S5-1-1〈…〉」一份一節，或「- **T5-2-1〈…〉**｜…」一份一行

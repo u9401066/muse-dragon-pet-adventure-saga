@@ -1,0 +1,81 @@
+{
+  "chapterId": "ch-g6-open-tower",
+  "title": "衡塔的麥子堆到屋頂",
+  "curriculum": [
+    "數 N-6-5",
+    "社 Ac-III-4"
+  ],
+  "status": "draft",
+  "gradeBand": [
+    6,
+    7
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "cast": {
+    "las": "拉斯",
+    "glenn": "葛蘭"
+  },
+  "startNode": "t01",
+  "nodes": {
+    "t01": {
+      "type": "narration",
+      "text": "木牌上寫著：「各鎮冬糧，請自己來領。」從塔門口到路邊，全是人和空車，大約有兩千個人。往年都是糧車送下山，今年路封了，大家只好自己走來。",
+      "en": "Two thousand people are waiting at the tower.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "line",
+      "speaker": "las",
+      "text": "我替潮塔的船廠來借一千六百袋。船上有一千兩百個位子，總要有東西吃。我不急，我等葛蘭大人出來。",
+      "en": "We need food for the ships.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "書刮白的那九天，誰也不能煮飯。全國要吃二千七百袋，我這裡有。我只是不知道，那是哪一天。",
+      "en": "I have the food. I do not know the day.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "choice",
+      "prompt": "葛蘭問你有什麼更好的辦法。你說：「打開門，大家一起數。」",
+      "options": [
+        {
+          "text": "一次開兩扇門，讓大家都看得見。",
+          "next": "end-both"
+        },
+        {
+          "text": "先開一扇門，讓大家排隊進來看。",
+          "next": "end-one"
+        }
+      ]
+    },
+    "end-both": {
+      "type": "ending",
+      "endingId": "open-both",
+      "title": "兩扇門都打開了",
+      "entry": "衡塔的麥子一直堆到屋頂。葛蘭說，書刮白的那九天要靠它們。我說，打開門，大家一起數。他把兩扇門都推開，風吹進塔裡，兩千個人一起抬頭看。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    },
+    "end-one": {
+      "type": "ending",
+      "endingId": "open-one",
+      "title": "葛蘭先打開一扇門",
+      "entry": "葛蘭把九天的糧存在塔裡，一直堆到屋頂。他說書刮白的那幾天要靠它們。我說，打開門，大家一起數。他先推開一扇，大家排成一排，慢慢走進去看，沒有人說話。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}
