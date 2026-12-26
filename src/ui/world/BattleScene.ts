@@ -12,7 +12,7 @@ import type { Intent } from '../../engine/duel.ts';
 import { DRAGON_SLOTS, type DragonStage } from '../../save/types.ts';
 import { loadImage } from './figures.ts';
 import { WORN } from '../art-list.ts';
-import { bladeClip, battleScale, foeMeasure, foeSkin, bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, dragonArt, mountOf, type Worn } from '../battle-art.ts';
+import { bladeClip, battleBackdrop, battleScale, foeMeasure, foeSkin, bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, dragonArt, mountOf, type Worn } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
 import { spell, warmSpells } from '../../../assets/battle/spells/paint.ts';
 import { chainLight } from '../../../assets/battle/trials/light.ts';
@@ -178,9 +178,9 @@ export class BattleScene extends Phaser.Scene {
   private backdrop(W: number, H: number): void {
     const scene = `scene-${this.d.scene}`;
     if (this.textures.exists(scene)) {
-      const bg = this.add.image(W / 2, H + 12, scene).setOrigin(0.5, 1);
-      // 四周多留一點，鏡頭震動時才不會露白邊
-      bg.setScale(Math.max((W + 24) / bg.width, (H + 24) / bg.height));
+      const bg = this.add.image(0, 0, scene).setOrigin(0.5, 1);
+      const { x, y, scale } = battleBackdrop(this.d.scene, W, H, bg.width, bg.height);
+      bg.setPosition(x, y).setScale(scale);
       return;
     }
     const key = `battle-${Math.round(W)}x${Math.round(H)}`;
