@@ -6,6 +6,7 @@ import { suitOf, wornItems } from '../../../src/ui/battle-art.ts';
 import { ITEM } from '../../../src/ui/art-list.ts';
 import { SHEETS } from '../../../src/ui/world/props.ts';
 import { loadImage } from '../../../src/ui/world/figures.ts';
+import { prepare } from './frames/play.ts';
 import { suits } from './suits.ts';
 
 export const views = ['', '-side', '-back'] as const;
@@ -44,11 +45,12 @@ const sheet = (key: string) => views.map(face => SHEETS[key + face]!.url);
 const cut = (g: Painter, img: HTMLImageElement) => g.drawImage(img,128-img.width/2,226-Math.round(.94*img.height));
 
 export async function compose({stage, look, gear}: Dress, read = loadImage): Promise<Company> {
-  const shape = dragonProfile(stage), isEgg = stage === 'egg', outfit = suits[mapSuit(gear)];
+  const shape = dragonProfile(stage), isEgg = stage === 'egg', suit = mapSuit(gear), outfit = suits[suit];
   const layers = ['weapon', 'shield', 'charm', 'cape', 'bell', 'crest'] as const;
   const icons: Partial<Record<typeof layers[number], HTMLImageElement>> = {};
+  let body = suit;
   const [knight, pet] = await Promise.all([
-    outfit ? bodies(outfit,read).catch(() => bodies(sheet('sylvie'),read)) : bodies(sheet('sylvie'),read),
+    outfit ? bodies(outfit,read).catch(() => { body = 'sylvie'; return bodies(sheet(body),read); }) : bodies(sheet('sylvie'),read),
     isEgg ? bodies([egg],read) : bodies(sheet(shape.sprite),read),
     Promise.all(layers.map(async slot => {
       const id = gear[slot], url = id && ITEM[id];
@@ -61,10 +63,15 @@ export async function compose({stage, look, gear}: Dress, read = loadImage): Pro
   for (const [index,face] of views.entries()) {
     const side = face === '-side', back = face === '-back', h = square();
     cut(h,knight[index]!);
-    // 劍鞘斜揹；正面看向下，側面露出腰間的劍柄。
-    stamp(h, icons.weapon, side ? 111 : back ? 146 : 90, back ? 108 : 155, 99, back ? -.2 : side ? -1.25 : 2.65);
-    stamp(h, icons.shield, side ? 128 : back ? 123 : 161, back ? 99 : 124, 68, side ? -.18 : .04);
-    if (!back) stamp(h,icons.charm,side ? 148 : 128,82,19);
+    // 金屬配件與身體分層，手臂後擺時讓盾跟著手走。站姿與步態共用穿戴判定。
+    const knightGear = (g: Painter, frame = -1) => {
+      const t = frame * Math.PI / 4, sway = frame < 0 ? 0 : Math.cos(t), drop = frame < 0 ? 0 : Math.sin(t*2)*2;
+      stamp(g, icons.weapon, side ? 111 : back ? 146 : 90, (back ? 108 : 155) + drop, 99, back ? -.2 : side ? -1.25 : 2.65);
+      stamp(g, icons.shield, side ? 128 + sway*10 : back ? 123 : 161, (back ? 99 : 124) + drop, 68, side ? -.18 + sway*.12 : .04);
+      if (!back) stamp(g,icons.charm,side ? 148 : 128,82 + drop,19);
+    };
+    knightGear(h);
+    prepare(h.canvas,body,face,read,knightGear);
     result.knight[face] = h.canvas;
     if (isEgg && index > 0) { result.pet[face] = result.pet['']; continue; }
     const d = square();
@@ -72,16 +79,23 @@ export async function compose({stage, look, gear}: Dress, read = loadImage): Pro
     else {
       cut(d,pet[index]!);
       const small = shape.sprite === 'dragon', color = tint[look];
-      if (!small && color) {
-        d.save(); d.globalCompositeOperation = 'source-atop'; d.globalAlpha = .32;
-        d.fillStyle = color; d.fillRect(0,0,256,256); d.restore();
-      }
-      const x = side ? (small ? 140 : 162) : 128, y = small ? 174 : 112;
-      stamp(d,icons.cape,side ? x-(small ? 12 : 28) : x, y+(small ? 5 : 12), (small ? 37 : 72)*(gear.cape==='guard-scarf' ? .72 : 1));
-      if (!back) {
-        stamp(d,icons.bell,x+(side ? small ? 9 : 18 : 0),y+(small ? 12 : 21),small ? 17 : 31);
-        stamp(d,icons.crest,side ? small ? 156 : 198 : 128,small ? 151 : side ? 53 : 65,small ? 20 : 37);
-      }
+      const dragonGear = (g: Painter, frame = -1) => {
+        if (!small && color) {
+          g.save(); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .32;
+          g.fillStyle = color; g.fillRect(0,0,256,256); g.restore();
+        }
+        const bob = frame < 0 ? 0 : Math.sin(frame*Math.PI/2) * (small ? 1 : 2);
+        const moving = frame >= 0;
+        const x = !side ? 128 : moving ? (small ? 151 : 187) : (small ? 140 : 162);
+        const y = (moving && side ? small ? 172 : 114 : small ? 174 : 112) + bob;
+        stamp(g,icons.cape,side ? x-(moving ? small ? 15 : 23 : small ? 12 : 28) : x, y+(small ? 5 : 12), (small ? 37 : 72)*(gear.cape==='guard-scarf' ? .72 : 1));
+        if (!back) {
+          stamp(g,icons.bell,x+(side ? small ? 9 : 18 : 0),y+(small ? 12 : 21),small ? 17 : 31);
+          stamp(g,icons.crest,side ? (moving ? small ? 152 : 193 : small ? 156 : 198) : 128,(small ? moving && side ? 143 : 151 : side ? 53 : 65)+bob,small ? 20 : 37);
+        }
+      };
+      dragonGear(d);
+      prepare(d.canvas,shape.sprite,face,read,dragonGear);
     }
     result.pet[face] = d.canvas;
   }

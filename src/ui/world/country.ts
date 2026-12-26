@@ -1,3 +1,5 @@
+import { PlantLayout } from '../../../assets/maps/turns/planting.ts';
+import { lowPlant, obscures, storySite } from '../../../assets/maps/turns/roadside.ts';
 import { canopy, caption, nearby, smooth, sweep } from '../../../assets/maps/turns/window.ts';
 import { LOOK } from './land-art.ts';
 import { Relief } from '../../../assets/map/route-depth/relief.ts';
@@ -83,6 +85,7 @@ export class Country {
   private sight: Sight;
   private ground: Ground;
   private tiles = new Map<string, Image>();
+  private readonly layout = new PlantLayout();
   private groves = new Map<string, Image[]>();
   private span = 0;
   private wanted = new Set<Fixture>();
@@ -100,10 +103,18 @@ export class Country {
       const tree = art[key];
       if (tree?.height) this.span = Math.max(this.span, 122 * tree.width / tree.height + 8);
     }
+    // 橋面與欄杆不再縮進地板。橋在水光上、行人下，過岸後也不會切換貼圖。
+    for (const {x,y,angle,span} of this.ground.crossings) {
+      const deck = this.ground.bridge(x,angle);
+      if (!scene.textures.exists(deck.key)) scene.textures.addCanvas(deck.key, deck.paint!());
+      scene.add.image(x,y,deck.key).setOrigin(.5,deck.foot).setRotation(deck.angle).setScale(deck.scale * span / deck.length,deck.scale).setDepth(-7);
+    }
     this.settle();
     for (const s of realm.spots) {
       const key = landmarkOf(s.region, s.fork), tale = () => tales().find((t) => t.region === s.region && t.fork === s.fork);
-      this.fixtures.push({ key, url: roadFile(key), x: s.at[0] * S, y: s.at[1] * S - 26, ...(/^r\d-/.test(key) ? { width: 168 } : {}), label: () => { const t = tale(); return t ? `${t.done ? '✓ ' : ''}${t.title}` : ''; } });
+      const site = storySite(realm,s);
+      if (site.dock) this.ground.docks.push(site);
+      this.fixtures.push({ key, url: roadFile(key), x: site.x, y: site.y, ...(/^r\d-/.test(key) ? { width: site.width } : {}), label: () => { const t = tale(); return t ? `${t.done ? '✓ ' : ''}${t.title}` : ''; } });
     }
     this.pitch();
     for (const m of marks) if (m.view) this.fixtures.push({ key: `way-${m.id}`, url: m.view.url, x: m.view.at[0] * S, y: m.view.at[1] * S, tall: m.view.tall });
@@ -128,9 +139,16 @@ export class Country {
       this.fixtures.push({ key, url: block ? RELIEF[block.id]! : big ? RELIEF[big[0]]! : roadFile(key), x: mx, y: my, width, label: () => s.name, main: true, gate });
       // 新聚落圖已包含工坊、木料與樹叢，避免把同一棵樹或攤車再畫到入口。
       if (block || sea || !town) continue;
-      for (const [i, key] of town.slice(1).entries()) {
-        const back = i === 2, [px, py] = spot(back ? [[mx - x - 120, my - y - 66], [mx - x + 120, my - y - 66], [-240, -120], [240, -120]] : [[i ? 178 : -178, -34], [i ? 190 : -190, 66], [i ? -150 : 150, 78], [i ? 250 : -250, -70], [0, 110]], 34);
-        if (roomyWithoutRoad(realm, px, py, 68, back ? 155 : 76)) this.fixtures.push({ key, url: roadFile(key), x: px, y: py });
+      // 屋後已按地貌配置防風林，不再疊上舊的第三件樹石。
+      for (const [i, key] of town.slice(1,3).entries()) {
+        const side = i ? 1 : -1;
+        const choices = [[178,-34],[190,66],[-150,78],[250,-70],[0,110],[232,88],[-232,88],[-244,-62]];
+        const seats = choices.map(([a,b]) => [a!*side,b!] as const).filter(([a,b]) =>
+          (Math.abs(x+a-mx) > width/2 + 48 || y+b > my+80) &&
+          roomy(x+a,y+b,42) > 0 && realm.dryLand((x+a)/S,(y+b)/S,.3) && roomyWithoutRoad(realm,x+a,y+b,84,78));
+        if (!seats.length) continue;
+        const [px,py] = spot(seats,42);
+        this.fixtures.push({ key, url: roadFile(key), x: px, y: py });
       }
     }
   }
@@ -156,12 +174,18 @@ export class Country {
   }
 
   camera(x: number, y: number, w: number, h: number) {
-    let gate: Gate | undefined, dist = 440;
+    let gate: Gate | undefined, dist = 440, source = Infinity;
     for (const f of this.fixtures) if (f.gate) {
       const d = Math.hypot(f.gate.at.x - x, f.gate.at.y - y);
-      if (d < dist) { gate = f.gate; dist = d; }
+      if (d < dist) { gate = f.gate; dist = d; source = sizes[f.key]?.[0] ?? Infinity; }
     }
-    return framing(x, y, w, h, gate);
+    const frame = framing(x, y, w, h, gate);
+    // 近看時避免低解析度入口放大過頭。離開外圈平順恢復，不改建物尺寸。
+    if (gate && frame.zoom * gate.width > source) {
+      const mix = smooth(Math.min(1, (440-dist)/115));
+      frame.zoom += (source/gate.width - frame.zoom) * mix;
+    }
+    return frame;
   }
   private want(x: number, y: number, w: number, h: number, pad: number): string[] {
     const out: [string, number][] = [];
@@ -176,21 +200,22 @@ export class Country {
   }
   private plant(key: string): void {
     const [i, j] = key.split('/').map(Number) as [number, number], { scene } = this;
-    const growth = this.ground.scatter(i, j).filter(g => {
-      // 一棵大樹也可能把棚口和住民整排蓋住，腳下和樹冠一併檢查。
-      if (this.fixtures.some(f => f.gate && g.y >= f.y - 12 &&
-        Math.abs(g.x - f.x) < (f.gate.width + g.w) / 2 + 12 && g.y - g.h < f.y + 52)) return false;
-      // 觀察牌很小，前面一叢樹就看不到了
-      if (this.fixtures.some(f => f.tall !== undefined && g.y >= f.y - 12 && Math.abs(g.x - f.x) < g.w / 2 + 62 && g.y - g.h < f.y + 8)) return false;
-      return roomyWithoutRoad(this.realm, g.x, g.y, g.w * .86, g.h * .92);
+    const growth = this.layout.get(key, () => {
+      const nearby = this.fixtures.filter(f => Math.abs(f.x-(i+.5)*TILE) < TILE/2 + 540 && Math.abs(f.y-(j+.5)*TILE) < TILE/2 + 330);
+      return this.ground.scatter(i, j).filter(g => {
+        if (nearby.some(f => obscures(g,f))) return false;
+        // 路肩小草在配置時即已檢查整株淨空。
+        return lowPlant(g.key) || roomyWithoutRoad(this.realm, g.x, g.y, g.w * .86, g.h * .92);
+      });
     }).map((g) => {
       const tree = scene.add.image(g.x, g.y - this.relief.lift(g.x, g.y), `land-${g.key}`).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
+      if (lowPlant(g.key)) return tree.setDepth(-6);
       tree.setData('sway', /camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
       if (g.h > 52 && routeWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
       return tree;
     });
     // 樹根的影子貼在地上
-    for (const t of [...growth]) growth.push(footShade(scene, t.displayWidth * 0.8).setPosition(t.x, t.y - 2).setDepth(-5).setAlpha(0.8));
+    for (const t of [...growth]) if (t.depth >= 0) growth.push(footShade(scene, t.displayWidth * 0.8).setPosition(t.x, t.y - 2).setDepth(-5).setAlpha(0.8));
     this.groves.set(key, growth);
   }
   private drop(key: string): void {
@@ -295,5 +320,5 @@ export class Country {
     for (const { img } of this.built.values()) this.sight.check(img);
     this.sight.paint();
   }
-  destroy(): void { this.gone = true; this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); }
+  destroy(): void { this.gone = true; this.layout.clear(); this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); }
 }

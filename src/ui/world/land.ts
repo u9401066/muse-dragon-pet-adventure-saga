@@ -1,3 +1,5 @@
+import { nativeSpan, bridgeSites } from '../../../assets/maps/turns/roadside.ts';
+import { halo, spaced } from '../../../assets/maps/turns/planting.ts';
 /**
  * 王國的地面：依真實地形一塊一塊畫出來。筆法沿用 Codex 的長路（assets/maps/expedition/terrain.ts），
  * 五區的色調依位置慢慢交融，沒有接縫。只畫貼著地面的東西；會擋到人的樹石由 scatter 列出，交給場景依前後排好。
@@ -37,8 +39,10 @@ export class Ground {
   private patterns = new Map<string, CanvasPattern>();
   private mask = document.createElement('canvas');
   private layer = document.createElement('canvas');
+  readonly crossings: ReturnType<typeof bridgeSites>;
   readonly entries: Entrance[] = [];
-  constructor(readonly realm: Realm, private art: Art) { this.layer.width = this.layer.height = TILE + PAD * 2; }
+  readonly docks: { x:number; y:number }[] = [];
+  constructor(readonly realm: Realm, private art: Art) { this.crossings = bridgeSites(realm); this.layer.width = this.layer.height = TILE + PAD * 2; }
 
   /** 林緣疏密：連續的起伏，樹才會成群而不是平均撒開 */
   private belt(x: number, y: number): number { return 0.54 + 0.22 * sin(x / 156 + y / 227) + 0.15 * cos(x / 81 - y / 62) + 0.1 * sin(x / 314 + y / 410); }
@@ -53,12 +57,15 @@ export class Ground {
   }
   /** 腳印在這一塊裡的樹、岩與動物。會遮住人，所以不畫進地面 */
   scatter(i: number, j: number): Growth[] {
-    const X = i * TILE, Y = j * TILE, out: Growth[] = [], put = (key: string, x: number, y: number, h: number, flip: boolean) => { const img = this.art[key]; if (img?.naturalWidth) out.push({ key, x, y, h, w: (h * img.width) / img.height, flip }); };
-    const fields = plotsAt(this.realm, X, Y, TILE);
-    const mine = (x: number, y: number) => x >= X && x < X + TILE && y >= Y && y < Y + TILE;
+    const X = i * TILE, Y = j * TILE, out: Growth[] = [], put = (key: string, x: number, y: number, h: number, flip: boolean) => { const img = this.art[key]; if (img?.naturalWidth) {
+      h = nativeSpan(h,img.height);
+      out.push({ key, x, y, h, w: (h * img.width) / img.height, flip });
+    } };
+    const fields = plotsAt(this.realm, X-halo, Y-halo, TILE + halo*2);
+    const mine = (x: number, y: number) => x >= X-halo && x < X + TILE + halo && y >= Y-halo && y < Y + TILE + halo;
     // 屋後的防風林或岩坡用當地樹種。樹腳必須在屋後，樹冠仍交給道路淨空檢查。
     for (const { base } of this.entries) {
-      if (!base || Math.abs(base.x - X - TILE / 2) > TILE / 2 + base.width + 60 || Math.abs(base.y - Y - TILE / 2) > TILE / 2 + 220) continue;
+      if (!base || Math.abs(base.x - X - TILE / 2) > TILE / 2 + base.width + 60 + halo || Math.abs(base.y - Y - TILE / 2) > TILE / 2 + 220 + halo) continue;
       for (const side of [-1, 1]) for (let n = 0; n < 3; ++n) {
         const t = (k: number) => sample(Math.round(base.x) + side, Math.round(base.y) + n, k);
         const x = base.x + side * (base.width * .43 + (n - 1) * 66 + 32 * t(1));
@@ -69,7 +76,7 @@ export class Ground {
         put(key, x, y, /rock|basalt|crag/.test(key) ? 72 + t(4) * 64 : 110 + t(4) * 115, side < 0);
       }
     }
-    this.grid(X, Y, 88, 90, (x, y, t) => {
+    this.grid(X, Y, 88, halo, (x, y, t) => {
       if (!mine(x, y) || cultivated(fields, x, y)) return;
       const u = x / S, v = y / S, g = this.realm.ground(u, v);
       if (g === '^') {
@@ -81,7 +88,7 @@ export class Ground {
       if (verge < 0.45 + (tall / S) * 0.22 || t(3) > look.dense * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
       put(key, x, y, tall, t(6) > 0.5);
     });
-    this.grid(X, Y, 330, 0, (x, y, t) => {
+    this.grid(X, Y, 330, halo, (x, y, t) => {
       if (!mine(x, y) || t(3) > 0.4 || cultivated(fields, x, y)) return;
       const u = x / S, v = y / S, g = this.realm.ground(u, v), b = this.realm.biomeAt(u, v, 0.5);
       if ((g !== '.' && g !== 't') || this.realm.verge(u, v, 2) < 0.6 || !this.open(u, v, 0.5)) return;
@@ -89,7 +96,33 @@ export class Ground {
       else if (b === 5 || b === 2) put('prop-sheep-gray', x, y, 36, t(5) > 0.5);
       else if (b === 4 && this.realm.coast.near(u, v, 2.4)) put('otter', x, y, 28, t(5) > 0.5);
     });
-    return out;
+    // 百合從原圖單獨繪製，避免先縮進土面、坡度投影再縮放。每一塊最多幾叢。
+    this.grid(X, Y, 106, halo, (x,y,t) => {
+      if (!mine(x,y) || t(3) > .46 || cultivated(fields,x,y)) return;
+      const u = x/S, v = y/S;
+      const margin = this.realm.verge(u,v,4);
+      if (margin < .95 || margin > 3.15 || !this.open(u,v,.25)) return;
+      const l = LOOK[this.realm.biomeAt(u,v,t(4))]!;
+      if (!l.low.includes('lily') || !this.realm.dryLand(u,v,.54)) return;
+      const ground = this.realm.ground(u,v);
+      if (ground === '.' || ground === 't') put('lily',x,y,23+t(5)*10,t(6)>.5);
+    });
+    // 用原始透明素材一次繪製，避免先烘進 1 倍地板、經坡度與相機再次取樣。
+    this.grid(X,Y,61,halo,(x,y,t) => {
+      if (!mine(x,y) || t(3) > .45 || cultivated(fields,x,y)) return;
+      const u=x/S, v=y/S, margin=this.realm.verge(u,v,5);
+      if (margin < .35 || this.realm.fade(u,v) > .02 || !this.open(u,v,.15)) return;
+      const look = LOOK[this.realm.biomeAt(u,v,t(4))]!;
+      const key = look.low[Math.floor(t(5)*look.low.length)]!;
+      if (key === 'lily' || t(3) > .17 + .43*this.belt(x,y)*look.lush) return;
+      const terrain = this.realm.ground(u,v);
+      if (terrain !== '.' && terrain !== 't') return;
+      const height = (key.startsWith('rock') ? 11 : 19) + t(6)*11;
+      const img = this.art[key];
+      if (!img?.naturalWidth || margin*S < 6 + Math.hypot(height,height*img.width/img.height/2)) return;
+      put(key,x,y,height,t(7)<.5);
+    });
+    return spaced(out,X,Y,TILE);
   }
 
   /** 畫一塊地面，邊緣多畫 PAD 像素，拼起來沒有縫 */
@@ -190,6 +223,16 @@ export class Ground {
       g.save();
       // 航線不是路：海面上不畫泥土
       if (coast && this.shore) g.clip(this.shore);
+      // 橋板下留出水面，斜跨河流時不會在欄杆旁露出一條平行泥路。
+      for (const b of this.crossings) {
+        if (abs(b.x-X-TILE/2)>TILE/2+210 || abs(b.y-Y-TILE/2)>TILE/2+210) continue;
+        const mask = new Path2D();
+        mask.rect(x0-1,y0-1,full+2,full+2);
+        const deck = new Path2D();
+        deck.rect(-b.span*.455,-84,b.span*.91,168);
+        mask.addPath(deck,new DOMMatrix().translate(b.x,b.y).rotate(b.angle*180/PI));
+        g.clip(mask,'evenodd');
+      }
       const road = strokes(realm.roads, X, Y, 110), trail = strokes(realm.trails, X, Y, 110), wide = HALF.road * S * 2, thin = HALF.trail * S * 2, soil = texture('ground-dirt', '#c39a6d'), lanes = [[road, wide], [trail, thin]] as const;
       for (const [p, w] of lanes) { for (const extra of [32, 22, 14, 8, 3]) line(p, here.edge + '1c', w + extra); }
       for (const [p, w] of lanes) line(p, soil, w);
@@ -201,9 +244,11 @@ export class Ground {
           // 碎土、低矮草叢沿路肩聚散，保留大道中心的通行寬度。
           const bank = sample(floor(n / 7), d, 19);
           if (k < .7) wash(u, v, 10 + bank * 16, 5 + k * 9, k < .45 ? l.dust : l.shade, .19 + .16 * bank);
-          if (k < .1 + .57 * bank && realm.dryLand(u / S, v / S)) {
-            const w = 7 + sample(n, d, 45) * 19;
-            stamp(l.low[floor(sample(n, d, 551) * l.low.length)]!, u, v + w * .33, w, w * .73, d === 1);
+          if (n % 3 === (d === 1 ? 1 : 0) && k < .17 + .48 * bank && realm.dryLand(u / S, v / S)) {
+            const w = 10 + sample(n, d, 45) * 10;
+            const plant = l.low[floor(sample(n, d, 551) * l.low.length)]!;
+            // 鋪在地面的小碎石保留土色，較大的蕨與芒草由獨立立牌畫。
+            if (plant.startsWith('rock')) stamp(plant,u,v+w*.25,w,w*.62,d===1);
           }
           if (k > 0.72) wash(u, v, 19, 8, l.edge, 0.4);
           // 車輪壓出的兩道淺溝
@@ -223,21 +268,22 @@ export class Ground {
     if (land && (realm.isLake(cx, cy) || realm.rivers.near(cx, cy, 10))) this.along(realm.roads, X, Y, 12, (x, y, n, a) => {
       if (realm.isLake(x / S, y / S)) jetty(g, x, y, n, a);
     });
-    for (const b of realm.bridges) if (abs(b.at[0] - cx) < 9 && abs(b.at[1] - cy) < 9) this.bridge(g, b.at[0] * S, b.at[1] * S, b.angle);
+
 
     // ── 草與花 ──
     if (!wet || coast) {
       const clear = (x: number, y: number, room: number) => { if (cultivated(fields, x, y)) return false; const c = realm.ground(x / S, y / S); return (c === '.' || c === 't') && realm.verge(x / S, y / S, 1) > room && !(coast && realm.coast.near(x / S, y / S, 0.5)); };
-      this.grid(X, Y, 21, 42, (x, y, t) => {
+      this.grid(X, Y, 26, 42, (x, y, t) => {
         const l = lookAt(x, y, t(9)); if (t(3) > 0.62 * l.lush || !clear(x, y, 0.1)) return;
-        const a = t(4) * 8 + 3; g.strokeStyle = t(5) > 0.52 ? l.dust + '91' : l.edge + '63'; g.lineWidth = 0.9; g.beginPath();
-        for (let k = 0; k < 4; k++) { const u = x + k * 2; g.moveTo(u, y); g.quadraticCurveTo(u + k, y - a * 0.6, u + (l === LOOK[2] ? 9 : 0) + k * 2 - 3, y - a * t(6 + k)); }
+        const a = t(4) * 8 + 3; g.strokeStyle = t(5) > 0.52 ? l.dust + '62' : l.edge + '4b'; g.lineWidth = 0.9; g.beginPath();
+        for (let k = 0; k < 4; k++) { const u = x + k * 1.5, lean = (t(13) - .5) * 9 + (l === LOOK[2] ? 6 : 0);
+          g.moveTo(u, y); g.quadraticCurveTo(u + lean * .24, y - a * .53, u + lean + k * 2 - 3, y - a * (.42 + .64*t(6 + k))); }
         g.stroke();
       });
-      this.grid(X, Y, 46, 70, (x, y, t) => {
-        const l = lookAt(x, y, t(9)); if (t(3) > 0.11 + this.belt(x, y) * 0.72 * l.lush || !clear(x, y, 0.3)) return;
-        const key = l.low[floor(t(4) * l.low.length)]!, rock = key.startsWith('rock'), w = 10 + t(5) * (rock ? 14 : l === LOOK[2] ? 42 : 32); stamp(key, x, y, w, w * (rock ? 0.6 : 0.85), t(6) > 0.55);
-      });
+    }
+    // 舊河原霧邊兩處鹽堆、漂流木用棧板托住，避開交岔的道路。
+    for (const dock of this.docks) if (abs(dock.x-X-TILE/2)<TILE/2+110 && abs(dock.y-Y-TILE/2)<TILE/2+100) {
+      for (let k=-6; k<=6; k++) jetty(g, dock.x+12*k, dock.y-21, k+6, 0);
     }
     // 白蝕：地面慢慢退成沒有畫過的紙
     this.grid(X, Y, 40, 90, (x, y, t) => { const f = realm.fade(x / S, y / S); if (f > 0.02) wash(x, y, 70 + t(3) * 24, 58 + t(4) * 18, '#fdf8e8', min(0.96, f * 0.95)); });
@@ -262,15 +308,34 @@ export class Ground {
       g.fillStyle = t(3) < 0.4 ? '#183f4e4c' : '#f0fff758'; g.fillRect(x - 6, y, 1 + t(4) * 12, 0.4 + t(5) * 1.1); if (t(6) > 0.9) g.fillRect(x - 2, y + 3, 1 + 8 * t(7), 0.7);
     });
   }
-  private bridge(g: Paint, x: number, y: number, angle: number): void {
-    const long = 2 * (HALF.river * S + 50); let a = angle; while (a > PI / 2) a -= PI; while (a < -PI / 2) a += PI;
-    const img = this.art[abs(a) < 0.25 ? 'stone-bridge' : 'rope-bridge'];
-    g.save(); g.translate(x, y); g.rotate(a);
-    if (abs(a) < 0.62 && img?.naturalWidth) { const h = (long * img.height) / img.width; g.drawImage(img, -long / 2, -h * 0.52, long, h); g.restore(); return; }
+  /** 東西向保留原畫比例。南北向的木橋只生成三種 2 倍密度的紋理，計入貼圖快取。 */
+  bridge(x: number, angle: number) {
+    const long = 2 * (HALF.river * S + 50);
+    while (angle > PI/2) angle -= PI;
+    while (angle < -PI/2) angle += PI;
+    const key = abs(angle)<.25 ? 'stone-bridge' : 'rope-bridge';
+    const img = this.art[key];
+    if (abs(angle)<.62 && img?.naturalWidth)
+      return { key:'land-'+key, length:long, scale:long/img.width, foot:.52, angle };
+    const variant = Math.abs(floor(x)) % 3;
+    return { key:'plank-span-'+variant, length:long, scale:.5, foot:.5, angle, paint: () => {
+      const el = document.createElement('canvas'); el.width = 456; el.height = 224;
+      const g = el.getContext('2d')!;
+      g.translate(228,112); g.scale(2,2);
+      this.planks(g,variant,long);
+      return el;
+    }};
+  }
+
+  private planks(g: Paint, x:number, long:number) {
     // 南北向的橋沒有側面可看，直接鋪木板
     const half = HALF.road * S + 3; g.fillStyle = '#1f150c66'; g.fillRect(-long / 2 + 5, -half + 7, long, half * 2);
     for (let k = -long / 2; k < long / 2; k += 11) { const n = sample(floor(k), floor(x), 3); g.fillStyle = ['#8d6a42', '#a07a4c', '#7d5c38', '#94703f'][floor(n * 4)]!; g.fillRect(k, -half, 10, half * 2); g.fillStyle = '#ffe7b52e'; g.fillRect(k, -half, 2, half * 2); g.fillStyle = '#3a26142e'; g.fillRect(k + 9, -half, 1.5, half * 2); }
+    const wood = this.art['rope-bridge'];
+    if (wood?.naturalWidth) {
+      g.save(); g.globalAlpha=.88;
+      g.drawImage(wood,32,32,242,60,-long/2,-half,long,half*2); g.restore();
+    }
     for (const d of [-1, 1]) { g.fillStyle = '#5b4227'; g.fillRect(-long / 2 - 3, d * half - 4, long + 6, 8); g.fillStyle = '#c49a62'; g.fillRect(-long / 2 - 3, d * half - 4, long + 6, 2.4); for (let k = -1; k <= 1; k++) { g.fillStyle = '#4a3520'; g.fillRect((k * long) / 2 - 5, d * half - 8, 10, 16); g.fillStyle = '#b48a55'; g.fillRect((k * long) / 2 - 5, d * half - 8, 10, 3); } }
-    g.restore();
   }
 }

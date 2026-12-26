@@ -1,3 +1,5 @@
+import { foot } from '../../../assets/map/party/appearance.ts';
+import { groundOrigin } from '../../../assets/map/party/march.ts';
 import { Mist } from '../../../assets/map/atlas/Mist.ts';
 /** 玩家、希爾薇與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
 import { figureScale, PERSON_FOOT } from '../../../assets/map/scale.ts';
@@ -15,7 +17,7 @@ const VIEWS: Record<string, readonly [string, string, string]> = {};
 export function face(img: Phaser.GameObjects.Image, who: string, dx: number, dy: number, /** 走路的第幾格；站著時不填 */ frame?: number): void {
   const [side, back, front] = (VIEWS[who] ??= [`${who}-side`, `${who}-back`, who]), level = Math.abs(dx) > Math.abs(dy) * 0.9, want = level ? side : dy < 0 ? back : front;
   const key = img.scene.textures.exists(want) ? want : front;
-  if (frame === undefined || !stepTo(img, key, frame)) { if (img.texture.key !== key) img.setTexture(key); }
+  if (frame === undefined || !img.visible || img.alpha === 0 || !stepTo(img, key, frame)) { if (img.texture.key !== key) img.setTexture(key); }
   img.setFlipX(level && dx < 0);
 }
 
@@ -32,7 +34,7 @@ export class Pace {
 }
 
 /** 走完左右各一步的長度（畫面單位），幼龍的步子比較碎 */
-export const CYCLE = { hero: 62, dragon: 40, folk: 46 } as const;
+export const CYCLE = { hero: 62, guide: 50, dragon: 26, folk: 46 } as const;
 
 /** 正式立牌保留彼此的身高差；墨線小人一律同高 */
 export const stature = (img: Phaser.GameObjects.Image, who: string, size: number): number => (SHEETS[who] ? figureScale(who) * (size / 64) : size / img.height);
@@ -132,7 +134,7 @@ export class Party {
       this.dragon.y += (goal.y - this.dragon.y) * k;
       ran = Math.hypot(this.dragon.x - from.x, this.dragon.y - from.y);
       this.dragonWent += ran;
-      if (SHEETS[this.pet]) face(this.dragon, pet, ...way, ran > 0.15 && !this.still && stride ? frameAt(this.dragonWent * stride, CYCLE.dragon) : undefined);
+      if (SHEETS[this.pet]) face(this.dragon, pet, ...way, ran > 0.015 && !this.still && stride ? frameAt(this.dragonWent * stride, CYCLE.dragon) : undefined);
       else if (Math.abs(way[0]) > 1) this.dragon.setFlipX(way[0] > 0); // 墨線幼龍原圖朝左
     } else if (SHEETS[this.pet] && this.dragon.texture.key.endsWith('~walk')) face(this.dragon, pet, x - from.x, y - from.y);
     const { dragon, pause } = this;
@@ -159,13 +161,14 @@ export class Party {
     this.dragon.setRotation(this.lure && far < 12 && !this.still ? Math.sin(this.scene.time.now / 70) * 0.09 : 0);
     this.dragon.setDepth(this.dragon.y - 0.5);
     this.shades[1]!.setPosition(this.dragon.x, this.dragon.y + 1).setDepth(this.dragon.y - 1.5).setAlpha(this.dragon.alpha).setVisible(this.dragon.visible);
-    this.dragon.scaleY = this.dragon.scaleX * (this.still || held ? 1 : 1 + Math.sin(this.scene.time.now / (pause.gesture === 'rest' ? 540 : 260)) * 0.02);
+    this.dragon.scaleY = this.dragon.scaleX * (this.still || held || ran ? 1 : 1 + Math.sin(this.scene.time.now / (pause.gesture === 'rest' ? 540 : 260)) * 0.02);
     if (attire.resting) { this.dragon.setVisible(false); this.shades[1]!.setVisible(false); }
     this.follow(dt);
     [this.hero, this.dragon, this.guide].forEach((who, i) => {
       const rise = this.lift?.(who.x, who.y) ?? 0;
       if (this.lift && who.displayHeight) {
-        who.setOrigin(who.originX, PERSON_FOOT + rise / who.displayHeight);
+        const composed = i === 1 ? this.skins.pet : i === 2 ? this.skins.guide : '';
+        who.setOrigin(who.originX, groundOrigin(composed ? foot : PERSON_FOOT, who.displayHeight, rise));
         this.shades[i]!.y -= rise;
       }
       this.rings[i]!.update(who.x, who.y - 1 - rise, who.y - 2, i === 0, who.visible && who.alpha > 0.5, 0, this.ringStrength);
@@ -182,7 +185,7 @@ export class Party {
       guide.x += dx * k; guide.y += dy * k; ran = Math.hypot(dx, dy) * k;
     }
     this.guideWent += ran;
-    if (ran > 0.15) face(guide, who, dx, dy, this.still ? undefined : frameAt(this.guideWent, CYCLE.hero));
+    if (ran > 0.015) face(guide, who, dx, dy, this.still ? undefined : frameAt(this.guideWent, CYCLE.guide));
     else if (guide.texture.key.endsWith('~walk') || guide.texture.key.replace(/-(side|back)$/, '') !== who) face(guide, who, this.x - guide.x, this.y - guide.y);
     guide.setDepth(guide.y - 0.2);
     this.shades[2]!.setPosition(guide.x, guide.y + 1).setDepth(guide.y - 1.2).setAlpha(guide.alpha).setVisible(guide.visible);

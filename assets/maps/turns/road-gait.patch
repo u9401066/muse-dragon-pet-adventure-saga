@@ -1,0 +1,528 @@
+diff --git a/src/ui/road/paint.ts b/src/ui/road/paint.ts
+index 1b10c13d..14d1e6b9 100644
+--- a/src/ui/road/paint.ts
++++ b/src/ui/road/paint.ts
+@@ -1,3 +1,4 @@
++import { drawRoadFrame } from '../../../assets/map/party/frames/play.ts';
+ /** 長路的一格畫面：地貌、驛站、路口、霧與隊伍。純繪圖，不改進度 */
+ import type { RoadLight } from '../../../assets/map/daylight/road.ts';
+ import { travellers, foot } from '../../../assets/map/party/appearance.ts';
+@@ -106,7 +107,12 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+     const scale = SHEET_SCALE * (pet ? shape?.mapScale ?? 1 : 1);
+     const glide = pet && advance && shape ? shape.flight * (9 + step * 4) : 0;
+     shade(g, u, v, !pet ? 13 : look.pet === 'juvenile' ? 17 : 9);
+-    g.save(); g.translate(u, v - glide - abs(step) * (pet ? 4 : 2)); g.scale(look.flip && level ? -1 : 1, 1); g.rotate(step * (pet ? 0.045 : 0.032));
++    g.save(); g.translate(u, v - glide); g.scale(look.flip && level ? -1 : 1, 1);
++    if (advance && geared && (!pet || shape?.stride) &&
++        drawRoadFrame(g,img,look.gone*(pet ? shape!.stride : 1),pet ? 26 : 50,scale)) {
++      g.restore(); return;
++    }
++    g.translate(0, -abs(step)*(pet ? 4 : 2)); g.rotate(step * (pet ? 0.045 : 0.032));
+     g.drawImage(img, (-img.width * scale) / 2, -img.height * scale * base, img.width * scale, img.height * scale); g.restore();
+   };
+   const rest = () => { if (!attire.away) walker(suit, near + 35 + 20 * extra, 25); if (!attire.resting) walker(look.pet, near, -24); };
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index 3b475394..7e6abe6b 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -1,3 +1,5 @@
++import { PlantLayout } from '../../../assets/maps/turns/planting.ts';
++import { lowPlant, obscures, storySite } from '../../../assets/maps/turns/roadside.ts';
+ import { canopy, caption, nearby, smooth, sweep } from '../../../assets/maps/turns/window.ts';
+ import { LOOK } from './land-art.ts';
+ import { Relief } from '../../../assets/map/route-depth/relief.ts';
+@@ -83,6 +85,7 @@ export class Country {
+   private sight: Sight;
+   private ground: Ground;
+   private tiles = new Map<string, Image>();
++  private readonly layout = new PlantLayout();
+   private groves = new Map<string, Image[]>();
+   private span = 0;
+   private wanted = new Set<Fixture>();
+@@ -100,10 +103,18 @@ export class Country {
+       const tree = art[key];
+       if (tree?.height) this.span = Math.max(this.span, 122 * tree.width / tree.height + 8);
+     }
++    // 橋面與欄杆不再縮進地板。橋在水光上、行人下，過岸後也不會切換貼圖。
++    for (const {x,y,angle,span} of this.ground.crossings) {
++      const deck = this.ground.bridge(x,angle);
++      if (!scene.textures.exists(deck.key)) scene.textures.addCanvas(deck.key, deck.paint!());
++      scene.add.image(x,y,deck.key).setOrigin(.5,deck.foot).setRotation(deck.angle).setScale(deck.scale * span / deck.length,deck.scale).setDepth(-7);
++    }
+     this.settle();
+     for (const s of realm.spots) {
+       const key = landmarkOf(s.region, s.fork), tale = () => tales().find((t) => t.region === s.region && t.fork === s.fork);
+-      this.fixtures.push({ key, url: roadFile(key), x: s.at[0] * S, y: s.at[1] * S - 26, ...(/^r\d-/.test(key) ? { width: 168 } : {}), label: () => { const t = tale(); return t ? `${t.done ? '✓ ' : ''}${t.title}` : ''; } });
++      const site = storySite(realm,s);
++      if (site.dock) this.ground.docks.push(site);
++      this.fixtures.push({ key, url: roadFile(key), x: site.x, y: site.y, ...(/^r\d-/.test(key) ? { width: site.width } : {}), label: () => { const t = tale(); return t ? `${t.done ? '✓ ' : ''}${t.title}` : ''; } });
+     }
+     this.pitch();
+     for (const m of marks) if (m.view) this.fixtures.push({ key: `way-${m.id}`, url: m.view.url, x: m.view.at[0] * S, y: m.view.at[1] * S, tall: m.view.tall });
+@@ -128,9 +139,16 @@ export class Country {
+       this.fixtures.push({ key, url: block ? RELIEF[block.id]! : big ? RELIEF[big[0]]! : roadFile(key), x: mx, y: my, width, label: () => s.name, main: true, gate });
+       // 新聚落圖已包含工坊、木料與樹叢，避免把同一棵樹或攤車再畫到入口。
+       if (block || sea || !town) continue;
+-      for (const [i, key] of town.slice(1).entries()) {
+-        const back = i === 2, [px, py] = spot(back ? [[mx - x - 120, my - y - 66], [mx - x + 120, my - y - 66], [-240, -120], [240, -120]] : [[i ? 178 : -178, -34], [i ? 190 : -190, 66], [i ? -150 : 150, 78], [i ? 250 : -250, -70], [0, 110]], 34);
+-        if (roomyWithoutRoad(realm, px, py, 68, back ? 155 : 76)) this.fixtures.push({ key, url: roadFile(key), x: px, y: py });
++      // 屋後已按地貌配置防風林，不再疊上舊的第三件樹石。
++      for (const [i, key] of town.slice(1,3).entries()) {
++        const side = i ? 1 : -1;
++        const choices = [[178,-34],[190,66],[-150,78],[250,-70],[0,110],[232,88],[-232,88],[-244,-62]];
++        const seats = choices.map(([a,b]) => [a!*side,b!] as const).filter(([a,b]) =>
++          (Math.abs(x+a-mx) > width/2 + 48 || y+b > my+80) &&
++          roomy(x+a,y+b,42) > 0 && realm.dryLand((x+a)/S,(y+b)/S,.3) && roomyWithoutRoad(realm,x+a,y+b,84,78));
++        if (!seats.length) continue;
++        const [px,py] = spot(seats,42);
++        this.fixtures.push({ key, url: roadFile(key), x: px, y: py });
+       }
+     }
+   }
+@@ -156,12 +174,18 @@ export class Country {
+   }
+
+   camera(x: number, y: number, w: number, h: number) {
+-    let gate: Gate | undefined, dist = 440;
++    let gate: Gate | undefined, dist = 440, source = Infinity;
+     for (const f of this.fixtures) if (f.gate) {
+       const d = Math.hypot(f.gate.at.x - x, f.gate.at.y - y);
+-      if (d < dist) { gate = f.gate; dist = d; }
++      if (d < dist) { gate = f.gate; dist = d; source = sizes[f.key]?.[0] ?? Infinity; }
++    }
++    const frame = framing(x, y, w, h, gate);
++    // 近看時避免低解析度入口放大過頭。離開外圈平順恢復，不改建物尺寸。
++    if (gate && frame.zoom * gate.width > source) {
++      const mix = smooth(Math.min(1, (440-dist)/115));
++      frame.zoom += (source/gate.width - frame.zoom) * mix;
+     }
+-    return framing(x, y, w, h, gate);
++    return frame;
+   }
+   private want(x: number, y: number, w: number, h: number, pad: number): string[] {
+     const out: [string, number][] = [];
+@@ -176,21 +200,22 @@ export class Country {
+   }
+   private plant(key: string): void {
+     const [i, j] = key.split('/').map(Number) as [number, number], { scene } = this;
+-    const growth = this.ground.scatter(i, j).filter(g => {
+-      // 一棵大樹也可能把棚口和住民整排蓋住，腳下和樹冠一併檢查。
+-      if (this.fixtures.some(f => f.gate && g.y >= f.y - 12 &&
+-        Math.abs(g.x - f.x) < (f.gate.width + g.w) / 2 + 12 && g.y - g.h < f.y + 52)) return false;
+-      // 觀察牌很小，前面一叢樹就看不到了
+-      if (this.fixtures.some(f => f.tall !== undefined && g.y >= f.y - 12 && Math.abs(g.x - f.x) < g.w / 2 + 62 && g.y - g.h < f.y + 8)) return false;
+-      return roomyWithoutRoad(this.realm, g.x, g.y, g.w * .86, g.h * .92);
++    const growth = this.layout.get(key, () => {
++      const nearby = this.fixtures.filter(f => Math.abs(f.x-(i+.5)*TILE) < TILE/2 + 540 && Math.abs(f.y-(j+.5)*TILE) < TILE/2 + 330);
++      return this.ground.scatter(i, j).filter(g => {
++        if (nearby.some(f => obscures(g,f))) return false;
++        // 路肩小草在配置時即已檢查整株淨空。
++        return lowPlant(g.key) || roomyWithoutRoad(this.realm, g.x, g.y, g.w * .86, g.h * .92);
++      });
+     }).map((g) => {
+       const tree = scene.add.image(g.x, g.y - this.relief.lift(g.x, g.y), `land-${g.key}`).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
++      if (lowPlant(g.key)) return tree.setDepth(-6);
+       tree.setData('sway', /camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
+       if (g.h > 52 && routeWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
+       return tree;
+     });
+     // 樹根的影子貼在地上
+-    for (const t of [...growth]) growth.push(footShade(scene, t.displayWidth * 0.8).setPosition(t.x, t.y - 2).setDepth(-5).setAlpha(0.8));
++    for (const t of [...growth]) if (t.depth >= 0) growth.push(footShade(scene, t.displayWidth * 0.8).setPosition(t.x, t.y - 2).setDepth(-5).setAlpha(0.8));
+     this.groves.set(key, growth);
+   }
+   private drop(key: string): void {
+@@ -295,5 +320,5 @@ export class Country {
+     for (const { img } of this.built.values()) this.sight.check(img);
+     this.sight.paint();
+   }
+-  destroy(): void { this.gone = true; this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); }
++  destroy(): void { this.gone = true; this.layout.clear(); this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); }
+ }
+diff --git a/src/ui/world/gait.ts b/src/ui/world/gait.ts
+index f36a7743..32701e82 100644
+--- a/src/ui/world/gait.ts
++++ b/src/ui/world/gait.ts
+@@ -1,5 +1,7 @@
++import { drawnFrames } from '../../../assets/map/party/frames/play.ts';
++import { dragonStep } from '../../../assets/map/party/march.ts';
+ /**
+- * 步伐：把一張立牌拆成走路的八格，不必另外畫圖。
++ * 同行角色優先使用八格原畫。其他角色與載圖期間的備援從立牌生成步伐。
+  * 側面讓兩條腿以髖部為軸前後擺；正面與背面交換前後腳；龍的前後腿輪流踏。
+  * 步伐依走過的距離推進，腳不會在地上打滑。
+  */
+@@ -54,25 +56,33 @@ function boxOf(key: string, img: CanvasImageSource, w: number, h: number): Box {
+   const box = { x: l, y: t, w: r - l + 2, h: b - t + 2 }; boxes.set(key, box); return box;
+ }
+
+-const PAD = 14;
+ /** 有側面或背面圖的人才走得出步伐；第一次用到才畫，之後重複使用 */
+ export function strides(textures: Phaser.Textures.TextureManager, key: string): string | null {
++  if (key.startsWith('party-') && textures.exists(key)) {
++    const drawn = drawnFrames(textures,key);
++    if (drawn) return drawn;
++  }
+   const name = `${key}~walk`;
+   if (textures.exists(name)) return name;
+   const actor = key.replace(/^party-.*-(dragon|juvenile|sylvie)(?=-side$|-back$|$)/, '$1').replace(/-(side|back)$/, '');
+   if (!canStride(actor) || !textures.exists(key)) return null;
+   const src = textures.get(key).getSourceImage() as HTMLImageElement, W = src.width, H = src.height, side = key.endsWith('-side');
+-  const b = boxOf(key, src, W, H), fw = b.w + PAD * 2, fh = b.h + PAD, build = buildOf(actor);
+-  const el = document.createElement('canvas'); el.width = fw * FRAMES; el.height = fh;
++  const build = buildOf(actor), PAD = build.beast ? 44 : 14;
++  const b = boxOf(key, src, W, H), fw = b.w + PAD * 2, fh = b.h + PAD;
++  // 少年龍展翼後單行可能超過舊手機的 2048 貼圖上限。
++  const columns = fw * FRAMES > 2048 ? FRAMES / 2 : FRAMES;
++  const el = document.createElement('canvas'); el.width = fw * columns; el.height = fh * FRAMES / columns;
+   const g = el.getContext('2d')!; g.imageSmoothingQuality = 'high';
+   for (let i = 0; i < FRAMES; i++) {
+-    g.save(); g.beginPath(); g.rect(i * fw, 0, fw, fh); g.clip(); g.translate(i * fw + PAD, PAD / 2);
+-    (build.beast ? drawBeast : side ? drawSide : drawFront)(g, src, b, build, pose(i), side);
++    const x = (i % columns) * fw, y = Math.floor(i / columns) * fh;
++    g.save(); g.beginPath(); g.rect(x, y, fw, fh); g.clip(); g.translate(x + PAD, y + PAD / 2);
++    if (build.beast) dragonStep(g, src, b, side, i, FRAMES);
++    else (side ? drawSide : drawFront)(g, src, b, build, pose(i));
+     g.restore();
+   }
+   const tex = textures.addCanvas(name, el)!;
+   // 格子裡只存身體附近的像素，但對齊方式和原圖完全一樣
+-  for (let i = 0; i < FRAMES; i++) tex.add(i, 0, i * fw, 0, fw, fh)!.setTrim(W, H, b.x - PAD, b.y - PAD / 2, fw, fh);
++  for (let i = 0; i < FRAMES; i++) tex.add(i, 0, (i % columns) * fw, Math.floor(i / columns) * fh, fw, fh)!.setTrim(W, H, b.x - PAD, b.y - PAD / 2, fw, fh);
+   return name;
+ }
+
+@@ -82,50 +92,51 @@ type Pose = ReturnType<typeof pose>;
+  * 用斜推而不用旋轉，衣襬那一列就不會裂開，腳底也一直平貼地面。
+  */
+ function leg(g: CanvasRenderingContext2D, src: HTMLImageElement, b: Box, x: number, w: number, top: number, hip: number, push: number, up: number, dim = false): void {
+-  const s = push / (b.h - hip), z = 1 - up * 0.2;
++  const s = push / (b.h - hip), z = 1 - up * 0.26;
+   g.save(); g.transform(1, 0, s, z, -s * hip, top * (1 - z));
+   if (dim) g.filter = 'brightness(0.8)';
+   g.drawImage(src, b.x + x, b.y + top, w, b.h - top, x, top, w, b.h - top);
+   g.restore();
+ }
+-/** 原圖的一塊，以 (px, py) 為軸轉動、縮短 */
+-function limb(g: CanvasRenderingContext2D, src: HTMLImageElement, b: Box, from: [x: number, y: number, w: number, h: number], px: number, py: number, turn: number, up: number, dim = false): void {
+-  g.save(); g.translate(px, py); g.rotate(turn); g.scale(1, 1 - up * 0.13); g.translate(-px, -py);
+-  if (dim) g.filter = 'brightness(0.78)';
+-  g.drawImage(src, b.x + from[0], b.y + from[1], from[2], from[3], from[0], from[1], from[2], from[3]);
+-  g.restore();
+-}
+ function drawSide(g: CanvasRenderingContext2D, src: HTMLImageElement, b: Box, k: Build, p: Pose): void {
+   const hem = b.h * k.hem, hip = b.h * k.hip, mid = b.w * k.mid, top = hem - b.h * k.lap, lift = -p.bob * b.h * 0.012;
+   // 原圖是兩腳張到最開的樣子：從圖上量出角度，再依格子收回來
+   // 兩條腿長得一樣，在中間交會時換手畫，就不必把一條腿推過整個身體
+   const push = b.w * k.reach * (1 - Math.abs(p.lead)), far = p.lead > 0, back = p.turn > 0 === p.lead > 0;
+   g.translate(0, lift);
+-  const rear = () => leg(g, src, b, 0, mid, top, hip, push, back ? p.bob : 0, far), fore = () => leg(g, src, b, mid, b.w - mid, top, hip, -push, back ? 0 : p.bob, !far);
++  g.scale(1, 1 - lift / b.h);
++  const rear = () => leg(g, src, b, 0, mid, top, k.lap ? hip : top, push, back ? p.bob : 0, far), fore = () => leg(g, src, b, mid, b.w - mid, top, k.lap ? hip : top, -push, back ? 0 : p.bob, !far);
+   if (far) { rear(); fore(); } else { fore(); rear(); }
+   g.drawImage(src, b.x, b.y, b.w, hem, 0, 0, b.w, hem);
+ }
+ function drawFront(g: CanvasRenderingContext2D, src: HTMLImageElement, b: Box, k: Build, p: Pose): void {
++  if (!k.lap && k.hem === SKIRT.hem) {
++    // 長裙下分腿交替落地，頭髮、劍鞘和披風始終保持同一側。
++    const cut = Math.floor(b.h * .88), bob = p.bob * b.h * .015;
++    // 原畫兩腳前後重合。取前靴作為步態素材，遠靴先落筆，避免從鞋尖正中切開。
++    const half = Math.round(b.h*.039), center = src.width / 2 - b.x;
++    for (const sign of p.lead > 0 ? [-1,1] : [1,-1]) {
++      const lift = Math.max(0,sign*(p.trailUp-p.leadUp));
++      const dx = sign * b.h * (.036 - .01 * p.bob);
++      g.drawImage(src, b.x + center - half, b.y + cut, 2*half, b.h - cut,
++        center + dx - half, cut - bob - 2, half*2, b.h-cut + bob + 2 - lift*b.h*.06);
++    }
++    g.translate(0, -bob); g.transform(1, 0, p.lead * .018, 1, -p.lead * .018 * cut, 0);
++    g.drawImage(src, b.x, b.y, b.w, cut+1, 0, 0, b.w, cut+1);
++    return;
++  }
+   const hem = b.h * k.hem, top = hem - b.h * k.lap, flip = p.lead < 0, squash = 0.9 + 0.1 * Math.abs(p.lead), lift = -p.bob * b.h * 0.008;
+   g.save(); g.translate(b.w / 2, hem); g.scale(flip ? -1 : 1, squash); g.translate(-b.w / 2, -hem);
+   g.drawImage(src, b.x, b.y + top, b.w, b.h - top, 0, top, b.w, b.h - top); g.restore();
+   g.translate(0, lift); g.transform(1, 0, p.lead * 0.022, 1, -p.lead * 0.022 * hem * 0.6, 0);
+   g.drawImage(src, b.x, b.y, b.w, hem, 0, 0, b.w, hem);
+ }
+-function drawBeast(g: CanvasRenderingContext2D, src: HTMLImageElement, b: Box, k: Build, p: Pose, side: boolean): void {
+-  if (!side) return drawFront(g, src, b, { ...k, hem: 0.72 }, p);
+-  const hem = b.h * k.hem, hip = b.h * k.hip, cut = b.w * k.mid, top = hem - b.h * 0.04;
+-  g.translate(0, -p.bob * b.h * 0.03);
+-  limb(g, src, b, [0, top, cut, b.h - top], b.w * 0.36, hip, p.trail * 0.13 * k.reach, p.trailUp * 0.9);
+-  limb(g, src, b, [cut, top, b.w - cut, b.h - top], b.w * 0.7, hip, -p.lead * 0.2 * k.reach, p.leadUp * 1.2);
+-  g.translate(b.w / 2, hem); g.rotate(p.lead * 0.018); g.translate(-b.w / 2, -hem);
+-  g.drawImage(src, b.x, b.y, b.w, hem, 0, 0, b.w, hem);
+-}
+-
+ /** 換上這一格；沒有步伐可用時回傳 false，由呼叫的人改用原本的搖晃 */
+ export function stepTo(img: Phaser.GameObjects.Image, key: string, frame: number): boolean {
+   const name = strides(img.scene.textures, key);
+   if (!name) return false;
+-  img.setTexture(name, frame);
++  if (img.texture.key !== name || Number(img.frame.name) !== frame) img.setTexture(name, frame);
++  // 貼上逐格圖後，已沒有角色引用這個方向的臨時步態。
++  if (name.endsWith('~drawn~walk') && img.scene.textures.exists(key + '~walk')) img.scene.textures.remove(key + '~walk');
+   return true;
+ }
+diff --git a/src/ui/world/land.ts b/src/ui/world/land.ts
+index f79fef3a..3d31d021 100644
+--- a/src/ui/world/land.ts
++++ b/src/ui/world/land.ts
+@@ -1,3 +1,5 @@
++import { nativeSpan, bridgeSites } from '../../../assets/maps/turns/roadside.ts';
++import { halo, spaced } from '../../../assets/maps/turns/planting.ts';
+ /**
+  * 王國的地面：依真實地形一塊一塊畫出來。筆法沿用 Codex 的長路（assets/maps/expedition/terrain.ts），
+  * 五區的色調依位置慢慢交融，沒有接縫。只畫貼著地面的東西；會擋到人的樹石由 scatter 列出，交給場景依前後排好。
+@@ -37,8 +39,10 @@ export class Ground {
+   private patterns = new Map<string, CanvasPattern>();
+   private mask = document.createElement('canvas');
+   private layer = document.createElement('canvas');
++  readonly crossings: ReturnType<typeof bridgeSites>;
+   readonly entries: Entrance[] = [];
+-  constructor(readonly realm: Realm, private art: Art) { this.layer.width = this.layer.height = TILE + PAD * 2; }
++  readonly docks: { x:number; y:number }[] = [];
++  constructor(readonly realm: Realm, private art: Art) { this.crossings = bridgeSites(realm); this.layer.width = this.layer.height = TILE + PAD * 2; }
+
+   /** 林緣疏密：連續的起伏，樹才會成群而不是平均撒開 */
+   private belt(x: number, y: number): number { return 0.54 + 0.22 * sin(x / 156 + y / 227) + 0.15 * cos(x / 81 - y / 62) + 0.1 * sin(x / 314 + y / 410); }
+@@ -53,12 +57,15 @@ export class Ground {
+   }
+   /** 腳印在這一塊裡的樹、岩與動物。會遮住人，所以不畫進地面 */
+   scatter(i: number, j: number): Growth[] {
+-    const X = i * TILE, Y = j * TILE, out: Growth[] = [], put = (key: string, x: number, y: number, h: number, flip: boolean) => { const img = this.art[key]; if (img?.naturalWidth) out.push({ key, x, y, h, w: (h * img.width) / img.height, flip }); };
+-    const fields = plotsAt(this.realm, X, Y, TILE);
+-    const mine = (x: number, y: number) => x >= X && x < X + TILE && y >= Y && y < Y + TILE;
++    const X = i * TILE, Y = j * TILE, out: Growth[] = [], put = (key: string, x: number, y: number, h: number, flip: boolean) => { const img = this.art[key]; if (img?.naturalWidth) {
++      h = nativeSpan(h,img.height);
++      out.push({ key, x, y, h, w: (h * img.width) / img.height, flip });
++    } };
++    const fields = plotsAt(this.realm, X-halo, Y-halo, TILE + halo*2);
++    const mine = (x: number, y: number) => x >= X-halo && x < X + TILE + halo && y >= Y-halo && y < Y + TILE + halo;
+     // 屋後的防風林或岩坡用當地樹種。樹腳必須在屋後，樹冠仍交給道路淨空檢查。
+     for (const { base } of this.entries) {
+-      if (!base || Math.abs(base.x - X - TILE / 2) > TILE / 2 + base.width + 60 || Math.abs(base.y - Y - TILE / 2) > TILE / 2 + 220) continue;
++      if (!base || Math.abs(base.x - X - TILE / 2) > TILE / 2 + base.width + 60 + halo || Math.abs(base.y - Y - TILE / 2) > TILE / 2 + 220 + halo) continue;
+       for (const side of [-1, 1]) for (let n = 0; n < 3; ++n) {
+         const t = (k: number) => sample(Math.round(base.x) + side, Math.round(base.y) + n, k);
+         const x = base.x + side * (base.width * .43 + (n - 1) * 66 + 32 * t(1));
+@@ -69,7 +76,7 @@ export class Ground {
+         put(key, x, y, /rock|basalt|crag/.test(key) ? 72 + t(4) * 64 : 110 + t(4) * 115, side < 0);
+       }
+     }
+-    this.grid(X, Y, 88, 90, (x, y, t) => {
++    this.grid(X, Y, 88, halo, (x, y, t) => {
+       if (!mine(x, y) || cultivated(fields, x, y)) return;
+       const u = x / S, v = y / S, g = this.realm.ground(u, v);
+       if (g === '^') {
+@@ -81,7 +88,7 @@ export class Ground {
+       if (verge < 0.45 + (tall / S) * 0.22 || t(3) > look.dense * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
+       put(key, x, y, tall, t(6) > 0.5);
+     });
+-    this.grid(X, Y, 330, 0, (x, y, t) => {
++    this.grid(X, Y, 330, halo, (x, y, t) => {
+       if (!mine(x, y) || t(3) > 0.4 || cultivated(fields, x, y)) return;
+       const u = x / S, v = y / S, g = this.realm.ground(u, v), b = this.realm.biomeAt(u, v, 0.5);
+       if ((g !== '.' && g !== 't') || this.realm.verge(u, v, 2) < 0.6 || !this.open(u, v, 0.5)) return;
+@@ -89,7 +96,33 @@ export class Ground {
+       else if (b === 5 || b === 2) put('prop-sheep-gray', x, y, 36, t(5) > 0.5);
+       else if (b === 4 && this.realm.coast.near(u, v, 2.4)) put('otter', x, y, 28, t(5) > 0.5);
+     });
+-    return out;
++    // 百合從原圖單獨繪製，避免先縮進土面、坡度投影再縮放。每一塊最多幾叢。
++    this.grid(X, Y, 106, halo, (x,y,t) => {
++      if (!mine(x,y) || t(3) > .46 || cultivated(fields,x,y)) return;
++      const u = x/S, v = y/S;
++      const margin = this.realm.verge(u,v,4);
++      if (margin < .95 || margin > 3.15 || !this.open(u,v,.25)) return;
++      const l = LOOK[this.realm.biomeAt(u,v,t(4))]!;
++      if (!l.low.includes('lily') || !this.realm.dryLand(u,v,.54)) return;
++      const ground = this.realm.ground(u,v);
++      if (ground === '.' || ground === 't') put('lily',x,y,23+t(5)*10,t(6)>.5);
++    });
++    // 用原始透明素材一次繪製，避免先烘進 1 倍地板、經坡度與相機再次取樣。
++    this.grid(X,Y,61,halo,(x,y,t) => {
++      if (!mine(x,y) || t(3) > .45 || cultivated(fields,x,y)) return;
++      const u=x/S, v=y/S, margin=this.realm.verge(u,v,5);
++      if (margin < .35 || this.realm.fade(u,v) > .02 || !this.open(u,v,.15)) return;
++      const look = LOOK[this.realm.biomeAt(u,v,t(4))]!;
++      const key = look.low[Math.floor(t(5)*look.low.length)]!;
++      if (key === 'lily' || t(3) > .17 + .43*this.belt(x,y)*look.lush) return;
++      const terrain = this.realm.ground(u,v);
++      if (terrain !== '.' && terrain !== 't') return;
++      const height = (key.startsWith('rock') ? 11 : 19) + t(6)*11;
++      const img = this.art[key];
++      if (!img?.naturalWidth || margin*S < 6 + Math.hypot(height,height*img.width/img.height/2)) return;
++      put(key,x,y,height,t(7)<.5);
++    });
++    return spaced(out,X,Y,TILE);
+   }
+
+   /** 畫一塊地面，邊緣多畫 PAD 像素，拼起來沒有縫 */
+@@ -190,6 +223,16 @@ export class Ground {
+       g.save();
+       // 航線不是路：海面上不畫泥土
+       if (coast && this.shore) g.clip(this.shore);
++      // 橋板下留出水面，斜跨河流時不會在欄杆旁露出一條平行泥路。
++      for (const b of this.crossings) {
++        if (abs(b.x-X-TILE/2)>TILE/2+210 || abs(b.y-Y-TILE/2)>TILE/2+210) continue;
++        const mask = new Path2D();
++        mask.rect(x0-1,y0-1,full+2,full+2);
++        const deck = new Path2D();
++        deck.rect(-b.span*.455,-84,b.span*.91,168);
++        mask.addPath(deck,new DOMMatrix().translate(b.x,b.y).rotate(b.angle*180/PI));
++        g.clip(mask,'evenodd');
++      }
+       const road = strokes(realm.roads, X, Y, 110), trail = strokes(realm.trails, X, Y, 110), wide = HALF.road * S * 2, thin = HALF.trail * S * 2, soil = texture('ground-dirt', '#c39a6d'), lanes = [[road, wide], [trail, thin]] as const;
+       for (const [p, w] of lanes) { for (const extra of [32, 22, 14, 8, 3]) line(p, here.edge + '1c', w + extra); }
+       for (const [p, w] of lanes) line(p, soil, w);
+@@ -201,9 +244,11 @@ export class Ground {
+           // 碎土、低矮草叢沿路肩聚散，保留大道中心的通行寬度。
+           const bank = sample(floor(n / 7), d, 19);
+           if (k < .7) wash(u, v, 10 + bank * 16, 5 + k * 9, k < .45 ? l.dust : l.shade, .19 + .16 * bank);
+-          if (k < .1 + .57 * bank && realm.dryLand(u / S, v / S)) {
+-            const w = 7 + sample(n, d, 45) * 19;
+-            stamp(l.low[floor(sample(n, d, 551) * l.low.length)]!, u, v + w * .33, w, w * .73, d === 1);
++          if (n % 3 === (d === 1 ? 1 : 0) && k < .17 + .48 * bank && realm.dryLand(u / S, v / S)) {
++            const w = 10 + sample(n, d, 45) * 10;
++            const plant = l.low[floor(sample(n, d, 551) * l.low.length)]!;
++            // 鋪在地面的小碎石保留土色，較大的蕨與芒草由獨立立牌畫。
++            if (plant.startsWith('rock')) stamp(plant,u,v+w*.25,w,w*.62,d===1);
+           }
+           if (k > 0.72) wash(u, v, 19, 8, l.edge, 0.4);
+           // 車輪壓出的兩道淺溝
+@@ -223,21 +268,22 @@ export class Ground {
+     if (land && (realm.isLake(cx, cy) || realm.rivers.near(cx, cy, 10))) this.along(realm.roads, X, Y, 12, (x, y, n, a) => {
+       if (realm.isLake(x / S, y / S)) jetty(g, x, y, n, a);
+     });
+-    for (const b of realm.bridges) if (abs(b.at[0] - cx) < 9 && abs(b.at[1] - cy) < 9) this.bridge(g, b.at[0] * S, b.at[1] * S, b.angle);
++
+
+     // ── 草與花 ──
+     if (!wet || coast) {
+       const clear = (x: number, y: number, room: number) => { if (cultivated(fields, x, y)) return false; const c = realm.ground(x / S, y / S); return (c === '.' || c === 't') && realm.verge(x / S, y / S, 1) > room && !(coast && realm.coast.near(x / S, y / S, 0.5)); };
+-      this.grid(X, Y, 21, 42, (x, y, t) => {
++      this.grid(X, Y, 26, 42, (x, y, t) => {
+         const l = lookAt(x, y, t(9)); if (t(3) > 0.62 * l.lush || !clear(x, y, 0.1)) return;
+-        const a = t(4) * 8 + 3; g.strokeStyle = t(5) > 0.52 ? l.dust + '91' : l.edge + '63'; g.lineWidth = 0.9; g.beginPath();
+-        for (let k = 0; k < 4; k++) { const u = x + k * 2; g.moveTo(u, y); g.quadraticCurveTo(u + k, y - a * 0.6, u + (l === LOOK[2] ? 9 : 0) + k * 2 - 3, y - a * t(6 + k)); }
++        const a = t(4) * 8 + 3; g.strokeStyle = t(5) > 0.52 ? l.dust + '62' : l.edge + '4b'; g.lineWidth = 0.9; g.beginPath();
++        for (let k = 0; k < 4; k++) { const u = x + k * 1.5, lean = (t(13) - .5) * 9 + (l === LOOK[2] ? 6 : 0);
++          g.moveTo(u, y); g.quadraticCurveTo(u + lean * .24, y - a * .53, u + lean + k * 2 - 3, y - a * (.42 + .64*t(6 + k))); }
+         g.stroke();
+       });
+-      this.grid(X, Y, 46, 70, (x, y, t) => {
+-        const l = lookAt(x, y, t(9)); if (t(3) > 0.11 + this.belt(x, y) * 0.72 * l.lush || !clear(x, y, 0.3)) return;
+-        const key = l.low[floor(t(4) * l.low.length)]!, rock = key.startsWith('rock'), w = 10 + t(5) * (rock ? 14 : l === LOOK[2] ? 42 : 32); stamp(key, x, y, w, w * (rock ? 0.6 : 0.85), t(6) > 0.55);
+-      });
++    }
++    // 舊河原霧邊兩處鹽堆、漂流木用棧板托住，避開交岔的道路。
++    for (const dock of this.docks) if (abs(dock.x-X-TILE/2)<TILE/2+110 && abs(dock.y-Y-TILE/2)<TILE/2+100) {
++      for (let k=-6; k<=6; k++) jetty(g, dock.x+12*k, dock.y-21, k+6, 0);
+     }
+     // 白蝕：地面慢慢退成沒有畫過的紙
+     this.grid(X, Y, 40, 90, (x, y, t) => { const f = realm.fade(x / S, y / S); if (f > 0.02) wash(x, y, 70 + t(3) * 24, 58 + t(4) * 18, '#fdf8e8', min(0.96, f * 0.95)); });
+@@ -262,15 +308,34 @@ export class Ground {
+       g.fillStyle = t(3) < 0.4 ? '#183f4e4c' : '#f0fff758'; g.fillRect(x - 6, y, 1 + t(4) * 12, 0.4 + t(5) * 1.1); if (t(6) > 0.9) g.fillRect(x - 2, y + 3, 1 + 8 * t(7), 0.7);
+     });
+   }
+-  private bridge(g: Paint, x: number, y: number, angle: number): void {
+-    const long = 2 * (HALF.river * S + 50); let a = angle; while (a > PI / 2) a -= PI; while (a < -PI / 2) a += PI;
+-    const img = this.art[abs(a) < 0.25 ? 'stone-bridge' : 'rope-bridge'];
+-    g.save(); g.translate(x, y); g.rotate(a);
+-    if (abs(a) < 0.62 && img?.naturalWidth) { const h = (long * img.height) / img.width; g.drawImage(img, -long / 2, -h * 0.52, long, h); g.restore(); return; }
++  /** 東西向保留原畫比例。南北向的木橋只生成三種 2 倍密度的紋理，計入貼圖快取。 */
++  bridge(x: number, angle: number) {
++    const long = 2 * (HALF.river * S + 50);
++    while (angle > PI/2) angle -= PI;
++    while (angle < -PI/2) angle += PI;
++    const key = abs(angle)<.25 ? 'stone-bridge' : 'rope-bridge';
++    const img = this.art[key];
++    if (abs(angle)<.62 && img?.naturalWidth)
++      return { key:'land-'+key, length:long, scale:long/img.width, foot:.52, angle };
++    const variant = Math.abs(floor(x)) % 3;
++    return { key:'plank-span-'+variant, length:long, scale:.5, foot:.5, angle, paint: () => {
++      const el = document.createElement('canvas'); el.width = 456; el.height = 224;
++      const g = el.getContext('2d')!;
++      g.translate(228,112); g.scale(2,2);
++      this.planks(g,variant,long);
++      return el;
++    }};
++  }
++
++  private planks(g: Paint, x:number, long:number) {
+     // 南北向的橋沒有側面可看，直接鋪木板
+     const half = HALF.road * S + 3; g.fillStyle = '#1f150c66'; g.fillRect(-long / 2 + 5, -half + 7, long, half * 2);
+     for (let k = -long / 2; k < long / 2; k += 11) { const n = sample(floor(k), floor(x), 3); g.fillStyle = ['#8d6a42', '#a07a4c', '#7d5c38', '#94703f'][floor(n * 4)]!; g.fillRect(k, -half, 10, half * 2); g.fillStyle = '#ffe7b52e'; g.fillRect(k, -half, 2, half * 2); g.fillStyle = '#3a26142e'; g.fillRect(k + 9, -half, 1.5, half * 2); }
++    const wood = this.art['rope-bridge'];
++    if (wood?.naturalWidth) {
++      g.save(); g.globalAlpha=.88;
++      g.drawImage(wood,32,32,242,60,-long/2,-half,long,half*2); g.restore();
++    }
+     for (const d of [-1, 1]) { g.fillStyle = '#5b4227'; g.fillRect(-long / 2 - 3, d * half - 4, long + 6, 8); g.fillStyle = '#c49a62'; g.fillRect(-long / 2 - 3, d * half - 4, long + 6, 2.4); for (let k = -1; k <= 1; k++) { g.fillStyle = '#4a3520'; g.fillRect((k * long) / 2 - 5, d * half - 8, 10, 16); g.fillStyle = '#b48a55'; g.fillRect((k * long) / 2 - 5, d * half - 8, 10, 3); } }
+-    g.restore();
+   }
+ }
+diff --git a/src/ui/world/walker.ts b/src/ui/world/walker.ts
+index 787fd028..87c099c8 100644
+--- a/src/ui/world/walker.ts
++++ b/src/ui/world/walker.ts
+@@ -1,3 +1,5 @@
++import { foot } from '../../../assets/map/party/appearance.ts';
++import { groundOrigin } from '../../../assets/map/party/march.ts';
+ import { Mist } from '../../../assets/map/atlas/Mist.ts';
+ /** 玩家、希爾薇與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
+ import { figureScale, PERSON_FOOT } from '../../../assets/map/scale.ts';
+@@ -15,7 +17,7 @@ const VIEWS: Record<string, readonly [string, string, string]> = {};
+ export function face(img: Phaser.GameObjects.Image, who: string, dx: number, dy: number, /** 走路的第幾格；站著時不填 */ frame?: number): void {
+   const [side, back, front] = (VIEWS[who] ??= [`${who}-side`, `${who}-back`, who]), level = Math.abs(dx) > Math.abs(dy) * 0.9, want = level ? side : dy < 0 ? back : front;
+   const key = img.scene.textures.exists(want) ? want : front;
+-  if (frame === undefined || !stepTo(img, key, frame)) { if (img.texture.key !== key) img.setTexture(key); }
++  if (frame === undefined || !img.visible || img.alpha === 0 || !stepTo(img, key, frame)) { if (img.texture.key !== key) img.setTexture(key); }
+   img.setFlipX(level && dx < 0);
+ }
+
+@@ -32,7 +34,7 @@ export class Pace {
+ }
+
+ /** 走完左右各一步的長度（畫面單位），幼龍的步子比較碎 */
+-export const CYCLE = { hero: 62, dragon: 40, folk: 46 } as const;
++export const CYCLE = { hero: 62, guide: 50, dragon: 26, folk: 46 } as const;
+
+ /** 正式立牌保留彼此的身高差；墨線小人一律同高 */
+ export const stature = (img: Phaser.GameObjects.Image, who: string, size: number): number => (SHEETS[who] ? figureScale(who) * (size / 64) : size / img.height);
+@@ -132,7 +134,7 @@ export class Party {
+       this.dragon.y += (goal.y - this.dragon.y) * k;
+       ran = Math.hypot(this.dragon.x - from.x, this.dragon.y - from.y);
+       this.dragonWent += ran;
+-      if (SHEETS[this.pet]) face(this.dragon, pet, ...way, ran > 0.15 && !this.still && stride ? frameAt(this.dragonWent * stride, CYCLE.dragon) : undefined);
++      if (SHEETS[this.pet]) face(this.dragon, pet, ...way, ran > 0.015 && !this.still && stride ? frameAt(this.dragonWent * stride, CYCLE.dragon) : undefined);
+       else if (Math.abs(way[0]) > 1) this.dragon.setFlipX(way[0] > 0); // 墨線幼龍原圖朝左
+     } else if (SHEETS[this.pet] && this.dragon.texture.key.endsWith('~walk')) face(this.dragon, pet, x - from.x, y - from.y);
+     const { dragon, pause } = this;
+@@ -159,13 +161,14 @@ export class Party {
+     this.dragon.setRotation(this.lure && far < 12 && !this.still ? Math.sin(this.scene.time.now / 70) * 0.09 : 0);
+     this.dragon.setDepth(this.dragon.y - 0.5);
+     this.shades[1]!.setPosition(this.dragon.x, this.dragon.y + 1).setDepth(this.dragon.y - 1.5).setAlpha(this.dragon.alpha).setVisible(this.dragon.visible);
+-    this.dragon.scaleY = this.dragon.scaleX * (this.still || held ? 1 : 1 + Math.sin(this.scene.time.now / (pause.gesture === 'rest' ? 540 : 260)) * 0.02);
++    this.dragon.scaleY = this.dragon.scaleX * (this.still || held || ran ? 1 : 1 + Math.sin(this.scene.time.now / (pause.gesture === 'rest' ? 540 : 260)) * 0.02);
+     if (attire.resting) { this.dragon.setVisible(false); this.shades[1]!.setVisible(false); }
+     this.follow(dt);
+     [this.hero, this.dragon, this.guide].forEach((who, i) => {
+       const rise = this.lift?.(who.x, who.y) ?? 0;
+       if (this.lift && who.displayHeight) {
+-        who.setOrigin(who.originX, PERSON_FOOT + rise / who.displayHeight);
++        const composed = i === 1 ? this.skins.pet : i === 2 ? this.skins.guide : '';
++        who.setOrigin(who.originX, groundOrigin(composed ? foot : PERSON_FOOT, who.displayHeight, rise));
+         this.shades[i]!.y -= rise;
+       }
+       this.rings[i]!.update(who.x, who.y - 1 - rise, who.y - 2, i === 0, who.visible && who.alpha > 0.5, 0, this.ringStrength);
+@@ -182,7 +185,7 @@ export class Party {
+       guide.x += dx * k; guide.y += dy * k; ran = Math.hypot(dx, dy) * k;
+     }
+     this.guideWent += ran;
+-    if (ran > 0.15) face(guide, who, dx, dy, this.still ? undefined : frameAt(this.guideWent, CYCLE.hero));
++    if (ran > 0.015) face(guide, who, dx, dy, this.still ? undefined : frameAt(this.guideWent, CYCLE.guide));
+     else if (guide.texture.key.endsWith('~walk') || guide.texture.key.replace(/-(side|back)$/, '') !== who) face(guide, who, this.x - guide.x, this.y - guide.y);
+     guide.setDepth(guide.y - 0.2);
+     this.shades[2]!.setPosition(guide.x, guide.y + 1).setDepth(guide.y - 1.2).setAlpha(guide.alpha).setVisible(guide.visible);

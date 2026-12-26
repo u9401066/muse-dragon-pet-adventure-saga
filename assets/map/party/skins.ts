@@ -1,6 +1,7 @@
 /** 只替換現有隊伍的材質。站位、遮擋與獨行由場景負責。 */
 import type Phaser from 'phaser';
 import { dragonProfile } from '../../dragon/growth.ts';
+import { drawnKey } from './frames/play.ts';
 import { PERSON_FOOT } from '../scale.ts';
 import { foot, travellers, views, type Company } from './appearance.ts';
 
@@ -25,7 +26,7 @@ export class Skins {
       for (const view of views) {
         const key = actor + view;
         this.forget(key);
-        for (const id of [key + '~walk', key]) if (textures.exists(id)) textures.remove(id);
+        for (const id of [drawnKey(key), key + '~walk', key]) if (textures.exists(id)) textures.remove(id);
       }
     }
     this.guide = this.pet = '';
