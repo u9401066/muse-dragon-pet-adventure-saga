@@ -1,15 +1,16 @@
 import type Phaser from 'phaser';
 
 const frames = {
+  glint: [0, 250, 96, 104], ripple: [0, 358, 142, 42],
   crest: [0, 0, 136, 36], ring: [0, 40, 112, 36], reed: [0, 80, 80, 64],
   mist: [0, 148, 136, 72], streak: [0, 224, 92, 20],
 } as const;
 type Brush = keyof typeof frames;
 
 // 所有筆觸在場景建立時一次烘好。畫面裡即使同時有百道水紋也只用一張小圖。
-function draw() {
+function draw(water: boolean) {
   const el = document.createElement('canvas');
-  el.width = 144; el.height = 248;
+  el.width = 144; el.height = water ? 402 : 248;
   const g = el.getContext('2d')!;
   const line = (x: number, y: number, length: number, arc: number, color: string, weight: number) => {
     g.beginPath(); g.moveTo(x, y);
@@ -51,6 +52,23 @@ function draw() {
   line(4,233,65,-4,'#e1fff5',2.4);
   line(35,237,43,-1,'#a1e2d9',1.8);
   line(73,230,12,1,'#faffed',2.5);
+  if (!water) return el;
+  // 夜色裡隨風散開的燈火，將較暖的碎金留在岸邊。
+  const gleam = g.createRadialGradient(48,287,1,48,287,46);
+  gleam.addColorStop(0,'#ffd16e97'); gleam.addColorStop(1,'#fba64000');
+  g.fillStyle = gleam; g.fillRect(0,250,96,104);
+  for (let i=0;i<19;i++) {
+    const x=48+Math.sin(i*17)*9, y=257+i*5, w=13+12*Math.cos(i*4.1);
+    line(x-w,y,2*w,2*Math.cos(i),i%3 ? '#ffcf68e6' : '#ffffbe',3);
+    line(x-w-7,y+2,w,2,'#ffb548ae',2);
+  }
+  // 溪紋兩股交錯，沿水流方向收尖。
+  for (let i=0;i<11;i++) {
+    const x=6+(i*23)%66, y=365+i*2.6;
+    const width=15+Math.cos(i*2.5)*9+30*(1-i/13);
+    line(x,y+3,width,-4,'#07414d82',3);
+    line(x+3,y,width,-4,i%4 ? '#a8e9d991' : '#f2fff3',i%2+1);
+  }
   return el;
 }
 
@@ -60,10 +78,11 @@ export class Brushes {
   private elapsed = 0;
   private last = -1;
   private key: string;
-  constructor(private scene: Phaser.Scene) {
+  constructor(private scene: Phaser.Scene, water = false) {
     this.key = 'landscape-' + scene.sys.settings.key;
-    const sheet = scene.textures.addCanvas(this.key, draw())!;
-    for (const [frame, [x, y, w, h]] of Object.entries(frames)) sheet.add(frame, 0, x, y, w, h);
+    const el = draw(water);
+    const sheet = scene.textures.addCanvas(this.key, el)!;
+    for (const [frame, [x, y, w, h]] of Object.entries(frames)) if (y+h <= el.height) sheet.add(frame, 0, x, y, w, h);
     scene.events.once('shutdown', () => {
       this.images.length = 0;
       if (scene.textures.exists(this.key)) scene.textures.remove(this.key);
