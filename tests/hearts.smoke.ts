@@ -98,7 +98,7 @@ describe('主線點燈與五門', () => {
     let s = awake(...BREATHS);
     const own = lamps.filter(l => l.grade === 3), other = lamps.find(l => l.grade === 5)!;
     expect(own.map(l => l.zone)).toContain('millstone');
-    expect(own).toHaveLength(5); expect(lamps.filter((l) => l.grade === 5)).toHaveLength(5); // 每個年級五個地點，走完全部就是「全燈塔」
+    for (const grade of [3, 5]) expect(lamps.filter((l) => l.grade === grade).length).toBeGreaterThanOrEqual(5); // 一卷至少五個地點，點亮五盞就是「全燈塔」；五年級多一個北倉鎮
     expect(new Set(own.flatMap((l) => l.acts.map((a) => a.id))).size).toBe(own.reduce((n, l) => n + l.acts.length, 0));
     s = finish(s, { id: 'ch-g0-last-line', endings: ['first-page'] });
     const last = other.acts.at(-1)!;

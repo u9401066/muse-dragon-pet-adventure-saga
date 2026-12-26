@@ -49,7 +49,7 @@
   "adds": [
     {
       "id": "slip-hat",
-      "kind": "clue",
+      "kind": "npc",
       "sprite": "man",
       "name": "戴帽子的人",
       "at": [

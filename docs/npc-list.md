@@ -4544,6 +4544,13 @@
 ## 國一主線的新人物（7 人）
 排幕表在 [`main-g7.md`](main-g7.md)。羅德、伊蓮、瑪芮、珂拉、爸爸、媽媽、露露前面已有設定，國一的地圖還缺他們的正面立牌，先借 `man`、`woman`、`girl`。
 
+### 戴帽子的人 `slip-hat`
+
+- 出場：封印書庫〈十七張天氣籤〉
+- 說明：帽簷壓得很低的旅人，說自己只是路過。鞋底印出來是圓圈。文字一直不說破他是誰，**不畫立繪**，地圖立牌只畫背影或側面。
+- 狀態：地圖立牌待畫
+- English: A tall traveller seen from behind, wide-brimmed hat pulled low, worn brown travelling cloak, sturdy patched boots. No face visible.
+
 ### 喝茶的人 `waiting-man`
 〈兩個人說得一樣〉起。白的中間擺一張矮桌喝茶，國一下才知道他是誰。看起來四十五歲，男，1.74 公尺。這一段和下面「等路的人」是同一個人，同一張圖。
 - 臉與髮：晒成淺褐色的長臉，眼角有笑紋，黑髮在腦後束成一小把，沒有白頭髮
