@@ -86,7 +86,7 @@ describe('smoke：存檔', () => {
   test('壞檔與較新版本會丟出錯誤，不會變成空白存檔', () => {
     for (const bad of [null, {}, 'x', { version: 2 }, { version: 3 }, { version: 4 }, { ...defaultSave(), dragon: null }]) expect(() => parseSave(bad)).toThrow();
   });
-  test('答題 → 勝利 → 餵龍 → 升級', () => {
+  test('答題與勝利能升級，餵龍只改龍巢與庫存', () => {
     const s = defaultSave('測試', 3, T0);
     const a = apply(s, { type: 'answer', id: 'q1', choice: 1 }, T0, content);
     expect(a.gains.xp).toBe(10);
@@ -94,7 +94,7 @@ describe('smoke：存檔', () => {
     expect(w.gains).toMatchObject({ xp: 30, berries: 2, level: 2 });
     expect([berries(w.save), w.save.sylvie.battleXp]).toEqual([5, 30]);
     const f = apply(w.save, { type: 'feed' }, T0, content);
-    expect([f.save.dragon.needs.hunger, berries(f.save), f.save.dragon.xp]).toEqual([100, 4, 45]);
+    expect([f.save.dragon.needs.hunger, berries(f.save), f.save.dragon.xp]).toEqual([100, 4, 40]);
     expect(parseSave(JSON.parse(JSON.stringify(f.save)))).toEqual(f.save);
     expect(s).toEqual(defaultSave('測試', 3, T0));
   });
@@ -131,12 +131,19 @@ describe('edge：結算', () => {
     expect(apply(p2.save, { type: 'win', foe: 'ox' }, later(24), content).gains.berries).toBe(1);
     expect(apply(s, { type: 'win', foe: '沒有' }, T0, content)).toMatchObject({ refused: 'unknown', save: s });
   });
-  test('沒有星莓、吃飽了、條件不足都會拒絕；照顧經驗每日封頂', () => {
+  test('沒有星莓、吃飽了、條件不足都會拒絕；照顧不給冒險經驗，親密增量每日封頂', () => {
     expect(apply({ ...s, inventory: [] }, { type: 'feed' }, T0, content).refused).toBe('no-berry');
     expect(apply(run(s, T0, { type: 'feed' }), { type: 'feed' }, T0, content).refused).toBe('full');
     expect(apply(s, { type: 'evolve', hearts: ['fire'] }, T0, content).refused).toBe('not-ready');
     let d = { ...s, daily: { ...s.daily, date: taipeiDate(T0), careXp: 28 } };
-    expect(apply(d, { type: 'feed' }, T0, content).gains.xp).toBe(2);
+    for (const type of ['feed', 'train', 'play', 'pet'] as const) {
+      const care = apply(d, { type }, T0, content);
+      expect(care.refused).toBeNull();
+      expect(care.gains).toMatchObject({ xp: 0, level: null });
+      expect(care.save.dragon.xp).toBe(d.dragon.xp);
+      expect(care.save.daily.careXp).toBe(28);
+      expect(care.save.dragon.needs).not.toEqual(d.dragon.needs);
+    }
     for (let i = 0; i < 20; i++) d = run(d, T0, { type: 'pet' });
     expect([d.dragon.needs.bond, d.dragon.needs.mood]).toEqual([15, 100]);
   });
@@ -155,13 +162,16 @@ describe('edge：結算', () => {
     expect(run(nap, later(5.5), { type: 'tick' }).dragon).toMatchObject({ sleeping: false, needs: { energy: 74 } });
     expect(run(nap, later(720), { type: 'tick' }).dragon.needs.energy).toBe(5);
   });
-  test('找龍每次停留只領一次、當日首次加倍；工作只進希爾薇且每日封頂', () => {
+  test('找龍每次停留只加一次親密；工作只進希爾薇且每日封頂', () => {
     const away = run(s, T0, { type: 'roam', room: 'mo-fa-ta', line: '在書架後面探頭' });
     expect(apply(away, { type: 'found', room: 'ai-kou' }, T0, content).refused).toBe('not-here');
     const one = apply(away, { type: 'found', room: 'mo-fa-ta' }, T0, content);
-    expect([one.gains.xp, apply(one.save, { type: 'found', room: 'mo-fa-ta' }, T0, content).refused]).toEqual([30, 'not-here']);
+    expect([one.gains.xp, apply(one.save, { type: 'found', room: 'mo-fa-ta' }, T0, content).refused]).toEqual([0, 'not-here']);
     const moved = run(one.save, later(0.1), { type: 'roam', room: 'ai-kou', line: '豎起耳朵' });
-    expect(apply(moved, { type: 'found', room: 'ai-kou' }, later(0.1), content).gains.xp).toBe(15);
+    const again = apply(moved, { type: 'found', room: 'ai-kou' }, later(0.1), content);
+    expect(again.gains.xp).toBe(0);
+    expect(again.save.dragon.xp).toBe(s.dragon.xp);
+    expect(again.save.dragon.needs.bond).toBe(s.dragon.needs.bond + 2);
     const w = run(s, T0, { type: 'work', source: '議事廳', events: ['taskDone', 'taskDone', 'taskDone'] }, { type: 'work', source: '書房', events: ['taskDone'] });
     expect([w.sylvie.knightXp, w.dragon.xp, w.workXpLog.length]).toEqual([60, 0, 1]);
   });
@@ -324,7 +334,7 @@ describe('edge：伺服器結算（Muse space）', () => {
     row = roamTick(row, later(0.5), content, () => 0.5);
     book.act({ type: 'feed' }); await book.flush(); await book.flush();
     const end = parseSave(row);
-    expect([book.state, end.dragon.xp, berries(end), end.dragon.location === s.dragon.location]).toEqual(['saved', 35, 4, false]);
+    expect([book.state, end.dragon.xp, berries(end), end.dragon.location === s.dragon.location]).toEqual(['saved', 30, 4, false]);
     expect(book.save).toEqual(end);
     book.close();
   });

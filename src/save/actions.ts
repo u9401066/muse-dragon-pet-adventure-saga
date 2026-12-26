@@ -119,7 +119,7 @@ export type Refusal = 'no-berry' | 'full' | 'sleeping' | 'tired' | 'not-tired' |
 export interface Result { save: SaveData; gains: Gains; refused: Refusal | null }
 
 export const BERRY = 'star-berry';
-export const CARE = { feedXp: 5, trainXp: 10, xpPerDay: 30, bondPerDay: 5, fullAt: 95, tiredAt: 15, sleepPerHour: 20, wakeAt: 80, foundXp: 15 } as const;
+export const CARE = { bondPerDay: 5, fullAt: 95, tiredAt: 15, sleepPerHour: 20, wakeAt: 80 } as const;
 export const REWARD = { answer: { 1: 5, 2: 10, 3: 20 }, winPerLevel: 10, winBerries: 2, practiceBerries: 1, layerXp: 10, restedBerries: 1, answerCoins: 1, winCoinsPerLevel: 5, practiceCoins: 5, surveyCoins: 5, haggleXp: 10, surveyXp: 10, surveyBerries: 1, endingXp: 150, endingBerries: 5, questXp: 60, questBerries: 2, liftXp: 60, liftCoins: 20 } as const;
 
 export const taipeiDate = (now: Date): string => new Date(now.getTime() + 8 * 3600_000).toISOString().slice(0, 10);
@@ -174,14 +174,12 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     save.inventory = save.inventory.filter((i) => i.count > 0 || i.item === BERRY);
   };
   const loot = (l: Loot): void => { gains.coins += l.coins; for (const id of l.items) { give(id, 1); gains.items.push(id); } };
-  /** 照顧：經驗與親密共用每日上限 */
-  const care = (kind: 'pet' | 'play' | 'train' | 'feed', xp: number, food?: Extract<Item, { kind: 'food' }>['effect']): void => {
+  /** 照顧只調整龍巢狀態，保留舊存檔的 daily.careXp 欄位，不折算為冒險經驗。 */
+  const care = (kind: 'pet' | 'play' | 'train' | 'feed', food?: Extract<Item, { kind: 'food' }>['effect']): void => {
     const { bond } = dragon.needs, next = applyInteraction(dragon.needs, kind, food);
     const up = Math.max(0, Math.min(next.bond - bond, CARE.bondPerDay - save.daily.careBond));
     dragon.needs = { ...next, bond: bond + up };
     save.daily.careBond += Math.ceil(up);
-    gains.xp = Math.max(0, Math.min(xp, CARE.xpPerDay - save.daily.careXp));
-    save.daily.careXp += gains.xp;
     dragon.actionCount++;
   };
 
@@ -283,7 +281,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       if (countOf(save, id) < 1) return refuse('no-berry');
       if (dragon.needs.hunger >= CARE.fullAt) return refuse('full');
       give(id, -1);
-      care('feed', CARE.feedXp, food.effect);
+      care('feed', food.effect);
       break;
     }
     case 'buy': {
@@ -372,11 +370,11 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       loot(inside);
       break;
     }
-    case 'pet': care('pet', 0); break; // 睡著也可以輕輕摸
+    case 'pet': care('pet'); break; // 睡著也可以輕輕摸
     case 'play': case 'train':
       if (dragon.sleeping) return refuse('sleeping');
       if (dragon.needs.energy < CARE.tiredAt) return refuse('tired');
-      care(action.type, action.type === 'train' ? CARE.trainXp : 0);
+      care(action.type);
       break;
     case 'sleep':
       if (dragon.needs.energy >= CARE.wakeAt) return refuse('not-tired');
@@ -386,7 +384,6 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'found': {
       if (action.room !== dragon.location || dragon.foundSince === dragon.locationSince) return refuse('not-here');
       dragon.foundSince = dragon.locationSince;
-      gains.xp = CARE.foundXp * (save.daily.found === 0 ? 2 : 1);
       save.daily.found++;
       dragon.needs.bond = Math.min(100, dragon.needs.bond + 1);
       break;

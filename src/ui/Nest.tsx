@@ -55,7 +55,6 @@ export function Nest({ head, first, save, friends, act, onPractice, onEvolve, on
         <h2>{STAGE_NAME[dragon.stage]}<small>{level} 級</small></h2>
         <DragonXP size="companion" xp={dragon.xp} before={before} />
         <Bar label="飽食" value={dragon.needs.hunger} warn /><Bar label="精神" value={dragon.needs.energy} warn /><Bar label="心情" value={dragon.needs.mood} warn /><Bar label="親密" value={dragon.needs.bond} />
-        {dragon.needs.hunger < 50 && <p className="note">牠餓著肚子，龍息會變弱。</p>}
         <div className="row">
           {foods.map(({ i, count, food }) => <button key={i.id} type="button" className="quiet feed" disabled={count < 1 || food.disabled} onClick={() => care('feed', '牠小口小口地吃，還抬頭看了你一眼。', i.id)}><ItemIcon item={i} alt="" />餵{i.name}<small>剩 {count}　{food.text}</small></button>)}
         </div>

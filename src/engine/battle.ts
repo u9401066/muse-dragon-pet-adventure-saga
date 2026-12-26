@@ -47,7 +47,8 @@ export interface BreathInput {
   stage: DragonStage;
   /** 這種氣息的力道 0–100（breath.ts 的 forceOf） */
   mastery: number;
-  hunger: number;
+  /** @deprecated 舊隊伍可傳，戰鬥不讀龍巢飽食。 */
+  hunger?: number;
   /** 龍的等級；沒給就用這一階段剛開始的數字 */
   level?: number | undefined;
 }
@@ -63,20 +64,19 @@ export function breathBase(stage: DragonStage, level: number = STAGE_LEVEL[stage
   return BREATH_BASE[stage] + (BREATH_BASE[next] - BREATH_BASE[stage]) * 0.4 * way;
 }
 
-/** 幼龍龍息 = 階段基礎 × (1+熟練度/100) × 飽食係數（hunger≥50 為 1，<50 線性降至 0.6） */
+/** 龍息只看冒險中的階段、等級與氣息力道。 */
 export function breathDamage(input: BreathInput): number {
-  const hungerFactor = input.hunger >= 50 ? 1 : 0.6 + 0.4 * (Math.max(0, input.hunger) / 50);
-  return Math.round(breathBase(input.stage, input.level) * (1 + input.mastery / 100) * hungerFactor);
+  return Math.round(breathBase(input.stage, input.level) * (1 + input.mastery / 100));
 }
 
-/** 暴擊率 = 5% + mood/10% + mastery/10%（封頂 40%），暴擊傷害 ×1.8 */
+/** @deprecated 未採用的舊版試算，現行戰鬥不讀心情。暴擊率 = 5% + mood/10% + mastery/10%（封頂 40%），暴擊傷害 ×1.8 */
 export function critRate(mood: number, mastery: number): number {
   return Math.min(0.05 + mood / 1000 + mastery / 1000, 0.4);
 }
 
 export const CRIT_MULTIPLIER = 1.8;
 
-/** 親密度降低合擊門檻的舊公式；現行戰鬥改用星星（docs/battle.md），此式保留待試玩後決定 */
+/** @deprecated 僅供舊版試算，現行合擊以星星結算，不讀親密度。 */
 export function comboStreakNeeded(bond: number): number {
   return Math.max(3, 5 - Math.floor(Math.max(0, bond) / 25));
 }
