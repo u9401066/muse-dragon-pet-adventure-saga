@@ -571,7 +571,7 @@
 - 立繪：neutral
 - 外觀：`a sturdy library doorkeeper of fifty, chestnut hair under a linen kerchief, rolled sleeves, grey-blue dress and white apron, ring of iron keys, a dry towel over her arm`
 
-### 墨婆婆（汀娜） `granny-ink`
+### 汀娜（墨婆婆） `granny-ink`
 
 老抄寫士。六十八歲，女，1.52 公尺。
 
@@ -4634,6 +4634,33 @@
 - 臉與髮：濃眉毛，褐色長辮子塞在領子裡
 - 衣著：藍裙子，木底鞋；兩隻手很大，指頭上有燙過的小疤
 - 外觀：`a strong young woman of eighteen with thick eyebrows, a long brown braid tucked into her collar, blue skirt, wooden-soled shoes, large hands with small burn scars`
+
+### 迪爾克 `dirk`
+〈搬小凳子去問人家〉。停石村種麥子的，走了兩天來問黑點。三十九歲，男，1.76 公尺。只有說話，沒有站在地圖上。
+- 臉與髮：晒得很黑，沙色短髮，臉一急就紅
+- 衣著：沾滿泥的褲腳，鞋底磨穿，懷裡一條手帕
+- 外觀：`a sunburnt wheat farmer of thirty-nine, sandy short hair, red with temper, muddy trousers, worn-out shoes, holding a leaf wrapped in a handkerchief`
+
+### 貝拉 `bella`
+〈搬小凳子去問人家〉。巷子底種花的奶奶，嫁來城裡以前家裡種麥子。七十歲，女，1.54 公尺。只在小說頁出場。
+- 臉與髮：圓臉，灰白頭髮編成一條短辮子
+- 衣著：綠圍裙，口袋插著剪刀
+- 外觀：`a cheerful round-faced old gardener woman of seventy, short grey braid, green apron with pruning scissors in the pocket`
+
+### 葛瑞 `grinder-grey`
+〈三百一十二人的床位〉起。看不見的磨刀匠，從前每月初五到灰渡磨刀，從界石走到第一扇門是三百六十步。那年坐第九趟小漁船過河。六十六歲，男，1.67 公尺。
+- 臉與髮：瘦臉，眼睛半閉，灰白短鬍子，左耳夾著一根草
+- 衣著：灰褐短外套，皮圍裙，綁腿打得很整齊
+- 隨身物：背在背上的圓磨刀石，一根探路的竹杖
+- 姿態與脾氣：走路數步子；別人問他的事，他就問要不要磨刀
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`a lean blind medieval knife-grinder of sixty-six, half-closed eyes, short grey beard, a straw behind his left ear, grey-brown jacket, leather apron, neat leg wraps, round whetstone strapped on his back, bamboo walking cane, calm listening pose`
+
+### 布告板旁邊的人 `luka`
+〈搬小凳子去問人家〉。盧卡，每年春天貼一張只寫兩個字的紙；這一幕他不肯說名字，所以說話格寫「布告板旁邊的人」。三十八歲，男，1.77 公尺。外觀照支線〈一直記得的人〉（Q7-7），這裡只有說話，沒有站在地圖上。
+- 臉與髮：瘦，深褐色頭髮有一點長，總是先看別的地方再看人
+- 衣著：很舊的外套，天氣熱也不脫，裡襯縫著東西
+- 外觀：`a quiet thin man of thirty-eight, longish dark brown hair, wearing a very old heavy coat in warm weather, one hand pressed to its inside lining`
 
 ### 哈莫 `miner-hammo`
 〈五位塔主都來了〉起。七井礦場的老礦工，問塔日扛著鐵鎚來砸門。太太在礦場煮飯，前年冬天過世，留下一張他讀不懂的紙條。七十四歲，男，1.68 公尺。

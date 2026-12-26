@@ -67,6 +67,7 @@ import m5WindowRoom from './m5-window-room.json';
 import m7AskEverything from './m7-ask-everything.json';
 import m7DragonRecites from './m7-dragon-recites.json';
 import m7HighChair from './m7-high-chair.json';
+import m7HouseToHouse from './m7-house-to-house.json';
 import m7PassThePapers from './m7-pass-the-papers.json';
 import m7ThreeDays from './m7-three-days.json';
 import m7TwoSheets from './m7-two-sheets.json';
@@ -329,6 +330,7 @@ export const files: readonly unknown[] = [
   m7AskEverything,
   m7DragonRecites,
   m7HighChair,
+  m7HouseToHouse,
   m7PassThePapers,
   m7ThreeDays,
   m7TwoSheets,
