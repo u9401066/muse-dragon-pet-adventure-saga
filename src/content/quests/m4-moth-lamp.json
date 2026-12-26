@@ -1,0 +1,566 @@
+{
+  "questId": "m4-moth-lamp",
+  "title": "大蛾吃掉一半的燈光",
+  "curriculum": ["自 INc-II-10", "自 INe-II-6", "數 N-4-13"],
+  "grade": 4,
+  "thread": "main",
+  "act": 4,
+  "status": "published",
+  "zone": "evening-bell",
+  "giver": "尼可",
+  "note": "燈架上的光忽然少了一半，東邊的漁船都不敢回來。是什麼東西把光擋住了？",
+  "needs": ["done:m4-behind-door"],
+  "cast": {"las": "拉斯", "nico": "尼可", "old-sailor": "老水手", "cabin-boy": "小水手", "door-voice": "門後的女人"},
+  "beats": [
+    {"object": "nico", "at": "a01", "until": "b01", "objective": "今晚的燈暗了一半，漁船都在外面。去燈架幫尼可"},
+    {"object": "lamp-glass", "at": "b01", "until": "c01", "objective": "爬上去看燈罩外面的黑影。牠的翅膀一格亮、一格暗"},
+    {"object": "logs-on-floor", "at": "c01", "until": "d01", "objective": "大蛾撞翻了櫃子，舊紀錄散了一地。去船艙收拾"},
+    {"object": "lamp-door", "at": "d01", "objective": "去燈室門口，告訴門後的人燈修好了"}
+  ],
+  "adds": [
+    {"id": "lamp-glass", "kind": "clue", "sprite": "lamp", "name": "大燈的玻璃罩", "at": [4, 16], "when": "before", "talk": ["玻璃罩擦得很亮，外面趴著一個大大的黑影。肚子一鼓一鼓的。"]},
+    {"id": "moth-on-duty", "kind": "clue", "sprite": "lamp-moth-restored", "name": "來上班的大蛾", "at": [4, 16], "when": "after", "talk": ["大蛾停在燈的旁邊，一點光也沒有擋到。有船進港，牠就亮一次翅膀：三長，兩短。", "牠很準時，天黑就到，天亮就走。尼可在簿子上也替牠寫了一行。"]},
+    {"id": "logs-on-floor", "kind": "clue", "sprite": "ledger", "name": "散在地上的舊紀錄", "at": [10, 5], "room": "galley", "when": "before", "talk": ["五張發黃的紙，角落都畫著月亮。拉斯用湯匙替你壓著，說湯匙等一下還要用。"]}
+  ],
+  "changes": [
+    {"object": "nico", "talk": ["大蛾昨天早到了一刻鐘，我請牠喝糖水。牠比我還準時。", "今天也打了十五次。南邊那座塔黑黑的，沒有回答。"]},
+    {"object": "log-shelf", "talk": ["十五年前的那一本，用新的白線縫好了。中間留著一條撕剩的紙邊。"]},
+    {"object": "las", "talk": ["誰再說「三長兩短」，今天就洗碗！……好啦，我知道是平安。洗碗也是要洗的。", "吃完記得把碗掛起來。船會晃，碗放在桌上，會自己走掉。"]},
+    {"object": "lamp-door", "talk": ["你敲兩下，裡面也敲兩下。她問你，那隻蛾今天有沒有來上班。"]}
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一月二十二日，海上起了薄霧。你正在船艙裡教小龍打自己的名字，牠剛打到 G，上面忽然傳來一聲大叫。尼可平常說話都像在數拍子，你從來沒有聽過他叫這麼大聲。",
+      "en": "It was January twenty-second. There was a thin fog on the sea. You were with the dragon in the ship. Then Niko shouted. He never shouted before.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "nico",
+      "expr": "surprised",
+      "text": "燈壞了！光只剩下一半！",
+      "en": "The lamp is broken! Half of the light is gone!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你跑上甲板。西邊的海面還是亮的，東邊卻黑漆漆的一片。燈芯沒有壞，火燒得好好的，可是朝東的那塊玻璃外面，趴著一個比門板還大的黑影。",
+      "en": "You ran up. The sea in the west was bright. The sea in the east was black. The fire was fine. But there was something big on the glass.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "text": "東邊還有六條漁船沒有回來！他們看不見燈，一定以為我們這裡出事了，不敢開過來。",
+      "en": "Six fishing boats are still in the east! They cannot see our light. They are afraid to come.",
+      "next": "a04a"
+    },
+    "a04a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "扶好欄杆，不要往外面探。先弄清楚燈為什麼變暗，再想辦法。",
+      "en": "Hold on to the side. Do not lean out. First, why is the lamp dark?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "尼可拿掃把去趕那個黑影，黑影抖了抖，貼得更緊了。你看著光從玻璃裡跑出來，一條一條，直直地往前走。它不會轉彎，前面有東西擋著，後面就黑了。",
+      "en": "Niko tried to move it with a broom. It did not go. You looked at the light. Light goes straight. It does not turn. Something was in its way, so the east was dark.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "光不會自己轉彎，可是可以請別人幫它轉。你想起燈架旁邊有一面擦燈時照著用的銅鏡，比拉斯的鍋蓋還大，底下有輪子，推得動。",
+      "en": "Light cannot turn by itself. But a mirror can help. There was a big brass mirror near the lamp. It had wheels.",
+      "listen": "mirror",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你們把銅鏡推到西邊，光從玻璃裡直直照過來，全部打在鏡子上。接下來，鏡子要朝哪裡，光才會跑到東邊去？你抓住鏡子的邊邊。",
+      "en": "You pushed the mirror to the west side. The light fell on it. Now, how can you send the light to the east? You held the mirror.",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "燈在你的東邊，光照到鏡子上。黑掉的海，也在東邊，要從黑影的旁邊繞過去。鏡子要怎麼擺？",
+      "options": [
+        {
+          "text": "鏡面正正地對著燈",
+          "next": "a08a"
+        },
+        {
+          "text": "鏡面斜斜的，朝著燈和黑影旁邊那片海的中間",
+          "next": "a08b"
+        },
+        {
+          "text": "鏡子轉過去，背面對著燈",
+          "next": "a08c"
+        }
+      ]
+    },
+    "a08a": {
+      "type": "narration",
+      "text": "光撞到鏡子，照原路跑回來，正好照進你的眼睛。你眼前全是綠色的圓圈，什麼也看不到。尼可扶著你的手，把鏡子轉斜一點，光就往旁邊跑了。",
+      "en": "The light came right back into your eyes! You saw only green circles. Niko helped you turn the mirror a little. Then the light went to the side.",
+      "next": "a09"
+    },
+    "a08b": {
+      "type": "narration",
+      "text": "光照在斜斜的鏡子上，往旁邊彈出去，剛好從黑影的旁邊穿過，落到東邊的海上。你把鏡子轉一點點，海上那塊亮亮的地方就跑了好遠。",
+      "en": "The light hit the mirror and went to the side. It went past the black thing. It fell on the sea in the east. \"It works!\" you said.",
+      "next": "a09"
+    },
+    "a08c": {
+      "type": "narration",
+      "text": "光照在鏡子背後黑黑的木板上，就不見了，海上比剛才還要暗。小龍說你把光關在後面了。你趕快把鏡子轉回來，擺成斜的，光才往旁邊跑出去。",
+      "en": "The light fell on the back of the mirror. It was just wood. The sea was darker now! You turned the mirror around. Then the light went to the side.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "東邊的海上，有一塊地方亮了，雖然只有平常的一小半。遠遠的，一點漁燈馬上朝那塊亮的地方靠過去，後面又跟上第二點。尼可叫小水手扶好鏡子。",
+      "en": "There was a small light on the sea in the east. Far away, one boat came to it. Then a second boat came, too. The cabin boy held the mirror.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "這樣只夠兩三條船看見。得讓上面那個東西自己下來。你眼睛好，你去看看牠到底是什麼。",
+      "en": "Only two or three boats can see this. That thing must come down. You have good eyes. Go and look at it.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你爬上梯子，希爾薇在下面扶著。那是一隻好大的蛾。牠的翅膀整個攤開，緊緊貼著玻璃，肚子一鼓一鼓的，好像跑了很遠的路才到這裡。",
+      "en": "You went up the steps. Sylvie held them for you. It was a very big moth. Its wings were open on the glass.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "光從翅膀後面透過來，花紋看得清清楚楚。上面有一格一格的方塊，有的透光，有的不透光。你從左邊看到右邊，心裡忽然一跳，這個你看得懂。",
+      "en": "The light came through its wings. There were bright boxes and dark boxes. You looked from left to right. You could read this!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "上面有字嗎？",
+      "en": "Are there words on it?",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "上面畫的是燈語。長長的亮，三個；短短的亮，兩個，後面就暗掉了。接著又從頭開始，三個長的，兩個短的。牠的整對翅膀，從頭到尾就寫這一句。",
+      "en": "It was the light language. There were three long lights and two short lights. Then it started again. Both wings said the same thing.",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "翅膀上的花紋是：\n━━━　●●\n\n你把它喊給下面的人聽。你要喊……",
+      "options": [
+        {
+          "text": "三長，兩短！",
+          "next": "b05a"
+        },
+        {
+          "text": "是 O 和 I！",
+          "next": "b05b"
+        }
+      ]
+    },
+    "b05a": {
+      "type": "narration",
+      "text": "你一喊出來，下面忽然安靜了。拉斯剛端著茶走上來，臉都白了，問是誰「有個三長兩短」。你趕快說沒有人受傷，是翅膀上的花紋。",
+      "en": "Everyone was quiet. On land, \"three long, two short\" are bad words. They mean someone is hurt. Las was afraid. \"No one is hurt,\" you said. \"It is on the wings.\"",
+      "next": "b06"
+    },
+    "b05b": {
+      "type": "narration",
+      "text": "「O 跟 I？」尼可在下面想了半天，拼不出東西來。老水手走過來，叫你不要拆開，把整串再說一次。三長，兩短。拉斯剛好端茶上來，臉都嚇白了。",
+      "en": "\"O and I?\" said Niko. It was not a word. \"Say it all together,\" said the old sailor. Three long, two short. On land, those are bad words. Las was afraid. \"Who is hurt?\" he asked.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "在岸上，「三長兩短」不是好話。在海上可不一樣。這是老打法，一串就是一句：平安入港。",
+      "en": "On land, those are bad words. At sea, they are good words. It is the old way. It means \"home and safe\".",
+      "listen": "safe",
+      "next": "b06a"
+    },
+    "b06a": {
+      "type": "narration",
+      "text": "你把這句話抄進手札，拉斯站在你旁邊看。他看到「平安」兩個字，才把那口氣吐出來，端著剩下的半杯茶走了，一路上都在念：在海上講話要小心一點。",
+      "en": "You wrote it in your notebook. Las stood next to you and read it. \"Safe,\" he said. Then he took his tea and went away.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "從前，每條船進了港，停好了，都要打一次三長兩短，讓還在外面的人放心。後來大家改用字母打字，就很少有人打了。老水手說，他也有十幾年沒有看過。",
+      "en": "Long ago, every boat said this in the harbor. Then their friends at sea were not worried. Now people use letters. The old sailor did not see it for many years.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那牠為什麼要一直貼著燈？牠自己翅膀上就有啊。",
+      "en": "Why is it on our lamp? The words are on its own wings!",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你也在想。牠的頭轉過來，眼睛裡映著兩團小小的火。牠看看左邊的翅膀，再看看右邊的，好像在找東西。啊，牠在找是哪一句。牠記得好多花紋，忘了這一句是「平安」。",
+      "en": "The moth turned its head. It looked at one wing, and then the other. It was looking for something. It did not know its own words now!",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "牠想靠近一點看清楚，才會把燈擋住。牠是失名者。鏡子交給小水手，你站在我後面，把牠的名字念給牠聽。",
+      "en": "It came close to the light to read. So it covered the lamp. It lost its name. Stand behind me and read it out.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "battle",
+      "foe": "lamp-moth",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "「三長兩短平安入港。」你念完最後一個字，大蛾的翅膀從左邊開始，一格一格亮了起來。牠慢慢往後退，讓開玻璃，燈光刷的一下，照滿了整片東邊的海。",
+      "en": "\"Three long, two short. Home and safe.\" The boxes on its wings were bright, one by one. It moved back. The light was all over the sea again!",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "翅膀上的一句話",
+      "text": "「你們有沒有看到？」小水手抓著銅鏡大叫，「東邊！六條，全部都在！」\n\n一盞，兩盞，三盞。漁燈從霧裡一點一點鑽出來，朝晚鐘號靠過來。跑在最前面的那條船開得太急，差一點撞上棧道，船上的漁夫一邊拉繩子一邊喊：「你們的燈是怎麼回事？一下子剩一半，我們還以為船沉了！」\n\n「有客人。」老水手指了指上面。\n\n漁夫抬起頭，嘴巴就沒有再閉起來。\n\n大蛾停在燈架最高的地方，翅膀收了一半，看起來有一點不好意思。牠低頭看著那條船，看它靠好，看船上的人一個一個跳下來。牠好像想起了什麼，忽然把翅膀整個打開，對著海，亮起了花紋。\n\n三長，兩短。\n\n海上還沒進來的船都看見了。最老的那個漁夫，正坐在第四條船上抽菸斗，他把菸斗拿下來，愣了一下，彎腰提起自己的船燈。他的手不太穩，可是一下也沒有打錯。\n\n三長，兩短。\n\n「我小時候，我爸爸每天進港都打這個。」他上船以後說，「我媽媽在岸上煮飯，看見了，才會把魚下鍋。」他說著說著，用袖子擦了擦鼻子，說霧好溼。\n\n那個老漁夫看著大蛾，看了好久。大蛾也看著他，頭歪向左邊，又歪向右邊。\n\n「你還記得啊。」老漁夫對牠說，好像在跟一個老朋友講話，「我還以為只剩下我了。」\n\n後來每條船停好，都打一次。有人不會，就請老漁夫教。有一個年輕的漁夫打成了兩長三短，被全船的人笑，說他只有平安一半。大蛾每看見一次，翅膀就輕輕搧一下，把霧搧開一個洞。\n\n你坐在梯子上看，手裡拿著拉斯煮的熱茶。你在想，每天晚上尼可朝南邊問「看得見燈嗎」，那邊要是也有一隻這樣的蛾就好了。牠可以替他們說，我們都很好，只是比較安靜。\n\n「牠要住下來嗎？」小龍問，「牠吃不吃海帶？」\n\n大蛾伸出一根捲捲的長嘴，在你的茶杯裡沾了一下，馬上縮了回去。\n\n「牠不吃。」小龍說，「牠跟我一樣，是有品味的。」\n\n那天晚上，牠就停在燈的旁邊，不擋光，也不走開。霧靠過來，牠就搧一下。尼可打到第十五次，還是沒有人回答。他要關擋板的時候，大蛾用翅膀碰了碰他的手，碰了五下，三下久，兩下快。\n\n尼可站在那裡，手放在擋板上，很久沒有關。",
+      "glossary": [
+        {
+          "word": "菸斗",
+          "meaning": "從前的人用來抽菸的東西，一頭彎彎的"
+        },
+        {
+          "word": "品味",
+          "meaning": "知道什麼東西好、什麼東西不好"
+        }
+      ],
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "漁夫們擠進船艙喝湯，把潮溼的襪子掛滿了爐子邊。最老的那個漁夫拿起炭筆，在拉斯的砧板背面畫了幾行。他說那些打法再不寫下來，就只剩他一個人記得了。",
+      "en": "The fishermen came in for hot soup. The oldest one had some charcoal. He wrote on the back of a board. \"Only I remember these now,\" he said.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "老漁夫的砧板",
+      "text": "（寫在拉斯的砧板背面，字歪歪的，旁邊沾到一點蔥。）\n\n【從前每一家的打法】\n\n三長兩短：平安入港。這一句，每一家都一樣。\n\n短、短、長：進來坐。這是三燈港漢克他們家的。\n\n短、長、短：回來吃飯。這是圖莉的外婆家的。\n\n短、短、短、短：魚煮好了。這是我們家的。\n\n後來大家改用一本新的燈語簿。新的簿子裡，短、短、短、短是「我需要幫忙」。\n\n簿子剛發下來的那個月，我媽媽還不知道。她煮好了魚，照老樣子打給我爸爸看。結果八條船一起衝回來救她，有人帶繩子，有人帶水桶，還有人衣服只穿了一半。\n\n我媽媽看了看那條魚，再去加了一大鍋水。\n\n那一天的湯很淡，可是大家都喝完了。",
+      "glossary": [
+        {
+          "word": "砧板",
+          "meaning": "切菜時墊在底下的板子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m4-moth-lamp-p02-1",
+          "level": "retrieve",
+          "prompt": "哪一種打法，從前每一家都一樣？",
+          "choices": [
+            "短、短、長",
+            "三長兩短",
+            "短、長、短",
+            "短、短、短、短"
+          ],
+          "answer": 1,
+          "explanation": "第一行寫著：「三長兩短：平安入港。這一句，每一家都一樣。」"
+        },
+        {
+          "id": "m4-moth-lamp-p02-2",
+          "level": "infer",
+          "prompt": "八條船為什麼一起衝回來？",
+          "choices": [
+            "他們聞到魚的味道",
+            "他們的網子都破了",
+            "他們以為有人需要幫忙",
+            "他們要拿新的燈語簿"
+          ],
+          "answer": 2,
+          "explanation": "新的簿子裡，短、短、短、短是「我需要幫忙」。媽媽照老打法打「魚煮好了」，別人就看成要救人。"
+        },
+        {
+          "id": "m4-moth-lamp-p02-3",
+          "level": "interpret",
+          "prompt": "「再去加了一大鍋水」，媽媽這樣做是為了什麼？",
+          "choices": [
+            "讓每個人都有湯可以喝",
+            "把爐子裡的火澆熄",
+            "把地板洗乾淨",
+            "罰爸爸喝沒有味道的湯"
+          ],
+          "answer": 0,
+          "explanation": "一條魚本來只夠一家人吃，多了八條船的人，只好加水煮成湯。後面也寫著湯很淡，大家都喝完了。"
+        },
+        {
+          "id": "m4-moth-lamp-p02-4",
+          "level": "evaluate",
+          "prompt": "大家改用同一本燈語簿，有什麼好處，又少了什麼？",
+          "choices": [
+            "每一家都會看懂，可是各家的打法慢慢沒有人記得",
+            "晚上不必再點燈，可是大家常常迷路",
+            "魚會煮得比較快，可是湯變淡了",
+            "大家不必學字母，可是船變少了"
+          ],
+          "answer": 0,
+          "explanation": "同一本簿子，大家才不會看錯。可是老漁夫說，從前的打法再不寫下來，就只剩他一個人記得了。"
+        }
+      ],
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "我喜歡「魚煮好了」那一句。這一句最有用。",
+      "en": "I like \"The fish is ready.\" That is the best one.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "第二天早上漁夫都走了，小水手才發現，大蛾昨晚先飛進過船艙，把放舊簿子的櫃子撞翻了，裡面的紙掉了一地。拉斯要大家走路小心，不要踩到。",
+      "en": "In the morning, the fishermen went home. Then the cabin boy saw the floor. The moth hit the book shelf last night! There were old papers everywhere. \"Watch your feet!\" said Las.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "大部分的簿子撿起來就好了，只有一本的線斷了，散成一張一張。小水手看了看書背，是十五年前的。奇怪的是，上面沒有寫日期，只在角落畫了月亮。",
+      "en": "Most of the books were fine. But one book was in pieces. It was fifteen years old. There were no dates on the pages. There were only little moons.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "text": "怎麼有人只畫月亮不寫日期？這樣誰排得回去啊！",
+      "en": "Who draws a moon and no date? How can we put them in order?",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你想到了。海上的人每天都看月亮，看它缺哪一邊，就知道過了幾天。你把五張紙鋪在地上，用拉斯的湯匙壓住角落，免得又飛起來。",
+      "en": "You had an idea. Sailors look at the moon every night. The moon can tell you the day. You put five pages on the floor. You put a spoon on each one.",
+      "listen": "moon",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "五張畫月亮的紀錄",
+      "text": "（照撿起來的樣子放，還沒有排。）\n\n【一】　角落畫著：左邊一半是亮的。\n“Are you still there?”（還在嗎？）\n二十點開始打，打到隔天六點。沒有回答。\n\n【二】　角落畫著：全部塗黑，看不到月亮。\n“Is it cold there?”（那邊冷嗎？）\n水桶結冰了。他們說，還好。\n\n【三】　角落畫著：圓圓的，全部都是亮的。\n“Can you see the light?”（看得見燈嗎？）\n雨下了三天，還沒有停。\n\n【四】　角落畫著：左邊只剩一道細細的彎。\n“Is anyone there?”（有人在嗎？）\n沒有回答。\n\n【五】　角落畫著：右邊一半是亮的。\n“How many boats do you have?”（你們有幾條船？）\n他們說有很多條。\n\n（每一張的左邊都有縫線的洞。第三張的旁邊，還連著一條撕剩的紙邊，上面什麼字也沒有。）",
+      "glossary": [
+        {
+          "word": "紙邊",
+          "meaning": "紙最旁邊的一小條"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m4-moth-lamp-p01-1",
+          "level": "retrieve",
+          "prompt": "五張紀錄上寫的海語，有什麼地方一樣？",
+          "choices": [
+            "每一句都是問句",
+            "每一句都在說晚安",
+            "每一句都有人回答",
+            "每一句都寫了日期"
+          ],
+          "answer": 0,
+          "explanation": "五句後面都有問號：還在嗎、那邊冷嗎、看得見燈嗎、有人在嗎、有幾條船。寫的人一直在問。"
+        },
+        {
+          "id": "m4-moth-lamp-p01-2",
+          "level": "infer",
+          "prompt": "第一張從二十點打到隔天六點。一共打了多久？",
+          "choices": [
+            "四小時",
+            "六小時",
+            "十小時",
+            "十四小時"
+          ],
+          "answer": 2,
+          "explanation": "二十點就是晚上八點。八點到十二點是四小時，十二點到早上六點又是六小時，一共十小時。平常只打兩個半小時。"
+        },
+        {
+          "id": "m4-moth-lamp-p01-3",
+          "level": "interpret",
+          "prompt": "同一個人，先問「看得見燈嗎」，後來問「還在嗎」。他的心情可能有什麼變化？",
+          "choices": [
+            "從生氣變成高興",
+            "從想睡變成不想睡",
+            "從好奇變成覺得無聊",
+            "從關心變成很擔心"
+          ],
+          "answer": 3,
+          "explanation": "「還在嗎」是怕對方不見了才會問的話。那天他還打了整整十個小時，都沒有停。"
+        },
+        {
+          "id": "m4-moth-lamp-p01-4",
+          "level": "evaluate",
+          "prompt": "撕剩的紙邊上什麼字也沒有。關於不見的那一張，哪一件事是確定的？",
+          "choices": [
+            "那天晚上沒有人打燈",
+            "那裡本來還有一張紙",
+            "是大蛾把它吃掉了",
+            "對方那天回答了晚安"
+          ],
+          "answer": 1,
+          "explanation": "紙邊連在第三張旁邊，表示那裡本來還有一張。上面寫了什麼、是誰拿走的，紙上都沒有說，現在還不能確定。"
+        }
+      ],
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "月亮從看不見，慢慢變圓，再慢慢變瘦。照月亮的樣子，把五張紀錄排回去。",
+      "items": [
+        "全部塗黑：「那邊冷嗎？」",
+        "右邊一半亮：「你們有幾條船？」",
+        "圓圓的全亮：「看得見燈嗎？」",
+        "左邊一半亮：「還在嗎？」",
+        "左邊一道彎：「有人在嗎？」"
+      ],
+      "hint": "從看不見月亮的那一張開始點。",
+      "explanation": "新月看不見，上弦亮右邊，滿月全部亮，下弦亮左邊，殘月只剩左邊一道彎。大約一個月，月亮就會這樣變一輪。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "五張排好了。「看得見燈嗎」和「還在嗎」的中間，夾著那條撕剩的紙邊。你把手指放在上面，毛毛的，像牙齒咬過的麵包。前面和後面，都是十五年前的冬天。",
+      "en": "The five pages were in order. But one page was gone. There was only a thin piece of torn paper. It was after \"Can you see the light?\"",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "中間那一張呢？那天他們有沒有說看得見？",
+      "en": "Where is the page in the middle? Did they see the light that night?",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "text": "我來的時候就沒有了。我問過，大家都說不知道，然後就叫我去擦欄杆。",
+      "en": "It was gone before I came here. I asked about it. They all said, \"I do not know. Go and clean the ship.\"",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你看看拉斯。他在擦一個已經很乾淨的鍋子。你看看老水手，他說要去看看船首像冷不冷。整個船艙裡，只有燈在晃。",
+      "en": "You looked at Las. He was washing a clean pot. You looked at the old sailor. He went out. No one said anything.",
+      "next": "c08a"
+    },
+    "c08a": {
+      "type": "line",
+      "speaker": "las",
+      "text": "看什麼？十五年前我還不在這條船上。……要是有人把紙撕掉，大概是那張紙上的事，他不想再看第二次。",
+      "en": "What? I was not on this ship then. Maybe someone did not want to read that page again.",
+      "next": "c08b"
+    },
+    "c08b": {
+      "type": "narration",
+      "text": "他說完，把鍋子翻過來，又從頭開始擦。你想起七井也有一份帳，寫的也是那一年的事，一送到衡塔就被退了回來。怎麼好多人都不想看那一年的東西？",
+      "en": "He washed the pot again. You thought about the mine. There was an old book there, too. It was from the same year. The Scale Tower did not want it.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "先用新的線縫好，中間那條紙邊也要留著。以後有人找到了，才知道要放回哪裡。",
+      "en": "Let us sew the book again. Keep the torn paper, too. Then we can put the page back one day.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "你拿著針，小水手扶著紙。你在手札裡把五個月亮照樣畫下來，第三個和第四個中間留了一格，寫上一個問號。",
+      "en": "You had the needle. The cabin boy held the paper. You drew five moons in your notebook. You left one space, and you wrote a question mark there.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "一月二十四日，你一吃飽就往島上跑。你有好多事情要說，在棧道上就先照順序排好了：先說燈壞了，再說鏡子，然後說大蛾，最後才說三長兩短。小龍說牠也有好多事要說，不過都一樣。",
+      "en": "On January twenty-fourth, you ran to the island. You had so many things to tell her. The lamp, the mirror, the moth, and the three long lights.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "門裡的笑聲",
+      "text": "你敲兩下，她也敲兩下。\n\n你一坐下就開始說，說得太快，才說到燈壞了，就跳到大蛾在喝茶，又跳回來說鏡子。小龍一直插嘴，說牠那時候在哪裡，看見了什麼。門裡的人聽了一會兒，敲敲門板，叫你們停。\n\n「一個一個來。」她說，「先說，外面有幾條船？」\n\n「六條。」\n\n「六條都進來了？」\n\n「都進來了，一條也沒有少。」\n\n你聽見她慢慢吐了一口氣，然後她才說：「好，現在從頭說。」\n\n你就從頭說。你說你把鏡子擺斜，光就彈到旁邊去了。她問你斜多少，你用手比給她看，比完才想到她看不見，只好說：「大概像拉斯把起司切成三角形那樣。」\n\n「夠了，這樣光剛好出得去。」她說，「你量過才做的？」\n\n「我轉了一下，看看光跑去哪裡，再轉一下。」\n\n「那比量的還好。」\n\n你說到翅膀上的花紋，說你站在梯子上，用最大的聲音往下面喊：「三長兩短！」\n\n「等一下。」她說，「拉斯在不在旁邊？」\n\n「在啊，他剛好端茶上來。」\n\n「他的臉都白了！」小龍等這一段等好久了，「他說，誰？誰有個三長兩短？他的茶倒了一半，倒在老水手的鞋子裡！老水手跳起來，踩到船長的尾巴，船長就跳到尼可的頭上，尼可還在數一、二、三！」\n\n小龍一邊說，一邊演給你看，演到尼可頭上有貓的時候，自己在地上滾了一圈。\n\n門裡傳來一個聲音。你一開始聽不出來那是什麼，像鍋蓋被熱氣頂了一下，噗的一聲。接著又一聲。你和小龍對看了一眼。\n\n她在笑。\n\n她好像很久沒有笑了，笑得有一點不順，笑到一半還咳起來，咳完又接著笑。她說：「船長……在頭上……」後面的話就說不下去了。你也跟著笑，其實你不知道自己在笑什麼，就是停不下來。小龍看見大家都笑，很得意，把整段又演了一遍。第一遍牠演尼可，這一遍牠演貓，演得比真的貓還要不高興。\n\n笑了好久，海邊才安靜下來。\n\n「那句話，」她說，「你再打一次給我聽。」\n\n你在門板上敲，三下長的，兩下短的。\n\n過了好一會兒，她也敲了。她敲得好輕，要把耳朵貼在門上才聽得見。三長，兩短。平安入港。",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "有你們在看，我今天可以睡早一點。",
+      "en": "You are all watching the sea. I can go to bed early today.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "你從來沒有聽過她這樣說話，好像把一個很重的東西放到地上了。那五張紙的事已經到了你的嘴邊。你想問她，十五年前的冬天，有沒有人回答。",
+      "en": "She sounded so happy. You wanted to ask about the five pages. \"Did anyone answer, that winter?\" The words were in your mouth.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "可是她才剛笑過。你把話吞回去，改說晚安。",
+      "en": "But she was so happy. You did not ask. You just said good night.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "那天晚上，門縫底下的光真的很早就熄了。你站在棧道上看了好一會兒，心裡又得意又高興。她每天都在擔心燈，今天卻睡得著，因為有你們在。",
+      "en": "Her light went out early that night. You stood there and looked. You were very happy. She could sleep, because of you.",
+      "next": "d10a"
+    },
+    "d10a": {
+      "type": "narration",
+      "text": "尼可看見那邊的光熄了，也看了好一會兒。他說他來這裡八年，每年冬天，那條光都亮到天亮，他從來沒有看過它這麼早熄。",
+      "en": "Niko looked at the dark door, too. \"I was here for eight winters,\" he said. \"That light was always on all night. Not today.\"",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "smile",
+      "text": "她笑起來的聲音好好聽喔。我們再讓她笑一次，好不好？",
+      "en": "I like her laugh. Can we make her laugh again?",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "你說好。回船的路上，你一直在想，還有什麼事可以讓她更高興一點。你把這幾個星期學會的字，從頭到尾想了一遍。",
+      "en": "\"Yes,\" you said. You were thinking about it already.",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "moth-by-the-lamp",
+      "title": "大蛾停在燈旁邊，每天晚上來上班",
+      "entry": "一隻大蛾趴在燈上，把光擋掉了一半，六條漁船都不敢回來。我把銅鏡擺斜，讓光繞過去，又念出牠翅膀上的燈語：三長兩短，平安入港。舊簿子散了，我照月亮排回去，中間少了一張。門後的人聽到拉斯嚇白了臉，笑了好久。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    }
+  }
+}

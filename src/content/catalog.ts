@@ -42,6 +42,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m3-walking-griffin","zone":"chime-watch","title":"走路的獅鷲"},
   {"id":"m3-what-to-write","zone":"crossroads-inn","title":"路牌上該寫什麼"},
   {"id":"m4-behind-door","zone":"evening-bell","title":"燈室門後有人教燈語"},
+  {"id":"m4-moth-lamp","zone":"evening-bell","title":"大蛾吃掉一半的燈光"},
   {"id":"m4-white-line","zone":"evening-bell","title":"船邊畫著一道白線"},
   {"id":"m5-airing-day","zone":"sealed-library","title":"搶救書庫的舊書"},
   {"id":"m5-average-sixteen","zone":"silent-granary","title":"平均十六袋"},
