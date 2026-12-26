@@ -1,0 +1,8 @@
+diff --git a/src/ui/art.ts b/src/ui/art.ts
+index d30ade14..1bdfd965 100644
+--- a/src/ui/art.ts
++++ b/src/ui/art.ts
+@@ -25,2 +25,3 @@ export const PEOPLE: Readonly<Record<string, string>> = {
+   哈洛: 'innkeeper', 老信使: 'old-courier', 多恩: 'dorn', 潔米: 'jamie', 佩拉: 'pella', 羅文: 'rowan', 老客人: 'benno', 瑪琳: 'marin',
++  爸爸: 'william', 媽媽: 'mona', 露露: 'lulu',
+   // 第二幕以後的人物；還沒畫好的先用墨線小人與姓名首字（docs/npc-list.md 第 7 節）

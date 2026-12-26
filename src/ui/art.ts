@@ -23,6 +23,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   托本: 'torben', 揹籃子的男人: 'torben', 艾妲: 'ada', 杜根: 'dugan', 沃恩: 'hunter',
   諾拉: 'apprentice', 賽勒斯: 'cyrus', 貝絲: 'bess', 墨婆婆: 'granny-ink', 奧提斯: 'otis', 蓓卡: 'becca', 柏恩: 'bern',
   哈洛: 'innkeeper', 老信使: 'old-courier', 多恩: 'dorn', 潔米: 'jamie', 佩拉: 'pella', 羅文: 'rowan', 老客人: 'benno', 瑪琳: 'marin',
+  爸爸: 'william', 媽媽: 'mona', 露露: 'lulu',
   // 第二幕以後的人物；還沒畫好的先用墨線小人與姓名首字（docs/npc-list.md 第 7 節）
   波頓: 'boton', 葛羅: 'garo', 黛恩: 'dayan', 柯提: 'cobbler', 莉芙: 'liv', 貝嬸: 'beth', 葛蕾塔: 'greta', 霍克: 'hawk', 奈德: 'ned', 伯爵夫人: 'goose', 莫里: 'mori', 奧娜: 'ona', 瓦阿嬤: 'granny-wa', 諾姆: 'norm', 珊妮: 'sunny', 諾姆的妻子: 'norm-wife', 達克: 'dirk', 昆恩: 'quinn', 艾文: 'evan', 貝琪: 'becky', 柯爾: 'kole', 薇拉: 'vera', 布莉: 'brie', 古妮: 'gunni', 朵拉: 'dora', 杭特: 'hunt', 提爾: 'tir', 歐麗: 'ollie', 古斯: 'gus', 蒂爾達: 'tilda', 妮娜: 'nina', 佩姬: 'peggy', 胡戈: 'hugo', 巴提: 'barty', 巴尼: 'barney', 瑪姬: 'maggie', 歐格: 'ogg', 抄寫士: 'summer-scribe', 提諾: 'tino', 塔莎: 'tasha', 露薏阿嬤: 'luyi', 諾雅: 'noya', 尼爾: 'niall', 皮貨商人: 'trader',
   石斗: 'grain-measure-restored', 守風的石像鬼: 'gate-gargoyle-restored', 舉著木板的盔甲: 'hollow-armor-blank', 放下手的盔甲: 'hollow-armor-restored', 請假的稻草騎士: 'straw-guard-restored', 北坡的老樹人: 'old-treant-restored', 石牛: 'stone-ox-restored', 小飛龍: 'parchment-wyvern-restored', 船首像: 'prow-siren-restored',
@@ -55,6 +56,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   寇爾: 'kober', 諾亞: 'noah', 桃樂: 'dolly', 提歐: 'theo',
   敏蒂: 'mindy', 彼得: 'peter', 晾衣繩後的男孩: 'peter', 約瑟: 'joseph', 蘇菲: 'sophie',
   // 灰渡的人（docs/npc-list.md）；阿石就是洛伊、哈維就是船長，同一個人用同一張臉
+  薩羅: 'rope-saro',
   汀娜: 'granny-ink', 赫姆: 'hemm', 尼可: 'nico', 珂拉: 'cora', 埃德: 'edd', 佩格: 'peg', 羅德: 'rhodes', 約恩: 'yorn', 炘妮: 'bread-girl', 莉絲: 'sitter-liss', 葛瑞: 'grinder-grey', 小蘆: 'ribbon-woman', 小八: 'little-eight', 哈維: 'captain',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
