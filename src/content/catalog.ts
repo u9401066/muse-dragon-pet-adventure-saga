@@ -73,6 +73,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-thirty-seven-lamps","zone":"turnback-reef","title":"三十七種打燈法"},
   {"id":"m5-thirty-seventh","zone":"sealed-library","title":"重抄那一夜的信"},
   {"id":"m5-unlit-hill","zone":"thunder-cliff","title":"沒有點火的北山頭"},
+  {"id":"m6-one-ninety-one","zone":"tide-tower","title":"蒂莉數出一百九十一人"},
   {"id":"m6-thirtieth-name","zone":"tide-tower","title":"寫到第三十個名字"},
   {"id":"m6-twelve-years","zone":"tide-tower","title":"瑪芮寫了十二年名單"},
   {"id":"q3-afraid-of-dark","zone":"crossroads-inn"},

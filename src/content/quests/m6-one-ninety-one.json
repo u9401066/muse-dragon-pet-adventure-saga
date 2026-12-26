@@ -1,0 +1,861 @@
+{
+  "questId": "m6-one-ninety-one",
+  "title": "蒂莉數出一百九十一人",
+  "curriculum": [
+    "社 Af-III-2",
+    "綜 Cc-III-4",
+    "數 N-6-5"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 4,
+  "status": "published",
+  "zone": "tide-tower",
+  "giver": "蒂莉",
+  "note": "瑪芮說，那一夜她掉頭以後，就沒有別人去過了。蒂莉的船回來了，她站在船頭，手上拿著一張紙一直揮。",
+  "needs": [
+    "done:m6-twelve-years"
+  ],
+  "cast": {
+    "tilly": "蒂莉",
+    "maree": "瑪芮",
+    "leo": "里歐",
+    "net-granny": "補網的老婆婆",
+    "hailey": "海莉",
+    "prow-siren": "塞壬像",
+    "old-sailor": "老水手"
+  },
+  "beats": [
+    {
+      "object": "pier-table",
+      "at": "a01",
+      "until": "b01",
+      "objective": "傍晚了，有一條小船划得很快。在碼頭的木桌旁邊等她"
+    },
+    {
+      "object": "small-boat",
+      "at": "b01",
+      "until": "c01",
+      "objective": "坐上蒂莉的船，一個港一個港去問"
+    },
+    {
+      "object": "count-board",
+      "at": "c01",
+      "until": "d01",
+      "objective": "七個地方都問完了。到碼頭的木板前面，把數目加起來"
+    },
+    {
+      "object": "maree",
+      "at": "d01",
+      "objective": "把這張紙拿到燈室，給瑪芮看"
+    }
+  ],
+  "changes": [
+    {
+      "object": "count-board",
+      "talk": [
+        "木板右半邊寫滿了船的名字，四十七個，一筆也沒有擦。最底下有一行小字：「請不要拿來寫潮水。蒂莉。」"
+      ]
+    },
+    {
+      "object": "tilly",
+      "talk": [
+        "四十七條！我到現在做夢都在划船。……我們兩個？我們沒事了啊。你去問小龍，牠最清楚。"
+      ]
+    },
+    {
+      "object": "port-lady",
+      "talk": [
+        "原來我公公也去過。他一直到走的那一天，都只跟我們說，那天晚上，他手上拉著的人滑下去一個。",
+        "他沒有說，他拉上來五個。"
+      ]
+    },
+    {
+      "object": "finn",
+      "talk": [
+        "“I sell fresh news today!” 今天賣新消息，不用錢！我媽媽那條船也去了。我是她兒子，十七年了，她居然到現在才告訴我！"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "六月十三日傍晚，風停了。一條小船從北邊划過來，船頭的人站著，辮子一長一短，一隻手划，一隻手拿著一張紙在揮。小龍從碼頭這一頭跑到那一頭，木板咚咚響。",
+      "en": "On the evening of June 13th, a small boat came from the north. A girl was standing in it, waving a piece of paper.",
+      "listen": "waving",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你準備了四天的那句話，排在舌頭最前面。船還沒有停好，你就說了：「對不起。」蒂莉同時開口：「這個數目不對！」兩個人都停下來，等對方先講。",
+      "en": "\"I'm sorry,\" you said. \"These numbers are wrong!\" said Tilly at the same time. Then you both stopped.",
+      "listen": "numbers",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "我還在生氣喔。我先跟你說清楚，生氣還沒有完。可是我有一件事想不通，我只有你可以問。",
+      "en": "I am still angry. I want you to know that. But I can't understand something, and you are the only one I can ask.",
+      "listen": "angry",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "她把繩子丟給你，你接住了，綁好了。她跳上岸，臉晒得脫皮，手掌上纏著布條。拉斯端出湯來，她一口氣喝了兩碗，然後把那張皺巴巴的紙攤在木桌上。",
+      "en": "She threw you the rope and you tied it. Las brought soup. She drank two bowls. Then she put her paper on the table.",
+      "listen": "rope",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "蒂莉的紙，正面和背面",
+      "text": "【正面】\n\n我回家了。媽媽問我怎麼了，我說沒有。她就煮了粥。\n我想不通，本來要去問別人：要是船坐不下，你會怎麼選？第一個就問到德魯叔叔。他住在東橋對岸，每年六月載麥子來我們港口賣。\n\n我問他：「船坐不下的時候，怎麼辦？」\n德魯叔叔說：「再跑一趟啊。那年冬天，我媽叫我去河上接人，我跑了兩趟。」\n我問：「接到幾個？」\n他說：「三個。」他說得很小聲。「我媽說，那天夜裡，只有我們家的船去了。你不要跟別人講，我們救得太少了。」\n\n【背面】\n\n回到碼頭，我去問海莉船長的船員。我沒有說德魯叔叔的事，我只問：「那年冬天，有沒有人去救過人？」\n老船員看看旁邊，把我拉到桶子後面。他說：「去了。那一夜，只有我們。我們只救了五個。」\n\n我問海莉船長是不是真的。她說：“Who told you?” 誰告訴你的？她沒有說不是。\n\n兩個人都說，那天夜裡只有自己去了。\n可是一個在河上，一個在海上。\n那就不是只有一條船！\n（後面這一行寫得太用力，紙破了。）",
+      "glossary": [
+        {
+          "word": "想不通",
+          "meaning": "怎麼想都不明白"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-one-ninety-one-p01-1",
+          "level": "retrieve",
+          "prompt": "德魯叔叔和老船員都說「只有我們」。蒂莉是怎麼發現不對的？",
+          "choices": [
+            "海莉船長告訴她，其實去過兩條船",
+            "兩條船在不同的地方，卻都說只有自己",
+            "她去查了港口的簿子，上面寫著兩條船",
+            "德魯叔叔後來改口，說自己記錯了"
+          ],
+          "answer": 1,
+          "explanation": "紙的最後寫著：「一個在河上，一個在海上。那就不是只有一條船！」"
+        },
+        {
+          "id": "m6-one-ninety-one-p01-2",
+          "level": "infer",
+          "prompt": "老船員為什麼要先看看旁邊，再把蒂莉拉到桶子後面？",
+          "choices": [
+            "他怕海莉船長聽見，會罰他洗船",
+            "他沒有去過，怕別人聽見會笑他",
+            "他覺得救得太少，不好意思讓人知道",
+            "他想先問蒂莉，肯出多少錢來買消息"
+          ],
+          "answer": 2,
+          "explanation": "他接著說：「我們只救了五個。」德魯叔叔也說「我們救得太少了」，兩個人都把這件事當成丟臉的事。"
+        },
+        {
+          "id": "m6-one-ninety-one-p01-3",
+          "level": "evaluate",
+          "prompt": "只有這張紙，能不能說「那一夜去了很多條船」？",
+          "choices": [
+            "能，因為大人說的話不會錯",
+            "能，因為兩個人都救到了人",
+            "不能，因為德魯叔叔可能在說謊",
+            "還不能，現在只知道至少有兩條"
+          ],
+          "answer": 3,
+          "explanation": "兩個人的話合起來，只能證明不是只有一條。到底有幾條，還要一個一個去問，這就是他們接下來要做的事。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "你讀完正面，翻到背面，又翻回正面。你想起昨天晚上瑪芮最後說的那句話：她問過海莉，問過哈維，他們都不說話，所以她知道沒有。",
+      "en": "You read both sides twice. \"They did not say a word,\" Maree had told you, \"so I knew the answer.\"",
+      "listen": "answer",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "「瑪芮以為沒有人去過。」你說，「去的人以為只有自己去過。」你抓起炭筆，在紙的角落寫：三百一十二。那是葛蘭在糧倉裡念出來的，那個地方那年冬天有這麼多人。",
+      "en": "\"Maree thinks no one went,\" you said. \"And everyone who went thinks they were the only one.\" You wrote a number: 312.",
+      "listen": "only",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "底下你再寫：一百二十一。那是汀娜夢見的名字，她一個一個抄，抄了一整本，抄的是沒有回來的人。三百一十二減一百二十一。你的筆停住了。",
+      "en": "Under it, you wrote 121. Those were the people who never came home. Tina had dreamed of their names.",
+      "listen": "dreamed",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "surprised",
+      "text": "一百九十一！……那這一百九十一個人，是誰救的？兩條船，才八個！",
+      "en": "One hundred and ninety-one! Then who saved them? Two boats saved only eight!",
+      "listen": "saved",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "木桌上安靜了一下。海浪打在碼頭的柱子上。你看著蒂莉，她也看著你，這是吵架以後她第一次看你看這麼久。你們兩個人同時去搶那一枝炭筆。",
+      "en": "You looked at Tilly. She looked at you. Then you both tried to take the same pencil.",
+      "listen": "same",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "determined",
+      "text": "明天早上走。沿海有七個地方，我全部划一遍。小龍可以來，可是要先練習憋氣。",
+      "en": "We leave tomorrow. There are seven places by the sea. I will row to all of them. The dragon can come, but it must hold its breath.",
+      "listen": "seven",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "prompt": "出發以前，要先想好怎麼問。問錯了，人家就不會說。你覺得……",
+      "options": [
+        {
+          "text": "先說我們自己知道的，再問他：「你們是不是也去過？」",
+          "next": "b03a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ask-tell-first"
+            }
+          ]
+        },
+        {
+          "text": "不要問救了幾個，先問：「那天晚上，你在哪裡？」",
+          "next": "b03b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ask-where"
+            }
+          ]
+        }
+      ]
+    },
+    "b03a": {
+      "type": "narration",
+      "text": "蒂莉想了想，說好。先告訴他有別人去過，他就不會以為自己是唯一的一個。她又加了一條：要在沒有別人的地方問，還要先幫忙做一件事，補網、搬桶子都可以。",
+      "en": "\"Good,\" said Tilly. \"Tell them about the others first. And we must help them with some work before we ask.\"",
+      "listen": "first",
+      "next": "b04"
+    },
+    "b03b": {
+      "type": "narration",
+      "text": "蒂莉想了想，說好。先問那天晚上他在哪裡，他會從天氣開始說，說著說著就說到船了。她又加了一條：要在沒有別人的地方問，還要先幫忙做一件事，補網、搬桶子都可以。",
+      "en": "\"Good,\" said Tilly. \"They will talk about the weather first, and then about the boat. And we must help them with some work before we ask.\"",
+      "listen": "weather",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你們天沒亮就出發。出港沒有多遠，海上起了霧，霧裡有人唱著：“The sea is empty. No one came.” 海上空空，沒有人來。蒂莉的槳停了。",
+      "en": "You left before dawn. In the fog, someone was singing a slow, sad song. \"The sea is empty. No one came.\"",
+      "listen": "singing",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "船頭長了一個人！她唱的跟瑪芮說的一樣，歌詞也是錯的！",
+      "en": "There is a woman on the front of that old ship! She sings the same thing as Maree. The words are wrong!",
+      "listen": "same",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "那是一條破船，船首像從脖子以下都是藤壺，張著嘴，對著空空的海面唱。浪一直把你們往她那邊推。小龍站到船頭去，兩隻前爪抓緊，船馬上低了半根手指。",
+      "en": "It was an old broken ship. The wooden woman sang to the empty sea. The waves pushed you closer and closer.",
+      "listen": "closer",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "battle",
+      "foe": "prow-siren",
+      "tune": {
+        "level": 6,
+        "share": 0.8
+      },
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "prow-siren",
+      "expr": "surprised",
+      "text": "“Not empty.” 不是空的。……對，我記得。那天晚上，我旁邊有好多小燈，一盞，一盞，比星星還低。",
+      "en": "Not empty. Yes, I remember. That night, there were many little lamps around me. They were lower than the stars.",
+      "listen": "lamps",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "excited",
+      "text": "好多是幾盞？妳有沒有數？……妳先不要唱，妳先想一下嘛！",
+      "en": "How many? Did you count them? Please don't sing yet. Think first!",
+      "listen": "count",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "她不會數數，只會唱。她把歌詞改成：“Small lights, small lights, all in a row.” 小小的燈，排成一排。霧散開了，你們還聽得見。",
+      "en": "She could not count. She could only sing. Now she sang, \"Small lights, small lights, all in a row.\"",
+      "listen": "row",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "七個地方，一樣的話",
+      "text": "六月十四日到六月三十日，你們去了七個地方。\n\n第一個地方是停石村。海菈看見你們來，先罵你們晒太黑，再把你們推到桌子前面坐下，桌上有六塊切得一樣大的鹹蛋。你和蒂莉說好了，先幫忙，再問。你們晒了一個上午的海帶，里歐擦燈，你扶著鏡子。你說出那句話的時候，眼睛不敢離開鏡子，怕又照歪了。\n\n里歐手上的布停下來了。\n\n「你怎麼知道的？」他說。他下了三級樓梯，看看樓下沒有人，又走回來，把聲音放得很低：「那一夜，我爸爸划船去了。我也在船上，那年我二十二歲。只有我們一條。我們救了三個，本來可以四個的。」\n\n說完他沒有看你，拿起布，把那塊已經很亮的銅片又擦了一遍。你告訴他，德魯家也去了，海莉船長也去了，每個人都說只有自己。他沒有聽懂，你又說了一次。\n\n里歐把布放下，走到窗邊。他對著下面的村子喊了一聲：「坦叔！四百一十三年一月，那個晚上，你在哪裡？」\n\n坦叔在補船，頭也沒有抬：「在家睡覺！」\n\n「你在哪裡？」里歐又喊了一次，「我在河口！」\n\n補船的錘子聲停了。過了好久好久，坦叔站起來，拍拍膝蓋上的木屑，用全村都聽得見的聲音說：「我也在河口！」\n\n那天下午，停石村一共走出來九條船的人。有的已經不在了，就由他的太太來說，由他的兒子來說。他們站在碼頭上，你看我，我看你，住在一起十七年，每天早上都說早安，沒有一個人提過這件事。海菈的那條船救了六個。她說：「我還以為你們都不敢去，我不好意思講，怕你們難過。」坦叔的臉都紅了：「我也是這樣想妳的！」\n\n去年夏天，哈維船長在這片沙灘上把那一夜的燈重新打了一遍。念到第三次 Help 的時候，全沙灘的人都一起念。你那時候以為，大家是被你們打動的。\n\n後面的地方，你們就會問了。問法不一樣，回答幾乎都一樣。\n\n河對岸的磨坊主人說，去了，只有我們，不要講出去，才四個。他隔壁那一家，老先生已經不在了，媳婦說不知道，公公從來沒有提過。你們正要走，她忽然又跑出來，手上拿著一條舊圍巾。她說公公過世以前，每年一月八日都會把這條圍巾拿出來洗，洗好了就掛在門口，她問是誰的，公公說是別人的，那個人忘了拿，說不定會回來拿。圍巾好小一條，是小孩子圍的。蒂莉把那一家也寫下來，問她公公的船坐幾個人，她說，兩個人，加上那條圍巾，三個。\n\n東橋下游搬石頭的兄弟說，去了，他們看見那盞燈一直在打 Help，他們不會看新的燈語簿，只會看老的，老的那一套裡，Help 就是 Help。沙洲的老奶奶不肯說。你們幫她撿了一整天的貝殼，她都沒有說。船要開的時候，她追到水邊，兩隻鞋子都溼了，手圈在嘴巴旁邊喊：\n\n「一個！只有一個！」\n\n喊完，她站在那裡，好像在等你們罵她。\n\n蒂莉站起來，船晃得很厲害。她用這輩子最大的聲音喊回去：「一個很多！謝謝您！」\n\n老奶奶在水邊站了好久好久。你們划出去很遠了，她還沒有走，一個小小的黑點，手還圈在嘴巴旁邊。",
+      "glossary": [
+        {
+          "word": "打動",
+          "meaning": "讓人的心裡很感動"
+        },
+        {
+          "word": "河口",
+          "meaning": "河流進大海的地方"
+        }
+      ],
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "一個很多。……對那一個來說，一個就是全部啊。",
+      "en": "One is a lot. For that one person, one is everything.",
+      "listen": "everything",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "蒂莉划了一整天，手掌上的布條都滲出血來。你說換你，她說你划得像在攪湯。你還是坐到她旁邊，一人一枝槳。划到第三天，你們的槳才一起下水，一起上來。",
+      "en": "Tilly's hands were hurt from rowing. You took one of the oars. On the third day, both oars went into the water together.",
+      "listen": "together",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "有一天晚上，船停在沙洲旁邊過夜。小龍已經睡了，睡在船中間。滿天都是星星，兩個人都看著上面，看著上面比較好講話。",
+      "en": "One night, you slept in the boat. The dragon was asleep between you. You both looked at the stars. It was easier to talk that way.",
+      "listen": "stars",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "我站在你後面看你寫的時候，其實有想過，要是最後一個寫的是我，就好了。……我想到這裡，才那麼生氣。",
+      "en": "When I watched you write, I thought, \"I hope the last name is mine.\" That is why I was so angry.",
+      "listen": "mine",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "你沒有想到她會這樣說。你說，你那天說希爾薇的那句話，是你這輩子說過最壞的話。蒂莉說她知道。過了一會兒她說，那你見到她，先不要講這個，先問她有沒有吃飯。",
+      "en": "You told her the worst thing was what you had said about Sylvie. \"I know,\" said Tilly. \"When you see her, ask her if she has eaten.\"",
+      "listen": "worst",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "你把那張破掉的名單從手札裡拿出來。二十四行下面，還有劃掉的那麼多人。你和蒂莉借著月光，一個一個把他們的事說給對方聽，說到誰打呼，誰會偷吃魚乾。說到天快亮才睡。",
+      "en": "You took out your torn list. By the moon, you told each other a story about every name, even the crossed-out ones.",
+      "listen": "story",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "第六個地方，就是你們自己的三燈港。你們在碼頭最外面那一間坐下來，幫老婆婆穿針。她八十一歲，手指彎彎的。你還沒有開口，她就先問你，她的位子問到了沒有。",
+      "en": "The sixth place was Tilly's own harbour. You sat with the old net-maker. \"Did you ask about my seat?\" she said.",
+      "listen": "ask",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "你說問到了，在門邊，走三步就到，還有人背妳。老婆婆笑得眼睛都不見了。蒂莉就在這時候問，那年冬天的那一夜，您在哪裡？針停住了。",
+      "en": "\"Yes,\" you said. \"It is by the door.\" She laughed. Then Tilly asked, \"Where were you, that winter night?\" The needle stopped.",
+      "listen": "needle",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "line",
+      "speaker": "net-granny",
+      "text": "我啊？我划船去了。那時候才六十四歲，手還直直的。……才拉到四個。你們不要跟碼頭那些人講，他們會說，她吹牛。",
+      "en": "Me? I took my boat out. I was only sixty-four. I pulled up four people. Don't tell the others. They won't believe me.",
+      "listen": "pulled",
+      "next": "b19a"
+    },
+    "b19a": {
+      "type": "choice",
+      "prompt": "老婆婆把針舉起來，對著光看，手有一點抖。你說……",
+      "options": [
+        {
+          "text": "沒有人會說妳吹牛。停石村的海菈拉了六個，她也不敢講。",
+          "next": "b19b"
+        },
+        {
+          "text": "您再講一次給我聽，那四個人是怎麼上船的？",
+          "next": "b19c"
+        }
+      ]
+    },
+    "b19b": {
+      "type": "narration",
+      "text": "「海菈也去了？」老婆婆坐直了，「她那年來我家借鹽，我問她那天晚上睡得好不好，她說好。我也說好。」她想了想，用渡口話罵了自己一句，罵完就笑了。",
+      "en": "\"Hella went too?\" The old woman sat up. \"She came to borrow salt that week. I asked, 'Did you sleep well?' She said yes. I said yes too!\"",
+      "listen": "salt",
+      "next": "b20"
+    },
+    "b19c": {
+      "type": "narration",
+      "text": "她就講了。第一個很重，第二個會自己爬，第三個和第四個抱在一起，拉一個就上來兩個。她講得很慢，把每一個人的腳有沒有穿鞋子都說了。講完，她看起來比剛才輕了一點。",
+      "en": "So she told you. The first one was heavy. The third and fourth were holding each other. She remembered who had shoes and who did not.",
+      "listen": "shoes",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "narration",
+      "text": "你看著她的手。你在名單上寫過她：「補網的老婆婆。答應過她。」你從來沒有想過她做過什麼。你把她放在最後面的線上，那條線，你還很猶豫地寫了又寫。",
+      "en": "You looked at her hands. On your list, you wrote only, \"I promised her.\" You had never thought to ask what she had done.",
+      "listen": "hands",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "surprised",
+      "text": "奶奶，我爸爸也去了！他昨天晚上才跟我講！他拉了六個，可是沒有找到我阿姨，他就一直覺得，不算數！",
+      "en": "Granny, my father went too! He told me only last night. He pulled up six, but he didn't find my aunt, so he thought it didn't count.",
+      "listen": "aunt",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "narration",
+      "text": "老婆婆把針放下，伸出那隻彎彎的手，拍拍蒂莉的膝蓋。「叫妳爸爸來。」她說，「我跟他說，算的。」那天晚上，三燈港有十四戶人家的燈，亮到很晚都沒有熄。",
+      "en": "The old woman touched Tilly's knee. \"Tell your father to come here,\" she said. \"I will tell him it counts.\"",
+      "listen": "counts",
+      "next": "b22a"
+    },
+    "b22a": {
+      "type": "narration",
+      "text": "海莉船長的船也停在港裡。她站在船頭，看著那十四扇亮著的窗子，一句話也不說。芬恩站在她旁邊，也不說。後來她低下頭，看自己的鞋子，那雙鞋擦得很乾淨，沒有什麼好看的。",
+      "en": "Captain Hailey looked at the fourteen bright windows. Then she looked down at her shoes. There was nothing to see on them.",
+      "listen": "shoes",
+      "next": "b22b"
+    },
+    "b22b": {
+      "type": "line",
+      "speaker": "hailey",
+      "expr": "sad",
+      "text": "“Maree asked me once.” 瑪芮問過我一次。我想，她有那麼多空位子，我們只帶回來五個，說了，她會更難過。……我就看我的鞋子。",
+      "en": "Maree asked me once. She had so many empty seats, and we brought back only five. It would hurt her more. So I looked at my shoes.",
+      "listen": "hurt",
+      "next": "b22c"
+    },
+    "b22c": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "大家都怕對方難過，所以大家都難過了十七年。這個比分船位還難算！",
+      "en": "Everyone was afraid to make the others sad, so everyone was sad for seventeen years! That is a harder sum than the seats.",
+      "listen": "harder",
+      "next": "b23"
+    },
+    "b23": {
+      "type": "narration",
+      "text": "最後一個地方是晚鐘號，那條掛著大燈的船。老水手坐在甲板上擦白線，聽完你們的話，手一直沒有停，擦過來，擦過去，擦到你們以為他不會回答了。",
+      "en": "The last place was the Evening Bell, the lamp ship. The old sailor was cleaning the white line. For a long time he did not answer.",
+      "listen": "cleaning",
+      "next": "b24"
+    },
+    "b24": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "八個。我們那麼大的一條船，才八個。水到線了，我說停，大家就停。……後面還有沒有人，天太黑，我沒有看見。",
+      "en": "Eight. Such a big ship, and only eight. The water was at the line, so we stopped. It was too dark to see if there were more.",
+      "listen": "dark",
+      "next": "b25"
+    },
+    "b25": {
+      "type": "narration",
+      "text": "「你那時候說停，」你說，「所以那八個都活著。」他擦到船尾，把布擰乾，掛好，才對你點了一下頭。你想起自己寫在紙上的話：老水手，太老了，劃掉。",
+      "en": "\"You stopped,\" you said, \"so those eight people lived.\" He nodded. On your list, you had written, \"Old sailor. Too old.\"",
+      "listen": "lived",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "六月三十日，你們回到潮塔。拉斯把寫潮水的木板搬出來，右半邊擦得乾乾淨淨。你念，蒂莉寫，她要一條船寫一行，一條也不准擠在一起。寫到最後一行，她蹲在地上才寫得到。",
+      "en": "On June 30th, you came back to the tide tower. You read the numbers, and Tilly wrote them on the big board.",
+      "listen": "board",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "四十七條小船",
+      "text": "四百一十三年一月八日夜裡，到九日天亮。\n七個地方，每一條船都問過本人，本人不在的，問他家裡的人。\n\n三燈港　　　十四條　　五十四人\n停石村　　　九條　　　三十七人\n河對岸　　　十一條　　四十六人\n東橋下游　　五條　　　十九人\n回頭礁外　　三條　　　十一人\n沙洲　　　　四條　　　十二人\n晚鐘號　　　一條　　　八人\n\n合起來：四十七條，一百八十七人。\n\n每一條船都說：「那一夜只有我們去了。」\n每一條船都說：「救得太少，不好意思講。」\n船最小的，坐六個人。船最大的，坐三十個人。沒有一條超過自己的線，沒有一條翻掉。\n四十七條船裡面，沒有一條是潮塔的船。\n\n（蒂莉加的）沙洲的老奶奶救了一個。那一個後來嫁給她兒子，生了五個小孩。所以應該算六個！\n（學徒寫的）不可以這樣算。可是我把它記在這裡。",
+      "questions": [
+        {
+          "id": "m6-one-ninety-one-p02-1",
+          "level": "retrieve",
+          "prompt": "平均起來，哪一個地方的一條船，救起來的人最多？",
+          "choices": [
+            "三燈港",
+            "停石村",
+            "沙洲",
+            "晚鐘號"
+          ],
+          "answer": 3,
+          "explanation": "晚鐘號一條船救了八個人。三燈港是五十四除以十四，停石村是三十七除以九，都是四個左右，沙洲是三個。"
+        },
+        {
+          "id": "m6-one-ninety-one-p02-2",
+          "level": "infer",
+          "prompt": "要是每一條船都不講，會發生什麼事？從這張表看，最接近的是哪一個？",
+          "choices": [
+            "救起來的人，會以為自己是游上岸的",
+            "每個人都會一直以為，只有自己去過",
+            "大家就會忘記，那一夜有沒有起霧",
+            "船就會越來越小，坐不下三十個人"
+          ],
+          "answer": 1,
+          "explanation": "每一條船都說「只有我們去了」。住在一起十七年，沒有人說出來，就沒有人知道別人也去過。"
+        },
+        {
+          "id": "m6-one-ninety-one-p02-3",
+          "level": "interpret",
+          "prompt": "蒂莉想把「生了五個小孩」也算進去。她為什麼要寫這一行？",
+          "choices": [
+            "她想讓一百八十七變成更大的數目",
+            "她算錯了，學徒後來有把它改過來",
+            "她不知道小孩那時候還沒有生出來",
+            "她覺得救一個，後面會多出好多個"
+          ],
+          "answer": 3,
+          "explanation": "老奶奶為了「只有一個」難過了十七年。蒂莉想告訴她，那一個人後來有了一個家，「一個」一點也不少。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "sad",
+      "text": "一百八十七？不對！應該是一百九十一。你再加一次！……還是一百八十七。少了四個。我們漏了四個人！",
+      "en": "One hundred and eighty-seven? No! It must be one hundred and ninety-one. We are missing four people!",
+      "listen": "missing",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你從上面往下加，再從下面往上加。小龍用爪子在地上畫直線，畫了四十七排，也是一百八十七。蒂莉把粉筆往桶子上一丟，粉筆斷成兩截。",
+      "en": "You added the numbers from top to bottom, and from bottom to top. The dragon counted too. It was always 187.",
+      "listen": "added",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "sad",
+      "text": "一定是那天在河對岸，我太累了，我說這一家不用問了，他們門是關的。都是我。……那四個人，現在又不見了。",
+      "en": "It's my fault. One door was closed, and I was tired, so I didn't knock. Now those four people are lost again.",
+      "listen": "fault",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "她蹲在木板前面哭起來，用纏著布條的手去擦，擦得滿臉都是粉筆灰。她划了十七天船，手破了沒有哭，跟你吵架也沒有哭。你蹲到她旁邊，不知道該說什麼，就陪她一起看那四個空白。",
+      "en": "She sat down and cried. She had not cried for her hands, or for your fight. You sat next to her and looked at the board.",
+      "listen": "cried",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "choice",
+      "prompt": "小船救了一百八十七人，還有四個人活下來，沒有坐過小船。你想……",
+      "options": [
+        {
+          "text": "會不會有人自己走路走出來的？",
+          "next": "c07a"
+        },
+        {
+          "text": "會不會有人那天晚上，根本就不在鎮上？",
+          "next": "c07b"
+        }
+      ]
+    },
+    "c07a": {
+      "type": "narration",
+      "text": "小龍搖頭。牠在蛋裡就聽過那幾天的水聲，牠說四面都是水，沒有路可以走。你的手指在地上畫來畫去，畫到一半停住了。那天晚上，他們要是根本不在鎮上呢？",
+      "en": "The dragon shook its head. There was water everywhere, and no road. Then you stopped. What if they were not in the town that night?",
+      "listen": "road",
+      "next": "c08"
+    },
+    "c07b": {
+      "type": "narration",
+      "text": "你自己說完，自己嚇了一跳，站了起來。蒂莉抬起花花的臉看你。對啊，那一年那個地方的人一直在求救。求救要有人出來送信。送信的人，水來的時候就不在鎮上。",
+      "en": "You jumped up. That winter, the town asked for help again and again. Someone had to carry those messages! They were not at home when the water came.",
+      "listen": "messages",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你把手札翻得飛快。去年秋天，衡塔門口有一位太太抱著三百個空袋子，說不出為什麼要帶這麼多。三百袋，是替一整個鎮來請糧的！一個。伊蓮的簿子上寫著，那年十二月有人騎馬上高原來問風。兩個。",
+      "en": "You opened your notebook. One woman carried three hundred empty bags. She had come to ask for a whole town's wheat! One. Someone had gone to ask about the wind. Two.",
+      "listen": "bags",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "excited",
+      "text": "還有送急信的！你去年給我看過，那封信是騎馬送到書塔的！騎馬的人一定不在鎮上！三個！",
+      "en": "And the rider with the letter! You showed me last year. He took it to the book tower. That's three!",
+      "listen": "rider",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "三個了。還差一個。蒂莉把臉擦乾淨，跟你一起一頁一頁往後翻。大人，大人，都是大人。你的手忽然慢下來。你不用再翻了。你自己抄過那封信的摺角。",
+      "en": "Three. One more. You turned the pages together. Then your hand slowed down. You did not need to look any more.",
+      "listen": "slowed",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "那幾個字你背得出來：「隨信送上一個孩子，請代為照看。」那年冬天她九歲。她在信的旁邊，坐在騎馬的人前面，離開了那個鎮，然後那個鎮就沒有了。",
+      "en": "You knew the words by heart. \"With this letter, I send you a child.\" She was nine that winter. She was not in the town that night.",
+      "listen": "child",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "……第四個，我知道是誰。",
+      "en": "I know who the fourth one is.",
+      "listen": "fourth",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "你也知道。蒂莉看看小龍，看看你，嘴巴慢慢張開，又合起來。她沒有把那個名字說出來。你在地上寫下最後一個「一」，寫得比前面三個都小心。一百九十一。",
+      "en": "You knew too. Tilly looked at you, but she did not say the name. You wrote the last \"one\" very carefully. One hundred and ninety-one.",
+      "listen": "carefully",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "你們是怎麼找到一百九十一的？照先後排好。",
+      "hint": "想想看，先有哪一個數目，才算得出下一個",
+      "items": [
+        "德魯叔叔和老船員，都說只有自己去過",
+        "三百一十二減一百二十一，算出一百九十一",
+        "七個地方問完，四十七條船救了一百八十七人",
+        "發現少了四個人",
+        "想到有四個人，那天晚上本來就不在鎮上"
+      ],
+      "explanation": "先聽見兩個人說的話不能同時是對的，才想到要去算。算出來的數目跟問出來的不一樣，也沒有把它改成一樣，反而一直想那四個人在哪裡。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "你們把木板抬上樓，一人抬一邊，一百二十級，中間歇了四次。瑪芮在擦燈。她看見木板，看見蒂莉手上的布條，把抹布放下來，先去拿了一罐藥膏。",
+      "en": "You carried the board up to the lamp room. Maree saw the cloth on Tilly's hands. She put down her work and found some medicine first.",
+      "listen": "carried",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "手給我。……划了多遠？",
+      "en": "Give me your hands. How far did you row?",
+      "listen": "far",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "七個地方，十七天。大人，我跟您說，我本來是要回家問別人怎麼挑人的，結果我問到這個。您先看，看完再罵我。",
+      "en": "Seven places, seventeen days. I wanted to ask how to choose people. Instead, I found this. Please read it before you shout at me.",
+      "listen": "Seven",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "瑪芮從最上面一行開始看。她看得很慢，手指跟著往下走，一條船，一條船。走到一半，她的手指停下來，往上退回第一行，重新開始。看完了，她問了一句話，聲音很平。",
+      "en": "Maree read the board slowly. Halfway down, she went back to the top and started again. Then she asked one question.",
+      "listen": "started",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "哪幾條是我的船？",
+      "en": "Which ones are my ships?",
+      "listen": "Which",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "sad",
+      "text": "……一條也沒有。",
+      "en": "None of them.",
+      "listen": "None",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "testify",
+      "speaker": "maree",
+      "prompt": "瑪芮把她十七年來想的事，一句一句說出來。你手上有剛寫好的紙，陪她一句一句對。",
+      "claims": [
+        {
+          "text": "我掉頭以後，那裡就沒有人去了。",
+          "evidence": "total",
+          "reply": "四十七條。……四十七條。“They went. All those little boats.” 他們都去了，那麼小的船。"
+        },
+        {
+          "text": "一條船多上一個人，就會翻。"
+        },
+        {
+          "text": "他們不告訴我，是因為沒有人去過，不忍心讓我知道。",
+          "evidence": "shy",
+          "reply": "不好意思。……我問的時候，海莉一直看自己的鞋子。我以為那是在可憐我。"
+        },
+        {
+          "text": "那一夜，除了我的船，沒有別的船去得了那裡。",
+          "evidence": "none",
+          "reply": "一條也沒有。我造了八條大船，畫了十二年。去的人，坐的是補網的船。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "total",
+          "title": "四十七條小船　合計",
+          "quote": "四十七條，一百八十七人。"
+        },
+        {
+          "id": "none",
+          "title": "四十七條小船　最後一行",
+          "quote": "沒有一條是潮塔的船。"
+        },
+        {
+          "id": "shy",
+          "title": "四十七條小船　每一條船都說",
+          "quote": "救得太少，不好意思講。"
+        },
+        {
+          "id": "line",
+          "title": "四十七條小船　船的大小",
+          "quote": "沒有一條超過自己的線，沒有一條翻掉。"
+        }
+      ],
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "你沒有去反駁的那一句，是「多上一個人就會翻」。你在小船上坐了十七天，每天看著那條白線，知道那是真的。那四十七條船，也沒有一條多裝過一個人。",
+      "en": "There was one line you did not fight. \"One more person, and the boat will turn over.\" It was true. None of the forty-seven went over the line.",
+      "listen": "true",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "四十七條船的名字",
+      "text": "瑪芮坐到地板上。\n\n她不是跌倒，她只是把膝蓋彎下來，坐下去，坐在那兩個磨白的腳印旁邊。深藍色的斗篷在地板上攤開，像一塊潑出來的水。你從來沒有看過她坐在椅子以外的地方。蒂莉趕快去扶她，她搖搖頭，拉拉蒂莉的袖子，叫蒂莉也坐。\n\n「名字。」她說，「妳有沒有問船的名字？」\n\n蒂莉說有。她從口袋裡拿出一捲紙，是綁漁網的牛皮紙，兩面都寫滿了，邊緣讓海水弄溼過，又晒乾了。她本來怕木板寫不下，沒有抄上去。\n\n瑪芮接過來，用手掌把紙壓平，開始念。\n\n「小辣椒號。」\n\n她念得很慢，念完停一下，像在等有人答有。\n\n「北風號。半個月亮號。太太說可以號。」\n\n小龍噗哧一聲笑出來，馬上用翅膀蓋住嘴巴，看看大家。蒂莉也笑了，說那是坦叔的船，他太太本來不准他買。瑪芮也動了一下嘴角。她又念了一次：「太太說可以號。四個。」\n\n「老歐號。瑪莎號。蝦子號。蝦子二號。」\n\n「蝦子一號呢？」小龍問。\n\n「就是蝦子號。」蒂莉說。\n\n「沒有名字，船尾補過一塊紅木板。」瑪芮念，「三個。沒有名字，借來的。五個。阿嬤號。一個。」\n\n念到這裡她停了很久。紙上寫著，沙洲，阿嬤號，一個。她把那一行又念了一遍，念的是海語，很輕：“One.”\n\n外面的天一點一點暗下去。你想去把小燈點起來，又不敢動。這些船，她大部分都看過。每年春天，她戴著漁夫的帽子從碼頭外面划過去，看人家喘不喘，看人家走到井邊要歇幾次，這些船就拴在旁邊，跟著水一上一下。她看了十二年，看見船底要補了，看見漆掉了，在名單上寫下：「自己有船，可以晚一點走。」她每年都那麼近，近得可以聽見他們喝湯的聲音。沒有一個人喊她過去，跟她說：「大人，那天晚上我也在。」她也沒有把船靠過去，問過一次。\n\n「德魯家的船，跑了兩趟，三個。」\n\n她連這種也念。念到第三十幾條，聲音有一點啞了，蒂莉把茶端給她，她喝了一口，繼續往下。她念每一條船，都念得一樣慢，沒有因為是大的就念得響一點，也沒有因為只救了一個就念得快一點。\n\n第四十七條是晚鐘號。八個。\n\n念完以後，她把紙摺好，沒有還給蒂莉，用兩隻手拿著，放在膝蓋上。\n\n你等她哭。她沒有哭。你等她說一句什麼，像是對不起，或是謝謝你們。她也沒有說。她轉過頭，看著東邊那扇窗子。窗子外面已經全黑了，一點光也沒有。她看著那片黑的樣子，跟你第一天上來的時候看見的不一樣。那時候她像在聽，怕聽見什麼聲音。現在她也在聽，可是她把身體往前傾了一點點。\n\n「那天晚上，」她說，「我以為海上只有我一個人是醒著的。」",
+      "glossary": [
+        {
+          "word": "潑出來",
+          "meaning": "水一下子灑出來"
+        },
+        {
+          "word": "傾",
+          "meaning": "歪向一邊"
+        }
+      ],
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“And the other four?” 還有四個呢？你剛才在樓下大聲說，一百九十一。",
+      "en": "And the other four? I heard you shout from downstairs. One hundred and ninety-one.",
+      "listen": "four",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "你告訴她，三個是送信的大人。說到第四個，你停住了。你先看了一下名單的櫃子，第八條船，第六排，那條用尺畫的線。瑪芮跟著你的眼睛看過去，看了好一會兒。",
+      "en": "You told her about three of them. Then you stopped. You looked at the cupboard, where her list for ship eight was. Maree looked at it too.",
+      "listen": "stopped",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "maree",
+      "expr": "gentle",
+      "text": "……幾歲？那年。",
+      "en": "How old? That year.",
+      "listen": "old",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "九歲。會自己拉繩子。",
+      "en": "Nine. Old enough to pull a rope.",
+      "listen": "rope",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "瑪芮沒有再問下去。她伸手把蒂莉手上鬆掉的布條重新繞好，打了一個結，左邊壓右邊。她打完，自己看著那個結，好像在想，這種打法是在哪裡看過的。",
+      "en": "Maree did not ask any more. She tied the cloth on Tilly's hand again, left over right. Then she looked at the knot for a long time.",
+      "listen": "knot",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "這塊板子，放在這裡，靠著牆。……你們下去睡。今天晚上，我想跟它坐一下。",
+      "en": "Leave the board here, by the wall. Go down and sleep. Tonight, I want to sit with it.",
+      "listen": "wall",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "你們走下樓梯。走到第三張小椅子，蒂莉忽然坐下來，說她腿軟了。你坐在她旁邊那一級，小龍坐在再下面一級。樓上很安靜。過了一會兒，瑪芮的聲音又傳下來，從頭開始念：「小辣椒號。」",
+      "en": "On the stairs, Tilly had to sit down. You all sat. Then you heard Maree's voice above. She was reading the names again, from the first one.",
+      "listen": "voice",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "……我不生氣了。我只是跟你說一聲。",
+      "en": "I am not angry any more. I just wanted to tell you.",
+      "listen": "angry",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "你說好。你們坐在那裡聽，一條一條，聽到太太說可以號，三個一起笑了。你把頭靠在牆上想，要是名單上的人都像這四十七條船，自己會走過來，那還需要有人一個一個去挑嗎？",
+      "en": "\"Good,\" you said. You listened to the names. If people come by themselves, like those forty-seven boats, does one person still need to choose?",
+      "listen": "choose",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "forty-seven-boats",
+      "title": "四十七條船都以為只有自己",
+      "entry": "蒂莉一個港一個港去問，每一條船都說只有自己去了，救得太少，不好意思講。四十七條小船救了一百八十七人，還有四個人那天本來就不在鎮上，剛好一百九十一人。沒有一條是潮塔的船。瑪芮坐在地板上，把四十七條船的名字念了一遍。第四個人，我們三個都知道是誰。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    }
+  }
+}
