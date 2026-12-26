@@ -1,0 +1,650 @@
+{
+  "questId": "m3-banked-fire",
+  "title": "封好的爐火",
+  "curriculum": [
+    "自 INa-II-5",
+    "綜 Bb-II-1",
+    "國 Bc-II-2"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 8,
+  "status": "published",
+  "zone": "east-post",
+  "giver": "哈根",
+  "note": "哈根寫信請元帥讓他們晚一點離開，等了兩個多星期。今天早上，大門口來了一匹一直轉圈圈的信使馬。",
+  "needs": [
+    "done:m3-ten-steps"
+  ],
+  "cast": {
+    "hagen": "哈根",
+    "fred": "佛列",
+    "gowen": "哥文",
+    "euan": "尤安",
+    "euan-mother": "尤安的母親",
+    "dom": "多姆",
+    "mender": "補衣服的女人"
+  },
+  "beats": [
+    {
+      "object": "hagen",
+      "at": "a01",
+      "until": "b01",
+      "objective": "大門口有馬蹄聲，一直繞圈圈。去找哈根，看看是誰來了"
+    },
+    {
+      "object": "post-smithy",
+      "at": "b01",
+      "until": "c02",
+      "objective": "尤安的媽媽要封爐火了。到鐵匠爐那裡去幫忙"
+    },
+    {
+      "object": "post-flag",
+      "at": "c02",
+      "objective": "最後一天要點名。大家都在旗桿底下排隊了"
+    }
+  ],
+  "changes": [
+    {
+      "object": "post-smithy",
+      "ending": "small-horse",
+      "talk": [
+        "火封好了，爐壁還是溫的。右邊的洞裡站著一匹小木馬，頭朝外，等下一個孩子幫牠取名字。",
+        "爐壁最下面刻著：「我叫荷達，打鐵的，在這裡十年。」底下留著一格空的。"
+      ]
+    },
+    {
+      "object": "post-smithy",
+      "ending": "three-rules",
+      "talk": [
+        "火封好了，爐壁還是溫的。旁邊的牆上有粉筆字：「快要找到的時候，要大聲喊：我來找你了！」",
+        "爐壁最下面刻著：「我叫荷達，打鐵的，在這裡十年。」底下留著一格空的。"
+      ]
+    },
+    {
+      "object": "euan-mother",
+      "talk": [
+        "我們坐第二趟車。這幾天不打鐵，手好閒，一直想去摸鎚子。",
+        "哈根現在都叫我荷達，叫得好不習慣，每次都先咳一聲。"
+      ]
+    },
+    {
+      "object": "euan",
+      "talk": [
+        "我把行李包好了。又打開看一次，再包好。",
+        "哈根爺爺說，等我長大，瞭望臺給我站。可是要先學會自己綁繩子。"
+      ]
+    },
+    {
+      "object": "hagen",
+      "talk": [
+        "「照准」那張紙，我貼在床頭。哥文說紙太大，擋到燈了。",
+        "簿子上我們四個人都寫「在」。這個字好，不用想後面要寫哪裡。"
+      ]
+    },
+    {
+      "object": "post-flag",
+      "talk": [
+        "旗子每天清早照樣點名。點完了，旗角會轉向東南邊，等一會兒，才放下來。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月二十五日，早上的風有一點涼了。大門口傳來馬蹄聲，一匹信使馬跑過來，又跑過去，信袋在背上甩來甩去，就是不肯停。",
+      "en": "August 25. The morning wind is cool. A post horse runs to the gate, then back, then to the gate again.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "是元帥那邊的馬！我寫信請他讓我們晚一點走，等了兩個多星期，回信一定在牠身上！",
+      "en": "It is the Marshal's horse! My answer must be in that bag!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "佛列說，牠昨天晚上走近路，太靠近大石頭了。牠送了三十年的信，每一條路都認得，現在卻把路忘光了，急得一直轉圈圈。",
+      "en": "The horse went too close to the big rock last night. It knew every road for thirty years. Now it knows none.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "牠太急了，會踢到人，大家退後！補頁人，請你喊牠的名字。",
+      "en": "It may kick. Stand back! Page Mender, please call its name.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "你站在那裡，喉嚨緊緊的。從第十步回來以後，你一個名字也沒有念過。要是念到一半，又忘了呢？",
+      "en": "You cannot speak. You have not read a name since that day. What if you forget again?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我在你旁邊。你要是忘了，我就喊你。喊幾遍都可以。",
+      "en": "I am right here. If you forget, I will call you. As many times as you need.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "哈根、佛列、哥文也走過來，站在你後面。希爾薇舉起盾牌，左手往後伸，剛好碰得到你的肩膀。你吸了一口氣，看著那匹馬。",
+      "en": "Hagen, Fred and Gowen stand behind you. Sylvie's hand is on your shoulder. You look at the horse.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "battle",
+      "foe": "lost-courier-horse",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "馬停下來，喘著氣，把頭低低地靠在你的手上。然後牠用鼻子把信袋推到哈根面前。信封好大，蓋著元帥的印。",
+      "en": "The horse stops. It puts its head in your hand. Then it gives Hagen the bag. There is a big letter.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "哈根在褲子上擦了兩次手，才敢拆開。裡面有一張好大的紙，紙中間只有兩個字：「照准。」",
+      "en": "Hagen opens it. It is a very big paper. There are only two words on it.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "照准是什麼意思？",
+      "en": "What does it mean?",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "smile",
+      "text": "就是「可以」。我寫了三行，寫了一個晚上，他只回兩個字。這封信好。真的好。",
+      "en": "It means yes. I wrote three lines. He wrote two words. It is a good letter.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "希爾薇把信翻過來，背面沒有字。可是那兩個字寫得好用力，紙都戳出了兩個小洞。她問哈根，元帥會不會自己也想來？哈根沒有回答。",
+      "en": "Sylvie looks at the back. No words. But he pressed so hard that the pen made two holes.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "不過，不是每個人都要留下來。尤安才九歲，不能一直住在那片白的旁邊。吃晚餐的時候，大家就坐下來，把話說清楚。",
+      "en": "But not all of them should stay. Euan is only nine. At dinner, everyone sits down to talk.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "誰留下來，誰先走",
+      "text": "大家坐在長桌旁邊，一個一個說。你幫忙寫。\n\n【留下來】\n哈根：我年紀大了，走不動。（這是騙人的。）我想留。\n佛列：哥文不走，我就不走。\n哥文：佛列不走，我就不走。燈也要有人點。\n補衣服的：要是有人從那邊走出來，衣服一定都破了。\n\n【先走】\n多姆：歐林家的豆子收成了，我去幫他煮。冬天我送一車回來。\n尤安的媽媽：馬都走了，沒有馬蹄鐵可以打。長明城有一座爐子空著，我去那裡。\n尤安：我想留。媽媽說不行。我還是要寫，讓大家知道我想留。\n\n【車子】\n只有一輛驢車，一次坐不下，分成兩趟。\n第一趟，八月二十八日。客人三位，到長明城。\n第二趟，九月九日。多姆、他的鍋子、尤安、尤安的媽媽。\n最後一個上車的人，要先看過爐火。",
+      "questions": [
+        {
+          "id": "m3-banked-fire-p01-1",
+          "level": "retrieve",
+          "prompt": "第二趟車，要載哪些人？",
+          "choices": [
+            "哈根、佛列和哥文",
+            "你、希爾薇和幼龍",
+            "補衣服的和尤安一家",
+            "多姆、尤安和他媽媽"
+          ],
+          "answer": 3,
+          "explanation": "【車子】寫著第二趟：「多姆、他的鍋子、尤安、尤安的媽媽。」"
+        },
+        {
+          "id": "m3-banked-fire-p01-2",
+          "level": "infer",
+          "prompt": "佛列和哥文寫的理由，合起來看，其實是什麼意思？",
+          "choices": [
+            "兩個人都想要早一點回家",
+            "他們想要一起留在這裡",
+            "他們都怕對方搶走工作",
+            "兩個人都不知道該怎麼辦"
+          ],
+          "answer": 1,
+          "explanation": "一個說對方不走就不走，另一個也這樣說。兩個人都不肯丟下對方，結果就是一起留下來。"
+        },
+        {
+          "id": "m3-banked-fire-p01-3",
+          "level": "interpret",
+          "prompt": "補衣服的女人說的那句話，表示她在想什麼？",
+          "choices": [
+            "她覺得白的裡面，還有人會出來",
+            "她覺得哨站的衣服還沒有補完",
+            "她怕別人穿著破衣服會被笑",
+            "她想把那邊的破布撿回來用"
+          ],
+          "answer": 0,
+          "explanation": "她說「要是有人從那邊走出來」。她相信那片白裡面還有人，所以想留在路的盡頭等。"
+        }
+      ],
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "四個人，剛剛好。一個看白天，一個看晚上，一個補衣服，一個變豆子。",
+      "en": "Four of us. One for the day, one for the night, one to mend, and one for bean tricks.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "哈根爺爺，你的豆子又沒有一次變成功。",
+      "en": "Grandpa Hagen, your trick never works.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "所以要留下來練習啊。",
+      "en": "That is why I must stay and practice.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "多姆最不放心的是廚房。佛列說他會煮湯，規定上怎麼寫，他就怎麼煮。上次他照著規定放一匙鹽，因為單子上沒有寫哪一種匙，他就拿了盛湯的大匙。",
+      "en": "Dom worries about the kitchen. Fred can cook, but he once put in a very big spoon of salt.",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "mend",
+      "cols": 1,
+      "title": "多姆的煮湯單子",
+      "prompt": "多姆把一張煮湯的單子剪開，叫佛列照順序貼好，貼對了才放心把廚房交給他。你來幫佛列。",
+      "pieces": [
+        "一、先點火，等水滾出大泡泡。",
+        "二、放硬的：蘿蔔和豆子。",
+        "三、豆子軟了，再放菜葉。",
+        "四、嘗一口，才放鹽，放一匙。",
+        "五、敲鍋子，叫大家來吃飯。"
+      ],
+      "explanation": "豆子最硬，要先煮。菜葉一下就爛了，所以後放。先嘗一口再放鹽，才不會太鹹。",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "對，就是這樣！匙子我也綁在鹽罐子上了，你不要自己換一支大的。",
+      "en": "Right! And the spoon is tied to the salt jar. Do not get a bigger one.",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "line",
+      "speaker": "fred",
+      "text": "報告，要是煮壞了怎麼辦？",
+      "en": "And what if it goes wrong?",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "煮壞了也要大家坐在一起喝。這一條沒有寫在單子上，你自己記好。",
+      "en": "Then you all sit down and drink it together. That is not on the paper. Remember it.",
+      "next": "t00"
+    },
+    "t00": {
+      "type": "tale",
+      "title": "哈根給元帥回信",
+      "text": "晚上，哈根把信紙攤在桌子上，舔了舔筆尖，寫下第一行。\n\n「報告元帥。信收到了。」\n\n寫完，他就想不出來了。\n\n「你們平常寫信，後面都寫什麼？」他問。\n\n「寫今天吃了什麼。」幼龍說。\n\n「寫有沒有生病。」尤安說。\n\n佛列說，應該先寫人數。哥文說，人數後面要寫名字。大家你一句，我一句，哈根的筆都跟不上了。\n\n最後他寫了這樣一封信。\n\n「留下來的，四個。哈根、佛列、哥文、補衣服的。先走的，四個。多姆、尤安、尤安的媽媽、多姆的鍋子。每一個都是我自己去問的，都是他們自己答的，沒有人替別人答。鍋子沒有答，不過多姆說它想走。」\n\n「鍋子不是人。」佛列說。\n\n「多姆說要算。」\n\n哈根把信念了一遍，覺得還少一點什麼。他想起十四雙磨破的靴底，想起那個在大石頭前面轉來轉去的人。\n\n他把信紙推到你面前。\n\n「最後一行你幫我想，」他說，「我這個人不會說好聽的話。」",
+      "next": "a26"
+    },
+    "a26": {
+      "type": "choice",
+      "prompt": "哈根的信，最後一行要寫什麼？",
+      "options": [
+        {
+          "text": "「冬天您來的時候，讓我們陪您走到大石頭。」",
+          "next": "a27a"
+        },
+        {
+          "text": "「冬天您來的時候，湯會留一碗熱的。」",
+          "next": "a27b"
+        }
+      ]
+    },
+    "a27a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "他一定說不准。那我就回他，規矩板上寫了，要去哪裡，先找人。規矩板比他大。",
+      "en": "He will say no. Then I will show him my rule board. Never go alone!",
+      "next": "a28"
+    },
+    "a27b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "好，這個好。他要是又問多姆是不是新來的，我就說，多姆去煮豆子了，湯是佛列煮的，請他小心喝。",
+      "en": "Good. And I will tell him that Fred made it. He should be careful.",
+      "next": "a28"
+    },
+    "a28": {
+      "type": "narration",
+      "text": "信使馬已經想起路了。牠吃了兩根紅蘿蔔，等哈根把信放進袋子，就往西邊跑，這一次一步也沒有繞。",
+      "en": "The horse knows the road again. It eats two carrots, takes the letter, and runs west. It does not turn once.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "兩天後的下午，鐵匠爐只剩下一堆紅紅的木炭。尤安的媽媽打完最後一支釘子，把鎚子掛好，看著爐子，看了好一會兒。",
+      "en": "Two days later, the smith makes her last nail. She looks at the forge for a long time.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "text": "爐子是石頭砌的，太重了，搬不走。它要留在這裡，等下一個打鐵的人。",
+      "en": "The forge is stone. We cannot take it. It must wait here for the next smith.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "她說，她來的那一年下著大雪，肚子裡有尤安。她推開門，爐子竟然是溫的。前一個人走以前，用兩倍厚的灰，把火蓋好了。",
+      "en": "She came here in the snow, before Euan was born. The forge was warm. The last smith had covered the fire for her.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "用灰蓋住？那火不會熄掉嗎？",
+      "en": "Under the ash? Will the fire not go out?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "text": "蓋得好，就不會。今天你們幫我一起封。站在線外面，念給我聽，我來動手。",
+      "en": "Not if you do it well. Help me today. Stand behind the line and read the steps to me.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "尤安的媽媽戴著皮手套動手，你們站在線外面，把步驟一步一步念給她聽。",
+      "hint": "先弄炭，再蓋灰，最後才關門",
+      "items": [
+        "把燒紅的木炭撥成一堆",
+        "輕輕蓋上第一層灰",
+        "再蓋第二層，用鏟子拍平",
+        "關上爐門",
+        "用手背試試外牆燙不燙"
+      ],
+      "explanation": "木炭要有空氣才燒得快。灰蓋上去，空氣進去得少，炭就燒得很慢，熱也跑得慢。所以隔天撥開，底下還是紅的。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "灰蓋好了，看不見紅色了。她把手背貼在外牆上，點點頭，叫你們也來摸。石頭暖暖的，像一隻睡著的大狗。",
+      "en": "The red is gone. You touch the wall. It is warm, like a big dog asleep.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "接著她拿出一支釘子和一把小鎚子，蹲到爐壁前面。那裡刻著一排一排的字，是從前在這裡打鐵的人留下來的。她在最下面，叮叮叮地刻了起來。",
+      "en": "Then she takes a nail and a small hammer. She cuts new words into the wall, under the old ones.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "爐壁上新刻的字",
+      "text": "八月二十七日。火封好了，灰是兩倍厚的。\n\n左邊那塊石頭會鬆，用鎚子敲兩下就好。不要罵它。\n\n哈根說，他們每天會來撥一次，添一點炭，再蓋好。要是有一天火熄了，也不要怪他們。他們是當兵的，不是打鐵的。火石放在右邊的洞裡。\n\n我來的那一天，外面下雪，爐子是溫的。我沒有見過前一個人，也不知道他叫什麼。他只寫了他做的事，忘了寫名字。\n\n所以我要寫。\n\n我叫荷達，打鐵的，在這裡十年。\n\n下一個人：\n下面這一格，留給你。\n\n（一格空的，框框刻得很深）",
+      "questions": [
+        {
+          "id": "m3-banked-fire-p02-1",
+          "level": "retrieve",
+          "prompt": "要是火熄了，可以到哪裡找火石？",
+          "choices": [
+            "爐子左邊會鬆的石頭後面",
+            "多姆要帶走的大鍋子裡面",
+            "爐子右邊的那個洞裡面",
+            "哈根住的哨兵屋桌子上"
+          ],
+          "answer": 2,
+          "explanation": "爐壁上刻著：「火石放在右邊的洞裡。」左邊的是會鬆的石頭。"
+        },
+        {
+          "id": "m3-banked-fire-p02-2",
+          "level": "infer",
+          "prompt": "她為什麼要把自己的名字刻上去？",
+          "choices": [
+            "怕別人不知道爐子是她的",
+            "前一個人沒寫，她找不到人說謝謝",
+            "她的兒子叫她一定要刻上去",
+            "命令上規定，每個人都要刻"
+          ],
+          "answer": 1,
+          "explanation": "她說沒有見過前一個人，也不知道他叫什麼，因為他忘了寫名字。她不想讓下一個人也這樣。"
+        }
+      ],
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "euan",
+      "expr": "surprised",
+      "text": "媽媽，妳叫荷達？",
+      "en": "Mom, your name is Hedda?",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "text": "你不知道嗎？……也對，這裡的人都叫我鐵匠，你都叫我媽媽。好久沒有人叫我的名字了。",
+      "en": "You did not know? Well, everyone calls me the smith. And you call me Mom.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "大家你看我，我看你，都有一點不好意思。哈根說，他也不知道。他拿出名冊，把「鐵匠」兩個字劃掉，寫上「荷達」。",
+      "en": "Everyone feels a little bad. Hagen did not know it either. He takes his list and writes \"Hedda.\"",
+      "next": "b10a"
+    },
+    "b10a": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "我那一行，也先寫「補衣服的」。等我想起來，再請你改。",
+      "en": "On my line, write \"the mender\" for now. When I remember, please change it.",
+      "next": "b10b"
+    },
+    "b10b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "好。我寫小一點，後面空一大段給妳。",
+      "en": "Good. I will write it small, and leave a lot of space for you.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "choice",
+      "prompt": "尤安說，他也要留一樣東西給下一個孩子。留哪一樣好？",
+      "options": [
+        {
+          "text": "他刻的小木馬",
+          "next": "b12a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "bf-horse"
+            }
+          ]
+        },
+        {
+          "text": "躲貓貓的三條規矩",
+          "next": "b12b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "bf-rules"
+            }
+          ]
+        }
+      ]
+    },
+    "b12a": {
+      "type": "narration",
+      "text": "尤安把木馬放進右邊的洞裡，馬頭朝外。「我還沒有幫牠取名字，」他說，「來的人可以自己取。」他走了三步，又跑回去，把馬尾巴上的灰吹掉。",
+      "en": "Euan puts the little horse in the hole. \"It has no name yet,\" he says. \"The next child can give it one.\"",
+      "next": "b13"
+    },
+    "b12b": {
+      "type": "narration",
+      "text": "尤安拿粉筆，把規矩寫在旁邊的牆上。躲了幾個，就要找幾個。沒有全部找到以前，不可以回去吃飯。快要找到的時候，要大聲喊：「我來找你了！」",
+      "en": "Euan writes the three rules on the wall. Find everyone. No dinner before that. And call out loud!",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "要是下一個人很久很久都沒有來呢？",
+      "en": "What if the next smith does not come for a long, long time?",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "euan-mother",
+      "text": "那就讓他慢慢來。我把話刻在石頭上，不會跑掉。",
+      "en": "Then let him take his time. My words are in stone. They will wait.",
+      "next": "b14a"
+    },
+    "b14a": {
+      "type": "narration",
+      "text": "尤安伸手摸摸爐壁，又摸摸爐門。「我們走了，它會不會冷？」他問。哈根說，不會，他們四個人排好了班，每天早上撥一次炭，順便在這裡吃早餐。",
+      "en": "\"Will it be cold when we go?\" Euan asks. No, says Hagen. The four will look after the fire every morning.",
+      "next": "b14b"
+    },
+    "b14b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "我排第一天。佛列要排第一天，我說我是老兵，他才讓我。",
+      "en": "I have the first day. Fred wanted it too, but I am the old soldier here.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "她說完，自己也停了一下。這一年大家都知道，石頭上的字，有時候也會不見。她又蹲下去，把每一個字再刻深一點。",
+      "en": "Then she stops. This year, even words in stone can go away. So she cuts each word a little deeper.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "太陽快要下山了。多姆今天沒有敲鍋子，他把鍋子洗好，倒扣在太陽底下晒乾。大家都往旗桿走過去。",
+      "en": "The sun is low. Dom has washed his big pot. Everyone walks to the flag.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "軍旗點到你的名字",
+      "text": "大家在旗桿底下排好，影子拉得長長的。明天早上，第一趟車就要走。命令的第四條寫著，最後一天要點名，在這裡喝過湯、睡過覺的人，都要算。\n\n軍旗站得直直的，開始喊。\n\n「佛列。」\n\n「有。」\n\n「哥文。」\n\n「有！」\n\n「哈根。多姆。」\n\n有。有。\n\n「荷達。」\n\n尤安的媽媽愣了一下。以前牠都喊「鐵匠」。她把背挺直，大聲說：「有！」\n\n「尤安。」\n\n「有！」他答得好快，旗子都還沒有喊完。\n\n「補衣服的。」\n\n「有。」這一次她不用想，也沒有人要幫她答。\n\n「希爾薇。」\n\n「有。」\n\n「幼龍。」\n\n「有有有！」\n\n「只要答一次就好。」哈根小聲說。\n\n旗角轉過來，指著你。\n\n院子裡忽然好安靜。從那一天以後，大家都不敢問你叫什麼，只有幼龍每天晚上問。佛列已經張開嘴巴，又用手蓋住了。\n\n旗子喊的不是補頁人。牠喊了你的名字。\n\n你聽見了。這一次，只喊一遍你就聽出來了。\n\n「有！」你說。\n\n佛列把手放下來，吐了一口好長的氣。哥文去擦眼睛，說是燈油跑進去了。\n\n點完了，旗角卻沒有放下來。牠慢慢轉向東南邊，對著那片白，等了好久。牠不知道要喊誰。\n\n「知道啦，」哈根說，「那邊的，我們會等。」",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "點完名，每個人都要在通行簿上寫一行。要走的人寫「出」。尤安寫：「出｜去長明城｜長大了再回來。」多姆寫：「出一下，冬天送豆子。」",
+      "en": "Now everyone writes a line in the gate book. Euan writes, \"Out. To Everlight. I will come back when I am big.\"",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "fred",
+      "text": "那我們呢？簿子上只有「進」跟「出」。留下來的人，要寫什麼？",
+      "en": "What about us? The book has only \"in\" and \"out.\" What do we write?",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "哈根咬著筆，想了好久。後來他在簿子上寫了一個字，寫得好大：「在。」佛列、哥文、補衣服的女人，也一個一個跟著寫。",
+      "en": "Hagen thinks for a long time. Then he writes one big word: \"Here.\" The other three write it too.",
+      "next": "c05a"
+    },
+    "c05a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我也要寫！我要寫「出」，還是「在」？",
+      "en": "Me too! Do I write \"out\" or \"here\"?",
+      "next": "c05b"
+    },
+    "c05b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我們明天要走，要寫「出」。後面寫要去哪裡，人家才知道到哪裡找你。",
+      "en": "We go tomorrow, so write \"out.\" Then write where. So people know where to look for you.",
+      "next": "c05c"
+    },
+    "c05c": {
+      "type": "narration",
+      "text": "你寫：「出｜回長明城｜我們三個一起。」寫完，你又看了一遍，把「一起」兩個字描粗了一點。",
+      "en": "You write, \"Out. Home to Everlight. The three of us together.\" Then you make the last word darker.",
+      "next": "c05d"
+    },
+    "c05d": {
+      "type": "narration",
+      "text": "尤安把筆放下，拉拉你的袖子，走到旗桿後面，才小小聲地問了一句話。他忍了好多天了。",
+      "en": "Euan pulls your arm. He has a question. He has kept it for many days.",
+      "next": "c05e"
+    },
+    "c05e": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "那天在裡面，你會不會很害怕？",
+      "en": "Were you afraid, in the white place?",
+      "next": "c05f"
+    },
+    "c05f": {
+      "type": "narration",
+      "text": "你想了想，告訴他，在裡面不會怕。回來以後才怕，晚上躺在床上，會一直偷偷念自己的名字。這件事，你還沒有跟別人說過。",
+      "en": "Not in there, you tell him. You were afraid later, in bed. You say your own name at night. You told no one before.",
+      "next": "c05g"
+    },
+    "c05g": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "那我也幫你記。我到長明城以後，每天早上都去學徒庭門口喊你一聲。",
+      "en": "Then I will remember it too. In Everlight, I will come and call you every morning.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "branch",
+      "if": {
+        "flag": "bf-horse"
+      },
+      "then": "z01",
+      "else": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "small-horse",
+      "title": "爐子封好了，旁邊站著一匹小木馬",
+      "entry": "哈根寫了三行字，元帥回了兩個字：「照准。」他和佛列、哥文、補衣服的女人可以留下來。尤安的媽媽把爐火蓋上兩倍厚的灰，在爐壁刻上自己的名字，底下空一格。尤安放了一匹小木馬。晚上軍旗點名，點到我，我答了「有」。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "proof-slip"
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "three-rules",
+      "title": "爐子封好了，牆上寫著三條規矩",
+      "entry": "信使馬忘了路，在大門口一直轉圈。我怕自己又忘記，還是把牠的名字念出來了。元帥的回信只有兩個字：「照准。」尤安的媽媽封好爐火，爐壁上留一格給下一個人。尤安把躲貓貓的規矩寫在旁邊。晚上軍旗點到我的名字，我自己答了「有」。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "proof-slip"
+        }
+      ]
+    }
+  }
+}

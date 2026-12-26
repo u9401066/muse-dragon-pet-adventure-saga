@@ -1,4 +1,5 @@
 /** 自動產生，請勿手改：bun run content */
+import m3BankedFire from './m3-banked-fire.json';
 import m3BlackWhite from './m3-black-white.json';
 import m3BlankColumn from './m3-blank-column.json';
 import m3EighteenLetters from './m3-eighteen-letters.json';
@@ -221,6 +222,7 @@ import q5WormHiccups from './q5-worm-hiccups.json';
 import q5WorstDish from './q5-worst-dish.json';
 import q5YouAreLate from './q5-you-are-late.json';
 export const files: readonly unknown[] = [
+  m3BankedFire,
   m3BlackWhite,
   m3BlankColumn,
   m3EighteenLetters,

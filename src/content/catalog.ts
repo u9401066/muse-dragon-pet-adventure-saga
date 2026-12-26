@@ -3,7 +3,7 @@ export const lamps: readonly { grade: number; zone: string; acts: { id: string; 
   {"grade":3,"zone":"chime-watch","acts":[{"id":"ch-g3-eleventh-chime","endings":["tap-for-eleven","cup-and-note"]},{"id":"m3-walking-griffin","endings":["griffin-told","griffin-waited"]},{"id":"m3-eleventh-ring","endings":["ribbon-cut","ribbon-untied","ribbon-loosened"]}]},
   {"grade":3,"zone":"crossroads-inn","acts":[{"id":"ch-g3-missing-sign","endings":["sixth-sign","sign-by-window"]},{"id":"m3-sign-gone","endings":["harold-own-words","cup-on-table"]},{"id":"m3-singing-road","endings":["road-ribbons","road-sung"]},{"id":"m3-eighteen-letters","endings":["fourteen-cards","note-on-row-six"]},{"id":"m3-what-to-write","endings":["board-left-blank","board-with-river","someone-lives-there"]}]},
   {"grade":5,"zone":"east-bridge","acts":[{"id":"ch-g5-river-moved","endings":["ten-years-only","ask-the-riverside"]},{"id":"m5-still-holding","endings":["all-twelve-read","soup-first"]},{"id":"m5-same-winter","endings":["what-happened-next","one-more-bowl"]}]},
-  {"grade":3,"zone":"east-post","acts":[{"id":"ch-g3-never-out","endings":["tea-first","griffin-first"]},{"id":"m3-four-small-things","endings":["edge-sign","edge-bell"]},{"id":"m3-thirty-steps","endings":["ts-listen","ts-alone"]},{"id":"m3-ten-steps","endings":["blank-post","let-go"]}]},
+  {"grade":3,"zone":"east-post","acts":[{"id":"ch-g3-never-out","endings":["tea-first","griffin-first"]},{"id":"m3-four-small-things","endings":["edge-sign","edge-bell"]},{"id":"m3-thirty-steps","endings":["ts-listen","ts-alone"]},{"id":"m3-ten-steps","endings":["blank-post","let-go"]},{"id":"m3-banked-fire","endings":["small-horse","three-rules"]}]},
   {"grade":3,"zone":"millstone","acts":[{"id":"ch-g3-millstone-wall","endings":["seventy-six","fourth-count"]},{"id":"m3-line-46","endings":["read-aloud","mill-folk"]},{"id":"m3-black-white","endings":["white-grains","ask-first"]},{"id":"m3-growing-granary","endings":["cat-bucket","long-table"]},{"id":"m3-rider-north","endings":["question-north","empty-stool"]}]},
   {"grade":5,"zone":"sealed-library","acts":[{"id":"ch-g5-missing-word","endings":["held-lamp","waste-basket"]},{"id":"m5-give-back-my-words","endings":["slips-go-home","book-of-doubts"]},{"id":"m5-thirty-seventh","endings":["third-paper","her-own-reply"]},{"id":"m5-not-one-wrong","endings":["open-page","ladder-first"]},{"id":"m5-airing-day","endings":["two-doors-open","key-outside"]}]},
   {"grade":5,"zone":"silent-granary","acts":[{"id":"ch-g5-silent-granary","endings":["five-cuts","cold-soup"]},{"id":"m5-snowbound","endings":["knots","ladle"]},{"id":"m5-average-sixteen","endings":["forty-lines","two-lines"]},{"id":"m5-looks-full","endings":["said-it-himself","stepped-inside"]},{"id":"m5-count-together","endings":["a-line-for-kober","open-letter"]}]},
@@ -25,6 +25,7 @@ export const chapters: readonly { id: string; title: string }[] = [
   {"id":"ch-g5-silent-granary","title":"葛蘭大人的帳本"},
 ];
 export const questZones: readonly { id: string; zone: string; /** 只有主線 */ title?: string }[] = [
+  {"id":"m3-banked-fire","zone":"east-post","title":"封好的爐火"},
   {"id":"m3-black-white","zone":"millstone","title":"投麥粒那一晚"},
   {"id":"m3-blank-column","zone":"three-lamps-harbor","title":"少一行的船牌"},
   {"id":"m3-eighteen-letters","zone":"crossroads-inn","title":"換馬亭的十八封信"},

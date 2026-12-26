@@ -638,6 +638,10 @@
 | `m3-ten-steps--t02` | 章回頁 | 從白的裡面往外看：騎士半個身子往前傾，繩子勒著她的腰，一隻手伸得長長的、手指全部張開；她背後遠遠的大石頭上，幼龍站直了身體在大喊，石頭後面四個人一起往後拉繩子 | `sylvie`、`dragon`、`hagen`、`fred`、`gowen`、卡洛（遠影） |
 | `m3-ten-steps--c05` | 轉折 | 食堂裡，廚子把船槳舉得高高的，大湯鍋翻倒在地上，湯流了一地，幼龍已經低下頭去舔；桌邊的人又哭又笑 | `dom`、`dragon`、`euan`、`player` |
 | `m3-ten-steps--d06` | 轉折 | 黑黑的床鋪，一小截蠟燭，幼龍貼著孩子的枕頭，鼻子碰著孩子的耳朵，眼睛睜得大大的 | `dragon`、`player` |
+| `m3-banked-fire--t00` | 章回頁 | 夜裡的哨兵屋，老兵咬著筆，對著一張信紙發愁；高的矮的幾個人擠在他背後，每個人都伸手指著信紙，桌角坐著一隻大湯鍋，幼龍趴在鍋蓋上 | `hagen`、`fred`、`gowen`、`dom`、`euan`、`dragon`、`player` |
+| `m3-banked-fire--t01` | 章回頁 | 傍晚的哨站院子，一面補過的紅軍旗彎下旗角，指著一個孩子的背影；高瘦的哨兵用兩隻手蓋住自己的嘴巴，其他人都屏住氣看著 | `torn-banner`（復名）、`player`（背影）、`fred`、`gowen`、`hagen`、`euan-mother`、`euan`、`ribbon-woman`、`dom`、`sylvie`、`dragon` |
+| `m3-banked-fire--a10` | 轉折 | 老兵兩手捧著一張好大的紙，紙中間只有兩團濃濃的墨跡（不可讀），信使馬從他肩膀後面探頭看 | `hagen`、信使馬 `lost-courier-horse-restored` |
+| `m3-banked-fire--b07` | 轉折 | 女鐵匠蹲在爐子前面，用小鎚子和釘子在石頭上刻字，爐門縫裡一點紅光，孩子們站在地上的線外面看 | `euan-mother`、`euan`、`player`、`dragon` |
 
 ### 五年級下學期主線第二、三幕：8 張
 
