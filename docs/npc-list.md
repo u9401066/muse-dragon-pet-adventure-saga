@@ -91,14 +91,14 @@
 
 司庫大人，衡塔塔主。五十五歲，男，1.80 公尺。
 
-- 臉與髮：寬肩，方下巴，深灰短鬍，眼袋很深
-- 衣著：深褐厚羊毛斗篷、樸素的灰袍，領口一枚小天平扣
+- 臉與髮：寬肩，方下巴，棕髮兩鬢灰白，灰短鬍，眼袋很深
+- 衣著：深藍厚羊毛斗篷、酒紅長袍，領口一枚圓銅扣（以現有立繪為準）
 - 隨身物：腰間一串舊鑰匙，手裡常有一碗湯
 - 姿態與脾氣：和善而疲倦，手會抖，抖的時候就藏進袖子
 - 關係：巴特；五位塔主之一
 - 立繪：neutral、weary、exposed
 - 出場插圖：`ch-g5-silent-granary--p02`、`ch-g5-silent-granary--t04a`、`ch-g5-silent-granary--t04b`
-- 外觀：`a broad-shouldered royal treasurer in his mid-fifties, short dark-grey beard, tired kind eyes, heavy dark brown wool cloak, a ring of old keys at his belt, holding a bowl of soup`
+- 外觀：`a broad-shouldered royal treasurer in his mid-fifties, brown hair greying at the temples, short grey beard, tired kind eyes, heavy dark navy wool cloak with a round bronze clasp over a wine-red robe, a ring of old keys at his belt, holding a bowl of soup`
 
 ### 米菈 `mira`
 

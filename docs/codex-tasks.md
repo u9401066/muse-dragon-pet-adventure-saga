@@ -14,6 +14,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | 順序 | 分支 | 內容 | 清單在哪裡 |
 |---|---|---|---|
 | 0 | `duel-040` | 五、六年級的戰鬥要有真的要想的決定：關鍵時刻停下來問、首領破綻用讀過的證據、自選難題 | [`battle-depth.md`](battle-depth.md) |
+| 1 | `lords-040` | 三位塔主還沒有立繪，先畫：`elaine`、`maree`、`rhodes` 各三張 `neutral`、`weary`、`exposed`，`maree` 加一張提燈點亮的 `lit`。`exposed` 是停下來想起一件事，不要畫成害怕或認罪：伊蓮舉著一隻手指，數到一半；羅德拿著一張紙，皺眉，真的想不起來 | [`npc-list.md`](npc-list.md) 三人的條目，伊蓮另看 `assets/ref/npc-elaine.webp` |
 | 1 | `cast-035` | 還沒有立牌或立繪的人物，剩下的繼續畫，先畫支線多的 | [`scene-objects.md`](scene-objects.md)「要畫的人物」，外觀看 [`npc-list.md`](npc-list.md) |
 | 2 | `straw-pile` | 麥稈堆由 16 捆改成 14 捆（三年級故事改為十四年前） | `assets/map` 的麥稈堆 |
 | 3 | `station-pages-2` | 路邊故事與小站的插圖，還缺 62 張 | `scene-list.md` 裡 `w`、`s` 開頭 |
