@@ -50,7 +50,7 @@
       "id": "pack",
       "kind": "clue",
       "name": "你的背包",
-      "interior": "guest-room",
+      "room": "guest-room",
       "at": [
         3,
         6
@@ -615,7 +615,7 @@
     "d01": {
       "type": "narration",
       "text": "三月二十四日早上，霧往上走。你問小龍，牠說牠也覺得是往上走。你還是帶了油布。",
-      "en": "On the morning of March twenty-fourth, the mist is going up. You ask the dragon, and it thinks so, too. You take the raincoat anyway.",
+      "en": "On the morning of March twenty-fourth, the mist is going up. You ask the dragon, and it thinks so, too. You take the rain cloth anyway.",
       "next": "d02"
     },
     "d02": {
