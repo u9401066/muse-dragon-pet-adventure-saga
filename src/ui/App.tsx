@@ -6,7 +6,7 @@ import { Challenge } from '../../assets/battle/encounters/Challenge.tsx';
 import { type Encounter, RoadWatch } from '../../assets/battle/encounters/road.ts';
 import { QuestBanner, SaveMark } from '../../assets/ui/kit.tsx';
 import { RoadEncounter } from '../../assets/battle/encounters/RoadEncounter.tsx';
-import { REGALIA } from '../../assets/battle/worn/regalia.ts';
+import { REGALIA } from '../engine/regalia.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { Question, Zone, ZoneObject } from '../content/schema.ts';
 import { absent } from '../engine/company.ts';
@@ -59,6 +59,7 @@ import { Recap } from './Recap.tsx';
 import { Record } from './Record.tsx';
 import { Leaf, Ribbon } from './Ribbon.tsx';
 import { Broken } from './Safe.tsx';
+import { Report } from './Report.tsx';
 import { Settings } from './Settings.tsx';
 import { Shop } from './Shop.tsx';
 import { bankOf, needPacks, roadPacks, savePacks, zonePacks } from './packs.ts';
@@ -456,7 +457,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {o?.kind === 'battle' && world && save && <BattlePanel key={o.run}
         command={{ auto: save.settings.autoSkills, change: on => act({ type: 'autoSkills', on }) }}
         dress={{ save, act }} growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={o.fight.curse === REGALIA} foe={rival(o.fight, save)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, levelAt(save.progress.subjects[BREATH[o.fight.heart!.breath].subject].reach), save.progress.seen) : o.fight.curse ? () => hardQuestions((s) => levelAt(save.progress.subjects[s].reach), save.progress.seen) : undefined} grade={grade} reach={save.progress.subjects[KIND_SUBJECT[rival(o.fight, save).kind]].reach} time={save.settings.time} world={world}
-        team={teamFor(save, o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} story={save.progress.story} voice={save.settings.voice} part={o.fight.tune?.part} friend={!rite(o.fight) && !o.fight.tune && save.progress.restored.includes(o.fight.foe)}
+        team={teamFor(save, o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} story={save.progress.story} study={{ units: save.progress.units, review: save.progress.review, today: taipeiDate(new Date()) }} voice={save.settings.voice} part={o.fight.tune?.part} friend={!rite(o.fight) && !o.fight.tune && save.progress.restored.includes(o.fight.foe)}
         onAnswer={(q: Question, choice, text) => act(text === undefined ? { type: 'answer', id: q.id, choice } : { type: 'hand', id: q.id, text, duel: true }).gains}
         onWin={() => { const gains = battle.win(o.fight); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next, undefined, o.fight.turns); return gains; }}
         start={o.start} onEnd={(won, back, missed) => battle.finish(o.fight, o.start, won, back, missed)} onQuit={(again) => { battle.quit(o.fight, again); if (!again) redress(); }}
@@ -490,6 +491,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           {o.tab === 'town' && world && <TownMap head={head} zone={view(zone)} points={explored.current} pins={pins} here={world.zoneScene.where} onGo={(id) => { errand.current = id; setOverlay(null); }} />}
           {o.tab === 'record' && <Leaf head={head}><Record save={save} keep={{ where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt, onSave: () => { marker.current(); return book.current!.saveNow(); }, onLeave: backToTitle }} /></Leaf>}
           {o.tab === 'settings' && <Settings head={head} save={save} act={act} />}
+          {o.tab === 'report' && <Report head={head} save={save} />}
           {o.tab === 'help' && <Leaf head={head}><Guide /></Leaf>}
           </>}
       </div>}

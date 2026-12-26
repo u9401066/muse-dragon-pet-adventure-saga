@@ -16,6 +16,11 @@ test('左邊的模組不引用右邊的模組', () => {
   expect(wrong).toEqual([]);
 });
 
+test('規則、存檔與內容不引用美術資料夾', () => {
+  const wrong = files.filter((f) => ['engine', 'save', 'content'].includes(layer(f))).flatMap((f) => uses(f, true).filter((g) => g.startsWith('assets/')).map((g) => `${f} → ${g}`));
+  expect(wrong).toEqual([]);
+});
+
 test('執行期沒有循環引用', () => {
   const state = new Map<string, 'open' | 'done'>(), loops: string[] = [];
   const visit = (f: string, path: string[]): void => {

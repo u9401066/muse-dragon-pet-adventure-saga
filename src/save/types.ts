@@ -7,6 +7,7 @@
  */
 
 import { UNNAMED } from '../engine/names.ts';
+import type { Review, UnitRecord } from '../engine/study.ts';
 import { reachFrom } from '../engine/reach.ts';
 import type { Breath } from '../engine/breath.ts';
 
@@ -154,6 +155,9 @@ export interface SaveData {
     questsDone: string[];
     mapUnlocked: string[];
     wrongBook: string[]; // 題目 id
+    /** 每個單元答得如何、補對的題哪天再遇到（src/engine/study.ts） */
+    units: Record<string, UnitRecord>;
+    review: Record<string, Review>;
     /** 每題累計答對次數，重複題的經驗遞減 */
     seen: Record<string, number>;
     story: Record<string, StoryProgress>;
@@ -261,7 +265,7 @@ export function defaultSave(playerName: string = UNNAMED.player, grade: Grade = 
       lighthouses: 0, lampBase: null,
       questsDone: [],
       mapUnlocked: [],
-      wrongBook: [],
+      wrongBook: [], units: {}, review: {},
       seen: {},
       story: {},
       flags: [],

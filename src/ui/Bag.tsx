@@ -9,7 +9,7 @@ import { DRAGON_SLOTS, type SaveData, type Slot } from '../save/types.ts';
 import { meal } from '../../assets/items/checks/consumables.ts';
 import { Practice } from '../../assets/items/learning/Practice.tsx';
 import { Figure } from '../../assets/items/pack/Dressing.tsx';
-import { GUARD, REGALIA, TRUE_NAME, regaliaState } from '../../assets/battle/worn/regalia.ts';
+import { GUARD, REGALIA, TRUE_NAME, regaliaState } from '../engine/regalia.ts';
 import { itemById, sets } from './content.ts';
 import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
 import { slotIcon } from './item-art.ts';

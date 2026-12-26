@@ -3,7 +3,7 @@
  * 動作只說「做了什麼」，獎勵一律在這裡計算；試玩版在頁面執行，
  * 正式版由 server action 以同一個函式重算，不採信前端的數字（SPEC §5）。
  */
-import { REGALIA, regaliaState } from '../../assets/battle/worn/regalia.ts';
+import { REGALIA, regaliaState } from '../engine/regalia.ts';
 import type { Foe, GearSet, Haggle, Item, Shop } from '../content/schema.ts';
 import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';
@@ -17,6 +17,7 @@ import { ownName, tidy, UNNAMED } from '../engine/names.ts';
 import { volumeFlag } from '../engine/quest.ts';
 import { AIR_XP, airOf, levelOf, lightsOf, nextStage } from '../engine/growth.ts';
 import { gradeOf, reachAfter } from '../engine/reach.ts';
+import { owedBy, reviewed, schedule, unitAfter } from '../engine/study.ts';
 import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
 import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type Subject, type Subtitle, type TalkMode, type TextSize, type TimeMode } from './types.ts';
 
@@ -98,7 +99,7 @@ export const SERVER_ONLY: readonly GameAction['type'][] = ['roam', 'work'];
 
 /** 結算需要查的內容；查不到就不給獎勵 */
 export interface Content {
-  question(id: string): { subject: Subject; difficulty: Difficulty; answer: number; /** 聽寫題的答案 */ word?: string | undefined; /** 動手題判定對錯 */ judge?: ((text: string) => boolean) | undefined } | undefined;
+  question(id: string): { subject: Subject; difficulty: Difficulty; answer: number; /** 所屬單元 */ unit?: string | undefined; /** 補對以後，隔幾天會再遇到 */ again?: boolean | undefined; /** 聽寫題的答案 */ word?: string | undefined; /** 動手題判定對錯 */ judge?: ((text: string) => boolean) | undefined } | undefined;
   foe(id: string): (Pick<Foe, 'level' | 'kind'> & Partial<Pick<Foe, 'inscription'>>) | undefined;
   /** 結局的獎勵；不存在的結局回傳 undefined */
   ending(chapter: string, ending: string): (Loot & { quest?: boolean }) | undefined;
@@ -197,6 +198,9 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       // 沒看過的題才拿來估程度；重做同一題不算
       const reach = depth && !times && missed < 0 ? reachAfter(mine.reach, mine.answered, right, depth, q.difficulty, action.type === 'answer' ? 0.25 : 0) : mine.reach;
       progress.subjects[q.subject] = { ...applyAnswer(mine, right, q.difficulty, { wrongBookRetry: missed >= 0 }), reach };
+      if (q.unit) progress.units = { ...progress.units, [q.unit]: unitAfter(progress.units[q.unit], right) };
+      const owed = q.again && missed < 0 ? owedBy(progress.review, action.id, (id) => content.question(id)) : undefined;
+      if (owed) progress.review = reviewed(progress.review, owed, right, today);
       let day = progress.dailyStudy.find((d) => d.date === today);
       if (!day) { day = { date: today, answered: 0, correct: 0 }; progress.dailyStudy = [...progress.dailyStudy, day].slice(-7); }
       day.answered++;
@@ -208,7 +212,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
         if (!action.id.includes('-gen-')) progress.seen[action.id] = times + 1;
         if (times === 0) { if (action.type === 'dictate') gains.berries = 1; else gains.coins = REWARD.answerCoins; }
         if (action.type === 'hand' && !action.duel || action.type === 'answer' && action.drill) { gains.xp = 0; gains.coins = 0; }
-        if (missed >= 0) progress.wrongBook.splice(missed, 1);
+        if (missed >= 0) { progress.wrongBook.splice(missed, 1); if (q.again) progress.review = schedule(progress.review, action.id, today); }
       } else if (missed < 0) progress.wrongBook.push(action.id);
       break;
     }

@@ -14,6 +14,7 @@ import { bankOf, needPacks } from './packs.ts';
 import { Ask } from './Ask.tsx';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { Jumps } from './Ribbon.tsx';
+import { OddButton } from './OddButton.tsx';
 import { dataUri } from './world/figures.ts';
 
 const ROUND = 10;
@@ -111,6 +112,7 @@ function One({ q, voice, at, of, onPick, onNext, onBack }: { q: Question; voice:
         {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" />}
         <Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} once onPick={(i) => { setPicked(i); onPick(q.choices!.indexOf(s.choices[i]!)); }} />
         {picked !== null && <div className="why" ref={why}>{q.explanation}</div>}
+        {picked !== null && <OddButton key={q.id} id={q.id} />}
         <small className="serial">題號 {q.id}</small>
       </div>
       <div className="row"><button type="button" className="quiet" onClick={onBack}>先不練了</button><button type="button" className="go" disabled={picked === null} onClick={onNext}>{at + 1 === of ? '看結果' : '下一題'}</button></div>

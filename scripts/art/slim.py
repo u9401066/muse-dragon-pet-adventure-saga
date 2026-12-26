@@ -9,7 +9,12 @@ from pathlib import Path
 from PIL import Image
 
 # 圖包開頭 → (最長邊, 畫質)。手機畫面寬約 390 點、三倍密度；立繪只佔半個畫面高
-RULES = {'scene': (960, 64), 'face': (720, 76), 'foe': (900, 80), 'trek': (768, 78), 'map': (2048, 82), 'stations': (2048, 82)}
+RULES = {
+    'scene': (900, 58), 'face': (660, 70), 'foe': (780, 74), 'trek': (700, 70), 'wayside': (960, 62), 'map': (2048, 74), 'stations': (1800, 74),
+    'opening': (1920, 68), 'motion': (4096, 74), 'atlas': (4096, 74), 'goods': (4096, 74), 'spells': (4096, 74), 'worn': (4096, 74), 'land': (4096, 74), 'wood': (4096, 74),
+}
+# 沒有放進圖包、自己一個檔的圖
+ALONE = (4096, 74)
 
 
 def slim(job):
@@ -35,7 +40,7 @@ def main():
     before = after = 0
     with ProcessPoolExecutor() as pool:
         for f in sorted((root / 'packs').glob('*.json')):
-            rule = RULES.get(f.stem.split('-')[0])
+            rule = RULES.get(f.stem.split('-')[0].split('.')[0])
             if not rule:
                 continue
             pack = json.loads(f.read_text('utf-8'))
@@ -45,8 +50,13 @@ def main():
             before += f.stat().st_size
             f.write_text(json.dumps(pack, ensure_ascii=False, separators=(',', ':')), 'utf-8')
             after += f.stat().st_size
+        loose = sorted((root / 'img').glob('*.webp'))
+        for f, raw in zip(loose, pool.map(slim, [(f.read_bytes(), *ALONE, cache) for f in loose])):
+            before += f.stat().st_size
+            f.write_bytes(raw)
+            after += len(raw)
     total = sum(x.stat().st_size for x in root.rglob('*') if x.is_file())
-    print(f'圖包 {before / 2**20:.0f} MB → {after / 2**20:.0f} MB，整份 {total / 2**20:.0f} MB（上限 256）')
+    print(f'圖 {before / 2**20:.0f} MB → {after / 2**20:.0f} MB，整份 {total / 2**20:.0f} MB（上限 256）')
 
 
 if __name__ == '__main__':

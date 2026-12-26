@@ -42,6 +42,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
     questsDone: z.array(z.string()),
     mapUnlocked: z.array(z.string()),
     wrongBook: z.array(z.string()),
+    units: z.record(z.object({ n: count, ok: count, run: z.string().regex(/^[01]{0,10}$/) })).default({}), review: z.record(z.object({ step: z.number().int().min(0).max(2), due: z.string().regex(/^\d{4}-\d\d-\d\d$/) })).default({}),
     seen: z.record(count),
     story: z.record(z.object({ beat: count, at: z.string().nullable(), ending: z.string().nullable(), turns: z.array(z.string()).default([]) })),
     flags: z.array(z.string()),

@@ -13,6 +13,7 @@ import './walk.css';
 import './overheard.css';
 import './relive.css';
 import './crest.css';
+import './report.css';
 
 /** 放在 iframe 裡時，外層網頁可先設定 iframe.gameBackend（Muse space，見 docs/playtest.md） */
 function hostBackend(): Backend | undefined {

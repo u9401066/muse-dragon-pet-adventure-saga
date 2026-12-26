@@ -95,6 +95,6 @@ export function Missed({ save }: { save: SaveData }) {
   const missed = missedIn(save.progress.wrongBook);
   return <><h3 id="to-missed">寫錯的題{missed.length > 0 && <small>　{missed.length} 題</small>}</h3>
     {missed.length === 0 ? <p>第一頁寫著：「錯了，就寫下來。」後面的羊皮紙還是空白的。</p> : <>
-      <p className="soft">再遇到同一題並答對，這一條就會劃掉。</p>
+      <p className="soft">再遇到同一題並答對，這一條就會劃掉。過幾天，它會換個樣子再來找你。</p>
       {missed.map((q) => <article key={q.id}><p>{q.prompt}</p><p><b>{q.right}</b></p><p className="soft">{q.explanation}</p></article>)}</>}</>;
 }

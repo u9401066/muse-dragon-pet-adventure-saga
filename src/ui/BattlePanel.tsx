@@ -18,7 +18,9 @@ import { speedBonus, timeLimit } from '../engine/foe.ts';
 import { BERRY, type Gains, type GameAction, type Result } from '../save/actions.ts';
 import type { SaveData, TimeMode } from '../save/types.ts';
 import { sound } from './audio.ts';
-import { foes, lookup, questionsFor, recalled, toldIn } from './content.ts';
+import type { Reviews, Units } from '../engine/study.ts';
+import { foes, lookup, owedQuestions, questionsFor, recalled, toldIn } from './content.ts';
+import { OddButton } from './OddButton.tsx';
 import { outfitFromPerks, wornItems } from './battle-art.ts';
 import { Fitting, racks } from './Fitting.tsx';
 import { NameCall } from './NameCall.tsx';
@@ -48,13 +50,13 @@ function SpellBook({ duel, rules, spells, lacks, paused, choose, close }: {
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ command, dress, road, growth, foe, grade, reach, time, world, team, tools, seen, wrong, story = {}, friend, part, rite, regalia, deck, start, voice = false, onEnd, onQuit, onAnswer, onWin, onUse }: {
+export function BattlePanel({ command, dress, road, growth, foe, grade, reach, time, world, team, tools, seen, wrong, story = {}, study, friend, part, rite, regalia, deck, start, voice = false, onEnd, onQuit, onAnswer, onWin, onUse }: {
   /** 打到一半不打了：again 是從頭再打一次。都當作沒打過這一場，只有答過的題留著 */ onQuit: (again: boolean) => void;
   /** 正式遊戲由存檔管理，獨立試打可不傳入。 */
   command?: { auto: boolean; change: (on: boolean) => void };
   /** 戰前換裝直接穿在存檔裡；路上的殘影不換 */ dress?: { save: SaveData; act: (a: GameAction) => Result };
   /** 設定裡開著英文配音 */ voice?: boolean; /** 旅途上的殘影，只在本場練習。 */ road?: boolean; /** 幼龍的名字與目前累計經驗 */ growth: { name: string; xp: number };
-  foe: Foe; grade: number; /** 這一科的程度；題目照它混不同年級 */ reach?: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[]; /** 讀過的故事 */ story?: Readonly<Record<string, { ending: string | null }>>;
+  foe: Foe; grade: number; /** 這一科的程度；題目照它混不同年級 */ reach?: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[]; /** 讀過的故事 */ story?: Readonly<Record<string, { ending: string | null }>>; /** 各單元練得如何、隔幾天要再遇到的題 */ study?: { units: Units; review: Reviews; today: string };
   /** 已經復名、只是來練習的夥伴 */
   /** 分好幾場才念得完，這一場贏了要寫的話 */ part?: string | undefined; /** 替禮甲喚名（Codex：regalia.ts） */ regalia?: boolean; friend: boolean; /** 解咒戰或心石試煉 */ rite?: 'curse' | 'heart' | undefined; /** 這兩種戰鬥自己準備題目 */ deck?: (() => Question[]) | undefined; /** 餘燼、保留的真名、來幫忙的夥伴 */ start: Start;
   /** back 為這一場念回的真名比例，missed 為答錯的題 */ onEnd: (won: boolean, back: number, missed: Question[]) => void; /** 動手題沒有選項，改交寫下的 text */ onAnswer: (q: Question, choice: number, text?: string) => Gains; onWin: () => Gains;
@@ -62,7 +64,10 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
   tools: { hint: number; heal: number }; onUse: (kind: 'hint' | 'heal') => boolean;
 }) {
   const pool = useRef<Question[] | null>(null);
-  pool.current ??= deck?.() ?? questionsFor(foe, seen, wrong, story, reach);
+  pool.current ??= deck?.() ?? questionsFor(foe, seen, wrong, story, reach, study?.units);
+  /** 補對過、隔了幾天該再遇到的題：不另外說，混在平常的題裡 */
+  const owed = useRef<Question[] | null>(null);
+  owed.current ??= rite || deck || !study ? [] : owedQuestions(foe, study.review, seen, study.today);
   const known = useRef(friend).current; // 勝利後 friend 會變，本場以開戰時為準
   const used = useRef(new Set<string>()), missed = useRef<Question[]>([]);
   const opened = useRef(start).current;
@@ -70,6 +75,8 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
   /** 讀過的路邊故事，或聽過的海語：大約兩場遇到一題，和消失題錯開 */
   const recallTurn = useRef(Math.random() < 0.5 ? 3 : -1).current, memory = useRef<Question[] | null>(null);
   memory.current ??= rite || deck ? [] : recalled(foe, story);
+  /** 和消失題、讀過的故事錯開 */
+  const owedTurns = [lostTurn === 1 ? 2 : 1, 4];
   const mixed = useRef<ReturnType<typeof mixedDraw> | null>(null);
   if (rite === 'curse') mixed.current ??= mixedDraw(pool.current, id => lookup(id)?.subject);
   const depth = reach === undefined ? foe.level : levelAt(reach);
@@ -78,7 +85,9 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
   const [task, setTask] = useState<Hand | undefined>(undefined), [draft, setDraft] = useState<string | null>(null);
   const next = (d: Duel) => {
     if (mixed.current) return mixed.current(d.difficulty);
-    const back = used.current.size === recallTurn ? memory.current! : [];
+    const n = used.current.size, due = n === owedTurns[0] || n === owedTurns[1] ? owed.current!.shift() : undefined;
+    if (due) { used.current.add(due.id); return due; }
+    const back = n === recallTurn ? memory.current! : [];
     const q = draw(rite ? pool.current! : back.length > 0 ? back : lostDue(pool.current!, used.current, lostTurn, isLost), used.current, d.difficulty, Math.random);
     used.current.add(q.id);
     return q;
@@ -383,7 +392,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
               {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" onLoad={() => setDrawn(q.id)} />}
               {task ? <div key={task.id} className="hand-duel">{picked === null && <p className="soft">這題自己寫，沙漏慢一倍。</p>}<Hands h={task} voiced={false} done={picked !== null} onChange={setDraft} />{picked !== null && <p>{picked === s.answer ? '寫對了，這一劍特別重！' : <>正確答案：<b>{task.shown}</b></>}</p>}</div>
                 : <div inert={playing} className={s.choices.every(c => c.length <= 14) ? 'brief-options' : undefined}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>}
-              {picked !== null && <p className="why" ref={why}>{q.explanation}{told && <><br /><b>這件事，你在〈{told}〉裡讀過。</b></>}</p>}
+              {picked !== null && <p className="why" ref={why}>{q.explanation}{told && <><br /><b>這件事，你在〈{told}〉裡讀過。</b></>}</p>}{picked !== null && !ended && !task && <OddButton key={q.id} id={q.id} />}
             </div>
             {live && !choosing && !casting && more && slid !== q.id && <p className="more" role="status">往下滑，還有選項</p>}
             {casting && canUse(duel, 'breath') && !playing && <SpellBook duel={duel} rules={rules} spells={spells} lacks={lacks} paused={live && !late && limit !== null} choose={b => use('breath', b)} close={() => setCasting(false)} />}
