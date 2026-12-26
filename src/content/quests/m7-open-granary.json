@@ -57,6 +57,20 @@
   ],
   "adds": [
     {
+      "id": "sylvie-last",
+      "kind": "npc",
+      "sprite": "sylvie",
+      "name": "希爾薇",
+      "at": [
+        13,
+        8
+      ],
+      "when": "before",
+      "talk": [
+        "「我在教他們換班。」她說，「先叫名字，聽到他回答，手交到他手上，才可以走。」"
+      ]
+    },
+    {
       "id": "glenn-pot",
       "kind": "npc",
       "sprite": "glenn",
@@ -128,8 +142,8 @@
     "a05": {
       "type": "line",
       "speaker": "glenn",
-      "text": "四把鎖，九年，只有我一個人開。……達克，喬安，托本。過來。",
-      "en": "For nine years, only I could open this door. ... Dirk, Joanna, Torben. Come here.",
+      "text": "這扇門，二十七年，都是我一個人開。……達克，喬安，托本。過來。",
+      "en": "For twenty-seven years, only I could open this door. ... Dirk, Joanna, Torben. Come here.",
       "next": "a06"
     },
     "a06": {

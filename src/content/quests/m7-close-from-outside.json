@@ -53,6 +53,12 @@
   ],
   "changes": [
     {
+      "object": "sleep-list",
+      "talk": [
+        "「睡第三格的人請把鞋尖朝外，半夜叫得醒。」最底下簽名的地方，空著三格。"
+      ]
+    },
+    {
       "object": "ever-door",
       "talk": [
         "大門關得好好的。門把上綁著一條紅緞帶，打了兩個結。門板上有三個刻痕，摸得到，讀不出來。大家進出都走右邊那扇小門。"
@@ -599,8 +605,8 @@
     },
     "c80": {
       "type": "narration",
-      "text": "你寫：「□□□只會煮一鍋湯。鹽放一把，不可以先試，她說試了就會想再加。」字留住了。諾拉念了一遍，說，聽起來很鹹。",
-      "en": "You write, “□□□ could cook only one soup. One handful of salt. She never tried it first. If you try it, she said, you will want to add more.” The words stay. “That sounds salty,” says Nora.",
+      "text": "你寫：「□□□只會煮一鍋湯。鹽最後放。她問過我媽媽，最後是第幾分鐘。」字留住了。諾拉念了一遍，也抬起頭來問，那是第幾分鐘？",
+      "en": "You write, “□□□ could cook only one soup. The salt goes in last. She once asked my mother, ‘Which minute is last?’” The words stay. Nora reads it and looks up. “So which minute is it?” she asks.",
       "next": "c84"
     },
     "c82": {
@@ -951,7 +957,7 @@
       "type": "line",
       "speaker": "teacher",
       "text": "「洛恩，是我們國家的名字。」……是這一句！我教了二十年，第一句就是這個！",
-      "en": "“Lorne is the name of our country.” ... That's it! I taught it for twenty years. That is the first line!",
+      "en": "“Long is the name of our country.” ... That's it! I taught it for twenty years. That is the first line!",
       "next": "c20"
     },
     "c20": {
