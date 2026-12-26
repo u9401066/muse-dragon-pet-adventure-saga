@@ -1534,6 +1534,43 @@
 
 插圖裡的老水手沒有名字：七十歲上下，男，深膚色，矮壯，白色絡腮鬍，深褐色油布衣，手上一頂扁羊毛帽。請和返航的船長 `captain`（銅扣大衣、斷眉）區分。
 
+### 伊蓮十八歲的樣子 `elaine-young`
+
+星塔最小的學徒，只在歐文說的往事裡出現，三年級不寫名字。十八歲，女，1.58 公尺。就是後來的伊蓮，長相照伊蓮的設定圖畫年輕二十六歲。
+
+- 臉與髮：頭髮隨便綁在後面，額頭晒得紅紅的
+- 衣著：太大的星塔學徒長袍，袖子捲了三圈還是太長；鞋子是放羊人的鞋
+- 隨身物：一疊手掌大的小紙、一枝短短的炭筆
+- 姿態與脾氣：說話又急又小聲，別人念錯，她先說對不起
+- 關係：家裡放羊；歐文的爸爸是第一個念籤給她聽的人
+- 立繪：不畫，只有 `m3-thirty-one-boats--t01` 那張插圖
+- 外觀：`an eager eighteen-year-old apprentice girl from a shepherd family, wind-reddened forehead, hair loosely tied back, an oversized dark blue star-tower robe with sleeves rolled three times, plain shepherd shoes, holding a palm-sized slip of paper and a stub of charcoal`
+
+### 瑪芮十八歲的樣子 `maree-young`
+
+划小船一家一家學燈語的女孩，在圖莉說的往事裡出現。十八歲，女，1.65 公尺。就是後來的潮塔塔主瑪芮，長相照瑪芮的設定圖畫年輕三十六歲。
+
+- 臉與髮：頭髮紮成一條溼溼的辮子，臉晒得很黑，鼻子脫皮
+- 衣著：補過的短衫，褲管捲到膝蓋，光腳
+- 隨身物：一盞有蓋子的小船燈；用油布包著的一疊紙
+- 姿態與脾氣：站得穩，笑得少；別人潑她水，她擦擦臉，第二天又來
+- 關係：從小住在船上；跟漢克的爺爺學過三天燈
+- 立繪：不畫，只有 `m3-thirty-seven-lamps--t01` 那張插圖
+- 外觀：`a determined eighteen-year-old boat girl, sun-browned face with peeling nose, one damp braid, patched short shirt, trousers rolled to the knees, barefoot, standing steady in a small borrowed rowboat, holding a shuttered lamp and papers wrapped in oilcloth`
+
+### 潮塔的採買 `tide-buyer`
+
+替潮塔跑遍各港買東西的人，一直沒有說自己的名字。四十二歲，男，1.74 公尺。
+
+- 臉與髮：短短的深褐頭髮梳得很整齊，眼睛下面有黑眼圈，常常點頭
+- 衣著：深藍長外套，釦子扣到最上面一顆；做事的時候脫下來摺好，捲起白襯衫的袖子
+- 隨身物：一本數木頭的本子；一枝綁著線的鉛筆
+- 姿態與脾氣：對每個人都鞠躬，連幼龍也不漏；看見破船，臉色會變白，先問人平不平安
+- 關係：替瑪芮做事，很敬重她；不知道木頭要拿去做什麼
+- 立繪：neutral、smile、gentle、sad（沒畫以前暫用 `clerk`）
+- 地圖：碼頭，暫用 `clerk`
+- 外觀：`a courteous man of forty-two, neat short dark brown hair, tired shadows under kind eyes, long dark blue coat buttoned to the top, white shirt, a tally notebook under one arm and a pencil tied on a string, bowing slightly`
+
 ### 托維 `tovi`
 
 北山頭舊烽火臺的守火人，父親傳給她。十六年來天天換乾草，沒有點過一次火。四十一歲，女，1.70 公尺。

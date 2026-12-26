@@ -1,0 +1,733 @@
+{
+  "questId": "m3-said-river-mouth",
+  "title": "河口是我亂說的",
+  "curriculum": [
+    "數 N-3-17",
+    "國 Bb-II-1"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 5,
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "瑪莎",
+  "note": "瑪莎請你在太陽底下，再看一次珂拉的船牌。全旅店的人都放下湯匙，等你念出那一行字。",
+  "needs": [
+    "done:m3-thirty-seven-lamps"
+  ],
+  "cast": {
+    "innkeeper": "瑪莎",
+    "girl": "蒂莉"
+  },
+  "beats": [
+    {
+      "object": "boat-tag",
+      "at": "a01",
+      "until": "b04",
+      "objective": "瑪莎請你到旅店，再看一次門邊的船牌"
+    },
+    {
+      "object": "inn",
+      "at": "b04",
+      "until": "c01",
+      "objective": "到旅店門口，讀貨船的告示"
+    },
+    {
+      "object": "martha",
+      "at": "c01",
+      "until": "d04",
+      "objective": "回到旅店裡，瑪莎正在收行李"
+    },
+    {
+      "object": "hank",
+      "at": "d04",
+      "until": "e01",
+      "objective": "跑到棧橋！船要開了"
+    },
+    {
+      "object": "martha",
+      "at": "e01",
+      "objective": "跟瑪莎一起回旅店"
+    }
+  ],
+  "changes": [
+    {
+      "object": "martha",
+      "ending": "told-one-by-one",
+      "talk": [
+        "好多人來跟我說，你自己走去告訴他們的。那天晚上那麼冷，你走了整條碼頭。",
+        "襪子我放回櫃子了。今年這一雙，我還是會把它織完。"
+      ]
+    },
+    {
+      "object": "martha",
+      "ending": "wrote-a-note",
+      "talk": [
+        "門口那張紙，好多人站著讀。有人進來告訴我，他姑姑也去過一個開滿白花的地方。",
+        "襪子我放回櫃子了。今年這一雙，我還是會把它織完。"
+      ]
+    },
+    {
+      "object": "boat-tag",
+      "talk": [
+        "船牌的第一行又空了，擦得很乾淨。底下「往，三燈港」那一行，在你眼裡還是淡淡的。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "學會打燈的第二天，難得出了大太陽。瑪莎把門邊的船牌拿下來，放在窗戶旁邊最亮的那張桌子上。那是妹妹珂拉十四年前該帶著進港的牌子，第一行一直沒有字。",
+      "en": "The sun is out. Martha takes her sister’s boat tag. She puts it by the window.",
+      "listen": "sister",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "上次你看的時候是晚上，燈又暗。今天這麼亮，請你再幫我看一次，好不好？只要知道是哪個渡口，我就可以去找她。",
+      "en": "Please look again. It is bright today. Where did she come from?",
+      "listen": "bright",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你坐下來，把船牌拿到太陽底下。「往，三燈港。」下面幾行都清清楚楚。最上面那一行，你從左邊看到右邊，又斜著看，只看見木頭的紋路，連一點淡淡的字都沒有。",
+      "en": "You look and look. The top line is empty. You see only the wood.",
+      "listen": "empty",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你抬起頭，想說沒有。可是蒂莉憋著氣，漢克把帽子拿在手上，安諾連湯都忘了喝。兩個不認識的客人也站起來看。大家都知道，你看得見別人看不見的字。",
+      "en": "Everyone looks at you. Tilly does not breathe. They all wait for you.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "choice",
+      "prompt": "瑪莎把兩隻手放在圍裙上，等你回答。你……",
+      "options": [
+        {
+          "text": "小聲說：「我還沒有看清楚。」",
+          "next": "a06"
+        },
+        {
+          "text": "一句話也說不出來，低頭再看一次",
+          "next": "a07"
+        }
+      ]
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "gentle",
+      "text": "沒關係，慢慢看，我們等你。我都等了十四年，不差這一下子。",
+      "en": "Take your time. We can wait.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你又看了一次，還是沒有。你的臉越來越熱。昨天大家才誇你學得好快，你不想讓他們失望。忽然，你想起貼在門口的貨船告示，上面有一個地名。",
+      "en": "You still see no word. Your face is hot. Then you remember a name. It is on the door.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "「河口。」你聽見自己說。",
+      "en": "River Mouth, you say.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "旅店裡安靜了一下，然後大家都叫了起來。蒂莉抱著你跳，漢克把帽子丟到半空中。瑪莎沒有跳，她扶著桌子慢慢坐下，小聲念了好幾遍：「河口。河口。原來是河口。」",
+      "en": "Everyone is so happy! Tilly jumps. Martha sits down. River Mouth, she says. River Mouth.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "咦？我怎麼沒有聞到……",
+      "en": "Oh? I do not smell any word.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你趕快捏一下幼龍的尾巴。牠閉上嘴巴，歪著頭看你。希爾薇也在看你，她的眉毛動了一下，可是瑪莎剛好把一枝炭筆塞進你手裡，請你把字寫上去。",
+      "en": "You hold the dragon’s tail. Shh! Martha gives you a pen. Please write it, she says.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你在第一行寫下「河口」。別人看不見淡掉的字，可是炭筆寫的誰都看得見，大家搶著過來看。就在這時候，底下那一行「往，三燈港」，忽然像粉筆字被風吹過一樣，淡了一層。",
+      "en": "You write River Mouth. Everyone can see it. But look! The next line is not so dark now.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你揉揉眼睛。它真的變淡了，剛才明明還又黑又深。你看看別人，每個人都在笑，沒有一個人發現。這件事只有你知道，可是你沒有說。",
+      "en": "Only you can see this. You do not say a word.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "excited",
+      "text": "貨船今天就開！漢克，把我的大包包拿出來。安諾，你來顧爐子。蒂莉，去幫我問船夫還有沒有位子！",
+      "en": "There is a boat today! Get my big bag! Arno, watch the soup!",
+      "listen": "bag",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你跟著大家跑到門口去看告示。你一邊念，一邊希望上面寫的是「明年才開船」。",
+      "en": "You all go to the door. There is a big note about the boat. You read it.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "貨船的告示",
+      "text": "載貨的船，也可以坐人。\n\n【這一趟】十二月二十二日\n下午四點五十分　潮水最高\n下午五點　　　　解開繩子，出發\n晚上八點　　　　到河口\n\n【下一趟】\n要等河口的木桶都裝滿，十天以後才開。同一條船，從河口開回三燈港。\n\n【要坐船的人】\n一、請在開船前十五分鐘到棧橋。晚了，船不等人，潮水也不等人。\n二、行李一個人一包。上次有人帶了一張床，那不叫一包。\n三、太陽下山以後就不出發了。這是為了大家好，請不要叫我快一點。\n\n船夫（字寫得不好看，可是都是真的）",
+      "glossary": [
+        {
+          "word": "潮水",
+          "meaning": "海水每天漲上來、退下去，叫潮水"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-said-river-mouth-p01-1",
+          "level": "retrieve",
+          "prompt": "要坐船的人，最晚幾點要到棧橋？",
+          "choices": [
+            "下午四點四十五分",
+            "下午四點五十五分",
+            "下午四點三十分",
+            "下午五點十五分"
+          ],
+          "answer": 0,
+          "explanation": "五點開船，要早十五分鐘到，就是四點四十五分。不是開船以後，是開船以前。"
+        },
+        {
+          "id": "m3-said-river-mouth-p01-2",
+          "level": "retrieve",
+          "prompt": "從三燈港坐船到河口，要多久？",
+          "choices": [
+            "兩個小時",
+            "十五分鐘",
+            "三個小時",
+            "八個小時"
+          ],
+          "answer": 2,
+          "explanation": "下午五點出發，晚上八點到。五點到八點，中間是三個小時。八點是到的時間，不是要坐八個小時。"
+        },
+        {
+          "id": "m3-said-river-mouth-p01-3",
+          "level": "infer",
+          "prompt": "瑪莎今天坐船去河口，最快哪一天才能坐同一條船回來？",
+          "choices": [
+            "十二月二十三日",
+            "一月一日",
+            "十二月三十一日",
+            "一月十日"
+          ],
+          "answer": 1,
+          "explanation": "下一趟要等十天。十二月二十二日再過十天，就是一月一日。除夕那天晚上，她不能在家圍爐。"
+        }
+      ],
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你把日子算了兩遍，兩遍都是一月一日。瑪莎要是去了，除夕那天晚上，她會一個人在一個沒有人認識她的地方。旅店牆上的鐘敲了四下。",
+      "en": "You count the days. Martha cannot come home for New Year. The clock says four.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你的手好冰。是不是哪裡不舒服？有事可以告訴我，不用現在就說。",
+      "en": "Your hand is cold. Are you OK? You can tell me.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "choice",
+      "prompt": "希爾薇蹲下來看著你。你……",
+      "options": [
+        {
+          "text": "搖搖頭，說只是有點冷",
+          "next": "b08a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "said-cold"
+            }
+          ]
+        },
+        {
+          "text": "張開嘴巴，又閉起來",
+          "next": "b08b"
+        }
+      ]
+    },
+    "b08a": {
+      "type": "narration",
+      "text": "希爾薇把自己的手套拿下來，替你戴上。手套裡面還是暖的。你覺得更難過了。",
+      "en": "Sylvie gives you her gloves. They are warm. You feel bad.",
+      "next": "c01"
+    },
+    "b08b": {
+      "type": "narration",
+      "text": "希爾薇沒有再問。她往旁邊坐過去一點，留了一個位子給你。你沒有坐下，你的喉嚨好像塞了一塊麵包。",
+      "en": "Sylvie waits. You cannot talk. You feel bad.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "瑪莎在爐子旁邊收行李。她先放進一包一包的襪子，一雙比一雙大，最小的只有你的手掌長。安諾數了數，一共十四雙。",
+      "en": "Martha packs her bag. She has many socks. Small socks, big socks. Fourteen!",
+      "listen": "socks",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "我每年冬天都替珂拉織一雙。她十五歲的腳我知道，後來長到多大，我就用猜的。這次可以叫她一雙一雙試了。",
+      "en": "I make socks for Cora every winter. She can try them now!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我一次要四隻，妳幫我織的話，要織兩雙喔。",
+      "en": "I have four feet. Two pairs for me, please!",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "平常你一定會笑。今天你笑不出來。桌上有一張船夫送來的紙，是給第一次去河口的人看的。你拿起來讀，越讀，心跳得越快。",
+      "en": "There is a paper from the boatman. It is about River Mouth. You read it.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "第一次去河口的人請看",
+      "text": "河口是一個好地方，只是跟別的地方不太一樣。\n\n【怎麼上岸】\n沒有棧橋。兩邊都是大石頭，請脫鞋子，自己走上來。石頭很滑，請不要一邊走一邊跟我說話。\n\n【看得到什麼】\n石頭、海鷗、裝鹽的木桶。這裡的土太鹹了，長不出草，也長不出花。\n\n【要過河的人】\n請走石橋。橋很牢，我爺爺小時候就有了。河口從來沒有人撐渡船，這裡的水太急，撐不住。\n\n【住的地方】\n冬天沒有旅店。煮鹽的人回家過年了，要等到二月才回來。一定要住的話，倉庫可以睡，請自己帶毯子。\n\n【找人】\n現在河口只住三個人：我、我太太，還有我太太的媽媽。",
+      "glossary": [
+        {
+          "word": "渡船",
+          "meaning": "載人過河的船"
+        },
+        {
+          "word": "倉庫",
+          "meaning": "放東西的大房子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-said-river-mouth-p02-1",
+          "level": "retrieve",
+          "prompt": "河口的人要怎麼過河？",
+          "choices": [
+            "坐渡船",
+            "脫鞋子走過去",
+            "走石橋",
+            "等潮水退掉"
+          ],
+          "answer": 2,
+          "explanation": "紙上寫著：「要過河的人，請走石橋。」脫鞋子走的是上岸的石頭，不是過河。"
+        },
+        {
+          "id": "m3-said-river-mouth-p02-2",
+          "level": "infer",
+          "prompt": "瑪莎冬天一個人到了河口，最可能遇到什麼麻煩？",
+          "choices": [
+            "找不到地方住",
+            "被海鷗搶走襪子",
+            "石橋斷了過不去",
+            "三個人都不認得字"
+          ],
+          "answer": 0,
+          "explanation": "冬天沒有旅店，煮鹽的人也回家了，她只能睡在倉庫裡。別的事情，紙上都沒有寫。"
+        },
+        {
+          "id": "m3-said-river-mouth-p02-3",
+          "level": "interpret",
+          "prompt": "你讀到這裡，為什麼心跳越來越快？",
+          "choices": [
+            "擔心自己不敢走過石橋",
+            "害怕那裡的海鷗",
+            "想跟瑪莎一起去玩",
+            "河口跟瑪莎的家鄉不像"
+          ],
+          "answer": 3,
+          "explanation": "瑪莎說過，她和珂拉長大的地方，河邊開滿蘆花。河口長不出草，也長不出花，更沒有渡船。"
+        }
+      ],
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "瑪莎一邊摺毯子，一邊把她記得的事說給蒂莉聽。好久沒有想起這些了，她說得好高興，兩邊的臉都紅紅的。",
+      "en": "Martha talks about her old home. She is very happy.",
+      "next": "v01"
+    },
+    "v01": {
+      "type": "testify",
+      "speaker": "innkeeper",
+      "prompt": "瑪莎說了四句話。哪幾句，跟河口的情形對不上？",
+      "claims": [
+        {
+          "text": "珂拉從小就不怕水，坐船坐多遠都不會累。"
+        },
+        {
+          "text": "我們家門口就是河。秋天一到，河邊開滿白白的蘆花，好像下雪一樣！",
+          "evidence": "salt",
+          "reply": "那裡長不出花？……奇怪，那我看到的是什麼？可能是我太久沒回去，記錯了吧。"
+        },
+        {
+          "text": "早上天還沒亮，撐渡船的人就在河邊喊，喊得全村都起床了。",
+          "evidence": "bridge",
+          "reply": "沒有渡船啊……那大概也是我記錯了。人年紀大了，就會把別的地方的事混在一起。"
+        },
+        {
+          "text": "我這次去，要把十四雙襪子都帶上。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "salt",
+          "title": "給客人的紙：看得到什麼",
+          "quote": "這裡的土太鹹了，長不出草，也長不出花。"
+        },
+        {
+          "id": "bridge",
+          "title": "給客人的紙：要過河的人",
+          "quote": "河口從來沒有人撐渡船，這裡的水太急，撐不住。"
+        },
+        {
+          "id": "shoes",
+          "title": "給客人的紙：怎麼上岸",
+          "quote": "兩邊都是大石頭，請脫鞋子，自己走上來。"
+        }
+      ],
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "瑪莎沒有懷疑你，她懷疑的是自己。「那就不是蘆花了。」她說，低頭繼續摺毯子，可是摺得比剛才慢。你想大聲說，妳沒有記錯！可是那樣，大家就會問你是怎麼知道的。",
+      "en": "Martha is not sure now. Maybe I am wrong, she says. But she is not wrong. You are.",
+      "listen": "wrong",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "她收著收著，又哼起那首歌。她最喜歡這首歌，每天煮湯都唱：「月亮下河，洗她的銀梳，……點頭，替船引路。」有兩個字，她沒有唱出來。",
+      "en": "Martha sings her old song. The moon comes to the river. But she loses two words.",
+      "listen": "song",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "媽媽，妳漏了！是蘆花，「蘆花點頭」啊。妳每次都唱得好大聲。",
+      "en": "Mom, you lost some words!",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "蘆花？什麼蘆花？這首歌一直都是這樣唱的呀。……不說了，要來不及了！",
+      "en": "What words? I always sing it like this. Oh, it is late! I must go!",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "你轉頭去看那塊船牌。「往，三燈港」那一行，只剩下淺淺的影子了。字變淡一點，瑪莎就忘掉一點。這都是因為你寫的那兩個字。",
+      "en": "You look at the tag. The line is almost gone. This is because of your word.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "瑪莎揹起大包包，一群人提著襪子，說說笑笑往棧橋去了。旅店只剩下你、幼龍和那塊船牌。那時候，鐘的長針剛走到九。你想追上去，腳卻不肯動。長針走到十，又走到十一。",
+      "en": "Martha takes her bag. They all go to the pier. Now it is quiet. You do not move. It is almost five.",
+      "listen": "quiet",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那個字是你編的，對不對？我一直沒有說喔。可是憋著不說，肚子好不舒服。",
+      "en": "You made up that word. I did not tell. But my tummy does not like it.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "choice",
+      "prompt": "快要開船了。你先做哪一件事？",
+      "options": [
+        {
+          "text": "先把「河口」兩個字擦掉",
+          "next": "d03a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "wiped-first"
+            }
+          ]
+        },
+        {
+          "text": "什麼都不管，先跑去棧橋",
+          "next": "d03b"
+        }
+      ]
+    },
+    "d03a": {
+      "type": "narration",
+      "text": "你用袖子用力擦。炭筆字擦掉了，木頭上只剩一片灰。可是「往，三燈港」還是那麼淡，一點也沒有回來。只擦掉是不夠的，你抓起船牌就往外跑。",
+      "en": "You wipe off your word. But the next line does not come back! You take the tag and run.",
+      "next": "t01"
+    },
+    "d03b": {
+      "type": "narration",
+      "text": "你抓起船牌就往外跑，門也忘了關。冷風一吹，你的眼睛溼溼的。幼龍拍著翅膀追上來，斗篷在後面啪啪地響。",
+      "en": "You take the tag. You run! The dragon runs, too.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "從旅店跑到棧橋",
+      "text": "從旅店到棧橋，平常走路，喝完一杯熱牛奶就到了。\n\n今天這條路好長。\n\n你跑過第一根燈柱。漁夫的太太跟你揮手：「聽說找到了，是河口啊！真是太好了！」\n\n你沒有停。\n\n船匠棚的門開著，老船匠歐文坐在門口，腿上放著一塊新木板。「等一下，你來看看！」他把木板舉起來，「我要刻『河口』兩個字，掛在旅店門口。以後那邊有人來，一看就知道這裡是親戚家。」\n\n木板上，「河」字的三點水已經刻好了，刻得好深，木屑還黏在他的鬍子上。\n\n歐文刻字從來不請人幫忙，現在卻把刻刀遞過來：「最後一筆留給你刻，你找到的嘛。」\n\n你想叫他不要再刻了。可是一停下來說，船就開走了。你搖搖頭，又點點頭，自己也不知道是什麼意思，就跑過去了。\n\n「跑慢一點！」歐文在後面喊，「我會刻得很漂亮！」\n\n你跑過晒魚架，兩個補網的人抬起頭來：「你就是那個看得見字的孩子吧？你好厲害！」\n\n「我們家隔壁的，也去跟他說了！」\n\n你的臉好燙，比剛才還要燙。原來這兩個字已經跑得比你還快，全碼頭都知道了。\n\n你想起蒂莉抱著你跳的樣子，她的辮子打到你的臉。你想起瑪莎念了三遍「河口」，每一遍都念得好輕，好像怕把它念壞了。那時候只要說一句「沒有」，就好了。那時候只有一間旅店的人聽見。\n\n第二根燈柱。石板上有一灘水，你踩過去，褲子溼了一半。幼龍在後面喊：「等我！等一下！」牠的翅膀太短，飛一下，跑一下，斗篷的帶子鬆開了，被風一捲，掛在晒魚架上。牠自己都沒有發現。\n\n一個小弟弟抱著一條跟他一樣長的魚，走在路中間。你差一點撞到他，趕快往旁邊跳，船牌從手裡滑出去，在石板上轉了兩圈。你撿起來看。「河口」兩個字還黑黑的，底下那一行，淡得像水寫的。\n\n「噹。」\n\n旅店的鐘開始敲了。五點。\n\n你看見貨船了。船夫站在船尾，已經把繩子從石頭上解下來，一圈一圈收在手臂上。船上堆滿了木桶，瑪莎坐在最前面，大包包抱在腿上，正在跟漢克揮手，叫他記得把爐火關小。她把那條紅色的新頭巾戴起來了，那是過年才戴的。\n\n船離開棧橋了。水從中間慢慢露出來，一步寬。\n\n兩步寬。\n\n「等一下！」你喊。可是風是從海上吹來的，把你的聲音全都吹回你的嘴巴裡。",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "船夫聽見一點點聲音，回頭看你：「什麼事？忘了帶東西嗎？」棧橋上站著好多人，全都轉過來看你。",
+      "en": "Did you forget something? the boatman asks. Everyone looks at you.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "choice",
+      "prompt": "只剩下一點時間，你要喊什麼？",
+      "options": [
+        {
+          "text": "「瑪莎，妳忘了帶湯匙！」",
+          "next": "d06"
+        },
+        {
+          "text": "「不要開船！河口是我亂說的！」",
+          "next": "t02"
+        }
+      ]
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "湯匙？河口那邊會有的啦！你快回去，外面冷！",
+      "en": "A spoon? They have spoons there! Go home, it is cold!",
+      "listen": "spoon",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "船離棧橋三步遠了，四步遠了。瑪莎還在跟你揮手。你知道再不說，就真的來不及了。",
+      "en": "The boat goes away. You must say it now.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "choice",
+      "prompt": "你深深吸了一口氣，喊……",
+      "options": [
+        {
+          "text": "「不要開船！河口是我亂說的！」",
+          "next": "t02"
+        },
+        {
+          "text": "「瑪莎，對不起！那一行是空的！」",
+          "next": "t02"
+        }
+      ]
+    },
+    "t02": {
+      "type": "tale",
+      "title": "當著全碼頭的人說出來",
+      "text": "這一次，風剛好停了一下。\n\n每一個人都聽見了。\n\n船夫把竹篙往水裡一插，船就停住了。棧橋上沒有人說話，連海鷗都不叫了。\n\n「那一行沒有字。」你說。你的聲音好小，你只好再說大聲一點：「我看不見。上次看不見，今天也看不見。可是大家都在等我，我不好意思說沒有，就亂說了一個。」\n\n說到最後，你一直看著自己溼掉的鞋子。\n\n「所以不是河口？」站在後面的人問。\n\n「不是。」旁邊的人小聲告訴他，「是那個孩子亂說的。」\n\n你聽見了。你好想把自己塞進木桶裡。可是你沒有躲到希爾薇後面，雖然她已經趕來了，就站在兩步外面。\n\n歐文也來了，手臂底下夾著那塊木板。「河」字刻到一半，還少一個「可」。他聽完，把木板翻過去，沒有字的那一面朝外。\n\n晒魚的太太本來抱著一包魚乾，要請瑪莎帶去給河口的親戚。她看看你，又看看魚乾，不知道該不該收回去。\n\n蒂莉站在漢克旁邊，手上還提著一包忘了拿上船的襪子。她看著你，嘴巴張開，又把臉轉開了。\n\n船慢慢靠回來，撞在棧橋上，咚的一聲。\n\n瑪莎沒有馬上站起來。她抱著那個大包包，低頭看著包包裡的襪子。漢克伸手要扶她，她搖搖手，請他先等一下。船夫咳了一聲，沒有催她。過了好久，她把紅頭巾解下來，摺好，放進口袋裡。\n\n「所以，」她說，「還是不知道。」\n\n「對不起。」你說，「妳沒有記錯。門口的河，撐渡船的人，都是真的。還有河邊的蘆花，也是真的。是我把地方說錯了。」\n\n「什麼花？」瑪莎問。\n\n你又說了一次：「蘆花。白白的，好像下雪。」\n\n瑪莎想了想，客客氣氣地點頭，好像在聽別人家的事。你的喉嚨一下子緊了。話已經說出來了，可是她忘掉的東西沒有回來。\n\n船夫看看天，又看看瑪莎。「天快黑了，」他說，「還要走嗎？」\n\n「不走了。」瑪莎說，「謝謝你等我。」\n\n船夫點點頭，把船撐開，自己走了。經過你旁邊的時候，他小聲說：「下次早一點喊。我繩子都收好了，又要重來一次。」\n\n瑪莎走上棧橋。大家往兩邊讓開，讓出一條路。她一步一步走過來，走到你面前。你不敢抬頭。你想，她要罵就罵吧，罵多久都可以。\n\n一隻手放到你的頭上。那隻手很粗，有洋蔥的味道，還有一點點發抖。\n\n「中午就看你沒有吃東西。」她說，「你吃飽了沒有？」",
+      "glossary": [
+        {
+          "word": "竹篙",
+          "meaning": "撐船用的長竹竿"
+        }
+      ],
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "回到旅店，沒有人罵你。漢克去添柴，安諾把湯端上桌。瑪莎坐在爐子旁邊，把十四雙襪子一雙一雙放回櫃子裡，放得很慢。你寧可她罵你。",
+      "en": "You go back to the inn. Nobody is angry. Martha puts the socks away, one by one.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "sad",
+      "text": "我已經告訴好多人了。我剛才還跟晒魚的阿姨說，我也有外婆家可以回去了。",
+      "en": "I told so many people. I said, I have a grandma’s house, too.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "你沒有想到蒂莉也會難過。你跟她說對不起，她點點頭，用袖子擦了一下鼻子，把旁邊的凳子推給你。可是她整個晚上都沒有講笑話。",
+      "en": "You say sorry to Tilly. She gives you a chair. But she does not laugh tonight.",
+      "listen": "sorry",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "branch",
+      "if": {
+        "flag": "wiped-first"
+      },
+      "then": "e05b",
+      "else": "e05a"
+    },
+    "e05a": {
+      "type": "narration",
+      "text": "船牌擺在桌上，「河口」兩個字還在。瑪莎把一塊溼布放在你手裡。你自己把它擦掉了，擦得很乾淨，連木頭縫裡的黑粉都用指甲摳出來。",
+      "en": "Martha gives you a wet cloth. You wipe off River Mouth. Every bit of it.",
+      "next": "e06"
+    },
+    "e05b": {
+      "type": "narration",
+      "text": "船牌擺在桌上，第一行只剩下一片灰。瑪莎遞給你一塊溼布，讓你把剩下的炭粉也擦乾淨。這一次你慢慢擦，連木頭縫都沒有漏掉。",
+      "en": "Martha gives you a wet cloth. You wipe the tag again. Now it is clean.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "第一行又空了。你等著底下的字變黑，等到湯都涼了，它還是淡淡的，沒有回來。原來有些東西寫錯了，擦掉以後，也不會馬上變回原來的樣子。",
+      "en": "The top line is empty again. You wait. The next line does not come back.",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "今天站在棧橋上，當著那麼多人說出來，一定很難。你說了。",
+      "en": "It was very hard to say. You said it.",
+      "listen": "hard",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "下次看不見的時候，就說看不見。我會站在你旁邊，跟你一起說。",
+      "en": "Next time, say it. I cannot see. I will say it with you.",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "可是外面還有好多人以為找到了。明天早上，他們就會把「河口」告訴更多的人。",
+      "en": "But many people still think it is River Mouth. What can you do?",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "choice",
+      "prompt": "要讓大家都知道「河口」是錯的，你要怎麼做？",
+      "options": [
+        {
+          "text": "自己走一趟碼頭，一個一個去說",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "told-one-by-one"
+            }
+          ]
+        },
+        {
+          "text": "在旅店門口貼一張紙，寫清楚是誰弄錯的",
+          "next": "g01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "wrote-a-note"
+            }
+          ]
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "text": "你提著燈，從第一根燈柱走到第三根。補網的人，晒魚的太太，每一個你都告訴他：「河口是我亂說的，對不起。」有人說沒關係，有人搖搖頭，也有人說：「那就再找吧。」",
+      "en": "You walk from lamp to lamp. It is not River Mouth. I was wrong. You tell everyone.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "narration",
+      "text": "走到最後一根，你的喉嚨都啞了。希爾薇真的一直站在旁邊，一句話也沒有替你說，你漏掉了誰，她才伸手指一下。",
+      "en": "Sylvie walks with you. She does not talk for you. She just stands there.",
+      "next": "h01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "你在紙上寫：「船牌上那一行是空的。河口是我亂說的，對不起。瑪莎的家鄉還不知道在哪裡，要是有人知道，請進來告訴她。」你寫上自己的名字，貼在門口最亮的地方。",
+      "en": "You write a note. I made it up. I am sorry. You write your name, too.",
+      "listen": "name",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "text": "門還沒關，補網的人就站在門口讀了起來。他讀完，走進來對瑪莎說：「我奶奶也說過一個開滿白花的地方，我回去問問她。」你沒有想到，寫「不知道」，還會有人來幫忙。",
+      "en": "A man reads your note. He comes in. I will ask my grandma, he says.",
+      "next": "h01"
+    },
+    "h01": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "哈啾！我好冷喔。……咦，我的斗篷呢？",
+      "en": "Achoo! I am cold. Oh? Where is my cape?",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "narration",
+      "text": "大家看著牠光溜溜的背，愣了一下。蒂莉先噗地笑出來，然後漢克，然後連瑪莎也笑了。牠跑了整條碼頭，把斗篷弄丟了，到家才發現！",
+      "en": "The dragon lost its cape! It did not know! Tilly laughs. Martha laughs, too.",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "narration",
+      "text": "瑪莎從櫃子裡拿出最大的兩雙襪子，替幼龍套上。「先借你。」她說，「珂拉回來的時候，要還給她喔。」說完，她把船牌包起來。明天，她想去問刻這塊牌子的人。",
+      "en": "Martha gives the dragon two pairs of socks. Tomorrow, she will ask the tag maker.",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "branch",
+      "if": {
+        "flag": "told-one-by-one"
+      },
+      "then": "end1",
+      "else": "end2"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "told-one-by-one",
+      "title": "一個一個去說，河口是我亂講的",
+      "entry": "大家都等著聽珂拉從哪裡來。我看不見那一行字，又不好意思說，就說了「河口」。瑪莎高興得馬上收行李，還把蘆花給忘了。我在開船的時候才喊出來。擦掉那兩個字以後，淡掉的那一行沒有回來。我走遍碼頭，跟每一個人說，我弄錯了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "wrote-a-note",
+      "title": "門口貼著一張紙，寫著還不知道",
+      "entry": "我看不見船牌上那一行字，可是大家都在等，我就亂說了「河口」。瑪莎高興得馬上收行李，還把蘆花給忘了。我在開船的時候才喊出來。擦掉那兩個字以後，淡掉的那一行沒有回來。我貼了一張紙，寫清楚是誰弄錯的。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

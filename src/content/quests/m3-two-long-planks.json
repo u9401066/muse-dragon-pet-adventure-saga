@@ -1,0 +1,760 @@
+{
+  "questId": "m3-two-long-planks",
+  "title": "最後兩根長木頭",
+  "curriculum": [
+    "數 N-3-12",
+    "數 N-3-1",
+    "社 Da-II-1",
+    "社 Ad-II-2"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 10,
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "歐文",
+  "note": "藍帆船的船底破了一個大洞，要用又長又直的木頭才補得好。歐文存了半年的錢，要去買全港最後兩根。",
+  "needs": [
+    "done:m3-sixteen-years-late"
+  ],
+  "cast": {
+    "shipwright": "歐文",
+    "innkeeper": "瑪莎",
+    "girl": "蒂莉",
+    "man": "布魯諾",
+    "clerk": "潮塔的採買",
+    "elder": "海莉"
+  },
+  "beats": [
+    {
+      "object": "m3plank-ship",
+      "at": "a01",
+      "until": "b01",
+      "objective": "藍帆船歪歪地靠在棧橋旁邊，去看看歐文怎麼量那個洞"
+    },
+    {
+      "object": "m3plank-buyer",
+      "at": "b01",
+      "until": "c01",
+      "objective": "到碼頭北邊買長木頭，有人先到了"
+    },
+    {
+      "object": "m3plank-ship",
+      "at": "c01",
+      "until": "e01",
+      "objective": "回到藍帆船旁邊，看採買怎麼教歐文補船"
+    },
+    {
+      "object": "lamp-one",
+      "at": "e01",
+      "objective": "船補好了，到第一根燈柱送海莉船長"
+    }
+  ],
+  "adds": [
+    {
+      "id": "m3plank-ship",
+      "kind": "clue",
+      "sprite": "boat-hull",
+      "name": "藍帆船",
+      "at": [
+        11,
+        20
+      ],
+      "size": [
+        3,
+        1
+      ],
+      "when": "before",
+      "talk": [
+        "藍色的帆收起來了，船歪歪地靠著。船底有一個比臉盆還大的洞，圖莉在旁邊掛了一塊牌子：“Not a door.” 這裡不是門。"
+      ]
+    },
+    {
+      "id": "m3plank-buyer",
+      "kind": "npc",
+      "sprite": "clerk",
+      "name": "潮塔的採買",
+      "at": [
+        16,
+        16
+      ],
+      "when": "before",
+      "talk": [
+        "早安。請小心木頭，地上有樹皮，會滑。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "owen",
+      "talk": [
+        "頭要削斜的，手掌疊著手掌。這個方法是我……是人家教我的。",
+        "那條船底下有一段麻絲是蒂莉塞的，一滴水也不漏。你不要跟她說我說過。",
+        "這麼長的木頭，修燈用不到。我想了好幾天，還是想不通。"
+      ]
+    },
+    {
+      "object": "lamp-one",
+      "talk": [
+        "柱子上刻著：「給出門的人。」坐船出去的人回頭，看得見這盞燈。",
+        "底座上刻著海語字母：LONG L。海莉船長說，這裡只有一半。後面缺掉的石頭，不知道到哪裡去了。"
+      ]
+    },
+    {
+      "object": "finn",
+      "talk": [
+        "“She will come in winter.” 我媽媽冬天會來。我已經想好了，那天要煮什麼菜。",
+        "貨架最裡面那一格，一張紙條，一封信，靠在一起。“Not for sale.”"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "藍帆船停在棧橋旁邊，已經第四天了。那天天還沒亮，三燈港自己打燈請它進來，船底卻被海底的石樁刮破了一個大洞。現在船停在淺淺的水邊，退潮就歪歪地靠著，洞露在外面。",
+      "en": "The blue ship is in the harbor. There is a big hole in it. It cannot go to sea.",
+      "listen": "harbor",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "海莉船長住在瑪莎的旅店裡。她吃飯不說話，喝湯不說話，可是每天早上第一個起床，把五張桌子擦得跟甲板一樣乾淨。瑪莎說，她可以再住三十年。",
+      "en": "Captain Hailey stays at the inn. She does not talk much. She cleans all the tables. Martha likes her.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "她還教我煮海帶湯。我嘗了一口，走出去喝了三大杯水，才走回來跟她說好喝。",
+      "en": "She made her soup for me. It was so salty! I said, it is good.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "歐文整個人鑽到船底下，只露出兩隻腳。他在裡面敲敲打打，嘴裡一直念數字，念完就叫你記下來。安諾趴在旁邊遞尺，木屑掉得滿頭都是。",
+      "en": "Owen is under the ship. You only see his feet. He says some numbers. You write them down.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "歐文量洞的筆記",
+      "text": "【洞】\n長四十八公分，寬二十公分。比瑪莎的湯鍋還大。\n\n【原來的船板】\n厚四公分五毫米。新的板子要一樣厚。太厚會凸出來，太薄會漏水。\n\n【要用的木頭】\n短的不行。洞雖然小，板子要從前面很遠的地方，一直釘到後面很遠的地方，才撐得住海浪。\n要又長又直的，兩根。\n\n【我找過了】\n我的棚子：只有彎的。\n河口：只有木桶。\n碼頭北邊那一堆：有！全港最後一批長木頭了。\n\n【錢】\n長木頭一根，一百一十個銅幣。\n我每個月存四十個，存了半年。\n\n（最底下有兩個小小的字，墨水還是溼的。）\n太好！",
+      "glossary": [
+        {
+          "word": "凸",
+          "meaning": "比旁邊高出來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-two-long-planks-p01-1",
+          "level": "retrieve",
+          "prompt": "新的船板要多厚？",
+          "choices": [
+            "四公分",
+            "四公分五毫米",
+            "五公分四毫米",
+            "四十八公分"
+          ],
+          "answer": 1,
+          "explanation": "原來的船板厚四公分五毫米，新的要一樣厚。四十八公分是洞的長度。"
+        },
+        {
+          "id": "m3-two-long-planks-p01-2",
+          "level": "infer",
+          "prompt": "歐文手上最多有多少個銅幣？",
+          "choices": [
+            "二百四十個",
+            "四十個",
+            "一百一十個",
+            "四百六十個"
+          ],
+          "answer": 0,
+          "explanation": "每個月存四十個，半年是六個月，四十乘以六，等於二百四十。"
+        },
+        {
+          "id": "m3-two-long-planks-p01-3",
+          "level": "infer",
+          "prompt": "歐文為什麼寫「太好」？",
+          "choices": [
+            "他發現洞比他想的還要小",
+            "河口的木桶可以拆來用",
+            "他的錢剛好買得起兩根",
+            "瑪莎答應把湯鍋借給他"
+          ],
+          "answer": 2,
+          "explanation": "兩根是二百二十個銅幣，他有二百四十個，買完還剩二十個，所以他很高興。"
+        },
+        {
+          "id": "m3-two-long-planks-p01-4",
+          "level": "interpret",
+          "prompt": "洞這麼小，為什麼要用那麼長的木頭？",
+          "choices": [
+            "長木頭補起來比較漂亮好看",
+            "歐文把洞的大小量錯了",
+            "剩下的還可以拿來做椅子",
+            "木板要釘得長，才撐得住浪"
+          ],
+          "answer": 3,
+          "explanation": "筆記上說，板子要從前面很遠的地方釘到後面很遠的地方，才撐得住海浪。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "choice",
+      "prompt": "蒂莉的尺只有刻毫米。四公分五毫米，是幾毫米？",
+      "options": [
+        {
+          "text": "四十五毫米",
+          "next": "a06a"
+        },
+        {
+          "text": "九毫米",
+          "next": "a06b"
+        },
+        {
+          "text": "四百五十毫米",
+          "next": "a06c"
+        }
+      ]
+    },
+    "a06b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "四加五是九。可是九毫米，跟我的爪子一樣薄耶！一公分有十毫米，要先換過來。",
+      "en": "Nine? That is very thin! Try again.",
+      "next": "a05"
+    },
+    "a06c": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "哇，那比我的手臂還長！一公分是十毫米，四公分是四十毫米，再加五呢？",
+      "en": "That is longer than my arm! Try again.",
+      "next": "a05"
+    },
+    "a06a": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "四十五！我在尺上畫好線了，等一下誰都不可以拿去切蘿蔔。",
+      "en": "Forty-five! I marked it. Do not cut food with this!",
+      "listen": "Forty-five",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "shipwright",
+      "expr": "excited",
+      "text": "走，現在就去買！我好久沒有買過這麼直的木頭了！",
+      "en": "Let us go and buy them! Long, straight wood!",
+      "listen": "straight",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你們跑到碼頭北邊，歐文忽然停下腳步，害你撞在他背上。那一堆長木頭旁邊停著一條大貨船，十幾個人正把木頭一根一根往船上搬。",
+      "en": "You run to the wood. Owen stops. There is a big boat. Many men take the wood away.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "旁邊站著一個穿深藍外套的人，拿著本子，每搬過去一根，就畫一筆。他看見你們，馬上把帽子摘下來，向每一個人鞠躬，連幼龍也鞠了一個。",
+      "en": "A man in a blue coat counts the wood. He takes off his hat. He bows to everyone. He bows to the dragon, too!",
+      "listen": "counts",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "clerk",
+      "text": "各位早安。我是潮塔的採買，來買木頭的。船有點大，擋到大家的路了，真對不起，中午以前就會開走。",
+      "en": "Good morning. I am from the tide tower. I buy wood. Sorry, my boat is so big.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "潮塔的採買？是買菜的那種買嗎？",
+      "en": "Do you buy food?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "clerk",
+      "expr": "smile",
+      "text": "也買菜，不過今天只買木頭。塔裡的人要用什麼，我就跑遍各個港口去買回來。",
+      "en": "Sometimes. Today, only wood.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "賣魚的布魯諾站在旁邊看熱鬧。他小聲告訴你們，這個人每個月都來，每次都付兩倍的錢，港口好多人家冬天的麵粉，就是用這些錢買的。沒有一個人說他不好。",
+      "en": "Bruno sells fish here. This man comes every month, he says. He pays two times the price. We all like him.",
+      "listen": "price",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "man",
+      "text": "一船差不多兩百根，一個月一船。這樣已經好幾年囉！",
+      "en": "Two hundred every month. For many years!",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "choice",
+      "prompt": "一船兩百根，一年十二船，一年一共買走多少根長木頭？",
+      "options": [
+        {
+          "text": "兩百一十二根",
+          "next": "b09b"
+        },
+        {
+          "text": "兩千四百根",
+          "next": "b09a"
+        },
+        {
+          "text": "兩萬四千根",
+          "next": "b09c"
+        }
+      ]
+    },
+    "b09b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "兩百加十二？那是一船再多十二根而已。一年有十二船，每一船都有兩百根喔！",
+      "en": "No, no. Twelve boats! Every boat has two hundred.",
+      "next": "b08"
+    },
+    "b09c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "多了一個零。十船是兩千根，再加兩船的四百根，再算一次看看。",
+      "en": "Too many. Ten boats have two thousand. Now two more boats.",
+      "next": "b08"
+    },
+    "b09a": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "兩千四百根！全部接起來，說不定可以從這裡走到我們家！",
+      "en": "Two thousand four hundred! That is a lot of wood!",
+      "listen": "wood",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "最後一根木頭也抬起來了。碼頭上空空的，只剩下一地樹皮。歐文站在那裡，手放在口袋裡，抓著他存了半年的錢袋。錢袋叮叮響了一下，他趕快把它握緊。",
+      "en": "The last long wood goes to the boat. Owen has his money in his hand. Now there is no wood.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "shipwright",
+      "expr": "sad",
+      "text": "完了。那是全港最後一批。下一批，要等春天雪融了，才會從山上放下來。",
+      "en": "It was the last wood. The next wood comes in spring.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "歐文造了一輩子船，罵學徒的聲音全港都聽得到。現在他看著那個很有禮貌的人，嘴巴張開又閉起來，一個字也說不出口。人家都付過錢了，要怎麼開口呢？",
+      "en": "Owen has a big voice. But now he says nothing. The man paid for the wood. How can he ask?",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "choice",
+      "prompt": "你站在歐文旁邊。你要怎麼做？",
+      "options": [
+        {
+          "text": "把量洞的筆記放到歐文手裡，陪他走過去",
+          "next": "b14a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "owen-asked"
+            }
+          ]
+        },
+        {
+          "text": "自己先走過去，說「請你看看那條船」",
+          "next": "b14b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "showed-the-hole"
+            }
+          ]
+        }
+      ]
+    },
+    "b14a": {
+      "type": "narration",
+      "text": "歐文低頭看看筆記，看見自己寫的「太好」兩個字。他把帽子戴正，走過去，聲音比平常小了一半：「先生，那條船的底破了。能不能……留兩根給我？我付錢。」",
+      "en": "Owen takes his note. He walks to the man. Sir, that ship has a hole. Can I have two?",
+      "next": "b15"
+    },
+    "b14b": {
+      "type": "narration",
+      "text": "你指著歪在水邊的藍帆船：「船底破了一個洞，要有長木頭才補得好。」歐文趕快跟上來，把錢袋捧在兩隻手上：「能不能留兩根給我？我付錢。」",
+      "en": "You show him the ship. It has a hole, you say. Owen comes, too. Can I have two? I will pay.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "採買沒有馬上回答。他把本子夾在手臂底下，走到船旁邊，蹲下來，伸手去摸那個洞。他摸得很慢，連破掉的木刺都摸到了。你發現，他的臉變得好白。",
+      "en": "The man goes to the ship. He looks at the hole. He touches it. His face is white.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "clerk",
+      "text": "破的時候，船上有幾個人？",
+      "en": "How many people were on the ship?",
+      "listen": "people",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "“Thirty. All fine.” 三十個，都平安。水才淹到腳，船就靠岸了。",
+      "en": "Thirty. All fine.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "採買閉上眼睛，吐了一大口氣。他站起來，走回自己的船，在兩百根木頭裡走過來，走過去，敲一敲，聽一聽，最後挑出兩根最直、最好的，自己跟水手一起抬回來。",
+      "en": "He closes his eyes. Good, he says. He goes to his boat. He takes the two best ones. He brings them to Owen.",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "line",
+      "speaker": "clerk",
+      "expr": "gentle",
+      "text": "這兩根給你。錢請收回去，船破了是最要緊的事，不可以收錢。",
+      "en": "Take these. No money, please. A ship with a hole comes first.",
+      "listen": "money",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "歐文抱著木頭，連謝謝都說得結結巴巴。採買看看天色，說還有一個鐘頭才漲潮。他把深藍外套脫下來，摺好，放在石頭上，捲起兩隻袖子。",
+      "en": "Owen says thank you many times. The man takes off his coat. I have one hour, he says. I can help.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "採買蹲在船底下教歐文",
+      "text": "「我補了五十年的船，」歐文一邊鑽進船底，一邊說，「我告訴你，這種洞……」\n\n「對不起，我可以看一下你要怎麼接嗎？」採買問。\n\n歐文用手比給他看：兩塊板子，頭對頭，中間釘起來。\n\n「頭對頭，縫是直的。」採買很客氣地說，「浪一打，兩邊會分開。我們塔上的師傅，都把板子的頭削成斜的，像這樣，兩隻手掌疊在一起。」\n\n他把兩隻手掌斜斜地貼在一起，用力推。推不開。\n\n歐文張開嘴。\n\n「然後，縫裡塞麻絲。」採買說，「要塞得很緊，比你想的還要緊。」\n\n歐文又張開嘴。\n\n「外面再塗熱熱的松脂。你一定想說，這樣還是會漏。」\n\n歐文點點頭。\n\n「前兩天會漏一點。不要怕，木頭喝了水，會自己脹起來，越脹越緊，到最後，一滴水也進不來。」\n\n他說完了，把一團麻絲放在歐文手上。\n\n全部的人都看著歐文。他補船補了五十年，從來沒有人敢蹲在他旁邊教他。上個月有個水手說他的釘子釘歪了，他罵了人家三條街。安諾悄悄地往後退了一步。\n\n歐文看看麻絲，看看木板，又看看自己的兩隻手掌。他把它們斜斜地貼在一起，推了一下。\n\n「喔。」他說。\n\n這是他整個早上說得最短的一句話。\n\n他拿起鋸子，從旁邊撿來兩塊沒人要的短木頭，照採買說的，把頭削成斜的，疊好，釘上兩根釘子，遞給安諾：「你來拉。」\n\n安諾拉不開。漢克也來拉，兩個人一人抓一頭，臉都漲紅了。幼龍咬住中間，四隻腳一起用力，結果木頭沒有開，牠的牙齒倒是卡住了。\n\n「唔唔唔！」牠說。\n\n採買趕快放下東西，雙手扶著牠的下巴，一點一點把木頭轉出來，還跟牠說對不起。\n\n歐文把那塊木頭翻過來，翻過去，最後放進自己圍裙最大的那個口袋。\n\n蒂莉也擠到船底下來。新的板子還沒有裝上去，採買就找了旁邊一條鬆掉的舊縫，分給她一段麻絲，教她用小木槌一點一點敲進去。她敲得滿頭大汗，有一下敲在大拇指上，她把手指頭放進嘴裡含了一下，又繼續敲。敲完一段，她抬起頭來等。\n\n採買趴下去，用指甲刮了刮，刮不動。他又舀了一瓢海水，從上面淋下去，把臉貼在底下看。\n\n「塞得真好，」他說，「這一段，一滴水都不會漏。」\n\n蒂莉的臉一下子紅到耳朵。那一段只有一個手掌長，她後來每天都帶人去看。",
+      "glossary": [
+        {
+          "word": "麻絲",
+          "meaning": "用麻草做的細線"
+        },
+        {
+          "word": "松脂",
+          "meaning": "松樹流出來、黏黏的汁"
+        },
+        {
+          "word": "脹",
+          "meaning": "變大、變粗"
+        }
+      ],
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "歐文怕自己忘記，要你把補船的方法照順序排好。",
+      "items": [
+        "把破洞四邊鋸整齊",
+        "兩塊板子的頭削成斜的，疊著接",
+        "用小木槌把麻絲塞進縫裡",
+        "在縫的外面塗上熱松脂",
+        "把船放回水裡，等木頭脹起來"
+      ],
+      "explanation": "洞要先鋸整齊，才接得上新板子。麻絲塞好了，外面才塗松脂。最後泡進水裡，木頭喝飽了水，縫就會變緊。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你好會補船喔！你以前是船匠嗎？",
+      "en": "You are so good! Do you make ships?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "clerk",
+      "text": "不是，我是看來的。塔裡的師傅天天都在……啊，對不起，要漲潮了，我得去數木頭了。",
+      "en": "No. I watch the men at the tower. They work every day… Oh, I must go.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "choice",
+      "prompt": "他穿上外套，把釦子一顆一顆扣好。你想問他……",
+      "options": [
+        {
+          "text": "「你們買這麼多木頭，要做什麼？」",
+          "next": "c05a"
+        },
+        {
+          "text": "「潮塔的燈，什麼時候會亮？」",
+          "next": "c05b"
+        }
+      ]
+    },
+    "c05a": {
+      "type": "line",
+      "speaker": "clerk",
+      "text": "我們塔上的船長交代的，越快越好。……做什麼用的，我不知道，我也沒有問過。",
+      "en": "The captain asked for it. As soon as we can. I do not know why. I never asked.",
+      "next": "c06"
+    },
+    "c05b": {
+      "type": "line",
+      "speaker": "clerk",
+      "expr": "sad",
+      "text": "每個港口的人都問我這件事。我回去問過塔上的船長，她沒有回答，只說，木頭越快越好。我就沒有再問了。",
+      "en": "They all ask me. I asked, too. The captain did not say. Bring the wood, as soon as you can.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "他翻開本子，把「二百」畫掉，在旁邊寫了好幾行小字，撕下一半交給歐文。然後他向每一個人鞠躬，也沒有忘記幼龍，走上他那條裝滿木頭的船。",
+      "en": "He writes in his book. He gives Owen some paper. He bows to everyone again. Then he goes.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "採買留下來的收據",
+      "text": "收據　三燈港　一月十二日\n\n長木頭，原來二百根。\n留二根給三燈港，補藍帆船。\n帶走一百九十八根。\n\n少了二根，是我自己決定的。船底破了一個洞，船上有三十個人。船長要是問起來，我會跟她說，要是她在這裡，她也會這樣做。\n\n付給賣木頭的人：二百根的錢，一根也沒有少算。買得急，讓大家不方便，所以照樣付兩倍。\n\n給歐文師傅：\n前兩天漏水，不要拆。第三天還漏，再寫信給我。\n\n給塞麻絲的小妹妹：\n下次敲輕一點，也一樣會緊。手才不會痛。\n\n（沒有寫名字，只畫了一座小小的塔。）",
+      "glossary": [
+        {
+          "word": "收據",
+          "meaning": "寫著買了什麼、付了多少錢的紙"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-two-long-planks-p02-1",
+          "level": "retrieve",
+          "prompt": "採買這一次帶走幾根長木頭？",
+          "choices": [
+            "整整二百根",
+            "一百九十八根",
+            "一百零二根",
+            "二百零二根"
+          ],
+          "answer": 1,
+          "explanation": "原來有二百根，留下二根，二百減二，是一百九十八根。"
+        },
+        {
+          "id": "m3-two-long-planks-p02-2",
+          "level": "infer",
+          "prompt": "歐文那兩根木頭的錢，最後是誰付的？",
+          "choices": [
+            "採買付的",
+            "歐文付的",
+            "海莉船長付的",
+            "沒有人付錢"
+          ],
+          "answer": 0,
+          "explanation": "收據上寫，付給賣木頭的人「二百根的錢，一根也沒有少算」。所以留給歐文的兩根，也是採買付的。"
+        },
+        {
+          "id": "m3-two-long-planks-p02-3",
+          "level": "interpret",
+          "prompt": "「要是她在這裡，她也會這樣做。」採買覺得他的船長是怎樣的人？",
+          "choices": [
+            "看到木頭變少了，會很生氣",
+            "只在乎木頭，別的都不管",
+            "看到有人有困難，會幫忙",
+            "不喜歡採買自己做決定"
+          ],
+          "answer": 2,
+          "explanation": "他相信船長看見破船和三十個人，也會先把木頭留下來。他很敬重她，才會這樣說。"
+        },
+        {
+          "id": "m3-two-long-planks-p02-4",
+          "level": "evaluate",
+          "prompt": "有人說：「他買走最後一批木頭，是個壞人。」哪一句話最能說明這樣想不夠公平？",
+          "choices": [
+            "他的外套是深藍色的，很整齊",
+            "他每個月都來一次，從不遲到",
+            "他沒有寫名字，只畫了一座塔",
+            "他留下最好的兩根，還教補船"
+          ],
+          "answer": 3,
+          "explanation": "他買走木頭，歐文是真的很為難。可是他一知道船破了，馬上挑最好的留下來，又教大家怎麼補。兩件事都要一起看。"
+        }
+      ],
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "大家都站在碼頭上跟他揮手。你看著那條貨船越開越遠，一直往南邊的塔開去，心裡想：一定是拿去修潮塔的燈！這個人真好。再等一等，燈就會亮了。",
+      "en": "The boat goes south. You think, they will fix the big lamp! He is a good man. Soon there will be light.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是，修一盞燈，要用兩千四百根木頭嗎？那盞燈有多大啊？",
+      "en": "Two thousand four hundred? How big is that lamp?",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "沒有人聽見牠說的話，因為歐文正在大喊。他要安諾去煮松脂，要漢克去借繩子，要蒂莉把尺找回來。半年沒有這麼忙了，他的鬍子上全是木屑，眼睛亮亮的。",
+      "en": "Nobody hears the dragon. Owen is very busy now. He is happy.",
+      "next": "d03a"
+    },
+    "d03a": {
+      "type": "narration",
+      "text": "你也幫忙。安諾鋸木頭，你扶著尺；歐文削斜面，你把木屑掃成一堆。幼龍的工作最重要，牠要對著松脂鍋吹氣，不能太冷，也不能噴出火。牠吹了一個下午，臉都吹酸了。",
+      "en": "You help, too. You hold the wood. The dragon keeps the pot warm. No fire, please!",
+      "next": "d03b"
+    },
+    "d03b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我以後可以當船匠的爐子！一天吃五餐就好。",
+      "en": "I can be a stove for ships! Five meals a day, please.",
+      "next": "d03c"
+    },
+    "d03c": {
+      "type": "narration",
+      "text": "海莉也來了。她站在旁邊看歐文敲釘子，看了一整個早上，最後指著其中一根，伸出一根手指頭，往左邊撥了一下。歐文瞪著那根釘子。它真的歪了一點點。",
+      "en": "Hailey looks at the work. She points to one nail. Owen looks. It is not straight!",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "第一天，新的船底漏了一點水。第二天，還是漏一點，歐文趴在旁邊看，忍著不去拆。第三天早上，蒂莉跑進旅店，鞋子也沒有擦：「一滴都沒有了！」",
+      "en": "Day one, some water. Day two, a little water. Day three, no water! Tilly runs to tell everyone.",
+      "listen": "water",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "一月二十日，北風吹得又直又穩，藍帆船可以走了。水手把帆一張一張掛上去。海莉站在第一根燈柱旁邊等，蒂莉把底座的青苔刮掉，指著上面的字給她看。",
+      "en": "It is January twenty. The wind is good. The ship can go. Tilly shows Hailey some words on the lamp.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "excited",
+      "text": "LONG L！我會念！是 LONG LAMP，很長的燈，對不對？",
+      "en": "LONG L! I can read it. Long lamp!",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "海莉彎下腰，用手指慢慢地描那個 L，一直描到石頭缺掉的地方。她的手指沒有停，在空空的石頭上，又往前寫了好幾個字母，寫得好快，你來不及看清楚。",
+      "en": "Hailey touches the L. The stone ends there. But her finger goes on. She writes more, very fast.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "“That is only half.” 這裡只有一半。",
+      "en": "That is only half.",
+      "listen": "half",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "你想起學徒庭的門檻。那裡也刻著 LONG，老師說是我們的國名，後面磨掉了。你正要問另外一半是什麼，圖莉在船上敲起鐘來，噹噹噹，催大家上船。",
+      "en": "Your school has LONG, too. What is the other half? But the bell rings. The ship must go!",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Go, Mother. I will be here in winter.” 媽媽，妳去吧。冬天我會在這裡，不用猜我多高，妳來量就好了。",
+      "en": "Go, Mother. I will be here in winter.",
+      "listen": "winter",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "gentle",
+      "text": "“Eat well. Come home.” 好好吃飯。要回來。",
+      "en": "Eat well. Come home.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "舉燈跟大船說再見",
+      "text": "沒有霧，漢克還是叫安諾敲了一聲鐘。\n\n「這叫送船。」他說，「規矩裡沒有這一條，我等一下補上去。」\n\n瑪莎天還沒亮就起來煎餅，煎了一大籃。三十個水手在棧橋上排隊，一人一塊。有人領完了，又偷偷走到隊伍後面，被圖莉拉住領子。幼龍站在最後面，挺著胸口說：「我是第三十一個。」\n\n「船上有三十一個碗，所以要有三十一塊餅。」瑪莎也給了牠一塊。\n\n歐文不肯上來跟人說再見。他站在水裡，水淹到膝蓋，耳朵貼著船底聽。蒂莉跑過去，也把耳朵貼上去。\n\n「有聲音嗎？」她問。\n\n「沒有。」歐文說，「沒有聲音，才是好聲音。」\n\n蒂莉拍拍自己塞麻絲的那一段，小聲跟它說：「你要撐住喔。」\n\n海莉最後一個上船。她走到木階中間，又走下來，把旅店那五張桌子的抹布還給瑪莎，洗得乾乾淨淨，摺得四四方方。原來她一直放在口袋裡。瑪莎接過抹布，又塞給她一罐鹽，說：「我家的湯，妳還是覺得太淡吧？」海莉把鹽抱在懷裡，點了一下頭。\n\n大船慢慢離開棧橋。這一次，漢克站在小船上，在石樁旁邊插了一根好高的竹竿，頂上綁著蒂莉的紅圍巾，從哪裡看都看得見。大船繞過去，一點也沒有碰到。岸上的人這才敢喘氣，歐文喘得最大聲。\n\n船過了礁石，風就大了，喊什麼都聽不見。大家想了一個辦法，用燈說再見。瑪莎提著燈，站在第一根燈柱底下。漢克跑回來，喘著氣，站在第三根底下。芬恩站在中間那一根，就在最亮的地方。\n\n「舉！」蒂莉喊。\n\n三盞燈一起舉高。\n\n藍色的帆一張一張鼓起來，大船越走越小。先看不清水手，再看不見船底那塊新木板。最後，只剩下一點點藍。\n\n「另一半是什麼？」你對著大船用力喊，「L 的後面是什麼？」\n\n船尾有一個小小的人影，好像也對你喊了一句話。可是北風把她的聲音，全部吹到海的那一邊去了。\n\n瑪莎的手痠了，換一隻手。漢克也換了一隻手。芬恩沒有換，一直高高地舉著。\n\n「手不痠嗎？」你問他。\n\n「痠啊。」芬恩說，「可是以前我只敢躲在柱子後面看。今天她回頭，第一眼就會看到我。」\n\n你走過去，跟他一起握住提把。燈真的好重，兩個人舉剛剛好。\n\n後來，在很遠很遠的地方，也有一盞燈舉了起來。\n\n短，短，長。\n\n「她說什麼？」安諾問。\n\n「進來。」芬恩說。他笑了一下，用袖子擦擦臉，「她是說，下一次，換我去她家坐。」",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "大家都回去了，歐文還站在碼頭上，看著南邊。他平常高興的時候，會把口袋裡那根亮釘子拿出來轉，今天他握著釘子，一下也沒有轉。過了好久，他才開口。",
+      "en": "Owen stands by the sea. He looks to the south. You stand next to him.",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "你說那些木頭是要修燈的，我本來也這樣想。可是我昨天晚上一直睡不著。",
+      "en": "You said, the wood is for the lamp. I thought so, too. But I could not sleep.",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "這麼長、這麼直的木頭，修燈根本用不到。我這輩子，只有造大船的時候用過。",
+      "en": "You do not need long wood for a lamp. I only used it for one thing. A very big ship.",
+      "listen": "big",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "你們一起看著南邊。塔的影子細細的，站在海上，燈還是沒有亮。你把今天的事寫進手札，寫到「修燈」兩個字，你停了一下，把它們畫掉，在旁邊寫：「還不知道。」",
+      "en": "You write in your notebook. For the lamp? No. You write, we do not know.",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "branch",
+      "if": {
+        "flag": "owen-asked"
+      },
+      "then": "end1",
+      "else": "end2"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "owen-asked",
+      "title": "歐文自己開口，要到兩根長木頭",
+      "entry": "歐文存了半年的錢，要買木頭替海莉補船，潮塔的採買卻先買走了最後一批。歐文走過去，小聲問能不能留兩根。採買挑了最直的給他，一個錢也不收，還教他怎麼接板子。歐文說「喔」。船補好了，海莉說，燈柱上的字只有一半。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "showed-the-hole",
+      "title": "我帶採買去看船底的洞",
+      "entry": "潮塔的採買付兩倍的錢，買走了三燈港最後一批長木頭。我請他去看藍帆船破掉的底，他問的第一句話是，船上有幾個人。他留下最直的兩根，還教歐文補船。我以為木頭是修燈用的，可是歐文說，這麼長的木頭，他只在造大船的時候用過。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    }
+  }
+}
