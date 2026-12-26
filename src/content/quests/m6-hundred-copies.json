@@ -1,0 +1,796 @@
+{
+  "questId": "m6-hundred-copies",
+  "title": "錯字也抄了一百份",
+  "curriculum": [
+    "國 Ab-III-9",
+    "數 N-6-8"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "賽勒斯",
+  "note": "書塔替伊蓮抄了一百份告示，要送到全國去。第四行有一個字怪怪的，一百份都一樣。",
+  "needs": [
+    "done:ch-g6-window-room"
+  ],
+  "cast": {
+    "cyrus": "賽勒斯",
+    "apprentice": "諾拉",
+    "amy": "艾咪",
+    "girl": "提水的小學徒"
+  },
+  "beats": [
+    {
+      "object": "copy-board",
+      "at": "a01",
+      "until": "b01",
+      "objective": "書塔替伊蓮抄了一百份告示。先去布告架，拿一份來念"
+    },
+    {
+      "object": "amy",
+      "at": "b01",
+      "until": "c01",
+      "objective": "第四行的字不對。去抄寫廳，問抄得最好的艾咪"
+    },
+    {
+      "object": "shelf-top",
+      "at": "c01",
+      "until": "d01",
+      "objective": "有一隻很大的鳥搶走了告示，停在抄寫廳的書架頂上"
+    },
+    {
+      "object": "cyrus",
+      "at": "d01",
+      "objective": "把錯字拿給賽勒斯看"
+    }
+  ],
+  "changes": [
+    {
+      "object": "copy-board",
+      "talk": [
+        "繩子上換了一百份新的告示，第四行寫著「先扶老人」。有四十份的筆畫比較抖，是同一個人半夜寫的。"
+      ]
+    },
+    {
+      "object": "amy",
+      "talk": [
+        "老師叫我以後多看原稿一遍。我看了，看了三遍，跟原來的一模一樣。……這樣對不對？"
+      ]
+    },
+    {
+      "object": "shelf-top",
+      "talk": [
+        "書架頂上坐著羽筆鷹女。她面前有一張白紙，寫了一行：「今天早上，有一個孩子抬頭看我。」"
+      ]
+    },
+    {
+      "object": "apprentice-kid",
+      "talk": [
+        "昨天小龍載我飛了一下下！我看到井是圓的，廚房的煙囪是方的，還看到老師在窗邊數紙。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "第二天早上，塔前面的布告架上晾滿了紙。三條繩子，一百個木夾子，夾著一百份剛抄好的告示，風一吹就沙沙響，像一大片白色的葉子。",
+      "en": "The next morning, one hundred notices hang on three ropes. They sound like leaves in the wind.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "這是伊蓮託書塔抄的。她在星塔把日子說出來以後，寫信問賽勒斯，能不能把各家要準備的事抄成告示，送到全國去。賽勒斯收到信的那天晚上，就把原稿寫好了。",
+      "en": "Lord Elaine asked for them. Each notice tells families how to get ready. Cyrus wrote the first one himself.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "smile",
+      "text": "早。睡得還好嗎？我想請你做一件事。這一百份，下午就要裝車。你替我念一份，念出聲音來。我老了，自己寫的字，自己念，會念成心裡想的那一句。",
+      "en": "Good morning. Please read one of these aloud for me. When I read my own writing, I see what I wanted to write.",
+      "listen": "aloud",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你選了中間的一份，夾子上寫著四十七。小龍站起來，兩隻前腳搭在木架上，牠說牠要當第一個聽眾。",
+      "en": "You take number forty-seven. The dragon puts its front feet on the frame to listen.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "passage",
+      "title": "告示第四十七份",
+      "text": "　　　　各家要先準備的五件事\n\n　　一、每一家先備三天的水。水缸要加蓋，蓋子上壓一塊石頭。\n　　二、把全家人的名字寫在門上，也寫在每個人的身上。小孩寫在手臂內側，不會洗掉的地方。\n　　三、九天要吃的糧，衡塔已經備好，會送到各鎮。請不要搶，也不要囤。\n　　四、要離開家的時候，先扶老入，再牽小孩，然後才拿東西。\n　　五、認好自己要去的地方，趁天氣好的時候，全家先走一次。\n\n　　　　　　　　　四百三十年三月　星塔伊蓮說　書塔抄",
+      "glossary": [
+        {
+          "word": "囤",
+          "meaning": "一次買很多，堆在家裡"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-hundred-copies-a05-1",
+          "level": "retrieve",
+          "prompt": "這份告示裡，哪一個地方寫錯了字？",
+          "choices": [
+            "第一件：「三天的水」寫成「三天的冰」",
+            "第四件：「先扶老人」寫成「先扶老入」",
+            "第三件：「不要搶」寫成「不要槍」",
+            "第五件：「認好」寫成「忍好」"
+          ],
+          "answer": 1,
+          "explanation": "第四件「先扶老入，再牽小孩」。後面說的是牽小孩，前面應該是扶老人。「人」和「入」只差在哪一筆比較長。其他三件都沒有寫錯。"
+        },
+        {
+          "id": "m6-hundred-copies-a05-2",
+          "level": "infer",
+          "prompt": "為什麼要「趁天氣好的時候，全家先走一次」？",
+          "choices": [
+            "真的要走的時候可能很亂，走過才不會迷路",
+            "天氣好的時候去，可以先占到比較好的位子",
+            "走過一次，到時候就可以不必再離開家了",
+            "伊蓮想知道全國的人走路，一天能走多遠"
+          ],
+          "answer": 0,
+          "explanation": "第五件是「認好自己要去的地方」。先走過，路就認得了。那天如果風大、人多，走過的人比較不會慌。"
+        },
+        {
+          "id": "m6-hundred-copies-a05-3",
+          "level": "interpret",
+          "prompt": "第四件事把「拿東西」排在最後，寫的人在意的是什麼？",
+          "choices": [
+            "東西放在家裡很安全，不拿也沒有關係",
+            "東西太重，要等別人空下手來才搬得動",
+            "東西可以請衡塔的車子送，所以不用急",
+            "人比東西重要，人先走，東西才輪得到"
+          ],
+          "answer": 3,
+          "explanation": "順序是老人、小孩，然後才拿東西。先顧走不快的人，最後才想到東西。告示沒有說東西很安全，也沒有說衡塔會幫忙搬。"
+        }
+      ],
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你從第一件開始念。念到水缸要壓石頭，諾拉點點頭，念到不要搶也不要囤，希爾薇笑了一下，說葛蘭看到這一句，大概會自己拿去貼在衡塔門口。",
+      "en": "You read the first three points. Nora nods, and Sylvie says that Lord Glenn would love the part about the grain.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "名字寫在手臂上，我的手臂都是鱗片。那我要寫在哪裡？肚子可以嗎？肚子癢的時候會把字抓掉。",
+      "en": "Write your name on your arm, it says. My arm is full of scales! Can I write it on my tummy?",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "寫在紅布條上，綁在脖子。我幫你綁兩個結，你抓不到。",
+      "en": "We can write it on a red cloth and tie it around your neck, where you can't scratch it.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你念到第四件，停下來，把那一行又念了一次。「先扶老入。」你沒有看錯，那一撇短短的，縮在一捺的底下。",
+      "en": "You stop at the fourth line and read it again. One word is wrong.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "老入是誰？他很老嗎？為什麼要扶他，還要大家一起扶？",
+      "en": "Who is Old Enter? Is he very old? Why must everybody help him?",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "是「老人」。一定是抄的人累了。沒關係，這一份抽出來重寫就好，還有九十九份。",
+      "en": "It should say \"old people.\" The writer was just tired. We can take this one out. There are ninety-nine more.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "你也這樣想。你把第四十七份夾回去，順手看看旁邊的第四十八份。先扶老入。你看第四十九份。先扶老入。你往左邊跑，第一份，第二份，第三份。",
+      "en": "You look at the next notice, and the next. They all have the same mistake.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "小龍看不懂那麼多字，可是牠現在認得「老入」了。牠從另外一頭開始看，看一張，喊一聲：「這裡也有老入！」喊到後來，牠的聲音越來越小。",
+      "en": "The dragon starts from the other end. \"Here is another Old Enter!\" it calls, again and again.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "你們在中間碰面，抬起頭互相看。一百份，一份也沒有對。四十個人抄的，沒有一個人停下來說，這個字怪怪的。",
+      "en": "You meet in the middle. One hundred notices, and all of them are wrong. Nobody said a word about it.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "sad",
+      "text": "我以前也在這裡抄過告示。我會數有幾個字，數對了，就很高興。……我可能也抄過這樣的一百份，沒有人告訴我。",
+      "en": "I copied notices here too. I only counted the words. Maybe I made a hundred like this, and never knew.",
+      "listen": "counted",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "諾拉說，抄得最好的那個人，字的樣子最像原稿。要知道是哪裡錯的，先問她。那個人叫艾咪，坐在第一排。",
+      "en": "Nora says that the best copier sits in the first row. Her name is Amy. You should ask her first.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "艾咪十三歲，跟諾拉一樣大，兩條細辮子，十根手指有八根是黑的。你走過去的時候，她正在抄一張地契。她的筆比別人的都快，落在紙上，卻一點聲音也沒有。",
+      "en": "Amy is thirteen, with two thin braids and eight black fingers. Her pen is faster than anyone's.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "amy",
+      "expr": "neutral",
+      "text": "等一下。這一行還有六個字。……好了，你說。",
+      "en": "Wait. This line has six more words. There. Now you can talk.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你把第四十七份放在她面前，指著第四行，問她這個字是不是寫錯了。她看看告示，拉開抽屜，拿出賽勒斯給大家照著抄的原稿，兩張並排。",
+      "en": "You show her the fourth line. She takes out the first notice, the one that everyone copied.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "amy",
+      "text": "沒有錯。它就是這樣寫。你看，這一撇短，這一捺長，我抄的也是一撇短，一捺長。連尾巴翹起來的地方都一樣。",
+      "en": "It isn't wrong. The first one looks just like this. I copied every line of it.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你低頭看那張原稿。字比誰的都漂亮。第四件事，「先扶老入，再牽小孩」。最前面的那一張，就已經是「入」了。你認得那個筆跡，胸口涼了一下。",
+      "en": "You look at the first notice. The mistake is already there, in Cyrus's own beautiful hand.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "passage",
+      "title": "一百份告示是誰抄的",
+      "text": "（抄寫廳的工作單，釘在原稿後面。）\n\n　　二月二十八日，告示一百份。照原稿抄。\n\n　　艾咪　　十二份\n　　琪拉　　八份\n　　泰歐　　六份\n　　佩里　　四份\n　　莉亞　　一份\n　　其他三十五人，共六十九份\n\n　　抄完以後，對過原稿：\n　　艾咪，對過，一樣。\n　　琪拉，對過，一樣。\n　　泰歐，對過，一樣。\n　　（以下三十七個人，都是「對過，一樣」。）\n\n　　全部交來，我再對一次。一百份，跟原稿一個字也不差。\n　　　　　　　　　　　　　　　　　　　賽勒斯",
+      "questions": [
+        {
+          "id": "m6-hundred-copies-b06-1",
+          "level": "retrieve",
+          "prompt": "艾咪抄的份數，是佩里的幾倍？",
+          "choices": [
+            "兩倍",
+            "四倍",
+            "三倍",
+            "八倍"
+          ],
+          "answer": 2,
+          "explanation": "艾咪十二份，佩里四份，十二除以四等於三，所以是三倍。"
+        },
+        {
+          "id": "m6-hundred-copies-b06-2",
+          "level": "infer",
+          "prompt": "泰歐抄的份數，是琪拉的幾分之幾？",
+          "choices": [
+            "三分之四",
+            "二分之一",
+            "四分之三",
+            "四分之一"
+          ],
+          "answer": 2,
+          "explanation": "泰歐六份，琪拉八份。拿琪拉的八份當作一整份來比，六除以八，等於四分之三。三分之四是反過來，拿泰歐來比的。"
+        },
+        {
+          "id": "m6-hundred-copies-b06-3",
+          "level": "interpret",
+          "prompt": "每個人都「對過，一樣」，賽勒斯又對了一次，為什麼還是沒有發現錯字？",
+          "choices": [
+            "大家對的時候太累了，所以每個人都看漏了一行",
+            "大家比的都是跟原稿像不像，原稿自己就錯了",
+            "大家發現了，可是怕被罵，所以沒有寫在單子上",
+            "大家只對了前三件事，第四件還沒有來得及對"
+          ],
+          "answer": 1,
+          "explanation": "他們對得很仔細，結果也沒有寫錯，抄本跟原稿真的一模一樣。可是拿錯的來對錯的，對一百次還是一樣。單子上沒有寫誰累了，也沒有寫誰怕被罵。"
+        },
+        {
+          "id": "m6-hundred-copies-b06-4",
+          "level": "evaluate",
+          "prompt": "想在裝車以前發現這種錯，工作單上最該多加哪一欄？",
+          "choices": [
+            "念過一遍，這一句在說什麼",
+            "抄了多久，中間休息幾次",
+            "用哪一枝筆，沾了幾次墨",
+            "坐哪一排，旁邊的人是誰"
+          ],
+          "answer": 0,
+          "explanation": "跟原稿比，只看得出像不像。要發現原稿寫錯，得有人知道這句話在講什麼。用什麼筆、坐哪裡，都幫不上忙。"
+        }
+      ],
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你把手指放在那一行底下，問艾咪，那這一句，在說什麼？",
+      "en": "You put your finger under the line. You ask Amy what the line is about.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "艾咪看著你的手指。她先看看左邊，又看看右邊，像是在找你問的那個東西掉在哪裡。旁邊幾枝筆也跟著慢下來。",
+      "en": "Amy looks at your finger, as if you had asked for something she had dropped.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "amy",
+      "expr": "surprised",
+      "text": "在說……四個字。先、扶、老、入。四個字，都沒有漏。",
+      "en": "It says... four words. I didn't miss any of them.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "你差一點笑出來，看見她的臉，趕快停住。她答得很認真，額頭上都皺起來了。你看得出來她很聰明。她剛才看一眼你的袖口，就知道你是左邊口袋漏墨。她只是從來沒有被問過這一題。",
+      "en": "You almost laugh, but you see her face. She is clever. No one has ever asked her this before.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "choice",
+      "prompt": "艾咪在等你告訴她，四個字對不對。你要怎麼說？",
+      "options": [
+        {
+          "text": "「把它想成一張圖。扶著誰？那個人長什麼樣子？」",
+          "next": "b12",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "amy-picture"
+            }
+          ]
+        },
+        {
+          "text": "「是『人』寫成『入』了，兩個字很像。」",
+          "next": "b16",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "amy-told"
+            }
+          ]
+        }
+      ]
+    },
+    "b12": {
+      "type": "narration",
+      "text": "艾咪閉上眼睛。她的手本來在桌上，過了一會兒，兩隻手抬起來，彎彎的，好像真的扶住了一隻手臂。",
+      "en": "Amy closes her eyes. Her hands rise, as if she were holding someone's arm.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "amy",
+      "text": "一個……走路很慢的人？頭髮是白的。她的手很冰，手指很粗。她說不要扶，我自己會走。",
+      "en": "Someone who walks slowly? Her hair is white. She says, \"I can walk by myself.\"",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "amy",
+      "expr": "surprised",
+      "text": "那是我阿嬤！……我在桌子前面坐了三年，都沒有想到她。這個字應該是「人」。扶老人。",
+      "en": "That's my grandma! I haven't thought of her for so long. The word should be \"people.\" Help old people.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "她把眼睛張開，低頭看自己抄的十二份，一份一份翻過去，越翻越快。",
+      "en": "She opens her eyes and looks at her twelve notices, faster and faster.",
+      "next": "b19"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "amy",
+      "text": "「人」？……喔。這一撇要長一點，壓在上面。那我重抄，十二份，中午以前可以好。",
+      "en": "\"People\"? I see. This line should be longer. I can write my twelve again before noon.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "她馬上拿出新的紙，蘸好墨，手舉起來了，又停在那裡。她問你，那還有別的嗎？她抄過的東西裡面，還有這樣的嗎？",
+      "en": "She picks up her pen, then stops. Are there other mistakes like this, she asks.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "你回答不出來。她抽屜裡有三年份的工作單，每一張都是「對過，一樣」。",
+      "en": "You cannot answer. She has three years of papers, and they all say \"the same.\"",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "line",
+      "speaker": "amy",
+      "text": "原稿是老師寫的。老師不會寫錯。所以……所以我看到的時候，覺得是我不認識這個字。",
+      "en": "Teacher wrote it, and he doesn't make mistakes. So I thought it was a word I didn't know.",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "narration",
+      "text": "所以她看到過。你和諾拉互看一眼。她看到過，覺得怪，又把那個怪怪的感覺收起來，收得乾乾淨淨，抄了十二遍。",
+      "en": "So she did notice. She thought it was strange, and then she put that thought away and copied it twelve times.",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "narration",
+      "text": "你正想再問，屋頂上「啪」的一聲，玻璃碎了一塊。外面傳來提水的小學徒的尖叫。",
+      "en": "You want to ask more, but glass breaks above you. Someone screams outside.",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "surprised",
+      "text": "告示！有一隻好大的鳥，把繩子上的告示全部捲走了！它飛進來了！",
+      "en": "The notices! A huge bird took them all from the ropes! It's coming in!",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "牠從破掉的氣窗擠進來，翅膀張開有兩張桌子那麼寬。等牠停在書架頂上，你才看清楚，那是一個女人的臉，翅膀上每一根羽毛都是一枝羽毛筆，筆尖滴著墨。",
+      "en": "A great bird with a woman's face lands on the shelf. Every feather is a pen, and every pen drips ink.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "她用兩隻腳按住那疊告示，翅膀一搧，一百枝筆一起動起來。一百份變成兩百份，兩百份變成三百份，紙像下雪一樣往下掉。你抓住一張，先扶老入。再抓一張，先扶老入。",
+      "en": "She beats her wings, and a hundred pens write at once. Paper falls like snow. Every sheet has the same mistake.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "她在幫忙嗎？她抄得好快喔。可是這樣錯的不是越來越多？",
+      "en": "Is she helping? She is so fast. But now there are more and more wrong ones!",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "她在找事做，找得都亂了。你們離桌子遠一點，墨會燙手！",
+      "en": "She is lost, and she only knows how to copy. Stay away from the desks! The ink is hot!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "「妳是誰？」希爾薇用劍鞘擋住一根飛下來的羽毛，大聲問她。書架頂上的臉歪了一下，用一模一樣的聲音說：「妳是誰？」",
+      "en": "\"Who are you?\" Sylvie calls. \"Who are you?\" says the bird, in exactly the same voice.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "整個抄寫廳的學徒都蹲到桌子底下去了，只有艾咪還站著。她仰著頭，看著那些筆，嘴巴微微張開。她看得懂，那隻鳥抄得跟她一樣好。",
+      "en": "All the apprentices hide, but Amy stands and looks up. The bird copies as well as she does.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "battle",
+      "foe": "quill-harpy",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你喊出「我寫我見，不只照抄」。三百份告示停在空中，然後一張一張輕輕落下來，鋪滿了地板。書架頂上的她把翅膀收好，低頭看自己的腳，好像第一次看見。",
+      "en": "You call out her true name. The papers stop in the air and come down softly, one by one.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "她想起來了。她從前就站在一扇窗戶旁邊，看見什麼，就寫什麼。看見第一隻燕子，寫燕子。看見賣菜的阿姨跌倒，連她罵的那句話也寫。後來有人拿書給她抄，誇她抄得真像，她就沒有再轉頭看窗外了。",
+      "en": "She remembers. Long ago, she stood by a window and wrote what she saw. Then someone praised her copies, and she stopped looking out.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "她想要一張乾淨的紙。你還沒有動，艾咪已經從自己桌上抽了一張，搬梯子爬上去，雙手遞給她，連筆也給了。那是艾咪最好的一枝筆。",
+      "en": "She wants a clean sheet. Amy climbs up the ladder and gives her one, and her best pen too.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "amy",
+      "text": "妳要抄什麼？我可以幫妳把原稿拿來。",
+      "en": "What will you copy? I can bring you something.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "羽筆鷹女搖搖頭，指指自己的眼睛，再指指氣窗外面的天空，然後低頭寫起來。艾咪站在梯子上看她寫，看得忘了下來。你問她上面寫什麼，她這一次想了好久才回答。",
+      "en": "The bird points at her eyes, then at the sky, and begins to write. Amy forgets to come down.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "amy",
+      "text": "她寫……有一朵雲破了一個洞。可是沒有人叫她寫啊。她怎麼知道可以寫這個？",
+      "en": "She wrote that a cloud has a hole in it. Nobody told her to. How did she know that she could write that?",
+      "listen": "cloud",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "希爾薇把散在地上的告示收成一疊，數了三遍，走過來找你。她的表情不太對。",
+      "en": "Sylvie picks up the notices and counts them three times. Something is wrong.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "真的那一百份，紙上有夾子的印子，很好分。可是我只找到九十五份。少了五份。",
+      "en": "The real ones have marks from the wooden clips. I can find only ninety-five. Five are missing.",
+      "listen": "missing",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "啊，那五份不是鳥拿的！早上有人經過，看見告示寫得漂亮，就先要走了。我都看見了，我一直在那裡提水。",
+      "en": "The bird didn't take those five! People asked for them this morning. I saw them all from the well.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "五份「先扶老入」，已經在路上了。你們圍著提水的小學徒，請她把早上的事說一遍。她說得很快，想到誰就說誰。",
+      "en": "Five wrong notices are already on the road. You ask the little girl to tell you everything.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "紙車阿姨是吃完早餐才走的，她拿一份要給女兒認字。騎驢子的醫生最早，那時候天上還有星星！送牛奶的奶奶過橋的時候，芬恩剛走不久。",
+      "en": "The paper woman left after breakfast. The doctor went first, under the stars. Finn left just before the milk woman.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "喔，還有掃落葉的老先生！他掃完整個院子才回家的，拿一份給他太太看。紙車阿姨出門的時候，他還在掃，掃到她的輪子底下，兩個人吵了一下。",
+      "en": "And the old gardener! He was still working when the paper cart left. They had a little fight about leaves.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "order",
+      "prompt": "要追回五份告示，先出門的走得最遠，要先去追。照出門的先後排一排。",
+      "items": [
+        "騎驢子的醫生，天上還有星星的時候",
+        "芬恩，在送牛奶的奶奶過橋以前",
+        "送牛奶的奶奶，過橋去下一個村子",
+        "紙車阿姨，吃完早餐才出發",
+        "掃落葉的老先生，掃完整個院子才回家"
+      ],
+      "hint": "從最早出門的人開始排",
+      "explanation": "醫生走的時候還有星星，最早。牛奶奶奶過橋的時候，芬恩剛走，所以芬恩在她前面。紙車阿姨出門時老先生還在掃，所以老先生最晚。先出門的已經走遠了，得請小龍先飛去追他。",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "tale",
+      "title": "小龍一天追了五份告示",
+      "text": "小龍很少有機會證明自己飛得快。這一次，希爾薇替牠把鞍帶綁緊，牠站在塔門口，脖子伸得好長，等大家都看過來了才起飛。\n\n牠背著你，沿著往南的大路追，追到太陽升到頭頂，才看見前面有一頭驢子，走得比蝸牛快一點點。小龍落地的時候想要帥氣一點，結果踩進水溝裡，濺了驢子一臉的泥。驢子停下來，用力甩甩頭，全部甩回牠身上。\n\n驢子上的醫生聽你說完，從袋子裡抽出告示，攤開來。第四行的那個「入」，已經有人用細細的筆，在頭上加了一點，變成了「人」。\n\n「我改的，」醫生說，「我一看就知道是老人。一到冬天，老人摔一跤，我就要跑一趟，去年跑了十九趟。這句我看得最仔細，看第二遍才發現不對。」他推了推眼鏡，「你們塔裡那麼多人，沒有人看嗎？」\n\n你的臉熱起來。你說，有看，看了很多遍。醫生「嗯」了一聲，沒有再問。他把告示還給你，又叫你等一下，拿回去，把水缸那一條也抄在自己的手心裡。\n\n第二份在芬恩那裡。他正站在路口，用那張告示教兩個牧羊的小孩認字，三個人對著第四行爭論，老入到底是不是一個地名。小的那個說，一定是一個很遠的地方，因為要先扶。芬恩覺得很有道理，已經準備要在地圖上找了。你說是「老人」，三個人都很失望。小的那個把告示還給你，小聲問，那老入這個地方，以後可不可以算是他們發現的。\n\n第三份差一點就沒有了。送牛奶的奶奶不認得字，她要走告示，是因為紙厚，拿來墊起司剛剛好。你把起司拿起來的時候，紙上留了一個圓圓的油印子，正好圈在第四行。她問你上面寫了什麼要緊的事，你一件一件念給她聽，念到「先扶老人」，她笑了，說：「那要先扶我。」她叫你再念一次水缸那一條，回去好告訴隔壁。你念了三次，她跟著說了三次，一個字也沒有漏，比艾咪背得還快。她說她不認識字，所以什麼都要用耳朵記，記了一輩子，已經很會記了。\n\n第四份，紙車阿姨說什麼也不肯還。她說女兒已經學會三個字了。後來小龍在她面前坐好，用爪子沾了泥巴，在車板上寫了一個「人」，跟她換。那是小龍這輩子寫得最直的一個人。阿姨看了又看，把那塊車板拆下來抱在懷裡，說她乾脆不走了，跟你們回塔裡等新的告示，反正車上還有一半是空的。\n\n第五份最近，也最難拿。掃落葉的老先生就住在樹林邊，他把告示貼在床頭，要給躺在床上的太太看。他太太眼睛不好，叫他念。老先生念到第四件，停了一下，順著念下去：「先扶老人。」\n\n「你念的是人，」你說，「上面寫的是入。」\n\n老先生把鼻子湊到牆上，看了好久。\n\n「還真的是，」他說，「我念的時候，沒有看見。我只想到要先扶她。」\n\n床上的太太笑起來，說你們不要怪他，他這個人，年輕的時候寫信給她，十個字裡面錯三個，她從來沒有看錯過意思。\n\n你們拿著五份告示回到塔裡，太陽已經偏西了。五個拿到錯字的人，一個改對了，兩個看不懂字，一個以為是地名，一個不知不覺念成對的。你在路上把這件事想來想去，想得很有意思，差一點忘記最難的還在後面。\n\n你要拿著這一疊紙，去告訴賽勒斯，寫錯的人是他。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "賽勒斯坐在抄寫廳最裡面的桌子前面。你把一百份告示放下，又把原稿放在最上面，指著第四行，沒有說話。你在路上想了四種說法，一種也沒有用到。",
+      "en": "You put the hundred notices and the first one on his desk. You point to the fourth line.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "他低頭看。他看得很慢，先看別人抄的，再看自己寫的，然後把那張原稿拿起來，拿到離眼睛很近的地方。四十枝筆都停了。你聽得見井邊的水桶在滴水。",
+      "en": "He looks at the copies, then at his own writing, very close. All forty pens stop.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "是我寫的。……這一捺，我寫的時候在想下一件事。寫了六十年的字，一個「人」。",
+      "en": "I wrote this. I was thinking of the next line. Sixty years of writing, and I missed one simple word.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "大家都不敢動。艾咪把頭低得很低。你等著他問，是誰沒有對，是誰對了又沒有說。學徒庭的老師碰到這種事，一定會這樣問。",
+      "en": "Everyone waits. You think that he will ask who should have seen it.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "gentle",
+      "text": "你們抄得都對，一個字也沒有錯。錯在我這裡。今天早點休息，晚上的粥我請維達多放栗子。明天早上，每個人的桌上都會有新的原稿。",
+      "en": "You all copied it well. The mistake is mine. Rest early tonight, and I will ask Veda for more chestnuts.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "有人偷偷吐了一口氣。莉亞從帳簿上跳下來，跑過去，把自己抄的那一份抽出來看。她只抄了一份，寫了一整個下午。賽勒斯摸摸她的頭，說這一份他要留著，因為是她寫的第一份。",
+      "en": "Little Leah wrote only one, and it took all afternoon. Cyrus says that he will keep hers.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "老師，書庫現在是兩個人看。抄的人簽名，看的人也簽名，看的人要把意思說一遍。我們可以……這裡也可以這樣試試看嗎？",
+      "en": "Teacher, at the library two people sign each page. One copies, and one says what it means. Could we try that here?",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我知道，貝絲寫信告訴過我。妳們做得很好。可是妳們一天出門兩三張，我這裡一天要出門三百張。諾拉，妳算算看，要多幾雙眼睛？",
+      "en": "I know, and you did well. But your library sends out three pages a day. We send out three hundred. How many more eyes do we need?",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "諾拉真的低頭去算，手指在裙子上點來點去。一天三百張，是書庫的一百倍。書庫每天有兩個人看，這裡就要兩百個人。塔裡全部的人加起來，連煮飯的、掃地的，也只有五十一個。",
+      "en": "Three hundred is a hundred times three. The library uses two people, so the tower would need two hundred.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "sad",
+      "text": "……要兩百個人。我們的村子，全部的人都來，也才六十五個。老師，我算出來了，可是我不喜歡這個答案。",
+      "en": "Two hundred people. My whole village has only sixty-five. I can do the sum, Teacher, but I don't like the answer.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "gentle",
+      "text": "我也不喜歡。我算過很多次了。",
+      "en": "I don't like it either. I have done that sum many times.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "你想起驢子上的那位醫生，趕快說，有一份被外面的人改對了，他一看就看出來了。",
+      "en": "You tell him about the doctor, who saw the mistake at once and fixed it.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "賽勒斯把那一份要過去，看著「入」頭上添的那一點，看得很高興。他說這位醫生的手很穩。然後他把五份告示排在桌上，一份一份問你，拿走的人後來怎麼念。你都說了。",
+      "en": "Cyrus is pleased with the doctor's steady hand. Then he asks how the other four people read their notices.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "五個人，一個改對了。要是我靠他們來改，還有四份是錯的。那四份裡面，要是有一份寫的是藥呢？",
+      "en": "Out of five people, one fixed it. The other four did not. What if one of those had been about medicine?",
+      "listen": "medicine",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "你張開嘴，又閉起來。芬恩他們那時候還在找老入是哪一座山。你本來覺得很好笑，現在笑不出來了。",
+      "en": "You remember the boys who were looking for Old Enter on a map. It isn't so funny now.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "所以才要你來念。我看不出自己的錯，孩子們也看不出來。你一眼就看見了。你坐在上面那張桌子，念，我寫，這種事就不會再有第二次。",
+      "en": "That is why I need you to read. I can't see my own mistakes, but you saw this one at once.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "你又覺得他說得對了。你在路上想好的那句「應該叫大家都念念看」，明明就在嘴邊，可是跟他說的比起來，忽然變得很小，很不可靠。",
+      "en": "He sounds right again. Your own idea seems small and weak next to his.",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "tale",
+      "title": "他自己抄了四十份",
+      "text": "那天夜裡你醒來一次，窗子沒有響，是別的聲音。\n\n你披著被子，光著腳走下六十四級樓梯，從小門繞進抄寫廳。四十張桌子都空了，墨水瓶一個一個蓋得好好的。只有最裡面那一張，點著一盞燈。\n\n賽勒斯在寫告示。\n\n他把寫好的放在左手邊，還沒有寫的紙放在右手邊。每寫完一份，就停下來，用一把尺壓著，一行一行往下對。尺走到第四行，他一定停下來，用手指點一下那個字，才繼續往下走。他點得很輕，跟點名一樣。\n\n你數了數左邊那一疊，三十一份。\n\n他旁邊放著一碗粥，栗子沉在底下，一口也沒有動，上面已經結了一層皮。\n\n艾咪那麼快，一天也只寫了十二份。他七十五歲了，兩隻手比年輕的時候慢，要寫完四十份，就要從天黑寫到天亮。剩下的六十份，他寫在一張單子上，分給明天早上的學徒，每個人都比昨天少一點。\n\n你看見他把筆放下來，用左手握住右手的手指，一根一根往後面扳。他的虎口有一塊墨，洗了六十年也沒有洗掉。中間那根手指歪了一節，彎成一枝筆的樣子。四年級的時候，你覺得那是全世界最厲害的一隻手。你現在還是這樣覺得。\n\n「地板很冰，」他沒有回頭，「椅子上有毯子。」\n\n你在他對面坐下來，把腳縮進毯子裡。你問他，為什麼不等天亮，大家一起抄。\n\n「錯的是我，」他說，「他們昨天已經抄過一次了，沒有理由替我再抄一次。」他又蘸了一下墨，「而且，送出去晚一天，就有一個地方，晚一天把水缸蓋起來。」\n\n「您可以叫我。」\n\n「你要把眼睛留著。明天你念的是三百年前的字，那個只有你做得到。」他抬起頭，看看你，笑了一下，「這個，誰都做得到。」\n\n他停下來，把莉亞白天寫的那一份拿給你看。她寫得歪歪的，「石頭」的石，上面那一橫一直往上飛，飛到隔壁那一行去了。他沒有把它放在作廢的那一疊裡，他說要用一塊木板夾起來壓平，等她長大了，拿給她看。\n\n「她問我，水缸上面為什麼要壓石頭，」他說，「我說，照樣寫就好。她寫了一下午，後來跑來告訴我，她知道了，是怕貓掉進去。」他笑得肩膀動了一下，「她六歲。過一陣子，就不會這樣跑來跑去了。」\n\n他說這句話的時候，聽起來是在替她高興。你也就跟著點點頭。\n\n你坐在那裡看他寫。他寫字的時候有一種聲音，沙，沙，很平均，像有人在遠遠的地方掃院子。你想問他，除了告示，從前有沒有過別的東西，也是他寫錯了，也這樣送出門去。諾拉的木盒子就放在樓下的客房裡。你想了幾次，每次都覺得，等他寫完這一份再問。\n\n寫到第三十六份，他把最旁邊的一張抽出來，遞給你。\n\n「幫我念一次，第四行就好。」\n\n「先扶老人。」你念。\n\n「好，」他說，「謝謝你。」\n\n後來你睡著了。醒來的時候你在自己的床上，太陽剛好照到桌腳，桌上擺著兩張舊頁，四個角都壓好了小石頭。樓下，新的一百份告示已經掛上繩子，紙車阿姨正在把馬套上車。\n\n你走到窗邊往下看。賽勒斯站在布告架前面，一份一份看過去，一直看到第一百份。",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "narration",
+      "text": "你跑下樓，趕在紙車出發以前，也看了一遍。這一次，一百份都對。艾咪站在另一頭，手指點著第四行，看見你來了，把手縮回袖子裡。",
+      "en": "You check them too, and all one hundred are right. Amy is at the other end, with a finger on the fourth line.",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "line",
+      "speaker": "amy",
+      "text": "我昨天晚上睡不著，一直想那個走路很慢的人。她做的蘿蔔糕，外面焦焦的，裡面很軟。我三年沒有寫信給她了。",
+      "en": "I couldn't sleep. I kept thinking about my grandma. I haven't written to her for three years.",
+      "next": "d21"
+    },
+    "d21": {
+      "type": "narration",
+      "text": "你說，紙和郵資都不用錢，一個月寫幾封都可以，房間那張紙上寫的。艾咪說她知道，她也背得出來。她只是每次坐下來，都想不到要寫什麼。",
+      "en": "You tell her that letters are free here. She knows that. She just never knows what to write.",
+      "next": "d22"
+    },
+    "d22": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "妳就寫：阿嬤，我昨天抄了十二份告示，每一份都有妳。這樣就很夠了。",
+      "en": "Write this: Grandma, I copied twelve notices yesterday, and you were in every one of them.",
+      "next": "d23"
+    },
+    "d23": {
+      "type": "narration",
+      "text": "艾咪想了想，把這句話抄在手心裡，一個字也沒有漏。抄完她看著手心，又把「十二份」塗掉，改成「我錯了十二次」，自己笑了一下。那是你第一次看見她笑。",
+      "en": "Amy copies it on her hand. Then she changes a few words by herself, and smiles for the first time.",
+      "next": "d24"
+    },
+    "d24": {
+      "type": "narration",
+      "text": "諾拉陪你走回塔裡。她說，老師還沒有問起那個木盒子。昨天晚上他明明有空，寧願再抄四十份，也沒有來問。",
+      "en": "Nora walks back with you. Cyrus still hasn't asked about the wooden box, she says.",
+      "next": "d25"
+    },
+    "d25": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "他說等手上這一頁寫完。可是老師手上，永遠都有一頁啊。",
+      "en": "He said that he would look when he finished his page. But there is always another page on his desk.",
+      "next": "d26"
+    },
+    "d26": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "他四十份，一個人。我昨天晚上要去添柴，看見燈，就沒有進去。……這個人，我沒有辦法討厭他。",
+      "en": "He wrote forty by himself. I saw his light last night. I can't dislike this man, even when I try.",
+      "next": "d27"
+    },
+    "d27": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我們要討厭誰？",
+      "en": "Then who should we dislike?",
+      "next": "d28"
+    },
+    "d28": {
+      "type": "narration",
+      "text": "希爾薇想了想，拿起斧頭，去劈今天的柴了。你一步兩級跑上樓梯。桌上有兩張舊頁在等你，你一路都在想，今天要念得清楚一點，才不會讓他寫錯。",
+      "en": "Sylvie takes her axe and goes to cut wood. You run up the stairs, because two old pages are waiting for you.",
+      "next": "d29"
+    },
+    "d29": {
+      "type": "ending",
+      "endingId": "one-hundred",
+      "title": "一百份告示寫著先扶老入",
+      "entry": "書塔替伊蓮抄了一百份告示，每一份都把「老人」寫成「老入」。艾咪看過，以為是自己不認識的字。原稿是賽勒斯寫的，他沒有罵任何人，自己重抄了四十份，寫到天亮。我們追回五份送出去的，小龍還在車板上寫了一個「人」。他說，所以才要我來念。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}
