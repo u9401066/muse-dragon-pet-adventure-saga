@@ -1,0 +1,726 @@
+{
+  "questId": "m7-wrong-word",
+  "title": "黑板上那個錯字",
+  "curriculum": [
+    "國 Ac-IV-1",
+    "國 Ab-IV-3",
+    "社 公Ad-IV-1"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 7,
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "老師",
+  "note": "四月二日，老師請你回學徒庭上一堂課。你從前每天遲到，今天三十個人比你早到。",
+  "needs": [
+    "done:m7-ask-everything"
+  ],
+  "cast": {
+    "maree": "瑪芮",
+    "elaine": "伊蓮",
+    "glenn": "葛蘭",
+    "cyrus": "賽勒斯",
+    "teacher": "老師",
+    "pip": "皮普",
+    "waiting-man": "喝茶的人"
+  },
+  "beats": [
+    {
+      "object": "black-board7",
+      "at": "a01",
+      "until": "b01",
+      "objective": "老師請你回學徒庭上一堂課。走到黑板前面"
+    },
+    {
+      "object": "round-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "五位塔主都回來了，在圓桌旁邊等你。上去看看"
+    },
+    {
+      "object": "small-stool",
+      "at": "c01",
+      "objective": "桌子底下有人叫你的名字。蹲下來看"
+    }
+  ],
+  "changes": [
+    {
+      "object": "black-board7",
+      "talk": [
+        "黑板最底下那一行還是空的。老師說，那是給問問題的人寫的，今天沒有人來寫。黑板擦放在第一排的桌上。"
+      ]
+    },
+    {
+      "object": "round-table",
+      "talk": [
+        "桌底刻著三行字：「會補頁的人，坐高的那一張。」「來問話的人，坐低的那一張。」「低的那一張，不要空著。」要蹲下來才讀得到。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "你走進學徒庭的時候，差一點走到最後面那張桌子去。那是你從前的位子，靠門，遲到的人從那裡溜進來，老師比較不會看見。桌角刻著五道，最後一道的木頭還是新的。",
+      "en": "You walk into the school, and your feet almost take you to the desk at the very back. That was yours. It's close to the door, so you could come in late and the teacher might not notice.",
+      "listen": "notice",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "那裡今天有人坐了。你的位子在前面。",
+      "en": "Somebody is sitting there today. Your place is at the front.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "三十個人比你早到。最前面是九歲的，盤腿坐在地上，他們每個人的膝蓋併得好好的，紙放得很正。爐子上的水壺在響，除了水壺，什麼聲音也沒有。",
+      "en": "Thirty children are here before you. The nine-year-olds sit on the floor at the front with their paper very straight. The kettle is singing on the fire. Nothing else makes a sound.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "三十個人都坐得很直",
+      "text": "老師是昨天來找你的。他站在棚子旁邊等，等了快一個鐘頭，等到沒有人排隊了才開口。他說，孩子們每天下課都跑去看你，回來就學你坐在凳子上給人家回答問題，搶著當你。他說話的時候，手上一直拿著一張摺起來的紙，說到一半打開來看了看，又摺回去。你問他那是什麼。他說沒有什麼，小考的考卷，上完課再說。他說完，把紙放進口袋，又用手壓了一下。「你來上一堂吧，」他說，「隨便上什麼都好。他們會記得一輩子的。」\n\n所以你昨天晚上準備到很晚。你想了三件好玩的事，寫在一張紙上，放在口袋裡。\n\n「大家早安。」你說。\n\n「補頁人早安！」三十個人一起說，聲音大得窗子都在抖。\n\n你認識他們裡面的一大半。那個綁兩條辮子的，上個月還騎在小龍的脖子上，把牠的耳朵當韁繩拉。坐在她旁邊的男生，去年偷偷把青蛙放進老師的帽子，是你幫他抓回來的，兩個人還一起在走廊罰站。坐在門邊的皮普，跟你一起在大街上滾過水桶，滾到麵包店裡去。今天皮普把頭髮沾溼了，梳得平平的，梳子的痕跡還在上面。你對他扮了一個鬼臉，從前這一招最有用，他會笑到打嗝。他看見了，眨眨眼睛，不知道該怎麼辦，後來他很有禮貌地對你點了一下頭。\n\n老師站在窗子旁邊。他把自己的椅子讓出來給你，你沒有坐，他也沒有坐，那張椅子就空在那裡。\n\n你拿起粉筆。粉筆很新，老師特別留的一支。你在黑板上寫了一句，那是你小時候每天早上第一節課都要抄的，抄了好幾年，閉著眼睛也會寫。寫完你回頭看，他們的紙上早就畫好了格子，格子的大小跟你的字剛好一樣。後面馬上響起刷刷刷的聲音，三十枝筆一起在動。\n\n你先講第一件好玩的。你把葛蘭昨天貼在塔門上的條子抄在黑板旁邊，只抄字，沒有抄標點。你說，這張紙淡過，先淡掉的就是標點，猜猜看，葛蘭到底說了什麼？\n\n「伊蓮會來！」綁辮子的說。\n\n「是伊蓮說葛蘭會來！」皮普說。\n\n「是有一個人說他們兩個都會來！」\n\n他們終於吵起來了，你好高興。大家搶著跑到黑板前面加點、加框，加一次念一次，念出來的意思都不一樣。有人加出了「伊蓮！會來吃葛蘭」，全班笑到趴在桌上，連老師也把臉轉到窗子那邊去，肩膀一抖一抖的。皮普真的打嗝了，打一個，大家又笑一次。那一下子，你覺得自己從來沒有離開過這間教室。小布笑得最大聲，他的帽子掉下來，滾到爐子旁邊，三個人去撿，撿起來又互相丟，丟到水壺上面，水壺差一點翻了。\n\n小布這個學期跟著蘿絲住在城裡，每天來上課。從前你去石磨鎮，他整天黏著你，你走錯路他會說你走錯了，你鞋帶開了他會說你鞋帶開了，你有一次故意說鵝有四隻腳，他追在你後面喊了一條街，連狗都跟出來看，喊到鵝的主人出來作證。可是上個星期你走進麵包店，帽子戴反了，自己不知道，他看了你好久，一句話也沒有說。第二天他來上課，他的毛氈帽也是反過來戴的。\n\n綁辮子的舉手了，手舉得好高。你心裡想，好，來問我一個難的。\n\n「補頁人，」她說，「剛才那三個，哪一個才是對的？」\n\n「妳覺得呢？」\n\n她想都沒有想，就搖搖頭。「我沒有覺得。你說哪一個，我就寫哪一個。」\n\n其他的人都把筆拿好了，等著。從前老師最頭痛的，就是這一班一聽到「照我寫的抄」，就有十個人舉手說為什麼。你看看黑板，那三句話每一句都說得通，條子是葛蘭寫的，只有葛蘭知道。你應該叫他們去塔門問一聲，走過去才三十步。可是大家等你的樣子那麼認真，你就說，第一句吧。三十個人一起把第一句抄下來，沒有人去問葛蘭。窗子旁邊的老師動了一下，也沒有出聲。\n\n「好，第二件。」你說。\n\n大家馬上坐回去，坐得很直，好像有人把一條繩子拉緊了。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你翻過口袋裡那張紙。第二件，你要教他們猜字。你說，字常常淡掉一半，淡掉一半沒有關係，看左邊，就知道它在說哪一種東西。",
+      "en": "You look at the paper in your pocket. Number two. You want to teach them how to guess a word. \"Often half of a word is gone,\" you tell them. \"That's all right. Look at the left side, and it'll tell you what kind of thing it is.\"",
+      "next": "c1"
+    },
+    "c1": {
+      "type": "choice",
+      "prompt": "黑板上，你開頭寫的那一句還在：「四月二日，天氣啨，風從南邊來。」",
+      "options": [
+        {
+          "text": "「先看看黑板，找一個左右兩邊的字當例子。」",
+          "next": "a05a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "saw-it-first"
+            }
+          ]
+        },
+        {
+          "text": "「大家先把黑板上的字抄完，我再講。」",
+          "next": "a05b"
+        }
+      ]
+    },
+    "a05a": {
+      "type": "narration",
+      "text": "你退後一步，從頭看了一遍。四月，二日，天氣。看到第七個字的時候，你覺得眼睛癢癢的，好像有哪裡怪怪的。老師在旁邊咳了一聲，你就轉過去了。等你再轉回來，已經想不起來剛才在看哪裡。",
+      "en": "You step back and read your sentence. April, second, weather. One word makes your eyes feel strange, as if there were something in them. Then the teacher coughs, and you look round. When you look back again, you can't remember what it was.",
+      "next": "a06"
+    },
+    "a05b": {
+      "type": "narration",
+      "text": "筆又刷刷刷地響起來。抄得快的已經抄完了，把紙轉過來給你看，字寫得又整齊又乾淨。前排有一個人抄到一半停下來，看看黑板，看看自己的紙，把紙上的一個字擦掉，重寫了一次。",
+      "en": "The pens begin again. The quick ones hold up their papers for you to see, very neat and clean. In the front row somebody stops. He looks at the board, and at his paper. He rubs out one word and writes it again.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你在黑板上寫了一排：清、請、蜻、睛。你說，這幾個字，右邊都長得一樣，念起來也很像，右邊是管聲音的。意思都放在左邊。水很清，所以左邊是水。",
+      "en": "You write four words on the board. \"These words are all the same on the right,\" you say, \"so they sound nearly the same, too. The right side is for the sound, and the left side is for the meaning. This one means clear water, so on the left there is water.\"",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "蜻蜓是蟲子，左邊是蟲。眼睛的睛，左邊是眼睛。前排的人點頭點得好用力。你愈講愈順，手一揮，指著最上面那一句。那天氣晴的晴呢？你問，左邊是什麼？",
+      "en": "\"This one is an insect, so there's an insect. And this one is an eye.\" They nod hard. It's going so well. You point to the sentence at the top. \"Now, the weather is fine. What's on the left of that one?\"",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "沒有人回答。",
+      "en": "Nobody answers.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "三十個人看著黑板，又看看你，再看黑板。水壺在爐子上噗噗地響。小布的嘴巴張開了。你對他笑，等他說。他看著你，把嘴巴又閉上，低下頭，在桌子底下晃他的腳。",
+      "en": "Thirty children look at the board. They look at you, and then at the board again. Little Bu's mouth opens. You smile at him and wait. He looks at you. Then he closes his mouth and looks down at his shoes.",
+      "listen": "opens",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "太簡單了，你想，大家不好意思說。你就自己說了，太陽啊！天氣好，有太陽，所以左邊是太陽。三十個人一起說，喔！然後低下頭去寫，刷刷刷，刷刷刷。",
+      "en": "It must be too easy, you think, and they are shy. So you say it yourself. \"The sun, of course! The weather is fine, so there's a sun on the left.\" \"Oh!\" say all thirty of them, and down go their heads, and they write.",
+      "listen": "sun",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "蘿絲提著一籃麵包從門口進來，她站在最後面看黑板，看了好一會兒，把手在圍裙上擦了兩下。",
+      "en": "Rose comes in with a basket of bread. She stands at the back and looks at the board for some time. She wipes her hands on her apron, and then wipes them again.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "……寫得真好看。來，發麵包了，一個人一個，不要擠。",
+      "en": "Well. Isn't that beautiful writing? Come on, bread, everyone. One each, and no pushing.",
+      "next": "a12a"
+    },
+    "a12a": {
+      "type": "narration",
+      "text": "發麵包的時候，你走到最後面，去看你從前那張桌子。現在坐在那裡的是一個九歲的男生，頭髮睡得翹起來。他的紙跟別人不一樣，那一句他只抄到「天氣」，後面空了一格，再接著寫「風從南邊來」。",
+      "en": "While the bread goes round, you walk to the back to see your old desk. A boy of nine has it now, with his hair sticking up. His paper is different from the others. He has left an empty space where one word should be.",
+      "next": "a12b"
+    },
+    "a12b": {
+      "type": "narration",
+      "text": "你問他，這裡怎麼空著？他把手蓋上去，臉紅到耳朵。他說，他看不清楚。你看看黑板，字寫得那麼大。你就蹲下來，拿他的筆，很好心地替他把那一格填滿了。",
+      "en": "\"Why is there a space?\" you ask him. He puts his hand over it and goes red. \"I couldn't see it very well,\" he says. But the words on the board are so big! So you kneel down, take his pencil, and kindly fill in the word for him.",
+      "next": "a12c"
+    },
+    "a12c": {
+      "type": "narration",
+      "text": "他看著你寫，看得很仔細。你寫完了，他小聲說謝謝，然後把那張紙翻過去，壓在麵包底下。你摸摸他的頭，走回前面去，心裡覺得自己今天真會教。",
+      "en": "He watches you very closely. When you have finished, he says a small thank you, turns the paper over, and puts his bread on it. You pat his head and go back to the front. You really are a good teacher today, you think.",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "旁邊那張沒有標點的條子",
+      "text": "（葛蘭貼在塔門上的，抄在黑板右邊，沒有抄標點）\n\n　　葛蘭說伊蓮明天會來吃飯\n\n（底下是大家加上去的）\n\n甲：葛蘭說，伊蓮明天會來吃飯。\n乙：「葛蘭，」說伊蓮，「明天會來吃飯。」\n丙：葛蘭說：「伊蓮，明天會來吃飯？」\n丁：伊蓮！會來吃葛蘭。\n\n（老師寫在最旁邊）丁少抄了四個字，還多了一個驚嘆號。重抄。",
+      "glossary": [
+        {
+          "word": "驚嘆號",
+          "meaning": "「！」這個標點，表示喊得很大聲或很驚訝"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-wrong-word-p1-1",
+          "level": "interpret",
+          "prompt": "甲和丙的字一模一樣，意思哪裡不同？",
+          "choices": [
+            "甲是葛蘭會來，丙是伊蓮不想來",
+            "甲在說昨天的事，丙在說明天的事",
+            "兩句都是伊蓮說的話，只有聲音大小不同",
+            "甲是伊蓮會來，丙是在問伊蓮要不要來"
+          ],
+          "answer": 3,
+          "explanation": "甲把消息告訴別人，用句號。丙多了冒號、引號和問號，變成葛蘭當面問伊蓮，她還沒有回答。"
+        },
+        {
+          "id": "m7-wrong-word-p1-2",
+          "level": "infer",
+          "prompt": "照你剛才教的辦法，「清、請、蜻、睛」這四個字，要看哪一邊才知道是在說水、說話、蟲子還是眼睛？",
+          "choices": [
+            "看左邊，左邊管意思",
+            "看右邊，右邊管意思",
+            "看上面，上面的筆畫比較多",
+            "看不出來，一定要聽人念才知道"
+          ],
+          "answer": 0,
+          "explanation": "右邊都是「青」，管的是聲音，所以四個字念起來很像。把它們分開的，是左邊那一半。"
+        }
+      ],
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "第三件好玩的還沒有講，鐘就響了。大家站起來說，補頁人再見，還排好隊，一個一個走出去。從前你們下課是用衝的，有一次把門都撞下來了。",
+      "en": "The bell goes before you can do number three. They all stand up and say goodbye, and then they walk out in a line. You and your friends used to run. Once you knocked the door off the wall.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "你把粉筆放下，拿起黑板擦，準備擦黑板。你從最旁邊擦起，擦掉甲，擦掉丁，擦掉那隻蜻蜓。擦到最上面那一句的時候，太陽正好從窗子斜斜地照進來，照在第七個字上。",
+      "en": "You put down your chalk and pick up the eraser. You start at the side. You rub out the dinner note, and you rub out the insect. When you get to the sentence at the top, the sun comes in at the window and lies across it.",
+      "listen": "eraser",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "左邊那個太陽，中間少了一橫。",
+      "en": "On the left side of the word, there is no sun. You left out the line in the middle.",
+      "listen": "middle",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "少了一橫，它就變成一張嘴巴，張得大大的，什麼也沒有說。你剛才指著這個字，問三十個人，左邊是什麼。你還自己說了，太陽。",
+      "en": "Without that line, it isn't a sun. It's a mouth, wide open, with nothing in it. You pointed right at that word and asked thirty people what was on the left. And then you told them. The sun.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "第一排的桌上留著一張忘了拿走的紙。你走過去看，抄得好整齊，那個字也是一張嘴巴。它旁邊有擦過的痕跡，底下還隱隱約約看得出來，本來那裡有一橫。",
+      "en": "Somebody has left a paper on a desk in the front row. It's very neat, and it has the mouth in it, too. But something has been rubbed out there. You can still see the line that used to be in the middle.",
+      "next": "a17a"
+    },
+    "a17a": {
+      "type": "narration",
+      "text": "你忽然想起最後面那張桌子。那一格是他自己空下來的，他不知道該照你的寫，還是照對的寫。你替他填好了，填的時候寫得那麼漂亮，等他回到家，他家的桌上也會有一張嘴巴。",
+      "en": "Then you remember the desk at the back. He left that space on purpose. He didn't know if he should write it your way, or the right way. And you filled it in for him, in your very best writing. Soon there will be one on his table at home, too.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "教室裡還有三個人沒有走。你的手停在黑板前面，慢慢轉過頭去。",
+      "en": "There are still three people in the room. Slowly, with the eraser in your hand, you turn your head.",
+      "next": "c2"
+    },
+    "c2": {
+      "type": "choice",
+      "prompt": "你先看誰？",
+      "options": [
+        {
+          "text": "坐在爐子旁邊繫鞋帶的小布",
+          "next": "a19a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "looked-bu"
+            }
+          ]
+        },
+        {
+          "text": "收麵包籃子的蘿絲",
+          "next": "a19b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "looked-rose"
+            }
+          ]
+        },
+        {
+          "text": "站在窗子旁邊的老師",
+          "next": "a19c",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "looked-teacher"
+            }
+          ]
+        }
+      ]
+    },
+    "a19a": {
+      "type": "narration",
+      "text": "小布的鞋帶早就繫好了，他把它拉開，又繫了一次。他把毛氈帽往下拉，拉到眉毛上。你認得他這個樣子，他偷吃蘿絲的杏桃派那一次，也是這樣拉帽子的。",
+      "en": "Little Bu's shoes are already tied. He pulls the lace open and ties it again. Then he pulls his big hat down over his eyes. You know that look. He had it the day he ate Rose's apricot pie.",
+      "next": "a20"
+    },
+    "a19b": {
+      "type": "narration",
+      "text": "蘿絲在數籃子裡剩下的麵包。只剩兩個，她數了很久。她抬起頭，碰到你的眼睛，馬上又低下去，說，哎呀，這塊布該洗了。",
+      "en": "Rose is counting the bread that's left in her basket. There are only two, but it takes her a long time. She looks up and meets your eyes, and looks down again at once. \"My, this cloth needs a wash,\" she says.",
+      "next": "a20"
+    },
+    "a19c": {
+      "type": "narration",
+      "text": "老師看著窗子外面。窗子外面只有一道牆。他的手背在後面，一隻手握著另一隻手的手腕，握得很緊。從前你把字寫錯，他三步就走到你旁邊了，用指節在桌上敲兩下。",
+      "en": "The teacher is looking out of the window. There's nothing out there but a wall. He holds one hand tight behind his back with the other. In the old days, when you got a word wrong, he was beside you in three steps.",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "narration",
+      "text": "你等了一下。你想，現在會有人說了吧。你故意把黑板擦放下，又拿起來。水壺裡的水滾了，蓋子一跳一跳的，老師去把它拿開。小布說他餓了。蘿絲說她要回去顧爐子。",
+      "en": "You wait. Now somebody will say it, you think. You put down the eraser and pick it up again. The kettle boils, and the teacher takes it off the fire. Bu says he's hungry. Rose says she must go back to her oven.",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "narration",
+      "text": "沒有一個人說。你站在那裡，忽然很想聽人家罵你一句。連這個念頭你都覺得很奇怪，你從前最怕的就是這個。",
+      "en": "Not one of them says it. You stand there, and all at once you wish that somebody would tell you off. What a strange thing to want. When you were small, it was what you feared the most.",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "narration",
+      "text": "黑板最底下有一行是空的，老師說過，那是留給問問題的人寫的。從你認得字起，那一行每天都擠得滿滿的，擠到要在旁邊畫箭頭。你低頭看，今天那裡乾乾淨淨。",
+      "en": "At the bottom of the board there is always an empty line. It's for anyone who has a question. Every day of your life at school, that line was full, and people had to draw arrows to find more room. You look down at it now. It's quite clean.",
+      "listen": "arrows",
+      "next": "a23"
+    },
+    "a23": {
+      "type": "narration",
+      "text": "你沒有把那個字擦掉，也沒有把那一橫補上去。你跟自己說，等一下再說。其實你是想看看，還要多久。",
+      "en": "You don't rub out the word, and you don't add the missing line. Later, you tell yourself. The truth is, you want to know how long it will take.",
+      "next": "a24"
+    },
+    "a24": {
+      "type": "narration",
+      "text": "你走到門口的時候，聽見後面有聲音。老師把黑板擦從你剛才放的地方拿起來，從講臺走下來，走到第一排，放在那張矮矮的桌子上。他把它擺正，又往前推了一點，推到坐著的孩子伸手就拿得到的地方。",
+      "en": "As you get to the door, you hear steps behind you. The teacher has picked up the eraser. He carries it down to the front row and puts it on one of the low desks. Then he moves it a little, to where a sitting child could reach it.",
+      "next": "a25"
+    },
+    "a25": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "以後就放這裡。……你下次再來。",
+      "en": "I think we'll keep it here from now on. Do come again.",
+      "next": "a26"
+    },
+    "a26": {
+      "type": "narration",
+      "text": "你走到水井旁邊，後面有人追上來，是皮普。他跑得好急，頭髮又翹起來了，看起來比剛才像他自己。他手裡拿著一截粉筆，說你忘在桌上了。",
+      "en": "You have reached the well when somebody comes running after you. It's Pip. He has run so fast that his hair is standing up again, and he looks more like himself. You left your chalk behind, he says.",
+      "listen": "chalk",
+      "next": "a27"
+    },
+    "a27": {
+      "type": "narration",
+      "text": "你說謝謝，把粉筆收進口袋。他沒有走，用鞋尖去踢井邊的石頭，踢了三下。從前他有話要說的時候，就是這個樣子。你等他。",
+      "en": "You thank him and put it in your pocket. He doesn't go. He kicks at the stones of the well with one shoe, three times. He always does that when there's something he wants to say. So you wait.",
+      "next": "a28"
+    },
+    "a28": {
+      "type": "line",
+      "speaker": "pip",
+      "text": "那個，今天黑板上……。",
+      "en": "You know, today, on the blackboard...",
+      "listen": "today",
+      "next": "a29"
+    },
+    "a29": {
+      "type": "narration",
+      "text": "怎麼樣？你問，問得有一點太快。皮普看看你，又看看棚子上那塊牌子。井邊有兩位太太停下來，小聲說，就是他，就是他。皮普把手放到背後去了。",
+      "en": "\"What about it?\" you say, a bit too quickly. Pip looks at you, and then at the sign over your stall. Two women have stopped by the well. \"That's him,\" one of them whispers. \"That's the one.\" Pip puts his hands behind his back.",
+      "next": "a30"
+    },
+    "a30": {
+      "type": "line",
+      "speaker": "pip",
+      "text": "……沒有啦。寫得很好。我外公說，要我多跟您學。",
+      "en": "Oh, nothing. It was very good. My grandfather says I should learn from you.",
+      "next": "a31"
+    },
+    "a31": {
+      "type": "narration",
+      "text": "他用了「您」。他跟你一起掉進水桶裡過，他吃過你咬了一半的梨子。你站在井邊看他走遠，他走得很慢，走到轉角還回頭一次，嘴巴動了動，隔得太遠，聽不見。",
+      "en": "He used the word that you use for grown-ups. Once the two of you fell into the same barrel. He has eaten the other half of your pear. He walks away slowly. At the corner he looks back, and his lips move, but he's too far away for you to hear.",
+      "listen": "barrel",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "圓桌的房間好久沒有這麼滿了。五位塔主前後兩天都回來了，每個人都帶著東西。葛蘭帶了他的勺子，瑪芮帶了一卷船圖，伊蓮的手指上全是墨水，羅德的靴子還有泥巴，賽勒斯抱著一箱淡掉的書頁。",
+      "en": "The round room hasn't been so full for a long time. All five of them are back, and each of them has brought something. Glenn has his spoon, and Maree a roll of maps. There's ink on Elaine's fingers and mud on Rhodes's boots. Cyrus is holding a box of faded pages.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你一進來，大家就不說話了。葛蘭替你拉了椅子，瑪芮把靠窗的位子讓出來，賽勒斯站起來。賽勒斯七十六歲，他從來沒有為了誰站起來過。",
+      "en": "When you come in, they stop talking. Glenn pulls out a chair for you. Maree gives you the place by the window. And Cyrus stands up for you. Cyrus is seventy-six, and he doesn't stand up for people.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "你來得正好。我們談到一半，正好需要你來說一句。",
+      "en": "There you are. We were just at the point where we needed you.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你口袋裡還有粉筆灰。你本來想跟他們說黑板的事，看見他們的臉，就決定先聽。小龍從你的腳邊擠過去，鑽到桌子底下。你以為牠是去找麵包屑。",
+      "en": "There's still chalk on your fingers. You wanted to tell them about the blackboard. But you see their faces, and decide to listen first. The dragon pushes past your legs and goes under the table. To look for crumbs, you think.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我量過了。從二月一日到今天，六十一天，我們決定了幾件事？三件。鍋子放哪裡，我們談了四天。這四天，我那邊有一車麥子淋了雨。",
+      "en": "I've counted it up. It's sixty-one days since February the first. How many things have we decided? Three. We talked for four days about where to put the soup pots, and all that time a cart of my wheat was standing in the rain.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "我回去問了十六個船長，圖要怎麼畫，十六個人給我十六張。只有一張他們都看得懂，是這孩子去年夏天隨手畫在帆布上的。",
+      "en": "I asked my sixteen captains how to draw the map, and they gave me sixteen maps. There's only one that all of them can read. It's the one this child drew on a piece of old sail last summer.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我照你說的，先寫要做什麼，再寫會發生什麼，寫了二十遍。拿給街上的人念，他們問我，這是誰說的？我說是我，他們就把紙還給我。……我說是你，他們就回家去劈柴了。",
+      "en": "I wrote it the way you told me to, first what to do, then what will happen. I showed it to people in the street. \"Who says so?\" they asked. \"I do,\" I said, and they gave it back. Then I said it was you. And they all went home to chop wood.",
+      "listen": "chop",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "她說這句話的時候沒有生氣，還笑了一下。你看見她把手指上的墨水往袖子上擦，擦不掉，再擦。",
+      "en": "She isn't angry when she says it. She even smiles a little. You see her rub at the ink on her fingers. It won't come off.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "這一箱，是這個月淡的。十九頁。學徒看不見，林妮看不見，我也看不見。……只有你看得見。你念，我抄，一天可以救回四頁。",
+      "en": "This box is what we lost this month. Nineteen pages. My pupils can't read them, and Linnie can't, and I can't. Only you can. If you read them out and I write them down, we can save four in a day.",
+      "listen": "save",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "他把箱子放到你面前，打開來給你看。最上面那一頁，別人看是白的。你看得見，那是一個小孩寫的，寫他家的狗生了五隻小狗，每一隻都取了名字。你把它蓋回去，蓋得很小心。",
+      "en": "He puts the box in front of you and opens it. To the others, the page on top is white. But you can read it. A child wrote it, about a dog that had five puppies, and what they were called. You put the lid back very carefully.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "他們說的，你一句也反對不了。你連在心裡找，都找不到一句是假的。這時候葛蘭的手碰到桌上那把勺子，它滾到桌邊，掉了下去，在地板上噹噹噹地轉。你很高興有事情可以做，就蹲下去撿。",
+      "en": "You can't say no to any of it. You look, even in your own head, and you can't find one thing that isn't true. Then Glenn's hand hits his spoon. It rolls off the table and rings on the floor. You are glad to have something to do. You get down to look for it.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "桌子底下很暗。小龍趴在最裡面，兩隻眼睛亮亮的，看著你，不說話。勺子卡在桌腳旁邊。你伸手去拿，手背碰到桌板的底下，刺刺的，一條一條，有人在那裡刻過東西。",
+      "en": "It's dark under the table. The dragon is lying at the far end. Its eyes are shining, and it doesn't say a word. The spoon is by the table leg. When you reach for it, the back of your hand touches the wood above you. Somebody has cut lines into it.",
+      "listen": "cut",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "你把頭歪過來看。字淡得幾乎沒有了，你看得見，就念出來了，念的時候什麼也沒有想：「會補頁的人，坐高的那一張。」",
+      "en": "You turn your head. The letters are so faint that they are almost gone. But you can see them, and you read them out before you have time to think. \"The one who can mend the pages sits in the high chair.\"",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "上面忽然很安靜。你從桌子底下看出去，看見一圈鞋子。葛蘭的鞋、瑪芮的長靴、羅德的泥巴。沒有一隻在動。",
+      "en": "Above you, everything goes quiet. From under the table you can see a ring of shoes. Glenn's shoes. Maree's tall boots. The mud on Rhodes. Not one of them moves.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "哪一張是高的",
+      "text": "你從桌子底下出來的時候，頭頂撞了一下桌邊。平常會有人笑，今天沒有人笑。五位塔主輪流蹲下去看，看不見字，就用手指去摸，摸到了，站起來，一個看著一個。\n\n「三百年前的桌子。」賽勒斯說。他的聲音有一點抖，「那就是早就說好的了。」\n\n「高的那一張，」葛蘭問，「是哪一張？」\n\n大家看看五張椅子。五張一樣高。羅德把自己的搬起來，跟瑪芮的靠在一起比，瑪芮的高了一根手指，伊蓮說那是因為地板歪。最後葛蘭想了一個辦法，他把靠窗那張放到中間，加了一個椅墊。\n\n「不夠高。」他說，又加了一個。\n\n瑪芮把她坐的也拿過來。蘿絲剛好送晚餐上來，聽見是怎麼一回事，放下籃子就往樓下跑，跑到對面去敲燭匠家的門，抱了三個枕頭回來。其中一個你認得，繡著一隻歪歪的鴨子，那是露露的。賽勒斯看了看，從箱子旁邊拿來兩本最厚的帳冊，墊在最底下。一張椅子變得好高，上面軟軟的，歪一邊，葛蘭扶著，叫人去找一塊木板來夾住。五個當塔主的人，加上一個做麵包的，圍著一張椅子忙，每一個人都滿頭大汗，樣子很認真。你應該要笑的。你的嘴角有一點痠。\n\n「坐上來看看穩不穩。」蘿絲拍拍最上面那個枕頭。\n\n你沒有坐上去。你繞著椅子走了一圈，說左邊有一點歪，葛蘭馬上跪下去墊左邊。你又說好像太靠近窗子了，瑪芮和羅德馬上把它抬過來。你說什麼，他們就去做什麼，做得又快又好，你就想不出還可以說什麼了。\n\n「我才十四歲。」你說。\n\n「你做得很好啊。」蘿絲說，「全街的人都看見了。我從你九歲看到現在，我會不知道嗎？你一坐上去，大家都放心了，我也放心了。」她說到放心，眼睛紅了一圈，拿圍裙去擦。\n\n「一個人決定，比較快。」葛蘭說，「我不是怕吵。我是怕吵的時候，有人在餓。」\n\n他說的那一次，你在五年級聽送信的莫里說過。四百一十七年冬天，他老老實實寫信給十個鎮，請每一戶多存一勺，怕有萬一。三個鎮說好，兩個鎮吵誰交得少，一個鎮說不如自己拿去賣，剩下四個連信都沒有回。他等了三個月，把收來的一勺一勺退回去。\n\n「我後來就不問了，自己拿。那樣不對，你跟我說過，我知道。」葛蘭看著你，「可是那年冬天，要是有一個十個鎮都肯聽的人，站出來說一句，存吧，我就不必偷偷拿了。那時候沒有這個人。現在有了。」\n\n「你走過那麼多地方，你不會忘記把誰畫進去。」瑪芮說，「我會。我畫圖的時候，總是先想到有船可以到的地方。你是走路的。」\n\n她也說了一件舊事。她請三個港的船長一起寫名單，寫到第二天，桌子翻了，兩個人頭上流血。\n\n「他們沒有一個是壞人。」瑪芮說，「They just didn't trust each other. 可是你去過三燈港，去過潮塔，那三個船長，每一個都認得你。你說誰先上船，他們會把筆放下。」\n\n「他們聽你的。」伊蓮說，「我寫『可能有大水』，寫過兩次。第一次水沒有來，他們丟石頭。第二次水來了，沒有人看我的籤，一個村子的羊都不見了。我想了十幾年，要怎麼寫他們才肯聽，換過好多種寫法。」她把手指上的墨水又擦了一次，「上個月井邊那塊木頭，我貼了九天，你說了一句。起大風那天，我只要街上的人聽一次就好，聽誰的都可以。」\n\n羅德站在門邊，一直沒有出聲，大家都看他。二月的時候，最不肯的就是他。他說過孩子不准站在門口，說了三天，誰講都沒有用。\n\n「這張椅子離門最遠。」羅德說。他量過了，用眼睛量的，從椅子到門，從門到樓梯。「背後是牆，窗子那麼小，什麼也進不來。要是有誰不高興，要找你，先要從我旁邊過去。」他停了一下，「你坐這裡，我睡得著。」\n\n賽勒斯最後才說。他把那箱淡掉的書頁搬過來，放在椅子旁邊，剛好是一伸手就拿得到的地方。\n\n「我二十五歲那年，有兩個村子為了一條水圳吵了五年，契約上差一個字。」他說，「我那時候就想，全國的字，要是都給一雙靠得住的眼睛看過，就不會再有第二條水圳。我看了五十年，我的眼睛不行了，淡掉的，我一個也看不見。你坐上去，說一聲重抄。你念，我抄。我七十六歲了，我每天早上醒來都在算，還剩下幾頁，還剩下幾天。你坐上去，我就不用再算了。」\n\n你看著他們。他們說的每一件事，你都聽過，有的還是你一家一家去問出來的。你從前聽的時候，心裡都在想，要是我在那裡就好了。現在他們把那個位子空出來，擦乾淨，墊了三個枕頭，說，好，你來。\n\n蘿絲的圍裙上有麵粉，葛蘭兩隻手扶著椅背，手上都是舊傷。要是他們裡面有一個人是為了自己，你就知道怎麼說不要了。你一個一個看過去，找不到。\n\n小凳子放在旁邊。喝茶的人剛才還坐在那上面，現在他站起來了，把茶杯抱在胸前。他看著那疊枕頭，愈看，臉上愈沒有笑容。",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "希爾薇靠在門邊她常靠的那個地方。她從頭到尾沒有說話，這時候才走過來，彎下腰，剛好跟你的眼睛一樣高。",
+      "en": "Sylvie has been at her place by the door the whole time. Now she comes over and bends down until her eyes are level with yours.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你想坐嗎？",
+      "en": "Do you want to sit there?",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "這一題這麼短。你張開嘴，想說不想，又想說想。你想起小龍排在第四十七號，想起賣掉的那條船，想起黑板。光是擺攤的頭十天，你就答過兩百七十九個人，現在你連一句也說不出來。",
+      "en": "It's such a short question. You open your mouth. No, you want to say. And then you want to say yes. In your first ten days under the awning, you answered two hundred and seventy-nine people. This time you can't find one word.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "這時候，有人叫了一聲你的名字。",
+      "en": "Then somebody says your name.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "聲音很小，從很低的地方傳上來。蘿絲看看葛蘭，葛蘭看看門。沒有人知道是誰。你低頭看，桌子底下的黑影裡，有一截尾巴尖露在外面，一晃一晃的。",
+      "en": "It's a very small voice, and it comes from somewhere low down. Rose looks at Glenn, and Glenn looks at the door. You look down. The end of a tail is sticking out from the dark under the table, and it's moving.",
+      "listen": "tail",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你蹲下來，鑽了進去。小凳子擋在桌邊，你把它推開一點。小龍擠在四根桌腳中間，牠去年還躲得進去的，現在頭頂著桌板，脖子彎著，翅膀摺成一團。",
+      "en": "You crawl under, past the small stool. The dragon is squeezed in between the four legs. Last year it had room in there. Now its head is against the wood, and its wings are folded up any old way.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "牠看著你，又叫了一聲，叫的是你的名字，每一個音都念得很清楚。",
+      "en": "It looks at you and says your name again, slowly and clearly.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你愣了一下，才應了一聲。應完你才發現，已經好幾天沒有人叫過了。街上的人叫你大人，學徒庭的人叫你補頁人。露露在家裡也叫大人，叫著好玩。媽媽這幾天都是在你睡著以後才來看你的。",
+      "en": "It takes you a moment to answer. Then you notice something. Nobody has said it for days. In the street they call you \"sir,\" and at school you're the page-mender. Even Lulu calls you \"sir\" at home, as a joke. And when your mother comes to look at you, you're already asleep.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "對嗎？……我怕我記錯了。大家都叫別的，我就想，先在這裡小聲叫一次看看。",
+      "en": "Was that right? I was afraid I'd got it wrong. Everybody calls you something else now. So I thought I'd try it first, down here, in a small voice.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你說對，沒有記錯。小龍很滿意，把下巴放在你的膝蓋上，重重的，熱熱的。你問牠，你在這裡做什麼？",
+      "en": "\"It's right,\" you say. The dragon is very pleased. It puts its chin on your knee, heavy and warm. You ask what it's doing down here.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "上面好吵，每個人都在說好話。我耳朵會癢。……今天要去河邊丟石頭嗎？",
+      "en": "It's too loud up there. They keep on saying nice things. It makes my ears itch. Are we going to the river today?",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "那是十天以前的事。你那天答應牠明天去，第二天又答應牠明天。你說，等一下，等我出去跟他們說完。小龍說好。牠每一次都說好。",
+      "en": "That was days and days ago. You promised it for tomorrow. Next day you promised it for tomorrow again. \"In a minute,\" you say. \"I have to talk to them first.\" \"All right,\" says the dragon. It always says all right.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "你靠著桌腳坐下來，一時還不想出去。這裡只有一點光，從椅子腳中間透進來。你抬頭去看剛才那行字。那行字的下面，桌板黑黑的，毛茸茸的，積著一層好厚的灰。",
+      "en": "You lean against the table leg. You don't want to go out just yet. There's a little light down here between the chair legs. You look up at the writing again. Below that line, the wood is black and soft. The dust there is very thick.",
+      "listen": "dust",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "灰底下好像還有。你用袖子去擦，擦下一大條灰，掉在小龍的鼻子上。牠憋住了，憋了三秒，打了一個好大的噴嚏，把剩下的灰全部吹到外面去。外面有好幾個人在咳嗽。",
+      "en": "There may be something more under the dust. You rub it with your sleeve, and a long grey piece of it falls on the dragon's nose. The dragon holds its breath. One, two, three. Then comes a giant sneeze, and all the rest of the dust flies out into the room. Several people start to cough.",
+      "listen": "sneeze",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "圓桌底下刻的三行字",
+      "text": "（刀子刻的，字很小。第一行摸得出來，常常有人摸。後面兩行積滿了灰。）\n\n會補頁的人，坐高的那一張。\n\n來問話的人，坐低的那一張。\n\n低的那一張，不要空著。",
+      "questions": [
+        {
+          "id": "m7-wrong-word-p2-1",
+          "level": "retrieve",
+          "prompt": "三行字，總共說到幾張椅子？",
+          "choices": [
+            "一張，只有高的那一張",
+            "五張，五位塔主一人一張",
+            "兩張，一張高的，一張低的",
+            "六張，圓桌旁邊全部的椅子"
+          ],
+          "answer": 2,
+          "explanation": "「高的那一張」給會補頁的人坐，「低的那一張」給來問話的人坐。五位塔主的椅子沒有寫在上面。"
+        },
+        {
+          "id": "m7-wrong-word-p2-2",
+          "level": "infer",
+          "prompt": "第三行積著最厚的灰，也最久沒有人讀。看看這間屋子，這條規矩後來變成怎麼樣了？",
+          "choices": [
+            "低的那一張被搬走了，找不到在哪裡",
+            "高的那一張天天有人坐，坐了三百年",
+            "大家照著做，低的那一張從來沒有空過",
+            "低的那一張還在，可是來問話的人不見了"
+          ],
+          "answer": 3,
+          "explanation": "小凳子一直放在圓桌邊，大家以為是用來墊腳的。塔主們各管各的十六年，問塔日也停了十八年，沒有人坐在那裡問話。"
+        },
+        {
+          "id": "m7-wrong-word-p2-3",
+          "level": "interpret",
+          "prompt": "只讀第一行，和三行一起讀，意思差在哪裡？",
+          "choices": [
+            "只讀第一行，誰都可以坐；三行一起讀，誰都不可以坐",
+            "只讀第一行，坐高的人說了就算；三行一起讀，他旁邊要一直有人問話",
+            "只讀第一行是在說椅子，三行一起讀是在說桌子",
+            "沒有差別，後面兩行是把第一行再說一次"
+          ],
+          "answer": 1,
+          "explanation": "第一行只說誰坐高的位子。後面兩行說，低的位子要有人來坐，而且不可以讓它空著，兩張椅子要一起用。"
+        }
+      ],
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "你把後面兩行念了兩次，第一次念給自己聽，第二次念得比較大聲。桌子外面安靜了一會兒，你聽見賽勒斯說，再念一遍。你就再念一遍。",
+      "en": "You read the last two lines to yourself. Then you read them again, louder. It's quiet out there for a while. \"Once more, please,\" says Cyrus. So you read them once more.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "……我在這張桌子上寫了二十年的字。底下有字，我沒有蹲下來看過。",
+      "en": "I wrote at this table for twenty years. There was writing under it all that time, and I never once got down to look.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "低的那一張，不是拿來墊腳的嗎？",
+      "en": "The low one? I thought that was for putting your feet on.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "沒有人回答他。你看見一雙沾著泥巴的靴子往旁邊移了一步，那是羅德，他本來一隻腳踩在小凳子的橫木上，現在拿下來了，還用手去擦了擦。",
+      "en": "Nobody answers him. You see a muddy boot move. Rhodes has had one foot on the small stool. Now he takes it off, and he bends down and wipes the place with his hand.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "你摸著那兩行字的刀痕。刻得不太深，歪歪的，最後一個字後面，刀子還滑出去一小條，好像刻的人是躺在這裡，舉著手刻的，刻到手痠了。你躺下來比了一下，真的是。",
+      "en": "You feel the marks with your finger. They are not deep, and they are not straight. After the last word the knife slipped. Maybe he was lying on his back when he cut them, and his arms got tired. You lie down to try it. Yes. It fits.",
+      "listen": "knife",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他為什麼不寫在桌子上面？寫在上面，大家就看到了啊。",
+      "en": "Why didn't he write it on top? Then everyone would have seen it.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "你還沒有回答，外面有一雙鞋子走過來了。那雙鞋很舊，鞋頭補過，補的布跟別的地方不一樣，是東邊來的那種細格子。它在桌子旁邊停了一下，離你的臉很近。",
+      "en": "Before you can answer, a pair of shoes comes close. They are very old. Somebody has mended the toes with a kind of cloth that you only see on people from the east. They stop beside the table for a moment, close to your face.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "上面要放書。……而且他以為，坐得低的人，自己會看見。",
+      "en": "They needed the top for the books. And he thought that people who sit low down would see it for themselves.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "那雙鞋又走了。它繞過那張墊得高高的椅子，沒有停下來，一直走到房間最裡面的牆角。那裡只有一個大櫃子，蓋著灰布，早就壞掉了，大家都這樣說。你聽見茶杯放在窗臺上的聲音，輕輕的，喀。",
+      "en": "The shoes move off. They go around the chair with all the pillows and walk to the far corner of the room. There's nothing there but a big cupboard under a grey cloth. It's broken. Everyone says so. You hear a cup being put down on the window sill, very gently.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "narration",
+      "text": "小龍把頭伸出去看。牠看了很久，久到你以為牠睡著了。",
+      "en": "The dragon puts its head out to look. It looks for so long that you think it has gone to sleep.",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "欸。那塊布底下的腳，我好像看過。",
+      "en": "Hey. I think I've seen those feet before. The ones under the cloth.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "wrong-word",
+      "title": "三十個人一起抄錯",
+      "entry": "我回學徒庭上了一堂課。黑板上的「晴」少了一橫，三十個人跟著抄，連本來寫對的人也擦掉重寫。我等了很久，沒有人告訴我。晚上大家把一張椅子墊得好高，請我坐。每一個人說的都有道理。希爾薇問我想不想，我答不出來。小龍躲在桌子底下，叫了我的名字。桌底還有兩行字，積了好厚的灰。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

@@ -151,6 +151,9 @@ export const routes: Rule[] = [
     'he-will-wait':['light','從石頭上看過去，最上面那扇窗開著一條縫。去年他說，窗子會一直開著。'],
     'said-i-wanted-to':['letters','石頭底下壓著一張紙，字很整齊，是賽勒斯寫的。「從這裡看窗子，看得最清楚。」'],
   }},
+  { id:'nineteen-marks', from:'m6-question-day', to:'everlight-tower', object:'east-lookout', endings:{
+    'nineteen-months':['book','梯子旁邊的牆上，有人用粉筆畫了十九條線，過一個月就擦掉一條。底下寫著：「手指不夠數，畫在這裡。」'],
+  }},
   { id:'one-more-place', from:'m6-beside-the-gate', to:'pear-pass', object:'cook-pot', endings:{
     'beside-the-gate':['soup','長桌邊多擺了一個新碗，碗底有一條很小的紅線。媽媽託補給車送來的，指名要給希爾薇。'],
   }},
