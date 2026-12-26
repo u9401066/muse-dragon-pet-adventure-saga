@@ -40,7 +40,7 @@ export function PartEnd({ part, next, sequel, save, onClose }: { part: Part; /**
   ];
   return (
     <section className="sheet part">
-      <h2>{page.title}</h2>
+      <h2>{part.id === 'three' && part.grade === 7 ? '全書完' : page.title}</h2>
       <p className="soft">〈{VOLUME[part.grade]}〉</p>
       <div className="scroll">
         {(OWN[`${part.id}-${part.grade}`] ?? page.text).map((x) => <p key={x}>{x}</p>)}

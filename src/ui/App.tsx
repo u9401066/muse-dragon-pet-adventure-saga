@@ -314,7 +314,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const unread = aims?.unread, turnPage = aims?.turn;
   // 一卷讀完，翻到下一卷：對手和文章都跟著難一點。設定裡隨時改得回來
   useEffect(() => { if (free && !unread && turnPage) regrade(turnPage as 3 | 4 | 5 | 6 | 7); }, [free, unread, turnPage]);
-  useEffect(() => { if (free && unread) setOverlay({ kind: 'part', part: unread }); }, [free, unread]);
+  useEffect(() => { if (free && unread) { setToast(null); setOverlay({ kind: 'part', part: unread }); } }, [free, unread]);
   const way = travel ? bearing(kingdom.geo, travel.at, stopOf(heading ?? zones[0]!).at) : null;
   const here = zoneNamed(place?.name), camp = place && stations.find((s) => s.name === place.name), campTale = camp && save && heard !== camp.name ? nextTale(talesAt(camp.id), save.progress) : null;
   // 剛聽完一則，先離開這一站，下次再來才會遇到回訪的故事

@@ -75,7 +75,7 @@ export function aimsOf(save: SaveData, zone: Zone) {
 }
 export type Aims = ReturnType<typeof aimsOf>;
 /** 大地圖上往哪走 */
-export const wayTo = (a: Aims, dir: string | undefined) => a.heading && `往${dir ?? '北'}方走，${a.following ? `回${a.heading.name}找${a.following.giver}` : `找到${a.heading.name}`}`;
+export const wayTo = (a: Aims, dir: string | undefined) => a.heading && `往${dir ?? '北'}方走，${a.following ? `回${a.heading.name}找${a.following.giver}` : inCastle(a.heading) ? `回長明城，再去${a.heading.name}` : `找到${a.heading.name}`}`;
 
 /** 任務頁的一件事 */
 export interface Task { id: string; title: string; zone: string; place: string; /** 委託人；主線沒有 */ giver?: string; note?: string; /** 接下來要做什麼 */ next?: string; step: number; steps: number; /** 可以直接帶過去的物件；要自己找的不給 */ object?: string }

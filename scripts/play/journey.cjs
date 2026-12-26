@@ -19,7 +19,7 @@ const talk=async()=>{let seen={};let last='',same=0;
  for(let k=0;k<400;k++){
   const st=await p.evaluate(()=>{const q=x=>document.querySelector(x),T=x=>q(x)?.textContent??'';return{bubble:T('.bubble')||(q('.novel .foot')?'':T('.novel .scroll')+T('.novel .go')+(q('.novel .scroll')?.scrollTop??'')),letter:!!q('.letter:not(.novel *)'),count:T('.count'),ask:T('.ask'),go:T('.sheet .go:not([disabled])'),end:!!q('.ending'),mend:!!q('.mend'),battle:T('.prompt'),act:!!q('.act'),hud:!!q('.hud'),h2:T('.sheet h2'),skills:!!q('.skills .go'),any:[...document.querySelectorAll('button')].map(b=>b.textContent).join('|').slice(0,200)}});
   const key=JSON.stringify(st);same=key===last?same+1:0;last=key;if(same>12){console.log('卡住',key.slice(0,400));await s();return false}
-  if(st.hud||/^第[一二三]部/.test(st.h2))return true
+  if(st.hud||/^(第[一二三]部|全書)完/.test(st.h2))return true
   const kind=st.mend?'mend':st.end?'end':st.battle?'battle':st.letter?'letter':st.bubble?'bubble':/說的話/.test(st.count)&&!/第 ?\d+ ?題/.test(st.count)?'testify':(await p.locator('.ranked').count())?'order':st.count?'quiz':'choice';
   if(st.h2==='回程的路上'){await p.getByRole('button',{name:'下次再說'}).click();await p.waitForTimeout(300);continue}
   if(kind==='end'){seen[kind]=1;await p.waitForTimeout(150);await s()}
@@ -63,8 +63,8 @@ for(;steps<1200;steps++){
  const hud=(await T('.hud')).replace(/\n/g,' ');if(hud!==prev){console.log(`[${steps}]`,hud);stuck=0;prev=hud}else if(++stuck>9){console.log('✗ 一直停在同一步');await s();break}
  const act=await T('.act:not(.up)');
  // 大地圖（沒有小地圖）：走到旁邊（直接移位），再按「走進」
- if(/公里/.test(hud)||!(await p.locator('.mini').count())){const name=/找到(.+?)(?: 約|沿路走|停下|$)/.exec(hud)?.[1];if(!name){console.log('✗ 大地圖沒有說去哪裡');await s();break}
-  const st=[...king.regions.flatMap(r=>r.stops),...king.villages,...king.later.map(x=>x.within?king.center:x),king.finale].find(x=>x.name===name);await s();await reopen({zone:'kingdom',at:st.at});const a=await T('.act:not(.up)');if(a!=='走進'+name){console.log('✗ 走不進',name,a);break}await p.locator('.act:not(.up)').click();await p.waitForTimeout(3000);continue}
+ if(/公里/.test(hud)||!(await p.locator('.mini').count())){const name=/回長明城，/.test(hud)?'長明城':/找到(.+?)(?: 約|沿路走|停下|$)/.exec(hud)?.[1];if(!name){console.log('✗ 大地圖沒有說去哪裡');await s();break}
+  const st=[king.center,...king.regions.flatMap(r=>r.stops),...king.villages,...king.later.map(x=>x.within?king.center:x),king.finale].find(x=>x.name===name);await s();await reopen({zone:'kingdom',at:st.at});const a=await T('.act:not(.up)');if(a!=='走進'+name){console.log('✗ 走不進',name,a);break}await p.locator('.act:not(.up)').click();await p.waitForTimeout(3000);continue}
  if(/按「離開」/.test(hud)){await s();
   // 一章走完：照顧一下幼龍再上路
   await p.locator('.pals').click();await p.waitForTimeout(300);await p.getByRole('tab',{name:'龍巢'}).click();await p.waitForTimeout(400);const f=p.locator('.feed:enabled');if(await f.count())await f.first().click();await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'闔上',exact:true}).click().catch(()=>{});await p.waitForTimeout(300);
